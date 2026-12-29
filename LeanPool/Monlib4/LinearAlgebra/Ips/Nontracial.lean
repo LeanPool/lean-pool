@@ -660,7 +660,7 @@ theorem Module.Dual.pi.IsFaithfulPosMap.Psi_left_inv [hψ : ∀ i, (ψ i).IsFait
   withPiInnerTac[ψ₂]
   rw [Module.Dual.pi.IsFaithfulPosMap.psiToFun'_apply,
     Module.Dual.pi.IsFaithfulPosMap.psiInvFun'_apply]
-  simp_rw [LinearEquiv.coe_coe, op_apply, MulOpposite.unop_op, star_star,
+  simp_rw [LinearEquiv.coe_toLinearMap, op_apply, MulOpposite.unop_op, star_star,
     Module.Dual.pi.IsFaithfulPosMap.sig_apply_sig, neg_add_cancel,
     Module.Dual.pi.IsFaithfulPosMap.sig_zero]
 
@@ -676,7 +676,8 @@ theorem Module.Dual.pi.IsFaithfulPosMap.Psi_right_inv [hψ : ∀ i, (ψ i).IsFai
   withPiInnerTac[ψ₂]
   rw [Module.Dual.pi.IsFaithfulPosMap.psiInvFun'_apply,
     Module.Dual.pi.IsFaithfulPosMap.psiToFun'_apply]
-  simp_rw [LinearEquiv.coe_coe, Module.Dual.pi.IsFaithfulPosMap.sig_apply_sig, add_neg_cancel,
+  simp_rw [LinearEquiv.coe_toLinearMap, Module.Dual.pi.IsFaithfulPosMap.sig_apply_sig,
+      add_neg_cancel,
     Module.Dual.pi.IsFaithfulPosMap.sig_zero, star_star, op_apply, MulOpposite.op_unop]
 
 /-- Linear equivalence between linear maps and tensor products for faithful positive block

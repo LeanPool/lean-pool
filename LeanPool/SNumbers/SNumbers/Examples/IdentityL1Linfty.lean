@@ -68,14 +68,14 @@ abbrev Linf (𝕜 : Type*) [RCLike 𝕜] : Type _ := lp (fun _ : ℕ => 𝕜) �
 `p = 1` (the inclusion `I` below) and for `p = 2` (the inclusion `J₂`). -/
 lemma norm_coe_linf_le_norm {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ 0)
     (f : lp (fun _ : ℕ => 𝕜) p) :
-    ‖(lp.linearMapOfLE 𝕜 (fun _ : ℕ => 𝕜) le_top f : Linf 𝕜)‖ ≤ ‖f‖ := by
+    ‖(lp.inclusionLinearMap 𝕜 (fun _ : ℕ => 𝕜) le_top f : Linf 𝕜)‖ ≤ ‖f‖ := by
   refine lp.norm_le_of_forall_le (norm_nonneg f) (fun i => ?_)
   rw [lp.coe_linearMapOfLE_apply]
   exact lp.norm_apply_le_norm hp f i
 
 /-- The natural inclusion `I : ℓ₁ → ℓ_∞`, a contraction. -/
 noncomputable def incl : L1 𝕜 →L[𝕜] Linf 𝕜 :=
-  LinearMap.mkContinuous (lp.linearMapOfLE 𝕜 (fun _ : ℕ => 𝕜) le_top) 1 (fun f => by
+  LinearMap.mkContinuous (lp.inclusionLinearMap 𝕜 (fun _ : ℕ => 𝕜) le_top) 1 (fun f => by
     rw [one_mul]; exact norm_coe_linf_le_norm (by norm_num) f)
 
 @[simp] lemma incl_apply (f : L1 𝕜) (i : ℕ) :
@@ -167,7 +167,7 @@ lemma half_le_gelfandNumber (n : ℕ) :
     have hx_linf : 1 - 2 * ε' ≤ ‖(incl : L1 𝕜 →L[𝕜] Linf 𝕜) x‖ := by
       have hcoord : ((incl : L1 𝕜 →L[𝕜] Linf 𝕜) d) (φ K) = (1 : 𝕜) := by
         rw [incl_apply, hd_def]
-        simp only [lp.coeFn_sub, Pi.sub_apply, e_apply_self, e_apply_ne hi_ne, sub_zero]
+        simp only [FunLike.coe_sub, Pi.sub_apply, e_apply_self, e_apply_ne hi_ne, sub_zero]
       have h_incl_d : (1 : ℝ) ≤ ‖(incl : L1 𝕜 →L[𝕜] Linf 𝕜) d‖ := by
         have hb := lp.norm_apply_le_norm (show (∞ : ℝ≥0∞) ≠ 0 by simp)
           ((incl : L1 𝕜 →L[𝕜] Linf 𝕜) d) (φ K)
@@ -365,8 +365,8 @@ Hilbert–Schmidt operators on `ℓ₂`, with `‖T₁‖_HS ≤ ‖A‖` and `�
 /-- `‖x‖₂ ≤ ‖x‖₁`, since the cross terms in `(∑ᵢ |xᵢ|)²` are nonnegative:
 `∑ᵢ |xᵢ|² ≤ (∑ᵢ |xᵢ|)²`. -/
 lemma norm_coe_l2_le_norm_l1 (f : L1 𝕜) :
-    ‖(lp.linearMapOfLE 𝕜 (fun _ : ℕ => 𝕜) (by norm_num : (1 : ℝ≥0∞) ≤ 2) f : L2 𝕜)‖ ≤ ‖f‖ := by
-  set g := (lp.linearMapOfLE 𝕜 (fun _ : ℕ => 𝕜) (by norm_num : (1 : ℝ≥0∞) ≤ 2) f : L2 𝕜)
+    ‖(lp.inclusionLinearMap 𝕜 (fun _ : ℕ => 𝕜) (by norm_num : (1 : ℝ≥0∞) ≤ 2) f : L2 𝕜)‖ ≤ ‖f‖ := by
+  set g := (lp.inclusionLinearMap 𝕜 (fun _ : ℕ => 𝕜) (by norm_num : (1 : ℝ≥0∞) ≤ 2) f : L2 𝕜)
     with hg
   have hcoord : ∀ i : ℕ, (g : ℕ → 𝕜) i = f i := by
     intro i
@@ -387,7 +387,7 @@ lemma norm_coe_l2_le_norm_l1 (f : L1 𝕜) :
 
 /-- The norm-one inclusion `J₁ : ℓ₁ → ℓ₂`. -/
 noncomputable def inclL1L2 : L1 𝕜 →L[𝕜] L2 𝕜 :=
-  LinearMap.mkContinuous (lp.linearMapOfLE 𝕜 (fun _ : ℕ => 𝕜)
+  LinearMap.mkContinuous (lp.inclusionLinearMap 𝕜 (fun _ : ℕ => 𝕜)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2)) 1 (fun f => by
     rw [one_mul]; exact norm_coe_l2_le_norm_l1 f)
 
@@ -399,7 +399,7 @@ lemma norm_inclL1L2_le : ‖(inclL1L2 : L1 𝕜 →L[𝕜] L2 𝕜)‖ ≤ 1 :=
 
 /-- The norm-one inclusion `J₂ : ℓ₂ → ℓ_∞`. -/
 noncomputable def inclL2Linf : L2 𝕜 →L[𝕜] Linf 𝕜 :=
-  LinearMap.mkContinuous (lp.linearMapOfLE 𝕜 (fun _ : ℕ => 𝕜) le_top) 1 (fun f => by
+  LinearMap.mkContinuous (lp.inclusionLinearMap 𝕜 (fun _ : ℕ => 𝕜) le_top) 1 (fun f => by
     rw [one_mul]; exact norm_coe_linf_le_norm (by norm_num) f)
 
 @[simp] lemma inclL2Linf_apply (f : L2 𝕜) (i : ℕ) :

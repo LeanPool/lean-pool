@@ -85,7 +85,7 @@ theorem locally_secondCountable_subtype {Z : Type*} [TopologicalSpace Z] {C : Se
     (h : ∀ z ∈ C, ∃ U : Set Z, z ∈ U ∧ IsOpen U ∧ SecondCountableTopology U)
     (q : C) : ∃ W : Set C, q ∈ W ∧ IsOpen W ∧ SecondCountableTopology W := by
   obtain ⟨U, hqU, hUo, hUsc⟩ := h q.1 q.2
-  refine ⟨Subtype.val ⁻¹' U, hqU, hUo.preimage continuous_subtype_val, ?_⟩
+  refine ⟨Subtype.val ⁻¹' U, hqU, hUo.preimage continuous_subtypeVal, ?_⟩
   have := hUsc
   exact (Topology.IsEmbedding.subtypeVal.restrictPreimage U).secondCountableTopology
 
@@ -130,10 +130,10 @@ theorem secondCountable_configY {e : OpenPartialHomeomorph X ℂ}
       (locally_secondCountable_subtype fun z _ ↦
         ConjEtale.locally_secondCountable z)
       (f := fun q : C ↦ ConjEtale.eval q.1)
-      (ConjEtale.continuous_eval.comp continuous_subtype_val) ?_
+      (ConjEtale.continuous_eval.comp continuous_subtypeVal) ?_
     intro q
     obtain ⟨U, hU, hUdisc⟩ := ConjEtale.eval_discrete_fibers hu hYo hYc hwm hwp hne q.1
-    refine ⟨Subtype.val ⁻¹' U, continuous_subtype_val.continuousAt.preimage_mem_nhds hU, ?_⟩
+    refine ⟨Subtype.val ⁻¹' U, continuous_subtypeVal.continuousAt.preimage_mem_nhds hU, ?_⟩
     intro w hw heval
     exact Subtype.ext (hUdisc w.1 hw heval)
   -- descend along the restricted projection
@@ -141,7 +141,7 @@ theorem secondCountable_configY {e : OpenPartialHomeomorph X ℂ}
   set g : C → Y := fun q ↦ ⟨ConjEtale.proj q.1, hCY q⟩ with hg_def
   have hgcont : Continuous g :=
     Continuous.subtype_mk
-      ((ConjEtale.continuous_proj).comp continuous_subtype_val) hCY
+      ((ConjEtale.continuous_proj).comp continuous_subtypeVal) hCY
   have hgsurj : Function.Surjective g := by
     intro y
     obtain ⟨q, hqC, hqy⟩ := ConjEtale.surjOn_proj_connectedComponent hu hYo hYc q₀ y.2
@@ -158,7 +158,7 @@ theorem secondCountable_configY {e : OpenPartialHomeomorph X ℂ}
       · rintro ⟨q, ⟨hqT, hqC⟩, hqy⟩
         exact ⟨⟨q, hqC⟩, hqT, Subtype.ext hqy⟩
     rw [himg]
-    exact (ConjEtale.isOpenMap_proj _ (hT'.inter hCopen)).preimage continuous_subtype_val
+    exact (ConjEtale.isOpenMap_proj _ (hT'.inter hCopen)).preimage continuous_subtypeVal
   exact (show IsOpenQuotientMap g from ⟨hgsurj, hgcont, hgopen⟩).secondCountableTopology
 
 /-- **Radó's theorem**, instance form: a connected Hausdorff Riemann surface is

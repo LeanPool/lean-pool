@@ -342,7 +342,7 @@ theorem counit_comp_mul_comp_rTensor_modAut [QuantumSet A] :
       = Coalgebra.counit ∘ₗ LinearMap.mul' ℂ A ∘ₗ (TensorProduct.comm ℂ _ _).toLinearMap := by
   apply TensorProduct.ext'
   intro x y
-  simp only [LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul, LinearMap.mul'_apply, AlgEquiv.toLinearMap_apply]
   have := counit_mul_modAut_symm' y x 0
   simp_all
@@ -352,7 +352,7 @@ theorem counit_comp_mul_comp_lTensor_modAut [QuantumSet A] :
       = Coalgebra.counit ∘ₗ LinearMap.mul' ℂ A ∘ₗ (TensorProduct.comm ℂ _ _).toLinearMap := by
   apply TensorProduct.ext'
   intro x y
-  simp only [LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul, LinearMap.mul'_apply, AlgEquiv.toLinearMap_apply,
     counit_mul_modAut_symm', neg_add_cancel, ha.modAut_zero, AlgEquiv.one_apply]
 
@@ -528,12 +528,12 @@ theorem _root_.QuantumSet.rTensor_counit_mul_comp_comm_comp_rTensor_comul_unit_e
   ext
   apply ext_inner_left ℂ
   intro
-  simp only [coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     TensorProduct.lid_symm_apply, rTensor_tmul, Algebra.linearMap_apply, map_one,
     AlgEquiv.toLinearMap_apply]
   obtain ⟨α, β, h⟩ := TensorProduct.eq_span (Coalgebra.comul 1 : A ⊗[ℂ] A)
   simp_rw [← h, TensorProduct.sum_tmul, map_sum, inner_sum]
-  simp only [TensorProduct.assoc_tmul, lTensor_tmul, LinearEquiv.coe_coe,
+  simp only [TensorProduct.assoc_tmul, lTensor_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul, TensorProduct.assoc_symm_tmul, rTensor_tmul,
     LinearMap.comp_apply, mul'_apply, ← QuantumSet.inner_eq_counit',
     TensorProduct.lid_tmul, inner_smul_right, ← inner_conj_symm (1 : A),
@@ -558,12 +558,12 @@ theorem _root_.QuantumSet.lTensor_counit_mul_comp_comm_comp_lTensor_comul_unit_e
   ext
   apply ext_inner_left ℂ
   intro
-  simp only [coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     TensorProduct.rid_symm_apply, lTensor_tmul, Algebra.linearMap_apply, map_one,
     AlgEquiv.toLinearMap_apply]
   obtain ⟨α, β, h⟩ := TensorProduct.eq_span (Coalgebra.comul 1 : A ⊗[ℂ] A)
   simp_rw [← h, TensorProduct.tmul_sum, map_sum, inner_sum]
-  simp only [TensorProduct.assoc_tmul, lTensor_tmul, LinearEquiv.coe_coe,
+  simp only [TensorProduct.assoc_tmul, lTensor_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul, TensorProduct.assoc_symm_tmul, rTensor_tmul,
     LinearMap.comp_apply, mul'_apply, ← QuantumSet.inner_eq_counit',
     TensorProduct.rid_tmul, inner_smul_right, ← inner_conj_symm (1 : A),
@@ -600,7 +600,7 @@ lemma _root_.QuantumSet.rTensor_bra_comul_unit_eq_ket_star [hA : QuantumSet A] (
   ext
   apply ext_inner_left ℂ
   intro
-  simp only [coe_comp, LinearEquiv.coe_coe, Function.comp_apply, Algebra.linearMap_apply,
+  simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, Algebra.linearMap_apply,
     map_one, ContinuousLinearMap.coe_coe, ket_apply_apply, one_smul]
   obtain ⟨α, β, h⟩ := TensorProduct.eq_span (Coalgebra.comul 1 : A ⊗[ℂ] A)
   simp_rw [← h, map_sum, inner_sum, rTensor_tmul, ContinuousLinearMap.coe_coe,
@@ -834,7 +834,7 @@ theorem tenSwap_lTensor_comul_one_eq_Psi [QuantumSet A] [QuantumSet B] (f : A �
   intro x y
   rw [TensorProduct.inner_ext_iff']
   intro a b
-  simp only [LinearEquiv.coe_coe, Psi_apply, PsiToFun_apply, tenSwap_Psi_aux_apply,
+  simp only [LinearEquiv.coe_toLinearMap, Psi_apply, PsiToFun_apply, tenSwap_Psi_aux_apply,
     starAlgebra.modAut_zero, AlgEquiv.one_apply]
   obtain ⟨α, β, h⟩ := TensorProduct.eq_span (Coalgebra.comul 1 : A ⊗[ℂ] A)
   rw [← h]
@@ -871,7 +871,7 @@ theorem map_op_comul_one_eq_Psi [QuantumSet A] [QuantumSet B] (f : A →ₗ[ℂ]
   intro x y
   rw [TensorProduct.inner_ext_iff']
   intro a b
-  simp only [LinearEquiv.coe_coe, Psi_apply, PsiToFun_apply, map_op_comul_one_aux_apply,
+  simp only [LinearEquiv.coe_toLinearMap, Psi_apply, PsiToFun_apply, map_op_comul_one_aux_apply,
     starAlgebra.modAut_zero, AlgEquiv.one_apply]
   obtain ⟨α, β, h⟩ := TensorProduct.eq_span (Coalgebra.comul 1 : A ⊗[ℂ] A)
   rw [← h]
@@ -903,7 +903,7 @@ theorem Psi_inv_comp_swap_lTensor_op_comp_comul_eq_rmul [QuantumSet A] :
   ext x y
   apply ext_inner_left ℂ
   intro z
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, Psi_symm_apply]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, Psi_symm_apply]
   obtain ⟨α, β, h⟩ := TensorProduct.eq_span (Coalgebra.comul x : A ⊗[ℂ] A)
   rw [← h]
   simp_rw [map_sum, LinearMap.sum_apply, inner_sum, LinearMap.lTensor_tmul,
@@ -952,7 +952,7 @@ lemma Upsilon_symm_tmul [QuantumSet A] [QuantumSet B] (a : A) (b : B) :
       (rankOne ℂ b (modAut (-k A - 1) (star a))).toLinearMap := by
   rw [Upsilon_symm_apply]
   simp only [LinearEquiv.lTensor_tmul, op_apply,
-    TensorProduct.map_tmul, LinearEquiv.coe_coe, unop_apply, MulOpposite.unop_op,
+    TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap, unop_apply, MulOpposite.unop_op,
     TensorProduct.comm_tmul, QuantumSet.PsiInvFun_apply, starAlgebra.modAut_zero, neg_zero]
   ring_nf
   rfl
@@ -974,14 +974,15 @@ lemma rmulMapLmul_apply_Upsilon_eq [QuantumSet A] [QuantumSet B] (x : A →ₗ[�
   rw [TensorProduct.inner_ext_iff', rmulMapLmul_apply_Upsilon_aux_apply]
   intro c d
   obtain ⟨α, β, h⟩ := TensorProduct.eq_span (Coalgebra.comul a : A ⊗[ℂ] A)
-  simp_rw [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.trans_apply,
+  simp_rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      LinearEquiv.trans_apply,
     Psi_apply, LinearEquiv.TensorProduct.map_apply, LinearMap.rTensor_tmul,
     PsiToFun_apply, TensorProduct.comm_tmul,
     TensorProduct.map_tmul, ← h, map_sum, TensorProduct.sum_tmul,
     map_sum, sum_inner]
   simp only [LinearMap.lTensor_tmul, ContinuousLinearMap.coe_coe, rankOne_apply_apply_apply,
     TensorProduct.tmul_smul, starAlgebra.modAut_star, neg_add_rev,
-    LinearEquiv.coe_coe, unop_apply, MulOpposite.unop_op, starAlgebra.modAut_zero,
+    LinearEquiv.coe_toLinearMap, unop_apply, MulOpposite.unop_op, starAlgebra.modAut_zero,
     AlgEquiv.one_apply, op_apply, LinearEquiv.lTensor_tmul,
     ← TensorProduct.smul_tmul', map_smul, inner_smul_left, inner_conj_symm,
     TensorProduct.assoc_tmul, TensorProduct.inner_tmul]

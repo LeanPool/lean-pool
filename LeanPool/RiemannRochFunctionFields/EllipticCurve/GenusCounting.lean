@@ -127,7 +127,7 @@ lemma yCoord_order_at_infinity :
       refine (V.map_add _ _).trans (max_le ?_ ?_)
       · refine (V.map_add _ _).trans (max_le ?_ ?_)
         · rw [map_pow]
-          exact (pow_le_pow_left' hy_le 2).trans_eq (by rw [← WithZero.exp_nsmul]; norm_num)
+          exact (pow_le_pow_left hy_le 2).trans_eq (by rw [← WithZero.exp_nsmul]; norm_num)
         · rw [map_mul, map_mul, hvx]
           calc
             V (algebraMap k K W.a₁) * WithZero.exp 2 * V y

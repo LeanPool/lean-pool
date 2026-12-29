@@ -4282,7 +4282,7 @@ private theorem valuation_root_le_of_monic_coefficient_bound
           mul_le_mul_of_nonneg_right (hcoefficients i) zero_le
         _ ≤ bound * valuation root ^ (h - 1) := by
           apply mul_le_mul_of_nonneg_left _ zero_le
-          apply pow_le_pow_right' (le_of_lt hrootOne)
+          apply pow_le_pow_right (le_of_lt hrootOne)
           have hi := i.isLt
           omega
     have hleading :
@@ -4902,7 +4902,7 @@ private theorem valuation_highPower_separation_of_place_inverse_le
     (valuation place ^ exponent)⁻¹ =
         ((valuation place)⁻¹) ^ exponent := by rw [inv_pow]
     _ ≤ (valuation root ^ rank) ^ exponent :=
-      pow_le_pow_left' hseparation exponent
+      pow_le_pow_left hseparation exponent
     _ < (valuation root ^ rank) ^ exponent * valuation root := by
       have hpow : 0 < (valuation root ^ rank) ^ exponent :=
         pow_pos (pow_pos hpositive _) _
@@ -5318,9 +5318,9 @@ theorem valuation_inverseTransposeVandermonde_le_place_inv_pow
       v (roots c ^ r.val) = v (roots c) ^ r.val :=
         v.map_pow (roots c) r.val
       _ ≤ ((p ^ A)⁻¹) ^ r.val :=
-        pow_le_pow_left' (hroots c) r.val
+        pow_le_pow_left (hroots c) r.val
       _ ≤ ((p ^ A)⁻¹) ^ h :=
-        pow_le_pow_right' hbase (Nat.le_of_lt r.isLt)
+        pow_le_pow_right hbase (Nat.le_of_lt r.isLt)
       _ = (p ^ (A * h))⁻¹ := by
         rw [inv_pow, ← pow_mul]
   calc

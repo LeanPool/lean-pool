@@ -4446,7 +4446,7 @@ private theorem support_eq_empty_of_low_moments_eq_zero {K : Type*} [Field K]
   classical
   by_contra hnonempty
   obtain ⟨j, hj, hne⟩ := exists_nonzero_supportMoment support
-    (Finset.nonempty_iff_ne_empty.mpr hnonempty)
+    (Finset.ne_empty_iff_nonempty.mp hnonempty)
   exact hne (hmoments j hj)
 
 private theorem supportMoment_symmDiff {K : Type*} [Field K] [CharP K 2]

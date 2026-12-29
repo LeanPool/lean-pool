@@ -2211,7 +2211,7 @@ theorem pdfGreedyCeilingHorizon_pow_le_exp
     (1 - τ) ^ T ≤ Real.exp (-τ) ^ T := by
       exact pow_le_pow_left₀ base_nonnegative base_le T
     _ = Real.exp (-τ * (T : ℝ)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ac_rfl
     _ ≤ Real.exp (-d * (n : ℝ)) := Real.exp_le_exp.mpr exponent

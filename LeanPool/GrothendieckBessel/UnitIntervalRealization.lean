@@ -59,7 +59,7 @@ theorem unitIntervalRealizedCoordinate_aestronglyMeasurable
   have hcoord : Measurable fun x : I => ((g x j : ClosedComplexUnitDisk) : ℂ) := by
     measurability
   have hext : Measurable (unitIntervalRealizedCoordinate g j) := by
-    exact unitInterval.measurableEmbedding_coe.measurable_extend hcoord measurable_const
+    exact unitInterval.measurableEmbedding_subtypeVal.measurable_extend hcoord measurable_const
   exact hext.aestronglyMeasurable
 
 theorem unitIntervalRealizedCoordinate_bound
@@ -84,8 +84,8 @@ theorem unitIntervalRealizedCoordinate_moment
         (unitIntervalRealizedCoordinate g k) =
       ∫ x, diskMomentBCF j k x
         ∂(ν : Measure (ClosedComplexUnitDiskProduct J)) := by
-  have hcoe := unitInterval.measurePreserving_coe.integral_comp
-    unitInterval.measurableEmbedding_coe
+  have hcoe := unitInterval.measurePreserving_subtypeVal.integral_comp
+    unitInterval.measurableEmbedding_subtypeVal
     (fun t : ℝ => unitIntervalRealizedCoordinate g j t *
       star (unitIntervalRealizedCoordinate g k t))
   unfold l2InnerOn

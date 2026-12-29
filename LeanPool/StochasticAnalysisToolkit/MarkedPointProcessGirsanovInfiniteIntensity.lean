@@ -706,7 +706,7 @@ private theorem lintegral_mul_lintegral_eq_of_le_one [IsProbabilityMeasure P] [S
         rw [← hbox n hn ω, ← lintegral_const_mul _ (hφH ω), ← lintegral_add_left hφg]
         refine lintegral_congr fun x => ?_
         have hle1 : (s k : ℝ≥0∞) * H ((x.1, ω), x.2) ≤ 1 :=
-          mul_le_one' (by exact_mod_cast hs1.le) (hH1 _)
+          mul_le_one (by exact_mod_cast hs1.le) (hH1 _)
         simp only [hgdef]
         calc φ ((x.1, ω), x.2) = φ ((x.1, ω), x.2) *
             ((1 - s k * H ((x.1, ω), x.2)) + s k * H ((x.1, ω), x.2)) := by

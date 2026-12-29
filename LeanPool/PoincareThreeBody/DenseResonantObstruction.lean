@@ -36,7 +36,7 @@ theorem resonantInteriorPositiveActions_dense (eccentricity : ℝ) :
   have hopen : IsOpen
       {candidate : PositiveAction |
         candidate.1 ^ 2 * (1 + eccentricity) < 1} := by
-    exact isOpen_lt ((continuous_subtype_val.pow 2).mul continuous_const)
+    exact isOpen_lt ((continuous_subtypeVal.pow 2).mul continuous_const)
       continuous_const
   have hclosure :=
     resonantPositiveActions_dense.open_subset_closure_inter hopen haction
@@ -72,7 +72,7 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferentialAtEccentricity_eq_z
       (leadingActionDifferentialAtEccentricity F eccentricity action) = 0 := by
   apply wedge_eq_zero_of_dense_resonances
     (resonantInteriorPositiveActions_dense eccentricity)
-    (continuous_delaunayFrequencyOnPositive.comp continuous_subtype_val)
+    (continuous_delaunayFrequencyOnPositive.comp continuous_subtypeVal)
     (IsJointlyAnalytic.continuous_leadingActionDifferentialAtEccentricity
       hδ hanalytic heccentricity heccentricityOne)
   intro resonant hresonant

@@ -78,7 +78,7 @@ theorem gpt_rel2 (s : Fin ℓ → ℕ) (j : Fin d1) :
     map_prod, map_pow, (D _).hα, Prod.snd_sum, Prod.smul_snd, Finset.sum_apply, Pi.smul_apply,
     smul_eq_mul, Complex.exp_sum]
   refine Finset.prod_congr rfl fun i _ => ?_
-  rw [Complex.exp_nat_mul]
+  rw [Complex.exp_natCast_mul]
 
 theorem gpt_zero : gpt D 0 = GPt.zero := by
   simp [gpt, GPt.zero]

@@ -180,7 +180,7 @@ theorem eq_and_dvd_of_infinite (n : ℕ) (hn : 0 < n) (h : (sigma K n).Infinite)
   have hbound : ∀ L : sigma K n,
       1 / (q K : ℝ≥0∞) ^ (n * t) ≤ 1 / (q K : ℝ≥0∞) ^ c L.1 := fun L => by
     rw [one_div, one_div]
-    exact ENNReal.inv_le_inv.mpr (pow_le_pow_right'
+    exact ENNReal.inv_le_inv.mpr (pow_le_pow_right
       (by exact_mod_cast (one_lt_q K).le) (c_le_of_mem_sigma K n t hn ht.symm L.1 L.2))
   have htop : ∑' _ : sigma K n, 1 / (q K : ℝ≥0∞) ^ (n * t) = ⊤ :=
     ENNReal.tsum_const_eq_top_of_ne_zero (by

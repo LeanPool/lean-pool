@@ -123,7 +123,7 @@ instance : Countable Hollom := .of_equiv (ℕ × ℕ × ℕ) toHollom
 /--
 The ordering on ℕ³ which is used to define Hollom's example P₅
 -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 inductive HollomOrder : ℕ × ℕ × ℕ → ℕ × ℕ × ℕ → Prop
   | twice {x y n u v m : ℕ} : m + 2 ≤ n → HollomOrder (x, y, n) (u, v, m)
   | within {x y u v m : ℕ} : x ≤ u → y ≤ v → HollomOrder (x, y, m) (u, v, m)

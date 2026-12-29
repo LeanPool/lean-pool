@@ -16,7 +16,7 @@ public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 
 import TauCeti.Analysis.SpecialFunctions.Hermite.Orthogonality
 import TauCeti.MeasureTheory.Function.Lp.Norm
-import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 import TauCeti.Probability.Distributions.Gaussian.Mehler
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 import TauCeti.RingTheory.Polynomial.Hermite.Real
@@ -251,7 +251,7 @@ private lemma integral_correlated_hermite_inner {ρ : ℝ} (hρ : ρ ∈ Set.Icc
       rw [show -2 * t = -t + -t by ring, Real.exp_add, hexp_t, sq]
     have hm := (mehler_aeval_hermite_pair n ht).1 z
     rw [TauCeti.Probability.mehler_def, hexp_t, hexp_2t] at hm
-    rw [hm, show -(n : ℝ) * t = (n : ℕ) * (-t) by ring, Real.exp_nat_mul, hexp_t]
+    rw [hm, show -(n : ℝ) * t = (n : ℕ) * (-t) by ring, Real.exp_natCast_mul, hexp_t]
   rcases lt_trichotomy ρ 0 with hneg | rfl | hpos
   · have hr0 : 0 < -ρ := neg_pos.mpr hneg
     have hr1 : -ρ ≤ 1 := by linarith [hρ.1]

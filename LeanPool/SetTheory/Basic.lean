@@ -285,7 +285,7 @@ lemma lt_iff_le_and_exists {x y : M} : x < y ↔ x ≤ y ∧ ∃ z ∈ y, z ∉ 
 @[toZFSet_simps] lemma ToZFSet.lt (x y : M) : x < y ↔ ⇓x < ⇓y := by
   simp only [lt_iff_le_and_ne, toZFSet_simps]
 
-attribute [formula_builder_pre, formula_builder] Set.mem_setOf_eq
+attribute [formula_builder_pre, formula_builder] Set.mem_ofPred_eq
 /-- The `IsSet` declaration. -/
 @[formula_builder_pre] def IsSet (C : Set M) := ∃! x : M, ∀ y, y ∈ x ↔ y ∈ C
 

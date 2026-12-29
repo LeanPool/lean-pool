@@ -1547,7 +1547,7 @@ private theorem quadratic_conj_isFLinear_or_lines {F : Type*} [Field F] [Fintype
       have h1 := Set.ncard_sdiff_add_ncard_of_subset (show F_idx ⊆ D from fun _ h => h.1)
       have h2 := Set.ncard_sdiff_add_ncard_of_subset (show E ⊆ D' from fun _ h => h.1)
       omega
-    obtain ⟨m₀_F, hm₀_F⟩ := Set.nonempty_iff_ne_empty.mpr hF_empty
+    obtain ⟨m₀_F, hm₀_F⟩ := Set.ne_empty_iff_nonempty.mp hF_empty
     have hE_pos : 0 < E.ncard := by
       rw [hEF_card]
       exact (Set.ncard_pos (Set.toFinite F_idx)).mpr ⟨m₀_F, hm₀_F⟩

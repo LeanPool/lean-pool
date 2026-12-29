@@ -171,7 +171,7 @@ theorem eq_zero_of_mem_pointIdeal_pow_of_totalDegree_lt {a : Fin k → K} {m : �
   rw [mem_pow_idealOfVars_iff] at hg'
   have h0 : g' = 0 := by
     by_contra hne
-    obtain ⟨α, hα⟩ := Finset.nonempty_iff_ne_empty.mpr (mt support_eq_empty.mp hne)
+    obtain ⟨α, hα⟩ := Finset.ne_empty_iff_nonempty.mp (mt support_eq_empty.mp hne)
     have h1 := hg' α hα
     have h2 : α.degree ≤ g'.totalDegree := le_totalDegree hα
     rw [RingHom.coe_coe] at hdeg

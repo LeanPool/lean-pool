@@ -177,7 +177,7 @@ theorem cp_ge {φ : V → V → H} (hH : HostHyp B N φ) (I : ℤ)
     split_ifs with hRe
     · rw [hRe, Finset.card_empty, add_zero] at hsplit
       rw [← hsplit, ← w_add_two_j B]
-    · obtain ⟨h, hh⟩ : ∃ h, h ∈ Q.toRight := Finset.nonempty_iff_ne_empty.mpr hRe
+    · obtain ⟨h, hh⟩ : ∃ h, h ∈ Q.toRight := Finset.ne_empty_iff_nonempty.mp hRe
       have hR1 : Q.toRight.card = 1 := le_antisymm hR (Finset.card_pos.mpr ⟨h, hh⟩)
       have hpal : ∀ x ∈ Q.toLeft, x ∈ N h := fun x hx =>
         (hostGraph_inl_inr N x h).mp ((hP.isClq hQ).2 _ (Finset.mem_toLeft.mp hx) _

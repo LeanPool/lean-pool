@@ -50,7 +50,8 @@ theorem atCount_isProbabilityMass (n : ℕ) {p : ℝ} (hp : 0 ≤ p) (hp₁ : p 
     IsProbabilityMass (atCount n p) := by
   constructor
   · intro x
-    simp only [atCount, lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+    simp only [atCount, lp.coeFn_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
+        smul_eq_mul]
     exact Finset.sum_nonneg fun w _ ↦ mul_nonneg (independentWeight_nonneg hp hp₁ _)
       ((atom_isProbabilityMass _).1 x)
   · simp only [atCount, map_sum, map_smul, total_atom, smul_eq_mul, mul_one, sum_independentWeight]

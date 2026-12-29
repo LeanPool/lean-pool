@@ -75,7 +75,7 @@ theorem pseudoInvOU_wienerChaosProj (n : ℕ) (F : Lp ℝ 2 γ^[ι]) :
         rw [mem_multiIndexFiber_iff, ← multiIndexDeg_apply]; exact h0
       rw [ite_eq_right h0, ite_eq_right ha, mul_zero]
   · rw [ite_eq_right hn, gaussianHermitePiBasis_repr_pseudoInvOU,
-      gaussianHermitePiBasis_repr_wienerChaosProj, map_smul, lp.coeFn_smul, Pi.smul_apply,
+      gaussianHermitePiBasis_repr_wienerChaosProj, map_smul, FunLike.coe_smul, Pi.smul_apply,
       smul_eq_mul, gaussianHermitePiBasis_repr_wienerChaosProj]
     by_cases ha : a ∈ multiIndexFiber ι n
     · have hdeg : multiIndexDeg a = n := by

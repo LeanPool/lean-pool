@@ -99,7 +99,7 @@ theorem pointGap_attained (s : ℝ≥0) :
     ∃ z : Circle, pointGap s = ‖physicalOne s z‖ ∧
       ∀ v : Circle, pointGap s ≤ ‖physicalOne s v‖ := by
   have hc : Continuous (fun z : Circle ↦ ‖physicalOne s z‖) :=
-    ((physicalOne_continuous s).comp continuous_subtype_val).norm
+    ((physicalOne_continuous s).comp continuous_subtypeVal).norm
   obtain ⟨z, _, hz⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty hc.continuousOn
   have hl : IsLeast (Set.range fun z : Circle ↦ ‖physicalOne s z‖) ‖physicalOne s z‖ := by
     refine ⟨⟨z, rfl⟩, ?_⟩

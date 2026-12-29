@@ -882,12 +882,12 @@ lemma dirichletKernel_mul_sin (N : ℕ) (s : ℝ) :
     rw [← Complex.exp_add, ← add_mul, ← Complex.ofReal_add, add_neg_cancel, Complex.ofReal_zero,
       zero_mul, Complex.exp_zero]
   have hu : ∀ m : ℕ, Complex.exp ((m * (π * s) : ℝ) * Complex.I) = u ^ m := fun m => by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring
   have hv : ∀ m : ℕ, Complex.exp ((-(m * (π * s)) : ℝ) * Complex.I) = v ^ m := fun m => by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -971,12 +971,12 @@ def trigSubmodule : Submodule ℂ C(AddCircle (1 : ℝ), ℂ) where
     refine ⟨max K₁ K₂, fun N hN x => ?_⟩
     have hF : Continuous fun t : ℝ => F t := F.continuous.comp continuous_quotient_mk'
     have hG : Continuous fun t : ℝ => G t := G.continuous.comp continuous_quotient_mk'
-    simp only [ContinuousMap.add_apply]
+    simp only [add_apply]
     rw [fourierPartialSum_add hF hG, h₁ N (le_of_max_le_left hN), h₂ N (le_of_max_le_right hN)]
   smul_mem' := by
     rintro c F ⟨K, h⟩
     refine ⟨K, fun N hN x => ?_⟩
-    simp only [ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
     rw [fourierPartialSum_smul, h N hN]
 
 lemma fourier_mem_trigSubmodule (k : ℤ) : fourier k ∈ trigSubmodule := by

@@ -1483,7 +1483,7 @@ lemma ker_cfc_le_ker_on_set
           inner ℂ (A.H.eigenvectorBasis i) (∑ j, (f (A.H.eigenvalues j) : ℂ) • inner ℂ
           (A.H.eigenvectorBasis j) x • A.H.eigenvectorBasis j) := by
         simp only [Complex.real_smul, Complex.coe_smul, CStarModule.inner_sum_right,
-          CStarModule.inner_smul_right_real, CStarModule.inner_op_smul_right,
+          CStarModule.inner_smul_right_real, CStarModule.inner_smul_right,
           orthonormal_iff_ite.mp (A.H.eigenvectorBasis.orthonormal), mul_ite, mul_one, mul_zero,
           smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
       rw [h_inner_zero_coeff_i, h_inner_zero_expansion]

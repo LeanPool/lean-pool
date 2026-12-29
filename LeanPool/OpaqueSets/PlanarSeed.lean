@@ -50,7 +50,7 @@ theorem segment_eVariation (a b : Space 2) :
   apply le_antisymm
   · have h := hLip.lipschitzOnWith.comp_eVariationOn_le
       (g := (id : ℝ → ℝ)) (s := Icc 0 1) (mapsTo_univ _ _)
-    simpa only [Function.comp_id, hid, mul_one, edist_nndist] using h
+    simpa only [Function.comp_id, hid, mul_one, eDist_nnDist] using h
   · have h := eVariationOn.edist_le (f := (AffineMap.lineMap a b : ℝ → Space 2))
       (show (0 : ℝ) ∈ Icc 0 1 from ⟨le_rfl, zero_le_one⟩)
       (show (1 : ℝ) ∈ Icc 0 1 from ⟨zero_le_one, le_rfl⟩)

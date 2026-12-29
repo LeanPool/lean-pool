@@ -412,7 +412,7 @@ theorem toGameForm_eq_zero_iff {hack : Hackenbush V} :
   · intro h
     contrapose! h
     obtain ⟨e, he⟩ : ∃ e : Sym2 V, e ∈ hack.graph.edgeSet := by
-      refine Set.nonempty_iff_ne_empty.mpr fun h' => h <| ?_
+      refine Set.ne_empty_iff_nonempty.mp fun h' => h <| ?_
       simp_all
     intro h
     have := toGameForm_remove_mem_moves he
@@ -611,7 +611,7 @@ theorem hasStride_groundCount (hack : Hackenbush V) (p : Player) :
         ⟨hack.groundCount p - 1, Eq.symm (Nat.succ_pred_eq_of_ne_zero h_groundCount)⟩
       rw [hk]
       have ⟨e₀, he₀_filt⟩ : (hack.groundEdges p).Nonempty := by
-        rw [Finset.nonempty_iff_ne_empty]
+        rw [← Finset.ne_empty_iff_nonempty]
         intro hempty
         simp only [groundCount, hempty, Finset.card_empty, Nat.zero_ne_add_one] at hk
       simp only [groundEdges, Finset.mem_filter, mem_edgeFinset] at he₀_filt
@@ -650,7 +650,7 @@ theorem hasStride_groundCount (hack : Hackenbush V) (p : Player) :
         exact ⟨le_refl _, ih_remove e he p⟩
       · -- (v): Opponent best response
         intro hne
-        obtain ⟨g', hg'⟩ := Set.nonempty_iff_ne_empty.mpr hne
+        obtain ⟨g', hg'⟩ := Set.ne_empty_iff_nonempty.mp hne
         obtain ⟨e, he, hc, rfl⟩ := mem_moves_toGameForm_iff.mp hg'
         use (hack.remove e).toGameForm, mem_moves_toGameForm_iff.mpr ⟨e, he, hc, rfl⟩
         have hgc_eq : (hack.remove e).groundCount p = k + 1 := by

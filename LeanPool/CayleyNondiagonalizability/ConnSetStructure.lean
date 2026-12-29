@@ -457,7 +457,7 @@ lemma sum_connSet_eq (hq : Fintype.card F % 4 = 3)
           _ = 1⁻¹ * x ^ (1 : ℤ) := by rw [hx3]
           _ = x ^ (1 : ℤ) := by simp
       rw [hm2]
-    rw [hC_eq, hS2, hS3, Finset.union_idempotent, Finset.union_idempotent]
+    rw [hC_eq, hS2, hS3, Finset.union_self, Finset.union_self]
     exact Finset.sum_image hinj1
   · simp only [h3, ↓reduceIte, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
     have hd12 : Disjoint S1 S2 := by

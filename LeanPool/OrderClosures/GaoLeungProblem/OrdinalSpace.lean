@@ -39,7 +39,7 @@ noncomputable def ordinalProjection (ξ : Ordinal.{u}) (ζ : GaoIndex ξ) :
   continuous_toFun := by
     exact (continuous_of_discreteTopology :
       Continuous (fun b : Bool ↦ if b then (1 : ℝ) else 0)).comp
-        ((continuous_apply ζ).comp continuous_subtype_val)
+        ((continuous_apply ζ).comp continuous_subtypeVal)
 
 /-- Extracts finitely many Cantor-cube coordinates controlling a continuous
 real map; used to prove the incomparable-projection infimum formula. -/

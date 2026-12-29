@@ -1316,12 +1316,12 @@ def unitPole (U : E →L[ℂ] E) : Set (spectrum ℂ U) :=
 omit [CompleteSpace E] in
 private theorem unitPole_measurable (U : E →L[ℂ] E) :
     MeasurableSet (unitPole U) := by
-  exact measurableSet_singleton (1 : ℂ) |>.preimage measurable_subtype_coe
+  exact measurableSet_singleton (1 : ℂ) |>.preimage measurable_subtypeVal
 
 private noncomputable def distanceToOneSq (U : E →L[ℂ] E) :
     C_c(spectrum ℂ U, ℝ) where
   toFun z := ‖(z : ℂ) - 1‖ ^ 2
-  continuous_toFun := ((continuous_subtype_val.sub continuous_const).norm.pow 2)
+  continuous_toFun := ((continuous_subtypeVal.sub continuous_const).norm.pow 2)
   hasCompactSupport' := HasCompactSupport.of_compactSpace _
 
 private noncomputable def distanceToOneSqComplex (U : E →L[ℂ] E) :
@@ -1517,7 +1517,7 @@ private theorem cayleyCoordinate_inverseCayleyCoordinate
 noncomputable def inverseCayleyPVM
     (U : E →L[ℂ] E) (hU : IsStarNormal U) : PVM E :=
   normalCfcPVM U hU (fun z => inverseCayleyCoordinate z)
-    (by exact inverseCayleyCoordinate_measurable.comp measurable_subtype_coe)
+    (by exact inverseCayleyCoordinate_measurable.comp measurable_subtypeVal)
 
 private theorem normalCfcScalarMeasure_unitPole_eq_zero
     (U : E →L[ℂ] E) (hU : IsStarNormal U)
@@ -1578,7 +1578,7 @@ theorem inverseCayleyPVM_integral_cayleyCoordinate
       rw [hgEq]
       exact integral_map
         (inverseCayleyCoordinate_measurable.comp
-          measurable_subtype_coe).aemeasurable
+          measurable_subtypeVal).aemeasurable
         cayleyCoordinate_measurable.aestronglyMeasurable
     _ = ∫ z, (z : ℂ) ∂mu := by
       apply integral_congr_ae

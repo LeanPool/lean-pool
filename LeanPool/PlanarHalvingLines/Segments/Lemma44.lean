@@ -347,7 +347,7 @@ theorem exists_heavy_fine (j r : ℕ) (c : ℤ) (G : Finset Ω)
   refine ⟨v, ?_, hv, ?_⟩
   · rw [hS, mem_Ico] at hvS
     exact int_div_eq_of_bounds hDpos hvS.1 hvS.2
-  · rw [nonempty_iff_ne_empty]
+  · rw [← ne_empty_iff_nonempty]
     intro he
     rw [he, show T.mass ∅ = 0 by simp [mass], mul_zero] at hv
     linarith

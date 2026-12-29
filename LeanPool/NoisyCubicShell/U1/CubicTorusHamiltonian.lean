@@ -69,7 +69,7 @@ theorem torusBoltzmann_eq_weight (N : ℕ) [NeZero N] (J β : ℝ) (q : TorusSpi
         (2 * β * J * (Fintype.card (TorusSite N) : ℝ)) +
           (torusSyndromeMass N (torusSyndrome N q) : ℝ) * (-2 * β * J)
       by ring]
-  rw [Real.exp_add, Real.exp_nat_mul]
+  rw [Real.exp_add, Real.exp_natCast_mul]
   rfl
 
 /-- The original finite Gibbs law is exactly the syndrome-weight law with activity

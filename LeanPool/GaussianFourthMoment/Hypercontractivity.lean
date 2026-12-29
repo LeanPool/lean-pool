@@ -24,7 +24,7 @@ import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import TauCeti.Analysis.MvPolynomial.Jacobian
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 import TauCeti.Probability.Distributions.Chi.Moments
-import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Uniform.Sphere.Moments
 

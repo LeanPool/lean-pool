@@ -272,7 +272,7 @@ theorem ker_aeval_le_stableSubspace (A : E →L[ℝ] E) {q : ℝ[X]}
   intro v hv
   have hK : ∀ x ∈ LinearMap.ker (aeval (A : E →ₗ[ℝ] E) q), A x ∈ _ :=
     fun _ hx ↦ map_mem_ker_aeval A q hx
-  have ht := (continuous_subtype_val.tendsto 0).comp
+  have ht := (continuous_subtypeVal.tendsto 0).comp
     (tendsto_pow_apply_of_aeval_eq_zero _ (aeval_restrict_eq_zero hK le_rfl) hq ⟨v, hv⟩)
   refine mem_stableSubspace.2 ?_
   simpa only [Function.comp_def, Submodule.coe_zero, coe_restrict_pow_apply] using ht
@@ -308,7 +308,7 @@ theorem ker_aeval_le_unstableSubspace (A : E →L[ℝ] E) {q : ℝ[X]}
   let e := LinearEquiv.ofInjectiveEndo (Ak : K →ₗ[ℝ] K) hinj
   have hrev := e.aeval_symm_reverse_eq_zero hAk
   let T := e.toContinuousLinearEquiv
-  have ht := (continuous_subtype_val.tendsto 0).comp
+  have ht := (continuous_subtypeVal.tendsto 0).comp
     (tendsto_pow_apply_of_aeval_eq_zero (T.symm : K →L[ℝ] K) hrev
       (fun μ hμ ↦ norm_lt_one_of_aeval_reverse_eq_zero hq hμ) ⟨v, hv⟩)
   -- `n ↦ T⁻ⁿ v` is a backward orbit of `v` tending to `0`

@@ -14,7 +14,7 @@ https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baea
 public import LeanPool.GaussianFourthMoment.ObservableGrowth
 public import Mathlib.Probability.Distributions.Gaussian.Real
 
-import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 
 /-!
 # Products of centered Gaussian measures and integration by parts

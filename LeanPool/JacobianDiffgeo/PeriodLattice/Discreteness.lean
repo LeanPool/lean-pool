@@ -469,7 +469,7 @@ theorem discreteTopology_periodSubgroup (hupgrade : DiscretenessHyp X) :
     obtain ⟨W, hWmem, hWiso⟩ := exists_isolating_nhds_periodSubgroup hg1 hupgrade
     rw [discreteTopology_iff_isOpen_singleton_zero]
     have hUopen : IsOpen ((Subtype.val : periodSubgroup X → Fin (genus X) → ℂ) ⁻¹' interior W) :=
-      isOpen_interior.preimage continuous_subtype_val
+      isOpen_interior.preimage continuous_subtypeVal
     have hseteq : (Subtype.val : periodSubgroup X → Fin (genus X) → ℂ) ⁻¹' interior W
         = ({0} : Set (periodSubgroup X)) := by
       ext t

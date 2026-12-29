@@ -116,7 +116,7 @@ theorem missingBitEnvelope_polynomial (ρ a : ℝ) (hρ : 0 ≤ ρ) (hs : ρ < 1
     linarith
   have hb : 2 * Real.exp (-a * (K : ℝ)) ≤ r ^ (4 * k + 2) :=
     by
-    rw [mul_comm (-a), Real.exp_nat_mul]
+    rw [mul_comm (-a), Real.exp_natCast_mul]
     linarith only [hK']
   obtain ⟨B, hB⟩ := exists_pow_lt_of_lt_one (pow_pos hr (2 * k + 1)) hs
   let T := 3 * B + 4

@@ -617,7 +617,7 @@ private lemma etaCoeff_5_universal (J : ℕ) : etaCoeff 5 J < 4 / (10 : ℝ) ^ 1
     -- Step 1: Pointwise bound exp(-m²) ≤ r^m for m ≥ 5 (since m² ≥ 5m)
     have h_pw : ∀ m ∈ Finset.Icc 5 J, Real.exp (-(m : ℝ) ^ 2) ≤ r ^ m := by
       intro m hm; simp only [Finset.mem_Icc] at hm
-      rw [hr_def, ← Real.exp_nat_mul]; apply Real.exp_le_exp.mpr
+      rw [hr_def, ← Real.exp_natCast_mul]; apply Real.exp_le_exp.mpr
       have hm5 : (5 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm.1
       have hm0 : (0 : ℝ) ≤ (m : ℝ) := by linarith only [hr_pos, hr_le, hm5]
       -- Need: -(m:ℝ)² ≤ ↑m * (-5), i.e., 5*m ≤ m² (since m ≥ 5)

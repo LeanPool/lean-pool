@@ -165,7 +165,7 @@ theorem deg_T_sum (m : ℕ+) :
     intro hn
     rw [show (⟨1, hn⟩ : ℕ+) = (1 : ℕ+) from rfl, deg_T_sum_one]
     simp only [PNat.val_ofNat, ArithmeticFunction.sigma_one, Nat.cast_one]
-  | @prime_pow p k hp hk =>
+  | @Nat.multiplicity_prime_pow p k hp hk =>
     intro hn
     rw [deg_T_sum_prime_pow p hp k]; simp only [ArithmeticFunction.sigma_one_apply]
     simp_all only [PNat.mk_coe, Nat.sum_divisors_prime_pow, Nat.cast_sum, Nat.cast_pow]

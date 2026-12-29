@@ -263,13 +263,13 @@ theorem continuous_laplaceUpperBarrier (hCbdd : Bornology.IsBounded C)
   have hPc := isCompact_exteriorSphereParams hCbdd (n := n) R
   have : CompactSpace (exteriorSphereParams C R) := isCompact_iff_compactSpace.mp hPc
   have h1 : Continuous fun q : Point n × exteriorSphereParams C R => g q.2.1.1 :=
-    hgc.comp_continuous (continuous_fst.comp (continuous_subtype_val.comp continuous_snd))
+    hgc.comp_continuous (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd))
       fun q => frontier_subset_closure q.2.2.1
   have h2 : Continuous fun q : Point n × exteriorSphereParams C R =>
       laplaceBarrierProfile (laplaceBarrierRate n R) R q.2.1 q.1 :=
     Continuous.laplaceBarrierProfile _ R
       (f := fun q : Point n × exteriorSphereParams C R => q.2.1) (h := fun q => q.1)
-      (continuous_subtype_val.comp continuous_snd) continuous_fst
+      (continuous_subtypeVal.comp continuous_snd) continuous_fst
   have hf : Continuous fun q : Point n × exteriorSphereParams C R =>
       laplaceBarrierBranch R A g q.2.1 q.1 :=
     h1.add (continuous_const.mul h2)

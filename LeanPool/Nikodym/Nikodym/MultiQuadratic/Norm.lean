@@ -52,7 +52,7 @@ theorem repr_eq_zero_of_conj_eq (hr1 : ∀ j, 1 < r j) (hsq : ∀ j, Squarefree 
     (monoBasis hr1 hsq hcop).repr y S = 0 := by
   obtain ⟨c, hc⟩ := exists_repr r y
   subst hc
-  obtain ⟨j, hj⟩ := nonempty_iff_ne_empty.2 hS
+  obtain ⟨j, hj⟩ := ne_empty_iff_nonempty.1 hS
   set δ : Fin m → ℤˣ := Pi.mulSingle j (-1) with hδdef
   have hδ : sgn δ S = -1 := by
     rw [sgn, ← mul_prod_erase S _ hj, prod_eq_one fun x hx ↦ ?_]

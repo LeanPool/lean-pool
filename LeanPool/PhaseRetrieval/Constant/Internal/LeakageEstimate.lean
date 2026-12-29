@@ -970,7 +970,7 @@ private lemma exp_neg_25_lt : Real.exp (-25 : ℝ) < 14 / 10 ^ 12 := by
     simp only [Finset.sum_range_succ, Finset.sum_range_zero] at this
     norm_num at this ⊢; linarith only [this]
   rw [show (-25 : ℝ) = (5 : ℕ) * (-5 : ℝ) from by norm_num,
-      Real.exp_nat_mul, Real.exp_neg, inv_pow]
+      Real.exp_natCast_mul, Real.exp_neg, inv_pow]
   calc (Real.exp 5 ^ 5)⁻¹
       ≤ ((1484 / 10 : ℝ) ^ 5)⁻¹ :=
         inv_anti₀ (by positivity) (pow_le_pow_left₀ (by norm_num) h5 5)
@@ -982,7 +982,7 @@ private lemma exp_neg_36_lt : Real.exp (-36 : ℝ) < 1 / 10 ^ 14 := by
     simp only [Finset.sum_range_succ, Finset.sum_range_zero] at this
     norm_num at this ⊢; linarith only [this]
   rw [show (-36 : ℝ) = (6 : ℕ) * (-6 : ℝ) from by norm_num,
-      Real.exp_nat_mul, Real.exp_neg, inv_pow]
+      Real.exp_natCast_mul, Real.exp_neg, inv_pow]
   calc (Real.exp 6 ^ 6)⁻¹
       ≤ ((403 : ℝ) ^ 6)⁻¹ :=
         inv_anti₀ (by positivity) (pow_le_pow_left₀ (by norm_num) h6 6)

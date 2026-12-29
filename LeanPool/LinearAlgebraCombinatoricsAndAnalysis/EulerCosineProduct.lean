@@ -315,7 +315,7 @@ theorem integral_cosh_sub_one_div_mul_sinh {b : ℝ} (hab : |a| < b) :
       (exp_lt_one_iff.2 (by linarith))).mul_left (exp (-(b * t)))
     convert hg using 1
     · funext j
-      rw [← exp_nat_mul, ← exp_add]
+      rw [← exp_natCast_mul, ← exp_add]
       ring_nf
     · rw [sinh_eq, show -(2 * (b * t)) = -(b * t) + -(b * t) by ring, exp_add,
         exp_neg]
@@ -354,7 +354,7 @@ theorem integral_cosh_sub_one_div_mul_exp_sub_one {b : ℝ} (hab : |a| < b) :
       (exp_lt_one_iff.2 (by linarith))).mul_left (exp (-(b * t)))
     convert hg using 1
     · funext j
-      rw [← exp_nat_mul, ← exp_add]
+      rw [← exp_natCast_mul, ← exp_add]
       ring_nf
     · have h1 : 1 < exp (b * t) := one_lt_exp_iff.2 hbt
       have h2 : exp (b * t) - 1 ≠ 0 := by linarith

@@ -11,7 +11,7 @@ module
 https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/LogSobolev/Gaussian.lean
 -/
 
-public import TauCeti.MeasureTheory.Integral.Entropy
+public import TauCeti.MeasureTheory.Integral.Entropy.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Mehler
 
 import Mathlib.Analysis.Calculus.ParametricIntegral
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.InformationTheory.KullbackLeibler.Variational
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Probability.Distributions.Gaussian.Affine
-import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 
 /-!
 # Entropy and Fisher information for the standard Gaussian measure on `ℝ`

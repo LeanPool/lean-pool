@@ -150,7 +150,7 @@ noncomputable def QuantumGraph.outDegree {A : Type*} [starAlgebra A] [QuantumSet
 theorem QuantumGraph.outDegree_eq {A : Type*} [starAlgebra A] [QuantumSet A] {f : A →ₗ[ℂ] A} :
   QuantumGraph.outDegree f = lmul (f 1) := by
   ext a
-  simp only [outDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [outDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply,
     Algebra.algebraMap_eq_smul_one, one_smul,
     lmul_apply, LinearMap.mul'_apply]
@@ -170,7 +170,7 @@ noncomputable def QuantumGraph.inDegree {A : Type*} [starAlgebra A] [QuantumSet 
 theorem QuantumGraph.inDegree_eq {A : Type*} [starAlgebra A] [QuantumSet A] {f : A →ₗ[ℂ] A} :
   QuantumGraph.inDegree f = rmul (LinearMap.adjoint f 1) := by
   ext a
-  simp only [inDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [inDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul, Algebra.linearMap_apply,
     Algebra.algebraMap_eq_smul_one, one_smul,
     rmul_apply, LinearMap.mul'_apply]
@@ -199,7 +199,7 @@ theorem QuantumGraph.outDegree_eq' {A : Type*} [starAlgebra A] [QuantumSet A] {f
   congr
   ext
   simp only [PhiMap_rankOne, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply,
     LinearMap.rTensor_tmul, TensorProduct.map_tmul,
     TensorProduct.lid_tmul, outDegree_eq, lmul_apply,
     ContinuousLinearMap.coe_coe, rankOne_apply, Algebra.linearMap_apply,
@@ -220,7 +220,7 @@ theorem QuantumGraph.inDegree_eq' {A : Type*} [starAlgebra A] [QuantumSet A]
   congr
   ext
   simp only [rankOne_real, PhiMap_rankOne, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.rid_symm_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_symm_apply,
     LinearMap.lTensor_tmul, TensorProduct.map_tmul,
     TensorProduct.rid_tmul, inDegree_eq, lmul_apply,
     ContinuousLinearMap.coe_coe, rankOne_apply, Algebra.linearMap_apply,

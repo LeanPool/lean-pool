@@ -162,7 +162,7 @@ theorem card_support_lt_of_closedWalk (hinj : Function.Injective (walk 0))
     exact hr ⟨σ p, by rw [hstill, ← hσ, ht_after p hp]⟩
   -- summing `t (σ p) < t p` over the moved particles contradicts `∑ t ∘ σ = ∑ t`
   have hDne : D.Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, Equiv.Perm.supportFinset_eq_empty_iff]
+    rw [← ne_empty_iff_nonempty, Ne, Equiv.Perm.supportFinset_eq_empty_iff]
     exact hne
   have hsumlt : ∑ p ∈ D, t (σ p) < ∑ p ∈ D, t p := sum_lt_sum_of_nonempty hDne hdec
   rw [Equiv.Perm.sum_comp σ D t (fun a ha => Equiv.Perm.mem_supportFinset_iff.2 ha)] at hsumlt
@@ -180,7 +180,7 @@ theorem closedWalk_four (hinj : Function.Injective (walk 0))
   have h0 : σ.support.card ≠ 0 := by
     rw [Ne, card_eq_zero, Equiv.Perm.supportFinset_eq_empty_iff]
     exact hne
-  have h1 := σ.card_support_ne_one
+  have h1 := σ.card_supportFinset_ne_one
   rcases (by omega : σ.support.card = 2 ∨ σ.support.card = 3) with hc | hc
   · exact Or.inr (Or.inl (Equiv.Perm.card_supportFinset_eq_two.1 hc))
   · exact Or.inr (Or.inr (card_supportFinset_eq_three_iff.1 hc))

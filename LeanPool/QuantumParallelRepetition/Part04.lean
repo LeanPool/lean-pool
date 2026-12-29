@@ -3487,7 +3487,7 @@ theorem greedy_terminal_of_log_cost
   calc
     (1 - η) ^ T ≤ Real.exp (-η) ^ T := hpow
     _ = Real.exp (-η * (T : ℝ)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ac_rfl
     _ < θ := (Real.exp_lt_exp.mpr hlog).trans_eq

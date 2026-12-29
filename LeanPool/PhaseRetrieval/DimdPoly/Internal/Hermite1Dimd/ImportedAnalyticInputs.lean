@@ -741,7 +741,7 @@ theorem scaledPositiveFrequencyCircleEstimate
     · have hnonneg : 0 ≤ circleL2NormSq (positiveFrequencyPolynomial E b) := by
         unfold circleL2NormSq
         positivity
-      have hcard : 0 < E.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hE)
+      have hcard : 0 < E.card := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hE)
       have honeR : (1 : ℝ) ≤ E.card := by exact_mod_cast (Nat.succ_le_of_lt hcard)
       have hfac : (1 : ℝ) ≤ 144 * (E.card : ℝ) := by linarith only [honeR]
       calc
@@ -848,7 +848,7 @@ private lemma oneVariableAngularFactorization_termwise
       Complex.exp (Complex.I * (t : ℂ)) ^ (n - j) *
           Complex.exp (-(Complex.I * (t : ℂ))) ^ (k - j) =
         Complex.exp (Complex.I * (↑t * (↑n - ↑k))) := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     rw [Nat.cast_sub hjn, Nat.cast_sub hjk]
     ring

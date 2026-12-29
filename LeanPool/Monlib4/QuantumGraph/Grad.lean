@@ -74,7 +74,7 @@ theorem QuantumGraph.Grad_eq (gns : k B = 0) (A : B →ₗ[ℂ] B) :
     LinearMap.adjoint_adjoint, map_sub]
   simp_rw [LinearMap.mul'_apply]
   simp only [LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply,
     TensorProduct.rid_symm_apply,
     LinearMap.rTensor_tmul, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one,
     one_smul, LinearMap.sub_apply,
@@ -89,7 +89,7 @@ theorem QuantumGraph.Grad_eq (gns : k B = 0) (A : B →ₗ[ℂ] B) :
 theorem QuantumGraph.Grad_apply' (gns : k B = 0) (A : B →ₗ[ℂ] B) (x : B) :
   QuantumGraph.Grad A x = (PhiMap (LinearMap.real A)).1 (1 ⊗ₜ x) - (PhiMap A).1 (x ⊗ₜ 1) := by
   simp_rw [Grad_eq gns, LinearMap.sub_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe,
+    LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_symm_apply, TensorProduct.rid_symm_apply,
     LinearMap.lTensor_tmul, LinearMap.rTensor_tmul,
     Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one, one_smul]
@@ -115,7 +115,7 @@ theorem Upsilon_symm_grad_apply_apply (gns : k B = 0) (A : B →ₗ[ℂ] B) (x :
   intro a b
   rw [QuantumGraph.Grad_eq gns, PhiMap.apply_real gns, PhiMap_rankOne,
     TensorProduct.map_adjoint, LinearMap.adjoint_adjoint]
-  simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_symm_apply, TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul,
     LinearMap.rTensor_tmul, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one, one_smul,
     TensorProduct.map_tmul, map_sub, Upsilon_symm_tmul,

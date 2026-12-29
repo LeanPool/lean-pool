@@ -136,7 +136,7 @@ theorem LinearEquiv.conj_one {R E : Type _} [CommSemiring R] [AddCommMonoid E]
     [Module R E] :
     (1 : E ≃ₗ[R] E).conj = 1 := by
   ext
-  simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rfl
 
 theorem LinearEquiv.one_apply {R E : Type _} [CommSemiring R] [AddCommMonoid E]
@@ -234,7 +234,7 @@ theorem toMatrixOfAlgEquiv_apply' (x : Matrix I J R →ₗ[R] Matrix I J R)
     (ij kl : I × J) :
     toMatrixOfAlgEquiv x ij kl = x (Matrix.single kl.1 kl.2 (1 : R)) ij.1 ij.2 := by
   simp_rw [toMatrixOfAlgEquiv_apply, toMatrixAlgEquiv'_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, Matrix.reshape_apply]
+    LinearEquiv.coe_toLinearMap, Matrix.reshape_apply]
   have hsingle :
       (Matrix.reshape : Matrix I J R ≃ₗ[R] I × J → R).symm (Pi.single kl 1) =
         Matrix.single kl.1 kl.2 (1 : R) := by

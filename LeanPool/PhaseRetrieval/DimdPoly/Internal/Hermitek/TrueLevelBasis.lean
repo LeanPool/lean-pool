@@ -3229,7 +3229,7 @@ private theorem circleL2Sq_tendsto_partial_fourier_sums
   ext J
   apply congrArg circleL2Sq
   funext t
-  simp only [F, ContinuousMap.sum_apply, ContinuousMap.smul_apply, smul_eq_mul, Finset.sum_range]
+  simp only [F, sum_apply, smul_apply, smul_eq_mul, Finset.sum_range]
 
 private theorem circleSeries_l2_identity_canonical :
     ∀ {k : ℕ} {G : ℂ → ℂ},
@@ -3435,7 +3435,8 @@ theorem circleSeries_fourierCoeff_hermiteCoeff :
           calc
             ∫ t : Circle, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t) ∂AddCircle.haarAddCircle
               = fourierCoeff (fun t : Circle => c m * fourier (m : ℤ) t) (n : ℤ) := by rfl
-            _ = c m * fourierCoeff (fourier (m : ℤ)) (n : ℤ) := by rw [fourierCoeff.const_mul]
+            _ = c m * fourierCoeff (fourier (m : ℤ)) (n : ℤ) := by
+                rw [AddCircle.fourierCoeff_const_mul]
             _ = if m = n then c m else 0 := by
                   by_cases hm : m = n
                   · subst m
@@ -3988,7 +3989,8 @@ private theorem circleSeries_fourierCoeff_of_summable :
             ∫ t : Circle, fourier (-(n : ℤ)) t * (c m * fourier (m : ℤ) t)
                 ∂AddCircle.haarAddCircle
               = fourierCoeff (fun t : Circle => c m * fourier (m : ℤ) t) (n : ℤ) := by rfl
-            _ = c m * fourierCoeff (fourier (m : ℤ)) (n : ℤ) := by rw [fourierCoeff.const_mul]
+            _ = c m * fourierCoeff (fourier (m : ℤ)) (n : ℤ) := by
+                rw [AddCircle.fourierCoeff_const_mul]
             _ = if m = n then c m else 0 := by
                   by_cases hm : m = n
                   · subst m

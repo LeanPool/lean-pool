@@ -527,14 +527,14 @@ lemma seqLowCut_add (d : ℕ) (f g : L1Coeff ℕ) :
     seqLowCut d (f + g) = seqLowCut d f + seqLowCut d g := by
   apply lp.ext
   funext n
-  simp only [seqLowCut, lp.coeFn_add, Pi.add_apply]
+  simp only [seqLowCut, FunLike.coe_add, Pi.add_apply]
   split_ifs <;> simp
 
 lemma seqLowCut_smul (d : ℕ) (c : ℂ) (f : L1Coeff ℕ) :
     seqLowCut d (c • f) = c • seqLowCut d f := by
   apply lp.ext
   funext n
-  simp only [seqLowCut, lp.coeFn_smul, Pi.smul_apply]
+  simp only [seqLowCut, FunLike.coe_smul, Pi.smul_apply]
   split_ifs <;> simp
 
 /-- Low-degree cutoff on one-variable sequences as a contraction. -/

@@ -56,7 +56,7 @@ lemma compression_criterion_1 (f : RelGenLoop (n + 1) X A a) (g : C(I^Fin (n + 1
 
 /-- Same as `compression_criterion_1`, except that the codomain of `g` is explicitly `A`. -/
 lemma compression_criterion_1_subtype (f : RelGenLoop (n + 1) X A a) (g : C(I^Fin (n + 1), A))
-    (H : ContinuousMap.HomotopyRel f ⟨Subtype.val ∘ g, g.continuous.subtype_val⟩ (∂I^(n + 1))) :
+    (H : ContinuousMap.HomotopyRel f ⟨Subtype.val ∘ g, g.continuous.subtypeVal⟩ (∂I^(n + 1))) :
     ⟦f⟧ = (⟦RelGenLoop.const⟧ : π_rel (n + 1) X A a) := by
   refine compression_criterion_1 n X A a f _ ?_ H
   intro x
@@ -111,7 +111,7 @@ lemma compression_criterion_2
 lemma compression_criterion_2_subtype
     (f : RelGenLoop n X A a) (fz : ⟦f⟧ = (⟦RelGenLoop.const⟧ : π_rel n X A a)) :
     ∃ g : C(I^ Fin n, A), ContinuousMap.HomotopicRel f
-      ⟨Subtype.val ∘ g, g.continuous.subtype_val⟩ (∂I^n) := by
+      ⟨Subtype.val ∘ g, g.continuous.subtypeVal⟩ (∂I^n) := by
   have ⟨g', ⟨hg', H'⟩⟩ := compression_criterion_2 n X A a f fz
   use ⟨fun y ↦ ⟨g' y, hg' (Set.mem_range_self y)⟩, Continuous.subtype_mk g'.continuous _⟩
   exact H'

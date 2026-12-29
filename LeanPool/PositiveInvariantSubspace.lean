@@ -102,7 +102,7 @@ theorem real_restriction_corollary :
   refine ⟨re.2, ?_, ?_, rr, re.1, (cyclic_iff_trivial_invariants R).2 ?_⟩
   · exact (by simpa using bounds 1 : ‖R‖ ≤ ‖T‖).trans spec.2.1
   · apply le_antisymm _ bot_le
-    have h := spectrum.spectralRadius_le_liminf_pow_nnNorm_pow_one_div ℝ R
+    have h := spectralRadius_le_liminf_pow_eNorm_rPow_one_div ℝ R
     have e := (ENNReal.continuous_ofReal.tendsto 0).comp rr
     have ident (n : ℕ) : (‖R^n‖₊ : ENNReal) ^ (1 / (n:ℝ)) =
         ENNReal.ofReal (‖R^n‖ ^ (1 / (n:ℝ))) := by

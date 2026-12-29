@@ -81,9 +81,9 @@ def diskMomentBCF {J : Type*} (j k : J) :
         ((x j : ClosedComplexUnitDisk) : ℂ) *
           star (((x k : ClosedComplexUnitDisk) : ℂ))
       continuous_toFun := by
-        exact ((continuous_subtype_val.comp (continuous_apply j)).mul
+        exact ((continuous_subtypeVal.comp (continuous_apply j)).mul
           (continuous_star.comp
-            (continuous_subtype_val.comp (continuous_apply k)))) }
+            (continuous_subtypeVal.comp (continuous_apply k)))) }
 
 /-- Complex-valued weak-continuity of integration of a bounded continuous test function. -/
 theorem continuous_probability_integral_complex

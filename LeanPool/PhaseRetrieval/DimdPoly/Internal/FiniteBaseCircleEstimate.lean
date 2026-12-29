@@ -71,7 +71,7 @@ private theorem circleChar_mk_wip (n : Nat) (theta : ℝ) :
   simp only [circleChar, zeta, AddCircle.toCircle, ne_eq, mul_eq_zero, OfNat.ofNat_ne_zero,
     Real.pi_ne_zero, or_self, not_false_eq_true, div_self, one_mul, Function.Periodic.lift_coe,
     Circle.coe_exp]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   ac_rfl
 
@@ -2088,7 +2088,7 @@ private theorem badCarrierIndicesForRoot_card_le_of_delta_eq
   let K : Finset (Fin N) := badCarrierIndicesForRoot N ζ delta
   by_cases hKempty : K = ∅
   · simp [K, hKempty]
-  · have hKnonempty : K.Nonempty := Finset.nonempty_iff_ne_empty.mpr hKempty
+  · have hKnonempty : K.Nonempty := Finset.ne_empty_iff_nonempty.mp hKempty
     rcases hKnonempty with ⟨k0, hk0⟩
     rcases carrierIocImage_subset_closedBall_of_badCarrierForRoot
         (N := N) (ζ := ζ) (delta := delta) (k := k0) (by exact hk0) with

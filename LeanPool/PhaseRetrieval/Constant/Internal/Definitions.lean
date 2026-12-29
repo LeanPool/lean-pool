@@ -113,7 +113,7 @@ private lemma cos_add_sin_mul_I_pow (θ : ℝ) (n : ℕ) :
     Complex.exp (Complex.I * ↑(n : ℤ) * ↑θ) := by
   rw [cos_add_sin_mul_I]
   rw [show Complex.I * ↑(n : ℤ) * ↑θ = ↑n * (Complex.I * ↑θ) from by push_cast; ring]
-  rw [Complex.exp_nat_mul]
+  rw [Complex.exp_natCast_mul]
 
 /-- `polarCoord.symm(r,θ)^n = r^n * exp(i n θ)` -/
 private lemma polarCoord_symm_pow (r θ : ℝ) (n : ℕ) :

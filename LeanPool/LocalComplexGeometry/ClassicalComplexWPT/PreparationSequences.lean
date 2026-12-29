@@ -249,7 +249,7 @@ theorem normalizedPreparationQuotient_zero_apply_zero {n d : ℕ}
     exact convolution_apply_eq_zero_of_right (fun j hj ↦
       normalizedPreparationTail_zero_of_le p hp horder r hr0 hr hj)
   have hcoord := congrArg (fun s : OriginSeq ↦ s 0) heq
-  simp only [lp.coeFn_add, Pi.add_apply, seqHighShift_apply, zero_add] at hcoord
+  simp only [FunLike.coe_add, Pi.add_apply, seqHighShift_apply, zero_add] at hcoord
   rw [hconv, monomialSeq_apply_same, add_zero] at hcoord
   exact hcoord
 

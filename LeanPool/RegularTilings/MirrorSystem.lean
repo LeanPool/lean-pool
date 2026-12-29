@@ -6,7 +6,7 @@ Authors: Michel Hua
 module
 
 public import TauCeti.GroupTheory.Coxeter.Geometric.Sign
-public import TauCeti.GroupTheory.Coxeter.Parabolic
+public import TauCeti.GroupTheory.Coxeter.Parabolic.Basic
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.IsLocallyClosed

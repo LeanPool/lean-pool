@@ -154,7 +154,8 @@ theorem map_sig_mulLeft_injective [hφ : φ.IsFaithfulPosMap] (t s : ℝ) :
             a) := by
     intro a
     simp_rw [← LinearMap.comp_apply, ← LinearMap.mulLeft_mul, Algebra.TensorProduct.tmul_mul_tmul,
-      LinearEquiv.coe_coe, op_apply, ← MulOpposite.op_mul, PosDef.rpow_mul_rpow, neg_add_cancel,
+      LinearEquiv.coe_toLinearMap, op_apply, ← MulOpposite.op_mul, PosDef.rpow_mul_rpow,
+          neg_add_cancel,
       add_neg_cancel, PosDef.rpow_zero, MulOpposite.op_one, ← Algebra.TensorProduct.one_def,
       LinearMap.mulLeft_one, LinearMap.id_apply]
   rw [this a, h, ← this]
@@ -180,7 +181,8 @@ theorem map_sig_mulRight_injective [hφ : φ.IsFaithfulPosMap] (t s : ℝ) :
             a) := by
     intro a
     simp_rw [← LinearMap.comp_apply, ← LinearMap.mulRight_mul, Algebra.TensorProduct.tmul_mul_tmul,
-      LinearEquiv.coe_coe, op_apply, ← MulOpposite.op_mul, PosDef.rpow_mul_rpow, neg_add_cancel,
+      LinearEquiv.coe_toLinearMap, op_apply, ← MulOpposite.op_mul, PosDef.rpow_mul_rpow,
+          neg_add_cancel,
       add_neg_cancel, PosDef.rpow_zero, MulOpposite.op_one, ← Algebra.TensorProduct.one_def,
       LinearMap.mulRight_one, LinearMap.id_apply]
   rw [this a, h, ← this]

@@ -4624,7 +4624,7 @@ private theorem saddleSmallRadiusPhase_pole_factorization
     Real.exp (ℓ * p₀) * Real.exp (2 * H) ^ n *
       Real.exp (ℓ * (p - p₀) - 2 * (n : ℝ) * H)
   rw [harg, Real.exp_add, Real.exp_add,
-    Real.exp_nat_mul]
+    Real.exp_natCast_mul]
 
 private theorem plusSaddlePoleResidue_mul_pow_eq_smallCoefficient
     {ε ℓ : ℝ}

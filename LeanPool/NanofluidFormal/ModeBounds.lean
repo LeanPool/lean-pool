@@ -83,7 +83,7 @@ theorem growth_core {w w' w'' m : ℝ → ℝ} {lam K X₀ : ℝ} (hlam : 0 < la
     rwa [mul_assoc, ← exp_add, neg_add_cancel, exp_zero, mul_one] at this
   have hsq : √(N x) ≤ √(N X * exp (-(2 * K * X))) * exp (K * x) := by
     rw [show exp (K * x) = √(exp (2 * K * x)) by
-      rw [show 2 * K * x = 2 * (K * x) by ring, ← sqrt_sq (exp_pos (K * x)).le, ← exp_nat_mul]
+      rw [show 2 * K * x = 2 * (K * x) by ring, ← sqrt_sq (exp_pos (K * x)).le, ← exp_natCast_mul]
       norm_num]
     rw [← sqrt_mul (mul_nonneg (hN0 X) (exp_pos _).le)]
     exact sqrt_le_sqrt hNx

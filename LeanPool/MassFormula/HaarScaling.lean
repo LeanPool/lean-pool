@@ -145,7 +145,7 @@ theorem associated_pow_of_valuation {π : 𝒪[K]} (hπ : Irreducible π) {a : �
           rw [← pow_add]; congr 1; omega
       _ < valuation K (π : K) ^ i * 1 :=
           mul_lt_mul_of_pos_left (pow_lt_one₀ zero_le hπ1 (by omega))
-            (zero_lt_iff.mpr (pow_ne_zero _ hπne))
+            (pos_iff_ne_zero.mpr (pow_ne_zero _ hπne))
       _ = valuation K (π : K) ^ i := mul_one _
   have hmk : m = k := by
     rcases Nat.lt_trichotomy m k with h | h | h
@@ -187,7 +187,7 @@ theorem card_quotient_range {n : ℕ} (M : Matrix (Fin n) (Fin n) 𝒪[K]) (hdet
   set e' : (Fin n → 𝒪[K]) ≃ₗ[𝒪[K]] ↥N := b'.equiv ab (Equiv.refl _) with he'
   have hdiag : ∀ i, (N.subtype ∘ₗ (e' : (Fin n → 𝒪[K]) →ₗ[𝒪[K]] ↥N)) (b' i) = a i • b' i := by
     intro i
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, he', b'.equiv_apply, Equiv.refl_apply]
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, he', b'.equiv_apply, Equiv.refl_apply]
     exact Submodule.smithNormalFormBotBasis_def b hrank i
   have hdetf : LinearMap.det (N.subtype ∘ₗ (e' : (Fin n → 𝒪[K]) →ₗ[𝒪[K]] ↥N)) = ∏ i, a i := by
     rw [← LinearMap.det_toMatrix b', show LinearMap.toMatrix b' b'
@@ -433,7 +433,7 @@ theorem imageLattice_diagonal {n : ℕ} {π : 𝒪[K]} (hπ : Irreducible π) (e
       intro i
       refine ((valuation K).mem_integer_iff _).mpr ?_
       rw [map_div₀, map_pow]
-      exact (div_le_one₀ (zero_lt_iff.mpr (pow_ne_zero _ hvne))).mpr (hw i)
+      exact (div_le_one₀ (pos_iff_ne_zero.mpr (pow_ne_zero _ hvne))).mpr (hw i)
     refine ⟨fun i => w i / (π : K) ^ e i, Set.mem_pi.mpr fun i _ => hzmem i, ?_⟩
     rw [hmul]
     funext i

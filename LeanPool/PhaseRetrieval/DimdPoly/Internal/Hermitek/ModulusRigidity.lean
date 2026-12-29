@@ -365,7 +365,7 @@ private theorem fourierCoeff_pair_expansion
         c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
     ext t
     simp [Finset.sum_apply]
-  have hsum := fourierCoeff.sum
+  have hsum := AddCircle.fourierCoeff_sum
     (s := (Finset.univ : Finset (Fin D × Fin D)))
     (f := fun p : Fin D × Fin D => fun t : Circle =>
       c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t)
@@ -403,7 +403,7 @@ private theorem fourierCoeff_pair_expansion
         c p.1 * star (c p.2) * fourierCoeff (T := T)
           (fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ))) m := by
             simpa [mul_assoc] using
-              (fourierCoeff.const_mul (T := T)
+              (AddCircle.fourierCoeff_const_mul (T := T)
                 (f := fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)))
                 (c := c p.1 * star (c p.2)) (n := m))
     _ = c p.1 * star (c p.2) * (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) := by rw [hfreq]
@@ -922,7 +922,7 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
     ring
   rw [hfun]
   have hsum :=
-    fourierCoeff.sum
+    AddCircle.fourierCoeff_sum
       (s := (Finset.univ : Finset (Fin (d + 1))))
       (f := fun i : Fin (d + 1) =>
         fun t : Circle =>
@@ -958,7 +958,7 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
           fourierCoeff (fun t : Circle =>
             circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t) m := by
             exact
-              (fourierCoeff.const_mul (T := T)
+              (AddCircle.fourierCoeff_const_mul (T := T)
                 (f := fun t : Circle =>
                   circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t)
                 (c := star (a i) * (qkn k i.1 r : ℂ)) (n := m))
@@ -1210,7 +1210,7 @@ private theorem positive_mode_mixed_eq_zero
             (fun t : Circle =>
               star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)))
             ell := by
-    have haddfun := fourierCoeff.add (T := T) (f := f) (g := g) hf hg
+    have haddfun := AddCircle.fourierCoeff_add (T := T) (f := f) (g := g) hf hg
     exact congrArg (fun F => F ell) haddfun
   rw [hadd,
     fourierCoeff_circleSeries_mul_star_finiteCirclePoly_nat (a := a) hG hr ell,

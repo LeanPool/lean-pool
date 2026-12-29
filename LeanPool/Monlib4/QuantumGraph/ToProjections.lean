@@ -205,7 +205,7 @@ theorem rankOne_psi_transpose_to_lin {n : Type _} [DecidableEq n] [Fintype n]
   rw [AlgEquiv.apply_symm_apply, Module.Dual.IsFaithfulPosMap.psi, LinearEquiv.coe_mk]
   simp only [QuantumSet.Psi_apply, QuantumSet.PsiToFun_apply, TensorProduct.map_tmul,
     TensorProduct.toKronecker_apply, one_apply_eq_self, AlgEquiv.toLinearMap_apply,
-    LinearEquiv.coe_coe, transposeAlgEquiv_symm_op_apply]
+    LinearEquiv.coe_toLinearMap, transposeAlgEquiv_symm_op_apply]
   rw [starAlgebra.modAut_zero, this]
   simp only [AlgEquiv.one_apply]
   rw [show modAut (1 / 2) y = hφ.sig (1 / 2) y by rfl, Matrix.star_eq_conjTranspose,

@@ -1878,7 +1878,7 @@ private theorem poly_times_gaussian_absorption (p : ℕ) :
         ≤ (Real.exp |t|) ^ p := by
           gcongr
           linarith only [Real.add_one_le_exp |t|]
-      _ = Real.exp ((p : ℝ) * |t|) := by rw [Real.exp_nat_mul]
+      _ = Real.exp ((p : ℝ) * |t|) := by rw [Real.exp_natCast_mul]
   have h2 : (p : ℝ) * |t| - t ^ 2 / 4 ≤ (p : ℝ) ^ 2 := by
     nlinarith only [sq_nonneg ((p : ℝ) - |t| / 2), sq_abs t, abs_nonneg t]
   calc (1 + |t|) ^ p * Real.exp (-t ^ 2 / 2)

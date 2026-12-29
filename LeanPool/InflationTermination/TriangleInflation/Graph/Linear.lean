@@ -402,7 +402,7 @@ theorem sum_walsh_triOne (t : ℕ) (S : Finset (TriSign t)) :
       ite_false]
     norm_num
   · rw [ite_eq_right hS]
-    obtain ⟨v, hv⟩ := Finset.nonempty_iff_ne_empty.2 hS
+    obtain ⟨v, hv⟩ := Finset.ne_empty_iff_nonempty.1 hS
     refine Finset.prod_eq_zero (Finset.mem_univ v) ?_
     simp [hv]
 
@@ -454,7 +454,7 @@ theorem triW_moment (t : ℕ) (q : ℝ) (hq : 0 ≤ q) (S : Finset (TriSign t)) 
     norm_num
     ring
   · rw [triCoeff, ite_eq_right hS, ite_eq_right hS]
-    obtain ⟨v₀, hv₀⟩ := Finset.nonempty_iff_ne_empty.2 hS
+    obtain ⟨v₀, hv₀⟩ := Finset.ne_empty_iff_nonempty.1 hS
     by_cases hone' : ∃ g : Fin 3, ∀ v ∈ S, v.1 = g
     · obtain ⟨g₀, hg₀⟩ := hone'
       have hiff : ∀ g : Fin 3, (∀ v ∈ S, v.1 = g) ↔ g = g₀ := by

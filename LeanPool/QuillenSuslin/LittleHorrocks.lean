@@ -83,7 +83,8 @@ def kerBaseChangeFwd (hψ : ∀ i, ψS i = algebraMap R S (ψ i)) :
     induction t using TensorProduct.inductionOn with
     | tmul s k =>
       have hk : ∑ i, ψ i * (k : ι → R) i = 0 := LinearMap.mem_ker.mp k.2
-      simp only [LinearMap.mem_ker, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [LinearMap.mem_ker, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+          Function.comp_apply,
         LinearMap.baseChange_tmul, Submodule.subtype_apply, piScalarRight_apply,
         piScalarRightHom_tmul, dotForm_apply, Algebra.mul_smul_comm]
       calc ∑ i, (k : ι → R) i • (ψS i * s) = algebraMap R S (∑ i, ψ i * (k : ι → R) i) * s := by
@@ -113,7 +114,7 @@ def kerBaseChange (hv : dotForm ψ v = 1) (hψ : ∀ i, ψS i = algebraMap R S (
     (by
       ext y : 2
       have := LinearMap.congr_fun (kerBaseChange_key hv hψ) (y : ι → S)
-      simp only [LinearMap.comp_apply, LinearMap.baseChange_comp, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearMap.baseChange_comp, LinearEquiv.coe_toLinearMap,
         LinearMap.sub_apply, LinearMap.id_apply, LinearMap.toSpanSingleton_apply,
         LinearMap.mem_ker.mp y.2, zero_smul, sub_zero] at this
       simpa [kerBaseChangeFwd] using this)
@@ -123,7 +124,8 @@ def kerBaseChange (hv : dotForm ψ v = 1) (hψ : ∀ i, ψS i = algebraMap R S (
         LinearMap.comp_apply, LinearMap.id_apply]
       have hfwd : (LinearMap.ker (dotForm ψS)).subtype (kerBaseChangeFwd hψ (1 ⊗ₜ k)) =
           piScalarRight R S S ι (1 ⊗ₜ (k : ι → R)) := rfl
-      rw [hfwd, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, LinearMap.baseChange_tmul]
+      rw [hfwd, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
+          LinearMap.baseChange_tmul]
       congr 1
       exact LinearMap.congr_fun (projKer_comp_subtype (dotForm ψ) hv) k)
 

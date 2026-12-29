@@ -192,7 +192,7 @@ theorem card_components (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.
       exact ⟨fun h => ⟨_, h, hφ x⟩, fun ⟨B, hB, h⟩ => by rw [huniq _ _ _ (hφ x) h]; exact hB⟩
     rw [this]
     exact s.toFinite.isClosed_biUnion fun B _ => (T.isClosed_fill B.1).preimage
-      continuous_subtype_val
+      continuous_subtypeVal
   have hsub : ∀ B : K, T.fill B.1 ⊆ T.fill T.D := fun B x hx => by
     obtain ⟨d, hd, h⟩ := Set.mem_iUnion₂.1 hx
     exact Set.mem_iUnion₂.2 ⟨d, (piece_part B.2).sub hd, h⟩

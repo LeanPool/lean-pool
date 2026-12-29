@@ -76,7 +76,7 @@ lemma nextPack {w : Word} {p b : Bool} (h : OK (b :: w)) (a : Side (value w) p)
     simp only [vc, digit, ite_true, Bool.false_eq_true, ite_false, zero_add,
       show 1 + raise w = raise w + 1 by omega,
       Nat.add_sub_cancel] at E P Q t ⊢ <;>
-    simp only [u, r, t, union_idempotent] at E P Q <;>
+    simp only [u, r, t, union_self] at E P Q <;>
     simp [pack, advance, E, P, Q, e, Nat.add_assoc]
 
 /-- Read the shift most significant digit first and return the counters. -/

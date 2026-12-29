@@ -938,7 +938,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F] {D D' : Set (PG1 F)}
             4 ≤ { d ∈ F_K K₈ | meetsM d = pg1Map L₀ '' pg1Subfield K₈ }.ncard := by
           by_cases hsub8 : F_bad ⊆ F_K K₈
           · -- Subcase 3a: `F_bad = F_K K₈`, `|E| = |F_K K₈| = 9`, all share `E`
-            obtain ⟨d₀, hd₀_bad⟩ := Set.nonempty_iff_ne_empty.mpr hF_empty
+            obtain ⟨d₀, hd₀_bad⟩ := Set.ne_empty_iff_nonempty.mp hF_empty
             have hd₀_8 : d₀ ∈ F_K K₈ := hsub8 hd₀_bad
             obtain ⟨hc9_0, L₀, hL₀_eq⟩ :=
               baer_subline_of_bad_K8 hq64 K₈ hc8 hcard_eq h2D M hM hd₀_bad.1 hd₀_bad.2 hd₀_8.2

@@ -584,7 +584,7 @@ theorem girsanovBoxDensity_girsanovCoreFactor_sq [SFinite ν] (hνB : ν B ≠ �
     girsanovBoxDensity_eq_ofReal_exp (f := fun y => girsanovCoreFactor φ y * girsanovCoreFactor φ y)
       hνB (h1m.mul h1m) (by norm_num : (0 : ℝ) < 1 / 16) hsq hξω,
     ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
-    ← Real.exp_add, ← Real.exp_nat_mul]
+    ← Real.exp_add, ← Real.exp_natCast_mul]
   congr 2
   set fω : ℝ≥0 × E → ℝ≥0∞ := fun x => φ ((x.1, ω), x.2) with hfω
   have hfωm : Measurable fω := hφ.comp (by fun_prop)

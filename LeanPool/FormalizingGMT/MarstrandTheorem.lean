@@ -222,7 +222,7 @@ lemma exists_halfSpace {s : ℝ} {ν : Measure (EuclideanSpace ℝ (Fin n))} (h�
   obtain ⟨-, hreg, hne, -⟩ := id hν
   obtain ⟨z, hz⟩ := (ne_univ_iff_exists_notMem _).1 hspt
   have hsptne : ν.support.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     apply hne
     have h0 := Measure.measure_compl_support (μ := ν)
@@ -856,7 +856,7 @@ theorem mattila_14_10 {s : ℝ} (hs : 0 < s) (μ : Measure (EuclideanSpace ℝ (
     ∃ k : ℕ, s = k := by
   obtain ⟨E, hE0, hE⟩ := mattila_14_9 hs μ hμ
   have hne : (positiveFiniteDensityExistsSet s μ \ E).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     have := measure_sdiff_null (s := positiveFiniteDensityExistsSet s μ) hE0
     rw [h, measure_empty] at this

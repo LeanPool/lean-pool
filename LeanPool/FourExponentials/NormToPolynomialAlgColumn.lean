@@ -275,7 +275,7 @@ theorem norm_to_polynomial_alg_column (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : �
     have h1 : ((P.coeff i).natAbs : ℝ) ≤ ((c₁ * lP : ℕ) : ℝ) ^ Q.natDegree := by
       exact_mod_cast (FourExponentials.NormToPolynomialAlg.natAbs_coeff_le P i).trans hPl
     refine h1.trans ((pow_le_pow_left₀ (Nat.cast_nonneg _) hX _).trans ?_)
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     refine Real.exp_le_exp.2 ?_
     rw [hk]
     linarith [mul_nonneg (by positivity : (0 : ℝ) ≤ Q.natDegree * ((κ + 31 * c) * (1 + Real.log
@@ -295,13 +295,14 @@ theorem norm_to_polynomial_alg_column (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : �
     rw [ite_eq_right hN3', ite_eq_right hN3']
     have hW : max 1 ‖ω‖ ^ (M + c * (1 + m + S + 2 * N * a)) ≤
         Real.exp ((κ + 31 * c) * Real.log (max 1 ‖ω‖) * A) := by
-      rw [← Real.exp_log (by positivity : (0 : ℝ) < max 1 ‖ω‖), ← Real.exp_nat_mul, Real.log_exp]
+      rw [← Real.exp_log (by positivity : (0 : ℝ) < max 1 ‖ω‖), ← Real.exp_natCast_mul,
+          Real.log_exp]
       refine Real.exp_le_exp.2 ?_
       linarith [mul_le_mul_of_nonneg_right
         (he.trans (mul_le_mul_of_nonneg_left hBA (by positivity))) hlw]
     have hXW := pow_le_pow_left₀ (by positivity) (mul_le_mul hX hW (by positivity)
       (Real.exp_pos _).le) Q.natDegree
-    rw [← Real.exp_add, ← Real.exp_nat_mul] at hXW
+    rw [← Real.exp_add, ← Real.exp_natCast_mul] at hXW
     refine lt_of_le_of_lt (b := Real.exp (k * A - (N : ℝ) ^ 4 * s / κ')) (hPv.trans ?_)
       (Real.exp_lt_exp.2 ?_)
     · rw [← hval, norm_mul]

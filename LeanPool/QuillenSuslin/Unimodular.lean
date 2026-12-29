@@ -135,7 +135,7 @@ theorem coe_toGL (E : (ι → R) ≃ₗ[R] (ι → R)) :
 /-- The matrix `toGL E` acts on vectors as `E`. -/
 theorem toGL_mulVec (E : (ι → R) ≃ₗ[R] (ι → R)) (x : ι → R) :
     (toGL E : Matrix ι ι R).mulVec x = E x := by
-  rw [coe_toGL, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_coe]
+  rw [coe_toGL, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_toLinearMap]
 
 end GeneralLinear
 

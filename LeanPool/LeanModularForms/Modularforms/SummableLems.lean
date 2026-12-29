@@ -1142,7 +1142,7 @@ theorem aut_series_ite_deriv_uexp2 (k : ℕ) (x : ℍ) :
       let K2 : Set ℍ := Set.image toUpper univ
       have htoUpper : Continuous toUpper := by
         simpa [toUpper] using
-          (Continuous.upperHalfPlaneMk (f := fun z : K => (z : ℂ)) continuous_subtype_val
+          (Continuous.upperHalfPlaneMk (f := fun z : K => (z : ℂ)) continuous_subtypeVal
             (fun z => by simpa using hK z.2))
       have hKK2 : IsCompact K2 := by
         have hK2' : IsCompact (Set.univ : Set K) := isCompact_iff_isCompact_univ.mp hK2
@@ -1200,7 +1200,7 @@ theorem tsum_aexp_contDiffOn (k : ℕ) :
     let K2 : Set ℍ := Set.image toUpper univ
     have htoUpper : Continuous toUpper := by
       simpa [toUpper] using
-        (Continuous.upperHalfPlaneMk (f := fun z : K => (z : ℂ)) continuous_subtype_val
+        (Continuous.upperHalfPlaneMk (f := fun z : K => (z : ℂ)) continuous_subtypeVal
           (fun z => by simpa using hK1 z.2))
     have hKK2 : IsCompact K2 := by
       have hK2' : IsCompact (Set.univ : Set K) := isCompact_iff_isCompact_univ.mp hK2
@@ -1485,7 +1485,7 @@ theorem tsum_sigma_eqn {k : ℕ} (z : ℍ) :
 
 lemma exp_aux (z : ℍ) (n : ℕ) : cexp (2 * ↑π * Complex.I * n * ↑z) =
     cexp (2 * ↑π * Complex.I * ↑z) ^ n := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   ac_rfl
 
@@ -1515,7 +1515,7 @@ lemma a1_summable_norm (e : ℕ+) (z : ℍ) :
   have hpow : (fun a : ℕ ↦ ‖cexp (2 * ↑π * Complex.I * ↑z * ↑↑e * ↑↑a)‖) =
       fun a : ℕ ↦ ‖cexp (2 * ↑π * Complex.I * ↑z * ↑↑e) ^ (a : ℕ)‖ := by
     funext a
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 2
     ac_rfl
   rw [hpow]

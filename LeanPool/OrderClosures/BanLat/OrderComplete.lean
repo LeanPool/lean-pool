@@ -89,7 +89,7 @@ noncomputable def conditionallyCompleteLatticeOfHasLUB
         (add_le_add_iff_left a).mp (by simpa only [add_zero] using h (a + b))
       simpa [sSup_fn] using hzero
     · have hb := h.bddAbove
-      simpa only [sSup_fn, dif_pos (And.intro hne hb)] using
+      simpa only [sSup_fn, dite_eq_left (And.intro hne hb)] using
         (Classical.choose_spec (hLUB hne hb))
   exact
     { (inferInstance : Lattice X) with

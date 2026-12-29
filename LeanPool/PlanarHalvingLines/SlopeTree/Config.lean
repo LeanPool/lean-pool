@@ -100,7 +100,7 @@ theorem exists_sep_depth_unif {ι : Type*} [Finite ι] (x : ι → ℝ) (hx : Fu
     by_contra hne
     have : (i, j) ∈ P := by rw [hP, Finset.mem_filter]; exact ⟨Finset.mem_univ _, hne⟩
     rw [hPe] at this; simp at this
-  have hPn : P.Nonempty := Finset.nonempty_iff_ne_empty.mpr hPe
+  have hPn : P.Nonempty := Finset.ne_empty_iff_nonempty.mp hPe
   set g := P.inf' hPn (fun p => |x p.1 - x p.2|) with hg
   have hgpos : 0 < g := by
     rw [hg, Finset.lt_inf'_iff]

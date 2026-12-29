@@ -215,7 +215,8 @@ theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
       rw [List.map_cons, List.prod_cons, List.map_cons, List.prod_cons,
         mul_apply_eq_comp, mul_apply_eq_comp, ih p]
       simp only [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
-        L', LinearMap.comp_apply, LinearEquiv.coe_coe, B₀.apply_symm_apply, map_sub, map_smul]
+        L', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, B₀.apply_symm_apply, map_sub,
+            map_smul]
   have hL'_prod_zero : ∀ p : F × F,
       ((L_roots.map (fun β => L' - β • (1 : Module.End F (F × F)))).prod) p = 0 := fun p => by
     rw [hL'_conj L_roots p, hprod_zero (B₀ p), B₀.symm.map_zero]
@@ -435,7 +436,7 @@ private noncomputable def linearEquivEquivLinearIndependent {K V : Type*}
     invFun := fun s =>
       b₀.equiv (basisOfLinearIndependentOfCardEqFinrank' s.1 s.2 (by simp [hn])) (Equiv.refl _)
     left_inv := fun e => LinearEquiv.toLinearMap_injective (b₀.ext fun i => by
-      simp only [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply,
+      simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply,
         coe_basisOfLinearIndependentOfCardEqFinrank'])
     right_inv := fun s => Subtype.ext (funext fun i => by
       simp only [Module.Basis.equiv_apply, Equiv.refl_apply,

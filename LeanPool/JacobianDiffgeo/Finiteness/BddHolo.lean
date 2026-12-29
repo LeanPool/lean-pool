@@ -324,7 +324,7 @@ noncomputable def restrictGerm {S' S : Opens X} (hc : closure (S' : Set X) ⊆ (
   have hbdd := hcompact.exists_bound_of_continuousOn hcont
   ⟨BoundedContinuousFunction.ofNormedAddCommGroup
       (fun z : ↥(S' : Set X) => (φ : RS.MeroGermOn X (S : Set X)).holoRepr z)
-      (hCS'.continuousOn.comp_continuous continuous_subtype_val (fun z => z.2))
+      (hCS'.continuousOn.comp_continuous continuous_subtypeVal (fun z => z.2))
       hbdd.choose
       (fun z => hbdd.choose_spec z (subset_closure z.2)),
     ⟨(φ : RS.MeroGermOn X (S : Set X)).holoRepr, hCS', fun _ => rfl⟩⟩

@@ -235,7 +235,7 @@ theorem Matrix.IsHermitian.cfc_eq_any_unitary {n 𝕜 : Type*} [RCLike 𝕜] [Fi
   {A : Matrix n n 𝕜} (hA : A.IsHermitian) {U : unitaryGroup n 𝕜} {D : n → ℝ}
   (hUD : A = U.val * diagonal (RCLike.ofReal ∘ D) * star U.val) (f : ℝ → ℝ) :
     hA.cfc f = U.val * diagonal (RCLike.ofReal ∘ f ∘ D) * star U.val :=
-  Matrix.IsHermitian.cfc_eq_any_isometry hA U.2.2 U.2.1 hUD f
+  Matrix.IsHermitian.cfc_eq_any_isometry hA U.property.2 U.property.1 hUD f
 
 private theorem Matrix.cfc_conj_isometry' (hA : A.IsHermitian) (f : ℝ → ℝ) {u : Matrix d₂ d 𝕜}
   (hu₁ : u.Isometry) (hu₂ : uᴴ.Isometry) :
@@ -248,13 +248,13 @@ private theorem Matrix.cfc_conj_isometry' (hA : A.IsHermitian) (f : ℝ → ℝ)
   · dsimp [U']
     rw [conjTranspose_mul, Matrix.mul_assoc]
     nth_rw 2 [← Matrix.mul_assoc]
-    rw [show _ * _ᴴ = 1 from hA.eigenvectorUnitary.2.2, Matrix.one_mul]
+    rw [show _ * _ᴴ = 1 from hA.eigenvectorUnitary.property.2, Matrix.one_mul]
     simpa [Isometry] using hu₂
   · dsimp [U']
     rw [conjTranspose_mul, Matrix.mul_assoc]
     nth_rw 2 [← Matrix.mul_assoc]
     rw [hu₁, Matrix.one_mul]
-    exact hA.eigenvectorUnitary.2.1
+    exact hA.eigenvectorUnitary.property.1
   · rw [hA.spectral_theorem]
     simp only [Unitary.conjStarAlgAut_apply, Matrix.mul_assoc, conjTranspose_mul, U']
     rfl
@@ -310,7 +310,7 @@ theorem Matrix.commute_euclideanLin (hAB : Commute A B) :
   ext v i
   convert congr(($hAB).mulVec (WithLp.ofLp v) i) using 0
   simp only [mul_apply_eq_comp, ← Matrix.mulVec_mulVec];
-  simp only [ofLp_toLpLin, toLin'_apply, mulVec_mulVec]
+  simp only [ofLp_toLpLin, mulVec_mulVec]
 
 section commute_module
 open Module.End
@@ -628,7 +628,7 @@ theorem star_shared_mul_B_mul_IsDiag : IsDiag
         ) * ( Matrix.sharedEigenvectorUnitary hA hB hAB : Matrix d d 𝕜 )ᴴ = 1 from ?_ );
     · convert! congr_fun ( congr_fun this j ) i using 1;
       simp only [Pi.single_apply, Matrix.one_apply];
-    · exact Matrix.mem_unitaryGroup_iff.mp ( Matrix.sharedEigenvectorUnitary hA hB hAB ).2;
+    · exact Matrix.mem_unitaryGroup_iff.mp ( Matrix.sharedEigenvectorUnitary hA hB hAB ).property;
   simp_all only [mulVec_mulVec, funext_iff, mulVec, Pi.smul_apply, conjTranspose_apply,
     RCLike.star_def, star_apply, diag_apply];
   simp_all only [dotProduct, Matrix.mul_apply, conjTranspose_apply, RCLike.star_def, star_apply];
@@ -669,7 +669,7 @@ instance instInvertibleUnitaryGroup (U : Matrix.unitaryGroup d 𝕜) : Invertibl
 /-- The inverse of a unitary matrix, regarded as an ambient matrix. -/
 instance EuclideanJordan.instInvertibleUnitaryMatrix
     (U : Matrix.unitaryGroup d 𝕜) : Invertible U.val :=
-  ⟨star U.val, U.2.1, U.2.2⟩
+  ⟨star U.val, U.property.1, U.property.2⟩
 
 /-- If a matrix is diagonalized by a unitary matrix, then it can be written as a
 CFC of a (particular, canonical) diagonal matrix. -/
@@ -685,8 +685,8 @@ theorem Matrix.IsDiag.exists_cfc {U : Matrix.unitaryGroup d 𝕜} {M : Matrix d 
   rw [← Matrix.inv_mul_eq_iff_eq_mul_of_invertible] at hU
   rw [← hU, ← Matrix.mul_assoc]
   congr; rotate_right
-  · exact Matrix.inv_eq_right_inv U.2.1
-  · exact Matrix.inv_eq_left_inv U.2.1
+  · exact Matrix.inv_eq_right_inv U.property.1
+  · exact Matrix.inv_eq_left_inv U.property.1
   have hdiag_cast :
       (Matrix.diagonal (fun x : d => ((e x).val : 𝕜))) =
         Matrix.diagonal (fun x : d => (((e x).val : ℝ) : 𝕜)) := by

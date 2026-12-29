@@ -444,7 +444,7 @@ private lemma measure_pi_ballTwo (n : ℕ) (hn : 0 < n)
     · intro ha
       have hz : valuation K (a idx / ϖ) ≤ 1 := by
         rw [map_div₀]
-        exact (div_le_one₀ (zero_lt_iff.mpr hvne)).mpr (hmax _ (ha idx))
+        exact (div_le_one₀ (pos_iff_ne_zero.mpr hvne)).mpr (hmax _ (ha idx))
       set z : 𝒪[K] := ⟨a idx / ϖ, ((valuation K).mem_integer_iff _).mpr hz⟩ with hz'
       refine ⟨IsLocalRing.residue 𝒪[K] z, (hmem2 _ _).mpr ⟨?_, fun i _ => ha i⟩⟩
       have h0 := hrep0 z
@@ -454,7 +454,7 @@ private lemma measure_pi_ballTwo (n : ℕ) (hn : 0 < n)
         field_simp
       rw [heq, map_mul]
       calc valuation K ϖ * valuation K ((z : K) - rep (IsLocalRing.residue 𝒪[K] z))
-          < valuation K ϖ * 1 := mul_lt_mul_of_pos_left h0 (zero_lt_iff.mpr hvne)
+          < valuation K ϖ * 1 := mul_lt_mul_of_pos_left h0 (pos_iff_ne_zero.mpr hvne)
         _ = valuation K ϖ := mul_one _
     · rintro ⟨κ, hκ⟩
       obtain ⟨h0, hrest⟩ := (hmem2 κ a).mp hκ
@@ -714,7 +714,7 @@ private lemma exists_isEisenstein_integral_model {n : ℕ} (hn : 0 < n) {a : Fin
     have hsq : valuation K (ϖ₀ : K) ^ 2 < valuation K (ϖ₀ : K) := by
       calc valuation K (ϖ₀ : K) ^ 2
           = valuation K (ϖ₀ : K) * valuation K (ϖ₀ : K) := sq _
-        _ < valuation K (ϖ₀ : K) * 1 := mul_lt_mul_of_pos_left hϖlt (zero_lt_iff.mpr hne0)
+        _ < valuation K (ϖ₀ : K) * 1 := mul_lt_mul_of_pos_left hϖlt (pos_iff_ne_zero.mpr hne0)
         _ = valuation K (ϖ₀ : K) := mul_one _
     exact (not_le_of_gt hsq) (hlb.trans hvle)
 
@@ -777,7 +777,7 @@ private lemma valuation_pow_lt_valuation_pow {ϖ : K} (hϖ0 : ϖ ≠ 0) (hϖ1 : 
   calc valuation K ϖ ^ l
       = valuation K ϖ ^ k * valuation K ϖ ^ (l - k) := by rw [← pow_add]; congr 1; omega
     _ < valuation K ϖ ^ k * 1 :=
-        mul_lt_mul_of_pos_left hlt1 (zero_lt_iff.mpr (pow_ne_zero _ hne))
+        mul_lt_mul_of_pos_left hlt1 (pos_iff_ne_zero.mpr (pow_ne_zero _ hne))
     _ = valuation K ϖ ^ k := mul_one _
 
 /-- Inside the integer box, the hyperplane `a j = 0` is null: for every `m` the box contains `m`

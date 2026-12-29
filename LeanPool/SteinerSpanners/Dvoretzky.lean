@@ -1281,7 +1281,7 @@ private lemma flm_l2_into_lp (h_lp : ∀ (p : ℝ), 1 ≤ p → ∀ {d : ℕ} (x
     have h64 : (64 : ℝ) ^ d₂ ≤ Real.exp (6 * (d₂ : ℝ)) := by
       have hpow : (2 : ℝ) ^ (6 * d₂) ≤ (Real.exp 1) ^ (6 * d₂) :=
         pow_le_pow_left₀ (by norm_num) hexp1 (6 * d₂)
-      rw [← Real.exp_nat_mul, mul_one, Nat.cast_mul, Nat.cast_ofNat] at hpow
+      rw [← Real.exp_natCast_mul, mul_one, Nat.cast_mul, Nat.cast_ofNat] at hpow
       have h64_eq : (2 : ℝ) ^ (6 * d₂) = (64 : ℝ) ^ d₂ := by
         rw [pow_mul]
         norm_num

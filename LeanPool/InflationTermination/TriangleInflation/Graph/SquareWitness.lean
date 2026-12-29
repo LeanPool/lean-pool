@@ -224,7 +224,7 @@ theorem fam_term_zero (q : ℝ) (S : Finset (κ × Fin t)) (hS : Spread S) (g : 
   · rw [ite_eq_right h0]
     have hn : ¬ ∀ v ∈ S, v.1 = g := by
       intro hall
-      obtain ⟨l, hl⟩ := Finset.nonempty_iff_ne_empty.2 h0
+      obtain ⟨l, hl⟩ := Finset.ne_empty_iff_nonempty.1 h0
       obtain ⟨l', hl', hne⟩ := hS l hl
       exact hne (by rw [hall l hl, hall l' hl'])
     rw [ite_eq_right hn]

@@ -41,7 +41,7 @@ theorem singleton_enumerator (a c : AddChar G ℝ) (u : ℝ) :
     simp only [mem_erase, mem_univ, and_true, mem_singleton]
     constructor
     · intro hs
-      obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.mpr hs
+      obtain ⟨x, hx⟩ := ne_empty_iff_nonempty.mp hs
       cases x; ext i; cases i; simp [hx]
     · rintro rfl; simp
   simp [W, eu, term]

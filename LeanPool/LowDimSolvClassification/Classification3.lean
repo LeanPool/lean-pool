@@ -310,7 +310,7 @@ theorem classification (dim3 : finrank K L = 3) (hs : IsSolvable L) :
       map_lie' := by
         intro x y
         simp only [trivial_lie_zero, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
-          LinearEquiv.coe_coe, Basis.equivFun_apply, map_zero]
+          LinearEquiv.coe_toLinearMap, Basis.equivFun_apply, map_zero]
     })
   · right -- dim commutator is 1
     by_cases cc : IsTwoStepNilpotent K L
@@ -474,12 +474,12 @@ private lemma iso_iff_mp {α α' β β' : K} (hα : α ≠ 0) (hα' : α' ≠ 0)
     ext x
     unfold Family.ade₁Restr
     rw [LinearMap.coe_comp]
-    rw [LinearEquiv.coe_coe, Function.comp_apply, LinearMap.coe_comp, Function.comp_apply]
+    rw [LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearMap.coe_comp, Function.comp_apply]
     rw [Family.ad_restr_apply, Family.ad_restr_apply]
     unfold Family.adjoint
     simp only [ad_apply]
     unfold f_restr
-    rw [LinearEquiv.coe_coe, LieEquiv.coe_toLinearEquiv]
+    rw [LinearEquiv.coe_toLinearMap, LieEquiv.coe_toLinearEquiv]
     rw [LieEquiv.commutator_equiv_apply]
     simp only [LieEquiv.map_lie]
     rw [LieEquiv.coe_toLinearEquiv]
@@ -589,13 +589,13 @@ theorem not_iso_hyperbolic {α β : K} (hα : α ≠ 0) : IsEmpty (Family K α �
   have ad_conj : adfe₁ = f' ∘ₗ ade₁ ∘ₗ f'.symm := by
     ext x
     rw [LinearMap.coe_comp]
-    rw [LinearEquiv.coe_coe, Function.comp_apply, LinearMap.coe_comp, Function.comp_apply]
+    rw [LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearMap.coe_comp, Function.comp_apply]
     unfold adfe₁ ade₁ Family.ade₁Restr
     rw [Hyperbolic.ad_restr_apply, Family.ad_restr_apply]
     unfold Hyperbolic.adjoint Family.adjoint
     simp only [ad_apply]
     unfold f'
-    rw [LinearEquiv.coe_coe, LieEquiv.coe_toLinearEquiv]
+    rw [LinearEquiv.coe_toLinearMap, LieEquiv.coe_toLinearEquiv]
     rw [LieEquiv.commutator_equiv_apply]
     simp only [LieEquiv.map_lie]
     congr

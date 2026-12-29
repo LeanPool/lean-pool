@@ -333,7 +333,7 @@ theorem QuantumGraph.dimOfPiMatSubmodule_eq_trace_counit :
     StarAlgEquiv.lTensor_toLinearMap]
   rw [LinearMap.comp_assoc, LinearMap.map_comp_lTensor]
   simp only [one_div, QuantumSet.Psi_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   congr 1
   ext; simp
 
@@ -350,7 +350,8 @@ theorem Coalgebra.counit_self_tensor_mulOpposite_eq_bra_one
     Coalgebra.inner_eq_counit', Coalgebra.counit_mulOpposite_eq,
     MulOpposite.inner_eq, MulOpposite.unop_one,
     TensorProduct.AlgebraTensorModule.map_tmul]
-  simp only [LinearEquiv.coe_coe, TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul, mul_comm]
+  simp only [LinearEquiv.coe_toLinearMap, TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul,
+      mul_comm]
 
 lemma QuantumGraph.NumOfEdges_apply {A : Type*} [starAlgebra A] [QuantumSet A]
   (f : A →ₗ[ℂ] A) : NumOfEdges f = inner ℂ 1 (f 1) :=
@@ -379,7 +380,7 @@ private lemma Coalgebra.counit_self_tensor_mulOpposite_eq_bra_one_piMat :
   apply TensorProduct.ext'
   intro x y
   simp only [TensorProduct.instCoalgebraStruct'_counit, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, Function.comp_apply, TensorProduct.AlgebraTensorModule.map_tmul,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, TensorProduct.AlgebraTensorModule.map_tmul,
     counit_mulOpposite_eq, TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul,
     mul_comm, Algebra.TensorProduct.one_def, ContinuousLinearMap.toLinearMap_innerSL_apply,
     innerₛₗ_apply_apply, TensorProduct.inner_tmul, MulOpposite.inner_eq,
@@ -1016,7 +1017,8 @@ theorem unitaryTensorEuclidean_symm_apply {U : (i : ι) → Matrix.unitaryGroup 
   simp_rw [unitaryTensorEuclidean, LinearIsometryEquiv.symm_trans, LinearIsometryEquiv.trans_apply,
     LinearIsometryEquiv.symm_apply_apply]
   simp only [LinearIsometryEquiv.piLpCongrRight_symm, LinearIsometryEquiv.symm_symm,
-    LinearIsometryEquiv.TensorProduct.map_symm_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe,
+    LinearIsometryEquiv.TensorProduct.map_symm_apply, TensorProduct.map_tmul,
+        LinearEquiv.coe_toLinearMap,
       EmbeddingLike.apply_eq_iff_eq]
   apply congrArg₂ (fun a b => a ⊗ₜ[ℂ] b)
   · exact Matrix.UnitaryGroup.toEuclideanLinearIsometryEquiv_apply' (U i.1) x
@@ -1461,7 +1463,7 @@ lemma Matrix.trace_piMatTensorProductEquiv_lTensor_unop_map_modAut
     AlgEquiv.toLinearMap_apply]
   apply Finset.sum_congr rfl
   intro value _
-  rw [AlgEquiv.op_apply_apply, LinearEquiv.coe_coe, unop_apply, MulOpposite.unop_op]
+  rw [AlgEquiv.op_apply_apply, LinearEquiv.coe_toLinearMap, unop_apply, MulOpposite.unop_op]
   simp_rw [PiMat.modAut_trace_apply]
   rfl
 
@@ -1475,9 +1477,9 @@ lemma Matrix.trace_piMatTensorProductEquiv_lTensor_unop_tenSwap
   obtain ⟨S, hS⟩ := TensorProduct.exists_finset x
   rw [← LinearEquiv.coe_toLinearMap]
   simp_rw [hS, map_sum, Finset.sum_apply, Matrix.trace_sum,
-    LinearEquiv.coe_coe, tenSwap_apply,
+    LinearEquiv.coe_toLinearMap, tenSwap_apply,
     LinearMap.lTensor_tmul, PiMatTensorProductEquiv_tmul, Matrix.trace_kronecker,
-    LinearEquiv.coe_coe, unop_apply]
+    LinearEquiv.coe_toLinearMap, unop_apply]
   apply Finset.sum_congr rfl
   intro value _
   rw [mul_comm]

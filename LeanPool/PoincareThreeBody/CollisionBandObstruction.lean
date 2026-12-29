@@ -40,7 +40,7 @@ theorem resonantCollisionBandActions_dense (eccentricity : ℝ) :
   intro action haction
   have hopen : IsOpen
       {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.1.1 ^ 2} :=
-    isOpen_lt continuous_const ((continuous_subtype_val.comp continuous_subtype_val).pow 2)
+    isOpen_lt continuous_const ((continuous_subtypeVal.comp continuous_subtypeVal).pow 2)
   have hclosure := (resonantInteriorPositiveActions_dense eccentricity).open_subset_closure_inter
     hopen haction
   have himage :
@@ -125,15 +125,15 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_on_collisi
     fun candidate ↦ leadingActionDifferential F
       (fixedEccentricityAction eccentricity candidate.1.1.1)
   have hfrequency : Continuous frequency :=
-    (continuous_delaunayFrequencyOnPositive.comp continuous_subtype_val).comp
-      continuous_subtype_val
+    (continuous_delaunayFrequencyOnPositive.comp continuous_subtypeVal).comp
+      continuous_subtypeVal
   have hdifferential : Continuous differential := by
     rw [continuous_iff_continuousAt]
     intro candidate
     let interiorCandidate : InteriorPositiveAction eccentricity := candidate.1
     have hbase := IsJointlyAnalytic.continuous_leadingActionDifferentialAtEccentricity
       hδ hanalytic heccentricity heccentricityOne
-    exact hbase.continuousAt.comp continuousAt_subtype_val
+    exact hbase.continuousAt.comp continuousAt_subtypeVal
   apply wedge_eq_zero_of_dense_resonances
     (resonantCollisionBandActions_dense eccentricity) hfrequency hdifferential
   intro resonant hresonant

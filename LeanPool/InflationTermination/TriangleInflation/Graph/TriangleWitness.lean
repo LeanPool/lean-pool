@@ -386,7 +386,7 @@ theorem master (q : ℝ) (hq : 0 ≤ q) {n : ℕ} (S : Fin n → Finset (Obs t))
     refine triCoeff_eq_one BB ?_
     by_cases hemp : BB = ∅
     · exact Or.inl hemp
-    · obtain ⟨v, hv⟩ := Finset.nonempty_iff_ne_empty.2 hemp
+    · obtain ⟨v, hv⟩ := Finset.ne_empty_iff_nonempty.1 hemp
       rw [hBB, Finset.mem_disjiUnion] at hv
       obtain ⟨m, -, hvm⟩ := hv
       rcases hfam m with hme | ⟨a, ha, b, hb, hne⟩

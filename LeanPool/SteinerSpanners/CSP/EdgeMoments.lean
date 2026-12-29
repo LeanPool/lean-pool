@@ -925,7 +925,7 @@ private lemma hypergeometricMoment_bound : ∀ (L r0 q1 lam0 gamma0 : ℕ) (σ D
       calc
         (ε + 1) ^ r0 ≤ (Real.exp ε) ^ r0 :=
           pow_le_pow_left₀ (by linarith) (Real.add_one_le_exp ε) r0
-        _ = Real.exp ((r0 : ℝ) * ε) := (Real.exp_nat_mul ε r0).symm
+        _ = Real.exp ((r0 : ℝ) * ε) := (Real.exp_natCast_mul ε r0).symm
     have h2 : Real.exp ((r0 : ℝ) * ε) ≤ cspGamma r0 := exponentialGammaBound r0
     have hγ_nn : 0 ≤ cspGamma r0 := by
       unfold cspGamma
@@ -1099,7 +1099,7 @@ private lemma vandermondeMoment_bound : ∀ (L beta0 gamma0 r0 : ℕ),
     have h1 : (η + 1) ^ M ≤ Real.exp ((M : ℝ) * η) := by
       calc
         (η + 1) ^ M ≤ (Real.exp η) ^ M := pow_le_pow_left₀ (by linarith) (Real.add_one_le_exp η) M
-        _ = Real.exp ((M : ℝ) * η) := (Real.exp_nat_mul η M).symm
+        _ = Real.exp ((M : ℝ) * η) := (Real.exp_natCast_mul η M).symm
     have hM_le : (M : ℝ) ≤ (r0 : ℝ) * (2 : ℝ) ^ ((L : ℝ) + 1) := by
       have hM_nat : M ≤ r0 * 2 ^ (L + 1) := by
         dsimp [M, N0]

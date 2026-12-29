@@ -378,7 +378,7 @@ theorem zeroPaddingBand
   · refine ⟨fun m => False.elim (by simpa [hL] using m.2), ?_⟩
     have hEempty : E = ∅ := by
       by_contra hne
-      have hnonempty : E.Nonempty := Finset.nonempty_iff_ne_empty.mpr hne
+      have hnonempty : E.Nonempty := Finset.ne_empty_iff_nonempty.mp hne
       rcases hnonempty with ⟨n, hn⟩
       obtain ⟨_, hlt⟩ := hE n hn
       omega

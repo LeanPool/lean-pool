@@ -43,12 +43,12 @@ lemma continuous_sub_div_two : Continuous fun (y : ℝ) ↦ 1 - y / 2 :=
   (continuous_sub_left _).comp <| continuous_mul_const _
 
 lemma isClosed_mid (n : ℕ) : IsClosed (mid n) :=
-  continuous_iff_isClosed.mp (continuous_uliftDown.subtype_val.norm.prodMap continuous_id)
+  continuous_iff_isClosed.mp (continuous_uliftDown.subtypeVal.norm.prodMap continuous_id)
     {⟨x, y, _⟩ : ℝ × I | x ≤ 1 - y / 2} <| isClosed_le continuous_fst <|
     continuous_sub_div_two.comp <| continuous_subtypeVal.comp continuous_snd
 
 lemma isClosed_rim (n : ℕ) : IsClosed (rim n) :=
-  continuous_iff_isClosed.mp (continuous_uliftDown.subtype_val.norm.prodMap continuous_id)
+  continuous_iff_isClosed.mp (continuous_uliftDown.subtypeVal.norm.prodMap continuous_id)
     {⟨x, y, _⟩ : ℝ × I | x ≥ 1 - y / 2} <| isClosed_le
     (continuous_sub_div_two.comp <| continuous_subtypeVal.comp continuous_snd) continuous_fst
 

@@ -958,7 +958,7 @@ private lemma pseudoInvOU_sub_const {ι : Type*} [Fintype ι]
   split_ifs with ha0
   · rfl
   · congr 1
-    rw [map_sub, lp.coeFn_sub, Pi.sub_apply]
+    rw [map_sub, FunLike.coe_sub, Pi.sub_apply]
     have hc0 : B.repr (Lp.const 2 γ^[ι] c) a = 0 := by
       have ha_ne : a ≠ 0 := fun h ↦ ha0 (by rw [h, multiIndexDeg_zero])
       rw [B.repr_apply_apply]

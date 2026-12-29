@@ -244,7 +244,7 @@ theorem hausdorffMeasure_image_le_mul_aux {X : Type*} [MetricSpace X]
     rw [eventually_nhdsWithin_iff]
     filter_upwards [ball_mem_nhds _ (lt_min hrE₀ hrF₀)] with y hy hyt
     grw [← le_self_add]
-    rw [edist_nndist, edist_nndist, ← ENNReal.coe_rpow_of_nonneg _ (by positivity)]
+    rw [eDist_nnDist, eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg _ (by positivity)]
     norm_cast
     rw [← NNReal.coe_le_coe]
     push_cast

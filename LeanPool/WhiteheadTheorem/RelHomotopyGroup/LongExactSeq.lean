@@ -138,12 +138,12 @@ noncomputable def g''
       apply Continuous.if_le
       · refine f'.val.continuous.comp <| Cube.splitAtLast.symm.continuous.comp ?_
         refine Continuous.prodMk (Continuous.comp continuous_projIcc ?_) continuous_snd
-        exact Continuous.mul continuous_const <| Continuous.subtype_val continuous_fst
-      · refine Continuous.subtype_val <| H.continuous.comp ?_
+        exact Continuous.mul continuous_const <| Continuous.subtypeVal continuous_fst
+      · refine Continuous.subtypeVal <| H.continuous.comp ?_
         refine Continuous.prodMk (Continuous.comp continuous_projIcc ?_) continuous_snd
         refine Continuous.sub ?_ continuous_const
-        exact Continuous.mul continuous_const <| Continuous.subtype_val continuous_fst
-      · exact Continuous.subtype_val continuous_fst
+        exact Continuous.mul continuous_const <| Continuous.subtypeVal continuous_fst
+      · exact Continuous.subtypeVal continuous_fst
       · exact continuous_const
       · intro ⟨yn, y⟩ hyn
         dsimp only at hyn ⊢; rw [hyn]
@@ -236,14 +236,14 @@ noncomputable def G''
       · refine f'.val.continuous.comp <| Cube.splitAtLast.symm.continuous.comp ?_
         refine Continuous.prodMk (Continuous.comp continuous_projIcc ?_)
           (Continuous.snd continuous_snd)
-        refine Continuous.mul ?_ (Continuous.subtype_val <| Continuous.fst continuous_snd)
+        refine Continuous.mul ?_ (Continuous.subtypeVal <| Continuous.fst continuous_snd)
         refine Continuous.div continuous_const (by fun_prop) fun x ↦ ?_
         linarith only [x.1.property.1]
-      · refine Continuous.subtype_val <| H.continuous.comp ?_
+      · refine Continuous.subtypeVal <| H.continuous.comp ?_
         refine Continuous.prodMk (Continuous.comp continuous_projIcc ?_)
           (Continuous.snd continuous_snd)
         fun_prop
-      · exact Continuous.subtype_val <| Continuous.fst continuous_snd
+      · exact Continuous.subtypeVal <| Continuous.fst continuous_snd
       · fun_prop
       · intro ⟨t, ⟨yn, y⟩⟩ hyn
         dsimp only at hyn ⊢; rw [hyn]

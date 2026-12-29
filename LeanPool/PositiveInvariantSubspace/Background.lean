@@ -450,7 +450,7 @@ theorem local_quasinilpotence {T : Op 𝕜 (Seq 𝕜 p)} (hp : p < ∞) (hT : Po
   have hlow (n : ℕ) (hn : 1 ≤ n) : (min b 1 * c)^n ≤ ‖(T^(k*n)) u‖ := by
     have hdom (r : ℕ) : (u i • lp.single p i (1 : 𝕜) : Seq 𝕜 p) r ≤ u r := by
       by_cases he : r = i
-      · subst r; simp [lp.coeFn_smul]
+      · subst r; simp [FunLike.coe_smul]
       · change u i * (lp.single p i (1 : 𝕜) : Seq 𝕜 p) r ≤ u r
         rw [lp.single_apply_ne p i _ he, mul_zero]
         exact hu_pos r
