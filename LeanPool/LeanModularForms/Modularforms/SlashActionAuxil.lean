@@ -169,7 +169,8 @@ lemma Γ2_c_eq_zero (A : Γ 2) (h : A.val 1 0 = 0) : A ∈ Subgroup.closure {α,
       exact property.2.1
     cases ha with
     | inl h_1 =>
-      have h11 : val.val 1 1 = 1 := by have := val.property; rw [Matrix.det_fin_two] at this; simp_all
+      have h11 : val.val 1 1 = 1 := by have :=
+          val.property; rw [Matrix.det_fin_two] at this; simp_all
       have h_alpha_k : val = α ^ k := by
         refine Subtype.ext ?_
         rw [α_zpow_val]
@@ -349,7 +350,8 @@ theorem slashaction_generators_GL2R
     forall_eq_or_imp, implies_true, and_self]
 
 theorem slashaction_generators_Γ2
-    (f : ℍ → ℂ) (k : ℤ) (hα : f ∣[k] α.val = f) (hβ : f ∣[k] β.val = f) (hnegI : f ∣[k] negI.val = f) :
+    (f : ℍ → ℂ) (k : ℤ) (hα : f ∣[k] α.val = f) (hβ : f ∣[k] β.val = f) (hnegI : f ∣[k] negI.val =
+        f) :
     (∀ γ ∈ Subgroup.map (SpecialLinearGroup.mapGL ℝ) (Γ 2), f ∣[k] γ = f) := by
   intro γ hγ
   simp only [Subgroup.mem_map] at hγ

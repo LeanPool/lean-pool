@@ -691,8 +691,8 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
   have hMp_val : Mp = 1701 := by dsimp only [Mp]; omega
   have hW_exists : ∀ e : I₂ m,
       ∃ W : Finset (Fin (2 * m)),
-        W ⊆ (Finset.univ \ e.val).filter (fun x ↦ ¬ Forbidden G (insert x e.val)) ∧ W.card = Mp :=
-            by
+        W ⊆ (Finset.univ \ e.val).filter (fun x ↦ ¬ Forbidden G (insert x e.val)) ∧ W.card =
+            Mp := by
     intro e
     have hge := card_nonforbidden_supersets_ge (m := m) (L := L) (by omega) hG_unif hG_mult
       e.val (Finset.mem_powersetCard.mp e.property).2

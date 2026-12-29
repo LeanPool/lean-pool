@@ -73,8 +73,8 @@ theorem localSkolem_sigma_functions_countable (Γ : Set (Σ n, L.BoundedFormula�
     (hΓ : Γ.Countable) : Countable (Σ n, (localSkolem L Γ).Functions n) := by
   have : Countable ↥Γ := hΓ.to_subtype
   have hinj : Function.Injective
-      (fun p : (Σ n, (localSkolem L Γ).Functions n) => (⟨⟨p.1 + 1, p.2.val⟩, p.2.property⟩ : ↥Γ)) :=
-          by
+      (fun p : (Σ n, (localSkolem L Γ).Functions n) => (⟨⟨p.1 + 1, p.2.val⟩,
+          p.2.property⟩ : ↥Γ)) := by
     rintro ⟨na, φa, ha⟩ ⟨nb, φb, hb⟩ h
     simp only [Subtype.mk.injEq, Sigma.mk.injEq] at h
     obtain ⟨hn, hφ⟩ := h

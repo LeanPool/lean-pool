@@ -77,7 +77,8 @@ def legendreAffineEquationEquiv (u v : F) :
     {xy : F × F // (legendreWeierstrassCurve u v).toAffine.Equation xy.1 xy.2} ≃
       {xy : F × F // xy.2 ^ 2 = xy.1 * (xy.1 - u) * (xy.1 - v)} where
   toFun xy := ⟨xy.val, (legendreWeierstrassCurve_equation_iff u v xy.val.1 xy.val.2).mp xy.property⟩
-  invFun xy := ⟨xy.val, (legendreWeierstrassCurve_equation_iff u v xy.val.1 xy.val.2).mpr xy.property⟩
+  invFun xy := ⟨xy.val,
+      (legendreWeierstrassCurve_equation_iff u v xy.val.1 xy.val.2).mpr xy.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

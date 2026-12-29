@@ -52,7 +52,8 @@ lemma csqrt_deriv (z : ℍ) : deriv (fun a : ℂ => cexp ((1 / (2 : ℂ))* (log 
     refine Complex.differentiableAt_log hzz
 
 lemma csqrt_differentiableAt (z : ℍ) : DifferentiableAt ℂ csqrt z :=
-  (Complex.differentiableAt_log (mem_slitPlane_iff.mpr (Or.inr (ne_of_lt z.coe_im_pos).symm))).const_mul
+  (Complex.differentiableAt_log (mem_slitPlane_iff.mpr
+      (Or.inr (ne_of_lt z.coe_im_pos).symm))).const_mul
     _ |>.cexp
 
 

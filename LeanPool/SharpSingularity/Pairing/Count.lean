@@ -105,7 +105,8 @@ def extensionEquiv (τ : Equiv.Perm {x // p x}) (hτ : IsFPFInv τ) :
     {σ : Equiv.Perm α // IsFPFInv σ ∧ ∀ x (hx : p x), σ x = τ ⟨x, hx⟩} ≃
       {ρ : Equiv.Perm {x // ¬ p x} // IsFPFInv ρ} where
   toFun σ := ⟨(restrictFun_involutive p σ).toPerm,
-    fun x => ⟨restrictFun_involutive p σ x, fun h => (σ.property.1 x.val).2 (congrArg Subtype.val h)⟩⟩
+    fun x => ⟨restrictFun_involutive p σ x,
+        fun h => (σ.property.1 x.val).2 (congrArg Subtype.val h)⟩⟩
   invFun ρ := ⟨(glueFun_involutive hτ ρ.property).toPerm,
     fun x => ⟨glueFun_involutive hτ ρ.property x, glueFun_ne hτ ρ.property x⟩,
     fun x hx => by

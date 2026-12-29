@@ -56,8 +56,10 @@ theorem InducedByBorel.symm {π : TTDegree ≃o TTDegree} (h : InducedByBorel π
     exact ⟨n, by simpa only [p, hn] using hw⟩
   have hmeas : ∀ n, MeasurableSet {Z | p n Z} := by
     intro n
-    have c1 : Measurable fun Z => F ((e n).1.val Z) := hF.comp (e n).1.property.continuous.measurable
-    exact (measurableSet_eq_fun ((e n).2.1.property.continuous.measurable.comp c1) measurable_id).inter
+    have c1 : Measurable fun Z => F ((e n).1.val Z) :=
+        hF.comp (e n).1.property.continuous.measurable
+    exact (measurableSet_eq_fun ((e n).2.1.property.continuous.measurable.comp c1)
+        measurable_id).inter
       (measurableSet_eq_fun (e n).2.2.property.continuous.measurable c1)
   refine ⟨fun Z => (e (Nat.find (hcover Z))).1.val Z,
     Measurable.find (fun n => (e n).1.property.continuous.measurable) hmeas hcover, fun Z => ?_⟩

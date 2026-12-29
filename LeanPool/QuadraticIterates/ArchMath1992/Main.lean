@@ -167,7 +167,8 @@ theorem section1_b_iff_c (ha : ¬IsSquare (-a : ℚ)) (n : ℕ) :
         = Submodule.span (ZMod 2)
             (Set.range fun i : Fin n ↦ sqClass (bSeq a ((i : ℕ) + 1) : ℚ)) := by
     have hdvd {i : Fin n} {d : ℕ} (hd : d ∣ (i : ℕ) + 1) : 1 ≤ d ∧ d ≤ n :=
-      ⟨Nat.pos_of_dvd_of_pos hd (by lia), (Nat.le_of_dvd (by lia) hd).trans (by have := i.isLt; lia)⟩
+      ⟨Nat.pos_of_dvd_of_pos hd (by lia),
+          (Nat.le_of_dvd (by lia) hd).trans (by have := i.isLt; lia)⟩
     apply le_antisymm
     · rw [Submodule.span_le, Set.range_subset_iff]
       intro i

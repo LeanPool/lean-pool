@@ -925,7 +925,8 @@ lemma lem_3_3_proof : ∀ (r d : ℕ), 4 ≤ r → 1 ≤ d → ∀ (p : ℝ), 1 
     refine ⟨?_, ?_, ?_⟩
     · -- Edge count bound `Nat.card H_r.edgeSet ≤ 2 * P.card`
       let E₁ : Finset (Sym2 ↥(P ∪ S_r)) :=
-        P.attach.image (fun x => s(⟨x.val, hP_sub x.property⟩, ⟨ψ_r x.val, hC_sub (blockDecode_mem r d x.val)⟩))
+        P.attach.image (fun x => s(⟨x.val, hP_sub x.property⟩, ⟨ψ_r x.val,
+            hC_sub (blockDecode_mem r d x.val)⟩))
       let pairs_C := (C_r ×ˢ C_r).filter
         (fun cc' => 1 ≤ hammingDist cc'.1 cc'.2 ∧ hammingDist cc'.1 cc'.2 ≤ k)
       let toSym2 : ↥pairs_C → Sym2 ↥(P ∪ S_r) := fun p =>

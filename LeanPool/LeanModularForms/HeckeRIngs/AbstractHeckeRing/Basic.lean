@@ -382,7 +382,8 @@ noncomputable instance instFintypeDecompQuot (P : HeckePair G) (g : P.Δ) :
 /-- Products of the form `a · h · b` with `h ∈ H`, `a, b ∈ Δ` remain in `Δ`. -/
 lemma delta_mul_mem (i : H) (a b : Δ) (h₀ : H.toSubmonoid ≤ Δ) :
     a * (i : G) * b ∈ Δ := by
-  rw [mul_assoc]; exact Submonoid.mul_mem _ a.property (Submonoid.mul_mem _ (h₀ i.property) b.property)
+  rw [mul_assoc]; exact Submonoid.mul_mem _ a.property (Submonoid.mul_mem _
+      (h₀ i.property) b.property)
 
 /-- The additive commutative group structure on the Hecke ring. -/
 noncomputable instance instAddCommGroup𝕋 : AddCommGroup (𝕋 P Z) :=

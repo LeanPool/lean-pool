@@ -326,7 +326,8 @@ lemma hasudorffMeasure_image_le_mul' {X : Type*} [MetricSpace X] [MeasurableSpac
   cases C with
   | top =>
     convert le_top
-    · simp [ENNReal.top_rpow_of_pos, hdimImg_pos, ENNReal.mul_eq_top, hμball, ENNReal.div_eq_top_iff,
+    · simp [ENNReal.top_rpow_of_pos, hdimImg_pos, ENNReal.mul_eq_top, hμball,
+          ENNReal.div_eq_top_iff,
         hsC.neg_resolve_right rfl]
     · infer_instance
   | coe C =>

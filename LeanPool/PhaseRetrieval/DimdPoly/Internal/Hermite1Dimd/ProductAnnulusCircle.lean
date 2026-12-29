@@ -184,8 +184,8 @@ private theorem localOrbit_eq_positiveFrequencyPolynomial
                       PhiKappaAlpha κ α z))
                   = ((localPart j M G).coeff α * PhiKappaAlpha κ α z) *
                       ((AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
-                        (AddCircle.fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t : ℂ))
-                            := by
+                        (AddCircle.fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t :
+                            ℂ)) := by
                           ring
               _ = ((localPart j M G).coeff α * PhiKappaAlpha κ α z) *
                     (AddCircle.fourier (totalDegree α : ℤ) t : ℂ) := by

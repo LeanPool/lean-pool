@@ -1194,7 +1194,8 @@ theorem prodSet_integral_bound {n : ℕ} (p : HolderTuple n) (P : Fin n → Dyad
       obtain ⟨j, hj⟩ := not_forall.mp hx'
       exact (Finset.prod_eq_zero (Finset.mem_univ j) (Set.indicator_of_notMem hj _)).symm
   have hint : ∀ j, Integrable ((P j).toSet.indicator (f j : (Fin d → ℝ) → ℝ)) volume := fun j =>
-    (memLp_one_iff_integrable.mp (TestFun.memLp (f j).property 1)).indicator (P j).measurableSet_toSet
+    (memLp_one_iff_integrable.mp (TestFun.memLp (f j).property 1)).indicator
+        (P j).measurableSet_toSet
   rw [hfun]
   refine ⟨?_, ?_⟩
   · rw [volume_pi]
@@ -2023,7 +2024,8 @@ theorem volume_biUnion_le_of_P3 {Q : DyadicCube d} {Ps : Set (DyadicCube d)} (hP
     change ∫ x, (G : (Fin d → ℝ) → ℝ) x = 0
     rw [hG, Submodule.coe_sum]
     simp only [Finset.sum_apply]
-    rw [integral_finsetSum _ fun P _ => memLp_one_iff_integrable.mp (TestFun.memLp (ρ' P).property 1)]
+    rw [integral_finsetSum _ fun P _ => memLp_one_iff_integrable.mp (TestFun.memLp
+        (ρ' P).property 1)]
     exact Finset.sum_eq_zero fun P _ => (hρ' P).2.1
   -- lower bound `K ε⁻¹ |Q|^{-(1-1/r)} S ≤ Λ_Q(G, u)`
   have hlow : K * ε⁻¹ * (Q.vol ^ (1 - 1 / r))⁻¹ * S ≤ slotForm T a g Q G := by
@@ -2329,7 +2331,8 @@ theorem TestFun.lpNorm_truncateₗ_rpow (P : DyadicCube d) (f : TestFun d) {q : 
 theorem abs_avg_le (P : DyadicCube d) (f : TestFun d) {q : ℝ} (hq : 1 ≤ q) :
     |avg P f| ≤ P.vol ^ (-(1 / q)) * lpNorm (f : (Fin d → ℝ) → ℝ) q := by
   have hV := P.vol_pos
-  have hH := abs_setIntegral_le_rpow_mul_lpNorm hq (TestFun.memLp f.property _) P.measurableSet_toSet
+  have hH := abs_setIntegral_le_rpow_mul_lpNorm hq (TestFun.memLp f.property _)
+      P.measurableSet_toSet
     (by rw [P.volume_toSet]; exact ENNReal.ofReal_ne_top)
   rw [P.volume_toSet, ENNReal.toReal_ofReal hV.le] at hH
   rw [avg, abs_div, abs_of_pos hV, div_le_iff₀ hV]
@@ -2955,7 +2958,8 @@ theorem sum_prod_le_prod_sum_rpow {ι : Type*} [MeasurableSpace ι] [MeasurableS
   have hL : ∑ i : s, ∏ j ∈ J, ENNReal.ofReal (a j i ^ p j) ^ (1 / p j) =
       ENNReal.ofReal (∑ i ∈ s, ∏ j ∈ J, a j i) := by
     rw [← Finset.sum_coe_sort s (fun i => ∏ j ∈ J, a j i),
-      ENNReal.ofReal_sum_of_nonneg fun (i : s) _ => Finset.prod_nonneg fun j hj => ha j hj i i.property]
+      ENNReal.ofReal_sum_of_nonneg fun (i : s) _ => Finset.prod_nonneg fun j hj => ha j hj i
+          i.property]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [ENNReal.ofReal_prod_of_nonneg fun j hj => ha j hj i i.property]
     refine Finset.prod_congr rfl fun j hj => ?_
@@ -4497,7 +4501,8 @@ theorem lpNorm_sum_coef_le (s : Finset (DyadicCube d)) {M : ℕ}
             (M * ∫ x, |(TestFun.truncateₗ S D.G : (Fin d → ℝ) → ℝ) x| ^ D.q) :=
           mul_le_mul_of_nonneg_left (sum_setIntegral_le_of_overlap s hM _ hq0) (by positivity)
       _ = (8 * C₉ ^ (1 / D.q) * (M : ℝ) * N) ^ D.q := by
-          rw [hE, ← lpNorm_rpow_eq_integral hq0 (TestFun.memLp (TestFun.truncateₗ S D.G).property _),
+          rw [hE, ← lpNorm_rpow_eq_integral hq0 (TestFun.memLp (TestFun.truncateₗ S D.G).property
+              _),
             ← hN, ← hMq]
           ac_rfl
   exact (Real.rpow_le_rpow_iff ENNReal.toReal_nonneg (by positivity) hq0).mp hpow
@@ -6363,7 +6368,8 @@ theorem FP_le (hP : D.Good P) :
     rw [hQ] at h
     have h2 := TestFun.lpNorm_le_rpow_of_integral_le (TestFun.truncateₗ P (D.g j)) (hpj j)
       (C := D.CG * (P.vol / D.Q.vol) * lpNorm (D.g j : (Fin d → ℝ) → ℝ) (D.p.p j) ^ D.p.p j) (by
-        rw [← lpNorm_rpow_eq_integral (hpj j) (TestFun.memLp (TestFun.truncateₗ P (D.g j)).property _),
+        rw [← lpNorm_rpow_eq_integral (hpj j) (TestFun.memLp (TestFun.truncateₗ P (D.g j)).property
+            _),
           TestFun.lpNorm_truncateₗ_rpow P (D.g j) (hpj j)]
         exact h)
     refine h2.trans (le_of_eq ?_)

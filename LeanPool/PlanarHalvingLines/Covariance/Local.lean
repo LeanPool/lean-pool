@@ -33,7 +33,8 @@ theorem mass_preimage_val (E : Set Ω) :
     mass (fun ω' : {ω // ω ∈ P} => σ ω'.val) (Subtype.val ⁻¹' E) = mass σ (P ∩ E) := by
   unfold mass
   have e : ∀ ω' : {ω // ω ∈ P},
-      (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.val) ω' = E.indicator σ ω'.val := by
+      (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.val) ω' =
+          E.indicator σ ω'.val := by
     intro ω'
     by_cases h : ω'.val ∈ E
     · rw [Set.indicator_of_mem (show ω' ∈ Subtype.val ⁻¹' E from h), Set.indicator_of_mem h]
@@ -200,19 +201,22 @@ theorem lemma7_2_local (c : ℕ) (ε₀ γ κ₀ : ℝ) (hε₀ : 0 < ε₀) (h�
       linarith
   have key := hmain (Ω := {ω // ω ∈ P}) μ' a' b' w' z' (fun ω' => ah ω'.val) (fun ω' => bh ω'.val)
     (fun ω' => wh ω'.val) (fun ω' => zh ω'.val) (Subtype.val ⁻¹' Hs) (Subtype.val ⁻¹' Ts) f' β₁ β₂
-    J₁ J₂ (fun ω' => hσ ω'.val) (fun ω' => hunit i s ω'.val ω'.property.1) (fun ω' => hunit j x ω'.val ω'.property.2)
+    J₁ J₂ (fun ω' => hσ ω'.val) (fun ω' => hunit i s ω'.val ω'.property.1)
+        (fun ω' => hunit j x ω'.val ω'.property.2)
     (fun ω' => rfl)
     (fun ω' ω'' h => by
       have := hah ω'.val ω'.property ω''.val ω''.property h
       simp only [a']
       rw [← mul_sub, abs_mul, abs_of_pos (by positivity : (0:ℝ) < 2 ^ i),
-        show s ω'.val - si - (s ω''.val - si) = s ω'.val - s ω''.val by ring, ← two_pow_mul_one_div i r]
+        show s ω'.val - si - (s ω''.val - si) = s ω'.val - s ω''.val by
+            ring, ← two_pow_mul_one_div i r]
       exact mul_le_mul_of_nonneg_left this (by positivity))
     (fun ω' ω'' h => by
       have := hbh ω'.val ω'.property ω''.val ω''.property h
       simp only [b']
       rw [← mul_sub, abs_mul, abs_of_pos (by positivity : (0:ℝ) < 2 ^ j),
-        show x ω'.val - xj - (x ω''.val - xj) = x ω'.val - x ω''.val by ring, ← two_pow_mul_one_div j r]
+        show x ω'.val - xj - (x ω''.val - xj) = x ω'.val - x ω''.val by
+            ring, ← two_pow_mul_one_div j r]
       exact mul_le_mul_of_nonneg_left this (by positivity))
     (fun ω' ω'' h => by
       have := hwh ω'.val ω'.property ω''.val ω''.property h

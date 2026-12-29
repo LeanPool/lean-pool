@@ -87,7 +87,8 @@ def refinedLabel (index : ContinuumIndex ↪ ContinuumIndex)
   let : Countable (RelevantCode index D) := by exact relevantCode_countable index D hD
   exact Classical.choose
     (exists_disjoint_refinement_countable
-      (fun a : RelevantCode index D ↦ label a.val) (private_decl% (relevantLabels_pairwise index D)))
+      (fun a : RelevantCode index D ↦ label a.val) (private_decl%
+          (relevantLabels_pairwise index D)))
 
 theorem refinedLabel_pairwise (index : ContinuumIndex ↪ ContinuumIndex)
     (D : Set ContinuumIndex) (hD : D.Countable) :
