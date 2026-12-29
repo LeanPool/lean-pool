@@ -329,21 +329,17 @@ Proved from `Corrector.exists_cubeEuclideanL8_gradient_sq_sum_le` and
 `ApproximateRecurrence.memLp_eight_grad_freshShellDirichlet`, hence from the
 external Calderon--Zygmund input
 `Algsuperdiff.Frozen.External.calderon_zygmund`. -/
-theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
-    ∃ C2 : ℝ, 0 < C2 ∧
+theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) : ∃ C2 : ℝ, 0 < C2 ∧
       ∀ (M : ABKModel d) (n : ℤ) (h : ℕ) (K j : ℕ) (e : Vec d),
         vecNorm e ≤ 1 → 0 < h → n + (h : ℤ) ≤ (K : ℤ) →
-        (∀ R ∈ descendantsAtDepth (originCube d (K : ℤ)) j,
-          MemLp (fun omega : CutoffSample d =>
-            vecNorm (cubeAverageVec R
-              (fun x => (alongIncrementPath n h
+        (∀ R ∈ descendantsAtDepth (originCube d (K : ℤ)) j, MemLp (fun omega : CutoffSample d =>
+            vecNorm (cubeAverageVec R (fun x => (alongIncrementPath n h
                 (closureDirichletFamily ((Annealed.sigmaBar M n : ℝ))⁻¹ e K)
                   omega.val).toH1Function.grad x))) 4 (cutoffSampleLaw M).toMeasure) ∧
         (gridFourthMoment (cutoffSampleLaw M).toMeasure
               (descendantsAtDepth (originCube d (K : ℤ)) j)
               (fun (R : TriadicCube d) (omega : CutoffSample d) =>
-                vecNorm (cubeAverageVec R
-                  (fun x => (alongIncrementPath n h
+                vecNorm (cubeAverageVec R (fun x => (alongIncrementPath n h
                     (closureDirichletFamily ((Annealed.sigmaBar M n : ℝ))⁻¹ e K)
                       omega.val).toH1Function.grad x))))
             ^ ((2 : ℝ)⁻¹) ≤
@@ -353,8 +349,7 @@ theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
   have : NeZero d := ⟨by omega⟩
   obtain ⟨Ccz, hCczpos, hCZ⟩ := Corrector.exists_cubeEuclideanL8_gradient_sq_sum_le (d := d) hd
   obtain ⟨Ckm, hCkmpos, hkm⟩ := exists_integral_streamIncrementLpNorm_eight_pow_four_le d
-  refine ⟨(32 * Ccz ^ (2 : ℕ) * Ckm) ^ ((2 : ℝ)⁻¹),
-    Real.rpow_pos_of_pos (by positivity) _, ?_⟩
+  refine ⟨(32 * Ccz ^ (2 : ℕ) * Ckm) ^ ((2 : ℝ)⁻¹), Real.rpow_pos_of_pos (by positivity) _, ?_⟩
   intro M n h K j e he hh hmK
   set m : ℤ := n + (h : ℤ) with hm
   set Q : TriadicCube d := originCube d (K : ℤ) with hQ
@@ -366,8 +361,7 @@ theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
     omega
   set wD : ShellSeq d → H10Function (openCubeSet Q) := fun omega =>
     alongIncrementPath n h (closureDirichletFamily sinv e K) omega with hwDdef
-  have hsol : ∀ omega : ShellSeq d,
-      IsZeroTraceDirichletRhsWeakSolution
+  have hsol : ∀ omega : ShellSeq d, IsZeroTraceDirichletRhsWeakSolution
         (fun _ : Vec d => (1 : Matrix (Fin d) (Fin d) ℝ)) (openCubeSet Q) (wD omega)
         (fun x => -Corrector.streamForcing sinv omega n m e x) := fun omega =>
     isZeroTraceDirichletRhsWeakSolution_alongIncrementPath sinv e K n h omega
@@ -378,11 +372,9 @@ theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
   -- the `L^8` membership on the localization cube
   have hmem8 : ∀ omega : CutoffSample d, MemLp (u omega) (8 : ℝ≥0∞)
       (normalizedCubeMeasure Q) := fun omega =>
-    memLp_eight_grad_freshShellDirichlet hd Q sinv omega.val n m e (wD omega.val)
-      (hsol omega.val)
+    memLp_eight_grad_freshShellDirichlet hd Q sinv omega.val n m e (wD omega.val) (hsol omega.val)
   -- the pathwise Calderon--Zygmund bound
-  have hND : ∀ omega : CutoffSample d,
-      cubeEuclideanLpNorm Q 8 (u omega) ^ (2 : ℕ) ≤
+  have hND : ∀ omega : CutoffSample d, cubeEuclideanLpNorm Q 8 (u omega) ^ (2 : ℕ) ≤
         2 * Ccz * sinv ^ (2 : ℕ) * L omega.val ^ (2 : ℕ) := by
     intro omega
     obtain ⟨wN, hwN⟩ := Corrector.exists_isMeanZeroNeumannRhsWeakSolution_streamForcing
@@ -398,12 +390,10 @@ theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
       (K : ℤ) n m omega.val he
     have hf0 : (0 : ℝ) ≤ cubeEuclideanLpNorm Q 8
         (Corrector.streamForcing sinv omega.val n m e) := cubeEuclideanLpNorm_nonneg _ _ _
-    have hfsq : cubeEuclideanLpNorm Q 8
-        (Corrector.streamForcing sinv omega.val n m e) ^ (2 : ℕ) ≤
+    have hfsq : cubeEuclideanLpNorm Q 8 (Corrector.streamForcing sinv omega.val n m e) ^ (2 : ℕ) ≤
         sinv ^ (2 : ℕ) * L omega.val ^ (2 : ℕ) := by
       have h := pow_le_pow_left₀ hf0 hstr 2
-      calc cubeEuclideanLpNorm Q 8
-            (Corrector.streamForcing sinv omega.val n m e) ^ (2 : ℕ)
+      calc cubeEuclideanLpNorm Q 8 (Corrector.streamForcing sinv omega.val n m e) ^ (2 : ℕ)
           ≤ (sinv * L omega.val) ^ (2 : ℕ) := h
         _ = sinv ^ (2 : ℕ) * L omega.val ^ (2 : ℕ) := by ring
     nlinarith [hcz, hNN, hfsq, hCczpos.le]
@@ -414,8 +404,7 @@ theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
   have hGint : Integrable G mu := by
     rw [hG]
     exact hLint.const_mul _
-  have hgridpt : ∀ omega : CutoffSample d,
-      cubeFamilyAverage (descendantsAtDepth Q j)
+  have hgridpt : ∀ omega : CutoffSample d, cubeFamilyAverage (descendantsAtDepth Q j)
         (fun R => vecNorm (cubeAverageVec R (u omega)) ^ (4 : ℝ)) ≤ G omega := by
     intro omega
     have hconv : (fun R : TriadicCube d => vecNorm (cubeAverageVec R (u omega)) ^ (4 : ℝ)) =

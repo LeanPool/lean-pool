@@ -297,21 +297,16 @@ obeys `X_j ≤ 𝒪_{Γ₂}(C c⋆^{−1}s^{−5/2}√γ)` and `E[X_j] ≤ C c�
 **Hypotheses.**  Exactly the premises of `l.minimal.scale.sep` as printed: `γ ≤
 C^{−10}c⋆^{10}` and `s ∈ [8γ, 1/2]`.  The positivity of `s` is the typing datum
 of the observable's index and is implied by the window. -/
-theorem exists_kickCollapse (d : ℕ) :
-    ∃ C : ℝ, 0 < C ∧
+theorem exists_kickCollapse (d : ℕ) : ∃ C : ℝ, 0 < C ∧
       ∀ M : ABKModel d, M.gamma ≤ C⁻¹ ^ 10 * (Disorder.cstar M) ^ 10 →
-        ∀ s : {s : ℝ // 0 < s}, 8 * M.gamma ≤ (s : ℝ) → (s : ℝ) ≤ 1 / 2 →
-          ∃ lam : ℝ, 0 ≤ lam ∧
+        ∀ s : {s : ℝ // 0 < s}, 8 * M.gamma ≤ (s : ℝ) → (s : ℝ) ≤ 1 / 2 → ∃ lam : ℝ, 0 ≤ lam ∧
             (∀ (j : ℤ) (omega : Cutoff.CutoffSample d),
               kickLegLow M s lam j omega + kickLegHigh M s lam j omega
                 = annularKick M s j omega) ∧
-            (∀ j : ℤ,
-              IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
+            (∀ j : ℤ, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
                 (kickCollapsed M s lam (C * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹) j)
-                (C * (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ 5)⁻¹ *
-                  Real.sqrt M.gamma)) ∧
-            (∀ j : ℤ,
-              ∫ omega, kickCollapsed M s lam (C * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹) j omega
+                (C * (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ 5)⁻¹ * Real.sqrt M.gamma)) ∧
+            (∀ j : ℤ, ∫ omega, kickCollapsed M s lam (C * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹) j omega
                   ∂(Cutoff.cutoffSampleLaw M).toMeasure
                 ≤ C * (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ 5)⁻¹ *
                   Real.sqrt M.gamma) := by
@@ -326,13 +321,11 @@ theorem exists_kickCollapse (d : ℕ) :
     have h3 : (0 : ℝ) ≤ 256 * (1 + gammaMomentConst 2) * C2 *
         (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2 := mul_nonneg h2 hQ40
     linarith only [h1, h3]
-  refine ⟨(1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 *
-      (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2) +
+  refine ⟨(1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 * (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2) +
     gammaMomentConst 2 * (1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 *
       (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2), ?_, ?_⟩
   · have h := mul_nonneg hG.le (by linarith only [hMc1] :
-      (0 : ℝ) ≤ 1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 *
-        (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2)
+      (0 : ℝ) ≤ 1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 * (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2)
     linarith only [hMc1, h]
   intro M hreg s hs8 hs2
   set Q4 : ℝ := (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2 with hQ4def

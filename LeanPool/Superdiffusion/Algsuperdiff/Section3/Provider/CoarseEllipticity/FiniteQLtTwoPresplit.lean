@@ -350,42 +350,33 @@ theorem twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQLtTwoPresplit
     (hasum : Summable fun n : ℕ =>
       Book.Ch02.geometricWeight s (r : ℝ) n * a n ^ ((r : ℝ) / 2))
     (hVlinsum : ∀ omega, Summable fun n : ℕ =>
-      Book.Ch02.geometricWeight s (r : ℝ) n *
-        a n ^ ((r : ℝ) / 2) * V n omega)
-    (hVO : ∀ n, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-      (gammaSigma sigmaTail) (V n) 1)
-    (hbudget :
-      (2 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
+      Book.Ch02.geometricWeight s (r : ℝ) n * a n ^ ((r : ℝ) / 2) * V n omega)
+    (hVO : ∀ n, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigmaTail) (V n) 1)
+    (hbudget : (2 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
           a n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ))) *
         gammaTriangleConst sigmaTail ≤ B)
-    (hdepth : ∀ omega, ∀ L : ℤ, L0 ≤ L → ∀ n : ℕ,
-      scaling *
+    (hdepth : ∀ omega, ∀ L : ℤ, L0 ≤ L → ∀ n : ℕ, scaling *
           Book.Ch04.maxDescendantSigmaStarInvMatrixNormCoeffFieldAtScale
             (originCube d m) (m - (n : ℤ))
             (Cutoff.coefficientCutoff M.nu L omega) ≤
         finiteQGeometricProfile Cprof M.gamma n + a n * V n omega) :
-    ∃ Ydet Y : Cutoff.CutoffSample d → ℝ,
-      (∀ omega, ∀ L : ℤ, L0 ≤ L →
+    ∃ Ydet Y : Cutoff.CutoffSample d → ℝ, (∀ omega, ∀ L : ℤ, L0 ≤ L →
         Observable.cutoffLowerEllipticityInv M m L s hs
               (CoarseEllipticityExponent.finite r) omega * scaling ≤
           Ydet omega + Y omega) ∧
-      (∀ omega, Ydet omega ≤
-        8 * Cprof * (s / (2 * s - M.gamma)) ^ (2 / (r : ℝ))) ∧
+      (∀ omega, Ydet omega ≤ 8 * Cprof * (s / (2 * s - M.gamma)) ^ (2 / (r : ℝ))) ∧
       Measurable Y ∧
-      IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-        (gammaSigma sigmaTail) Y B := by
+      IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigmaTail) Y B := by
   let w : ℕ → ℝ := fun n => Book.Ch02.geometricWeight s (r : ℝ) n
   let D : ℕ → ℝ := finiteQGeometricProfile Cprof M.gamma
   let R : ℕ → Cutoff.CutoffSample d → ℝ := fun n omega => a n * V n omega
   let Z : ℤ → Cutoff.CutoffSample d → ℕ → ℝ := fun L omega n =>
-    scaling *
-      Book.Ch04.maxDescendantSigmaStarInvMatrixNormCoeffFieldAtScale
+    scaling * Book.Ch04.maxDescendantSigmaStarInvMatrixNormCoeffFieldAtScale
         (originCube d m) (m - (n : ℤ))
         (Cutoff.coefficientCutoff M.nu L omega)
   let S : ℝ := ∑' n : ℕ, w n * a n ^ ((r : ℝ) / 2)
   let c : ℕ → ℝ := fun n => S⁻¹ * (w n * a n ^ ((r : ℝ) / 2))
-  have hr0 : (0 : ℝ) < (r : ℝ) :=
-    lt_of_lt_of_le zero_lt_one r.property
+  have hr0 : (0 : ℝ) < (r : ℝ) := lt_of_lt_of_le zero_lt_one r.property
   have hr1 : (1 : ℝ) ≤ (r : ℝ) := r.property
   have hr2 : (r : ℝ) ≤ 2 := hr.le
   have ht0 : (0 : ℝ) ≤ (r : ℝ) / 2 := by positivity
@@ -400,8 +391,7 @@ theorem twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQLtTwoPresplit
   have hR : ∀ n omega, 0 ≤ R n omega := fun n omega =>
     mul_nonneg (ha n).le (hVnonneg n omega)
   have hDqsum : Summable fun n : ℕ => w n * D n ^ ((r : ℝ) / 2) := by
-    simpa [w, D] using
-      summable_geometricWeight_mul_finiteQGeometricProfile_rpow hCprof hgap hr0
+    simpa [w, D] using summable_geometricWeight_mul_finiteQGeometricProfile_rpow hCprof hgap hr0
   have hVlinsum' : ∀ omega, Summable fun n : ℕ =>
       w n * a n ^ ((r : ℝ) / 2) * V n omega := by
     intro omega
@@ -416,8 +406,7 @@ theorem twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQLtTwoPresplit
       simpa using hfinite
     exact hterm.trans_le hterm_le
   have hcpos : ∀ n, 0 < c n := fun n => by
-    exact mul_pos (inv_pos.mpr hSpos)
-      (mul_pos (hwpos n) (Real.rpow_pos_of_pos (ha n) _))
+    exact mul_pos (inv_pos.mpr hSpos) (mul_pos (hwpos n) (Real.rpow_pos_of_pos (ha n) _))
   have hc : ∀ n, 0 ≤ c n := fun n => (hcpos n).le
   have hcsum : Summable c := by
     simpa [c] using hasum.mul_left S⁻¹
@@ -441,36 +430,29 @@ theorem twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQLtTwoPresplit
     intro omega
     simpa [c, mul_assoc] using (hVlinsum' omega).mul_left S⁻¹
   have hRseries := @normalized_weightedPowerSeries_eq (d) (r) (s) (V) (a) (hVnonneg) (ha) (hSpos)
-  have hRroot : ∀ omega,
-      (∑' n : ℕ, w n * R n omega ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) ≤
+  have hRroot : ∀ omega, (∑' n : ℕ, w n * R n omega ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) ≤
         S ^ (2 / (r : ℝ)) * ∑' n : ℕ, c n * V n omega := by
     intro omega
     have hqsum0 : 0 ≤ ∑' n : ℕ, c n * V n omega ^ ((r : ℝ) / 2) :=
-      tsum_nonneg fun n => mul_nonneg (hc n)
-        (Real.rpow_nonneg (hVnonneg n omega) _)
+      tsum_nonneg fun n => mul_nonneg (hc n) (Real.rpow_nonneg (hVnonneg n omega) _)
     have hjensen := tsum_weighted_rpow_root_le_of_one_le_of_le_two
       hr1 hr2 hc (fun n => hVnonneg n omega) hcsum hctsum.le
       (hVlinnorm omega) (hVqnorm omega)
     rw [hRseries omega, Real.mul_rpow hSpos.le hqsum0]
-    exact mul_le_mul_of_nonneg_left hjensen
-      (Real.rpow_nonneg hSpos.le _)
+    exact mul_le_mul_of_nonneg_left hjensen (Real.rpow_nonneg hSpos.le _)
   have hDroot := @deterministicProfileRoot_le_geometricBound (d) (M) (r) (s) (Cprof) (hs) (hgap)
     (hCprof) (hr0) (hr1)
   have htotalSum : ∀ omega, Summable fun n : ℕ =>
       w n * (D n + R n omega) ^ ((r : ℝ) / 2) := by
     intro omega
-    refine Summable.of_nonneg_of_le
-      (fun n => mul_nonneg (hw n)
+    refine Summable.of_nonneg_of_le (fun n => mul_nonneg (hw n)
         (Real.rpow_nonneg (add_nonneg (hD n) (hR n omega)) _))
       (fun n => ?_) (hDqsum.add (hRqsum omega))
     calc
-      w n * (D n + R n omega) ^ ((r : ℝ) / 2) ≤
-          w n * (D n ^ ((r : ℝ) / 2) +
+      w n * (D n + R n omega) ^ ((r : ℝ) / 2) ≤ w n * (D n ^ ((r : ℝ) / 2) +
             R n omega ^ ((r : ℝ) / 2)) :=
-        mul_le_mul_of_nonneg_left
-          (Real.rpow_add_le_add_rpow (hD n) (hR n omega) ht0 ht1) (hw n)
-      _ = w n * D n ^ ((r : ℝ) / 2) +
-          w n * R n omega ^ ((r : ℝ) / 2) := by ring_nf
+        mul_le_mul_of_nonneg_left (Real.rpow_add_le_add_rpow (hD n) (hR n omega) ht0 ht1) (hw n)
+      _ = w n * D n ^ ((r : ℝ) / 2) + w n * R n omega ^ ((r : ℝ) / 2) := by ring_nf
   refine ⟨fun _ =>
       8 * Cprof * (s / (2 * s - M.gamma)) ^ (2 / (r : ℝ)),
     fun omega =>
@@ -489,40 +471,27 @@ theorem twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQLtTwoPresplit
       simpa [Z, D, R] using hdepth omega L hL n
     have hZqsum : Summable fun n : ℕ =>
         w n * Z L omega n ^ ((r : ℝ) / 2) := by
-      refine Summable.of_nonneg_of_le
-        (fun n => mul_nonneg (hw n) (Real.rpow_nonneg (hZ n) _))
-        (fun n => mul_le_mul_of_nonneg_left
-          (Real.rpow_le_rpow (hZ n) (hZR n) ht0) (hw n))
+      refine Summable.of_nonneg_of_le (fun n => mul_nonneg (hw n) (Real.rpow_nonneg (hZ n) _))
+        (fun n => mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (hZ n) (hZR n) ht0) (hw n))
         (htotalSum omega)
-    have hsumZR :
-        (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ≤
+    have hsumZR : (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ≤
           ∑' n : ℕ, w n * (D n + R n omega) ^ ((r : ℝ) / 2) :=
-      hZqsum.tsum_le_tsum
-        (fun n => mul_le_mul_of_nonneg_left
+      hZqsum.tsum_le_tsum (fun n => mul_le_mul_of_nonneg_left
           (Real.rpow_le_rpow (hZ n) (hZR n) ht0) (hw n))
         (htotalSum omega)
-    have hZaggregate :
-        (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ^
-              (2 / (r : ℝ)) ≤
-          (∑' n : ℕ, w n * (D n + R n omega) ^ ((r : ℝ) / 2)) ^
-              (2 / (r : ℝ)) :=
-      Real.rpow_le_rpow
-        (tsum_nonneg fun n => mul_nonneg (hw n) (Real.rpow_nonneg (hZ n) _))
+    have hZaggregate : (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) ≤
+          (∑' n : ℕ, w n * (D n + R n omega) ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) :=
+      Real.rpow_le_rpow (tsum_nonneg fun n => mul_nonneg (hw n) (Real.rpow_nonneg (hZ n) _))
         hsumZR hroot0
-    have hpresplit :
-        (∑' n : ℕ, w n * (D n + R n omega) ^ ((r : ℝ) / 2)) ≤
-          (∑' n : ℕ, w n * D n ^ ((r : ℝ) / 2)) +
-            ∑' n : ℕ, w n * R n omega ^ ((r : ℝ) / 2) := by
-      have hstep := (htotalSum omega).tsum_le_tsum
-        (fun n => by
+    have hpresplit : (∑' n : ℕ, w n * (D n + R n omega) ^ ((r : ℝ) / 2)) ≤
+          (∑' n : ℕ, w n * D n ^ ((r : ℝ) / 2)) + ∑' n : ℕ, w n * R n omega ^ ((r : ℝ) / 2) := by
+      have hstep := (htotalSum omega).tsum_le_tsum (fun n => by
           calc
-            w n * (D n + R n omega) ^ ((r : ℝ) / 2) ≤
-                w n * (D n ^ ((r : ℝ) / 2) +
+            w n * (D n + R n omega) ^ ((r : ℝ) / 2) ≤ w n * (D n ^ ((r : ℝ) / 2) +
                   R n omega ^ ((r : ℝ) / 2)) :=
               mul_le_mul_of_nonneg_left
                 (Real.rpow_add_le_add_rpow (hD n) (hR n omega) ht0 ht1) (hw n)
-            _ = w n * D n ^ ((r : ℝ) / 2) +
-                w n * R n omega ^ ((r : ℝ) / 2) := by ring_nf)
+            _ = w n * D n ^ ((r : ℝ) / 2) + w n * R n omega ^ ((r : ℝ) / 2) := by ring_nf)
         (hDqsum.add (hRqsum omega))
       rwa [hDqsum.tsum_add (hRqsum omega)] at hstep
     have hDsum0 : 0 ≤ ∑' n : ℕ, w n * D n ^ ((r : ℝ) / 2) :=
@@ -532,22 +501,15 @@ theorem twoTermFamilySplit_cutoffLowerEllipticityInv_of_finiteQLtTwoPresplit
     have hcombined := @weightedProfileRoot_le_twoTerms (d) (M) (r) (s) (Cprof) (V) (a) (hr1) (hr2)
       (hroot0) (hw) (hD) (hR) (omega) (hpresplit) (hDsum0) (hRsum0)
     rw [cutoffLowerEllipticityInv_mul_eq_rpow M m L hs rfl hr0 hscaling omega]
-    change
-      (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ^
-          (2 / (r : ℝ)) ≤
+    change (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) ≤
         8 * Cprof * (s / (2 * s - M.gamma)) ^ (2 / (r : ℝ)) +
           (2 * S ^ (2 / (r : ℝ))) * ∑' n : ℕ, c n * V n omega
     calc
-      (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ^
-            (2 / (r : ℝ)) ≤
-          (∑' n : ℕ, w n * (D n + R n omega) ^ ((r : ℝ) / 2)) ^
-            (2 / (r : ℝ)) := hZaggregate
-      _ ≤ 2 * ((∑' n : ℕ, w n * D n ^ ((r : ℝ) / 2)) ^
-              (2 / (r : ℝ)) +
-            (∑' n : ℕ, w n * R n omega ^ ((r : ℝ) / 2)) ^
-              (2 / (r : ℝ))) := hcombined
-      _ ≤ 2 * (4 * Cprof *
-              (s / (2 * s - M.gamma)) ^ (2 / (r : ℝ)) +
+      (∑' n : ℕ, w n * Z L omega n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) ≤
+          (∑' n : ℕ, w n * (D n + R n omega) ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) := hZaggregate
+      _ ≤ 2 * ((∑' n : ℕ, w n * D n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) +
+            (∑' n : ℕ, w n * R n omega ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ))) := hcombined
+      _ ≤ 2 * (4 * Cprof * (s / (2 * s - M.gamma)) ^ (2 / (r : ℝ)) +
             S ^ (2 / (r : ℝ)) * ∑' n : ℕ, c n * V n omega) :=
         mul_le_mul_of_nonneg_left
           (add_le_add hDroot (hRroot omega)) (by norm_num)

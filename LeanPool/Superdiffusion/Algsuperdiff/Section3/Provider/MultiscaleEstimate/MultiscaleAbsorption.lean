@@ -688,12 +688,10 @@ option (i)); see the module header. -/
 theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
     ∃ Cms Ktot Ltot : ℝ, 0 < Cms ∧ 4 ≤ Cms ∧ 0 < Ktot ∧ 0 < Ltot ∧
       Real.sqrt Ktot ≤ Cms ∧ Real.sqrt Ltot ≤ Cms ∧
-      ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}),
-        mStarStar M < m →
+      ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}), mStarStar M < m →
         Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E →
         ∀ epsilon : ℝ, epsilon ∈ Set.Ioc (0 : ℝ) (1 / 2) →
-          (Disorder.cstar M)⁻¹ * epsilon ^ (-Cms) ≤ (E : ℝ) →
-          M.gamma ≤ ((E : ℝ)⁻¹) ^ 10 →
+          (Disorder.cstar M)⁻¹ * epsilon ^ (-Cms) ≤ (E : ℝ) → M.gamma ≤ ((E : ℝ)⁻¹) ^ 10 →
           ∀ s : ℝ, ∀ hsWindow : s ∈ Set.Icc (8 * M.gamma) 1,
             TwoLaneEnvelope (cutoffSampleLaw M).toMeasure
               (fun omega => Observable.cutoffHomogenizationError M m
@@ -717,8 +715,7 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
   have hChom'pos : (0 : ℝ) < Chom' :=
     lt_of_lt_of_le (homogenizationStepConst_pos d) (le_max_left _ _)
   have hC0pos : (0 : ℝ) < 2 * Chom' := by linarith
-  obtain ⟨Cs, Cg, Ci, hCs, hCg, hCi, hloc⟩ :=
-    localization_mathcalE_estimate_ae_unconditional d
+  obtain ⟨Cs, Cg, Ci, hCs, hCg, hCi, hloc⟩ := localization_mathcalE_estimate_ae_unconditional d
   obtain ⟨Ccg0, Cshom0, Cbad, cc, hCcg0, hCshom0, hCbad, hcc, hbadH⟩ :=
     exists_badEventSummed_bound d
   obtain ⟨Cbig, hCbig1, hbad⟩ := hbadH (2 * Chom') hC0pos.le
@@ -763,8 +760,7 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
     linarith [hgammaE, hp]
   have h15 : 15 * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) :=
     fifteen_mul_cstar_inv_le_of_window M heps0 heps hCms4 hwin
-  have hchom2 : homogenizationStepConst d ≤ (2 : ℝ) ^ Cms :=
-    le_trans (le_max_left _ _) hChom2
+  have hchom2 : homogenizationStepConst d ≤ (2 : ℝ) ^ Cms := le_trans (le_max_left _ _) hChom2
   have hgate : M.gamma ≤ (homogenizationStepConst d)⁻¹ * ((E : ℝ)⁻¹) ^ 2 * epsilon ^ 2 :=
     gamma_le_gate_of_pow (homogenizationStepConst_pos d) hEpos
       (chom_le_pow_mul_sq_of_window heps0 heps hCms4 hchom2 hfloor) hgammaE
@@ -772,8 +768,7 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
   have hgh : M.gamma * ((h : ℕ) : ℝ) ≤ 1 :=
     gamma_mul_waveCutoff_le_one heps0 heps hCms4 hChom'pos.le hChomCms hfloor hgammaE
   have hh1 : 1 ≤ h := one_le_waveCutoff hC0pos heps0 heps
-  have hhH : ((h : ℕ) : ℝ) ≤ 2 * Chom' * |Real.log epsilon| + 1 :=
-    waveCutoff_le_add_one hC0pos.le
+  have hhH : ((h : ℕ) : ℝ) ≤ 2 * Chom' * |Real.log epsilon| + 1 := waveCutoff_le_add_one hC0pos.le
   have hcorr : 2 * homogenizationStepConst d * |Real.log epsilon| ≤ ((h : ℕ) : ℝ) := by
     have h1 := le_waveCutoff (2 * Chom') epsilon
     have h2 : 2 * homogenizationStepConst d ≤ 2 * Chom' := by
@@ -798,18 +793,14 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
   have hE5 : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) := le_rpow_neg_fifth E.2 hgam hgammaE
   have hwinBig : (Disorder.cstar M)⁻¹ * epsilon ^ (-Cbig) ≤ (E : ℝ) :=
     window_of_le heps0 heps1 hcinv hwinCbig hwin
-  have hEQ3 : Q3 ≤ (E : ℝ) :=
-    absolute_gate_le_of_window heps0 heps hCms0.le hshomQ3 hfloor
-  have hEQ4a : Q4a ≤ (E : ℝ) :=
-    absolute_gate_le_of_window heps0 heps hCms0.le hshomQ4a hfloor
+  have hEQ3 : Q3 ≤ (E : ℝ) := absolute_gate_le_of_window heps0 heps hCms0.le hshomQ3 hfloor
+  have hEQ4a : Q4a ≤ (E : ℝ) := absolute_gate_le_of_window heps0 heps hCms0.le hshomQ4a hfloor
   have hEQ4c : 608 * Ccg0 ≤ (E : ℝ) :=
     absolute_gate_le_of_window heps0 heps hCms0.le hshomQ4c hfloor
   have hERare : 8 * Ccg0 ≤ (E : ℝ) :=
     absolute_gate_le_of_window heps0 heps hCms0.le hshomRare hfloor
-  have hdisp := hloc M m E hmStar hS hCsE hCgE hCiE hgammaE Ccg hCcgpos m le_rfl h hgh
-    s hs8 hs1
-  have hF : ∀ j : ℕ,
-      ((descendantsAtScale (originCube d m) (m - (j : ℤ))).image
+  have hdisp := hloc M m E hmStar hS hCsE hCgE hCiE hgammaE Ccg hCcgpos m le_rfl h hgh s hs8 hs1
+  have hF : ∀ j : ℕ, ((descendantsAtScale (originCube d m) (m - (j : ℤ))).image
         triadicCubeShift).Nonempty := fun j =>
     Finset.Nonempty.image (descendantsAtScale_nonempty (originCube d m)
       (show m - (j : ℤ) ≤ (originCube d m).scale by
@@ -817,8 +808,7 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
         omega)) triadicCubeShift
   have hbadM := hbad M m E epsilon h hS hmStar hcgE hshomE hE5 hgammaE hepsilon hhH
     hwinBig hh1 s hs8 hs1
-    (fun j => (descendantsAtScale (originCube d m) (m - (j : ℤ))).image triadicCubeShift)
-    hF
+    (fun j => (descendantsAtScale (originCube d m) (m - (j : ℤ))).image triadicCubeShift) hF
   have hwaveM := hwave M m epsilon s heps0 heps1 hs hs1 hs8
   have hS10 : (0 : ℝ) ≤ (s⁻¹) ^ 2 * (epsilon ^ 2 * (E : ℝ) ^ 2 * M.gamma) := by positivity
   have hS20 : (0 : ℝ) ≤ (s⁻¹) ^ 4 * (epsilon ^ 2 *
@@ -850,11 +840,9 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
   have hwaveScale2 : (4 * (8 * (324 *
         Provider.BadEvents.responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
         ((Disorder.cstar M)⁻¹ * M.gamma)))) * 0 ≤
-      0 * ((s⁻¹) ^ 4 * (epsilon ^ 2 *
-        Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) := by
+      0 * ((s⁻¹) ^ 4 * (epsilon ^ 2 * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) := by
     rw [mul_zero, zero_mul]
-  have hT3 := (twoLaneEnvelope_waveTerm M m h hs hCinj0 hwaveM).mono_scales hwaveScale
-    hwaveScale2
+  have hT3 := (twoLaneEnvelope_waveTerm M m h hs hCinj0 hwaveM).mono_scales hwaveScale hwaveScale2
   -- the bad-event term
   have hGeq : ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
       (Ch02.HomogenizationErrorOnCube (originCube d m) (s / 4)
@@ -866,17 +854,13 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
     filter_upwards [ae_sq_cutoffHomogenizationError_eq_homogenizationErrorOnCube_sq M m
       ⟨s / 4, quarter_pos_of_eight_gamma_le M.shellPrefix.gamma_pos hs8⟩] with omega homega
     exact homega.symm
-  have hbadOrd :=
-    MultiscaleAbsorptionArith.badOrdinaryAmplitude_le
+  have hbadOrd := MultiscaleAbsorptionArith.badOrdinaryAmplitude_le
       (T := (3 : ℝ) ^ (5 * ((h : ℕ) : ℝ)))
       (p := 5 * (2 * Chom') * Real.log 3 + 8) (Q4c := 608 * Ccg0)
-      hCcg0 hcc hcinv hdR hgam hgam1 hs8
-      (Real.rpow_pos_of_pos (by norm_num) _).le
+      hCcg0 hcc hcinv hdR hgam hgam1 hs8 (Real.rpow_pos_of_pos (by norm_num) _).le
       (three_rpow_five_waveCutoff_le hC0pos.le heps0 heps) (by positivity)
-      heps0 heps1 hEpos hgammaE hwin hfloor hQ4adef hQ4bdef rfl hwinP hEQ4a hEQ4c
-      hK4le
-  have hbadRare :=
-    MultiscaleAbsorptionArith.badRareAmplitude_le
+      heps0 heps1 hEpos hgammaE hwin hfloor hQ4adef hQ4bdef rfl hwinP hEQ4a hEQ4c hK4le
+  have hbadRare := MultiscaleAbsorptionArith.badRareAmplitude_le
       (Cms := Cms) hCcg0 hgam hgam1 hs hs1 heps0 heps1 hEpos hgammaE
       hERare (by linarith) hfloor hL4le hL40
   have hT4 := (twoLaneEnvelope_badTerm M m
@@ -890,10 +874,8 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
       (fun _ : CutoffSample d => 1024 * (Cs * (48 * Ccg)) * M.gamma ^ 2 *
         (((h : ℕ) : ℝ) ^ 2 + (s ^ 2)⁻¹ + (E : ℝ) ^ 4 * |Real.log M.gamma| ^ 4))
       (K5 * ((s⁻¹) ^ 2 * (epsilon ^ 2 * (E : ℝ) ^ 2 * M.gamma)))
-      (0 * ((s⁻¹) ^ 4 * (epsilon ^ 2 *
-        Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))))) :=
-    TwoLaneEnvelope.of_le_const hT5rem
-      (MultiscaleAbsorptionArith.remainderTerm_le
+      (0 * ((s⁻¹) ^ 4 * (epsilon ^ 2 * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))))) :=
+    TwoLaneEnvelope.of_le_const hT5rem (MultiscaleAbsorptionArith.remainderTerm_le
         (Cms := Cms) hQ50 hgam hgam1 hs hs1 heps0 heps1 E.2 hgammaE
         (Nat.cast_nonneg h) hhgap2E (by linarith) (by linarith) hfloor hK5le)
       (by simp) (Filter.Eventually.of_forall fun _ => le_rfl)

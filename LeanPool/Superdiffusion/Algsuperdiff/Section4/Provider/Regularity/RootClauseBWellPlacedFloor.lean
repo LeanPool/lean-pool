@@ -87,149 +87,74 @@ private abbrev rootClauseB_energyWindowBound_statement : Prop :=
    (_ : (0 : ℝ) ≤ Cosc) (Ccaps Clam Klam : ℝ) (_ : (0 : ℝ) < Klam) (Cflu Afl K1 K2 : ℝ) (_ : (0
     : ℝ) < K1)
    (_ : (0 : ℝ) ≤ K2) (CannP Cind Cch : ℝ) (_ : (0 : ℝ) < Cch)
-   (_ :
-    ∀ (M : ABKModel d) (m0 : ℤ) (Ecap : { E : ℝ // (1 : ℝ) ≤ E }),
-     Frozen.Section3.inductionState M m0 Ecap →
-      M.gamma < (1 / 2 : ℝ) →
+   (_ : ∀ (M : ABKModel d) (m0 : ℤ) (Ecap : { E : ℝ // (1 : ℝ) ≤ E }),
+     Frozen.Section3.inductionState M m0 Ecap → M.gamma < (1 / 2 : ℝ) →
        ∀ (L : ℤ) {alpha : ℝ} {n m kc np : ℤ} {z : Vec d} (omega : Cutoff.CutoffSample d)
         (uglob hdat : H1Function (openCubeSet (originCube d m))) {gsrc : Vec d → Vec d}
         {Khol Kh Kd CB Cg Cdel CdM CWH C1 delta Cest dataH dataM : ℝ} {B : ℕ},
-        z ∈ openCubeSet (originCube d m) →
-         m ≤ m0 →
-          n ≤ m →
-           kc ≤ m - (1 : ℤ) →
-            np + (1 : ℤ) ≤ m →
+        z ∈ openCubeSet (originCube d m) → m ≤ m0 → n ≤ m → kc ≤ m - (1 : ℤ) → np + (1 : ℤ) ≤ m →
              m - (kc + (1 : ℤ)) ≤ (↑B : ℤ) + (1 : ℤ) →
               IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L
-               omega).toCoeffField (originCube d m)
-                uglob hdat gsrc →
+               omega).toCoeffField (originCube d m) uglob hdat gsrc →
                MemLp gsrc (2 : ENNReal) (normalizedVolumeMeasureOn (openCubeSet
                 (originCube d m))) →
-                MemLp (Gagliardo.gagliardoKernel stepOneS (2 : ENNReal) gsrc) (2 :
-                 ENNReal)
+                MemLp (Gagliardo.gagliardoKernel stepOneS (2 : ENNReal) gsrc) (2 : ENNReal)
                   (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) →
-                 (0 : ℝ) ≤ Khol →
-                  (0 : ℝ) ≤ Kh →
-                   (0 : ℝ) ≤ Kd →
-                    (0 : ℝ) ≤ CB →
-                     (0 : ℝ) ≤ Cg →
-                      (0 : ℝ) ≤ Cdel →
-                       (0 : ℝ) ≤ CdM →
-                        (0 : ℝ) ≤ CWH →
-                         (0 : ℝ) ≤ dataH →
-                          (0 : ℝ) ≤ dataM →
-                           (2 : ℝ) * (↑d : ℝ) + (2 : ℝ) ≤ C1 →
-                            (0 : ℝ) ≤ alpha →
-                             alpha ≤ (1 : ℝ) →
-                              delta ≤ C1⁻¹ * ((1 : ℝ) - alpha) →
-                               (↑B : ℝ) ≤ delta * ((↑(m - n).toNat
-                                : ℝ) + (1 : ℝ)) →
-                                stepSevenCgLamInv (originCube d kc)
-                                   (parentRebasedFamily M L (kc
+                 (0 : ℝ) ≤ Khol → (0 : ℝ) ≤ Kh → (0 : ℝ) ≤ Kd → (0 : ℝ) ≤ CB → (0 : ℝ) ≤ Cg →
+                      (0 : ℝ) ≤ Cdel → (0 : ℝ) ≤ CdM → (0 : ℝ) ≤ CWH → (0 : ℝ) ≤ dataH →
+                          (0 : ℝ) ≤ dataM → (2 : ℝ) * (↑d : ℝ) + (2 : ℝ) ≤ C1 → (0 : ℝ) ≤ alpha →
+                             alpha ≤ (1 : ℝ) → delta ≤ C1⁻¹ * ((1 : ℝ) - alpha) →
+                               (↑B : ℝ) ≤ delta * ((↑(m - n).toNat : ℝ) + (1 : ℝ)) →
+                                stepSevenCgLamInv (originCube d kc) (parentRebasedFamily M L (kc
                                     + (1 : ℤ))
-                                    (wellPlacedCentre z m kc)
-                                     z omega)
+                                    (wellPlacedCentre z m kc) z omega)
                                    stepSevenCgS ≤
-                                  CB * (↑(Annealed.sigmaBar M
-                                   (kc + (1 : ℤ))) : ℝ)⁻¹ →
-                                 (scaleNormalizedPositiveBesovVectorSeminormTwo
-                                    (originCube d kc)
-                                     stepSevenCgS fun (x :
-                                      Vec d) =>
-                                    -gsrc (x +
-                                     wellPlacedCentre z m
-                                      kc)) ≤
+                                  CB * (↑(Annealed.sigmaBar M (kc + (1 : ℤ))) : ℝ)⁻¹ →
+                                 (scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d kc)
+                                     stepSevenCgS fun (x : Vec d) =>
+                                    -gsrc (x + wellPlacedCentre z m kc)) ≤
                                    Kd * edFinalDataOscG Khol m →
-                                  dataM ≤
-                                    CdM *
-                                     (√(↑(Annealed.sigmaBar M
-                                      m) : ℝ)⁻¹ *
-                                      edFinalDataOscG Khol
-                                       m) →
-                                   dataH ≤ CWH *
-                                    edFinalDataOscG Kh m →
-                                    stepSevenNuGradNorm M.nu
-                                       (truncatedWindow z m
-                                        (n + (1 : ℤ)))
+                                  dataM ≤ CdM * (√(↑(Annealed.sigmaBar M m) : ℝ)⁻¹ *
+                                      edFinalDataOscG Khol m) →
+                                   dataH ≤ CWH * edFinalDataOscG Kh m → stepSevenNuGradNorm M.nu
+                                       (truncatedWindow z m (n + (1 : ℤ)))
                                        uglob.grad ≤
-                                      Cg *
-                                          √(↑(Annealed.sigmaBar M
-                                              (np +
-                                               (1 :
-                                                ℤ))) :
-                                            ℝ) *
-                                         Real.rpow (3 : ℝ)
-                                          ((3 / 4 : ℝ) *
+                                      Cg * √(↑(Annealed.sigmaBar M (np + (1 : ℤ))) : ℝ) *
+                                         Real.rpow (3 : ℝ) ((3 / 4 : ℝ) *
                                            stepSixExponent alpha n m) *
-                                        ((cubeScaleFactor
-                                         (originCube d
-                                          kc))⁻¹ *
-                                         normalizedL2On
+                                        ((cubeScaleFactor (originCube d kc))⁻¹ * normalizedL2On
                                           (truncatedWindow z m kc)
-                                          fun (x : Vec
-                                           d) =>
-                                          uglob.toFun x -
-                                           volumeAverage (truncatedWindow z m kc)
+                                          fun (x : Vec d) =>
+                                          uglob.toFun x - volumeAverage (truncatedWindow z m kc)
                                             uglob.toFun) +
-                                       Cg *
-                                         Real.rpow (3 : ℝ)
-                                          ((3 / 4 : ℝ) *
+                                       Cg * Real.rpow (3 : ℝ) ((3 / 4 : ℝ) *
                                            stepSixExponent alpha n m) *
-                                        (√(↑(Annealed.sigmaBar M (np + (1 : ℤ))) :
-                                            ℝ) *
-                                          ((1 : ℝ) *
+                                        (√(↑(Annealed.sigmaBar M (np + (1 : ℤ))) : ℝ) * ((1 : ℝ) *
                                            ((↑(Annealed.sigmaBar M m) : ℝ)⁻¹ *
-                                             ((↑(Annealed.sigmaBar M m) : ℝ) *
-                                              edFinalDataG M Cdel
-                                               (Khol *
-                                                stepFourGagliardoConst d
-                                                 stepOneS)
+                                             ((↑(Annealed.sigmaBar M m) : ℝ) * edFinalDataG M Cdel
+                                               (Khol * stepFourGagliardoConst d stepOneS)
                                                m) +
                                             dataH)) +
                                          dataM) →
-                                     rootClauseBWellPlacedPrefactor d Cch Cg CB
-                                        (rootClauseBTopCtr
+                                     rootClauseBWellPlacedPrefactor d Cch Cg CB (rootClauseBTopCtr
                                          d Kd)
-                                        (edFinalDataOscW M
-                                         Cdel *
+                                        (edFinalDataOscW M Cdel *
                                          stepFourGagliardoConst d stepOneS)
                                         CWH CdM ≤
                                        Cest →
-                                      (√M.nu *
-                                        normalizedL2On
-                                         (truncatedWindow
-                                          z m (n + (1 :
-                                           ℤ)))
+                                      (√M.nu * normalizedL2On (truncatedWindow z m (n + (1 : ℤ)))
                                          fun (y : Vec d) =>
-                                         √(vecNormSq
-                                          (uglob.grad
-                                           y))) ≤
-                                       Cest *
-                                         Real.rpow (3 : ℝ)
-                                          (((1 : ℝ) -
-                                           alpha) *
-                                           ((↑m : ℝ) -
+                                         √(vecNormSq (uglob.grad y))) ≤
+                                       Cest * Real.rpow (3 : ℝ) (((1 : ℝ) - alpha) * ((↑m : ℝ) -
                                             (↑n : ℝ))) *
-                                        ((√M.nu *
-                                           normalizedL2On
-                                            (openCubeSet (originCube d m))
-                                            fun (y :
-                                             Vec d) =>
+                                        ((√M.nu * normalizedL2On (openCubeSet (originCube d m))
+                                            fun (y : Vec d) =>
                                             √(vecNormSq (uglob.grad y))) +
-                                          √(↑(Annealed.sigmaBar M m) : ℝ)⁻¹ *
-                                            Real.rpow
-                                             (3 : ℝ)
-                                             ((↑m :
-                                              ℝ) /
-                                               (2 :
-                                                ℝ)) *
+                                          √(↑(Annealed.sigmaBar M m) : ℝ)⁻¹ * Real.rpow (3 : ℝ)
+                                             ((↑m : ℝ) / (2 : ℝ)) *
                                            Khol +
-                                         √(↑(Annealed.sigmaBar M m) : ℝ) *
-                                           Real.rpow (3
-                                            : ℝ)
-                                            ((↑m : ℝ)
-                                             / (2 :
-                                              ℝ)) *
+                                         √(↑(Annealed.sigmaBar M m) : ℝ) * Real.rpow (3 : ℝ)
+                                            ((↑m : ℝ) / (2 : ℝ)) *
                                           Kh))
    (CdispC : ℝ) (_ : (0 : ℝ) ≤ edBoundaryCbd d Cb C kb) (_ : (0 : ℝ) ≤ boundaryCWH d Cb C kb)
     (_ : (1 : ℕ) ≤ d),
@@ -247,8 +172,7 @@ private abbrev rootClauseB_energyWindowBound_statement : Prop :=
       (boundaryCWH d Cb C kb + (1 : ℝ)) (1 : ℝ);
     ∀ (Cedos : ℝ),
      let C1 : ℝ := stepOneC1 d Cedos (1 : ℝ) Citer (kb + (1 : ℕ));
-     ∀ (M : ABKModel d) (alpha : ℝ) (_ : (0 : ℝ) < alpha) (m : ℤ)
-      (_ :
+     ∀ (M : ABKModel d) (alpha : ℝ) (_ : (0 : ℝ) < alpha) (m : ℤ) (_ :
        RootClauseBGammaFacts M (max (max (max C Ccap) (max Ccaps Clam)) (max (max Cflu
         CannP) (1 : ℝ))) Cann Cind
         (stepOneC1 d Cedos (1 : ℝ) Citer (kb + (1 : ℕ))) Crg)
@@ -256,38 +180,25 @@ private abbrev rootClauseB_energyWindowBound_statement : Prop :=
       (_ : ∀ (m : ℤ), Frozen.Section3.inductionState M m Ecap) (_ : (2 : ℝ) * M.gamma ≤ (1 :
        ℝ) - alpha)
       (omega : Cutoff.CutoffSample d)
-      (_ :
-       ∀ (L m n nl : ℤ) (v : Fin d → ℤ) (i : Fin d) (sigma : ℝ),
-        sigma = (1 : ℝ) ∨ sigma = (-1 : ℝ) →
-         m ≤ L →
-          n + (3 : ℤ) ≤ m →
+      (_ : ∀ (L m n nl : ℤ) (v : Fin d → ℤ) (i : Fin d) (sigma : ℝ),
+        sigma = (1 : ℝ) ∨ sigma = (-1 : ℝ) → m ≤ L → n + (3 : ℤ) ≤ m →
            triadicLatticePoint nl v ∈ openCubeSet (originCube d m) →
-            wellPlacedHalfGap m (n + (2 : ℤ)) < sigma * triadicLatticePoint nl v i →
-             omega ∈
+            wellPlacedHalfGap m (n + (2 : ℤ)) < sigma * triadicLatticePoint nl v i → omega ∈
                Frozen.Section4.goodEventAt M (cgEllipLowerConstant d) (n + (3 : ℤ))
                 (triadicLatticePoint nl v)
                 ⟨stepOneS / (8 : ℝ),
                  (by norm_num [Algsuperdiff.Section4.Provider.Regularity.stepOneS])⟩
                 (1 / 2 : ℝ) →
-              Afl *
-                 fluxCorrectedErrorRepresentative M L (n + (3 : ℤ))
-                  ⟨stepOneS / (8 : ℝ),
+              Afl * fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨stepOneS / (8 : ℝ),
                    (by norm_num [Algsuperdiff.Section4.Provider.Regularity.stepOneS])⟩
-                  (Cutoff.translateCutoffSample (triadicLatticePoint nl v)
-                   omega) ≤
+                  (Cutoff.translateCutoffSample (triadicLatticePoint nl v) omega) ≤
                 stepOneS ^ (4 : ℕ) →
                StepSevenFlushBound M K1 K2 L m n (triadicLatticePoint nl v) omega)
-      (_ :
-       ∀ (j nl : ℤ) (v : Fin d → ℤ),
-        omega ∈
+      (_ : ∀ (j nl : ℤ) (v : Fin d → ℤ), omega ∈
           stepThreeGoodEvent M (stepOneDelta (stepOneC1 d Cedos (1 : ℝ) Citer (kb + (1 :
            ℕ))) alpha) j
            (triadicLatticePoint nl v) →
-         ∀ (L : ℤ),
-          j ≤ L →
-           Afl *
-             fluxCorrectedErrorRepresentative M L j
-              ⟨stepOneS / (8 : ℝ),
+         ∀ (L : ℤ), j ≤ L → Afl * fluxCorrectedErrorRepresentative M L j ⟨stepOneS / (8 : ℝ),
                (by norm_num [Algsuperdiff.Section4.Provider.Regularity.stepOneS])⟩
               (Cutoff.translateCutoffSample (triadicLatticePoint nl v) omega) ≤
             stepOneS ^ (4 : ℕ))
@@ -303,32 +214,22 @@ private abbrev rootClauseB_energyWindowBound_statement : Prop :=
       (x : Vec d) (_ : (0 : ℝ) ≤ Kg) (_ : (0 : ℝ) ≤ Kh)
       (_ : triadicLatticePoint n (offGridLatticeIndex n x) ∈ openCubeSet (originCube d m))
       (_ : MemLp g (2 : ENNReal) (normalizedVolumeMeasureOn (openCubeSet (originCube d m))))
-      (_ :
-       MemLp (Gagliardo.gagliardoKernel stepOneS (2 : ENNReal) g) (2 : ENNReal)
+      (_ : MemLp (Gagliardo.gagliardoKernel stepOneS (2 : ENNReal) g) (2 : ENNReal)
         (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))))
-      (_ :
-       MemLp (Gagliardo.gagliardoKernel stepOneS (2 : ENNReal) h.grad) (2 : ENNReal)
+      (_ : MemLp (Gagliardo.gagliardoKernel stepOneS (2 : ENNReal) h.grad) (2 : ENNReal)
         (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))))
-      (_ :
-       ∀ (n' kc : ℤ),
-        n ≤ n' →
-         n' ≤ kc →
-          kc ≤ m →
-           ((3 : ℝ) ^ (-n') *
+      (_ : ∀ (n' kc : ℤ), n ≤ n' → n' ≤ kc → kc ≤ m → ((3 : ℝ) ^ (-n') *
              normalizedL2On (truncatedWindow (triadicLatticePoint n
               (offGridLatticeIndex n x)) m n')
               fun (y : Vec d) =>
-              u.toFun y -
-               volumeAverage (truncatedWindow (triadicLatticePoint n
+              u.toFun y - volumeAverage (truncatedWindow (triadicLatticePoint n
                 (offGridLatticeIndex n x)) m n')
                 u.toFun) ≤
             Cosc * Real.rpow (3 : ℝ) ((1 / 2 : ℝ) * stepSixExponent alpha n m) *
-              ((3 : ℝ) ^ (-kc) *
-               normalizedL2On (truncatedWindow (triadicLatticePoint n
+              ((3 : ℝ) ^ (-kc) * normalizedL2On (truncatedWindow (triadicLatticePoint n
                 (offGridLatticeIndex n x)) m kc)
                 fun (y : Vec d) =>
-                u.toFun y -
-                 volumeAverage (truncatedWindow (triadicLatticePoint n
+                u.toFun y - volumeAverage (truncatedWindow (triadicLatticePoint n
                   (offGridLatticeIndex n x)) m kc)
                   u.toFun) +
              Cosc * Real.rpow (3 : ℝ) ((1 / 2 : ℝ) * stepSixExponent alpha n m) *
@@ -336,20 +237,14 @@ private abbrev rootClauseB_energyWindowBound_statement : Prop :=
                d stepOneS) m +
                edBoundaryDataHPrinted d Cb C kb Kh m))
       (kc : ℤ) (_ : kc + (1 : ℤ) ≤ m - (1 : ℤ)) (np : ℤ) (_ : n + (4 : ℤ) ≤ np + (1 : ℤ))
-      (_ :
-       omega ∈
-        stepThreeGoodEvent M (stepOneDelta C1 alpha) (np + (1 : ℤ))
+      (_ : omega ∈ stepThreeGoodEvent M (stepOneDelta C1 alpha) (np + (1 : ℤ))
          (triadicLatticePoint n (offGridLatticeIndex n x))),
-      let B : ℕ :=
-       (stepThreeBadSet M (stepOneDelta C1 alpha) n m (triadicLatticePoint n
+      let B : ℕ := (stepThreeBadSet M (stepOneDelta C1 alpha) n m (triadicLatticePoint n
         (offGridLatticeIndex n x)) omega).card;
       ∀ (_ : (↑B : ℝ) ≤ stepOneDelta C1 alpha * ((↑(m - n).toNat : ℝ) + (1 : ℝ)))
-       (_ : m - (kc + (1 : ℤ)) ≤ (↑B : ℤ) + (1 : ℤ)) (_ : np + (1 : ℤ) - n ≤ (↑B : ℤ) + (4
-        : ℤ))
+       (_ : m - (kc + (1 : ℤ)) ≤ (↑B : ℤ) + (1 : ℤ)) (_ : np + (1 : ℤ) - n ≤ (↑B : ℤ) + (4 : ℤ))
        (_ : np + (2 : ℤ) ≤ kc) (_ : stepOneDelta C1 alpha ∈ Set.Ioc (0 : ℝ) (1 / 2 : ℝ))
-       (_ :
-        stepSevenCgLamInv (originCube d kc)
-          (parentRebasedFamily M L (kc + (1 : ℤ))
+       (_ : stepSevenCgLamInv (originCube d kc) (parentRebasedFamily M L (kc + (1 : ℤ))
            (wellPlacedCentre (triadicLatticePoint n (offGridLatticeIndex n x)) m kc)
            (triadicLatticePoint n (offGridLatticeIndex n x)) omega)
           stepSevenCgS ≤
@@ -361,11 +256,8 @@ private abbrev rootClauseB_energyWindowBound_statement : Prop :=
        (_ : (0 : ℝ) ≤ edBoundaryDataHPrinted d Cb C kb Kh m) (_ : (2 : ℝ) * (↑d : ℝ) + (2 :
         ℝ) ≤ C1)
        (_ : stepOneDelta C1 alpha ≤ C1⁻¹ * ((1 : ℝ) - alpha))
-       (_ :
-        (0 : ℝ) ≤
-         (cubeScaleFactor (originCube d kc))⁻¹ *
-          normalizedL2On (truncatedWindow (triadicLatticePoint n (offGridLatticeIndex n
-           x)) m kc)
+       (_ : (0 : ℝ) ≤ (cubeScaleFactor (originCube d kc))⁻¹ *
+          normalizedL2On (truncatedWindow (triadicLatticePoint n (offGridLatticeIndex n x)) m kc)
            fun (y : Vec d) =>
            u.toFun y -
             volumeAverage (truncatedWindow (triadicLatticePoint n (offGridLatticeIndex
@@ -465,140 +357,81 @@ theorem gateBranchCg_le_uniform (d : ℕ) [NeZero d] {Cc sigma CBraw CBu Cosc : 
 
 private theorem rootClauseBWellPlacedFloor_comparisonBounds1 :
   ∀ (d : ℕ) [NeZero d] (_ Crg : ℝ) (_ : (0 : ℝ) < Crg) (C Ccap Cann Cb Cflo Citer Cosc : ℝ)
-   (kb : ℕ)
-   (_ :
-    ∀ (Cedos : ℝ),
-     Cflo ≤ Cedos →
+   (kb : ℕ) (_ : ∀ (Cedos : ℝ), Cflo ≤ Cedos →
       ∀ (M : ABKModel d) (m0 : ℤ) (Ecap : { E : ℝ // (1 : ℝ) ≤ E }),
-       Frozen.Section3.inductionState M m0 Ecap →
-        M.gamma < (1 / 2 : ℝ) →
+       Frozen.Section3.inductionState M m0 Ecap → M.gamma < (1 / 2 : ℝ) →
          M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
           M.gamma ≤ Ccap⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-           M.gamma ≤ Cann⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-            M.gamma ≤ (1 / 256 : ℝ) →
-             ∀ (alpha : ℝ),
-              (0 : ℝ) < alpha →
-               alpha < (1 : ℝ) →
+           M.gamma ≤ Cann⁻¹ * Disorder.cstar M ^ (10 : ℕ) → M.gamma ≤ (1 / 256 : ℝ) →
+             ∀ (alpha : ℝ), (0 : ℝ) < alpha → alpha < (1 : ℝ) →
                 M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
                   stepOneSEighth.rpow (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) *
                    stepOneEp (stepOneDelta (stepOneC1 d Cedos (1 : ℝ) Citer (kb
                     + (1 : ℕ))) alpha) →
-                 ∀ m ≤ m0,
-                  ∀ᵐ (omega :
-                   Cutoff.CutoffSample
-                    d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-                     (Cutoff.CutoffSample d)),
-                   ∀ (L n : ℤ) (v : Fin d → ℤ),
-                    m ≤ L →
-                     (14 : ℤ) ≤ m - n →
+                 ∀ m ≤ m0, ∀ᵐ (omega : Cutoff.CutoffSample
+                    d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d)),
+                   ∀ (L n : ℤ) (v : Fin d → ℤ), m ≤ L → (14 : ℤ) ≤ m - n →
                       v ∈ latticeCubeSet d n m →
                        RootWindowPayload M (stepOneC1 d Cedos (1 : ℝ) Citer
-                        (kb + (1 : ℕ))) alpha n m
-                         omega →
-                        ∀ (uglob hdat : H1Function (openCubeSet
-                         (originCube d m)))
+                        (kb + (1 : ℕ))) alpha n m omega →
+                        ∀ (uglob hdat : H1Function (openCubeSet (originCube d m)))
                          (gsrc : Vec d → Vec d) (Khol Kh : ℝ),
-                         (0 : ℝ) ≤ Khol →
-                          (0 : ℝ) ≤ Kh →
-                           IsDirichletSolutionOn
-                             (Cutoff.coefficientCutoff M.nu L
-                              omega).toCoeffField
+                         (0 : ℝ) ≤ Khol → (0 : ℝ) ≤ Kh → IsDirichletSolutionOn
+                             (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
                              (originCube d m) uglob hdat gsrc →
-                            HolderSeminormBoundOn (openCubeSet
-                             (originCube d m)) (1 / 2 : ℝ)
+                            HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2 : ℝ)
                               Khol gsrc →
-                             HolderSeminormBoundOn (openCubeSet
-                              (originCube d m)) (1 / 2 : ℝ)
+                             HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2 : ℝ)
                                Kh hdat.grad →
-                              (∀ y ∈ openCubeSet (originCube d m),
-                                ‖hdat.grad y‖ ≤
-                                 Real.rpow (3 : ℝ) ((↑m : ℝ) / (2
-                                  : ℝ)) * Kh) →
-                               HasGradientOn (openCubeSet
-                                (originCube d m)) hdat.toFun
-                                 hdat.grad →
-                                ∀ (n' kc : ℤ),
-                                 n ≤ n' →
-                                  n' ≤ kc →
-                                   kc ≤ m →
-                                    ((3 : ℝ) ^ (-n') *
-                                      normalizedL2On
-                                       (truncatedWindow
-                                        (triadicLatticePoint n v) m
+                              (∀ y ∈ openCubeSet (originCube d m), ‖hdat.grad y‖ ≤
+                                 Real.rpow (3 : ℝ) ((↑m : ℝ) / (2 : ℝ)) * Kh) →
+                               HasGradientOn (openCubeSet (originCube d m)) hdat.toFun hdat.grad →
+                                ∀ (n' kc : ℤ), n ≤ n' → n' ≤ kc → kc ≤ m → ((3 : ℝ) ^ (-n') *
+                                      normalizedL2On (truncatedWindow (triadicLatticePoint n v) m
                                         n')
                                        fun (y : Vec d) =>
-                                       uglob.toFun y -
-                                        volumeAverage
-                                         (truncatedWindow
-                                          (triadicLatticePoint n v)
-                                          m n')
+                                       uglob.toFun y - volumeAverage (truncatedWindow
+                                          (triadicLatticePoint n v) m n')
                                          uglob.toFun) ≤
-                                     Cosc *
-                                        Real.rpow (3 : ℝ)
-                                         ((1 / 2 : ℝ) *
+                                     Cosc * Real.rpow (3 : ℝ) ((1 / 2 : ℝ) *
                                           stepSixExponent alpha n m) *
-                                       ((3 : ℝ) ^ (-kc) *
-                                        normalizedL2On
-                                         (truncatedWindow
-                                          (triadicLatticePoint n v)
-                                          m kc)
+                                       ((3 : ℝ) ^ (-kc) * normalizedL2On (truncatedWindow
+                                          (triadicLatticePoint n v) m kc)
                                          fun (y : Vec d) =>
-                                         uglob.toFun y -
-                                          volumeAverage
-                                           (truncatedWindow
+                                         uglob.toFun y - volumeAverage (truncatedWindow
                                             (triadicLatticePoint n v) m kc)
                                            uglob.toFun) +
-                                      Cosc *
-                                        Real.rpow (3 : ℝ)
-                                         ((1 / 2 : ℝ) *
+                                      Cosc * Real.rpow (3 : ℝ) ((1 / 2 : ℝ) *
                                           stepSixExponent alpha n m) *
-                                       (edFinalDataG M
-                                        (edBoundaryCbd d
-                                         Cb C kb)
-                                         (Khol *
+                                       (edFinalDataG M (edBoundaryCbd d Cb C kb) (Khol *
                                           stepFourGagliardoConst d stepOneS)
                                          m +
                                         edBoundaryDataHPrinted d Cb C kb Kh m))
    (Ccaps : ℝ)
-   (_ :
-    ∀ (M : ABKModel d),
-     M.gamma ≤ Ccaps⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-      ∀ delta ∈ Set.Ioc (0 : ℝ) (1 / 2 : ℝ),
-       (8 : ℝ) * M.gamma ≤ stepOneSEighth →
+   (_ : ∀ (M : ABKModel d), M.gamma ≤ Ccaps⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
+      ∀ delta ∈ Set.Ioc (0 : ℝ) (1 / 2 : ℝ), (8 : ℝ) * M.gamma ≤ stepOneSEighth →
         M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
           stepOneSEighth.rpow (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * stepOneEp delta →
          ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-          (Cutoff.CutoffSample d)),
-          ∀ (k n : ℤ) (v : Fin d → ℤ),
-           omega ∈ stepThreeGoodEvent M delta k (triadicLatticePoint n v) →
-            ∀ (L : ℤ),
-             k ≤ L →
+          (Cutoff.CutoffSample d)), ∀ (k n : ℤ) (v : Fin d → ℤ),
+           omega ∈ stepThreeGoodEvent M delta k (triadicLatticePoint n v) → ∀ (L : ℤ), k ≤ L →
               StepSevenLambdaCaps (originCube d k)
                (fluxCorrectedCoeffFamily M L k (originCube d k)
                 (Cutoff.translateCutoffSample (triadicLatticePoint n v) omega))
                (↑(Annealed.sigmaBar M k) : ℝ)
-               ((2 : ℝ) * (↑d : ℝ) * ((Ccaps * stepOneEp delta) ^ (2 : ℕ) + (1 :
-                ℝ))))
+               ((2 : ℝ) * (↑d : ℝ) * ((Ccaps * stepOneEp delta) ^ (2 : ℕ) + (1 : ℝ))))
    (Clam Klam : ℝ)
-   (_ :
-    ∀ (M : ABKModel d),
-     M.gamma ≤ Clam⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-      ∀ delta ∈ Set.Ioc (0 : ℝ) (1 / 2 : ℝ),
-       (8 : ℝ) * M.gamma ≤ stepOneSEighth →
+   (_ : ∀ (M : ABKModel d), M.gamma ≤ Clam⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
+      ∀ delta ∈ Set.Ioc (0 : ℝ) (1 / 2 : ℝ), (8 : ℝ) * M.gamma ≤ stepOneSEighth →
         M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
           stepOneSEighth.rpow (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * stepOneEp delta →
          ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-          (Cutoff.CutoffSample d)),
-          ∀ (j nl : ℤ) (v : Fin d → ℤ),
-           omega ∈ stepThreeGoodEvent M delta j (triadicLatticePoint nl v) →
-            ∀ (L m : ℤ),
-             j ≤ L →
-              j - (1 : ℤ) ≤ m →
-               triadicLatticePoint nl v ∈ openCubeSet (originCube d m) →
+          (Cutoff.CutoffSample d)), ∀ (j nl : ℤ) (v : Fin d → ℤ),
+           omega ∈ stepThreeGoodEvent M delta j (triadicLatticePoint nl v) → ∀ (L m : ℤ), j ≤ L →
+              j - (1 : ℤ) ≤ m → triadicLatticePoint nl v ∈ openCubeSet (originCube d m) →
                 stepSevenCgLamInv (originCube d (j - (1 : ℤ)))
                   (parentRebasedFamily M L j (wellPlacedCentre
-                   (triadicLatticePoint nl v) m (j - (1 : ℤ)))
-                   (triadicLatticePoint nl v) omega)
+                   (triadicLatticePoint nl v) m (j - (1 : ℤ))) (triadicLatticePoint nl v) omega)
                   stepSevenCgS ≤
                  Klam * (↑(Annealed.sigmaBar M j) : ℝ)⁻¹)
    (Cflu CannP Cind : ℝ),
@@ -613,108 +446,61 @@ private theorem rootClauseBWellPlacedFloor_comparisonBounds1 :
       M ^ (10 : ℕ))
      (_ : M.gamma ≤ Ccaps⁻¹ * Disorder.cstar M ^ (10 : ℕ))
      (_ : M.gamma ≤ Clam⁻¹ * Disorder.cstar M ^ (10 : ℕ))
-     (_ :
-      M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+     (_ : M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
        stepOneSEighth.rpow (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * stepOneEp
         (stepOneDelta C1 alpha))
-     (Ecap : { E : ℝ // (1 : ℝ) ≤ E }) (_ : ∀ (m : ℤ), Frozen.Section3.inductionState M m
-      Ecap),
-     stepOneDelta C1 alpha ∈ Set.Ioc (0 : ℝ) (1 / 2 : ℝ) ∧
-      (2 : ℝ) * M.gamma ≤ (1 : ℝ) - alpha ∧
-       stepOneS ∈ Set.Icc ((64 : ℝ) * M.gamma) (1 : ℝ) ∧
-        M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-          (stepOneS / (8 : ℝ)).rpow (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2 :
-           ℝ) ∧
+     (Ecap : { E : ℝ // (1 : ℝ) ≤ E }) (_ : ∀ (m : ℤ), Frozen.Section3.inductionState M m Ecap),
+     stepOneDelta C1 alpha ∈ Set.Ioc (0 : ℝ) (1 / 2 : ℝ) ∧ (2 : ℝ) * M.gamma ≤ (1 : ℝ) - alpha ∧
+       stepOneS ∈ Set.Icc ((64 : ℝ) * M.gamma) (1 : ℝ) ∧ M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+          (stepOneS / (8 : ℝ)).rpow (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2 : ℝ) ∧
          (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-          (Cutoff.CutoffSample d)),
-           ∀ (L n : ℤ) (v : Fin d → ℤ),
-            m ≤ L →
-             (14 : ℤ) ≤ m - n →
+          (Cutoff.CutoffSample d)), ∀ (L n : ℤ) (v : Fin d → ℤ), m ≤ L → (14 : ℤ) ≤ m - n →
               v ∈ latticeCubeSet d n m →
                RootWindowPayload M (stepOneC1 d Cedos (1 : ℝ) Citer (kb + (1 : ℕ)))
                 alpha n m omega →
-                ∀ (uglob hdat : H1Function (openCubeSet (originCube d m))) (gsrc :
-                 Vec d → Vec d)
-                 (Khol Kh : ℝ),
-                 (0 : ℝ) ≤ Khol →
-                  (0 : ℝ) ≤ Kh →
-                   IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L
-                    omega).toCoeffField
+                ∀ (uglob hdat : H1Function (openCubeSet (originCube d m))) (gsrc : Vec d → Vec d)
+                 (Khol Kh : ℝ), (0 : ℝ) ≤ Khol → (0 : ℝ) ≤ Kh →
+                   IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
                      (originCube d m) uglob hdat gsrc →
-                    HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 /
-                     2 : ℝ) Khol gsrc →
+                    HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2 : ℝ) Khol gsrc →
                      HolderSeminormBoundOn (openCubeSet (originCube d m)) (1
-                      / 2 : ℝ) Kh hdat.grad →
-                      (∀ y ∈ openCubeSet (originCube d m),
-                        ‖hdat.grad y‖ ≤ Real.rpow (3 : ℝ) ((↑m : ℝ) / (2 :
-                         ℝ)) * Kh) →
-                       HasGradientOn (openCubeSet (originCube d m))
-                        hdat.toFun hdat.grad →
-                        ∀ (n' kc : ℤ),
-                         n ≤ n' →
-                          n' ≤ kc →
-                           kc ≤ m →
-                            ((3 : ℝ) ^ (-n') *
-                              normalizedL2On (truncatedWindow
-                               (triadicLatticePoint n v) m n')
+                      / 2 : ℝ) Kh hdat.grad → (∀ y ∈ openCubeSet (originCube d m),
+                        ‖hdat.grad y‖ ≤ Real.rpow (3 : ℝ) ((↑m : ℝ) / (2 : ℝ)) * Kh) →
+                       HasGradientOn (openCubeSet (originCube d m)) hdat.toFun hdat.grad →
+                        ∀ (n' kc : ℤ), n ≤ n' → n' ≤ kc → kc ≤ m → ((3 : ℝ) ^ (-n') *
+                              normalizedL2On (truncatedWindow (triadicLatticePoint n v) m n')
                                fun (y : Vec d) =>
-                               uglob.toFun y -
-                                volumeAverage
-                                 (truncatedWindow
+                               uglob.toFun y - volumeAverage (truncatedWindow
                                   (triadicLatticePoint n v) m n')
                                  uglob.toFun) ≤
-                             Cosc *
-                                Real.rpow (3 : ℝ)
-                                 ((1 / 2 : ℝ) * stepSixExponent
-                                  alpha n m) *
-                               ((3 : ℝ) ^ (-kc) *
-                                normalizedL2On
-                                 (truncatedWindow
+                             Cosc * Real.rpow (3 : ℝ) ((1 / 2 : ℝ) * stepSixExponent alpha n m) *
+                               ((3 : ℝ) ^ (-kc) * normalizedL2On (truncatedWindow
                                   (triadicLatticePoint n v) m kc)
                                  fun (y : Vec d) =>
-                                 uglob.toFun y -
-                                  volumeAverage
-                                   (truncatedWindow
-                                    (triadicLatticePoint n v)
-                                     m kc)
+                                 uglob.toFun y - volumeAverage (truncatedWindow
+                                    (triadicLatticePoint n v) m kc)
                                    uglob.toFun) +
-                              Cosc *
-                                Real.rpow (3 : ℝ)
-                                 ((1 / 2 : ℝ) * stepSixExponent
-                                  alpha n m) *
-                               (edFinalDataG M (edBoundaryCbd d Cb
-                                C kb)
-                                 (Khol * stepFourGagliardoConst d
-                                  stepOneS) m +
-                                edBoundaryDataHPrinted d Cb C kb
-                                 Kh m)) ∧
+                              Cosc * Real.rpow (3 : ℝ) ((1 / 2 : ℝ) * stepSixExponent alpha n m) *
+                               (edFinalDataG M (edBoundaryCbd d Cb C kb)
+                                 (Khol * stepFourGagliardoConst d stepOneS) m +
+                                edBoundaryDataHPrinted d Cb C kb Kh m)) ∧
           (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-           (Cutoff.CutoffSample d)),
-            ∀ (k n : ℤ) (v : Fin d → ℤ),
-             omega ∈ stepThreeGoodEvent M (stepOneDelta C1 alpha) k
-              (triadicLatticePoint n v) →
-              ∀ (L : ℤ),
-               k ≤ L →
-                StepSevenLambdaCaps (originCube d k)
+           (Cutoff.CutoffSample d)), ∀ (k n : ℤ) (v : Fin d → ℤ),
+             omega ∈ stepThreeGoodEvent M (stepOneDelta C1 alpha) k (triadicLatticePoint n v) →
+              ∀ (L : ℤ), k ≤ L → StepSevenLambdaCaps (originCube d k)
                  (fluxCorrectedCoeffFamily M L k (originCube d k)
                   (Cutoff.translateCutoffSample (triadicLatticePoint n v) omega))
                  (↑(Annealed.sigmaBar M k) : ℝ)
                  ((2 : ℝ) * (↑d : ℝ) *
-                  ((Ccaps * stepOneEp (stepOneDelta C1 alpha)) ^ (2 : ℕ) + (1 :
-                   ℝ)))) ∧
+                  ((Ccaps * stepOneEp (stepOneDelta C1 alpha)) ^ (2 : ℕ) + (1 : ℝ)))) ∧
            ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
             (Cutoff.CutoffSample d)),
-            ∀ (j nl : ℤ) (v : Fin d → ℤ),
-             omega ∈ stepThreeGoodEvent M (stepOneDelta C1 alpha) j
+            ∀ (j nl : ℤ) (v : Fin d → ℤ), omega ∈ stepThreeGoodEvent M (stepOneDelta C1 alpha) j
               (triadicLatticePoint nl v) →
-              ∀ (L m : ℤ),
-               j ≤ L →
-                j - (1 : ℤ) ≤ m →
+              ∀ (L m : ℤ), j ≤ L → j - (1 : ℤ) ≤ m →
                  triadicLatticePoint nl v ∈ openCubeSet (originCube d m) →
-                  stepSevenCgLamInv (originCube d (j - (1 : ℤ)))
-                    (parentRebasedFamily M L j
-                     (wellPlacedCentre (triadicLatticePoint nl v) m (j - (1 :
-                      ℤ)))
+                  stepSevenCgLamInv (originCube d (j - (1 : ℤ))) (parentRebasedFamily M L j
+                     (wellPlacedCentre (triadicLatticePoint nl v) m (j - (1 : ℤ)))
                      (triadicLatticePoint nl v) omega)
                     stepSevenCgS ≤
                    Klam * (↑(Annealed.sigmaBar M j) : ℝ)⁻¹  := by
@@ -730,8 +516,7 @@ private theorem rootClauseBWellPlacedFloor_comparisonBounds1 :
       rwa [Real.sqrt_sq hCrg2] at hstep
     have h1 : 2 * M.gamma = 2 * (Real.sqrt M.gamma * Real.sqrt M.gamma) := by
       rw [Real.mul_self_sqrt hg0.le]
-    have h2 : Real.sqrt M.gamma * Real.sqrt M.gamma ≤
-        (Crg / 2) * Real.sqrt M.gamma :=
+    have h2 : Real.sqrt M.gamma * Real.sqrt M.gamma ≤ (Crg / 2) * Real.sqrt M.gamma :=
       mul_le_mul_of_nonneg_right hsg (Real.sqrt_nonneg _)
     have h3 : Crg * Real.sqrt M.gamma ≤ 1 - alpha := by linarith only [halpha]
     linarith only [h1.le, h1.ge, h2, h3]
@@ -743,16 +528,13 @@ private theorem rootClauseBWellPlacedFloor_comparisonBounds1 :
       linarith only [h256]
     · rw [show stepOneS = (1 / 4 : ℝ) from rfl]; norm_num
   have hsmallFlu : M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-      Real.rpow (stepOneS / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) *
-        (1 / 2) := by
-    have hb : (0 : ℝ) ≤ Real.rpow (stepOneS / 8) (3 / 2 : ℝ) *
-        Disorder.cstar M ^ (2 : ℕ) := by
+      Real.rpow (stepOneS / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) := by
+    have hb : (0 : ℝ) ≤ Real.rpow (stepOneS / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) := by
       have h1 : (0 : ℝ) ≤ Real.rpow (stepOneS / 8) (3 / 2 : ℝ) :=
         Real.rpow_nonneg (by rw [show stepOneS = (1 / 4 : ℝ) from rfl]; norm_num) _
       exact mul_nonneg h1 (pow_nonneg ((Disorder.cstar_characterization M).1).le 2)
     refine le_trans hfact.smallFree (mul_le_mul_of_nonneg_left ?_ hb)
-    have hCmax1 : (1 : ℝ) ≤ Cmax :=
-      le_trans (le_max_right (max Cflu CannP) 1) (le_max_right _ _)
+    have hCmax1 : (1 : ℝ) ≤ Cmax := le_trans (le_max_right (max Cflu CannP) 1) (le_max_right _ _)
     have hCmaxinv : Cmax⁻¹ ≤ 1 := by
       rw [inv_le_one_iff₀]
       right
@@ -769,10 +551,8 @@ private theorem rootClauseBWellPlacedFloor_comparisonBounds1 :
   -- the a.e. facts
   have haeOsc := hoscprod Cedos hfloorO M m Ecap (hstate m) hfact.ltHalf hregC
     hregCap hfact.regimeAnn hfact.le256 alpha halpha0 halpha1 hsmall m le_rfl
-  have haeCaps := hcapsprod M hregCaps (stepOneDelta C1 alpha) hdeltamem
-    hfact.floorEight hsmall
-  have haeLam := hlamprod M hregLam (stepOneDelta C1 alpha) hdeltamem
-    hfact.floorEight hsmall
+  have haeCaps := hcapsprod M hregCaps (stepOneDelta C1 alpha) hdeltamem hfact.floorEight hsmall
+  have haeLam := hlamprod M hregLam (stepOneDelta C1 alpha) hdeltamem hfact.floorEight hsmall
   exact ⟨hdeltamem, h2gamma, hsrange, hsmallFlu, haeOsc, haeCaps, haeLam⟩
 
 private theorem rootClauseBWellPlacedFloor_comparisonBounds2 :
@@ -1526,54 +1306,30 @@ private theorem rootClauseB_gapGeometry :
 /-- **The boundary three-leg display centre, almost surely** — the fine-scale
 dichotomy executed; no gate, no shell, no region hypothesis.  See the module
 docstring. -/
-theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d ≠ 0)
-    (cstar Crg : ℝ) (hcstar : 0 < cstar) (hCrg : 0 < Crg) :
-    ∃ (Cfl Citer Cest : ℝ) (k : ℕ),
-      1 ≤ Cfl ∧ 0 ≤ Cest ∧ 11 ≤ k ∧
-      ∀ Cedos : ℝ, Cfl ≤ Cedos →
-        ∃ gamma0 : ℝ, 0 < gamma0 ∧
-          ∀ M : ABKModel d, Disorder.cstar M = cstar → M.gamma ≤ gamma0 →
-            ∀ alpha : ℝ, 0 < alpha → alpha ≤ 1 - Crg * Real.sqrt M.gamma →
-              ∀ m : ℤ,
-                ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-                  ∀ n L : ℤ, n ≤ m → m ≤ L →
-                    RootWindowPayload M (stepOneC1 d Cedos 1 Citer k) alpha n m omega →
-                      ∀ (u h : H1Function (openCubeSet (originCube d m)))
-                        (g : Vec d → Vec d) (Kg Kh : ℝ),
-                        Support.IsDirichletSolutionOn
-                            (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                            (originCube d m) u h g →
-                        Support.HolderSeminormBoundOn (openCubeSet (originCube d m))
-                            (1 / 2) Kg g →
-                        Support.HolderSeminormBoundOn (openCubeSet (originCube d m))
-                            (1 / 2) Kh h.grad →
-                        (∀ y ∈ openCubeSet (originCube d m),
-                          ‖h.grad y‖ ≤ Real.rpow (3 : ℝ) ((m : ℝ) / 2) * Kh) →
-                        Support.HasGradientOn (openCubeSet (originCube d m))
-                          h.toFun h.grad →
-                        ∀ x : Vec d, x ∈ openCubeSet (originCube d m) →
-                          Real.sqrt M.nu *
-                              Support.normalizedL2On
-                                (truncatedWindow (offGridCentre n x) m (n + 1))
-                                (fun y => Real.sqrt (vecNormSq (u.grad y)))
-                            ≤ Cest *
-                                Real.rpow (3 : ℝ)
-                                  ((1 - alpha) * ((m : ℝ) - (n : ℝ))) *
-                              (Real.sqrt M.nu *
-                                  Support.normalizedL2On
-                                    (openCubeSet (originCube d m))
-                                    (fun y => Real.sqrt (vecNormSq (u.grad y))) +
-                                Real.sqrt (Annealed.sigmaBar M m : ℝ)⁻¹ *
-                                  Real.rpow (3 : ℝ) ((m : ℝ) / 2) * Kg +
-                                Real.sqrt (Annealed.sigmaBar M m : ℝ) *
-                                  Real.rpow (3 : ℝ) ((m : ℝ) / 2) * Kh) := by
+theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d ≠ 0) (cstar Crg : ℝ)
+    (hcstar : 0 < cstar) (hCrg : 0 < Crg) : ∃ (Cfl Citer Cest : ℝ) (k : ℕ), 1 ≤ Cfl ∧ 0 ≤ Cest ∧
+    11 ≤ k ∧ ∀ Cedos : ℝ, Cfl ≤ Cedos → ∃ gamma0 : ℝ, 0 < gamma0 ∧ ∀ M : ABKModel d,
+    Disorder.cstar M = cstar → M.gamma ≤ gamma0 → ∀ alpha : ℝ, 0 < alpha → alpha ≤ 1 - Crg *
+    Real.sqrt M.gamma → ∀ m : ℤ, ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, ∀ n L : ℤ, n ≤ m
+    → m ≤ L → RootWindowPayload M (stepOneC1 d Cedos 1 Citer k) alpha n m omega → ∀ (u h :
+    H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (Kg Kh : ℝ),
+    Support.IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega).toCoeffField (originCube
+    d m) u h g → Support.HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g →
+    Support.HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kh h.grad → (∀ y ∈
+    openCubeSet (originCube d m), ‖h.grad y‖ ≤ Real.rpow (3 : ℝ) ((m : ℝ) / 2) * Kh) →
+    Support.HasGradientOn (openCubeSet (originCube d m)) h.toFun h.grad → ∀ x : Vec d, x ∈
+    openCubeSet (originCube d m) → Real.sqrt M.nu * Support.normalizedL2On (truncatedWindow
+    (offGridCentre n x) m (n + 1)) (fun y => Real.sqrt (vecNormSq (u.grad y))) ≤ Cest * Real.rpow
+    (3 : ℝ) ((1 - alpha) * ((m : ℝ) - (n : ℝ))) * (Real.sqrt M.nu * Support.normalizedL2On
+    (openCubeSet (originCube d m)) (fun y => Real.sqrt (vecNormSq (u.grad y))) + Real.sqrt
+    (Annealed.sigmaBar M m : ℝ)⁻¹ * Real.rpow (3 : ℝ) ((m : ℝ) / 2) * Kg + Real.sqrt
+    (Annealed.sigmaBar M m : ℝ) * Real.rpow (3 : ℝ) ((m : ℝ) / 2) * Kh) := by
   classical
   obtain ⟨C, Ccap, Cann, Cb, Cflo, Citer, Cosc, kb, hC, hCcap, hCann, hCb, hCflo,
     hCosc, hk10, hoscprod⟩ := exists_rootClauseBOsc_boundary_floor d hd
   obtain ⟨Ccaps, hCcaps, hcapsprod⟩ := ae_stepSevenLambdaCaps_merged d
   obtain ⟨Clam, Klam, hClam, hKlam, hlamprod⟩ := ae_stepSevenClampLambdaSlot_merged d
-  obtain ⟨Cflu, Afl, K1, K2, hCflu, hAfl, hK1, hK2, hflushprod⟩ :=
-    ae_stepSevenFlushBound_merged d
+  obtain ⟨Cflu, Afl, K1, K2, hCflu, hAfl, hK1, hK2, hflushprod⟩ := ae_stepSevenFlushBound_merged d
   obtain ⟨CannP, hCannP, hpinmain⟩ := ae_shellEpsPin_merged d
   obtain ⟨CflP, hCflP, hpinprod⟩ := hpinmain Afl hAfl
   obtain ⟨Cind, hCind6, -, hind⟩ :=
@@ -1584,10 +1340,8 @@ theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d 
   have hCbd : (0 : ℝ) ≤ edBoundaryCbd d Cb C kb := edBoundaryCbd_nonneg d Cb hC.le kb
   have hCWH : (0 : ℝ) ≤ boundaryCWH d Cb C kb := boundaryCWH_nonneg d Cb hC.le kb
   have hd1 : 1 ≤ d := Nat.one_le_iff_ne_zero.mpr hd
-  set Cmax : ℝ := max (max (max C Ccap) (max Ccaps Clam)) (max (max Cflu CannP) 1)
-    with hCmaxDef
-  have hCmaxpos : (0 : ℝ) < Cmax :=
-    lt_of_lt_of_le hC (le_trans (le_max_left _ _)
+  set Cmax : ℝ := max (max (max C Ccap) (max Ccaps Clam)) (max (max Cflu CannP) 1) with hCmaxDef
+  have hCmaxpos : (0 : ℝ) < Cmax := lt_of_lt_of_le hC (le_trans (le_max_left _ _)
       (le_trans (le_max_left _ _) (le_max_left _ _)))
   set CBu : ℝ := rootClauseBCapsUniform d Ccaps with hCBuDef
   have hCBu : (0 : ℝ) ≤ CBu := rootClauseBCapsUniform_nonneg d Ccaps
@@ -1595,16 +1349,14 @@ theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d 
     stepFourGagliardoConst d stepOneS with hCWGuDef
   have hCWGu0 : (0 : ℝ) ≤ CWGu := by
     rw [hCWGuDef]
-    exact mul_nonneg (rootClauseBOscWUniform_nonneg hCbd)
-      (stepFourGagliardoConst_nonneg d _)
+    exact mul_nonneg (rootClauseBOscWUniform_nonneg hCbd) (stepFourGagliardoConst_nonneg d _)
   set Ctru : ℝ := rootClauseBTopCtr d (rootClauseBDataBConst d) with hCtruDef
   have hCtru0 : (0 : ℝ) ≤ Ctru := rootClauseBTopCtr_nonneg d _
   -- the two branch prefactor caps
   set PG : ℝ := rootClauseBWellPlacedPrefactor d Cch
     (rootClauseBCg d (rootClauseBCaccUniform CdispC CBu) Cosc CBu) Klam Ctru
     CWGu (boundaryCWH d Cb C kb) (rootClauseBDataMConst d CBu) with hPGdef
-  set PF : ℝ := rootClauseBWellPlacedPrefactor d Cch
-    (stepSevenFlushCg d K1 K2 Cosc) Klam Ctru
+  set PF : ℝ := rootClauseBWellPlacedPrefactor d Cch (stepSevenFlushCg d K1 K2 Cosc) Klam Ctru
     CWGu (boundaryCWH d Cb C kb + 1) 1 with hPFdef
   have hCgU0 : (0 : ℝ) ≤ rootClauseBCg d (rootClauseBCaccUniform CdispC CBu) Cosc CBu :=
     rootClauseBCg_nonneg d (rootClauseBCaccUniform_nonneg _ _) hCosc
@@ -1662,8 +1414,7 @@ theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d 
   have haeFlush := hflushprod M hsrange hregFlu hsmallFlu
   have haePin := hpinprod M hregAnnP hfact.le256 Cedos Citer (kb + 1) hfloorP
     alpha halpha0 halpha1 hsmall
-  filter_upwards [haeOsc, haeCaps, haeLam, haeFlush, haePin]
-    with omega hOsc hCap hLam hFlush hPin
+  filter_upwards [haeOsc, haeCaps, haeLam, haeFlush, haePin] with omega hOsc hCap hLam hFlush hPin
   intro n L hnm hmL hpay u h g Kg Kh hsol hgHol hhHol hsup hgradh x hx
   have hKg : (0 : ℝ) ≤ Kg := holderHalf_const_nonneg hgHol
   have hKh : (0 : ℝ) ≤ Kh := holderHalf_const_nonneg hhHol
@@ -1684,8 +1435,7 @@ theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d 
   obtain ⟨kc, rfl⟩ : ∃ kc : ℤ, kk = kc + 1 := ⟨kk - 1, by ring⟩
   obtain ⟨np, rfl⟩ : ∃ np : ℤ, j = np + 1 := ⟨j - 1, by ring⟩
   set B : ℕ := (stepThreeBadSet M (stepOneDelta C1 alpha) n m
-    (Support.triadicLatticePoint n (offGridLatticeIndex n x)) omega).card
-    with hBdef
+    (Support.triadicLatticePoint n (offGridLatticeIndex n x)) omega).card with hBdef
   -- the strict gap `np + 2 ≤ kc`
   have hdelta4 : stepOneDelta C1 alpha ≤ 1 / 4 := by
     have hC1four : (4 : ℝ) ≤ C1 := by
@@ -1708,8 +1458,7 @@ theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d 
   -- shared per-branch data
   have hδIoc : stepOneDelta C1 alpha ∈ Set.Ioc (0 : ℝ) (1 / 2) := hdeltamem
   have hcapsj := hCap (np + 1) n (offGridLatticeIndex n x) hgoodj L (by omega)
-  have hlamkc := hLam (kc + 1) n (offGridLatticeIndex n x) hgoodk L m (by omega)
-    (by omega) hzm
+  have hlamkc := hLam (kc + 1) n (offGridLatticeIndex n x) hgoodk L m (by omega) (by omega) hzm
   rw [show (kc + 1 - 1 : ℤ) = kc by ring] at hlamkc
   set CBraw : ℝ :=
     2 * (d : ℝ) * ((Ccaps * stepOneEp (stepOneDelta C1 alpha)) ^ 2 + 1) with hCBrawDef
@@ -1721,12 +1470,9 @@ theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d 
       stepFourGagliardoConst d stepOneS) ∧ ((0 : ℝ) < (Annealed.sigmaBar M (np + 1) : ℝ)) ∧ ((0 :
         ℝ) ≤ edBoundaryDataHPrinted d Cb C kb Kh m) ∧ (2 * (d : ℝ) + 2 ≤ C1) ∧ (stepOneDelta C1
           alpha ≤ C1⁻¹ * (1 - alpha)) ∧ ((0 : ℝ) ≤ (cubeScaleFactor (originCube d kc))⁻¹ *
-      normalizedL2On
-        (truncatedWindow (Support.triadicLatticePoint n (offGridLatticeIndex n x))
+      normalizedL2On (truncatedWindow (Support.triadicLatticePoint n (offGridLatticeIndex n x))
           m kc)
-        (fun y => u.toFun y -
-          volumeAverage
-            (truncatedWindow
+        (fun y => u.toFun y - volumeAverage (truncatedWindow
               (Support.triadicLatticePoint n (offGridLatticeIndex n x)) m kc)
             u.toFun)) ∧ ((0 : ℝ) < (Annealed.sigmaBar M m : ℝ)) ∧ ((0 : ℝ) ≤ (Annealed.sigmaBar M
               m : ℝ) *
@@ -1736,8 +1482,7 @@ theorem rootClauseB_display_wellPlaced_final_floor (d : ℕ) [NeZero d] (hd : d 
       (Kg * stepFourGagliardoConst d stepOneS) m) from
       @rootClauseBWellPlacedFloor_comparisonBounds2 (d) (by infer_instance) (Crg) (C) (Ccap)
         (Cann) (Cb) (Citer) (kb) (Ccaps) (hCcaps) (Clam) (Cflu) (CannP) (Cind) (hCbd) (hCWH)
-            (Cedos) (M) (alpha) (m) (hfact) (n) (u) (Kg) (Kh) (x) (hKg) (hKh)
-            (kc) (np) (hδIoc) )
+            (Cedos) (M) (alpha) (m) (hfact) (n) (u) (Kg) (Kh) (x) (hKg) (hKh) (kc) (np) (hδIoc) )
   by_cases hgate : (fun y => Support.triadicLatticePoint n (offGridLatticeIndex n x) +
       y) '' openCubeSet (originCube d np) ⊆ openCubeSet (originCube d m)
   · exact @rootClauseB_gatedCaccioppoliBound (d) (by infer_instance) (Crg) (C) (Ccap) (Cann) (Cb)

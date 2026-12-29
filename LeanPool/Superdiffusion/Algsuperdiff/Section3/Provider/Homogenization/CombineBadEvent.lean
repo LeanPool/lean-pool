@@ -541,38 +541,30 @@ Both constants depend only on `d`.  Finite-range concentration is not used.
 
 This is a Provider endpoint and carries no source-node status by itself. -/
 theorem exists_relativeCutoff_observationScale_badEvent_bound (d : ℕ) :
-    ∃ Chom Cbad : ℝ, 64 ≤ Chom ∧ 1 ≤ Cbad ∧
-      ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}),
+    ∃ Chom Cbad : ℝ, 64 ≤ Chom ∧ 1 ≤ Cbad ∧ ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}),
         15 * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
         M.gamma ≤ ((E : ℝ)⁻¹) ^ 10 →
-        (∀ k : ℤ, k ≤ m - 1 →
-          ∀ s : ℝ, ∀ hsWindow : s ∈ Set.Icc (8 * M.gamma) 1,
-            Probability.IsTwoTermBigOWith
-              (Cutoff.cutoffSampleLaw M).toMeasure
+        (∀ k : ℤ, k ≤ m - 1 → ∀ s : ℝ, ∀ hsWindow : s ∈ Set.Icc (8 * M.gamma) 1,
+            Probability.IsTwoTermBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
               (gammaSigma 2) (gammaSigma (1 / 2))
-              (Observable.cutoffHomogenizationError M k
-                ⟨s,
-                  (mul_pos (by norm_num : (0 : ℝ) < 8)
+              (Observable.cutoffHomogenizationError M k ⟨s, (mul_pos (by norm_num : (0 : ℝ) < 8)
                     M.shellPrefix.gamma_pos).trans_le hsWindow.1⟩)
               ((E : ℝ) * s⁻¹ * Real.sqrt M.gamma)
-              ((s⁻¹) ^ 2 *
-                Real.exp (-(((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) →
+              ((s⁻¹) ^ 2 * Real.exp (-(((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)))) →
         ∀ epsilon : ℝ, epsilon ∈ Set.Ioc 0 (1 / 2) →
           M.gamma ≤ Chom⁻¹ * ((E : ℝ)⁻¹) ^ 2 * epsilon →
           ∀ L : ℤ, L ≤ m - 2 →
               let delta1 : ℝ := 10 ^ 9 * (E : ℝ) ^ 2 * M.gamma
               (Cutoff.cutoffSampleLaw M).toMeasure.real
                     (observationScaleBadEvent M L m) ≤ Cbad * delta1 ^ 2 ∧
-                ∀ e : Vec d, Ch02.vecNorm e = 1 →
-                  ∫ omega in observationScaleBadEvent M L m,
+                ∀ e : Vec d, Ch02.vecNorm e = 1 → ∫ omega in observationScaleBadEvent M L m,
                       Observable.cutoffResponseJ M (m - 1) L e omega
                       ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
                     Cbad * delta1 ^ 2 := by
   obtain ⟨Cobs, hCobs1, hCobs⟩ := observationScaleFiniteCover_sq_isBigOWith_gammaQuarter d
   refine ⟨64, max 1 (badEventMomentConst * Cobs ^ 2), le_refl _, le_max_left _ _, ?_⟩
   intro M m E _hEfloor hregime hLower epsilon hepsilon hgate L hsep delta1
-  let : NeZero d :=
-    ⟨Nat.ne_of_gt (lt_of_lt_of_le (by omega) M.shellPrefix.dimension)⟩
+  let : NeZero d := ⟨Nat.ne_of_gt (lt_of_lt_of_le (by omega) M.shellPrefix.dimension)⟩
   have hd1 : delta1 = 10 ^ 9 * (E : ℝ) ^ 2 * M.gamma := rfl
   -- Standing parameter facts.
   have hEpos : (0 : ℝ) < (E : ℝ) := zero_lt_one.trans_le E.property
@@ -596,9 +588,7 @@ theorem exists_relativeCutoff_observationScale_badEvent_bound (d : ℕ) :
   -- The regime collapse of the two-term observation-scale amplitude.
   have hCobsPos : (0 : ℝ) < Cobs := lt_of_lt_of_le zero_lt_one hCobs1
   have hthetaPos : (0 : ℝ) < Cobs * 65792 * ((E : ℝ) ^ 2 * M.gamma) := by positivity
-  have hamp : Cobs *
-        (((E : ℝ) * (1 / 16 : ℝ)⁻¹ * Real.sqrt M.gamma) ^ 2 +
-          (((1 / 16 : ℝ)⁻¹) ^ 2 *
+  have hamp : Cobs * (((E : ℝ) * (1 / 16 : ℝ)⁻¹ * Real.sqrt M.gamma) ^ 2 + (((1 / 16 : ℝ)⁻¹) ^ 2 *
             Real.exp (-(((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))) ^ 2) ≤
       Cobs * 65792 * ((E : ℝ) ^ 2 * M.gamma) := by
     have hsqrt : Real.sqrt M.gamma ^ 2 = M.gamma := Real.sq_sqrt hgammaPos.le
@@ -640,9 +630,7 @@ theorem exists_relativeCutoff_observationScale_badEvent_bound (d : ℕ) :
         mul_nonneg (sq_nonneg _) (sq_nonneg _)) hintm (1 / 625)
     have hsub : (Cutoff.cutoffSampleLaw M).toMeasure.real
           (observationScaleBadEvent M L m) ≤
-        (Cutoff.cutoffSampleLaw M).toMeasure.real
-          {omega |
-            (1 / 625 : ℝ) ≤
+        (Cutoff.cutoffSampleLaw M).toMeasure.real {omega | (1 / 625 : ℝ) ≤
               Observable.cutoffHomogenizationErrorRepresentative M L m (1 / 8 : ℝ)
                   (Annealed.sigmaBar M L) omega ^ 2 *
                 Observable.cutoffHomogenizationErrorRepresentative M L m (1 / 8 : ℝ)
@@ -723,9 +711,7 @@ theorem exists_relativeCutoff_observationScale_badEvent_bound (d : ℕ) :
           ∫ omega, (observationScaleBadEvent M L m).indicator
               (fun omega => Observable.cutoffResponseJ M (m - 1) L e omega) omega
               ∂(Cutoff.cutoffSampleLaw M).toMeasure := (integral_indicator hB).symm
-      _ ≤ ∫ omega,
-            25 / 2 *
-              (Observable.cutoffHomogenizationErrorRepresentative M L (m - 1)
+      _ ≤ ∫ omega, 25 / 2 * (Observable.cutoffHomogenizationErrorRepresentative M L (m - 1)
                     (1 / 8 : ℝ) (Annealed.sigmaBar M L) omega ^ 2 *
                   Observable.cutoffHomogenizationErrorRepresentative M L (m - 1)
                     (1 / 8 : ℝ) (Annealed.sigmaBar M L) omega ^ 2 +
@@ -735,9 +721,7 @@ theorem exists_relativeCutoff_observationScale_badEvent_bound (d : ℕ) :
                     (Annealed.sigmaBar M L) omega ^ 2)
             ∂(Cutoff.cutoffSampleLaw M).toMeasure :=
         integral_mono_of_nonneg hnonneg hGint hle
-      _ = 25 / 2 *
-            ((∫ omega,
-                Observable.cutoffHomogenizationErrorRepresentative M L (m - 1)
+      _ = 25 / 2 * ((∫ omega, Observable.cutoffHomogenizationErrorRepresentative M L (m - 1)
                     (1 / 8 : ℝ) (Annealed.sigmaBar M L) omega ^ 2 *
                   Observable.cutoffHomogenizationErrorRepresentative M L (m - 1)
                     (1 / 8 : ℝ) (Annealed.sigmaBar M L) omega ^ 2

@@ -819,41 +819,22 @@ private theorem principalResponseTerminal_comparisonBounds1 :
           mul_le_mul_of_nonneg_left h2 h3
   exact ⟨hEgamma, hcstarinv, hsmall, hwindow, hrate, hrateEllip, hhZ, hm, hhcast, hccg⟩
 
-private theorem principalResponseTerminal_comparisonBounds2 :
-    ∀ (d : ℕ) (_ : NeZero d) (Cload g2 : ℝ)
-      (_ :
-        ∀ (M : ABKModel d),
-          M.gamma ≤ g2 →
-            ∀ (m0 : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }),
-              Frozen.Section3.inductionState M m0 E →
-                ∀ (m K : ℤ) (h : ℕ),
-                  (0 : ℕ) < h →
-                    m - (↑h : ℤ) ≤ m0 →
-                      m - (1 : ℤ) ≤ m0 →
-                        (↑h : ℝ) ≤ (6 : ℝ) * Disorder.cstar M * M.gamma⁻¹ →
-                          (10 : ℝ) ^ (10 : ℕ) * M.gamma⁻¹ ≤ (↑K : ℝ) - (↑m : ℝ) →
-                            ∀ (e e' : Vec d),
-                              Ch02.vecNorm e ≤ (1 : ℝ) →
-                                Ch02.vecNorm e' ≤ (1 : ℝ) →
-                                  ∀ (j : ℕ) (wD : CutoffSample d → H10Function (openCubeSet
-                                    (originCube d K)))
-                                    (wN : CutoffSample d → H1MeanZeroFunction (openCubeSet
-                                      (originCube d K))),
-                                    (∀ (z : CutoffSample d),
-                                        IsZeroTraceDirichletRhsWeakSolution
-                                          (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
-                                            (openCubeSet (originCube d K))
-                                          (wD z) fun (x : Vec d) =>
+private theorem principalResponseTerminal_comparisonBounds2 : ∀ (d : ℕ) (_ : NeZero d) (Cload g2 :
+    ℝ) (_ : ∀ (M : ABKModel d), M.gamma ≤ g2 → ∀ (m0 : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }),
+    Frozen.Section3.inductionState M m0 E → ∀ (m K : ℤ) (h : ℕ), (0 : ℕ) < h → m - (↑h : ℤ) ≤ m0 →
+    m - (1 : ℤ) ≤ m0 → (↑h : ℝ) ≤ (6 : ℝ) * Disorder.cstar M * M.gamma⁻¹ → (10 : ℝ) ^ (10 : ℕ) *
+    M.gamma⁻¹ ≤ (↑K : ℝ) - (↑m : ℝ) → ∀ (e e' : Vec d), Ch02.vecNorm e ≤ (1 : ℝ) → Ch02.vecNorm e'
+    ≤ (1 : ℝ) → ∀ (j : ℕ) (wD : CutoffSample d → H10Function (openCubeSet (originCube d K))) (wN :
+    CutoffSample d → H1MeanZeroFunction (openCubeSet (originCube d K))), (∀ (z : CutoffSample d),
+    IsZeroTraceDirichletRhsWeakSolution (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
+    (openCubeSet (originCube d K)) (wD z) fun (x : Vec d) =>
                                           -streamForcing (↑(Annealed.sigmaBar M (m - (↑h : ℤ))) :
-                                            ℝ)⁻¹ (↑z : ShellSeq d)
-                                              (m - (↑h : ℤ)) m e x) →
-                                      (∀ (z : CutoffSample d),
-                                          IsMeanZeroNeumannRhsWeakSolution
+                                            ℝ)⁻¹ (↑z : ShellSeq d) (m - (↑h : ℤ)) m e x) →
+                                      (∀ (z : CutoffSample d), IsMeanZeroNeumannRhsWeakSolution
                                             (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
                                             (openCubeSet (originCube d K)) (wN z) fun (x : Vec d) =>
                                             -streamForcing (↑(Annealed.sigmaBar M (m - (↑h : ℤ)))
-                                              : ℝ)⁻¹ (↑z : ShellSeq d)
-                                                (m - (↑h : ℤ)) m e' x) →
+                                              : ℝ)⁻¹ (↑z : ShellSeq d) (m - (↑h : ℤ)) m e' x) →
                                         (∀ R ∈ descendantsAtDepth (originCube d K) j,
                                             Measurable fun (z : CutoffSample d) =>
                                               annealedSqrtNormSq (Annealed.sigmaBar M (m - (1 : ℤ)))
@@ -861,8 +842,7 @@ private theorem principalResponseTerminal_comparisonBounds2 :
                                                     ℤ))) (↑z : ShellSeq d)
                                                     (m - (↑h : ℤ)) m e e' R (wD z) (wN z)) ^
                                                 (2 : ℕ)) →
-                                          (∀ R ∈ descendantsAtDepth (originCube d K) j,
-                                              Integrable
+                                          (∀ R ∈ descendantsAtDepth (originCube d K) j, Integrable
                                                 (fun (z : CutoffSample d) =>
                                                   annealedSqrtNormSq (Annealed.sigmaBar M (m - (1
                                                     : ℤ)))
@@ -884,42 +864,24 @@ private theorem principalResponseTerminal_comparisonBounds2 :
                                                 (1 / 4 : ℝ) ≤
                                               Cload)
       (g3 : ℝ)
-      (_ :
-        ∀ (M : ABKModel d),
-          M.gamma ≤ g3 →
-            ∀ (m0 : ℤ) (Eind : { E : ℝ // (1 : ℝ) ≤ E }),
-              Frozen.Section3.inductionState M m0 Eind →
-                ∀ (m K : ℤ) (hgap : ℕ),
-                  (0 : ℕ) < hgap →
-                    m - (↑hgap : ℤ) ≤ m0 →
-                      (↑hgap : ℝ) ≤ (6 : ℝ) * Disorder.cstar M * M.gamma⁻¹ →
-                        (10 : ℝ) ^ (10 : ℕ) * M.gamma⁻¹ ≤ (↑K : ℝ) - (↑m : ℝ) →
-                          ∀ (e e' : Vec d),
-                            Ch02.vecNorm e ≤ (1 : ℝ) →
-                              Ch02.vecNorm e' ≤ (1 : ℝ) →
-                                ∀ (jd : ℕ),
-                                  ∀ R ∈ descendantsAtDepth (originCube d K) jd,
-                                    ∀ (wD : ShellSeq d → H10Function (openCubeSet (originCube d K)))
-                                      (wN : ShellSeq d → H1MeanZeroFunction (openCubeSet
-                                        (originCube d K))),
-                                      (∀ (omega : ShellSeq d),
-                                          IsZeroTraceDirichletRhsWeakSolution
-                                            (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
-                                            (openCubeSet (originCube d K)) (wD omega) fun (x : Vec
-                                              d) =>
+      (_ : ∀ (M : ABKModel d), M.gamma ≤ g3 → ∀ (m0 : ℤ) (Eind : { E : ℝ // (1 : ℝ) ≤ E }),
+          Frozen.Section3.inductionState M m0 Eind → ∀ (m K : ℤ) (hgap : ℕ), (0 : ℕ) < hgap → m -
+          (↑hgap : ℤ) ≤ m0 → (↑hgap : ℝ) ≤ (6 : ℝ) * Disorder.cstar M * M.gamma⁻¹ → (10 : ℝ) ^ (10
+          : ℕ) * M.gamma⁻¹ ≤ (↑K : ℝ) - (↑m : ℝ) → ∀ (e e' : Vec d), Ch02.vecNorm e ≤ (1 : ℝ) →
+          Ch02.vecNorm e' ≤ (1 : ℝ) → ∀ (jd : ℕ), ∀ R ∈ descendantsAtDepth (originCube d K) jd, ∀
+          (wD : ShellSeq d → H10Function (openCubeSet (originCube d K))) (wN : ShellSeq d →
+          H1MeanZeroFunction (openCubeSet (originCube d K))), (∀ (omega : ShellSeq d),
+          IsZeroTraceDirichletRhsWeakSolution (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
+          (openCubeSet (originCube d K)) (wD omega) fun (x : Vec d) =>
                                             -streamForcing (↑(Annealed.sigmaBar M (m - (↑hgap :
-                                              ℤ))) : ℝ)⁻¹ omega
-                                                (m - (↑hgap : ℤ)) m e x) →
-                                        (∀ (omega : ShellSeq d),
-                                            IsMeanZeroNeumannRhsWeakSolution
+                                              ℤ))) : ℝ)⁻¹ omega (m - (↑hgap : ℤ)) m e x) →
+                                        (∀ (omega : ShellSeq d), IsMeanZeroNeumannRhsWeakSolution
                                               (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
                                               (openCubeSet (originCube d K)) (wN omega) fun (x :
                                                 Vec d) =>
                                               -streamForcing (↑(Annealed.sigmaBar M (m - (↑hgap :
-                                                ℤ))) : ℝ)⁻¹ omega
-                                                  (m - (↑hgap : ℤ)) m e' x) →
-                                          Integrable
-                                            (fun (omega : ShellSeq d) =>
+                                                ℤ))) : ℝ)⁻¹ omega (m - (↑hgap : ℤ)) m e' x) →
+                                          Integrable (fun (omega : ShellSeq d) =>
                                               switchEllipLoad (↑(Annealed.sigmaBar M (m - (↑hgap :
                                                 ℤ))) : ℝ)
                                                   (principalPz (Annealed.sigmaBar M (m - (↑hgap :
@@ -937,41 +899,32 @@ private theorem principalResponseTerminal_comparisonBounds2 :
       (_ : m - (↑hgap : ℤ) ≤ m - (1 : ℤ)) (wD : ShellSeq d → H10Function (openCubeSet (originCube
         d Kc)))
       (wN : ShellSeq d → H1MeanZeroFunction (openCubeSet (originCube d Kc)))
-      (_ :
-        ∀ (omega : ShellSeq d),
+      (_ : ∀ (omega : ShellSeq d),
           IsZeroTraceDirichletRhsWeakSolution (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
             (openCubeSet (originCube d Kc)) (wD omega) fun (x : Vec d) =>
             -streamForcing (↑(Annealed.sigmaBar M (m - (↑hgap : ℤ))) : ℝ)⁻¹ omega (m - (↑hgap :
               ℤ)) m e x)
-      (_ :
-        ∀ (omega : ShellSeq d),
+      (_ : ∀ (omega : ShellSeq d),
           IsMeanZeroNeumannRhsWeakSolution (fun (_ : Vec d) => (1 : Matrix (Fin d) (Fin d) ℝ))
             (openCubeSet (originCube d Kc)) (wN omega) fun (x : Vec d) =>
             -streamForcing (↑(Annealed.sigmaBar M (m - (↑hgap : ℤ))) : ℝ)⁻¹ omega (m - (↑hgap :
               ℤ)) m e' x),
       MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) ∧
-        (∀ R ∈ descendantsAtDepth (originCube d Kc) j,
-            Measurable fun (z : CutoffSample d) =>
+        (∀ R ∈ descendantsAtDepth (originCube d Kc) j, Measurable fun (z : CutoffSample d) =>
               principalPz (Annealed.sigmaBar M (m - (↑hgap : ℤ))) (↑z : ShellSeq d) (m - (↑hgap :
-                ℤ)) m e e' R
-                (wD (↑z : ShellSeq d)) (wN (↑z : ShellSeq d))) ∧
+                ℤ)) m e e' R (wD (↑z : ShellSeq d)) (wN (↑z : ShellSeq d))) ∧
           (∀ (s : Observable.PositiveScalar) (F : CutoffSample d → BlockVec d),
               Measurable F → Measurable fun (z : CutoffSample d) => annealedSqrtNormSq s (F z)) ∧
-            (∀ R ∈ descendantsAtDepth (originCube d Kc) j,
-                Integrable
-                  (fun (z : CutoffSample d) =>
+            (∀ R ∈ descendantsAtDepth (originCube d Kc) j, Integrable (fun (z : CutoffSample d) =>
                     annealedSqrtNormSq (Annealed.sigmaBar M (m - (1 : ℤ)))
                         (principalPz (Annealed.sigmaBar M (m - (↑hgap : ℤ))) (↑z : ShellSeq d) (m
-                          - (↑hgap : ℤ)) m e e' R
-                          (wD (↑z : ShellSeq d)) (wN (↑z : ShellSeq d))) ^
+                          - (↑hgap : ℤ)) m e e' R (wD (↑z : ShellSeq d)) (wN (↑z : ShellSeq d))) ^
                       (2 : ℕ))
                   (↑(cutoffSampleLaw M) : Measure (CutoffSample d))) ∧
               (descendantsAverage (originCube d Kc) j fun (R : TriadicCube d) =>
-                  ∫ (z : CutoffSample d),
-                    annealedSqrtNormSq (Annealed.sigmaBar M (m - (1 : ℤ)))
+                  ∫ (z : CutoffSample d), annealedSqrtNormSq (Annealed.sigmaBar M (m - (1 : ℤ)))
                         (principalPz (Annealed.sigmaBar M (m - (↑hgap : ℤ))) (↑z : ShellSeq d) (m
-                          - (↑hgap : ℤ)) m e e' R
-                          (wD (↑z : ShellSeq d)) (wN (↑z : ShellSeq d))) ^
+                          - (↑hgap : ℤ)) m e e' R (wD (↑z : ShellSeq d)) (wN (↑z : ShellSeq d))) ^
                       (2 : ℕ) ∂(↑(cutoffSampleLaw M) : Measure (CutoffSample d))) ≤
                 Cload ^ (4 : ℕ) := by
   intro d _ Cload _ hdisp2 _ hSqInt M m Kc hgap E hstate hhpos hh hK e e' he he' j hg2 hg3 hm wD
@@ -983,8 +936,7 @@ private theorem principalResponseTerminal_comparisonBounds2 :
         principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val (m - (hgap : ℤ)) m
           e e' R (wD z.val) (wN z.val)) := by
     intro R hR
-    exact ((measurable_shellIndexSigma_principalPz hR
-      (Annealed.sigmaBar M (m - (hgap : ℤ)))
+    exact ((measurable_shellIndexSigma_principalPz hR (Annealed.sigmaBar M (m - (hgap : ℤ)))
       ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹
       ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹
       (m - (hgap : ℤ)) m e e' e e' wD wN hwD hwN).mono
@@ -1002,8 +954,7 @@ private theorem principalResponseTerminal_comparisonBounds2 :
     have hEq : (fun z => annealedSqrtNormSq s (F z)) =
         fun z => (s : ℝ) * vecNormSq (F z).1 + ((s : ℝ))⁻¹ * vecNormSq (F z).2 := rfl
     rw [hEq]
-    exact (measurable_const.mul (hvns _ hF.fst)).add
-      (measurable_const.mul (hvns _ hF.snd))
+    exact (measurable_const.mul (hvns _ hF.fst)).add (measurable_const.mul (hvns _ hF.snd))
   -- the load square at the reading gauge, through the gauge bridge
   have hVint : ∀ R ∈ descendantsAtDepth (originCube d Kc) j,
       Integrable (fun z : Cutoff.CutoffSample d =>
@@ -1020,8 +971,7 @@ private theorem principalResponseTerminal_comparisonBounds2 :
           (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val
             (m - (hgap : ℤ)) m e e' R (wD z.val) (wN z.val)) ^ (2 : ℕ))
         (Cutoff.cutoffSampleLaw M).toMeasure := hsh
-    refine Integrable.mono'
-      (hload.const_mul (gaugeRatio (Annealed.sigmaBar M (m - (hgap : ℤ)))
+    refine Integrable.mono' (hload.const_mul (gaugeRatio (Annealed.sigmaBar M (m - (hgap : ℤ)))
         (Annealed.sigmaBar M (m - 1)) ^ 2))
       ((hann _ _ (hPzmeas R hR)).pow_const 2).aestronglyMeasurable
       (Filter.Eventually.of_forall fun z => ?_)
@@ -1042,25 +992,21 @@ private theorem principalResponseTerminal_comparisonBounds2 :
             (m - (hgap : ℤ)) m e e' R (wD z.val) (wN z.val)) ^ (2 : ℕ)) :=
     fun R hR => (hann _ _ (hPzmeas R hR)).pow_const 2
   have hd2 := hdisp2 M hg2 (m - 1) E hstate m Kc hgap hhpos hm le_rfl hh hK e e' he he' j
-    (fun z : Cutoff.CutoffSample d => wD z.val)
-    (fun z : Cutoff.CutoffSample d => wN z.val)
+    (fun z : Cutoff.CutoffSample d => wD z.val) (fun z : Cutoff.CutoffSample d => wN z.val)
     (fun z => hwD z.val) (fun z => hwN z.val) hmeasR hVint
   have havgnn : (0 : ℝ) ≤ descendantsAverage (originCube d Kc) j
-      (fun R => ∫ z : Cutoff.CutoffSample d,
-        annealedSqrtNormSq (Annealed.sigmaBar M (m - 1))
+      (fun R => ∫ z : Cutoff.CutoffSample d, annealedSqrtNormSq (Annealed.sigmaBar M (m - 1))
           (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val
             (m - (hgap : ℤ)) m e e' R (wD z.val) (wN z.val)) ^ (2 : ℕ)
         ∂(Cutoff.cutoffSampleLaw M).toMeasure) :=
     descendantsAverage_nonneg (originCube d Kc) j _ fun R _ =>
       integral_nonneg fun z => pow_nonneg (annealedSqrtNormSq_nonneg _ _) 2
-  have havg : descendantsAverage (originCube d Kc) j
-      (fun R => ∫ z : Cutoff.CutoffSample d,
+  have havg : descendantsAverage (originCube d Kc) j (fun R => ∫ z : Cutoff.CutoffSample d,
         annealedSqrtNormSq (Annealed.sigmaBar M (m - 1))
           (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val
             (m - (hgap : ℤ)) m e e' R (wD z.val) (wN z.val)) ^ (2 : ℕ)
         ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ Cload ^ (4 : ℕ) := by
-    have hstep := Real.rpow_le_rpow (Real.rpow_nonneg havgnn _) hd2
-      (by norm_num : (0 : ℝ) ≤ 4)
+    have hstep := Real.rpow_le_rpow (Real.rpow_nonneg havgnn _) hd2 (by norm_num : (0 : ℝ) ≤ 4)
     rw [← Real.rpow_mul havgnn] at hstep
     have h4 : ((1 : ℝ) / 4) * 4 = 1 := by norm_num
     rw [h4, Real.rpow_one] at hstep
@@ -1609,87 +1555,49 @@ directions, the localization depth `j` and its mesoscale identity.
 * The reading gauge `shom_{m-1}` of the fourth-moment display and the load
   gauge `shom_{m-h}` of `e.Pz.def` are bridged inside the proof by the public
   transports of `PrincipalResponseMomentsFourth`; no gauge identity is assumed. -/
-theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimit
-    (d : ℕ) (hd : 2 ≤ d) :
-    ∃ Cterm : ℝ, 0 < Cterm ∧
-      ∀ (M : ABKModel d),
-        ∀ (m Kc : ℤ) (hgap : ℕ) (E : {E : ℝ // 1 ≤ E}),
-          Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E →
-          0 < hgap →
-          Cterm * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
-          M.gamma ≤ (E : ℝ) ^ (-5 : ℤ) →
-          (hgap : ℝ) ≤ 6 * Disorder.cstar M * M.gamma⁻¹ →
-          (10 : ℝ) ^ (10 : ℕ) * M.gamma⁻¹ ≤ (Kc : ℝ) - (m : ℝ) →
-          ∀ e e' : Vec d, Ch02.vecNorm e ≤ 1 → Ch02.vecNorm e' ≤ 1 →
-            ∀ j : ℕ,
-              ((originCube d Kc).scale : ℤ) - (j : ℤ) =
-                recurrenceMesoScale recurrenceGapMultiplier M.gamma m (hgap : ℤ) →
-              ∃ (wD : Cutoff.ShellSeq d →
-                  H10Function (openCubeSet (originCube d Kc)))
-                (wN : Cutoff.ShellSeq d →
-                  H1MeanZeroFunction (openCubeSet (originCube d Kc))),
-                (∀ omega : Cutoff.ShellSeq d,
-                  IsZeroTraceDirichletRhsWeakSolution
-                    (fun _ : Vec d => (1 : Matrix (Fin d) (Fin d) ℝ))
-                    (openCubeSet (originCube d Kc)) (wD omega)
-                    (fun x => -streamForcing
-                      ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹ omega
-                      (m - (hgap : ℤ)) m e x)) ∧
-                (∀ omega : Cutoff.ShellSeq d,
-                  IsMeanZeroNeumannRhsWeakSolution
-                    (fun _ : Vec d => (1 : Matrix (Fin d) (Fin d) ℝ))
-                    (openCubeSet (originCube d Kc)) (wN omega)
-                    (fun x => -streamForcing
-                      ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹ omega
-                      (m - (hgap : ℤ)) m e' x)) ∧
-                descendantsAverage (originCube d Kc) j
-                    (fun R => ∫ omega : Cutoff.CutoffSample d,
-                      switchCubeEnergy M m R
-                        (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ)))
-                          omega.val (m - (hgap : ℤ)) m e e' R
-                          (wD omega.val) (wN omega.val)) omega
-                      ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤
-                  (1 + 3 * principalResponseSwitchBudget M E 64) *
-                      descendantsAverage (originCube d Kc) j
-                        (fun R => ∫ omega : Cutoff.CutoffSample d,
-                          blockVecDot
-                            (gaugedPrincipalLoadShell
-                              (Annealed.sigmaBar M (m - (hgap : ℤ))) R
-                              (m - (hgap : ℤ)) m e e' wD wN omega.val)
-                            (blockMatVecMul
-                              (Ch02.blockDiag
-                                ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ) •
-                                  (1 : Mat d))
-                                (((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹ •
-                                  (1 : Mat d)))
-                              (gaugedPrincipalLoadShell
-                                (Annealed.sigmaBar M (m - (hgap : ℤ))) R
-                                (m - (hgap : ℤ)) m e e' wD wN omega.val))
-                          ∂(Cutoff.cutoffSampleLaw M).toMeasure) +
-                    M.gamma ^ (6 : ℕ) := by
+theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimit (d : ℕ) (hd : 2
+    ≤ d) : ∃ Cterm : ℝ, 0 < Cterm ∧ ∀ (M : ABKModel d), ∀ (m Kc : ℤ) (hgap : ℕ) (E : {E : ℝ // 1 ≤
+    E}), Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E → 0 < hgap → Cterm *
+    (Disorder.cstar M)⁻¹ ≤ (E : ℝ) → M.gamma ≤ (E : ℝ) ^ (-5 : ℤ) → (hgap : ℝ) ≤ 6 *
+    Disorder.cstar M * M.gamma⁻¹ → (10 : ℝ) ^ (10 : ℕ) * M.gamma⁻¹ ≤ (Kc : ℝ) - (m : ℝ) → ∀ e e' :
+    Vec d, Ch02.vecNorm e ≤ 1 → Ch02.vecNorm e' ≤ 1 → ∀ j : ℕ, ((originCube d Kc).scale : ℤ) - (j
+    : ℤ) = recurrenceMesoScale recurrenceGapMultiplier M.gamma m (hgap : ℤ) → ∃ (wD :
+    Cutoff.ShellSeq d → H10Function (openCubeSet (originCube d Kc))) (wN : Cutoff.ShellSeq d →
+    H1MeanZeroFunction (openCubeSet (originCube d Kc))), (∀ omega : Cutoff.ShellSeq d,
+    IsZeroTraceDirichletRhsWeakSolution (fun _ : Vec d => (1 : Matrix (Fin d) (Fin d) ℝ))
+    (openCubeSet (originCube d Kc)) (wD omega) (fun x => -streamForcing ((Annealed.sigmaBar M (m -
+    (hgap : ℤ)) : ℝ))⁻¹ omega (m - (hgap : ℤ)) m e x)) ∧ (∀ omega : Cutoff.ShellSeq d,
+    IsMeanZeroNeumannRhsWeakSolution (fun _ : Vec d => (1 : Matrix (Fin d) (Fin d) ℝ))
+    (openCubeSet (originCube d Kc)) (wN omega) (fun x => -streamForcing ((Annealed.sigmaBar M (m -
+    (hgap : ℤ)) : ℝ))⁻¹ omega (m - (hgap : ℤ)) m e' x)) ∧ descendantsAverage (originCube d Kc) j
+    (fun R => ∫ omega : Cutoff.CutoffSample d, switchCubeEnergy M m R (principalPz
+    (Annealed.sigmaBar M (m - (hgap : ℤ))) omega.val (m - (hgap : ℤ)) m e e' R (wD omega.val) (wN
+    omega.val)) omega ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ (1 + 3 *
+    principalResponseSwitchBudget M E 64) * descendantsAverage (originCube d Kc) j (fun R => ∫
+    omega : Cutoff.CutoffSample d, blockVecDot (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m -
+    (hgap : ℤ))) R (m - (hgap : ℤ)) m e e' wD wN omega.val) (blockMatVecMul (Ch02.blockDiag
+    ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ) • (1 : Mat d)) (((Annealed.sigmaBar M (m - (hgap :
+    ℤ)) : ℝ))⁻¹ • (1 : Mat d))) (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R
+    (m - (hgap : ℤ)) m e e' wD wN omega.val)) ∂(Cutoff.cutoffSampleLaw M).toMeasure) + M.gamma ^
+    (6 : ℕ) := by
   classical
   have : NeZero d := ⟨by omega⟩
   obtain ⟨Cbase, c, C, hCbase, hCbased, hc, hC0, hbadhalf⟩ :=
     exists_const_descendantsAverage_switchCubeEnergy_badEvent_le_half d
-  obtain ⟨g1, hg1p, hg1q, hgoodE⟩ :=
-    exists_smallCoupling_principalEnergy_bound_of_gate
-      d hd
+  obtain ⟨g1, hg1p, hg1q, hgoodE⟩ := exists_smallCoupling_principalEnergy_bound_of_gate d hd
   obtain ⟨Cload, hCload0, g2, hg2p, hg2q, hdisp2⟩ :=
     exists_const_gridAverage_fourthMoment_annealedSqrtNormSq_principalPz_le d hd
-  obtain ⟨g3, hg3p, hg3q, hSqInt⟩ :=
-    exists_gamma0_integrable_switchEllipLoad_principalPz_sq d hd
+  obtain ⟨g3, hg3p, hg3q, hSqInt⟩ := exists_gamma0_integrable_switchEllipLoad_principalPz_sq d hd
   obtain ⟨g4, hg4p, hg4q, hWint⟩ :=
     exists_gamma0_integrable_toFullBlockVec_gaugedPrincipalLoadShell_mul d hd
   have hCm0 : (0 : ℝ) < (3 : ℝ) ^ (22 : ℝ) * (2 * C) * Cload ^ (2 : ℕ) :=
-    mul_pos (mul_pos (Real.rpow_pos_of_pos (by norm_num) _) (by linarith))
-      (pow_pos hCload0 2)
+    mul_pos (mul_pos (Real.rpow_pos_of_pos (by norm_num) _) (by linarith)) (pow_pos hCload0 2)
   have h24 : (0 : ℝ) < 24 ^ (9 : ℕ) := by positivity
   -- the composite threshold on `cgamma` that the four packages ask for, and the
   -- window of the bad-event chain; it is *not* a binder below
   have hg0p : (0 : ℝ) < min (1 / 1089) (min g1 (min g2 (min g3 g4))) :=
     lt_min (by norm_num) (lt_min hg1p (lt_min hg2p (lt_min hg3p hg4p)))
-  have hg0inv0 : (0 : ℝ) < (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹ :=
-    inv_pos.2 hg0p
+  have hg0inv0 : (0 : ℝ) < (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹ := inv_pos.2 hg0p
   -- the enlarged constant, with the nine readings it has to cover
   obtain ⟨Cterm, hT1, hT9, hT2c, hT12, hTC2, hTm, hTb, hTg⟩ :
       ∃ T : ℝ, max 1 (max c⁻¹ ((3 / 2) * Real.exp (2 * C))) ≤ T ∧ (9 : ℝ) ≤ T ∧
@@ -1702,8 +1610,7 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
           (max (3 * ((3 : ℝ) ^ (22 : ℝ) * (2 * C) * Cload ^ (2 : ℕ)) * 24 ^ (9 : ℕ))
             ((3 / 2) * principalResponseBudgetConst⁻¹)))))))
         ((3 / 2) * (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹),
-      le_trans (le_max_left _ _) (le_max_left _ _), ?_, ?_, ?_, ?_, ?_, ?_,
-      le_max_right _ _⟩
+      le_trans (le_max_left _ _) (le_max_left _ _), ?_, ?_, ?_, ?_, ?_, ?_, le_max_right _ _⟩
     · exact le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_left _ _)
     · exact le_trans (le_trans (le_trans (le_max_left _ _) (le_max_right _ _))
         (le_max_right _ _)) (le_max_left _ _)
@@ -1734,8 +1641,7 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
   -- one projection of the source admissibility premise, at every reading
   have hproj : ∀ T : ℝ, 0 ≤ T → T ≤ Cterm → T * (2 / 3) ≤ (E : ℝ) := by
     intro T hT0 hTC
-    have h1 : T * (2 / 3) ≤ T * (Disorder.cstar M)⁻¹ :=
-      mul_le_mul_of_nonneg_left hcinv23 hT0
+    have h1 : T * (2 / 3) ≤ T * (Disorder.cstar M)⁻¹ := mul_le_mul_of_nonneg_left hcinv23 hT0
     have h2 : T * (Disorder.cstar M)⁻¹ ≤ Cterm * (Disorder.cstar M)⁻¹ :=
       mul_le_mul_of_nonneg_right hTC hcinv0.le
     linarith [hthreshold]
@@ -1743,19 +1649,14 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
   -- the composite `cgamma`-threshold, from the source admissibility premise:
   -- `Cterm (cstar M)^{-1} <= E` and `cstar M <= 3/2` give `g0^{-1} <= E <= cgamma^{-1}`
   have hMgamma : M.gamma ≤ min (1 / 1089) (min g1 (min g2 (min g3 g4))) := by
-    have h := hproj ((3 / 2) * (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹)
-      (by linarith) hTg
+    have h := hproj ((3 / 2) * (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹) (by linarith) hTg
     have hid : ((3 / 2) * (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹) * (2 / 3) =
         (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹ := by ring
-    have hle : (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹ ≤ M.gamma⁻¹ := by
-      linarith [hEinv]
-    rw [← inv_inv (min (1 / 1089) (min g1 (min g2 (min g3 g4)))),
-      le_inv_comm₀ hgamma0 hg0inv0]
+    have hle : (min (1 / 1089) (min g1 (min g2 (min g3 g4))))⁻¹ ≤ M.gamma⁻¹ := by linarith [hEinv]
+    rw [← inv_inv (min (1 / 1089) (min g1 (min g2 (min g3 g4)))), le_inv_comm₀ hgamma0 hg0inv0]
     exact hle
-  have hg1 : M.gamma ≤ g1 :=
-    le_trans hMgamma (le_trans (min_le_right _ _) (min_le_left _ _))
-  have hg2 : M.gamma ≤ g2 :=
-    le_trans hMgamma
+  have hg1 : M.gamma ≤ g1 := le_trans hMgamma (le_trans (min_le_right _ _) (min_le_left _ _))
+  have hg2 : M.gamma ≤ g2 := le_trans hMgamma
       (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))
   have hg3 : M.gamma ≤ g3 :=
     le_trans hMgamma (le_trans (min_le_right _ _) (le_trans (min_le_right _ _)
@@ -1770,8 +1671,7 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
     linarith
   have hadmE : max 1 (max c⁻¹ ((3 / 2) * Real.exp (2 * C))) * (Disorder.cstar M)⁻¹ ≤
       (E : ℝ) := le_trans (mul_le_mul_of_nonneg_right hT1 hcinv0.le) hthreshold
-  obtain ⟨hEexp, hEadm⟩ :=
-    admissibility_of_enlarged_const_mul_cstarInv_le hcstar0 hcstar32 hadmE
+  obtain ⟨hEexp, hEadm⟩ := admissibility_of_enlarged_const_mul_cstarInv_le hcstar0 hcstar32 hadmE
   obtain ⟨stage_hEgamma, stage_hcstarinv, stage_hsmall, stage_hwindow, stage_hrate,
     stage_hrateEllip, stage_hhZ, stage_hm, stage_hhcast, stage_hccg⟩ :=
     @principalResponseTerminal_comparisonBounds1 (d) (Cbase) (c) (C) (hCbase) (hCbased) (hc) (hC0)
@@ -1809,11 +1709,9 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
   let hbad := stage_hbad
   have hlimInt : ∀ R ∈ descendantsAtDepth (originCube d Kc) j,
       Integrable (fun z : Cutoff.CutoffSample d =>
-        blockVecDot
-          (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R
+        blockVecDot (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R
             (m - (hgap : ℤ)) m e e' wD wN z.val)
-          (blockMatVecMul
-            (Ch02.blockDiag
+          (blockMatVecMul (Ch02.blockDiag
               ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ) • (1 : Mat d))
               (((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹ • (1 : Mat d)))
             (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R
@@ -1821,11 +1719,9 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
         (Cutoff.cutoffSampleLaw M).toMeasure := stage_hlimInt
   have hcubeInt : ∀ R ∈ descendantsAtDepth (originCube d Kc) j,
       Integrable (fun z : Cutoff.CutoffSample d =>
-        blockVecDot
-          (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R
+        blockVecDot (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R
             (m - (hgap : ℤ)) m e e' wD wN z.val)
-          (blockMatVecMul
-            (Ch04.annealedBlockMatrixAtScale
+          (blockMatVecMul (Ch04.annealedBlockMatrixAtScale
               (Cutoff.coefficientCutoffLaw M (m - (hgap : ℤ)))
               (((originCube d Kc).scale : ℤ) - (j : ℤ)))
             (gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R
@@ -1842,13 +1738,9 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
       64 := stage_hgapK
   have hrename : M.gamma ^ (6 : ℕ) ≤ principalResponseSwitchBudget M E 64 := stage_hrename
   exact descendantsAverage_integral_principalEnergy_le_annealedLimit
-    (mu := (Cutoff.cutoffSampleLaw M).toMeasure) M
-    (m0 := m - 1) (L := m - (hgap : ℤ))
+    (mu := (Cutoff.cutoffSampleLaw M).toMeasure) M (m0 := m - 1) (L := m - (hgap : ℤ))
     (n := ((originCube d Kc).scale : ℤ) - (j : ℤ)) (Ec := E) hstate hL hn hE6 hgamE hsw
-    (Ev := Ev) hEv
-    (K := 64) hgapK
-    (originCube d Kc) j
-    (fun R omega => switchCubeEnergy M m R
+    (Ev := Ev) hEv (K := 64) hgapK (originCube d Kc) j (fun R omega => switchCubeEnergy M m R
       (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) omega.val
         (m - (hgap : ℤ)) m e e' R (wD omega.val) (wN omega.val)) omega)
     (fun R omega => gaugedPrincipalLoadShell (Annealed.sigmaBar M (m - (hgap : ℤ))) R

@@ -121,22 +121,16 @@ theorem exists_superposedFluxLowerPointwiseRepresentative
     (E : {E : ℝ // 1 ≤ E})
     (hS : Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E)
     {sigma : ℝ} (hsigma : 0 < sigma) (hsigmaHalf : sigma ≤ 1 / 2)
-    (hmax : max (Real.exp (profileAuxiliaryConst d / sigma))
-      (Disorder.cstar M)⁻¹ ≤ (E : ℝ))
+    (hmax : max (Real.exp (profileAuxiliaryConst d / sigma)) (Disorder.cstar M)⁻¹ ≤ (E : ℝ))
     (hEgamma : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ))) :
-    ∃ U : ℕ → CutoffSample d → ℝ,
-      (∀ n omega, 0 ≤ U n omega) ∧
-      (∀ n, Measurable (U n)) ∧
-      (∀ n, IsBigOWith (cutoffSampleLaw M).toMeasure
-        (gammaSigma ((1 - sigma) / 2)) (U n)
+    ∃ U : ℕ → CutoffSample d → ℝ, (∀ n omega, 0 ≤ U n omega) ∧ (∀ n, Measurable (U n)) ∧
+      (∀ n, IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma ((1 - sigma) / 2)) (U n)
         (superposedFluxSharpDepthAmp M m E sigma n.pred)) ∧
-      (∀ omega, ∀ L : ℤ, m - 1 ≤ L → ∀ n : ℕ,
-        (Annealed.sigmaBar M (m - 1) : ℝ) *
+      (∀ omega, ∀ L : ℤ, m - 1 ≤ L → ∀ n : ℕ, (Annealed.sigmaBar M (m - 1) : ℝ) *
             Book.Ch04.maxDescendantSigmaStarInvMatrixNormCoeffFieldAtScale
               (originCube d m) (m - (n : ℤ))
               (coefficientCutoff M.nu L omega) ≤
-          finiteQGeometricProfile (2 * superposedFluxSharpDetConst d)
-            M.gamma n + U n omega) ∧
+          finiteQGeometricProfile (2 * superposedFluxSharpDetConst d) M.gamma n + U n omega) ∧
       (∀ n omega, U n omega ≤ superposedFluxCutoffCap M m) := by
   classical
   obtain ⟨heps, hbeta, hbeta9, hbetab, hgammaWin, hk₀three, _hk₀,
@@ -145,19 +139,14 @@ theorem exists_superposedFluxLowerPointwiseRepresentative
       hd M E.property hsigma hsigmaHalf hmax hEgamma
   obtain ⟨hE4, hunit, hgamma20, hinvSq, hgammaZ⟩ :=
     badEventGates_of_profileAuxiliaryMaxGate M E.property hsigma hsigmaHalf hmax hEgamma
-  have hexp : Real.exp (profileAuxiliaryConst d / sigma) ≤ (E : ℝ) :=
-    (le_max_left _ _).trans hmax
+  have hexp : Real.exp (profileAuxiliaryConst d / sigma) ≤ (E : ℝ) := (le_max_left _ _).trans hmax
   have hEexp : Real.exp (badClustersConst d / bfaProfileSigma sigma) ≤ (E : ℝ) :=
     exp_badClustersConst_div_bfaProfileSigma_le_of_profileAuxiliaryGate hsigma hexp
   have hEb : badClustersConst d / bfaProfileB ≤ (E : ℝ) :=
-    badClustersConst_div_bfaProfileB_le_of_profileAuxiliaryGate
-      hsigma hsigmaHalf hexp
+    badClustersConst_div_bfaProfileB_le_of_profileAuxiliaryGate hsigma hsigmaHalf hexp
   let P : CutoffSample d → Prop := fun omega =>
-    ∀ k : ℕ,
-      ∀ R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)),
-        ∀ (L : ℤ), m - 1 ≤ L →
-          cutoffSigmaStarInvBlockFamily M L
-              (Annealed.sigmaBar M (m - 1) : ℝ) R omega ≤
+    ∀ k : ℕ, ∀ R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)), ∀ (L : ℤ), m - 1 ≤ L →
+          cutoffSigmaStarInvBlockFamily M L (Annealed.sigmaBar M (m - 1) : ℝ) R omega ≤
             2 * superposedFluxSharpDepthConst M m E k +
               superposedFluxSharpDepthRandom M m E k omega
   have hae : ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure, P omega := by
@@ -168,8 +157,7 @@ theorem exists_superposedFluxLowerPointwiseRepresentative
       bfaProfileB_pos bfaProfileB_le_one_eighth hEexp hE4 hunit hgamma20
       hinvSq hEb hgammaZ hk₀three heps hbeta hbeta9 hbetab hgammaWin hcap
     simpa [P, superposedFluxSharpDepthConst, superposedFluxSharpDepthRandom] using! hsharp
-  obtain ⟨N, hsubN, hNmeas, hN0⟩ :=
-    exists_measurable_superset_of_null (ae_iff.mp hae)
+  obtain ⟨N, hsubN, hNmeas, hN0⟩ := exists_measurable_superset_of_null (ae_iff.mp hae)
   let H : ℝ := superposedFluxCutoffCap M m
   let capped : ℕ → CutoffSample d → ℝ := fun n omega =>
     min H (superposedFluxSharpDepthRandom M m E n.pred omega)
@@ -192,13 +180,11 @@ theorem exists_superposedFluxLowerPointwiseRepresentative
       measurable_superposedFluxSharpDepthRandom M m E n.pred
     exact Measurable.piecewise hNmeas measurable_const (measurable_const.min hraw)
   · intro n
-    have hsharp := slstar_descendantGrid_allL_ae_and_isBigOWith_sharp_of_gates
-      hd M n.pred hS
+    have hsharp := slstar_descendantGrid_allL_ae_and_isBigOWith_sharp_of_gates hd M n.pred hS
       (bfaProfileSigma_pos hsigma) (bfaProfileSigma_le_one_half hsigmaHalf)
       bfaProfileB_pos bfaProfileB_le_one_eighth hEexp hE4 hunit hgamma20
       hinvSq hEb hgammaZ hk₀three heps hbeta hbeta9 hbetab hgammaWin hcap hlocalb
-    have hrawO : IsBigOWith (cutoffSampleLaw M).toMeasure
-        (gammaSigma ((1 - sigma) / 2))
+    have hrawO : IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma ((1 - sigma) / 2))
         (superposedFluxSharpDepthRandom M m E n.pred)
         (superposedFluxSharpDepthAmp M m E sigma n.pred) := by
       refine HCPolySupport.Book.Ch04.IsBigOWith.gammaSigma_mono_exponent htau ?_
