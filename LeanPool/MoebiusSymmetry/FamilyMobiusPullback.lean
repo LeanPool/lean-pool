@@ -47,9 +47,11 @@ lemma familyMobiusPullback_eval (m : ℕ) (β x y : ℂ) (g : MobiusMatrix) :
 theorem familyMobiusPullback_projective_iff (m : ℕ) (β x y : ℂ) (g : MobiusMatrix) :
     complexifiedMobius g (sphereProjectiveEquiv (x : Sphere), sphereProjectiveEquiv (y : Sphere)) ∈
       familyProjectiveCurve m β ↔ planeEval x y (familyMobiusPullback m β g) = 0 := by
+  have hfinite (z : ℂ) : sphereProjectiveEquiv (z : Sphere) =
+      Projectivization.mk ℂ ![z, 1] (by simp) := sphereProjectiveEquiv_finite z
   change (g • sphereProjectiveEquiv (x : Sphere),
     (g.map (starRingEnd ℂ)) • sphereProjectiveEquiv (y : Sphere)) ∈ _ ↔ _
-  rw [sphereProjectiveEquiv_finite, sphereProjectiveEquiv_finite,
+  rw [hfinite, hfinite,
     Projectivization.smul_mk, Projectivization.smul_mk, familyProjective_mk_iff,
     familyMobiusPullback_eval]
 
