@@ -270,7 +270,7 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) : ∃ Cbase 
     (Algsuperdiff.Section3.Disorder.cstar_characterization M).1
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hginv0 : (0 : ℝ) < M.gamma⁻¹ := inv_pos.2 hgamma0
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one hE1
   have hd0 : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
   have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k

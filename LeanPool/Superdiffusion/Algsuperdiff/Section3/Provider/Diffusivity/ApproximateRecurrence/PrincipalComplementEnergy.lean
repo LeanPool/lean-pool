@@ -275,7 +275,7 @@ private theorem memLp_eightFifths_of_moments {B V X : Omega → ℝ}
     (hBn : eLpNorm B 8 mu ≤ ENNReal.ofReal Cb)
     (hVn : eLpNorm V 4 mu ≤ ENNReal.ofReal Cv) :
     MemLp X (8 / 5 : ℝ≥0∞) mu :=
-  (lt_of_le_of_lt
+  (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt
       (eLpNorm_energy_le_of_moments hB0 hV0 hX0 hdom hXm hBm hVm hCb0 hCv0 hBn hVn)
       ENNReal.ofReal_lt_top)
 
@@ -457,8 +457,8 @@ private theorem coarseEnvelopeCentred_nonneg (M : ABKModel d) (k L : ℤ)
     Observable.cutoffUpperEllipticity_nonneg M k L s hs q omega
   have hl : 0 ≤ Observable.cutoffLowerEllipticityInv M k L s hs q omega :=
     Observable.cutoffLowerEllipticityInv_nonneg M k L s hs q omega
-  have hs0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.2.le
-  have hsi : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.2).le
+  have hs0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.property.le
+  have hsi : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.property).le
   have h1 : 0 ≤ Observable.cutoffUpperEllipticity M k L s hs q omega * (sigma : ℝ)⁻¹ :=
     mul_nonneg hu hsi
   have h2 : 0 ≤ Observable.cutoffLowerEllipticityInv M k L s hs q omega * (sigma : ℝ) :=
@@ -485,8 +485,8 @@ private theorem coarseEnvelopeCentred_le_weight_mul [NeZero d] (M : ABKModel d)
     (coefficientCutoffTriadicCoeffFamily M cutoffScale omega) hmem hs hq
   have hLo := Ch02.descendant_lambdaSq_inv_le
     (coefficientCutoffTriadicCoeffFamily M cutoffScale omega) hmem hs hq
-  have hsiginv0 : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.2).le
-  have hsig0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.2.le
+  have hsiginv0 : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.property).le
+  have hsig0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.property.le
   have h1 := mul_le_mul_of_nonneg_left hUp hsiginv0
   have h2 := mul_le_mul_of_nonneg_left hLo hsig0
   simp only [coarseEnvelopeCentred]

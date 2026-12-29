@@ -377,8 +377,9 @@ private theorem probeSharpAfterBandTunedBaseScale_eq_profileHalf
     congr 1
     dsimp only [D]
     ring
-  rw [probeSharpAfterBandTunedBaseScale,
-    probeSharpAfterBandExactScale_sq_eq_min M hL]
+  rw [probeSharpAfterBandTunedBaseScale]
+  dsimp only
+  rw [probeSharpAfterBandExactScale_sq_eq_min M hL]
   change
     probeSharpAfterBandGoodMassCoeff d n * (3 : ℝ) ^ (-(M.gamma * D)) *
         (waveSharpUpperConst d ^ 2 *

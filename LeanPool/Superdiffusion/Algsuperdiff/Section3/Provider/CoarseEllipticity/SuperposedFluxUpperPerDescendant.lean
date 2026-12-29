@@ -3072,7 +3072,8 @@ theorem superposedFlux_upper_per_descendant_split {d : ℕ} (M : ABKModel d) (m 
                                     (hcollarWaveRaw)
   let K : ℝ := 12 *
     upperAfterBandRareTriangleConst
-  simp only [tsum_add, Finset.sum_add_distrib] at hEnvelope
+  simp only [superposedFluxUpperPerDescendant_comparisonBounds4_tail4, tsum_add,
+    Finset.sum_add_distrib] at hEnvelope
   have hblockCoeff : (12 : ℝ) ≤
       12 + 12 * HCPolySupport.IndependentSums.gammaTriangleConst 1 :=
     le_add_of_nonneg_right (mul_nonneg (by norm_num)

@@ -96,7 +96,7 @@ theorem superposedFluxCutoffCap_pos (hd : 2 ≤ d) (M : ABKModel d) (m : ℤ) :
     0 < superposedFluxCutoffCap M m := by
   unfold superposedFluxCutoffCap
   have hdR : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (show 0 < d by omega)
-  exact mul_pos (Annealed.sigmaBar M (m - 1)).2
+  exact mul_pos (Annealed.sigmaBar M (m - 1)).property
     (mul_pos (mul_pos (by norm_num) hdR) (inv_pos.mpr M.nu_pos))
 
 private theorem measurable_superposedFluxSharpDepthRandom
@@ -210,7 +210,7 @@ theorem exists_superposedFluxLowerPointwiseRepresentative
         maxDescendantSigmaStarInvMatrixNormCoeffFieldAtScale_le_cutoffCoercivity
           M L omega (originCube d m) n
       exact mul_le_mul_of_nonneg_left hbase
-        (Annealed.sigmaBar M (m - 1)).2.le
+        (Annealed.sigmaBar M (m - 1)).property.le
     have hdet :
         2 * superposedFluxSharpDepthConst M m E n.pred ≤
           finiteQGeometricProfile (2 * superposedFluxSharpDetConst d) M.gamma n := by
@@ -257,10 +257,10 @@ theorem exists_superposedFluxLowerPointwiseRepresentative
             2 * superposedFluxSharpDepthConst M m E k +
               superposedFluxSharpDepthRandom M m E k omega := by
         rw [maxDescendantSigmaStarInvCoeffField_eq_blockGridSup m k,
-          ← blockGridSup_const_mul d m k (Annealed.sigmaBar M (m - 1)).2.le]
+          ← blockGridSup_const_mul d m k (Annealed.sigmaBar M (m - 1)).property.le]
         apply blockGridSup_le
         intro R hR
-        rw [abs_of_nonneg (mul_nonneg (Annealed.sigmaBar M (m - 1)).2.le
+        rw [abs_of_nonneg (mul_nonneg (Annealed.sigmaBar M (m - 1)).property.le
           (coarseSigmaStarInvNormCoeffField_nonneg _ _))]
         exact hgood k R hR L hL
       have hraw :
@@ -276,7 +276,7 @@ theorem exists_superposedFluxLowerPointwiseRepresentative
               (coefficientCutoff M.nu L omega)
             simpa only [Nat.pred_zero, Nat.cast_zero, sub_zero] using
               (mul_le_mul_of_nonneg_left htop
-                (Annealed.sigmaBar M (m - 1)).2.le).trans (hgrid 0)
+                (Annealed.sigmaBar M (m - 1)).property.le).trans (hgrid 0)
         | succ k =>
             rw [show m - ((Nat.succ k : ℕ) : ℤ) = m - 1 - (k : ℤ) by
               push_cast

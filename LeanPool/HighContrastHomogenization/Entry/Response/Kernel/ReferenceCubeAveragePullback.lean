@@ -254,7 +254,7 @@ theorem map_matVecMul_volume {q : Mat d} (hq : IsUnit q) :
   rw [Matrix.det_mulVecLin, abs_inv] at h
   have hfun : ⇑(Matrix.mulVecLin q) = matVecMul q := by
     funext v
-    simp [Matrix.mulVecLin_apply, Geometry.matVecMul_eq_mulVec]
+    simp [Geometry.matVecMul_eq_mulVec]
   rwa [hfun] at h
 
 omit [NeZero d] in

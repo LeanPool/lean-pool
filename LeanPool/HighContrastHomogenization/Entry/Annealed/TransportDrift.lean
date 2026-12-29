@@ -784,8 +784,10 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
       exact hb.trans ((bridge_maximal_row_mass W q hq cap r (hfin r (by omega)) (volume
         W).toReal).2.le.trans
         (hrow r (by omega)))
-    · let : IsEmpty {p : Ifine // p.val.val.1 = r} := ⟨fun p => by have := p.val.property; have :=
-          p.property; omega⟩
+    · let : IsEmpty {p : Ifine // p.val.val.1 = r} := ⟨fun p => by
+        have := p.val.property
+        have := p.property
+        omega⟩
       simp only [tsum_empty]
       positivity
   have hraw := hfine m mPlus hm hmPlus newEnd (by omega) hwindow W hW Ifine

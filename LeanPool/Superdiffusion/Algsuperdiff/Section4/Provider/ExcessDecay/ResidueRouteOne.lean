@@ -89,7 +89,7 @@ open Algsuperdiff.Section4.Support
 noncomputable section
 
 /-- Continuation of the statement `boundaryRouteGeometryComparison`. -/
-abbrev boundaryRouteGeometryComparison_tail2
+abbrev boundaryRouteGeometryComparisonTail2
     (d : ℕ) [NeZero d] (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ) (L : ℤ) (m : ℤ)
     (n : ℤ) (z : Vec d) (i : Fin d) (sigma : ℝ) (omega : Cutoff.CutoffSample d)
     (u : H1Function (openCubeSet (originCube d m)))
@@ -178,7 +178,7 @@ abbrev boundaryRouteGeometryComparison_tail2
           s g).toReal
 
 /-- Continuation of the statement `boundaryRouteGeometryComparison`. -/
-abbrev boundaryRouteGeometryComparison_tail1
+abbrev boundaryRouteGeometryComparisonTail1
     (d : ℕ) [NeZero d] (CE : ℝ) (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ) (L : ℤ)
     (m : ℤ) (n : ℤ) (z : Vec d) (i : Fin d) (sigma : ℝ) (omega : Cutoff.CutoffSample d) : Prop :=
   ∀ (_ :
@@ -323,7 +323,7 @@ abbrev boundaryRouteGeometryComparison_tail1
     (0 : ℝ) ≤ Real.rpow (3 : ℝ) (s * (↑n : ℝ))) (_ : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (((1
       : ℝ) + s) * (↑n : ℝ))) (_
     : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (↑n : ℝ)) (_ : (0 : ℝ) ≤ s.rpow (-4 : ℝ)),
-  boundaryRouteGeometryComparison_tail2 d KE kappa b0 M s L m n z i sigma omega u hdat g S hsubx
+  boundaryRouteGeometryComparisonTail2 d KE kappa b0 M s L m n z i sigma omega u hdat g S hsubx
 
 /-- Child-cube geometry and transport facts shared by the two boundary routes. -/
 abbrev boundaryRouteGeometryComparison : Prop :=
@@ -449,7 +449,7 @@ abbrev boundaryRouteGeometryComparison : Prop :=
                   ⟨s / (8 : ℝ),
                     (by positivity)⟩
                   (Cutoff.translateCutoffSample z omega))),
-  boundaryRouteGeometryComparison_tail1 d CE KE kappa b0 M s L m n z i sigma omega
+  boundaryRouteGeometryComparisonTail1 d CE KE kappa b0 M s L m n z i sigma omega
 /-- The energy comparison contract shared by the two boundary routes. -/
 abbrev boundaryRouteEnergyComparison : Prop :=
     ∀ (d : ℕ) [NeZero d] (CE KE : ℝ),

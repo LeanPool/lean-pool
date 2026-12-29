@@ -190,7 +190,7 @@ theorem step5CrossDefectConst_mul_gamma_pow_fifteen_le_two_of_regime
   have hC1 : (1 : ℝ) ≤ C := le_trans (one_le_step5GateConst d) hCbig
   have hC0 : (0 : ℝ) ≤ C := by linarith
   have hEbig := two_thirds_mul_le_of_regime M hC0 hCE
-  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.2
+  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.property
   have hgi := gamma_le_inv_of_regime M hgammaE
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hgamma1 : M.gamma ≤ 1 := by

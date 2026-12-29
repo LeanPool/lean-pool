@@ -178,8 +178,9 @@ theorem probeSharpFramedMeanLayerEnvelope_eq_namedSum
   unfold probeSharpFramedLayerNamedSum probeSharpFramedGoodBaseTerm
     probeSharpFramedGoodWavePart probeSharpFramedCollarBaseTerm
     probeSharpFramedCollarWavePart probeSharpFramedCollarFactor
-  rw [probeSharpFramedMeanLayerEnvelope, probeSharpMeanAffine,
-    probeSharpFramedLayerWaveEnvelope, probeSharpLayerWaveEnvelope,
+  rw [probeSharpFramedMeanLayerEnvelope]
+  dsimp only
+  rw [probeSharpMeanAffine, probeSharpFramedLayerWaveEnvelope, probeSharpLayerWaveEnvelope,
     probeSharpFramedAfterBandMultiplier]
   unfold probeSharpMeanAffine
   ring

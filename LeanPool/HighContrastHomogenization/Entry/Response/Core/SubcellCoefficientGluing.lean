@@ -107,7 +107,7 @@ theorem measurable_canonicalOptimizerStateReadout_of_sliceCover
       obtain ⟨k, hk⟩ := hcover w
       exact Set.mem_iUnion.mpr ⟨k, hk⟩
   let f : (k : ℕ) → slice k → ℝ := fun k w ↦
-    canonicalOptimizerStateReadout U (responseCoeffOnOfSlice U (A w.1) w.2) p q α η
+    canonicalOptimizerStateReadout U (responseCoeffOnOfSlice U (A w.val) w.property) p q α η
   have hagree : ∀ (i j : ℕ) (w : Om) (hwi : w ∈ slice i) (hwj : w ∈ slice j),
       f i ⟨w, hwi⟩ = f j ⟨w, hwj⟩ := by
     intro i j w hwi hwj
@@ -116,9 +116,9 @@ theorem measurable_canonicalOptimizerStateReadout_of_sliceCover
   have hfmeas : ∀ k : ℕ, Measurable (f k) := by
     intro k
     exact measurable_integral_weighted_canonicalOptimizerBlockState hUopen hUfin hvol
-      (A := fun w : slice k ↦ A w.1) (fun w ↦ w.2)
+      (A := fun w : slice k ↦ A w.val) (fun w ↦ w.property)
       (fun i j φ hφ hc hs ↦ (hEntry i j hφ hc hs).comp measurable_subtypeVal)
-      (fun w ↦ responseCoeffOnOfSlice U (A w.1) w.2) (fun _ ↦ rfl) p q α hη
+      (fun w ↦ responseCoeffOnOfSlice U (A w.val) w.property) (fun _ ↦ rfl) p q α hη
   have heq : (fun w : Om ↦ canonicalOptimizerStateReadout U (aU w) p q α η) =
       Set.liftCover slice f hagree hslices := by
     funext w

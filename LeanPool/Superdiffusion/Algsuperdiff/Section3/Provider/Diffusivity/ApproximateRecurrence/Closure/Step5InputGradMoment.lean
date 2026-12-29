@@ -354,7 +354,7 @@ theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) : ∃ C2
   set m : ℤ := n + (h : ℤ) with hm
   set Q : TriadicCube d := originCube d (K : ℤ) with hQ
   set sinv : ℝ := ((Annealed.sigmaBar M n : ℝ))⁻¹ with hsinv
-  have hsig0 : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig0 : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hsinv0 : (0 : ℝ) ≤ sinv := (inv_pos.2 hsig0).le
   have hnm : n < m := by
     have hpos : (0 : ℤ) < (h : ℤ) := by exact_mod_cast hh

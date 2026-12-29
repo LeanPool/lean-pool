@@ -1054,8 +1054,8 @@ theorem exists_two_grid_profile_comparison (d : ℕ) (hd : 2 ≤ d) (K₀ : ℝ)
   let F := fun p a => normalizedBlock (coarseBlock (W p) a) (adaptedMean P qPlus t)
   let Graw := fun p a => normalizedBlock (ofFullBlockMat (∑' z :
     {z : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn (W p) q (cap p.1) z.1 z.2},
-      ((volume (adaptedCellAtCenter q z.1.1 z.1.2)).toReal / (volume (W p)).toReal) •
-        toFullBlockMat (coarseBlock (adaptedCellAtCenter q z.1.1 z.1.2) a))) (adaptedMean P qPlus t)
+    ((volume (adaptedCellAtCenter q z.val.1 z.val.2)).toReal / (volume (W p)).toReal) •
+    toFullBlockMat (coarseBlock (adaptedCellAtCenter q z.val.1 z.val.2) a))) (adaptedMean P qPlus t)
   let G := fun p a => if p.1 < (jStar : ℤ) + L then F p a else Graw p a
   let MF := fun p => ofFullBlockMat (Matrix.of fun α β => ∫ a, blockMatEntry (F p a) α β ∂P)
   let MG := fun p => ofFullBlockMat (Matrix.of fun α β => ∫ a, blockMatEntry (G p a) α β ∂P)
