@@ -166,8 +166,8 @@ theorem flow_flow_eq_add_integral_variationField (hf : IsBoundedC1System f U M L
   have hL := hf.isLipschitzSystem
   have hab : a ≤ b := hs.1.trans hs.2
   have hM : ∀ y, ∀ v ∈ U, ‖f y v‖ ≤ (M : ℝ) := hf.norm_le
-  have hM0 : (0 : ℝ) ≤ M := M.2
-  have hL0 : (0 : ℝ) ≤ L := L.2
+  have hM0 : (0 : ℝ) ≤ M := M.val_nonneg
+  have hL0 : (0 : ℝ) ≤ L := L.val_nonneg
   set x : ℝ → E := fun t ↦ flow f u s t x₀ with hxdef
   set y : ℝ → E := fun t ↦ flow f uTilde t c (x t) with hydef
   set g' : ℝ → E := fun r ↦ fderiv ℝ (flow f uTilde r c) (x r) (f (x r) (u r) - f (x r) (uTilde r))
