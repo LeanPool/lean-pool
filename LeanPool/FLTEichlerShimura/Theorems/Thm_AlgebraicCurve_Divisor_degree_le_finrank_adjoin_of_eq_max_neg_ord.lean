@@ -162,13 +162,13 @@ private theorem adjoin_pole_valuation_data
     have hrmem : r ∈ v.toValuationSubring := sum_mem hterm_mem
     have hrmax : (⟨r, hrmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal _ := by
       have : (⟨r, hrmem⟩ : v.toValuationSubring)
-          = ∑ i ∈ (Finset.range d).attach, ⟨_, hterm_mem i.1 i.2⟩ := by
+          = ∑ i ∈ (Finset.range d).attach, ⟨_, hterm_mem i.val i.property⟩ := by
         refine Subtype.ext ?_
         push_cast
         rw [Finset.sum_attach (Finset.range d)
           (fun i => algebraMap K F (p.coeff i) * x ^ ((i:ℤ) - d))]
       rw [this]
-      exact Ideal.sum_mem _ fun i _ => hterm_max i.1 i.2
+      exact Ideal.sum_mem _ fun i _ => hterm_max i.val i.property
     have hcmem : algebraMap K F p.leadingCoeff ∈ v.toValuationSubring := v.algebraMap_mem' _
     have hsummem : aeval x p * x ^ (-(d:ℤ)) ∈ v.toValuationSubring := by
       rw [hexpand]; exact add_mem hcmem hrmem
@@ -198,7 +198,7 @@ private theorem adjoin_pole_valuation_data
     linarith
   have hord_E : ∀ g : E, (g:F) ≠ 0 → ∃ q : ℤ, ∀ v ∈ S, v.ord (g:F) = q * D v := by
     intro g hg0
-    obtain ⟨r, s, hgrs⟩ := (IntermediateField.mem_adjoin_simple_iff K (x := (g:F))).mp g.2
+    obtain ⟨r, s, hgrs⟩ := (IntermediateField.mem_adjoin_simple_iff K (x := (g:F))).mp g.property
     have hs0 : s ≠ 0 := by grind
     have hr0 : r ≠ 0 := by grind
     refine ⟨-(r.natDegree - s.natDegree), fun v hv => ?_⟩
@@ -211,7 +211,7 @@ private theorem adjoin_pole_valuation_data
         IsLocalRing.residue _ (⟨(g:F), hmem⟩ : v.toValuationSubring) = algebraMap K v.ResidueField c
           := by
     intro v hv g hg0 hord0
-    obtain ⟨r, s, hgrs⟩ := (IntermediateField.mem_adjoin_simple_iff K (x := (g:F))).mp g.2
+    obtain ⟨r, s, hgrs⟩ := (IntermediateField.mem_adjoin_simple_iff K (x := (g:F))).mp g.property
     have hs0 : s ≠ 0 := by grind
     have hr0 : r ≠ 0 := by grind
     have hdeg : (r.natDegree : ℤ) = s.natDegree := by
@@ -258,7 +258,7 @@ private theorem exists_regular_residue_basis [IsCurveOver K F]
     Ideal.Quotient.mk_surjective (I := IsLocalRing.maximalIdeal v.toValuationSubring) (bκ k)
   have hz₀' : ∀ k, IsLocalRing.residue _ (z₀ k) = bκ k := hz₀
   set zF : Fin v.deg → F := fun k => (z₀ k : F) with hzF
-  have hzF_v : ∀ k, zF k ∈ v.toValuationSubring := fun k => (z₀ k).2
+  have hzF_v : ∀ k, zF k ∈ v.toValuationSubring := fun k => (z₀ k).property
   have hzF_z₀ : ∀ k, (⟨zF k, hzF_v k⟩ : v.toValuationSubring) = z₀ k := fun k => rfl
   set N : ℕ := (Finset.univ : Finset (Fin v.deg)).sup fun k =>
     S.sup fun v' => (-(v'.ord (zF k))).toNat with hN
@@ -313,13 +313,13 @@ private theorem principal_parts_orders
     (hz_reg : ∀ v hv k, ∀ v' ∈ S, z v hv k ∈ v'.toValuationSubring)
     (hz_unit : ∀ (v : Place K F) (hv : v ∈ S) (k : Fin v.deg),
       IsUnit (⟨z v hv k, hz_reg v hv k v hv⟩ : v.toValuationSubring)) :
-    let ι := (v : S) × Fin (D v.1).toNat × Fin v.1.deg
-    let T : ι → F := fun i => z i.1.1 i.1.2 i.2.2 * (t i.1.1) ^ (-((i.2.1 : ℤ) + 1))
-    (∀ i, T i ≠ 0) ∧ (∀ i : ι, i.1.1.ord (T i) = -((i.2.1 : ℤ) + 1)) ∧
-      (∀ i v', v' ∈ S → v' ≠ i.1.1 → 0 ≤ v'.ord (T i)) := by
+    let ι := (v : S) × Fin (D v.val).toNat × Fin v.val.deg
+    let T : ι → F := fun i => z i.1.val i.1.property i.2.2 * (t i.1.val) ^ (-((i.2.1 : ℤ) + 1))
+    (∀ i, T i ≠ 0) ∧ (∀ i : ι, i.1.val.ord (T i) = -((i.2.1 : ℤ) + 1)) ∧
+      (∀ i v', v' ∈ S → v' ≠ i.1.val → 0 ≤ v'.ord (T i)) := by
   classical
-  let ι := (v : S) × Fin (D v.1).toNat × Fin v.1.deg
-  let T : ι → F := fun i => z i.1.1 i.1.2 i.2.2 * (t i.1.1) ^ (-((i.2.1:ℤ)+1))
+  let ι := (v : S) × Fin (D v.val).toNat × Fin v.val.deg
+  let T : ι → F := fun i => z i.1.val i.1.property i.2.2 * (t i.1.val) ^ (-((i.2.1:ℤ)+1))
   have hz_ne0 : ∀ (v : Place K F) (hv : v ∈ S) (k : Fin v.deg), z v hv k ≠ 0 := by
     intro v hv k h
     have := (hz_unit v hv k)
@@ -327,22 +327,22 @@ private theorem principal_parts_orders
       Subtype.ext (by simp [h])] at this
     exact not_isUnit_zero this
   have hT_ne0 : ∀ i : ι, T i ≠ 0 := fun i =>
-    mul_ne_zero (hz_ne0 i.1.1 i.1.2 i.2.2) (zpow_ne_zero _ (ht0 i.1.1 i.1.2))
+    mul_ne_zero (hz_ne0 i.1.val i.1.property i.2.2) (zpow_ne_zero _ (ht0 i.1.val i.1.property))
   have hz_ord0 : ∀ (v : Place K F) (hv : v ∈ S) (k : Fin v.deg), v.ord (z v hv k) = 0 := by
     intro v hv k
     have := (v.adicValuation_coe_eq_one_iff _).mpr (hz_unit v hv k)
     simp only [Place.ord, this, WithZero.log_one, neg_zero]
-  have hT_ord_own : ∀ i : ι, i.1.1.ord (T i) = -((i.2.1:ℤ)+1) := by
+  have hT_ord_own : ∀ i : ι, i.1.val.ord (T i) = -((i.2.1:ℤ)+1) := by
     intro i
     simp only [T]
-    rw [i.1.1.ord_mul (hz_ne0 _ _ _) (zpow_ne_zero _ (ht0 _ i.1.2)),
-        hz_ord0, zero_add, i.1.1.ord_zpow, htv i.1.1 i.1.2, mul_one]
-  have hT_ord_other : ∀ (i : ι) (v' : Place K F) (hv' : v' ∈ S), v' ≠ i.1.1 →
+    rw [i.1.val.ord_mul (hz_ne0 _ _ _) (zpow_ne_zero _ (ht0 _ i.1.property)),
+        hz_ord0, zero_add, i.1.val.ord_zpow, htv i.1.val i.1.property, mul_one]
+  have hT_ord_other : ∀ (i : ι) (v' : Place K F) (hv' : v' ∈ S), v' ≠ i.1.val →
       0 ≤ v'.ord (T i) := by
     intro i v' hv' hne
     simp only [T]
-    rw [v'.ord_mul (hz_ne0 _ _ _) (zpow_ne_zero _ (ht0 _ i.1.2)),
-        v'.ord_zpow, htv' i.1.1 i.1.2 v' hv' hne, mul_zero, add_zero]
+    rw [v'.ord_mul (hz_ne0 _ _ _) (zpow_ne_zero _ (ht0 _ i.1.property)),
+        v'.ord_zpow, htv' i.1.val i.1.property v' hv' hne, mul_zero, add_zero]
     exact Place.ord_nonneg_of_mem v' (hz_reg _ _ _ v' hv')
   grind
 
@@ -402,18 +402,18 @@ private theorem principal_parts_residue_contradiction
     (hz_li : ∀ (v : Place K F) (hv : v ∈ S), LinearIndependent K (fun k => IsLocalRing.residue _
       (⟨z v hv k, hz_reg v hv k v hv⟩ : v.toValuationSubring))) :
     let E := IntermediateField.adjoin K ({x} : Set F)
-    let ι := (v : S) × Fin (D v.1).toNat × Fin v.1.deg
-    let T : ι → F := fun i => z i.1.1 i.1.2 i.2.2 * (t i.1.1) ^ (-((i.2.1 : ℤ) + 1))
+    let ι := (v : S) × Fin (D v.val).toNat × Fin v.val.deg
+    let T : ι → F := fun i => z i.1.val i.1.property i.2.2 * (t i.1.val) ^ (-((i.2.1 : ℤ) + 1))
     ∀ (φ : ι → E) (supp : Finset ι),
     (∀ i ∈ supp, ((φ i : E) : F) ≠ 0) →
     ∀ (q : ∀ i, i ∈ supp → ℤ),
     (∀ i hi, ∀ v ∈ S, v.ord ((φ i : E) : F) = q i hi * D v) →
     ∀ (q₂ : ℤ) (i₃ : ι) (hi₃ : i₃ ∈ supp),
-    let vv := i₃.1.1
+    let vv := i₃.1.val
     let a₃ : ℤ := (i₃.2.1 : ℤ)
     let Q := q i₃ hi₃ - q₂
     let m := vv.ord (x ^ q₂ * ((φ i₃ : E) : F) * T i₃)
-    (∀ i hi, i.1.1 = vv →
+    (∀ i hi, i.1.val = vv →
       vv.ord (x ^ q₂ * ((φ i : E) : F) * T i) = m →
       (i.2.1 : ℤ) = a₃ ∧ q i hi - q₂ = Q) →
     let μ := x ^ Q * (t vv) ^ (a₃ + 1)
@@ -425,19 +425,19 @@ private theorem principal_parts_residue_contradiction
   classical
   intro E ι T φ supp hφne q hq q₂ i₃ hi₃ vv a₃ Q m hmin_char μ hμψT_mem hres_zero j hres_sum
   let xE : E := ⟨x, IntermediateField.mem_adjoin_simple_self K x⟩
-  have hv₀ : vv ∈ S := i₃.1.2
+  have hv₀ : vv ∈ S := i₃.1.property
   have hμdef : μ = x ^ Q * (t vv) ^ (a₃ + 1) := rfl
   have hmdef : m = vv.ord (x ^ q₂ * ((φ i₃ : E) : F) * T i₃) := rfl
-  have hjk_T : ∀ k, T (j k) = z vv i₃.1.2 k * (t vv) ^ (-(a₃+1)) := fun k => rfl
+  have hjk_T : ∀ k, T (j k) = z vv i₃.1.property k * (t vv) ^ (-(a₃+1)) := fun k => rfl
   have hjk_simp : ∀ k (hjk : j k ∈ supp)
       (heq : vv.ord (x ^ q₂ * ((φ (j k) : E) : F) * T (j k)) = m),
       μ * (x ^ q₂ * ((φ (j k) : E) : F) * T (j k))
-        = (x ^ (q (j k) hjk) * ((φ (j k) : E) : F)) * z vv i₃.1.2 k := by
+        = (x ^ (q (j k) hjk) * ((φ (j k) : E) : F)) * z vv i₃.1.property k := by
     intro k hjk heq
     obtain ⟨_, hqeq⟩ := hmin_char (j k) hjk rfl heq
     have hqjk : q (j k) hjk = q₂ + Q := by linarith
     simpa only [hμdef, hjk_T, hqjk] using
-      rescale_principal_part x (t vv) ((φ (j k) : E) : F) (z vv i₃.1.2 k)
+      rescale_principal_part x (t vv) ((φ (j k) : E) : F) (z vv i₃.1.property k)
         hx0 (ht0 vv hv₀) q₂ Q (a₃ + 1)
   have hxEpow : ∀ (r : ℤ), ((xE ^ r : E) : F) = x ^ r := fun r => by
     rw [show ((xE ^ r : E) : F) = E.val (xE ^ r) from rfl, map_zpow₀]; rfl
@@ -457,16 +457,16 @@ private theorem principal_parts_residue_contradiction
     else 0
   have hγ_res : ∀ k, IsLocalRing.residue _ (⟨_, hμψT_mem (j k)⟩ : vv.toValuationSubring)
       = γ k • IsLocalRing.residue _
-        (⟨z vv i₃.1.2 k, hz_reg vv i₃.1.2 k vv hv₀⟩ : vv.toValuationSubring) := by
+        (⟨z vv i₃.1.property k, hz_reg vv i₃.1.property k vv hv₀⟩ : vv.toValuationSubring) := by
     intro k
     by_cases hjk : j k ∈ supp ∧ vv.ord (x ^ q₂ * ((φ (j k) : E) : F) * T (j k)) = m
     · have hgmem : ((xE ^ (q (j k) hjk.1) * φ (j k) : E) : F) ∈ vv.toValuationSubring :=
         vv.mem_of_ord_nonneg (hEgk_ne0 k hjk.1) (hEgk_ord0 k hjk.1).ge
       have hsplit : (⟨_, hμψT_mem (j k)⟩ : vv.toValuationSubring)
-          = ⟨_, hgmem⟩ * ⟨z vv i₃.1.2 k, hz_reg vv i₃.1.2 k vv hv₀⟩ := by
+          = ⟨_, hgmem⟩ * ⟨z vv i₃.1.property k, hz_reg vv i₃.1.property k vv hv₀⟩ := by
         refine Subtype.ext ?_
         change μ * (x ^ q₂ * ((φ (j k):E):F) * T (j k))
-          = ((xE ^ (q (j k) hjk.1) * φ (j k) : E) : F) * z vv i₃.1.2 k
+          = ((xE ^ (q (j k) hjk.1) * φ (j k) : E) : F) * z vv i₃.1.property k
         rw [hjk_simp k hjk.1 hjk.2, hEgk k hjk.1]
       rw [hsplit, map_mul]
       simp only [γ, dite_eq_left hjk, Algebra.smul_def]
@@ -474,9 +474,9 @@ private theorem principal_parts_residue_contradiction
     · rw [hres_zero (j k) hjk]; simp only [γ, dite_eq_right hjk, zero_smul]
   rw [show (∑ k, IsLocalRing.residue _ (⟨_, hμψT_mem (j k)⟩ : vv.toValuationSubring))
       = ∑ k, γ k • IsLocalRing.residue _
-          (⟨z vv i₃.1.2 k, hz_reg vv i₃.1.2 k vv hv₀⟩ : vv.toValuationSubring) from
+          (⟨z vv i₃.1.property k, hz_reg vv i₃.1.property k vv hv₀⟩ : vv.toValuationSubring) from
     Finset.sum_congr rfl fun k _ => hγ_res k] at hres_sum
-  have hγk0 := Fintype.linearIndependent_iff.mp (hz_li vv i₃.1.2) γ hres_sum i₃.2.2
+  have hγk0 := Fintype.linearIndependent_iff.mp (hz_li vv i₃.1.property) γ hres_sum i₃.2.2
   have hji₃ : j i₃.2.2 = i₃ := rfl
   have hi₃cond : j i₃.2.2 ∈ supp ∧
       vv.ord (x ^ q₂ * ((φ (j i₃.2.2) : E) : F) * T (j i₃.2.2)) = m := by
@@ -507,14 +507,14 @@ private theorem principal_parts_linearIndependent
           algebraMap K v.ResidueField c)
     (hz_li : ∀ (v : Place K F) (hv : v ∈ S), LinearIndependent K (fun k => IsLocalRing.residue _
       (⟨z v hv k, hz_reg v hv k v hv⟩ : v.toValuationSubring))) :
-    let ι := (v : S) × Fin (D v.1).toNat × Fin v.1.deg
+    let ι := (v : S) × Fin (D v.val).toNat × Fin v.val.deg
     LinearIndependent (IntermediateField.adjoin K ({x} : Set F))
-      (fun i : ι => z i.1.1 i.1.2 i.2.2 * (t i.1.1) ^ (-((i.2.1 : ℤ) + 1))) := by
+      (fun i : ι => z i.1.val i.1.property i.2.2 * (t i.1.val) ^ (-((i.2.1 : ℤ) + 1))) := by
   classical
   let E := IntermediateField.adjoin K ({x} : Set F)
   let xE : E := ⟨x, IntermediateField.mem_adjoin_simple_self K x⟩
-  let ι := (v : S) × Fin (D v.1).toNat × Fin v.1.deg
-  let T : ι → F := fun i => z i.1.1 i.1.2 i.2.2 * (t i.1.1) ^ (-((i.2.1:ℤ)+1))
+  let ι := (v : S) × Fin (D v.val).toNat × Fin v.val.deg
+  let T : ι → F := fun i => z i.1.val i.1.property i.2.2 * (t i.1.val) ^ (-((i.2.1:ℤ)+1))
   obtain ⟨hT_ne0, hT_ord_own, hT_ord_other⟩ :=
     principal_parts_orders D S t ht0 htv htv' z hz_reg hz_unit
   rw [Fintype.linearIndependent_iff]
@@ -539,8 +539,8 @@ private theorem principal_parts_linearIndependent
   set q₂ := q i₂ hi₂ with hq₂def
   have hq₂le : ∀ (i) (hi : i ∈ supp), q₂ ≤ q i hi := by
     intro i hi; have := hq₂min i hi; rwa [dite_eq_left hi₂, dite_eq_left hi] at this
-  set v₀ := i₂.1.1 with hv₀def
-  have hv₀ : v₀ ∈ S := i₂.1.2
+  set v₀ := i₂.1.val with hv₀def
+  have hv₀ : v₀ ∈ S := i₂.1.property
   have hψord : ∀ (i) (hi : i ∈ supp), ∀ v ∈ S,
       v.ord (x ^ q₂ * ((φ i : E) : F)) = (q i hi - q₂) * D v := by
     intro i hi v hv
@@ -551,7 +551,7 @@ private theorem principal_parts_linearIndependent
     intro i hi v hv
     rw [hψord i hi v hv]
     exact mul_nonneg (by linarith [hq₂le i hi]) (by linarith [hDvpos v hv])
-  have hψT_ord_ge0_other : ∀ (i) (hi : i ∈ supp), i.1.1 ≠ v₀ →
+  have hψT_ord_ge0_other : ∀ (i) (hi : i ∈ supp), i.1.val ≠ v₀ →
       0 ≤ v₀.ord (x ^ q₂ * ((φ i : E) : F) * T i) := by
     intro i hi hne
     rw [v₀.ord_mul (mul_ne_zero (zpow_ne_zero _ hx0) (hφne i hi)) (hT_ne0 i)]
@@ -566,29 +566,29 @@ private theorem principal_parts_linearIndependent
     rw [v₀.ord_mul (mul_ne_zero (zpow_ne_zero _ hx0) (hφne i₂ hi₂)) (hT_ne0 i₂),
         hψord i₂ hi₂ v₀ hv₀, show q i₂ hi₂ - q₂ = 0 from by rw [hq₂def]; ring,
         zero_mul, zero_add, show v₀.ord (T i₂) = -((i₂.2.1:ℤ)+1) from hT_ord_own i₂] at h2
-    linarith [Int.natCast_nonneg i₂.2.1.1]
-  have hi₃v₀ : i₃.1.1 = v₀ := by
+    linarith [Int.natCast_nonneg i₂.2.1.val]
+  have hi₃v₀ : i₃.1.val = v₀ := by
     by_contra hne
     exact absurd (hψT_ord_ge0_other i₃ hi₃ hne) (by linarith)
   clear_value v₀
   subst hi₃v₀
-  set vv := i₃.1.1 with hvvdef
+  set vv := i₃.1.val with hvvdef
   set a₃ : ℤ := (i₃.2.1 : ℤ) with ha₃def
   have ha₃lt : a₃ < D vv := by
-    have h1 : (i₃.2.1 : ℕ) < (D vv).toNat := i₃.2.1.2
+    have h1 : (i₃.2.1 : ℕ) < (D vv).toNat := i₃.2.1.isLt
     have h2 := hDvpos vv hv₀; omega
   set Q := q i₃ hi₃ - q₂ with hQdef
   have hQnn : 0 ≤ Q := by have := hq₂le i₃ hi₃; omega
   have hmeq : m = Q * D vv - (a₃ + 1) := by
     rw [hmdef, vv.ord_mul (mul_ne_zero (zpow_ne_zero _ hx0) (hφne i₃ hi₃)) (hT_ne0 i₃),
         hψord i₃ hi₃ vv hv₀, ← hQdef, hT_ord_own i₃]; ring
-  have hmin_char : ∀ (i) (hi : i ∈ supp), i.1.1 = vv →
+  have hmin_char : ∀ (i) (hi : i ∈ supp), i.1.val = vv →
       vv.ord (x ^ q₂ * ((φ i : E) : F) * T i) = m →
       (i.2.1:ℤ) = a₃ ∧ q i hi - q₂ = Q := by
     intro i hi hiv heq
     have hai_lt : (i.2.1:ℤ) < D vv := by
-      have h1 : (i.2.1 : ℕ) < (D i.1.1).toNat := i.2.1.2
-      have h3 : D i.1.1 = D vv := by rw [hiv]
+      have h1 : (i.2.1 : ℕ) < (D i.1.val).toNat := i.2.1.isLt
+      have h3 : D i.1.val = D vv := by rw [hiv]
       have h2 := hDvpos vv hv₀; omega
     have heq2 : (q i hi - q₂) * D vv - ((i.2.1:ℤ)+1) = m := by
       rw [← heq, vv.ord_mul (mul_ne_zero (zpow_ne_zero _ hx0) (hφne i hi)) (hT_ne0 i),
@@ -670,8 +670,8 @@ theorem solution
     grind
   choose! t ht0 htv htv' using hex_t
   choose z hz_reg hz_unit hz_li using exists_regular_residue_basis (K := K) S
-  let ι := (v : S) × Fin (D v.1).toNat × Fin v.1.deg
-  let T : ι → F := fun i => z i.1.1 i.1.2 i.2.2 * (t i.1.1) ^ (-((i.2.1:ℤ)+1))
+  let ι := (v : S) × Fin (D v.val).toNat × Fin v.val.deg
+  let T : ι → F := fun i => z i.1.val i.1.property i.2.2 * (t i.1.val) ^ (-((i.2.1:ℤ)+1))
   have hTli : LinearIndependent E T :=
     principal_parts_linearIndependent x hx0 D S t ht0 htv htv' z hz_reg hz_unit
       hDv hDvpos hord_E hres_E hz_li

@@ -167,7 +167,7 @@ theorem pushCoeff_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial
     rw [notMem_support_iff.mp hd', mul_zero]
 
 def pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
-    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.2⟩
+    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.property⟩
 
 @[scoped simp] theorem coe_pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
     ((pushForm f n P : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = pushCoeff f P := rfl
@@ -298,7 +298,7 @@ theorem coe_pushForm_ι (n : ℕ) (P : ↥(BinaryForm ℤ n)) :
 theorem exists_eq_pushForm_of_isInt (n : ℕ) {Q : ↥(BinaryForm ℚ n)}
     (hQ : IsInt (Q : MvPolynomial (Fin 2) ℚ)) :
     ∃ P : ↥(BinaryForm ℤ n), pushForm ιZQ n P = Q := by
-  refine ⟨⟨intModel Q, intModel_mem n Q.2⟩, Subtype.ext ?_⟩
+  refine ⟨⟨intModel Q, intModel_mem n Q.property⟩, Subtype.ext ?_⟩
   rw [coe_pushForm_ι]
   exact map_intModel hQ
 

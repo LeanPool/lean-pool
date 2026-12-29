@@ -19,7 +19,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.NumberTheory.ModularForms.Discriminant
-
+import Mathlib.RingTheory.MvPolynomial.Tower
 import Mathlib.Algebra.CharP.Pi
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
@@ -110,7 +110,7 @@ def genSet : Set (ℍ → ℂ) := insert X.jf {g : ℍ → ℂ | ∃ v : Fin 2 �
 variable (N) in
 abbrev Idx : Type := Option {v : Fin 2 → ZMod N // v ≠ 0}
 
-def gen : Idx N → ℍ → ℂ := fun o => o.elim X.jf fun v => X.fricke v.1
+def gen : Idx N → ℍ → ℂ := fun o => o.elim X.jf fun v => X.fricke v.val
 
 section Width
 
@@ -337,7 +337,7 @@ def ev (R : MvPolynomial (Idx N) (kN N)) : ℍ → ℂ :=
 theorem gen_mem (o : Idx N) : gen X o ∈ genSet X := by
   cases o with
   | none => exact Set.mem_insert _ _
-  | some v => exact Set.mem_insert_of_mem _ ⟨v.1, v.2, rfl⟩
+  | some v => exact Set.mem_insert_of_mem _ ⟨v.val, v.property, rfl⟩
 
 theorem aeval_mem_adjoin (R : MvPolynomial (Idx N) ℂ) :
     MvPolynomial.aeval (gen X) R ∈ Algebra.adjoin ℂ (genSet X) := by
@@ -440,7 +440,7 @@ theorem exists_ev_of_mem_adjoin {x : ℍ → ℂ} (hx : x ∈ Algebra.adjoin (kN
 omit [NeZero N] in
 theorem coeff_map_mem (R : MvPolynomial (Idx N) (kN N)) (m : Idx N →₀ ℕ) :
     (MvPolynomial.map (algebraMap (kN N) ℂ) R).coeff m ∈ kN N := by
-  rw [MvPolynomial.coeff_map]; exact (R.coeff m).2
+  rw [MvPolynomial.coeff_map]; exact (R.coeff m).property
 
 theorem descent {m : ℕ} {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
     (hinv : ∀ g ∈ CongruenceSubgroup.Gamma N, ∀ τ : ℍ, G (g • τ) = G τ)
@@ -533,11 +533,13 @@ theorem main (N : ℕ) [NeZero N] (X : FD N) (K : IntermediateField ℚ ℂ) (hK
       m))
     (hcoeff : ∀ n : ℕ, (qExpansion N (G * ModularForm.discriminant ^ m)).coeff n ∈ K) :
     ∃ P Q : MvPolynomial (Idx N) K,
-      MvPolynomial.aeval (fun o : Idx N => o.elim X.jf fun v => X.fricke v.1) (Q.map (algebraMap K
+      MvPolynomial.aeval (fun o : Idx N => o.elim X.jf fun v => X.fricke v.val) (Q.map (algebraMap K
         ℂ)) ≠ 0 ∧
-      G * MvPolynomial.aeval (fun o : Idx N => o.elim X.jf fun v => X.fricke v.1) (Q.map (algebraMap
+      G * MvPolynomial.aeval (fun o : Idx N => o.elim X.jf fun v => X.fricke v.val)
+          (Q.map (algebraMap
         K ℂ)) =
-        MvPolynomial.aeval (fun o : Idx N => o.elim X.jf fun v => X.fricke v.1) (P.map (algebraMap K
+        MvPolynomial.aeval (fun o : Idx N => o.elim X.jf fun v => X.fricke v.val)
+            (P.map (algebraMap K
           ℂ)) := by
   subst hK
   have hT : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
@@ -594,11 +596,11 @@ theorem solution
       (UpperHalfPlane.qExpansion N (G * ModularForm.discriminant ^ m)).coeff n ∈ K) :
     ∃ P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K,
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (Q.map (algebraMap ↥K ℂ)) ≠ 0 ∧
+        o.elim jf fun v => fricke v.val) (Q.map (algebraMap ↥K ℂ)) ≠ 0 ∧
       G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-          o.elim jf fun v => fricke v.1) (Q.map (algebraMap ↥K ℂ)) =
+          o.elim jf fun v => fricke v.val) (Q.map (algebraMap ↥K ℂ)) =
         MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-          o.elim jf fun v => fricke v.1) (P.map (algebraMap ↥K ℂ)) :=
+          o.elim jf fun v => fricke v.val) (P.map (algebraMap ↥K ℂ)) :=
   GammaNDescent.main N ⟨L, hL, W, hW, fricke, hfricke, jf, hjf⟩ K hK m G hG hinv hbd hcoeff
 
 end S_ModularCurve_exists_mvPolynomial_mul_aeval_fricke_eq_of_qExpansion_coeff_mem
@@ -635,11 +637,11 @@ theorem ModularCurve.exists_mvPolynomial_mul_aeval_fricke_eq_of_qExpansion_coeff
       (UpperHalfPlane.qExpansion N (G * ModularForm.discriminant ^ m)).coeff n ∈ K) :
     ∃ P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K,
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (Q.map (algebraMap ↥K ℂ)) ≠ 0 ∧
+        o.elim jf fun v => fricke v.val) (Q.map (algebraMap ↥K ℂ)) ≠ 0 ∧
       G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-          o.elim jf fun v => fricke v.1) (Q.map (algebraMap ↥K ℂ)) =
+          o.elim jf fun v => fricke v.val) (Q.map (algebraMap ↥K ℂ)) =
         MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-          o.elim jf fun v => fricke v.1) (P.map (algebraMap ↥K ℂ)) :=
+          o.elim jf fun v => fricke v.val) (P.map (algebraMap ↥K ℂ)) :=
   solution N L hL W hW fricke hfricke jf hjf K hK m G hG hinv hbd hcoeff
 
 end publicSection

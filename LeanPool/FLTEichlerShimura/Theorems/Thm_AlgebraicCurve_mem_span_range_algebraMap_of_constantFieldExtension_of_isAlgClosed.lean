@@ -117,7 +117,7 @@ theorem mem_of_ord_nonneg {f : L} (hf : 0 ≤ w.ord f) : f ∈ w.toValuationSubr
   obtain ⟨u, hu⟩ := w.exists_unit_mul_zpow hf0 hπ
   obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le hf
   rw [hu, hn, zpow_natCast]
-  exact mul_mem (u : w.toValuationSubring).2 (pow_mem π.2 n)
+  exact mul_mem (u : w.toValuationSubring).property (pow_mem π.property n)
 
 theorem not_mem_of_ord_neg {f : L} (hf : w.ord f < 0) : f ∉ w.toValuationSubring := fun h => by
   have := ord_nonneg_of_mem w h
@@ -205,7 +205,7 @@ theorem exists_ord_sub_algebraMap_pos [IsAlgClosed k] [IsCurveOver k L] {f : L}
     rw [Subtype.ext hu]
     exact Units.isUnit u
   have hnn := ord_nonneg_of_mem w
-    ((⟨f, hf⟩ - algebraMap k w.toValuationSubring a : w.toValuationSubring)).2
+    ((⟨f, hf⟩ - algebraMap k w.toValuationSubring a : w.toValuationSubring)).property
   have : ((⟨f, hf⟩ - algebraMap k w.toValuationSubring a : w.toValuationSubring) : L)
       = f - algebraMap k L a := by simp
   rw [this] at hord hnn
@@ -254,7 +254,7 @@ theorem isIntegral_of_forall_mem_valuationSubring {R L : Type*} [CommRing R] [Fi
     have h1 : (1 : A) ∈ I := htop ▸ Submodule.mem_top
     rw [hI, Ideal.mem_span_singleton'] at h1
     obtain ⟨a, ha⟩ := h1
-    have haS : (a : L) ∈ S := a.2
+    have haS : (a : L) ∈ S := a.property
     rw [hS, Algebra.adjoin_singleton_eq_range_aeval] at haS
     obtain ⟨f, hf⟩ := haS
     have haw : (a : L) * w⁻¹ = 1 := by
@@ -497,7 +497,7 @@ theorem trace_mem [IsAlgClosed K] [IsAlgClosed K'] [IsCurveOver K F]
     exact hwB (hW ▸ hw W hWnew)
   have htr : IsIntegral R (Algebra.trace kx' F' w) := Algebra.isIntegral_trace hint
   obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := R) (K := kx')).mp htr
-  have hmem : Algebra.trace kx' F' w ∈ R := hy ▸ y.2
+  have hmem : Algebra.trace kx' F' w ∈ R := hy ▸ y.property
   exact (hRmem _).1 hmem
 
 end CFE
@@ -655,7 +655,7 @@ variable (K K' F') in
 def iota (x : F) :
     IntermediateField.adjoin K ({x} : Set F) →+*
       IntermediateField.adjoin K' ({algebraMap F F' x} : Set F') where
-  toFun a := ⟨algebraMap F F' a, algebraMap_mem_adjoin_simple a.2⟩
+  toFun a := ⟨algebraMap F F' a, algebraMap_mem_adjoin_simple a.property⟩
   map_one' := Subtype.ext (by simp)
   map_mul' a b := Subtype.ext (by simp)
   map_zero' := Subtype.ext (by simp)
@@ -689,7 +689,7 @@ theorem exists_basis [IsAlgClosed K] [IsAlgClosed K']
     have hden : ∀ i, ∃ b : K'[X], aeval x' b ≠ 0 ∧
         ∃ P : K'[X], aeval x' b * (r i : F') = aeval x' P := by
       intro i
-      have hri : (r i : F') ∈ IntermediateField.adjoin K' ({x'} : Set F') := (r i).2
+      have hri : (r i : F') ∈ IntermediateField.adjoin K' ({x'} : Set F') := (r i).property
       rw [IntermediateField.mem_adjoin_simple_iff] at hri
       obtain ⟨P, b, hPb⟩ := hri
       by_cases hb : aeval x' b = 0

@@ -284,7 +284,7 @@ theorem extZero_fixed_mem_ker (hΦ : ∀ f x, Φ f x = A (f (σ⁻¹ x)))
   · have hx' : σ⁻¹ x = x := by rw [Equiv.Perm.inv_eq_iff_eq]; exact hx.symm
     have hmem : x ∈ fixedPts σ := (mem_fixedPts σ).mpr hx
     rw [hx', extZero_apply_mem _ hmem]
-    have h2 := (u ⟨x, hmem⟩).2
+    have h2 := (u ⟨x, hmem⟩).property
     rw [LinearMap.mem_ker, LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at h2
     exact h2
   · have hx' : σ⁻¹ x ∉ fixedPts σ := by
@@ -392,18 +392,18 @@ theorem finrank_binaryForm (K : Type*) [Field K] (n : ℕ) :
       n)).trans
       (AddMonoidAlgebra.supportedEquivFinsupp S)
   have e2 : S ≃ Fin (n + 1) :=
-    { toFun := fun d => ⟨d.1 0, by
-        have h := d.2
+    { toFun := fun d => ⟨d.val 0, by
+        have h := d.property
         simp only [S, Set.mem_ofPred_eq, Finsupp.degree_eq_sum, Fin.sum_univ_two] at h
         omega⟩
-      invFun := fun i => ⟨Finsupp.single 0 i.1 + Finsupp.single 1 (n - i.1), by
-        have hi := i.2
+      invFun := fun i => ⟨Finsupp.single 0 i.val + Finsupp.single 1 (n - i.val), by
+        have hi := i.isLt
         simp only [S, Set.mem_ofPred_eq, Finsupp.degree_eq_sum, Fin.sum_univ_two, add_apply,
           Finsupp.single_apply]
         simp
         omega⟩
       left_inv := fun d => by
-        have h := d.2
+        have h := d.property
         simp only [S, Set.mem_ofPred_eq, Finsupp.degree_eq_sum, Fin.sum_univ_two] at h
         apply Subtype.ext
         ext j

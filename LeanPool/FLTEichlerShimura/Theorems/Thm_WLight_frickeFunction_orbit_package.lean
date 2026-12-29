@@ -129,7 +129,7 @@ def KPole (K : IntermediateField ℚ ℂ) (N : ℕ) (f : ℍ → ℂ) : Prop :=
 
 p2m_open "UpperHalfPlane~I"
 
-def levelGen (N : ℕ) : Set (ℍ → ℂ) := insert j (Set.range fun i : FrickeIdx N ↦ frickeF N i.1)
+def levelGen (N : ℕ) : Set (ℍ → ℂ) := insert j (Set.range fun i : FrickeIdx N ↦ frickeF N i.val)
 
 private lemma hppT : ∀ τ : ℍ, (periodPairOfTau τ).ω₁ = (τ : ℂ) ∧ (periodPairOfTau τ).ω₂ = 1 :=
   fun τ => ⟨periodPairOfTau_ω₁ τ, periodPairOfTau_ω₂ τ⟩
@@ -155,14 +155,14 @@ theorem kPole_invariant_eq_polynomial_j_mem {K : IntermediateField ℚ ℂ} [NeZ
   exact ⟨P, hcoefP, by simpa only [j] using heq⟩
 
 theorem mdifferentiable_frickeF {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (frickeF N i.1) := by
+    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (frickeF N i.val) := by
   rw [frickeF_eq]
-  exact (frickeFunction_modularity_package N periodPairOfTau hppT).2.2.1 i.1 i.2
+  exact (frickeFunction_modularity_package N periodPairOfTau hppT).2.2.1 i.val i.property
 
 theorem isBoundedAtImInfty_frickeF_mul_discriminant {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    IsBoundedAtImInfty (frickeF N i.1 * ⇑CuspForm.discriminant) := by
+    IsBoundedAtImInfty (frickeF N i.val * ⇑CuspForm.discriminant) := by
   rw [frickeF_eq, coe_cuspDisc]
-  exact (frickeFunction_modularity_package N periodPairOfTau hppT).2.2.2.1 i.1 i.2
+  exact (frickeFunction_modularity_package N periodPairOfTau hppT).2.2.2.1 i.val i.property
 
 private lemma vecMulSL_mul (N : ℕ) (a : Fin 2 → ZMod N) (γ δ : SL(2, ℤ)) :
     vecMulSL N (vecMulSL N a γ) δ = vecMulSL N a (γ * δ) := by
@@ -188,9 +188,9 @@ lemma vecMulSL_ne_zero {N : ℕ} {a : Fin 2 → ZMod N} (ha : a ≠ 0) (γ : SL(
 
 theorem frickeF_hperm {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) :
     ∃ σ : Equiv.Perm (FrickeIdx N), ∀ (i : FrickeIdx N) (τ : ℍ),
-      frickeF N i.1 (γ • τ) = frickeF N (σ i).1 τ := by
-  refine ⟨⟨fun i => ⟨vecMulSL N i.1 γ, vecMulSL_ne_zero i.2 γ⟩,
-          fun i => ⟨vecMulSL N i.1 γ⁻¹, vecMulSL_ne_zero i.2 γ⁻¹⟩, ?_, ?_⟩, ?_⟩
+      frickeF N i.val (γ • τ) = frickeF N (σ i).val τ := by
+  refine ⟨⟨fun i => ⟨vecMulSL N i.val γ, vecMulSL_ne_zero i.property γ⟩,
+          fun i => ⟨vecMulSL N i.val γ⁻¹, vecMulSL_ne_zero i.property γ⁻¹⟩, ?_, ?_⟩, ?_⟩
   · intro i
     apply Subtype.ext
     simp only [vecMulSL_mul, mul_inv_cancel, vecMulSL_one]
@@ -198,7 +198,7 @@ theorem frickeF_hperm {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) :
     apply Subtype.ext
     simp only [vecMulSL_mul, inv_mul_cancel, vecMulSL_one]
   · intro i τ
-    have h1 := (frickeFunction_modularity_package N periodPairOfTau hppT).1 i.1 γ τ
+    have h1 := (frickeFunction_modularity_package N periodPairOfTau hppT).1 i.val γ τ
     rw [frickeF_eq, frickeF_eq]
     exact h1
 
@@ -394,18 +394,18 @@ lemma kPole_j (K : IntermediateField ℚ ℂ) [NeZero N] : KPole K N j := by
   exact NiceK.E4.pow 3 (by norm_num)
 
 lemma kPole_frickeF {K : IntermediateField ℚ ℂ} [NeZero N] (hK : kN N ≤ K) (i : FrickeIdx N) :
-    KPole K N (frickeF N i.1) := by
+    KPole K N (frickeF N i.val) := by
   have pkg := frickeFunction_modularity_package N periodPairOfTau hppT
-  have hmd : MDiff (frickeF N i.1) := mdifferentiable_frickeF i
+  have hmd : MDiff (frickeF N i.val) := mdifferentiable_frickeF i
   refine ⟨hmd, 1, ?_, ?_, ?_⟩
-  · have hper := (pkg.2.2.2.2.1 i.1 i.2).1
+  · have hper := (pkg.2.2.2.2.1 i.val i.property).1
     rw [frickeF_eq, coe_cuspDisc]
     simpa [pow_one] using hper
-  · have hbd := pkg.2.2.2.1 i.1 i.2
+  · have hbd := pkg.2.2.2.1 i.val i.property
     rw [frickeF_eq, coe_cuspDisc]
     simpa [pow_one] using hbd
   · intro n
-    have hco := (pkg.2.2.2.2.1 i.1 i.2).2 n
+    have hco := (pkg.2.2.2.2.1 i.val i.property).2 n
     rw [frickeF_eq, coe_cuspDisc]
     refine hK ?_
     simpa [pow_one, kN, zetaN] using hco
@@ -478,10 +478,10 @@ lemma poleBounded_j : PoleBounded j := by
     exact h4.mul (h4.mul h4)
 
 lemma poleBounded_frickeF {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    PoleBounded (frickeF N i.1) := by
+    PoleBounded (frickeF N i.val) := by
   refine ⟨mdifferentiable_frickeF i, 1, ?_⟩
-  have hshape : (frickeF N i.1 * ⇑CuspForm.discriminant ^ 1 : ℍ → ℂ) =
-      frickeF N i.1 * ⇑CuspForm.discriminant := by
+  have hshape : (frickeF N i.val * ⇑CuspForm.discriminant ^ 1 : ℍ → ℂ) =
+      frickeF N i.val * ⇑CuspForm.discriminant := by
     funext τ
     simp
   rw [hshape]
@@ -500,7 +500,7 @@ noncomputable def levelRingK (K : IntermediateField ℚ ℂ) (N : ℕ) : Subalge
   Algebra.adjoin ↥K (levelGen N)
 
 lemma frickeF_mem_levelRingK {K : IntermediateField ℚ ℂ} (i : FrickeIdx N) :
-    frickeF N i.1 ∈ levelRingK K N :=
+    frickeF N i.val ∈ levelRingK K N :=
   Algebra.subset_adjoin (Set.mem_insert_iff.mpr (Or.inr ⟨i, rfl⟩))
 
 theorem kPole_of_mem_levelRingK {K : IntermediateField ℚ ℂ} [NeZero N] (hK : kN N ≤ K)
@@ -520,7 +520,7 @@ open scoped MatrixGroups Manifold
 variable {N : ℕ}
 
 lemma orbitCoeffOn_frickeF_mem_levelRingK (s : Finset (FrickeIdx N)) (k : ℕ) :
-    (fun τ : ℍ => (∏ i ∈ s, (X - C (frickeF N i.1 τ))).coeff k) ∈ levelRingK (kN N) N := by
+    (fun τ : ℍ => (∏ i ∈ s, (X - C (frickeF N i.val τ))).coeff k) ∈ levelRingK (kN N) N := by
   induction s using Finset.cons_induction generalizing k with
   | empty =>
     simp only [Finset.prod_empty, Polynomial.coeff_one]
@@ -531,8 +531,8 @@ lemma orbitCoeffOn_frickeF_mem_levelRingK (s : Finset (FrickeIdx N)) (k : ℕ) :
     cases k with
     | zero =>
       have hrw : (fun τ : ℍ =>
-          (∏ i ∈ Finset.cons a s ha, (X - C (frickeF N i.1 τ))).coeff 0) =
-          -(frickeF N a.1 * fun τ : ℍ => (∏ i ∈ s, (X - C (frickeF N i.1 τ))).coeff 0) := by
+          (∏ i ∈ Finset.cons a s ha, (X - C (frickeF N i.val τ))).coeff 0) =
+          -(frickeF N a.val * fun τ : ℍ => (∏ i ∈ s, (X - C (frickeF N i.val τ))).coeff 0) := by
         funext τ
         simp only [Finset.prod_cons, coeff_X_sub_C_mul, ite_true, Pi.neg_apply, Pi.mul_apply]
         ring
@@ -540,10 +540,10 @@ lemma orbitCoeffOn_frickeF_mem_levelRingK (s : Finset (FrickeIdx N)) (k : ℕ) :
       exact neg_mem (mul_mem (frickeF_mem_levelRingK a) (ih 0))
     | succ k' =>
       have hrw : (fun τ : ℍ =>
-          (∏ i ∈ Finset.cons a s ha, (X - C (frickeF N i.1 τ))).coeff (k' + 1)) =
-          ((fun τ : ℍ => (∏ i ∈ s, (X - C (frickeF N i.1 τ))).coeff k') -
-            frickeF N a.1 * fun τ : ℍ =>
-              (∏ i ∈ s, (X - C (frickeF N i.1 τ))).coeff (k' + 1)) := by
+          (∏ i ∈ Finset.cons a s ha, (X - C (frickeF N i.val τ))).coeff (k' + 1)) =
+          ((fun τ : ℍ => (∏ i ∈ s, (X - C (frickeF N i.val τ))).coeff k') -
+            frickeF N a.val * fun τ : ℍ =>
+              (∏ i ∈ s, (X - C (frickeF N i.val τ))).coeff (k' + 1)) := by
         funext τ
         simp only [Finset.prod_cons, coeff_X_sub_C_mul, ite_eq_right (Nat.succ_ne_zero k'),
           Nat.add_sub_cancel, Pi.sub_apply, Pi.mul_apply]
@@ -554,32 +554,32 @@ theorem frickeF_integral_over_j_mem_kN (N : ℕ) [NeZero N] :
     ∃ P : ℕ → Polynomial ℂ,
       (∀ k i, (P k).coeff i ∈ kN N) ∧
       ∀ (i : FrickeIdx N) (τ : ℍ),
-        frickeF N i.1 τ ^ Fintype.card (FrickeIdx N) +
+        frickeF N i.val τ ^ Fintype.card (FrickeIdx N) +
           ∑ k ∈ Finset.range (Fintype.card (FrickeIdx N)),
-            Polynomial.eval (j τ) (P k) * frickeF N i.1 τ ^ k = 0 := by
+            Polynomial.eval (j τ) (P k) * frickeF N i.val τ ^ k = 0 := by
   have hdesc : ∀ k : ℕ, ∃ P : Polynomial ℂ, (∀ i, P.coeff i ∈ kN N) ∧
-      orbitCoeff (fun i : FrickeIdx N => frickeF N i.1) k =
+      orbitCoeff (fun i : FrickeIdx N => frickeF N i.val) k =
         fun τ => Polynomial.eval (j τ) P := by
     intro k
-    have hmem : orbitCoeff (fun i : FrickeIdx N => frickeF N i.1) k ∈ levelRingK (kN N) N := by
+    have hmem : orbitCoeff (fun i : FrickeIdx N => frickeF N i.val) k ∈ levelRingK (kN N) N := by
       have h1 := orbitCoeffOn_frickeF_mem_levelRingK (N := N) Finset.univ k
       simp only [ne_eq] at h1
       exact h1
     exact kPole_invariant_eq_polynomial_j_mem (kPole_of_mem_levelRingK le_rfl hmem)
-      (orbitCoeff_slash_invariant (fun i : FrickeIdx N => frickeF N i.1)
+      (orbitCoeff_slash_invariant (fun i : FrickeIdx N => frickeF N i.val)
         (fun γ => frickeF_hperm γ) k)
   choose P hPmem hP using hdesc
   refine ⟨P, hPmem, fun i τ => ?_⟩
-  set Q : Polynomial ℂ := ∏ i' : FrickeIdx N, (X - C (frickeF N i'.1 τ)) with hQ
+  set Q : Polynomial ℂ := ∏ i' : FrickeIdx N, (X - C (frickeF N i'.val τ)) with hQ
   have hQmonic : Q.Monic := monic_prod_of_monic _ _ fun i' _ => monic_X_sub_C _
   have hQdeg : Q.natDegree = Fintype.card (FrickeIdx N) := by
     rw [hQ, natDegree_prod_of_monic _ _ (fun i' _ => monic_X_sub_C _)]
     simp
-  have hroot : Polynomial.eval (frickeF N i.1 τ) Q = 0 := by
+  have hroot : Polynomial.eval (frickeF N i.val τ) Q = 0 := by
     rw [hQ, Polynomial.eval_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp)
   have hexp := Polynomial.eval_eq_sum_range' (n := Fintype.card (FrickeIdx N) + 1)
-    (by rw [hQdeg]; exact Nat.lt_succ_self _) (frickeF N i.1 τ) (p := Q)
+    (by rw [hQdeg]; exact Nat.lt_succ_self _) (frickeF N i.val τ) (p := Q)
   rw [Finset.sum_range_succ] at hexp
   have hlead : Q.coeff (Fintype.card (FrickeIdx N)) = 1 := by
     have h1 := hQmonic.coeff_natDegree

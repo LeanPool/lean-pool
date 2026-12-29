@@ -348,7 +348,7 @@ theorem decomp [IsAlgClosed K] [IsCurveOver K F] {π : P.toValuationSubring} (h�
   induction n with
   | zero =>
     intro w j₁ _ hlt
-    have := ord_nonneg_of_mem P (w j₁).2
+    have := ord_nonneg_of_mem P (w j₁).property
     push_cast at hlt
     omega
   | succ n ih =>
@@ -509,7 +509,7 @@ theorem solution (K F K' F' : Type*)
       Q'.toValuationSubring.comap (algebraMap F F') = P.toValuationSubring →
       ∀ o : P.toValuationSubring, algebraMap F F' (o : F) ∈ Q'.toValuationSubring := by
     intro Q' hQ o
-    have : (o : F) ∈ Q'.toValuationSubring.comap (algebraMap F F') := by rw [hQ]; exact o.2
+    have : (o : F) ∈ Q'.toValuationSubring.comap (algebraMap F F') := by rw [hQ]; exact o.property
     exact ValuationSubring.mem_comap.1 this
   have pinv : ∀ Q' : Place K' F',
       Q'.toValuationSubring.comap (algebraMap F F') = P.toValuationSubring →
@@ -608,7 +608,7 @@ theorem solution (K F K' F' : Type*)
     intro h
     rw [Ideal.eq_top_iff_one, Ideal.mem_span_singleton'] at h
     obtain ⟨a, ha⟩ := h
-    obtain ⟨w, hw⟩ := a.2
+    obtain ⟨w, hw⟩ := a.property
     have ha' : Psi F' B P w * algebraMap F F' (π : F) = 1 := by
       have := congrArg Subtype.val ha
       simpa [hw] using this

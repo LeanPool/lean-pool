@@ -215,8 +215,8 @@ theorem finiteDimensional_adjoin_of_extendScalars {A : Type*} [Field A] [Algebra
     ((IntermediateField.liftAlgEquiv L⟮Y⟯).trans
       (IntermediateField.equivOfEq (IntermediateField.lift_adjoin_simple L E Y))).symm.toRingEquiv
   let e₂ : IntermediateField.extendScalars hle ≃+* E :=
-    { toFun := fun z => ⟨z.1, z.2⟩
-      invFun := fun z => ⟨z.1, z.2⟩
+    { toFun := fun z => ⟨z.val, z.property⟩
+      invFun := fun z => ⟨z.val, z.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
@@ -273,7 +273,7 @@ theorem finite_extendScalars (X₀ : F₀) [FiniteDimensional ℚ⟮X₀⟯ F₀
     | mul y w _ _ hy hw => rw [MulMemClass.coe_mul]; exact mul_mem hy hw
   have hmemK₁ : ∀ r : ℚ⟮X₀⟯, coeffEmb L ((r : F₀) : LaurentSeries ℚ) ∈ L⟮coeffEmb L (X₀ :
     LaurentSeries ℚ)⟯ :=
-    fun r => coeffEmb_mem_adjoin_of_mem_adjoin L _ (hval r r.2)
+    fun r => coeffEmb_mem_adjoin_of_mem_adjoin L _ (hval r r.property)
   let ψ : ℚ⟮X₀⟯ →+* L⟮coeffEmb L (X₀ : LaurentSeries ℚ)⟯ :=
     { toFun := fun r => ⟨coeffEmb L ((r : F₀) : LaurentSeries ℚ), hmemK₁ r⟩
       map_one' := Subtype.ext (by simp)
@@ -332,7 +332,7 @@ theorem exists_transcendental_finiteDimensional_laurentBaseChange
   obtain ⟨X₀, hX₀, hfin⟩ := h
   have := hfin
   have hxE : coeffEmb L (X₀ : LaurentSeries ℚ) ∈ laurentBaseChange L F₀ :=
-    coeffEmb_mem_laurentBaseChange L X₀.2
+    coeffEmb_mem_laurentBaseChange L X₀.property
   let Y : laurentBaseChange L F₀ := ⟨coeffEmb L (X₀ : LaurentSeries ℚ), hxE⟩
   have hxtr : Transcendental ℚ (X₀ : LaurentSeries ℚ) := by
     rintro ⟨r, hr0, hr⟩

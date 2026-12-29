@@ -316,7 +316,7 @@ theorem qExpansion_mem_monomialSpan (m : ℕ)
             1))
             ?_ ?_ ?_ ?_ hIH
           · rintro _ ⟨b, rfl⟩
-            have hb : (b : ℕ) ≤ m := Nat.lt_succ_iff.mp b.2
+            have hb : (b : ℕ) ≤ m := Nat.lt_succ_iff.mp b.isLt
             rw [sub_mul]
             refine Submodule.sub_mem _ ?_ ?_
             · have := monomial_mem (m + 1) b (hb.trans (Nat.le_succ m))
@@ -371,7 +371,7 @@ theorem quotientFunc_smul_sub (c : ℂ) (q : (Cos Γ)) :
   induction q using Quotient.inductionOn with
   | h r =>
     simp only [quotientFunc_mk]
-    obtain ⟨γ, hγ⟩ := r.2
+    obtain ⟨γ, hγ⟩ := r.property
     have hr : (r.val)⁻¹ = ((γ⁻¹ : SL(2, ℤ)) : GL (Fin 2) ℝ) := by rw [← hγ, ← map_inv]; rfl
     rw [hr, ← ModularForm.SL_slash, ← ModularForm.SL_slash, ← ModularForm.SL_slash,
       FunLike.coe_sub, FunLike.coe_smul, sub_eq_add_neg, SlashAction.add_slash,
@@ -897,7 +897,7 @@ theorem exists_rat_relation {k : ℤ} (f g : ModularForm (Γ : Subgroup (GL (Fin
     rw [← hc i, map_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun b _ => ?_
     rw [PowerSeries.smul_eq_C_mul, map_mul, map_mul, map_pow, map_pow, monomial_eq
-      (Nat.lt_succ_iff.mp b.2) _ _ hQ40]
+      (Nat.lt_succ_iff.mp b.isLt) _ _ hQ40]
     simp only [Φ, HahnSeries.ofPowerSeries_C]
     ring
   have hsum : ∑ ib : Fin (μ + 1) × Fin (m + 1),
@@ -976,7 +976,7 @@ theorem exists_transcendental_finiteDimensional (hT : ModularGroup.T ∈ Γ) :
   have : PerfectField K₀ := PerfectField.ofCharZero
   refine JOneESAlg.finiteDimensional_of_forall_aeval_eq_zero (Nat.card (JOneESNorm.Cos Γ)) ?_
   intro Y
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, hY⟩ := (mem_qExpFunctionFieldC_iff hT).mp Y.2
+  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, hY⟩ := (mem_qExpFunctionFieldC_iff hT).mp Y.property
   obtain ⟨m, d, ⟨ib₀, hib₀⟩, hd⟩ := exists_rat_relation hT f g hf hg hg0
   let coef : Fin (Nat.card (JOneESNorm.Cos Γ) + 1) → K₀ :=
     fun i => ∑ b : Fin (m + 1), algebraMap ℚ K₀ (d (i, b)) * Xk ^ (b : ℕ)
@@ -1016,7 +1016,7 @@ theorem exists_transcendental_finiteDimensional (hT : ModularGroup.T ∈ Γ) :
     rw [← h2]
     simp only [r, map_sum, Polynomial.aeval_monomial]
   · exact natDegree_sum_le_of_forall_le _ _ fun i _ =>
-      (natDegree_monomial_le _).trans (Nat.lt_succ_iff.mp i.2)
+      (natDegree_monomial_le _).trans (Nat.lt_succ_iff.mp i.isLt)
   · apply Subtype.val_injective
     rw [ZeroMemClass.coe_zero]
     have hd' : ∑ ib : Fin (Nat.card (JOneESNorm.Cos Γ) + 1) × Fin (m + 1),

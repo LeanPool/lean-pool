@@ -80,11 +80,11 @@ private def restrictSmulValuationSubringEquiv {K F F' : Type*} [Field K] [Field 
   toFun x := ⟨g • (x : F), by
     change algebraMap F F' (g • (x : F)) ∈ (g' • w).toValuationSubring
     rw [← hgg' (x : F), smul_toValuationSubring]
-    exact ValuationSubring.smul_mem_pointwise_smul g' _ _ x.2⟩
+    exact ValuationSubring.smul_mem_pointwise_smul g' _ _ x.property⟩
   invFun y := ⟨g⁻¹ • (y : F), by
     change algebraMap F F' (g⁻¹ • (y : F)) ∈ w.toValuationSubring
     rw [← hgg'.inv (y : F)]
-    have hy : algebraMap F F' (y : F) ∈ (g' • w).toValuationSubring := y.2
+    have hy : algebraMap F F' (y : F) ∈ (g' • w).toValuationSubring := y.property
     rw [smul_toValuationSubring,
       ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem] at hy
     exact hy⟩

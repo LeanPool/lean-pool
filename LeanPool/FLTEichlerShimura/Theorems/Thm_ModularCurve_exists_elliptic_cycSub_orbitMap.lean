@@ -81,7 +81,7 @@ theorem solution (N : ℕ) [NeZero N]
       ∃ f : CycSub E₀ N →
           {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
-        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.1 H'.1) ∧
+        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.val H'.val) ∧
         ∀ w : {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
           ((w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)).ord
@@ -110,7 +110,7 @@ theorem ModularCurve.exists_elliptic_cycSub_orbitMap (N : ℕ) [NeZero N]
       ∃ f : CycSub E₀ N →
           {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
-        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.1 H'.1) ∧
+        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.val H'.val) ∧
         ∀ w : {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
           ((w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)).ord

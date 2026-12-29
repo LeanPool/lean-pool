@@ -292,7 +292,7 @@ theorem laurentBaseChange_le_adjoin_gensZ : FF ≤ adjoin L (gensZ L Γ) := by
   rintro _ ⟨x, hx, rfl⟩
   have hx' : x ∈ Subfield.closure
       (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ) := by
-    rwa [qExpFunctionFieldC, ← IntermediateField.mem_toSubfield,
+    rwa [qExpFunctionFieldC, SetLike.mem_coe, ← IntermediateField.mem_toSubfield,
       IntermediateField.adjoin_toSubfield] at hx
   have hmap : coeffEmb L x ∈ (Subfield.closure
       (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ)).map (coeffEmb L) :=
@@ -364,7 +364,7 @@ theorem exists_frac_form (f : FF) (hf : f ≠ 0) :
     ∃ c : L, c ≠ 0 ∧ ∃ x₀ y₀ : LaurentSeries A, ϖ A x₀ ≠ 0 ∧ ϖ A y₀ ≠ 0 ∧
       (f : LaurentSeries L) * ι A y₀ = algebraMap L (LaurentSeries L) c * ι A x₀ := by
   have hfF : (f : LaurentSeries L) ∈ adjoin L (gensZ L Γ) :=
-    laurentBaseChange_le_adjoin_gensZ L Γ f.2
+    laurentBaseChange_le_adjoin_gensZ L Γ f.property
   obtain ⟨r, hr, s, hs, hrs⟩ := (mem_adjoin_iff_div (F := L)).mp hfF
   have hf0' : (f : LaurentSeries L) ≠ 0 := fun h => hf (Subtype.ext h)
   have hr0 : r ≠ 0 := by grind
@@ -426,7 +426,7 @@ local notation "kk" => IsLocalRing.ResidueField A
 theorem exists_witness (f : gaussRing A Γ) :
     ∃ p : LaurentSeries A × LaurentSeries A,
       ϖ A p.2 ≠ 0 ∧ ((f : FF) : LaurentSeries L) * ι A p.2 = ι A p.1 := by
-  obtain ⟨x, y, hy, h⟩ := f.2
+  obtain ⟨x, y, hy, h⟩ := f.property
   exact ⟨(x, y), hy, h⟩
 
 def wit (f : gaussRing A Γ) : LaurentSeries A × LaurentSeries A :=
@@ -691,7 +691,8 @@ theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ qExpFunctionFieldC k
     rw [Subfield.closure_le]
     rintro z (⟨t, rfl⟩ | ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩)
     · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective t
-      exact ⟨⟨_, (algebraMap_mem_gaussRing_iff A Γ (a : L)).mpr a.2⟩, resHom_algebraMap A Γ a _⟩
+      exact ⟨⟨_, (algebraMap_mem_gaussRing_iff A Γ (a : L)).mpr a.property⟩,
+          resHom_algebraMap A Γ a _⟩
     · have hgQ : intSeriesC ℚ pg ≠ 0 := intSeriesC_ne_zero_rat hg0
       have hmem : ι A (intSeriesA A pf) / ι A (intSeriesA A pg) ∈ FF := by
         have h := coeffEmb_mem_laurentBaseChange L (div_mem_qExpFunctionFieldC f g hf hg hgQ)
@@ -817,7 +818,7 @@ theorem card_le_finrank_of_linearIndependent
   by_contra hlt
   push Not at hlt
   have hb : ∀ i : s, ∃ b : gaussRing A Γ, resHom A Γ b = ((i : Fb) : LaurentSeries kk) :=
-    fun i => exists_resHom_eq A Γ (i : Fb).2
+    fun i => exists_resHom_eq A Γ (i : Fb).property
   choose b hb using hb
   let v : s → FF := fun i => (b i : FF)
   have hdep : ¬ LinearIndependent K0 v := by
@@ -837,7 +838,7 @@ theorem card_le_finrank_of_linearIndependent
     exact ZeroMemClass.coe_eq_zero.mp this
   have hvpos : 0 < (gaussRing A Γ).valuation ((g i₀ : K0) : FF) := (Valuation.pos_iff _).mpr hgi₀
   let c : s → FF := fun o => ((g o : K0) : FF) / ((g i₀ : K0) : FF)
-  have hcK : ∀ o, c o ∈ K0 := fun o => div_mem (g o).2 (g i₀).2
+  have hcK : ∀ o, c o ∈ K0 := fun o => div_mem (g o).property (g i₀).property
   have hcO : ∀ o, c o ∈ gaussRing A Γ := fun o => by
     rw [← (gaussRing A Γ).valuation_le_one_iff]
     change (gaussRing A Γ).valuation (_ / _) ≤ 1
@@ -922,7 +923,7 @@ theorem finite_adjoin_adjoin {x t : F}
           IntermediateField.adjoin_simple_le_iff.mpr
             ((IntermediateField.mem_restrictScalars K).mpr (IntermediateField.mem_adjoin_simple_self
               Kt x))
-        exact hle a.2
+        exact hle a.property
       have : (a • y : F) = (⟨(a : F), haE⟩ : E) • y := rfl
       rw [this]
       exact Submodule.smul_mem _ _ hy
@@ -980,7 +981,7 @@ theorem finiteDimensional_adjoin_of_transcendental {x t : F}
   obtain ⟨g, hg, i₁, hi₁⟩ := Fintype.not_linearIndependent_iff.mp hdep
   have hrs : ∀ i, ∃ r s : K[X], aeval x s ≠ 0 ∧ ((g i : Kx) : F) * aeval x s = aeval x r := by
     intro i
-    obtain ⟨r, s, h⟩ := (mem_adjoin_simple_iff K ((g i : Kx) : F)).mp (g i).2
+    obtain ⟨r, s, h⟩ := (mem_adjoin_simple_iff K ((g i : Kx) : F)).mp (g i).property
     by_cases hs : aeval x s = 0
     · refine ⟨0, 1, by rw [map_one]; exact one_ne_zero, ?_⟩
       rw [h, hs, div_zero, zero_mul, map_zero]

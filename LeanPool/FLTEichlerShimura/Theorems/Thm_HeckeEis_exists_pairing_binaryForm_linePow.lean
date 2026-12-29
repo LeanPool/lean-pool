@@ -205,7 +205,8 @@ theorem eq_zero_of_pairing_eq_zero (P : ↥(BinaryForm ℂ n)) (h : ∀ Q, pairi
   ext d
   rw [AddMonoidAlgebra.coeff_zero, zero_apply]
   by_contra hd
-  have hP : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n := (mem_homogeneousSubmodule n _).mp P.2
+  have hP : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n :=
+      (mem_homogeneousSubmodule n _).mp P.property
   have hdeg : d.degree = n := by
     rw [Finsupp.degree_eq_weight_one]
     exact hP hd
@@ -362,7 +363,7 @@ theorem lineSpan_eq_top : lineSpan n = ⊤ := by
     exact hmono d hd
   rw [eq_top_iff]
   rintro P -
-  obtain ⟨Q, hQ, hQP⟩ := hle P.2
+  obtain ⟨Q, hQ, hQP⟩ := hle P.property
   have : P = Q := Subtype.ext hQP.symm
   rw [this]; exact hQ
 

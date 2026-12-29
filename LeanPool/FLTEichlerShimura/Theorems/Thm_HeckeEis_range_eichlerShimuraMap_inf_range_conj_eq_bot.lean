@@ -19,7 +19,7 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.Basic
 public import LeanPool.FLTEichlerShimura.Definitions.Def_HeckeEis_EichlerIntegral
-
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Algebra.Order.Star.Int
@@ -168,14 +168,14 @@ theorem jFactor_pow_mul_ev_rep {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) (Q : ↥(B
       MvPolynomial (Fin 2) ℂ)
       = ev τ (Q : MvPolynomial (Fin 2) ℂ) := by
   rw [binaryFormRepSL_apply_coe]
-  exact jFactor_pow_mul_ev_smul γ τ Q.2
+  exact jFactor_pow_mul_ev_smul γ τ Q.property
 
 theorem jFactor_pow_mul_ev_conjP_rep {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) (Q : ↥(BinaryForm ℂ n)) :
     jFactor γ τ ^ n * ev ((γ • τ : ℍ) : ℂ) (conjP ((binaryFormRepSL ℂ n γ Q : ↥(BinaryForm ℂ n)) :
       MvPolynomial (Fin 2) ℂ))
       = ev τ (conjP (Q : MvPolynomial (Fin 2) ℂ)) := by
   rw [binaryFormRepSL_apply_coe, conjP_binarySubst]
-  exact jFactor_pow_mul_ev_smul γ τ (conjP_mem Q.2)
+  exact jFactor_pow_mul_ev_smul γ τ (conjP_mem Q.property)
 
 theorem ev_conjP_linePow (n : ℕ) (z : ℂ) :
     ev z (conjP ((linePow n z : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ)) = (conj z - z) ^ n
@@ -457,7 +457,7 @@ theorem ell_eq {i : ℕ} (hi : i ≤ n) (z : ℂ) : ell n i z = (n.choose (n - i
       intro heq
       apply h
       have := congrArg (fun d => d 0) heq
-      simpa [expo] using this
+      simpa [expo] using this.symm
   rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq' (Finset.range (n + 1)) (n - i)]
   rw [ite_eq_left (Finset.mem_range.mpr (by omega))]
 
@@ -491,8 +491,9 @@ def EC (z : ℂ) : ℂ := ∑ i ∈ Finset.range (n + 1), eC A B c i z * (-z) ^ 
 def TC (z : ℂ) : ℂ := fC φ z * EC A B c z
 
 theorem Edat_ofComplex {z : ℂ} (hz : 0 < z.im) : Edat A B c (ofComplex z) = EC A B c z := by
-  rw [Edat, coe_ofComplex hz, ev_eq_sum z (conjP_mem (A _).2), ev_eq_sum z (B _).2, ev_eq_sum z
-    (conjP_mem c.2), EC,
+  rw [Edat, coe_ofComplex hz, ev_eq_sum z (conjP_mem (A _).property), ev_eq_sum z (B _).property,
+      ev_eq_sum z
+    (conjP_mem c.property), EC,
     ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [eC, aC, aC, cc, coeff_conjP, coeff_conjP]
@@ -614,7 +615,7 @@ theorem TD_apply (z w : ℂ) :
 
 theorem sum_termK (φ : ℍ → ℂ) (z : ℂ) :
     ∑ i ∈ Finset.range (n + 1), termK n φ i z = conj (fC φ z) * (conj z - z) ^ n := by
-  have h := ev_eq_sum z (conjP_mem (linePow n z).2)
+  have h := ev_eq_sum z (conjP_mem (linePow n z).property)
   rw [ev_conjP_linePow] at h
   rw [h, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -1319,7 +1320,7 @@ theorem sum_tiles_eq_zero :
     intro γ
     have :=
       SlashInvariantForm.slash_action_eqn f ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ) (Subgroup.mem_map.mpr
-        ⟨γ, γ.2, rfl⟩)
+        ⟨γ, γ.property, rfl⟩)
     rw [ModularForm.SL_slash]
     exact this
   have hP : ∀ γ ∈ CongruenceSubgroup.Gamma0 N, ∀ τ : ℍ,
@@ -1402,9 +1403,7 @@ omit [NeZero N] in
 theorem rep_one_mem :
     rep (QuotientGroup.mk 1 : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N) ∈ CongruenceSubgroup.Gamma0 N
       := by
-  have h := (QuotientGroup.mk (1 : SL(2, ℤ)) : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N).out_eq
-  rw [QuotientGroup.eq] at h
-  simpa [rep] using h
+  simp [rep]
 
 def fdInt : Set ℂ := {z : ℂ | |z.re| < 1 / 2 ∧ 1 < ‖z‖ ∧ 0 < z.im}
 
