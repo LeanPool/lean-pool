@@ -222,7 +222,7 @@ def goodLocalThreshold (M : ABKModel d) (Ccg : ℝ) (m n : ℤ) : ℝ :=
 theorem goodLocalThreshold_pos (M : ABKModel d) {Ccg : ℝ} (hCcg : 0 < Ccg)
     (m n : ℤ) : 0 < goodLocalThreshold M Ccg m n := by
   have hsig : (0 : ℝ) < ((Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1) : ℝ)) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).property
   have hpow : (0 : ℝ) < (3 : ℝ) ^ (-(1 / 2 : ℝ) * scaleGapPos m n) :=
     Real.rpow_pos_of_pos (by norm_num) _
   have hinv : (0 : ℝ) < Ccg⁻¹ := inv_pos.2 hCcg
@@ -269,7 +269,7 @@ theorem notMem_goodLocalEllipticity_iff (M : ABKModel d) {Ccg : ℝ}
     omega ∉ goodLocalEllipticity M Ccg Q n ↔
       omega ∈ coarseEllipticityFailure M Ccg Q n := by
   have hsig : (0 : ℝ) < ((Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1) : ℝ)) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).property
   set p : ℝ := scaleGapPos Q.scale n with hp
   set X : ℝ := cubeLowerEllipticityInv M Q n (1 / 8) (by norm_num)
     exponentTwo omega with hX
