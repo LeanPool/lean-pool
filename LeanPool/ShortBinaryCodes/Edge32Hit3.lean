@@ -30,28 +30,61 @@ module
 
 public import LeanPool.ShortBinaryCodes.Rebuild32Q2Check32
 public import LeanPool.ShortBinaryCodes.Hit32Mask
-import all LeanPool.ShortBinaryCodes.Hit32Check1
 
 /-!
-Weight-20 transversals for exponent 3, mark 2. In the packed coefficient order
-`32 * a + b` the alternating mask keeps the even slots. This compact expression
-supplies the certificate data from the old table. We check every slot against
-the marked words before counting. The weight-12 masks have a different meaning.
+Compute the weight-20 transversal count directly from the marked word tables.
+The mask uses the same coefficient-pair numbering as `Hit32.cell`.
 -/
 @[expose] public section
 namespace LeanPool.ShortBinaryCodes.General.Edge32.Y3
+open Hit32 (bitSpec bits cell)
+open Odd32 (I idx pop)
 open Rebuild32.Q2.Check32 (linear quadratic words)
 noncomputable section
 
-/-- Candidate bits for weight-20 words that vanish at the given coordinate. -/
-private def missed (i : Odd32.I) : ℕ :=
-  Hit32.Check1.mask i &&& ((2 ^ 1024 - 1) / 3)
+private def packBits (bit : ℕ → Bool) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => (if bit n then 2 ^ n else 0) ||| packBits bit n
 
-private theorem correct : Hit32.bitSpec missed linear quadratic := by decide +kernel
+private theorem testBit_packBits (bit : ℕ → Bool) (n j : ℕ) :
+    (packBits bit n).testBit j = (decide (j < n) && bit j) := by
+  induction n with
+  | zero => simp [packBits]
+  | succ n ih =>
+    rw [packBits, Nat.testBit_or, ih]
+    by_cases h : j = n
+    · subst j
+      cases bit n <;> simp
+    · have bound : j < n + 1 ↔ j < n := ⟨by omega, by omega⟩
+      cases bit n
+      · simp [bound]
+      · simp [bound, Ne.symm h]
+
+/-- Pack the marked words of weight 20 that vanish at coordinate `i`.
+Bit `cell a b` refers to the word at the pair of table indices `a, b`. -/
+private def missedMask (l q : ℕ) (i : I) : ℕ :=
+  packBits (fun j =>
+    let w := bits l q (idx (j / 32)) (idx j)
+    decide (pop w = 20) && !w.testBit i.val) 1024
+
+private theorem missedMask_spec (l q : ℕ) : bitSpec (missedMask l q) l q := by
+  intro a b i
+  have ha := a.isLt
+  have hb := b.isLt
+  have hcell : cell a b < 1024 := by unfold cell; omega
+  have row : idx (cell a b / 32) = a := by
+    apply Fin.ext
+    simp only [idx, cell]
+    omega
+  have column : idx (cell a b) = b := by
+    apply Fin.ext
+    simp only [idx, cell]
+    omega
+  simp [missedMask, testBit_packBits, hcell, row, column]
 
 /-- Count four-sets hitting all weight-20 supports of this marked representative. -/
 theorem hits_four : Hit32.transversals (Mark32.rep (false,2)) = 10085 := by
-  rw [Hit32.compute words correct]
+  rw [Hit32.compute words (missedMask_spec linear quadratic)]
   decide +kernel
 
 end

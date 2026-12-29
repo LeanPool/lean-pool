@@ -41,9 +41,9 @@ open Odd32 (I)
 noncomputable section
 
 open scoped Classical in
-private theorem mono {C E : Space 32} (he : Equivalent C E) :
+private theorem mono_of_pull {C E : Space 32} (p : Equiv.Perm I)
+    (hmem : ∀ w : W, wt w = 20 → w ∈ C → pull p w ∈ E) :
     transversals E ≤ transversals C := by
-  obtain ⟨p,hp⟩ := he
   unfold transversals
   apply card_le_card_of_injOn (fun s => s.image p)
   · intro s hs
@@ -52,7 +52,7 @@ private theorem mono {C E : Space 32} (he : Equivalent C E) :
     · rw [card_image_of_injective _ p.injective]
       exact (mem_powersetCard.mp h4).2
     · intro x hx
-      obtain ⟨i,hi,ne⟩ := h ⟨pull p x.val,(hp _).mp x.property⟩
+      obtain ⟨i,hi,ne⟩ := h ⟨pull p x.val,hmem x.val hx x.property⟩
         ((pull_weight p x.val).trans hx)
       exact ⟨p i,mem_image_of_mem p hi,ne⟩
   · intro s _ t _ h
@@ -60,9 +60,21 @@ private theorem mono {C E : Space 32} (he : Equivalent C E) :
     have e : p i ∈ s.image p ↔ p i ∈ t.image p := iff_of_eq (congrArg (p i ∈ ·) h)
     simpa using e
 
+/-- A permutation matching the weight-20 words preserves their four-set transversal count. -/
+theorem invariant_weight_twenty {C E : Space 32} (p : Equiv.Perm I)
+    (hmem : ∀ w : W, wt w = 20 → (w ∈ C ↔ pull p w ∈ E)) :
+    transversals C = transversals E := by
+  refine le_antisymm (mono_of_pull p.symm ?_) (mono_of_pull p fun w hw => (hmem w hw).mp)
+  intro w hw he
+  apply (hmem _ ((pull_weight p.symm w).trans hw)).mpr
+  change pull p ((pull p).symm w) ∈ E
+  rwa [LinearEquiv.apply_symm_apply]
+
 /-- Coordinate equivalence preserves the number of hitting sets of size four. -/
 theorem invariant {C E : Space 32} (he : Sharp32.Equivalent C E) :
-    transversals C = transversals E := le_antisymm (mono he.symm) (mono he)
+    transversals C = transversals E := by
+  obtain ⟨p,hp⟩ := he
+  exact invariant_weight_twenty p fun w _ => hp w
 
 open scoped Classical in
 /-- The indicator word of a set of coordinates. -/

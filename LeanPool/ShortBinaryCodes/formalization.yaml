@@ -1093,8 +1093,9 @@ related_formalizations:
 - name: Four-point transversals of binary codes of length 32
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a340bb7ea56a7423bc1a741a8539c5ee3aa9a7ac
   relationship: adapts
-  note: We adapt only Edge32.collision from this MIT supplement. The statement is in
-    Challenge.lean at line 60 and the proof in Edge32.lean at line 44. Both mark-2 representatives
-    and their word tables already occur here. We filter the unmarked masks and check the resulting
-    certificates against the marked words. The general radius bound and maximality result stay
-    in the supplement. We make no claim of new codes or priority.
+  note: We adapt only Edge32.collision from this MIT supplement. The exercise
+    problem_edge32_collision and its submission refer to the ported theorem. Both mark-2
+    representatives and their word tables already occur here. The count uses masks built from the
+    cubic marked word table, then transfers through the existing permutation of even words.
+    The general radius bound and maximality result stay in the supplement. We make no claim of new
+    codes or priority.
