@@ -117,6 +117,29 @@ private theorem restricted_composed_chart_image {m : ℕ}
     exact hHinv q.1 q.2
   exact ⟨hTH, hHis⟩
 
+private theorem ball_prod_square_subset_ball {P : Type*} [PseudoMetricSpace P] (p₀ : P)
+    {d : ℝ} (hd : 0 < d) :
+    Metric.ball p₀ (d / 2) ×ˢ (Ioo (-(d / 2)) (d / 2) ×ˢ Ioo (-(d / 2)) (d / 2)) ⊆
+      Metric.ball (p₀, (0 : ℝ × ℝ)) d := by
+  rintro ⟨p, x, y⟩ ⟨hp, hx, hy⟩
+  rw [← ball_prod_same]
+  refine ⟨hp.trans (half_lt_self hd), ?_⟩
+  rw [← ball_prod_same]
+  constructor
+  · simp only [Metric.mem_ball, Real.dist_eq, Prod.fst_zero, sub_zero, abs_lt]
+    exact ⟨lt_trans (by linarith) hx.1, hx.2.trans (half_lt_self hd)⟩
+  · simp only [Metric.mem_ball, Real.dist_eq, Prod.snd_zero, sub_zero, abs_lt]
+    exact ⟨lt_trans (by linarith) hy.1, hy.2.trans (half_lt_self hd)⟩
+
+private theorem fderiv_affine_chart (c : ℝ × ℝ) (L : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ))
+    {H K : ℝ × ℝ → ℝ × ℝ} {z : ℝ × ℝ} (hH : ∀ w, H w = c + L (K w))
+    (hK : DifferentiableAt ℝ K z) :
+    fderiv ℝ H z = (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)).comp (fderiv ℝ K z) := by
+  have hA : HasFDerivAt (fun w ↦ c + L w) (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) (K z) :=
+    L.hasFDerivAt.const_add c
+  rw [show H = (fun w ↦ c + L w) ∘ K from funext hH]
+  exact (hA.comp z hK.hasFDerivAt).fderiv
+
 /-- Construct the smooth local chart and the factorized field from a moving saddle.
 Source: §2.4, lines 265–267; G09A6_FactorizedSaddleChartConstruction.
 
@@ -276,19 +299,7 @@ theorem factorizedSaddleChartConstruction {m : ℕ}
   let radius := d / 2
   let B := Ioo (-radius) radius ×ˢ Ioo (-radius) radius
   have hradius : 0 < radius := half_pos hd
-  have hBV : V ×ˢ B ⊆ W := by
-    rintro ⟨p, x, y⟩ ⟨hp, hx, hy⟩
-    apply hdW
-    rw [← ball_prod_same]
-    refine ⟨hp.trans (half_lt_self hd), ?_⟩
-    rw [← ball_prod_same]
-    constructor
-    · simp only [Metric.mem_ball, Real.dist_eq, Prod.fst_zero, sub_zero, abs_lt]
-      exact ⟨lt_trans (by dsimp [radius] at *; linarith) hx.1,
-        hx.2.trans (half_lt_self hd)⟩
-    · simp only [Metric.mem_ball, Real.dist_eq, Prod.snd_zero, sub_zero, abs_lt]
-      exact ⟨lt_trans (by dsimp [radius] at *; linarith) hy.1,
-        hy.2.trans (half_lt_self hd)⟩
+  have hBV : V ×ˢ B ⊆ W := (ball_prod_square_subset_ball p₀ hd).trans hdW
   have h0B : (0 : ℝ × ℝ) ∈ B :=
     ⟨⟨neg_lt_zero.mpr hradius, hradius⟩, ⟨neg_lt_zero.mpr hradius, hradius⟩⟩
   have hpV : p₀ ∈ V := Metric.mem_ball_self hradius
@@ -306,28 +317,19 @@ theorem factorizedSaddleChartConstruction {m : ℕ}
   have hHsmooth : ContDiffOn ℝ ∞ (fun q ↦ H q.1 q.2) (V₃ ×ˢ B₀) := by
     have h := hA.comp (contDiffOn_fst.prodMk hKs) (fun q hq ↦ (hKd q.1 hq.1 q.2 hq.2).1)
     exact h.congr (fun q hq ↦ hH q.1 hq.1 q.2)
+  have hKf : ∀ p ∈ V₃, ∀ z ∈ B₀, DifferentiableAt ℝ (K p) z := fun p hp z hz ↦
+    ((hKs.contDiffAt ((hV₃.prod hB₀).mem_nhds ⟨hp, hz⟩)).comp z
+      (contDiff_const.prodMk contDiff_id).contDiffAt).differentiableAt (by simp)
   have hHconj : ∀ p ∈ V₃, ∀ z ∈ B₀,
       fderiv ℝ (H p) z (Z p z) = X p (H p z) := by
     intro p hp z hz
-    have hKf : DifferentiableAt ℝ (K p) z :=
-      ((hKs.contDiffAt ((hV₃.prod hB₀).mem_nhds ⟨hp, hz⟩)).comp z
-        (contDiff_const.prodMk contDiff_id).contDiffAt).differentiableAt (by simp)
-    have hAf : HasFDerivAt (A p) (L p : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) (K p z) :=
-      (L p).hasFDerivAt.const_add (e p)
-    have heqH : (H p : (ℝ × ℝ) → (ℝ × ℝ)) = A p ∘ K p := funext (hH p hp)
-    rw [heqH, (hAf.comp z hKf.hasFDerivAt).fderiv, ContinuousLinearMap.comp_apply,
-      hconj p hp z hz]
+    rw [fderiv_affine_chart (e p) (L p) (hH p hp) (hKf p hp z hz),
+      ContinuousLinearMap.comp_apply, hconj p hp z hz, hH p hp]
     exact (L p).apply_symm_apply _
   have hHD : ∀ p ∈ V₃, fderiv ℝ (H p) 0 =
       (L p : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) := by
     intro p hp
-    have hKf : DifferentiableAt ℝ (K p) 0 :=
-      ((hKs.contDiffAt ((hV₃.prod hB₀).mem_nhds ⟨hp, h0B₀⟩)).comp 0
-        (contDiff_const.prodMk contDiff_id).contDiffAt).differentiableAt (by simp)
-    have hAf : HasFDerivAt (A p) (L p : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) (K p 0) :=
-      (L p).hasFDerivAt.const_add (e p)
-    have heqH : (H p : (ℝ × ℝ) → (ℝ × ℝ)) = A p ∘ K p := funext (hH p hp)
-    rw [heqH, (hAf.comp 0 hKf.hasFDerivAt).fderiv, (hK0 p hp).2.2]
+    rw [fderiv_affine_chart (e p) (L p) (hH p hp) (hKf p hp 0 h0B₀), (hK0 p hp).2.2]
     exact ContinuousLinearMap.comp_id _
   have hKleft : ∀ p ∈ V₃, ∀ z ∈ B₀, (Khome p).symm (K p z) = z := by
     intro p hp z hz

@@ -25,6 +25,24 @@ open Set
 namespace Hilbert16.HostCyclicPassage.OpenIncoming
 open HostSourceFamily
 
+private theorem inverse_derivatives {H : OpenPartialHomeomorph (ℝ × ℝ) Hilbert16Target.Plane}
+    {L : (ℝ × ℝ) →L[ℝ] Hilbert16Target.Plane} {M : Hilbert16Target.Plane →L[ℝ] (ℝ × ℝ)}
+    (hz : (0 : ℝ × ℝ) ∈ H.source) (hdH : HasFDerivAt H L 0)
+    (hdHi : HasFDerivAt H.symm M (H 0)) :
+    (∀ z, M (L z) = z) ∧ ∀ z, L (M z) = z := by
+  have hleft : M.comp L = ContinuousLinearMap.id ℝ (ℝ × ℝ) := by
+    have he : (fun z ↦ H.symm (H z)) =ᶠ[nhds 0] id := H.eventually_left_inverse hz
+    exact ((hdHi.comp 0 hdH).congr_of_eventuallyEq he.symm).unique (hasFDerivAt_id 0)
+  have hright : L.comp M = ContinuousLinearMap.id ℝ Hilbert16Target.Plane := by
+    have hdH' : HasFDerivAt H L (H.symm (H 0)) := by
+      simpa only [H.left_inv hz] using hdH
+    have he : (fun z ↦ H (H.symm z)) =ᶠ[nhds (H 0)] id :=
+      H.eventually_right_inverse (H.map_source hz)
+    exact ((hdH'.comp (H 0) hdHi).congr_of_eventuallyEq he.symm).unique
+      (hasFDerivAt_id (H 0))
+  exact ⟨fun z ↦ congrArg (fun C : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) ↦ C z) hleft,
+    fun z ↦ congrArg (fun C : Hilbert16Target.Plane →L[ℝ] Hilbert16Target.Plane ↦ C z) hright⟩
+
 /-- The positive chart tangent is a positive multiple of the supplied incoming ray.
 
 Source: §2.3 lines 232–250 and corrected §2.4 lines 265–280, expanding the
@@ -92,21 +110,7 @@ theorem incomingAxisRay {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ}
           (fun _ hw ↦ ⟨hp, hw⟩)
       exact ((hi.contDiffAt ((H.isOpen_image_of_subset_source hopen hsrc).mem_nhds
         ⟨0, hz, rfl⟩)).differentiableAt (by simp)).hasFDerivAt
-    have hleft : M.comp L = ContinuousLinearMap.id ℝ (ℝ × ℝ) := by
-      have he : (fun z ↦ H.symm (H z)) =ᶠ[nhds 0] id :=
-        H.eventually_left_inverse (hsrc hz)
-      exact ((hdHi.comp 0 hdH).congr_of_eventuallyEq he.symm).unique (hasFDerivAt_id 0)
-    have hright : L.comp M = ContinuousLinearMap.id ℝ Hilbert16Target.Plane := by
-      have hdH' : HasFDerivAt H L (H.symm (H 0)) := by
-        simpa only [H.left_inv (hsrc hz)] using hdH
-      have he : (fun z ↦ H (H.symm z)) =ᶠ[nhds (H 0)] id :=
-        H.eventually_right_inverse (H.map_source (hsrc hz))
-      exact ((hdH'.comp (H 0) hdHi).congr_of_eventuallyEq he.symm).unique
-        (hasFDerivAt_id (H 0))
-    have hML (z : ℝ × ℝ) : M (L z) = z :=
-      congrArg (fun C : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) ↦ C z) hleft
-    have hLM (z : Hilbert16Target.Plane) : L (M z) = z :=
-      congrArg (fun C : Hilbert16Target.Plane →L[ℝ] Hilbert16Target.Plane ↦ C z) hright
+    obtain ⟨hML, hLM⟩ := inverse_derivatives (hsrc hz) hdH hdHi
     have hLin : Function.Injective L := fun x y h ↦ by
       simpa only [hML] using congrArg M h
     have hdiag (z : ℝ × ℝ) :
@@ -221,7 +225,7 @@ theorem incomingAxisRay {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ}
       filter_upwards [hevent] with x hx
       exact hr x hx
     have hrlim : Tendsto (fun x ↦ (r x : ℝ)) (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds 1) :=
-      continuous_subtype_val.continuousAt.tendsto.comp hrsub
+      continuous_subtypeVal.continuousAt.tendsto.comp hrsub
     obtain ⟨a, ha, haray⟩ := G.D.incoming_direction e 0 G.zero_mem
     have hcneg : π (deriv c 1) < 0 := by
       have he := congrArg π haray
