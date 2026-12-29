@@ -872,7 +872,7 @@ theorem exists_bounds_of_mem {H b : ℕ} {a : ℤ} {ivs : Array (Option (ℤ × 
     split_ifs
     · exact ⟨_, _, rfl, by lia, by lia⟩
     · exact ⟨_, _, rfl, h3, h4⟩
-  · obtain rfl : k = i.1 := hki
+  · obtain rfl : k = i.val := hki
     simp only [h1.trans h2, ↓reduceIte]
     rcases acc with _ | ⟨lo, hi⟩
     · exact ⟨_, _, rfl, h1, h2⟩
@@ -1022,7 +1022,7 @@ theorem nodup_denPoints (c : List ℤ) (H : ℕ) {G : ℕ} (hG : 0 < G) (fams : 
     (hsl : sl.Pairwise fun (s s' : ℕ × ℤ × ℕ × Array ℕ) ↦
       ∀ t < s.2.2.1, ∀ t' < s'.2.2.1, s.2.1 + G * t ≠ s'.2.1 + G * t')
     (b : ℕ) : (denPoints c (BruteForce.degree c) H G fams reg sl b).Nodup := by
-  rw [denPoints]
+  simp only [denPoints]
   split_ifs
   · exact List.nodup_nil
   split
