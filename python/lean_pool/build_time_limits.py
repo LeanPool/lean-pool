@@ -662,10 +662,11 @@ def watch(
 
     Returns:
         124 if a Lean process exceeded its time limit, 123 if one was stopped
-        for memory, 125 if observation failed, 75 if the build was stopped at
-        the deadline, otherwise the command's exit status. SIGINT and SIGTERM
-        are forwarded to the owned build processes while the watchdog retains
-        cleanup duties.
+        for memory (also when the deadline came afterwards), 125 if
+        observation failed, 75 if the build was stopped at the deadline,
+        otherwise the command's exit status. SIGINT and SIGTERM are forwarded
+        to the owned build processes while the watchdog retains cleanup
+        duties.
     """
     if (
         not hasattr(os, "pidfd_open")
@@ -761,6 +762,11 @@ def watch(
     memory_watch.report()
     if status is None:
         status = memory_watch.outcome(returncode)
+    elif status == DEADLINE_STATUS:
+        # The build was stopped, so its own status says nothing. A compiler
+        # stopped for memory before the deadline did not finish its file,
+        # and a later job might compile that file in less: the verdict stays.
+        status = memory_watch.outcome(1) or DEADLINE_STATUS
     return returncode if status is None else status
 
 
@@ -1038,21 +1044,40 @@ def check(
     return 1 if found or missing else 0
 
 
-def complete_outputs(paths: Iterable[str]) -> list[str]:
+def _complete_trace(path: Path) -> bool:
+    """Whether a Lake trace was written to its end.
+
+    Lake writes the file in place, so a build stopped during the write
+    leaves a new trace that is cut off, and Lake warns about it when it
+    reads it back.
+    """
+    try:
+        trace = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return False
+    return isinstance(trace, dict) and "depHash" in trace
+
+
+def complete_outputs(paths: Iterable[str], root: Path = Path()) -> list[str]:
     """Keep the new build files that belong to completely compiled modules.
 
-    Lake writes a module's trace after all its other outputs. A compiler
-    stopped at the deadline leaves outputs without a new trace, the last of
-    them possibly truncated; unpacked over another job's build they could
-    replace a complete output there. Files that are not outputs of a pool
-    module are kept as they are.
+    Lake writes a module's trace after all its other outputs. A build
+    stopped at the deadline leaves outputs without a new trace, or with a
+    trace that is cut off, and the last output may be truncated too;
+    unpacked over another job's build they could replace a complete output
+    there. Files that are not outputs of a pool module are kept as they are.
 
     Args:
         paths: Files written since the build started, relative to the
             repository, as ``find .lake/build`` prints them.
+        root: The repository, where the traces are read.
     """
     names = list(paths)
-    traces = {name for name in names if name.endswith(".trace")}
+    traces = {
+        name
+        for name in names
+        if name.endswith(".trace") and _complete_trace(root / name)
+    }
     kept = []
     for name in names:
         path = Path(name)

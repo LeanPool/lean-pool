@@ -119,6 +119,33 @@ def test_a_build_that_ends_before_its_deadline_keeps_its_status() -> None:
     assert limits.watch([sys.executable, "-c", "pass"], limit=60, deadline=later) == 0
 
 
+@pytest.mark.parametrize("stopped_for", ["its own limit", "a shortage"])
+def test_a_memory_stop_before_the_deadline_keeps_its_verdict(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd, stopped_for: str
+) -> None:
+    """A later job might compile the file in less memory: the stop still fails."""
+
+    def check(self: limits.MemoryWatch, owned: dict) -> None:
+        if stopped_for == "its own limit":
+            self.over_budget = True
+        else:
+            self.relief.append((SOURCE, "The machine ran out of memory."))
+
+    monkeypatch.setattr(limits.MemoryWatch, "check", check)
+    status = limits.watch(
+        fake_lean(tmp_path, 120),
+        limit=3600,
+        poll=0.2,
+        grace=0.5,
+        deadline=time.time() + 1,
+    )
+    assert status == limits.MEMORY_STATUS
+    output = capfd.readouterr().out
+    assert "reached its time budget" in output
+    if stopped_for == "a shortage":
+        assert f"::error file={SOURCE}::The machine ran out of memory." in output
+
+
 def test_the_deadline_status_is_no_other_outcome_of_watch() -> None:
     """The workflow tells an unfinished build from a failed one by this number."""
     assert limits.DEADLINE_STATUS not in {0, 1, 124, 125, limits.MEMORY_STATUS}
@@ -155,8 +182,13 @@ def test_only_a_scoped_check_may_be_unfinished(tmp_path: Path) -> None:
     assert limits.main([*common, "--modules", MODULE]) == 1
 
 
-def test_only_finished_modules_are_shipped_from_an_unfinished_build() -> None:
-    """Outputs without a new trace are what a stopped compiler left behind."""
+TRACE = '{"synthetic": false, "outputs": {"o": ["a.olean"]}, "log": [], "depHash": "1"}'
+
+
+def test_only_finished_modules_are_shipped_from_an_unfinished_build(
+    tmp_path: Path,
+) -> None:
+    """A module without a complete new trace is what a stopped build left behind."""
     library, intermediate = limits.MODULE_OUTPUT_ROOTS
     done = [
         f"{library}/Sample/Done.olean",
@@ -175,15 +207,58 @@ def test_only_finished_modules_are_shipped_from_an_unfinished_build() -> None:
         f"{intermediate}/Sample/Stopped.c",
         f"{intermediate}/Sample/Stopped.setup.json",
         f"{library}/Other/Done.olean",
+        f"{library}/Sample/CutOff.olean",
+        f"{library}/Sample/CutOff.trace",
+        f"{intermediate}/Sample/CutOff.c",
+        f"{library}/Sample/Emptied.olean",
+        f"{library}/Sample/Emptied.trace",
+        f"{library}/Sample/Vanished.olean",
+        f"{library}/Sample/Vanished.trace",
     ]
     elsewhere = [
         ".lake/build/lib/liblean_x2dpool_LeanPoolLinters.so",
         ".lake/build/lib/lean/LeanPoolLinters.olean",
         ".lake/build/lib/lean/LeanPool.olean",
     ]
+    traces = {
+        f"{library}/Sample/Done.trace": TRACE,
+        f"{library}/Sample.trace": TRACE,
+        # Lake writes the trace in place: a stop during the write cuts it off.
+        f"{library}/Sample/CutOff.trace": '{"synthetic": false,\n "outputs":',
+        f"{library}/Sample/Emptied.trace": "",
+    }
+    for name, content in traces.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
     names = [*stopped, *done, *elsewhere]
-    assert limits.complete_outputs(names) == [*done, *elsewhere]
-    assert limits.complete_outputs([]) == []
+    assert limits.complete_outputs(names, tmp_path) == [*done, *elsewhere]
+    assert limits.complete_outputs([], tmp_path) == []
+
+
+def test_the_command_line_reads_traces_in_the_checkout(tmp_path: Path) -> None:
+    """The workflow pipes `find`'s list through it from the repository root."""
+    library = limits.MODULE_OUTPUT_ROOTS[0]
+    (tmp_path / library / "Sample").mkdir(parents=True)
+    (tmp_path / library / "Sample/Done.trace").write_text(TRACE)
+    (tmp_path / library / "Sample/CutOff.trace").write_text('{"outputs":')
+    names = [
+        f"{library}/Sample/Done.olean",
+        f"{library}/Sample/Done.trace",
+        f"{library}/Sample/CutOff.olean",
+        f"{library}/Sample/CutOff.trace",
+    ]
+    result = subprocess.run(
+        [sys.executable, "-m", "lean_pool.build_time_limits", "complete-outputs"],
+        input="\n".join(names) + "\n",
+        cwd=tmp_path,
+        env={**os.environ, "PYTHONPATH": str(ROOT / "python")},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.splitlines() == names[:2]
+    assert "left out 2 files" in result.stderr
 
 
 def test_packaging_filters_only_an_unfinished_build() -> None:
@@ -357,59 +432,66 @@ def sources_of(tmp_path: Path, files: dict[str, int]) -> dict[str, list[Path]]:
     return sources
 
 
-def planned(monkeypatch: pytest.MonkeyPatch, sources, costs: dict[str, float]) -> int:
-    """Plan shards for all of `sources` under the given measured costs."""
-    count = PLANNER["planned_shards"]
-    monkeypatch.setitem(count.__globals__, "load_measured_costs", lambda: costs)
-    monkeypatch.setitem(count.__globals__, "predicted_costs", lambda _: costs)
-    return count(sources, set(sources))
+def planned(sources: dict[str, list[Path]], measured: dict[str, float]) -> int:
+    """Plan shards for all of `sources` under the given measurements."""
+    return PLANNER["planned_shards"](sources, set(sources), measured)
 
 
-def test_cheap_files_are_sharded_by_their_number(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_cheap_files_are_sharded_by_their_number(tmp_path: Path) -> None:
     """Predicted cost never lowers the number of shards the files ask for."""
     per_shard, most = PLANNER["FILES_PER_SHARD"], PLANNER["MAX_SHARDS"]
     small = sources_of(tmp_path, {"A": 3, "B": 2})
-    assert planned(monkeypatch, small, {"A": 5.0, "B": 5.0}) == 2
+    assert planned(small, {"A": 5.0, "B": 5.0}) == 2
     large = sources_of(
         tmp_path / "A", {f"U{index}": per_shard for index in range(most + 6)}
     )
-    assert planned(monkeypatch, large, dict.fromkeys(large, 1.0)) == most
+    assert planned(large, dict.fromkeys(large, 1.0)) == most
 
 
-def test_expensive_projects_get_more_shards(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_expensive_projects_get_more_shards(tmp_path: Path) -> None:
     """One shard per `SHARD_SECONDS` of predicted cost, up to `SHARD_LIMIT`."""
     share, limit = PLANNER["SHARD_SECONDS"], PLANNER["SHARD_LIMIT"]
     sources = sources_of(tmp_path, {f"U{index}": 1 for index in range(60)})
     costs = dict.fromkeys(sources, share / 2)
-    assert planned(monkeypatch, sources, costs) == 30
+    assert planned(sources, costs) == 30
     costs["U0"] += 1
-    assert planned(monkeypatch, sources, costs) == 31
-    assert planned(monkeypatch, sources, dict.fromkeys(sources, share * 5)) == limit
+    assert planned(sources, costs) == 31
+    assert planned(sources, dict.fromkeys(sources, share * 5)) == limit
     assert PLANNER["MAX_SHARDS"] < limit
 
 
-def test_without_measurements_only_files_count(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Estimated costs are source bytes then, not seconds."""
-    sources = sources_of(tmp_path, {"A": 3, "B": 2})
-    count = PLANNER["planned_shards"]
-    monkeypatch.setitem(count.__globals__, "load_measured_costs", lambda: {})
-    monkeypatch.setitem(
-        count.__globals__,
-        "predicted_costs",
-        lambda _: pytest.fail("bytes used as seconds"),
-    )
-    assert count(sources, set(sources)) == 2
+def test_unmeasured_projects_count_at_the_measured_rate(tmp_path: Path) -> None:
+    """An estimate from source size is in seconds once one unit calibrates it."""
+    share = PLANNER["SHARD_SECONDS"]
+    sources = sources_of(tmp_path, {"Measured": 2, "New0": 4, "New1": 4, "New2": 6})
+    # Two bytes took one share, so the other fourteen bytes are seven shares.
+    assert planned(sources, {"Measured": float(share)}) == 8
+    assert planned(sources, {"Measured": float(share), "Deleted": 9e9}) == 8
 
 
-def test_a_costly_project_is_alone_and_the_rest_fit_a_job(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(
+    "measured",
+    [
+        {},
+        {"Deleted": 5e9, "Renamed": 7e9},
+        {"A": float("nan")},
+        {"A": 5e9, "B": -1.0},
+        {"Empty": 5e9},
+    ],
+)
+def test_costs_that_are_not_seconds_do_not_size_the_plan(
+    tmp_path: Path, measured: dict[str, float]
 ) -> None:
+    """Without calibration the estimates are source bytes: only files count."""
+    sizes = {"A": 1, "B": 1, "C": 1, "D": 1, "Empty": 1}
+    sources = sources_of(tmp_path, sizes)
+    sources["Empty"][0].write_text("")
+    for name in ("A", "B", "C", "D"):
+        sources[name][0].write_text("x" * 10_000_000)
+    assert planned(sources, measured) == 2
+
+
+def test_a_costly_project_is_alone_and_the_rest_fit_a_job(tmp_path: Path) -> None:
     """With enough shards only a single project can exceed a shard's share."""
     share = PLANNER["SHARD_SECONDS"]
     names = [f"Giant{index}" for index in range(3)] + [
@@ -419,7 +501,7 @@ def test_a_costly_project_is_alone_and_the_rest_fit_a_job(
     costs = {
         name: share * 1.6 if name.startswith("Giant") else 3600.0 for name in names
     }
-    count = planned(monkeypatch, sources, costs)
+    count = planned(sources, costs)
     assert count == math.ceil(math.fsum(costs.values()) / share)
     for load, members in PLANNER["assign_shards"](costs, count):
         if any(name.startswith("Giant") for name in members):

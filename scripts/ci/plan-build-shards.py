@@ -345,20 +345,41 @@ def assign_shards(
     return [(load, names) for load, names in zip(loads, members) if names]
 
 
-def planned_shards(sources: dict[str, list[Path]], targets: set[str]) -> int:
+def planned_shards(
+    sources: dict[str, list[Path]],
+    targets: set[str],
+    measured: dict[str, float] | None = None,
+) -> int:
     """Choose how many shards build `targets`.
 
     File count decides for ordinary changes. Predicted cost raises the
     number when the files are expensive, so that each shard's build fits a
     job with time to spare; a project that costs more than a shard's share
-    still gets a shard to itself. Without measurements the costs are source
-    bytes, not seconds, and only the file count is used.
+    still gets a shard to itself.
+
+    Costs count only when they are seconds. `project_costs` falls back to
+    source bytes when it cannot calibrate, and with no measured unit in
+    the pool its estimates are bytes too; then only the file count is used.
+
+    Args:
+        sources: Every unit's source files.
+        targets: The units to build.
+        measured: Measured seconds per unit; the checked-in table if None.
     """
     files = sum(len(sources[name]) for name in targets)
     by_files = min(MAX_SHARDS, math.ceil(files / FILES_PER_SHARD))
+    measured = load_measured_costs() if measured is None else measured
+    source_bytes = {
+        name: sum(path.stat().st_size for path in paths)
+        for name, paths in sources.items()
+    }
+    costs = project_costs(source_bytes, measured)
+    known = [name for name in sources if name in measured]
+    calibrated = sum(source_bytes[name] for name in known) > 0 and all(
+        costs[name] == measured[name] for name in known
+    )
     by_cost = 0
-    if load_measured_costs():
-        costs = predicted_costs(sources)
+    if calibrated:
         seconds = math.fsum(costs[name] for name in targets)
         by_cost = math.ceil(seconds / SHARD_SECONDS)
     return min(SHARD_LIMIT, max(2, by_files, by_cost))
