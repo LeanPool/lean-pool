@@ -5082,8 +5082,7 @@ private theorem hasRotationAngle_rotationMap_of_normalization {s : Set Point} {�
     p) 1) (hupleq : ∀ d : ℝ, 0 ≤ d → d ≤ Real.pi / 2 - ω → ∀ p ∈ s, (rotationMap ((d : ℝ) :
     Real.Angle) p) 1 - low d ≤ 1) : HasRotationAngle (rotationMap ((Real.pi / 2 - ω : ℝ) :
     Real.Angle) '' s) (Real.pi / 2) := by
-  have hrot0 : ∀ p : Point, rotationMap ((0 : ℝ) : Real.Angle) p = p := by
-    intro p
+  have hrot0 : ∀ p : Point, rotationMap ((0 : ℝ) : Real.Angle) p = p := fun p => by
     rw [rotationMap, Real.Angle.coe_zero, Orientation.rotation_zero]
     rfl
   set δ₀ : ℝ := Real.pi / 2 - ω with hδ₀def
