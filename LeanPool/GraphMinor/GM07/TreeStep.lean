@@ -880,7 +880,7 @@ private theorem distinct_rerouting_rays_avoid_each_other
     hq.2.2.1 (unitInterval.pos_iff_ne_zero.mpr ht) (unitInterval.pos_iff_ne_zero.mpr ht') h2)
 
 /-- An edge of a surface forest that joins `a` and `c` is a line with the ends `a` and `c`. -/
-private theorem isLineWithEnds_closure_of_isLink [T2Space S] {H : Drawing S}
+private theorem isLineWithEnds_closure_of_isLink {H : Drawing S}
     (hH : IsSurfaceForest H) {e : Set S} {a c : S} (hl : H.toGraph.IsLink e a c) :
     IsLineWithEnds (closure e) a c := by
   obtain ⟨u, v, -, hcap, hline⟩ := edge_line_of_forest hH.2 hl.1

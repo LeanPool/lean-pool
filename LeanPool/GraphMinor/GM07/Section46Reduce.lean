@@ -195,7 +195,7 @@ private theorem lifted_boundary_vertices_eq {N : Net S} {G H₆ L K : Drawing S}
   · rintro ⟨hx, hb⟩
     exact ⟨hGV hx, hb⟩
 
-private theorem ncard_preimage_le_two [T1Space S] {N : Net S} {S' : Type} {θ : S' → S}
+private theorem ncard_preimage_le_two {N : Net S} {S' : Type} {θ : S' → S}
     {ψ : N.D → S'} (hψ : ∀ x, θ (ψ x) = N.φ x) {v : S'} {i : Fin N.r} {r : unitInterval}
     (hr : r ∈ Ioo (0 : unitInterval) 1) (hv : N.φ (N.f i r) = θ v) :
     (ψ ⁻¹' {v}).ncard ≤ 2 := by
