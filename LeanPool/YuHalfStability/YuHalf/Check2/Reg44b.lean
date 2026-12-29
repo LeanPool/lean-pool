@@ -691,6 +691,148 @@ private theorem centeredMidpointEnclosure
   exact Bmem_sub (Bmem_mul hds2_mem (Bmem_mul hfm_mem htm_mem))
     (Bmem_mul hmu_mem (Bmem_sq hshm_mem))
 
+/-- The box enclosures at one point of the box, once the lower bound for the slope `FR` is known. -/
+private theorem centeredBoxEnclosures_of_slopeLower (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B)
+    (p0 p1 pdHiR : ℝ) (hpdHi_lt1 : pdHiR < 1) (p1dHiR : ℝ) (hp1dHi_lt1 : p1dHiR < 1) (pdLoR : ℝ)
+    (hpdLo_nn : 0 ≤ pdLoR) (p1dLoR : ℝ) (hp1dLo_nn : 0 ≤ p1dLoR) (dHiLo fHiUb : ℝ) :
+    let alB : B := b.al.toB
+    let lamB : B := b.lam.toB
+    let p0aR : ℝ := p0a.lbOf
+    let p0bR : ℝ := p0b.ubOf
+    let p1aR : ℝ := p1a.lbOf
+    let p1bR : ℝ := p1b.ubOf
+    let dlR : ℝ := dlB.lbOf
+    let dhR : ℝ := dhB.ubOf
+    let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB)
+    let zPt : B := p1a.sub p0b
+    let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
+                (GArb p0b)).sub
+            (GArb p1a)).div
+        B.two
+    let dOverD : B := dHiPt.lowerBall.div dhB
+    let zHiB : B := p1b.sub p0a
+    let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add (GArb (p1b.sub (dhB.mul zHiB)))).sub
+                (GArb p0a)).sub
+            (GArb p1b)).div
+        (B.two.mul dhB)
+    let fIv : B := dOverD.hull fHi.upperBall
+    let g0Iv : B := GValEncl p0a p0b
+    let g1Iv : B := GValEncl p1a p1b
+    let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv)
+    let shIv : B := shEnclNonneg p0a p0b p1a p1b
+    let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a)
+    let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b)
+    let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a)
+    let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b)
+    let pdLo : B := bPdLo.lowerBall
+    let pdHi : B := bPdHi.upperBall
+    let p1dLo : B := bP1dLo.lowerBall
+    let p1dHi : B := bP1dHi.upperBall
+    let gpPd : B := GDerivSafe pdLo pdHi
+    let gpP1d : B := GDerivSafe p1dLo p1dHi
+    let gp0 : B := GDerivSafe p0a p0b
+    let gp1 : B := GDerivSafe p1a p1b
+    let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv)
+    let cLamR : ℝ := if dlB.exactEq B.zero = true then 0 else b.lamR * dlR
+    let FR : ℝ → ℝ → ℝ := fun x0 x1 ↦
+        (GKern ((1 - dhR) * x0 + dhR * x1) + GKern (dhR * x0 + (1 - dhR) * x1) - GKern x0 -
+            GKern x1) /
+          (2 * dhR)
+    let SpR : ℝ → ℝ → ℝ := fun x0 x1 ↦ b.alR * GKern x1 + (1 - b.alR) * GKern x0
+    let shR : ℝ → ℝ → ℝ := fun x0 x1 ↦ fShReal x1 - fShReal x0
+    let dOverDR : ℝ := dHiLo / dhR
+    ∀ (_hal_mem : Bmem alB b.alR),
+    ∀ (_hp0_box : p0aR ≤ p0 ∧ p0 ≤ p0bR),
+    ∀ (_hp1_box : p1aR ≤ p1 ∧ p1 ≤ p1bR),
+    ∀ (_hp0a_mem : Bmem p0a p0aR),
+    ∀ (_hp0b_mem : Bmem p0b p0bR),
+    ∀ (_hp1a_mem : Bmem p1a p1aR),
+    ∀ (_hp1b_mem : Bmem p1b p1bR),
+    ∀ (_hpdHi_mem : Bmem pdHi pdHiR),
+    ∀ (_hp1dHi_mem : Bmem p1dHi p1dHiR),
+    ∀ (_hp_sep : p0bR < p1aR),
+    ∀ (_hp0a_pos : 0 < p0aR),
+    ∀ (_hp1b_lt : p1bR < 1),
+    ∀ (_hdh_pos : 0 < dhR),
+    ∀ (_hdh_le1 : dhR ≤ 1),
+    ∀ (_hpd_lo_val : pdLoR ≤ (1 - dhR) * p0aR + dhR * p1aR),
+    ∀ (_hpdLo_mem : Bmem pdLo pdLoR),
+    ∀ (_hp1d_lo_val : p1dLoR ≤ dhR * p0aR + (1 - dhR) * p1aR),
+    ∀ (_hp1dLo_mem : Bmem p1dLo p1dLoR),
+    ∀ (_hpd_hi_val : (1 - dhR) * p0bR + dhR * p1bR ≤ pdHiR),
+    ∀ (_hp1d_hi_val : dhR * p0bR + (1 - dhR) * p1bR ≤ p1dHiR),
+    ∀ (_hfHiUb_mem : Bmem fHi.upperBall fHiUb),
+    ∀ (_hcLam_mem : Bmem cLam cLamR),
+    ∀ (_hFR_eq_D : ∀ (x0 x1 : ℝ), FR x0 x1 = DTwoPt x0 x1 dhR / dhR),
+    ∀ (_hdOverD_mem : Bmem dOverD dOverDR),
+    ∀ (_hdHiPt_lb : dHiLo ≤ DTwoPt p0bR p1aR dhR),
+    ∀ (_hfHi_ub : DTwoPt p0aR p1bR dhR / dhR ≤ fHiUb),
+    ∀ (x0 : ℝ),
+    ∀ (x1 : ℝ),
+    ∀ (_hx0a : p0aR ≤ x0),
+    ∀ (_hx0b : x0 ≤ p0bR),
+    ∀ (_hx1a : p1aR ≤ x1),
+    ∀ (_hx1b : x1 ≤ p1bR),
+    ∀ (_hF_lo : dOverDR ≤ FR x0 x1),
+    dOverDR ≤ FR x0 x1 ∧
+      Bmem fIv (FR x0 x1) ∧
+        Bmem ftFac (SpR x0 x1 + 2 * cLamR * FR x0 x1) ∧
+          Bmem shIv (shR x0 x1) ∧
+            Bmem gp0 (deriv GKern x0) ∧
+              Bmem gp1 (deriv GKern x1) ∧
+                Bmem gpPd (deriv GKern ((1 - dhR) * x0 + dhR * x1)) ∧
+                  Bmem gpP1d (deriv GKern (dhR * x0 + (1 - dhR) * x1)) := by
+  intro alB lamB p0aR p0bR p1aR p1bR dlR dhR cLam zPt dHiPt dOverD zHiB fHi fIv g0Iv g1Iv spIv
+    shIv bPdLo bPdHi bP1dLo bP1dHi pdLo pdHi p1dLo p1dHi gpPd gpP1d gp0 gp1 ftFac cLamR FR SpR shR
+      dOverDR hal_mem hp0_box hp1_box hp0a_mem hp0b_mem hp1a_mem hp1b_mem hpdHi_mem hp1dHi_mem
+        hp_sep hp0a_pos hp1b_lt hdh_pos hdh_le1 hpd_lo_val hpdLo_mem hp1d_lo_val hp1dLo_mem
+          hpd_hi_val hp1d_hi_val hfHiUb_mem hcLam_mem hFR_eq_D hdOverD_mem hdHiPt_lb hfHi_ub x0 x1
+            hx0a hx0b hx1a hx1b hF_lo
+  have hF_hi : FR x0 x1 ≤ fHiUb := by
+    rw [hFR_eq_D]
+    have hmono : DTwoPt x0 x1 dhR ≤ DTwoPt p0aR p1bR dhR :=
+      (D_twoPt_anti_left hp0a_pos.le hx0a (hx0b.trans (hp_sep.le.trans hx1a)) (by linarith)
+        hdh_pos.le hdh_le1).trans
+      (D_twoPt_mono_right hp0a_pos.le (by linarith : p0aR ≤ x1) hx1b hp1b_lt.le hdh_pos.le
+        hdh_le1)
+    exact (div_le_div_of_nonneg_right hmono hdh_pos.le).trans hfHi_ub
+  have hfIv_v : Bmem fIv (FR x0 x1) :=
+    Bmem_hull hdOverD_mem hfHiUb_mem
+      ⟨(min_le_left _ _).trans hF_lo, hF_hi.trans (le_max_right _ _)⟩
+  have hspIv_v : Bmem spIv (SpR x0 x1) :=
+    Bmem_add (Bmem_mul hal_mem (Bmem_GValEncl hp1a_mem hp1b_mem (by linarith) hp1b_lt.le ⟨hx1a,
+      hx1b⟩))
+      (Bmem_mul (Bmem_sub Bmem_one hal_mem)
+        (Bmem_GValEncl hp0a_mem hp0b_mem hp0a_pos.le (by linarith) ⟨hx0a, hx0b⟩))
+  have hftFac_v : Bmem ftFac (SpR x0 x1 + 2 * cLamR * FR x0 x1) :=
+    Bmem_add hspIv_v (Bmem_mul (Bmem_mul Bmem_two hcLam_mem) hfIv_v)
+  have hshIv_v : Bmem shIv (shR x0 x1) :=
+    Bmem_shEnclNonneg hp0a_mem hp0b_mem hp1a_mem hp1b_mem
+      ⟨hp0a_pos.le, by linarith, by linarith, hp1b_lt.le⟩ ⟨hx0a, hx0b⟩ ⟨hx1a, hx1b⟩
+  have hgp0_v : Bmem gp0 (deriv GKern x0) := by
+    rw [← G_deriv1_eq_deriv (by linarith)]
+    exact Bmem_GDerivSafe hp0a_mem hp0b_mem hp0a_pos.le (by linarith) ⟨hx0a, hx0b⟩
+  have hgp1_v : Bmem gp1 (deriv GKern x1) := by
+    rw [← G_deriv1_eq_deriv (by linarith)]
+    exact Bmem_GDerivSafe hp1a_mem hp1b_mem (by linarith) hp1b_lt ⟨hx1a, hx1b⟩
+  have hq0_pos : 0 < (1 - dhR) * x0 + dhR * x1 :=
+    (conv_in_Ioo x0 x1 hdh_pos.le hdh_le1 ⟨by linarith, by linarith⟩ ⟨by linarith, by
+      linarith⟩).1
+  have hq1_pos : 0 < dhR * x0 + (1 - dhR) * x1 :=
+    (conv_in_Ioo' x0 x1 hdh_pos.le hdh_le1 ⟨by linarith, by linarith⟩ ⟨by linarith, by
+      linarith⟩).1
+  have hgpPd_v : Bmem gpPd (deriv GKern ((1 - dhR) * x0 + dhR * x1)) := by
+    rw [← G_deriv1_eq_deriv hq0_pos]
+    exact Bmem_GDerivSafe hpdLo_mem hpdHi_mem hpdLo_nn hpdHi_lt1
+      ⟨hpd_lo_val.trans (conv_mono hdh_pos.le hdh_le1 hx0a hx1a),
+       (conv_mono hdh_pos.le hdh_le1 hx0b hx1b).trans hpd_hi_val⟩
+  have hgpP1d_v : Bmem gpP1d (deriv GKern (dhR * x0 + (1 - dhR) * x1)) := by
+    rw [← G_deriv1_eq_deriv hq1_pos]
+    exact Bmem_GDerivSafe hp1dLo_mem hp1dHi_mem hp1dLo_nn hp1dHi_lt1
+      ⟨hp1d_lo_val.trans (conv_mono' hdh_pos.le hdh_le1 hx0a hx1a),
+       (conv_mono' hdh_pos.le hdh_le1 hx0b hx1b).trans hp1d_hi_val⟩
+  exact ⟨hF_lo, hfIv_v, hftFac_v, hshIv_v, hgp0_v, hgp1_v, hgpPd_v, hgpP1d_v⟩
+
 private theorem centeredBoxEnclosures
     (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 : ℝ) (hal_mem : Bmem b.al.toB b.alR)
     (hp0_box : p0a.lbOf ≤ p0 ∧ p0 ≤ p0b.ubOf) (hp1_box : p1a.lbOf ≤ p1 ∧ p1 ≤ p1b.ubOf)
@@ -875,50 +1017,204 @@ private theorem centeredBoxEnclosures
         hdh_le1)
     exact (div_le_div_of_nonneg_right hdHiPt_lb hdh_pos.le).trans
       (div_le_div_of_nonneg_right hmono hdh_pos.le)
-  have hF_hi : FR x0 x1 ≤ fHiUb := by
-    rw [hFR_eq_D]
-    have hmono : DTwoPt x0 x1 dhR ≤ DTwoPt p0aR p1bR dhR :=
-      (D_twoPt_anti_left hp0a_pos.le hx0a (hx0b.trans (hp_sep.le.trans hx1a)) (by linarith)
-        hdh_pos.le hdh_le1).trans
-      (D_twoPt_mono_right hp0a_pos.le (by linarith : p0aR ≤ x1) hx1b hp1b_lt.le hdh_pos.le
-        hdh_le1)
-    exact (div_le_div_of_nonneg_right hmono hdh_pos.le).trans hfHi_ub
-  have hfIv_v : Bmem fIv (FR x0 x1) :=
-    Bmem_hull hdOverD_mem hfHiUb_mem
-      ⟨(min_le_left _ _).trans hF_lo, hF_hi.trans (le_max_right _ _)⟩
-  have hspIv_v : Bmem spIv (SpR x0 x1) :=
-    Bmem_add (Bmem_mul hal_mem (Bmem_GValEncl hp1a_mem hp1b_mem (by linarith) hp1b_lt.le ⟨hx1a,
-      hx1b⟩))
-      (Bmem_mul (Bmem_sub Bmem_one hal_mem)
-        (Bmem_GValEncl hp0a_mem hp0b_mem hp0a_pos.le (by linarith) ⟨hx0a, hx0b⟩))
-  have hftFac_v : Bmem ftFac (SpR x0 x1 + 2 * cLamR * FR x0 x1) :=
-    Bmem_add hspIv_v (Bmem_mul (Bmem_mul Bmem_two hcLam_mem) hfIv_v)
-  have hshIv_v : Bmem shIv (shR x0 x1) :=
-    Bmem_shEnclNonneg hp0a_mem hp0b_mem hp1a_mem hp1b_mem
-      ⟨hp0a_pos.le, by linarith, by linarith, hp1b_lt.le⟩ ⟨hx0a, hx0b⟩ ⟨hx1a, hx1b⟩
-  have hgp0_v : Bmem gp0 (deriv GKern x0) := by
-    rw [← G_deriv1_eq_deriv (by linarith)]
-    exact Bmem_GDerivSafe hp0a_mem hp0b_mem hp0a_pos.le (by linarith) ⟨hx0a, hx0b⟩
-  have hgp1_v : Bmem gp1 (deriv GKern x1) := by
-    rw [← G_deriv1_eq_deriv (by linarith)]
-    exact Bmem_GDerivSafe hp1a_mem hp1b_mem (by linarith) hp1b_lt ⟨hx1a, hx1b⟩
-  have hq0_pos : 0 < (1 - dhR) * x0 + dhR * x1 :=
-    (conv_in_Ioo x0 x1 hdh_pos.le hdh_le1 ⟨by linarith, by linarith⟩ ⟨by linarith, by
-      linarith⟩).1
-  have hq1_pos : 0 < dhR * x0 + (1 - dhR) * x1 :=
-    (conv_in_Ioo' x0 x1 hdh_pos.le hdh_le1 ⟨by linarith, by linarith⟩ ⟨by linarith, by
-      linarith⟩).1
-  have hgpPd_v : Bmem gpPd (deriv GKern ((1 - dhR) * x0 + dhR * x1)) := by
-    rw [← G_deriv1_eq_deriv hq0_pos]
-    exact Bmem_GDerivSafe hpdLo_mem hpdHi_mem hpdLo_nn hpdHi_lt1
-      ⟨hpd_lo_val.trans (conv_mono hdh_pos.le hdh_le1 hx0a hx1a),
-       (conv_mono hdh_pos.le hdh_le1 hx0b hx1b).trans hpd_hi_val⟩
-  have hgpP1d_v : Bmem gpP1d (deriv GKern (dhR * x0 + (1 - dhR) * x1)) := by
-    rw [← G_deriv1_eq_deriv hq1_pos]
-    exact Bmem_GDerivSafe hp1dLo_mem hp1dHi_mem hp1dLo_nn hp1dHi_lt1
-      ⟨hp1d_lo_val.trans (conv_mono' hdh_pos.le hdh_le1 hx0a hx1a),
-       (conv_mono' hdh_pos.le hdh_le1 hx0b hx1b).trans hp1d_hi_val⟩
-  exact ⟨hF_lo, hfIv_v, hftFac_v, hshIv_v, hgp0_v, hgp1_v, hgpPd_v, hgpP1d_v⟩
+  exact centeredBoxEnclosures_of_slopeLower b p0a p0b p1a p1b dlB dhB p0 p1 pdHiR hpdHi_lt1 p1dHiR
+    hp1dHi_lt1 pdLoR hpdLo_nn p1dLoR hp1dLo_nn dHiLo fHiUb hal_mem hp0_box hp1_box hp0a_mem
+    hp0b_mem hp1a_mem hp1b_mem hpdHi_mem hp1dHi_mem hp_sep hp0a_pos hp1b_lt hdh_pos hdh_le1
+    hpd_lo_val hpdLo_mem hp1d_lo_val hp1dLo_mem hpd_hi_val hp1d_hi_val hfHiUb_mem hcLam_mem
+    hFR_eq_D hdOverD_mem hdHiPt_lb hfHi_ub x0 x1 hx0a hx0b hx1a hx1b hF_lo
+
+/-- The derivative bound in the first variable at one point, from the enclosures at that point. -/
+private theorem centeredFirstDerivativeBound_at (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B)
+    (p0 p1 : ℝ) (gpp0 dF0 : B) (pdHiR ds2 : ℝ) (hds2_mem : Bmem (dOverS2Arb dlB) ds2) (dP0M : ℝ) :
+    let alB : B := b.al.toB
+    let muB : B := b.mu.toB
+    let lamB : B := b.lam.toB
+    let p0aR : ℝ := p0a.lbOf
+    let p0bR : ℝ := p0b.ubOf
+    let p1aR : ℝ := p1a.lbOf
+    let p1bR : ℝ := p1b.ubOf
+    let dlR : ℝ := dlB.lbOf
+    let dhR : ℝ := dhB.ubOf
+    let p1m : B := p1a.midPt p1b
+    let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB)
+    let ds2LoB : B := dOverS2Arb dlB
+    let zPt : B := p1a.sub p0b
+    let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
+                (GArb p0b)).sub
+            (GArb p1a)).div
+        B.two
+    let dOverD : B := dHiPt.lowerBall.div dhB
+    let zHiB : B := p1b.sub p0a
+    let zIv : B := zPt.hull zHiB
+    let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add (GArb (p1b.sub (dhB.mul zHiB)))).sub
+                (GArb p0a)).sub
+            (GArb p1b)).div
+        (B.two.mul dhB)
+    let fIv : B := dOverD.hull fHi.upperBall
+    let g0Iv : B := GValEncl p0a p0b
+    let g1Iv : B := GValEncl p1a p1b
+    let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv)
+    let shIv : B := shEnclNonneg p0a p0b p1a p1b
+    let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a)
+    let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b)
+    let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a)
+    let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b)
+    let pdLo : B := bPdLo.lowerBall
+    let pdHi : B := bPdHi.upperBall
+    let p1dLo : B := bP1dLo.lowerBall
+    let p1dHi : B := bP1dHi.upperBall
+    let gpPd : B := GDerivSafe pdLo pdHi
+    let gpP1d : B := GDerivSafe p1dLo p1dHi
+    let gp0 : B := GDerivSafe p0a p0b
+    let dF0Direct : B := ((((B.one.sub dhB).mul gpPd).add (dhB.mul gpP1d)).sub gp0).div (B.two.mul
+      dhB)
+    let dF0Mvt : B := (((zIv.mul gpp0).add gpP1d).sub gpPd).div B.two
+    let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv)
+    let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
+        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))))
+    let p1mR : ℝ := p1m.mid
+    let cLamR : ℝ := if dlB.exactEq B.zero = true then (0 : ℝ) else b.lamR * dlR
+    let FR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦
+        (GKern (((1 : ℝ) - dhR) * x0 + dhR * x1) + GKern (dhR * x0 + ((1 : ℝ) - dhR) * x1) -
+              GKern x0 -
+            GKern x1) /
+          ((2 : ℝ) * dhR)
+    let SpR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ b.alR * GKern x1 + ((1 : ℝ) - b.alR) * GKern x0
+    let TR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ SpR x0 x1 + cLamR * FR x0 x1
+    let shR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ fShReal x1 - fShReal x0
+    let PR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ ds2 * (FR x0 x1 * TR x0 x1) - b.muR * shR x0 x1 ^ (2 :
+      ℕ)
+    ∀ (_hdh_pos : (0 : ℝ) < dhR),
+    ∀ (_hal_mem : Bmem alB b.alR),
+    ∀ (_hmu_mem : Bmem muB b.muR),
+    ∀ (_hp0_box : p0aR ≤ p0 ∧ p0 ≤ p0bR),
+    ∀ (_hp1_box : p1aR ≤ p1 ∧ p1 ≤ p1bR),
+    ∀ (_hp0a_mem : Bmem p0a p0aR),
+    ∀ (_hp0b_mem : Bmem p0b p0bR),
+    ∀ (_hp1a_mem : Bmem p1a p1aR),
+    ∀ (_hp1b_mem : Bmem p1b p1bR),
+    ∀ (_hdh_mem : Bmem dhB dhR),
+    ∀ (_hpdHi_mem : Bmem pdHi pdHiR),
+    ∀ (_hgpp0_mem : ∀ (ξ : ℝ),
+          Bmem (p0a.hull pdHi) ξ →
+            (0 : ℝ) < ξ → ξ < (1 : ℝ) → Bmem gpp0 (deriv (deriv GKern) ξ)),
+    ∀ (_hdF0_mem_of : ∀ (x : ℝ), Bmem dF0Mvt x → Bmem dF0Direct x → Bmem dF0 x),
+    ∀ (_hp_sep : p0bR < p1aR),
+    ∀ (_hp0a_pos : (0 : ℝ) < p0aR),
+    ∀ (_hp1b_lt : p1bR < (1 : ℝ)),
+    ∀ (_hdh_le1 : dhR ≤ (1 : ℝ)),
+    ∀ (_hp1m_bds : p1aR ≤ p1mR ∧ p1mR ≤ p1bR),
+    ∀ (_hpd_hi_val : ((1 : ℝ) - dhR) * p0bR + dhR * p1bR ≤ pdHiR),
+    ∀ (_hdP0M_spec : ∀ (x : ℝ), Bmem dP0 x → (0 : ℝ) ≤ dP0M ∧ |x| ≤ dP0M),
+    ∀ (x0 : ℝ),
+    ∀ (_hx0a : p0aR ≤ x0),
+    ∀ (_hx0b : x0 ≤ p0bR),
+    ∀ (_hfIv_v : Bmem fIv (FR x0 p1mR)),
+    ∀ (_hft_v : Bmem ftFac (SpR x0 p1mR + (2 : ℝ) * cLamR * FR x0 p1mR)),
+    ∀ (_hsh_v : Bmem shIv (shR x0 p1mR)),
+    ∀ (_hgp0_v : Bmem gp0 (deriv GKern x0)),
+    let q0 : ℝ := ((1 : ℝ) - dhR) * x0 + dhR * p1mR
+    ∀ (_hgpPd_v : Bmem gpPd (deriv GKern q0)),
+    let q1 : ℝ := dhR * x0 + ((1 : ℝ) - dhR) * p1mR
+    ∀ (_hgpP1d_v : Bmem gpP1d (deriv GKern q1)),
+    ∃ (dPx0 : ℝ), HasDerivAt (fun (t : ℝ) ↦ PR t p1mR) dPx0 x0 ∧ |dPx0| ≤ dP0M := by
+  intro alB muB lamB p0aR p0bR p1aR p1bR dlR dhR p1m cLam ds2LoB zPt dHiPt dOverD zHiB zIv fHi fIv
+    g0Iv g1Iv spIv shIv bPdLo bPdHi bP1dLo bP1dHi pdLo pdHi p1dLo p1dHi gpPd gpP1d gp0 dF0Direct
+      dF0Mvt ftFac dP0 p1mR cLamR FR SpR TR shR PR hdh_pos hal_mem hmu_mem hp0_box hp1_box
+        hp0a_mem hp0b_mem hp1a_mem hp1b_mem hdh_mem hpdHi_mem hgpp0_mem hdF0_mem_of hp_sep
+          hp0a_pos hp1b_lt hdh_le1 hp1m_bds hpd_hi_val hdP0M_spec x0 hx0a hx0b hfIv_v hft_v hsh_v
+            hgp0_v q0 hgpPd_v q1 hgpP1d_v
+  have hq0_Ioo : 0 < q0 ∧ q0 < 1 :=
+    conv_in_Ioo x0 p1mR hdh_pos.le hdh_le1
+      ⟨by linarith, by linarith⟩ ⟨by linarith [hp1m_bds.1], by linarith [hp1m_bds.2]⟩
+  have hq1_Ioo : 0 < q1 ∧ q1 < 1 :=
+    conv_in_Ioo' x0 p1mR hdh_pos.le hdh_le1
+      ⟨by linarith, by linarith⟩ ⟨by linarith [hp1m_bds.1], by linarith [hp1m_bds.2]⟩
+  have hq0_le_pdHi : q0 ≤ pdHiR :=
+    (conv_mono hdh_pos.le hdh_le1 hx0b hp1m_bds.2).trans hpd_hi_val
+  have hdhx_pos : 0 < dhR * (p1mR - x0) := mul_pos hdh_pos (by linarith [hp1m_bds.1])
+  set dFx0 := ((1 - dhR) * deriv GKern q0 + dhR * deriv GKern q1 - deriv GKern x0) / (2 *
+    dhR)
+  have hdF_deriv : HasDerivAt (fun t => FR t p1mR) dFx0 x0 := by
+    have hg1 : HasDerivAt (fun t => (1 - dhR) * t + dhR * p1mR) ((1 - dhR) * 1) x0 :=
+      ((hasDerivAt_id x0).const_mul (1 - dhR)).add_const (dhR * p1mR)
+    have h1 : HasDerivAt (fun t => GKern ((1 - dhR) * t + dhR * p1mR))
+        (deriv GKern q0 * ((1 - dhR) * 1)) x0 :=
+      (hasDerivAt_G_kern hq0_Ioo.1 hq0_Ioo.2).comp_of_eq x0 hg1 rfl
+    have hg2 : HasDerivAt (fun t => dhR * t + (1 - dhR) * p1mR) (dhR * 1) x0 :=
+      ((hasDerivAt_id x0).const_mul dhR).add_const ((1 - dhR) * p1mR)
+    have h2 : HasDerivAt (fun t => GKern (dhR * t + (1 - dhR) * p1mR))
+        (deriv GKern q1 * (dhR * 1)) x0 :=
+      (hasDerivAt_G_kern hq1_Ioo.1 hq1_Ioo.2).comp_of_eq x0 hg2 rfl
+    have h3 : HasDerivAt GKern (deriv GKern x0) x0 :=
+      hasDerivAt_G_kern (by linarith) (by linarith)
+    have h4 : HasDerivAt (fun _ : ℝ => GKern p1mR) 0 x0 := hasDerivAt_const x0 _
+    exact ((((h1.add h2).sub h3).sub h4).div_const (2 * dhR)).congr_deriv
+      (by unfold dFx0; ring)
+  have hdF_dir_mem : Bmem dF0Direct dFx0 :=
+    Bmem_div (Bmem_sub (Bmem_add (Bmem_mul (Bmem_sub Bmem_one hdh_mem) hgpPd_v)
+      (Bmem_mul hdh_mem hgpP1d_v)) hgp0_v) (Bmem_mul Bmem_two hdh_mem)
+  have hdF_mvt_mem : Bmem dF0Mvt dFx0 := by
+    have hlen : q0 - x0 = dhR * (p1mR - x0) := by unfold q0; ring
+    have hq0_gt : x0 < q0 := by linarith
+    have hGp_cont : ContinuousOn (deriv GKern) (Set.Icc x0 q0) := fun y hy =>
+      (hasDerivAt_G_d1 (by linarith [hy.1]) (by linarith [hy.2,
+        hq0_Ioo.2])).continuousAt.continuousWithinAt
+    obtain ⟨ξ0, hξ0, hslope⟩ := exists_hasDerivAt_eq_slope (deriv GKern) (deriv (deriv GKern))
+      hq0_gt hGp_cont (fun y hy => hasDerivAt_G_d1 (by linarith [hy.1]) (by linarith [hy.2,
+        hq0_Ioo.2]))
+    rw [hlen] at hslope
+    have hdiff : deriv GKern q0 - deriv GKern x0 =
+        deriv (deriv GKern) ξ0 * (dhR * (p1mR - x0)) := by
+      rw [hslope, div_mul_cancel₀ _ hdhx_pos.ne']
+    have heq : dFx0 = ((p1mR - x0) * deriv (deriv GKern) ξ0 + deriv GKern q1 - deriv GKern
+      q0) / 2 := by
+      unfold dFx0
+      have hnum : (1 - dhR) * deriv GKern q0 + dhR * deriv GKern q1 - deriv GKern x0 =
+          (deriv GKern q0 - deriv GKern x0) + dhR * (deriv GKern q1 - deriv GKern q0) := by
+            ring
+      rw [hnum, hdiff]; field_simp [hdh_pos.ne']; ring
+    rw [heq]
+    have hzIv_v : Bmem zIv (p1mR - x0) :=
+      Bmem_hull (Bmem_sub hp1a_mem hp0b_mem) (Bmem_sub hp1b_mem hp0a_mem)
+        ⟨(min_le_left _ _).trans (by linarith [hp1m_bds.1]),
+         (by linarith [hp1m_bds.2] : p1mR - x0 ≤ p1bR - p0aR).trans (le_max_right _ _)⟩
+    have hξ0_hull : Bmem (B.hull p0a pdHi) ξ0 :=
+      Bmem_hull hp0a_mem hpdHi_mem
+        ⟨(min_le_left _ _).trans (by linarith [hξ0.1]),
+         (by linarith [hξ0.2, hq0_le_pdHi] : ξ0 ≤ pdHiR).trans (le_max_right _ _)⟩
+    exact Bmem_div (Bmem_sub (Bmem_add (Bmem_mul hzIv_v
+      (hgpp0_mem ξ0 hξ0_hull (by linarith [hξ0.1]) (by linarith [hξ0.2, hq0_Ioo.2])))
+      hgpP1d_v) hgpPd_v) Bmem_two
+  have hdF0_v : Bmem dF0 dFx0 := hdF0_mem_of dFx0 hdF_mvt_mem hdF_dir_mem
+  set dPx0 := ds2 * (dFx0 * (SpR x0 p1mR + 2 * cLamR * FR x0 p1mR) +
+    FR x0 p1mR * ((1 - b.alR) * deriv GKern x0)) +
+    2 * b.muR * (shR x0 p1mR * (1 - deriv GKern x0 / (4 * cLReal)))
+  refine ⟨dPx0, ?_, ?_⟩
+  · have hdSp : HasDerivAt (fun t => SpR t p1mR) (0 + (1 - b.alR) * deriv GKern x0) x0 :=
+      (hasDerivAt_const x0 _).add ((hasDerivAt_G_kern (by linarith) (by linarith)).const_mul (1
+        - b.alR))
+    have hdT : HasDerivAt (fun t => TR t p1mR)
+        ((0 + (1 - b.alR) * deriv GKern x0) + cLamR * dFx0) x0 :=
+      hdSp.add (hdF_deriv.const_mul cLamR)
+    have hdsh : HasDerivAt (fun t => shR t p1mR)
+        (-(1 - deriv GKern x0 / (4 * cLReal))) x0 :=
+      ((hasDerivAt_const x0 (fShReal p1mR)).sub
+        ((hasDerivAt_id x0).sub
+          ((hasDerivAt_G_kern (by linarith) (by linarith)).div_const (4 *
+            cLReal)))).congr_deriv (by ring)
+    have hprod := (hdF_deriv.mul hdT).const_mul ds2
+    have hsq : HasDerivAt (fun t => (shR t p1mR) ^ 2)
+        (2 * (shR x0 p1mR) ^ (2 - 1) * (-(1 - deriv GKern x0 / (4 * cLReal)))) x0 :=
+      hdsh.pow 2
+    exact (hprod.sub (hsq.const_mul b.muR)).congr_deriv
+      (by simp only [Nat.reduceSub, pow_one]; unfold dPx0 TR; ring)
+  · have hdP0_v : Bmem dP0 dPx0 :=
+      Bmem_add (Bmem_mul hds2_mem (Bmem_add (Bmem_mul hdF0_v hft_v)
+        (Bmem_mul hfIv_v (Bmem_mul (Bmem_sub Bmem_one hal_mem) hgp0_v))))
+        (Bmem_mul (Bmem_mul Bmem_two hmu_mem)
+          (Bmem_mul hsh_v (Bmem_sub Bmem_one (Bmem_div hgp0_v Bmem_fourL))))
+    exact (hdP0M_spec _ hdP0_v).2
 
 private theorem centeredFirstDerivativeBound
     (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 : ℝ) (hal_mem : Bmem b.al.toB b.alR)
@@ -1075,97 +1371,195 @@ private theorem centeredFirstDerivativeBound
     hBoxEncl x0 p1mR hx0a hx0b hp1m_bds.1 hp1m_bds.2
   set q0 := (1 - dhR) * x0 + dhR * p1mR
   set q1 := dhR * x0 + (1 - dhR) * p1mR
-  have hq0_Ioo : 0 < q0 ∧ q0 < 1 :=
-    conv_in_Ioo x0 p1mR hdh_pos.le hdh_le1
-      ⟨by linarith, by linarith⟩ ⟨by linarith [hp1m_bds.1], by linarith [hp1m_bds.2]⟩
-  have hq1_Ioo : 0 < q1 ∧ q1 < 1 :=
-    conv_in_Ioo' x0 p1mR hdh_pos.le hdh_le1
-      ⟨by linarith, by linarith⟩ ⟨by linarith [hp1m_bds.1], by linarith [hp1m_bds.2]⟩
-  have hq0_le_pdHi : q0 ≤ pdHiR :=
-    (conv_mono hdh_pos.le hdh_le1 hx0b hp1m_bds.2).trans hpd_hi_val
-  have hdhx_pos : 0 < dhR * (p1mR - x0) := mul_pos hdh_pos (by linarith [hp1m_bds.1])
-  set dFx0 := ((1 - dhR) * deriv GKern q0 + dhR * deriv GKern q1 - deriv GKern x0) / (2 *
+  exact centeredFirstDerivativeBound_at b p0a p0b p1a p1b dlB dhB p0 p1 gpp0 dF0 pdHiR ds2
+    hds2_mem dP0M hdh_pos hal_mem hmu_mem hp0_box hp1_box hp0a_mem hp0b_mem hp1a_mem hp1b_mem
+    hdh_mem hpdHi_mem hgpp0_mem hdF0_mem_of hp_sep hp0a_pos hp1b_lt hdh_le1 hp1m_bds hpd_hi_val
+    hdP0M_spec x0 hx0a hx0b hfIv_v hft_v hsh_v hgp0_v hgpPd_v hgpP1d_v
+
+/-- The derivative bound in the second variable at one point, from the enclosures at that point. -/
+private theorem centeredSecondDerivativeBound_at (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B)
+    (p0 p1 : ℝ) (gpp1 dF1 : B) (ds2 : ℝ) (hds2_mem : Bmem (dOverS2Arb dlB) ds2) (p1dLoR dP1M : ℝ)
+      :
+    let alB : B := b.al.toB
+    let muB : B := b.mu.toB
+    let lamB : B := b.lam.toB
+    let p0aR : ℝ := p0a.lbOf
+    let p0bR : ℝ := p0b.ubOf
+    let p1aR : ℝ := p1a.lbOf
+    let p1bR : ℝ := p1b.ubOf
+    let dlR : ℝ := dlB.lbOf
+    let dhR : ℝ := dhB.ubOf
+    let cLam : B := bsel (dlB.exactEq B.zero) B.zero (lamB.mul dlB)
+    let ds2LoB : B := dOverS2Arb dlB
+    let zPt : B := p1a.sub p0b
+    let dHiPt : B := ((((GArb (p0b.add (dhB.mul zPt))).add (GArb (p1a.sub (dhB.mul zPt)))).sub
+                (GArb p0b)).sub
+            (GArb p1a)).div
+        B.two
+    let dOverD : B := dHiPt.lowerBall.div dhB
+    let zHiB : B := p1b.sub p0a
+    let zIv : B := zPt.hull zHiB
+    let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add (GArb (p1b.sub (dhB.mul zHiB)))).sub
+                (GArb p0a)).sub
+            (GArb p1b)).div
+        (B.two.mul dhB)
+    let fIv : B := dOverD.hull fHi.upperBall
+    let g0Iv : B := GValEncl p0a p0b
+    let g1Iv : B := GValEncl p1a p1b
+    let spIv : B := (alB.mul g1Iv).add ((B.one.sub alB).mul g0Iv)
+    let shIv : B := shEnclNonneg p0a p0b p1a p1b
+    let bPdLo : B := ((B.one.sub dhB).mul p0a).add (dhB.mul p1a)
+    let bPdHi : B := ((B.one.sub dhB).mul p0b).add (dhB.mul p1b)
+    let bP1dLo : B := (dhB.mul p0a).add ((B.one.sub dhB).mul p1a)
+    let bP1dHi : B := (dhB.mul p0b).add ((B.one.sub dhB).mul p1b)
+    let pdLo : B := bPdLo.lowerBall
+    let pdHi : B := bPdHi.upperBall
+    let p1dLo : B := bP1dLo.lowerBall
+    let p1dHi : B := bP1dHi.upperBall
+    let gpPd : B := GDerivSafe pdLo pdHi
+    let gpP1d : B := GDerivSafe p1dLo p1dHi
+    let gp1 : B := GDerivSafe p1a p1b
+    let dF1Direct : B := (((dhB.mul gpPd).add ((B.one.sub dhB).mul gpP1d)).sub gp1).div (B.two.mul
+      dhB)
+    let dF1Mvt : B := (((zIv.neg.mul gpp1).add gpPd).sub gpP1d).div B.two
+    let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv)
+    let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
+        ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))))
+    let cLamR : ℝ := if dlB.exactEq B.zero = true then (0 : ℝ) else b.lamR * dlR
+    let FR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦
+        (GKern (((1 : ℝ) - dhR) * x0 + dhR * x1) + GKern (dhR * x0 + ((1 : ℝ) - dhR) * x1) -
+              GKern x0 -
+            GKern x1) /
+          ((2 : ℝ) * dhR)
+    let SpR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ b.alR * GKern x1 + ((1 : ℝ) - b.alR) * GKern x0
+    let TR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ SpR x0 x1 + cLamR * FR x0 x1
+    let shR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ fShReal x1 - fShReal x0
+    let PR : ℝ → ℝ → ℝ := fun (x0 x1 : ℝ) ↦ ds2 * (FR x0 x1 * TR x0 x1) - b.muR * shR x0 x1 ^ (2 :
+      ℕ)
+    ∀ (_hal_mem : Bmem alB b.alR),
+    ∀ (_hmu_mem : Bmem muB b.muR),
+    ∀ (_hp0_box : p0aR ≤ p0 ∧ p0 ≤ p0bR),
+    ∀ (_hp1_box : p1aR ≤ p1 ∧ p1 ≤ p1bR),
+    ∀ (_hp0a_mem : Bmem p0a p0aR),
+    ∀ (_hp0b_mem : Bmem p0b p0bR),
+    ∀ (_hp1a_mem : Bmem p1a p1aR),
+    ∀ (_hp1b_mem : Bmem p1b p1bR),
+    ∀ (_hdh_mem : Bmem dhB dhR),
+    ∀ (_hgpp1_mem : ∀ (ξ : ℝ),
+          Bmem (p1dLo.hull p1b) ξ →
+            (0 : ℝ) < ξ → ξ < (1 : ℝ) → Bmem gpp1 (deriv (deriv GKern) ξ)),
+    ∀ (_hdF1_mem_of : ∀ (x : ℝ), Bmem dF1Mvt x → Bmem dF1Direct x → Bmem dF1 x),
+    ∀ (_hp_sep : p0bR < p1aR),
+    ∀ (_hp0a_pos : (0 : ℝ) < p0aR),
+    ∀ (_hp1b_lt : p1bR < (1 : ℝ)),
+    ∀ (_hdh_pos : (0 : ℝ) < dhR),
+    ∀ (_hdh_le1 : dhR ≤ (1 : ℝ)),
+    ∀ (_hp1d_lo_val : p1dLoR ≤ dhR * p0aR + ((1 : ℝ) - dhR) * p1aR),
+    ∀ (_hp1dLo_mem : Bmem p1dLo p1dLoR),
+    ∀ (_hdP1M_spec : ∀ (x : ℝ), Bmem dP1 x → (0 : ℝ) ≤ dP1M ∧ |x| ≤ dP1M),
+    ∀ (x1 : ℝ),
+    ∀ (_hx1a : p1aR ≤ x1),
+    ∀ (_hx1b : x1 ≤ p1bR),
+    ∀ (_hfIv_v : Bmem fIv (FR p0 x1)),
+    ∀ (_hft_v : Bmem ftFac (SpR p0 x1 + (2 : ℝ) * cLamR * FR p0 x1)),
+    ∀ (_hsh_v : Bmem shIv (shR p0 x1)),
+    ∀ (_hgp1_v : Bmem gp1 (deriv GKern x1)),
+    let q0 : ℝ := ((1 : ℝ) - dhR) * p0 + dhR * x1
+    ∀ (_hgpPd_v : Bmem gpPd (deriv GKern q0)),
+    let q1 : ℝ := dhR * p0 + ((1 : ℝ) - dhR) * x1
+    ∀ (_hgpP1d_v : Bmem gpP1d (deriv GKern q1)),
+    ∀ (_hq0_Ioo : (0 : ℝ) < q0 ∧ q0 < (1 : ℝ)),
+    ∀ (_hq1_Ioo : (0 : ℝ) < q1 ∧ q1 < (1 : ℝ)),
+    ∀ (_hp1dLo_le_q1 : p1dLoR ≤ q1),
+    ∃ (dPx1 : ℝ), HasDerivAt (fun (t : ℝ) ↦ PR p0 t) dPx1 x1 ∧ |dPx1| ≤ dP1M := by
+  intro alB muB lamB p0aR p0bR p1aR p1bR dlR dhR cLam ds2LoB zPt dHiPt dOverD zHiB zIv fHi fIv
+    g0Iv g1Iv spIv shIv bPdLo bPdHi bP1dLo bP1dHi pdLo pdHi p1dLo p1dHi gpPd gpP1d gp1 dF1Direct
+      dF1Mvt ftFac dP1 cLamR FR SpR TR shR PR hal_mem hmu_mem hp0_box hp1_box hp0a_mem hp0b_mem
+        hp1a_mem hp1b_mem hdh_mem hgpp1_mem hdF1_mem_of hp_sep hp0a_pos hp1b_lt hdh_pos hdh_le1
+          hp1d_lo_val hp1dLo_mem hdP1M_spec x1 hx1a hx1b hfIv_v hft_v hsh_v hgp1_v q0 hgpPd_v q1
+            hgpP1d_v hq0_Ioo hq1_Ioo hp1dLo_le_q1
+  have hdhx_pos : 0 < dhR * (x1 - p0) := mul_pos hdh_pos (by linarith [hp0_box.2])
+  set dFx1 := (dhR * deriv GKern q0 + (1 - dhR) * deriv GKern q1 - deriv GKern x1) / (2 *
     dhR)
-  have hdF_deriv : HasDerivAt (fun t => FR t p1mR) dFx0 x0 := by
-    have hg1 : HasDerivAt (fun t => (1 - dhR) * t + dhR * p1mR) ((1 - dhR) * 1) x0 :=
-      ((hasDerivAt_id x0).const_mul (1 - dhR)).add_const (dhR * p1mR)
-    have h1 : HasDerivAt (fun t => GKern ((1 - dhR) * t + dhR * p1mR))
-        (deriv GKern q0 * ((1 - dhR) * 1)) x0 :=
-      (hasDerivAt_G_kern hq0_Ioo.1 hq0_Ioo.2).comp_of_eq x0 hg1 rfl
-    have hg2 : HasDerivAt (fun t => dhR * t + (1 - dhR) * p1mR) (dhR * 1) x0 :=
-      ((hasDerivAt_id x0).const_mul dhR).add_const ((1 - dhR) * p1mR)
-    have h2 : HasDerivAt (fun t => GKern (dhR * t + (1 - dhR) * p1mR))
-        (deriv GKern q1 * (dhR * 1)) x0 :=
-      (hasDerivAt_G_kern hq1_Ioo.1 hq1_Ioo.2).comp_of_eq x0 hg2 rfl
-    have h3 : HasDerivAt GKern (deriv GKern x0) x0 :=
+  have hdF_deriv : HasDerivAt (fun t => FR p0 t) dFx1 x1 := by
+    have hg1 : HasDerivAt (fun t => (1 - dhR) * p0 + dhR * t) (0 + dhR * 1) x1 :=
+      (hasDerivAt_const x1 ((1 - dhR) * p0)).add ((hasDerivAt_id x1).const_mul dhR)
+    have h1 : HasDerivAt (fun t => GKern ((1 - dhR) * p0 + dhR * t))
+        (deriv GKern q0 * (0 + dhR * 1)) x1 :=
+      (hasDerivAt_G_kern hq0_Ioo.1 hq0_Ioo.2).comp_of_eq x1 hg1 rfl
+    have hg2 : HasDerivAt (fun t => dhR * p0 + (1 - dhR) * t) (0 + (1 - dhR) * 1) x1 :=
+      (hasDerivAt_const x1 (dhR * p0)).add ((hasDerivAt_id x1).const_mul (1 - dhR))
+    have h2 : HasDerivAt (fun t => GKern (dhR * p0 + (1 - dhR) * t))
+        (deriv GKern q1 * (0 + (1 - dhR) * 1)) x1 :=
+      (hasDerivAt_G_kern hq1_Ioo.1 hq1_Ioo.2).comp_of_eq x1 hg2 rfl
+    have h3 : HasDerivAt (fun _ : ℝ => GKern p0) 0 x1 := hasDerivAt_const x1 _
+    have h4 : HasDerivAt GKern (deriv GKern x1) x1 :=
       hasDerivAt_G_kern (by linarith) (by linarith)
-    have h4 : HasDerivAt (fun _ : ℝ => GKern p1mR) 0 x0 := hasDerivAt_const x0 _
     exact ((((h1.add h2).sub h3).sub h4).div_const (2 * dhR)).congr_deriv
-      (by unfold dFx0; ring)
-  have hdF_dir_mem : Bmem dF0Direct dFx0 :=
-    Bmem_div (Bmem_sub (Bmem_add (Bmem_mul (Bmem_sub Bmem_one hdh_mem) hgpPd_v)
-      (Bmem_mul hdh_mem hgpP1d_v)) hgp0_v) (Bmem_mul Bmem_two hdh_mem)
-  have hdF_mvt_mem : Bmem dF0Mvt dFx0 := by
-    have hlen : q0 - x0 = dhR * (p1mR - x0) := by unfold q0; ring
-    have hq0_gt : x0 < q0 := by linarith
-    have hGp_cont : ContinuousOn (deriv GKern) (Set.Icc x0 q0) := fun y hy =>
-      (hasDerivAt_G_d1 (by linarith [hy.1]) (by linarith [hy.2,
-        hq0_Ioo.2])).continuousAt.continuousWithinAt
-    obtain ⟨ξ0, hξ0, hslope⟩ := exists_hasDerivAt_eq_slope (deriv GKern) (deriv (deriv GKern))
-      hq0_gt hGp_cont (fun y hy => hasDerivAt_G_d1 (by linarith [hy.1]) (by linarith [hy.2,
-        hq0_Ioo.2]))
+      (by unfold dFx1; ring)
+  have hdF_dir_mem : Bmem dF1Direct dFx1 :=
+    Bmem_div (Bmem_sub (Bmem_add (Bmem_mul hdh_mem hgpPd_v)
+      (Bmem_mul (Bmem_sub Bmem_one hdh_mem) hgpP1d_v)) hgp1_v) (Bmem_mul Bmem_two hdh_mem)
+  have hdF_mvt_mem : Bmem dF1Mvt dFx1 := by
+    have hlen : x1 - q1 = dhR * (x1 - p0) := by unfold q1; ring
+    have hq1_lt : q1 < x1 := by linarith
+    have hGp_cont : ContinuousOn (deriv GKern) (Set.Icc q1 x1) := fun y hy =>
+      (hasDerivAt_G_d1 (by linarith [hy.1, hq1_Ioo.1]) (by linarith
+        [hy.2])).continuousAt.continuousWithinAt
+    obtain ⟨ξ1, hξ1, hslope⟩ := exists_hasDerivAt_eq_slope (deriv GKern) (deriv (deriv GKern))
+      hq1_lt hGp_cont (fun y hy => hasDerivAt_G_d1 (by linarith [hy.1, hq1_Ioo.1]) (by linarith
+        [hy.2]))
     rw [hlen] at hslope
-    have hdiff : deriv GKern q0 - deriv GKern x0 =
-        deriv (deriv GKern) ξ0 * (dhR * (p1mR - x0)) := by
+    have hdiff : deriv GKern x1 - deriv GKern q1 =
+        deriv (deriv GKern) ξ1 * (dhR * (x1 - p0)) := by
       rw [hslope, div_mul_cancel₀ _ hdhx_pos.ne']
-    have heq : dFx0 = ((p1mR - x0) * deriv (deriv GKern) ξ0 + deriv GKern q1 - deriv GKern
-      q0) / 2 := by
-      unfold dFx0
-      have hnum : (1 - dhR) * deriv GKern q0 + dhR * deriv GKern q1 - deriv GKern x0 =
-          (deriv GKern q0 - deriv GKern x0) + dhR * (deriv GKern q1 - deriv GKern q0) := by
-            ring
+    have heq : dFx1 = (-(x1 - p0) * deriv (deriv GKern) ξ1 + deriv GKern q0 - deriv GKern
+      q1) / 2 := by
+      unfold dFx1
+      have hnum : dhR * deriv GKern q0 + (1 - dhR) * deriv GKern q1 - deriv GKern x1 =
+          -(deriv GKern x1 - deriv GKern q1) + dhR * (deriv GKern q0 - deriv GKern q1) :=
+            by ring
       rw [hnum, hdiff]; field_simp [hdh_pos.ne']; ring
     rw [heq]
-    have hzIv_v : Bmem zIv (p1mR - x0) :=
+    have hzIv_v : Bmem zIv (x1 - p0) :=
       Bmem_hull (Bmem_sub hp1a_mem hp0b_mem) (Bmem_sub hp1b_mem hp0a_mem)
-        ⟨(min_le_left _ _).trans (by linarith [hp1m_bds.1]),
-         (by linarith [hp1m_bds.2] : p1mR - x0 ≤ p1bR - p0aR).trans (le_max_right _ _)⟩
-    have hξ0_hull : Bmem (B.hull p0a pdHi) ξ0 :=
-      Bmem_hull hp0a_mem hpdHi_mem
-        ⟨(min_le_left _ _).trans (by linarith [hξ0.1]),
-         (by linarith [hξ0.2, hq0_le_pdHi] : ξ0 ≤ pdHiR).trans (le_max_right _ _)⟩
-    exact Bmem_div (Bmem_sub (Bmem_add (Bmem_mul hzIv_v
-      (hgpp0_mem ξ0 hξ0_hull (by linarith [hξ0.1]) (by linarith [hξ0.2, hq0_Ioo.2])))
-      hgpP1d_v) hgpPd_v) Bmem_two
-  have hdF0_v : Bmem dF0 dFx0 := hdF0_mem_of dFx0 hdF_mvt_mem hdF_dir_mem
-  set dPx0 := ds2 * (dFx0 * (SpR x0 p1mR + 2 * cLamR * FR x0 p1mR) +
-    FR x0 p1mR * ((1 - b.alR) * deriv GKern x0)) +
-    2 * b.muR * (shR x0 p1mR * (1 - deriv GKern x0 / (4 * cLReal)))
-  refine ⟨dPx0, ?_, ?_⟩
-  · have hdSp : HasDerivAt (fun t => SpR t p1mR) (0 + (1 - b.alR) * deriv GKern x0) x0 :=
-      (hasDerivAt_const x0 _).add ((hasDerivAt_G_kern (by linarith) (by linarith)).const_mul (1
-        - b.alR))
-    have hdT : HasDerivAt (fun t => TR t p1mR)
-        ((0 + (1 - b.alR) * deriv GKern x0) + cLamR * dFx0) x0 :=
+        ⟨(min_le_left _ _).trans (by linarith [hp0_box.2]),
+         (by linarith [hp0_box.1] : x1 - p0 ≤ p1bR - p0aR).trans (le_max_right _ _)⟩
+    have hξ1_hull : Bmem (B.hull p1dLo p1b) ξ1 :=
+      Bmem_hull hp1dLo_mem hp1b_mem
+        ⟨(min_le_left _ _).trans (by linarith [hξ1.1, hp1dLo_le_q1]),
+         (by linarith [hξ1.2] : ξ1 ≤ p1bR).trans (le_max_right _ _)⟩
+    exact Bmem_div (Bmem_sub (Bmem_add (Bmem_mul (Bmem_neg hzIv_v)
+      (hgpp1_mem ξ1 hξ1_hull (by linarith [hξ1.1, hq1_Ioo.1]) (by linarith [hξ1.2])))
+      hgpPd_v) hgpP1d_v) Bmem_two
+  have hdF1_v : Bmem dF1 dFx1 := hdF1_mem_of dFx1 hdF_mvt_mem hdF_dir_mem
+  set dPx1 := ds2 * (dFx1 * (SpR p0 x1 + 2 * cLamR * FR p0 x1) +
+    FR p0 x1 * (b.alR * deriv GKern x1)) -
+    2 * b.muR * (shR p0 x1 * (1 - deriv GKern x1 / (4 * cLReal)))
+  refine ⟨dPx1, ?_, ?_⟩
+  · have hdSp : HasDerivAt (fun t => SpR p0 t) (b.alR * deriv GKern x1 + 0) x1 :=
+      ((hasDerivAt_G_kern (by linarith) (by linarith)).const_mul b.alR).add (hasDerivAt_const
+        x1 _)
+    have hdT : HasDerivAt (fun t => TR p0 t)
+        ((b.alR * deriv GKern x1 + 0) + cLamR * dFx1) x1 :=
       hdSp.add (hdF_deriv.const_mul cLamR)
-    have hdsh : HasDerivAt (fun t => shR t p1mR)
-        (-(1 - deriv GKern x0 / (4 * cLReal))) x0 :=
-      ((hasDerivAt_const x0 (fShReal p1mR)).sub
-        ((hasDerivAt_id x0).sub
-          ((hasDerivAt_G_kern (by linarith) (by linarith)).div_const (4 *
-            cLReal)))).congr_deriv (by ring)
+    have hdsh : HasDerivAt (fun t => shR p0 t)
+        (1 - deriv GKern x1 / (4 * cLReal)) x1 :=
+      (((hasDerivAt_id x1).sub
+        ((hasDerivAt_G_kern (by linarith) (by linarith)).div_const (4 * cLReal))).sub
+        (hasDerivAt_const x1 (fShReal p0))).congr_deriv (by ring)
     have hprod := (hdF_deriv.mul hdT).const_mul ds2
-    have hsq : HasDerivAt (fun t => (shR t p1mR) ^ 2)
-        (2 * (shR x0 p1mR) ^ (2 - 1) * (-(1 - deriv GKern x0 / (4 * cLReal)))) x0 :=
+    have hsq : HasDerivAt (fun t => (shR p0 t) ^ 2)
+        (2 * (shR p0 x1) ^ (2 - 1) * (1 - deriv GKern x1 / (4 * cLReal))) x1 :=
       hdsh.pow 2
     exact (hprod.sub (hsq.const_mul b.muR)).congr_deriv
-      (by simp only [Nat.reduceSub, pow_one]; unfold dPx0 TR; ring)
-  · have hdP0_v : Bmem dP0 dPx0 :=
-      Bmem_add (Bmem_mul hds2_mem (Bmem_add (Bmem_mul hdF0_v hft_v)
-        (Bmem_mul hfIv_v (Bmem_mul (Bmem_sub Bmem_one hal_mem) hgp0_v))))
+      (by simp only [Nat.reduceSub, pow_one]; unfold dPx1 TR; ring)
+  · have hdP1_v : Bmem dP1 dPx1 :=
+      Bmem_sub (Bmem_mul hds2_mem (Bmem_add (Bmem_mul hdF1_v hft_v)
+        (Bmem_mul hfIv_v (Bmem_mul hal_mem hgp1_v))))
         (Bmem_mul (Bmem_mul Bmem_two hmu_mem)
-          (Bmem_mul hsh_v (Bmem_sub Bmem_one (Bmem_div hgp0_v Bmem_fourL))))
-    exact (hdP0M_spec _ hdP0_v).2
+          (Bmem_mul hsh_v (Bmem_sub Bmem_one (Bmem_div hgp1_v Bmem_fourL))))
+    exact (hdP1M_spec _ hdP1_v).2
 
 private theorem centeredSecondDerivativeBound
     (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 : ℝ) (hal_mem : Bmem b.al.toB b.alR)
@@ -1325,88 +1719,11 @@ private theorem centeredSecondDerivativeBound
       ⟨by linarith [hp0_box.1], by linarith [hp0_box.2]⟩ ⟨by linarith, by linarith⟩
   have hp1dLo_le_q1 : p1dLoR ≤ q1 :=
     hp1d_lo_val.trans (conv_mono' hdh_pos.le hdh_le1 hp0_box.1 hx1a)
-  have hdhx_pos : 0 < dhR * (x1 - p0) := mul_pos hdh_pos (by linarith [hp0_box.2])
-  set dFx1 := (dhR * deriv GKern q0 + (1 - dhR) * deriv GKern q1 - deriv GKern x1) / (2 *
-    dhR)
-  have hdF_deriv : HasDerivAt (fun t => FR p0 t) dFx1 x1 := by
-    have hg1 : HasDerivAt (fun t => (1 - dhR) * p0 + dhR * t) (0 + dhR * 1) x1 :=
-      (hasDerivAt_const x1 ((1 - dhR) * p0)).add ((hasDerivAt_id x1).const_mul dhR)
-    have h1 : HasDerivAt (fun t => GKern ((1 - dhR) * p0 + dhR * t))
-        (deriv GKern q0 * (0 + dhR * 1)) x1 :=
-      (hasDerivAt_G_kern hq0_Ioo.1 hq0_Ioo.2).comp_of_eq x1 hg1 rfl
-    have hg2 : HasDerivAt (fun t => dhR * p0 + (1 - dhR) * t) (0 + (1 - dhR) * 1) x1 :=
-      (hasDerivAt_const x1 (dhR * p0)).add ((hasDerivAt_id x1).const_mul (1 - dhR))
-    have h2 : HasDerivAt (fun t => GKern (dhR * p0 + (1 - dhR) * t))
-        (deriv GKern q1 * (0 + (1 - dhR) * 1)) x1 :=
-      (hasDerivAt_G_kern hq1_Ioo.1 hq1_Ioo.2).comp_of_eq x1 hg2 rfl
-    have h3 : HasDerivAt (fun _ : ℝ => GKern p0) 0 x1 := hasDerivAt_const x1 _
-    have h4 : HasDerivAt GKern (deriv GKern x1) x1 :=
-      hasDerivAt_G_kern (by linarith) (by linarith)
-    exact ((((h1.add h2).sub h3).sub h4).div_const (2 * dhR)).congr_deriv
-      (by unfold dFx1; ring)
-  have hdF_dir_mem : Bmem dF1Direct dFx1 :=
-    Bmem_div (Bmem_sub (Bmem_add (Bmem_mul hdh_mem hgpPd_v)
-      (Bmem_mul (Bmem_sub Bmem_one hdh_mem) hgpP1d_v)) hgp1_v) (Bmem_mul Bmem_two hdh_mem)
-  have hdF_mvt_mem : Bmem dF1Mvt dFx1 := by
-    have hlen : x1 - q1 = dhR * (x1 - p0) := by unfold q1; ring
-    have hq1_lt : q1 < x1 := by linarith
-    have hGp_cont : ContinuousOn (deriv GKern) (Set.Icc q1 x1) := fun y hy =>
-      (hasDerivAt_G_d1 (by linarith [hy.1, hq1_Ioo.1]) (by linarith
-        [hy.2])).continuousAt.continuousWithinAt
-    obtain ⟨ξ1, hξ1, hslope⟩ := exists_hasDerivAt_eq_slope (deriv GKern) (deriv (deriv GKern))
-      hq1_lt hGp_cont (fun y hy => hasDerivAt_G_d1 (by linarith [hy.1, hq1_Ioo.1]) (by linarith
-        [hy.2]))
-    rw [hlen] at hslope
-    have hdiff : deriv GKern x1 - deriv GKern q1 =
-        deriv (deriv GKern) ξ1 * (dhR * (x1 - p0)) := by
-      rw [hslope, div_mul_cancel₀ _ hdhx_pos.ne']
-    have heq : dFx1 = (-(x1 - p0) * deriv (deriv GKern) ξ1 + deriv GKern q0 - deriv GKern
-      q1) / 2 := by
-      unfold dFx1
-      have hnum : dhR * deriv GKern q0 + (1 - dhR) * deriv GKern q1 - deriv GKern x1 =
-          -(deriv GKern x1 - deriv GKern q1) + dhR * (deriv GKern q0 - deriv GKern q1) :=
-            by ring
-      rw [hnum, hdiff]; field_simp [hdh_pos.ne']; ring
-    rw [heq]
-    have hzIv_v : Bmem zIv (x1 - p0) :=
-      Bmem_hull (Bmem_sub hp1a_mem hp0b_mem) (Bmem_sub hp1b_mem hp0a_mem)
-        ⟨(min_le_left _ _).trans (by linarith [hp0_box.2]),
-         (by linarith [hp0_box.1] : x1 - p0 ≤ p1bR - p0aR).trans (le_max_right _ _)⟩
-    have hξ1_hull : Bmem (B.hull p1dLo p1b) ξ1 :=
-      Bmem_hull hp1dLo_mem hp1b_mem
-        ⟨(min_le_left _ _).trans (by linarith [hξ1.1, hp1dLo_le_q1]),
-         (by linarith [hξ1.2] : ξ1 ≤ p1bR).trans (le_max_right _ _)⟩
-    exact Bmem_div (Bmem_sub (Bmem_add (Bmem_mul (Bmem_neg hzIv_v)
-      (hgpp1_mem ξ1 hξ1_hull (by linarith [hξ1.1, hq1_Ioo.1]) (by linarith [hξ1.2])))
-      hgpPd_v) hgpP1d_v) Bmem_two
-  have hdF1_v : Bmem dF1 dFx1 := hdF1_mem_of dFx1 hdF_mvt_mem hdF_dir_mem
-  set dPx1 := ds2 * (dFx1 * (SpR p0 x1 + 2 * cLamR * FR p0 x1) +
-    FR p0 x1 * (b.alR * deriv GKern x1)) -
-    2 * b.muR * (shR p0 x1 * (1 - deriv GKern x1 / (4 * cLReal)))
-  refine ⟨dPx1, ?_, ?_⟩
-  · have hdSp : HasDerivAt (fun t => SpR p0 t) (b.alR * deriv GKern x1 + 0) x1 :=
-      ((hasDerivAt_G_kern (by linarith) (by linarith)).const_mul b.alR).add (hasDerivAt_const
-        x1 _)
-    have hdT : HasDerivAt (fun t => TR p0 t)
-        ((b.alR * deriv GKern x1 + 0) + cLamR * dFx1) x1 :=
-      hdSp.add (hdF_deriv.const_mul cLamR)
-    have hdsh : HasDerivAt (fun t => shR p0 t)
-        (1 - deriv GKern x1 / (4 * cLReal)) x1 :=
-      (((hasDerivAt_id x1).sub
-        ((hasDerivAt_G_kern (by linarith) (by linarith)).div_const (4 * cLReal))).sub
-        (hasDerivAt_const x1 (fShReal p0))).congr_deriv (by ring)
-    have hprod := (hdF_deriv.mul hdT).const_mul ds2
-    have hsq : HasDerivAt (fun t => (shR p0 t) ^ 2)
-        (2 * (shR p0 x1) ^ (2 - 1) * (1 - deriv GKern x1 / (4 * cLReal))) x1 :=
-      hdsh.pow 2
-    exact (hprod.sub (hsq.const_mul b.muR)).congr_deriv
-      (by simp only [Nat.reduceSub, pow_one]; unfold dPx1 TR; ring)
-  · have hdP1_v : Bmem dP1 dPx1 :=
-      Bmem_sub (Bmem_mul hds2_mem (Bmem_add (Bmem_mul hdF1_v hft_v)
-        (Bmem_mul hfIv_v (Bmem_mul hal_mem hgp1_v))))
-        (Bmem_mul (Bmem_mul Bmem_two hmu_mem)
-          (Bmem_mul hsh_v (Bmem_sub Bmem_one (Bmem_div hgp1_v Bmem_fourL))))
-    exact (hdP1M_spec _ hdP1_v).2
+  exact centeredSecondDerivativeBound_at b p0a p0b p1a p1b dlB dhB p0 p1 gpp1 dF1 ds2 hds2_mem
+    p1dLoR dP1M hal_mem hmu_mem hp0_box hp1_box hp0a_mem hp0b_mem hp1a_mem hp1b_mem hdh_mem
+    hgpp1_mem hdF1_mem_of hp_sep hp0a_pos hp1b_lt hdh_pos hdh_le1 hp1d_lo_val hp1dLo_mem
+    hdP1M_spec x1 hx1a hx1b hfIv_v hft_v hsh_v hgp1_v hgpPd_v hgpP1d_v hq0_Ioo hq1_Ioo
+    hp1dLo_le_q1
 
 private theorem offDiagonalLeafComparison (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B)
     (p0 p1 d : ℝ) (hd0 : 0 < d) (hp01 : p0 ≤ p1) (hD : LeafDBounds dlB dhB d) :
@@ -1561,6 +1878,70 @@ private theorem offDiagonalLeafComparison (b : BandSpec) (p0a p0b p1a p1b dlB dh
       b.muR * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 := by ring
   have hrhs : ((d / (sReal d) ^ 2) * (DTwoPt p0 p1 d / d)) *
       (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d) * (sReal d) ^ 2 =
+      DTwoPt p0 p1 d * (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d) := by
+    field_simp [hs_pos.ne', hd0.ne']
+  rwa [hlhs, hrhs] at hmul
+
+/-- The two-point inequality follows once the centered value, computed with a slope `F` which is at
+most the exact difference quotient, is positive. -/
+private theorem twoPtIneq_of_centeredValue_pos (b : BandSpec) (dlB dhB : B)
+    (p0 p1 d F ds2 cLamR : ℝ) (hd0 : 0 < d) (hD : LeafDBounds dlB dhB d) (hmu0 : 0 < b.muR)
+    (hlam0 : 0 < b.lamR) (hs_pos : 0 < sReal d) (hds2_nn : 0 ≤ ds2)
+    (hds2_le : ds2 ≤ d / sReal d ^ 2)
+    (hcLamR_def : cLamR = if dlB.exactEq B.zero = true then 0 else b.lamR * dlB.lbOf)
+    (hP_pos : 0 < ds2 * (F * (b.alR * GKern p1 + (1 - b.alR) * GKern p0 + cLamR * F)) -
+      b.muR * (fShReal p1 - fShReal p0) ^ 2)
+    (hF_pos : 0 < F) (hF_le : F ≤ DTwoPt p0 p1 d / d) :
+    TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
+  have hD_pos : 0 < DTwoPt p0 p1 d := by
+    have := mul_lt_mul_of_pos_right hF_pos hd0
+    have hmul := mul_le_mul_of_nonneg_right hF_le hd0.le
+    rw [div_mul_cancel₀ _ hd0.ne'] at hmul
+    linarith
+  refine ⟨hD_pos.le, ?_⟩
+  have hcLam_le : cLamR * F ≤ b.lamR * DTwoPt p0 p1 d := by
+    rw [hcLamR_def]
+    split_ifs
+    · rw [zero_mul]; positivity
+    · by_cases hdl0 : 0 ≤ dlB.lbOf
+      · have h1 : b.lamR * dlB.lbOf ≤ b.lamR * d := mul_le_mul_of_nonneg_left hD.dl_le_d hlam0.le
+        have h2 : (b.lamR * dlB.lbOf) * F ≤ (b.lamR * d) * (DTwoPt p0 p1 d / d) :=
+          mul_le_mul h1 hF_le hF_pos.le (by positivity)
+        have eq : (b.lamR * d) * (DTwoPt p0 p1 d / d) = b.lamR * DTwoPt p0 p1 d := by
+          field_simp [hd0.ne']
+        rwa [eq] at h2
+      · push Not at hdl0
+        have hneg : (b.lamR * dlB.lbOf) * F < 0 :=
+          mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hlam0 hdl0) hF_pos
+        linarith [mul_pos hlam0 hD_pos]
+  set T : ℝ := b.alR * GKern p1 + (1 - b.alR) * GKern p0 + cLamR * F with hT
+  have hT_le : T ≤ SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d := by
+    unfold SpairTwoPt; linarith
+  have hprod_pos : 0 < ds2 * (F * T) := by
+    have : 0 ≤ b.muR * (fShReal p1 - fShReal p0) ^ 2 := by positivity
+    linarith
+  have hT_nn : 0 ≤ T := by
+    by_contra hneg
+    push Not at hneg
+    have : ds2 * (F * T) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos hds2_nn (mul_nonpos_of_nonneg_of_nonpos hF_pos.le hneg.le)
+    linarith
+  have hupper : ds2 * (F * T) ≤
+      (d / (sReal d) ^ 2) * ((DTwoPt p0 p1 d / d) *
+        (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d)) :=
+    mul_le_mul hds2_le (mul_le_mul hF_le hT_le hT_nn (by positivity))
+      (mul_nonneg hF_pos.le hT_nn) (by positivity)
+  have hsh_eq : fShReal p1 - fShReal p0 = shTwoPt p0 p1 := rfl
+  have h1 : b.muR * (shTwoPt p0 p1) ^ 2 ≤
+      (d / (sReal d) ^ 2) * ((DTwoPt p0 p1 d / d) *
+        (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d)) := by
+    rw [hsh_eq] at hP_pos
+    linarith
+  have hmul := mul_le_mul_of_nonneg_right h1 (sq_nonneg (sReal d))
+  have hlhs : b.muR * (shTwoPt p0 p1) ^ 2 * (sReal d) ^ 2 =
+      b.muR * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 := by ring
+  have hrhs : (d / (sReal d) ^ 2) * ((DTwoPt p0 p1 d / d) *
+      (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d)) * (sReal d) ^ 2 =
       DTwoPt p0 p1 d * (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d) := by
     field_simp [hs_pos.ne', hd0.ne']
   rwa [hlhs, hrhs] at hmul
@@ -1751,59 +2132,38 @@ private theorem centeredLeafFinalComparison
     rw [hFR_eq_D]
     exact D_twoPt_div_d_anti_one (by linarith [hp0_box.1]) hp01 (by linarith [hp1_box.2])
       hd0 hD.d_le_dh hdh_le1
-  have hD_pos : 0 < DTwoPt p0 p1 d := by
-    have := mul_lt_mul_of_pos_right hF_pos hd0
-    have hmul := mul_le_mul_of_nonneg_right hF_le hd0.le
-    rw [div_mul_cancel₀ _ hd0.ne'] at hmul
-    linarith
-  refine ⟨hD_pos.le, ?_⟩
-  have hcLam_le : cLamR * FR p0 p1 ≤ b.lamR * DTwoPt p0 p1 d := by
-    rw [hcLamR_def]
-    split_ifs
-    · rw [zero_mul]; positivity
-    · by_cases hdl0 : 0 ≤ dlR
-      · have h1 : b.lamR * dlR ≤ b.lamR * d := mul_le_mul_of_nonneg_left hD.dl_le_d hlam0.le
-        have h2 : (b.lamR * dlR) * FR p0 p1 ≤ (b.lamR * d) * (DTwoPt p0 p1 d / d) :=
-          mul_le_mul h1 hF_le hF_pos.le (by positivity)
-        have eq : (b.lamR * d) * (DTwoPt p0 p1 d / d) = b.lamR * DTwoPt p0 p1 d := by
-          field_simp [hd0.ne']
-        rwa [eq] at h2
-      · push Not at hdl0
-        have hneg : (b.lamR * dlR) * FR p0 p1 < 0 :=
-          mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hlam0 hdl0) hF_pos
-        linarith [mul_pos hlam0 hD_pos]
-  have hT_le : TR p0 p1 ≤ SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d := by
-    unfold TR SpR SpairTwoPt; linarith
-  have hprod_pos : 0 < ds2 * (FR p0 p1 * TR p0 p1) := by
-    unfold PR at hP_pos
-    have : 0 ≤ b.muR * (shR p0 p1) ^ 2 := by positivity
-    linarith
-  have hT_nn : 0 ≤ TR p0 p1 := by
-    by_contra hneg
-    push Not at hneg
-    have : ds2 * (FR p0 p1 * TR p0 p1) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos hds2_nn (mul_nonpos_of_nonneg_of_nonpos hF_pos.le hneg.le)
-    linarith
-  have hupper : ds2 * (FR p0 p1 * TR p0 p1) ≤
-      (d / (sReal d) ^ 2) * ((DTwoPt p0 p1 d / d) *
-        (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d)) :=
-    mul_le_mul hds2_le (mul_le_mul hF_le hT_le hT_nn (by positivity))
-      (mul_nonneg hF_pos.le hT_nn) (by positivity)
-  have hsh_eq : shR p0 p1 = shTwoPt p0 p1 := rfl
-  have h1 : b.muR * (shTwoPt p0 p1) ^ 2 ≤
-      (d / (sReal d) ^ 2) * ((DTwoPt p0 p1 d / d) *
-        (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d)) := by
-    unfold PR at hP_pos
-    rw [hsh_eq] at hP_pos
-    linarith
-  have hmul := mul_le_mul_of_nonneg_right h1 (sq_nonneg (sReal d))
-  have hlhs : b.muR * (shTwoPt p0 p1) ^ 2 * (sReal d) ^ 2 =
-      b.muR * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 := by ring
-  have hrhs : (d / (sReal d) ^ 2) * ((DTwoPt p0 p1 d / d) *
-      (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d)) * (sReal d) ^ 2 =
-      DTwoPt p0 p1 d * (SpairTwoPt b.alR p0 p1 + b.lamR * DTwoPt p0 p1 d) := by
-    field_simp [hs_pos.ne', hd0.ne']
-  rwa [hlhs, hrhs] at hmul
+  exact twoPtIneq_of_centeredValue_pos b dlB dhB p0 p1 d (FR p0 p1) ds2 cLamR hd0 hD hmu0 hlam0
+    hs_pos hds2_nn hds2_le hcLamR_def hP_pos hF_pos hF_le
+
+/-- The enclosure `dHiPt` contains the two-point difference at the inner corner. -/
+private theorem centeredDHiPt_mem {p0b p1a dhB : B} (hp0b_mem : Bmem p0b p0b.ubOf)
+    (hp1a_mem : Bmem p1a p1a.lbOf) (hdh_mem : Bmem dhB dhB.ubOf) (hdh0 : 0 ≤ dhB.ubOf)
+    (hdh1 : dhB.ubOf ≤ 1) (hp0b0 : 0 ≤ p0b.ubOf) (hp0b1 : p0b.ubOf ≤ 1) (hp1a0 : 0 ≤ p1a.lbOf)
+    (hp1a1 : p1a.lbOf ≤ 1) :
+    Bmem (centeredDHiPt p0b p1a dhB) (DTwoPt p0b.ubOf p1a.lbOf dhB.ubOf) := by
+  have hz := Bmem_sub hp1a_mem hp0b_mem
+  have hst := step_in_Icc p0b.ubOf p1a.lbOf hdh0 hdh1 ⟨hp0b0, hp0b1⟩ ⟨hp1a0, hp1a1⟩
+  have hq0 := Bmem_GArb (Bmem_add hp0b_mem (Bmem_mul hdh_mem hz)) hst.1.1 hst.1.2
+  have hq1 := Bmem_GArb (Bmem_sub hp1a_mem (Bmem_mul hdh_mem hz)) hst.2.1 hst.2.2
+  exact Bmem_div (Bmem_sub (Bmem_sub (Bmem_add hq0 hq1) (Bmem_GArb hp0b_mem hp0b0 hp0b1))
+    (Bmem_GArb hp1a_mem hp1a0 hp1a1)) Bmem_two
+
+/-- The enclosure `fHi` contains the difference quotient at the outer corner. -/
+private theorem centeredFHi_mem {p0a p1b dhB : B} (hp0a_mem : Bmem p0a p0a.lbOf)
+    (hp1b_mem : Bmem p1b p1b.ubOf) (hdh_mem : Bmem dhB dhB.ubOf) (hdh_pos : 0 < dhB.ubOf)
+    (hdh1 : dhB.ubOf ≤ 1) (hp0a0 : 0 ≤ p0a.lbOf) (hp0a1 : p0a.lbOf ≤ 1) (hp1b0 : 0 ≤ p1b.ubOf)
+    (hp1b1 : p1b.ubOf ≤ 1) :
+    Bmem (centeredFHi p0a p1b dhB) (DTwoPt p0a.lbOf p1b.ubOf dhB.ubOf / dhB.ubOf) := by
+  have hz := Bmem_sub hp1b_mem hp0a_mem
+  have hst := step_in_Icc p0a.lbOf p1b.ubOf hdh_pos.le hdh1 ⟨hp0a0, hp0a1⟩ ⟨hp1b0, hp1b1⟩
+  have hq0 := Bmem_GArb (Bmem_add hp0a_mem (Bmem_mul hdh_mem hz)) hst.1.1 hst.1.2
+  have hq1 := Bmem_GArb (Bmem_sub hp1b_mem (Bmem_mul hdh_mem hz)) hst.2.1 hst.2.2
+  have eq : (GKern (p0a.lbOf + dhB.ubOf * (p1b.ubOf - p0a.lbOf)) +
+      GKern (p1b.ubOf - dhB.ubOf * (p1b.ubOf - p0a.lbOf)) - GKern p0a.lbOf - GKern p1b.ubOf) /
+      (2 * dhB.ubOf) = DTwoPt p0a.lbOf p1b.ubOf dhB.ubOf / dhB.ubOf := by
+    unfold DTwoPt; field_simp [hdh_pos.ne']
+  exact eq ▸ Bmem_div (Bmem_sub (Bmem_sub (Bmem_add hq0 hq1) (Bmem_GArb hp0a_mem hp0a0 hp0a1))
+    (Bmem_GArb hp1b_mem hp1b0 hp1b1)) (Bmem_mul Bmem_two hdh_mem)
 
 private theorem centeredBoxValueAndDerivativeBounds
     (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B) (p0 p1 d : ℝ) (hd0 : 0 < d) (hp01 : p0 ≤ p1)
@@ -1868,8 +2228,6 @@ private theorem centeredBoxValueAndDerivativeBounds
   let dhR : ℝ := dhB.ubOf
   let p0m : B := p0a.midPt p0b
   let p1m : B := p1a.midPt p1b
-  let h0 : B := (p0b.sub p0m).max (p0m.sub p0a)
-  let h1 : B := (p1b.sub p1m).max (p1m.sub p1a)
   let zm : B := p1m.sub p0m
   let g0m : B := GArb p0m
   let g1m : B := GArb p1m
@@ -1890,7 +2248,6 @@ private theorem centeredBoxValueAndDerivativeBounds
     B.two
   let dOverD : B := dHiPt.lowerBall.div dhB
   let zHiB : B := p1b.sub p0a
-  let zIv : B := zPt.hull zHiB
   let fHi : B := ((((GArb (p0a.add (dhB.mul zHiB))).add
                 (GArb (p1b.sub (dhB.mul zHiB)))).sub
             (GArb p0a)).sub
@@ -1913,18 +2270,7 @@ private theorem centeredBoxValueAndDerivativeBounds
   let gpP1d : B := GDerivSafe p1dLo p1dHi
   let gp0 : B := GDerivSafe p0a p0b
   let gp1 : B := GDerivSafe p1a p1b
-  let dF0Direct : B := ((((B.one.sub dhB).mul gpPd).add (dhB.mul gpP1d)).sub gp0).div
-    (B.two.mul dhB)
-  let dF1Direct : B := (((dhB.mul gpPd).add ((B.one.sub dhB).mul gpP1d)).sub gp1).div
-    (B.two.mul dhB)
-  let dF0Mvt : B := (((zIv.mul gpp0).add gpP1d).sub gpPd).div B.two
-  let dF1Mvt : B := (((zIv.neg.mul gpp1).add gpPd).sub gpP1d).div B.two
   let ftFac : B := spIv.add ((B.two.mul cLam).mul fIv)
-  let dP0 : B := (ds2LoB.mul ((dF0.mul ftFac).add (fIv.mul ((B.one.sub alB).mul gp0)))).add
-    ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp0.div fourL))))
-  let dP1 : B := (ds2LoB.mul ((dF1.mul ftFac).add (fIv.mul (alB.mul gp1)))).sub
-    ((B.two.mul muB).mul (shIv.mul (B.one.sub (gp1.div fourL))))
-  let rad : B := (dP0.absMax.mul h0).add (dP1.absMax.mul h1)
   let p0mR : ℝ := p0m.mid
   let p1mR : ℝ := p1m.mid
   let h0R : ℝ := max (p0bR - p0mR) (p0mR - p0aR)
@@ -1932,15 +2278,6 @@ private theorem centeredBoxValueAndDerivativeBounds
   change p0aR ≤ p0 ∧ p0 ≤ p0bR at hp0_box
   change p1aR ≤ p1 ∧ p1 ≤ p1bR at hp1_box
   change dOverD.pos = true at hdOverD_posB
-  change ∀ (ξ : ℝ),
-    Bmem (p0a.hull pdHi) ξ →
-      0 < ξ → ξ < 1 → Bmem gpp0 (deriv (deriv GKern) ξ) at hgpp0_mem
-  change ∀ (ξ : ℝ),
-    Bmem (p1dLo.hull p1b) ξ →
-      0 < ξ → ξ < 1 → Bmem gpp1 (deriv (deriv GKern) ξ) at hgpp1_mem
-  change ∀ (x : ℝ), Bmem dF0Mvt x → Bmem dF0Direct x → Bmem dF0 x at hdF0_mem_of
-  change ∀ (x : ℝ), Bmem dF1Mvt x → Bmem dF1Direct x → Bmem dF1 x at hdF1_mem_of
-  change (pm.lowerBall.sub rad).pos = true at hSubPos
   change p0bR < p1aR at hp_sep
   change 0 < p0aR at hp0a_pos
   change p1bR < 1 at hp1b_lt
@@ -1954,11 +2291,6 @@ private theorem centeredBoxValueAndDerivativeBounds
   change p1dLoR ≤ dhR * p0aR + (1 - dhR) * p1aR at hp1d_lo_val
   change (1 - dhR) * p0bR + dhR * p1bR ≤ pdHiR at hpd_hi_val
   change dhR * p0bR + (1 - dhR) * p1bR ≤ p1dHiR at hp1d_hi_val
-  change ∀ (x : ℝ), Bmem dHiPt x → dHiLo ≤ x at hdHiLo_le
-  change ∀ (x : ℝ), Bmem fHi x → x ≤ fHiUb at hfHiUb_ge
-  change ∀ (x : ℝ), Bmem pm x → pmLo ≤ x at hpmLo_le
-  change ∀ (x : ℝ), Bmem dP0 x → 0 ≤ dP0M ∧ |x| ≤ dP0M at hdP0M_spec
-  change ∀ (x : ℝ), Bmem dP1 x → 0 ≤ dP1M ∧ |x| ≤ dP1M at hdP1M_spec
   -- Real centered-form functions `FR, SpR, TR, shR, PR` on `[p0aR, p0bR] × [p1aR, p1bR]`
   set cLamR : ℝ := if B.exactEq dlB B.zero then 0 else b.lamR * dlR with hcLamR_def
   have hcLam_mem : Bmem cLam cLamR := by
@@ -1988,44 +2320,17 @@ private theorem centeredBoxValueAndDerivativeBounds
       hp1_box hdh_mem hp_sep hp0a_pos hp1b_lt hdh_pos hdh_le1 ds2 hds2_mem hp0m_mem hp1m_mem
       hp0m_bds hp1m_bds hcLam_mem
   -- Corner enclosures `dOverD` and `fHi` for `fIv`
-  have hdHiPt_mem : Bmem dHiPt (DTwoPt p0bR p1aR dhR) := by
-    have hzPt_mem : Bmem zPt (p1aR - p0bR) := Bmem_sub hp1a_mem hp0b_mem
-    have hst := step_in_Icc p0bR p1aR hdh_pos.le hdh_le1
-      ⟨by linarith [hp0_box.1, hp0_box.2], by linarith [hp1_box.1, hp1_box.2]⟩
-      ⟨by linarith [hp0_box.1, hp0_box.2], by linarith [hp1_box.1, hp1_box.2]⟩
-    have hq0_mem : Bmem (GArb (B.add p0b (B.mul dhB zPt))) (GKern (p0bR + dhR * (p1aR - p0bR)))
-      :=
-      Bmem_GArb (Bmem_add hp0b_mem (Bmem_mul hdh_mem hzPt_mem)) hst.1.1 hst.1.2
-    have hq1_mem : Bmem (GArb (B.sub p1a (B.mul dhB zPt))) (GKern (p1aR - dhR * (p1aR - p0bR)))
-      :=
-      Bmem_GArb (Bmem_sub hp1a_mem (Bmem_mul hdh_mem hzPt_mem)) hst.2.1 hst.2.2
-    exact Bmem_div (Bmem_sub (Bmem_sub (Bmem_add hq0_mem hq1_mem)
-      (Bmem_GArb hp0b_mem (by linarith [hp0_box.1, hp0_box.2]) (by linarith [hp1_box.1,
-        hp1_box.2])))
-      (Bmem_GArb hp1a_mem (by linarith [hp0_box.1, hp0_box.2]) (by linarith [hp1_box.1,
-        hp1_box.2]))) Bmem_two
+  have hdHiPt_mem : Bmem dHiPt (DTwoPt p0bR p1aR dhR) :=
+    centeredDHiPt_mem hp0b_mem hp1a_mem hdh_mem hdh_pos.le hdh_le1
+      (by linarith [hp0_box.1, hp0_box.2]) (by linarith [hp1_box.1, hp1_box.2])
+      (by linarith [hp0_box.1, hp0_box.2]) (by linarith [hp1_box.1, hp1_box.2])
   set dOverDR := dHiLo / dhR
   have hdOverD_mem : Bmem dOverD dOverDR := Bmem_div hdHiLo_mem hdh_mem
   have hdOverD_pos : 0 < dOverDR := B.pos_sound hdOverD_posB hdOverD_mem
   have hdHiPt_lb : dHiLo ≤ DTwoPt p0bR p1aR dhR := hdHiLo_le _ hdHiPt_mem
-  have hfHi_mem : Bmem fHi (DTwoPt p0aR p1bR dhR / dhR) := by
-    have hzHi_mem : Bmem zHiB (p1bR - p0aR) := Bmem_sub hp1b_mem hp0a_mem
-    have hst := step_in_Icc p0aR p1bR hdh_pos.le hdh_le1
-      ⟨hp0a_pos.le, by linarith [hp0_box.1, hp0_box.2]⟩
-      ⟨by linarith [hp1_box.1, hp1_box.2], hp1b_lt.le⟩
-    have hq0_mem : Bmem (GArb (B.add p0a (B.mul dhB zHiB))) (GKern (p0aR + dhR * (p1bR - p0aR)))
-      :=
-      Bmem_GArb (Bmem_add hp0a_mem (Bmem_mul hdh_mem hzHi_mem)) hst.1.1 hst.1.2
-    have hq1_mem : Bmem (GArb (B.sub p1b (B.mul dhB zHiB))) (GKern (p1bR - dhR * (p1bR - p0aR)))
-      :=
-      Bmem_GArb (Bmem_sub hp1b_mem (Bmem_mul hdh_mem hzHi_mem)) hst.2.1 hst.2.2
-    have eq : (GKern (p0aR + dhR * (p1bR - p0aR)) + GKern (p1bR - dhR * (p1bR - p0aR)) -
-        GKern p0aR - GKern p1bR) / (2 * dhR) = DTwoPt p0aR p1bR dhR / dhR := by
-      unfold DTwoPt; field_simp [hdh_pos.ne']
-    exact eq ▸ Bmem_div (Bmem_sub (Bmem_sub (Bmem_add hq0_mem hq1_mem)
-      (Bmem_GArb hp0a_mem hp0a_pos.le (by linarith [hp0_box.1, hp0_box.2])))
-      (Bmem_GArb hp1b_mem (by linarith [hp1_box.1, hp1_box.2]) hp1b_lt.le))
-      (Bmem_mul Bmem_two hdh_mem)
+  have hfHi_mem : Bmem fHi (DTwoPt p0aR p1bR dhR / dhR) :=
+    centeredFHi_mem hp0a_mem hp1b_mem hdh_mem hdh_pos hdh_le1 hp0a_pos.le
+      (by linarith [hp0_box.1, hp0_box.2]) (by linarith [hp1_box.1, hp1_box.2]) hp1b_lt.le
   have hfHi_ub : DTwoPt p0aR p1bR dhR / dhR ≤ fHiUb := hfHiUb_ge _ hfHi_mem
   -- Uniform enclosures over `(x0, x1) ∈ [p0aR, p0bR] × [p1aR, p1bR]`
   have hBoxEncl : ∀ x0 x1, p0aR ≤ x0 → x0 ≤ p0bR → p1aR ≤ x1 → x1 ≤ p1bR →

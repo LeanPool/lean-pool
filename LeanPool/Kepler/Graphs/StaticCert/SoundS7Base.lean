@@ -1429,6 +1429,34 @@ private theorem sqvS7_degrees_of_finite_weight (t q r5 r6 : ℕ)
   by_contra hgt
   simp [Nat.blt_eq.mpr (show 6 < t + q + (r5 + r6) by omega)] at hbl
 
+/-- The open vertex weight is at most the linear lower bound given by the known faces. -/
+private theorem minVWeightS7Open_le_linear (eff t q r5 r6 minDeg q' r5' r6' : ℕ)
+    (hq : q ≤ q') (hr5 : r5 ≤ r5') (hr6 : r6 ≤ r6') (hdeg_lt : t + q + r5 + r6 < minDeg)
+    (hexc : 0 < r5 + r6 → minDeg ≤ 6) (hqM : eff ≤ 3 → q' = q) (hr5M : eff ≤ 4 → r5' = r5)
+    (hr6M : eff ≤ 5 → r6' = r6) (hm4 : minDeg ≤ 4)
+    (h200 : ¬(r5 = 2 ∧ r6 = 0 ∧ q = 0 ∧ minDeg = 4)) :
+    minVWeightS7Open eff t q r5 r6 minDeg ≤
+      2058 * q + 4819 * r5 + 7120 * r6 + if r5 = 0 ∧ r6 = 0 then 4819 else 0 := by
+  match r5, r6, q with
+  | 0,0,0 | 0,0,1 | 0,0,2 | 0,0,3 =>
+    norm_num [minVWeightS7Open, minVWeightTQFast]
+    repeat (first | omega | split)
+  | 0,0,4|1,0,3|0,1,3|2,0,2 => exfalso; omega
+  | 1,0,0|1,0,1|1,0,2|0,1,0|0,1,1|0,1,2|2,0,1|1,1,0|1,1,1|0,2,0|3,0,0 =>
+    simp only [minVWeightS7Open, Nat.ble_eq, Nat.beq_eq, Bool.and_eq_true, true_and,
+      and_true]
+    repeat (first | omega | split)
+  | 2,0,0 =>
+    have h3 : minDeg ≤ 3 := by
+      by_contra hgt
+      exact h200 ⟨rfl,rfl,rfl,by omega⟩
+    simp only [minVWeightS7Open, Nat.ble_eq.mpr h3, ↓reduceIte]
+    omega
+  | 0,_+3,_ => simp only [minVWeightS7Open]; omega
+  | 0,0,_+5|1,0,_+4|0,1,_+4 => exfalso; omega
+  | 2,0,_+3|1,1,_+2|0,2,_+1|3,0,_+1|_+4,_,_|2,_+1,_|3,_+1,_|1,_+2,_ =>
+    simp [minVWeightS7Open]; omega
+
 private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : ℕ)
     (ht : t ≤ t') (hq : q ≤ q') (hr5 : r5 ≤ r5') (hr6 : r6 ≤ r6') (hr5b : r5' ≤ 3) (hr6b : r6' ≤ 2)
     (hdeg_lt : t + q + r5 + r6 < minDeg)
@@ -1507,25 +1535,8 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
             · simp [minVWeightS7Open, show Nat.ble 4 3 = false from rfl]; omega
           · have hopen_lin : minVWeightS7Open eff t q r5 r6 minDeg ≤ 2058 * q + 4819 * r5 + 7120 *
             r6 + (if r5 = 0 ∧ r6 = 0 then 4819 else 0) := by
-              match r5, r6, q with
-              | 0,0,0 | 0,0,1 | 0,0,2 | 0,0,3 =>
-                norm_num [minVWeightS7Open, minVWeightTQFast]
-                repeat (first | omega | split)
-              | 0,0,4|1,0,3|0,1,3|2,0,2 => exfalso; omega
-              | 1,0,0|1,0,1|1,0,2|0,1,0|0,1,1|0,1,2|2,0,1|1,1,0|1,1,1|0,2,0|3,0,0 =>
-                simp only [minVWeightS7Open, Nat.ble_eq, Nat.beq_eq, Bool.and_eq_true, true_and,
-                  and_true]
-                repeat (first | omega | split)
-              | 2,0,0 =>
-                have h3 : minDeg ≤ 3 := by
-                  by_contra hgt
-                  exact h200 ⟨rfl,rfl,rfl,by omega⟩
-                simp only [minVWeightS7Open, Nat.ble_eq.mpr h3, ↓reduceIte]
-                omega
-              | 0,_+3,_ => simp only [minVWeightS7Open]; omega
-              | 0,0,_+5|1,0,_+4|0,1,_+4 => exfalso; omega
-              | 2,0,_+3|1,1,_+2|0,2,_+1|3,0,_+1|_+4,_,_|2,_+1,_|3,_+1,_|1,_+2,_ =>
-                simp [minVWeightS7Open]; omega
+              exact minVWeightS7Open_le_linear eff t q r5 r6 minDeg q' r5' r6' hq hr5
+                hr6 hdeg_lt hexc hqM hr5M hr6M hm4 h200
             have hgap : 2058 * q + 4819 * r5 + 7120 * r6 + (if r5 = 0 ∧ r6 = 0 then 4819 else 0) ≤
               2058 * q' + 4819 * r5' + 7120 * r6' := by by_cases h00 : r5 = 0 ∧ r6 = 0 <;> simp
               [h00] <;> omega

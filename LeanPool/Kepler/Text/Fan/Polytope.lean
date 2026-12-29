@@ -391,7 +391,7 @@ theorem mem_rint_iff {s : Set V3} {x : V3} :
   · rintro ⟨hxmem, ε, hε, hsub⟩
     have hxaff : x ∈ (affineSpan ℝ s : Set V3) := subset_affineSpan ℝ s hxmem
     exact mem_intrinsicInterior.2 ⟨⟨x, hxaff⟩, mem_interior.2
-      ⟨Metric.ball (⟨x, hxaff⟩ : ↥(affineSpan ℝ s)) ε, fun w hw => hsub ⟨hw, w.2⟩,
+      ⟨Metric.ball (⟨x, hxaff⟩ : ↥(affineSpan ℝ s)) ε, fun w hw => hsub ⟨hw, w.property⟩,
         Metric.isOpen_ball, Metric.mem_ball_self hε⟩, rfl⟩
 
 theorem PolytopeInternal.affineSpan_lineq {s : Set V3} {p p' q : V3}
@@ -673,8 +673,8 @@ theorem RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT {s : Set V3} {F : Set (Set V3)}
     set O : Set V3 := ⋂ h : F, {y : V3 | a h ⬝ᵥ y < b h}
     have hOopen : IsOpen O := isOpen_iInter_of_finite fun _ =>
       isOpen_lt (continuous_const.dotProduct (PiLp.continuous_ofLp 2 _)) continuous_const
-    obtain ⟨δ, hδ0, hballδ⟩ := Metric.isOpen_iff.1 hOopen x (Set.mem_iInter.2 fun h => hstrict h.1
-      h.2)
+    obtain ⟨δ, hδ0, hballδ⟩ := Metric.isOpen_iff.1 hOopen x (Set.mem_iInter.2 fun h => hstrict h.val
+      h.property)
     refine mem_rint_iff.2 ⟨hxmem, δ, hδ0, fun y hy => hs ▸ ⟨hy.2, fun i hi => ?_⟩⟩
     rw [(hFprop i hi).2]
     have hyi : a i ⬝ᵥ y < b i := Set.mem_iInter.1 (hballδ (Metric.mem_ball.2 hy.1)) ⟨i, hi⟩
@@ -881,10 +881,10 @@ private theorem vectorSpan_slice {s : Set V3} {F : Set (Set V3)}
   · intro w hw
     obtain ⟨hwW, hwK⟩ := Submodule.mem_inf.1 hw
     have hwK'' : a h ⬝ᵥ w = 0 := LinearMap.mem_ker.1 hwK
-    set O : Set V3 := ⋂ i : F, {y : V3 | a i.1 ⬝ᵥ y < b i.1 ∨ i.1 = h}
+    set O : Set V3 := ⋂ i : F, {y : V3 | a i.val ⬝ᵥ y < b i.val ∨ i.val = h}
     have hOopen : IsOpen O := isOpen_iInter_of_finite fun i => isOpen_lt_dot_or _ _ _
     have hx0O : x0 ∈ O := Set.mem_iInter.2 fun i =>
-      if hih : i.1 = h then Or.inr hih else Or.inl (hx0st i.1 i.2 hih)
+      if hih : i.val = h then Or.inr hih else Or.inl (hx0st i.val i.property hih)
     obtain ⟨ε, hε0, hballO⟩ := Metric.isOpen_iff.1 hOopen x0 hx0O
     set t := ε / (2 * (‖w‖ + 1))
     have ht0 : 0 < t := div_pos hε0 (by positivity)
@@ -1069,11 +1069,12 @@ theorem FACE_OF_POLYHEDRON_EXPLICIT {s : Set V3} {F : Set (Set V3)}
   have hfaceI : FaceOf (⋂₀ I') s := faceOf_sInter I' hIfin
     (by rintro _ ⟨h, hHF, rfl, -⟩; exact FACE_OF_POLYHEDRON_SLICE a b hF hs hFprop hmin h hHF) hIne
   have hxmI' : x ∈ ⋂₀ I' := by rintro _ ⟨_, _, rfl, hxT⟩; exact hxT
-  set O : Set V3 := ⋂ i : F, {p : V3 | a i.1 ⬝ᵥ p < b i.1 ∨ a i.1 ⬝ᵥ x = b i.1}
+  set O : Set V3 := ⋂ i : F, {p : V3 | a i.val ⬝ᵥ p < b i.val ∨ a i.val ⬝ᵥ x = b i.val}
   have hOopen : IsOpen O := isOpen_iInter_of_finite fun i => isOpen_lt_dot_or _ _ _
   have hxO : x ∈ O := Set.mem_iInter.2 fun i =>
-    if hih : a i.1 ⬝ᵥ x = b i.1 then Or.inr hih
-    else Or.inl (lt_of_le_of_ne (mem_hF_le hFprop i.2 (Set.mem_sInter.1 (hs ▸ hxs).2 i.1 i.2)) hih)
+    if hih : a i.val ⬝ᵥ x = b i.val then Or.inr hih
+    else Or.inl (lt_of_le_of_ne (mem_hF_le hFprop i.property (Set.mem_sInter.1 (hs ▸
+        hxs).2 i.val i.property)) hih)
   obtain ⟨ε', hε0', hballO⟩ := Metric.isOpen_iff.1 hOopen x hxO
   have hxmI'rint : x ∈ intrinsicInterior ℝ (⋂₀ I') := by
     refine mem_rint_iff.2 ⟨hxmI', ε', hε0', fun y ⟨hyb, hyaff⟩ => ?_⟩
