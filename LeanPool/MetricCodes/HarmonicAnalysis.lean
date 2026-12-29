@@ -986,26 +986,26 @@ theorem coeff_pderiv (n : ℕ) (i : Fin n) (a : MultiIndex n)
         MvPolynomial.coeff_monomial,
         MvPolynomial.coeff_monomial]
       by_cases hb : b i = 0
-      · have hne : b ≠ a + Finsupp.single i 1 := by
+      · have hne : a + Finsupp.single i 1 ≠ b := by
           intro heq
-          have hi := congrArg (fun d : MultiIndex n => d i) heq
+          have hi := congrArg (fun d : MultiIndex n => d i) heq.symm
           simp only [hb, FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same, Nat.right_eq_add,
             Nat.add_eq_zero_iff, one_ne_zero, and_false] at hi
         simp only [hb, CharP.cast_eq_zero, mul_zero, ite_self, Nat.cast_add, Nat.cast_one, hne,
           ↓reduceIte]
-      · by_cases hba : b - Finsupp.single i 1 = a
+      · by_cases hba : a = b - Finsupp.single i 1
         · have hshift : b = a + Finsupp.single i 1 := by
             have hcancel := Finsupp.sub_add_single_one_cancel hb
-            rw [hba] at hcancel
+            rw [← hba] at hcancel
             exact hcancel.symm
           subst b
           simp only [add_tsub_cancel_right, ↓reduceIte, FunLike.coe_add, Pi.add_apply,
             Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
           ring
-        · have hne : b ≠ a + Finsupp.single i 1 := by
+        · have hne : a + Finsupp.single i 1 ≠ b := by
             intro heq
             apply hba
-            rw [heq]
+            rw [← heq]
             ext j
             by_cases hji : j = i
             · subst j
@@ -1153,7 +1153,7 @@ theorem polynomialInner_smul_right (n : ℕ) (c : ℝ)
     (p q : MvPolynomial (Fin n) ℝ) :
     polynomialInner n p (c • q) = c * polynomialInner n p q := by
   unfold polynomialInner
-  simp only [MvPolynomial.sum_def, MvPolynomial.coeff_smul,
+  simp only [MvPolynomial.sum_def, AddMonoidAlgebra.coeff_smul_apply,
     smul_eq_mul]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -1311,7 +1311,7 @@ def coefficientEmbedding (n m : ℕ) :
       c *
         (Real.sqrt (multiFactorial (a : MultiIndex n)) *
           (p : MvPolynomial (Fin n) ℝ).coeff (a : MultiIndex n))
-    rw [MvPolynomial.coeff_smul]
+    rw [AddMonoidAlgebra.coeff_smul_apply]
     change
       Real.sqrt (multiFactorial (a : MultiIndex n)) *
         (c * (p : MvPolynomial (Fin n) ℝ).coeff (a : MultiIndex n)) =
@@ -8932,7 +8932,7 @@ open HarmonicCoordinateOperators
 def harmonicDegreeCastLinearMap
     (n r s : ℕ) (h : r = s) :
     HarmonicSpace n r →ₗ[ℝ] HarmonicSpace n s where
-  toFun p := ⟨p.1, by simpa only [mem_harmonicHomogeneousSubmodule, h] using p.property⟩
+  toFun p := ⟨p.val, by simpa only [mem_harmonicHomogeneousSubmodule, h] using p.property⟩
   map_add' p q := by
     apply Subtype.ext
     rfl
