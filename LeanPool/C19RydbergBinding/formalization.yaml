@@ -32,3 +32,14 @@ related_formalizations:
 status:
   sorry_count: 0
   sorry_in_definitions: 0
+  main_results:
+  - declaration: Rydberg.Quiet.quiet_point_source_live_binding
+automation:
+  methods:
+  - method: other
+  notes: >-
+    G. D. Partin directed the mathematical investigation and reviewed its scope.
+    AI assistants produced the Lean implementation and its downstream port.
+review:
+  status: self-assessed
+  notes: The contributor reviewed the scope of the result. Lean Pool review is pending.
