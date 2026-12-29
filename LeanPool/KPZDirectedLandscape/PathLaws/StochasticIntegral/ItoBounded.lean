@@ -30,20 +30,20 @@ theorem integrable_sq_of_bounded_continuous_adapted
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ}
     {T : ℝ≥0} {P : Measure Ω} [IsProbabilityMeasure P]
     (H : Set.Iic T → Ω → ℝ)
-    (hadapted : ∀ u, Measurable[ℱ u.1] (H u))
+    (hadapted : ∀ u, Measurable[ℱ u.val] (H u))
     (hcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => H u ω))
     (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C) :
     Integrable (fun z : ℝ≥0 × Ω =>
       if hz : z.1 ≤ T then (H ⟨z.1, hz⟩ z.2) ^ 2 else 0)
         (timeProbabilityMeasure T P) := by
   let K := fun v ω => if hv : v ≤ T then H ⟨v, hv⟩ ω else 0
-  have hKu (u : Set.Iic T) : K u.1 = H u := by
+  have hKu (u : Set.Iic T) : K u.val = H u := by
     funext ω
     dsimp only [K]
     split
     · rfl
     · rename_i hu
-      exact (hu u.2).elim
+      exact (hu u.property).elim
   have hK : IsContinuousAdaptedOn ℱ T P K := by
     constructor
     · intro u
@@ -84,12 +84,12 @@ theorem exists_integral_of_bounded_continuous_adapted
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
     {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι) (H : Iic T → Ω → ℝ)
-    (ha : ∀ u, Measurable[ℱ u.1] (H u))
+    (ha : ∀ u, Measurable[ℱ u.val] (H u))
     (hc : ∀ᵐ ω ∂P, Continuous (fun u => H u ω))
     (C : ℝ) (hC : 0 ≤ C) (hb : ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C) :
     ∃ (f : elementaryIntegralDomain ℱ T P) (I : Iic T → Ω → ℝ),
       (∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-        f.1 z = H ⟨z.1, hz⟩ z.2) ∧
+        f.val z = H ⟨z.1, hz⟩ z.2) ∧
       IsContinuousBrownianIntegral hB i f I := by
   have : IsProbabilityMeasure P := hB.probability
   -- Construct the L² input first, then take its continuous integral.
@@ -120,22 +120,22 @@ theorem C12Function.ito_terminal_bounded
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u, Measurable[ℱ u.val] (A u))
     (F : C12Function ι T) (C D : ℝ) (hC : 0 ≤ C) (hD : 0 ≤ D)
     (hgrad : ∀ u x, ‖F.gradient u x‖ ≤ C)
     (hhess : ∀ u x, ‖spatialHessian
-      ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x‖ ≤ D)
+      ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x‖ ≤ D)
     (f : ι → elementaryIntegralDomain ℱ T P)
     (I : ι → Set.Iic T → Ω → ℝ)
     (hf : ∀ i, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      (f i).1 z = F.gradient ⟨z.1, hz⟩ (B ⟨z.1, hz⟩ z.2 + A ⟨z.1, hz⟩ z.2)
+      (f i).val z = F.gradient ⟨z.1, hz⟩ (B ⟨z.1, hz⟩ z.2 + A ⟨z.1, hz⟩ z.2)
         (EuclideanSpace.single i 1))
     (hI : ∀ i, IsContinuousBrownianIntegral hB i (f i) (I i)) :
     let X := fun u ω => B u ω + A u ω
     ∀ᵐ ω ∂P, ∃ hvar : BoundedVariationOn (fun u => A u ω) Set.univ,
       hvar.vectorMeasure.Integrable (fun u => F.gradient u (X u ω)) ∧
       Integrable (fun u => F.generator a u (X u ω)) (occupationTimeMeasure T) ∧
-      F.toFun (T : ℝ) (X ⟨T, le_rfl⟩ ω) - F.toFun 0 (X ⟨0, T.2⟩ ω) =
+      F.toFun (T : ℝ) (X ⟨T, le_rfl⟩ ω) - F.toFun 0 (X ⟨0, T.val_nonneg⟩ ω) =
         (∑ i, I i ⟨T, le_rfl⟩ ω) +
         (∫ᵛ v, F.gradient v (X v ω)
           ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hvar.vectorMeasure]) +
@@ -145,17 +145,17 @@ theorem C12Function.ito_terminal_bounded
   let X := fun u ω => B u ω + A u ω
   let L := fun u ω => F.gradient u (X u ω)
   let H := fun u ω => spatialHessian
-    ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u (X u ω)
-  have hXm u : Measurable[ℱ u.1] (X u) := (hB.adapted u).add (hAadapted u)
+    ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u (X u ω)
+  have hXm u : Measurable[ℱ u.val] (X u) := (hB.adapted u).add (hAadapted u)
   have hXm' u : Measurable (X u) := (hXm u).mono (ℱ.le _) le_rfl
   have hBm u : Measurable (B u) := (hB.adapted u).mono (ℱ.le _) le_rfl
-  have hLa u : Measurable[ℱ u.1] (L u) := by
+  have hLa u : Measurable[ℱ u.val] (L u) := by
     have hc : Continuous (fun x => F.gradient u x) :=
       F.continuous_gradient.comp (continuous_const.prodMk continuous_id)
     exact hc.measurable.comp (hXm u)
-  have hHa u : Measurable[ℱ u.1] (H u) := by
+  have hHa u : Measurable[ℱ u.val] (H u) := by
     have hc : Continuous (fun x => spatialHessian
-        ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x) :=
+        ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x) :=
       F.spatialC2.2.comp (continuous_const.prodMk continuous_id)
     exact hc.measurable.comp (hXm u)
   have hXc : ∀ᵐ ω ∂P, Continuous (fun u => X u ω) := by
@@ -200,7 +200,7 @@ theorem C12Function.ito_terminal_bounded
     (Filter.Eventually.of_forall (fun ω u => hhess u (X u ω))) p hp
   -- P15 supplies the actual Taylor remainder, without a substitute bound.
   have hR := hB.tendsto_sum_abs_spatialTaylorRemainder_provider p hp A hA
-    (fun u => F.toFun (u.1 : ℝ)) F.spatialC2
+    (fun u => F.toFun (u.val : ℝ)) F.spatialC2
   -- Extract one subsequence on which all stochastic limits hold pathwise.
   obtain ⟨r, hr, hSr⟩ := hS.exists_seq_tendsto_ae
   obtain ⟨q, hq, hQq⟩ := (hQ.2.comp hr.tendsto_atTop).exists_seq_tendsto_ae
@@ -224,14 +224,14 @@ theorem C12Function.ito_terminal_bounded
     (fun u => B u ω) (fun u => A u ω) hbc hac hvar
     (fun u => H u ω) D (fun u => hhess u (X u ω))
   let R := fun n => ∑ k : Fin (ps n).count, spatialTaylorRemainder
-    ⟨fun u : Set.Iic T => F.toFun (u.1 : ℝ), F.spatialC2⟩
+    ⟨fun u : Set.Iic T => F.toFun (u.val : ℝ), F.spatialC2⟩
     ((ps n).point k.castSucc) (X ((ps n).point k.castSucc) ω)
     (X ((ps n).point k.succ) ω - X ((ps n).point k.castSucc) ω)
   have hr' : Tendsto R atTop (𝓝 0) := by
     apply squeeze_zero_norm (fun n => (norm_sum_le _ _).trans (le_refl _))
     exact hrω
   have hgen : Integrable (fun u => F.generator a u (X u ω)) (occupationTimeMeasure T) := by
-    change Integrable (fun u => F.timeDeriv (u.1 : ℝ) (X u ω) +
+    change Integrable (fun u => F.timeDeriv (u.val : ℝ) (X u ω) +
       (1 / 2 : ℝ) * ∑ i, ∑ j, a i j * H u ω (EuclideanSpace.single i 1)
         (EuclideanSpace.single j 1)) _
     exact ht.1.add (hqi.const_mul _)
@@ -240,8 +240,8 @@ theorem C12Function.ito_terminal_bounded
   -- The exact Taylor telescope combines the stochastic and deterministic sums.
   have htotal (n : ℕ) :
       (∑ k : Fin (ps n).count,
-        (F.toFun (((ps n).point k.succ).1 : ℝ) (X ((ps n).point k.succ) ω) -
-          F.toFun (((ps n).point k.castSucc).1 : ℝ) (X ((ps n).point k.succ) ω))) +
+        (F.toFun (((ps n).point k.succ).val : ℝ) (X ((ps n).point k.succ) ω) -
+          F.toFun (((ps n).point k.castSucc).val : ℝ) (X ((ps n).point k.succ) ω))) +
       (S (N n) ω + ∑ k : Fin (ps n).count, L ((ps n).point k.castSucc) ω
         (A ((ps n).point k.succ) ω - A ((ps n).point k.castSucc) ω)) +
       (1 / 2 : ℝ) * (Q (N n) ω + ∑ k : Fin (ps n).count,
@@ -251,7 +251,7 @@ theorem C12Function.ito_terminal_bounded
         H ((ps n).point k.castSucc) ω
           (B ((ps n).point k.succ) ω - B ((ps n).point k.castSucc) ω)
           (B ((ps n).point k.succ) ω - B ((ps n).point k.castSucc) ω))) + R n =
-      F.toFun (T : ℝ) (X ⟨T, le_rfl⟩ ω) - F.toFun 0 (X ⟨0, T.2⟩ ω) := by
+      F.toFun (T : ℝ) (X ⟨T, le_rfl⟩ ω) - F.toFun 0 (X ⟨0, T.val_nonneg⟩ ω) := by
     rw [F.partition_telescope (ps n) (fun u => X u ω)]
     have hScoord : S (N n) ω = ∑ k : Fin (ps n).count,
         L ((ps n).point k.castSucc) ω
@@ -292,7 +292,7 @@ theorem C12Function.ito_terminal_bounded
     tendsto_const_nhds
   rw [add_zero, add_zero] at hequal
   have hgi : (∫ u, F.generator a u (X u ω) ∂occupationTimeMeasure T) =
-      (∫ u, F.timeDeriv (u.1 : ℝ) (X u ω) ∂occupationTimeMeasure T) +
+      (∫ u, F.timeDeriv (u.val : ℝ) (X u ω) ∂occupationTimeMeasure T) +
       (1 / 2 : ℝ) * (∫ u, ∑ i, ∑ j, a i j * H u ω (EuclideanSpace.single i 1)
         (EuclideanSpace.single j 1) ∂occupationTimeMeasure T) := by
     exact (integral_add ht.1 (hqi.const_mul _)).trans
@@ -309,8 +309,8 @@ theorem C12Function.continuous_generator
   have hH := F.spatialC2.2
   have ht := F.continuous_timeDeriv
   change Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-    F.timeDeriv (z.1.1 : ℝ) z.2 + (1 / 2 : ℝ) * ∑ i, ∑ j,
-      a i j * (fderiv ℝ (fderiv ℝ (F.toFun (z.1.1 : ℝ))) z.2)
+    F.timeDeriv (z.1.val : ℝ) z.2 + (1 / 2 : ℝ) * ∑ i, ∑ j,
+      a i j * (fderiv ℝ (fderiv ℝ (F.toFun (z.1.val : ℝ))) z.2)
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1))
   fun_prop
 
@@ -324,42 +324,42 @@ theorem C12Function.ito_endpoint_bounded
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u, Measurable[ℱ u.val] (A u))
     (F : C12Function ι T) (C D : ℝ) (hC : 0 ≤ C) (hD : 0 ≤ D)
     (hgrad : ∀ u x, ‖F.gradient u x‖ ≤ C)
     (hhess : ∀ u x, ‖spatialHessian
-      ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x‖ ≤ D)
+      ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x‖ ≤ D)
     (f : ι → elementaryIntegralDomain ℱ T P)
     (I : ι → Set.Iic T → Ω → ℝ)
     (hf : ∀ i, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      (f i).1 z = F.gradient ⟨z.1, hz⟩ (B ⟨z.1, hz⟩ z.2 + A ⟨z.1, hz⟩ z.2)
+      (f i).val z = F.gradient ⟨z.1, hz⟩ (B ⟨z.1, hz⟩ z.2 + A ⟨z.1, hz⟩ z.2)
         (EuclideanSpace.single i 1))
     (hI : ∀ i, IsContinuousBrownianIntegral hB i (f i) (I i)) (u : Set.Iic T) :
     let X := fun u ω => B u ω + A u ω
     ∀ᵐ ω ∂P, ∃ hvar : BoundedVariationOn (fun u => A u ω) Set.univ,
       hvar.vectorMeasure.Integrable (fun u => F.gradient u (X u ω)) ∧
       Integrable (fun u => F.generator a u (X u ω)) (occupationTimeMeasure T) ∧
-      F.toFun (u.1 : ℝ) (X u ω) - F.toFun 0 (X ⟨0, T.2⟩ ω) =
+      F.toFun (u.val : ℝ) (X u ω) - F.toFun 0 (X ⟨0, T.val_nonneg⟩ ω) =
         (∑ i, I i u ω) +
         (∫ᵛ v in Set.Iic u, F.gradient v (X v ω)
           ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hvar.vectorMeasure]) +
         ∫ v in Set.Iic u, F.generator a v (X v ω) ∂occupationTimeMeasure T := by
   have : IsProbabilityMeasure P := hB.probability
-  let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
+  let inc := fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)
   have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
-  let A' := fun v : Set.Iic u.1 => A (inc v)
+  let A' := fun v : Set.Iic u.val => A (inc v)
   have hA' : IsContinuousFiniteVariationProcess A' P := by
     refine ⟨fun v => hA.1 (inc v), ?_, ?_⟩
     · exact hA.2.1.mono (fun ω hc => hc.comp hi)
     · exact hA.2.2.mono (fun ω hv => boundedVariation_restrictHorizon hv u)
-  have hf' i : ∀ᵐ z ∂timeProbabilityMeasure u.1 P, ∀ hz : z.1 ≤ u.1,
-      (restrictClosedElementaryDomain u (f i)).1 z =
+  have hf' i : ∀ᵐ z ∂timeProbabilityMeasure u.val P, ∀ hz : z.1 ≤ u.val,
+      (restrictClosedElementaryDomain u (f i)).val z =
         (F.restrictHorizon u).gradient ⟨z.1, hz⟩
           (B (inc ⟨z.1, hz⟩) z.2 + A' ⟨z.1, hz⟩ z.2) (EuclideanSpace.single i 1) := by
     filter_upwards [restrictElementaryDomain_ae u (f i),
-      ae_mono (timeProbabilityMeasure_mono (P := P) u.2) (hf i)] with z hz hfz
-    exact fun hzu => hz.trans (hfz (hzu.trans u.2))
-  have hu := (F.restrictHorizon u).ito_terminal_bounded (hB.restrict_provider u.2) A' hA'
+      ae_mono (timeProbabilityMeasure_mono (P := P) u.property) (hf i)] with z hz hfz
+    exact fun hzu => hz.trans (hfz (hzu.trans u.property))
+  have hu := (F.restrictHorizon u).ito_terminal_bounded (hB.restrict_provider u.property) A' hA'
     (fun v => hAadapted (inc v)) C D hC hD (fun v x => hgrad (inc v) x)
     (fun v x => hhess (inc v) x) (fun i => restrictClosedElementaryDomain u (f i))
     (fun i v ω => I i (inc v) ω) hf' (fun i => (hI i).restrictHorizon u)
@@ -386,15 +386,15 @@ theorem C12Function.ito_all_endpoints_bounded
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u, Measurable[ℱ u.val] (A u))
     (F : C12Function ι T) (C D : ℝ) (hC : 0 ≤ C) (hD : 0 ≤ D)
     (hgrad : ∀ u x, ‖F.gradient u x‖ ≤ C)
     (hhess : ∀ u x, ‖spatialHessian
-      ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x‖ ≤ D)
+      ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x‖ ≤ D)
     (f : ι → elementaryIntegralDomain ℱ T P)
     (I : ι → Set.Iic T → Ω → ℝ)
     (hf : ∀ i, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      (f i).1 z = F.gradient ⟨z.1, hz⟩ (B ⟨z.1, hz⟩ z.2 + A ⟨z.1, hz⟩ z.2)
+      (f i).val z = F.gradient ⟨z.1, hz⟩ (B ⟨z.1, hz⟩ z.2 + A ⟨z.1, hz⟩ z.2)
         (EuclideanSpace.single i 1))
     (hI : ∀ i, IsContinuousBrownianIntegral hB i (f i) (I i)) :
     let X := fun u ω => B u ω + A u ω
@@ -402,7 +402,7 @@ theorem C12Function.ito_all_endpoints_bounded
       hvar.vectorMeasure.Integrable (fun u => F.gradient u (X u ω)) ∧
       Integrable (fun u => F.generator a u (X u ω)) (occupationTimeMeasure T) ∧
       ∀ s u : Set.Iic T, s ≤ u →
-        F.toFun (u.1 : ℝ) (X u ω) - F.toFun (s.1 : ℝ) (X s ω) =
+        F.toFun (u.val : ℝ) (X u ω) - F.toFun (s.val : ℝ) (X s ω) =
           (∑ i, (I i u ω - I i s ω)) +
           (∫ᵛ v in Set.Ioc s u, F.gradient v (X v ω)
             ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hvar.vectorMeasure]) +
@@ -420,11 +420,12 @@ theorem C12Function.ito_all_endpoints_bounded
   have hgc : Continuous g := (F.continuous_generator a).comp (continuous_id.prodMk (hbc.add hac))
   have hs := continuous_stieltjes_cumulative hv hac L hLc
   have ht := continuous_time_cumulative g hgc
-  have hall : ∀ u : Set.Iic T, F.toFun (u.1 : ℝ) (X u) - F.toFun 0 (X ⟨0, T.2⟩) =
+  have hall : ∀ u : Set.Iic T, F.toFun (u.val : ℝ) (X u) - F.toFun 0 (X ⟨0, T.val_nonneg⟩) =
       (∑ i, I i u ω) +
       (∫ᵛ v in Set.Iic u, L v ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hv.vectorMeasure]) +
       ∫ v in Set.Iic u, g v ∂occupationTimeMeasure T := by
-    have hleft : Continuous (fun u => F.toFun (u.1 : ℝ) (X u) - F.toFun 0 (X ⟨0, T.2⟩)) :=
+    have hleft : Continuous (fun u => F.toFun (u.val : ℝ) (X u) - F.toFun 0 (X ⟨0,
+        T.val_nonneg⟩)) :=
       (F.continuous.comp (continuous_id.prodMk (hbc.add hac))).sub continuous_const
     have hright : Continuous (fun u => (∑ i, I i u ω) +
         (∫ᵛ v in Set.Iic u, L v ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hv.vectorMeasure]) +
@@ -460,11 +461,11 @@ theorem C12Function.exists_ito_all_endpoints_bounded
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u, Measurable[ℱ u.val] (A u))
     (F : C12Function ι T) (C D : ℝ) (hC : 0 ≤ C) (hD : 0 ≤ D)
     (hgrad : ∀ u x, ‖F.gradient u x‖ ≤ C)
     (hhess : ∀ u x, ‖spatialHessian
-      ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x‖ ≤ D) :
+      ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x‖ ≤ D) :
     let X := fun u ω => B u ω + A u ω
     ∃ I : ι → Set.Iic T → Ω → ℝ,
       (∀ i, IsLocalBrownianIntegral hB i
@@ -473,7 +474,7 @@ theorem C12Function.exists_ito_all_endpoints_bounded
         hvar.vectorMeasure.Integrable (fun u => F.gradient u (X u ω)) ∧
         Integrable (fun u => F.generator a u (X u ω)) (occupationTimeMeasure T) ∧
         ∀ s u : Set.Iic T, s ≤ u →
-          F.toFun (u.1 : ℝ) (X u ω) - F.toFun (s.1 : ℝ) (X s ω) =
+          F.toFun (u.val : ℝ) (X u ω) - F.toFun (s.val : ℝ) (X s ω) =
             (∑ i, (I i u ω - I i s ω)) +
             (∫ᵛ v in Set.Ioc s u, F.gradient v (X v ω)
               ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hvar.vectorMeasure]) +
@@ -483,10 +484,10 @@ theorem C12Function.exists_ito_all_endpoints_bounded
   have : IsProbabilityMeasure P := hB.probability
   let X := fun u ω => B u ω + A u ω
   let H := fun i u ω => F.gradient u (X u ω) (EuclideanSpace.single i 1)
-  have hXm u : Measurable[ℱ u.1] (X u) := (hB.adapted u).add (hAadapted u)
-  have hLm u : Measurable[ℱ u.1] (fun ω => F.gradient u (X u ω)) :=
+  have hXm u : Measurable[ℱ u.val] (X u) := (hB.adapted u).add (hAadapted u)
+  have hLm u : Measurable[ℱ u.val] (fun ω => F.gradient u (X u ω)) :=
     (F.continuous_gradient.comp (continuous_const.prodMk continuous_id)).measurable.comp (hXm u)
-  have hHa i u : Measurable[ℱ u.1] (H i u) :=
+  have hHa i u : Measurable[ℱ u.val] (H i u) :=
     (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i 1)).continuous.measurable.comp (hLm u)
   have hHc i : ∀ᵐ ω ∂P, Continuous (fun u => H i u ω) := by
     filter_upwards [hB.continuous, hA.2.1] with ω hb ha

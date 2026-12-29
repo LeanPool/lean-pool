@@ -188,19 +188,19 @@ theorem tailStep_horizon_tail {k : ℕ} {a : Fin k → ℝ} (ha : StrictMono a) 
     · let c : ℕ → ℝ := fun j => if h : j < k then a ⟨j, h⟩ else 0
       have hgrow := tailStep_lpp_growth (i : ℕ) (natExtend B) c ε Λ₀ hε.le hΛ₀.le
         (fun j hj y => by
-          have hjk : j < k := lt_of_le_of_lt hj i.2
+          have hjk : j < k := lt_of_le_of_lt hj i.isLt
           simpa [natExtend, c, hjk] using hgood ⟨j, hjk⟩ y)
         (fun i' j' hij hj => by
-          have hjk : j' < k := lt_of_le_of_lt hj i.2
+          have hjk : j' < k := lt_of_le_of_lt hj i.isLt
           have hik : i' < k := hij.trans hjk
           simp only [c, hjk, hik, ↓reduceDIte]
           have h1 := hgap ⟨i', hik⟩ ⟨j', hjk⟩ (Fin.mk_lt_mk.mpr hij)
           have h2 : tailStepLppMult i * ε ≤ Ek * ε :=
-            mul_le_mul_of_nonneg_right (tailStepLppMult_mono (Nat.le_of_lt i.2)) hε.le
+            mul_le_mul_of_nonneg_right (tailStepLppMult_mono (Nat.le_of_lt i.isLt)) hε.le
           linarith) x
-      have hci : c i = a i := by simp [c, i.2]
+      have hci : c i = a i := by simp [c, i.isLt]
       rw [hci, ← horizon_apply] at hgrow
-      have hEi : tailStepLppMult i ≤ Ek := tailStepLppMult_mono (Nat.le_of_lt i.2)
+      have hEi : tailStepLppMult i ≤ Ek := tailStepLppMult_mono (Nat.le_of_lt i.isLt)
       have hai : |a i| ≤ A :=
         Finset.single_le_sum (f := fun j => |a j|) (fun j _ => abs_nonneg _) (Finset.mem_univ i)
       have h1 := (abs_le.mp hgrow).2

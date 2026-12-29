@@ -45,13 +45,13 @@ theorem PredictableElementary.exists_integral_version {Ω ι : Type*} {mΩ : Mea
     ℝ≥0} {P : Measure Ω} {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB :
       IsBrownianVectorOn ℱ a T B P) (i : ι) (H :
     PredictableElementary ℱ T P) : ∃ f : elementaryIntegralDomain ℱ T P, (∀ᵐ z
-      ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) ∧
+      ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) ∧
     IsContinuousBrownianIntegral hB i f (H.brownianSum B i) := by
   have : IsProbabilityMeasure P := hB.probability
   have hmem := H.memLp_process_provider
   let f : elementaryIntegralDomain ℱ T P :=
     ⟨hmem.toLp _, elementaryClasses_le_domain ⟨H, hmem.coeFn_toLp⟩⟩
-  have hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2 := hmem.coeFn_toLp
+  have hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2 := hmem.coeFn_toLp
   refine ⟨f, hf, fun u => H.measurable_brownianSum_provider hB i u,
     H.continuous_brownianSum hB i, fun u => ?_⟩
   exact (brownianIntegralL2_elementary_provider hB i u H f hf).symm
@@ -66,12 +66,12 @@ theorem IsContinuousBrownianIntegral.freezing_error
     {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
     {f : elementaryIntegralDomain ℱ T P} {I H : Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
-    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2)
-    (s t : Iic T) (hst : s ≤ t) (hHs : Measurable[ℱ s.1] (H s)) (hH2 : MemLp (H s) 2 P) :
+    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.val z = H ⟨z.1, hz⟩ z.2)
+    (s t : Iic T) (hst : s ≤ t) (hHs : Measurable[ℱ s.val] (H s)) (hH2 : MemLp (H s) 2 P) :
     let R := fun ω => I t ω - I s ω - H s ω * (B t ω i - B s ω i)
     let Z := fun z : ℝ≥0 × Ω => if hz : z.1 ≤ T then
-      if s.1 < z.1 ∧ z.1 ≤ t.1 then (H ⟨z.1, hz⟩ z.2 - H s z.2) ^ 2 else 0 else 0
-    MemLp R 2 P ∧ P[R | ℱ s.1] =ᵐ[P] (fun _ => 0) ∧ Integrable Z (timeProbabilityMeasure T P) ∧
+      if s.val < z.1 ∧ z.1 ≤ t.val then (H ⟨z.1, hz⟩ z.2 - H s z.2) ^ 2 else 0 else 0
+    MemLp R 2 P ∧ P[R | ℱ s.val] =ᵐ[P] (fun _ => 0) ∧ Integrable Z (timeProbabilityMeasure T P) ∧
       (∫ ω, R ω ^ 2 ∂P) = a i i * ∫ z, Z z ∂timeProbabilityMeasure T P := by
   have : IsProbabilityMeasure P := hB.probability
   let G : PredictableElementary ℱ T P := {
@@ -103,33 +103,33 @@ theorem IsContinuousBrownianIntegral.freezing_error
   have hDm := hD.martingale_provider.1
   refine ⟨((hD.memLp_and_zero_provider.1 t).sub (hD.memLp_and_zero_provider.1 s)).ae_eq
     (Eventually.of_forall he), ?_, ?_⟩
-  · have hh := condExp_sub (hDm.integrable t) (hDm.integrable s) (ℱ s.1)
-    have hc := condExp_of_stronglyMeasurable (ℱ.le s.1) (hDm.stronglyMeasurable s) (hDm.integrable
+  · have hh := condExp_sub (hDm.integrable t) (hDm.integrable s) (ℱ s.val)
+    have hc := condExp_of_stronglyMeasurable (ℱ.le s.val) (hDm.stronglyMeasurable s) (hDm.integrable
       s)
     refine (condExp_congr_ae (Eventually.of_forall (fun ω => (he ω).symm))).trans ?_
     filter_upwards [hh, hDm.condExp_ae_eq hst] with ω hhω htω
     change P[(fun ω => I t ω - G.brownianSum B i t ω) -
-      (fun ω => I s ω - G.brownianSum B i s ω) | ℱ s.1] ω = 0
+      (fun ω => I s ω - G.brownianSum B i s ω) | ℱ s.val] ω = 0
     rw [hhω, Pi.sub_apply]
     exact (congrArg₂ (fun x y : ℝ => x - y) htω (congrFun hc ω)).trans (sub_self _)
   -- The stopped isometry gives precisely the squared coefficient error.
-  let W := stoppedIntervalIntegrand (fun v ω => (f - g).1 (v, ω)) (fun _ => s) (fun _ => t)
+  let W := stoppedIntervalIntegrand (fun v ω => (f - g).val (v, ω)) (fun _ => s) (fun _ => t)
   have hsq := hD.stopped_cross_provider hD (fun _ => s) (fun _ => t)
-    (fun _ => s) (fun _ => t) (isStoppingTime_const ℱ s.1) (isStoppingTime_const ℱ t.1)
-    (isStoppingTime_const ℱ s.1) (isStoppingTime_const ℱ t.1) (fun _ => hst) (fun _ => hst)
+    (fun _ => s) (fun _ => t) (isStoppingTime_const ℱ s.val) (isStoppingTime_const ℱ t.val)
+    (isStoppingTime_const ℱ s.val) (isStoppingTime_const ℱ t.val) (fun _ => hst) (fun _ => hst)
   have hz : (fun z : ℝ≥0 × Ω => W z.1 z.2 * W z.1 z.2) =ᵐ[timeProbabilityMeasure T P]
-      (fun z => if hzt : z.1 ≤ T then if s.1 < z.1 ∧ z.1 ≤ t.1 then
+      (fun z => if hzt : z.1 ≤ T then if s.val < z.1 ∧ z.1 ≤ t.val then
         (H ⟨z.1, hzt⟩ z.2 - H s z.2) ^ 2 else 0 else 0) := by
-    filter_upwards [hf, hg, Lp.coeFn_sub f.1 g.1, ae_timeProbabilityMeasure_mem_Ioc T P]
+    filter_upwards [hf, hg, Lp.coeFn_sub f.val g.val, ae_timeProbabilityMeasure_mem_Ioc T P]
       with z hfz hgz hsub hzt
     dsimp only [W, stoppedIntervalIntegrand]
     rw [dite_eq_left hzt.2]
-    by_cases hcell : s.1 < z.1 ∧ z.1 ≤ t.1
-    · change (if s.1 < z.1 ∧ z.1 ≤ t.1 then (f - g).1 z else 0) *
-        (if s.1 < z.1 ∧ z.1 ≤ t.1 then (f - g).1 z else 0) =
-          if s.1 < z.1 ∧ z.1 ≤ t.1 then (H ⟨z.1, hzt.2⟩ z.2 - H s z.2) ^ 2 else 0
+    by_cases hcell : s.val < z.1 ∧ z.1 ≤ t.val
+    · change (if s.val < z.1 ∧ z.1 ≤ t.val then (f - g).val z else 0) *
+        (if s.val < z.1 ∧ z.1 ≤ t.val then (f - g).val z else 0) =
+          if s.val < z.1 ∧ z.1 ≤ t.val then (H ⟨z.1, hzt.2⟩ z.2 - H s z.2) ^ 2 else 0
       rw [ite_eq_left hcell, ite_eq_left hcell]
-      have hd : (f - g).1 z = f.1 z - g.1 z := hsub
+      have hd : (f - g).val z = f.val z - g.val z := hsub
       rw [hd, hfz hzt.2, hgz]
       simp only [PredictableElementary.process, G, Fin.sum_univ_one, ite_eq_left hcell, pow_two]
     · simp only [hcell, ite_false, mul_zero]
@@ -146,7 +146,7 @@ theorem IsContinuousBrownianIntegral.freezing_error
 /-- Exactly one partition cell contributes to the squared coefficient
 error at a positive time; [BI-3.4a]. -/
 theorem TimePartition.sum_cell_sq_error {T : ℝ≥0} (p : TimePartition T) (H : Iic T → ℝ) (v : Iic T)
-  (hv : 0 < v.1) : (∑ k : Fin p.count, if p.point
+  (hv : 0 < v.val) : (∑ k : Fin p.count, if p.point
     k.castSucc < v ∧ v ≤ p.point k.succ then (H v - H (p.point k.castSucc)) ^ 2 else 0) = (H v -
       p.leftStep H v) ^ 2 := by
   obtain ⟨k, hk⟩ := p.exists_cell v hv
@@ -163,7 +163,7 @@ theorem IsContinuousBrownianIntegral.tendsto_sum_freezing_error_sq {Ω ι : Type
       IsBrownianVectorOn ℱ a T B P} {i : ι} {f :
     elementaryIntegralDomain ℱ T P} {I H : Iic T → Ω → ℝ} (hI : IsContinuousBrownianIntegral hB i f
       I) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz :
-    z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hHc : ∀ᵐ ω ∂P,
+    z.1 ≤ T, f.val z = H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hHc : ∀ᵐ ω ∂P,
       Continuous (fun u => H u ω)) (C : ℝ) (hC : 0 ≤ C) (hHb : ∀ᵐ
     ω ∂P, ∀ u, |H u ω| ≤ C) (p : ℕ → TimePartition T) (hp : Tendsto (fun n => (p n).mesh) atTop (𝓝
       0)) : (∀ n, Integrable (fun ω => ∑ k : Fin (p
@@ -183,7 +183,7 @@ theorem IsContinuousBrownianIntegral.tendsto_sum_freezing_error_sq {Ω ι : Type
       H ((p n).point k.castSucc) ω *
         (B ((p n).point k.succ) ω i - B ((p n).point k.castSucc) ω i)
   let Z := fun n (k : Fin (p n).count) (z : ℝ≥0 × Ω) => if hz : z.1 ≤ T then
-    if ((p n).point k.castSucc).1 < z.1 ∧ z.1 ≤ ((p n).point k.succ).1 then
+    if ((p n).point k.castSucc).val < z.1 ∧ z.1 ≤ ((p n).point k.succ).val then
       (H ⟨z.1, hz⟩ z.2 - H ((p n).point k.castSucc) z.2) ^ 2 else 0 else 0
   have hH2 u : MemLp (H u) 2 P := MemLp.of_bound
     ((hHa u).mono (ℱ.le _) le_rfl).aestronglyMeasurable C
@@ -248,9 +248,9 @@ theorem IsContinuousBrownianIntegral.tendsto_weighted_freezing_error {Ω ι : Ty
       ℝ ι} {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
     {f : elementaryIntegralDomain ℱ T P} {I H : Iic T → Ω → ℝ} (hI : IsContinuousBrownianIntegral hB
       i f I) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀
-    hz : z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hHc : ∀ᵐ ω ∂P,
+    hz : z.1 ≤ T, f.val z = H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hHc : ∀ᵐ ω ∂P,
       Continuous (fun u => H u ω)) (C : ℝ) (hC : 0 ≤ C) (hHb
-    : ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C) (F : Iic T → Ω → ℝ) (hFa : ∀ u, Measurable[ℱ u.1] (F u)) (D : ℝ)
+    : ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C) (F : Iic T → Ω → ℝ) (hFa : ∀ u, Measurable[ℱ u.val] (F u)) (D : ℝ)
       (hD : 0 ≤ D) (hFb : ∀ᵐ ω ∂P, ∀ u, |F u ω| ≤ D) (p :
     ℕ → TimePartition T) (hp : Tendsto (fun n => (p n).mesh) atTop (𝓝 0)) : TendstoInMeasure P (fun
       n ω => ∑ k : Fin (p n).count, F ((p n).point
@@ -273,21 +273,22 @@ theorem IsContinuousBrownianIntegral.tendsto_weighted_freezing_error {Ω ι : Ty
     ((p n).point k.castSucc) ((p n).point k.succ)
     ((p n).monotone_point (Fin.castSucc_le_succ k)) (hHa _) (hH2 _)
   have hQ2 n k : MemLp (Q n k) 2 P := (hFtop _).mul (hr n k).1
-  have hQB n k : Measurable[ℱ ((p n).point k.succ).1] (Q n k) := by
+  have hQB n k : Measurable[ℱ ((p n).point k.succ).val] (Q n k) := by
     have hst := (p n).monotone_point (Fin.castSucc_le_succ k)
-    have hBi u : Measurable[ℱ u.1] (fun ω => B u ω i) :=
+    have hBi u : Measurable[ℱ u.val] (fun ω => B u ω i) :=
       (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.measurable.comp (hB.adapted u)
     exact ((hFa _).mono (ℱ.mono hst) le_rfl).mul
       (((hI.1 _).sub ((hI.1 _).mono (ℱ.mono hst) le_rfl)).sub
         (((hHa _).mono (ℱ.mono hst) le_rfl).mul
           ((hBi _).sub ((hBi _).mono (ℱ.mono hst) le_rfl))))
-  have hQzero n k : P[Q n k | ℱ ((p n).point k.castSucc).1] =ᵐ[P] (fun _ => 0) := by
+  have hQzero n k : P[Q n k | ℱ ((p n).point k.castSucc).val] =ᵐ[P] (fun _ => 0) := by
     have hh := condExp_mul_of_stronglyMeasurable_left (hFa _).stronglyMeasurable
       ((hQ2 n k).integrable one_le_two) ((hr n k).1.integrable one_le_two)
     simp only [Pi.mul_def] at hh
     filter_upwards [hh, (hr n k).2.1] with ω he hz
-    change P[(fun ω => F ((p n).point k.castSucc) ω * R n k ω) | ℱ ((p n).point k.castSucc).1] ω = 0
-    have hz' : P[R n k | ℱ ((p n).point k.castSucc).1] ω = 0 := hz
+    change P[(fun ω => F ((p n).point k.castSucc) ω * R n k ω) | ℱ ((p n).point k.castSucc).val] ω =
+        0
+    have hz' : P[R n k | ℱ ((p n).point k.castSucc).val] ω = 0 := hz
     exact he.trans ((congrArg (fun x : ℝ => F ((p n).point k.castSucc) ω * x) hz').trans (mul_zero
       _))
   -- Distinct cell errors are orthogonal after multiplication by their past weights.
@@ -411,7 +412,7 @@ theorem IsContinuousBrownianIntegral.tendsto_freezing_error_energy {Ω ι : Type
       IsBrownianVectorOn ℱ a T B P} {i : ι} {f :
     elementaryIntegralDomain ℱ T P} {I H : Iic T → Ω → ℝ} (hI : IsContinuousBrownianIntegral hB i f
       I) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz :
-    z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hHc : ∀ᵐ ω ∂P,
+    z.1 ≤ T, f.val z = H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hHc : ∀ᵐ ω ∂P,
       Continuous (fun u => H u ω)) (C : ℝ) (hC : 0 ≤ C) (hHb : ∀ᵐ
     ω ∂P, ∀ u, |H u ω| ≤ C) (p : ℕ → TimePartition T) (hp : Tendsto (fun n => (p n).mesh) atTop (𝓝
       0)) : TendstoInMeasure P (fun n ω => ∑ k : Fin (p
@@ -433,7 +434,8 @@ theorem IsBrownianVectorOn.tendsto_frozen_integrand_energy {Ω ι : Type*} {mΩ 
   [Fintype ι] [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ}
     {T : ℝ≥0} {P : Measure Ω} {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB :
       IsBrownianVectorOn ℱ a T B P) (i : ι) (H : Iic T → Ω → ℝ)
-    (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hHc : ∀ᵐ ω ∂P, Continuous (fun u => H u ω)) (C : ℝ) (hHb :
+    (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hHc : ∀ᵐ ω ∂P, Continuous (fun u => H u ω)) (C : ℝ)
+        (hHb :
       ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C) (p : ℕ → TimePartition
     T) (hp : Tendsto (fun n => (p n).mesh) atTop (𝓝 0)) : (∀ᵐ ω ∂P, Integrable (fun u => a i i * H u
       ω ^ 2) (occupationTimeMeasure T)) ∧

@@ -49,7 +49,7 @@ noncomputable local instance continuousPathsSecondDerivativeNormedAddCommGroup {
 deterministic-time conditioning in [BI-4.5]. -/
 def vectorPathOn {ι : Type*} (q : ℝ≥0)
     (w : ι → C(ℝ≥0, ℝ)) : C(Iic q, EuclideanSpace ℝ ι) :=
-  ⟨fun u => brownianVectorEval u.1 w,
+  ⟨fun u => brownianVectorEval u.val w,
     (PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp
       (continuous_pi fun i => (w i).continuous.comp continuous_subtypeVal)⟩
 
@@ -57,7 +57,7 @@ def vectorPathOn {ι : Type*} (q : ℝ≥0)
 the actual remaining interval in [BI-4.5]. -/
 def vectorIncrementPathOn {ι : Type*} [Fintype ι] (s q : ℝ≥0)
     (w : ι → C(ℝ≥0, ℝ)) : C(Iic q, EuclideanSpace ℝ ι) :=
-  ⟨fun u => brownianVectorEval (s + u.1) w - brownianVectorEval s w,
+  ⟨fun u => brownianVectorEval (s + u.val) w - brownianVectorEval s w,
     ((PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp
       (continuous_pi fun i => (w i).continuous.comp
         (continuous_const.add continuous_subtypeVal))).sub continuous_const⟩
@@ -109,14 +109,14 @@ as used to form its law in [BI-4.5]. -/
 theorem measurable_vectorPathOn {ι : Type*} [Finite ι] (q : ℝ≥0) :
     Measurable (vectorPathOn (ι := ι) q) := by
   let := Fintype.ofFinite ι
-  exact ContinuousMap.measurable_iff_eval.2 fun u => measurable_vector_eval u.1
+  exact ContinuousMap.measurable_iff_eval.2 fun u => measurable_vector_eval u.val
 
 /-- The continuous future increment path is measurable, including when the
 remaining horizon is zero; [BI-4.5]. -/
 theorem measurable_vectorIncrementPathOn {ι : Type*} [Fintype ι] (s q : ℝ≥0) :
     Measurable (vectorIncrementPathOn (ι := ι) s q) :=
   ContinuousMap.measurable_iff_eval.2 fun u =>
-    (measurable_vector_eval (s + u.1)).sub (measurable_vector_eval s)
+    (measurable_vector_eval (s + u.val)).sub (measurable_vector_eval s)
 
 /-- The future continuous vector increment path has the original Brownian
 path law and is independent of the specified past. This is deterministic-time
@@ -125,7 +125,7 @@ theorem vectorIncrementPathOn_law_indep {ι : Type*} [Fintype ι] [DecidableEq �
     {P : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0}
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) P)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) P)
     (s q : ℝ≥0) (hsq : s + q ≤ T) :
     IdentDistrib (vectorIncrementPathOn (ι := ι) s q) (vectorPathOn q) P P ∧
       Indep (MeasurableSpace.comap (vectorIncrementPathOn (ι := ι) s q) inferInstance)
@@ -133,18 +133,18 @@ theorem vectorIncrementPathOn_law_indep {ι : Type*} [Fintype ι] [DecidableEq �
   let := hB.probability
   -- Finite-dimensional stationary increment laws lift to continuous paths.
   have hl := ProductStrongMarkovAux.identDistrib_shift ℱ 1 s q
-    (fun u w => brownianVectorEval u.1 w) P (hB.restrict_provider hsq) s le_rfl
+    (fun u w => brownianVectorEval u.val w) P (hB.restrict_provider hsq) s le_rfl
   have hc := identDistrib_continuous_path
     (vectorIncrementPathOn (ι := ι) s q) (vectorPathOn q)
     (measurable_vectorIncrementPathOn s q) (measurable_vectorPathOn q) hl
   refine ⟨hc, ?_⟩
   -- Use the accepted independence theorem for the whole future family.
   let F : Filtration (Iic T) (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))) :=
-    ⟨fun u => ℱ u.1, fun _ _ h => ℱ.mono h, fun u => ℱ.le u.1⟩
-  have hr := VectorFiltrationAux.indep_future F (fun u w => brownianVectorEval u.1 w) P
+    ⟨fun u => ℱ u.val, fun _ _ h => ℱ.mono h, fun u => ℱ.le u.val⟩
+  have hr := VectorFiltrationAux.indep_future F (fun u w => brownianVectorEval u.val w) P
     hB.adapted hB.indep_past ⟨s, (show s ≤ s + q from le_self_add).trans hsq⟩
-    (fun u : Iic q => (⟨s + u.1, (add_le_add (le_refl s) u.2).trans hsq⟩ : Iic T))
-    (fun u => (show s ≤ s + u.1 from le_self_add))
+    (fun u : Iic q => (⟨s + u.val, (add_le_add (le_refl s) u.property).trans hsq⟩ : Iic T))
+    (fun u => (show s ≤ s + u.val from le_self_add))
   rw [comap_continuous_path]
   exact hr
 
@@ -152,31 +152,31 @@ theorem vectorIncrementPathOn_law_indep {ι : Type*} [Fintype ι] [DecidableEq �
 the suffix translated to its actual remaining interval; [BI-4.5]. -/
 theorem integral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ)
     (hf : Integrable f (occupationTimeMeasure T)) (s t : Iic T) (hst : s ≤ t) :
-    (∫ u : Iic t.1, f (OccupationExponential.prefixTime t u) ∂occupationTimeMeasure t.1) =
-      (∫ u : Iic s.1, f (OccupationExponential.prefixTime s u) ∂occupationTimeMeasure s.1) +
-      ∫ u : Iic (t.1 - s.1), f (OccupationExponential.intervalTime s t hst u)
-        ∂occupationTimeMeasure (t.1 - s.1) := by
+    (∫ u : Iic t.val, f (OccupationExponential.prefixTime t u) ∂occupationTimeMeasure t.val) =
+      (∫ u : Iic s.val, f (OccupationExponential.prefixTime s u) ∂occupationTimeMeasure s.val) +
+      ∫ u : Iic (t.val - s.val), f (OccupationExponential.intervalTime s t hst u)
+        ∂occupationTimeMeasure (t.val - s.val) := by
   let μ := occupationTimeMeasure T
   -- Transport the two actual time carriers using the accepted time-measure maps.
   have hp (r : Iic T) :
-      (∫ u, f (OccupationExponential.prefixTime r u) ∂occupationTimeMeasure r.1) =
+      (∫ u, f (OccupationExponential.prefixTime r u) ∂occupationTimeMeasure r.val) =
         ∫ u in Iic r, f u ∂μ := by
     have hc : Continuous (OccupationExponential.prefixTime r) :=
       continuous_subtypeVal.subtype_mk _
     have he := (hc.isClosedEmbedding (fun u v h =>
-      Subtype.ext (congrArg (fun w : Iic T => w.1) h))).measurableEmbedding
+      Subtype.ext (congrArg (fun w : Iic T => w.val) h))).measurableEmbedding
     exact (show MeasurePreserving (OccupationExponential.prefixTime r)
-      (occupationTimeMeasure r.1) (μ.restrict (Iic r)) from
+      (occupationTimeMeasure r.val) (μ.restrict (Iic r)) from
         ⟨hc.measurable, OccupationExponential.map_time_prefix r⟩).integral_comp he f
   have hb :
       (∫ u, f (OccupationExponential.intervalTime s t hst u)
-        ∂occupationTimeMeasure (t.1 - s.1)) = ∫ u in Icc s t, f u ∂μ := by
+        ∂occupationTimeMeasure (t.val - s.val)) = ∫ u in Icc s t, f u ∂μ := by
     have hc : Continuous (OccupationExponential.intervalTime s t hst) :=
       (continuous_const.add continuous_subtypeVal).subtype_mk _
     have he := (hc.isClosedEmbedding (fun u v h =>
       Subtype.ext (add_left_cancel (congrArg Subtype.val h)))).measurableEmbedding
     exact (show MeasurePreserving (OccupationExponential.intervalTime s t hst)
-      (occupationTimeMeasure (t.1 - s.1)) (μ.restrict (Icc s t)) from
+      (occupationTimeMeasure (t.val - s.val)) (μ.restrict (Icc s t)) from
         ⟨hc.measurable, OccupationExponential.map_time_interval s t hst⟩).integral_comp he f
   -- The shared endpoint has zero time measure.
   have hne : ∀ᵐ u ∂μ, u ≠ s := ae_iff.mpr (by simp [μ])
@@ -239,7 +239,7 @@ theorem continuousPathWeight_increment {ι : Type*} [Fintype ι]
     (y : EuclideanSpace ℝ ι) (w : ι → C(ℝ≥0, ℝ)) :
     continuousPathWeight V G q y (vectorIncrementPathOn s q w) =
       Real.exp ((∫ u : Iic q,
-        V (y + (brownianVectorEval (s + u.1) w - brownianVectorEval s w))
+        V (y + (brownianVectorEval (s + u.val) w - brownianVectorEval s w))
           ∂occupationTimeMeasure q) +
         G (y + (brownianVectorEval (s + q) w - brownianVectorEval s w))) := rfl
 

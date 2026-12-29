@@ -90,7 +90,7 @@ private theorem short_slice_barrier_bound (n : ℕ+) (B C m : ℝ)
   have hNp : 0 < N := by linarith
   have hM : 1 ≤ M := by dsimp [M]; exact Real.one_le_rpow hN (by norm_num)
   have hq : 0 ≤ q := Real.sqrt_nonneg _
-  have hq2 : q ^ (2 : ℕ) = (t : ℝ) := Real.sq_sqrt t.property
+  have hq2 : q ^ (2 : ℕ) = (t : ℝ) := Real.sq_sqrt t.val_nonneg
   have hpow : N ^ ((1 : ℝ) / 6) * N ^ (-(1 : ℝ) / 6) = 1 := by
     rw [← Real.rpow_add hNp]; norm_num
   have hshape : N ^ ((1 : ℝ) / 6) * Real.sqrt N = M ^ (2 : ℕ) := by

@@ -29,9 +29,9 @@ theorem continuous_brownianChamberPath_joint (T : ℝ≥0) :
   -- Joint evaluation is continuous, and currying gives compact-open continuity.
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun p : (ℝ × C(ℝ≥0, ℝ)) × Set.Icc (0 : ℝ) T =>
-    p.1.1 + p.1.2 ⟨p.2.1, p.2.2.1⟩)
+    p.1.1 + p.1.2 ⟨p.2.val, p.2.property.1⟩)
   have ht : Continuous (fun p : (ℝ × C(ℝ≥0, ℝ)) × Set.Icc (0 : ℝ) T =>
-      (⟨p.2.1, p.2.2.1⟩ : ℝ≥0)) := by
+      (⟨p.2.val, p.2.property.1⟩ : ℝ≥0)) := by
     exact continuous_snd.subtypeVal.nnRealMk _
   exact continuous_fst.fst.add (continuous_eval.comp (continuous_fst.snd.prodMk ht))
 
@@ -67,7 +67,7 @@ def brownianChamberSurvival {n : ℕ} (T : ℝ≥0) :
 /-- The compact terminal vector in `brownian_chamber_killed_transition`. -/
 def brownianChamberEndpoint {n : ℕ} (T : ℝ≥0)
     (X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) : Fin n → ℝ :=
-  fun i => X i ⟨T, T.2, le_rfl⟩
+  fun i => X i ⟨T, T.val_nonneg, le_rfl⟩
 
 /-- Independent standard Wiener paths shifted and restricted as in
 `brownian_chamber_killed_transition`. -/
@@ -192,10 +192,10 @@ theorem brownianChamber_survival_iff {n : ℕ} (T : ℝ≥0)
   constructor
   · -- Each nonnegative time below T is a point of the compact interval.
     intro h t ht
-    exact h ⟨t, t.2, ht⟩
+    exact h ⟨t, t.val_nonneg, ht⟩
   · -- Conversely, every compact-interval point gives a nonnegative time.
     intro h u
-    exact h ⟨u.1, u.2.1⟩ u.2.2
+    exact h ⟨u.val, u.property.1⟩ u.property.2
 
 /-- At zero elapsed time the compact path law in
 `brownian_chamber_killed_transition` is concentrated on the initial vector. -/
@@ -209,9 +209,9 @@ theorem brownianChamberPathsKernel_zero (n : ℕ) (x : Fin n → ℝ) :
       fun _ => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x i) := by
     filter_upwards [DL.standardWienerPathLaw_isBrownian.eval_zero_ae_eq_zero] with w hw
     ext u
-    have hu : u.1 = 0 := le_antisymm u.2.2 u.2.1
-    change x i + w ⟨u.1, u.2.1⟩ = x i
-    have ht : (⟨u.1, u.2.1⟩ : ℝ≥0) = 0 := NNReal.eq hu
+    have hu : u.val = 0 := le_antisymm u.property.2 u.property.1
+    change x i + w ⟨u.val, u.property.1⟩ = x i
+    have ht : (⟨u.val, u.property.1⟩ : ℝ≥0) = 0 := NNReal.eq hu
     rw [ht]
     change x i + w (0 : ℝ≥0) = x i
     rw [hw, add_zero]
@@ -285,14 +285,14 @@ private theorem measurable_chamber_prefix {n : ℕ} (s : ℝ≥0) (x : Fin n →
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
-  exact (measurable_chamber_eval s ⟨u.1, u.2.1⟩ u.2.2 i).const_add (x i)
+  exact (measurable_chamber_eval s ⟨u.val, u.property.1⟩ u.property.2 i).const_add (x i)
 
 private theorem measurable_chamber_increment {n : ℕ} (q s : ℝ≥0) :
     Measurable (brownianVectorIncrementPathOn (ι := Fin n) q s) := by
   -- Both evaluations defining an increment are ordinary measurable evaluations.
   let : LocallyCompactSpace (Set.Iic q) := isClosed_Iic.locallyCompactSpace
   exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-    ((ContinuousMap.measurable_eval (s + u.1)).comp (measurable_pi_apply i)).sub
+    ((ContinuousMap.measurable_eval (s + u.val)).comp (measurable_pi_apply i)).sub
       ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i))
 
 private theorem measurable_chamber_path {n : ℕ} (q : ℝ≥0) :
@@ -300,7 +300,7 @@ private theorem measurable_chamber_path {n : ℕ} (q : ℝ≥0) :
   -- The unshifted compact path is measurable by its point evaluations.
   let : LocallyCompactSpace (Set.Iic q) := isClosed_Iic.locallyCompactSpace
   exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-    (ContinuousMap.measurable_eval u.1).comp (measurable_pi_apply i)
+    (ContinuousMap.measurable_eval u.val).comp (measurable_pi_apply i)
 
 private theorem chamber_endpoint_law (n : ℕ) (T : ℝ≥0) (x : Fin n → ℝ) :
     brownianChamberKernel n T x =
@@ -379,7 +379,7 @@ private theorem measurable_chamber_suffix_test {n : ℕ} (q : ℝ≥0)
   -- Reparameterize the compact suffix to the accepted real-interval path carrier.
   let f : ((Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ))) →
       Fin n → C(Set.Icc (0 : ℝ) q, ℝ) := fun p i =>
-    ⟨fun t => p.1 i + p.2 i ⟨⟨t.1, t.2.1⟩, t.2.2⟩, by fun_prop⟩
+    ⟨fun t => p.1 i + p.2 i ⟨⟨t.val, t.property.1⟩, t.property.2⟩, by fun_prop⟩
   have hf : Measurable f := by
     -- Check the reparameterized path at every row and compact time.
     apply Measurable.of_eval
@@ -395,9 +395,9 @@ private theorem measurable_chamber_suffix_test {n : ℕ} (q : ℝ≥0)
     ext p
     constructor
     · intro h t
-      exact h ⟨t.1, t.2.1⟩ t.2.2
+      exact h ⟨t.val, t.property.1⟩ t.property.2
     · intro h t ht
-      exact h ⟨t, t.2, ht⟩
+      exact h ⟨t, t.val_nonneg, ht⟩
   -- Intersect compact survival with the measurable terminal test.
   have he : Measurable (fun p : (Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ)) =>
       fun i => p.1 i + p.2 i ⟨q, le_rfl⟩) :=
