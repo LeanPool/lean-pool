@@ -96,9 +96,9 @@ private def idealMapMulEquiv {R T : Type*} [CommSemiring R] [CommSemiring T]
     (e : R ≃+* T) : Ideal R ≃* Ideal T where
   toFun I := I.map e
   invFun I := I.map e.symm
-  left_inv _ := Ideal.map_of_equiv e
-  right_inv _ := Ideal.map_of_equiv e.symm
-  map_mul' I J := Ideal.map_mul e I J
+  left_inv I := by exact Ideal.map_of_equiv (I := I) e
+  right_inv I := by exact Ideal.map_of_equiv (I := I) e.symm
+  map_mul' I J := by exact Ideal.map_mul (e : R →+* T) I J
 
 private theorem finiteNormalization_multiplicity_map_eq
     {k T : Type*} [Field k] [Field T] [Algebra (RatFunc k) T]
@@ -113,10 +113,11 @@ private theorem finiteNormalization_multiplicity_map_eq
           (Ideal.map e I) =
       multiplicity q.asIdeal I := by
   dsimp only
-  rw [heightOneSpectrumEquivOfAlgEquiv_asIdeal]
   let e := integralClosureAlgEquivRatFuncFiniteOfEq k T a h
-  rw [show Ideal.comap e.symm q.asIdeal = Ideal.map e q.asIdeal by
-    exact (Ideal.map_comap_of_equiv e.toRingEquiv).symm]
+  have hmap : (heightOneSpectrumEquivOfAlgEquiv e q).asIdeal =
+      Ideal.map e.toRingEquiv.toRingHom q.asIdeal :=
+    (Ideal.map_comap_of_equiv e.toRingEquiv).symm
+  rw [hmap]
   exact multiplicity_map_eq
     (idealMapMulEquiv e.toRingEquiv)
 
