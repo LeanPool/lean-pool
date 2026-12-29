@@ -18,7 +18,12 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 Here indices are in the **increasing** convention, so the condition ≥ 2 is on the
 last entry. Hoffman words are encoded by `List Bool`, with `false` for 3 and
 `true` for 2. Thus the Bool order agrees with the alphabet order 3 < 2 specified
-for Lyndon words. See paper 2, `thm:headline`, `thm:mzv-generators`.
+for Lyndon words.
+
+The algebraic independence and basis statements come from Theorems 1.1 and 1.2
+of [Algebraic independence of odd zeta values](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf).
+The Lyndon generator family and graded monomial spans come from the
+[upstream Lean theorem `Hoffman.free_generators`](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean#L28-L36).
 -/
 
 @[expose] public section
@@ -56,7 +61,9 @@ def Lyndon (w : List Bool) : Prop :=
 /-- Lyndon words with at least two threes. -/
 abbrev Multi := {w : List Bool // Lyndon w ∧ 2 ≤ w.count false}
 
-/-- The family S in `thm:mzv-generators`. -/
+/-- Odd zeta values and Hoffman values of Lyndon words with at least two threes.
+Together with π², these are the generators in the upstream Lean theorem
+`Hoffman.free_generators`. -/
 def genS : ℕ ⊕ Multi → ℂ
   | .inl n => riemannZeta (2 * n + 3)
   | .inr w => hoffman w.1
@@ -106,20 +113,20 @@ def FreeGeneratorsOver : Prop :=
 
 /-! ## Targets -/
 
-/-- First assertion of `thm:headline`. -/
+/-- Joint algebraic independence in Theorem 1.1 of the cited paper. -/
 def PiOddIndependent : Prop :=
   AlgebraicIndependent qbar
     (fun
       | (none : Option ℕ) => (Real.pi : ℂ)
       | some n => riemannZeta (2 * n + 3))
 
-/-- The Hoffman basis assertion of `thm:headline`, also recording weight dimensions.
-Linear independence here is over all weights simultaneously. -/
+/-- The Hoffman basis over both fields in Theorem 1.2 of the cited paper,
+with the dimensions in each weight given by equation (1.1). -/
 def HoffmanBasis : Prop :=
   HoffmanBasisOver ℚ ∧ HoffmanBasisOver qbar
 
-/-- The polynomial-algebra assertions over ℚ and over qbar in
-`thm:mzv-generators`. The monomial description in each weight is included as well. -/
+/-- The polynomial-algebra assertions and graded monomial spans over ℚ and
+its algebraic closure, proved in the upstream Lean theorem `Hoffman.free_generators`. -/
 def FreeGenerators : Prop :=
   FreeGeneratorsOver ℚ ∧ FreeGeneratorsOver qbar
 

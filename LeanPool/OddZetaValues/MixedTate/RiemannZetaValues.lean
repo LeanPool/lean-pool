@@ -34,9 +34,8 @@ import LeanPool.OddZetaValues.MixedTate.Hoffman.Series
 /-!
 # Particular values of the Riemann zeta function
 
-*References:*
-- [Wikipedia: Particular values of the Riemann zeta function](https://en.wikipedia.org/wiki/Particular_values_of_the_Riemann_zeta_function)
-- [Wikipedia: Apéry's constant](https://en.wikipedia.org/wiki/Ap%C3%A9ry%27s_constant)
+The odd-value results follow from Theorem 1.1 of
+[Algebraic independence of odd zeta values](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf).
 -/
 
 @[expose] public section
@@ -97,7 +96,8 @@ theorem irrational_eleven : ∃ x, Irrational x ∧ riemannZeta 11 = x := by
 /--
 Apéry's constant $\zeta(3)$ is transcendental over $\mathbb{Q}$.
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Ap%C3%A9ry%27s_constant)
+This is the ζ(3) case of the joint algebraic independence in Theorem 1.1
+of the cited paper.
 -/
 theorem transcendental_three : Transcendental ℚ (riemannZeta 3) := by
   simpa using transcendental_odd 0
