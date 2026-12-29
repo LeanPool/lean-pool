@@ -107,7 +107,7 @@ theorem coordPartial_hermitePiFun (i : ι) (a : ι → ℕ) (x : ι → ℝ) :
     show P.derivative.eval (x i) = (a i : ℝ) * aeval (x i) (Polynomial.hermite (a i - 1)) by
       dsimp only [P]
       rw [Polynomial.derivative_map, Polynomial.derivative_hermite, Polynomial.eval_map_algebraMap]
-      simp [nsmul_eq_mul]]
+      simp]
   split_ifs with h0
   · simp [h0]
   · obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero h0
@@ -140,7 +140,7 @@ theorem classicalSkorokhodDiv_single_hermitePiFun (i : ι) (a : ι → ℕ) (x :
       x i * aeval (x i) (Polynomial.hermite (a i)) -
         (a i : ℝ) * aeval (x i) (Polynomial.hermite (a i - 1)) := by
     rw [Polynomial.hermite_succ, Polynomial.derivative_hermite]
-    simp [map_sub, map_mul, nsmul_eq_mul]
+    simp [map_sub, map_mul]
   change x i * hermitePiFun a x - coordPartial i (hermitePiFun a) x = _
   rw [coordPartial_hermitePiFun, hfac_a, hermitePiFun_factor i a (a i + 1) x, hrec]
   have hfac_succ : ((a i + 1).factorial : ℝ) = ((a i + 1 : ℕ) : ℝ) * ((a i).factorial : ℝ) := by

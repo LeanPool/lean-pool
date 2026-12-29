@@ -99,7 +99,7 @@ private lemma integral_hermite_triple_step (m n k : ℕ) :
         (n : ℝ) * (aeval x (hermite m) * aeval x (hermite (n - 1)) * aeval x (hermite k)) := by
     ext x
     rw [derivative_mul, Polynomial.derivative_hermite, Polynomial.derivative_hermite]
-    simp only [map_add, map_mul, nsmul_eq_mul, map_natCast]
+    simp only [map_add, map_mul, map_natCast]
     ring
   rw [hder,
     integral_add ((integrable_hermite_triple_gaussianReal (m - 1) n k).const_mul _)

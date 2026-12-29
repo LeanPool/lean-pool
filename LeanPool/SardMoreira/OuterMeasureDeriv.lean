@@ -78,7 +78,8 @@ instance instClosedBallCoveringMeasureOfIsUnifLocDoublingMeasure
     obtain ⟨u, hus, huc, hud, hμ⟩ : ∃ u ⊆ t, u.Countable ∧
         u.PairwiseDisjoint (fun a ↦ closedBall a.1 a.2) ∧
         μ (s \ ⋃ a ∈ u, closedBall a.1 a.2) = 0 := by
-      apply Vitali.exists_disjoint_covering_ae μ s t (scalingConstantOf μ 3) Prod.snd Prod.fst
+      apply Vitali.exists_disjoint_covering_ae μ s t (fun _ ↦ scalingConstantOf μ 3)
+        Prod.snd Prod.fst
       · exact fun _ _ ↦ Subset.rfl
       · exact fun x hx ↦ measure_mul_le_scalingConstantOf_mul _ (by simp) hx.2.1.2.2.le
       · intro x hx
