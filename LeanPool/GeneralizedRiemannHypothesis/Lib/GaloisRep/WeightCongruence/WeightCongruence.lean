@@ -325,7 +325,7 @@ lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K �
     dotProductEquiv _ _ ((R c · x.2 y) ∘ q) ∘ₗ .funLeft _ _ (@q c x.1)
   let Φ c k := weylRep _ κ.2 (T.mulIndicator (padicComponents (c * k.val)⁻¹)) *ᵥ (u c k).2
   have a c g γ : R c (@q c g γ) *ᵥ Φ c (q γ) = (padicModel _ κ 1 f ⟨g, ·⟩) := by
-    simp +contextual [Φ, R, u, q, padicModel, mul_assoc, (f.2.2 · g), padicComponents_embFin,
+    simp +contextual [Φ, R, u, q, padicModel, mul_assoc, (f.property.2 · g), padicComponents_embFin,
       ← (weylRep ..).map_mul, Pi.mul_def, Pi.inv_def, ((Group.isUnit _).map θ).ne_zero]
   convert sum_mem (t := .univ) fun (c : StdClasses K) _ ↦ (fun c ↦ Submodule.smul_mem _ (s c
     c).card.cast⁻¹ (sum_mem (t := .univ) fun y _ ↦ (?_ : L c y (Φ c · y) ∈ uniformClosure D))) c.out

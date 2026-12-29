@@ -861,7 +861,7 @@ point x in a test ring for which some geometric point z has P_i(z) = P_j(z) ⇒ 
 P_j(x) for all i, j. -/
 lemma IsProperOver.isCohomDense_of_coincidences {Λ Y Z D s} (h : @IsProperOver Z D s) {U J}
   [Finite.{1} J] (P : J → (Y ⟶ Z)) (H : ∀ {k} [Field k] [IsAlgClosed k] z B x,
-  (P · B.1 x).FactorsThrough (P · ⟨k⟩ z) → x ∈ U B) : IsCohomDense (Y := testIncl.comp Y)
+  (P · B.obj x).FactorsThrough (P · ⟨k⟩ z) → x ∈ U B) : IsCohomDense (Y := testIncl.comp Y)
   (locConstCoeff Λ) U := by
   let V (ε : J → Set J) : Subfunctor Y :=
     ⟨fun A ↦ {y | ∀ i, ∀ j ∈ ε i, P i A y = P j A y},
@@ -1245,7 +1245,7 @@ lemma isGood_standard_etale (e : MvPolynomial (Fin d) A ≃ₐ[A] R[X]) :
     have x_eq := sub_left_inj.mp equal
     exact x_eq
   refine D.isGood_of_prod_projLine (Iff.mp (D.isGood_iff_of_locally_bijective v
-    (fun c ⟨w, (q : projLine (.of c.1))⟩ m M ↦ by
+    (fun c ⟨w, (q : projLine (.of c.obj))⟩ m M ↦ by
       let m' : Ideal c.obj := m
       let : m'.IsPrime := M.isPrime
       by_cases h : (unimodularRow q).1 ∈ m'

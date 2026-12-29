@@ -153,7 +153,7 @@ lemma exists_siegel_set : ∃ Ω, IsCompact Ω ∧ ∀ g, ∃ γ, ∃ x : p → 
   have q := hr _ m ⟨_, ⟨_, by rw [Matrix.mul_assoc _ W.val, u, Matrix.mul_invOf_cancel_left,
     U.gram_invariant, P.gram_lk]⟩, by erw [← gram_mul, W.val.mul_assoc, u,
     Matrix.mul_invOf_cancel_left, U.gram_invariant, P.gram_kk]⟩
-  have ⟨a, ha⟩ := S.witt ⟨_, P.gram_lk⟩ (q.1.imp' (· * W.1⁻¹) (by simp))
+  have ⟨a, ha⟩ := S.witt ⟨_, P.gram_lk⟩ (q.1.imp' (· * W.val⁻¹) (by simp))
     (P.gram_kk.trans ((gram_mul ..).trans q.2).symm)
   choose δ x y ν hκ hy using h g a
   choose t ht using fun i ↦ le.dest (le_neg.1 (not_lt.1 (y.det_ne_zero <| det_eq_zero_of_row_eq_zero

@@ -133,7 +133,8 @@ lemma sum_eq_sum_fromCols (f : Matrix a (N ⊕ n) R → ℂ) : ∑ w, f w = ∑ 
   Bijective.sum_comp ⟨fromCols_inj.uncurry, (⟨(_, _), ·.fromCols_toCols⟩)⟩ f ▸ sum_prod_type_right _
 
 omit [Fintype R] in
-lemma injective_gl_inv_mul_mul (f : GL a R) (g : GL b R) : Injective (f⁻¹.1 * · * g.1 : Matrix a b
+lemma injective_gl_inv_mul_mul (f : GL a R) (g : GL b R) : Injective (f⁻¹.val * · *
+    g.val : Matrix a b
   R → _) := (mul_left_injective_of_invertible _).comp (mul_right_injective_of_invertible _)
 
 attribute [local simp] inv_mul_eq_iff_eq_mul_of_invertible Matrix.mul_apply

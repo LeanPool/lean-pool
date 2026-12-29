@@ -264,7 +264,8 @@ variable {P s} {y : Parameters.E P s}
 unity ζ. -/
 lemma Parameters.exists_zeta_pow_eq (h : IsOfFinOrder y) : ∃ k < P.N₁ s, ζ P s ^ k = y :=
   isPrimitiveRoot_zeta.eq_pow_of_pow_eq_one (by_contra (by grind [lt_d, by
-  simpa [finrank_eq_two_mul_card_infinitePlace, Fintype.card_congr (placeMulEquiv ..).1, NeZero.pos,
+  simpa [finrank_eq_two_mul_card_infinitePlace, Fintype.card_congr (placeMulEquiv ..).toEquiv,
+      NeZero.pos,
     d_prime, Nat.totient_prime] using totient_mul_totient_le_finrank _ _ (coprime_N₁_d ..)
     isPrimitiveRoot_zeta <| .iff_orderOf.2 <| orderOf_eq_prime (pow_mul y .. ▸
     orderOf_dvd_iff_pow_eq_one.1 ((IsCyclotomicExtension.Rat.torsionOrder_eq.trans

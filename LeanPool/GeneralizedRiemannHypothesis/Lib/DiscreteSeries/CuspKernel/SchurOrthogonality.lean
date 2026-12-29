@@ -214,7 +214,7 @@ lemma toL2_spec : IsDerivedAction rightRegularL2 hg.toL2 l.dsAction ∧
     rightRegularL2 g (hg.toL2 y) = smear _ c β g :=
     (simpleFunc.denseRange (by simp)).eq_of_inner_right ℂ fun w ↦
     toLp_toSimpleFunc w ▸ .trans (by simpa [toL2, i, -map_mul, ← e, mul_left_comm, mul_comm] using
-    (_root_.GRH.integral_conv (· * g) (((SimpleFunc.memLp_iff_integrable two_ne_zero nofun).1
+    (_root_.GRH.integral_conv (· * g) (((SimpleFunc.memLp_iff_integrable nofun).1
     (simpleFunc.memLp w)).inner_const 1) (integrable_bump_inv_smul 1 β (by fun_prop)) (.of ⟨_,
     norm_dsCoeff_le_one hg⟩)).1)
     (integral_inner (integrable_bump_inv_smul (hF := by fun_prop) ..) _)

@@ -131,7 +131,7 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
       (fun x o ↦ ?_) (·.ideleLogVal_add_rev_nonpos D.piIdele_spec fun o n m w H ↦ e ?_)
     · erw [ideleLogVal, ideleLogVal, 𝔪.valued_generator,
         multiplicity_mul w.prime (.of_prime_left w.prime 𝔪.ne_bot), ← span_piGBar,
-        ← count_normalizedFactors_eq_multiplicity (right_ne_zero_of_mul 𝔪.ne_bot),
+        ← Ideal.count_normalizedFactors_eq_multiplicity,
         ϑ.Q.prod_coe_sort,
         Finset.prod, normalizedFactors_prod_of_prime] <;>
         simp [ideleA, chosenIdele, valued_generator, prime, count_map_eq_count', asIdeal_injective,
@@ -153,7 +153,7 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
     have := by simpa [twoKernelAction, liftKernel_ω, pairWeilFinite_scalarFin,
       (D.charUnramifiedAt_rankTwist_of_N_mem _ _ _ _ (D.isSplitLevel_piPlaces.natCast_mem _
       w.property)).det_maxCompactAt_eq_one (D.isSplitLevel_piPlaces.star_notMem
-      _ w.2 <| ·.symm ▸ w.2) (D.scalarFin_centralGen_mem ..)] using
+      _ w.property <| ·.symm ▸ w.property) (D.scalarFin_centralGen_mem ..)] using
       chain₂_equivariant (liftKernel ϑ) fun _ ↦ scalarFin _ (D.centralGen w)
     rw [← inv_mul_cancel_left _ g, d, mul_assoc,
       (isGeneric_unfoldStage ..).unipotent_mul _ u hu (hasDegreeGe_two_of_odd _ o hu)]

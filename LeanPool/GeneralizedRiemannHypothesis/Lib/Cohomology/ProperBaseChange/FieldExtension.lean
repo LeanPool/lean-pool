@@ -59,7 +59,8 @@ lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ 
   refine (h.isCohomContinuous.isFilteredColimit_adjoin s T a n).imp (fun p ↦ .of_ker _ fun x g ↦
     (p ∅ _ ((map_comp _ (baseChangeTransition s _ rfl) _).symm.trans g)).elim fun t ⟨_,
     e⟩ ↦ by simpa [HV.map] using! map_eq_zero_of_factors (by ext; exact baseChangeOf.ext rfl (
-    congrArg _ <| (β t).2 ·) : b t ≫ _ = 𝟙 _) ((map_comp ..).trans e)) (· · |>.elim fun t ⟨x, e⟩ ↦
+    congrArg _ <| (β t).commutes' ·) : b t ≫ _ = 𝟙 _) ((map_comp ..).trans e))
+    (· · |>.elim fun t ⟨x, e⟩ ↦
     .elim (image_subset_nonunits_valuationSubring (A := (adjoin ..).toSubring) _
     (ker_ne_top (β t))) fun V W ↦ let i := ofHom (R := adjoin S _) (Subring.inclusion W.1)
     ⟨map _ (b t) n x, e ▸ (map_comp (baseChangeTransition s (ofHom V.subtype) rfl)

@@ -226,7 +226,7 @@ lemma exists_roots_of_unity_ellVal_le [Finite κ] {δ : NNReal} (hδ : 0 < δ) (
       ↑O),
   (∀ n, (D n).Monic) → ∑ n, (D n).natDegree ≤ L → (∀ k j, ↑ℓ ∣ (u k j - 1) ^ a) → (∀ k,
   ellVal ((F k).eval (u k)).val ≤ B k.1) → ∃ ζ : σ → ↑O,
-  (∀ k, ellVal ((F k).eval (ζ · ^ k.2.1)).val ≤
+  (∀ k, ellVal ((F k).eval (ζ · ^ k.2.val)).val ≤
   ↑(δ + B k.1)) ∧ ∀ j, ζ j ^ ℓ ^ N = 1 ∧ ∀ n, ellVal ((D n).eval (ζ j)).val ≤ δ := by
   choose r r0 e r1 using exists_pow_btwn (x := ‖(ℓ : PadicAlgCl ℓ)‖ ⊔ ℓ ^ (-δ.toReal)) (q + L + ℓ +
     m * a).succ_ne_zero (by simp [norm_p_lt_one, rpow_lt_one_iff, Fact.out, *]) one_pos
@@ -238,11 +238,11 @@ lemma exists_roots_of_unity_ellVal_le [Finite κ] {δ : NNReal} (hδ : 0 < δ) (
   let good (ζ : σ → ↑O) (j : σ) := ζ j ^ ℓ ^ N = 1 ∧ ∀ n, ellVal ((D n).eval (ζ j)).val ≤ δ
   have result : ∃ ζ : σ → ↑O,
       (∀ k, ℓ ^ (-B k.1 : ℝ) * r ^ #(univ : Finset σ) ≤
-        ‖((F k).eval ((univ : Finset σ).piecewise (ζ · ^ k.2.1) (u k))).val‖) ∧
+        ‖((F k).eval ((univ : Finset σ).piecewise (ζ · ^ k.2.val) (u k))).val‖) ∧
       ∀ j ∈ (univ : Finset σ), good ζ j := by
     refine (univ : Finset σ).induction_on
       (motive := fun s ↦ ∃ ζ : σ → ↑O, (∀ k, ℓ ^ (-B k.1 : ℝ) * r ^ #s ≤
-        ‖((F k).eval (s.piecewise (ζ · ^ k.2.1) (u k))).val‖) ∧ ∀ j ∈ s, good ζ j)
+        ‖((F k).eval (s.piecewise (ζ · ^ k.2.val) (u k))).val‖) ∧ ∀ j ∈ s, good ζ j)
       ⟨1, by simp [← ellVal_le_iff, *]⟩ fun j s outside ⟨ζ, H, h⟩ ↦ ?_
     have p d x y (h : x ^ d = (y j).val) G : (MvPolynomial.eval y G : ↑O).val = aeval (x - 1)
       (G.aeval fun i ↦ ite (i = j) ((1 + X) ^ d) (C (y i))) := by
@@ -259,11 +259,11 @@ lemma exists_roots_of_unity_ellVal_le [Finite κ] {δ : NNReal} (hδ : 0 < δ) (
         have root : (w ^ k.2.val - (u k j).val) ^ a = 0 := by
           simpa only [Polynomial.IsRoot, eval_pow, eval_sub, eval_X, eval_C]
             using isRoot_of_mem_roots hw
-        have equation : w ^ k.2.1 = (u k j).1 := sub_eq_zero.mp (eq_zero_of_pow_eq_zero root)
-        have evaluate := p k.2.1 w (s.piecewise (ζ · ^ k.2.1) (u k))
+        have equation : w ^ k.2.val = (u k j).val := sub_eq_zero.mp (eq_zero_of_pow_eq_zero root)
+        have evaluate := p k.2.val w (s.piecewise (ζ · ^ k.2.val) (u k))
           (by simpa [outside] using equation) (F k)
         dsimp only
-        grw [H, evaluate, aeval_eq_sum_range, h.2, O.1.smul_def]
+        grw [H, evaluate, aeval_eq_sum_range, h.2, O.val.smul_def]
         simp only [smul_eq_mul, norm_mul, norm_pow]
         gcongr)
     have V n := ellVal_le_iff.2 <| ((dvd_iff_norm_le ..).1 (eval_dvd (dvd_prod_of_mem D

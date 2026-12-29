@@ -190,7 +190,7 @@ lemma card_parabolic_blockNumber j : ∃ k, ∀ R [CommRing R], Nat.card (parabo
     u.val.val.toBlocks₂₁ = 0) ▸ fromBlocks_toBlocks _
   have d u := isUnit_fromBlocks_zero₂₁'.1 ⟨_, (e u).symm⟩
   by simp [Nat.card_congr (β := parabolic (blockNumber j) × _ × GL T R) (.mk (fun u ↦
-       (⟨(d u).1.unit, fun _ _ ↦ (u.2 ·)⟩, _, (d u).2.unit)) (fun (x, y, z) ↦
+       (⟨(d u).1.unit, fun _ _ ↦ (u.property ·)⟩, _, (d u).2.unit)) (fun (x, y, z) ↦
        ⟨.mk'' (fromBlocks x.val y 0 z) (by simp!), by simpa! [parabolic, BlockTriangular,
        lt_asymm] using! x.property⟩) (by ext : 2; use e ·)), H, Matrix, Nat.card_pi]
      ring⟩

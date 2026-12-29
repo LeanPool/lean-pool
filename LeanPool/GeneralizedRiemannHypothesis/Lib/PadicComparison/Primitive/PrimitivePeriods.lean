@@ -60,7 +60,7 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
   let γ : genericTest ⋙ asModules Θ ⋙ tensorWith K K ⟶ Ψ :=
     whiskerLeft genericTest (c.hom ≫ whiskerRight o _) ≫
       whiskerRight primitiveMap (asModules (periodAlg S) ⋙ tensorWith K K) ≫ θ.hom
-  refine ⟨γ, fun _ _ _ ↦ congrArg (θ.1 _ <| _ ⊗ₜ ·) ((adicMap_algebraMap ..).trans
+  refine ⟨γ, fun _ _ _ ↦ congrArg (θ.hom _ <| _ ⊗ₜ ·) ((adicMap_algebraMap ..).trans
     (congrArg _ (congrArg₂ (tmul _) (mul_one 1) (ext fun _ ↦ one_smul OFlat _)))), ?_⟩
   intro N N' α hN hN' hf P
   have h₀ A : IsPerfectTorsionFree (oFlatLocConst A) := ⟨perfectRing_tensor (by simp) ⟨.of _ OFlat,
@@ -73,7 +73,7 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
       h₀ isPerfectTorsionFree_tilt P
   have completeComparison : (ofModuleHom _ o).IsBijective (𝟙 N) := by
     refine hN.isBijective_of_isReductionMod ⟨.of_ne_zero NeZero.out,
-      maximalIdeal_eq_span_p.rec {}⟩ hS.isCompleteTorsionFree (locConstAlg.1 ·.1 |> v |>.2.1)
+      maximalIdeal_eq_span_p.rec {}⟩ hS.isCompleteTorsionFree (locConstAlg.obj ·.1 |> v |>.2.1)
       irreducible_p (Θ := Θ) o ?_ (isCompleteTorsionFree_completion <|
       isSMulRegular_tensor_witt hS.regular <| h₀ ·) ?_
     · intro n _

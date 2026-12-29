@@ -140,7 +140,7 @@ include h
 lemma pull {S' L' e' f} F (he : ∀ z, e (F z) = e' z ≫ f) (hF : ∀ l ∈ L', F l ∈ L := by aesop) :
     @HasThetaCoords S' _ V' _ L' e' (N.pull f) (B.pullForm F) (χ ∘ F) (θ ∘ F) :=
   ⟨h.isLinearSystem.pull f, h.rec (by simp_all [isAppellHumbert_iff, riemannForm]),
-  (h.3 · |>.imp (by fun_prop) (by aesop)), (he · ▸ h.4 _ :)⟩
+  (h.mem_thetaSpace · |>.imp (by fun_prop) (by aesop)), (he · ▸ h.hasFieldCoords _ :)⟩
 
 /-- If θ gives theta coordinates of type (B, χ) for N along e, then the monomials of degree m in
 θ give theta coordinates of type (mB, χ^m) for the m-th power of N. -/
@@ -159,7 +159,7 @@ lemma pow m : HasThetaCoords L e (N.pow m) (m • B) (χ ^ m) fun z i ↦ ∏ a,
 lemma pull_translate {f a} (he : ∀ z, e (z + a) = e z ≫ f) : HasThetaCoords L e (N.pull f) B
   (fun l ↦ χ l * B.riemannPhase l a) fun z i ↦ B.thetaShift a (θ · i) z := ⟨h.isLinearSystem.pull f,
   h.isAppellHumbert.shift a, by simp [↓h.isAppellHumbert.thetaShift_mem, h.mem_thetaSpace],
-  (he · ▸ h.4 _ |>.smul (by simp))⟩
+  (he · ▸ h.hasFieldCoords _ |>.smul (by simp))⟩
 
 include h'
 

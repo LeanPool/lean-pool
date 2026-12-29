@@ -122,7 +122,7 @@ lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (
   exact ⟨_, ⟨(⟨e · ≫ ofHom (mkₐ ..)⟩), fun _ _ ↦ (h ..).2 ((le_iSup J.uncurry
     (_, _)).trans mk_ker.ge)⟩, fun d x ↦ ⟨⟨ofHom (liftₐ _ _ (iSup_le fun _ ↦ (h ..).1 (by
     simpa [-Functor.map_comp] using! x.property ..)))⟩,
-    congr(⟨(⟨$(Sigma.ι_comp_desc (x.1 · |>.1) ·)⟩), _⟩)⟩⟩⟩)
+    congr(⟨(⟨$(Sigma.ι_comp_desc (x.val · |>.1) ·)⟩), _⟩)⟩⟩⟩)
     <;> solve_by_elim [forall_bijective_iff_bijectiveUpTo.1, h.isClosedClass.1,
     (isZero_kernel_of_mono _).eq_of_src, h.isClosedClass.of_bijective,
     pointMap_id_bijective_of_fullyFaithful])) _)) Y k)

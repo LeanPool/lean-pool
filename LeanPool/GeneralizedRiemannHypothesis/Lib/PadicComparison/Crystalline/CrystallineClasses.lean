@@ -127,7 +127,8 @@ lemma hasCrysComparison_chart [h : CrysPeriodAlgebra] {R} [CommRing R] [Algebra 
         change F.toRingHom (g (X j)) = y.hom'.toRingHom (polyEval t (X j))
         rw [show g (X j) = AddMonoidAlgebra.of OC G (Pi.single j 1) by simp [g],
           show polyEval t (X j) = t j by simp [polyEval]]
-        exact up_inj.1 (k j))).rec fun x ⟨a, c⟩ ↦ ⟨⟨CommAlg.homOfRingHom x.hom' (F.2 · ▸ congr($a
+        exact up_inj.1 (k j))).rec fun x ⟨a, c⟩ ↦
+        ⟨⟨CommAlg.homOfRingHom x.hom' (F.commutes' · ▸ congr($a
     _))⟩, ⟨congr(⟨CommAlg.homOfRingHom $(c).hom' _⟩), fun _ ↦ by ext; exact congr($a _)⟩, by
     rintro ⟨z⟩ ⟨⟨⟩, n⟩
     cases (e A).injective (a₁ := z.hom'.comp includeLeft) (funext n)
@@ -143,7 +144,7 @@ lemma FP.pdReduction_reprBy [CommRing S] G :
     ↾fun x ↦ ⟨(⟨_ ≫ (pdReduction (.id _)).map f⟩, _), (congr((pdReduction _).2 f $(x.2 ·)))⟩)
   isClosedClass.of_bijective (Subfunctor.range (.mk fun _ ↦ ↾(·.1.1) : L ⟶ _)).ι (fun B ↦
     (Equiv.subtypeUnivEquiv
-    fun y ↦ ⟨⟨(y, _), (Quot.out_eq <| y.1.1 ·)⟩, rfl⟩).bijective) fun _ _ _ ↦ fun _ ↦ by
+    fun y ↦ ⟨⟨(y, _), (Quot.out_eq <| y.1.toRingHom ·)⟩, rfl⟩).bijective) fun _ _ _ ↦ fun _ ↦ by
     refine Ten.devissage.bijective_range_of_cech _ fun m ↦ have hy :=
         ((eval₂Hom (G.algebra.algebraMap.comp (pdQuotientMk S))
             Prod.snd).liftOfSurjective_comp_apply
@@ -311,7 +312,7 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
       IsDerivedComplete.cohomology (fun D ↦ D.2.isDerivedComplete) N n
     -- A divisible kernel maps to zero in derived-complete cohomology.
     obtain ⟨_, equality⟩ := complete.exists_eq_of_approx hS.isDerivedComplete 0
-      (fun z : (u n).ker ↦ coordinate ((t n).symm z.1))
+      (fun z : (u n).ker ↦ coordinate ((t n).symm z.hom'))
       (fun z ↦ ⟨0, (divisible z).imp (fun y equation ↦ by
         simp [← equation, Nat.cast_smul_eq_nsmul, coordinate])⟩) x
     simpa only [LinearMap.zero_apply, coordinate] using equality.symm

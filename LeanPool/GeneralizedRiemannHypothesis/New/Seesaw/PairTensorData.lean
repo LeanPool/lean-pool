@@ -57,7 +57,8 @@ lemma exists_branching_pairing [Nonempty n] {l l' s t r} {σ : _ ⊕ Unit ≃ n'
     exists_branching_matrix (fun _ ↦ σ) κ₀ 0 e e₀ (funext₂ fun w q ↦ (κ w q).sub_add_min_cancel
     (d w (q - 1)).toNat) (by grind -linarith) nofun (by grind -linarith [card_pos_iff])
   use A * b, ⟨_, by introv _; rw [map_intCast_mul_mulVec, mulVec_mulVec v, b1 _ (g.1.map <|
-    f ·) (f · |> u.1.map |>.det)] <;> simp [map_intCast_mul_mulVec, ← mulVec_mulVec, Units.smul_def,
+    f ·) (f · |> u.val.map |>.det)] <;> simp [map_intCast_mul_mulVec, ← mulVec_mulVec,
+    Units.smul_def,
     ← ext_iff, PolyRep.blockScalar, reindex_equiv σ]; tauto, fun τ ↦ ?_, fun M m _ _ ↦ ?_⟩, fun g ↦
     (integral_algFormCoeff_blockEmb (stdSpace ..) (by simp) b3 (_ ∘ₗ conjWeylRep κ e g⁻¹) _).imp
     fun _ H V _ η φ _ _ _ ↦ by simpa [algFormCoeff, map_intCast_mul_mulVec,

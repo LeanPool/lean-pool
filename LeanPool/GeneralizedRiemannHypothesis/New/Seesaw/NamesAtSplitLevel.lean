@@ -493,7 +493,7 @@ f(k⁻¹Sg) applied to v, times explicit characters `IsSplitLevel.detCharAt` of 
 lemma pairWeilFinite_name k v : pairWeilFinite _ _ a b (embedGL g,
   h.embedGL k) (name (liftFn f) v) = ((detCharAt (b.spaceChar (card n')) (card n')
   g)⁻¹ * detCharAt (a.spaceChar (card n)) (card n) k) • name (P := P) (liftFn f <| k⁻¹.1 * · *
-    g.1) v := by
+    g.val) v := by
   nth_rw 2 3 [← atPlaces_embedGL g, ← atPlaces_embedGL k]
   ext1; simp [name, pairWeil_name_on, h.disjoint_star,
     embedGL_mem_supportedOn, -coe_units_inv, -atPlaces_embedGL]
@@ -639,8 +639,8 @@ private lemma schrodinger_sum_eq_sum_liftFn (h' : IsSplitLevel S N) :
 names at P, with D, D' = diag(1, …, 1, N) on P ∩ S, P ∖ S. -/
 lemma translateSum_eq_sum_name (h' : IsSplitLevel S N) v v' :
   translateSum n n' S N m (projOnFinPart _ S v ⊗ₜ projOnFinPart _ S v') =
-    ∑ z, name (P := P) (lastColDatum z <| · * (h.diagN n S).1) v ⊗ₜ
-      name (P := P) (charDatum z <| (h.diagN m (P \ S)).1 * ·) v' := by
+    ∑ z, name (P := P) (lastColDatum z <| · * (h.diagN n S).val) v ⊗ₜ
+      name (P := P) (charDatum z <| (h.diagN m (P \ S)).val * ·) v' := by
   let j : 𝔸f E := idem P; let ε : 𝔸f E := idem S
   have a : ε * star ε = 0 ∧ j + star j = ε + star ε := by
     simp [j, ε, DFunLike.ext_iff]; grind [IsSplitLevel]

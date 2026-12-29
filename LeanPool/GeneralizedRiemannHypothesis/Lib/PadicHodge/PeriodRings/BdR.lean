@@ -68,7 +68,8 @@ lemma WittCFlat.eventually_smul_sub_mem (a d : WittCFlat) m : ∀ᶠ g : Gp p in
     simp [← coeff_tiltMap _ (x.mk_untiltRoot n), ← map_sub, (Quotient.eq_zero_iff_dvd ..).2,
       dvd_iff_norm_le, b.le, -map_smul])))
   let Z :=
-    (mk p (fun i ↦ (⟨(· • a.1 i), (mk'_surjective OFlat⁰ (a.coeff i)).rec fun (c, e) ↦ (· ▸ by simpa
+    (mk p (fun i ↦ (⟨(· • a.coeff i), (mk'_surjective OFlat⁰ (a.coeff i)).rec fun (c, e) ↦ (· ▸ by
+        simpa
     [smul_div₀'] using! ((A c).div (A e) (by simp [smul_eq_zero_iff_eq])))⟩ : C(Gp p, _))) - a) * d
   have E g : Z.map (ContinuousMap.evalAlgHom ℤ _ g).toRingHom = (g • a - a) * d := by aesop
   have coefficientNear (i : ℕ) : ∀ᶠ y in nhds ((Z.coeff i) 1),
@@ -129,7 +130,7 @@ lemma exists_tPeriod {p} [ThePrime p] : ∃ t, Associated (mu * p : Amax) t ∧ 
       grind [map_natCast, frobEnd_algebraMap, frobEnd_tau, xi_mul_tau, congr(frobEnd ($k : Amax))]
     ⟨t, ⟨(isUnit_of_dvd_sub u.isUnit (π := ↑p) (by simp [← xi_mul_tau, mul_assoc])).unit, e⟩, h,
     fun g ↦ (Lift.mu_sq_dvd_smul_mu_sub g).rec fun d k ↦ eq_of_forall_pow_dvd_sub p (.trans ⟨mu ^ 2,
-      rfl⟩ <| ·.rec ⟨p * d + ((cyclotomicGp g).val + mu * d) ^ 2 * g • c - (cyclotomicGp g).1 •
+      rfl⟩ <| ·.rec ⟨p * d + ((cyclotomicGp g).val + mu * d) ^ 2 * g • c - (cyclotomicGp g).val •
       c, by simp [t, eq_add_of_sub_eq k, smul_def]; ring!⟩ fun n ⟨z, H⟩ ↦ ⟨u ^ 2 * frobEnd z,
       mul_left_cancel₀ (ne ↑p) (by convert congr(frobEnd $H) <;> simp [← smul_frobEnd, h,
       ← congr(frobEnd $xi_mul_tau), ← a, smul_def] <;> simp [frobEnd] <;> ring)⟩)⟩

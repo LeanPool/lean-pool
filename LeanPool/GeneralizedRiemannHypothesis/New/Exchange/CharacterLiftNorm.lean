@@ -214,7 +214,7 @@ lemma Data.auxLift_injective_and_hasSum_inner : ∃ A ≠ 0, ∀ ϑ, Injective (
       places_levelModulus.ge.mt ·) (by
         simp [↓c, prod_eq_zero_iff, fun i ↦ (O.twistPlace i).ne_bot])
   replace H (y : D.principalForms (D.spaceW j)) := H O.a O.b sharp _
-    (mem_levelSpace_formRep_iff.1 y.2 · ∘ by
+    (mem_levelSpace_formRep_iff.1 y.property · ∘ by
       simp [O.ker_reductionK₀_eq, levelOf, funext_iff]
       tauto)
   refine ⟨.of_ker _ (fun y z ↦ ?_), fun x y ↦ ?_⟩

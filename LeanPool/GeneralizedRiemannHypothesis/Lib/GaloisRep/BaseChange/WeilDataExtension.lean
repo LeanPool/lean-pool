@@ -338,7 +338,7 @@ attribute [local simp] prime of_prime_left differentIdeal_ne_bot im_pos
 private lemma nonempty_splittingChar_of_cmOver {E L : Type} [Field E] [CMType E]
     [Field L] [Algebra E L] [h : CMOver E L] [SplittingChar E] : Nonempty (SplittingChar L) := by
   let i := algebraMap E L
-  have compat := (by simpa [RingHom.ext_iff] using h.2 <| Φ · :
+  have compat := (by simpa [RingHom.ext_iff] using h.mem_type_iff <| Φ · :
     ∀ w : InfinitePlace L, ∀ x : E, Φ w (i x) = Φ (w.comap i) x)
   let normMap : 𝔸 L →* 𝔸 E := .prodMap (.pi (∏ u with u.comap i = ·,
     Pi.evalMonoidHom _ u)) (adeleNorm E L)
@@ -471,7 +471,7 @@ lemma nonempty_weilData_of_unramified {E L : Type} [Field E] [CMType E] [Field L
   obtain ⟨splitting⟩ := nonempty_splittingChar_of_cmOver (E := E) (L := L)
   let : SplittingChar L := splitting
   have compat : ∀ u c, Φ u (i c) = Φ (u.comap i) c := by
-    exact (by simpa [RingHom.ext_iff] using h.2 <| Φ ·)
+    exact (by simpa [RingHom.ext_iff] using h.mem_type_iff <| Φ ·)
   have imagPositive (u : InfinitePlace L) : 0 < (Φ u (i j)).im := by
     rw [compat]
     exact im_pos _

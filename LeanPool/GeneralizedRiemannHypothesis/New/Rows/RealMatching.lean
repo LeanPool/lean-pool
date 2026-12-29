@@ -68,7 +68,7 @@ attribute [local simp↓] mul_pow prod_ne_zero_iff posBlockEmb_spec diagTorus ma
       _root_.funext_iff
 
 lemma realPairWeil_stackedDetProd k u : realPairWeil γ 0 (posBlockEmb j k,
-  u) (posFockVector j (stackedDetProd e fun τ ↦ (η τ · * (k τ).1.1⁻¹ᵀ))) = (∏ τ,
+  u) (posFockVector j (stackedDetProd e fun τ ↦ (η τ · * (k τ).val.val⁻¹ᵀ))) = (∏ τ,
   (k τ).val.val.det ^ card (ι τ))⁻¹ • posFockVector j (stackedDetProd e
   η) := have := congr(posFockVector j $(twoSidedSubst_stackedDetProd e η (u ·) (k⁻¹ ·)))
   by simp_all [rename_eq_aeval, reindex_equiv j]

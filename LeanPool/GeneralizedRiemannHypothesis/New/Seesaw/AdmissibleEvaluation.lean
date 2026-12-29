@@ -538,7 +538,7 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
     (e', i.2)) * ρ i.1 := (kv γ x i).trans (hv (x ⟨·, i.2⟩) i.1)
   have O {x} (y : Ô E) (e : x = y.val) : x ∈ Ô E := e ▸ y.property
   let Z := (stdSpace E X').hom (flipSum (stdSpace E (X ⊕ Unit)) (stdSpace E (X'' ⊕ Unit)))
-  have s {ι : Type} [Fintype ι] (v : ι → _) : semichar (star j.1 * v ·) = 1 := by
+  have s {ι : Type} [Fintype ι] (v : ι → _) : semichar (star j.val * v ·) = 1 := by
     simp [semichar, entrywise, j, mul_mul_mul_comm _ (star _), idem_mul_star hP.disjoint_star]
   let b₁ m := A * π⁻¹ * (l * θ e' m + star j * θ e m)
   have jd : j.val * δ = j.val := congr(($b).2.1)
@@ -581,7 +581,7 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
     simp
   have adjust := neighbour_adjustments π j.val c.val A j_squared disjoint
     (star_normNegOne_mul_self (E := E)) A_explicit
-  have neighbour m : IsNeighbourVector π δ (b₁ m) (γ.1.1 · m) := by
+  have neighbour m : IsNeighbourVector π δ (b₁ m) (γ.val.val · m) := by
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · calc
         δ * b₁ m = A * π⁻¹.val * (c.val * (δ * j.val) * ↑(θ e' m) + (δ * star j.val) *

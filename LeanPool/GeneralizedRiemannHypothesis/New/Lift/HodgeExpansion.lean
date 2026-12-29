@@ -119,7 +119,7 @@ lemma mem_hodgeFil_of_hodge_basis (hx : x ∈ fracSpan) (H : ∀ κ, ∀ ν ∈ 
   obtain ⟨κ, -, -, -, -, P, G⟩ := L.inClass.isPotCrys.exists_hodge_basis (finBasis ..)
   let A := P.map (algebraMap ..).mapMatrix.toMonoidHom *
     (MulEquiv.piUnits.symm (tUnit ^ κ ·)).map (diagonalRingHom ..).toMonoidHom
-  choose ν e using (exists_functional_extend <| (finBasis ..).constr ℕ <| A.2 ·)
+  choose ν e using (exists_functional_extend <| (finBasis ..).constr ℕ <| A.inv ·)
   have hν m : basisValues (ν m) = A.inv m := funext (by simp [basisValues, e])
   simpa [apply_eq_of_mem_fracSpan μ (∑ m, (basisValues μ ᵥ* A) m • ν m) (by simp [hν,
     ← vecMul_eq_sum]) hx] using sum_mem fun m _ ↦ H (κ m) _ ⟨forall_comm.1 fun g ↦

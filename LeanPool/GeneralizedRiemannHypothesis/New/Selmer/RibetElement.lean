@@ -240,7 +240,7 @@ private lemma exists_column_block_lattice (O' : CoeffRing ℓ) (x : Y) {d : ℕ}
       ∀ g, v g = reindex coordinates coordinates (blockDiagonal' (blockRep T · g)) := by
   let Φ R [CommRing R] :=
     (reindexAlgEquiv R R coordinates).toAlgHom.comp blockDiagonalAlgHom
-  let ρ := MonoidHom.pi (O'.1.val.mapMatrix.1.1.comp <| blockRep (t := d) T ·)
+  let ρ := MonoidHom.pi (O'.val.val.mapMatrix.1.1.comp <| blockRep (t := d) T ·)
   obtain ⟨Z, c⟩ := nondegenerate.exists_conj_of_trace_eq ρ (Φ _) (fun y _ H ↦ by
     ext (_ | e) a b
     · have entry := congrFun₂ (LinearMap.congr_fun
@@ -410,7 +410,7 @@ lemma ribet_columns (hc : IsApt V c ϑ) {J' ψ Q} (hq : IsAuxTwist (badPlaces D 
     O'.normLength (blockLoss (blockRep (T π) i) u' (i.elim m₀ fun _ ↦ ν))
   have blockBound : ∑ i, defects i ≤ 4 * card r * D.f * loss D ℓ :=
     l _ u' (·.elim m₀ fun _ ↦ ν) (hB _ _) hL (hl π) fun v ↦
-      MonoidHom.ext (p1 <| hψ.eq_one_of_mem_decompGroup v.2 v.1.isPlaceOver_placeOver ·.2)
+      MonoidHom.ext (p1 <| hψ.eq_one_of_mem_decompGroup v.property v.val.isPlaceOver_placeOver ·.2)
   have countBound : #hG.toFinset ≤ 4 * D.f := card_le_of_subset_placesAboveG D (by simp)
   have hVal : (h : ℝ≥0∞) ≤ padicValNat ℓ D.chosenGroupOrder := by exact_mod_cast hh
   have vBound : (padicValNat ℓ D.chosenGroupOrder : ℝ≥0∞) ≤ crudeUnit ℓ D := by simp [crudeUnit]

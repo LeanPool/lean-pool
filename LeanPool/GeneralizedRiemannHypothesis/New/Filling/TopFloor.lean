@@ -99,7 +99,7 @@ def Level.IntermediateGroup.Cosets (Z : F.IntermediateGroup) :=
 
 instance (Z : F.IntermediateGroup) : Fintype Z.Cosets := @fintypeQuotientRightRel _ _ _
   (fintypeOfIndexNeZero (unitaryLevel_open_compact.2.relIndex_ne_zero unitaryLevel_open_compact.1 <|
-  relIndex_eq_zero_of_le_right Z.2.2 ·))
+  relIndex_eq_zero_of_le_right Z.property.2 ·))
 
 /-- The number 𝐌(Z)·𝐌(K(g))/v² in [0, ∞], with 𝐌 the measure `Level.groupMeasure` and v the product
 `Level.unipotentMass` of the floor volumes. -/

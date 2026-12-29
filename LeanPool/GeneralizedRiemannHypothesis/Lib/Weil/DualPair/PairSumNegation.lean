@@ -108,7 +108,7 @@ lemma pairWeil_name_on (hg : g ∈ supportedOn n A) (hh : h ∈ supportedOn n' A
   (g, h) (name _ A Ψ f) = ((a.spaceChar (card n)).val (detOn A h.val) / (b.spaceChar (card n')).val
   (detOn A g.val) * √(ideleAbs (detOn A g.val)) ^ card n' / √(ideleAbs (detOn A h.val)) ^ card n :
   ℂ) •
-  name _ A (Ψ <| matToVec <| h⁻¹.1.1 * vecToMat · * g.1.1) f := by
+  name _ A (Ψ <| matToVec <| h⁻¹.1.1 * vecToMat · * g.val.1) f := by
   rw [pairWeil_apply, onHom_fin, ω_name_on, smul_smul, eq_div_of_mul_eq'
     (by aesop : detOn A _ * detOn A g.val ^ card n' = detOn A h.val ^ card n)] <;>
     simp [det_of_supportedOn hA, AutChar.spaceChar, AutChar.baseChange_apply_coe_toFun, *]

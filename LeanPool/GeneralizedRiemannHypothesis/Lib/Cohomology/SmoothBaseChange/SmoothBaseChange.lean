@@ -84,7 +84,7 @@ lemma isBijective_algToBaseChange F : (Comparison.restrict (TestOver.toTest A) F
         Subtype.ext (Prod.ext rfl rfl)
       exact projected.trans (congrArg
         (fun f : (testIncl ⋙ geomPoints R A Y).obj c ⟶ _ ↦ f y) mapId).symm
-    · exact ⟨⟨CommAlg.homOfRingHom _ (congr($k.1.2.1.1 ·).symm)⟩,
+    · exact ⟨⟨CommAlg.homOfRingHom _ (congr($(k).val.2.1.1 ·).symm)⟩,
         ⟨.symm congr(⟨$(k).val.1.down, _, _⟩), rfl⟩, by bound⟩
     · exact ConcreteCategory.bijective_of_isIso (F.map (𝟙 c))
 

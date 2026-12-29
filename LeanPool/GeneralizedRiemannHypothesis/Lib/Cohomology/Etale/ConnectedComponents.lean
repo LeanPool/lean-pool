@@ -42,7 +42,7 @@ lemma hasPartitions_locConstCoeff {Λ} : HasPartitions testIncl (locConstCoeff �
   h ↦ Eq.subst (by ext x <;> use congr(x.down $(by ext; erw [mem_prod]; simp))) (Equiv.ulift.trans
   ((LocallyConstant.congrLeft ((homeomorphOfRingEquiv (.ofBijective (RingHom.prod ..) h)).trans
   primeSpectrumProdHomeo)).trans (.mk (fun x ↦ (up (x.comap (.mk .inl)), up (x.comap (.mk .inr))))
-  (fun (⟨x⟩, ⟨y⟩) ↦ ⟨Sum.elim x y, (⟨x.2 ·, y.2 _⟩)⟩) (by cat_disch)))).bijective⟩
+  (fun (⟨x⟩, ⟨y⟩) ↦ ⟨Sum.elim x y, (⟨x.property ·, y.2 _⟩)⟩) (by cat_disch)))).bijective⟩
 
 /-- For φ: C' → C, α: N' → N∘φ, Ψ: C → D, G from D to S-modules and G∘Ψ ≅ M: restriction
 Ext^n(N, G∘Ψ) → Ext^n(N', G∘Ψ∘φ) is bijective for all n iff Ext^n(N, M) → Ext^n(N', M∘φ) is. -/

@@ -223,7 +223,7 @@ open Polynomial Units Fintype Matrix Metric Filter Submodule
 /-- Base change ω ∘ N to E of an algebraic Hecke character ω of K₀; its exponent at an embedding
 σ of E is that of ω at σ|K₀. -/
 noncomputable def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) : AlgHeckeChar E :=
-  ⟨(ω.val.1.comp (Units.map (adeleNorm ..)), .ofAdd (ω.1.2.toAdd <| ·.comp (algebraMap ..))),
+  ⟨(ω.val.1.comp (Units.map (adeleNorm ..)), .ofAdd (ω.val.2.toAdd <| ·.comp (algebraMap ..))),
   ω.property.1.preimage_of_continuous, fun x ↦ by
   simp only [MonoidHom.coe_comp, Function.comp_apply, map_adeleNorm_principalIdele, ω.property.2,
     coe_map, _root_.zpow_neg, Finset.prod_inv_distrib, toAdd_ofAdd, _root_.inv_inj]
@@ -243,7 +243,7 @@ lemma exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHeckeChar E) 
   (∀ σ, inducedPrime σ = w → ω.val.2.toAdd σ = d) → CharUnramifiedAt ω.val.1 w → let c :=
     (ω.val.1 (locIdele w (uniformizer w))).val; ∀ {R J q a t}, SphericalClause ρ.rep R J w
     (heckePoly q a fun j ↦ ιℓ (t j * c⁻¹ ^ j)) → SphericalClause ρ'.rep R (fun τ ↦
-    (J τ).map (· + -ω.1.2.toAdd τ)) w ((heckePoly q a t).map ιℓ) := by
+    (J τ).map (· + -ω.val.2.toAdd τ)) w ((heckePoly q a t).map ιℓ) := by
   let θ := ω / show IsHeckeOfType 1 _ by simp [IsHeckeOfType, isOpen_iff_nhds].toAlgebraic (m :=
     d) (by tauto)
   let ν := cycCharIn _ Ω ℓ ^ d * θ.avatar
@@ -253,7 +253,7 @@ lemma exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHeckeChar E) 
     _root_.zpow_mul, ← Complex.ofReal_pow, field] ▸ (avatarCompatAt_of_type_eq_zero θ
     (by aesop)).sphericalClause_of_unramified (fun _ ↦ by aesop) hA
   refine (local_clauses_twist A (μ := ν) (by tauto)).2.elim fun T ⟨U, V⟩ ↦ (h hA).imp (T · ⟨by
-    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.1, x.2.tate_twist d ?_⟩)
+    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.val, x.2.tate_twist d ?_⟩)
     (.imp (U · fun l γ τ t u ↦ (jump_twist_cyclotomicGp (-d) ?_).subst
     (.trans (by simp [Multiset.count_singleton, θ, IsHeckeOfType.toAlgebraic, ← eq_sub_iff_add_eq])
     (b t _))) fun h s hs ↦ V (c := ιℓ c) ((h s hs).of_dvd ⟨C _,

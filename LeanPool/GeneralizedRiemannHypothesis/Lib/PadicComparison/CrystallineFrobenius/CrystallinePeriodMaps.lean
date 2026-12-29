@@ -213,7 +213,7 @@ lemma congruence_relation [IsProper W.hom] {g} (hg : IsFrob A (p ^ f) g) {I : Ty
   have hP i a := z.property (a - σ i a ^ _) (by simpa [σ] using! (hg.pow (e i)).2 (σ i a) (by simp))
   exact (@h _ _ (.of_eq_zero Fact.out (by
       simpa using z.property p hp)) _ (congr($(z.1.2).1.1 ·).trans <|
-    z.2 _ ·)).mono fun i j h ↦ H (baseChangeOf.ext congr(⟨$h⟩) fun a ↦ by
+    z.property _ ·)).mono fun i j h ↦ H (baseChangeOf.ext congr(⟨$h⟩) fun a ↦ by
     simpa [← pow_mul'] using! (hP i a).trans (hP j a).symm)
 
 /-- For Y proper and charted over R (`IsCharted`), Ω the algebraic closure of ℚ, A a

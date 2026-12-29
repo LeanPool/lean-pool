@@ -65,7 +65,7 @@ lemma nonempty_isCompletionEmb_of_isPadicAt (H : IsPadicAt v p A j) :
   Nonempty (IsCompletionEmb v p Γ A j) := have := continuousSMul_of_algebraMap _ _ H.continuous
   let C := a.algebraMap.fieldRange.toIntermediateField
     (a.linearMap.range.isClosed_of_finiteDimensional.closure_eq.le <|
-    padic_mem_topologicalClosure a.2.fieldRange ·)
+    padic_mem_topologicalClosure a.algebraMap.fieldRange ·)
   (exists_inducesPlace K Γ H.comap_eq).rec fun J ⟨⟨_, e⟩, o, r⟩ ↦ let := compHom ..
     ⟨{ this, H, isGalois_iff_isGalois_bot.1 (.tower_top_intermediateField C),
       isLocalGalois_localFieldOf o
@@ -74,7 +74,8 @@ lemma nonempty_isCompletionEmb_of_isPadicAt (H : IsPadicAt v p A j) :
             dvr := H.valRingBelow_eq ▸ inferInstance
            finite_residue := H.valRingBelow_eq ▸ inferInstance, isInvariant.1 _ h :=
              (fixedFieldOf_fixingSubgroup C).le fun ⟨g, G⟩ ↦
-             ((r g).2 (H.4 · ▸ G ⟨_, _, rfl⟩)).rec (by bound), equivariant := (symm ∘' e ·) }⟩
+             ((r g).2 (H.map_algebraMap · ▸ G ⟨_, _, rfl⟩)).rec (by
+                 bound), equivariant := (symm ∘' e ·) }⟩
 
 lemma IsPadicAt.residueCard_eq (H : IsPadicAt v p A j) : _root_.GRH.residueCard (LocField v)
   (intQpBar p) = v.q := by rw! [_root_.GRH.residueCard, H.valRingBelow_eq]; apply card_ResField

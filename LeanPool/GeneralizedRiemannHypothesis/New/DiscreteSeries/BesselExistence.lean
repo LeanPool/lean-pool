@@ -269,7 +269,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
   use g, pow_succ' b _ ▸ ge_trans (by gcongr) (besselSize_le_of_dual g (by bound) (.toLp 2 <| Vᵀ <|
     .inr ·.succ) (fun k ↦ by
     ext; simpa [frameVector, Y, ↓mul_inclMatrix] using! (congr((g⁻¹.val.val *
-    $z) _ (.inr k)).symm)) (fun k h ↦ (l2_opNorm_mulVec _ (.toLp 2 _)).trans (le_of_sq_le_sq (by
+    $z) _ (.inr k)).symm)) (fun k h ↦ (l2_opNorm_mulVec _ _).trans (le_of_sq_le_sq (by
     simp only [CStarRing.norm_of_mem_unitary p.mem_unitary, id_eq, Nat.succ_eq_add_one, of_apply,
         one_mul,
       PiLp.norm_sq_eq_of_L2, reindex_equiv e, Equiv.symm_apply_apply, Fintype.sum_sum_type,

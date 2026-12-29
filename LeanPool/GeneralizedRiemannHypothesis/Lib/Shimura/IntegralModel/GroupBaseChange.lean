@@ -114,7 +114,8 @@ def PEL.HasClassLaws [ModuleObj (𝓞 E) A] (c : Pic _) := c.ParallelogramLaw �
 p∘x from T-points of A' over S' to T-points of A over S. -/
 @[simps! -isSimp apply] noncomputable def IsGroupBaseChange.pointEquiv {T} :=
     LinearEquiv.mk (@h.linear
-  T).mk' (homMk <| h.1.lift _ _ ·.w) (by have := @h.isPullback.hom_ext; cat_disch) (by cat_disch)
+  T).mk' (homMk <| h.isPullback.lift _ _ ·.w) (by have := @h.isPullback.hom_ext; cat_disch) (by
+  cat_disch)
 
 /-- For a base change A' of A along b : S' → S, the O-linear map pulling sections of A over S
 back to sections of A' over S'. -/

@@ -331,7 +331,8 @@ lemma DividedLattice.reduceAt_conj_eq_one j (t : O.chosenModulusSq.reductionK₀
       mul_mem (mul_mem (L.integral a c) (H c d))
         (star_mem_Ô (U.inv_val_eq_conjTranspose L.γ ▸ L.integral b d :))
   ⟨mem_Kf.2 (by simpa [sub_eq_add_neg, add_mem_cancel_right,
-    ite_mem] using mul_mem O.genIntAdele.2 <| G · ·), fun i ↦ (Kf.map_eq_one _).2 fun a b ↦ by
+    ite_mem] using mul_mem O.genIntAdele.property <| G · ·),
+    fun i ↦ (Kf.map_eq_one _).2 fun a b ↦ by
     simp [← modulusResidue_reduction (O.levelModulus 1 _) (places_levelModulus_false.ge ⟨i, rfl⟩),
       reduction_levelModulus_eq_zero_iff.2, by simpa using G]⟩
 

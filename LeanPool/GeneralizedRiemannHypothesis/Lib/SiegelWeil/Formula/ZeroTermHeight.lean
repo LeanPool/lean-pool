@@ -131,7 +131,7 @@ lemma exists_lagrangian_equiv_containing : ∃ σ : _ ≃ {L : Lagrangian S // c
     erw [L.val.property, iff_comm]; constructor <;> intro h x hx
     · obtain ⟨a, w, rfl⟩ :=
         exists_decomp_of_orth _ x (forall_colSpan_dot_eq_zero_iff.1 ((L.val.property x).1 hx · <|
-            L.2 ·))
+            L.property ·))
       erw [add_mem_cancel_left (L.property ⟨_, rfl⟩)] at hx
       simp [← h _ hx]
     · simp [← h _ hx]⟩, ((Lagrangian.eq_of_le ?_).symm.trans ·.completeSplitting.2), fun L ↦

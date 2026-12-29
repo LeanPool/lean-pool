@@ -52,7 +52,7 @@ private lemma realIdele_eq_principalIdele_mul_adeleNorm
   let f := (abelianLift χ).comp (artinMap _)
   have S b : f (principalIdele b) = 1 ↔ 0 < ∏ w, Φ w b.val.val :=
     ((RingHom.equivRatAlgHom ..).bijective.comp bijective_cmType_restrict).prod_comp
-    (· b.1) ▸ by simp [char_artinMap_principalIdele_eq_one_iff fun c h e ↦
+    (· b.val) ▸ by simp [char_artinMap_principalIdele_eq_one_iff fun c h e ↦
     h.false_of_isTotallyComplex (c := (⟨c, e⟩ : ker χ)), f, lt_def, ← norm_eq_prod_embeddings]
   let r := ite (f b = 1) s (Pi.mulSingle Classical.ofNonempty (-1))
   have ⟨y, hy⟩ := denseRange_Φ.exists_mem_open (isOpen_set_pi Set.finite_univ fun w _ ↦
@@ -88,7 +88,7 @@ lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.val = ↑t → ∀ s 
       (z * star z) := by aesop
   have S b : f (principalIdele b) = 1 ↔ 0 < ∏ w, Φ w b.val.val :=
     ((RingHom.equivRatAlgHom ..).bijective.comp bijective_cmType_restrict).prod_comp
-    (· b.1) ▸ by simp [char_artinMap_principalIdele_eq_one_iff fun c h e ↦
+    (· b.val) ▸ by simp [char_artinMap_principalIdele_eq_one_iff fun c h e ↦
     h.false_of_isTotallyComplex (c := (⟨c, e⟩ : ker χ)), f, lt_def, ← norm_eq_prod_embeddings]
   let A := realIdele_eq_principalIdele_mul_adeleNorm (L := L)
   have I := (J.ker_eq_bot (map_injective (adeleMap_injective _))).le

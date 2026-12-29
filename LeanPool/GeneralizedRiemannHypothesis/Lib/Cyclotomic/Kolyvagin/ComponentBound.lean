@@ -301,7 +301,8 @@ lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0
     simp_all [χ, d, mul_smul, sub_smul, cycPowDirichlet_smul_eq_self g.property]
   have U {A v} h g hg := (L A).elim ((by
       simp [χ, ·]) ∘ Z g.val ∘ (.inr ⟨cycCharMod_eq_one_of_dvd ⟨_,
-    rfl⟩ g.2, .inl ⟨v, (IsPlaceOver.valuation_natCast_eq_one_iff h).1 ·, _, h, hg⟩⟩)) (· g hg.1)
+    rfl⟩ g.property, .inl ⟨v, (IsPlaceOver.valuation_natCast_eq_one_iff h).1 ·, _, h, hg⟩⟩))
+    (· g hg.1)
   simpa [sum_smul, χ, (· ∘ ·), ↓cocycle_conj_eq_smul Y, cycPowDirichlet_smul_eq_self (D hφ.1),
     smul_comm d, *, ← zsmul_eq_mul, cycPowDirichlet_smul zmod_eq_natCast_val (hM _)] using
     sum_ord_smul_frob_eq_zero (by
@@ -341,11 +342,12 @@ lemma reciprocity_mod_ell [Finite M] (hN : IsUnit ((N * l).totient : O)) (hq' : 
   choose r hr using (show ∃ r, ∀ g : cycloGalGroup (N * l), L · _ =
     galUnitsRep g r - r from hilbert90_unitsRep ⟨_,
     (hκ.1.comp _).continuous.comp continuous_subtypeVal, fun g _ ↦ by erw [cycCharMod_eq_one_iff.1
-    g.2] <;> simp [mul_smul, ← map_nsmul, hK, hκ.2.1, cycPowDirichlet_smul_eq_self g.2]⟩)
+    g.property] <;> simp [mul_smul, ← map_nsmul, hK, hκ.2.1,
+    cycPowDirichlet_smul_eq_self g.property]⟩)
   choose m hm R using fun i ↦ artin_law_component ha h1 hB hφ hx hq' (congrFun hM) (y :=
     l • r i) (by simp [hK, ← add_eq_of_eq_sub (hr ..), ← map_nsmul]) (fun A a b ↦
     (H A b).imp_left (⟨r i, by simp, fun g c ↦ by simp [← sub_eq_zero, ← hr,
-    hκ.2.2 g ⟨A, ⟨cycCharMod_eq_one_of_dvd ⟨_, rfl⟩ g.2, a, c⟩, ·⟩]⟩)) hs
+    hκ.2.2 g ⟨A, ⟨cycCharMod_eq_one_of_dvd ⟨_, rfl⟩ g.property, a, c⟩, ·⟩]⟩)) hs
   have F u : (u.val.val ^ e * ψ u.val.val) • b.equivFun.symm (m · u * j) = κ τ := by
     obtain ⟨n, k⟩ := congr($(hs u).val).trans zmod_eq_natCast_val,
       cocycle_conj_eq_smul hκ.2.1 (cycPowDirichlet_smul_eq_self t (hK (s⁻¹ u)⁻¹)).1
@@ -489,7 +491,8 @@ lemma exists_detecting_points_component (hX : X ≠ 0) (hl : N + e + 3 < l) : �
   have ex T (j : J T) (h : #T ≤ m) : ∃ z, ∀ q, P q → ¬v q z → q ∉ T ∧ J (insert q T) := .imp (fun z
     (hz : ∀ r ∈ T, _) q k n ↦ ⟨(hz q).mt n, by grind, fun y Z o ↦ j.2 y (.imp_right (.imp_right
     fun u τ ⟨A, i, H⟩ ↦ _root_.by_cases (W k · |>.rec fun σ f ↦ reciprocity_mod_ell R t ‹_› f.1
-    z.2.1 u₃ k z.2.2.2 Z (congrFun o) i.2.2 (by grind) (n ∘ f.2 _ ∘ by simp [*])) (u τ ⟨A, i, by
+    z.property.1 u₃ k z.property.2.2 Z (congrFun o) i.2.2 (by grind) (n ∘ f.2 _ ∘ by
+    simp [*])) (u τ ⟨A, i, by
     simpa [·, -not_lt]⟩)) Z) o⟩) ((C (σ T.toList[·]!)).rec fun x ⟨X, e, n⟩ ↦
     (@exists_not_and_succ_of_not_zero_of_exists (l ^ · • x = 0) (by simpa) ⟨ν, by ext; simp⟩).rec
     fun k _ ↦ ⟨⟨_, nsmul_mem X _, by rwa [← mul_nsmul]⟩, fun r i ↦ V r (j.1 r i) _ (by simp [

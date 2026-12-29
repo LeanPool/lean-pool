@@ -323,7 +323,7 @@ lemma hasSum_partialIntegral_coset B {D A ι b f c} (t : ι → supportedOn n A)
   localLevel n B) (e : localLevel n D = localLevel n A ⊓ localLevel n B) (ht : ∀ g, ∃! γ, (t
   γ).val⁻¹ * g ∈ localLevel n A) : HasSum (fun γ ↦ vacuumCoeff (card m) b (t γ).val *
   partialIntegral D
-  (weilMatrixCoeff b f * (c <| (t γ).1 * ·))) (partialIntegral B (weilMatrixCoeff b f * c)) := by
+  (weilMatrixCoeff b f * (c <| (t γ).val * ·))) (partialIntegral B (weilMatrixCoeff b f * c)) := by
   let region : Set (G E s) := {g | g.2 ∈ localLevel n D}
   let coset (γ : ι) : Set (G E s) := (fun (g : G E s) ↦ (1, (t γ).val) * g) '' region
   have openRegion : IsOpen region := isOpen_localLevel (s := s) D
@@ -412,7 +412,7 @@ lemma exists_dual_datum (h : 2 * card n < card m) {f A} (hf : projOn (S.hom T) A
     simpa [weilMatrixCoeff, pairWeil, finMultiplier_ne_zero] using vanishing
   contrapose c
   have K w (_ : w ∈ A.conjClosure) i k : v (g.2.val i k w) ≤ 1 := (@Finite.exists_max _ _ _ ⟨k⟩ _
-    (v <| g.2.1 i · w)).elim fun l hp ↦ (hp k).trans (_root_.not_lt.1 fun o ↦
+    (v <| g.2.val i · w)).elim fun l hp ↦ (hp k).trans (_root_.not_lt.1 fun o ↦
     have Z : 1 < v (z w) := by simpa [z, ← map_natCast (algebraMap E (𝔸f E)), -map_natCast, field,
       ← WithZero.lt_mul_exp_iff_le, *] using mem_Ô.1 (hN ⟨w, ‹_›⟩) w
     have ⟨μ, hμ⟩ := w.valuedAdicCompletion_surjective E (v (z w) ⊔ v (g.2.val i l w))

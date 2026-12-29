@@ -163,7 +163,8 @@ lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN :
   rotate_left 2
   · have' convolutionZero := congrFun (realConv_eq_zero_of_lift_eq_zero
       (isSharp_modDatum T b _ (inclMatrix _ e)ᵀ ..) _
-      (forall_mem_image.2 (congrFun <| ψ.2.2 ⟨·, (𝔪.mem_principalLevel_iff hN _).2 ·⟩)) ψ.property.1
+      (forall_mem_image.2 (congrFun <| ψ.property.2 ⟨·, (𝔪.mem_principalLevel_iff hN _).2 ·⟩))
+      ψ.property.1
       _ (by
       ext y; choose p g w _ using
         exists_eq_map_mul_rep_mul T.embFin (principalLevel _ N) (·.out_eq) y.2

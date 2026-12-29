@@ -99,7 +99,8 @@ private lemma exists_stdExchange_removing_plane
   congr with h; erw [tsum_eq_single 0 fun x o ↦ by_contra fun H ↦ ?_, constTermAt_zero]
   swap
   · obtain ⟨_, _, _, X, _⟩ := exists_splitting U (.of_ne_zero o) (ite_ne_right_iff.1 H).1
-    rcases (constTermAt_smul_k A X one_ne_zero (f := ·)), (name_eq_zero_of_invariant r.1 (hΨ :=
+    rcases (constTermAt_smul_k A X one_ne_zero (f := ·)),
+        (name_eq_zero_of_invariant r.disjoint_star (hΨ :=
       r.isSchwartzBruhat m) (h⁻¹.mat * X.kAdelic) 1
       (ℓ := θ _ ∘L (X.homTarget W).zeroTerm ∘L pairWeil _ _ · · (g, h)) (fun z f ↦ by
         simp [← zeroTerm_rho_kAdelic (matToVec (vecToMat z * stdForm E s * g⁻¹.mat *

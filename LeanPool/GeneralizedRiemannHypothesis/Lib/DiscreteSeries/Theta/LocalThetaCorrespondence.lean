@@ -45,7 +45,7 @@ include hΦ
 real part of ⟨Φ, π(e_λ)Φ⟩ is positive. -/
 lemma re_inner_integratedRep_pos : 0 < (realInner Φ (integratedRep π l.dsKernel Φ)).re :=
   re_integratedRep_dsKernel_pos hΦ.hasLargeGap hp.unitary_rep hp.derives hΦ.isJointHighest.2.2.2.1
-  (hp.inner_pos Φ · hΦ.2.1 hΦ.2.2.2.1)
+  (hp.inner_pos Φ · hΦ.isJointHighest.1 hΦ.isJointHighest.2.2.1)
 
 lemma isDerivedAction_integratedRep :
   IsDerivedAction π' ((integratedRep π l.dsKernel).toLinearMap ∘ₗ polyVector η) T.swap.oscRows :=
@@ -142,7 +142,7 @@ lemma integratedRep_fix {f : _ → ℂ} (hf : Integrable fun g ↦ f g * ‖g.va
 polynomial P, there is a compactly supported smooth α on the second group with π(e_λ)P =
 π'(α)π(e_λ)Φ. -/
 lemma exists_bump_integratedRep_eq P : ∃ α : Bumps ε', integratedRep π l.dsKernel (polyVector η P) =
-  integratedRep π' (α.1.1 ·⁻¹) (integratedRep π l.dsKernel Φ) := by
+  integratedRep π' (α.val.val ·⁻¹) (integratedRep π l.dsKernel Φ) := by
   obtain ⟨d, v, ⟨⟩, ⟨⟩⟩ := hp.isDerivedAction_integratedRep hΦ, hp.column_rep.unitary_rep,
     exists_integration_by_parts hΦ.hasLargeGap hp.unitary_rep hp.derives,
     isKHighest_dsGenerator hΦ.gap.neg, hΦ.gap
@@ -154,10 +154,10 @@ lemma exists_bump_integratedRep_eq P : ∃ α : Bumps ε', integratedRep π l.ds
     simpa only [smul_eq_mul] using integrable_bump_inv_smul
       (fun g : USign ε' ↦ (↑‖g.val.val‖ : ℂ) ^ card I) α (by fun_prop)
   have translated (α : Bumps ε') (g : USign ε') :
-      π' g (integratedRep π' (α.1.1 ·⁻¹) (ι Φ)) = smear _ (v.continuous (ι Φ)) α g := by
+      π' g (integratedRep π' (α.val.val ·⁻¹) (ι Φ)) = smear _ (v.continuous (ι Φ)) α g := by
     rw [map_integratedRep v (integrableBump α), smear_apply]
     simp only [rep_apply_apply]
-  have a (α : Bumps ε') : integratedRep π' (α.1.1 ·⁻¹) (ι Φ) = G α := by
+  have a (α : Bumps ε') : integratedRep π' (α.val.val ·⁻¹) (ι Φ) = G α := by
     simpa [G] using translated α 1
   have stable (Y : Matrix C C ℂ) (y : MvPolynomial I ℂ) (hy : ι y ∈ G.range) :
       ι (T.swap.oscRows Y y) ∈ G.range := by

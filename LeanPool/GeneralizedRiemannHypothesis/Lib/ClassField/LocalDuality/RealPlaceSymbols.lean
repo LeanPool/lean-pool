@@ -61,7 +61,7 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x} (b : (unitsModule Γ).re
     h.out.pred_pos.ne' (by qify; erw [← mul_left_inj' e.1, ← index, ← relIndex_top_right,
     tate_index_formula_norm (index _)] <;> simp [*, finrank_fixedFieldOf,
     Ne, ↓cokerKerIndex_local_units L _ topEquiv.toAdditive, mul_pow, ← mul_assoc,
-    pow_sub_one_mul NeZero.out])) (h.1.not_dvd_one <| H 1 <| by simpa using! congrArg f ·), rfl⟩
+    pow_sub_one_mul NeZero.out])) (h.out.not_dvd_one <| H 1 <| by simpa using! congrArg f ·), rfl⟩
 
 private lemma index_dvd_ordRat_of_cyclicClass_eq_zero {χ : QZChar Γ}
     (unramified : inertiaGroup Γ A ≤ QZChar.ker χ) (w : (unitsModule Γ).H0) (n : ℤ)

@@ -39,7 +39,7 @@ fixing x (its norm N runs over orderOf g steps): an idele u with μ(N_{L/E}u) = 
 satisfies N = xNBar has cBar·z·u·g(c) = s, z in L, c invertible, sBar = s. -/
 lemma IsStep.exists_selfAdjoint_of_norm [NumberField E] [IsCMField E] [Algebra E E'] [Algebra E' L]
   [IsScalarTower E E' L] {μ} (hμ : IsStep (E := E) E' μ) {g : Gal(L/E)} {x} (hx : g x = x) (hL :
-  E'[x] = ⊤) u (hu : u ∈ normKer L μ) (hN : let N := (u.1 * adeleMap g ·)^[orderOf g] 1; N =
+  E'[x] = ⊤) u (hu : u ∈ normKer L μ) (hN : let N := (u.val * adeleMap g ·)^[orderOf g] 1; N =
     x • star N) :
   ∃ z c, IsUnit c ∧ IsSelfAdjoint (star c * ((principalIdele z * u).val * adeleMap g c)) := by
   let K := fixedField (zpowers g)

@@ -330,7 +330,7 @@ lemma Lift.mul [Finite k]
   choose Φ v e f using fun i n (_ : Fintype n) ↦
     (i.rec h' h : Lift Z (cond i F G) (cond i F' G')).exists_descendsTo n
   refine ⟨∑ a ≤ m, induceClassFn rightHom (Subgroup.subtype ⟨⟨⟨left ⁻¹' (parabolic (decide <| ·.1 <
-  a)).carrier, @fun x ↦ (·.mul <| ·.map x.2)⟩, by
+  a)).carrier, @fun x ↦ (·.mul <| ·.map x.right)⟩, by
   simp⟩, @fun x ↦ .map x.right⁻¹ ∘ (parabolic _).inv_mem'⟩)
   (∏ i, _ ∘ MonoidHom.mk' (fun ⟨s, h⟩ ↦ ⟨blockHom _ i ⟨_, h⟩, s.right⟩) fun x y ↦
   congrArg₂ _ ((blockHom

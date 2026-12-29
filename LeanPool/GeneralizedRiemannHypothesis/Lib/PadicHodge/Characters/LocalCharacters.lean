@@ -54,7 +54,7 @@ variable (w) in
 /-- At each A over w the avatar of θ has finite type, jumps −n(ι⁻¹τ); each s of degree m ≤ 1 is
 Art(x), ord x = m, with X − ιθ_w(x) killing s. -/
 def AvatarCompatAt := ∀ ⦃A⦄, IsPlaceOver A w → let r := (scalar (Fin 1)).comp θ.avatar
-  IsFiniteTypeAt r A ∧ HasJumpsAt r A ({-θ.1.2.toAdd ·}) ∧ ∀ s, ∀ m ≤ (1 : ℕ), ∀ h :
+  IsFiniteTypeAt r A ∧ HasJumpsAt r A ({-θ.val.2.toAdd ·}) ∧ ∀ s, ∀ m ≤ (1 : ℕ), ∀ h :
     IsFrob A (w.q ^ m) s⁻¹, ∃ x, Valued.v x.val = .exp (-m) ∧ localArtin Gal(Ω/E) A w x =
     (⟨s, inv_mem h.1⟩ : decompGroup ..) ∧ PolyKillsAt r A s (X - C (ιℓ (θ.val.1 (locIdele w x))))
 
@@ -87,7 +87,7 @@ avatar is unramified (crystalline above ℓ), has jump −n(ι⁻¹τ) at τ, an
 every geometric Frobenius. -/
 lemma AvatarCompatAt.sphericalClause_of_unramified {θ} (H : AvatarCompatAt w θ) (h :
   CharUnramifiedAt θ.val.1 w) : SphericalClause ((scalar (Fin 1)).comp (avatar θ)) Eq
-  ({-θ.1.2.toAdd ·}) w (X - C (ιℓ (heckeCoeff θ.val.1 ∅ w))) := by
+  ({-θ.val.2.toAdd ·}) w (X - C (ιℓ (heckeCoeff θ.val.1 ∅ w))) := by
   intro A hA
   choose a b x e _ p using H hA
   simpa [isGoodAt_iff, *, heckeCoeff, h.apply_locIdele_eq_zpow (x ..)] using

@@ -111,7 +111,7 @@ ring ℤ[G/U]. -/
 abbrev fixedSUnitsRep : Representation ℤ (G ⧸ U.toOpenSubgroup.toSubgroup) (fixedSUnits N U) :=
   lift _ (unitsRep.subrepresentation _ fun g _ ↦
   .imp (by simpa [isEquiv_comap.eq_one_iff_eq_one] using! · <| ·.comap (toRingHom G Ω g))
-  (unitsRep.le_comap_invariants _ _ ·)) (LinearMap.ext fun x ↦ Subtype.ext <| x.2.2 ⟨·, ·⟩)
+  (unitsRep.le_comap_invariants _ _ ·)) (LinearMap.ext fun x ↦ Subtype.ext <| x.property.2 ⟨·, ·⟩)
 
 /-- Auxiliary primes: distinct v_i ∤ N with places and Frobenii in U; m ∣ N; U fixes μ_m and
 contains all inertia off N; I is the inertia off N and the v_i; primes above N generate the
@@ -168,7 +168,7 @@ def SplitPlaces.liftToSubgroup (B : OpenSubgroup G) (Q : OpenNormalSubgroup B.to
   1) (σ : G ⧸ B.toSubgroup → G) (e : ∀ x,
   σ x = x) : SplitPlaces m N ((↑) ⁻¹' I) Q (ι × G ⧸ B.toSubgroup) := by
   have o (θ : ι × _) := (s.isPlaceOver θ.1).smul (σ θ.2)⁻¹
-  choose w W k using (o · |>.exists_above (L := fixedFieldOf B.1))
+  choose w W k using (o · |>.exists_above (L := fixedFieldOf B.toSubgroup))
   refine ⟨c, s.dvd_level, w, fun ⟨_, a⟩ θ q ↦ ?_, (s.level_notMem ·.1 ∘ by simp [← k]), _, W,
     fun _ ↦ ⟨_, r (U.isNormal'.conj_mem _ (s.isFrob _).2 _)⟩,
     fun θ ↦ ⟨(((o _).ramification_in_tower _ (W θ)).1

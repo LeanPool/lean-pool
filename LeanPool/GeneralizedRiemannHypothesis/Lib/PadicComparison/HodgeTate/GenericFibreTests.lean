@@ -177,7 +177,8 @@ def thickeningOver : PadicTest ⥤ CommAlg k := by
   refine ⟨(.of k ·.Thickening), fun {c d} f ↦ ofHom ⟨mapThickening f,
       fun _ ↦ congr($(d.uniqueLift.uniq
     ⟨.comp ((mapThickening f).restrictScalars _) _, ((thickeningProj_mapThickening f _).trans <|
-    c.uniqueLift.1.1.2 · ▸ (mapGeneric f).2 _)⟩).val _)⟩, ?_, ?_⟩ <;> intros <;> ext ⟨⟩ <;>
+    c.uniqueLift.toInhabited.default.2 · ▸ (mapGeneric f).2 _)⟩).val _)⟩, ?_, ?_⟩ <;> intros <;>
+    ext ⟨⟩ <;>
     congrm ⟦?_⟧
   · simp only [comp_obj, Functor.comp_map, CategoryTheory.Functor.map_id, AlgHom.toRingHom_eq_coe,
       AlgHom.toRingHom_mk]

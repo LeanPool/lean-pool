@@ -77,7 +77,7 @@ lemma Grading.IsAdaptedAt.gram_string_entry [Finite X] (h : Y.IsAdaptedAt y b β
 
 lemma Grading.IsAdaptedBasis.inv (h : Y.IsAdaptedBasis g b β) : Y.IsAdaptedBasis b⁻¹ b⁻¹ β⁻¹ :=
   ⟨by simp [h.triangular], by simp, (Units.eq_inv_of_mul_eq_one_right <| by simp [← h.3 ·,
-  ← mul_apply_string_of_blockTriangular, h.1])⟩
+  ← mul_apply_string_of_blockTriangular, h.triangular])⟩
 
 include h h'
 

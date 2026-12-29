@@ -80,7 +80,7 @@ lemma ThetaObject.TorusModel.isRigid_pullback {E O W} [Field E] [CMBase E] [Comm
       apply Fintype.sum_equiv (F.symm.permCongr (.subtypeEquiv (.addLeft (v l)) _)) <;>
         simp_all [v, atGeneric, add_assoc])
   have K (w : span O (range (coordSection a.hasThetaCoords.isLinearSystem))) b (p : ∀ i,
-    _ := by simp +contextual [Λ, M, a.hasThetaCoords.4 .., *] <;> simp [atGeneric,
+    _ := by simp +contextual [Λ, M, a.hasThetaCoords.hasFieldCoords .., *] <;> simp [atGeneric,
     field, *]) := have H : Λ y w = b • ω := H0_ext fun {i} ↦ ((isSeparatingFamily_atGeneric (s :=
       v) (a.uniformisation.surjective.comp (MulAction.surjective₀ (by simpa)))).pointFn_ext · ·
           (p i))

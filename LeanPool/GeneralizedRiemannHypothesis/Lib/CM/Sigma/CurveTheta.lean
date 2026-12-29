@@ -221,7 +221,7 @@ lemma exists_lattice_of_g₂_g₃ {a b} (h : a ^ 3 - 27 * b ^ 2 ≠ 0) : ∃ L, 
 
 /-- The lattice Λ of a CM datum regarded as an 𝒪_K-submodule of ℂ. -/
 def CMLattice.latticeModule [PrimeSevenModEight d] (C : CMLattice d) :
-  Submodule (𝓞 (QuadField d)) ℂ := ⟨C.Λ.toAddSubmonoid, (@C.5 _ _ ⟨·, rfl⟩)⟩
+  Submodule (𝓞 (QuadField d)) ℂ := ⟨C.Λ.toAddSubmonoid, (@C.mul_mem_of_quadInt _ _ ⟨·, rfl⟩)⟩
 
 /-- The monoid homomorphism (u, 𝔞) ↦ u𝔞 from pairs of a nonzero complex number and a nonzero
 fractional ideal of K to 𝓞_K-submodules of ℂ. -/
@@ -408,7 +408,7 @@ lemma phiThetaCube_spec : ∀ z, z + C.t ∉ C.Λ → C.σ z ^ 2 = C.translatedW
   have x := by simpa [θ.eq_1 _ (_ + _), add_assoc, sigma_mem_thetaSpace.2,
     C.θ_eq_zero_iff.2] using (@C.theta_add_mul_theta_sub _ · · (-C.t))
   have e := by simpa +contextual (disch := (try unfold translatedWp); fun_prop) [EqOn] using
-    (EqOn.deriv · C.isClosed_lattice.1.preimage_of_continuous) x
+    (EqOn.deriv · C.isClosed_lattice.isOpen_compl.preimage_of_continuous) x
   simp [phiThetaCube]; grind [exp_ne_zero, by
     simpa (disch := fun_prop) using
       EqOn.deriv (s := {z : ℂ | z + C.t ∉ C.Λ}) (fun {_} hz ↦ e hz)

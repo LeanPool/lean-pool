@@ -312,7 +312,7 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
         funext (Quotient.out_equiv_out
         |>.1 <| by simpa [leftRel_apply, neg_add_eq_sub, hN.2 (isSignedFrame _) R.mem_level
                      R.reflection_eq] using! R.sub_mem_lattice ·) : v = u)
-      simpa using (g.torsor ℂ _ _ congr($(hc e).left)).unique congr($e.1) rfl))
+      simpa using (g.torsor ℂ _ _ congr($(hc e).left)).unique congr($(e).left) rfl))
   · let F := (realVecAction (B z j)).restrictScalars ℂ
     let G := 1 + -2 • ((realVecAction ((α j).val • z.val)).restrictScalars ℤ).restrict fun _ ↦
       realVecAction_mem_frameLattice (by

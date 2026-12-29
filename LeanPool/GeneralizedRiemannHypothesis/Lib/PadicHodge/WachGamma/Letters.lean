@@ -177,7 +177,7 @@ off. -/
 lemma exists_span_formsOfType_mod_pred i u : ∃ r ≤ L.jumpMultiplicity i u, ∃ ν : Fin r →
   L.formsOfType i u, ∀ μ ∈ L.formsOfType i u, ∃ c :
   _ → PadicAlgCl p, μ - ∑ m, c m • (ν m).val ∈ formsOfType i (u - 1) := by
-  choose a ha using fun μ : L.formsOfType i u ↦ (mem_span_singleton.1 <| μ.2.2 ·)
+  choose a ha using fun μ : L.formsOfType i u ↦ (mem_span_singleton.1 <| μ.property.2 ·)
   have A {μ t z y} h (e : thetaBdR y = z := by simp +zetaDelta [smul_def']) :=
     (congrArg _ ((smul_left_inj NeZero.out).1 ((ha μ t).trans h))).trans e
   let f μ : L.Carrier →ₛₗ[(ofId ℤ_[p] ℂ_[p] : ℤ_[p] →+* ℂ_[p])] _ := ⟨⟨thetaBdR ∘ a μ, fun _

@@ -60,9 +60,9 @@ omit [Fintype a] [Fintype b] in
 lemma mul_firstCols (g k : GL n F) : g.val * firstCols e k = firstCols e (g * k) := rfl
 
 lemma matchingPairs.translate_mem {p} (h : p ∈ matchingPairs χ e) (g : GL n F) :
-  (χ g.val.det • (p.1 <| · * g.1), (p.2 <| g⁻¹.1 * ·)) ∈ matchingPairs χ e := ⟨⟨(schwartzBruhat
-  _).smul_mem _ (schwartzBruhat.comp h.1.1 (· * g.2) fun _ ↦ .imp' (· * g.1ᵀ) (by simp
-  [← transpose_mul])), schwartzBruhat.comp h.1.2 (g.1 * ·) fun _ ↦ .imp' (· * g.2) (by simp)⟩, by
+  (χ g.val.det • (p.1 <| · * g.val), (p.2 <| g⁻¹.1 * ·)) ∈ matchingPairs χ e := ⟨⟨(schwartzBruhat
+  _).smul_mem _ (schwartzBruhat.comp h.1.1 (· * g.2) fun _ ↦ .imp' (· * g.valᵀ) (by simp
+  [← transpose_mul])), schwartzBruhat.comp h.1.2 (g.val * ·) fun _ ↦ .imp' (· * g.2) (by simp)⟩, by
   simpa [↓funext_iff, mul_add, localSection, Pi.mul_def, ← mul_firstCols, ← mul_assoc, ← map_mul,
     ← det_mul] using! congr(χ g.det • $(h.2) ∘ (g⁻¹ * ·))⟩
 
@@ -88,7 +88,7 @@ lemma TameLocalChar.isClopen_primitive [Finite a] (_ : TameLocalChar χ) (e : b 
 Schwartz–Bruhat Φ supported on surjective matrices. Then some linear T has T(Ψ) = Λ(Φ) for
 all pairs (Φ,Ψ) in `matchingPairs`. -/
 lemma matchingPairs.exists_linear_factor {X} (hχ : TameLocalChar χ) (Λ : _ →ₗ[ℂ] X → ℂ) (hΛ :
-  ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat {x | HasLeftInv xᵀ}, χ g.val.det • Λ (Φ <| g.1 * ·) = Λ Φ) :
+  ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat {x | HasLeftInv xᵀ}, χ g.val.det • Λ (Φ <| g.val * ·) = Λ Φ) :
     ∃ T : _ →ₗ[ℂ] _, ∀ p ∈ matchingPairs χ e, T p.2 = Λ p.1 := by
   choose! k _ K using
     (exists_invLastRows_iff_transpose e (x := ·).2 ∘ ((@valPair F _).exists_firstCols_iff _).2)

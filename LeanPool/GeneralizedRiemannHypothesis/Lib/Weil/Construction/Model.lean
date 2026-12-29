@@ -58,7 +58,8 @@ instance : CoeFun he.Model fun _ ↦ W → ℂ := ⟨val⟩
 def IsVacuum.toL1 : he.Model →ₗ[ℂ] W →₁[μ] ℂ := by use! (·.2.1.toL1) <;> tauto
 
 instance : NormedAddCommGroup he.Model := .induced _ _ he.toL1 fun v w h ↦ Subtype.ext (funext
-  (v.2.2 · ▸ w.2.2 _ ▸ integral_congr_ae (.mul_right (by simp_all [IsVacuum.toL1, coe]))))
+  (v.property.2 · ▸ w.property.2 _ ▸ integral_congr_ae (.mul_right (by
+  simp_all [IsVacuum.toL1, coe]))))
 
 instance : NormedSpace ℂ he.Model := .induced ..
 

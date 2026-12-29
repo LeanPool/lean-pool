@@ -55,7 +55,7 @@ lemma exists_rep_inflateConj hw {κ} : let π := ((stdSpace E n).formTranslation
     h ↦ by ext v : 3; exact H.le v.property.1 ⟨k, h⟩⟩),
     fun X v ↦ ⟨(heckeFun_eq_sum (r := (·.1) ∘ surjInv
     reduceGL_surjective) (s := ⊤) ?_ v.property.1 ?_ ?_).2.trans ?_,
-    (and_iff_right (congr($(H.le v.2.1
+    (and_iff_right (congr($(H.le v.property.1
     ⟨·, ·⟩).1))).trans ?_⟩⟩ <;> simp +contextual [surjInv_eq, asAlgebraHom_eq_sum, Subtype.ext_iff,
     Set.InjOn, inv_mul_eq_one, QuotientGroup.eq, ← InvMemClass.coe_inv, -Subgroup.coe_inv] <;> rfl
 

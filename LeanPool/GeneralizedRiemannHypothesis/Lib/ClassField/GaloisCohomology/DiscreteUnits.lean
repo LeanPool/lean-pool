@@ -49,7 +49,7 @@ lemma exists_primitive_relation {Y ι} [Fact ℓ.Prime] [AddCommGroup Y] [Fintyp
     rintro _ ⟨⟨_, n, ⟨⟩⟩, ⟨⟩⟩; use ℓ • n, by tauto, map_nsmul ..)).trans (index_range (f := ℓ • .id
     _).trans_le (Nat.card_le_card_of_injective (fun x ↦
     ((ofZMod _).comp (QuotientAddGroup.lift (range (ℓ • .id _))
-    x.val.val.1 (by simpa [LE.le] using (congr($(x.2).1.1 ·)))),
+    x.val.val.1 (by simpa [LE.le] using (congr($(x.property).val.1 ·)))),
     fun j ↦ (⟨_, congr($(x.property).val.2 j)⟩ : ker
     (ℓ • .id _)))) fun x y e ↦ by ext z; exacts [ofZMod_injective congr($e.1 z), congr($e.2 z)])))
   erw [index_pi, index_range, Nat.card_prod, Nat.card_fun,

@@ -39,7 +39,7 @@ lemma exists_level_conj_mem (h : 𝔑 ≠ 0) (s : Finset ((𝓞 E)⁰ × GUPlus 
   ∀ x ∈ insert (m, 1) (insert 1 s), ∀ k ∈ levelGU n m.val, x.2.val⁻¹ * k *
       x.2 ∈ levelGU n 𝔑 ⊓ levelGU n
   x.1 := have ⟨M, _, H⟩ := (exists_congruenceGL_subset ((insert 1 s).eventually_all.2 fun x _ ↦
-    (by fun_prop : ContinuousAt (x.2.1⁻¹ * · * x.2) 1) (((isOpen_congruenceGL_span h).inter
+    (by fun_prop : ContinuousAt (x.2.val⁻¹ * · * x.2) 1) (((isOpen_congruenceGL_span h).inter
     (isOpen_congruenceGL_span (coe_ne_zero x.1))).mem_nhds (by simp))))
   ⟨⟨M, by simpa⟩, by
     simp_all only [ne_eq, Finset.mem_insert, Set.mem_inter_iff, SetLike.mem_coe, forall_eq_or_imp,

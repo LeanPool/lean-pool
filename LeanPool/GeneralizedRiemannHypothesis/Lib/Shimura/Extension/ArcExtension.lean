@@ -176,8 +176,8 @@ lemma exists_hom_of_hasThetaCoords (hN : N.IsProjEmbedding A.hom) (c : N.picClas
   have lineClasses (d : ℕ) :
       ((N'.pull (multiplication d)).mul (Q.pow (d ^ 2))).picClass =
         ((Q.pull (multiplication d)).mul (N'.pow (d ^ 2))).picClass := by
-    have squareN := congrArg (·.pull (fst A A').1) (pull_nsmul_eq_sq_smul c d)
-    have squareM := congrArg (·.pull (snd A A').1) (pull_nsmul_eq_sq_smul c' d)
+    have squareN := congrArg (·.pull (fst A A').left) (pull_nsmul_eq_sq_smul c d)
+    have squareM := congrArg (·.pull (snd A A').left) (pull_nsmul_eq_sq_smul c' d)
     linear_combination (norm := (simp [Q, N', multiplication, ← Pic.pull_picClass, ← Pic.pull_comp,
       ← comp_left, nsmul_comp, comp_nsmul, sub_eq_zero, -fst_left, -snd_left]; module))
       μ • squareN - squareM

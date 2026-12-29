@@ -195,7 +195,7 @@ invertible, triangular for o, m_w(x) = ∏ b_ii^{w_i} for K-dominant w. -/
 lemma eventually_exists_torus_entire_factor (hw : IsKDominant ε o w) (hP : P ∈ 𝓝 1) : ∀ᶠ x in 𝓝 1,
   x ∈ blockDiagAlg ε → ∃ A : ℂ → _, ∃ b ∈ blockDiagAlg ε, IsBorelMatrix o b ∧
   (∀ s, AnalyticAt ℂ A s) ∧ A 0 = 1 ∧ (∀ s ∈ closedBall 0 |1|, A s ∈ P) ∧ weightMinors w
-  x = diagChar w b ∧ ∀ s : Circle, letI d := diagonal (s.1 ^ o ·); d * x = A s * (d * b) := by
+  x = diagChar w b ∧ ∀ s : Circle, letI d := diagonal (s.val ^ o ·); d * x = A s * (d * b) := by
   let A Z s := 1 + of fun i j ↦ s ^ (o i - o j).toNat * lowerMask ε o Z i j
   have ⟨ψ, ⟨d, z⟩, r⟩ :=
     exists_borel_chart ε o ((lowerMask ε o).restrictScalars ℝ) (hasStrictFDerivAt_sub_const (-1))

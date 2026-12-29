@@ -49,7 +49,7 @@ lemma norm_realInner_realHeisOp_le {ι : Type} [Fintype ι] [Nonempty ι] {ε P 
   simp only [mul_assoc, fieldLe, pow_right_comm _ d, sq_abs, ← pow_add, ← mul_pow, ← exp_add]
   grw [sq_sqrt (by bound), add_one_le_exp, ← exp_natCast_mul, hA, mul_div_left_comm,
     div_self_le_one, exp_natCast_mul, ← exp_one_mul_le_exp]; gcongr; field_simp
-  grw [norm_le_add_norm_add, σ.val.val.l2_opNorm_mulVec (toLp 2 x), ← one_mul ‖_ + _‖,
+  grw [norm_le_add_norm_add, σ.val.val.l2_opNorm_mulVec x, ← one_mul ‖_ + _‖,
     U.one_le_norm σ, add_sq_le]; linarith!
 
 end GRH

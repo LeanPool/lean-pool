@@ -102,7 +102,7 @@ lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOp
     rw [map_mul, hl v, ← mul_assoc, div_mul_cancel, map_mul, map_mul, Nat.cast_mul,
       natCast_mul_cpow, mul_mul_mul_comm, mul_assoc, ← ih]
     dsimp only [Z]
-    by_cases (d x).1 = I <;> by_cases hv : v ∈ S
+    by_cases (d x).val = I <;> by_cases hv : v ∈ S
     · simp only [Units.val_mul, coe_mk0, coeIdeal_mul, ↓reduceIte, map_mul, finIdeleAbs_locIdele,
         heckeCoeff, mem_compl_iff, not_true_eq_false, not_false_eq_true, indicator_of_notMem,
         zero_mul, mul_eq_zero, Units.ne_zero, or_self, or_false, ofReal_eq_zero, *]
@@ -115,10 +115,11 @@ lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOp
         simp +contextual [*, mul_mem, mem_Ô, count_coeIdeal_nonneg, norm_locField_eq_q_zpow,
           (ne_of_mem_of_not_mem · hv), finIdeleAbs, cpow_neg, inv_rpow, field, ofReal_cpow]
     · simp only [Units.val_mul, coe_mk0, coeIdeal_mul, mul_eq_mul_left_iff, coeIdeal_eq_zero,
-        v.3, or_self, ↓reduceIte, heckeCoeff, mem_compl_iff, not_true_eq_false,
+        v.ne_bot, or_self, ↓reduceIte, heckeCoeff, mem_compl_iff, not_true_eq_false,
         not_false_eq_true, indicator_of_notMem, zero_mul, mul_zero, *]
     · simp only [Units.val_mul, coe_mk0, coeIdeal_mul, mul_eq_mul_left_iff, coeIdeal_eq_zero,
-        v.3, or_self, ↓reduceIte, heckeCoeff, mem_compl_iff, not_false_eq_true, indicator_of_mem,
+        v.ne_bot, or_self, ↓reduceIte, heckeCoeff, mem_compl_iff, not_false_eq_true,
+        indicator_of_mem,
         mul_zero, *] : ∀ I, ∃ t, ‖χ I‖ ≤ 1 ∧ ∀ x, ite ((d x).val = I) (Z x) 0 =
     χ I * I.absNorm ^ (-s : ℂ) * indicator (@idelesUnitOff K _ _ ∅ ∩ V) 1 (t * x))
   have E := funext e ▸ hasSum_eulerProd χ hχ hs

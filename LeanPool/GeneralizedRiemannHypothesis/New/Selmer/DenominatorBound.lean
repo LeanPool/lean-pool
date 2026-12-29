@@ -150,7 +150,7 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     (q k).2 x _ (s₅ k) (congr(‖_ - AddMonoidAlgebra.coeff
       $(charpoly_eq_mul_of_trace_pow_add _ _ _ (by
         simpa [N, _root_.smul_pow, pow_right_comm] using hL h𝓧 <| _ ^ ·)) _‖).ge.trans_lt
-      <| x.2.1 _ ·)
+      <| x.property.1 _ ·)
   let ξ {J L x v} m (a : _ ∧ _) : B.Eigensystem (J := J) L := ⟨x, _,
     ⟨a.1, B.formsOfLevel_base_le _ (sp v m)⟩, a.2⟩
   refine (B.exists_diagOp_mem_ellIntegralForms Q (q · |>.1.2) (a := a) (N := N) (fun _ _ ↦

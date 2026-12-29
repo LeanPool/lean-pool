@@ -425,7 +425,7 @@ w_l(c) (`floorWeyl`) is measurable. -/
     fun_prop)
 
 lemma measurePreserving_floor_block_mulVec [H : IsHermUnit T.splitGram] (h : s ∈ GT l) :
-  MeasurePreserving (s.1.1.toBlock (l ≤ floorOf ·) (l ≤ floorOf ·) *ᵥ ·) :=
+  MeasurePreserving (s.val.val.toBlock (l ≤ floorOf ·) (l ≤ floorOf ·) *ᵥ ·) :=
   measurePreserving_mulVec _
   (by simpa [U.det, twoBlockTriangular_det' s.val.val (l ≤ floorOf ·) (by grind [one_apply_ne]),
       show

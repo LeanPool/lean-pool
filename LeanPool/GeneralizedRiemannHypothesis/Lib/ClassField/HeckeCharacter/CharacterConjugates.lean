@@ -62,7 +62,7 @@ namespace AutChar
 
 lemma eq_of_mem_integralU1 {f g : _ → ℂ} (hS : ∀ w ∉ S, ψ w = 1) (k : ∀ u a, f u = g u * ∏ᶠ w,
   ψ w (reduceAt w ⟨u.val.2, a⟩)) u (a : u ∈ integralU1 S) : f u =
-  g u := by simp_all [a.1, finprod_tame_eq_prod_reduceU1 _ hS, reduceU1, a.2]
+  g u := by simp_all [a.1, finprod_tame_eq_prod_reduceU1 _ hS, reduceU1, a.property]
 
 instance HasWeight.one : HasWeight (E := E) 1 0 1 := ⟨by simp, by simp [MulChar.one_apply]⟩
 

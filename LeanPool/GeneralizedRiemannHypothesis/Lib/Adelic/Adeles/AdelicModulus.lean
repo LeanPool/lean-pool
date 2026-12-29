@@ -102,13 +102,13 @@ lemma genIndex_eq_inv_norm (a : (LocField w)ˣ) : genIndex a.val = ‖a.val‖�
   card_ResField] <;> simp_all +decide [iff, generator_eq_exp_neg_one_of_mem_range ⟨_, ·⟩])
 
 lemma map_mulVec_haar_finAdele μ [IsAddHaarMeasure μ] (a : GL n (𝔸f E)) :
-    μ.map (a.1 *ᵥ ·) = ENNReal.ofReal (finIdeleAbs a.det)⁻¹ • μ :=
+    μ.map (a.val *ᵥ ·) = ENNReal.ofReal (finIdeleAbs a.det)⁻¹ • μ :=
     (distribHaarChar_GL_eq_det isOpen_Ô isCompact_Ô isValuationPair_Ohat a).trans
   (genIndex_eq_inv_finIdeleAbs a.det) ▸ map_smul_eq_inv_distribHaarChar_smul a
 
 /-- For a in GL_n of the adeles of E, the map x ↦ ax pushes the Haar measure on adelic n-vectors
 forward to |det a|⁻¹ times itself, with the adelic absolute value. -/
-lemma volume_map_mulVec_adele : volume.map (a.1 *ᵥ ·) = ENNReal.ofReal (ideleAbs a.det)⁻¹ •
+lemma volume_map_mulVec_adele : volume.map (a.val *ᵥ ·) = ENNReal.ofReal (ideleAbs a.det)⁻¹ •
   volume := by
   -- Split vectors into their infinite and finite parts; `a` scales each factor of the measure.
   let aInf : GL n (InfinitePlace E → ℂ) := a.map (RingHom.fst _ (𝔸f E))
@@ -160,7 +160,7 @@ lemma volume_map_mulVec_adele : volume.map (a.1 *ᵥ ·) = ENNReal.ofReal (idele
 standard measure forward to |det(b)^n det a|⁻¹ times itself, with |·| the module of an
 idele. -/
 lemma volume_map_mul_mul_adele (b : GL Unit (𝔸 E)) : volume.map (α := Matrix n Unit (𝔸 E))
-  (a.1 * · * b.1) = ENNReal.ofReal (ideleAbs (b.det ^ Fintype.card n * a.det))⁻¹ • volume := by
+  (a.val * · * b.1) = ENNReal.ofReal (ideleAbs (b.det ^ Fintype.card n * a.det))⁻¹ • volume := by
   -- Vectorising turns `x ↦ a * x * b` into multiplication by the Kronecker product `bᵀ ⊗ a`,
   -- whose determinant is `b.det ^ card n * a.det`.
   let vecEquiv : Matrix n Unit (𝔸 E) ≃ₜ+ (Unit × n → 𝔸 E) :=

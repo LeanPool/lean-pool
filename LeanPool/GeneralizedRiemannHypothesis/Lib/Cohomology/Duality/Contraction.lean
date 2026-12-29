@@ -435,16 +435,16 @@ def IdealFamily.whisker φ : @IdealFamily C' _ (φ ⋙ ι) := ⟨_, fun _ ↦ I.
 /-- For a compatible family of ideals I, the subfunctor of the one-point functor that is
 non-empty exactly at the objects c with I_c = 0. -/
 def IdealFamily.botLocus : Subfunctor (pointFunctor C) :=
-  ⟨({_x | I.I · = ⊥}), (by simp_all [← I.2 ·])⟩
+  ⟨({_x | I.I · = ⊥}), (by simp_all [← I.map_eq ·])⟩
 
 /-- For a compatible family of ideals I, the subfunctor of the one-point functor that is
 non-empty exactly at the objects c where I_c is the unit ideal. -/
 def IdealFamily.topLocus : Subfunctor (pointFunctor C) :=
-  ⟨({_x | I.I · = ⊤}), (by grind [I.2 ·, Ideal.map_top])⟩
+  ⟨({_x | I.I · = ⊤}), (by grind [I.map_eq ·, Ideal.map_top])⟩
 
 lemma IdealFamily.exists_notMem_eq_top {c m} (h : ¬I.I c ≤ m) : ∃ a ∉ m, ∀ d f,
   IsUnit (@ι.map c d f a) → I.I d = ⊤ := (Set.not_subset.1 h).imp fun _ ⟨a, b⟩ ↦
-  ⟨b, (eq_top_of_isUnit_mem _ <| @I.2 c · · ▸ mem_map_of_mem _ a)⟩
+  ⟨b, (eq_top_of_isUnit_mem _ <| @I.map_eq c · · ▸ mem_map_of_mem _ a)⟩
 
 /-- The quotient of G whose value at c is G(c) modulo the sections killed by every map c → d with
 I_d = 0. -/

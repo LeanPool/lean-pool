@@ -171,7 +171,7 @@ def transport : Model H →SL[σ] Model H' := have m := measurePreserving_equiv 
   LinearMap.mkContinuous (by use! fun v ↦ ⟨_, (σ.toSemilinearMap.mkContinuous 1
                 (by simp)).integrable_comp (m.integrable_comp_of_integrable v.property.1), by
               simpa [map_integral_and_map_vacuum hβ hφ, ← map_sub, hβ] using
-                (congrArg σ <| v.2.2 <| φ ·)⟩ <;> aesop)
+                (congrArg σ <| v.property.2 <| φ ·)⟩ <;> aesop)
     1 fun v ↦ by erw [norm_eq, m.integral_comp φ.measurableEmbedding (‖σ <| v ·‖), norm_eq]; simp
 
 @[simp] lemma transport_apply v x : transport hβ hφ v x = σ (v (φ x)) := rfl

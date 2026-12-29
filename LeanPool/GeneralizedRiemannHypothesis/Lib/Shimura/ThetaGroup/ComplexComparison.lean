@@ -50,8 +50,8 @@ lemma exists_theta_evaluation {Λ s B} (h : HasThetaCoords Λ (atGeneric s) L B 
   (coordSection h.isLinearSystem i) = (θ · i)) ∧ ∀ u : Uniformisation A V, Λ = u.L → s = u.expMap →
   Injective T ∧
   ∀ a Φ, IsTranslationLift L (s a) Φ → ∃ c : ℂ, ∀ r, T (Φ r) = c • B.thetaShift a (T r) := by
-  choose p n using (h.4 · |>.ne_zero)
-  have := (h.4 · ·)
+  choose p n using (h.hasFieldCoords · |>.ne_zero)
+  have := (h.hasFieldCoords · ·)
   let T : L.H0 O →ₗ[O] _ := .pi fun z ↦ θ z (p z) • ⟨⟨(·.1 (p z) _ (atGeneric s z)), by simp⟩,
     by simp [H0_smul, atGeneric, ValuativeArc.genericPt_eq, Algebra.smul_def]⟩
   exact have E r g := ⟨(· ▸ fun i z _ ↦ by simp [T, r.2.1.2 i (p z), field, *]), by simp_all [T,

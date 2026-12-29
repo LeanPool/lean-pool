@@ -94,7 +94,7 @@ lemma exists_algHom_comp_eq_of_integral [IsAlgClosed L] (hf : φ.IsIntegral) (h 
   have := LiesOver.mk e.symm
   let φ := @IsAlgClosed.lift L _ _ _ _ _ (C ⧸ q) _ _ _ _ (to_isTorsionFree ..)
     (Module.isTorsionFree_iff_algebraMap_injective.2 (kerLiftAlg_injective ψ)) _
-  use .comp (φ.restrictScalars k) (toAlgHom ..), AlgHom.ext (φ.2 ⟦·⟧)
+  use .comp (φ.restrictScalars k) (toAlgHom ..), AlgHom.ext (φ.commutes' ⟦·⟧)
 
 variable {Λ} {g : ι → L} [CharZero k] [Finite ι]
 

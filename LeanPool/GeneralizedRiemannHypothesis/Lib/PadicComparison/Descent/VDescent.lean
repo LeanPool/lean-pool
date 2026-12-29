@@ -251,7 +251,8 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : _ �
   let V := f.range.saturation (_ ⊓ nonZeroDivisors _) inf_le_left; exact
   ⟨⟨.of _ V, perfectRing_of_pow_surjective p_eq_zero_of_algebra_oFlat (Subtype.rec
     (R.bijective_frobenius.2.forall.2 fun y ⟨v, g, r⟩ ↦ (a.property.bijective_frobenius.2.exists.1
-    (mul_mem (pow_mem g.1 (p - 1)) r)).elim (⟨⟨y, v, g, ·, R.1.1 <| by simpa [pow_sub_one_mul out,
+    (mul_mem (pow_mem g.1 (p - 1)) r)).elim (⟨⟨y, v, g, ·, R.bijective_frobenius.1 <| by
+    simpa [pow_sub_one_mul out,
     ← mul_assoc, mul_pow] using ·⟩, rfl⟩)))⟩, f.codRestrict V (f.range.le_saturation ⟨·, rfl⟩),
     (kerLiftAlg k).comp V.val |>.toLinearMap, rfl, _, (@iff_dvd_total V _ _).2 ⟨fun y z ↦ by
     obtain ⟨⟨_, ⟨⟨v, _⟩, _⟩, u, _⟩, _, ⟨⟨v', _⟩, _⟩, u', _⟩ := y.property, z.property
@@ -268,7 +269,8 @@ lemma tensorPush_quotient_ne_zero (hN : ∀ x : N, pFlat • x = 0) (q : z ≠ 0
   (map_ne_zero_iff _ (push_bijective_of_isIso (isoOfAppBijective _ fun D ↦ map_bijective.2
   ⟨ker_eq_bot.1 ((rTensor_mkQ (D.obj ⊗[OFlat] _) (I.restrictScalars S)).trans (range_eq_bot.2 (by
     ext y w n m; obtain ⟨s, c, rfl, k, e⟩ := m.exists_smul_eq pFlat_ne_zero
-    obtain ⟨z, hz⟩ := hI.elim (· _ y.2 |>.mul_left _) (· k _ (by grw [e, map_pow]) |>.mul_right _)
+    obtain ⟨z, hz⟩ := hI.elim (· _ y.property |>.mul_left _) (· k _ (by
+    grw [e, map_pow]) |>.mul_right _)
     simpa [smul_tmul, ← tmul_smul, ↓smul_tmul', hN, ← Algebra.smul_def] using! congr($hz ⊗ₜ[S]
       (w ⊗ₜ[OFlat] (n ⊗ₜ[OFlat] c)))))), rTensor_surjective _ exists_rep⟩).isIso_hom n).1).2 q
 
@@ -307,7 +309,7 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
   IsCover (ι _ ⋙ moduleCoeff (almostCoeff N)) (reprMap y) :=
   let R : PerfectAlg (p := p) b.obj ⥤ PerfectAlg (p := p) OFlat :=
       lift _ (ι _ ⋙ restrictAlg ..) (·.2)
-  let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom ⟨.id _, (φ.1.1.2 · |>.symm)⟩⟩
+  let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom ⟨.id _, (φ.hom.hom'.2 · |>.symm)⟩⟩
   let i : perfectAlgAlong (𝟙 b) ⟶ perfectAlgAlong y := ⟨structureMap⟩
   suffices ∀ n (E : PerfectAlg (p := p) b.obj), Subsingleton (H (relFreeAbOfHom i) (moduleCoeff
     (perfectAlmostCoeff N ⋙ tensorWith _ E.obj)) n) from ((show HasUnivPoints (F :=

@@ -380,7 +380,7 @@ variable {P : _} {D : Data P} {j : D.LiftIndex} (F : D.goodForms (D.spaceW j))
 lemma goodForms_mem_rapidOfLevel {a} (d : D.piGBar ∣ a := by simp) :
   F.val.val.val ∈ rapidOfLevel (D.spaceW j) a :=
       ⟨F.val.val.property.mem_rapidFunctions D.isCuspKernel_paramW,
-  (funext <| Space.mem_levelSpace_formRep_iff.1 F.1.2 _ <| D.principalLevel_le_chosenLevel d ·.2)⟩
+  (funext <| Space.mem_levelSpace_formRep_iff.1 F.val.2 _ <| D.principalLevel_le_chosenLevel d ·.2)⟩
 
 /-- For a good form F on U(W_j), F·F♮_i is rapidly decreasing of level πBar², where πBar is
 `Data.piGBar`. The form F♮_i = `Data.fNatural` is holomorphic of weight
@@ -413,7 +413,7 @@ noncomputable def Data.tableTheta {P} {D : Data P} (j : D.LiftIndex) (ζ : D.Sma
 
 private lemma goodForm_star_isAdelicHol {P} {D : Data P} {j : D.LiftIndex}
     (F : D.goodForms (D.spaceW j)) :
-    IsAdelicHol (orderW j) (conjHolWeight j) (star <| F.1.1 ·) := by
+    IsAdelicHol (orderW j) (conjHolWeight j) (star <| F.val.val ·) := by
   have o := @isPosFirstOrder_orderW _ D j
   have G := D.fitsParams_auxPair (.one : D.TameChar) j
   obtain ⟨⟨_, e'⟩, _, J, k, _⟩ := (_ ∘ₗ _).surjective_of_injective

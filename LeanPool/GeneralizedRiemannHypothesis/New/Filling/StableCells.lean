@@ -30,7 +30,7 @@ lemma splitGram_mulVec v : T.splitGram *ᵥ v =
 
 @[simp↓]
 lemma linkMatrix_mulVec t : linkMatrix γ *ᵥ t = (t <| inr <| inl ·) ⊕ᵥ
-    (γ⁻¹.1.1 *ᵥ t <| inr <| inl ·) := funext (by simp [mulVec_eq_sum, linkMatrix])
+    (γ⁻¹.val.val *ᵥ t <| inr <| inl ·) := funext (by simp [mulVec_eq_sum, linkMatrix])
 
 @[simp↓]
 lemma isotropicFramePair_mulVec_eq_zero_iff {t} :

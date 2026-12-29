@@ -186,7 +186,7 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
     · simp [Pi.bot_def, *]
     exact G.elim fun γ hγ ↦ Nat.card_le_card_of_injective _ (.of_ker
       ((LinearMap.proj γ).domRestrict _) fun ⟨_, x⟩ ↦ Subtype.ext ∘ funext ∘
-      hγ (cocycleKer (W.restrictTo _).ρ x.2.2) (x.1 · ∘ const _) (x.2.1.isOpen_preimage {0} (by
+      hγ (cocycleKer (W.restrictTo _).ρ x.2.2) (x.val · ∘ const _) (x.2.1.isOpen_preimage {0} (by
       simp)))
 
 private lemma section_mul_or_conj {H G : Type*} [Group H] [Group G]
@@ -352,8 +352,8 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
     choose m hm using (hδ j).exists_apply_eq_nsmul (F j) (by
     simp [(w j).w.isPrime.pow_mem_iff_mem, *,
                (h j).1.1]) (τ := res _) (w j).isPlaceOver.tameGenerator.property X.val
-               (X.2.1.1 · ⟨⟩)
-      (by simp [X.2.2, t' <| hu · ⟨_, by simp [placesDividing, (h j).1.1], _, F j, ·⟩])
+               (X.property.1.1 · ⟨⟩)
+      (by simp [X.property.2, t' <| hu · ⟨_, by simp [placesDividing, (h j).1.1], _, F j, ·⟩])
     have := (law _ _ _ δ i (⟨(h _).2, F _, hδ ·, D _, U _ (h _).1.2⟩) _ ⟨⟨(X + X).property, (x4 · <|
       ·.imp (by simp +contextual [hS, K]))⟩, fun u a ⟨g, d⟩ b ↦ if c : _ then by
       simpa [X, t' (b c), h4 (p (g * g)) ⟨_, (hP u).valuation_natCast_lt_one_iff.2 c,

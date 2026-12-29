@@ -86,7 +86,8 @@ a_i for every x. -/
 lemma IsDualFamily.fourier_inversion (hF : IsContPeriodic B₀ F) {a} (h : Summable a)
     (e : ∀ i, a i = quotMean B₀ fun y ↦ χ i y * F y) x : HasSum (fun i ↦ χ (-i) x * a i) (F x) := by
   let c : AddChar I C(_, ℂ) := by
-    use (star ⟨_, hχ.1 · |>.continuous_out⟩) <;> simp [DFunLike.ext_iff, hχ.add_left, hχ.zero_apply]
+    use (star ⟨_, hχ.periodic · |>.continuous_out⟩) <;> simp [DFunLike.ext_iff, hχ.add_left,
+        hχ.zero_apply]
   simpa [c, hχ.conj_apply, (hχ.periodic _).apply_out_mk, ← hF.apply_out_mk x,
       mul_comm] using! hasSum_apply
     (hasSum_of_hasSum_Lp (g := a • ⇑c) (.of_norm (by

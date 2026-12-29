@@ -50,18 +50,18 @@ lemma frameVector_eq_sum (hs : s ∈ besselU) : frameVector y a = ∑ b,
     congrFun₂ (submatrix_mul_besselFrame hs (y⁻¹ * s⁻¹) id) i a
 
 lemma norm_frameVector_le : ‖frameVector y a‖ ≤ ‖y.val.val‖ := by
-  simpa [↓U.norm_inv, frameVector] using! y⁻¹.val.val.l2_opNorm_mulVec (.single _ 1)
+  simpa [↓U.norm_inv, frameVector] using! y⁻¹.val.val.l2_opNorm_mulVec (EuclideanSpace.single _ 1)
 
 lemma norm_sum_le_mul_norm_sum_frameVector {ι} [Fintype ι] (e c : ι → _) i :
   ‖∑ a, c a * s.val i (𝔰.besselFrame (e a))‖ ≤ ‖(s * y).val.val‖ * ‖∑ a,
       c a • frameVector y (e a)‖ := by
-  grw [← l2_opNorm_mulVec, ← PiLp.norm_apply_le _ i]
+  grw [← l2_opNorm_mulVec _ (ofLp (∑ a, c a • frameVector y (e a))), ← PiLp.norm_apply_le _ i]
   have matrix : (s * y).val.val * y⁻¹.val.val = s.val.val := by
     change ((s * y) * y⁻¹).val.val = s.val.val
     rw [mul_inv_cancel_right]
   change ‖_‖ ≤ ‖((s * y).val.val *ᵥ (ofLp (∑ a, c a • frameVector y (e a)))) i‖
   have entry (a : ι) :
-      ((s * y).val.val *ᵥ (y⁻¹.1.1 · (𝔰.besselFrame (e a)))) i =
+      ((s * y).val.val *ᵥ (y⁻¹.val.val · (𝔰.besselFrame (e a)))) i =
           s.val.val i (𝔰.besselFrame (e a)) :=
     congrFun₂ matrix i (𝔰.besselFrame (e a))
   simpa only [WithLp.ofLp_sum, WithLp.ofLp_smul, frameVector, ofLp_toLp, mulVec_sum, mulVec_smul,
@@ -101,7 +101,7 @@ lemma norm_inclMatrix_le_one {m n : Type} [Fintype m] [Fintype n] {e : n → m} 
 
 /-- Let x in G₁ have all |x⁻¹f_i| ≤ M and all |x⁻¹e*_a| ≤ M, with 1 ≤ M. Then ‖x‖ + 1 ≤ 8(ϱ+1)M. -/
 lemma norm_le_of_mem_frameBox (h : x ∈ frameBox M) (h1 : 1 ≤ M) (h' :
-  ∀ a, ‖toLp 2 (x⁻¹.1 · (eStar a))‖ ≤ M) : ‖x.val.val‖ + 1 ≤ 8 * (𝔰.ϱ + 1) * M := by
+  ∀ a, ‖toLp 2 (x⁻¹.val · (eStar a))‖ ≤ M) : ‖x.val.val‖ + 1 ≤ 8 * (𝔰.ϱ + 1) * M := by
   set A : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ := x⁻¹.val.val with hA
   have inverse : x.val.val = 𝔰.J₁ * star A * 𝔰.J₁ := by
     simpa [A, star_eq_conjTranspose] using U.coe_inv IsHermInvolution.mul_self x⁻¹
@@ -137,7 +137,7 @@ lemma norm_le_of_mem_frameBox (h : x ∈ frameBox M) (h1 : 1 ≤ M) (h' :
   nlinarith
 
 lemma norm_inner_J₁_le {v w} : ‖⟪v, toEuclideanLin 𝔰.J₁ w⟫_ℂ‖ ≤ ‖v‖ * ‖w‖ := by
-  grw [norm_inner_le_norm, ← one_mul ‖w‖, ← norm_J₁, ← l2_opNorm_mulVec]; rfl
+  grw [norm_inner_le_norm, ← one_mul ‖w‖, ← norm_J₁, ← l2_opNorm_mulVec _ (ofLp w)]; rfl
 
 lemma realFrameGram_eq_inner : realFrameGram x a' b = ⟪frameVector y' a',
   toEuclideanLin 𝔰.J₁ (frameVector (x⁻¹ * y') b)⟫_ℂ :=

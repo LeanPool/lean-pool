@@ -509,7 +509,7 @@ lemma PerfectAlg.closed_under_widePushoutShape J : ObjectProperty.IsClosedUnderC
   _ _ _ (⟨fun B ↦ CommRingCat.ofHom (frobPow (natCast_eq_zero_of_algebra h B) 1), by
   aesop (add simp commAlgCatEquivUnder)⟩ : (commAlgCatEquivUnder ⟨S⟩).functor ⋙ Under.forget _ ⟶
       (commAlgCatEquivUnder (.of S)).functor ⋙ Under.forget _ )
-  (isoOfAppBijective _ (c.2 · |>.1)).isIso_hom _ c.toColimitPresentation.isColimit _ _⟩⟩
+  (isoOfAppBijective _ (c.property · |>.1)).isIso_hom _ c.toColimitPresentation.isColimit _ _⟩⟩
 
 /-- The perfection of B/t, for p = 0 in S: a map e from B to a perfect S-algebra with e(t) = 0,
 through which every such map factors; e(r) = e(s) implies t ∣ r^{p^n} − s^{p^n} for some n,

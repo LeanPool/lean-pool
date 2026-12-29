@@ -53,7 +53,7 @@ points in V lift uniquely over S with any prescribed lifts of the values z_i. -/
 def IsEtaleChart V (z : ι → Γ(X, V)) := ∀ ⦃C D ψ⦄ [@IsSqZeroExt C D ψ] ⦃t⦄ x l, LandsIn x V →
   x ≫ f = map ψ ≫ t → ψ ∘ l = (PointFn.ofSection · _ x) ∘ z → ∃! y : mk t ⟶ mk f, map ψ ≫ y.left =
       x ∧
-  (PointFn.ofSection · C y.1) ∘ z = l
+  (PointFn.ofSection · C y.left) ∘ z = l
 
 variable (R M) in
 /-- Reduction from a square-zero extension to its base. -/
@@ -80,7 +80,8 @@ attribute [local simp] dotProduct funext_iff sq
 
 lemma IsSqZeroExt.surjective (h : IsSqZeroExt ψ) : Surjective (map ψ) :=
   ⟨(PrimeSpectrum.isHomeomorph_comap _
-  (⟨1, by simp [h.1.1 ·]⟩) fun _ _ ↦ ⟨2, by simp_all [h.surjective_and_mul_eq_zero]⟩).bijective.2⟩
+  (⟨1, by simp [h.surjective_and_mul_eq_zero.1 ·]⟩) fun _ _ ↦ ⟨2, by
+  simp_all [h.surjective_and_mul_eq_zero]⟩).bijective.2⟩
 
 lemma IsSqZeroExt.landsIn_of_comp (h : IsSqZeroExt ψ) {y V} : @LandsIn X _ (map ψ ≫ y) V →
   LandsIn y V := (h.surjective.1.forall.2 ·)

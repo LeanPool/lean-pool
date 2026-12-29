@@ -177,7 +177,7 @@ omit o
 lemma Space.exists_form_eq_realConv (k : IsIdempotentKernel α) : ∃ y : levelSpace (V.formRep α)
     K.toSubgroup,
   y.val.val = realConv α F := ⟨⟨⟨_, (isAutomorphic_realConv K b r l k.integrable).elim (⟨·, ·.2, (by
-    simpa [-realConv, k.convolution_self] using realConv_realConv b · k.2 1)⟩)⟩,
+    simpa [-realConv, k.convolution_self] using realConv_realConv b · k.integrable 1)⟩)⟩,
   mem_levelSpace_formRep_iff.2 (by aesop)⟩, rfl⟩
 
 end GRH

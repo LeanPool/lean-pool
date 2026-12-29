@@ -70,7 +70,7 @@ lemma IsUniformiser.exists_val_eq_zpow (L : IsLocalGalois Γ k A) (h : IsUniform
 lemma IsUniformiser.val_pow_eq_iff_mul_ordRat (L : IsLocalGalois Γ k A) {π : kˣ} (h :
   IsUniformiser A π.val) {x} (n : ℕ) (a : ℤ) :
   A.valuation x.toMul ^ n = valuationVia k A π ^ a ↔ n * ordRat k A x = a := by
-  have := (quotient_finite_of_isOpen _ <| L.1.6 ·)
+  have := (quotient_finite_of_isOpen _ <| L.toIsProGalois.6 ·)
   choose b e using fun x : Ωˣ ↦ (exists_val_eq_pow_index L.mem_decompGroup x).elim fun c e ↦
     e ▸ h.exists_val_eq_zpow L _ (by simpa [·, valuationVia] using e.ge)
   let admissible (f : DiscreteUnits Ω →+ ℚ) : Prop :=
@@ -109,7 +109,8 @@ lemma frobenius_spec {K} [Field K] [Algebra K Ω] [L : IsLocalGalois Γ K A] : (
   let := (⟨by simp [B, mem_decompGroup_iff.1, L.mem_decompGroup]⟩ : IsInvariantSubring Γ
       B.toSubring).toMulSemiringAction
   rcases (⟨(Subtype.ext <| smul_comm · · ·.1)⟩ : SMulCommClass Γ (valRingBelow K A) B),
-    continuousSMul_iff_stabilizer_isOpen (X := B).2 (isOpen_mono (by aesop_cat) <| L.1.6 ·)
+    continuousSMul_iff_stabilizer_isOpen (X := B).2 (isOpen_mono (by
+        aesop_cat) <| L.toIsProGalois.6 ·)
   have : Algebra.IsInvariant (valRingBelow K A) B Γ :=
     ⟨fun ⟨x, _⟩ e ↦ by obtain ⟨_, ⟨⟩⟩ :=
         L.toIsProGalois.toIsGaloisGroup.isInvariant.isInvariant x (congr($(e ·))); tauto⟩

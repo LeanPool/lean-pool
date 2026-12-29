@@ -117,7 +117,8 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
     ⟨(P.val.2 ∘ γ, 0), by ext <;> simp [j, β, (R _ _ P.property).2]⟩) (by simp [Subtype.ext_iff])
   let f (P : r.ker) := @Quotient.lift _ _ (MulAction.orbitRel U.toOpenSubgroup.toSubgroup _)
       P.val.val.1 fun _ x ⟨g, e⟩ ↦ by
-    simpa [← e, t, (R _ _ P.val.property).1 (congr($(P.2).1.1 ·))] using! (P.val.property.2.1 g
+    simpa [← e, t, (R _ _ P.val.property).1 (congr($(P.property).1.1 ·))] using!
+        (P.val.property.2.1 g
         x).symm
   have H P (g : G) y : W g (f P y) = f P ((g : _ ⧸ U.toOpenSubgroup.toSubgroup) • y) +
       P.val.val.2 g := y.ind (P.val.property.2.1 g)

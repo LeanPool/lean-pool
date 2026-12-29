@@ -59,7 +59,7 @@ lemma SplitPlaces.apply_inertia_eq_zero (h : IsPlaceOver A v) {i γ τ} (k : s.v
     (t · <| s.inertiaGroup_le (s.level_notMem i) (s.isPlaceOver i) ·)
   have j := k ▸ hτ.conj g
   cases hγ.exists_apply_eq_nsmul (s.isPlaceOver i) (s.level_notMem i ∘ Ideal.mem_of_dvd _
-    s.dvd_level.natCast) j _ (z.2.1.1 · (by simp)) (by grind [z.property.2])
+    s.dvd_level.natCast) j _ (z.property.1.1 · (by simp)) (by grind [z.property.2])
   simpa [← mul_assoc, *] using cocycle_conj_eq_smul (a := V.ρ) z.property.2 (d _ j (z.val g⁻¹⁻¹))
 
 /-- Let U fix V, mV = 0, γ_i satisfy `IsTameGeneratorFor`, and ζ^(b(y)_i) = φ_i r/r for N-units y =

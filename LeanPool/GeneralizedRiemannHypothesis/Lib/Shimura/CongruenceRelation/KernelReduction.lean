@@ -64,7 +64,8 @@ lemma ker_factors_of_points [ValuativeArc V] [IsSeparated B.hom] (ψ : A ⟶ B) 
   (h z o).elim fun z _ ↦ (exists_ideal_le_ker_iff_factors j (ι.left ≫ r)).elim fun _ ⟨_, H⟩ ↦
   ((H (.id _)).1 fun _ s ↦ by_contra (cartier ℂ (mono_of_mono_left ι) (by aesop) · |>.choose_spec
   ((H _).2 (hr (specOver.map _ ≫ ι) (finite_multiples.1 ((Set.finite_range _).subset fun _
-  ⟨_, e⟩ ↦ map_bijective.2.exists.1 (h _ (by aesop)))) (by simp [*])) s))).imp' (z.1 ≫ ·) (by aesop)
+  ⟨_, e⟩ ↦ map_bijective.2.exists.1 (h _ (by aesop)))) (by simp [*])) s))).imp' (z.left ≫ ·) (by
+  aesop)
 
 open Ideal CharP RingHom Pointwise CartesianMonoidalCategory NumberField Category Submodule
   CommRingCat Finset AddMonObj Fint Matrix

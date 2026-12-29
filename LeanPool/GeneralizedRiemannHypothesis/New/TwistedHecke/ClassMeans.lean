@@ -172,7 +172,7 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
     let g := kroneckerPi fun _ : Fin d ↦ Y.map (·.map ι)
     have H m t α w : (g m t).coeff α ≠ 0 → α.weight w = ∑ l, (w (t l, m l) : ℝ) := by
       simp +contextual [g, Y, kroneckerPi, ↓C_mul_X_eq_monomial, weight, eq_comm]
-    let S := (Pi.basisFun O (Monomials _ d)).constr O fun γ ↦ g.map (·.coeff γ.1)
+    let S := (Pi.basisFun O (Monomials _ d)).constr O fun γ ↦ g.map (·.coeff γ.val)
     have E (l : Dual ..) : S (l <| monomial · 1) = g.map l := ext fun m t ↦ by
       simp [Matrix.sum_apply, S, mul_comm,
         ← congr(l $(sum_monomials_eq_of_isHomogeneous (by simpa [weight_eq_sum] using H m t · 1)))]

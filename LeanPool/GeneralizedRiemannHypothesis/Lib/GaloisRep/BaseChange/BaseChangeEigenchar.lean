@@ -760,7 +760,7 @@ private lemma proIwahori_matching_above (hw : (u.below E).IsSplit)
     let ε := Fintype.equivFin n'
     let ρ := (reindexGL ε).toMonoidHom.comp (Gf.atPlace u)
     let r := (reindexGL ε).toMonoidHom.comp (Gf.atPlace (u.below E))
-    ∀ (t : dominantTorus), StrictMono (v <| t.1 · |>.1) →
+    ∀ (t : dominantTorus), StrictMono (v <| t.val · |>.1) →
       IsMatchingPairAbove τ μ {u.below E} (proIwahori.comap ρ)
         ((iwahoriDoubleCoset (localNorm E u ∘ t)).indicator 1 ∘ r)
         ((iwahoriDoubleCoset t.val).indicator 1 ∘ ρ) := by
@@ -824,7 +824,7 @@ indicators of the pro-p Iwahori double cosets of N(t) at w and t at u are matchi
 data (`IsLocalMatching`), paired for t strictly dominant. -/
 lemma isLocalMatching_proIwahori (h : ∀ u', .below E u' = u.below E ↔ u' = u) (hD : ∀ x,
   μ (locIdele (u.below E) x) = 1) : IsLocalMatching (n' := n') μ {u.below E} (embedAtSplit hw)
-  (embedAtSplit hu) proIwahori proIwahori {t : dominantTorus | StrictMono (v <| t.1
+  (embedAtSplit hu) proIwahori proIwahori {t : dominantTorus | StrictMono (v <| t.val
   · |>.1)} (fun t ↦ (iwahoriDoubleCoset (localNorm E u ∘ t)).indicator 1) fun t ↦
   (iwahoriDoubleCoset t.val).indicator 1 := by
   let ε := Fintype.equivFin n'

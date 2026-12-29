@@ -241,7 +241,7 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
     have kernelValue : kernelVector O b 𝔪 Ψ κ g (h * k.val) = kernelVector O b 𝔪 Ψ κ g h := by
       funext j
       simp only [kernelVector, modKernel_mul_Kf_right]
-      have datum : (O.a.val (detFin 1 k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.1 * ·) = Ψ := by
+      have datum : (O.a.val (detFin 1 k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.val * ·) = Ψ := by
         funext T
         have charOne : (O.a.val (detFin 1 k.val) : ℂ) = 1 := by simp
         simp only [Pi.smul_apply, charOne, one_smul]

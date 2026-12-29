@@ -61,7 +61,7 @@ attribute [local simp] heckeSum cosetFn spanOn starRingEnd_apply Model.cosetSum 
 
 lemma evalAt_conjAtSplit_of_ne {u} : u ≠ w.val → star u ≠ w → (conjAtSplit w g).map (evalAt u) =
     1 :=
-  (invTransposeGL.map_eq_one_iff.2 <| atPlace_atSplit_of_ne w.2 _ · ·)
+  (invTransposeGL.map_eq_one_iff.2 <| atPlace_atSplit_of_ne w.property _ · ·)
 
 @[simp] lemma dualComponent_conjAtSplit : dualComponent w (conjAtSplit w g) =
   g := by simp [dualComponent]

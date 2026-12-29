@@ -170,7 +170,7 @@ variable {T b μ}
 
 @[simp] lemma md_ne_zero_and_ne_top : P.md u ≠ 0 ∧ P.md u ≠ ∞ := isUnit_iff.1 ⟨u.map _, rfl⟩
 
-lemma map_mul_volume : volume.map (u.1 * ·) = (P.md u)⁻¹ • volume := by
+lemma map_mul_volume : volume.map (u.val * ·) = (P.md u)⁻¹ • volume := by
   have e := volume_preserving_funUnique (Fin 1) A
   simpa using!
     ((e.smul_measure _).comp (.comp ⟨by fun_prop, map_mulVec_volume _ !![↑u] (by

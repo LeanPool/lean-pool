@@ -154,7 +154,7 @@ def cechFunctor m := toArrowFunctor ⋙ (whiskeringRight C ..) (cech Arrow.leftT
 
 /-- For u: W → Y and p: E → Y, the fibre product W ×_Y E: pairs in W(A) × E(A) with the same
 image in Y(A). -/
-def fibreProd := mk ({x // u.app · x.1 = p _ x.2})
+def fibreProd := mk ({x // u.app · x.val = p _ x.2})
   fun f ↦ ↾fun x ↦ ⟨(W.map f x.val.1, E.map f x.val.2), by aesop⟩
 
 /-- The first projection W ×_Y E → W from the fibre product of u: W → Y and p: E → Y. -/

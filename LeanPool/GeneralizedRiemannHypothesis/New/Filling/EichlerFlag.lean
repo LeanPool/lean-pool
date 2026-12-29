@@ -157,7 +157,7 @@ lemma SieveSystem.nonneg_and_lowerSemicontinuous [TopologicalSpace C] [FirstCoun
       grw [← lintegral_liminf_le' (I · |>.re.aemeasurable.ennreal_ofReal), L]
       fun_prop
   | self =>
-    use by simpa [entrywise] using! (e · |> K.3 _ _ |>.dotProduct_mulVec_nonneg 1),
+    use by simpa [entrywise] using! (e · |> K.posSemidef _ _ |>.dotProduct_mulVec_nonneg 1),
       fun x _ ↦ ContinuousAt.lowerSemicontinuousAt (ENNReal.continuous_ofReal.continuousAt.comp
         (by cases K; fun_prop))
 

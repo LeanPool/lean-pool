@@ -75,7 +75,7 @@ lemma exists_coset_section : ∃ s : Γ ⧸ U.toSubgroup → Γ, (∀ g ∈ U.to
 the form gU ↦ g·y for some U-invariant y in M. -/
 lemma shapiro_H0 (F : (M.funModule U).H0) : ∃ y : (M.restrictTo U).H0, (M.ρ ·.out y) = F.val :=
   ⟨⟨_, (by rw [← funModule_apply_one,
-  F.2 ·])⟩, by ext x; simpa [← Quotient.mk_smul_out] using congrFun (F.property x.out) x⟩
+  F.property ·])⟩, by ext x; simpa [← Quotient.mk_smul_out] using congrFun (F.property x.out) x⟩
 
 lemma shapiro_H1 (F : Z1 (M.funModule U).ρ) m (h : ∀ u : U.toSubgroup, F.val u ⟦1⟧ = M.ρ u m - m) :
     ∃ n, ∀ g, F.val g = ρ _ g n - n := ⟨Quotient.lift (fun g ↦ M.ρ g m - F.val g g) (by

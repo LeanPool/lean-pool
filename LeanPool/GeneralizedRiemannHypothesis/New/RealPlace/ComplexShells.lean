@@ -394,7 +394,7 @@ lemma norm_floorForm_le [Nonempty I]
       simp only [Shape.n]
       omega))
   obtain z | Z := not_or_of_imp (Z _ rhoPow)
-  · have := (formMajorant_sq_le _ c c.1 hj hp (x := ·) ⟨⟩ (σ := 0) (by tauto) le_top
+  · have := (formMajorant_sq_le _ c c.toIsBessel hj hp (x := ·) ⟨⟩ (σ := 0) (by tauto) le_top
       c.isNear_of_ne_zero fun _ _ _ u v ↦ z.elim fun l m ↦
         ⟨minors_mem_ofSize hF.gauge.hasMatSize_box hj u
           (c.isNear_of_ne_zero (by aesop)).choose_spec l m,

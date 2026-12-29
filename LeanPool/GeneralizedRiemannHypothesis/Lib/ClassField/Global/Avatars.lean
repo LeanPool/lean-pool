@@ -80,7 +80,7 @@ lemma QZChar.sup_le_ker_abelianLift_artinMap n χ (hc : ∀ {c}, IsComplexConj c
   idelesUnitOff S ≤ (abelianLift χ).ker.comap (artinMap Γ) :=
   sup_le (range_subset_iff.2 (char_artinMap_principalIdele_eq_one _ · @hc)) fun _ a ↦
   .trans (abelianLift_artinMap_eq_finprod ..) (finprod_eq_one_of_forall_eq_one fun v ↦ by_cases
-  (mem_iInf.1 a.1 ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
+  (mem_iInf.1 a.val ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
   (((v.isPlaceOver_placeOver.range_abelianLift_artinAt χ).le ⟨_, rfl⟩).elim fun _ ⟨k, e⟩ ↦ e ▸ h _
   ‹_› _ k)) ((v.isPlaceOver_placeOver.artinAt_units_trivial_iff_unramified χ).2 (h' _ ‹_›) _ <|
   mem_idelesUnitOff.1 a.2 _ ·))
@@ -160,7 +160,8 @@ lemma exists_kummer_chars {n : ℕ} [NeZero n] (e : ∀ g : Γ, cycCharMod Ω n 
   have P u h := (Y ⟨_, (forall_congr' (F (o u))).1 h⟩ (Subtype.ext (R _))).imp fun _ ↦ (·.2)
   obtain ⟨q, p, x, hx, k⟩ := index_pow_at_places_le n S,
     @index_range_pow_eq (S.unit K) _ n _ (mod_cast cokerKerIndex_eq_pow_finrank), @Y 1
-    ⟨_, (cycCharMod_eq_one_iff.1 · _ z.1) ∘' e⟩ (Subtype.ext (z.pow_eq_one.trans (by aesop)))
+    ⟨_, (cycCharMod_eq_one_iff.1 · _ z.pow_eq_one) ∘' e⟩ (Subtype.ext (z.pow_eq_one.trans (by
+        aesop)))
   have d := mem_divisors.2 ⟨(mul_dvd_mul_right (index_dvd_of_le (K := (powMonoidHom n).range) fun u
     h ↦ by apply P u (eq_zero_of_unramified_off S hd _ (nomatch ·, ·.false_of_isTotallyComplex)
     (fun v t g k ↦ (F ..).2 (ext (v.isPlaceOver_placeOver.smul_root_eq_of_local_pow

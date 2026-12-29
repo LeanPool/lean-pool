@@ -52,7 +52,7 @@ theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N 
     .imp (by grind) ∘ (s.mem_inertia_iff _).1) a.val.2 (by
     rintro ⟨v, n⟩ g e <;> injections
     · exact sub_eq_zero.1 (Classical.byCases (p := v ∈ S)
-        (congr($(a.2).1 ⟨v, ·⟩ |>.1 ⟨g, ‹_›⟩)) fun h ↦
+        (congr($(a.property).1 ⟨v, ·⟩ |>.1 ⟨g, ‹_›⟩)) fun h ↦
         Z1.eq_zero_on_decompGroup (⟨_, b⟩ - M.coboundary _) (hA v)
           ((hA v).exists_isFrob _).choose_spec
         (fun g i ↦ by simpa [hu g ⟨v, by tauto⟩] using u g ⟨v,
@@ -219,7 +219,8 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
       (s.power_residue_reciprocity γ hγ hU).rec fun b ⟨h, t⟩ ↦ by
       as_aux_lemma =>
         obtain ⟨⟨P, hP, _⟩, _, _⟩ := t.2 ⟨fun _ ↦ not_isReal_iff_isComplex.1 (exists_isComplexConj
-          U.1.1 · |>.rec (flip hc ·.2))⟩ (Pi.single (i, 1) 1 - Pi.single (j, 1) 1 - Pi.single (k,
+          U.toOpenSubgroup.toSubgroup · |>.rec (flip hc ·.2))⟩ (Pi.single (i, 1) 1 - Pi.single (j,
+          1) 1 - Pi.single (k,
           mk g⁻¹) ↑(cycCharMod Ω m (s.φ j * g))) (fun y ↦ (y.val.exists_nsmul (ne m)).rec fun x q ↦
           (rootPowHom Ω m).property.1 (by
               simp [q, sub_mul, mul_comm (b _ _), map_cycCharMod_mul, h _ x,

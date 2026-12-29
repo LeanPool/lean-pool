@@ -211,7 +211,7 @@ lemma exists_reaches_deep : ∃ A, S.Reaches (∑ q ∈ I, cost q.1 q.2) A ∧ �
     mem_withExponents_of_mem_hodgeFil (H g) fun b u v l μ m ↦ ?_
   obtain ⟨y : (A x).val ∈ invariantsMod _, rfl, e⟩ := Y.2, (ite_ne_right_iff.1 l.ne).1
   obtain ⟨c, f⟩ := Z _ (A x).property μ m.1 (BdR.exists_sub_mem_of_smul_sub_mem _ _ (by
-    simpa [e, ↓valueAt_smul_sub (A x).2.1 m.1] using! y ⟨_, ·, rfl⟩ |>.2 _ u v μ m))
+    simpa [e, ↓valueAt_smul_sub (A x).property.1 m.1] using! y ⟨_, ·, rfl⟩ |>.2 _ u v μ m))
   have F := valueAt_coordRetract_sub_mem_hodgeFil m.1 (p ^ _ • ⟨_, (A x).property.1⟩ + ∑ l,
     υ • ⟨_, smul_sub_mem_zTau_kisinLocAinf (t l) (A x).property⟩)
     ((valueField _).toSubalgebra.algebraMap_mem' c) (by simpa using f)

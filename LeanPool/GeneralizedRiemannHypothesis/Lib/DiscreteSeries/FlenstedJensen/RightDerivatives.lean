@@ -106,7 +106,7 @@ variable {ε X E}
 /-- Chain rule along a curve γ in U(J): if γ'(t) = γ(t)X, then for smooth f the derivative of f
 ∘ γ at t is the right derivative of f along X at γ(t). -/
 lemma hasDerivAt_curve f {γ : ℝ → USign ε} {t} (h : HasDerivAt (γ · |>.1.1) ((γ t).val * X) t) :
-    HasDerivAt (f.1 <| γ ·) ((rightDeriv ε E X f).val (γ t)) t := have ⟨_, F, rfl⟩ := f
+    HasDerivAt (f.val <| γ ·) ((rightDeriv ε E X f).val (γ t)) t := have ⟨_, F, rfl⟩ := f
   ((SmoothMat.differentiable ..).hasFDerivAt.comp_hasDerivAt t h).congr_deriv (by
     have cancel (Y : Matrix n n ℂ) : (signMatrix ε)⁻¹ * (signMatrix ε * Y) = Y :=
       Matrix.nonsing_inv_mul_cancel_left _ _ (isUnit_iff_ne_zero.2 (det_ne_zero (signMatrix ε)))
@@ -116,7 +116,7 @@ lemma hasDerivAt_curve f {γ : ℝ → USign ε} {t} (h : HasDerivAt (γ · |>.1
       ← mul_assoc, mem_U.1, isHermitian.eq] using (conjTranspose_logDerivU h.differentiableAt 1)])
 
 lemma hasDerivAt_rightDeriv_expU f g Y t : let γ (t : ℝ) := g * expU (t • Y)
-  HasDerivAt (f.1 <| γ ·) ((rightDeriv ε E Y f).val (γ t)) t :=
+  HasDerivAt (f.val <| γ ·) ((rightDeriv ε E Y f).val (γ t)) t :=
   hasDerivAt_curve f (hasDerivAt_expU ..)
 
 lemma rightDeriv_eq_fderiv {f F g} {D : _ →L[ℂ] _} (hF : HasFDerivAt F D g.val.val) (h : ∀ g,

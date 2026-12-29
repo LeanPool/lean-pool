@@ -76,7 +76,8 @@ lemma IsDerivedComplete.baseChange [IsDomain W] [IsDiscreteValuationRing W] (h :
   Irreducible π) (hD : IsDerivedComplete π X) (hW : IsDerivedComplete π W) (hS :
   IsDerivedComplete (algebraMap W S π) S) (hf : Module.rank W X < .aleph0) : IsDerivedComplete
   (algebraMap W S π) (S ⊗[W] X) := have ⟨s, hs, hs'⟩ := exists_maximal_linearIndepOn W id
-  have ⟨_⟩ := Cardinal.lt_aleph0_iff_fintype.1 (hs.cardinal_le_rank.trans_lt hf)
+  have := Cardinal.mk_lt_aleph0_iff.1 (hs.cardinal_le_rank.trans_lt hf)
+  have ⟨_⟩ := nonempty_fintype s
   let τ := Fintype.linearCombination W _
   have ⟨m, r, H⟩ : ∃ j r, ∀ y, ∃ z, π ^ j • (r + π ^ j • (y + π • z)) ∈ τ.range := by
     by_contra! y; choose y hy using y
@@ -304,7 +305,8 @@ abbrev underlyingSet := forget (CommAlg OC) ⋙ uliftFunctor
 /-- The functor on O_C-algebras times Bℕ sending A to the characters ℚ≥0 → A; the map (f, k)
 applies f, then multiplies by the k-th power of a ↦ (ε^a)^♯. -/
 def rootSystems : TimesBNat (CommAlg OC) ⥤ Type 1 := by refine ⟨(ULift <| _ →* ·.1), fun f ↦
-  ↾(⟨((algebraMap ..).1.comp (untilt.comp epsNonneg) * ·)^[f.2.toAdd] <| .comp f.1.hom ·.1⟩),
+  ↾(⟨((algebraMap ..).1.comp (untilt.comp epsNonneg) * ·)^[f.2.toAdd] <|
+      .comp f.toRingHom.hom ·.1⟩),
   ?_, ?_⟩ <;> intros <;> ext <;> simp [id_as_one, comp_as_mul, @toAdd_mul ℕ, pow_add]; ring
 
 /-- The natural map, on O_C-algebras times Bℕ, sending a character ℚ≥0 → A to its value at 1. -/

@@ -64,7 +64,7 @@ lemma heckeAlgebra.heckeCosetFn_conj (h : x ∈ levelGU n 𝔑) : heckeCosetFn f
       simpa [h] using! congr($(f.property.2 single_one_mem_levelSpace ⟨x, h⟩).coeff g)
 
 lemma heckeAlgebra.mem_GUPlus_of_ne_zero : heckeCosetFn f g ≠ 0 → g ∈ GUPlus E n :=
-    (spanOn.exists_mem_of_cosetFn_ne_zero f.2.1 · |>.rec fun _ ⟨d,
+    (spanOn.exists_mem_of_cosetFn_ne_zero f.property.1 · |>.rec fun _ ⟨d,
   e⟩ ↦ by simpa using mul_mem d (mem_GUPlus_of_mem_levelGU (QuotientGroup.eq.1 e)))
 
 lemma countTerm_mk {μ w y} : countTerm ε f w ⟦(x, y, μ)⟧ =

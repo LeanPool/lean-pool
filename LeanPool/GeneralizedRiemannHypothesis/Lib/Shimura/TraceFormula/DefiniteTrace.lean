@@ -69,7 +69,7 @@ lemma trace_definiteForms {𝔑} [Module.Finite ℂ W] (hN : IsNeat n 𝔑) a w 
     (fun (j : I) g ↦ ite (j = c g) {representative g} ∅) (fun j g y ↦ ?_) (by
     simp +contextual [apply_ite, Subtype.coe_eq_iff, D]) (by tauto) rfl)
   · exact (finite_iUnion fun c : I ↦ (((heckeCosetFn a).hasFiniteSupport.preimage (f :=
-      (⟦c.1.out⁻¹ * toFinGL · * c.1.out⟧)) fun y _ z _ h ↦ inv_mul_eq_one.1 (i _ (by
+      (⟦c.val.out⁻¹ * toFinGL · * c.val.out⟧)) fun y _ z _ h ↦ inv_mul_eq_one.1 (i _ (by
       simpa using QuotientGroup.eq.1 h)).2).prod finite_univ).image (c, ·)).subset (by simp; tauto)
   · use Quotient.ind fun ⟨q, y, μ⟩ ↦ q.inductionOn fun x H ↦ ⟨(⟨_, by simp_all⟩, (_ * _)⁻¹, μ),
       sound

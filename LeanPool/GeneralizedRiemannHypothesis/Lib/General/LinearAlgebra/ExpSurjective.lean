@@ -179,7 +179,8 @@ lemma mem_maxCompactU {g} : g ∈ maxCompactU ε ↔ ↑g ∈ blockDiagAlg ε :=
     mul_eq_one_comm, commute_iff_eq])
 
 lemma fderiv_eq_on_blockDiagAlg {Φ} {D : _ →L[ℂ] ℂ} (d : HasFDerivAt Φ D 1) (φ : _ →ₗ[ℂ] _) (h :
-  ∀ Y, (∀ t : ℝ, expU (t • Y) ∈ maxCompactU ε) → deriv (Φ <| exp <| · • Y.1) (0 : ℝ) = φ Y.val) (m :
+  ∀ Y, (∀ t : ℝ, expU (t • Y) ∈ maxCompactU ε) → deriv (Φ <| exp <| · • Y.val) (0 : ℝ) =
+  φ Y.val) (m :
   x ∈ blockDiagAlg ε) : D x = φ x := eq_unitaryLiePart_add_I_smul ε x ▸ by simp (disch := simp_all
   [unitaryLiePart, signMatrix, inv_diagonal, comm]) [fun Y m ↦ h Y (mem_maxCompactU.2 <|
   mem_blockDiagAlg_iff_commute.2 <| (mem_blockDiagAlg_iff_commute.1 m).smul_right · |>.exp_right) ▸

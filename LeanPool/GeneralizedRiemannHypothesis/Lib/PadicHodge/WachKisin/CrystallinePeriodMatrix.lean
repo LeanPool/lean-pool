@@ -60,10 +60,10 @@ lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab :
     ⟨@unitOfInvertible _ _ _ (invertibleToMatrix ..), fun g ↦ ext_col ((equivFun_tensorAction
     ..).symm.trans <| congrArg _ <| u.reindex_apply (u.indexEquiv (e.baseChange _)) · ▸ hu ..)⟩
   let N n : P := ⟨M.val.map (A (.ofAdd n, 1)).toMonoidHom, (.trans (by
-      simp [A]) congr(A _ $(M.2 ·)))⟩
+      simp [A]) congr(A _ $(M.property ·)))⟩
   choose Y hY W k h₄ h₅ _ using fun N :
     P ↦ by simpa [IsUnit, -hodgeMatrix] using (exists_hodge_frame Γ le_top
-    (N.val.isUnit.map (mapMatrix _)) (.trans (by simp; rfl) congr($(N.2 ·).map (ofId ..))))
+    (N.val.isUnit.map (mapMatrix _)) (.trans (by simp; rfl) congr($(N.property ·).map (ofId ..))))
   have J n i := hab (k n i)
     (by rw [(hasJumps_of_rows e (.map _ (W n))⁻¹ _
     (by exact .of_forall (inv_mul_apply_of_isHodgeTateFrame <| isHodgeTateFrame_of_hodgeMatrix <|

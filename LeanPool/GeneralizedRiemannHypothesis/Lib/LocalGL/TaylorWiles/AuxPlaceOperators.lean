@@ -62,8 +62,10 @@ variable {D Q j} (hQ : ∀ j, D.IsOffLevel (ℓ := ℓ) ![] (Q.w j))
 the group ∏_j GL_n(k_{w_j}). -/
 lemma mem_baseLevel_iff_residueRep_fixed {y} : ↑y ∈ D.formsOfLevel ![] ↔ ∀ g,
   (D.residueRep Q g).val y = y := ⟨fun h g ↦ Subtype.ext ((h.2
-  ⟨_, _, funext nofun, rfl⟩).trans (by simp)), (⟨y.2.1, fun ⟨_, k, _, rfl⟩ ↦ apply_liftResidue_eq
-  (χ := 1) ⟨_, y.2.2⟩ k ((reindexAux Q).right_inv _).symm ▸ congr($(· _).1).trans (by simp)⟩)⟩
+  ⟨_, _, funext nofun, rfl⟩).trans (by simp)),
+  (⟨y.property.1, fun ⟨_, k, _, rfl⟩ ↦ apply_liftResidue_eq
+  (χ := 1) ⟨_, y.property.2⟩ k ((reindexAux Q).right_inv _).symm ▸ congr($(· _).1).trans (by
+  simp)⟩)⟩
 
 omit [Fintype J] in
 lemma localOps.commute_heckeAction [Finite J] {a} (ha : a ∈ D.localOps Q j) t :

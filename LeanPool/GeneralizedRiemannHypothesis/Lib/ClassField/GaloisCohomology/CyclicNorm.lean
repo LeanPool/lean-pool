@@ -181,7 +181,8 @@ lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (
       have S := (mulRight_bijective γ).sum_comp
       ⟨Quot.ind fun x ↦
         ⟨(have ⟨a, _, e⟩ := (ker_mkQ _).le <| shapiroH2_injective U · (a₁ := (M.const _).mapH2 ⟦x⟧)
-        (H ⟨D ∘ a, ?_, (eq_of_eq congr(D $(e · ·)) ?_)⟩).rec fun ε t ↦ have P (v : Γ ⧸ U.1 → ℤ) l :=
+        (H ⟨D ∘ a, ?_, (eq_of_eq congr(D $(e · ·)) ?_)⟩).rec fun ε t ↦
+        have P (v : Γ ⧸ U.toSubgroup → ℤ) l :=
             (congr($(S (v • a l)) - M.sum _
             (v • $(t l)) + $((mulLeft_bijective ↑l).sum_comp (v • ρ _ l ε))))
           ((ofBase_bijective _).2 ⟨M.sum _ ε, (eq_of_eq congr($(P 1 ·)) ?_)⟩).imp fun _ ↦
@@ -190,7 +191,8 @@ lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (
             g $(by simpa [*] using P (c g) l)) ?_⟩)), (·.choose_spec ▸ resH2_cyclicClass_eq_zero
         (one_smul ..) ?_)⟩, fun w ↦ ⟨(have ⟨a, _, e⟩ := (ker_mkQ _).le ·
         (H ⟨fun g q ↦ c g (g⁻¹ • q) • w - a g, ?_, (eq_of_eq congr(fun _ ↦ -$(e · ·)) ?_)⟩).rec
-          fun η t ↦ (shapiro_H0 U ⟨(w - c · γ • w.1) - D η, (eq_of_eq congr(D $(t ·)) ?_)⟩).imp (by
+          fun η t ↦ (shapiro_H0 U ⟨(w - c · γ • w.val) - D η, (eq_of_eq congr(D $(t ·)) ?_)⟩).imp
+          (by
           simp_all [corestrictH0, D, U])), (cyclicClass_corestrictH0 U χ _ ·.choose_spec 0 (bot_le
         (a := ((cyclicClass _).flip _).ker) (Subtype.ext (_root_.funext (·.2)))).symm ▸ ?_)⟩⟩ <;>
   (try fun_prop) <;> simp +zetaDelta only [map_mul, toAdd_mul, sub_smul, Function.comp_apply,

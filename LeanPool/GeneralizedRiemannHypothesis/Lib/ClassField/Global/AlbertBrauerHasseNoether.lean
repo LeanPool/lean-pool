@@ -338,7 +338,7 @@ private lemma albert_brauer_hasse_noether_prime α
     (relIndex_mul_index_sup G principalIdele_mem_idelesUnitOff ▸ mul_le_mul_right C.2.1 _))
     l.out.pos
   exact (cyclicClass_eq_zero_iff_norm _).2 ((not_and_not_right.1 (E.not_gt <|
-    @index_strictAnti _ _ _ _ · ⟨(by simp [relIndex, ·, l.1.one_lt, ne'] at key)⟩)
+    @index_strictAnti _ _ _ _ · ⟨(by simp [relIndex, ·, l.out.one_lt, ne'] at key)⟩)
     (comap_mono (by simp [LE.le, ← map_adeleNorm_principalIdele, N])) (x := ⟨x, (m · · |>.2)⟩) (by
     ext v; apply v.val.isPlaceOver_placeOver.abelianLift_artinAt_eq_one_iff.2
       (h v.val.isPlaceOver_placeOver))).elim (⟨·, ·.2⟩))

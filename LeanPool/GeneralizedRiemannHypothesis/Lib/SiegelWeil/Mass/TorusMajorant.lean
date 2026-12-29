@@ -197,7 +197,7 @@ lemma integrable_prod_inv_one_add_log_sq [Fintype ι] :
       change Continuous (fun p : (ι → ℝ) × (ι → Circle) ↦ ((e p.1 p.2).val : ι → ℂ))
       simp only [e, IsUnit.unit_spec]
       fun_prop)).measure_lt_top.trans_le'
-    (measure_mono fun a h ↦ ⟨((‖a.1 ·‖.log), Circle.exp ∘ arg ∘ a), by simpa [e, Complex.exp_log,
+    (measure_mono fun a h ↦ ⟨((‖a.val ·‖.log), Circle.exp ∘ arg ∘ a), by simpa [e, Complex.exp_log,
     ofReal_log]⟩))⟩ ⟨fun t ↦ ((c.measurePreserving _).of_semiconj (measurePreserving_mul_left _ (e t
     1)) (by simp_intro _ [funext_iff, e, Real.log_mul]) (by fun_prop)).map_eq⟩).le).comp_measurable
     c

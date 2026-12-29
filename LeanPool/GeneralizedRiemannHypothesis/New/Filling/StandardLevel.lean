@@ -401,7 +401,8 @@ R, and Λ = 2/md(α). -/
       ((e.trans (by simp [mulVec_sub, ← inverse_star_unit, G]; grind)).symm.subst
       (sub_mem (add_mem (H a d) (H b c)) (mul_mem G.2.1 (H b d))))
   exacts [(by grind [R.mul_mem · ·]), by simp_all [pow_succ'], ⟨by simp, by constructor
-    <;> exact (by simpa [*] using isAdelic.1.1 ·)⟩, by simp [pow_mem hα], by simp_all
+    <;> exact (by simpa [*] using isAdelic.toIsStarStable.star_mem ·)⟩, by simp [pow_mem hα], by
+    simp_all
     [h.integral_data.1.isUnit_det_and_isIntMatrix_inv.2 _], (isCompact_O.preimage_smul <|
     α ^ ·), by lia, by simp [ENNReal.div_eq_top_iff], by simp [*, G.1 _], by
     simp_all [h.box_eq, unitaryLevel, mem_intGL, -Sum.forall], by simp_all [h.box_eq], fun j u k ↦
