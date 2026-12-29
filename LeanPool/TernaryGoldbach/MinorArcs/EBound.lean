@@ -305,7 +305,7 @@ theorem E_le_14_28 (hPlatt : PlattGRH) {x : ℝ} (hx : 4.9e26 ≤ x) :
   have hLs : L / s ≤ 61.5 / 2.2135e13 := by
     have he2 : Real.exp 2 ≤ (4.9e26 : ℝ) := by
       have := Real.exp_one_lt_d9
-      have h : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+      have h : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [h]; nlinarith [Real.exp_pos 1]
     have hanti := Real.log_div_sqrt_antitoneOn (Set.mem_Ici.2 he2) (Set.mem_Ici.2 (he2.trans hx)) hx
     simp only at hanti
@@ -314,7 +314,7 @@ theorem E_le_14_28 (hPlatt : PlattGRH) {x : ℝ} (hx : 4.9e26 ≤ x) :
       have h1 := Real.exp_one_gt_d9
       have h2 := Real.quadratic_le_exp_of_nonneg (x := 1 / 2) (by norm_num)
       have e : Real.exp 61.5 = Real.exp 1 ^ 61 * Real.exp (1 / 2) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
       rw [e]
       have h3 : (2.7182818283 : ℝ) ^ 61 ≤ Real.exp 1 ^ 61 := pow_le_pow_left₀ (by norm_num) h1.le 61
       have h4 : (4.9e26 : ℝ) ≤ 2.7182818283 ^ 61 * 1.625 := by norm_num

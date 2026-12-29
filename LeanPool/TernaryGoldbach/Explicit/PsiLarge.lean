@@ -368,7 +368,7 @@ theorem psi_lower_of_err {δ K y0 x E : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (h
     have : Real.exp (δ ^ 2 / 2) ≤ Real.exp (1 / 2) := Real.exp_le_exp.2 (by nlinarith)
     have h2 : Real.exp (1 / 2) ≤ 2 := by
       have := Real.exp_one_lt_d9
-      have : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+      have : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
       nlinarith [Real.exp_pos (1 / 2)]
     linarith
   have hd1 : 1 ≤ Real.exp (δ ^ 2 / 2) := Real.one_le_exp (by positivity)

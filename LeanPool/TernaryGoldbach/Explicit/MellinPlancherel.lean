@@ -30,13 +30,13 @@ noncomputable def Fhalf (δ u : ℝ) : ℂ := Real.exp (-(1 / 2) * u) • fδ δ
 theorem norm_Fhalf (δ u : ℝ) :
     ‖Fhalf δ u‖ = Real.exp (-(5 / 2) * u) * Real.exp (-(Real.exp (-u)) ^ 2 / 2) := by
   rw [Fhalf, norm_smul, norm_fδ, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-  have e2 : Real.exp (-u) ^ 2 = Real.exp (-(2 * u)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+  have e2 : Real.exp (-u) ^ 2 = Real.exp (-(2 * u)) := by rw [← Real.exp_natCast_mul]; congr 1; ring
   rw [e2, ← mul_assoc]
   congr 1
   rw [← Real.exp_add]; congr 1; ring
 
 theorem exp_three_halves_le : Real.exp (3 / 2) ≤ 6 := by
-  have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+  have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
   have he := Real.exp_one_lt_d9
   have h2 : Real.exp (1 / 2) ≤ 2 := by nlinarith [Real.exp_pos (1 / 2)]
   have : Real.exp (3 / 2) = Real.exp 1 * Real.exp (1 / 2) := by rw [← Real.exp_add]; norm_num
@@ -57,7 +57,7 @@ theorem norm_Fhalf_le (δ u : ℝ) : ‖Fhalf δ u‖ ≤ 6 * Real.exp (-|u|) :=
     have ha0 : 0 ≤ a := by linarith
     have hq := Real.quadratic_le_exp_of_nonneg (show 0 ≤ 2 * a by linarith)
     have hsq : Real.exp (-u) ^ 2 = Real.exp (2 * a) := by
-      rw [← Real.exp_nat_mul]; congr 1
+      rw [← Real.exp_natCast_mul]; congr 1
     rw [hsq, ← Real.exp_add]
     have hle' : (5 / 2) * a - Real.exp (2 * a) / 2 ≤ 3 / 2 - a := by nlinarith [sq_nonneg (a - 5 /
       4)]
@@ -86,7 +86,7 @@ theorem memLp_Fhalf (δ : ℝ) : MemLp (Fhalf δ) 2 := by
   have h := norm_Fhalf_le δ u
   have h0 := norm_nonneg (Fhalf δ u)
   have : (6 * Real.exp (-|u|)) ^ 2 = 36 * Real.exp (-(2 * |u|)) := by
-    rw [mul_pow, ← Real.exp_nat_mul]; norm_num
+    rw [mul_pow, ← Real.exp_natCast_mul]; norm_num
   nlinarith [pow_le_pow_left₀ h0 h 2]
 
 theorem G_half_eq_fourier (δ t : ℝ) :
@@ -124,7 +124,7 @@ theorem integral_norm_sq_G_half (δ : ℝ) :
     congr 1
     rw [norm_Fhalf]
     have h5 : Real.exp (-(5 / 2) * v) ^ 2 = Real.exp (-v) ^ 5 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have h1 : Real.exp (-1 * v) = Real.exp (-v) := by ring_nf
     rw [h1, mul_pow (Real.exp (-(5 / 2) * v)), h5]
     ring
@@ -163,7 +163,7 @@ noncomputable def etaSq (v : ℝ) : ℝ := (v ^ 2 * Real.exp (-v ^ 2 / 2)) ^ 2
 theorem norm_Fhalf_sq (δ u : ℝ) : ‖Fhalf δ u‖ ^ 2 = Real.exp (-u) * etaSq (Real.exp (-u)) := by
   rw [norm_Fhalf, etaSq]
   have h5 : Real.exp (-(5 / 2) * u) ^ 2 = Real.exp (-u) ^ 5 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   rw [mul_pow (Real.exp (-(5 / 2) * u)), h5]
   ring
 
@@ -190,7 +190,7 @@ theorem integrable_memLp_of_exp {g : ℝ → ℂ} (hg : Continuous g) {C c : ℝ
   have h := hb x
   have h0 := norm_nonneg (g x)
   have : (C * Real.exp (-(c * |x|))) ^ 2 = C ^ 2 * Real.exp (-(2 * c * |x|)) := by
-    rw [mul_pow, ← Real.exp_nat_mul]; congr 2; push_cast; ring
+    rw [mul_pow, ← Real.exp_natCast_mul]; congr 2; push_cast; ring
   nlinarith [pow_le_pow_left₀ h0 h 2]
 
 theorem norm_smul_Fhalf_le (δ x : ℝ) : ‖x • Fhalf δ x‖ ≤ 12 * Real.exp (-((1 / 2) * |x|)) := by
@@ -305,7 +305,7 @@ theorem Gamma_five_halves : Real.Gamma (5 / 2) = 3 / 4 * √π := by
 theorem etaSq_eq {v : ℝ} (_hv : 0 < v) : etaSq v = v ^ (4 : ℝ) * Real.exp (-v ^ (2 : ℝ)) := by
   have h1 : (v ^ 2) ^ 2 = v ^ 4 := by ring
   have h2 : Real.exp (-v ^ 2 / 2) ^ 2 = Real.exp (-v ^ 2) := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   rw [etaSq, mul_pow, h1, h2, Real.rpow_two, show (4 : ℝ) = ((4 : ℕ):ℝ) by norm_num,
     Real.rpow_natCast]
 
@@ -321,8 +321,9 @@ theorem log_sq_le (v : ℝ) (hv : 0 < v) : Real.log v ^ 2 ≤ v + v⁻¹ - 2 := 
   have hvi : v⁻¹ = Real.exp (-t) := by rw [hv', Real.exp_neg]
   have hs : Real.exp t + Real.exp (-t) - 2 = 4 * Real.sinh (t / 2) ^ 2 := by
     rw [Real.sinh_eq]
-    have h1 : Real.exp t = Real.exp (t / 2) ^ 2 := by rw [← Real.exp_nat_mul]; congr 1; ring
-    have h2 : Real.exp (-t) = Real.exp (-(t / 2)) ^ 2 := by rw [← Real.exp_nat_mul]; congr 1; ring
+    have h1 : Real.exp t = Real.exp (t / 2) ^ 2 := by rw [← Real.exp_natCast_mul]; congr 1; ring
+    have h2 : Real.exp (-t) = Real.exp (-(t / 2)) ^ 2 := by
+      rw [← Real.exp_natCast_mul]; congr 1; ring
     have h3 : Real.exp (t / 2) * Real.exp (-(t / 2)) = 1 := by rw [← Real.exp_add]; simp
     rw [h1, h2]; nlinarith [h3]
   have hsq : (t / 2) ^ 2 ≤ Real.sinh (t / 2) ^ 2 := by

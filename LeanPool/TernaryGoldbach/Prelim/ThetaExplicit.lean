@@ -105,7 +105,7 @@ theorem pow_exp_anti {k : ℕ} {c L0 L : ℝ} (hc : 0 < c) (h0 : (k : ℝ) / c �
   have hu0 : 0 ≤ u := by rw [hu, sub_nonneg, le_div_iff₀ hL0]; linarith
   have hLu : L = L0 * (1 + u) := by rw [hu]; field_simp; ring
   have h1 : (1 + u) ^ k ≤ Real.exp (k * u) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     have he : 1 + u ≤ Real.exp u := by simpa only [add_comm] using Real.add_one_le_exp u
     exact pow_le_pow_left₀ (by linarith only [hu0]) he k
   have h2 : (k : ℝ) * u ≤ c * (L - L0) := by
@@ -419,7 +419,7 @@ theorem theta_mid (hPlatt : PlattGRH) {n : ℕ} (hn : 10 ^ 12 ≤ n) (h2 : n ≤
       have hl := log_1e12_le
       have h8 : 8 ≤ Real.log (1e12 : ℝ) := log_ge_of_le (by norm_num) (by
         have h := Real.exp_one_lt_d9
-        have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_nat_mul]; norm_num
+        have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_natCast_mul]; norm_num
         rw [this]
         calc Real.exp 1 ^ 8 ≤ 2.7182818286 ^ 8 := pow_le_pow_left₀ (Real.exp_pos 1).le h.le 8
           _ ≤ 1e12 := by norm_num)
@@ -441,7 +441,7 @@ theorem theta_mid (hPlatt : PlattGRH) {n : ℕ} (hn : 10 ^ 12 ≤ n) (h2 : n ≤
       have h8 : 8 ≤ Real.log (3.2e12 : ℝ) := le_trans (by
         have h := Real.exp_one_lt_d9
         exact log_ge_of_le (by norm_num) (by
-          have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_nat_mul]; norm_num
+          have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_natCast_mul]; norm_num
           rw [this]
           calc Real.exp 1 ^ 8 ≤ 2.7182818286 ^ 8 := pow_le_pow_left₀ (Real.exp_pos 1).le h.le 8
             _ ≤ 3.2e12 := by norm_num)) le_rfl
@@ -469,7 +469,7 @@ theorem theta_mid (hPlatt : PlattGRH) {n : ℕ} (hn : 10 ^ 12 ≤ n) (h2 : n ≤
       have hl := log_1e13_le
       have h8 : 8 ≤ Real.log (1e13 : ℝ) := log_ge_of_le (by norm_num) (by
         have h := Real.exp_one_lt_d9
-        have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_nat_mul]; norm_num
+        have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_natCast_mul]; norm_num
         rw [this]
         calc Real.exp 1 ^ 8 ≤ 2.7182818286 ^ 8 := pow_le_pow_left₀ (Real.exp_pos 1).le h.le 8
           _ ≤ 1e13 := by norm_num)
@@ -496,7 +496,7 @@ theorem theta_mid (hPlatt : PlattGRH) {n : ℕ} (hn : 10 ^ 12 ≤ n) (h2 : n ≤
       have hl := log_1e15_le
       have h8 : 8 ≤ Real.log (1e15 : ℝ) := log_ge_of_le (by norm_num) (by
         have h := Real.exp_one_lt_d9
-        have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_nat_mul]; norm_num
+        have : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_natCast_mul]; norm_num
         rw [this]
         calc Real.exp 1 ^ 8 ≤ 2.7182818286 ^ 8 := pow_le_pow_left₀ (Real.exp_pos 1).le h.le 8
           _ ≤ 1e15 := by norm_num)
@@ -534,7 +534,7 @@ private theorem log_1e17_ge : (39.1 : ℝ) ≤ Real.log 1e17 :=
     have h2 := Real.exp_bound' (x := 0.1) (by norm_num) (by norm_num) (n := 8) (by norm_num)
     norm_num [Finset.sum_range_succ, Nat.factorial] at h2
     have e : Real.exp 39.1 = Real.exp 1 ^ 39 * Real.exp 0.1 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     rw [e]
     have h3 : Real.exp 1 ^ 39 ≤ 2.7182818286 ^ 39 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 39
     nlinarith [Real.exp_pos 0.1, pow_pos (Real.exp_pos 1) 39])

@@ -53,7 +53,7 @@ theorem JW_le {δ LU : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1 / 208) (hLU : Real.
     have h208 : (208 : ℝ) ≤ 1 / δ := by rw [le_div_iff₀ hδ0]; linarith
     have : Real.exp 2 ≤ 208 := by
       have := Real.exp_one_lt_d9
-      have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+      have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [e]; nlinarith [Real.exp_pos 1]
     rw [Real.le_log_iff_exp_le (by positivity)]; linarith
   nlinarith
