@@ -429,7 +429,7 @@ lemma hasudorffMeasure_image_le_mul {X : Type*} [MetricSpace X] [MeasurableSpace
           rw [← singleton_union, measure_union]
           · simpa
           · exact measurableSet_singleton b
-        _ ≤ μ (closedBall a (nndist a b)) := by
+        _ ≤ μ (closedBall a (nnDist a b)) := by
           gcongr
           simp [insert_subset_iff, dist_comm]
         _ = μBall := by rw [hμ_dim]; simp
