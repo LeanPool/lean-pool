@@ -130,11 +130,10 @@ theorem memLp_higherOrderExponent
                 U.property.hasWeakDerivativeOn_first (by omega) i⟩
             · simp at hα }
       have hq_lt : (q : ℝ) < (n : ℝ) := higherOrderExponent_lt_dimension hsub'
-      have : Fact (1 ≤ (Inequalities.pStar n q : ℝ≥0∞)) :=
-        ⟨by exact_mod_cast Inequalities.one_le_pStar hn hq_one hq_lt⟩
-      rw [← pStar_higherOrderExponent hp0 hsub']
-      exact Inequalities.memLp_pStar_of_sobolevSpace (n := n) (p := q)
-        (p' := Inequalities.pStar n q) hq_one hn hq_lt
+      have hpStar : 0 < (Inequalities.pStar n q : ℝ≥0∞) := by
+        exact_mod_cast zero_lt_one.trans_le (Inequalities.one_le_pStar hn hq_one hq_lt)
+      rw [← pStar_higherOrderExponent hp0 hsub', memLp_iff_eLpNorm_of_pos hpStar]
+      exact Inequalities.memLp_pStar_of_sobolevSpace hq_one hn
         (Inequalities.inv_pStar_eq hn (NNReal.coe_pos.2 (zero_lt_one.trans_le hq_one)) hq_lt) u1
 
 /-- Global higher-order Sobolev embedding with the target exponent specified

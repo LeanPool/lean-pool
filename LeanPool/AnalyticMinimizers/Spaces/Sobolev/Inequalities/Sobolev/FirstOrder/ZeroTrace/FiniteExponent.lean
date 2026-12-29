@@ -53,9 +53,11 @@ theorem memLp_baseRepresentative_Wkp0_pStar
       (Inequalities.pStar n p) (domainMeasure n Ω) := by
   have hn : 0 < n := by exact_mod_cast p.val_nonneg.trans_lt hpn
   have hp0 : 0 < (p : ℝ) := lt_of_lt_of_le zero_lt_one (by exact_mod_cast hp)
-  have hglobal := Inequalities.memLp_pStar_of_sobolevSpace hp hn
-    hpn (Inequalities.inv_pStar_eq hn hp0 hpn)
-    (toRepresentative (ZeroTrace.zeroExtendWkp0 hΩ u))
+  have hpStar : 0 < (Inequalities.pStar n p : ℝ≥0∞) := by
+    exact_mod_cast zero_lt_one.trans_le (Inequalities.one_le_pStar hn hp hpn)
+  have hglobal := (memLp_iff_eLpNorm_of_pos hpStar).2
+    (Inequalities.memLp_pStar_of_sobolevSpace hp hn (Inequalities.inv_pStar_eq hn hp0 hpn)
+      (toRepresentative (ZeroTrace.zeroExtendWkp0 hΩ u)))
   have hbase := restrictDerivLp_apply_ae (subset_univ Ω)
     (wkpCoordinateCLM (baseIndex n 1) (ZeroTrace.zeroExtendWkp0 hΩ u))
   rw [ZeroTrace.restrict_zeroExtendWkp0_coordinate] at hbase
