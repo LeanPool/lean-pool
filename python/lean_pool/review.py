@@ -89,6 +89,14 @@ import yaml
 from openai import APIStatusError, BadRequestError, OpenAI, RateLimitError
 
 from lean_pool import codex_review, prior_art, review_portions, tauceti_prior_art
+from lean_pool.queue_guard import (
+    REVIEW_PUBLISHER_ID,
+    configured_review_body,
+    queue_pull,
+    significance_clear_target,
+    significance_verdict,
+    standing_significance,
+)
 from lean_pool.registry import load_document, remote_text
 
 logger = logging.getLogger(__name__)
@@ -106,6 +114,12 @@ DEFAULT_REASONING_EFFORT = "xhigh"
 REQUEST_TIMEOUT_SECONDS = 6000.0
 LLM_REVIEW_MARKER = "<!-- lean-pool-llm-review -->"
 LLM_REVIEW_JOB_LABEL = "[job:llm-review]"
+SIGNIFICANCE_CLEARANCE = "<!-- lean-pool-significance-clears: {} -->"
+DEQUEUE_REVIEW = """
+mutation($id: ID!) {
+  dequeuePullRequest(input: {id: $id}) { mergeQueueEntry { id } }
+}
+"""
 
 
 # Per-call input ceiling, including instructions, PR context, and evidence.
@@ -1535,6 +1549,30 @@ def _render_rubric_usage(outcomes: list[RubricOutcome], effort: str | None) -> s
     return " · ".join(parts)
 
 
+def _significance_clearance(
+    outcomes: list[RubricOutcome], reviewed_head_sha: str
+) -> tuple[str, str] | None:
+    """Identify a complete significance pass that addresses a prior block."""
+    for outcome in outcomes:
+        if outcome.spec.key != "significance" or outcome.verdict != "pass":
+            continue
+        resolution = outcome.result.payload.get("resolves_prior_block")
+        if not isinstance(resolution, dict) or outcome.result.truncation is not None:
+            return None
+        previous = resolution.get("reviewed_head")
+        evidence = resolution.get("evidence")
+        if (
+            isinstance(previous, str)
+            and re.fullmatch(r"[0-9a-f]{40}", previous)
+            and re.fullmatch(r"[0-9a-f]{40}", reviewed_head_sha)
+            and previous != reviewed_head_sha
+            and isinstance(evidence, str)
+            and evidence.strip()
+        ):
+            return previous, evidence.strip()
+    return None
+
+
 def render_rubric_comment(
     outcomes: list[RubricOutcome],
     verdict: str,
@@ -1543,11 +1581,11 @@ def render_rubric_comment(
     effort: str | None = None,
 ) -> str:
     """Render the combined per-rubric review as one sticky PR comment."""
-    lines = [
-        LLM_REVIEW_MARKER,
-        f"## 🤖 LLM review (`{model}`, {len(outcomes)} rubrics)",
-        "",
-    ]
+    lines = [LLM_REVIEW_MARKER]
+    clearance = _significance_clearance(outcomes, reviewed_head_sha)
+    if clearance:
+        lines.append(SIGNIFICANCE_CLEARANCE.format(clearance[0]))
+    lines.extend([f"## 🤖 LLM review (`{model}`, {len(outcomes)} rubrics)", ""])
     if reviewed_head_sha:
         lines.extend([f"**Reviewed head:** `{reviewed_head_sha}`", ""])
 
@@ -1607,13 +1645,26 @@ def render_rubric_comment(
     )
     for outcome in outcomes:
         rubric_icon = RUBRIC_VERDICT_ICON.get(outcome.verdict, "•")
-        bottom = str(outcome.result.payload.get("bottom_line") or "").strip()
+        bottom = (
+            " ".join(str(outcome.result.payload.get("bottom_line") or "").split())
+            .replace("\\", "\\\\")
+            .replace("|", r"\|")
+        )
         advisory = "" if outcome.spec.blocking else " _(advisory)_"
         lines.append(
             f"| {outcome.spec.title}{advisory} | {rubric_icon} "
             f"`{outcome.verdict}` | {bottom} |"
         )
     lines.append("")
+    if clearance:
+        lines.extend(
+            [
+                f"**Resolution of the significance finding at `{clearance[0]}`:**",
+                "",
+                clearance[1],
+                "",
+            ]
+        )
 
     facts = _rubric_facts_table(outcomes)
     if facts:
@@ -1899,35 +1950,85 @@ def render_infra_skip_comment(reviewed_head_sha: str) -> str:
     )
 
 
-def post_comment(pr_number: str, body: str, repo_full_name: str) -> None:
-    """Create or update the sticky LLM review PR comment."""
-    job_prefix = f"{LLM_REVIEW_JOB_LABEL}\n\n"
-    publisher_id = int(run_gh("api", "user", "--jq", ".id"))
-    comments_json = run_gh(
+def prepare_review_publication(body: str, standing: tuple[str, str] | None) -> str:
+    """Carry an unresolved significance block into a replacement report."""
+    if not standing or standing[0] != "block" or configured_review_body(body) is None:
+        return body
+    current = significance_verdict(body)
+    if current and (
+        current[0] == "block"
+        or (
+            current[1] != standing[1] and significance_clear_target(body) == standing[1]
+        )
+    ):
+        return body
+    head = standing[1]
+    prefix, marker, report = body.partition(LLM_REVIEW_MARKER)
+    return (
+        f"{prefix}{marker}\n<!-- lean-pool-significance: block {head} -->"
+        f"{report}\n\nThe earlier significance block at `{head}` remains in force."
+    )
+
+
+def withdraw_queued_review(pr_number: str, repo_full_name: str) -> None:
+    """Remove this PR's existing merge-queue entry after a significance block."""
+    pull = queue_pull(repo_full_name, int(pr_number))
+    if not pull or not pull["mergeQueueEntry"]:
+        return
+    try:
+        result = run_gh(
+            "api",
+            "graphql",
+            "-f",
+            f"query={DEQUEUE_REVIEW}",
+            "-f",
+            f"id={pull['id']}",
+            "--jq",
+            ".data.dequeuePullRequest.mergeQueueEntry.id",
+        ).strip()
+        if result and result != "null":
+            return
+    except subprocess.CalledProcessError:
+        # A concurrent queue withdrawal can make the mutation fail harmlessly.
+        pull = queue_pull(repo_full_name, int(pr_number))
+        if pull and pull["mergeQueueEntry"]:
+            raise
+        return
+    raise RuntimeError(f"GitHub did not confirm queue withdrawal for PR #{pr_number}")
+
+
+def _review_comments(pr_number: str, repo_full_name: str) -> list[dict]:
+    raw = run_gh(
         "api",
         "--paginate",
         "--slurp",
         f"repos/{repo_full_name}/issues/{pr_number}/comments?per_page=100",
     )
-    existing_id = next(
+    return [comment for page in json.loads(raw) for comment in page]
+
+
+def _configured_review_by(comments: list[dict], publisher_id: int) -> dict:
+    return max(
         (
-            comment["id"]
-            for page in json.loads(comments_json)
-            for comment in page
+            comment
+            for comment in comments
             if (comment.get("user") or {}).get("id") == publisher_id
-            and (comment.get("body") or "").startswith(
-                (LLM_REVIEW_MARKER, job_prefix + LLM_REVIEW_MARKER)
-            )
+            and configured_review_body((comment.get("body") or "") + "\n") is not None
         ),
-        None,
+        key=lambda comment: (comment.get("updated_at", ""), comment["id"]),
+        default={},
     )
-    body = job_prefix + body.removeprefix(job_prefix)
-    if existing_id is not None:
+
+
+def _write_review_comment(
+    pr_number: str, body: str, repo_full_name: str, previous: dict
+) -> None:
+    if previous:
         run_gh(
             "api",
             "-X",
             "PATCH",
-            f"repos/{repo_full_name}/issues/comments/{existing_id}",
+            f"repos/{repo_full_name}/issues/comments/{previous['id']}",
             "--input",
             "-",
             stdin=json.dumps({"body": body}),
@@ -1943,6 +2044,34 @@ def post_comment(pr_number: str, body: str, repo_full_name: str) -> None:
             "-",
             stdin=body,
         )
+
+
+def post_comment(pr_number: str, body: str, repo_full_name: str) -> None:
+    """Create or update the sticky LLM review PR comment."""
+    job_prefix = f"{LLM_REVIEW_JOB_LABEL}\n\n"
+    publisher_id = int(run_gh("api", "user", "--jq", ".id"))
+    comments = _review_comments(pr_number, repo_full_name)
+    previous = _configured_review_by(comments, publisher_id)
+    body = job_prefix + body.removeprefix(job_prefix)
+    configured_publisher = (
+        repo_full_name.casefold() == "leanpool/lean-pool"
+        and publisher_id == REVIEW_PUBLISHER_ID
+    )
+    if configured_publisher:
+        body = prepare_review_publication(body, standing_significance(comments))
+    significance = significance_verdict(body)
+    withdraw = configured_publisher and significance and significance[0] == "block"
+    if withdraw:
+        try:
+            withdraw_queued_review(pr_number, repo_full_name)
+        except (RuntimeError, subprocess.CalledProcessError):
+            logger.warning(
+                "Could not withdraw PR #%s before posting its block", pr_number
+            )
+
+    _write_review_comment(pr_number, body, repo_full_name, previous)
+    if withdraw:
+        withdraw_queued_review(pr_number, repo_full_name)
 
 
 def _write_review_evidence(results: list[ReviewResult]) -> None:

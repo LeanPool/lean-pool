@@ -68,6 +68,18 @@ finding what would clear it: the stronger result the PR would need, or the
 missing verifier or regeneration recipe for generated bulk. If nothing within
 this PR would, say so.
 
+For a repeat review, check the prior significance finding from the configured
+review publisher when the review evidence includes it. Use the report's
+recorded head and the exact source revision under review. On a passing review,
+set `resolves_prior_block` only if a different reviewed commit addresses the
+named finding. Identify a stronger proved result, the verifier or regeneration
+recipe the finding required, or the checked source evidence that corrects a
+factual error. Cite the changed declaration, file, or verified count and explain
+how it resolves that particular finding. A new commit hash, unrelated fixes,
+metadata edits, or rewriting proofs of the same statements are insufficient
+evidence. If you cannot verify the earlier finding and its resolution, use
+`null`.
+
 ## Output
 
 Return a single JSON object:
@@ -81,6 +93,10 @@ Return a single JSON object:
   "branch": "<one short phrase: e.g. 'analytic number theory', 'circuit complexity', 'PDE'>",
   "mode": "theory_building" | "problem_solving" | "mixed",
   "significance_one_sentence": "<what would a mathematician say the contribution is, or why it isn't one>",
+  "resolves_prior_block": null | {
+    "reviewed_head": "<full commit SHA named by the earlier block>",
+    "evidence": "<the earlier finding, its repair at this head, and checked source locations>"
+  },
   "findings": [
     {
       "file": "<repo-relative path, or empty if PR-wide>",
