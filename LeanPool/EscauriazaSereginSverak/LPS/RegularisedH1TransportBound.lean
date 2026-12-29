@@ -245,7 +245,8 @@ theorem lps_transport_term_le {V d L : Vec3 → ℝ}
     lps_eLpNorm_mul_two_le hVm hdm
   have hVdfin : eLpNorm (fun x => V x * d x) 2 volume ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.mul_ne_top hV6.eLpNorm_ne_top hd3fin) hVd2
-  have hVdmem : MemLp (fun x => V x * d x) 2 volume := lt_top_iff_ne_top.mpr hVdfin
+  have hVdmem : MemLp (fun x => V x * d x) 2 volume :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_top_iff_ne_top.mpr hVdfin)
   -- pairing bound
   have hpair : |∫ x, V x * d x * L x| ≤
       Real.sqrt (∫ x, (V x * d x) ^ 2) * Real.sqrt (∫ x, L x ^ 2) := by
