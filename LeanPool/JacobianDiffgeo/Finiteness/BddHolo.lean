@@ -86,10 +86,10 @@ noncomputable def BddHoloOn (S : Opens X) : Submodule ℂ (↥(S : Set X) →ᵇ
   zero_mem' := ⟨fun _ => 0, contMDiffOn_const, fun _ => rfl⟩
   add_mem' := by
     rintro f₁ f₂ ⟨g₁, hg₁, hfg₁⟩ ⟨g₂, hg₂, hfg₂⟩
-    exact ⟨g₁ + g₂, contMDiffOn_add S.2 hg₁ hg₂, fun z => by simp [hfg₁, hfg₂]⟩
+    exact ⟨g₁ + g₂, contMDiffOn_add S.is_open' hg₁ hg₂, fun z => by simp [hfg₁, hfg₂]⟩
   smul_mem' := by
     rintro c f ⟨g, hg, hfg⟩
-    exact ⟨c • g, contMDiffOn_const_smul S.2 c hg, fun z => by simp [hfg]⟩
+    exact ⟨c • g, contMDiffOn_const_smul S.is_open' c hg, fun z => by simp [hfg]⟩
 
 theorem mem_bddHoloOn_iff {S : Opens X} {f : ↥(S : Set X) →ᵇ ℂ} :
     f ∈ BddHoloOn S ↔ ∃ g : X → ℂ, ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω g (S : Set X) ∧
@@ -135,15 +135,16 @@ theorem isClosed_bddHoloOn (S : Opens X) :
     refine Filter.Eventually.of_forall (fun n => ?_)
     have hgV : ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω (g n) (V : Set X) := (hgc n).mono hVS
     exact ((RS.contMDiffOn_iff_analyticOnNhd_of_subset_source (chart_mem_atlas ℂ x) hVsub
-      V.2).1 hgV).differentiableOn
-  have hUopen : IsOpen (e '' (V : Set X)) := e.isOpen_image_of_subset_source V.2 hVsub
+      V.is_open').1 hgV).differentiableOn
+  have hUopen : IsOpen (e '' (V : Set X)) := e.isOpen_image_of_subset_source V.is_open' hVsub
   have hDiffOn : DifferentiableOn ℂ (gLim ∘ e.symm) (e '' (V : Set X)) :=
     huc.tendstoLocallyUniformlyOn.differentiableOn hdiff hUopen
   have hAnalytic : AnalyticOnNhd ℂ (gLim ∘ e.symm) (e '' (V : Set X)) :=
       hDiffOn.analyticOnNhd hUopen
   have hCV : ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω gLim (V : Set X) :=
-    (RS.contMDiffOn_iff_analyticOnNhd_of_subset_source (chart_mem_atlas ℂ x) hVsub V.2).2 hAnalytic
-  exact (hCV.contMDiffAt (V.2.mem_nhds hxV)).contMDiffWithinAt
+    (RS.contMDiffOn_iff_analyticOnNhd_of_subset_source (chart_mem_atlas ℂ x) hVsub V.is_open').2
+        hAnalytic
+  exact (hCV.contMDiffAt (V.is_open'.mem_nhds hxV)).contMDiffWithinAt
 
 instance instCompleteSpaceBddHoloOn (S : Opens X) : CompleteSpace (BddHoloOn S) :=
   (isClosed_bddHoloOn S).completeSpace_coe
@@ -161,7 +162,8 @@ noncomputable def restrictFun {S' S : Opens X} (h : S' ≤ S) (f : BddHoloOn S) 
 
 theorem restrictFun_mem {S' S : Opens X} (h : S' ≤ S) (f : BddHoloOn S) :
     restrictFun h f ∈ BddHoloOn S' :=
-  ⟨f.2.choose, f.2.choose_spec.1.mono h, fun z => f.2.choose_spec.2 ⟨z.1, h z.2⟩⟩
+  ⟨f.property.choose, f.property.choose_spec.1.mono h, fun z => f.property.choose_spec.2 ⟨z.val,
+      h z.property⟩⟩
 
 theorem restrictFun_add {S' S : Opens X} (h : S' ≤ S) (f₁ f₂ : BddHoloOn S) :
     restrictFun h (f₁ + f₂) = restrictFun h f₁ + restrictFun h f₂ := by
@@ -225,27 +227,28 @@ theorem mk_eq_mk_of_eqOn {U : Set X} (hU : IsOpen U) {f g : X → ℂ} (hf : Mer
 
 /-- Germification (lands in `LinSysOn 0`). -/
 noncomputable def toGerm (S : Opens X) : BddHoloOn S →ₗ[ℂ] MeroGermOn X (S : Set X) where
-  toFun f := MeroGermOn.mk f.2.choose
-    (fun x hx => RS.ContMDiffAt.meromorphicAtX (f.2.choose_spec.1.contMDiffAt (S.2.mem_nhds hx)))
+  toFun f := MeroGermOn.mk f.property.choose
+    (fun x hx => RS.ContMDiffAt.meromorphicAtX (f.property.choose_spec.1.contMDiffAt
+        (S.is_open'.mem_nhds hx)))
   map_add' f₁ f₂ := by
     -- `mk_add` right-to-left as a term: neither `rw` nor `simp` matches the sum here
-    refine Eq.trans (mk_eq_mk_of_eqOn S.2 _ _ ?_) MeroGermOn.mk_add.symm
+    refine Eq.trans (mk_eq_mk_of_eqOn S.is_open' _ _ ?_) MeroGermOn.mk_add.symm
     intro x hx
-    change (f₁ + f₂ : BddHoloOn S).2.choose x = f₁.2.choose x + f₂.2.choose x
-    have e12 := (f₁ + f₂ : BddHoloOn S).2.choose_spec.2 ⟨x, hx⟩
-    have e1 := f₁.2.choose_spec.2 ⟨x, hx⟩
-    have e2 := f₂.2.choose_spec.2 ⟨x, hx⟩
+    change (f₁ + f₂ : BddHoloOn S).property.choose x = f₁.property.choose x + f₂.property.choose x
+    have e12 := (f₁ + f₂ : BddHoloOn S).property.choose_spec.2 ⟨x, hx⟩
+    have e1 := f₁.property.choose_spec.2 ⟨x, hx⟩
+    have e2 := f₂.property.choose_spec.2 ⟨x, hx⟩
     have hval : (f₁ + f₂ : BddHoloOn S).val ⟨x, hx⟩
         = (f₁ : ↥(S : Set X) →ᵇ ℂ) ⟨x, hx⟩ + (f₂ : ↥(S : Set X) →ᵇ ℂ) ⟨x, hx⟩ := rfl
     rw [← e12, hval, e1, e2]
   map_smul' c f := by
-    refine Eq.trans (mk_eq_mk_of_eqOn S.2 _ _ ?_) (MeroGermOn.mk_smul c).symm
+    refine Eq.trans (mk_eq_mk_of_eqOn S.is_open' _ _ ?_) (MeroGermOn.mk_smul c).symm
     intro x hx
-    change (c • f : BddHoloOn S).2.choose x = (c • f.2.choose) x
-    have ecf := (c • f : BddHoloOn S).2.choose_spec.2 ⟨x, hx⟩
-    have ef := f.2.choose_spec.2 ⟨x, hx⟩
+    change (c • f : BddHoloOn S).property.choose x = (c • f.property.choose) x
+    have ecf := (c • f : BddHoloOn S).property.choose_spec.2 ⟨x, hx⟩
+    have ef := f.property.choose_spec.2 ⟨x, hx⟩
     have hval : (c • f : BddHoloOn S).val ⟨x, hx⟩ = c • (f : ↥(S : Set X) →ᵇ ℂ) ⟨x, hx⟩ := rfl
-    change (c • f : BddHoloOn S).2.choose x = c • f.2.choose x
+    change (c • f : BddHoloOn S).property.choose x = c • f.property.choose x
     rw [← ecf, hval, ef]
 
 omit [T1Space X] in
@@ -253,51 +256,54 @@ omit [T1Space X] in
 metavariable unification nor `rw` reliably unfolds the `LinearMap`/`FunLike` layers of the
 named `toGerm` application on their own). -/
 theorem toGerm_eq_mk {S : Opens X} (f : BddHoloOn S) :
-    toGerm S f = MeroGermOn.mk f.2.choose
-      (fun _x hx => RS.ContMDiffAt.meromorphicAtX (f.2.choose_spec.1.contMDiffAt (S.2.mem_nhds
+    toGerm S f = MeroGermOn.mk f.property.choose
+      (fun _x hx => RS.ContMDiffAt.meromorphicAtX (f.property.choose_spec.1.contMDiffAt
+          (S.is_open'.mem_nhds
           hx))) :=
   rfl
 
 omit [T1Space X] in
 theorem toGerm_mem_linSysOn {S : Opens X} (f : BddHoloOn S) :
     toGerm S f ∈ RS.LinSysOn (0 : RS.Divisor X) (S : Set X) := by
-  refine (RS.mem_linSysOn_iff_of_isOpen S.2).2 (fun x hx => ?_)
+  refine (RS.mem_linSysOn_iff_of_isOpen S.is_open').2 (fun x hx => ?_)
   have h0 : (0 : RS.Divisor X) x = 0 := by
     simp [Function.locallyFinsuppWithin.coe_zero]
   -- routed through a fully elaborated equation: `rw` will not instantiate a metavariable
   -- standing in a proof-valued argument of `MeroGermOn.mk`
-  have hord : (toGerm S f).ord x = RS.ordAtX f.2.choose x := by
+  have hord : (toGerm S f).ord x = RS.ordAtX f.property.choose x := by
     rw [toGerm_eq_mk]
-    exact RS.MeroGermOn.ord_mk S.2 hx
+    exact RS.MeroGermOn.ord_mk S.is_open' hx
   rw [h0, hord]
-  simpa using RS.ContMDiffAt.ordAtX_nonneg (f.2.choose_spec.1.contMDiffAt (S.2.mem_nhds hx))
+  simpa using RS.ContMDiffAt.ordAtX_nonneg (f.property.choose_spec.1.contMDiffAt
+      (S.is_open'.mem_nhds hx))
 
 omit [T1Space X] in
 theorem evalAt_toGerm {S : Opens X} (f : BddHoloOn S) {x : X} (hx : x ∈ S) :
     (toGerm S f).evalAt x = (f : ↥(S : Set X) →ᵇ ℂ) ⟨x, hx⟩ := by
-  have heval : (toGerm S f).evalAt x = f.2.choose x := by
+  have heval : (toGerm S f).evalAt x = f.property.choose x := by
     rw [toGerm_eq_mk]
-    exact RS.MeroGermOn.evalAt_mk_of_contMDiffAt S.2 hx
-      (f.2.choose_spec.1.contMDiffAt (S.2.mem_nhds hx))
+    exact RS.MeroGermOn.evalAt_mk_of_contMDiffAt S.is_open' hx
+      (f.property.choose_spec.1.contMDiffAt (S.is_open'.mem_nhds hx))
   rw [heval]
-  exact (f.2.choose_spec.2 ⟨x, hx⟩).symm
+  exact (f.property.choose_spec.2 ⟨x, hx⟩).symm
 
 omit [T1Space X] in
 theorem toGerm_restrict_comm {S' S : Opens X} (h : S' ≤ S) (f : BddHoloOn S) :
     toGerm S' (restrictCLM h f) = RS.MeroGermOn.restrict h (toGerm S f) := by
   have hres : RS.MeroGermOn.restrict h (toGerm S f) =
-      RS.MeroGermOn.mk f.2.choose (fun _x hx =>
-        RS.ContMDiffAt.meromorphicAtX (f.2.choose_spec.1.contMDiffAt (S.2.mem_nhds (h hx)))) := by
+      RS.MeroGermOn.mk f.property.choose (fun _x hx =>
+        RS.ContMDiffAt.meromorphicAtX (f.property.choose_spec.1.contMDiffAt (S.is_open'.mem_nhds
+            (h hx)))) := by
     rw [toGerm_eq_mk]
     exact RS.MeroGermOn.restrict_mk h
   rw [toGerm_eq_mk, hres]
-  apply mk_eq_mk_of_eqOn S'.2
+  apply mk_eq_mk_of_eqOn S'.is_open'
   intro x hx
-  show (restrictCLM h f).2.choose x = f.2.choose x
-  have e1 := (restrictCLM h f).2.choose_spec.2 (⟨x, hx⟩ : ↥(S' : Set X))
+  show (restrictCLM h f).property.choose x = f.property.choose x
+  have e1 := (restrictCLM h f).property.choose_spec.2 (⟨x, hx⟩ : ↥(S' : Set X))
   have e2 : (restrictCLM h f : ↥(S' : Set X) →ᵇ ℂ) ⟨x, hx⟩ = (f : ↥(S : Set X) →ᵇ ℂ) ⟨x, h hx⟩ :=
       rfl
-  have e3 := f.2.choose_spec.2 (⟨x, h hx⟩ : ↥(S : Set X))
+  have e3 := f.property.choose_spec.2 (⟨x, h hx⟩ : ↥(S : Set X))
   rw [← e1, e2, e3]
 
 /-! ### `restrictGerm`: de-germification (D5) -/
@@ -313,9 +319,9 @@ theorem le_of_closure {S' S : Opens X} (hc : closure (S' : Set X) ⊆ (S : Set X
 noncomputable def restrictGerm {S' S : Opens X} (hc : closure (S' : Set X) ⊆ (S : Set X))
     (φ : RS.LinSysOn (0 : RS.Divisor X) (S : Set X)) : BddHoloOn S' :=
   have hordnn : ∀ x ∈ (S : Set X), 0 ≤ (φ : RS.MeroGermOn X (S : Set X)).ord x :=
-    RS.mem_linSysOn_iff_of_isOpen S.2 |>.1 φ.2
+    RS.mem_linSysOn_iff_of_isOpen S.is_open' |>.1 φ.property
   have hCS : ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω (φ : RS.MeroGermOn X (S : Set X)).holoRepr (S : Set X) :=
-    RS.MeroGermOn.holoRepr_contMDiffOn S.2 hordnn
+    RS.MeroGermOn.holoRepr_contMDiffOn S.is_open' hordnn
   have hCS' : ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω (φ : RS.MeroGermOn X (S : Set X)).holoRepr (S' : Set X) :=
     hCS.mono (le_of_closure hc)
   have hcompact : IsCompact (closure (S' : Set X)) := isClosed_closure.isCompact
@@ -324,9 +330,9 @@ noncomputable def restrictGerm {S' S : Opens X} (hc : closure (S' : Set X) ⊆ (
   have hbdd := hcompact.exists_bound_of_continuousOn hcont
   ⟨BoundedContinuousFunction.ofNormedAddCommGroup
       (fun z : ↥(S' : Set X) => (φ : RS.MeroGermOn X (S : Set X)).holoRepr z)
-      (hCS'.continuousOn.comp_continuous continuous_subtypeVal (fun z => z.2))
+      (hCS'.continuousOn.comp_continuous continuous_subtypeVal (fun z => z.property))
       hbdd.choose
-      (fun z => hbdd.choose_spec z (subset_closure z.2)),
+      (fun z => hbdd.choose_spec z (subset_closure z.property)),
     ⟨(φ : RS.MeroGermOn X (S : Set X)).holoRepr, hCS', fun _ => rfl⟩⟩
 
 omit [T1Space X] [T2Space X] in
@@ -343,15 +349,15 @@ theorem toGerm_restrictGerm {S' S : Opens X} (hc : closure (S' : Set X) ⊆ (S :
   rw [toGerm_eq_mk]
   have hRHS : RS.MeroGermOn.restrict (le_of_closure hc) (φ : RS.MeroGermOn X (S : Set X)) =
       MeroGermOn.mk (φ : RS.MeroGermOn X (S : Set X)).holoRepr
-        (fun x hx => (RS.MeroGermOn.meromorphicOnX_holoRepr S.2
+        (fun x hx => (RS.MeroGermOn.meromorphicOnX_holoRepr S.is_open'
           (φ : RS.MeroGermOn X (S : Set X))) x (le_of_closure hc hx)) := by
-    conv_lhs => rw [← RS.MeroGermOn.mk_holoRepr S.2 (φ : RS.MeroGermOn X (S : Set X))]
+    conv_lhs => rw [← RS.MeroGermOn.mk_holoRepr S.is_open' (φ : RS.MeroGermOn X (S : Set X))]
     exact RS.MeroGermOn.restrict_mk (le_of_closure hc)
   rw [hRHS]
-  apply mk_eq_mk_of_eqOn S'.2
+  apply mk_eq_mk_of_eqOn S'.is_open'
   intro x hx
-  show (restrictGerm hc φ).2.choose x = (φ : RS.MeroGermOn X (S : Set X)).holoRepr x
-  have e1 := (restrictGerm hc φ).2.choose_spec.2 (⟨x, hx⟩ : ↥(S' : Set X))
+  show (restrictGerm hc φ).property.choose x = (φ : RS.MeroGermOn X (S : Set X)).holoRepr x
+  have e1 := (restrictGerm hc φ).property.choose_spec.2 (⟨x, hx⟩ : ↥(S' : Set X))
   have e2 : (restrictGerm hc φ : ↥(S' : Set X) →ᵇ ℂ) ⟨x, hx⟩
       = (φ : RS.MeroGermOn X (S : Set X)).holoRepr x := rfl
   rw [← e1, e2]
@@ -363,7 +369,7 @@ theorem restrictGerm_toGerm {S' S : Opens X} (hc : closure (S' : Set X) ⊆ (S :
   apply Subtype.ext
   apply BoundedContinuousFunction.ext
   intro z
-  change (toGerm S f).evalAt z.1 = (f : ↥(S : Set X) →ᵇ ℂ) ⟨z.1, le_of_closure hc z.2⟩
-  rw [evalAt_toGerm f (le_of_closure hc z.2)]
+  change (toGerm S f).evalAt z.val = (f : ↥(S : Set X) →ᵇ ℂ) ⟨z.val, le_of_closure hc z.property⟩
+  rw [evalAt_toGerm f (le_of_closure hc z.property)]
 
 end RS.Finiteness

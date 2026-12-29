@@ -94,7 +94,6 @@ omit [IsManifold 𝓘(ℂ, ℂ) ω X] [ChartedSpace ℂ X] [TopologicalSpace X] 
 theorem Tail.single_apply (p : X) (n : ℤ) (c : ℂ) (x : X) :
     Tail.single p n c x = if x = p then Finsupp.single n c else 0 := by
   rw [Tail.single, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] [ChartedSpace ℂ X] in
 theorem Tail.single_boundedBy {p : X} {n : ℤ} {c : ℂ} {D : RS.Divisor X}
@@ -106,11 +105,10 @@ theorem Tail.single_boundedBy {p : X} {n : ℤ} {c : ℂ} {D : RS.Divisor X}
     rw [Tail.single_apply, ite_eq_left rfl] at hk
     rw [Finsupp.mem_support_iff, Finsupp.single_apply] at hk
     by_cases hnk : n = k
-    · rw [ite_eq_left hnk] at hk
-      rw [← hnk]
-      exact h hk
-    · rw [ite_eq_right hnk] at hk
-      exact absurd rfl hk
+    · subst k
+      exact h (by simpa using hk)
+    · have hkn : k ≠ n := Ne.symm hnk
+      simp [hkn] at hk
   · simp [hxp] at hx
 
 end RS.SerrePairing

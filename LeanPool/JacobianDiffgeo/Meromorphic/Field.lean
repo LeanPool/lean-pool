@@ -34,8 +34,8 @@ variable {U : Set X} {x : X}
 namespace MeroGermOn
 
 noncomputable instance : Inv (MeroGermOn X U) :=
-  ⟨fun φ => ⟨φ.1⁻¹, by
-    obtain ⟨f, hf, hfeq⟩ := φ.2
+  ⟨fun φ => ⟨φ.val⁻¹, by
+    obtain ⟨f, hf, hfeq⟩ := φ.property
     exact ⟨f⁻¹, hf.inv, by rw [hfeq]; exact (Filter.Germ.coe_inv f).symm⟩⟩⟩
 
 @[simp] theorem mk_inv {f : X → ℂ} {hf : MeromorphicOnX f U} : (mk f hf)⁻¹ = mk f⁻¹ hf.inv :=

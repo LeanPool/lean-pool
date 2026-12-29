@@ -107,16 +107,16 @@ noncomputable def leadCoeff (p : X) (m : ℤ) : ordGe p m →ₗ[ℂ] ℂ where
     have h1 : (0 : WithTop ℤ) ≤ (tailGerm p (-m) * (ψ : RS.MeroGermOn X _)).ord p := by
       rw [RS.MeroGermOn.ord_mul (chartAt ℂ p).open_source (mem_chart_source ℂ p),
         ord_tailGerm_self]
-      have hψm := ψ.2
+      have hψm := ψ.property
       rw [mem_ordGe_iff] at hψm
-      have : (-m + m : WithTop ℤ) ≤ (-m : WithTop ℤ) + ψ.1.ord p := add_le_add le_rfl hψm
+      have : (-m + m : WithTop ℤ) ≤ (-m : WithTop ℤ) + ψ.val.ord p := add_le_add le_rfl hψm
       simpa using this
     have h2 : (0 : WithTop ℤ) ≤ (tailGerm p (-m) * (ψ' : RS.MeroGermOn X _)).ord p := by
       rw [RS.MeroGermOn.ord_mul (chartAt ℂ p).open_source (mem_chart_source ℂ p),
         ord_tailGerm_self]
-      have hψ'm := ψ'.2
+      have hψ'm := ψ'.property
       rw [mem_ordGe_iff] at hψ'm
-      have : (-m + m : WithTop ℤ) ≤ (-m : WithTop ℤ) + ψ'.1.ord p := add_le_add le_rfl hψ'm
+      have : (-m + m : WithTop ℤ) ≤ (-m : WithTop ℤ) + ψ'.val.ord p := add_le_add le_rfl hψ'm
       simpa using this
     change ((tailGerm p (-m)) * ((ψ : RS.MeroGermOn X ((chartAt ℂ p).source)) +
       (ψ' : RS.MeroGermOn X ((chartAt ℂ p).source)))).evalAt p = _
@@ -126,9 +126,9 @@ noncomputable def leadCoeff (p : X) (m : ℤ) : ordGe p m →ₗ[ℂ] ℂ where
     have h1 : (0 : WithTop ℤ) ≤ (tailGerm p (-m) * (ψ : RS.MeroGermOn X _)).ord p := by
       rw [RS.MeroGermOn.ord_mul (chartAt ℂ p).open_source (mem_chart_source ℂ p),
         ord_tailGerm_self]
-      have hψm := ψ.2
+      have hψm := ψ.property
       rw [mem_ordGe_iff] at hψm
-      have : (-m + m : WithTop ℤ) ≤ (-m : WithTop ℤ) + ψ.1.ord p := add_le_add le_rfl hψm
+      have : (-m + m : WithTop ℤ) ≤ (-m : WithTop ℤ) + ψ.val.ord p := add_le_add le_rfl hψm
       simpa using this
     change ((tailGerm p (-m)) * (a • (ψ : RS.MeroGermOn X _))).evalAt p = a * _
     rw [mul_smul_comm,
@@ -185,7 +185,7 @@ noncomputable def restrictToChart (D' : RS.Divisor X) (q : X) :
       rw [RS.MeroGermOn.ord_restrict (Set.subset_univ (chartAt ℂ q).source) (chartAt ℂ
           q).open_source
         isOpen_univ (mem_chart_source ℂ q)]
-      exact φ.2 q)
+      exact φ.property q)
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] [T2Space X] [CompactSpace X] in
 theorem restrictToChart_apply_coe (D' : RS.Divisor X) (q : X) (φ : RS.LinSys D') :
@@ -211,7 +211,7 @@ theorem windowMap_eq_zero_iff {D D' : RS.Divisor X} (h : D ≤ D') (φ : RS.LinS
     rw [RS.mem_linSys_iff]
     intro x
     by_cases hx : D x = D' x
-    · rw [hx]; exact φ.2 x
+    · rw [hx]; exact φ.property x
     · have hxmem : x ∈ diffSupp D D' := mem_diffSupp_iff.2 hx
       have hcomp := congrFun hz ⟨x, hxmem⟩
       rw [windowMap_apply, Pi.zero_apply, WindowAt.mk_eq_zero_iff, restrictToChart_apply_coe,
@@ -236,7 +236,7 @@ theorem exact_inclusion_windowMap {D D' : RS.Divisor X} (h : D ≤ D') :
   · intro hφ
     exact ⟨⟨(φ : RS.Mero X), hφ⟩, rfl⟩
   · rintro ⟨ψ, rfl⟩
-    exact ψ.2
+    exact ψ.property
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] [T2Space X] [CompactSpace X] in
 theorem inclusion_injective {D D' : RS.Divisor X} (h : D ≤ D') :

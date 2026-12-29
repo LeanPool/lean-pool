@@ -129,7 +129,7 @@ theorem cechCount : Module.finrank ℂ (RS.Cech.H1 (0 : RS.Divisor X)) ≤ genus
   obtain ⟨ξ, hξ0⟩ := exists_ne (0 : RS.Cech.H1 D₀)
   -- Every element of `L(B)` multiplies `H¹(D₀)` into `H¹(E)`.
   have hbound : ∀ q : RS.LinSys B, RS.Cech.MulBound (q : ℳ X) D₀ E := fun q =>
-    RS.Cech.mulBound_of_mem_linSys q.2 (fun x => by
+    RS.Cech.mulBound_of_mem_linSys q.property (fun x => by
       rw [hD₀def, hBdef, hEdef]
       simp only [Function.locallyFinsuppWithin.single_apply]
       by_cases hx : x = P

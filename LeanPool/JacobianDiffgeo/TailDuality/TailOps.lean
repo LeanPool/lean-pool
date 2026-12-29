@@ -263,7 +263,7 @@ theorem Mero.ord_eq_divisor [ConnectedSpace X] {f : RS.Mero X} (hf : f ≠ 0) (p
 omit [T2Space X] [IsManifold 𝓘(ℂ, ℂ) ω X] [DecidableEq X] in
 theorem nu_bound (A C : RS.Divisor X) (f : ↥(RS.LinSys C)) (p : X) :
     (((A - C) p - A p : ℤ) : WithTop ℤ) ≤ (f : RS.Mero X).ord p := by
-  have h := RS.mem_linSys_iff.mp f.2 p
+  have h := RS.mem_linSys_iff.mp f.property p
   have heq : (A - C) p - A p = -(C p) := by rw [RS.Divisor.sub_apply]; ring
   rw [heq]
   exact h
@@ -307,7 +307,7 @@ theorem sub_divisor_le (A C : RS.Divisor X) [ConnectedSpace X]
   -- `d` against the goal's OWN term instead of retyping it, sidestepping the desync.
   have key : ∀ d : ℤ, -(C p) ≤ d → A p - C p - d ≤ A p := fun d hd => by omega
   apply key
-  have h := RS.mem_linSys_iff.mp f.2 p
+  have h := RS.mem_linSys_iff.mp f.property p
   rw [RS.divisor_apply]
   exact WithTop.untop₀_le_untop₀ (RS.Mero.ord_ne_top hf0 p) h
 
