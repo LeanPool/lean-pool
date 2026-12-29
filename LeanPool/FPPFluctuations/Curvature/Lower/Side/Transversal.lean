@@ -97,10 +97,10 @@ private theorem side_transversal_left_part1 {ℓ : ℤ → ℤ × ℤ} (hℓ : I
     let W : ℤ × ℤ → Pt 1 := fun (p : ℤ × ℤ) ↦ powPatchGridPoint p - powPatchGridPoint z
     let ξ : ℤ × ℤ → ℝ := fun (p : ℤ × ℤ) ↦ inner ℝ q (W p)
     let ν : Pt 1 := ccwNormal q
-    let d : ℤ × ℤ → ℝ := fun (p : ℤ × ℤ) ↦ inner ℝ ν (W p) - ξ p * inner ℝ ν v
+    let _d : ℤ × ℤ → ℝ := fun (p : ℤ × ℤ) ↦ inner ℝ ν (W p) - ξ p * inner ℝ ν v
     ∀ (_hξx : -(9 / 4) * S ≤ ξ x ∧ ξ x ≤ -(3 / 4) * S) (_hstart : ξ (ℓ k) < ξ x)
-      (_hfinish : ξ x + C < ξ (ℓ r)) (_hBp : 0 < B) (hqpos : 0 < ‖q‖) (_hq₀ : q ≠ 0)
-      (hqx : 0 ≤ WithLp.fst q) (hqnorm : ‖q‖ ≤ 2 * WithLp.fst q) (_hqxp : 0 < WithLp.fst q)
+      (_hfinish : ξ x + C < ξ (ℓ r)) (_hBp : 0 < B) (_hqpos : 0 < ‖q‖) (_hq₀ : q ≠ 0)
+      (_hqx : 0 ≤ WithLp.fst q) (_hqnorm : ‖q‖ ≤ 2 * WithLp.fst q) (_hqxp : 0 < WithLp.fst q)
       (_hqxc : WithLp.fst q ≤ C) (_hνy : 1 / 2 ≤ (WithLp.snd ν).ofLp 0),
     IsLeftOf ℓ x := by
   intro W ξ ν d hξx hstart hfinish hBp hqpos hq₀ hqx hqnorm hqxp hqxc hνy

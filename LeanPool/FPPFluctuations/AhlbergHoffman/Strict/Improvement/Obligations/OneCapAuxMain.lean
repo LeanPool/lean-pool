@@ -214,53 +214,53 @@ private theorem discrepancy_budget {κ C N j : ℝ} (hC : 0 ≤ C) (hκ : 0 ≤ 
   _ = κ * N / 12 := by ring
 
 private theorem oneCap_main_part1 (P : Measure Config) [IsProbabilityMeasure P] (F : Measure ℝ≥0)
-    [IsProbabilityMeasure F] (hPF : IsIIDWeights P F) (p : ℝ) (hp : (1 : ℝ) < p)
-    (hMoment : ∫⁻ (t : ℝ≥0), (↑t : ℝ≥0∞) ^ p ∂F < ∞)
-    (hAtom : (F : Set ℝ≥0 → ℝ≥0∞) {weightEssInf F} < (1 / 2 : ℝ≥0∞)) (μ : PlaneNorm)
-    (hμ : IsShapeNorm P μ) (f : FlatFace μ) (q_s : ℕ) (hqs : q_s % (8000 : ℕ) = (1 : ℕ))
-    (hqpos : (0 : ℕ) < q_s) (r₀₀ r₀ S rObs K Hw : ℕ) (cS a Hord c Cj CK δ₁ : ℝ) (m₀ : ℕ)
+    [IsProbabilityMeasure F] (_hPF : IsIIDWeights P F) (p : ℝ) (_hp : (1 : ℝ) < p)
+    (_hMoment : ∫⁻ (t : ℝ≥0), (↑t : ℝ≥0∞) ^ p ∂F < ∞)
+    (_hAtom : (F : Set ℝ≥0 → ℝ≥0∞) {weightEssInf F} < (1 / 2 : ℝ≥0∞)) (μ : PlaneNorm)
+    (_hμ : IsShapeNorm P μ) (f : FlatFace μ) (q_s : ℕ) (_hqs : q_s % (8000 : ℕ) = (1 : ℕ))
+    (hqpos : (0 : ℕ) < q_s) (_r₀₀ _r₀ S rObs K Hw : ℕ) (cS a Hord c Cj CK δ₁ : ℝ) (m₀ : ℕ)
     (hc : (0 : ℝ) < c) (hCj : (0 : ℝ) < Cj) (hCK : (0 : ℝ) ≤ CK) (C : ℝ) (hC : (0 : ℝ) < C)
     (Cneg : ℝ) (hCneg : (0 : ℝ) < Cneg) (Q : ℝ)
-    (hQ : (↑(⌈(2 : ℝ) * (↑K : ℝ)⌉₊ + (4 : ℕ)) : ℝ) ≤ Q) (ζ : ℝ) (hζ : (0 : ℝ) < ζ)
+    (_hQ : (↑(⌈(2 : ℝ) * (↑K : ℝ)⌉₊ + (4 : ℕ)) : ℝ) ≤ Q) (ζ : ℝ) (hζ : (0 : ℝ) < ζ)
     (hQ1 : (1 : ℝ) ≤ Q) (hQq : (↑(⌈(2 : ℝ) * (↑K : ℝ)⌉₊ + (3 : ℕ)) : ℝ) + (1 : ℝ) ≤ Q)
     (hκ : (0 : ℝ) < c * ζ) (F' : ℕ) (hF'1 : (1 : ℕ) ≤ F')
     (hF' : (12 : ℝ) * C / (c * ζ) ≤ (↑F' : ℝ)) (CF : ℝ) (hCF : (0 : ℝ) < CF) (T : ℝ)
-    (hT : max (1 : ℝ) (((24 : ℝ) * CF / (c * ζ)) ^ (2 : ℕ)) ≤ T) (J : ℕ) (hJ : (1 : ℕ) ≤ J)
+    (_hT : max (1 : ℝ) (((24 : ℝ) * CF / (c * ζ)) ^ (2 : ℕ)) ≤ T) (J : ℕ) (hJ : (1 : ℕ) ≤ J)
     (hT1 : (1 : ℝ) ≤ T) (hT0 : (0 : ℝ) ≤ T) (hsqrtT : (24 : ℝ) * CF / (c * ζ) ≤ √T) (δ₀' η₀' : ℝ)
     (hδ₀' : (0 : ℝ) < δ₀') (hη₀' : (0 : ℝ) < η₀') (N₀ : ℕ) (η : ℝ) (hηpos : (0 : ℝ) < η)
     (hη2 : CK * η ≤ δ₀' * c / (2 : ℝ)) (hη3 : CK * η ≤ η₀' * c / (2 : ℝ))
     (hη4 : T * CK * η ≤ c * ζ / (24 : ℝ)) (g : RoadGeometry f)
-    (E : Matrix (Fin (2 : ℕ)) (Fin (2 : ℕ)) ℝ) (εs πs : ℕ+ → ℝ) (q'x qT Nn' qn : ℕ+)
-    (hn' : ∀ (n : ℕ+), Nn' ≤ n → (↑qn : ℕ) ∣ (↑n : ℕ) → ∀ (π : RoadPair P g n), ∀ a < q_s, ∀ (j k
+    (E : Matrix (Fin (2 : ℕ)) (Fin (2 : ℕ)) ℝ) (εs πs : ℕ+ → ℝ) (_q'x _qT Nn' qn : ℕ+)
+    (_hn' : ∀ (n : ℕ+), Nn' ≤ n → (↑qn : ℕ) ∣ (↑n : ℕ) → ∀ (π : RoadPair P g n), ∀ a < q_s, ∀ (j k
         : ℤ), ∫⁻ (x : World π.U (Bool × ℤ)), (-link π ((↑a : ℝ) * rowSpacing g) j k x).toENNReal
-        ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (Cneg * π.value)) (ql qp Nt : ℕ+)
-    (ht' : ∀ (n : ℕ+), Nt ≤ n → ∀ (π : RoadPair P g n) (φ : ℝ) (j k : ℤ), ∀ᵐ (x : World π.U (Bool
+        ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (Cneg * π.value)) (_ql _qp Nt : ℕ+)
+    (_ht' : ∀ (n : ℕ+), Nt ≤ n → ∀ (π : RoadPair P g n) (φ : ℝ) (j k : ℤ), ∀ᵐ (x : World π.U (Bool
         × ℤ)) ∂worldLaw P π.U (Bool × ℤ), link π φ j k x < ⊤) (Ne : ℕ+)
-    (hNe : ∀ (n : ℕ+), Ne ≤ n → εs n ≤ min (δ₀' * c / (2 : ℝ)) (min (η₀' * c / (2 : ℝ)) (c * ζ /
+    (_hNe : ∀ (n : ℕ+), Ne ≤ n → εs n ≤ min (δ₀' * c / (2 : ℝ)) (min (η₀' * c / (2 : ℝ)) (c * ζ /
         ((24 : ℝ) * (T + (1 : ℝ)))))) (Nπ : ℕ+) (hNπ : ∀ (n : ℕ+), Nπ ≤ n → πs n ≤ (1 / 2 : ℝ))
-    (Msz : ℕ) (hMsz : max ((12 : ℝ) * CF / (c * ζ)) (max ((↑N₀ : ℝ) / c) (1 : ℝ)) ≤ (↑Msz : ℝ))
-    (n : ℕ+) (π : RoadPair P g n) (hq3 : (↑qn : ℕ) ∣ (↑n : ℕ)) (hn_π : Nπ ≤ n) (hn_e : Ne ≤ n)
-    (hn_n : Nn' ≤ n) (hn_S : (⟨Msz + (1 : ℕ), Nat.succ_pos Msz⟩ : { n : ℕ // (0 : ℕ) < n }) ≤ n)
-    (hn_t : Nt ≤ n) (hnM : Msz + (1 : ℕ) ≤ (↑n : ℕ)) :
-    let aux3 : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
-    ∀ [hPm : IsProbabilityMeasure (worldLaw P π.U (Bool × ℤ))] (hβ1 : (1 : ℝ) ≤ π.value)
-      (_hβ0 : (0 : ℝ) < π.value) (hmeas : ∀ (φ : ℝ) (j k : ℤ), Measurable (link π φ j k))
-      (hnegint : ∀ a < q_s, ∀ (j k : ℤ), ∫⁻ (x : World π.U (Bool × ℤ)), (-link π ((↑a : ℝ) *
+    (Msz : ℕ) (_hMsz : max ((12 : ℝ) * CF / (c * ζ)) (max ((↑N₀ : ℝ) / c) (1 : ℝ)) ≤ (↑Msz : ℝ))
+    (n : ℕ+) (π : RoadPair P g n) (_hq3 : (↑qn : ℕ) ∣ (↑n : ℕ)) (hn_π : Nπ ≤ n) (_hn_e : Ne ≤ n)
+    (_hn_n : Nn' ≤ n) (_hn_S : (⟨Msz + (1 : ℕ), Nat.succ_pos Msz⟩ : { n : ℕ // (0 : ℕ) < n }) ≤ n)
+    (_hn_t : Nt ≤ n) (_hnM : Msz + (1 : ℕ) ≤ (↑n : ℕ)) :
+    let _aux3 : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
+    ∀ [_hPm : IsProbabilityMeasure (worldLaw P π.U (Bool × ℤ))] (_hβ1 : (1 : ℝ) ≤ π.value)
+      (_hβ0 : (0 : ℝ) < π.value) (_hmeas : ∀ (φ : ℝ) (j k : ℤ), Measurable (link π φ j k))
+      (_hnegint : ∀ a < q_s, ∀ (j k : ℤ), ∫⁻ (x : World π.U (Bool × ℤ)), (-link π ((↑a : ℝ) *
           rowSpacing g) j k x).toENNReal ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (Cneg *
           π.value))
-      (hltTop : ∀ (φ : ℝ) (j k : ℤ), ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ),
+      (_hltTop : ∀ (φ : ℝ) (j k : ℤ), ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ),
           link π φ j k x < ⊤)
-      (hfinAll : ∀ (j k : ℤ), ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ), link π (0
+      (_hfinAll : ∀ (j k : ℤ), ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ), link π (0
           : ℝ) j k x ≠ ⊤ ∧ link π (0 : ℝ) j k x ≠ ⊥),
     let Gf : ℤ → ℤ → World π.U (Bool × ℤ) → ℝ := fun (i k : ℤ) (x : World π.U (Bool × ℤ)) ↦
         capWeight Q T J ((link π (0 : ℝ) i k x).toReal / π.value)
     let mbar : ℝ := (1 : ℝ) / (↑q_s : ℝ) * ∑ h ∈ Finset.range q_s, ∫ (x : World π.U (Bool × ℤ)),
         Gf (0 : ℤ) (↑h : ℤ) x ∂worldLaw P π.U (Bool × ℤ)
     ∀ (W : ℤ → ℤ → World π.U (Bool × ℤ) → ℝ)
-      (hWae : ∀ (i k : ℤ), W i k =ᵐ[worldLaw P π.U (Bool × ℤ)] Gf i k)
+      (_hWae : ∀ (i k : ℤ), W i k =ᵐ[worldLaw P π.U (Bool × ℤ)] Gf i k)
       (_hGood : ∀ᵐ (x : World π.U (Bool × ℤ)) ∂worldLaw P π.U (Bool × ℤ), (∀ (j k : ℤ), link π (0
           : ℝ) j k x ≠ ⊤ ∧ link π (0 : ℝ) j k x ≠ ⊥) ∧ ∀ (i k : ℤ), W i k x = Gf i k x) (Nn : ℕ)
-      (jn : ℕ) (hNn : (↑n : ℕ) ^ (2 : ℕ) ≤ Nn) (_hj1 : c * (↑Nn : ℝ) ≤ (↑jn : ℝ))
+      (jn : ℕ) (_hNn : (↑n : ℕ) ^ (2 : ℕ) ≤ Nn) (_hj1 : c * (↑Nn : ℝ) ≤ (↑jn : ℝ))
       (_hj2 : (↑jn : ℝ) ≤ Cj * (↑Nn : ℝ)) (Ω : Set (World π.U (Bool × ℤ)))
       (_hΩm : MeasurableSet Ω)
       (_hΩπ : (worldLaw P π.U (Bool × ℤ) : Set (World π.U (Bool × ℤ)) → ℝ≥0∞) Ωᶜ ≤ ENNReal.ofReal
@@ -286,8 +286,8 @@ private theorem oneCap_main_part1 (P : Measure Config) [IsProbabilityMeasure P] 
           cS + (2 : ℝ≥0∞) * ∑ b ∈ Finset.Icc ((z i).1 - (3 : ℤ) * (↑K : ℤ)) ((z i).1 + (3 : ℤ) *
           (↑K : ℤ)) ×ˢ Finset.Icc ((z i).2 - (3 : ℤ) * (↑K : ℤ)) ((z i).2 + (3 : ℤ) * (↑K : ℤ)),
           cutExcess π { S := S, rObs := rObs, K := K, H := Hw, m := (24 : ℕ), aₙ := π.value +
-          (↑(↑n : ℕ) : ℝ) ^ (9 / 10 : ℝ) : AccessParams } b x) (hNn1 : (1 : ℕ) ≤ Nn)
-      (hNnM : Msz + (1 : ℕ) ≤ Nn) (_hNnR1 : (1 : ℝ) ≤ (↑Nn : ℝ))
+          (↑(↑n : ℕ) : ℝ) ^ (9 / 10 : ℝ) : AccessParams } b x) (_hNn1 : (1 : ℕ) ≤ Nn)
+      (_hNnM : Msz + (1 : ℕ) ≤ Nn) (_hNnR1 : (1 : ℝ) ≤ (↑Nn : ℝ))
       (_hNnR : max ((12 : ℝ) * CF / (c * ζ)) (max ((↑N₀ : ℝ) / c) (1 : ℝ)) ≤ (↑Nn : ℝ))
       (H : World π.U (Bool × ℤ) → ℝ≥0∞) (_hHm : Measurable H)
       (_hHint : ∫⁻ (x : World π.U (Bool × ℤ)), H x ∂worldLaw P π.U (Bool × ℤ) ≤ ENNReal.ofReal (C

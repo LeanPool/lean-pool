@@ -49,15 +49,15 @@ theorem exists_Y_versions (X : Setting.{u} m) {b : ℝ} (hb : X.IsUpperBound b) 
     (blocks : ℕ → Set (Fin m → ℤ)) :
     ∃ Y' : ℕ → X.Ω × (BlockIdx m → X.Ω) → (Fin m → ℤ) → (Fin m → ℤ) → ℝ≥0∞,
       (∀ i, Measurable[X.slabSigma n i] (Y' i)) ∧
-      iIndepFun Y' (X.blockResampling n W L σ.1) ∧
-      ∀ i j k, ∀ᵐ p ∂(X.blockResampling n W L σ.1),
+      iIndepFun Y' (X.blockResampling n W L σ.val) ∧
+      ∀ i j k, ∀ᵐ p ∂(X.blockResampling n W L σ.val),
         X.Y b n W Qn i j k (blocks i) Prod.fst
           (fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 (i, z)) p = Y' i p j k := by
-  have hold := X.measurePreserving_old (fun p : BlockIdx m => block n W L p.1 p.2) σ.1
+  have hold := X.measurePreserving_old (fun p : BlockIdx m => block n W L p.1 p.2) σ.val
   have hnew : ∀ c : BlockIdx m, MeasurePreserving (fun p : X.Ω × (BlockIdx m → X.Ω) => p.2 c)
-      (X.blockResampling n W L σ.1) X.P := fun c =>
-    X.measurePreserving_new (G := fun p : BlockIdx m => block n W L p.1 p.2) (σ := σ.1) (i := c)
-      ((σ.2 c).trans (X.info_le _))
+      (X.blockResampling n W L σ.val) X.P := fun c =>
+    X.measurePreserving_new (G := fun p : BlockIdx m => block n W L p.1 p.2) (σ := σ.val) (i := c)
+      ((σ.property c).trans (X.info_le _))
   have hg := fun (i : ℕ) (j k : Fin m → ℤ) (z : Fin m → ℤ) =>
     BlockReplacement.exists_measurable_blockGain_ae X hb hn hW i j k hold (hnew (i, z))
   choose g hgm hgae using hg
@@ -80,7 +80,7 @@ theorem exists_Y_versions (X : Setting.{u} m) {b : ℝ} (hb : X.IsUpperBound b) 
       exact ENNReal.measurable_ofReal.comp ((this.div_const Qn).pow_const 2)
     · simp only [Y', h, ↓reduceIte]
       exact measurable_const
-  refine ⟨Y', hmeas, X.iIndepFun_blockResampling hn W L σ.2 hmeas, fun i j k => ?_⟩
+  refine ⟨Y', hmeas, X.iIndepFun_blockResampling hn W L σ.property hmeas, fun i j k => ?_⟩
   have := ae_all_iff.2 fun z : blocks i => hgae i j k z
   filter_upwards [this] with p hp
   simp only [Setting.Y, Y']

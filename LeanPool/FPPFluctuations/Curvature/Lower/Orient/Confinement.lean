@@ -38,7 +38,7 @@ theorem orient_exists_confinement_event
       ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       ∃ G : Set (Config 1), MeasurableSet G ∧ P Gᶜ ≤ ENNReal.ofReal ((n : ℝ) ^ (-q)) ∧
       ∀ ω ∈ G, ∀ k : ℤ, |(k : ℝ)| ≤ C₀ * n →
-      ∀ (f : ℤ → ℝ), (∀ u v : ℤ, |f u - f v| ≤ (μ.1 (pt2 0 1) - κ) * |(u : ℝ) - v|) →
+      ∀ (f : ℤ → ℝ), (∀ u v : ℤ, |f u - f v| ≤ (μ.val (pt2 0 1) - κ) * |(u : ℝ) - v|) →
       ∀ y : ℤ, ∀ γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y),
         PowNearTerminal n ω f k y γ 3 → ∀ i : ℕ,
           ‖point (γ.getVert i) - point (vtx 0 k)‖ ≤ B * n := by
@@ -61,7 +61,7 @@ theorem orient_exists_confinement_event
   let L : ℤ := ⌈C₀ * (n : ℝ)⌉
   let I := Finset.Icc (-L) L
   let Good (k : ℤ) : Set (Config 1) :=
-    {ω | ∀ (f : ℤ → ℝ), (∀ u v : ℤ, |f u - f v| ≤ (μ.1 (pt2 0 1) - κ) * |(u : ℝ) - v|) →
+    {ω | ∀ (f : ℤ → ℝ), (∀ u v : ℤ, |f u - f v| ≤ (μ.val (pt2 0 1) - κ) * |(u : ℝ) - v|) →
       ∀ y : ℤ, ∀ γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y),
         PowNearTerminal n ω f k y γ 3 → ∀ i : ℕ,
           ‖point (γ.getVert i) - point (vtx 0 k)‖ ≤ B * n}

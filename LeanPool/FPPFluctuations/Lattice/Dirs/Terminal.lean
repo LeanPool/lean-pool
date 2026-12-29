@@ -52,7 +52,7 @@ theorem dirs_term_compare {N : ℤ} (hN : 2 ≤ N) (ω : Config 1)
   exact iInf_le _ k
 
 private theorem dirs_vertical_lower (μ : PtNorm 1) {D b : ℝ} (hD : 0 ≤ D) :
-    μ.1 (pt2 0 1) * |b| - μ.1 (pt2 1 0) * D ≤ μ.1 (pt2 D b) := by
+    μ.val (pt2 0 1) * |b| - μ.val (pt2 1 0) * D ≤ μ.val (pt2 D b) := by
   have he : pt2 D b + (-D) • pt2 1 0 = b • pt2 0 1 := by
     rw [apGeom_pt2_smul, apGeom_pt2_smul]
     apply pt_ext
@@ -62,16 +62,16 @@ private theorem dirs_vertical_lower (μ : PtNorm 1) {D b : ℝ} (hD : 0 ≤ D) :
       fin_cases i
       change b + -D * 0 = b * 1
       ring
-  have hh := map_add_le_add μ.1 (pt2 D b) ((-D) • pt2 1 0)
+  have hh := map_add_le_add μ.val (pt2 D b) ((-D) • pt2 1 0)
   rw [he, map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_neg, abs_of_nonneg hD] at hh
   linarith only [hh]
 
 private theorem dirs_rounded_chord_cost (μ : PtNorm 1) {D Dμ t₀ b' : ℝ}
     (hD : 0 ≤ D) (hDμ : 0 ≤ Dμ)
-    (hμ : μ.1 (pt2 0 (b' - D * t₀)) ≤ Dμ * ‖pt2 0 (b' - D * t₀)‖)
+    (hμ : μ.val (pt2 0 (b' - D * t₀)) ≤ Dμ * ‖pt2 0 (b' - D * t₀)‖)
     (hround : |b' - D * t₀| ≤ 1) :
-    μ.1 (pt2 D b') ≤ D * slopeCost μ t₀ + Dμ := by
+    μ.val (pt2 D b') ≤ D * slopeCost μ t₀ + Dμ := by
   have heq : pt2 D b' = D • pt2 1 t₀ + pt2 0 (b' - D * t₀) := by
     rw [apGeom_pt2_smul]
     apply pt_ext
@@ -84,7 +84,7 @@ private theorem dirs_rounded_chord_cost (μ : PtNorm 1) {D Dμ t₀ b' : ℝ}
   have hnorm : ‖pt2 0 (b' - D * t₀)‖ ≤ 1 :=
     (dirs_norm_pt2_le _ _).trans (by simpa using hround)
   rw [heq]
-  refine (map_add_le_add μ.1 _ _).trans ?_
+  refine (map_add_le_add μ.val _ _).trans ?_
   rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_nonneg (hD)]
   have hh := mul_le_mul_of_nonneg_left hnorm (hDμ)
   exact add_le_add_right (hμ.trans (by simpa only [mul_one] using hh)) _
@@ -294,10 +294,10 @@ theorem dirs_exists_terminal_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀|
     (show 0 < κ / 2 by positivity) hα)
   obtain ⟨T₅, h₅⟩ := eventually_atTop.mp (dirs_eventually_mul_rpow_le (C := A)
     (show 0 < κ / 4 by positivity) (show (0 : ℝ) < 1 - aS by linarith))
-  let P := 1 + 4 * (2 * A + μ.1 (pt2 1 0) + κ / 2) / κ
+  let P := 1 + 4 * (2 * A + μ.val (pt2 1 0) + κ / 2) / κ
   have hP : 1 ≤ P := by
     dsimp [P]
-    have h : 0 ≤ 4 * (2 * A + μ.1 (pt2 1 0) + κ / 2) / κ := by positivity
+    have h : 0 ≤ 4 * (2 * A + μ.val (pt2 1 0) + κ / 2) / κ := by positivity
     linarith
   let J := 2 * A + (|b₀| + κ / 2) * P
   have hJ : 0 < J := by dsimp [J]; positivity
@@ -380,7 +380,7 @@ theorem dirs_exists_terminal_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀|
   have hsP : s ≤ P * D := by
     have hsκ := mul_le_mul_of_nonneg_left hsb (show 0 ≤ κ / 2 by positivity)
     have hPD : (κ / 4) * (P * D) =
-        (2 * A + μ.1 (pt2 1 0) + κ / 2) * D + κ / 4 * D := by dsimp [P]; field_simp; ring
+        (2 * A + μ.val (pt2 1 0) + κ / 2) * D + κ / 4 * D := by dsimp [P]; field_simp; ring
     apply le_of_mul_le_mul_left _ (show 0 < κ / 4 by positivity)
     rw [hPD]
     linarith only [hfreelower, hfreecost, hcost₁, hsep, hpw, hvis, hbilin, hgapb, hsκ,

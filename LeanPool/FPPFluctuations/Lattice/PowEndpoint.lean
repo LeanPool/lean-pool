@@ -111,7 +111,7 @@ theorem pow_common_endpoint_of_atom_lt_half_of_inputs (h_integral_sq_sub_corLine
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) : ∃ lam₀
     : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ), Tendsto
     (fun n => w n / n) atTop (𝓝 0) → (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧
@@ -205,7 +205,7 @@ theorem pow_common_endpoint_of_atom_lt_half_of_inputs (h_integral_sq_sub_corLine
   simp only [one_mul, sub_pos, Int.cast_lt] at hminus
   simp only [neg_mul, one_mul, neg_pos, sub_lt_zero, Int.cast_lt, neg_div, sub_neg_eq_add] at hplus
   let Q : Set ℝ := {p n - lam n / 2, p n + lam n / 2}
-  have hvertical : corVertical μ 0 = μ.1 (pt2 0 1) := by
+  have hvertical : corVertical μ 0 = μ.val (pt2 0 1) := by
     rw [corVertical, corVtx, zero_mul, sub_zero]
     congr 1
     have hz : point (vtx 0 0) = 0 := by

@@ -79,7 +79,7 @@ theorem int_nomeet_ordered_offers_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_secondDiff_le_rpow_input_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -109,7 +109,7 @@ theorem int_nomeet_ordered_offers_of_useful_of_inputs
         let N := intNomeetLength n h
         let p := intNomeetTilt μ n t γ
         let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
-        2 ≤ N ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        2 ≤ N ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         |p - deriv (slopeCost μ) t| ≤ η ∧
         (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
         PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F := by
@@ -144,7 +144,7 @@ theorem int_nomeet_ordered_prefixes_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_slopeCost_deriv_holder_input_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -208,7 +208,7 @@ theorem int_nomeet_switch_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_slopeCost_deriv_holder_input_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -252,7 +252,7 @@ theorem int_nomeet_domain_comparison_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_isC1HolderOnCircle_input_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -310,7 +310,7 @@ theorem int_nomeet_integrated_loss_of_useful
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ+) (t γ h ξ M δ : ℝ) (m : ℕ) (I J Y : Set ℝ)
     (hN : 2 ≤ intNomeetLength n h) (hM : 0 ≤ M) (hδ : 0 ≤ δ)
-    (hb : |intNomeetTilt μ n t γ| < μ.1 (pt2 0 1))
+    (hb : |intNomeetTilt μ n t γ| < μ.val (pt2 0 1))
     (ℓ : ℝ → ℝ≥0∞) (hℓ : Measurable ℓ) (hfinite : (∫⁻ c, ℓ c) < ⊤) :
     let q := scaleR μ (n : ℕ) t
     let N := intNomeetLength n h
@@ -366,7 +366,7 @@ theorem int_nomeet_integrated_saving_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_secondDiff_le_rpow_input_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -451,7 +451,7 @@ theorem int_nomeet_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_slopeCost_deriv_holder_input_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)

@@ -63,10 +63,10 @@ private theorem force_chart_of_sign (n : ℕ) {t : ℝ} {σ : ℤ}
       by simpa only [hs', one_mul] using hy⟩
 
 private theorem force_choose_chart (μ : PtNorm 1) (ρ : ℝ) (n : ℕ) (t : ℝ) :
-    ∃ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.1 (pt2 0 1)) ∨
-        (7 / 8 * μ.1 (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) ∧
+    ∃ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.val (pt2 0 1)) ∨
+        (7 / 8 * μ.val (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) ∧
       |σ| ≤ 1 ∧ 0 ≤ (σ : ℝ) * t ∧ 0 ≤ σ * round ((n : ℝ) * t) := by
-  by_cases h : |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.1 (pt2 0 1)
+  by_cases h : |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.val (pt2 0 1)
   · exact ⟨0, Or.inl ⟨rfl, h⟩, by norm_num⟩
   have hex : ∃ σ : ℤ, (σ : ℝ) = SignType.sign t := by
     rcases lt_trichotomy t 0 with ht | rfl | ht
@@ -83,11 +83,11 @@ theorem force_exists_heavy_tube_edges (F : Measure ℝ≥0) [IsProbabilityMeasur
     (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 2)
     (v : ℝ≥0) (hμp : IsTimeConstant (P.map (bumpConfig v)) μp) (c : ℝ) (hc : 0 < c)
     (hgap : ∀ x y : Vertex 1,
-      μ.1 (point y - point x) + c * ‖point y - point x‖ ≤ μp.1 (point y - point x))
+      μ.val (point y - point x) + c * ‖point y - point x‖ ≤ μp.val (point y - point x))
     (C₀ : ℝ) (hC₀ : 0 < C₀) (n₀ : ℕ)
     (htube : ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 1 →
-      ∀ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.1 (pt2 0 1)) ∨
-          (7 / 8 * μ.1 (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) →
+      ∀ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.val (pt2 0 1)) ∨
+          (7 / 8 * μ.val (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) →
       (3 / 4 : ℝ≥0∞) ≤ P {ω | ∀ (γ : (latticeGraph 1).Walk 0 (vtx n (round ((n : ℝ) * t)))),
         γ.IsPath → (walkCost ω γ : ℝ≥0∞) = (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) →
         ∀ q ∈ γ.support, 0 ≤ corColumn σ q →

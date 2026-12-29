@@ -47,7 +47,7 @@ private theorem same_mean_increment
             μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -57,7 +57,7 @@ private theorem same_mean_increment
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ in atTop, ∀ y : ℤ,
-      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - 3 * κ / 2 →
+      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - 3 * κ / 2 →
       |(∫ ω, powEndpointTime n ω 0 (y + 1) ∂P) - (∫ ω, powEndpointTime n ω 0 y ∂P) -
         deriv (slopeCost μ) ((y : ℝ) / n)| ≤ B * (n : ℝ) ^ (-1 / 16 : ℝ) := by
   obtain ⟨K, hK, hmean⟩ := same_mean_error_of_inputs
@@ -114,7 +114,7 @@ private theorem same_mean_increment
     dsimp [J, D]
     nlinarith only [hh]
   have hband (z : ℝ) (hz : z ∈ Icc (((y : ℝ) - m) / n) (((y : ℝ) + m) / n)) :
-      |deriv (slopeCost μ) z| ≤ μ.1 (pt2 0 1) - κ := by
+      |deriv (slopeCost μ) z| ≤ μ.val (pt2 0 1) - κ := by
     have h := abs_sub_le (deriv (slopeCost μ) z) (deriv (slopeCost μ) ((y : ℝ) / n)) 0
     rw [sub_zero, sub_zero] at h
     linarith only [h, hder z hz, hJ, hy]
@@ -161,22 +161,22 @@ private theorem same_uniformize_mean_bounds (F : Measure ℝ≥0)
     (hF : Integrable (fun x : ℝ≥0 => (x : ℝ)) F)
     (μ : PtNorm 1) (κ : ℝ) (hκ : 0 < κ)
     (T : ℝ) (hT : 0 < T)
-    (hslope : ∀ t : ℝ, |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ → |t| ≤ T)
+    (hslope : ∀ t : ℝ, |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ → |t| ≤ T)
     (B D : ℝ) (hB : 0 < B) (hD : 0 < D)
     (hmean : ∀ᶠ n : ℕ in atTop, 2 ≤ n ∧ ∀ y : ℤ,
-      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - κ →
       |(∫ ω, powEndpointTime n ω 0 y ∂P) - n * slopeCost μ ((y : ℝ) / n)| ≤
         B * (n : ℝ) ^ (2 / 3 : ℝ))
     (hinc : ∀ᶠ n : ℕ in atTop, ∀ y : ℤ,
-      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - 3 * κ / 2 →
+      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - 3 * κ / 2 →
       |(∫ ω, powEndpointTime n ω 0 (y + 1) ∂P) - (∫ ω, powEndpointTime n ω 0 y ∂P) -
         deriv (slopeCost μ) ((y : ℝ) / n)| ≤ D * (n : ℝ) ^ (-1 / 16 : ℝ)) :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n → ∀ y : ℤ,
-      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - κ →
         Integrable (fun ω => (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal) P ∧
         |(∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal ∂P) - n * slopeCost μ ((y : ℝ) / n)|
           ≤ C * (n : ℝ) ^ ((2 : ℝ) / 3)) ∧
-      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - 3 * κ / 2 →
+      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - 3 * κ / 2 →
         |(∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n (y + 1))).toReal ∂P) -
             (∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal ∂P) -
             deriv (slopeCost μ) ((y : ℝ) / n)| ≤ C * (n : ℝ) ^ (-(1 : ℝ) / 16)) := by
@@ -194,7 +194,7 @@ private theorem same_uniformize_mean_bounds (F : Measure ℝ≥0)
   intro n hn y
   have hn₀ : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have hsmall (hnN : n < N)
-      (hy : |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - κ) :
+      (hy : |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - κ) :
       E n y + J n y ≤ K := by
     have h := hslope _ hy
     rw [abs_div, abs_of_pos hn₀, div_le_iff₀ hn₀] at h
@@ -230,7 +230,7 @@ theorem stripMean_bounds_of_useful_of_inputs
           μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -251,11 +251,11 @@ theorem stripMean_bounds_of_useful_of_inputs
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n → ∀ y : ℤ,
-      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - κ →
         Integrable (fun ω => (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal) P ∧
         |(∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal ∂P) - n * slopeCost μ ((y : ℝ) / n)|
           ≤ C * (n : ℝ) ^ ((2 : ℝ) / 3)) ∧
-      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - 3 * κ / 2 →
+      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - 3 * κ / 2 →
         |(∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n (y + 1))).toReal ∂P) -
             (∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal ∂P) -
             deriv (slopeCost μ) ((y : ℝ) / n)| ≤ C * (n : ℝ) ^ (-(1 : ℝ) / 16)) := by

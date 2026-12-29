@@ -78,14 +78,14 @@ theorem int_return_pin_lower_tail_of_useful_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (h : {h : ℚ // 0 < h}) (γ v₀ lam r : ℝ)
     (hγ : |γ| ≤ 1) (hlam : 0 < lam) (hr : 0 < r)
     (hs : ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) :
     Tendsto (fun j =>
-      let N := intDuration h.1 (n j)
+      let N := intDuration h.val (n j)
       let q := scaleR μ (n j) (t j)
       let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
       P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
@@ -171,7 +171,7 @@ theorem int_return_pin_profile_of_useful_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (γ v σ C r₀ : ℝ) (hγ : |γ| ≤ 1) (hσ : |σ| = 1) (hC : 0 < C) (hr₀ : 0 < r₀)
     (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
@@ -228,11 +228,11 @@ theorem int_cheap_subseq_of_envelope_le_of_useful_of_inputs (h_int_free_connect_
         (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
         (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h,
         (Ldisc j h : Measure intEpiSpace) = P.map
-        (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+        (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
         (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))), ∃ C : ℝ, 0 < C ∧ ∀ h :
-        {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.1 : ℝ) → ∀ u : ℝ, 1 ≤ u → 1 - ENNReal.ofReal
+        {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.val : ℝ) → ∀ u : ℝ, 1 ≤ u → 1 - ENNReal.ofReal
         (Real.exp (-u)) ≤ (L h : Measure intEpiSpace) {E | intEpiReach E 0 d
-        ((h.1 : ℝ) + C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |d|))})
+        ((h.val : ℝ) + C * u ^ 2 * (intTimeFactor (h.val : ℝ) + Real.sqrt |d|))})
     (h_int_pair_tail_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
@@ -260,7 +260,7 @@ theorem int_cheap_subseq_of_envelope_le_of_useful_of_inputs (h_int_free_connect_
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_slopeCost_deriv_holder_input_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
@@ -337,7 +337,7 @@ theorem int_cheap_subseq_of_envelope_le_of_useful_of_inputs (h_int_free_connect_
         (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
         (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h,
         (Ldisc j h : Measure intEpiSpace) = P.map
-        (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+        (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
         (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ : ℝ) (_hsupport : ∀ h, ∀ᵐ E
         ∂(L h : Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z), ∀ y :
         ℝ, |y| ≤ 1 →
@@ -352,7 +352,7 @@ theorem int_cheap_subseq_of_envelope_le_of_useful_of_inputs (h_int_free_connect_
         ∃ lam₀ : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ ∀ c₀ : ℝ, 0 < c₀ →
           ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ), Tendsto (fun n => w n / n) atTop (𝓝 0) →
           (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-            |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+            |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
             (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
             |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
             i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧

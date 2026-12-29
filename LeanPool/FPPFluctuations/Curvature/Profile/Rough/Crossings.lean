@@ -60,7 +60,7 @@ private theorem rough_regStripCost_eq (μ : PtNorm 1) (t b : ℝ) (N : ℕ) (hN 
 theorem rough_regFlat_ae_attained (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ)
-    (hb : |b| ≤ μ.1 (pt2 0 1) - κ) (N : ℕ) (hN : 2 ≤ N) (i : ℤ) :
+    (hb : |b| ≤ μ.val (pt2 0 1) - κ) (N : ℕ) (hN : 2 ≤ N) (i : ℤ) :
     ∀ᵐ ω ∂P, ⊥ < regFlat μ t b 0 N i ω ∧ regFlat μ t b 0 N i ω < ⊤ ∧
       ∃ (j : ℤ) (π : (latticeGraph 1).Walk (vtx 0 i) (vtx N j)),
         IsStripWalk 0 N π ∧ reducedCost μ t b ω π = (regFlat μ t b 0 N i ω).toReal := by

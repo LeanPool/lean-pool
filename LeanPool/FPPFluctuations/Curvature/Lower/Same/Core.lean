@@ -168,7 +168,7 @@ theorem same_bad_events_of_inputs (h_measure_stripTime_gt_passageTime_add_le_of_
             μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -200,7 +200,7 @@ theorem same_bad_events_of_inputs (h_measure_stripTime_gt_passageTime_add_le_of_
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ lam₀ : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ ∀ θ : ℝ, 0 < θ →
       ∀ᶠ n : ℕ in atTop, 2 ≤ n ∧ ∀ (i j a : ℤ) (p lam : ℝ), i < j →
-        |p| ≤ μ.1 (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam → lam ≤ lam₀ →
+        |p| ≤ μ.val (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam → lam ≤ lam₀ →
         (∀ (k y : ℤ), (k = i ∨ k = j) → |(y : ℝ) - a| ≤ powEndpointRadius n →
           |deriv (slopeCost μ) (((y : ℝ) - k) / n) - p| ≤ (Real.log n) ^ (-40 : ℝ)) →
         let L : ℕ := powEndpointRadius n
@@ -258,7 +258,7 @@ theorem same_bad_events_of_inputs (h_measure_stripTime_gt_passageTime_add_le_of_
   simp only [one_mul, sub_pos, Int.cast_lt] at hminus
   simp only [neg_mul, one_mul, neg_pos, sub_lt_zero, Int.cast_lt, neg_div, sub_neg_eq_add] at hplus
   let Q : Set ℝ := {p - lam / 2, p + lam / 2}
-  have hvertical : corVertical μ 0 = μ.1 (pt2 0 1) := by
+  have hvertical : corVertical μ 0 = μ.val (pt2 0 1) := by
     rw [corVertical, corVtx, zero_mul, sub_zero]
     congr 1
     have hz : point (vtx 0 0) = 0 := by
@@ -301,7 +301,7 @@ theorem same_bad_events_of_inputs (h_measure_stripTime_gt_passageTime_add_le_of_
       have hy : |(y : ℝ) - a| ≤ L := abs_le.mpr
         ⟨by linarith only [hyl'], by linarith only [hyu']⟩
       have hd := hder k y hk hy
-      have hband : |deriv (slopeCost μ) (((y : ℝ) - k) / n)| ≤ μ.1 (pt2 0 1) - 3 * κ / 2 := by
+      have hband : |deriv (slopeCost μ) (((y : ℝ) - k) / n)| ≤ μ.val (pt2 0 1) - 3 * κ / 2 := by
         have h := abs_sub_le (deriv (slopeCost μ) (((y : ℝ) - k) / n)) p 0
         rw [sub_zero, sub_zero] at h
         change (Real.log n) ^ (-40 : ℝ) ≤ κ at hflat

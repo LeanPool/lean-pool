@@ -40,7 +40,7 @@ theorem pow_endpoint_measure_wrong_start
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {κ : ℝ} (hκ : 0 < κ) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ in atTop, ∀ (a j : ℤ) (p lam σ : ℝ),
-      |p| ≤ μ.1 (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam →
+      |p| ≤ μ.val (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam →
       lam ≤ min κ (1 / 2) → (σ = 1 ∨ σ = -1) →
       |((a : ℝ) - j) / n| ≤ 13 / 8 →
       |deriv (slopeCost μ) (((a : ℝ) - j) / n) - p| ≤ lam / 6 →
@@ -54,7 +54,7 @@ theorem pow_endpoint_measure_wrong_start
   obtain ⟨hd, H, hH, hHolder⟩ := pow_slopeCost_deriv_holder μ hC1
   obtain ⟨c, hc, hc₁, hshape⟩ := pow_endpoint_tilt_competitor μ hd hH hHolder
   obtain ⟨R, _, hside⟩ := pow_endpoint_attained_on_side μ hκ hB₁.le
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let M := (1 + (R : ℝ)) ^ (4 / 5 : ℝ) + B₁
   let K := M + 2 * V

@@ -237,7 +237,7 @@ theorem pow_ae_terminalMin_attained_of_atom_lt_half
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ≥0) (hκ : 0 < κ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ n : ℕ, 2 ≤ n → ∀ f : ℤ → ℝ,
-      (∀ y y' : ℤ, |f y - f y'| ≤ (μ.1 (pt2 0 1) - κ) * |(y : ℝ) - y'|) →
+      (∀ y y' : ℤ, |f y - f y'| ≤ (μ.val (pt2 0 1) - κ) * |(y : ℝ) - y'|) →
       ∀ k : ℤ,
         Measurable (fun ω => termCost n ω f (vtx 0 k)) ∧
         (∀ᵐ ω ∂P, ∃ y : ℤ, termCost n ω f (vtx 0 k) =
@@ -250,8 +250,8 @@ theorem pow_ae_terminalMin_attained_of_atom_lt_half
             ENNReal.ofReal (C * Real.exp (-(c * u)))) := by
   let ε : ℝ := κ / 2
   have hε : 0 < ε := div_pos (by exact_mod_cast hκ) (by norm_num)
-  let M := μ.1 (pt2 0 1)
-  let A₁ := μ.1 (pt2 1 0)
+  let M := μ.val (pt2 0 1)
+  let A₁ := μ.val (pt2 1 0)
   have hA₁ : 0 ≤ A₁ := apply_nonneg _ _
   have hM : 0 ≤ M := apply_nonneg _ _
   obtain ⟨B, K, δ, hB, hK, hδ, htail⟩ :=
@@ -279,7 +279,7 @@ theorem pow_ae_terminalMin_attained_of_atom_lt_half
     exact_mod_cast hlen
   let L := fun u : ℝ => {ω : Config 1 | ∃ z : ℤ × ℤ,
     (passageTime ω (vtx 0 k) (vtx z.1 (k + z.2)) : ℝ) <
-      μ.1 (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + u)}
+      μ.val (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + u)}
   let U := fun u : ℝ => {ω : Config 1 | A * γ₀.length + u < (walkCost ω γ₀ : ℝ)}
   have hprob (u : ℝ) (hu : 0 ≤ u) :
       P (L u ∪ U u) ≤ ENNReal.ofReal (C * Real.exp (-(c * u))) := by
@@ -309,7 +309,7 @@ theorem pow_ae_terminalMin_attained_of_atom_lt_half
         intro x hx
         have he := pow_vtx_coordinates x k
         have hlo := le_of_not_gt (fun h => hω (Or.inl ⟨(x.1, x.2 0 - k), h⟩))
-        change μ.1 (pt2 (x.1 : ℝ) ((x.2 0 - k : ℤ) : ℝ)) -
+        change μ.val (pt2 (x.1 : ℝ) ((x.2 0 - k : ℤ) : ℝ)) -
           ε * (|(x.1 : ℝ)| + |((x.2 0 - k : ℤ) : ℝ)|) - B * (1 + u) ≤
           (passageTime ω (vtx 0 k) (vtx x.1 (k + (x.2 0 - k))) : ℝ) at hlo
         rw [← he, Int.cast_sub] at hlo

@@ -147,7 +147,7 @@ private abbrev ExistsAbsDerivSlopeCostLeOfUsefulInput : Prop :=
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ
 
 /-- The proof of `layeredProfile_sub_linearExit_of_useful_of_inputs`, stated with names for its
 long hypotheses. -/
@@ -391,7 +391,7 @@ theorem layeredProfile_sub_linearExit_of_useful_of_inputs
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)

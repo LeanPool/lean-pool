@@ -91,7 +91,7 @@ theorem sc_penalized_central_limit_of_atom_lt_half_of_inputs
       atTop (𝓝 Λ)) :
     ∃ H : ℝ → ℝ, Continuous H ∧ ConvexOn ℝ univ H ∧ H 0 ≤ 2 * (match mode with
         | .symm M => M * lam
-        | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) ∧
+        | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) ∧
       ∀ᵐ (f : C(EuclideanSpace ℝ (Fin 2), ℝ)) ∂(Λ : Measure C(EuclideanSpace ℝ (Fin 2), ℝ)),
         ∀ z : EuclideanSpace ℝ (Fin 2), f z = H (z 1 - z 0) := by
   obtain ⟨H, hH, hc, hprofile⟩ :=
@@ -157,12 +157,12 @@ theorem sc_penalized_central_upper_of_atom_lt_half_of_inputs
       Tendsto (fun j => P {ω |
         ((2 * (match mode with
         | .symm M => M * lam
-        | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) + ε : ℝ) : EReal) <
+        | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) + ε : ℝ) : EReal) <
           (c j).penalized μ 0 (N j) ((c j).penalty μ mode lam) ω 0}) atTop (𝓝 0) := by
   intro ε hε
   let a := 2 * (match mode with
     | .symm M => M * lam
-    | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d)
+    | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d)
   let p (j : ℕ) := P {ω | ((a + ε : ℝ) : EReal) <
     (c j).penalized μ 0 (N j) ((c j).penalty μ mode lam) ω 0}
   change Tendsto p atTop (𝓝 0)

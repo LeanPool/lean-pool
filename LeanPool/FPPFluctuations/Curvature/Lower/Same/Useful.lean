@@ -38,11 +38,11 @@ theorem stripMean_bounds_of_useful
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n → ∀ y : ℤ,
-      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - κ →
         Integrable (fun ω => (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal) P ∧
         |(∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal ∂P) - n * slopeCost μ ((y : ℝ) / n)|
           ≤ C * (n : ℝ) ^ ((2 : ℝ) / 3)) ∧
-      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - 3 * κ / 2 →
+      (|deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - 3 * κ / 2 →
         |(∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n (y + 1))).toReal ∂P) -
             (∫ ω, (stripTime 0 n ω (vtx 0 0) (vtx n y)).toReal ∂P) -
             deriv (slopeCost μ) ((y : ℝ) / n)| ≤ C * (n : ℝ) ^ (-(1 : ℝ) / 16)) := by
@@ -62,7 +62,7 @@ theorem common_endpoint_of_useful
     ∀ θ : ℝ, 0 < θ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       ∀ (l : ℝ) (a₀ : ℤ) (p b₀ : ℝ),
         (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-        |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |p| ≤ μ.val (pt2 0 1) - 2 * κ →
         (∀ y : ℝ, |y - a₀| ≤ 3 * l →
           |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
         ∀ i j a : ℤ, -l ≤ i → i < j → j ≤ l → |(a : ℝ) - a₀| ≤ l →
@@ -91,7 +91,7 @@ theorem pow_common_endpoint_of_useful
       ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ T ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧

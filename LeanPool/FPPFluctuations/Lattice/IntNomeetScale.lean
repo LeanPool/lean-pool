@@ -185,7 +185,7 @@ theorem int_nomeet_ordered_offers_of_atom_lt_half_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_secondDiff_le_rpow_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -215,7 +215,7 @@ theorem int_nomeet_ordered_offers_of_atom_lt_half_of_inputs
         let N := intNomeetLength n h
         let p := intNomeetTilt μ n t γ
         let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
-        2 ≤ N ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        2 ≤ N ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         |p - deriv (slopeCost μ) t| ≤ η ∧
         (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
         PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F := by
@@ -247,12 +247,12 @@ theorem int_nomeet_ordered_offers_of_atom_lt_half_of_inputs
   have herr := (int_nomeet_tilt_error μ n htDiff hγ).trans
     (hdiv 2 ((le_max_left ..).trans hthreshold))
   have hpderiv := hsupport t ht _ (int_nomeet_deriv_support μ htDiff)
-  have hp : |intNomeetTilt μ n t γ| ≤ μ.1 (pt2 0 1) - 4 * κ := by
+  have hp : |intNomeetTilt μ n t γ| ≤ μ.val (pt2 0 1) - 4 * κ := by
     calc
       _ ≤ |intNomeetTilt μ n t γ - deriv (slopeCost μ) t| + |deriv (slopeCost μ) t| := by
         simpa only [sub_add_cancel] using
           abs_add_le (intNomeetTilt μ n t γ - deriv (slopeCost μ) t) (deriv (slopeCost μ) t)
-      _ ≤ μ.1 (pt2 0 1) - 4 * κ := by
+      _ ≤ μ.val (pt2 0 1) - 4 * κ := by
         have hδκ : δ ≤ κ := min_le_right _ _
         have hgapκ : gap = 5 * κ := by dsimp only [κ]; ring
         linarith only [herr, hpderiv, hδκ, hgapκ]

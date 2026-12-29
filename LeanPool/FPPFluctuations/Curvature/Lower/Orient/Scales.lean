@@ -249,9 +249,9 @@ private theorem orient_test_triangle (μ : PtNorm 1) {n K s : ℕ} {A δ r : ℝ
       ‖point (γ.getVert a) - point (γ.getVert j)‖ ≤ 3 * r →
       ‖point (γ.getVert b) - point (γ.getVert j)‖ ≤ 3 * r →
       ‖point (γ.getVert c) - point (γ.getVert j)‖ ≤ 3 * r →
-      μ.1 (point (γ.getVert b) - point (γ.getVert a)) +
-        μ.1 (point (γ.getVert c) - point (γ.getVert b)) -
-        μ.1 (point (γ.getVert c) - point (γ.getVert a)) ≤ 3 * (A * δ * (s : ℝ)) + 3 := by
+      μ.val (point (γ.getVert b) - point (γ.getVert a)) +
+        μ.val (point (γ.getVert c) - point (γ.getVert b)) -
+        μ.val (point (γ.getVert c) - point (γ.getVert a)) ≤ 3 * (A * δ * (s : ℝ)) + 3 := by
   intro a b c hab hbc ha hb hc
   have hin (i : ℕ) : InStrip 0 n (γ.getVert i) :=
     contact_support_inStrip γ hnear.1 ⟨le_rfl, Int.natCast_nonneg n⟩ (Walk.getVert_mem_support γ i)
@@ -269,9 +269,9 @@ private theorem orient_test_triangle (μ : PtNorm 1) {n K s : ℕ} {A δ r : ℝ
 theorem orient_growing_local_charge
     (μ : PtNorm 1) {D : ℝ} (hD : 0 ≤ D)
     (hcompare : ∀ (u v : Pt 1) (r E : ℝ), 0 < r → r ≤ ‖u‖ → r ≤ ‖v‖ →
-      (μ.1 u + μ.1 (v - u) - μ.1 v ≤ E ∨
-       μ.1 v + μ.1 (u - v) - μ.1 u ≤ E ∨ μ.1 u + μ.1 v - μ.1 (u + v) ≤ E) →
-      ‖fderiv ℝ (fun z => μ.1 z) u - fderiv ℝ (fun z => μ.1 z) v‖ ≤
+      (μ.val u + μ.val (v - u) - μ.val v ≤ E ∨
+       μ.val v + μ.val (u - v) - μ.val u ≤ E ∨ μ.val u + μ.val v - μ.val (u + v) ≤ E) →
+      ‖fderiv ℝ (fun z => μ.val z) u - fderiv ℝ (fun z => μ.val z) v‖ ≤
         D * (E / r) ^ (1 / 5 : ℝ))
     {n K K' : ℕ} {A A' a B : ℝ} {ω : Config 1} {f : ℤ → ℝ}
     {k y : ℤ} {γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)} {j : ℕ}
@@ -299,7 +299,7 @@ theorem orient_growing_local_charge
     ∀ r : ℝ, (firstMove n : ℝ) / 4 ≤ r → ∀ i l : ℕ,
       let v (k : ℕ) := point (γ.getVert (max k j)) - point (γ.getVert (min k j))
       r ≤ ‖v i‖ → ‖v i‖ ≤ 3 * r → r ≤ ‖v l‖ → ‖v l‖ ≤ 3 * r →
-      ‖fderiv ℝ (fun z => μ.1 z) (v i) - fderiv ℝ (fun z => μ.1 z) (v l)‖ ≤
+      ‖fderiv ℝ (fun z => μ.val z) (v i) - fderiv ℝ (fun z => μ.val z) (v l)‖ ≤
         budget r - budget (2 * r) := by
   intro r hr i l
   let v (k : ℕ) := point (γ.getVert (max k j)) - point (γ.getVert (min k j))
@@ -334,7 +334,7 @@ theorem orient_growing_local_charge
   have hcharge {N : ℕ} {M δ x : ℝ} (hN : 1 ≤ N) (hM : 0 ≤ M) (hδ : 0 ≤ δ)
       (hx : 0 ≤ x) (hδx : δ ≤ x) (hδB : δ ≤ 1 / (60 * B)) (hinv : 1 / r ≤ x)
       (ht : PowLocalTest μ n (γ.getVert j) s N M δ ω) :
-      ‖fderiv ℝ (fun z => μ.1 z) (v i) - fderiv ℝ (fun z => μ.1 z) (v l)‖ ≤
+      ‖fderiv ℝ (fun z => μ.val z) (v i) - fderiv ℝ (fun z => μ.val z) (v l)‖ ≤
         (D * (18 * M + 3) ^ (1 / 5 : ℝ)) * x ^ (1 / 5 : ℝ) := by
     have hwidth : 10 * δ * (s : ℝ) ≤ n := by
       have hh := (le_div_iff₀ (by positivity : 0 < 60 * B)).mp hδB

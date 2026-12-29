@@ -195,7 +195,7 @@ theorem exists_small_residualBound (hS : BlockSumStatement.{u}) (hM : RewardMome
           1))
           ∂(resamplingFamily X (labelInfo X Λ hdet) i {z | IsBlockIndex L q z}).P' ≤
         ENNReal.ofReal ((CY * (1 + zNorm (k - j))) ^ (16 * (m + 1))) := by
-    have h := HNY A N hNY hS' ℓ hℓ₁ hℓ₂ L hL1 (labelInfo X Λ hdet) q i i.2 j k hjk
+    have h := HNY A N hNY hS' ℓ hℓ₁ hℓ₂ L hL1 (labelInfo X Λ hdet) q i i.isLt j k hjk
     rw [Profiles.zNorm_sub_comm j k] at h
     exact (lintegral_realResampling X (labelInfo X Λ hdet) fun p =>
       X.Y b (ℓ / K) (W K A (ℓ / K)) (Q K A (ℓ / K)) i j k {z | IsBlockIndex L q z} Prod.fst

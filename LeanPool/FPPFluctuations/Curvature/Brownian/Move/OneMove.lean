@@ -211,8 +211,8 @@ private abbrev NoisyMinOneMoveOfUsefulOfInputsConclusion (P : Measure (Config 1)
 private theorem noisyMin_one_move_of_useful_of_inputs_core_hspacing (μ : PtNorm 1) (a θ : ℝ)
     (kr km : ℕ) :
     let a₀ : ℝ := min (min a θ) (1 / 200)
-    ∀ (_ha₀a : a₀ ≤ a) (kb : ℕ) (k : ℕ) (hk : max 1 (max kb (max kr km)) ≤ k) (t : ℝ)
-      (hk1 : 1 ≤ k) (j : ℕ) (y : Fin (j + 1) → ℤ) (_hy : StrictMono y) (i : Fin (j + 1))
+    ∀ (_ha₀a : a₀ ≤ a) (kb : ℕ) (k : ℕ) (_hk : max 1 (max kb (max kr km)) ≤ k) (t : ℝ)
+      (_hk1 : 1 ≤ k) (j : ℕ) (y : Fin (j + 1) → ℤ) (_hy : StrictMono y) (i : Fin (j + 1))
       (hi : (↑i : ℕ) + 1 < j + 1)
       (_hgap : ((↑k : ℝ) ^ 20) ^ (-a₀) * scaleW μ ((↑k : ℝ) ^ 20) t + (↑(respShift μ k t) : ℝ) ≤
           (↑(y ⟨(↑i : ℕ) + 1, hi⟩) : ℝ) - (↑(y i) : ℝ)),
@@ -222,8 +222,8 @@ private theorem noisyMin_one_move_of_useful_of_inputs_core_hspacing (μ : PtNorm
     let z : Fin (j + 1) → ℤ := fun (l : Fin (j + 1)) ↦ y l + (↑d : ℤ)
     let IA : Finset ℤ := Finset.image z {l : Fin (j + 1) | l ≤ i}
     let IB : Finset ℤ := Finset.image y {l : Fin (j + 1) | i < l}
-    let next : Fin (j + 1) := ⟨(↑i : ℕ) + 1, hi⟩
-    ∀ (hkR : 1 ≤ (↑k : ℝ)) (hn : 1 ≤ n) (hn0 : 0 < n) (_hW : 0 < W),
+    let _next : Fin (j + 1) := ⟨(↑i : ℕ) + 1, hi⟩
+    ∀ (_hkR : 1 ≤ (↑k : ℝ)) (_hn : 1 ≤ n) (_hn0 : 0 < n) (_hW : 0 < W),
     ∀ w ∈ IA, ∀ w' ∈ IB, n ^ (-a) * W ≤ (↑w' : ℝ) - (↑w : ℝ) := by
   intro a₀ ha₀a kb k hk t hk1 j y hy i hi hgap n W d z IA IB next hkR hn hn0 hW w hw w' hw'
   obtain ⟨l, hl, rfl⟩ := Finset.mem_image.mp hw
