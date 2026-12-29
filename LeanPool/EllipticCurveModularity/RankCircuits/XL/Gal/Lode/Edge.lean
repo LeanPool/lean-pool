@@ -65,7 +65,7 @@ lemma two_st (h : Y.profile = fun _ => 2) (hu : ¬Y.Ur) : Y.St := by
     rw [Y.det,locCyc, MonoidHom.comp_apply,cycl_frob hq.symm,map_natCast]
   have hh := Two.critical hs hn he
   rw [hd,mul_comm _ (q.val : QL p)] at hh
-  have ht := mul_left_cancel₀ (Nat.cast_ne_zero.mpr q.2.ne_zero) hh
+  have ht := mul_left_cancel₀ (Nat.cast_ne_zero.mpr q.property.ne_zero) hh
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp ht with e|e
   · exact ⟨1,h,by simpa [Lifting.tr] using e⟩
   · exact ⟨-1,h,by simpa [Lifting.tr] using e⟩

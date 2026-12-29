@@ -162,7 +162,7 @@ lemma sign_make (x : Token K) (h : x ∈ s.new.U)
   have t : z ∈ zone p T := by
     intro v hv
     by_cases hs : v.p ∈ S
-    · rw [z.1.2 v ((mem_over ..).mpr hs),Int.cast_zero]
+    · rw [z.1.property v ((mem_over ..).mpr hs),Int.cast_zero]
     · change ((s.new.ink _).val v : k) = 0
       rw [s.new.ink_val]
       exact val v hv hs
@@ -188,7 +188,7 @@ lemma Sign.act {x : Token K} {y : s.Circle T} (h : s.Sign T x y) (g : G) :
   obtain ⟨hx,t,eq,val⟩ := h
   let a := s.new.action g ⟨x,hx⟩
   have e : s.new.print 1 (a,0) = _ := (s.new.short _).left g (⟨x,hx⟩,0)
-  exact ⟨a.2,zoned p T g t,(s.fold_sync T g t).trans (congrArg _ eq),
+  exact ⟨a.property,zoned p T g t,(s.fold_sync T g t).trans (congrArg _ eq),
     e.trans (congrArg (cardboard g) val)⟩
 
 open scoped Classical in
@@ -202,7 +202,7 @@ lemma Sign.zero {x : Token K} {y : s.Circle T} (h : s.Sign T x y) :
   simp only [← map_nsmul,(s.old.short 1).inj.eq_iff]
   constructor
   · rintro ⟨a,ha⟩
-    exact ⟨_,a.1.2,congrArg (fun z ↦ z.1.val) ha.symm⟩
+    exact ⟨_,a.1.property,congrArg (fun z ↦ z.1.val) ha.symm⟩
   · rintro ⟨z,hz,he⟩
     exact ⟨(⟨_,hz⟩,0), Prod.ext (Subtype.ext he.symm) (show (p:ℕ) • (0:ℤ) = 0 from smul_zero _)⟩
 

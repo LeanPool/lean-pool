@@ -93,7 +93,7 @@ lemma sky_isomorphism {K : Type} [Field K] [IsAlgClosed K] [CharZero K]
   obtain ⟨e⟩ : Nonempty (ℂ ≃+* K) :=
     IsAlgClosed.ringEquiv_of_equiv_of_charZero (by simp [aleph0_lt_continuum])
         (Cardinal.eq.mp (by simp [h]))
-  exact ⟨{ e with commutes' := fun r => by simp }⟩
+  exact ⟨AlgEquiv.ofCommutes e fun r => by simp⟩
 
 /-- A chosen `ℚ`-algebra isomorphism between `ℂ` and `QL p`. -/
 def beam : ℂ ≃ₐ[ℚ] QL p := (sky_isomorphism (mk_QL p)).some

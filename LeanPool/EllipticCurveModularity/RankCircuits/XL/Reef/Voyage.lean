@@ -90,7 +90,7 @@ private lemma conj (hx : P.x ∉ Set.range constX) (hn : peak P ≠ 0)
   have he : s.comp i = i := IntermediateField.algHom_ext_of_eq_adjoin ℂ rfl (by
     rintro _ rfl
     exact follows (Q := Q) (R := R) hn s.toRingHom hs)
-  exact ⟨{ s with commutes' := DFunLike.congr_fun he },hs⟩
+  exact ⟨{ s.toRingHom with commutes' := DFunLike.congr_fun he },hs⟩
 
 variable [E.IsElliptic]
 

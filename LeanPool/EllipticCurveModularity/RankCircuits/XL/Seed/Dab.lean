@@ -154,7 +154,7 @@ private lemma limit (a : Emb K) (tame : ¬ p.val ∣ (post p a).e) (i : ℤ) (hi
   · intro h
     have v := spot_weight p y (iff.mp (by
       intro v
-      rw [Finsupp.neg_apply,Finsupp.sub_apply]
+      rw [neg_apply,sub_apply]
       rcases eq_or_ne v (post p a) with rfl|ne
       · rwa [post_order,here]
       · exact (neg_nonpos.mpr (different_nn v)).trans (sub_nonneg.mpr (away v ne)))) a
@@ -169,7 +169,7 @@ private lemma limit (a : Emb K) (tame : ¬ p.val ∣ (post p a).e) (i : ℤ) (hi
         exact lt_of_lt_of_le (by rw [post_order]; exact_mod_cast (post p b).e_pos)
           (away _ ne)
       rw [z,zero_mul]) (post p a)
-    rwa [Finsupp.neg_apply,Finsupp.sub_apply,here,post_order] at h
+    rwa [neg_apply,sub_apply,here,post_order] at h
 
 open scoped Classical in
 lemma different_tame (v : V K) (tame : ¬ v.p.val ∣ v.e) :

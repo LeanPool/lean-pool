@@ -89,7 +89,7 @@ variable {n : ℕ}
 lemma level_ne_zero (hn : ¬(p : ℕ) ∣ n) : n ≠ 0 := by rintro rfl; exact hn (dvd_zero _)
 
 lemma p_cast_ne_zero (p : Nat.Primes) : ((p : ℕ) : QL p) ≠ 0 :=
-  Nat.cast_ne_zero.mpr p.2.ne_zero
+  Nat.cast_ne_zero.mpr p.property.ne_zero
 
 lemma nonzero_radical (hn : n ≠ 0) (hx : x ^ n = (p : ℕ)) : x ≠ 0 :=
   fun e => p_cast_ne_zero p (hx.symm.trans (by rw [e,zero_pow hn]))
@@ -204,9 +204,9 @@ lemma locally_tame (p : Nat.Primes) (n : ℕ) : IsLocallyConstant
   by_cases hd : (p : ℕ) ∣ n
   · simp [tame_inadmissible _ hd]
   obtain ⟨x,hx⟩ := exists_radical p (level_ne_zero hd)
-  filter_upwards [continuous_subtype_val.continuousAt.eventually (eventually_eval _ g.val x)]
+  filter_upwards [continuous_subtypeVal.continuousAt.eventually (eventually_eval _ g.val x)]
       with h hh
-  exact (tame_eq_iff h.2 hd hx).mpr (hh.trans (tame_action g.2 hd hx))
+  exact (tame_eq_iff h.property hd hx).mpr (hh.trans (tame_action g.property hd hx))
 
 lemma tame_wild (hg : g ∈ wild p) (n : ℕ) : tame p n g = 0 := by
   by_cases hd : (p : ℕ) ∣ n
@@ -223,7 +223,7 @@ lemma wild_of_tame (hg : g ∈ inertia p)
     (h : ∀ n, ¬(p : ℕ) ∣ n → tame p n g = 0) : g ∈ wild p := by
   refine wild_iff_hue.mpr fun x hx => ?_
   obtain ⟨d,m,hd,e⟩ := norm_rational hx
-  obtain ⟨a,n,hn,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hd.ne' p p.2.ne_one
+  obtain ⟨a,n,hn,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hd.ne' p p.property.ne_one
   rw [pow_mul, ← norm_pow] at e
   apply iterateFrobenius_inj _ p a
   rw [map_one, iterateFrobenius_def, ← hue_pow, hue_formula hg hn e, h n hn]
@@ -236,14 +236,14 @@ lemma fills_orbit {ι : Type*} [Finite ι] {d : ℕ}
     (h : ∀ g ∈ inertia p, ∃ i, f i = g x) (i : ι) :
     ∃ g ∈ inertia p, g x = f i := by
   have ee : (Set.range fun g : inertia p => (g : GLoc p) x) = Set.range f := by
-    refine Set.eq_of_subset_of_ncard_le (Set.range_subset_iff.mpr fun g => h g g.2)
+    refine Set.eq_of_subset_of_ncard_le (Set.range_subset_iff.mpr fun g => h g g.property)
       ?_ (Set.finite_range _)
     apply le_trans _ (hc.trans (orbit_lower hx))
     rw [← Nat.card_coe_set_eq]
     exact Nat.card_le_card_of_surjective (Set.rangeFactorization f)
         Set.rangeFactorization_surjective
   obtain ⟨g,hg⟩ := ee.symm.subset (Set.mem_range_self i)
-  exact ⟨g,g.2,hg⟩
+  exact ⟨g,g.property,hg⟩
 
 lemma tame_onto (hn : ¬(p : ℕ) ∣ n) (a : ZMod n) : ∃ g ∈ inertia p, tame p n g = a := by
   have : NeZero n := ⟨level_ne_zero hn⟩
@@ -258,22 +258,22 @@ lemma joint_tame {S : Set (GLoc p)} (hc : IsClosed S) (a : ∀ n : ℕ, ZMod n)
     (h : ∀ n, ¬(p : ℕ) ∣ n → ∃ g ∈ inertia p, g ∈ S ∧ tame p n g = a n) :
     ∃ g ∈ inertia p, g ∈ S ∧ ∀ n, ¬(p : ℕ) ∣ n → tame p n g = a n := by
   let I := {n : ℕ // ¬(p : ℕ) ∣ n}
-  let o : I := ⟨1,p.2.not_dvd_one⟩
+  let o : I := ⟨1,p.property.not_dvd_one⟩
   have : Nonempty I := ⟨o⟩
-  let T (i : I) : Set (inertia p) := {g | g.val ∈ S ∧ tame p i.1 g = a i.1}
-  have htc (i) : IsClosed (T i) := (hc.preimage continuous_subtype_val).inter
-    (isClosed_eq (locally_tame p i.1).continuous continuous_const)
-  have mono (i j : I) (d : i.1 ∣ j.1) : T j ⊆ T i := fun g hg =>
-    ⟨hg.1, by rw [← tame_cast j.2 d, hg.2, ha _ j.2]⟩
+  let T (i : I) : Set (inertia p) := {g | g.val ∈ S ∧ tame p i.val g = a i.val}
+  have htc (i) : IsClosed (T i) := (hc.preimage continuous_subtypeVal).inter
+    (isClosed_eq (locally_tame p i.val).continuous continuous_const)
+  have mono (i j : I) (d : i.val ∣ j.val) : T j ⊆ T i := fun g hg =>
+    ⟨hg.1, by rw [← tame_cast j.property d, hg.2, ha _ j.property]⟩
   have hd : Directed (· ⊇ ·) T := fun i j =>
-    ⟨⟨i.1*j.1, by rw [p.2.dvd_mul]; exact not_or.mpr ⟨i.2,j.2⟩⟩,
+    ⟨⟨i.val*j.val, by rw [p.property.dvd_mul]; exact not_or.mpr ⟨i.property,j.property⟩⟩,
       mono _ _ (dvd_mul_right ..), mono _ _ (dvd_mul_left ..)⟩
   have hne (i : I) : (T i).Nonempty := by
-    obtain ⟨g,hg,hg'⟩ := h i.1 i.2
+    obtain ⟨g,hg,hg'⟩ := h i.val i.property
     exact ⟨⟨g,hg⟩,hg'⟩
   obtain ⟨g,hg⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
     T hd hne (fun i => (htc i).isCompact) htc
-  exact ⟨g,g.2,(Set.mem_iInter.mp hg o).1,
+  exact ⟨g,g.property,(Set.mem_iInter.mp hg o).1,
     fun n hn => (Set.mem_iInter.mp hg ⟨n,hn⟩).2⟩
 
 lemma choose_tide (p : Nat.Primes) :

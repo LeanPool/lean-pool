@@ -198,7 +198,7 @@ theorem atom_eq (x : A → ℂ) {z : ℂ} (h : ∀ i, t.read i = x → t.w i = z
     t.atom x = Nat.card {i // t.read i = x} * z := by
   refine (tsum_subtype {i | t.read i = x} t.w).symm.trans ?_
   simp_rw [show (fun i : {i | t.read i = x} ↦ t.w i) = fun _ ↦ z from
-    funext fun i ↦ h _ i.2]
+    funext fun i ↦ h _ i.property]
   rw [tsum_const, nsmul_eq_mul]
   rfl
 

@@ -52,7 +52,7 @@ theorem microphone {p : Primes} (N : ℕ) [NeZero N] (l : Ear p) :
     map_add' := by intros; simp
     map_smul' := by intros; simp }
   have sep (t : V) (h : ∀ i, test i t = 0) : t = 0 :=
-    Subtype.ext (Tone.Cusp.bars_detect t.2.2 (Paths.ext fun x y => h (x,y)))
+    Subtype.ext (Tone.Cusp.bars_detect t.property.2 (Paths.ext fun x y => h (x,y)))
   obtain ⟨s,c,h⟩ := record test sep (LinearMap.proj 1 ∘ₗ Tone.notes ∘ₗ V.subtype)
   let ls (i : s) : Ear p := l ∘ₗ LinearMap.mulLeft ℤ_[p] (beam p (c i))
   refine ⟨s,inferInstance,ls, fun i => Symb.value ℤ_[p] 1 i.val.1 i.val.2, fun f hf hc => ?_⟩

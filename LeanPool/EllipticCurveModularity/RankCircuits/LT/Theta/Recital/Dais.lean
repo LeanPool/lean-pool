@@ -83,7 +83,7 @@ lemma bounded :
   obtain ⟨H,kh,lift⟩ := t.lift_hits (kg.image continuous_det)
   obtain ⟨S,ks,bd⟩ := t.halo.bound
   obtain ⟨C,c⟩ := b.bound_high kg ((kh.prod ks).image
-    (continuous_fst.mul (continuous_subtype_val.comp continuous_snd)))
+    (continuous_fst.mul (continuous_subtypeVal.comp continuous_snd)))
   refine ⟨max C 0, fun x => ?_⟩
   obtain ⟨γ,n,g,hg,rfl⟩ := red x
   have pow (a : ℕ) : Ade.dial K 2 ^ a = Ade.dial K (a+a) := by

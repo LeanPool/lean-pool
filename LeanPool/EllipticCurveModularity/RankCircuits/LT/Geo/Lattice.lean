@@ -82,7 +82,7 @@ theorem line_range :
   · intro hx
     exact ⟨(⟨_,hx⟩,r.2),rfl⟩
   · rintro ⟨p,rfl⟩
-    exact p.1.2
+    exact p.1.property
 
 end Side
 

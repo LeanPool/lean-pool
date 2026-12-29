@@ -39,7 +39,7 @@ private theorem lift_one (A : SL(2, S)) (hA : A 0 1 = 1) :
     ∃ C, SpecialLinearGroup.map φ C = A := by
   obtain ⟨x, hx⟩ := hs (A 0 0)
   obtain ⟨y, hy⟩ := hs (A 1 1)
-  have hdet := A.2
+  have hdet := A.property
   rw [Matrix.det_fin_two, hA, one_mul] at hdet
   refine ⟨⟨!![x, 1; x * y - 1, y], by simp⟩, ?_⟩
   ext i j
@@ -51,7 +51,7 @@ include hs in
 private theorem lift_zero (A : SL(2, S)) (hA : A 0 1 = 0) :
     ∃ C, SpecialLinearGroup.map φ C = A := by
   obtain ⟨y, hy⟩ := hs (A 1 1)
-  have hdet := A.2
+  have hdet := A.property
   rw [Matrix.det_fin_two, hA, zero_mul, sub_zero] at hdet
   apply lift_mul φ ⟨!![1, y; 0, 1], by simp⟩
   apply lift_one φ hs

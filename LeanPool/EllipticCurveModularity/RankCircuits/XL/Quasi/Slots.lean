@@ -130,6 +130,7 @@ lemma isolate (g : Gauge) (s : Finset α) (wt : α → ℕ) (hwt : ∀ x ∈ s, 
     (fun i => by simpa [P,eval_finsetSum] using h i)
     (by simpa using deg)
   rw [Finset.sum_filter]
+  simp only [@eq_comm _ _ w]
   simpa [P,finsetSum_coeff,Polynomial.coeff_monomial,Finsupp.single_apply] using
     congrArg (fun Q : ℤ[X] => Q.coeff w) eq
 

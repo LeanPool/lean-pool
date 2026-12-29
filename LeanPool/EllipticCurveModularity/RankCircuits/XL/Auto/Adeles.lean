@@ -61,7 +61,7 @@ lemma continuous_evG (q : Primes) : Continuous (evG q) :=
 
 lemma GA.eventually_integral (x : GA) :
     ∀ᶠ q in cofinite, evG q x ∈ integral q :=
-  x.2
+  x.property
 
 /-- The finite-adelic matrix built from a family of local elements that are integral at all but
 finitely many primes. -/

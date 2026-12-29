@@ -106,6 +106,7 @@ lemma surjective_read : Function.Surjective (b.read f) := by
 
 variable [ContinuousMul G]
 
+omit [ContinuousMul G] in
 lemma openMap_read : IsOpenMap (b.read f) := by
   have e : (b.read f : G → _) = b.zoneBatch hf rfl ∘ Prod.fst ∘ b.split (Set.range f) :=
     funext fun g => funext fun a => (b.get_clip_of_mem (Set.mem_range_self a) _).symm
@@ -113,6 +114,7 @@ lemma openMap_read : IsOpenMap (b.read f) := by
   exact (b.zoneBatch hf rfl).toHomeomorph.isOpenMap.comp
     (isOpenMap_fst.comp (b.split _).toHomeomorph.isOpenMap)
 
+omit [ContinuousMul G] in
 lemma proper_read (e : Set.range f = s) :
     IsProperMap (fun g : b.window s => b.read f g) := by
   subst s
@@ -153,10 +155,12 @@ lemma surjective_view (h : s.Finite) : Function.Surjective (b.view s) :=
 
 variable [ContinuousMul G]
 
+omit [ContinuousMul G] in
 lemma openMap_view (h : s.Finite) : IsOpenMap (b.view s) :=
   letI : Finite s := h
   b.openMap_read Subtype.val_injective
 
+omit [ContinuousMul G] in
 lemma proper_view (h : s.Finite) :
     IsProperMap (fun g : b.window s => b.view s g) :=
   letI : Finite s := h

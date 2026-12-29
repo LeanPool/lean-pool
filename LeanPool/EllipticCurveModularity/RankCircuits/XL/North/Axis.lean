@@ -60,12 +60,12 @@ lemma cycl_ext (g : GQ) (c : ℤ_[p])
     (h : ∀ n : ℕ, g (zeta ((p : ℕ)^n)) = zeta ((p : ℕ)^n) ^ (PadicInt.toZModPow n c).val) :
     (cycl p g : ℤ_[p]) = c := by
   refine PadicInt.ext_of_toZModPow.mp fun n => ?_
-  have hz := primitive_zeta (pow_ne_zero n p.2.ne_zero)
+  have hz := primitive_zeta (pow_ne_zero n p.property.ne_zero)
   exact root_injective hz ((cycl_pow p g hz.pow_eq_one).symm.trans (h n))
 
 lemma cycl_conjInf : cycl p conjInf = -1 := by
   refine Units.ext (cycl_ext p _ (-1) fun n => ?_)
-  have hz := (primitive_zeta (pow_ne_zero n p.2.ne_zero)).pow_eq_one
+  have hz := (primitive_zeta (pow_ne_zero n p.property.ne_zero)).pow_eq_one
   rw [zeta_conj, map_neg, map_one, root_neg hz, root_one hz]
 
 lemma cycl₁_conjInf : cycl₁ p conjInf = -1 := by
@@ -99,7 +99,7 @@ lemma via_contains {n : ℕ} (hn : n ≠ 0) (x : QL p) (hx : x ^ n = 1) :
 
 lemma cycl_pow_loc (q : Nat.Primes) (g : GLoc q) {n : ℕ} {x : QL q} (hx : x ^ (p : ℕ) ^ n = 1) :
     g x = x ^ (PadicInt.toZModPow n (cycl p (loc q g) : ℤ_[p])).val := by
-  obtain ⟨x, rfl⟩ := via_contains q (pow_ne_zero n p.2.ne_zero) x hx
+  obtain ⟨x, rfl⟩ := via_contains q (pow_ne_zero n p.property.ne_zero) x hx
   rw [← via_loc, ← map_pow]
   exact congrArg _ (cycl_pow p _ ((via q).injective (by rw [map_pow, hx, map_one])))
 

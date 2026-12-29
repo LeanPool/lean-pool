@@ -157,9 +157,9 @@ lemma rise (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
       rw [Amp.integral_swap _ d]
       exact integral_congr_ae (.of_forall fun x => by dsimp only; rw [Amp.eval_left _ _ (c x),eval])
   let H x (g : pos ℝ) := flag g * f x g
-  have flg := flag_cont.comp (continuous_subtype_val (p := fun x => x ∈ pos ℝ))
+  have flg := flag_cont.comp (continuous_subtypeVal (p := fun x => x ∈ pos ℝ))
   have ch : Continuous (Function.uncurry H) := (flg.comp continuous_snd).mul
-    (cf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+    (cf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
   refine (Gram.holo μ sky_cont (continuous_stair.subtype_mk stair_pos) sky_stair ch ?bd ?cross
       a).elim ?_main
   case _main =>

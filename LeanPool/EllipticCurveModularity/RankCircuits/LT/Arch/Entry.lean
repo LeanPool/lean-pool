@@ -11,6 +11,7 @@ public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Arch.Matrices
 public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Arch.Rough
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # Entrywise regularity

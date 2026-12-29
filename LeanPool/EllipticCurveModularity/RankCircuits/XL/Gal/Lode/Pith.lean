@@ -45,7 +45,7 @@ lemma residual_finite (r : LRes p q) (g) : IsOfFinOrder (r.rho g) :=
 include hq
 
 lemma not_dvd : ¬ p.val ∣ q.val :=
-  fun e => hq (Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.2 q.2).mp e).symm)
+  fun e => hq (Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.property q.property).mp e).symm)
 
 lemma cyc {i} (hi : i ∈ inertia q) : locCyc p q i = 1 := cycl_unram hq.symm hi
 
@@ -98,7 +98,7 @@ lemma wild_iff {w} (hw : w ∈ wild q) : Y.rho w = 1 ↔ r.rho w = 1 := by
 
 lemma wild_finite {w} (hw : w ∈ wild q) : IsOfFinOrder (Y.rho w) := by
   obtain ⟨k,hk⟩ := residual_period r hw
-  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨q.val^k, pow_pos q.2.pos k, ?_⟩
+  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨q.val^k, pow_pos q.property.pos k, ?_⟩
   rw [← map_pow, wild_iff hq Y ((wild q).pow_mem hw _), map_pow, hk]
 
 lemma wild_rigid {w} (hw : w ∈ wild q) {k : ℕ} (h : (Y.rho w - 1) ^ k = 0) :
@@ -148,7 +148,8 @@ lemma sample_rho {w} (hw : w ∈ wild q) :
 lemma finite_of_tau (hf : IsOfFinOrder (Y.rho (tau q))) : Y.FinIn := by
   have he := hf.finite_powers.mul (Set.finite_range (fun a => Y.rho (sample r a)))
   rw [Lifting.FinIn]
-  refine he.subset (Set.range_subset_iff.mpr fun i => spread i.2 (he.isClosed.preimage Y.continuous)
+  refine he.subset (Set.range_subset_iff.mpr fun i => spread i.property
+      (he.isClosed.preimage Y.continuous)
     (fun n w hw => ?_))
   rw [map_mul, map_pow]
   exact Set.mul_mem_mul ⟨n,rfl⟩ ⟨_, sample_rho hq Y hw⟩

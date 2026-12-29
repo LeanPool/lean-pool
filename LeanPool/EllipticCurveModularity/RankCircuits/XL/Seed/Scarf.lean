@@ -75,9 +75,9 @@ private lemma old_paint (y : K) (x : 𝓞 K) :
   rw [H.paint_shift _ d.off,d.hush,glow_zero,one_mul]
   apply H.paint_close
   intro v m
-  rw [add_sub_cancel_left,← Finsupp.add_apply, H.pad_add]
+  rw [add_sub_cancel_left,← add_apply, H.pad_add]
   apply (V.lat.mp (denom (p := p) x) v).mono
-  rw [Finsupp.neg_apply,Finsupp.neg_apply,neg_le_neg_iff,d.off v m]
+  rw [neg_apply,neg_apply,neg_le_neg_iff,d.off v m]
   exact different_nn v
 
 variable [IsTotallyComplex K] (χ : DirichletCharacter ℂ p) (ne : χ ≠ 1)

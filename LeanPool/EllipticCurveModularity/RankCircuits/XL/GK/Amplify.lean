@@ -73,7 +73,7 @@ private lemma band_glow (hn : (10 : ℝ) ≤ N) (hk : Fintype.card ι ≤ k)
     · exact ((hD.pow _).mono (by gcongr; exact i.2.isLt.le)).mul (hG _)
     · have b : |((r i).val:ℤ)-(s i).val| ≤ ((2^k:ℕ):ℤ) := by rw [abs_le]; omega
       refine le_trans (show _ ≤ (2:ℝ)^k by exact_mod_cast b) ?_
-      rw [← mul_one (k:ℝ),Real.exp_nat_mul]
+      rw [← mul_one (k:ℝ),Real.exp_natCast_mul]
       gcongr
       linarith [Real.add_one_le_exp 1]
   · rw [Fintype.card_prod,Fintype.card_fin,Nat.cast_mul,Real.exp_add]

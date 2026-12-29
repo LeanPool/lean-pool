@@ -48,9 +48,9 @@ lemma trivial_le (h : XPlace a) (c : ℂ) : a (constX c) ≤ 1 := by
 /-- The `ℝ≥0`-valued valuation on `X` given by the absolute value `a` at a place. -/
 def val (h : XPlace a) : Valuation X ℝ≥0 where
   toFun x := ⟨_, a.nonneg x⟩
-  map_zero' := Subtype.ext (map_zero a)
-  map_one' := Subtype.ext (map_one a)
-  map_mul' _ _ := Subtype.ext (map_mul a _ _)
+  map_zero' := Nonneg.ext (map_zero a)
+  map_one' := Nonneg.ext (map_one a)
+  map_mul' _ _ := Nonneg.ext (map_mul a _ _)
   map_add_le_max' _ _ := h.nonarch _ _
 
 lemma flat (h : XPlace a) (K : Subfield ℂ) : Flat K h.val :=
