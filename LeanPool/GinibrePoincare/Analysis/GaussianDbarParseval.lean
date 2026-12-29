@@ -79,7 +79,7 @@ theorem complexGaussianDbarIntegrationByParts_of_integrable
   have hz : (fun z : ℂ ↦ (z.re : ℂ) * F z +
       Complex.I * ((z.im : ℂ) * F z)) = fun z ↦ z * F z := by
     funext z
-    apply Complex.ext <;> simp ; ring
+    apply Complex.ext <;> simp; ring
   have hint : (∫ z, z * F z
       ∂(complexCoordinateGaussianProbability n : Measure ℂ)) =
       (∫ z, (z.re : ℂ) * F z
