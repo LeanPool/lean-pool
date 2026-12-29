@@ -228,8 +228,16 @@ lemma staircase_harmonic_highest {r n} [Fintype r] [Fintype n] {s γ γ' ν l l'
     (⟨(u t.1).symm ⟨i, by lia⟩, (f t.1).symm ⟨i, by
       by_contra! large
       have empty := hk t.1 t.2.1 (by convert large.trans_lt i.isLt) t.2.1.isLt
-      exact (Fin.cast empty t.2.2).elim0⟩, by
-    simp [Subtype.coe_eq_iff]; grind⟩ : ∃ a c, (∀ b, a = b ↔ decrPosition (t.1.val • l') b = i) ∧
+      exact (Fin.cast empty t.2.2).elim0⟩, fun b ↦ by
+      rw [hu, Equiv.symm_apply_eq, Fin.ext_iff]
+      exact eq_comm, fun d ↦ by
+      constructor
+      · rintro rfl
+        exact ⟨((f t.1).symm _).property, by rw [← this, Equiv.apply_symm_apply]⟩
+      · rintro ⟨sign, position⟩
+        refine congrArg Subtype.val ((f t.1).symm_apply_eq.2 (Fin.ext ?_) : _ = ⟨d, sign⟩)
+        rw [this]
+        exact position.symm⟩ : ∃ a c, (∀ b, a = b ↔ decrPosition (t.1.val • l') b = i) ∧
     ∀ d, c = d ↔ s d = t.1 ∧ o d = i)
   obtain ⟨h1, h2⟩ := (hρ · · _ |>.1 rfl), (hκ · · _ |>.1 rfl)
   refine (⟨?_, by

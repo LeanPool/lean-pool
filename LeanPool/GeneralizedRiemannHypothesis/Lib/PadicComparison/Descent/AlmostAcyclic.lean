@@ -59,13 +59,14 @@ lemma isAcyclicAt_perfectTilt b : IsAcyclicAt perfectTilt (ι _ ⋙ moduleCoeff 
   obtain h | ⟨@⟨c, f⟩⟩ := isEmpty_or_nonempty (tilt ⋙ reprBy b.obj).Elements
   focus
     use ⟨.of _ Unit, ⟨by simp⟩⟩, (by use! default),
-      (h.elim <| Functor.elementsMk _ · ⟨·.1.1⟩), isBijective_reprBy_iff.2
+      (h.elim <| Functor.elementsMk _ · ⟨·.down.hom⟩), isBijective_reprBy_iff.2
       ⟨⟨@injective_of_subsingleton (ULift (Unit ⊗ _)) _ _ _, fun _ ↦ ⟨0, ?_⟩⟩, fun _ ↦
       GRH.H.subsingleton_of_id_eq_zero ?_ ..⟩
-      <;> exact hom_ext (h.elim <| Functor.elementsMk _ · ⟨(by use! default) ≫ ·.1.1⟩)
+      <;> exact hom_ext (h.elim <| Functor.elementsMk _ · ⟨(by use! default) ≫ ·.down.hom⟩)
   let ⟨_, _, hy⟩ := HasCoveringPoints.exists_surjective_point _ (homTiltIso.hom.app c f)
   exact ⟨_, ⟨_⟩, fun d f ↦ ((surjective_of_epi (homTiltIso.inv.app _)).comp (hy d) ⟨_⟩).elim
-    (⟨⟨perfectTilt.map ·.1⟩, congr(⟨⟨$((homTiltIso.inv.naturality_apply ..).symm.trans ·).1⟩⟩)⟩),
+    (⟨⟨perfectTilt.map ·.down⟩,
+        congr(⟨⟨$((homTiltIso.inv.naturality_apply ..).symm.trans ·).down⟩⟩)⟩),
     isBijective_of_repr _ (pointMap_id_bijective_of_fullyFaithful
     (lift ..) _) (ConcreteCategory.bijective_of_isIso ((moduleCoeff _).map (𝟙 _)))⟩).elim fun _ ⟨y,
   h, H⟩ ↦ bijectiveUpTo_of_cech_pred rfl (isCover_of_points hN _ h) h.isCover H
@@ -79,6 +80,6 @@ on p-adic tests S the functor Hom(b, S^♭) with coefficients S^♭ ⊗ N ⊗ �
 Known result: Almost acyclicity of the structure sheaf for the v-topology. -/
 lemma isAcyclicAt_almostCoeff : IsAcyclicOnPerfect (moduleCoeff (almostCoeff N)) := fun b h ↦
   .transfer (.precomp_of_bijective (isAcyclicAt_perfectTilt hN ⟨b, h⟩) (.mk fun _ ↦
-  ↾(⟨⟨·.1⟩⟩)) rfl fun _ ↦ (Equiv.mk _ (⟨·.1.1⟩)).bijective) bijective_id (by tauto)
+  ↾(⟨⟨·.down⟩⟩)) rfl fun _ ↦ (Equiv.mk _ (⟨·.down.hom⟩)).bijective) bijective_id (by tauto)
 
 end GRH

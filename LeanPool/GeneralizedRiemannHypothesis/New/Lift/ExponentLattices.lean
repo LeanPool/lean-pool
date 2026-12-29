@@ -68,9 +68,11 @@ lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃
     simp only [e, zTau, map_mul, mul_pow]; grw [← sub_eq_of_eq_add (sub_eq_of_eq_add ht),
       ← pow_dvd_pow (theta k.z) P.out.two_le, ← dvd_pow_self (theta d) out]
     use -t; simp [tau, (map_pow _ epsRoot p).symm.trans untilt_epsTilt]; ring) (by omega)]
-  erw [add_sub_cancel, eval_map_algebraMap, aeval_algHom_apply
-    { toRingHom := toRingHom .., commutes' := (fixes g).1 }, hg,
-    ← sub_one_mul, ← mul_geom_sum, ← mu, ← he, toRingHom_apply] at hr
+  have conjugate : F.aeval (toGp g • k.z.val) = toGp g.val • F.aeval k.z.val :=
+    aeval_algHom_apply ({ toRingHom := toRingHom _ _ (toGp g.val), commutes' := (fixes g).1 } :
+      Ainf →ₐ[WittFq k.f] Ainf) k.z.val F
+  erw [add_sub_cancel, eval_map_algebraMap, conjugate, hg,
+    ← sub_one_mul, ← mul_geom_sum, ← mu, ← he] at hr
   simp only [Subalgebra.aeval_coe, hG, MulMemClass.coe_mul, smul_mul', ← h₀, mul_assoc,
     eval_map_algebraMap, derivative_map, mul_left_comm _ k.E.val, ← mul_add, sq,
     mul_eq_mul_left_iff, k.E_ne_zero, or_false] at hr

@@ -118,12 +118,13 @@ private lemma liftFn_toRows {m m' l : Type _} (Ψ : Matrix m l 𝔪.ResRing → 
         dite_eq_left upper, dite_eq_left lower]
       rfl
     · have zero : 𝔪.liftFn (Ψ' ∘ vecToMat) (fun i : m' × l ↦ x (.inr i.1, i.2)) = 0 :=
-        dif_neg lower
+        dite_eq_right lower
       rw [zero, mul_zero]
-      exact dif_neg fun both ↦ lower fun i ↦ both (.inr i.1, i.2)
-  · have zero : 𝔪.liftFn (Ψ ∘ vecToMat) (fun i : m × l ↦ x (.inl i.1, i.2)) = 0 := dif_neg upper
+      exact dite_eq_right fun both ↦ lower fun i ↦ both (.inr i.1, i.2)
+  · have zero : 𝔪.liftFn (Ψ ∘ vecToMat) (fun i : m × l ↦ x (.inl i.1, i.2)) = 0 :=
+        dite_eq_right upper
     rw [zero, zero_mul]
-    exact dif_neg fun both ↦ upper fun i ↦ both (.inl i.1, i.2)
+    exact dite_eq_right fun both ↦ upper fun i ↦ both (.inl i.1, i.2)
 
 /-- Seesaw identity in the second space: the kernel of (S, T ⊕ V) for characters a, bb′, the
 product ΨΨ′ on the two row blocks and PP′, at (g, h ⊕ h′), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·

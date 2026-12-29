@@ -147,9 +147,13 @@ lemma kunneth {k} [Field k] [CharZero k] {X d n} [hX : HasAtlas d X] (z : HodgeH
       conv_rhs => rw [lerayHirsch_single, TotalH.smul_eq_comp, map_comp_assoc, map_homClass,
         ← homClass_comp]
       conv_lhs =>
-        erw [lerayHirsch_single, map_homClass, (mk₀_bijective ..).1 ((push_homReprEquiv_symm
+        erw [lerayHirsch_single, map_homClass]
+        dsimp only [AddEquiv.toFun_eq_coe, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe,
+          EquivLike.coe_coe]
+        erw [(mk₀_bijective ..).1 ((push_homReprEquiv_symm
           (K := hodgeCoeff) (N := hodgeCoeff) (CoeffAction.act r).asHom c
-            (ULift.up (b i.2) : ULift (_root_.ExteriorAlgebra c.baseAlg (c.Index → c.baseAlg)))).symm.trans
+            (ULift.up (b i.2) : ULift (_root_.ExteriorAlgebra c.baseAlg (c.Index →
+                c.baseAlg)))).symm.trans
             (mk₀_comp_mk₀ ..)), toTotalH, ← of_comp_homClass,
           ← map_of, ← TotalH.comp_assoc_of_sq (naturality (abTensor.flip.map _) _), ← homClass_comp]
       congr 2
