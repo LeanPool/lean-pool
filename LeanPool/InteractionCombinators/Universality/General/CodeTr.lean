@@ -112,9 +112,9 @@ def treeName
     -- a name of the tree
     (x : {x // x ∈ t.vars}) :
     Fin n ⊕ Fin (wireSet n t).card :=
-  if h : x.1 < n then .inl ⟨x.1, h⟩
+  if h : x.val < n then .inl ⟨x.val, h⟩
   else .inr ((wireNum n t)
-    ⟨x.1, Finset.mem_filter.2 ⟨Multiset.mem_toFinset.2 x.2, not_lt.1 h⟩⟩)
+    ⟨x.val, Finset.mem_filter.2 ⟨Multiset.mem_toFinset.2 x.property, not_lt.1 h⟩⟩)
 
 /-- Distinct names of `t` have distinct leaves (page 80). -/
 theorem treeName_injective
@@ -159,7 +159,7 @@ theorem vars_bind_treeLeaf
   rw [vars_bind]
   conv_lhs => rw [← Multiset.attach_map_val t.vars]
   rw [Multiset.bind_map, ← Multiset.bind_singleton]
-  exact Multiset.bind_congr fun x _ => vars_treeLeaf n t x.1 x.2
+  exact Multiset.bind_congr fun x _ => vars_treeLeaf n t x.val x.property
 
 /-- **A tree as a principal net** (principal nets, page 80). A tree `t` whose names `0, …, n - 1`
 occur once and whose names `≥ n` occur twice is a principal net with `n` auxiliary ports: the names
@@ -182,11 +182,11 @@ def treePNet
       Multiset.count_attach]
     exact hp i i.isLt
   internal_count w := by
-    have hx := Finset.mem_filter.1 ((wireNum n t).symm w).2
-    have hxv : ((wireNum n t).symm w).1 ∈ t.vars := Multiset.mem_toFinset.1 hx.1
+    have hx := Finset.mem_filter.1 ((wireNum n t).symm w).property
+    have hxv : ((wireNum n t).symm w).val ∈ t.vars := Multiset.mem_toFinset.1 hx.1
     have e : (Sum.inr w : Fin n ⊕ Fin (wireSet n t).card) =
-        treeName n t ⟨((wireNum n t).symm w).1, hxv⟩ := by
-      have hn : ¬ ((wireNum n t).symm w).1 < n := not_lt.2 hx.2
+        treeName n t ⟨((wireNum n t).symm w).val, hxv⟩ := by
+      have hn : ¬ ((wireNum n t).symm w).val < n := not_lt.2 hx.2
       simp only [treeName, hn, dite_false]
       exact congrArg Sum.inr ((wireNum n t).apply_symm_apply w).symm
     rw [vars_bind_treeLeaf, e, Multiset.count_map_eq_count' _ _ (treeName_injective n t),
@@ -203,10 +203,10 @@ theorem treePNet_inst
     (hp : ∀ i < n, t.vars.count i = 1)
     (hw : ∀ x ∈ t.vars, n ≤ x → t.vars.count x = 2) :
     -- the port `i` named `i`, the wire `w` named by the name of rank `w`: this is `t`
-    (treePNet n t hp hw).inst (fun i => var (i : ℕ)) (fun w => ((wireNum n t).symm w).1) =
+    (treePNet n t hp hw).inst (fun i => var (i : ℕ)) (fun w => ((wireNum n t).symm w).val) =
       t := by
   change (t.bind (treeLeaf n t)).bind (Sum.elim (fun i : Fin n => var (i : ℕ))
-    fun w : Fin (wireSet n t).card => var ((wireNum n t).symm w).1) = t
+    fun w : Fin (wireSet n t).card => var ((wireNum n t).symm w).val) = t
   rw [Term.bind_bind]
   conv_rhs => rw [← Term.bind_var_self t]
   refine Term.bind_congr fun x hx => ?_
@@ -427,7 +427,7 @@ theorem codeNetE_inst
     (α : S.Sym) :
     -- the port `i` named `i`, the wire `w` named by the name of rank `w`: this is the tree
     (codeNetE e side α).inst (fun i => var (i : ℕ))
-      (fun w => ((wireNum (S.arity α) (codeTreeE e side α)).symm w).1) = codeTreeE e side α :=
+      (fun w => ((wireNum (S.arity α) (codeTreeE e side α)).symm w).val) = codeTreeE e side α :=
   treePNet_inst _ _ _ _
 
 /-- **`[α]` of Fig. 10 is strict** (definition page 80, Fig. 10 page 89), for any numbering `e`. -/
@@ -595,7 +595,7 @@ theorem codeNet_inst
     (α : S.Sym) :
     -- the port `i` named `i`, the wire `w` named by the name of rank `w`: this is the tree
     (codeNet side α).inst (fun i => var (i : ℕ))
-      (fun w => ((wireNum (S.arity α) (codeTree side α)).symm w).1) = codeTree side α :=
+      (fun w => ((wireNum (S.arity α) (codeTree side α)).symm w).val) = codeTree side α :=
   codeNetE_inst (symEnum S) side α
 
 /-- **`[α]` of Fig. 10 is strict** (definition page 80, Fig. 10 page 89): its principal port is the
