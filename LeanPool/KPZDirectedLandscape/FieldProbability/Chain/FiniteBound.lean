@@ -127,13 +127,13 @@ noncomputable def fieldFinitePairBound (C₀ Δ : ℝ≥0) (Q q b : ℝ) (p : �
 
 private theorem fieldPairSup_le_shell_sum {S Ω : Type*} [MetricSpace S]
     (U : S → Ω → ℝ) (p b : ℝ) (hb : 0 ≤ b) (Δ : ℝ≥0) (hΔ : 0 < Δ)
-    (hdiam : ∀ x y : S, nndist x y ≤ Δ) (F : ℕ → Ω → ℝ≥0∞)
-    (hF : ∀ j x y, nndist x y ≤ fieldDyadicRadius Δ j → ∀ ω,
-      (↑(nndist (U x ω) (U y ω) ^ p) : ℝ≥0∞) ≤ F j ω) (ω : Ω) :
+    (hdiam : ∀ x y : S, nnDist x y ≤ Δ) (F : ℕ → Ω → ℝ≥0∞)
+    (hF : ∀ j x y, nnDist x y ≤ fieldDyadicRadius Δ j → ∀ ω,
+      (↑(nnDist (U x ω) (U y ω) ^ p) : ℝ≥0∞) ≤ F j ω) (ω : Ω) :
     fieldPairSup U p b ω ≤
       ∑' j : ℕ, (↑(fieldDyadicRadius Δ (j + 1) ^ (-b)) : ℝ≥0∞) * F j ω := by
   refine iSup_le fun x => iSup_le fun y => iSup_le fun hxy => ?_
-  have hd : 0 < nndist x y := NNReal.coe_pos.mp (dist_pos.mpr hxy)
+  have hd : 0 < nnDist x y := NNReal.coe_pos.mp (dist_pos.mpr hxy)
   obtain ⟨j, hj₁, hj₂⟩ := exists_fieldDyadicShell hd (hdiam x y)
   refine le_trans ?_ (le_tsum _ j)
   have hweight := NNReal.rpow_le_rpow_of_nonpos (fieldDyadicRadius_pos hΔ (j + 1))
@@ -144,9 +144,9 @@ private theorem fieldPairSup_le_shell_sum {S Ω : Type*} [MetricSpace S]
 private theorem lintegral_fieldPairSup_le_majorant {S Ω : Type*}
     [MetricSpace S] [MeasurableSpace Ω] (μ : Measure Ω)
     (U : S → Ω → ℝ) (p b : ℝ) (hb : 0 ≤ b) (Δ : ℝ≥0) (hΔ : 0 < Δ)
-    (hdiam : ∀ x y : S, nndist x y ≤ Δ) (F : ℕ → Ω → ℝ≥0∞) (hFm : ∀ j, Measurable (F j))
-    (hF : ∀ j x y, nndist x y ≤ fieldDyadicRadius Δ j → ∀ ω,
-      (↑(nndist (U x ω) (U y ω) ^ p) : ℝ≥0∞) ≤ F j ω)
+    (hdiam : ∀ x y : S, nnDist x y ≤ Δ) (F : ℕ → Ω → ℝ≥0∞) (hFm : ∀ j, Measurable (F j))
+    (hF : ∀ j x y, nnDist x y ≤ fieldDyadicRadius Δ j → ∀ ω,
+      (↑(nnDist (U x ω) (U y ω) ^ p) : ℝ≥0∞) ≤ F j ω)
     (A : ℝ≥0) (G : ℕ → ℝ≥0) (hG : Summable G)
     (hFI : ∀ j : ℕ, (↑(fieldDyadicRadius Δ (j + 1) ^ (-b)) : ℝ≥0∞) *
       (∫⁻ ω, F j ω ∂μ) ≤ (↑(A * G j) : ℝ≥0∞)) :
@@ -176,15 +176,15 @@ theorem lintegral_fieldFinitePair_moment_le (C₀ Δ : ℝ≥0) (hΔ : 0 < Δ)
         ∀ x : K, ∃ y ∈ v, dist x y ≤ r)
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (s : Finset K) (U : s → Ω → ℝ)
     (A : ℝ≥0) (hU : ∀ x, Measurable (U x))
-    (hA : ∀ x y, ∫⁻ ω, (↑(nndist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
-      (↑(A * nndist x y ^ q) : ℝ≥0∞)) :
+    (hA : ∀ x y, ∫⁻ ω, (↑(nnDist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
+      (↑(A * nnDist x y ^ q) : ℝ≥0∞)) :
     ∫⁻ ω, fieldPairSup U (p : ℝ) b ω ∂μ ≤ (↑(A * fieldFinitePairBound C₀ Δ Q q b p) : ℝ≥0∞) := by
   let K₀ := ⌈((C₀ * (Δ / 2) ^ (-Q) : ℝ≥0) : ℝ)⌉₊ + 1
   let K₁ := ⌈Q⌉₊
   let C := fieldClosePairFactor C₀ Q p q
   let G := fieldShellMajorant C Δ (q - Q) b q K₀ K₁
   have hG : Summable G := summable_fieldShellMajorant C Δ (q - Q) b q hba K₀ K₁
-  have hdist (x y : s) : nndist x y ≤ Δ := NNReal.coe_le_coe.mp (by
+  have hdist (x y : s) : nnDist x y ≤ Δ := NNReal.coe_le_coe.mp (by
     rw [← hdiam, ← dist_nnDist]
     exact Metric.dist_le_diam_of_mem (Bornology.isBounded_univ.mpr inferInstance) (mem_univ (x : K))
       (mem_univ (y : K)))

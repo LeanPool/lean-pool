@@ -41,7 +41,7 @@ theorem continuous_slice_sum {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
       (le_add_of_nonneg_right t.coe_nonneg)
     have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t
       := by
-      apply Subtype.ext
+      apply NNReal.eq
       simp
     rw [he] at h
     exact h
@@ -50,7 +50,7 @@ theorem continuous_slice_sum {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
     have h := lastPassage_suffix_readout q (fun i => B i ω) j 0 C (C - t)
       (sub_le_self C t.coe_nonneg)
     have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t := by
-      apply Subtype.ext
+      apply NNReal.eq
       simp
     rw [he] at h
     exact h

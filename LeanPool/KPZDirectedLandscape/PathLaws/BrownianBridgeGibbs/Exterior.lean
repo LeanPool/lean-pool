@@ -27,17 +27,17 @@ local instance exterior_locallyCompact (a b : ℝ≥0) :
 
 private def exteriorPath (a b : ℝ≥0) (x : ℝ) (w : 𝓦) :
     C(↥(Set.Iic a ∪ Set.Ici b), ℝ) :=
-  ⟨fun v => x + w v.1, by fun_prop⟩
+  ⟨fun v => x + w v.val, by fun_prop⟩
 
 private def segmentPath (a b : ℝ≥0) (x : ℝ) (w : 𝓦) :
     C(Set.Icc (a : ℝ) (b : ℝ), ℝ) :=
-  ⟨fun u => x + w ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩
+  ⟨fun u => x + w ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩
 
 private theorem measurable_exteriorPath (a b : ℝ≥0) (x : ℝ) :
     Measurable (exteriorPath a b x) := by
   apply ContinuousMap.measurable_iff_eval.mpr
   intro v
-  exact measurable_const.add (ContinuousMap.measurable_eval v.1)
+  exact measurable_const.add (ContinuousMap.measurable_eval v.val)
 
 private theorem indepFun_paths_of_eval
     {I J : Type*} [TopologicalSpace I] [LocallyCompactSpace I] [SecondCountableTopology I]
@@ -54,11 +54,11 @@ private theorem indepFun_suffixNoise_exterior_zero (W : ProbabilityMeasure 𝓦)
     {a b : ℝ≥0} (hab : a < b) :
     IndepFun (suffixNoise hab) (exteriorPath a b 0) (W : Measure 𝓦) := by
   classical
-  let r (u : Set.Icc (a : ℝ) (b : ℝ)) : ℝ≥0 := ⟨u.1, a.coe_nonneg.trans u.2.1⟩
-  let θ (u : Set.Icc (a : ℝ) (b : ℝ)) : ℝ := (u.1 - a) / ((b : ℝ) - a)
+  let r (u : Set.Icc (a : ℝ) (b : ℝ)) : ℝ≥0 := ⟨u.val, a.coe_nonneg.trans u.property.1⟩
+  let θ (u : Set.Icc (a : ℝ) (b : ℝ)) : ℝ := (u.val - a) / ((b : ℝ) - a)
   let Z (u : Set.Icc (a : ℝ) (b : ℝ)) (w : 𝓦) :=
     w (r u) - w a - θ u * (w b - w a)
-  let P (v : ↥(Set.Iic a ∪ Set.Ici b)) (w : 𝓦) := w v.1
+  let P (v : ↥(Set.Iic a ∪ Set.Ici b)) (w : 𝓦) := w v.val
   -- Residuals and all exterior evaluations are finite linear images of Brownian evaluations.
   have hG : IsGaussianProcess (Sum.elim Z P) (W : Measure 𝓦) := by
     apply hW.isGaussianProcess.of_isGaussianProcess
@@ -68,8 +68,8 @@ private theorem indepFun_suffixNoise_exterior_zero (W : ProbabilityMeasure 𝓦)
             θ u * (z ⟨b, by simp⟩ - z ⟨a, by simp⟩)
           map_add' := by intros; dsimp; ring
           map_smul' := by intros; dsimp; ring }, fun _ => rfl⟩
-    · refine ⟨{v.1},
-        { toFun := fun z => z ⟨v.1, by simp⟩
+    · refine ⟨{v.val},
+        { toFun := fun z => z ⟨v.val, by simp⟩
           map_add' := by intros; rfl
           map_smul' := by intros; rfl }, fun _ => rfl⟩
   have hLp (t : ℝ≥0) := (hW.isGaussianProcess.hasGaussianLaw_eval t).memLp_two
@@ -83,17 +83,17 @@ private theorem indepFun_suffixNoise_exterior_zero (W : ProbabilityMeasure 𝓦)
       covariance_fun_sub_left (hLp _) (hLp _) (hLp _),
       covariance_fun_sub_left (hLp _) (hLp _) (hLp _)]
     simp only [hW.covariance_fun_eval]
-    rcases v.2 with hv | hv
-    · have hva : v.1 ≤ a := hv
-      have hvr : v.1 ≤ r u := hv.trans u.2.1
-      have hvb : v.1 ≤ b := hv.trans hab.le
+    rcases v.property with hv | hv
+    · have hva : v.val ≤ a := hv
+      have hvr : v.val ≤ r u := hv.trans u.property.1
+      have hvb : v.val ≤ b := hv.trans hab.le
       rw [min_eq_right hvr, min_eq_right hva, min_eq_right hvb]
       ring
-    · have hbv : b ≤ v.1 := hv
-      have hrv : r u ≤ v.1 := u.2.2.trans hv
-      have hav : a ≤ v.1 := hab.le.trans hv
+    · have hbv : b ≤ v.val := hv
+      have hrv : r u ≤ v.val := u.property.2.trans hv
+      have hav : a ≤ v.val := hab.le.trans hv
       rw [min_eq_left hrv, min_eq_left hav, min_eq_left hbv]
-      change u.1 - (a : ℝ) - θ u * ((b : ℝ) - a) = 0
+      change u.val - (a : ℝ) - θ u * ((b : ℝ) - a) = 0
       dsimp only [θ]
       rw [div_mul_cancel₀ _ (sub_pos.mpr (show (a : ℝ) < b from hab)).ne']
       ring
@@ -101,7 +101,7 @@ private theorem indepFun_suffixNoise_exterior_zero (W : ProbabilityMeasure 𝓦)
     (fun u => (((ContinuousMap.measurable_eval (r u)).sub (ContinuousMap.measurable_eval a)).sub
       (((ContinuousMap.measurable_eval b).sub (ContinuousMap.measurable_eval a)).const_mul
         (θ u))).aemeasurable)
-    (fun v => (ContinuousMap.measurable_eval v.1).aemeasurable) hcov
+    (fun v => (ContinuousMap.measurable_eval v.val).aemeasurable) hcov
   -- Evaluation sigma-fields generate the continuous-path sigma-fields, also on the unbounded
   -- exterior.
   apply indepFun_paths_of_eval
@@ -109,7 +109,7 @@ private theorem indepFun_suffixNoise_exterior_zero (W : ProbabilityMeasure 𝓦)
   · funext w u
     exact suffixNoise_apply hab w u
   · funext w v
-    exact zero_add (w v.1)
+    exact zero_add (w v.val)
 
 private theorem indepFun_suffixNoise_exterior (W : ProbabilityMeasure 𝓦)
     (hW : IsBrownianReal (fun u w => w u) (W : Measure 𝓦))
@@ -122,7 +122,7 @@ private theorem indepFun_suffixNoise_exterior (W : ProbabilityMeasure 𝓦)
       exteriorPath a b 0 = exteriorPath a b x := by
     funext w
     ext v
-    exact congrArg (x + ·) (zero_add (w v.1))
+    exact congrArg (x + ·) (zero_add (w v.val))
   simpa only [Function.id_comp, heq] using hi
 
 private noncomputable def exteriorAssemble {a b : ℝ≥0} (hab : a < b)
@@ -148,10 +148,10 @@ private theorem exteriorAssemble_eq_segment {a b : ℝ≥0} (hab : a < b)
       segmentPath a b x w := by
   ext u
   rw [exteriorAssemble, suffixAssemble_apply, suffixNoise_apply]
-  change w ⟨u.1, a.coe_nonneg.trans u.2.1⟩ - w a -
-      (u.1 - a) / ((b : ℝ) - a) * (w b - w a) + (x + w a) +
-        (u.1 - a) / ((b : ℝ) - a) * ((x + w b) - (x + w a)) =
-      x + w ⟨u.1, a.coe_nonneg.trans u.2.1⟩
+  change w ⟨u.val, a.coe_nonneg.trans u.property.1⟩ - w a -
+      (u.val - a) / ((b : ℝ) - a) * (w b - w a) + (x + w a) +
+        (u.val - a) / ((b : ℝ) - a) * ((x + w b) - (x + w a)) =
+      x + w ⟨u.val, a.coe_nonneg.trans u.property.1⟩
   ring
 
 private theorem map_exteriorAssemble (W : ProbabilityMeasure 𝓦)
@@ -180,9 +180,9 @@ theorem hasCondDistrib_segment_given_exterior (W : ProbabilityMeasure 𝓦)
     (hW : IsBrownianReal (fun t w => w t) W.toMeasure)
     (x : ℝ) {a b : ℝ≥0} (hab : a < b) :
     let O : 𝓦 → C(↥(Set.Iic a ∪ Set.Ici b), ℝ) :=
-      fun w => ⟨fun v => x + w v.1, by fun_prop⟩
+      fun w => ⟨fun v => x + w v.val, by fun_prop⟩
     let S : 𝓦 → C(Set.Icc (a : ℝ) (b : ℝ), ℝ) :=
-      fun w => ⟨fun u => x + w ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩
+      fun w => ⟨fun u => x + w ⟨u.val, a.coe_nonneg.trans u.property.1⟩, by fun_prop⟩
     ∃ K : Kernel C(↥(Set.Iic a ∪ Set.Ici b), ℝ) C(Set.Icc (a : ℝ) (b : ℝ), ℝ),
       IsMarkovKernel K ∧
       (∀ e, K e = (brownianBridgeLaw (show (a : ℝ) < b from hab)

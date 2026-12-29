@@ -100,7 +100,7 @@ theorem brownian_public_long_slice_local_modulus (b : ℝ) (hb : 0 < b) :
         (le_add_of_nonneg_right v.coe_nonneg)
       have he : (⟨A + (v : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right v.coe_nonneg)⟩ : ℝ≥0) = v
         := by
-        apply Subtype.ext
+        apply NNReal.eq
         simp
       rw [he] at h
       exact h

@@ -575,7 +575,7 @@ theorem tendsto_rescaledMelonTopBlockBridgeLaw {N k : ℕ}
     have he : Continuous (fun g : C(Icc (0 : ℝ) 1, ℝ) => g u) := by fun_prop
     exact he.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hr) (rescaledMelonTopRow hk i).1)
   have hd : Filter.Tendsto (fun m => (d (p m)).1) Filter.atTop (nhds (d q).1) :=
-    tendsto_subtype_rng.mpr ((continuous_snd.tendsto _ |>.comp hp).sub
+    NNReal.tendsto_coe.mp ((continuous_snd.tendsto _ |>.comp hp).sub
       (continuous_fst.tendsto _ |>.comp hp))
   obtain ⟨ho, hw⟩ := rescaledMelonTopBlock_readout_ordered hk X hX (relax q)
   by_cases hb : k < N + 1

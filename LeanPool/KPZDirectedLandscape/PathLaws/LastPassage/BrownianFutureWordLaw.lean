@@ -179,7 +179,7 @@ private theorem futureAdmissible_of_forward_gap {n : ℕ} (c : ℝ)
   obtain ⟨R, hR⟩ := eventually_atTop.mp
     (hg.eventually_ge_atTop (b - (f p c - f q c)))
   filter_upwards [eventually_ge_atTop (c + (R : ℝ))] with s hs
-  have hs0 : 0 ≤ s - c := by linarith [R.property]
+  have hs0 : 0 ≤ s - c := by linarith [R.val_nonneg]
   let r : ℝ≥0 := ⟨s - c, hs0⟩
   have hr : R ≤ r := show (R : ℝ) ≤ s - c by linarith
   have hh : b - (f p c - f q c) ≤ forwardIncrementHalfPath c (f p) r -
@@ -210,7 +210,7 @@ private theorem futureMin_forward_gap {n : ℕ} (c : ℝ)
         ring
     · rintro ⟨_, ⟨s, hs, rfl⟩, rfl⟩
       have hs' : c + (t : ℝ) ≤ s := hs
-      let r : ℝ≥0 := ⟨s - c, by linarith [t.property]⟩
+      let r : ℝ≥0 := ⟨s - c, by linarith [t.val_nonneg]⟩
       refine ⟨r, ?_, ?_⟩
       · change (t : ℝ) ≤ s - c
         linarith
@@ -350,7 +350,7 @@ theorem brownian_forward_word_slopes
   have ht' : max ((R : ℝ) + |c|) (|c| + 2 * K / ε) ≤ (t : ℝ) :=
     le_trans (Real.le_coe_toNNReal _) (show _ ≤ (t : ℝ) from ht)
   have htime : 0 ≤ c + (t : ℝ) := by
-    linarith [le_max_left ((R : ℝ) + |c|) (|c| + 2 * K / ε), neg_abs_le c, R.property]
+    linarith [le_max_left ((R : ℝ) + |c|) (|c| + 2 * K / ε), neg_abs_le c, R.val_nonneg]
   have htail := hR j (c + (t : ℝ)) (by
     rw [abs_of_nonneg htime]
     linarith [le_max_left ((R : ℝ) + |c|) (|c| + 2 * K / ε), neg_abs_le c])

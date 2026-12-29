@@ -389,7 +389,7 @@ private theorem prefix_law (n : ℕ+) (a : ℝ) (p : ℝ≥0)
     HasLaw (fun g => g 0 p - g 0 0 + a * (p : ℝ)) (gaussianReal (a * (p : ℝ)) p)
       (rectangleBrownianInputLaw n P) := by
   obtain ⟨_, _, hG, _⟩ := rectangle_input_law n P hB hind
-  have hv : nndist (p : ℝ) ((0 : ℝ≥0) : ℝ) = p := by
+  have hv : nnDist (p : ℝ) ((0 : ℝ≥0) : ℝ) = p := by
     apply NNReal.eq
     rw [coe_nnDist, Real.dist_eq, NNReal.coe_zero, sub_zero]
     exact abs_of_nonneg (NNReal.coe_nonneg p)

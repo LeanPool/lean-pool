@@ -53,12 +53,12 @@ theorem isTightMeasureSet_plane_of_square_restrictions
       obtain ⟨M, _, hM⟩ := (hA.image continuous_fst).isBounded.exists_pos_norm_le
       obtain ⟨N, _, hN⟩ := (hA.image continuous_snd).isBounded.exists_pos_norm_le
       obtain ⟨m, hm⟩ := exists_nat_gt (max M N)
-      have hsub (x : A) : |x.1.1| ≤ (m + 1 : ℕ) ∧ |x.1.2| ≤ (m + 1 : ℕ) := by
+      have hsub (x : A) : |x.val.1| ≤ (m + 1 : ℕ) ∧ |x.val.2| ≤ (m + 1 : ℕ) := by
         have hm' : (m : ℝ) ≤ (m + 1 : ℕ) := by exact_mod_cast Nat.le_succ m
-        exact ⟨(hM _ ⟨x.1, x.2, rfl⟩).trans ((le_max_left _ _).trans (hm.le.trans hm')),
-          (hN _ ⟨x.1, x.2, rfl⟩).trans ((le_max_right _ _).trans (hm.le.trans hm'))⟩
+        exact ⟨(hM _ ⟨x.val, x.property, rfl⟩).trans ((le_max_left _ _).trans (hm.le.trans hm')),
+          (hN _ ⟨x.val, x.property, rfl⟩).trans ((le_max_right _ _).trans (hm.le.trans hm'))⟩
       let j : C(A, W m × W m) :=
-        ⟨fun x => (⟨⟨x.1.1, trivial⟩, (hsub x).1⟩, ⟨⟨x.1.2, trivial⟩, (hsub x).2⟩),
+        ⟨fun x => (⟨⟨x.val.1, trivial⟩, (hsub x).1⟩, ⟨⟨x.val.2, trivial⟩, (hsub x).2⟩),
           ((continuous_fst.comp continuous_subtypeVal).subtype_mk _ |>.subtype_mk _).prodMk
             ((continuous_snd.comp continuous_subtypeVal).subtype_mk _ |>.subtype_mk _)⟩
       obtain ⟨g, _, hg⟩ := hw m

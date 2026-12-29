@@ -253,7 +253,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_bounded_multiplier (
     · simp [r, hj]
   let v (p : ℕ) : ℝ≥0 := ⟨1 - (r p) ^ 2, (sub_pos.mpr (hr p)).le⟩
   have hv (l : Fin k) : v l.val = (t l.succ - t l.castSucc) / t l.succ := by
-    apply Subtype.ext
+    apply NNReal.eq
     change 1 - (r l.val) ^ 2 = _
     rw [hr']
     exact (brownian_normalized_variance (ha l) (hab l)).symm

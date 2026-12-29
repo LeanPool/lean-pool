@@ -243,7 +243,7 @@ theorem is_two_sided_brownian_with_drift_iff_gaussian_provider
   · intro hB
     have hg : IsGaussianProcess (fun t ω => B ω t) P :=
       ⟨fun I => (is_two_sided_brownian_with_drift_finite_laws_provider P B d m hB
-        (fun i : I => i.1)).1⟩
+        (fun i : I => i.val)).1⟩
     refine ⟨hg, fun t => ?_, fun s t => ?_⟩
     · exact (is_two_sided_brownian_with_drift_finite_laws_provider P B d m hB
         (fun _ : Unit => t)).2.1 ()
@@ -259,11 +259,12 @@ theorem is_two_sided_brownian_with_drift_iff_gaussian_provider
     refine ⟨hd, isTwoSidedBrownianReal_iff_gaussian_provider.mpr ⟨?_, ?_, ?_⟩⟩
     · constructor
       intro I
-      have ht := has_gaussian_law_add_deterministic (hg.hasGaussianLaw I) (fun i : I => -(m * i.1))
+      have ht := has_gaussian_law_add_deterministic (hg.hasGaussianLaw I) (fun i : I => -(m *
+          i.val))
       convert ht.fun_smul (Real.sqrt d)⁻¹ using 1
       funext ω i
-      change (Real.sqrt d)⁻¹ * (B ω i.1 - m * i.1) =
-        (Real.sqrt d)⁻¹ * (B ω i.1 + -(m * i.1))
+      change (Real.sqrt d)⁻¹ * (B ω i.val - m * i.val) =
+        (Real.sqrt d)⁻¹ * (B ω i.val + -(m * i.val))
       rw [sub_eq_add_neg]
     · intro t
       change Integrable (fun ω => (Real.sqrt d)⁻¹ * (B ω t - m * t)) P ∧ _
@@ -275,7 +276,9 @@ theorem is_two_sided_brownian_with_drift_iff_gaussian_provider
       have he : (fun ω => X ω s * X ω t) =
           (fun ω => ((Real.sqrt d)⁻¹ * (Real.sqrt d)⁻¹) *
             ((B ω s - m * s) * (B ω t - m * t))) := by
-        funext ω; dsimp [X, linearDriftPath]; ring
+        funext ω
+        change ((Real.sqrt d)⁻¹ * (B ω s - m * s)) * ((Real.sqrt d)⁻¹ * (B ω t - m * t)) = _
+        ring
       change Integrable (fun ω => X ω s * X ω t) P ∧ _
       rw [he]
       refine ⟨(hc s t).1.const_mul _, ?_⟩
@@ -445,22 +448,23 @@ theorem is_gaussian_process_joint_of_independent_paths
   classical
   constructor
   intro I
-  let t : I → ℝ := fun i => Sum.elim id id i.1
+  let t : I → ℝ := fun i => Sum.elim id id i.val
   let e : C(ℝ, ℝ) → I → ℝ := fun w i => w (t i)
   have hm : Measurable e := Measurable.of_eval fun _ => ContinuousMap.measurable_eval _
   have hj := (hInd.comp hm hm).hasGaussianLaw
     (has_gaussian_law_finite_family hB t) (has_gaussian_law_finite_family hY t)
   let L : ((I → ℝ) × (I → ℝ)) →L[ℝ] (I → ℝ) :=
-    { toFun f i := match i.1 with | .inl _ => f.1 i | .inr _ => f.2 i
-      map_add' f g := by ext i; simp only [Prod.fst_add, Prod.snd_add, Pi.add_apply]; cases i.1 <;>
+    { toFun f i := match i.val with | .inl _ => f.1 i | .inr _ => f.2 i
+      map_add' f g := by ext i; simp only [Prod.fst_add, Prod.snd_add,
+          Pi.add_apply]; cases i.val <;>
         rfl
       map_smul' c f := by ext i; simp only [Prod.smul_fst, Prod.smul_snd, Pi.smul_apply,
-        RingHom.id_apply]; cases i.1 <;> rfl
-      cont := continuous_pi fun i => by cases i.1 <;> fun_prop }
+        RingHom.id_apply]; cases i.val <;> rfl
+      cont := continuous_pi fun i => by cases i.val <;> fun_prop }
   convert hj.map L using 1
   funext ω i
   dsimp [L, t]
-  cases i.1 <;> simp only [Sum.elim_inl, Sum.elim_inr, id_eq]
+  cases i.val <;> simp only [Sum.elim_inl, Sum.elim_inr, id_eq]
 
 /-- Linear combinations of a jointly Gaussian pair of path families remain
 Gaussian; the linear algebra step of H A.1. -/
@@ -561,7 +565,7 @@ theorem polynomialBrownianEnvelope_le_of_dyadic
       exact hb.trans (by nlinarith only [Real.rpow_nonneg (abs_nonneg t) (θ : ℝ), hv])
     · obtain ⟨k, hk, hk'⟩ := exists_nat_pow_near (le_of_not_gt ht) (by norm_num : (1 : ℝ) < 2)
       have hb := h i k t hk'.le
-      have hθ : 0 ≤ (θ : ℝ) := (by norm_num : (0 : ℝ) ≤ 1/2).trans θ.2.1.le
+      have hθ : 0 ≤ (θ : ℝ) := (by norm_num : (0 : ℝ) ≤ 1/2).trans θ.property.1.le
       have hp := Real.rpow_le_rpow (by positivity : (0 : ℝ) ≤ 2 ^ k) hk hθ
       exact hb.trans ((mul_le_mul_of_nonneg_left hp hv).trans
         (by nlinarith only [hv]))
@@ -581,12 +585,12 @@ theorem brownian_drift_of_identDistrib
   obtain ⟨hg, hm, hc⟩ := (is_two_sided_brownian_with_drift_iff_gaussian_provider P B d m hB.1).mp hB
   apply (is_two_sided_brownian_with_drift_iff_gaussian_provider Q B' d m hB.1).mpr
   refine ⟨⟨fun I => ?_⟩, fun t => ?_, fun s t => ?_⟩
-  · have he := hi.comp (u := fun w : C(ℝ, ℝ) => fun i : I => w i.1)
+  · have he := hi.comp (u := fun w : C(ℝ, ℝ) => fun i : I => w i.val)
       (Measurable.of_eval fun _ => ContinuousMap.measurable_eval _)
     refine ⟨he.aemeasurable_snd, ?_⟩
     have hmap := he.map_eq
-    change P.map (fun ω (i : I) => B ω i.1) = Q.map (fun ω (i : I) => B' ω i.1) at hmap
-    change IsGaussian (Q.map (fun ω (i : I) => B' ω i.1))
+    change P.map (fun ω (i : I) => B ω i.val) = Q.map (fun ω (i : I) => B' ω i.val) at hmap
+    change IsGaussian (Q.map (fun ω (i : I) => B' ω i.val))
     rw [← hmap]
     exact (hg.hasGaussianLaw I).isGaussian_map
   · have he := hi.comp (ContinuousMap.measurable_eval t)

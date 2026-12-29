@@ -85,7 +85,7 @@ noncomputable def bridgeInverseTime {T : ℝ} :
     (((continuous_subtypeVal.comp continuous_subtypeVal : Continuous (fun s : {s : Set.Icc (0 : ℝ)
       T // (s : ℝ) < T} => (s.1 : ℝ))).div
       (continuous_const.sub (continuous_subtypeVal.comp continuous_subtypeVal))
-      (fun s => ne_of_gt (sub_pos.mpr s.2))).subtype_mk _)⟩
+      (fun s => ne_of_gt (sub_pos.mpr s.2))).nnRealMk _)⟩
 
 /-- Before the terminal time, the inverse clock followed by the forward clock
 is the identity, by the DOV §2 time-change formula. -/

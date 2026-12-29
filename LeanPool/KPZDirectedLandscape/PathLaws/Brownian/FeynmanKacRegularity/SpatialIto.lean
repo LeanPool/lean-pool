@@ -171,7 +171,7 @@ theorem brownian_spatial_ito_of_exp_bound {ι : Type*} [Fintype ι] [DecidableEq
       rw [mul_pow]
       have hexp : Real.exp ((2 * a) * R w) = Real.exp (a * R w) ^ 2 := by
         rw [mul_assoc]
-        exact Real.exp_natCast_mul (a * R w) 2
+        exact Real.exp_natCast_mul 2 (a * R w)
       rw [hexp]
     simp_rw [he]
     exact (exp_prefix_norm_integrable hB (2 * a) (mul_nonneg (by norm_num) ha)).const_mul _

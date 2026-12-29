@@ -95,16 +95,16 @@ theorem brownian_reverse_melon_law {Ω : Type*} [MeasurableSpace Ω]
     (B : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ) (z : ℝ) :
     μ.map (fun ω => pitmanCanonicalAction (fun i =>
-      (reversedIncrementPath z (B i.rev ω)).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)) =
+      (reversedIncrementPath z (B i.rev ω)).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)) =
     μ.map (fun ω => pitmanCanonicalAction (fun i =>
-      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)) := by
+      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)) := by
   let R : (Fin (n + 1) → C(ℝ, ℝ)) → (Fin (n + 1) → NonnegativePath) :=
-    fun f i => (f i).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩
+    fun f i => (f i).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩
   have hR : Continuous R := by
     apply continuous_pi
     intro i
     have hc : Continuous (fun f : C(ℝ, ℝ) =>
-        (f.comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩ : NonnegativePath)) :=
+        (f.comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩ : NonnegativePath)) :=
       ContinuousMap.continuous_precomp _
     exact hc.comp (continuous_apply i)
   have hF : AEMeasurable (fun ω i => B i ω) μ := AEMeasurable.of_eval
@@ -131,12 +131,12 @@ theorem brownian_reverse_melon_backwardFirstPassage_law
     μ.map (fun ω => backwardFirstPassage (k := k)
       (fun i => ((pitmanCanonicalAction (fun j =>
         (reversedIncrementPath z (B j.rev ω)).comp
-          ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩))
+          ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩))
             ⟨i.val, i.isLt.trans_le (by omega)⟩).comp
               ⟨Real.toNNReal, continuous_real_toNNReal⟩) xy) =
     μ.map (fun ω => backwardFirstPassage (k := k)
       (fun i => ((pitmanCanonicalAction (fun j =>
-        (B j ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩))
+        (B j ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩))
             ⟨i.val, i.isLt.trans_le (by omega)⟩).comp
               ⟨Real.toNNReal, continuous_real_toNNReal⟩) xy) := by
   let T : (Fin (n + 1) → NonnegativePath) → RowProfiles k := fun f i =>
@@ -152,21 +152,21 @@ theorem brownian_reverse_melon_backwardFirstPassage_law
   have hV : Measurable V :=
     (continuous_backwardFirstPassage.comp (hT.prodMk continuous_const)).measurable
   have hF : AEMeasurable (fun ω => pitmanCanonicalAction (fun i =>
-      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)) μ := by
+      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)) μ := by
     apply continuous_pitmanCanonicalAction.measurable.comp_aemeasurable
     apply AEMeasurable.of_eval
     intro i
     exact (ContinuousMap.continuous_precomp
-      (⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩ : C(ℝ≥0, ℝ))).measurable.comp_aemeasurable
+      (⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩ : C(ℝ≥0, ℝ))).measurable.comp_aemeasurable
         (hB i).aemeasurable_and_zero_provider.1
   have hG : AEMeasurable (fun ω => pitmanCanonicalAction (fun i =>
       (reversedIncrementPath z (B i.rev ω)).comp
-        ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)) μ := by
+        ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)) μ := by
     apply continuous_pitmanCanonicalAction.measurable.comp_aemeasurable
     apply AEMeasurable.of_eval
     intro i
     exact (ContinuousMap.continuous_precomp
-      (⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩ : C(ℝ≥0, ℝ))).measurable.comp_aemeasurable
+      (⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩ : C(ℝ≥0, ℝ))).measurable.comp_aemeasurable
         ((continuous_reversedIncrementPath z).measurable.comp_aemeasurable
           (hB i.rev).aemeasurable_and_zero_provider.1)
   -- Map the common melon law through the actual continuous readout.
@@ -186,16 +186,16 @@ theorem brownian_melon_reverse_firstPassage_ae
     ∀ᵐ ω ∂μ,
       lastPassage (k := n - k)
         (fun j => ((pitmanCanonicalAction (fun i =>
-          (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩))
+          (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩))
             (⟨j.val, by omega⟩ : Fin (n + 1)).rev).comp
               ⟨Real.toNNReal, continuous_real_toNNReal⟩)
         ⟨(x, (z : ℝ)), hxz.le⟩ =
       pitmanCanonicalAction (fun i =>
-        (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩) ⟨k, by omega⟩ z -
+        (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩) ⟨k, by omega⟩ z -
       backwardFirstPassage (k := k)
         (fun i => ((pitmanCanonicalAction (fun j =>
           (let p : NonnegativePath := (B j.rev ω).comp
-            ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩
+            ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩
            ⟨fun s => p z - p (z - s),
              continuous_const.sub (p.continuous.comp (continuous_const.sub continuous_id))⟩)))
               ⟨i.val, i.isLt.trans_le (by omega)⟩).comp
@@ -207,7 +207,7 @@ theorem brownian_melon_reverse_firstPassage_ae
   filter_upwards [hz] with ω hzero
   -- Restriction and reversal identify the inputs of the deterministic identity.
   let f : Fin (n + 1) → NonnegativePath := fun i =>
-    (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩
+    (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩
   have h := ordered_melon_reverse_firstPassage n k hk x z hx hxz f
   have hf : (fun i => (⟨fun s => f i s - f i 0,
       (f i).continuous.sub continuous_const⟩ : NonnegativePath)) = f := by
@@ -223,11 +223,11 @@ private theorem backwardFirstPassage_reflected_prefix {n k : ℕ} (hk : k ≤ n)
     (b : Fin (n + 1) → C(ℝ, ℝ)) (z : ℝ≥0) (xy : TimeInterval)
     (hl : 0 ≤ xy.val.1) (hr : xy.val.2 ≤ (z : ℝ)) :
     let r : Fin (n + 1) → NonnegativePath := fun j =>
-      let p : NonnegativePath := (b j.rev).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩
+      let p : NonnegativePath := (b j.rev).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩
       ⟨fun s => p z - p (z - s),
         continuous_const.sub (p.continuous.comp (continuous_const.sub continuous_id))⟩
     let R : Fin (n + 1) → NonnegativePath := fun j =>
-      (reversedIncrementPath z (b j.rev)).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩
+      (reversedIncrementPath z (b j.rev)).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩
     backwardFirstPassage (k := k) (fun i =>
       (pitmanCanonicalAction r ⟨i.val, by omega⟩).comp
         ⟨Real.toNNReal, continuous_real_toNNReal⟩) xy =
@@ -283,7 +283,7 @@ theorem rescaledBrownian_melon_reverse_firstPassage_law
       rescaledMelonTime ⟨n + 1, by omega⟩ z) :
     let N : ℕ+ := ⟨n + 1, by omega⟩
     let M := fun ω => pitmanCanonicalAction (fun i =>
-      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)
+      (B i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)
     let u := 2 * x * (n + 1 : ℝ) ^ (-(1 / 3 : ℝ))
     let v := rescaledMelonTime N z
     μ.map (fun ω => rescaledMelonScale N *
@@ -312,7 +312,7 @@ theorem rescaledBrownian_melon_reverse_firstPassage_law
     (M ω ⟨i.val, by omega⟩).comp ⟨Real.toNNReal, continuous_real_toNNReal⟩
   let G : Ω → RowProfiles k := fun ω i =>
     (pitmanCanonicalAction (fun j =>
-      (reversedIncrementPath v (B j.rev ω)).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)
+      (reversedIncrementPath v (B j.rev ω)).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)
       ⟨i.val, by omega⟩).comp ⟨Real.toNNReal, continuous_real_toNNReal⟩
   let C := fun y : ℝ => 2 * x * (n + 1 : ℝ) ^ (1 / 3 : ℝ) - p * y
   -- Apply the deterministic reverse identity and identify the reflected readout
@@ -346,14 +346,14 @@ theorem rescaledBrownian_melon_reverse_firstPassage_law
   change μ.map (fun ω => backwardFirstPassage (G ω) J) =
     μ.map (fun ω => backwardFirstPassage (F ω) J) at hraw
   have hinput : AEMeasurable (fun ω i => (B i ω).comp
-      (⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩ : C(ℝ≥0, ℝ))) μ := by
+      (⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩ : C(ℝ≥0, ℝ))) μ := by
     apply AEMeasurable.of_eval
     intro i
     exact (ContinuousMap.continuous_precomp _).measurable.comp_aemeasurable
       (hB i).aemeasurable_and_zero_provider.1
   have hrevInput : AEMeasurable (fun ω (i : Fin (n + 1)) =>
       (reversedIncrementPath v (B i.rev ω)).comp
-        (⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩ : C(ℝ≥0, ℝ))) μ := by
+        (⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩ : C(ℝ≥0, ℝ))) μ := by
     apply AEMeasurable.of_eval
     intro i
     exact (ContinuousMap.continuous_precomp _).measurable.comp_aemeasurable

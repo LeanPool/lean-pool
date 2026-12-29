@@ -86,7 +86,7 @@ noncomputable def normalizedIntegral (p : ℕ) (f : C(ℝ≥0, ℝ)) :
 /-- The entrance-normalizing integral in O'Connell `gmy` varies continuously
 with the continuous remainder path. -/
 theorem continuous_normalizedIntegral (p : ℕ) :
-    Continuous (fun f : C(ℝ≥0, ℝ) => (normalizedIntegral p f).1) := by
+    Continuous (fun f : C(ℝ≥0, ℝ) => (normalizedIntegral p f).val) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   have hc : Continuous (fun q : (C(ℝ≥0, ℝ) × ℝ≥0) × ℝ =>
       (q.2.toNNReal : ℝ) ^ p * Real.exp (q.1.1 (q.1.2 * q.2.toNNReal))) := by
@@ -98,91 +98,91 @@ theorem continuous_normalizedIntegral (p : ℕ) :
 /-- Integrating a continuous real-line function on positive times in O'Connell
 `gmy` agrees with its ordinary interval integral. -/
 theorem positiveTime_integral (F : C(ℝ, ℝ)) (t : PositiveTime) :
-    IntegrableOn (fun s : PositiveTime => F s.1) (Iic t)
+    IntegrableOn (fun s : PositiveTime => F s.val) (Iic t)
       (volume.comap (Subtype.val : PositiveTime → ℝ)) ∧
-    (∫ s in Iic t, F s.1 ∂(volume.comap (Subtype.val : PositiveTime → ℝ))) =
-      ∫ s in (0 : ℝ)..t.1, F s := by
-  have hpre : (Subtype.val : PositiveTime → ℝ) ⁻¹' Ioc 0 t.1 = Iic t := by
+    (∫ s in Iic t, F s.val ∂(volume.comap (Subtype.val : PositiveTime → ℝ))) =
+      ∫ s in (0 : ℝ)..t.val, F s := by
+  have hpre : (Subtype.val : PositiveTime → ℝ) ⁻¹' Ioc 0 t.val = Iic t := by
     ext x
     simp only [mem_preimage, mem_Ioc, mem_Iic]
-    exact and_iff_right x.2
-  have hsub : Ioc 0 t.1 ⊆ Set.range (Subtype.val : PositiveTime → ℝ) := by
+    exact and_iff_right x.property
+  have hsub : Ioc 0 t.val ⊆ Set.range (Subtype.val : PositiveTime → ℝ) := by
     intro x hx
     exact ⟨⟨x, hx.1⟩, rfl⟩
   have hi := (MeasurableEmbedding.subtypeVal measurableSet_Ioi).integrableOn_iff_comap
     (f := fun x : ℝ => F x) (μ := volume) hsub
   refine ⟨?_, ?_⟩
   · rw [← hpre]
-    exact hi.mp (F.continuous.intervalIntegrable 0 t.1).1
+    exact hi.mp (F.continuous.intervalIntegrable 0 t.val).1
   · rw [← integral_indicator measurableSet_Iic]
-    let H : ℝ → ℝ := (Iic t.1).indicator F
-    have heq : (Iic t).indicator (fun s : PositiveTime => F s.1) =
-        fun s : PositiveTime => H s.1 := by
+    let H : ℝ → ℝ := (Iic t.val).indicator F
+    have heq : (Iic t).indicator (fun s : PositiveTime => F s.val) =
+        fun s : PositiveTime => H s.val := by
       funext x
-      change (if x.1 ≤ t.1 then F x.1 else 0) = (if x.1 ≤ t.1 then F x.1 else 0)
+      change (if x.val ≤ t.val then F x.val else 0) = (if x.val ≤ t.val then F x.val else 0)
       rfl
     rw [heq, integral_subtype_comap measurableSet_Ioi H]
     rw [setIntegral_indicator measurableSet_Iic]
-    have hs : Ioi (0 : ℝ) ∩ Iic t.1 = Ioc 0 t.1 := by ext x; rfl
-    rw [hs, intervalIntegral.integral_of_le t.2.le]
+    have hs : Ioi (0 : ℝ) ∩ Iic t.val = Ioc 0 t.val := by ext x; rfl
+    rw [hs, intervalIntegral.integral_of_le t.property.le]
 
 /-- The power-weighted entrance integral in O'Connell `gmy` factors into a
 positive power of time and a strictly positive continuous normalization. -/
 theorem power_integral_normalization (p : ℕ) (f : C(ℝ≥0, ℝ)) (t : PositiveTime) :
-    IntegrableOn (fun s : PositiveTime => s.1 ^ p * Real.exp (f s.1.toNNReal))
+    IntegrableOn (fun s : PositiveTime => s.val ^ p * Real.exp (f s.val.toNNReal))
       (Iic t) (volume.comap (Subtype.val : PositiveTime → ℝ)) ∧
-    0 < (∫ s in Iic t, s.1 ^ p * Real.exp (f s.1.toNNReal)
+    0 < (∫ s in Iic t, s.val ^ p * Real.exp (f s.val.toNNReal)
       ∂(volume.comap (Subtype.val : PositiveTime → ℝ))) ∧
-    (∫ s in Iic t, s.1 ^ p * Real.exp (f s.1.toNNReal)
+    (∫ s in Iic t, s.val ^ p * Real.exp (f s.val.toNNReal)
       ∂(volume.comap (Subtype.val : PositiveTime → ℝ))) =
-        t.1 ^ (p + 1) * (normalizedIntegral p f).1 t.1.toNNReal := by
+        t.val ^ (p + 1) * (normalizedIntegral p f).val t.val.toNNReal := by
   let F : C(ℝ, ℝ) := ⟨fun s => (s.toNNReal : ℝ) ^ p * Real.exp (f s.toNNReal),
     by fun_prop⟩
-  have heq : (fun s : PositiveTime => F s.1) =
-      fun s : PositiveTime => s.1 ^ p * Real.exp (f s.1.toNNReal) := by
+  have heq : (fun s : PositiveTime => F s.val) =
+      fun s : PositiveTime => s.val ^ p * Real.exp (f s.val.toNNReal) := by
     funext s
-    simp only [F, ContinuousMap.coe_mk, Real.coe_toNNReal _ s.2.le]
+    simp only [F, ContinuousMap.coe_mk, Real.coe_toNNReal _ s.property.le]
   obtain ⟨hi, hI⟩ := positiveTime_integral F t
   rw [heq] at hi hI
-  have hscale : (∫ s in (0 : ℝ)..t.1, F s) =
-      t.1 ^ (p + 1) * (normalizedIntegral p f).1 t.1.toNNReal := by
+  have hscale : (∫ s in (0 : ℝ)..t.val, F s) =
+      t.val ^ (p + 1) * (normalizedIntegral p f).val t.val.toNNReal := by
     have hchange := intervalIntegral.smul_integral_comp_mul_left (a := 0) (b := 1)
-      (fun s : ℝ => F s) t.1
+      (fun s : ℝ => F s) t.val
     simp only [smul_eq_mul, mul_zero, mul_one] at hchange
     rw [← hchange]
-    have he : (fun u : ℝ => F (t.1 * u)) = fun u : ℝ =>
-        t.1 ^ p * ((u.toNNReal : ℝ) ^ p *
-          Real.exp (f (t.1.toNNReal * u.toNNReal))) := by
+    have he : (fun u : ℝ => F (t.val * u)) = fun u : ℝ =>
+        t.val ^ p * ((u.toNNReal : ℝ) ^ p *
+          Real.exp (f (t.val.toNNReal * u.toNNReal))) := by
       funext u
-      simp only [F, ContinuousMap.coe_mk, Real.toNNReal_mul t.2.le,
-        NNReal.coe_mul, Real.coe_toNNReal _ t.2.le, mul_pow]
+      simp only [F, ContinuousMap.coe_mk, Real.toNNReal_mul t.property.le,
+        NNReal.coe_mul, Real.coe_toNNReal _ t.property.le, mul_pow]
       ring
     rw [he, intervalIntegral.integral_const_mul,
-      ← ((normalizedIntegral p f).2 t.1.toNNReal).2.2]
+      ← ((normalizedIntegral p f).property t.val.toNNReal).2.2]
     rw [pow_succ]
     ring
   refine ⟨hi, ?_, hI.trans hscale⟩
   rw [hI, hscale]
-  exact mul_pos (pow_pos t.2 _) ((normalizedIntegral p f).2 _).2.1
+  exact mul_pos (pow_pos t.property _) ((normalizedIntegral p f).property _).2.1
 
 /-- Continuous remainders plus their logarithmic entrance exponents describe
 the intermediate curves in O'Connell `gmy`. -/
 noncomputable def logLift (N : ℕ) (c : Fin (N + 1) → ℤ) (f : InputPaths N) :
     EnsemblePaths N := fun j =>
-  ⟨fun t => (c j : ℝ) * Real.log t.1 + f j t.1.toNNReal, by
+  ⟨fun t => (c j : ℝ) * Real.log t.val + f j t.val.toNNReal, by
     apply Continuous.add
-    · exact continuous_const.mul (continuous_subtypeVal.log (fun t => t.2.ne'))
+    · exact continuous_const.mul (continuous_subtypeVal.log (fun t => t.property.ne'))
     · fun_prop⟩
 
 /-- The continuous remainder update for one elementary transform in O'Connell
 `gmy`, normalized by the power of time at that step. -/
 noncomputable def regularizedStep (N : ℕ) (i : Fin N) (f : InputPaths N) :
     InputPaths N :=
-  let J := normalizedIntegral i.1 (f i.succ - f i.castSucc)
-  fun j => ⟨fun t => f j t + Real.log (J.1 t) *
+  let J := normalizedIntegral i.val (f i.succ - f i.castSucc)
+  fun j => ⟨fun t => f j t + Real.log (J.val t) *
     ((Pi.single i.castSucc 1 : Fin (N + 1) → ℝ) j -
       (Pi.single i.succ 1 : Fin (N + 1) → ℝ) j), by
-      exact (f j).continuous.add ((J.1.continuous.log (fun t => (J.2 t).2.1.ne')).mul
+      exact (f j).continuous.add ((J.val.continuous.log (fun t => (J.property t).2.1.ne')).mul
         continuous_const)⟩
 
 /-- The normalized elementary update in O'Connell `gmy` is continuous on its
@@ -194,54 +194,54 @@ theorem continuous_regularizedStep (N : ℕ) (i : Fin N) :
   apply ContinuousMap.continuous_of_continuous_uncurry
   have hdiff : Continuous (fun f : InputPaths N => f i.succ - f i.castSucc) :=
     (continuous_apply i.succ).sub (continuous_apply i.castSucc)
-  have hJ := (continuous_normalizedIntegral i.1).comp hdiff
+  have hJ := (continuous_normalizedIntegral i.val).comp hdiff
   have he : Continuous (fun q : InputPaths N × ℝ≥0 =>
-      (normalizedIntegral i.1 (q.1 i.succ - q.1 i.castSucc)).1 q.2) :=
+      (normalizedIntegral i.val (q.1 i.succ - q.1 i.castSucc)).val q.2) :=
     continuous_eval.comp ((hJ.comp continuous_fst).prodMk continuous_snd)
   exact (continuous_eval.comp
     (((continuous_apply j).comp continuous_fst).prodMk continuous_snd)).add
-      ((he.log (fun q => ((normalizedIntegral i.1
-        (q.1 i.succ - q.1 i.castSucc)).2 q.2).2.1.ne')).mul continuous_const)
+      ((he.log (fun q => ((normalizedIntegral i.val
+        (q.1 i.succ - q.1 i.castSucc)).property q.2).2.1.ne')).mul continuous_const)
 
 /-- A nonnegative entrance exponent permits the elementary integral in
 O'Connell `gmy`, and its normalized remainder is the continuous update. -/
 theorem regularizedStep_spec (N : ℕ) (i : Fin N) (c : Fin (N + 1) → ℤ)
-    (f : InputPaths N) (hgap : c i.succ - c i.castSucc = (i.1 : ℤ)) :
+    (f : InputPaths N) (hgap : c i.succ - c i.castSucc = (i.val : ℤ)) :
     elementaryTransform N i (logLift N c f)
-      (logLift N (fun j => c j + (i.1 + 1 : ℤ) *
+      (logLift N (fun j => c j + (i.val + 1 : ℤ) *
         ((Pi.single i.castSucc 1 : Fin (N + 1) → ℤ) j -
           (Pi.single i.succ 1 : Fin (N + 1) → ℤ) j)) (regularizedStep N i f)) := by
   have heq : (fun s : PositiveTime =>
       Real.exp (logLift N c f i.succ s - logLift N c f i.castSucc s)) =
-      fun s : PositiveTime => s.1 ^ i.1 *
-        Real.exp ((f i.succ - f i.castSucc) s.1.toNNReal) := by
+      fun s : PositiveTime => s.val ^ i.val *
+        Real.exp ((f i.succ - f i.castSucc) s.val.toNNReal) := by
     funext s
-    have hg : (c i.succ : ℝ) - (c i.castSucc : ℝ) = (i.1 : ℝ) := by
+    have hg : (c i.succ : ℝ) - (c i.castSucc : ℝ) = (i.val : ℝ) := by
       exact_mod_cast hgap
-    change Real.exp ((c i.succ : ℝ) * Real.log s.1 + f i.succ s.1.toNNReal -
-      ((c i.castSucc : ℝ) * Real.log s.1 + f i.castSucc s.1.toNNReal)) = _
-    rw [show (c i.succ : ℝ) * Real.log s.1 + f i.succ s.1.toNNReal -
-        ((c i.castSucc : ℝ) * Real.log s.1 + f i.castSucc s.1.toNNReal) =
-        (i.1 : ℝ) * Real.log s.1 +
-          (f i.succ s.1.toNNReal - f i.castSucc s.1.toNNReal) by
+    change Real.exp ((c i.succ : ℝ) * Real.log s.val + f i.succ s.val.toNNReal -
+      ((c i.castSucc : ℝ) * Real.log s.val + f i.castSucc s.val.toNNReal)) = _
+    rw [show (c i.succ : ℝ) * Real.log s.val + f i.succ s.val.toNNReal -
+        ((c i.castSucc : ℝ) * Real.log s.val + f i.castSucc s.val.toNNReal) =
+        (i.val : ℝ) * Real.log s.val +
+          (f i.succ s.val.toNNReal - f i.castSucc s.val.toNNReal) by
       rw [← hg]; ring]
-    rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log s.2]
+    rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log s.property]
     rfl
   intro t
-  have ht : (0 : ℝ) < t.1 := t.2
-  obtain ⟨hi, hp, hv⟩ := power_integral_normalization i.1 (f i.succ - f i.castSucc) t
+  have ht : (0 : ℝ) < t.val := t.property
+  obtain ⟨hi, hp, hv⟩ := power_integral_normalization i.val (f i.succ - f i.castSucc) t
   rw [heq]
   refine ⟨hi, hp, fun j => ?_⟩
-  have hl : Real.log (∫ s in Iic t, s.1 ^ i.1 *
-      Real.exp ((f i.succ - f i.castSucc) s.1.toNNReal)
+  have hl : Real.log (∫ s in Iic t, s.val ^ i.val *
+      Real.exp ((f i.succ - f i.castSucc) s.val.toNNReal)
       ∂(volume.comap (Subtype.val : PositiveTime → ℝ))) =
-      (i.1 + 1 : ℝ) * Real.log t.1 +
-        Real.log ((normalizedIntegral i.1 (f i.succ - f i.castSucc)).1 t.1.toNNReal) := by
+      (i.val + 1 : ℝ) * Real.log t.val +
+        Real.log ((normalizedIntegral i.val (f i.succ - f i.castSucc)).val t.val.toNNReal) := by
     rw [hv]
-    have hpow : t.1 ^ (i.1 + 1) ≠ 0 := (pow_pos ht _).ne'
-    have hJ : (normalizedIntegral i.1 (f i.succ - f i.castSucc)).1
-        t.1.toNNReal ≠ 0 :=
-      ((normalizedIntegral i.1 (f i.succ - f i.castSucc)).2 _).2.1.ne'
+    have hpow : t.val ^ (i.val + 1) ≠ 0 := (pow_pos ht _).ne'
+    have hJ : (normalizedIntegral i.val (f i.succ - f i.castSucc)).val
+        t.val.toNNReal ≠ 0 :=
+      ((normalizedIntegral i.val (f i.succ - f i.castSucc)).property _).2.1.ne'
     rw [Real.log_mul hpow hJ, Real.log_pow]
     push_cast
     rfl
@@ -258,30 +258,30 @@ theorem continuous_logLift (N : ℕ) (c : Fin (N + 1) → ℤ) :
   intro j
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun q : InputPaths N × PositiveTime =>
-    (c j : ℝ) * Real.log q.2.1 + q.1 j q.2.1.toNNReal)
+    (c j : ℝ) * Real.log q.2.val + q.1 j q.2.val.toNNReal)
   apply Continuous.add
   · exact continuous_const.mul
-      ((continuous_subtypeVal.comp continuous_snd).log (fun q => q.2.2.ne'))
+      ((continuous_subtypeVal.comp continuous_snd).log (fun q => q.2.property.ne'))
   · exact continuous_eval.comp
       (((continuous_apply j).comp continuous_fst).prodMk (by fun_prop))
 
 /-- The continuous remainder representation in O'Connell `gmy` gives a uniform
 quantitative logarithmic entrance bound on all curves up to time one. -/
 theorem logLift_entrance_bound (N : ℕ) (c : Fin (N + 1) → ℤ) (f : InputPaths N) :
-    ∃ C : ℝ, ∀ (j : Fin (N + 1)) (t : PositiveTime), t.1 ≤ 1 →
-      |logLift N c f j t - (c j : ℝ) * Real.log t.1| ≤ C := by
+    ∃ C : ℝ, ∀ (j : Fin (N + 1)) (t : PositiveTime), t.val ≤ 1 →
+      |logLift N c f j t - (c j : ℝ) * Real.log t.val| ≤ C := by
   have hc : Continuous (fun q : Fin (N + 1) × ℝ≥0 => f q.1 q.2) :=
     continuous_eval.comp
       (((continuous_of_discreteTopology : Continuous f).comp continuous_fst).prodMk continuous_snd)
   obtain ⟨C, hC⟩ := (isCompact_univ.prod (isCompact_Icc (a := (0 : ℝ≥0)) (b := 1))).bddAbove_image
     hc.abs.continuousOn
   refine ⟨C, fun j t ht => ?_⟩
-  change |(c j : ℝ) * Real.log t.1 + f j t.1.toNNReal -
-    (c j : ℝ) * Real.log t.1| ≤ C
+  change |(c j : ℝ) * Real.log t.val + f j t.val.toNNReal -
+    (c j : ℝ) * Real.log t.val| ≤ C
   rw [add_sub_cancel_left]
   apply hC
-  refine ⟨(j, t.1.toNNReal), ⟨mem_univ _, ⟨bot_le, ?_⟩⟩, rfl⟩
-  rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ t.2.le]
+  refine ⟨(j, t.val.toNNReal), ⟨mem_univ _, ⟨bot_le, ?_⟩⟩, rfl⟩
+  rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ t.property.le]
   exact ht
 
 end PathLaws.Polymer.OCY

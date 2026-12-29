@@ -29,23 +29,23 @@ variable (hc : ∀ i, IsClosed (S i)) (hu : ⋃ i, S i = univ)
 
 /-- The finite closed-cover lift used in DOV Definition D:bridge-rep. -/
 def closedGlue (f : {f : ∀ i, C(S i, ℝ) // PathLaws.Compatible S f}) : C(X, ℝ) :=
-  ⟨Set.liftCover S (fun i => f.1 i) f.2 hu, by
+  ⟨Set.liftCover S (fun i => f.val i) f.property hu, by
     -- Closed pasting applies because a finite cover is locally finite.
     apply (locallyFinite_of_finite S).continuous hu hc
     intro i
     rw [continuousOn_iff_continuous_domRestrict]
-    have he : (fun x : S i => Set.liftCover S (fun i => f.1 i) f.2 hu x) = f.1 i := by
+    have he : (fun x : S i => Set.liftCover S (fun i => f.val i) f.property hu x) = f.val i := by
       funext x
       exact Set.liftCover_coe x
-    change Continuous (fun x : S i => Set.liftCover S (fun i => f.1 i) f.2 hu x)
+    change Continuous (fun x : S i => Set.liftCover S (fun i => f.val i) f.property hu x)
     rw [he]
-    exact (f.1 i).continuous⟩
+    exact (f.val i).continuous⟩
 
 /-- The DOV Definition D:bridge-rep closed-cover lift recovers each cell path. -/
 theorem closedGlue_apply (f : {f : ∀ i, C(S i, ℝ) // PathLaws.Compatible S f})
-    (i : ι) (x : S i) : closedGlue S hc hu f x = f.1 i x := by
+    (i : ι) (x : S i) : closedGlue S hc hu f x = f.val i x := by
   -- The cover lift agrees with its prescribed value on every member.
-  change Set.liftCover S (fun i => f.1 i) f.2 hu x = f.1 i x
+  change Set.liftCover S (fun i => f.val i) f.property hu x = f.val i x
   exact Set.liftCover_coe x
 
 /-- The DOV Definition D:bridge-rep closed-cover lift is measurable. -/
@@ -57,7 +57,7 @@ theorem measurable_closedGlue [SecondCountableTopology X] [LocallyCompactSpace X
   have hx : x ∈ ⋃ i, S i := by rw [hu]; trivial
   obtain ⟨i, hi⟩ := mem_iUnion.mp hx
   have he : (fun f => closedGlue S hc hu f x) =
-      (fun f : {f : ∀ i, C(S i, ℝ) // PathLaws.Compatible S f} => f.1 i ⟨x, hi⟩) := by
+      (fun f : {f : ∀ i, C(S i, ℝ) // PathLaws.Compatible S f} => f.val i ⟨x, hi⟩) := by
     funext f
     exact closedGlue_apply S hc hu f i ⟨x, hi⟩
   rw [he]
@@ -84,8 +84,8 @@ theorem exists_mesh_interval (a : ℕ → ℝ) (n : ℕ)
 
 /-- The closed physical cell of DOV Definition D:bridge-rep. -/
 def cell (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) : Set (Icc (0 : ℝ) t) :=
-  {x | meshTime t ℓ ⟨r.val, by omega⟩ ≤ x.1 ∧
-    x.1 ≤ meshTime t ℓ ⟨r.val + 1, by omega⟩}
+  {x | meshTime t ℓ ⟨r.val, by omega⟩ ≤ x.val ∧
+    x.val ≤ meshTime t ℓ ⟨r.val + 1, by omega⟩}
 
 /-- Each physical cell is closed in the interval of DOV Definition D:bridge-rep. -/
 theorem isClosed_cell (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) : IsClosed (cell t ℓ r) := by
@@ -101,9 +101,9 @@ theorem cell_cover (t : ℝ) (ℓ : ℕ) (hℓ : 0 < ℓ) :
   intro x
   have hℓr : (ℓ : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hℓ)
   let a : ℕ → ℝ := fun k => (k : ℝ) * t / ℓ
-  have h0 : a 0 ≤ x.1 := by simpa [a] using x.2.1
-  have hn : x.1 ≤ a ℓ := by simpa [a, hℓr] using x.2.2
-  obtain ⟨r, hr, hr'⟩ := exists_mesh_interval a ℓ x.1 h0 hn hℓ
+  have h0 : a 0 ≤ x.val := by simpa [a] using x.property.1
+  have hn : x.val ≤ a ℓ := by simpa [a, hℓr] using x.property.2
+  obtain ⟨r, hr, hr'⟩ := exists_mesh_interval a ℓ x.val h0 hn hℓ
   exact mem_iUnion.mpr ⟨r, by simpa [cell, meshTime, a] using And.intro hr hr'⟩
 
 /-- Ordered cells of the positive DOV mesh can overlap only at a shared node
@@ -112,7 +112,7 @@ theorem cell_overlap (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
     (r s : Fin ℓ) (hrs : r.val < s.val) (x : Icc (0 : ℝ) t)
     (hr : x ∈ cell t ℓ r) (hs : x ∈ cell t ℓ s) :
     s.val = r.val + 1 ∧
-      x.1 = meshTime t ℓ ⟨s.val, by omega⟩ := by
+      x.val = meshTime t ℓ ⟨s.val, by omega⟩ := by
   -- Strict increase rules out an intervening mesh node.
   have hd : (0 : ℝ) < ℓ := by exact_mod_cast hℓ
   have hgap : r.val + 1 ≤ s.val := by omega
@@ -122,7 +122,7 @@ theorem cell_overlap (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
     apply (div_le_div_iff_of_pos_right hd).2
     have hc : ((r.val + 1 : ℕ) : ℝ) ≤ (s.val : ℝ) := by exact_mod_cast hgap
     exact mul_le_mul_of_nonneg_right hc (le_of_lt ht)
-  have heq : x.1 = meshTime t ℓ ⟨s.val, by omega⟩ := by
+  have heq : x.val = meshTime t ℓ ⟨s.val, by omega⟩ := by
     have hrr := hr.2
     have hss := hs.1
     linarith
@@ -144,7 +144,7 @@ theorem cell_overlap (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
 def AdjacentMatching (t : ℝ) (ℓ : ℕ) (f : ∀ r, C(cell t ℓ r, ℝ)) : Prop :=
   ∀ (r s : Fin ℓ), s.val = r.val + 1 →
     ∀ (x : Icc (0 : ℝ) t) (hr : x ∈ cell t ℓ r) (hs : x ∈ cell t ℓ s),
-      x.1 = meshTime t ℓ ⟨s.val, by omega⟩ → f r ⟨x, hr⟩ = f s ⟨x, hs⟩
+      x.val = meshTime t ℓ ⟨s.val, by omega⟩ → f r ⟨x, hr⟩ = f s ⟨x, hs⟩
 
 /-- Adjacent endpoint matching supplies all overlap equalities in
 DOV Definition D:bridge-rep. -/
@@ -166,12 +166,12 @@ theorem compatible_of_adjacentMatching (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ 
 def concatenate (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
     (f : {f : ∀ r, C(cell t ℓ r, ℝ) // AdjacentMatching t ℓ f}) : C(Icc (0 : ℝ) t, ℝ) :=
   closedGlue (cell t ℓ) (isClosed_cell t ℓ) (cell_cover t ℓ hℓ)
-    ⟨f.1, compatible_of_adjacentMatching t ht ℓ hℓ f.1 f.2⟩
+    ⟨f.val, compatible_of_adjacentMatching t ht ℓ hℓ f.val f.property⟩
 
 /-- The concatenation in DOV Definition D:bridge-rep recovers each cell path. -/
 theorem concatenate_apply (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
     (f : {f : ∀ r, C(cell t ℓ r, ℝ) // AdjacentMatching t ℓ f})
-    (r : Fin ℓ) (x : cell t ℓ r) : concatenate t ht ℓ hℓ f x = f.1 r x := by
+    (r : Fin ℓ) (x : cell t ℓ r) : concatenate t ht ℓ hℓ f x = f.val r x := by
   -- Restrict the closed-cover lift to the prescribed cell.
   exact closedGlue_apply (cell t ℓ) (isClosed_cell t ℓ) (cell_cover t ℓ hℓ) _ r x
 
@@ -179,7 +179,7 @@ theorem concatenate_apply (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
 (DOV Definition D:bridge-rep). -/
 theorem concatenate_restrict (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
     (f : {f : ∀ r, C(cell t ℓ r, ℝ) // AdjacentMatching t ℓ f}) (r : Fin ℓ) :
-    (concatenate t ht ℓ hℓ f).restrict (cell t ℓ r) = f.1 r := by
+    (concatenate t ht ℓ hℓ f).restrict (cell t ℓ r) = f.val r := by
   -- Equality of continuous maps follows from the pointwise cell identity.
   ext x
   exact concatenate_apply t ht ℓ hℓ f r x
@@ -189,8 +189,8 @@ theorem concatenate_restrict (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
 theorem concatenate_shared (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
     (f : {f : ∀ r, C(cell t ℓ r, ℝ) // AdjacentMatching t ℓ f})
     (r s : Fin ℓ) (x : Icc (0 : ℝ) t) (hr : x ∈ cell t ℓ r) (hs : x ∈ cell t ℓ s) :
-    concatenate t ht ℓ hℓ f x = f.1 r ⟨x, hr⟩ ∧
-      concatenate t ht ℓ hℓ f x = f.1 s ⟨x, hs⟩ := by
+    concatenate t ht ℓ hℓ f x = f.val r ⟨x, hr⟩ ∧
+      concatenate t ht ℓ hℓ f x = f.val s ⟨x, hs⟩ := by
   -- Apply the cell restriction on each side of the node.
   exact ⟨concatenate_apply t ht ℓ hℓ f r ⟨x, hr⟩,
     concatenate_apply t ht ℓ hℓ f s ⟨x, hs⟩⟩
@@ -202,7 +202,7 @@ theorem measurable_concatenate (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < �
   -- First view adjacent-matching families as compatible families.
   let toCompatible := fun f :
       {f : ∀ r, C(cell t ℓ r, ℝ) // AdjacentMatching t ℓ f} =>
-      (⟨f.1, compatible_of_adjacentMatching t ht ℓ hℓ f.1 f.2⟩ :
+      (⟨f.val, compatible_of_adjacentMatching t ht ℓ hℓ f.val f.property⟩ :
         {f : ∀ r, C(cell t ℓ r, ℝ) // PathLaws.Compatible (cell t ℓ) f})
   have htoCompatible : Measurable toCompatible := by
     apply Measurable.subtype_mk
@@ -229,9 +229,9 @@ theorem meshTime_mem (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ)
 (DOV Definition D:bridge-rep). -/
 def cellHomeomorph (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ) (r : Fin ℓ) :
     cell t ℓ r ≃ₜ Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ) where
-  toFun x := ⟨x.1.1, x.2⟩
-  invFun x := ⟨⟨x.1, ⟨le_trans (meshTime_mem t ht ℓ hℓ r.castSucc).1 x.2.1,
-    le_trans x.2.2 (meshTime_mem t ht ℓ hℓ r.succ).2⟩⟩, x.2⟩
+  toFun x := ⟨x.val.val, x.property⟩
+  invFun x := ⟨⟨x.val, ⟨le_trans (meshTime_mem t ht ℓ hℓ r.castSucc).1 x.property.1,
+    le_trans x.property.2 (meshTime_mem t ht ℓ hℓ r.succ).2⟩⟩, x.property⟩
   left_inv x := by cases x with | mk x hx => cases x; rfl
   right_inv x := by cases x; rfl
   continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
@@ -282,12 +282,12 @@ theorem measurable_concatenate_physical (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ
     Measurable (fun f : {f : ∀ r : Fin ℓ,
       C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) //
       AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ f)} =>
-      concatenate t ht ℓ hℓ ⟨physicalCells t ht ℓ hℓ f, f.2⟩) := by
+      concatenate t ht ℓ hℓ ⟨physicalCells t ht ℓ hℓ f, f.property⟩) := by
   -- First map physical paths into the legal cell-path subtype.
   have hsub : Measurable (fun f : {f : ∀ r : Fin ℓ,
       C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) //
       AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ f)} =>
-      (⟨physicalCells t ht ℓ hℓ f.1, f.2⟩ :
+      (⟨physicalCells t ht ℓ hℓ f.val, f.property⟩ :
         {g : ∀ r, C(cell t ℓ r, ℝ) // AdjacentMatching t ℓ g})) := by
     apply Measurable.subtype_mk
     exact (measurable_physicalCells t ht ℓ hℓ).comp measurable_subtypeVal

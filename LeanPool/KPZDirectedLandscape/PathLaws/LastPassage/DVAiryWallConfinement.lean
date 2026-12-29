@@ -260,7 +260,7 @@ private theorem dv_airy_unit_mesh_absorb (x m C : ℝ) (hx : 1 ≤ x)
   have hx1 : 0 < x + 1 := by linarith
   have hpow : x ^ 2 + 1 ≤ Real.exp (2 * Real.log (x + 1)) := by
     rw [show Real.exp (2 * Real.log (x + 1)) = Real.exp (Real.log (x + 1)) ^ 2 from
-      Real.exp_natCast_mul _ 2, Real.exp_log hx1]
+      Real.exp_natCast_mul 2 _, Real.exp_log hx1]
     nlinarith
   calc
     _ ≤ Real.exp (2 * Real.log (x + 1)) * C * Real.exp (-2 * m / 15) := by gcongr

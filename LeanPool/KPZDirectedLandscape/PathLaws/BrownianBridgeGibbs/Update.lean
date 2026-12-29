@@ -149,14 +149,14 @@ theorem bridgeUpdatePath_interior {a b : ℝ} (h : a < b)
     (f : C(ℝ, ℝ)) (w : C(ℝ≥0, ℝ)) (t : Set.Icc a b) :
     bridgeUpdatePath h f w t =
       brownianBridgePath h (f a) (f b) (pinStartPath w) t := by
-  change bridgeUpdateValue h ((f, w), t.1) = _
-  by_cases ha : t.1 ≤ a
-  · have he : t.1 = a := le_antisymm ha t.2.1
+  change bridgeUpdateValue h ((f, w), t.val) = _
+  by_cases ha : t.val ≤ a
+  · have he : t.val = a := le_antisymm ha t.property.1
     simp only [bridgeUpdateValue, he, ite_eq_left le_rfl]
     have ht : t = ⟨a, le_rfl, h.le⟩ := Subtype.ext he
     rw [ht, brownianBridgePath_start h _ _ _ (sub_self _)]
-  · simp only [bridgeUpdateValue, ite_eq_right ha, ite_eq_left t.2.2]
-    rw [Set.projIcc_of_mem h.le t.2]
+  · simp only [bridgeUpdateValue, ite_eq_right ha, ite_eq_left t.property.2]
+    rw [Set.projIcc_of_mem h.le t.property]
 
 /-- The resampling kernel inserts a free Brownian bridge on the interval
 and retains the exterior path.
@@ -193,7 +193,7 @@ theorem map_restrict_updateKernel {a b : ℝ} (h : a < b)
       g.comp (⟨Subtype.val, continuous_subtypeVal⟩ : C(Set.Icc a b, ℝ))) := by
     apply ContinuousMap.measurable_iff_eval.mpr
     intro t
-    exact ContinuousMap.measurable_eval t.1
+    exact ContinuousMap.measurable_eval t.val
   change ((W : Measure C(ℝ≥0, ℝ)).map (bridgeUpdatePath h f)).map _ = _
   have hm : Measurable (bridgeUpdatePath h f) :=
     ((continuous_bridgeUpdatePath h).comp

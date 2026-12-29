@@ -174,6 +174,12 @@ theorem outerExcess_nonneg (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) (x y : ℝ)
     (X : C(Icc (-S) S, ℝ)) : 0 ≤ outerExcess hS0 hTS x y X :=
   add_nonneg (le_max_right _ _) (le_max_right _ _)
 
+private theorem mul_pow_four_le {r a b : ℝ} (h0 : 0 ≤ r * b) (h : r * b ≤ 2 * a) :
+    r ^ 4 * b ^ 4 ≤ 16 * a ^ 4 := by
+  calc r ^ 4 * b ^ 4 = (r * b) ^ 4 := by ring
+    _ ≤ (2 * a) ^ 4 := pow_le_pow_left₀ h0 h 4
+    _ = 16 * a ^ 4 := by ring
+
 /-- **DAU-L32′ (one line).** With `θ = h / (2 (S - T))`, `κ = (1/S + 1/(S - T)) / 4` and the tube
 probability `p` of the bridge on `[0, T]`:
 `G(NI_J)⁵ ≤ (32 e^{4κh²} / p⁴) G(NI)⁴ ∫_{NI_J} e^{4θY} dG`. -/
@@ -290,9 +296,10 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
           have e1 : -h * (X (ptZero hS0.le hTS.le) - x) / S ≥
               -(h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T)) := by
             rw [neg_mul, neg_div, ge_iff_le, neg_le_neg_iff]
-            calc h * (X (ptZero hS0.le hTS.le) - x) / S ≤ h * max (X (ptZero hS0.le hTS.le) - x) 0
-                / S := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hY0 (by linarith))
-                hSpos.le
+            calc
+              h * (X (ptZero hS0.le hTS.le) - x) / S ≤
+                  h * max (X (ptZero hS0.le hTS.le) - x) 0 / S :=
+                div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hY0 (by linarith)) hSpos.le
               _ ≤ h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T) := by
                   rw [div_eq_mul_one_div, div_eq_mul_one_div (h * _)]
                   exact mul_le_mul_of_nonneg_left hinv (mul_nonneg (by linarith) hm0)
@@ -360,12 +367,8 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
     simp only [Nat.cast_ofNat]
     rw [← Real.exp_zero]; congr 1; ring
   have hmpos : 0 < m := Real.exp_pos _
-  have hb4 : (p.toReal * m) ^ 4 * b ^ 4 ≤ 16 * a ^ 4 := by
-    have h1 : 0 ≤ p.toReal * m * b := by positivity
-    have h2 : p.toReal * m * b ≤ 2 * a := by linarith
-    calc (p.toReal * m) ^ 4 * b ^ 4 = (p.toReal * m * b) ^ 4 := by ring
-      _ ≤ (2 * a) ^ 4 := pow_le_pow_left₀ h1 h2 4
-      _ = 16 * a ^ 4 := by ring
+  have hb4 : (p.toReal * m) ^ 4 * b ^ 4 ≤ 16 * a ^ 4 :=
+    mul_pow_four_le (by positivity) (by linarith)
   have hreal : b ^ 5 ≤ 32 * Real.exp (4 * κ * h ^ 2) / p.toReal ^ 4 * a ^ 4 * n := by
     have hq : m ^ 4 * (2 * n) * Real.exp (4 * κ * h ^ 2) = b := by
       have h1 : m ^ 4 * (2 * n / b) * Real.exp (4 * κ * h ^ 2) * b =

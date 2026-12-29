@@ -32,7 +32,7 @@ theorem continuous_brownianChamberPath_joint (T : ℝ≥0) :
     p.1.1 + p.1.2 ⟨p.2.1, p.2.2.1⟩)
   have ht : Continuous (fun p : (ℝ × C(ℝ≥0, ℝ)) × Set.Icc (0 : ℝ) T =>
       (⟨p.2.1, p.2.2.1⟩ : ℝ≥0)) := by
-    exact continuous_snd.subtypeVal.subtype_mk _
+    exact continuous_snd.subtypeVal.nnRealMk _
   exact continuous_fst.fst.add (continuous_eval.comp (continuous_fst.snd.prodMk ht))
 
 /-- The vector of compact paths in `brownian_chamber_killed_transition` is
@@ -211,7 +211,7 @@ theorem brownianChamberPathsKernel_zero (n : ℕ) (x : Fin n → ℝ) :
     ext u
     have hu : u.1 = 0 := le_antisymm u.2.2 u.2.1
     change x i + w ⟨u.1, u.2.1⟩ = x i
-    have ht : (⟨u.1, u.2.1⟩ : ℝ≥0) = 0 := Subtype.ext hu
+    have ht : (⟨u.1, u.2.1⟩ : ℝ≥0) = 0 := NNReal.eq hu
     rw [ht]
     change x i + w (0 : ℝ≥0) = x i
     rw [hw, add_zero]

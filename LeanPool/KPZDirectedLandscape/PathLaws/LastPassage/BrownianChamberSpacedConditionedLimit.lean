@@ -558,7 +558,7 @@ theorem tendsto_spaced_conditioned_prefix {n : ℕ} (s : ℝ≥0) :
       ext i t
       have ht : (t : ℝ) = 0 := le_antisymm t.2.2 t.2.1
       change X i ⟨t.1, t.2.1⟩ = 0 * (i : ℝ)
-      rw [show (⟨t.1, t.2.1⟩ : ℝ≥0) = 0 from Subtype.ext ht, zero_mul]
+      rw [show (⟨t.1, t.2.1⟩ : ℝ≥0) = 0 from NNReal.eq ht, zero_mul]
       exact hX i
     rw [hr, show P = fun ε => diracProba (k ε.1.1) from funext hp]
     have hk : Continuous k := continuous_pi fun i => ContinuousMap.continuous_const'.comp (by
