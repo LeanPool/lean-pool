@@ -259,8 +259,8 @@ theorem lps_slab_spatial_weak_of_slices {a c : ℝ} {F G : ParabolicPoint → �
     (∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo a c), F z * spatialPartial φ j z) =
       -∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo a c), G z * φ z := by
   obtain ⟨hφs, hφc, -⟩ := hφ
-  have hFν := lps_memLp_slab_to_prod hF
-  have hGν := lps_memLp_slab_to_prod hG
+  have hFν := lps_memLp_slab_to_prod_of_memLp hF
+  have hGν := lps_memLp_slab_to_prod_of_memLp hG
   obtain ⟨hdc, hdk⟩ := lps_spatialPartial_cont_compact hφs hφc j
   have h1 : Integrable (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q) *
       spatialPartial φ j (parabolicHomeomorph.symm q))
@@ -306,8 +306,8 @@ theorem lps_time_weak_boundary_right {a b c : ℝ} (hab : a < b) {F G : Paraboli
   obtain ⟨hφs, hφc, -⟩ := hφ
   set ν : Measure (Vec3 × ℝ) := (volume : Measure Vec3).prod (volume.restrict (Ioo a b))
     with hν
-  have hFν := lps_memLp_slab_to_prod hF
-  have hGν := lps_memLp_slab_to_prod hG
+  have hFν := lps_memLp_slab_to_prod_of_memLp hF
+  have hGν := lps_memLp_slab_to_prod_of_memLp hG
   obtain ⟨hdc, hdk⟩ : Continuous (fun q : Vec3 × ℝ => timePartial φ q) ∧
       HasCompactSupport (fun q : Vec3 × ℝ => timePartial φ q) := by
     have hfun : (fun q : Vec3 × ℝ => timePartial φ q) =
@@ -464,8 +464,8 @@ theorem lps_time_weak_boundary_left {a b a₀ : ℝ} (hab : a < b) {F G : Parabo
   obtain ⟨hφs, hφc, -⟩ := hφ
   set ν : Measure (Vec3 × ℝ) := (volume : Measure Vec3).prod (volume.restrict (Ioo a b))
     with hν
-  have hFν := lps_memLp_slab_to_prod hF
-  have hGν := lps_memLp_slab_to_prod hG
+  have hFν := lps_memLp_slab_to_prod_of_memLp hF
+  have hGν := lps_memLp_slab_to_prod_of_memLp hG
   obtain ⟨hdc, hdk⟩ : Continuous (fun q : Vec3 × ℝ => timePartial φ q) ∧
       HasCompactSupport (fun q : Vec3 × ℝ => timePartial φ q) := by
     have hfun : (fun q : Vec3 × ℝ => timePartial φ q) =
@@ -641,8 +641,8 @@ theorem lps_time_weak_glue {a b c : ℝ} (hab : a < b) (hbc : b < c)
   have hFm := lps_memLp_slab_glue hF₁ hF₂ hF hF'
   have hGm := lps_memLp_slab_glue hG₁ hG₂ hG hG'
   obtain ⟨hdc, hdk⟩ := lps_timePartial_cont_compact hφs hφc
-  have hFν := lps_memLp_slab_to_prod hFm
-  have hGν := lps_memLp_slab_to_prod hGm
+  have hFν := lps_memLp_slab_to_prod_of_memLp hFm
+  have hGν := lps_memLp_slab_to_prod_of_memLp hGm
   have hI1 : Integrable (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q) *
       timePartial φ (parabolicHomeomorph.symm q))
       ((volume : Measure Vec3).prod (volume.restrict (Ioo a c))) :=

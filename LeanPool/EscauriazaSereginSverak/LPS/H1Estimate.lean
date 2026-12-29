@@ -37,7 +37,7 @@ theorem lps_h1_laplacian_energy_integrable {a b : ℝ}
     (hMD2 : MemLp D2u 2 (volume.restrict (spaceTimeSet Set.univ (Ioo a b)))) :
     Integrable (fun t : ℝ => ∫ x : Vec3, ∑ i : Fin 3, (∑ j : Fin 3, D2u (x, t) i j j) ^ 2)
       (volume.restrict (Ioo a b)) := by
-  have hν := lps_memLp_slab_to_prod hMD2
+  have hν := lps_memLp_slab_to_prod_of_memLp hMD2
   have hlap (i : Fin 3) : MemLp (fun q : Vec3 × ℝ =>
       ∑ j : Fin 3, D2u (parabolicHomeomorph.symm q) i j j) 2
       ((volume : Measure Vec3).prod (volume.restrict (Ioo a b))) :=

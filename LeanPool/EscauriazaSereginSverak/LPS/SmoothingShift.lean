@@ -131,10 +131,10 @@ theorem lps_timeDifference_hasSpaceTimeWeakDerivs {t₀ T h : ℝ} (hh : 0 < h)
   exact lps_hasSpaceTimeWeakDerivs_smul_sub (1 / h)
     (lps_hasSpaceTimeWeakDerivs_forwardShift hac hdb hderiv hu hDu hD2u hDtu)
     (lps_hasSpaceTimeWeakDerivs_slab_mono le_rfl hdb' hderiv)
-    (lps_memLp_forwardShift hac hdb hu) (lps_memLp_slab_mono le_rfl hdb' hu)
-    (lps_memLp_forwardShift hac hdb hDu) (lps_memLp_slab_mono le_rfl hdb' hDu)
-    (lps_memLp_forwardShift hac hdb hD2u) (lps_memLp_slab_mono le_rfl hdb' hD2u)
-    (lps_memLp_forwardShift hac hdb hDtu) (lps_memLp_slab_mono le_rfl hdb' hDtu)
+    (lps_memLp_forwardShift_of_memLp hac hdb hu) (lps_memLp_slab_mono_of_memLp le_rfl hdb' hu)
+    (lps_memLp_forwardShift_of_memLp hac hdb hDu) (lps_memLp_slab_mono_of_memLp le_rfl hdb' hDu)
+    (lps_memLp_forwardShift_of_memLp hac hdb hD2u) (lps_memLp_slab_mono_of_memLp le_rfl hdb' hD2u)
+    (lps_memLp_forwardShift_of_memLp hac hdb hDtu) (lps_memLp_slab_mono_of_memLp le_rfl hdb' hDtu)
 
 /-- The time difference quotient of a square integrable field on the slab over `(t₀, T)`
 is square integrable on the slab over `(t₀, T - h)`. -/
@@ -146,8 +146,8 @@ theorem lps_timeDifference_memLp {E : Type} [NormedAddCommGroup E] [NormedSpace 
   have hac : t₀ ≤ t₀ + h := by linarith only [hh]
   have hdb : T - h + h ≤ T := (sub_add_cancel T h).le
   have hdb' : T - h ≤ T := by linarith only [hh]
-  exact ((lps_memLp_forwardShift hac hdb hf).sub (lps_memLp_slab_mono le_rfl hdb' hf)).const_smul
-    (1 / h)
+  exact ((lps_memLp_forwardShift_of_memLp hac hdb hf).sub
+    (lps_memLp_slab_mono_of_memLp le_rfl hdb' hf)).const_smul (1 / h)
 
 /-- The time difference quotient of a strong solution solves, on the slab over
 `(t₀, T - h)`, the linear equation `∂ₜv - Δv + div H + ∇q = 0` in weak form, with the
@@ -183,22 +183,22 @@ theorem lps_timeDifference_equation {t₀ T h : ℝ} (hh : 0 < h) {u : Parabolic
     (G := Du) (q := p) hac hdb heq φ hφ
   have e₂ := lps_weakEquation_slab_mono (A := Dtu) (F := fun z i j => u z i * u z j)
     (G := Du) (q := p) le_rfl hdb' heq φ hφ
-  have hus := lps_memLp_forwardShift hac hdb hu
-  have hum := lps_memLp_slab_mono le_rfl hdb' hu
+  have hus := lps_memLp_forwardShift_of_memLp hac hdb hu
+  have hum := lps_memLp_slab_mono_of_memLp le_rfl hdb' hu
   have hI₁ := lps_weakEquation_integrand_integrable
     (A := fun z => Dtu ((z.1, z.2 + h) : ParabolicPoint))
     (F := fun z i j => u ((z.1, z.2 + h) : ParabolicPoint) i *
       u ((z.1, z.2 + h) : ParabolicPoint) j)
     (G := fun z => Du ((z.1, z.2 + h) : ParabolicPoint))
     (q := fun z => p ((z.1, z.2 + h) : ParabolicPoint))
-    (lps_memLp_forwardShift hac hdb hDtu)
+    (lps_memLp_forwardShift_of_memLp hac hdb hDtu)
     (fun i j => (hus.eval i).integrable_mul (hus.eval j))
-    (lps_memLp_forwardShift hac hdb hDu) (lps_memLp_forwardShift hac hdb hp) hφ
+    (lps_memLp_forwardShift_of_memLp hac hdb hDu) (lps_memLp_forwardShift_of_memLp hac hdb hp) hφ
   have hI₂ := lps_weakEquation_integrand_integrable (A := Dtu)
     (F := fun z i j => u z i * u z j) (G := Du) (q := p)
-    (lps_memLp_slab_mono le_rfl hdb' hDtu)
+    (lps_memLp_slab_mono_of_memLp le_rfl hdb' hDtu)
     (fun i j => (hum.eval i).integrable_mul (hum.eval j))
-    (lps_memLp_slab_mono le_rfl hdb' hDu) (lps_memLp_slab_mono le_rfl hdb' hp) hφ
+    (lps_memLp_slab_mono_of_memLp le_rfl hdb' hDu) (lps_memLp_slab_mono_of_memLp le_rfl hdb' hp) hφ
   have hsub := integral_sub hI₁ hI₂
   beta_reduce at hsub e₁ e₂
   rw [e₁, e₂, sub_zero] at hsub
