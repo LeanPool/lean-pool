@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The first gap in Chen’s Roman domination bound
+  description: Quantitative deficit, the deficit-one packing criterion, and equality for arbitrary partitions in Roman domination.
+  authors: [Fierthraix]
+  license: MIT
+classification:
+  arxiv: [math.CO]
+  msc2020: ['05C69', '05C35']
+sources:
+- title: The first gap in Chen’s Roman domination bound
+  authors: [Fierthraix]
+  id: https://github.com/Fierthraix/roman-domination-gap/blob/a2f50bb49fa74532a0a67c141aeaf8f7899abbd1/Roman-gap.pdf
+  type: original-proof
+  relationship: formalizes
+  note: Theorems A through D. Deficit one is represented by a packing condition. The printed cycle-list description is a further mathematical argument in the note.
+- title: Refined Nordhaus–Gaddum-Type Bounds for Roman and Total Domination on δ-Complement Graphs
+  authors: [Pinhe Chen]
+  id: https://doi.org/10.3390/math14111797
+  type: paper
+  relationship: background
+  note: Theorem 3 gives the bound and Section 8 asks about equality.
+- title: Earlier equality classification argument for Chen’s Roman domination bound
+  id: https://github.com/the-omega-institute/trureturing/issues/22784
+  relationship: background
+  note: The upstream note credits ElonSG’s October 2026 argument for the degree-class equality classification.
+related_formalizations:
+- name: Upstream Roman domination proof
+  id: https://github.com/Fierthraix/roman-domination-gap/tree/a2f50bb49fa74532a0a67c141aeaf8f7899abbd1
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Roman.chen_gap
+  - declaration: Roman.chen_one_below
+  - declaration: Roman.partition_equality
+  - declaration: Roman.degree_matching
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: Fierthraix directed and released the work, and credits Codex with the mathematical research and proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: See the Lean Pool project card and import review.
