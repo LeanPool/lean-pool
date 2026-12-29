@@ -10,6 +10,13 @@ runs:
     - name: Report the lowest free disk space of this job
       shell: bash
       run: |
+        cleanup_log="$RUNNER_TEMP/disk-cleanup.log"
+        if [ -f "$cleanup_log" ]; then
+          cat "$cleanup_log"
+          if ! grep -q '^Disk cleanup finished' "$cleanup_log"; then
+            echo "::warning title=Disk cleanup incomplete::The free-disk-space action could not delete all the software it names. Its log is above."
+          fi
+        fi
         samples="$RUNNER_TEMP/free-disk-samples.txt"
         lowest=$(grep -E '^ *[0-9]+$' "$samples" 2> /dev/null | sort -n | head -n 1 || true)
         if [ -z "$lowest" ]; then

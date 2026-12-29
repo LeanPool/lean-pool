@@ -324,12 +324,16 @@ jobs:
             /opt/pipx
             /home/runner/.rustup
         run: |
-          docker system prune --all --force > /dev/null &
-          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
-            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
-          sudo rm -rf /usr/local/lib/android
-          wait
-          df -h /
+          (
+            set -euo pipefail
+            docker system prune --all --force > /dev/null &
+            printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+              | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+            sudo rm -rf /usr/local/lib/android
+            wait
+            df -h /
+            echo "Disk cleanup finished after $SECONDS seconds."
+          ) > "$RUNNER_TEMP/disk-cleanup.log" 2>&1 < /dev/null &
 
       # Inline copy of the same action's second step, for the same reason.
       - name: Keep .lake on a compressed filesystem
@@ -506,12 +510,16 @@ jobs:
             /opt/pipx
             /home/runner/.rustup
         run: |
-          docker system prune --all --force > /dev/null &
-          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
-            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
-          sudo rm -rf /usr/local/lib/android
-          wait
-          df -h /
+          (
+            set -euo pipefail
+            docker system prune --all --force > /dev/null &
+            printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+              | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+            sudo rm -rf /usr/local/lib/android
+            wait
+            df -h /
+            echo "Disk cleanup finished after $SECONDS seconds."
+          ) > "$RUNNER_TEMP/disk-cleanup.log" 2>&1 < /dev/null &
 
       # Inline copy of the same action's second step, for the same reason.
       - name: Keep .lake on a compressed filesystem

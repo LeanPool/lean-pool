@@ -30,12 +30,18 @@ POOL_BUILD_CACHE_PREFIX = "LeanPoolBuild-"
 DEPENDENCY_CACHE_PREFIX = "LeanDependencies-"
 CLEANUP_MARKER = "/usr/share/dotnet"
 CLEANUP_VARIABLE = "LEAN_POOL_CLEANUP_PATHS"
-CLEANUP_SCRIPT = r"""docker system prune --all --force > /dev/null &
-printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
-  | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
-sudo rm -rf /usr/local/lib/android
-wait
-df -h /"""
+# It runs beside the steps that follow. A runner starts with about 85 GiB free,
+# and the deletions end before the first cache archive has been downloaded.
+CLEANUP_SCRIPT = r"""(
+  set -euo pipefail
+  docker system prune --all --force > /dev/null &
+  printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+    | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+  sudo rm -rf /usr/local/lib/android
+  wait
+  df -h /
+  echo "Disk cleanup finished after $SECONDS seconds."
+) > "$RUNNER_TEMP/disk-cleanup.log" 2>&1 < /dev/null &"""
 CLEANUP_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+")
 COMPRESSION_MARKER = "mkfs.btrfs"
 # Fixed like the cleanup: an edit that drops the compression or mounts another

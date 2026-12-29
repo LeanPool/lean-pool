@@ -286,9 +286,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Free runner disk space
-        uses: ./.github/actions/free-disk-space
-
+      # No disk cleanup: without the pool build, the dependencies and a few
+      # projects take about 20 GiB of the 85 GiB that a runner has free.
       - name: Restore Lean dependencies
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
