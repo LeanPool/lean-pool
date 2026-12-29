@@ -190,8 +190,8 @@ can then be removed there and in `proof-profile.yml`.
 
 ### Packing and checkout
 
-Packing the projects of a pull request or a documentation build walked the whole
-build output, for 80 to 96 seconds. It now visits only those projects.
+Packing the projects of a pull request walked the whole build output, for 80 to
+96 seconds. It now visits only those projects.
 
 Fetching less Git history does not help. On the same day a full fetch took 40 to
 54 seconds, a fetch of one commit 43 to 70, and a fetch without old file contents
