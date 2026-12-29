@@ -43,7 +43,7 @@ lemma uMatPow_zero (a c : F) : uMatPow 0 a c = 1 := by
 lemma uMatPow_add (r s a c : F) : uMatPow (r + s) a c = uMatPow r a c * uMatPow s a c := by
   apply Subtype.ext
   ext i j
-  change (uMatPow (r + s) a c).1 i j = ((uMatPow r a c).1 * (uMatPow s a c).1) i j
+  change (uMatPow (r + s) a c).val i j = ((uMatPow r a c).val * (uMatPow s a c).val) i j
   fin_cases i <;> fin_cases j <;>
     simp [uMatPow, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
@@ -72,14 +72,15 @@ lemma uElemPow_zpow (n : ℤ) (a c : F) : (uElem a c) ^ n = uElemPow (n : F) a c
   | negSucc k => simp only [zpow_negSucc, uElemPow_npow, uElemPow_neg, Int.cast_negSucc]
 
 lemma conj_hPowSL (M : SL2 F) (r : F) :
-    M * hPowSL r * M⁻¹ = uMatPow r (M.1 0 0) (M.1 1 0) := by
+    M * hPowSL r * M⁻¹ = uMatPow r (M.val 0 0) (M.val 1 0) := by
   have hd := det_sl2 M
   have hinv := sl2_inv_val M
+  have hpow : (hPowSL r).val = !![1, r; 0, 1] := rfl
   apply Subtype.ext
   ext i j
-  change ((M.1 * (hPowSL r).1) * (M⁻¹).1) i j = (uMatPow r (M.1 0 0) (M.1 1 0)).1 i j
+  change ((M.val * (hPowSL r).val) * (M⁻¹).val) i j = (uMatPow r (M.val 0 0) (M.val 1 0)).val i j
   fin_cases i <;> fin_cases j <;>
-    simp [hinv, hPowSL, uMatPow, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [hinv, hpow, uMatPow, Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination hd
   · ring
   · ring
@@ -87,12 +88,12 @@ lemma conj_hPowSL (M : SL2 F) (r : F) :
 
 lemma conj_hElem (M : SL2 F) :
     (QuotientGroup.mk M : PSL2 F) * hElem F * (QuotientGroup.mk M)⁻¹ =
-      uElem (M.1 0 0) (M.1 1 0) := by
+      uElem (M.val 0 0) (M.val 1 0) := by
   rw [hElem, ← hPowSL_one, ← QuotientGroup.mk_inv, ← QuotientGroup.mk_mul,
     ← QuotientGroup.mk_mul, conj_hPowSL, uElem, uElemPow]
 
 lemma exists_sl2_first_col {a c : F} (h : a ≠ 0 ∨ c ≠ 0) :
-    ∃ M : SL2 F, M.1 0 0 = a ∧ M.1 1 0 = c := by
+    ∃ M : SL2 F, M.val 0 0 = a ∧ M.val 1 0 = c := by
   by_cases ha : a = 0
   · have hc : c ≠ 0 := h.resolve_left (not_not.mpr ha)
     refine ⟨⟨!![0, -c⁻¹; c, 0], by simp [Matrix.det_fin_two, inv_mul_cancel₀ hc]⟩, ?_, ?_⟩
@@ -112,7 +113,7 @@ lemma mem_unipClass_iff (x : PSL2 F) :
   · rintro ⟨g, rfl⟩
     rcases QuotientGroup.mk_surjective g with ⟨M, rfl⟩
     rw [conj_hElem]
-    refine ⟨M.1 0 0, M.1 1 0, ?_, rfl⟩
+    refine ⟨M.val 0 0, M.val 1 0, ?_, rfl⟩
     by_contra h0
     push Not at h0
     have hd := det_sl2 M
@@ -128,9 +129,9 @@ lemma uElemPow_eq_iff (h2 : (2 : F) ≠ 0) {r : F} (hr : r ≠ 0) (a c a' c' : F
   rw [uElemPow, uElemPow, psl2_mk_eq_iff]
   constructor
   · rintro (h | h)
-    · have h01 : r * a ^ 2 = r * a' ^ 2 := congrArg (fun X : SL2 F => X.1 0 1) h
-      have h10 : -(r * c ^ 2) = -(r * c' ^ 2) := congrArg (fun X : SL2 F => X.1 1 0) h
-      have h00 : 1 - r * a * c = 1 - r * a' * c' := congrArg (fun X : SL2 F => X.1 0 0) h
+    · have h01 : r * a ^ 2 = r * a' ^ 2 := congrArg (fun X : SL2 F => X.val 0 1) h
+      have h10 : -(r * c ^ 2) = -(r * c' ^ 2) := congrArg (fun X : SL2 F => X.val 1 0) h
+      have h00 : 1 - r * a * c = 1 - r * a' * c' := congrArg (fun X : SL2 F => X.val 0 0) h
       have ha2 : a' ^ 2 = a ^ 2 := (mul_left_cancel₀ hr h01).symm
       have hc2 : c' ^ 2 = c ^ 2 := (mul_left_cancel₀ hr (neg_inj.mp h10)).symm
       have hac : a' * c' = a * c := by
@@ -158,8 +159,8 @@ lemma uElemPow_eq_iff (h2 : (2 : F) ≠ 0) {r : F} (hr : r ≠ 0) (a c a' c' : F
         · right; simp [hc0]
       · right; exact ⟨rfl, rfl⟩
     · exfalso
-      have h00 : 1 - r * a * c = -(1 - r * a' * c') := congrArg (fun X : SL2 F => X.1 0 0) h
-      have h11 : 1 + r * a * c = -(1 + r * a' * c') := congrArg (fun X : SL2 F => X.1 1 1) h
+      have h00 : 1 - r * a * c = -(1 - r * a' * c') := congrArg (fun X : SL2 F => X.val 0 0) h
+      have h11 : 1 + r * a * c = -(1 + r * a' * c') := congrArg (fun X : SL2 F => X.val 1 1) h
       have h4 : (2 : F) * (2 : F) = 0 := by linear_combination h00 + h11
       exact h2 ((mul_eq_zero.mp h4).elim id id)
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
@@ -173,14 +174,14 @@ lemma uElemPow_eq_one_iff (h2 : (2 : F) ≠ 0) {r a c : F} (hac : a ≠ 0 ∨ c 
   · intro h
     rw [uElemPow, show (1 : PSL2 F) = QuotientGroup.mk 1 from rfl, psl2_mk_eq_iff] at h
     rcases h with h | h
-    · have h01 : r * a ^ 2 = 0 := congrArg (fun X : SL2 F => X.1 0 1) h
-      have h10 : -(r * c ^ 2) = 0 := congrArg (fun X : SL2 F => X.1 1 0) h
+    · have h01 : r * a ^ 2 = 0 := congrArg (fun X : SL2 F => X.val 0 1) h
+      have h10 : -(r * c ^ 2) = 0 := congrArg (fun X : SL2 F => X.val 1 0) h
       rcases hac with ha | hc
       · exact (mul_eq_zero.mp h01).resolve_right (pow_ne_zero 2 ha)
       · exact (mul_eq_zero.mp (neg_eq_zero.mp h10)).resolve_right (pow_ne_zero 2 hc)
     · exfalso
-      have h00 : 1 - r * a * c = -1 := congrArg (fun X : SL2 F => X.1 0 0) h
-      have h11 : 1 + r * a * c = -1 := congrArg (fun X : SL2 F => X.1 1 1) h
+      have h00 : 1 - r * a * c = -1 := congrArg (fun X : SL2 F => X.val 0 0) h
+      have h11 : 1 + r * a * c = -1 := congrArg (fun X : SL2 F => X.val 1 1) h
       have h4 : (2 : F) * (2 : F) = 0 := by linear_combination h00 + h11
       exact h2 ((mul_eq_zero.mp h4).elim id id)
   · rintro rfl
