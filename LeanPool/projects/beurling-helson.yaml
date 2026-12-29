@@ -46,11 +46,16 @@ main_results:
     transform differs from one by at most an explicit tolerance depending on M.
 - declaration: FourierBank.FourierChallenge.corollary12
   informal: >-
-    On a compact connected abelian group, a continuous function with modulus close to
-    one and absolutely summable Fourier coefficients is, after normalization, a unique
-    character times the exponential of a bounded phase. The Wiener norms of the powers
-    of a unimodular function that is not a multiple of a character satisfy the same
-    lower bound as on the circle.
+    Let f be continuous on a compact connected abelian group with absolutely
+    summable Haar Fourier coefficients whose absolute values sum to at most M,
+    with M at least 1. Suppose its modulus differs from one by at most tolerance M
+    at every point. After normalization, f is a character times the exponential
+    of i times a continuous real phase P, with log(2 + |P(x) − P(y)|) bounded by
+    C M⁸ (log 2M)² for all pairs of group elements. The character is unique and
+    the phase is unique up to a constant integer multiple of 2π among such
+    continuous factorizations. For a unimodular f that is not a constant multiple
+    of a character, each signed power satisfies the lower bound of Corollary 2
+    with d equal to the attained maximum of |P(x) − P(y)| over group elements.
 tags:
 - beurling-helson-theorem
 - wiener-algebra
