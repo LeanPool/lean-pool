@@ -3239,14 +3239,6 @@ def segments : List Segment :=
     segmentsPart8 ++ segmentsPart9 ++ segmentsPart10 ++ segmentsPart11 ++
     segmentsPart12 ++ segmentsPart13 ++ segmentsPart14 ++ segmentsPart15 ++
     segmentsPart16
--- Reassemble the pages before the existing elaborator decodes the natural-number literal.
-local macro "packedHexPages%" "[" pages:term,+ "]" : term => do
-  let chunks ← pages.getElems.mapM fun page => do
-    let some digits := (← Lean.expandMacro? page).bind Lean.Syntax.isStrLit?
-      | Lean.Macro.throwErrorAt page "expected a hexadecimal string page"
-    pure digits
-  let literal := Lean.Syntax.mkStrLit (String.join chunks.toList)
-  `(packedHex% $literal)
 
 local macro "sourceBitmapHexPage0%" : term =>
   `("\
