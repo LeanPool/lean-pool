@@ -28,31 +28,40 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 -/
 module
 
-public import LeanPool.ShortBinaryCodes.Rebuild32Q2Check52
-public import LeanPool.ShortBinaryCodes.Hit32Mask
-import all LeanPool.ShortBinaryCodes.Hit32Check3
+public import LeanPool.ShortBinaryCodes.Edge32Hit3
+public import LeanPool.ShortBinaryCodes.Hit32Geometry
+public import LeanPool.ShortBinaryCodes.Rebuild32Across
+public import LeanPool.ShortBinaryCodes.Rebuild32Span
 
 /-!
-Weight-20 transversals for exponent 5, mark 2. In the packed coefficient order
-`32 * a + b` the alternating mask keeps the even slots. This compact expression
-supplies the certificate data from the old table. We check every slot against
-the marked words before counting. The weight-12 masks have a different meaning.
+The crossing permutation matches the even subcodes. Restriction to this
+layer preserves the hitting condition since the tested weight is 20.
 -/
 @[expose] public section
 namespace LeanPool.ShortBinaryCodes.General.Edge32.Y5
-open Rebuild32.Q2.Check52 (linear quadratic words)
+open Hit32 Mark32 Rebuild32 Sharp32
 noncomputable section
 
-/-- Candidate bits for weight-20 words that vanish at the given coordinate. -/
-private def missed (i : Odd32.I) : ℕ :=
-  Hit32.Check3.mask i &&& ((2 ^ 1024 - 1) / 3)
-
-private theorem correct : Hit32.bitSpec missed linear quadratic := by decide +kernel
-
-/-- Count four-sets hitting all weight-20 supports of this marked representative. -/
+/-- Read the marked count through the permutation of the even subcodes. -/
 theorem hits_four : Hit32.transversals (Mark32.rep (true,2)) = 10085 := by
-  rw [Hit32.compute words correct]
-  decide +kernel
+  have same := Hit32.invariant
+    (C := Submodule.span _ (low (Mark32.rep (false, 2))))
+    (E := Submodule.span _ (low (Mark32.rep (true, 2)))) (by
+      refine ⟨crossPerm, fun w => ?_⟩
+      change _ ↔ pull crossPerm w ∈ _
+      rw [span_low _ (Mark32.valid _), span_low _ (Mark32.valid _), pull_weight]
+      exact and_congr_left (across_even w))
+  refine Eq.trans ?_ Y3.hits_four
+  convert same.symm using 1
+  all_goals
+    unfold transversals
+    congr 2
+    funext s
+    simp only [hits, Subtype.forall, span_low _ (Mark32.valid _)]
+    apply propext
+    apply forall_congr'
+    intro w
+    by_cases h : wt w = 20 <;> simp [h]
 
 end
 end LeanPool.ShortBinaryCodes.General.Edge32.Y5

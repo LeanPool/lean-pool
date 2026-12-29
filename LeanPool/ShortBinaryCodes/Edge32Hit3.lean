@@ -30,13 +30,11 @@ module
 
 public import LeanPool.ShortBinaryCodes.Rebuild32Q2Check32
 public import LeanPool.ShortBinaryCodes.Hit32Mask
-import all LeanPool.ShortBinaryCodes.Hit32Check1
 
 /-!
-Weight-20 transversals for exponent 3, mark 2. In the packed coefficient order
-`32 * a + b` the alternating mask keeps the even slots. This compact expression
-supplies the certificate data from the old table. We check every slot against
-the marked words before counting. The weight-12 masks have a different meaning.
+Weight-20 transversals for exponent 3, mark 2. Each coefficient pair
+selects a word from the marked tables. Use the same slot map as the
+checker, so the certificate needs no unmarked table or ordering convention.
 -/
 @[expose] public section
 namespace LeanPool.ShortBinaryCodes.General.Edge32.Y3
@@ -45,7 +43,13 @@ noncomputable section
 
 /-- Candidate bits for weight-20 words that vanish at the given coordinate. -/
 private def missed (i : Odd32.I) : ℕ :=
-  Hit32.Check1.mask i &&& ((2 ^ 1024 - 1) / 3)
+  let slots := List.finRange 32
+  let marked := slots.flatMap fun a =>
+    slots.filterMap fun b =>
+      let w := Hit32.bits linear quadratic a b
+      if Odd32.pop w == 20 then some (w, 1 <<< Hit32.cell a b) else none
+  marked.foldl (fun acc entry =>
+    if entry.1.testBit i.val then acc else acc ||| entry.2) 0
 
 private theorem correct : Hit32.bitSpec missed linear quadratic := by decide +kernel
 

@@ -1095,6 +1095,7 @@ related_formalizations:
   relationship: adapts
   note: We adapt only Edge32.collision from this MIT supplement. The statement is in
     Challenge.lean at line 60 and the proof in Edge32.lean at line 44. Both mark-2 representatives
-    and their word tables already occur here. We filter the unmarked masks and check the resulting
-    certificates against the marked words. The general radius bound and maximality result stay
-    in the supplement. We make no claim of new codes or priority.
+    and their word tables already occur here. The mask for the first code comes from its own
+    marked word table. Its count applies to the second code by the existing permutation of
+    the even subcodes, since the words tested have weight 20. The general radius bound and
+    maximality result stay in the supplement. We make no claim of new codes or priority.
