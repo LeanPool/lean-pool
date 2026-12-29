@@ -76,7 +76,7 @@ variable {γ : ℝ → X} {I : Set ℝ}
 lemma seg_mem (hI : Convex ℝ I) {p q : ℝ} (hp : p ∈ I) (hq : q ∈ I) (s : unitInterval) :
     p + s * (q - p) ∈ I :=
   by
-  have := hI hp hq (a := 1 - s) (b := s) (by linarith [s.2.2]) s.2.1 (by ring)
+  have := hI hp hq (a := 1 - s) (b := s) (by linarith [s.property.2]) s.property.1 (by ring)
   convert this using 1; simp only [smul_eq_mul]; ring
 
 lemma Rl.symm {p q : ℝ} (h : Rl S Q γ p q) : Rl S Q γ q p := by

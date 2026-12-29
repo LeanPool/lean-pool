@@ -54,32 +54,32 @@ private theorem strip_min_dist (a b : ℝ) (ha : 0 ≤ a) (g h : StripCurve) :
     |stripGapMinimum a b ha g - stripGapMinimum a b ha h| ≤ dist g h := by
   -- Apply the infimum bound to evaluation on the nonempty strip.
   let : Nonempty (stripGapSet a b) := (strip_nonempty a b ha).to_subtype
-  have he (f : StripCurve) : range (fun u : stripGapSet a b => f u.1) = f '' stripGapSet a b := by
+  have he (f : StripCurve) : range (fun u : stripGapSet a b => f u.val) = f '' stripGapSet a b := by
     ext x; simp only [mem_range, mem_image]; constructor
     · rintro ⟨⟨u, hu⟩, rfl⟩; exact ⟨u, hu, rfl⟩
     · rintro ⟨u, hu, rfl⟩; exact ⟨⟨u, hu⟩, rfl⟩
-  have hb (f : StripCurve) : BddBelow (range (fun u : stripGapSet a b => f u.1)) := by
+  have hb (f : StripCurve) : BddBelow (range (fun u : stripGapSet a b => f u.val)) := by
     rw [he]; exact ((strip_compact a b).image f.continuous).bddBelow
   have hh := abs_sInf_range_sub_le_of_forall_abs_sub_le (hb g) (hb h)
     (fun u => by simpa only [Real.dist_eq] using (ContinuousMap.dist_apply_le_dist (f := g) (g := h)
-      u.1))
+      u.val))
   simpa only [he, stripGapMinimum] using hh
 
 private theorem mesh_min_dist (a b : ℝ) (ha : 0 ≤ a) (m : ℕ) (g h : StripCurve) :
     |stripMeshGapMinimum a b ha m g - stripMeshGapMinimum a b ha m h| ≤ dist g h := by
   -- The same estimate applies to the nonempty finite set of selected vertices.
   let : Nonempty (stripMeshSet a b m) := (mesh_nonempty a b ha m).to_subtype
-  have he (f : StripCurve) : range (fun j : stripMeshSet a b m => f (stripMeshPoint m j.1)) =
+  have he (f : StripCurve) : range (fun j : stripMeshSet a b m => f (stripMeshPoint m j.val)) =
       (fun j => f (stripMeshPoint m j)) '' stripMeshSet a b m := by
     ext x; simp only [mem_range, mem_image]; constructor
     · rintro ⟨⟨j, hj⟩, rfl⟩; exact ⟨j, hj, rfl⟩
     · rintro ⟨j, hj, rfl⟩; exact ⟨⟨j, hj⟩, rfl⟩
   have hb (f : StripCurve) : BddBelow (range (fun j : stripMeshSet a b m => f (stripMeshPoint m
-    j.1))) := by
+    j.val))) := by
     rw [he]; exact ((Set.toFinite (stripMeshSet a b m)).image _).bddBelow
   have hh := abs_sInf_range_sub_le_of_forall_abs_sub_le (hb g) (hb h)
     (fun j => by simpa only [Real.dist_eq] using (ContinuousMap.dist_apply_le_dist (f := g) (g := h)
-      (stripMeshPoint m j.1)))
+      (stripMeshPoint m j.val)))
   simpa only [he, stripMeshGapMinimum] using hh
 
 private theorem mesh_min_tendsto (a b : ℝ) (ha : 0 ≤ a) (g : StripCurve) :

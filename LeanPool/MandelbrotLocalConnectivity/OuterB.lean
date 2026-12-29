@@ -1091,21 +1091,21 @@ theorem exists_walk [Finite ι] [Nonempty ι] :
   have hstep :
     ∀ d : D,
       ∃ d' : D,
-        q d'.1.1 (d'.1.2.1 * I) = q d.1.1 (d.1.2.2 * I) ∧
-          ¬(d'.1.1 = d.1.1 ∧ d'.1.2.1 = d.1.2.2 ∧ d'.1.2.2 = d.1.2.1) :=
+        q d'.val.1 (d'.val.2.1 * I) = q d.val.1 (d.val.2.2 * I) ∧
+          ¬(d'.val.1 = d.val.1 ∧ d'.val.2.1 = d.val.2.2 ∧ d'.val.2.2 = d.val.2.1) :=
     fun d => by
-    obtain ⟨j, x', y', h1, h2, h3⟩ := H.next d.2
+    obtain ⟨j, x', y', h1, h2, h3⟩ := H.next d.property
     exact ⟨⟨(j, x', y'), h1⟩, h2, h3⟩
   choose f hf hf' using hstep
   obtain ⟨i₀, x₀, y₀, h₀⟩ := H.exists_d
   let d : ℕ → D := fun k => f^[k] ⟨(i₀, x₀, y₀), h₀⟩
   have hd : ∀ k, d (k + 1) = f (d k) := fun k => Function.iterate_succ_apply' _ _ _
-  let v : ℕ → ℂ := fun k => q (d k).1.1 ((d k).1.2.1 * I)
+  let v : ℕ → ℂ := fun k => q (d k).val.1 ((d k).val.2.1 * I)
   have hrep : ∃ n, ∃ m < n, v m = v n :=
     by
     obtain ⟨m, n, hmn, he⟩ :=
       Set.Finite.exists_lt_map_eq_of_forall_mem (f := v) (t :=
-        {v : ℂ | ∃ i, ∃ θ ∈ T₁ q i, v = q i (θ * I)}) (fun k => ⟨_, _, (d k).2.vert.1, rfl⟩)
+        {v : ℂ | ∃ i, ∃ θ ∈ T₁ q i, v = q i (θ * I)}) (fun k => ⟨_, _, (d k).property.vert.1, rfl⟩)
         H.vert_fin
     exact ⟨n, m, hmn, he⟩
   obtain ⟨m, hm, he⟩ := Nat.find_spec hrep
@@ -1113,8 +1113,8 @@ theorem exists_walk [Finite ι] [Nonempty ι] :
   have hmin : ∀ k < n, ∀ l < k, v l ≠ v k := fun k hk l hl h =>
     Nat.find_min hrep hk ⟨l, hl, h⟩
   refine
-    ⟨n - m, fun k => (d (m + k)).1.1, fun k => (d (m + k)).1.2.1, fun k =>
-      (d (m + k)).1.2.2, by omega, fun k => (d (m + k)).2, fun k => ?_, fun k => ?_, ?_,
+    ⟨n - m, fun k => (d (m + k)).val.1, fun k => (d (m + k)).val.2.1, fun k =>
+      (d (m + k)).val.2.2, by omega, fun k => (d (m + k)).property, fun k => ?_, fun k => ?_, ?_,
       fun k hk l hl hkl => ?_⟩
   · have := hf (d (m + k)); rw [← hd] at this; exact this
   · have := hf' (d (m + k)); rw [← hd] at this; exact this
@@ -1611,7 +1611,7 @@ lemma length [Fintype ι] (H : Sys q ε V) {X : Set ℂ} {ℓ : ℝ} (hℓ : 0 �
     exact
       sum_vol (fun k : Fin N => i k) (fun k => Ioo (a k) (b k)) (fun _ => measurableSet_Ioo)
         (fun k => Ioo_subset_Icc_self.trans (hE k).sub) fun k l hkl hi =>
-        hdis k k.2 l l.2 (fun h => hkl (Fin.ext h)) hi
+        hdis k k.isLt l l.isLt (fun h => hkl (Fin.ext h)) hi
   calc
     len X (Jw q N i x y) ≤ ∑ k : Fin N, ENNReal.ofReal ℓ * volume (Ioo (a k) (b k)) :=
       by
@@ -1990,7 +1990,7 @@ theorem outer_balls {E : Set ℂ} (hE : E.Finite) {P : ℂ → ℂ} (hP : Univ E
   have hYc : IsPreconnected Eᶜ := (isPathConnected_compl hE).isConnected.isPreconnected
   have hr := rr_pos hR
   have hr1 := rr_lt R
-  choose a ha haP using fun p : N => hP.surj hYo hYc p (hN p.2)
+  choose a ha haP using fun p : N => hP.surj hYo hYc p (hN p.property)
   have ha1 : ∀ p, ‖a p‖ < 1 := fun p => mem_ball1.1 (ha p)
   set Pp : N → ℂ → ℂ := fun p w => P (mob (a p) w) with hPp
   have hPU : ∀ p, Univ Eᶜ (Pp p) := fun p => univ_mob hP (ha1 p)
@@ -2012,7 +2012,7 @@ theorem outer_balls {E : Set ℂ} (hE : E.Finite) {P : ℂ → ℂ} (hP : Univ E
     have h8 := circ_norm hr θ
     have h9 : ‖(rr R : ℂ) * exp (θ * I)‖ < 1 := by rw [h8]; exact hr1
     refine
-      ⟨p, p.2, a p, mob (a p) (rr R * exp (θ * I)), ha1 p, norm_mob_lt (ha1 p) h9, haP p,
+      ⟨p, p.property, a p, mob (a p) (rr R * exp (θ * I)), ha1 p, norm_mob_lt (ha1 p) h9, haP p,
         h7.symm, ?_⟩
     have h10 := dd_mob_mob (ha1 p) (x := 0) (by simp) h9
     rw [mob_zero] at h10; rw [h10]; exact (dd_eq_iff h9 R).2 h8

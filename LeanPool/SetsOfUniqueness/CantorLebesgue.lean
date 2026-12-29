@@ -51,15 +51,15 @@ theorem tendsto_zero_of_sq_div_one_add {d : ℕ → ℝ} (hd : ∀ n, 0 ≤ d n)
 `0` almost everywhere, the sums of the absolute values of their coefficients tend to `0`. -/
 theorem tendsto_sum_norm_of_ae_tendsto (c : ℤ → ℂ) (S : ℕ → Finset ℤ) (M : ℕ)
     (hS : ∀ n, (S n).card ≤ M)
-    (h : ∀ᵐ x : 𝕋, Tendsto (fun n => ∑ m ∈ S n, c m * fourier m x) atTop (𝓝 0)) :
+    (h : ∀ᵐ x : 𝕋, Tendsto (fun n => ∑ m ∈ S n, c m * AddCircle.fourier m x) atTop (𝓝 0)) :
     Tendsto (fun n => ∑ m ∈ S n, ‖c m‖) atTop (𝓝 0) := by
   set d : ℕ → ℝ := fun n => ∑ m ∈ S n, ‖c m‖ with hd
   have hd0 : ∀ n, 0 ≤ d n := fun n => Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hd1 : ∀ n, 0 < 1 + d n := fun n => by have := hd0 n; positivity
-  have hle : ∀ (n : ℕ) (x : 𝕋), ‖∑ m ∈ S n, c m * fourier m x‖ ≤ d n := fun n x =>
+  have hle : ∀ (n : ℕ) (x : 𝕋), ‖∑ m ∈ S n, c m * AddCircle.fourier m x‖ ≤ d n := fun n x =>
     norm_sum_le_of_le _ fun m _ => by
-      rw [norm_mul, fourier_apply, Circle.norm_coe, mul_one]
-  have h1 : Tendsto (fun n => ∫ x : 𝕋, (‖∑ m ∈ S n, c m * fourier m x‖ / (1 + d n)) ^ 2)
+      rw [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, mul_one]
+  have h1 : Tendsto (fun n => ∫ x : 𝕋, (‖∑ m ∈ S n, c m * AddCircle.fourier m x‖ / (1 + d n)) ^ 2)
       atTop (𝓝 (∫ _ : 𝕋, (0 : ℝ))) := by
     refine tendsto_integral_of_dominated_convergence (fun _ => 1) (fun n => ?_) (integrable_const _)
       (fun n => Eventually.of_forall fun x => ?_) ?_
@@ -75,7 +75,7 @@ theorem tendsto_sum_norm_of_ae_tendsto (c : ℤ → ℂ) (S : ℕ → Finset ℤ
         (div_le_self (norm_nonneg _) (by linarith [hd0 n])) 2
   rw [integral_zero] at h1
   have h3 : ∀ n, (d n / (1 + d n)) ^ 2 ≤ M / (2 * Real.pi) *
-      ∫ x : 𝕋, (‖∑ m ∈ S n, c m * fourier m x‖ / (1 + d n)) ^ 2 := fun n => by
+      ∫ x : 𝕋, (‖∑ m ∈ S n, c m * AddCircle.fourier m x‖ / (1 + d n)) ^ 2 := fun n => by
     have h4 : d n ^ 2 ≤ M * ∑ m ∈ S n, ‖c m‖ ^ 2 :=
       (sq_sum_le_card_mul_sum_sq (s := S n) (f := fun m => ‖c m‖)).trans
         (by gcongr; exact_mod_cast hS n)
@@ -118,33 +118,33 @@ theorem cantor_lebesgue (c : ℤ → ℂ)
 
 /-- The Fourier coefficients of an indicator function are integrals of characters over the set. -/
 theorem fourierCoeff_indicator_neg {E : Set 𝕋} (hE : MeasurableSet E) (k : ℤ) :
-    fourierCoeff (E.indicator fun _ => (1 : ℂ)) (-k) =
-      ∫ x in E, fourier k x ∂AddCircle.haarAddCircle := by
-  rw [fourierCoeff, neg_neg, ← integral_indicator hE]
+    AddCircle.fourierCoeff (E.indicator fun _ => (1 : ℂ)) (-k) =
+      ∫ x in E, AddCircle.fourier k x ∂AddCircle.haarAddCircle := by
+  rw [AddCircle.fourierCoeff, neg_neg, ← integral_indicator hE]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   by_cases hx : x ∈ E <;> simp [hx]
 
 /-- The Fourier coefficients of an indicator function tend to `0`. -/
 theorem tendsto_fourierCoeff_indicator {E : Set 𝕋} (hE : MeasurableSet E) :
-    Tendsto (fourierCoeff (E.indicator fun _ => (1 : ℂ))) cofinite (𝓝 0) := by
+    Tendsto (AddCircle.fourierCoeff (E.indicator fun _ => (1 : ℂ))) cofinite (𝓝 0) := by
   have hL : MemLp (E.indicator fun _ => (1 : ℂ)) 2 (AddCircle.haarAddCircle (T := 2 * Real.pi)) :=
     memLp_indicator_const 2 hE.nullMeasurableSet 1 (Or.inr (measure_ne_top _ _))
-  have h1 := (hasSum_sq_fourierCoeff (hL.toLp _)).summable.tendsto_cofinite_zero.sqrt
-  rw [fourierCoeff_congr_ae hL.coeFn_toLp] at h1
+  have h1 := (AddCircle.hasSum_sq_fourierCoeff (hL.toLp _)).summable.tendsto_cofinite_zero.sqrt
+  rw [AddCircle.fourierCoeff_congr_ae hL.coeFn_toLp] at h1
   simp only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] at h1
   exact tendsto_zero_iff_norm_tendsto_zero.mpr h1
 
 /-- The Fourier series of an element of the Wiener algebra can be integrated termwise over a set. -/
 theorem tsum_coeff_mul_setIntegral (f : Wiener) (E : Set 𝕋) :
-    ∑' k : ℤ, coeff f k * ∫ x in E, fourier k x ∂AddCircle.haarAddCircle =
+    ∑' k : ℤ, coeff f k * ∫ x in E, AddCircle.fourier k x ∂AddCircle.haarAddCircle =
       ∫ x in E, ev f x ∂AddCircle.haarAddCircle := by
-  have hn : ∀ (k : ℤ) (x : 𝕋), ‖coeff f k * fourier k x‖ = ‖coeff f k‖ := fun k x => by
-    rw [norm_mul, fourier_apply, Circle.norm_coe, mul_one]
+  have hn : ∀ (k : ℤ) (x : 𝕋), ‖coeff f k * AddCircle.fourier k x‖ = ‖coeff f k‖ := fun k x => by
+    rw [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, mul_one]
   have hsum : Summable fun k : ℤ =>
-      ∫ x in E, ‖coeff f k * fourier k x‖ ∂AddCircle.haarAddCircle := by
+      ∫ x in E, ‖coeff f k * AddCircle.fourier k x‖ ∂AddCircle.haarAddCircle := by
     simp_rw [hn, integral_const]
     exact (summable_norm_coeff f).const_smul _
-  have hint : ∀ k : ℤ, Integrable (fun x : 𝕋 => coeff f k * fourier k x)
+  have hint : ∀ k : ℤ, Integrable (fun x : 𝕋 => coeff f k * AddCircle.fourier k x)
       (AddCircle.haarAddCircle.restrict E) := fun k =>
     Continuous.integrable_of_hasCompactSupport (by fun_prop) (HasCompactSupport.of_compactSpace _)
   simp_rw [← integral_const_mul]
@@ -155,12 +155,12 @@ theorem tsum_coeff_mul_setIntegral (f : Wiener) (E : Set 𝕋) :
 theorem exists_suppIn_of_measure_pos (E : Set 𝕋) (hE : IsClosed E) (h : 0 < volume E) :
     ∃ T : PF, T ≠ 0 ∧ SuppIn T E := by
   obtain ⟨T, hT⟩ := exists_PF_of_tendsto _ (tendsto_fourierCoeff_indicator hE.measurableSet)
-  have hT' : ∀ k, T (-k) = ∫ x in E, fourier k x ∂AddCircle.haarAddCircle := fun k => by
+  have hT' : ∀ k, T (-k) = ∫ x in E, AddCircle.fourier k x ∂AddCircle.haarAddCircle := fun k => by
     rw [hT, fourierCoeff_indicator_neg hE.measurableSet]
   refine ⟨T, fun h0 => ?_, fun f hf => ?_⟩
   · have h1 := hT' 0
     rw [h0, PF_zero_apply] at h1
-    simp only [fourier_zero, integral_const, measureReal_restrict_apply_univ] at h1
+    simp only [AddCircle.fourier_zero, integral_const, measureReal_restrict_apply_univ] at h1
     have h2 : AddCircle.haarAddCircle.real E = 0 := by simpa using h1.symm
     rw [measureReal_eq_zero_iff] at h2
     refine h.ne' ?_

@@ -1139,7 +1139,7 @@ theorem repellingP {c w z : ℂ} {n p : ℕ} (hn : 0 < n) (hp : 0 < p) (hw : (f 
     · refine hθP ⟨_, hxP, ?_⟩
       have : z + t • (z + ↑T * u - z) - z = ((t * T : ℝ) : ℂ) * u := by simp; ring
       simp only
-      rw [this, arg_real_mul _ (by positivity)]
+      rw [this, arg_ofReal_mul (by positivity) _]
       simp only [u]
       rw [arg_exp_mul_I, toIocMod_eq_self]
       constructor

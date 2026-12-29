@@ -70,8 +70,8 @@ theorem exists_readout_coupling {Ω κ : Type*} [MeasurableSpace Ω] [Finite κ]
     (hP : IsDirectedLandscapeLaw P) (z : κ → DirectedLandscapeDomain)
     (zn : ℕ → κ → DirectedLandscapeDomain)
     (hz : ∀ j, Tendsto (fun n => zn n j) atTop (𝓝 (z j)))
-    (hgrid : ∀ j, ∀ᶠ n : ℕ in atTop, ∃ p q : ℤ, (zn n j).1 2 = (p : ℝ) / n ∧
-      (zn n j).1 3 = (q : ℝ) / n) :
+    (hgrid : ∀ j, ∀ᶠ n : ℕ in atTop, ∃ p q : ℤ, (zn n j).val 2 = (p : ℝ) / n ∧
+      (zn n j).val 3 = (q : ℝ) / n) :
     ∃ (X : Type) (_ : MeasurableSpace X) (ρ : Measure X) (_ : IsProbabilityMeasure ρ)
       (V : ℕ → X → κ → ℝ) (Vlim : X → κ → ℝ),
       (∀ n j, Measurable fun x => V n x j) ∧ (∀ j, Measurable fun x => Vlim x j) ∧
@@ -85,15 +85,15 @@ theorem exists_readout_coupling {Ω κ : Type*} [MeasurableSpace Ω] [Finite κ]
   obtain ⟨ρ, hρ, h0, hn, hconv⟩ := brownianLPP_interpolant_coupling μ W hW hind P hP
   choose i hi using fun j => liftedRectangle_interior_cover (z j)
   have hlift (j : κ) (u : DirectedLandscapeDomain)
-      (hu : u ∈ interior (strictTimeLiftedRectangle (i j))) : u.1 ∈ KP (i j) := by
+      (hu : u ∈ interior (strictTimeLiftedRectangle (i j))) : u.val ∈ KP (i j) := by
     have h : u ∈ strictTimeLiftedRectangle (i j) := interior_subset hu
     exact h
-  have hzK (j : κ) : (z j).1 ∈ KP (i j) := hlift j _ (hi j)
-  have hev (j : κ) : ∀ᶠ n in atTop, (zn n j).1 ∈ KP (i j) :=
+  have hzK (j : κ) : (z j).val ∈ KP (i j) := hlift j _ (hi j)
+  have hev (j : κ) : ∀ᶠ n in atTop, (zn n j).val ∈ KP (i j) :=
     ((hz j).eventually (isOpen_interior.mem_nhds (hi j))).mono fun n h => hlift j _ h
   let w : ℕ → (j : κ) → KP (i j) := fun n j =>
-    if h : (zn n j).1 ∈ KP (i j) then ⟨(zn n j).1, h⟩ else ⟨(z j).1, hzK j⟩
-  have hw (j : κ) : Tendsto (fun n => w n j) atTop (𝓝 ⟨(z j).1, hzK j⟩) := by
+    if h : (zn n j).val ∈ KP (i j) then ⟨(zn n j).val, h⟩ else ⟨(z j).val, hzK j⟩
+  have hw (j : κ) : Tendsto (fun n => w n j) atTop (𝓝 ⟨(z j).val, hzK j⟩) := by
     rw [tendsto_subtype_rng]
     refine ((continuous_subtypeVal.tendsto (z j)).comp (hz j)).congr' ?_
     filter_upwards [hev j] with n hn
@@ -105,13 +105,13 @@ theorem exists_readout_coupling {Ω κ : Type*} [MeasurableSpace Ω] [Finite κ]
     exact (isClosed_iInter fun j => isClosed_le
       ((continuous_eval_const _).comp (continuous_apply _)) continuous_const).measurableSet
   refine ⟨_, inferInstance, ρ, hρ, fun n x j => x (n + 1) (i j) (w n j),
-    fun x j => x 0 (i j) ⟨(z j).1, hzK j⟩, fun n j => ?_, fun j => ?_, ?_, ?_, fun c => ?_⟩
+    fun x j => x 0 (i j) ⟨(z j).val, hzK j⟩, fun n j => ?_, fun j => ?_, ?_, ?_, fun c => ?_⟩
   · exact (continuous_eval_const (w n j)).measurable.comp
       ((measurable_pi_apply (i j)).comp (hpr (n + 1)))
-  · exact (continuous_eval_const (⟨(z j).1, hzK j⟩ : KP (i j))).measurable.comp
+  · exact (continuous_eval_const (⟨(z j).val, hzK j⟩ : KP (i j))).measurable.comp
       ((measurable_pi_apply (i j)).comp (hpr 0))
   · filter_upwards [hconv] with x hx j
-    exact (continuous_eval.tendsto (x 0 (i j), (⟨(z j).1, hzK j⟩ : KP (i j)))).comp
+    exact (continuous_eval.tendsto (x 0 (i j), (⟨(z j).val, hzK j⟩ : KP (i j)))).comp
       ((hx (i j)).prodMk_nhds (hw j))
   · have hall := (eventually_all.mpr hev).and ((eventually_all.mpr hgrid).and
       ((eventually_ge_atTop 1).and (eventually_all.mpr fun j => eventually_ge_atTop
@@ -133,7 +133,7 @@ theorem exists_readout_coupling {Ω κ : Type*} [MeasurableSpace Ω] [Finite κ]
       (aemeasurable_brownianJointField R₀ a₀ b₀ c₀ d₀ hR₀ hab₀ hbc₀ hcd₀ μ W hW n)
       (hcls (w n) c), hmap, Measure.map_apply (hpr (n + 1)) (hcls (w n) c)]
     rfl
-  · have hS := hcls (fun j => ⟨(z j).1, hzK j⟩) c
+  · have hS := hcls (fun j => ⟨(z j).val, hzK j⟩) c
     have h1 := Measure.map_apply (μ := ρ) (hpr 0) hS
     rw [h0] at h1
     have h2 := Measure.map_apply
@@ -148,8 +148,8 @@ variable {Ω κ : Type*} [MeasurableSpace Ω] [Finite κ] (μ : Measure Ω)
   (hP : IsDirectedLandscapeLaw P) (z : κ → DirectedLandscapeDomain)
   (zn : ℕ → κ → DirectedLandscapeDomain)
   (hz : ∀ j, Tendsto (fun n => zn n j) atTop (𝓝 (z j)))
-  (hgrid : ∀ j, ∀ᶠ n : ℕ in atTop, ∃ p q : ℤ, (zn n j).1 2 = (p : ℝ) / n ∧
-    (zn n j).1 3 = (q : ℝ) / n)
+  (hgrid : ∀ j, ∀ᶠ n : ℕ in atTop, ∃ p q : ℤ, (zn n j).val 2 = (p : ℝ) / n ∧
+    (zn n j).val 3 = (q : ℝ) / n)
   (c c' : κ → ℝ) (cn : ℕ → κ → ℝ) {ℓ : ℝ}
   (hℓ : Tendsto (fun n => μ.real {ω | ∀ j, blppLandscapeReadout W n (zn n j) ω ≤ cn n j}) atTop
     (𝓝 ℓ))

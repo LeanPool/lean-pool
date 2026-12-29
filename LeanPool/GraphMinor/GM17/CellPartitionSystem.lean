@@ -66,11 +66,11 @@ noncomputable def faceOf (L : GapT Γ) : Set S := if h : ∃ O, Γ.IsFace O
 
 open Classical in
 /-- The two ends of a gap. -/
-noncomputable def gapEnds (L : GapT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ L.1)
+noncomputable def gapEnds (L : GapT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ L.val)
 
 open Classical in
 /-- The nodes of a cell. -/
-noncomputable def cellNodes (c : CellT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ tilde c.1)
+noncomputable def cellNodes (c : CellT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ tilde c.val)
 
 omit [T2Space S] in
 theorem mem_gapEnds {L : GapT Γ} {n : S} : n ∈ gapEnds L ↔ n ∈ Γ.N ∧ n ∈ L.val := by simp [gapEnds]

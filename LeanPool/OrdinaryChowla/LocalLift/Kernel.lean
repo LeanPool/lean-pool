@@ -91,7 +91,7 @@ private theorem bounded_equations {H : ℕ}
     rw [LinearEquiv.apply_symm_apply]
     ext k
     simp [Pi.single_apply, Basis.equivFun_self, eq_comm]
-  rw [LinearMap.toMatrix'_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, h]
+  rw [LinearMap.toMatrix'_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h]
   cases i with
   | inl i => exact hπ _ _
   | inr ik => exact hb j ik.1 ik.2
@@ -108,7 +108,7 @@ theorem bounded_central_in_kernel (F : NilpotentLieFiltration L s)
       u ∈ LinearMap.ker A.mulVecLin ↔
         π (b.equivFun.symm u) = 0 ∧ ∀ y : L, ⁅b.equivFun.symm u, y⁆ = 0 := by
     rw [← equations_eq b c π, LinearMap.mem_ker, Matrix.mulVecLin_apply]
-    simp only [A, LinearMap.toMatrix'_mulVec, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [A, LinearMap.toMatrix'_mulVec, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   obtain ⟨x, hx, hπx, hz⟩ := central_in_kernel F π hker
   obtain ⟨r, hr, v, _, hv, hh⟩ := exists_bounded_rational_kernel_family A hH
     (bounded_equations b c π hπ hb)

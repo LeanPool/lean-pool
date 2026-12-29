@@ -136,14 +136,14 @@ abbrev FullReel (q) := ↥(det.ker : Subgroup (Gq q))
 /-- The homomorphism from the full reel group into `CX` with Galois part `hereG q g` and trivial
 base part. -/
 def stride : FullReel q →* CX where
-  toFun g := ⟨hereG q g.1,1,by rw [map_one, Glacier.dpos_local q g.property]⟩
+  toFun g := ⟨hereG q g.val,1,by rw [map_one, Glacier.dpos_local q g.property]⟩
   map_one' := Duo.ext (map_one _) rfl
   map_mul' _ _ := Duo.ext (map_mul (hereG q) _ _) (mul_one _).symm
 
 lemma stride_mem (g : FullReel q) : stride g ∈ harbor q := harbor_base rfl
 
 lemma stride_cv (g : FullReel q) :
-    cxCV (stride g) = Glacier.slot q g.1 g.2 := Duo.ext rfl (map_one resC)
+    cxCV (stride g) = Glacier.slot q g.val g.property := Duo.ext rfl (map_one resC)
 
 /-- The element of `CX` obtained from the upper unipotent matrix with entry `x`. -/
 def leeward (x : ℚ_[q]) := stride (q := q) ⟨_,det_upper x⟩

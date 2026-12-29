@@ -94,7 +94,7 @@ places of S acts through the character χ. -/
 def LevelForm : Type := levelSpace (algFormRep κ e) _ (χ.comp (levelOf.reduction ..))
   deriving AddCommGroup, Module ℂ, Module ℚ
 
-instance : CoeFun (S.LevelForm H χ κ e) fun _ ↦ Gf E n → WeylIndex n κ → ℂ := ⟨(·.1.1)⟩
+instance : CoeFun (S.LevelForm H χ κ e) fun _ ↦ Gf E n → WeylIndex n κ → ℂ := ⟨(·.val.val)⟩
 
 attribute [local simp] map_classSum mul_classSum mul_sum Rat.smul_def mul_nonneg gramForm_apply
   toLinearMapₛₗ₂'_apply dotProduct mulVec

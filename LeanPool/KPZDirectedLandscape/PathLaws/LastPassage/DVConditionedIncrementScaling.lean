@@ -27,13 +27,13 @@ theorem dvCoalescedBridge_top_eval_map (k : ℕ) (T : ℝ≥0) (hT : (0 : ℝ) <
       Measure (Fin (k + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ))).map
       (fun X => X (Fin.last k) u) =
     (brownianChamberEntranceMeasure (k + 1) 1).map
-      (fun x => Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 (Fin.last k)) := by
+      (fun x => Real.sqrt ((u : ℝ) * (T - u) / T) * x.val (Fin.last k)) := by
   have h := dvCoalescedBridge_eval_map (k + 1) T hT u hu huT
   have he : Measurable (fun x : Fin (k + 1) → ℝ => x (Fin.last k)) := measurable_pi_apply _
   have hf : Measurable (fun X : Fin (k + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ) => fun i => X i u) :=
     Measurable.of_eval fun i => (ContinuousMap.measurable_eval u).comp (measurable_pi_apply i)
   have hg : Measurable (fun x : BrownianChamber (k + 1) =>
-      fun i => Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 i) :=
+      fun i => Real.sqrt ((u : ℝ) * (T - u) / T) * x.val i) :=
     Measurable.of_eval fun i => measurable_const.mul
       ((measurable_pi_apply i).comp measurable_subtypeVal)
   have h' := congrArg (Measure.map (fun x : Fin (k + 1) → ℝ => x (Fin.last k))) h
@@ -48,7 +48,7 @@ theorem dvCoalescedBridge_signed_eval_map (k : ℕ) (T : ℝ≥0) (hT : (0 : ℝ
       else (dvCoalescedBridge (k + 1) T hT).map (fun X => -X 0 u) : ProbabilityMeasure ℝ).toMeasure
         =
     (brownianChamberEntranceMeasure (k + 1) 1).map
-      (fun x => Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 (Fin.last k)) := by
+      (fun x => Real.sqrt ((u : ℝ) * (T - u) / T) * x.val (Fin.last k)) := by
   cases upper
   · simp only [Bool.false_eq_true, ite_false, ProbabilityMeasure.toMeasure_map]
     have h := congrArg (fun μ : ProbabilityMeasure C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
@@ -101,7 +101,7 @@ theorem dvCoalescedBridge_signed_eval_map_all (k : ℕ) (T : ℝ≥0) (hT : (0 :
       else (dvCoalescedBridge (k + 1) T hT).map (fun X => -X 0 u) : ProbabilityMeasure ℝ).toMeasure
         =
     (brownianChamberEntranceMeasure (k + 1) 1).map
-      (fun x => Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 (Fin.last k)) := by
+      (fun x => Real.sqrt ((u : ℝ) * (T - u) / T) * x.val (Fin.last k)) := by
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure (k + 1) 1) :=
     brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by norm_num)
   by_cases hu : (u : ℝ) = 0
@@ -117,7 +117,7 @@ theorem dvCoalescedBridge_signed_eval_map_all (k : ℕ) (T : ℝ≥0) (hT : (0 :
         Measure.map_const, measure_univ, one_smul] using
         dvCoalescedBridge_signed_endpoint_map k T hT upper true
     · exact dvCoalescedBridge_signed_eval_map k T hT u
-        (lt_of_le_of_ne u.2.1 (Ne.symm hu)) (lt_of_le_of_ne u.2.2 huT) upper
+        (lt_of_le_of_ne u.property.1 (Ne.symm hu)) (lt_of_le_of_ne u.property.2 huT) upper
 
 /-- For all times, the independent signed bridge readouts have the
 scaled product law in Dauvergne–Virág (18). -/
@@ -132,8 +132,8 @@ theorem dvCoalescedBridge_signed_sum_map (k l : ℕ) (T q : ℝ≥0)
     ((D : Measure ℝ).prod (C : Measure ℝ)).map (fun p => a * p.1 + p.2) =
       ((brownianChamberEntranceMeasure (k + 1) 1).prod
         (brownianChamberEntranceMeasure (l + 1) 1)).map
-        (fun p => (a * Real.sqrt ((u : ℝ) * (T - u) / T)) * p.1.1 (Fin.last k) +
-          Real.sqrt ((v : ℝ) * (q - v) / q) * p.2.1 (Fin.last l)) := by
+        (fun p => (a * Real.sqrt ((u : ℝ) * (T - u) / T)) * p.1.val (Fin.last k) +
+          Real.sqrt ((v : ℝ) * (q - v) / q) * p.2.val (Fin.last l)) := by
   intro D C
   have hD := dvCoalescedBridge_signed_eval_map_all k T hT u sign₁
   have hC := dvCoalescedBridge_signed_eval_map_all l q hq v sign₂
@@ -144,10 +144,10 @@ theorem dvCoalescedBridge_signed_sum_map (k l : ℕ) (T q : ℝ≥0)
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure (l + 1) 1) :=
     brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by norm_num)
   have hfk : Measurable (fun x : BrownianChamber (k + 1) =>
-      Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 (Fin.last k)) :=
+      Real.sqrt ((u : ℝ) * (T - u) / T) * x.val (Fin.last k)) :=
     measurable_const.mul ((measurable_pi_apply _).comp measurable_subtypeVal)
   have hfl : Measurable (fun x : BrownianChamber (l + 1) =>
-      Real.sqrt ((v : ℝ) * (q - v) / q) * x.1 (Fin.last l)) :=
+      Real.sqrt ((v : ℝ) * (q - v) / q) * x.val (Fin.last l)) :=
     measurable_const.mul ((measurable_pi_apply _).comp measurable_subtypeVal)
   rw [hD, hC, Measure.map_prod_map _ _ hfk hfl,
     Measure.map_map (by fun_prop) (hfk.prodMap hfl)]
@@ -169,8 +169,8 @@ theorem dv_conditioned_upper_comparator_map {n : ℕ} (r : Fin (n + 1))
         (fun p => a * p.1 + p.2)) =
       ((brownianChamberEntranceMeasure (r.rev.val + 1) 1).prod
         (brownianChamberEntranceMeasure (r.val + 1) 1)).map
-        (fun p => (a * Real.sqrt ((u : ℝ) * (T - u) / T) * p.1.1 (Fin.last r.rev.val)) +
-          Real.sqrt ((w : ℝ) * (q - w) / q) * p.2.1 (Fin.last r.val)) := by
+        (fun p => (a * Real.sqrt ((u : ℝ) * (T - u) / T) * p.1.val (Fin.last r.rev.val)) +
+          Real.sqrt ((w : ℝ) * (q - w) / q) * p.2.val (Fin.last r.val)) := by
   simpa only [Bool.false_eq_true, ite_false, ite_true] using
     (dvCoalescedBridge_signed_sum_map r.rev.val r.val T q hT hq u w a false true)
 
@@ -187,8 +187,8 @@ theorem dv_conditioned_lower_comparator_map {n : ℕ} (r : Fin (n + 1))
         (fun p => a * p.1 + p.2)) =
       ((brownianChamberEntranceMeasure (r.val + 1) 1).prod
         (brownianChamberEntranceMeasure (r.rev.val + 1) 1)).map
-        (fun p => (a * Real.sqrt ((u : ℝ) * (T - u) / T) * p.1.1 (Fin.last r.val)) +
-          Real.sqrt ((w : ℝ) * (q - w) / q) * p.2.1 (Fin.last r.rev.val)) := by
+        (fun p => (a * Real.sqrt ((u : ℝ) * (T - u) / T) * p.1.val (Fin.last r.val)) +
+          Real.sqrt ((w : ℝ) * (q - w) / q) * p.2.val (Fin.last r.rev.val)) := by
   simpa only [ite_true, Bool.false_eq_true, ite_false] using
     (dvCoalescedBridge_signed_sum_map r.val r.rev.val T q hT hq u w a true false)
 

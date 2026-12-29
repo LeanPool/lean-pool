@@ -293,7 +293,7 @@ theorem exists_bounded_variable_patch_expansion (d a : ℕ) (hd : 1 ≤ d) :
     calc
       _ ≤ (Real.exp q) ^ Fintype.card σ :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) hcard (Fintype.card σ)
-      _ = Real.exp (Fintype.card σ * q) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (Fintype.card σ * q) := (Real.exp_natCast_mul _ _).symm
       _ ≤ _ := Real.exp_le_exp.mpr (by
         dsimp only [r]
         nlinarith only [hp, hq, hσd, hd'])

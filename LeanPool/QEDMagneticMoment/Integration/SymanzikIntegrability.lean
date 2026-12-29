@@ -262,9 +262,9 @@ theorem simplexSwap_eq (j : Fin m) :
 
 theorem swapMatrix_mul_self (j : Fin m) : swapMatrix j * swapMatrix j = 1 := by
   refine Matrix.toLin'.injective (LinearMap.ext fun x => ?_)
-  rw [Matrix.toLin'_mul, LinearMap.comp_apply, Matrix.toLin'_one, LinearMap.id_apply,
-    Matrix.toLin'_apply, Matrix.toLin'_apply, swapMatrix_mulVec, swapMatrix_mulVec, sum_update_eq,
-    Function.update_idem]
+  rw [Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.mulVecLin_mul, LinearMap.comp_apply,
+    Matrix.mulVecLin_one, LinearMap.id_apply, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply,
+    swapMatrix_mulVec, swapMatrix_mulVec, sum_update_eq, Function.update_idem]
   have : -(-∑ i, x i + ∑ i, x i - x j) = x j := by ring
   rw [this, Function.update_eq_self]
 
@@ -280,15 +280,15 @@ theorem measurePreserving_simplexSwap (j : Fin m) :
     have := abs_det_swapMatrix j
     rw [h, abs_zero] at this
     exact zero_ne_one this
-  have hL : MeasurePreserving (Matrix.toLin' (swapMatrix j)) volume volume := by
-    refine ⟨(Matrix.toLin' (swapMatrix j)).continuous_of_finiteDimensional.measurable, ?_⟩
+  have hL : MeasurePreserving (swapMatrix j).mulVecLin volume volume := by
+    refine ⟨(swapMatrix j).mulVecLin.continuous_of_finiteDimensional.measurable, ?_⟩
     rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hdet, abs_inv, abs_det_swapMatrix, inv_one,
       ENNReal.ofReal_one, one_smul]
   have := (measurePreserving_add_right volume (Pi.single j (1 : ℝ) : Fin m → ℝ)).comp hL
   rw [simplexSwap_eq]
   convert this using 1
   funext x
-  simp [Matrix.toLin'_apply]
+  simp
 
 /-- `simplexSwap j` as a measurable equivalence (it is an involution). -/
 def simplexSwapEquiv (j : Fin m) : (Fin m → ℝ) ≃ᵐ (Fin m → ℝ) where

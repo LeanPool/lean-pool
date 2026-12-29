@@ -45,7 +45,7 @@ theorem int_limit_supporting_slope
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) :
     ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z := by

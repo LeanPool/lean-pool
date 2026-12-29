@@ -210,7 +210,7 @@ def
 
 @[simp]
 private theorem FirstHurewicz.loopCycle_val {X : Type} [TopologicalSpace X] {x : X} (p : Path x x) :
-    (loopCycle p).1 = pathChain p :=
+    (loopCycle p).val = pathChain p :=
   rfl
 
 /-- The first singular-homology class represented by a based loop. -/
@@ -380,7 +380,7 @@ private def FirstHurewicz.inverseHurewiczMap {X : Type} [TopologicalSpace X] {b 
 
 private theorem FirstHurewicz.inverseHurewiczMap_cycleClass {X : Type} [TopologicalSpace X] {b : X}
     (r : ∀ x : X, Path b x) (c : Cycles1 X) :
-    inverseHurewiczMap r (cycleClass X c) = edgeLoopCochain r c.1 :=
+    inverseHurewiczMap r (cycleClass X c) = edgeLoopCochain r c.val :=
   homologyDescOfChain_cycleClass X (edgeLoopCochain r) (edgeLoopCochain_boundaryTwo r) c
 
 private def
@@ -419,11 +419,11 @@ private theorem FirstHurewicz.edgeClosure_chain_identity {X : Type} [Topological
 
 private theorem FirstHurewicz.edgeClosure_cycle {X : Type} [TopologicalSpace X] {b : X}
     (r : ∀ x : X, Path b x) (c : Cycles1 X) :
-    homologyToChainClass X (hurewiczMap b (edgeLoopCochain r c.1)) = chainClass X c.1 := by
-  have h := LinearMap.congr_fun (edgeClosure_chain_identity r) c.1
+    homologyToChainClass X (hurewiczMap b (edgeLoopCochain r c.val)) = chainClass X c.val := by
+  have h := LinearMap.congr_fun (edgeClosure_chain_identity r) c.val
   change
-    homologyToChainClass X (hurewiczMap b (edgeLoopCochain r c.1)) =
-      chainClass X c.1 - chainClass X (basePathChain r (boundaryOne X c.1)) at h
+    homologyToChainClass X (hurewiczMap b (edgeLoopCochain r c.val)) =
+      chainClass X c.val - chainClass X (basePathChain r (boundaryOne X c.val)) at h
   simpa only [cycles1_boundary, map_zero, sub_zero] using h
 
 @[simp]
@@ -621,7 +621,7 @@ private def
     (f : C(X, Y)) (U V : Set X) (U' V' : Set Y) (hfU : Set.MapsTo f U U')
     (hfV : Set.MapsTo f V V') : smallComplex U V ⟶ smallComplex U' V' :=
   liftToSmall U' V' (smallInclusion U V ≫ FirstHurewicz.singularChainMap f)
-    (fun n c => inducedChain_mem_small_of_mapsTo f U V U' V' hfU hfV n c.1 c.2)
+    (fun n c => inducedChain_mem_small_of_mapsTo f U V U' V' hfU hfV n c.val c.property)
 
 @[simp]
 private theorem SingularMayerVietoris.smallMapOfMapsTo_inclusion {X Y : Type} [TopologicalSpace X]

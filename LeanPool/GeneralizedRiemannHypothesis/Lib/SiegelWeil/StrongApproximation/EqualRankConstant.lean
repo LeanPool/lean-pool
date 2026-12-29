@@ -92,6 +92,10 @@ private lemma exists_quasiReflection_fixes {E n m : Type} [Field E] [CMType E]
   refine ⟨t, fun g ↦ ?_⟩
   simpa [closurePart_radicalElt, N, M, mul_assoc] using congr((D <| closurePart R ($p) * g)).symm
 
+/-- The elements g with D(xg) = D(x) for all x. -/
+private abbrev rightStabilizer {G : Type*} [Group G] (D : G → ℂ) : Subgroup G :=
+  (stabilizer Gᵈᵐᵃ D).unop
+
 seal Finset.sum in
 /-- Let D be continuous on [U(W)], W split along a line, right invariant under points supported
 on S ∪ SBar (S nonempty) and integral points off S. If invariance under the radical makes D on
@@ -119,7 +123,7 @@ lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [Weil
       fun_prop))) fun ⟨⟨_, γ, rfl⟩, k, f⟩ ↦
     (witt_of_quasiReflection_mem exists_isUnit_sub_star W₀.conjTranspose_J (by simp) ⟨_, one_mul _⟩
     ⟨_, γ.val.inv_val⟩ (by
-    simp [mem_U.1]) (((((stabilizer _ᵈᵐᵃ D).unop.comap (closurePart Tᶜ)).comap
+    simp [mem_U.1]) (((((rightStabilizer D).comap (closurePart Tᶜ)).comap
     H.levi).map (.snd ..)).comap W₀.ratEmbed) fun v σ e ↦ ?_).rec fun g ⟨⟨a, e, i⟩, l⟩ ↦ ?_
   · obtain ⟨t, ht⟩ := exists_quasiReflection_fixes H N Tᶜ v σ e
     exact ⟨(t, _), funext ht, rfl⟩

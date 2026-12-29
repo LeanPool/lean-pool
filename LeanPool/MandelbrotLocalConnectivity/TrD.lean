@@ -220,7 +220,8 @@ theorem tune_pre {r : ℂ} (P : Po n t t' r) (E : Ends n A B t t') (ha : Pre a M
     by_cases h : sh a k 0 = 0
     · exact A₀.mem_sec' (g1 h) hu
     · exact Pb.up A₀ (g2 h) hu)
-  have h1 := angle_pre Q.X E ha v.2 (ψ := fun z => ψ₀ ((f c)^[n - 1] z)) Q.coord hzK (psi_cont Q
+  have h1 := angle_pre Q.X E ha v.property (ψ := fun z => ψ₀ ((f c)^[n - 1] z)) Q.coord hzK
+      (psi_cont Q
       hzK) hz
   have h2 : ψ₀ ((f c)^[n - 1] z) = v := tendsto_nhds_unique h1 hl
   obtain rfl : z = c := psi_inj Q hzK Q.val (h2.trans (psi_val Q hv).symm)

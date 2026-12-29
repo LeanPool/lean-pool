@@ -25,7 +25,7 @@ Source: `rescaledMelonTopRow` (Corwin–Hammond, Section 6, (58)). -/
 def rescaledMelonTopRowEquiv {N k : ℕ} (hk : k ≤ N + 1) :
     Fin k ≃ {j // j ∈ rescaledMelonTopBlock N k} where
   toFun := rescaledMelonTopRow hk
-  invFun j := (⟨j.1.val, (Finset.mem_filter.mp j.2).2⟩ : Fin k).rev
+  invFun j := (⟨j.val.val, (Finset.mem_filter.mp j.property).2⟩ : Fin k).rev
   left_inv i := by
     apply Fin.rev_injective
     apply Fin.ext
@@ -33,7 +33,7 @@ def rescaledMelonTopRowEquiv {N k : ℕ} (hk : k ≤ N + 1) :
   right_inv j := by
     apply Subtype.ext
     apply Fin.ext
-    change ((⟨j.1.val, (Finset.mem_filter.mp j.2).2⟩ : Fin k).rev.rev).val = j.1.val
+    change ((⟨j.val.val, (Finset.mem_filter.mp j.property).2⟩ : Fin k).rev.rev).val = j.val.val
     rw [Fin.rev_rev]
 
 /-- Reindexing the selected product measure by the top-row equivalence preserves
@@ -190,7 +190,7 @@ theorem rescaledMelonTopBlock_proper_spatial_expectation {N k : ℕ}
     let p := ⟨(L, R), le_rfl, hLR.le, le_rfl⟩
     let T := fun (z : {j // j ∈ rescaledMelonTopBlock N k} → C(Icc L R, ℝ)) i =>
       rescaledMelonAffineReadout (z (rescaledMelonTopRow hk i)) p
-    let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).1) p
+    let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).val) p
     let A := {z : Fin k → C(Icc (0 : ℝ) 1, ℝ) | (∀ i u, wall u < z i u) ∧
       ∀ u, StrictMono fun i => z i u}
     let E := {z | rescaledMelonSpatialOrder o z}
@@ -202,8 +202,8 @@ theorem rescaledMelonTopBlock_proper_spatial_expectation {N k : ℕ}
   -- Identify the physical event using simultaneous descending order on the exterior rows.
   have ho (u : Icc L R) : StrictAnti fun j => o.2 j u := by
     intro a b hab
-    have hh := hX u (Fin.rev_lt_rev.mpr (show a.1 < b.1 from hab))
-    change X b.1 u < X a.1 u
+    have hh := hX u (Fin.rev_lt_rev.mpr (show a.val < b.val from hab))
+    change X b.val u < X a.val u
     simpa only [Fin.rev_rev] using hh
   have hE : E = T ⁻¹' A := by
     ext z
@@ -212,10 +212,10 @@ theorem rescaledMelonTopBlock_proper_spatial_expectation {N k : ℕ}
   -- Use the actual readout endpoints to obtain positive limiting acceptance.
   have hobs := (rescaledMelonTopBlock_observe hk hLR.le X).1
   have hx : (fun i => x (rescaledMelonTopRow hk i)) =
-      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p ⟨0, by norm_num⟩ :=
+      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p ⟨0, by norm_num⟩ :=
     funext fun i => (hobs i).1
   have hy : (fun i => y (rescaledMelonTopRow hk i)) =
-      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p ⟨1, by norm_num⟩ :=
+      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p ⟨1, by norm_num⟩ :=
     funext fun i => (hobs i).2
   have hpos : 0 < Q A := by
     let d : ℝ≥0 := ⟨R - L, sub_nonneg.mpr hLR.le⟩
@@ -263,8 +263,8 @@ theorem rescaledMelonTopBlock_full_spatial_expectation {N k : ℕ}
   -- Identify the physical event using simultaneous descending order on the exterior rows.
   have ho (u : Icc L R) : StrictAnti fun j => o.2 j u := by
     intro a b hab
-    have hh := hX u (Fin.rev_lt_rev.mpr (show a.1 < b.1 from hab))
-    change X b.1 u < X a.1 u
+    have hh := hX u (Fin.rev_lt_rev.mpr (show a.val < b.val from hab))
+    change X b.val u < X a.val u
     simpa only [Fin.rev_rev] using hh
   have hE : E = T ⁻¹' A := by
     ext z
@@ -273,10 +273,10 @@ theorem rescaledMelonTopBlock_full_spatial_expectation {N k : ℕ}
   -- Use the actual readout endpoints to obtain positive limiting acceptance.
   have hobs := (rescaledMelonTopBlock_observe hk hLR.le X).1
   have hx : (fun i => x (rescaledMelonTopRow hk i)) =
-      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p ⟨0, by norm_num⟩ :=
+      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p ⟨0, by norm_num⟩ :=
     funext fun i => (hobs i).1
   have hy : (fun i => y (rescaledMelonTopRow hk i)) =
-      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p ⟨1, by norm_num⟩ :=
+      fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p ⟨1, by norm_num⟩ :=
     funext fun i => (hobs i).2
   have hpos : 0 < Q A := by
     let d : ℝ≥0 := ⟨R - L, sub_nonneg.mpr hLR.le⟩
@@ -299,11 +299,12 @@ private theorem rescaledMelon_cell_bridge_expectation {N k : ℕ} (hk : k ≤ N 
     (F : ({j // j ∈ rescaledMelonTopBlock N k} → C(Icc (0 : ℝ) 1, ℝ)) → ℝ)
     (hF : Continuous F) (C₀ : ℝ) (hC : ∀ z, ‖F z‖ ≤ C₀) :
     let I := rescaledMelonTopBlock N k
-    let Y := fun j => (⟨fun u : Icc L R => X j ⟨u.1, hAL.trans u.2.1, u.2.2.trans hRB⟩,
+    let Y := fun j => (⟨fun u : Icc L R => X j ⟨u.val, hAL.trans u.property.1,
+        u.property.2.trans hRB⟩,
       by fun_prop⟩ : C(Icc L R, ℝ))
     let o := rescaledMelonSpatialObserve I L R Y
     let G := Measure.pi fun j => (brownianBridgeLaw hLR
-      (Y j.1 ⟨L, le_rfl, hLR.le⟩) (Y j.1 ⟨R, hLR.le, le_rfl⟩) standardWienerPathLaw :
+      (Y j.val ⟨L, le_rfl, hLR.le⟩) (Y j.val ⟨R, hLR.le, le_rfl⟩) standardWienerPathLaw :
         Measure C(Icc L R, ℝ))
     let E := {z | rescaledMelonTopBlockOrder hk hLR.le o z}
     let f := fun (z : Fin k → C(Icc (0 : ℝ) 1, ℝ)) =>
@@ -319,8 +320,8 @@ private theorem rescaledMelon_cell_bridge_expectation {N k : ℕ} (hk : k ≤ N 
   have hY (u : Icc L R) : StrictMono fun j => Y (Fin.rev j) u := hX _
   have ho (u : Icc L R) : StrictAnti fun j => o.2 j u := by
     intro a b hab
-    change Y b.1 u < Y a.1 u
-    simpa only [Fin.rev_rev] using hY u (Fin.rev_lt_rev.mpr (show a.1 < b.1 from hab))
+    change Y b.val u < Y a.val u
+    simpa only [Fin.rev_rev] using hY u (Fin.rev_lt_rev.mpr (show a.val < b.val from hab))
   have he : E = {z | rescaledMelonSpatialOrder o z} := by
     ext z
     exact (rescaledMelonSpatialOrder_iff_topBlock hk hLR o z ho).symm
@@ -374,7 +375,7 @@ theorem rescaledMelon_stopping_gibbs_integral {N k : ℕ} (hk : k ≤ N + 1) (hk
     let q := fun X => ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1, (hguard X).2.2.le⟩
     let f := fun (z : Fin k → C(Icc (0 : ℝ) 1, ℝ)) => F (fun j => z ((rescaledMelonTopRowEquiv
       hk).symm j))
-    let U := fun X => H X * F (fun j => rescaledMelonAffineReadout (X j.1)
+    let U := fun X => H X * F (fun j => rescaledMelonAffineReadout (X j.val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩)
     let V := fun X => H X * ∫ z, f z ∂rescaledMelonTopBlockBridgeLaw hk X (q X)
     (∀ X, Integrable f (rescaledMelonTopBlockBridgeLaw hk X (q X))) ∧
@@ -384,20 +385,21 @@ theorem rescaledMelon_stopping_gibbs_integral {N k : ℕ} (hk : k ≤ N + 1) (hk
   let I := rescaledMelonTopBlock N k
   let δ := fun m : ℕ => (2 : ℝ)⁻¹ ^ m
   let J := fun m => ↥(rescaledMelonDyadicPairs A B m)
-  let L := fun m (i : J m) => δ m * (i.1.1 : ℝ)
-  let R := fun m (i : J m) => δ m * (i.1.2 : ℝ)
+  let L := fun m (i : J m) => δ m * (i.val.1 : ℝ)
+  let R := fun m (i : J m) => δ m * (i.val.2 : ℝ)
   let w := fun m (i : J m) =>
-    let h := mem_rescaledMelonDyadicPairs.mp i.2
+    let h := mem_rescaledMelonDyadicPairs.mp i.property
     (⟨(L m i, R m i), h.1, mul_lt_mul_of_pos_left (by exact_mod_cast h.2.1)
       (by dsimp [δ]; positivity), h.2.2⟩ : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B})
   let cell := fun m (i : J m) =>
     {X | L m i - δ m ≤ left X ∧ left X < L m i ∧ R m i < right X ∧ right X ≤ R m i + δ m}
   let O := fun m i => rescaledMelonSubwindowObserve I A B (L m i) (R m i)
   let test := fun m i (z : ↥I → C(Icc (L m i) (R m i), ℝ)) =>
-    F (fun j => rescaledMelonAffineReadout (z j) ⟨(L m i, R m i), le_rfl, (w m i).2.2.1.le, le_rfl⟩)
+    F (fun j => rescaledMelonAffineReadout (z j) ⟨(L m i, R m i), le_rfl, (w m i).property.2.1.le,
+        le_rfl⟩)
   let Uₘ := fun m X => ∑ i : J m, (cell m i).indicator (fun Y => H Y *
-    F (fun j : ↥I => rescaledMelonAffineReadout (Y j.1)
-      ⟨(w m i).1, (w m i).2.1, (w m i).2.2.1.le, (w m i).2.2.2⟩)) X
+    F (fun j : ↥I => rescaledMelonAffineReadout (Y j.val)
+      ⟨(w m i).val, (w m i).property.1, (w m i).property.2.1.le, (w m i).property.2.2⟩)) X
   -- Use the deterministic spatial Gibbs law on each inward cell.
   have finite (m : ℕ) := rescaledMelon_topBlock_dyadic_gibbs_integral hk m hA left right
     (fun X => ⟨(hguard X).1, (hguard X).2.2⟩) hstop H hH F hF hM bH bF
@@ -413,7 +415,7 @@ theorem rescaledMelon_stopping_gibbs_integral {N k : ℕ} (hk : k ≤ N + 1) (hk
         := by
     refine ae_all_iff.mpr fun m => ae_all_iff.mpr fun i => ?_
     obtain ⟨D, hD, hcell⟩ := rescaledMelon_stopping_cell I A B (L m i) (R m i) (δ m)
-      (w m i).2.2.1 (by dsimp [δ]; positivity) left right
+      (w m i).property.2.1 (by dsimp [δ]; positivity) left right
       (fun X => ⟨(hguard X).1, (hguard X).2.2⟩) hstop
     have hc : MeasurableSet (cell m i) := by
       unfold cell
@@ -424,14 +426,14 @@ theorem rescaledMelon_stopping_gibbs_integral {N k : ℕ} (hk : k ≤ N + 1) (hk
       (rescaledMelonNormalizedWindow_ordered (B := B) ⟨N + 1, by omega⟩ hA)] with X hlaw hX
     -- Identify the cell kernel with the normalized order restriction before taking its expectation.
     rw [hlaw.2]
-    exact (rescaledMelon_cell_bridge_expectation hk hkpos (w m i).2.1 (w m i).2.2.1
-      (w m i).2.2.2 X hX F hF C₀ bF).2.2
+    exact (rescaledMelon_cell_bridge_expectation hk hkpos (w m i).property.1 (w m i).property.2.1
+      (w m i).property.2.2 X hX F hF C₀ bF).2.2
   -- Collapse the inward sum to the eventually valid rounded pair.
   have hu : ∀ᵐ X ∂P, Filter.Tendsto (fun m => Uₘ m X) Filter.atTop (nhds (U X)) :=
     Filter.Eventually.of_forall fun X => by
       simpa only [Uₘ, cell, Set.indicator, Set.mem_ofPred_eq, U, w, L, R, δ] using!
         tendsto_rescaledMelon_dyadic_readout_sum (hguard X).1.le (hguard X).2.1 (hguard X).2.2.le
-          (fun j : ↥I => X j.1) F hF (H X)
+          (fun j : ↥I => X j.val) F hF (H X)
   have hv : ∀ᵐ X ∂P, Filter.Tendsto (fun m => Vₘ m X) Filter.atTop (nhds (V X)) := by
     filter_upwards [hKV, rescaledMelonNormalizedWindow_ordered (B := B) ⟨N + 1, by omega⟩ hA]
       with X hXK hX
@@ -440,7 +442,7 @@ theorem rescaledMelon_stopping_gibbs_integral {N k : ℕ} (hk : k ≤ N + 1) (hk
     have hj := eventually_mem_rescaledMelonDyadicPairs (hguard X).1.le (hguard X).2.1 (hguard
       X).2.2.le
     have hp := tendsto_rescaledMelon_strict_dyadic_rounding (left X) (right X) (hguard X).2.1
-    have hpair : Filter.Tendsto (fun m => (p m).1) Filter.atTop (nhds (q X).1) := by
+    have hpair : Filter.Tendsto (fun m => (p m).val) Filter.atTop (nhds (q X).val) := by
       apply (hp.1.prodMk_nhds hp.2.1).congr'
       filter_upwards [hj] with m hm
       have hm' : j m ∈ rescaledMelonDyadicPairs A B m := hm

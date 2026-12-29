@@ -28,11 +28,11 @@ namespace FPPLattice
 open CurvatureVariance CurvatureVariance.Infra.FPP SimpleGraph
 
 private theorem powPatch_shift_triangle (μ : PtNorm 1) {u v w z : Pt 1} {L : ℝ}
-    (h : μ.1 (v - z) ≤ L) :
-    μ.1 (z - u) + μ.1 (w - z) - μ.1 (w - u) ≤
-      μ.1 (v - u) + μ.1 (w - v) - μ.1 (w - u) + 2 * L := by
-  have h₁ := map_add_le_add μ.1 (v - u) (z - v)
-  have h₂ := map_add_le_add μ.1 (w - v) (v - z)
+    (h : μ.val (v - z) ≤ L) :
+    μ.val (z - u) + μ.val (w - z) - μ.val (w - u) ≤
+      μ.val (v - u) + μ.val (w - v) - μ.val (w - u) + 2 * L := by
+  have h₁ := map_add_le_add μ.val (v - u) (z - v)
+  have h₂ := map_add_le_add μ.val (w - v) (v - z)
   have h₁' : v - u + (z - v) = z - u := by abel
   have h₂' : w - v + (v - z) = w - z := by abel
   rw [h₁', show z - v = -(v - z) by abel, map_neg_eq_map] at h₁
@@ -64,7 +64,7 @@ private theorem powPatch_change_reference {u v e : Pt 1} {S ξ : ℝ}
 /-- At an interior switch, both routes follow the direction of their common outgoing chord.
 The two index parameters identify the switch and its successor on the respective routes. -/
 theorem powPatch_interior_halfLines (μ : PtNorm 1)
-    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (A a ε : ℝ) (hA : 0 < A) (ha : 0 < a) (hε : 0 < ε) :
     ∃ S₀ : ℝ, 1 ≤ S₀ ∧ ∀ {n K : ℕ} {S : ℝ} {ω : Config 1} {f : ℤ → ℝ} {i j y : ℤ}
       (q : (latticeGraph 1).Walk (vtx 0 j) (vtx n y))
@@ -145,7 +145,7 @@ theorem powPatch_interior_halfLines (μ : PtNorm 1)
     have heq : u + b = point (q.getVert (r + k)) - point (q.getVert m) := by dsimp [u, b]; abel
     apply hray u b S hSpos hu ((by linarith only [hS] : 4 * S ≤ 8 * S).trans hk₁)
     rw [heq]
-    change μ.1 (point z - point (q.getVert m)) + μ.1 b - _ ≤ _
+    change μ.val (point z - point (q.getVert m)) + μ.val b - _ ≤ _
     linarith only [htri, herr, hL]
   have hnStart : 4 * S ≤ ‖point (q.getVert (r - r)) - point z‖ := by
     rw [Nat.sub_self, Walk.getVert_zero]
@@ -172,8 +172,8 @@ theorem powPatch_interior_halfLines (μ : PtNorm 1)
     have htri := htriangle hz hreg hMR hlR hwidth hq (Nat.sub_le r aidx) hm
       (ha₅.trans (by linarith only [hS])) hqcut (hn.trans (by linarith only [hS]))
     have heq : u + a₀ = point (q.getVert m) - point (q.getVert (r - aidx)) := by dsimp [u, a₀]; abel
-    have hg : μ.1 u + μ.1 a₀ - μ.1 (u + a₀) ≤ δ * S := by
-      rw [heq, add_comm (μ.1 u)]
+    have hg : μ.val u + μ.val a₀ - μ.val (u + a₀) ≤ δ * S := by
+      rw [heq, add_comm (μ.val u)]
       linarith only [htri, herr, hL]
     exact powPatch_change_reference hSpos ha₄ hn ha_e (hray u a₀ S hSpos hn ha₄ hg)
   have hξ₁ : ξ * S ≤ ε ^ 2 * S := by dsimp [ξ]; nlinarith only [sq_nonneg ε, hSpos]
@@ -208,7 +208,7 @@ theorem powPatch_interior_halfLines (μ : PtNorm 1)
       (w := point (q.getVert (r + k))) hμs
     let u := point z - point (p.getVert m)
     have heq : u + b = point (q.getVert (r + k)) - point (p.getVert m) := by dsimp [u, b]; abel
-    have hgap : μ.1 u + μ.1 b - μ.1 (u + b) ≤ δ * S := by
+    have hgap : μ.val u + μ.val b - μ.val (u + b) ≤ δ * S := by
       rw [heq]
       linarith only [hg, htri, herr]
     have hu : ‖u‖ ≤ 5 * S := (norm_sub_rev _ _).trans_le hn

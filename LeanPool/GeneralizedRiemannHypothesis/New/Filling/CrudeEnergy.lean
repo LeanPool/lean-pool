@@ -211,7 +211,8 @@ then γ has level j, in the sense of `Filling.HasLevel`, for some j ≤ ϱ.
 
 Agreeing characters force shared vectors up the flag. -/
 lemma Filling.CharsAgree.exists_hasLevel {γ} (hr : S.CharsAgree γ) (h : S.termDisc γ = 0) : ∃ j,
-  S.HasLevel j γ := (exists_minimal_of_wellFoundedLT (IsNormalForm ·.1 γ) ⟨⊤, 1, by simp; lia⟩).imp
+  S.HasLevel j γ := (exists_minimal_of_wellFoundedLT (IsNormalForm ·.val γ) ⟨⊤, 1,
+      by simp; lia⟩).imp
   fun j m ↦ have M x y (e : frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y) (z : ∀ i,
       j ≤ i.castSucc →
     y i = 0) : ∀ a, x a = 0 ∧ y a = 0 :=
@@ -440,8 +441,11 @@ lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) 
   have m {α β : Type} (f : α → ℝ≥0∞) (g : β → ℝ≥0∞) :
       tsum f * tsum g = ∑' p : α × β, f p.1 * g p.2 := by simp
   have B Λ := enorm_amplitudeSum_le_classSize (T :=
-    T ∩ link ⁻¹' {Λ}) (by grind [IsStable, link_besselU_mul]) (hc · ·.1)
-  simp_rw [amplitudeSum, ← ((summable_amplitude T ..).hasSum.tsum_fiberwise (link ∘ (·.1))).tsum_eq]
+    T ∩ link ⁻¹' {Λ}) (by
+      exact fun u a u' b γ ↦ and_congr (‹S.IsStable T› u a u' b γ)
+        (by simp only [mem_preimage, link_besselU_mul a b])) (hc · ·.1)
+  simp_rw [amplitudeSum,
+      ← ((summable_amplitude T ..).hasSum.tsum_fiberwise (link ∘ (·.val))).tsum_eq]
   grw [eNorm_tsum_le_tsum_eNorm]; simp_rw [← tsum_image _ injOn_subtypeVal, tsum_subtype
     (_ '' _), preimage_comp, Subtype.image_preimage_coe, T.inter_right_comm _ (_ ⁻¹' _),
     ← tsum_subtype, sq, m]
@@ -486,7 +490,17 @@ lemma Filling.energy_le_of_level_lt n (h : ∀ γ ∈ T, S.CharsAgree γ → ∃
     · simp only [rev_castSucc, rev_succ, val_castSucc, val_succ, pow_succ, field]
       ring_nf
       exact le_rfl
-    all_goals grind [IsStable, S.isStable_hasLevel j.castSucc]
+    all_goals first
+      | assumption
+      | exact fun _ m ↦ m.2
+      | exact fun big ↦ absurd j.is_lt (by simp at big; omega)
+      | exact fun ⟨γ, m, r⟩ ↦ h₁ ⟨γ, m.1, r⟩
+      | exact fun u a u' b γ ↦ and_congr (hT u a u' b γ)
+          (S.isStable_hasLevel j.castSucc u a u' b γ)
+      | exact fun u a u' b γ ↦ and_congr (hT u a u' b γ)
+          (not_congr (S.isStable_hasLevel j.castSucc u a u' b γ))
+      | exact fun γ m a ↦ (h γ m.1 a).imp fun i ⟨l, k⟩ ↦
+          ⟨lt_of_le_of_ne (Fin.le_castSucc_iff.2 l) fun e ↦ m.2 (e ▸ k), k⟩
 
 /-- Crude estimate (letters as in `Filling.energy_le_of_level_pairs`):
 T stable, all s ∈ Ω fixing X ≥ 1; C ≥ 𝐝₁, ≥ τ²⁰𝐝₁ if a term has `IsNormalForm`
@@ -507,7 +521,21 @@ lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →
   · simp [field, -sub_nonneg]
     ring_nf
     positivity
-  all_goals grind [CharsAgree.exists_hasLevel, HasLevel, IsStable, frameDisc_frameGram_besselU_mul,
-    hasLevel_last]
+  all_goals first
+    | assumption
+    | exact fun _ ↦ h₂
+    | exact fun ⟨γ, m, r⟩ ↦ h₁ ⟨γ, m.1, r⟩
+    | exact fun u a u' b γ ↦ and_congr (hT u a u' b γ)
+        (not_congr (iff_of_eq (congrArg (· = 0)
+          (show S.termDisc (u⁻¹ * γ * u') = S.termDisc γ from
+            frameDisc_frameGram_besselU_mul a b _))))
+    | exact fun u a u' b γ ↦ and_congr (hT u a u' b γ)
+        (not_congr (not_congr (iff_of_eq (congrArg (· = 0)
+          (show S.termDisc (u⁻¹ * γ * u') = S.termDisc γ from
+            frameDisc_frameGram_besselU_mul a b _)))))
+    | exact fun γ m ↦ hasLevel_last m.2
+    | exact fun γ m a ↦ (CharsAgree.exists_hasLevel a (not_not.1 m.2)).imp fun i k ↦
+        ⟨lt_of_le_of_ne (Fin.le_last _) fun e ↦
+          m.2 ((e ▸ k : S.HasLevel (last _) γ).2.2.1 (by simp)), k⟩
 
 end GRH

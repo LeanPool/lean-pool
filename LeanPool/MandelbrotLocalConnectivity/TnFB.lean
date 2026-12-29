@@ -366,7 +366,7 @@ theorem yoc (hΦ : Boettcher c Φ) {l N : ℕ} {ν : ℤ} (hl : 0 < l) (hN : 0 <
     (fun i j ⟨m, hm⟩ => by
       rw [← hth] at hm
       have h4 := hR.mono.injective hm
-      have h5 := i.2; have h6 := j.2
+      have h5 := i.isLt; have h6 := j.isLt
       have h7 : m = 0 := by
         rcases lt_trichotomy m 0 with h | h | h
         · have : (N : ℤ) * m ≤ N * (-1) := mul_le_mul_of_nonneg_left (by omega) (by omega)

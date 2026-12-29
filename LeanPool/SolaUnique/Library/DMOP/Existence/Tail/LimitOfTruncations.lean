@@ -128,7 +128,7 @@ theorem DE1_limit_trunc_of_null
     (memLp_const (1 : ℝ)).indicator hs.nullMeasurableSet
   have hsint (s : Set (Fin n → ℝ)) (hs : MeasurableSet s) (f : (Fin n → ℝ) → ℝ) :=
     DE1_integral_indicator_test (μ := volume.restrict (Ω : Set (Fin n → ℝ))) hs f
-  refine ⟨V0, V0.2, ?_, ?_⟩
+  refine ⟨V0, V0.property, ?_, ?_⟩
   · -- the values: dominated convergence
     have hlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
         Tendsto (fun j => (v (ψ j)).value x) atTop (𝓝 (trunc k hk (u x))) := by

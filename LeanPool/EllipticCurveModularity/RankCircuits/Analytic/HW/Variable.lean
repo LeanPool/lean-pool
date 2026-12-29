@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
 
 /-! # Weierstrass changes of variables -/
 

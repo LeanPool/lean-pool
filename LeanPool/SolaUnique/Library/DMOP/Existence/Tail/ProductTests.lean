@@ -142,7 +142,7 @@ theorem DE1_comp_mul_norm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
       eLpNorm_norm _ (Lp.aestronglyMeasurable _)
     rw [e1, e2, e3] at h1
     have hfin1 : eLpNorm (fun x => len (Gφ x)) (ENNReal.ofReal p)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ≠ ⊤ := hGφl.ne
+        (volume.restrict (Ω : Set (Fin n → ℝ))) ≠ ⊤ := hGφl.eLpNorm_ne_top
     have hfin2 := Lp.eLpNorm_ne_top w.grad
     refine (ENNReal.toReal_mono (by finiteness) h1).trans (le_of_eq ?_)
     rw [ENNReal.toReal_add (by finiteness) (by finiteness), ENNReal.toReal_mul, ENNReal.toReal_mul,
@@ -253,7 +253,7 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
       (volume.restrict (Ω : Set (Fin n → ℝ))) := eLpNorm_norm _ (Lp.aestronglyMeasurable _)
     rw [e1, e2, e3] at h1
     have hfin1 : eLpNorm (fun x => len (Gφ x)) (ENNReal.ofReal p)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ≠ ⊤ := hGφl.ne
+        (volume.restrict (Ω : Set (Fin n → ℝ))) ≠ ⊤ := hGφl.eLpNorm_ne_top
     have hfin2 := Lp.eLpNorm_ne_top w.grad
     refine (ENNReal.toReal_mono (by finiteness) h1).trans (le_of_eq ?_)
     rw [ENNReal.toReal_add (by finiteness) (by finiteness), ENNReal.toReal_mul, ENNReal.toReal_mul,
@@ -273,7 +273,7 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
   let iS : NormedSpace ℝ (zeroTraceSubspace Ω p) := inferInstance
   obtain ⟨V0, σ, hσ, hweak⟩ := exists_weakly_convergent_subseq (reflexive_w1pZero Ω p hp)
     (fun m => (⟨Z (s m), hZ0 m⟩ : zeroTraceSubspace Ω p)) ⟨_, hZb⟩
-  refine ⟨V0, V0.2, ?_⟩
+  refine ⟨V0, V0.property, ?_⟩
   -- identification of its value: `∫_A h(ψ_m) φ → ∫_A h(v) φ` since `s_m → v`
   have hcL1 : ∀ f : Lp ℝ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))),
       ∫ x in (Ω : Set (Fin n → ℝ)), |f x| ≤
@@ -364,8 +364,8 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
 /-- The product hypothesis of `IsProduct` passes to every element of `W^{1,p}_0(Ω)`: if `h` is
 Lipschitz and constant on `(-∞, -M]` and on `[M, ∞)`, `T_M u` and `h(u) φ` are values of elements of
 `W^{1,p}_0(Ω)`, and `φ ∈ W^{1,p}(Ω)` is bounded, then `h(v) φ` is the value of an element of
-`W^{1,p}_0(Ω)` for every `v ∈ W^{1,p}_0(Ω)`. With `h̃ = h - h(0)`,
-`h(0) φ = h(T_M u) φ - h̃(T_M u) φ` and `h(v) φ = h̃(v) φ + h(0) φ` (`DE1_comp_mul_mem_zero`). -/
+`W^{1,p}_0(Ω)` for every `v ∈ W^{1,p}_0(Ω)`. With `h~ = h - h(0)`,
+`h(0) φ = h(T_M u) φ - h~(T_M u) φ` and `h(v) φ = h~(v) φ + h(0) φ` (`DE1_comp_mul_mem_zero`). -/
 theorem DE1_mul_mem_zero_of_trunc {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {h : ℝ → ℝ} {L : NNReal} (hL : LipschitzWith L h) {M : ℝ} (hM : 0 < M)
@@ -398,7 +398,7 @@ theorem DE1_mul_mem_zero_of_trunc {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
     have e1 := hL.dist_le_mul (trunc M hM t) 0
     rw [Real.dist_eq, Real.dist_eq, sub_zero, htr] at e1
     rw [hh']
-    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.property)
+    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.val_nonneg)
   obtain ⟨z1, hz1, hz1v⟩ := DE1_comp_mul_mem_zero hΩ hp hL' h'0 hb hφ hφb V hV
   obtain ⟨z2, hz2, hz2v⟩ := DE1_comp_mul_mem_zero hΩ hp hL' h'0 hb hφ hφb v hv
   obtain ⟨z0, hz0, hz0v⟩ := hu
@@ -502,8 +502,8 @@ theorem DE1_approx_product {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
       calc |deriv h (w.value x)| * |φ x| * |dot (a x (WithLp.ofLp (w.grad x)))
             (WithLp.ofLp (w.grad x))|
           ≤ (L * Cφ) * (len (a x (WithLp.ofLp (w.grad x))) * ‖w.grad x‖) :=
-            mul_le_mul (mul_le_mul h1 hx (abs_nonneg _) L.property) h2 (abs_nonneg _)
-              (mul_nonneg L.property hCφ0)
+            mul_le_mul (mul_le_mul h1 hx (abs_nonneg _) L.val_nonneg) h2 (abs_nonneg _)
+              (mul_nonneg L.val_nonneg hCφ0)
         _ = _ := rfl
   have hI2 : Integrable (fun x => h (w.value x) * dot (a x (WithLp.ofLp (w.grad x))) (Gφ x))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by

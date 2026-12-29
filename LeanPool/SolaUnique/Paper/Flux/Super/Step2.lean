@@ -33,7 +33,7 @@ private theorem lintegral_compact_bound {n : ℕ} {Q : TopologicalSpace.Opens (F
     ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ j, ∫⁻ y in K, f j y ≤ M := by
   classical
   have hex (x : K) : ∃ r > 0, closure (euclidBall (x : Fin n → ℝ) r : Set (Fin n → ℝ)) ⊆ Q := by
-    obtain ⟨t, ht, htQ⟩ := exists_euclidBall_sub Q.isOpen (hKQ x.2)
+    obtain ⟨t, ht, htQ⟩ := exists_euclidBall_sub Q.isOpen (hKQ x.property)
     refine ⟨t / 2, half_pos ht, ?_⟩
     have hc : closure (euclidBall (x : Fin n → ℝ) (t / 2) : Set (Fin n → ℝ)) ⊆
         {y | len (y - (x : Fin n → ℝ)) ≤ t / 2} :=

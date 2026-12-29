@@ -33,7 +33,7 @@ open scoped ENNReal NNReal Topology
 
 namespace LPP.NoThreeGeodesics
 
-private def axisShape (g : DifferentiableShape) (t : ℝ≥0) : ℝ := g.1 (1, t)
+private def axisShape (g : DifferentiableShape) (t : ℝ≥0) : ℝ := g.val (1, t)
 
 /--
 Linearity of the gradient writes its value at a point of the nonnegative quadrant as the sum of
@@ -56,32 +56,32 @@ Concavity gives the tangent majorant, and homogeneity gives contact with its thr
 plane, as used in the proofs of Lemmas A.1 and 3.2(b).
 -/
 theorem shapeGradient_majorant_and_contact
-    (g : DifferentiableShape) (hHom : IsHomogeneous g.1)
-    (hConc : IsConcaveOnQuadrant g.1) (ξ : Direction) :
-    (∀ z : Quadrant, g.1 z ≤ shapeGradient g ξ (quadrantInclusion z)) ∧
-      g.1 ξ.1 = shapeGradient g ξ (quadrantInclusion ξ.1) := by
+    (g : DifferentiableShape) (hHom : IsHomogeneous g.val)
+    (hConc : IsConcaveOnQuadrant g.val) (ξ : Direction) :
+    (∀ z : Quadrant, g.val z ≤ shapeGradient g ξ (quadrantInclusion z)) ∧
+      g.val ξ.val = shapeGradient g ξ (quadrantInclusion ξ.val) := by
   let D := shapeGradient g ξ
-  have hDiff := g.2 (quadrantInclusion ξ.1)
-    (by exact_mod_cast ξ.2.1) (by exact_mod_cast ξ.2.2.1)
-  have hD : HasFDerivAt (quadrantExtension g.1) D (quadrantInclusion ξ.1) :=
+  have hDiff := g.property (quadrantInclusion ξ.val)
+    (by exact_mod_cast ξ.property.1) (by exact_mod_cast ξ.property.2.1)
+  have hD : HasFDerivAt (quadrantExtension g.val) D (quadrantInclusion ξ.val) :=
     hDiff.hasFDerivAt
   -- Euler's identity follows by differentiating positive radial scaling.
-  have hEuler : D (quadrantInclusion ξ.1) = g.1 ξ.1 := by
+  have hEuler : D (quadrantInclusion ξ.val) = g.val ξ.val := by
     have h := HasFDerivAt.apply_self_eq_smul_of_eventuallyEq hD
       (hasDerivAt_id (1 : ℝ)) (by
         filter_upwards [eventually_gt_nhds (show (0 : ℝ) < 1 from zero_lt_one)] with r hr
-        exact quadrantExtension_smul g.1 hHom ⟨r, hr.le⟩ (quadrantInclusion ξ.1))
+        exact quadrantExtension_smul g.val hHom ⟨r, hr.le⟩ (quadrantInclusion ξ.val))
     simpa only [one_smul, quadrantExtension_quadrantInclusion] using h
   refine ⟨?_, hEuler.symm⟩
   intro z
   -- Restrict concavity to the segment from ξ to z and differentiate at ξ.
-  let H : ℝ → ℝ := fun t => quadrantExtension g.1
-    ((1 - t) • quadrantInclusion ξ.1 + t • quadrantInclusion z)
+  let H : ℝ → ℝ := fun t => quadrantExtension g.val
+    ((1 - t) • quadrantInclusion ξ.val + t • quadrantInclusion z)
   have hPoint (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-      toQuadrant ((1 - t) • quadrantInclusion ξ.1 + t • quadrantInclusion z) =
-        (NNReal.mk (1 - t) (sub_nonneg.mpr ht.2) * ξ.1.1 +
+      toQuadrant ((1 - t) • quadrantInclusion ξ.val + t • quadrantInclusion z) =
+        (NNReal.mk (1 - t) (sub_nonneg.mpr ht.2) * ξ.val.1 +
           NNReal.mk t ht.1 * z.1,
-        NNReal.mk (1 - t) (sub_nonneg.mpr ht.2) * ξ.1.2 +
+        NNReal.mk (1 - t) (sub_nonneg.mpr ht.2) * ξ.val.2 +
           NNReal.mk t ht.1 * z.2) := by
     ext <;> simp [toQuadrant, quadrantInclusion, Real.toNNReal_add,
       mul_nonneg (sub_nonneg.mpr ht.2), mul_nonneg ht.1,
@@ -90,33 +90,33 @@ theorem shapeGradient_majorant_and_contact
     refine ⟨convex_Icc 0 1, ?_⟩
     intro t ht s hs a b ha hb hab
     have hmix := (convex_Icc (0 : ℝ) 1) ht hs ha hb hab
-    have h := hConc (toQuadrant ((1 - t) • quadrantInclusion ξ.1 + t • quadrantInclusion z))
-      (toQuadrant ((1 - s) • quadrantInclusion ξ.1 + s • quadrantInclusion z))
+    have h := hConc (toQuadrant ((1 - t) • quadrantInclusion ξ.val + t • quadrantInclusion z))
+      (toQuadrant ((1 - s) • quadrantInclusion ξ.val + s • quadrantInclusion z))
       (NNReal.mk a ha) (NNReal.mk b hb) (by apply NNReal.coe_injective; exact hab)
-    let qt := toQuadrant ((1 - t) • quadrantInclusion ξ.1 + t • quadrantInclusion z)
-    let qs := toQuadrant ((1 - s) • quadrantInclusion ξ.1 + s • quadrantInclusion z)
+    let qt := toQuadrant ((1 - t) • quadrantInclusion ξ.val + t • quadrantInclusion z)
+    let qs := toQuadrant ((1 - s) • quadrantInclusion ξ.val + s • quadrantInclusion z)
     have hcoords : (NNReal.mk a ha * qt.1 + NNReal.mk b hb * qs.1,
         NNReal.mk a ha * qt.2 + NNReal.mk b hb * qs.2) =
-        toQuadrant ((1 - (a • t + b • s)) • quadrantInclusion ξ.1 +
+        toQuadrant ((1 - (a • t + b • s)) • quadrantInclusion ξ.val +
           (a • t + b • s) • quadrantInclusion z) := by
       dsimp only [qt, qs]
       rw [hPoint t ht, hPoint s hs, hPoint _ hmix]
       ext <;>
         simp only [NNReal.coe_add, NNReal.coe_mul, NNReal.coe_mk, smul_eq_mul] <;> nlinarith only
           [hab]
-    change a * g.1 qt + b * g.1 qs ≤ g.1 _ at h
+    change a * g.val qt + b * g.val qs ≤ g.val _ at h
     rw [hcoords] at h
     exact h
   have hCurve : HasDerivAt (fun t : ℝ =>
-      (1 - t) • quadrantInclusion ξ.1 + t • quadrantInclusion z)
-      (quadrantInclusion z - quadrantInclusion ξ.1) 0 := by
+      (1 - t) • quadrantInclusion ξ.val + t • quadrantInclusion z)
+      (quadrantInclusion z - quadrantInclusion ξ.val) 0 := by
     convert (((hasDerivAt_const 0 (1 : ℝ)).sub (hasDerivAt_id 0)).smul_const
-      (quadrantInclusion ξ.1)).add ((hasDerivAt_id 0).smul_const
+      (quadrantInclusion ξ.val)).add ((hasDerivAt_id 0).smul_const
         (quadrantInclusion z)) using 1
     · rfl
     · simp only [zero_sub, neg_one_smul, one_smul]
       abel
-  have hH : HasDerivAt H (D (quadrantInclusion z - quadrantInclusion ξ.1)) 0 := by
+  have hH : HasDerivAt H (D (quadrantInclusion z - quadrantInclusion ξ.val)) 0 := by
     exact hD.comp_hasDerivAt_of_eq 0 hCurve (by simp)
   have hSlope := hHC.slope_le_of_hasDerivAt (by simp) (by simp) zero_lt_one hH
   simpa only [slope_def_field, H, sub_zero, sub_self, one_smul, zero_smul,
@@ -129,18 +129,18 @@ private def rotateQuadrant (north : Bool) (z : Quadrant) : Quadrant :=
 private def axisQuadrant (north : Bool) : Quadrant := rotateQuadrant north (1, 0)
 
 private theorem shape_gradient_axis_limits_at
-    (g : DifferentiableShape) (hCont : Continuous g.1)
-    (hHom : IsHomogeneous g.1) (hConc : IsConcaveOnQuadrant g.1)
-    (north : Bool) (m : ℝ) (haxis : g.1 (1, 0) = m)
-    (hsymmetric : ∀ z : Quadrant, g.1 z.swap = g.1 z)
-    (hBlocks : Tendsto (fun k : ℕ => g.1 (k, 1) - (k : ℝ) * m) atTop atTop) :
+    (g : DifferentiableShape) (hCont : Continuous g.val)
+    (hHom : IsHomogeneous g.val) (hConc : IsConcaveOnQuadrant g.val)
+    (north : Bool) (m : ℝ) (haxis : g.val (1, 0) = m)
+    (hsymmetric : ∀ z : Quadrant, g.val z.swap = g.val z)
+    (hBlocks : Tendsto (fun k : ℕ => g.val (k, 1) - (k : ℝ) * m) atTop atTop) :
     Tendsto (fun ξ : Direction =>
         if north then shapeGradient g ξ (1, 0) else shapeGradient g ξ (0, 1))
       (approachDirection (axisQuadrant north)) atTop ∧
     Tendsto (fun ξ : Direction =>
         if north then shapeGradient g ξ (0, 1) else shapeGradient g ξ (1, 0))
       (approachDirection (axisQuadrant north)) (𝓝 m) := by
-  let p (ξ : Direction) := rotateQuadrant north ξ.1
+  let p (ξ : Direction) := rotateQuadrant north ξ.val
   let x (ξ : Direction) := (p ξ).1
   let y (ξ : Direction) := (p ξ).2
   let t (ξ : Direction) := y ξ / x ξ
@@ -155,7 +155,7 @@ private theorem shape_gradient_axis_limits_at
     · exact continuous_swap
   have hpTendsto : Tendsto p (approachDirection (axisQuadrant north))
       (𝓝 ((1, 0) : Quadrant)) := by
-    have hval : Tendsto (fun ξ : Direction => ξ.1)
+    have hval : Tendsto (fun ξ : Direction => ξ.val)
         (approachDirection (axisQuadrant north)) (𝓝 (axisQuadrant north)) := tendsto_comap
     have hrot := hrotContinuous.tendsto (axisQuadrant north)
     have haxisRot : rotateQuadrant north (axisQuadrant north) = ((1, 0) : Quadrant) := by
@@ -164,29 +164,29 @@ private theorem shape_gradient_axis_limits_at
     exact hrot.comp hval
   have hxPos (ξ : Direction) : 0 < x ξ := by
     cases north
-    · exact ξ.2.1
-    · exact ξ.2.2.1
+    · exact ξ.property.1
+    · exact ξ.property.2.1
   have hmajor (ξ : Direction) (z : Quadrant) :
-      g.1 z ≤ A ξ * (z.1 : ℝ) + f' ξ * (z.2 : ℝ) := by
+      g.val z ≤ A ξ * (z.1 : ℝ) + f' ξ * (z.2 : ℝ) := by
     have h := (shapeGradient_majorant_and_contact g hHom hConc ξ).1
       (rotateQuadrant north z)
     rw [shapeGradient_apply_quadrantInclusion] at h
     cases north
     · simpa only [rotateQuadrant, Bool.false_eq_true, ↓reduceIte,
         quadrantInclusion, A, f', mul_comm] using h
-    · change g.1 z.swap ≤ _ at h
+    · change g.val z.swap ≤ _ at h
       rw [hsymmetric] at h
       simpa only [rotateQuadrant, ↓reduceIte, quadrantInclusion, Prod.fst_swap,
         Prod.snd_swap, A, f', mul_comm, add_comm] using h
   have hcontact (ξ : Direction) : f (t ξ) = A ξ + f' ξ * (t ξ : ℝ) := by
     have hc := (shapeGradient_majorant_and_contact g hHom hConc ξ).2
     rw [shapeGradient_apply_quadrantInclusion] at hc
-    have hp : g.1 (p ξ) = A ξ * (x ξ : ℝ) + f' ξ * (y ξ : ℝ) := by
+    have hp : g.val (p ξ) = A ξ * (x ξ : ℝ) + f' ξ * (y ξ : ℝ) := by
       cases north
       · simpa only [p, x, y, rotateQuadrant, Bool.false_eq_true, ↓reduceIte,
           A, f', smul_eq_mul, mul_comm] using hc
-      · change g.1 ξ.1.swap = shapeGradient g ξ (0, 1) * (ξ.1.2 : ℝ) +
-          shapeGradient g ξ (1, 0) * (ξ.1.1 : ℝ)
+      · change g.val ξ.val.swap = shapeGradient g ξ (0, 1) * (ξ.val.2 : ℝ) +
+          shapeGradient g ξ (1, 0) * (ξ.val.1 : ℝ)
         rw [hsymmetric]
         simpa only [Prod.fst_swap, Prod.snd_swap, smul_eq_mul, mul_comm, add_comm] using hc
     have hpoint : p ξ = x ξ • ((1, t ξ) : Quadrant) := by
@@ -195,7 +195,7 @@ private theorem shape_gradient_axis_limits_at
       · change y ξ = x ξ * (y ξ / x ξ)
         exact (mul_div_cancel₀ _ (ne_of_gt (hxPos ξ))).symm
     rw [hpoint] at hp
-    rw [show g.1 (x ξ • ((1, t ξ) : Quadrant)) = (x ξ : ℝ) * g.1 (1, t ξ) from
+    rw [show g.val (x ξ • ((1, t ξ) : Quadrant)) = (x ξ : ℝ) * g.val (1, t ξ) from
       hHom (x ξ) (1, t ξ)] at hp
     have hxne : (x ξ : ℝ) ≠ 0 := by exact_mod_cast (hxPos ξ).ne'
     have hy : (y ξ : ℝ) = (x ξ : ℝ) * (t ξ : ℝ) := by
@@ -236,10 +236,10 @@ private theorem shape_gradient_axis_limits_at
       nlinarith only [h₁, h₂, hc, hcη, htR]
     nlinarith only [hc, mul_le_mul_of_nonneg_left hmono (NNReal.coe_nonneg (t ξ))]
   have hfZero : Tendsto (fun ξ => f (t ξ)) (approachDirection (axisQuadrant north)) (𝓝 m) := by
-    have h : Continuous (fun t : ℝ≥0 => g.1 (1, t)) :=
+    have h : Continuous (fun t : ℝ≥0 => g.val (1, t)) :=
       hCont.comp (continuous_const.prodMk continuous_id)
     have hf : Tendsto f (𝓝 (0 : ℝ≥0)) (𝓝 m) := by
-      change Tendsto (fun t : ℝ≥0 => g.1 (1, t)) (𝓝 0) (𝓝 m)
+      change Tendsto (fun t : ℝ≥0 => g.val (1, t)) (𝓝 0) (𝓝 m)
       simpa only [haxis] using h.tendsto 0
     exact hf.comp htZero
   have htf' : Tendsto (fun ξ => (t ξ : ℝ) * f' η)
@@ -273,7 +273,7 @@ implies that each gradient face is compact and stays away from the axes.
 theorem shape_gradient_axis_limits_of_absolute_moment
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     Tendsto (fun ξ : Direction => shapeGradient g ξ (0, 1))
       (approachDirection (1, 0)) atTop ∧
     Tendsto (fun ξ : Direction => shapeGradient g ξ (1, 0))
@@ -282,17 +282,17 @@ theorem shape_gradient_axis_limits_of_absolute_moment
       (approachDirection (0, 1)) atTop ∧
     Tendsto (fun ξ : Direction => shapeGradient g ξ (0, 1))
       (approachDirection (0, 1)) (𝓝 (weightMean μ)) := by
-  have hRate := GeodesicGeometry.expected_rate_shape_of_shape_function μ hmoment g.1 hShape
+  have hRate := GeodesicGeometry.expected_rate_shape_of_shape_function μ hmoment g.val hShape
   obtain ⟨hsym, hEast, _⟩ :=
-    expected_rate_shape_axes_and_symmetry_of_absolute_moment μ hmoment g.1 hRate
+    expected_rate_shape_axes_and_symmetry_of_absolute_moment μ hmoment g.val hRate
   obtain ⟨p, hp, hmomentp⟩ := hmoment
   have hTails := ProbabilityBasics.negative_moment_and_positive_tail_of_absolute_moment
     μ hp hmomentp
   have hInt := integrable_id_of_negative_moment_and_positive_tail μ hTails.1 hTails.2
   -- The block maximum and centered walk supply the unbounded boundary excess.
   have hBlocks := tendsto_shape_sub_mean_atTop μ hInt
-    ((notAPointMass_iff_not_ae_const μ).mp hμ) g.1 hShape
-  have haxis : g.1 (1, 0) = weightMean μ := by
+    ((notAPointMass_iff_not_ae_const μ).mp hμ) g.val hShape
+  have haxis : g.val (1, 0) = weightMean μ := by
     simpa only [NNReal.coe_one, mul_one, weightMean] using hEast 1
   have heast := shape_gradient_axis_limits_at g hShape.1 hShape.2.1 hShape.2.2.1
     false (weightMean μ) haxis hsym hBlocks
@@ -309,7 +309,7 @@ theorem Proof.shape_gradient_axis_limits
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     Tendsto (fun ξ : Direction => (shapeGradient g ξ) (0, 1))
       (approachDirection (1, 0)) atTop ∧
     Tendsto (fun ξ : Direction => (shapeGradient g ξ) (1, 0))

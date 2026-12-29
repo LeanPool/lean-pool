@@ -42,7 +42,7 @@ theorem outer_lattice {p H : ℝ} (hD : D.GeometryComplexityLE p) (hH : 0 < H)
   · intro α i
     change |(D.basis.baseChange ℝ).repr
       (coefficients (0 : VectorPolynomial Unit ℚ (ℝ ⊗[ℚ] L)) α) i| ≤ _
-    simp only [map_zero, Finsupp.zero_apply, abs_zero]
+    simp only [map_zero, zero_apply, abs_zero]
     exact div_nonneg (Real.exp_pos _).le (monomialScale_pos _ (fun _ => hH) _).le
   · exact D.filtration.polynomialRationalGrid_constant D.basis wt _ z
       (realification_subgroup_grid D.basis D.lattice D.grid D.outer_grid _ hz)

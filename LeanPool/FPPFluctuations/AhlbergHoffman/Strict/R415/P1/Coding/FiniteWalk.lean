@@ -20,14 +20,14 @@ open SimpleGraph AhlbergHoffman.Planar
 namespace AhlbergHoffman.Strict.R415.P1
 
 theorem adjacent_forward (R : ParametrizedWalk) (i : ℤ) :
-    ∀ k : ℕ, grid.Adj (R.1.1 (i + k)) (R.1.1 (i + (k+1))) := by
+    ∀ k : ℕ, grid.Adj (R.val.1 (i + k)) (R.val.1 (i + (k+1))) := by
   intro k
-  simpa only [Nat.cast_add, Nat.cast_one, add_assoc] using R.2.1 (i+k)
+  simpa only [Nat.cast_add, Nat.cast_one, add_assoc] using R.property.1 (i+k)
 
 /-- Finite subwalk starting at integer occurrence `i` and traversing `m` edges. -/
 def occurrenceWalk (R : ParametrizedWalk) (i : ℤ) (m : ℕ) :
-    grid.Walk (R.1.1 i) (R.1.1 (i + m)) :=
-  (seqWalk (fun k => R.1.1 (i+k)) (adjacent_forward R i) 0 m).copy
+    grid.Walk (R.val.1 i) (R.val.1 (i + m)) :=
+  (seqWalk (fun k => R.val.1 (i+k)) (adjacent_forward R i) 0 m).copy
     (by simp only [Nat.cast_zero, add_zero]) (by simp only [zero_add])
 
 theorem occurrenceWalk_length (R : ParametrizedWalk) (i : ℤ) (m : ℕ) :
@@ -35,7 +35,7 @@ theorem occurrenceWalk_length (R : ParametrizedWalk) (i : ℤ) (m : ℕ) :
   simp only [occurrenceWalk, Walk.length_copy, length_seqWalk]
 
 theorem occurrenceWalk_getVert (R : ParametrizedWalk) (i : ℤ) (m k : ℕ) (hk : k ≤ m) :
-    (occurrenceWalk R i m).getVert k = R.1.1 (i+k) := by
+    (occurrenceWalk R i m).getVert k = R.val.1 (i+k) := by
   rw [Walk.getVert_eq_support_getElem _ (by rw [occurrenceWalk_length]; exact hk)]
   simp only [occurrenceWalk, Walk.support_copy, support_seqWalk, List.getElem_map,
     List.getElem_range, zero_add]
@@ -43,12 +43,12 @@ theorem occurrenceWalk_getVert (R : ParametrizedWalk) (i : ℤ) (m k : ℕ) (hk 
 /-- The closed edge parameterization includes the terminal vertex at fraction one. -/
 theorem walkPoint_on_edge (R : ParametrizedWalk) (i : ℤ) (θ : unitInterval) :
     walkPoint R ((i : ℝ) + θ) =
-      (1-(θ : ℝ)) • toPlane (R.1.1 i) + (θ : ℝ) • toPlane (R.1.1 (i+1)) := by
+      (1-(θ : ℝ)) • toPlane (R.val.1 i) + (θ : ℝ) • toPlane (R.val.1 (i+1)) := by
   by_cases hθ : (θ : ℝ) < 1
   · have hf : ⌊(i : ℝ) + θ⌋ = i := Int.floor_eq_iff.mpr
-      ⟨by linarith only [θ.2.1], by linarith only [hθ]⟩
+      ⟨by linarith only [θ.property.1], by linarith only [hθ]⟩
     simp only [walkPoint, hf, add_sub_cancel_left]
-  · have he : (θ : ℝ) = 1 := le_antisymm θ.2.2 (le_of_not_gt hθ)
+  · have he : (θ : ℝ) = 1 := le_antisymm θ.property.2 (le_of_not_gt hθ)
     simpa only [he, Int.cast_add, Int.cast_one, sub_self, zero_smul, one_smul, zero_add]
       using walkPoint_int R (i+1)
 

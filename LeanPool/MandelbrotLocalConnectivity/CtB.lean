@@ -407,9 +407,9 @@ lemma encard_start_pts (i : ZMod p) :
       rw [← hstab, ← Nat.card_coe_set_eq]
       refine
         Nat.card_le_card_of_injective
-          (fun g => (⟨k⁻¹ * g.1, ?_⟩ : MulAction.stabilizer B.Mon C.x₀)) ?_
+          (fun g => (⟨k⁻¹ * g.val, ?_⟩ : MulAction.stabilizer B.Mon C.x₀)) ?_
       · rw [MulAction.mem_stabilizer_iff, mul_smul, inv_smul_eq_iff]
-        exact g.2.trans hk.symm
+        exact g.property.trans hk.symm
       · intro g g' h
         exact Subtype.ext (mul_left_cancel (congrArg Subtype.val h))
 
@@ -432,17 +432,17 @@ lemma encard_start_le : {I | C.IsStart I}.encard ≤ (p * C.e : ℕ) :=
   choose g hg using hg
   let ψ : {I | C.down I = B.prim i} × B.H i → {g : B.Mon | C.down (C.isl i g) = B.prim i} :=
     fun q =>
-    ⟨⟨q.2.1, B.H_le_Mon i q.2.2⟩ * g q.1,
+    ⟨⟨q.2.val, B.H_le_Mon i q.2.property⟩ * g q.1,
       by
-      have : C.isl i (g q.1) = C.isl i (⟨q.2.1, B.H_le_Mon i q.2.2⟩ * g q.1) :=
-        (C.isl_eq _ _ _).2 ⟨_, q.2.2, rfl⟩
-      rw [Set.mem_ofPred_eq, ← this, hg]; exact q.1.2⟩
+      have : C.isl i (g q.1) = C.isl i (⟨q.2.val, B.H_le_Mon i q.2.property⟩ * g q.1) :=
+        (C.isl_eq _ _ _).2 ⟨_, q.2.property, rfl⟩
+      rw [Set.mem_ofPred_eq, ← this, hg]; exact q.1.property⟩
   have hψ : Function.Injective ψ :=
     by
     rintro ⟨I, h⟩ ⟨I', h'⟩ he
     have he' := congrArg Subtype.val he
-    have e1 : ∀ q : {I | C.down I = B.prim i} × B.H i, C.isl i (ψ q).1 = q.1 := fun q => by
-      rw [← hg q.1]; exact ((C.isl_eq _ _ _).2 ⟨_, q.2.2, rfl⟩).symm
+    have e1 : ∀ q : {I | C.down I = B.prim i} × B.H i, C.isl i (ψ q).val = q.1 := fun q => by
+      rw [← hg q.1]; exact ((C.isl_eq _ _ _).2 ⟨_, q.2.property, rfl⟩).symm
     have hI : I = I' := Subtype.ext (by rw [← e1 (I, h), ← e1 (I', h'), he'])
     subst hI
     have := mul_right_cancel he'
@@ -586,7 +586,7 @@ theorem encard_label_le {m : ℕ} {a : ℕ → ℝ} (ha : ∀ s, 0 < a s) (hanti
   obtain ⟨P, hP, hPt⟩ : ∃ P : Finset C.Up, (∀ ℓ ∈ P, ℓ ∈ C.LongU m a ∧ C.uvis ℓ 0 = some I₀) ∧
       htf.toFinset ⊆ P.image (C.label m) := by
     have : ∀ b : t, ∃ ℓ, (ℓ ∈ C.LongU m a ∧ C.uvis ℓ 0 = some I₀) ∧ C.label m ℓ = b :=
-        fun b => ht b.2
+        fun b => ht b.property
     choose q hq using this
     have := htf.fintype
     refine ⟨Finset.univ.image q, fun ℓ hℓ => ?_, fun b hb => ?_⟩
@@ -633,11 +633,11 @@ theorem encard_label_le {m : ℕ} {a : ℕ → ℝ} (ha : ∀ s, 0 < a s) (hanti
       gcongr
       · refine (Finset.prod_le_pow_card (Finset.univ : Finset (Fin m)) _ (clsBound d τ T m (a m))
           fun (j : Fin m) _ =>
-          ((ht (j + 1) (by omega) j.2).1.trans hT)).trans_eq (by rw [Finset.card_univ,
+          ((ht (j + 1) (by omega) j.isLt).1.trans hT)).trans_eq (by rw [Finset.card_univ,
               Fintype.card_fin])
       · refine (Finset.prod_le_pow_card (Finset.univ : Finset (Fin m)) _ (clsBound d τ T m (a m))
           fun (j : Fin m) _ =>
-          ((ht (j + 1) (by omega) j.2).2.trans hT)).trans_eq (by rw [Finset.card_univ,
+          ((ht (j + 1) (by omega) j.isLt).2.trans hT)).trans_eq (by rw [Finset.card_univ,
               Fintype.card_fin])
     · rw [bundleBound, Fintype.card_piFinset]
       gcongr

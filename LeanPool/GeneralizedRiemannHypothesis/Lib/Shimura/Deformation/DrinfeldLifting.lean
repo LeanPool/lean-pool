@@ -80,11 +80,11 @@ private lemma placeTorsion_atPrime {Γ : Type} [CommRing Γ] [Algebra k Γ]
     (v : placeTorsion x Γ)
     (U : ∀ C [CommRing C] [Algebra k C], (placeTorsionMap (C' := C) · v).Bijective)
     (o : Γ →ₐ[k] k) (ho : placeTorsionMap o v = 0) :
-    let u := placeTorsionMap (algHom k Γ (Localization.AtPrime (comap o ⊥))) v
+    let u := placeTorsionMap (algHom k Γ (Localization.AtPrime (Ideal.comap (o : Γ →+* k) ⊥))) v
     (∀ {C} [CommRing C] [Algebra k C], (placeTorsionMap (C' := C) · u).Injective) ∧
     (∀ {C} [CommRing C] [Algebra k C] [IsLocalRing C] (π : C →ₐ[k] k) y,
       placeTorsionMap π y = 0 → ∃ φ, placeTorsionMap φ u = y) := by
-  let u := placeTorsionMap (algHom k Γ (Localization.AtPrime (comap o ⊥))) v
+  let u := placeTorsionMap (algHom k Γ (Localization.AtPrime (Ideal.comap (o : Γ →+* k) ⊥))) v
   have inj {C} [CommRing C] [Algebra k C] : (placeTorsionMap (C' := C) · u).Injective :=
     fun _ _ _ ↦ Localization.algHom_ext _ ((U _).1 (by simpa))
   have fac {C} [CommRing C] [Algebra k C] [IsLocalRing C] (π : C →ₐ[k] k) : ∀ y,
@@ -97,11 +97,11 @@ private lemma placeTorsion_atPrime {Γ : Type} [CommRing Γ] [Algebra k Γ]
       exact ho.symm)
     have onto : Function.Surjective π := fun y ↦ ⟨algebraMap k C y, by simp⟩
     have localMap : IsLocalHom π.toRingHom := IsLocalHom.of_surjective π.toRingHom onto
-    have admissible (g : primeCompl (comap o ⊥)) : IsUnit (φ g) := by
+    have admissible (g : primeCompl (Ideal.comap (o : Γ →+* k) ⊥)) : IsUnit (φ g) := by
       apply localMap.map_nonunit
       have nonzero : o g ≠ 0 := g.property
       exact ((congrArg (fun f : Γ →ₐ[k] k ↦ f g) mapEq).trans_ne nonzero).isUnit
-    let lifted : Localization.AtPrime (comap o ⊥) →ₐ[k] C :=
+    let lifted : Localization.AtPrime (Ideal.comap (o : Γ →+* k) ⊥) →ₐ[k] C :=
       IsLocalization.liftAlgHom admissible
     refine ⟨lifted, ?_⟩
     change placeTorsionMap lifted (placeTorsionMap (algHom k Γ _) v) = placeTorsionMap φ v
@@ -253,13 +253,13 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
   obtain ⟨Z, hZ, hX, h₁, ⟨h₃⟩⟩ := exists_lie_line x rfl g
   obtain ⟨Γ, _, v, U⟩ := exists_placeTorsion_universal hw
   obtain ⟨⟨o, ho⟩, _⟩ := (U k).2 0, Finite.of_surjective _ (U k).2, (ker_isPrime _).isMaximal h0
-  let u := placeTorsionMap (algHom k Γ (Localization.AtPrime (comap o ⊥))) v
+  let u := placeTorsionMap (algHom k Γ (Localization.AtPrime (Ideal.comap (o : Γ →+* k) ⊥))) v
   obtain ⟨inj, fac⟩ := placeTorsion_atPrime v U o ho
   have N : placeTorsionMap _ ⟨Z 1, by simp +contextual [h₁]⟩ = 0 := Subtype.ext (hX 1)
   obtain ⟨s, hΔ⟩ := fac _ _ N
   change placeTorsionMap s u = _ at hΔ
   have hs a := congr((placeTorsionMap _ $hΔ).val).trans (h₃ a)
-  let B := Localization.AtPrime (comap o ⊥)
+  let B := Localization.AtPrime (Ideal.comap (o : Γ →+* k) ⊥)
   let z : B →ₐ[k] k := (fstHom ..).comp s
   have reduced : placeTorsionMap z u = 0 := by
     change placeTorsionMap ((fstHom k k k).comp s) u = 0
@@ -339,12 +339,12 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
       ((LinearMap.applyₗ' k l).comp (f _)) ?_ tangential ?_
     · exact fun ψ ↦ hf ψ u l
     · intro j hj hi
-      exact congr($h₀.2 ⟨⟨_, lt hi⟩, hj⟩)
+      exact congr($(h₀).2 ⟨⟨_, lt hi⟩, hj⟩)
   let π := lift.comp (C := k) (mkₐ k (maximalIdeal C))
   obtain ⟨φ, e⟩ := fac π (x - placeTorsionMap (ofId ..) (placeTorsionMap π x))
     (by simp [↓← placeTorsionMap_comp, ↓map_sub])
   change placeTorsionMap φ u = x - placeTorsionMap (ofId ..) (placeTorsionMap π x) at e
-  simpa [hf, h₁, hf π x l ▸ congr($h₀.1 _)] using congr(f C $e l).symm
+  simpa [hf, h₁, hf π x l ▸ congr($(h₀).1 _)] using congr(f C $e l).symm
 
 variable {k : _} {l} [Field k] [CharP k l] [Fact l.Prime] (f : ℕ) (X Y : Over (Spec ⟨k⟩))
 

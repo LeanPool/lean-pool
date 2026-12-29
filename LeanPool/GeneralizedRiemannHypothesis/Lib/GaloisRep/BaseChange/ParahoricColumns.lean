@@ -64,8 +64,9 @@ lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
   F' →+* F} (fix : ∀ x, σ x = x → x ∈ ι.range) (he : (v.comap ι).IsEquiv v) (hn : ∀ x,
   v (ι x - 1) < 1 → ∃ y : Fˣ, v (y.val - 1) < 1 ∧ ∏ i ∈ range p, (σ ^ i) y = ι x)
     {t s : Fin N → _} (ht :
-  StrictMono (v <| t · |>.1)) (ht' : StrictMono (v <| s · |>.1)) (hs : (diagGL s).map ι =
-  twistedNorm (.map σ) p (diagGL t)) P (H : P ∈ (·.1.charpoly) '' (.map ι '' iwahoriDoubleCoset s ∪
+  StrictMono (v <| t · |>.val)) (ht' : StrictMono (v <| s · |>.val)) (hs : (diagGL s).map ι =
+  twistedNorm (.map σ) p (diagGL t)) P (H : P ∈ (·.val.charpoly) ''
+      (.map ι '' iwahoriDoubleCoset s ∪
   twistedNorm (.map σ) p '' iwahoriDoubleCoset t)) : ∃ z, P ∣ twistedNorm (.map σ) p z - X ∧
   ∀ γ a : GL (Fin N) F, γ.val.charpoly = P → a = aeval γ.val z → (∀ x, x.map ι = γ →
   twistedNorm (.map σ) p a = γ → (x ∈ iwahoriDoubleCoset s ↔ a ∈ iwahoriDoubleCoset t)) ∧

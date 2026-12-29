@@ -201,7 +201,7 @@ private theorem apCells_mul_max_width (c : ApertureChart) (t₀ : ℝ) :
       field_simp
 
 private theorem apCells_Q_le_width (μ : PtNorm 1) (c : ApertureChart) :
-    c.Q ≤ μ.1 (pt2 0 1) * c.width μ := by
+    c.Q ≤ μ.val (pt2 0 1) * c.width μ := by
   obtain ⟨hu, heq⟩ := symWidth_spec μ c.slope (div_pos c.Q_pos c.length_pos)
   change 0 < c.widthSlope μ at hu
   change secondDiff μ c.slope (c.widthSlope μ) = c.Q / c.length at heq
@@ -384,10 +384,10 @@ private theorem apertureRecord_sizes_of_bounds_core (F : Measure ℝ≥0) [IsPro
       _ ≤ (c j).Q := le_add_of_nonneg_right
         (mul_nonneg (mul_nonneg (Real.rpow_nonneg (hn₀ j).le _) (Real.rpow_nonneg (abs_nonneg _) _))
           (Real.rpow_nonneg (hz j).le _))
-  have hVertical : 0 < μ.1 (pt2 0 1) := by
+  have hVertical : 0 < μ.val (pt2 0 1) := by
     refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
     intro h
-    have hz' := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+    have hz' := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
     change (1 : ℝ) = 0 at hz'
     exact one_ne_zero hz'
   have hwlim : Tendsto (fun j => (c j).width μ) atTop atTop := by

@@ -112,12 +112,13 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
         add_zero, map_sum, ZMod.map_smul, β, map_zero,
         one_smul, zero_add]
       · exact sum_equiv (.prodCongr 1 (.mulRight g)) _ _ (by simp)
-      · exact g.inductionOn (sub_eq_zero.1 congr($(v.2) ·) |>.symm)⟩) fun _ _ ↦ by ext <;> simp
+      · exact g.inductionOn (sub_eq_zero.1 congr($(v.property) ·) |>.symm)⟩) fun _ _ ↦ by ext <;>
+                                                                                            simp
   let r : V.trivialisedCocycles (PlaceAboveS N) I →+ j.ker := mk' (fun P ↦
     ⟨(P.val.2 ∘ γ, 0), by ext <;> simp [j, β, (R _ _ P.property).2]⟩) (by simp [Subtype.ext_iff])
   let f (P : r.ker) := @Quotient.lift _ _ (MulAction.orbitRel U.toOpenSubgroup.toSubgroup _)
       P.val.val.1 fun _ x ⟨g, e⟩ ↦ by
-    simpa [← e, t, (R _ _ P.val.property).1 (congr($(P.property).1.1 ·))] using!
+    simpa [← e, t, (R _ _ P.val.property).1 (congr($(P.property).val.1 ·))] using!
         (P.val.property.2.1 g
         x).symm
   have H P (g : G) y : W g (f P y) = f P ((g : _ ⧸ U.toOpenSubgroup.toSubgroup) • y) +
@@ -152,7 +153,8 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
       sum_symbol_trace W τ hτ (fixedSUnitsRep N U) β₀ v (fun y ↦ x (y, 0)) hv commute _
   have := ofSurjective j hj
   have cardinality := (card_hom_lattice_eq_card_equivariant l hτ u v w).trans
-    (@card_congr _ p.ker ⟨fun F ↦ ⟨⟨⟨⟨(F.1 ⟦·⟧), 0⟩, by fun_prop, by simp [o, ← F.property]; tauto⟩,
+    (@card_congr _ p.ker ⟨fun F ↦ ⟨⟨⟨⟨(F.val ⟦·⟧), 0⟩, by fun_prop, by simp [o,
+                                                                         ← F.property]; tauto⟩,
       rfl⟩, rfl⟩, fun P ↦ ⟨f P, (·.inductionOn (by simp [H, Subtype.mk.inj P.property]))⟩,
       fun _ ↦ by ext ⟨⟩; rfl, by rintro ⟨⟨⟨⟨⟩⟩⟩, ⟨⟩⟩; rfl⟩)
   have onto : p.range = ⊤ := p.range_eq_top.2 fun ⟨_, m, rfl⟩ ↦
@@ -170,8 +172,8 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
       zmod_eq_natCast_val, cast_smul_eq_nsmul, ← map_nsmul]
     apply congrArg
     ext
-    · exact cycCharMod_spec z (by simpa [pow_mul'] using congr($e.1.val.toMul.val ^ l))
-    · simp [by simpa [ne] using congr($e.2)]
+    · exact cycCharMod_spec z (by simpa [pow_mul'] using congr($(e).1.val.toMul.val ^ l))
+    · simp [by simpa [ne] using congr($(e).2)]
   · intro ⟨⟨a, v⟩, e⟩
     obtain ⟨⟨⟩, c⟩ := by simpa [j] using congr($e (0, 1)), Module.finBasis (ZMod l) V
     have symbols (y : fixedSUnits N U) :

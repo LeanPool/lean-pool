@@ -100,7 +100,7 @@ lemma gen_punct {C : Set ℂ} (hC : Convex ℝ C) (hO : IsOpen C) {a : ℂ} (ha 
         ⟨by exact_mod_cast hδ0.ne', fun h => by
           rw [h, norm_zero] at hu
           exact zero_ne_one hu⟩
-  have hne : ∀ x : ↥(C \ { a }), (x : ℂ) - a ≠ 0 := fun x => sub_ne_zero.2 x.2.2
+  have hne : ∀ x : ↥(C \ { a }), (x : ℂ) - a ≠ 0 := fun x => sub_ne_zero.2 x.property.2
   have hun : ∀ x : ↥(C \ { a }), ‖((x : ℂ) - a) / ‖(x : ℂ) - a‖‖ = 1 := fun x => by
     rw [norm_div, norm_real, norm_norm, div_self (norm_ne_zero_iff.2 (hne x))]
   obtain ⟨e⟩ : Nonempty (AddCircle (1 : ℝ) ≃ₜ Circle) :=
@@ -130,7 +130,8 @@ lemma gen_punct {C : Set ℂ} (hC : Convex ℝ C) (hO : IsOpen C) {a : ℂ} (ha 
       (1 - (t : ℝ)) • (f (g x) : ℂ) + (t : ℝ) • (x : ℂ) ∈ C \ { a } :=
     fun t x =>
     by
-    refine ⟨hC (f (g x)).2.1 x.2.1 (by linarith [t.2.2]) t.2.1 (by ring), fun h => ?_⟩
+    refine ⟨hC (f (g x)).property.1 x.property.1 (by linarith [t.property.2]) t.property.1
+        (by ring), fun h => ?_⟩
     have hn := norm_pos_iff.2 (hne x)
     have h1 : (((1 - (t : ℝ)) * δ / ‖(x : ℂ) - a‖ + t : ℝ) : ℂ) * ((x : ℂ) - a) = 0 :=
       by
@@ -139,8 +140,9 @@ lemma gen_punct {C : Set ℂ} (hC : Convex ℝ C) (hO : IsOpen C) {a : ℂ} (ha 
       linear_combination h
     rcases mul_eq_zero.1 h1 with h2 | h2
     · have h3 : (1 - (t : ℝ)) * δ / ‖(x : ℂ) - a‖ + t = 0 := by exact_mod_cast h2
-      have h4 : 0 ≤ (1 - (t : ℝ)) * δ / ‖(x : ℂ) - a‖ := by have := sub_nonneg.2 t.2.2; positivity
-      have h5 : (t : ℝ) = 0 := le_antisymm (by linarith) t.2.1
+      have h4 : 0 ≤ (1 - (t : ℝ)) * δ / ‖(x : ℂ) - a‖ := by have :=
+          sub_nonneg.2 t.property.2; positivity
+      have h5 : (t : ℝ) = 0 := le_antisymm (by linarith) t.property.1
       rw [h5, sub_zero, one_mul, add_zero] at h3
       exact (div_pos hδ0 hn).ne' h3
     · exact hne x h2

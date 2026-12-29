@@ -32,16 +32,16 @@ open MeasureTheory ProbabilityTheory Filter Set CurvatureVariance FPPLattice
 open scoped NNReal ENNReal Topology
 
 private theorem upper_posvanish_select_chart (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (t u : ℕ → ℝ) (hu : ∀ j, 0 < u j) :
     ∃ (σ : ℤ) (f : ℕ → ℕ), Tendsto f atTop atTop ∧
-      ((σ = 0 ∧ ∀ j, |symmSecant μ (t (f j)) (u (f j))| ≤ 7 / 8 * μ.1 (pt2 0 1)) ∨
-        (∀ j, 7 / 8 * μ.1 (pt2 0 1) < |symmSecant μ (t (f j)) (u (f j))| ∧
+      ((σ = 0 ∧ ∀ j, |symmSecant μ (t (f j)) (u (f j))| ≤ 7 / 8 * μ.val (pt2 0 1)) ∨
+        (∀ j, 7 / 8 * μ.val (pt2 0 1) < |symmSecant μ (t (f j)) (u (f j))| ∧
           (σ : ℝ) = SignType.sign (t (f j)))) := by
-  by_cases h : ∃ᶠ j in atTop, |symmSecant μ (t j) (u j)| ≤ 7 / 8 * μ.1 (pt2 0 1)
+  by_cases h : ∃ᶠ j in atTop, |symmSecant μ (t j) (u j)| ≤ 7 / 8 * μ.val (pt2 0 1)
   · obtain ⟨f, hf, hp⟩ := exists_seq_forall_of_frequently h
     exact ⟨0, f, hf, Or.inl ⟨rfl, hp⟩⟩
-  · have hh : ∀ᶠ j in atTop, 7 / 8 * μ.1 (pt2 0 1) < |symmSecant μ (t j) (u j)| :=
+  · have hh : ∀ᶠ j in atTop, 7 / 8 * μ.val (pt2 0 1) < |symmSecant μ (t j) (u j)| :=
       (not_frequently.mp h).mono fun _ hj => lt_of_not_ge hj
     have ht : ∀ᶠ j in atTop, t j < 0 ∨ 0 < t j := by
       filter_upwards [hh] with j hj
@@ -86,7 +86,7 @@ theorem upper_posPart_tendsto_zero (F : Measure ℝ≥0) [IsProbabilityMeasure F
   let Z (j : ℕ) := A (f j) * x (f j)
   let Q (j : ℕ) := envelopeB μ ρ (Z j) (n (f j)) (t j)
   let w (j : ℕ) := upperWidth μ ρ (Z j) (n (f j)) (t j)
-  let m := μ.1 (pt2 0 1)
+  let m := μ.val (pt2 0 1)
   have hnR (j : ℕ) : 0 < (n (f j) : ℝ) := by exact_mod_cast zero_lt_one.trans_le (hn (f j))
   obtain ⟨c, hc, hsc⟩ := scWidth_bounds μ hρ hρ'.le
   have hsc' (j : ℕ) : 0 < w j ∧ Q j / w j ∈ Icc 0 m := by

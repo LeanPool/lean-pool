@@ -217,13 +217,13 @@ private theorem detour_success_probability {F : Measure ℝ≥0} [IsProbabilityM
       PowStrictFirst n I J g₁ g₂ lag ω (x + vtx 0 (-(m : ℤ))))
     (hv : ‖v‖ = 1) (hΛ : 0 < Λ) (hA : 0 < A) (hα : 0 < α) (hα₁ : α ≤ 1 / 8)
     (hAα : 4 * A * α ≤ 1) (hS : 2 ≤ S) (hc : 0 < c) (hb : (b : ℝ) = (minWeight F : ℝ) + α)
-    (hgapv : ((minWeight F : ℝ) + c) * (|v.fst| + |v.snd 0|) ≤ μ.1 v)
+    (hgapv : ((minWeight F : ℝ) + c) * (|v.fst| + |v.snd 0|) ≤ μ.val v)
     (hQα : (4 * Λ + 13 * A + 2) * α ≤ c / 2) (hlarge : 4 * Λ + 2 * b + 5 ≤ c / 2 * S)
     (hwω : ∀ d : Edge 1, minWeight F ≤ ω d)
     (hlen : (p₁.length : ℝ) + p₃.length ≤ 6 * A * α * S)
     (hconn : (walkCost ω p₁ : ℝ) + walkCost ω p₃ ≤ 6 * A * α * S)
     (hmidLen : (p₂.length : ℝ) ≤ S * (|v.fst| + |v.snd 0|) + 2)
-    (hold : S * μ.1 v - (4 * Λ * α ^ 2 * S + 4 * Λ + A * α * S) ≤
+    (hold : S * μ.val v - (4 * Λ * α ^ 2 * S + 4 * Λ + A * α * S) ≤
       (passageTime ω (route.getVert k) (route.getVert l) : ℝ))
     (hrouteNear : ((g₁ i + (walkCost ω route : ℝ) + f y : ℝ) : EReal) ≤
       (powCompetition n I J g₁ g₂ f).U ω lag + 3)
@@ -325,6 +325,361 @@ private theorem offers_inStrip (n : ℕ) (D : Finset ℤ) : ∀ x ∈ D.image (v
   intro x hx
   obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
   exact ⟨le_rfl, Int.natCast_nonneg n⟩
+
+/-- The statement assumed as `h_pow_transfer_of_regularContact_of_predictableCopy` in
+`pow_move_save_of_regularContact_of_predictableCopy_of_inputs`. -/
+private abbrev PowTransferOfRegularContactOfPredictableCopyInput : Prop :=
+    ∀ (F : Measure ℝ≥0)
+      [IsProbabilityMeasure F]
+    (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (_hatom : F {minWeight F} < 1 / 2)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+    (κ a : ℝ) (_hκ : 0 < κ) (_ha : (0 < a ∧ a < 1) ∨ a = 200)
+    (_hcontact : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+      ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
+        PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+        ∀ h : ℝ, 1 ≤ h →
+          (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P h ≤
+            ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a))))
+    (_hcopy : ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
+      ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
+        ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+          (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+          Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+          (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P),
+    ∃ η : ℝ, 0 < η ∧ ∀ ε : ℝ, 0 < ε →
+      ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ movementParameter : Option ℕ,
+      (match movementParameter with | none => 0 < a ∧ a < 1 | some m => a = 200 ∧ m₀ ≤ m) →
+      ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
+      let m := powMovement a movementParameter n
+      ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (t p : ℝ) (ψ : ℤ → ℝ),
+      (movementParameter = none → ∀ k ∈ I₁ ∪ I₂, |(k : ℝ)| ≤ n) →
+      |t| ≤ 3 / 2 → |p - deriv (slopeCost μ) t| ≤ η →
+      (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
+      let f := fun y : ℤ => -p * y + ψ y
+      PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+      ∃ (K₀ : ℕ) (A : ℝ) (G : Set (Config 1)), 2 ≤ K₀ ∧ 0 < A ∧ MeasurableSet G ∧
+        (movementParameter.isSome = true → G = Set.univ) ∧
+      ∃ L : ℝ × Config 1 → ℝ≥0∞,
+        L = (fun z => powLossCharge μ n m K₀ A a I₁ I₂ g₁ g₂ f G z.1 z.2) ∧ Measurable L ∧
+        (∫⁻ lag : ℝ, ∫⁻ ω, L (lag, ω) ∂P) ≤ ENNReal.ofReal ε ∧
+        (∀ᵐ lag : ℝ ∂volume,
+          ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+            (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+            Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+            (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧
+            (∀ᵐ ω ∂P, ∀ ξ : Config 1,
+              ∀ (move : Bool) (i y : ℤ) (γ : (latticeGraph 1).Walk (vtx 0 i) (vtx n y)),
+                i ∈ (if move then I₁ else I₂) → IsStripWalk 0 n γ →
+                (∀ x : Vertex 1, γ.support.count x ≤ 2) →
+                (∀ x ∈ γ.support, if move then PowStrictFirst n I₁ I₂ g₁ g₂ lag ω x
+                  else PowStrictSecond n I₁ I₂ g₁ g₂ lag ω x) →
+                (((if move then g₁ i else g₂ i + lag) + (walkCost ω γ : ℝ) + f y : ℝ) : EReal) ≤
+                  (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + 3 →
+                (∑ j ∈ Finset.range γ.length, powEdgeExcess move m ω (powFill (copy ω) ω ξ)
+                  (γ.getVert j) (γ.getVert (j + 1))) ≤ L (lag, ω)))
+
+/-- The statement assumed as `h_isC1HolderOnCircle_of_atom_lt_half` in
+`pow_move_save_of_regularContact_of_predictableCopy_of_inputs`. -/
+private abbrev IsC1HolderOnCircleOfAtomLtHalfInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
+      (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε)
+
+/-- The statement assumed as `h_pow_exists_forwardAt_goodEvent` in
+`pow_move_save_of_regularContact_of_predictableCopy_of_inputs`. -/
+private abbrev PowExistsForwardAtGoodEventInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (_hatom : F {minWeight F} < 1 / 2)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+    (K : ℕ) (A : ℝ) (_hA : 0 < A) (a : ℝ) (_ha : 0 < a) (_ha₁ : a < 1),
+    ∃ η : ℝ, 0 < η ∧ ∀ q : ℝ, 0 < q → ∃ n₀ : ℕ, 2 ≤ n₀ ∧
+      ∀ n : ℕ, n₀ ≤ n →
+      ∃ G : Set (Config 1), MeasurableSet G ∧ P Gᶜ ≤ ENNReal.ofReal ((n : ℝ) ^ (-q)) ∧
+      ∀ (t p : ℝ), |t| ≤ 3 / 2 → |p - deriv (slopeCost μ) t| ≤ η →
+      ∀ ψ : ℤ → ℝ, (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
+      ∀ (ω : Config 1), ω ∈ G → ∀ (k y : ℤ), |(k : ℝ)| ≤ n →
+      ∀ (γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)),
+        PowNearTerminal n ω (fun a => -p * a + ψ a) k y γ 3 →
+        ∀ j : ℕ, j ≤ γ.length →
+          PowRegularFrom μ n (γ.getVert j) K A a ((powFirstMove a n : ℝ) / 100) ω →
+          PowForwardAt γ j (powFirstMove a n)
+
+/-- The statement assumed as `hcontact` in
+`pow_move_save_of_regularContact_of_predictableCopy_of_inputs`. -/
+private abbrev PowMoveSaveOfRegularContactOfPredictableCopyOfInputsHcontact
+    (P : Measure (Config 1)) (μ : PtNorm 1) (κ a : ℝ) : Prop :=
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+      ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
+        PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+        ∀ h : ℝ, 1 ≤ h →
+          (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P h ≤
+            ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a)))
+
+/-- The statement assumed as `hcopy` in
+`pow_move_save_of_regularContact_of_predictableCopy_of_inputs`. -/
+private abbrev PowMoveSaveOfRegularContactOfPredictableCopyOfInputsHcopy
+    (P : Measure (Config 1)) : Prop :=
+    ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
+      ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
+        ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+          (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+          Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+          (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P
+
+/-- The conclusion of `pow_move_save_of_regularContact_of_predictableCopy_of_inputs`. -/
+private abbrev PowMoveSaveOfRegularContactOfPredictableCopyOfInputsConclusion
+    (P : Measure (Config 1)) (μ : PtNorm 1) (κ a : ℝ) : Prop :=
+    ∃ η : ℝ, 0 < η ∧ ∀ ε : ℝ, 0 < ε →
+      ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ δ : ℝ, 0 < δ →
+      ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ movementParameter : Option ℕ,
+      (match movementParameter with | none => 0 < a ∧ a < 1 | some m => a = 200 ∧ m₀ ≤ m) →
+      ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
+      let m := powMovement a movementParameter n
+      ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (t p : ℝ) (ψ : ℤ → ℝ),
+      (movementParameter = none → ∀ k ∈ I₁ ∪ I₂, |(k : ℝ)| ≤ n) →
+      |t| ≤ 3 / 2 → |p - deriv (slopeCost μ) t| ≤ η →
+      (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
+      let f := fun y : ℤ => -p * y + ψ y
+      PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+      ∃ L : ℝ × Config 1 → ℝ≥0∞, Measurable L ∧
+        (∫⁻ lag : ℝ, ∫⁻ ω, L (lag, ω) ∂P) ≤ ENNReal.ofReal δ ∧
+      ∃ B : Set (ℝ × Config 1), MeasurableSet B ∧
+        (volume.prod P) B ≤ ENNReal.ofReal ε ∧
+        (∀ᵐ lag : ℝ ∂volume,
+          ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+            (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+            Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+            (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧
+            (∀ᵐ ω ∂P, (∀ ξ : Config 1,
+              powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag ≤
+                (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)) ∧
+              ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
+                ENNReal.ofReal p₀ ≤ P {ξ |
+                  powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
+                    (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)})))
+
+/-- The slope tolerance of the growing-scale forward event; the claim is empty when the first
+move does not grow. -/
+private theorem powSave_exists_growing_forward (hforward : PowExistsForwardAtGoodEventInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℕ) (A : ℝ) (hA : 0 < A)
+    (a : ℝ) :
+    ∃ ηd : ℝ, 0 < ηd ∧ ((0 < a ∧ a < 1) → GrowingForwardEvent μ P K A a ηd) := by
+  by_cases h : 0 < a ∧ a < 1
+  · obtain ⟨η, hη, hd⟩ := hforward F hexp hatom P hP μ hμ K A hA a h.1 h.2
+    exact ⟨η, hη, fun _ => hd 20 (by norm_num)⟩
+  · exact ⟨1, zero_lt_one, fun h' => (h h').elim⟩
+
+/-- The proof of `pow_move_save_of_regularContact_of_predictableCopy_of_inputs`, stated with names
+for its long hypotheses and its conclusion. -/
+private theorem pow_move_save_of_regularContact_of_predictableCopy_of_inputs_core
+    (h_pow_transfer_of_regularContact_of_predictableCopy :
+      PowTransferOfRegularContactOfPredictableCopyInput)
+    (h_isC1HolderOnCircle_of_atom_lt_half : IsC1HolderOnCircleOfAtomLtHalfInput)
+    (h_pow_exists_forwardAt_goodEvent : PowExistsForwardAtGoodEventInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ a : ℝ) (hκ : 0 < κ)
+    (ha : (0 < a ∧ a < 1) ∨ a = 200)
+    (hcontact : PowMoveSaveOfRegularContactOfPredictableCopyOfInputsHcontact P μ κ a)
+    (hcopy : PowMoveSaveOfRegularContactOfPredictableCopyOfInputsHcopy P) :
+    PowMoveSaveOfRegularContactOfPredictableCopyOfInputsConclusion P μ κ a := by
+  unfold PowMoveSaveOfRegularContactOfPredictableCopyOfInputsConclusion
+  classical
+  have ha₀ : 0 < a := ha.elim And.left (fun h => h ▸ (by norm_num))
+  have hC1 : IsC1HolderOnCircle μ (1 / 4) := by
+    simpa only [show (1 : ℝ) / 2 - 1 / 4 = 1 / 4 by norm_num] using
+      h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by
+        norm_num)
+  have hstrict := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
+  obtain ⟨K, A, hK, hA, hrare⟩ := pow_rare_contact_of_contactBound F hexp
+    (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ a hκ ha₀ hcontact
+  obtain ⟨l₁, c₁, C₁, hl₁, hc₁, hC₁, hr₁⟩ := hrare 1 zero_lt_one
+  let E := max 1 C₁
+  have hE : 1 ≤ E := le_max_left _ _
+  obtain ⟨l₂, c₂, C₂, _, hc₂, hC₂, hr₂⟩ := hrare E (zero_lt_one.trans_le hE)
+  obtain ⟨D, hD, hglobal⟩ := powTransfer_exists_exceptional_bound F hexp
+    (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ E hκ (zero_lt_one.trans_le hE)
+  obtain ⟨c, hc, hgap⟩ := exists_gap_of_atom_lt_half F hatom
+  obtain ⟨_, Λ, _, hΛ, hμbound⟩ := PtNorm.exists_bounds μ
+  obtain ⟨α₀, hα₀, hpatch₀⟩ := pow_switch_patch_of_regularFrom μ hstrict hC1 K A a hA ha₀
+  obtain ⟨α, hα, hαα₀, hα₁, hAα, hQα⟩ := patch_tolerance hA hΛ hc hα₀
+  obtain ⟨ηp, Sp, hηp, _, hpatch⟩ := hpatch₀ α hα hαα₀
+  obtain ⟨Sl, _, hlocal⟩ := powSave_local_detour μ K A a α Λ hK hA ha₀ hα hα₁ hAα hΛ.le
+    (fun v => (hμbound v).2)
+  obtain ⟨ηt, hηt, htransfer⟩ := h_pow_transfer_of_regularContact_of_predictableCopy
+    F hexp hatom P hP μ hμ κ a hκ ha hcontact hcopy
+  obtain ⟨ηf, hηf, Mfix, _, hf⟩ := pow_forwardAt_of_regularFrom μ hstrict hC1 K A hA
+  obtain ⟨ηd, hηd, hd⟩ := powSave_exists_growing_forward h_pow_exists_forwardAt_goodEvent F hexp
+    hatom P hP μ hμ K A hA a
+  let η := min ηt (min ηp (min ηf ηd))
+  have hη : 0 < η := lt_min hηt (lt_min hηp (lt_min hηf hηd))
+  have hηt' : η ≤ ηt := min_le_left _ _
+  have hηp' : η ≤ ηp := (min_le_right _ _).trans (min_le_left _ _)
+  have hηf' : η ≤ ηf := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have hηd' : η ≤ ηd := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
+  refine ⟨η, hη, ?_⟩
+  intro ε hε
+  obtain ⟨R, hR⟩ := eventually_atTop.mp (powTransfer_eventually_rare_charge a c₁ c₂ C₁ C₂ E
+    (ε / 2) hc₁ hc₂ hC₁ hC₂ (zero_lt_one.trans_le hE) (by positivity))
+  let l := max 2 (max l₁ (max l₂ R))
+  have hl : 2 ≤ l := le_max_left _ _
+  have hla : l₁ ≤ l := (le_max_left _ _).trans (le_max_right _ _)
+  have hlb : l₂ ≤ l := (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  have hlR : R ≤ l := (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  let H := E * l
+  have hH : 1 ≤ H := by nlinarith only [mul_le_mul_of_nonneg_right hE (show 0 ≤ l by linarith), hl]
+  let b : ℝ≥0 := minWeight F + Real.toNNReal α
+  have hb : (b : ℝ) = (minWeight F : ℝ) + α := by simp only [b, NNReal.coe_add, Real.coe_toNNReal _
+    hα.le]
+  let S := max (max Sp Sl) (max (l ^ 2) (2 * (4 * Λ + 2 * b + 5) / c))
+  obtain ⟨hSp, hSl, hlS, hS, hls, hlarge⟩ := patch_cutoffs (Sp := Sp) (Sl := Sl) (Λ := Λ) b hl hc
+  let N := ⌈5 * S⌉₊
+  let p₀ := (F (Iic b) ^ N).toReal
+  have hbpos : minWeight F < b := lt_add_of_pos_right _ (Real.toNNReal_pos.mpr hα)
+  obtain ⟨hp₀, hp₀eq⟩ := lowEdge_probability F hbpos N
+  refine ⟨p₀, hp₀, ?_⟩
+  intro δ hδ
+  obtain ⟨Mt, hMt, ht⟩ := htransfer δ hδ
+  let M := max Mt (max Mfix ⌈100 * S⌉₊)
+  refine ⟨M, hMt.trans (le_max_left _ _), ?_⟩
+  intro movementParameter hcst
+  obtain ⟨Nt, hNt, ht'⟩ := ht movementParameter
+    (movementRequirement_mono (le_max_left _ _) movementParameter hcst)
+  have geom := combined_forward_event (μ := μ) (P := P) (K := K) (A := A) (S := S) hηf' hηd'
+    ((le_max_left _ _).trans (le_max_right _ _))
+    ((le_max_right _ _).trans (le_max_right _ _)) movementParameter hcst hd hf
+  obtain ⟨Ng, hg⟩ := geom
+  obtain ⟨Nr, hNr⟩ := exists_fourthPower_tail (D := D) hε
+  let n₀ := max Nt (max Ng (max Nr ⌈l⌉₊))
+  refine ⟨n₀, hNt.trans (le_max_left _ _), ?_⟩
+  intro n hn m I J g₁ g₂ t p ψ hstarts ht'' hp hψ f hord
+  obtain ⟨hntn, hng, hnr, hln'⟩ : Nt ≤ n ∧ Ng ≤ n ∧ Nr ≤ n ∧ ⌈l⌉₊ ≤ n := by
+    simpa only [n₀, max_le_iff] using hn
+  have hln : l ≤ n := (Nat.le_ceil _).trans (by exact_mod_cast hln')
+  have hn₂ : 2 ≤ n := hNt.trans hntn
+  obtain ⟨hmS, G, hG, hGtail, hdir⟩ := hg n hng
+  have hp' (e : ℝ) (he : η ≤ e) : |p - deriv (slopeCost μ) t| ≤ e := hp.trans he
+  have hψ' (e : ℝ) (he : η ≤ e) (u v : ℤ) : |ψ u - ψ v| ≤ e * |(u : ℝ) - v| :=
+    (hψ u v).trans (mul_le_mul_of_nonneg_right he (abs_nonneg _))
+  obtain ⟨_, _, _, _, _, _, _, L, _, hL, hLint, hcopyL⟩ := ht' n hntn I J g₁ g₂ t p ψ hstarts
+    ht'' (hp' _ hηt') (hψ' _ hηt') hord
+  let C := powCompetition n I J g₁ g₂ f
+  have hB₀ := (powSave_exceptional_bound P μ n K A a l H hH C G hG).1
+  let B₀ := powSaveExceptional μ n K A a l H C G
+  have hGmass := direction_miss_mass (C := C) (H := H) (n := n) (ε := ε)
+    (movementParameter := movementParameter) hGtail fun hNone hTail =>
+    (hglobal n hn₂ I J g₁ g₂ f hord (fun i hi => hstarts hNone i (Finset.mem_union_left _ hi)) H hH
+      (mul_le_mul_of_nonneg_left hln (zero_le_one.trans hE)) Gᶜ hG.compl hTail).trans
+        (ENNReal.ofReal_le_ofReal (hNr n hnr))
+  have hBmass : (volume.prod P) B₀ ≤ ENNReal.ofReal ε := by
+    have hcutoff : C₁ * l ≤ H :=
+      mul_le_mul_of_nonneg_right (le_max_right 1 C₁) (by linarith only [hl])
+    have hlargeC := (hr₁ n hn₂ I J g₁ g₂ f hord l hla).2 1 le_rfl
+      (by push_cast; simpa only [one_mul] using (show 1 ≤ l by linarith only [hl]))
+    have hsmallC := (hr₂ n hn₂ I J g₁ g₂ f hord l hlb).1
+    exact exceptional_mass_le hH hcutoff hG (by positivity) (by positivity) hε.le
+      (hR l hlR) hlargeC hsmallC hGmass
+  let W := {z : ℝ × Config 1 | PowSwitch n (4 * m : ℝ) z.2 I J g₁ g₂ f z.1}
+  have hW : MeasurableSet W := powSave_measurableSet_switch n (4 * m : ℝ) I J g₁ g₂ f
+  refine ⟨L, hL, hLint, B₀ ∩ W, hB₀.inter hW, (measure_mono inter_subset_left).trans hBmass, ?_⟩
+  have hIJ := orderedOffers_nonempty hord
+  have hnZ : (0 : ℤ) + 2 ≤ n := by exact_mod_cast hn₂
+  have hnt := ae_ae_offerNoTies P hnZ (I.image (vtx 0)) (J.image (vtx 0))
+    (hIJ.1.image _) (hIJ.2.image _) (offers_inStrip n I) (offers_inStrip n J)
+    (fun x => g₁ (x.2 0)) (fun x => g₂ (x.2 0))
+  have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
+    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
+  have hmin := ae_exists_famMin_eq_of_vertical_gap F hexp
+    (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ
+  filter_upwards [hcopyL, hnt] with lag hcl hntl
+  obtain ⟨copy, htrace, hmeas, hlaw, hcost⟩ := hcl
+  refine ⟨copy, htrace, hmeas, hlaw, ?_⟩
+  filter_upwards [htrace, hcost, hntl, hgeo, hmin, ae_minWeight_le_config hP] with ω htr hexc hntω
+    hgω hminω hwω
+  refine ⟨fun ξ => powSave_nonincrease hn₂ lag ω (powFill (copy ω) ω ξ) (L (lag, ω)) hIJ.1 hIJ.2
+    hntω (hminω n (by omega) I hIJ.1 g₁ f hord.1)
+    (hminω n (by omega) J hIJ.2 (fun i => g₂ i + lag) f hord.1) (hexc ξ), ?_⟩
+  intro hBω hswitch
+  have hBω₀ : (lag, ω) ∉ B₀ := fun h => hBω ⟨h, hswitch⟩
+  obtain ⟨hu₁, hu₂, i, j, y, q, r, hi, hj, hsep, hr, hq, hqp, hqc, hqnear, hfam, hbefore, hafter,
+    hip⟩ := hswitch
+  let z := q.getVert r
+  let z' := q.getVert (r + 1)
+  have hs₀ (k : ℤ) : InStrip 0 n (vtx 0 k) := ⟨le_rfl, Int.natCast_nonneg n⟩
+  have hz : InStrip 0 n z := contact_support_inStrip q hq (hs₀ j) (q.getVert_mem_support r)
+  have hz' : InStrip 0 n z' := contact_support_inStrip q hq (hs₀ j) (q.getVert_mem_support (r + 1))
+  obtain ⟨γ, hγ, hγp, hγc⟩ := hgω 0 n hnZ (vtx 0 i) z' (hs₀ i) hz'
+  let γ' := q.drop (r + 1)
+  let route := γ.append γ'
+  have hqNear := powSave_second_near q hu₁ hu₂ hqnear
+  obtain ⟨hroute, hcount, htyp, hactive, hrouteNear⟩ := powSave_splice q hr hj hq hqp hqc hafter γ
+    hi hγ hγp hγc hip hqNear
+  have hcon := powSave_switch_contact hn₂ q hr hj hq (hbefore _ le_rfl) (hafter _ (by omega) (by
+    omega)) hqNear
+  obtain ⟨hωG, hreg⟩ := powSave_regular_of_notMem_exceptional hBω₀ hcon
+  have hel (x : Vertex 1) (hx : x ∈ stripCompareBox z 1) (R : ℝ) (hR : l ≤ R) :
+      PowRegularFrom μ n x K A a R ω := fun r hr hRr => hreg x hx r hr (hR.trans hRr)
+  have hstep : ‖point z' - point z‖ ≤ 1 := (norm_point_sub_point_of_adj (q.adj_getVert_succ
+    hr).symm).le
+  have hzbox : z ∈ stripCompareBox z 1 := stripCompare_mem_box (by simp : ‖point z - point z‖ ≤
+    (1 : ℕ))
+  have hz'box : z' ∈ stripCompareBox z 1 := stripCompare_mem_box (by simpa only [Nat.cast_one]
+    using hstep)
+  have hml : l ≤ (m : ℝ) / 100 := by linarith only [hlS, hmS]
+  have hnearq := powTransfer_nearTerminal (I := I) (g₁ := g₁) false q hj hq hqNear
+  have hnearp := powTransfer_nearTerminal (J := J) (g₂ := g₂) true route hi hroute hrouteNear
+  have hsRoute : γ.length ≤ route.length := by dsimp only [route]; rw [Walk.length_append]; omega
+  have hsVert : route.getVert γ.length = z' := by
+    rw [show route = γ.append γ' from rfl, Walk.getVert_append, ite_eq_right (Nat.lt_irrefl _),
+      Nat.sub_self, Walk.getVert_zero]
+  have hfq := hdir I J t p ψ hstarts ht'' hp hψ ω hωG j (Finset.mem_union_right _ hj) y q hnearq r
+    hr.le (hel z hzbox _ hml)
+  have hfp := hdir I J t p ψ hstarts ht'' hp hψ ω hωG i (Finset.mem_union_left _ hi) y route hnearp
+    γ.length hsRoute (by rw [hsVert]; exact hel z' hz'box _ hml)
+  have hzleft := powSave_switch_left q route hr hsVert hfq hfp hsep (by linarith only [hS]) hmS
+  obtain ⟨v, hv, _, hline, hband⟩ := hpatch S hSp n I J g₁ g₂ κ t p lag ψ hn₂ hκ ht'' (hp' _ hηp')
+    (hψ' _ hηp') hord ω i j y q r hr hntω hzleft (fun x hx => hel x hx _ hls)
+    hi hj hqp hq hqc hqNear hfam hbefore hafter γ γ' hγp hγ hγc hip
+    (fun x hx => htyp x (Walk.support_subset_support_append_left _ _ hx))
+    (fun k _ => Walk.drop_getVert q (r + 1) k) (Walk.drop_length _ _) hrouteNear
+  have hcut : ‖point (route.getVert γ.length) - point z‖ ≤ 1 := by rw [hsVert]; exact hstep
+  obtain ⟨k, l', hkl, _, u, w, p₁, p₂, p₃, hp₁, hp₂, hp₃, hmid, hnearD,
+    hlen, hconn, hmidLen, hold⟩ :=
+    hlocal S hSl route hroute hsRoute hv hzleft hcut hline (hel z hzbox _ hls)
+      (fun x hx => (hband x hx).1)
+  let detour := p₁.append (p₂.append p₃)
+  have hds : IsStripWalk 0 n detour := hp₁.append (hp₂.append hp₃)
+  have hshift (x : Vertex 1) (hx : x ∈ detour.support) :
+      PowStrictFirst n I J g₁ g₂ lag ω (x + vtx 0 (-(m : ℤ))) := by
+    have hxs : InStrip 0 n x := contact_support_inStrip detour hds
+      (contact_support_inStrip route hroute (hs₀ i) (route.getVert_mem_support k)) hx
+    have hn' := norm_sub_le_norm_sub_add_norm_sub (point x) (point z) (point (route.getVert
+      γ.length))
+    rw [norm_sub_rev (point z)] at hn'
+    exact powSave_shift_strictFirst hn₂ (R := 5 * S + 1) (by linarith only [hS])
+      (by linarith only [hmS, hS]) hord hIJ.2 hi route hroute hfp hactive htyp hxs
+      (hn'.trans (add_le_add (hnearD x hx) hcut)) hntω (fun u w hu hw => by
+        obtain ⟨γ, hg, _, hc⟩ := hgω 0 n hnZ u w hu hw
+        exact ⟨γ, hg, hc⟩)
+  have hvpt : pt2 v.fst (v.snd 0) = v :=
+    CurvatureVariance.Infra.FPP.pt_ext rfl (PiLp.ext fun j => by fin_cases j; rfl)
+  have hgapv := hgap P hP μ hμ v.fst (v.snd 0)
+  rw [hvpt] at hgapv
+  rw [hp₀eq]
+  exact detour_success_probability hP htr route hroute hi hkl p₁ p₂ p₃ hp₁ hp₂ hp₃
+    (fun x hx => (hband x (hmid x hx)).2) hshift hv hΛ hA hα hα₁ hAα hS hc hb hgapv hQα hlarge
+    hwω hlen hconn hmidLen hold hrouteNear
+    (fun ξ => hexc ξ true i y route hi hroute hcount htyp hrouteNear)
 
 theorem pow_move_save_of_regularContact_of_predictableCopy_of_inputs
     (h_pow_transfer_of_regularContact_of_predictableCopy : ∀ (F : Measure ℝ≥0)
@@ -444,203 +799,9 @@ theorem pow_move_save_of_regularContact_of_predictableCopy_of_inputs
               ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
                 ENNReal.ofReal p₀ ≤ P {ξ |
                   powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
-                    (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))) := by
-  classical
-  have ha₀ : 0 < a := ha.elim And.left (fun h => h ▸ (by norm_num))
-  have hC1 : IsC1HolderOnCircle μ (1 / 4) := by
-    simpa only [show (1 : ℝ) / 2 - 1 / 4 = 1 / 4 by norm_num] using
-      h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by
-        norm_num)
-  have hstrict := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
-  obtain ⟨K, A, hK, hA, hrare⟩ := pow_rare_contact_of_contactBound F hexp
-    (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ a hκ ha₀ hcontact
-  obtain ⟨l₁, c₁, C₁, hl₁, hc₁, hC₁, hr₁⟩ := hrare 1 zero_lt_one
-  let E := max 1 C₁
-  have hE : 1 ≤ E := le_max_left _ _
-  obtain ⟨l₂, c₂, C₂, _, hc₂, hC₂, hr₂⟩ := hrare E (zero_lt_one.trans_le hE)
-  obtain ⟨D, hD, hglobal⟩ := powTransfer_exists_exceptional_bound F hexp
-    (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ E hκ
-    (zero_lt_one.trans_le hE)
-  obtain ⟨c, hc, hgap⟩ := exists_gap_of_atom_lt_half F hatom
-  obtain ⟨_, Λ, _, hΛ, hμbound⟩ := PtNorm.exists_bounds μ
-  obtain ⟨α₀, hα₀, hpatch₀⟩ := pow_switch_patch_of_regularFrom μ hstrict hC1 K A a hA ha₀
-  obtain ⟨α, hα, hαα₀, hα₁, hAα, hQα⟩ := patch_tolerance hA hΛ hc hα₀
-  obtain ⟨ηp, Sp, hηp, _, hpatch⟩ := hpatch₀ α hα hαα₀
-  obtain ⟨Sl, _, hlocal⟩ := powSave_local_detour μ K A a α Λ hK hA ha₀ hα hα₁ hAα hΛ.le
-    (fun v => (hμbound v).2)
-  obtain ⟨ηt, hηt, htransfer⟩ := h_pow_transfer_of_regularContact_of_predictableCopy
-    F hexp hatom P hP μ hμ κ a hκ ha hcontact hcopy
-  obtain ⟨ηf, hηf, Mfix, _, hf⟩ := pow_forwardAt_of_regularFrom μ hstrict hC1 K A hA
-  have first : ∃ ηd : ℝ, 0 < ηd ∧ ((0 < a ∧ a < 1) →
-      GrowingForwardEvent μ P K A a ηd) := by
-    by_cases h : 0 < a ∧ a < 1
-    · obtain ⟨η, hη, hd⟩ :=
-        h_pow_exists_forwardAt_goodEvent F hexp hatom P hP μ hμ K A hA a h.1 h.2
-      exact ⟨η, hη, fun _ => hd 20 (by norm_num)⟩
-    · exact ⟨1, zero_lt_one, fun h' => (h h').elim⟩
-  obtain ⟨ηd, hηd, hd⟩ := first
-  let η := min ηt (min ηp (min ηf ηd))
-  have hη : 0 < η := lt_min hηt (lt_min hηp (lt_min hηf hηd))
-  have hηt' : η ≤ ηt := min_le_left _ _
-  have hηp' : η ≤ ηp := (min_le_right _ _).trans (min_le_left _ _)
-  have hηf' : η ≤ ηf := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hηd' : η ≤ ηd := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  refine ⟨η, hη, ?_⟩
-  intro ε hε
-  obtain ⟨R, hR⟩ := eventually_atTop.mp
-    (powTransfer_eventually_rare_charge a c₁ c₂ C₁ C₂ E (ε / 2) hc₁ hc₂ hC₁ hC₂
-      (zero_lt_one.trans_le hE) (by positivity))
-  let l := max 2 (max l₁ (max l₂ R))
-  have hl : 2 ≤ l := le_max_left _ _
-  have hla : l₁ ≤ l := (le_max_left _ _).trans (le_max_right _ _)
-  have hlb : l₂ ≤ l := (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
-  have hlR : R ≤ l := (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
-  let H := E * l
-  have hH : 1 ≤ H := by nlinarith only [mul_le_mul_of_nonneg_right hE (show 0 ≤ l by linarith), hl]
-  let b : ℝ≥0 := minWeight F + Real.toNNReal α
-  have hb : (b : ℝ) = (minWeight F : ℝ) + α := by simp only [b, NNReal.coe_add, Real.coe_toNNReal _
-    hα.le]
-  let S := max (max Sp Sl) (max (l ^ 2) (2 * (4 * Λ + 2 * b + 5) / c))
-  obtain ⟨hSp, hSl, hlS, hS, hls, hlarge⟩ := patch_cutoffs (Sp := Sp) (Sl := Sl) (Λ := Λ) b hl hc
-  let N := ⌈5 * S⌉₊
-  let p₀ := (F (Iic b) ^ N).toReal
-  have hbpos : minWeight F < b := lt_add_of_pos_right _ (Real.toNNReal_pos.mpr hα)
-  obtain ⟨hp₀, hp₀eq⟩ := lowEdge_probability F hbpos N
-  refine ⟨p₀, hp₀, ?_⟩
-  intro δ hδ
-  obtain ⟨Mt, hMt, ht⟩ := htransfer δ hδ
-  let M := max Mt (max Mfix ⌈100 * S⌉₊)
-  refine ⟨M, hMt.trans (le_max_left _ _), ?_⟩
-  intro movementParameter hcst
-  obtain ⟨Nt, hNt, ht'⟩ := ht movementParameter
-    (movementRequirement_mono (le_max_left _ _) movementParameter hcst)
-  have geom := combined_forward_event (μ := μ) (P := P) (K := K) (A := A) (S := S) hηf' hηd'
-    ((le_max_left _ _).trans (le_max_right _ _))
-    ((le_max_right _ _).trans (le_max_right _ _)) movementParameter hcst hd hf
-  obtain ⟨Ng, hg⟩ := geom
-  obtain ⟨Nr, hNr⟩ := exists_fourthPower_tail (D := D) hε
-  let n₀ := max Nt (max Ng (max Nr ⌈l⌉₊))
-  refine ⟨n₀, hNt.trans (le_max_left _ _), ?_⟩
-  intro n hn m I J g₁ g₂ t p ψ hstarts ht'' hp hψ f hord
-  obtain ⟨hntn, hng, hnr, hln'⟩ : Nt ≤ n ∧ Ng ≤ n ∧ Nr ≤ n ∧ ⌈l⌉₊ ≤ n := by
-    simpa only [n₀, max_le_iff] using hn
-  have hln : l ≤ n := (Nat.le_ceil _).trans (by exact_mod_cast hln')
-  have hn₂ : 2 ≤ n := hNt.trans hntn
-  obtain ⟨hmS, G, hG, hGtail, hdir⟩ := hg n hng
-  have hp' (e : ℝ) (he : η ≤ e) : |p - deriv (slopeCost μ) t| ≤ e := hp.trans he
-  have hψ' (e : ℝ) (he : η ≤ e) (u v : ℤ) : |ψ u - ψ v| ≤ e * |(u : ℝ) - v| :=
-    (hψ u v).trans (mul_le_mul_of_nonneg_right he (abs_nonneg _))
-  obtain ⟨_, _, _, _, _, _, _, L, _, hL, hLint, hcopyL⟩ := ht' n hntn I J g₁ g₂ t p ψ hstarts
-    ht'' (hp' _ hηt') (hψ' _ hηt') hord
-  let C := powCompetition n I J g₁ g₂ f
-  have hB₀ := (powSave_exceptional_bound P μ n K A a l H hH C G hG).1
-  let B₀ := powSaveExceptional μ n K A a l H C G
-  have hGmass := direction_miss_mass (C := C) (H := H) (n := n) (ε := ε)
-    (movementParameter := movementParameter) hGtail fun hNone hTail =>
-    (hglobal n hn₂ I J g₁ g₂ f hord (fun i hi => hstarts hNone i (Finset.mem_union_left _ hi)) H hH
-      (mul_le_mul_of_nonneg_left hln (zero_le_one.trans hE)) Gᶜ hG.compl hTail).trans
-        (ENNReal.ofReal_le_ofReal (hNr n hnr))
-  have hBmass : (volume.prod P) B₀ ≤ ENNReal.ofReal ε := by
-    have hcutoff : C₁ * l ≤ H :=
-      mul_le_mul_of_nonneg_right (le_max_right 1 C₁) (by linarith only [hl])
-    have hlargeC := (hr₁ n hn₂ I J g₁ g₂ f hord l hla).2 1 le_rfl
-      (by push_cast; simpa only [one_mul] using (show 1 ≤ l by linarith only [hl]))
-    have hsmallC := (hr₂ n hn₂ I J g₁ g₂ f hord l hlb).1
-    exact exceptional_mass_le hH hcutoff hG (by positivity) (by positivity) hε.le
-      (hR l hlR) hlargeC hsmallC hGmass
-  let W := {z : ℝ × Config 1 | PowSwitch n (4 * m : ℝ) z.2 I J g₁ g₂ f z.1}
-  have hW : MeasurableSet W := powSave_measurableSet_switch n (4 * m : ℝ) I J g₁ g₂ f
-  refine ⟨L, hL, hLint, B₀ ∩ W, hB₀.inter hW, (measure_mono inter_subset_left).trans hBmass, ?_⟩
-  have hIJ := orderedOffers_nonempty hord
-  have hnZ : (0 : ℤ) + 2 ≤ n := by exact_mod_cast hn₂
-  have hnt := ae_ae_offerNoTies P hnZ (I.image (vtx 0)) (J.image (vtx 0))
-    (hIJ.1.image _) (hIJ.2.image _) (offers_inStrip n I) (offers_inStrip n J)
-    (fun x => g₁ (x.2 0)) (fun x => g₂ (x.2 0))
-  have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
-    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
-  have hmin := ae_exists_famMin_eq_of_vertical_gap F hexp
-    (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ
-  filter_upwards [hcopyL, hnt] with lag hcl hntl
-  obtain ⟨copy, htrace, hmeas, hlaw, hcost⟩ := hcl
-  refine ⟨copy, htrace, hmeas, hlaw, ?_⟩
-  filter_upwards [htrace, hcost, hntl, hgeo, hmin, ae_minWeight_le_config hP] with ω htr hexc hntω
-    hgω hminω hwω
-  refine ⟨fun ξ => powSave_nonincrease hn₂ lag ω (powFill (copy ω) ω ξ) (L (lag, ω)) hIJ.1 hIJ.2
-    hntω
-    (hminω n (by omega) I hIJ.1 g₁ f hord.1)
-    (hminω n (by omega) J hIJ.2 (fun i => g₂ i + lag) f hord.1) (hexc ξ), ?_⟩
-  intro hBω hswitch
-  have hBω₀ : (lag, ω) ∉ B₀ := fun h => hBω ⟨h, hswitch⟩
-  obtain ⟨hu₁, hu₂, i, j, y, q, r, hi, hj, hsep, hr, hq, hqp, hqc, hqnear, hfam, hbefore, hafter,
-    hip⟩ := hswitch
-  let z := q.getVert r
-  let z' := q.getVert (r + 1)
-  have hs₀ (k : ℤ) : InStrip 0 n (vtx 0 k) := ⟨le_rfl, Int.natCast_nonneg n⟩
-  have hz : InStrip 0 n z := contact_support_inStrip q hq (hs₀ j) (q.getVert_mem_support r)
-  have hz' : InStrip 0 n z' := contact_support_inStrip q hq (hs₀ j) (q.getVert_mem_support (r + 1))
-  obtain ⟨γ, hγ, hγp, hγc⟩ := hgω 0 n hnZ (vtx 0 i) z' (hs₀ i) hz'
-  let γ' := q.drop (r + 1)
-  let route := γ.append γ'
-  have hqNear := powSave_second_near q hu₁ hu₂ hqnear
-  obtain ⟨hroute, hcount, htyp, hactive, hrouteNear⟩ := powSave_splice q hr hj hq hqp hqc hafter γ
-    hi hγ hγp hγc hip hqNear
-  have hcon := powSave_switch_contact hn₂ q hr hj hq (hbefore _ le_rfl) (hafter _ (by omega) (by
-    omega)) hqNear
-  obtain ⟨hωG, hreg⟩ := powSave_regular_of_notMem_exceptional hBω₀ hcon
-  have hel (x : Vertex 1) (hx : x ∈ stripCompareBox z 1) (R : ℝ) (hR : l ≤ R) :
-      PowRegularFrom μ n x K A a R ω := fun r hr hRr => hreg x hx r hr (hR.trans hRr)
-  have hstep : ‖point z' - point z‖ ≤ 1 := (norm_point_sub_point_of_adj (q.adj_getVert_succ
-    hr).symm).le
-  have hzbox : z ∈ stripCompareBox z 1 := stripCompare_mem_box (by simp : ‖point z - point z‖ ≤
-    (1 : ℕ))
-  have hz'box : z' ∈ stripCompareBox z 1 := stripCompare_mem_box (by simpa only [Nat.cast_one]
-    using hstep)
-  have hml : l ≤ (m : ℝ) / 100 := by linarith only [hlS, hmS]
-  have hnearq := powTransfer_nearTerminal (I := I) (g₁ := g₁) false q hj hq hqNear
-  have hnearp := powTransfer_nearTerminal (J := J) (g₂ := g₂) true route hi hroute hrouteNear
-  have hsRoute : γ.length ≤ route.length := by dsimp only [route]; rw [Walk.length_append]; omega
-  have hsVert : route.getVert γ.length = z' := by
-    rw [show route = γ.append γ' from rfl, Walk.getVert_append, ite_eq_right (Nat.lt_irrefl _),
-      Nat.sub_self, Walk.getVert_zero]
-  have hfq := hdir I J t p ψ hstarts ht'' hp hψ ω hωG j (Finset.mem_union_right _ hj) y q hnearq r
-    hr.le
-    (hel z hzbox _ hml)
-  have hfp := hdir I J t p ψ hstarts ht'' hp hψ ω hωG i (Finset.mem_union_left _ hi) y route hnearp
-    γ.length hsRoute
-    (by rw [hsVert]; exact hel z' hz'box _ hml)
-  have hzleft := powSave_switch_left q route hr hsVert hfq hfp hsep (by linarith only [hS]) hmS
-  obtain ⟨v, hv, _, hline, hband⟩ := hpatch S hSp n I J g₁ g₂ κ t p lag ψ hn₂ hκ ht'' (hp' _ hηp')
-    (hψ' _ hηp') hord ω i j y q r hr hntω hzleft (fun x hx => hel x hx _ hls)
-    hi hj hqp hq hqc hqNear hfam hbefore hafter γ γ' hγp hγ hγc hip
-    (fun x hx => htyp x (Walk.support_subset_support_append_left _ _ hx))
-    (fun k _ => Walk.drop_getVert q (r + 1) k) (Walk.drop_length _ _) hrouteNear
-  have hcut : ‖point (route.getVert γ.length) - point z‖ ≤ 1 := by rw [hsVert]; exact hstep
-  obtain ⟨k, l', hkl, _, u, w, p₁, p₂, p₃, hp₁, hp₂, hp₃, hmid, hnearD,
-    hlen, hconn, hmidLen, hold⟩ :=
-    hlocal S hSl route hroute hsRoute hv hzleft hcut hline (hel z hzbox _ hls)
-      (fun x hx => (hband x hx).1)
-  let detour := p₁.append (p₂.append p₃)
-  have hds : IsStripWalk 0 n detour := hp₁.append (hp₂.append hp₃)
-  have hshift (x : Vertex 1) (hx : x ∈ detour.support) :
-      PowStrictFirst n I J g₁ g₂ lag ω (x + vtx 0 (-(m : ℤ))) := by
-    have hxs : InStrip 0 n x := contact_support_inStrip detour hds
-      (contact_support_inStrip route hroute (hs₀ i) (route.getVert_mem_support k)) hx
-    have hn' := norm_sub_le_norm_sub_add_norm_sub (point x) (point z) (point (route.getVert
-      γ.length))
-    rw [norm_sub_rev (point z)] at hn'
-    exact powSave_shift_strictFirst hn₂ (R := 5 * S + 1) (by linarith only [hS])
-      (by linarith only [hmS, hS]) hord hIJ.2 hi route hroute hfp hactive htyp hxs
-      (hn'.trans (add_le_add (hnearD x hx) hcut)) hntω (fun u w hu hw => by
-        obtain ⟨γ, hg, _, hc⟩ := hgω 0 n hnZ u w hu hw
-        exact ⟨γ, hg, hc⟩)
-  have hvpt : pt2 v.fst (v.snd 0) = v :=
-    CurvatureVariance.Infra.FPP.pt_ext rfl (PiLp.ext fun j => by fin_cases j; rfl)
-  have hgapv := hgap P hP μ hμ v.fst (v.snd 0)
-  rw [hvpt] at hgapv
-  rw [hp₀eq]
-  exact detour_success_probability hP htr route hroute hi hkl p₁ p₂ p₃ hp₁ hp₂ hp₃
-    (fun x hx => (hband x (hmid x hx)).2) hshift hv hΛ hA hα hα₁ hAα hS hc hb hgapv hQα hlarge
-    hwω hlen hconn hmidLen hold hrouteNear
-    (fun ξ => hexc ξ true i y route hi hroute hcount htyp hrouteNear)
+                    (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))) :=
+  pow_move_save_of_regularContact_of_predictableCopy_of_inputs_core
+    h_pow_transfer_of_regularContact_of_predictableCopy h_isC1HolderOnCircle_of_atom_lt_half
+    h_pow_exists_forwardAt_goodEvent F hexp hatom P hP μ hμ κ a hκ ha hcontact hcopy
 
 end FPPLattice

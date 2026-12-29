@@ -90,7 +90,7 @@ theorem equal_transport_lex_walk (μ : PtNorm 1) (t : ℝ) {L : ℕ} (hL : 1 ≤
   have hq' : IsLayeredWalk L c₁' c₂' q' := by
     simpa only [q', IsLayeredWalk, Walk.darts_copy, hc₁, hc₂] using
       (equal_translateWalk_layered hL k δ q).mpr hq
-  have hweight (e : Edge 1) (he' : e.1 ∈ q.edges) :
+  have hweight (e : Edge 1) (he' : e.val ∈ q.edges) :
       primaryField ω' (edgeShift (vtx (k * L) δ) e) = primaryField ω e ∧
         secondaryField ω' (edgeShift (vtx (k * L) δ) e) = secondaryField ω e := by
     rw [Walk.edges_eq_map_darts] at he'

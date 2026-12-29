@@ -30,16 +30,16 @@ connected Lipschitz domain, as in `thm_DMOP.fixed_height`.
 
 * (D-a): a renormalized solution exists.
 * (D-b): every renormalized solution `v` satisfies `ν₀ ∫_Ω |DT_k v|^p ≤ k |μ|(Ω)` for every
-  `k > 0`, for every weak gradient of `T_k v` on `Ω`; and the function `ṽ` of Lemma `lem:finite`
-  is finite quasi everywhere in `Ω`. `ṽ` is not a project definition; it is any `U : ℝⁿ → [-∞,∞]`
-  with `ṽ_k = T_k U` quasi everywhere in `Ω` for every `k > 0` and every quasi continuous
-  representative `ṽ_k` of `T_k v` on `Ω` (the defining property), and the clause
+  `k > 0`, for every weak gradient of `T_k v` on `Ω`; and the function `v~` of Lemma `lem:finite`
+  is finite quasi everywhere in `Ω`. `v~` is not a project definition; it is any `U : ℝⁿ → [-∞,∞]`
+  with `v~_k = T_k U` quasi everywhere in `Ω` for every `k > 0` and every quasi continuous
+  representative `v~_k` of `T_k v` on `Ω` (the defining property), and the clause
   holds for every such `U`.
 * (D-c): for every renormalized solution `v` there are level families `β_k^±`, `k > 0` real, chosen
   before the representatives and the tests, that obey `DMOP.LevelLaws` (not charging polar sets,
-  carried by `{ṽ = ±k}`, narrow convergence to `μ_c^±`, and (DMOP-levels) for every bounded
+  carried by `{v~ = ±k}`, narrow convergence to `μ_c^±`, and (DMOP-levels) for every bounded
   `w ∈ W^{1,p}_0(Ω)` and every quasi continuous representative of `w`) for every pair of
-  truncation representatives `Dv`, `ṽ` (`DMOP.TruncationRep`). The heights are all real `k > 0`,
+  truncation representatives `Dv`, `v~` (`DMOP.TruncationRep`). The heights are all real `k > 0`,
   as the map's note asks.
 -/
 
@@ -94,7 +94,7 @@ private theorem levelLaws_congr_representatives {n : ℕ} (hn : 2 ≤ n)
       ∀ᵐ x : S ∂m, U₀ x = U x := by
     refine Capacity.ae_of_qe_of_diffuse hp S hS hm (isPolar_mono ?_ hU)
     rintro _ ⟨x, hx, rfl⟩
-    exact ⟨x.2, hx⟩
+    exact ⟨x.property, hx⟩
   have hnull {m : Measure S} (ha : ∀ᵐ x : S ∂m, U₀ x = U x) (t : EReal) :
       m {x : S | U x ≠ t} = m {x : S | U₀ x ≠ t} :=
     measure_congr (ha.mono fun _ hx => by simp only [Set.mem_ofPred_eq, hx])
@@ -128,7 +128,7 @@ private theorem levelLaws_congr_representatives {n : ℕ} (hn : 2 ≤ n)
 /-- `thm:DMOP`: for `a₀` satisfying (DMOP-structure) and a finite signed
 `μ` with capacitary decomposition `(μd, μp, μm)`, (D-a) a renormalized solution exists, (D-b)
 every renormalized solution satisfies the energy bound and has a quasi everywhere finite
-`ṽ`, and (D-c) it has level measures at every real height. -/
+`v~`, and (D-c) it has level measures at every real height. -/
 theorem thm_DMOP {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))

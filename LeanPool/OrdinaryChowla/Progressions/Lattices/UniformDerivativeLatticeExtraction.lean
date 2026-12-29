@@ -39,7 +39,7 @@ theorem derivative_covolume_budget_le_exp (d n : ℕ) (R δ p : ℝ)
       exact mul_le_mul (pow_le_pow_left₀ (by positivity) hbase d) hδinv
         (inv_nonneg.mpr hδ.le) (by positivity)
     _ = Real.exp ((d : ℝ) * (3 * p + 1) + p) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
     _ ≤ Real.exp (3 * p ^ 2 + 2 * p) := by
       apply Real.exp_le_exp.mpr
       nlinarith [mul_le_mul_of_nonneg_right hd (by positivity : 0 ≤ 3 * p + 1)]
@@ -53,7 +53,7 @@ theorem derivative_extended_budget_le_exp (k l : ℕ) (C p : ℝ)
       exact mul_le_mul hC (pow_le_pow_left₀ (Nat.cast_nonneg l) hl k)
         (pow_nonneg (Nat.cast_nonneg l) k) (Real.exp_nonneg _)
     _ = Real.exp (3 * p ^ 2 + 2 * p + (k : ℝ) * p) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
     _ ≤ Real.exp (4 * p ^ 2 + 2 * p) := by
       apply Real.exp_le_exp.mpr
       nlinarith [mul_le_mul_of_nonneg_right hk hp]
@@ -113,7 +113,7 @@ theorem derivative_projection_budget_le_exp (n : ℕ) (R δ p : ℝ)
       exact mul_le_mul (pow_le_pow_left₀ (by positivity) hbase _) hδinv
         (inv_nonneg.mpr hδ.le) (by positivity)
     _ = Real.exp (((n - 1 : ℕ) : ℝ) * (p + 2) + p) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
     _ ≤ Real.exp (p ^ 2 + 3 * p) := by
       apply Real.exp_le_exp.mpr
       nlinarith [mul_le_mul_of_nonneg_right hn' (by positivity : 0 ≤ p + 2)]

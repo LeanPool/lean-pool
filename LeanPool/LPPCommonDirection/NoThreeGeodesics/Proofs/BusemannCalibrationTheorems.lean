@@ -36,7 +36,7 @@ theorem Proof.marked_event_null
     (Q : GeodesicBusemannProcess μ g hμ hmoment)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (hShape : IsShapeFunction μ g.1)
+    (hShape : IsShapeFunction μ g.val)
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D)
     (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)
     (horder : TiltStrictlyBefore (directionTilt g ζ₁) (directionTilt g ζ₂))
@@ -55,7 +55,7 @@ theorem Proof.no_jacobian_charge
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D) :
     ∃ E : Set WeightEnvironment,
@@ -79,7 +79,7 @@ theorem Proof.all_directed_geodesics_are_busemann
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ Ω₂ : Set WeightEnvironment, ∃ h₂ : Ω₂ ⊆ P.event,
       MeasurableSet Ω₂ ∧ weightLaw μ Ω₂ = 1 ∧

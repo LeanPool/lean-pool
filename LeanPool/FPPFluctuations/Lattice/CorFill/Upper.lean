@@ -55,25 +55,26 @@ private theorem corFill_cheapPath_chord {A : Set (Edge 1)} (μ : PtNorm 1) (k : 
     (hk : |k| ≤ 1) (x y : Vertex 1) {n : ℕ} (hn : 0 < n) (δ : ℝ) (ω : Config 1)
     (hω : ∀ i < n, ω ∈ corCheapPath A (corFillChordVertex k x y n i)
       (corFillChordVertex k x y n (i + 1))
-      (μ.1 (point (corFillChordVertex k x y n (i + 1) - corFillChordVertex k x y n i)) + δ)) :
-    ω ∈ corCheapPath A x y (μ.1 (point (y - x)) + n * (2 * μ.1 (pt2 1 0) + μ.1 (pt2 0 1) + δ)) := by
+      (μ.val (point (corFillChordVertex k x y n (i + 1) - corFillChordVertex k x y n i)) + δ)) :
+    ω ∈ corCheapPath A x y (μ.val (point (y - x)) + n * (2 * μ.val (pt2 1 0) + μ.val (pt2 0 1) +
+        δ)) := by
   let V := corFillChordVertex k x y n
-  let e := 2 * μ.1 (pt2 1 0) + μ.1 (pt2 0 1) + δ
-  let b := μ.1 (point (y - x)) / n + e
+  let e := 2 * μ.val (pt2 1 0) + μ.val (pt2 0 1) + δ
+  let b := μ.val (point (y - x)) / n + e
   have H (i : ℕ) (hi : i ≤ n) : ω ∈ corCheapPath A x (V i) (i * b) := by
     induction i with
     | zero =>
       rw [show V 0 = x from corFillChordVertex_zero k x y n, Nat.cast_zero, zero_mul]
       exact ⟨.nil, SimpleGraph.Walk.IsPath.nil, corWalkIn.nil A x, le_refl (0 : ℝ)⟩
     | succ i ih =>
-      have hstep := corFillChordVertex_seminorm_step μ.1 hk x y hn i
+      have hstep := corFillChordVertex_seminorm_step μ.val hk x y hn i
       have hw : ω ∈ corCheapPath A (V i) (V (i + 1)) b :=
         corFill_cheapPath_mono_cost (show _ ≤ b by dsimp only [b, e]; linarith) (hω i (by omega))
       convert corFill_mem_cheapPath_append (ih (by omega)) hw using 2
       push_cast
       ring
   have hend : V n = y := corFillChordVertex_end k x y hn
-  have hbudget : (n : ℝ) * b = μ.1 (point (y - x)) + n * e := by
+  have hbudget : (n : ℝ) * b = μ.val (point (y - x)) + n * e := by
     have hn' : (n : ℝ) ≠ 0 := by positivity
     dsimp only [b]
     field_simp
@@ -114,7 +115,7 @@ theorem corFill_measure_not_upper_le (F : Measure ℝ≥0) [IsProbabilityMeasure
   obtain ⟨a, B₁, c₁, ha, hB₁, hc₁, hshort⟩ :=
     corFill_measure_not_short_path_le F hexp hzero P hP μ hμ
   obtain ⟨M, hM, hnorm⟩ := locTest_timeConstant_le F ⟨hexp, hzero⟩
-  let e := 2 * μ.1 (pt2 1 0) + μ.1 (pt2 0 1)
+  let e := 2 * μ.val (pt2 1 0) + μ.val (pt2 0 1)
   let B := max (B₀ + B₁) (max (2 * B₀ + 6 * M) e)
   let c := min c₀ c₁
   have hBB : B₀ + B₁ ≤ B := le_max_left ..
@@ -132,7 +133,7 @@ theorem corFill_measure_not_upper_le (F : Measure ℝ≥0) [IsProbabilityMeasure
       ω ∉ corCheapPath A x y (B₀ * m)}
   let G (x y : Vertex 1) : Set (Config 1) :=
     {ω | corFillInterior k N p r m x ∧ ‖point y - point x‖ ≤ d ∧
-      ω ∉ corCheapPath A x y (μ.1 (point (y - x)) + δ)}
+      ω ∉ corCheapPath A x y (μ.val (point (y - x)) + δ)}
   have hrate (b : ℝ) (hb : c ≤ b) : Real.exp (-(b * m)) ≤ Real.exp (-(c * m)) :=
     Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right hb (Nat.cast_nonneg _)))
   have hsub : {ω | ¬corFineUpper μ k N p r u ω} ⊆
@@ -164,8 +165,8 @@ theorem corFill_measure_not_upper_le (F : Measure ℝ≥0) [IsProbabilityMeasure
         (div_le_div_of_nonneg_right hdist' (Nat.cast_nonneg _)) (le_refl 3)).trans hdist)
       by_contra hf
       exact (htests _ (corFillInterior_mem hWi).1 _ (corFillInterior_mem hWj).1).2 ⟨hWi, hstep, hf⟩)
-    have htriangle : μ.1 (point (y' - x')) ≤
-        μ.1 (point (y - x)) + 6 * M * m := by
+    have htriangle : μ.val (point (y' - x')) ≤
+        μ.val (point (y - x)) + 6 * M * m := by
       have heq : y' - x' = (y' - y) + (y - x) + (x - x') := by abel
       have hu₁ := (hnorm P hP μ hμ y y').trans (mul_le_mul_of_nonneg_left
         (corFill_offset_norm_le hk (by rwa [abs_sub_comm]) (by rwa [abs_sub_comm])) hM.le)
@@ -173,8 +174,8 @@ theorem corFill_measure_not_upper_le (F : Measure ℝ≥0) [IsProbabilityMeasure
         (corFill_offset_norm_le hk (by rwa [abs_sub_comm]) (by rwa [abs_sub_comm])) hM.le)
       rw [← point_sub] at hu₁ hu₂
       rw [heq, point_add, point_add]
-      have h₁ := map_add_le_add μ.1 (point (y' - y)) (point (y - x))
-      have h₂ := map_add_le_add μ.1 (point (y' - y) + point (y - x)) (point (x - x'))
+      have h₁ := map_add_le_add μ.val (point (y' - y)) (point (y - x))
+      have h₂ := map_add_le_add μ.val (point (y' - y) + point (y - x)) (point (x - x'))
       linarith
     refine corFill_cheapPath_mono_cost ?_ (corFill_mem_cheapPath_append
       (corFill_mem_cheapPath_append hleft hchord) hright)
@@ -184,7 +185,7 @@ theorem corFill_measure_not_upper_le (F : Measure ℝ≥0) [IsProbabilityMeasure
     have h₂ := mul_le_mul_of_nonneg_left
       (add_le_add_right ((le_max_right (2 * B₀ + 6 * M) e).trans (le_max_right (B₀ + B₁) _)) δ)
       (Nat.cast_nonneg (α := ℝ) n)
-    change B₀ * m + (μ.1 (point (y' - x')) + n * (e + δ)) + B₀ * m ≤ _
+    change B₀ * m + (μ.val (point (y' - x')) + n * (e + δ)) + B₀ * m ≤ _
     nlinarith only [htriangle, h₁, h₂, hu]
   refine (measure_mono hsub).trans (corFill_measure_box_pair_union_le P k p r
     (fun x y => E x y ∪ G x y) fun x hx y hy => ?_)

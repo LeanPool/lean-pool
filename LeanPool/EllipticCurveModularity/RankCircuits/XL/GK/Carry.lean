@@ -51,7 +51,7 @@ lemma puff_phase (t : ℚ) (G : ℂ⟦X⟧) (r : ℚ) :
   by_cases h : ∃ i : ℕ, r = i/N
   · obtain ⟨i,rfl⟩ := h
     rw [puff_coeff,puff_coeff,coeff_rescale, phase,Units.val_mk0,
-      ← Complex.exp_nat_mul,Rat.cast_div,Rat.cast_natCast,Rat.cast_natCast]
+      ← Complex.exp_natCast_mul,Rat.cast_div,Rat.cast_natCast,Rat.cast_natCast]
     congr 2
     ring
   · rw [puff_out _ h,puff_out _ h,mul_zero]

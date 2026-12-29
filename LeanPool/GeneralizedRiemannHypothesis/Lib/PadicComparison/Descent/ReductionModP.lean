@@ -108,7 +108,7 @@ abbrev Comparison.restrict := of φ (𝟙 (φ ⋙ N))
 
 /-- Base change along S → T: the functor B ↦ T ⊗_S B from commutative S-algebras to commutative
 T-algebras. -/
-def algBaseChange : CommAlg S ⥤ CommAlg T := .mk _ (ofHom <| Algebra.TensorProduct.lTensor T ·.1)
+def algBaseChange : CommAlg S ⥤ CommAlg T := .mk _ (ofHom <| Algebra.TensorProduct.lTensor T ·.hom')
 
 /-- p is not a unit in a non-zero p-complete ring -/
 instance not_isUnit_p [Nontrivial S] [IsAdicComplete (span {(p : S)}) S] : Fact ¬IsUnit (p : S) :=
@@ -162,7 +162,8 @@ instance : Algebra OFlat c.TiltRing := (tiltMap c.structureMap).toAlgebra
 /-- For g in G_p, the endofunctor of p-adic tests that keeps the ring S and precomposes its
 structure map O_C → S with the action of g. -/
 def twist (g : Gp p) : PadicTest ⥤ PadicTest :=
-  .mk (⟨_, _, ·.structureMap.comp (MulSemiringAction.toRingHom _ _ g)⟩) (⟨_, ·.2 ∘' _⟩)
+  .mk (⟨_, _, ·.structureMap.comp (MulSemiringAction.toRingHom _ _ g)⟩)
+    (fun f ↦ { toRingHom := f.toRingHom, commutes' := f.commutes' ∘' _ })
 
 /-- The functor from p-adic tests to commutative O_C-algebras sending a test to its product ring
 S with its structure map. -/
@@ -204,9 +205,12 @@ def wittFunctor {k : Type} [CommRing k] (S : Type := WittVector p k) [CommRing S
   -- `W(b)` is an `S`-algebra through `S → W(k) → W(b)`.
   obj b := @CommAlgCat.of S _ (WittVector p b) _
     ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
-  map f := by
-    use map f.hom
-    exact fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _
+  map {b b'} f :=
+    letI := ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
+    letI := ((WittVector.map (algebraMap k b')).comp (algebraMap S (WittVector p k))).toAlgebra
+    CommAlgCat.ofHom
+      { toRingHom := WittVector.map f.hom
+        commutes' := fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _ }
   map_id b := by
     ext
     rfl
@@ -240,9 +244,11 @@ lemma exists_ringHom_of_locallyConstant : ∃ f : LocallyConstant (PrimeSpectrum
   algebraMap _
   (Localization.AtPrime q.asIdeal) (f x) = algebraMap _ _ (x q) := let e := globalSectionsIso S
   ⟨e.inv.hom'.comp (.codRestrict
-  (.pi ((algebraMap M (Localization _)).comp <| FunLike.evalRingHom _ ·.1))
-  (sectionsSubalgebra ..) fun x ↦ (⟨⟨_, x.2 {x ·.1}⟩, rfl, default, _, 1, (⟨_, congrArg (algebraMap
-  ..) ·.2⟩)⟩)), fun _ q ↦ congrArg (·.1 ⟨q, ⟨⟩⟩) (e.inv_hom_id_apply _)⟩
+  (.pi ((algebraMap M (Localization _)).comp <|
+    FunLike.evalRingHom (LocallyConstant (PrimeSpectrum S) M) ·.val))
+  (sectionsSubalgebra ..) fun x ↦ (⟨⟨_, x.isLocallyConstant {x ·.val}⟩, rfl, default, _, 1,
+      (⟨_, congrArg (algebraMap
+  ..) ·.property⟩)⟩)), fun _ q ↦ congrArg (·.val ⟨q, ⟨⟩⟩) (e.inv_hom_id_apply _)⟩
 
 /-- Let f: S → S' be such that for all a, b in S' some idempotent e of S has a ∣ f(e)b and b ∣
 (1 − f(e))a. Then pull-back of locally constant Λ-valued functions from Spec S to Spec S' is
@@ -277,8 +283,8 @@ def IsReductionMod {R A B} [SMul R A] [Zero B] (m : R) (f : A → B) := Surjecti
 W(S) → S is reduction modulo p, W(S) is p-torsion-free and p-complete, and x lies in p^k W(S)
 exactly when its first k coordinates vanish. -/
 lemma witt_reduction_spec [IsDomain M] [CharP M p] [PerfectRing S p] : IsReductionMod p
-  (@constantCoeff p S _ _) ∧ IsCompleteTorsionFree (WittVector p S) ∧ RingHom.ker (@constantCoeff p
-  S ..) = span {↑p} ∧ ∀ k x, (∀ i < k, @coeff p S x i = 0) ↔ ∃ y, p ^ k • y = x := by
+  (@constantCoeff p _ S _) ∧ IsCompleteTorsionFree (WittVector p S) ∧ RingHom.ker (@constantCoeff p
+  _ S _) = span {↑p} ∧ ∀ k x, (∀ i < k, @coeff p _ S _ x i = 0) ↔ ∃ y, p ^ k • y = x := by
   by_cases! Subsingleton S <;> [have : Subsingleton (WittVector p S) := ⟨by cat_disch⟩;
     have := CharP.of_ringHom_of_ne_zero (algebraMap M S) p NeZero.out] <;> use ⟨by tauto, ?_⟩,
     ⟨.of_right_eq_zero_of_smul ?_, {}⟩

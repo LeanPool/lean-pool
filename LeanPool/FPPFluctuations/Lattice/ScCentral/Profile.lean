@@ -147,12 +147,12 @@ private theorem sc_central_profile_upper_part1 (μ : PtNorm (1 : ℕ)) (ρ : ℝ
     let η : ℝ := (H (0 : ℝ) - (2 : ℝ) * ξ) / (5 : ℝ)
     let φ : ℕ → Fin (2 : ℕ) → ℝ → ℝ := fun (j : ℕ) ↦ (c j).penalty μ mode lam
     ∀ (q : ℝ)
-      (hscale : ∀ (j : ℕ), q * (↑(c j).n : ℝ) ^ ρ ≤ (c j).Q ∧ q * (c j).Q ≤ (c j).width μ ∧ |(c
+      (_hscale : ∀ (j : ℕ), q * (↑(c j).n : ℝ) ^ ρ ≤ (c j).Q ∧ q * (c j).Q ≤ (c j).width μ ∧ |(c
           j).secant μ| + (c j).Q / (c j).width μ ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) →
           ℝ) (pt2 (0 : ℝ) (1 : ℝ)))
       (_hp : ∀ (j : ℕ), |(c j).secant μ| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2
-          (0 : ℝ) (1 : ℝ))) (C : ℝ) (hC : (0 : ℝ) < C) (k : ℕ) (_hk : (0 : ℕ) < k)
-      (hr : (1 : ℝ) < (↑k : ℝ) * h)
+          (0 : ℝ) (1 : ℝ))) (C : ℝ) (_hC : (0 : ℝ) < C) (k : ℕ) (_hk : (0 : ℕ) < k)
+      (_hr : (1 : ℝ) < (↑k : ℝ) * h)
       (_hRsmall : C * ((↑k : ℝ) * h) ^ ((1 : ℝ) - ρ / (2 : ℝ)) < (↑k : ℝ) * η),
     let s : ℕ → ℕ := fun (j : ℕ) ↦ k * N j
     let r : ℝ := (↑k : ℝ) * h
@@ -201,7 +201,7 @@ private theorem sc_central_profile_upper_part1 (μ : PtNorm (1 : ℕ)) (ρ : ℝ
           (N j) (φ j) (translate (T j l) ω) z = (↑((U j (translate (T j l) ω) : EuclideanSpace ℝ
           (Fin (2 : ℕ)) → ℝ) z) : EReal))
       (p : (latticeGraph (1 : ℕ)).Walk (0 : Vertex (1 : ℕ)) (v j)) (_hpPath : p.IsPath)
-      (hpCost : walkCost ω p = passageTime ω (0 : Vertex (1 : ℕ)) (v j)) (hcostω : ¬R < W j ω)
+      (_hpCost : walkCost ω p = passageTime ω (0 : Vertex (1 : ℕ)) (v j)) (_hcostω : ¬R < W j ω)
       (_hlocω : ω ∉ Loc j) (_htrimω : ω ∉ TR j) (_hfieldω : ω ∉ FL j) (_hcheapω : ω ∉ Cheap j)
       (_hpRed : b.reduced μ (0 : Vertex (1 : ℕ)) (v j) (↑(walkCost ω p) : ℝ) ≤ R),
     False := by
@@ -296,11 +296,11 @@ theorem sc_central_profile_upper
       ∀ z, f z = H (z 1 - z 0)) :
     H 0 ≤ 2 * (match mode with
       | .symm M => M * lam
-      | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) := by
+      | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) := by
   classical
   let ξ := match mode with
     | .symm M => M * lam
-    | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d
+    | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d
   change H 0 ≤ 2 * ξ
   by_contra! hgap
   let η := (H 0 - 2 * ξ) / 5
@@ -318,7 +318,7 @@ theorem sc_central_profile_upper
       (((tendsto_rpow_atTop hρ).comp (tendsto_natCast_atTop_atTop.comp hn)).const_mul_atTop hq)
   have hwtop : Tendsto (fun j => (c j).width μ) atTop atTop :=
     tendsto_atTop_mono (fun j => (hscale j).2.1) (hQtop.const_mul_atTop hq)
-  have hp (j : ℕ) : |(c j).secant μ| ≤ μ.1 (pt2 0 1) := by
+  have hp (j : ℕ) : |(c j).secant μ| ≤ μ.val (pt2 0 1) := by
     have := (div_pos (c j).hQ ((c j).sc_tight_width_pos μ)).le
     linarith only [this, (hscale j).2.2]
   obtain ⟨C, hC, hquant⟩ := sc_central_chord_quantile F hexp hatom P hP μ hμ ρ hρ hρ' c A x
@@ -412,7 +412,7 @@ theorem sc_central_profile_upper
     have hn₀ : 0 < ((c j).n : ℝ) := Nat.cast_pos.mpr (zero_lt_one.trans_le (c j).hn)
     have h := (div_lt_iff₀ hn₀).mp hj
     exact le_of_lt ((lt_of_mul_lt_mul_left ((hscale j).2.1.trans_lt h) hq.le))
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   let B := (r + 1) * (slopeCost μ 0 + 2 * V) + V + R
   let M := max (B / a) (2 * (r + 1) + 2)
   obtain ⟨m, hm⟩ := exists_nat_ge M

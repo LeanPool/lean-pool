@@ -45,7 +45,7 @@ variable {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} {κ : ℤ}
 /-- An occurrence strictly below the level `B` lies strictly before the last occurrence at level
 `B`.
 -/
-theorem lt_lastParameter_of_clock_lt (p : ParametrizedWalk) {u B : ℝ} (hu : p.1.2 u < B) :
+theorem lt_lastParameter_of_clock_lt (p : ParametrizedWalk) {u B : ℝ} (hu : p.val.2 u < B) :
     u < lastParameter p B :=
   lt_of_le_of_ne ((le_lastParameter_iff p B u).mpr hu.le) fun h => by
     rw [h, clock_lastParameter] at hu
@@ -55,8 +55,8 @@ theorem lt_lastParameter_of_clock_lt (p : ParametrizedWalk) {u B : ℝ} (hu : p.
 index, by the
 second walk: same vertex and same clock. -/
 theorem agree_index_eq_left (h : WindowAgree p q ω ω' A B κ) {k : ℤ}
-    (hk : A ≤ p.1.2 k ∧ p.1.2 k ≤ B) :
-    q.1.1 (k + κ) = p.1.1 k ∧ q.1.2 ((k + κ : ℤ) : ℝ) = p.1.2 k := by
+    (hk : A ≤ p.val.2 k ∧ p.val.2 k ≤ B) :
+    q.val.1 (k + κ) = p.val.1 k ∧ q.val.2 ((k + κ : ℤ) : ℝ) = p.val.2 k := by
   have hk1 : cutParameter p A ≤ (k : ℝ) := (cutParameter_le_iff p A k).mpr hk.1
   have hk2 : (k : ℝ) ≤ lastParameter p B := (le_lastParameter_iff p B k).mpr hk.2
   refine ⟨h.vertex k (Finset.mem_Icc.mpr ⟨?_, ?_⟩), ?_⟩
@@ -70,9 +70,10 @@ theorem agree_index_eq_left (h : WindowAgree p q ω ω' A B κ) {k : ℤ}
 vertex and clock.
 -/
 theorem agree_index_eq (h : WindowAgree p q ω ω' A B κ) {k : ℤ}
-    (hk : (A ≤ p.1.2 k ∧ p.1.2 k ≤ B) ∨ (A ≤ q.1.2 ((k + κ : ℤ) : ℝ) ∧ q.1.2 ((k + κ : ℤ) : ℝ) ≤ B))
+    (hk : (A ≤ p.val.2 k ∧ p.val.2 k ≤ B) ∨ (A ≤ q.val.2 ((k + κ : ℤ) : ℝ) ∧
+        q.val.2 ((k + κ : ℤ) : ℝ) ≤ B))
     :
-    q.1.1 (k + κ) = p.1.1 k ∧ q.1.2 ((k + κ : ℤ) : ℝ) = p.1.2 k := by
+    q.val.1 (k + κ) = p.val.1 k ∧ q.val.2 ((k + κ : ℤ) : ℝ) = p.val.2 k := by
   rcases hk with hk | hk
   · exact agree_index_eq_left h hk
   · have := agree_index_eq_left h.symm hk
@@ -83,7 +84,7 @@ theorem agree_index_eq (h : WindowAgree p q ω ω' A B κ) {k : ℤ}
 reindexing.
 -/
 theorem agree_signedExcess_level (h : WindowAgree p q ω ω' A B κ) (hh : Plane →L[ℝ] ℝ) (n : ℕ+)
-    {a b : ℝ} (ha : A ≤ p.1.2 a ∧ p.1.2 a < B) (hb : A ≤ p.1.2 b ∧ p.1.2 b < B) :
+    {a b : ℝ} (ha : A ≤ p.val.2 a ∧ p.val.2 a < B) (hb : A ≤ p.val.2 b ∧ p.val.2 b < B) :
     signedExcess hh n ω' q (a + κ) (b + κ) = signedExcess hh n ω p a b := by
   have ha1 : cutParameter p A ≤ a := (cutParameter_le_iff p A a).mpr ha.1
   have hb1 : cutParameter p A ≤ b := (cutParameter_le_iff p A b).mpr hb.1
@@ -100,13 +101,13 @@ theorem agree_signedExcess_level (h : WindowAgree p q ω ω' A B κ) (hh : Plane
 first, with clock within
 `6r` of `tB`. -/
 def okB (pA pB : ParametrizedWalk) (tB r : ℝ) (kA kB : ℤ) : Prop :=
-  pB.1.1 kB = pA.1.1 kA ∧ |pB.1.2 kB - tB| ≤ 6 * r
+  pB.val.1 kB = pA.val.1 kA ∧ |pB.val.2 kB - tB| ≤ 6 * r
 
 /-- `okA`: the clock of the occurrence `kA` of the first walk is within `6r` of `tA` and its vertex
 is a matching
 occurrence of the second. -/
 def okA (pA pB : ParametrizedWalk) (tA tB r : ℝ) (kA : ℤ) : Prop :=
-  |pA.1.2 kA - tA| ≤ 6 * r ∧ ∃ kB, okB pA pB tB r kA kB
+  |pA.val.2 kA - tA| ≤ 6 * r ∧ ∃ kB, okB pA pB tB r kA kB
 
 open Classical in
 /-- The canonical pair of occurrence indices of `crossingVertex` on a pair of walks. -/
@@ -119,7 +120,7 @@ noncomputable def crossingIdx (pA pB : ParametrizedWalk) (tA tB r : ℝ) : Optio
 /-- The occurrences chosen by `crossingIdx` have clocks within `6r` of the crossing parameters. -/
 theorem crossingIdx_spec {pA pB : ParametrizedWalk} {tA tB r : ℝ} {a b : ℤ}
     (h : crossingIdx pA pB tA tB r = some (a, b)) :
-    |pA.1.2 a - tA| ≤ 6 * r ∧ |pB.1.2 b - tB| ≤ 6 * r := by
+    |pA.val.2 a - tA| ≤ 6 * r ∧ |pB.val.2 b - tB| ≤ 6 * r := by
   classical
   unfold crossingIdx at h
   split_ifs at h with hex
@@ -143,11 +144,12 @@ variable {pA pA' pB pB' : ParametrizedWalk} {tA tB r : ℝ} {κA κB : ℤ}
 
 /-- Matching a vertex of the second walk with one of the first commutes with the reindexings. -/
 theorem okB_shift
-    (hA : ∀ k : ℤ, (|pA.1.2 k - tA| ≤ 6 * r ∨ |pA'.1.2 ((k + κA : ℤ) : ℝ) - tA| ≤ 6 * r) →
-      pA'.1.1 (k + κA) = pA.1.1 k ∧ pA'.1.2 ((k + κA : ℤ) : ℝ) = pA.1.2 k)
-    (hB : ∀ k : ℤ, (|pB.1.2 k - tB| ≤ 6 * r ∨ |pB'.1.2 ((k + κB : ℤ) : ℝ) - tB| ≤ 6 * r) →
-      pB'.1.1 (k + κB) = pB.1.1 k ∧ pB'.1.2 ((k + κB : ℤ) : ℝ) = pB.1.2 k)
-    {kA : ℤ} (hkA : |pA.1.2 kA - tA| ≤ 6 * r ∨ |pA'.1.2 ((kA + κA : ℤ) : ℝ) - tA| ≤ 6 * r) (kB : ℤ)
+    (hA : ∀ k : ℤ, (|pA.val.2 k - tA| ≤ 6 * r ∨ |pA'.val.2 ((k + κA : ℤ) : ℝ) - tA| ≤ 6 * r) →
+      pA'.val.1 (k + κA) = pA.val.1 k ∧ pA'.val.2 ((k + κA : ℤ) : ℝ) = pA.val.2 k)
+    (hB : ∀ k : ℤ, (|pB.val.2 k - tB| ≤ 6 * r ∨ |pB'.val.2 ((k + κB : ℤ) : ℝ) - tB| ≤ 6 * r) →
+      pB'.val.1 (k + κB) = pB.val.1 k ∧ pB'.val.2 ((k + κB : ℤ) : ℝ) = pB.val.2 k)
+    {kA : ℤ} (hkA : |pA.val.2 kA - tA| ≤ 6 * r ∨ |pA'.val.2 ((kA + κA : ℤ) : ℝ) - tA| ≤ 6 *
+        r) (kB : ℤ)
     :
     okB pA' pB' tB r (kA + κA) (kB + κB) ↔ okB pA pB tB r kA kB := by
   obtain ⟨hv, -⟩ := hA kA hkA
@@ -162,18 +164,20 @@ theorem okB_shift
 
 /-- The condition selecting the first occurrence commutes with the reindexings. -/
 theorem okA_shift
-    (hA : ∀ k : ℤ, (|pA.1.2 k - tA| ≤ 6 * r ∨ |pA'.1.2 ((k + κA : ℤ) : ℝ) - tA| ≤ 6 * r) →
-      pA'.1.1 (k + κA) = pA.1.1 k ∧ pA'.1.2 ((k + κA : ℤ) : ℝ) = pA.1.2 k)
-    (hB : ∀ k : ℤ, (|pB.1.2 k - tB| ≤ 6 * r ∨ |pB'.1.2 ((k + κB : ℤ) : ℝ) - tB| ≤ 6 * r) →
-      pB'.1.1 (k + κB) = pB.1.1 k ∧ pB'.1.2 ((k + κB : ℤ) : ℝ) = pB.1.2 k) (kA : ℤ) :
+    (hA : ∀ k : ℤ, (|pA.val.2 k - tA| ≤ 6 * r ∨ |pA'.val.2 ((k + κA : ℤ) : ℝ) - tA| ≤ 6 * r) →
+      pA'.val.1 (k + κA) = pA.val.1 k ∧ pA'.val.2 ((k + κA : ℤ) : ℝ) = pA.val.2 k)
+    (hB : ∀ k : ℤ, (|pB.val.2 k - tB| ≤ 6 * r ∨ |pB'.val.2 ((k + κB : ℤ) : ℝ) - tB| ≤ 6 * r) →
+      pB'.val.1 (k + κB) = pB.val.1 k ∧ pB'.val.2 ((k + κB : ℤ) : ℝ) = pB.val.2 k) (kA : ℤ) :
     okA pA' pB' tA tB r (kA + κA) ↔ okA pA pB tA tB r kA := by
   constructor
   · rintro ⟨hc, kB', hkB'⟩
-    have hin : |pA.1.2 kA - tA| ≤ 6 * r ∨ |pA'.1.2 ((kA + κA : ℤ) : ℝ) - tA| ≤ 6 * r := Or.inr hc
+    have hin : |pA.val.2 kA - tA| ≤ 6 * r ∨ |pA'.val.2 ((kA + κA : ℤ) : ℝ) - tA| ≤ 6 * r :=
+        Or.inr hc
     refine ⟨by rw [← (hA kA hin).2]; exact hc, kB' - κB, ?_⟩
     exact (okB_shift hA hB hin (kB' - κB)).mp (by rwa [sub_add_cancel])
   · rintro ⟨hc, kB, hkB⟩
-    have hin : |pA.1.2 kA - tA| ≤ 6 * r ∨ |pA'.1.2 ((kA + κA : ℤ) : ℝ) - tA| ≤ 6 * r := Or.inl hc
+    have hin : |pA.val.2 kA - tA| ≤ 6 * r ∨ |pA'.val.2 ((kA + κA : ℤ) : ℝ) - tA| ≤ 6 * r :=
+        Or.inl hc
     refine ⟨by rw [(hA kA hin).2]; exact hc, kB + κB, ?_⟩
     exact (okB_shift hA hB hin kB).mpr hkB
 
@@ -181,10 +185,10 @@ theorem okA_shift
 provided the clocks
 within `6r` of the crossing parameters are matched by them. -/
 theorem crossingIdx_shift
-    (hA : ∀ k : ℤ, (|pA.1.2 k - tA| ≤ 6 * r ∨ |pA'.1.2 ((k + κA : ℤ) : ℝ) - tA| ≤ 6 * r) →
-      pA'.1.1 (k + κA) = pA.1.1 k ∧ pA'.1.2 ((k + κA : ℤ) : ℝ) = pA.1.2 k)
-    (hB : ∀ k : ℤ, (|pB.1.2 k - tB| ≤ 6 * r ∨ |pB'.1.2 ((k + κB : ℤ) : ℝ) - tB| ≤ 6 * r) →
-      pB'.1.1 (k + κB) = pB.1.1 k ∧ pB'.1.2 ((k + κB : ℤ) : ℝ) = pB.1.2 k) :
+    (hA : ∀ k : ℤ, (|pA.val.2 k - tA| ≤ 6 * r ∨ |pA'.val.2 ((k + κA : ℤ) : ℝ) - tA| ≤ 6 * r) →
+      pA'.val.1 (k + κA) = pA.val.1 k ∧ pA'.val.2 ((k + κA : ℤ) : ℝ) = pA.val.2 k)
+    (hB : ∀ k : ℤ, (|pB.val.2 k - tB| ≤ 6 * r ∨ |pB'.val.2 ((k + κB : ℤ) : ℝ) - tB| ≤ 6 * r) →
+      pB'.val.1 (k + κB) = pB.val.1 k ∧ pB'.val.2 ((k + κB : ℤ) : ℝ) = pB.val.2 k) :
     crossingIdx pA' pB' tA tB r =
       (crossingIdx pA pB tA tB r).map (fun k => (k.1 + κA, k.2 + κB)) := by
   classical

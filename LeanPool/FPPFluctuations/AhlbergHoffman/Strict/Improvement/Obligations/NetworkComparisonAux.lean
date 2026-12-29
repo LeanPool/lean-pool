@@ -100,9 +100,9 @@ theorem main_bound (π : RoadPair P g n) (cA cB : RoadCopy Λ) (o : Plane) (i i'
     (hA : |(i : ℝ) - copyParameterAt g n cA o| ≤ ρ) (hB : |(i' : ℝ) - copyParameterAt g n cB o| ≤ ρ)
     (hspec : ∀ᵐ x ∂(worldLaw P π.U Λ), ∃ kA kB : ℤ,
         crossingVertex π cA cB o x = some (kA, kB) ∧
-        (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-        |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-        |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000))
+        (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+        |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+        |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000))
     (hpath : ∀ᵐ ω ∂P, CoveringPathwise f.h n ω)
     (hcovA : ∀ j : ℤ, ∫⁻ x, ⨆ (a : ℝ) (b : ℝ)
         (_ : copyCut π cA x j ≤ a ∧ a ≤ b ∧ b ≤ copyCut π cA x ((j + 1 : ℤ) : ℝ)),

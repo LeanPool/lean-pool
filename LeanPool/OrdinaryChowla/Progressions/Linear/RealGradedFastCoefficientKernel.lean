@@ -60,7 +60,7 @@ theorem firstCoefficientFastSubmodule_graded_coefficients (x : F.FirstCoefficien
   · change F.reducedSquareGradedSndMap _ = 0
     rw [F.reducedSquareGradedSnd_coefficient]
     have hz : F.reducedSquareSndSymbolMap w y = 0 := hy.2
-    simp only [hz, map_zero, Finsupp.zero_apply]
+    simp only [hz, map_zero, zero_apply]
 
 theorem firstCoefficientFastSubmodule_iff_graded
     (hW : BasisGradedSubmodule bW ωW W.toSubmodule) (x : F.FirstCoefficientModule w) :
@@ -126,13 +126,13 @@ theorem firstCoefficientFastSubmodule_eq_gradedKernel
     ext α
     change coefficients (VectorPolynomial.map (F.fullFastGradedRelative e ω hF W).mkQ
       (F.firstCoefficientGradedPolynomial e ω hF w x)) α = _
-    rw [coefficients_map, map_zero, Finsupp.zero_apply]
+    rw [coefficients_map, map_zero, zero_apply]
     exact (Submodule.Quotient.mk_eq_zero _).mpr (hx α)
   · intro hx α
     have hc := congrArg (fun p => coefficients p α) hx
     change coefficients (VectorPolynomial.map (F.fullFastGradedRelative e ω hF W).mkQ
       (F.firstCoefficientGradedPolynomial e ω hF w x)) α = _ at hc
-    rw [coefficients_map, map_zero, Finsupp.zero_apply] at hc
+    rw [coefficients_map, map_zero, zero_apply] at hc
     exact (Submodule.Quotient.mk_eq_zero _).mp hc
 
 end Erdos3.NilpotentLieFiltration
@@ -163,7 +163,7 @@ theorem realFirstCoefficientGradedQuotient_coefficient (x : ℝ ⊗[ℚ] F.First
           (coefficients (F.realFirstCoefficientGradedPolynomial e ω hF w
             (F.firstCoefficientRealEquiv w x)) α) := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul a x =>
     rw [LinearMap.baseChange_tmul, coefficients_realificationLinearEquiv_tmul,
       F.realFirstCoefficientGradedPolynomial_tmul, LinearMap.baseChange_tmul]

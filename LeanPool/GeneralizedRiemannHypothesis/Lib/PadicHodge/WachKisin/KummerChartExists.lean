@@ -64,7 +64,9 @@ lemma coe_wittToQpBar : wittToQpBar c = (theta (algebraMap _ _ c)).val :=
   ((exists_algHom_lift _).choose_spec c).symm
 
 lemma wittToQpBar_injective : Function.Injective (@wittToQpBar p _ 𝔣) := .of_ker _
-  (Ideal.eq_bot_of_liesOver_bot ℤ_[p] (.comap _ ⊥)).le
+  fun _ zero ↦ Ideal.mem_bot.1 ((Ideal.eq_bot_of_liesOver_bot ℤ_[p]
+    ((⊥ : Ideal (PadicAlgCl p)).comap ((wittToQpBar : WittFq 𝔣 →ₐ[ℤ_[p]] PadicAlgCl p) :
+      WittFq 𝔣 →+* PadicAlgCl p))).le (Ideal.mem_comap.2 (Ideal.mem_bot.2 zero)))
 
 lemma smul_witt_eq_iff : g • algebraMap _ Ainf c = algebraMap _ _ c ↔ g (wittToQpBar c) =
   wittToQpBar c := (c.exists_smul_algebraMap_eq _).rec fun _ e ↦ by erw [e,
@@ -127,8 +129,8 @@ lemma exists_flatFq_root {K} [Field K] (s : WittFq f →+* K) x (H : x ≠ 0 →
   ).eq_pow_of_pow_eq_one |>.imp' (g ^ ·) (by simp))
 
 lemma fixes_roots_iff_fixesLambda g : (∀ ζ, ζ ^ (p ^ f.val - 1) = 1 → g ζ = ζ) ↔ FixesLambda f g :=
-  ⟨fun h c ↦ ext (c.1 · |> fun a ↦ congr($(smul_witt_eq_iff (c :=
-  teichmuller p a).2 (by grind [(a ^ p ^ _).ext a.property, NeZero.one_le, pow_sub₀])).1 0)),
+  ⟨fun h c ↦ ext (c.coeff · |> fun a ↦ congr($(smul_witt_eq_iff (c :=
+  teichmuller p a).2 (by grind [(a ^ p ^ _).ext a.property, NeZero.one_le, pow_sub₀])).coeff 0)),
       fun h _ e ↦
   (exists_flatFq_root _ _ fun _ ↦ e).choose_spec ▸ smul_witt_eq_iff.1 (h _)⟩
 
@@ -150,7 +152,7 @@ lemma Lift.exists_smul_teichmuller_eq [hC : @IsClosed (Gp p) _ C] {π : PadicAlg
   choose! b A B using fun y (_ : untilt y ^ e = u.untilt ^ e) n ↦ by simpa [← coe_eq] using
     (IsAIC.exists_root_map_eq (f := algebraMap ..) (Polynomial.monic_X_pow_sub_C π (ne (p ^ n * e)))
    (x := (untiltRoot n y).val) (by simp [pow_mul, ← SubmonoidClass.coe_pow, untiltRoot, coe_eq, *]))
-  have cl n := hC.inter (isClosed_setOf_smul (b u n) (· = (v.untiltRoot n).1))
+  have cl n := hC.inter (isClosed_setOf_smul (b u n) (· = (v.untiltRoot n).val))
   refine ((cl 0).isCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed _
     (fun n g hg ↦ by
       obtain ⟨membership, equality⟩ := hg
@@ -195,7 +197,7 @@ lemma Lift.exists_kummer_chart Γ [Group Γ] [𝒥 : OverGp Γ p] : ∃ k : Kumm
   𝒥.toGp.range → k.IsUnramified) ∧ ∃ φ ∈ 𝒥.toGp.range, IsFrob (intQpBar p) (p ^ k.f.val) φ := by
   obtain ⟨L, ⟨⟨e, f, ⟨⟨_, ⟨h2⟩⟩⟩⟩⟩⟩ := @residueCard_padic p _ ▸ IsLocalGalois.of_finite ⟨_,
       𝒥.isOpen_range.out⟩
-  lift f to ℕ+ using Ne.pos (by simpa [·, *] using L.6.one_lt_card)
+  lift f to ℕ+ using Ne.pos (by simpa [·, *] using L.finite_residue.one_lt_card)
   obtain ⟨⟨⟨φ, hφ⟩, ⟨D⟩⟩, ⟨⟩, π, hπ⟩ := h2 ▸ L.frobenius_spec, id L, L.dvr.exists_irreducible
   let ⟨v, hv⟩ : Associated (π ^ e) (-p) := by simpa [← dvd_dvd_iff_associated, ← ge_antisymm_iff,
     dvd_iff_valuationVia_le, valuationVia] using! ((isUniformiser_ell.val_pow_eq_iff_mul_ordRat
@@ -231,7 +233,8 @@ lemma Lift.exists_kummer_chart Γ [Group Γ] [𝒥 : OverGp Γ p] : ∃ k : Kumm
         ← coe_eq,
       Subtype.ext_iff] using c.smul_theta_of_fixesThetaZ H ⟨_, V ⟨_, h⟩, rfl⟩), ?_, fun l ↦
     cast ?_ (exists_smul_teichmuller_eq 𝒥.toGp.range (L.exists_inertia_smul_eq_of_pow_eq (π :=
-    .mk0 π.1 (mod_cast hπ.ne_zero)) (isUniformiser_iff_irreducible.2 ⟨_, hπ⟩) · · · |>.imp' (↑) ?_)
+    .mk0 π.val (mod_cast hπ.ne_zero)) (isUniformiser_iff_irreducible.2 ⟨_,
+        hπ⟩) · · · |>.imp' (↑) ?_)
     c.varpiFlat (epsTilt ^ l * c.varpiFlat) 1 ?_ ?_)⟩, ?_, ?_, ?_, φ, φ.property, hφ⟩ <;>
     simp +contextual
     [*, a.eq, c.z_eq_teichmuller, κ, Chart.E, ← coe_eq, mem_localFieldOf.1, Subtype.ext_iff,

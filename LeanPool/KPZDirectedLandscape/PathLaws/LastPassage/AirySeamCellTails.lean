@@ -491,7 +491,7 @@ theorem airy_seam_unit_cell_tail
       exact h
     · rintro ⟨u, h⟩
       rw [hGabs, lt_div_iff₀ ha] at h
-      exact ⟨(j : ℝ) + u, ⟨by linarith [u.2.1], by linarith [u.2.2]⟩, h⟩
+      exact ⟨(j : ℝ) + u, ⟨by linarith [u.property.1], by linarith [u.property.2]⟩, h⟩
   refine ⟨hevent ▸ measurableSet_lt measurable_const hG.norm, ?_⟩
   -- On the full-measure modulus event, the logarithmic factor is uniformly bounded.
   have hsup : ∀ᵐ w ∂(μ.prod μ), ‖G w‖ ≤ 2 * M w := by

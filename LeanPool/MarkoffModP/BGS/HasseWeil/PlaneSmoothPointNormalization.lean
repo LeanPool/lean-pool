@@ -908,7 +908,7 @@ noncomputable def affinePlaneCurvePointResidueAlgEquiv
     { planeCurvePointEval f z with
       commutes' := planeCurvePointEval_algebraMap f z }
   let eQuot : (A ⧸ m.asIdeal) ≃ₐ[K] K := by
-    change (A ⧸ RingHom.ker ev.toRingHom) ≃ₐ[K] K
+    change (A ⧸ RingHom.ker (ev : A →+* K)) ≃ₐ[K] K
     exact Ideal.quotientKerAlgEquivOfSurjective
       (planeCurvePointEval_surjective f z)
   let eResidue : (A ⧸ m.asIdeal) ≃ₐ[K] m.asIdeal.ResidueField :=

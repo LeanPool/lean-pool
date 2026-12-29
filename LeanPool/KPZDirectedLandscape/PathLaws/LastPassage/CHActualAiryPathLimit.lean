@@ -57,8 +57,8 @@ theorem rescaledMelon_physical_compact_modulus (n : ℕ) (T ρ ε : ℝ)
       ∃ hk : n + 1 < (m + 1) + 1,
         (rescaledBrownianMelonLaw ⟨(m + 1) + 1, by omega⟩).toMeasure
           {f | ∃ i : Fin (n + 1), ∃ s t : Icc (-T) T,
-            dist s t ≤ d ∧ ρ < dist (f (rescaledMelonTopRow hk.le i).1 s.1)
-              (f (rescaledMelonTopRow hk.le i).1 t.1)} ≤ ENNReal.ofReal ε := by
+            dist s t ≤ d ∧ ρ < dist (f (rescaledMelonTopRow hk.le i).val s.val)
+              (f (rescaledMelonTopRow hk.le i).val t.val)} ≤ ENNReal.ofReal ε := by
   classical
   -- After fixing the error budget, choose the support and low-acceptance
   -- parameters for the inward cuts, then the height cutoff before the size.
@@ -90,10 +90,10 @@ theorem rescaledMelon_physical_compact_modulus (n : ℕ) (T ρ ε : ℝ)
     chGuardedSupport_stopping_domain hT hk hU.le hV.le M 1 l r
   let q := fun X : Ω => (⟨(left X, right X), (hg X).1.le, (hg X).2.1.le, (hg X).2.2.le⟩ : {z : ℝ × ℝ
     // U ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ V})
-  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) (q X)
+  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) (q X)
   let x := fun X i => Y X i ⟨0, by norm_num⟩
   let y := fun X i => Y X i ⟨1, by norm_num⟩
-  let w := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) (q X)
+  let w := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) (q X)
   let F := fun X => Measure.pi fun i => unitBridgeKernel standardWienerPathLaw
     (⟨right X - left X, sub_pos.mpr (hg X).2.1⟩, (x X i, y X i))
   let G : Set Ω := {X | (∀ i, |x X i| ≤ B) ∧ (∀ i, |y X i| ≤ B) ∧
@@ -126,7 +126,7 @@ theorem rescaledMelon_physical_compact_modulus (n : ℕ) (T ρ ε : ℝ)
       constructor <;> intro i
       all_goals
         have hw := chGuardedSupport_shifted_windows hT hk hU.le hV.le M X
-        have hrank : (rescaledMelonTopRow hk.le i).1.val < n + 1 := i.rev.isLt
+        have hrank : (rescaledMelonTopRow hk.le i).val.val < n + 1 := i.rev.isLt
         simp only [x, y, Y, rescaledMelonAffineReadout, ContinuousMap.coe_mk, q,
           mul_zero, add_zero, mul_one, show left X + (right X - left X) = right X by ring]
         apply abs_le.mpr
@@ -161,20 +161,20 @@ theorem rescaledMelon_physical_compact_modulus (n : ℕ) (T ρ ε : ℝ)
 
 private theorem padded_increment_open (i : ℕ) (T ρ d : ℝ) :
     IsOpen {f : ℕ → C(ℝ, ℝ) | ∃ s t : Icc (-T) T,
-      dist s t ≤ d ∧ ρ < dist (f i s.1) (f i t.1)} := by
+      dist s t ≤ d ∧ ρ < dist (f i s.val) (f i t.val)} := by
   classical
   -- The complement is the intersection of the fixed-pair closed bounds.
   apply isClosed_compl_iff.mp
   have heq : {f : ℕ → C(ℝ, ℝ) | ∃ s t : Icc (-T) T,
-      dist s t ≤ d ∧ ρ < dist (f i s.1) (f i t.1)}ᶜ =
+      dist s t ≤ d ∧ ρ < dist (f i s.val) (f i t.val)}ᶜ =
       ⋂ s : Icc (-T) T, ⋂ t : Icc (-T) T, ⋂ (_ : dist s t ≤ d),
-        {f | dist (f i s.1) (f i t.1) ≤ ρ} := by
+        {f | dist (f i s.val) (f i t.val) ≤ ρ} := by
     ext f
     simp only [mem_compl_iff, mem_ofPred_eq, mem_iInter, not_exists, not_and, not_lt]
   rw [heq]
   exact isClosed_iInter fun s => isClosed_iInter fun t => isClosed_iInter fun _ =>
-    isClosed_le (((continuous_eval_const s.1).comp (continuous_apply i)).dist
-      ((continuous_eval_const t.1).comp (continuous_apply i))) continuous_const
+    isClosed_le (((continuous_eval_const s.val).comp (continuous_apply i)).dist
+      ((continuous_eval_const t.val).comp (continuous_apply i))) continuous_const
 
 private theorem padded_modulus_positive
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
@@ -185,7 +185,7 @@ private theorem padded_modulus_positive
     ∃ d : ℝ, 0 < d ∧ ∀ᶠ n : ℕ in atTop,
       (Q n : Measure (ℕ → C(ℝ, ℝ)))
         {f | ∃ s t : Icc (-T) T,
-          dist s t ≤ d ∧ ρ < dist (f i s.1) (f i t.1)} ≤ ENNReal.ofReal ε := by
+          dist s t ≤ d ∧ ρ < dist (f i s.val) (f i t.val)} ≤ ENNReal.ofReal ε := by
   classical
   -- Select the physical block of size i+1 and shift its eventual threshold.
   obtain ⟨d, hd, ht⟩ := rescaledMelon_physical_compact_modulus i T ρ ε hT hρ hε
@@ -230,7 +230,7 @@ theorem rescaledMelon_actual_padded_path_tightness
     rintro f ⟨s, t, hst, hbad⟩
     have h01 : Icc (-((0 : ℕ) : ℝ)) ((0 : ℕ) : ℝ) ⊆ Icc (-1) 1 :=
       Icc_subset_Icc (by norm_num) (by norm_num)
-    exact ⟨⟨s.1, h01 s.2⟩, ⟨t.1, h01 t.2⟩, hst, hbad⟩
+    exact ⟨⟨s.val, h01 s.property⟩, ⟨t.val, h01 t.property⟩, hst, hbad⟩
   · exact padded_modulus_positive Q hQ i m ρ ε (by exact_mod_cast Nat.pos_of_ne_zero hm) hρ hε
 
 /-- The actual padded laws converge with their rectangular projections, by
@@ -255,12 +255,12 @@ theorem rescaledMelon_actual_padded_path_limit
 
 private theorem padded_gap_open (k m : ℕ) (δ : ℝ) :
     IsOpen {f : ℕ → C(ℝ, ℝ) | ∃ i : ℕ, i + 1 < k ∧
-      ∃ t : Icc (-(m : ℝ)) (m : ℝ), f i t.1 - f (i + 1) t.1 < δ} := by
+      ∃ t : Icc (-(m : ℝ)) (m : ℝ), f i t.val - f (i + 1) t.val < δ} := by
   rw [isOpen_iff_mem_nhds]
   rintro f ⟨i, hi, t, ht⟩
-  have ho : IsOpen {g : ℕ → C(ℝ, ℝ) | g i t.1 - g (i + 1) t.1 < δ} := isOpen_lt
-    (((continuous_eval_const t.1).comp (continuous_apply i)).sub
-      ((continuous_eval_const t.1).comp (continuous_apply (i + 1)))) continuous_const
+  have ho : IsOpen {g : ℕ → C(ℝ, ℝ) | g i t.val - g (i + 1) t.val < δ} := isOpen_lt
+    (((continuous_eval_const t.val).comp (continuous_apply i)).sub
+      ((continuous_eval_const t.val).comp (continuous_apply (i + 1)))) continuous_const
   filter_upwards [ho.mem_nhds ht] with g hg
   exact ⟨i, hi, t, hg⟩
 
@@ -273,14 +273,14 @@ private theorem padded_compact_gap
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop,
       (Q n : Measure (ℕ → C(ℝ, ℝ)))
         {f | ∃ i : ℕ, i + 1 < k ∧ ∃ t : Icc (-(m : ℝ)) (m : ℝ),
-          f i t.1 - f (i + 1) t.1 < δ} ≤ ENNReal.ofReal ε := by
+          f i t.val - f (i + 1) t.val < δ} ≤ ENNReal.ofReal ε := by
   classical
   -- With at most one row there is no adjacent pair.
   by_cases hk : k ≤ 1
   · refine ⟨1, zero_lt_one, Filter.Eventually.of_forall ?_⟩
     intro n
     have he : {f : ℕ → C(ℝ, ℝ) | ∃ i : ℕ, i + 1 < k ∧
-        ∃ t : Icc (-(m : ℝ)) (m : ℝ), f i t.1 - f (i + 1) t.1 < 1} = ∅ := by
+        ∃ t : Icc (-(m : ℝ)) (m : ℝ), f i t.val - f (i + 1) t.val < 1} = ∅ := by
       ext f; simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists]
       intro i hi; omega
     rw [he, measure_empty]; exact bot_le
@@ -304,7 +304,7 @@ private theorem padded_compact_gap
     have hV : T + 2 < V := by dsimp [V]; linarith
     let sub : Icc (-T) T ⊆ Icc U V := Icc_subset_Icc (by linarith) (by linarith)
     let core : Set (Fin (b + 2) → C(Icc U V, ℝ)) :=
-      (fun X i => (X (rescaledMelonTopRow hsize.le i).1).comp
+      (fun X i => (X (rescaledMelonTopRow hsize.le i).val).comp
         ⟨inclusion sub, continuous_inclusion sub⟩) ⁻¹' chStrictSmallGap n δ
     have hcoremeas : MeasurableSet core := hc.2.2.1
     have hcore : ((rescaledBrownianMelonLaw (⟨b + 2, by omega⟩ : ℕ+)).toMeasure.map
@@ -337,11 +337,11 @@ private theorem padded_compact_gap
     let j : Fin n := ⟨n - 1 - i, by omega⟩
     have hj0 : j.succ.rev.val = i := by simp [Fin.val_rev, j]; omega
     have hj1 : j.castSucc.rev.val = i + 1 := by simp [Fin.val_rev, j]; omega
-    have htm : t.1 ∈ Icc (-T) T := by
-      have ht := t.2
+    have htm : t.val ∈ Icc (-T) T := by
+      have ht := t.property
       dsimp [T]
       constructor <;> linarith [ht.1, ht.2]
-    refine ⟨j, ⟨t.1, htm⟩, ?_⟩
+    refine ⟨j, ⟨t.val, htm⟩, ?_⟩
     simp only [dite_eq_left hi0, dite_eq_left hi1] at hbad
     simp only [ContinuousMap.coe_comp, Function.comp_apply,
       rescaledMelonNormalizedWindow, ContinuousMap.coe_mk,

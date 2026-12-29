@@ -92,13 +92,13 @@ theorem Cut.homotopy {b : ℝ → ℂ} {V : Set ℂ} {x₀ y₀ h : ℝ} (Z : Cu
       simp only [R, add_im, ofReal_im, zero_add, im_ofReal_mul, exp_ofReal_mul_I_im]
     rw [h1]
     exact mul_nonneg hu (Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le (by linarith
-      [s.2.2])) (by nlinarith [Real.pi_pos, s.2.1]))
+      [s.property.2])) (by nlinarith [Real.pi_pos, s.property.1]))
   have hRn : ∀ s u, |u| - 1 ≤ ‖R s u‖ := fun s u => by
     have h1 : ‖(u : ℂ) * exp ((π * (1 - s) : ℝ) * I)‖ = |u| := by rw [norm_mul,
       norm_exp_ofReal_mul_I, mul_one, norm_real, Real.norm_eq_abs]
     have h2 : ‖((2 * s - 1 : ℝ) : ℂ)‖ ≤ 1 := by
       rw [norm_real, Real.norm_eq_abs, abs_le]
-      constructor <;> linarith only [s.2.1, s.2.2]
+      constructor <;> linarith only [s.property.1, s.property.2]
     have h3 := norm_sub_norm_le ((u : ℂ) * exp ((π * (1 - s) : ℝ) * I)) (-((2 * s - 1 : ℝ) : ℂ))
     rw [norm_neg, sub_neg_eq_add, add_comm _ ((2 * s - 1 : ℝ) : ℂ), h1] at h3
     exact (by linarith : |u| - 1 ≤ _)
@@ -115,7 +115,8 @@ theorem Cut.homotopy {b : ℝ → ℂ} {V : Set ℂ} {x₀ y₀ h : ℝ} (Z : Cu
     refine Continuous.if_le (k₁.continuous.comp hRc) (k₂.continuous.comp (hRc.comp (by fun_prop :
       Continuous fun z : unitInterval × ℝ => (z.1, -z.2)))) continuous_const continuous_snd fun z hz
       => ?_
-    rw [← hz, neg_zero, R00, K₁.m _ z.1.2.1 z.1.2.2, K₂.m _ z.1.2.1 z.1.2.2]
+    rw [← hz, neg_zero, R00, K₁.m _ z.1.property.1 z.1.property.2,
+        K₂.m _ z.1.property.1 z.1.property.2]
   refine ⟨ε, G, hε, proper_growth hGc fun M => ?_, fun x => ?_, fun x => ?_, ?_⟩
   · have hb : ∀ k : ℂ ≃ₜ ℂ, ∃ M', ∀ w, ‖k w‖ ≤ M → ‖w‖ ≤ M' := fun k => by
       obtain ⟨M', hM'⟩ := ((k.isCompact_preimage).2 (isCompact_closedBall (0 : ℂ)

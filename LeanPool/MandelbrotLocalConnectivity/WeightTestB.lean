@@ -48,7 +48,7 @@ lemma ACov.inj_near {V A B : Set ℂ} {G : ℂ → ℂ} {r : ℝ} (C : ACov V A 
   refine
     ⟨Subtype.val '' e.source, (isOpen_S r).isOpenMap_subtypeVal _ e.open_source,
       ⟨_, he, rfl⟩, ?_, ?_⟩
-  · rintro _ ⟨x, -, rfl⟩; exact x.2
+  · rintro _ ⟨x, -, rfl⟩; exact x.property
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     refine congrArg Subtype.val (e.injOn hx hy ?_)
     rw [← hq]; exact Subtype.ext hxy
@@ -155,7 +155,7 @@ lemma conn_compl_Tn (R : Frame F x₀ K n) (hE : Annul.ExtRiemann) (hUo : IsOpen
     exact hKU j hj
   have key :
     ∀ s : Set R.Disk,
-      s.Finite → s ⊆ Ct R m → IsPreconnected (F^[n] ⁻¹' U \ ⋃ Y ∈ s, Y.1.2 ∩ Tn F K n) :=
+      s.Finite → s ⊆ Ct R m → IsPreconnected (F^[n] ⁻¹' U \ ⋃ Y ∈ s, Y.val.2 ∩ Tn F K n) :=
     fun s hs => by
     induction s, hs using Set.Finite.induction_on with
     | empty => intro _; simpa using conn_UN R hUc hKU n
@@ -174,7 +174,7 @@ lemma conn_compl_Tn (R : Frame F x₀ K n) (hE : Annul.ExtRiemann) (hUo : IsOpen
                 hz h5⟩
       rw [biUnion_insert, union_comm, ← Set.sdiff_sdiff]; exact h2
   have h1 := key (Ct R m) (toFinite _) subset_rfl
-  have hholes : ⋃ Y ∈ Ct R m, Y.1.2 ∩ Tn F K n = Tn F K m := by
+  have hholes : ⋃ Y ∈ Ct R m, Y.val.2 ∩ Tn F K n = Tn F K m := by
     rw [← hole_union (R := R) hm]
     exact iUnion₂_congr fun Y hY => (hole_eq hm hY).symm
   rwa [hholes] at h1
@@ -193,7 +193,7 @@ theorem chg_cf (hE : Annul.ExtRiemann) (hUo : IsOpen U) (hUc : IsPreconnected U)
   obtain ⟨Θ', L, X'⟩ := chg_lift C C' X
   have hT : IsCompact (Tn F K m) :=
     (R.dbl.proper_iter m).isCompact_preimage (isCompact_iUnion R.cyc.compact)
-  have hB : ∀ {Y : R.Disk}, Y ∈ Ct R m → IsCompact (Y.1.2 ∩ Tn F K m) := fun hY => by
+  have hB : ∀ {Y : R.Disk}, Y ∈ Ct R m → IsCompact (Y.val.2 ∩ Tn F K m) := fun hY => by
     rw [hole_eq hm hY]; exact hole_compact _
   have hTU : Tn F K m ⊆ F^[n] ⁻¹' U :=
     (Tn_mono R hm).trans fun z hz => by obtain ⟨j, hj⟩ := mem_iUnion.1 hz; exact hKU j hj
@@ -257,29 +257,29 @@ def vel (ℓ : Fin X.D.m × ℝ) (y : ℝ) : ℂ :=
   fderiv ℝ X.F^[8 * X.p] (lp X.D.qh (ℓ, y)) (deriv (X.D.qh ℓ.1) (ℓ.2 + y * I) * I)
 
 theorem hasDerivAt_leaf (ℓ : X.B.Leaf) {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1) :
-    HasDerivAt (fun y : ℝ => X.F^[8 * X.p] (lp X.D.qh (ℓ.1, y))) (X.vel ℓ.1 y) y :=
-  X.Z.leaf_speed (X.hF.differentiable (by simp)) ℓ.2 hy
+    HasDerivAt (fun y : ℝ => X.F^[8 * X.p] (lp X.D.qh (ℓ.val, y))) (X.vel ℓ.val y) y :=
+  X.Z.leaf_speed (X.hF.differentiable (by simp)) ℓ.property hy
 
 /-- position and speed of the flow of the base -/
 theorem flow_eq (ℓ : X.B.Leaf) {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1)
-    (hU : X.F^[8 * X.p] (lp X.D.qh (ℓ.1, y)) ∈ X.U) :
-    X.B.flow.pos (ℓ, y) = lp X.D.qh (ℓ.1, y) ∧
-      X.B.flow.speed (ℓ, y) = ENNReal.ofReal ‖X.vel ℓ.1 y‖ :=
-  (X.W.flow_ex X.hF X.hκ X.hd).choose_spec (ℓ.1, y) ⟨X.Z.L_sub ℓ.2, hy, hU⟩
+    (hU : X.F^[8 * X.p] (lp X.D.qh (ℓ.val, y)) ∈ X.U) :
+    X.B.flow.pos (ℓ, y) = lp X.D.qh (ℓ.val, y) ∧
+      X.B.flow.speed (ℓ, y) = ENNReal.ofReal ‖X.vel ℓ.val y‖ :=
+  (X.W.flow_ex X.hF X.hκ X.hd).choose_spec (ℓ.val, y) ⟨X.Z.L_sub ℓ.property, hy, hU⟩
 
 /-- **The length of a time-`t` piece** in the flow of the base. -/
 theorem len_eq (ρ : ℂ → ℝ≥0∞) {t : ℕ} (ℓ : X.B.Leaf) {j : ℕ} (hj : j < X.tl t ℓ) :
     X.B.flow.len ρ ℓ (X.tp t ℓ j) =
-      ∫⁻ y in Ioo (X.Z.c ℓ.1 (nrun X.Z t ℓ.1 j).1) (X.Z.d ℓ.1 (nrun X.Z t ℓ.1 j).2),
-        ρ (lp X.D.qh (ℓ.1, y)) * ENNReal.ofReal ‖X.vel ℓ.1 y‖ :=
+      ∫⁻ y in Ioo (X.Z.c ℓ.val (nrun X.Z t ℓ.val j).1) (X.Z.d ℓ.val (nrun X.Z t ℓ.val j).2),
+        ρ (lp X.D.qh (ℓ.val, y)) * ENNReal.ofReal ‖X.vel ℓ.val y‖ :=
   by
   obtain ⟨h1, h2⟩ := runs_le X.Z (nrun_runs X.Z hj)
   have e :
-    X.tp t ℓ j = Ioo (X.Z.c ℓ.1 (nrun X.Z t ℓ.1 j).1) (X.Z.d ℓ.1 (nrun X.Z t ℓ.1 j).2) :=
+    X.tp t ℓ j = Ioo (X.Z.c ℓ.val (nrun X.Z t ℓ.val j).1) (X.Z.d ℓ.val (nrun X.Z t ℓ.val j).2) :=
     ite_eq_left hj
   rw [e]
   refine setLIntegral_congr_fun measurableSet_Ioo fun y hy => ?_
-  obtain ⟨h3, h4⟩ := X.Z.heights ℓ.2 (h1.trans_lt h2) h2 hy
+  obtain ⟨h3, h4⟩ := X.Z.heights ℓ.property (h1.trans_lt h2) h2 hy
   obtain ⟨h5, h6⟩ := X.flow_eq ℓ h3 h4
   simp only [h5, h6]
 
@@ -296,31 +296,34 @@ critical points, from relative height
 theorem test_data' (h1 : CoverFacts.PlaneUnif) (h2 : Annul.ExtRiemann) (h3 :
     CoverFacts.SmoothMRMT) (hDC : Pseudo.DiskChart) {t : ℕ} (ht : t ≤ 8 * X.p) {ℓ : X.B.Leaf}
     (hor : Hor X.B ℓ) {j : ℕ} (hj : j < X.tl t ℓ) :
-    ∃ (Y Y' : X.R.Disk) (G G' Θ Θ' : ℂ → ℂ) (r r' a b c d : ℝ), X.Z.src ℓ.1 (nrun X.Z t ℓ.1 j).1 =
-        Y ∧ X.Z.tgt ℓ.1 (nrun X.Z t ℓ.1 j).2 = some Y' ∧ Chg G r G' r' Θ ∧
-      (∃ ψ, Joins G r Θ (run X.Z ℓ.1 (nrun X.Z t ℓ.1 j).1 (nrun X.Z t ℓ.1 j).2) ψ ∧ HighE r ψ)
+    ∃ (Y Y' : X.R.Disk) (G G' Θ Θ' : ℂ → ℂ) (r r' a b c d : ℝ), X.Z.src ℓ.val
+        (nrun X.Z t ℓ.val j).1 =
+        Y ∧ X.Z.tgt ℓ.val (nrun X.Z t ℓ.val j).2 = some Y' ∧ Chg G r G' r' Θ ∧
+      (∃ ψ, Joins G r Θ (run X.Z ℓ.val (nrun X.Z t ℓ.val j).1 (nrun X.Z t ℓ.val j).2) ψ ∧ HighE r ψ)
           ∧ TCov X.R X.U t Y G r ∧ TCov X.R X.U t Y' G' r' ∧
       CanonProof.Lift (fun z => X.F^[8 * X.p] (G z)) (fun z => X.F^[8 * X.p] (G' z))
           r r' Θ Θ' ∧ CanonProof.Cf r r' Θ a b c d ∧
       ∀ (ℓ' : X.B.Leaf) (j' : ℕ), Hor X.B ℓ' → j' < X.tl t ℓ' → HomU (X.M.Fl t) (X.ts t ℓ' j')
           (X.ts t ℓ j) → ∃ (c' d' : ℝ) (w : ℝ → ℂ), c' < d' ∧ X.tp t ℓ' j' = Ioo c' d' ∧
         ContinuousOn w (Icc c' d') ∧ (∀ y ∈ Icc c' d', w y ∈ Funnel.S r) ∧ (∀ y ∈ Icc c' d',
-            G (w y) = lp X.D.qh (ℓ'.1, y)) ∧
-        (∀ y ∈ Ioo c' d', HasDerivAt (fun y : ℝ => X.F^[8 * X.p] (lp X.D.qh (ℓ'.1, y)))
-            (X.vel ℓ'.1 y) y) ∧ (∀ y ∈ Icc c' d', deriv (fun z => X.F^[8 * X.p] (G z)) (w y) ≠ 0) ∧
+            G (w y) = lp X.D.qh (ℓ'.val, y)) ∧
+        (∀ y ∈ Ioo c' d', HasDerivAt (fun y : ℝ => X.F^[8 * X.p] (lp X.D.qh (ℓ'.val, y)))
+            (X.vel ℓ'.val y) y) ∧ (∀ y ∈ Icc c' d', deriv (fun z => X.F^[8 * X.p] (G z))
+                (w y) ≠ 0) ∧
         ((w c').im / r ≤ 1 / 50 ∧ (Θ (w d')).im / r' ≤ 1 / 50 ∨ (Θ (w c')).im / r' ≤ 1 / 50 ∧ (w
             d').im / r ≤ 1 / 50) ∧
         ∀ ρ : ℂ → ℝ≥0∞, X.B.flow.len ρ ℓ' (X.tp t ℓ' j') = ∫⁻ y in Ioo c' d', ρ (G (w y))
-            * ENNReal.ofReal ‖X.vel ℓ'.1 y‖ := by
+            * ENNReal.ofReal ‖X.vel ℓ'.val y‖ := by
   have hq := nrun_runs X.Z hj
   obtain ⟨G, r, hG⟩ := exists_tcov_actual h1 h2 h3 X.pp X.pc X.hκ X.hd X.R (by
       have := X.two_le; omega) t ht
-  obtain ⟨Y', k1, k2⟩ := X.Z.run_tgt ℓ.2 (X.hor_some hor) hq
-  obtain ⟨Y, hY⟩ : ∃ Y, X.Z.src ℓ.1 (nrun X.Z t ℓ.1 j).1 = Y := ⟨_, rfl⟩
+  obtain ⟨Y', k1, k2⟩ := X.Z.run_tgt ℓ.property (X.hor_some hor) hq
+  obtain ⟨Y, hY⟩ : ∃ Y, X.Z.src ℓ.val (nrun X.Z t ℓ.val j).1 = Y := ⟨_, rfl⟩
   have k0 : Y ∈ Ct X.R t := hY ▸ (X.Z.mem_runs.1 hq).2.1
   have C := hG Y k0
   have C' := hG Y' k1
-  obtain ⟨Θ, t1, ⟨ψ, t2, t2'⟩, t3⟩ := X.Z.test_pair X.T X.H hDC hS hBJ X.φ X.Mo ℓ.2 (X.hor_some
+  obtain ⟨Θ, t1, ⟨ψ, t2, t2'⟩,
+      t3⟩ := X.Z.test_pair X.T X.H hDC hS hBJ X.φ X.Mo ℓ.property (X.hor_some
       hor) ht (X.hmk.idn (8 * X.p) le_rfl t ht) (X.lands t) hj hY k2 C C'
   have hUc : IsPreconnected X.U := by
     obtain ⟨ψ, a, hψ⟩ := X.pp.disk
@@ -329,16 +332,17 @@ theorem test_data' (h1 : CoverFacts.PlaneUnif) (h2 : Annul.ExtRiemann) (h3 :
       i.val_lt) (fun i => X.pc.full _ i.val_lt) ht k0 k1 t1 t2 (nrun_not_triv X.Z hj)
   refine ⟨Y, Y', G Y, G Y', Θ, Θ', r Y, r Y', a, b, c, d, hY, k2, t1, ⟨ψ, t2, t2'⟩, C, C', L, hCf,
       fun ℓ' j' hor' hj' e => ?_⟩
-  obtain ⟨w, w1, w2, w3⟩ := t3 ℓ'.1 ℓ'.2 (X.hor_some hor') j' hj' e
+  obtain ⟨w, w1, w2, w3⟩ := t3 ℓ'.val ℓ'.property (X.hor_some hor') j' hj' e
   obtain ⟨e1, e2⟩ := runs_le X.Z (nrun_runs X.Z hj')
   have sm : ∀ i : ZMod X.p, X.τ / X.h i.val ≤ 1 / 50 := fun i => by
     have h4 := X.small i.val i.val_lt
     have h5 : 0 < X.h i.val := by linarith [X.H.pos]
     rw [div_le_iff₀ h5]; linarith
-  refine ⟨_, _, w, X.Z.c_lt_d' ℓ'.2 e1 e2, ite_eq_left hj', w1, fun y hy => (w2 y hy).1,
-      fun y hy => (w2 y hy).2, fun y hy => X.hasDerivAt_leaf ℓ' (X.Z.heights ℓ'.2 (e1.trans_lt e2)
+  refine ⟨_, _, w, X.Z.c_lt_d' ℓ'.property e1 e2, ite_eq_left hj', w1, fun y hy => (w2 y hy).1,
+      fun y hy => (w2 y hy).2, fun y hy => X.hasDerivAt_leaf ℓ' (X.Z.heights ℓ'.property
+          (e1.trans_lt e2)
       e2 hy).1,
-    fun y hy => X.Z.leaf_deriv_ne C ℓ'.2 (e1.trans_lt e2) e2 hy (w2 y hy).1 (w2 y hy).2, ?_,
+    fun y hy => X.Z.leaf_deriv_ne C ℓ'.property (e1.trans_lt e2) e2 hy (w2 y hy).1 (w2 y hy).2, ?_,
         fun ρ => ?_⟩
   · rcases w3 with ⟨u1, u2⟩ | ⟨u1, u2⟩
     · exact .inl ⟨u1.trans (sm _), u2.trans (sm _)⟩

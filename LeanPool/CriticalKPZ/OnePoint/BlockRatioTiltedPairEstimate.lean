@@ -371,29 +371,29 @@ private theorem tilted_pair_integral_le_of_component_bounds {r s K : ℕ}
     ∫ ω, pairFactorInverseProduct β t F G x ω ∂disorderLaw
   let weightFactor : pairFactorIndex r s F G → ℝ := fun x =>
     match x with
-    | Sum.inl c => componentWeight γ K F G c.1
+    | Sum.inl c => componentWeight γ K F G c.val
     | Sum.inr _ => 1
   have hInt : ∀ x : pairFactorIndex r s F G,
       Integrable (pairWeightedFactorValue β t F G x) disorderLaw := by
     intro x
     cases x with
     | inl c =>
-        exact (hComponentBound (c := c.1) c.2).1
+        exact (hComponentBound (c := c.val) c.property).1
     | inr i =>
-        change Integrable (fun ω => pairGoodBlockFactor β t i.1 ω *
-          (blockMass β t i.1 ω)⁻¹) disorderLaw
-        exact integrable_pairWeightedUncoveredFactor β t i.1
+        change Integrable (fun ω => pairGoodBlockFactor β t i.val ω *
+          (blockMass β t i.val ω)⁻¹) disorderLaw
+        exact integrable_pairWeightedUncoveredFactor β t i.val
   have hInvInt : ∀ x : pairFactorIndex r s F G,
       Integrable (pairFactorInverseProduct β t F G x) disorderLaw := by
     intro x
     cases x with
     | inl c =>
         change Integrable (fun ω =>
-          ∏ i ∈ Finset.Icc c.1.1 c.1.2, (blockMass β t i ω)⁻¹) disorderLaw
-        exact integrable_prod_inv_blockMass β t (Finset.Icc c.1.1 c.1.2)
+          ∏ i ∈ Finset.Icc c.val.1 c.val.2, (blockMass β t i ω)⁻¹) disorderLaw
+        exact integrable_prod_inv_blockMass β t (Finset.Icc c.val.1 c.val.2)
     | inr i =>
-        change Integrable (fun ω => (blockMass β t i.1 ω)⁻¹) disorderLaw
-        simpa using integrable_prod_inv_blockMass β t ({i.1} : Finset ℕ)
+        change Integrable (fun ω => (blockMass β t i.val ω)⁻¹) disorderLaw
+        simpa using integrable_prod_inv_blockMass β t ({i.val} : Finset ℕ)
   have hNumEq :
       ∫ ω in blockGoodSet β t r s,
         familyTerm β t F ω * familyTerm β t G ω *
@@ -418,9 +418,9 @@ private theorem tilted_pair_integral_le_of_component_bounds {r s K : ℕ}
     cases x with
     | inl c =>
         change 1 ≤ ∫ ω,
-          ∏ i ∈ Finset.Icc c.1.1 c.1.2, (blockMass β t i ω)⁻¹ ∂disorderLaw
-        let S := Finset.Icc c.1.1 c.1.2
-        have hc' := Finset.mem_filter.mp c.2
+          ∏ i ∈ Finset.Icc c.val.1 c.val.2, (blockMass β t i ω)⁻¹ ∂disorderLaw
+        let S := Finset.Icc c.val.1 c.val.2
+        have hc' := Finset.mem_filter.mp c.property
         have hcspan := Finset.mem_product.mp hc'.1
         have hcstart := Finset.mem_Icc.mp hcspan.1
         have hSpos : ∀ i ∈ S, 1 ≤ i := by
@@ -440,8 +440,8 @@ private theorem tilted_pair_integral_le_of_component_bounds {r s K : ℕ}
             · intro i hi
               exact hm i hi
     | inr i =>
-        change 1 ≤ ∫ ω, (blockMass β t i.1 ω)⁻¹ ∂disorderLaw
-        exact one_le_integral_inv_blockMass β t i.1
+        change 1 ≤ ∫ ω, (blockMass β t i.val ω)⁻¹ ∂disorderLaw
+        exact one_le_integral_inv_blockMass β t i.val
   have hLocalDenPos (x : pairFactorIndex r s F G) : 0 < denFactor x :=
     lt_of_lt_of_le zero_lt_one (hLocalDenOne x)
   have hDenPos :
@@ -455,38 +455,38 @@ private theorem tilted_pair_integral_le_of_component_bounds {r s K : ℕ}
         unfold componentWeight
         apply mul_nonneg
         · exact pow_nonneg hγ0 _
-        · have hc' := Finset.mem_filter.mp c.2
+        · have hc' := Finset.mem_filter.mp c.property
           have hcspan := Finset.mem_product.mp hc'.1
           have hcend := Finset.mem_Icc.mp hcspan.2
-          have hnat : c.1.2 ≤ K := by omega
+          have hnat : c.val.2 ≤ K := by omega
           exact Real.rpow_nonneg (sub_nonneg.mpr (by exact_mod_cast hnat)) _
     | inr i => simp [weightFactor]
   have hNumBound (x : pairFactorIndex r s F G) :
       |num x| ≤ weightFactor x * denFactor x := by
     cases x with
     | inl c =>
-        have hcBound := hComponentBound (c := c.1) c.2
+        have hcBound := hComponentBound (c := c.val) c.property
         calc
-          |num (Sum.inl c)| ≤ componentWeight γ K F G c.1 := by
+          |num (Sum.inl c)| ≤ componentWeight γ K F G c.val := by
             simpa [num] using hcBound.2
-          _ = componentWeight γ K F G c.1 * 1 := by ring
-          _ ≤ componentWeight γ K F G c.1 * denFactor (Sum.inl c) := by
-            have hw : 0 ≤ componentWeight γ K F G c.1 := by
+          _ = componentWeight γ K F G c.val * 1 := by ring
+          _ ≤ componentWeight γ K F G c.val * denFactor (Sum.inl c) := by
+            have hw : 0 ≤ componentWeight γ K F G c.val := by
               simpa [weightFactor] using hWeightNonneg (Sum.inl c)
             exact mul_le_mul_of_nonneg_left (hLocalDenOne (Sum.inl c)) hw
           _ = weightFactor (Sum.inl c) * denFactor (Sum.inl c) := by
             simp [weightFactor]
     | inr i =>
         have hterm (ω : Disorder) :
-            0 ≤ pairGoodBlockFactor β t i.1 ω * (blockMass β t i.1 ω)⁻¹ ∧
-            pairGoodBlockFactor β t i.1 ω * (blockMass β t i.1 ω)⁻¹ ≤
-              (blockMass β t i.1 ω)⁻¹ := by
-          have hgood : 0 ≤ pairGoodBlockFactor β t i.1 ω ∧
-              pairGoodBlockFactor β t i.1 ω ≤ 1 := by
+            0 ≤ pairGoodBlockFactor β t i.val ω * (blockMass β t i.val ω)⁻¹ ∧
+            pairGoodBlockFactor β t i.val ω * (blockMass β t i.val ω)⁻¹ ≤
+              (blockMass β t i.val ω)⁻¹ := by
+          have hgood : 0 ≤ pairGoodBlockFactor β t i.val ω ∧
+              pairGoodBlockFactor β t i.val ω ≤ 1 := by
             unfold pairGoodBlockFactor
             split_ifs <;> norm_num
-          have hinv : 0 ≤ (blockMass β t i.1 ω)⁻¹ :=
-            inv_nonneg.mpr (le_of_lt (blockMass_pos β t i.1 ω))
+          have hinv : 0 ≤ (blockMass β t i.val ω)⁻¹ :=
+            inv_nonneg.mpr (le_of_lt (blockMass_pos β t i.val ω))
           exact ⟨mul_nonneg hgood.1 hinv,
             by simpa only [one_mul] using mul_le_mul_of_nonneg_right hgood.2 hinv⟩
         have hnumNonneg : 0 ≤ num (Sum.inr i) := by
@@ -494,9 +494,9 @@ private theorem tilted_pair_integral_le_of_component_bounds {r s K : ℕ}
           filter_upwards [] with ω
           exact (hterm ω).1
         have hnumLe : num (Sum.inr i) ≤ denFactor (Sum.inr i) := by
-          change (∫ ω, pairGoodBlockFactor β t i.1 ω *
-              (blockMass β t i.1 ω)⁻¹ ∂disorderLaw) ≤
-            ∫ ω, (blockMass β t i.1 ω)⁻¹ ∂disorderLaw
+          change (∫ ω, pairGoodBlockFactor β t i.val ω *
+              (blockMass β t i.val ω)⁻¹ ∂disorderLaw) ≤
+            ∫ ω, (blockMass β t i.val ω)⁻¹ ∂disorderLaw
           exact integral_mono (hInt (Sum.inr i)) (hInvInt (Sum.inr i))
             (fun ω => (hterm ω).2)
         have habs : |num (Sum.inr i)| ≤ denFactor (Sum.inr i) := by
@@ -508,7 +508,7 @@ private theorem tilted_pair_integral_le_of_component_bounds {r s K : ℕ}
         ∏ c ∈ pairComponents r s F G, componentWeight γ K F G c := by
     classical
     have hCattach (f : ℕ × ℕ → ℝ) :
-        ∏ c : pairComponentIndex r s F G, f c.1 =
+        ∏ c : pairComponentIndex r s F G, f c.val =
           ∏ c ∈ pairComponents r s F G, f c := by
       rw [Finset.univ_eq_attach, Finset.prod_attach]
     rw [Fintype.prod_sum_type]

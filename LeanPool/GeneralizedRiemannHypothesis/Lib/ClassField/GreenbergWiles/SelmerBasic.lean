@@ -92,9 +92,10 @@ lemma selmerZ1.finite_unramified_cocycles [Finite V] {S} (hS : S.Finite := by to
         continuous.comp (continuous_subtypeVal.comp continuous_subtypeVal)) (by tauto)
   exact (injOn_iff_map_eq_zero (F := _ →+ _) _ (Z1 V.ρ ⊓ .pi (inertiaAbove Sᶜ) ⊥)).2
     fun z ⟨c, n⟩ h ↦ funext ((cocycleKer V.ρ c.2
-    ).mul_mem_cancel_left congr($h.1 ·) |>.1 (QZChar.eq_zero_of_unramified_off _ e ⟨(z ·),
+    ).mul_mem_cancel_left congr($(h).1 ·) |>.1 (QZChar.eq_zero_of_unramified_off _ e ⟨(z ·),
     c.imp (by fun_prop) (by aesop)⟩ (Γ :=
-    U) (nomatch ·.2.2 ▸ ·.cycCharMod_eq_neg_one) (congr($h.2 ⟨·, ·⟩ ⟨·, ·⟩)) (fun w _ ↦ (n · ⟨_, by
+    U) (nomatch ·.property.2 ▸ ·.cycCharMod_eq_neg_one) (congr($(h).2 ⟨·, ·⟩ ⟨·,
+        ·⟩)) (fun w _ ↦ (n · ⟨_, by
     tauto, _, w.isPlaceOver_placeOver.isPlaceOver_below, ·⟩)) ⟨_, by simp [← QuotientGroup.eq]⟩))
 
 
@@ -153,7 +154,7 @@ abbrev SplitPlaces.FrobeniiDetectRoots := ∀ y, m • y ∈ fixedSUnits N U →
   (∀ i, unitsRep (s.φ i) y = y) → ∀ g ∈ U, unitsRep g y = y
 
 lemma mem_sUnits_of_nsmul_mem {r} {y : fixedSUnits N U} (e : m • r = ↑y) : r ∈ sUnits N :=
-  (by simpa [← e, ne] using y.2.1 · ·)
+  (by simpa [← e, ne] using y.property.1 · ·)
 
 lemma SplitPlaces.decompGroup_le {i} (h : IsPlaceOver B (s.v i)) : decompGroup G B ≤ U :=
   h.decompGroup_le (((s.isPlaceOver i).exists_smul G h).choose_spec ▸

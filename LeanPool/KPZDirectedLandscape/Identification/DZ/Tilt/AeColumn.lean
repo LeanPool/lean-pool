@@ -109,10 +109,11 @@ private theorem polylog_le (r : ℝ) (hr : 0 ≤ r) :
 /-- The shape bound at time `(0, 1)` makes every column decay faster than linearly. -/
 private theorem columnDecay_of_shape {g : C(DirectedLandscapeDomain, ℝ)} {R : ℝ} (hR : 0 ≤ R)
     (hg : ∀ p : DirectedLandscapeDomain,
-      |g p + (p.1 0 - p.1 1) ^ 2 / (p.1 3 - p.1 2)| ≤
-        R * (p.1 3 - p.1 2) ^ ((1 : ℝ) / 3) *
-          (Real.log (2 * (2 + Real.sqrt (∑ j, (p.1 j) ^ 2)) / (p.1 3 - p.1 2))) ^ ((4 : ℝ) / 3) *
-          (Real.log (2 + Real.sqrt (∑ j, (p.1 j) ^ 2))) ^ ((2 : ℝ) / 3)) (y : ℝ) :
+      |g p + (p.val 0 - p.val 1) ^ 2 / (p.val 3 - p.val 2)| ≤
+        R * (p.val 3 - p.val 2) ^ ((1 : ℝ) / 3) *
+          (Real.log (2 * (2 + Real.sqrt (∑ j, (p.val j) ^ 2)) / (p.val 3 - p.val 2))) ^
+              ((4 : ℝ) / 3) *
+          (Real.log (2 + Real.sqrt (∑ j, (p.val j) ^ 2))) ^ ((2 : ℝ) / 3)) (y : ℝ) :
     ColumnDecay (fieldColumn 0 1 zero_lt_one y (dovToField g)) := by
   intro A
   set B : ℝ := 8 * R + A
@@ -120,11 +121,11 @@ private theorem columnDecay_of_shape {g : C(DirectedLandscapeDomain, ℝ)} {R : 
   refine ⟨B ^ 2 / 4 + B * |y| + 8 * R * (3 + |y|), ?_⟩
   rintro _ ⟨z, rfl⟩
   obtain ⟨p, hpdef⟩ : ∃ p, p = continuumMetricPoint z y 0 1 zero_lt_one := ⟨_, rfl⟩
-  have hp0 : p.1 0 = z := by rw [hpdef]; rfl
-  have hp1 : p.1 1 = y := by rw [hpdef]; rfl
-  have hp2 : p.1 2 = 0 := by rw [hpdef]; rfl
-  have hp3 : p.1 3 = 1 := by rw [hpdef]; rfl
-  have hsum : (∑ j, (p.1 j) ^ 2) = z ^ 2 + y ^ 2 + 1 := by
+  have hp0 : p.val 0 = z := by rw [hpdef]; rfl
+  have hp1 : p.val 1 = y := by rw [hpdef]; rfl
+  have hp2 : p.val 2 = 0 := by rw [hpdef]; rfl
+  have hp3 : p.val 3 = 1 := by rw [hpdef]; rfl
+  have hsum : (∑ j, (p.val j) ^ 2) = z ^ 2 + y ^ 2 + 1 := by
     rw [Fin.sum_univ_four, hp0, hp1, hp2, hp3]; ring
   have hval : fieldColumn 0 1 zero_lt_one y (dovToField g) z = g p := by rw [hpdef]; rfl
   have hp := hg p

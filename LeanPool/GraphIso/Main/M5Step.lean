@@ -91,7 +91,7 @@ theorem m5s_giant {N n : ℕ} {G : Subgroup (Perm (Fin N))} {w : WinData}
   obtain ⟨g, hg⟩ := halt hc'
   refine ⟨⟨restrictHom hU (WinData.reindex hUv) g, g, rfl⟩, ?_⟩
   ext t
-  have ht := t.2
+  have ht := t.isLt
   -- the base position of `t` in the restriction, and its point
   have hj : w.1.length ≤ (basePos (n := w.1.length) t).val := by
     simp only [basePos]

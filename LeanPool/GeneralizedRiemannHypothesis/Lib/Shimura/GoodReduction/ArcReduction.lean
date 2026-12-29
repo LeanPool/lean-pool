@@ -50,7 +50,8 @@ lemma ThetaTorus.hasGoodReduction_and_val_card_eq_one {E} [Field E] [CMBase E] {
     card_nsmul_mem_periodLattice], hr, x.hasGoodReduction_trivial.one_lt,
     hasMultiplicativeNorm_of_expanding (B := H) ⟨x.intAction_mem_periodLattice, fun y z ↦ by
     simpa [H, Complex.ext_iff, re_symm, add_comm] using x.re_symm (Complex.I • y) (Complex.I • _),
-    (by simpa [H, riemannForm, field] using x.isPosRiemann.1 · ·), by simp [H, ← adjoint],
+    (by simpa [H, riemannForm, field] using x.isPosRiemann.riemannForm_pos · ·), by simp [H,
+                                                                                      ← adjoint],
     this ▸ x.isAppellHumbert_periodLattice.le_dualLattice, D.star_beta⟩
     (hw.1.2 <| mem_of_dvd _ ·.natCast pw) (by grind [dualLattice_periodLattice,
     card_nsmul_mem_periodLattice, RealComplexForm.dualLattice]) pp (by simp_all

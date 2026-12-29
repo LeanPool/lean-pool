@@ -752,8 +752,7 @@ private lemma three_lines_simple_bound
     {T : (ℂ → ℂ) → ℂ → ℂ} {p₀ p₁ p p' p₀' p₁' : ℝ≥0∞} {M₀ M₁ : ℝ≥0}
     {θ r₀ r₁ s₀ s₁ : ℝ}
     [ENNReal.HolderConjugate p₀ p₀'] [ENNReal.HolderConjugate p₁ p₁']
-    (hθ : θ ∈ Set.Ioo (0 : ℝ) 1) (hp0 : p ≠ 0) (hptop : p ≠ ⊤)
-    (hp'0 : p' ≠ 0) (hp'top : p' ≠ ⊤)
+    (hθ : θ ∈ Set.Ioo (0 : ℝ) 1) (hptop : p ≠ ⊤) (hp'top : p' ≠ ⊤)
     (hmeas : ∀ s : ℂ → ℂ, MemLp s p volume → AEStronglyMeasurable (T s) volume)
     (hadd : ∀ s t : ℂ → ℂ, (MemLp s p₀ volume ∨ MemLp s p₁ volume) →
       (MemLp t p₀ volume ∨ MemLp t p₁ volume) → T (s + t) =ᵐ[volume] T s + T t)
@@ -782,9 +781,9 @@ private lemma three_lines_simple_bound
   have hQdiff : Differentiable ℂ Q := differentiable_affLine _ _
   -- Fiber finiteness.
   have hfibf : ∀ y, y ≠ 0 → volume (sf ⁻¹' {y}) ≠ ⊤ := fun y hy =>
-    (SimpleFunc.measure_preimage_lt_top_of_memLp hp0 hptop sf hfmem y hy).ne
+    (SimpleFunc.measure_preimage_lt_top_of_memLp hptop sf hfmem y hy).ne
   have hfibg : ∀ y', y' ≠ 0 → volume (sg ⁻¹' {y'}) ≠ ⊤ := fun y' hy' =>
-    (SimpleFunc.measure_preimage_lt_top_of_memLp hp'0 hp'top sg hgmem y' hy').ne
+    (SimpleFunc.measure_preimage_lt_top_of_memLp hp'top sg hgmem y' hy').ne
   -- The fiber indicators and their `MemLp` membership.
   set uf : ℂ → ℂ → ℂ := fun y => T ((sf ⁻¹' {y}).indicator (fun _ => (1 : ℂ))) with huf
   set vg : ℂ → ℂ → ℂ := fun y' => (sg ⁻¹' {y'}).indicator (fun _ => (1 : ℂ)) with hvg
@@ -801,7 +800,8 @@ private lemma three_lines_simple_bound
     intro y hy
     have hbound := hT₀ _ (hindf_mem y hy)
     have hmeasy : AEStronglyMeasurable (uf y) volume := hmeas _ (hindf_memp y hy)
-    refine (lt_of_le_of_lt hbound ?_)
+    refine (memLp_iff_eLpNorm_of_ne_zero (ENNReal.HolderConjugate.pos p₀ p₀').ne').2
+      (lt_of_le_of_lt hbound ?_)
     exact ENNReal.mul_lt_top (by simp) (hindf_mem y hy).eLpNorm_lt_top
   -- Integrability of each product `T(𝟙_{fy}) · 𝟙_{gy'}`.
   have hint : ∀ y ∈ sf.range.filter (· ≠ 0), ∀ y' ∈ sg.range.filter (· ≠ 0),
@@ -1121,15 +1121,15 @@ lemma three_lines_bound
     left
     refine ⟨by rw [hPre1 z hz]; exact haa₁pos, ?_⟩
     rw [hPre1 z hz, hexp_p₁, hf1]
-  exact three_lines_simple_bound ⟨hθ0, hθ1⟩ hp0 hptop hp'0 hp'top hmeas hadd hsmul
+  exact three_lines_simple_bound ⟨hθ0, hθ1⟩ hptop hp'top hmeas hadd hsmul
     hT₀ hT₁ sf sg hfmem hgmem hPθ hQθ hfnorm0 hfnorm1 hgnorm0 hgnorm1
 
 /-- A simple function in `L^p` is in `L^q` for every `q` (finite-measure nonzero fibers). -/
 lemma simpleFunc_memLp_of_memLp {p : ℝ≥0∞} {s : MeasureTheory.SimpleFunc ℂ ℂ}
-    (hp0 : p ≠ 0) (hptop : p ≠ ⊤) (hs : MemLp (s : ℂ → ℂ) p volume) (q : ℝ≥0∞) :
+    (hptop : p ≠ ⊤) (hs : MemLp (s : ℂ → ℂ) p volume) (q : ℝ≥0∞) :
     MemLp (s : ℂ → ℂ) q volume :=
   SimpleFunc.memLp_of_finite_measure_preimage q
-    (fun y hy => SimpleFunc.measure_preimage_lt_top_of_memLp hp0 hptop s hs y hy)
+    (fun y hy => SimpleFunc.measure_preimage_lt_top_of_memLp hptop s hs y hy)
 
 /-- The homogeneous pairing bound for simple `sg`: `‖∫ T(sf)·sg‖ₑ ≤ M·eLpNorm sg p'`,
 where `M = M₀^{1-θ}M₁^θ`, derived from `three_lines_bound` by scaling `sg`. -/
@@ -1260,9 +1260,9 @@ lemma core_normalized
   have hp'top : p' ≠ ⊤ := ((ENNReal.HolderConjugate.lt_top_iff_one_lt p' p).mpr h1p_lt).ne
   -- `T sf ∈ L^p` via `L^{p₀} ∩ L^{p₁}`.
   have hsf₀ : MemLp (sf : ℂ → ℂ) p₀ volume :=
-    simpleFunc_memLp_of_memLp hp0 hptop hfmem p₀
+    simpleFunc_memLp_of_memLp hptop hfmem p₀
   have hsf₁ : MemLp (sf : ℂ → ℂ) p₁ volume :=
-    simpleFunc_memLp_of_memLp hp0 hptop hfmem p₁
+    simpleFunc_memLp_of_memLp hptop hfmem p₁
   have hTsf_aesm : AEStronglyMeasurable (T (sf : ℂ → ℂ)) volume := hmeas _ hfmem
   have hTsf₀ : MemLp (T (sf : ℂ → ℂ)) p₀ volume :=
     (memLp_iff_eLpNorm_of_ne_zero (lt_of_lt_of_le one_pos hp₀).ne').2
@@ -1341,7 +1341,7 @@ lemma core_simple
   rcases eq_or_ne c 0 with hc0 | hc0
   · -- `sf =ᵐ 0`: then `eLpNorm (T sf) p₀ = 0`, so `T sf =ᵐ 0`, hence `eLpNorm (T sf) p = 0`.
     have hsf0 : (sf : ℂ → ℂ) =ᵐ[volume] 0 := (eLpNorm_eq_zero_iff hp0).mp hc0
-    have hsf₀ : MemLp (sf : ℂ → ℂ) p₀ volume := simpleFunc_memLp_of_memLp hp0 hptop hfmem p₀
+    have hsf₀ : MemLp (sf : ℂ → ℂ) p₀ volume := simpleFunc_memLp_of_memLp hptop hfmem p₀
     have hsfp₀0 : eLpNorm (sf : ℂ → ℂ) p₀ volume = 0 := eLpNorm_eq_zero_of_ae_zero hsf0
     have hTsf₀0 : eLpNorm (T (sf : ℂ → ℂ)) p₀ volume = 0 := by
       have := hT₀ _ hsf₀; rw [hsfp₀0, mul_zero] at this
@@ -1369,7 +1369,7 @@ lemma core_simple
     -- `T sf' =ᵐ cr⁻¹ • T sf`.
     have hTsf' : T (sf' : ℂ → ℂ) =ᵐ[volume] (cr⁻¹ : ℂ) • T (sf : ℂ → ℂ) := by
       have := hsmul (cr⁻¹ : ℂ) (sf : ℂ → ℂ)
-        (Or.inl (simpleFunc_memLp_of_memLp hp0 hptop hfmem p₀))
+        (Or.inl (simpleFunc_memLp_of_memLp hptop hfmem p₀))
       rw [← hcoe] at this
       exact this
     rw [eLpNorm_congr_ae hTsf', eLpNorm_const_smul, hnorm_inv] at hbound
@@ -1446,13 +1446,13 @@ private lemma approximation_limit_eq_operator
   -- Memberships of the truncations.
   have hb_mem : ∀ n, MemLp (b n) p₀ volume := by
     intro n
-    refine ?_
-    refine lt_of_le_of_lt (eLpNorm_truncCompl_le hp₀0 hp₀top hp0 hptop hp₀p) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero hp₀0).2
+      (lt_of_le_of_lt (eLpNorm_truncCompl_le hp₀0 hp₀top hp0 hptop hp₀p) ?_)
     exact ENNReal.rpow_lt_top_of_nonneg (by positivity) (hr_mem n).eLpNorm_lt_top.ne
   have hg_mem : ∀ n, MemLp (g n) p₁ volume := by
     intro n
-    refine ?_
-    refine lt_of_le_of_lt (eLpNorm_trunc_le hp₁0 hp₁top hp0 hptop hpp₁) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero hp₁0).2
+      (lt_of_le_of_lt (eLpNorm_trunc_le hp₁0 hp₁top hp0 hptop hpp₁) ?_)
     exact ENNReal.rpow_lt_top_of_nonneg (by positivity) (hr_mem n).eLpNorm_lt_top.ne
   -- The bounds on `T b n` and `T g n`.
   have hTb_bound : ∀ n,
@@ -1635,9 +1635,9 @@ lemma core
   have hs_mem : ∀ n, MemLp (s n : ℂ → ℂ) p volume := fun n => (hchoose n).choose_spec.2
   -- Memberships at `p₀, p₁` for each simple function.
   have hs_mem₀ : ∀ n, MemLp (s n : ℂ → ℂ) p₀ volume :=
-    fun n => simpleFunc_memLp_of_memLp hp0 hptop (hs_mem n) p₀
+    fun n => simpleFunc_memLp_of_memLp hptop (hs_mem n) p₀
   have hs_mem₁ : ∀ n, MemLp (s n : ℂ → ℂ) p₁ volume :=
-    fun n => simpleFunc_memLp_of_memLp hp0 hptop (hs_mem n) p₁
+    fun n => simpleFunc_memLp_of_memLp hptop (hs_mem n) p₁
   have hTs_aesm : ∀ n, AEStronglyMeasurable (T (s n : ℂ → ℂ)) volume :=
     fun n => hmeas _ (hs_mem n)
   -- `eLpNorm (s n - f) p < ε n`.

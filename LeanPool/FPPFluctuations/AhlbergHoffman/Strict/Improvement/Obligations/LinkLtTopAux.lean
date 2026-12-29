@@ -38,7 +38,7 @@ theorem extract_crossing (g : RoadGeometry f) (n : ℕ+) (φ : ℝ) (j k : ℤ)
     (hy : ∀ v ∈ γ.support, |coordHom g n 1 v - rowHeight g k| ≤ R / n)
     (ha : coordHom g n 0 a ≤ (j : ℝ) * (1 - (g.s : ℝ)^2) - backAllowance g / 2 + R / n)
     (hb : ((j : ℝ) + 1) * (1 - (g.s : ℝ)^2) + backAllowance g / 2 - R / n ≤ coordHom g n 0 b) :
-    ∃ (i i' : ℤ) (δ : grid.Walk (p.1.1 i) (p'.1.1 i')), IsAdmissibleCrossing g n φ j k δ := by
+    ∃ (i i' : ℤ) (δ : grid.Walk (p.val.1 i) (p'.val.1 i')), IsAdmissibleCrossing g n φ j k δ := by
   classical
   have hs := WallStripAux.s_pos_real g
   have hs' := WallStripAux.s_lt_real g
@@ -84,7 +84,7 @@ theorem extract_crossing (g : RoadGeometry f) (n : ℕ+) (φ : ℝ) (j k : ℤ)
   have hεsub : ε.support.Sublist γ.support :=
     (δ.support_dropUntil_suffix_support hv0).sublist.trans hδsub
   have hε := hγ.sublist hεsub
-  let result : grid.Walk (p.1.1 i0) (p'.1.1 i1) := ε.copy he0.symm he1.symm
+  let result : grid.Walk (p.val.1 i0) (p'.val.1 i1) := ε.copy he0.symm he1.symm
   refine ⟨i0, i1, result, ?_⟩
   have hres : result.support = ε.support := SimpleGraph.Walk.support_copy _ _ _
   constructor

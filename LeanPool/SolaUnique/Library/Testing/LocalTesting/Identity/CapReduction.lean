@@ -394,7 +394,7 @@ theorem KT3_integral_test_of_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
       ext x
       constructor
       · rintro ⟨y, hy, rfl⟩
-        exact ⟨y.2, hy⟩
+        exact ⟨y.property, hy⟩
       · rintro ⟨hxQ, hx⟩
         exact ⟨⟨x, hxQ⟩, hx, rfl⟩
     rw [e]

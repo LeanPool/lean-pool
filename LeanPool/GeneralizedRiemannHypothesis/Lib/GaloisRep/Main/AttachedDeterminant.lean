@@ -119,9 +119,13 @@ lemma isStep_stepField [StablyUnram E] {p} (hp : Nat.Prime p) (h : p • χ = 0)
       ?_⟩ <;> simp_all [algebraMap_intTrace (L := stepField χ), algebraMap_eq_smul_one, trace_apply,
       map_one, P.ne_bot])).imp (by simp [← algebraMap_intTrace (A := 𝓞 E)])⟩).1 (by
     rw [finrank_fixedFieldOf, eq_comm, ← hp.dvd_iff_eq (h₀ <| index_eq_one.1 · |>.ge ⟨⟩), index_ker]
-    exact .trans (card_dvd_of_le fun | _, ⟨_, rfl⟩ => χ.property.2 .. ▸
-    exists_ofZMod congr($(h).val _))
-      (p.card_zmod ▸ card_range_dvd (ofZMod p).toMultiplicative))
+    have le : (toHom (symmetrise χ)).range ≤ (ofZMod p).toMultiplicative.range := by
+      rintro _ ⟨g, rfl⟩
+      obtain ⟨a, ha⟩ := exists_ofZMod (n := p) (a := χ.val g + χ.val (conjGal g))
+        (χ.property.2 .. ▸ congr($(h).val _))
+      exact ⟨a, ha⟩
+    exact (card_dvd_of_le le).trans ((card_range_dvd (ofZMod p).toMultiplicative).trans
+      ((Nat.card_congr Multiplicative.toAdd).trans p.card_zmod).dvd))
 
 /-- Grunwald: for E with Weil data, w split and χ ≠ 1 a tame character of E_w^× killed by the
 prime p, some ν trivial at w gives a degree-p step E' with Weil data and one place above w,
@@ -369,7 +373,7 @@ lemma exists_quadratic_step E [Field E] [EmbeddedNumberField E] [IsCMField E] [S
     ⟨(1 + 2 * b * ω) * (s + t * i), by simp [D, ← l]; grind⟩
   obtain ⟨B, s, hs⟩ := P.isPlaceOver_placeOver,
     @exists_forall_sub_mem_ideal _ _ _ (@finite_natCast_mem _ _ _ _ ⟨hn⟩)
-    (·.1.1 ^ k) (fun _ _ ↦ by grind [isCoprime_pow_of_ne]) fun w ↦ ite (star w.val < w) α 1
+    (·.val.asIdeal ^ k) (fun _ _ ↦ by grind [isCoprime_pow_of_ne]) fun w ↦ ite (star w.val < w) α 1
   have N {w : FinPlace E} (h : 2 * n.cast ∈ w.asIdeal) :
     ↑(D + 1) ∈ w.asIdeal ^ k := by simp [hD, R, pow_mem_pow h]
   let t := ite (s = 0) 1 (s * star s)
@@ -416,7 +420,7 @@ lemma exists_quadratic_step E [Field E] [EmbeddedNumberField E] [IsCMField E] [S
     intValuation_eq_exp_neg_multiplicity, mt dvd_differentIdeal_of_mem_sq (Z.2 <| le_of_dvd
     · (absNorm_mem _)), multiplicity_eq_of_dvd_of_not_dvd (k := 1)]))) two_pos hy (neg_sq y)
   have J := mt H.1 (J.trans_ne (neg_ne_self.2 yNonzero))
-  let := (@embOfSqrt D (stepField χ) _ _ ⟨y, (H.1 ·.2)⟩ _ (by ext; simp [*])).toAlgebra
+  let := (@embOfSqrt D (stepField χ) _ _ ⟨y, (H.1 ·.property)⟩ _ (by ext; simp [*])).toAlgebra
   have values (g : Gal(Ω/E)) : χ.val g = 0 ∨ χ.val g = QZ.mk 2⁻¹ :=
     quadraticRootCharacter_value b (fun g ↦ S g hb) g
   have killed : (2 : ℕ) • χ = 0 := by
@@ -468,10 +472,11 @@ lemma IsWeakBaseChange.exists_attached_descent {ℓ} [ThePrime ℓ] [PadicIso �
   (QZChar.ideleChar χ) S f f') (hr' : Attached P' r') (he' : IsEigenform f' P') (he : IsEigenform f
   P) : let L := QZChar.stepField χ; let N := QZChar.ker (QZChar.symmetrise χ) ⊓ QZChar.ker χ
     let i : N →* _ := L.fixingSubgroupEquiv.toMonoidHom.comp (Subgroup.inclusion (id fun s h ↦
-      (·.2 ⟨s, h.1⟩))); N.IsOpen ∧ (∀ {r : GalRep ℓ E n}, Attached P r → ∀ A, (IsFiniteTypeAt r' A →
+      (·.property ⟨s, h.1⟩))); N.IsOpen ∧ (∀ {r : GalRep ℓ E n}, Attached P r → ∀ A,
+          (IsFiniteTypeAt r' A →
     IsFiniteTypeAt r A) ∧ (∀ {κ} m, HasJumpsAt r' A (jumps κ.baseChange m) → HasJumpsAt r A
       (jumps κ m)) ∧ ∀ s, (r s.val).val.det = (r' (i s)).val.det ∧ ∀ Q, PolyKillsAt r' A (i s) Q →
-      PolyKillsAt r A s Q) ∧ ∃ ρ : N →* _, Attached P ρ (·.1) ∧ ∀ s, ρ s = r' (i s) := by
+      PolyKillsAt r A s Q) ∧ ∃ ρ : N →* _, Attached P ρ (·.val) ∧ ∀ s, ρ s = r' (i s) := by
   intro L N i
   obtain ⟨hφ, o⟩ := isOpenEmbedding_galois_restrict (Γ' := Gal(Ω/L))
     (AlgEquiv.restrictScalarsHom E) (by simp), (QZChar.isOpen_ker _).inter (QZChar.isOpen_ker χ)
@@ -583,7 +588,7 @@ lemma Attached.exists_det_eq_avatar {E n} [Field E] [Fintype n] [CMType E] {κ �
               ← prod_mul_distrib, ← zpow_add₀, ← zpow_natCast, ← _root_.zpow_mul]; tauto)]
   · exact (det_eq_sign_charpoly_coeff _).trans (tendsto_nhds_unique
       ((hr.tendsto_charpoly_coeff ..).const_mul _)
-     ((tendsto_mostFrobeniiAt (AlgHeckeChar.avatar _ · |>.1)).congr' (mem_inf_of_left
+     ((tendsto_mostFrobeniiAt (AlgHeckeChar.avatar _ · |>.val)).congr' (mem_inf_of_left
       ((AlgHeckeChar.eventually_avatar_frob _).mp (eventually_mostFrobenii he.2 fun y a e ↦ e.trans
       (by simpa [heckeCoeff] using congr(ιℓ $((H ..).2 (v_uniformizer _) (a y.prime_q).2))))))))
   have scalarEqual : z (locIdele w x) = atSplit hw (.scalar n x) :=

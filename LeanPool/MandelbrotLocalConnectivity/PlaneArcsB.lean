@@ -64,8 +64,8 @@ theorem arcsSep : KahnTree.ArcsSep :=
   rw [sUnion_eq_iUnion]
   refine
     Sides.full_iUnion (fun A => ?_) (fun A => ?_) fun A B h =>
-      hd A.2 B.2 fun e => h (Subtype.ext e)
-  all_goals obtain ⟨x, z, h1⟩ := hA A A.2
+      hd A.property B.property fun e => h (Subtype.ext e)
+  all_goals obtain ⟨x, z, h1⟩ := hA A A.property
   · exact arc_compact h1
   · obtain ⟨γ, a, b, hab, hc, hi, -, -, e⟩ := h1; rw [← e]; exact Sides.arc_full hab hc hi
 

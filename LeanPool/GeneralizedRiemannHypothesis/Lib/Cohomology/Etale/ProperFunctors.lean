@@ -48,14 +48,15 @@ lemma of_isPullback {V W b v q p u} (hb : @IsProperOver W T b) (H : @IsPullback 
     (by simp_all), _, x, fun O z i ↦ (A O (q _ z) i).elim fun f m ↦ (B O (v _ z)
     (congr(baseRingMap b $(e ..) ·) ▸ congr(baseRingMap $w _) ▸ i _)).elim fun l n ↦
     (G _ _ _ (hb.injective_map_valuationSubring O (by
-    simpa [← m, ← n] using! e _ z))).imp' (·.1) (by rintro ⟨⟩ ⟨⟨⟨⟩, ⟨⟩⟩⟩; simp_all -dsimp)⟩
+    simpa [← m, ← n] using! e _ z))).imp' (·.down) (by rintro ⟨⟩ ⟨⟨⟨⟩, ⟨⟩⟩⟩; simp_all -dsimp)⟩
 
 /-- Properness is stable under base change: if Z is proper over D via s: Z → h_D and φ: D → T is
 a ring homomorphism, then Z ×_{h_D} h_T is proper over T via its second projection to h_T. -/
 lemma baseChange φ : IsProperOver (fibreProd.snd s (@reprMap _ _ D T φ)) := (fun p : ∀ {D},
   IsProperOver (𝟙 (reprBy D)) ↦ p.of_isPullback p isPullback_fibreProd h φ rfl) ⟨fun _ x y ↦
   ⟨⨆ d, .span {x.down.hom d - y.down.hom d}, fun _ _ ↦ ULift.up_inj.trans (by
-  simp [ConcreteCategory.hom_ext_iff])⟩, _, ⟨𝟙 _⟩, fun O ↦ (⟨ofHom <| ·.1.1.codRestrict O ·, rfl⟩)⟩
+  simp [ConcreteCategory.hom_ext_iff])⟩, _, ⟨𝟙 _⟩, fun O ↦
+      (⟨ofHom <| ·.down.hom'.codRestrict O ·, rfl⟩)⟩
 
 /-- Let c: Y → Z be a map over D with Y and Z both proper in the sense of `IsProperOver`. If c
 is onto on points in every algebraically closed field, its image is dense for coefficients
@@ -76,7 +77,7 @@ lemma exists_placeSpace_cover : ∃ P ξ z, HasCohomDenseImage Λ (@placeSpaceMa
   have (q) i := (@IsTest.exists_valuationSubring_atPrime (∀ j, K j) _ .pi q i).1
   refine (Classical.skolem.1 fun j ↦ ha (valSubring j) (Z.map (ofHom (algebraMap ..)) a)
     (by simpa using! j.base_mem)).elim fun u e ↦ ⟨⟨∀ j, K j⟩, Z.map (ofHom (algebraMap ..)) a,
-    ⟨Z.map (ofHom (.pi (u · |>.1))) a, ?z, h, (⟨·⁻¹, by aesop⟩), inferInstance⟩,
+    ⟨Z.map (ofHom (.pi (u · |>.hom'))) a, ?z, h, (⟨·⁻¹, by aesop⟩), inferInstance⟩,
     h.hasCohomDenseImage_of_surjective isProperOver_placeSpace fun L _ _ y ↦ ?_⟩
   · exact h.ext_of_jointly_injective (ofHom <|
       evalRingHom _ ·) (by bound) (by simpa only [← map_comp_apply])

@@ -61,7 +61,7 @@ private abbrev DetourReplacementOfUsefulOfInputsConclusion (F : Measure ℝ≥0)
     ∃ D cstar : ℝ, 1 ≤ D ∧ 0 < cstar ∧ ∃ η S₀ D₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ 1 ≤ D₀ ∧
     ∀ S : ℝ, S₀ ≤ S →
     ∀ (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p lag : ℝ) (ψ : ℤ → ℝ),
-      2 ≤ n → |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      2 ≤ n → |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -84,7 +84,7 @@ private abbrev DetourReplacementOfUsefulOfInputsConclusion (F : Measure ℝ≥0)
             (walkCost ω σ₃ : ℝ) + cstar * S) ≤
           stripTime 0 n ω (γ.getVert k₁) z'
 
-private theorem detour_replacement_of_useful_of_inputs_core_part1 (L c β : ℝ) (hβ : 0 < β) :
+private theorem detour_replacement_of_useful_of_inputs_core_part1 (L c β : ℝ) (_hβ : 0 < β) :
     let e : ℝ := c * β / 16
     let C : ℝ := 1 / β
     ∀ (_hC : 0 < C) (δ₀ : ℝ),
@@ -114,24 +114,24 @@ private theorem detour_replacement_of_useful_of_inputs_core_part1 (L c β : ℝ)
 private theorem detour_replacement_of_useful_of_inputs_core_hw (F : Measure ℝ≥0) (μ : PtNorm 1)
     (lo L : ℝ) (hL : 0 < L)
     (hbounds : ∀ (x : Pt 1), lo * ‖x‖ ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) x ∧ ((↑μ : Seminorm
-        ℝ (Pt 1)) : Pt 1 → ℝ) x ≤ L * ‖x‖) (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 < β) :
+        ℝ (Pt 1)) : Pt 1 → ℝ) x ≤ L * ‖x‖) (c : ℝ) (_hc : 0 < c) (β : ℝ) (_hβ : 0 < β) :
     let e : ℝ := c * β / 16
     let B : ℝ := max 1 (3 / lo)
     let C : ℝ := 1 / β
-    ∀ (δ₀ : ℝ) (hδ₀ : 0 < δ₀),
+    ∀ (δ₀ : ℝ) (_hδ₀ : 0 < δ₀),
     let δ : ℝ := min δ₀ (min 1 (e / L))
-    ∀ (_hδ : 0 < δ) (S₂ : ℝ) (S₁ : ℝ) (M : ℝ) (hM : 1 ≤ M),
+    ∀ (_hδ : 0 < δ) (S₂ : ℝ) (S₁ : ℝ) (M : ℝ) (_hM : 1 ≤ M),
     let T : ℝ := (↑(minWeight F) : ℝ)
     let N : ℝ := max (12 * C) (max ((6 + 6 * C * B) / δ) ((C + 2 * T + 2 * L) / e))
     let S₀ : ℝ := max (max S₁ S₂) (max M N)
-    ∀ (S : ℝ) (hS : S₀ ≤ S) (n : ℕ) (j : ℤ) (y : ℤ)
+    ∀ (S : ℝ) (_hS : S₀ ≤ S) (n : ℕ) (j : ℤ) (y : ℤ)
       (Q : (latticeGraph 1).Walk (vtx 0 j) (vtx (↑n : ℤ) y)) (r : ℕ),
     let z : Vertex 1 := Q.getVert r
     let z' : Vertex 1 := Q.getVert (r + 1)
-    ∀ (hSM : M ≤ S) (_hSp : 0 < S) (q : Pt 1) (v : Pt 1) (hqv : inner ℝ q v = 1) (_hq₀ : q ≠ 0),
+    ∀ (_hSM : M ≤ S) (_hSp : 0 < S) (q : Pt 1) (v : Pt 1) (_hqv : inner ℝ q v = 1) (_hq₀ : q ≠ 0),
     let ν : Pt 1 := ccwNormal q
     let b : Pt 1 := point z + (δ * S) • ν
-    ∀ (w : Vertex 1) (_hw : ‖point w - (b - S • v)‖ ≤ 1) (hr : r < Q.length)
+    ∀ (w : Vertex 1) (_hw : ‖point w - (b - S • v)‖ ≤ 1) (_hr : r < Q.length)
       (_hcut : ‖point z' - point z‖ ≤ 1),
     ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (point z' - point w) ≤ S * ((↑μ : Seminorm ℝ (Pt 1)) :
         Pt 1 → ℝ) v + L * δ * S + 2 * L := by
@@ -145,8 +145,8 @@ private theorem detour_replacement_of_useful_of_inputs_core_hw (F : Measure ℝ�
     (norm_sub_le _ _).trans (by linarith only [hE, hcut])
   have hnν : ‖ν‖ = 1 := side_norm_ccwNormal hq₀
   rw [heq]
-  apply (map_add_le_add μ.1 _ _).trans
-  have hA := map_sub_le_add μ.1 (S • v) ((δ * S) • ν)
+  apply (map_add_le_add μ.val _ _).trans
+  have hA := map_sub_le_add μ.val (S • v) ((δ * S) • ν)
   rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_of_nonneg hSp.le,
     Real.norm_of_nonneg (mul_nonneg hδ.le hSp.le)] at hA
   have hμν := (hbounds ν).2
@@ -308,7 +308,7 @@ private theorem detour_replacement_of_useful_of_inputs_core
     have h := real_inner_le_norm q (point u - (b - (2 * S) • v))
     exact detour_replacement_of_useful_of_inputs_core_part1 L c β hβ hC δ₀ S n j y Q r q hqn v hqv
       u hu h
-  have hwμ : μ.1 (point z' - point w) ≤ S * μ.1 v + L * δ * S + 2 * L := by
+  have hwμ : μ.val (point z' - point w) ≤ S * μ.val v + L * δ * S + 2 * L := by
     exact detour_replacement_of_useful_of_inputs_core_hw F μ lo L hL hbounds c hc β hβ δ₀ hδ₀ hδ
       S₂ S₁ M hM S hS n j y Q r hSM hSp q v hqv hq₀ w hw hr hcut
   have hgapv := hgap P hP μ hμ v.fst (v.snd 0)
@@ -319,7 +319,7 @@ private theorem detour_replacement_of_useful_of_inputs_core
     have hb := mul_le_mul_of_nonneg_left hlen hT
     have hcℓ := mul_le_mul_of_nonneg_left hℓ hc.le
     have h : T * (|v.fst| + |v.snd 0|) ≤ 1 + 2 * θ - c * β := by
-      change ((minWeight F : ℝ) + c) * (|v.fst| + |v.snd 0|) ≤ μ.1 v at hgapv
+      change ((minWeight F : ℝ) + c) * (|v.fst| + |v.snd 0|) ≤ μ.val v at hgapv
       dsimp only [T]
       linarith only [hgapv, hcℓ, hμv, mul_add ((minWeight F : ℝ) + c) |v.fst| |v.snd 0|,
         add_mul (minWeight F : ℝ) c (|v.fst| + |v.snd 0|)]
@@ -360,7 +360,7 @@ theorem detour_replacement_of_useful_of_inputs
     ∃ D cstar : ℝ, 1 ≤ D ∧ 0 < cstar ∧ ∃ η S₀ D₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ 1 ≤ D₀ ∧
     ∀ S : ℝ, S₀ ≤ S →
     ∀ (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p lag : ℝ) (ψ : ℤ → ℝ),
-      2 ≤ n → |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      2 ≤ n → |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →

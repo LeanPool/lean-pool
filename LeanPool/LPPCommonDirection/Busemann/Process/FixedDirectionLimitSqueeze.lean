@@ -241,7 +241,7 @@ theorem right_two_level_continuity
       g hgcont hconc hhom hL hR hExtreme (rightEndpoint (q j)) (t j)
       (fun k => by exact_mod_cast (htside j k).le) (htlim j)
     have horder (k : ℕ) :
-        (hR (rightEndpoint (q j))).1.1 ≤ (hR (t j k)).val.1 :=
+        (hR (rightEndpoint (q j))).val.1 ≤ (hR (t j k)).val.1 :=
       support_first_coord_le_of_direction_lt g hhom
         (rightEndpoint (q j)) (t j k)
         (hR (rightEndpoint (q j))) (hR (t j k))
@@ -263,8 +263,8 @@ theorem right_two_level_continuity
     (fun j => rightEndpoint (q j))
     (fun j => by exact_mod_cast hEndpointOrder j) hEndpoint
   have horder (j : ℕ) :
-      (hR (rightEndpoint (rightEndpoint ξ))).1.1 ≤
-        (hR (rightEndpoint (q j))).1.1 := by
+      (hR (rightEndpoint (rightEndpoint ξ))).val.1 ≤
+        (hR (rightEndpoint (q j))).val.1 := by
     by_cases heq : rightEndpoint (rightEndpoint ξ) = rightEndpoint (q j)
     · simp only [heq, le_refl]
     · have hstrict : ((rightEndpoint (rightEndpoint ξ)).val.1 : ℝ) <
@@ -341,7 +341,7 @@ theorem left_two_level_continuity
       g hgcont hconc hhom hL hR hExtreme (leftEndpoint (p j)) (u j)
       (fun k => by exact_mod_cast (huside j k).le) (hulim j)
     have horder (k : ℕ) :
-        (hL (u j k)).val.1 ≤ (hL (leftEndpoint (p j))).1.1 :=
+        (hL (u j k)).val.1 ≤ (hL (leftEndpoint (p j))).val.1 :=
       support_first_coord_le_of_direction_lt g hhom
         (u j k) (leftEndpoint (p j))
         (hL (u j k)) (hL (leftEndpoint (p j)))
@@ -363,8 +363,8 @@ theorem left_two_level_continuity
     (fun j => leftEndpoint (p j))
     (fun j => by exact_mod_cast hEndpointOrder j) hEndpoint
   have horder (j : ℕ) :
-      (hL (leftEndpoint (p j))).1.1 ≤
-        (hL (leftEndpoint (leftEndpoint ξ))).1.1 := by
+      (hL (leftEndpoint (p j))).val.1 ≤
+        (hL (leftEndpoint (leftEndpoint ξ))).val.1 := by
     by_cases heq : leftEndpoint (p j) = leftEndpoint (leftEndpoint ξ)
     · simp only [heq, le_refl]
     · have hstrict : ((leftEndpoint (p j)).val.1 : ℝ) <

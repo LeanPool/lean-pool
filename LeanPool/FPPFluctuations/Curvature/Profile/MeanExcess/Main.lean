@@ -36,7 +36,7 @@ open scoped NNReal ENNReal Topology BigOperators
 private theorem meanExcess_swap_center (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (a b : ℤ) :
-    μ.1 (point (vtx a b)) = μ.1 (point (vtx |b| |a|)) := by
+    μ.val (point (vtx a b)) = μ.val (point (vtx |b| |a|)) := by
   have hpoint (i j : ℤ) : point (vtx i j) = pt2 (i : ℝ) (j : ℝ) := by
     apply ptCoord_injective
     funext k
@@ -50,7 +50,7 @@ private theorem meanExcess_unit_chart (F : Measure ℝ≥0) [IsProbabilityMeasur
     ∃ (n : ℕ) (y : ℤ), 1 ≤ n ∧ 0 ≤ y ∧ y ≤ n ∧
       IdentDistrib (fun ω => (passageTime ω 0 z : ℝ))
         (fun ω => (passageTime ω 0 (vtx n y) : ℝ)) P P ∧
-      μ.1 (point z) = μ.1 (point (vtx n y)) := by
+      μ.val (point z) = μ.val (point (vtx n y)) := by
   let a := z.1
   let b := z.2 0
   have hzv : z = vtx a b := by
@@ -142,8 +142,8 @@ theorem meanExcess_asymp_sd_passageTime_of_useful_of_inputs
       Integrable (fun ω => (passageTime ω 0 z : ℝ) ^ 2) P ∧
       0 < variance (fun ω => (passageTime ω 0 z : ℝ)) P ∧
       c * Real.sqrt (variance (fun ω => (passageTime ω 0 z : ℝ)) P) ≤
-        (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
-      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤
+        (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ∧
+      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤
         C * Real.sqrt (variance (fun ω => (passageTime ω 0 z : ℝ)) P) := by
   obtain ⟨g, hg, hgrow⟩ := h_scaleR_growth F hU P hP μ hμ 1 le_rfl
   have grow (t : ℝ) (ht : |t| ≤ 1) (n : ℕ) (hn : 1 ≤ n) :
@@ -162,7 +162,7 @@ theorem meanExcess_asymp_sd_passageTime_of_useful_of_inputs
     filter_upwards [hattain] with ω hw
     obtain ⟨j, hj, _⟩ := hw
     exact ⟨j, hj⟩)
-  let excess (z : Vertex 1) := meanTime P z - μ.1 (point z)
+  let excess (z : Vertex 1) := meanTime P z - μ.val (point z)
   let sd (z : Vertex 1) := Real.sqrt (variance (fun ω => (passageTime ω 0 z : ℝ)) P)
   have chart (n : ℕ) (hn : 1 ≤ n) (y : ℤ) (hy₀ : 0 ≤ y) (hy : y ≤ n) :
       MemLp (fun ω => (passageTime ω 0 (vtx n y) : ℝ)) 2 P ∧
@@ -195,7 +195,7 @@ theorem meanExcess_asymp_sd_passageTime_of_useful_of_inputs
     · intro hnM
       have hh := hlarge n hnM y hyR
       change a / (2 * D) * sd (vtx n y) ≤
-        meanTime P (vtx n y) - μ.1 (point (vtx n y))
+        meanTime P (vtx n y) - μ.val (point (vtx n y))
       rw [norm_point_vtx_eq_mul_slopeCost μ n hn y]
       calc
         _ ≤ a / (2 * D) * (D * scaleR μ n t) :=
@@ -210,7 +210,7 @@ theorem meanExcess_asymp_sd_passageTime_of_useful_of_inputs
         have hm := integral_mono hsub hsub.abs (fun ω => le_abs_self _)
         rw [integral_sub' hI (integrable_const _)] at hm
         simp only [integral_const, probReal_univ, smul_eq_mul, one_mul] at hm
-        change meanTime P (vtx n y) - μ.1 (point (vtx n y)) ≤ _
+        change meanTime P (vtx n y) - μ.val (point (vtx n y)) ≤ _
         rw [norm_point_vtx_eq_mul_slopeCost μ n hn y]
         exact hm
       calc
@@ -238,10 +238,10 @@ theorem meanExcess_asymp_sd_passageTime_of_useful_of_inputs
     have hsub := meanTime_nsmul_le (IsIIDWeights.measurePreserving_translate hP) (by
       obtain ⟨b, hb, he⟩ := hU.exp_moment
       exact IsIIDWeights.integrable_passageTime hP (integrable_coe_of_exp hb he)) M (vtx n y)
-    have hhom : μ.1 (point (M • vtx n y)) = (M : ℝ) * μ.1 (point (vtx n y)) := by
+    have hhom : μ.val (point (M • vtx n y)) = (M : ℝ) * μ.val (point (vtx n y)) := by
       rw [point_nsmul, map_smul_eq_mul, Real.norm_natCast]
     rw [← hv] at hbig
-    change 0 < meanTime P (M • vtx n y) - μ.1 (point (M • vtx n y)) at hbig
+    change 0 < meanTime P (M • vtx n y) - μ.val (point (M • vtx n y)) at hbig
     rw [hhom] at hbig
     have hmul : 0 < (M : ℝ) * excess (vtx n y) := hbig.trans_le (by
       dsimp only [excess]

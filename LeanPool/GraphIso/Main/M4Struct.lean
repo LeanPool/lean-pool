@@ -439,7 +439,7 @@ theorem ms_leaves (hcoh : Coherent.IsCoherent2 (colOf k C))
       have hsub : orbit P (decodeOut k o) ⊆ {decodeOut k o} := by
         rintro _ ⟨g, rfl⟩
         rw [Set.mem_singleton_iff, hdo]
-        exact hfix _ g.2
+        exact hfix _ g.property
       refine (Nat.card_mono (Set.finite_singleton _) hsub).trans ?_
       simp
     refine ⟨Or.inl ⟨_, hdo, ms_isColPart_mono hpart (by omega)⟩, lk_leaves_shape C o ho,

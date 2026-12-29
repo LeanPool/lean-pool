@@ -182,8 +182,8 @@ lemma simply_unif {ψ : ℂ → ℂ} {U : Set ℂ} {a : ℂ} (h : Unif ψ U a) :
   have hmU : MapsTo ψ (ball 0 1) U := fun t ht => h.image ▸ mem_image_of_mem _ ht
   let e : ball (0 : ℂ) 1 ≃ₜ U :=
     { toFun := hmU.restrict, invFun := hm.restrict,
-      left_inv := fun t => Subtype.ext (hl t t.2),
-      right_inv := fun z => Subtype.ext (hr z z.2)
+      left_inv := fun t => Subtype.ext (hl t t.property),
+      right_inv := fun z => Subtype.ext (hr z z.property)
       continuous_toFun := h.diff.continuousOn.mapsToRestrict hmU,
       continuous_invFun := hχ.continuousOn.mapsToRestrict hm }
   have : ContractibleSpace (ball (0 : ℂ) 1) :=

@@ -125,7 +125,7 @@ lemma basis_apply (i : ι) : basis r b i = diag r (b i) := by
   apply (basis r b).repr.injective
   ext j
   rw [Basis.repr_self, Finsupp.single_apply]
-  exact (coords_diag r b i j).symm
+  exact (if_congr eq_comm rfl rfl).trans (coords_diag r b i j).symm
 end
 
 open scoped Classical in

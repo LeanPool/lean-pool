@@ -49,7 +49,7 @@ private theorem regMean_round_width {n : ℕ} (hn : 1 ≤ n) {t : ℝ} (ht : |t|
 
 private theorem regMean_round_charge (μ : PtNorm 1) (t : ℝ) (n : ℕ) :
     |regLinear μ t (deriv (slopeCost μ) t) 0 (vtx n (round ((n : ℝ) * t))) -
-      n * slopeCost μ t| ≤ μ.1 (pt2 0 1) / 2 := by
+      n * slopeCost μ t| ≤ μ.val (pt2 0 1) / 2 := by
   let b := deriv (slopeCost μ) t
   let y := round ((n : ℝ) * t)
   have hround : |(y : ℝ) - n * t| ≤ 1 / 2 := by rw [abs_sub_comm]; exact abs_sub_round _
@@ -242,7 +242,7 @@ private theorem positive_origin_trial_bounds_core (F : Measure ℝ≥0) [IsProba
     PositiveOriginTrialBoundsConclusion P μ c := by
   unfold PositiveOriginTrialBoundsConclusion
   obtain ⟨H₀, hH₀, hcmp₀⟩ := hcmp 8
-  let R := μ.1 (pt2 0 1) / 2
+  let R := μ.val (pt2 0 1) / 2
   have hR : 0 ≤ R := div_nonneg (apply_nonneg _ _) (by norm_num)
   obtain ⟨N₁, hN₁⟩ := regMean_large_length L R H₀ g c hL hg hc
   let N := max 2 (max N₀ N₁)

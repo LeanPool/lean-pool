@@ -129,7 +129,7 @@ private abbrev StrictConvexTimeConstantOfUsefulInput : Prop :=
     ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
 
 /-- The statement assumed as `h_measure_stripTime_sub_passageTime_stretched_of_useful` in
 `layeredTime_sub_passageTime_le_of_useful_of_inputs`. -/
@@ -157,10 +157,10 @@ private abbrev LayeredTimeSubPassageTimeLeOfUsefulOfInputsConclusion
             layeredTime (k ^ 19) i j ω y w} ≤
           ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ)))
 
-private theorem layeredTime_sub_passageTime_le_of_useful_of_inputs_core_hqs (M : ℕ) (β : ℝ) :
+private theorem layeredTime_sub_passageTime_le_of_useful_of_inputs_core_hqs (_M : ℕ) (β : ℝ) :
     let α : ℝ := min 1 (19 / 64 * β)
-    ∀ (N : ℕ) (k : ℕ) (hk : max 2 N ≤ k) (_i : ℤ) (_j : ℤ) (_hk₂ : 2 ≤ k) (_hk₁ : 1 ≤ k)
-      (hkR : 1 ≤ (↑k : ℝ)) (_hk₀ : 0 ≤ (↑k : ℝ)),
+    ∀ (N : ℕ) (k : ℕ) (_hk : max 2 N ≤ k) (_i : ℤ) (_j : ℤ) (_hk₂ : 2 ≤ k) (_hk₁ : 1 ≤ k)
+      (_hkR : 1 ≤ (↑k : ℝ)) (_hk₀ : 0 ≤ (↑k : ℝ)),
     let r : ℕ := k ^ 21
     let q : ℝ := (↑k : ℝ) ^ α
     q ≤ √(2 * (↑r : ℝ)) := by
@@ -265,7 +265,7 @@ private theorem layeredTime_sub_passageTime_le_of_useful_of_inputs_core
     walkCost ω p = passageTime ω x z ∧ p.length ≤ M * n}
   let T : Set (Config 1) := {ω | ∃ u ∈ S, ∃ u' ∈ S,
     K * (max (2 * (r : ℝ)) ‖point u' - point u‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω u u' : ℝ) - μ.1 (point u' - point u)|}
+      |(passageTime ω u u' : ℝ) - μ.val (point u' - point u)|}
   let H : Set (Config 1) := {ω | ∃ u ∈ S, ∃ u' ∈ S,
     u.1 + (L : ℤ) = u'.1 ∧ |((u'.2 0 - u.2 0 : ℤ) : ℝ)| ≤ 3 * L ∧
       (passageTime ω u u' : ℝ≥0∞) + ENNReal.ofReal v < stripTime u.1 u'.1 ω u u'}
@@ -294,7 +294,7 @@ private theorem layeredTime_sub_passageTime_le_of_useful_of_inputs_core
         (by exact_mod_cast hlen.trans hrlen)
     have hmem (u : Vertex 1) (hu : u ∈ p.support) : u ∈ S := stripCompare_mem_box (hnear u hu)
     have htest (u : Vertex 1) (hu : u ∈ p.support) (u' : Vertex 1) (hu' : u' ∈ p.support) :
-        |(passageTime ω u u' : ℝ) - μ.1 (point u' - point u)| ≤ 2 * K * (k : ℝ) ^ (16 : ℕ) := by
+        |(passageTime ω u u' : ℝ) - μ.val (point u' - point u)| ≤ 2 * K * (k : ℝ) ^ (16 : ℕ) := by
       have hh := le_of_not_gt fun h => hout.1.2 ⟨u, hmem u hu, u', hmem u' hu', h⟩
       have hd' : ‖point u' - point u‖ ≤ 2 * (r : ℝ) := by
         rw [← sub_sub_sub_cancel_right (point u') (point u) (point x)]
@@ -378,7 +378,7 @@ theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_measure_stripTime_sub_passageTime_stretched_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)

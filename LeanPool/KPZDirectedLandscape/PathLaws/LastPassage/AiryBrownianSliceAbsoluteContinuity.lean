@@ -53,8 +53,8 @@ theorem map_shiftRows_bridgeLaw {a b c d : ℝ} (hab : a < b) (hcd : c < d)
   have he : e + u.val - c = u.val - a := by linarith
   have hd : d - c = b - a := by linarith
   simp only [he, hd]
-  have ht : (⟨e + u.val - c, by linarith [u.2.1, ha]⟩ : ℝ≥0) =
-      ⟨u.val - a, by linarith [u.2.1]⟩ := NNReal.eq he
+  have ht : (⟨e + u.val - c, by linarith [u.property.1, ha]⟩ : ℝ≥0) =
+      ⟨u.val - a, by linarith [u.property.1]⟩ := NNReal.eq he
   change w ⟨e + u.val - c, _⟩ - _ + _ + _ = w ⟨u.val - a, _⟩ - _ + _ + _
   rw [ht]
 
@@ -239,7 +239,7 @@ private theorem slice_pathLength_scale {m : ℕ} {b : ℝ≥0}
       · simpa only [Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_last] using
           (show (b : ℝ) ∈ Icc (0 : ℝ) (b : ℝ) from ⟨b.coe_nonneg, le_rfl⟩)
       · simpa only [Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_castSucc] using
-          (show t.val k ∈ Icc (0 : ℝ) (b : ℝ) from ⟨t.2.1.1 k, t.2.1.2 k⟩)
+          (show t.val k ∈ Icc (0 : ℝ) (b : ℝ) from ⟨t.property.1.1 k, t.property.1.2 k⟩)
   have he (i : Fin (m + 1)) (x : ℝ) (hx : x ∈ Icc (0 : ℝ) (b : ℝ)) :
       airySlicePassageRows z i x = c * B i x + d i := by
     change z i.rev (projIcc (0 : ℝ) (b : ℝ) b.coe_nonneg x) = _
@@ -331,11 +331,11 @@ private theorem wiener_slice_allJumpsInterior (m : ℕ) (b : ℝ≥0) (hb : 0 < 
       (fun i => Real.sqrt 2 * (w i.rev).1 0) (by
         intro i r
         simp only [Z, S, brownianSegment, ContinuousMap.coe_mk, B, G, glueBrownianHalves,
-          Real.toNNReal_of_nonpos (neg_nonpos.mpr r.2.1)]
-        have hr : Real.toNNReal r.val = ⟨r.val, r.2.1⟩ :=
-          NNReal.eq (Real.coe_toNNReal _ r.2.1)
+          Real.toNNReal_of_nonpos (neg_nonpos.mpr r.property.1)]
+        have hr : Real.toNNReal r.val = ⟨r.val, r.property.1⟩ :=
+          NNReal.eq (Real.coe_toNNReal _ r.property.1)
         rw [hr]
-        change 0 + Real.sqrt 2 * (w i.rev).1 ⟨r.val, r.2.1⟩ = _
+        change 0 + Real.sqrt 2 * (w i.rev).1 ⟨r.val, r.property.1⟩ = _
         ring) v
   have hu := ht u
   rw [he u, he t] at hu

@@ -97,7 +97,7 @@ requested rank is absent or the physical window is unordered. DOV E:pi-tt and L:
 noncomputable def sheetMelonJumpReadout (n : ℕ) (w : Fin (n + 1) → NonnegativePath)
     (a : SheetJumpIndex) : ℝ := by
   let j := a.1
-  let x : ℝ := a.2.1.1
+  let x : ℝ := a.2.1.val
   let y : ℝ := a.2.2
   let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
   have hx : 0 < x := by dsimp [x]; exact_mod_cast a.2.1.property
@@ -114,14 +114,14 @@ either physical window is unordered. DOV L:sheet-lem. -/
 noncomputable def sheetMelonMeetingReadout (n : ℕ)
     (w : Fin (n + 1) → NonnegativePath) (a : SheetMeetingIndex) : Bool := by
   classical
-  let x : ℝ := (a.1.1 : ℚ)
-  let y : ℝ := (a.1.2.1 : ℚ)
-  let z : ℝ := (a.1.2.2.1 : ℚ)
-  let m : ℕ := a.1.2.2.2
+  let x : ℝ := (a.val.1 : ℚ)
+  let y : ℝ := (a.val.2.1 : ℚ)
+  let z : ℝ := (a.val.2.2.1 : ℚ)
+  let m : ℕ := a.val.2.2.2
   let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
   have hx : 0 < x := by dsimp [x]; exact_mod_cast a.property.1
   have hmx : (m : ℝ)⁻¹ < x := by
-    have h : (((a.1.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.1.1 : ℝ) := by
+    have h : (((a.val.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.val.1 : ℝ) := by
       exact_mod_cast a.property.2.2.2
     simpa [m, x] using h
   have hl : 0 < x - (m : ℝ)⁻¹ := sub_pos.mpr hmx
@@ -158,21 +158,23 @@ theorem measurable_sheetMelonMeetingReadout (n : ℕ) (a : SheetMeetingIndex) :
   classical
   -- Separate the fixed window guards from the measurable membership test.
   dsimp [sheetMelonMeetingReadout]
-  by_cases hg₁ : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹)
-    ≤ rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.1 : ℝ)
-  · by_cases hg₂ : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹)
-    ≤ rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.2.1 : ℝ)
+  by_cases hg₁ : airySheetPhysicalStart ⟨n + 1,
+      Nat.succ_pos n⟩ ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹)
+    ≤ rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.1 : ℝ)
+  · by_cases hg₂ : airySheetPhysicalStart ⟨n + 1,
+        Nat.succ_pos n⟩ ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹)
+    ≤ rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.2.1 : ℝ)
     · simp only [hg₁, hg₂]
-      have hx : (0 : ℝ) < (a.1.1 : ℝ) := by exact_mod_cast a.property.1
-      have hmQ : (((a.1.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.1.1 : ℝ) := by
+      have hx : (0 : ℝ) < (a.val.1 : ℝ) := by exact_mod_cast a.property.1
+      have hmQ : (((a.val.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.val.1 : ℝ) := by
         exact_mod_cast a.property.2.2.2
-      have hm : (a.1.2.2.2 : ℝ)⁻¹ < (a.1.1 : ℝ) := by simpa using hmQ
+      have hm : (a.val.2.2.2 : ℝ)⁻¹ < (a.val.1 : ℝ) := by simpa using hmQ
       have hleft : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-          ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹) := by
+          ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹) := by
         unfold airySheetPhysicalStart
         exact mul_nonneg (mul_nonneg (by norm_num) (sub_pos.mpr hm).le) (by positivity)
       have hright : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-          ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹) := by
+          ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹) := by
         unfold airySheetPhysicalStart
         positivity
       exact Measurable.ite (measurableSet_sheetMelonMeetingAt _ _ hleft hright)
@@ -204,18 +206,18 @@ theorem eventually_sheetMelonWindow (x y : ℝ) :
 DOV E:pi-tt. -/
 theorem eventually_sheetMelonJumpReadout (a : SheetJumpIndex) :
     ∀ᶠ n : ℕ in atTop, ∃ (hj : a.1 < n)
-      (hg : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ (a.2.1.1 : ℝ) ≤
+      (hg : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ (a.2.1.val : ℝ) ≤
         rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.2.2 : ℝ)),
       ∀ w : Fin (n + 1) → NonnegativePath,
         sheetMelonJumpReadout n w a =
           airySheetClockInverse ⟨n + 1, Nat.succ_pos n⟩
             ((greatestOptimizer (sheetMelonRows w)
-              ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ (a.2.1.1 : ℝ),
+              ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ (a.2.1.val : ℝ),
                 rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.2.2 : ℝ)), hg⟩).val
                   (⟨a.1, hj⟩ : Fin n).rev) := by
   -- Rank availability and window ordering hold eventually.
   filter_upwards [eventually_gt_atTop a.1,
-    eventually_sheetMelonWindow (a.2.1.1 : ℝ) (a.2.2 : ℝ)] with n hj hg
+    eventually_sheetMelonWindow (a.2.1.val : ℝ) (a.2.2 : ℝ)] with n hj hg
   refine ⟨hj, hg, ?_⟩
   intro w
   simp [sheetMelonJumpReadout, sheetMelonJumpAt, hj, hg]
@@ -225,39 +227,39 @@ DOV L:sheet-lem, property 4. -/
 theorem eventually_sheetMelonMeetingReadout (a : SheetMeetingIndex) :
     ∀ᶠ n : ℕ in atTop, ∃
       (hg₁ : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹) ≤
-          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.1 : ℝ))
+        ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹) ≤
+          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.1 : ℝ))
       (hg₂ : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹) ≤
-          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.2.1 : ℝ))
+        ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹) ≤
+          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.2.1 : ℝ))
       (ha : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹))
+        ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹))
       (hb : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹)),
+        ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹)),
       ∀ w : Fin (n + 1) → NonnegativePath,
         sheetMelonMeetingReadout n w a = true ↔
           w ∈ sheetMelonMeetingAt
             ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-              ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹),
-              rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.1 : ℝ)), hg₁⟩
+              ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹),
+              rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.1 : ℝ)), hg₁⟩
             ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-              ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹),
-              rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.2.1 : ℝ)), hg₂⟩ ha hb := by
+              ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹),
+              rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.2.1 : ℝ)), hg₂⟩ ha hb := by
   -- Both windows are eventually ordered.
   filter_upwards [eventually_sheetMelonWindow
-    ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹) (a.1.2.1 : ℝ),
-    eventually_sheetMelonWindow ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹)
-      (a.1.2.2.1 : ℝ)] with n hg₁ hg₂
-  have hx : (0 : ℝ) < (a.1.1 : ℝ) := by exact_mod_cast a.property.1
-  have hm : (((a.1.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.1.1 : ℝ) := by
+    ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹) (a.val.2.1 : ℝ),
+    eventually_sheetMelonWindow ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹)
+      (a.val.2.2.1 : ℝ)] with n hg₁ hg₂
+  have hx : (0 : ℝ) < (a.val.1 : ℝ) := by exact_mod_cast a.property.1
+  have hm : (((a.val.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.val.1 : ℝ) := by
     exact_mod_cast a.property.2.2.2
-  have hm' : (a.1.2.2.2 : ℝ)⁻¹ < (a.1.1 : ℝ) := by simpa using hm
+  have hm' : (a.val.2.2.2 : ℝ)⁻¹ < (a.val.1 : ℝ) := by simpa using hm
   have ha : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-      ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹) := by
+      ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹) := by
     unfold airySheetPhysicalStart
     exact mul_nonneg (mul_nonneg (by norm_num) (sub_pos.mpr hm').le) (by positivity)
   have hb : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-      ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹) := by
+      ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹) := by
     unfold airySheetPhysicalStart
     exact mul_nonneg (mul_nonneg (by norm_num)
       (add_pos_of_pos_of_nonneg hx (by positivity)).le) (by positivity)
@@ -274,9 +276,9 @@ theorem sheetMelonJumpReadout_eq_coupledJumps
     (hwindow : ∀ i m, airySheetPhysicalStart (coupledSize n m) (x i) ≤
       rescaledMelonTime (coupledSize n m) (airySheetSourceEnd y z i))
     (i : Fin 3) (m : ℕ) (a : SheetJumpIndex) (hj : a.1 < n m)
-    (hg : airySheetPhysicalStart (coupledSize n m) (a.2.1.1 : ℝ) ≤
+    (hg : airySheetPhysicalStart (coupledSize n m) (a.2.1.val : ℝ) ≤
       rescaledMelonTime (coupledSize n m) (a.2.2 : ℝ))
-    (heq : (⟨(airySheetPhysicalStart (coupledSize n m) (a.2.1.1 : ℝ),
+    (heq : (⟨(airySheetPhysicalStart (coupledSize n m) (a.2.1.val : ℝ),
       rescaledMelonTime (coupledSize n m) (a.2.2 : ℝ)), hg⟩ : TimeInterval) =
         coupledWindow n x y z hwindow i m)
     (ha : 0 ≤ (coupledWindow n x y z hwindow i m).val.1) :
@@ -286,7 +288,7 @@ theorem sheetMelonJumpReadout_eq_coupledJumps
   -- Select the guarded coordinate and identify its physical window.
   have hread : sheetMelonJumpReadout (n m) (w m) a =
       sheetMelonJumpAt (w m) (coupledWindow n x y z hwindow i m) ha ⟨a.1, hj⟩ := by
-    have hg' : airySheetPhysicalStart ⟨n m + 1, Nat.succ_pos (n m)⟩ (a.2.1.1 : ℝ) ≤
+    have hg' : airySheetPhysicalStart ⟨n m + 1, Nat.succ_pos (n m)⟩ (a.2.1.val : ℝ) ≤
         rescaledMelonTime ⟨n m + 1, Nat.succ_pos (n m)⟩ (a.2.2 : ℝ) := hg
     simp only [sheetMelonJumpReadout, dite_eq_left hj, dite_eq_left hg']
     exact congrArg (fun t : TimeInterval => airySheetClockInverse (coupledSize n m)
@@ -325,9 +327,9 @@ theorem eventually_coupledJumps_meet_of_sheetMelonMeetingReadout
     (hwindow : ∀ i m, airySheetPhysicalStart (coupledSize n m) (x i) ≤
       rescaledMelonTime (coupledSize n m) (airySheetSourceEnd y z i))
     (a : SheetMeetingIndex)
-    (hx₀ : x 0 = (a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹)
-    (hx₂ : x 2 = (a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹)
-    (hy : y = (a.1.2.1 : ℝ)) (hz : z = (a.1.2.2.1 : ℝ)) :
+    (hx₀ : x 0 = (a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹)
+    (hx₂ : x 2 = (a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹)
+    (hy : y = (a.val.2.1 : ℝ)) (hz : z = (a.val.2.2.1 : ℝ)) :
     ∀ᶠ m in atTop, sheetMelonMeetingReadout (n m) (w m) a = true →
       ∃ (R : ℝ) (row : Fin (n m + 1)),
         pathOccupies 0 (Fin.last (n m)) (coupledWindow n x y z hwindow 0 m)
@@ -338,13 +340,13 @@ theorem eventually_coupledJumps_meet_of_sheetMelonMeetingReadout
   filter_upwards [hn.eventually (eventually_sheetMelonMeetingReadout a)] with m hm hread
   obtain ⟨hg₁, hg₂, ha, hb, hmem⟩ := hm
   have hleft : (⟨(airySheetPhysicalStart (coupledSize n m)
-      ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹),
-      rescaledMelonTime (coupledSize n m) (a.1.2.1 : ℝ)), hg₁⟩ : TimeInterval) =
+      ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹),
+      rescaledMelonTime (coupledSize n m) (a.val.2.1 : ℝ)), hg₁⟩ : TimeInterval) =
       coupledWindow n x y z hwindow 0 m :=
     Subtype.ext (by simp [coupledWindow, airySheetSourceEnd, hx₀, hy])
   have hright : (⟨(airySheetPhysicalStart (coupledSize n m)
-      ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹),
-      rescaledMelonTime (coupledSize n m) (a.1.2.2.1 : ℝ)), hg₂⟩ : TimeInterval) =
+      ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹),
+      rescaledMelonTime (coupledSize n m) (a.val.2.2.1 : ℝ)), hg₂⟩ : TimeInterval) =
       coupledWindow n x y z hwindow 2 m :=
     Subtype.ext (by simp [coupledWindow, airySheetSourceEnd, hx₂, hz])
   -- The membership test gives a point shared by these exact two optimizers.

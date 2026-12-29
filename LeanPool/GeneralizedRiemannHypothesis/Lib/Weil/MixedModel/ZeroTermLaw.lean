@@ -55,7 +55,7 @@ lemma exists_hyp_levi_multiplier_nonneg : ∃ g₁ : G E (hypSigns p), 0 ≤ wei
       simp [fromBlocks_smul, ← smul_add, ← det_mul, field, div_nonneg,
         conjTranspose_map (evalInf w) (by tauto),
         (PosSemidef.one.add (posSemidef_conjTranspose_mul_self _)).det_nonneg]
-    · simp only [MulEquiv.toEquiv_eq_coe, star_inv, MulEquiv.coe_toEquiv_symm,
+    · simp only [MulEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe, star_inv, MulEquiv.coe_toEquiv_symm,
         Subgroup.subtype_apply, U.conj_symm_apply_coe, map_mul, map_inv]
       rw [glMultiplier_mul_of_mem _ (inv_mem ?hx) ?hx, glMultiplier_fromBlocks _ _ (.refl _),
         glMultiplier_star_inv_mul]

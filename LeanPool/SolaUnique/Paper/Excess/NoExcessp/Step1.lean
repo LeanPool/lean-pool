@@ -329,7 +329,7 @@ theorem step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →

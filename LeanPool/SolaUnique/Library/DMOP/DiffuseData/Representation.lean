@@ -56,18 +56,18 @@ treats the Jordan parts `ν⁺`, `ν⁻` separately (each is diffuse since `|ν|
 subtracts the two representations.
 
 1. A nonzero dual piece (`DD3_exists_density`). For a finite diffuse `μ ≥ 0` on `Ω`, let
-   `J(u) = ‖u‖ + ∫ Ψ(ũ) dμ` on `W^{1,p}_0(Ω)`, with the softplus penalty `Ψ(s) = log (1 + e^{-s})`
-   (`dd3Pen`) and `ũ` a quasi continuous representative of the zero extension of `u`.
+   `J(u) = ‖u‖ + ∫ Ψ(u~) dμ` on `W^{1,p}_0(Ω)`, with the softplus penalty `Ψ(s) = log (1 + e^{-s})`
+   (`dd3Pen`) and `u~` a quasi continuous representative of the zero extension of `u`.
    `J` is lower semicontinuous (`DD3_lsc`: take a quasi-everywhere convergent subsequence,
    integration against diffuse measures makes it `μ`-a.e., then Fatou) and finite at `0`
-   (quasi-everywhere uniqueness: `0̃ = 0` q.e.). Ekeland's principle
+   (quasi-everywhere uniqueness: `0~ = 0` q.e.). Ekeland's principle
    (`DD3_ekeland`, proved here; completeness of the Sobolev graph) gives `v` with `J v ≤ J u + ‖u
    - v‖` for all `u`.
    Along `u = v + t w_φ`, `t ↓ 0`, for a smooth test `φ` with class `w_φ` (the representative of
-   `v + t w_φ` is `ṽ + t φ`, `DD3_rep_add` with quasi-everywhere uniqueness and integration
+   `v + t w_φ` is `v~ + t φ`, `DD3_rep_add` with quasi-everywhere uniqueness and integration
    against diffuse measures), dominated convergence of the
-   difference quotients of the `1`-Lipschitz `Ψ` gives `|∫ σ(ṽ) φ dμ| ≤ 2 ‖w_φ‖` with
-   `σ = -Ψ' ∈ (0, 1]` (`DD3_integral_sig_le`). So `σ(ṽ) μ ≤ μ` acts boundedly on smooth tests,
+   difference quotients of the `1`-Lipschitz `Ψ` gives `|∫ σ(v~) φ dμ| ≤ 2 ‖w_φ‖` with
+   `σ = -Ψ' ∈ (0, 1]` (`DD3_integral_sig_le`). So `σ(v~) μ ≤ μ` acts boundedly on smooth tests,
    and it is nonzero whenever `μ` is, since `σ > 0`. This replaces the convex direct method of
    convex minimization route.
 2. The exhaustion (`DD3_exhaustion`). Greedily choose densities `e_k ≤ g_k` with bounded test
@@ -348,7 +348,7 @@ theorem DD3_rep_zero {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   rw [hx]
   rfl
 
-/-- The penalty integral `v ↦ ∫ Ψ(ṽ) dμ` is lower semicontinuous on `W^{1,p}_0(Ω)` for a diffuse
+/-- The penalty integral `v ↦ ∫ Ψ(v~) dμ` is lower semicontinuous on `W^{1,p}_0(Ω)` for a diffuse
 finite `μ` (strong convergence, a quasi-everywhere convergent subsequence, Fatou). -/
 theorem DD3_lsc {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {μ : Measure Ω}
@@ -448,8 +448,8 @@ theorem DD3_integral_sig_le_of {X : Type*} [MeasurableSpace X] {μ : Measure X}
       linarith
   exact le_of_tendsto' hlim hquot
 
-/-- The first variation at an Ekeland point `v` of `J(u) = ‖u‖ + ∫ Ψ(ũ) dμ`: for a smooth test `φ`
-with class `w`, `∫ σ(ṽ) φ dμ ≤ 2 ‖w‖`. -/
+/-- The first variation at an Ekeland point `v` of `J(u) = ‖u‖ + ∫ Ψ(u~) dμ`: for a smooth test `φ`
+with class `w`, `∫ σ(v~) φ dμ ≤ 2 ‖w‖`. -/
 theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : ∀ E : Set Ω, MeasurableSet E → IsPolar p (Subtype.val '' E) → μ E = 0)
@@ -497,7 +497,7 @@ theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
 
 /-- Below a finite diffuse measure `μ` on `Ω` lies a measure `h μ` with density `0 < h ≤ 1` and
 bounded action on smooth tests: `|∫ h φ dμ| ≤ 2 ‖w‖` for every test `φ` with class `w`
-(Ekeland's principle for `J(u) = ‖u‖ + ∫ Ψ(ũ) dμ`, then `h = σ(ṽ)`). -/
+(Ekeland's principle for `J(u) = ‖u‖ + ∫ Ψ(u~) dμ`, then `h = σ(v~)`). -/
 theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (μ : Measure Ω) [IsFiniteMeasure μ]
     (hμ : ∀ E : Set Ω, MeasurableSet E → IsPolar p (Subtype.val '' E) → μ E = 0) :

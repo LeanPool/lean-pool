@@ -112,9 +112,9 @@ theorem corSavings_thin_given_cover (F : Measure ℝ≥0) [IsProbabilityMeasure 
     (A : Finset (Edge 1)) (α : Icc (0 : ℝ≥0) 1)
     (w : Vertex 1) (v u : ℝ≥0) (huv : u ≤ v)
     {length heavy cost H : ℝ}
-    (hp : 0 < (α.1 : ℝ) * F.real (Iic u))
-    (htrials : 8 ≤ heavy * ((α.1 : ℝ) * F.real (Iic u)) ^ 2)
-    (hsaving : H ≤ ((v : ℝ) - u) * (heavy * ((α.1 : ℝ) * F.real (Iic u)) / 2)) :
+    (hp : 0 < (α.val : ℝ) * F.real (Iic u))
+    (htrials : 8 ≤ heavy * ((α.val : ℝ) * F.real (Iic u)) ^ 2)
+    (hsaving : H ≤ ((v : ℝ) - u) * (heavy * ((α.val : ℝ) * F.real (Iic u)) / 2)) :
     P (corSavingsPaths w v length heavy cost (↑A)) * (2 : ℝ≥0∞)⁻¹ ≤
       corThinLaw F A α (corFreeEvent 0 w (cost - H)) := by
   let E := corSavingsPaths w v length heavy cost (↑A)
@@ -139,7 +139,7 @@ theorem corSavings_thin_given_cover (F : Measure ℝ≥0) [IsProbabilityMeasure 
     let S := corSavings_heavyEdges v ω γ
     let M := F.prod (corThinSelector α)
     let B : Set (ℝ≥0 × Bool) := Iic u ×ˢ {true}
-    let p : ℝ := (α.1 : ℝ) * F.real (Iic u)
+    let p : ℝ := (α.val : ℝ) * F.real (Iic u)
     let zip := (MeasurableEquiv.arrowProdEquivProdArrow ℝ≥0 Bool (Edge 1)).symm
     let V : Set (Edge 1 → ℝ≥0 × Bool) := {y | (S.card : ℝ) * p / 2 ≤
       ∑ e ∈ S, B.indicator (fun _ => (1 : ℝ)) (y e)}
@@ -183,8 +183,8 @@ theorem corSavings_undo_thinning (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (P : Measure (Config 1)) (hP : IsIIDWeights P F)
     (A : Finset (Edge 1)) (α : Icc (0 : ℝ≥0) 1) (E : Set (Config 1)) (hE : MeasurableSet E)
     {B : ℝ} (h : ENNReal.ofReal (Real.exp (-B)) ≤ corThinLaw F A α E) :
-    ENNReal.ofReal (Real.exp (-(2 * B + A.card * (α.1 : ℝ) ^ 2))) ≤ P E := by
-  let V := (A.card : ℝ) * (α.1 : ℝ) ^ 2
+    ENNReal.ofReal (Real.exp (-(2 * B + A.card * (α.val : ℝ) ^ 2))) ≤ P E := by
+  let V := (A.card : ℝ) * (α.val : ℝ) ^ 2
   have ht := (pow_le_pow_left h 2).trans (corThinLaw_measure_sq_le F P hP A α E hE)
   have he : ENNReal.ofReal (Real.exp (-(2 * B + V))) * ENNReal.ofReal (Real.exp V) =
       ENNReal.ofReal (Real.exp (-B)) ^ 2 := by

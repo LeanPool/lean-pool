@@ -92,9 +92,9 @@ lemma Sense.spectral (hS : Sense S)
     Wave.over L S ≤ C := by
   intro x hx
   obtain ⟨P, hfg, hxP, hPS, hP⟩ := hS.finite_orbit hx
-  refine diagonalize (C := C) (fun i : A => Wave.act L (D i.1)) (fun i => ht _ i.2)
-    (fun i j => (hc i.1 j.1).map _) ?_ (Module.Finite.iff_fg.mp hfg) hPS
-    (fun i => hP _ (hd i.1)) hxP
+  refine diagonalize (C := C) (fun i : A => Wave.act L (D i.val)) (fun i => ht _ i.property)
+    (fun i j => (hc i.val j.val).map _) ?_ (Module.Finite.iff_fg.mp hfg) hPS
+    (fun i => hP _ (hd i.val)) hxP
   intro y hy hay
   by_cases hz : y = 0
   · rw [hz]; exact C.zero_mem

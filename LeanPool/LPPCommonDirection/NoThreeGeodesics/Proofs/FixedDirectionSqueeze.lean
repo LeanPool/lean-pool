@@ -34,17 +34,17 @@ namespace LPP.NoThreeGeodesics
 
 private theorem support_tilts_agree_on_gradient_face
     (μ : Measure ℝ) (g : DifferentiableShape)
-    (hShape : IsShapeFunction μ g.1) {η ξ : Direction}
-    (hη : η ∈ gFace g ξ) (a b : SupportTilt g.1)
-    (ha : SupportsAt g.1 η a.1) (hb : SupportsAt g.1 ξ b.1) : a = b := by
+    (hShape : IsShapeFunction μ g.val) {η ξ : Direction}
+    (hη : η ∈ gFace g ξ) (a b : SupportTilt g.val)
+    (ha : SupportsAt g.val η a.val) (hb : SupportsAt g.val ξ b.val) : a = b := by
   apply Subtype.ext
   calc
-    a.1 = directionTilt g η :=
+    a.val = directionTilt g η :=
       support_tilt_eq_directionTilt g hShape.2.2.1 hShape.2.1 η a ha
     _ = directionTilt g ξ := by
       change shapeGradient g η = shapeGradient g ξ at hη
       simp only [directionTilt, hη]
-    _ = b.1 :=
+    _ = b.val :=
       (support_tilt_eq_directionTilt g hShape.2.2.1 hShape.2.1 ξ b hb).symm
 
 /-- The coupled squeeze gives the Busemann limit along every face-directed sequence on one
@@ -52,15 +52,18 @@ measurable event. Differentiability identifies the two support faces with the gr
 and additivity extends edge limits to all pairs of lattice sites (Theorem 3.4, `eq:buslim`). -/
 theorem fixed_direction_limits_of_coupled_squeeze {μ : Measure ℝ} [IsProbabilityMeasure μ] (hμ :
     NotAPointMass μ) (hAbsoluteMoment : HasAbsoluteMomentAbove μ 2) (g : DifferentiableShape)
-    (hShape : IsShapeFunction μ g.1) (Q : Measure ProcessSample) [IsProbabilityMeasure Q] (Bminus
-    Bplus : SupportTilt g.1 → Lattice → Lattice → ProcessSample → ℝ) (hL hR : Direction →
-    SupportTilt g.1) (leftEndpoint rightEndpoint : Direction → Direction) (hExtreme : ∀ ξ :
-    Direction, SupportsAt g.1 ξ (hL ξ).1 ∧ SupportsAt g.1 ξ (hR ξ).1 ∧ ∀ h : SupportTilt g.1,
-    SupportsAt g.1 ξ h.1 → (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) (hInterval : ∀ ξ η :
-    Direction, η ∈ supportFacesUnion g.1 (hL ξ) (hR ξ) ↔ (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤
-    (rightEndpoint ξ).1.1) (C : Set ProcessSample) (hAddPlus : ∀ s ∈ C, ∀ h : SupportTilt g.1, ∀ x
+    (hShape : IsShapeFunction μ g.val) (Q : Measure ProcessSample) [IsProbabilityMeasure Q] (Bminus
+    Bplus : SupportTilt g.val → Lattice → Lattice → ProcessSample → ℝ) (hL hR : Direction →
+    SupportTilt g.val) (leftEndpoint rightEndpoint : Direction → Direction) (hExtreme : ∀ ξ :
+    Direction, SupportsAt g.val ξ (hL ξ).val ∧ SupportsAt g.val ξ (hR ξ).val ∧
+        ∀ h : SupportTilt g.val,
+    SupportsAt g.val ξ h.val → (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1) (hInterval : ∀ ξ η :
+    Direction, η ∈ supportFacesUnion g.val (hL ξ) (hR ξ) ↔ (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+        η.val.1 ≤
+    (rightEndpoint ξ).val.1) (C : Set ProcessSample) (hAddPlus : ∀ s ∈ C, ∀ h : SupportTilt g.val, ∀
+        x
     y z : Lattice, Bplus h x y s + Bplus h y z s = Bplus h x z s) (hBranchEq : ∀ h : SupportTilt
-    g.1, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ Q E = 1 ∧ ∀ s ∈ E, ∀ x y : Lattice,
+    g.val, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ Q E = 1 ∧ ∀ s ∈ E, ∀ x y : Lattice,
     Bminus h x y s = Bplus h x y s) (hSqueeze : ∀ ξ : Direction, ∃ E : Set ProcessSample,
     MeasurableSet E ∧ E ⊆ C ∧ Q E = 1 ∧ ∀ s ∈ E, ∀ x : Lattice, ∀ i : Fin 2, ∀ v : ℕ → ℕ × ℕ,
     approachesFaceInterval v (leftEndpoint ξ) (rightEndpoint ξ) → ∃ (N : ℕ) (hreach : ∀ n : ℕ, N ≤
@@ -99,7 +102,7 @@ theorem fixed_direction_limits_of_coupled_squeeze {μ : Measure ℝ} [IsProbabil
           Tendsto (fun n => finiteTargetDifference (processEnvironment s) v x y n)
             atTop (𝓝 (Bplus (hR (rightEndpoint (rightEndpoint ξ))) x y s)) := by
   -- Differentiability turns each extreme support contact face into the same gradient face.
-  have hUnionEq (η : Direction) : supportFacesUnion g.1 (hL η) (hR η) = gFace g η := by
+  have hUnionEq (η : Direction) : supportFacesUnion g.val (hL η) (hR η) = gFace g η := by
     have hLeft := Proof.gFace_eq_supportFace μ g hShape η (hL η) (hExtreme η).1
     have hRight := Proof.gFace_eq_supportFace μ g hShape η (hR η) (hExtreme η).2.1
     ext ζ
@@ -107,17 +110,17 @@ theorem fixed_direction_limits_of_coupled_squeeze {μ : Measure ℝ} [IsProbabil
     rw [← hLeft, ← hRight]
     simp
   have hCoupledInterval (η ξ' : Direction) : η ∈ gFace g ξ' ↔
-        (leftEndpoint ξ').1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint ξ').1.1 := by
+        (leftEndpoint ξ').val.1 ≤ η.val.1 ∧ η.val.1 ≤ (rightEndpoint ξ').val.1 := by
     rw [← hUnionEq ξ']
     exact hInterval ξ' η
   have hFaceNonempty (ξ' : Direction) : ξ' ∈ gFace g ξ' := by
     change shapeGradient g ξ' = shapeGradient g ξ'
     rfl
-  have hCoupledBounds (ξ' : Direction) : (leftEndpoint ξ').1.1 ≤ ξ'.1.1 ∧
-        ξ'.1.1 ≤ (rightEndpoint ξ').1.1 := by
-    have hξSupport : ξ' ∈ supportFacesUnion g.1 (hL ξ') (hR ξ') := by
+  have hCoupledBounds (ξ' : Direction) : (leftEndpoint ξ').val.1 ≤ ξ'.val.1 ∧
+        ξ'.val.1 ≤ (rightEndpoint ξ').val.1 := by
+    have hξSupport : ξ' ∈ supportFacesUnion g.val (hL ξ') (hR ξ') := by
       apply Or.inl
-      change SupportsAt g.1 ξ' (hL ξ').1
+      change SupportsAt g.val ξ' (hL ξ').val
       exact (hExtreme ξ').1
     exact (hInterval ξ' ξ').mp hξSupport
   have hEndpointFace (ξ' : Direction) :
@@ -219,10 +222,10 @@ theorem fixed_direction_limits_of_coupled_squeeze {μ : Measure ℝ} [IsProbabil
       let natField : ℕ → Lattice → Lattice → ℝ := fun n a b =>
         lastPassage (processEnvironment s) a (natDisplacement a (latticeEndpoint (targets n))) -
           lastPassage (processEnvironment s) b (natDisplacement b (latticeEndpoint (targets n)))
-      have hTailNat : Tendsto (fun n : {k : ℕ // N ≤ k} => natField n.1 z (z + finiteEdgeStep i))
+      have hTailNat : Tendsto (fun n : {k : ℕ // N ≤ k} => natField n.val z (z + finiteEdgeStep i))
           atTop (𝓝 (Bplus (hR (rightEndpoint (rightEndpoint ξ))) z
             (z + finiteEdgeStep i) s)) := by
-        have hFunEq : (fun n : {k : ℕ // N ≤ k} => natField n.1 z (z + finiteEdgeStep i)) =
+        have hFunEq : (fun n : {k : ℕ // N ≤ k} => natField n.val z (z + finiteEdgeStep i)) =
               passageDifferenceOnTail (processEnvironment s) z i targets N hreach := by
           funext n
           rfl

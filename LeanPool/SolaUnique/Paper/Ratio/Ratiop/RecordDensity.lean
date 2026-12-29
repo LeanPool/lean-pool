@@ -89,7 +89,7 @@ private theorem singular
     intro K hK
     have hc : IsCompact ((Subtype.val : Q' → Fin n → ℝ) '' K) :=
       hK.image continuous_subtypeVal
-    have hs : Subtype.val '' K ⊆ (Q' : Set (Fin n → ℝ)) := by rintro _ ⟨z, _, rfl⟩; exact z.2
+    have hs : Subtype.val '' K ⊆ (Q' : Set (Fin n → ℝ)) := by rintro _ ⟨z, _, rfl⟩; exact z.property
     have h₁ := integrableOn_of_isCompact hi.2.2.1 hc hs
     have h₂ := integrableOn_of_isCompact hi.2.1 hc hs
     unfold ρ energyMeasure
@@ -121,7 +121,7 @@ private theorem j_bound (hp : 2 < p) (t : unitInterval) :
     ratioJ p hp (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval) t ≤ 1 := by
   let h := (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)
   have h1 : |(t : ℝ) - h| ≤ 1 := abs_le.mpr
-    ⟨by linarith [t.2.1, h.2.2], by linarith [t.2.2, h.2.1]⟩
+    ⟨by linarith [t.property.1, h.property.2], by linarith [t.property.2, h.property.1]⟩
   have h2 (a : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) (g : ℝ) (hg : |g| ≤ |(t : ℝ) - h|) :
       a ^ (p - 1) * g ≤ a := by
     exact (mul_le_of_le_one_right (Real.rpow_nonneg ha _)
@@ -130,7 +130,7 @@ private theorem j_bound (hp : 2 < p) (t : unitInterval) :
         · rw [Real.zero_rpow (by linarith : p - 1 ≠ 0)]
         simpa using Real.rpow_le_rpow_of_exponent_ge ha ha' (by linarith : 1 ≤ p - 1))
   have hg := h2 t t.property.1 t.property.2 _ (lem_jc p hp h t).1.1
-  have hh := h2 (1 - (t : ℝ)) (sub_nonneg.mpr t.2.2) (sub_le_self _ t.2.1) _
+  have hh := h2 (1 - (t : ℝ)) (sub_nonneg.mpr t.property.2) (sub_le_self _ t.property.1) _
     (lem_jc p hp h t).1.2
   exact (add_le_add hg hh).trans (by linarith)
 
@@ -232,7 +232,7 @@ theorem record_density (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : �
             (ha : {y | len (y - (x : Fin n → ℝ)) ≤ 3 * R} ⊆ (Q : Set (Fin n → ℝ))),
             {y | len (y - (x : Fin n → ℝ)) ≤ 26 * R} ⊆ (Q' : Set (Fin n → ℝ)) ∧
             let records := {k | IsRecordRadius Q m p hp hpn
-              ⟨x, hset.closure_subset (subset_closure x.2)⟩ R hR ha κ hκ θ hθ hθ' k}
+              ⟨x, hset.closure_subset (subset_closure x.property)⟩ R hR ha κ hκ θ hθ hθ' k}
             records.Infinite ∧
             ∀ᶠ k in atTop ⊓ 𝓟 records,
               RecordEstimates μ x (θ ^ k * R) q κ θ (C q) b H₁ H₂ := by
@@ -252,7 +252,7 @@ theorem record_density (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : �
       exact hset.compact_closure
     apply lt_of_le_of_lt (measure_mono _) hK.measure_lt_top
     rintro _ ⟨x, _, rfl⟩
-    exact subset_closure x.2
+    exact subset_closure x.property
   obtain ⟨hρ, hac, hs⟩ := singular hset hAE hm hpol
   obtain ⟨hσ, f, hf, hbnd, he, hd⟩ := densities hp hs hub
   refine ⟨hρ, hac, hs, hσ, f, hf, hbnd, he, ?_⟩

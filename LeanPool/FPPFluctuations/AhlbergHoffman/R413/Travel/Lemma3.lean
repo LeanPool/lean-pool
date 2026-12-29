@@ -41,7 +41,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm}
 within
 distance `ρ` of the segment `[p, q]`. -/
 def tubeEvent (μ : PlaneNorm) (c ρ : ℝ) (p q : ℤ × ℤ) : Set Config :=
-  {ω | ∃ w : grid.Walk p q, (walkCost ω w : ℝ) ≤ μ.1 (toPlane q - toPlane p) + c ∧
+  {ω | ∃ w : grid.Walk p q, (walkCost ω w : ℝ) ≤ μ.val (toPlane q - toPlane p) + c ∧
     ∀ x ∈ w.support, Metric.infDist (toPlane x) (segment ℝ (toPlane p) (toPlane q)) ≤ ρ}
 
 theorem toPlane_sub (x y : ℤ × ℤ) : toPlane (x - y) = toPlane x - toPlane y := by
@@ -144,8 +144,8 @@ theorem lemma3 {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights
     (hε : 0 < ε) :
     ∃ s₀ : ℝ, ∀ s ≥ s₀, ∀ p q : ℤ × ℤ, ‖toPlane q - toPlane p‖ ≤ D * s →
       P (tubeEvent μ (η * s) (δ * s) p q)ᶜ ≤ ε := by
-  obtain ⟨c, hc, hcμ⟩ := exists_pos_mul_norm_le μ.2
-  obtain ⟨β, hβ0, hβ⟩ := exists_le_mul_norm μ.1
+  obtain ⟨c, hc, hcμ⟩ := exists_pos_mul_norm_le μ.property
+  obtain ⟨β, hβ0, hβ⟩ := exists_le_mul_norm μ.val
   -- the number of pieces
   obtain ⟨B, hB⟩ := exists_nat_gt (16 * β * D / (c * δ) + 1)
   have hB1 : 1 ≤ B := by
@@ -207,7 +207,7 @@ theorem lemma3 {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights
   simp only [hGdef, mem_iInter, Finset.mem_range, mem_preimage] at hω
   -- each piece
   have hpiece : ∀ i < B, ∃ w : grid.Walk (v i) (v (i + 1)),
-      (walkCost ω w : ℝ) ≤ μ.1 (toPlane q - toPlane p) / B + 4 * β + η' * s + 1 ∧
+      (walkCost ω w : ℝ) ≤ μ.val (toPlane q - toPlane p) / B + 4 * β + η' * s + 1 ∧
       ∀ x ∈ w.support, Metric.infDist (toPlane x) (segment ℝ (toPlane p) (toPlane q)) ≤ δ * s := by
     intro i hi
     obtain ⟨hup, hlow⟩ := hω i hi
@@ -235,19 +235,19 @@ theorem lemma3 {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights
       have : ‖toPlane q - toPlane p‖ / B ≤ D / B * s := by
         rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hBpos]; exact hpq
       rw [hC]; nlinarith
-    have hμd : μ.1 (toPlane d) ≤ μ.1 (toPlane q - toPlane p) / B + 4 * β := by
+    have hμd : μ.val (toPlane d) ≤ μ.val (toPlane q - toPlane p) / B + 4 * β := by
       have e : toPlane d = (1 / B : ℝ) • (toPlane q - toPlane p) +
           ((toPlane (v (i + 1)) - subdivR B p q (i + 1)) - (toPlane (v i) - subdivR B p q i)) := by
         rw [hd, toPlane_sub, ← subdivR_succ_sub]; abel
       rw [e]
       have h1 := norm_subdiv_sub_le B p q (i + 1)
       have h2 := norm_subdiv_sub_le B p q i
-      calc μ.1 ((1 / B : ℝ) • (toPlane q - toPlane p) +
+      calc μ.val ((1 / B : ℝ) • (toPlane q - toPlane p) +
             ((toPlane (v (i + 1)) - subdivR B p q (i + 1)) - (toPlane (v i) - subdivR B p q i)))
-          ≤ μ.1 ((1 / B : ℝ) • (toPlane q - toPlane p)) +
-              μ.1 ((toPlane (v (i + 1)) - subdivR B p q (i + 1)) -
+          ≤ μ.val ((1 / B : ℝ) • (toPlane q - toPlane p)) +
+              μ.val ((toPlane (v (i + 1)) - subdivR B p q (i + 1)) -
                 (toPlane (v i) - subdivR B p q i)) := map_add_le_add _ _ _
-        _ ≤ μ.1 (toPlane q - toPlane p) / B + β * (2 + 2) := by
+        _ ≤ μ.val (toPlane q - toPlane p) / B + β * (2 + 2) := by
             rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (by positivity), one_div,
               inv_mul_eq_div]
             have := hβ ((toPlane (v (i + 1)) - subdivR B p q (i + 1)) -
@@ -258,7 +258,7 @@ theorem lemma3 {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights
         _ = _ := by ring
     -- a near-geodesic between consecutive points
     obtain ⟨w, hw⟩ := exists_walk_lt ω (v i) (v (i + 1))
-    have hT : (passageTime ω (v i) (v (i + 1)) : ℝ) ≤ μ.1 (toPlane d) + η' * s := by
+    have hT : (passageTime ω (v i) (v (i + 1)) : ℝ) ≤ μ.val (toPlane d) + η' * s := by
       have := hup d hdC
       rwa [passageTime_shift, hdd] at this
     refine ⟨w, by linarith, fun x hx => ?_⟩
@@ -267,7 +267,7 @@ theorem lemma3 {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights
       refine norm_sub_lt_of_walkCost_lt (ω := ω) w (κ := κ * s) (fun y hy => ?_) ?_ hx
       · have := hlow (y - v i) (by rwa [toPlane_sub])
         rwa [passageTime_shift, sub_add_cancel] at this
-      · have h1 : μ.1 (toPlane d) ≤ β * ‖toPlane d‖ := hβ _
+      · have h1 : μ.val (toPlane d) ≤ β * ‖toPlane d‖ := hβ _
         have h2 : β * ‖toPlane d‖ ≤ β * (D / B * s + 4) := by
           gcongr
           have : ‖toPlane q - toPlane p‖ / B ≤ D / B * s := by
@@ -287,7 +287,7 @@ theorem lemma3 {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights
       _ ≤ δ * s := by rw [hρ]; linarith
   -- concatenation
   have hcat : ∀ k ≤ B, ∃ w : grid.Walk p (v k),
-      (walkCost ω w : ℝ) ≤ k * (μ.1 (toPlane q - toPlane p) / B + 4 * β + η' * s + 1) ∧
+      (walkCost ω w : ℝ) ≤ k * (μ.val (toPlane q - toPlane p) / B + 4 * β + η' * s + 1) ∧
       ∀ x ∈ w.support, Metric.infDist (toPlane x) (segment ℝ (toPlane p) (toPlane q)) ≤ δ * s := by
     intro k
     induction k with
@@ -312,8 +312,8 @@ theorem lemma3 {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights
   obtain ⟨W, hW1, hW2⟩ := hcat B le_rfl
   refine ⟨W.copy rfl (subdiv_last hB1 p q), ?_, ?_⟩
   · rw [Glue.walkCost_copy]
-    have h1 : (B : ℝ) * (μ.1 (toPlane q - toPlane p) / B + 4 * β + η' * s + 1) =
-        μ.1 (toPlane q - toPlane p) + (4 * B * β + B) + B * η' * s := by
+    have h1 : (B : ℝ) * (μ.val (toPlane q - toPlane p) / B + 4 * β + η' * s + 1) =
+        μ.val (toPlane q - toPlane p) + (4 * B * β + B) + B * η' * s := by
       field_simp
       ring
     have h2 : (B : ℝ) * η' ≤ η / 2 := by

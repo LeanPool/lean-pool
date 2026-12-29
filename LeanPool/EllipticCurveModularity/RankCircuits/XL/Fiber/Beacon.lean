@@ -51,8 +51,8 @@ lemma staff_cost (A : Page q) (pos : 1 ≤ A.n) :
 
 variable {A : Page q}
 
-lemma staff_iff (i : A.Fleet 0) : i ∈ A.staff ↔ i.reel.1 ∈ flag q A.n := by
-  change i.1 ∈ GL2.borel _ ↔ _
+lemma staff_iff (i : A.Fleet 0) : i ∈ A.staff ↔ i.reel.val ∈ flag q A.n := by
+  change i.val ∈ GL2.borel _ ↔ _
   rw [← i.res]
   rfl
 

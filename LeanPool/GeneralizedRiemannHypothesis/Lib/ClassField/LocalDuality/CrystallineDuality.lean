@@ -48,7 +48,7 @@ lemma exists_perfect_pairing : ∃ f : Dual _ R, Bijective ((restrictScalarsₗ 
   have t : D ≃ₗ[R] R := .ofFinrankEq _ _ (by
     simpa [finrank_linearMap, finrank_pos.ne', D] using finrank_mul_finrank ℤ_[ℓ] R D)
   by refine ⟨applyₗ (1 : R) ∘ₗ ↑t.symm.toLinearMap,
-      Equiv.bijective ⟨_, (t.1 ∘ₗ ⟨⟨fun x ↦ · ∘ₗ smulRight id
+      Equiv.bijective ⟨_, (t.toLinearMap ∘ₗ ⟨⟨fun x ↦ · ∘ₗ smulRight id
     x, ?_⟩, ?_⟩), ?_, ?_⟩⟩ <;> intro <;> simp [e, smul_smul, mul_comm, D, -smul_eq_mul, ←
     t.eq_symm_apply, ext_iff]
 
@@ -200,7 +200,8 @@ lemma IsPotCrys.relIndex_dvd_of_orthogonal [IsTopologicalGroup Γ]
   refine (card_mul_card_le_of_orthogonal (J := isLocalGalois_localFieldOf (j :=
     J.toGp) hU) (Q.subgroupOf U) (by simp [of_finite ⟨_, J.isOpen_range.out⟩,
     isUniformiser_ell.card_quot isLocalGalois_padic 1, residueCard_padic]; rfl) ⟨‹_›, by
-    rw [pow_mul, ← c]; simp, (by simpa using! w ·), fun _ ↦ by simp⟩ (p _ ·.2) · · · |>.trans_eq ?_)
+    rw [pow_mul, ← c]; simp, (by simpa using! w ·), fun _ ↦ by
+        simp⟩ (p _ ·.property) · · · |>.trans_eq ?_)
   erw [← index_ker, ker_reducedCocycle, ← index_ker, ker_reducedCocycle, mul_comm,
     index_mul_index_dual (L := ⟨_, _⟩) (L' := ⟨_, _⟩) (t.comp U.subtype) (t'.comp _) _ (B ·), c]
 

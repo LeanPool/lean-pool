@@ -68,7 +68,7 @@ theorem exists_additiveTriple_layer_basis {ι α β : Type*}
   classical
   let q := (a.prod (b.prod b)).map (F.additiveTripleLayerEquiv i c n)
   have hzero (k : ι) : RationalHeightLE (e.repr 0 k) H := by
-    simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+    simpa only [map_zero, zero_apply] using rationalHeightLE_zero hH
   have hq (j : α ⊕ (β ⊕ β)) (k : ι) :
       RationalHeightLE (e.repr (q j).val.1 k) H ∧
         RationalHeightLE (e.repr (q j).val.2.1 k) H ∧

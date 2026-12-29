@@ -41,7 +41,7 @@ theorem exists_calibration {P : Measure Config} [IsProbabilityMeasure P]
     {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF : IsIIDWeights P F)
     (hmin : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
     {μ : PlaneNorm} (hμ : IsShapeNorm P μ)
-    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x) :
+    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x) :
     ∃ B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ, IsCalibration P h B := by
   obtain ⟨ν, henv, hstat, hident, hmean⟩ := exists_stationary_calibration hPF hmin hμ h hdom
   let Q : Measure State := ν

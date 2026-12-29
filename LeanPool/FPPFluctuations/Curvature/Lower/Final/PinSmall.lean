@@ -41,7 +41,7 @@ theorem pin_small_of_useful_of_inputs
           ∃ c : ℝ, 0 < c ∧ ∃ H₀ ε : ℝ, 0 < H₀ ∧ 0 < ε ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
           ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
             (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-            |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+            |p| ≤ μ.val (pt2 0 1) - 2 * κ →
             (∀ y : ℝ, |y - a₀| ≤ 3 * l →
               |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
             H₀ ≤ H → H ≤ ε * l →
@@ -56,7 +56,7 @@ theorem pin_small_of_useful_of_inputs
     ∃ c : ℝ, 0 < c ∧ ∃ H₀ ε : ℝ, 0 < H₀ ∧ 0 < ε ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
         (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-        |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |p| ≤ μ.val (pt2 0 1) - 2 * κ →
         (∀ y : ℝ, |y - a₀| ≤ 3 * l →
           |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
         H₀ ≤ H → H ≤ ε * l →

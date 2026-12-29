@@ -134,7 +134,7 @@ theorem pullBack : Tun.PullBack := by
   have hTh : ∀ θ ∈ A4 n t t', ∀ i : ℕ, ∀ u, 0 < u → Mm (Rb c₁ (2 ^ i * θ) u) = Rb c₂ (2 ^ i * θ)
       u := fun θ hθ i u hu => ray _ ⟨i, by
     rcases hθ with rfl | rfl | rfl | rfl <;> simp⟩ u hu
-  obtain ⟨H₀, ⟨κ, hκ⟩, a1, a2, ⟨δ, hδ, a3⟩, a4⟩ := exists_H0 A₁ A₂ y.2 hM hδ₀ far hTh
+  obtain ⟨H₀, ⟨κ, hκ⟩, a1, a2, ⟨δ, hδ, a3⟩, a4⟩ := exists_H0 A₁ A₂ y.property hM hδ₀ far hTh
   -- the orbit of the little set
   have horb : ∀ z ∈ K₁, ∀ j, (f c₁)^[j] z ∈ Zc c₁ n y₁ y₁' t t' := fun z hz j => by
     have h1 : ∀ q, ((f c₁)^[n])^[q] z ∈ K₁ := fun q => by

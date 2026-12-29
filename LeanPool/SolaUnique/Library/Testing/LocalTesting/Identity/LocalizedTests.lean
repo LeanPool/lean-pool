@@ -222,9 +222,9 @@ theorem KT3_zeroExt {n : ℕ} {O : TopologicalSpace.Opens (Fin n → ℝ)} {g : 
   have hK₀ : IsCompact K₀ := hgc.isCompact.image continuous_subtypeVal
   have hK₀O : K₀ ⊆ (O : Set (Fin n → ℝ)) := by
     rintro _ ⟨x, -, rfl⟩
-    exact x.2
+    exact x.property
   set ge : (Fin n → ℝ) → ℝ := fun y => if h : y ∈ (O : Set (Fin n → ℝ)) then g ⟨y, h⟩ else 0
-  have hgf : ∀ x : O, ge x = g x := fun x => dite_eq_left x.2
+  have hgf : ∀ x : O, ge x = g x := fun x => dite_eq_left x.property
   have hgK : ∀ y, y ∉ K₀ → ge y = 0 := by
     intro y hy
     simp only [ge]
@@ -339,7 +339,7 @@ theorem KT3_abs_sub_le_of_smooth {n : ℕ} {Q O : TopologicalSpace.Opens (Fin n 
   obtain ⟨K, hK, hKO, hgec, hge0⟩ := KT3_zeroExt hg'c hg'cs
   set ge : (Fin n → ℝ) → ℝ := fun y => if h : y ∈ (O : Set (Fin n → ℝ)) then g' ⟨y, h⟩ else 0
     with hge
-  have hgeO : ∀ y : O, ge y = g' y := fun y => dite_eq_left y.2
+  have hgeO : ∀ y : O, ge y = g' y := fun y => dite_eq_left y.property
   obtain ⟨φ, hφ, hφc, hφO, hφg⟩ := PLaplace.M1_exists_smooth_approx O.isOpen hK hKO hgec hge0 hδ
   have hφB : ∀ x, |φ x| ≤ B + δ := by
     intro x

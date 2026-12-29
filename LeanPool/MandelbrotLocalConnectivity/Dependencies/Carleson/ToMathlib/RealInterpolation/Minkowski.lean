@@ -914,7 +914,7 @@ lemma weaktype_estimate {C₀ : ℝ≥0} {p : ℝ≥0∞} {q : ℝ≥0∞} {f : 
         eLpNorm f p μ ^ q.toReal * (t ^ (-q.toReal)) := by
   by_cases ht' : t = ⊤
   · simp [ht']
-  have wt_est := (h₀T f hf).2 -- the weaktype estimate
+  have wt_est := (h₀T f hf.eLpNorm_lt_top).2 -- the weaktype estimate
   have q_pos : 0 < q.toReal := toReal_pos hq.ne' hq'.ne_top
   have tq_pos : 0 < t ^ q.toReal := ENNReal.rpow_pos_of_nonneg ht q_pos.le
   simp only [wnorm, wnorm', hq'.ne_top, ↓reduceIte, iSup_le_iff] at wt_est
@@ -928,7 +928,7 @@ lemma weaktype_estimate_top {C : ℝ≥0} {p : ℝ≥0∞} {q : ℝ≥0∞}
     (hq' : q = ⊤) {f : α → ε₁} (hf : MemLp f p μ)
     (hT : HasWeakType T p q μ ν C) (ht : C * eLpNorm f p μ ≤ t) :
     distribution (T f) t ν = 0 := by
-  have wt_est := (hT f hf).2
+  have wt_est := (hT f hf.eLpNorm_lt_top).2
   unfold wnorm at wt_est
   split_ifs at wt_est
   apply nonpos_iff_eq_zero.mp
@@ -981,13 +981,13 @@ lemma weaktype_aux₀ {f : α → ε₁} {T : (α → ε₁) → (α' → ε₂)
     (eLpNorm_eq_zero_iff hp.ne').mp ((eLpNorm_eNorm f hf).trans hF)
   have hf₁ : MemLp f p₀ μ :=
     (MemLp.zero (ε := ℝ) (p := p₀)).of_le_eNorm hf (hf₀.mono fun x hx ↦ by simpa using hx)
-  have := (h₀T f hf₁).2
+  have := (h₀T f hf₁.eLpNorm_lt_top).2
   rw [hf₂, mul_zero] at this
   have wnorm_0 : wnorm (T f) q₀ ν = 0 := nonpos_iff_eq_zero.mp this
   have : (fun y ↦ ‖(T f) y‖ₑ) =ᵐ[ν] 0 := (wnorm_eq_zero_iff hq₀.ne').mp wnorm_0
   have h1 : eLpNorm (fun y ↦ ‖(T f) y‖ₑ) q ν = 0 := eLpNorm_zero_of_ae_zero this
   have hm : AEStronglyMeasurable (fun y ↦ ‖(T f) y‖ₑ) ν := ⟨0, stronglyMeasurable_zero, this⟩
-  simpa [eLpNorm, eLpNorm', eLpNormEssSup, hm, (h₀T f hf₁).1] using h1
+  simpa [eLpNorm, eLpNorm', eLpNormEssSup, hm, (h₀T f hf₁.eLpNorm_lt_top).1] using h1
 
 variable {E₁' E₂' : Type*} [TopologicalSpace E₁'] [ESeminormedAddMonoid E₁']
   {T : (α → E₁) → (α' → E₂)} {T' : (α → E₁') → (α' → E₂')}
@@ -1019,7 +1019,7 @@ lemma weaktype_estimate_trunc_top_top {a : ℝ≥0∞} {C₁ : ℝ≥0}
   · simp [ht]
   rw [ha]
   have obs : MemLp (trunc f (t / C₁)) p₁ μ := trunc_Lp_Lq_higher ⟨hp, hp₁p⟩ hf (by finiteness)
-  have wt_est := (h₁T (trunc f (t / C₁)) obs).2
+  have wt_est := (h₁T (trunc f (t / C₁)) obs.eLpNorm_lt_top).2
   simp only [wnorm, eLpNorm, hq₁, ↓reduceIte, hp₁, top_ne_zero, obs.aestronglyMeasurable] at wt_est
   apply nonpos_iff_eq_zero.mp
   have ineq : eLpNormEssSup (T' (trunc f (t / C₁))) ν ≤ t := calc
@@ -1071,7 +1071,7 @@ lemma weaktype_estimate_truncCompl_top {C₀ : ℝ≥0} (hC₀ : 0 < C₀) {p p�
     have d_ne_top : d ≠ ⊤ := hdeq ▸ (by finiteness)
     have a_pos : 0 < a := ha ▸ ENNReal.rpow_pos (ENNReal.div_pos ht.ne' d_ne_top) (by finiteness)
     have obs : MemLp (truncCompl f a) p₀ μ := truncCompl_Lp_Lq_lower hp ⟨hp₀, hp₀p.le⟩ a_pos hf
-    have wt_est := (h₀T (truncCompl f a) obs).2
+    have wt_est := (h₀T (truncCompl f a) obs.eLpNorm_lt_top).2
     unfold wnorm at wt_est
     split_ifs at wt_est
     have snorm_est : eLpNormEssSup (T' (truncCompl f a)) ν ≤ t := by
@@ -1118,7 +1118,7 @@ lemma weaktype_estimate_trunc_top {C₁ : ℝ≥0} (hC₁ : 0 < C₁) {p p₁ q�
     · exact ENNReal.div_ne_zero.mpr ⟨ht.ne', hdeq ▸ by finiteness⟩
     finiteness
   have obs : MemLp (trunc f a) p₁ μ := trunc_Lp_Lq_higher ⟨hp, hp₁p.le⟩ hf ha'
-  have wt_est := (h₁T (trunc f a) obs).2
+  have wt_est := (h₁T (trunc f a) obs.eLpNorm_lt_top).2
   unfold wnorm at wt_est
   split_ifs at wt_est
   have hp₁' : p₁.toReal ≠ 0 := (toReal_pos (hp.trans hp₁p).ne' hp₁.ne_top).ne'

@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Algebra.AffineMonoid.UniqueSums
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.GaloisRep.Main.HeckeOperatorOfFunction
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.PadicHodge.Characters.LocalCharacters
 
@@ -135,7 +136,7 @@ private lemma indices_eq_of_conjugate_diagonal (Q : GL N k) (a b : N)
 kill r at most Frobenii y. If polynomials vanishing at Q·r(g) near 1 vanish at diag(T^κ)Q over
 k[T,T⁻¹], with n free integers among the κ_a, then N = n and P_y = charpoly at most Frobenii. -/
 lemma rank_eq_and_charpoly_eq [NeZero n] {E} [Field E] [NumberField E] [Algebra E Ω]
-  (r : Gal(Ω/E) →* GL N K) (c : Continuous r) (d : ∀ v, diagonal v ∈ span K (.range (r · |>.1)))
+  (r : Gal(Ω/E) →* GL N K) (c : Continuous r) (d : ∀ v, diagonal v ∈ span K (.range (r · |>.val)))
   {P : _ → K[X]} (h₁ : ∀ᶠ y in mostFrobenii E, (P y).aeval (r y.frob).val = 0 ∧
   (P y).IsMonicOfDegree n) (Q : GL N k) κ (he : FreeInts e) (l : ∀ i, e i ∈ Set.range κ) (t : ∀ h :
   MvPolynomial _ k, (∀ᶠ g in nhds 1, h.aeval (Q.val * (r g).val.map (algebraMap ..)).uncurry = 0) →
@@ -230,7 +231,9 @@ noncomputable def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K�
   convert ← prod_fiberwise (RingHom.comp · (algebraMap ..)) _ with s
   · let := s.toAlgebra
     erw [Algebra.norm_eq_prod_embeddings, ← Finset.prod_zpow]
-    apply prod_equiv (.mk (⟨_, RingHom.congr_fun ·.2⟩) (⟨_, ·.comp_algebraMap⟩)); aesop⟩
+    apply prod_equiv (.mk
+      (fun h ↦ { toRingHom := h.val, commutes' := RingHom.congr_fun h.property })
+      (⟨_, ·.comp_algebraMap⟩)); aesop⟩
 
 @[fun_prop] lemma continuous_cycCharIn : Continuous (cycCharIn (Γ := Gal(Ω/E)) (PadicAlgCl ℓ) Ω
   ℓ) := (continuous_algebraMap ..).units_map.comp (continuous_cycChar ℓ)
@@ -253,7 +256,7 @@ lemma exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHeckeChar E) 
     _root_.zpow_mul, ← Complex.ofReal_pow, field] ▸ (avatarCompatAt_of_type_eq_zero θ
     (by aesop)).sphericalClause_of_unramified (fun _ ↦ by aesop) hA
   refine (local_clauses_twist A (μ := ν) (by tauto)).2.elim fun T ⟨U, V⟩ ↦ (h hA).imp (T · ⟨by
-    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.val, x.2.tate_twist d ?_⟩)
+    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.1, x.2.tate_twist d ?_⟩)
     (.imp (U · fun l γ τ t u ↦ (jump_twist_cyclotomicGp (-d) ?_).subst
     (.trans (by simp [Multiset.count_singleton, θ, IsHeckeOfType.toAlgebraic, ← eq_sub_iff_add_eq])
     (b t _))) fun h s hs ↦ V (c := ιℓ c) ((h s hs).of_dvd ⟨C _,

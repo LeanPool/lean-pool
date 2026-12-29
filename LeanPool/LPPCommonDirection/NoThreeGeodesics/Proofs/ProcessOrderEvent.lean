@@ -35,11 +35,11 @@ namespace LPP.NoThreeGeodesics
 private theorem exists_dense_direction_in_face
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (q : ℕ → Direction) (hq : DenseRange q)
     (center lower upper : Direction)
     (hLower : lower ∈ gFace g center) (hUpper : upper ∈ gFace g center)
-    (hlt : lower.1.1 < upper.1.1) :
+    (hlt : lower.val.1 < upper.val.1) :
     ∃ n, q n ∈ gFace g center := by
   -- The compact-face interval contains every direction between its members.
   obtain ⟨faceLeft, faceRight, _hCompact, hInterval⟩ :=
@@ -51,10 +51,10 @@ private theorem exists_dense_direction_in_face
     GeodesicGeometry.exists_dense_directions_from_right q hq lower
   have hcoord :=
     ((continuous_fst.comp continuous_subtypeVal).tendsto lower).comp hiLim
-  obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 upper.1.1 hlt).exists
+  obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 upper.val.1 hlt).exists
   have hBounds :
-      (faceLeft center).1.1 ≤ (q (i n)).1.1 ∧
-        (q (i n)).1.1 ≤ (faceRight center).1.1 := by
+      (faceLeft center).val.1 ≤ (q (i n)).val.1 ∧
+        (q (i n)).val.1 ≤ (faceRight center).val.1 := by
     exact ⟨le_trans hLowerBounds.1 (le_of_lt (hiSide n)),
       le_trans (le_of_lt hn) hUpperBounds.2⟩
   exact ⟨i n, (hInterval center (q (i n))).mpr hBounds⟩
@@ -67,7 +67,7 @@ throughout each nondegenerate face.
 theorem exists_process_order_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment,
       MeasurableSet E ∧ weightLaw μ E = 1 ∧
@@ -76,7 +76,7 @@ theorem exists_process_order_event
       E ⊆ P.event ∧
       (∀ ω ∈ E, ∀ ξ : Direction,
         cocycleSoutheastLE (P.minus ξ ω) (P.plus ξ ω) ∧
-        ∀ ζ : Direction, (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) →
+        ∀ ζ : Direction, (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) →
           cocycleSoutheastLE (P.plus ξ ω) (P.minus ζ ω)) ∧
       (∀ ω ∈ E, ∀ ξ ζ : Direction, ζ ∈ gFace g ξ →
         P.minus ξ ω = P.minus ζ ω ∧ P.plus ξ ω = P.plus ζ ω) ∧
@@ -93,7 +93,7 @@ theorem exists_process_order_event
   have hFacesCountable : faces.Countable := by
     apply (Set.countable_range (fun n => gFace g (q n))).mono
     rintro F ⟨ξ, rfl, ζ, hNe, hζ⟩
-    have hCoordNe : (ξ.1.1 : ℝ) ≠ (ζ.1.1 : ℝ) := by
+    have hCoordNe : (ξ.val.1 : ℝ) ≠ (ζ.val.1 : ℝ) := by
       intro h
       exact hNe (interiorDirection_eq_of_first_coordinate h.symm)
     have hRepresentative : ∃ n, q n ∈ gFace g ξ := by
@@ -115,7 +115,7 @@ theorem exists_process_order_event
   let ι : Direction → Bool → CoalescingTilt μ := fun ξ _ => P.tilt ξ
   have hι : ∀ (ξ : Direction) (supportRight : Bool),
       (ι ξ supportRight).val =
-        (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ supportRight).val := by
+        (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ supportRight).val := by
     intro ξ supportRight
     dsimp only [ι]
     rw [P.tilt_eq ξ]
@@ -124,7 +124,7 @@ theorem exists_process_order_event
   obtain ⟨C, hCMeas, hCFull, hCForward, _hCov, _hAdd, _hRecover,
       hWithin, hCross⟩ :=
     GeodesicGeometry.Canonical.exists_directional_common_event μ hμ hmoment
-      g.1 hShape P.minusTiltField P.plusTiltField P.canonical.1 ι hι
+      g.val hShape P.minusTiltField P.plusTiltField P.canonical.1 ι hι
   let faceSigns : Set WeightEnvironment :=
     ⋂ F : faces, fixedDirectionSignEvent P (faceDirection F)
   have hFaceSignsMeas : MeasurableSet faceSigns := by

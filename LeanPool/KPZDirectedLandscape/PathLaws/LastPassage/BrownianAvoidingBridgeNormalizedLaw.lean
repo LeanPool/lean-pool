@@ -106,8 +106,8 @@ theorem map_physicalBridge_eq_normalized (L : ℝ≥0) (hL : 0 < L) (a x y : ℝ
   have hfG : F ∘ G = fun p => p.comp (BrownianBridgeGibbs.affineIntervalTime L a) := by
     funext p
     ext u
-    change x + (y-x) * u.1 + s * (s⁻¹ * p (BrownianBridgeGibbs.affineIntervalTime L a u) +
-      -(s⁻¹*x) + (s⁻¹*(x-y))*u.1) = p (BrownianBridgeGibbs.affineIntervalTime L a u)
+    change x + (y-x) * u.val + s * (s⁻¹ * p (BrownianBridgeGibbs.affineIntervalTime L a u) +
+      -(s⁻¹*x) + (s⁻¹*(x-y))*u.val) = p (BrownianBridgeGibbs.affineIntervalTime L a u)
     field_simp [ne_of_gt hs]; ring
   have hfB : F ∘ brownianBridgePath (by norm_num : (0 : ℝ) < 1) 0 0 =
       normalizedBridgePath x y s := by
@@ -209,12 +209,12 @@ theorem tendsto_physicalBridge_avoiding_expectation {n : ℕ}
       {X : Fin n → C(Set.Icc (0 : ℝ) 1, ℝ) |
         (∀ i u, b u < X i u) ∧ ∀ u, StrictMono (fun i => X i u)}
     let Q := fun (l : {l : ℝ≥0 // 0 < l}) (z : ℝ) (a b : Fin n → ℝ) =>
-      let H : (z : ℝ) + (l.1 : ℝ) * 0 < z + (l.1 : ℝ) * 1 := by
-        have hp : (0 : ℝ) < l.1 := by exact_mod_cast l.2
+      let H : (z : ℝ) + (l.val : ℝ) * 0 < z + (l.val : ℝ) * 1 := by
+        have hp : (0 : ℝ) < l.val := by exact_mod_cast l.property
         linarith
       (Measure.pi (fun i => (brownianBridgeLaw H (a i) (b i) standardWienerPathLaw :
-        Measure C(Set.Icc (z + (l.1 : ℝ) * 0) (z + (l.1 : ℝ) * 1), ℝ)))).map
-        (fun p i => (p i).comp (BrownianBridgeGibbs.affineIntervalTime l.1 z))
+        Measure C(Set.Icc (z + (l.val : ℝ) * 0) (z + (l.val : ℝ) * 1), ℝ)))).map
+        (fun p i => (p i).comp (BrownianBridgeGibbs.affineIntervalTime l.val z))
     Integrable (fun _ => (1 : ℝ)) ((Q L t x y).restrict (A barrier)) ∧
     (0 < (∫ _X in A barrier, (1 : ℝ) ∂(Q L t x y)) →
       (∀ k, Integrable test ((Q (Ls k) (ts k) (xs k) (ys k)).restrict (A (bs k))) ∧
@@ -232,16 +232,16 @@ theorem tendsto_physicalBridge_avoiding_expectation {n : ℕ}
   let R := fun (a b : Fin n → ℝ) (s : ℝ) (w : Fin n → NonnegativePath) i =>
     normalizedBridgePath (a i) (b i) s (w i)
   have hQ (l : {l : ℝ≥0 // 0 < l}) (z : ℝ) (a b : Fin n → ℝ) :
-      Q l z a b = μ.map (R a b (Real.sqrt l.1)) :=
-    map_physicalBridge_product_eq_normalized l.1 l.2 z a b
+      Q l z a b = μ.map (R a b (Real.sqrt l.val)) :=
+    map_physicalBridge_product_eq_normalized l.val l.property z a b
   have hi (l : {l : ℝ≥0 // 0 < l}) (z : ℝ) (a b : Fin n → ℝ)
       (barr : C(Set.Icc (0 : ℝ) 1, ℝ)) (f : (Fin n → C(Set.Icc (0 : ℝ) 1, ℝ)) → ℝ)
       (hf : Continuous f) (B : ℝ) (hB : ∀ X, ‖f X‖ ≤ B) :
       Integrable f ((Q l z a b).restrict (A barr)) ∧
-      (∫ w, (A barr).indicator f (R a b (Real.sqrt l.1) w) ∂μ) =
+      (∫ w, (A barr).indicator f (R a b (Real.sqrt l.val) w) ∂μ) =
         ∫ X in A barr, f X ∂(Q l z a b) := by
     rw [hQ]
-    exact (normalizedBridge_indicator_integrals a b (Real.sqrt l.1) barr f hf B hB).2
+    exact (normalizedBridge_indicator_integrals a b (Real.sqrt l.val) barr f hf B hB).2
   have hone := hi L t x y barrier (fun _ => 1) continuous_const 1 (by simp)
   refine ⟨hone.1, fun hp => ?_⟩
   -- The numerator and acceptance integrals are those of the coupled law.
@@ -251,27 +251,27 @@ theorem tendsto_physicalBridge_avoiding_expectation {n : ℕ}
     continuous_const 1 (by simp)
   refine ⟨fun k => ⟨(hseq k).1, (hseqone k).1⟩, htesteq.1, ?_⟩
   -- Continuity of the square root converts convergence of positive lengths.
-  have hs : Filter.Tendsto (fun k => Real.sqrt (Ls k).1) Filter.atTop
-      (nhds (Real.sqrt L.1)) :=
-    Real.continuous_sqrt.continuousAt.tendsto.comp (continuous_subtypeVal.continuousAt.tendsto.comp
-      hL)
-  have hspos : 0 < Real.sqrt (L.1 : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast L.2)
-  have hm := (tendsto_normalizedBridge_avoiding_numerator x y barrier (Real.sqrt L.1)
-    xs ys bs (fun k => Real.sqrt (Ls k).1) hx hy hb hs hspos hxo hyo hxb hyb
+  have hs : Filter.Tendsto (fun k => Real.sqrt (Ls k).val) Filter.atTop
+      (nhds (Real.sqrt L.val)) :=
+    Real.continuous_sqrt.continuousAt.tendsto.comp
+      (NNReal.continuous_coe.continuousAt.tendsto.comp hL)
+  have hspos : 0 < Real.sqrt (L.val : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast L.property)
+  have hm := (tendsto_normalizedBridge_avoiding_numerator x y barrier (Real.sqrt L.val)
+    xs ys bs (fun k => Real.sqrt (Ls k).val) hx hy hb hs hspos hxo hyo hxb hyb
     (fun _ => 1) continuous_const 1 (by simp)).2.2
   change Filter.Tendsto (fun k => ∫ w, (A (bs k)).indicator (fun _ => (1 : ℝ))
-    (R (xs k) (ys k) (Real.sqrt (Ls k).1) w) ∂μ) Filter.atTop
-      (nhds (∫ w, (A barrier).indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.1) w) ∂μ)) at hm
+    (R (xs k) (ys k) (Real.sqrt (Ls k).val) w) ∂μ) Filter.atTop
+      (nhds (∫ w, (A barrier).indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.val) w) ∂μ)) at hm
   simp only [(hseqone _).2, hone.2] at hm
   refine ⟨hm.eventually (eventually_gt_nhds hp), ?_⟩
-  have ht := tendsto_normalizedBridge_avoiding_expectation x y barrier (Real.sqrt L.1)
-    xs ys bs (fun k => Real.sqrt (Ls k).1) hx hy hb hs hspos hxo hyo hxb hyb test htest M hM
+  have ht := tendsto_normalizedBridge_avoiding_expectation x y barrier (Real.sqrt L.val)
+    xs ys bs (fun k => Real.sqrt (Ls k).val) hx hy hb hs hspos hxo hyo hxb hyb test htest M hM
     (by rw [hone.2]; exact hp)
   change Filter.Tendsto (fun k =>
-    (∫ w, (A (bs k)).indicator test (R (xs k) (ys k) (Real.sqrt (Ls k).1) w) ∂μ) /
-    (∫ w, (A (bs k)).indicator (fun _ => (1 : ℝ)) (R (xs k) (ys k) (Real.sqrt (Ls k).1) w) ∂μ))
-    Filter.atTop (nhds ((∫ w, (A barrier).indicator test (R x y (Real.sqrt L.1) w) ∂μ) /
-    (∫ w, (A barrier).indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.1) w) ∂μ))) at ht
+    (∫ w, (A (bs k)).indicator test (R (xs k) (ys k) (Real.sqrt (Ls k).val) w) ∂μ) /
+    (∫ w, (A (bs k)).indicator (fun _ => (1 : ℝ)) (R (xs k) (ys k) (Real.sqrt (Ls k).val) w) ∂μ))
+    Filter.atTop (nhds ((∫ w, (A barrier).indicator test (R x y (Real.sqrt L.val) w) ∂μ) /
+    (∫ w, (A barrier).indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.val) w) ∂μ))) at ht
   simp only [(hseq _).2, (hseqone _).2, htesteq.2, hone.2] at ht
   exact ht
 

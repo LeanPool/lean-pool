@@ -52,7 +52,7 @@ theorem abs_tilt_le_one (n : ℕ+) : |tilt n| ≤ 1 := by
 def CopyTracks (π : RoadPair P g n) (c : RoadCopy Λ) (y : World π.U Λ) : Prop :=
   ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c y) u - (1 / (n : ℝ)) • toPlane c.shift
     -
-    (copyWalk π c y).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
+    (copyWalk π c y).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
 
 /-- The displacement of a tracked walk between two occurrences of nominal levels `a, b` is
 controlled by `|b - a|`.
@@ -60,18 +60,18 @@ controlled by `|b - a|`.
 theorem abs_apply_diff_le (h : Plane →L[ℝ] ℝ) (n : ℕ+) (frame : Plane ≃L[ℝ] (Fin 2 →
   ℝ)) (d z : Plane)
     (r : ℝ) (p : ParametrizedWalk)
-    (hp : ∀ u : ℝ, ‖frame ((1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) • z - p.1.2 u • d)‖ ≤ r)
+    (hp : ∀ u : ℝ, ‖frame ((1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) • z - p.val.2 u • d)‖ ≤ r)
     (a b : ℝ) :
     |h (walkPoint p b - walkPoint p a)| ≤
       (n : ℝ) * ‖h.comp (frame.symm : (Fin 2 → ℝ) →L[ℝ] Plane)‖ *
-        (2 * r + |p.1.2 b - p.1.2 a| * ‖frame d‖) := by
+        (2 * r + |p.val.2 b - p.val.2 a| * ‖frame d‖) := by
   have hn : (0 : ℝ) < n := by exact_mod_cast n.pos
   have hb := hp b
   have ha := hp a
   set wb := walkPoint p b
   set wa := walkPoint p a
-  set tb := p.1.2 b
-  set ta := p.1.2 a
+  set tb := p.val.2 b
+  set ta := p.val.2 a
   have hv : frame ((1 / (n : ℝ)) • (wb - wa)) =
       frame ((1 / (n : ℝ)) • wb - (1 / (n : ℝ)) • z - tb • d) -
         frame ((1 / (n : ℝ)) • wa - (1 / (n : ℝ)) • z - ta • d) + (tb - ta) • frame d := by
@@ -121,7 +121,7 @@ at most `s`.
 -/
 theorem abs_tilt_apply_le (π : RoadPair P g n) (c : RoadCopy Λ) (y : World π.U Λ) (hc : CopyTracks
   π c y)
-    (a b : ℝ) {s : ℝ} (hs : |(copyWalk π c y).1.2 b - (copyWalk π c y).1.2 a| ≤ s) :
+    (a b : ℝ) {s : ℝ} (hs : |(copyWalk π c y).val.2 b - (copyWalk π c y).val.2 a| ≤ s) :
     |tilt n * f.h (walkPoint (copyWalk π c y) b - walkPoint (copyWalk π c y) a)| ≤ dispConst g n c
       s := by
   have h1 := abs_apply_diff_le f.h n g.frame (copyDirection g c) (toPlane c.shift) ((g.s : ℝ) /
@@ -130,7 +130,7 @@ theorem abs_tilt_apply_le (π : RoadPair P g n) (c : RoadCopy Λ) (y : World π.
   have hn : (0 : ℝ) < n := by exact_mod_cast n.pos
   have hnn : 0 ≤ (n : ℝ) * ‖f.h.comp (g.frame.symm : (Fin 2 → ℝ) →L[ℝ] Plane)‖ := by positivity
   have h2 : (n : ℝ) * ‖f.h.comp (g.frame.symm : (Fin 2 → ℝ) →L[ℝ] Plane)‖ *
-      (2 * ((g.s : ℝ) / 1000) + |(copyWalk π c y).1.2 b - (copyWalk π c y).1.2 a| *
+      (2 * ((g.s : ℝ) / 1000) + |(copyWalk π c y).val.2 b - (copyWalk π c y).val.2 a| *
         ‖g.frame (copyDirection g c)‖) ≤ dispConst g n c s := by
     unfold dispConst
     refine mul_le_mul_of_nonneg_left ?_ hnn
@@ -156,23 +156,23 @@ docstring).
 -/
 theorem abs_gaugeAt_le (π : RoadPair P g n) (c : RoadCopy Λ) (y : World π.U Λ) (hc : CopyTracks π c
   y)
-    {u : ℝ} {i : ℤ} (hu : ⌊(copyWalk π c y).1.2 u⌋ = i) :
+    {u : ℝ} {i : ℤ} (hu : ⌊(copyWalk π c y).val.2 u⌋ = i) :
     |gaugeAt π c y u| ≤ |markedGauge π c y i| +
       (|copyForward π c y i 1| + 2 * dispConst g n c 1) + |periodSlope π c y i| := by
   set p := copyWalk π c y with hp
-  have h1 : (i : ℝ) ≤ p.1.2 u := by
-    have := Int.floor_le (p.1.2 u)
+  have h1 : (i : ℝ) ≤ p.val.2 u := by
+    have := Int.floor_le (p.val.2 u)
     rwa [hu] at this
-  have h2 : p.1.2 u < (i : ℝ) + 1 := by
-    have := Int.lt_floor_add_one (p.1.2 u)
+  have h2 : p.val.2 u < (i : ℝ) + 1 := by
+    have := Int.lt_floor_add_one (p.val.2 u)
     rwa [hu] at this
   have hcut : copyCut π c y i ≤ u := GaugeInterpolationAux.copyCut_le_of_floor_eq π c y hu
   have hcut1 : u ≤ copyCut π c y ((i : ℝ) + 1) := by
     refine le_of_lt (lt_of_not_ge fun hh => ?_)
     have := (Roads.cutParameter_le_iff p ((i : ℝ) + 1) u).1 hh
     linarith only [this, h2]
-  have hlevA : p.1.2 (copyCut π c y i) = i := Roads.clock_cutParameter p i
-  have hlevB : p.1.2 (copyCut π c y ((i : ℝ) + 1)) = (i : ℝ) + 1 := Roads.clock_cutParameter p _
+  have hlevA : p.val.2 (copyCut π c y i) = i := Roads.clock_cutParameter p i
+  have hlevB : p.val.2 (copyCut π c y ((i : ℝ) + 1)) = (i : ℝ) + 1 := Roads.clock_cutParameter p _
   have hQ : copyForward π c y i 1 =
       forwardExcess f.h n y.1 p (copyCut π c y i) (copyCut π c y ((i : ℝ) + 1)) := by
     unfold copyForward
@@ -206,14 +206,14 @@ theorem abs_gaugeAt_le (π : RoadPair P g n) (c : RoadCopy Λ) (y : World π.U �
     · linarith only [hnn, hdu'.2, hdb'.1, hdb'.2, hq', hmono, hq, hQ]
     · linarith only [hnn, hdu'.1, hdb'.1, hdb'.2, hq', hmono, hq, hQ]
   rw [GaugeInterpolationAux.gaugeAt_eq π c y hu]
-  have hC : |(p.1.2 u - i) * periodSlope π c y i| ≤ |periodSlope π c y i| := by
+  have hC : |(p.val.2 u - i) * periodSlope π c y i| ≤ |periodSlope π c y i| := by
     rw [abs_mul, abs_of_nonneg (by linarith only [h1])]
-    have : p.1.2 u - i ≤ 1 := by linarith only [h2]
+    have : p.val.2 u - i ≤ 1 := by linarith only [h2]
     exact mul_le_of_le_one_left (abs_nonneg _) this
   calc |markedGauge π c y i + forwardExcess f.h n y.1 p (copyCut π c y i) u -
-          (p.1.2 u - i) * periodSlope π c y i|
+          (p.val.2 u - i) * periodSlope π c y i|
       ≤ |markedGauge π c y i + forwardExcess f.h n y.1 p (copyCut π c y i) u| +
-          |(p.1.2 u - i) * periodSlope π c y i| := abs_sub _ _
+          |(p.val.2 u - i) * periodSlope π c y i| := abs_sub _ _
     _ ≤ (|markedGauge π c y i| + |forwardExcess f.h n y.1 p (copyCut π c y i) u|) +
           |periodSlope π c y i| := by
         gcongr

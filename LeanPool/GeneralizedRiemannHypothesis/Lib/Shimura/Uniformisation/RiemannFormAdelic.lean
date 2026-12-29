@@ -136,9 +136,9 @@ structure PeriodMap (g : GL D.Index (𝔸f E)) ℓ V [FinComplexSpace V] where
 /-- For a unit ν of the integral finite adeles of ℚ and a finite adele a of E, one has ψ_f(νa) =
 1 if and only if ψ_f(a) = 1. -/
 lemma ψf_unit_eq_one (ν : (Ô ℚ)ˣ) {a} : ψf E (finAdeleIncl ℚ E ν * a) = 1 ↔ ψf E a = 1 :=
-  have k {a} (h : _ = 1) := dense_Ô.eq (f := (ψf E <| finAdeleIncl ℚ E ·.1 * a)) (g := 1) (by
+  have k {a} (h : _ = 1) := dense_Ô.eq (f := (ψf E <| finAdeleIncl ℚ E ·.val * a)) (g := 1) (by
     simp [h, ← zsmul_eq_mul, reindex_equiv Rat.ringOfIntegersEquiv.symm, AddChar.map_zsmul_eq_zpow])
-  ⟨(by simpa [← mul_assoc, ← map_mul, ← Subring.coe_mul] using k · ν.2), (k · ν)⟩
+  ⟨(by simpa [← mul_assoc, ← map_mul, ← Subring.coe_mul] using k · ν.inv), (k · ν)⟩
 
 @[simp] lemma polarisationForm_toRealVectors y z :
   polarisationForm _ β' (toRealVectors y) (toRealVectors z) = Algebra.trace ℚ E

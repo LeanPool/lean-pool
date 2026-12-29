@@ -629,10 +629,10 @@ private theorem isLocalDiffeomorphAt_restrictOpens {E F H K M N : Type*} [Normed
     [ChartedSpace K N] (I : ModelWithCorners ℂ E H) (J : ModelWithCorners ℂ F K) {f : M → N}
     {x : M} (hf : IsLocalDiffeomorphAt I J ω f x) (U : TopologicalSpace.Opens M)
     (V : TopologicalSpace.Opens N) (hUV : Set.MapsTo f (U : Set M) (V : Set N)) (hx : x ∈ U) :
-    IsLocalDiffeomorphAt I J ω (fun y : U => (⟨f y, hUV y.2⟩ : V)) ⟨x, hx⟩ := by
+    IsLocalDiffeomorphAt I J ω (fun y : U => (⟨f y, hUV y.property⟩ : V)) ⟨x, hx⟩ := by
   have hU : IsLocalDiffeomorphAt I J ω (fun y : U => f y) ⟨x, hx⟩ :=
     (isLocalDiffeomorph_subtypeVal I U ⟨x, hx⟩).comp (K := J) (P := N) hf
-  exact isLocalDiffeomorphAt_codRestrictOpens I J hU V (fun y => hUV y.2)
+  exact isLocalDiffeomorphAt_codRestrictOpens I J hU V (fun y => hUV y.property)
 
 private theorem isLocalDiffeomorph_restrictOpens {E F H K M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace H]
@@ -640,11 +640,11 @@ private theorem isLocalDiffeomorph_restrictOpens {E F H K M N : Type*} [NormedAd
     [ChartedSpace K N] (I : ModelWithCorners ℂ E H) (J : ModelWithCorners ℂ F K) {f : M → N}
     (hf : IsLocalDiffeomorph I J ω f) (U : TopologicalSpace.Opens M)
     (V : TopologicalSpace.Opens N) (hUV : Set.MapsTo f (U : Set M) (V : Set N)) :
-    IsLocalDiffeomorph I J ω (fun x : U => (⟨f x, hUV x.2⟩ : V)) := by
+    IsLocalDiffeomorph I J ω (fun x : U => (⟨f x, hUV x.property⟩ : V)) := by
   have hU : IsLocalDiffeomorph I J ω (fun x : U => f x) := by
     intro x
     exact (isLocalDiffeomorph_subtypeVal I U x).comp (K := J) (P := N) (hf x)
-  exact isLocalDiffeomorph_codRestrictOpens I J hU V (fun x => hUV x.2)
+  exact isLocalDiffeomorph_codRestrictOpens I J hU V (fun x => hUV x.property)
 
 /-- The four-dimensional real coordinate space underlying `ComplexPlane₂`. -/
 public

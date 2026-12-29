@@ -84,7 +84,7 @@ theorem polyPath_eq_lineMap (n : ℕ) (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ) (
       ((n : ℝ) * τ - (i : ℝ)) := by
   have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
   obtain ⟨hτ1, hτ2⟩ := hτ
-  have hiltn : (i : ℕ) < n := i.2
+  have hiltn : (i : ℕ) < n := i.isLt
   have hi_le : (i : ℝ) + 1 ≤ n := by
     have : (i : ℕ) + 1 ≤ n := hiltn
     exact_mod_cast this
@@ -698,7 +698,7 @@ theorem exists_vertices_of_list {Γ : Set ℂ} {ε : ℝ} {p q : ℂ} (L : List 
     have hbound2 : (fun j : Fin (n+1) => L[(j : ℕ)]'(by omega)) i.succ
         = L[(i : ℕ) + 1]'(by omega) := by simp
     rw [hbound, hbound2]
-    have hi1 : (i : ℕ) + 1 < L.length := by have := i.2; omega
+    have hi1 : (i : ℕ) + 1 < L.length := by have := i.isLt; omega
     exact hchain.getElem (i : ℕ) hi1
 
 theorem exists_polygon_in_thickening

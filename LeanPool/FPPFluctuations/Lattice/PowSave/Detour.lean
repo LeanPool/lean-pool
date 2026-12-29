@@ -35,7 +35,7 @@ open CurvatureVariance.Infra.Percolation (latticeShift)
 private theorem powSave_translated_edge {n m : ℕ} {I J : Finset ℤ} {g₁ g₂ : ℤ → ℝ}
     {lag : ℝ} {ω : Config 1} {copy : Edge 1 → Option (Edge 1)}
     (hc : PowCopyTrace n m I J g₁ g₂ lag ω copy) {e : Edge 1}
-    (hd : ∀ x ∈ (shiftDest (-(m : ℤ)) true e).1, PowStrictFirst n I J g₁ g₂ lag ω x)
+    (hd : ∀ x ∈ (shiftDest (-(m : ℤ)) true e).val, PowStrictFirst n I J g₁ g₂ lag ω x)
     (ξ : Config 1) :
     let d := shiftDest (-(m : ℤ)) true e
     (copy d = none ∧ powFill copy ω ξ d = ξ d) ∨ powFill copy ω ξ d = ω e := by
@@ -100,7 +100,7 @@ private theorem powSave_diff_le_expense {m : ℕ} {u v : Vertex 1} (p : (lattice
     have hterm (i : Fin p.darts.length) :
         powEdgeExcess true m ω ρ (p.getVert i) (p.getVert (i + 1)) =
           (((ρ' (dartEdge p i) - ω (dartEdge p i)) : ℝ≥0) : ℝ≥0∞) := by
-      have he : (dartEdge p i).1 = Sym2.mk (p.getVert i) (p.getVert (i + 1)) := by
+      have he : (dartEdge p i).val = Sym2.mk (p.getVert i) (p.getVert (i + 1)) := by
         change p.darts[i.val].edge = _
         rw [Walk.darts_getElem_eq_getVert]
         rfl
@@ -242,11 +242,11 @@ theorem powSave_fresh_detour_probability (F : Measure ℝ≥0) [IsProbabilityMea
       intro ξ hξ
       let ρ := translate (vtx 0 (-(m : ℤ))) (powFill copy ω ξ)
       have shifted (d : (latticeGraph 1).Dart) (hd : d ∈ r.darts) :
-          ∀ w ∈ (dest d).1, PowStrictFirst n I J g₁ g₂ lag ω w := by
+          ∀ w ∈ (dest d).val, PowStrictFirst n I J g₁ g₂ lag ω w := by
         intro w hw'
         have he := powTransfer_shiftDest_pair (-(m : ℤ)) true
           (e := ⟨d.edge, d.edge_mem⟩) (u := d.fst) (v := d.snd) rfl
-        change w ∈ (shiftDest (-(m : ℤ)) true ⟨d.edge, d.edge_mem⟩).1 at hw'
+        change w ∈ (shiftDest (-(m : ℤ)) true ⟨d.edge, d.edge_mem⟩).val at hw'
         rw [he] at hw'
         simp only [ite_true] at hw'
         rcases Sym2.mem_iff.mp hw' with rfl | rfl
@@ -276,7 +276,8 @@ theorem powSave_fresh_detour_probability (F : Measure ℝ≥0) [IsProbabilityMea
         have hrd : d ∈ r.darts := by
           rw [show r = p₁.append (p₂.append p₃) from rfl, Walk.darts_append, Walk.darts_append]
           exact List.mem_append_right _ (List.mem_append_left _ hd)
-        have hsecond : ∀ w ∈ (⟨d.edge, d.edge_mem⟩ : Edge 1).1, PowStrictSecond n I J g₁ g₂ lag ω w
+        have hsecond : ∀ w ∈ (⟨d.edge,
+            d.edge_mem⟩ : Edge 1).val, PowStrictSecond n I J g₁ g₂ lag ω w
         := by
           intro w hw'
           rcases Sym2.mem_iff.mp hw' with rfl | rfl

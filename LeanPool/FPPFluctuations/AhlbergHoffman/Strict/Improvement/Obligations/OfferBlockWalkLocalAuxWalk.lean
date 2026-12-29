@@ -99,7 +99,7 @@ theorem mapM_congr' {α : Type} (f f' : ℤ → Option α) (l : List ℤ) (h : �
 
 /-- A segment of a walk whose records agree on a window of levels is carried by the reindexing. -/
 theorem occSegment_window {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} {κ : ℤ}
-    (h : WindowAgree p q ω ω' A B κ) {a b : ℤ} (ha : A ≤ p.1.2 a) (hb : p.1.2 b ≤ B) :
+    (h : WindowAgree p q ω ω' A B κ) {a b : ℤ} (ha : A ≤ p.val.2 a) (hb : p.val.2 b ≤ B) :
     occSegment q (a + κ) (b + κ) = occSegment p a b := by
   refine occSegment_shift κ fun c h1 h2 => ?_
   have m1 := clock_monotone p (Int.cast_le.mpr h1 : (a : ℝ) ≤ c)
@@ -167,10 +167,11 @@ L, 2]`.
 -/
 theorem WallData.clocks (hD : WallData π L φ t u R w v κw) {i : ℤ} (h1 : t + 1 ≤ i) (h2 : i + 2 ≤ u)
     {tr : CrossingTriple π φ i w} (htr : crossingMinimizer π φ i (offerRowIndex t i) w = some tr) :
-    (winLo L ≤ (copyWalk π (wall g n φ i) w).1.2 tr.1 ∧ (copyWalk π (wall g n φ i) w).1.2 tr.1 ≤ 2)
+    (winLo L ≤ (copyWalk π (wall g n φ i) w).val.2 tr.1 ∧ (copyWalk π (wall g n φ i) w).val.2 tr.1 ≤
+        2)
     ∧
-      (winLo L ≤ (copyWalk π (wall g n φ (i + 1)) w).1.2 tr.2.1 ∧
-        (copyWalk π (wall g n φ (i + 1)) w).1.2 tr.2.1 ≤ 2) := by
+      (winLo L ≤ (copyWalk π (wall g n φ (i + 1)) w).val.2 tr.2.1 ∧
+        (copyWalk π (wall g n φ (i + 1)) w).val.2 tr.2.1 ≤ 2) := by
   obtain ⟨tr0, -⟩ := hD.track i h1 (by omega)
   obtain ⟨tr1, -⟩ := hD.track (i + 1) (by omega) (by omega)
   exact minimizer_clocks π φ hD.hr i (offerRowIndex t i) w tr0 tr1 (hD.level i h1 h2).1 (hD.level i
@@ -181,7 +182,7 @@ theorem WallData.clocks (hD : WallData π L φ t u R w v κw) {i : ℤ} (h1 : t 
 /-- The contribution of a middle column is the same in the merged world, with the entry reindexed.
 -/
 theorem midStep_merge (hD : WallData π L φ t u R w v κw) {wl : ℤ}
-    (hwl : winLo L ≤ (copyWalk π (wall g n φ (t + 1)) w).1.2 wl) {i : ℤ} (hi0 : 0 ≤ i)
+    (hwl : winLo L ≤ (copyWalk π (wall g n φ (t + 1)) w).val.2 wl) {i : ℤ} (hi0 : 0 ≤ i)
     (hi : t + 1 + i + 2 ≤ u) :
     midStep π φ t (wl + κw (t + 1)) (mergeWorld R w v) i = midStep π φ t wl w i := by
   have hj1 : t + 1 ≤ t + 1 + i := by omega
@@ -198,7 +199,7 @@ theorem midStep_merge (hD : WallData π L φ t u R w v κw) {wl : ℤ}
         (if i = 0 then some wl
           else (crossingMinimizer π φ (t + 1 + i - 1) (offerRowIndex t (t + 1 + i - 1)) w).map
             fun tp => tp.2.1) = E ∧
-        ∀ e : ℤ, E = some e → winLo L ≤ (copyWalk π (wall g n φ (t + 1 + i)) w).1.2 e := by
+        ∀ e : ℤ, E = some e → winLo L ≤ (copyWalk π (wall g n φ (t + 1 + i)) w).val.2 e := by
       by_cases hi' : i = 0
       · subst hi'
         refine ⟨some wl, by simp, by simp, fun e he => ?_⟩
@@ -213,8 +214,8 @@ theorem midStep_merge (hD : WallData π L φ t u R w v κw) {wl : ℤ}
           have e2'' : tp'.2.1 = tp.2.1 + κw (t + 1 + i) :=
             e2'.trans (congrArg (fun a => tp.2.1 + κw a) hidx)
           have hclk := (hD.clocks (i := t + 1 + i - 1) (by omega) (by omega) h1').2
-          have hcl' : ∀ (a b x : ℤ), a = b → winLo L ≤ (copyWalk π (wall g n φ a) w).1.2 x →
-              winLo L ≤ (copyWalk π (wall g n φ b) w).1.2 x := by
+          have hcl' : ∀ (a b x : ℤ), a = b → winLo L ≤ (copyWalk π (wall g n φ a) w).val.2 x →
+              winLo L ≤ (copyWalk π (wall g n φ b) w).val.2 x := by
             intro a b x hab h; subst hab; exact h
           refine ⟨some tp.2.1, by simp [h2', e2''], by simp [h1'], fun e he => ?_⟩
           have : e = tp.2.1 := (Option.some.inj he).symm
@@ -247,12 +248,12 @@ theorem offerBody_merge (hD : WallData π L φ t u R w v κw) (htu : t + 3 ≤ u
     (hκG2 : WindowAgree (copyWalk π (longRoad g n) w) (copyWalk π (longRoad g n) (mergeWorld R w v))
     w.1
       (mergeWorld R w v).1 ((u : ℝ) - 2) ((u : ℝ) + 3) κ2)
-    (hc1 : (t : ℝ) - 2 ≤ (copyWalk π (longRoad g n) w).1.2 a₁ ∧
-      (copyWalk π (longRoad g n) w).1.2 b₁ ≤ (t : ℝ) + 3)
-    (hc2 : (u : ℝ) - 2 ≤ (copyWalk π (longRoad g n) w).1.2 a₂ ∧
-      (copyWalk π (longRoad g n) w).1.2 b₂ ≤ (u : ℝ) + 3)
-    (hwl : winLo L ≤ (copyWalk π (wall g n φ (t + 1)) w).1.2 wl)
-    (hwk : (copyWalk π (wall g n φ (u - 1)) w).1.2 wk ≤ 2) :
+    (hc1 : (t : ℝ) - 2 ≤ (copyWalk π (longRoad g n) w).val.2 a₁ ∧
+      (copyWalk π (longRoad g n) w).val.2 b₁ ≤ (t : ℝ) + 3)
+    (hc2 : (u : ℝ) - 2 ≤ (copyWalk π (longRoad g n) w).val.2 a₂ ∧
+      (copyWalk π (longRoad g n) w).val.2 b₂ ≤ (u : ℝ) + 3)
+    (hwl : winLo L ≤ (copyWalk π (wall g n φ (t + 1)) w).val.2 wl)
+    (hwk : (copyWalk π (wall g n φ (u - 1)) w).val.2 wk ≤ 2) :
     offerBody π φ t u (mergeWorld R w v) (a₁ + κ1) (b₁ + κ1) (a₂ + κ2) (b₂ + κ2) (wl + κw (t + 1))
         (wk + κw (u - 1)) =
       offerBody π φ t u w a₁ b₁ a₂ b₂ wl wk := by
@@ -288,8 +289,8 @@ theorem offerBody_merge (hD : WallData π L φ t u R w v κw) (htu : t + 3 ≤ u
       have hidx : u - 1 - 1 + 1 = u - 1 := by omega
       have e2'' : tl'.2.1 = tl.2.1 + κw (u - 1) := e2.trans (congrArg (fun a => tl.2.1 + κw a) hidx)
       have hcl := (hD.clocks (i := u - 1 - 1) (by omega) (by omega) h1).2
-      have hcl' : ∀ (a b x : ℤ), a = b → winLo L ≤ (copyWalk π (wall g n φ a) w).1.2 x →
-          winLo L ≤ (copyWalk π (wall g n φ b) w).1.2 x := by
+      have hcl' : ∀ (a b x : ℤ), a = b → winLo L ≤ (copyWalk π (wall g n φ a) w).val.2 x →
+          winLo L ≤ (copyWalk π (wall g n φ b) w).val.2 x := by
         intro a b x hab h; subst hab; exact h
       have hseg := occSegment_window (hD.win (u - 1) (by omega) le_rfl) (a := tl.2.1) (b := wk)
         (by linarith [hcl' _ _ tl.2.1 hidx hcl.1]) (by linarith [hwk])

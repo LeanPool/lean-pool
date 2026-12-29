@@ -141,12 +141,12 @@ theorem forward_correction_envelopes
         _ = denseCorrection x ζ ω := (hDenseCorrection ζ hζ).1.symm
     have hNonempty : S.Nonempty := by
       let u : Set.Ioo (0 : ℝ) 1 := directionCoordinateHomeomorph right
-      let v : Set.Ioo (0 : ℝ) 1 := ⟨(u.1 + 1) / 2, by
-        constructor <;> linarith [u.2.1, u.2.2]⟩
+      let v : Set.Ioo (0 : ℝ) 1 := ⟨(u.val + 1) / 2, by
+        constructor <;> linarith [u.property.1, u.property.2]⟩
       have huv : u < v := by
-        change u.1 < v.1
+        change u.val < v.val
         dsimp [v]
-        linarith [u.2.2]
+        linarith [u.property.2]
       obtain ⟨q, hq, huq, _⟩ := hDcoordinate.exists_between huv
       rcases hq with ⟨ζ, hζ, hq⟩
       have hcut : faceRightCoordinate g ξ < directionCoordinate ζ := by
@@ -214,12 +214,12 @@ theorem forward_correction_envelopes
         _ = branchDiagonalCorrection P x ξ false ω := hTargetAtLeft.symm
     have hNonempty : S.Nonempty := by
       let v : Set.Ioo (0 : ℝ) 1 := directionCoordinateHomeomorph left
-      let u : Set.Ioo (0 : ℝ) 1 := ⟨v.1 / 2, by
-        constructor <;> linarith [v.2.1, v.2.2]⟩
+      let u : Set.Ioo (0 : ℝ) 1 := ⟨v.val / 2, by
+        constructor <;> linarith [v.property.1, v.property.2]⟩
       have huv : u < v := by
-        change u.1 < v.1
+        change u.val < v.val
         dsimp [u]
-        linarith [v.2.1]
+        linarith [v.property.1]
       obtain ⟨q, hq, _huq, hqv⟩ := hDcoordinate.exists_between huv
       rcases hq with ⟨ζ, hζ, hq⟩
       have hcut : directionCoordinate ζ < faceLeftCoordinate g ξ := by

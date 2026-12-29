@@ -8,6 +8,7 @@ module
 
 public import LeanPool.MandelbrotLocalConnectivity.FunnelHeight
 public import LeanPool.MandelbrotLocalConnectivity.Pseudo
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-! # Planar pairs and their marking [Jas26a, Sections 2.1, 2.2, 2.4 and Lemma 6.3]
 
@@ -659,7 +660,7 @@ theorem orient_family {A : Set ℂ} (hA : IsOpen A) (hc : IsPreconnected A) {H :
     q.2.2
       (by
         rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_mul, Circle.norm_coe,
-          mul_one, norm_real, Real.norm_of_nonneg q.2.1.le])
+          mul_one, norm_real, Real.norm_of_nonneg q.2.property.le])
   have hmem' : ∀ q : Disks A, q.1.1 ∈ A := fun q => q.2.2 (mem_closedBall_self q.2.1.le)
   let Γ : C((I × Disks A) × Circle, ℂ) :=
     ⟨fun x => H x.1.1 (x.1.2.1.1 + x.1.2.1.2 * (x.2 : ℂ)) - H x.1.1 x.1.2.1.1,

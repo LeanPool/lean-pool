@@ -110,7 +110,7 @@ private theorem powSave_local_test {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε) :
 being removed has a lower bound from the free time comparison. -/
 theorem powSave_local_detour (μ : PtNorm 1) (K : ℕ) (A a ε Λ : ℝ)
     (hK : 2 ≤ K) (hA : 0 < A) (ha : 0 < a) (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
-    (hAε : 4 * A * ε ≤ 1) (hΛ : 0 ≤ Λ) (hμ : ∀ v, μ.1 v ≤ Λ * ‖v‖) :
+    (hAε : 4 * A * ε ≤ 1) (hΛ : 0 ≤ Λ) (hμ : ∀ v, μ.val v ≤ Λ * ‖v‖) :
     ∃ S₀ : ℝ, 2 ≤ S₀ ∧ ∀ S ≥ S₀, ∀ {n s : ℕ} {i y : ℤ} {ω : Config 1}
       (q : (latticeGraph 1).Walk (vtx 0 i) (vtx n y)) (_hq : IsStripWalk 0 n q) (_hs : s ≤ q.length)
       {z : Vertex 1} {v : Pt 1} (_hv : ‖v‖ = 1) (_hz : 20 * S < (z.1 : ℝ))
@@ -127,7 +127,7 @@ theorem powSave_local_detour (μ : PtNorm 1) (K : ℕ) (A a ε Λ : ℝ)
         (p₁.length : ℝ) + p₃.length ≤ 6 * A * ε * S ∧
         (walkCost ω p₁ : ℝ) + walkCost ω p₃ ≤ 6 * A * ε * S ∧
         (p₂.length : ℝ) ≤ S * (|v.fst| + |v.snd 0|) + 2 ∧
-        S * μ.1 v - (4 * Λ * ε ^ 2 * S + 4 * Λ + A * ε * S) ≤
+        S * μ.val v - (4 * Λ * ε ^ 2 * S + 4 * Λ + A * ε * S) ≤
           (passageTime ω (q.getVert k) (q.getVert l) : ℝ) := by
   obtain ⟨M, hM, hel⟩ := powSave_local_test ha hε
   let S₀ := max M (6 / ε)
@@ -216,13 +216,13 @@ theorem powSave_local_detour (μ : PtNorm 1) (K : ℕ) (A a ε Λ : ℝ)
     have hdn : ‖d - S • v‖ ≤ 4 * ε ^ 2 * S + 4 := by
       rw [he]
       exact (norm_sub_le _ _).trans (by linarith only [h₁, h₂])
-    have hμd := (μ.1.norm_sub_map_le_sub (S • v) d).trans (hμ _)
+    have hμd := (μ.val.norm_sub_map_le_sub (S • v) d).trans (hμ _)
     rw [norm_sub_rev (S • v) d, map_smul_eq_mul, Real.norm_of_nonneg hS₀.le] at hμd
     have hcost := (powLocalTest_passageTime_bounds (μ := μ) (by omega : 1 ≤ K) hA.le hδ htest hkB
     hlB).1
     have hc := (abs_le.mp hcost).1
-    change -(A * powDelta a r * r) ≤ (passageTime ω (q.getVert k) (q.getVert l) : ℝ) - μ.1 d at hc
-    have hμd' := (le_abs_self (S * μ.1 v - μ.1 d)).trans hμd
+    change -(A * powDelta a r * r) ≤ (passageTime ω (q.getVert k) (q.getVert l) : ℝ) - μ.val d at hc
+    have hμd' := (le_abs_self (S * μ.val v - μ.val d)).trans hμd
     nlinarith only [hc, hμd', mul_le_mul_of_nonneg_left hdn hΛ,
       mul_le_mul_of_nonneg_left hδr hA.le]
 

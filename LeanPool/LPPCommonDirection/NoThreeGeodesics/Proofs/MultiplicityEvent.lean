@@ -121,16 +121,16 @@ private theorem selected_branch_ray_mem_geodesics
   | false =>
       let B := busemannCocycle P ⟨ω, hω⟩ ξ false
       have hRay := GeodesicGeometry.isSemiInfiniteGeodesic_signedCocyclePath
-        ω B.1 B.2.1 B.2.2 false u
+        ω B.val B.property.1 B.property.2 false u
       change GeodesicGeometry.IsSemiInfiniteGeodesic ω u
-        (GeodesicGeometry.signedCocyclePath B.1 false u)
+        (GeodesicGeometry.signedCocyclePath B.val false u)
       exact hRay
   | true =>
       let B := busemannCocycle P ⟨ω, hω⟩ ξ true
       have hRay := GeodesicGeometry.isSemiInfiniteGeodesic_signedCocyclePath
-        ω B.1 B.2.1 B.2.2 true u
+        ω B.val B.property.1 B.property.2 true u
       change GeodesicGeometry.IsSemiInfiniteGeodesic ω u
-        (GeodesicGeometry.signedCocyclePath B.1 true u)
+        (GeodesicGeometry.signedCocyclePath B.val true u)
       exact hRay
 
 
@@ -142,7 +142,7 @@ theorem exists_invariant_multiplicity_event
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (E₂ : Set WeightEnvironment)
     (hE₂meas : MeasurableSet E₂)
@@ -227,7 +227,7 @@ theorem exists_invariant_multiplicity_event
         cases plus with
         | false =>
             let B := busemannCocycle P ⟨ω, hP⟩ ξ false
-            have hNoTie : ∀ x, ¬HasTie B.1 x := by
+            have hNoTie : ∀ x, ¬HasTie B.val x := by
               intro x
               change ¬HasTie (branchField P ξ false ω) x
               exact hJump ξ hξ false x
@@ -236,7 +236,7 @@ theorem exists_invariant_multiplicity_event
               using hUnique
         | true =>
             let B := busemannCocycle P ⟨ω, hP⟩ ξ true
-            have hNoTie : ∀ x, ¬HasTie B.1 x := by
+            have hNoTie : ∀ x, ¬HasTie B.val x := by
               intro x
               change ¬HasTie (branchField P ξ true ω) x
               exact hJump ξ hξ true x

@@ -375,18 +375,18 @@ private def SphereHomology.sphereCircleHomologyEquiv (n : ℕ) :
 private theorem SingularMayerVietoris.ModuleHomology.cyclesMk_eq_moduleCatCyclesIso_inv
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ)
     (c : SingularMayerVietoris.ModuleHomology.Cycle K n) (j : ℕ)
-    (hj : (ComplexShape.down ℕ).next n = j) (hc : (K.d n j).hom c.1 = 0) :
-    K.cyclesMk c.1 j hj hc = ((K.sc n).moduleCatCyclesIso.inv).hom c := by
+    (hj : (ComplexShape.down ℕ).next n = j) (hc : (K.d n j).hom c.val = 0) :
+    K.cyclesMk c.val j hj hc = ((K.sc n).moduleCatCyclesIso.inv).hom c := by
   apply (ModuleCat.mono_iff_injective (K.iCycles n)).mp inferInstance
-  have h₁ : (K.iCycles n).hom (K.cyclesMk c.1 j hj hc) = c.1 := K.i_cyclesMk c.1 j hj hc
+  have h₁ : (K.iCycles n).hom (K.cyclesMk c.val j hj hc) = c.val := K.i_cyclesMk c.val j hj hc
   have h₂ := congrArg (fun f => f.hom c) ((K.sc n).moduleCatCyclesIso_inv_iCycles)
   exact h₁.trans h₂.symm
 
 private theorem SingularMayerVietoris.ModuleHomology.cycleClass_eq_homologyClassOfCycle_of_next
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ)
     (c : SingularMayerVietoris.ModuleHomology.Cycle K n) (j : ℕ)
-    (hj : (ComplexShape.down ℕ).next n = j) (hc : (K.d n j).hom c.1 = 0) :
-    cycleClass K n c = SingularMayerVietoris.homologyClassOfCycle K c.1 j hj hc := by
+    (hj : (ComplexShape.down ℕ).next n = j) (hc : (K.d n j).hom c.val = 0) :
+    cycleClass K n c = SingularMayerVietoris.homologyClassOfCycle K c.val j hj hc := by
   rw [SingularMayerVietoris.homologyClassOfCycle, cyclesMk_eq_moduleCatCyclesIso_inv]
   exact (congrArg (fun f => f.hom c) ((K.sc n).moduleCatCyclesIso_inv_π)).symm
 
@@ -394,7 +394,7 @@ private theorem SingularMayerVietoris.ModuleHomology.cycleClass_eq_homologyClass
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ)
     (c : SingularMayerVietoris.ModuleHomology.Cycle K n) :
     cycleClass K n c =
-      SingularMayerVietoris.homologyClassOfCycle K c.1 (n - 1) (next_nat n)
+      SingularMayerVietoris.homologyClassOfCycle K c.val (n - 1) (next_nat n)
         (cycle_condition K n c) :=
   cycleClass_eq_homologyClassOfCycle_of_next K n c (n - 1) (next_nat n) (cycle_condition K n c)
 

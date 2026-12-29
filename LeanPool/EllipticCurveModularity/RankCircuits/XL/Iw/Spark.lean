@@ -29,8 +29,8 @@ variable {a b c : Multiset (Option ι)} {z v : H}
 lemma palette_finite [Finite ι] (d : ℕ) : {s : Multiset ι | s.card = d}.Finite := by
   classical
   apply Set.finite_coe_iff.mp
-  refine Finite.of_injective (β := ι → Fin (d+1)) (fun s i => ⟨s.1.count i, ?_⟩) ?_
-  · exact Nat.lt_succ_of_le ((Multiset.count_le_card _ _).trans s.2.le)
+  refine Finite.of_injective (β := ι → Fin (d+1)) (fun s i => ⟨s.val.count i, ?_⟩) ?_
+  · exact Nat.lt_succ_of_le ((Multiset.count_le_card _ _).trans s.property.le)
   · intro s t e
     exact Subtype.ext (Multiset.ext' (fun i => congrArg Fin.val (congrFun e i)))
 

@@ -35,28 +35,28 @@ variable {N N₁ N₂ nA : ℕ} {F : Type} {κ : Fin N → Wick.VertexKind}
   {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N}
   (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inl 0) = .inr a) (hc : C₂.1.1 (.inr c) = .inl 0)
+  (ha : C₁.val.1 (.inl 0) = .inr a) (hc : C₂.val.1 (.inr c) = .inl 0)
 
 theorem glueOut_comm_left (z : Wick.FermionVertex (leftKinds κ e)) :
-    (glueOut e C₁ C₂).1.1 (fL κ e 1 (.inl (.inr z))) = fL κ e 1 (.inl (C₁.1.1 (.inr z))) := by
+    (glueOut e C₁ C₂).val.1 (fL κ e 1 (.inl (.inr z))) = fL κ e 1 (.inl (C₁.val.1 (.inr z))) := by
   rw [fL_inl_inr, glueOut_left]
 
 include hc in
 theorem glueOut_comm_right {z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)} (hz : z ≠ .inr c) :
-    (glueOut e C₁ C₂).1.1 (fR κ e 1 (.inr z)) = fR κ e 1 (.inr (C₂.1.1 z)) := by
-  rcases h : C₂.1.1 z with i | t
-  · refine absurd (C₂.1.1.injective ?_) hz
+    (glueOut e C₁ C₂).val.1 (fR κ e 1 (.inr z)) = fR κ e 1 (.inr (C₂.val.1 z)) := by
+  rcases h : C₂.val.1 z with i | t
+  · refine absurd (C₂.val.1.injective ?_) hz
     rw [h, hc, Subsingleton.elim i 0]
   · rw [glueOut_right C₁ C₂ h, fR_inr_inr]
 
 include hc in
 theorem openPathOut_right (n : ℕ) :
-    SameCycle (glueOut e C₁ C₂).1.1 (fR κ e 1 (.inr ((C₂.1.1 ^ n) (.inl 0)))) (.inl 0) := by
+    SameCycle (glueOut e C₁ C₂).val.1 (fR κ e 1 (.inr ((C₂.val.1 ^ n) (.inl 0)))) (.inl 0) := by
   induction n with
   | zero => rfl
   | succ n ih =>
     rw [pow_succ', Equiv.Perm.mul_apply]
-    by_cases hw : (C₂.1.1 ^ n) (.inl 0) = .inr c
+    by_cases hw : (C₂.val.1 ^ n) (.inl 0) = .inr c
     · rw [hw, hc]
       rfl
     · rw [← glueOut_comm_right C₁ C₂ hc hw, Equiv.Perm.sameCycle_apply_left]
@@ -64,18 +64,18 @@ theorem openPathOut_right (n : ℕ) :
 
 include ha hc in
 theorem openPathOut_left (n : ℕ) :
-    SameCycle (glueOut e C₁ C₂).1.1 (fL κ e 1 (.inl ((C₁.1.1 ^ n) (.inl 0)))) (.inl 0) := by
+    SameCycle (glueOut e C₁ C₂).val.1 (fL κ e 1 (.inl ((C₁.val.1 ^ n) (.inl 0)))) (.inl 0) := by
   induction n with
   | zero => rfl
   | succ n ih =>
     rw [pow_succ', Equiv.Perm.mul_apply]
-    rcases hw : (C₁.1.1 ^ n) (.inl 0) with i | t
+    rcases hw : (C₁.val.1 ^ n) (.inl 0) with i | t
     · have hi : i = 0 := Subsingleton.elim _ _
       subst hi
       rw [ha, fL_inl_inr]
       rw [← glueOut_bridge C₁ C₂ ha hc, Equiv.Perm.sameCycle_apply_left]
-      have h3 : C₂.1.1.SameCycle (.inl 0) (.inr c) :=
-        Equiv.Perm.SameCycle.symm (⟨1, by simp [hc]⟩ : C₂.1.1.SameCycle (.inr c) (.inl 0))
+      have h3 : C₂.val.1.SameCycle (.inl 0) (.inr c) :=
+        Equiv.Perm.SameCycle.symm (⟨1, by simp [hc]⟩ : C₂.val.1.SameCycle (.inr c) (.inl 0))
       obtain ⟨m, hm⟩ := h3.exists_nat_pow_eq
       have h4 := openPathOut_right C₁ C₂ hc m
       rwa [hm] at h4
@@ -88,13 +88,13 @@ include ha hc in
 theorem preserves_glueOut_iff (Φ : Lepton.Flavors F) (φ : Flavoring F κ) :
     Preserves Φ (glueOut e C₁ C₂) φ ↔
       Preserves Φ C₁ (flL κ e φ) ∧ Preserves Φ C₂ (flR κ e φ) := by
-  have hCc : SameCycle (glueOut e C₁ C₂).1.1 (fR κ e 1 (.inr (.inr c))) (.inl 0) := by
-    have h3 : C₂.1.1.SameCycle (.inl 0) (.inr c) :=
-      Equiv.Perm.SameCycle.symm (⟨1, by simp [hc]⟩ : C₂.1.1.SameCycle (.inr c) (.inl 0))
+  have hCc : SameCycle (glueOut e C₁ C₂).val.1 (fR κ e 1 (.inr (.inr c))) (.inl 0) := by
+    have h3 : C₂.val.1.SameCycle (.inl 0) (.inr c) :=
+      Equiv.Perm.SameCycle.symm (⟨1, by simp [hc]⟩ : C₂.val.1.SameCycle (.inr c) (.inl 0))
     obtain ⟨m, hm⟩ := h3.exists_nat_pow_eq
     have h4 := openPathOut_right C₁ C₂ hc m
     rwa [hm] at h4
-  have hAa : SameCycle (glueOut e C₁ C₂).1.1 (fL κ e 1 (.inl (.inr a))) (.inl 0) := by
+  have hAa : SameCycle (glueOut e C₁ C₂).val.1 (fL κ e 1 (.inl (.inr a))) (.inl 0) := by
     have h := openPathOut_left C₁ C₂ ha hc 1
     rwa [pow_one, ha] at h
   constructor
@@ -149,16 +149,16 @@ theorem preserves_glueOut_iff (Φ : Lepton.Flavors F) (φ : Flavoring F κ) :
 /-! ### Closed loops -/
 
 theorem hcommOut_left (z : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e))
-    (hz : ¬ SameCycle C₁.1.1 z (.inl 0)) :
-    (glueOut e C₁ C₂).1.1 (fL κ e 1 (.inl z)) = fL κ e 1 (.inl (C₁.1.1 z)) := by
+    (hz : ¬ SameCycle C₁.val.1 z (.inl 0)) :
+    (glueOut e C₁ C₂).val.1 (fL κ e 1 (.inl z)) = fL κ e 1 (.inl (C₁.val.1 z)) := by
   rcases z with i | t
   · exact absurd (by rw [Subsingleton.elim i 0]) hz
   · exact glueOut_comm_left C₁ C₂ t
 
 include hc in
 theorem hcommOut_right (z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e))
-    (hz : ¬ SameCycle C₂.1.1 z (.inl 0)) :
-    (glueOut e C₁ C₂).1.1 (fR κ e 1 (.inr z)) = fR κ e 1 (.inr (C₂.1.1 z)) := by
+    (hz : ¬ SameCycle C₂.val.1 z (.inl 0)) :
+    (glueOut e C₁ C₂).val.1 (fR κ e 1 (.inr z)) = fR κ e 1 (.inr (C₂.val.1 z)) := by
   refine glueOut_comm_right C₁ C₂ hc fun h => hz ?_
   subst h
   exact ⟨1, by simp [hc]⟩
@@ -166,12 +166,12 @@ theorem hcommOut_right (z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e))
 include hc in
 /-- The closed loops of the pieces, as closed loops of `glueOut e C₁ C₂`. -/
 noncomputable def loopMapOut : ClosedLoop C₁ ⊕ ClosedLoop C₂ → ClosedLoop (glueOut e C₁ C₂)
-  | .inl q => ⟨Quotient.mk _ (fL κ e 1 (.inl q.1.out)), fun i h => by
+  | .inl q => ⟨Quotient.mk _ (fL κ e 1 (.inl q.val.out)), fun i h => by
       rw [Subsingleton.elim i 0] at h
       exact not_sameCycle_map (hcommOut_left C₁ C₂)
         (fun _ _ h => Sum.inl_injective ((fL κ e 1).injective h)) (not_sameCycle_closed q 0)
         (Equiv.Perm.SameCycle.symm (Quotient.exact h))⟩
-  | .inr q => ⟨Quotient.mk _ (fR κ e 1 (.inr q.1.out)), fun i h => by
+  | .inr q => ⟨Quotient.mk _ (fR κ e 1 (.inr q.val.out)), fun i h => by
       rw [Subsingleton.elim i 0] at h
       exact not_sameCycle_map (hcommOut_right C₁ C₂ hc)
         (fun _ _ h => Sum.inr_injective ((fR κ e 1).injective h)) (not_sameCycle_closed q 0)
@@ -205,13 +205,13 @@ theorem loopMapOut_bijective : Function.Bijective (loopMapOut C₁ C₂ hc) := b
         (not_sameCycle_closed q 0) h'))
   · intro Q
     have hQ := not_sameCycle_closed Q 0
-    obtain ⟨z, hz⟩ : ∃ z, Q.1.out = z := ⟨_, rfl⟩
+    obtain ⟨z, hz⟩ : ∃ z, Q.val.out = z := ⟨_, rfl⟩
     rw [hz] at hQ
     rcases z with i | t
     · exact absurd (by rw [Subsingleton.elim i 0]) hQ
     obtain ⟨x, rfl⟩ := (fvSplit κ e).surjective t
     rcases x with t | t
-    · have hw : ¬ SameCycle C₁.1.1 (.inr t) (.inl 0) := fun h => by
+    · have hw : ¬ SameCycle C₁.val.1 (.inr t) (.inl 0) := fun h => by
         obtain ⟨m, hm⟩ := (Equiv.Perm.SameCycle.symm h).exists_nat_pow_eq
         have := openPathOut_left C₁ C₂ ha hc m
         rw [hm] at this
@@ -220,15 +220,15 @@ theorem loopMapOut_bijective : Function.Bijective (loopMapOut C₁ C₂ hc) := b
         rw [Subsingleton.elim i 0] at h
         exact hw (Equiv.Perm.SameCycle.symm (Quotient.exact h))⟩
       refine ⟨.inl q, closedLoop_eq ?_⟩
-      have h1 : SameCycle (glueOut e C₁ C₂).1.1 (loopMapOut C₁ C₂ hc (.inl q)).1.out
-          (fL κ e 1 (.inl q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
-      have h2 : SameCycle C₁.1.1 q.1.out (.inr t) :=
+      have h1 : SameCycle (glueOut e C₁ C₂).val.1 (loopMapOut C₁ C₂ hc (.inl q)).val.out
+          (fL κ e 1 (.inl q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+      have h2 : SameCycle C₁.val.1 q.val.out (.inr t) :=
         Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
       refine h1.trans ((sameCycle_map (hcommOut_left C₁ C₂) (not_sameCycle_closed q 0)
         h2).trans ?_)
       rw [hz]
       rfl
-    · have hw : ¬ SameCycle C₂.1.1 (.inr t) (.inl 0) := fun h => by
+    · have hw : ¬ SameCycle C₂.val.1 (.inr t) (.inl 0) := fun h => by
         obtain ⟨m, hm⟩ := (Equiv.Perm.SameCycle.symm h).exists_nat_pow_eq
         have := openPathOut_right C₁ C₂ hc m
         rw [hm] at this
@@ -237,9 +237,9 @@ theorem loopMapOut_bijective : Function.Bijective (loopMapOut C₁ C₂ hc) := b
         rw [Subsingleton.elim i 0] at h
         exact hw (Equiv.Perm.SameCycle.symm (Quotient.exact h))⟩
       refine ⟨.inr q, closedLoop_eq ?_⟩
-      have h1 : SameCycle (glueOut e C₁ C₂).1.1 (loopMapOut C₁ C₂ hc (.inr q)).1.out
-          (fR κ e 1 (.inr q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
-      have h2 : SameCycle C₂.1.1 q.1.out (.inr t) :=
+      have h1 : SameCycle (glueOut e C₁ C₂).val.1 (loopMapOut C₁ C₂ hc (.inr q)).val.out
+          (fR κ e 1 (.inr q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+      have h2 : SameCycle C₂.val.1 q.val.out (.inr t) :=
         Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
       refine h1.trans ((sameCycle_map (hcommOut_right C₁ C₂ hc) (not_sameCycle_closed q 0)
         h2).trans ?_)
@@ -258,12 +258,12 @@ theorem loopWeight_glueOut (Φ : Lepton.Flavors F) {φ : Flavoring F κ}
     Fintype.prod_sum_type]
   congr 1
   · refine Finset.prod_congr rfl fun q _ => ?_
-    have h : SameCycle (glueOut e C₁ C₂).1.1 (loopMapOut C₁ C₂ hc (.inl q)).1.out
-        (fL κ e 1 (.inl q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+    have h : SameCycle (glueOut e C₁ C₂).val.1 (loopMapOut C₁ C₂ hc (.inl q)).val.out
+        (fL κ e 1 (.inl q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
     rw [fermionFlavor_eq_of_sameCycle hφ h, fermionFlavor_fL]
   · refine Finset.prod_congr rfl fun q _ => ?_
-    have h : SameCycle (glueOut e C₁ C₂).1.1 (loopMapOut C₁ C₂ hc (.inr q)).1.out
-        (fR κ e 1 (.inr q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+    have h : SameCycle (glueOut e C₁ C₂).val.1 (loopMapOut C₁ C₂ hc (.inr q)).val.out
+        (fR κ e 1 (.inr q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
     rw [fermionFlavor_eq_of_sameCycle hφ h, fermionFlavor_fR]
 
 end QED.GradedProof.X1C

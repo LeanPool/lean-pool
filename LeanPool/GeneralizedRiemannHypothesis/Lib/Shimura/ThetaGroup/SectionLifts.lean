@@ -84,7 +84,7 @@ noncomputable instance [i : IsAbelianScheme B] :
   @.mk _ _ _ (of_isPullback h.isPullback i.toSmooth) (of_isPullback h.isPullback i.toIsProper)
       (of_isPullback
                           (.of_bot (by simp_rw [w, h.isPullback]) (h.nsmul_id_comp _).symm
-                          h.isPullback) <| i.4 · ·)
+                          h.isPullback) <| i.nsmul_surjective · ·)
 
 variable {R} {A : Over (Spec R)} [IsLocalRing R] [AddObj A] {c : Pic A.left}
 
@@ -145,7 +145,7 @@ lemma IsSectionLift.picClass_eq : IsSectionLift _ L f Φ → L'.picClass = L.pic
 /-- For f : X' → X lying over the ring map φ : R → R' and M = f^*L, the φ-semilinear pull-back
 of global sections H⁰(L) → H⁰(M). -/
 @[simps! apply_coe] noncomputable def pullSections : L.H0 R →ₛₗ[φ] M.H0 R' := by
-  use! (⟨_, ·.2.imp (e ▸ ·.pull f) (e ▸ by tauto)⟩) <;> intros <;> ext <;>
+  use! (⟨_, ·.property.imp (e ▸ ·.pull f) (e ▸ by tauto)⟩) <;> intros <;> ext <;>
     simp_all; simp [← Category.assoc]
 
 lemma exists_isPullbackVia u (h : (N.mul (L.pull F.left).inv).IsFrame u) : ∃ Φ : _ →ₗ[R] _,
@@ -175,7 +175,7 @@ lemma exists_isSectionLift_coordSection {s : ι → N.H0 R} (H : ∀ i a B t, La
   LandsIn (t ≫ F.left) (L.opens a) → (∃ j, IsUnit ((s j).val i B t)) ∧ ∀ j, (s j).val i B t =
   (s a).val i B t * L.transition a j B (t ≫ F.left)) : ∃ Φ : _ →ₗ[R] _, IsSectionLift N L F.left Φ ∧
   ∀ j,
-  Φ (_root_.GRH.coordSection h j) = s j := have := (s · |>.2.1)
+  Φ (_root_.GRH.coordSection h j) = s j := have := (s · |>.property.1)
   (exists_isPullbackVia F (fun (i, a) ↦ (s a).val i) (by simp_all; grind)).imp fun Φ E ↦
                    ⟨⟨_, E⟩, fun j ↦
     H0_ext (·.ext_of_dominant (𝟙 _) · (L.pull F.left) (by
@@ -233,7 +233,8 @@ lemma IsSectionLift.comp {X'' μ L'' g Θ} : @IsSectionLift _ R'' _ _ _ X'' _ μ
 
 lemma IsSectionLift.exists_eq_smul {Ψ} [AddObj X'] (hX : HasConstFunctions X'.hom) : IsSectionLift _
   L f Φ → IsSectionLift _ L f Ψ → ∃ c : R', ∀ s, Φ s = c • Ψ s := fun ⟨_, u, _⟩ ⟨_, v, _⟩ ↦
-  (v.exists_eq_mul u.1).imp' (PointFn.ofSection · _ ζ[X'].1) fun c _ s ↦ H0_ext (·.ext_of_dominant
+  (v.exists_eq_mul u.1).imp' (PointFn.ofSection · _ ζ[X'].left) fun c _ s ↦ H0_ext
+      (·.ext_of_dominant
   (𝟙 _) · (L.pull f) fun _ _ t ↦ by simp_all [← isRegularOn_ofSection _ _, hX c _ _ t]; grind)
 
 lemma IsSectionLift.injective [IsSchemeTheoreticallyDominant f] [QuasiCompact f] :

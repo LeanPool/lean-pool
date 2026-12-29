@@ -42,7 +42,8 @@ include hϖ hx hτ hP in
 τ_i of τ act on x by a scalar. An exponent (θ, l) with l(x) ≠ 0 gives a permutation σ and an
 exponent (θ∘σ, l') with l'(σ⁻¹x) ≠ 0 and |θ_{σ(i)}(ϖ)| non-increasing, ϖ a uniformiser. -/
 lemma IsExponent.exists_sorted (hl : IsExponent ρ (torusChar θ) l) (h0 : l x ≠ 0) : ∃ σ : Perm _,
-  (∃ l, IsExponent ρ (torusChar (θ ∘ σ)) l ∧ l (ρ (permGL σ⁻¹) x) ≠ 0) ∧ Antitone ((‖θ · ϖ |>.1‖) ∘
+  (∃ l, IsExponent ρ (torusChar (θ ∘ σ)) l ∧ l (ρ (permGL σ⁻¹) x) ≠ 0) ∧
+      Antitone ((‖θ · ϖ |>.val‖) ∘
   σ) := exists_antitone_of_swap _ _ ⟨1, l, hl, by simpa⟩ fun σ i j c hf ⟨l, hl, h0⟩ ↦ by
   have ⟨h, n, k⟩ : i < j ∧ i ≠ j ∧ i.rev.val = j.rev + 1 := by simp at c; grind
   let π := σ * swap i j; set y := ρ _ x; set ξ := torusChar (θ ∘ σ)
@@ -66,7 +67,7 @@ lemma IsExponent.exists_sorted (hl : IsExponent ρ (torusChar θ) l) (h0 : l x �
     transvectionGL h c * diagGL t = diagGL t * (⟨_, H⟩ : proIwahori))) (U 1 z))
   have W {y} (hy : ∀ a, v a ≤ 1 → ρ (transvectionGL n a) y = y) : S y = s y :=
     map_compactMean_of_factor hl.apply_proIwahori fun k o ↦
-    (exists_swap_conj_mem_proIwahori c o).imp' _ fun c ↦ (⟨·, by simp [hy _ c.2]⟩)
+    (exists_swap_conj_mem_proIwahori c o).imp' _ fun c ↦ (⟨·, by simp [hy _ c.property]⟩)
   have G z κ : _ → _ • S _ = _ + _ := D w hw (by simp [w, *]) z ▸ quadratic_relation c κ
     hl.apply_proIwahori fun _ a ↦ T (by simp +decide [w, field, a.trans_lt, *])
   have P t (ht : t ∈ dominantTorus) z (h0 : l z = 0) : S (U t z) = torusChar (θ ∘ π) t * S z := by
@@ -154,7 +155,7 @@ translates of x, with finite-dimensional I₁-fixed part. Some exponent (θ, l) 
 and θ_i = τ_i on units, and V_x holds an eigenvector for θ∘σ with |θ_{σ(i)}(ϖ)|
 non-increasing. -/
 lemma exists_sorted_of_type (h0 : x ≠ 0) : ∃ θ, (∃ l, IsExponent ρ (torusChar θ) l ∧ l x ≠ 0) ∧
-  (∀ i ε, v ε.val = 1 → θ i ε = τ (mulSingle i ε)) ∧ ∃ σ : Perm _, Antitone ((‖θ · ϖ |>.1‖) ∘ σ) ∧
+  (∀ i ε, v ε.val = 1 → θ i ε = τ (mulSingle i ε)) ∧ ∃ σ : Perm _, Antitone ((‖θ · ϖ |>.val‖) ∘ σ) ∧
   ∃ y ∈ cyclicSpan ρ.ρ x, IsIwahoriEigen ρ (torusChar (θ ∘ σ)) y := by
   have ⟨s, ht, I⟩ := exists_iwahoriHeckeHom_injective ρ hϖ
   have R t : (cyclicSpan _ x).submoduleOf _ ∈ (iwahoriHeckeHom ρ t).invtSubmodule := fun _ ↦
@@ -166,7 +167,7 @@ lemma exists_sorted_of_type (h0 : x ≠ 0) : ∃ θ, (∃ l, IsExponent ρ (toru
     ⟨self_mem_cyclicSpan, by aesop (add simp [iwahoriHeckeHom, apply_ite])⟩)))
   have ⟨θ, c⟩ : ∃ θ, ∀ t, χ t = torusChar θ t :=
     ⟨torusChar.invFun (AwayMap.lift ⟨s,
-        _⟩ (dominantTorus.subtype.toLocalizationMap (Group.isUnit ·.1.1)
+        _⟩ (dominantTorus.subtype.toLocalizationMap (Group.isUnit ·.val.val)
     (eventually_pow_mul_mem_dominantTorus ht · |>.exists.rec fun k ↦ (⟨⟨⟨_, ·⟩, _, k, rfl⟩,
     by ac_rfl⟩)) (by simp)) (by simpa [*] using I.ne z)).toHomUnits, fun t ↦ by
       simp only [invFun_as_coe, apply_symm_apply, MonoidHom.coe_toHomUnits]

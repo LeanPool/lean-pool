@@ -39,15 +39,17 @@ namespace FPPCurvature
 
 open CurvatureVariance FPPLattice SimpleGraph
 
-/-- At a failed regular radius, the sufficiently smaller regular cylinder nests inside and
-resampling it witnesses the old failure together with the small approach test. -/
-theorem child_of_regularRadius (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (lam₁ lam₂ υ A₀ : ℝ) (hlam₁ : 0 < lam₁)
-    (hlam₁₂ : lam₁ < lam₂) (hlam₂ : lam₂ < 1 / 20) (hυ : 0 < υ) (hυ' : υ < lam₁ / 2)
-    (hA₀ : 1 ≤ A₀) (T₀ : ℕ) (hT₀ : 4 ≤ T₀) (D₀ τ α Creg D CD : ℝ) (hD₀ : 1 ≤ D₀) (hτ : 0 < τ)
-    (_hτ' : τ < 1 / 4) (hα : 0 < α) (hCreg : 0 < Creg) (hD : 10 * ((T₀ : ℝ) + 2) < D)
-    (hDC : 10 * Creg < D) (hDD₀ : 10 * (D₀ + 2) < D) (hCD : 0 < CD) :
+/-- The collar of `T₀ + 1` cells lies inside the collar of `T₀ + 2` cells. -/
+private theorem child_grid_collars (T₀ ρ : ℕ) (κ : ℤ) :
+    κ - ((T₀ + 2 : ℕ) : ℤ) * ρ ≤ κ - (T₀ + 1 : ℕ) * ρ ∧
+      κ + (T₀ + 1 : ℕ) * ρ ≤ κ + ((T₀ + 2 : ℕ) : ℤ) * ρ := by
+  have hh := Nat.cast_nonneg (α := ℤ) ρ
+  push_cast
+  constructor <;> linarith only [hh]
+
+/-- The conclusion of `child_of_regularRadius`. -/
+private abbrev ChildOfRegularRadiusConclusion (F : Measure ℝ≥0) (P : Measure (Config 1))
+    (μ : PtNorm 1) (lam₁ lam₂ υ A₀ : ℝ) (T₀ : ℕ) (D₀ τ α Creg D CD : ℝ) : Prop :=
     ∃ C₀s : ℝ, 10 ≤ C₀s ∧ ∀ C₀ : ℝ, C₀s ≤ C₀ →
     ∀ G : ℕ → ℝ → ℕ → ℤ → ℤ → Set (Config 1),
     (∀ k t ρ κ y, MeasurableSet (G k t ρ κ y) ∧
@@ -84,7 +86,19 @@ theorem child_of_regularRadius (F : Measure ℝ≥0) [IsProbabilityMeasure F] (h
             (gridHeight μ t (k ^ 19) (2 ^ j') i h) ∩
           G k t ((T₀ + 2) * 2 ^ j') (gridCut (2 ^ j') i) (gridHeight μ t (k ^ 19) (2 ^ j') i h) ∩
           crossingFailSet μ t (k ^ 19) i₀ i₁ f g (2 ^ j) (T₀ + 2) T₀ D σ M₀ τ (gridCut (2 ^ j) i)
-            (gridHeight μ t (k ^ 19) (2 ^ j) i h)) ω := by
+            (gridHeight μ t (k ^ 19) (2 ^ j) i h)) ω
+
+/-- The proof of `child_of_regularRadius`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem child_of_regularRadius_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (lam₁ lam₂ υ A₀ : ℝ) (hlam₁ : 0 < lam₁)
+    (hlam₁₂ : lam₁ < lam₂) (hlam₂ : lam₂ < 1 / 20) (hυ : 0 < υ) (hυ' : υ < lam₁ / 2)
+    (hA₀ : 1 ≤ A₀) (T₀ : ℕ) (hT₀ : 4 ≤ T₀) (D₀ τ α Creg D CD : ℝ) (hD₀ : 1 ≤ D₀) (hτ : 0 < τ)
+    (_hτ' : τ < 1 / 4) (hα : 0 < α) (hCreg : 0 < Creg) (hD : 10 * ((T₀ : ℝ) + 2) < D)
+    (hDC : 10 * Creg < D) (hDD₀ : 10 * (D₀ + 2) < D) (hCD : 0 < CD) :
+    ChildOfRegularRadiusConclusion F P μ lam₁ lam₂ υ A₀ T₀ D₀ τ α Creg D CD := by
+  unfold ChildOfRegularRadiusConclusion
   obtain ⟨C₁, _, C₀s, hC₁, _, hC₀s, kR, hR⟩ :=
     renew_of_regularRadius F hU P hP μ hμ lam₁ lam₂ υ A₀ hlam₁ hlam₁₂ hlam₂ hυ hυ' hA₀
       T₀ hT₀ D₀ α Creg D CD hD₀ hα hCreg hD hDC hCD
@@ -171,16 +185,7 @@ theorem child_of_regularRadius (F : Measure ℝ≥0) [IsProbabilityMeasure F] (h
   obtain ⟨hml, hmr⟩ := project_grid_collars_inside T₀ ρ ρ' hρ hρ' i hspanₛ
   have hTρ' : 0 < (T : ℤ) * ρ' := by positivity
   have hTρ : 0 < (T : ℤ) * ρ := by positivity
-  have hcl : c ≤ aM := by
-    dsimp only [c, aM, T]
-    push_cast
-    have hh := Nat.cast_nonneg (α := ℤ) ρ
-    linarith only [hh]
-  have hcr : bM ≤ d := by
-    dsimp only [d, bM, T]
-    push_cast
-    have hh := Nat.cast_nonneg (α := ℤ) ρ
-    linarith only [hh]
+  obtain ⟨hcl, hcr⟩ : c ≤ aM ∧ bM ≤ d := child_grid_collars T₀ ρ κ
   have hxl : xl ≤ lo := by dsimp only [xl, lo]; linarith only [hTρ']
   have hxr : hi ≤ xr := by dsimp only [xr, hi]; linarith only [hTρ']
   have hcx : c ≤ xl := hcl.trans hml
@@ -280,5 +285,54 @@ theorem child_of_regularRadius (F : Measure ℝ≥0) [IsProbabilityMeasure F] (h
       · exact hcSide.trans hh.1
       · exact hh.2.trans_le hcSide
     exact hdisj e (hpe e hep hside') (hqe e heq hside') hh
+
+/-- At a failed regular radius, the sufficiently smaller regular cylinder nests inside and
+resampling it witnesses the old failure together with the small approach test. -/
+theorem child_of_regularRadius (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (lam₁ lam₂ υ A₀ : ℝ) (hlam₁ : 0 < lam₁)
+    (hlam₁₂ : lam₁ < lam₂) (hlam₂ : lam₂ < 1 / 20) (hυ : 0 < υ) (hυ' : υ < lam₁ / 2)
+    (hA₀ : 1 ≤ A₀) (T₀ : ℕ) (hT₀ : 4 ≤ T₀) (D₀ τ α Creg D CD : ℝ) (hD₀ : 1 ≤ D₀) (hτ : 0 < τ)
+    (_hτ' : τ < 1 / 4) (hα : 0 < α) (hCreg : 0 < Creg) (hD : 10 * ((T₀ : ℝ) + 2) < D)
+    (hDC : 10 * Creg < D) (hDD₀ : 10 * (D₀ + 2) < D) (hCD : 0 < CD) :
+    ∃ C₀s : ℝ, 10 ≤ C₀s ∧ ∀ C₀ : ℝ, C₀s ≤ C₀ →
+    ∀ G : ℕ → ℝ → ℕ → ℤ → ℤ → Set (Config 1),
+    (∀ k t ρ κ y, MeasurableSet (G k t ρ κ y) ∧
+      IsDeterminedOutside (approachBoxEdges μ t (k ^ 19) ρ κ y)ᶜ (G k t ρ κ y)) →
+    (∃ k₁ ρ₁ : ℕ, ∀ k : ℕ, k₁ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ ρ : ℕ, ρ₁ ≤ ρ → ∀ κ y : ℤ,
+      ENNReal.ofReal (9 / 10) ≤ P (G k t ρ κ y)) →
+    ∃ M₀ : ℝ, 0 < M₀ ∧ ∀ σ : ℝ, 0 < σ → σ ≤ 1 → ∃ Bstar : ℝ, 1 ≤ Bstar ∧ ∃ k₀ : ℕ,
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ i₀ i₁ : ℤ, i₀ < i₁ →
+      ((((i₁ - i₀) * (k ^ 19 : ℕ) : ℤ)) : ℝ) ≤ 3 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+      ∀ (f g : Fin 2 → ℤ → EReal) (j j' : ℕ),
+      ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₂) ≤ ((2 ^ j' * k ^ 19 : ℕ) : ℝ) →
+      ((2 ^ j * k ^ 19 : ℕ) : ℝ) ≤ ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁) →
+      Bstar * 2 ^ j' ≤ 2 ^ j →
+      ∀ (i h : ℤ) (ω : Config 1),
+      2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ (((i - i₀) * (k ^ 19 : ℕ) : ℤ) : ℝ) →
+      2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ (((i₁ - i) * (k ^ 19 : ℕ) : ℤ) : ℝ) →
+      (∀ J, layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J) ω ≠ ⊤ ∧
+        layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J) ω ≠ ⊥) →
+      IsEncounter μ t (k ^ 19) i₀ i₁ f g (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀)
+        (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) i h ω →
+      IsRegularRadius F μ t (k ^ 19) i₀ i₁ f g (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀)
+        (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) T₀ D₀ α Creg D CD (2 ^ j) i h ω →
+      IsRegularRadius F μ t (k ^ 19) i₀ i₁ f g (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀)
+        (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) T₀ D₀ α Creg D CD (2 ^ j') i h ω →
+      ¬ RadiusPasses μ t (k ^ 19) i₀ i₁ f g σ D₀ τ T₀ (2 ^ j) (cutSite (k ^ 19) i h) ω →
+      resampleCylinderEdges μ t (k ^ 19) (2 ^ j') (T₀ + 2) D (gridCut (2 ^ j') i)
+          (gridHeight μ t (k ^ 19) (2 ^ j') i h) ⊆
+        resampleCylinderEdges μ t (k ^ 19) (2 ^ j) (T₀ + 2) D (gridCut (2 ^ j) i)
+          (gridHeight μ t (k ^ 19) (2 ^ j) i h) ∧
+      (1 / 2 : ℝ≥0∞) ≤ condOutside (fun _ : Edge 1 => F)
+        (resampleCylinderEdges μ t (k ^ 19) (2 ^ j') (T₀ + 2) D (gridCut (2 ^ j') i)
+          (gridHeight μ t (k ^ 19) (2 ^ j') i h))
+        (approachEvent μ t (k ^ 19) i₀ i₁ f g ((T₀ + 2) * 2 ^ j') C₀ (gridCut (2 ^ j') i)
+            (gridHeight μ t (k ^ 19) (2 ^ j') i h) ∩
+          G k t ((T₀ + 2) * 2 ^ j') (gridCut (2 ^ j') i) (gridHeight μ t (k ^ 19) (2 ^ j') i h) ∩
+          crossingFailSet μ t (k ^ 19) i₀ i₁ f g (2 ^ j) (T₀ + 2) T₀ D σ M₀ τ (gridCut (2 ^ j) i)
+            (gridHeight μ t (k ^ 19) (2 ^ j) i h)) ω :=
+  child_of_regularRadius_core F hU P hP μ hμ lam₁ lam₂ υ A₀ hlam₁ hlam₁₂ hlam₂ hυ hυ' hA₀ T₀ hT₀
+    D₀ τ α Creg D CD hD₀ hτ _hτ' hα hCreg hD hDC hDD₀ hCD
 
 end FPPCurvature

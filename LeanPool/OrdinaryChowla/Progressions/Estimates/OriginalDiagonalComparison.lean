@@ -158,7 +158,7 @@ theorem exists_originalDiagonalCorrection_expansion :
       _ ≤ Real.exp (tensorPowerBudget 2 p) ^ 2 :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) W.quadraticRoot.output_bound _
       _ = Real.exp (2 * tensorPowerBudget 2 p) := by
-        simpa only [Nat.cast_ofNat] using (Real.exp_nat_mul (tensorPowerBudget 2 p) 2).symm
+        simpa only [Nat.cast_ofNat] using (Real.exp_natCast_mul 2 (tensorPowerBudget 2 p)).symm
       _ ≤ _ := by
         apply Real.exp_le_exp.mpr
         norm_num [tensorPowerBudget]

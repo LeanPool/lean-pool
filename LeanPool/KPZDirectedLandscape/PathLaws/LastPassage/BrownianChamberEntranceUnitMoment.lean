@@ -115,17 +115,17 @@ theorem gaussian_wiener_product_envelope_integrable (n k : ℕ) :
 terminal tilt. -/
 theorem brownianChamber_entrance_doob_density_cancel {n : ℕ}
     (x : BrownianChamber n) (y : Fin n → ℝ) :
-    ((∏ j : Fin n, gaussianPDFReal 0 1 (x.1 j)) *
-      (Matrix.vandermonde x.1).det * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
-        (x.1 j - x.1 i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ))))) *
-      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det) =
-    (∏ j : Fin n, gaussianPDFReal 0 1 (x.1 j)) *
+    ((∏ j : Fin n, gaussianPDFReal 0 1 (x.val j)) *
+      (Matrix.vandermonde x.val).det * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
+        (x.val j - x.val i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ))))) *
+      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det) =
+    (∏ j : Fin n, gaussianPDFReal 0 1 (x.val j)) *
       (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
-        (x.1 j - x.1 i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
+        (x.val j - x.val i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
       (Matrix.vandermonde y).det := by
   -- Strict ordering makes the initial determinant nonzero, so it cancels.
-  have hx : (Matrix.vandermonde x.1).det ≠ 0 :=
-    ne_of_gt (vandermonde_det_pos_of_strictMono x.1 x.2)
+  have hx : (Matrix.vandermonde x.val).det ≠ 0 :=
+    ne_of_gt (vandermonde_det_pos_of_strictMono x.val x.property)
   field_simp
 
 /-- The compact shifted rows are controlled by the sum of their starting
@@ -139,13 +139,14 @@ theorem brownianChamberPath_norm_le_sum {n : ℕ} (x : Fin n → ℝ)
       |x i| + ‖(w i).restrict (Set.Icc 0 (1 : ℝ≥0))‖ := by
     apply (ContinuousMap.norm_le _ (by positivity)).2
     intro u
-    change |x i + w i ⟨u.1, u.2.1⟩| ≤ _
+    change |x i + w i ⟨u.val, u.property.1⟩| ≤ _
     calc
-      _ ≤ |x i| + |w i ⟨u.1, u.2.1⟩| := abs_add_le _ _
+      _ ≤ |x i| + |w i ⟨u.val, u.property.1⟩| := abs_add_le _ _
       _ ≤ _ := by
         gcongr
         exact ContinuousMap.norm_coe_le_norm
-          ((w i).restrict (Set.Icc 0 (1 : ℝ≥0))) ⟨⟨u.1, u.2.1⟩, ⟨bot_le, by exact_mod_cast u.2.2⟩⟩
+          ((w i).restrict (Set.Icc 0 (1 : ℝ≥0))) ⟨⟨u.val, u.property.1⟩, ⟨bot_le,
+              by exact_mod_cast u.property.2⟩⟩
   -- The maximum of finitely many rows is no larger than their nonnegative sum.
   apply (pi_norm_le_iff_of_nonneg (Finset.sum_nonneg (fun i hi => by positivity))).2
   intro i
@@ -192,19 +193,19 @@ theorem brownianChamberDoobPathLaw_lintegral {n : ℕ} (T : ℝ≥0)
     (hf : Measurable f) :
     ∫⁻ X, f X ∂brownianChamberDoobPathLaw T x =
       ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-          (fun i => brownianChamberPath T (x.1 i) (w i)) ∈ brownianChamberSurvival T},
-        ENNReal.ofReal ((Matrix.vandermonde (fun i => x.1 i + w i T)).det /
-          (Matrix.vandermonde x.1).det) *
-        f (fun i => brownianChamberPath T (x.1 i) (w i)) ∂(DL.brownianRowLaw n) := by
-  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.1 i) (w i)
+          (fun i => brownianChamberPath T (x.val i) (w i)) ∈ brownianChamberSurvival T},
+        ENNReal.ofReal ((Matrix.vandermonde (fun i => x.val i + w i T)).det /
+          (Matrix.vandermonde x.val).det) *
+        f (fun i => brownianChamberPath T (x.val i) (w i)) ∂(DL.brownianRowLaw n) := by
+  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.val i) (w i)
   have hF : Measurable F := (continuous_brownianChamberPaths_joint T).measurable.comp
     (measurable_const.prodMk measurable_id)
-  have hc (i : Fin n) : Measurable (brownianChamberPath T (x.1 i)) :=
+  have hc (i : Fin n) : Measurable (brownianChamberPath T (x.val i)) :=
     (continuous_brownianChamberPath_joint T).measurable.comp
       (measurable_const.prodMk measurable_id)
   have hv : Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) =>
       ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T X)).det /
-        (Matrix.vandermonde x.1).det)) := by
+        (Matrix.vandermonde x.val).det)) := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const
     apply Continuous.measurable
@@ -212,7 +213,7 @@ theorem brownianChamberDoobPathLaw_lintegral {n : ℕ} (T : ℝ≥0)
     apply continuous_pi; intro i
     apply continuous_pi; intro j
     change Continuous (fun X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) =>
-      X i ⟨T, T.2, le_rfl⟩ ^ (j : ℕ))
+      X i ⟨T, T.val_nonneg, le_rfl⟩ ^ (j : ℕ))
     fun_prop
   have hS : MeasurableSet (brownianChamberSurvival (n := n) T) :=
     measurableSet_ordered_paths
@@ -228,17 +229,17 @@ initial determinant, by `brownianChamberDoobPathLaw_lintegral` and
 `brownianChamber_entrance_doob_density_cancel`. -/
 theorem brownianChamberEntrance_density_mul_first_moment {n : ℕ}
     (x : BrownianChamber n) :
-    ENNReal.ofReal (((∏ j : Fin n, gaussianPDFReal 0 1 (x.1 j)) *
-      (Matrix.vandermonde x.1).det) * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
-        (x.1 j - x.1 i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ))))) *
+    ENNReal.ofReal (((∏ j : Fin n, gaussianPDFReal 0 1 (x.val j)) *
+      (Matrix.vandermonde x.val).det) * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
+        (x.val j - x.val i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ))))) *
       (∫⁻ X, ENNReal.ofReal ‖X‖ ∂brownianChamberDoobPathLaw 1 x) =
     ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-        (fun i => brownianChamberPath 1 (x.1 i) (w i)) ∈ brownianChamberSurvival 1},
-      ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 1 (x.1 j)) *
+        (fun i => brownianChamberPath 1 (x.val i) (w i)) ∈ brownianChamberSurvival 1},
+      ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 1 (x.val j)) *
         (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
-          (x.1 j - x.1 i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
-        (Matrix.vandermonde (fun i => x.1 i + w i 1)).det) *
-      ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖
+          (x.val j - x.val i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
+        (Matrix.vandermonde (fun i => x.val i + w i 1)).det) *
+      ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖
         ∂(DL.brownianRowLaw n) := by
   -- Expand the literal compact law before moving the finite density inside.
   rw [brownianChamberDoobPathLaw_lintegral 1 x _
@@ -246,7 +247,7 @@ theorem brownianChamberEntrance_density_mul_first_moment {n : ℕ}
   apply lintegral_congr
   intro w
   -- Nonnegativity of the entrance density permits combining the real factors.
-  have hρ := gaussian_chamber_entrance_nonneg (n := n) (t := 1) (by norm_num) x.1 x.2
+  have hρ := gaussian_chamber_entrance_nonneg (n := n) (t := 1) (by norm_num) x.val x.property
   norm_num only [NNReal.coe_one] at hρ
   rw [← mul_assoc, ← ENNReal.ofReal_mul hρ,
     brownianChamber_entrance_doob_density_cancel]
@@ -257,7 +258,7 @@ theorem measurable_brownianChamberDoobPathLaw_lintegral {n : ℕ} (T : ℝ≥0)
     (f : (Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) → ℝ≥0∞) (hf : Measurable f) :
     Measurable (fun x : BrownianChamber n => ∫⁻ X, f X ∂brownianChamberDoobPathLaw T x) := by
   let F := fun p : BrownianChamber n × (Fin n → C(ℝ≥0, ℝ)) =>
-    fun i => brownianChamberPath T (p.1.1 i) (p.2 i)
+    fun i => brownianChamberPath T (p.1.val i) (p.2 i)
   have hF : Measurable F := (continuous_brownianChamberPaths_joint T).measurable.comp
     ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
   have hdet : Continuous (fun y : Fin n → ℝ => (Matrix.vandermonde y).det) := by
@@ -267,13 +268,13 @@ theorem measurable_brownianChamberDoobPathLaw_lintegral {n : ℕ} (T : ℝ≥0)
     change Continuous (fun y : Fin n → ℝ => y i ^ (j : ℕ))
     fun_prop
   have hterminal : Measurable (fun p : BrownianChamber n × (Fin n → C(ℝ≥0, ℝ)) =>
-      fun i => p.1.1 i + p.2 i T) := by
+      fun i => p.1.val i + p.2 i T) := by
     apply Measurable.of_eval; intro i
     exact ((measurable_pi_apply i).comp (measurable_subtypeVal.comp measurable_fst)).add
       (((continuous_eval_const T).measurable).comp ((measurable_pi_apply i).comp measurable_snd))
   have hv : Measurable (fun p : BrownianChamber n × (Fin n → C(ℝ≥0, ℝ)) =>
-      ENNReal.ofReal ((Matrix.vandermonde (fun i => p.1.1 i + p.2 i T)).det /
-        (Matrix.vandermonde p.1.1).det) * f (F p)) :=
+      ENNReal.ofReal ((Matrix.vandermonde (fun i => p.1.val i + p.2 i T)).det /
+        (Matrix.vandermonde p.1.val).det) * f (F p)) :=
     ((hdet.measurable.comp hterminal).div
       (hdet.measurable.comp (measurable_subtypeVal.comp measurable_fst))).ennreal_ofReal.mul
         (hf.comp hF)
@@ -286,7 +287,7 @@ theorem measurable_brownianChamberDoobPathLaw_lintegral {n : ℕ} (T : ℝ≥0)
   convert hm using 1
   funext x
   have hs : MeasurableSet {w : Fin n → C(ℝ≥0, ℝ) |
-      (fun i => brownianChamberPath T (x.1 i) (w i)) ∈ brownianChamberSurvival T} :=
+      (fun i => brownianChamberPath T (x.val i) (w i)) ∈ brownianChamberSurvival T} :=
     measurableSet_ordered_paths.preimage (hF.comp (measurable_const.prodMk measurable_id))
   rw [brownianChamberDoobPathLaw_lintegral T x f hf, ← lintegral_indicator hs]
   rfl
@@ -297,9 +298,9 @@ theorem brownianChamberEntranceMeasure_one_lintegral {n : ℕ}
     (f : BrownianChamber n → ℝ≥0∞) (hf : Measurable f) :
     ∫⁻ x, f x ∂brownianChamberEntranceMeasure n 1 =
     ∫⁻ x : BrownianChamber n,
-      ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 1 (x.1 j)) *
-        (Matrix.vandermonde x.1).det * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
-          (x.1 j - x.1 i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ))))) * f x
+      ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 1 (x.val j)) *
+        (Matrix.vandermonde x.val).det * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
+          (x.val j - x.val i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ))))) * f x
       ∂((volume : Measure (Fin n → ℝ)).comap Subtype.val) := by
   let ρ := fun y : Fin n → ℝ => ENNReal.ofReal
     ((∏ j : Fin n, gaussianPDFReal 0 1 (y j)) * (Matrix.vandermonde y).det *
@@ -309,7 +310,7 @@ theorem brownianChamberEntranceMeasure_one_lintegral {n : ℕ}
   have hF : Measurable F :=
     (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).measurable_extend
       hf measurable_const
-  have hFeq (x : BrownianChamber n) : F x.1 = f x :=
+  have hFeq (x : BrownianChamber n) : F x.val = f x :=
     Subtype.val_injective.extend_apply f (fun _ => 0) x
   have hρ : Measurable ρ := by
     apply Measurable.ennreal_ofReal
@@ -340,12 +341,12 @@ theorem brownianChamberEntrance_unit_moment_eq {n : ℕ} :
       ∂brownianChamberEntranceMeasure n 1) =
     ∫⁻ x : BrownianChamber n,
       ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-          (fun i => brownianChamberPath 1 (x.1 i) (w i)) ∈ brownianChamberSurvival 1},
-        ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 1 (x.1 j)) *
+          (fun i => brownianChamberPath 1 (x.val i) (w i)) ∈ brownianChamberSurvival 1},
+        ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 1 (x.val j)) *
           (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
-            (x.1 j - x.1 i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
-          (Matrix.vandermonde (fun i => x.1 i + w i 1)).det) *
-        ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖
+            (x.val j - x.val i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
+          (Matrix.vandermonde (fun i => x.val i + w i 1)).det) *
+        ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖
           ∂(DL.brownianRowLaw n)
       ∂((volume : Measure (Fin n → ℝ)).comap Subtype.val) := by
   -- Measurability permits expanding the actual entrance measure.
@@ -503,26 +504,26 @@ theorem brownianChamberEntrance_unit_moment {n : ℕ} :
   -- Bound the restricted integrand pointwise by the joint envelope.
   rw [brownianChamberEntrance_unit_moment_eq]
   calc
-    _ ≤ ∫⁻ x : BrownianChamber n, ∫⁻ w, ENNReal.ofReal (E (x.1, w)) ∂ν
+    _ ≤ ∫⁻ x : BrownianChamber n, ∫⁻ w, ENNReal.ofReal (E (x.val, w)) ∂ν
         ∂(μ.comap Subtype.val) := by
       apply lintegral_mono
       intro x
       calc
         _ ≤ ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-            (fun i => brownianChamberPath 1 (x.1 i) (w i)) ∈ brownianChamberSurvival 1},
-            ENNReal.ofReal (E (x.1, w)) ∂ν := by
+            (fun i => brownianChamberPath 1 (x.val i) (w i)) ∈ brownianChamberSurvival 1},
+            ENNReal.ofReal (E (x.val, w)) ∂ν := by
           apply lintegral_mono
           intro w
           dsimp only
           calc
-            _ ≤ ENNReal.ofReal |(∏ j : Fin n, gaussianPDFReal 0 1 (x.1 j)) *
+            _ ≤ ENNReal.ofReal |(∏ j : Fin n, gaussianPDFReal 0 1 (x.val j)) *
                   (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
-                    (x.1 j - x.1 i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
-                  (Matrix.vandermonde (fun i => x.1 i + w i 1)).det| * _ :=
+                    (x.val j - x.val i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))) *
+                  (Matrix.vandermonde (fun i => x.val i + w i 1)).det| * _ :=
               by gcongr; exact le_abs_self _
-            _ = ENNReal.ofReal (_ * ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖) :=
+            _ = ENNReal.ofReal (_ * ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖) :=
               (ENNReal.ofReal_mul (abs_nonneg _)).symm
-            _ ≤ _ := ENNReal.ofReal_le_ofReal (brownianChamberEntrance_unit_moment_bound x.1 w)
+            _ ≤ _ := ENNReal.ofReal_le_ofReal (brownianChamberEntrance_unit_moment_bound x.val w)
         _ ≤ _ := lintegral_mono' Measure.restrict_le_self le_rfl
     -- Drop the chamber restriction and apply the product lintegral.
     _ ≤ ∫⁻ x, ∫⁻ w, ENNReal.ofReal (E (x, w)) ∂ν ∂μ := by

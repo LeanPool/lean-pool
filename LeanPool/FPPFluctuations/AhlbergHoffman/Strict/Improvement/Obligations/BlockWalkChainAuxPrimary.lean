@@ -67,9 +67,9 @@ theorem tol_small (hs1 : (g.s : ℝ) < 1 / 10) : 10 * tol g < 1 := by
 /-- The node `c_j`: common vertex, clock of `G` near `j`, height of the wall near `0`. -/
 theorem primaryNode_bounds (hg : PrimaryGood π L φ x) {j gj wj : ℤ}
     (h : primaryNode π L φ j x = some (gj, wj)) :
-    (copyWalk π (wall g n φ j) (completionWorld π L .primary x)).1.1 wj =
-      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj ∧
-    |(copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 (gj : ℝ) - j| ≤ 2 * tol g ∧
+    (copyWalk π (wall g n φ j) (completionWorld π L .primary x)).val.1 wj =
+      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj ∧
+    |(copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 (gj : ℝ) - j| ≤ 2 * tol g ∧
     |hgt π φ j (completionWorld π L .primary x) (wj : ℝ)| ≤ 2 * tol g :=
   node_bounds π φ j _ hg.long (hg.wall j) h
 
@@ -83,8 +83,8 @@ theorem primaryNode_order (hg : PrimaryGood π L φ x) {j gj wj gj' wj' : ℤ}
   have h4 := tol_small hg.small
   push_cast at b1
   rw [abs_le] at a1 b1
-  have hlt : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 (gj : ℝ) <
-      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 (gj' : ℝ) := by
+  have hlt : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 (gj : ℝ) <
+      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 (gj' : ℝ) := by
     linarith [a1.2, b1.1]
   refine lt_of_le_of_ne (idx_le_of_clock_lt π _ hlt) ?_
   rintro rfl
@@ -95,8 +95,8 @@ theorem longPortionWalk_spec (hg : PrimaryGood π L φ x) {j gj wj gj' wj' : ℤ
     (h0 : primaryNode π L φ j x = some (gj, wj)) (h1 : primaryNode π L φ (j + 1) x = some (gj',
       wj')) :
     ∃ w, longPortionWalk π L φ j x = some w ∧
-      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj ∧
-      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj' ∧
+      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj ∧
+      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj' ∧
       DartsIn (retainedEdges g n L .primary) w := by
   have hlt := primaryNode_order hg h0 h1
   obtain ⟨w, hw⟩ := occSegment_eq_some (copyWalk π (longRoad g n) (completionWorld π L .primary x))
@@ -115,8 +115,8 @@ theorem rowWalk_spec (hg : PrimaryGood π L φ x) (upper : Bool) {j gj wj gj' wj
     (h0 : primaryNode π L φ j x = some (gj, wj)) (h1 : primaryNode π L φ (j + 1) x = some (gj',
     wj')) :
     ∃ w, rowWalk π L φ j upper x = some w ∧
-      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj ∧
-      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj' ∧
+      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj ∧
+      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj' ∧
       DartsIn (retainedEdges g n L .primary) w := by
   obtain ⟨t, ht⟩ := hg.minimizer j (primaryRow j upper)
   have hs0 := s_pos_real g
@@ -187,8 +187,8 @@ theorem columnWalk_spec (hg : PrimaryGood π L φ x) {j gj wj gj' wj' : ℤ}
     (h0 : primaryNode π L φ j x = some (gj, wj)) (h1 : primaryNode π L φ (j + 1) x = some (gj',
     wj')) :
     ∃ w, columnWalk π L φ j x = some w ∧
-      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj ∧
-      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj' ∧
+      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj ∧
+      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj' ∧
       DartsIn (retainedEdges g n L .primary) w := by
   obtain ⟨w₁, e₁, s₁, f₁, d₁⟩ := longPortionWalk_spec hg h0 h1
   obtain ⟨w₂, e₂, s₂, f₂, d₂⟩ := rowWalk_spec hg false h0 h1
@@ -202,7 +202,8 @@ theorem columnWalk_spec (hg : PrimaryGood π L φ x) {j gj wj gj' wj' : ℤ}
 /-- The abscissa of the vertex of `G` at the node `c_j` is within `3 tol` of `j`. -/
 theorem nodeVertex_xi1 (hg : PrimaryGood π L φ x) (j : ℤ) :
     |abCoord g ((1 / (n : ℝ)) • toPlane
-      ((copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 (nodeG π L φ x j))) 0 - j| ≤
+      ((copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 (nodeG π L φ x j))) 0 - j|
+          ≤
       3 * tol g := by
   obtain ⟨gj, wj, h⟩ := hg.node j
   rw [nodeG_eq h]
@@ -215,14 +216,16 @@ theorem nodeVertex_xi1 (hg : PrimaryGood π L φ x) (j : ℤ) :
 /-- The concatenation of the columns over `[t₀, t₁)`. -/
 theorem chain_spec (hg : PrimaryGood π L φ x) (t₀ t₁ : ℤ) (h : t₀ < t₁) :
     ∃ w, chainWalk (fun i => columnWalk π L φ i x) t₀ (t₁ - t₀).toNat = some w ∧
-      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 (nodeG π L φ x t₀)
+      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
+          (nodeG π L φ x t₀)
       ∧
-      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 (nodeG π L φ x t₁)
+      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
+          (nodeG π L φ x t₁)
       ∧
       DartsIn (retainedEdges g n L .primary) w ∧ 1 ≤ w.length := by
   have hk : (((t₁ - t₀).toNat : ℕ) : ℤ) = t₁ - t₀ := Int.toNat_of_nonneg (by omega)
   obtain ⟨w, hw, hs, hf, hd⟩ := chainWalk_spec (fun i => columnWalk π L φ i x) t₀
-    (fun j => (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 (nodeG π L φ x j))
+    (fun j => (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 (nodeG π L φ x j))
     (fun d => (⟨d.edge, d.edge_mem⟩ : Edge) ∈ retainedEdges g n L .primary) (t₁ - t₀).toNat
     (by omega) (by
       intro i _
@@ -255,9 +258,9 @@ by
 /-- The primary block walk exists, joins the selected primary nodes and travels retained edges. -/
 theorem primaryBlockWalk_spec (hg : PrimaryGood π L φ x) (hL : 0 < L) (m : ℤ) :
     ∃ w, primaryBlockWalk π L φ m x = some w ∧
-      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1
+      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
         (nodeG π L φ x (selectedEnd π L φ m x)) ∧
-      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1
+      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
         (nodeG π L φ x (selectedEnd π L φ (m + 1) x)) ∧
       DartsIn (retainedEdges g n L .primary) w ∧ 1 ≤ w.length := by
   unfold primaryBlockWalk

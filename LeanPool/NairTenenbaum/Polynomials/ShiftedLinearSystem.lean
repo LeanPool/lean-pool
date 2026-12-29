@@ -80,7 +80,7 @@ theorem polynomialHeight_X_add_C (a : ℤ) :
       simpa only [coeff_add, coeff_X_one, coeff_C_succ, add_zero, Int.natAbs_one] using
           le_max_left 1 a.natAbs
     simp only [coeff_add, coeff_X, coeff_C]
-    simp [hi₀, Ne.symm hi₁]
+    simp [hi₀, hi₁]
   · apply max_le
     · have H := coeff_natAbs_le_height (X + C a : ℤ[X]) 1
       rw [coeff_add, coeff_X_one, coeff_C_succ] at H

@@ -14,6 +14,7 @@ public import LeanPool.MandelbrotLocalConnectivity.Passage
 public import LeanPool.MandelbrotLocalConnectivity.SiblingAngles
 public import LeanPool.MandelbrotLocalConnectivity.Koebe
 public import LeanPool.MandelbrotLocalConnectivity.FirstStep
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # Sections 19 and 20 of [Jas26b]: angles and passages along the sibling ray
@@ -4247,7 +4248,7 @@ lemma lift_disk (P : Polynomial ℂ) {b : ℂ} {R : ℝ} (hR : 0 < R)
     by
     rw [continuousOn_iff_continuous_domRestrict]
     refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
-    rw [domRestrict_apply, hGe _ y.2]; rfl
+    rw [domRestrict_apply, hGe _ y.property]; rfl
   have hGa : G z₀ = Z α := by rw [hGe z₀ hz, hg0]
   have hder : ∀ y ∈ ball b R, HasDerivAt G (P.derivative.eval (G y))⁻¹ y := fun y h =>
     by
@@ -4264,8 +4265,8 @@ lemma lift_disk (P : Polynomial ℂ) {b : ℂ} {R : ℝ} (hR : 0 < R)
   have hlift : ∀ t ∈ Icc α β, Z t = G (P.eval (Z t)) :=
     by
     have : PreconnectedSpace (Icc α β) := Subtype.preconnectedSpace isPreconnected_Icc
-    let g₁ : Icc α β → P.eval ⁻¹' ball b R := fun t => ⟨Z t, hsub (hb t t.2)⟩
-    let g₂ : Icc α β → P.eval ⁻¹' ball b R := fun t => g ⟨P.eval (Z t), hsub (hb t t.2)⟩
+    let g₁ : Icc α β → P.eval ⁻¹' ball b R := fun t => ⟨Z t, hsub (hb t t.property)⟩
+    let g₂ : Icc α β → P.eval ⁻¹' ball b R := fun t => g ⟨P.eval (Z t), hsub (hb t t.property)⟩
     have hZ' : Continuous fun t : Icc α β => Z t :=
       continuousOn_iff_continuous_domRestrict.1 hZ
     have c1 : Continuous g₁ := hZ'.subtype_mk _
@@ -4274,7 +4275,7 @@ lemma lift_disk (P : Polynomial ℂ) {b : ℂ} {R : ℝ} (hR : 0 < R)
       (ball b R).restrictPreimage P.eval ∘ g₁ = (ball b R).restrictPreimage P.eval ∘ g₂ :=
       by
       funext t
-      have := congrFun hg ⟨P.eval (Z t), hsub (hb t t.2)⟩
+      have := congrFun hg ⟨P.eval (Z t), hsub (hb t t.property)⟩
       exact this.symm
     have := hcov.eq_of_comp_eq c1 c2 he ⟨α, hα⟩ hg0.symm
     intro t ht

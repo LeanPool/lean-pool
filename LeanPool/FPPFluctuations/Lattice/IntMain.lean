@@ -43,8 +43,8 @@ open CurvatureVariance CurvatureVariance.Infra.FPP Filter MeasureTheory Probabil
 open scoped ENNReal NNReal
 
 private theorem intMain_rounded_shape_error (μ : PtNorm 1) (n : ℕ) (hn : 1 ≤ n) (t : ℝ) :
-    (n : ℝ) * slopeCost μ t - μ.1 (pt2 0 1) / 2 ≤
-      μ.1 (point (vtx n (round ((n : ℝ) * t)))) := by
+    (n : ℝ) * slopeCost μ t - μ.val (pt2 0 1) / 2 ≤
+      μ.val (point (vtx n (round ((n : ℝ) * t)))) := by
   let y := round ((n : ℝ) * t)
   let s : ℝ := (y : ℝ) / n
   have hnpos : 0 < (n : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mp hn)
@@ -54,17 +54,17 @@ private theorem intMain_rounded_shape_error (μ : PtNorm 1) (n : ℕ) (hn : 1 �
       rw [mul_sub, mul_div_cancel₀ _ hnpos.ne']
     rw [← abs_of_pos hnpos, ← abs_mul, hmul]
     exact abs_sub_round _
-  have hdiff : (n : ℝ) * (slopeCost μ t - slopeCost μ s) ≤ μ.1 (pt2 0 1) / 2 := by
+  have hdiff : (n : ℝ) * (slopeCost μ t - slopeCost μ s) ≤ μ.val (pt2 0 1) / 2 := by
     calc
-      _ ≤ n * (μ.1 (pt2 0 1) * |t - s|) :=
+      _ ≤ n * (μ.val (pt2 0 1) * |t - s|) :=
         mul_le_mul_of_nonneg_left
           ((le_abs_self _).trans (abs_slopeCost_sub_le μ t s)) hnpos.le
-      _ = μ.1 (pt2 0 1) * (n * |t - s|) := by ring
-      _ ≤ μ.1 (pt2 0 1) * (1 / 2) :=
+      _ = μ.val (pt2 0 1) * (n * |t - s|) := by ring
+      _ ≤ μ.val (pt2 0 1) * (1 / 2) :=
         mul_le_mul_of_nonneg_left hround (apply_nonneg _ _)
       _ = _ := by ring
   rw [norm_point_vtx_eq_mul_slopeCost μ n hn y]
-  change (n : ℝ) * slopeCost μ t - μ.1 (pt2 0 1) / 2 ≤ n * slopeCost μ s
+  change (n : ℝ) * slopeCost μ t - μ.val (pt2 0 1) / 2 ≤ n * slopeCost μ s
   rw [mul_sub] at hdiff
   linarith only [hdiff]
 
@@ -136,7 +136,7 @@ theorem int_passageTime_scaleR_bounds_of_envelope_comparison_of_negative_deviati
     have h := hgrowth t ht s hs
     rwa [show (((3 : ℝ) / 2 - 1 / 4) - 1) / (2 * (3 / 2 - 1 / 4) - 1) =
       1 / 6 by norm_num] at h
-  let D := μ.1 (pt2 0 1) / 2
+  let D := μ.val (pt2 0 1) / 2
   obtain ⟨nRound, hnRound⟩ := eventually_atTop.mp
     (((tendsto_rpow_atTop (show (0 : ℝ) < 1 / 6 by norm_num)).comp
       tendsto_natCast_atTop_atTop).eventually_ge_atTop (D / (η / 2 * k)))

@@ -33,15 +33,15 @@ theorem ae_compatible_of_pointwise {ι : Type*} [Countable ι]
   classical
   -- Work on the intersection itself, so degenerate intersections are included.
   have hp (i j : ι) : ∀ᵐ f ∂μ, ∀ x : ↥(S i ∩ S j),
-      f i ⟨x.1, x.2.1⟩ = f j ⟨x.1, x.2.2⟩ := by
+      f i ⟨x.val, x.property.1⟩ = f j ⟨x.val, x.property.2⟩ := by
     obtain ⟨D, hD, hdense⟩ := TopologicalSpace.exists_countable_dense (↥(S i ∩ S j))
     have hc : ∀ᵐ f ∂μ, ∀ x ∈ D,
-        f i ⟨x.1, x.2.1⟩ = f j ⟨x.1, x.2.2⟩ :=
-      (ae_ball_iff hD).2 (fun x _ => h i j x.1 x.2.1 x.2.2)
+        f i ⟨x.val, x.property.1⟩ = f j ⟨x.val, x.property.2⟩ :=
+      (ae_ball_iff hD).2 (fun x _ => h i j x.val x.property.1 x.property.2)
     filter_upwards [hc] with f hf x
     -- The closed equalizer contains the dense set.
     exact closure_minimal
-      (t := {y : ↥(S i ∩ S j) | f i ⟨y.1, y.2.1⟩ = f j ⟨y.1, y.2.2⟩})
+      (t := {y : ↥(S i ∩ S j) | f i ⟨y.val, y.property.1⟩ = f j ⟨y.val, y.property.2⟩})
       (fun y hy => hf y hy) (isClosed_eq
       ((f i).continuous.comp (continuous_subtypeVal.subtype_mk _))
       ((f j).continuous.comp (continuous_subtypeVal.subtype_mk _))) (hdense x)

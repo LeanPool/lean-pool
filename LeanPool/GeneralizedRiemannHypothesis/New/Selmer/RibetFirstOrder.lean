@@ -140,7 +140,7 @@ private lemma lift_reindex_fromBlocks {O R G r σ : Type} [CommRing O] [CommRing
           a))) := by
   apply (Equiv.symm_apply_eq _).mp
   ext1 ⟨⟩ ⟨⟩ <;> simp [blocks, lift_apply, Finsupp.sum, Matrix.sum_apply, diagonal,
-    apply_ite (Algebra.ofId O R)]
+    apply_ite (algebraMap O R)]
 
 private lemma det_comp_map_fromBlocks {R A ι r σ : Type} [CommRing R] [Fintype ι] [Fintype r]
     [Fintype σ] {t : ℕ} (coordinateEquivalence : r ⊕ Fin t ≃ σ) {χ : A → Matrix σ σ R}
@@ -396,10 +396,14 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
   let V := Fintype.linearCombination Λ[G] (U ∘ x - 1)
   let v {ι} := (LinearMap.toSpanSingleton O _ (U 1)).compLeft ι
   have hU y g : χ y (U g) = _ := lift_of ..
-  have hv y m : χ y (V (v m)) = μ (T m y) := by simp [V, v, T, hU, Fintype.linearCombination]
+  have scalarImage y (c : O) :
+      χ y (MonoidAlgebra.single 1 (algebraMap O Λ c)) = algebraMap O _ c := by
+    simp [χ, lift_single, Algebra.smul_def, ← IsScalarTower.algebraMap_apply]
+  have hv y m : χ y (V (v m)) = μ (T m y) := by
+    simp [V, v, T, hU, Fintype.linearCombination, scalarImage, ← Algebra.smul_def]
   let ω := Finsupp.linearCombination O z (ribetNormaliser (γ π) a (y π) (p₀ * C) n)
   let N := Submodule.comap V (span _ {r | ∀ g, (fun x ↦ algebraMap _ _ (χ x r * χ x (U g)).trace) ∈
-    𝒥} ⊔ .map (.mulRight _ (V (v ω))) (RingHom.ker (η 0)))
+    𝒥} ⊔ .map (.mulRight _ (V (v ω))) (RingHom.ker (η 0).toRingHom))
   have le r (h : ∀ x, χ x (V r) = 0) : r ∈ N := mem_sup_left (subset_span (by
     simp [h, ← Pi.zero_def]))
   have hg g h := le (v (z (g * h) - z g) - U g • v (z h)) (by simp [*, mul_sub])
@@ -475,7 +479,7 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
   choose d hd ζ hI h₃ using (mem_sup.1 <| fittingIdeal.sup_smul_top_le <| hΓ ·)
   let a := (∏ v, (o v).eval 1) * C ^ #s
   choose _ w z hw using (mem_span_set'.1 <| hd ·)
-  choose B h e' using (z · · |>.2)
+  choose B h e' using (z · · |>.property)
   choose w' h k' using h
   let M (i : ∀ _, _) := of ((fun v ↦
     Pi.single (inl v) (Polynomial.aeval (U (δ v)) (o v))) ⊕ᵥ (ν ⊕ᵥ (∑ e, q e • w' e (i e) ·)))
@@ -495,7 +499,7 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
     simpa [V, x, hU] using congr(μ $(hH v y))) (Sum.rec hn
       (N.sum_smul_mem _ fun e _ ↦ h e _ ·))) (hB₀ j)))
   have H (y : 𝓧) n hn : ((∑ i, f i).val y).coeff n = _ := .trans (by
-    simp [(hf · y fun m (k : _ = _) ↦ by simp +contextual [*]), ↓D, (det_classical _).symm.trans
+    simp [(hf · y fun m (k : η 0 m = 0) ↦ by simp +contextual [*]), ↓D, (det_classical _).symm.trans
       (det_blockDiagonal _), R, trace, e, ← hw, ← e', hq, Fintype.prod_sum, hk, hk',
       ← coordinateEquivalence.sum_comp, Matrix.map, κ, Λ, ← MvPolynomial.coeff_map]
     ac_rfl) (congrArg (algebraMap O L) (hd' (((Matrix.comp ..)

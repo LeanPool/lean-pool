@@ -108,7 +108,7 @@ lemma compact_box {W : ∀ i, Set (X i)} (h : ∀ i, IsCompact (W i))
   have c : Continuous f := by
     apply b.continuous_of_late
     · simp only [hf]
-      exact fun i => continuous_subtype_val.comp (continuous_apply i)
+      exact fun i => continuous_subtypeVal.comp (continuous_apply i)
     · exact e.mono fun i hi x => by rw [hf]; exact hi _ (x i).property
   have : b.box W = Set.range f := by
     ext x

@@ -587,7 +587,7 @@ theorem exists_act {r : ℂ} (P : Tun.Po n t t' r) (hc : c ∈ Tun.Co n t t' r) 
       rw [h7.fderiv, Str.det_comp, e3]
       have := norm_pos_iff.2 h6
       positivity
-  obtain ⟨Φ, b, ε, N, Z, z1, z2, z3, z4⟩ := strip_of_conj hg.continuous hgK y₀.2 C hyK hl
+  obtain ⟨Φ, b, ε, N, Z, z1, z2, z3, z4⟩ := strip_of_conj hg.continuous hgK y₀.property C hyK hl
   obtain ⟨k, hk⟩ := A.C.per
   obtain ⟨k', hk'⟩ := A.C.per'
   obtain ⟨n1, n2, n3, n4, n5⟩ := num A

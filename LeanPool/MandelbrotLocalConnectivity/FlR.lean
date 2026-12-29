@@ -193,11 +193,12 @@ theorem lvs_conj (H : Lvs b c n t t' ρ y) (j : ℕ) {d : M} (hd : HRes c (n j) 
   have hK1 : Kn (d : ℂ) 1 = fill (d : ℂ) :=
     by
     have h1 : QL (f d)^[1] (ball 0 8) (ball (d : ℂ) 64) :=
-      by rw [iterate_one]; exact PrimCopy.f_ql (PrimCopy.norm_two d.2)
+      by rw [iterate_one]; exact PrimCopy.f_ql (PrimCopy.norm_two d.property)
     have h2 : Kf (f d)^[1] (ball 0 8) = fill (d : ℂ) := by
       rw [iterate_one]
-      exact PrimCopy.f_Kf (PrimCopy.norm_two d.2)
-    rw [Tn.kn_of one_pos h1 (by rw [h2]; exact d.2) (by rw [h2]; exact Lg.fj_conn d.2), h2]
+      exact PrimCopy.f_Kf (PrimCopy.norm_two d.property)
+    rw [Tn.kn_of one_pos h1 (by rw [h2]; exact d.property)
+        (by rw [h2]; exact Lg.fj_conn d.property), h2]
   have key : ∀ k, Kn c (n j * n' k) ⊆ Kn c (n j) ∧ ψ '' Kn c (n j * n' k) = Kn d (n' k) :=
     fun k => by
     rcases k with _ | k

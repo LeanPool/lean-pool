@@ -156,7 +156,8 @@ lemma riemann_relation {p} (hp : IsRiemannTuple p D) (ht : ∑ k, star (p k).1 �
     _ ↦ by simpa using h _ ∘ (x.nsmul_mem_latticeOver r).2).trans x.dualLattice_periodLattice
   rw [← x.relIndex_latticeOver, ← (((x.isAppellHumbert_of_le m).nsmul _).shift _
     _).sum_shift_mul_shift (hp := x.isPosRiemann.nsmul r) _ (⟨_, d.ge <| x.torsionLift_mem ·⟩)
-    (d.le ·.2 |>.elim fun y ⟨h, e⟩ ↦ ⟨.addLeft ⟨_, h⟩, by simp [← e, ← map_add, ← map_sub]; simp⟩)
+    (d.le ·.property |>.elim fun y ⟨h, e⟩ ↦ ⟨.addLeft ⟨_, h⟩, by simp [← e, ← map_add,
+                                                                   ← map_sub]; simp⟩)
     ⟨_, ?_⟩ ⟨_, ?_⟩] <;> try exact ⟨by fun_prop [thetaProduct], fun l
     h z ↦ by erw [mul_right_comm, ← x.thetaShift_thetaProduct ‹_› ‹_› (x.latticeOver_mono
     D.lagrangian_le_T (m h)) fun k ↦ thetaShift_of_mem (x.thetaCoord_mem_thetaSpace_lagrangian _) (m
@@ -176,7 +177,8 @@ v(θ_{s−u}(0)) ≥ v(θ_t(0))² for all t: both theta constants have the large
 lemma exists_peak (G : HasGoodReduction x.B x.multiplier v D.r) (hv : v (Nat.card D.T) = 1) s :
     ∃ u, ∀ w ∈ [u, -u, s - u], ∀ t, v (x.thetaCoord t 0) ≤ v (x.thetaCoord w 0) := by
   obtain ⟨T, ⟨o, ho⟩, ⟨η, H⟩, ⟨r, e⟩, u, hu⟩ :=
-    (LatticeForm.IsSize.of_mem_thetaSpace G.1 <| x.thetaCoord_mem_thetaSpace ·), exists_max (v <|
+    (LatticeForm.IsSize.of_mem_thetaSpace G.toIsAmpleType <| x.thetaCoord_mem_thetaSpace ·),
+        exists_max (v <|
     x.thetaCoord · 0), x.exists_thetaCoord_sign_smul (-1), Nat.exists_eq_add_of_lt D.three_le_r,
     exists_max fun u ↦ v (x.thetaCoord (s - u) 0) ⊓ _
   obtain ⟨N, le⟩ := G.hasMultiplicativeNorm (φ :=
@@ -261,10 +263,10 @@ lemma isCutOutAt_reduction [Field k] {φ : v.valuationSubring →+* k} (hφ : Su
     (x.dualLattice_periodLattice ▸ x.nsmul_mem_latticeOver (pow_ne_zero j G.one_lt.ne_bot))
   have P j {I} {a p : I → _} k (h : ∀ b, IsIntegralCoords (x.thetaCoord · (a b)) (p b)) :=
     (R j).thetaNorm_lt_iff_coords (T _) (by simp) (p :=
-    fun l ↦ (·.1.eval (p l))) (U j) k (h · |>.imp' _ fun s ⟨e, t, h⟩ ↦ ⟨fun f ↦ by simpa
+    fun l ↦ (·.val.eval (p l))) (U j) k (h · |>.imp' _ fun s ⟨e, t, h⟩ ↦ ⟨fun f ↦ by simpa
     [eval_eq, aeval_def, eval₂_eq, e] using (H f.property (algebraMap ..) s⁻¹ _), ⟨_, Y t _⟩, by
     simp [h]⟩)
-  have Q j (f : homogeneousSubmodule ..) := P _ (⟨·.1, by
+  have Q j (f : homogeneousSubmodule ..) := P _ (⟨·.val, by
       simp⟩) hq ⟨_, E j ▸ f.property.mul (Y c _)⟩
   simp only [thetaNorm, LinearMap.domRestrict_apply, AlgHom.toLinearMap_apply, ↓thetaNorm_pow,
     ↓← v.mem_maximalIdeal_iff, ← IsLocalRing.ker_eq_maximalIdeal φ hφ, RingHom.mem_ker, map_eval,

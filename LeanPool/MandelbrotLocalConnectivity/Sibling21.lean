@@ -964,7 +964,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
   -- extension of the parameter to the real line
   set pr : ℝ → ℝ := fun d => (projIcc s t hst d : ℝ) with hpr
   have hprc : Continuous pr := continuous_subtypeVal.comp continuous_projIcc
-  have hprm : ∀ d, pr d ∈ Icc s t := fun d => (projIcc s t hst d).2
+  have hprm : ∀ d, pr d ∈ Icc s t := fun d => (projIcc s t hst d).property
   have hpre : ∀ d ∈ Icc s t, pr d = d := fun d hd => by simp [hpr, projIcc_of_mem hst hd]
   set V : ℝ → ℂ := fun d => v (pr d) with hV
   have hVc : Continuous V := hv.comp_continuous hprc hprm
@@ -1070,8 +1070,9 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
   have hJbig : (40000 : ℝ) ≤ J := by
     have hupper : cOm * (J : ℝ) ≤ 1 * J := by gcongr; linarith
     linarith only [hupper, hJc]
-  obtain ⟨x, hxc, hx⟩ := at_root L0 hBig hQ0c (P0 := P0) (fun d => by rw [hRF, ←
-    Function.iterate_mul]; exact (hcar d).1) (fun d => by rw [epos]; exact hQ0pos d) (fun d => by
+  obtain ⟨x, hxc, hx⟩ := at_root L0 hBig hQ0c (P0 := P0)
+    (fun d => by rw [hRF, ← Function.iterate_mul]; exact (hcar d).1)
+    (fun d => by rw [epos]; exact hQ0pos d) (fun d => by
       rw [eb]
       have h3 := norm_le_norm_add_norm_sub' ((S i).comp.b J 0 (Q0 d)) (τ (pr d) - β d)
       have h4 := norm_sub_le (τ (pr d)) (β d)

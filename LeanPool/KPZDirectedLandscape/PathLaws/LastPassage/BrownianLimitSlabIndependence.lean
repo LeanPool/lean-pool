@@ -145,12 +145,12 @@ theorem brownianFiniteContinuumEvaluation_eq_readout {Ω : Type*}
       (hR₀ (finiteEvaluationRectangle (z j))) (hab₀ (finiteEvaluationRectangle (z j)))
       (hbc₀ (finiteEvaluationRectangle (z j))) (hcd₀ (finiteEvaluationRectangle (z j))) ≤ n)
     (hn : (1 : ℝ) ≤ n)
-    (hr : -⌊(z j).1 3 * (n : ℝ)⌋ ≤ -⌊(z j).1 2 * (n : ℝ)⌋)
-    (ho : (z j).1 2 + 2 * (z j).1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
-      (z j).1 3 + 2 * (z j).1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)) (ω : Ω) :
+    (hr : -⌊(z j).val 3 * (n : ℝ)⌋ ≤ -⌊(z j).val 2 * (n : ℝ)⌋)
+    (ho : (z j).val 2 + 2 * (z j).val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      (z j).val 3 + 2 * (z j).val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)) (ω : Ω) :
     brownianFiniteContinuumEvaluation W z n ω j =
-      brownianPublicContinuumReadout W n ((z j).1 0) ((z j).1 1) ((z j).1 2) ((z j).1 3)
-        hn (z j).2 hr ho ω := by
+      brownianPublicContinuumReadout W n ((z j).val 0) ((z j).val 1) ((z j).val 2) ((z j).val 3)
+        hn (z j).property hr ho ω := by
   let r := finiteEvaluationRectangle (z j)
   let k := n - brownianSequenceStart (R₀ r) (a₀ r) (b₀ r) (c₀ r) (d₀ r)
     (hR₀ r) (hab₀ r) (hbc₀ r) (hcd₀ r)
@@ -164,7 +164,7 @@ theorem brownianFiniteContinuumEvaluation_eq_readout {Ω : Type*}
   simp only [brownianFiniteContinuumEvaluation, ite_eq_left hstart]
   change brownianSequenceContinuumEvaluation (R₀ r) (a₀ r) (b₀ r) (c₀ r) (d₀ r)
     (hR₀ r) (hab₀ r) (hbc₀ r) (hcd₀ r) W k
-    ⟨(z j).1, mem_finiteEvaluationRectangle (z j)⟩ ω = _
+    ⟨(z j).val, mem_finiteEvaluationRectangle (z j)⟩ ω = _
   unfold brownianSequenceContinuumEvaluation
   exact continuum_readout_scale_congr W _ _ _ _ _ _ hi _ hn _ _ hr _ ho ω
 
@@ -177,7 +177,7 @@ theorem slabFiniteContinuumEvaluation_eventually_joint_law
     (μ : Measure Ω) [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ))
     (hW : ∀ r, IsTwoSidedBrownianReal (W r) μ) (hind : ProbabilityTheory.iIndepFun W μ)
     (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ)
-    (hat : ∀ i j, a i ≤ (z i j).1 2) (hsb : ∀ i j, (z i j).1 3 ≤ b i)
+    (hat : ∀ i j, a i ≤ (z i j).val 2) (hsb : ∀ i j, (z i j).val 3 ≤ b i)
     (hsep : ∀ i j, i ≠ j → b i < a j ∨ b j < a i) :
     ∀ᶠ n : ℕ in atTop,
       μ.completion.map (fun ω : NullMeasurableSpace Ω μ => slabFiniteContinuumEvaluation W N z n ω)
@@ -195,11 +195,11 @@ theorem slabFiniteContinuumEvaluation_eventually_joint_law
   have hpz (i : ι) (j : Fin (N i)) : p i j = z i j := by
     change z (E.symm (E ⟨i, j⟩)).1 (E.symm (E ⟨i, j⟩)).2 = z i j
     rw [Equiv.symm_apply_apply]
-  have ha : ∀ i j, a i ≤ (p i j).1 2 := by
+  have ha : ∀ i j, a i ≤ (p i j).val 2 := by
     intro i j
     rw [hpz]
     exact hat i j
-  have hb : ∀ i j, (p i j).1 3 ≤ b i := by
+  have hb : ∀ i j, (p i j).val 3 ≤ b i := by
     intro i j
     rw [hpz]
     exact hsb i j
@@ -207,8 +207,8 @@ theorem slabFiniteContinuumEvaluation_eventually_joint_law
   have hstart : ∀ᶠ n : ℕ in atTop, ∀ k, start k ≤ n :=
     eventually_all.mpr (fun k => eventually_ge_atTop (start k))
   have hprod := (brownianContinuumSlab_eventually_completion_joint_law μ W a b N
-    (fun i j => (p i j).1 0) (fun i j => (p i j).1 1)
-    (fun i j => (p i j).1 2) (fun i j => (p i j).1 3) hW hind hsep).filter_mono
+    (fun i j => (p i j).val 0) (fun i j => (p i j).val 1)
+    (fun i j => (p i j).val 2) (fun i j => (p i j).val 3) hW hind hsep).filter_mono
       (show Filter.map (fun n : ℕ => (n : ℝ)) atTop ≤ atTop from tendsto_natCast_atTop_atTop)
   filter_upwards [hstart, hprod, eventually_ge_atTop 1] with n hn hp hn1
   have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn1
@@ -219,7 +219,7 @@ theorem slabFiniteContinuumEvaluation_eventually_joint_law
       (c₀ (finiteEvaluationRectangle (p i j))) (d₀ (finiteEvaluationRectangle (p i j)))
       (hR₀ (finiteEvaluationRectangle (p i j))) (hab₀ (finiteEvaluationRectangle (p i j)))
       (hbc₀ (finiteEvaluationRectangle (p i j))) (hcd₀ (finiteEvaluationRectangle (p i j)))
-      (n - start (E ⟨i, j⟩)) ⟨(p i j).1, mem_finiteEvaluationRectangle (p i j)⟩
+      (n - start (E ⟨i, j⟩)) ⟨(p i j).val, mem_finiteEvaluationRectangle (p i j)⟩
   have hi (i : ι) (j : Fin (N i)) :
       brownianSequenceIndex (R₀ (finiteEvaluationRectangle (p i j)))
         (a₀ (finiteEvaluationRectangle (p i j))) (b₀ (finiteEvaluationRectangle (p i j)))
@@ -230,24 +230,24 @@ theorem slabFiniteContinuumEvaluation_eventually_joint_law
     rw [brownianSequenceIndex_eq]
     congr 1
     exact Nat.add_sub_of_le (hn (E ⟨i, j⟩))
-  have hr : ∀ i j, -⌊(p i j).1 3 * (n : ℝ)⌋ ≤ -⌊(p i j).1 2 * (n : ℝ)⌋ := by
+  have hr : ∀ i j, -⌊(p i j).val 3 * (n : ℝ)⌋ ≤ -⌊(p i j).val 2 * (n : ℝ)⌋ := by
     intro i j
     simpa only [hi i j] using (hg i j).2.2.2.1
-  have ho : ∀ i j, (p i j).1 2 + 2 * (p i j).1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
-      (p i j).1 3 + 2 * (p i j).1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3) := by
+  have ho : ∀ i j, (p i j).val 2 + 2 * (p i j).val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      (p i j).val 3 + 2 * (p i j).val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3) := by
     intro i j
     simpa only [hi i j] using (hg i j).2.2.2.2
   -- Apply the prelimit product identity and identify each literal readout.
-  have hl := hp h1 (fun i j => (p i j).2) ha hb hr ho
+  have hl := hp h1 (fun i j => (p i j).property) ha hb hr ho
   have he (ω : Ω) (i : ι) (j : Fin (N i)) :
       slabFiniteContinuumEvaluation W N z n ω i j =
-        brownianPublicContinuumReadout W n ((p i j).1 0) ((p i j).1 1) ((p i j).1 2)
-          ((p i j).1 3) h1 (p i j).2 (hr i j) (ho i j) ω := by
+        brownianPublicContinuumReadout W n ((p i j).val 0) ((p i j).val 1) ((p i j).val 2)
+          ((p i j).val 3) h1 (p i j).property (hr i j) (ho i j) ω := by
     exact brownianFiniteContinuumEvaluation_eq_readout W zz n (E ⟨i, j⟩)
       (hn (E ⟨i, j⟩)) h1 (hr i j) (ho i j) ω
   have heall : (fun ω : NullMeasurableSpace Ω μ => slabFiniteContinuumEvaluation W N z n ω) =
-      (fun ω i j => brownianPublicContinuumReadout W n ((p i j).1 0) ((p i j).1 1)
-        ((p i j).1 2) ((p i j).1 3) h1 (p i j).2 (hr i j) (ho i j) ω) := by
+      (fun ω i j => brownianPublicContinuumReadout W n ((p i j).val 0) ((p i j).val 1)
+        ((p i j).val 2) ((p i j).val 3) h1 (p i j).property (hr i j) (ho i j) ω) := by
     funext ω i j
     exact he ω i j
   simp only [heall]
@@ -267,7 +267,7 @@ theorem brownian_limit_strict_slab_finite_law_of_block_limit {Ω : Type*} [Measu
         atTop (fun g : C(X, ℝ) => fun i j => g (z i j))
         (fun _ => μ.completion) P.toMeasure) :
     ∀ (ι : Type) [Finite ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
-      (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+      (∀ i j, a i ≤ (z i j).val 2) → (∀ i j, (z i j).val 3 ≤ b i) →
       (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
       P.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
@@ -329,7 +329,7 @@ theorem brownian_limit_strict_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
           atTop (fun g : C(X, ℝ) => fun i j => g (z i j))
           (fun _ => μ.completion) P.toMeasure) ∧
       ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
-        (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+        (∀ i j, a i ≤ (z i j).val 2) → (∀ i j, (z i j).val 3 ≤ b i) →
         (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
         P.toMeasure.map (fun g i j => g (z i j)) =
           Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
@@ -401,13 +401,13 @@ with the strict finite evaluation identity (DOV §11). -/
 theorem slab_finite_law_of_strict_separation {ι : Type} [Finite ι]
     (P : ProbabilityMeasure C(X, ℝ))
     (hstrict : ∀ (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
-      (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+      (∀ i j, a i ≤ (z i j).val 2) → (∀ i j, (z i j).val 3 ≤ b i) →
       (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
       P.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))))
     (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ)
     (hab : ∀ i, a i < b i)
-    (hat : ∀ i j, a i ≤ (z i j).1 2) (hsb : ∀ i j, (z i j).1 3 ≤ b i)
+    (hat : ∀ i j, a i ≤ (z i j).val 2) (hsb : ∀ i j, (z i j).val 3 ≤ b i)
     (hsep : ∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) :
     P.toMeasure.map (fun g i j => g (z i j)) =
       Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
@@ -436,10 +436,11 @@ theorem slab_finite_law_of_strict_separation {ι : Type} [Finite ι]
     dsimp [T]
     constructor <;> nlinarith only [h₁, h₂]
   let zz : ℕ → ∀ i, Fin (N i) → X := fun n i j =>
-    ⟨![ (z i j).1 0, (z i j).1 1, T n i ((z i j).1 2), T n i ((z i j).1 3)], by
-      change T n i ((z i j).1 2) < T n i ((z i j).1 3)
+    ⟨![ (z i j).val 0, (z i j).val 1, T n i ((z i j).val 2), T n i ((z i j).val 3)], by
+      change T n i ((z i j).val 2) < T n i ((z i j).val 3)
       dsimp [T]
-      exact add_lt_add_right (mul_lt_mul_of_pos_left (sub_lt_sub_right (z i j).2 _) (hr n).1) _⟩
+      exact add_lt_add_right (mul_lt_mul_of_pos_left (sub_lt_sub_right (z i j).property _)
+          (hr n).1) _⟩
   -- Strict separation holds at every stage, even when original endpoints touch.
   have hp (n : ℕ) : P.toMeasure.map (fun g i j => g (zz n i j)) =
       Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (zz n i j))) := by
@@ -461,10 +462,10 @@ theorem slab_finite_law_of_strict_separation {ι : Type} [Finite ι]
   fin_cases k
   · exact tendsto_const_nhds
   · exact tendsto_const_nhds
-  · have h := (tendsto_const_nhds (x := m i) (f := atTop)).add (hr_lim.mul_const ((z i j).1 2 - m
+  · have h := (tendsto_const_nhds (x := m i) (f := atTop)).add (hr_lim.mul_const ((z i j).val 2 - m
     i))
     simpa [zz, T] using h
-  · have h := (tendsto_const_nhds (x := m i) (f := atTop)).add (hr_lim.mul_const ((z i j).1 3 - m
+  · have h := (tendsto_const_nhds (x := m i) (f := atTop)).add (hr_lim.mul_const ((z i j).val 3 - m
     i))
     simpa [zz, T] using h
 
@@ -475,12 +476,12 @@ theorem slab_finite_law_including_empty_blocks
     (P : ProbabilityMeasure C(X, ℝ))
     (hstrict : ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X)
       (a b : ι → ℝ),
-      (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+      (∀ i j, a i ≤ (z i j).val 2) → (∀ i j, (z i j).val 3 ≤ b i) →
       (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
       P.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))))
     {ι : Type} [Finite ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ)
-    (hat : ∀ i j, a i ≤ (z i j).1 2) (hsb : ∀ i j, (z i j).1 3 ≤ b i)
+    (hat : ∀ i j, a i ≤ (z i j).val 2) (hsb : ∀ i j, (z i j).val 3 ≤ b i)
     (hsep : ∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) :
     P.toMeasure.map (fun g i j => g (z i j)) =
       Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
@@ -488,15 +489,15 @@ theorem slab_finite_law_including_empty_blocks
   let _ : Fintype ι := Fintype.ofFinite ι
   let I : Set ι := {i | 0 < N i}
   have hab (i : I) : a i < b i :=
-    lt_of_le_of_lt (hat i ⟨0, i.2⟩)
-      (lt_of_lt_of_le (z i ⟨0, i.2⟩).2 (hsb i ⟨0, i.2⟩))
+    lt_of_le_of_lt (hat i ⟨0, i.property⟩)
+      (lt_of_lt_of_le (z i ⟨0, i.property⟩).property (hsb i ⟨0, i.property⟩))
   -- Only nonempty blocks contain strict-time evaluations, hence nondegenerate slabs.
   have hp := slab_finite_law_of_strict_separation P (hstrict I)
     (fun i : I => N i) (fun i : I => z i) (fun i : I => a i) (fun i : I => b i)
     hab (fun i => hat i) (fun i => hsb i)
     (fun i j hij => hsep i j (fun h => hij (Subtype.ext h)))
   let R : (∀ i, Fin (N i) → ℝ) → ∀ i : I, Fin (N i) → ℝ := I.domRestrict
-  have hR : Continuous R := continuous_pi fun i => continuous_apply i.1
+  have hR : Continuous R := continuous_pi fun i => continuous_apply i.val
   have hRi : Function.Injective R := by
     intro v w h
     funext i j
@@ -524,7 +525,7 @@ theorem brownian_limit_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
           atTop (fun g : C(X, ℝ) => fun i j => g (z i j))
           (fun _ => μ.completion) P.toMeasure) ∧
       ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
-        (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+        (∀ i j, a i ≤ (z i j).val 2) → (∀ i j, (z i j).val 3 ≤ b i) →
         (∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) →
         P.toMeasure.map (fun g i j => g (z i j)) =
           Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
@@ -541,12 +542,12 @@ of whole evaluation processes, by `ProbabilityTheory.iIndepFun.iIndepFun_process
 theorem slab_evaluation_process_independent (P : ProbabilityMeasure C(X, ℝ))
     (hfinite : ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X)
       (a b : ι → ℝ),
-      (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+      (∀ i j, a i ≤ (z i j).val 2) → (∀ i j, (z i j).val 3 ≤ b i) →
       (∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) →
       P.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))))
     {ι : Type} (Y : ι → Type) (c : ∀ i, Y i → X) (a b : ι → ℝ)
-    (hat : ∀ i y, a i ≤ (c i y).1 2) (hsb : ∀ i y, (c i y).1 3 ≤ b i)
+    (hat : ∀ i y, a i ≤ (c i y).val 2) (hsb : ∀ i y, (c i y).val 3 ≤ b i)
     (hsep : ∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) :
     ProbabilityTheory.iIndepFun (fun i (g : C(X, ℝ)) y => g (c i y)) P.toMeasure := by
   classical
@@ -602,7 +603,7 @@ theorem brownian_limit_slab_fields_independent {Ω : Type*} [MeasurableSpace Ω]
       ∀ (ι : Type) (Y : ι → Type) [∀ i, TopologicalSpace (Y i)]
         [∀ i, SecondCountableTopology (Y i)] [∀ i, LocallyCompactSpace (Y i)]
         (c : ∀ i, C(Y i, X)) (a b : ι → ℝ),
-        (∀ i y, a i ≤ (c i y).1 2) → (∀ i y, (c i y).1 3 ≤ b i) →
+        (∀ i y, a i ≤ (c i y).val 2) → (∀ i y, (c i y).val 3 ≤ b i) →
         (∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) →
         ProbabilityTheory.iIndepFun (fun i (g : C(X, ℝ)) => g.comp (c i)) P.toMeasure := by
   -- Retain the actual global limit, common subsequence, and all finite laws.

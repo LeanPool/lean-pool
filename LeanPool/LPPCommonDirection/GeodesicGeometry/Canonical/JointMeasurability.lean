@@ -46,7 +46,7 @@ theorem measurable_oneSidedSupportTilt
     Measurable (fun ξ : InteriorDirection => oneSidedSupportTilt μ g hShape ξ right) := by
   let e := directionCoordinateHomeomorph
   let tilt := fun t : Ioo (0 : ℝ) 1 => oneSidedSupportTilt μ g hShape (e.symm t) right
-  have hCoord (t : Ioo (0 : ℝ) 1) : ((e.symm t).1.1 : ℝ) = t.val :=
+  have hCoord (t : Ioo (0 : ℝ) 1) : ((e.symm t).val.1 : ℝ) = t.val :=
     congrArg Subtype.val (e.apply_symm_apply t)
   have hSupport (t : Ioo (0 : ℝ) 1) : SupportsAt g (e.symm t) (tilt t).val := by
     have hs := oneSidedSupportTilt_supports_and_extreme μ g hShape (e.symm t)

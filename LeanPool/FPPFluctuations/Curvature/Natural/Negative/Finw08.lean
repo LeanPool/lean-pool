@@ -80,7 +80,7 @@ theorem int_nomeet_ordered_offers_of_useful
         let N := intNomeetLength n h
         let p := intNomeetTilt μ n t γ
         let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
-        2 ≤ N ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        2 ≤ N ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         |p - deriv (slopeCost μ) t| ≤ η ∧
         (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
         PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F := by
@@ -379,7 +379,7 @@ theorem int_support_point_connection_of_useful
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (h : {h : ℚ // 0 < h}) (E : intEpiSpace)
     (hE : E ∈ (L h : Measure intEpiSpace).support)
@@ -387,7 +387,7 @@ theorem int_support_point_connection_of_useful
     (ε : ℝ) (hε : 0 < ε) :
     ∃ τ : ℚ, 0 < τ ∧ ∃ p : ℝ, 0 < p ∧
       ∀ᶠ j in atTop, ∀ a i : ℤ,
-        let m := intDuration (h.1 + 2 * τ) (n j)
+        let m := intDuration (h.val + 2 * τ) (n j)
         let q := scaleR μ (n j) (t j)
         let w := q ^ 2
         let b := symmSecant μ (t j) (w / n j)
@@ -413,7 +413,7 @@ theorem int_limit_supporting_slope_of_useful
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) :
     ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z := by
@@ -606,14 +606,14 @@ theorem int_return_pin_lower_tail_of_useful
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (h : {h : ℚ // 0 < h}) (γ v₀ lam r : ℝ)
     (hγ : |γ| ≤ 1) (hlam : 0 < lam) (hr : 0 < r)
     (hs : ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) :
     Tendsto (fun j =>
-      let N := intDuration h.1 (n j)
+      let N := intDuration h.val (n j)
       let q := scaleR μ (n j) (t j)
       let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
       P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
@@ -638,7 +638,7 @@ theorem int_return_pin_profile_of_useful
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (γ v σ C r₀ : ℝ) (hγ : |γ| ≤ 1) (hσ : |σ| = 1) (hC : 0 < C) (hr₀ : 0 < r₀)
     (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),

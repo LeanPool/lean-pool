@@ -45,37 +45,38 @@ theorem continuumDyadicExtension_zero_decay_of_deps
     ∃ M : ℝ, 0 < M ∧ ∀ (B : CompactModulusDyadicBox) (K : ℤ)
         (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K),
       (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b →
-      ∀ (f : DyadicLandscape) (g : Field), (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1
-        I.1.2.1 I.2 (g) = (f) I) →
+      ∀ (f : DyadicLandscape) (g : Field), (∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val
+        I.val.2.val I.property (g) = (f) I) →
       ∀ (A : ℝ), 0 ≤ A → (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
-    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-        ((n : ℝ) + 1) ^ (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
+    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+        ((n : ℝ) + 1) ^ (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
       ∀ (n : ℕ), B.ε = ((2 : ℝ) ^ (n + 1))⁻¹ →
-      ∀ p q : X, (∀ i, |p.1 i| ≤ B.b) → (∀ i, |q.1 i| ≤ B.b) → B.ε ≤ δ[p] → B.ε ≤ δ[q] →
-        0 < ‖p.1 - q.1‖ → ‖p.1 - q.1‖ ≤ B.ε ^ 3 / B.b ^ 3 →
-        |Center[g,p] - Center[g,q]| ≤ (M * A) * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-            (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3))
+      ∀ p q : X, (∀ i, |p.val i| ≤ B.b) → (∀ i, |q.val i| ≤ B.b) → B.ε ≤ δ[p] → B.ε ≤ δ[q] →
+        0 < ‖p.val - q.val‖ → ‖p.val - q.val‖ ≤ B.ε ^ 3 / B.b ^ 3 →
+        |Center[g,p] - Center[g,q]| ≤ (M * A) * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+            (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3))
     (L : ProbabilityMeasure LineEnsemble) (hL : Tendsto paddedLaw atTop (𝓝 L))
     (σ : ProbabilityMeasure Sheet) (hσ : IsAirySheetLaw L σ)
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → Field) (hG : Measurable G)
-    (hAgree : ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2
+    (hAgree : ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val
+        I.val.2.val I.property
       (G f) = (f) I)) (hEdges : (∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ B : CompactModulusDyadicBox,
     ∃ (K : ℤ) (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K),
       Real.sqrt B.H ≤ (2 : ℝ) ^ K ∧ (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b ∧
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
-    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-        ((n : ℝ) + 1) ^ (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
+    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A (f)) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+        ((n : ℝ) + 1) ^ (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
         ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
           C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))) :
     (∃ A a : ℝ, 0 < A ∧ 0 < a ∧
     ∀ b : ℝ, 2 ≤ b → ∃ H : Field → ℝ, Measurable H ∧ (∀ g, 0 ≤ H g) ∧
       (∀ m : ℝ, 0 < m → ((P.map G)).toMeasure.real {g | m < H g} ≤
         A * b ^ 12 * Real.exp (-a * m ^ ((3 : ℝ) / 2))) ∧
-      (∀ᵐ g ∂((P.map G)).toMeasure, ∀ p : X, ‖p.1‖ ≤ b →
+      (∀ᵐ g ∂((P.map G)).toMeasure, ∀ p : X, ‖p.val‖ ≤ b →
         |Center[g,p]| ≤ H g * δ[p] ^ ((1 : ℝ) / 3) *
           (Real.log (4 * b / δ[p])) ^ ((4 : ℝ) / 3))) := by
   obtain ⟨C, a, hC, ha, hone⟩ := h_one L hL σ hσ
@@ -83,7 +84,7 @@ theorem continuumDyadicExtension_zero_decay_of_deps
   obtain ⟨D, d, hD, hd, hedges⟩ := hEdges
   -- Read the whole dyadic process measurably from the continuous field.
   let R : Field → DyadicLandscape := fun g I =>
-    continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 g
+    continuumLandscapeSlab I.val.1.val I.val.2.val I.property g
   have hR : Measurable R := by
     apply Measurable.of_eval
     intro I
@@ -112,9 +113,9 @@ theorem continuumDyadicExtension_zero_decay_of_deps
   have hFtail : ∀ p, ∀ m : ℝ, 0 < m → μ.real {g | m * δ[p] ^ ((1 : ℝ) / 3) < |F g p|} ≤
         A₀ * Real.exp (-a₀ * m ^ ((3 : ℝ) / 2)) := by
     intro p m hm
-    let T := continuumLandscapeSlab (p.1 2) (p.1 3) p.2
+    let T := continuumLandscapeSlab (p.val 2) (p.val 3) p.property
     let E : Set Sheet := {q | m * δ[p] ^ ((1 : ℝ) / 3) <
-      |q (p.1 0, p.1 1) + (p.1 0 - p.1 1)^2 / δ[p]|}
+      |q (p.val 0, p.val 1) + (p.val 0 - p.val 1)^2 / δ[p]|}
     have hE : MeasurableSet E := by
       apply measurableSet_lt measurable_const
       exact (((ContinuousMap.measurable_eval _).add measurable_const).abs)
@@ -122,12 +123,12 @@ theorem continuumDyadicExtension_zero_decay_of_deps
       dsimp [T, continuumLandscapeSlab]
       exact (ContinuousMap.continuous_precomp _).measurable
     have htransfer : μ.real {g | m * δ[p] ^ ((1 : ℝ) / 3) < |F g p|} =
-        (σ.toMeasure.map (continuumLandscapeScaleSheet δ[p] (sub_pos.mpr p.2))).real E := by
-      rw [← hslab (p.1 2) (p.1 3) p.2]
+        (σ.toMeasure.map (continuumLandscapeScaleSheet δ[p] (sub_pos.mpr p.property))).real E := by
+      rw [← hslab (p.val 2) (p.val 3) p.property]
       rw [Measure.real, Measure.real, Measure.map_apply hT hE]
       have hset : T ⁻¹' E = {g | m * δ[p] ^ ((1 : ℝ) / 3) < |F g p|} := by
         ext g
-        have hp : (⟨![p.1 0, p.1 1, p.1 2, p.1 3], p.2⟩ : X) = p := by
+        have hp : (⟨![p.val 0, p.val 1, p.val 2, p.val 3], p.property⟩ : X) = p := by
           apply Subtype.ext
           funext i
           fin_cases i <;> rfl
@@ -135,7 +136,7 @@ theorem continuumDyadicExtension_zero_decay_of_deps
       rw [hset]
     rw [htransfer]
     calc
-      _ ≤ C * Real.exp (-a * m ^ ((3 : ℝ) / 2)) := hone _ (sub_pos.mpr p.2) _ _ _ hm
+      _ ≤ C * Real.exp (-a * m ^ ((3 : ℝ) / 2)) := hone _ (sub_pos.mpr p.property) _ _ _ hm
       _ ≤ A₀ * Real.exp (-a₀ * m ^ ((3 : ℝ) / 2)) := by
         apply mul_le_mul (le_max_left _ _) (Real.exp_le_exp.mpr ?_) (Real.exp_nonneg _) hA₀.le
         exact mul_le_mul_of_nonneg_right (neg_le_neg (min_le_left _ _)) (Real.rpow_nonneg hm.le _)
@@ -204,18 +205,18 @@ theorem continuumDyadicExtension_zero_decay_of_deps
         exact mul_le_mul hc (Real.exp_le_exp.mpr he) (Real.exp_nonneg _) (by positivity)
   -- Transfer the edge event and apply the nearby estimate on the same field.
   have hmod : ∀ n, ∀ᵐ g ∂μ, ∀ p q,
-      (∀ i, |p.1 i| ≤ b) → (∀ i, |q.1 i| ≤ b) →
+      (∀ i, |p.val i| ≤ b) → (∀ i, |q.val i| ≤ b) →
       ((2 : ℝ) ^ (n + 1))⁻¹ ≤ δ[p] →
       ((2 : ℝ) ^ (n + 1))⁻¹ ≤ δ[q] →
-      0 < ‖p.1 - q.1‖ → ‖p.1 - q.1‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
-      |F g p - F g q| ≤ Ck n g * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-        (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) := by
+      0 < ‖p.val - q.val‖ → ‖p.val - q.val‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
+      |F g p - F g q| ≤ Ck n g * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+        (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) := by
     intro n
     have he : ∀ᵐ g ∂μ, ∀ (i : Fin 4) (k : ℕ) (e : compactEdgeFamily (B n) (K n) i k),
         compactEdgeIncrement (B n) (K n) (hK n) i k e (R g) ≤
-          A n (R g) * (compactEdgeMesh (B n) (K n) i e.1.1 k) ^
-            (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-          ((k : ℝ) + 1) ^ (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)) := by
+          A n (R g) * (compactEdgeMesh (B n) (K n) i e.val.1 k) ^
+            (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+          ((k : ℝ) + 1) ^ (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)) := by
       have he' := hAe n
       rw [← hRlaw] at he'
       exact ae_of_ae_map hR.aemeasurable he'
@@ -237,6 +238,6 @@ theorem continuumDyadicExtension_zero_decay_of_deps
   intro p hp
   apply hg p
   intro i
-  simpa only [Real.norm_eq_abs] using (norm_le_pi_norm p.1 i).trans hp
+  simpa only [Real.norm_eq_abs] using (norm_le_pi_norm p.val i).trans hp
 
 end PathLaws.DL

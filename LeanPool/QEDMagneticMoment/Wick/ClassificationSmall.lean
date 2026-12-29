@@ -34,8 +34,8 @@ variable {N : ℕ} {κ : Fin N → VertexKind}
 
 /-- There is no contraction without vertices, so none is 1PI. -/
 theorem not_isOnePI_of_fin_zero {κ : Fin 0 → VertexKind} (C : Contraction κ) : ¬ IsOnePI C := by
-  refine fun _ => (C.2 none).2 ?_
-  rcases C.1.2 none with _ | ⟨t, _⟩
+  refine fun _ => (C.property none).2 ?_
+  rcases C.val.2 none with _ | ⟨t, _⟩
   · rfl
   · exact t.elim0
 
@@ -50,7 +50,7 @@ section TwoVertices
 /-- With two vertices and the external `Ψ(x)` contracted with a vertex field, at most one
 internal fermion line joins the two vertices. -/
 theorem FermionLine.eq_of_crosses_of_two {κ : Fin 2 → VertexKind} {C : Contraction κ}
-    (hC : C.1.1 none ≠ none) {f₁ f₂ : FermionLine C} {v : Fin 2}
+    (hC : C.val.1 none ≠ none) {f₁ f₂ : FermionLine C} {v : Fin 2}
     (h₁ : Line.Crosses (Sum.inl f₁ : Line C) v) (h₂ : Line.Crosses (Sum.inl f₂ : Line C) v) :
     f₁ = f₂ := by
   obtain ⟨t₁, ht₁⟩ := f₁
@@ -61,22 +61,22 @@ theorem FermionLine.eq_of_crosses_of_two {κ : Fin 2 → VertexKind} {C : Contra
   rw [Line.crosses_inl_iff _ hs₂] at h₂
   dsimp only at h₁ h₂
   by_contra hne
-  have ht : t₁.1 ≠ t₂.1 := fun h => hne (by congr 1; exact Subtype.ext h)
+  have ht : t₁.val ≠ t₂.val := fun h => hne (by congr 1; exact Subtype.ext h)
   have e₁ : s₁ = t₂ := Subtype.ext (by omega)
   have e₂ : s₂ = t₁ := Subtype.ext (by omega)
   subst e₁ e₂
   obtain ⟨x, hx⟩ := Option.ne_none_iff_exists'.mp hC
   rcases (show x = s₁ ∨ x = s₂ from by
     rcases x with ⟨x, hx'⟩; simp only [Subtype.ext_iff]; omega) with rfl | rfl
-  · exact Option.some_ne_none _ (C.1.1.injective (hs₁.trans hx.symm))
-  · exact Option.some_ne_none _ (C.1.1.injective (hs₂.trans hx.symm))
+  · exact Option.some_ne_none _ (C.val.1.injective (hs₁.trans hx.symm))
+  · exact Option.some_ne_none _ (C.val.1.injective (hs₂.trans hx.symm))
 
 /-- If every vertex field of `κ` is the same fermion vertex, no internal fermion line crosses a
 cut. -/
 theorem FermionLine.not_crosses_of_forall_eq (hκ : ∀ x y : FermionVertex κ, x = y)
     {C : Contraction κ} (f : FermionLine C) (v : Fin N) :
     ¬ Line.Crosses (Sum.inl f : Line C) v := by
-  obtain ⟨s, hs⟩ := Option.ne_none_iff_exists'.mp f.2
+  obtain ⟨s, hs⟩ := Option.ne_none_iff_exists'.mp f.property
   rw [Line.crosses_inl_iff _ hs]
   exact fun h => h.1 (congrArg Subtype.val (hκ _ _))
 
@@ -102,7 +102,7 @@ theorem PhotonLine.eq_of_crosses (hκ : PhotonCrossingUnique κ) {C : Contractio
     subst this; rfl
   · have := hκ x₁ y₁ x₂ y₂ ⟨h₁.1, hk₁⟩ ⟨h₂.1, hk₂⟩
     subst this
-    have : x₁ = x₂ := Option.some_injective _ (C.1.2.injective (hy₁.trans hy₂.symm))
+    have : x₁ = x₂ := Option.some_injective _ (C.val.2.injective (hy₁.trans hy₂.symm))
     subst this; rfl
 
 /-- A contraction with two vertices is not 1PI when its crossing photon lines are unique and it
@@ -155,7 +155,7 @@ theorem eq_oneFv (x : FermionVertex κ) : x = oneFv κ h₁ := Subtype.ext (Subs
 theorem eq_onePs (x : PhotonSlot κ) : x = onePs κ h₂ := by
   obtain ⟨t, k⟩ := x
   obtain rfl : t = 0 := Subsingleton.elim _ _
-  have : k.val = 0 := by have := k.2; omega
+  have : k.val = 0 := by have := k.isLt; omega
   exact Sigma.ext rfl (heq_of_eq (Fin.ext this))
 
 /-- The unique 1PI contraction of a single vertex with one photon field: the external fields
@@ -174,14 +174,14 @@ theorem isOnePI_iff_eq_treeContraction (C : Contraction κ) :
   · intro hC
     obtain ⟨x, hx⟩ := Option.ne_none_iff_exists'.mp hC.1
     rw [eq_oneFv κ h₁ x] at hx
-    obtain ⟨y, hy⟩ := Option.ne_none_iff_exists'.mp (C.2 none).2
+    obtain ⟨y, hy⟩ := Option.ne_none_iff_exists'.mp (C.property none).2
     rw [eq_onePs κ h₂ y] at hy
-    have hσ : C.1.1 (some (oneFv κ h₁)) = none := by
-      rcases h : C.1.1 (some (oneFv κ h₁)) with _ | z
+    have hσ : C.val.1 (some (oneFv κ h₁)) = none := by
+      rcases h : C.val.1 (some (oneFv κ h₁)) with _ | z
       · rfl
       · rw [eq_oneFv κ h₁ z] at h
-        exact absurd (C.1.1.injective (h.trans hx.symm)) (Option.some_ne_none _)
-    have hτ : C.1.2 (some (onePs κ h₂)) = none := by rw [← hy, (C.2 none).1]
+        exact absurd (C.val.1.injective (h.trans hx.symm)) (Option.some_ne_none _)
+    have hτ : C.val.2 (some (onePs κ h₂)) = none := by rw [← hy, (C.property none).1]
     apply Subtype.ext
     apply Prod.ext <;> ext1 z
     · rcases z with _ | z
@@ -196,7 +196,7 @@ theorem isOnePI_iff_eq_treeContraction (C : Contraction κ) :
 
 /-- The tree contraction has no internal fermion line. -/
 instance : IsEmpty (FermionLine (treeContraction κ h₁ h₂)) :=
-  ⟨fun f => f.2 (by rw [eq_oneFv κ h₁ f.1]; simp [treeContraction])⟩
+  ⟨fun f => f.property (by rw [eq_oneFv κ h₁ f.val]; simp [treeContraction])⟩
 
 /-- The tree contraction has no internal photon line. -/
 instance : IsEmpty (PhotonLine (treeContraction κ h₁ h₂)) :=
@@ -223,9 +223,9 @@ theorem contractionAmplitude_treeContraction (e δ₁ δ₂ δm δ₃ m mγ Λ �
   simp only [contractionAmplitude, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
     Finset.univ_eq_empty, Finset.prod_empty, mul_one, Fin.prod_univ_one, hvf]
   have hcond : ∀ (α β : FermionVertex κ → Fin 4) (lor : PhotonSlot κ → Fin 4),
-      ((∀ j, (treeContraction κ h₁ h₂).1.1 none = some j → α j = αe) ∧
-        (∀ t, (treeContraction κ h₁ h₂).1.1 (some t) = none → β t = βe) ∧
-          ∀ a, (treeContraction κ h₁ h₂).1.2 none = some a → lor a = μ) ↔
+      ((∀ j, (treeContraction κ h₁ h₂).val.1 none = some j → α j = αe) ∧
+        (∀ t, (treeContraction κ h₁ h₂).val.1 (some t) = none → β t = βe) ∧
+          ∀ a, (treeContraction κ h₁ h₂).val.2 none = some a → lor a = μ) ↔
         α (oneFv κ h₁) = αe ∧ β (oneFv κ h₁) = βe ∧ lor (onePs κ h₂) = μ := by
     intro α β lor
     simp [treeContraction, Equiv.swap_apply_eq_iff]

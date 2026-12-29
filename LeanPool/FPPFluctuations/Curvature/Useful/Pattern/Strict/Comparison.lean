@@ -181,8 +181,8 @@ theorem exists_strictComparison_of_useful_of_inputs
     ∃ v : ℝ≥0, minWeight F < v ∧ 0 < F (Ici v) ∧ ∃ c : ℝ, 0 < c ∧
       ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
         ∀ μ μp : PtNorm 1, IsTimeConstant P μ → IsTimeConstant (P.map (bumpConfig v)) μp →
-          ∀ a b : ℝ, μ.1 (pt2 a b) + c * ‖pt2 a b‖ ≤ μp.1 (pt2 a b) ∧
-            (minWeight F : ℝ) * (|a| + |b|) + c * ‖pt2 a b‖ ≤ μ.1 (pt2 a b) := by
+          ∀ a b : ℝ, μ.val (pt2 a b) + c * ‖pt2 a b‖ ≤ μp.val (pt2 a b) ∧
+            (minWeight F : ℝ) * (|a| + |b|) + c * ‖pt2 a b‖ ≤ μ.val (pt2 a b) := by
   by_cases hatom : F {minWeight F} < 1 / 2
   · exact exists_strictComparison_of_atom_lt_half_planar F hU.exp_moment hatom
   have hpos : 0 < minWeight F := pos_iff_ne_zero.mpr fun hzero =>
@@ -219,7 +219,7 @@ theorem exists_strictComparison_of_useful_of_inputs
   have hcmp := timeConstant_add_le_bump_of_integral F hW v c C hmean P hP μ μp hμ hμp a b
   have hgap := bump_sub_mul_le_timeConstant_sub_minWeight F hW v hv.le P hP μ μp hμ hμp a b
   have hnorm := (strict_norm_pt2_bounds a b).2
-  have hcmp' : c * ‖pt2 a b‖ ≤ μp.1 (pt2 a b) - μ.1 (pt2 a b) :=
+  have hcmp' : c * ‖pt2 a b‖ ≤ μp.val (pt2 a b) - μ.val (pt2 a b) :=
     (mul_le_mul_of_nonneg_left hnorm hc.le).trans (le_sub_iff_add_le'.mpr hcmp)
   constructor
   · exact le_sub_iff_add_le'.mp
@@ -229,7 +229,7 @@ theorem exists_strictComparison_of_useful_of_inputs
       _ ≤ (d * c) * ‖pt2 a b‖ :=
         mul_le_mul_of_nonneg_right (min_le_right _ _) (norm_nonneg _)
       _ = d * (c * ‖pt2 a b‖) := mul_assoc _ _ _
-      _ ≤ d * (μp.1 (pt2 a b) - μ.1 (pt2 a b)) := mul_le_mul_of_nonneg_left hcmp' hd.le
+      _ ≤ d * (μp.val (pt2 a b) - μ.val (pt2 a b)) := mul_le_mul_of_nonneg_left hcmp' hd.le
       _ ≤ _ := hgap
 
 /-- The second inequality of `b:strictest` in the lattice gap form. -/
@@ -248,7 +248,7 @@ theorem exists_gap_of_useful_of_inputs
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) :
     ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b) := by
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b) := by
   obtain ⟨v, _, _, c, hc, hcmp⟩ :=
     exists_strictComparison_of_useful_of_inputs h_exists_lintegral_heavyCount_geodesic_ge F hU
   refine ⟨c / 2, by positivity, ?_⟩
@@ -274,7 +274,7 @@ theorem minWeight_mul_lt_timeConstant_pt2_of_useful_of_inputs
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) :
-    (minWeight F : ℝ) * (1 + |t₀|) < μ.1 (pt2 1 t₀) := by
+    (minWeight F : ℝ) * (1 + |t₀|) < μ.val (pt2 1 t₀) := by
   obtain ⟨c, hc, hgap⟩ := exists_gap_of_useful_of_inputs h_exists_lintegral_heavyCount_geodesic_ge
     F hU
   have h := hgap P hP μ hμ 1 t₀

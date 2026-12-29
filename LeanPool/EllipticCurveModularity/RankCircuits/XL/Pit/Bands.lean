@@ -40,9 +40,9 @@ lemma finds_still (p : Nat.Primes) : ∃ C : G p → F p, Tip 1 C ∧ Still C :=
   obtain ⟨x,hx⟩ := IsAlgClosed.exists_root P (by
     unfold P
     rw [degree_sub_eq_left_of_degree_lt,degree_X_pow]
-    · exact_mod_cast p.2.ne_zero
+    · exact_mod_cast p.property.ne_zero
     · rw [degree_X_add_C,degree_X_pow]
-      exact_mod_cast p.2.one_lt)
+      exact_mod_cast p.property.one_lt)
   have he : x ^ (p : ℕ) = x+1 := sub_eq_zero.mp (by simpa [IsRoot,P] using hx)
   let i := algebraMap (F p) (kL p)
   let c (y : kL p) := invFun i (y-x)
@@ -145,12 +145,12 @@ lemma roots (h : Wave A) :
       ∀ g t, (g (r t)) ^ (p : ℕ) = (r (t+A g)) ^ (p : ℕ) := by
   obtain ⟨x,hc,hx⟩ := h.find_rough
   choose j _ hj using h.shift
-  choose r hr using fun t => IsAlgClosed.exists_pow_nat_eq (j t x) p.2.pos
+  choose r hr using fun t => IsAlgClosed.exists_pow_nat_eq (j t x) p.property.pos
   refine ⟨r,fun t e => ?_, ?_,fun g t => ?_⟩
   · apply (_root_.map_ne_zero (j t)).mpr hx.ne
-    rw [← hr,e,zero_pow p.2.ne_zero]
+    rw [← hr,e,zero_pow p.property.ne_zero]
   · have eq : ‖∏ t, r t‖ = ‖x‖ := by
-      apply pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) p.2.ne_zero |>.mp
+      apply pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) p.property.ne_zero |>.mp
       rw [← norm_pow, ← Finset.prod_pow, norm_prod]
       simp only [hr,norm_gloc,Finset.prod_const,Finset.card_univ,F,ZMod.card]
     intro y

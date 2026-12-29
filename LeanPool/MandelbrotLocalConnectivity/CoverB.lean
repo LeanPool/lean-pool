@@ -60,8 +60,8 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
   have hY1 : Nonempty Y := ⟨⟨y, hy⟩⟩
   have hE1 : Nonempty (S h) := by obtain ⟨z, h1, h2⟩ := A.surj y hy; exact ⟨⟨z, h1⟩⟩
   have hsec := fun i : ι =>
-    A.lift (ball y r) (convex_ball y r) (fun v => v) continuousOn_id hrY y hyb i.1 i.2.1
-      i.2.2
+    A.lift (ball y r) (convex_ball y r) (fun v => v) continuousOn_id hrY y hyb i.val i.property.1
+      i.property.2
   choose G g1 g2 g3 g4 using hsec
   let f : S h → Y := A.maps.restrict
   have hfv : ∀ e : S h, (f e : ℂ) = P e := fun e => rfl
@@ -70,9 +70,9 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
   have hUo : ∀ i, IsOpen (U i) := fun i =>
     isOpen_iff_mem_nhds.2 fun e he =>
       by
-      obtain ⟨W, w1, w2, w3⟩ := A.inj_near e.2
+      obtain ⟨W, w1, w2, w3⟩ := A.inj_near e.property
       have hPc : ContinuousAt (fun e : S h => P e) e :=
-        (A.diff.continuousOn.continuousAt ((isOpen_S h).mem_nhds e.2)).comp
+        (A.diff.continuousOn.continuousAt ((isOpen_S h).mem_nhds e.property)).comp
           continuous_subtypeVal.continuousAt
       have h1 : ∀ᶠ e' : S h in 𝓝 e, P e' ∈ ball y r :=
         hPc.eventually_mem (isOpen_ball.mem_nhds he.1)
@@ -95,9 +95,9 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
           (fun i v hv => ?_) (fun i j hij => ?_) (fun e he => ?_))
         ?_).to_isEvenlyCovered_preimage
   · exact (hWo.preimage hfc).inter (hUo i)
-  · have hc : Continuous fun v : V => (⟨G i v.1, g2 i v.2⟩ : S h) :=
+  · have hc : Continuous fun v : V => (⟨G i v.val, g2 i v.property⟩ : S h) :=
       (ContinuousOn.comp_continuous (g1 i)
-            (continuous_subtypeVal.comp continuous_subtypeVal) fun v => v.2).subtype_mk
+            (continuous_subtypeVal.comp continuous_subtypeVal) fun v => v.property).subtype_mk
         _
     have h1 := hWo.preimage hc
     have h2 :=
@@ -111,8 +111,8 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
             hGU i _ (hW hv) _⟩,
           rfl⟩
     · rintro ⟨v, hv, rfl⟩
-      have h3 : f ⟨G i v.1, g2 i v.2⟩ ∈ W := hv.1
-      convert h3; exact Subtype.ext (g3 i _ v.2).symm
+      have h3 : f ⟨G i v.val, g2 i v.property⟩ ∈ W := hv.1
+      convert h3; exact Subtype.ext (g3 i _ v.property).symm
   · have h1 : P e = P e' := congrArg Subtype.val hee
     exact Subtype.ext (by rw [← he.2, ← he'.2, h1])
   · exact ⟨⟨G i v, g2 i hv⟩, hGU i _ hv _, Subtype.ext (g3 i _ hv)⟩
@@ -125,7 +125,7 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
     rw [g4, g4] at this; exact this
   · have he : P e ∈ ball y r := he
     obtain ⟨H, h1, h2, h3, h4⟩ :=
-      A.lift (ball y r) (convex_ball y r) (fun v => v) continuousOn_id hrY (P e) he e e.2
+      A.lift (ball y r) (convex_ball y r) (fun v => v) continuousOn_id hrY (P e) he e e.property
         rfl
     have h5 :=
       A.uniq hbc (g1 ⟨H y, h2 hyb, h3 y hyb⟩) h1 (g2 _)

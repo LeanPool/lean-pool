@@ -145,14 +145,14 @@ theorem isDirectedInto_signedCocyclePath_of_dense
     exact ⟨by exact_mod_cast hηBounds.1, by exact_mod_cast hηBounds.2⟩
   -- Same-tie order sandwiches the target ratios between the sampled ratios.
   have hLeftBound (k : ℕ) :
-      ((left (D (iLeft k))).1.1 : ℝ) ≤ liminf (a ξ) atTop := by
+      ((left (D (iLeft k))).val.1 : ℝ) ≤ liminf (a ξ) atTop := by
     have hOrder := horizontal_ratio_limits_mono x (π (D (iLeft k))) (π ξ)
       (hPath _).1 (hPath _).2 (hPath _).1 (hPath _).2
       (signedCocyclePath_fst_mono_of_direction_lt B hSignOrder hDirectionOrder
         _ _ (hLeftSide k) sign x)
     exact (hSampleBounds (iLeft k)).1.trans hOrder.1
   have hRightBound (k : ℕ) :
-      limsup (a ξ) atTop ≤ ((right (D (iRight k))).1.1 : ℝ) := by
+      limsup (a ξ) atTop ≤ ((right (D (iRight k))).val.1 : ℝ) := by
     have hOrder := horizontal_ratio_limits_mono x (π ξ) (π (D (iRight k)))
       (hPath _).1 (hPath _).2 (hPath _).1 (hPath _).2
       (signedCocyclePath_fst_mono_of_direction_lt B hSignOrder hDirectionOrder

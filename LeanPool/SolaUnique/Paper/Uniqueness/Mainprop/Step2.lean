@@ -52,7 +52,7 @@ local notation "V(" P ")" => (Problem.testSubmodule P Ω p)
 noncomputable abbrev SmoothedMeasure (P : Problem) (μ : SignedMeasure ↥(P.carrier Ω))
     (h : ℝ) (hh : 0 < h) : SignedMeasure ↥(P.carrier Ω) :=
   (volume.comap (Subtype.val : ↥(P.carrier Ω) → X)).withDensityᵥ
-    (fun x => (smoothMeasureDiscretization Ω hΩb h hh).1 P μ (x : X))
+    (fun x => (smoothMeasureDiscretization Ω hΩb h hh).val P μ (x : X))
 
 /-- The prescribed trace or zero mean of an energy solution. -/
 def EnergyNormalized (P : Problem) (g : PrescribedTrace P Ω hΩb hΩL p) (U : W) : Prop :=
@@ -384,7 +384,7 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
         hφd.continuous.continuousOn
     have hφcm : Measurable (fun x : P.carrier Ω => φ x) :=
       (hφd.continuous.comp continuous_subtypeVal).measurable
-    have hφb (x : P.carrier Ω) : ‖φ x‖ ≤ Bφ := hBφ x (carrier_subset_closure P Ω x.2)
+    have hφb (x : P.carrier Ω) : ‖φ x‖ ≤ Bφ := hBφ x (carrier_subset_closure P Ω x.property)
     refine ⟨w, hw, Integrable.of_bound hφcm.aestronglyMeasurable Bφ (ae_of_all _ hφb), ?_⟩
     rw [signed_density_integral hfint hφcm hφb]
     have hcomp := integral_subtype_comap (μ := volume) hcarrier (fun x => f x * φ x)
@@ -653,7 +653,7 @@ private theorem weak_difference_limit (hp : 2 < p) (P : Problem)
     (((ha₁.sub ha₂).comp hk.tendsto_atTop).congr fun j => (A.map_sub _ _).symm)
   have hvb := weak_image_eq (B.comp S.subtypeL) hweak
     (((hb₁.sub hb₂).comp hk.tendsto_atTop).congr fun j => (B.map_sub _ _).symm)
-  refine ⟨Z w, k, hk, (hSiff _).1 w.2, ?_, ?_, fun j => Z (v (k j)), fun _ => rfl,
+  refine ⟨Z w, k, hk, (hSiff _).1 w.property, ?_, ?_, fun j => Z (v (k j)), fun _ => rfl,
     fun L => hweak (L.comp Z)⟩
   · refine (hA (w : W)).symm.trans ?_
     rw [show A (w : W) = _ from hva]
@@ -1001,7 +1001,8 @@ theorem step2 (hΩc : IsConnected (Ω : Set X))
         (hx z z₁ z₂).2⟩
   let Z₁ := smoothedEnergyFamily Ω hΩb hΩL p hΩc hp hpn _ _ hνb hνΛb b hb.1 hbg P μ (ℒ + L₁) g hbal₁
   let Z₂ := smoothedEnergyFamily Ω hΩb hΩL p hΩc hp hpn _ _ hνb hνΛb b hb.1 hbg P μ (ℒ + L₂) g hbal₂
-  exact ⟨fun W₁ W₂ hW₁ hW₂ => (hcompare W₁ W₂ hW₁ hW₂).1, (hcompare Z₁.1 Z₂.1 Z₁.2.1 Z₂.2.1).2⟩
+  exact ⟨fun W₁ W₂ hW₁ hW₂ => (hcompare W₁ W₂ hW₁ hW₂).1,
+      (hcompare Z₁.val Z₂.val Z₁.property.1 Z₂.property.1).2⟩
 
 end PLaplace.Paper.mainprop
 

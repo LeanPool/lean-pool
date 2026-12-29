@@ -88,11 +88,11 @@ theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
   obtain ⟨D, _, hDenseApprox⟩ :=
     exists_dense_ordered_support_family_of_absolute_moment μ hmoment hμ g hg
   have happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-      StrictMono (fun n => (D (a n)).1.1) ∧
-      StrictAnti (fun n => (D (b n)).1.1) ∧
-      (∀ n, (D (a n)).1.1 < h.val.1 ∧ h.val.1 < (D (b n)).1.1) ∧
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.val) ∧
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.val) := by
+      StrictMono (fun n => (D (a n)).val.1) ∧
+      StrictAnti (fun n => (D (b n)).val.1) ∧
+      (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val) := by
     intro h
     obtain ⟨a, b, hma, hmb, hab, hla, hlb, _⟩ := hDenseApprox h
     exact ⟨a, b, hma, hmb, hab, hla, hlb⟩
@@ -105,16 +105,16 @@ theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
   let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ :=
     fun j x i s => s.2 j x i
   let Q : Set ProcessSample := {s | ∀ j k x,
-    (D j).1.1 ≤ (D k).1.1 →
+    (D j).val.1 ≤ (D k).val.1 →
       X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨅ j, if (D j).1.1 < h.val.1 then (X j x i s : EReal) else ⊤
-    else ⨆ j, if (D j).1.1 < h.val.1 then (X j x i s : EReal) else ⊥
+      ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+    else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨆ j, if h.val.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-    else ⨅ j, if h.val.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+      ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+    else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>

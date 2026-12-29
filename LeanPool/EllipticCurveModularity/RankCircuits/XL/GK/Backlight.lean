@@ -84,7 +84,7 @@ lemma dimmer_of (hn : (10 : ℝ) ≤ N) {p : Primes} (hp : p.val ≤ N)
   intro σ
   apply le_of_pow_le_pow_left₀ (NeZero.ne (N^10)) (Real.exp_pos _).le
   rw [← norm_pow,← map_pow,hu,map_pow,map_natCast,norm_pow,Complex.norm_natCast,
-    ← Real.exp_nat_mul,Nat.cast_pow,show (N:ℝ)^10*(1/(2*N^4)) = N^6/2 by field_simp]
+    ← Real.exp_natCast_mul,Nat.cast_pow,show (N:ℝ)^10*(1/(2*N^4)) = N^6/2 by field_simp]
   calc
     _ ≤ (N:ℝ)^2 := by gcongr
     _ ≤ N^6/2 + 1 := by
@@ -120,7 +120,7 @@ lemma same_black (hn : (10 : ℝ) ≤ N)
     unfold x; rw [coeff_rescale,map_mul,map_pow,norm_mul,norm_pow]
     refine (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hu.2 σ) _) h
       (norm_nonneg _) (by positivity)).trans ?_
-    rw [← Real.exp_nat_mul,← Real.exp_add]
+    rw [← Real.exp_natCast_mul,← Real.exp_add]
     exact le_of_eq (by ring_nf)
   have hlt : m < A*N^5 := by
     obtain ⟨σ,hσ⟩ := high_auto hx (hi m)
@@ -139,7 +139,7 @@ lemma same_black (hn : (10 : ℝ) ≤ N)
   calc
     _ ≤ Real.exp A := Real.exp_le_exp.mpr (sub_le_self _ (by positivity))
     _ < _ := by
-      rw [← mul_one (A:ℝ),Real.exp_nat_mul]
+      rw [← mul_one (A:ℝ),Real.exp_natCast_mul]
       exact pow_lt_pow_left₀ (by linarith [Real.exp_one_lt_three]) (Real.exp_pos _).le ha.ne'
 
 /-- If differences are low-cost, distinct rows are distinguishable. -/

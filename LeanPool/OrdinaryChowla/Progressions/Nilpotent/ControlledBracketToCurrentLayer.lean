@@ -140,7 +140,7 @@ theorem formal_bracket_correction_preserves_log_conditions
         basisGradeProjection (b.baseChange ℝ) w (j - 1) (coefficients P.coord α) -
           coefficients A.coord α - coefficients B.coord α := by
     have h := congrArg (fun Q : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L) => coefficients Q α) hgrades.1
-    simp only [coefficients_map, map_sub, Finsupp.sub_apply, LinearMap.restrictScalars_apply] at h
+    simp only [coefficients_map, map_sub, sub_apply, LinearMap.restrictScalars_apply] at h
     exact h
   have hbelow (d : ℕ) (hd : d < j - 1) (α : σ →₀ ℕ) :
       basisGradeProjection (b.baseChange ℝ) w d (coefficients (A⁻¹ * P * B⁻¹).coord α) =

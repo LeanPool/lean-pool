@@ -47,7 +47,7 @@ theorem pressure_cellInf_le {a b c d : ℝ} {f : ℝ × ℝ → ℝ} (hf : Conti
     (⨅ (x' : Icc a b) (y' : Icc c d), f (x', y')) ≤ f (x, y) := by
   obtain ⟨t, ht⟩ := (isCompact_Icc.prod isCompact_Icc).bddBelow_image hf.continuousOn
   have hlow (x' : Icc a b) (y' : Icc c d) : t ≤ f (x', y') :=
-    ht (mem_image_of_mem f ⟨x'.2, y'.2⟩)
+    ht (mem_image_of_mem f ⟨x'.property, y'.property⟩)
   have hlo (x' : Icc a b) : t ≤ ⨅ y' : Icc c d, f (x', y') := by
     have : Nonempty (Icc c d) := ⟨y⟩
     exact le_ciInf (hlow x')

@@ -257,7 +257,7 @@ theorem exists_rarefast_coarse_site_events (μ : Measure ℝ) [IsProbabilityMeas
           |rho z - Y v| ≤ 4 * S}
       ∃ G : ℕ × ℕ → Set Environment, (∀ v, MeasurableSet (G v)) ∧ (∀ v, (environmentLaw μ).real
         ((G v)ᶜ) ≤ ζ) ∧ (∀ F : Finset (ℕ × ℕ), (∀ u ∈ F, ∀ v ∈ F, u ≠ v → 10 < Nat.dist u.1 v.1 ∨
-        10 < Nat.dist u.2 v.2) → iIndepSet (fun v : {u : ℕ × ℕ // u ∈ F} => G v.1) (environmentLaw
+        10 < Nat.dist u.2 v.2) → iIndepSet (fun v : {u : ℕ × ℕ // u ∈ F} => G v.val) (environmentLaw
         μ)) ∧ (∀ v (ω ω' : Environment), (∀ z ∈ Reg v, ω z = ω' z) → (ω ∈ G v ↔ ω' ∈ G v)) ∧ ∀ v,
         ∀ ω ∈ G v, (∃ c : ℝ, |c - Y v| + R * s ≤ S / 4 ∧ ∃ u : Lattice, u.1 + u.2 = ((t v * L : ℕ)
         : ℤ) ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e, (∀ i, |rho (q.vertex i) - c| ≤ R * s)
@@ -412,14 +412,15 @@ theorem exists_rarefast_coarse_site_events (μ : Measure ℝ) [IsProbabilityMeas
     linarith
   · -- Independence of separated good-site events.
     intro F hF
-    refine iIndepSet_environment_of_disjoint_supports μ (fun v : {u // u ∈ F} => G v.1)
-      (fun v => RegF v.1) (fun v => hGm v.1)
-      (fun v ω ω' h => hGloc v.1 ω ω' fun z hz => h z ((hRegF v.1 z).mpr hz)) ?_
+    refine iIndepSet_environment_of_disjoint_supports μ (fun v : {u // u ∈ F} => G v.val)
+      (fun v => RegF v.val) (fun v => hGm v.val)
+      (fun v ω ω' h => hGloc v.val ω ω' fun z hz => h z ((hRegF v.val z).mpr hz)) ?_
     intro v w hvw
-    have hdisj := hRegions.2 v.1 w.1 (hF v.1 v.2 w.1 w.2 fun h => hvw (Subtype.ext h))
+    have hdisj := hRegions.2 v.val w.val (hF v.val v.property w.val w.property fun h => hvw
+        (Subtype.ext h))
     rw [Finset.disjoint_left]
     intro z hz hz'
-    exact Set.disjoint_left.mp hdisj ((hRegF v.1 z).mp hz) ((hRegF w.1 z).mp hz')
+    exact Set.disjoint_left.mp hdisj ((hRegF v.val z).mp hz) ((hRegF w.val z).mp hz')
   · -- The witness predicate `W`.
     intro v ω hω
     simp only [G, Set.mem_inter_iff, Set.mem_iUnion, Set.mem_preimage] at hω

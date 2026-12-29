@@ -199,13 +199,13 @@ theorem tendsto_walkBridgeInterpolantLaw_finite_eval
   -- Sort the distinct interior times by enumerating a finite set in order.
   let A : Finset (Set.Icc (0 : ℝ) T) := (Finset.univ.image u).filter (fun (v : Set.Icc (0 : ℝ) T)
     => 0 < (v : ℝ) ∧ (v : ℝ) < T)
-  let s : Finset ℝ≥0 := A.image (fun v => ⟨v.1, v.2.1⟩)
-  let v (j : ι) : ℝ≥0 := ⟨(u j : ℝ), (u j).2.1⟩
+  let s : Finset ℝ≥0 := A.image (fun v => ⟨v.val, v.property.1⟩)
+  let v (j : ι) : ℝ≥0 := ⟨(u j : ℝ), (u j).property.1⟩
   have hmem (j : ι) (hj : u j ∈ A) : v j ∈ s :=
     Finset.mem_image.mpr ⟨u j, hj, rfl⟩
   obtain ⟨t, idx, ht, hts, hidx⟩ :=
-    finite_observation_time_enumeration s (fun j : {j : ι // u j ∈ A} => v j.1)
-      (fun j => hmem j.1 j.2)
+    finite_observation_time_enumeration s (fun j : {j : ι // u j ∈ A} => v j.val)
+      (fun j => hmem j.val j.property)
   let T' : ℝ≥0 := ⟨T, hT.le⟩
   have ht0 (j) : (0 : ℝ) < t j := by
     obtain ⟨v, hv, he⟩ := Finset.mem_image.mp (hts j)
@@ -215,13 +215,13 @@ theorem tendsto_walkBridgeInterpolantLaw_finite_eval
     exact he ▸ (Finset.mem_filter.mp hv).2.2
   let index (j : ι) (hj : u j ∈ A) := idx ⟨j, hj⟩
   have hindex (j : ι) (hj : u j ∈ A) : (t (index j hj) : ℝ) = (u j : ℝ) :=
-    congrArg Subtype.val (hidx ⟨j, hj⟩)
+    congrArg NNReal.toReal (hidx ⟨j, hj⟩)
   have hend (j : ι) (hj : u j ∉ A) (hzero : (u j : ℝ) ≠ 0) : (u j : ℝ) = T := by
-    apply le_antisymm (u j).2.2
+    apply le_antisymm (u j).property.2
     apply le_of_not_gt
     intro hlt
     exact hj (Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩,
-      lt_of_le_of_ne (u j).2.1 (Ne.symm hzero), hlt⟩)
+      lt_of_le_of_ne (u j).property.1 (Ne.symm hzero), hlt⟩)
   -- Restore each coordinate using its interior index or the appropriate endpoint.
   let restore (w : (Fin s.card → ℝ) × (ℝ × ℝ)) (j : ι) :=
     if hj : u j ∈ A then w.1 (index j hj)
@@ -396,7 +396,7 @@ theorem tendsto_walkBridgeInterpolantLaw
   · exact isTightMeasureSet_walkBridgeInterpolantLaw T hT m hm z x x₀ z₀ hfeasible hm_tendsto hx hz
   · intro A
     exact tendsto_walkBridgeInterpolantLaw_finite_eval T hT m hm z x x₀ z₀
-      hfeasible hm_tendsto hx hz (fun j : A => j.1)
+      hfeasible hm_tendsto hx hz (fun j : A => j.val)
 
 end PathLaws.DL
 

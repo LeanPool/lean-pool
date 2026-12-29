@@ -62,7 +62,8 @@ theorem gaugeMaj_nonneg (π : RoadPair P g n) (c : RoadCopy Λ) (I : Finset ℤ)
 
 theorem abs_gaugeAt_le_maj (π : RoadPair P g n) (c : RoadCopy Λ) (y : World π.U Λ) (hc : CopyTracks
   π c y)
-    {u : ℝ} {I : Finset ℤ} (hI : ⌊(copyWalk π c y).1.2 u⌋ ∈ I) : |gaugeAt π c y u| ≤ gaugeMaj π c I
+    {u : ℝ} {I : Finset ℤ} (hI : ⌊(copyWalk π c y).val.2 u⌋ ∈ I) : |gaugeAt π c y u| ≤
+        gaugeMaj π c I
       y :=
   (abs_gaugeAt_le π c y hc rfl).trans
     (Finset.single_le_sum (f := fun i => |markedGauge π c y i| +
@@ -114,9 +115,9 @@ theorem integrable_main (π : RoadPair P g n) (L : ℕ) (hL : 0 < L) (φ : ℝ) 
           gaugeAt π (wall g n φ (selectedEnd π L φ m x)) (completionWorld π L .primary x) (w₀ : ℝ))
     (hchain : ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∃ w : AnyWalk, blockWalk π L φ m x = some w ∧
       (∀ gm wm : ℤ, primaryNode π L φ (selectedEnd π L φ m x) x = some (gm, wm) →
-        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) ∧
+        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) ∧
       (∀ gm wm : ℤ, primaryNode π L φ (selectedEnd π L φ (m + 1) x) x = some (gm, wm) →
-        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm))
+        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm))
     (hψ : ∀ (c : RoadCopy (Bool × ℤ)) (i : ℤ),
       Integrable (fun y : World π.U (Bool × ℤ) => markedGauge π c y i) (worldLaw P π.U (Bool × ℤ)))
     (hQ : ∀ (c : RoadCopy (Bool × ℤ)) (i : ℤ),
@@ -211,7 +212,8 @@ theorem integrable_main (π : RoadPair P g n) (L : ℕ) (hL : 0 < L) (φ : ℝ) 
     intro T gT wT hT hTS
     obtain ⟨-, c1⟩ := node_clocks π L φ _ x hT
     have h1 := abs_le.mp c1
-    have hI : ⌊(copyWalk π (wall g n φ T) (completionWorld π L .primary x)).1.2 (wT : ℝ)⌋ ∈ IT T :=
+    have hI : ⌊(copyWalk π (wall g n φ T) (completionWorld π L .primary x)).val.2
+        (wT : ℝ)⌋ ∈ IT T :=
     by
       refine Finset.mem_Icc.mpr ⟨Int.floor_mono ?_, Int.floor_mono ?_⟩
       · linarith only [h1.1, hr6, hT0 T]

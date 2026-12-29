@@ -38,7 +38,7 @@ namespace LPP.NoThreeGeodesics
 private theorem face_directed_sequence_of_ray
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (u : Lattice) (π : ℕ → Lattice)
     (hStart : π 0 = u) (hRay : IsUpRightRay π)
     (hDirected : IsFaceDirectedRay g ξ π) :
@@ -144,29 +144,29 @@ private theorem face_directed_sequence_of_ray
 private theorem eventually_ordered_first_coordinates
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hFaceInterval : ∀ ξ : Direction,
-      gFace g ξ = {η | (left ξ).1.1 ≤ η.1.1 ∧
-        η.1.1 ≤ (right ξ).1.1})
+      gFace g ξ = {η | (left ξ).val.1 ≤ η.val.1 ∧
+        η.val.1 ≤ (right ξ).val.1})
     (u : Lattice) (ξ ζ : Direction) (γ ρ : ℕ → Lattice)
     (hγStart : γ 0 = u) (hρStart : ρ 0 = u)
     (hγRay : IsUpRightRay γ) (hρRay : IsUpRightRay ρ)
     (hγDirected : IsFaceDirectedRay g ξ γ)
     (hρDirected : IsFaceDirectedRay g ζ ρ)
-    (hSeparated : (right ξ).1.1 < (left ζ).1.1) :
+    (hSeparated : (right ξ).val.1 < (left ζ).val.1) :
     ∀ᶠ n : ℕ in atTop, (γ n).1 ≤ (ρ n).1 := by
   -- Compact face intervals give a strict gap between the ray ratios.
   have hγBounds (η : Direction) (hη : η ∈ gFace g ξ) :
-      ((left ξ).1.1 : ℝ) ≤ (η.1.1 : ℝ) ∧
-        (η.1.1 : ℝ) ≤ (right ξ).1.1 := by
-    have hη' : η ∈ {η | (left ξ).1.1 ≤ η.1.1 ∧
-        η.1.1 ≤ (right ξ).1.1} := by
+      ((left ξ).val.1 : ℝ) ≤ (η.val.1 : ℝ) ∧
+        (η.val.1 : ℝ) ≤ (right ξ).val.1 := by
+    have hη' : η ∈ {η | (left ξ).val.1 ≤ η.val.1 ∧
+        η.val.1 ≤ (right ξ).val.1} := by
       rw [← hFaceInterval ξ]
       exact hη
     exact ⟨by exact_mod_cast hη'.1, by exact_mod_cast hη'.2⟩
   have hρBounds (η : Direction) (hη : η ∈ gFace g ζ) :
-      ((left ζ).1.1 : ℝ) ≤ (η.1.1 : ℝ) ∧
-        (η.1.1 : ℝ) ≤ (right ζ).1.1 := by
-    have hη' : η ∈ {η | (left ζ).1.1 ≤ η.1.1 ∧
-        η.1.1 ≤ (right ζ).1.1} := by
+      ((left ζ).val.1 : ℝ) ≤ (η.val.1 : ℝ) ∧
+        (η.val.1 : ℝ) ≤ (right ζ).val.1 := by
+    have hη' : η ∈ {η | (left ζ).val.1 ≤ η.val.1 ∧
+        η.val.1 ≤ (right ζ).val.1} := by
       rw [← hFaceInterval ζ]
       exact hη
     exact ⟨by exact_mod_cast hη'.1, by exact_mod_cast hη'.2⟩
@@ -186,11 +186,11 @@ private theorem eventually_ordered_first_coordinates
     u ρ hρStart hρRay (gFace g ζ) (left ζ) (right ζ) hρBounds hρDirected'
   let a : ℕ → ℝ := fun n => (((γ n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)
   let b : ℕ → ℝ := fun n => (((ρ n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)
-  have hγRatio' : (left ξ).1.1 ≤ liminf a atTop ∧
-      limsup a atTop ≤ (right ξ).1.1 := by
+  have hγRatio' : (left ξ).val.1 ≤ liminf a atTop ∧
+      limsup a atTop ≤ (right ξ).val.1 := by
     simpa only [a] using hγRatio
-  have hρRatio' : (left ζ).1.1 ≤ liminf b atTop ∧
-      limsup b atTop ≤ (right ζ).1.1 := by
+  have hρRatio' : (left ζ).val.1 ≤ liminf b atTop ∧
+      limsup b atTop ≤ (right ζ).val.1 := by
     simpa only [b] using hρRatio
   have hγUnit := LPP.Busemann.ordinary_ray_normalized_cluster_bounds
     u γ hγStart hγRay
@@ -198,7 +198,7 @@ private theorem eventually_ordered_first_coordinates
     u ρ hρStart hρRay
   have haAbove : (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) a :=
     isBoundedUnder_of_eventually_le (Eventually.of_forall fun n => (hγUnit.1 n).2)
-  have hGapReal : ((right ξ).1.1 : ℝ) < ((left ζ).1.1 : ℝ) := by
+  have hGapReal : ((right ξ).val.1 : ℝ) < ((left ζ).val.1 : ℝ) := by
     exact_mod_cast hSeparated
   -- A scalar strictly between the separated endpoints orders the two ratios.
   obtain ⟨t, hγt, htρ⟩ := exists_between hGapReal
@@ -267,33 +267,33 @@ theorem exists_geodesic_busemann_barrier_bounds
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (barriers : ℕ → Direction) :
     ∃ left right : Direction → Direction, ∃ E : Set WeightEnvironment,
       (∀ ξ : Direction,
         IsCompact (gFace g ξ) ∧
-          gFace g ξ = {η | (left ξ).1.1 ≤ η.1.1 ∧
-            η.1.1 ≤ (right ξ).1.1} ∧
-          (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1) ∧
+          gFace g ξ = {η | (left ξ).val.1 ≤ η.val.1 ∧
+            η.val.1 ≤ (right ξ).val.1} ∧
+          (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1) ∧
       (∀ ξ ζ : Direction,
         gFace g ξ = gFace g ζ ∨ Disjoint (gFace g ξ) (gFace g ζ)) ∧
       (∀ ξ ζ : Direction,
         ((((directionTilt g ξ).1 ≤ (directionTilt g ζ).1 ∧
             (directionTilt g ζ).2 ≤ (directionTilt g ξ).2) ∧
           directionTilt g ξ ≠ directionTilt g ζ) ↔
-          (right ξ).1.1 < (left ζ).1.1)) ∧
+          (right ξ).val.1 < (left ζ).val.1)) ∧
       MeasurableSet E ∧ weightLaw μ E = 1 ∧
       E ⊆ P.event ∧
       E ⊆ geodesicBusemannEvent μ hμ
         (has_absolute_moment_above_two_of_part_moments μ hneg hpos) ∧
       ∀ ω ∈ E, ∀ n : ℕ, ∀ ξ : Direction, ∀ u : Lattice,
         ∀ π : ℕ → Lattice, π ∈ 𝒢[ω,u] → IsFaceDirected g ξ π →
-          (((right (barriers n)).1.1 < (left ξ).1.1) →
+          (((right (barriers n)).val.1 < (left ξ).val.1) →
             cocycleSoutheastLE
               (fixedDirectionBusemann P (barriers n) ω)
               (geodesicBusemannVersion ω π)) ∧
-          (((right ξ).1.1 < (left (barriers n)).1.1) →
+          (((right ξ).val.1 < (left (barriers n)).val.1) →
             cocycleSoutheastLE
               (geodesicBusemannVersion ω π)
               (fixedDirectionBusemann P (barriers n) ω)) := by
@@ -389,9 +389,9 @@ theorem exists_geodesic_busemann_barrier_bounds
       μ hμ hMoment ωApi ρApi).1
     -- Compare the two actual ray fields before invoking fixed-direction limits.
     have hCompared :
-        ((faceRight (barriers n)).1.1 < (faceLeft ξ).1.1 →
+        ((faceRight (barriers n)).val.1 < (faceLeft ξ).val.1 →
           cocycleSoutheastLE Aγ A[ωApi, πApi]) ∧
-        ((faceRight ξ).1.1 < (faceLeft (barriers n)).1.1 →
+        ((faceRight ξ).val.1 < (faceLeft (barriers n)).val.1 →
           cocycleSoutheastLE A[ωApi, πApi] Aγ) := by
       constructor
       · intro hSeparated

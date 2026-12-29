@@ -60,9 +60,9 @@ theorem ae_corr_translate
   have h2 := copyWalk_eq π c x
   refine ⟨k, fun m => ?_, fun t => ?_⟩
   · rw [h1, h2]
-    change (copyRule π c (preparedInput π c x)).1.1 (m + k) + c.shift =
+    change (copyRule π c (preparedInput π c x)).val.1 (m + k) + c.shift =
       (copyRule π c ((preparedInput π c x).1 ∘ ⇑(Bridge.edgeShift w),
-        (preparedInput π c x).2 ∘ ⇑(π.U.shift w))).1.1 m + (c.shift + w) + 0
+        (preparedInput π c x).2 ∘ ⇑(π.U.shift w))).val.1 m + (c.shift + w) + 0
     rw [hv m]
     abel
   · rw [h1, h2]

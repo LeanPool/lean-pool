@@ -51,7 +51,7 @@ theorem mandelbrot_locallyConnected_metric (S : Set ℂ)
     ⟨Subtype.val '' V, ?_, h3.image _ continuous_subtypeVal.continuousOn, ⟨_, h2, rfl⟩, ?_,
       δ, δ0, fun w hw hd => ⟨⟨w, hw⟩, h5 ?_, rfl⟩⟩
   · rintro _ ⟨w, -, rfl⟩
-    exact w.2
+    exact w.property
   · rintro _ ⟨w, hw, rfl⟩
     have := h4 hw
     rwa [Metric.mem_ball, Subtype.dist_eq, dist_eq_norm] at this

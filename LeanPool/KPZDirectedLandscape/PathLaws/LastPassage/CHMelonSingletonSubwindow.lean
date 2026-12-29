@@ -22,26 +22,28 @@ private theorem singleton_boundary (m : ℕ) (i : Fin (m + 2)) {U V L R : ℝ} (
     (o : RescaledMelonSubwindowObservation {i} U V L R)
     (z : {j // j ∈ ({i} : Finset (Fin (m+2)))} → C(Icc L R, ℝ)) :
     rescaledMelonSubwindowBoundaryOrder hL hR o z ↔
-      (∀ j : {j // j ∉ ({i} : Finset (Fin (m+2)))}, j.1.val = i.val + 1 →
-        ∀ t : Icc L R, o.2 j ⟨t.1, hL.trans t.2.1, t.2.2.trans hR⟩ < z ⟨i, by simp⟩ t) ∧
-      (∀ j : {j // j ∉ ({i} : Finset (Fin (m+2)))}, j.1.val + 1 = i.val →
-        ∀ t : Icc L R, z ⟨i, by simp⟩ t < o.2 j ⟨t.1, hL.trans t.2.1, t.2.2.trans hR⟩) := by
+      (∀ j : {j // j ∉ ({i} : Finset (Fin (m+2)))}, j.val.val = i.val + 1 →
+        ∀ t : Icc L R, o.2 j ⟨t.val, hL.trans t.property.1, t.property.2.trans hR⟩ < z ⟨i,
+            by simp⟩ t) ∧
+      (∀ j : {j // j ∉ ({i} : Finset (Fin (m+2)))}, j.val.val + 1 = i.val →
+        ∀ t : Icc L R, z ⟨i, by simp⟩ t < o.2 j ⟨t.val, hL.trans t.property.1,
+            t.property.2.trans hR⟩) := by
   classical
   constructor
   · intro hz
     constructor
     · intro j hj t
-      let k : Fin (m+1) := ⟨i.val, by have := j.1.isLt; omega⟩
+      let k : Fin (m+1) := ⟨i.val, by have := j.val.isLt; omega⟩
       have hk : k.castSucc = i := by ext; rfl
-      have hk' : k.succ = j.1 := by ext; simp [k]; omega
+      have hk' : k.succ = j.val := by ext; simp [k]; omega
       have hh := hz t k (Or.inl (hk ▸ by simp))
-      simpa [hk, hk', j.2] using hh
+      simpa [hk, hk', j.property] using hh
     · intro j hj t
-      let k : Fin (m+1) := ⟨j.1.val, by have := i.isLt; omega⟩
-      have hk : k.castSucc = j.1 := by ext; rfl
+      let k : Fin (m+1) := ⟨j.val.val, by have := i.isLt; omega⟩
+      have hk : k.castSucc = j.val := by ext; rfl
       have hk' : k.succ = i := by ext; simp [k]; omega
       have hh := hz t k (Or.inr (hk' ▸ by simp))
-      simpa [hk, hk', j.2] using hh
+      simpa [hk, hk', j.property] using hh
   · rintro ⟨ha, hb⟩ t k hk
     have hne : k.castSucc ≠ k.succ := by intro h; have := congrArg Fin.val h; simp at this
     rcases hk with hk | hk
@@ -72,7 +74,7 @@ theorem rescaledMelon_singleton_subwindow_gibbs
     let P : Measure (Fin (m + 2) → C(Icc U V, ℝ)) :=
       (rescaledBrownianMelonLaw ⟨m + 2, by omega⟩).toMeasure.map
         (rescaledMelonNormalizedWindow U V)
-    let s := fun t : J => (⟨t.1, hL.trans t.2.1, t.2.2.trans hR⟩ : Icc U V)
+    let s := fun t : J => (⟨t.val, hL.trans t.property.1, t.property.2.trans hR⟩ : Icc U V)
     let Y := fun X : Fin (m + 2) → C(Icc U V, ℝ) =>
       (⟨fun t => X i (s t), by fun_prop⟩ : C(J, ℝ))
     let B := fun o : RescaledMelonSubwindowObservation I U V (-A) A =>
@@ -82,9 +84,9 @@ theorem rescaledMelon_singleton_subwindow_gibbs
         standardWienerPathLaw : Measure C(J, ℝ))
     let E := fun o : RescaledMelonSubwindowObservation I U V (-A) A =>
       {p : C(J, ℝ) |
-        (∀ j : {j // j ∉ I}, j.1.val = i.val + 1 →
+        (∀ j : {j // j ∉ I}, j.val.val = i.val + 1 →
           ∀ t : J, o.2 j (s t) < p t) ∧
-        (∀ j : {j // j ∉ I}, j.1.val + 1 = i.val →
+        (∀ j : {j // j ∉ I}, j.val.val + 1 = i.val →
           ∀ t : J, p t < o.2 j (s t))}
     ∃ K : Kernel (RescaledMelonSubwindowObservation I U V (-A) A) C(J, ℝ),
       IsMarkovKernel K ∧
@@ -97,7 +99,7 @@ theorem rescaledMelon_singleton_subwindow_gibbs
   let d : {j // j ∈ I} := ⟨i, by simp [I]⟩
   let : Unique {j // j ∈ I} := ⟨⟨d⟩, fun j => by
     apply Subtype.ext
-    exact Finset.mem_singleton.mp j.2⟩
+    exact Finset.mem_singleton.mp j.property⟩
   let e := MeasurableEquiv.piUnique (fun _ : {j // j ∈ I} => C(J, ℝ))
   obtain ⟨K₀, hK₀, hpos, hjoint, _⟩ :=
     rescaledBrownianMelon_subwindow_block_gibbs (m+1) I hL h hR hclock

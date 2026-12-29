@@ -185,7 +185,7 @@ private theorem upper_penalized_limit_central_part1 (F : Measure ℝ≥0) [IsPro
     let v : ℕ → Vertex (1 : ℕ) := fun (j : ℕ) ↦ corVtx σ (↑(S j) : ℤ) ⌊t j * (↑(S j) : ℝ) /
         dilation j⌋
     ∀ (_hvCol : ∀ (j : ℕ), corColumn σ (v j) = (↑(S j) : ℤ))
-      (hRface : ∀ {j : ℕ} (a : Vertex (1 : ℕ)), R j a = (↑(corColumn σ a) : ℝ) / (dilation j *
+      (_hRface : ∀ {j : ℕ} (a : Vertex (1 : ℕ)), R j a = (↑(corColumn σ a) : ℝ) / (dilation j *
           (↑(n j) : ℝ))) (_hRzero : ∀ (j : ℕ), R j (0 : Vertex (1 : ℕ)) = (0 : ℝ))
       (_hYzero : ∀ (j : ℕ), Y j (0 : Vertex (1 : ℕ)) = (0 : ℝ))
       (_hYface : ∀ {j : ℕ}, (0 : ℝ) < dilation j → ∀ (a : Vertex (1 : ℕ)), Y j a = ((↑(a.2 (0 :
@@ -234,7 +234,7 @@ private theorem upper_penalized_limit_central_part1 (F : Measure ℝ≥0) [IsPro
       (_htrj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (BadOn Trim j) ≤ ENNReal.ofReal (1 / 8 : ℝ))
       (_hflj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (BadOn FieldBad j) ≤ ENNReal.ofReal (1 / 8 : ℝ))
       (_htj : |(fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j| ≤ (1 : ℝ))
-      (hdilation : (1 : ℝ) ≤ (fun (j : ℕ) ↦ (1 : ℝ) + (↑σ : ℝ) * (fun (j : ℕ) ↦ (↑(y j) : ℝ) /
+      (_hdilation : (1 : ℝ) ≤ (fun (j : ℕ) ↦ (1 : ℝ) + (↑σ : ℝ) * (fun (j : ℕ) ↦ (↑(y j) : ℝ) /
           (↑(n j) : ℝ)) j) j)
       (_hQj : (0 : ℝ) < (fun (j : ℕ) ↦ envelopeB μ ρ ((fun (j : ℕ) ↦ A j * x j) j) (↑(n j) : ℝ)
           ((fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j)) j)
@@ -321,8 +321,8 @@ theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasur
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -349,7 +349,7 @@ theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasur
       (U j)) atTop (𝓝 Λ)) :
     ∃ H : ℝ → ℝ, Continuous H ∧ ConvexOn ℝ univ H ∧ H 0 ≤ 2 * (match mode with
         | .symm M => M * lam
-        | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) ∧
+        | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) ∧
       ∀ᵐ (f : C(EuclideanSpace ℝ (Fin 2), ℝ)) ∂(Λ : Measure C(EuclideanSpace ℝ (Fin 2), ℝ)),
         ∀ z : EuclideanSpace ℝ (Fin 2), f z = H (z 1 - z 0) := by
   classical
@@ -359,7 +359,7 @@ theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasur
   refine ⟨H, hH, hconv, ?_, hprofile⟩
   let ξ := match mode with
     | .symm M => M * lam
-    | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d
+    | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d
   change H 0 ≤ 2 * ξ
   by_contra! hgap
   let η := (H 0 - 2 * ξ) / 5

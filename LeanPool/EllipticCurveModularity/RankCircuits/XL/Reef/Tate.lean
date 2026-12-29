@@ -55,7 +55,7 @@ private lemma pair_chi (a b c d : ZMod n) :
     bb,bb,EC.Z.area, EC.Z.u_mk,EC.Z.u_mk,EC.Z.v_mk,EC.Z.v_mk]
   rw [← Nat.cast_mul, ← Nat.cast_mul, sub_eq_add_neg ((a*d : ℕ) : ZMod n),
     root_add hz, root_neg hz, root_nat hz, root_nat hz, arch_zeta]
-  simp only [EC.turn,AddChar.coe_mk,← Complex.exp_nat_mul]
+  simp only [EC.turn,AddChar.coe_mk,← Complex.exp_natCast_mul]
   rw [← Complex.exp_neg, ← Complex.exp_add]
   apply congrArg Complex.exp
   have : (n:ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n

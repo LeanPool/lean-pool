@@ -114,7 +114,7 @@ theorem exists_actual_padded_interval_configuration
               (y (finProdFinEquiv.symm i).1)))))
     (s a b : ℝ) (hab : a ≤ b) :
     ∃ μ : Measure (PathLaws.LastPassage.AiryIntervalSource s),
-      μ.map (fun L j => L.1 j s) =
+      μ.map (fun L j => L.val j s) =
         (P.map (fun L j => L j s + s ^ 2) : Measure (ℕ → ℝ)) ∧
       HasDeterminantalFactorialCorrelation
         (μ.map (PathLaws.LastPassage.intervalConfiguration s a b hab))
@@ -144,7 +144,7 @@ theorem exists_actual_centered_path_interval_source
               (y (finProdFinEquiv.symm i).1)))))
     (s : ℝ) :
     ∃ μ : Measure (PathLaws.LastPassage.AiryIntervalSource s),
-      μ.map (fun L j => L.1 j s) =
+      μ.map (fun L j => L.val j s) =
         ((P.map (fun L j => L j s + s ^ 2) : ProbabilityMeasure (ℕ → ℝ)) : Measure (ℕ → ℝ)) ∧
       μ.map Subtype.val = (P : Measure LineEnsemble).map
         (fun L j => L j + ContinuousMap.const ℝ (s ^ 2)) ∧ IsProbabilityMeasure μ := by
@@ -214,7 +214,7 @@ theorem exists_actual_centered_path_interval_source
       infer_instance)
   refine ⟨μ, ?_, ?_, hμprob⟩
   · calc
-      μ.map (fun L j => L.1 j s) = (μ.map Subtype.val).map e := by
+      μ.map (fun L j => L.val j s) = (μ.map Subtype.val).map e := by
         rw [Measure.map_map]
         · rfl
         · exact he

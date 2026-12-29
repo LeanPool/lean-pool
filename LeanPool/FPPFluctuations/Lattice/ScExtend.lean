@@ -183,11 +183,11 @@ private theorem chord_residual {s S k t τ : ℝ} (hS : |s - S| ≤ 1) (ht : |t|
 
 private theorem shape_rounding (μ : PtNorm 1) {s S k t τ b : ℝ}
     (hs : 0 < s) (hS : |s - S| ≤ 1) (ht : |t| ≤ 2) (hτ : |τ| ≤ 5 / 2)
-    (he : |k - t * s - (τ - t) * S| ≤ 3) (hb : |b| ≤ μ.1 (pt2 0 1)) :
+    (he : |k - t * s - (τ - t) * S| ≤ 3) (hb : |b| ≤ μ.val (pt2 0 1)) :
     S * (slopeCost μ τ - slopeCost μ t - b * (τ - t)) -
-      15 * μ.1 (pt2 0 1) ≤ s * slopeCost μ (k / s) -
+      15 * μ.val (pt2 0 1) ≤ s * slopeCost μ (k / s) -
         (s * slopeCost μ t + b * (k - t * s)) := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   have hdist : |τ - t| ≤ 9 / 2 := (abs_sub _ _).trans (by linarith only [ht, hτ])
   have he' := chord_residual hS ht hτ he
@@ -317,7 +317,7 @@ private abbrev ExtendCoreConclusion (P : Measure (Config 1)) (μ : PtNorm 1) (ρ
             ENNReal.ofReal (C * Real.exp (-v))
 
 private theorem extend_core_core_part1 (P : Measure (Config (1 : ℕ))) (μ : PtNorm (1 : ℕ)) (ρ : ℝ)
-    (hρ : (0 : ℝ) < ρ) (hρ' : ρ < (1 / 2 : ℝ)) (c₁ : ℝ) (hc₁ : (0 : ℝ) < c₁) (K : ℝ)
+    (hρ : (0 : ℝ) < ρ) (hρ' : ρ < (1 / 2 : ℝ)) (c₁ : ℝ) (_hc₁ : (0 : ℝ) < c₁) (K : ℝ)
     (hK : (0 : ℝ) < K) (D : ℝ) (hD : (0 : ℝ) < D)
     (hpair : ∀ (n : ℕ) (A x t : ℝ), (1 : ℕ) ≤ n → (1 : ℝ) ≤ A → (1 : ℝ) ≤ x → |t| ≤ (2 : ℝ) →
         ScRecordTail P μ ρ n A →
@@ -331,12 +331,12 @@ private theorem extend_core_core_part1 (P : Measure (Config (1 : ℕ))) (μ : Pt
         slopeCost μ ((↑k : ℝ) / (↑s : ℝ))|} ≤ ENNReal.ofReal (Real.exp (-v))) (c : ℝ)
     (hc : (0 : ℝ) < c) :
     let L : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
-    ∀ (hL : (0 : ℝ) ≤ L),
+    ∀ (_hL : (0 : ℝ) ≤ L),
     let M : ℝ := (2 : ℝ) * D * ((1 : ℝ) + c⁻¹)
-    ∀ (hM : (0 : ℝ) < M),
+    ∀ (_hM : (0 : ℝ) < M),
     let C : ℝ := (4 : ℝ) * K + M + (15 : ℝ) * L + (1 : ℝ)
     ∀ (_hCK : (4 : ℝ) * K ≤ C) (_hCM : M ≤ C) (_hCL : (15 : ℝ) * L ≤ C) (θ : ℝ) (a₀ : ℝ)
-      (_hθ : (0 : ℝ) < θ) (ha₀ : (0 : ℝ) < a₀) (N₀ : ℕ) (ε : ℝ) (hN₀ : (2 : ℕ) ≤ N₀)
+      (_hθ : (0 : ℝ) < θ) (_ha₀ : (0 : ℝ) < a₀) (N₀ : ℕ) (ε : ℝ) (_hN₀ : (2 : ℕ) ≤ N₀)
       (_hconn : ∀ (n : ℕ) (A x t a : ℝ), N₀ ≤ n → a₀ ≤ a → a ≤ (1 : ℝ) → (1 : ℝ) ≤ A → (1 : ℝ) ≤ x
           → |t| ≤ (2 : ℝ) → ScRecordTail P μ ρ n A → scWidth μ (↑n : ℝ) t (envelopeB μ ρ (A * x)
           (↑n : ℝ) t) ≤ ε * (↑n : ℝ) → ∀ (b : ℝ), (b = symmSecant μ t (scWidth μ (↑n : ℝ) t
@@ -348,27 +348,27 @@ private theorem extend_core_core_part1 (P : Measure (Config (1 : ℕ))) (μ : Pt
           (K * ((2 : ℝ) * θ) * a + K * a ^ ρ * max (v / x) ((v / x) ^ (2 : ℕ))) * envelopeB μ ρ (A
           * x) (↑n : ℝ) t < (↑(passageTime ω o q) : ℝ) - σ * scLinear μ t b (q - o)} ≤
           ENNReal.ofReal (K * Real.exp (-v))) (N : ℕ) (n : ℕ) (A : ℝ) (x : ℝ) (t : ℝ) (a : ℝ)
-      (hn : max N₀ N ≤ n) (ha₀a : a₀ ≤ a) (_ha₁ : a ≤ (1 : ℝ)) (hA : (1 : ℝ) ≤ A)
-      (hx : (1 : ℝ) ≤ x) (_ht : |t| ≤ (2 : ℝ)) (_hreg : ScRecordTail P μ ρ n A),
+      (_hn : max N₀ N ≤ n) (_ha₀a : a₀ ≤ a) (_ha₁ : a ≤ (1 : ℝ)) (_hA : (1 : ℝ) ≤ A)
+      (_hx : (1 : ℝ) ≤ x) (_ht : |t| ≤ (2 : ℝ)) (_hreg : ScRecordTail P μ ρ n A),
     let Q : ℝ := envelopeB μ ρ (A * x) (↑n : ℝ) t
     let w : ℝ := scWidth μ (↑n : ℝ) t Q
     ∀ (_hwε : w ≤ ε * (↑n : ℝ)) (b : ℝ)
-      (hb : b = symmSecant μ t (w / (↑n : ℝ)) ∨ ∀ (j : ℝ), slopeCost μ t + b * (j - t) ≤ slopeCost
+      (_hb : b = symmSecant μ t (w / (↑n : ℝ)) ∨ ∀ (j : ℝ), slopeCost μ t + b * (j - t) ≤ slopeCost
           μ j) (o : Vertex (1 : ℕ)) (r₁ : ℝ) (y₁ : ℝ) (r₂ : ℝ) (y₂ : ℝ),
     let r : ℝ := r₂ - r₁ + (2 : ℝ) * a
     let y : ℝ := y₂ - y₁
     let τ : ℝ := t + w / (↑n : ℝ) * (y / r)
-    ∀ (hr : c₁ * a ≤ r) (_hτ : |τ| ≤ (5 / 2 : ℝ)) (v : ℝ) (_hv : (1 : ℝ) ≤ v) (hn₀ : N₀ ≤ n)
-      (hn₁ : (1 : ℕ) ≤ n) (hnR : (0 : ℝ) < (↑n : ℝ)) (ha : (0 : ℝ) < a) (_hr₀ : (0 : ℝ) < r),
+    ∀ (_hr : c₁ * a ≤ r) (_hτ : |τ| ≤ (5 / 2 : ℝ)) (v : ℝ) (_hv : (1 : ℝ) ≤ v) (_hn₀ : N₀ ≤ n)
+      (_hn₁ : (1 : ℕ) ≤ n) (_hnR : (0 : ℝ) < (↑n : ℝ)) (_ha : (0 : ℝ) < a) (_hr₀ : (0 : ℝ) < r),
     let z : ℝ := A * x
-    ∀ (_hz : (1 : ℝ) ≤ z) (hQlow : c * z ^ (2 : ℕ) * (↑n : ℝ) ^ ρ ≤ envelopeB μ ρ z (↑n : ℝ) t)
-      (hp : |symmSecant μ t (scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) / (↑n : ℝ))| +
+    ∀ (_hz : (1 : ℝ) ≤ z) (_hQlow : c * z ^ (2 : ℕ) * (↑n : ℝ) ^ ρ ≤ envelopeB μ ρ z (↑n : ℝ) t)
+      (_hp : |symmSecant μ t (scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) / (↑n : ℝ))| +
           envelopeB μ ρ z (↑n : ℝ) t / scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) ≤ ((↑μ :
-          Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))) (hQ : (0 : ℝ) < Q)
-      (hw : (0 : ℝ) < scWidth μ (↑n : ℝ) t Q)
-      (heq : (↑n : ℝ) * secondDiff μ t (scWidth μ (↑n : ℝ) t Q / (↑n : ℝ)) = Q)
+          Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))) (_hQ : (0 : ℝ) < Q)
+      (_hw : (0 : ℝ) < scWidth μ (↑n : ℝ) t Q)
+      (_heq : (↑n : ℝ) * secondDiff μ t (scWidth μ (↑n : ℝ) t Q / (↑n : ℝ)) = Q)
       (_hboundB : |b| ≤ L),
-    let S : ℝ := (↑n : ℝ) * r
+    let _S : ℝ := (↑n : ℝ) * r
     ∀ (_hroundR : (1 / 2 : ℝ) / (↑n : ℝ) ≤ θ * a)
       (_hroundY : (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q ≤ θ * a) (_hS : (20 : ℝ) ≤ (↑n : ℝ) * r),
     let p₁ : Vertex (1 : ℕ) := scCellRound (↑n : ℝ) t w (r₁ - a, y₁)
@@ -522,7 +522,7 @@ private theorem extend_core_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   obtain ⟨K, θK, hK, hθK, hconnect⟩ := sc_connect_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
   obtain ⟨D, hD, hpair⟩ := sc_rounded_pair_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
   obtain ⟨c, hc, hwidth⟩ := scWidth_bounds μ hρ hρ'.le
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   let M := 2 * D * (1 + c⁻¹)
   have hM : 0 < M := by positivity

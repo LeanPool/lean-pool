@@ -1235,13 +1235,13 @@ lemma isGood_standard_etale (e : MvPolynomial (Fin d) A ≃ₐ[A] R[X]) :
     ⟨fun c ↦ ↾fun ⟨(w, ψ), _⟩ ↦ (w, affinePt (asAlgHom ψ.val X - asAlgHom w.val (root _))),
     fun _ _ f ↦ congr(↾fun _ ↦ (_, $(by erw [map_affinePt, map_sub]; rfl)))⟩
   have n c : (⇑(v c)).Injective := fun ⟨⟨_, ⟨_⟩, _⟩, _, j⟩ ⟨_, _, i⟩ e ↦ by
-    cases congr($e.1)
+    cases congr($(e).1)
     congr
     simp only [ObjectProperty.ι_obj, yoneda_obj_obj]
     ext
     · simp only [ObjectProperty.ι_obj, AlgHom.coe_comp, Function.comp_apply, CAlgHom_apply,
         ← i, Functor.comp_obj, toFunctor_obj, j, yoneda_obj_obj]
-    have equal := affinePt_injective congr($e.2)
+    have equal := affinePt_injective congr($(e).2)
     have x_eq := sub_left_inj.mp equal
     exact x_eq
   refine D.isGood_of_prod_projLine (Iff.mp (D.isGood_iff_of_locally_bijective v

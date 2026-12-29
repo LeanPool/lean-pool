@@ -230,7 +230,7 @@ theorem cp2_tupTrans_mono {P : Subgroup (Perm Γ)} {Φ : Finset Γ}
     Φ.equivFin.symm.injective (Subtype.ext hij)⟩
   have hΦ : ∀ v, v ∈ Φ ↔ ∃ j, e j = v := fun v =>
     ⟨fun hv => ⟨Φ.equivFin ⟨v, hv⟩, show (Φ.equivFin.symm (Φ.equivFin ⟨v, hv⟩) : Γ) = v by
-      simp⟩, fun ⟨j, hj⟩ => hj ▸ (Φ.equivFin.symm j).2⟩
+      simp⟩, fun ⟨j, hj⟩ => hj ▸ (Φ.equivFin.symm j).property⟩
   have hmaps : ∀ g ∈ P, ∀ i, ∃ j, g (e i) = e j := fun g hg i =>
     ((hΦ _).1 (hpres g hg _ ((hΦ _).2 ⟨i, rfl⟩))).imp fun _ h => h.symm
   have hiff := fun k => cp2_multTrans_iff (P := P) (Q := fixGroup P ∅ e) (Φ := Φ) e.injective hΦ

@@ -110,12 +110,12 @@ theorem upper_tight_test_coordinates {σ : ℤ} {t H : ℝ} {n N : ℕ} (hn : 1 
       show (H + 1) * (n : ℝ) = H * n + n by ring]
 
 private theorem upper_tight_reduced_test_le (μ : PtNorm 1) {t p Q r B : ℝ}
-    (hQ : 1 ≤ Q) (hp : |p| ≤ μ.1 (pt2 0 1)) (s : ℕ) (k : ℤ) (hs : 1 ≤ s)
+    (hQ : 1 ≤ Q) (hp : |p| ≤ μ.val (pt2 0 1)) (s : ℕ) (k : ℤ) (hs : 1 ≤ s)
     (hk : |(k : ℝ) - t * s| ≤ 2)
     (hr : |r - s * slopeCost μ ((k : ℝ) / s)| ≤ B * Q) :
-    (r - upperForm μ t p (point (vtx s k))) / Q ≤ B + 4 * μ.1 (pt2 0 1) := by
+    (r - upperForm μ t p (point (vtx s k))) / Q ≤ B + 4 * μ.val (pt2 0 1) := by
   have hs' : 0 < (s : ℝ) := by exact_mod_cast zero_lt_one.trans_le hs
-  have hm : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg _ _
+  have hm : 0 ≤ μ.val (pt2 0 1) := apply_nonneg _ _
   have hL := abs_slopeCost_sub_le μ ((k : ℝ) / s) t
   rw [show (k : ℝ) / s - t = ((k : ℝ) - t * s) / s by field_simp, abs_div, abs_of_pos hs'] at hL
   have hL' := mul_le_mul_of_nonneg_right hL hs'.le
@@ -123,7 +123,7 @@ private theorem upper_tight_reduced_test_le (μ : PtNorm 1) {t p Q r B : ℝ}
   have hshape := (mul_le_mul_of_nonneg_right (le_abs_self
     (slopeCost μ ((k : ℝ) / s) - slopeCost μ t)) hs'.le).trans (hL'.trans
       (mul_le_mul_of_nonneg_left hk hm))
-  have hsec : -(p * ((k : ℝ) - t * s)) ≤ μ.1 (pt2 0 1) * 2 := by
+  have hsec : -(p * ((k : ℝ) - t * s)) ≤ μ.val (pt2 0 1) * 2 := by
     refine (neg_le_abs _).trans ?_
     rw [abs_mul]
     exact mul_le_mul hp hk (abs_nonneg _) hm
@@ -133,7 +133,7 @@ private theorem upper_tight_reduced_test_le (μ : PtNorm 1) {t p Q r B : ℝ}
     rw [Int.cast_natCast]
   rw [he]
   nlinarith only [(le_abs_self _).trans hr, hshape, hsec,
-    mul_le_mul_of_nonneg_left hQ (show 0 ≤ 4 * μ.1 (pt2 0 1) by positivity)]
+    mul_le_mul_of_nonneg_left hQ (show 0 ≤ 4 * μ.val (pt2 0 1) by positivity)]
 
 private theorem upper_tight_support_box {v : Vertex 1} (γ : (latticeGraph 1).Walk 0 v)
     {n : ℕ} (hγ : γ.length ≤ n ^ 2) (q : Vertex 1) (hq : q ∈ γ.support) :
@@ -160,7 +160,7 @@ theorem upper_tight_test_walk (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF
       let k : ℤ := ⌊t * N / Λ⌋
       n₀ ≤ n → 1 ≤ n → 1 ≤ Z → 1 ≤ x → |t| ≤ 1 → |σ| ≤ 1 → 1 ≤ Λ → Λ ≤ 2 →
       2 ≤ N → (N : ℝ) / (Λ * n) ≤ H →
-      1 ≤ Q → 1 ≤ w → w ≤ Cw * n → |p| + Q / w ≤ μ.1 (pt2 0 1) →
+      1 ≤ Q → 1 ≤ w → w ≤ Cw * n → |p| + Q / w ≤ μ.val (pt2 0 1) →
       Z ^ 2 * w ≤ Q ^ 2 →
       UpperTailProfile P μ ρ 1 x (fun s => Z * max 1 (((s : ℝ) / n) ^ ((1 - ρ) / 4))) →
       P {ω | ¬ ∃ γ : (latticeGraph 1).Walk 0 (corVtx σ N k),
@@ -173,7 +173,7 @@ theorem upper_tight_test_walk (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF
       hε))).exists
   obtain ⟨a, a', D, ha, ha', hD, hcheap⟩ :=
     measure_exists_isPath_walkCost_le_mul_length_le F hF.assumptionW.2
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let M := H + 1
   let R := C * v ^ 2 * (M + M * Real.sqrt 2)

@@ -120,7 +120,7 @@ theorem box_finite (c s : Arch K → ℝ) :
     refine le_trans ?_ (hb (Set.mem_range_self σ))
     rw [← sub_add_cancel (har σ x) (c σ)]
     exact (abs_add_le ..).trans (add_le_add (hx σ) le_rfl)
-  exact ⟨x.2, fun _ ↦ norm_le_har (bd _) (bd _)⟩
+  exact ⟨x.property, fun _ ↦ norm_le_har (bd _) (bd _)⟩
 
 /-- Integer points in a closed box with center and sides. -/
 def box (c s : Arch K → ℝ) : Finset (𝓞 K) := (box_finite c s).toFinset

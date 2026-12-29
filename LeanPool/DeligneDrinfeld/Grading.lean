@@ -92,7 +92,7 @@ theorem subtract_piece_above {wt : α → ℕ} {n : ℕ} {p : A R α}
   apply mem_space
   intro w hw
   change (p-piece wt n p).coeff w≠0 at hw
-  simp only [MonoidAlgebra.coeff_sub,Finsupp.sub_apply] at hw
+  simp only [MonoidAlgebra.coeff_sub,sub_apply] at hw
   change p.coeff w-(project (fun w => degree wt w=n) p).coeff w≠0 at hw
   rw [project_coeff] at hw
   have hn : n≤degree wt w := by

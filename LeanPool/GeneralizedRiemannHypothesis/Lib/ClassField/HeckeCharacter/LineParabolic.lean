@@ -69,7 +69,7 @@ structure ReadsAt {E : Type} [Field E] [NumberField E] [IsCMField E] {F : Type} 
 /-- The multiplicative character of ∏_{w∈P} E_w that is t ↦ ξ(t)|t|^{k/2} on invertible
 elements, t read as an idele, and 0 on the others. -/
 def localChar (ξ : HeckeChar E) (k : ℤ) := ofUnitHom (∏ i : P, (ξ.finPart.comp (locIdele i) *
-  .toHomUnits ⟨⟨(√‖·.1‖), by simp⟩, by simp⟩ ^ k).comp (Units.map (evalMonoidHom _ i)))
+  .toHomUnits ⟨⟨(√‖·.val‖), by simp⟩, by simp⟩ ^ k).comp (Units.map (evalMonoidHom _ i)))
 
 variable {μ : NumberField.InfinitePlace E → ℤ} {P} {A} {π} (𝔠 : SplitTameChar E μ) (a : AutChar E)
   (b : AutChar E) (f : 𝒮 (S.hom T))
@@ -178,7 +178,7 @@ structure IsEquivariantLift X (ρ : MulChar (LocProd 𝔠.S) ℂ) (M :
   Submodule ℂ (Matrix m b (LocProd 𝔠.S) → ℂ)) (𝒟 : (_ → ℂ) →ₗ[ℂ] G E r → ℂ) where
   le_schwartzBruhat : M ≤ schwartzBruhat {y | HasLeftInv y}
   isAutFunction {Ψ} : Ψ ∈ M → _root_.GRH.IsAutFunction X (𝒟 Ψ)
-  law_on {Ψ} : Ψ ∈ M → ∀ g ∈ Gf.supportedOn m 𝔠.S, let Φ := (Ψ <| (atPlaces 𝔠.S g).1 * ·); Φ ∈ M ∧
+  law_on {Ψ} : Ψ ∈ M → ∀ g ∈ Gf.supportedOn m 𝔠.S, let Φ := (Ψ <| (atPlaces 𝔠.S g).val * ·); Φ ∈ M ∧
       ∀ x, 𝒟 Φ (x * g) = ρ (atPlaces _ g).val.det * 𝒟 Ψ x
   law_off : ∀ Ψ ∈ M, ∀ k ∈ Kf .. ⊓ Gf.trivialOn m 𝔠.S, ∀ x, 𝒟 Ψ (x * (1, k)) = 𝒟 Ψ x
 

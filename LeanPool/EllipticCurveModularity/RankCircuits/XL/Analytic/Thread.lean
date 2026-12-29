@@ -124,7 +124,7 @@ lemma tube_connected (hn : n ≠ 0) (hs : Convex ℝ s)
     rw [IsLocallyConstant.iff_exists_open]
     intro t
     obtain ⟨u,o,c,r,m,_⟩ := hl (L t) (hs.mapsTo_lineMap hx hy t.prop)
-    refine ⟨_,o.preimage (L.continuous_of_finiteDimensional.comp continuous_subtype_val),
+    refine ⟨_,o.preimage (L.continuous_of_finiteDimensional.comp continuous_subtypeVal),
       m, fun t' m' => propext ⟨fun h => Tube.step hn L 0 t' t h ⟨u,o,c,r,m',m⟩,
         fun h => Tube.step hn L 0 t t' h ⟨u,o,c,r,m,m'⟩⟩⟩
   have e : Tube n f x x = Tube n f x y := by
@@ -175,7 +175,7 @@ lemma tube_order (hn : n ≠ 0) {x : ℂ} (hf : AnalyticAt ℂ f x) (m : ℕ)
   have ek : ∀ᶠ z in 𝓝 x, (k^n) z = f z := by
     filter_upwards [e,hg.continuousAt.eventually_ne hx] with z he hz
     unfold k
-    rw [Pi.pow_apply,mul_pow,mul_pow,← Complex.exp_nat_mul,mul_div_cancel₀ _ ne,
+    rw [Pi.pow_apply,mul_pow,mul_pow,← Complex.exp_natCast_mul,mul_div_cancel₀ _ ne,
       Complex.exp_log (div_ne_zero hz hx),hc,mul_div_cancel₀ _ hx,← pow_mul,he,smul_eq_mul]
   obtain ⟨r,hr,d⟩ := Metric.mem_nhds_iff.mp (ak.eventually_analyticAt.and ek)
   exact ⟨_,Metric.isOpen_ball,convex_ball x r,⟨k, fun _ h => (d h).1, fun _ h => (d h).2⟩,

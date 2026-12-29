@@ -443,22 +443,22 @@ private theorem carrier_test_convergence {n : ℕ} (Ω : TopologicalSpace.Opens 
 
 open Classical in
 /-- `lem:Jh`: discretization. For a finite signed measure
-`α` on `𝓜` (a measure on `Ω` is identified with its extension by zero to `Ω̄`) and
+`α` on `𝓜` (a measure on `Ω` is identified with its extension by zero to `Ω‾`) and
 `h > 0`, with `J_h α = ∑ᵢ α(Eᵢʰ) ρᵢʰ` (`smoothMeasureDiscretization`):
-(J1) `J_h α ∈ C_c^∞(Ω)` depends linearly on `α`, `∫_Ω J_h α dx = α(Ω̄)`,
-`‖J_h α‖_{L¹(Ω)} ≤ |α|(Ω̄)`, and `J_h α ≥ 0` if `α ≥ 0`;
-(J2) `|∫_Ω φ J_h α dx - ∫_Ω̄ φ dα| ≤ ω_φ(3h) |α|(Ω̄)` for every `φ ∈ C(Ω̄)`, where
-`ω_φ(r) = sup {|φ(x) - φ(y)| : x, y ∈ Ω̄, |x - y| ≤ r}` is its modulus of continuity.
-Consequently, along every sequence `h_j → 0⁺`, `J_{h_j} α dx → α` weakly on `Ω̄`,
-`‖J_{h_j} α‖_{L¹(Ω)} → |α|(Ω̄)`, and `J_{h_j} α dx → α` strictly: in the Neumann sense for
-`P = .neumann` (every `α` on `Ω̄`), in the Dirichlet sense for `P = .dirichlet` (`α` carried by
+(J1) `J_h α ∈ C_c^∞(Ω)` depends linearly on `α`, `∫_Ω J_h α dx = α(Ω‾)`,
+`‖J_h α‖_{L¹(Ω)} ≤ |α|(Ω‾)`, and `J_h α ≥ 0` if `α ≥ 0`;
+(J2) `|∫_Ω φ J_h α dx - ∫_Ω‾ φ dα| ≤ ω_φ(3h) |α|(Ω‾)` for every `φ ∈ C(Ω‾)`, where
+`ω_φ(r) = sup {|φ(x) - φ(y)| : x, y ∈ Ω‾, |x - y| ≤ r}` is its modulus of continuity.
+Consequently, along every sequence `h_j → 0⁺`, `J_{h_j} α dx → α` weakly on `Ω‾`,
+`‖J_{h_j} α‖_{L¹(Ω)} → |α|(Ω‾)`, and `J_{h_j} α dx → α` strictly: in the Neumann sense for
+`P = .neumann` (every `α` on `Ω‾`), in the Dirichlet sense for `P = .dirichlet` (`α` carried by
 `Ω`). The measure `J_h α dx` on `𝓜` is `withDensityᵥ` of `volume` on the subtype. -/
 theorem lem_Jh {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
     (P : Problem) (α : SignedMeasure ↥(P.carrier Ω)) :
-    -- `φ ∈ C(Ω̄)` read at the points of `Ω`
+    -- `φ ∈ C(Ω‾)` read at the points of `Ω`
     let ext (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) (x : Fin n → ℝ) : ℝ :=
       if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0
     (∀ (h : ℝ) (hh : 0 < h),

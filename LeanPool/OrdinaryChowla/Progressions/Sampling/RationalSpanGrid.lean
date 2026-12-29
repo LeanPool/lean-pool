@@ -200,7 +200,7 @@ theorem rational_grid_height_le_exp (n d H : ℕ) {p : ℝ} (hp : 0 ≤ p)
   have hsolve := rationalSolveHeight_le_budget d H hp hd hH
   have hA := pow_le_pow_left₀ (Nat.cast_nonneg H) hH (n * d)
   have hC := pow_le_pow_left₀ (Nat.cast_nonneg (rationalSolveHeight d H)) hsolve (d * n)
-  rw [← Real.exp_nat_mul] at hA hC
+  rw [← Real.exp_natCast_mul] at hA hC
   have hlog : p + (p + 2) ^ 5 ≤ (p + 2) ^ 6 := by
     have hp5 := le_power_budget hp (by decide : 1 ≤ 5)
     calc
@@ -561,7 +561,7 @@ theorem grid_box_count_le_exp (C d l : ℕ) (hC : 2 ≤ C) {p : ℝ}
   rw [Nat.cast_pow]
   calc
     _ ≤ (Real.exp (t ^ (C + 2))) ^ d := pow_le_pow_left₀ (Nat.cast_nonneg _) hcount d
-    _ = Real.exp ((d : ℝ) * t ^ (C + 2)) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp ((d : ℝ) * t ^ (C + 2)) := (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp (t ^ (C + 3)) := by
       apply Real.exp_le_exp.mpr
       rw [show C + 3 = (C + 2) + 1 by omega, pow_succ' t (C + 2)]

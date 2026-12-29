@@ -76,7 +76,7 @@ lemma rescale (hp : 0 ≤ p) (hH : 0 < H) (hN : 0 < N) (hNH : N ≤ Real.exp p *
   apply (div_le_div_iff₀
     (monomialScale_pos (fun _ => H) (fun _ => hH) α)
     (monomialScale_pos (fun _ => N) (fun _ => hN) α)).mpr
-  rw [scale, scale, Real.exp_add, Real.exp_nat_mul, mul_assoc]
+  rw [scale, scale, Real.exp_add, Real.exp_natCast_mul, mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
   refine (pow_le_pow_left₀ hN.le hNH _).trans ?_
   rw [mul_pow]

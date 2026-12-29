@@ -73,10 +73,8 @@ private theorem prefix_eq {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
   -- The prefix readout theorem evaluates the physical interval using its anchored increments.
   have h := lastPassage_prefix_readout k (fun i => B i ω) ℓ extra A (A + t)
     (le_add_of_nonneg_right t.coe_nonneg)
-  have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t
-    := by
-    apply NNReal.eq
-    simp
+  have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t :=
+    NNReal.eq (add_sub_cancel_left A (t : ℝ))
   rw [he] at h
   exact h
 
@@ -88,9 +86,8 @@ private theorem suffix_eq {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
   -- The suffix readout theorem uses reversed increments from the right endpoint of the interval.
   have h := lastPassage_suffix_readout k (fun i => B i ω) j extra C (C - t)
     (sub_le_self C t.coe_nonneg)
-  have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t := by
-    apply NNReal.eq
-    simp
+  have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t :=
+    NNReal.eq (sub_sub_cancel C (t : ℝ))
   rw [he] at h
   exact h
 

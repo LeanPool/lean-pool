@@ -96,7 +96,7 @@ theorem exists_many_biased_box_shifts {ι : Type*} [Fintype ι] [DecidableEq ι]
     exact_mod_cast habs
   · exact box_overlap_side_gt_of_card_gt a T hT h hlarge
   · have he : Real.exp (-p) ^ 2 = Real.exp (-2 * p) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     have hsmall : Real.exp (-(2 * p + 1)) ≤ Real.exp (-p) ^ 2 / 2 := by

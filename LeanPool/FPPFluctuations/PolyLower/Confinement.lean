@@ -132,8 +132,7 @@ theorem eventually_measure_poly_confinement (m M : ℝ) (X : Setting.{u} 1)
     rw [trialW, trialQ, div_self hn0.ne', Real.one_rpow, one_mul]
     dsimp only [A]
     have hprod : n * n ^ ((3 : ℝ) / 4) = n ^ ((7 : ℝ) / 4) := by
-      conv_lhs => congr; rw [← Real.rpow_one n]
-      rw [← Real.rpow_add hn0]
+      rw [← Real.rpow_one_add' hn0.le (by norm_num)]
       norm_num
     rw [mul_left_comm, hprod, Real.sqrt_mul hB0.le, Real.sqrt_eq_rpow (x := n ^ _),
       ← Real.rpow_mul hn0.le]

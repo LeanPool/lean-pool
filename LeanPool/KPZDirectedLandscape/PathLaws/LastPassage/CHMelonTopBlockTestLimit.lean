@@ -95,7 +95,7 @@ theorem tendsto_topBlock_scaled_unit_test {m : ℕ}
     let W := fun w : C(Set.Icc (0 : ℝ) 1, ℝ) => r⁻¹ • w
     let Q := fun (u v : Fin (m + 1) → ℝ) =>
       Measure.pi fun i => BrownianBridgeGibbs.unitBridgeKernel
-        standardWienerPathLaw (⟨(d.1 : ℝ), by exact_mod_cast d.2⟩, (u i, v i))
+        standardWienerPathLaw (⟨(d.val : ℝ), by exact_mod_cast d.property⟩, (u i, v i))
     let E := fun w : C(Set.Icc (0 : ℝ) 1, ℝ) =>
       {z : Fin (m + 1) → C(Set.Icc (0 : ℝ) 1, ℝ) |
         (∀ i u, w u < z i u) ∧ ∀ u, StrictMono (fun i => z i u)}
@@ -123,8 +123,8 @@ theorem tendsto_topBlock_scaled_unit_test {m : ℕ}
     simpa [W, X, div_eq_mul_inv, mul_comm] using div_lt_div_of_pos_right (hyw i.rev) hr
   -- Corollary 2.10 is supplied by the accepted positive-mass bridge input.
   have hp : 0 < Q (X x) (X y) (E (W wall)) := by
-    exact normalized_ordered_bridge_above_wall_pos (Nat.succ_pos m) d.1
-      (by exact_mod_cast d.2) (X x) (X y) hxo' hyo' (W wall)
+    exact normalized_ordered_bridge_above_wall_pos (Nat.succ_pos m) d.val
+      (by exact_mod_cast d.property) (X x) (X y) hxo' hyo' (W wall)
       (hwallx ⟨0, Nat.succ_pos m⟩) (hwally ⟨0, Nat.succ_pos m⟩)
   -- Reverse rows and restore physical heights to express the requested test.
   let S : (Fin (m + 1) → C(Set.Icc (0 : ℝ) 1, ℝ)) →
@@ -188,12 +188,12 @@ theorem map_physical_bridge_variance_two {a b : ℝ} (hab : a < b) (x y : ℝ) :
       r • brownianBridgePath hab (x / r) (y / r) w =
         brownianBridgePath hab x y (r • w) := by
     ext u
-    change r * (w ⟨u.1 - a, sub_nonneg.mpr u.2.1⟩ -
-      (u.1 - a) / (b - a) * w ⟨b - a, sub_nonneg.mpr hab.le⟩ +
-      x / r + (u.1 - a) / (b - a) * (y / r - x / r)) =
-      r * w ⟨u.1 - a, sub_nonneg.mpr u.2.1⟩ -
-      (u.1 - a) / (b - a) * (r * w ⟨b - a, sub_nonneg.mpr hab.le⟩) +
-      x + (u.1 - a) / (b - a) * (y - x)
+    change r * (w ⟨u.val - a, sub_nonneg.mpr u.property.1⟩ -
+      (u.val - a) / (b - a) * w ⟨b - a, sub_nonneg.mpr hab.le⟩ +
+      x / r + (u.val - a) / (b - a) * (y / r - x / r)) =
+      r * w ⟨u.val - a, sub_nonneg.mpr u.property.1⟩ -
+      (u.val - a) / (b - a) * (r * w ⟨b - a, sub_nonneg.mpr hab.le⟩) +
+      x + (u.val - a) / (b - a) * (y - x)
     field_simp [hr.ne']
   -- Push forward the Wiener law through these two equal path constructions.
   change ((standardWienerPathLaw : Measure C(ℝ≥0, ℝ)).map
@@ -218,7 +218,7 @@ homeomorphism coordinate formula. -/
 theorem bridgeUnitTime_topBlockInverseClock {a b : ℝ} (hab : a < b)
     (t : Set.Icc a b) : bridgeUnitTime hab (topBlockInverseClock hab t) = t := by
   apply Subtype.ext
-  change a + (b - a) * ((iccHomeoI a b hab) t).1 = t.1
+  change a + (b - a) * ((iccHomeoI a b hab) t).val = t.val
   rw [iccHomeoI_apply_coe]
   field_simp [(sub_pos.mpr hab).ne']
   ring

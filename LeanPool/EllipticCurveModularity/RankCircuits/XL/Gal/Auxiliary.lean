@@ -234,7 +234,7 @@ lemma jets_thin (hur : ∀ q ∉ S, a.bar.Ur q) (b : Charts a S)
   have he := extra_size a S
   have hlo := hall.inj (fun y => (0,y)) (fun _ _ e => congrArg Prod.snd e)
   have hn : 3 + still a S ≤ h+2 :=
-    (Nat.pow_le_pow_iff_right p.2.one_lt).mp (he.ge.trans hlo.2)
+    (Nat.pow_le_pow_iff_right p.property.one_lt).mp (he.ge.trans hlo.2)
   exact ⟨by omega, hall.cancel he.ge (by omega)⟩
 
 lemma power {e : ℕ} (h : Thin p e (jets b Q)) :

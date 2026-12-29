@@ -194,10 +194,10 @@ theorem back_seq (hΦ : Boettcher c Φ) {l : ℕ} {x : ℂ} (hx : (f c)^[l] x = 
       b 0 = θ ∧
         (∀ k, ∃ m : ℤ, 2 ^ l * b (k + 1) = b k + m) ∧ ∀ k, Ld (Crossing.rayG Φ) (b k) x :=
   by
-  choose g hg1 hg2 using fun u : { θ : ℝ // Ld (Crossing.rayG Φ) θ x } => back hΦ hx u.2
+  choose g hg1 hg2 using fun u : { θ : ℝ // Ld (Crossing.rayG Φ) θ x } => back hΦ hx u.property
   let s : ℕ → { θ : ℝ // Ld (Crossing.rayG Φ) θ x } := fun k =>
     Nat.rec ⟨θ, h⟩ (fun _ u => ⟨g u, hg2 u⟩) k
-  exact ⟨fun k => (s k).1, rfl, fun k => hg1 (s k), fun k => (s k).2⟩
+  exact ⟨fun k => (s k).val, rfl, fun k => hg1 (s k), fun k => (s k).property⟩
 
 lemma back_iter {l : ℕ} {b : ℕ → ℝ} (hb : ∀ k, ∃ m : ℤ, 2 ^ l * b (k + 1) = b k + m)
     (j k : ℕ) : ∃ m : ℤ, (2 ^ l) ^ j * b (k + j) = b k + m := by

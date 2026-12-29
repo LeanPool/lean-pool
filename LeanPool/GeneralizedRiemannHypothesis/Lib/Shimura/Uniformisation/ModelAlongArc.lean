@@ -77,7 +77,7 @@ lemma PeriodMap.exists_uniformisation_of_dense {A N} [IsAbelianScheme A] d (h :
   obtain ⟨⟨B', _, _, h', hp'⟩, ⟨F, hF⟩, T, U, C, -⟩ := u.appell_humbert hN w,
     u.universal e (o.holomorphicAt hN 0), exists_theta_evaluation o
   have P {M χ θ} (t : HasThetaCoords (ι := D.T) _ (atGeneric _) M B' χ θ) :
-    HasThetaCoords Y.periodLattice _ M .. := t.pull _ (f := 𝟙 _) (congr($(hF ·).1))
+    HasThetaCoords Y.periodLattice _ M .. := t.pull _ (f := 𝟙 _) (congr($(hF ·).left))
   have ⟨ρ, _⟩ :=
     (P h').riemannForm_eq_of_isFrame o (picClass_eq_iff.1 rfl).choose_spec (o.holomorphicAt hN)
   have key b (hb : ∀ l ∈ Y.periodLattice, B'.riemannPhase (F l) b = 1) l (hl' : l ∈ u.L) :
@@ -127,7 +127,8 @@ lemma PeriodMap.exists_uniformisation_of_dense {A N} [IsAbelianScheme A] d (h :
     le_ker_iff_comp_subtype_eq_zero.2 (flip_inj (ext_on u.isZLattice.toIsZLattice.span_top
     (eq_zero_of_exp_eq_one _ fun ⟨b, h⟩ ↦ key b (by simp_all [LinearMap.ext_iff]) · ·)))))))
   exact ⟨⟨e, Y.periodLattice, funext hF ▸ u.surjective.comp G.surjective,
-    (⟨hL ·, fun h ↦ Y.isPosRiemann.isDualFamily.5 _ fun y ↦ ρ ▸ key _ (by simpa [← ρ] using!
+    (⟨hL ·, fun h ↦ Y.isPosRiemann.isDualFamily.mem_of_forall_eq_one _ fun y ↦ ρ ▸
+        key _ (by simpa [← ρ] using!
     ((Y.isPosRiemann.isDualFamily.periodic y).2 · · 0)) (F _) (by simp [*])⟩),
     (⟨o.holomorphicAt hN ·,
     fun _ h ↦ G.ker.le ((u.immersive _).2 _ ((isJet_comp_iff F.hasFDerivAt (u.immersive _).1).1
@@ -261,7 +262,7 @@ lemma exists_matrix_of_hom ψ [hψ : IsLinear ψ] {μ : ℕ} (hμ : μ ≠ 0) (H
   have ⟨F, hF⟩ := m'.uniformisation.universal ((IsAddMonHom.addMonoidHom ψ _).comp _)
     ((m.uniformisation.immersive 0).1.comp_hom _)
   have R := (m.hasThetaCoords.pow μ).riemannForm_eq_of_isFrame (m'.hasThetaCoords.pull _
-    (congr(_ ≫ $(hF ·).1)) (by simp_all)) (picClass_eq_iff.1 (by aesop)).choose_spec
+    (congr(_ ≫ $(hF ·).left)) (by simp_all)) (picClass_eq_iff.1 (by aesop)).choose_spec
   have rational (y : D.Index → E) :
       ∃ y', toRealVectors y' = Y'.Q.symm (F (Y.Q (toRealVectors y))) := by
     obtain ⟨k, hk, torsion⟩ := exists_nsmul_adelicTorsion_eq_zero (frameTorsionClass g y)
@@ -317,9 +318,10 @@ lemma exists_isogeny {k} {μ : ℕ} (hk : g'⁻¹ * toFinGL z * g = k) (hi : ∀
       grind [exists_isTranslationLift_of_dualLattice])
       x'.isProjEmbedding x.isProjEmbedding x.hasClassLaws.1 x'.hasClassLaws.1 ⟨P.isLinearSystem,
       m.hasThetaCoords.isAppellHumbert.nsmul μ,
-      (P.2.of_riemannForm_eq (m.hasThetaCoords.isAppellHumbert.nsmul μ) R
+      (P.isAppellHumbert.of_riemannForm_eq (m.hasThetaCoords.isAppellHumbert.nsmul μ) R
       (by simp_all [multiplier_eq_canonicalMultiplier, canonicalMultiplier, mul_left_comm, S.forall,
-      F, ← Complex.exp_natCast_mul, ← mulVec_smul]) <| P.3 ·), (F · |> m'.hasThetaCoords.4
+      F, ← Complex.exp_natCast_mul, ← mulVec_smul]) <| P.mem_thetaSpace ·),
+          (F · |> m'.hasThetaCoords.hasFieldCoords
     |>.smul (by simp))⟩) (by simpa [lattice_eq, F, frameLattice, mem_classLattice] using
     (realVecAction_mem_frameLattice hi (P := ·))) (by simp [F, S.forall, PeriodMap.riemannForm_eq,
     ← map_conjTranspose_mul_mul, vecMul_smul, Matrix.map_smul', Finset.mul_sum,
@@ -365,7 +367,7 @@ lemma AnalyticFamily.exists_analytic_thetaCoord (f : AnalyticFamily D) {b₀} (h
   choose _ _ S _ w hz using
     (f.torus · |>.isAppellHumbert_latticeOver_lagrangian.poincareSeries_spec <| f.re_pos _)
   choose c hc using fun b ↦ ((PeriodMap.lagrangianThetaGenerator _).property.2 ⟨_,
-    S b (Q b (w b₀))⟩).imp fun _ ↦ congrArg (·.1)
+    S b (Q b (w b₀))⟩).imp fun _ ↦ congrArg (·.val)
   have a w (z : BallFibre E D.Index) := (f.analyticAt (_, z).1 h₀ w).comp analyticAt_fst
   have parameter (z : BallFibre E D.Index) :
       AnalyticAt ℂ (fun p : BallBase D.Index × BallFibre E D.Index ↦

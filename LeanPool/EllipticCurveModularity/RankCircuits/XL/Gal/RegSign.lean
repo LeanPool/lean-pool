@@ -99,7 +99,7 @@ theorem st_regular (L : LodeLaw r) (hne : q ≠ p) (hp : (2 : ZMod p) ≠ 0)
   have bound : Thin p r.h0 (ZMod p) :=
     ⟨inferInstance, by
       rw [Thin.card_p]
-      simpa using Nat.pow_le_pow_right p.2.pos (show 1 ≤ r.h0 from h0_regular hp hur hn)⟩
+      simpa using Nat.pow_le_pow_right p.property.pos (show 1 ≤ r.h0 from h0_regular hp hur hn)⟩
   let c : Set (Lifting r) := {V | V.StSign s}
   apply b.chart_smooth c
   rw [ite_eq_right hne, add_zero]

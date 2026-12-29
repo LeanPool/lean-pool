@@ -168,7 +168,7 @@ lemma Pairing.ScaledCupBounds.of_isSafe {e₁ e₂ e₃ c c'} x w x' (he : e₁ 
         Units.smul_def]
   suffices zmodPowToUnits P.m ∘ b ∈ B2 (cupUnits hj).ρ by
     simpa [Pairing.CupBounds, b, Function.comp_def, map_nsmul, ← nsmul_eq_mul] using this
-  refine cup_mem_B2_of_restriction hj b cocycle (k.Γ'.isOpen_of_mem_nhds (u (·.2)))
+  refine cup_mem_B2_of_restriction hj b cocycle (k.Γ'.isOpen_of_mem_nhds (u (·.property)))
     (zmodPowToUnits _ ∘ (r • κ)) ?_ ?_
   · refine (isLocallyConstant_of_eventually_mul (.mono (continuousAt_subtypeVal N) ?_)).continuous
     rintro h ⟨⟨⟩, ⟨⟩, e₁, e₀⟩ _

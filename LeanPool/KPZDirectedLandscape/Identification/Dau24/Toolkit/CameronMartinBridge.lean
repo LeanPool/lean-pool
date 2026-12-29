@@ -44,10 +44,10 @@ open PathLaws PathLaws.DL
 
 /-- The tent on `[s, t]`: `0` at `s` and `t`, equal to `c` on `[a, b]`, linear in between. -/
 @[expose] noncomputable def dau24Tent (s t a b c : ℝ) : C(Set.Icc s t, ℝ) :=
-  ⟨fun u => c * min (min ((u.1 - s) / (a - s)) 1) ((t - u.1) / (t - b)), by fun_prop⟩
+  ⟨fun u => c * min (min ((u.val - s) / (a - s)) 1) ((t - u.val) / (t - b)), by fun_prop⟩
 
 theorem dau24Tent_apply (s t a b c : ℝ) (u : Set.Icc s t) :
-    dau24Tent s t a b c u = c * min (min ((u.1 - s) / (a - s)) 1) ((t - u.1) / (t - b)) := rfl
+    dau24Tent s t a b c u = c * min (min ((u.val - s) / (a - s)) 1) ((t - u.val) / (t - b)) := rfl
 
 theorem dau24Tent_neg (s t a b c : ℝ) : dau24Tent s t a b (-c) = -dau24Tent s t a b c := by
   ext u
@@ -58,20 +58,21 @@ theorem dau24Tent_nonneg {s t a b c : ℝ} (hsa : s < a) (hbt : b < t) (hc : 0 �
     (u : Set.Icc s t) : 0 ≤ dau24Tent s t a b c u := by
   rw [dau24Tent_apply]
   apply mul_nonneg hc
-  apply le_min (le_min (div_nonneg (by linarith [u.2.1]) (by linarith)) zero_le_one)
-  exact div_nonneg (by linarith [u.2.2]) (by linarith)
+  apply le_min (le_min (div_nonneg (by linarith [u.property.1]) (by linarith)) zero_le_one)
+  exact div_nonneg (by linarith [u.property.2]) (by linarith)
 
 /-- On the plateau `[a, b]` the tent equals `c`. -/
 theorem dau24Tent_of_mem {s t a b c : ℝ} (hsa : s < a) (hbt : b < t) (u : Set.Icc s t)
-    (hu : u.1 ∈ Set.Icc a b) : dau24Tent s t a b c u = c := by
+    (hu : u.val ∈ Set.Icc a b) : dau24Tent s t a b c u = c := by
   rw [dau24Tent_apply, min_eq_right ((one_le_div (by linarith)).2 (by linarith [hu.1])),
     min_eq_left ((one_le_div (by linarith)).2 (by linarith [hu.2])), mul_one]
 
 /-- The avoidance event of a wall `g` on a set `J` is closed under adding a tent of nonnegative
 height. -/
 theorem dau24_avoid_add_tent {s t a b c : ℝ} (hsa : s < a) (hbt : b < t) (hc : 0 ≤ c)
-    (g : ℝ → ℝ) (J : Set ℝ) (X : C(Set.Icc s t, ℝ)) (hX : ∀ u : Set.Icc s t, u.1 ∈ J → g u < X u) :
-    ∀ u : Set.Icc s t, u.1 ∈ J → g u < (X + dau24Tent s t a b c) u := fun u hu => by
+    (g : ℝ → ℝ) (J : Set ℝ) (X : C(Set.Icc s t, ℝ)) (hX : ∀ u : Set.Icc s t, u.val ∈ J → g u <
+        X u) :
+    ∀ u : Set.Icc s t, u.val ∈ J → g u < (X + dau24Tent s t a b c) u := fun u hu => by
   have := dau24Tent_nonneg hsa hbt hc u
   rw [add_apply]
   linarith [hX u hu]
@@ -95,35 +96,36 @@ private theorem tent_eq_cmShift {s t a b : ℝ} (hsa : s < a) (hab : a ≤ b) (h
     (c : ℝ) (u : Set.Icc s t) :
     dau24Tent s t a b c u = ∑ i : Fin 3,
       ![c / (a - s), c / (t - b), -(c / (t - b))] i *
-        min (u.1 - s) ((![(a - s).toNNReal, (b - s).toNNReal, (t - s).toNNReal] i : ℝ≥0) : ℝ) := by
+        min (u.val - s) ((![(a - s).toNNReal, (b - s).toNNReal,
+            (t - s).toNNReal] i : ℝ≥0) : ℝ) := by
   have h1 : (((a - s).toNNReal : ℝ≥0) : ℝ) = a - s := Real.coe_toNNReal _ (by linarith)
   have h2 : (((b - s).toNNReal : ℝ≥0) : ℝ) = b - s := Real.coe_toNNReal _ (by linarith)
   have h3 : (((t - s).toNNReal : ℝ≥0) : ℝ) = t - s := Real.coe_toNNReal _ (by linarith)
   simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, h1, h2, h3, dau24Tent_apply]
-  obtain ⟨hu1, hu2⟩ := u.2
+  obtain ⟨hu1, hu2⟩ := u.property
   have hA : 0 < a - s := by linarith
   have hB : 0 < t - b := by linarith
-  rw [min_eq_left (show u.1 - s ≤ t - s by linarith)]
-  rcases le_total u.1 a with hua | hua
+  rw [min_eq_left (show u.val - s ≤ t - s by linarith)]
+  rcases le_total u.val a with hua | hua
   · rw [min_eq_left ((div_le_one hA).2 (by linarith)),
       min_eq_left ((div_le_div_iff_of_pos_right hA).2 (by linarith) |>.trans_eq
         (div_self hA.ne') |>.trans ((one_le_div hB).2 (by linarith))),
-      min_eq_left (show u.1 - s ≤ a - s by linarith),
-      min_eq_left (show u.1 - s ≤ b - s by linarith)]
+      min_eq_left (show u.val - s ≤ a - s by linarith),
+      min_eq_left (show u.val - s ≤ b - s by linarith)]
     field_simp
     ring
-  rcases le_total u.1 b with hub | hub
+  rcases le_total u.val b with hub | hub
   · rw [min_eq_right ((one_le_div hA).2 (by linarith)),
       min_eq_left ((one_le_div hB).2 (by linarith)),
-      min_eq_right (show a - s ≤ u.1 - s by linarith),
-      min_eq_left (show u.1 - s ≤ b - s by linarith)]
+      min_eq_right (show a - s ≤ u.val - s by linarith),
+      min_eq_left (show u.val - s ≤ b - s by linarith)]
     field_simp
     ring
   · rw [min_eq_right ((one_le_div hA).2 (by linarith)),
       min_eq_right ((div_le_one hB).2 (by linarith)),
-      min_eq_right (show a - s ≤ u.1 - s by linarith),
-      min_eq_right (show b - s ≤ u.1 - s by linarith)]
+      min_eq_right (show a - s ≤ u.val - s by linarith),
+      min_eq_right (show b - s ≤ u.val - s by linarith)]
     field_simp
     ring
 
@@ -167,8 +169,8 @@ theorem dau24_bridge_map_add_tent (v : ℝ≥0) (hv : 0 < v) {s t a b : ℝ} (hs
     rw [add_right_comm]
     congr 1
     ext u
-    have hu : (((u.1 - s).toNNReal : ℝ≥0) : ℝ) = u.1 - s :=
-      Real.coe_toNNReal _ (by linarith [u.2.1])
+    have hu : (((u.val - s).toNNReal : ℝ≥0) : ℝ) = u.val - s :=
+      Real.coe_toNNReal _ (by linarith [u.property.1])
     rw [tent_eq_cmShift hsa hab hbt c u, dau24_brownianBridgePath_apply]
     simp only [smul_apply, smul_eq_mul, dau24CMShift_apply, τ, α', α,
       Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,

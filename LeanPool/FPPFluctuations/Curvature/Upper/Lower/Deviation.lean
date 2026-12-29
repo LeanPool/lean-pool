@@ -122,10 +122,10 @@ private theorem upper_lower_grid_index {c ρ : ℝ} (hc : 0 < c) (hρ : 0 < ρ) 
     simpa only [Function.comp_apply, mul_comm] using h
   exact ⟨k, hk₂, hrate⟩
 
-private theorem upper_lower_transverse_norm_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem upper_lower_transverse_norm_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   apply lt_of_le_of_ne (apply_nonneg _ _)
   intro he
-  have hh := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ he.symm)
+  have hh := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ he.symm)
   change (1 : ℝ) = 0 at hh
   exact one_ne_zero hh
 
@@ -146,7 +146,7 @@ private theorem upper_lower_linear_scale (μ : PtNorm 1) {n : ℕ} {A x t ρ q C
     (hQlow : q * (A * x) ^ 2 * (n : ℝ) ^ ρ ≤ Q)
     (hQdef : Q = envelopeB μ ρ (A * x) n t) (hwdef : w = scWidth μ n t Q) :
     let W := max 1 Cw
-    let L := μ.1 (pt2 0 1)
+    let L := μ.val (pt2 0 1)
     w ≤ W * n ∧ Q ≤ max Cw (L * W) * n ∧ q * A * x ≤ Q := by
   intro W L
   let Z := A * x
@@ -365,7 +365,7 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
   obtain ⟨M, hM, hMbig⟩ := scLargeLower_exists_cap hρ hρ' hC
   have hM₁ : 1 ≤ (M : ℝ) := by exact_mod_cast hM
   have hMpos := zero_lt_one.trans_le hM₁
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   let H : ℝ := 2 * (M : ℝ) + 2
   have hH : 0 ≤ H := by dsimp [H]; positivity
   let D := 48 * C * (H + 3) ^ (1 - ρ / 2)
@@ -481,7 +481,7 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
       hwQ hwW cap (tilt cap) (htilt cap).1 i j
   let Back : Set (Config 1) := {ω | ∃ p z : Vertex 1, ‖point p‖ ≤ K * n ∧ ‖point z‖ ≤ K * n ∧
         η * n ≤ ‖point z - point p‖ ∧
-        (passageTime ω p z : ℝ) < μ.1 (point z - point p) - εback * ‖point z - point p‖}
+        (passageTime ω p z : ℝ) < μ.val (point z - point p) - εback * ‖point z - point p‖}
   have hBackP : P Back ≤ ENNReal.ofReal (Real.exp (-(α * n))) :=
     hBack n ((le_max_left _ _).trans ((le_max_right _ _).trans hnN))
   have hGood (cap : Bool) {ω : Config 1} (hω : ω ∉ Back) {p z : Vertex 1}

@@ -40,12 +40,12 @@ noncomputable def shiftedGradedPolynomial (k : ℕ) :
     apply coefficients.injective
     apply Finsupp.ext
     intro α
-    simp only [LinearEquiv.apply_symm_apply, Finsupp.onFinset_apply, map_add, Finsupp.add_apply]
+    simp only [LinearEquiv.apply_symm_apply, Finsupp.onFinset_apply, map_add, add_apply]
   map_smul' c p := by
     apply coefficients.injective
     apply Finsupp.ext
     intro α
-    simp only [LinearEquiv.apply_symm_apply, Finsupp.onFinset_apply, map_smul, Finsupp.smul_apply,
+    simp only [LinearEquiv.apply_symm_apply, Finsupp.onFinset_apply, map_smul, smul_apply,
       RingHom.id_apply]
 
 @[simp] theorem shiftedGradedPolynomial_coefficient (k : ℕ) (p : VectorPolynomial σ ℚ L)
@@ -84,7 +84,7 @@ theorem shiftedGradedPolynomial_eq_zero_iff (k : ℕ) {p : VectorPolynomial σ �
   · intro hz α
     have hc := congrArg (fun q : VectorPolynomial σ ℚ F.AssociatedGraded => coefficients q α) hz
     rw [F.shiftedGradedPolynomial_coefficient_of_mem b ω hlayers w k hp,
-      map_zero, Finsupp.zero_apply] at hc
+      map_zero, zero_apply] at hc
     have hh := (F.associatedGradedPieceMap_eq_zero_iff _ _).mp hc
     simpa only [Nat.add_assoc] using hh
   · intro hp'
@@ -92,7 +92,7 @@ theorem shiftedGradedPolynomial_eq_zero_iff (k : ℕ) {p : VectorPolynomial σ �
     apply Finsupp.ext
     intro α
     rw [F.shiftedGradedPolynomial_coefficient_of_mem b ω hlayers w k hp, map_zero,
-      Finsupp.zero_apply]
+      zero_apply]
     apply (F.associatedGradedPieceMap_eq_zero_iff _ _).mpr
     simpa only [Nat.add_assoc] using hp' α
 

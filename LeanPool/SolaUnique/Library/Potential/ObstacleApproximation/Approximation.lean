@@ -195,7 +195,7 @@ theorem OA4_obstacles {n : ℕ} {S : Set (Fin n → ℝ)} {u : (Fin n → ℝ) �
     linarith
   · refine hge (j + 1) x _ fun z => (hle j x z).trans ?_
     have := dist_nonneg (x := x) (y := (z : Fin n → ℝ))
-    have h5 := hvmono j z z.2
+    have h5 := hvmono j z z.property
     push_cast
     rw [add_mul, one_mul]
     linarith
@@ -210,13 +210,13 @@ theorem OA4_obstacles {n : ℕ} {S : Set (Fin n → ℝ)} {u : (Fin n → ℝ) �
     have hjJ : (J : ℝ) ≤ j := by exact_mod_cast hj
     refine lt_of_lt_of_le hcc' (EReal.coe_le_coe_iff.2 (hge j x c' fun z => ?_))
     by_cases hz : dist (z : Fin n → ℝ) x < r
-    · have h2 := hball hz z.2
+    · have h2 := hball hz z.property
       have h3 : (0 : ℝ) ≤ j * dist x z := by positivity
-      have h4 : c' ≤ v j z := hvge j z z.2 c' (le_min h2.le (EReal.coe_le_coe_iff.2
+      have h4 : c' ≤ v j z := hvge j z z.property c' (le_min h2.le (EReal.coe_le_coe_iff.2
         ((le_max_left _ _).trans (hJ.trans hjJ))))
       linarith
     · rw [not_lt, dist_comm] at hz
-      have hmz := hvm j z z.2
+      have hmz := hvm j z z.property
       have hJr : c' - m ≤ J * r := by
         have := (le_max_right _ _).trans hJ
         rwa [div_le_iff₀ hr] at this
@@ -250,19 +250,19 @@ theorem OA4_isSuperharmonic_restrict {n : ℕ} {Q D : TopologicalSpace.Opens (Fi
 `D → Q`. -/
 theorem OA4_isOpenEmbedding_inclusion {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → ℝ)}
     (hDQ : (D : Set (Fin n → ℝ)) ⊆ Q) :
-    Topology.IsOpenEmbedding (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) :=
+    Topology.IsOpenEmbedding (fun x : D => (⟨x.val, hDQ x.property⟩ : Q)) :=
   (Topology.IsOpenEmbedding.of_comp_iff _ Q.isOpen.isOpenEmbedding_subtypeVal).1
     D.isOpen.isOpenEmbedding_subtypeVal
 
 theorem OA4_comap_eq {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → ℝ)}
     (hDQ : (D : Set (Fin n → ℝ)) ⊆ Q) (μ : Measure Q) :
     (Measure.comap Subtype.val (μ.map Subtype.val) : Measure D) =
-      Measure.comap (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) μ := by
+      Measure.comap (fun x : D => (⟨x.val, hDQ x.property⟩ : Q)) μ := by
   have hD : MeasurableEmbedding (Subtype.val : D → Fin n → ℝ) :=
     MeasurableEmbedding.subtypeVal D.isOpen.measurableSet
   have hQ : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
     MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
-  have hI : MeasurableEmbedding (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) :=
+  have hI : MeasurableEmbedding (fun x : D => (⟨x.val, hDQ x.property⟩ : Q)) :=
     (OA4_isOpenEmbedding_inclusion hDQ).measurableEmbedding
   ext t ht
   rw [hD.comap_apply, hQ.map_apply, hI.comap_apply]

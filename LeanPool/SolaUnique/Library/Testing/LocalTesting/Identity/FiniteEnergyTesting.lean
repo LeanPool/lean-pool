@@ -416,7 +416,7 @@ theorem KT3_flux_test {n : ℕ} (hn : 0 < n) {Q : TopologicalSpace.Opens (Fin n 
         capacity p {x | x ∈ (Q : Set (Fin n → ℝ)) ∧ ¬ zF x = w x} :=
       Capacity.wholeCap_mono hp (by
         rintro _ ⟨x, hx, rfl⟩
-        exact ⟨hDQ x.2, hx⟩)
+        exact ⟨hDQ x.property, hx⟩)
     have h0 : capacity p {x | x ∈ (Q : Set (Fin n → ℝ)) ∧ ¬ zF x = w x} = 0 := hzw
     exact le_antisymm (hle.trans h0.le) bot_le
   have hae := Capacity.ae_of_qe_of_diffuse hp (D : Set (Fin n → ℝ)) D.isOpen.measurableSet

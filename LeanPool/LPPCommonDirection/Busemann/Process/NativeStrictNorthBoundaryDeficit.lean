@@ -67,8 +67,8 @@ theorem ae_native_strict_north_boundary_deficit (μ : Measure ℝ) [IsProbabilit
     exists_support_face_interval_with_contact_characterization
       g hGeometry.1 hConc hHom h hGaps.1 hGaps.2
   obtain ⟨ζ, hζ⟩ := h.property
-  have hMajorant := ((supportsAt_iff_through_origin_majorant_and_contact g ζ h.1 hHom).mp hζ).1
-  have hConeSep : θ < (left.1.1 : ℝ) := hθface left hLeft
+  have hMajorant := ((supportsAt_iff_through_origin_majorant_and_contact g ζ h.val hHom).mp hζ).1
+  have hConeSep : θ < (left.val.1 : ℝ) := hθface left hLeft
   have hProfiles := ae_native_restrictedNE_shape_profiles
     μ hmoment hnonconstant P hMarginal hShift B hB hInt hRec g hg η h hh hext hMean
   obtain ⟨p, hp, hmomentp⟩ := hmoment

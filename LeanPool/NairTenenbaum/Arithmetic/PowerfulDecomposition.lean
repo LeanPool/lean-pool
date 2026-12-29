@@ -85,11 +85,11 @@ theorem powerful_eq_square_mul_cube {n : ℕ} (hn : Powerful n) :
     _ = n := (Nat.prod_primeFactors_pow_factorization hn.1).symm
 
 theorem powerful_bases_injective : Function.Injective
-    (fun n : {n : ℕ // Powerful n} => (powerfulSquareBase n.1, powerfulCubeBase n.1)) := by
+    (fun n : {n : ℕ // Powerful n} => (powerfulSquareBase n.val, powerfulCubeBase n.val)) := by
   intro n m h
   apply Subtype.ext
-  have h₁ : powerfulSquareBase n.1 = powerfulSquareBase m.1 := congrArg Prod.fst h
-  have h₂ : powerfulCubeBase n.1 = powerfulCubeBase m.1 := congrArg Prod.snd h
-  rw [← powerful_eq_square_mul_cube n.2, ← powerful_eq_square_mul_cube m.2, h₁, h₂]
+  have h₁ : powerfulSquareBase n.val = powerfulSquareBase m.val := congrArg Prod.fst h
+  have h₂ : powerfulCubeBase n.val = powerfulCubeBase m.val := congrArg Prod.snd h
+  rw [← powerful_eq_square_mul_cube n.property, ← powerful_eq_square_mul_cube m.property, h₁, h₂]
 
 end NairTenenbaum

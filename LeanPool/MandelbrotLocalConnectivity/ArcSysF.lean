@@ -242,13 +242,14 @@ theorem Rays.main {C : Type*} [TopologicalSpace C] {e : C × ℝ → ℂ} {ϑ : 
       simpa [w₀, Real.exp_log Y.pos] using h2
     obtain ⟨ρ, r1, r2⟩ := Metric.eventually_nhds_iff_ball.1 (ab.eventually hd')
     refine linked Y.univ Y.cpt o1 o2 (fun w hw => ⟨(o3 w hw).1, hw.2⟩) b1 Ec b2 (fun x => c.maps
-      (Real.exp_pos x)) s1 hHc (fun t ht => by rw [s2 t ht, b7, sg_lt ht]) (fun t ht => by rw [ec
-      t ht, ← exp_lt ht]; exact (c.lift (pt (Real.exp (lt t)) θ) (Real.exp_pos _)).symm) (fun t ht
-      u hu => by rw [s3 t ht]; exact hdis t ht u hu) (m := min (-2) (Real.log κ)) (fun x hx y hy
-      hj => ?_) (w₀ := w₀) (fun x y h => ?_) (k := deriv χ (pt κ θ)) (g := fun w => pt (Real.exp
-      w.re) θ - pt κ (θ - σ * κ * w.im)) (r := min (ρ / 2) 1) (by positivity) hd0 ((pt_cont.comp
-      (by fun_prop : Continuous fun w : ℂ => (Real.exp w.re, θ))).sub (pt_cont.comp (by fun_prop :
-      Continuous fun w : ℂ => (κ, θ - σ * κ * w.im)))) (fun w hw => ?_) (Y.sign hσ)
+      (Real.exp_pos x)) s1 hHc (fun t ht => by rw [s2 t ht, b7, sg_lt ht])
+      (fun t ht => by rw [ec t ht, ← exp_lt ht]; exact (c.lift (pt (Real.exp (lt t)) θ)
+      (Real.exp_pos _)).symm) (fun t ht u hu => by rw [s3 t ht]; exact hdis t ht u hu) (m := min
+      (-2) (Real.log κ)) (fun x hx y hy hj => ?_) (w₀ := w₀) (fun x y h => ?_) (k := deriv χ (pt κ
+      θ)) (g := fun w => pt (Real.exp w.re) θ - pt κ (θ - σ * κ * w.im)) (r := min (ρ / 2) 1) (by
+      positivity) hd0 ((pt_cont.comp (by fun_prop : Continuous fun w : ℂ => (Real.exp w.re, θ))).sub
+      (pt_cont.comp (by fun_prop : Continuous fun w : ℂ => (κ, θ - σ * κ * w.im)))) (fun w hw => ?_)
+      (Y.sign hσ)
     · -- different components
       have hx' := lt_min_iff.1 hx
       have h1 : JoinedIn (ball 0 1 ∩ P ⁻¹' (N \ D)) (E x) (χ (pt κ θ)) := c.join (Bx_convex θ κ)

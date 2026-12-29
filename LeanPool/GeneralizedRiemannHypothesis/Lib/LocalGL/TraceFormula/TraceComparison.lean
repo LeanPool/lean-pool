@@ -85,7 +85,7 @@ def geometricTerm (k : _ → ℂ) (Ω : Set _) γ x :=
 
 /-- The orbital integral of a class c: the sum, over the γ in U(J)(E) with `frameClass` (x_f, γ) =
 c, of the integral over Γ\G of the term `Space.geometricTerm` of γ. -/
-def orbitalIntegral k Ω c := ∑' γ : (frameClass ⟨V.xFin, ·.1⟩) ⁻¹' {c}, ∫ x,
+def orbitalIntegral k Ω c := ∑' γ : (frameClass ⟨V.xFin, ·.val⟩) ⁻¹' {c}, ∫ x,
   V.geometricTerm k Ω γ.val x ∂V.quotMeasure
 
 lemma mem_U_one_iff_gram_eq {y z β} (k : y.valᴴ * .map β (algebraMap ..) * y.val = 1) :
@@ -259,7 +259,7 @@ lemma elliptic_of_integral_ne_zero [Nonempty n]
         grind) (identDistrib_orbitMeasure_mul_right
     (p.1, 1) (fun ⟨_, _, h, rfl⟩ y ↦ have h := Commute.map (h _ rfl) V.ratEmbed; by simp [c,
       ↓Pi.sub_apply, geometricTerm, Subgroup.smul_def, mul_assoc, h.left_comm, transform,
-      hH (hQ congr(($h.symm.1 w).val.val))]) (hF := by
+      hH (hQ congr(($(h.symm).1 w).val.val))]) (hF := by
       dsimp only [transform]
       fun_prop)).integral_eq))
     (integral_skew_product mapTransform ((h₂.sub h₁).sub h₁) measurableTransform).2)
@@ -355,7 +355,8 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
         rfl⟩).symm, (T (j ⟨_,
         hy⟩)).2.2, IsCutoff.integral_orbitMeasure (β := (β a ·.2) ∘ (l⁻¹ * ·)) ⟨by fun_prop, fun
           g ↦ ?_⟩
-        ((T _).1 _ ·.2), ← integral_fintype_prod_eq_prod, (by simp [Gf.val_ext_iff, coe_embFin,
+        ((T _).1 _ ·.property), ← integral_fintype_prod_eq_prod, (by simp [Gf.val_ext_iff,
+                                                                       coe_embFin,
         *] : (X a).embFin _ = Y.embFin ⟨_, hy⟩), ← integral_prod_mul, ←
           integral_mul_left_eq_self _ l]
       · simp [typeKernel, geometricTerm, *, mul_assoc, -real_smul]; rfl

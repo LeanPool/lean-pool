@@ -60,7 +60,7 @@ lemma wild_fix (hg : g ∈ wild p) {n : ℕ} (hn : ¬(p : ℕ) ∣ n) (hx : (g ^
 
 lemma wild_period (hg : g ∈ wild p) (x : QL p) : ∃ k : ℕ, (g ^ (p : ℕ)^k) x = x := by
   obtain ⟨d,hd,e⟩ := gal_period _ g x
-  obtain ⟨k,n,hn,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hd.ne' p p.2.ne_one
+  obtain ⟨k,n,hn,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hd.ne' p p.property.ne_one
   rw [pow_mul] at e
   exact ⟨k,wild_fix ((wild p).pow_mem hg _) hn e⟩
 
@@ -108,7 +108,7 @@ lemma gentle_of_divisible (h : ∀ k : ℕ, ∃ t : GLoc p, t ^ (p : ℕ)^k = g)
   obtain ⟨H,hH⟩ := gal_small_normal (S := {a : GLoc p | a x = x}) (eventually_eval _ 1 x)
   let Q := GLoc p ⧸ H.toSubgroup
   obtain ⟨k,n,hn,e⟩ := Nat.exists_eq_pow_mul_and_not_dvd
-    (Nat.card_pos (α := Q)).ne' p p.2.ne_one
+    (Nat.card_pos (α := Q)).ne' p p.property.ne_one
   obtain ⟨t,rfl⟩ := h k
   refine ⟨n,hn,hH ((QuotientGroup.eq_one_iff (N := H.toSubgroup) _).mp ?_)⟩
   change QuotientGroup.mk' H.toSubgroup _ = 1
@@ -121,7 +121,7 @@ lemma gentle_tide (p : Nat.Primes) :
   have hr (k) : IsClosed (R k) := (isCompact_range (continuous_pow _)).isClosed
   have hc (k) : IsClosed (T k) := by
     unfold T; rw [Set.ofPred_and]
-    refine ((hr k).preimage continuous_subtype_val).inter ?_
+    refine ((hr k).preimage continuous_subtypeVal).inter ?_
     simp only [Set.ofPred_forall]
     exact isClosed_iInter fun n => isClosed_iInter fun _ => isClosed_eq
       (locally_tame p n).continuous continuous_const
@@ -129,7 +129,7 @@ lemma gentle_tide (p : Nat.Primes) :
     have h (n : ℕ) (hn : ¬(p : ℕ) ∣ n) :
         ∃ g ∈ inertia p, g ∈ R k ∧ tame p n g = 1 := by
       let u : (ZMod n)ˣ := ZMod.unitOfCoprime ((p : ℕ)^k)
-        ((p.2.coprime_iff_not_dvd.mpr hn).pow_left k)
+        ((p.property.coprime_iff_not_dvd.mpr hn).pow_left k)
       obtain ⟨g,hg,he⟩ := tame_onto hn (u⁻¹ : (ZMod n)ˣ)
       refine ⟨g^((p : ℕ)^k), (inertia p).pow_mem hg _, ⟨g,rfl⟩, ?_⟩
       rw [tame_pow hg, he]
@@ -142,6 +142,6 @@ lemma gentle_tide (p : Nat.Primes) :
   obtain ⟨t,ht⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
     T hm hne (hc 0).isCompact hc
   rw [Set.mem_iInter] at ht
-  exact ⟨t,t.2,gentle_of_divisible (fun k => (ht k).1), (ht 0).2⟩
+  exact ⟨t,t.property,gentle_of_divisible (fun k => (ht k).1), (ht 0).2⟩
 
 end OAI.NumberTheory.RankCircuits.XL.North

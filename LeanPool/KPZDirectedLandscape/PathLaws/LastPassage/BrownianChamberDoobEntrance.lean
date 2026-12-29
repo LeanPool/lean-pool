@@ -126,12 +126,12 @@ private theorem chamber_integral_density {n : ℕ} (ν : Measure (BrownianChambe
         {y | StrictMono y})
     (f : (Fin n → ℝ) → ℝ) (hf : Measurable f) (C : ℝ)
     (hbound : ∀ y, ‖f y‖ ≤ C) :
-    Integrable (fun x => f x.1) ν ∧
+    Integrable (fun x => f x.val) ν ∧
     IntegrableOn (fun y => f y * ρ y) {y | StrictMono y} ∧
-    (∫ x, f x.1 ∂ν) = ∫ y in {y | StrictMono y}, f y * ρ y := by
+    (∫ x, f x.val ∂ν) = ∫ y in {y | StrictMono y}, f y * ρ y := by
   -- Bounded tests and the integrable density give the two integrability claims.
   refine ⟨Integrable.of_bound (hf.comp measurable_subtypeVal).aestronglyMeasurable C
-    (Filter.Eventually.of_forall (fun x => hbound x.1)),
+    (Filter.Eventually.of_forall (fun x => hbound x.val)),
     hρ.bdd_mul hf.aestronglyMeasurable (Filter.Eventually.of_forall hbound), ?_⟩
   -- Transfer the test to the ambient space and expand the restricted density.
   rw [← integral_map measurable_subtypeVal.aemeasurable hf.aestronglyMeasurable, hmap,
@@ -152,9 +152,9 @@ theorem tendsto_brownianChamberDoobKernel_spaced_integral {n : ℕ} {t : ℝ≥0
     (hC : 0 ≤ C) (hbound : ∀ y, ‖f y‖ ≤ C) :
     Integrable f (brownianChamberEntranceMeasure n t) ∧
     (∀ ε : {ε : ℝ // 0 < ε}, Integrable f (brownianChamberDoobKernel t
-      ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)) ∧
+      ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)) ∧
     Filter.Tendsto (fun ε : {ε : ℝ // 0 < ε} => ∫ y, f y ∂brownianChamberDoobKernel t
-      ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)
+      ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)
       (Filter.comap Subtype.val (nhdsWithin 0 (Set.Ioi 0)))
       (nhds (∫ y, f y ∂brownianChamberEntranceMeasure n t)) := by
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure n t) :=
@@ -166,7 +166,7 @@ theorem tendsto_brownianChamberDoobKernel_spaced_integral {n : ℕ} {t : ℝ≥0
   have hF : Measurable F :=
     (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).measurable_extend
       hf measurable_const
-  have hFeq (x : BrownianChamber n) : F x.1 = f x :=
+  have hFeq (x : BrownianChamber n) : F x.val = f x :=
     Subtype.val_injective.extend_apply f (fun _ => 0) x
   have hFbound (y : Fin n → ℝ) : ‖F y‖ ≤ C := by
     by_cases hy : StrictMono y
@@ -175,17 +175,17 @@ theorem tendsto_brownianChamberDoobKernel_spaced_integral {n : ℕ} {t : ℝ≥0
     · dsimp only [F]
       rw [Function.extend_apply' f (fun _ => 0) y (by
         rintro ⟨x, hx⟩
-        exact hy (hx ▸ x.2))]
+        exact hy (hx ▸ x.property))]
       simpa only [norm_zero] using hC
   -- Transfer bounded tests through the subtype map and each exact density.
   have hentr := chamber_integral_density (brownianChamberEntranceMeasure n t) _
     (gaussian_chamber_entrance_l1 ht).1 (gaussian_chamber_entrance_nonneg ht)
     (brownianChamberEntranceMeasure_map n t) F hF C hFbound
   have hstart (ε : {ε : ℝ // 0 < ε}) := chamber_integral_density
-    (brownianChamberDoobKernel t ⟨fun i : Fin n => ε.1 * (i : ℝ),
-      strictMono_spaced_start ε.2⟩) _
-    (integral_spaced_gaussian_chamber_eq_one (n := n) ht ε.2).1
-    (fun y hy => spaced_gaussian_chamber_density_nonneg ht ε.2 y hy)
+    (brownianChamberDoobKernel t ⟨fun i : Fin n => ε.val * (i : ℝ),
+      strictMono_spaced_start ε.property⟩) _
+    (integral_spaced_gaussian_chamber_eq_one (n := n) ht ε.property).1
+    (fun y hy => spaced_gaussian_chamber_density_nonneg ht ε.property y hy)
     (brownianChamberDoobKernel_map t ht _) F hF C hFbound
   refine ⟨?_, ?_, ?_⟩
   · simpa only [hFeq] using hentr.1
@@ -198,13 +198,13 @@ theorem tendsto_brownianChamberDoobKernel_spaced_integral {n : ℕ} {t : ℝ≥0
     simp only [Function.comp_def] at hlim
     have heq (ε : {ε : ℝ // 0 < ε}) :
         (∫ y, f y ∂brownianChamberDoobKernel t
-          ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩) =
-        ∫ y, F y.1 ∂brownianChamberDoobKernel t
-          ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩ := by
+          ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩) =
+        ∫ y, F y.val ∂brownianChamberDoobKernel t
+          ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩ := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall (fun y => (hFeq y).symm)
     have heq0 : (∫ y, f y ∂brownianChamberEntranceMeasure n t) =
-        ∫ y, F y.1 ∂brownianChamberEntranceMeasure n t := by
+        ∫ y, F y.val ∂brownianChamberEntranceMeasure n t := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall (fun y => (hFeq y).symm)
     simp_rw [heq, (hstart _).2.2, heq0, hentr.2.2]
@@ -222,7 +222,8 @@ theorem brownianChamberEntranceMeasure_comp {n : ℕ} (s q : ℝ≥0) (hs : 0 < 
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure n s) :=
     brownianChamberEntranceMeasure_isProbabilityMeasure n s hs
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure n (s + q)) :=
-    brownianChamberEntranceMeasure_isProbabilityMeasure n (s + q) (add_pos_of_pos_of_nonneg hs q.2)
+    brownianChamberEntranceMeasure_isProbabilityMeasure n (s +
+        q) (add_pos_of_pos_of_nonneg hs q.val_nonneg)
   let : Filter.NeBot (Filter.comap (Subtype.val : {ε : ℝ // 0 < ε} → ℝ)
       (nhdsWithin 0 (Set.Ioi 0))) :=
     Filter.comap_coe_neBot_of_le_principal (s := Set.Ioi (0 : ℝ))
@@ -246,13 +247,13 @@ theorem brownianChamberEntranceMeasure_comp {n : ℕ} (s q : ℝ≥0) (hs : 0 < 
   have hf_lim := (tendsto_brownianChamberDoobKernel_spaced_integral hs f hf 1
     (by norm_num) hfbound).2.2
   have hg_lim := (tendsto_brownianChamberDoobKernel_spaced_integral
-    (add_pos_of_pos_of_nonneg hs q.2) g hg 1 (by norm_num) hgbound).2.2
+    (add_pos_of_pos_of_nonneg hs q.val_nonneg) g hg 1 (by norm_num) hgbound).2.2
   -- The positive-start semigroup makes the approximating integrals equal.
   have heq (ε : {ε : ℝ // 0 < ε}) :
       (∫ y, f y ∂brownianChamberDoobKernel s
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩) =
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩) =
       ∫ y, g y ∂brownianChamberDoobKernel (s + q)
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩ := by
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩ := by
     rw [integral_indicator_one hA, measureReal_def, brownianChamberDoobKernel_semigroup,
       Kernel.comp_apply, Measure.bind_apply hA (Kernel.aemeasurable _)]
     exact integral_toReal (Kernel.measurable_coe (brownianChamberDoobKernel q) hA).aemeasurable

@@ -516,7 +516,7 @@ private lemma bricardBaseEdges_and_rotL_not_const {β : ℝ} (hβ_pos : 0 < β)
   exact ⟨he₀_mem, hup, hlo⟩
 
 private lemma rotLIdx_comp_rotKIdx_iter (k : Fin 4) :
-    ∃ m : Fin 4, ∀ x : Fin 26, rotLIdx ((rotKIdx^[k.1]) x) = (rotKIdx^[m.1]) (rotLIdx x) := by
+    ∃ m : Fin 4, ∀ x : Fin 26, rotLIdx ((rotKIdx^[k.val]) x) = (rotKIdx^[m.val]) (rotLIdx x) := by
   fin_cases k
   · exact ⟨0, fun x ↦ by revert x; decide⟩
   · exact ⟨3, fun x ↦ by revert x; decide⟩
@@ -531,20 +531,20 @@ theorem bricardEdges_dihedralAngle_not_const {β : ℝ} (hβ_pos : 0 < β) (hβ_
     ¬ ∃ θ : ℝ, ∀ t ∈ Set.Ico 0 β, edgeDihedralAngle polyPComplex (polyPFlex t) e = θ := by
   have he' : e ∈ bricardBaseEdges.biUnion (fun e₀ ↦
       (Finset.univ : Finset (Fin 4)).biUnion fun k ↦
-        {e₀.image (rotKIdx^[k.1]), (e₀.image (rotKIdx^[k.1])).image rotLIdx}) := he
+        {e₀.image (rotKIdx^[k.val]), (e₀.image (rotKIdx^[k.val])).image rotLIdx}) := he
   simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_insert,
     Finset.mem_singleton] at he'
   obtain ⟨e₀, he₀, k, rfl | rfl⟩ := he'
   · obtain ⟨he₀_edge, hnc, -⟩ := bricardBaseEdges_and_rotL_not_const hβ_pos hβ_le he₀
-    exact not_const_image_rotKIdx_iter k.1 he₀_edge hnc
+    exact not_const_image_rotKIdx_iter k.val he₀_edge hnc
   · obtain ⟨he₀_edge, -, hnc_lo⟩ := bricardBaseEdges_and_rotL_not_const hβ_pos hβ_le he₀
     obtain ⟨m, hm⟩ := rotLIdx_comp_rotKIdx_iter k
-    have himg : (e₀.image (rotKIdx^[k.1])).image rotLIdx =
-        (e₀.image rotLIdx).image (rotKIdx^[m.1]) := by
+    have himg : (e₀.image (rotKIdx^[k.val])).image rotLIdx =
+        (e₀.image rotLIdx).image (rotKIdx^[m.val]) := by
       rw [Finset.image_image, Finset.image_image]
       congr 1; funext x; exact hm x
     rw [himg]
-    exact not_const_image_rotKIdx_iter m.1 (mem_polyPEdges_image_rotLIdx he₀_edge) hnc_lo
+    exact not_const_image_rotKIdx_iter m.val (mem_polyPEdges_image_rotLIdx he₀_edge) hnc_lo
 
 /-- On any interval $[0, \beta)$ with $0 < \beta \le \mathrm{flexRadius}$, the dihedral angle of
 $\mathscr{P}(t)$ at the edge $A_2(t) T_1$ (`{0, 5}`) is not constant. -/
@@ -612,7 +612,7 @@ private def ivDiff (u v : Fin 26) (i : Fin 3) : ℤ × ℤ :=
   ivSub (polyPBoxLo u i, polyPBoxHi u i) (polyPBoxLo v i, polyPBoxHi v i)
 
 private def ivCross (u v : Fin 3 → ℤ × ℤ) (i : Fin 3) : ℤ × ℤ :=
-  match i.1 with
+  match i.val with
   | 0 => ivSub (ivMul (u 1) (v 2)) (ivMul (u 2) (v 1))
   | 1 => ivSub (ivMul (u 2) (v 0)) (ivMul (u 0) (v 2))
   | _ => ivSub (ivMul (u 0) (v 1)) (ivMul (u 1) (v 0))
@@ -918,7 +918,7 @@ theorem lemma6Edges_dihedralAngle_not_const {β : ℝ} (hβ_pos : 0 < β) (hβ_l
     {e : Finset (Fin 26)} (he : e ∈ lemma6Edges) :
     ¬ ∃ θ : ℝ, ∀ t ∈ Set.Ico 0 β, edgeDihedralAngle polyPComplex (polyPFlex t) e = θ := by
   have he' : e ∈ lemma6BaseEdges.biUnion (fun e₀ ↦
-      (Finset.univ : Finset (Fin 4)).image fun k ↦ e₀.image (rotKIdx^[k.1])) := he
+      (Finset.univ : Finset (Fin 4)).image fun k ↦ e₀.image (rotKIdx^[k.val])) := he
   simp only [Finset.mem_biUnion, Finset.mem_image, Finset.mem_univ, true_and, lemma6BaseEdges_def,
     Finset.mem_insert, Finset.mem_singleton] at he'
   obtain ⟨hc14, hc24⟩ := lemma6_edges_C2_T2_and_C2_T3 hβ_pos hβ_le
@@ -927,8 +927,8 @@ theorem lemma6Edges_dihedralAngle_not_const {β : ℝ} (hβ_pos : 0 < β) (hβ_l
   have he24 : ({2, 4} : Finset (Fin 26)) ∈ polyPEdges :=
     (polyPEdgeData_spec (show ((2 : Fin 26), 4, 6, 8) ∈ polyPEdgeData by decide)).2.2.2.1
   obtain ⟨e₀, rfl | rfl, k, rfl⟩ := he'
-  · exact not_const_image_rotKIdx_iter k.1 he14 hc14
-  · exact not_const_image_rotKIdx_iter k.1 he24 hc24
+  · exact not_const_image_rotKIdx_iter k.val he14 hc14
+  · exact not_const_image_rotKIdx_iter k.val he24 hc24
 
 private lemma rotK_unit_z : rotK !₂[0, 0, 1] = !₂[0, 0, 1] := by
   ext i; fin_cases i <;> simp
@@ -996,7 +996,7 @@ theorem lemma7Edges_dihedralAngle_not_const {β : ℝ} (hβ_pos : 0 < β) (hβ_l
     {e : Finset (Fin 26)} (he : e ∈ lemma7Edges) :
     ¬ ∃ θ : ℝ, ∀ t ∈ Set.Ico 0 β, edgeDihedralAngle polyPComplex (polyPFlex t) e = θ := by
   have he' : e ∈ lemma7BaseEdges.biUnion (fun e₀ ↦
-      (Finset.univ : Finset (Fin 4)).image fun k ↦ e₀.image (rotKIdx^[k.1])) := he
+      (Finset.univ : Finset (Fin 4)).image fun k ↦ e₀.image (rotKIdx^[k.val])) := he
   simp only [Finset.mem_biUnion, Finset.mem_image, Finset.mem_univ, true_and, lemma7BaseEdges_def,
     Finset.mem_insert, Finset.mem_singleton] at he'
   obtain ⟨hc02, hc13⟩ := lemma7_edges_T1_T3_and_T2_T4 hβ_pos hβ_le
@@ -1005,8 +1005,8 @@ theorem lemma7Edges_dihedralAngle_not_const {β : ℝ} (hβ_pos : 0 < β) (hβ_l
   have he13 : ({1, 3} : Finset (Fin 26)) ∈ polyPEdges :=
     (polyPEdgeData_spec (show ((1 : Fin 26), 3, 7, 14) ∈ polyPEdgeData by decide)).2.2.2.1
   obtain ⟨e₀, rfl | rfl, k, rfl⟩ := he'
-  · exact not_const_image_rotKIdx_iter k.1 he02 hc02
-  · exact not_const_image_rotKIdx_iter k.1 he13 hc13
+  · exact not_const_image_rotKIdx_iter k.val he02 hc02
+  · exact not_const_image_rotKIdx_iter k.val he13 hc13
 
 /-- Along the special flex $\mathscr{P}(t)$, every one of the $72$ edges $e$ in `polyPEdges` of
 $\mathscr{P}$ has a nonconstant dihedral angle on $[0, \beta)$ for all

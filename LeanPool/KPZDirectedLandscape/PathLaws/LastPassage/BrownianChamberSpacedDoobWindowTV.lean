@@ -31,11 +31,11 @@ theorem tendsto_brownianChamberDoobPathLaw_spaced_window_uniform {n : ℕ}
     (hf : ∀ ε, Measurable (f ε)) (hbound : ∀ ε X, ‖f ε X‖ ≤ 1) :
     (∀ ε, Integrable (f ε) (brownianChamberEntranceWindow n a q)) ∧
     (∀ ε, Integrable (f ε) ((brownianChamberDoobPathLaw (a + q)
-      ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩).map
+      ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩).map
         (brownianChamberPathSuffix a q))) ∧
     Filter.Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
       (∫ X, f ε X ∂((brownianChamberDoobPathLaw (a + q)
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩).map
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩).map
           (brownianChamberPathSuffix a q))) -
       (∫ X, f ε X ∂brownianChamberEntranceWindow n a q))
       (Filter.comap Subtype.val (nhdsWithin 0 (Set.Ioi 0))) (nhds 0) := by
@@ -86,18 +86,18 @@ and a bound tending to zero (DOV, Section `SS:brownian`). -/
 theorem brownianChamberDoobPathLaw_spaced_window_uniform_bound {n : ℕ}
     (a q : ℝ≥0) (ha : 0 < a) :
     (∀ ε : {ε : ℝ // 0 < ε}, IntegrableOn (fun y : Fin n → ℝ =>
-      |(Matrix.of fun (i j : Fin n) => gaussianPDFReal (ε.1 * (i : ℝ)) a (y j)).det *
+      |(Matrix.of fun (i j : Fin n) => gaussianPDFReal (ε.val * (i : ℝ)) a (y j)).det *
           (Matrix.vandermonde y).det /
-          (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det -
+          (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det -
         (∏ j : Fin n, gaussianPDFReal 0 a (y j)) * (Matrix.vandermonde y).det *
           (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
             (y j - y i) / ((a : ℝ) * ((j : ℝ) - (i : ℝ))))|)
       {y | StrictMono y}) ∧
     Filter.Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
       ∫ y in {y : Fin n → ℝ | StrictMono y},
-      |(Matrix.of fun (i j : Fin n) => gaussianPDFReal (ε.1 * (i : ℝ)) a (y j)).det *
+      |(Matrix.of fun (i j : Fin n) => gaussianPDFReal (ε.val * (i : ℝ)) a (y j)).det *
           (Matrix.vandermonde y).det /
-          (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det -
+          (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det -
         (∏ j : Fin n, gaussianPDFReal 0 a (y j)) * (Matrix.vandermonde y).det *
           (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
             (y j - y i) / ((a : ℝ) * ((j : ℝ) - (i : ℝ))))|)
@@ -106,21 +106,21 @@ theorem brownianChamberDoobPathLaw_spaced_window_uniform_bound {n : ℕ}
       Measurable f → (∀ X, ‖f X‖ ≤ 1) →
       Integrable f (brownianChamberEntranceWindow n a q) ∧
       Integrable f ((brownianChamberDoobPathLaw (a + q)
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩).map
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩).map
           (brownianChamberPathSuffix a q)) ∧
       |(∫ X, f X ∂((brownianChamberDoobPathLaw (a + q)
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩).map
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩).map
           (brownianChamberPathSuffix a q))) -
         (∫ X, f X ∂brownianChamberEntranceWindow n a q)| ≤
       ∫ y in {y : Fin n → ℝ | StrictMono y},
-      |(Matrix.of fun (i j : Fin n) => gaussianPDFReal (ε.1 * (i : ℝ)) a (y j)).det *
+      |(Matrix.of fun (i j : Fin n) => gaussianPDFReal (ε.val * (i : ℝ)) a (y j)).det *
           (Matrix.vandermonde y).det /
-          (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det -
+          (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det -
         (∏ j : Fin n, gaussianPDFReal 0 a (y j)) * (Matrix.vandermonde y).det *
           (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
             (y j - y i) / ((a : ℝ) * ((j : ℝ) - (i : ℝ))))| := by
   -- The common density error is integrable and converges to zero.
-  refine ⟨fun ε => (gaussian_chamber_entrance_l1 (n := n) ha).2.2.2 ε.1 ε.2, ?_, ?_⟩
+  refine ⟨fun ε => (gaussian_chamber_entrance_l1 (n := n) ha).2.2.2 ε.val ε.property, ?_, ?_⟩
   · exact (gaussian_chamber_entrance_l1 (n := n) ha).2.2.1.comp
       (Filter.tendsto_comap : Filter.Tendsto (Subtype.val : {ε : ℝ // 0 < ε} → ℝ)
         (Filter.comap Subtype.val (nhdsWithin 0 (Set.Ioi 0))) (nhdsWithin 0 (Set.Ioi 0)))

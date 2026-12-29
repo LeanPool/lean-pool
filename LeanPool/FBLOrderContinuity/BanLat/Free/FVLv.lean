@@ -81,12 +81,10 @@ noncomputable instance instCoeFun : CoeFun (FVLv E) (fun _ => dualUnitBall E →
 noncomputable instance instCoeContinuousMap : Coe (FVLv E) C(dualUnitBall E, ℝ) where
   coe f := f.val
 
-@[simp]
 theorem add_apply (f g : FVLv E) (φ : dualUnitBall E) :
     (f + g : FVLv E) φ = f φ + g φ := by
   rfl
 
-@[simp]
 theorem smul_apply (r : ℝ) (f : FVLv E) (φ : dualUnitBall E) :
     (r • f : FVLv E) φ = r * f φ := by
   rfl

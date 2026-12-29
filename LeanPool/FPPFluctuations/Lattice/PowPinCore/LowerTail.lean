@@ -56,11 +56,11 @@ theorem pow_norm_pt2_le (a b : ℝ) : ‖pt2 a b‖ ≤ |a| + |b| := by
   norm_num
 
 theorem pow_timeConstant_pt2_lower (μ : PtNorm 1) (a b : ℝ) :
-    μ.1 (pt2 0 1) * |b| - μ.1 (pt2 1 0) * |a| ≤ μ.1 (pt2 a b) := by
+    μ.val (pt2 0 1) * |b| - μ.val (pt2 1 0) * |a| ≤ μ.val (pt2 a b) := by
   have he : b • pt2 0 1 = pt2 a b - a • pt2 1 0 := by
     conv_rhs => rw [pow_pt2_basis]
     abel
-  have h := map_add_le_add μ.1 (pt2 a b) (-(a • pt2 1 0))
+  have h := map_add_le_add μ.val (pt2 a b) (-(a • pt2 1 0))
   rw [← sub_eq_add_neg, ← he, map_neg_eq_map, map_smul_eq_mul, map_smul_eq_mul,
     Real.norm_eq_abs, Real.norm_eq_abs] at h
   linarith only [h]
@@ -111,7 +111,7 @@ theorem pow_measure_exists_lower_failure (F : Measure ℝ≥0) [IsProbabilityMea
       ∀ (k : ℤ) (u : ℝ), 0 ≤ u →
         P {ω | ∃ z : ℤ × ℤ,
           (passageTime ω (vtx 0 k) (vtx z.1 (k + z.2)) : ℝ) <
-            μ.1 (pt2 (z.1 : ℝ) (z.2 : ℝ)) -
+            μ.val (pt2 (z.1 : ℝ) (z.2 : ℝ)) -
               ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + u)} ≤
           ENNReal.ofReal (K * Real.exp (-(δ * u))) := by
   obtain ⟨A, hA, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
@@ -132,7 +132,7 @@ theorem pow_measure_exists_lower_failure (F : Measure ℝ≥0) [IsProbabilityMea
   intro k u hu
   let E := fun z : ℤ × ℤ => {ω : Config 1 |
     (passageTime ω (vtx 0 k) (vtx z.1 (k + z.2)) : ℝ) <
-      μ.1 (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + u)}
+      μ.val (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + u)}
   have hsub : {ω | ∃ z, ω ∈ E z} ⊆ ⋃ z, E z := fun _ h => mem_iUnion.mpr h
   refine (measure_mono hsub).trans ((measure_iUnion_le E).trans
     ((tsum_le_tsum fun z => ?_).trans (pow_sum_coordinate_tail hδ (min_le_left _ _))))
@@ -175,7 +175,7 @@ theorem pow_measure_exists_lower_failure (F : Measure ℝ≥0) [IsProbabilityMea
   · refine (measure_mono ?_).trans ((hconc P hP x y hxy v hv).trans ?_)
     · intro ω hω
       have hm := (hmean P hP μ hμ x y hxy).1
-      change μ.1 (point (vtx z.1 (k + z.2)) - point (vtx 0 k)) ≤ _ at hm
+      change μ.val (point (vtx z.1 (k + z.2)) - point (vtx 0 k)) ≤ _ at hm
       rw [pow_point_vtx_sub z.1 z.2 k] at hm
       change (passageTime ω x y : ℝ) < _ - ε * L - B * (1 + u) at hω
       change _ < |(passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P|

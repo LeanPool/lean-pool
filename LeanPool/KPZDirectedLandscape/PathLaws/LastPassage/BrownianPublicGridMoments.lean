@@ -124,7 +124,8 @@ theorem stretched_exponential_eLpNorm_bound
         (K * Real.exp (-c * a ^ (((3 : ℝ) / 4) / p)))) ^ (1 / p) := by
     rw [heq]
     exact ENNReal.rpow_le_rpow hbound (one_div_nonneg.mpr hp.le)
-  exact ⟨hAroot, hnorm.trans_lt hAroot, hnorm⟩
+  exact ⟨hAroot, (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp)).2
+    (hnorm.trans_lt hAroot), hnorm⟩
 
 
 /-- Scaling the normalized estimate from `stretched_exponential_eLpNorm_bound`
@@ -220,7 +221,7 @@ theorem memLp_absolute_moment {Ω : Type*} [MeasurableSpace Ω]
     (hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall fun ω =>
       Real.rpow_nonneg (abs_nonneg (X ω)) p)).2 ?_⟩
   rw [he, hn]
-  exact ENNReal.rpow_lt_top_of_nonneg hp.le hX.ne
+  exact ENNReal.rpow_lt_top_of_nonneg hp.le hX.eLpNorm_lt_top.ne
 
 /-- A finite Brownian grid readout is almost everywhere measurable
 by `IsTwoSidedBrownianReal.aemeasurable_and_zero_provider` and

@@ -524,7 +524,7 @@ private theorem
   · intro q
     have hq : (q : CuspQuotient.QuotientSpace C ε) ∈ Set.range (fibreMap C ε s hs hlog hRp) := by
       rw [fibreMap_range]
-      exact q.2
+      exact q.property
     obtain ⟨x, hx⟩ := hq
     exact ⟨x, Subtype.ext hx⟩
 
@@ -597,7 +597,7 @@ private theorem
   · rw [ht0]
     exact CuspQuotient.central_fibre_connected C ε hε
   · have ht : ‖(t : ℂ)‖ < ε := by
-      have htball : (t : ℂ) ∈ Metric.ball 0 ε := t.2
+      have htball : (t : ℂ) ∈ Metric.ball 0 ε := t.property
       simpa only [Metric.mem_ball, dist_zero_right] using htball
     exact (nonzero_fibre_pathConnected C ε hε hε1 hC hR ht0 ht).isConnected
 
@@ -843,7 +843,7 @@ private def CuspUniformization.totalExponentialLift (ε : ℝ) (p : LogCover ε)
     by
     change ToricSpace.time (totalExponentialPoint p) ∈ Metric.ball 0 ε
     rw [time_totalExponentialPoint]
-    exact p.2⟩
+    exact p.property⟩
 
 private def CuspUniformization.puncturedExponential (ε : ℝ) (p : LogCover ε) : PuncturedTube ε :=
   ⟨totalExponentialLift ε p,
@@ -859,7 +859,7 @@ private def CuspUniformization.totalCuspCover (C : ℂ → Matrix (Fin 2) (Fin 2
 @[simp]
 private theorem
     CuspUniformization.projection_totalCuspCover (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
-    (p : LogCover ε) : CuspQuotient.projection C ε (totalCuspCover C ε p) = exponential p.1.1 :=
+    (p : LogCover ε) : CuspQuotient.projection C ε (totalCuspCover C ε p) = exponential p.val.1 :=
   time_totalExponentialPoint p
 
 private def CuspUniformization.puncturedCuspCover (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -872,7 +872,7 @@ private def CuspUniformization.puncturedCuspCover (C : ℂ → Matrix (Fin 2) (F
 
 private def CuspUniformization.puncturedQuotientMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (p : PuncturedTube ε) : PuncturedQuotient C ε :=
-  ⟨CuspQuotient.quotientMap C ε p, p.2⟩
+  ⟨CuspQuotient.quotientMap C ε p, p.property⟩
 
 private theorem CuspUniformization.totalExponentialLift_holomorphic (ε : ℝ) :
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂))
@@ -890,16 +890,16 @@ private theorem CuspUniformization.totalExponentialLift_holomorphic (ε : ℝ) :
 private theorem CuspUniformization.puncturedExponential_surjective (ε : ℝ) :
     Function.Surjective (puncturedExponential ε) := by
   intro x
-  let t : ℂ := ToricSpace.time (x.1 : ToricSpace.Space)
-  have ht : t ≠ 0 := x.2
-  obtain ⟨z, hz⟩ := exponentialPoint_surjective_fibre ht (x := (x.1 : ToricSpace.Space)) rfl
+  let t : ℂ := ToricSpace.time (x.val : ToricSpace.Space)
+  have ht : t ≠ 0 := x.property
+  obtain ⟨z, hz⟩ := exponentialPoint_surjective_fibre ht (x := (x.val : ToricSpace.Space)) rfl
   let p : LogCover ε :=
     ⟨(logarithm t, z), by
       change exponential (logarithm t) ∈ Metric.ball 0 ε
       rw [exponential_logarithm ht]
-      exact x.1.2⟩
+      exact x.val.property⟩
   refine ⟨p, Subtype.ext (Subtype.ext ?_)⟩
-  change exponentialPoint (exponential (logarithm t)) z = (x.1 : ToricSpace.Space)
+  change exponentialPoint (exponential (logarithm t)) z = (x.val : ToricSpace.Space)
   rw [exponential_logarithm ht]
   exact hz
 
@@ -907,10 +907,10 @@ private theorem
     CuspUniformization.puncturedQuotientMap_surjective (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (ε : ℝ) : Function.Surjective (puncturedQuotientMap C ε) := by
   intro q
-  obtain ⟨x, hx⟩ := Quotient.exists_rep q.1
+  obtain ⟨x, hx⟩ := Quotient.exists_rep q.val
   have hp : ToricSpace.time (x : ToricSpace.Space) ≠ 0 := by
-    have h := q.2
-    change CuspQuotient.projection C ε q.1 ≠ 0 at h
+    have h := q.property
+    change CuspQuotient.projection C ε q.val ≠ 0 at h
     rwa [← hx] at h
   exact ⟨⟨x, hp⟩, Subtype.ext hx⟩
 
@@ -932,7 +932,7 @@ private theorem CuspUniformization.totalCuspCover_eq_iff (C : ℂ → Matrix (Fi
   let := ToricSpace.tubeAction C (CuspQuotient.disc ε)
   constructor
   · intro h
-    have hs : exponential p.1.1 = exponential q.1.1 := by
+    have hs : exponential p.val.1 = exponential q.val.1 := by
       simpa only [projection_totalCuspCover] using congrArg (CuspQuotient.projection C ε) h
     obtain ⟨k, hk⟩ := (exponential_eq_iff _ _).mp hs
     have horb := Quotient.exact h
@@ -941,27 +941,27 @@ private theorem CuspUniformization.totalCuspCover_eq_iff (C : ℂ → Matrix (Fi
         MulAction.orbit CuspQuotient.LatticeGroup (totalExponentialLift ε q) at horb
     obtain ⟨g, hg⟩ := horb
     have hp :
-      exponentialPoint (exponential q.1.1) p.1.2 =
-        exponentialPoint (exponential q.1.1)
-          (q.1.2 + logarithmicPeriod C q.1.1 *ᵥ (fun i => (g.toAdd i : ℂ))) := by
+      exponentialPoint (exponential q.val.1) p.val.2 =
+        exponentialPoint (exponential q.val.1)
+          (q.val.2 + logarithmicPeriod C q.val.1 *ᵥ (fun i => (g.toAdd i : ℂ))) := by
       have he :=
         (congrArg Subtype.val hg).symm.trans
-          (twistedTranslate_exponentialPoint C q.1.1 g.toAdd q.1.2)
-      change exponentialPoint (exponential p.1.1) p.1.2 = _ at he
+          (twistedTranslate_exponentialPoint C q.val.1 g.toAdd q.val.2)
+      change exponentialPoint (exponential p.val.1) p.val.2 = _ at he
       rwa [hs] at he
-    obtain ⟨m, hm⟩ := (exponentialPoint_eq_iff (exponential_ne_zero q.1.1) _ _).mp hp
+    obtain ⟨m, hm⟩ := (exponentialPoint_eq_iff (exponential_ne_zero q.val.1) _ _).mp hp
     refine ⟨k, m, g.toAdd, hk, ?_⟩
     rw [hm]
     abel
   · rintro ⟨k, m, n, hk, hmn⟩
-    have hs := (exponential_eq_iff p.1.1 q.1.1).mpr ⟨k, hk⟩
+    have hs := (exponential_eq_iff p.val.1 q.val.1).mpr ⟨k, hk⟩
     have hp :
       totalExponentialPoint p = ToricSpace.twistedTranslate C n (totalExponentialPoint q) := by
       change
-        exponentialPoint (exponential p.1.1) p.1.2 =
-          ToricSpace.twistedTranslate C n (exponentialPoint (exponential q.1.1) q.1.2)
+        exponentialPoint (exponential p.val.1) p.val.2 =
+          ToricSpace.twistedTranslate C n (exponentialPoint (exponential q.val.1) q.val.2)
       rw [hs, twistedTranslate_exponentialPoint]
-      apply (exponentialPoint_eq_iff (exponential_ne_zero q.1.1) _ _).mpr
+      apply (exponentialPoint_eq_iff (exponential_ne_zero q.val.1) _ _).mpr
       refine ⟨m, ?_⟩
       rw [hmn]
       abel
@@ -1134,7 +1134,7 @@ private theorem CuspUniformization.logDeckTransform_mem_logDomain (C : ℂ → M
 private def
     CuspUniformization.logCoverTransform (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (g : LogDeck)
     (x : LogCover ε) : LogCover ε :=
-  ⟨logDeckTransform C g x, (logDeckTransform_mem_logDomain C ε g x).mpr x.2⟩
+  ⟨logDeckTransform C g x, (logDeckTransform_mem_logDomain C ε g x).mpr x.property⟩
 
 @[simp]
 private theorem CuspUniformization.logCoverTransform_coe (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -1208,7 +1208,8 @@ private theorem
   apply he.mp
   have h := (logDeckTransform_holomorphic C ε hC g).contMDiffOn
   exact
-    (h.contMDiffAt ((logDomain ε).isOpen.mem_nhds x.2)).comp x contMDiff_subtypeVal.contMDiffAt
+    (h.contMDiffAt ((logDomain ε).isOpen.mem_nhds x.property)).comp x
+      contMDiff_subtypeVal.contMDiffAt
 
 private theorem
     CuspUniformization.logCover_continuousConstSMul (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -1225,11 +1226,11 @@ private theorem CuspUniformization.logCover_free_action (C : ℂ → Matrix (Fin
   let := logCoverAction C ε
   apply isCancelSMul_iff_eq_one_of_smul_eq.mpr
   intro g x hx
-  have hs : ‖exponential x.1.1‖ < ε := (mem_logDomain ε x).mp x.2
-  have hp : 0 < ‖exponential x.1.1‖ := norm_pos_iff.mpr (exponential_ne_zero _)
+  have hs : ‖exponential x.val.1‖ < ε := (mem_logDomain ε x).mp x.property
+  have hp : 0 < ‖exponential x.val.1‖ := norm_pos_iff.mpr (exponential_ne_zero _)
   apply
     (logDeckTransform_eq_self_iff C g x
-        (logarithmicPeriod_nondegenerate C x.1.1 (Real.log_neg hp (hs.trans hε1))
+        (logarithmicPeriod_nondegenerate C x.val.1 (Real.log_neg hp (hs.trans hε1))
           (hR _ hp hs))).mp
   exact congrArg Subtype.val hx
 

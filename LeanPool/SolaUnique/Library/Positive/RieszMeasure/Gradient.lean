@@ -314,7 +314,7 @@ private theorem SR3_memLp_of_weighted_caps {n : ℕ} {B : Set (Fin n → ℝ)}
     rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hs' ENNReal.ofReal_ne_top hGmeas,
       ENNReal.toReal_ofReal hs0.le]
     exact hint.trans_lt hMfin
-  exact hfinal
+  exact (memLp_iff_eLpNorm_of_ne_zero hs').2 hfinal
 
 /-- Around each point of `Q` there is a ball on which `G ∈ Lˢ`, `1 ≤ s < n(p-1)/(n-1)`, when
 every integer cap is a supersolution with gradient `1_{u < k} G`. -/
@@ -738,6 +738,7 @@ theorem exists_weakGradient_upperCaps
       exact (SR3_cap_abs hx.1 hx.2 hk).2
     · filter_upwards [ae_restrict_of_ae_restrict_of_subset hDQ' hfinAE] with x hx
       refine tendsto_const_nhds.congr' ?_
+      filter_upwards [eventually_gt_atTop (u x).toReal] with k hk
       have hle : u x ≤ (k : EReal) := (SR3_lt_of_toReal_lt hx.1 hx.2 hk).le
       rw [min_eq_left hle, sub_self]
   · have hDQ' : (D : Set (Fin n → ℝ)) ⊆ Q := subset_closure.trans hDQ

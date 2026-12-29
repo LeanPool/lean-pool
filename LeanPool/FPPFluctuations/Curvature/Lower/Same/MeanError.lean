@@ -141,7 +141,7 @@ theorem same_mean_error_of_inputs
             μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -151,7 +151,7 @@ theorem same_mean_error_of_inputs
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ in atTop, 2 ≤ n ∧ ∀ y : ℤ,
-      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      |deriv (slopeCost μ) ((y : ℝ) / n)| ≤ μ.val (pt2 0 1) - κ →
       |(∫ ω, powEndpointTime n ω 0 y ∂P) - n * slopeCost μ ((y : ℝ) / n)| ≤
         B * (n : ℝ) ^ (2 / 3 : ℝ) := by
   obtain ⟨T, hT, hslope⟩ := exists_deriv_slopeCost_eq_bounded μ
@@ -184,7 +184,7 @@ theorem same_mean_error_of_inputs
     omega
   have hp : point (vtx n y) - point (vtx 0 0) = pt2 (n : ℝ) (y : ℝ) := by
     simpa only [zero_add, Int.cast_natCast] using pow_point_vtx_sub (n : ℤ) y 0
-  have hshape : μ.1 (point (vtx n y) - point (vtx 0 0)) = n * slopeCost μ ((y : ℝ) / n) := by
+  have hshape : μ.val (point (vtx n y) - point (vtx 0 0)) = n * slopeCost μ ((y : ℝ) / n) := by
     rw [hp, ← norm_point_vtx_eq_mul_slopeCost μ n (by omega) y]
     congr 1
   obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ _ _ hxy

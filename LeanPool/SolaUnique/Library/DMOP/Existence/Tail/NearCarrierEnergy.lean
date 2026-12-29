@@ -204,7 +204,7 @@ theorem DE1_near_le :
     exact mul_le_mul (hhb _).2 (hCψ x) (abs_nonneg _) hH0
   have hhdψ : ∀ x, |deriv h (w.value x) * ψ x| ≤ Lh * Cψ := fun x => by
     rw [abs_mul]
-    exact mul_le_mul (hhd1 _) (hCψ x) (abs_nonneg _) Lh.2
+    exact mul_le_mul (hhd1 _) (hCψ x) (abs_nonneg _) Lh.val_nonneg
   have hθχ : ∀ x, |deriv θ (w.value x) * χ x| ≤ 1 := fun x => by
     rw [abs_mul, abs_of_nonneg (hθd _).1, abs_of_nonneg (hχ01 x).1]
     nlinarith [(hθd (w.value x)).1, (hθd (w.value x)).2, (hχ01 x).1, (hχ01 x).2]
@@ -353,10 +353,10 @@ theorem DE1_near_le :
     simp only
     have h1 := (hhb (w.value x)).2
     have h2 := hψ0 x
-    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).2
+    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).val_nonneg
     nlinarith [mul_nonneg h3 h2, mul_nonneg (mul_nonneg h3 h2) (hhb (w.value x)).1]
   have c3 : 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), (ρP x : ℝ) * (h (w.value x) * ψ x) :=
-    integral_nonneg fun x => mul_nonneg (ρP x).2 (mul_nonneg (hhb _).1 (hψ0 x))
+    integral_nonneg fun x => mul_nonneg (ρP x).val_nonneg (mul_nonneg (hhb _).1 (hψ0 x))
   rw [eA]
   have := hE
   rw [eF, eG] at this
@@ -615,7 +615,7 @@ theorem DE1_near_lim
       (show (0 : ℝ) ≤ (N₁ : ℝ) + 1 by linarith)
     have hρP0 : 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), (ρP j x : ℝ) *
         (χ x * -max (-1) (min 0 ((w j).value x + ((N₁ : ℝ) + 1)))) := by
-      refine integral_nonneg fun x => mul_nonneg (ρP j x).2 (mul_nonneg (hχ01 x).1 ?_)
+      refine integral_nonneg fun x => mul_nonneg (ρP j x).val_nonneg (mul_nonneg (hχ01 x).1 ?_)
       linarith [((DE1_theta ((N₁ : ℝ) + 1)).2.2.1 ((w j).value x)).2]
     have hM2 : (0 : ℝ) ≤ 2 * M := by linarith
     have := mul_le_mul_of_nonneg_left ((le_add_of_nonneg_left hρP0).trans hT2) hM2

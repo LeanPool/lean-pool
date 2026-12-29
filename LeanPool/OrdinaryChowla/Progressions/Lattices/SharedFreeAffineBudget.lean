@@ -50,7 +50,7 @@ theorem exp_neg_affineRecoveryLogLoss_card_le (P : ℝ) (n a b : ℕ)
       _ ≤ (Real.exp 16) ^ (n + 3) :=
         pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (16 : ℝ)]) _
       _ = _ := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         dsimp [L]
         push_cast
@@ -107,7 +107,7 @@ theorem affineBoxScale_le_exp {r V A B : ℕ} {R D S : ℝ}
     calc
       _ ≤ (Real.exp 2) ^ r := pow_le_pow_left₀ (by norm_num)
         (by linarith [Real.add_one_le_exp (2 : ℝ)]) _
-      _ = Real.exp (2 * (r : ℝ)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = Real.exp (2 * (r : ℝ)) := by rw [← Real.exp_natCast_mul]; congr 1; ring
       _ ≤ _ := Real.exp_le_exp.mpr (by linarith only [hr])
   have hA : (A : ℝ) ≤ Real.exp S * B := by
     calc
@@ -146,7 +146,7 @@ theorem affineBoxCellCount_le_exp {r k : ℕ} {R T : ℝ}
   calc
     (((4 * k) ^ r : ℕ) : ℝ) = ((4 : ℝ) * k) ^ r := by push_cast; rfl
     _ ≤ (Real.exp (4 + T)) ^ r := pow_le_pow_left₀ (by positivity) hbase _
-    _ = Real.exp ((4 + T) * (r : ℝ)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ = Real.exp ((4 + T) * (r : ℝ)) := by rw [← Real.exp_natCast_mul]; congr 1; ring
     _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hr (by linarith))
 
 theorem properAffineVolume_bound (P : ℝ) (n : ℕ) :
@@ -158,7 +158,7 @@ theorem properAffineVolume_bound (P : ℝ) (n : ℕ) :
       · linarith [Real.add_one_le_exp (2 : ℝ)]
       · exact roundedModelScale_le_exp P n
     _ = _ := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
 
 theorem properAffineSelection_bounds {P : ℝ} (hP : 0 ≤ P) (n r V A B C : ℕ)

@@ -67,7 +67,7 @@ theorem OA3_cc {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {m : ℕ �
   have hKc : IsCompact K := f.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hKQ : K ⊆ (Q : Set (Fin n → ℝ)) := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   obtain ⟨δ', hδ', hδ'Q⟩ := hKc.exists_thickening_subset_open Q.isOpen hKQ
   set δ0 := δ' / 3 with hδ0
   have hδ0pos : 0 < δ0 := by positivity
@@ -78,7 +78,7 @@ theorem OA3_cc {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {m : ℕ �
   classical
   set F : (Fin n → ℝ) → ℝ := fun x => if h : x ∈ (Q : Set (Fin n → ℝ)) then f ⟨x, h⟩ else 0
     with hF_def
-  have hFQ : ∀ y : Q, F y = f y := fun y => by simp [hF_def, y.2]
+  have hFQ : ∀ y : Q, F y = f y := fun y => by simp [hF_def, y.property]
   have hFK : ∀ x, x ∉ K → F x = 0 := by
     intro x hx
     by_cases h : x ∈ (Q : Set (Fin n → ℝ))

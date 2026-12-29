@@ -69,7 +69,7 @@ theorem corSavings_exists_ordinary_paths
     ∃ (v : ℝ≥0) (θ C N : ℝ), minWeight F < v ∧ 0 < θ ∧ 0 < C ∧ 1 ≤ N ∧
       ∀ n : ℝ, N ≤ n → ∀ w : Vertex 1, n / 4 ≤ ‖point w‖ → ‖point w‖ ≤ 4 * n →
         (2 : ℝ≥0∞)⁻¹ ≤
-          P (corSavingsPaths w v (C * n) (θ * n) (μ.1 (point w) + n ^ (3 / 5 : ℝ)) univ) := by
+          P (corSavingsPaths w v (C * n) (θ * n) (μ.val (point w) + n ^ (3 / 5 : ℝ)) univ) := by
   have hW := assumptionW_of_atom_lt_half F hexp hatom
   obtain ⟨v, hv, _, θ, c, K, hθ, hc, hK, hsc⟩ :=
     exists_strictComparison_of_atom_lt_half F hexp hatom
@@ -95,7 +95,7 @@ theorem corSavings_exists_ordinary_paths
     linarith
   have hB := (hsc P hP).2.2 w hw
   let E := ∫ ω, (passageTime ω 0 w : ℝ) ∂P
-  let τ := μ.1 (point w) + n ^ (3 / 5 : ℝ)
+  let τ := μ.val (point w) + n ^ (3 / 5 : ℝ)
   let A := {ω | ∃ γ : (latticeGraph 1).Walk 0 w, γ.IsPath ∧
       walkCost ω γ = passageTime ω 0 w ∧
       (K * ‖point w‖ < γ.length ∨ (heavyCount v ω γ : ℝ) < θ * ‖point w‖)}

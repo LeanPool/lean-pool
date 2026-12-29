@@ -87,7 +87,7 @@ theorem sub_le_iSup_slabPair (X : Setting.{u} m) {b : ℝ} (hb : X.IsUpperBound 
     (hw : 0 ≤ sl.width) (z : Pt m) (ω : X.Ω) {x y : Pt m} (hxy : Contracts.IsSlabPair sl z x y) :
     X.slabTime b sl ω x y - X.passTime ω x y ≤
       ⨆ p : {p : Pt m × Pt m // Contracts.IsSlabPair sl z p.1 p.2},
-        (X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2) := by
+        (X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2) := by
   have hb0 : 0 ≤ b := upperBound_nonneg X hb ω
   have hface₀ : sl.face₀ ⊆ sl.set := by
     rintro _ ⟨u, hu, rfl⟩
@@ -96,7 +96,7 @@ theorem sub_le_iSup_slabPair (X : Setting.{u} m) {b : ℝ} (hb : X.IsUpperBound 
     rintro _ ⟨u, hu, rfl⟩
     exact ⟨u, ⟨by rw [mem_ofPred_eq.mp hu]; exact hw, hu.le⟩, rfl⟩
   have hbdd : BddAbove (range fun p : {p : Pt m × Pt m // Contracts.IsSlabPair sl z p.1 p.2} =>
-      X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2) := by
+      X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2) := by
     refine ⟨b * (Real.sqrt 5 * sl.width), ?_⟩
     rintro _ ⟨⟨⟨x', y'⟩, hf, -, hd⟩, rfl⟩
     have hmem : x' ∈ sl.set ∧ y' ∈ sl.set := by
@@ -118,7 +118,7 @@ noncomputable def slabSupSqrt (X : Setting.{u} m) (b s W : ℝ) (i : ℕ) (j : F
     ℝ :=
   Real.sqrt (⨆ p : {p : Pt m × Pt m //
       Contracts.IsSlabPair (chainSlab s 0 i) (meshPt s W i j 0) p.1 p.2},
-    (X.slabTime b (chainSlab s 0 i) ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2))
+    (X.slabTime b (chainSlab s 0 i) ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2))
 
 theorem slabSupSqrt_nonneg (X : Setting.{u} m) (b s W : ℝ) (i : ℕ) (j : Fin m → ℤ) (ω : X.Ω) :
     0 ≤ slabSupSqrt X b s W i j ω :=
@@ -130,7 +130,7 @@ theorem isOs_slabSupSqrt (X : Setting.{u} m) (b s W : ℝ) (i : ℕ) (j : Fin m 
     (h : Cited.IsOs X.P 1 (θ ^ 2) (fun ω =>
       ⨆ p : {p : Pt m × Pt m //
           Contracts.IsSlabPair (chainSlab s 0 i) (meshPt s W i j 0) p.1 p.2},
-        (X.slabTime b (chainSlab s 0 i) ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2))) :
+        (X.slabTime b (chainSlab s 0 i) ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2))) :
     Cited.IsOs X.P 2 θ (slabSupSqrt X b s W i j) :=
   isOs_two_sqrt h
 
@@ -159,8 +159,8 @@ theorem slabTime_sub_passTime_le_slabSupSqrt (X : Setting.{u} m) {b : ℝ} (hb :
   have hsup := sub_le_iSup_slabPair X hb hw (meshPt s W i j 0) ω hp
   have hY0 : 0 ≤ ⨆ p : {p : Pt m × Pt m //
       Contracts.IsSlabPair (chainSlab s 0 i) (meshPt s W i j 0) p.1 p.2},
-      (X.slabTime b (chainSlab s 0 i) ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2) :=
-    Real.iSup_nonneg fun p => hlow i j ω _ _ p.2
+      (X.slabTime b (chainSlab s 0 i) ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2) :=
+    Real.iSup_nonneg fun p => hlow i j ω _ _ p.property
   rw [one_mul, slabSupSqrt, Real.sq_sqrt hY0]
   exact hsup
 

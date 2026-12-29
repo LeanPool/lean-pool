@@ -60,11 +60,11 @@ theorem rescaledMelon_variance_scale (n : ℕ+) :
 time increment, as in DOV `T:airy-line`. -/
 noncomputable def rescaledMelonWindowTime (L R c : ℝ) (hc : 0 < c) :
     Set.Icc L R ≃ₜ Set.Icc 0 (c * (R - L)) where
-  toFun y := ⟨c * (y.1 - L), mul_nonneg hc.le (sub_nonneg.mpr y.2.1),
-    mul_le_mul_of_nonneg_left (sub_le_sub_right y.2.2 L) hc.le⟩
-  invFun t := ⟨L + t.1 / c, by linarith [div_nonneg t.2.1 hc.le], by
-    have ht := t.2.2
-    have h := (div_le_iff₀ hc).2 (by nlinarith : t.1 ≤ (R - L) * c)
+  toFun y := ⟨c * (y.val - L), mul_nonneg hc.le (sub_nonneg.mpr y.property.1),
+    mul_le_mul_of_nonneg_left (sub_le_sub_right y.property.2 L) hc.le⟩
+  invFun t := ⟨L + t.val / c, by linarith [div_nonneg t.property.1 hc.le], by
+    have ht := t.property.2
+    have h := (div_le_iff₀ hc).2 (by nlinarith : t.val ≤ (R - L) * c)
     linarith⟩
   left_inv y := by
     apply Subtype.ext
@@ -188,7 +188,7 @@ noncomputable def rescaledMelonWindowEquiv (n : ℕ+) (L R : ℝ) (u v : ℝ) :
     · dsimp [rescaledMelonScale]; exact Real.rpow_pos_of_pos (by exact_mod_cast n.pos) _
     · exact Real.sqrt_pos.2 (by norm_num)
   exact rescaledMelonPathEquiv _ _ (rescaledMelonWindowTime L R c hc)
-    (rescaledMelonScale n / Real.sqrt 2) hk ⟨fun y => u + v * y.1, by fun_prop⟩
+    (rescaledMelonScale n / Real.sqrt 2) hk ⟨fun y => u + v * y.val, by fun_prop⟩
 
 /-- DOV `T:airy-line` normalized heights carry each free bridge to a standard
 bridge, by `map_affineBridgeRescale_brownianBridgeLaw`. -/
@@ -222,7 +222,7 @@ theorem rescaledMelonWindowEquiv_row (n : ℕ+) {L R : ℝ} (hLR : L < R)
     let q : ℝ≥0 := ⟨c * (R - L), by positivity⟩
     let s : ℝ≥0 := ⟨rescaledMelonTime n L, hL.le⟩
     let X : C(Set.Icc (0 : ℝ) (q : ℝ), ℝ) :=
-      ⟨fun t => f ⟨(s : ℝ) + t.1, add_nonneg s.2 t.2.1⟩, by fun_prop⟩
+      ⟨fun t => f ⟨(s : ℝ) + t.val, add_nonneg s.val_nonneg t.property.1⟩, by fun_prop⟩
     let u := -(rescaledMelonScale n * (2 * Real.sqrt (n : ℝ))) / Real.sqrt 2
     let v := -(rescaledMelonScale n * (2 * rescaledMelonScale n)) / Real.sqrt 2
     ∀ y : Set.Icc L R,
@@ -230,18 +230,18 @@ theorem rescaledMelonWindowEquiv_row (n : ℕ+) {L R : ℝ} (hLR : L < R)
         rescaledBrownianMelonRow n f y / Real.sqrt 2 := by
   intro c q s X u v y
   -- The relative clock plus the positive starting clock is the DOV clock.
-  have ht : (s : ℝ) + c * (y.1 - L) = rescaledMelonTime n y := by
-    change rescaledMelonTime n L + (2 * (n : ℝ) ^ (-(1 / 3 : ℝ))) * (y.1 - L) = _
+  have ht : (s : ℝ) + c * (y.val - L) = rescaledMelonTime n y := by
+    change rescaledMelonTime n L + (2 * (n : ℝ) ^ (-(1 / 3 : ℝ))) * (y.val - L) = _
     linarith [rescaledMelonTime_sub n L y]
   have hy : 0 ≤ rescaledMelonTime n y := by
     rw [← ht]
-    exact add_nonneg hL.le (mul_nonneg (by dsimp [c]; positivity) (sub_nonneg.mpr y.2.1))
+    exact add_nonneg hL.le (mul_nonneg (by dsimp [c]; positivity) (sub_nonneg.mpr y.property.1))
   rw [rescaledBrownianMelonRow_apply_of_nonneg n f y hy]
   -- The affine centering is common to all rows and gives the literal DOV formula.
-  change (rescaledMelonScale n / Real.sqrt 2) * f ⟨(s : ℝ) + c * (y.1 - L), _⟩ +
-    (u + v * y.1) = _
-  have heval : (⟨(s : ℝ) + c * (y.1 - L), add_nonneg hL.le (mul_nonneg (by dsimp [c]; positivity)
-    (sub_nonneg.mpr y.2.1))⟩ : ℝ≥0) =
+  change (rescaledMelonScale n / Real.sqrt 2) * f ⟨(s : ℝ) + c * (y.val - L), _⟩ +
+    (u + v * y.val) = _
+  have heval : (⟨(s : ℝ) + c * (y.val - L), add_nonneg hL.le (mul_nonneg (by dsimp [c]; positivity)
+    (sub_nonneg.mpr y.property.1))⟩ : ℝ≥0) =
       ⟨rescaledMelonTime n y, hy⟩ := NNReal.eq ht
   rw [heval]
   dsimp [u, v]
@@ -262,7 +262,7 @@ theorem measurable_rescaledMelonNormalizedWindow {n : ℕ} (L R : ℝ) :
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro y
-  exact ((ContinuousMap.measurable_eval y.1).comp (measurable_pi_apply i)).div_const _
+  exact ((ContinuousMap.measurable_eval y.val).comp (measurable_pi_apply i)).div_const _
 
 /-- The normalized compact DOV law is the affine image of the actual relative
 melon's positive-clock law, by `rescaledMelonWindowEquiv_row`. -/
@@ -315,49 +315,49 @@ noncomputable def rescaledMelonExteriorTime (L R c : ℝ) (hLR : L < R) (hc : 0 
   intro q
   -- The increasing affine time map sends the two endpoints to 0 and q.
   refine {
-    toFun := fun y => ⟨⟨c * (y.1 - L), mul_nonneg hc.le (sub_nonneg.mpr y.2.2.1)⟩, ?_, ?_⟩
-    invFun := fun t => ⟨L + (t.1 : ℝ) / c, ?_, ?_⟩
+    toFun := fun y => ⟨⟨c * (y.val - L), mul_nonneg hc.le (sub_nonneg.mpr y.property.2.1)⟩, ?_, ?_⟩
+    invFun := fun t => ⟨L + (t.val : ℝ) / c, ?_, ?_⟩
     left_inv := ?_
     right_inv := ?_
     continuous_toFun := ?_
     continuous_invFun := ?_ }
-  · rcases y.2.1 with hy | hy
+  · rcases y.property.1 with hy | hy
     · left
       apply NNReal.coe_le_coe.mp
-      change c * (y.1 - L) ≤ 0
-      have : y.1 = L := le_antisymm hy y.2.2.1
+      change c * (y.val - L) ≤ 0
+      have : y.val = L := le_antisymm hy y.property.2.1
       simp [this]
     · right
-      change c * (R - L) ≤ c * (y.1 - L)
+      change c * (R - L) ≤ c * (y.val - L)
       exact mul_le_mul_of_nonneg_left (sub_le_sub_right hy L) hc.le
-  · change c * (y.1 - L) ≤ c * (R - L)
-    exact mul_le_mul_of_nonneg_left (sub_le_sub_right y.2.2.2 L) hc.le
-  · rcases t.2.1 with ht | ht
+  · change c * (y.val - L) ≤ c * (R - L)
+    exact mul_le_mul_of_nonneg_left (sub_le_sub_right y.property.2.2 L) hc.le
+  · rcases t.property.1 with ht | ht
     · left
-      have ht0 : (t.1 : ℝ) = 0 := by
-        have h : (t.1 : ℝ) ≤ 0 := by exact_mod_cast ht
-        linarith [t.1.2]
+      have ht0 : (t.val : ℝ) = 0 := by
+        have h : (t.val : ℝ) ≤ 0 := by exact_mod_cast ht
+        linarith [t.val.val_nonneg]
       simp [ht0]
     · right
-      have htq : c * (R - L) ≤ (t.1 : ℝ) := by exact_mod_cast ht
-      have hh : R - L ≤ (t.1 : ℝ) / c := (le_div_iff₀ hc).2 (by nlinarith)
-      change R ≤ L + (t.1 : ℝ) / c
+      have htq : c * (R - L) ≤ (t.val : ℝ) := by exact_mod_cast ht
+      have hh : R - L ≤ (t.val : ℝ) / c := (le_div_iff₀ hc).2 (by nlinarith)
+      change R ≤ L + (t.val : ℝ) / c
       linarith
   · constructor
-    · exact le_add_of_nonneg_right (div_nonneg t.1.2 hc.le)
-    · have htq : (t.1 : ℝ) ≤ c * (R - L) := by exact_mod_cast t.2.2
-      have hh : (t.1 : ℝ) / c ≤ R - L := (div_le_iff₀ hc).2 (by nlinarith)
-      change L + (t.1 : ℝ) / c ≤ R
+    · exact le_add_of_nonneg_right (div_nonneg t.val.val_nonneg hc.le)
+    · have htq : (t.val : ℝ) ≤ c * (R - L) := by exact_mod_cast t.property.2
+      have hh : (t.val : ℝ) / c ≤ R - L := (div_le_iff₀ hc).2 (by nlinarith)
+      change L + (t.val : ℝ) / c ≤ R
       linarith
   · intro y
     apply Subtype.ext
-    change L + (c * (y.1 - L)) / c = y.1
+    change L + (c * (y.val - L)) / c = y.val
     field_simp
     ring
   · intro t
     apply Subtype.ext
-    apply Subtype.ext
-    dsimp
+    apply NNReal.eq
+    change c * (L + (t.val : ℝ) / c - L) = (t.val : ℝ)
     field_simp
     ring
   · fun_prop
@@ -402,7 +402,7 @@ def rescaledMelonSpatialObserve {N : ℕ} (I : Finset (Fin (N + 1))) (L R : ℝ)
     (X : Fin (N + 1) → C(Set.Icc L R, ℝ)) :
     (({i // i ∈ I} → C(↥((Set.Iic L ∪ Set.Ici R) ∩ Set.Icc L R), ℝ)) ×
       ({i // i ∉ I} → C(Set.Icc L R, ℝ))) :=
-  (fun i => ⟨fun y => X i ⟨y.1, y.2.2⟩, by fun_prop⟩, fun i => X i)
+  (fun i => ⟨fun y => X i ⟨y.val, y.property.2⟩, by fun_prop⟩, fun i => X i)
 
 /-- The affine change of clock and height commutes with the endpoint and
 complementary-row observation of `chamberBlockObserve`. -/
@@ -449,9 +449,9 @@ theorem measurable_rescaledMelonSpatialObserve {N : ℕ}
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro y
-    change Measurable (fun X : Fin (N + 1) → C(Set.Icc L R, ℝ) => X i.1 ⟨y.1, y.2.2⟩)
-    exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.1)
-  · exact Measurable.of_eval fun i => measurable_pi_apply i.1
+    change Measurable (fun X : Fin (N + 1) → C(Set.Icc L R, ℝ) => X i.val ⟨y.val, y.property.2⟩)
+    exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.val)
+  · exact Measurable.of_eval fun i => measurable_pi_apply i.val
 
 /-- Selected segments commute with the DOV window map, by
 `chamberBlockSegment` and `rescaledMelonWindowEquiv`. -/
@@ -462,7 +462,7 @@ theorem rescaledMelonWindowSelectedEquiv_segment (N : ℕ)
     ∀ X : Fin (N + 1) → C(Set.Icc (0 : ℝ) (q : ℝ), ℝ),
       rescaledMelonWindowSelectedEquiv N I n L R u v hLR
           (PathLaws.chamberBlockSegment (a := 0) I (le_refl q) X) =
-        (fun i : {i // i ∈ I} => rescaledMelonWindowEquiv n L R u v (X i.1)) := by
+        (fun i : {i // i ∈ I} => rescaledMelonWindowEquiv n L R u v (X i.val)) := by
   intro c q X
   -- Both sides evaluate the same selected row at the same relative time.
   funext i
@@ -502,7 +502,7 @@ theorem rescaledMelonSpatialOrder_iff (N : ℕ) (I : Finset (Fin (N + 1)))
   have hrow (i : Fin (N + 1)) (y : Set.Icc L R) :
       (if hi : i ∈ I then rescaledMelonWindowSelectedEquiv N I n L R u v hLR z ⟨i, hi⟩ y
         else (rescaledMelonWindowObservationEquiv N I n hLR u v o).2 ⟨i, hi⟩ y) =
-      k * Polymer.OCY.interiorBlockWindowPaths (le_refl q) o z i (e y) + (u + v * y.1) := by
+      k * Polymer.OCY.interiorBlockWindowPaths (le_refl q) o z i (e y) + (u + v * y.val) := by
     by_cases hi : i ∈ I
     · unfold Polymer.OCY.interiorBlockWindowPaths
       rw [dite_eq_left hi]
@@ -539,7 +539,7 @@ theorem rescaledMelonWindowEquiv_bridge (n : ℕ+) {L R : ℝ} (hLR : L < R) (u 
   have htransport (A B : ℝ) (hAB : A < B) (hA : A = a) (hB : B = b) :
       (brownianBridgeLaw hAB x z standardWienerPathLaw : Measure C(Set.Icc A B, ℝ)).map
         (fun p => BrownianBridgeGibbs.affineBridgeRescale (a := L) (b := R) c e u v
-          (p.comp ⟨fun t => ⟨t.1, hA.symm ▸ hB.symm ▸ t.2⟩, by fun_prop⟩)) =
+          (p.comp ⟨fun t => ⟨t.val, hA.symm ▸ hB.symm ▸ t.property⟩, by fun_prop⟩)) =
       (brownianBridgeLaw hLR (rescaledMelonScale n / Real.sqrt 2 * x + u + v * L)
         (rescaledMelonScale n / Real.sqrt 2 * z + u + v * R) standardWienerPathLaw :
         Measure C(Set.Icc L R, ℝ)) := by
@@ -552,16 +552,16 @@ theorem rescaledMelonWindowEquiv_bridge (n : ℕ+) {L R : ℝ} (hLR : L < R) (u 
   ext y
   have hc : 0 < (c : ℝ) := by change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)); positivity
   have ht : (rescaledMelonWindowTime L R (c : ℝ) hc y :
-      Set.Icc 0 q) = ⟨e + (c : ℝ) * y, show e + (c : ℝ) * y.1 ∈ Set.Icc 0 q from
+      Set.Icc 0 q) = ⟨e + (c : ℝ) * y, show e + (c : ℝ) * y.val ∈ Set.Icc 0 q from
       ha.symm ▸ hb.symm ▸
-        (BrownianBridgeGibbs.affineIntervalTime c e y).2⟩ := by
+        (BrownianBridgeGibbs.affineIntervalTime c e y).property⟩ := by
     apply Subtype.ext
-    change (c : ℝ) * (y.1 - L) = e + c * y.1
+    change (c : ℝ) * (y.val - L) = e + c * y.val
     dsimp [e]
     ring
   change rescaledMelonScale n / Real.sqrt 2 * p (rescaledMelonWindowTime L R (c : ℝ) hc y) +
-    (u + v * y.1) =
-    (Real.sqrt c)⁻¹ * p _ + u + v * y.1
+    (u + v * y.val) =
+    (Real.sqrt c)⁻¹ * p _ + u + v * y.val
   rw [rescaledMelon_normalized_scale n, ht, add_assoc]
   rfl
 

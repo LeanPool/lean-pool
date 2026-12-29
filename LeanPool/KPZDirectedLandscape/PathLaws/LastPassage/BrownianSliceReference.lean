@@ -26,9 +26,8 @@ theorem prefixSliceValue_zero {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
     prefixSliceValue B k ℓ A 0 ω = 0 := by
   -- Read the collapsed physical interval as a zero-duration bulk value.
   have h := lastPassage_prefix_readout k (fun i => B i ω) ℓ 0 A A (le_refl A)
-  have he : (⟨A - A, sub_nonneg.mpr (le_refl A)⟩ : ℝ≥0) = 0 := by
-    apply NNReal.eq
-    simp
+  have he : (⟨A - A, sub_nonneg.mpr (le_refl A)⟩ : ℝ≥0) = 0 :=
+    NNReal.eq (sub_self A)
   rw [he] at h
   simpa [prefixSliceValue] using h.trans (shortExitBulkValue_zero_duration k _)
 
@@ -39,9 +38,8 @@ theorem suffixSliceValue_zero {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
     suffixSliceValue B k j C 0 ω = 0 := by
   -- Read the collapsed physical interval as a zero-duration bulk value.
   have h := lastPassage_suffix_readout k (fun i => B i ω) j 0 C C (le_refl C)
-  have he : (⟨C - C, sub_nonneg.mpr (le_refl C)⟩ : ℝ≥0) = 0 := by
-    apply NNReal.eq
-    simp
+  have he : (⟨C - C, sub_nonneg.mpr (le_refl C)⟩ : ℝ≥0) = 0 :=
+    NNReal.eq (sub_self C)
   rw [he] at h
   simpa [suffixSliceValue] using h.trans (shortExitBulkValue_zero_duration k _)
 
@@ -151,10 +149,8 @@ theorem brownian_slice_scaled_log_time_barrier :
         (B (@Fin.cons k.val (fun _ => ℤ) extra (fun i : Fin k.val => ℓ - (i.val : ℤ)) i) ω)) := by
     have h := lastPassage_prefix_readout k (fun i => B i ω) ℓ extra A (A + t)
       (le_add_of_nonneg_right t.coe_nonneg)
-    have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t
-      := by
-      apply NNReal.eq
-      simp
+    have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t :=
+      NNReal.eq (add_sub_cancel_left A (t : ℝ))
     rw [he] at h
     exact h
   have hs_read (t : ℝ≥0) (ω : Ω) : suffixSliceValue B k j C t ω =
@@ -162,9 +158,8 @@ theorem brownian_slice_scaled_log_time_barrier :
         (B (@Fin.cons k.val (fun _ => ℤ) extra (fun i : Fin k.val => j + (i.val : ℤ)) i) ω)) := by
     have h := lastPassage_suffix_readout k (fun i => B i ω) j extra C (C - t)
       (sub_le_self C t.coe_nonneg)
-    have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t := by
-      apply NNReal.eq
-      simp
+    have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t :=
+      NNReal.eq (sub_sub_cancel C (t : ℝ))
     rw [he] at h
     exact h
   constructor

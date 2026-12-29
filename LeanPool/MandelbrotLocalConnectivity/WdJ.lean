@@ -307,7 +307,7 @@ lemma dat_img {c : ℂ} {x y : M} {n q : ℕ} {U V N U' V' N₂ : Set ℂ} {ψ �
     (B : Lev.Dat Btt.Rb x q y U' V' N₂ φ β') :
     Kn c (n * q) ⊆ Kf (f c)^[n] U ∧ ψ '' Kn c (n * q) = Kn x q :=
   by
-  obtain ⟨W, W', N₃, γ, D, h1, h2, h3, h4, h5⟩ := Tn.dat_comp hn hq x.2 y.2 A B
+  obtain ⟨W, W', N₃, γ, D, h1, h2, h3, h4, h5⟩ := Tn.dat_comp hn hq x.property y.property A B
   have hp : 0 < n * q := Nat.mul_pos hn (by omega)
   have e : Kn c (n * q) = Kf (f c)^[n * q] W :=
     Tn.kn_of hp (LitRen.ql_of_top Tn.hyps.riem hp D.ql) D.zero D.conn

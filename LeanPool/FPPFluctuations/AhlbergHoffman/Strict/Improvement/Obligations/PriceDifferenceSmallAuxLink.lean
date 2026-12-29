@@ -58,7 +58,7 @@ theorem isAdmissible_copy {φ : ℝ} {j k : ℤ} {x y x' y' : ℤ × ℤ} (γ : 
 theorem vertex_eq (π : RoadPair P g n) {Λ : Type} (c : RoadCopy Λ) {E : Set Edge} (hc : StripDisj g
   n E c)
     {w' w : World π.U Λ} (h : AgreeOff E w' w) (a : ℤ) :
-    (copyWalk π c w).1.1 a = (copyWalk π c w').1.1 a := by
+    (copyWalk π c w).val.1 a = (copyWalk π c w').val.1 a := by
   rw [copyWalk_agree π c hc h]
 
 section Link
@@ -69,8 +69,8 @@ variable (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) {E : Set Edge} {w' w : Wor
 include hA hB h
 
 theorem linkCost_agree (a a' : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).1.1 a')) :
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 a)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).val.1 a')) :
     linkCost π φ j k w' a a'
         (γ.copy (vertex_eq π _ hA.disj h a) (vertex_eq π _ hB.disj h a')) =
       linkCost π φ j k w a a' γ + ((walkCost w'.1 γ : ℝ) - (walkCost w.1 γ : ℝ)) := by
@@ -86,8 +86,8 @@ at most that of
 `w`. -/
 theorem link_le_of_walkCost_le
     (hcost : ∀ (a a' : ℤ)
-      (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 a)
-        ((copyWalk π (gridRoad g n φ (true, j + 1)) w).1.1 a')),
+      (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 a)
+        ((copyWalk π (gridRoad g n φ (true, j + 1)) w).val.1 a')),
       IsAdmissibleCrossing g n φ j k γ → walkCost w'.1 γ ≤ walkCost w.1 γ) :
     link π φ j k w' ≤ link π φ j k w := by
   refine le_iInf fun a => le_iInf fun a' => le_iInf fun γ => le_iInf fun hγ => ?_
@@ -103,9 +103,9 @@ theorem link_le_of_walkCost_le
 /-- Lowering the weight of an edge of an admissible crossing lowers its cost, and so the link. -/
 theorem link_saving (hle : ∀ e, w'.1 e ≤ w.1 e) (e₀ : Edge) (δ : ℝ≥0) (hδ : w'.1 e₀ + δ ≤ w.1 e₀)
     (a a' : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).1.1 a'))
-    (hγ : IsAdmissibleCrossing g n φ j k γ) (he : e₀.1 ∈ γ.edges) :
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 a)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).val.1 a'))
+    (hγ : IsAdmissibleCrossing g n φ j k γ) (he : e₀.val ∈ γ.edges) :
     link π φ j k w' ≤ ((linkCost π φ j k w a a' γ - (δ : ℝ) : ℝ) : EReal) := by
   have hadm := (isAdmissible_copy (g := g) (n := n) (φ := φ) (j := j) (k := k) γ
     (vertex_eq π _ hA.disj h a) (vertex_eq π _ hB.disj h a')).mpr hγ
@@ -120,7 +120,7 @@ theorem link_saving (hle : ∀ e, w'.1 e ≤ w.1 e) (e₀ : Edge) (δ : ℝ≥0)
 -/
 theorem link_eq_of_disjoint
     (hup : ∀ {u v : ℤ × ℤ} (γ : grid.Walk u v), IsAdmissibleCrossing g n φ j k γ →
-      ∀ e ∈ E, e.1 ∉ γ.edges) :
+      ∀ e ∈ E, e.val ∉ γ.edges) :
     link π φ j k w' = link π φ j k w := by
   have hcost : ∀ {u v : ℤ × ℤ} (γ : grid.Walk u v), IsAdmissibleCrossing g n φ j k γ →
       walkCost w'.1 γ = walkCost w.1 γ := by

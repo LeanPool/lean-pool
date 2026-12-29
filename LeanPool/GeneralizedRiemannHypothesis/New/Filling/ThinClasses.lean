@@ -129,7 +129,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
   let e : IndexBelow j ↪ Fin j := ⟨fun i ↦ ⟨i, i.property⟩, id fun _ ↦ by grind⟩
   let R v := diagonal fun i : IndexBelow j ↦ π * S.g / (S.b * S.basisScale v (.inl i))
   let s (x : _ → Matrix _ (IndexBelow j) ℂ) v :=
-    unipotentOf (inclMatrix ℂ (·.1 : IndexBelow j → _) * (x v * R v)ᴴ, 0)
+    unipotentOf (inclMatrix ℂ (·.val : IndexBelow j → _) * (x v * R v)ᴴ, 0)
   have := (by fun_prop : Continuous s).measurable
   simp (disch := fun_prop) only [schurIntegral, ← lintegral_tsum, ENNReal.tsum_mul_left,
     Fintype.card_pi, Nat.cast_prod, _root_.mul_inv_rev, mul_pow, inv_pow, minorNorm,
@@ -152,7 +152,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
       S.schurWeight c' · (u * s x * y)) _ fun B (hB : ∀ ⦃_⦄, _) p₀ i r ↦ ?_]
   on_goal 1 =>
     choose! l _ M using fun p h ↦ (G _ (hB i)).exists_frameImage_toRows₂_eq_add
-      (.subtype (·.1 < ↑j)) (by simp) (G _ (hB h)) (by simp [*])
+      (.subtype (·.val < ↑j)) (by simp) (G _ (hB h)) (by simp [*])
       (Submodule.mem_sup_left <| by
         simpa [*, frameGram_termPosition, Pi.sub_def] using! r p h _ i ·)
   on_goal 1 =>

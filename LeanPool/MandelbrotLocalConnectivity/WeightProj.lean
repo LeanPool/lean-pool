@@ -115,13 +115,14 @@ variable {hS : Annul.Schoenflies} {hBJ : AlignM.BasinJordan} {Cerr : ℝ}
 
 /-- the pushed-forward segment -/
 def prun (t : ℕ) (ℓ : X.B.Leaf) (n : ℕ) (u : ℝ) : ℂ :=
-  X.F^[t] (run X.Z ℓ.1 (nrun X.Z t ℓ.1 n).1 (nrun X.Z t ℓ.1 n).2 u)
+  X.F^[t] (run X.Z ℓ.val (nrun X.Z t ℓ.val n).1 (nrun X.Z t ℓ.val n).2 u)
 
 /-- `F^t` takes a hole of time `t` into one of the `K i` -/
 lemma hole_maps {t : ℕ} (ht : t ≤ 8 * X.p) {Y : X.R.Disk} (hY : Y ∈ Ct X.R t) :
-    ∃ i, MapsTo X.F^[t] (Y.1.2 ∩ Tn X.F (KK X.K X.p) t) (KK X.K X.p i) :=
+    ∃ i, MapsTo X.F^[t] (Y.val.2 ∩ Tn X.F (KK X.K X.p) t) (KK X.K X.p i) :=
   by
-  have hcn : IsConnected (Y.1.2 ∩ Tn X.F (KK X.K X.p) t) := by rw [hole_eq ht hY]; exact hole_conn Y
+  have hcn : IsConnected (Y.val.2 ∩ Tn X.F (KK X.K X.p) t) := by
+      rw [hole_eq ht hY]; exact hole_conn Y
   obtain ⟨z, hz⟩ := hcn.nonempty
   obtain ⟨i, hi⟩ := mem_iUnion.1 (show X.F^[t] z ∈ ⋃ i, KK X.K X.p i from hz.2)
   have Cy := X.R.cyc
@@ -142,9 +143,9 @@ lemma hole_maps {t : ℕ} (ht : t ≤ 8 * X.p) {Y : X.R.Disk} (hY : Y ∈ Ct X.R
 /-- the lift of `F^t` to the annular covers, at a hole of time `t` -/
 lemma setup {t : ℕ} (ht : t ≤ 8 * X.p) {Y : X.R.Disk} {G : ℂ → ℂ} {r : ℝ}
     (C : TCov X.R X.U t Y G r) {i : ZMod X.p}
-    (hi : MapsTo X.F^[t] (Y.1.2 ∩ Tn X.F (KK X.K X.p) t) (KK X.K X.p i)) :
+    (hi : MapsTo X.F^[t] (Y.val.2 ∩ Tn X.F (KK X.K X.p) t) (KK X.K X.p i)) :
     WeightInj.Setup X.F^[t] X.U (X.F^[8 * X.p - t] ⁻¹' X.U) (⋃ j, KK X.K X.p j)
-      (Y.1.2 ∩ Tn X.F (KK X.K X.p) t) (KK X.K X.p i) G (X.P i.val) r (X.h i.val) :=
+      (Y.val.2 ∩ Tn X.F (KK X.K X.p) t) (KK X.K X.p i) G (X.P i.val) r (X.h i.val) :=
   WeightInj.setup_iter X.R.dbl X.R.cyc ht X.T.hU (subset_closure.trans X.pp.sub)
     (iUnion_subset X.T.KU)
     (fun n h1 h2 => by rw [AlignM.un_KK]; exact X.marked.second n h1 h2) C.toACov
@@ -158,7 +159,7 @@ theorem image (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif) (hQ : Qua
     {t : ℕ} (ht : t ≤ 8 * X.p) {ℓ : X.B.Leaf} {n : ℕ} {Y Y' : X.R.Disk} (hY : Y ∈ Ct X.R t)
     (hY' : Y' ∈ Ct X.R t) {G G' Θ Φ Ψ : ℂ → ℂ} {r r' lo hi a cA cB cC cD : ℝ}
     (C : TCov X.R X.U t Y G r) (C' : TCov X.R X.U t Y' G' r') (T : Chg G r G' r' Θ)
-    {ψ : ℝ → ℂ} (J : Joins G r Θ (run X.Z ℓ.1 (nrun X.Z t ℓ.1 n).1 (nrun X.Z t ℓ.1 n).2) ψ)
+    {ψ : ℝ → ℂ} (J : Joins G r Θ (run X.Z ℓ.val (nrun X.Z t ℓ.val n).1 (nrun X.Z t ℓ.val n).2) ψ)
     (hE : HighE r ψ) (cf : Cf r r' Θ cA cB cC cD) (hJ : Jv r r' Θ = Ioo lo hi)
     (q : QU r lo hi a Φ Ψ) :
     ∃ b : Arc (fun i : ZMod X.p => X.P i.val) fun i => X.h i.val,
@@ -204,11 +205,11 @@ width `a`: the fields `a'`, `comp`, `listed` of `AlignActual.SegQ`. Completeness
 theorem proj_seg' (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif) (hQ : QuadMap)
     (hDC : Pseudo.DiskChart) (hL : CanonProof.Listed X.E) (hCo : CanonProof.Complete X.E)
     {t : ℕ} {ℓ : X.B.Leaf} {n : ℕ} (hs : X.Seg t ℓ n) {Y Y' : X.R.Disk}
-    (h1 : X.Z.src ℓ.1 (nrun X.Z t ℓ.1 n).1 = Y)
-    (h2 : X.Z.tgt ℓ.1 (nrun X.Z t ℓ.1 n).2 = some Y') {G G' Θ Φ Ψ : ℂ → ℂ}
+    (h1 : X.Z.src ℓ.val (nrun X.Z t ℓ.val n).1 = Y)
+    (h2 : X.Z.tgt ℓ.val (nrun X.Z t ℓ.val n).2 = some Y') {G G' Θ Φ Ψ : ℂ → ℂ}
     {r r' lo hi a cA cB cC cD : ℝ} (C : TCov X.R X.U t Y G r) (C' : TCov X.R X.U t Y' G' r')
     (T : Chg G r G' r' Θ) {ψ : ℝ → ℂ}
-    (J : Joins G r Θ (run X.Z ℓ.1 (nrun X.Z t ℓ.1 n).1 (nrun X.Z t ℓ.1 n).2) ψ)
+    (J : Joins G r Θ (run X.Z ℓ.val (nrun X.Z t ℓ.val n).1 (nrun X.Z t ℓ.val n).2) ψ)
     (hE : HighE r ψ) (cf : Cf r r' Θ cA cB cC cD) (hJ : Jv r r' Θ = Ioo lo hi)
     (q : QU r lo hi a Φ Ψ) :
     ∃ a' : ℝ,
@@ -219,7 +220,7 @@ theorem proj_seg' (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif) (hQ :
   by
   have hq := nrun_runs X.Z hs.2.2
   have hY : Y ∈ Ct X.R t := h1 ▸ (X.Z.mem_runs.1 hq).2.1
-  obtain ⟨Y₁, k1, k2⟩ := X.Z.run_tgt ℓ.2 (X.hor_some hs.2.1) hq
+  obtain ⟨Y₁, k1, k2⟩ := X.Z.run_tgt ℓ.property (X.hor_some hs.2.1) hq
   have hY' : Y' ∈ Ct X.R t := Option.some.inj (k2.symm.trans h2) ▸ k1
   obtain ⟨b, h3, h4⟩ := image X hRM hU hQ hs.1 hY hY' C C' T J hE cf hJ q
   exact ⟨b.wid, h4, listed X hRM hU hDC hL hCo hs h3⟩
@@ -228,11 +229,11 @@ theorem proj_seg' (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif) (hQ :
 theorem proj_seg (X : Act hS hBJ 53 FullC) (hRM : Ident.RiemannMapping)
     (hU : CoverFacts.PlaneUnif) (hQ : QuadMap) (hDC : Pseudo.DiskChart) {t : ℕ}
     {ℓ : X.B.Leaf} {n : ℕ} (hs : X.Seg t ℓ n) {Y Y' : X.R.Disk}
-    (h1 : X.Z.src ℓ.1 (nrun X.Z t ℓ.1 n).1 = Y)
-    (h2 : X.Z.tgt ℓ.1 (nrun X.Z t ℓ.1 n).2 = some Y') {G G' Θ Φ Ψ : ℂ → ℂ}
+    (h1 : X.Z.src ℓ.val (nrun X.Z t ℓ.val n).1 = Y)
+    (h2 : X.Z.tgt ℓ.val (nrun X.Z t ℓ.val n).2 = some Y') {G G' Θ Φ Ψ : ℂ → ℂ}
     {r r' lo hi a cA cB cC cD : ℝ} (C : TCov X.R X.U t Y G r) (C' : TCov X.R X.U t Y' G' r')
     (T : Chg G r G' r' Θ) {ψ : ℝ → ℂ}
-    (J : Joins G r Θ (run X.Z ℓ.1 (nrun X.Z t ℓ.1 n).1 (nrun X.Z t ℓ.1 n).2) ψ)
+    (J : Joins G r Θ (run X.Z ℓ.val (nrun X.Z t ℓ.val n).1 (nrun X.Z t ℓ.val n).2) ψ)
     (hE : HighE r ψ) (cf : Cf r r' Θ cA cB cC cD) (hJ : Jv r r' Θ = Ioo lo hi)
     (q : QU r lo hi a Φ Ψ) :
     ∃ a' : ℝ,

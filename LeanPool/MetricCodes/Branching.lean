@@ -5310,7 +5310,7 @@ theorem representationDegree_strip_top_leading_terms_lt
   have hslice :
       (∑ j ∈ B, Finsupp.single j (m.leadingTerm (g j))) i =
         if i ∈ B then m.leadingTerm (g i) else 0 := by
-    simp only [FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply, Finset.sum_ite_eq']
+    simp only [FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply, Finset.sum_ite_eq]
   rw [sub_apply, hslice] at hcoefficient ⊢
   by_cases hiB : i ∈ B
   · simp only [ite_eq_left hiB] at hcoefficient ⊢

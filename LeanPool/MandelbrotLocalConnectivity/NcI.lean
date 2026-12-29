@@ -192,7 +192,7 @@ theorem land {β : ℝ → ℂ} (b1 : ContinuousOn β (Icc 0 1)) (b2 : β 0 ∈ 
         (M.cont.comp (b1.mono Ioc_subset_Icc_self) fun t ht => (b3 t ht).1)
     obtain ⟨F, f1, f2, f3⟩ :=
       (strip_cvr M hA j).lift hc
-        (fun t hc => by obtain ⟨i, hi⟩ := mem_iUnion.1 hc; exact M.off (b3 t t.2) i hi)
+        (fun t hc => by obtain ⟨i, hi⟩ := mem_iUnion.1 hc; exact M.off (b3 t t.property) i hi)
         (a₀ := ⟨t₀, ht₀⟩) (e₀ := ⟨x, hx⟩) (by change Θ (P j x) = _; rw [e])
     refine
       ⟨fun t => if h : t ∈ Ioc (0 : ℝ) 1 then F ⟨t, h⟩ else 0, ?_, fun t ht => ?_, ?_,
@@ -200,11 +200,11 @@ theorem land {β : ℝ → ℂ} (b1 : ContinuousOn β (Icc 0 1)) (b2 : β 0 ∈ 
     · rw [continuousOn_iff_continuous_domRestrict]
       convert continuous_subtypeVal.comp f1 using 1
       funext w; simp [domRestrict]
-    · simp only [ht, dite_true]; exact (F _).2
+    · simp only [ht, dite_true]; exact (F _).property
     · simp only [ht₀, dite_true, f2]
     · simp only [ht, dite_true];
       exact
-        M.inj (hU _ (F _).2) (b3 t ht).1
+        M.inj (hU _ (F _).property) (b3 t ht).1
           (f3 ⟨t, ht⟩)
             -- near `0` the curve is in the collar
   have col :

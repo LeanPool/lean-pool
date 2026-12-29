@@ -188,7 +188,7 @@ theorem brownianMelonLaw_ray_count_moments_normalized (N : ℕ)
   let : DecidablePred (fun v : ℝ => v ∈ B) := Classical.decPred _
   let E (w : Fin N → NonnegativePath) (l : Fin 1) (i : Fin N) :=
     w (Fin.rev i) (t l)
-  let V (Y : Fin 1 → BrownianChamber N) (l : Fin 1) := (Y l).1
+  let V (Y : Fin 1 → BrownianChamber N) (l : Fin 1) := (Y l).val
   let Q (v : Fin 1 → Fin N → ℝ) := (Finset.univ.filter (fun i : Fin N =>
     v 0 i / Real.sqrt (t 0 : ℝ) ∈ B)).card
   let R (Y : Fin 1 → BrownianChamber N) := Q (V Y)

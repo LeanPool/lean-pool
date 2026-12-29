@@ -139,12 +139,12 @@ theorem degree_mono {f : Log L} (h : Degree s f) (hst : s ≤ t) : Degree t f :=
 theorem degree_add {f g : Log L} (hf : Degree s f) (hg : Degree s g) :
     Degree s (f + g) := by
   intro α hα
-  rw [map_add, Finsupp.add_apply, hf α hα, hg α hα, zero_add]
+  rw [map_add, add_apply, hf α hα, hg α hα, zero_add]
 
 theorem degree_sub {f g : Log L} (hf : Degree s f) (hg : Degree s g) :
     Degree s (f - g) := by
   intro α hα
-  rw [map_sub, Finsupp.sub_apply, hf α hα, hg α hα, zero_sub, neg_zero]
+  rw [map_sub, sub_apply, hf α hα, hg α hα, zero_sub, neg_zero]
 
 /-- Logarithm polynomial assembled from coefficients up to degree `s`. -/
 def polyLog (s : ℕ) (a : ℕ → L) : Log L :=
@@ -153,7 +153,7 @@ def polyLog (s : ℕ) (a : ℕ → L) : Log L :=
 theorem degree_polyLog (s : ℕ) (a : ℕ → L) : Degree s (polyLog s a) := by
   classical
   intro α hα
-  simp only [polyLog, map_sum, Finsupp.finsetSum_apply]
+  simp only [polyLog, map_sum, sum_apply]
   refine sum_eq_zero (fun i hi => ?_)
   have hn : Finsupp.single () i ≠ α := by
     rintro rfl
@@ -179,7 +179,7 @@ theorem eq_polyLog {f : Log L} (hf : Degree s f) :
     intro u
     cases u
     simp [j]
-  rw [polyLog, map_sum, Finsupp.finsetSum_apply, sum_eq_single j]
+  rw [polyLog, map_sum, sum_apply, sum_eq_single j]
   · simp [he]
   · intro i _ hi
     have hi' : Finsupp.single () i ≠ α := by

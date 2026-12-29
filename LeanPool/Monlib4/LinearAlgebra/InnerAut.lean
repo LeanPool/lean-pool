@@ -45,7 +45,6 @@ section
 
 variable {n 𝕜 : Type _} [Fintype n] [Field 𝕜] [StarRing 𝕜]
 
-@[simp]
 theorem StarAlgEquiv.trace_preserving (f : Matrix n n 𝕜 ≃⋆ₐ[𝕜] Matrix n n 𝕜)
     (x : Matrix n n 𝕜) : (f x).trace = x.trace := by
   classical

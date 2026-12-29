@@ -17,6 +17,8 @@ from lean_pool.ci_artifacts import github_json
 LOGGER = logging.getLogger(__name__)
 ARTIFACT = "lean-validation-receipts"
 MAXIMUM_BYTES = 32 * 1024 * 1024
+# A dispatched run repairs main after a failed push run, and saves the same results.
+MAIN_EVENTS = {"push", "workflow_dispatch"}
 
 
 def receipts(data: bytes) -> dict:
@@ -65,16 +67,16 @@ def source_runs(
                 if run is not None:
                     result.append((run, True))
     if not has_cache:
-        query = urlencode(
-            {"event": "push", "branch": "main", "status": "success", "per_page": 5}
-        )
+        query = urlencode({"branch": "main", "status": "success", "per_page": 20})
         runs = github_json(
             f"repos/{repository}/actions/workflows/lean_action_ci.yml/runs?{query}"
         )["workflow_runs"]
         result.extend(
             (run["id"], False)
             for run in sorted(runs, key=lambda run: run["id"], reverse=True)
-            if run.get("conclusion") == "success" and run.get("head_branch") == "main"
+            if run.get("conclusion") == "success"
+            and run.get("head_branch") == "main"
+            and run.get("event") in MAIN_EVENTS
         )
     return result
 

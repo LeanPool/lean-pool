@@ -215,7 +215,7 @@ theorem pull_area {D : Set ℂ} (hD : IsOpen D) {P : ℂ → ℂ} (hP : Differen
   let A : ℕ → Set ℂ := fun i => Subtype.val '' A' i
   have hAm : ∀ i, MeasurableSet (A i) := fun i => (MeasurableEmbedding.subtypeVal
       hV.measurableSet).measurableSet_image.2 (hA'm i)
-  have hAV : ∀ i, A i ⊆ V := fun i => by rintro _ ⟨a, _, rfl⟩; exact a.2
+  have hAV : ∀ i, A i ⊆ V := fun i => by rintro _ ⟨a, _, rfl⟩; exact a.property
   have hAd : Pairwise (Disjoint on A) := fun i j hij => (disjoint_image_iff
       Subtype.val_injective).2 (hA'd hij)
   have hAu : V ⊆ ⋃ i, A i := fun z hz => by

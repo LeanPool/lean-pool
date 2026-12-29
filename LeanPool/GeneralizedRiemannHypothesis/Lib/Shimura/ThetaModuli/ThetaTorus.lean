@@ -90,7 +90,7 @@ structure ThetaTorus extends PeriodMap D g ℓ V where
   exists_std_equiv : ∃ e : V ≃ₗ[ℂ] BallFibre E D.Index, ∀ a,
       e.toLinearMap ∘ₗ toPeriodMap.intAction a ∘ₗ
     e.symm.toLinearMap = .prodMap (.prodMap (Φ v₀ a.val • 1) (star (Φ v₀ a.val) • 1))
-        (.piMap (Φ ·.1 a • 1))
+        (.piMap (Φ ·.val a • 1))
 
 namespace PeriodMap
 

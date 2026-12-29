@@ -89,16 +89,16 @@ private theorem fold_map_measurable {k : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   have hA : MeasurableSet A := by
     obtain ⟨W, hW, rfl⟩ := hO.2.2
     exact measurable_subtypeVal (hW.measurableSet.inter isClosed_closure.measurableSet)
-  have hc : Continuous fun x : A => Ψ.symm (x.1 : Fin (k + 1) → ℝ) :=
+  have hc : Continuous fun x : A => Ψ.symm (x.val : Fin (k + 1) → ℝ) :=
     Ψ.continuousOn_symm.comp_continuous
-      (continuous_subtypeVal.comp continuous_subtypeVal) fun x => (hO.2.1 x.2).1
+      (continuous_subtypeVal.comp continuous_subtypeVal) fun x => (hO.2.1 x.property).1
   apply measurable_of_restrict_of_restrict_compl hA
   · convert hc.measurable using 1
     funext x
-    exact ite_eq_left x.2
+    exact ite_eq_left x.property
   · convert measurable_const (a := (0 : Fin (k + 1) → ℝ)) using 1
     funext x
-    exact ite_eq_right x.2
+    exact ite_eq_right x.property
 
 private theorem fold_restricted {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)}
     {Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)}
@@ -549,11 +549,12 @@ private theorem folded_flux {k : ℕ} (Ω OΩ Q : TopologicalSpace.Opens (Fin (k
     have hs : HasCompactSupport ψ := φ.hasCompactSupport.extend_zero continuous_subtypeVal
     have hψ (x : Q) : ψ x = φ x := Subtype.val_injective.extend_apply _ _ x
     have hz : ∀ x ∉ (Q : Set X), ψ x = 0 := fun x hx =>
-      Function.extend_apply' _ _ _ (by rintro ⟨y, rfl⟩; exact hx y.2)
+      Function.extend_apply' _ _ _ (by rintro ⟨y, rfl⟩; exact hx y.property)
     have hsQ : tsupport ψ ⊆ (Q : Set X) := by
       have hclosed : IsClosed ((Subtype.val : Q → X) '' tsupport φ) :=
         (φ.hasCompactSupport.image continuous_subtypeVal).isClosed
-      refine (closure_minimal (fun x hx => ?_) hclosed).trans (fun x ⟨y, _, hxy⟩ => hxy ▸ y.2)
+      refine (closure_minimal (fun x hx => ?_) hclosed).trans (fun x ⟨y, _,
+          hxy⟩ => hxy ▸ y.property)
       have hxQ : x ∈ (Q : Set X) := by by_contra h; exact hx (hz x h)
       exact ⟨⟨x, hxQ⟩, subset_closure (fun h => hx ((hψ ⟨x, hxQ⟩).trans h)), rfl⟩
     obtain ⟨C, hC⟩ := hc.bounded_above_of_compact_support hs
@@ -768,7 +769,7 @@ theorem lem_patch.boundary {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
       (Disjoint O {x | distK x ≤ ENNReal.ofReal (δ₁ / 6)} →
         m.pos = 0 ∧ m.neg = 0 ∧
         ∀ᶠ j in atTop, ∀ ι, (mSeq ι j).pos = 0 ∧ (mSeq ι j).neg = 0)
-    -- the separated measure `λ̂` on `Ω̄`
+    -- the separated measure `λ̂` on `Ω‾`
     let lamHatBar : SignedMeasure ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) :=
       (separatedCombination P Ω lam).map (Set.inclusion (carrier_subset_closure P Ω))
     -- (ii) boundary patches (Neumann problem)

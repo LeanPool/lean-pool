@@ -109,7 +109,7 @@ lemma compact_box [T2Space X]
   choose f hf using fun y : ∀ i, s i => lift (fun i => y i) (he.mono fun i hi => hi (y i).property)
   have cf : Continuous f := continuous_iff_continuousAt.mpr fun y => h.mpr (by
     simp only [hf]
-    exact ⟨fun i => (continuous_subtype_val.comp (continuous_apply i)).tendsto y,
+    exact ⟨fun i => (continuous_subtypeVal.comp (continuous_apply i)).tendsto y,
       (tendsto_snd.eventually he).mono fun yi hi => hi (yi.1 yi.2).property⟩)
   have e : {x | ∀ i, r i x ∈ s i} = Set.range f := by
     ext x

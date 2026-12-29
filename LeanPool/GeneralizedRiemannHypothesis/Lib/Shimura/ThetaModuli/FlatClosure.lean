@@ -53,7 +53,7 @@ open MonoidalCategory IsSchemeTheoreticallyDominant LocallyOfFiniteType Cartesia
 locally of finite type, A reduced. If y_w : T_w → B separate B and e_w(v) : T_w → A separate
 A ×_S T_w, the (e_w(v), y_w) separate A ×_S B (`IsSeparatingFamily`). -/
 lemma IsSeparatingFamily.prod [IsLocallyNoetherian S] [Flat A.hom] [Flat B.hom] {y : ∀ w,
-  .mk (η w) ⟶ B} {e : ∀ _, V → (_ ⟶ A)} (k : IsSeparatingFamily (y · |>.1)) (hξ :
+  .mk (η w) ⟶ B} {e : ∀ _, V → (_ ⟶ A)} (k : IsSeparatingFamily (y · |>.left)) (hξ :
   IsDenseFamily ξ) (r : IsReduced A.left) (h : ∀ w, IsSeparatingFamily fun
   v ↦ lift _ (𝟙 _) (e w v).w) : IsSeparatingFamily fun z : W × V ↦
   (lift (e _ z.2) (y z.1)).left := by

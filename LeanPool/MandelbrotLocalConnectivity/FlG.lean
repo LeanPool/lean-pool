@@ -110,7 +110,7 @@ theorem cov_onto_on (hc : IsPreconnected (U \ C))
   have := hne.to_subtype
   intro w hw
   obtain ⟨z, hz⟩ := cov_onto cov ⟨w, hw⟩
-  exact ⟨z, z.2.1, congrArg Subtype.val hz⟩
+  exact ⟨z, z.property.1, congrArg Subtype.val hz⟩
 
 /-- **A map of a disk that is a finite covering off a compact set is proper.** -/
 theorem proper_of_cover (hU' : ∃ ψ a, Unif ψ U' a) (hU : IsOpen U) (hUn : U.Nonempty)

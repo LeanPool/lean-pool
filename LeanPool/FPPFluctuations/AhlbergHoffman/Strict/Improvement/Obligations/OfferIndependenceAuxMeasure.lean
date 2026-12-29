@@ -142,7 +142,7 @@ theorem measurable_offerBody {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF
   have hP := measurable_completionWorld hPF π L .primary
   have hO := measurable_completionWorld hPF π L (.offer m p)
   have hWalk : Measurable (fun x : World π.U BlockLabel =>
-      (copyWalk π (longRoad g n) (completionWorld π L (.offer m p) x)).1) :=
+      (copyWalk π (longRoad g n) (completionWorld π L (.offer m p) x)).val) :=
     (copyMeasurable_walk π (longRoad g n)).comp hO
   have hW1 : Measurable (fun x : World π.U BlockLabel => (completionWorld π L (.offer m p) x).1) :=
     measurable_fst.comp hO

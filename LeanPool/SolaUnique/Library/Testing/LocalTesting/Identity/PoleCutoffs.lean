@@ -349,7 +349,7 @@ theorem KT3_witness_cutoff {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
     · have e : Set.domRestrict (B : Set (Fin n → ℝ))ᶜ Ψ = fun _ => 0 := by
         funext y
         change Ψ y = 0
-        have hy : (y : Fin n → ℝ) ∉ (B : Set (Fin n → ℝ)) := y.2
+        have hy : (y : Fin n → ℝ) ∉ (B : Set (Fin n → ℝ)) := y.property
         simp only [hΨ, hy, ↓reduceIte]
       rw [e]
       exact measurable_const

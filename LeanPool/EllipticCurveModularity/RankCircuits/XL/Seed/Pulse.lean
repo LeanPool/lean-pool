@@ -197,11 +197,11 @@ lemma detects {g : G} (cop : Nat.Coprime (orderOf g) p) [Finite G]
   intro x
   let _ := Fintype.ofFinite Q
   have e := nil (S.beat.sweep Q x) (S.beat.sweep_fixed Q x _ (Subgroup.mem_zpowers _))
-  rw [Dance.sweep_apply,map_sum,Finset.sum_congr rfl (fun a _ ↦ le a.2 x),
+  rw [Dance.sweep_apply,map_sum,Finset.sum_congr rfl (fun a _ ↦ le a.property x),
     Finset.sum_const,Finset.card_univ,← Nat.card_eq_fintype_card,Nat.card_zpowers,
     nsmul_eq_mul] at e
   have nz : (orderOf g : k) ≠ 0 :=
-    fun z ↦ p.2.coprime_iff_not_dvd.mp cop.symm ((ZMod.natCast_eq_zero_iff ..).mp z)
+    fun z ↦ p.property.coprime_iff_not_dvd.mp cop.symm ((ZMod.natCast_eq_zero_iff ..).mp z)
   exact (mul_eq_zero.mp e).resolve_left nz
 
 open scoped Classical in

@@ -97,7 +97,7 @@ theorem forall_fin_map_iff {α β : Type} (l : List α) (F : α → β) (Q : β 
     have := h ⟨i₁, by simp⟩ ⟨i₂, by simp⟩ hle
     simpa using this
   · intro h i₁ i₂ hle
-    have := h ⟨i₁, by simpa using i₁.2⟩ ⟨i₂, by simpa using i₂.2⟩ hle
+    have := h ⟨i₁, by simpa using i₁.isLt⟩ ⟨i₂, by simpa using i₂.isLt⟩ hle
     simpa using this
 
 /-- The conditions of an admissible crossing as a statement about the list of vertices. -/

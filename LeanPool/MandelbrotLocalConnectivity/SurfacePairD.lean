@@ -72,7 +72,7 @@ A_m`.
 theorem tcov_of_AC {m : ℕ} {Y : R.Disk} {P : ℂ → ℂ} {h : ℝ} (w : ℂ ≃ₜ ℂ)
     (hV : IsOpen (F^[n] ⁻¹' U \ Tn F K m))
     (hw : DifferentiableOn ℂ (fun u => F^[n] (w.symm u)) (w '' (F^[n] ⁻¹' U \ Tn F K m)))
-    (C : CoverFacts.AC (w '' (Y.1.2 ∩ Tn F K m)) (w '' (F^[n] ⁻¹' U \ Tn F K m)) P h) :
+    (C : CoverFacts.AC (w '' (Y.val.2 ∩ Tn F K m)) (w '' (F^[n] ⁻¹' U \ Tn F K m)) P h) :
     TCov R U m Y (fun z => w.symm (P z)) h :=
   ⟨acov_of_AC w hV inter_subset_right C, hw.comp C.diff C.maps⟩
 

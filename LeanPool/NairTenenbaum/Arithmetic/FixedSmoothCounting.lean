@@ -58,8 +58,8 @@ theorem smooth_nat_card_le_rpow (s : Finset ℕ) {η X : ℝ} (hη : 0 < η) (hX
     (T : Finset ℕ) (hT : ∀ n ∈ T, n ∈ Nat.factoredNumbers s) (hTX : ∀ n ∈ T, (n : ℝ) ≤ X) :
     (T.card : ℝ) ≤ fixedSmoothCountBound s η * X ^ η := by
   classical
-  let f : {n : ℕ // n ∈ T} → ℕ+ := fun n => ⟨n.1, Nat.pos_of_ne_zero
-      (Nat.ne_zero_of_mem_factoredNumbers (hT n.1 n.2))⟩
+  let f : {n : ℕ // n ∈ T} → ℕ+ := fun n => ⟨n.val, Nat.pos_of_ne_zero
+      (Nat.ne_zero_of_mem_factoredNumbers (hT n.val n.property))⟩
   have hf : Function.Injective f := by
     intro n m h
     exact Subtype.ext (congrArg (fun n : ℕ+ => (n : ℕ)) h)
@@ -67,11 +67,11 @@ theorem smooth_nat_card_le_rpow (s : Finset ℕ) {η X : ℝ} (hη : 0 < η) (hX
     (by
       intro n hn
       obtain ⟨a, ha, rfl⟩ := mem_image.mp hn
-      exact hT a.1 a.2)
+      exact hT a.val a.property)
     (by
       intro n hn
       obtain ⟨a, ha, rfl⟩ := mem_image.mp hn
-      exact hTX a.1 a.2)
+      exact hTX a.val a.property)
   simpa only [card_image_of_injective _ hf, card_attach] using H
 
 /-- Smooth polynomial values on a fixed prime support are sparse uniformly

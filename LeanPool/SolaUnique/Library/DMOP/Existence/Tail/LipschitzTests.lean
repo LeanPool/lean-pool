@@ -81,7 +81,7 @@ theorem DE1_diffQuot {h : ℝ → ℝ} {L : NNReal} (hL : LipschitzWith L h) {M 
       rw [Real.dist_eq, Real.dist_eq, abs_of_nonneg (show (0 : ℝ) ≤ s - t by linarith [hs.1])]
         at this
       rw [Real.norm_eq_abs]
-      exact this.trans (mul_le_mul_of_nonneg_left (by linarith [hs.2]) L.property)
+      exact this.trans (mul_le_mul_of_nonneg_left (by linarith [hs.2]) L.val_nonneg)
     rw [add_sub_cancel_left, abs_of_pos hε, Real.norm_eq_abs] at h2
     rw [h1, abs_mul, abs_inv, abs_of_pos hε]
     calc ε⁻¹ * |∫ s in t..t + ε, (h s - h t)| ≤ ε⁻¹ * (L * ε * ε) :=
@@ -132,7 +132,7 @@ theorem DE1_mul_mem_zero_of_const {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
     have e1 := hL.dist_le_mul (trunc M hM t) 0
     rw [Real.dist_eq, Real.dist_eq, sub_zero, comp_trunc_eq_of_constOutside hM hkM hkm] at e1
     rw [hk']
-    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.property)
+    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.val_nonneg)
   obtain ⟨z1, hz1, hz1v⟩ := DE1_comp_mul_mem_zero hΩ hp hL' h'0 hb hφ hφb V hV
   obtain ⟨z0, hz0, hz0v⟩ := hc
   refine ⟨z1 + z0, add_mem hz1 hz0, ?_⟩
@@ -391,11 +391,11 @@ theorem DE1_product_of_smooth
           exact abs_dot_le _ _
         calc |deriv (k m) (u x)| * |φ x| * |dot (a x (G x)) (G x)|
             ≤ L * Cφ * (len (a x (WithLp.ofLp (V'.grad x))) * ‖V'.grad x‖) :=
-              mul_le_mul (mul_le_mul (hkdb m _) hx (abs_nonneg _) L.2) h2 (abs_nonneg _)
-                (mul_nonneg L.2 hCφ0)
+              mul_le_mul (mul_le_mul (hkdb m _) hx (abs_nonneg _) L.val_nonneg) h2 (abs_nonneg _)
+                (mul_nonneg L.val_nonneg hCφ0)
           _ = _ := rfl
       · rw [hkd0 m _ (not_lt.1 hux), abs_zero, zero_mul, zero_mul]
-        exact mul_nonneg (mul_nonneg L.2 hCφ0) (mul_nonneg (len_nonneg _) (norm_nonneg _))
+        exact mul_nonneg (mul_nonneg L.val_nonneg hCφ0) (mul_nonneg (len_nonneg _) (norm_nonneg _))
     · filter_upwards [hGz] with x hx
       by_cases hux : |u x| < M + 1
       · by_cases hd : DifferentiableAt ℝ h (u x)

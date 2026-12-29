@@ -81,7 +81,7 @@ private theorem recovering_unit_bounds (ω : Environment) (B : Lattice → Latti
   rw [← h x]
   exact ⟨min_le_left _ _, min_le_right _ _⟩
 
-private theorem ae_processEnvironment_mem (μ : Measure ℝ) [IsProbabilityMeasure μ]
+private theorem ae_processEnvironment_mem (μ : Measure ℝ)
     (P : Measure ProcessSample) [IsProbabilityMeasure P]
     (hMarginal : P.map processEnvironment = environmentLaw μ) {E : Set Environment}
     (hE : MeasurableSet E) (hprob : environmentLaw μ E = 1) :
@@ -195,7 +195,7 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
           h.val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.val.1 < (hs
-          n).1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+          n).val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bplus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s → ∀ hs : ℕ →
         SupportTilt g, Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
@@ -235,12 +235,12 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
     recovering_unit_bounds (processEnvironment s) _ (hRec s hs h).1 x
   have hLowerP (s : ProcessSample) (hs : s ∈ C) (h : SupportTilt g) (x : Lattice) :=
     recovering_unit_bounds (processEnvironment s) _ (hRec s hs h).2 x
-  have hTiltE {i j : ℕ} (hij : i ≤ j) : (hE i).1.1 ≤ (hE j).1.1 := by
+  have hTiltE {i j : ℕ} (hij : i ≤ j) : (hE i).val.1 ≤ (hE j).val.1 := by
     rcases lt_or_eq_of_le hij with hlt | rfl
     · exact support_first_coord_le_of_direction_lt g hhom (ξE i) (ξE j) (hE i) (hE j)
         (hMonoE hlt) (hSupport i).1 (hSupport j).1
     · exact le_rfl
-  have hTiltN {i j : ℕ} (hij : i ≤ j) : (hN j).1.1 ≤ (hN i).1.1 := by
+  have hTiltN {i j : ℕ} (hij : i ≤ j) : (hN j).val.1 ≤ (hN i).val.1 := by
     rcases lt_or_eq_of_le hij with hlt | rfl
     · exact support_first_coord_le_of_direction_lt g hhom (ξN j) (ξN i) (hN j) (hN i)
         (hAntiN hlt) (hSupport j).2 (hSupport i).2
@@ -303,7 +303,7 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
   have hLongE (s : ProcessSample) (hs : s ∈ C') (B : SupportTilt g → Lattice → Lattice →
       ProcessSample → ℝ) (hB : B = Bminus ∨ B = Bplus) (ξs : ℕ → InteriorDirection) (hs' : ℕ →
       SupportTilt g) (hsupp : ∀ n, SupportsAt g (ξs n) (hs' n).val) (hξ : Tendsto (fun n => (ξs
-      n).1) atTop (𝓝 ((1, 0) : Quadrant))) (x : Lattice) : Tendsto (fun n => B (hs' n) x (x + (1,
+      n).val) atTop (𝓝 ((1, 0) : Quadrant))) (x : Lattice) : Tendsto (fun n => B (hs' n) x (x + (1,
       0)) s) atTop (𝓝 ((processEnvironment s) x)) := by
     exact tendsto_horizontal_edge g hhom (processEnvironment s) (fun h a b => Bminus h a b s)
       (fun h a b => Bplus h a b s) (hRec s (hInC s hs)) x
@@ -313,7 +313,7 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
   have hLongN (s : ProcessSample) (hs : s ∈ C') (B : SupportTilt g → Lattice → Lattice →
       ProcessSample → ℝ) (hB : B = Bminus ∨ B = Bplus) (ξs : ℕ → InteriorDirection) (hs' : ℕ →
       SupportTilt g) (hsupp : ∀ n, SupportsAt g (ξs n) (hs' n).val) (hξ : Tendsto (fun n => (ξs
-      n).1) atTop (𝓝 ((0, 1) : Quadrant))) (x : Lattice) : Tendsto (fun n => B (hs' n) x (x + (0,
+      n).val) atTop (𝓝 ((0, 1) : Quadrant))) (x : Lattice) : Tendsto (fun n => B (hs' n) x (x + (0,
       1)) s) atTop (𝓝 ((processEnvironment s) x)) := by
     exact tendsto_vertical_edge g hhom (processEnvironment s) (fun h a b => Bminus h a b s)
       (fun h a b => Bplus h a b s) (hRec s (hInC s hs)) x

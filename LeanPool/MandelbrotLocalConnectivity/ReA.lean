@@ -195,12 +195,12 @@ theorem two_frontier {c c' : M} (hi : (renPeriods c).Infinite) (h : Wr.SameCopie
     exact int_copy P hxi (hxF.2 n t t' r P hc) (Fbr.mcM81 h1).2 hy
   have hbd : Bornology.IsBounded F :=
     (isBounded_closedBall.subset M_subset).subset fun x hx => hx.1
-  have hcF : (c : ℂ) ∈ F := ⟨c.2, fun _ _ _ _ _ h => h⟩
+  have hcF : (c : ℂ) ∈ F := ⟨c.property, fun _ _ _ _ _ h => h⟩
   have hns : ¬(frontier F).Subsingleton := fun hs =>
     by
     rcases (interior F).eq_empty_or_nonempty with h0 | h0
     · have e : F = frontier F := by rw [hFc.frontier_eq, h0, sdiff_empty]
-      exact hne (Subtype.ext (hs (e ▸ (⟨c'.2, h⟩ : (c' : ℂ) ∈ F)) (e ▸ hcF)))
+      exact hne (Subtype.ext (hs (e ▸ (⟨c'.property, h⟩ : (c' : ℂ) ∈ F)) (e ▸ hcF)))
     · exact
         no_finite isOpen_interior (hbd.subset interior_subset) h0 hs.finite
           frontier_interior_subset

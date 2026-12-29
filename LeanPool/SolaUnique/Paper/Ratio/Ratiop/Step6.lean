@@ -105,7 +105,7 @@ private theorem weighted
   let D := ratioBand Q' v₁ v₂ cStar N N.property
   let F := bandIntegrand Q' A v₁ v₂ cStar H₁ H₂ φ
   let W := fun x => H₁ x + H₂ x
-  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
   have hd : volume.restrict D ≤ volume.restrict (Q' : Set (Fin n → ℝ)) :=
     Measure.restrict_mono_set _ (fun _ h => h.1)
   have he : ∀ᵐ x ∂volume.restrict D,

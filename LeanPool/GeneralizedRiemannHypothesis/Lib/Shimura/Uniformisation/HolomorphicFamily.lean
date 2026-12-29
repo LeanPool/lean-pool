@@ -62,7 +62,7 @@ lemma bijective_restrict_genericPt [IsProper A.hom] : (toUnit (Over.mk genericPt
   (_ ⟶ A)).Bijective := ⟨fun _ _ e ↦ ext (ext_of_isDominant_of_isSeparated A.hom (by simp)
   genericPt congr($(e).left) :), (have ⟨⟨l⟩⟩ :=
     (eq_valuativeCriterion.le _ _ _ inferInstance).1 ⟨O, ℂ, _, _, ⟨·.w.trans genericPt_eq⟩⟩
-  ⟨homMk _ l.3, ext ((genericPt_eq =≫ _).trans l.fac_left)⟩)⟩
+  ⟨homMk _ l.fac_right, ext ((genericPt_eq =≫ _).trans l.fac_left)⟩)⟩
 
 /-- For a family s of sections of A over Spec O, O a valuation ring of ℂ, the complex point of A
 given by s(z) at the generic point. -/
@@ -240,7 +240,7 @@ lemma HolomorphicAt.exists_isJet (h : HolomorphicAt φ w₀) ℓ : ∃ τ, IsJet
       φ ·) w₀)) <;> simp [C ((H a 0).1.mono fun _ ↦ (ofSection_eq · 1 ▸ map_one _)), fderiv_fun_add,
       (H a _).2.differentiableAt]
   ⟨map (colimit.desc _ ⟨_, by
-      use (ofHom <| j ·.1.2), fun _ V _ ↦ by
+      use (ofHom <| j ·.unop.property), fun _ V _ ↦ by
         ext; exact C ((H V.unop.property 0).1.mono fun _ ↦ ofSection_map _ _)⟩) ≫
     X.fromSpecStalk _, fun _ _ b ↦ have a :=
       (landsIn_fromSpecStalk (landsIn_iff_mem.1 b)); ⟨a.comp _, by erw [isRegularOn_ofSection,
@@ -290,7 +290,7 @@ lemma Uniformisation.hasSignature_iff {O g} [CommRing O] [ModuleObj O A] {F : O 
   have N v : IsInfinitesimal _ (h.pointEquiv (τ v)) :=
     OverMorphism.ext (((k v).fst_comp =≫ _).trans (by simp [Z]))
   let D := LinearMap.pi fun j ↦ (fderiv ℂ (PointFn.ofSection (z j) _ <|
-    atGeneric u.expMap · ≫ p.1) 0).toLinearMap
+    atGeneric u.expMap · ≫ p.left) 0).toLinearMap
   have d v : tangentCoords z (h.pointEquiv (τ v)) =
     inr ∘ D v := by simp [isRegularOn_ofSection _ _, tangentCoords, τ, Z, D, (k v).comp_hom _ U,
     IsGroupBaseChange.pointEquiv, by simpa using (J.2 (map_id _ =≫ s)).1]

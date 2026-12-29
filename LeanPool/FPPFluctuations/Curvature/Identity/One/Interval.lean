@@ -85,12 +85,10 @@ private theorem one_measure_union_three {Ω : Type*} [MeasurableSpace Ω] {P : M
   rw [add_mul, add_mul, ENNReal.ofReal_add (by positivity) (by positivity),
     ENNReal.ofReal_add (by positivity) (by positivity)]
 
-/-- (CG-ONE) **l:one** (pl:3571–3590), conditional on cut repair, growth, walk and profile
-estimates.
--/
-theorem intervalZ_tail_of_inputs
-    (h_layeredTime_sub_passageTime_le_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_layeredTime_sub_passageTime_le_of_useful` in
+`intervalZ_tail_of_inputs`. -/
+private abbrev LayeredTimeSubPassageTimeLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A : ℝ) (_hA : 1 ≤ A),
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∃ k₀ : ℕ, 2 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
@@ -103,16 +101,23 @@ theorem intervalZ_tail_of_inputs
           P {ω | ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) +
                 ENNReal.ofReal (C * ((j - i : ℤ) : ℝ) * ((k : ℝ) ^ 19) ^ (1 / 64 : ℝ)) <
               layeredTime (k ^ 19) i j ω y w} ≤
-            ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ))))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ)))
+
+/-- The statement assumed as `h_scaleR_growth` in `intervalZ_tail_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
           F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
         ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
           scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_allwalk_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_allwalk_reducedCost_lower_of_useful` in
+`intervalZ_tail_of_inputs`. -/
+private abbrev AllwalkReducedCostLowerOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
       UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -131,8 +136,11 @@ theorem intervalZ_tail_of_inputs
             c * |lineOffset t 0 (y - x)| / scaleR μ m t +
             c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
             C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
-        ENNReal.ofReal (C * Real.exp (-(c * v))))
-    (h_profile_cost_window_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+        ENNReal.ofReal (C * Real.exp (-(c * v)))
+
+/-- The statement assumed as `h_profile_cost_window_of_useful` in `intervalZ_tail_of_inputs`. -/
+private abbrev ProfileCostWindowOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
       UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -151,10 +159,10 @@ theorem intervalZ_tail_of_inputs
                 C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ∧
             (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
               (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
-                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t)
+
+/-- The conclusion of `intervalZ_tail_of_inputs`. -/
+private abbrev IntervalZTailOfInputsConclusion (P : Measure (Config 1)) (μ : PtNorm 1) : Prop :=
     ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
       ∃ C c κ : ℝ, 0 < C ∧ 0 < c ∧ 0 < κ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
@@ -167,7 +175,65 @@ theorem intervalZ_tail_of_inputs
               intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
           ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε
             ω} ≤
-            ENNReal.ofReal (C * Real.exp (-c * s ^ κ)) := by
+            ENNReal.ofReal (C * Real.exp (-c * s ^ κ))
+
+private theorem intervalZ_tail_of_inputs_core_hPrice (P : Measure (Config (1 : ℕ)))
+    (μ : PtNorm (1 : ℕ)) (u Cp cp p : ℝ) (kp : ℕ)
+    (hprice : ∀ (k : ℕ), kp ≤ k → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (i j : ℤ), i < j → (↑(j - i) :
+        ℝ) * (↑k : ℝ) ^ (19 : ℕ) ≤ (16 : ℝ) * ((4 : ℝ) * ((↑k : ℝ) ^ (20 : ℕ)) ^ (101 / 100 : ℝ))
+        → ∀ (y w : ℤ), |(↑(w - y) : ℝ) - t * ((↑(j - i) : ℝ) * (↑k : ℝ) ^ (19 : ℕ))| ≤ (↑(j - i) :
+        ℝ) * (↑k : ℝ) ^ (19 : ℕ) / (4 : ℝ) → ∀ (v : ℝ), (1 : ℝ) ≤ v → (P : Set (Config (1 : ℕ)) →
+        ℝ≥0∞) {ω : Config (1 : ℕ) | ENNReal.ofReal ((↑(passageTime ω (cutSite (k ^ (19 : ℕ)) i y)
+        (cutSite (k ^ (19 : ℕ)) j w)) : ℝ) + v * scaleR μ ((↑(j - i) : ℝ) * (↑k : ℝ) ^ (19 : ℕ))
+        t) < layeredTime (k ^ (19 : ℕ)) i j ω y w} ≤ ENNReal.ofReal (Cp * Real.exp (-(cp * ((↑k :
+        ℝ) ^ (20 : ℕ) + v) ^ p)))) (kw : ℕ) :
+    let us : ℝ := min u (1 / 4 : ℝ)
+    ∀ (k : ℕ) (_hk : max (2 : ℕ) (max kp kw) ≤ k) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ)) (a : ℤ) (b : ℤ)
+      (_hSize : ((↑b : ℝ) - (↑a : ℝ)) * (↑k : ℝ) ^ (19 : ℕ) ≤ (2 : ℝ) * ((4 : ℝ) * ((↑k : ℝ) ^ (20
+          : ℕ)) ^ (101 / 100 : ℝ))),
+    let _L : ℕ := k ^ (19 : ℕ)
+    ∀ (_hk₂ : (2 : ℕ) ≤ k),
+    ∀ (i j : ℤ), a ≤ i → i < j → j ≤ b → ∀ (y w : ℤ), |lineOffset t (0 : ℝ) (cutSite (k ^ (19 :
+        ℕ)) j w - cutSite (k ^ (19 : ℕ)) i y)| ≤ us * (((↑j : ℝ) - (↑i : ℝ)) * (↑k : ℝ) ^ (19 :
+        ℕ)) → ∀ (v : ℝ), (1 : ℝ) ≤ v → (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) |
+        ENNReal.ofReal ((↑(passageTime ω (cutSite (k ^ (19 : ℕ)) i y) (cutSite (k ^ (19 : ℕ)) j
+        w)) : ℝ) + v * scaleR μ (((↑j : ℝ) - (↑i : ℝ)) * (↑k : ℝ) ^ (19 : ℕ)) t) < layeredTime (k
+        ^ (19 : ℕ)) i j ω y w} ≤ ENNReal.ofReal (Cp * Real.exp (-(cp * ((↑k : ℝ) ^ (20 : ℕ) + v) ^
+        p))) := by
+  intro us k hk t ht a b hSize L hk₂ i j hi hij hj y w hw v hv
+  have hdiff : 0 ≤ ((j : ℝ) - i) * (k : ℝ) ^ 19 :=
+    mul_nonneg (sub_nonneg.mpr (by exact_mod_cast hij.le)) (by positivity)
+  have hOff := (one_cut_offsets L i j y w t).2
+  dsimp [L] at hOff
+  rw [Nat.cast_pow, Int.cast_sub] at hOff
+  rw [hOff] at hw
+  have hspan : ((j : ℝ) - i) * (k : ℝ) ^ 19 ≤
+      16 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) := by
+    have hh := mul_le_mul_of_nonneg_right
+      (show (j : ℝ) - i ≤ (b : ℝ) - a by exact_mod_cast (show j - i ≤ b - a by omega))
+      (show 0 ≤ (k : ℝ) ^ 19 by positivity)
+    have hn : 0 ≤ ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ) := by positivity
+    exact hh.trans (hSize.trans (by linarith only [hn]))
+  simpa only [Int.cast_sub] using hprice k
+    ((le_max_left kp kw).trans ((le_max_right 2 _).trans hk)) t ht i j hij
+    (by simpa only [Int.cast_sub] using hspan) y w
+    (by
+      have hcap := hw.trans (mul_le_mul_of_nonneg_right (min_le_right u (1 / 4)) hdiff)
+      simp only [Int.cast_sub] at hcap ⊢
+      linarith only [hcap])
+    v hv
+
+/-- The proof of `intervalZ_tail_of_inputs`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem intervalZ_tail_of_inputs_core
+    (h_layeredTime_sub_passageTime_le_of_useful : LayeredTimeSubPassageTimeLeOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput)
+    (h_allwalk_reducedCost_lower_of_useful : AllwalkReducedCostLowerOfUsefulInput)
+    (h_profile_cost_window_of_useful : ProfileCostWindowOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    IntervalZTailOfInputsConclusion P μ := by
+  unfold IntervalZTailOfInputsConclusion
   obtain ⟨cl, Cl, hcl, hCl, hamp⟩ := h_allwalk_reducedCost_lower_of_useful F hU P hP μ hμ
   obtain ⟨u, hu, hcost⟩ := h_profile_cost_window_of_useful F hU P hP μ hμ
   obtain ⟨Cp, cp, p, hCp, hcp, hp, kp, hprice⟩ := layeredTime_sub_passageTime_tail_of_inputs
@@ -210,28 +276,7 @@ theorem intervalZ_tail_of_inputs
         P {ω | ENNReal.ofReal ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ) +
             v * scaleR μ ((j - i) * (k ^ 19) : ℝ) t) < layeredTime (k ^ 19) i j ω y w} ≤
           ENNReal.ofReal (Cp * Real.exp (-(cp * ((k : ℝ) ^ 20 + v) ^ p))) := by
-    intro i j hi hij hj y w hw v hv
-    have hdiff : 0 ≤ ((j : ℝ) - i) * (k : ℝ) ^ 19 :=
-      mul_nonneg (sub_nonneg.mpr (by exact_mod_cast hij.le)) (by positivity)
-    have hOff := (one_cut_offsets L i j y w t).2
-    dsimp [L] at hOff
-    rw [Nat.cast_pow, Int.cast_sub] at hOff
-    rw [hOff] at hw
-    have hspan : ((j : ℝ) - i) * (k : ℝ) ^ 19 ≤
-        16 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) := by
-      have hh := mul_le_mul_of_nonneg_right
-        (show (j : ℝ) - i ≤ (b : ℝ) - a by exact_mod_cast (show j - i ≤ b - a by omega))
-        (show 0 ≤ (k : ℝ) ^ 19 by positivity)
-      have hn : 0 ≤ ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ) := by positivity
-      exact hh.trans (hSize.trans (by linarith only [hn]))
-    simpa only [Int.cast_sub] using hprice k
-      ((le_max_left kp kw).trans ((le_max_right 2 _).trans hk)) t ht i j hij
-      (by simpa only [Int.cast_sub] using hspan) y w
-      (by
-        have hcap := hw.trans (mul_le_mul_of_nonneg_right (min_le_right u (1 / 4)) hdiff)
-        simp only [Int.cast_sub] at hcap ⊢
-        linarith only [hcap])
-      v hv
+    exact intervalZ_tail_of_inputs_core_hPrice P μ u Cp cp p kp hprice kw k hk t ht a b hSize hk₂
   refine ⟨measurable_intervalZ μ t h L a b cl us ε Cε,
     fun _ _ he => one_intervalZ_congr μ t h L a b cl us ε Cε he,
     one_intervalZ_tail_of_integer P μ t h L a b cl us ε Cε M hM ?_⟩
@@ -367,5 +412,91 @@ theorem intervalZ_tail_of_inputs
     have hraw := one_cutReduced_le_of_layeredTime μ t L i j y w ω
       (add_nonneg (NNReal.coe_nonneg _) hr) hpriceUp
     exact hraw.trans (EReal.coe_le_coe_iff.mpr (by linarith only [hfreeUp, hErr]))
+
+/-- (CG-ONE) **l:one** (pl:3571–3590), conditional on cut repair, growth, walk and profile
+estimates.
+-/
+theorem intervalZ_tail_of_inputs
+    (h_layeredTime_sub_passageTime_le_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A : ℝ) (_hA : 1 ≤ A),
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∃ k₀ : ℕ, 2 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
+        ∀ i j : ℤ, i < j →
+        ((j - i : ℤ) : ℝ) * (k : ℝ) ^ 19 ≤ A * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
+        ∀ y w : ℤ, |((w - y : ℤ) : ℝ)| ≤ 2 * (((j - i : ℤ) : ℝ) * (k : ℝ) ^ 19) →
+          (∀ ω, layeredTime (k ^ 19) i j ω y w < ⊤) ∧
+          (∀ ω, ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) ≤
+            layeredTime (k ^ 19) i j ω y w) ∧
+          P {ω | ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) +
+                ENNReal.ofReal (C * ((j - i : ℤ) : ℝ) * ((k : ℝ) ^ 19) ^ (1 / 64 : ℝ)) <
+              layeredTime (k ^ 19) i j ω y w} ≤
+            ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ))))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+          F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_allwalk_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+      UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ m : ℝ, 1 ≤ m → ∀ a b : ℝ,
+      ∀ v : ℝ, 1 ≤ v →
+      P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+          a ≤ x.1 ∧ (x.1 : ℝ) ≤ a + m ∧ b ≤ lineOffset t 0 x ∧ lineOffset t 0 x ≤ b + scaleW μ m t ∧
+          reducedCost μ t (deriv (slopeCost μ) t) ω π <
+            c * |lineOffset t 0 (y - x)| / scaleR μ m t +
+            c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
+            C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
+        ENNReal.ofReal (C * Real.exp (-(c * v))) ∧
+      P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+          a ≤ y.1 ∧ (y.1 : ℝ) ≤ a + m ∧ b ≤ lineOffset t 0 y ∧ lineOffset t 0 y ≤ b + scaleW μ m t ∧
+          reducedCost μ t (deriv (slopeCost μ) t) ω π <
+            c * |lineOffset t 0 (y - x)| / scaleR μ m t +
+            c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
+            C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
+        ENNReal.ofReal (C * Real.exp (-(c * v))))
+    (h_profile_cost_window_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+      UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ uₛ : ℝ, 0 < uₛ ∧ ∀ ε : ℝ, 0 < ε →
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 2 ≤ s →
+      ∀ a h : ℝ, ∃ Z : Config 1 → ℝ, Measurable Z ∧ (∀ ω, 1 ≤ Z ω) ∧
+        (∀ v : ℝ, 1 ≤ v → P {ω | v < Z ω} ≤ ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))) ∧
+        ∀ᵐ ω ∂P, ∀ x y : Vertex 1, a ≤ x.1 → (y.1 : ℝ) ≤ a + 8 * s →
+          s ≤ ((y.1 - x.1 : ℤ) : ℝ) → ((y.1 - x.1 : ℤ) : ℝ) ≤ 4 * s →
+          (1 - ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) -
+              C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ≤
+            (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ∧
+          (|lineOffset t 0 (y - x)| ≤ uₛ * ((y.1 - x.1 : ℤ) : ℝ) →
+            (stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
+              (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
+                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ∧
+            (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
+              (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
+                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
+    ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
+      ∃ C c κ : ℝ, 0 < C ∧ 0 < c ∧ 0 < κ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+        ∀ a b : ℤ, a < b → ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
+          ∀ h : ℝ,
+          Measurable (intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε) ∧
+          (∀ ω ω' : Config 1, (∀ e : Edge 1, (∃ i : ℤ, a ≤ i ∧ i < b ∧ InLayer ((k ^ 19)) i e) →
+              ω e = ω' e) →
+            intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω =
+              intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
+          ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε
+            ω} ≤
+            ENNReal.ofReal (C * Real.exp (-c * s ^ κ)) :=
+  intervalZ_tail_of_inputs_core h_layeredTime_sub_passageTime_le_of_useful h_scaleR_growth
+    h_allwalk_reducedCost_lower_of_useful h_profile_cost_window_of_useful F hU P hP μ hμ
 
 end FPPCurvature

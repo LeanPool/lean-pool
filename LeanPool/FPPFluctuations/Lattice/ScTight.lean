@@ -129,7 +129,7 @@ theorem sc_penalized_endpoint_collapse_of_atom_lt_half
               | .asymm _ => C * lam + C / b.width μ + Z < mass / 4)} ≤ ENNReal.ofReal ε := by
   obtain ⟨q, hq, hscale⟩ :=
     sc_tight_exists_scale_lower μ hρ hρ' c A x ht hA (fun j => (hx j).1) hQ
-  have hsec (j : ℕ) : |(c j).secant μ| ≤ μ.1 (pt2 0 1) := by
+  have hsec (j : ℕ) : |(c j).secant μ| ≤ μ.val (pt2 0 1) := by
     have hr := div_pos (c j).hQ ((c j).sc_tight_width_pos μ)
     linarith only [(hscale j).2.2, hr]
   obtain ⟨C, hC, htestPen⟩ := sc_tight_penalty_test_bound μ c N d hd hsec
@@ -147,7 +147,7 @@ theorem sc_penalized_endpoint_collapse_of_atom_lt_half
   let φ (j : ℕ) := (c j).penalty μ mode lam
   have hdiff : ∀ᶠ j in atTop, 2 ≤ N j ∧ (∀ i s, DifferentiableAt ℝ (φ j i) s) ∧
       ∀ i s, |(if i = 0 then (c j).secant μ else -(c j).secant μ) +
-        (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.1 (pt2 0 1) - κ := by
+        (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.val (pt2 0 1) - κ := by
     filter_upwards [hpen, hlower] with j hp hn'
     exact ⟨hn'.1, fun i s => ((hp i).2.1 s).2.1.differentiableAt, fun i s => ((hp i).2.1 s).2.2.2⟩
   have hupper := sc_tight_trim_test F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP
@@ -277,7 +277,7 @@ theorem sc_exists_penalized_tight_of_atom_lt_half
   refine ⟨2 * L, U, hUmeas, ?_, hUlip, fun ε hε => ?_⟩
   · filter_upwards [eventually_ge_atTop m] with j hj
     exact ⟨hUeq j hj, hUint j⟩
-  have hsec (j : ℕ) : |(c j).secant μ| ≤ μ.1 (pt2 0 1) := by
+  have hsec (j : ℕ) : |(c j).secant μ| ≤ μ.val (pt2 0 1) := by
     have hr := div_pos (c j).hQ ((c j).sc_tight_width_pos μ)
     linarith only [(hscale j).2.2, hr]
   obtain ⟨C, hC, htestPen⟩ := sc_tight_penalty_test_bound μ c N d hd hsec
@@ -300,7 +300,7 @@ theorem sc_exists_penalized_tight_of_atom_lt_half
   obtain ⟨Z, hZ, hZtail⟩ := sc_tight_choose_allowance (C := D) hβ (half_pos hε)
   have hdiff : ∀ᶠ j in atTop, 2 ≤ N j ∧ (∀ i s, DifferentiableAt ℝ (φ j i) s) ∧
       ∀ i s, |(if i = 0 then (c j).secant μ else -(c j).secant μ) +
-        (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.1 (pt2 0 1) - κ := by
+        (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.val (pt2 0 1) - κ := by
     filter_upwards [hpen, hlower] with j hp hn'
     exact ⟨hn'.1, fun i s => ((hp i).2.1 s).2.1.differentiableAt, fun i s => ((hp i).2.1 s).2.2.2⟩
   have hupper := sc_tight_trim_test F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP

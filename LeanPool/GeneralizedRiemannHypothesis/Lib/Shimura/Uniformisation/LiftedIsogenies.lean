@@ -237,7 +237,8 @@ lemma isLinear_and_pairing_eq_of_reduction : IsLinear f ∧ (∀ {T} y, y ≫ f 
   use ⟨fun c ↦ (epi_of_epi_left (ringChar k • 𝟙 _)).left_cancellation _ _ (sub_eq_zero.1 (by simpa
     [← smul_sub] using (AgreeModEps.ringChar_smul_and_smul_eq_zero hq' (by simp [AgreeModEps,
     ← assoc, F, smul_comm c])).1))⟩, fun _ h _ _ t ↦ by simpa [← assoc, F, -map_smul] using t ≫= h,
-    (pairing_eq_of_fpqc_cover ·.isGroupBaseChange.1 (ringChar k • 𝟙 _) f f _ _ fun T y z ↦ ?_)
+    (pairing_eq_of_fpqc_cover ·.isGroupBaseChange.isPullback (ringChar k • 𝟙 _) f f _ _ fun T y z ↦
+        ?_)
   let X := CategoryTheory.Over.mk (T.hom ≫ (specOver k _).hom)
   have U {x : ThetaObject Y _} y : _ • x.lineBundle.picClass.atPoint y =
     x.lineBundle.picClass.atPoint ((homMk _ (by
@@ -270,7 +271,8 @@ lemma exists_lift_of_kills_ker (ha : a ≠ 0) {x₁} (hq₁ : IsPullbackAlong _ 
         epi_of_epi_left (a • 𝟙 x₀.groupScheme)
   refine (exists_factor_through_isogeny f F fun _ ↦ fun y g ↦ h _ y g ?_).imp fun _ ↦ .imp_right
     (by simp [← hF, ← cancel_epi ((CategoryTheory.Over.map (sqZeroReduction k k)).map (a • 𝟙
-    x₀.groupScheme)), ← assoc, (IsPullbackAlong.isGroupBaseChange _).2.2, smul_smul, ← ·, hf])
+    x₀.groupScheme)), ← assoc, (IsPullbackAlong.isGroupBaseChange _).linear.map_smul, smul_smul, ←
+        ·, hf])
   choose S ι _ _ _ h₀ H using exists_finite_kernel_ring G.toIsFinite
   obtain ⟨⟨z, rfl⟩, ⟨⟨γ⟩, ⟨o⟩⟩, _, ψ, b, w, -, ⟨e⟩⟩ :=
     H y g, by simpa [specOver.map_bijective.2.exists, h₀] using
@@ -279,9 +281,8 @@ lemma exists_lift_of_kills_ker (ha : a ≠ 0) {x₁} (hq₁ : IsPullbackAlong _ 
   choose d e using
     fun s ↦ by simpa [specOver.map, u, ← RingHom.sub_mem_ker_iff, e, dvd_def, -map_sub,
     sub_eq_iff_eq_add] using congr(Spec.preimage ($((mono_of_mono_left ι).right_cancellation
-    (u ≫ specOver.map γ)
-    (u ≫ specOver.map (ofId ..) ≫ specOver.map o) (by simpa [-map_smul, *] using L _ h₀ ..))).left
-    s)
+      (u ≫ specOver.map γ) (u ≫ specOver.map (ofId ..) ≫ specOver.map o)
+      (by simpa [-map_smul, *] using L _ h₀ ..))).left s)
   simpa [← specOver.map_comp_assoc, *] using congr(z ≫ specOver.map $(show γ.comp γ =
     ((ofId ..).comp o).comp γ by ext s; simp [e s, e (d _), ← Algebra.smul_def, smul_smul]) ≫ ι)
 

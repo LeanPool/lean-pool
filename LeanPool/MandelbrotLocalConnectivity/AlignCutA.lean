@@ -137,7 +137,7 @@ lemma fill_cell {X : Type*} [TopologicalSpace X] [NormalSpace X] (hW : Surf.Cell
     ∃ B : X → ℂ, Continuous B ∧ (∀ x, B x ∈ W) ∧ EqOn B b C :=
   by
   obtain ⟨β, h1, rfl⟩ := hW
-  have h2 : ∀ x : C, ∃ y, β y = b x := fun x => hm x.2
+  have h2 : ∀ x : C, ∃ y, β y = b x := fun x => hm x.property
   choose g hg using h2
   have hgc : Continuous g :=
     by

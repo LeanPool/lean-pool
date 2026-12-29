@@ -63,7 +63,7 @@ theorem powPatch_halfLineNear_of_chords {u v z : Vertex 1} {q : (latticeGraph 1)
 /-- Near the terminal face every eligible route uses the tangent-slope direction, with the
 same error parameters for any cut at distance at most one from the switch. -/
 theorem powPatch_terminal_halfLines (μ : PtNorm 1)
-    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (A a ε : ℝ) (hA : 0 < A) (ha : 0 < a) (hε : 0 < ε) :
     ∃ η S₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ ∀ {n K : ℕ} {z : Vertex 1} {S t p : ℝ} {ω : Config 1}
       (ψ : ℤ → ℝ), S₀ ≤ S → 2 ≤ n → InStrip 0 n z → 20 * S < (z.1 : ℝ) →
@@ -86,7 +86,7 @@ theorem powPatch_terminal_halfLines (μ : PtNorm 1)
   have hη : 0 < η := lt_min (by positivity) (by positivity)
   obtain ⟨M₂, _, hcost⟩ := powPatch_exit_reduced_cost_le μ hC1 A a d B hA ha hd
   obtain ⟨M₃, _, hlocal⟩ := powPatch_local_estimates A a d hA ha hd
-  let C := μ.1 (pt2 0 1) + 3
+  let C := μ.val (pt2 0 1) + 3
   let S₀ := max M₁ (max M₂ (max M₃ (max (2 * C / δ) (2 / ε ^ 2))))
   have hM₁S : M₁ ≤ S₀ := le_max_left _ _
   have hM₂S : M₂ ≤ S₀ := (le_max_left _ _).trans (le_max_right _ _)
@@ -122,11 +122,11 @@ theorem powPatch_terminal_halfLines (μ : PtNorm 1)
     exact one_div_le_one_div_of_le (norm_pos_iff.mpr htv) het
   refine ⟨he, hev, ?_⟩
   intro i y q r hcut hroute
-  let L := fderiv ℝ (fun w => μ.1 w) (pt2 1 t)
+  let L := fderiv ℝ (fun w => μ.val w) (pt2 1 t)
   let R := R₀ * S
-  have hLs : fderiv ℝ (fun w => μ.1 w) e = L := fderiv_smul_eq μ
+  have hLs : fderiv ℝ (fun w => μ.val w) e = L := fderiv_smul_eq μ
     (inv_pos.mpr (norm_pos_iff.mpr htv))
-  have hL : ∀ w, L w ≤ μ.1 w := fderiv_apply_le_norm μ htv (hC1.1 _ htv)
+  have hL : ∀ w, L w ≤ μ.val w := fderiv_apply_le_norm μ htv (hC1.1 _ htv)
   have hwin : 450 * d * S ≤ (n : ℝ) := by
     have hd' := mul_le_mul_of_nonneg_right
       (min_le_left (1 / 50 : ℝ) (δ / (4 * A * (45 + 2 * R₀)))) hSpos.le

@@ -168,7 +168,7 @@ lemma shrink_comp (hRM : Ident.RiemannMapping) (hC : Caratheodory) (hJ : HypJord
       ball_mem_nhds _ (hRr b hb).2.1
   obtain ⟨l, hl, hl'⟩ :=
     lebesgue_number_lemma_of_metric (s := closedBall (0 : ℂ) 1) (ι := t) (c := fun b =>
-      ball b.1 (r b.1)) (isCompact_closedBall _ _) (fun b => isOpen_ball)
+      ball b.val (r b.val)) (isCompact_closedBall _ _) (fun b => isOpen_ball)
       (hcov.trans fun y hy => by
         obtain ⟨b, hb, hy⟩ := mem_iUnion₂.1 hy
         exact mem_iUnion.2 ⟨⟨b, hb⟩, hy⟩)

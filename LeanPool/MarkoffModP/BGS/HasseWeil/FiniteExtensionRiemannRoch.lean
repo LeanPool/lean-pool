@@ -288,7 +288,7 @@ noncomputable def finiteExtensionInfinityResidueAlgEquiv
   let e := finiteExtensionInfinityIntegralClosureAlgEquiv K L
   apply Ideal.residueFieldAlgEquiv P.val
     (finiteExtensionInfinityPlaceEquivChart K L P).asIdeal e
-  change P.val = (P.val.comap e.symm).comap e
+  change P.val = (P.val.comap e.symm.toRingEquiv.toRingHom).comap e.toRingEquiv.toRingHom
   exact (Ideal.comap_of_equiv e.toRingEquiv).symm
 
 omit [Fintype K] in

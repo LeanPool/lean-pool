@@ -73,7 +73,7 @@ theorem windowAgree_merge (hn : latticeConstant g ≤ n) (π : RoadPair P g n) {
     {lo hi : ℝ} (hlh : lo ≤ hi) {R : Set Plane} (hT : copyTube g n c (lo - 1) (hi + 1 + 1) ⊆ R)
     (x y : World π.U Λ)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u -
-      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
+      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
       1000) :
     ∃ κ : ℤ, WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld R x y)) x.1 (mergeWorld R x y).1
       (lo - 1) (hi + 1 + 1) κ := by
@@ -90,8 +90,8 @@ theorem vertex_merge {Λ : Type} {π : RoadPair P g n} {c : RoadCopy Λ} {R : Se
     {lo hi : ℝ} {κ : ℤ}
     (hκ : WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld R x y)) x.1 (mergeWorld R x y).1
       (lo - 1) (hi + 1 + 1) κ)
-    {a : ℤ} (hlo : lo ≤ (copyWalk π c x).1.2 a) (hhi : (copyWalk π c x).1.2 a ≤ hi) :
-    (copyWalk π c (mergeWorld R x y)).1.1 (a + κ) = (copyWalk π c x).1.1 a := by
+    {a : ℤ} (hlo : lo ≤ (copyWalk π c x).val.2 a) (hhi : (copyWalk π c x).val.2 a ≤ hi) :
+    (copyWalk π c (mergeWorld R x y)).val.1 (a + κ) = (copyWalk π c x).val.1 a := by
   obtain ⟨h1, h2⟩ := occurrence_mem_window (copyWalk π c x) hlo hhi
   refine hκ.vertex a (Finset.mem_Icc.mpr ⟨?_, ?_⟩)
   · exact (Int.floor_mono h1).trans_eq (Int.floor_intCast a)
@@ -105,8 +105,8 @@ Plane}
     (hR : ∀ i : ℤ, ⌊lo⌋ ≤ i → i ≤ ⌊hi⌋ + 1 → gaugeWindow g n c i ⊆ R) (x y : World π.U Λ) {κ : ℤ}
     (hκ : WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld R x y)) x.1 (mergeWorld R x y).1
       (lo - 1) (hi + 1 + 1) κ)
-    {u u' : ℝ} (hlo : lo ≤ (copyWalk π c x).1.2 u) (hhi : (copyWalk π c x).1.2 u ≤ hi)
-    (hlo' : lo ≤ (copyWalk π c x).1.2 u') (hhi' : (copyWalk π c x).1.2 u' ≤ hi) :
+    {u u' : ℝ} (hlo : lo ≤ (copyWalk π c x).val.2 u) (hhi : (copyWalk π c x).val.2 u ≤ hi)
+    (hlo' : lo ≤ (copyWalk π c x).val.2 u') (hhi' : (copyWalk π c x).val.2 u' ≤ hi) :
     correctedCost π c (mergeWorld R x y) (u + κ) (u' + κ) = correctedCost π c x u u' := by
   obtain ⟨h1, h2⟩ := occurrence_mem_window (copyWalk π c x) hlo hhi
   obtain ⟨h1', h2'⟩ := occurrence_mem_window (copyWalk π c x) hlo' hhi'
@@ -158,15 +158,15 @@ theorem link_merge_le (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (R : Set Plan
     (hR1 : ∀ i : ℤ, ⌊lo1⌋ ≤ i → i ≤ ⌊hi1⌋ + 1 → gaugeWindow g n (gridRoad g n φ (true, j + 1)) i ⊆
     R)
     (hb0 : ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, j))
-    x).1.1 a)) 1 -
+    x).val.1 a)) 1 -
         rowHeight g k| ≤ bandWidth g →
-      lo0 ≤ (copyWalk π (gridRoad g n φ (true, j)) x).1.2 a ∧
-        (copyWalk π (gridRoad g n φ (true, j)) x).1.2 a ≤ hi0)
+      lo0 ≤ (copyWalk π (gridRoad g n φ (true, j)) x).val.2 a ∧
+        (copyWalk π (gridRoad g n φ (true, j)) x).val.2 a ≤ hi0)
     (hb1 : ∀ a : ℤ, |uyCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n φ (true, j + 1))
-    x).1.1 a)) 1 -
+    x).val.1 a)) 1 -
         rowHeight g k| ≤ bandWidth g →
-      lo1 ≤ (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 a ∧
-        (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 a ≤ hi1)
+      lo1 ≤ (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 a ∧
+        (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 a ≤ hi1)
     (hc0 : lo0 ≤ rowHeight g k - (j : ℝ) * (g.s : ℝ) - φ ∧ rowHeight g k - (j : ℝ) * (g.s : ℝ) - φ ≤
     hi0)
     (hc1 : lo1 ≤ rowHeight g k - ((j + 1 : ℤ) : ℝ) * (g.s : ℝ) - φ ∧
@@ -187,9 +187,9 @@ theorem link_merge_le (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (R : Set Plan
     hκ0.cutParameter_eq ⟨by linarith [hc0.1], by linarith [hc0.2]⟩
   have hcen1 : wallCenter π φ (j + 1) k (mergeWorld R x y) = wallCenter π φ (j + 1) k x + κ1 :=
     hκ1.cutParameter_eq ⟨by linarith [hc1.1], by linarith [hc1.2]⟩
-  have hclk0 : (copyWalk π (gridRoad g n φ (true, j)) x).1.2 (wallCenter π φ j k x) =
+  have hclk0 : (copyWalk π (gridRoad g n φ (true, j)) x).val.2 (wallCenter π φ j k x) =
       rowHeight g k - (j : ℝ) * (g.s : ℝ) - φ := clock_cutParameter _ _
-  have hclk1 : (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 (wallCenter π φ (j + 1) k x) =
+  have hclk1 : (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 (wallCenter π φ (j + 1) k x) =
       rowHeight g k - ((j + 1 : ℤ) : ℝ) * (g.s : ℝ) - φ := clock_cutParameter _ _
   have e1 : correctedCost π (gridRoad g n φ (true, j)) (mergeWorld R x y)
       (wallCenter π φ j k (mergeWorld R x y)) ((a + κ0 : ℤ) : ℝ) =

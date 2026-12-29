@@ -178,7 +178,7 @@ lemma vanished (h : RoughHecke B a) (hf : Shows 1 (intSeries a) f) (F : Family f
     simpa [rescale_one] using (showγ S).substitute n (stretch r hr) 1 r hr (fun z => by
       rw [one_mul,stretch_coe]
       unfold Function.Periodic.qParam
-      rw [← exp_nat_mul]; congr 1; ring)
+      rw [← exp_natCast_mul]; congr 1; ring)
   have tr i : Shows n (rescale (root l ^ i) (series (s.mat i)))
       (act f (s.mat i) ∘ shift l p.ne_zero (n*i)) := by
     have nz : (n:ℂ) ≠ 0 := by exact_mod_cast F.pos.ne'
@@ -186,7 +186,7 @@ lemma vanished (h : RoughHecke B a) (hf : Shows 1 (intSeries a) f) (F : Family f
       1 one_ne_zero (fun z => by
         rw [pow_one,shift_coe]
         unfold Function.Periodic.qParam root
-        rw [← exp_nat_mul,← exp_add]
+        rw [← exp_natCast_mul,← exp_add]
         congr 1
         push_cast
         have : (l:ℂ) ≠ 0 := by exact_mod_cast p.ne_zero

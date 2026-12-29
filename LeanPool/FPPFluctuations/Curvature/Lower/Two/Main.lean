@@ -80,7 +80,7 @@ theorem integral_abs_stripTime_sub_tangent_le_of_inputs (h_passageTime_moments_l
     [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (κ : ℝ) (_hκ : 0 < κ), ∃ C
     : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-        |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ → P {ω |
+        |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ → P {ω |
           (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) + ENNReal.ofReal (C * Real.log n ^ C) <
           stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤ ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
@@ -89,14 +89,14 @@ theorem integral_abs_stripTime_sub_tangent_le_of_inputs (h_passageTime_moments_l
     (c₀ C₀ κ T : ℝ) (hc₀ : 0 < c₀) (hC₀ : 0 < C₀) (hκ : 0 < κ) (hT : 0 < T) :
     ∃ C : ℝ, 0 < C ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
       |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
       |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
       |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
       ∀ i a : ℤ, |(i : ℝ)| ≤ w / 8 → |(a : ℝ) - n * t| ≤ w / 8 →
         let X := fun ω : Config 1 => (stripTime 0 n ω (vtx 0 i) (vtx n a)).toReal -
           (n * slopeCost μ t + deriv (slopeCost μ) t * ((a : ℝ) - i - n * t))
         Integrable X P ∧ (∫ ω, |X ω| ∂P) ≤ C * powErrorScale μ n t w := by
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
   let R := (1 + C₀) / 2
   have hR : 0 < R := by dsimp [R]; positivity

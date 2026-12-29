@@ -45,13 +45,14 @@ theorem map_orderedBridgeRestricted_reverse {n : ℕ} (T : ℝ≥0)
     ext X
     constructor
     · intro h u
-      let v : Icc (0 : ℝ) (T : ℝ) := ⟨(T : ℝ) - u, by constructor <;> linarith [u.2.1, u.2.2]⟩
+      let v : Icc (0 : ℝ) (T : ℝ) := ⟨(T : ℝ) - u, by constructor <;> linarith [u.property.1,
+                                                        u.property.2]⟩
       have hv := h v
       simpa only [R, A, mem_ofPred_eq, reverseIntervalPath, ContinuousMap.coe_mk,
         zero_add, v, sub_sub_cancel] using hv
     · intro h u
       simpa only [R, reverseIntervalPath, ContinuousMap.coe_mk, zero_add] using
-        h ⟨(T : ℝ) - u, by constructor <;> linarith [u.2.1, u.2.2]⟩
+        h ⟨(T : ℝ) - u, by constructor <;> linarith [u.property.1, u.property.2]⟩
   -- The scalar bridge reversal lifts to the finite independent product.
   have hprod : (Measure.pi fun i => (brownianBridgeLaw hT (x i) (y i)
       standardWienerPathLaw : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))).map R =

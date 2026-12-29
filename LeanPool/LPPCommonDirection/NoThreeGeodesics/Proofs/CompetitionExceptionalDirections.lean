@@ -54,10 +54,10 @@ private theorem threshold_rays_bracketed
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {g : DifferentiableShape}
     (P : DirectionIndexedBusemannProcess μ g) (ω : WeightEnvironment) (hω : ω ∈ P.event)
     (hWithin : ∀ ξ : Direction, cocycleSoutheastLE (P.minus ξ ω) (P.plus ξ ω))
-    (hCross : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) →
+    (hCross : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) →
       cocycleSoutheastLE (P.plus ξ ω) (P.minus ζ ω))
     (u : Lattice) (a d b : Direction)
-    (hClo : (a.1.1 : ℝ) ≤ d.1.1) (hCupper : (d.1.1 : ℝ) ≤ b.1.1) :
+    (hClo : (a.val.1 : ℝ) ≤ d.val.1) (hCupper : (d.val.1 : ℝ) ≤ b.val.1) :
     let γa := GeodesicGeometry.signedCocyclePath (P.minus a ω) false u
     let γb := GeodesicGeometry.signedCocyclePath (P.plus b ω) true u
     let γcMinus := GeodesicGeometry.signedCocyclePath (P.minus d ω) false u
@@ -72,7 +72,7 @@ private theorem threshold_rays_bracketed
   have hLowerMinus (n : ℕ) : (γa n).1 ≤ (γcMinus n).1 := by
     by_cases hac : a = d
     · simp [γa, γcMinus, hac]
-    · have hlt : (a.1.1 : ℝ) < (d.1.1 : ℝ) := by
+    · have hlt : (a.val.1 : ℝ) < (d.val.1 : ℝ) := by
         apply lt_of_le_of_ne hClo
         intro h
         exact hac (interiorDirection_eq_of_first_coordinate h)
@@ -92,7 +92,7 @@ private theorem threshold_rays_bracketed
           signedCocyclePath_north_le_east ω (P.plus d ω)
             hLawsC.2.2.1 hLawsC.2.2.2 u n
         _ = (γb n).1 := by simp [γb, γcPlus, hcb]
-    · have hlt : (d.1.1 : ℝ) < (b.1.1 : ℝ) := by
+    · have hlt : (d.val.1 : ℝ) < (b.val.1 : ℝ) := by
         apply lt_of_le_of_ne hCupper
         intro h
         exact hcb (interiorDirection_eq_of_first_coordinate h)
@@ -127,7 +127,7 @@ private theorem threshold_rays_bracketed
           recovering_signedCocyclePath_fst_le ω (P.minus d ω) (P.plus d ω)
             (P.cocycles_on_event ω hω d).2.1
             (P.cocycles_on_event ω hω d).2.2.2 (hWithin d) true u n
-    · have hlt : (a.1.1 : ℝ) < (d.1.1 : ℝ) := by
+    · have hlt : (a.val.1 : ℝ) < (d.val.1 : ℝ) := by
         apply lt_of_le_of_ne hClo
         intro h
         exact hac (interiorDirection_eq_of_first_coordinate h)
@@ -151,7 +151,7 @@ private theorem threshold_rays_bracketed
   have hUpperPlus (n : ℕ) : (γcPlus n).1 ≤ (γb n).1 := by
     by_cases hcb : d = b
     · simp [γb, γcPlus, hcb]
-    · have hlt : (d.1.1 : ℝ) < (b.1.1 : ℝ) := by
+    · have hlt : (d.val.1 : ℝ) < (b.val.1 : ℝ) := by
         apply lt_of_le_of_ne hCupper
         intro h
         exact hcb (interiorDirection_eq_of_first_coordinate h)
@@ -173,14 +173,15 @@ private theorem competition_bracket_multiple (μ : Measure ℝ) [IsProbabilityMe
     (P : DirectionIndexedBusemannProcess μ g)
     (ω : WeightEnvironment) (hω : ω ∈ P.event)
     (c : Lattice → Direction)
-    (hc : ∀ y : Lattice, 𝒰[g, c y] = {c y} ∧ (∀ (ζ : Direction) (plus : Bool), ζ.1.1 < (c y).1.1 →
+    (hc : ∀ y : Lattice, 𝒰[g, c y] = {c y} ∧ (∀ (ζ : Direction) (plus : Bool), ζ.val.1 <
+        (c y).val.1 →
         branchField P ζ plus ω (y + e₁) (y + e₂) < 0) ∧
-      (∀ (ζ : Direction) (plus : Bool), (c y).1.1 < ζ.1.1 →
+      (∀ (ζ : Direction) (plus : Bool), (c y).val.1 < ζ.val.1 →
         0 < branchField P ζ plus ω (y + e₁) (y + e₂)) ∧
       P.minus (c y) ω (y + e₁) (y + e₂) ≤ 0 ∧
       0 ≤ P.plus (c y) ω (y + e₁) (y + e₂))
     (hWithin : ∀ ξ : Direction, cocycleSoutheastLE (P.minus ξ ω) (P.plus ξ ω))
-    (hCross : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) →
+    (hCross : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) →
       cocycleSoutheastLE (P.plus ξ ω) (P.minus ζ ω))
     (hSelected : ∀ (ξ : Direction) (u : Lattice), (IsSemiInfiniteGeodesic ω u
           (selectedCocycleGeodesic (branchField P ξ false ω) false u) ∧
@@ -188,12 +189,13 @@ private theorem competition_bracket_multiple (μ : Measure ℝ) [IsProbabilityMe
       (IsSemiInfiniteGeodesic ω u (selectedCocycleGeodesic (branchField P ξ true ω) true u) ∧
         IsFaceDirected g ξ (selectedCocycleGeodesic (branchField P ξ true ω) true u)))
     (left right : Direction → Direction)
-    (hInterval : ∀ ξ : Direction, 𝒰[g, ξ] = {η | (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1})
+    (hInterval : ∀ ξ : Direction, 𝒰[g,
+        ξ] = {η | (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1})
     (u : Lattice) (a b : Direction)
-    (hab : (a.1.1 : ℝ) < (b.1.1 : ℝ))
-    (hsep : (right a).1.1 < (left b).1.1) :
+    (hab : (a.val.1 : ℝ) < (b.val.1 : ℝ))
+    (hsep : (right a).val.1 < (left b).val.1) :
     ∃ z, c z ∈ multipleGeodesicDirections ω g u ∧
-      (a.1.1 : ℝ) ≤ (c z).1.1 ∧ (c z).1.1 ≤ (b.1.1 : ℝ) := by
+      (a.val.1 : ℝ) ≤ (c z).val.1 ∧ (c z).val.1 ≤ (b.val.1 : ℝ) := by
   let γa : ℕ → Lattice := GeodesicGeometry.signedCocyclePath (P.minus a ω) false u
   let γb : ℕ → Lattice := GeodesicGeometry.signedCocyclePath (P.plus b ω) true u
   have hA : IsSemiInfiniteGeodesic ω u γa ∧ IsFaceDirected g a γa := by
@@ -260,16 +262,16 @@ private theorem competition_bracket_multiple (μ : Measure ℝ) [IsProbabilityMe
           exact hvalue
     exact diagonal_nonneg_of_signedCocyclePath_east (P.plus b ω) hLawsB.2.2.1 z hstep
   -- The threshold signs place its direction between the two bracket directions.
-  have hClo : (a.1.1 : ℝ) ≤ (c z).1.1 := by
+  have hClo : (a.val.1 : ℝ) ≤ (c z).val.1 := by
     by_contra h
-    have hlt : (c z).1.1 < a.1.1 := by exact_mod_cast (lt_of_not_ge h)
+    have hlt : (c z).val.1 < a.val.1 := by exact_mod_cast (lt_of_not_ge h)
     have hpos := hAbove a false hlt
     have hpos' : 0 < P.minus a ω (z + e₁) (z + e₂) := by
       simpa [branchField, busemannMinus] using hpos
     linarith
-  have hCupper : (c z).1.1 ≤ (b.1.1 : ℝ) := by
+  have hCupper : (c z).val.1 ≤ (b.val.1 : ℝ) := by
     by_contra h
-    have hlt : b.1.1 < (c z).1.1 := by exact_mod_cast (lt_of_not_ge h)
+    have hlt : b.val.1 < (c z).val.1 := by exact_mod_cast (lt_of_not_ge h)
     have hneg' := hBelow b true hlt
     have hneg'' : P.plus b ω (z + e₁) (z + e₂) < 0 := by
       simpa [branchField, busemannPlus] using hneg'
@@ -372,7 +374,7 @@ private theorem competition_bracket_multiple (μ : Measure ℝ) [IsProbabilityMe
 theorem competition_exceptional_directions
     (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2) (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     ∀ᵐ ω ∂weightLaw μ, ∀ u : Lattice,
       (multipleGeodesicDirections ω g u).Countable ∧ (multipleGeodesicDirections ω g u).Infinite ∧
       multipleGeodesicDirections ω g u ⊆ competitionDirection ω '' {z : Lattice | u ≤ z} := by
@@ -409,7 +411,7 @@ theorem competition_exceptional_directions
   have hOrderAt := hOrder ω hOrderMem
   have hWithin : ∀ ξ, cocycleSoutheastLE (P.minus ξ ω) (P.plus ξ ω) :=
     fun ξ => (hOrderAt ξ).1
-  have hCross : ∀ ξ ζ, (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) →
+  have hCross : ∀ ξ ζ, (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) →
       cocycleSoutheastLE (P.plus ξ ω) (P.minus ζ ω) :=
     fun ξ ζ hξζ => (hOrderAt ξ).2 ζ hξζ
   have hSelectedAt : ∀ (ξ : Direction) (u : Lattice),
@@ -425,8 +427,8 @@ theorem competition_exceptional_directions
     have h := hSelected ω hSelectedMem ξ u
     exact ⟨h.1, h.2.1⟩
   have hFaceInterval (ξ : Direction) :
-      𝒰[g, ξ] = {η | (left ξ).1.1 ≤ η.1.1 ∧
-        η.1.1 ≤ (right ξ).1.1} := (hFaces ξ).2.1
+      𝒰[g, ξ] = {η | (left ξ).val.1 ≤ η.val.1 ∧
+        η.val.1 ≤ (right ξ).val.1} := (hFaces ξ).2.1
   have hThresholdAt (y : Lattice) := hc y
   have hClassifySplit (ξ : Direction) (z : Lattice)
       (hsplit : HasInitialSplit ω g ξ z) : ξ = c z := by
@@ -477,11 +479,11 @@ theorem competition_exceptional_directions
     strictMono_nat_of_lt_succ fun n => (hidxStep n).1
   have hBracketStrict : StrictMono
       (fun n : ℕ =>
-        ((eastApproachSequence (idx n)).1.1 : ℝ)) :=
+        ((eastApproachSequence (idx n)).val.1 : ℝ)) :=
     strictMono_eastApproachSequence_fst.comp hidxStrict
   let a (i : ℕ) : Direction := eastApproachSequence (idx (2 * i))
   let b (i : ℕ) : Direction := eastApproachSequence (idx (2 * i + 1))
-  have hab (i : ℕ) : ((a i).1.1 : ℝ) < ((b i).1.1 : ℝ) := by
+  have hab (i : ℕ) : ((a i).val.1 : ℝ) < ((b i).val.1 : ℝ) := by
     have h := hBracketStrict (by omega : 2 * i < 2 * i + 1)
     simpa [a, b] using h
   have hbOutside (i : ℕ) : b i ∉ 𝒰[g, a i] := by
@@ -498,12 +500,12 @@ theorem competition_exceptional_directions
     apply hbOutside i
     change shapeGradient g (b i) = shapeGradient g (a i)
     exact (directionTilt_eq_iff_shapeGradient_eq g (b i) (a i)).mp hEq.symm
-  have hSeparation (i : ℕ) : (right (a i)).1.1 < (left (b i)).1.1 :=
+  have hSeparation (i : ℕ) : (right (a i)).val.1 < (left (b i)).val.1 :=
     (hTiltSeparation (a i) (b i)).mp
       ⟨hDirectionTiltOrder i, hDirectionTiltNe i⟩
   have hBracketRoot (i : ℕ) :
       ∃ z, c z ∈ multipleGeodesicDirections ω g u ∧
-        (a i).1.1 ≤ (c z).1.1 ∧ (c z).1.1 ≤ (b i).1.1 :=
+        (a i).val.1 ≤ (c z).val.1 ∧ (c z).val.1 ≤ (b i).val.1 :=
     competition_bracket_multiple μ g P ω hω c hc
       hWithin hCross hSelectedAt left right hFaceInterval u (a i) (b i)
       (hab i) (hSeparation i)
@@ -513,11 +515,11 @@ theorem competition_exceptional_directions
       rootDirection i ∈ multipleGeodesicDirections ω g u :=
     (Classical.choose_spec (hBracketRoot i)).1
   have hRootDirectionBounds (i : ℕ) :
-      ((a i).1.1 : ℝ) ≤ ((rootDirection i).1.1 : ℝ) ∧
-        ((rootDirection i).1.1 : ℝ) ≤ ((b i).1.1 : ℝ) :=
+      ((a i).val.1 : ℝ) ≤ ((rootDirection i).val.1 : ℝ) ∧
+        ((rootDirection i).val.1 : ℝ) ≤ ((b i).val.1 : ℝ) :=
     (Classical.choose_spec (hBracketRoot i)).2
   have hRootDirectionStrict : StrictMono
-      (fun i : ℕ => ((rootDirection i).1.1 : ℝ)) := by
+      (fun i : ℕ => ((rootDirection i).val.1 : ℝ)) := by
     intro i j hij
     have hMiddle : 2 * i + 1 < 2 * j := by omega
     have hBracketMiddle := hBracketStrict hMiddle
@@ -528,9 +530,9 @@ theorem competition_exceptional_directions
   -- The disjoint brackets force the selected root directions to be distinct.
   have hRootDirectionInjective : Function.Injective rootDirection := by
     intro i j hEq
-    have hcoordEq : ((rootDirection i).1.1 : ℝ) =
-        ((rootDirection j).1.1 : ℝ) :=
-      congrArg (fun ξ : Direction => (ξ.1.1 : ℝ)) hEq
+    have hcoordEq : ((rootDirection i).val.1 : ℝ) =
+        ((rootDirection j).val.1 : ℝ) :=
+      congrArg (fun ξ : Direction => (ξ.val.1 : ℝ)) hEq
     exact hRootDirectionStrict.injective hcoordEq
   have hInfinite : (multipleGeodesicDirections ω g u).Infinite :=
     Set.infinite_of_injective_forall_mem hRootDirectionInjective

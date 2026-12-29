@@ -43,10 +43,10 @@ private theorem direction_eq_fst (ξ η : InteriorDirection)
 
 private theorem endpoints_of_interval (F : Set InteriorDirection)
     (l r a b : InteriorDirection)
-    (hF : ∀ ζ, ζ ∈ F ↔ (l.val.1 : ℝ) ≤ (ζ.1.1 : ℝ) ∧ (ζ.1.1 : ℝ) ≤ (r.val.1 : ℝ))
+    (hF : ∀ ζ, ζ ∈ F ↔ (l.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) ∧ (ζ.val.1 : ℝ) ≤ (r.val.1 : ℝ))
     (ha : a ∈ F) (hb : b ∈ F)
-    (hMin : ∀ ζ ∈ F, (a.val.1 : ℝ) ≤ (ζ.1.1 : ℝ))
-    (hMax : ∀ ζ ∈ F, (ζ.1.1 : ℝ) ≤ (b.val.1 : ℝ)) : a = l ∧ b = r := by
+    (hMin : ∀ ζ ∈ F, (a.val.1 : ℝ) ≤ (ζ.val.1 : ℝ))
+    (hMax : ∀ ζ ∈ F, (ζ.val.1 : ℝ) ≤ (b.val.1 : ℝ)) : a = l ∧ b = r := by
   have hlr : (l.val.1 : ℝ) ≤ (r.val.1 : ℝ) := ((hF a).mp ha).1.trans ((hF a).mp ha).2
   have hl : l ∈ F := (hF l).mpr ⟨le_rfl, hlr⟩
   have hr : r ∈ F := (hF r).mpr ⟨hlr, le_rfl⟩
@@ -227,7 +227,7 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits (μ : 
           h.val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.val.1 < (hs
-          n).1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+          n).val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bplus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s → ∀ hs : ℕ →
         SupportTilt g, Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
@@ -268,13 +268,14 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits (μ : 
   obtain ⟨D, hDense, hDiff⟩ := exists_dense_differentiability_directions g hConc hHom
   obtain ⟨hL, hR, left, right, hExt, hInterval⟩ :=
     exists_native_extreme_tilts_and_face_endpoints μ hμ hmoment g hg
-  have hLR (ξ : InteriorDirection) : (left ξ).1.1 ≤ (right ξ).1.1 := by
+  have hLR (ξ : InteriorDirection) : (left ξ).val.1 ≤ (right ξ).val.1 := by
     have hs : ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) := Or.inl (hExt ξ).1
     exact ((hInterval ξ ξ).mp hs).1.trans ((hInterval ξ ξ).mp hs).2
   have hEndpoints (ξ : InteriorDirection) : left ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧ right ξ ∈
-    supportFacesUnion g (hL ξ) (hR ξ) ∧ ∀ η, η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔ (left ξ).1.1
-    ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).1.1 := ⟨(hInterval ξ (left ξ)).mpr ⟨le_rfl, hLR ξ⟩, (hInterval ξ
-    (right ξ)).mpr ⟨hLR ξ, le_rfl⟩, hInterval ξ⟩
+    supportFacesUnion g (hL ξ) (hR ξ) ∧ ∀ η, η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔ (left ξ).val.1
+    ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 :=
+    ⟨(hInterval ξ (left ξ)).mpr ⟨le_rfl, hLR ξ⟩, (hInterval ξ (right ξ)).mpr ⟨hLR ξ, le_rfl⟩,
+      hInterval ξ⟩
   have hGradVal (n : ℕ) (h : SupportTilt g) (hh : SupportsAt g (D n) h.val) :=
     supporting_tilt_eq_negative_fderiv g hConc hHom (D n) (hDiff n) h hh
   have hEqual (n : ℕ) : hL (D n) = hR (D n) := by
@@ -285,11 +286,11 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits (μ : 
     apply Subtype.ext
     exact (hGradVal n h hh).trans (hGradVal n (hL (D n)) (hExt (D n)).1).symm
   have hFace (n : ℕ) (η : InteriorDirection) : η ∈ supportFace g (hL (D n)) ↔
-        ((left (D n)).1.1 : ℝ) ≤ (η.val.1 : ℝ) ∧ (η.val.1 : ℝ) ≤ ((right (D n)).1.1 : ℝ) :=
+        ((left (D n)).val.1 : ℝ) ≤ (η.val.1 : ℝ) ∧ (η.val.1 : ℝ) ≤ ((right (D n)).val.1 : ℝ) :=
     mem_supportFace_iff_of_interval g _ _ _ _ (hEqual n) (hInterval (D n)) η
   have hContact (n : ℕ) : ∀ t : ℝ, t ∈ Set.Icc 0 1 → (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
         (hL (D n)).val.1 * t + (hL (D n)).val.2 * (1 - t) = 0 ↔
-      ((left (D n)).1.1 : ℝ) ≤ t ∧ t ≤ ((right (D n)).1.1 : ℝ)) :=
+      ((left (D n)).val.1 : ℝ) ≤ t ∧ t ≤ ((right (D n)).val.1 : ℝ)) :=
     contact_iff_of_supportFace_interval μ hmoment hNonconstant g hg _ _ _ (hFace n)
   rcases hNative with ⟨hProb, hMarginal, hStationary, hMeasM, hMeasP, hFuture, hInt,
     hMeans, hCMeas, hCProb, hCInv, hCoc, hRecovery, hWithin, hCross,
@@ -307,8 +308,8 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits (μ : 
   have hConf (n : ℕ) (b : Bool) : ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ, (∀ k, (d k).1 + (d k).2
       = k) → ∀ q : (k : ℕ) → LPPDifferentiability.Path x (d k), (∀ k, ∀ j : Fin ((d k).1 + (d
       k).2), F b (hL (D n)) ((q k).vertex j.castSucc) ((q k).vertex j.succ) s = processEnvironment
-      s ((q k).vertex j.castSucc)) → ∀ ε : ℝ, 0 < ε → ∀ᶠ k : ℕ in atTop, ((left (D n)).1.1 : ℝ) -
-      ε < ((d k).1 : ℝ) / (k : ℝ) ∧ ((d k).1 : ℝ) / (k : ℝ) < ((right (D n)).1.1 : ℝ) + ε := by
+      s ((q k).vertex j.castSucc)) → ∀ ε : ℝ, 0 < ε → ∀ᶠ k : ℕ in atTop, ((left (D n)).val.1 : ℝ) -
+      ε < ((d k).1 : ℝ) / (k : ℝ) ∧ ((d k).1 : ℝ) / (k : ℝ) < ((right (D n)).val.1 : ℝ) + ε := by
     have hc : isShiftCovariantCocycle P processShift (F b (hL (D n))) := by
       cases b
       · exact (hCM (hL (D n))).1
@@ -356,10 +357,7 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits (μ : 
       (∀ k : ℕ, B (γ k) (γ (k + 1)) = processEnvironment s (γ k)) ∧
       ∃ d : ℕ → ℕ × ℕ, (∀ k, (d k).1 + (d k).2 = k ∧ γ k = x + (((d k).1 : ℤ), ((d k).2 : ℤ))) ∧
         approachesFaceInterval d (left (D n)) (right (D n)) := by
-    apply ae_all_iff.mpr
-    intro n
-    apply ae_all_iff.mpr
-    intro sign
+    refine ae_all_iff.mpr fun n => ae_all_iff.mpr fun sign => ?_
     filter_upwards [hCAE, hConf n sign] with s hs hconf
     intro x
     have haM : isAdditive (fun a b => Bminus (hL (D n)) a b s) :=

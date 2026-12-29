@@ -44,7 +44,7 @@ theorem int_free_connect_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_int_pair_tail :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -120,7 +120,7 @@ theorem int_free_connect_of_inputs
     rw [mul_comm K q] at hh
     have hh' := (div_le_iff₀ hK₀).2 hh
     simpa only [one_mul, one_pow, div_mul_eq_mul_div, mul_one] using hh'
-  have hb : |b| + q / w ≤ μ.1 (pt2 0 1) :=
+  have hb : |b| + q / w ≤ μ.val (pt2 0 1) :=
     intCaps_abs_secant_add_le μ hn₀ hw heq
   let T := 2 * C * a ^ (1 / 10 : ℝ) * v ^ 2
   have hcore (back : Bool) :

@@ -70,12 +70,12 @@ theorem formal_derivative_horizontal_balance (hs : 2 ≤ s)
     (F.polynomial_grade_adjoint_eq b w hF hs 1 P hP (rational i))
   simp only [coefficients_map, LinearMap.restrictScalars_apply] at hY hAd
   have herr := hV 1 _ (hsystem i α)
-  simp only [map_sub, map_add, Finsupp.sub_apply, Finsupp.add_apply] at herr
+  simp only [map_sub, map_add, sub_apply, add_apply] at herr
   rw [hY, hAd] at herr
   have hS := F.realGradeProjection_mem_of_mem_sup_next b w hF V hV 1 _ (hsmall i α)
   have hR := F.realGradeProjection_mem_of_mem_sup_next b w hF V hV 1 _ (hrational i α)
   have h := V.add_mem herr (V.add_mem hS hR)
-  simp only [map_sub, Finsupp.sub_apply, coefficients_map, LinearMap.restrictScalars_apply]
+  simp only [map_sub, sub_apply, coefficients_map, LinearMap.restrictScalars_apply]
   convert h using 1
   abel
 
@@ -99,7 +99,7 @@ theorem formal_extra_horizontal_equation (hs : 2 ≤ s)
     hsystem hsmall hrational i α
   have h := (V ⊔ (F.realLayer (j + 1)).toSubmodule).sub_mem (hextra i α) (Submodule.mem_sup_left
     hbalance)
-  simp only [map_sub, Finsupp.sub_apply] at h ⊢
+  simp only [map_sub, sub_apply] at h ⊢
   convert h using 1
   abel
 
@@ -128,8 +128,8 @@ theorem formal_lift_nonhorizontal_remainder
       simpa only [Finsupp.single_eq_same] using hk
     · rw [Finsupp.single_eq_of_ne hα, map_zero]
   have h := (V ⊔ (F.realLayer (j + 1)).toSubmodule).sub_mem (hX α) (hproj _ (hX α))
-  simp only [map_sub, Finsupp.sub_apply, hkα] at h
-  simp only [map_sub, Finsupp.sub_apply, coefficients_map, LinearMap.restrictScalars_apply]
+  simp only [map_sub, sub_apply, hkα] at h
+  simp only [map_sub, sub_apply, coefficients_map, LinearMap.restrictScalars_apply]
   convert h using 1
   abel
 

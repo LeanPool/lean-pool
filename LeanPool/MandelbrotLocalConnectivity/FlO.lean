@@ -45,11 +45,11 @@ theorem cov_of_proper {A B : Set ℂ} {F : ℂ → ℂ} (hA : IsOpen A) (hB : Is
       ⟨hcont, fun M hM =>
         by
         have h1 :=
-          hp _ (hM.image continuous_subtypeVal) (by rintro _ ⟨y, -, rfl⟩; exact y.2)
+          hp _ (hM.image continuous_subtypeVal) (by rintro _ ⟨y, -, rfl⟩; exact y.property)
         rw [Topology.IsInducing.subtypeVal.isCompact_iff]
         convert h1 using 1
         ext z; constructor
-        · rintro ⟨x, hx, rfl⟩; exact ⟨x.2, _, hx, rfl⟩
+        · rintro ⟨x, hx, rfl⟩; exact ⟨x.property, _, hx, rfl⟩
         · rintro ⟨hz, y, hy, e⟩; refine ⟨⟨z, hz⟩, ?_, rfl⟩;
           rwa [mem_preimage,
             show MapsTo.restrict F A B hm ⟨z, hz⟩ = y from Subtype.ext e.symm]⟩
@@ -58,7 +58,7 @@ theorem cov_of_proper {A B : Set ℂ} {F : ℂ → ℂ} (hA : IsOpen A) (hB : Is
       (hprop.isClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn (fun y _ => ?_)
         ((isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.1 ?_).mono (subset_univ _)))
   · -- the fibers are finite
-    have h1 := hp {(y : ℂ)} isCompact_singleton (singleton_subset_iff.2 y.2)
+    have h1 := hp {(y : ℂ)} isCompact_singleton (singleton_subset_iff.2 y.property)
     choose! V v1 v2 v3 v4 using fun z (hz : z ∈ A) => inj_near hA hF hz (hd z hz)
     obtain ⟨t, t1, t2⟩ :=
       h1.elim_nhds_subcover V fun z hz => (v1 z hz.1).mem_nhds (v2 z hz.1)
@@ -73,9 +73,9 @@ theorem cov_of_proper {A B : Set ℂ} {F : ℂ → ℂ} (hA : IsOpen A) (hB : Is
             v4 x (t1 x hx).1 ha.2 hb.2 ((ha.1.2 : F a = y).trans (hb.1.2 : F b = y).symm)
       · obtain ⟨x, hx, hzx⟩ := mem_iUnion₂.1 (t2 hz); exact mem_biUnion hx ⟨hz, hzx⟩
     refine Finite.of_finite_image (h2.subset ?_) Subtype.val_injective.injOn
-    rintro _ ⟨x, hx, rfl⟩; exact ⟨x.2, congrArg Subtype.val (mem_singleton_iff.1 hx)⟩
+    rintro _ ⟨x, hx, rfl⟩; exact ⟨x.property, congrArg Subtype.val (mem_singleton_iff.1 hx)⟩
   · refine isLocalHomeomorph_iff_isOpenEmbedding_restrict.2 fun x => ?_
-    obtain ⟨V, v1, v2, v3, v4⟩ := inj_near hA hF x.2 (hd x x.2)
+    obtain ⟨V, v1, v2, v3, v4⟩ := inj_near hA hF x.property (hd x x.property)
     refine
       ⟨Subtype.val ⁻¹' V, (v1.preimage continuous_subtypeVal).mem_nhds v2,
         .of_continuous_injective_isOpenMap (hcont.comp continuous_subtypeVal) ?_
@@ -89,7 +89,7 @@ theorem cov_of_proper {A B : Set ℂ} {F : ℂ → ℂ} (hA : IsOpen A) (hB : Is
           (v4.mono inter_subset_right)
       convert h1.preimage (continuous_subtypeVal (p := (· ∈ B))) using 1
       ext w; constructor
-      · rintro ⟨a, ha, rfl⟩; exact ⟨a.1.1, ⟨ha, a.2⟩, rfl⟩
+      · rintro ⟨a, ha, rfl⟩; exact ⟨a.val.val, ⟨ha, a.property⟩, rfl⟩
       · rintro ⟨a, ⟨ha, ha'⟩, e⟩; exact ⟨⟨⟨a, v3 ha'⟩, ha'⟩, ha, Subtype.ext e⟩
 
 /-! ## The strip chart -/
@@ -307,14 +307,15 @@ theorem lift_proper {A : Set ℂ} (hA : IsCompact A) (hAD : A ⊆ D) : IsCompact
   -- `A` is below some height
   have : Nonempty (Ioo 0 h) := ⟨⟨h / 2, by constructor <;> linarith⟩⟩
   obtain ⟨⟨b, hb0, hb⟩, hbA⟩ := hA.elim_directed_cover (fun t : Ioo 0 h => K' ∪ E '' S t)
-      (fun t => ann_open H.F.e_ac t.2.1 t.2.2.le) (fun y hy => by
+      (fun t => ann_open H.F.e_ac t.property.1 t.property.2.le) (fun y hy => by
       by_cases h1 : y ∈ K'
       · exact mem_iUnion.2 ⟨⟨h / 2, by constructor <;> linarith⟩, .inl h1⟩
       · obtain ⟨z, hz, rfl⟩ := H.F.e_onto' (hAD hy) h1
         refine mem_iUnion.2 ⟨⟨(z.im + h) / 2, by constructor <;> linarith [hz.1, hz.2]⟩, .inr ⟨z,
             ⟨hz.1, ?_⟩, rfl⟩⟩
         change z.im < (z.im + h) / 2; linarith [hz.2])
-    (fun a b => ⟨⟨max a b, lt_max_of_lt_left a.2.1, max_lt a.2.2 b.2.2⟩, union_subset_union_right
+    (fun a b => ⟨⟨max a b, lt_max_of_lt_left a.property.1, max_lt a.property.2 b.property.2⟩,
+        union_subset_union_right
         _ (image_mono (S_mono (le_max_left _ _))), union_subset_union_right _ (image_mono (S_mono
         (le_max_right _ _)))⟩)
   obtain ⟨m, m1, m2⟩ := H.inv_low r1 r3 r4 (e := h₁ / 2) (by linarith) (by linarith)

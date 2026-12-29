@@ -87,9 +87,9 @@ theorem ch_bridge_compact_wall_clearance_ae (T : ℝ≥0) (hT : (0 : ℝ) < T)
         have hr := hj.le.trans ((hηK t ht).trans (min_le_right _ _))
         change _ ≤ dist t t₀ at hl
         change _ ≤ dist t t₁ at hr
-        simp only [t₀, Subtype.dist_eq, Real.dist_eq, sub_zero, abs_of_nonneg t.2.1] at hl
+        simp only [t₀, Subtype.dist_eq, Real.dist_eq, sub_zero, abs_of_nonneg t.property.1] at hl
         simp only [t₁, Subtype.dist_eq, Real.dist_eq,
-          abs_of_nonpos (sub_nonpos.mpr t.2.2)] at hr
+          abs_of_nonpos (sub_nonpos.mpr t.property.2)] at hr
         exact ⟨ht.1.1, hl, by linarith⟩
       obtain ⟨δ, hδ, hδD⟩ := hp j (fun t ht => ha t ht.1)
       refine ⟨min δ (min (q ⟨0, le_rfl, hT.le⟩ / 2) (q ⟨T, hT.le, le_rfl⟩ / 2)),

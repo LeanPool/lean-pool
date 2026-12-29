@@ -32,7 +32,7 @@ include cont fin
 
 open scoped Classical in
 private lemma hum :
-    ∃ H : Hum K, ∀ g : a.den, glow (H.val a g.1) = χ g := by
+    ∃ H : Hum K, ∀ g : a.den, glow (H.val a g.val) = χ g := by
   have ev : ∀ᶠ g in 𝓝 1, χ g = 1 := by
     filter_upwards [(cont.tendsto 1).eventually
       ((fin.sdiff (t:={1})).isClosed.isOpen_compl.eventually_mem (by simp))]

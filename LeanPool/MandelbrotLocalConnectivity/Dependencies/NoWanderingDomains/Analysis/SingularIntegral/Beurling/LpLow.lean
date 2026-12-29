@@ -233,6 +233,7 @@ lemma hasWeakType_czOperator_beurling_one {r : ℝ} (hr : 0 < r) :
     HasWeakType (czOperator beurlingKernel r) 1 1 volume volume (calderonZygmundWeakTypeBound 4)
         := by
   intro f hf
+  replace hf : MemLp f 1 volume := (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 hf
   refine ⟨aestronglyMeasurable_czOperator_beurling' hf.aestronglyMeasurable, ?_⟩
   -- Carleson weak-(1,1) on `BoundedFiniteSupport`.
   have hBWT : HasBoundedWeakType (czOperator beurlingKernel r) 1 1 volume volume
@@ -288,7 +289,7 @@ lemma hasWeakType_czOperator_beurling_one {r : ℝ} (hr : 0 < r) :
   have hgBFS : ∀ k, BoundedFiniteSupport (⇑(g k)) volume := by
     intro k
     refine ⟨(g k).memLp_top volume, ?_⟩
-    exact (g k).measure_support_lt_top_of_memLp (hgmem k) one_ne_zero ENNReal.one_ne_top
+    exact (g k).measure_support_lt_top_of_memLp (hgmem k) ENNReal.one_ne_top
   -- `‖f - gₖ‖₁ → 0`.
   have htend0 : Tendsto (fun k => eLpNorm (f - ⇑(g k)) 1 volume) atTop (𝓝 0) := by
     have hinv0 : Tendsto (fun k : ℕ => (((k : ℝ≥0∞) + 1))⁻¹) atTop (𝓝 0) := by
@@ -397,6 +398,7 @@ lemma hasWeakType_czOperator_beurling_one {r : ℝ} (hr : 0 < r) :
 lemma hasStrongType_czOperator_beurling_two {r : ℝ} (hr : 0 < r) :
     HasStrongType (czOperator beurlingKernel r) 2 2 volume volume (simpleNontangentialBound 4) := by
   intro f hf
+  replace hf : MemLp f 2 volume := (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hf
   exact ⟨aestronglyMeasurable_czOperator_beurling hf, eLpNorm_czOperator_beurling_L2 hr hf⟩
 
 /-- The truncated Beurling operator is subadditive (in fact linear) on the
@@ -502,7 +504,7 @@ lemma eLpNorm_czOperator_beurling_Lp {p : ℝ≥0∞} (hp1 : 1 < p) (hp2 : p < 2
         4) 1 t) :=
     exists_hasStrongType_real_interpolation hp0' hp1' hq0q1 hA ht hC₁ hC₂ hp hp
       hmeas hsub hweak₁ hweak₂
-  have hbound := (hST f hf).2
+  have hbound := (hST f hf.eLpNorm_lt_top).2
   -- match the constant with `beurlingTruncLpConst p`
   rw [beurlingTruncLpConst]
   exact hbound
@@ -644,8 +646,9 @@ private lemma exists_eLpNorm_simpleNontangential_beurling_boundedFiniteSupport
       exact lt_of_le_of_lt (htrunc hr hgLp)
         (ENNReal.mul_lt_top ENNReal.coe_lt_top hgLp.eLpNorm_lt_top)
     -- Strong-type bounds for the maximal functions.
-    have hgmf_g := (hgmf g (by rw [hpnn_coe]; exact hgLp)).2
-    have hgmf_czg := (hgmf (czOperator beurlingKernel r g) (by rw [hpnn_coe]; exact hczLp)).2
+    have hgmf_g := (hgmf g (by rw [hpnn_coe]; exact hgLp.eLpNorm_lt_top)).2
+    have hgmf_czg := (hgmf (czOperator beurlingKernel r g)
+        (by rw [hpnn_coe]; exact hczLp.eLpNorm_lt_top)).2
     rw [hpnn_coe] at hgmf_g hgmf_czg
     -- Measurability for `eLpNorm_add_le`.
     have hm_czg : AEStronglyMeasurable

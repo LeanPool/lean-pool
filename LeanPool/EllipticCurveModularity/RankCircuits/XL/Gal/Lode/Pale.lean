@@ -72,7 +72,7 @@ lemma align_rat {a : ℚ_[q]} (ha : a ≠ 0) :
     ∃ d : ℚ, d ≠ 0 ∧ (∀ l : Nat.Primes, 3 ≤ l.val → ‖(d : QL l)‖ = 1) ∧
       ∀ x : QL q, x^2 = algebraMap _ _ a / d → ∀ g ∈ inertia q, g x = x := by
   let D := (q.val : ℚ)^a.valuation
-  have hD : D ≠ 0 := zpow_ne_zero _ (Nat.cast_ne_zero.mpr q.2.ne_zero)
+  have hD : D ≠ 0 := zpow_ne_zero _ (Nat.cast_ne_zero.mpr q.property.ne_zero)
   have odd (l : Nat.Primes) (hl : 3 ≤ l.val) : ‖(D : QL l)‖ = 1 := by
     unfold D
     rw [Rat.cast_zpow,Rat.cast_natCast,norm_zpow,
@@ -130,7 +130,7 @@ instance twist_law : Twist where
       rintro rfl; rw [Rat.cast_zero] at hd; exact sp.ne (sq_eq_zero_iff.mp hd)
     refine ⟨W,d,hn,?_,sp.adequate,fun y hy => sp.rule' (hy.trans hd.symm)⟩
     intro l hl
-    rcases l.2.two_le.eq_or_lt with e|e
+    rcases l.property.two_le.eq_or_lt with e|e
     · rwa [show l = q from Subtype.ext e.symm]
     · exact odd_mild e hl (sw _ e)
 

@@ -474,7 +474,7 @@ lemma var_le_of_lip {c : unitInterval → ℍ} {K : ℝ}
         ((Subtype.val_monotone _).monotoneOn _) (mem_univ 0) (mem_univ 1)
     rw [h4, ← (show univ ∩ Icc (0 : unitInterval) 1 = univ from by
       ext x;
-        simp only [univ_inter, mem_Icc, mem_univ, iff_true]; exact ⟨x.2.1, x.2.2⟩),
+        simp only [univ_inter, mem_Icc, mem_univ, iff_true]; exact ⟨x.property.1, x.property.2⟩),
       h5]
     simp
   have h6 : ENNReal.ofNNReal ⟨K, hK⟩ = ENNReal.ofReal K :=
@@ -530,7 +530,7 @@ lemma var_trans {x y z : ℍ} (γ : Path x y) (γ' : Path y z) :
       have ht' : (t : ℝ) ≤ 1 / 2 := ht
       rw [Path.trans_apply, dite_eq_left ht', Function.comp_apply]
       congr 1
-      exact (projIcc_of_mem zero_le_one ⟨by linarith [t.2.1], by linarith⟩).symm
+      exact (projIcc_of_mem zero_le_one ⟨by linarith [t.property.1], by linarith⟩).symm
     rw [eVariationOn.congr h2]
     refine eVariationOn.comp_le_of_monotoneOn _ φ (fun a _ b _ hab => ?_) (mapsTo_univ _ _)
     exact
@@ -546,14 +546,14 @@ lemma var_trans {x y z : ℍ} (γ : Path x y) (γ' : Path y z) :
       split_ifs with h3
       · have : (t : ℝ) = 1 / 2 := le_antisymm h3 ht'
         have e1 :
-          (⟨2 * (t : ℝ), (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨t.2.1, h3⟩⟩ :
+          (⟨2 * (t : ℝ), (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨t.property.1, h3⟩⟩ :
               unitInterval) =
             1 :=
           by ext; simp [this]
         have e2 : φ t = 0 := by ext; simp only [φ, this]; norm_num [projIcc]
         rw [e1, e2, γ.target, γ'.source]
       · congr 1
-        exact (projIcc_of_mem zero_le_one ⟨by linarith, by linarith [t.2.2]⟩).symm
+        exact (projIcc_of_mem zero_le_one ⟨by linarith, by linarith [t.property.2]⟩).symm
     rw [eVariationOn.congr h2]
     refine eVariationOn.comp_le_of_monotoneOn _ φ (fun a _ b _ hab => ?_) (mapsTo_univ _ _)
     exact
@@ -576,22 +576,22 @@ lemma Ang.trans {x y z : ℍ} {γ : Path x y} {γ' : Path y z} {g : ℍ → ℂ}
     Ang (g ∘ (γ.trans γ')) (M + M') := by
   intro θ h1 h2
   set φ : unitInterval → unitInterval := fun t =>
-    ⟨t / 2, by linarith [t.2.1], by linarith [t.2.2]⟩ with hφ
+    ⟨t / 2, by linarith [t.property.1], by linarith [t.property.2]⟩ with hφ
   set ψ : unitInterval → unitInterval := fun t =>
-    ⟨(1 + t) / 2, by linarith [t.2.1], by linarith [t.2.2]⟩ with hψ
+    ⟨(1 + t) / 2, by linarith [t.property.1], by linarith [t.property.2]⟩ with hψ
   have e1 : ∀ t, (γ.trans γ') (φ t) = γ t := fun t =>
     by
-    rw [Path.trans_apply, dite_eq_left (by simp only [φ]; linarith [t.2.2])]
+    rw [Path.trans_apply, dite_eq_left (by simp only [φ]; linarith [t.property.2])]
     congr 1; ext; simp only [φ]; ring
   have e2 : ∀ t, (γ.trans γ') (ψ t) = γ' t := fun t =>
     by
     rw [Path.trans_apply]
     split_ifs with h
-    · have h0 : (t : ℝ) = 0 := le_antisymm (by simp only [ψ] at h; linarith) t.2.1
+    · have h0 : (t : ℝ) = 0 := le_antisymm (by simp only [ψ] at h; linarith) t.property.1
       have h0' : t = 0 := Subtype.ext h0
       subst h0'
       have h3 :
-        (⟨2 * (ψ 0 : ℝ), (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨(ψ 0).2.1, h⟩⟩ :
+        (⟨2 * (ψ 0 : ℝ), (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨(ψ 0).property.1, h⟩⟩ :
             unitInterval) =
           1 :=
         by ext; simp [ψ]
@@ -613,9 +613,9 @@ lemma Ang.trans {x y z : ℍ} {γ : Path x y} {γ' : Path y z} {g : ℍ → ℂ}
   have hh : ∀ s, (∃ t, φ t = s) ∨ ∃ t, ψ t = s := fun s =>
     by
     rcases le_total (s : ℝ) (1 / 2) with h | h
-    · exact Or.inl ⟨⟨2 * s, by linarith [s.2.1], by linarith⟩, by ext; simp only [φ]; ring⟩
+    · exact Or.inl ⟨⟨2 * s, by linarith [s.property.1], by linarith⟩, by ext; simp only [φ]; ring⟩
     · exact
-        Or.inr ⟨⟨2 * s - 1, by linarith, by linarith [s.2.2]⟩, by ext; simp only [ψ]; ring⟩
+        Or.inr ⟨⟨2 * s - 1, by linarith, by linarith [s.property.2]⟩, by ext; simp only [ψ]; ring⟩
   simp only [Function.comp_apply] at a1 a2
   intro s t
   rcases hh s with ⟨s, rfl⟩ | ⟨s, rfl⟩ <;> rcases hh t with ⟨t, rfl⟩ | ⟨t, rfl⟩
@@ -698,7 +698,7 @@ lemma ang_of_var {c : unitInterval → ℍ} (hc : Continuous c) {ℓ : ℝ} (h�
       by
       have a1 : 0 ≤ min (j / N : ℝ) 1 := le_min (by positivity) zero_le_one
       have a2 := min_le_right (j / N : ℝ) 1
-      constructor <;> nlinarith [s.2.1, t.2.2, mul_nonneg a1 (sub_nonneg.2 hst')]
+      constructor <;> nlinarith [s.property.1, t.property.2, mul_nonneg a1 (sub_nonneg.2 hst')]
     have huv : ∀ j, (u j : ℝ) = s + min (j / N : ℝ) 1 * (t - s) := fun j => by
       rw [hu]
       simp only; rw [projIcc_of_mem _ (hmem j)]
@@ -726,7 +726,7 @@ lemma ang_of_var {c : unitInterval → ℍ} (hc : Continuous c) {ℓ : ℝ} (h�
         rw [this, abs_of_pos (by positivity)]
       have e2 : |(t - s : ℝ)| ≤ 1 := by
         rw [abs_of_nonneg (by linarith)]
-        linarith [s.2.1, t.2.2]
+        linarith [s.property.1, t.property.2]
       have e3 : 1 / (N : ℝ) < min δ₁ δ₂ := by
         rw [div_lt_iff₀ hN0]; rw [div_lt_iff₀ hm] at hN; linarith
       calc
@@ -980,8 +980,8 @@ lemma exists_geodesic (x y : ℍ) :
   change dist x (gray x hen (t * d)) + dist (gray x hen (t * d)) y ≤ d
   have h1 := hcd 0 t; have h2 := hcd t 1
   rw [zero_mul, hc0] at h1; rw [one_mul, hc1] at h2
-  rw [zero_sub, abs_neg, abs_of_nonneg t.2.1] at h1
-  rw [abs_sub_comm, abs_of_nonneg (by linarith [t.2.2])] at h2
+  rw [zero_sub, abs_neg, abs_of_nonneg t.property.1] at h1
+  rw [abs_sub_comm, abs_of_nonneg (by linarith [t.property.2])] at h2
   linarith
 
 /-! ## Vertical and horizontal paths -/
@@ -1022,7 +1022,7 @@ lemma exists_vertical (x : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     apply le_of_eq; rw [← abs_neg]; congr 1; ring
   · change (pt x (g t)).re = x ∧ min a b ≤ (pt x (g t)).im ∧ (pt x (g t)).im ≤ max a b
     rw [pt_re (hg0 _), pt_im (hg0 _)]
-    have h0 := t.2.1; have h1 := t.2.2
+    have h0 := t.property.1; have h1 := t.property.2
     have hm : 0 < min a b := lt_min ha hb
     refine ⟨rfl, ?_, ?_⟩
     · rw [← Real.log_le_iff_le_exp hm]
@@ -1377,7 +1377,7 @@ theorem one_index (hS : Schottky) : ∃ C : ℝ, 0 < C ∧ ∀ (J : ℍ → ℍ)
     rcases ht.eq_or_lt with rfl | ht
     · -- a limit from the right
       by_contra! hlt
-      have h1 : t₀ < 1 := lt_of_le_of_ne t₀.2.2 fun h => by
+      have h1 : t₀ < 1 := lt_of_le_of_ne t₀.property.2 fun h => by
         rw [h] at hlt; rw [hu, dist_self] at hlt; linarith
       have h2 : ∀ᶠ t in 𝓝[>] t₀, Λ - 1 < dist (J (c t)) u := nhdsWithin_le_nhds
           (hcont.continuousAt.eventually_const_lt hlt)
@@ -1447,7 +1447,8 @@ theorem one_index (hS : Schottky) : ∃ C : ℝ, 0 < C ∧ ∀ (J : ℍ → ℍ)
   have hconn : IsPreconnected ((fun t => J (c t)) '' Icc t₀ 1) :=
     isPreconnected_Icc.image _ (hJ.upc.comp hc).continuousOn
   have hsum := dist_le_sum_radii hconn S (fun s => J (c s)) R (fun s _ => hR0 s) hcov
-    (mem_image_of_mem _ (left_mem_Icc.2 t₀.2.2)) (mem_image_of_mem _ (right_mem_Icc.2 t₀.2.2))
+    (mem_image_of_mem _ (left_mem_Icc.2 t₀.property.2)) (mem_image_of_mem _
+        (right_mem_Icc.2 t₀.property.2))
   -- multiplicity
   have hmult : ∀ x, ∀ T ⊆ S, (∀ s ∈ T, x ∈ A s) → T.card ≤ M := by
     intro x T hT hx
@@ -2302,7 +2303,7 @@ theorem IsPair.exists_end {i : ℤ} {φ ϑ : ℝ} (h : Y.IsPair i φ ϑ) : ∃ u
       eq_of_locInj (A := Ioi (0 : ℝ)) (q := Y.p i) (F := fun x => G x) (G := fun x =>
         Y.Φ i (pt φ x)) (g1.comp continuous_subtypeVal)
         ((Y.Φ_cont i).comp (continuousOn_iff_continuous_domRestrict.1 (continuousOn_pt φ)))
-        (fun x => by rw [g3 _ x.2, Y.Φ_p]) (fun a => Y.locInj_p i _) (a :=
+        (fun x => by rw [g3 _ x.property, Y.Φ_p]) (fun a => Y.locInj_p i _) (a :=
         ⟨1, mem_Ioi.2 one_pos⟩) g2 ⟨x, hx⟩
   have h4 : Tendsto (fun s : ℝ => Y.Φ i (pt φ s)) (𝓝[>] 0) (𝓝 (G 0)) :=
     ((g1.tendsto 0).mono_left nhdsWithin_le_nhds).congr'
@@ -3064,7 +3065,7 @@ lemma exists_sub {a b : ℍ} (c : Path a b) (t t' : unitInterval) :
     have hm : ∀ s : unitInterval, (t : ℝ) + s * (t' - t) ∈ Icc (0 : ℝ) 1 := fun s =>
       by
       have h1 : (t : ℝ) ≤ t' := htt
-      have := t.2.1; have := t'.2.2; have := s.2.1; have := s.2.2
+      have := t.property.1; have := t'.property.2; have := s.property.1; have := s.property.2
       constructor <;> nlinarith
     set φ : unitInterval → unitInterval := fun s => ⟨t + s * (t' - t), hm s⟩ with hφ
     have hφc : Continuous φ := by fun_prop

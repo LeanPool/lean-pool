@@ -42,10 +42,10 @@ theorem realificationSubgroupHom_injective (K : LieSubalgebra ℚ L) :
 theorem realificationSubgroupHom_surjective (K : LieSubalgebra ℚ L) :
     Function.Surjective (realificationSubgroupHom (hnil := hnil) K) := by
   intro g
-  have hg : g.1 ∈ (realificationMap
+  have hg : g.val ∈ (realificationMap
       (hnil := lie_subalgebra_lowerCentralSeries_eq_bot hnil K) (hM := hnil) K.incl).range := by
     rw [realificationMap_incl_range]
-    exact g.2
+    exact g.property
   obtain ⟨x, hx⟩ := hg
   exact ⟨x, Subtype.ext hx⟩
 

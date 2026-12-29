@@ -78,7 +78,7 @@ lemma ends (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U)
           (h ▸ (⟨(b, t), hb, rfl⟩ : t ∈ Prod.snd '' (H ⁻¹' (Subtype.val ⁻¹' frontier N))) :
             t ∈ (∅ : Set _))⟩
     · obtain ⟨t₀, -, ht₀⟩ := h4.exists_isMinOn h continuous_subtypeVal.continuousOn
-      exact ⟨t₀, t₀.2.1, fun t ht b hb => absurd (ht₀ ⟨(b, t), hb, rfl⟩) (not_le.2 ht)⟩
+      exact ⟨t₀, t₀.property.1, fun t ht b hb => absurd (ht₀ ⟨(b, t), hb, rfl⟩) (not_le.2 ht)⟩
   obtain ⟨δ, hδ, h6⟩ := h5
   refine ⟨δ, hδ, fun b t ht => (hNO ?_).1⟩
   obtain ⟨δ', hδ', h7⟩ := h0 _ isOpen_interior hFN
@@ -89,7 +89,7 @@ lemma ends (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U)
     have : Subtype.val '' P = Ioo 0 (min 1 δ) :=
       by
       ext x; constructor
-      · rintro ⟨x, hx, rfl⟩; exact ⟨x.2.1, lt_min x.2.2 hx⟩
+      · rintro ⟨x, hx, rfl⟩; exact ⟨x.property.1, lt_min x.property.2 hx⟩
       · exact fun hx =>
           ⟨⟨x, hx.1, hx.2.trans_le (min_le_left _ _)⟩, hx.2.trans_le (min_le_right _ _),
             rfl⟩
@@ -99,7 +99,7 @@ lemma ends (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U)
       (continuous_subtypeVal.comp hH.continuous).continuousOn
   by_contra hb
   let u : Ioo (0 : ℝ) 1 :=
-    ⟨min t (δ' / 2), lt_min t.2.1 (by positivity), (min_le_left _ _).trans_lt t.2.2⟩
+    ⟨min t (δ' / 2), lt_min t.property.1 (by positivity), (min_le_left _ _).trans_lt t.property.2⟩
   obtain ⟨x, ⟨⟨b', t'⟩, ⟨-, h9⟩, rfl⟩, h10⟩ :=
     meet (s := N) h8
       ⟨_, ⟨(a, u), ⟨trivial, (min_le_left _ _).trans_lt ht⟩, rfl⟩,
@@ -123,25 +123,25 @@ lemma ends' (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U)
 
 /-- an open path as a path in `U \ F` -/
 def res (γ : ℝ → ℂ) (h : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ U \ F) (t : Ioo (0 : ℝ) 1) : ↥(U \ F) :=
-  ⟨γ t, h t t.2⟩
+  ⟨γ t, h t t.property⟩
 
 variable {γ δ : ℝ → ℂ} {h : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ U \ F}
   {h' : ∀ t ∈ Ioo (0 : ℝ) 1, δ t ∈ U \ F}
 
 lemma at0 (hγ : OPath F γ) : At F fun t => (res γ h t : ℂ) := fun O hO hFO => by
   obtain ⟨d, h1, h2⟩ := hγ.src O hO hFO
-  exact ⟨d, h1, fun t ht => h2 t t.2 ht⟩
+  exact ⟨d, h1, fun t ht => h2 t t.property ht⟩
 
 lemma at1 (hγ : OPath F γ) : At F fun t => (res γ h (rev t) : ℂ) := fun O hO hFO => by
   obtain ⟨d, h1, h2⟩ := hγ.tgt O hO hFO
-  exact ⟨d, h1, fun t ht => h2 _ (rev t).2 (by change 1 - (1 - (t : ℝ)) < d; linarith)⟩
+  exact ⟨d, h1, fun t ht => h2 _ (rev t).property (by change 1 - (1 - (t : ℝ)) < d; linarith)⟩
 
 lemma res_proper (hγ : OPath F γ) : IsProperMap (res γ h) :=
   by
   rw [isProperMap_iff_isCompact_preimage]
   refine ⟨(hγ.cont.domRestrict).subtype_mk _, fun K hK => ?_⟩
   have hc := hK.image continuous_subtypeVal
-  have hFK : F ⊆ (Subtype.val '' K)ᶜ := by rintro x hx ⟨y, -, rfl⟩; exact y.2.2 hx
+  have hFK : F ⊆ (Subtype.val '' K)ᶜ := by rintro x hx ⟨y, -, rfl⟩; exact y.property.2 hx
   obtain ⟨a, ha, h1⟩ := hγ.src _ hc.isClosed.isOpen_compl hFK
   obtain ⟨b, hb, h2⟩ := hγ.tgt _ hc.isClosed.isOpen_compl hFK
   have h3 : IsCompact {t : Ioo (0 : ℝ) 1 | a ≤ (t : ℝ) ∧ (t : ℝ) ≤ 1 - b} :=
@@ -154,8 +154,8 @@ lemma res_proper (hγ : OPath F γ) : IsProperMap (res γ h) :=
   refine
     h3.of_isClosed_subset (hK.isClosed.preimage ((hγ.cont.domRestrict).subtype_mk _))
       fun t ht => ⟨?_, ?_⟩
-  · by_contra h4; exact h1 t t.2 (not_le.1 h4) ⟨_, ht, rfl⟩
-  · by_contra h4; exact h2 t t.2 (by linarith [not_le.1 h4]) ⟨_, ht, rfl⟩
+  · by_contra h4; exact h1 t t.property (not_le.1 h4) ⟨_, ht, rfl⟩
+  · by_contra h4; exact h2 t t.property (by linarith [not_le.1 h4]) ⟨_, ht, rfl⟩
 
 open Classical in
 /-- a homotopy in `U \ F` as a function on the plane -/
@@ -176,17 +176,17 @@ lemma ohomV (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U) (hγ : OPath F γ
   · rw [continuousOn_iff_continuous_domRestrict]
     have :
       (Icc (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1).domRestrict (ex2 H) = fun z =>
-        (H (⟨z.1.1, z.2.1⟩, ⟨z.1.2, z.2.2⟩) : ℂ) :=
-      funext fun z => ex2_eq H z.2.1 z.2.2
+        (H (⟨z.val.1, z.property.1⟩, ⟨z.val.2, z.property.2⟩) : ℂ) :=
+      funext fun z => ex2_eq H z.property.1 z.property.2
     rw [this]
     have := hH.continuous
     fun_prop
-  · rw [ex2_eq H hs ht]; exact (H _).2.2
+  · rw [ex2_eq H hs ht]; exact (H _).property.2
   · obtain ⟨d, h2, h3⟩ := ends hF hU hFU hH 0 (by simp only [h0]; exact at0 hγ) hO hFO
     exact ⟨d, h2, fun s hs t ht h4 => by rw [ex2_eq H hs ht]; exact h3 _ ⟨t, ht⟩ h4⟩
   · obtain ⟨d, h2, h3⟩ := ends' hF hU hFU hH 0 (by simp only [h0]; exact at1 hγ) hO hFO
     exact ⟨d, h2, fun s hs t ht h4 => by rw [ex2_eq H hs ht]; exact h3 _ ⟨t, ht⟩ h4⟩
-  · rw [ex2_eq H hs ht]; exact (H _).2.1
+  · rw [ex2_eq H hs ht]; exact (H _).property.1
   · rw [ex2_eq H i0 ht]; exact congrArg Subtype.val (h0 ⟨t, ht⟩)
   · rw [ex2_eq H i1 ht]; exact h1 ⟨t, ht⟩
 
@@ -199,7 +199,7 @@ lemma otriv (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U) (hγ : OPath F γ
   obtain ⟨ε, ⟨H, hH, h0, h1⟩, h2⟩ :=
     hT _ (frontier_compact hN hFN (hNO.trans inter_subset_right))
   let ε' : ℝ → ℂ := fun t => if ht : t ∈ Ioo (0 : ℝ) 1 then ε ⟨t, ht⟩ else 0
-  have e1 : ∀ t : Ioo (0 : ℝ) 1, ε' t = ε t := fun t => dite_eq_left t.2
+  have e1 : ∀ t : Ioo (0 : ℝ) 1, ε' t = ε t := fun t => dite_eq_left t.property
   refine ⟨ε', ohomV hF hU hFU hγ hH h0 fun t => by rw [h1, e1], fun u hu => ?_⟩
   have h3 : (ε ⟨u, hu⟩ : ℂ) ∈ N := by
     by_contra hb
@@ -282,13 +282,13 @@ lemma exists_homeo (hCF : Pseudo.CollapseFact) (hU : IsOpen U) (H : CanonProof.H
     rw [← e2]; constructor
     · rintro ⟨i, rfl⟩; exact ⟨i, rfl⟩
     · rintro ⟨i, hi⟩; exact ⟨i, Subtype.ext hi⟩
-  have hT : ∀ w : ↥(U \ ⋃ i, K i), (w : ℂ) ∉ Pseudo.un p fun n => K n := fun w => e1 ▸ w.2.2
+  have hT : ∀ w : ↥(U \ ⋃ i, K i), (w : ℂ) ∉ Pseudo.un p fun n => K n := fun w => e1 ▸ w.property.2
   have hQ : ∀ w : ↥(range y)ᶜ, ((w : ↥U) : ℂ) ∉ Pseudo.pt p fun n => x n := fun w h =>
-    w.2 ((hyQ _).2 h)
+    w.property ((hyQ _).2 h)
   refine
     ⟨range y, finite_range y, ?_,
-      ⟨⟨⟨fun w => ⟨⟨P w, hPU w w.2.1 (hT w)⟩, fun h => m1 (hT w) ((hyQ _).1 h)⟩, fun w =>
-            ⟨S w, hSU w w.1.2 (hQ w), e1 ▸ m2 (hQ w)⟩, fun w => Subtype.ext (l1 w (hT w)),
+      ⟨⟨⟨fun w => ⟨⟨P w, hPU w w.property.1 (hT w)⟩, fun h => m1 (hT w) ((hyQ _).1 h)⟩, fun w =>
+            ⟨S w, hSU w w.val.property (hQ w), e1 ▸ m2 (hQ w)⟩, fun w => Subtype.ext (l1 w (hT w)),
             fun w => Subtype.ext (Subtype.ext (l2 _ (hQ w)))⟩,
           ?_, ?_⟩⟩⟩
   · rw [← image_univ, ncard_image_of_injective _ hy, ncard_univ, Nat.card_zmod]
@@ -306,17 +306,17 @@ lemma gen_zero (H : CanonProof.Holes U K) : IsOpen U ∧ SCov.Gen 0 ↥U :=
     CoverFacts.inj_open hψ.diff hψ.inj hV hVo
   have hUo : IsOpen U := hψ.image ▸ ho _ Subset.rfl Metric.isOpen_ball
   refine ⟨hUo, ?_⟩
-  let g : ↥(Metric.ball (0 : ℂ) 1) → ↥U := fun z => ⟨ψ z, hψ.image ▸ mem_image_of_mem ψ z.2⟩
+  let g : ↥(Metric.ball (0 : ℂ) 1) → ↥U := fun z => ⟨ψ z, hψ.image ▸ mem_image_of_mem ψ z.property⟩
   have g1 : Continuous g := (hψ.diff.continuousOn.domRestrict).subtype_mk _
   have g2 : Bijective g :=
-    ⟨fun z w h => Subtype.ext (hψ.inj z.2 w.2 (congrArg Subtype.val h)), fun u =>
+    ⟨fun z w h => Subtype.ext (hψ.inj z.property w.property (congrArg Subtype.val h)), fun u =>
       by
-      obtain ⟨z, hz, h⟩ : (u : ℂ) ∈ ψ '' Metric.ball 0 1 := hψ.image ▸ u.2
+      obtain ⟨z, hz, h⟩ : (u : ℂ) ∈ ψ '' Metric.ball 0 1 := hψ.image ▸ u.property
       exact ⟨⟨z, hz⟩, Subtype.ext h⟩⟩
   have g3 : IsOpenMap g := fun V hV =>
     by
     have h1 :=
-      ho _ (by rintro _ ⟨z, -, rfl⟩; exact z.2)
+      ho _ (by rintro _ ⟨z, -, rfl⟩; exact z.property)
         (Metric.isOpen_ball.isOpenMap_subtypeVal V hV)
     convert h1.preimage (continuous_subtypeVal : Continuous (Subtype.val : ↥U → ℂ))
     ext u; constructor
@@ -354,12 +354,13 @@ theorem arcCount (hA : ArcBound) (hP : PunctRank) (hCF : Pseudo.CollapseFact) :
       ∘ res (γ k) (hm k)) (fun k => ⟨e.isProperMap.comp (res_proper (hγ k)), e.injective.comp fun
       t t' h => ?_, fun h => ht k ?_⟩)
     fun k l hkl => ⟨?_, fun h => (hh k l hkl).1 ?_, fun h => (hh k l hkl).2 ?_⟩
-  · exact Subtype.ext (hi k t.2 t'.2 (congrArg Subtype.val h))
+  · exact Subtype.ext (hi k t.property t'.property (congrArg Subtype.val h))
   · refine otriv (h := hm k) hF hUo hFU (hγ k) fun C hC => ?_
     obtain ⟨δ, h1, h2⟩ := h (e '' C) (hC.image e.continuous)
     refine ⟨e.symm ∘ δ, back (by convert h1; ext t; simp), fun t h3 => h2 t ⟨_, h3, by simp⟩⟩
   · rw [disjoint_left]; rintro _ ⟨t, rfl⟩ ⟨t', h⟩
-    exact disjoint_left.1 (hd k l hkl) ⟨t, t.2, rfl⟩ ⟨t', t'.2, congrArg Subtype.val (e.injective
+    exact disjoint_left.1 (hd k l hkl) ⟨t, t.property, rfl⟩ ⟨t', t'.property,
+        congrArg Subtype.val (e.injective
         h)⟩
   · obtain ⟨H, h1, h2, h3⟩ := back h
     exact ohomV (h := hm k) hF hUo hFU (hγ k) h1 h2 fun t => by rw [h3]; rfl

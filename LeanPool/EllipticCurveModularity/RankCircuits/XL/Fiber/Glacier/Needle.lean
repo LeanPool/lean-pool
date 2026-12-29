@@ -85,7 +85,7 @@ lemma chips_at (x : Sect W) (g) :
 lemma d_turn (hx : x ∈ field (ice q R C)) :
     chips q R C (hereG q turn • x) = -chips q R C x := by
   funext g
-  rw [Pi.neg_apply, chips_at, chips_at, s.at_slot g.2 _ turn (by simp)]
+  rw [Pi.neg_apply, chips_at, chips_at, s.at_slot g.property _ turn (by simp)]
   exact h.ice_anchor.edge_turn (hx g.val)
 
 lemma d_manin (hx : x ∈ field (ice q R C)) (z w) (e : z * w = 1) :
@@ -93,7 +93,7 @@ lemma d_manin (hx : x ∈ field (ice q R C)) (z w) (e : z * w = 1) :
     chips q R C x := by
   funext g
   rw [Pi.add_apply, chips_at, chips_at, chips_at,
-      s.at_slot g.2 _ (upper z) (by simp), s.at_slot g.2 _ (lower w) (by simp)]
+      s.at_slot g.property _ (upper z) (by simp), s.at_slot g.property _ (lower w) (by simp)]
   exact h.ice_anchor.edge_split (hx g.val) z w e
 
 variable [SMulCommClass GA GQ (Sect W)]
@@ -149,11 +149,11 @@ lemma model : Nonempty (Model q (Sect W)) := by
     exact h.r_froben _
   · intro x hx t ht
     funext g
-    rw [chips_at, chips_at, s.at_double g.2 x t ht]
+    rw [chips_at, chips_at, s.at_double g.property x t ht]
     exact h.ice_anchor.edge_bow (hx g.val) t ht
   · intro x hx
     funext g
-    rw [Pi.smul_apply, chips_at, chips_at, s.at_skid g.2]
+    rw [Pi.smul_apply, chips_at, chips_at, s.at_skid g.property]
     exact h.ice_anchor.edge_skid (hx g.val)
   · intro x hx
     rw [← map_nsmul]

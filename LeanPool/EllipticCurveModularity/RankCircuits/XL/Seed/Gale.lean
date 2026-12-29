@@ -9,6 +9,7 @@ module
 
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Total
 public import LeanPool.EllipticCurveModularity.RankCircuits.Analytic.Zeta.Xi
+import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-! # Cutoff theta and Hecke functional equation -/
 

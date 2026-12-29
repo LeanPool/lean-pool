@@ -47,7 +47,7 @@ theorem ext_log {G : ℂ → ℂ} {R : ℝ} (hR : 1 < R) (cG : ContinuousOn G Ex
   let A := ↥Ex1
   let nm : unitInterval × A → ℝ := fun q =>
     q.1 * ‖(q.2 : ℂ)‖ + (1 - q.1) * min ‖(q.2 : ℂ)‖ r
-  have p0 : ∀ q : A, 0 < ‖(q : ℂ)‖ := fun q => one_pos.trans q.2
+  have p0 : ∀ q : A, 0 < ‖(q : ℂ)‖ := fun q => one_pos.trans q.property
   have cnm : Continuous nm :=
     by
     have h1 : Continuous fun q : unitInterval × A => ‖(q.2 : ℂ)‖ :=
@@ -57,8 +57,8 @@ theorem ext_log {G : ℂ → ℂ} {R : ℝ} (hR : 1 < R) (cG : ContinuousOn G Ex
     exact (h2.mul h1).add ((continuous_const.sub h2).mul (h1.min continuous_const))
   have nm1 : ∀ q, 1 < nm q := fun q =>
     by
-    have h1 := q.1.2.1; have h2 := q.1.2.2
-    have h3 : 1 < ‖(q.2 : ℂ)‖ := q.2.2
+    have h1 := q.1.property.1; have h2 := q.1.property.2
+    have h3 : 1 < ‖(q.2 : ℂ)‖ := q.2.property
     have h4 : 1 < min ‖(q.2 : ℂ)‖ r := lt_min h3 r1
     change 1 < (q.1 : ℝ) * ‖(q.2 : ℂ)‖ + (1 - q.1) * min ‖(q.2 : ℂ)‖ r
     rcases h1.eq_or_lt with h | h
@@ -115,7 +115,7 @@ theorem ext_log {G : ℂ → ℂ} {R : ℝ} (hR : 1 < R) (cG : ContinuousOn G Ex
           Subtype.ext
             (by
               change exp (L (v, q)) = exp 0
-              rw [hL, σr v q h, e _ q.2 (h.trans r2), div_self (ne q.2), exp_zero]))
+              rw [hL, σr v q h, e _ q.property (h.trans r2), div_self (ne q.property), exp_zero]))
         0 (isCoveringMap_exp.liftHomotopy_zero H b h0 q)
     exact congrFun h1 1
   classical
@@ -127,7 +127,7 @@ theorem ext_log {G : ℂ → ℂ} {R : ℝ} (hR : 1 < R) (cG : ContinuousOn G Ex
     exact
       (L.continuous.comp
             (by fun_prop : Continuous fun q : A => ((1 : unitInterval), q))).congr
-        fun q => (e1 q q.2).symm
+        fun q => (e1 q q.property).symm
   · beta_reduce; rw [e1 w h, hL, σ1, mul_div_cancel₀ _ (ne h)]
   · beta_reduce; rw [e1 w h]; exact hLr _ hw
 

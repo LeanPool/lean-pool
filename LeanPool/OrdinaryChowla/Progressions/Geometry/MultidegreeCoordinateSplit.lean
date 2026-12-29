@@ -81,7 +81,7 @@ theorem split_substitution_sub_mem_active (i : σ)
       VectorPolynomial.substitute (splitCoordinatePolynomial i 0) p) a ∈
         F.coordinateActiveLayer i (Finsupp.weight (fun _ : Option σ => 1) a) := by
   refine ⟨F.split_substitution_sub_mem_coordinate i u 0 hp a, ?_⟩
-  rw [map_sub, Finsupp.sub_apply]
+  rw [map_sub, sub_apply]
   exact (F.ordinary.layer _).sub_mem
     ((F.ordinary.adapted_iff_coefficients _ _).mp (F.split_substitution_adapted i u hu hp) a)
     ((F.ordinary.adapted_iff_coefficients _ _).mp

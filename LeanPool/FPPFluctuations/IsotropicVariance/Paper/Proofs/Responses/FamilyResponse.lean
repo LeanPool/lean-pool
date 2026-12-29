@@ -47,7 +47,8 @@ theorem ae_tsum_pos_F_sub_sq_le_reward_of_isBlockCoupling {X : Setting m} {b : �
       r ≠ (i : ℕ) → ∀ u v : Pt m,
         X.slabTime b (chainSlab s 0 r) (new g ω) u v =
           X.slabTime b (chainSlab s 0 r) (old ω) u v :=
-    ae_all_iff.mpr fun g => IsBlockCoupling.ae_other_slabTime_eq b hs.le hW hL i g (hcpl g g.2)
+    ae_all_iff.mpr fun g => IsBlockCoupling.ae_other_slabTime_eq b hs.le hW hL i g
+        (hcpl g g.property)
   filter_upwards [hae] with ω hω
   rw [Setting.Y, ite_eq_left (Profiles.J_step X hb hs hW hWm (old ω) i), ← ENNReal.tsum_mul_left]
   apply tsum_le_tsum
@@ -86,11 +87,11 @@ theorem tsum_lintegral_F_sub_sq_le_selected_reward_of_isBlockCoupling {X : Setti
   have hF := Infra.Slab.aemeasurable_F X hb hs (0 : Pt m) K
   have hm (g : I) : AEMeasurable (fun ω => ENNReal.ofReal
       (max (X.F b K s 0 (new g ω) - X.F b K s 0 (old ω)) 0 ^ 2)) P' := by
-    have hc := hcpl g g.2
+    have hc := hcpl g g.property
     exact ((((hF.comp_quasiMeasurePreserving hc.measurePreserving_new.quasiMeasurePreserving).sub
       (hF.comp_quasiMeasurePreserving hc.measurePreserving_old.quasiMeasurePreserving)).max
         aemeasurable_const).pow_const 2).ennreal_ofReal
-  have hswap (g : I) := IsBlockCoupling.lintegral_sq_sub_eq_two_mul (hcpl g g.2) hF
+  have hswap (g : I) := IsBlockCoupling.lintegral_sq_sub_eq_two_mul (hcpl g g.property) hF
   simp_rw [hswap]
   rw [ENNReal.tsum_mul_left, ← lintegral_tsum hm, mul_assoc]
   apply mul_le_mul' le_rfl

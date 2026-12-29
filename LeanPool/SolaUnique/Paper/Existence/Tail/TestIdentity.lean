@@ -561,7 +561,7 @@ private theorem strip_algebra {σ r J D F L A B J' D' F' L' C : ℝ} (hσ : σ =
     simp [hne] at h ⊢
     linarith only [h]
 
-private theorem strip_subset_sublevel {α : Type*} {u : α → ℝ} (κ : ℝ) {ℓ σ : ℝ} (_hℓ : 0 < ℓ)
+private theorem strip_subset_sublevel {α : Type*} {u : α → ℝ} (κ : ℝ) {ℓ σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) :
     {x | κ < σ * u x ∧ σ * u x < κ + ℓ} ⊆ {x | |u x| < |κ| + ℓ + 1} := by
   intro x hx
@@ -610,6 +610,37 @@ private theorem test_near_closure {P : Problem} {φ : (Fin n → ℝ) → ℝ}
     subst P
     exact hφ.2
 
+/-- The energy density times a bounded multiplier is integrable on each strip. -/
+private theorem integrable_strip_energy (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hp : 1 < p) {B : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hB : IsCaratheodory Ω B)
+    {Λ : ℝ} (hgrowth : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z,
+      len (B x z) ≤ Λ * (1 + len z ^ (p - 1)))
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} (hu : MemSobolev Ω 1 le_rfl u G)
+    (hk : ∀ (k : ℝ) (hk : 0 < k), ∃ w : SobolevSpace Ω p,
+      w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x => trunc k hk (u x))
+    {φ : (Fin n → ℝ) → ℝ} {C : ℝ}
+    (hφm : AEStronglyMeasurable φ (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hφ : ∀ x ∈ closure (Ω : Set (Fin n → ℝ)), ‖φ x‖ ≤ C)
+    (κ : ℝ) {ℓ σ : ℝ} (hℓ : 0 < ℓ) (hσ : σ = 1 ∨ σ = -1) :
+    Integrable ({x | κ < σ * u x ∧ σ * u x < κ + ℓ}.indicator
+      fun x => φ x * dot (B x (G x)) (G x)) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+  have hφae : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |φ x| ≤ C := by
+    filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
+    simpa only [Real.norm_eq_abs] using hφ x (subset_closure hx)
+  have hum : AEMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    hu.1.aestronglyMeasurable.aemeasurable
+  have hS : NullMeasurableSet {x | κ < σ * u x ∧ σ * u x < κ + ℓ}
+      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    (nullMeasurableSet_lt aemeasurable_const (aemeasurable_const.mul hum)).inter
+      (nullMeasurableSet_lt (aemeasurable_const.mul hum) aemeasurable_const)
+  have hk₀ : 0 < |κ| + ℓ + 1 := by linarith [abs_nonneg κ]
+  obtain ⟨v, hv⟩ := hk _ hk₀
+  have he := (energy_on_sublevel hΩb hp hB hgrowth hu hk₀ v hv).mono_set
+    (strip_subset_sublevel κ hσ)
+  have hmul := he.bdd_mul (hφm.mono_measure Measure.restrict_le_self)
+    (ae_mono Measure.restrict_le_self hφae)
+  exact (integrable_indicator_iff₀ hS).mpr hmul
+
 private theorem indicator_energy_congr {μ : Measure (Fin n → ℝ)} {S : Set (Fin n → ℝ)}
     {φ : (Fin n → ℝ) → ℝ} {B : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     {G G₀ : (Fin n → ℝ) → (Fin n → ℝ)} (h : G =ᵐ[μ] G₀) :
@@ -630,18 +661,6 @@ private theorem integrable_ramp_mul {μ : Measure (Fin n → ℝ)} {u D : (Fin n
 
 end TailTestHelpers
 
-/-- The renormalized solution hypothesis used for tail test identities. -/
-abbrev TailTestSolution {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
-    (hp : 2 < p) (hpn : p < n) (B : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
-    (μ : SignedMeasure ↥(P.carrier Ω)) (ℒ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
-    (u : (Fin n → ℝ) → ℝ) : Prop :=
-  match P, μ, ℒ with
-  | .dirichlet, μ, ℒ => ∃ g : TraceSpace Ω hΩb hΩL p,
-      IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ ℒ g u
-  | .neumann, μ, ℒ => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ ℒ u
-
 section TailTestIdentity
 
 variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -654,20 +673,23 @@ variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ B)
     (μ : SignedMeasure ↥(P.carrier Ω)) (ℒ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
     (u : (Fin n → ℝ) → ℝ)
-    (hu : TailTestSolution P Ω hΩb hΩL p hp hpn B μ ℒ u)
+
+include P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ ℒ u
+
+/-- `lem:tail#test-identity`: the signed tail identity,
+its distributional specialization, and the two strip identities. -/
+theorem lem_tail.test_identity
+    (hu : match P, μ, ℒ with
+      | .dirichlet, μ, ℒ => ∃ g : TraceSpace Ω hΩb hΩL p,
+          IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ ℒ g u
+      | .neumann, μ, ℒ => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ ℒ u)
     (henergy : ∃ Cu : ℝ, ∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G →
       (∀ N : ℝ, 1 ≤ N →
         ∫⁻ x in {x | N < |u x| ∧ |u x| < 2 * N}, ENNReal.ofReal (len (G x) ^ p)
           ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * N)) ∧
       ∀ t : ℝ, 0 < t →
         ∫⁻ x in {x | |u x| < t}, ENNReal.ofReal (len (G x) ^ p)
-          ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * (1 + t)))
-
-include P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ ℒ u hu henergy
-
-/-- `lem:tail#test-identity`: the signed tail identity,
-its distributional specialization, and the two strip identities. -/
-theorem lem_tail.test_identity :
+          ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * (1 + t))) :
     (∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G →
      ∀ ut : (Fin n → ℝ) → ℝ,
       (∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
@@ -733,8 +755,7 @@ theorem lem_tail.test_identity :
   classical
   have hsolution : SatisfiesAbsoluteRenormalizedConditions P Ω hΩb hΩL p hp hpn B μ ℒ u := by
     cases P
-    · obtain ⟨_, hg⟩ := hu
-      exact hg.1
+    · exact hu.choose_spec.1
     · exact hu
   let m := volume.restrict (Ω : Set (Fin n → ℝ))
   let : IsFiniteMeasure m := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
@@ -745,8 +766,7 @@ theorem lem_tail.test_identity :
   let e (x : Fin n → ℝ) := dot (hF x) (G₀ x)
   obtain ⟨Cu, hCu⟩ := henergy
   intro G hG ut hut μd μp μm hdec φ hφ
-  obtain ⟨hQ, hφsupport⟩ :=
-    test_near_closure (P := P) (Ω := Ω) (φ := φ) (by cases P <;> exact hφ)
+  obtain ⟨hQ, hφsupport⟩ := test_near_closure (P := P) (Ω := Ω) (φ := φ) (by cases P <;> exact hφ)
   let H (x : Fin n → ℝ) (i : Fin n) := fderiv ℝ φ x (Pi.single i 1)
   obtain ⟨hφcont, ⟨Cφ, hφbound, hφLp⟩, hφJet, hHLp, M, hM, hMtest⟩ :=
     spatial_multiplier (P := P) (p := p) (φ := φ) hΩb hQ hφsupport
@@ -765,9 +785,6 @@ theorem lem_tail.test_identity :
       (h : (w : SobolevSpace Ω p).value =ᵐ[m] (v : SobolevSpace Ω p).value) : w = v :=
     Subtype.ext (eq_of_value_ae h)
   obtain ⟨hφcar, φc, hφc⟩ := exists_carrier_restriction (P := P) hφcont hφbound
-  have hφae : ∀ᵐ x ∂m, |φ x| ≤ Cφ := by
-    filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
-    simpa only [Real.norm_eq_abs] using hφbound x (subset_closure hx)
   have hgrow : ∀ᵐ x ∂m, ∀ z, len (B x z) ≤ Λ * (1 + len z ^ (p - 1)) := by
     filter_upwards [hgrowth] with x hx z using (hx z 0 0).1
   let D (x : Fin n → ℝ) := dot (hF x) (H x)
@@ -778,17 +795,8 @@ theorem lem_tail.test_identity :
     rwa [← SignedMeasure.totalVariation_eq_variation]
   let S (κ ℓ σ : ℝ) := {x | κ < σ * u x ∧ σ * u x < κ + ℓ}
   let E (κ ℓ σ : ℝ) := (S κ ℓ σ).indicator (fun x => φ x * e x)
-  have hS (κ ℓ σ : ℝ) : NullMeasurableSet (S κ ℓ σ) m :=
-    (nullMeasurableSet_lt aemeasurable_const (aemeasurable_const.mul humeas)).inter
-      (nullMeasurableSet_lt (aemeasurable_const.mul humeas) aemeasurable_const)
-  have hE (κ ℓ σ : ℝ) (hℓ : 0 < ℓ) (hσ : σ = 1 ∨ σ = -1) : Integrable (E κ ℓ σ) m := by
-    have hk₀ : 0 < |κ| + ℓ + 1 := by linarith [abs_nonneg κ]
-    obtain ⟨v, hv⟩ := hk _ hk₀
-    have he := (energy_on_sublevel hΩb hp₁ hB hgrow hG₀ hk₀ v hv).mono_set
-      (strip_subset_sublevel κ hℓ hσ)
-    have hmul := he.bdd_mul ((hφLp.aestronglyMeasurable).mono_measure Measure.restrict_le_self)
-      (ae_mono Measure.restrict_le_self hφae)
-    exact (integrable_indicator_iff₀ (hS κ ℓ σ)).mpr hmul
+  have hE (κ ℓ σ : ℝ) (hℓ : 0 < ℓ) (hσ : σ = 1 ∨ σ = -1) : Integrable (E κ ℓ σ) m :=
+    integrable_strip_energy hΩb hp₁ hB hgrow hG₀ hk hφLp.aestronglyMeasurable hφbound κ hℓ hσ
   let R (κ ℓ : ℝ) (hℓ : 0 < ℓ) (σ : ℝ) := fun s => ramp κ ℓ hℓ (σ * s)
   let A (w : ↥(P.testSubmodule Ω p)) := gradientPair hF (w : SobolevSpace Ω p)
   have hRtest (κ ℓ : ℝ) (hℓ : 0 < ℓ) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :

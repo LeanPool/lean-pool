@@ -169,7 +169,7 @@ lemma SceneBounds.ranges (h : SceneBounds D j) (hi : i ≤ j + 1)
   · linarith only [hi', h.slots, h.large]
   · exact (show (D.P : ℝ) ≤ 2 * D.Q by linarith only [hp, hpq]).trans h.capQ
   · have he : (R D.x) ^ 5 = exp (5 * log (R D.x)) := by
-      rw [show (5 : ℝ)=↑(5 : ℕ) by norm_num, exp_nat_mul, exp_log hr]
+      rw [show (5 : ℝ)=↑(5 : ℕ) by norm_num, exp_natCast_mul, exp_log hr]
     rw [he]
     exact exp_le_exp.mpr (by linarith only [h.large])
   · exact (log_le_iff_le_exp (zero_lt_one.trans_le hh)).mpr h.capH

@@ -29,21 +29,21 @@ theorem continuum_modulus_nearby_of_edges :
       ∀ (B : CompactModulusDyadicBox) (K : ℤ)
         (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K),
       (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b →
-      ∀ (f : DyadicLandscape) (g : Field), (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1
-        I.1.2.1 I.2 g = f I) →
+      ∀ (f : DyadicLandscape) (g : Field), (∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val
+        I.val.2.val I.property g = f I) →
       ∀ (A : ℝ), 0 ≤ A → (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n),
     compactEdgeIncrement B K hK i n e f ≤
-      A * (compactEdgeMesh B K i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+      A * (compactEdgeMesh B K i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
         ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
+          (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
       ∀ (n : ℕ), B.ε = ((2 : ℝ) ^ (n + 1))⁻¹ →
-      ∀ p q : X, (∀ i, |p.1 i| ≤ B.b) → (∀ i, |q.1 i| ≤ B.b) →
+      ∀ p q : X, (∀ i, |p.val i| ≤ B.b) → (∀ i, |q.val i| ≤ B.b) →
         B.ε ≤ δ[p] → B.ε ≤ δ[q] →
-        0 < ‖p.1 - q.1‖ → ‖p.1 - q.1‖ ≤ B.ε ^ 3 / B.b ^ 3 →
+        0 < ‖p.val - q.val‖ → ‖p.val - q.val‖ ≤ B.ε ^ 3 / B.b ^ 3 →
         |Center[g,p] - Center[g,q]| ≤
-          (M * A) * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-            (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) := by
+          (M * A) * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+            (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) := by
   exact continuum_modulus_nearby_of_edges_of_deps compactEdgeSlab_endpoints
 
 end PathLaws.DL

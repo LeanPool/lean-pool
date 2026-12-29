@@ -151,7 +151,7 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
       ((div_mem_ker_iff _).2 (hx ▸ normArtin))
       congr($(((DiscreteUnits.ofBase Gal(Ω/E) Ω _).val.exists_nsmul
       (FinPlace.q_bounds _).1.ne').choose_spec).val))))
-    have characterEq i : ξ i (localNorm E u y) = ξ i x := congrFun congr($e.2) i
+    have characterEq i : ξ i (localNorm E u y) = ξ i x := congrFun congr($(e).2) i
     simp_rw [← characterEq] at hs ⊢
     exact (ih _ (m ▸ Finite.card_subtype_lt fun ⟨y, e⟩ ↦ h (congr(χ $e) ▸ hk _ ▸
       abelianLift_artinAt_of_mem_closure (L := stepField μ))) hξ' he' hr' B _ _ _ ‹_› d o

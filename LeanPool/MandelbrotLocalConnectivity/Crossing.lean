@@ -16,6 +16,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import LeanPool.MandelbrotLocalConnectivity.Frontier
 public import LeanPool.MandelbrotLocalConnectivity.Record
 public import LeanPool.MandelbrotLocalConnectivity.Shrink
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-! # Section 22 of [Jas26b]: the crossing, and the deduction of Theorem 1.3
 
@@ -370,10 +371,10 @@ lemma lift_arc {R S : Set ℂ} (hR : IsCompact R) (hSR : S ⊆ R) {g : ℂ → �
   choose! τ hτS hτ using h
   have hτc : ContinuousOn τ (Icc a b) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    let τ' : Icc a b → R := fun r => ⟨τ r, hSR (hτS r r.2)⟩
+    let τ' : Icc a b → R := fun r => ⟨τ r, hSR (hτS r r.property)⟩
     have h1 : Continuous τ' := by
       rw [he.isInducing.continuous_iff]
-      have : R.domRestrict g ∘ τ' = (Icc a b).domRestrict c := by ext r; exact hτ r r.2
+      have : R.domRestrict g ∘ τ' = (Icc a b).domRestrict c := by ext r; exact hτ r r.property
       rw [this]; exact continuousOn_iff_continuous_domRestrict.1 hc
     exact continuous_subtypeVal.comp h1
   have hj := (((convex_Icc a b).isPathConnected ⟨a, left_mem_Icc.2 hab⟩).joinedIn a
@@ -1373,7 +1374,7 @@ lemma conj_mem_Card {c : ℂ} (hc : c ∈ Card) : starRingEnd ℂ c ∈ Card := 
   · rw [hd] at h2 ⊢; simpa using h2
 
 /-- Complex conjugation on `M`. -/
-noncomputable def conjM (x : M) : M := ⟨starRingEnd ℂ x, conj_mem_M x.2⟩
+noncomputable def conjM (x : M) : M := ⟨starRingEnd ℂ x, conj_mem_M x.property⟩
 
 @[simp] lemma conjM_conjM (x : M) : conjM (conjM x) = x := Subtype.ext (Complex.conj_conj _)
 
@@ -1457,7 +1458,7 @@ lemma basic (T : TuningData) [T.Quarter] (hM : IsPreconnected M) (l : ℕ → T.
     where
   H_sub := T.main_subset_M _
   Hm_sub := T.main_subset_M _
-  N_sub := by rintro _ ⟨x, -, rfl⟩; exact x.2
+  N_sub := by rintro _ ⟨x, -, rfl⟩; exact x.property
   N_comp := T.isCompact_copy _
   N_conn := T.isPreconnected_copy hM _
   a_mem :=
@@ -1469,7 +1470,7 @@ lemma basic (T : TuningData) [T.Quarter] (hM : IsPreconnected M) (l : ℕ → T.
         rfl⟩,
       rfl⟩
   c_mem := ⟨_, ⟨_, rfl⟩, rfl⟩
-  root_mem := (T.comp (T.pre l n) ⟨1 / 4, quarter_mem_M⟩).2
+  root_mem := (T.comp (T.pre l n) ⟨1 / 4, quarter_mem_M⟩).property
   root_H := by
     rintro ⟨_, ⟨x, hx, rfl⟩, h⟩
     have := T.comp_injective _ (Subtype.val_injective h)

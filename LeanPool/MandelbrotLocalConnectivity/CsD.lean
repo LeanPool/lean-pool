@@ -59,19 +59,19 @@ instance : BorelSpace R.Fam := ⟨rfl⟩
 instance : PolishSpace (R.Sg o) := (R.isOpen_Fr o).polishSpace
 
 /-- `ϖ : Σ → U_n` -/
-def vp (f : R.Sg o) : ℂ := f.1.val o
+def vp (f : R.Sg o) : ℂ := f.val.val o
 
 /-- the Galois cover `G = g ∘ ϖ : Σ → U` -/
 def GS (f : R.Sg o) : ℂ := ft F 0 n (R.vp o f)
 
-lemma gp_eq_GS (f : R.Sg o) : Pw.gp o f.1 = R.Ψ (R.GS o f) := rfl
+lemma gp_eq_GS (f : R.Sg o) : Pw.gp o f.val = R.Ψ (R.GS o f) := rfl
 
 lemma cont_vp : Continuous (R.vp o) := (Pw.cont_apply o).comp continuous_subtypeVal
 lemma cont_GS : Continuous (R.GS o) := (ft_cont' R.dbl 0 n).comp (R.cont_vp o)
 
 lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
   by
-  obtain ⟨ε, h1, h2⟩ := Pw.locHomeo_gp R.cont_G R.locHomeo_G o (f := f.1) (R.Fr_sub o f.2)
+  obtain ⟨ε, h1, h2⟩ := Pw.locHomeo_gp R.cont_G R.locHomeo_G o (f := f.val) (R.Fr_sub o f.property)
   refine
     ⟨Subtype.val ⁻¹' ε.source,
       continuous_subtypeVal.continuousAt.preimage_mem_nhds (ε.open_source.mem_nhds h1),
@@ -80,18 +80,18 @@ lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
   rw [← h2, R.gp_eq_GS, R.gp_eq_GS, h]
 
 noncomputable instance instMulActionSg : MulAction R.Mon (R.Sg o) where
-  smul σ f := ⟨(σ : Equiv.Perm R.Sheet) • f.1, R.smul_mem o σ f.2⟩
-  one_smul f := Subtype.ext (one_smul _ f.1)
-  mul_smul σ τ f := Subtype.ext (mul_smul (σ : Equiv.Perm R.Sheet) (τ : Equiv.Perm R.Sheet) f.1)
+  smul σ f := ⟨(σ : Equiv.Perm R.Sheet) • f.val, R.smul_mem o σ f.property⟩
+  one_smul f := Subtype.ext (one_smul _ f.val)
+  mul_smul σ τ f := Subtype.ext (mul_smul (σ : Equiv.Perm R.Sheet) (τ : Equiv.Perm R.Sheet) f.val)
 
 lemma cont_smul (σ : R.Mon) : Continuous fun f : R.Sg o => σ • f :=
   ((Pw.cont_act (σ : Equiv.Perm R.Sheet)).comp continuous_subtypeVal).subtype_mk _
 
 lemma GS_smul (σ : R.Mon) (f : R.Sg o) : R.GS o (σ • f) = R.GS o f :=
-  R.Ψ.injective (Pw.gp_act o (σ : Equiv.Perm R.Sheet) f.1)
+  R.Ψ.injective (Pw.gp_act o (σ : Equiv.Perm R.Sheet) f.val)
 
 lemma GS_trans (f f' : R.Sg o) (h : R.GS o f = R.GS o f') : ∃ σ : R.Mon, σ • f = f' := by
-  obtain ⟨σ, h⟩ := R.G_trans o f.2 f'.2 (congrArg R.Ψ h)
+  obtain ⟨σ, h⟩ := R.G_trans o f.property f'.property (congrArg R.Ψ h)
   exact ⟨σ, Subtype.ext h⟩
 
 /-- the area on `Σ` pulled back by `G` from the area on `U` -/

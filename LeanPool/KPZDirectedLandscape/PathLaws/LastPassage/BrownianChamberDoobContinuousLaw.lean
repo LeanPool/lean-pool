@@ -27,7 +27,7 @@ open scoped NNReal
 def brownianChamberWindowRestrict {n : ℕ} (s t : ℝ≥0) (hst : s ≤ t)
     (X : Fin n → C(Set.Icc (0 : ℝ) (t : ℝ), ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) (s : ℝ), ℝ) :=
-  fun i => (X i).comp ⟨fun u => ⟨u.1, u.2.1, u.2.2.trans (by exact_mod_cast hst)⟩,
+  fun i => (X i).comp ⟨fun u => ⟨u.val, u.property.1, u.property.2.trans (by exact_mod_cast hst)⟩,
     continuous_subtypeVal.subtype_mk _⟩
 
 /-- Window restriction is measurable, by `ContinuousMap.measurable_iff_eval`. -/
@@ -39,7 +39,7 @@ theorem measurable_brownianChamberWindowRestrict {n : ℕ} (s t : ℝ≥0) (hst 
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
   change Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) (t : ℝ), ℝ) =>
-    X i ⟨u.1, u.2.1, u.2.2.trans (by exact_mod_cast hst)⟩)
+    X i ⟨u.val, u.property.1, u.property.2.trans (by exact_mod_cast hst)⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 
 /-- Nested restrictions compose, by the definition of `brownianChamberWindowRestrict`. -/
@@ -67,9 +67,9 @@ theorem brownianChamberDoobPathLaw_windowRestrict {n : ℕ} (s t : ℝ≥0)
 `brownianChamberDoobPathLaw_windowRestrict`. -/
 def brownianChamberFiniteWindows {n : ℕ} (F : Finset ℕ)
     (X : Fin n → C(Set.Icc (0 : ℝ) (((F.sup id : ℕ) : ℝ≥0) : ℝ), ℝ)) :
-    ∀ k : F, Fin n → C(Set.Icc (0 : ℝ) (((k.1 : ℕ) : ℝ≥0) : ℝ), ℝ) :=
-  fun k => brownianChamberWindowRestrict (k.1 : ℝ≥0) ((F.sup id : ℕ) : ℝ≥0)
-    (by exact_mod_cast (Finset.le_sup (f := id) k.2 : k.1 ≤ F.sup id)) X
+    ∀ k : F, Fin n → C(Set.Icc (0 : ℝ) (((k.val : ℕ) : ℝ≥0) : ℝ), ℝ) :=
+  fun k => brownianChamberWindowRestrict (k.val : ℝ≥0) ((F.sup id : ℕ) : ℝ≥0)
+    (by exact_mod_cast (Finset.le_sup (f := id) k.property : k.val ≤ F.sup id)) X
 
 /-- The finite-window restriction map is measurable, by
 `measurable_brownianChamberWindowRestrict`. -/
@@ -79,14 +79,15 @@ theorem measurable_brownianChamberFiniteWindows {n : ℕ} (F : Finset ℕ) :
   apply Measurable.of_eval
   intro k
   simpa only [brownianChamberFiniteWindows] using
-    (measurable_brownianChamberWindowRestrict (n := n) (k.1 : ℝ≥0)
-      ((F.sup id : ℕ) : ℝ≥0) (by exact_mod_cast (Finset.le_sup (f := id) k.2 : k.1 ≤ F.sup id)))
+    (measurable_brownianChamberWindowRestrict (n := n) (k.val : ℝ≥0)
+      ((F.sup id : ℕ) : ℝ≥0) (by exact_mod_cast (Finset.le_sup (f := id) k.property : k.val ≤
+                                   F.sup id)))
 
 /-- The joint law of finitely many windows is the image of the literal compact
 Doob law at their maximum, as in `brownianChamberDoobPathLaw_mass`. -/
 noncomputable def brownianChamberFiniteWindowLaw {n : ℕ} (F : Finset ℕ)
     (x : BrownianChamber n) :
-    Measure (∀ k : F, Fin n → C(Set.Icc (0 : ℝ) (((k.1 : ℕ) : ℝ≥0) : ℝ), ℝ)) :=
+    Measure (∀ k : F, Fin n → C(Set.Icc (0 : ℝ) (((k.val : ℕ) : ℝ≥0) : ℝ), ℝ)) :=
   (brownianChamberDoobPathLaw ((F.sup id : ℕ) : ℝ≥0) x).map (brownianChamberFiniteWindows F)
 
 /-- Each finite-window law is a probability measure, by
@@ -153,7 +154,7 @@ theorem brownianChamberWindowLaw_compatible_ae {n : ℕ} (x : BrownianChamber n)
     let ik : F := ⟨k, by simp [F]⟩
     let il : F := ⟨l, by simp [F]⟩
     let R := brownianChamberWindowRestrict (n := n) (k : ℝ≥0) (l : ℝ≥0) (by exact_mod_cast h)
-    have hm : MeasurableSet {z : ∀ j : F, Fin n → C(Set.Icc (0 : ℝ) (((j.1 : ℕ) : ℝ≥0) : ℝ), ℝ) |
+    have hm : MeasurableSet {z : ∀ j : F, Fin n → C(Set.Icc (0 : ℝ) (((j.val : ℕ) : ℝ≥0) : ℝ), ℝ) |
         R (z il) = z ik} :=
       measurableSet_eq_fun ((measurable_brownianChamberWindowRestrict _ _ _).comp
         (measurable_pi_apply il)) (measurable_pi_apply ik)
@@ -200,26 +201,26 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
     ∃ H : {ω : ∀ k : ℕ, Fin n → C(Set.Icc (0 : ℝ) (((k : ℝ≥0) : ℝ)), ℝ) //
         brownianChamberCompatibleWindows ω} → (Fin n → C(ℝ≥0, ℝ)),
       Measurable H ∧ ∀ ω (k : ℕ) i (t : Set.Icc (0 : ℝ) (((k : ℝ≥0) : ℝ))),
-        H ω i ⟨t.1, t.2.1⟩ = ω.1 k i t := by
+        H ω i ⟨t.val, t.property.1⟩ = ω.val k i t := by
   classical
   let Ω := {ω : ∀ k : ℕ, Fin n → C(Set.Icc (0 : ℝ) (((k : ℝ≥0) : ℝ)), ℝ) //
     brownianChamberCompatibleWindows ω}
   let K : ℕ → Set ℝ≥0 := fun k => Set.Icc 0 (k : ℝ≥0)
   let Y : Ω → ∀ k, Fin n → C(K k, ℝ) := fun ω k i =>
-    (ω.1 k i).comp ⟨fun t => ⟨(t.1 : ℝ), t.1.2, by exact_mod_cast t.2.2⟩,
+    (ω.val k i).comp ⟨fun t => ⟨(t.val : ℝ), t.val.val_nonneg, by exact_mod_cast t.property.2⟩,
       (NNReal.continuous_coe.comp continuous_subtypeVal).subtype_mk _⟩
   -- Nested restrictions imply agreement on every overlap of two windows.
   have hcompat (ω : Ω) (i : Fin n) : ∀ a b (t : ℝ≥0) (ha : t ∈ K a) (hb : t ∈ K b),
       Y ω a i ⟨t, ha⟩ = Y ω b i ⟨t, hb⟩ := by
     intro a b t ha hb
     rcases le_total a b with hab | hba
-    · have he := ω.2 a b hab
+    · have he := ω.property a b hab
       have hv := congrArg (fun z : Fin n → C(Set.Icc (0 : ℝ) (((a : ℝ≥0) : ℝ)), ℝ) =>
-        z i ⟨t.1, t.2, by exact_mod_cast ha.2⟩) he
+        z i ⟨t.val, t.val_nonneg, by exact_mod_cast ha.2⟩) he
       exact hv.symm
-    · have he := ω.2 b a hba
+    · have he := ω.property b a hba
       have hv := congrArg (fun z : Fin n → C(Set.Icc (0 : ℝ) (((b : ℝ≥0) : ℝ)), ℝ) =>
-        z i ⟨t.1, t.2, by exact_mod_cast hb.2⟩) he
+        z i ⟨t.val, t.val_nonneg, by exact_mod_cast hb.2⟩) he
       exact hv
   -- A strictly larger natural bound gives a relative interior cover, including zero.
   have hcover : ∀ t : ℝ≥0, ∃ k, t ∈ interior (K k) := by
@@ -232,7 +233,7 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
   let rows : Ω → Fin n → {f : ∀ k, C(K k, ℝ) // Compatible K f} :=
     fun ω i => ⟨fun k => Y ω k i, hcompat ω i⟩
   let H : Ω → Fin n → C(ℝ≥0, ℝ) := fun ω i => glue K hcover (rows ω i)
-  have hH (ω : Ω) (k : ℕ) (i : Fin n) (t : K k) : H ω i t.1 = Y ω k i t := by
+  have hH (ω : Ω) (k : ℕ) (i : Fin n) (t : K k) : H ω i t.val = Y ω k i t := by
     have h := congrArg (fun f : C(K k, ℝ) => f t) (glue_restrict K hcover (rows ω i) k)
     exact h
   refine ⟨H, ?_, ?_⟩
@@ -245,7 +246,8 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
       intro k
       apply ContinuousMap.measurable_iff_eval.mpr
       intro t
-      change Measurable (fun ω : Ω => ω.1 k i ⟨(t.1 : ℝ), t.1.2, by exact_mod_cast t.2.2⟩)
+      change Measurable (fun ω : Ω => ω.val k i ⟨(t.val : ℝ), t.val.val_nonneg,
+          by exact_mod_cast t.property.2⟩)
       exact (ContinuousMap.measurable_eval _).comp
         ((measurable_pi_apply i).comp ((measurable_pi_apply k).comp measurable_subtypeVal))
     have hg : Measurable (glue K hcover) := by
@@ -253,15 +255,15 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
     exact hg.comp hrows
   · -- Full restrictions recover the original compact paths, including zero.
     intro ω k i t
-    have ht : (⟨t.1, t.2.1⟩ : ℝ≥0) ∈ K k := by
-      exact ⟨bot_le, by exact_mod_cast t.2.2⟩
-    exact hH ω k i ⟨⟨t.1, t.2.1⟩, ht⟩
+    have ht : (⟨t.val, t.property.1⟩ : ℝ≥0) ∈ K k := by
+      exact ⟨bot_le, by exact_mod_cast t.property.2⟩
+    exact hH ω k i ⟨⟨t.val, t.property.1⟩, ht⟩
 
 /-- Restrict global continuous rows to a compact time interval, as in
 `brownianChamberWindowRestrict`. -/
 def brownianChamberGlobalRestrict {n : ℕ} (T : ℝ≥0) (X : Fin n → C(ℝ≥0, ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨t.1, t.2.1⟩, continuous_subtypeVal.nnRealMk _⟩
+  fun i => (X i).comp ⟨fun t => ⟨t.val, t.property.1⟩, continuous_subtypeVal.nnRealMk _⟩
 
 /-- Global restriction is measurable, by `ContinuousMap.measurable_iff_eval`. -/
 theorem measurable_brownianChamberGlobalRestrict {n : ℕ} (T : ℝ≥0) :
@@ -271,7 +273,7 @@ theorem measurable_brownianChamberGlobalRestrict {n : ℕ} (T : ℝ≥0) :
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro t
-  change Measurable (fun X : Fin n → C(ℝ≥0, ℝ) => X i ⟨t.1, t.2.1⟩)
+  change Measurable (fun X : Fin n → C(ℝ≥0, ℝ) => X i ⟨t.val, t.property.1⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 
 /-- The integer window marginals are the literal compact laws, by
@@ -284,7 +286,7 @@ theorem brownianChamberWindowLaw_marginal {n : ℕ} (x : BrownianChamber n)
   -- Project the singleton family and undo its identity restriction.
   let F : Finset ℕ := {k}
   let ik : F := ⟨k, by simp [F]⟩
-  let e := fun z : ∀ j : F, Fin n → C(Set.Icc (0 : ℝ) (((j.1 : ℕ) : ℝ≥0) : ℝ), ℝ) => z ik
+  let e := fun z : ∀ j : F, Fin n → C(Set.Icc (0 : ℝ) (((j.val : ℕ) : ℝ≥0) : ℝ), ℝ) => z ik
   have he : Measurable e := measurable_pi_apply ik
   have h := congrArg (Measure.map e) (hμ F)
   rw [Measure.map_map he (Finset.measurable_restrict F)] at h
@@ -294,7 +296,7 @@ theorem brownianChamberWindowLaw_marginal {n : ℕ} (x : BrownianChamber n)
   rw [Measure.map_map he
     (measurable_brownianChamberFiniteWindows F)] at h
   have hk : (k : ℝ≥0) ≤ ((F.sup id : ℕ) : ℝ≥0) := by
-    exact_mod_cast (Finset.le_sup (f := id) ik.2 : k ≤ F.sup id)
+    exact_mod_cast (Finset.le_sup (f := id) ik.property : k ≤ F.sup id)
   have hmap : e ∘ brownianChamberFiniteWindows (n := n) F =
       brownianChamberWindowRestrict (k : ℝ≥0) ((F.sup id : ℕ) : ℝ≥0) hk := by
     funext X
@@ -332,12 +334,12 @@ theorem exists_brownianChamberDoobContinuousLaw {n : ℕ} (x : BrownianChamber n
     change (μE.map H).map _ = _
     rw [Measure.map_map (measurable_brownianChamberGlobalRestrict _) hHm]
     have he : brownianChamberGlobalRestrict (k : ℝ≥0) ∘ H =
-        (fun ω : E => ω.1 k) := by
+        (fun ω : E => ω.val k) := by
       funext ω i
       ext t
       exact hH ω k i t
     rw [he]
-    have he' : (fun ω : E => ω.1 k) = (fun ω => ω k) ∘ Subtype.val := rfl
+    have he' : (fun ω : E => ω.val k) = (fun ω => ω k) ∘ Subtype.val := rfl
     rw [he', ← Measure.map_map (measurable_pi_apply k) measurable_subtypeVal,
       hraw, brownianChamberWindowLaw_marginal x μ hμ]
   refine ⟨P, fun T => ?_⟩
@@ -381,17 +383,17 @@ theorem brownianChamberContinuousLaw_unique {n : ℕ}
     apply eq_of_finset_eval_map_eq_on_dense _ _ (Set.univ : Set ℝ≥0) dense_univ
     intro F
     -- One finite set of times fits into its maximum compact horizon.
-    let T : ℝ≥0 := F.sup (fun u => u.1)
-    have ht (u : F) : u.1.1 ≤ T := Finset.le_sup (f := fun u => u.1) u.2
+    let T : ℝ≥0 := F.sup (fun u => u.val)
+    have ht (u : F) : u.val.val ≤ T := Finset.le_sup (f := fun u => u.val) u.property
     let e := fun X : Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
-      fun u : F => fun i => X i ⟨(u.1.1 : ℝ), u.1.1.2, by exact_mod_cast ht u⟩
+      fun u : F => fun i => X i ⟨(u.val.val : ℝ), u.val.val.val_nonneg, by exact_mod_cast ht u⟩
     have he : Measurable e := Measurable.of_eval fun u => Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
     have hl := congrArg (Measure.map e) (h T)
     rw [Measure.map_map he (measurable_brownianChamberGlobalRestrict T),
       Measure.map_map he (measurable_brownianChamberGlobalRestrict T)] at hl
-    have heval : Measurable (fun f : C(ℝ≥0, Fin n → ℝ) => fun u : F => f u.1.1) :=
-      Measurable.of_eval fun u => ContinuousMap.measurable_eval u.1.1
+    have heval : Measurable (fun f : C(ℝ≥0, Fin n → ℝ) => fun u : F => f u.val.val) :=
+      Measurable.of_eval fun u => ContinuousMap.measurable_eval u.val.val
     rw [Measure.map_map heval hp, Measure.map_map heval hp]
     exact hl
   -- Unpacking is a measurable left inverse of the transposition.
@@ -425,12 +427,12 @@ theorem brownianChamberDoobContinuousLaw_support {n : ℕ} (x : BrownianChamber 
     (hP : ∀ T : ℝ≥0, (P : Measure (Fin n → C(ℝ≥0, ℝ))).map
       (brownianChamberGlobalRestrict T) = brownianChamberDoobPathLaw T x) :
     ∀ᵐ X ∂(P : Measure (Fin n → C(ℝ≥0, ℝ))),
-      (∀ i, X i 0 = x.1 i) ∧ ∀ t : ℝ≥0, StrictMono (fun i => X i t) := by
+      (∀ i, X i 0 = x.val i) ∧ ∀ t : ℝ≥0, StrictMono (fun i => X i t) := by
   classical
   -- The zero-window law is the Dirac measure at the initial vector.
-  have hzero : ∀ᵐ X ∂(P : Measure (Fin n → C(ℝ≥0, ℝ))), ∀ i, X i 0 = x.1 i := by
+  have hzero : ∀ᵐ X ∂(P : Measure (Fin n → C(ℝ≥0, ℝ))), ∀ i, X i 0 = x.val i := by
     let c : Fin n → C(Set.Icc (0 : ℝ) (0 : ℝ≥0), ℝ) :=
-      fun i => ContinuousMap.const _ (x.1 i)
+      fun i => ContinuousMap.const _ (x.val i)
     have hc : ∀ᵐ Y ∂((P : Measure (Fin n → C(ℝ≥0, ℝ))).map
         (brownianChamberGlobalRestrict 0)), Y = c := by
       rw [hP 0, brownianChamberDoobPathLaw_zero]
@@ -454,6 +456,6 @@ theorem brownianChamberDoobContinuousLaw_support {n : ℕ} (x : BrownianChamber 
   -- A single integer window contains the requested time, including zero.
   obtain ⟨k, hk⟩ := exists_nat_gt (t : ℝ)
   have htk : (t : ℝ) ≤ (((k : ℕ) : ℝ≥0) : ℝ) := by exact_mod_cast (le_of_lt hk)
-  exact horder k ⟨t.1, t.2, htk⟩
+  exact horder k ⟨t.val, t.val_nonneg, htk⟩
 
 end PathLaws

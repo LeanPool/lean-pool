@@ -325,7 +325,7 @@ theorem DE1_exists_carrier {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] {Ω : Topologica
   · rintro _ ⟨x, hx, rfl⟩
     have hxU : x ∈ U' := hU'K hx
     rw [← hUeq] at hxU
-    exact ⟨hxU, x.2⟩
+    exact ⟨hxU, x.property⟩
   · refine (measure_mono fun x hx => ?_).trans hU'lt.le
     rw [← hUeq]
     exact hx.1

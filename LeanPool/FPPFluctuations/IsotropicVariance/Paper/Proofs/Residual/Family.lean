@@ -58,7 +58,7 @@ def labelInfo (Λ : X.LabelFamily) (hdet : Λ.IsDetermined n W L) : X.BlockInfo 
 
 /-- The law of the resampling, carried to the reals. -/
 noncomputable def realResampling (σ : X.BlockInfo n W L) : Measure ℝ :=
-  (X.blockResampling n W L σ.1).map (embeddingReal (X.Ω × (BlockIdx m → X.Ω)))
+  (X.blockResampling n W L σ.val).map (embeddingReal (X.Ω × (BlockIdx m → X.Ω)))
 
 instance (σ : X.BlockInfo n W L) : IsProbabilityMeasure (realResampling X σ) := by
   unfold realResampling
@@ -67,7 +67,7 @@ instance (σ : X.BlockInfo n W L) : IsProbabilityMeasure (realResampling X σ) :
 /-- Decoding carries the law on the reals back to the law of the resampling. -/
 theorem measurePreserving_decode (σ : X.BlockInfo n W L) :
     MeasurePreserving (decodeReal (E := X.Ω × (BlockIdx m → X.Ω))) (realResampling X σ)
-      (X.blockResampling n W L σ.1) := by
+      (X.blockResampling n W L σ.val) := by
   refine ⟨measurable_decodeReal, ?_⟩
   rw [realResampling, Measure.map_map measurable_decodeReal (measurable_embeddingReal _)]
   have : decodeReal (E := X.Ω × (BlockIdx m → X.Ω)) ∘
@@ -77,7 +77,7 @@ theorem measurePreserving_decode (σ : X.BlockInfo n W L) :
 /-- **Integrals transfer**, with no measurability assumption. -/
 theorem lintegral_realResampling (σ : X.BlockInfo n W L)
     (f : X.Ω × (BlockIdx m → X.Ω) → ℝ≥0∞) :
-    ∫⁻ t, f (decodeReal t) ∂realResampling X σ = ∫⁻ p, f p ∂X.blockResampling n W L σ.1 := by
+    ∫⁻ t, f (decodeReal t) ∂realResampling X σ = ∫⁻ p, f p ∂X.blockResampling n W L σ.val := by
   rw [realResampling, (measurableEmbedding_embeddingReal _).lintegral_map]
   simp only [decodeReal_embeddingReal]
 
@@ -89,7 +89,7 @@ noncomputable def resamplingFamily (σ : X.BlockInfo n W L) (i : ℕ) (blocks : 
   old t := (decodeReal t : X.Ω × (BlockIdx m → X.Ω)).1
   new z t := (decodeReal t : X.Ω × (BlockIdx m → X.Ω)).2 (i, z)
   isBlockCoupling z _ := Gain.Bridge.isBlockCoupling_comp (measurePreserving_decode X σ)
-    (X.isBlockCoupling_blockResampling n W L i z (σ.2 (i, z)))
+    (X.isBlockCoupling_blockResampling n W L i z (σ.property (i, z)))
 
 /-- The new noise of a block of the family has the label of the old noise. -/
 theorem ae_label_eq (Λ : X.LabelFamily) (hdet : Λ.IsDetermined n W L) (i : ℕ)
@@ -112,10 +112,10 @@ theorem sum_lintegral_selected {b : ℝ} (hb : X.IsUpperBound b) (hn : 0 < n) (h
       ∫⁻ p, ∑ i : Fin K, X.Y b n W Qn i (X.J b K n W 0 p.1 i.castSucc)
         (X.J b K n W 0 p.1 i.succ) (blocks i) Prod.fst
         (fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 ((i : ℕ), z)) p
-        ∂X.blockResampling n W L σ.1 := by
+        ∂X.blockResampling n W L σ.val := by
   have hold : MeasurePreserving (fun t => (decodeReal t : X.Ω × (BlockIdx m → X.Ω)).1)
       (realResampling X σ) X.P :=
-    (X.measurePreserving_old (fun p : BlockIdx m => block n W L p.1 p.2) σ.1).comp
+    (X.measurePreserving_old (fun p : BlockIdx m => block n W L p.1 p.2) σ.val).comp
       (measurePreserving_decode X σ)
   have hm : ∀ i : Fin K, AEMeasurable (fun t => X.Y b n W Qn i
       (X.J b K n W 0 (decodeReal t : X.Ω × (BlockIdx m → X.Ω)).1 i.castSucc)

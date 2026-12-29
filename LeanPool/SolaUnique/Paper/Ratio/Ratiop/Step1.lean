@@ -68,7 +68,7 @@ private theorem construct
     exact ⟨0, ⟨inferInstance, by simp [hD], by simp [hD]⟩, by simp⟩
   let z₀ : Q' := Classical.choice hn
   have hΛ := hν.trans hνΛ
-  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
   let μ := volume.restrict D
   let W := fun x => dot (A x (H₁ x + H₂ x)) (H₁ x + H₂ x)
   let w := fun x => ENNReal.ofReal (W x)
@@ -137,7 +137,7 @@ private theorem construct
     let B := (fun z : ↥Q' × unitInterval => (z.1 : Fin n → ℝ)) '' K
     have hB : IsCompact B := hK.image (continuous_subtypeVal.comp continuous_fst)
     obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂
-      Q' u₁ u₂ cStar hset B hB (by rintro _ ⟨z, _, rfl⟩; exact z.1.2)
+      Q' u₁ u₂ cStar hset B hB (by rintro _ ⟨z, _, rfl⟩; exact z.1.property)
     exact (measure_mono (show K ⊆ {z : ↥Q' × unitInterval | (z.1 : Fin n → ℝ) ∈ B} from
           fun z hz => ⟨z, hz, rfl⟩)).trans_lt
       ((bound B hB).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
@@ -209,7 +209,7 @@ theorem step1
     obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂
       Q' u₁ u₂ cStar hset K hK hq
     refine ⟨C, fun N => ⟨hb N K hK hq, ?_⟩⟩
-    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
     apply (mul_le_mul_right (hC N N.property) _).trans
     rw [← ENNReal.ofReal_mul (by positivity), show Λ / (N : ℝ) * (C * N) = Λ * C by field_simp]
   · intro s _
@@ -218,15 +218,15 @@ theorem step1
         ∃ M : NNReal, ∀ j, π (s j) K ≤ (M : ℝ≥0∞) := by
       let B := (fun z : ↥Q' × unitInterval => (z.1 : Fin n → ℝ)) '' K
       have hB : IsCompact B := hK.image (continuous_subtypeVal.comp continuous_fst)
-      have hq : B ⊆ (Q' : Set (Fin n → ℝ)) := by rintro _ ⟨z, _, rfl⟩; exact z.1.2
+      have hq : B ⊆ (Q' : Set (Fin n → ℝ)) := by rintro _ ⟨z, _, rfl⟩; exact z.1.property
       obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂
         Q' u₁ u₂ cStar hset B hB hq
       refine ⟨(Λ * C).toNNReal, fun j => ?_⟩
-      have hN : 0 < (s j : ℝ) := zero_lt_one.trans_le (s j).2
+      have hN : 0 < (s j : ℝ) := zero_lt_one.trans_le (s j).property
       apply (measure_mono (show K ⊆ {z : ↥Q' × unitInterval | (z.1 : Fin n → ℝ) ∈ B} from
           fun z hz => ⟨z, hz, rfl⟩)).trans
       apply (hb (s j) B hB hq).trans
-      apply (mul_le_mul_right (hC (s j) (s j).2) _).trans
+      apply (mul_le_mul_right (hC (s j) (s j).property) _).trans
       rw [← ENNReal.ofReal_mul (by positivity), show Λ / (s j : ℝ) * (C * s j) = Λ * C by
         field_simp]
       exact le_rfl

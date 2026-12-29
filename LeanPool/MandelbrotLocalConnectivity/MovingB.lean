@@ -62,13 +62,13 @@ lemma uniq {X : Type*} [TopologicalSpace X] {S : Set X} (hS : IsPreconnected S)
     constructor
     · rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
       intro x hx
-      have := hne x x.2 hx
-      rw [nhdsWithin_eq_map_subtypeVal x.2] at this
+      have := hne x x.property hx
+      rw [nhdsWithin_eq_map_subtypeVal x.property] at this
       exact this
     · rw [isOpen_iff_mem_nhds]
       intro x hx
-      have := heq x x.2 hx
-      rw [nhdsWithin_eq_map_subtypeVal x.2] at this
+      have := heq x x.property hx
+      rw [nhdsWithin_eq_map_subtypeVal x.property] at this
       exact this
   rcases isClopen_iff.1 hcl with h2 | h2
   · have : (⟨x₀, h₀⟩ : S) ∈ {x : S | F x = G x} := h1
@@ -113,14 +113,14 @@ lemma lift {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : Set V} (h
   have : LocallyPathConnectedSpace S := hS.locallyPathConnectedSpace
   obtain ⟨F, ⟨h1, h2⟩, -⟩ :=
     H.cov.existsUnique_continuousMap_lifts (⟨S.domRestrict g, hg.domRestrict⟩ : C(S, ℂ))
-      (a₀ := ⟨a, ha⟩) (e₀ := ⟨b, hb⟩) hab fun x => hgY x x.2
+      (a₀ := ⟨a, ha⟩) (e₀ := ⟨b, hb⟩) hab fun x => hgY x x.property
   let G : V → ℂ := fun y => if h : y ∈ S then ((F ⟨y, h⟩ : ball (0 : ℂ) 1) : ℂ) else 0
   have hG : ∀ y (h : y ∈ S), G y = (F ⟨y, h⟩ : ball (0 : ℂ) 1) := fun y h => dite_eq_left h
   refine ⟨G, ?_, fun x hx => ?_, fun x hx => ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     refine (continuous_subtypeVal.comp F.continuous).congr fun y => ?_
-    rw [domRestrict_apply, hG _ y.2]; rfl
-  · rw [hG x hx]; exact (F ⟨x, hx⟩).2
+    rw [domRestrict_apply, hG _ y.property]; rfl
+  · rw [hG x hx]; exact (F ⟨x, hx⟩).property
   · rw [hG x hx]; exact congrFun h2 ⟨x, hx⟩
   · rw [hG a ha, h1]
 

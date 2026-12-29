@@ -388,8 +388,8 @@ theorem gbar_eq_one_of_gtop_eq_one (ν : Measure ℝ) [IsProbabilityMeasure ν]
     change ((t.toNNReal : ℝ≥0) : ℝ) + ((1 - t).toNNReal : ℝ≥0) = 1
     rw [Real.coe_toNNReal t ht.1, Real.coe_toNNReal _ (sub_nonneg.2 ht.2)]; ring
   have hlen := tendsto_floor_pair_length (((toQuadrant (t, 1 - t)).1 : ℝ≥0) : ℝ)
-    (((toQuadrant (t, 1 - t)).2 : ℝ≥0) : ℝ) (toQuadrant (t, 1 - t)).1.property
-    (toQuadrant (t, 1 - t)).2.property
+    (((toQuadrant (t, 1 - t)).2 : ℝ≥0) : ℝ) (toQuadrant (t, 1 - t)).1.val_nonneg
+    (toQuadrant (t, 1 - t)).2.val_nonneg
   rw [hsum] at hlen
   have hLlim := hg0.2.2.2.2.1 (toQuadrant (t, 1 - t))
   have hTlim := hg'lim (toQuadrant (t, 1 - t))

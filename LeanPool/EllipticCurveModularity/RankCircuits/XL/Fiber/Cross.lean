@@ -111,10 +111,10 @@ include m
 
 lemma through (g : Reel q)
     (r : Reach x.R (A.rib 1) (A.rib turn) d)
-    (h : g.1.c = 0) :
-    Reach x.R (A.rib 1) (A.rib (g.1*turn)) d := by
-  have b := (k.bar m g.1).eq (k.bar m 1)
-    (fun _ => by rw [(line_eq_one (g := g.1)).mpr (by rw [h,map_zero])])
+    (h : g.val.c = 0) :
+    Reach x.R (A.rib 1) (A.rib (g.val*turn)) d := by
+  have b := (k.bar m g.val).eq (k.bar m 1)
+    (fun _ => by rw [(line_eq_one (g := g.val)).mpr (by rw [h,map_zero])])
   have t := k.rotate g r
   rw [rib_spin,rib_spin,mul_one] at t
   exact (t.swap.move (by silk [x.ring])).swap
@@ -122,7 +122,7 @@ lemma through (g : Reel q)
 lemma third_reach (r : Reach x.R (A.rib 1) (A.rib turn) d) :
     Reach x.R (A.rib 1) (∏ u : (Dig q A.n)ˣ, A.rib (third u)) (A.width*d) := by
   have : Nontrivial (Dig q A.n) :=
-    letI : Fact (1 < q.val ^ A.n) := ⟨one_lt_pow₀ q.2.one_lt k.pos⟩
+    letI : Fact (1 < q.val ^ A.n) := ⟨one_lt_pow₀ q.property.one_lt k.pos⟩
     inferInstance
   refine Reach.repeat_all _ x.ring.box (fun u => ?_) (fun u => ?_)
   · refine (k.bar m 1).stiff_pair (k.bar m _) fun g h z => ?_
@@ -155,7 +155,7 @@ lemma across :
     (by silk [inv_pow (A.shade f) (q.val ^ A.n)]) (p.shade_quiet A)
   -- shade in (e, yin^Q); Nakayama
   obtain ⟨d,D⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne (q.val ^ A.n))
-  have pos : 0 < d := by have := one_lt_pow₀ q.2.one_lt k.pos; omega
+  have pos : 0 < d := by have := one_lt_pow₀ q.property.one_lt k.pos; omega
   rw [D, pow_succ] at rel r
   refine x.ring.nak (M := x.R * ⌜A.yin f⌝) (FG.atom ..)
     (N := x.R * (⌜A.rib 1⌝ + ⌜A.yin f - A.yang f⌝)) (by silk) ?_ (by silk)
@@ -200,7 +200,7 @@ lemma limit (r : Reach x.R (A.rib 1) (A.rib turn) d) : d ≤ 1 := by
 
 omit p mf in
 theorem join (g : Reel q) :
-    x.m = x.R * (⌜A.rib g.1⌝ + ⌜A.rib (g.1 * turn)⌝) :=
+    x.m = x.R * (⌜A.rib g.val⌝ + ⌜A.rib (g.val * turn)⌝) :=
   Reach.sharp x.ring (k.rib _) (k.rib _) fun w => by
     have j := k.rotate g⁻¹ w
     rw [rib_spin,rib_spin,Subgroup.coe_inv,inv_mul_cancel,inv_mul_cancel_left] at j

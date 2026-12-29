@@ -78,8 +78,8 @@ theorem exists_tail_generator (l : ℕ) (hl : 0 < l)
     exact T.mul_mem (T.inv_mem (T.zpow_mem hat n)) hgt
   · change e.repr (lieBCH s (-((a ^ n).coord)) g.coord) j = 0
     rw [he.bch_low_coordinate hnil j.val _ hgt j le_rfl]
-    simp only [map_neg, Finsupp.neg_apply, NilpotentLieBCHGroup.coord_zpow,
-      map_zsmul, Finsupp.smul_apply, haq, hn, neg_add_cancel]
+    simp only [map_neg, neg_apply, NilpotentLieBCHGroup.coord_zpow,
+      map_zsmul, smul_apply, haq, hn, neg_add_cancel]
 
 end Erdos3.IsCentralLieBasis
 
