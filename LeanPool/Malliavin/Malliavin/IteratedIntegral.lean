@@ -963,7 +963,7 @@ private theorem integral_unitIncrement_sq (hB : IsPreBrownianReal B P) (k : ℕ)
         ∫ ω, (unitIncrement B k * unitIncrement B k) ω ∂P := rfl
     _ = cov[unitIncrement B k, unitIncrement B k; P] := hc.symm
     _ = Var[unitIncrement B k; P] := covariance_self hm.aemeasurable
-    _ = Var[id; gaussianReal 0 (nndist ((k + 1 : ℝ≥0) : ℝ) ((k : ℝ≥0) : ℝ))] :=
+    _ = Var[id; gaussianReal 0 (nnDist ((k + 1 : ℝ≥0) : ℝ) ((k : ℝ≥0) : ℝ))] :=
       (hB.hasLaw_sub (k + 1) k).variance_eq
     _ = 1 := by
       rw [variance_id_gaussianReal]

@@ -7,6 +7,7 @@ module
 
 public import LeanPool.Malliavin.Malliavin.CameronMartinTheorem
 public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.LinearAlgebra.LinearPMap
 
 /-!
 # The Malliavin derivative and its closability
