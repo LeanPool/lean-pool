@@ -50,7 +50,8 @@ theorem exists_slow_polynomial_metric_budget (s r : ℕ) :
         mul_le_mul (mul_le_mul (Real.add_one_le_exp (s : ℝ))
           (pow_le_pow_left₀ (by positivity) hn1 _) (by positivity) (Real.exp_pos _).le)
           hMp hM (by positivity)
-      _ = _ := by rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; dsimp [q]; ring
+      _ = _ := by
+        rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; dsimp [q]; ring
   have hpA : p ≤ p + a := le_add_of_nonneg_right (Nat.cast_nonneg _)
   have hBa : (B : ℝ) ≤ Real.exp (((p + a) + 2) ^ a) := by
     apply Real.exp_le_exp.mpr

@@ -128,7 +128,7 @@ private theorem stage_factors_graded_and_constant_zero (b : Basis μ ℚ L) (w :
 /-- Clear the denominators of the current layer in the ambient space and in its projection
 simultaneously. -/
 private theorem current_layer_inputs_common_denominator {ι : Type*} [Fintype μ] [Fintype ι]
-    [Fintype σ] {V : Submodule ℚ L} (b : Basis μ ℚ L) (w : μ → ℕ)
+    {V : Submodule ℚ L} (b : Basis μ ℚ L) (w : μ → ℕ)
     (f : Basis ι ℚ (L ⧸ V)) (j : ℕ) {H l : ℕ}
     (hl : 0 < l) (hf : ∀ i z, RationalHeightLE (f.repr (V.mkQ (b z)) i) H)
     {p : ℝ} (hp : 0 ≤ p) (hambient : (Fintype.card μ : ℝ) ≤ p)
@@ -153,7 +153,7 @@ private theorem current_layer_inputs_common_denominator {ι : Type*} [Fintype μ
       realDenominatorGrid_subset_of_dvd hm (dvd_mul_left m l) (hprojectedGrid i α)⟩
 
 /-- Two successive adjoint actions commute with the linear extension from the basis. -/
-private theorem basisPolynomialLift_adjoint_adjoint {s : ℕ}
+private theorem basisPolynomialLift_adjoint_adjoint [Finite κ] {s : ℕ}
     {hnil : LieModule.lowerCentralSeries ℚ (ℝ ⊗[ℚ] L) (ℝ ⊗[ℚ] L) s = ⊥}
     (A B : PolynomialGroup σ hnil) (S : κ → VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) (x : κ → ℝ) :
     basisPolynomialLift (Pi.basisFun ℝ κ) (fun r => dualAdjoint B (dualAdjoint A (S r))) x =

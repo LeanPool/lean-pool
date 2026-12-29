@@ -426,8 +426,8 @@ theorem exists_mixed_integration_root_equivalence (d : ℕ) :
       _ ≤ Real.exp (tensorPowerBudget n p) ^ (d + 3) :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) R.output_bound _
       _ = Real.exp ((d + 3 : ℝ) * tensorPowerBudget n p) := by
-        simpa only [Nat.cast_add, Nat.cast_ofNat] using (Real.exp_natCast_mul _ (tensorPowerBudget n p)
-          (d + 3)).symm
+        simpa only [Nat.cast_add, Nat.cast_ofNat] using
+          (Real.exp_natCast_mul _ (tensorPowerBudget n p) (d + 3)).symm
       _ ≤ _ := Real.exp_le_exp.mpr hdimBound
   have hs : (∑ _ : MixedReplicatedIndex (d + 2), (1 : ℕ)) = d + 3 :=
     mixedReplicated_totalDegree (d + 1)
