@@ -456,6 +456,8 @@ namespace CompleteFreeDiracCertificate
 /- Keep the longer field propositions available separately. The abbreviations
    let projections retain the original proposition types under reduction. -/
 
+/-- The first variation of the potential in a pure `χ` direction scales with the square of the
+transverse amplitude `eps`. -/
 abbrev ReciprocalChiSourceIsQuadratic : Prop :=
   ∀ (Site Edge : Type)
     [Fintype Site] [Fintype Edge]
@@ -468,6 +470,8 @@ abbrev ReciprocalChiSourceIsQuadratic : Prop :=
       (uniformTransverseState chi0 1 f g)
       (pureChiDirection chiField) bond
 
+/-- The site potential of a transverse and longitudinal state is an explicit function of
+`eps ^ 2` and `eta ^ 2`, with no mixed quadratic term. -/
 abbrev LongitudinalPsiHasNoQuadraticMixing : Prop :=
   ∀ (Site : Type)
     (eps eta : ℝ) (f g h : Site → ℂ) (site : Site),
@@ -479,6 +483,8 @@ abbrev LongitudinalPsiHasNoQuadraticMixing : Prop :=
       (eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
         eta ^ 2 * Complex.normSq (h site)) ^ 2 / 4
 
+/-- On a periodic Fourier mode, the `eps`-derivative at zero of the first variation against a
+single-site test direction is minus the pairing with the modal acceleration. -/
 abbrev FullNativePeriodicActionForce : Prop :=
   ∀ (L : ℕ) [NeZero L]
     (momentum : LatticeMomentum) (r : ℝ), r ≠ 0 →
@@ -499,6 +505,8 @@ abbrev FullNativePeriodicActionForce : Prop :=
             component) site)
         testAmplitude) 0
 
+/-- On the periodic lattice, the first variation in a pure `χ` direction has zero derivative in the
+transverse amplitude at zero. -/
 abbrev FullNativeChiLeakageZero : Prop :=
   ∀ (L : ℕ) [NeZero L]
     (r : ℝ) (first second : PeriodicCubicSite L → ℂ)
@@ -510,6 +518,8 @@ abbrev FullNativeChiLeakageZero : Prop :=
         (pureChiDirection chiDirection)
         (c19Bond (periodicC19Geometry L))) 0 0
 
+/-- The action readout turns the continuum generator into `-I` times the standard Dirac
+Hamiltonian. -/
 abbrev CanonicalEquation : Prop :=
   ∀ momentum phase,
   uniformActionToStandardDirac chi0 momentum
@@ -521,6 +531,8 @@ abbrev CanonicalEquation : Prop :=
         (uniformContinuumPz momentum)
         (uniformActionToStandardDirac chi0 momentum phase) component
 
+/-- The minus embedding turns the native generator into `-I` times the native cubical Hamiltonian
+plus the explicit spatial defect. -/
 abbrev ExactNativeCubicalCompressionMinus : Prop :=
   ∀ momentum phase,
   nativeCubicalPhaseEmbedMinus chi0 momentum
@@ -533,6 +545,8 @@ abbrev ExactNativeCubicalCompressionMinus : Prop :=
         (nativeCubicalPhaseEmbedMinus chi0 momentum phase) corner +
       nativeCubicalSpatialDefectMinus chi0 momentum phase corner
 
+/-- The plus embedding turns the native generator into `-I` times the native cubical Hamiltonian
+plus the explicit spatial defect. -/
 abbrev ExactNativeCubicalCompressionPlus : Prop :=
   ∀ momentum phase,
   nativeCubicalPhaseEmbedPlus chi0 momentum
@@ -545,6 +559,8 @@ abbrev ExactNativeCubicalCompressionPlus : Prop :=
         (nativeCubicalPhaseEmbedPlus chi0 momentum phase) corner +
       nativeCubicalSpatialDefectPlus chi0 momentum phase corner
 
+/-- On the mass shell, the spectral readout turns the two-channel Klein-Gordon vector into `-I`
+times the standard Dirac Hamiltonian. -/
 abbrev CanonicalSpectralGenerator : Prop :=
   ∀ mass energy px py pz,
   energy ≠ 0 → energy + mass ≠ 0 →
@@ -558,6 +574,8 @@ abbrev CanonicalSpectralGenerator : Prop :=
         (px : ℂ) (py : ℂ) (pz : ℂ)
         (canonicalSpectralReadout mass energy px py pz phase) component
 
+/-- On the mass shell, periodic modes intertwine the native tangent generators, and the spectral
+readout of the native generator is the Dirac evolution plus the spatial defect. -/
 abbrev CanonicalSpectralActionC19 : Prop :=
   ∀ (L : ℕ) [NeZero L]
     (momentum : LatticeMomentum) (mass energy : ℝ),
@@ -583,6 +601,8 @@ abbrev CanonicalSpectralActionC19 : Prop :=
       canonicalSpectralMomentumReadout mass energy momentum
         (uniformNativeSpatialDefectPhase momentum phase) component
 
+/-- On the mass shell, the spectral readout of the centered difference quotient is the Dirac
+evolution plus the centered defect, for every nonzero time step. -/
 abbrev CanonicalSpectralCenteredUpdate : Prop :=
   ∀ mass energy dt momentum,
   energy ≠ 0 → energy + mass ≠ 0 → dt ≠ 0 →
@@ -603,6 +623,7 @@ abbrev CanonicalSpectralCenteredUpdate : Prop :=
       canonicalSpectralMomentumReadout mass energy momentum
         (uniformCenteredDiracDefect mass dt momentum phase) component
 
+/-- The spectral readout of the local Verlet defect is of smaller order than `dt ^ 2`. -/
 abbrev CanonicalSpectralVerletDefectLimit : Prop :=
   ∀ mass energy momentum phase component,
   Tendsto
@@ -613,6 +634,8 @@ abbrev CanonicalSpectralVerletDefectLimit : Prop :=
           ((dt ^ 2 : ℝ) : ℂ))
     (nhds 0) (nhds 0)
 
+/-- The action readout of the centered difference quotient is the Dirac evolution plus the centered
+defect, for every nonzero time step. -/
 abbrev SameReadoutCenteredUpdate : Prop :=
   ∀ (r dt : ℝ), r ≠ 0 → dt ≠ 0 →
     ∀ momentum phase,
@@ -627,6 +650,7 @@ abbrev SameReadoutCenteredUpdate : Prop :=
       uniformActionToStandardDirac r momentum
         (uniformCenteredDiracDefect r dt momentum phase) component
 
+/-- One Verlet phase step is the second-order Taylor step plus the local Verlet defect. -/
 abbrev CenteredPhaseStepSecondOrder : Prop :=
   ∀ dt momentum phase,
   uniformVerletPhaseStep chi0 dt momentum phase =
@@ -637,6 +661,7 @@ abbrev CenteredPhaseStepSecondOrder : Prop :=
         (uniformNativeTaylor2 chi0 dt momentum phase).2 component +
           (uniformVerletLocalDefect chi0 dt momentum phase).2 component)
 
+/-- The action readout of the local Verlet defect is of smaller order than `dt ^ 2`. -/
 abbrev CenteredLocalDefectLittleO : Prop :=
   ∀ momentum phase component,
   Tendsto
@@ -647,6 +672,8 @@ abbrev CenteredLocalDefectLittleO : Prop :=
           ((dt ^ 2 : ℝ) : ℂ))
     (nhds 0) (nhds 0)
 
+/-- The density and current of the action readout satisfy the continuity equation along the
+continuum evolution. -/
 abbrev SameReadoutNativeContinuity : Prop :=
   ∀ momentum phase,
   cubicalCell4DensityDerivative
@@ -658,6 +685,7 @@ abbrev SameReadoutNativeContinuity : Prop :=
       (uniformPlaneWaveSpatialDerivative momentum
         (uniformActionToStandardDirac chi0 momentum phase)) = 0
 
+/-- Finite superpositions of modes satisfy the free Dirac equation at every lattice site. -/
 abbrev PositionSpaceEquation : Prop :=
   ∀ (Mode : Type) [Fintype Mode]
     (momentum : Mode → LatticeMomentum)
@@ -669,6 +697,7 @@ abbrev PositionSpaceEquation : Prop :=
       (fun axis =>
         finiteDiracSpatialDerivative axis chi0 momentum phase site)
 
+/-- Finite superpositions of modes have zero covariant Dirac residual at every lattice site. -/
 abbrev CovariantPositionSpaceEquation : Prop :=
   ∀ (Mode : Type) [Fintype Mode]
     (momentum : Mode → LatticeMomentum)
@@ -681,6 +710,8 @@ abbrev CovariantPositionSpaceEquation : Prop :=
         finiteDiracSpatialDerivative axis chi0 momentum phase site) =
     fun _ => 0
 
+/-- The native time derivative of a finite superposition is the free Dirac time derivative plus
+the mapped C19 remainder. -/
 abbrev ExactC19PositionSpaceEquation : Prop :=
   ∀ (Mode : Type) [Fintype Mode]
     (momentum : Mode → LatticeMomentum)
@@ -695,6 +726,8 @@ abbrev ExactC19PositionSpaceEquation : Prop :=
         component +
       finiteMappedC19Remainder chi0 momentum phase site component
 
+/-- For modes on the mass shell, the native time derivative of the spectral field is the free Dirac
+time derivative plus the mapped C19 remainder. -/
 abbrev CanonicalSpectralPositionSpaceEquation : Prop :=
   ∀ (Mode : Type) [Fintype Mode]
     (mass : ℝ) (energy : Mode → ℝ)
@@ -717,6 +750,8 @@ abbrev CanonicalSpectralPositionSpaceEquation : Prop :=
       finiteSpectralMappedC19Remainder mass energy momentum phase site
         component
 
+/-- On the mass shell, every normalized positive-frequency spinor is the readout of a phase on
+which the Klein-Gordon vector acts as multiplication by `-I * energy`. -/
 abbrev PositiveFrequencyActionPreimage : Prop :=
   ∀ (mass energy px py pz : ℝ),
   mass ≠ 0 → energy + mass ≠ 0 →
@@ -729,6 +764,8 @@ abbrev PositiveFrequencyActionPreimage : Prop :=
           (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
         uniformTwoChannelScale (-I * (energy : ℂ)) phase
 
+/-- On the mass shell, the Dirac current of a normalized positive-frequency spinor is the continuum
+speed times the momentum component times the native density. -/
 abbrev PositiveFrequencyNativeCurrentBridge : Prop :=
   ∀ mass energy px py pz,
   0 < energy + mass →
@@ -741,6 +778,8 @@ abbrev PositiveFrequencyNativeCurrentBridge : Prop :=
           if axis = 0 then px else if axis = 1 then py else pz) axis *
         uniformCell2Density q
 
+/-- On the mass shell, a positive-frequency native phase reads out as the normalized
+positive-frequency spinor, with matching density and current. -/
 abbrev CanonicalSpectralPositiveSameState : Prop :=
   ∀ mass energy px py pz,
   energy ≠ 0 → 0 < energy + mass →
@@ -761,6 +800,8 @@ abbrev CanonicalSpectralPositiveSameState : Prop :=
             if axis = 0 then px else if axis = 1 then py else pz) axis *
           uniformCell2Density q
 
+/-- On the mass shell, the native C19 flux is the Dirac current of the normalized
+positive-frequency spinor plus the finite current remainder. -/
 abbrev NativeC19FluxIsDiracCurrent : Prop :=
   ∀ (mass energy : ℝ)
     (momentum : LatticeMomentum),
@@ -778,6 +819,8 @@ abbrev NativeC19FluxIsDiracCurrent : Prop :=
         (c19ContinuumSpeed * momentum 2) q) +
       finiteC19CurrentRemainder momentum axis q
 
+/-- On the mass shell, the native C19 flux is the Dirac current of the spectral readout plus the
+finite current remainder. -/
 abbrev CanonicalSpectralC19Flux : Prop :=
   ∀ (mass energy : ℝ)
     (momentum : LatticeMomentum),
@@ -797,6 +840,8 @@ abbrev CanonicalSpectralC19Flux : Prop :=
         (c19ContinuumSpeed * momentum 2) nativePhase) +
       finiteC19CurrentRemainder momentum axis q
 
+/-- For a periodic positive-frequency packet, the averaged Dirac density equals the averaged native
+charge. -/
 abbrev PositivePacketIntegratedChargeBridge : Prop :=
   ∀ (L : ℕ) [NeZero L]
     (mass : ℝ)
@@ -812,6 +857,8 @@ abbrev PositivePacketIntegratedChargeBridge : Prop :=
       (periodicPositiveSpectralPacket L mass energy amplitude) =
     periodicAveragedNativePositiveCharge L energy amplitude
 
+/-- For a periodic positive-frequency packet, the averaged native flux is the averaged Dirac current
+plus the summed finite current remainders. -/
 abbrev PositivePacketIntegratedCurrentBridge : Prop :=
   ∀ (L : ℕ) [NeZero L]
     (mass : ℝ)
