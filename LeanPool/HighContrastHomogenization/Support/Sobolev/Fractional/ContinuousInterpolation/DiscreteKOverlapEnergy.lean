@@ -41,17 +41,17 @@ cube, defined only through finite partial sums. -/
 noncomputable def extendedDiscreteKFunctionalEnergy {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) : ℝ≥0∞ :=
   ⨆ N : ℕ, ENNReal.ofReal
-    ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2)
+    ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2)
 
 /-- Every finite squared discrete K-functional partial seminorm is bounded by
 the extended discrete energy. -/
 theorem ofReal_sq_cubeKPartialSeminorm_le_extendedDiscreteKFunctionalEnergy
     {d : ℕ} (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (N : ℕ) :
     ENNReal.ofReal
-        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2) ≤
+        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2) ≤
       extendedDiscreteKFunctionalEnergy s F :=
   le_iSup (fun M : ℕ => ENNReal.ofReal
-    ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 M F) ^ 2)) N
+    ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val M F) ^ 2)) N
 
 private theorem UnitCubeEuclideanL2Field.memLp_originCube_normalizedCubeMeasure
     {d : ℕ} (F : UnitCubeEuclideanL2Field d) :
@@ -99,9 +99,9 @@ theorem overlapDiscreteKConstant_sq_lt_top (d : ℕ) :
 
 private theorem cubeKPartialSeminorm_le_mul_overlapPartialSeminorm
     {d : ℕ} (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (N : ℕ) :
-    cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F ≤
+    cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F ≤
       discreteKOverlapAveragingConstant d *
-        cubeBesovOverlappingPositiveVectorPartialSeminormTwo (originCube d 0) s.1 N F := by
+        cubeBesovOverlappingPositiveVectorPartialSeminormTwo (originCube d 0) s.val N F := by
   have hF : MemLp F (2 : ℝ≥0∞) (normalizedCubeMeasure (originCube d 0)) :=
     F.memLp_originCube_normalizedCubeMeasure
   apply
@@ -112,20 +112,20 @@ private theorem cubeKPartialSeminorm_le_mul_overlapPartialSeminorm
       (cubeKBesovDepthBoundByOverlappingPositiveUniform_of_overlapAveragingCompetitorEstimate
         (concreteOverlapAveragingCompetitorConstant_nonneg d)
         (cubeKBesovOverlapAveragingCompetitorEstimate_concrete d)).2
-        s.2.1 s.2.2 (originCube d 0) F j hF
+        s.property.1 s.property.2 (originCube d 0) F j hF
 
 private theorem overlapPartialSeminorm_le_mul_cubeKPartialSeminorm
     {d : ℕ} (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (N : ℕ) :
-    cubeBesovOverlappingPositiveVectorPartialSeminormTwo (originCube d 0) s.1 N F ≤
+    cubeBesovOverlappingPositiveVectorPartialSeminormTwo (originCube d 0) s.val N F ≤
       overlapDiscreteKConstant d *
-        cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F := by
+        cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F := by
   have hF : MemLp F (2 : ℝ≥0∞) (normalizedCubeMeasure (originCube d 0)) :=
     F.memLp_originCube_normalizedCubeMeasure
   simpa only [overlapDiscreteKConstant] using
     overlappingPositivePartialSeminormTwo_le_mul_of_overlapPoincare
       (cubeVectorH1OverlapPoincareConstant_nonneg d)
       (cubeVectorH1OverlapPoincareEstimate d)
-      (originCube d 0) s.1 N F hF
+      (originCube d 0) s.val N F hF
 
 private theorem ofReal_sq_le_mul_of_nonneg_mul
     {A B C : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
@@ -153,15 +153,15 @@ theorem extendedDiscreteKFunctionalEnergy_le_mul_extendedVectorOverlapBesovEnerg
   have hfinite := cubeKPartialSeminorm_le_mul_overlapPartialSeminorm s F N
   calc
     ENNReal.ofReal
-        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2)
+        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2)
         ≤ ENNReal.ofReal (discreteKOverlapAveragingConstant d ^ 2) *
             ENNReal.ofReal
               ((cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-                (originCube d 0) s.1 N F) ^ 2) :=
+                (originCube d 0) s.val N F) ^ 2) :=
           ofReal_sq_le_mul_of_nonneg_mul
-            (cubeKBesovVectorPartialSeminormTwo_nonneg (originCube d 0) s.1 N F)
+            (cubeKBesovVectorPartialSeminormTwo_nonneg (originCube d 0) s.val N F)
             (cubeBesovOverlappingPositiveVectorPartialSeminormTwo_nonneg
-              (originCube d 0) s.1 N F)
+              (originCube d 0) s.val N F)
             (discreteKOverlapAveragingConstant_nonneg d) hfinite
     _ ≤ ENNReal.ofReal (discreteKOverlapAveragingConstant d ^ 2) *
           extendedVectorOverlapBesovEnergy s F :=
@@ -180,14 +180,14 @@ theorem extendedVectorOverlapBesovEnergy_le_mul_extendedDiscreteKFunctionalEnerg
   calc
     ENNReal.ofReal
         ((cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F) ^ 2)
+          (originCube d 0) s.val N F) ^ 2)
         ≤ ENNReal.ofReal (overlapDiscreteKConstant d ^ 2) *
             ENNReal.ofReal
-              ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2) :=
+              ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2) :=
           ofReal_sq_le_mul_of_nonneg_mul
             (cubeBesovOverlappingPositiveVectorPartialSeminormTwo_nonneg
-              (originCube d 0) s.1 N F)
-            (cubeKBesovVectorPartialSeminormTwo_nonneg (originCube d 0) s.1 N F)
+              (originCube d 0) s.val N F)
+            (cubeKBesovVectorPartialSeminormTwo_nonneg (originCube d 0) s.val N F)
             (overlapDiscreteKConstant_nonneg d) hfinite
     _ ≤ ENNReal.ofReal (overlapDiscreteKConstant d ^ 2) *
           extendedDiscreteKFunctionalEnergy s F :=

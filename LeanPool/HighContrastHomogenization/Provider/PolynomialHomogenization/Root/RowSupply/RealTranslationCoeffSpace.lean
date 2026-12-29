@@ -41,24 +41,24 @@ variable {d : ℕ}
 /-- Translation of a coefficient sample by an arbitrary vector. -/
 @[expose]
 def realTranslateCoeff (z : Vec d) (a : CoeffSpace d) : CoeffSpace d where
-  val := a.1.compMeasurePreserving (fun x : Vec d => x + z)
+  val := a.val.compMeasurePreserving (fun x : Vec d => x + z)
     (measurePreserving_add_right (volume : Measure (Vec d)) z)
   property := by
     let hmp := measurePreserving_add_right (volume : Measure (Vec d)) z
     have hrep :
-        (⇑(a.1.compMeasurePreserving (fun x : Vec d => x + z) hmp) :
-            CoeffField d) =ᵐ[volume] fun x ↦ a.1 (x + z) :=
+        (⇑(a.val.compMeasurePreserving (fun x : Vec d => x + z) hmp) :
+            CoeffField d) =ᵐ[volume] fun x ↦ a.val (x + z) :=
       AEEqFun.coeFn_compMeasurePreserving _ _
-    exact (a.2.comp_add_right z).congr hrep.symm
+    exact (a.property.comp_add_right z).congr hrep.symm
 
 /-- The real translation has the expected representative almost everywhere. -/
 theorem realTranslateCoeff_ae (z : Vec d) (a : CoeffSpace d) :
     (⇑(realTranslateCoeff z a).1 : CoeffField d) =ᵐ[volume]
-      fun x ↦ a.1 (x + z) := by
+      fun x ↦ a.val (x + z) := by
   change
-    (⇑(a.1.compMeasurePreserving (fun x : Vec d => x + z)
+    (⇑(a.val.compMeasurePreserving (fun x : Vec d => x + z)
       (measurePreserving_add_right (volume : Measure (Vec d)) z)) :
-        CoeffField d) =ᵐ[volume] fun x ↦ a.1 (x + z)
+        CoeffField d) =ᵐ[volume] fun x ↦ a.val (x + z)
   exact AEEqFun.coeFn_compMeasurePreserving _ _
 
 /-- Affine pullback commutes with replacing a coefficient representative by

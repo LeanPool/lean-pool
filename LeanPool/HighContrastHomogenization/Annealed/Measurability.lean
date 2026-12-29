@@ -74,9 +74,9 @@ constants on that ball supply the reciprocal constant, once normalized to lie in
 `(0, 1]`. -/
 theorem exists_sourceCarrier_ae_eq (a : CoeffSpace d) :
     ∃ b : Source.Coarse.Carrier d,
-      (⇑a.1 : Vec d → Mat d) =ᵐ[volume] (b.1 : CoeffField d) := by
+      (⇑a.val : Vec d → Mat d) =ᵐ[volume] (b.val : CoeffField d) := by
   obtain ⟨f, hmeas, hae, hloc⟩ :=
-    exists_locally_pointwise_elliptic_representative a.2
+    exists_locally_pointwise_elliptic_representative a.property
   refine ⟨⟨f, ?_, ?_⟩, hae⟩
   · intro i j
     exact (measurable_pi_apply j).comp ((measurable_pi_apply i).comp hmeas)
@@ -109,7 +109,7 @@ def sourceRepresentative (a : CoeffSpace d) : Source.Coarse.Carrier d :=
 
 /-- The coarse-source representative carries the sample's field. -/
 theorem sourceRepresentative_ae_eq (a : CoeffSpace d) :
-    (⇑a.1 : Vec d → Mat d) =ᵐ[volume] ((sourceRepresentative a).1 : CoeffField d) :=
+    (⇑a.val : Vec d → Mat d) =ᵐ[volume] ((sourceRepresentative a).val : CoeffField d) :=
   (exists_sourceCarrier_ae_eq a).choose_spec
 
 /-- The bilinear test integrals of the coarse-source carrier pull back along the
@@ -172,21 +172,21 @@ energy is local for the bilinear test sigma-field of the cube, hence measurable
 for the global one, and the representative map is measurable and leaves the
 energy unchanged. -/
 theorem measurable_Mu_centeredCube (m : ℤ) (Q : BlockVec d) :
-    Measurable fun a : CoeffSpace d => Mu (centeredCube d m) Q (⇑a.1 : CoeffField d) := by
+    Measurable fun a : CoeffSpace d => Mu (centeredCube d m) Q (⇑a.val : CoeffField d) := by
   have hloc : @Measurable (Source.Coarse.Carrier d) ℝ
       (Source.Coarse.localSigma (cubeSet (originCube d m))
         (measurableSet_cubeSet (originCube d m))) _
       (fun b : Source.Coarse.Carrier d =>
-        Mu (cubeSet (originCube d m)) Q (b.1 : CoeffField d)) :=
+        Mu (cubeSet (originCube d m)) Q (b.val : CoeffField d)) :=
     Book.Ch04.isSourceLocalRandomVariable_Mu_cubeSet (originCube d m) Q
   have hglob : Measurable
-      fun b : Source.Coarse.Carrier d => Mu (cubeSet (originCube d m)) Q (b.1 : CoeffField d) :=
+      fun b : Source.Coarse.Carrier d => Mu (cubeSet (originCube d m)) Q (b.val : CoeffField d) :=
     Measurable.mono hloc
       (Source.Coarse.localSigma_mono (measurableSet_cubeSet _) MeasurableSet.univ
         (Set.subset_univ _)) le_rfl
-  have hEq : (fun a : CoeffSpace d => Mu (centeredCube d m) Q (⇑a.1 : CoeffField d)) =
+  have hEq : (fun a : CoeffSpace d => Mu (centeredCube d m) Q (⇑a.val : CoeffField d)) =
       (fun b : Source.Coarse.Carrier d =>
-        Mu (cubeSet (originCube d m)) Q (b.1 : CoeffField d)) ∘ sourceRepresentative := by
+        Mu (cubeSet (originCube d m)) Q (b.val : CoeffField d)) ∘ sourceRepresentative := by
     funext a
     rw [Function.comp_apply, Mu_centeredCube_eq_Mu_cubeSet,
       Mu_congr_of_ae_eq (ae_restrict_of_ae (sourceRepresentative_ae_eq a)) Q]

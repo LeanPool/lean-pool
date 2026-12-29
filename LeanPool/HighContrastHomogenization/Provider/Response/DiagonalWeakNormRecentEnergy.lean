@@ -49,7 +49,7 @@ theorem responseIntegrand_diagonalWeakOptimizer_integrableOn
   let v := diagonalWeakOptimizer hq t a p r
   let g : Vec d → Vec d := v.toH1.grad
   let f : Vec d → Vec d := fun x =>
-    matVecMul ((⇑a.1 : CoeffField d) x) (g x)
+    matVecMul ((⇑a.val : CoeffField d) x) (g x)
   obtain ⟨hg, hf⟩ := diagonalWeakState_memVectorL2 hq t a p r
   change MemVectorL2 (adaptedCell q t) g at hg
   change MemVectorL2 (adaptedCell q t) f at hf
@@ -60,11 +60,11 @@ theorem responseIntegrand_diagonalWeakOptimizer_integrableOn
   have henergyRaw : IntegrableOn (fun x => vecDot (g x) (f x))
       (adaptedCell q t) volume := integrableOn_vecDot_of_memVectorL2 hg hf
   have henergy : IntegrableOn (fun x =>
-      vecDot (g x) (matVecMul (symmPart ((⇑a.1 : CoeffField d) x)) (g x)))
+      vecDot (g x) (matVecMul (symmPart ((⇑a.val : CoeffField d) x)) (g x)))
       (adaptedCell q t) volume := by
     refine henergyRaw.congr ?_
     filter_upwards with x
-    exact vecDot_matVecMul_self_eq_symmPart ((⇑a.1 : CoeffField d) x) (g x)
+    exact vecDot_matVecMul_self_eq_symmPart ((⇑a.val : CoeffField d) x) (g x)
   have hpflux : IntegrableOn (fun x => vecDot p (f x))
       (adaptedCell q t) volume := integrableOn_vecDot_of_memVectorL2 hp hf
   have hrgrad : IntegrableOn (fun x => vecDot r (g x))
@@ -73,13 +73,13 @@ theorem responseIntegrand_diagonalWeakOptimizer_integrableOn
   refine hsum.congr ?_
   filter_upwards with x
   change (-(1 / 2 : ℝ)) *
-      vecDot (g x) (matVecMul (symmPart ((⇑a.1 : CoeffField d) x)) (g x)) -
+      vecDot (g x) (matVecMul (symmPart ((⇑a.val : CoeffField d) x)) (g x)) -
       vecDot p (f x) + vecDot r (g x) =
     responseIntegrand (adaptedDomain hq t)
       (a.coeffOn (adaptedDomain hq t)) p r v x
   unfold responseIntegrand
   change _ = -((1 / 2 : ℝ) *
-      vecDot (g x) (matVecMul (symmPart ((⇑a.1 : CoeffField d) x)) (g x))) -
+      vecDot (g x) (matVecMul (symmPart ((⇑a.val : CoeffField d) x)) (g x))) -
     vecDot p (f x) + vecDot r (g x)
   ring
 
@@ -97,7 +97,7 @@ theorem diagonalWeak_child_difference_energy_eq
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x)
             (blockMatVecMul
-              (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+              (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
               (diagonalWeakChildState hq k w a p r x -
                 diagonalWeakState hq t a p r x))) =
         4 * (responseJ (adaptedDomainAt hq k w)
@@ -115,18 +115,18 @@ theorem diagonalWeak_child_difference_energy_eq
           diagonalWeakState hq t a p r x =
         ((diagonalWeakChildOptimizer hq k w a p r).toH1.grad x -
             (diagonalWeakOptimizer hq t a p r).toH1.grad x,
-          matVecMul ((⇑a.1 : CoeffField d) x)
+          matVecMul ((⇑a.val : CoeffField d) x)
             ((diagonalWeakChildOptimizer hq k w a p r).toH1.grad x -
               (diagonalWeakOptimizer hq t a p r).toH1.grad x)) := by
     intro x
     rw [diagonalWeakChildState_eq, diagonalWeakState_eq]
     apply Prod.ext
     · rfl
-    · change matVecMul ((⇑a.1 : CoeffField d) x)
+    · change matVecMul ((⇑a.val : CoeffField d) x)
           ((diagonalWeakChildOptimizer hq k w a p r).toH1.grad x) -
-          matVecMul ((⇑a.1 : CoeffField d) x)
+          matVecMul ((⇑a.val : CoeffField d) x)
             ((diagonalWeakOptimizer hq t a p r).toH1.grad x) =
-          matVecMul ((⇑a.1 : CoeffField d) x)
+          matVecMul ((⇑a.val : CoeffField d) x)
             ((diagonalWeakChildOptimizer hq k w a p r).toH1.grad x -
               (diagonalWeakOptimizer hq t a p r).toH1.grad x)
       symm
@@ -137,7 +137,7 @@ theorem diagonalWeak_child_difference_energy_eq
         (diagonalWeakChildState hq k w a p r x -
           diagonalWeakState hq t a p r x)
         (blockMatVecMul
-          (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
           (diagonalWeakChildState hq k w a p r x -
             diagonalWeakState hq t a p r x))) =
       fun x =>

@@ -143,7 +143,7 @@ theorem pushforward_memLiouvilleClass [NeZero d]
         G.globalValueRepresentative y)
       (fun y ↦ matVecMul (gaugeRoot abar) e +
         G.globalGradientRepresentative y)) :
-    MemLiouvilleClass (fun x ↦ a.1 x) theta
+    MemLiouvilleClass (fun x ↦ a.val x) theta
       (fun x ↦ vecDot e x + pushforwardValue abar G x)
       (fun x ↦ e + pushforwardGradient abar G x) := by
   have hb := isAELocallyUniformlyElliptic_gaugeCoeff a abar hS
@@ -183,7 +183,7 @@ theorem pushforward_isWeakSolutionOn [NeZero d]
         G.globalValueRepresentative y)
       (fun y ↦ matVecMul (gaugeRoot abar) e +
         G.globalGradientRepresentative y)) :
-    IsWeakSolutionOn (fun x ↦ a.1 x) Set.univ
+    IsWeakSolutionOn (fun x ↦ a.val x) Set.univ
       (fun x ↦ e + pushforwardGradient abar G x) :=
   (pushforward_memLiouvilleClass a abar hS G e hLiou).2.1
 

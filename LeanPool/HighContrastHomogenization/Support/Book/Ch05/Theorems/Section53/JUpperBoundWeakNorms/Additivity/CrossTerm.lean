@@ -233,24 +233,24 @@ theorem responseJOnCube_le_childResponseJAverageOnFamilyAtDepth
   let Pcell : Ch02.DomainPartition (Ch02.cubeDomain Q) :=
     Ch02.descendantsDomainPartition Q j
   have hcell :
-      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (a.coeffOn Q) (a.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (a.coeffOn Q) (a.coeffOn i.val) := by
     intro i
     exact a.restrictsTo_of_subset
       (by simpa [Ch02.cubeDomain_coe] using
-        openCubeSet_subset_of_mem_descendantsAtDepth i.2)
+        openCubeSet_subset_of_mem_descendantsAtDepth i.property)
   have hsub :
       Ch02.responseJ (Ch02.cubeDomain Q) (a.coeffOn Q) p q ≤
         Pcell.weightedAverage fun i =>
-          Ch02.responseJ (Pcell.cell i) (a.coeffOn i.1) p q :=
+          Ch02.responseJ (Pcell.cell i) (a.coeffOn i.val) p q :=
     (Ch02.responseSubadditivityAndScalingTheory
       (Ch02.cubeDomain Q) (a.coeffOn Q)).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => a.coeffOn i.1) hcell p q
+        Pcell (fun i : Pcell.Cell => a.coeffOn i.val) hcell p q
   let F : TriadicCube d → ℝ := fun R =>
     Ch02.responseJ (Ch02.cubeDomain R) (a.coeffOn R) p q
   calc
     Ch02.responseJ (Ch02.cubeDomain Q) (a.coeffOn Q) p q
         ≤ Pcell.weightedAverage fun i =>
-          Ch02.responseJ (Pcell.cell i) (a.coeffOn i.1) p q := hsub
+          Ch02.responseJ (Pcell.cell i) (a.coeffOn i.val) p q := hsub
     _ = descendantsAverage Q j F := by
           simpa [Pcell, F] using!
             Ch02.descendantsDomainPartition_weightedAverage Q j F

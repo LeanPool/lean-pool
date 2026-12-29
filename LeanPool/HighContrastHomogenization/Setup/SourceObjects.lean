@@ -57,7 +57,7 @@ variable {d : ℕ}
 (the dual of the coarse block). -/
 @[expose]
 def coarseStarInv (U : Set (Vec d)) (a : CoeffSpace d) : BlockMat d :=
-  coarseStarredBlockMatrixInv U ⇑a.1
+  coarseStarredBlockMatrixInv U ⇑a.val
 
 /-! ## The geometric series and the grid constants -/
 

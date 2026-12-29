@@ -98,7 +98,7 @@ theorem exists_representative (a : CoeffSpace d) {S : Set (Vec d)}
       (∀ x ∈ S, IsEllipticMatrix lam Lam (f x)) ∧
       ∀ U : Set (Vec d), coarseBlock U a = coarseBlockMatrix U f := by
   obtain ⟨lam, Lam, f, hlam, hle, hfm, hell, hae⟩ :=
-    exists_pointwise_elliptic_representative a.2 hS
+    exists_pointwise_elliptic_representative a.property hS
   exact ⟨f, lam, Lam, hlam, hle, hfm, hell, fun U => coarseBlock_eq_of_ae_eq a hae⟩
 
 /-! ## The Chapter 2 coarse block matrix is the coarse block response -/

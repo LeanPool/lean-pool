@@ -51,7 +51,7 @@ theorem scaledCoeff_mul_pow_physicalScaleCoeff_ae
         (Quenched.physical_scale_coeff_ae N a)
   filter_upwards [hpull] with x hx
   change (Quenched.physicalScaleCoefficient N a).1
-      ((epsilon * (3 : ℝ) ^ N)⁻¹ • x) = a.1 (epsilon⁻¹ • x)
+      ((epsilon * (3 : ℝ) ^ N)⁻¹ • x) = a.val (epsilon⁻¹ • x)
   rw [hx]
   unfold rescaleCoeffField triadicDilateVec
   congr 1

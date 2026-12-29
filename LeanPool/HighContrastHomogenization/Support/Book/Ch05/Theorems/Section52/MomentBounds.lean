@@ -576,7 +576,7 @@ theorem upperPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
       (section52LargeScaleSet m) _ (fun n => G n a) hsplit hsmall ?_
     intro n
     dsimp [G]
-    rw [dite_eq_left n.2]
+    rw [dite_eq_left n.property]
   have hRoot0 :
       Ch04.annealedMomentRoot P ξ G0 ≤ coeff0 * initial := by
     exact upper_descendant_scaled_moment_bound
@@ -803,7 +803,7 @@ theorem lowerPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
       (section52LargeScaleSet m) _ (fun n => G n a) hsplit hsmall ?_
     intro n
     dsimp [G]
-    rw [dite_eq_left n.2]
+    rw [dite_eq_left n.property]
   have hRoot0 :
       Ch04.annealedMomentRoot P ξ G0 ≤ coeff0 * initial := by
     exact lower_descendant_scaled_moment_bound

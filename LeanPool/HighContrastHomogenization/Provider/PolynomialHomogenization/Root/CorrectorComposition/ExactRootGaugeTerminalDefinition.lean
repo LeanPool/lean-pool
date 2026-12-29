@@ -82,8 +82,8 @@ def ExactRootGaugeTerminal (d : ℕ) [NeZero d]
                 (PhiRef (matVecMul (Selection.normalizedRoot (symmPart abar))
                   e)).globalGradientRepresentative y) ∧
           ∀ (R : ℝ) (u : Vec d → ℝ) (Du : Vec d → Vec d),
-            MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
-            IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
+            MemH1a (fun y ↦ a.val y) (ellipsoid abar R) u Du →
+            IsWeakSolutionOn (fun y ↦ a.val y) (ellipsoid abar R) Du →
             (let q := Selection.normalizedRoot (symmPart abar)
               let hq : IsUnit q.det :=
                 (Matrix.isUnit_iff_isUnit_det _).mp

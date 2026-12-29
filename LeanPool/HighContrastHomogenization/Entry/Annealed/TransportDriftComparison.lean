@@ -102,7 +102,7 @@ theorem transport_drift_subrow {d : ℕ} (W : Set (Vec d)) (q : Mat d) (hq : IsU
     intro p v h
     apply Subtype.ext
     apply Subtype.ext
-    exact congrArg (fun x : R => x.1) h
+    exact congrArg (fun x : R => x.val) h
   have hm := bridge_maximal_row_mass W q hq cap r hfin (volume W).toReal
   let w : R → ℝ := fun p => (volume (adaptedCellAtCenter q p.1.1.1 p.1.1.2)).toReal / (volume
     W).toReal
@@ -623,9 +623,9 @@ theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d) (K₀ : ℝ) (
     le_rfl) le_rfl)
   have hgrowD : 0 ≤ grow * Dold := mul_nonneg (by dsimp only [grow]; exact three_rpow_nonneg _)
     hDold
-  have hsourceGrow : (Cs * B) * ((n : ℝ) + L - jStar) * R ≤ C * B * (1 + (n : ℝ) + L - jStar) * R
-    := transport_source_growth_bound Cs C B R jStar n L hn hCs hCsC hB (by dsimp only [R]; exact
-    three_rpow_nonneg _)
+  have hsourceGrow : (Cs * B) * ((n : ℝ) + L - jStar) * R ≤ C * B * (1 + (n : ℝ) + L - jStar) * R :=
+    transport_source_growth_bound Cs C B R jStar n L hn hCs hCsC hB
+    (by dsimp only [R]; exact three_rpow_nonneg _)
   have hfinal : determinantDrift P γ qPlus jStar t ≤ C * (δ + K₀ * (3 : ℝ) ^ (-(L : ℝ)) + grow *
       Dold) + C * B * (1 + (n : ℝ) + L - jStar) * R := by
     have hpaid : determinantDrift P γ qPlus jStar t ≤ Co * (grow * Dold) + (Cs * B) * ((n : ℝ) + L

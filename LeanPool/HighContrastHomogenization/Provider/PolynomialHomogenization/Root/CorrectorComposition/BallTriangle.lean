@@ -172,12 +172,12 @@ the closed pullback ball. -/
 theorem memVectorL2_pullbackGrad_closedNormBall [NeZero d]
     {abar : Mat d} (hS : (symmPart abar).PosDef) (a : CoeffSpace d) (R : ℝ)
     {u : Vec d → ℝ} {Du : Vec d → Vec d}
-    (hu : MemH1a (⇑a.1 : CoeffField d) (ellipsoid abar R) u Du) :
+    (hu : MemH1a (⇑a.val : CoeffField d) (ellipsoid abar R) u Du) :
     MemVectorL2 (closedNormBall d R)
       fun y ↦ matVecMul (Selection.normalizedRoot (symmPart abar))
         (Du (matVecMul (Selection.normalizedRoot (symmPart abar)) y)) := by
   obtain ⟨lam, Lam, c, hlam, -, hell, hac⟩ :=
-    a.2.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
+    a.property.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
   have hDu : MemVectorL2 (ellipsoid abar R) Du :=
     memVectorL2_grad_of_memH1a (Lam := Lam) hlam hell (isBounded_ellipsoid hS R)
       ((memH1a_congr_coeff hac u Du).mp hu)

@@ -56,9 +56,9 @@ theorem coeffPairing_subSkew (e e' : Vec d) {V : Set (Vec d)} {φ : Vec d → �
     coeffPairing e e' φ (a.subSkew g hg) =
       coeffPairing e e' φ a - vecDot e' (matVecMul g e) * ∫ x, φ x ∂volume := by
   have hcoe : ((a.subSkew g hg).1 : Vec d → Mat d) =ᵐ[volume]
-      fun x => (a.1 x : Mat d) - g :=
+      fun x => (a.val x : Mat d) - g :=
     MeasureTheory.AEEqFun.coeFn_mk _ _
-  have hint1 : Integrable (fun x => vecDot e' (matVecMul (a.1 x) e) * φ x) volume :=
+  have hint1 : Integrable (fun x => vecDot e' (matVecMul (a.val x) e) * φ x) volume :=
     integrable_coeffPairing_integrand e e' hφ a
   have hφint : Integrable φ volume :=
     (hφ.contDiff.continuous).integrable_of_hasCompactSupport hφ.hasCompactSupport
@@ -66,14 +66,14 @@ theorem coeffPairing_subSkew (e e' : Vec d) {V : Set (Vec d)} {φ : Vec d → �
     hφint.const_mul _
   have hpt : ∀ᵐ x ∂volume,
       vecDot e' (matVecMul (((a.subSkew g hg).1 : Vec d → Mat d) x) e) * φ x =
-        vecDot e' (matVecMul (a.1 x) e) * φ x -
+        vecDot e' (matVecMul (a.val x) e) * φ x -
           vecDot e' (matVecMul g e) * φ x := by
     filter_upwards [hcoe] with x hx
     rw [hx]
     simp [vecDot, matVecMul, Finset.sum_sub_distrib, mul_sub, mul_comm]
   calc
     coeffPairing e e' φ (a.subSkew g hg)
-        = ∫ x, (vecDot e' (matVecMul (a.1 x) e) * φ x -
+        = ∫ x, (vecDot e' (matVecMul (a.val x) e) * φ x -
             vecDot e' (matVecMul g e) * φ x) ∂volume :=
           integral_congr_ae hpt
     _ = coeffPairing e e' φ a -
@@ -110,8 +110,8 @@ sample with its two directions exchanged. -/
 theorem coeffPairing_transpose (e e' : Vec d) (φ : Vec d → ℝ) (a : CoeffSpace d) :
     coeffPairing e e' φ a.transpose = coeffPairing e' e φ a := by
   have hcoe : ((a.transpose).1 : Vec d → Mat d) =ᵐ[volume]
-      fun x => matTranspose (a.1 x) :=
-    MeasureTheory.AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.1
+      fun x => matTranspose (a.val x) :=
+    MeasureTheory.AEEqFun.coeFn_comp matTranspose continuous_id.matrix_transpose a.val
   have hswap : ∀ A : Mat d,
       vecDot e' (matVecMul (matTranspose A) e) = vecDot e (matVecMul A e') := by
     intro A

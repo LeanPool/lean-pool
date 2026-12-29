@@ -59,13 +59,13 @@ theorem translateCoeff_positiveScale_comm (z : Fin d → ℤ) (a : CoeffSpace d)
   apply AEEqFun.ext
   filter_upwards [Source.AKL.translateField_ae z (a.positiveScale c hc).1,
     hshift, CoeffSpace.positiveScale_ae c hc (translateCoeff z a),
-    Source.AKL.translateField_ae z a.1] with x hleft hscale hright hraw
+    Source.AKL.translateField_ae z a.val] with x hleft hscale hright hraw
   change (Source.AKL.translateField z (a.positiveScale c hc).1) x =
     ((translateCoeff z a).positiveScale c hc).1 x
   change (a.positiveScale c hc).1 (x + Source.AKL.intTranslation z) =
-    c • a.1 (x + Source.AKL.intTranslation z) at hscale
+    c • a.val (x + Source.AKL.intTranslation z) at hscale
   change (translateCoeff z a).1 x =
-    a.1 (x + Source.AKL.intTranslation z) at hraw
+    a.val (x + Source.AKL.intTranslation z) at hraw
   rw [hleft, hscale, hright, ← hraw]
 
 /-- The normalized recentring commutes with the integer translation. -/

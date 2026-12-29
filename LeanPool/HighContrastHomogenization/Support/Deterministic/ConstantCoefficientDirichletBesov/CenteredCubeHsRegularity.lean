@@ -57,7 +57,7 @@ seminorm. -/
 @[expose]
 noncomputable def centeredCubeEuclideanHsFullENorm {d : ℕ} {m : ℤ}
     (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m) : ℝ≥0∞ :=
-  exactOverlapRootWeight (originCube d m) s.1 *
+  exactOverlapRootWeight (originCube d m) s.val *
       (centeredCubeDomain d m).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F +
     centeredCubeEuclideanHsESeminorm s F
 
@@ -65,7 +65,7 @@ noncomputable def centeredCubeEuclideanHsFullENorm {d : ℕ} {m : ℤ}
 theorem centeredCubeEuclideanHsFullENorm_eq {d : ℕ} {m : ℤ}
     (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m) :
     centeredCubeEuclideanHsFullENorm s F =
-      exactOverlapRootWeight (originCube d m) s.1 *
+      exactOverlapRootWeight (originCube d m) s.val *
           (centeredCubeDomain d m).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F +
         centeredCubeEuclideanHsESeminorm s F :=
   rfl
@@ -93,7 +93,7 @@ pullback to the centered unit cube. -/
 theorem centeredCubeEuclideanHsFullENorm_eq_scale_mul_pullbackToUnit {d : ℕ}
     {m : ℤ} (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m) :
     centeredCubeEuclideanHsFullENorm s F =
-      (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1) *
+      (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val) *
         euclideanHsFullENorm s F.pullbackToUnit := by
   rw [centeredCubeEuclideanHsFullENorm_eq,
     exactOverlapRootWeight_originCube_eq_scale_rpow,
@@ -146,12 +146,12 @@ theorem exists_unitCubeDirichletEuclideanHsFullENormRegularity
         ring
 
 private theorem centeredCubeHsScaleFactor_pos (m : ℤ) (s : FractionalOrder) :
-    0 < (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1) :=
+    0 < (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val) :=
   ENNReal.rpow_pos (ENNReal.ofReal_pos.mpr (centeredCubeScale_pos m))
     ENNReal.ofReal_ne_top
 
 private theorem centeredCubeHsScaleFactor_ne_top (m : ℤ) (s : FractionalOrder) :
-    (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1) ≠ ∞ := by
+    (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val) ≠ ∞ := by
   intro htop
   rcases ENNReal.rpow_eq_top_iff.mp htop with hzero | htop'
   · exact (ENNReal.ofReal_ne_zero_iff.mpr (centeredCubeScale_pos m)) hzero.1
@@ -173,7 +173,7 @@ theorem exists_centeredCubeDirichletEuclideanHsFullENormRegularity
     ⟨C, hC, hunit⟩
   refine ⟨C, hC, ?_⟩
   intro m h w hproblem
-  let a : ℝ≥0∞ := (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1)
+  let a : ℝ≥0∞ := (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val)
   have ha_zero : a ≠ 0 := (centeredCubeHsScaleFactor_pos m s).ne'
   have ha_top : a ≠ ∞ := centeredCubeHsScaleFactor_ne_top m s
   have hunitProblem : CubeDirichletDivergenceProblem (originCube d 0)

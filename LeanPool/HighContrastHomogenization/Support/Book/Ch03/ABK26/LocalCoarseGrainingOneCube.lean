@@ -867,19 +867,19 @@ theorem
     {u : H1Function (openCubeSet R)} {g : Vec d → Vec d}
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     (s s2 : FractionalOrder) (p : FiniteLpExponent)
-    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.1 < s2.1)
+    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.val < s2.val)
     (hg : MemCubeEuclideanFullWsp R s2 p g)
     (h : IsForcedEquation R a u g) :
     ENNReal.ofReal ‖cubeAverageVec R
         (fluxDefect a.toCoeffField (scalarMatrix (d := d) sigma0) u.toCubeSet.grad)‖ ≤
       ENNReal.ofReal
         (2 *
-          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1 *
+          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val *
           coarseFluxResponseRHSBound R
             (publicCoeffField R (rootPointwiseCoeffFamily R a))
-            (scalarMatrix (d := d) sigma0) s.1 u.toCubeSet.grad (fun x => -g x)) := by
+            (scalarMatrix (d := d) sigma0) s.val u.toCubeSet.grad (fun x => -g x)) := by
   exact ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_legacyApex
-    sigma0 s.1 hsigma0 s.2.1 s.2.2.le h
+    sigma0 s.val hsigma0 s.property.1 s.property.2.le h
     (hg.toCubeVectorBesovHRegularity_neg_of_lt hp hss2)
 
 /-- Exact four-component form of the source one-cube estimate.  This is the
@@ -892,49 +892,49 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_legacyApex_compo
     {u : H1Function (openCubeSet R)} {g : Vec d → Vec d}
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     (s s2 : FractionalOrder) (p : FiniteLpExponent)
-    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.1 < s2.1)
+    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.val < s2.val)
     (hg : MemCubeEuclideanFullWsp R s2 p g)
     (h : IsForcedEquation R a u g) :
     ENNReal.ofReal ‖cubeAverageVec R
         (fluxDefect a.toCoeffField (scalarMatrix (d := d) sigma0) u.toCubeSet.grad)‖ ≤
       ENNReal.ofReal
         (2 *
-          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
+          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
         (ENNReal.ofReal (coarseFluxResponseRHSEnergyBound R
             (publicCoeffField R (rootPointwiseCoeffFamily R a))
-            (scalarMatrix (d := d) sigma0) s.1 u.toCubeSet.grad) +
+            (scalarMatrix (d := d) sigma0) s.val u.toCubeSet.grad) +
           ENNReal.ofReal (coarseFluxResponseRHSResponseCorrectionBound R
             (publicCoeffField R (rootPointwiseCoeffFamily R a))
-            (scalarMatrix (d := d) sigma0) s.1 (fun x => -g x)) +
+            (scalarMatrix (d := d) sigma0) s.val (fun x => -g x)) +
           ENNReal.ofReal (coarseFluxResponseRHSWeakFluxCorrectionBound R
-            (publicCoeffField R (rootPointwiseCoeffFamily R a)) s.1 (fun x => -g x)) +
+            (publicCoeffField R (rootPointwiseCoeffFamily R a)) s.val (fun x => -g x)) +
           ENNReal.ofReal (coarseFluxResponseRHSPoincareCorrectionBound R
             (publicCoeffField R (rootPointwiseCoeffFamily R a))
-            (scalarMatrix (d := d) sigma0) s.1 (fun x => -g x))) := by
-  let hreg : CubeVectorBesovHRegularity R s.1 (fun x => -g x) :=
+            (scalarMatrix (d := d) sigma0) s.val (fun x => -g x))) := by
+  let hreg : CubeVectorBesovHRegularity R s.val (fun x => -g x) :=
     hg.toCubeVectorBesovHRegularity_neg_of_lt hp hss2
   let A : CoeffField d := publicCoeffField R (rootPointwiseCoeffFamily R a)
   let a0 : Mat d := scalarMatrix (d := d) sigma0
   let C : ℝ := 2 *
-    _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1
-  let B : ℝ := coarseFluxResponseRHSBound R A a0 s.1 u.toCubeSet.grad (fun x => -g x)
+    _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val
+  let B : ℝ := coarseFluxResponseRHSBound R A a0 s.val u.toCubeSet.grad (fun x => -g x)
   have hC : 0 ≤ C := mul_nonneg (by norm_num)
-    (_root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant_nonneg d s.1)
+    (_root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant_nonneg d s.val)
   have hB : 0 ≤ B := by
     dsimp [B, A, a0]
     exact coarseFluxResponseRHSBound_nonneg_of_bddAbove R
       (publicCoeffField R (rootPointwiseCoeffFamily R a))
       (scalarMatrix (d := d) sigma0) u.toCubeSet.grad (fun x => -g x)
-      s.2.1 hreg.partialSeminorms_bddAbove
+      s.property.1 hreg.partialSeminorms_bddAbove
   have hsplit : ENNReal.ofReal B =
-      ENNReal.ofReal (coarseFluxResponseRHSEnergyBound R A a0 s.1 u.toCubeSet.grad) +
-        ENNReal.ofReal (coarseFluxResponseRHSResponseCorrectionBound R A a0 s.1 (fun x => -g x)) +
-        ENNReal.ofReal (coarseFluxResponseRHSWeakFluxCorrectionBound R A s.1 (fun x => -g x)) +
-        ENNReal.ofReal (coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.1 (fun x => -g x))
+      ENNReal.ofReal (coarseFluxResponseRHSEnergyBound R A a0 s.val u.toCubeSet.grad) +
+        ENNReal.ofReal (coarseFluxResponseRHSResponseCorrectionBound R A a0 s.val (fun x => -g x)) +
+        ENNReal.ofReal (coarseFluxResponseRHSWeakFluxCorrectionBound R A s.val (fun x => -g x)) +
+        ENNReal.ofReal (coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.val (fun x => -g x))
           := by
     dsimp [B]
     exact ENNReal_ofReal_coarseFluxResponseRHSBound_eq_components_of_bddAbove
-      R A a0 u.toCubeSet.grad (fun x => -g x) s.2.1 hreg.partialSeminorms_bddAbove
+      R A a0 u.toCubeSet.grad (fun x => -g x) s.property.1 hreg.partialSeminorms_bddAbove
   have hapex :=
     ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_legacyApex_of_memCubeEuclideanFullWsp
     sigma0 hsigma0 s s2 p hp hss2 hg h
@@ -944,10 +944,11 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_legacyApex_compo
         ENNReal.ofReal (C * B) := by simpa only [C, B, A, a0] using hapex
     _ = ENNReal.ofReal C * ENNReal.ofReal B := ENNReal.ofReal_mul hC
     _ = ENNReal.ofReal C *
-        (ENNReal.ofReal (coarseFluxResponseRHSEnergyBound R A a0 s.1 u.toCubeSet.grad) +
-          ENNReal.ofReal (coarseFluxResponseRHSResponseCorrectionBound R A a0 s.1 (fun x => -g x)) +
-          ENNReal.ofReal (coarseFluxResponseRHSWeakFluxCorrectionBound R A s.1 (fun x => -g x)) +
-          ENNReal.ofReal (coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.1 (fun x => -g
+        (ENNReal.ofReal (coarseFluxResponseRHSEnergyBound R A a0 s.val u.toCubeSet.grad) +
+          ENNReal.ofReal (coarseFluxResponseRHSResponseCorrectionBound R A a0 s.val
+              (fun x => -g x)) +
+          ENNReal.ofReal (coarseFluxResponseRHSWeakFluxCorrectionBound R A s.val (fun x => -g x)) +
+          ENNReal.ofReal (coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.val (fun x => -g
             x))) := by rw [hsplit]
     _ = _ := by rfl
 
@@ -956,49 +957,49 @@ private theorem localCoarseGrainingPublicCorrectionEnvelopes
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain R))
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0) (s : FractionalOrder) :
     let a0 : Mat d := scalarMatrix (d := d) sigma0;
-    let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+    let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
       (rootPointwiseCoeffFamily R a) a0;
-    let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
+    let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity (.finite 2)
       (rootPointwiseCoeffFamily R a) a0;
     (Real.sqrt sigma0 *
-      poincareLowerEllipticityFactor R (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2) * H1 ≤
+      poincareLowerEllipticityFactor R (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2) * H1 ≤
       4 * (d : ℝ) * (H2 ^ 2 + 1)) ∧
-    (Real.sqrt (Book.Ch02.LambdaSq R (s.1 / 2) (.finite 2)
+    (Real.sqrt (Book.Ch02.LambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a)) *
-      Real.sqrt ((Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+      Real.sqrt ((Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a))⁻¹) ≤
       4 * (d : ℝ) * (H2 ^ 2 + 1)) ∧
     (sigma0 *
-      (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+      (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a))⁻¹ ≤
       4 * (d : ℝ) * (H2 ^ 2 + 1)) := by
   let a0 : Mat d := scalarMatrix (d := d) sigma0
-  let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+  let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
     (rootPointwiseCoeffFamily R a) a0
-  let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
+  let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity (.finite 2)
     (rootPointwiseCoeffFamily R a) a0
   have hresponseEnvelope : Real.sqrt sigma0 *
-      poincareLowerEllipticityFactor R (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2) * H1 ≤
+      poincareLowerEllipticityFactor R (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2) * H1 ≤
       4 * (d : ℝ) * (H2 ^ 2 + 1) := by
     simpa only [H1, H2, a0, Fintype.card_fin] using
       sqrt_sigma_mul_lower_mul_homogenizationError_le_qtwo_envelope R
-        (rootPointwiseCoeffFamily R a) sigma0 s.2.1 s.2.2.le hsigma0
+        (rootPointwiseCoeffFamily R a) sigma0 s.property.1 s.property.2.le hsigma0
   have hweakEnvelope :
-      Real.sqrt (Book.Ch02.LambdaSq R (s.1 / 2) (.finite 2)
+      Real.sqrt (Book.Ch02.LambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a)) *
-      Real.sqrt ((Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+      Real.sqrt ((Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a))⁻¹) ≤
       4 * (d : ℝ) * (H2 ^ 2 + 1) := by
     have hnormalized := qtwo_sqrt_weighted_product_le_envelope R
-      (rootPointwiseCoeffFamily R a) (t := s.1 / 2) (by linarith [s.2.1]) hsigma0
+      (rootPointwiseCoeffFamily R a) (t := s.val / 2) (by linarith [s.property.1]) hsigma0
     have hcancel :
-        Real.sqrt (sigma0⁻¹ * Book.Ch02.LambdaSq R (s.1 / 2) (.finite 2)
+        Real.sqrt (sigma0⁻¹ * Book.Ch02.LambdaSq R (s.val / 2) (.finite 2)
             (rootPointwiseCoeffFamily R a)) *
-          Real.sqrt (sigma0 * (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+          Real.sqrt (sigma0 * (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
             (rootPointwiseCoeffFamily R a))⁻¹) =
-        Real.sqrt (Book.Ch02.LambdaSq R (s.1 / 2) (.finite 2)
+        Real.sqrt (Book.Ch02.LambdaSq R (s.val / 2) (.finite 2)
             (rootPointwiseCoeffFamily R a)) *
-          Real.sqrt ((Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+          Real.sqrt ((Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
             (rootPointwiseCoeffFamily R a))⁻¹) := by
       rw [Real.sqrt_mul (inv_nonneg.mpr hsigma0.le),
         Real.sqrt_mul hsigma0.le, Real.sqrt_inv]
@@ -1006,16 +1007,16 @@ private theorem localCoarseGrainingPublicCorrectionEnvelopes
     rw [hcancel] at hnormalized
     simpa only [H2, a0, Fintype.card_fin] using hnormalized
   have hpoincareEnvelope : sigma0 *
-      (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+      (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a))⁻¹ ≤
       4 * (d : ℝ) * (H2 ^ 2 + 1) := by
     have hweighted := qtwo_weighted_ellipticity_envelope R
-      (rootPointwiseCoeffFamily R a) (t := s.1 / 2) (by linarith [s.2.1]) hsigma0
-    have hupper : 0 ≤ sigma0⁻¹ * Book.Ch02.LambdaSq R (s.1 / 2) (.finite 2)
+      (rootPointwiseCoeffFamily R a) (t := s.val / 2) (by linarith [s.property.1]) hsigma0
+    have hupper : 0 ≤ sigma0⁻¹ * Book.Ch02.LambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a) :=
       mul_nonneg (inv_nonneg.mpr hsigma0.le)
         (Book.Ch02.LambdaSq_finite_nonneg R (rootPointwiseCoeffFamily R a)
-          (by linarith [s.2.1]) (by norm_num))
+          (by linarith [s.property.1]) (by norm_num))
     simpa only [H2, a0, Fintype.card_fin] using (le_add_of_nonneg_left hupper).trans hweighted
   exact ⟨hresponseEnvelope, hweakEnvelope, hpoincareEnvelope⟩
 
@@ -1025,153 +1026,154 @@ private theorem localCoarseGrainingInternalCorrectionEnvelopes
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0) (s : FractionalOrder)
     (hEnvelopes :
       let a0 : Mat d := scalarMatrix (d := d) sigma0;
-      let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+      let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
         (rootPointwiseCoeffFamily R a) a0;
-      let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
+      let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity (.finite 2)
         (rootPointwiseCoeffFamily R a) a0;
       (Real.sqrt sigma0 *
-        poincareLowerEllipticityFactor R (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2) * H1 ≤
+        poincareLowerEllipticityFactor R (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2) *
+            H1 ≤
         4 * (d : ℝ) * (H2 ^ 2 + 1)) ∧
-      (Real.sqrt (Book.Ch02.LambdaSq R (s.1 / 2) (.finite 2)
+      (Real.sqrt (Book.Ch02.LambdaSq R (s.val / 2) (.finite 2)
           (rootPointwiseCoeffFamily R a)) *
-        Real.sqrt ((Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+        Real.sqrt ((Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
           (rootPointwiseCoeffFamily R a))⁻¹) ≤
         4 * (d : ℝ) * (H2 ^ 2 + 1)) ∧
       (sigma0 *
-        (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+        (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
           (rootPointwiseCoeffFamily R a))⁻¹ ≤
         4 * (d : ℝ) * (H2 ^ 2 + 1))) :
     let A : CoeffField d := publicCoeffField R (rootPointwiseCoeffFamily R a);
     let a0 : Mat d := scalarMatrix (d := d) sigma0;
-    let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+    let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
       (rootPointwiseCoeffFamily R a) a0;
-    let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
+    let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity (.finite 2)
       (rootPointwiseCoeffFamily R a) a0;
     (Real.sqrt (matNorm a0) *
-      Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) * H1 ≤
+      Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) * H1 ≤
       4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1)) ∧
-    (Real.sqrt (LambdaSq R (s.1 / 2) (.finite 2) A) *
-      Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) ≤
+    (Real.sqrt (LambdaSq R (s.val / 2) (.finite 2) A) *
+      Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) ≤
       4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1)) ∧
-    (matNorm a0 * (lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹ ≤
+    (matNorm a0 * (lambdaSq R (s.val / 2) (.finite 2) A)⁻¹ ≤
       4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1)) := by
   let A : CoeffField d := publicCoeffField R (rootPointwiseCoeffFamily R a)
   let a0 : Mat d := scalarMatrix (d := d) sigma0
-  let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+  let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
     (rootPointwiseCoeffFamily R a) a0
-  let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
+  let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity (.finite 2)
     (rootPointwiseCoeffFamily R a) a0
   obtain ⟨hresponseEnvelope, hweakEnvelope, hpoincareEnvelope⟩ := hEnvelopes
   have hH1_nonneg : 0 ≤ H1 := by
     dsimp [H1, a0]
     exact Book.Ch02.HomogenizationErrorOnCube_infinity_one_nonneg R
-      (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0) s.2.1
+      (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0) s.property.1
   have hd_nonneg : 0 ≤ (d : ℝ) := Nat.cast_nonneg d
   have hmat : Real.sqrt (matNorm a0) ≤ (d : ℝ) * Real.sqrt sigma0 := by
     dsimp [a0]
     exact sqrt_matNorm_scalarMatrix_le_dim_mul_sqrt hsigma0.le
-  have hlowerBridge : Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) ≤
+  have hlowerBridge : Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) ≤
       (d : ℝ) * poincareLowerEllipticityFactor R (rootPointwiseCoeffFamily R a)
-        (s.1 / 2) (.finite 2) := by
+        (s.val / 2) (.finite 2) := by
     dsimp [A]
     exact sqrt_lambdaSq_publicCoeffField_finite_two_inv_le_dim_mul_poincareLowerEllipticityFactor
-      R (rootPointwiseCoeffFamily R a) (by linarith [s.2.1])
-  have hupperBridge : Real.sqrt (LambdaSq R (s.1 / 2) (.finite 2) A) ≤
+      R (rootPointwiseCoeffFamily R a) (by linarith [s.property.1])
+  have hupperBridge : Real.sqrt (LambdaSq R (s.val / 2) (.finite 2) A) ≤
       (d : ℝ) * poincareUpperEllipticityFactor R (rootPointwiseCoeffFamily R a)
-        (s.1 / 2) (.finite 2) := by
+        (s.val / 2) (.finite 2) := by
     dsimp [A]
     exact sqrt_LambdaSq_publicCoeffField_finite_two_le_dim_mul_poincareUpperEllipticityFactor
-      R (rootPointwiseCoeffFamily R a) (by linarith [s.2.1])
-  have hinvBridge : (lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹ ≤
-      (d : ℝ) * (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+      R (rootPointwiseCoeffFamily R a) (by linarith [s.property.1])
+  have hinvBridge : (lambdaSq R (s.val / 2) (.finite 2) A)⁻¹ ≤
+      (d : ℝ) * (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
         (rootPointwiseCoeffFamily R a))⁻¹ := by
     dsimp [A]
     simpa [lambdaSq, Book.Ch02.lambdaSq, Real.rpow_neg_one] using
       lambdaSq_publicCoeffField_finite_two_inv_le_dim_mul_public_rpow_neg_one
-        R (rootPointwiseCoeffFamily R a) (s := s.1 / 2) (by linarith [s.2.1])
+        R (rootPointwiseCoeffFamily R a) (s := s.val / 2) (by linarith [s.property.1])
   have hupper_nonneg : 0 ≤ poincareUpperEllipticityFactor R
-      (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2) := by
+      (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2) := by
     rw [poincareUpperEllipticityFactor_finite_two_eq_sqrt_local]
     exact Real.sqrt_nonneg _
   have hlower_nonneg : 0 ≤ poincareLowerEllipticityFactor R
-      (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2) := by
+      (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2) := by
     rw [poincareLowerEllipticityFactor_finite_two_eq_sqrt_inv_local]
     exact Real.sqrt_nonneg _
   have hresponseRaw : Real.sqrt (matNorm a0) *
-      Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) * H1 ≤
+      Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) * H1 ≤
       4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1) := by
     have hprod : Real.sqrt (matNorm a0) *
-        Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) ≤
+        Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) ≤
         ((d : ℝ) * Real.sqrt sigma0) *
           ((d : ℝ) * poincareLowerEllipticityFactor R
-            (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2)) :=
+            (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2)) :=
       mul_le_mul hmat hlowerBridge (Real.sqrt_nonneg _)
         (mul_nonneg hd_nonneg (Real.sqrt_nonneg _))
     calc
       Real.sqrt (matNorm a0) *
-          Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) * H1 ≤
+          Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) * H1 ≤
           (((d : ℝ) * Real.sqrt sigma0) *
             ((d : ℝ) * poincareLowerEllipticityFactor R
-              (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2))) * H1 :=
+              (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2))) * H1 :=
         mul_le_mul_of_nonneg_right hprod hH1_nonneg
       _ = (d : ℝ) ^ 2 *
           (Real.sqrt sigma0 * poincareLowerEllipticityFactor R
-            (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2) * H1) := by ring
+            (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2) * H1) := by ring
       _ ≤ (d : ℝ) ^ 2 * (4 * (d : ℝ) * (H2 ^ 2 + 1)) :=
         mul_le_mul_of_nonneg_left hresponseEnvelope (sq_nonneg _)
       _ = 4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1) := by ring
-  have hweakRaw : Real.sqrt (LambdaSq R (s.1 / 2) (.finite 2) A) *
-      Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) ≤
+  have hweakRaw : Real.sqrt (LambdaSq R (s.val / 2) (.finite 2) A) *
+      Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) ≤
       4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1) := by
-    have hprod : Real.sqrt (LambdaSq R (s.1 / 2) (.finite 2) A) *
-        Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) ≤
+    have hprod : Real.sqrt (LambdaSq R (s.val / 2) (.finite 2) A) *
+        Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) ≤
         ((d : ℝ) * poincareUpperEllipticityFactor R
-          (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2)) *
+          (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2)) *
         ((d : ℝ) * poincareLowerEllipticityFactor R
-          (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2)) :=
+          (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2)) :=
       mul_le_mul hupperBridge hlowerBridge (Real.sqrt_nonneg _)
         (mul_nonneg hd_nonneg hupper_nonneg)
     have hpublic : poincareUpperEllipticityFactor R (rootPointwiseCoeffFamily R a)
-        (s.1 / 2) (.finite 2) * poincareLowerEllipticityFactor R
-          (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2) ≤
+        (s.val / 2) (.finite 2) * poincareLowerEllipticityFactor R
+          (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2) ≤
         4 * (d : ℝ) * (H2 ^ 2 + 1) := by
       rw [poincareUpperEllipticityFactor_finite_two_eq_sqrt_local,
         poincareLowerEllipticityFactor_finite_two_eq_sqrt_inv_local]
       exact hweakEnvelope
     calc
-      Real.sqrt (LambdaSq R (s.1 / 2) (.finite 2) A) *
-          Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) ≤
+      Real.sqrt (LambdaSq R (s.val / 2) (.finite 2) A) *
+          Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) ≤
           ((d : ℝ) * poincareUpperEllipticityFactor R
-            (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2)) *
+            (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2)) *
           ((d : ℝ) * poincareLowerEllipticityFactor R
-            (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2)) := hprod
+            (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2)) := hprod
       _ = (d : ℝ) ^ 2 *
           (poincareUpperEllipticityFactor R (rootPointwiseCoeffFamily R a)
-            (s.1 / 2) (.finite 2) * poincareLowerEllipticityFactor R
-              (rootPointwiseCoeffFamily R a) (s.1 / 2) (.finite 2)) := by ring
+            (s.val / 2) (.finite 2) * poincareLowerEllipticityFactor R
+              (rootPointwiseCoeffFamily R a) (s.val / 2) (.finite 2)) := by ring
       _ ≤ (d : ℝ) ^ 2 * (4 * (d : ℝ) * (H2 ^ 2 + 1)) :=
         mul_le_mul_of_nonneg_left hpublic (sq_nonneg _)
       _ = 4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1) := by ring
-  have hpoincareRaw : matNorm a0 * (lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹ ≤
+  have hpoincareRaw : matNorm a0 * (lambdaSq R (s.val / 2) (.finite 2) A)⁻¹ ≤
       4 * (d : ℝ) ^ 3 * (H2 ^ 2 + 1) := by
     have hmatRaw : matNorm a0 ≤ (d : ℝ) * sigma0 := by
       dsimp [a0]
       exact matNorm_scalarMatrix_le_dim_mul hsigma0.le
-    have hprod : matNorm a0 * (lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹ ≤
+    have hprod : matNorm a0 * (lambdaSq R (s.val / 2) (.finite 2) A)⁻¹ ≤
         ((d : ℝ) * sigma0) * ((d : ℝ) *
-          (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+          (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
             (rootPointwiseCoeffFamily R a))⁻¹) :=
       mul_le_mul hmatRaw hinvBridge
         (inv_nonneg.mpr (multiscale_ellipticity_lambdaSq_finite_nonneg R
-          (s.1 / 2) 2 A (by norm_num) (by linarith [s.2.1])))
+          (s.val / 2) 2 A (by norm_num) (by linarith [s.property.1])))
         (mul_nonneg hd_nonneg hsigma0.le)
     calc
-      matNorm a0 * (lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹ ≤
+      matNorm a0 * (lambdaSq R (s.val / 2) (.finite 2) A)⁻¹ ≤
           ((d : ℝ) * sigma0) * ((d : ℝ) *
-            (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+            (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
               (rootPointwiseCoeffFamily R a))⁻¹) := hprod
       _ = (d : ℝ) ^ 2 *
-          (sigma0 * (Book.Ch02.lambdaSq R (s.1 / 2) (.finite 2)
+          (sigma0 * (Book.Ch02.lambdaSq R (s.val / 2) (.finite 2)
             (rootPointwiseCoeffFamily R a))⁻¹) := by ring
       _ ≤ (d : ℝ) ^ 2 * (4 * (d : ℝ) * (H2 ^ 2 + 1)) :=
         mul_le_mul_of_nonneg_left hpoincareEnvelope (sq_nonneg _)
@@ -1210,58 +1212,62 @@ private theorem localCoarseGrainingComponentSum_le_absorbedEnvelope
     (hX_nonneg : 0 ≤ X) (hY_nonneg : 0 ≤ Y)
     (henergy :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSEnergyBound R A a0 s.1 F ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSEnergyBound R A a0 s.val F ≤
       (2 * (_root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1)
         * (d : ℝ)) * X)
     (hresponse :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSResponseCorrectionBound R A a0 s.1 (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSResponseCorrectionBound R A a0 s.val (fun x => -g x) ≤
       (8 * (_root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1)
         * (d : ℝ) ^ 3) * Y)
     (hweak :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSWeakFluxCorrectionBound R A s.1 (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSWeakFluxCorrectionBound R A s.val (fun x => -g x) ≤
       (8 * (_root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1)
         * (d : ℝ) ^ 3) * Y)
     (hpoincare :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.1 (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.val (fun x => -g x) ≤
       (8 * (_root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1)
         * (d : ℝ) ^ 3) * Y) :
     (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSBound R A a0 s.1 F (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSBound R A a0 s.val F (fun x => -g x) ≤
       localCoarseGrainingOneCubeConstant d * (X + Y) := by
   let M : ℝ := _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1
   have hreal :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSBound R A a0 s.1 F (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSBound R A a0 s.val F (fun x => -g x) ≤
       localCoarseGrainingOneCubeConstant d * (X + Y) := by
     rw [coarseFluxResponseRHSBound_eq_component_sum]
     calc
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-          (coarseFluxResponseRHSEnergyBound R A a0 s.1 F +
-            coarseFluxResponseRHSResponseCorrectionBound R A a0 s.1 (fun x => -g x) +
-            coarseFluxResponseRHSWeakFluxCorrectionBound R A s.1 (fun x => -g x) +
-            coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.1 (fun x => -g x)) =
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+          (coarseFluxResponseRHSEnergyBound R A a0 s.val F +
+            coarseFluxResponseRHSResponseCorrectionBound R A a0 s.val (fun x => -g x) +
+            coarseFluxResponseRHSWeakFluxCorrectionBound R A s.val (fun x => -g x) +
+            coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.val (fun x => -g x)) =
           (2 *
-            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-            coarseFluxResponseRHSEnergyBound R A a0 s.1 F +
+            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val)
+                *
+            coarseFluxResponseRHSEnergyBound R A a0 s.val F +
           (2 *
-            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-            coarseFluxResponseRHSResponseCorrectionBound R A a0 s.1 (fun x => -g x) +
+            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val)
+                *
+            coarseFluxResponseRHSResponseCorrectionBound R A a0 s.val (fun x => -g x) +
           (2 *
-            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-            coarseFluxResponseRHSWeakFluxCorrectionBound R A s.1 (fun x => -g x) +
+            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val)
+                *
+            coarseFluxResponseRHSWeakFluxCorrectionBound R A s.val (fun x => -g x) +
           (2 *
-            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-            coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.1 (fun x => -g x) := by ring
+            _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val)
+                *
+            coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.val (fun x => -g x) := by ring
       _ ≤ (2 * M * (d : ℝ)) * X + (8 * M * (d : ℝ) ^ 3) * Y +
           (8 * M * (d : ℝ) ^ 3) * Y + (8 * M * (d : ℝ) ^ 3) * Y := by
         gcongr
@@ -1274,35 +1280,35 @@ private theorem localCoarseGrainingComponentSum_le_absorbedEnvelope
 private theorem localCoarseGrainingEnergyComponent_le_scalarEnvelope
     {d : ℕ} (R : TriadicCube d) (A : CoeffField d) (a0 : Mat d)
     (s : FractionalOrder) (F : Vec d → Vec d) {sigma0 H1 M : ℝ}
-    (hH1eq : HomogenizationErrorOnCube R s.1 .infinity (.finite 1) A a0 = H1)
+    (hH1eq : HomogenizationErrorOnCube R s.val .infinity (.finite 1) A a0 = H1)
     (hH1_nonneg : 0 ≤ H1) (hM_nonneg : 0 ≤ M)
     (hC : 2 *
-      _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1 ≤
+      _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val ≤
         2 * M)
     (hmat : Real.sqrt (matNorm a0) ≤ (d : ℝ) * Real.sqrt sigma0) :
     (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSEnergyBound R A a0 s.1 F ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSEnergyBound R A a0 s.val F ≤
       (2 * M * (d : ℝ)) *
-        (s.1⁻¹ * Real.sqrt sigma0 * H1 *
+        (s.val⁻¹ * Real.sqrt sigma0 * H1 *
           Real.sqrt (cubeAverage R (coefficientEnergyDensity A F))) := by
   let E : ℝ := Real.sqrt (cubeAverage R (coefficientEnergyDensity A F))
-  let X : ℝ := s.1⁻¹ * Real.sqrt sigma0 * H1 * E
+  let X : ℝ := s.val⁻¹ * Real.sqrt sigma0 * H1 * E
   have hE_nonneg : 0 ≤ E := Real.sqrt_nonneg _
   have hd_nonneg : 0 ≤ (d : ℝ) := Nat.cast_nonneg d
-  have hs_inv_nonneg : 0 ≤ s.1⁻¹ := inv_nonneg.mpr s.2.1.le
+  have hs_inv_nonneg : 0 ≤ s.val⁻¹ := inv_nonneg.mpr s.property.1.le
   unfold coarseFluxResponseRHSEnergyBound
   rw [hH1eq]
   change
     (2 *
-      _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        (s.1⁻¹ * Real.sqrt (matNorm a0) * H1 * E) ≤
+      _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        (s.val⁻¹ * Real.sqrt (matNorm a0) * H1 * E) ≤
       (2 * M * (d : ℝ)) * X
   calc
     (2 *
-      _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        (s.1⁻¹ * Real.sqrt (matNorm a0) * H1 * E) ≤
-        (2 * M) * (s.1⁻¹ * ((d : ℝ) * Real.sqrt sigma0) *
+      _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        (s.val⁻¹ * Real.sqrt (matNorm a0) * H1 * E) ≤
+        (2 * M) * (s.val⁻¹ * ((d : ℝ) * Real.sqrt sigma0) *
           H1 * E) := by
           gcongr
     _ = (2 * M * (d : ℝ)) * X := by ring
@@ -1333,54 +1339,54 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrain
     {u : H1Function (openCubeSet R)} {g : Vec d → Vec d}
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     (s s2 : FractionalOrder) (p : FiniteLpExponent)
-    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.1 < s2.1)
+    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.val < s2.val)
     (hg : MemCubeEuclideanFullWsp R s2 p g)
     (h : IsForcedEquation R a u g) :
     ENNReal.ofReal ‖cubeAverageVec R
         (fluxDefect a.toCoeffField (scalarMatrix (d := d) sigma0) u.toCubeSet.grad)‖ ≤
       ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-        (ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
-            ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+        (ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+            ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
               (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0)) *
             localSymmetricEnergyENorm R a u +
-          ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) * (1 + ENNReal.ofReal
-              (Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
+          ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) * (1 + ENNReal.ofReal
+              (Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity (.finite 2)
                 (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0)) ^ 2) *
-            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) := by
+            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) := by
   let A : CoeffField d := publicCoeffField R (rootPointwiseCoeffFamily R a)
   let a0 : Mat d := scalarMatrix (d := d) sigma0
-  let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+  let H1 : ℝ := Book.Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
     (rootPointwiseCoeffFamily R a) a0
-  let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
+  let H2 : ℝ := Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity (.finite 2)
     (rootPointwiseCoeffFamily R a) a0
   let E : ℝ := Real.sqrt (cubeAverage R (coefficientEnergyDensity A u.toCubeSet.grad))
-  let B : ℝ := cubeBesovPositiveVectorSeminormTwo R s.1 g
+  let B : ℝ := cubeBesovPositiveVectorSeminormTwo R s.val g
   let M : ℝ := _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1
-  let X : ℝ := s.1⁻¹ * Real.sqrt sigma0 * H1 * E
-  let Y : ℝ := Real.rpow s.1 (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B
+  let X : ℝ := s.val⁻¹ * Real.sqrt sigma0 * H1 * E
+  let Y : ℝ := Real.rpow s.val (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B
   have hBdd : BddAbove (Set.range fun N : ℕ =>
-      cubeBesovPositiveVectorPartialSeminormTwo R s.1 N g) :=
+      cubeBesovPositiveVectorPartialSeminormTwo R s.val N g) :=
     cubeBesovPositiveVectorPartialSeminormTwo_bddAbove_of_memLp_finiteP R s s2 hss2 p hp g hg
-  have hBneg : cubeBesovPositiveVectorSeminormTwo R s.1 (fun x => -g x) = B := by
+  have hBneg : cubeBesovPositiveVectorSeminormTwo R s.val (fun x => -g x) = B := by
     dsimp [B]
-    exact cubeBesovPositiveVectorSeminormTwo_neg_of_memLp R s.1 g
+    exact cubeBesovPositiveVectorSeminormTwo_neg_of_memLp R s.val g
       (MemCubeEuclideanFullWsp.memLpTwo hp hg)
   have hB_nonneg : 0 ≤ B := by
     dsimp [B]
-    exact cubeBesovPositiveVectorSeminormTwo_nonneg_of_bddAbove R s.1 g hBdd
+    exact cubeBesovPositiveVectorSeminormTwo_nonneg_of_bddAbove R s.val g hBdd
   have hH1_nonneg : 0 ≤ H1 := by
     dsimp [H1, a0]
     exact Book.Ch02.HomogenizationErrorOnCube_infinity_one_nonneg R
-      (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0) s.2.1
+      (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0) s.property.1
   have hH2_nonneg : 0 ≤ H2 :=
     homogenizationErrorInfinityTwo_nonnegative R (rootPointwiseCoeffFamily R a) a0
-      (by nlinarith [s.2.1.le])
+      (by nlinarith [s.property.1.le])
   have hE_nonneg : 0 ≤ E := Real.sqrt_nonneg _
   have hd_nonneg : 0 ≤ (d : ℝ) := Nat.cast_nonneg d
-  have hs_inv_nonneg : 0 ≤ s.1⁻¹ := inv_nonneg.mpr s.2.1.le
-  have hrpow52_nonneg : 0 ≤ Real.rpow s.1 (-(5 / 2 : ℝ)) := Real.rpow_nonneg s.2.1.le _
-  have hrpow9_nonneg : 0 ≤ Real.rpow s.1 (-(9 / 2 : ℝ)) := Real.rpow_nonneg s.2.1.le _
-  have hrpow3_nonneg : 0 ≤ Real.rpow s.1 (-3 : ℝ) := Real.rpow_nonneg s.2.1.le _
+  have hs_inv_nonneg : 0 ≤ s.val⁻¹ := inv_nonneg.mpr s.property.1.le
+  have hrpow52_nonneg : 0 ≤ Real.rpow s.val (-(5 / 2 : ℝ)) := Real.rpow_nonneg s.property.1.le _
+  have hrpow9_nonneg : 0 ≤ Real.rpow s.val (-(9 / 2 : ℝ)) := Real.rpow_nonneg s.property.1.le _
+  have hrpow3_nonneg : 0 ≤ Real.rpow s.val (-3 : ℝ) := Real.rpow_nonneg s.property.1.le _
   have hX_nonneg : 0 ≤ X := by
     dsimp [X]
     exact mul_nonneg (mul_nonneg (mul_nonneg hs_inv_nonneg (Real.sqrt_nonneg _)) hH1_nonneg)
@@ -1393,102 +1399,102 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrain
     exact
       _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant_nonneg d 1
   have hC : 2 *
-    _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1 ≤
+    _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val ≤
       2 * M := by
     dsimp [M]
     exact mul_le_mul_of_nonneg_left
-      (zeroTraceDirichletCorrectedWeakFluxApexConstant_le_one s.1 s.2.1 s.2.2.le)
+      (zeroTraceDirichletCorrectedWeakFluxApexConstant_le_one s.val s.property.1 s.property.2.le)
       (by norm_num)
   have hmat : Real.sqrt (matNorm a0) ≤ (d : ℝ) * Real.sqrt sigma0 := by
     dsimp [a0]
     exact sqrt_matNorm_scalarMatrix_le_dim_mul_sqrt hsigma0.le
-  have hpow52 : Real.rpow s.1 (-(5 / 2 : ℝ)) ≤ Real.rpow s.1 (-(9 / 2 : ℝ)) :=
-    rpow_neg_five_halves_le_rpow_neg_nine_halves s.2.1 s.2.2.le
-  have hpow3 : Real.rpow s.1 (-3 : ℝ) ≤ Real.rpow s.1 (-(9 / 2 : ℝ)) :=
-    rpow_neg_three_le_rpow_neg_nine_halves s.2.1 s.2.2.le
+  have hpow52 : Real.rpow s.val (-(5 / 2 : ℝ)) ≤ Real.rpow s.val (-(9 / 2 : ℝ)) :=
+    rpow_neg_five_halves_le_rpow_neg_nine_halves s.property.1 s.property.2.le
+  have hpow3 : Real.rpow s.val (-3 : ℝ) ≤ Real.rpow s.val (-(9 / 2 : ℝ)) :=
+    rpow_neg_three_le_rpow_neg_nine_halves s.property.1 s.property.2.le
   have hPublicEnvelopes := localCoarseGrainingPublicCorrectionEnvelopes R a sigma0 hsigma0 s
-  have hH1eq : HomogenizationErrorOnCube R s.1 .infinity (.finite 1) A a0 = H1 := by
+  have hH1eq : HomogenizationErrorOnCube R s.val .infinity (.finite 1) A a0 = H1 := by
     dsimp [A, H1]
     exact homogenizationErrorOnCube_publicCoeffField_infinity_one_eq_ch02
-      (rootPointwiseCoeffFamily R a) R s.1 a0
+      (rootPointwiseCoeffFamily R a) R s.val a0
   obtain ⟨hresponseRaw, hweakRaw, hpoincareRaw⟩ :=
     localCoarseGrainingInternalCorrectionEnvelopes R a sigma0 hsigma0 s hPublicEnvelopes
   have henergy : (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSEnergyBound R A a0 s.1 u.toCubeSet.grad ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSEnergyBound R A a0 s.val u.toCubeSet.grad ≤
       (2 * M * (d : ℝ)) * X :=
     localCoarseGrainingEnergyComponent_le_scalarEnvelope R A a0 s u.toCubeSet.grad
       hH1eq hH1_nonneg hM_nonneg hC hmat
   have hresponse :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSResponseCorrectionBound R A a0 s.1 (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSResponseCorrectionBound R A a0 s.val (fun x => -g x) ≤
       (8 * M * (d : ℝ) ^ 3) * Y := by
     unfold coarseFluxResponseRHSResponseCorrectionBound
     rw [hBneg]
     rw [hH1eq]
     have hraw_nonneg : 0 ≤ Real.sqrt (matNorm a0) *
-        Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) * H1 :=
+        Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) * H1 :=
       mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hH1_nonneg
     calc
       _ = (2 *
-          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-          (Real.rpow s.1 (-(5 / 2 : ℝ)) *
+          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+          (Real.rpow s.val (-(5 / 2 : ℝ)) *
             (Real.sqrt (matNorm a0) *
-              Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) * H1) * B) := by ring
+              Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) * H1) * B) := by ring
       _ ≤ (8 * M * (d : ℝ) ^ 3) *
-          (Real.rpow s.1 (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B) :=
+          (Real.rpow s.val (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B) :=
         scaledCorrection_le_of_envelopeBounds hC hM_nonneg
           hrpow52_nonneg hrpow9_nonneg hraw_nonneg hB_nonneg
           hpow52 hresponseRaw
       _ = (8 * M * (d : ℝ) ^ 3) * Y := by rfl
   have hweak :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSWeakFluxCorrectionBound R A s.1 (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSWeakFluxCorrectionBound R A s.val (fun x => -g x) ≤
       (8 * M * (d : ℝ) ^ 3) * Y := by
     unfold coarseFluxResponseRHSWeakFluxCorrectionBound
     rw [hBneg]
-    have hraw_nonneg : 0 ≤ Real.sqrt (LambdaSq R (s.1 / 2) (.finite 2) A) *
-        Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) :=
+    have hraw_nonneg : 0 ≤ Real.sqrt (LambdaSq R (s.val / 2) (.finite 2) A) *
+        Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) :=
       mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
     calc
       _ = (2 *
-          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-          (Real.rpow s.1 (-(5 / 2 : ℝ)) * (Real.sqrt (LambdaSq R (s.1 / 2) (.finite 2) A) *
-            Real.sqrt ((lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹)) * B) := by ring
+          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+          (Real.rpow s.val (-(5 / 2 : ℝ)) * (Real.sqrt (LambdaSq R (s.val / 2) (.finite 2) A) *
+            Real.sqrt ((lambdaSq R (s.val / 2) (.finite 2) A)⁻¹)) * B) := by ring
       _ ≤ (8 * M * (d : ℝ) ^ 3) *
-          (Real.rpow s.1 (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B) :=
+          (Real.rpow s.val (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B) :=
         scaledCorrection_le_of_envelopeBounds hC hM_nonneg
           hrpow52_nonneg hrpow9_nonneg hraw_nonneg hB_nonneg
           hpow52 hweakRaw
       _ = (8 * M * (d : ℝ) ^ 3) * Y := by rfl
   have hpoincare :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.1 (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSPoincareCorrectionBound R A a0 s.val (fun x => -g x) ≤
       (8 * M * (d : ℝ) ^ 3) * Y := by
     unfold coarseFluxResponseRHSPoincareCorrectionBound
     rw [hBneg]
-    have hraw_nonneg : 0 ≤ matNorm a0 * (lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹ :=
+    have hraw_nonneg : 0 ≤ matNorm a0 * (lambdaSq R (s.val / 2) (.finite 2) A)⁻¹ :=
       mul_nonneg (matNorm_nonneg _) (inv_nonneg.mpr
-        (multiscale_ellipticity_lambdaSq_finite_nonneg R (s.1 / 2) 2 A
-          (by norm_num) (by linarith [s.2.1])))
+        (multiscale_ellipticity_lambdaSq_finite_nonneg R (s.val / 2) 2 A
+          (by norm_num) (by linarith [s.property.1])))
     calc
       _ = (2 *
-          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-          (Real.rpow s.1 (-3 : ℝ) *
-            (matNorm a0 * (lambdaSq R (s.1 / 2) (.finite 2) A)⁻¹) * B) := by ring
+          _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+          (Real.rpow s.val (-3 : ℝ) *
+            (matNorm a0 * (lambdaSq R (s.val / 2) (.finite 2) A)⁻¹) * B) := by ring
       _ ≤ (8 * M * (d : ℝ) ^ 3) *
-          (Real.rpow s.1 (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B) :=
+          (Real.rpow s.val (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B) :=
         scaledCorrection_le_of_envelopeBounds hC hM_nonneg
           hrpow3_nonneg hrpow9_nonneg hraw_nonneg hB_nonneg
           hpow3 hpoincareRaw
       _ = (8 * M * (d : ℝ) ^ 3) * Y := by rfl
   have hreal :
       (2 *
-        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
-        coarseFluxResponseRHSBound R A a0 s.1 u.toCubeSet.grad (fun x => -g x) ≤
+        _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.val) *
+        coarseFluxResponseRHSBound R A a0 s.val u.toCubeSet.grad (fun x => -g x) ≤
       localCoarseGrainingOneCubeConstant d * (X + Y) :=
     localCoarseGrainingComponentSum_le_absorbedEnvelope R A a0 s
       u.toCubeSet.grad g hX_nonneg hY_nonneg henergy hresponse hweak hpoincare
@@ -1503,16 +1509,16 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrain
     dsimp [E, A]
     exact ENNReal_ofReal_sqrt_cubeAverage_public_energy_eq_localSymmetricEnergy R a u
   have hXENN : ENNReal.ofReal X =
-      ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+      ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
         ENNReal.ofReal H1 * localSymmetricEnergyENorm R a u := by
-    rw [show X = s.1⁻¹ * Real.sqrt sigma0 * H1 * E by rfl]
+    rw [show X = s.val⁻¹ * Real.sqrt sigma0 * H1 * E by rfl]
     rw [ENNReal.ofReal_mul (mul_nonneg (mul_nonneg hs_inv_nonneg (Real.sqrt_nonneg _)) hH1_nonneg),
       ENNReal.ofReal_mul (mul_nonneg hs_inv_nonneg (Real.sqrt_nonneg _)),
       ENNReal.ofReal_mul hs_inv_nonneg, henergyENN]
   have hYENN : ENNReal.ofReal Y =
-      ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+      ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
         (1 + ENNReal.ofReal H2 ^ 2) * ENNReal.ofReal B := by
-    rw [show Y = Real.rpow s.1 (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B by rfl]
+    rw [show Y = Real.rpow s.val (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B by rfl]
     rw [ENNReal.ofReal_mul (mul_nonneg hrpow9_nonneg (add_nonneg (sq_nonneg H2) zero_le_one)),
       ENNReal.ofReal_mul hrpow9_nonneg, ENNReal.ofReal_add (sq_nonneg H2) zero_le_one,
       ENNReal.ofReal_pow]

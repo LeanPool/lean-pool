@@ -442,15 +442,17 @@ theorem specialWeakNormManuscriptRHSAtScale_le_coarseFluctuationManuscriptRHSAtS
     have h :=
       integrable_specialGradientWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialGradientWeakNormSquare at h
-    simpa [gradWeak, Q, s, p_e, q_e, p0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialGradientWeakNormSquare
+    rfl
   have hFluxSq :
       Integrable (fun a : RegCoeffField d => (fluxWeak a) ^ 2) P := by
     have h :=
       integrable_specialFluxWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialFluxWeakNormSquare at h
-    simpa [fluxWeak, Q, t, p_e, q_e, q0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialFluxWeakNormSquare
+    rfl
   have hOsc := hOsc_all hP hStruct hP4 hkm e he hε hε_le
   have hLin := hLin_all hP hStruct hP4 hkm e he hε hε_le
       (by simpa [gradWeak, Q, s, p_e, q_e, p0_e, β] using hGradSq)
@@ -597,15 +599,17 @@ theorem JUpperBoundCoarseFluctuations_homogenizationScale
     have h :=
       integrable_specialGradientWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialGradientWeakNormSquare at h
-    simpa [gradWeak, Q, s, p_e, q_e, p0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialGradientWeakNormSquare
+    rfl
   have hFluxSq :
       Integrable (fun a : RegCoeffField d => (fluxWeak a) ^ 2) P := by
     have h :=
       integrable_specialFluxWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialFluxWeakNormSquare at h
-    simpa [fluxWeak, Q, t, p_e, q_e, q0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialFluxWeakNormSquare
+    rfl
   have hRHS := hRHS_all hP hstat hStruct hP4 rfl hkm e he hε hε_le
   dsimp only
   exact

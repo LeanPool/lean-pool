@@ -33,7 +33,7 @@ open scoped BigOperators ENNReal
 noncomputable section
 
 private theorem triadicContinuousKScale_eq_rpow (j : ℕ) :
-    (triadicContinuousKScale j).1 = Real.rpow 3 (-(j : ℝ)) := by
+    (triadicContinuousKScale j).val = Real.rpow 3 (-(j : ℝ)) := by
   change ((3 : ℝ)⁻¹) ^ j = Real.rpow 3 (-(j : ℝ))
   rw [← Real.rpow_natCast, Real.inv_rpow (by norm_num : (0 : ℝ) ≤ 3)]
   symm
@@ -41,19 +41,19 @@ private theorem triadicContinuousKScale_eq_rpow (j : ℕ) :
 
 private theorem triadicContinuousKSample_weight_eq_depth_weight_sq
     (s : FractionalOrder) (j : ℕ) :
-    Real.rpow (triadicContinuousKScale j).1 (-2 * s.1) =
-      (Real.rpow 3 (s.1 * (j : ℝ))) ^ 2 := by
+    Real.rpow (triadicContinuousKScale j).val (-2 * s.val) =
+      (Real.rpow 3 (s.val * (j : ℝ))) ^ 2 := by
   rw [triadicContinuousKScale_eq_rpow]
   calc
-    Real.rpow (Real.rpow 3 (-(j : ℝ))) (-2 * s.1) =
-        Real.rpow 3 ((-(j : ℝ)) * (-2 * s.1)) :=
+    Real.rpow (Real.rpow 3 (-(j : ℝ))) (-2 * s.val) =
+        Real.rpow 3 ((-(j : ℝ)) * (-2 * s.val)) :=
       (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _).symm
-    _ = Real.rpow 3 ((s.1 * (j : ℝ)) * 2) := by
+    _ = Real.rpow 3 ((s.val * (j : ℝ)) * 2) := by
       congr 1
       ring
-    _ = Real.rpow (Real.rpow 3 (s.1 * (j : ℝ))) (2 : ℝ) :=
+    _ = Real.rpow (Real.rpow 3 (s.val * (j : ℝ))) (2 : ℝ) :=
       Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _
-    _ = (Real.rpow 3 (s.1 * (j : ℝ))) ^ 2 :=
+    _ = (Real.rpow 3 (s.val * (j : ℝ))) ^ 2 :=
       Real.rpow_natCast _ 2
 
 /-- The squared continuous/discrete bridge factor is finite as an extended
@@ -67,9 +67,9 @@ private theorem triadicContinuousKSampleTerm_le_mul_discreteDepthTerm
     triadicContinuousKSampleTerm s F j ≤
       ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
         ENNReal.ofReal
-          ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.1 F j) ^ 2) := by
+          ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.val F j) ^ 2) := by
   let C : ℝ := continuousDiscreteKBridgeConstant d
-  let W : ℝ := Real.rpow 3 (s.1 * (j : ℝ))
+  let W : ℝ := Real.rpow 3 (s.val * (j : ℝ))
   let Kc : ℝ := continuousKFunctional (triadicContinuousKScale j) F
   let Kd : ℝ := cubeVectorKFunctional (originCube d 0)
     (Real.rpow 3 (-(j : ℝ))) F
@@ -101,11 +101,11 @@ private theorem triadicContinuousKSampleTerm_le_mul_discreteDepthTerm
 private theorem discreteDepthTerm_le_mul_triadicContinuousKSampleTerm
     {d : ℕ} (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (j : ℕ) :
     ENNReal.ofReal
-        ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.1 F j) ^ 2) ≤
+        ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.val F j) ^ 2) ≤
       ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
         triadicContinuousKSampleTerm s F j := by
   let C : ℝ := continuousDiscreteKBridgeConstant d
-  let W : ℝ := Real.rpow 3 (s.1 * (j : ℝ))
+  let W : ℝ := Real.rpow 3 (s.val * (j : ℝ))
   let Kc : ℝ := continuousKFunctional (triadicContinuousKScale j) F
   let Kd : ℝ := cubeVectorKFunctional (originCube d 0)
     (Real.rpow 3 (-(j : ℝ))) F
@@ -140,9 +140,9 @@ sum of depth energies. -/
 theorem ofReal_sq_cubeKPartialSeminorm_eq_sum_depthTerms
     {d : ℕ} (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (N : ℕ) :
     ENNReal.ofReal
-        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2) =
+        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2) =
       ∑ j ∈ Finset.range (N + 1), ENNReal.ofReal
-        ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.1 F j) ^ 2) := by
+        ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.val F j) ^ 2) := by
   rw [sq_cubeKBesovVectorPartialSeminormTwo]
   exact ENNReal.ofReal_sum_of_nonneg fun j _ => sq_nonneg _
 
@@ -151,32 +151,32 @@ private theorem finite_triadicContinuousKSampleSum_le_mul_cubeKPartial
     (∑ j ∈ Finset.range (N + 1), triadicContinuousKSampleTerm s F j) ≤
       ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
         ENNReal.ofReal
-          ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2) := by
+          ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2) := by
   calc
     (∑ j ∈ Finset.range (N + 1), triadicContinuousKSampleTerm s F j)
         ≤ ∑ j ∈ Finset.range (N + 1),
           ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
             ENNReal.ofReal
-              ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.1 F j) ^ 2) := by
+              ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.val F j) ^ 2) := by
             apply Finset.sum_le_sum
             intro j hj
             exact triadicContinuousKSampleTerm_le_mul_discreteDepthTerm s F j
     _ = ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
         (∑ j ∈ Finset.range (N + 1), ENNReal.ofReal
-          ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.1 F j) ^ 2)) := by
+          ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.val F j) ^ 2)) := by
             rw [Finset.mul_sum]
     _ = _ := by rw [← ofReal_sq_cubeKPartialSeminorm_eq_sum_depthTerms]
 
 private theorem cubeKPartial_le_mul_finite_triadicContinuousKSampleSum
     {d : ℕ} (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (N : ℕ) :
     ENNReal.ofReal
-        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2) ≤
+        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2) ≤
       ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
         (∑ j ∈ Finset.range (N + 1), triadicContinuousKSampleTerm s F j) := by
   rw [ofReal_sq_cubeKPartialSeminorm_eq_sum_depthTerms]
   calc
     (∑ j ∈ Finset.range (N + 1), ENNReal.ofReal
-        ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.1 F j) ^ 2))
+        ((cubeKBesovVectorDepthSeminorm (originCube d 0) s.val F j) ^ 2))
         ≤ ∑ j ∈ Finset.range (N + 1),
           ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
             triadicContinuousKSampleTerm s F j := by
@@ -201,7 +201,7 @@ theorem triadicContinuousKSampleEnergy_le_mul_extendedDiscreteKFunctionalEnergy
     (∑ j ∈ Finset.range (N + 1), triadicContinuousKSampleTerm s F j)
         ≤ ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
           ENNReal.ofReal
-            ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2) :=
+            ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2) :=
       finite_triadicContinuousKSampleSum_le_mul_cubeKPartial s F N
     _ ≤ ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
         extendedDiscreteKFunctionalEnergy s F :=
@@ -218,7 +218,7 @@ theorem extendedDiscreteKFunctionalEnergy_le_mul_triadicContinuousKSampleEnergy
   refine iSup_le fun N => ?_
   calc
     ENNReal.ofReal
-        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.1 N F) ^ 2)
+        ((cubeKBesovVectorPartialSeminormTwo (originCube d 0) s.val N F) ^ 2)
         ≤ ENNReal.ofReal (continuousDiscreteKBridgeConstant d ^ 2) *
           (∑ j ∈ Finset.range (N + 1), triadicContinuousKSampleTerm s F j) :=
       cubeKPartial_le_mul_finite_triadicContinuousKSampleSum s F N

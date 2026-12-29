@@ -205,14 +205,14 @@ noncomputable def weightedLocalSymmetricEnergyLp {d : ℕ}
   classical
   exact (∑' j : ℕ,
     ENNReal.ofReal
-        (Real.rpow 3 (-((s.1 - s1.1) * p.exponent.toReal * (j : ℝ)))) *
+        (Real.rpow 3 (-((s.val - s1.val) * p.exponent.toReal * (j : ℝ)))) *
       ((descendantsAtScale Q (n - (j : ℤ))).card : ℝ≥0∞)⁻¹ *
       (descendantsAtScale Q (n - (j : ℤ))).attach.sum (fun R =>
-        (localSymmetricEnergyENorm R.1
+        (localSymmetricEnergyENorm R.val
           (a.restrictToSubcube
-            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
           (restrictH1ToSubcube u
-            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^
+            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^
           p.exponent.toReal)) ^ (1 / p.exponent.toReal)
 
 /-- The local scalar-comparator flux defect on a subcube. -/
@@ -238,12 +238,12 @@ noncomputable def localFluxDefectNegativeBesovLpAverage {d : ℕ}
     (sigma0 : ℝ) (u : H1Function (openCubeSet Q))
     (s : FractionalOrder) (p : FiniteLpExponent) : ℝ≥0∞ := by
   classical
-  exact ENNReal.ofReal (Real.rpow 3 (-s.1 * (n : ℝ))) *
+  exact ENNReal.ofReal (Real.rpow 3 (-s.val * (n : ℝ))) *
     (((descendantsAtScale Q n).card : ℝ≥0∞)⁻¹ *
       (descendantsAtScale Q n).attach.sum (fun R =>
-        (cubeEuclideanNegativeBesovESeminorm R.1 s p
+        (cubeEuclideanNegativeBesovESeminorm R.val s p
           (localFluxDefectL2Field a
-            (openCubeSet_subset_of_mem_descendantsAtScale hn R.2)
+            (openCubeSet_subset_of_mem_descendantsAtScale hn R.property)
             sigma0 u)) ^ p.exponent.toReal)) ^
       (1 / p.exponent.toReal)
 
@@ -255,16 +255,16 @@ noncomputable def localCoarseGrainingLpRHS {d : ℕ}
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     (g : Vec d → Vec d) (u : H1Function (openCubeSet Q))
     (s1 s s2 : FractionalOrder) (p : FiniteLpExponent) : ℝ≥0∞ :=
-  C * (ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+  C * (ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
       Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
         Q n hn a sigma0 hsigma0 s1 *
       weightedLocalSymmetricEnergyLp Q n hn a u s1 s p +
-    C * (ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
-      (ENNReal.ofReal (s2.1 - s.1))⁻¹ *
+    C * (ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
+      (ENNReal.ofReal (s2.val - s.val))⁻¹ *
       (1 +
         (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
           Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
-      ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+      ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
       cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g
 
 end
