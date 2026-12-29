@@ -42,7 +42,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 private theorem facet_nonempty_ne (hfull : FullDim X) (h5 : finrank ℝ E = 5) {G : Face X}
     (hG : G.rank = 5) : (G : Set E).Nonempty ∧ (G : Set E) ≠ X := by
   have hne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]
     omega
   refine ⟨hne, fun h ↦ ?_⟩
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
@@ -245,7 +245,7 @@ private theorem eq_of_nodesOf_eq (hX : PolytopeSet X) (hfull : FullDim X) (hc : 
         · change (Z.1 : Set E) ⊆ ((negRk hc ⟨K, hK5⟩).1 : Set E)
           rw [h']
           exact hZG
-        · exact nonempty_iff_ne_empty.2 fun h ↦ by
+        · exact ne_empty_iff_nonempty.1 fun h ↦ by
             have := (Face.rank_eq_zero_iff Z.1).2 h
             omega
       · exact Or.inr (by rw [← h', coe_negRk, neg_neg])

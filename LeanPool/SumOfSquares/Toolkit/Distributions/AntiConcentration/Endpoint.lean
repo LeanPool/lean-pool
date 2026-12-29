@@ -84,7 +84,7 @@ theorem isSumSq_scaledBoxMajorant (u δ : ℝ) : IsSumSq (scaledBoxMajorant u δ
 /-- The rescaled box majorant has degree at most `4 ⌊u²/(8δ²)⌋`. -/
 theorem totalDegree_scaledBoxMajorant_le (u δ : ℝ) :
     (scaledBoxMajorant u δ).totalDegree ≤ 4 * boxIndex (δ / u) := by
-  refine (totalDegree_aeval_le (D := 1) _ fun _ ↦ (totalDegree_C_mul_le _ _).trans
+  refine (totalDegree_aeval_le (D := 1) _ fun _ _ ↦ (totalDegree_C_mul_le _ _).trans
     (totalDegree_X _).le).trans ?_
   rw [mul_one]
   exact totalDegree_boxMajorant_le _

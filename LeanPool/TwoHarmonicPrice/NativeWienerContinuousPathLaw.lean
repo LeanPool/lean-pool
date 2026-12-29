@@ -50,7 +50,7 @@ theorem measurable_nativeCanonicalVectorPath {I : Type*} [Finite I] :
   exact
     Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval t).comp
-        (measurable_subtype_coe.comp (measurable_pi_apply i))
+        (measurable_subtypeVal.comp (measurable_pi_apply i))
 
 theorem nativeCanonicalVectorPath_based_zero {I : Type*} (ω : I → ScalarBrownianPath) :
     nativeCanonicalVectorPath ω 0 = 0 := by
@@ -73,7 +73,7 @@ theorem nativeCanonicalVectorPath_sample_hasLaw {I : Type*} [Fintype I] (S : Fin
       (Measure.pi fun _ : I => nativeScalarBrownianPathLaw) := by
   have hm : Measurable (fun ω : ScalarBrownianPath => fun r : S => ω.1 r.1) :=
     Measurable.of_eval fun r =>
-      (ContinuousMap.measurable_eval r.1).comp measurable_subtype_coe
+      (ContinuousMap.measurable_eval r.1).comp measurable_subtypeVal
   have hind :
     iIndepFun (fun (i : I) (ω : I → ScalarBrownianPath) (r : S) => (ω i).1 r.1)
       (Measure.pi fun _ : I => nativeScalarBrownianPathLaw) :=

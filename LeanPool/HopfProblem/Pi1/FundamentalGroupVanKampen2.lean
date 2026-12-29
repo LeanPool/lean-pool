@@ -251,10 +251,10 @@ private def
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
-      (continuous_snd.comp continuous_subtype_val)
+    ((continuous_fst.comp continuous_subtypeVal).subtype_mk _).prodMk
+      (continuous_snd.comp continuous_subtypeVal)
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).subtype_mk _
 
 private def ThreefoldOverlapMappingTorus.Elliptic.upstairsPolarHomeomorph (j : Elliptic.Kind)
     (v : Lattice) (hv : Elliptic.AdmissibleTwist j v) (r : ℝ) :
@@ -701,7 +701,7 @@ private theorem FundamentalGroupVanKampen.TwoOpenCover.localValue_map_loop {X : 
     [TopologicalSpace X] {G : Type*} [Group G] (D : FundamentalGroupVanKampen.TwoOpenCover X)
     (fU : D.UGroup →* G) (fV : D.VGroup →* G) (i : Bool)
     (p : Path (D.baseChart i) (D.baseChart i)) :
-    D.localValue fU fV i (p.map continuous_subtype_val) (fun t => (p t).property) =
+    D.localValue fU fV i (p.map continuous_subtypeVal) (fun t => (p t).property) =
       (D.chartHom fU fV i (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)))⁻¹ := by
   unfold localValue
   apply
@@ -1482,7 +1482,7 @@ private theorem FundamentalGroupVanKampen.TwoOpenCover.lift_comp_inclusionU {X :
   ext γ
   obtain ⟨⟨p⟩⟩ := γ
   have h :=
-    D.lift_mk_of_mem fU fV hf Bool.false (p.map continuous_subtype_val) (fun t => (p t).property)
+    D.lift_mk_of_mem fU fV hf Bool.false (p.map continuous_subtypeVal) (fun t => (p t).property)
   rw [D.localValue_map_loop, inv_inv] at h
   exact h
 
@@ -1493,7 +1493,7 @@ private theorem FundamentalGroupVanKampen.TwoOpenCover.lift_comp_inclusionV {X :
   ext γ
   obtain ⟨⟨p⟩⟩ := γ
   have h :=
-    D.lift_mk_of_mem fU fV hf Bool.true (p.map continuous_subtype_val) (fun t => (p t).property)
+    D.lift_mk_of_mem fU fV hf Bool.true (p.map continuous_subtypeVal) (fun t => (p t).property)
   rw [D.localValue_map_loop, inv_inv] at h
   exact h
 
@@ -1685,13 +1685,13 @@ private def
   continuous_toFun := (ThreefoldHomology.overlapToFilling i).continuous.subtype_mk _
   continuous_invFun :=
     ((SpecialPeriods.Threefold.inclusion_openEmbedding (Option.some i)).continuous.comp
-          continuous_subtype_val).subtype_mk
+          continuous_subtypeVal).subtype_mk
       _
 
 private def
     ThreefoldOverlapMappingTorus.puncturedPieceInclusion (i : SpecialPeriods.Threefold.Puncture) :
     C(PuncturedPiece i, SpecialPeriods.Threefold.localPiece (Option.some i)) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def
     ThreefoldOverlapMappingTorus.puncturedPieceToRegular (i : SpecialPeriods.Threefold.Puncture) :
@@ -1753,12 +1753,12 @@ private def ThreefoldOverlapMappingTorus.Elliptic.specialPuncturedHomeomorph (j 
   continuous_toFun :=
     (((SpecialPeriods.EllipticFilling.specialLocalData j).fillingHomeomorph j.twist
               (Elliptic.mainTwist_admissible j)).continuous.comp
-          (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk
+          (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk
       _
   continuous_invFun :=
     ((((SpecialPeriods.EllipticFilling.specialLocalData j).fillingHomeomorph j.twist
                   (Elliptic.mainTwist_admissible j)).symm.continuous.comp
-              continuous_subtype_val).subtype_mk
+              continuous_subtypeVal).subtype_mk
           _).subtype_mk
       _
 
@@ -1839,8 +1839,8 @@ private def ThreefoldOverlapMappingTorus.Cusp.specialPuncturedHomeomorph :
         x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-  continuous_invFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
+  continuous_invFun := continuous_subtypeVal.subtype_mk _
 
 private def ThreefoldOverlapMappingTorus.Cusp.specialHeight : Height specialData.radius :=
   ⟨heightThreshold specialData.radius + 1,
@@ -1863,7 +1863,7 @@ private def ThreefoldOverlapMappingTorus.Cusp.specialBoundaryInclusion :
 
 private def ThreefoldOverlapMappingTorus.Cusp.specialBoundaryToPiece :
     C(Boundary, SpecialPeriods.Threefold.SpecialCuspPiece) :=
-  (⟨Subtype.val, continuous_subtype_val⟩ :
+  (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(SpecialPuncturedPiece, SpecialPeriods.Threefold.SpecialCuspPiece)).comp
     specialBoundaryInclusion
 
@@ -2721,7 +2721,7 @@ private def
 
 private def ThreefoldOverlapMappingTorus.Elliptic.specialBoundaryToFullFilling (j : Elliptic.Kind) :
     C(SpecialBoundary j, SpecialPeriods.EllipticFilling.SpecialFullFilling j) :=
-  (⟨Subtype.val, continuous_subtype_val⟩ :
+  (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(SpecialPeriods.Threefold.SpecialEllipticPiece j,
           SpecialPeriods.EllipticFilling.SpecialFullFilling j)).comp
     (specialBoundaryToPiece j)

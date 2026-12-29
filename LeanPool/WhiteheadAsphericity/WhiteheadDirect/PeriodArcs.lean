@@ -36,10 +36,10 @@ def low (t : I) : I :=
   ⟨max 0 (2 * (t : ℝ) - 1),le_max_left _ _,max_le zero_le_one (by linarith [t.2.2])⟩
 
 theorem continuous_high : Continuous high :=
-  (continuous_const.min (continuous_const.mul continuous_subtype_val)).subtype_mk _
+  (continuous_const.min (continuous_const.mul continuous_subtypeVal)).subtype_mk _
 
 theorem continuous_low : Continuous low :=
-  (continuous_const.max ((continuous_const.mul continuous_subtype_val).sub
+  (continuous_const.max ((continuous_const.mul continuous_subtypeVal).sub
     continuous_const)).subtype_mk _
 
 theorem extreme (t : I) : high t = 1 ∨ low t = 0 := by
@@ -95,7 +95,7 @@ def first : C(I,S) where
     · exact ⟨1,Or.inl h⟩⟩
   continuous_toFun := by
     apply continuous_induced_rng.mpr
-    have h := continuous_subtype_val.comp
+    have h := continuous_subtypeVal.comp
       (pack.continuous.comp (pair_continuous continuous_high continuous_low))
     exact h
 
@@ -108,7 +108,7 @@ def second : C(I,S) where
     · exact ⟨0,Or.inl h⟩⟩
   continuous_toFun := by
     apply continuous_induced_rng.mpr
-    have h := continuous_subtype_val.comp
+    have h := continuous_subtypeVal.comp
       (pack.continuous.comp (pair_continuous continuous_low continuous_high))
     exact h
 

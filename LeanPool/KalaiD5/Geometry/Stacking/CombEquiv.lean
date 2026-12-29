@@ -142,7 +142,7 @@ theorem finrank_vectorSpan_eq_of_orderIso (hX : PolytopeSet X) (hX' : PolytopeSe
   have hTne : ¬ ((T : Set E) = ∅) := by
     rw [← Face.rank_eq_zero_iff]
     omega
-  have hXne : X.Nonempty := nonempty_iff_ne_empty.2 hTne
+  have hXne : X.Nonempty := ne_empty_iff_nonempty.1 hTne
   have : T.rank = finrank ℝ (vectorSpan ℝ X) + 1 :=
     Face.rank_eq_finrank_vectorSpan_add_one T hXne
   exact ⟨hXne, by omega⟩

@@ -88,7 +88,7 @@ theorem PolytopeSet.finiteDimensional_vectorSpan (hP : PolytopeSet P) :
     FiniteDimensional ℝ (vectorSpan ℝ P) := by
   obtain ⟨S, rfl⟩ := hP
   rw [← direction_affineSpan, affineSpan_convexHull, direction_affineSpan]
-  exact finiteDimensional_vectorSpan_of_finite ℝ S.finite_toSet
+  exact finite_vectorSpan_of_finite ℝ S.finite_toSet
 
 namespace Face
 
@@ -99,7 +99,7 @@ theorem rank_strictMono (hP : PolytopeSet P) : StrictMono (Face.rank : Face P �
   have hle : (F : Set E) ⊆ G := hFG.le
   have hne : (F : Set E) ≠ G := fun h ↦ hFG.ne (SetLike.coe_injective h)
   have hG : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro hG
     exact hne (hG ▸ subset_empty_iff.1 (hG ▸ hle))
   rcases (F : Set E).eq_empty_or_nonempty with hF | hF
@@ -204,7 +204,7 @@ theorem rank_eq_one_iff (hP : PolytopeSet P) (G : Face P) :
     G.rank = 1 ↔ ∃ v ∈ Set.extremePoints ℝ P, (G : Set E) = {v} := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · obtain ⟨v, hv⟩ : (G : Set E).Nonempty :=
-      nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
+      ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
     rw [rank_eq_finrank_vectorSpan_add_one G ⟨v, hv⟩, Nat.add_eq_right] at h
     have : FiniteDimensional ℝ (vectorSpan ℝ (G : Set E)) :=
       (G.isFaceOf.polytopeSet hP).finiteDimensional_vectorSpan
@@ -227,7 +227,7 @@ theorem rank_eq_two_iff (hP : PolytopeSet P) (G : Face P) :
       v ≠ w ∧ (G : Set E) = segment ℝ v w := by
   refine ⟨fun h ↦ ?_, fun ⟨v, _, w, _, hvw, hG⟩ ↦ (G.rank_eq_two_iff_of_coe_eq_segment hG).2 hvw⟩
   have hGne : (G : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
+    ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(rank_eq_zero_iff G).2 h0] at h
   rw [rank_eq_finrank_vectorSpan_add_one G hGne] at h
   have hfin : Module.finrank ℝ (vectorSpan ℝ (G : Set E)) = 1 := by omega
   have hGpoly : PolytopeSet (G : Set E) := G.isFaceOf.polytopeSet hP

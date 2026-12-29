@@ -147,7 +147,7 @@ theorem DL1_masses {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n 
           (μm : Measure ↥(Problem.dirichlet.carrier Ω)).real Set.univ := by
   have hU : Measurable U := hP.1.2.2.1
   have hUX : Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) => U (x : Fin n → ℝ)) :=
-    hU.comp measurable_subtype_coe
+    hU.comp measurable_subtypeVal
   have mS0 : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
       ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)} :=
     (measurableSet_lt measurable_const hUX).inter (measurableSet_lt hUX measurable_const)
@@ -565,7 +565,7 @@ theorem DL1_level {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n �
     hfield.mono fun x hx z => (hx.2.1 z).1
   obtain ⟨α, hαψ, hαd, hαw⟩ := DL1_alpha ha hν hk₀ hfield hP hk
   have hUX : Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) => U (x : Fin n → ℝ)) :=
-    hP.1.2.2.1.comp measurable_subtype_coe
+    hP.1.2.2.1.comp measurable_subtypeVal
   have mS0 : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
       ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)} :=
     (measurableSet_lt measurable_const hUX).inter (measurableSet_lt hUX measurable_const)

@@ -256,7 +256,7 @@ theorem corner_gaussian_stein_of_deps
   have hpartialν : Integrable (fun M => horizontalPartial f j (C M.val x k s t ℓ a)) ν := by
     have h : Integrable (fun M => horizontalPartial f j (C M x k s t ℓ a))
         (ν.map Subtype.val) := hmap.symm ▸ hpartial
-    exact h.comp_measurable measurable_subtype_coe
+    exact h.comp_measurable measurable_subtypeVal
   have hi (u : ℝ) : Integrable
       (fun M => f.val (C M.val x k s t ℓ a) * F M.val u 0) ν := by
     simpa only [heval] using hident.1 u
@@ -319,12 +319,12 @@ theorem corner_gaussian_stein_of_deps
   have hprodmeas := (hXm.mul (f.property.1.continuous.measurable.comp hcm))
   have hprod : Integrable (fun M => X M a j * f.val (C M x k s t ℓ a)) P := by
     have hh := (integrable_map_measure hprodmeas.aestronglyMeasurable
-      measurable_subtype_coe.aemeasurable).mpr hprodν
+      measurable_subtypeVal.aemeasurable).mpr hprodν
     exact hmap ▸ hh
   refine ⟨hprod, hpartial, ?_⟩
-  have hleft := integral_map (μ := ν) measurable_subtype_coe.aemeasurable
+  have hleft := integral_map (μ := ν) measurable_subtypeVal.aemeasurable
     hprodmeas.aestronglyMeasurable
-  have hright := integral_map (μ := ν) measurable_subtype_coe.aemeasurable
+  have hright := integral_map (μ := ν) measurable_subtypeVal.aemeasurable
     (hdc.measurable.comp hcm).aestronglyMeasurable
   rw [hmap] at hleft hright
   exact hleft.trans (hsteinν.trans (congrArg (fun z => (a j.succ - a j.castSucc) * z) hright.symm))

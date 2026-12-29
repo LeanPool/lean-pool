@@ -30,7 +30,7 @@ namespace PathLaws.Polymer.OCY.TodaBridgeNormalization
 private theorem finite_time (a b : ℝ) :
     IsFiniteMeasure ((volume : Measure ℝ).comap (Subtype.val : Set.Icc a b → ℝ)) := by
   constructor
-  rw [comap_subtype_coe_apply measurableSet_Icc, Subtype.coe_image_univ]
+  rw [comap_subtypeVal_apply measurableSet_Icc, Subtype.coe_image_univ]
   exact measure_Icc_lt_top
 
 /-- Compact-time weight properties via `ContinuousOn.integrableOn_compact` and

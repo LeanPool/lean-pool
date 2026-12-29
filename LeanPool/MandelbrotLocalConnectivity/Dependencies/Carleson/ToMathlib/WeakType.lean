@@ -165,11 +165,11 @@ lemma wnorm_toReal_eq {f : α → ℝ≥0∞} {p : ℝ≥0∞} (hf : ∀ᵐ x �
     wnorm (ENNReal.toReal ∘ f) p μ = wnorm f p μ := by
   simp_rw [wnorm, eLpNormEssSup_toReal_eq hf, wnorm'_toReal_eq hf]
 
-theorem wnorm_eq_iSup_rpow_mul_rearrangement {p : ℝ≥0∞} (p_nonzero : p ≠ 0) (p_ne_top : p ≠ ⊤)
+theorem wnorm_eq_iSup_rpow_mul_rearrangement {p : ℝ≥0∞} (p_ne_zero : p ≠ 0) (p_ne_top : p ≠ ⊤)
   {f : α → ε} {μ : Measure α} :
     wnorm f p μ = ⨆ t : ℝ≥0, t ^ p.toReal⁻¹ * rearrangement f t μ := by
   rw [wnorm_ne_top p_ne_top]
-  apply wnorm'_eq_iSup_rpow_mul_rearrangement (ENNReal.toReal_pos p_nonzero p_ne_top)
+  apply wnorm'_eq_iSup_rpow_mul_rearrangement (ENNReal.toReal_pos p_ne_zero p_ne_top)
 
 lemma wnorm'_mono_enorm_ae {ε' : Type*} [ENorm ε'] {f : α → ε} {g : α → ε'} {p : ℝ} (hp : 0 ≤ p)
   (h : ∀ᵐ (x : α) ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) :
@@ -246,18 +246,18 @@ theorem wnorm_indicator_const {ε} [TopologicalSpace ε] [ESeminormedAddMonoid �
     apply le_iSup_of_le (c / (μ s ^ p.toReal⁻¹)).toNNReal
     have hc' : c / μ s ^ p.toReal⁻¹ ≠ ⊤ := by
       contrapose! hc
-      rw [div_eq_top] at hc
+      rw [div_eq_top_iff] at hc
       rcases hc with ⟨_, hc⟩ | hc
       · rw [ENNReal.rpow_eq_zero_iff_of_pos hp] at hc
         contradiction
       · rw [hc.1]
         exact le_top
     rw [indicator_apply, ite_eq_left_of_eq_true, ENNReal.coe_toNNReal hc', ENNReal.div_mul_cancel]
-    · simp only [ne_eq, ENNReal.rpow_eq_zero_iff, inv_pos, inv_neg'', not_or, not_and, not_lt,
+    · simp only [ne_eq, ENNReal.rpow_eq_zero_iff, inv_pos, inv_neg_iff, not_or, not_and, not_lt,
       toReal_nonneg, implies_true, and_true]
       intro h
       contradiction
-    · simp only [ne_eq, rpow_eq_top_iff, inv_neg'', inv_pos, not_or, not_and, not_lt,
+    · simp only [ne_eq, rpow_eq_top_iff, inv_neg_iff, inv_pos, not_or, not_and, not_lt,
       toReal_nonneg, implies_true, true_and]
       intro h
       contradiction
@@ -314,7 +314,8 @@ theorem MemWLp.ae_ne_top [TopologicalSpace ε] (hf : MemWLp f p μ) : ∀ᵐ x �
     simp_all only [ofPred_subset_ofPred, coe_lt_top, implies_true, A]
   set C := ⨆ t : ℝ≥0, t * distribution f t μ ^ p.toReal⁻¹
   by_cases hC_zero : C = 0
-  · simp only [ENNReal.iSup_eq_zero, mul_eq_zero, ENNReal.rpow_eq_zero_iff, inv_neg'', C] at hC_zero
+  · simp only [ENNReal.iSup_eq_zero, mul_eq_zero, ENNReal.rpow_eq_zero_iff, inv_neg_iff,
+        C] at hC_zero
     specialize hC_zero 1
     simp only [one_ne_zero, ENNReal.coe_one, toReal_nonneg.not_gt, and_false, or_false,
       false_or] at hC_zero

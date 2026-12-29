@@ -153,7 +153,7 @@ private theorem moment_count_step {α Ω : Type*} [MeasurableSpace Ω] (Q : Meas
       filter_upwards [hChange z hz] with ω hω
       intro u ha hg
       obtain ⟨hd, hle⟩ := hω u ha hg
-      exact ⟨hd, pow_le_pow_left' hle j⟩
+      exact ⟨hd, pow_le_pow_left hle j⟩
     _ = (2 * CF) * ∫⁻ ω, momentCount Z D ω * W ω ∂Q := by
       rw [← Finset.mul_sum, ← lintegral_finsetSum Z hRight]
       congr 1
@@ -175,11 +175,11 @@ private theorem moment_shift_bound {Ω : Type*} [MeasurableSpace Ω] (Q : Measur
     intro ω
     rcases le_total K (V ω) with hv | hv
     · calc
-        _ ≤ (V ω + V ω) ^ j := pow_le_pow_left' (add_le_add_left hv _) _
+        _ ≤ (V ω + V ω) ^ j := pow_le_pow_left (add_le_add_left hv _) _
         _ = 2 ^ j * V ω ^ j := by rw [← two_mul, mul_pow]
         _ ≤ _ := mul_le_mul' le_rfl (le_add_of_nonneg_left zero_le)
     · calc
-        _ ≤ (K + K) ^ j := pow_le_pow_left' (add_le_add_right hv _) _
+        _ ≤ (K + K) ^ j := pow_le_pow_left (add_le_add_right hv _) _
         _ = 2 ^ j * K ^ j := by rw [← two_mul, mul_pow]
         _ ≤ _ := mul_le_mul' le_rfl (le_add_of_nonneg_right zero_le)
   refine (lintegral_mono hp).trans ?_
@@ -332,7 +332,7 @@ theorem approach_moment_of_useful_of_inputs
       have hρ₁ : 1 ≤ ρ := by omega
       let L := k ^ 19
       have hkL : k ≤ L := by
-        simpa only [pow_one] using (pow_le_pow_right' hk₁ (by decide : 1 ≤ (19 : ℕ)))
+        simpa only [pow_one] using (pow_le_pow_right hk₁ (by decide : 1 ≤ (19 : ℕ)))
       have hL : 1 ≤ L := hk₁.trans hkL
       let r : ℝ := ((ρ * L : ℕ) : ℝ)
       have hkr : (k : ℝ) ≤ r := by

@@ -269,7 +269,7 @@ theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     V x = ((σ * j : ℝ) : EReal) ∧ |u₀t x| < (j : ℝ) / 2}
   have hgoodM (σ : ℝ) (j : ℕ) : MeasurableSet (good σ j) :=
     (hLL.1 (measurableSet_singleton _)).inter
-      (measurableSet_lt (continuous_abs.measurable.comp (hm₀.comp measurable_subtype_coe))
+      (measurableSet_lt (continuous_abs.measurable.comp (hm₀.comp measurable_subtypeVal))
           measurable_const)
   have hgp (j : ℕ) (hj : 0 < j) : ∀ᵐ x ∂(βp j : Measure ↥(Problem.dirichlet.carrier Ω)),
       x ∈ good 1 j → (j : ℝ) / 2 < ut x ∧ (j : ℝ) / 2 < Ut j x := by
@@ -356,9 +356,9 @@ theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       (fun t h => (hr t h).1) (fun t h => (hr t h).2.1) ht₀
     have h7 := step7 hΩb _hΩc hΩL hp hpn ν Λ hν hνΛ a _ha _hgrowth ℒ Gℒ hGℒ hGℒeq
       g μd μp μm βp βm hLL.2.2.1 hLL.2.2.2.1 α S hS (fun _ => rfl) Ut ut
-      (fun j _ => ⟨((hmU j).comp measurable_subtype_coe).aemeasurable,
-        ((hmU j).comp measurable_subtype_coe).aemeasurable,
-        ((hmU j).comp measurable_subtype_coe).aemeasurable⟩)
+      (fun j _ => ⟨((hmU j).comp measurable_subtypeVal).aemeasurable,
+        ((hmU j).comp measurable_subtypeVal).aemeasurable,
+        ((hmU j).comp measurable_subtypeVal).aemeasurable⟩)
       (strip_cover hd hp1 hfin hUeq hueq)
       (good 1) (good (-1)) (hgoodM _) (hgoodM _) hlp hlm
       (fun j hj => (hgp j hj).mono fun _ hx h => (hx h).2)

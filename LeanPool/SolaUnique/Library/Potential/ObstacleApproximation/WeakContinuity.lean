@@ -50,7 +50,7 @@ theorem OA3_integrable_restrict {n : ℕ} {Q : TopologicalSpace.Opens (Fin n →
     rw [Subtype.isCompact_iff, Set.image_preimage_eq_inter_range, Subtype.range_coe,
       Set.inter_eq_left.2 hLQ]
     exact hL
-  refine (hg.comp continuous_subtype_val).integrable_of_hasCompactSupport
+  refine (hg.comp continuous_subtypeVal).integrable_of_hasCompactSupport
     (HasCompactSupport.intro hS fun y hy => hgL _ hy)
 
 /-- Convergence against smooth tests with compact support in `Q` gives convergence against
@@ -64,7 +64,7 @@ theorem OA3_cc {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {m : ℕ �
   intro f
   -- the support of `f` in `ℝⁿ` and the zero extension
   set K : Set (Fin n → ℝ) := Subtype.val '' tsupport f with hK_def
-  have hKc : IsCompact K := f.hasCompactSupport.isCompact.image continuous_subtype_val
+  have hKc : IsCompact K := f.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hKQ : K ⊆ (Q : Set (Fin n → ℝ)) := by
     rintro _ ⟨y, -, rfl⟩
     exact y.2

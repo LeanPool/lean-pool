@@ -104,7 +104,7 @@ theorem stay (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) (hK : 0 < K)
     separated_const h1 h2 (u := fun s' : N => R s' s (1 / 2)) (v := fun s' : N => z s' i)
       (hR.cont.comp_continuous (f := fun s' : N => ((s' : ℂ), s, (1 / 2 : ℝ))) (by fun_prop)
         fun s' => ⟨hNM s'.2, mem_univ _, show (0 : ℝ) < 1 / 2 by norm_num⟩)
-      ((MLC.Thurston.continuous_z i).comp continuous_subtype_val)
+      ((MLC.Thurston.continuous_z i).comp continuous_subtypeVal)
       (fun s' x hx => base_notMem hR (hNM s'.2) hs (hF s' s'.2) (hx ▸ hin s' x))
       (fun s' x hx => hi s' s'.2 (hx ▸ hin s' x)) (s₀ := ⟨y, hy⟩) (by rw [h3]; exact hcon)
       ⟨c, hc⟩

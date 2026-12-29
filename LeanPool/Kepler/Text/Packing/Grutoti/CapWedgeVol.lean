@@ -879,7 +879,7 @@ private theorem p23_hull4_fam_bounds {u0 u1 : V3} {C : Set V3}
   constructor
   · by_cases hemp : fam = ∅
     · exact ⟨c, hc1, fun _ h => absurd h (hemp ▸ Set.notMem_empty _)⟩
-    · obtain ⟨ul0, hul0, hmax⟩ := Set.exists_max_image fam f hfam (Set.nonempty_iff_ne_empty.mpr
+    · obtain ⟨ul0, hul0, hmax⟩ := Set.exists_max_image fam f hfam (Set.ne_empty_iff_nonempty.mp
       hemp)
       exact ⟨f ul0, p23_hull4_f_lt_one hne (hspan ul0 hul0) (hnn ul0 hul0), hmax⟩
   · by_cases hemp : fam = ∅
@@ -891,7 +891,7 @@ private theorem p23_hull4_fam_bounds {u0 u1 : V3} {C : Set V3}
           exact ⟨ε, fun _ => ⟨hε0, hεle⟩⟩
         · exact ⟨1 / 2, fun h' => absurd h' h⟩
       choose ε hε using hex
-      obtain ⟨ul1, hul1, hmin⟩ := Set.exists_min_image fam ε hfam (Set.nonempty_iff_ne_empty.mpr
+      obtain ⟨ul1, hul1, hmin⟩ := Set.exists_min_image fam ε hfam (Set.ne_empty_iff_nonempty.mp
         hemp)
       exact ⟨ε ul1, (hε ul1 hul1).1, fun ul hul z hz => (hmin ul hul).trans ((hε ul hul).2 z hz)⟩
 

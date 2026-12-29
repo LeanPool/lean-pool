@@ -538,7 +538,7 @@ private theorem FirstHurewicz.inducedHomology_loopHomologyClass {X Y : Type} [To
 private def
     SingularMayerVietoris.coverRestriction {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) (A : Set X) (B : Set Y) (hf : Set.MapsTo f A B) : C(A, B) :=
-  ⟨fun x => ⟨f x, hf x.property⟩, (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  ⟨fun x => ⟨f x, hf x.property⟩, (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 private def SingularMayerVietoris.intersectionRestriction {X Y : Type} [TopologicalSpace X]
     [TopologicalSpace Y] (f : C(X, Y)) (U V : Set X) (U' V' : Set Y) (hfU : Set.MapsTo f U U')

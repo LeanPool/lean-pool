@@ -956,7 +956,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
     exact_mod_cast this
   -- extension of the parameter to the real line
   set pr : ℝ → ℝ := fun d => (projIcc s t hst d : ℝ) with hpr
-  have hprc : Continuous pr := continuous_subtype_val.comp continuous_projIcc
+  have hprc : Continuous pr := continuous_subtypeVal.comp continuous_projIcc
   have hprm : ∀ d, pr d ∈ Icc s t := fun d => (projIcc s t hst d).2
   have hpre : ∀ d ∈ Icc s t, pr d = d := fun d hd => by simp [hpr, projIcc_of_mem hst hd]
   set V : ℝ → ℂ := fun d => v (pr d) with hV

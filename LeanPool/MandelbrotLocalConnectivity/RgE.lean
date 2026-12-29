@@ -142,7 +142,7 @@ lemma cutK (hn : 0 < n) (hKn : Kn c n = (f c)^[n - 1] '' K) (hy : y ∈ K) :
     (Pseudo.f_iter_diff c (n - 1)).continuous.continuousOn.domRestrict.isClosedEmbedding
       (injOn_iff_injective.1 hi)
   rw [e, h2.isInducing.isPreconnected_image] at h1
-  have h3 := h1.image _ continuous_subtype_val.continuousOn
+  have h3 := h1.image _ continuous_subtypeVal.continuousOn
   convert h3 using 1
   ext z; constructor
   · rintro ⟨a, b⟩; exact ⟨⟨z, a⟩, b, rfl⟩

@@ -38,7 +38,7 @@ private noncomputable def truncSmoothTestC₀ {n : ℕ} (P : Problem)
     letI : CompactSpace (Problem.carrier .neumann Ω) :=
       isCompact_iff_compactSpace.1 hb.isCompact_closure
     ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty
-      ⟨fun x => φ x, (show ContDiff ℝ ∞ φ from hφ).continuous.comp continuous_subtype_val⟩
+      ⟨fun x => φ x, (show ContDiff ℝ ∞ φ from hφ).continuous.comp continuous_subtypeVal⟩
 
 private theorem truncSmoothTestC₀_apply {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))

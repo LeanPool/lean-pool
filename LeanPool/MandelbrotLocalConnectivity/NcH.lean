@@ -72,7 +72,7 @@ theorem strip_cvr (j : ZMod p) : Cvr (fun x : S (h j) => Θ (P j x)) (⋃ i, K i
       right_inv := fun w => Subtype.ext (l2 w).2
       continuous_toFun :=
         (continuousOn_iff_continuous_domRestrict.1 (M.cont.mono sdiff_subset)).subtype_mk _
-      continuous_invFun := (l1.comp continuous_subtype_val).subtype_mk _ }
+      continuous_invFun := (l1.comp continuous_subtypeVal).subtype_mk _ }
   obtain ⟨hm, hc⟩ := (hA j).cover
   refine ⟨⟨fun x => h1 _ (hm x.2), ?_⟩, fun w hw => ?_⟩
   · exact hc.homeomorph_comp e
@@ -111,7 +111,7 @@ theorem strip_inj (N : NestP c r p q K a θ) (hs : ∀ j, fl (s j) = j) (j : ZMo
   exact
     congrArg Subtype.val
       (N.word_inj (E := S (h j)) (strip_cvr M hA j) hs (W := fun x => W x)
-        (hW.comp continuous_subtype_val.continuousOn fun x _ => x.2) (z := ⟨z, hz⟩) (z' :=
+        (hW.comp continuous_subtypeVal.continuousOn fun x _ => x.2) (z := ⟨z, hz⟩) (z' :=
         ⟨z', hz'⟩) e e')
 end
 
@@ -272,7 +272,7 @@ lemma circle_lift (j : ZMod p) :
   obtain ⟨h₀, P₀, Sy⟩ := exists_sys M hA
   have hst : ∀ t, (F t : ℂ) ∈ S (h j / 2) := fun t =>
     stay Sy (e := some j) (α := fun t => (F t : ℂ)) isPreconnected_univ
-      (continuous_subtype_val.comp f1).continuousOn (fun t _ => (F t).2)
+      (continuous_subtypeVal.comp f1).continuousOn (fun t _ => (F t).2)
       (fun t _ => by
         obtain ⟨z, z3, z4⟩ := hz t
         exact
@@ -310,7 +310,7 @@ theorem coll_wind (j : ZMod p) {ℓ : ℂ → ℂ} (l1 : ContinuousOn ℓ (S (h 
   have key :=
     int_const (f := fun t : ℝ => ℓ (F t) - (L (w t) + ((ρ : ℝ) + t * (2 * π * I))))
       isPreconnected_univ
-      ((l1.comp_continuous (continuous_subtype_val.comp f1) fun t => (F t).2).sub
+      ((l1.comp_continuous (continuous_subtypeVal.comp f1) fun t => (F t).2).sub
           ((L1.comp_continuous hwc hw1).add
             (continuous_const.add
               (Complex.continuous_ofReal.mul continuous_const)))).continuousOn

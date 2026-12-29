@@ -217,7 +217,7 @@ theorem brownian_family_hasFDerivAt {ι : Type*} [Fintype ι] [DecidableEq ι]
     continuous_brownianVectorEval
   have hmap (y : EuclideanSpace ℝ ι) : Continuous (fun p : Iic T × (ι → C(ℝ≥0, ℝ)) =>
       (p.1, y + brownianVectorEval p.1.1 p.2)) :=
-    continuous_fst.prodMk (continuous_const.add (hv.comp (continuous_fst.subtype_val.prodMk
+    continuous_fst.prodMk (continuous_const.add (hv.comp (continuous_fst.subtypeVal.prodMk
       continuous_snd)))
   -- Build a common integrable bound on a spatial unit ball.
   let R := fun w : ι → C(ℝ≥0, ℝ) => ‖vectorPathOn T w‖

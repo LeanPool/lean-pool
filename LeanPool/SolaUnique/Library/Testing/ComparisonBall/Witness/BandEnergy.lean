@@ -360,13 +360,13 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
   have hdiffA : ∀ A : Set (Fin n → ℝ), A ⊆ (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)) →
       MeasurableSet A → IsPolar p A → ((μ.restrict Eᶜ).map Subtype.val) A = 0 := by
     intro A _ hA hpol
-    rw [Measure.map_apply measurable_subtype_coe hA]
-    exact hdiff _ (measurable_subtype_coe hA)
+    rw [Measure.map_apply measurable_subtypeVal hA]
+    exact hdiff _ (measurable_subtypeVal hA)
       (KB2_isPolar_mono hp1 (Set.image_preimage_subset _ _) hpol)
   have hcar : ((μ.restrict E).map Subtype.val)
       ((euclidBall x₀ (4 * R) : Set (Fin n → ℝ)) \ Subtype.val '' E) = 0 := by
-    rw [Measure.map_apply measurable_subtype_coe (hΩm.diff hEm),
-      Measure.restrict_apply (measurable_subtype_coe (hΩm.diff hEm))]
+    rw [Measure.map_apply measurable_subtypeVal (hΩm.diff hEm),
+      Measure.restrict_apply (measurable_subtypeVal (hΩm.diff hEm))]
     refine measure_mono_null (fun y hy => ?_) measure_empty
     exact hy.1.2 ⟨y, hy.2, rfl⟩
   have hpc := @concentrated_measure_finite_value_eq_zero n p _ hp hpn ν Λ hν hΛ

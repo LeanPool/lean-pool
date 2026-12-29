@@ -2162,7 +2162,7 @@ theorem arbitraryRowAxialRaise_sub_leading_mul_mem_lowerAxisIdeal
     apply Ideal.sum_mem
     intro S hS
     have hnon : S.Nonempty := by
-      apply Finset.nonempty_iff_ne_empty.mpr
+      apply Finset.ne_empty_iff_nonempty.mp
       intro hzero
       subst S
       simp only [Finset.mem_erase, ne_eq, not_true_eq_false, Finset.mem_powerset,

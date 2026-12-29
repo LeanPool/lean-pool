@@ -1166,8 +1166,8 @@ private theorem
     Continuous (point (E := E)) := by
   apply Continuous.subtype_mk
   exact
-    (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-      (continuous_subtype_val.comp continuous_snd)
+    (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+      (continuous_subtypeVal.comp continuous_snd)
 
 private theorem Smale.DiskCone.point_fibers {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {p q : unitInterval × Metric.sphere (0 : E) 1} (hpq : point p = point q) :
@@ -1598,10 +1598,10 @@ private noncomputable def NoExotic.nearbyNormalizationHomotopy {X E : Type*} [To
         NormedSpace.norm_normalize (nearby_segment_ne_zero (f p.2) (g p.2) (h p.2) p.1)⟩
   continuous_toFun := by
     have hf : Continuous (fun p : (unitInterval) × X ↦ (f p.2 : E)) :=
-      continuous_subtype_val.comp (f.continuous.comp continuous_snd)
+      continuous_subtypeVal.comp (f.continuous.comp continuous_snd)
     have hg := g.continuous.comp (continuous_snd : Continuous (Prod.snd : (unitInterval) × X → X))
     have ht : Continuous (fun p : (unitInterval) × X ↦ (p.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     have hb := hf.add (ht.smul (hg.sub hf))
     exact
       ((hb.norm.inv₀
@@ -1642,7 +1642,7 @@ private theorem NoExotic.exists_smoothSphereRepresentative {B H M : Type*} [Norm
   let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
     ⟨finrank_euclideanSpace_fin⟩
   have hf : Continuous (fun x ↦ (f x : EuclideanSpace ℝ (Fin (n + 1)))) :=
-    continuous_subtype_val.comp f.continuous
+    continuous_subtypeVal.comp f.continuous
   obtain ⟨g, hg, _⟩ :=
     hf.exists_contMDiff_approx I (⊤ : ℕ∞) (ε := fun _ ↦ 1) continuous_const (fun _ ↦ zero_lt_one)
   let gC : C(M, EuclideanSpace ℝ (Fin (n + 1))) := ⟨g, g.contMDiff.continuous⟩
@@ -1666,7 +1666,7 @@ private noncomputable def NoExotic.chartContractionHomotopy {X Y E : Type*} [Top
       exact c.symm.continuousOn
     exact
       hci.comp
-        ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+        ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
           (hc.comp continuous_snd))
   map_zero_left
     x := by
@@ -2630,7 +2630,7 @@ theorem Smale.DiskFraming.exists_nonzero_smooth_curve_with_endpoint_germs {B : T
   obtain ⟨f, hf, hfa, hfb⟩ := Smale.exists_smooth_curve_with_endpoint_germs a' b' ha' hb' γ
   let v : ℝ → B := fun t => (f t : B)
   have hv : ContDiff ℝ ∞ v :=
-    ((contMDiff_subtype_val (I := 𝓘(ℝ, B)) (U := puncturedModel B)).comp hf).contDiff
+    ((contMDiff_subtypeVal (I := 𝓘(ℝ, B)) (U := puncturedModel B)).comp hf).contDiff
   refine ⟨v, hv, fun t => (f t).property, ?_, ?_⟩
   · filter_upwards [Iio_mem_nhds (show (0 : ℝ) < 1 / 8 by norm_num), heqa] with t ht hta
     change t < 1 / 8 at ht
@@ -2681,7 +2681,7 @@ private theorem Smale.PlanarFrame.nonempty_path_determinantComponent {σ : ℝ}
       first_column_ne_zero b⟩
   let γ := PathConnectedSpace.somePath a₁ b₁
   let v : unitInterval → Smale.PlaneImmersion.Plane := fun t => (γ t : Smale.PlaneImmersion.Plane)
-  have hv : Continuous v := continuous_subtype_val.comp γ.continuous
+  have hv : Continuous v := continuous_subtypeVal.comp γ.continuous
   have hvne (t : unitInterval) : v t ≠ 0 := (γ t).property
   let α₀ :=
     parallelCoeff ((a : Smale.PlaneImmersion.Plane →L[ℝ] Smale.PlaneImmersion.Plane) (1, 0))
@@ -2698,11 +2698,11 @@ private theorem Smale.PlanarFrame.nonempty_path_determinantComponent {σ : ℝ}
   let α (t : unitInterval) : ℝ := (1 - (t : ℝ)) * α₀ + (t : ℝ) * α₁
   let β (t : unitInterval) : ℝ := (1 - (t : ℝ)) * β₀ + (t : ℝ) * β₁
   have hα : Continuous α :=
-    ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-      (continuous_subtype_val.mul continuous_const)
+    ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+      (continuous_subtypeVal.mul continuous_const)
   have hβ : Continuous β :=
-    ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-      (continuous_subtype_val.mul continuous_const)
+    ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+      (continuous_subtypeVal.mul continuous_const)
   have hβpos (t : unitInterval) : 0 < σ * β t := by
     have hpos : 0 < (1 - (t : ℝ)) * (σ * β₀) + (t : ℝ) * (σ * β₁) :=
       (convex_Ioi (0 : ℝ)) (signed_transverseCoeff_pos a) (signed_transverseCoeff_pos b)
@@ -5132,7 +5132,7 @@ private theorem Smale.CleanBigonBoundary.exists_smooth_inner_extension_in_open {
     have hi : Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) (Subtype.val ∘ F) p) := by
       rw [heq.mfderiv_eq']
       exact hderiv p (hWV hp)
-    have hc : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (Subtype.val : U → M) := contMDiff_subtype_val
+    have hc : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (Subtype.val : U → M) := contMDiff_subtypeVal
     rw [mfderiv_comp p (hc.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
       ENat.top_ne_zero, not_false_eq_true])) (hF.mdifferentiableAt smoothOrder_ne_zero)] at hi
     intro v w hvw
@@ -5277,7 +5277,7 @@ private theorem
         ((Smale.WhitneyPairModel.innerBigonMap_mem_collar_iff d.height_pos hr hp.1).mp (hzp ▸ hz))
   let O : Set U := (Subtype.val : U → M) ⁻¹' (Set.range g)ᶜ
   have hO : IsOpen O :=
-    (isCompact_range g.continuous).isClosed.isOpen_compl.preimage continuous_subtype_val
+    (isCompact_range g.continuous).isClosed.isOpen_compl.preimage continuous_subtypeVal
   have hmaps : Set.MapsTo F (Smale.WhitneyPairModel.bigon h) O := fun p hp => havoid p hp
   have hdim' : 2 * Module.finrank ℝ (ℝ × ℝ) < Module.finrank ℝ E := by
     simp only [Module.finrank_prod, Module.finrank_self]
@@ -5454,7 +5454,7 @@ private theorem Smale.exists_filled_clean_bigon_of_collar_disjoint_inner {E M : 
   have hembf : Topology.IsClosedEmbedding (fun p : WhitneyPairModel.bigon h => f p) := by
     let : CompactSpace (WhitneyPairModel.bigon h) :=
       isCompact_iff_compactSpace.mp (WhitneyPairModel.isCompact_bigon d.height_pos)
-    apply (hf.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (hf.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro p z heq
     exact Subtype.ext (hinjf p.property z.property heq)
   refine ⟨⟨f, hf.continuous⟩, hf, hembf, ?_, ?_, V ∩ Q, hV.inter hQ, ?_, ?_⟩
@@ -5496,8 +5496,8 @@ private theorem
   have hU : (Set.range g ∪ T)ᶜ ⊆ U := fun _ hp ht => hp (Or.inr ht)
   obtain ⟨r, hr, hcollar, F, hF, hemb, hi, havoid, havoidCollar, W, hW, hfrontW, hEq⟩ :=
     d.exists_collar_disjoint_inner_extension_in_open g hg U hU hnull hdim hobstacle
-  let F' : C(ℝ × ℝ, M) := ⟨Subtype.val ∘ F, continuous_subtype_val.comp F.continuous⟩
-  have hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (Subtype.val : U → M) := contMDiff_subtype_val
+  let F' : C(ℝ × ℝ, M) := ⟨Subtype.val ∘ F, continuous_subtypeVal.comp F.continuous⟩
+  have hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (Subtype.val : U → M) := contMDiff_subtypeVal
   have hF' : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞ F' := hv.comp hF
   have hinjF' : Set.InjOn F' (Smale.WhitneyPairModel.bigon h) := by
     intro p hp z hz heq

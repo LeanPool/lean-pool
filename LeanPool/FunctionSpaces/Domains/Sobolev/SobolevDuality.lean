@@ -341,7 +341,7 @@ theorem orthogonal_tildeSpace_eq_comap {t t' : ℝ} (e : H^{t}(V) ≃ₗᵢ[ℂ]
     (tildeSpace t Ω)ᗮ = (vanishOn t' Ω).comap (e.toLinearEquiv : H^{t}(V) →ₗ[ℂ] H^{t'}(V)) := by
   ext U
   rw [mem_orthogonal_tildeSpace_iff_toLp, Submodule.mem_comap, mem_vanishOn_iff]
-  simp only [LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv, he]
+  simp only [LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv, he]
 
 /-- **The image of `HTilde^t(Ω)`**: for `e` as in `Rd.orthogonal_tildeSpace_eq_comap`,
 `e(HTilde^t(Ω))`

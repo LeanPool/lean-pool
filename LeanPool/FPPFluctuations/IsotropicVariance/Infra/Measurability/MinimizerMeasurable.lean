@@ -213,12 +213,12 @@ theorem exists_measurable_lexMinimizer_ae (hb : X.IsUpperBound b) (hs : 0 < s) (
       (((measurable_pi_apply i.castSucc).comp hh).prodMk ((measurable_pi_apply i.succ).comp hh)))
   let G : X.Ω → flatSet M s τ → ℝ := fun ω y => SV ω (unflatten y.1)
   have hGc (ω : X.Ω) : Continuous (G ω) :=
-    (hSVc ω).comp (continuous_unflatten.comp continuous_subtype_val)
+    (hSVc ω).comp (continuous_unflatten.comp continuous_subtypeVal)
   have hGm (y : flatSet M s τ) : Measurable fun ω => G ω y := hSVm measurable_const
   obtain ⟨sel, hselm, hsel⟩ := Infra.Selection.exists_measurable_lexMinimizer (flatSet M s τ)
     (isCompact_flatSet hs.le) (nonempty_flatSet hs.le) G hGc hGm
   have hg : Measurable fun ω => unflatten (sel ω).1 :=
-    continuous_unflatten.measurable.comp (measurable_subtype_coe.comp hselm)
+    continuous_unflatten.measurable.comp (measurable_subtypeVal.comp hselm)
   refine ⟨fun ω => unflatten (sel ω).1, hg, fun ω => SV ω (unflatten (sel ω).1), hSVm hg, ?_⟩
   filter_upwards [ae_all_iff.mpr hVae] with ω hω
   have hf : ∀ x, IsAdmissible M s τ x → SV ω x = slabSum b (X.ρ ω) M s τ x := by

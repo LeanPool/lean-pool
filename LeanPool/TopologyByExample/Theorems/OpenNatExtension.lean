@@ -390,7 +390,7 @@ theorem not_locallyArcConnectedSpace_of_not (h : ¬LocallyArcConnectedSpace B) :
       rw [isOpenEmbedding_inl.isEmbedding.continuous_iff]
       have hcomp : inl ∘ q = fun t ↦ (p t).val := funext hq
       rw [hcomp]
-      exact continuous_subtype_val.comp p.continuous
+      exact continuous_subtypeVal.comp p.continuous
     have hqV : ∀ t, q t ∈ inl ⁻¹' V := fun t ↦ by
       change inl (q t) ∈ V
       rw [hq t]
@@ -412,7 +412,7 @@ theorem scatteredSpace_iff : ScatteredSpace (OpenNatExtension B) ↔ ScatteredSp
   refine ⟨fun _ ↦ ScatteredSpace.of_injective inl_injective continuous_inl,
     fun hS ↦ ⟨fun S hpp ↦ ?_⟩⟩
   by_contra hne
-  obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.1 hne
   by_cases hB : (inl ⁻¹' S).Nonempty
   · obtain ⟨b, hbS, U, hU, hUiso⟩ := ScatteredSpace.exists_isolated hB
     obtain ⟨V, hVU, hV, hbV⟩ := mem_nhds_iff.1 hU
@@ -465,7 +465,7 @@ private theorem exists_injective_path_inl_inr [Nontrivial B] [ArcConnectedSpace 
           · exact ⟨fun _ ↦ hlt, fun _ ↦ hW.2.2 hmeet _⟩
           · exact ⟨fun h ↦ (hnW h).elim, fun h ↦ (hlt h).elim⟩
         rw [hpre]
-        exact isOpen_lt continuous_subtype_val continuous_const
+        exact isOpen_lt continuous_subtypeVal continuous_const
     · push Not at hmeet
       have hpre : g ⁻¹' W = { t : unitInterval | t.val < 1 } ∩ α ⁻¹' (inl ⁻¹' W) := by
         ext t
@@ -474,7 +474,7 @@ private theorem exists_injective_path_inl_inr [Nontrivial B] [ArcConnectedSpace 
         · exact ⟨fun h ↦ ⟨hlt, h⟩, fun ⟨_, h⟩ ↦ h⟩
         · exact ⟨fun h ↦ (hmeet n h).elim, fun ⟨h, _⟩ ↦ (hlt h).elim⟩
       rw [hpre]
-      exact (isOpen_lt continuous_subtype_val continuous_const).inter (hW.1.preimage α.continuous)
+      exact (isOpen_lt continuous_subtypeVal continuous_const).inter (hW.1.preimage α.continuous)
   have hg_inj : Function.Injective g := by
     intro t₁ t₂ h
     dsimp only [g] at h
@@ -532,7 +532,7 @@ instance arcConnectedSpace [Nontrivial B] [ArcConnectedSpace B] :
             · exact ⟨fun h ↦ (hnW h).elim, fun h ↦ (h.ne h1).elim⟩
             · exact ⟨fun _ ↦ lt_of_le_of_ne t.property.2 h1, fun _ ↦ hW.2.2 hmeet _⟩
           rw [hpre]
-          exact isOpen_lt continuous_subtype_val continuous_const
+          exact isOpen_lt continuous_subtypeVal continuous_const
         · have hpre : g ⁻¹' W = { t : unitInterval | 0 < t.val } := by
             ext t
             simp only [mem_preimage, mem_ofPred_eq, g]
@@ -541,7 +541,7 @@ instance arcConnectedSpace [Nontrivial B] [ArcConnectedSpace B] :
             · exact ⟨fun _ ↦ by linarith, fun _ ↦ hnW⟩
             · exact ⟨fun _ ↦ lt_of_le_of_ne t.property.1 (Ne.symm h0), fun _ ↦ hW.2.2 hmeet _⟩
           rw [hpre]
-          exact isOpen_lt continuous_const continuous_subtype_val
+          exact isOpen_lt continuous_const continuous_subtypeVal
         · have hpre : g ⁻¹' W = { t : unitInterval | 0 < t.val ∧ t.val < 1 } := by
             ext t
             simp only [mem_preimage, mem_ofPred_eq, g]
@@ -551,8 +551,8 @@ instance arcConnectedSpace [Nontrivial B] [ArcConnectedSpace B] :
             · exact ⟨fun _ ↦ ⟨lt_of_le_of_ne t.property.1 (Ne.symm h0),
                 lt_of_le_of_ne t.property.2 h1⟩, fun _ ↦ hW.2.2 hmeet _⟩
           rw [hpre]
-          exact (isOpen_lt continuous_const continuous_subtype_val).inter
-            (isOpen_lt continuous_subtype_val continuous_const)
+          exact (isOpen_lt continuous_const continuous_subtypeVal).inter
+            (isOpen_lt continuous_subtypeVal continuous_const)
       · push Not at hmeet
         have hpre : g ⁻¹' W =
             ({ t : unitInterval | 0 < t.val } ∩ { t : unitInterval | t.val < 1 }) ∩
@@ -565,8 +565,8 @@ instance arcConnectedSpace [Nontrivial B] [ArcConnectedSpace B] :
           · exact ⟨fun h ↦ ⟨⟨lt_of_le_of_ne t.property.1 (Ne.symm h0),
               lt_of_le_of_ne t.property.2 h1⟩, h⟩, fun ⟨_, h⟩ ↦ h⟩
         rw [hpre]
-        exact ((isOpen_lt continuous_const continuous_subtype_val).inter
-          (isOpen_lt continuous_subtype_val continuous_const)).inter (hW.1.preimage α.continuous)
+        exact ((isOpen_lt continuous_const continuous_subtypeVal).inter
+          (isOpen_lt continuous_subtypeVal continuous_const)).inter (hW.1.preimage α.continuous)
     have hg_inj : Function.Injective g := by
       intro t₁ t₂ h
       dsimp only [g] at h
@@ -637,7 +637,7 @@ theorem not_arcConnectedSpace_of_tpd_map {T : Type*} [TopologicalSpace T]
       by nlinarith [s.property.1, s.property.2],
       by nlinarith [s.property.1, s.property.2]⟩
   have hseg_cont : Continuous seg :=
-    (continuous_const.add (continuous_subtype_val.mul continuous_const)).subtype_mk _
+    (continuous_const.add (continuous_subtypeVal.mul continuous_const)).subtype_mk _
   have hseg_inj : Function.Injective seg := fun s₁ s₂ h ↦ by
     have hval : a + s₁.val * (b - a) = a + s₂.val * (b - a) := congrArg Subtype.val h
     have hmul : (s₁.val - s₂.val) * (b - a) = 0 := by linarith
@@ -661,7 +661,7 @@ theorem not_arcConnectedSpace_of_tpd_map {T : Type*} [TopologicalSpace T]
           mul_nonneg u.property.1 s.property.1,
           by nlinarith [u.property.1, u.property.2, s.property.1, s.property.2]⟩)
         continuous_toFun := hf.comp (hg_cont.comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _))
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _))
         source' := by
           have h0 : (⟨(0 : unitInterval).val * s.val,
               mul_nonneg (0 : unitInterval).property.1 s.property.1,

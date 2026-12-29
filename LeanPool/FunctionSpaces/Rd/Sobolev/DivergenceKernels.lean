@@ -213,10 +213,10 @@ theorem hasDerivAt_dilate_exp {m : V → ℂ} (hm : Differentiable ℝ m) (x : V
   have hd : (fun s => dilate (Real.exp s) m x) =
       fun s => ((Real.exp (n * s) : ℝ) : ℂ) * m (Real.exp s • x) := by
     funext s
-    rw [dilate, Real.exp_nat_mul]
+    rw [dilate, Real.exp_natCast_mul]
   rw [hd]
   convert h1.mul h2 using 1
-  rw [fderiv_dilate_apply hm, dilate, ← Real.exp_nat_mul]
+  rw [fderiv_dilate_apply hm, dilate, ← Real.exp_natCast_mul]
   push_cast
   ring
 

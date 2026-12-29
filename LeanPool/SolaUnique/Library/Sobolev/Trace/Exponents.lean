@@ -121,14 +121,14 @@ theorem DT3_tendsto_value {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)
     [Fact (1 ≤ s)] {w : ℕ → SobolevSpace Ω s} {w₀ : SobolevSpace Ω s}
     (h : Tendsto w atTop (𝓝 w₀)) : Tendsto (fun j => (w j).value) atTop (𝓝 w₀.value) :=
   ((continuous_fst.comp (WithLp.prod_continuous_ofLp _ _ _)).comp
-    continuous_subtype_val).continuousAt.tendsto.comp h
+    continuous_subtypeVal).continuousAt.tendsto.comp h
 
 /-- Convergence in `W^{1,s}(Ω)` gives convergence of the gradients. -/
 theorem DT3_tendsto_grad {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     [Fact (1 ≤ s)] {w : ℕ → SobolevSpace Ω s} {w₀ : SobolevSpace Ω s}
     (h : Tendsto w atTop (𝓝 w₀)) : Tendsto (fun j => (w j).grad) atTop (𝓝 w₀.grad) :=
   ((continuous_snd.comp (WithLp.prod_continuous_ofLp _ _ _)).comp
-    continuous_subtype_val).continuousAt.tendsto.comp h
+    continuous_subtypeVal).continuousAt.tendsto.comp h
 
 /-- Classes at two exponents with a.e. equal values have a.e. equal gradients. -/
 theorem DT3_grad_ae_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}

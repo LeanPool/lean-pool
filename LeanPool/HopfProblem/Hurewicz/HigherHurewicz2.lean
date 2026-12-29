@@ -913,7 +913,7 @@ private theorem HigherHurewicz.CubeTriangulation.valuePreservingPermutation_indu
     let q' := Equiv.swap a (q a) * q
     have hlt : q'.support.card < k := by
       rw [← hq]
-      exact Equiv.Perm.card_support_swap_mul ha
+      exact Equiv.Perm.card_supportFinset_swap_mul ha
     have hvalues' : ∀ i, v (q' i) = v i := by
       intro i
       change v (Equiv.swap a (q a) (q i)) = v i
@@ -2399,8 +2399,8 @@ private theorem HigherHurewicz.NativeSubdivision.continuous_prefixProduct (n k :
   | @insert i s hi ih =>
     simp only [Finset.prod_insert hi]
     exact
-      ((continuous_subtype_val.comp (continuous_apply i)).mul
-            (continuous_subtype_val.comp ih)).subtype_mk
+      ((continuous_subtypeVal.comp (continuous_apply i)).mul
+            (continuous_subtypeVal.comp ih)).subtype_mk
         _
 
 private def HigherHurewicz.NativeSubdivision.nativeDuffyCubeCanonical (n : ℕ) :

@@ -363,7 +363,7 @@ include hns in
 /-- `w` has a neighbour: otherwise `X = {w}` has `0 + 1` vertices. -/
 private theorem setOf_isEdge_nonempty : {u | IsEdge X w u}.Nonempty := by
   obtain ⟨v, hv, hvw, -⟩ := exists_far_vertex hX hns hw hsimple
-  exact nonempty_iff_ne_empty.2 fun h ↦ hvw (eq_of_setOf_isEdge_eq_empty hX hw h hv)
+  exact ne_empty_iff_nonempty.1 fun h ↦ hvw (eq_of_setOf_isEdge_eq_empty hX hw h hv)
 
 /-- `N ∪ {w}` is affinely independent: it has `d + 1` points and affinely spans `aff X`. -/
 private theorem affineIndependent_insert_setOf_isEdge :
@@ -481,7 +481,7 @@ theorem exists_beyond_convexHull_setOf_isEdge (hX : PolytopeSet X) (hw : w ∈ e
     by_contra hvN
     have hlt := one_lt_sum_edgeCoords hX hw hL hrepr hv.1 hv.2 hvN
     obtain ⟨u, hu⟩ : {u | IsEdge X w u}.Nonempty :=
-      nonempty_iff_ne_empty.2 fun h ↦ hv.2 (eq_of_setOf_isEdge_eq_empty hX hw h hv.1)
+      ne_empty_iff_nonempty.1 fun h ↦ hv.2 (eq_of_setOf_isEdge_eq_empty hX hw h hv.1)
     have hle := hvmax u (subset_convexHull ℝ _ (setOf_isEdge_subset_diff hu))
     rw [show φ u = φ w - 1 from hφN u hu, hφ v] at hle
     linarith

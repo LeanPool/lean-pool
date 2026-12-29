@@ -574,7 +574,7 @@ private theorem Elliptic.discPower_holomorphic (m : ℕ) (hm : 0 < m) :
     ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ω (fun w : SpecialPeriods.Disc => (discPower m hm w : ℂ)) z ↔
       ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ω (discPower m hm) z :=
     ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
-  exact he.mp ((contMDiff_subtype_val.pow m) z)
+  exact he.mp ((contMDiff_subtypeVal.pow m) z)
 
 private theorem Elliptic.discPower_continuous (m : ℕ) (hm : 0 < m) : Continuous (discPower m hm) :=
   (discPower_holomorphic m hm).continuous

@@ -97,7 +97,7 @@ private theorem CuspCentralHomology.Suspension.continuous_height {X : Type*} [To
 private theorem
     CuspCentralHomology.Suspension.continuous_realHeight {X : Type*} [TopologicalSpace X] :
     Continuous (fun p : CuspCentralHomology.Suspension X => (height p : ℝ)) :=
-  continuous_subtype_val.comp continuous_height
+  continuous_subtypeVal.comp continuous_height
 
 private theorem CuspCentralHomology.Suspension.mk_zero_eq {X : Type*} (x y : X) :
     CuspCentralHomology.Suspension.mk 0 x = CuspCentralHomology.Suspension.mk 0 y :=
@@ -226,13 +226,13 @@ private def
   continuous_toFun := by
     apply Continuous.prodMk
     · apply Continuous.subtype_mk
-      exact continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
-    · exact continuous_snd.comp continuous_subtype_val
+      exact continuous_subtypeVal.comp (continuous_fst.comp continuous_subtypeVal)
+    · exact continuous_snd.comp continuous_subtypeVal
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply Continuous.prodMk
     · apply Continuous.subtype_mk
-      exact continuous_subtype_val.comp continuous_fst
+      exact continuous_subtypeVal.comp continuous_fst
     · exact continuous_snd
 
 private def CuspCentralHomology.Suspension.middleBandHomeomorph {X : Type*} [TopologicalSpace X] :
@@ -262,7 +262,7 @@ private theorem
           apply continuous_mk.comp (f := fun s : unitInterval => (s * t, x))
           apply Continuous.prodMk
           · apply Continuous.subtype_mk
-            exact continuous_subtype_val.mul continuous_const
+            exact continuous_subtypeVal.mul continuous_const
           · exact continuous_const
         source' := by simp
         target' := by simp }⟩
@@ -351,10 +351,10 @@ private theorem CuspCentralHomology.Suspension.northCylinderContraction_continuo
   apply Continuous.prodMk
   · apply Continuous.subtype_mk
     exact
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-        (continuous_subtype_val.comp
-          (continuous_fst.comp (continuous_subtype_val.comp continuous_snd)))
-  · exact continuous_snd.comp (continuous_subtype_val.comp continuous_snd)
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+        (continuous_subtypeVal.comp
+          (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)))
+  · exact continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)
 
 private def CuspCentralHomology.Suspension.northContract_mo1973_4400 {X : Type*}
     [TopologicalSpace X] :
@@ -471,11 +471,11 @@ private theorem CuspCentralHomology.Suspension.southCylinderContraction_continuo
   · apply Continuous.subtype_mk
     exact
       continuous_const.sub
-        ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+        ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
           (continuous_const.sub
-            (continuous_subtype_val.comp
-              (continuous_fst.comp (continuous_subtype_val.comp continuous_snd)))))
-  · exact continuous_snd.comp (continuous_subtype_val.comp continuous_snd)
+            (continuous_subtypeVal.comp
+              (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)))))
+  · exact continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)
 
 private def CuspCentralHomology.Suspension.southContract_mo1973_4412 {X : Type*}
     [TopologicalSpace X] :

@@ -107,7 +107,7 @@ private theorem gal {A B C : Type*} [Field A] [Field B] [Field C]
   · change Continuous e
     exact continuous_krull_iff.mpr fun x _ σ => by
       simp only [he]
-      exact continuous_krull_iff.mp continuous_subtype_val x
+      exact continuous_krull_iff.mp continuous_subtypeVal x
         (Algebra.IsAlgebraic.isAlgebraic x) σ
   · change Continuous e.symm
     apply continuous_induced_rng.mpr

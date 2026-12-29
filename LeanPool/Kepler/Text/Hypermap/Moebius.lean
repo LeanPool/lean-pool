@@ -852,7 +852,7 @@ theorem card_pos (L : Loop α) :
     L.darts ≠ ∅ ∧ 0 < L.card ∧ L.card = L.preCard + 1 := by
   obtain ⟨y, hy, -⟩ := L.cyclic
   have hc : 0 < L.darts.card := Finset.card_pos.mpr ⟨y, hy⟩
-  refine ⟨Finset.nonempty_iff_ne_empty.mp ⟨y, hy⟩, hc, ?_⟩
+  refine ⟨Finset.ne_empty_iff_nonempty.mpr ⟨y, hy⟩, hc, ?_⟩
   change L.darts.card = L.darts.card - 1 + 1
   omega
 

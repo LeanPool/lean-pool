@@ -43,7 +43,7 @@ noncomputable def leftCutPieces {T : ℝ≥0} (h : (1 : ℝ≥0) < T)
     (show C(RightInterval T, ℝ) from bridgeSuffix (c := 1) p) -
     brownianBridgePath (s := (1 : ℝ)) (t := (T : ℝ))
       h z y (ContinuousMap.const NNReal 0)), ?_, ?_⟩
-  · rw [ContinuousMap.sub_apply, brownianBridgePath_end]
+  · rw [sub_apply, brownianBridgePath_end]
     exact sub_self z
   · let h₁ : (1 : ℝ) < T := h
     change z - brownianBridgePath h₁ z y (ContinuousMap.const NNReal 0)
@@ -131,7 +131,7 @@ private theorem leftCut_displace_rows {n : ℕ} {T : ℝ} (h : 1 < T)
   have hadd (i : Fin (n + 1)) (t : Interval T) :
       leftCutRow h (x i) (y i) (p i) ((z + d) i) t =
         leftCutRow h (x i) (y i) (p i) (z i) t + w t * d i := by
-    simp only [leftCutRow, ContinuousMap.add_apply, ContinuousMap.coe_mk, Pi.add_apply, w]
+    simp only [leftCutRow, add_apply, ContinuousMap.coe_mk, Pi.add_apply, w]
     ring
   constructor
   · intro t ht i j hij
@@ -220,8 +220,8 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
       μ.map F = ν ∧ (cond μ A).map F = cond ν G ∧ NullMeasurableSet G₀ ν := by
   intro h h₁ h₀ μ A B obs raw F G G₀ μ₁ μ₂ v ν
   have hS : IsCompact (stripTimes T) :=
-    ((isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)).isCompact
+    ((isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)).isCompact
   -- Compare the two conditionings on the very same product with physical endpoints.
   obtain ⟨hB, hA, _, hApos, hcond⟩ := ch_bridge_product_measurable_wall_conditioning T h₀ n
     (fun i => x i.rev) (fun i => y i.rev) ((strictMono_rev_iff x).2 hx)
@@ -263,7 +263,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
           measurable_const)
     have hpieces : MeasurableSet {p : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ) |
         ∀ i, p i ∈ S} := MeasurableSet.univ_pi' fun _ => hS
-    exact (MeasurableEmbedding.subtype_coe hpieces).comp
+    exact (MeasurableEmbedding.subtypeVal hpieces).comp
       MeasurableEquiv.subtypePiEquivPi.symm.measurableEmbedding
   have hG : MeasurableSet G := he.measurableSet_image.mpr hgraphMeas
   -- Rank reversal transports the physical product to the source product with endpoints x and y.

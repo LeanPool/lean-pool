@@ -117,7 +117,7 @@ private theorem map_physLine (v : ℝ≥0) (hv : 0 < v) (hab : a < b) (x y : ℝ
     dau24_brownianBridgePath_zero_smul, smul_add]
   congr 1
   ext u
-  simp only [ContinuousMap.smul_apply, smul_eq_mul, dau24_brownianBridgePath_zero_apply]
+  simp only [smul_apply, smul_eq_mul, dau24_brownianBridgePath_zero_apply]
   field_simp
 
 private theorem strictMono_fin_one (φ : Fin 1 → ℝ) : StrictMono φ := fun i j h =>

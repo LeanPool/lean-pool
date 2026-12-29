@@ -79,7 +79,7 @@ variable {E E' : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup E'] [Modul
 /-- A face is nonempty iff its rank is nonzero. -/
 private theorem nonempty_iff_rank_ne_zero {P : Set E} (K : Face P) :
     (K : Set E).Nonempty ↔ K.rank ≠ 0 := by
-  rw [Ne, Face.rank_eq_zero_iff, nonempty_iff_ne_empty]
+  rw [Ne, Face.rank_eq_zero_iff, ← ne_empty_iff_nonempty]
 
 /-- An injective affine map `φ` gives a bijection `K ↦ φ '' K` from the faces of `P` onto those of
 `φ '' P`. -/
@@ -558,7 +558,7 @@ theorem CentralAt.natCard_facets_of_isFullFacet (hQ : PolytopeSet Q) (hc : Centr
       2 + Nat.card {X : Face ((F : Set E) - (F : Set E)) // X.rank + 1 = finrank ℝ E} := by
   obtain ⟨r, hr⟩ : ∃ r, finrank ℝ E = r + 1 + 1 := ⟨finrank ℝ E - 2, by omega⟩
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF.1]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF.1]
     omega
   have hFd : finrank ℝ (vectorSpan ℝ (F : Set E)) = r + 1 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne
@@ -582,7 +582,7 @@ theorem CentralAt.natCard_edges_of_isFullFacet (hQ : PolytopeSet Q) (hc : Centra
       Nat.card {p : E × E // IsStrictlyAntipodal (F : Set E) p.1 p.2} := by
   have hFpoly : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hQ
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF.1]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF.1]
     omega
   have hFnt : (F : Set E).Nontrivial := by
     rw [← not_subsingleton_iff, ← vectorSpan_eq_bot_iff_subsingleton ℝ]

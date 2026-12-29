@@ -171,7 +171,7 @@ theorem brownian_spatial_ito_of_exp_bound {ι : Type*} [Fintype ι] [DecidableEq
       rw [mul_pow]
       have hexp : Real.exp ((2 * a) * R w) = Real.exp (a * R w) ^ 2 := by
         rw [mul_assoc]
-        exact Real.exp_nat_mul (a * R w) 2
+        exact Real.exp_natCast_mul (a * R w) 2
       rw [hexp]
     simp_rw [he]
     exact (exp_prefix_norm_integrable hB (2 * a) (mul_nonneg (by norm_num) ha)).const_mul _
@@ -227,7 +227,7 @@ theorem brownian_spatial_ito_of_exp_bound {ι : Type*} [Fintype ι] [DecidableEq
         (EuclideanSpace.single i 1) (EuclideanSpace.single i 1)) ((occupationTimeMeasure s).prod P)
           := by
     have hv : Continuous (fun p : Iic s × (ι → C(ℝ≥0, ℝ)) => x + brownianVectorEval p.1.1 p.2) :=
-      continuous_const.add (hvec.comp (continuous_fst.subtype_val.prodMk continuous_snd))
+      continuous_const.add (hvec.comp (continuous_fst.subtypeVal.prodMk continuous_snd))
     have hm : Continuous (fun p : Iic s × (ι → C(ℝ≥0, ℝ)) =>
         (1 / 2 : ℝ) * ∑ i, fderiv ℝ (fderiv ℝ f) (x + brownianVectorEval p.1.1 p.2)
           (EuclideanSpace.single i 1) (EuclideanSpace.single i 1)) := by

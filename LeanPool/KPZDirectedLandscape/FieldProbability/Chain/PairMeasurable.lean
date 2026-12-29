@@ -34,7 +34,7 @@ theorem fieldPairMoment_eq_ofReal {S Ω : Type*} [MetricSpace S]
     fieldPairMoment U p b x y ω =
       ENNReal.ofReal (dist (U x ω) (U y ω) ^ p / dist x y ^ b) := by
   rw [fieldPairMoment, ← ENNReal.ofReal_coe_nnreal]
-  simp only [NNReal.coe_div, NNReal.coe_rpow, dist_nndist]
+  simp only [NNReal.coe_div, NNReal.coe_rpow, dist_nnDist]
 
 theorem measurable_fieldPairMoment {S Ω : Type*} [MetricSpace S] [MeasurableSpace Ω]
     {U : S → Ω → ℝ} (hU : ∀ x, Measurable (U x)) {p : ℝ} (hp : 0 ≤ p) (b : ℝ) (x y : S) :

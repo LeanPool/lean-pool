@@ -311,7 +311,7 @@ private theorem cor_setLIntegral_sq_le {W : Type*} [MeasurableSpace W] (P : Meas
   rw [show (∫⁻ x, b x ∂P) = P E by exact lintegral_indicator_fun_one hE] at h
   calc
     _ ≤ ((∫⁻ x, D x ^ 2 ∂P) ^ (1 / (2 : ℝ)) * (P E) ^ (1 / (2 : ℝ))) ^ (2 : ℕ) :=
-      pow_le_pow_left' h 2
+      pow_le_pow_left h 2
     _ = _ := by
       rw [mul_pow, ← htwo, ← htwo, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
       norm_num
@@ -337,7 +337,7 @@ theorem corThinLaw_measure_sq_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         exact ENNReal.ofReal_le_ofReal (by simpa only [add_comm] using Real.add_one_le_exp ((α.1 :
           ℝ) ^ 2))
       _ = _ := by
-        rw [Finset.prod_const, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+        rw [Finset.prod_const, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
   rw [corThinLaw_eq_withDensity F P hP A α, withDensity_apply _ hE]
   exact (cor_setLIntegral_sq_le P D hD E hE).trans (by gcongr)
 

@@ -49,7 +49,7 @@ private theorem measurable_cell_residual {a b T : ℝ} (hab : a < b)
     Measurable (fun p => restrictCell ha hb p - chord hab (x p) (y p)) := by
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
-  simp only [ContinuousMap.sub_apply, chord_apply]
+  simp only [sub_apply, chord_apply]
   exact (ContinuousMap.measurable_eval ⟨u.val, ha.trans u.2.1, u.2.2.trans hb⟩).sub
     (hx.add (measurable_const.mul (hy.sub hx)))
 
@@ -76,7 +76,7 @@ private theorem cell_pointwise_bound {a b : ℝ} (hab : a < b) (p : C(Icc a b, �
       _ = max |x - l| |y - r| := by ring
       _ < 1 / 8 := max_lt hx hy
   have hresidual : |p u - chord hab x y u| < 1 / 4 := by
-    simpa only [ContinuousMap.sub_apply, Real.norm_eq_abs] using
+    simpa only [sub_apply, Real.norm_eq_abs] using
       (ContinuousMap.norm_coe_le_norm (p - chord hab x y) u).trans_lt hp
   calc
     _ = |(p u - chord hab x y u) + (chord hab x y u - chord hab l r u)| := by

@@ -471,7 +471,7 @@ lemma ir_dyn (i : ℤ) (ψ σ : ℝ) :
     rw [hs, hs, Real.exp_add, Real.exp_log two_pos]; ring
   have h2 : ee (pt (2 * ψ) (hs (σ + Real.log 2))) = ee (pt ψ (hs σ)) ^ 2 :=
     by
-    rw [ee, ee, ← exp_nat_mul, h1, pt_coe (by have := hs_pos σ; positivity),
+    rw [ee, ee, ← exp_natCast_mul, h1, pt_coe (by have := hs_pos σ; positivity),
       pt_coe (hs_pos σ)]
     congr 1; apply Complex.ext <;> simp <;> ring
   rw [ir, Y.B_iter _ _ (ee_ball _), Dyn.cr_n, pow_one, ir, h2, Y.B_congr ⟨1, by ring⟩]

@@ -4116,13 +4116,13 @@ theorem intervalStieltjesMeasure_eq_surfaceIntegral_of_increment
   let c : A → Real.Angle := fun t ↦ ((t : ℝ) : Real.Angle)
   let j : A → Set.Icc a b := fun t ↦ ⟨t, t.property.1.le, t.property.2⟩
   have hc : MeasurableEmbedding c := by
-    refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtype_val).measurable, ?_⟩
+    refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtypeVal).measurable, ?_⟩
     · intro x y hxy
       exact Subtype.ext (Real.Angle.injOn_coe_Ioc hturn x.property y.property hxy)
     · intro s hs
       let S : Set ℝ := Subtype.val '' s
       have hS : MeasurableSet S :=
-        (MeasurableEmbedding.subtype_coe measurableSet_Ioc).measurableSet_image' hs
+        (MeasurableEmbedding.subtypeVal measurableSet_Ioc).measurableSet_image' hs
       have hSI : Set.InjOn (fun t : ℝ ↦ (t : Real.Angle)) S := by
         intro x hx y hy hxy
         obtain ⟨tx, htx, rfl⟩ := hx
@@ -4516,13 +4516,13 @@ namespace MovingSofa
 measurable embedding. -/
 theorem measurableEmbedding_angleCoe_Ioc {a b : ℝ} (hturn : b ≤ a + 2 * Real.pi) :
     MeasurableEmbedding fun t : Ioc a b ↦ ((t : ℝ) : Real.Angle) := by
-  refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtype_val).measurable, ?_⟩
+  refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtypeVal).measurable, ?_⟩
   · intro x y hxy
     exact Subtype.ext (Real.Angle.injOn_coe_Ioc hturn x.property y.property hxy)
   · intro s hs
     let S : Set ℝ := Subtype.val '' s
     have hS : MeasurableSet S :=
-      (MeasurableEmbedding.subtype_coe measurableSet_Ioc).measurableSet_image' hs
+      (MeasurableEmbedding.subtypeVal measurableSet_Ioc).measurableSet_image' hs
     have hSI : Set.InjOn (fun t : ℝ ↦ (t : Real.Angle)) S := by
       intro x hx y hy hxy
       obtain ⟨tx, htx, rfl⟩ := hx
@@ -4578,7 +4578,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable
     · fun_prop
     · intro s hs
       have hsval : MeasurableSet ((Subtype.val : A → ℝ) '' s) :=
-        (MeasurableEmbedding.subtype_coe measurableSet_Ioc).measurableSet_image' hs
+        (MeasurableEmbedding.subtypeVal measurableSet_Ioc).measurableSet_image' hs
       have hsj : j '' s = {t : Icc a b | (t : ℝ) ∈ (Subtype.val : A → ℝ) '' s} := by
         ext t
         constructor
@@ -4587,7 +4587,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable
         · rintro ⟨x, hx, hxt⟩
           exact ⟨x, hx, Subtype.ext hxt⟩
       rw [hsj]
-      exact hsval.preimage measurable_subtype_coe
+      exact hsval.preimage measurable_subtypeVal
   let μA := (surfaceAreaMeasure K).comap c
   let _ : IsFiniteMeasure (surfaceAreaMeasure K) := (surfaceAreaMeasure_face_union K).1
   let _ : IsFiniteMeasure μA :=
@@ -4596,7 +4596,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable
       exact measure_lt_top _ _⟩
   have htancont : Continuous (fun t : A ↦ tangentVector (c t) i) :=
     (continuous_tangentVector_coordinate i).comp
-      (Real.Angle.continuous_coe.comp continuous_subtype_val)
+      (Real.Angle.continuous_coe.comp continuous_subtypeVal)
   have htan : Integrable (fun t : A ↦ tangentVector (c t) i) μA :=
     Integrable.of_bound htancont.aestronglyMeasurable 1
       (ae_of_all _ fun t ↦ norm_tangentVector_coordinate_le_one (c t) i)
@@ -4702,7 +4702,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate
         Q u * tangentVector u i ∂surfaceAreaMeasure K :=
   intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable K hab hturn f hf i Q
     ‖ContinuousMap.equivBoundedOfCompact Real.Angle ℝ ⟨Q, hQ⟩‖
-    (hQ.comp (Real.Angle.continuous_coe.comp continuous_subtype_val)).measurable
+    (hQ.comp (Real.Angle.continuous_coe.comp continuous_subtypeVal)).measurable
     (fun u ↦ BoundedContinuousFunction.norm_coe_le_norm
       (ContinuousMap.equivBoundedOfCompact Real.Angle ℝ ⟨Q, hQ⟩) u) E hE hEa
 
@@ -4753,7 +4753,7 @@ theorem sum_intervalStieltjesIntegral_positiveVertex_dot
     (∑ i : Fin 2, intervalStieltjesIntegral (f i) (φ i) E) =
       ∫ u in (fun t : Icc a b ↦ ((t : ℝ) : Real.Angle)) '' E, g u ∂surfaceAreaMeasure K := by
   set incl : Ioc a b → Icc a b := fun t ↦ ⟨(t : ℝ), t.property.1.le, t.property.2⟩
-  have hinclm : Measurable incl := (Continuous.subtype_mk continuous_subtype_val _).measurable
+  have hinclm : Measurable incl := (Continuous.subtype_mk continuous_subtypeVal _).measurable
   have himg : (fun t : Icc a b ↦ ((t : ℝ) : Real.Angle)) '' E =
       (fun t : Ioc a b ↦ ((t : ℝ) : Real.Angle)) '' (incl ⁻¹' E) := by
     ext u
@@ -4772,7 +4772,7 @@ theorem sum_intervalStieltjesIntegral_positiveVertex_dot
   choose Q hQm hQb hQeq using fun i : Fin 2 ↦ exists_bounded_measurable_angle_extension hturn
     (fun t : Ioc a b ↦ φ i (incl t)) ((hφm i).comp hinclm) C hC fun t ↦ hφb i (incl t)
   have hQmIoc (i : Fin 2) : Measurable fun t : Ioc a b ↦ Q i (((t : ℝ) : Real.Angle)) :=
-    (hQm i).comp (Real.Angle.continuous_coe.comp continuous_subtype_val).measurable
+    (hQm i).comp (Real.Angle.continuous_coe.comp continuous_subtypeVal).measurable
   have hQφ (i : Fin 2) (t : Icc a b) (ht : a < (t : ℝ)) :
       Q i (((t : ℝ) : Real.Angle)) = φ i t := hQeq i ⟨(t : ℝ), ht, t.property.2⟩
   have hterm (i : Fin 2) : intervalStieltjesIntegral (f i) (φ i) E =
@@ -10792,7 +10792,7 @@ theorem continuous_gerverRoofCurve : Continuous gerverRoofCurve := by
 
 /-- The niche roof is continuous. -/
 theorem continuous_gerverNicheRoof : Continuous gerverNicheRoof :=
-  continuous_gerverRoofCurve.comp continuous_subtype_val
+  continuous_gerverRoofCurve.comp continuous_subtypeVal
 
 /-- The first coordinate of the niche roof is strictly increasing, so the roof really is a
 graph over the horizontal axis. -/

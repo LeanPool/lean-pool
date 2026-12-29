@@ -90,8 +90,8 @@ theorem measurableSet_jAvoid (g : C(ℝ, ℝ)) : MeasurableSet (jAvoid S T g) :=
   -- Countable reduction is not needed: the set is open on the compact set `J`.
   have : CompactSpace (Icc (-S) S) := isCompact_iff_compactSpace.mp isCompact_Icc
   have hK : IsCompact {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1} :=
-    (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val) |>.isCompact
+    (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal) |>.isCompact
   have hU : IsOpen {f : C(Icc (-S) S, ℝ) |
       MapsTo f {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1} (Ioi 0)} :=
     ContinuousMap.isOpen_setOfPred_mapsTo hK isOpen_Ioi
@@ -101,7 +101,7 @@ theorem measurableSet_jAvoid (g : C(ℝ, ℝ)) : MeasurableSet (jAvoid S T g) :=
       {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1} (Ioi 0)} = ⋂ u : Icc (-S) S,
       {X : C(Icc (-S) S, ℝ) | (u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1) → g u < X u} by
     ext X
-    simp only [MapsTo, mem_ofPred_eq, mem_Ioi, ContinuousMap.sub_apply,
+    simp only [MapsTo, mem_ofPred_eq, mem_Ioi, sub_apply,
       ContinuousMap.restrict_apply, sub_pos, mem_iInter])]
   exact (hU.preimage hc).measurableSet
 
@@ -142,8 +142,8 @@ private theorem lintegral_center_drifted (x σ : ℝ) {U : Set C(Icc (0 : ℝ) (
   have hpath : centerPrefix ℓ (brownianSegment ℓ x w + dau24DriftPath ℓ σ) =
       brownianSegment ℓ 0 w + u7mDrift ℓ σ := by
     ext u
-    simp only [centerPrefix, brownianSegment, dau24DriftPath, u7mDrift, ContinuousMap.sub_apply,
-      ContinuousMap.add_apply, ContinuousMap.coe_mk, ContinuousMap.const_apply]
+    simp only [centerPrefix, brownianSegment, dau24DriftPath, u7mDrift, sub_apply,
+      add_apply, ContinuousMap.coe_mk, ContinuousMap.const_apply]
     have h0 : w ⟨0, le_rfl⟩ = 0 := hw
     rw [h0]
     ring

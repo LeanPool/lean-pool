@@ -56,7 +56,7 @@ lemma hsurf_plane : HSurf ℂ := fun y =>
       exact ⟨⟨z.1.1, Real.log z.1.2⟩, Subtype.ext (Prod.ext rfl (Real.exp_log hz))⟩
   have ho : IsOpen (range f) := by
     rw [hr]
-    exact isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)
+    exact isOpen_lt continuous_const (continuous_snd.comp continuous_subtypeVal)
   have hind : IsInducing f := by
     refine
       isInducing_iff_nhds.2 fun z => le_antisymm (map_le_iff_le_comap.1 hf.continuousAt) ?_
@@ -68,11 +68,11 @@ lemma hsurf_plane : HSurf ℂ := fun y =>
         funext w; exact Complex.mk_eq_add_mul_I _ _
       rw [h1]
       have h2 : ContinuousAt (fun w : HP => Real.log w.1.2) (f z) :=
-        ContinuousAt.log (continuous_snd.comp continuous_subtype_val).continuousAt
+        ContinuousAt.log (continuous_snd.comp continuous_subtypeVal).continuousAt
           (Real.exp_pos _).ne'
       exact
         ((Complex.continuous_ofReal.comp
-                (continuous_fst.comp continuous_subtype_val)).continuousAt).add
+                (continuous_fst.comp continuous_subtypeVal)).continuousAt).add
           ((Complex.continuous_ofReal.continuousAt.comp h2).mul continuousAt_const)
     have hkf : ∀ w, k (f w) = w := fun w => Complex.ext rfl (Real.log_exp _)
     intro V hV

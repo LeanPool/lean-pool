@@ -111,7 +111,7 @@ theorem persist {V A : Set ℂ} {H : ℂ → ℂ → ℂ} {p : ℂ → ℂ} (hW 
     obtain ⟨r, hr, hrV⟩ := Metric.isOpen_iff.1 hV c hc
     have hd : ∀ a, DifferentiableOn ℂ (fun c => p c - H c a) W := fun a => hp.sub (hH a)
     refine
-      continuous_subtype_val.continuousAt.eventually (p := fun b : ℂ =>
+      continuous_subtypeVal.continuousAt.eventually (p := fun b : ℂ =>
         ∃ c ∈ V, p c = H c b) ?_
     have h3 :=
       HC.hurwitz (l := 𝓝 a) (F := fun b c => p c - H c b) (g := fun c => p c - H c a) (t₀ :=

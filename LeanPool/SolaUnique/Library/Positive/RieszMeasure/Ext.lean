@@ -67,7 +67,7 @@ theorem SR1_integral_eq_of_smoothTests {n : ℕ} (Q : TopologicalSpace.Opens (Fi
     (f : C_c(Q, ℝ)) : ∫ x, f x ∂μ = ∫ x, f x ∂ν := by
   classical
   set K₀ : Set (Fin n → ℝ) := Subtype.val '' tsupport f with hK₀_def
-  have hK₀ : IsCompact K₀ := f.hasCompactSupport.isCompact.image continuous_subtype_val
+  have hK₀ : IsCompact K₀ := f.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hK₀Q : K₀ ⊆ (Q : Set (Fin n → ℝ)) := by
     rintro _ ⟨x, -, rfl⟩
     exact x.2
@@ -125,7 +125,7 @@ theorem SR1_integral_eq_of_smoothTests {n : ℕ} (Q : TopologicalSpace.Opens (Fi
     intro x
     rw [← hgf x, Real.norm_eq_abs, ← Real.dist_eq, dist_comm]
     exact hφg x
-  have hφc : Continuous fun x : Q => φ x := hφ.continuous.comp continuous_subtype_val
+  have hφc : Continuous fun x : Q => φ x := hφ.continuous.comp continuous_subtypeVal
   have hμb := SR1_norm_integral_sub_le μ hLQc f.continuous hφc hf0 hφ0 hfφ
   have hνb := SR1_norm_integral_sub_le ν hLQc f.continuous hφc hf0 hφ0 hfφ
   calc dist (∫ x, f x ∂μ) (∫ x, f x ∂ν)

@@ -190,7 +190,7 @@ theorem airy_rowProfiles_time_symmetries_of_ordered_grid_limits {k : ℕ}
     intro d y hy
     have h := congrArg ProbabilityMeasure.toMeasure (airy_rowProfiles_shifted_grid_law P y hy hgrid
       z)
-    simpa only [ProbabilityMeasure.toMeasure_map, T, ContinuousMap.add_apply,
+    simpa only [ProbabilityMeasure.toMeasure_map, T, add_apply,
       ContinuousMap.comp_apply, ContinuousMap.coe_mk] using h
 
 end PathLaws.DL

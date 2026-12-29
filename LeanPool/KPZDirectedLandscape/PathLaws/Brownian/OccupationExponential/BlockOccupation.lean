@@ -44,7 +44,7 @@ theorem measurable_prefixExponential
       (u := fun (u : Iic s.1) (ω : Ω) => d + B (prefixTime s u) ω 0)
     · intro ω
       exact (by fun_prop : Continuous fun z : EuclideanSpace ℝ (Fin 1) => d + z 0).comp
-        ((hc ω).comp (continuous_subtype_val.subtype_mk _))
+        ((hc ω).comp (continuous_subtypeVal.subtype_mk _))
     · intro u
       exact measurable_const.add
         ((by fun_prop : Measurable fun z : EuclideanSpace ℝ (Fin 1) => z 0).comp
@@ -86,7 +86,7 @@ theorem expected_prefixExponential_step
   obtain ⟨F, hF, hshift⟩ := brownian_shift_interval hB s t hst
   let C := fun u ω => B (intervalTime s t hst u) ω - B s ω
   have hC : ∀ ω, Continuous (fun u => C u ω) := fun ω =>
-    ((hc ω).comp ((continuous_const.add continuous_subtype_val).subtype_mk _)).sub continuous_const
+    ((hc ω).comp ((continuous_const.add continuous_subtypeVal).subtype_mk _)).sub continuous_const
   have hF0 : F 0 = ℱ s.1 := (hF 0).trans (congrArg ℱ (add_zero s.1))
   let D := fun ω => d + B s ω 0
   have hD : Measurable[F 0] D := by

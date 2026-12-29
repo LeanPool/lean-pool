@@ -451,8 +451,8 @@ private def ThreefoldHomology.disjointOpenUnionHomeomorph {ι X : Type*} [Topolo
     (Equiv.ofBijective _
           (Set.sigmaToiUnion_bijective (fun i => (U i : Set X)) h)).toHomeomorphOfContinuousOpen
       ?_ ?_
-  · exact continuous_sigma (fun i => continuous_subtype_val.subtype_mk _)
-  · exact isOpenMap_sigma.mpr (fun i => (U i).isOpen.isOpenMap_subtype_val.subtype_mk _)
+  · exact continuous_sigma (fun i => continuous_subtypeVal.subtype_mk _)
+  · exact isOpenMap_sigma.mpr (fun i => (U i).isOpen.isOpenMap_subtypeVal.subtype_mk _)
 
 private def
     ThreefoldHomology.starFillings : TopologicalSpace.Opens SpecialPeriods.Threefold.Space :=
@@ -561,7 +561,7 @@ private def ThreefoldHomology.fillingToStar (i : SpecialPeriods.Threefold.Punctu
 private def ThreefoldHomology.overlapToStar (i : SpecialPeriods.Threefold.Puncture) :
     C(SpecialPeriods.Threefold.RegularOverlap i, starOverlap) :=
   ⟨fun x => ⟨x.val, x.property.1, filling_le_starFillings i x.property.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private def ThreefoldHomology.starOverlapToRegularPatch :
     C(starOverlap, SpecialPeriods.Threefold.liftedPatch Option.none) :=
@@ -878,7 +878,7 @@ private theorem ThreefoldHomology.starFillingsHomologyEquiv_ambient (n : ℕ) :
         n := by
   apply starFillingsHomology_hom_ext n
   intro i a
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, starFillingsHomologyEquiv_inclusion,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, starFillingsHomologyEquiv_inclusion,
     starFillingsToSpaceHomologyMap_single]
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
     fillingToStar_ambient]

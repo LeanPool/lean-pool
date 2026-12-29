@@ -461,7 +461,7 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ) (hT : 0 <
         ContinuousMap.coe_mk, inc, inclusion, q, mul_one,
         show left X + (right X - left X) = right X by ring] using hwy
     have hfm : Measurable (fun u : Icc (left X) (right X) => f u) :=
-      (wallX.continuous.comp continuous_projIcc).measurable.comp measurable_subtype_coe
+      (wallX.continuous.comp continuous_projIcc).measurable.comp measurable_subtypeVal
     have hcert := ch_physical_wall_certificate (hg X).2.1 K f wallX hf hs
     have hsmall := (huniform _ _ hd hu f hfm hcert _ _ hox hoy hfx hfy hrange)
     let sub : Icc (left X + 1) (right X - 1) ⊆ Icc (left X) (right X) :=

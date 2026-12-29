@@ -309,7 +309,7 @@ theorem exists_directional_common_event
     · exact (hC hω).1.2.2 (ι ξ true) (ι ζ false) hlt x
     · -- An equal cross-direction tilt is sampled strictly inside the flat interval.
       obtain ⟨i, hiSide, hiLim⟩ := exists_dense_directions_from_right q hq ξ
-      have hcoord := ((continuous_fst.comp continuous_subtype_val).tendsto ξ).comp hiLim
+      have hcoord := ((continuous_fst.comp continuous_subtypeVal).tendsto ξ).comp hiLim
       obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 ζ.1.1 hξζ).exists
       have hlow := hCrossTilt ξ (q (i n)) true false (hiSide n)
       have hupp := hCrossTilt (q (i n)) ζ false false hn

@@ -170,7 +170,7 @@ theorem root {a₁ a₂ ε : ℝ} (h2 : 0 < a₂) (h12 : a₂ < a₁) (hε : 0 <
         simp only [hg]
         push_cast
         ring
-      rw [← Complex.exp_nat_mul, he, exp_log (slitPlane_ne_zero (hsl _ (hT4 w hw)))]
+      rw [← Complex.exp_natCast_mul, he, exp_log (slitPlane_ne_zero (hsl _ (hT4 w hw)))]
     have h7 := hut (T w)
     have h8 : w ^ 2 = T w ^ 2 * (1 + u (T w)) := by rw [← h6, ← mul_pow, h5]
     rw [h8]

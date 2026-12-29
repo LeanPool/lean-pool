@@ -197,7 +197,7 @@ theorem exists_zeroSet_eq_singleton_of_active_stackedPrismInc (hF : PolytopeSet 
     rw [vectorSpan_depBody hq hpos] at hL
     simp only [hd, Fintype.card_option, Fintype.card_prod, Fintype.card_bool,
       Fintype.card_fin] at hdim
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hemp
     have := (Face.rank_eq_zero_iff L).2 hemp
     omega

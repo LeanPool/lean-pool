@@ -466,7 +466,7 @@ theorem restr_truncL2_mem_closureToLp_image (hΩ : Bornology.IsBounded Ω) (K : 
   let g : closure Ω →ᵇ ℂ := BoundedContinuousFunction.mkOfCompact
     ⟨fun x => 𝓕⁻ ((closedBall (0 : V) K).indicator
       (𝓕 (toL2 F) : Lp ℂ 2 (volume : Measure V))) x,
-      hGL.continuous.comp continuous_subtype_val⟩
+      hGL.continuous.comp continuous_subtypeVal⟩
   refine ⟨g, ⟨fun x => ?_, LipschitzWith.of_dist_le_mul fun a b => ?_⟩, ?_⟩
   · exact (norm_fourierInv_indicator_le _ K x.1).trans (mul_le_of_le_one_right hC hy)
   · exact (hGL.weaken hle).dist_le_mul a b

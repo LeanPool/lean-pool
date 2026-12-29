@@ -294,7 +294,7 @@ theorem touch (k : Pt p q) :
     NormedSpace.unbounded_univ ℝ ℂ ((N.cpt k).isBounded.subset h)
   have hint : interior (K k) = ∅ := by
     by_contra hne
-    obtain ⟨w, hw⟩ := nonempty_iff_ne_empty.2 hne
+    obtain ⟨w, hw⟩ := ne_empty_iff_nonempty.1 hne
     have hd : ∀ z ∈ (frontier (K k))ᶜ, z ∈ interior (K k) ∪ (K k)ᶜ := fun z hz =>
       by
       by_cases h : z ∈ K k

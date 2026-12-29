@@ -1483,13 +1483,13 @@ private def openSubspaceWedgeHomeomorph {U : Set X} {V : Set Y}
   continuous_toFun := by
     rw [continuous_induced_rng, continuous_iff]
     constructor
-    · convert (continuous_inl (x₀ := x₀) (y₀ := y₀)).comp continuous_subtype_val using 1
+    · convert (continuous_inl (x₀ := x₀) (y₀ := y₀)).comp continuous_subtypeVal using 1
       ext ⟨u, hu⟩
       by_cases h : u = x₀
       · subst h; simp [WedgeAt.inl]
       · have h' : (⟨u, hu⟩ : U) ≠ ⟨x₀, hx₀U⟩ := fun e ↦ h (congrArg Subtype.val e)
         simp [WedgeAt.inl, h, h']
-    · convert (continuous_inr (x₀ := x₀) (y₀ := y₀)).comp continuous_subtype_val using 1
+    · convert (continuous_inr (x₀ := x₀) (y₀ := y₀)).comp continuous_subtypeVal using 1
       ext ⟨v, hv⟩
       by_cases h : v = y₀
       · subst h; simp [WedgeAt.inr]
@@ -1679,10 +1679,10 @@ theorem locallyArcConnectedSpace_left
       (Homeomorph.arcConnectedSpace_iff (openSubspaceWedgeHomeomorph hx₀U' hy₀V')).mpr hVarc'
     have hx₀_sub : IsClosed ({(⟨x₀, hx₀U'⟩ : U')} : Set U') := by
       have : ({(⟨x₀, hx₀U'⟩ : U')} : Set U') = Subtype.val ⁻¹' {x₀} := by ext ⟨u, _⟩; simp
-      rw [this]; exact hx₀.preimage continuous_subtype_val
+      rw [this]; exact hx₀.preimage continuous_subtypeVal
     have hy₀_sub : IsClosed ({(⟨y₀, hy₀V'⟩ : V')} : Set V') := by
       have : ({(⟨y₀, hy₀V'⟩ : V')} : Set V') = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp
-      rw [this]; exact hy₀.preimage continuous_subtype_val
+      rw [this]; exact hy₀.preimage continuous_subtypeVal
     exact ⟨U', hU'o, hx₀U', hU'U, arcConnectedSpace_left hx₀_sub hy₀_sub⟩
   · let W : Set (WedgeAt X Y x₀ y₀) := inl '' (U \ {x₀})
     have hWo : IsOpen W := isOpen_image_inl_of_notMem (hU.sdiff hx₀) (by simp)
@@ -1703,7 +1703,7 @@ theorem locallyArcConnectedSpace_left
       let q : Path (⟨a, ha⟩ : ↥(inl (x₀ := x₀) (y₀ := y₀) ⁻¹' V)) ⟨b, hb⟩ :=
         { toFun := fun t ↦ ⟨retractLeft (p t).val, hmem_t t⟩
           continuous_toFun :=
-            ((continuous_retractLeft.comp continuous_subtype_val).comp p.continuous).subtype_mk _
+            ((continuous_retractLeft.comp continuous_subtypeVal).comp p.continuous).subtype_mk _
           source' := Subtype.ext (by simp [p.source])
           target' := Subtype.ext (by simp [p.target]) }
       refine ⟨q, ?_⟩
@@ -1735,10 +1735,10 @@ theorem locallyArcConnectedSpace_iff
         hY.exists_open y₀ (inr ⁻¹' W) hW.2 (by simpa using hz)
       have hx₀_sub : IsClosed ({(⟨x₀, hx₀U⟩ : U)} : Set U) := by
         have : ({(⟨x₀, hx₀U⟩ : U)} : Set U) = Subtype.val ⁻¹' {x₀} := by ext ⟨u, _⟩; simp
-        rw [this]; exact hx₀.preimage continuous_subtype_val
+        rw [this]; exact hx₀.preimage continuous_subtypeVal
       have hy₀_sub : IsClosed ({(⟨y₀, hy₀V⟩ : V)} : Set V) := by
         have : ({(⟨y₀, hy₀V⟩ : V)} : Set V) = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp
-        rw [this]; exact hy₀.preimage continuous_subtype_val
+        rw [this]; exact hy₀.preimage continuous_subtypeVal
       have hWarc : ArcConnectedSpace (WedgeAt U V ⟨x₀, hx₀U⟩ ⟨y₀, hy₀V⟩) :=
         (arcConnectedSpace_iff hx₀_sub hy₀_sub).mpr ⟨hUarc, hVarc⟩
       refine ⟨inl '' U ∪ inr '' V, isOpen_union_image hUo hVo hx₀U hy₀V,
@@ -1759,7 +1759,7 @@ theorem locallyArcConnectedSpace_iff
         hab (Subtype.ext (congrArg (fun u : U ↦ inl u.val) e))
       obtain ⟨p, hp⟩ := hUarc.exists_injective_path ⟨ua, hua⟩ ⟨ub, hub⟩ hne
       refine ⟨⟨⟨fun t ↦ ⟨inl (p t).val, mem_image_of_mem inl (p t).property⟩,
-          (continuous_inl.comp continuous_subtype_val).comp p.continuous |>.subtype_mk _⟩,
+          (continuous_inl.comp continuous_subtypeVal).comp p.continuous |>.subtype_mk _⟩,
         Subtype.ext (congrArg (fun u : U ↦ inl u.val) p.source),
         Subtype.ext (congrArg (fun u : U ↦ inl u.val) p.target)⟩, ?_⟩
       intro s t hst
@@ -1778,7 +1778,7 @@ theorem locallyArcConnectedSpace_iff
         hab (Subtype.ext (congrArg (fun v : V ↦ inr v.val) e))
       obtain ⟨p, hp⟩ := hVarc.exists_injective_path ⟨va, hva⟩ ⟨vb, hvb⟩ hne
       refine ⟨⟨⟨fun t ↦ ⟨inr (p t).val, mem_image_of_mem inr (p t).property⟩,
-          (continuous_inr.comp continuous_subtype_val).comp p.continuous |>.subtype_mk _⟩,
+          (continuous_inr.comp continuous_subtypeVal).comp p.continuous |>.subtype_mk _⟩,
         Subtype.ext (congrArg (fun v : V ↦ inr v.val) p.source),
         Subtype.ext (congrArg (fun v : V ↦ inr v.val) p.target)⟩, ?_⟩
       intro s t hst

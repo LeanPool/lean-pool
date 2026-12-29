@@ -395,7 +395,7 @@ theorem rootAdmissibleInsert_eq_iff_erase {r k : ℕ}
         polarization r n (positiveRootFirst α) (positiveRootSecond α)
           (q.val : PolynomialSpace r n) := by
   unfold weightedExteriorRootEdgeAdjointAt
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     jointHarmonicWeightCast_coe, weightedExteriorRootEdgeAdjoint_coe]
 
 /-- The adjoint insertion-edge operator viewed from the wedge with one root erased back to the
@@ -4042,7 +4042,7 @@ def rootSwapLowerStructureEdge {r k : ℕ}
       polarization r n (positiveRootFirst γ) (positiveRootSecond γ)
     (p.val : PolynomialSpace r n) := by
   unfold rootSwapUpperStructureEdge
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     jointHarmonicWeightCast_coe, activePositiveRootRaise_coe]
 
 @[simp] theorem rootSwapLowerStructureEdge_coe {r n k : ℕ}
@@ -4062,7 +4062,7 @@ def rootSwapLowerStructureEdge {r k : ℕ}
       polarization r n (positiveRootSecond γ) (positiveRootFirst γ)
     (p.val : PolynomialSpace r n) := by
   unfold rootSwapLowerStructureEdge
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     jointHarmonicWeightCast_coe, weightedPositiveRootOperator_coe]
   rfl
 

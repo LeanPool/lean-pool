@@ -85,7 +85,7 @@ private lemma continuous_rat : Continuous (rat p) := by
   have hp (v : PPlace ℚ p) : Continuous (proj v) :=
     (Units.continuous_map (f := v.ratEquiv.toMonoidHom) v.isometry_ratEquiv.continuous).comp
       (continuous_eval _)
-  exact (hs.div' (hp Classical.ofNonempty)).comp continuous_subtype_val
+  exact (hs.div' (hp Classical.ofNonempty)).comp continuous_subtypeVal
 
 variable {p}
 

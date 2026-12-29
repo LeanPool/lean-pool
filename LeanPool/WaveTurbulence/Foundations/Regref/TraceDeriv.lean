@@ -145,7 +145,7 @@ theorem norm_synthMult_le (j : Fin r) (c : ℝ) (lam ξ : Fin r → ℝ) :
 
 theorem stronglyMeasurable_synthMult (hχ : ContDiff ℝ ∞ χ) (j : Fin r) (c : ℝ) (lam : Fin r → ℝ) :
     StronglyMeasurable (synthMult χ j c lam) := by
-  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtypeVal
   have hp : Continuous (fun ξ : Fin r → ℝ => (Real.fourierChar (c * ξ j) : ℂ)) :=
     hcoe.comp (Real.continuous_fourierChar.comp (by fun_prop))
   have hft := stronglyMeasurable_timeFourier_family (K := fun t ξ => frozenModulation χ j t ξ)
@@ -302,7 +302,7 @@ theorem mixedFourierNorm_cutoffTimeTrace_rep_le (hΛ : Λ ≠ 0) (hθ : 0 ≤ θ
   have hK := stronglyMeasurable_frozenModulation hχ j
   have hB := integrable_norm_coordinateCutoff (r := r) hχ hcχ
   have hb := fun t ξ => (norm_frozenModulation χ j t ξ).le
-  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtypeVal
   have hp : Continuous (fun ξ : Fin r → ℝ => (Real.fourierChar (c * ξ j) : ℂ)) :=
     hcoe.comp (Real.continuous_fourierChar.comp (by fun_prop))
   have hFhat : ∀ k, Integrable fun ξ => mixedTimeFourier G ξ k := fun k => by

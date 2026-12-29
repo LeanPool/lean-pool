@@ -140,7 +140,7 @@ theorem supportFacesUnion_compact_nonempty_extrema_of_strict_axis_gaps
     obtain ⟨ξ, hξ⟩ := hMinus.2
     exact ⟨ξ, Or.inl hξ⟩
   have hcoord : Continuous (fun ξ : InteriorDirection => (ξ.1.1 : ℝ)) :=
-    NNReal.continuous_coe.comp (continuous_fst.comp continuous_subtype_val)
+    NNReal.continuous_coe.comp (continuous_fst.comp continuous_subtypeVal)
   refine ⟨hcompact, hnonempty, ?_, ?_⟩
   -- Compactness gives attained extrema; unit sum makes the first coordinate injective.
   · obtain ⟨ξ, hξ, hmin⟩ := hcompact.exists_isMinOn hnonempty hcoord.continuousOn

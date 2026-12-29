@@ -92,7 +92,7 @@ theorem ae_Y_le_coreResponse_sq {b A ℓ : ℝ} {K i : ℕ} {L : ℕ+}
       rw [hzero z hz, zero_div, zero_pow (by norm_num : 2 ≠ 0), ENNReal.ofReal_zero])]
     rw [ENNReal.ofReal_pow
       (div_nonneg (Responses.blockGain_nonneg X b (ℓ / K) (W K A (ℓ / K)) i j k _ _) hQ.le) 2]
-    exact pow_le_pow_left' (ofReal_blockGain_div_le_coreResponse hQ hj hk _ _) 2
+    exact pow_le_pow_left (ofReal_blockGain_div_le_coreResponse hQ hj hk _ _) 2
   · exact bot_le
 
 end IsotropicVariance.Paper.Proofs.LabelResidual

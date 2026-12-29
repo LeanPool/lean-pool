@@ -65,7 +65,7 @@ theorem chart_if
   obtain ⟨U, hU, hUo, hm⟩ := mem_nhds_iff.mp (he.and (hleft.and ho))
   refine ⟨U, hUo, hm, isOpenEmbedding_iff_continuous_injective_isOpenMap.mpr
     ⟨continuous_iff_continuousAt.mpr fun n => ?_, ?_, isOpenMap_iff_nhds_le.mpr fun n => ?_⟩⟩
-  · exact (hU n.2).1.comp continuous_subtype_val.continuousAt
+  · exact (hU n.2).1.comp continuous_subtypeVal.continuousAt
   · intro n n' eqn
     exact Subtype.ext (hh.injective <| (hU n.2).2.1.symm.trans <|
       (congrArg d eqn).trans (hU n'.2).2.1)

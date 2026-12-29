@@ -191,7 +191,7 @@ theorem ch_constant_ceiling_bridge_minimum_tail
   have hsurv : ν S = ENNReal.ofReal (1 - Real.exp (-(b-x)^2 / A)) := by
     rw [← hneg, Measure.map_apply (by fun_prop) hmS]
     have hs : (fun p : C(Icc (0 : ℝ) (T : ℝ), ℝ) => -p) ⁻¹' S = {p | ∀ t, -(b-x) < p t} := by
-      ext p; simp only [Set.mem_preimage, S, Set.mem_ofPred_eq, ContinuousMap.neg_apply];
+      ext p; simp only [Set.mem_preimage, S, Set.mem_ofPred_eq, neg_apply];
         constructor <;> intro hp t <;> specialize hp t <;> linarith
     rw [hs, ch_centered_bridge_strict_survival T hT (b-x) hgap0]
     apply congrArg ENNReal.ofReal
@@ -201,7 +201,7 @@ theorem ch_constant_ceiling_bridge_minimum_tail
   have hcross : ν D = ENNReal.ofReal (Real.exp (-(u^2) / A)) := by
     rw [← hneg, Measure.map_apply (by fun_prop) hmD]
     have hs : (fun p : C(Icc (0 : ℝ) (T : ℝ), ℝ) => -p) ⁻¹' D = {p | ∃ t, u < p t} := by
-      ext p; simp only [Set.mem_preimage, D, Set.mem_ofPred_eq, ContinuousMap.neg_apply];
+      ext p; simp only [Set.mem_preimage, D, Set.mem_ofPred_eq, neg_apply];
         constructor <;> rintro ⟨t, ht⟩ <;> exact ⟨t, by linarith⟩
     rw [hs, ch_centered_bridge_maximum_tail T hT u hu]
     apply congrArg ENNReal.ofReal

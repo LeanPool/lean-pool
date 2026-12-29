@@ -121,7 +121,7 @@ theorem exists_countable_normalized_cover
   obtain ⟨b, hbasis⟩ := TopologicalSpace.exists_seq_basis Ω
   let B : ℕ → Opens (ComplexModel n) := fun j ↦
     ⟨Subtype.val '' b j,
-      Ω.isOpen.isOpenMap_subtype_val _ (hbasis.isOpen (mem_range_self j))⟩
+      Ω.isOpen.isOpenMap_subtypeVal _ (hbasis.isOpen (mem_range_self j))⟩
   have hBΩ (j : ℕ) : B j ≤ Ω := by
     rintro x ⟨y, hy, rfl⟩
     exact y.2

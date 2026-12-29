@@ -4236,7 +4236,7 @@ theorem gramQuadraticList_weaklyRegular_iff_saturation
           (gramQuadraticList r n)[k] * p ∈
               gramPriorIdeal r n k.val →
             p ∈ gramPriorIdeal r n k.val := by
-  rw [RingTheory.Sequence.isWeaklyRegular_iff_Fin]
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_fin]
   apply forall_congr'
   intro k
   rw [isSMulRegular_quotient_iff_mem_of_smul_mem]
@@ -5828,7 +5828,7 @@ theorem isWeaklyRegular_of_leadingGroebner_prefix
     (hgroebner : ∀ k : Fin fs.length,
       IsLeadingGroebnerFamily m (fs.take k.val)) :
     RingTheory.Sequence.IsWeaklyRegular (MvPolynomial σ K) fs := by
-  apply (RingTheory.Sequence.isWeaklyRegular_iff_Fin _ _).mpr
+  apply (RingTheory.Sequence.isWeaklyRegular_iff_fin _ _).mpr
   intro k
   rw [isSMulRegular_quotient_iff_mem_of_smul_mem]
   intro p hp

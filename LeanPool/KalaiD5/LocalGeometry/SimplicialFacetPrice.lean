@@ -42,7 +42,7 @@ namespace PolytopeSet
 private theorem finrank_vectorSpan_of_rank_eq_four (F : Face X) (hF : F.rank = 4) :
     finrank ℝ (vectorSpan ℝ (F : Set E)) = 3 := by
   have hne : (F : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(Face.rank_eq_zero_iff F).2 h0] at hF
+    ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(Face.rank_eq_zero_iff F).2 h0] at hF
   have := Face.rank_eq_finrank_vectorSpan_add_one F hne
   omega
 
@@ -86,7 +86,7 @@ theorem ncard_extremePoints_le_five_of_simplicial_two_exterior (hX : PolytopeSet
         have hne : K.rank ≠ 4 := by
           intro h4K
           have hRne : (R : Set E).Nonempty := by
-            refine nonempty_iff_ne_empty.2 fun h0 ↦ ?_
+            refine ne_empty_iff_nonempty.1 fun h0 ↦ ?_
             simp [(Face.rank_eq_zero_iff R).2 h0] at hR
           exact hGR' ((Face.coe_eq_iff_rank_eq hRpoly hRne K).2 (by omega) ▸ inter_subset_left)
         omega

@@ -122,7 +122,7 @@ lemma priced (σ : K →+* F) (φ : Point K S)
     · simp only [z, Price.ρ_zero]
       exact continuous_const
     simp_rw [Price.ρ_of _ z]
-    exact continuous_const.rpow ((Price.continuous_eval _).comp continuous_subtype_val)
+    exact continuous_const.rpow ((Price.continuous_eval _).comp continuous_subtypeVal)
       fun _ => .inl (by norm_num)
   have hit : φ ∈ Set.range f := by
     refine LogApprox.detect φ _ (isCompact_range cf).isClosed ?_

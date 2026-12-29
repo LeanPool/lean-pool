@@ -45,9 +45,9 @@ theorem wind (h : FreeArc C e) :
   let : CompactSpace X := isCompact_univ_iff.mp (CyclicTowers.CWStage.finite_compact univ)
   let : CompactSpace C := isCompact_iff_compactSpace.mp C.closed.isCompact
   let q : C(C ⊕ I,X) := ⟨Sum.elim Subtype.val e,
-    continuous_sum_dom.mpr ⟨continuous_subtype_val,e.continuous⟩⟩
+    continuous_sum_dom.mpr ⟨continuous_subtypeVal,e.continuous⟩⟩
   let m : C(C ⊕ I,Period.Circle) := ⟨Sum.elim (fun _ => 0) (fun t => Period.proj t.val),
-    continuous_sum_dom.mpr ⟨continuous_const,Period.cover.continuous.comp continuous_subtype_val⟩⟩
+    continuous_sum_dom.mpr ⟨continuous_const,Period.cover.continuous.comp continuous_subtypeVal⟩⟩
   have onto : Function.Surjective q := by
     intro x
     rcases h.cover x with hx|⟨t,rfl⟩
@@ -90,7 +90,7 @@ theorem bridge (h : FreeArc C e)
       rw [hc,add_zero]
     have same0 : (g ∘ e) 0 = (0 : I).val + c := by simp [c]
     exact congrFun (Period.cover.eq_of_comp_eq (g.continuous.comp e.continuous)
-      (continuous_subtype_val.add continuous_const) same 0 same0) t
+      (continuous_subtypeVal.add continuous_const) same 0 same0) t
   let q : C(X,I) := ⟨fun x => ⟨min 1 |g x - c|,le_min zero_le_one (abs_nonneg _),min_le_left _ _⟩,
     (continuous_const.min (g.continuous.sub continuous_const).abs).subtype_mk _⟩
   refine ⟨q,h.cover,?_,?_,h.attach⟩

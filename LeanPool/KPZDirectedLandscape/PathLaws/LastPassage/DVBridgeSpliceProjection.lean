@@ -468,7 +468,7 @@ theorem measurable_glueCells (n ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 < �
   apply (measurable_concatenateRows n t ht ℓ hℓ).comp
   apply Measurable.subtype_mk
   exact Measurable.of_eval fun i => Measurable.of_eval fun r =>
-    (measurable_pi_apply i).comp ((measurable_pi_apply r).comp measurable_subtype_coe)
+    (measurable_pi_apply i).comp ((measurable_pi_apply r).comp measurable_subtypeVal)
 
 /-- Restricting each glued row recovers every physical input cell, by
 `concatenateRows_restrict` (DOV Definition D:bridge-rep). -/
@@ -536,7 +536,7 @@ theorem concatenatedLaw_joint_cells {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 <
     _ = Measure.map (assignedPhysicalCells t ht hℓ a x)
         ((endpointSampleLaw T hT a x).map (fun X : endpointSamples T hT a x => X.1)) :=
       (Measure.map_map (measurable_assignedPhysicalCells t ht hℓ a x)
-        measurable_subtype_coe).symm
+        measurable_subtypeVal).symm
     _ = _ := congrArg (Measure.map (assignedPhysicalCells t ht hℓ a x))
       (map_endpointSampleLaw T hT a x)
 
@@ -574,7 +574,7 @@ def glueCellsTotal (n ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) :
 (DV before (64)). -/
 theorem measurable_glueCellsTotal (n ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) :
     Measurable (glueCellsTotal n ℓ t ht hℓ) :=
-  (MeasurableEmbedding.subtype_coe (measurableSet_matchingCells n ℓ t ht hℓ)).measurable_extend
+  (MeasurableEmbedding.subtypeVal (measurableSet_matchingCells n ℓ t ht hℓ)).measurable_extend
     (measurable_glueCells n ℓ t ht hℓ) measurable_const
 
 /-- On its matching domain the extension equals `glueCells`

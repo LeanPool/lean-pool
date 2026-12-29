@@ -79,7 +79,7 @@ def shrink (C : Col Y) (d : I) (hd : 0 < (d : ℝ)) : Col Y
           ⟨⟨x / d, div_nonneg x.2.1 hd.le, hx.2⟩, hx.1,
             Subtype.ext (by change (d : ℝ) * (x / d) = x; field_simp)⟩
     rw [h]
-    exact ((hU.inter isOpen_Iio).preimage (by fun_prop)).preimage continuous_subtype_val
+    exact ((hU.inter isOpen_Iio).preimage (by fun_prop)).preimage continuous_subtypeVal
   per s r := C.per s _
   inj s s' r r'
     h := by

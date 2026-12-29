@@ -119,16 +119,16 @@ noncomputable def GlobalAtlas.toBesovAtlas (G : Ω.GlobalAtlas) :
     (contMDiff_iff_contDiff.2 (G.contDiff_psi i)).comp Ω.contMDiff_subtype_val
   nonneg_psi i x := G.nonneg_psi i x
   tsupport_psi_subset i :=
-    (tsupport_comp_subset_preimage (G.psi i) continuous_subtype_val).trans
+    (tsupport_comp_subset_preimage (G.psi i) continuous_subtypeVal).trans
       (preimage_mono (G.tsupport_psi_subset i))
   sum_psi x := G.sum_psi x x.2
   theta i x := G.theta i x
   contMDiff_theta i :=
     (contMDiff_iff_contDiff.2 (G.contDiff_theta i)).comp Ω.contMDiff_subtype_val
   theta_eq_one i x hx :=
-    G.theta_eq_one i x (tsupport_comp_subset_preimage (G.psi i) continuous_subtype_val hx)
+    G.theta_eq_one i x (tsupport_comp_subset_preimage (G.psi i) continuous_subtypeVal hx)
   tsupport_theta_subset i :=
-    (tsupport_comp_subset_preimage (G.theta i) continuous_subtype_val).trans
+    (tsupport_comp_subset_preimage (G.theta i) continuous_subtypeVal).trans
       (preimage_mono (G.tsupport_theta_subset i))
 
 /-! ### Extension by zero -/
@@ -154,7 +154,7 @@ theorem extend_eq_zero (g : closure Ω.carrier → ℂ) {x : EuclideanSpace ℝ 
 /-- The extension of a strongly measurable function is strongly measurable. -/
 theorem stronglyMeasurable_extend {g : closure Ω.carrier → ℂ} (hg : StronglyMeasurable g) :
     StronglyMeasurable (Ω.extend g) :=
-  (MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet).stronglyMeasurable_extend hg
+  (MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet).stronglyMeasurable_extend hg
     stronglyMeasurable_const
 
 /-- **The extension preserves `L_p` norms**: `‖ext g‖_{L_p(ℝ^n)} = ‖g‖_{L_p(closure Ω)}`. -/

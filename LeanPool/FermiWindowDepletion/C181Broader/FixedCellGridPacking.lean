@@ -65,11 +65,11 @@ private theorem fixedCell_grid_character_dilate {d Q : ℕ} (k : LaurentModes d)
     (z : UnitAddTorus (Fin d)) :
     UnitAddTorus.mFourier ((Q : ℤ) • k) z =
       UnitAddTorus.mFourier k ((Q : ℤ) • z) := by
-  change (∏ i : Fin d, fourier (((Q : ℤ) • k) i) (z i)) =
-    ∏ i : Fin d, fourier (k i) (((Q : ℤ) • z) i)
+  change (∏ i : Fin d, AddCircle.fourier (((Q : ℤ) • k) i) (z i)) =
+    ∏ i : Fin d, AddCircle.fourier (k i) (((Q : ℤ) • z) i)
   apply Finset.prod_congr rfl
   intro i _
-  change fourier ((Q : ℤ) • k i) (z i) = fourier (k i) ((Q : ℤ) • z i)
+  change AddCircle.fourier ((Q : ℤ) • k i) (z i) = AddCircle.fourier (k i) ((Q : ℤ) • z i)
   have key : ((Q : ℤ) • k i) • z i = (k i) • ((Q : ℤ) • z i) := by
     rw [smul_smul]
     apply congrArg (fun h : ℤ => h • z i)
@@ -332,7 +332,7 @@ theorem fixedCell_gridTrial_exponential_leakage {d n Q : ℕ} (hQ : 0 < Q)
     rw [← mul_pow]
     exact pow_le_pow_left₀ (sq_nonneg _) hGap _
   have ep : ((Real.exp (-κ))^m)^2 = Real.exp (-2 * κ * (m : ℝ)) := by
-    rw [← pow_mul, ← Real.exp_nat_mul]
+    rw [← pow_mul, ← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

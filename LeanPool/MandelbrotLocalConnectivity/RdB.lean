@@ -148,7 +148,7 @@ theorem Cv.lift_param (h : Cv B X p) (hX : IsOpen X) {Y : Type*} [TopologicalSpa
         rw [this]; exact hf.subtype_mk _)
       (fun y => (h1 y).subtype_mk _)
   exact
-    ⟨fun x => δ x.2 x.1, continuous_subtype_val.comp hcont, fun x => h2 _ _, fun x =>
+    ⟨fun x => δ x.2 x.1, continuous_subtypeVal.comp hcont, fun x => h2 _ _, fun x =>
       h3 _ _, h4⟩
 
 /-- a map of a convex set lifts -/

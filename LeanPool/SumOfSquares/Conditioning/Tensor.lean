@@ -121,7 +121,7 @@ end Operators
 theorem totalDegree_tensorSubst_le (p : MvPolynomial (Fin k → ι) ℝ) :
     (tensorSubst k p).totalDegree ≤ k * p.totalDegree := by
   rw [mul_comm]
-  refine totalDegree_aeval_le p fun w ↦ ?_
+  refine totalDegree_aeval_le p fun w _ ↦ ?_
   rw [totalDegree_prod_X, card_univ, Fintype.card_fin]
 
 /-- The substitution maps sums of squares to sums of squares. -/

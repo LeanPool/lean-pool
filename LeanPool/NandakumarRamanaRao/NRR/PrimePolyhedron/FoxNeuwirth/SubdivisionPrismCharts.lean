@@ -150,7 +150,7 @@ noncomputable def chart
       split_ifs
       · change Continuous fun w : Delta p => ((affineCompMap p L q.2) w : Fin (p + 1) → Real) j
         exact (continuous_apply j).comp
-          (continuous_subtype_val.comp (affineCompMap p L q.2).continuous)
+          (continuous_subtypeVal.comp (affineCompMap p L q.2).continuous)
       · fun_prop
     have hinterval : Continuous fun w : Delta p =>
         intervalPoint q.1.2
@@ -164,7 +164,7 @@ noncomputable def chart
       split_ifs
       · change Continuous fun w : Delta p => ((affineCompMap p L q.2) w : Fin (p + 1) → Real) j
         exact (continuous_apply j).comp
-          (continuous_subtype_val.comp (affineCompMap p L q.2).continuous)
+          (continuous_subtypeVal.comp (affineCompMap p L q.2).continuous)
       · fun_prop
     apply Continuous.prodMk
     · exact (RefinedAffineMap.chart hp N q.1.1).continuous.comp hspatial

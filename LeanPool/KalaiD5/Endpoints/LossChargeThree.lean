@@ -123,7 +123,7 @@ private theorem vertexSurplus_le_five_of_le_twenty (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (hn : fv X 1 ≤ 20)
     (G : Face X) (hG : G.rank = 5) : vertexSurplus (G : Set E) ≤ 5 := by
   have hGne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]; omega
   have hvs : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
   have hr := G.rank_eq_finrank_vectorSpan_add_one hGne

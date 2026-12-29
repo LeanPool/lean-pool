@@ -46,7 +46,7 @@ private lemma eq_of_le_of_rank_eq (hX : PolytopeSet X) {A B : Face X} (hAB : A �
 private lemma rank_top (hX : PolytopeSet X) (hd : finrank ℝ (vectorSpan ℝ X) = d)
     (hC : C.rank + 2 = d) : (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = d + 1 := by
   have hXne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega

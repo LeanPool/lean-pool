@@ -34,7 +34,7 @@ def clock : C(I,S) where
   toFun t := if 2 * (t : ℝ) ≤ 1 then first (high t) else second (unitInterval.symm (low t))
   continuous_toFun := Continuous.if_le (first.continuous.comp continuous_high)
     (second.continuous.comp (unitInterval.continuous_symm.comp continuous_low))
-    (continuous_const.mul continuous_subtype_val) continuous_const middle
+    (continuous_const.mul continuous_subtypeVal) continuous_const middle
 
 private theorem left (t a : I) (h : 2 * (t : ℝ) = (a : ℝ)) : clock t = first a := by
   have le : 2 * (t : ℝ) ≤ 1 := h.le.trans a.property.2

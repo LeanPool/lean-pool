@@ -505,7 +505,7 @@ theorem r_k (d : PGData a b) (r mu : ℝ) (h : admissible d (pgRstar d) r mu) :
   calc (1+x)^b ≤ (Real.exp x)^b := by
         apply pow_le_pow_left₀ (by linarith)
         linarith [Real.add_one_le_exp x]
-    _ = Real.exp (b*x) := (Real.exp_nat_mul x b).symm
+    _ = Real.exp (b*x) := (Real.exp_natCast_mul x b).symm
     _ ≤ Real.exp (1/768) := Real.exp_le_exp.2 hbx
     _ < 1/(1-1/768) := Real.exp_bound_div_one_sub_of_interval' (by norm_num) (by norm_num)
     _ < 2 := by norm_num

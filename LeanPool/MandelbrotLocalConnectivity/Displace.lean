@@ -142,9 +142,10 @@ lemma sinh_lg (z w : ℍ) :
     have hp0 : 0 < p := Real.exp_pos _
     have hq0 : 0 < q := Real.exp_pos _
     have e1 : ‖(z : ℂ)‖ = p ^ 2 := by
-      rw [hp, ← Real.exp_nat_mul]; push_cast
+      rw [hp, ← Real.exp_natCast_mul]; push_cast
       rw [mul_div_cancel₀ _ two_ne_zero, lg, Real.exp_log ha]
-    have e2 : ‖(w : ℂ)‖ = q ^ 2 := by rw [hq, ← Real.exp_nat_mul]; push_cast; rw [mul_div_cancel₀ _
+    have e2 : ‖(w : ℂ)‖ = q ^ 2 := by rw [hq,
+        ← Real.exp_natCast_mul]; push_cast; rw [mul_div_cancel₀ _
         two_ne_zero, lg, Real.exp_log hb]
     have e3 : Real.sinh ((lg z - lg w) / 2) = (p ^ 2 - q ^ 2) / (2 * (p * q)) :=
       by
@@ -377,7 +378,7 @@ lemma near_axis {o : ℍ} {ℓ κ : ℝ} (hκ : dist o (P 0) + dist o (P ℓ) �
         Real.exp ℓ * (1 / ang o) ^ 2 / 4 :=
       by rw [Real.exp_sub]; field_simp; ring
     have e2 : (2 * Real.exp (κ / 2)) ^ 2 = 4 * Real.exp κ := by
-      rw [mul_pow, ← Real.exp_nat_mul]; push_cast; rw [mul_div_cancel₀ _ two_ne_zero]; ring
+      rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; rw [mul_div_cancel₀ _ two_ne_zero]; ring
     rw [e1, Real.exp_add] at h2
     rw [e2]
     have := Real.exp_pos ℓ
@@ -1235,7 +1236,7 @@ theorem core {C : ℝ} (hC : 1 ≤ C) {r : ℂ → ℂ} (hr : ContinuousOn r (ba
   rw [f1] at l1
   rw [f2] at l2
   have p := pos hq0
-  have hG2 : Real.exp (2 * G) = Real.exp G ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  have hG2 : Real.exp (2 * G) = Real.exp G ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
   have h1 : 1 ≤ 4 * Real.exp G * (1 - ‖q‖ ^ 2) := by
     refine le_of_sq_le_sq ?_ (by positivity)
     rw [hG2] at l1 l2

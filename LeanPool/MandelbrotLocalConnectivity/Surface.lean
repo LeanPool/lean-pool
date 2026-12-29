@@ -470,7 +470,7 @@ theorem pull_branched {D : Set ℂ} (hD : Cell D) (hv : F x₀ ∈ D) : Cell (F 
     by_cases h : ζ = 0
     · subst h; rw [hL0, ← hβ0]; simp
     · obtain ⟨w, rfl⟩ : ∃ w, exp w = ζ := ⟨log ζ, exp_log h⟩
-      rw [hL, hS, ← exp_nat_mul]; norm_num
+      rw [hL, hS, ← exp_natCast_mul]; norm_num
   have hLat : ∀ w, map L (𝓝 (exp w)) = 𝓝 (L (exp w)) := fun w => by
     have h1 : map exp (𝓝 w) = 𝓝 (exp w) := (Complex.hasStrictDerivAt_exp w).map_nhds_eq
         (exp_ne_zero w)
@@ -1104,9 +1104,9 @@ lemma nullhomotopic_id {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ v ∈ P, v.im < M) :
       Continuous F ∧ ∀ q, F q = (q.2 : ℂ) + (((q.1 : ℝ) * u q.2 : ℝ) : ℂ) * I :=
     ⟨_, by fun_prop, fun _ => rfl⟩
   have k1 : Continuous fun q : unitInterval × Om P => ((q.1 : ℝ) : ℂ) :=
-    continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)
+    continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)
   have k2 : Continuous fun q : unitInterval × Om P => (g q.2 : ℂ) :=
-    continuous_subtype_val.comp (g.continuous.comp continuous_snd)
+    continuous_subtypeVal.comp (g.continuous.comp continuous_snd)
   obtain ⟨F2, c2, e2⟩ :
     ∃ F : unitInterval × Om P → ℂ,
       Continuous F ∧ ∀ q, F q = (1 - ((q.1 : ℝ) : ℂ)) * g q.2 + ((q.1 : ℝ) : ℂ) * (M * I) :=
@@ -1168,7 +1168,7 @@ lemma exists_sec {W : Set ℂ} (hW : IsOpen W) [SimplyConnectedSpace W] (hWP : W
   have : LocallyPathConnectedSpace W := hW.locallyPathConnectedSpace
   obtain ⟨T, ⟨h1, h2⟩, -⟩ :=
     S.cov.existsUnique_continuousMap_lifts
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(W, ℂ)) (a₀ := ⟨G e, he⟩) (e₀ := e)
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(W, ℂ)) (a₀ := ⟨G e, he⟩) (e₀ := e)
       rfl fun a => hWP a.2
   refine ⟨fun w => if h : w ∈ W then T ⟨w, h⟩ else e, ?_, fun w hw => ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
@@ -3314,7 +3314,7 @@ def GS (f : R.Sg o) : ℂ := F^[n] (R.vp o f)
 
 lemma gp_eq_GS (f : R.Sg o) : Pw.gp o f.1 = R.Ψ (R.GS o f) := rfl
 
-lemma cont_vp : Continuous (R.vp o) := (Pw.cont_apply o).comp continuous_subtype_val
+lemma cont_vp : Continuous (R.vp o) := (Pw.cont_apply o).comp continuous_subtypeVal
 lemma cont_GS : Continuous (R.GS o) := (R.dbl.cont.iterate n).comp (R.cont_vp o)
 
 lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
@@ -3322,7 +3322,7 @@ lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
   obtain ⟨ε, h1, h2⟩ := Pw.locHomeo_gp R.cont_G R.locHomeo_G o (f := f.1) (R.Fr_sub o f.2)
   refine
     ⟨Subtype.val ⁻¹' ε.source,
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (ε.open_source.mem_nhds h1),
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds (ε.open_source.mem_nhds h1),
       fun u hu v hv h => ?_⟩
   refine Subtype.ext (ε.injOn hu hv ?_)
   rw [← h2, R.gp_eq_GS, R.gp_eq_GS, h]
@@ -3333,7 +3333,7 @@ noncomputable instance instMulActionSg : MulAction R.Mon (R.Sg o) where
   mul_smul σ τ f := Subtype.ext (mul_smul (σ : Equiv.Perm R.Sheet) (τ : Equiv.Perm R.Sheet) f.1)
 
 lemma cont_smul (σ : R.Mon) : Continuous fun f : R.Sg o => σ • f :=
-  ((Pw.cont_act (σ : Equiv.Perm R.Sheet)).comp continuous_subtype_val).subtype_mk _
+  ((Pw.cont_act (σ : Equiv.Perm R.Sheet)).comp continuous_subtypeVal).subtype_mk _
 
 lemma GS_smul (σ : R.Mon) (f : R.Sg o) : R.GS o (σ • f) = R.GS o f :=
   R.Ψ.injective (Pw.gp_act o (σ : Equiv.Perm R.Sheet) f.1)
@@ -4176,7 +4176,7 @@ namespace MLC.Surf
 
 lemma finite_comap {Λ : Type*} [MeasurableSpace Λ] {μ : Measure Λ} [IsFiniteMeasure μ]
     {L : Set Λ} (hL : MeasurableSet L) : IsFiniteMeasure (μ.comap ((↑) : L → Λ)) :=
-  ⟨by rw [(MeasurableEmbedding.subtype_coe hL).comap_apply]; exact measure_lt_top _ _⟩
+  ⟨by rw [(MeasurableEmbedding.subtypeVal hL).comap_apply]; exact measure_lt_top _ _⟩
 
 /-- a flow along a measurable set of leaves -/
 noncomputable def flowOn {Λ Y : Type*} [MeasurableSpace Λ] [MeasurableSpace Y]
@@ -4189,7 +4189,7 @@ noncomputable def flowOn {Λ Y : Type*} [MeasurableSpace Λ] [MeasurableSpace Y]
   speed_meas := Fl.speed_meas.comp (by fun_prop)
   area_le T
     hT := by
-    have he := MeasurableEmbedding.subtype_coe hL
+    have he := MeasurableEmbedding.subtypeVal hL
     have hs := finite_comap (μ := μ) hL
     let ι : L × ℝ → Λ × ℝ := Prod.map (↑) id
     have hι : Measurable ι := by fun_prop
@@ -4197,7 +4197,7 @@ noncomputable def flowOn {Λ Y : Type*} [MeasurableSpace Λ] [MeasurableSpace Y]
       ((μ.comap ((↑) : L → Λ)).prod (volume.restrict (Ioo (0 : ℝ) 1))).map ι =
         (μ.restrict L).prod (volume.restrict (Ioo 0 1)) :=
       by
-      rw [← Measure.map_prod_map _ _ measurable_subtype_coe measurable_id, he.map_comap,
+      rw [← Measure.map_prod_map _ _ measurable_subtypeVal measurable_id, he.map_comap,
         Subtype.range_coe, Measure.map_id]
     have h2 :=
       setLIntegral_map (μ := (μ.comap ((↑) : L → Λ)).prod (volume.restrict (Ioo (0 : ℝ) 1)))
@@ -4352,13 +4352,13 @@ noncomputable def base (hF : ContDiff ℝ (⊤ : ℕ∞) F) (hd : Height.DilLE F
   finμ := finite_comap W.meas_L
   noatom
     ℓ := by
-    rw [(MeasurableEmbedding.subtype_coe W.meas_L).comap_apply]
+    rw [(MeasurableEmbedding.subtypeVal W.meas_L).comap_apply]
     exact measure_mono_null (by simp) (lm_noatom (X := D.XH) (ℓ : Fin D.m × ℝ))
   mass_ge := by
     have h3 := D.mass_eq hκ hκ' hw h1 h2 hv
     have h4 : ((lm D.XH).comap ((↑) : W.L → Fin D.m × ℝ)).real univ = (lm D.XH).real W.L :=
       by
-      rw [Measure.real, (MeasurableEmbedding.subtype_coe W.meas_L).comap_apply, image_univ,
+      rw [Measure.real, (MeasurableEmbedding.subtypeVal W.meas_L).comap_apply, image_univ,
         Subtype.range_coe];
       rfl
     rw [h4, h3, ← measureReal_add_measureReal_compl W.meas_L]

@@ -1143,7 +1143,7 @@ lemma omit_log {Φ : ℂ → ℂ} (hd : DifferentiableOn ℂ Φ (ball 0 1)) (hi 
   have hr1 : 0 < 1 - r := by linarith
   have h5 := radial_log l0 l1 (fun z hz => omit_deriv hd hi hα hz) hb hr
   have h6 : Real.exp (4 * Real.log (1 / (1 - r))) = (1 / (1 - r)) ^ 4 := by
-    rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul,
+    rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul,
       Real.exp_log (by positivity)]
   have h7 := congrArg norm (l2 b hb1)
   rw [norm_exp, norm_div] at h7

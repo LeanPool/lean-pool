@@ -86,7 +86,7 @@ theorem dv_norm_channel_implies_pointwise {T a : ℝ} (hT : 0 < T)
     ring
   have hn := ContinuousMap.norm_coe_le_norm (p - brownianBridgePath hT x y 0) u
   apply lt_of_le_of_lt _ h
-  simpa only [ContinuousMap.sub_apply, Real.norm_eq_abs, hc] using hn
+  simpa only [sub_apply, Real.norm_eq_abs, hc] using hn
 
 /-- The independent variance-two bridge channels obey the union bound in
 Dauvergne–Virág Lemma 7.3, equation (61), using

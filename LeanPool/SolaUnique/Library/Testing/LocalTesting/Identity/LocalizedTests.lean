@@ -182,8 +182,8 @@ theorem KT3_map_transfer_apply {n : ℕ} {Q V : TopologicalSpace.Opens (Fin n �
     (Measure.comap (Subtype.val : V → Fin n → ℝ) (μ.map (Subtype.val : Q → Fin n → ℝ))).map
       Subtype.val S = μ.map Subtype.val S := by
   have hemb : MeasurableEmbedding (Subtype.val : V → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe V.isOpen.measurableSet
-  rw [Measure.map_apply measurable_subtype_coe hS, hemb.comap_apply,
+    MeasurableEmbedding.subtypeVal V.isOpen.measurableSet
+  rw [Measure.map_apply measurable_subtypeVal hS, hemb.comap_apply,
     Set.image_preimage_eq_of_subset (by rw [Subtype.range_coe]; exact hSV)]
 
 /-- The Wolff potential at `x` and radius `R` only sees the measure on `B(x, R)`. -/
@@ -219,7 +219,7 @@ theorem KT3_zeroExt {n : ℕ} {O : TopologicalSpace.Opens (Fin n → ℝ)} {g : 
       ∀ y, y ∉ K → (if h : y ∈ (O : Set (Fin n → ℝ)) then g ⟨y, h⟩ else 0) = 0 := by
   classical
   set K₀ : Set (Fin n → ℝ) := Subtype.val '' tsupport g with hK₀_def
-  have hK₀ : IsCompact K₀ := hgc.isCompact.image continuous_subtype_val
+  have hK₀ : IsCompact K₀ := hgc.isCompact.image continuous_subtypeVal
   have hK₀O : K₀ ⊆ (O : Set (Fin n → ℝ)) := by
     rintro _ ⟨x, -, rfl⟩
     exact x.2
@@ -315,7 +315,7 @@ theorem KT3_abs_sub_le_of_smooth {n : ℕ} {Q O : TopologicalSpace.Opens (Fin n 
       ∀ C : ℝ, (∀ y, |f y| ≤ C) → Integrable f m := fun m _ f hf C hC =>
     Integrable.of_bound hf.aestronglyMeasurable C
       (Eventually.of_forall fun y => by rw [Real.norm_eq_abs]; exact hC y)
-  have hFm : Measurable fun y : O => F y := hF.comp measurable_subtype_coe
+  have hFm : Measurable fun y : O => F y := hF.comp measurable_subtypeVal
   have hqm : Measurable fun y : O => q y := hq
   have hqa : ∀ x, |q x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hq0 x], hq1 x⟩
   refine le_of_forall_pos_le_add fun ε hε => ?_
@@ -355,7 +355,7 @@ theorem KT3_abs_sub_le_of_smooth {n : ℕ} {Q O : TopologicalSpace.Opens (Fin n 
   have key := hcs φ hφ hφc hφO (B + δ) (by linarith) hφB
   have hφ0 : ∀ x, x ∉ (O : Set (Fin n → ℝ)) → φ x = 0 :=
     fun x hx => image_eq_zero_of_notMem_tsupport fun h => hx (hφO h)
-  have hφm : Measurable fun y : O => φ y := hφ.continuous.measurable.comp measurable_subtype_coe
+  have hφm : Measurable fun y : O => φ y := hφ.continuous.measurable.comp measurable_subtypeVal
   -- everything on `O`
   rw [hTσ (fun x => F x * q x) (fun x hx => by rw [hFO x hx, zero_mul]),
     hTμ F hFO]

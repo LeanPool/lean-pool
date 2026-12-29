@@ -106,7 +106,7 @@ def ofConvex (h : Convex ℝ U) : SimplexInterpolation (↥U) where
     continuous_toFun := by
       apply Continuous.subtype_mk
       simp_rw [linearCombination_apply]; exact continuous_finsetSum _ (fun i _ =>
-        ((continuous_apply i).comp continuous_subtype_val).smul continuous_const) }
+        ((continuous_apply i).comp continuous_subtypeVal).smul continuous_const) }
   map_vertex a i := Subtype.ext (linearCombination_vertex a i)
   map_face a i := ContinuousMap.ext (fun x => Subtype.ext (LinearMap.congr_fun
     (linearCombination_precomp a i.succAbove).symm x.val))

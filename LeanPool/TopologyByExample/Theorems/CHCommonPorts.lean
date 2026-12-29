@@ -86,7 +86,7 @@ theorem carrier_core_intersection_avoiding (k : Core) (A B : Set (Carrier hCH))
   let e : Carrier hCH ≃ₜ Conj5Carrier.constructedSet hCH := BoundedMetric.homeomorph
   let f : Carrier hCH → MillerPlane.carrier := Subtype.val ∘ e
   have hf : Function.Injective f := Subtype.val_injective.comp e.injective
-  have hfc : Continuous f := continuous_subtype_val.comp e.continuous
+  have hfc : Continuous f := continuous_subtypeVal.comp e.continuous
   have hsub (S : Set (Carrier hCH)) : f '' S ⊆ Conj5Carrier.constructedSet hCH := by
     rintro _ ⟨x, _, rfl⟩
     exact (e x).property

@@ -381,16 +381,16 @@ theorem continuous_spatialShiftPoint (c : ℝ) : Continuous (spatialShiftPoint c
   fin_cases i
   · change Continuous (fun z : X => z.1 0 + c)
     have hc : Continuous (fun z : X => z.1 0) := (continuous_apply (0 : Fin 4)).comp
-      continuous_subtype_val
+      continuous_subtypeVal
     exact hc.add_const c
   · change Continuous (fun z : X => z.1 1 + c)
     have hc : Continuous (fun z : X => z.1 1) := (continuous_apply (1 : Fin 4)).comp
-      continuous_subtype_val
+      continuous_subtypeVal
     exact hc.add_const c
   · change Continuous (fun z : X => z.1 2)
-    exact (continuous_apply (2 : Fin 4)).comp continuous_subtype_val
+    exact (continuous_apply (2 : Fin 4)).comp continuous_subtypeVal
   · change Continuous (fun z : X => z.1 3)
-    exact (continuous_apply (3 : Fin 4)).comp continuous_subtype_val
+    exact (continuous_apply (3 : Fin 4)).comp continuous_subtypeVal
 
 /-- Finite evaluation determination upgrades the spatial law to the entire
 global continuous field, by `identDistrib_continuous_of_fin_eval` (DOV §11). -/

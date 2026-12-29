@@ -202,7 +202,7 @@ private theorem exists_percolation_orientedArm_pos_le_exp {p : unitInterval}
     set j := (n - 1) / L
     have hlog : Real.log q < 0 := Real.log_neg hpos hq1
     have e1 : q ^ (j + 1) = Real.exp (((j + 1 : ℕ) : ℝ) * Real.log q) := by
-      rw [Real.exp_nat_mul, Real.exp_log hpos]
+      rw [Real.exp_natCast_mul, Real.exp_log hpos]
     rw [e1]
     refine Real.exp_le_exp.2 ?_
     have := hnle n hn

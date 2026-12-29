@@ -50,7 +50,7 @@ theorem exists_dense_seq_in {α : Type*} [PseudoMetricSpace α] [SeparableSpace 
   obtain ⟨q, hq⟩ := exists_dense_seq S
   refine ⟨fun n => q n, fun n => (q n).2, fun x hx => ?_⟩
   have hx' : (⟨x, hx⟩ : S) ∈ closure (range q) := hq ⟨x, hx⟩
-  have hcont : Continuous (Subtype.val : S → α) := continuous_subtype_val
+  have hcont : Continuous (Subtype.val : S → α) := continuous_subtypeVal
   exact map_mem_closure hcont hx' (t := range fun n => (q n : α)) (by
     rintro _ ⟨n, rfl⟩
     exact ⟨n, rfl⟩)

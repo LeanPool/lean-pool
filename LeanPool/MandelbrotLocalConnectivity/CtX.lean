@@ -107,7 +107,7 @@ theorem utest (Tu : Tuned E t₀ η) (α : Fin D.m × Bool) :
 variable (Z) in
 include T H in
 lemma N_lt_meas (i : ℕ) : MeasurableSet {ℓ : Z.L | i < Z.N ℓ} := by
-  convert measurable_subtype_coe (Z.meas_N T H i) using 1
+  convert measurable_subtypeVal (Z.meas_N T H i) using 1
   ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
 
 variable (Z) in
@@ -115,7 +115,7 @@ include T H in
 lemma cls_meas (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
     MeasurableSet {ℓ : Z.L | i < Z.N ℓ ∧ Z.cls ℓ i ∈ A} :=
   by
-  convert measurable_subtype_coe (Z.meas_cls T H i A) using 1
+  convert measurable_subtypeVal (Z.meas_cls T H i A) using 1
   ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
 
 variable (Z) in
@@ -123,7 +123,7 @@ include T H in
 lemma c_meas (i : ℕ) : Measurable fun ℓ : Z.L => if i < Z.N ℓ then Z.c ℓ i else 0 := by
   refine measurable_of_Iio fun w => ?_
   have h1 : MeasurableSet {ℓ : Z.L | i < Z.N ℓ ∧ Z.c ℓ i < w} := by
-    convert measurable_subtype_coe (Z.meas_c T H i w) using 1
+    convert measurable_subtypeVal (Z.meas_c T H i w) using 1
     ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
   convert h1.union ((N_lt_meas T H Z i).compl.inter (MeasurableSet.const ((0 : ℝ) < w))) using 1
   ext ℓ
@@ -134,7 +134,7 @@ include T H in
 lemma d_meas (i : ℕ) : Measurable fun ℓ : Z.L => if i < Z.N ℓ then Z.d ℓ i else 0 := by
   refine measurable_of_Ioi fun w => ?_
   have h1 : MeasurableSet {ℓ : Z.L | i < Z.N ℓ ∧ w < Z.d ℓ i} := by
-    convert measurable_subtype_coe (Z.meas_d T H i w) using 1
+    convert measurable_subtypeVal (Z.meas_d T H i w) using 1
     ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
   convert h1.union ((N_lt_meas T H Z i).compl.inter (MeasurableSet.const (w < (0 : ℝ)))) using 1
   ext ℓ
@@ -232,7 +232,7 @@ local notation "𝐒" => sys T H hRU hV hpos
 
 include hmp in
 lemma st_meas : Measurable (𝐒).st := by
-  have h1 := at_meas hmp (f := fun ℓ => Z.a ℓ) (Z.meas_a.comp measurable_subtype_coe)
+  have h1 := at_meas hmp (f := fun ℓ => Z.a ℓ) (Z.meas_a.comp measurable_subtypeVal)
   convert h1 using 1
   funext ℓ; exact congrArg (gmS o Z pos ℓ) (Z.c_zero ℓ.1 ℓ.1.2)
 

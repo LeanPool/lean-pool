@@ -123,7 +123,7 @@ private theorem shifted_sobolev_convergence {n : ℕ} (Ω : TopologicalSpace.Ope
   have hUge : U.grad =ᵐ[vol[Ω]] (fun x => WithLp.toLp 2 (H x)) :=
     hUg.mono fun _ hx => (WithLp.ofLp_injective 2) (by rwa [WithLp.ofLp_toLp])
   have hlim : Tendsto (fun m => lower (Us m)) atTop (𝓝 U) := by
-    have hZm := ((continuous_subtype_val.tendsto w).comp (hwlim Z hZ)).comp
+    have hZm := ((continuous_subtypeVal.tendsto w).comp (hwlim Z hZ)).comp
       (tendsto_natCast_atTop_atTop (R := ℝ))
     refine (tendsto_const_nhds.add hZm).congr' ?_
     filter_upwards [eventually_gt_atTop (0 : ℕ)] with m hm

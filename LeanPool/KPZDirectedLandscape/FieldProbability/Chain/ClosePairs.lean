@@ -91,17 +91,17 @@ private theorem field_close_nndist_le {S Ω : Type*} (U : S → Ω → ℝ)
     (Finset.le_sup (f := fun e => nndist (U e.1 ω) (U e.2 ω)) ht).trans (le_max_right _ _)
   have hproj (t : S) : nndist (U t ω) (U (π t) ω) ≤ m := (hP t ω).trans (le_max_left _ _)
   have hm : nndist (U (π x) ω) (U (π y) ω) ≤ m + m := by
-    refine (nndist_triangle _ (U z ω) _).trans ?_
-    rw [nndist_comm (U (π x) ω) (U z ω)]
+    refine (nnDist_triangle _ (U z ω) _).trans ?_
+    rw [nnDist_comm (U (π x) ω) (U z ω)]
     exact add_le_add (he x hx) (he y hy)
   calc
     _ ≤ nndist (U x ω) (U (π x) ω) +
         nndist (U (π x) ω) (U (π y) ω) + nndist (U (π y) ω) (U y ω) :=
       NNReal.coe_le_coe.mp (by
-        simpa only [NNReal.coe_add, dist_nndist] using
+        simpa only [NNReal.coe_add, dist_nnDist] using
           dist_triangle4 (U x ω) (U (π x) ω) (U (π y) ω) (U y ω))
     _ ≤ m + (m + m) + m := by
-      rw [nndist_comm (U (π y) ω) (U y ω)]
+      rw [nnDist_comm (U (π y) ω) (U y ω)]
       exact add_le_add (add_le_add (hproj x) hm) (hproj y)
     _ = _ := by change m + (m + m) + m = 4 * m; ring
 
@@ -184,7 +184,7 @@ theorem exists_fieldClosePair_moment_le {K Ω : Type*} [MetricSpace K] [Measurab
     exact_mod_cast hEc
   have hrad (e : s × s) (he : e ∈ E) : nndist e.1 e.2 ≤ 5 * δ * (k : ℝ≥0) := by
     apply NNReal.coe_le_coe.mp
-    simpa only [dist_nndist, NNReal.coe_mul, NNReal.coe_ofNat, NNReal.coe_natCast]
+    simpa only [dist_nnDist, NNReal.coe_mul, NNReal.coe_ofNat, NNReal.coe_natCast]
       using (hEd e he).2.2
   have hSint :
       ∫⁻ ω, (↑(S ω ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤

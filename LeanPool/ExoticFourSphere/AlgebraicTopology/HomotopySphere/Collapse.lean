@@ -105,8 +105,8 @@ lemma exists_retraction : ∃ f : C(s.puncture, s.exterior), ∀ x :
    have b : ‖k X'‖ ≤ 1 := (mem_closedBall_zero_iff).mp (s.closedBallHomeomorph.symm (⟨x.val, v⟩
      : s.closedBallImage)).prop; apply Subtype.ext; change s.f (‖_‖⁻¹ • k X')
      = x.val; rw [le_antisymm b a, inv_one, one_smul]; exact H _
- obtain ⟨F, v, t⟩ := paste_closed (U := V) (s.isClosed_image.preimage continuous_subtype_val)
-   (s.isClosed_exterior.preimage continuous_subtype_val) p y T W; exact ⟨F, fun x => t (⟨⟨x,
+ obtain ⟨F, v, t⟩ := paste_closed (U := V) (s.isClosed_image.preimage continuous_subtypeVal)
+   (s.isClosed_exterior.preimage continuous_subtypeVal) p y T W; exact ⟨F, fun x => t (⟨⟨x,
    s.exterior_subset_puncture x.prop⟩, x.prop⟩ : U)⟩
 -- later moving in X.Once contraction.
 namespace Round

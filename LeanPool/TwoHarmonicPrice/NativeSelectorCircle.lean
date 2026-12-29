@@ -88,7 +88,7 @@ theorem measurePreserving_selectorFlow (gamma : ℝ) (s : ℝ≥0) :
   let f (w : ScalarBrownianPath) := selectorQuotient gamma (w.1 s)
   have hf : Measurable f :=
     (selectorQuotient_continuous gamma).measurable.comp
-      ((ContinuousMap.measurable_eval s).comp measurable_subtype_coe)
+      ((ContinuousMap.measurable_eval s).comp measurable_subtypeVal)
   have ht :=
     measurePreserving_independentHaarTranslate selectorHaar nativeScalarBrownianPathLaw hf
   have hw := measurePreserving_basedBrownianShift nativeScalarBrownianPathLaw_isPreBrownian s

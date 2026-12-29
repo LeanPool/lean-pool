@@ -154,12 +154,12 @@ lemma HSurf.slsc {Y : Type} [TopologicalSpace Y] (h : HSurf Y) (y : Y) :
   refine
     ⟨e.source ∩ e ⁻¹' (Subtype.val ⁻¹' Metric.ball (e y).1 r),
       (e.isOpen_inter_preimage
-            (Metric.isOpen_ball.preimage continuous_subtype_val)).mem_nhds
+            (Metric.isOpen_ball.preimage continuous_subtypeVal)).mem_nhds
         ⟨he, show (e y).1 ∈ Metric.ball (e y).1 r from Metric.mem_ball_self hr⟩,
       fun γ hγ => ?_⟩
   have hs : ∀ t, γ t ∈ e.source := fun t => (hγ ⟨t, rfl⟩).1
   have hc : Continuous fun t => (e (γ t)).1 :=
-    continuous_subtype_val.comp (e.continuousOn.comp_continuous γ.continuous hs)
+    continuous_subtypeVal.comp (e.continuousOn.comp_continuous γ.continuous hs)
   have h3 :=
     hom_convex (S := univ) hK (γ := e.symm ∘ P)
       (e.continuousOn_symm.comp hP.continuousOn hKt) (mapsTo_univ _ _) hc
@@ -229,7 +229,7 @@ theorem secondCountable_of_loc {Y Z : Type} [TopologicalSpace Y] [TopologicalSpa
     rw [h1]
     refine hUc.biUnion fun W hW => Set.PairwiseDisjoint.countable_of_isOpen (α := V) (s :=
         fun V' => Subtype.val ⁻¹' V') (fun V₁ h1 V₂ h2 hne => ?_) (fun V' h => h.1.1.preimage
-        continuous_subtype_val)
+        continuous_subtypeVal)
       fun V' h => by obtain ⟨z, h3, h4⟩ := h.2; exact ⟨⟨z, h4⟩, h3⟩
     exact disjoint_left.2 fun x hx hx' => hne (huniq W hW _ _ h1.1 h2.1 ⟨x, hx, hx'⟩)
   obtain ⟨z₀⟩ : Nonempty Z := inferInstance

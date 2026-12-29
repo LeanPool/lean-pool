@@ -865,7 +865,7 @@ theorem norm_spechtChar_embedPerm_div_le (ν : Nat.Partition N) {r : ℕ} (hrN :
       rw [div_le_iff₀ h2] at h
       linarith
     have hexp : Real.exp (((r : ℝ) * ((r : ℝ) - 1)) / (2 * A)) ≤ Real.exp 1 ^ r := by
-      rw [← Real.exp_nat_mul, mul_one]
+      rw [← Real.exp_natCast_mul, mul_one]
       apply Real.exp_le_exp.2
       rw [div_le_iff₀ (by linarith)]
       have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r

@@ -152,7 +152,7 @@ private theorem nonempty_of_facet (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : 
   obtain ⟨p, hp, hpos⟩ := exists_pos_mem_depBody e hF h0
   have hdim := finrank_depDir_add e hF h0
   rw [vectorSpan_depBody hp hpos] at hL
-  rw [nonempty_iff_ne_empty]
+  rw [← ne_empty_iff_nonempty]
   intro hemp
   have := (Face.rank_eq_zero_iff L).2 hemp
   omega

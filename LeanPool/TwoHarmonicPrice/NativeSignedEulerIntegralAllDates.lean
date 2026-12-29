@@ -121,7 +121,7 @@ theorem native_periodic_signed_euler_integral_all_dates {Ω d m : Type*}
       (dc i).continuous.comp (hω.comp continuous_projIcc)
     have dcont : Continuous (D · ω) :=
       (intervalIntegral.continuous_primitive (fun x y => q.intervalIntegrable x y) a).comp
-        continuous_subtype_val
+        continuous_subtypeVal
     exact ((((continuous_apply i).comp hω).sub continuous_const).sub dcont).div_const _
   have ul (n : ℕ) (ω : Ω) : U left n ω = 0 := by
     unfold U nativePrefixUniformSum nativeUniformWindowSum

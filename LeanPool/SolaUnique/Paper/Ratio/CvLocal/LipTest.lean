@@ -161,7 +161,7 @@ private theorem extend_smooth_identity {n : ℕ} {Q : TopologicalSpace.Opens (Fi
   let μ := volume.restrict (Q : Set (Fin n → ℝ))
   let KQ : Set Q := Subtype.val ⁻¹' K
   have hKm : MeasurableSet K := hK.measurableSet
-  have hKQm : MeasurableSet KQ := measurable_subtype_coe hKm
+  have hKQm : MeasurableSet KQ := measurable_subtypeVal hKm
   obtain ⟨hA, _, hD, hmc, _⟩ := hs χ hχ hχc hχQ
   have hAi : IntegrableOn A K μ :=
     (hA.integrableOn).congr_fun (fun x hx => by simp only [hχ1 x (hKU hx), mul_one]) hKm
@@ -201,13 +201,13 @@ private theorem extend_smooth_identity {n : ℕ} {Q : TopologicalSpace.Opens (Fi
     (fun j => (hφs j).1.continuous.aestronglyMeasurable) hφ0 hφs0 hφL hφsL
     (Eventually.of_forall hlim)
   have ⟨hiD, _, hlimD⟩ := weighted_limit hKQm hDi
-    (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable
-    (fun j => ((hφs j).1.continuous.comp continuous_subtype_val).aestronglyMeasurable)
+    (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable
+    (fun j => ((hφs j).1.continuous.comp continuous_subtypeVal).aestronglyMeasurable)
     (fun x hx => hφ0 x hx) (fun j x hx => hφs0 j x hx)
     (fun x : Q => hφL x) (fun j (x : Q) => hφsL j x) (Eventually.of_forall fun x => hlim x)
   have ⟨hic, _, hlimc⟩ := weighted_limit hKQm hci
-    (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable
-    (fun j => ((hφs j).1.continuous.comp continuous_subtype_val).aestronglyMeasurable)
+    (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable
+    (fun j => ((hφs j).1.continuous.comp continuous_subtypeVal).aestronglyMeasurable)
     (fun x hx => hφ0 x hx) (fun j x hx => hφs0 j x hx)
     (fun x : Q => hφL x) (fun j (x : Q) => hφsL j x) (Eventually.of_forall fun x => hlim x)
   have hcoord (i : Fin n) := weighted_limit hKm (hBi i)
@@ -252,14 +252,14 @@ private theorem distributional_lip {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
     have hcc : HasCompactSupport (fun x : Q => χ x) := by
       have hsc : tsupport (fun x : Q => χ x) ⊆ Subtype.val ⁻¹' tsupport χ :=
         closure_minimal (fun _ hx => subset_closure hx)
-          ((isClosed_tsupport χ).preimage continuous_subtype_val)
+          ((isClosed_tsupport χ).preimage continuous_subtypeVal)
       have hcompact : IsCompact (Subtype.val ⁻¹' tsupport χ : Set Q) := by
         rw [Subtype.isCompact_iff, Set.image_preimage_eq_of_subset]
         · exact hχc
         · exact fun x hx => ⟨⟨x, hχQ hx⟩, rfl⟩
       exact hcompact.of_isClosed_subset (isClosed_tsupport _) hsc
     have hi : Integrable (fun x : Q => χ x) m.pos :=
-      (hχ.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+      (hχ.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (μ := m.pos) hcc
     obtain ⟨hb, he⟩ := hw χ hχ hχc hχQ
     simp only [hm, integral_zero_measure, sub_zero] at he

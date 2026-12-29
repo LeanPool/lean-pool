@@ -150,7 +150,7 @@ theorem ae_normalizedBridge_full_order_eventually {n : ℕ}
       filter_upwards [normalized_window_gap_eventually Filter.atTop _ _
         ((hpath j).sub (hpath i)) hgood] with k hk
       intro _
-      simpa only [ContinuousMap.sub_apply, sub_pos] using hk
+      simpa only [sub_apply, sub_pos] using hk
     · filter_upwards [] with k
       intro h
       exact (hij h).elim
@@ -374,7 +374,7 @@ theorem tendsto_physicalBridge_full_expectation {n : ℕ}
   -- Continuity of the square root converts convergence of positive lengths.
   have hs : Filter.Tendsto (fun k => Real.sqrt (Ls k).1) Filter.atTop
       (nhds (Real.sqrt L.1)) :=
-    Real.continuous_sqrt.continuousAt.tendsto.comp (continuous_subtype_val.continuousAt.tendsto.comp
+    Real.continuous_sqrt.continuousAt.tendsto.comp (continuous_subtypeVal.continuousAt.tendsto.comp
       hL)
   have hspos : 0 < Real.sqrt (L.1 : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast L.2)
   have hm := (tendsto_normalizedBridge_full_numerator x y (Real.sqrt L.1)

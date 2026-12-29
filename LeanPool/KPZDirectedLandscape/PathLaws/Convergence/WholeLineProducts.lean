@@ -68,7 +68,7 @@ in H `lem:mubetaweak`. -/
 theorem continuous_restrictToWindow_provider {E : Type*} [TopologicalSpace E] (m : ℕ) :
     Continuous (restrictToWindow (E := E) m) := by
   -- Precomposition with the inclusion preserves the compact-open topology.
-  exact ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtype_val⟩
+  exact ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Tuples of continuous profiles and vector-valued continuous paths have
 the same compact-open topology (H `lem:mubetaweak`). -/
@@ -113,7 +113,7 @@ theorem isCompact_window_constraints
       have hb : |x| ≤ (m : ℝ) := (hM x hx).trans hm.le
       exact abs_le.mp hb
     let j : C(A, Icc (-(m : ℝ)) (m : ℝ)) :=
-      ⟨fun x => ⟨x.1, hsub x.1 x.2⟩, continuous_subtype_val.subtype_mk _⟩
+      ⟨fun x => ⟨x.1, hsub x.1 x.2⟩, continuous_subtypeVal.subtype_mk _⟩
     obtain ⟨g, _, hg⟩ := hw m
     exact ⟨g.comp j, (ContinuousMap.continuous_precomp j).continuousAt.tendsto.comp hg⟩
   obtain ⟨f, hf⟩ :=

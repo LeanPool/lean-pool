@@ -101,7 +101,7 @@ theorem continuous_voltFun (ha : 0 ≤ a) {Gb : PicardBase x₀ a r → E →L[�
   refine continuous_const.add ?_
   exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
     (f := fun (p : PicardBase x₀ a r) τ => voltInt ha Gb Z p.2 τ)
-    (continuous_voltInt ha hG Z) (continuous_subtype_val.comp continuous_fst)
+    (continuous_voltInt ha hG Z) (continuous_subtypeVal.comp continuous_fst)
 
 theorem norm_voltInt_le (ha : 0 ≤ a) {Gb : PicardBase x₀ a r → E →L[ℝ] E}
     (hb : ∀ p, ‖Gb p‖ ≤ Λ) (Z : PicardBase x₀ a r →ᵇ (E →L[ℝ] E)) (x : closedBall x₀ r) (τ : ℝ) :
@@ -194,8 +194,8 @@ theorem linear_family [CompleteSpace E] {G : ℝ → E → E →L[ℝ] E} (ha : 
   set Gb : PicardBase x₀ a r → E →L[ℝ] E := fun p => G p.1.1 p.2.1 with hGbdef
   have hG : Continuous Gb := by
     refine hGc.comp_continuous (f := fun p : PicardBase x₀ a r => ((p.1 : ℝ), (p.2 : E)))
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd)) fun p => ⟨p.1.2, p.2.2⟩
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd)) fun p => ⟨p.1.2, p.2.2⟩
   have hb : ∀ p, ‖Gb p‖ ≤ Λ := fun p => hGb _ p.1.2 _ p.2.2
   have hc := contractingWith_voltMap ha hG hb hΛ hq
   have : Nonempty (PicardBase x₀ a r →ᵇ (E →L[ℝ] E)) := ⟨0⟩
@@ -215,8 +215,8 @@ theorem linear_family [CompleteSpace E] {G : ℝ → E → E →L[ℝ] E} (ha : 
     have : Continuous fun q : ↥(Icc (-a) a ×ˢ closedBall x₀ r) =>
         Zs (⟨q.1.1, (mem_prod.1 q.2).1⟩, ⟨q.1.2, (mem_prod.1 q.2).2⟩) := by
       refine Zs.continuous.comp (Continuous.prodMk ?_ ?_)
-      · exact (continuous_fst.comp continuous_subtype_val).subtype_mk _
-      · exact (continuous_snd.comp continuous_subtype_val).subtype_mk _
+      · exact (continuous_fst.comp continuous_subtypeVal).subtype_mk _
+      · exact (continuous_snd.comp continuous_subtypeVal).subtype_mk _
     refine this.congr fun q => ?_
     exact (hY _ _).symm
   · have hpos : 0 < 1 - a * Λ := by linarith

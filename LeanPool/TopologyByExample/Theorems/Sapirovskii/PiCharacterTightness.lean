@@ -87,7 +87,7 @@ theorem IsTightnessLE.subtype {κ : Cardinal.{u}} (h : IsTightnessLE X κ) (s : 
     IsTightnessLE s κ := by
   intro A x hx
   have hxX : x.val ∈ closure (Subtype.val '' A) :=
-    image_closure_subset_closure_image continuous_subtype_val ⟨x, hx, rfl⟩
+    image_closure_subset_closure_image continuous_subtypeVal ⟨x, hx, rfl⟩
   obtain ⟨B, hBA, hB, hxB⟩ := h _ _ hxX
   refine ⟨A ∩ Subtype.val ⁻¹' B, inter_subset_left, ?_, ?_⟩
   · exact (mk_le_mk_of_subset inter_subset_right).trans
@@ -189,7 +189,7 @@ theorem exists_mem_isLocalPiBase_mk_le_of_isOpen {κ : Cardinal.{u}} (hκ : ℵ�
       exact this
     exact mem_closure_iff.1 hzF (O P) (hO P) hzO
   · intro W hW hpW
-    obtain ⟨P, hP, hPW⟩ := h𝒱F.2 (Subtype.val ⁻¹' W) (hW.preimage continuous_subtype_val) hpW
+    obtain ⟨P, hP, hPW⟩ := h𝒱F.2 (Subtype.val ⁻¹' W) (hW.preimage continuous_subtypeVal) hpW
     refine ⟨O ⟨P, hP⟩ ∩ V, ⟨⟨P, hP⟩, rfl⟩, fun z ⟨hzO, hzV⟩ ↦ ?_⟩
     have hzP : (⟨z, subset_closure hzV⟩ : closure V) ∈ P := by
       change (⟨z, subset_closure hzV⟩ : closure V) ∈ (⟨P, hP⟩ : 𝒱F).val
@@ -251,7 +251,7 @@ theorem topPiCharacterAt_le_topTightness (x : X) :
         rw [← isClosed_compl_iff, ← this]
         exact isClosed_closure
       obtain ⟨B, hB, hBc, hxB⟩ := ht _ x hxcl
-      have hfin : B.Finite := lt_aleph0_iff_set_finite.1 (hBc.trans_lt hκ)
+      have hfin : B.Finite := mk_set_lt_aleph0_iff.1 (hBc.trans_lt hκ)
       rw [hfin.isClosed.closure_eq] at hxB
       exact hB hxB rfl
 

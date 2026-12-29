@@ -77,7 +77,7 @@ lemma ends (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U)
         ⟨1, one_pos, fun t _ b hb =>
           (h ▸ (⟨(b, t), hb, rfl⟩ : t ∈ Prod.snd '' (H ⁻¹' (Subtype.val ⁻¹' frontier N))) :
             t ∈ (∅ : Set _))⟩
-    · obtain ⟨t₀, -, ht₀⟩ := h4.exists_isMinOn h continuous_subtype_val.continuousOn
+    · obtain ⟨t₀, -, ht₀⟩ := h4.exists_isMinOn h continuous_subtypeVal.continuousOn
       exact ⟨t₀, t₀.2.1, fun t ht b hb => absurd (ht₀ ⟨(b, t), hb, rfl⟩) (not_le.2 ht)⟩
   obtain ⟨δ, hδ, h6⟩ := h5
   refine ⟨δ, hδ, fun b t ht => (hNO ?_).1⟩
@@ -96,7 +96,7 @@ lemma ends (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U)
     rw [this]; exact isPreconnected_Ioo
   have h8 : IsPreconnected ((fun z => (H z : ℂ)) '' (univ ×ˢ P)) :=
     (isPreconnected_univ.prod hP).image _
-      (continuous_subtype_val.comp hH.continuous).continuousOn
+      (continuous_subtypeVal.comp hH.continuous).continuousOn
   by_contra hb
   let u : Ioo (0 : ℝ) 1 :=
     ⟨min t (δ' / 2), lt_min t.2.1 (by positivity), (min_le_left _ _).trans_lt t.2.2⟩
@@ -140,7 +140,7 @@ lemma res_proper (hγ : OPath F γ) : IsProperMap (res γ h) :=
   by
   rw [isProperMap_iff_isCompact_preimage]
   refine ⟨(hγ.cont.domRestrict).subtype_mk _, fun K hK => ?_⟩
-  have hc := hK.image continuous_subtype_val
+  have hc := hK.image continuous_subtypeVal
   have hFK : F ⊆ (Subtype.val '' K)ᶜ := by rintro x hx ⟨y, -, rfl⟩; exact y.2.2 hx
   obtain ⟨a, ha, h1⟩ := hγ.src _ hc.isClosed.isOpen_compl hFK
   obtain ⟨b, hb, h2⟩ := hγ.tgt _ hc.isClosed.isOpen_compl hFK
@@ -209,7 +209,7 @@ lemma otriv (hF : IsCompact F) (hU : IsOpen U) (hFU : F ⊆ U) (hγ : OPath F γ
       by
       have : PreconnectedSpace (Ioo (0 : ℝ) 1) :=
         isPreconnected_iff_preconnectedSpace.1 isPreconnected_Ioo
-      exact isPreconnected_range (continuous_subtype_val.comp hc)
+      exact isPreconnected_range (continuous_subtypeVal.comp hc)
     obtain ⟨d, hd, h4⟩ :=
       ends hF hU hFU hH 0 (by simp only [h0]; exact at0 hγ) isOpen_interior hFN
     let v : Ioo (0 : ℝ) 1 := ⟨min d 1 / 2, by positivity, by linarith [min_le_right d 1]⟩
@@ -292,9 +292,9 @@ lemma exists_homeo (hCF : Pseudo.CollapseFact) (hU : IsOpen U) (H : CanonProof.H
             fun w => Subtype.ext (Subtype.ext (l2 _ (hQ w)))⟩,
           ?_, ?_⟩⟩⟩
   · rw [← image_univ, ncard_image_of_injective _ hy, ncard_univ, Nat.card_zmod]
-  · exact ((c1.comp_continuous continuous_subtype_val hT).subtype_mk _).subtype_mk _
+  · exact ((c1.comp_continuous continuous_subtypeVal hT).subtype_mk _).subtype_mk _
   · exact
-      (c2.comp_continuous (continuous_subtype_val.comp continuous_subtype_val)
+      (c2.comp_continuous (continuous_subtypeVal.comp continuous_subtypeVal)
             hQ).subtype_mk
         _
 
@@ -317,8 +317,8 @@ lemma gen_zero (H : CanonProof.Holes U K) : IsOpen U ∧ SCov.Gen 0 ↥U :=
     by
     have h1 :=
       ho _ (by rintro _ ⟨z, -, rfl⟩; exact z.2)
-        (Metric.isOpen_ball.isOpenMap_subtype_val V hV)
-    convert h1.preimage (continuous_subtype_val : Continuous (Subtype.val : ↥U → ℂ))
+        (Metric.isOpen_ball.isOpenMap_subtypeVal V hV)
+    convert h1.preimage (continuous_subtypeVal : Continuous (Subtype.val : ↥U → ℂ))
     ext u; constructor
     · rintro ⟨z, hz, rfl⟩; exact ⟨z, ⟨z, hz, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨z, hz, rfl⟩, h⟩; exact ⟨z, hz, Subtype.ext h⟩

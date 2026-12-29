@@ -204,7 +204,7 @@ theorem brownian_weighted_spatial_ito {ι : Type*} [Fintype ι] [DecidableEq ι]
     have hc : Continuous (fun p : Iic s × (ι → C(ℝ≥0, ℝ)) =>
         ∫ v : Iic p.1.1, V (x + brownianVectorEval v.1 p.2) ∂occupationTimeMeasure p.1.1) :=
       (continuous_potential_integral V).2.comp
-        (continuous_fst.subtype_val.prodMk (continuous_const.prodMk continuous_snd))
+        (continuous_fst.subtypeVal.prodMk (continuous_const.prodMk continuous_snd))
     exact hc.congr (fun p => (hAeq p.1 p.2).symm)
   have hAe (u : Iic s) (w) : Real.exp (A u w) ≤ Real.exp ((T : ℝ) * b) := by
     rw [hAeq]
@@ -220,7 +220,7 @@ theorem brownian_weighted_spatial_ito {ι : Type*} [Fintype ι] [DecidableEq ι]
       dsimp only [L]
       have hexp : Real.exp ((2 * a) * R w) = Real.exp (a * R w) ^ 2 := by
         rw [mul_assoc]
-        exact Real.exp_nat_mul (a * R w) 2
+        exact Real.exp_natCast_mul (a * R w) 2
       rw [mul_pow, hexp]
     simp_rw [he]
     exact (exp_prefix_norm_integrable hB (2 * a) (by positivity)).const_mul _
@@ -317,7 +317,7 @@ theorem brownian_weighted_spatial_ito {ι : Type*} [Fintype ι] [DecidableEq ι]
       _ ≤ _ := mul_le_mul_of_nonneg_left (hL u w) hK
   -- The same integrable envelope controls each Brownian section and the product integral.
   have hmap : Continuous (fun p : Iic s × (ι → C(ℝ≥0, ℝ)) => (p.1, B p.1 p.2)) :=
-    continuous_fst.prodMk (continuous_brownianVectorEval.comp (continuous_fst.subtype_val.prodMk
+    continuous_fst.prodMk (continuous_brownianVectorEval.comp (continuous_fst.subtypeVal.prodMk
       continuous_snd))
   have hc : Continuous (fun p : Iic s × (ι → C(ℝ≥0, ℝ)) => Real.exp (A p.1 p.2) *
       (F.generator 1 p.1 (B p.1 p.2) + W p.2 p.1 * F.toFun (p.1.1 : ℝ) (B p.1 p.2))) :=

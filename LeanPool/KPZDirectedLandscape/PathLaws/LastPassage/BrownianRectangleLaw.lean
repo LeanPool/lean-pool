@@ -154,7 +154,7 @@ theorem rateOneRectangleValue_eq (n : ℕ+) (T : ℝ≥0)
     intro i s hs
     lift s to ℝ≥0 using hs
     rw [horizontalProfiles_eq_rectangleBrownianInput]
-    simp only [rateOneHorizontalProfiles, ContinuousMap.add_apply, ContinuousMap.comp_apply,
+    simp only [rateOneHorizontalProfiles, add_apply, ContinuousMap.comp_apply,
       ContinuousMap.coe_mk, Real.toNNReal_coe]
     split_ifs <;> rfl
   -- The vertical offset is strictly positive, so its first row has no drift.

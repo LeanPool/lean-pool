@@ -331,7 +331,7 @@ theorem pow_div_descFactorial_le_fEnv {N k : ℕ} (hkN : k ≤ N) {α : ℝ} (h�
   have hclaim : Real.exp (k * Real.log Nr - D) ≤ fEnv α ^ k := by
     unfold fEnv
     split_ifs with h
-    · rw [← Real.exp_nat_mul]
+    · rw [← Real.exp_natCast_mul]
       apply Real.exp_le_exp.2
       have hm : (0 : ℝ) < m := by
         rcases hmr.eq_or_lt with h0 | h0
@@ -365,7 +365,7 @@ theorem pow_div_descFactorial_le_fEnv {N k : ℕ} (hkN : k ≤ N) {α : ℝ} (h�
           (k : ℝ) + (m : ℝ) * (Real.log m - Real.log Nr) := by rw [hNr]; ring
       rw [e]
       linear_combination h1 + h2
-    · rw [← Real.exp_nat_mul]
+    · rw [← Real.exp_natCast_mul]
       apply Real.exp_le_exp.2
       have hlog : (m : ℝ) * Real.log m ≤ (m : ℝ) * Real.log Nr := by
         rcases hmr.eq_or_lt with h0 | h0
@@ -378,7 +378,7 @@ theorem pow_div_descFactorial_le_fEnv {N k : ℕ} (hkN : k ≤ N) {α : ℝ} (h�
       rw [e]
       linarith
   have hpow : Nr ^ k = Real.exp (k * Real.log Nr - D) * Real.exp D := by
-    rw [← Real.exp_add, sub_add_cancel, Real.exp_nat_mul, Real.exp_log hNpos]
+    rw [← Real.exp_add, sub_add_cancel, Real.exp_natCast_mul, Real.exp_log hNpos]
   rw [hpow]
   exact mul_le_mul hclaim hD (Real.exp_pos _).le
     (pow_nonneg (zero_le_one.trans (one_le_fEnv hα0 hα1)) k)
@@ -794,7 +794,7 @@ lemma piece_le {lam : ℝ} (hlam : 0 ≤ lam) {x : ℕ} (hx : 1 ≤ x) {T : ℝ}
             apply pow_le_pow_left₀ (by positivity)
             have := Real.add_one_le_exp (1 / (x : ℝ)); linarith
         _ = Real.exp 1 := by
-            rw [← Real.exp_nat_mul]; congr 1; field_simp
+            rw [← Real.exp_natCast_mul]; congr 1; field_simp
     have h2 : Real.exp 1 ≤ 2 * Real.pi * x := by
       have := Real.exp_one_lt_three
       have := Real.two_le_pi
@@ -811,7 +811,7 @@ lemma piece_le {lam : ℝ} (hlam : 0 ≤ lam) {x : ℕ} (hx : 1 ≤ x) {T : ℝ}
   have hst := Stirling.le_factorial_stirling x
   have hfac : (0 : ℝ) < x.factorial := by exact_mod_cast Nat.factorial_pos x
   have hrhs : Real.exp (x + x * gfun lam T) = (Real.exp 1 * B) ^ x := by
-    rw [show (x : ℝ) + x * gfun lam T = x * (1 + gfun lam T) by ring, Real.exp_nat_mul,
+    rw [show (x : ℝ) + x * gfun lam T = x * (1 + gfun lam T) by ring, Real.exp_natCast_mul,
       Real.exp_add, gfun, ← hβ, ← hB, Real.exp_log hBpos]
   rw [hrhs, div_le_iff₀ hfac]
   have e1 : (1 + (x : ℝ) * lam) = x * A := by
@@ -924,7 +924,7 @@ theorem prod_piece_le {r : ℕ} (ℓ : Fin r × Bool → ℕ)
   have hrhs : (Real.exp (3 / 2) * Real.exp (2 / 3 * lam * Real.sqrt (k : ℝ)) /
         Real.sqrt (k : ℝ)) ^ k =
       Real.exp ((k : ℝ) + (k / 2 - k / 2 * Real.log k + 2 / 3 * lam * k * Real.sqrt k)) := by
-    rw [← Real.exp_log hsk, ← Real.exp_add, ← Real.exp_sub, ← Real.exp_nat_mul,
+    rw [← Real.exp_log hsk, ← Real.exp_add, ← Real.exp_sub, ← Real.exp_natCast_mul,
       Real.log_sqrt hkpos.le]
     congr 1; ring
   rw [hrhs]
@@ -1579,7 +1579,7 @@ theorem prod_one_add_div_le (l : ℕ) :
   rw [htel, div_self hl0.ne', Nat.cast_zero, zero_div]
   unfold logPrim
   rw [show (1 : ℝ) + 1 = 2 by norm_num, add_zero, Real.log_one, mul_zero, sub_zero,
-    div_pow, ← Real.exp_nat_mul, mul_one]
+    div_pow, ← Real.exp_natCast_mul, mul_one]
   rw [show (4 : ℝ) ^ l = Real.exp (l * Real.log 4) by
     rw [← Real.log_rpow (by norm_num), Real.exp_log (by positivity), Real.rpow_natCast]]
   rw [← Real.exp_sub]
@@ -1857,7 +1857,7 @@ theorem exp_three_le_num : Real.exp 3 ≤ 200856 / 10000 := by
 theorem exp_three_halves_le_num : Real.exp (3 / 2) ≤ 44818 / 10000 := by
   have h := exp_three_le_num
   have h2 : Real.exp (3 / 2) ^ 2 = Real.exp 3 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   have h0 := (Real.exp_pos (3 / 2)).le
   nlinarith [sq_nonneg (Real.exp (3 / 2) - 44818 / 10000)]
 
@@ -1873,7 +1873,7 @@ theorem rho_pow_le {s : ℝ} (hs : 10 ^ 7 ≤ s) {m : ℕ} (hm : 4 * s ≤ m) :
     have := Real.add_one_le_exp (-(4 / 1000 : ℝ)); linarith
   have h1 : (996 / 1000 : ℝ) ^ m ≤ Real.exp (-(4 / 1000 * m)) := by
     calc (996 / 1000 : ℝ) ^ m ≤ Real.exp (-(4 / 1000)) ^ m := by gcongr
-      _ = Real.exp (-(4 / 1000 * m)) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(4 / 1000 * m)) := by rw [← Real.exp_natCast_mul]; ring_nf
   refine h1.trans ?_
   rw [Real.exp_neg, ← one_div, one_div_le_one_div (Real.exp_pos _) (by positivity)]
   have hz : 16 / 1000 * s ≤ 4 / 1000 * (m : ℝ) := by linarith
@@ -1933,7 +1933,7 @@ theorem naruse_term_le {x s B T : ℝ} {k : ℕ} (hs : 10 ^ 7 ≤ s) (hk : 4 * s
     nlinarith
   have hexp : Real.exp (Real.pi * Real.sqrt (k / 6 : ℝ)) ≤
       Real.exp (2 / 1000) * Real.exp (1 / 1000) ^ (k - 2) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     refine Real.exp_le_exp.2 (hpi.trans (le_of_eq ?_))
     rw [Nat.cast_sub hk2]; push_cast; ring
   have he1 : Real.exp (1 / 1000) * (995 / 1000) ≤ 996 / 1000 := by
@@ -2063,7 +2063,7 @@ theorem fs_gen_le {T a x y u : ℝ} {k : ℕ} (hk : 1 ≤ k) (hy : 0 < y) (hu0 :
   refine hT.trans ((mul_le_mul_of_nonneg_left hS (by positivity)).trans (le_of_eq ?_))
   have : (k : ℝ) * ((-Real.log (1 - u) - u) / (y * k)) = (-Real.log (1 - u) - u) / y := by
     field_simp
-  conv_rhs => rw [mul_pow, ← Real.exp_nat_mul, this]
+  conv_rhs => rw [mul_pow, ← Real.exp_natCast_mul, this]
   rw [div_pow, div_pow, mul_pow (a * x) y k]
   field_simp
 

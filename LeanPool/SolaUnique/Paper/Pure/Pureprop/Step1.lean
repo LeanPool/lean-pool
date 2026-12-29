@@ -86,9 +86,9 @@ private theorem bounded_density_isEnergyMeasure
   let fM : ↥(P.carrier Ω) → ℝ := f ∘ Subtype.val
   let σ : SignedMeasure ↥(P.carrier Ω) := m.withDensityᵥ fM
   have hm := carrier_measurable (Ω := Ω) P
-  have he := MeasurableEmbedding.subtype_coe hm
+  have he := MeasurableEmbedding.subtypeVal hm
   have hmmap : m.map Subtype.val = mΩ :=
-    (map_comap_subtype_coe hm _).trans (restrict_carrier hΩb hΩL P)
+    (map_comap_subtypeVal hm _).trans (restrict_carrier hΩb hΩL P)
   have : IsFiniteMeasure mΩ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
   have hfi : Integrable fM m := by
     apply he.integrable_map_iff.mp
@@ -105,7 +105,7 @@ private theorem bounded_density_isEnergyMeasure
     · exact hφ
   obtain ⟨w, hw⟩ := exists_sobolev_smooth_value (p := p) hΩb hφs
   have hφcont : Continuous (fun x : ↥(P.carrier Ω) => φ (x : Fin n → ℝ)) :=
-    hφs.continuous.comp continuous_subtype_val
+    hφs.continuous.comp continuous_subtypeVal
   have hcarrier : P.carrier Ω ⊆ closure (Ω : Set (Fin n → ℝ)) :=
     carrier_subset_closure P Ω
   obtain ⟨M, hM⟩ :=
@@ -200,9 +200,9 @@ theorem pureprop.step1 (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ
     refine ⟨bounded_density_isEnergyMeasure hΩb hΩL P J hJmem, ?_⟩
     have hm := carrier_measurable (Ω := Ω) P
     have hmmap : m.map Subtype.val = volume.restrict (Ω : Set (Fin n → ℝ)) :=
-      (map_comap_subtype_coe hm _).trans (restrict_carrier hΩb hΩL P)
+      (map_comap_subtypeVal hm _).trans (restrict_carrier hΩb hΩL P)
     have hi : Integrable (J ∘ Subtype.val) m := by
-      apply (MeasurableEmbedding.subtype_coe hm).integrable_map_iff.mp
+      apply (MeasurableEmbedding.subtypeVal hm).integrable_map_iff.mp
       rw [hmmap]
       exact hJmem.integrable le_top
     calc
@@ -211,7 +211,7 @@ theorem pureprop.step1 (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ
         rw [withDensityᵥ_apply hi MeasurableSet.univ, Measure.restrict_univ]
         rfl
       _ = ∫ x, J x ∂volume.restrict (Ω : Set (Fin n → ℝ)) := by
-        rw [← hmmap, (MeasurableEmbedding.subtype_coe hm).integral_map]
+        rw [← hmmap, (MeasurableEmbedding.subtypeVal hm).integral_map]
       _ = _ := (hJh.1 h hh).2.2.1
   obtain ⟨ν, Λ, hν, hνΛ, hbstruct, _⟩ := hb
   have hgrow : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ b := by

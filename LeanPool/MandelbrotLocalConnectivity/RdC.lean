@@ -108,13 +108,13 @@ theorem lift_htp {B X : Set ℂ} {p : ℂ → ℂ} (h : Cv B X p) (hX : IsOpen X
   have hmem : ∀ x : unitInterval × B, (((x.1 : ℝ), p x.2) : ℝ × ℂ) ∈ Icc (0 : ℝ) 1 ×ˢ X :=
     fun x => ⟨x.1.2, h.maps x.2.2⟩
   have hpc : Continuous fun u : B => p u :=
-    h.diff.continuousOn.comp_continuous continuous_subtype_val fun u => u.2
+    h.diff.continuousOn.comp_continuous continuous_subtypeVal fun u => u.2
   have hc : Continuous fun x : unitInterval × B => A x.1 (p x.2) :=
     hA.comp_continuous (f := fun x : unitInterval × B => (((x.1 : ℝ), p x.2) : ℝ × ℂ))
-      ((continuous_subtype_val.comp continuous_fst).prodMk (hpc.comp continuous_snd)) hmem
+      ((continuous_subtypeVal.comp continuous_fst).prodMk (hpc.comp continuous_snd)) hmem
   obtain ⟨G, g1, g2, g3, g4⟩ :=
     h.lift_param hX hc (fun x => hm _ x.1.2 _ (h.maps x.2.2)) (f := fun u : B => (u : ℂ))
-      continuous_subtype_val (fun u => u.2) (fun u => (h0 _ (h.maps u.2)).symm)
+      continuous_subtypeVal (fun u => u.2) (fun u => (h0 _ (h.maps u.2)).symm)
   let L : ℝ → ℂ → ℂ := fun t u =>
     if hx : t ∈ Icc (0 : ℝ) 1 ∧ u ∈ B then G (⟨t, hx.1⟩, ⟨u, hx.2⟩) else 0
   have hL : ∀ t (ht : t ∈ Icc (0 : ℝ) 1) u (hu : u ∈ B), L t u = G (⟨t, ht⟩, ⟨u, hu⟩) :=

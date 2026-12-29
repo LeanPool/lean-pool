@@ -93,7 +93,7 @@ def closureInterval (t : unitInterval) : ClosureSpace :=
 
 /-- The interval parametrization is continuous. -/
 theorem continuous_closureInterval : Continuous closureInterval :=
-  (continuous_subtype_val.add_const 5).subtype_mk _
+  (continuous_subtypeVal.add_const 5).subtype_mk _
 
 /-- The compact closure is nonempty. -/
 theorem nonempty_closure : Nonempty ClosureSpace := ⟨closureInterval 0⟩

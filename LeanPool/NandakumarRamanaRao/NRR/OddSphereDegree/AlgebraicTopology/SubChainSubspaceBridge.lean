@@ -31,7 +31,7 @@ variable {R : Type} [CommRing R] {X : TopCat.{0}}
 
 /-- The continuous inclusion of a subspace into the ambient space. -/
 def sInclusion (S : Set X) : TopCat.of S ⟶ X :=
-  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
 
 @[simp] theorem sInclusion_hom_apply (S : Set X) (x : S) :
     (ConcreteCategory.hom (sInclusion S)) x = (x : X) := rfl

@@ -28,7 +28,7 @@ def third (k : Fin 3) : C(I,I) := by
   · exact div_nonneg (add_nonneg (Nat.cast_nonneg _) s.property.1) (by norm_num)
   · have hk : (k.val : ℝ) ≤ 2 := by exact_mod_cast (show k.val ≤ 2 by omega)
     linarith [s.property.2]
-  · exact ((continuous_const.add continuous_subtype_val).div_const _).subtype_mk _
+  · exact ((continuous_const.add continuous_subtypeVal).div_const _).subtype_mk _
 
 theorem third_onto (s : I) : ∃ k t, third k t = s := by
   by_cases h : 3 * (s : ℝ) ≤ 1

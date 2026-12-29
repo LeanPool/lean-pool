@@ -130,7 +130,7 @@ theorem normalFormEquiv_image_convexHull (hp : φ p = 1) (hF : ∀ x ∈ F, φ x
           ((-{h : LinearMap.ker φ | (h : E) + p ∈ F}) ×ˢ {-1})) =
       convexHull ℝ (F ∪ -F) := by
   rw [show (normalFormEquiv hp : LinearMap.ker φ × ℝ → E) = (normalFormEquiv hp).toLinearMap
-      from rfl, LinearMap.image_convexHull, image_union, LinearEquiv.coe_coe,
+      from rfl, LinearMap.image_convexHull, image_union, LinearEquiv.coe_toLinearMap,
     normalFormEquiv_image_prod_one hp hF, normalFormEquiv_image_prod_neg_one hp hF]
 
 end NormalForm
@@ -173,7 +173,7 @@ theorem PolytopeSet.fullDim_facetBase [FiniteDimensional ℝ E] (F : Face Q)
     have : Nontrivial E := ⟨⟨p, 0, fun h ↦ by simp [h] at hp⟩⟩
     exact finrank_pos
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   -- the translation `f : h ↦ h + p` maps `F₀` onto `F`
   let f : LinearMap.ker φ →ᵃ[ℝ] E :=

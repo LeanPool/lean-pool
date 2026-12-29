@@ -79,35 +79,35 @@ theorem span : waves.toSubalgebra.toSubmodule = Submodule.span ℂ modes := by
 theorem separate : waves.SeparatesPoints := by
   intro x y h
   by_contra! e
-  have read {T : ℝ} (ht : 0 < T) (g : C(Pt, AddCircle T)) (k : (fourier 1).comp g ∈ modes) :
+  have read {T : ℝ} (ht : 0 < T) (g : C(Pt, AddCircle T)) (k : (AddCircle.fourier 1).comp g ∈ modes) :
     g x = g y := by
-    have u := e ((fourier 1).comp g) ⟨_, Algebra.subset_adjoin k, rfl⟩
-    change fourier 1 (g x) = fourier 1 (g y) at u
-    rw [fourier_one, fourier_one, Circle.coe_inj] at u
+    have u := e ((AddCircle.fourier 1).comp g) ⟨_, Algebra.subset_adjoin k, rfl⟩
+    change AddCircle.fourier 1 (g x) = AddCircle.fourier 1 (g y) at u
+    rw [AddCircle.fourier_one, AddCircle.fourier_one, Circle.coe_inj] at u
     exact AddCircle.injective_toCircle ht.ne' u
   apply h
   refine Prod.ext (Prod.ext ?_ ?_) ?_
   · apply read (T := 2 * Real.pi) (by positivity) ⟨fun a => a.1.1, by fun_prop⟩
     refine ⟨ContinuousLinearMap.proj 0, 0, fun a => ?_⟩
     rw [ContinuousMap.comp_apply]
-    change fourier 1 (a.1 0 : AddCircle (2 * Real.pi)) = _
-    rw [fourier_coe_apply]
+    change AddCircle.fourier 1 (a.1 0 : AddCircle (2 * Real.pi)) = _
+    rw [AddCircle.fourier_coe_apply]
     simp [test, wave]
     congr 1
     field_simp
   · apply read (T := 1) one_pos ⟨fun a => a.1.2, by fun_prop⟩
     refine ⟨(2 * Real.pi) • (ContinuousLinearMap.proj 1), 0, fun a => ?_⟩
     rw [ContinuousMap.comp_apply]
-    change fourier 1 (a.1 1 : AddCircle (1 : ℝ)) = _
-    rw [fourier_coe_apply]
+    change AddCircle.fourier 1 (a.1 1 : AddCircle (1 : ℝ)) = _
+    rw [AddCircle.fourier_coe_apply]
     simp [test, wave]
     congr 1
     ring
   · apply read (T := 1) one_pos ⟨fun a => a.2, by fun_prop⟩
     refine ⟨0, 2 * Real.pi, fun a => ?_⟩
     rw [ContinuousMap.comp_apply]
-    change fourier 1 (a.2 : AddCircle (1 : ℝ)) = _
-    rw [fourier_coe_apply]
+    change AddCircle.fourier 1 (a.2 : AddCircle (1 : ℝ)) = _
+    rw [AddCircle.fourier_coe_apply]
     simp [test, wave]
     congr 1
     ring

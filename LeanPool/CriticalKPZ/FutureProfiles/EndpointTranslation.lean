@@ -70,7 +70,7 @@ theorem measurable_disorderShift_past (n : ℕ) (x : Site) :
   let I := {p : ℕ × Site // 0 < p.1 ∧ p.1 ≤ n}
   let restrict : Disorder → (I → ℝ) := fun ω j => ω j
   let shiftIndex : I → I := fun j =>
-    ⟨(j.1.1, j.1.2 + x), ⟨j.2.1, j.2.2⟩⟩
+    ⟨(j.val.1, j.val.2 + x), ⟨j.property.1, j.property.2⟩⟩
   let shiftCoordinates : (I → ℝ) → (I → ℝ) := fun f j => f (shiftIndex j)
   have hshift : Measurable shiftCoordinates := by
     apply measurable_pi_iff.mpr

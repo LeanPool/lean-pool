@@ -267,7 +267,7 @@ private theorem summable_interpolated_steps {Ω : Type*} [MeasurableSpace Ω]
     have hExpR : (Real.exp (-(n : ℝ) / 40)) ^ α = r ^ n := by
       rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
       dsimp [r]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     have hAα : A ^ α = (4 * C0) ^ α * r ^ n := by

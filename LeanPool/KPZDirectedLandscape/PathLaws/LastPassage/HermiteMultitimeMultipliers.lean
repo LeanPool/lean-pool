@@ -387,7 +387,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_bounded_multiplier (
     intro l
     apply Measurable.of_eval
     intro i
-    exact (((measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply
+    exact (((measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply
       l))).div_const _)
   have hmapint := htest.comp_aemeasurable hmap.aemeasurable
   refine ⟨hmapint, ?_⟩

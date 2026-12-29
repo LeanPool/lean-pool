@@ -33,7 +33,7 @@ theorem vg_scale (hA : 0 < A) (hδ : 0 < δ) (hθ : 0 < θ) (hu : 0 ≤ u) (q b 
   refine le_trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity) j (by positivity : 0 ≤ A/δ))
       (by norm_num : (0:ℝ) ≤ 4)) (by positivity)) ?_
-  rw [Real.mul_rpow (by positivity) (sq_nonneg _),← Real.exp_nat_mul,← Real.exp_mul,
+  rw [Real.mul_rpow (by positivity) (sq_nonneg _),← Real.exp_natCast_mul,← Real.exp_mul,
     mul_assoc (4:ℝ)]
   simp only [mul_assoc,← Real.exp_add]
   push_cast

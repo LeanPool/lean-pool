@@ -633,7 +633,7 @@ private theorem pa18e_radv_mono {s t : Set V3} (hs : ¬ affineDependent s)
     have s1 := eqR _ _ w (hcsd w (hsub hw)); have s1' := eqR _ _ w' (hcsd w' (hsub hw'))
     rw [inner_sub_right, inner_sub_left, inner_sub_left]
     linarith only [t1, t1', s1, s1']
-  have hctHull := OAPVION1 t (Set.nonempty_iff_ne_empty.mp hne) (not_not.mpr haindt)
+  have hctHull := OAPVION1 t (Set.ne_empty_iff_nonempty.mpr hne) (not_not.mpr haindt)
   have hperp : ∀ w ∈ t, inner ℝ (circumcenter s - circumcenter t) (w - circumcenter t) = 0 := fun w
     hw => by
     have h1 : (w -ᵥ circumcenter t : V3) ∈ (affineSpan ℝ t).direction :=
@@ -788,7 +788,7 @@ private theorem pa18e_affDim_bis2 {u v w : V3} (huv : u ≠ v) (huw : u ≠ w)
     (w - u)) := by
     rw [AffineSubspace.direction_inf_of_mem_inf hc0mem, AffineSubspace.direction_mk',
       AffineSubspace.direction_mk']
-  rw [affDim_ne_empty (Set.nonempty_iff_ne_empty.mp ⟨_, hc0⟩),
+  rw [affDim_ne_empty (Set.ne_empty_iff_nonempty.mpr ⟨_, hc0⟩),
     hcarrier, ← AffineSubspace.direction_eq_vectorSpan, hdirEq]
   have hle : LinearMap.ker (pa18e_dotR (v - u)) ⊓ LinearMap.ker (pa18e_dotR (w - u)) ≤
       (Submodule.span ℝ ({v - u, w - u} : Set V3))ᗮ := fun q hq => by
@@ -1085,7 +1085,7 @@ private theorem pa18w5_affsign_mem_affSpan {s t : Set V3} {sgn : ℝ → Prop} {
   obtain ⟨f, hfin, hvec, -, hone⟩ := hv
   by_cases hF : hfin.toFinset = ∅
   · rw [hF, Finset.sum_empty] at hone; norm_num at hone
-  · obtain ⟨w₀, hw₀F⟩ := Finset.nonempty_iff_ne_empty.mpr hF
+  · obtain ⟨w₀, hw₀F⟩ := Finset.ne_empty_iff_nonempty.mp hF
     have hw₀S : w₀ ∈ s ∪ t := (Set.Finite.mem_toFinset hfin).1 hw₀F
     have key : v - w₀ = ∑ w ∈ hfin.toFinset, f w • (w - w₀) := by
       rw [Finset.sum_congr rfl fun w _ => smul_sub _ _ _, Finset.sum_sub_distrib,

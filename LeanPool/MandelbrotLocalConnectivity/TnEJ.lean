@@ -50,7 +50,7 @@ theorem main {q : ℕ → ℂ → ℂ} {p : ℂ → ℂ} {R ρ : ℝ} (hq : ∀ 
   choose h hc hl using hh
   obtain ⟨h₀, x, c0, l0⟩ := hK p R' (pp hp) h0
   obtain ⟨φ, h', hφ, c', hloc⟩ := lim (y := fun n => (y n : ℂ)) (fun n => pp (hq n)) (pp hp)
-      hv' hc c0 (fun n => (y n).2) ((continuous_subtype_val.tendsto y₀).comp hy)
+      hv' hc c0 (fun n => (y n).2) ((continuous_subtypeVal.tendsto y₀).comp hy)
   rcases disc_int (pp hp) x.2 y₀.2 c0 c' with e | ⟨hxi, -⟩
   · obtain rfl := Subtype.ext e
     exact ⟨K, h₀, c0.mono (by linarith), l0⟩
@@ -90,11 +90,11 @@ theorem main {q : ℕ → ℂ → ℂ} {p : ℂ → ℂ} {R ρ : ℝ} (hq : ∀ 
     have hvQ : Cv (fun m => Q (τ m)) p R' := fun u hu => hτ.tendsto_atTop.eventually (g1 u hu)
     obtain ⟨φ', k', hφ', ck', hkl⟩ := lim (q := fun m => Q (τ m)) (h := fun m => k (τ m)) (y :=
         fun m => (z (τ m) : ℂ)) (y' := z') (fun m => P _) (pp hp) hvQ (fun m => ck _)
-        c0 (fun m => (z _).2) ((continuous_subtype_val.tendsto z').comp hz)
+        c0 (fun m => (z _).2) ((continuous_subtypeVal.tendsto z').comp hz)
     have hni := noHit (q := fun m => Q (τ (φ' m))) (h := fun m => k (τ (φ' m))) (y :=
         fun m => (z (τ (φ' m)) : ℂ)) (w := fun m => β (σ (τ (φ' m))) (l (τ (φ' m))))
         (fun m => P _) (pp hp) (fun m => ck _) c0 ck' hkl
-      (((continuous_subtype_val.tendsto z').comp hz).comp hφ'.tendsto_atTop)
+      (((continuous_subtypeVal.tendsto z').comp hz).comp hφ'.tendsto_atTop)
           k1 k2 (by rw [k3]; exact hb1) (g2.comp (hτ.comp hφ').tendsto_atTop) (fun m => fx _)
           (fun m => H _)
     rcases disc_int (pp hp) x.2 z'.2 c0 ck' with e | ⟨-, e⟩

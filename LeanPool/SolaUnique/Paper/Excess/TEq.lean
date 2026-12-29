@@ -121,15 +121,15 @@ private theorem exists_smooth_test_restriction (P : Problem)
         convert hφ.2.1.isCompact using 1
         exact Set.inter_eq_right.2 hφ.2.2
       exact hK.of_isClosed_subset (isClosed_tsupport _)
-        (tsupport_comp_subset_preimage φ continuous_subtype_val)
+        (tsupport_comp_subset_preimage φ continuous_subtypeVal)
     let g : C₀(Problem.dirichlet.carrier Ω, ℝ) :=
-      ⟨⟨fun x => φ x, hφ.1.continuous.comp continuous_subtype_val⟩, hs.is_zero_at_infty⟩
+      ⟨⟨fun x => φ x, hφ.1.continuous.comp continuous_subtypeVal⟩, hs.is_zero_at_infty⟩
     exact ⟨⟨g, Submodule.subset_span ⟨φ, hφ, fun _ => rfl⟩⟩, fun _ => rfl⟩
   · have := M5_compactSpace_neumann_carrier Ω hΩb
     have hc : ContDiff ℝ ∞ φ := hφ
     let g : C₀(Problem.neumann.carrier Ω, ℝ) :=
       ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty
-        ⟨fun x => φ x, hc.continuous.comp continuous_subtype_val⟩
+        ⟨fun x => φ x, hc.continuous.comp continuous_subtypeVal⟩
     exact ⟨⟨g, Submodule.subset_span ⟨φ, hφ, fun _ => rfl⟩⟩, fun _ => rfl⟩
 
 /-- The flux of a Sobolev class acts continuously on the full Sobolev space. -/

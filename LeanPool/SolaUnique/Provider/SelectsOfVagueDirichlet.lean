@@ -43,7 +43,7 @@ private theorem dense_dirichlet_tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fi
   let extend (φ : C_c(↥(Problem.dirichlet.carrier Ω), ℝ)) : C(K, ℝ) :=
     ⟨fun x => Function.extend Subtype.val (⇑φ) 0 x,
       (HasCompactSupport.continuous_extend_zero Ω.isOpen φ.continuous
-        φ.hasCompactSupport).comp continuous_subtype_val⟩
+        φ.hasCompactSupport).comp continuous_subtypeVal⟩
   let xK (x : ↥(Problem.dirichlet.carrier Ω)) : K := ⟨x, subset_closure x.property⟩
   have hextend (φ : C_c(↥(Problem.dirichlet.carrier Ω), ℝ))
       (x : ↥(Problem.dirichlet.carrier Ω)) :

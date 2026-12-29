@@ -86,7 +86,7 @@ theorem sq_lift {P : Set ℂ} {γ γ' : ℝ → ℂ} (hP : P ⊆ { c' }ᶜ)
     fun z hz => by
       rw [← g3 z hz, hL]
       simp only
-      rw [← exp_nat_mul, add_comm]
+      rw [← exp_natCast_mul, add_comm]
       congr 2
       push_cast; ring
   have L3 : ∀ z, L z ≠ 0 := fun z => exp_ne_zero _

@@ -182,7 +182,7 @@ private theorem lintegral_polymerPlaneMarginalCoordinateLaw_window (ϑ : ℝ)
   have hKmeas : MeasurableSet (RandomMeasure.vagueCompactExhaustion Plane k) :=
     ((RandomMeasure.vagueCompactExhaustion Plane).isCompact k).isClosed.measurableSet
   have hg : Measurable g :=
-    (Measure.measurable_coe hKmeas).comp measurable_subtype_coe
+    (Measure.measurable_coe hKmeas).comp measurable_subtypeVal
   calc
     ∫⁻ μ, g μ ∂(polymerPlaneRadonCoordinateLaw ϑ N D i : Measure _) =
       ∫⁻ ω, g (polymerMarginalRadonMeasure ϑ N

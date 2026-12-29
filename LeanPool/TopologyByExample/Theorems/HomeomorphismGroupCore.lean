@@ -669,7 +669,7 @@ where
   interior_singleton_eq_empty_of_not_isOpen {x : X} (hx : ¬IsOpen ({x} : Set X)) :
       interior ({x} : Set X) = ∅ := by
     by_contra hne
-    obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.2 hne
+    obtain ⟨y, hy⟩ := Set.ne_empty_iff_nonempty.1 hne
     have hyx : y = x := interior_subset hy
     subst hyx
     have : interior ({y} : Set X) = {y} :=

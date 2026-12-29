@@ -359,11 +359,11 @@ private lemma continuous_cubeBoundaryDist {n : ℕ} (hn : 1 ≤ n) :
     | insert a t ha ih =>
       intro _
       rcases t.eq_empty_or_nonempty with rfl | ht
-      · simpa using (continuous_subtype_val.comp (continuous_apply a)).min
-          (continuous_const.sub (continuous_subtype_val.comp (continuous_apply a)))
+      · simpa using (continuous_subtypeVal.comp (continuous_apply a)).min
+          (continuous_const.sub (continuous_subtypeVal.comp (continuous_apply a)))
       · simp only [Finset.inf'_insert ht]
-        exact ((continuous_subtype_val.comp (continuous_apply a)).min
-          (continuous_const.sub (continuous_subtype_val.comp (continuous_apply a)))).min (ih ht)
+        exact ((continuous_subtypeVal.comp (continuous_apply a)).min
+          (continuous_const.sub (continuous_subtypeVal.comp (continuous_apply a)))).min (ih ht)
   exact hgen Finset.univ ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
 
 private lemma cubeBoundaryDist_nonneg {n : ℕ} (hn : 1 ≤ n) (u : Fin n → I) :
@@ -497,7 +497,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
               ⟨le_min zero_le_one (by linarith [hd_nonneg p.2]), min_le_left _ _⟩⟩, x) := by
             have hopen : IsOpen {p : I × (Fin n → I) | 2 * d p.2 < (p.1 : ℝ)} :=
               isOpen_lt (continuous_const.mul (hd_cont.comp continuous_snd))
-                (continuous_subtype_val.comp continuous_fst)
+                (continuous_subtypeVal.comp continuous_fst)
             filter_upwards [hopen.mem_nhds (by simpa [ht1] using hd1)] with p hp
             simp only [K, ite_eq_right_iff]
             exact fun hle ↦ absurd hle (not_le.mpr hp)
@@ -546,7 +546,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
       · have htlt : (t₀ : ℝ) < 1 := lt_of_le_of_ne t₀.property.2 ht1
         let O : Set (I × (Fin n → I)) := {p | (p.1 : ℝ) < 1}
         have hOo : IsOpen O :=
-          isOpen_lt (continuous_subtype_val.comp continuous_fst) continuous_const
+          isOpen_lt (continuous_subtypeVal.comp continuous_fst) continuous_const
         have hrescale_cont : ContinuousOn rescale O := continuousOn_cubeRescale n
         have h1_cont : ContinuousOn (fun p ↦ G (p.1, f (rescale p))) O :=
           G.continuous.comp_continuousOn
@@ -565,7 +565,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
             have h1 : (p.1 : ℝ) ≤ 2 * d p.2 := by
               have hcl : p ∈ closure {q : I × (Fin n → I) | (q.1 : ℝ) ≤ 2 * d q.2} := hfront.1
               have hclosed : IsClosed {q : I × (Fin n → I) | (q.1 : ℝ) ≤ 2 * d q.2} :=
-                isClosed_le (continuous_subtype_val.comp continuous_fst)
+                isClosed_le (continuous_subtypeVal.comp continuous_fst)
                   (continuous_const.mul (hd_cont.comp continuous_snd))
               rwa [hclosed.closure_eq] at hcl
             have h2 : 2 * d p.2 ≤ (p.1 : ℝ) := by
@@ -579,7 +579,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
                 exact le_of_lt (not_le.mp hq)
               have hclosed : IsClosed {q : I × (Fin n → I) | 2 * d q.2 ≤ (q.1 : ℝ)} :=
                 isClosed_le (continuous_const.mul (hd_cont.comp continuous_snd))
-                  (continuous_subtype_val.comp continuous_fst)
+                  (continuous_subtypeVal.comp continuous_fst)
               exact hclosed.closure_subset_iff.mpr hsub hcl
             exact le_antisymm h1 h2
           have hbd : rescale p ∈ Cube.boundary (Fin n) := cubeRescale_mem_boundary hn1 hpO heq
@@ -672,7 +672,7 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
             continuous_toFun := continuous_pi fun j ↦ by
               split_ifs
               · exact Continuous.subtype_mk
-                  ((continuous_const.sub continuous_subtype_val).mul continuous_const) _
+                  ((continuous_const.sub continuous_subtypeVal).mul continuous_const) _
               · exact continuous_const
             source' := by ext j; split_ifs with h <;> simp [h]
             target' := by ext j; simp only [v, Function.update]; split_ifs <;> simp
@@ -724,8 +724,8 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
         ⟨mul_nonneg q.1.property.1 (q.2 i).property.1,
           mul_le_one_of_nonneg q.1.property.2 (q.2 i).property.1 (q.2 i).property.2⟩⟩),
        f.val.continuous.comp (continuous_pi fun i ↦ Continuous.subtype_mk
-         ((continuous_subtype_val.comp continuous_fst).mul
-           (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd)))
+         ((continuous_subtypeVal.comp continuous_fst).mul
+           (continuous_subtypeVal.comp ((continuous_apply i).comp continuous_snd)))
          (fun q ↦ ⟨mul_nonneg q.1.property.1 (q.2 i).property.1,
            mul_le_one_of_nonneg q.1.property.2 (q.2 i).property.1 (q.2 i).property.2⟩))⟩
     have hH0 : ∀ u : Fin n → I, H (0, u) = p e := fun u ↦ by
@@ -771,7 +771,7 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
     have hgbd : ∀ u ∈ Cube.boundary (Fin n), gFun u = e := by
       intro u hu
       have hsub : Continuous (fun x : Cube.boundary (Fin n) ↦ gFun x.val) :=
-        gFun.continuous.comp continuous_subtype_val
+        gFun.continuous.comp continuous_subtypeVal
       have hcomp : p ∘ (fun x : Cube.boundary (Fin n) ↦ gFun x.val) =
           p ∘ (fun _ : Cube.boundary (Fin n) ↦ e) := by
         ext ⟨w, hw⟩
@@ -1223,7 +1223,7 @@ theorem cw_isOpen_iff_preimage_closedBall [T2Space X] [hCW : Topology.CWComplex 
       (hU n i).isClosed_compl
     have hcmp : IsCompact ((Subtype.val : Metric.closedBall (0 : Fin n → ℝ) 1 → Fin n → ℝ) ''
         ((fun v : Metric.closedBall (0 : Fin n → ℝ) 1 ↦ hCW.map n i v.val) ⁻¹' Uᶜ)) :=
-      (hcl.isCompact).image continuous_subtype_val
+      (hcl.isCompact).image continuous_subtypeVal
     have himg : Uᶜ ∩ hCW.map n i '' Metric.closedBall 0 1 =
         hCW.map n i '' ((Subtype.val : Metric.closedBall (0 : Fin n → ℝ) 1 → Fin n → ℝ) ''
           ((fun v : Metric.closedBall (0 : Fin n → ℝ) 1 ↦ hCW.map n i v.val) ⁻¹' Uᶜ)) := by
@@ -1703,7 +1703,7 @@ private theorem cw_isCompact_secondCountable [T2Space X]
   have : CompactSpace QK := isCompact_iff_compactSpace.mp hQK_cmp
   have : SecondCountableTopology QK := inferInstance
   let πK : QK → K := fun q ↦ ⟨π q.val, q.property⟩
-  have hπK_cont : Continuous πK := (hπ_cont.comp continuous_subtype_val).subtype_mk _
+  have hπK_cont : Continuous πK := (hπ_cont.comp continuous_subtypeVal).subtype_mk _
   have hπK_surj : Surjective πK := fun ⟨x, hx⟩ ↦ by
     obtain ⟨q, rfl⟩ := hK_sub hx
     exact ⟨⟨q, hx⟩, rfl⟩
@@ -1912,7 +1912,7 @@ theorem cw_connected_locallyCompact_polish [h : CWComplexSpace X] [PreconnectedS
     · intro x hxint O hOo hxO
       let xL : L k := ⟨x, interior_subset hxint⟩
       have hpre : IsOpen ((Subtype.val : L k → X) ⁻¹' (O ∩ interior (L k))) :=
-        (hOo.inter isOpen_interior).preimage continuous_subtype_val
+        (hOo.inter isOpen_interior).preimage continuous_subtypeVal
       have hxL_mem : xL ∈ (Subtype.val : L k → X) ⁻¹' (O ∩ interior (L k)) := ⟨hxO, hxint⟩
       obtain ⟨V, hVB', hxV, hVO⟩ := hB'base.mem_nhds_iff.mp (hpre.mem_nhds hxL_mem)
       refine ⟨lift V, ⟨V, hVB', rfl⟩, ⟨⟨xL, hxV, rfl⟩, hxint⟩, ?_⟩
@@ -2156,7 +2156,7 @@ theorem finiteDimensional_closedBall_fin (n : ℕ) :
       right_inv := fun x ↦ by ext i; dsimp; ring
       continuous_toFun := Continuous.subtype_mk
         (continuous_pi fun i ↦
-          (continuous_const.mul (continuous_subtype_val.comp (continuous_apply i))).sub
+          (continuous_const.mul (continuous_subtypeVal.comp (continuous_apply i))).sub
             continuous_const)
         (fun f ↦ by
           rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
@@ -2165,7 +2165,7 @@ theorem finiteDimensional_closedBall_fin (n : ℕ) :
           dsimp only [Pi.sub_apply, Pi.mul_apply, Function.comp_apply]
           constructor <;> linarith [(f i).property.1, (f i).property.2])
       continuous_invFun := continuous_pi fun i ↦ Continuous.subtype_mk
-        (((continuous_apply i).comp continuous_subtype_val |>.add continuous_const).div_const 2)
+        (((continuous_apply i).comp continuous_subtypeVal |>.add continuous_const).div_const 2)
         (fun x ↦ by
           have hx0 : ‖x.val‖ ≤ 1 := by
             have := x.property
@@ -2314,7 +2314,7 @@ theorem finiteDimensional_of_closed_and_open_ball [CompactSpace X] [T2Space X]
     rw [← Set.preimage_iUnion, hUcov, Set.preimage_univ]
   obtain ⟨V', hV'o, hV'U, hV'cov, hV'ord⟩ :=
     hdA m (fun i ↦ (Subtype.val : A → X) ⁻¹' U i)
-      (fun i ↦ (hUo i).preimage continuous_subtype_val) hcovA
+      (fun i ↦ (hUo i).preimage continuous_subtypeVal) hcovA
   have : CompactSpace A := isCompact_iff_compactSpace.mp hAc.isCompact
   have : NormalSpace A := inferInstance
   -- Closed shrinking of `V'` in the normal space `A` (`exists_subset_iUnion_closed_subset`!).
@@ -2322,7 +2322,7 @@ theorem finiteDimensional_of_closed_and_open_ball [CompactSpace X] [T2Space X]
     exists_iUnion_eq_closed_subset (fun i ↦ hV'o i) (fun _ ↦ Set.toFinite _) hV'cov
   let F : Fin m → Set X := fun i ↦ Subtype.val '' F' i
   have hFc : ∀ i, IsClosed (F i) := fun i ↦
-    hAc.isClosedMap_subtype_val _ (hF'c i)
+    hAc.isClosedMap_subtypeVal _ (hF'c i)
   have hFU : ∀ i, F i ⊆ U i := fun i ↦ by
     rintro _ ⟨a, ha, rfl⟩; exact hV'U i (hF'V' i ha)
   have hFord : ∀ x : X, {i : Fin m | x ∈ F i}.ncard ≤ dA + 1 := fun x ↦ by
@@ -2353,8 +2353,8 @@ theorem finiteDimensional_of_closed_and_open_ball [CompactSpace X] [T2Space X]
         hKA x.property⟩).property⟩
     have hg_cont : Continuous g := by
       refine Continuous.subtype_mk ?_ _
-      exact continuous_subtype_val.comp (e.symm.continuous.comp
-        (continuous_subtype_val.subtype_mk fun x ↦ hKA x.property))
+      exact continuous_subtypeVal.comp (e.symm.continuous.comp
+        (continuous_subtypeVal.subtype_mk fun x ↦ hKA x.property))
     have hg_inj : Function.Injective g := by
       intro x y hxy
       have h1 : (e.symm ⟨x.val, hKA x.property⟩) = (e.symm ⟨y.val, hKA y.property⟩) :=
@@ -2368,13 +2368,13 @@ theorem finiteDimensional_of_closed_and_open_ball [CompactSpace X] [T2Space X]
     rw [← Set.preimage_iUnion, hUcov, Set.preimage_univ]
   obtain ⟨W', hW'o, hW'U, hW'cov, hW'ord⟩ :=
     hKdim m (fun i ↦ (Subtype.val : K → X) ⁻¹' U i)
-      (fun i ↦ (hUo i).preimage continuous_subtype_val) hcovK
+      (fun i ↦ (hUo i).preimage continuous_subtypeVal) hcovK
   have : CompactSpace K := isCompact_iff_compactSpace.mp hKc.isCompact
   have : NormalSpace K := inferInstance
   obtain ⟨E', hE'cov, hE'c, hE'W'⟩ :=
     exists_iUnion_eq_closed_subset (fun i ↦ hW'o i) (fun _ ↦ Set.toFinite _) hW'cov
   let E : Fin m → Set X := fun i ↦ Subtype.val '' E' i
-  have hEc : ∀ i, IsClosed (E i) := fun i ↦ hKc.isClosedMap_subtype_val _ (hE'c i)
+  have hEc : ∀ i, IsClosed (E i) := fun i ↦ hKc.isClosedMap_subtypeVal _ (hE'c i)
   have hEU : ∀ i, E i ⊆ U i ∩ Aᶜ := fun i ↦ by
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨hW'U i (hE'W' i ha), hKA a.property⟩
@@ -2488,7 +2488,7 @@ theorem cw_compact_finiteDimensional [h : CWComplexSpace X] [CompactSpace X] :
       -- Apply `finiteDimensional_of_closed_and_open_ball` inside the compact Hausdorff space `US`!
       have : CompactSpace US := isCompact_iff_compactSpace.mp hSclosed.isCompact
       let A : Set US := (Subtype.val : US → X) ⁻¹' US'
-      have hAc : IsClosed A := hS'closed.preimage continuous_subtype_val
+      have hAc : IsClosed A := hS'closed.preimage continuous_subtypeVal
       have hAdim : FiniteDimensionalSpace A := by
         let eA : A ≃ₜ US' :=
           { toFun := fun a ↦ ⟨a.val.val, a.property⟩
@@ -2498,9 +2498,9 @@ theorem cw_compact_finiteDimensional [h : CWComplexSpace X] [CompactSpace X] :
             left_inv := fun _ ↦ rfl
             right_inv := fun _ ↦ rfl
             continuous_toFun :=
-              (continuous_subtype_val.comp continuous_subtype_val).subtype_mk (fun a ↦ a.property)
+              (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk (fun a ↦ a.property)
             continuous_invFun :=
-              (continuous_subtype_val.subtype_mk (fun b : US' ↦ by
+              (continuous_subtypeVal.subtype_mk (fun b : US' ↦ by
                 rcases Set.mem_iUnion₂.mp b.property with ⟨c, hc, hbc⟩
                 exact Set.mem_biUnion (Finset.mem_of_mem_erase hc) hbc)).subtype_mk
                 (fun b ↦ b.property) }
@@ -2543,7 +2543,7 @@ theorem cw_compact_finiteDimensional [h : CWComplexSpace X] [CompactSpace X] :
             have hmaps : Set.MapsTo (fun y : (Aᶜ : Set US) ↦ y.val.val) Set.univ
                 (hCW.map c₀.1 c₀.2).target := fun y _ ↦ htgt ▸ (hcompl_eq y.val).mp y.property
             exact ((hCW.continuousOn_symm c₀.1 c₀.2).comp_continuous
-              (continuous_subtype_val.comp continuous_subtype_val)
+              (continuous_subtypeVal.comp continuous_subtypeVal)
               (fun y ↦ hmaps trivial)).subtype_mk
               (fun y ↦ by
                 rw [← hsrc]
@@ -2602,7 +2602,7 @@ theorem cw_openCell_isOpen_of_maxDim [T2Space X] [hCW : Topology.CWComplex (Set.
         · intro hvball
           exact ⟨v, hvball, rfl⟩
       rw [hpre]
-      exact Metric.isOpen_ball.preimage continuous_subtype_val
+      exact Metric.isOpen_ball.preimage continuous_subtypeVal
     · -- Any other cell `⟨m, j⟩ ≠ ⟨n, i⟩` has `m ≤ n`, so `closedCell m j` is completely disjoint
       -- from `openCell n i`!
       have hle : m ≤ n := not_lt.mp fun hgt ↦ (hmax m hgt).false j
@@ -2837,7 +2837,7 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
         linarith
       rw [Topology.IsInducing.subtypeVal.isCompact_iff, himg]
       exact isCompact_closedBall 0 r
-    exact ((hK₀.image e.continuous).image continuous_subtype_val).isClosed
+    exact ((hK₀.image e.continuous).image continuous_subtypeVal).isClosed
   have hf_id_outside : ∀ x ∈ Kᶜ, f x = x := by
     intro x hxKc
     dsimp [f]
@@ -2875,8 +2875,8 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
     by_cases hxU : x ∈ U
     · have hOn : ContinuousOn f U := by
         have hcomp : Continuous (fun y : U ↦ (e ⟨ψ (e.symm y).val, hmem_ball _⟩).val) :=
-          continuous_subtype_val.comp (e.continuous.comp (Continuous.subtype_mk
-            (ψ.continuous.comp (continuous_subtype_val.comp e.symm.continuous)) _))
+          continuous_subtypeVal.comp (e.continuous.comp (Continuous.subtype_mk
+            (ψ.continuous.comp (continuous_subtypeVal.comp e.symm.continuous)) _))
         rw [continuousOn_iff_continuous_domRestrict]
         exact hcomp.congr fun y ↦ by simp [f, y.property]
       exact hOn.continuousAt (hUo.mem_nhds hxU)
@@ -2891,8 +2891,8 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
     by_cases hxU : x ∈ U
     · have hOn : ContinuousOn g U := by
         have hcomp : Continuous (fun y : U ↦ (e ⟨ψ.symm (e.symm y).val, hmem_ball_symm _⟩).val) :=
-          continuous_subtype_val.comp (e.continuous.comp (Continuous.subtype_mk
-            (ψ.symm.continuous.comp (continuous_subtype_val.comp e.symm.continuous)) _))
+          continuous_subtypeVal.comp (e.continuous.comp (Continuous.subtype_mk
+            (ψ.symm.continuous.comp (continuous_subtypeVal.comp e.symm.continuous)) _))
         rw [continuousOn_iff_continuous_domRestrict]
         exact hcomp.congr fun y ↦ by simp [g, y.property]
       exact hOn.continuousAt (hUo.mem_nhds hxU)
@@ -3064,11 +3064,11 @@ theorem cw_finiteDimensional_homogeneous_locallyCompact [h : CWComplexSpace X]
       rw [Topology.IsInducing.subtypeVal.isCompact_iff, himg]
       exact isCompact_closedBall 0 (1 / 2)
     let K : Set X := Subtype.val '' (e '' K₀)
-    have hK_cmp : IsCompact K := (hK₀_cmp.image e.continuous).image continuous_subtype_val
+    have hK_cmp : IsCompact K := (hK₀_cmp.image e.continuous).image continuous_subtypeVal
     have hU_open : IsOpen (Subtype.val '' (e '' (Subtype.val ⁻¹' Metric.ball (0 : Fin N → ℝ)
       (1 / 2)))) :=
-      hopen.isOpenMap_subtype_val _ (e.isOpenMap _
-        (Metric.isOpen_ball.preimage continuous_subtype_val))
+      hopen.isOpenMap_subtypeVal _ (e.isOpenMap _
+        (Metric.isOpen_ball.preimage continuous_subtypeVal))
     have hpU : p ∈ Subtype.val '' (e '' (Subtype.val ⁻¹' Metric.ball (0 : Fin N → ℝ) (1 / 2))) :=
       ⟨e ⟨0, Metric.mem_ball_self zero_lt_one⟩,
        ⟨⟨0, Metric.mem_ball_self zero_lt_one⟩, Metric.mem_ball_self (by norm_num), rfl⟩, rfl⟩
@@ -3123,7 +3123,7 @@ theorem cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous [h : CWCompl
         ∀ a ∈ U, ∀ b ∈ U, ∃ φ : X ≃ₜ X, φ a = b ∧ ∀ z, z ∉ U → φ z = z := by
     intro W hWo hpW
     have hpre : IsOpen ((fun v : Metric.ball (0 : Fin N → ℝ) 1 ↦ (e v).val) ⁻¹' W) :=
-      hWo.preimage (continuous_subtype_val.comp e.continuous)
+      hWo.preimage (continuous_subtypeVal.comp e.continuous)
     have h0pre : (⟨0, Metric.mem_ball_self zero_lt_one⟩ : Metric.ball (0 : Fin N → ℝ) 1) ∈
         (fun v : Metric.ball (0 : Fin N → ℝ) 1 ↦ (e v).val) ⁻¹' W := hpW
     obtain ⟨δ, hδpos, hδsub⟩ := Metric.isOpen_iff.mp hpre _ h0pre
@@ -3141,8 +3141,8 @@ theorem cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous [h : CWCompl
     -- inside `ball 0 r`!
     let U : Set X := Subtype.val '' (e '' (Subtype.val ⁻¹' Metric.ball (0 : Fin N → ℝ) r))
     have hUo : IsOpen U :=
-      hopen.isOpenMap_subtype_val _ (e.isOpenMap _
-        (Metric.isOpen_ball.preimage continuous_subtype_val))
+      hopen.isOpenMap_subtypeVal _ (e.isOpenMap _
+        (Metric.isOpen_ball.preimage continuous_subtypeVal))
     have hpU : p ∈ U :=
       ⟨e ⟨0, Metric.mem_ball_self zero_lt_one⟩,
        ⟨⟨0, Metric.mem_ball_self zero_lt_one⟩, Metric.mem_ball_self hrpos, rfl⟩, rfl⟩

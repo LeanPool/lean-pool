@@ -315,7 +315,7 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hψL : ∀ j x, x ∉ L → ψ j x = 0 := fun j x hx =>
     mollify_eq_zero_of_notMem_cthickening (ρ j) hφK (hρδ j).le hx
   have hφint : Integrable (fun y : Ω => φ y) m := by
-    have hcont : Continuous fun y : Ω => φ y := hφc.comp continuous_subtype_val
+    have hcont : Continuous fun y : Ω => φ y := hφc.comp continuous_subtypeVal
     refine Integrable.mono' (g := ((Subtype.val : Ω → Fin n → ℝ) ⁻¹' L).indicator
       fun _ => M) ?_ hcont.aestronglyMeasurable (Eventually.of_forall fun y => ?_)
     · exact (integrable_indicator_iff hLm.measurableSet).2
@@ -329,7 +329,7 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     refine tendsto_integral_of_dominated_convergence
       (((Subtype.val : Ω → Fin n → ℝ) ⁻¹' L).indicator fun _ => 3 * M) (fun j => ?_) ?_
       (fun j => Eventually.of_forall fun y => ?_) (Eventually.of_forall fun y => ?_)
-    · exact ((hsm j).continuous.comp continuous_subtype_val).aestronglyMeasurable
+    · exact ((hsm j).continuous.comp continuous_subtypeVal).aestronglyMeasurable
     · exact (integrable_indicator_iff hLm.measurableSet).2 (integrableOn_const hmL.ne)
     · by_cases hy : (y : Fin n → ℝ) ∈ L
       · rw [Set.indicator_of_mem (show y ∈ (Subtype.val : Ω → Fin n → ℝ) ⁻¹' L from hy)]

@@ -73,17 +73,17 @@ private theorem smooth_test_measure_limit (P : Problem)
   cases P with
   | dirichlet =>
     let f : C_c(↥(Problem.dirichlet.carrier Ω), ℝ) :=
-      ⟨⟨φ ∘ Subtype.val, hφ.1.continuous.comp continuous_subtype_val⟩, ?_⟩
+      ⟨⟨φ ∘ Subtype.val, hφ.1.continuous.comp continuous_subtypeVal⟩, ?_⟩
     · exact hconv f
     · have hK : IsCompact (Subtype.val ⁻¹' tsupport φ : Set (Problem.dirichlet.carrier Ω)) := by
         rw [Subtype.isCompact_iff, Subtype.image_preimage_coe]
         convert hφ.2.1.isCompact using 1
         exact Set.inter_eq_right.2 hφ.2.2
       exact hK.of_isClosed_subset (isClosed_tsupport _)
-        (tsupport_comp_subset_preimage φ continuous_subtype_val)
+        (tsupport_comp_subset_preimage φ continuous_subtypeVal)
   | neumann =>
     have hs : ContDiff ℝ ∞ φ := hφ
-    exact hconv ⟨φ ∘ Subtype.val, hs.continuous.comp continuous_subtype_val⟩
+    exact hconv ⟨φ ∘ Subtype.val, hs.continuous.comp continuous_subtypeVal⟩
 
 private theorem energy_equation_smooth_test {P : Problem}
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -435,7 +435,7 @@ theorem lem_zero_limits.step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Ope
       (hφ : P.IsSmoothTest Ω φ) : lam.Integrable (fun x => φ (x : Fin n → ℝ)) := by
     have hc := (hTest φ hφ).continuous
     obtain ⟨C, -, hC⟩ := bounded_on_closure hΩb hc
-    refine Radon.R2_integrable_of_bound lam (hc.measurable.comp measurable_subtype_coe) C fun x
+    refine Radon.R2_integrable_of_bound lam (hc.measurable.comp measurable_subtypeVal) C fun x
         => ?_
     have hx : (x : Fin n → ℝ) ∈ closure (Ω : Set (Fin n → ℝ)) := by
       cases P

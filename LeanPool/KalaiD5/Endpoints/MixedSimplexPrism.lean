@@ -131,7 +131,7 @@ private theorem finsum_zero_or_three {α : Type*} [Finite α] (f : α → ℤ)
 /-- A face of rank `5` is a polytope of dimension `4`. -/
 private theorem finrank_vectorSpan_facet (K : Face X) (hK : K.rank = 5) :
     finrank ℝ (vectorSpan ℝ (K : Set E)) = 4 := by
-  have hne : (K : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h ↦ by
+  have hne : (K : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h ↦ by
     have := (Face.rank_eq_zero_iff K).2 h
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one K hne

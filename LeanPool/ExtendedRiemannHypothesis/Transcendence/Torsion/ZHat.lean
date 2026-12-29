@@ -60,7 +60,8 @@ lemma prime_pow_dvd (p : Nat.Primes) (k : ℕ) {x : ZHat} :
   rcases eq_or_ne q p with (rfl | hp)
   · exact h
   · have hunit : IsUnit (p.val : ℤ_[q.val]) := by
-      rw [PadicInt.isUnit_iff, PadicInt.norm_natCast_eq_one_iff, Nat.coprime_primes q.property p.property]
+      rw [PadicInt.isUnit_iff, PadicInt.norm_natCast_eq_one_iff,
+          Nat.coprime_primes q.property p.property]
       exact fun e => hp (Subtype.ext e)
     exact (hunit.pow k).dvd
 
@@ -74,7 +75,7 @@ lemma exists_mod (m : ℕ) (h : m ≠ 0) :
     ∃ f : ZHat →+* ZMod m, ∀ x, f x = 0 → (m : ZHat) ∣ x := by
   induction m using Nat.recOnPrimeCoprime with
   | zero => contradiction
-  | prime_pow p k hp =>
+  | Nat.multiplicity_prime_pow p k hp =>
     let q : Nat.Primes := ⟨p, hp⟩
     have : Fact p.Prime := ⟨hp⟩
     change ∃ f : ZHat →+* ZMod (q.val ^ k), _

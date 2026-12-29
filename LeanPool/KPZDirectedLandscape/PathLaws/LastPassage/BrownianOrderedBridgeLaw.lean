@@ -79,7 +79,7 @@ noncomputable def orderedBrownianBridgeKernel {n : ℕ} (T : ℝ≥0)
     simp only [smul_apply, smul_eq_mul]
     have hm : Measurable (fun y : {y : Fin n → ℝ // StrictMono y} =>
         orderedBridgeRestricted T hT x y.1) :=
-      (measurable_orderedBridgeRestricted T hT x).comp measurable_subtype_coe
+      (measurable_orderedBridgeRestricted T hT x).comp measurable_subtypeVal
     exact ((Measure.measurable_coe MeasurableSet.univ).comp hm).inv.mul
       ((Measure.measurable_coe hs).comp hm)
 
@@ -215,7 +215,7 @@ theorem lintegral_orderedBrownianBridgeKernel {n : ℕ} (T : ℝ≥0)
       MeasurableSet.iInter fun _ => measurableSet_lt (measurable_pi_apply i) (measurable_pi_apply j)
   have hg : Measurable g := (Measure.measurable_lintegral hF).comp
     (orderedBrownianBridgeKernel T hT x).measurable
-  have hG : Measurable G := (MeasurableEmbedding.subtype_coe hC).measurable_extend hg
+  have hG : Measurable G := (MeasurableEmbedding.subtypeVal hC).measurable_extend hg
     measurable_const
   have hp : Measurable p := (Measure.measurable_coe MeasurableSet.univ).comp
     (measurable_orderedBridgeRestricted T hT x)

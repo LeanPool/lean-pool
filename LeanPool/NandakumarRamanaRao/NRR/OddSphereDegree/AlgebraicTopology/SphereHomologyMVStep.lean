@@ -206,8 +206,8 @@ theorem continuous_fFun_band :
                 continuity );
           · fun_prop;
           · exact ne_of_gt <| Real.sqrt_pos.mpr <| eqNormSq_pos n x.2;
-      exact h_cont.tendsto.comp ( continuous_subtype_val.continuousAt.comp (
-        continuous_subtype_val.continuousAt ) )
+      exact h_cont.tendsto.comp ( continuous_subtypeVal.continuousAt.comp (
+        continuous_subtypeVal.continuousAt ) )
 
 /-- The continuous map `band → Sⁿ`. -/
 def bandToSphere : C(↥(sphereBand n), Sphere n) :=
@@ -342,10 +342,10 @@ theorem continuous_bandHomotopy :
   have h_fun : Continuous (fun p : unitInterval × ↥(sphereBand n) => bandHomotopyFun n p) := by
     dsimp [bandHomotopyFun]
     refine Continuous.add ?_ ?_
-    · refine Continuous.smul (continuous_const.sub (continuous_subtype_val.comp continuous_fst)) ?_
+    · refine Continuous.smul (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)) ?_
       exact (sphereToBand n).continuous.comp ((bandToSphere n).continuous.comp continuous_snd)
-        |>.subtype_val.subtype_val
-    · exact (continuous_subtype_val.comp continuous_fst).smul continuous_snd.subtype_val.subtype_val
+        |>.subtype_val.subtypeVal
+    · exact (continuous_subtypeVal.comp continuous_fst).smul continuous_snd.subtype_val.subtypeVal
   have h_inv : Continuous (fun p : unitInterval × ↥(sphereBand n) => ‖bandHomotopyFun n p‖⁻¹) := by
     refine Continuous.inv₀ (Continuous.norm h_fun) ?_
     intro x

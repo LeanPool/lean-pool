@@ -96,9 +96,9 @@ theorem not_normalSpace_deleted_onePoint :
   have hg (a : OmegaOne) : Continuous (g a) :=
     (continuous_const.prodMk continuous_id).subtype_mk _
   have hA : IsClosed {d : D | d.val.1 = ∞} :=
-    isClosed_eq (continuous_fst.comp continuous_subtype_val) continuous_const
+    isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
   have hB : IsClosed {d : D | d.val.2 = ∞} :=
-    isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+    isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
   have hAB : Disjoint {d : D | d.val.1 = ∞} {d : D | d.val.2 = ∞} :=
     disjoint_left.2 fun d h₁ h₂ ↦ d.property (Prod.ext h₁ h₂)
   obtain ⟨U, V, hU, hV, hAU, hBV, hUV⟩ := normal_separation hA hB hAB

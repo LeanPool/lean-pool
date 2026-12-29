@@ -87,20 +87,20 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- A space is *almost discrete* if exactly one of its points is not isolated: some point `p` has
 `{p}` not open, and every other singleton is open. A discrete space is not almost discrete. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class AlmostDiscreteSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Some point is not isolated, and every other point is. -/
   exists_not_isOpen_singleton :
     ∃ p : X, ¬IsOpen ({p} : Set X) ∧ ∀ x, x ≠ p → IsOpen ({x} : Set X)
 
 /-- A space is *hereditarily connected* if every subset of it is preconnected. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class HereditarilyConnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every subset is preconnected. -/
   isPreconnected : ∀ s : Set X, IsPreconnected s
 
 /-- A space is *anticompact* if every compact subset of it is finite. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class AnticompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every compact subset is finite. -/
   finite_of_isCompact : ∀ s : Set X, IsCompact s → s.Finite

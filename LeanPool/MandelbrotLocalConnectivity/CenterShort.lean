@@ -89,7 +89,7 @@ lemma Gr_boettcher {c : ℂ} {Φ : ℂ → ℂ} (h : Boettcher c Φ) {w : ℂ} (
     refine h3.congr fun j => ?_
     rw [norm_pow,
       show (2 : ℝ) ^ j * Real.log ‖w‖ = ((2 ^ j : ℕ) : ℝ) * Real.log ‖w‖ by push_cast; rfl,
-      Real.exp_nat_mul, Real.exp_log (by linarith)]
+      Real.exp_natCast_mul, Real.exp_log (by linarith)]
   have h4 : Tendsto (fun j : ℕ => ‖Φ (w ^ 2 ^ j) / w ^ 2 ^ j‖) atTop (𝓝 1) :=
     by
     have := (h.norm.comp (tendsto_norm_atTop_iff_cobounded.1 hu)).norm
@@ -262,7 +262,7 @@ theorem exists_shortDyn (hU : CuspUniformization) (hU' : _root_.MLC.Cusp.Uniform
     have : Continuous fun d : ℝ => (2 : ℝ) ^ (-d) :=
       continuous_const.rpow continuous_neg fun _ => Or.inl two_ne_zero
     fun_prop
-  · rw [eray, hΦ.step _ (eray_lt ϑ d), eray, ← exp_nat_mul]
+  · rw [eray, hΦ.step _ (eray_lt ϑ d), eray, ← exp_natCast_mul]
     congr 2
     rw [show -(d - 1) = -d + 1 by ring, Real.rpow_add two_pos, Real.rpow_one]; push_cast;
     ring

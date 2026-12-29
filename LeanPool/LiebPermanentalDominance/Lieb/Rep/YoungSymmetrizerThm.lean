@@ -924,7 +924,7 @@ theorem sum_compat_embed (π : Perm (Fin l)) :
   · intro t ht hne
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht
     have hcard : (Finset.univ.filter (Compat cell t.1 t.2)).Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [← Finset.ne_empty_iff_nonempty]
       intro hemp
       apply hne
       rw [hemp]

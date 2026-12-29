@@ -58,7 +58,7 @@ instance [CompactSpace X] (p : X) : CompactSpace (Resolution p) :=
 
 /-- The continuous projection collapsing just the inserted interval. -/
 def projection (p : X) : C(Resolution p, X) :=
-  ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtype_val⟩
+  ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
 
 /-- The sine graph supplies a point over every point of the original space. -/
 def graphPoint (p x : X) : Resolution p :=
@@ -71,7 +71,7 @@ theorem surjective_projection (p : X) : Function.Surjective (projection p) :=
 /-- The inserted interval parametrized by its height. -/
 def fiberEmbedding (p : X) : C(Height, Resolution p) :=
   ⟨fun t ↦ ⟨(p, t.val), t.property, Or.inl rfl⟩,
-    (continuous_const.prodMk continuous_subtype_val).subtype_mk _⟩
+    (continuous_const.prodMk continuous_subtypeVal).subtype_mk _⟩
 
 /-- The height parametrization is injective. -/
 theorem injective_fiberEmbedding (p : X) : Function.Injective (fiberEmbedding p) := by
@@ -132,12 +132,12 @@ def offPointHomeomorph (p : X) :
     apply Subtype.ext
     exact Prod.ext rfl (z.val.property.2.resolve_left z.property).symm
   right_inv _ := rfl
-  continuous_toFun := ((projection p).continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((projection p).continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     have hd : Continuous (fun x : {x : X // x ≠ p} ↦ dist x.val p) :=
-      continuous_subtype_val.dist continuous_const
+      continuous_subtypeVal.dist continuous_const
     have hs : Continuous (fun x : {x : X // x ≠ p} ↦ sin (dist x.val p)⁻¹) :=
       continuous_sin.comp (hd.inv₀ fun x ↦ dist_ne_zero.mpr x.property)
-    exact ((continuous_subtype_val.prodMk hs).subtype_mk _).subtype_mk _
+    exact ((continuous_subtypeVal.prodMk hs).subtype_mk _).subtype_mk _
 
 end TopologyByExample.SineInsertion

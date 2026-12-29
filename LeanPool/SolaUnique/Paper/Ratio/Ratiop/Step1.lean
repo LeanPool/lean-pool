@@ -110,7 +110,7 @@ private theorem construct
         ∫⁻ x in K ∩ {x | ratioS v₁ v₂ cStar x < 2 * N},
           ENNReal.ofReal (ratioGradSum H₁ H₂ x ^ p) := by
     have hs : MeasurableSet {z : ↥Q' × unitInterval | (z.1 : Fin n → ℝ) ∈ K} :=
-      hK.measurableSet.preimage (measurable_subtype_coe.comp measurable_fst)
+      hK.measurableSet.preimage (measurable_subtypeVal.comp measurable_fst)
     unfold π
     rw [Measure.map_apply_of_aemeasurable hG' hs]
     have he : G ⁻¹' {z | (z.1 : Fin n → ℝ) ∈ K} =ᵐ[μ.withDensity w] K := by
@@ -134,7 +134,7 @@ private theorem construct
     constructor
     intro K hK
     let B := (fun z : ↥Q' × unitInterval => (z.1 : Fin n → ℝ)) '' K
-    have hB : IsCompact B := hK.image (continuous_subtype_val.comp continuous_fst)
+    have hB : IsCompact B := hK.image (continuous_subtypeVal.comp continuous_fst)
     obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂
       Q' u₁ u₂ cStar hset B hB (by rintro _ ⟨z, _, rfl⟩; exact z.1.2)
     exact (measure_mono (show K ⊆ {z : ↥Q' × unitInterval | (z.1 : Fin n → ℝ) ∈ B} from
@@ -216,7 +216,7 @@ theorem step1
     have hcompact (K : Set (↥Q' × unitInterval)) (hK : IsCompact K) :
         ∃ M : NNReal, ∀ j, π (s j) K ≤ (M : ℝ≥0∞) := by
       let B := (fun z : ↥Q' × unitInterval => (z.1 : Fin n → ℝ)) '' K
-      have hB : IsCompact B := hK.image (continuous_subtype_val.comp continuous_fst)
+      have hB : IsCompact B := hK.image (continuous_subtypeVal.comp continuous_fst)
       have hq : B ⊆ (Q' : Set (Fin n → ℝ)) := by rintro _ ⟨z, _, rfl⟩; exact z.1.2
       obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂
         Q' u₁ u₂ cStar hset B hB hq

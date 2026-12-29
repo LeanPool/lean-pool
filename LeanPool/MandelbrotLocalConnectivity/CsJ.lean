@@ -90,7 +90,7 @@ theorem cov_GS : IsCoveringMapOn (R.GS o) (CVS F x₀ n)ᶜ := by
         rwa [hC'.closure_eq] at this
       exact hwC ⟨⟨u, h3⟩, h4, Subtype.ext (R.Ψ.injective e)⟩
     have h5 : ∀ᶠ v : ↥(CVS F x₀ n)ᶜ in 𝓝 ⟨w, hw⟩, R.Ψ v ∉ Pw.gp o '' D :=
-      (R.Ψ.continuous.comp continuous_subtype_val).continuousAt.eventually (p := fun v => v ∉
+      (R.Ψ.continuous.comp continuous_subtypeVal).continuousAt.eventually (p := fun v => v ∉
           Pw.gp o '' D) (h1.isOpen_compl.mem_nhds h2)
     filter_upwards [h5] with v hv
     rintro ⟨x, hx, rfl⟩
@@ -240,7 +240,7 @@ theorem fib_le (I : R.Isl o) (w : ℂ) :
     rw [h3]
     have h4 : IsPreconnected ((fun u => (s x u).1) '' Metric.ball w r) :=
       (convex_ball w r).isPreconnected.image _
-        (continuous_subtype_val.comp_continuousOn (hs1 x))
+        (continuous_subtypeVal.comp_continuousOn (hs1 x))
     refine
       h4.subset_connectedComponentIn
         ⟨w, Metric.mem_ball_self hr, congrArg Subtype.val (hs2 x)⟩ ?_ ⟨w', hw', rfl⟩
@@ -279,7 +279,7 @@ lemma ile_isOpen (I : R.Isl o) : IsOpen {x : R.Sg o | x.1 ∈ I.1.2} :=
   have h3 : I.1.2 = connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a I.1.1) R.δ \ R.P)) x.1 :=
     congrArg (fun q : R.Isl o => q.1.2) h2.symm
   obtain ⟨N, hN, hNc, hxN, hNP⟩ := nb_conn R o (isOpen_Sq _ _) (mem_W' h1)
-  filter_upwards [(hN.preimage continuous_subtype_val).mem_nhds hxN] with y hy
+  filter_upwards [(hN.preimage continuous_subtypeVal).mem_nhds hxN] with y hy
   show y.1 ∈ I.1.2
   rw [h3]; exact hNc.subset_connectedComponentIn hxN hNP hy
 

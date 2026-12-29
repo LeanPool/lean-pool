@@ -213,7 +213,7 @@ theorem firstUpcrossing_lt_cap_of_strict_max {A B j x : ℝ}
     chFirstUpcrossing j x hA hB f < j + 1 := by
   let K : Set (Icc A B) := {t | t.1 ∈ Icc j (j + 1)}
   have hc : IsCompact K := isCompact_univ.of_isClosed_subset
-    (isClosed_Icc.preimage continuous_subtype_val) (subset_univ _)
+    (isClosed_Icc.preimage continuous_subtypeVal) (subset_univ _)
   have hn : K.Nonempty := ⟨⟨j, hA, by linarith⟩, by simp [K]⟩
   -- Compactness gives an actual strict exceedance.
   obtain ⟨t, ht, hval, _⟩ := hc.exists_sSup_image_eq_and_ge hn f.continuous.continuousOn

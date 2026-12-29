@@ -86,7 +86,7 @@ private theorem false_of_three_facets (hX : PolytopeSet X) (h4 : finrank ℝ (ve
     {C A B D : Face X} (hC : C.rank = 3) (hA : A.rank = 4) (hB : B.rank = 4) (hD : D.rank = 4)
     (hCA : C ≤ A) (hCB : C ≤ B) (hCD : C ≤ D) (hAB : A ≠ B) (hAD : A ≠ D) (hBD : B ≠ D) :
     False := by
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h4
     exact absurd h4 (by norm_num)
   have htop : (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = 5 := by
@@ -194,7 +194,7 @@ private theorem exists_square_of_pyramid (hY : PolytopeSet X)
     ∃ B : Face (R : Set E), B.rank = 3 ∧ (extremePoints ℝ (B : Set E)).ncard = 4 ∧
       (B : Set E) ⊆ Q := by
   obtain ⟨C, hC, hC4, hCQ⟩ := exists_square_le_pyramid hY hQ hQS
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at hYd
     exact absurd hYd (by norm_num)
   have htop : (⟨X, IsFaceOf.self hY.convex⟩ : Face X).rank = 5 := by

@@ -353,7 +353,7 @@ theorem mating : Mating := by
     obtain ⟨φ, E₀, hφ, hE₀, j1, j2⟩ := sublim (D := fun n => D (q n)) (fun n => (hD _ (q n).2).qc)
         (fun n => (hD _ (q n).2).zero) (fun n => hD1 _ (q n).2)
     have hp : Tendsto (fun n => ((q (φ n) : M) : ℂ)) atTop (𝓝 (y : ℂ)) :=
-        (continuous_subtype_val.tendsto y).comp (hq.comp hφ.tendsto_atTop)
+        (continuous_subtypeVal.tendsto y).comp (hq.comp hφ.tendsto_atTop)
     obtain ⟨a, ha, a1, a2⟩ := lim_aff hy hQL hn hC hG hδ0 hδ (p := fun n => (q (φ n) : ℂ))
         (fun n => (q (φ n)).2) hp (fun n => hD _ (q (φ n)).2) hE₀ j1 j2
     have hai : a⁻¹ ≠ 0 := inv_ne_zero ha

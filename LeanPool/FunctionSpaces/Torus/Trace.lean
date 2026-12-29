@@ -91,7 +91,7 @@ theorem restrictFace_trigMonomial (k : Fin (n + 1) → ℤ) :
     restrictFace n (trigMonomial k) = trigMonomial (Fin.tail k) := by
   ext x'
   simp only [compLinear_apply, face_apply, trigMonomial_apply, mFourier, ContinuousMap.coe_mk,
-    Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, fourier_eval_zero, one_mul, Fin.tail]
+    Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, AddCircle.fourier_eval_zero, one_mul, Fin.tail]
 
 /-- A monomial on a line is a multiple of a one-variable monomial:
 `e_k(t, x') = e_{k'}(x') e_{k_0}(t)`. -/
@@ -217,7 +217,7 @@ theorem compLinear_tailMap_trigMonomial (k : Fin n → ℤ) :
     compLinear (tailMap n) (trigMonomial k) = trigMonomial (Fin.cons 0 k) := by
   ext x
   simp only [compLinear_apply, tailMap_apply, trigMonomial_apply, mFourier, ContinuousMap.coe_mk,
-    Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, fourier_zero, one_mul, Fin.tail]
+    Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, AddCircle.fourier_zero, one_mul, Fin.tail]
 
 /-- A trigonometric polynomial of the face coordinates is one of `𝕋^(n+1)`, of the same
 degree. -/
@@ -229,7 +229,7 @@ theorem compLinear_tailMap_mem_trigPoly {m : ℕ} {b : UnitAddTorus (Fin n) →�
 
 /-- The monomial `e^{2πi j x_0}` at `(u, x')` is `e^{2πi j u}`. -/
 theorem trigMonomial_single_cons (j : ℤ) (u : UnitAddCircle) (x' : UnitAddTorus (Fin n)) :
-    trigMonomial (Pi.single 0 j : Fin (n + 1) → ℤ) (Fin.cons u x') = fourier j u := by
+    trigMonomial (Pi.single 0 j : Fin (n + 1) → ℤ) (Fin.cons u x') = AddCircle.fourier j u := by
   simp only [trigMonomial_apply, mFourier, ContinuousMap.coe_mk, Fin.prod_univ_succ,
     Fin.cons_zero, Fin.cons_succ, Pi.single_eq_same]
   rw [Finset.prod_eq_one fun i _ => by simp [Fin.succ_ne_zero], mul_one]
@@ -246,8 +246,8 @@ theorem star_trigMonomial {d : Type*} [Fintype d] (k : d → ℤ) :
     star (trigMonomial k) = trigMonomial (-k) := by
   ext x
   simp only [BoundedContinuousFunction.star_apply, trigMonomial_apply, mFourier,
-    ContinuousMap.coe_mk, Pi.neg_apply, fourier_neg]
-  rw [show star (∏ i, (fourier (k i)) (x i)) = (starRingEnd ℂ) (∏ i, (fourier (k i)) (x i)) from
+    ContinuousMap.coe_mk, Pi.neg_apply, AddCircle.fourier_neg]
+  rw [show star (∏ i, (AddCircle.fourier (k i)) (x i)) = (starRingEnd ℂ) (∏ i, (AddCircle.fourier (k i)) (x i)) from
     rfl, map_prod]
 
 /-- The conjugate of a trigonometric polynomial of degree `< m` has degree `< m`. -/
@@ -266,7 +266,7 @@ noncomputable def dirichletSum (n m : ℕ) : UnitAddTorus (Fin (n + 1)) →ᵇ �
   ∑ j ∈ Finset.range m, trigMonomial (Pi.single 0 (j : ℤ))
 
 theorem dirichletSum_cons (m : ℕ) (u : UnitAddCircle) (x' : UnitAddTorus (Fin n)) :
-    dirichletSum n m (Fin.cons u x') = ∑ j ∈ Finset.range m, fourier (j : ℤ) u := by
+    dirichletSum n m (Fin.cons u x') = ∑ j ∈ Finset.range m, AddCircle.fourier (j : ℤ) u := by
   simp only [dirichletSum, FunLike.coe_sum, Finset.sum_apply,
     trigMonomial_single_cons]
 
@@ -344,7 +344,7 @@ theorem fejerFace_cons_zero {m : ℕ} (hm : 1 ≤ m) (x' : UnitAddTorus (Fin n))
     fejerFace n m (Fin.cons 0 x') = 1 := by
   have hm' : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.one_le_iff_ne_zero.1 hm)
   rw [fejerFace_apply, dirichletSum_cons]
-  simp only [fourier_eval_zero, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one,
+  simp only [AddCircle.fourier_eval_zero, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one,
     Complex.norm_natCast]
   push_cast
   field_simp
@@ -473,7 +473,8 @@ theorem traceOnApprox_apply (a : UnitAddTorus (Fin (n + 1)) →ᵇ ℂ)
       ⟨toLpR p (Fin (n + 1)) a, h⟩ =
         LinearEquiv.ofInjective (toLpR p (Fin (n + 1))) (toLpR_injective p _) a :=
     Subtype.ext (by rw [LinearEquiv.ofInjective_apply]; rfl)
-  simp only [traceOnApprox, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, he,
+  simp only [traceOnApprox, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
+      he,
     LinearEquiv.symm_apply_apply, LinearMap.restrictScalars_apply]
 
 /-- The constant `(2⌈p/2⌉)^(1/p)` of the trace inequality. -/

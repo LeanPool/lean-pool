@@ -225,7 +225,7 @@ theorem exists_measurable_continuousMap_version
     have heq : (fun ω => Z ω u) = N.piecewise (fun _ => 0) (X u) := by
       funext ω
       by_cases hω : ω ∈ N
-      · simp only [Z, dite_eq_left hω, ContinuousMap.zero_apply, Set.piecewise, ite_eq_left hω]
+      · simp only [Z, dite_eq_left hω, zero_apply, Set.piecewise, ite_eq_left hω]
       · simp only [Z, dite_eq_right hω, ContinuousMap.coe_mk, Set.piecewise, ite_eq_right hω]
     rw [heq]
     exact Measurable.piecewise hmN measurable_const (hm u)
@@ -444,7 +444,7 @@ theorem exists_continuousBrownianIntegral_provider
       filter_upwards [hZF n u, hZF m u,
         Lp.coeFn_sub (brownianIntegralL2 hB i u (F n)) (brownianIntegralL2 hB i u (F m))]
         with ω hn hm hsub
-      simp only [Pi.sub_apply, ContinuousMap.sub_apply] at *
+      simp only [Pi.sub_apply, sub_apply] at *
       rw [hsub, hn, hm]
     obtain ⟨hmem, hnorm⟩ := brownianIntegralPath_memLp hB i (F n - F m)
       (Z n - Z m) ((hmZ n).sub (hmZ m)) hdiff

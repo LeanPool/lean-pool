@@ -439,7 +439,7 @@ theorem airy_seam_unit_cell_tail
   let Z (w : C(ℝ, ℝ) × C(ℝ, ℝ)) : C(Set.Icc (0 : ℝ) 1, ℝ) :=
     ⟨fun u => C w ((j : ℝ) + u) / a, by
       have h₁ : Continuous fun u : Set.Icc (0 : ℝ) 1 => (j : ℝ) + (u : ℝ) :=
-        continuous_const.add continuous_subtype_val
+        continuous_const.add continuous_subtypeVal
       have h₂ : Continuous fun u : Set.Icc (0 : ℝ) 1 =>
           a ^ 2 * ((j : ℝ) + (u : ℝ)) / b ^ 2 :=
         (continuous_const.mul h₁).div_const _

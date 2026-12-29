@@ -236,7 +236,7 @@ theorem brownianChamberDoobKernel_one_lintegral {n : ℕ} (a : BrownianChamber n
       (Matrix.vandermonde y).det) / (Matrix.vandermonde a.1).det)
   let F : (Fin n → ℝ) → ℝ≥0∞ := Function.extend Subtype.val f (fun _ => 0)
   have hF : Measurable F :=
-    (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).measurable_extend
+    (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).measurable_extend
       hf measurable_const
   have hFeq (x : BrownianChamber n) : F x.1 = f x :=
     Subtype.val_injective.extend_apply f (fun _ => 0) x
@@ -248,7 +248,7 @@ theorem brownianChamberDoobKernel_one_lintegral {n : ℕ} (a : BrownianChamber n
     · simp_rw [Matrix.det_vandermonde]
       fun_prop
   -- Push the test to ambient coordinates and expand the density.
-  have hmap := (MeasurableEmbedding.subtype_coe
+  have hmap := (MeasurableEmbedding.subtypeVal
     (measurableSet_brownian_chamber n)).lintegral_map
       (μ := brownianChamberDoobKernel 1 a) F
   rw [brownianChamberDoobKernel_map 1 (by norm_num) a] at hmap

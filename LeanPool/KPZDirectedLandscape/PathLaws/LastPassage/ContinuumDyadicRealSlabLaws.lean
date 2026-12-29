@@ -40,8 +40,8 @@ theorem continuous_continuumLandscapeSlab_endpoints (g : C(X, ℝ)) :
   fin_cases j
   · exact continuous_fst.comp continuous_snd
   · exact continuous_snd.comp continuous_snd
-  · exact continuous_fst.comp (continuous_subtype_val.comp continuous_fst)
-  · exact continuous_snd.comp (continuous_subtype_val.comp continuous_fst)
+  · exact continuous_fst.comp (continuous_subtypeVal.comp continuous_fst)
+  · exact continuous_snd.comp (continuous_subtypeVal.comp continuous_fst)
 
 /-- Scaling a fixed spatial sheet varies continuously with positive duration.
 This compact-open continuity argument supplies a detail in the real-time
@@ -54,7 +54,7 @@ theorem continuous_continuumLandscapeScaleSheet_duration (f : C(ℝ × ℝ, ℝ)
     q.1.1 ^ ((1 : ℝ) / 3) * f
       (q.2.1 * q.1.1 ^ (-(2 : ℝ) / 3), q.2.2 * q.1.1 ^ (-(2 : ℝ) / 3)))
   have hd : Continuous (fun q : {d : ℝ // 0 < d} × (ℝ × ℝ) => q.1.1) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hp (r : ℝ) : Continuous (fun q : {d : ℝ // 0 < d} × (ℝ × ℝ) => q.1.1 ^ r) :=
     hd.rpow_const (fun q => Or.inl (ne_of_gt q.1.2))
   exact (hp _).mul (f.continuous.comp
@@ -281,8 +281,8 @@ theorem continuumLandscapeSlab_map_of_dyadicLaw (σ : ProbabilityMeasure Sheet)
     ⟨r.1.2 - r.1.1, sub_pos.mpr r.2⟩
   have hc : Continuous duration := by
     apply Continuous.subtype_mk
-    exact (continuous_snd.comp continuous_subtype_val).sub
-      (continuous_fst.comp continuous_subtype_val)
+    exact (continuous_snd.comp continuous_subtypeVal).sub
+      (continuous_fst.comp continuous_subtypeVal)
   let Q : ProbabilityMeasure C(X, ℝ) := P.map G
   let A (n : ℕ) : ProbabilityMeasure Sheet :=
     Q.map (continuumLandscapeSlab (p n).1.1 (p n).1.2 (p n).2)

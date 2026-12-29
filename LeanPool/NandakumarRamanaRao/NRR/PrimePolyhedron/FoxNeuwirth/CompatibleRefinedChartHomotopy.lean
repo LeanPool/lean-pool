@@ -51,12 +51,12 @@ variable {p : Nat}
 /-- The project simplex presentation maps continuously to the topological simplex. -/
 theorem continuous_toDelta {d : Nat} :
     Continuous (StandardSimplex.toDelta (d := d)) :=
-  Continuous.subtype_mk continuous_subtype_val _
+  Continuous.subtype_mk continuous_subtypeVal _
 
 /-- The topological simplex maps continuously to the project simplex presentation. -/
 theorem continuous_ofDelta {d : Nat} :
     Continuous (StandardSimplex.ofDelta (d := d)) :=
-  Continuous.subtype_mk continuous_subtype_val _
+  Continuous.subtype_mk continuous_subtypeVal _
 
 /-- A prime-compatible zero-free map written in every refined top-simplex chart. -/
 structure ChartMap (hp : Nat.Prime p) (N : Nat) where
@@ -186,7 +186,7 @@ noncomputable def baseOriginalPLMap
     apply continuous_pi
     intro c
     exact continuous_finsetSum _ (fun i _ =>
-      ((continuous_apply i).comp continuous_subtype_val).mul continuous_const)
+      ((continuous_apply i).comp continuous_subtypeVal).mul continuous_const)
   decorated_compatible := by
     intro g h q r w v hchart
     exact RefinedChartCarrierEquivariant.decorated_value_eq_of_decorated_chart_eq
@@ -257,7 +257,7 @@ noncomputable def symm
     exact (J.continuous_value q).comp
       (continuous_fst.prodMk
         (Continuous.subtype_mk
-          (continuous_const.sub (continuous_subtype_val.comp continuous_snd)) _))
+          (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)) _))
   value_zero := by intro q w; simpa using J.value_one q w
   value_one := by intro q w; simpa using J.value_zero q w
   decorated_compatible := by
@@ -280,13 +280,13 @@ noncomputable def trans
     · exact (J01.continuous_value q).comp
         (continuous_fst.prodMk
           (continuous_clampUnit.comp
-            (continuous_const.mul (continuous_subtype_val.comp continuous_snd))))
+            (continuous_const.mul (continuous_subtypeVal.comp continuous_snd))))
     · exact (J12.continuous_value q).comp
         (continuous_fst.prodMk
           (continuous_clampUnit.comp
             ((continuous_const.mul
-              (continuous_subtype_val.comp continuous_snd)).sub continuous_const)))
-    · exact continuous_subtype_val.comp continuous_snd
+              (continuous_subtypeVal.comp continuous_snd)).sub continuous_const)))
+    · exact continuous_subtypeVal.comp continuous_snd
     · exact continuous_const
     · intro z hz
       have h2 : (2 : Real) * z.2.1 = 1 := by rw [hz]; norm_num
@@ -365,10 +365,10 @@ noncomputable def originalPLToGlobal
           (StandardSimplex.toDelta w))
   continuous_value := by
     intro q
-    exact ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
+    exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).smul
         (((originalPLMap hp A.toRegularApproximation k).continuous_value q).comp
           continuous_fst)).add
-      ((continuous_subtype_val.comp continuous_snd).smul
+      ((continuous_subtypeVal.comp continuous_snd).smul
         (((F.map.continuous.comp
           ((chart hp (A.toRegularApproximation.level + k) q).continuous.comp
             continuous_toDelta))).comp continuous_fst))

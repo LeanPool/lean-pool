@@ -221,19 +221,19 @@ private theorem eventually_secondCompact_mass_sixth_integrable_le
 private theorem exp_truncated_tail_identity (a R : ℝ) :
     Real.exp (a * R ^ 2 / 96) ^ 3 * Real.exp (-a * R ^ 2 / 16) =
       Real.exp (-a * R ^ 2 / 32) := by
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
   congr 1
   ring
 
 private theorem exp_truncated_moment_identity (a R : ℝ) :
     (Real.exp (a * R ^ 2 / 96))⁻¹ ^ 2 = Real.exp (-a * R ^ 2 / 48) := by
-  rw [inv_pow, ← Real.exp_nat_mul, ← Real.exp_neg]
+  rw [inv_pow, ← Real.exp_natCast_mul, ← Real.exp_neg]
   congr 1
   ring
 
 private theorem exp_gaussian_square_identity (c R : ℝ) :
     Real.exp (-c * (R / 2) ^ 2) ^ 2 = Real.exp (-c * R ^ 2 / 2) := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   ring
 

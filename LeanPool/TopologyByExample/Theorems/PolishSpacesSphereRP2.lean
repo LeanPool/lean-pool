@@ -86,7 +86,7 @@ private theorem finiteDimensional_of_finite_open_closed_cover {X : Type*} [Topol
     have hcovF : (⋃ i : Fin m, (Subtype.val ⁻¹' U i : Set (F k))) = univ := by
       rw [← preimage_iUnion, hUcov, preimage_univ]
     obtain ⟨V', hV'o, hV'U, hV'cov, hV'ord⟩ := hnN k m (fun i ↦ Subtype.val ⁻¹' U i)
-      (fun i ↦ (hUo i).preimage continuous_subtype_val) hcovF
+      (fun i ↦ (hUo i).preimage continuous_subtypeVal) hcovF
     choose W hWo hWpre using fun i ↦ isOpen_induced_iff.1 (hV'o i)
     let G : Fin m → Set X := fun i ↦ W i ∩ O k ∩ U i
     refine ⟨G, fun i ↦ ((hWo i).inter (hOo k)).inter (hUo i),
@@ -271,7 +271,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
   let q₀ : ℝ × ℝ := e ⟨x, hxW⟩
   let U' : Set (ℝ × ℝ) := e.symm ⁻¹' (Subtype.val ⁻¹' (U ∩ W))
   have hU'o : IsOpen U' :=
-    ((hUo.inter hWo).preimage continuous_subtype_val).preimage e.symm.continuous
+    ((hUo.inter hWo).preimage continuous_subtypeVal).preimage e.symm.continuous
   have hq₀U' : q₀ ∈ U' := by
     change (e.symm (e ⟨x, hxW⟩)).val ∈ U ∩ W
     simpa using ⟨hxU, hxW⟩
@@ -281,7 +281,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
   have hclball : Metric.closedBall q₀ r ⊆ U' :=
     (Metric.closedBall_subset_ball (half_lt_self hr₀)).trans hball₀
   let V : Set X := Subtype.val '' (e.symm '' Metric.ball q₀ (r / 2))
-  have hVo : IsOpen V := hWo.isOpenMap_subtype_val _ (e.symm.isOpenMap _ Metric.isOpen_ball)
+  have hVo : IsOpen V := hWo.isOpenMap_subtypeVal _ (e.symm.isOpenMap _ Metric.isOpen_ball)
   have hxV : x ∈ V := ⟨⟨x, hxW⟩, ⟨q₀, Metric.mem_ball_self (half_pos hr), by simp [q₀]⟩, rfl⟩
   have hVU : V ⊆ U := by
     rintro z ⟨w, ⟨q, hq, rfl⟩, rfl⟩
@@ -296,7 +296,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
     hb.injective (by simpa using (hb_fix p hp).symm)
   let K : Set X := Subtype.val '' (e.symm '' Metric.closedBall q₀ r)
   have hKc : IsClosed K :=
-    (((isCompact_closedBall q₀ r).image e.symm.continuous).image continuous_subtype_val).isClosed
+    (((isCompact_closedBall q₀ r).image e.symm.continuous).image continuous_subtypeVal).isClosed
   have hKW : K ⊆ W := by
     rintro z ⟨u, _, rfl⟩
     exact u.property
@@ -321,13 +321,13 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
     · simp [bwd, hzW]
   have hfwd_contW : ContinuousOn fwd W := by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp
+    refine (continuous_subtypeVal.comp
       (e.symm.continuous.comp (hb.continuous.comp e.continuous))).congr fun z ↦ ?_
     change (e.symm (hb (e z))).val = fwd z.val
     simp [fwd, z.property]
   have hbwd_contW : ContinuousOn bwd W := by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp
+    refine (continuous_subtypeVal.comp
       (e.symm.continuous.comp (hb.symm.continuous.comp e.continuous))).congr fun z ↦ ?_
     change (e.symm (hb.symm (e z))).val = bwd z.val
     simp [bwd, z.property]
@@ -404,7 +404,7 @@ private lemma separatesPoints_smoothRestrictionSubalgebra :
     exact hne (PiLp.ext hall)
   obtain ⟨i, hi⟩ := hcoord
   let g : C(S², ℝ) :=
-    ⟨fun z : S² ↦ (z : E₃) i, (EuclideanSpace.proj i).continuous.comp continuous_subtype_val⟩
+    ⟨fun z : S² ↦ (z : E₃) i, (EuclideanSpace.proj i).continuous.comp continuous_subtypeVal⟩
   have hproj_cd : ContDiff ℝ 1 (fun z : E₃ ↦ z i) :=
     (EuclideanSpace.proj i : E₃ →L[ℝ] ℝ).contDiff
   refine ⟨g, ⟨g, ⟨fun z : E₃ ↦ z i, hproj_cd, fun _ ↦ rfl⟩, rfl⟩, hi⟩
@@ -1032,8 +1032,8 @@ private def sphereReflection {d : E₃} (hd : d ≠ 0) : S² ≃ₜ S² where
     rw [mem_sphere_zero_iff_norm, householder_norm hd, norm_eq_of_mem_sphere z]⟩
   left_inv z := Subtype.ext (householder_invol hd z.val)
   right_inv z := Subtype.ext (householder_invol hd z.val)
-  continuous_toFun := ((householder_continuous d).comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := ((householder_continuous d).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((householder_continuous d).comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := ((householder_continuous d).comp continuous_subtypeVal).subtype_mk _
 
 /-- The two-sphere `S²` is bihomogeneous. -/
 theorem sphere_bihomogeneous : BihomogeneousSpace S² := by
@@ -1058,12 +1058,12 @@ private def sphereAntipodal : S² ≃ₜ S² where
   invFun x := ⟨-(x : E₃), by rw [mem_sphere_zero_iff_norm, norm_neg, norm_eq_of_mem_sphere x]⟩
   left_inv x := Subtype.ext (neg_neg _)
   right_inv x := Subtype.ext (neg_neg _)
-  continuous_toFun := continuous_subtype_val.neg.subtype_mk
+  continuous_toFun := continuous_subtypeVal.neg.subtype_mk
     (fun x ↦ by
       rw [mem_sphere_zero_iff_norm]
       change ‖-(x : E₃)‖ = 1
       rw [norm_neg, norm_eq_of_mem_sphere x])
-  continuous_invFun := continuous_subtype_val.neg.subtype_mk
+  continuous_invFun := continuous_subtypeVal.neg.subtype_mk
     (fun x ↦ by
       rw [mem_sphere_zero_iff_norm]
       change ‖-(x : E₃)‖ = 1
@@ -1106,7 +1106,7 @@ private def rp2Reflection {d : E₃} (hd : d ≠ 0) : RealProjectivePlane ≃ₜ
   have hf_cont : Continuous f := by
     refine Projectivization.continuous_iff.2 ?_
     exact Projectivization.continuous_mk
-      ((householder_continuous d).comp continuous_subtype_val)
+      ((householder_continuous d).comp continuous_subtypeVal)
       (fun v ↦ hne v.val v.property)
   have hf_invol : ∀ p : RealProjectivePlane, f (f p) = p := by
     intro p
@@ -1175,9 +1175,9 @@ theorem sphere_not_admitsTopologicalGroupStructure : ¬AdmitsTopologicalGroupStr
   let O : Set (S² × S²) := {p | ‖((p.1 * p.2 : S²) : E₃) - (p.2 : E₃)‖ < 1}
   have hOo : IsOpen O := by
     have h1 : Continuous (fun p : S² × S² ↦ ((p.1 * p.2 : S²) : E₃)) :=
-      continuous_subtype_val.comp continuous_mul
+      continuous_subtypeVal.comp continuous_mul
     have h2 : Continuous (fun p : S² × S² ↦ (p.2 : E₃)) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     exact isOpen_lt (h1.sub h2).norm continuous_const
   have h1O : {(1 : S²)} ×ˢ (univ : Set S²) ⊆ O := by
     rintro ⟨a, x⟩ ⟨ha, _⟩
@@ -1206,10 +1206,10 @@ theorem sphere_not_admitsTopologicalGroupStructure : ¬AdmitsTopologicalGroupStr
     fun x ↦ ((a * x : S²) : E₃) - inner ℝ ((a * x : S²) : E₃) (x : E₃) • (x : E₃)
   have hv_cont : Continuous v := by
     have hax : Continuous (fun x : S² ↦ ((a * x : S²) : E₃)) :=
-      continuous_subtype_val.comp (continuous_mul.comp (continuous_const.prodMk continuous_id))
+      continuous_subtypeVal.comp (continuous_mul.comp (continuous_const.prodMk continuous_id))
     have hin : Continuous (fun x : S² ↦ inner ℝ ((a * x : S²) : E₃) (x : E₃)) :=
-      hax.inner continuous_subtype_val
-    exact hax.sub (hin.smul continuous_subtype_val)
+      hax.inner continuous_subtypeVal
+    exact hax.sub (hin.smul continuous_subtypeVal)
   have hv_tan : ∀ x : S², inner ℝ (v x) (x : E₃) = 0 := fun x ↦ by
     dsimp [v]
     rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
@@ -1264,7 +1264,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
     let Y : (Fin 3 → unitInterval) → (Fin 3 → ℝ) := fun q i ↦ 2 * (q i : ℝ) - 1
     have hY_cont : Continuous Y :=
       continuous_pi fun i ↦
-        (continuous_const.mul (continuous_subtype_val.comp (continuous_apply i))).sub
+        (continuous_const.mul (continuous_subtypeVal.comp (continuous_apply i))).sub
           continuous_const
     rw [continuous_iff_continuousAt]
     intro q
@@ -1363,7 +1363,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
     rw [hs0, norm_zero] at hn
     norm_num at hn
   have hinfNorm_cont : Continuous infNorm :=
-    (continuous_pi fun i ↦ (EuclideanSpace.proj i).continuous.comp continuous_subtype_val).norm
+    (continuous_pi fun i ↦ (EuclideanSpace.proj i).continuous.comp continuous_subtypeVal).norm
   let φ : S² → (Fin 3 → unitInterval) := fun s i ↦
     ⟨(1 - (s : E₃) i / infNorm s) / 2, by
       have hle : |(s : E₃) i| ≤ infNorm s := by
@@ -1377,7 +1377,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
       exact ⟨by linarith, by linarith⟩⟩
   have hφ_cont : Continuous φ :=
     continuous_pi fun i ↦ Continuous.subtype_mk
-      ((continuous_const.sub (((EuclideanSpace.proj i).continuous.comp continuous_subtype_val).div
+      ((continuous_const.sub (((EuclideanSpace.proj i).continuous.comp continuous_subtypeVal).div
         hinfNorm_cont fun s ↦ (hinfNorm_pos s).ne')).div_const 2) _
   obtain ⟨q, hq⟩ := (fixedPointProperty_fin_unitInterval 3).out (φ ∘ r) (hφ_cont.comp hr_cont)
   let y : Fin 3 → ℝ := fun i ↦ 2 * (q i : ℝ) - 1
@@ -1479,7 +1479,7 @@ theorem sphere_countableDenseHomogeneous : CountableDenseHomogeneousSpace S² :=
       | infty => exact (hpre_ne z hval).elim
       | coe q => rfl
     exact OnePoint.isOpenEmbedding_coe.isInducing.continuous_iff.2
-      (hcomp.symm ▸ e.symm.continuous.comp (h.symm.continuous.comp continuous_subtype_val))
+      (hcomp.symm ▸ e.symm.continuous.comp (h.symm.continuous.comp continuous_subtypeVal))
   let eW : W ≃ₜ (ℝ × ℝ) :=
     { toFun := g
       invFun := f
@@ -1539,7 +1539,7 @@ theorem sphere_finiteDimensional : FiniteDimensionalSpace S² := by
       | coe q => rfl
     have hemb_cont : Continuous emb :=
       OnePoint.isOpenEmbedding_coe.isInducing.continuous_iff.2
-        (hemb_comp.symm ▸ e.symm.continuous.comp continuous_subtype_val)
+        (hemb_comp.symm ▸ e.symm.continuous.comp continuous_subtypeVal)
     have hemb_inj : Injective emb := fun x y hxy ↦ by
       have := congrArg OnePoint.some hxy
       change (OnePoint.some ∘ emb) x = (OnePoint.some ∘ emb) y at this
@@ -1569,9 +1569,9 @@ theorem sphere_finiteDimensional : FiniteDimensionalSpace S² := by
         left_inv := fun x ↦ Subtype.ext (sphereAntipodal_invol x.val)
         right_inv := fun x ↦ Subtype.ext (sphereAntipodal_invol x.val)
         continuous_toFun :=
-          (sphereAntipodal.continuous.comp continuous_subtype_val).subtype_mk hmap01
+          (sphereAntipodal.continuous.comp continuous_subtypeVal).subtype_mk hmap01
         continuous_invFun :=
-          (sphereAntipodal.continuous.comp continuous_subtype_val).subtype_mk hmap10 }
+          (sphereAntipodal.continuous.comp continuous_subtypeVal).subtype_mk hmap10 }
     exact (TopologyByExample.Homeomorph.finiteDimensionalSpace_iff e01).1 hF0_dim
   refine finiteDimensional_of_finite_open_closed_cover O F hOo hOF hOcov fun k ↦ ?_
   fin_cases k
@@ -1711,7 +1711,7 @@ private def rp2ChartHomeomorph (i : Fin 3) : rp2ChartDomain i ≃ₜ (ℝ × ℝ
     have hpi : ∀ j : Fin 3,
         Continuous (fun p : rp2ChartDomain i ↦ RealProjectivePlane.proj p.val i j) :=
       fun j ↦ (continuous_apply j).comp ((continuous_apply i).comp
-        (RealProjectivePlane.continuous_proj.comp continuous_subtype_val))
+        (RealProjectivePlane.continuous_proj.comp continuous_subtypeVal))
     have hne : ∀ p : rp2ChartDomain i, RealProjectivePlane.proj p.val i i ≠ 0 :=
       fun p ↦ (p.property : 0 < RealProjectivePlane.proj p.val i i).ne'
     exact ((hpi (otherCoord1 i)).div (hpi i) hne).prodMk ((hpi (otherCoord2 i)).div (hpi i) hne)
@@ -1942,7 +1942,7 @@ private theorem exists_continuous_homotopy_lift {K : Type*} [MetricSpace K] [Com
       have hpair : Continuous (fun x : K ↦ projApply (H (gridT (k + 1), x)) (g k x).val) :=
         continuous_projApply.comp
           ((hH.comp (continuous_const.prodMk continuous_id)).prodMk
-            (continuous_subtype_val.comp ih.1))
+            (continuous_subtypeVal.comp ih.1))
       have hnorm : Continuous (fun x : K ↦ ‖projApply (H (gridT (k + 1), x)) (g k x).val‖⁻¹ •
           projApply (H (gridT (k + 1), x)) (g k x).val) :=
         (hpair.norm.inv₀ fun x ↦ norm_ne_zero_iff.2 (hne x)).smul hpair
@@ -2033,8 +2033,8 @@ private theorem exists_continuous_homotopy_lift {K : Type*} [MetricSpace K] [Com
   let S (k : Fin N) : Set (unitInterval × K) :=
     {p | (k.val : ℝ) / (N : ℝ) ≤ (p.1 : ℝ) ∧ (p.1 : ℝ) ≤ ((k.val : ℝ) + 1) / (N : ℝ)}
   have hS_closed : ∀ k : Fin N, IsClosed (S k) := fun k ↦
-    (isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst)).inter
-      (isClosed_le (continuous_subtype_val.comp continuous_fst) continuous_const)
+    (isClosed_le continuous_const (continuous_subtypeVal.comp continuous_fst)).inter
+      (isClosed_le (continuous_subtypeVal.comp continuous_fst) continuous_const)
   have hS_contOn : ∀ k : Fin N, ContinuousOn Hlift (S k) := fun k ↦ by
     have hne : ∀ p ∈ S k, projApply (H p) (g k.val p.2).val ≠ 0 := fun p hp ↦ by
       refine projApply_ne_zero_of_proj_close ?_
@@ -2042,7 +2042,7 @@ private theorem exists_continuous_homotopy_lift {K : Type*} [MetricSpace K] [Com
       exact hgridT_close k.val p.1 hp.1 hp.2 p.2
     have hpair : Continuous (fun p : unitInterval × K ↦ projApply (H p) (g k.val p.2).val) :=
       continuous_projApply.comp
-        (hH.prodMk (continuous_subtype_val.comp ((hg_props k.val).1.comp continuous_snd)))
+        (hH.prodMk (continuous_subtypeVal.comp ((hg_props k.val).1.comp continuous_snd)))
     have hnormOn : ContinuousOn
         (fun p : unitInterval × K ↦
           ‖projApply (H p) (g k.val p.2).val‖⁻¹ • projApply (H p) (g k.val p.2).val) (S k) :=
@@ -2094,12 +2094,12 @@ private lemma continuous_hemiMap (sgn : ℝ) (hsgn : sgn ^ 2 = 1) :
   refine Continuous.subtype_mk
     ((PiLp.continuous_toLp 2 (fun _ : Fin 3 ↦ ℝ)).comp (continuous_pi fun i ↦ ?_)) _
   fin_cases i
-  · exact (EuclideanSpace.proj 0).continuous.comp continuous_subtype_val
-  · exact (EuclideanSpace.proj 1).continuous.comp continuous_subtype_val
+  · exact (EuclideanSpace.proj 0).continuous.comp continuous_subtypeVal
+  · exact (EuclideanSpace.proj 1).continuous.comp continuous_subtypeVal
   · exact continuous_const.mul (Real.continuous_sqrt.comp
       ((continuous_const.sub
-        (((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).pow 2)).sub
-        (((EuclideanSpace.proj 1).continuous.comp continuous_subtype_val).pow 2)))
+        (((EuclideanSpace.proj 0).continuous.comp continuous_subtypeVal).pow 2)).sub
+        (((EuclideanSpace.proj 1).continuous.comp continuous_subtypeVal).pow 2)))
 
 /-- Projection of a point of `S²` onto the Euclidean closed unit disk `D²`. -/
 private def sphereProjDisk (x : S²) : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
@@ -2118,8 +2118,8 @@ private lemma continuous_sphereProjDisk : Continuous sphereProjDisk := by
   refine Continuous.subtype_mk
     ((PiLp.continuous_toLp 2 (fun _ : Fin 2 ↦ ℝ)).comp (continuous_pi fun i ↦ ?_)) _
   fin_cases i
-  · exact (EuclideanSpace.proj 0).continuous.comp continuous_subtype_val
-  · exact (EuclideanSpace.proj 1).continuous.comp continuous_subtype_val
+  · exact (EuclideanSpace.proj 0).continuous.comp continuous_subtypeVal
+  · exact (EuclideanSpace.proj 1).continuous.comp continuous_subtypeVal
 
 private lemma hemiMap_pos_sphereProjDisk {x : S²} (hx : 0 ≤ (x : E₃) 2) :
     hemiMap 1 (by norm_num) (sphereProjDisk x) = x := by
@@ -2171,8 +2171,8 @@ theorem exists_continuous_lift_ofSphere (g : S² → RealProjectivePlane) (hg : 
         simpa [dist_zero_right] using Metric.mem_closedBall.1 p.2.property
       nlinarith [p.1.property.1, p.1.property.2, norm_nonneg p.2.val]⟩
     have hscale_cont : Continuous scale :=
-      ((continuous_subtype_val.comp continuous_fst).smul
-        (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+      ((continuous_subtypeVal.comp continuous_fst).smul
+        (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
     let z0 : D := ⟨0, Metric.mem_closedBall_self zero_le_one⟩
     obtain ⟨q₀, hq₀⟩ := RealProjectivePlane.surjective_ofSphere (g (hemiMap sgn hsgn z0))
     obtain ⟨Hlift, hHlift_cont, hHlift_lift, _⟩ := exists_continuous_homotopy_lift
@@ -2209,8 +2209,8 @@ theorem exists_continuous_lift_ofSphere (g : S² → RealProjectivePlane) (hg : 
     refine Continuous.subtype_mk
       ((PiLp.continuous_toLp 2 (fun _ : Fin 3 ↦ ℝ)).comp (continuous_pi fun i ↦ ?_)) _
     fin_cases i
-    · exact Complex.continuous_re.comp continuous_subtype_val
-    · exact Complex.continuous_im.comp continuous_subtype_val
+    · exact Complex.continuous_re.comp continuous_subtypeVal
+    · exact Complex.continuous_im.comp continuous_subtypeVal
     · exact continuous_const
   let EqSet : Set S² := {x : S² | (x : E₃) 2 = 0}
   have hEq_range : EqSet = range eqMap := by
@@ -2300,9 +2300,9 @@ theorem exists_continuous_lift_ofSphere (g : S² → RealProjectivePlane) (hg : 
     let Hpos : Set S² := {x : S² | 0 ≤ (x : E₃) 2}
     let Hneg : Set S² := {x : S² | (x : E₃) 2 ≤ 0}
     have hHpos_c : IsClosed Hpos :=
-      isClosed_le continuous_const ((EuclideanSpace.proj 2).continuous.comp continuous_subtype_val)
+      isClosed_le continuous_const ((EuclideanSpace.proj 2).continuous.comp continuous_subtypeVal)
     have hHneg_c : IsClosed Hneg :=
-      isClosed_le ((EuclideanSpace.proj 2).continuous.comp continuous_subtype_val) continuous_const
+      isClosed_le ((EuclideanSpace.proj 2).continuous.comp continuous_subtypeVal) continuous_const
     rw [continuous_iff_isClosed]
     intro C hCc
     have heq : glift ⁻¹' C = (Hpos ∩ gPos ⁻¹' C) ∪ (Hneg ∩ gNeg' ⁻¹' C) := by
@@ -2339,10 +2339,10 @@ theorem realProjectivePlane_fixedPointProperty : FixedPointProperty RealProjecti
       (hf.comp RealProjectivePlane.continuous_ofSphere)
   let v : S² → E₃ := fun x ↦ (glift x : E₃) - inner ℝ (glift x : E₃) (x : E₃) • (x : E₃)
   have hv_cont : Continuous v := by
-    have hgl : Continuous (fun x : S² ↦ (glift x : E₃)) := continuous_subtype_val.comp hglift_cont
+    have hgl : Continuous (fun x : S² ↦ (glift x : E₃)) := continuous_subtypeVal.comp hglift_cont
     have hin : Continuous (fun x : S² ↦ inner ℝ (glift x : E₃) (x : E₃)) :=
-      hgl.inner continuous_subtype_val
-    exact hgl.sub (hin.smul continuous_subtype_val)
+      hgl.inner continuous_subtypeVal
+    exact hgl.sub (hin.smul continuous_subtypeVal)
   have hv_tan : ∀ x : S², inner ℝ (v x) (x : E₃) = 0 := fun x ↦ by
     dsimp [v]
     rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
@@ -2440,9 +2440,9 @@ theorem realProjectivePlane_not_dimAtMostOne : ¬DimAtMostOneSpace RealProjectiv
   let f : unitInterval × unitInterval → RealProjectivePlane := fun q ↦
     ((rp2ChartHomeomorph 0).symm ((q.1 : ℝ), (q.2 : ℝ))).val
   have hf_cont : Continuous f :=
-    continuous_subtype_val.comp ((rp2ChartHomeomorph 0).symm.continuous.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd)))
+    continuous_subtypeVal.comp ((rp2ChartHomeomorph 0).symm.continuous.comp
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd)))
   have hf_inj : Injective f := fun q₁ q₂ h ↦ by
     have h1 : ((q₁.1 : ℝ), (q₁.2 : ℝ)) = ((q₂.1 : ℝ), (q₂.2 : ℝ)) :=
       (rp2ChartHomeomorph 0).symm.injective (Subtype.ext h)
@@ -2479,7 +2479,7 @@ theorem realProjectivePlane_finiteDimensional : FiniteDimensionalSpace RealProje
     linarith [show (1 / 4 : ℝ) ≤ RealProjectivePlane.proj p.val i i from p.property]
   let emb : F i → (ℝ × ℝ) := fun p ↦ rp2ChartHomeomorph i ⟨p.val, hFsub p⟩
   have hemb_cont : Continuous emb :=
-    (rp2ChartHomeomorph i).continuous.comp (continuous_subtype_val.subtype_mk hFsub)
+    (rp2ChartHomeomorph i).continuous.comp (continuous_subtypeVal.subtype_mk hFsub)
   have hemb_inj : Injective emb := fun p q h ↦
     Subtype.ext (congrArg (fun u : rp2ChartDomain i ↦ u.val) ((rp2ChartHomeomorph i).injective h))
   have _ : FiniteDimensionalSpace (ℝ × ℝ) := plane_finiteDimensional

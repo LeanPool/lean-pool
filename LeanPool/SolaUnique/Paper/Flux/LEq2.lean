@@ -254,7 +254,7 @@ private theorem integrable_smooth_on_opens {n : ℕ} {Q : TopologicalSpace.Opens
     rw [Subtype.isCompact_iff, Set.image_preimage_eq_of_subset
       (fun x hx => ⟨⟨x, hφQ hx⟩, rfl⟩)]
     exact hc
-  exact (hφ.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+  exact (hφ.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
     (HasCompactSupport.of_support_subset_isCompact hK fun _ h => subset_tsupport _ h)
 
 /-- The indicator of a zero-trace jet and its gradient form a Sobolev jet on every larger open
@@ -498,7 +498,7 @@ theorem eq_L_eq2 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ
       rw [Measure.variation_toSignedMeasure]
       obtain ⟨C, hC⟩ := hφ.continuous.bounded_above_of_compact_support hφc
       exact (integrable_const C).mono' (hφ.continuous.comp
-          continuous_subtype_val).aestronglyMeasurable
+          continuous_subtypeVal).aestronglyMeasurable
         (Eventually.of_forall fun y => hC (y : Fin n → ℝ))
     change |∫ᵛ y : B, φ y ∂<•((m.pos.comap incl).toSignedMeasure -
       (m.neg.comap incl).toSignedMeasure)| ≤ c * ‖w‖ at hbound

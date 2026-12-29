@@ -73,7 +73,7 @@ private theorem ncard_extremePoints_le_two (hX : PolytopeSet X) (K : Face X) (hK
 private theorem coe_ne_of_rank_eq (hfull : FullDim X) {G : Face X} (hG : G.rank = finrank ℝ E)
     (hd : 1 ≤ finrank ℝ E) : (G : Set E) ≠ X := by
   have hne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]
     omega
   intro h
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne

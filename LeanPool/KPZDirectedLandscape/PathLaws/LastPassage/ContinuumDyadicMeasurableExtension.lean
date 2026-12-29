@@ -49,26 +49,26 @@ def strictTimeDurationHomeomorph : X ≃ₜ {v : Fin 4 → ℝ // 0 < v 3} where
     intro i
     fin_cases i
     · change Continuous (fun p : X => p.1 0)
-      exact (continuous_apply _).comp continuous_subtype_val
+      exact (continuous_apply _).comp continuous_subtypeVal
     · change Continuous (fun p : X => p.1 1)
-      exact (continuous_apply _).comp continuous_subtype_val
+      exact (continuous_apply _).comp continuous_subtypeVal
     · change Continuous (fun p : X => p.1 2)
-      exact (continuous_apply _).comp continuous_subtype_val
-    · exact ((continuous_apply _).comp continuous_subtype_val).sub
-        ((continuous_apply _).comp continuous_subtype_val)
+      exact (continuous_apply _).comp continuous_subtypeVal
+    · exact ((continuous_apply _).comp continuous_subtypeVal).sub
+        ((continuous_apply _).comp continuous_subtypeVal)
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply continuous_pi
     intro i
     fin_cases i
     · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 0)
-      exact (continuous_apply _).comp continuous_subtype_val
+      exact (continuous_apply _).comp continuous_subtypeVal
     · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 1)
-      exact (continuous_apply _).comp continuous_subtype_val
+      exact (continuous_apply _).comp continuous_subtypeVal
     · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 2)
-      exact (continuous_apply _).comp continuous_subtype_val
-    · exact ((continuous_apply _).comp continuous_subtype_val).add
-        ((continuous_apply _).comp continuous_subtype_val)
+      exact (continuous_apply _).comp continuous_subtypeVal
+    · exact ((continuous_apply _).comp continuous_subtypeVal).add
+        ((continuous_apply _).comp continuous_subtypeVal)
 
 /-- The rational spatial and strict dyadic time sample indices used for the
 extension at DOV lines 2680 and 2735. -/
@@ -146,7 +146,7 @@ theorem strictTimeDurationBox_interior_cover (v : Y) :
     · simpa only [hj3, ite_false] using (abs_lt.mp hj).1
   -- Strict bounds give a neighborhood within the closed box.
   refine ⟨m, mem_interior_iff_mem_nhds.mpr ?_⟩
-  refine mem_of_superset ((hU.preimage continuous_subtype_val).mem_nhds hvU) ?_
+  refine mem_of_superset ((hU.preimage continuous_subtypeVal).mem_nhds hvU) ?_
   intro w hw
   change w.1 ∈ U at hw
   exact ⟨fun j => (hw j (mem_univ j)).1.le, fun j => (hw j (mem_univ j)).2.le⟩
@@ -325,8 +325,8 @@ private theorem durationBox_compatible (L : ∀ m, C(strictTimeDurationBox m, �
       L m v = L n ⟨v.1, strictTimeDurationBox_mono hmn v.2⟩ := by
     let incl : strictTimeDurationBox m → strictTimeDurationBox n :=
       fun w => ⟨w.1, strictTimeDurationBox_mono hmn w.2⟩
-    have hc : Continuous incl := continuous_subtype_val.subtype_mk _
-    have he := (dense_dyadicSpatialCoreBox m).denseRange_val.equalizer
+    have hc : Continuous incl := continuous_subtypeVal.subtype_mk _
+    have he := (dense_dyadicSpatialCoreBox m).denseRange_subtypeVal.equalizer
       (L m).continuous ((L n).continuous.comp hc) (by
         funext w
         obtain ⟨p, hp⟩ := w.2

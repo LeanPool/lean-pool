@@ -487,7 +487,7 @@ def density (hT : IsPositive T) (γ : formSpan n q) : ComplexModel n → ℝ :=
   Function.extend Subtype.val (Classical.choose (hT.exists_densityOn γ)) 0
 
 theorem measurableEmbedding_val : MeasurableEmbedding (Subtype.val : U → ComplexModel n) :=
-  MeasurableEmbedding.subtype_coe U.isOpen.measurableSet
+  MeasurableEmbedding.subtypeVal U.isOpen.measurableSet
 
 theorem integral_traceMeasure_eq (hT : IsPositive T) (g : ComplexModel n → ℝ) :
     ∫ x, g x ∂(traceMeasure hT) = ∫ x : U, g x ∂(traceMeasureOn hT) :=
@@ -495,7 +495,7 @@ theorem integral_traceMeasure_eq (hT : IsPositive T) (g : ComplexModel n → ℝ
 
 theorem traceMeasure_compl (hT : IsPositive T) :
     traceMeasure hT ((U : Set (ComplexModel n))ᶜ) = 0 := by
-  rw [traceMeasure, Measure.map_apply measurable_subtype_coe U.isOpen.measurableSet.compl]
+  rw [traceMeasure, Measure.map_apply measurable_subtypeVal U.isOpen.measurableSet.compl]
   have : (Subtype.val : U → ComplexModel n) ⁻¹' (U : Set (ComplexModel n))ᶜ = ∅ := by
     ext x
     simp
@@ -504,7 +504,7 @@ theorem traceMeasure_compl (hT : IsPositive T) :
 theorem traceMeasure_lt_top (hT : IsPositive T) {K : Set (ComplexModel n)} (hK : IsCompact K)
     (hKU : K ⊆ U) : traceMeasure hT K < ⊤ := by
   have := isLocallyFiniteMeasure_traceMeasureOn hT
-  rw [traceMeasure, Measure.map_apply measurable_subtype_coe hK.measurableSet]
+  rw [traceMeasure, Measure.map_apply measurable_subtypeVal hK.measurableSet]
   have hK' : IsCompact ((Subtype.val : U → ComplexModel n) ⁻¹' K) := by
     rw [Topology.IsInducing.subtypeVal.isCompact_preimage_iff (by
       rw [Subtype.range_coe]; exact hKU)]

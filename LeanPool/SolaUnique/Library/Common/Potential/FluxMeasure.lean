@@ -76,7 +76,7 @@ theorem mem_nonnegSmoothTestCone {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
 @[expose] def restrictSmoothTest {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) :
     smoothCompactTests Q →ₗ[ℝ] C_c(Q, ℝ) where
   toFun φ := ⟨⟨fun y => (φ : (Fin n → ℝ) → ℝ) y,
-      (mem_smoothCompactTests.1 φ.2).1.continuous.comp continuous_subtype_val⟩,
+      (mem_smoothCompactTests.1 φ.2).1.continuous.comp continuous_subtypeVal⟩,
     hasCompactSupport_comp_val (mem_smoothCompactTests.1 φ.2).2.1 (mem_smoothCompactTests.1
         φ.2).2.2⟩
   map_add' φ ψ := by ext y; rfl
@@ -115,7 +115,7 @@ theorem exists_nonneg_smoothTest_dominating {n : ℕ} {Q : TopologicalSpace.Open
     (y : C_c(Q, ℝ)) :
     ∃ φ : (Fin n → ℝ) → ℝ, φ ∈ smoothCompactTests Q ∧ ∀ z : Q, 0 ≤ φ z + y z := by
   have hK : IsCompact (Subtype.val '' tsupport y) :=
-    y.hasCompactSupport.isCompact.image continuous_subtype_val
+    y.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hKQ : Subtype.val '' tsupport y ⊆ (Q : Set (Fin n → ℝ)) := by
     rintro _ ⟨z, -, rfl⟩
     exact z.2

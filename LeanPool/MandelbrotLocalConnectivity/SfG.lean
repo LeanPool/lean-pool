@@ -85,7 +85,7 @@ theorem sub (h : Hyp T) {U : Set T} (hU : IsOpen U) : Hyp U :=
   refine ⟨_, hψU, fun y => ?_⟩
   obtain ⟨r, f, hr, ⟨w, hw⟩, h3, h4, h5⟩ := h y
   let O : Set ℂ := Subtype.val '' (r ⁻¹' U)
-  have hO : IsOpen O := isOpen_ball.isOpenMap_subtype_val _ (hU.preimage hr.continuous)
+  have hO : IsOpen O := isOpen_ball.isOpenMap_subtypeVal _ (hU.preimage hr.continuous)
   have hOD : O ⊆ ball 0 1 := by rintro _ ⟨z, -, rfl⟩; exact z.2
   have hwO : (w : ℂ) ∈ O := ⟨w, by rw [mem_preimage, hw]; exact y.2, rfl⟩
   obtain ⟨q, hq0, hq⟩ :=
@@ -143,7 +143,7 @@ theorem surj (h : Hyp T) [PathConnectedSpace T] :
         (congrFun (h1.liftPath_lifts γ w γ.source) 1).trans γ.target⟩
   · obtain ⟨e, he, hee⟩ := (hψ.comp h1.isLocalHomeomorph) ⟨z, hz⟩
     have k1 : IsOpen (Subtype.val '' e.source) :=
-      isOpen_ball.isOpenMap_subtype_val _ e.open_source
+      isOpen_ball.isOpenMap_subtypeVal _ e.open_source
     refine
       TauCeti.deriv_ne_zero_of_injOn (h3.mono (by rintro _ ⟨x, -, rfl⟩; exact x.2)) k1 ?_
         ⟨⟨z, hz⟩, he, rfl⟩

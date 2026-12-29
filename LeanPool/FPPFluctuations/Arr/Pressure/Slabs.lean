@@ -43,8 +43,8 @@ private theorem pressure_measurable_step_version (W A a h B c t : ℝ) (j j' : �
     let e : I × J → Pt 1 × Pt 1 := fun z =>
       (pt t ((z.1.val + h * j) * W), pt (t + a) ((z.2.val + h * j) * W))
     have he : Continuous e := (continuous_pressure_endpoints W h t a j).comp
-      (continuous_subtype_val.comp continuous_fst |>.prodMk
-        (continuous_subtype_val.comp continuous_snd))
+      (continuous_subtypeVal.comp continuous_fst |>.prodMk
+        (continuous_subtypeVal.comp continuous_snd))
     refine ⟨fun f => ⨅ p : S, (f (e p.1) - a) / A,
       Measurable.iInf (fun p => ((show Measurable (fun f : Pt 1 × Pt 1 → ℝ => f (e p.1))
         from measurable_pi_apply _).sub_const a).div_const A), ?_⟩

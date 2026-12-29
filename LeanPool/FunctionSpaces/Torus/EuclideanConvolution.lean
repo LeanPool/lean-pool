@@ -147,13 +147,13 @@ theorem norm_latticeVec_le (m : d → ℤ) : ‖latticeVec m‖ ≤ Fintype.card
 theorem mFourier_neg_proj (m : d → ℤ) (y : EuclideanSpace ℝ d) :
     mFourier m (-proj y) = Complex.exp (↑(-2 * π * inner ℝ y (latticeVec m)) * Complex.I) := by
   rw [← map_neg]
-  have h : ∀ i, fourier (m i) (proj (-y) i) =
+  have h : ∀ i, AddCircle.fourier (m i) (proj (-y) i) =
       Complex.exp (↑(-2 * π * (y i * m i)) * Complex.I) := fun i => by
-    rw [proj_apply, fourier_coe_apply, PiLp.neg_apply]
+    rw [proj_apply, AddCircle.fourier_coe_apply, PiLp.neg_apply]
     congr 1
     push_cast
     ring
-  change ∏ i, fourier (m i) (proj (-y) i) = _
+  change ∏ i, AddCircle.fourier (m i) (proj (-y) i) = _
   simp only [h]
   rw [← Complex.exp_sum]
   congr 1

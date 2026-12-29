@@ -87,7 +87,7 @@ theorem cellObs_continuous_aux (d : T →ᵇ ℝ) {lo : ℝ} (hl : 0 < lo) (hd :
           (fun z => hd z.1)).comp
       ((continuous_real_toNNReal.comp continuous_snd).prodMk
         ((continuous_fst.comp continuous_fst).prodMk hc))
-  exact continuous_eval.comp ((continuous_subtype_val.comp hc).prodMk ht)
+  exact continuous_eval.comp ((continuous_subtypeVal.comp hc).prodMk ht)
 
 theorem cellObs_continuous (n : ℕ) (i : ι) : Continuous (D.cellObs J σ q hq V n i) :=
   Real.continuous_cos.comp

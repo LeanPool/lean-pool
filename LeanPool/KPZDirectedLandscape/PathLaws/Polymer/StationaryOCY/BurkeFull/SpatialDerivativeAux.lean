@@ -147,7 +147,7 @@ theorem weighted_velocity_bound {β : PositiveReal} {n : ℕ}
     let B₀ : Environment n := fun _ => 0
     have hb₀ (i : Fin (n + 1)) (t : ℝ) :
         |B₀ i t| ≤ 0 * (1 + |t| ^ (3 / 4 : ℝ)) := by
-      simp only [B₀, ContinuousMap.zero_apply, abs_zero, zero_mul, le_refl]
+      simp only [B₀, zero_apply, abs_zero, zero_mul, le_refl]
     have h := integrable_exp_tilted_H_of_polynomial β B₀ 0 le_rfl hb₀ 0 k 0
       (β.val / 2) le_rfl (by linarith only [β.property])
     simpa only [zero_mul, add_zero] using h

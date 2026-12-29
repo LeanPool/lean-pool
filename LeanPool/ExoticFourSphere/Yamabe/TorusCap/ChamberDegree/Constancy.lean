@@ -239,7 +239,7 @@ public theorem flagDegree_const {D : ExteriorData} (hD : D.DegreeHypotheses) (c 
     equiv_J := fun t => flagIncl_equiv c t
     P_eq := fun _ => rfl
     P := fun t => reject c t
-    continuous_reference := referenceTrace.continuous.comp continuous_subtype_val
+    continuous_reference := referenceTrace.continuous.comp continuous_subtypeVal
     continuous_P := (continuousOn_reject c).domRestrict
     row_eq := fun _ _ => rfl
     isolatingSet := {z | z.2 ∈ D.U z.1}

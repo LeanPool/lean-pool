@@ -236,7 +236,7 @@ theorem half {h₀ h₁ : ℝ} {P₀ P₁ : ℂ → ℂ} (A₀ : Height.AnnularC
   set E : ℂ → ℂ := fun z => ex (F (2 * z) / 2) with hE
   have hsq (w : ℂ) : ex (w / 2) ^ 2 = ex w := by
     unfold ex
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -291,7 +291,7 @@ lemma inj_near {i : ZMod p} (hi : i ≠ 0) :
     ((l1.comp hfc.continuousOn fun z hz => hz).div_const 2).cexp
   have s2 : ∀ z ∈ f c ⁻¹' W, (z - s z) * (z + s z) = 0 := fun z hz =>
     by
-    have e : s z ^ 2 = z ^ 2 := by simp only [hs]; rw [← exp_nat_mul]; push_cast; rw
+    have e : s z ^ 2 = z ^ 2 := by simp only [hs]; rw [← exp_natCast_mul]; push_cast; rw
         [mul_div_cancel₀ _ (two_ne_zero' ℂ), l2 _ hz]; simp [f]
     linear_combination -e
   have s0 : ∀ z, s z ≠ 0 := fun z =>

@@ -35,13 +35,13 @@ theorem isPreconnected_inter_closed_piece {A B S : Set X}
     (hAB : (A ∩ B).Subsingleton) (hS : IsPreconnected S) : IsPreconnected (S ∩ A) := by
   let : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.mp hS
   have hpre : IsPreconnected ((Subtype.val : S → X) ⁻¹' A) := by
-    apply isPreconnected_left_of_closed_cover (hA.preimage continuous_subtype_val)
-      (hB.preimage continuous_subtype_val)
+    apply isPreconnected_left_of_closed_cover (hA.preimage continuous_subtypeVal)
+      (hB.preimage continuous_subtypeVal)
     · rw [← preimage_union, hcover, preimage_univ]
     · apply Set.Subsingleton.isPreconnected
       intro x hx y hy
       exact Subtype.ext (hAB hx hy)
-  have him := hpre.image Subtype.val continuous_subtype_val.continuousOn
+  have him := hpre.image Subtype.val continuous_subtypeVal.continuousOn
   simpa only [image_preimage_eq_inter_range, Subtype.range_val, inter_comm] using him
 
 /-- A connected set meeting both pieces of a closed cover meets their intersection. -/

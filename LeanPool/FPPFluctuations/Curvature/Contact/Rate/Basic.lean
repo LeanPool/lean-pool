@@ -108,7 +108,7 @@ theorem exists_corRate_le_linear_of_useful (F : Measure ℝ≥0) [IsProbabilityM
   have hrate : corRate P μ k z a₀ ≤ (C : EReal) :=
     (iInf_le (corRateTerm P μ k z a₀) 0).trans
       (corRateTerm_le_of_power_budget P μ k z a₀ 0 hp hpOne
-        ((pow_le_pow_left' (min_le_left q 1) _).trans (hprob k hk z.1 a₀ haA 1)))
+        ((pow_le_pow_left (min_le_left q 1) _).trans (hprob k hk z.1 a₀ haA 1)))
   obtain ⟨hfinite, _, hconv, _, hzero, _⟩ := hprops k hk z
   have hbot (x : ℝ) (hx : x < B) : corRate P μ k z x ≠ ⊥ :=
     ((EReal.bot_lt_coe 0).trans_le (hfinite x hx).1).ne'

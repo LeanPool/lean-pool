@@ -30,15 +30,15 @@ open Rose Coordinates
 /-- The radial coordinate read from the square coordinates of a disk point. -/
 def radius : C(Disk 2,ℝ) :=
   ⟨fun z => rad (U z) (Vt z),by
-    have hu := continuous_subtype_val.comp continuous_U
-    have hv := continuous_subtype_val.comp continuous_Vt
+    have hu := continuous_subtypeVal.comp continuous_U
+    have hv := continuous_subtypeVal.comp continuous_Vt
     unfold rad height
     fun_prop⟩
 
 /-- The transverse ratio used to divide the radial weight between two triangle vertices. -/
 def ratio : C(Disk 2,ℝ) :=
   ⟨fun z => transverse (radius z) (U z),by
-    have hu := continuous_subtype_val.comp continuous_U
+    have hu := continuous_subtypeVal.comp continuous_U
     unfold transverse skew
     fun_prop⟩
 

@@ -62,7 +62,7 @@ theorem measurable_closedGlue [SecondCountableTopology X] [LocallyCompactSpace X
     exact closedGlue_apply S hc hu f i ⟨x, hi⟩
   rw [he]
   exact (ContinuousMap.measurable_eval (⟨x, hi⟩ : S i)).comp
-    ((measurable_pi_apply i).comp measurable_subtype_coe)
+    ((measurable_pi_apply i).comp measurable_subtypeVal)
 
 /-- Consecutive intervals cover an initial segment of an ordered mesh
 (DOV Definition D:bridge-rep). -/
@@ -90,8 +90,8 @@ def cell (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) : Set (Icc (0 : ℝ) t) :=
 /-- Each physical cell is closed in the interval of DOV Definition D:bridge-rep. -/
 theorem isClosed_cell (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) : IsClosed (cell t ℓ r) := by
   -- Both endpoint inequalities define closed sets.
-  exact (isClosed_le continuous_const continuous_subtype_val).inter
-    (isClosed_le continuous_subtype_val continuous_const)
+  exact (isClosed_le continuous_const continuous_subtypeVal).inter
+    (isClosed_le continuous_subtypeVal continuous_const)
 
 /-- The cells in DOV Definition D:bridge-rep cover the whole physical interval. -/
 theorem cell_cover (t : ℝ) (ℓ : ℕ) (hℓ : 0 < ℓ) :
@@ -206,7 +206,7 @@ theorem measurable_concatenate (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < �
         {f : ∀ r, C(cell t ℓ r, ℝ) // PathLaws.Compatible (cell t ℓ) f})
   have htoCompatible : Measurable toCompatible := by
     apply Measurable.subtype_mk
-    exact measurable_subtype_coe
+    exact measurable_subtypeVal
   -- Closed-glue measurability already handles evaluation at fixed times.
   change Measurable (closedGlue (cell t ℓ) (isClosed_cell t ℓ)
     (cell_cover t ℓ hℓ) ∘ toCompatible)
@@ -234,8 +234,8 @@ def cellHomeomorph (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ) (r : Fin 
     le_trans x.2.2 (meshTime_mem t ht ℓ hℓ r.succ).2⟩⟩, x.2⟩
   left_inv x := by cases x with | mk x hx => cases x; rfl
   right_inv x := by cases x; rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 /-- Precompose physical interval paths with the canonical cell equivalence
 (DOV Definition D:bridge-rep). -/
@@ -290,7 +290,7 @@ theorem measurable_concatenate_physical (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ
       (⟨physicalCells t ht ℓ hℓ f.1, f.2⟩ :
         {g : ∀ r, C(cell t ℓ r, ℝ) // AdjacentMatching t ℓ g})) := by
     apply Measurable.subtype_mk
-    exact (measurable_physicalCells t ht ℓ hℓ).comp measurable_subtype_coe
+    exact (measurable_physicalCells t ht ℓ hℓ).comp measurable_subtypeVal
   -- Compose that map with measurable concatenation on the legal subtype.
   exact (measurable_concatenate t ht ℓ hℓ).comp hsub
 

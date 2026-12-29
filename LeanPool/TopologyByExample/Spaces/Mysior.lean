@@ -537,7 +537,7 @@ theorem not_completelyRegularSpace : ¬CompletelyRegularSpace Mysior := by
   intro h
   obtain ⟨g, hg, hg0, hg1⟩ := h.completely_regular infty (base (Iic 0))
     (isClosed_base bddAbove_Iic) (infty_notMem_base _)
-  have := apply_infty_eq_of_eqOn (c := 1) (continuous_subtype_val.comp hg) fun x hx ↦ by
+  have := apply_infty_eq_of_eqOn (c := 1) (continuous_subtypeVal.comp hg) fun x hx ↦ by
     simp [hg1 (mk_mem_base.2 hx)]
   simp [hg0] at this
 

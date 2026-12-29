@@ -60,7 +60,7 @@ theorem measurable_equivIco (a : ℝ) : Measurable (equivIco T a) :=
 noncomputable def measurableEquivIoc' (a : ℝ) : AddCircle T ≃ᵐ Ioc a (a + T) where
   toEquiv := equivIoc T a
   measurable_toFun := measurable_equivIoc T a
-  measurable_invFun := AddCircle.measurable_mk'.comp measurable_subtype_coe
+  measurable_invFun := AddCircle.measurable_mk'.comp measurable_subtypeVal
 
 -- Replacement for existing proof of `measurableEquivIco` now that the proof of `measurable_toFun`
 -- is extracted as a separate lemma. The name is primed here only to avoid a collision.
@@ -68,7 +68,7 @@ noncomputable def measurableEquivIoc' (a : ℝ) : AddCircle T ≃ᵐ Ioc a (a + 
 noncomputable def measurableEquivIco' (a : ℝ) : AddCircle T ≃ᵐ Ico a (a + T) where
   toEquiv := equivIco T a
   measurable_toFun := measurable_equivIco T a
-  measurable_invFun := AddCircle.measurable_mk'.comp measurable_subtype_coe
+  measurable_invFun := AddCircle.measurable_mk'.comp measurable_subtypeVal
 
 variable {E : Type*} (T a : ℝ) [hT : Fact (0 < T)] {f : ℝ → E}
 
@@ -76,7 +76,7 @@ lemma map_subtypeVal_map_equivIoc_volume :
     (volume.map (equivIoc T a)).map Subtype.val = volume.restrict (Ioc a (a + T)) := by
   have h := measurable_equivIoc T a
   rw [← (AddCircle.measurePreserving_mk T a).map_eq]
-  rw [Measure.map_map measurable_subtype_coe h, Measure.map_map (measurable_subtype_coe.comp h)]
+  rw [Measure.map_map measurable_subtypeVal h, Measure.map_map (measurable_subtypeVal.comp h)]
   · exact (Measure.map_congr <| Filter.Eventually.mono (self_mem_ae_restrict measurableSet_Ioc) <|
       fun x hx ↦ AddCircle.liftIoc_coe_apply hx).trans Measure.map_id
   · exact fun _ ↦ id
@@ -93,7 +93,7 @@ variable {E : Type*} (T a : ℝ) [hT : Fact (0 < T)] {f : ℝ → E}
 @[fun_prop] protected theorem AEStronglyMeasurable.liftIoc [TopologicalSpace E]
     (hf : AEStronglyMeasurable f) : AEStronglyMeasurable (liftIoc T a f) :=
   (map_subtypeVal_map_equivIoc_volume T a ▸ hf.restrict).comp_measurable
-    measurable_subtype_coe |>.comp_measurable (measurable_equivIoc T a)
+    measurable_subtypeVal |>.comp_measurable (measurable_equivIoc T a)
 
 @[fun_prop] protected theorem AEStronglyMeasurable.liftIco [TopologicalSpace E]
     (hf : AEStronglyMeasurable f) : AEStronglyMeasurable (liftIco T a f) :=
@@ -102,7 +102,7 @@ variable {E : Type*} (T a : ℝ) [hT : Fact (0 < T)] {f : ℝ → E}
 @[fun_prop] protected theorem AEMeasurable.liftIoc [MeasurableSpace E] (hf : AEMeasurable f) :
     AEMeasurable (liftIoc T a f) :=
   (map_subtypeVal_map_equivIoc_volume T a ▸ hf.restrict).comp_measurable
-    measurable_subtype_coe |>.comp_measurable (measurable_equivIoc T a)
+    measurable_subtypeVal |>.comp_measurable (measurable_equivIoc T a)
 
 @[fun_prop] protected theorem AEMeasurable.liftIco [MeasurableSpace E] (hf : AEMeasurable f) :
     AEMeasurable (liftIco T a f) :=

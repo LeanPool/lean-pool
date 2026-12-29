@@ -481,7 +481,7 @@ private theorem Elliptic.LogGauge.fibreTranslationFamily_continuous {j : Ellipti
     (w : Lattice) : Continuous (fibreTranslationFamily D z x w) :=
   continuous_const.prodMk
     (standardLattice.continuous_mkQ.comp
-      (continuous_const.add (continuous_subtype_val.smul continuous_const)))
+      (continuous_const.add (continuous_subtypeVal.smul continuous_const)))
 
 @[simp]
 private theorem Elliptic.LogGauge.fibreTranslationFamily_zero {j : Elliptic.Kind}

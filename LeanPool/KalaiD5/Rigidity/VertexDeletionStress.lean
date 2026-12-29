@@ -91,7 +91,7 @@ theorem stressSpace_ne_bot_iff {B : Set (Sym2 E)} :
 /-- A face of rank `3` (a 2-face) has a two-dimensional vector span. -/
 theorem Face.finrank_vectorSpan_eq_two_of_rank_eq_three {P : Set E} {C : Face P}
     (h : C.rank = 3) : finrank ℝ (vectorSpan ℝ (C : Set E)) = 2 := by
-  have hne : (C : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (C : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [(Face.rank_eq_zero_iff C).2 h0] at h
     omega
   have := C.rank_eq_finrank_vectorSpan_add_one hne

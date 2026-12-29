@@ -140,7 +140,7 @@ private theorem carrier_map_eq {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n →
     cases P
     · exact Ω.isOpen.measurableSet
     · exact isClosed_closure.measurableSet
-  refine ⟨MeasurableEmbedding.subtype_coe hm, (map_comap_subtype_coe hm _).trans ?_⟩
+  refine ⟨MeasurableEmbedding.subtypeVal hm, (map_comap_subtypeVal hm _).trans ?_⟩
   cases P with
   | dirichlet => rfl
   | neumann =>

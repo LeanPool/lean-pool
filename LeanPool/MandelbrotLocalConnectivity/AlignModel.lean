@@ -260,7 +260,7 @@ structure LHtp (F : Set S) (K : ℝ × ℝ → S) : Prop where
 
 /-- a continuous function on `[0,1]` as a path -/
 def pathOf (γ : ℝ → S) (h : ContinuousOn γ (Icc 0 1)) : C(I, S) :=
-  ⟨fun t => γ t, h.comp_continuous continuous_subtype_val fun t => t.2⟩
+  ⟨fun t => γ t, h.comp_continuous continuous_subtypeVal fun t => t.2⟩
 
 lemma op_pathOf {γ : ℝ → S} (h : ContinuousOn γ (Icc 0 1)) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : op (pathOf γ h) t = γ t :=
@@ -1535,7 +1535,7 @@ lemma lift_cov {G : ℂ → ℂ} {F : Set ℂ} (hG : IsCoveringMapOn G Fᶜ) {H 
     rw [mem_preimage, h0 _ x.2]; exact ha _ i0 _ x.2
   let l : C(Ioo (0 : ℝ) 1, G ⁻¹' Y) :=
     ⟨fun x => ⟨γ x.1, hlY x⟩,
-      Continuous.subtype_mk (hγ.comp_continuous continuous_subtype_val fun x => x.2) hlY⟩
+      Continuous.subtype_mk (hγ.comp_continuous continuous_subtypeVal fun x => x.2) hlY⟩
   have H0 : ∀ a, h (0, a) = Y.restrictPreimage G (l a) := fun a =>
     Subtype.ext (h0 _ a.2).symm
   set M := cov.liftHomotopy h l H0
@@ -5480,7 +5480,7 @@ lemma lift_par {A Y : Set ℂ} (hG : IsCoveringMapOn G Y) {H : ℝ × ℂ → �
     rw [mem_preimage, h0 _ x.2]
     exact ha _ i0 _ x.2
   let l : C(A, G ⁻¹' Y) :=
-    ⟨fun x => ⟨x.1, hlY x⟩, Continuous.subtype_mk continuous_subtype_val hlY⟩
+    ⟨fun x => ⟨x.1, hlY x⟩, Continuous.subtype_mk continuous_subtypeVal hlY⟩
   have H0 : ∀ a, h (0, a) = Y.restrictPreimage G (l a) := fun a =>
     Subtype.ext (h0 a.1 a.2).symm
   set M := cov.liftHomotopy h l H0
@@ -5670,7 +5670,7 @@ theorem Collar.lift (hG : IsCoveringMapOn G (interior F)ᶜ) (hc : Continuous G)
     ⟨hx.1, hi hx.2⟩
   have r1 : ContinuousOn (fun q : Cs G F N r × ℝ => E (q.1.1, q.2)) (univ ×ˢ Icc 0 1) :=
     b1.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).continuousOn
       fun q hq => ⟨q.1.2, hq.2⟩
   have r2 : ContinuousOn (fun x => r (G x)) (G ⁻¹' N \ interior (G ⁻¹' F)) :=
     X.r_cont.comp hc.continuousOn fun x hx => mN hx
@@ -5702,7 +5702,7 @@ theorem Collar.lift (hG : IsCoveringMapOn G (interior F)ᶜ) (hc : Continuous G)
     have h1 :
       Continuous fun x : (G ⁻¹' N \ interior (G ⁻¹' F) : Set ℂ) =>
         (⟨o x.1, o2 (mN x.2)⟩ : Cs G F N r) :=
-      Continuous.subtype_mk (o1.comp_continuous continuous_subtype_val fun x => mN x.2) _
+      Continuous.subtype_mk (o1.comp_continuous continuous_subtypeVal fun x => mN x.2) _
     exact h1.congr fun x => (ht _ (mN x.2)).symm
   · rw [ht x (mN hx)]; exact b3 x (mN hx)
   · have hg := b2 c.1 c.2 ρ hρ

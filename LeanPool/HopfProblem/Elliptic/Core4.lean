@@ -44,7 +44,7 @@ local infixr:80 " ≫ₚ " => Path.trans
 local notation:100 f " ∣[" k "] " a:100 => SlashAction.map k a f
 
 private def Elliptic.LogGauge.baseOpen : TopologicalSpace.Opens SpecialPeriods.Disc :=
-  ⟨{z | (z : ℂ) ≠ 0}, isOpen_ne_fun continuous_subtype_val continuous_const⟩
+  ⟨{z | (z : ℂ) ≠ 0}, isOpen_ne_fun continuous_subtypeVal continuous_const⟩
 
 private abbrev Elliptic.LogGauge.BaseStar :=
   baseOpen
@@ -52,7 +52,7 @@ private abbrev Elliptic.LogGauge.BaseStar :=
 private def
     Elliptic.LogGauge.familyOpen : TopologicalSpace.Opens (SpecialPeriods.Disc × RealTorus₄) :=
   ⟨{x | (x.1 : ℂ) ≠ 0},
-    isOpen_ne_fun (continuous_subtype_val.comp continuous_fst) continuous_const⟩
+    isOpen_ne_fun (continuous_subtypeVal.comp continuous_fst) continuous_const⟩
 
 private abbrev Elliptic.LogGauge.FamilyStar (_P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) :=
   familyOpen
@@ -60,7 +60,7 @@ private abbrev Elliptic.LogGauge.FamilyStar (_P : HolomorphicPeriodMap ℂ Speci
 private def
     Elliptic.LogGauge.coverOpen : TopologicalSpace.Opens (SpecialPeriods.Disc × ComplexPlane₂) :=
   ⟨{x | (x.1 : ℂ) ≠ 0},
-    isOpen_ne_fun (continuous_subtype_val.comp continuous_fst) continuous_const⟩
+    isOpen_ne_fun (continuous_subtypeVal.comp continuous_fst) continuous_const⟩
 
 private abbrev Elliptic.LogGauge.CoverStar :=
   coverOpen
@@ -406,7 +406,7 @@ private theorem Elliptic.LogGauge.starAction_holomorphic {j : Elliptic.Kind}
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel)
       (modelWithCornersSelf ℂ Elliptic.FamilyModel) ω
       (fun y : FamilyStar D.periods => g • (y : D.TotalSpace)) :=
-    (D.action_holomorphic v hv g).comp contMDiff_subtype_val
+    (D.action_holomorphic v hv g).comp contMDiff_subtypeVal
   simpa only [starAction_coe] using h x
 
 private theorem Elliptic.LogGauge.starAction_continuous {j : Elliptic.Kind}
@@ -473,7 +473,7 @@ private theorem
         (Prod.fst : SpecialPeriods.Disc × ComplexPlane₂ → SpecialPeriods.Disc) := by
       rw [modelWithCornersSelf_prod]
       exact contMDiff_fst
-    exact hfst.comp contMDiff_subtype_val
+    exact hfst.comp contMDiff_subtypeVal
   have hw :
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ComplexPlane₂)
       ω (fun y : CoverStar => y.1.2) := by
@@ -483,11 +483,11 @@ private theorem
         (Prod.snd : SpecialPeriods.Disc × ComplexPlane₂ → ComplexPlane₂) := by
       rw [modelWithCornersSelf_prod]
       exact contMDiff_snd
-    exact hsnd.comp contMDiff_subtype_val
+    exact hsnd.comp contMDiff_subtypeVal
   have hbc :
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ℂ) ω
       (fun y : CoverStar => (y.1.1 : ℂ)) :=
-    contMDiff_subtype_val.comp hb
+    contMDiff_subtypeVal.comp hb
   have hscalar :
     ContMDiffAt (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ℂ) ω
       (fun y : CoverStar => a y.1.1) x :=
@@ -661,7 +661,7 @@ private theorem Elliptic.LogGauge.subtypeAction_holomorphic (G : Type*) [Group G
     ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
   apply hi.mp
   simpa only [hcompat, Function.comp_def] using
-    ((hM g).comp contMDiff_subtype_val).contMDiffAt (x := x)
+    ((hM g).comp contMDiff_subtypeVal).contMDiffAt (x := x)
 
 public
 theorem
@@ -909,7 +909,7 @@ attribute [local instance] Elliptic.LogGauge.discLocallyCompact
 private def Elliptic.LogGauge.fillingOpen {j : Elliptic.Kind} (D : Elliptic.Equivariant.Data j)
     (v : Lattice) (hv : Elliptic.AdmissibleTwist j v) : TopologicalSpace.Opens (D.Space v hv) :=
   ⟨{x | (D.projection v hv x : ℂ) ≠ 0},
-    isOpen_ne_fun (continuous_subtype_val.comp (D.projection_continuous v hv)) continuous_const⟩
+    isOpen_ne_fun (continuous_subtypeVal.comp (D.projection_continuous v hv)) continuous_const⟩
 
 attribute [local instance] Elliptic.LogGauge.discLocallyCompact
     Elliptic.LogGauge.familyStarLocallyCompact in
@@ -1063,8 +1063,8 @@ private def
 
 private theorem Elliptic.discRadial_continuous :
     Continuous (fun p : unitInterval × SpecialPeriods.Disc => discRadial p.1 p.2) :=
-  ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_subtype_val.comp continuous_snd)).subtype_mk
+  ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+        (continuous_subtypeVal.comp continuous_snd)).subtype_mk
     _
 
 @[simp]
@@ -1181,7 +1181,7 @@ private theorem Elliptic.fillingRadial_fixed (j : Kind) (v : Lattice) (hv : Admi
 private def
     Elliptic.fillingCentralSubtypeInclusion (j : Kind) (v : Lattice) (hv : AdmissibleTwist j v) :
     ContinuousMap (fillingProjection j v hv ⁻¹' { discZero }) (Filling j v hv) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def Elliptic.fillingCentralRetraction (j : Kind) (v : Lattice) (hv : AdmissibleTwist j v) :
     ContinuousMap (Filling j v hv) (fillingProjection j v hv ⁻¹' { discZero }) :=

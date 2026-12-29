@@ -375,7 +375,7 @@ lemma lift_arc {R S : Set ℂ} (hR : IsCompact R) (hSR : S ⊆ R) {g : ℂ → �
       rw [he.isInducing.continuous_iff]
       have : R.domRestrict g ∘ τ' = (Icc a b).domRestrict c := by ext r; exact hτ r r.2
       rw [this]; exact continuousOn_iff_continuous_domRestrict.1 hc
-    exact continuous_subtype_val.comp h1
+    exact continuous_subtypeVal.comp h1
   have hj := (((convex_Icc a b).isPathConnected ⟨a, left_mem_Icc.2 hab⟩).joinedIn a
     (left_mem_Icc.2 hab) b (right_mem_Icc.2 hab)).map hτc
   have ea : τ a = x := hi (hSR (hτS a (left_mem_Icc.2 hab))) (hSR hx)

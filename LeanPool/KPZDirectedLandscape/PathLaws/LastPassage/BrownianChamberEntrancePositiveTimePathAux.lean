@@ -117,7 +117,7 @@ theorem brownianChamberEntranceCover_interior_cover :
     linarith
   -- The preimage of this open real interval is an open relative neighborhood.
   let f : {t : ℝ≥0 // 0 < t} → ℝ := fun t => t.1
-  have hf : Continuous f := NNReal.continuous_coe.comp continuous_subtype_val
+  have hf : Continuous f := NNReal.continuous_coe.comp continuous_subtypeVal
   let U := f ⁻¹' Set.Ioo ((1 : ℝ) / (k + 1)) (k + 1 : ℝ)
   have hU : IsOpen U := isOpen_Ioo.preimage hf
   refine ⟨k, mem_interior_iff_mem_nhds.mpr ?_⟩
@@ -162,7 +162,7 @@ def brownianChamberEntranceCoverRestrict {n : ℕ} (k l : ℕ) (hkl : k ≤ l)
     (X : Fin n → C(brownianChamberEntranceCover l, ℝ)) :
     Fin n → C(brownianChamberEntranceCover k, ℝ) :=
   fun i => (X i).comp ⟨fun t => ⟨t.1, brownianChamberEntranceCover_mono hkl t.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- Restriction between cover windows is measurable, by
 `ContinuousMap.measurable_iff_eval`. -/
@@ -247,7 +247,7 @@ theorem exists_brownianChamberEntranceCoverGlue {n : ℕ} :
       apply Measurable.subtype_mk
       apply Measurable.of_eval
       intro k
-      exact (measurable_pi_apply i).comp ((measurable_pi_apply k).comp measurable_subtype_coe)
+      exact (measurable_pi_apply i).comp ((measurable_pi_apply k).comp measurable_subtypeVal)
     have hg : Measurable (glue K brownianChamberEntranceCover_interior_cover) := by
       convert measurable_glue K brownianChamberEntranceCover_interior_cover
         isCompact_brownianChamberEntranceCover using 1

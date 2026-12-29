@@ -150,7 +150,7 @@ theorem isOpen_U_diff (α : OmegaOne) (n : ℕ) :
     IsOpen ({z | z ∉ ((↑) '' Iic α : Set (OnePoint OmegaOne))} ×ˢ
       {v : Set.Icc (-1 : ℝ) 1 | 0 < (v : ℝ) ∧ (v : ℝ) < 1 / ((n : ℝ) + 2)}) :=
   (isOpen_compl_image_Iic α).prod
-    ((isOpen_Ioo (a := (0 : ℝ)) (b := 1 / ((n : ℝ) + 2))).preimage continuous_subtype_val)
+    ((isOpen_Ioo (a := (0 : ℝ)) (b := 1 / ((n : ℝ) + 2))).preimage continuous_subtypeVal)
 
 /-- Each `U α n` is plank-open. -/
 theorem isPlankOpen_U (α : OmegaOne) (n : ℕ) : IsPlankOpen (U α n) := by
@@ -358,7 +358,7 @@ instance semiregularSpace : SemiregularSpace AlexandroffPlank := by
       {v : Set.Icc (-1 : ℝ) 1 | 0 ≤ (v : ℝ) ∧ (v : ℝ) ≤ 1 / ((n : ℝ) + 2)}
     have hAc : IsClosed A :=
       (isOpenEmbedding_coe.isOpenMap _ (OmegaOne.isOpen_Iic α)).isClosed_compl.prod
-        (isClosed_Icc.preimage continuous_subtype_val)
+        (isClosed_Icc.preimage continuous_subtypeVal)
     have hUA : ofP '' U α n ⊆ toP ⁻¹' A := by
       rintro _ ⟨y, (rfl | ⟨hz, hv0, hvn⟩), rfl⟩
       · exact ⟨fun ⟨j, _, hj⟩ ↦ coe_ne_infty j hj, show (0 : ℝ) ≤ 0 from le_rfl,
@@ -607,7 +607,7 @@ theorem pseudocompactSpace : PseudocompactSpace AlexandroffPlank := by
   refine ⟨-M, ?_⟩
   rintro _ ⟨x, rfl⟩
   have := hM ⟨x, rfl⟩
-  simp only [ContinuousMap.neg_apply] at this
+  simp only [neg_apply] at this
   linarith
 
 /-- **The plank is pseudocompact but not countably compact.** -/

@@ -214,7 +214,7 @@ private theorem measurableSet_allJumpsInterior (m : ℕ) (xy : TimeInterval) :
       (continuous_pathLength_joint xy)).inter ?_
     refine isClosed_iUnion_of_finite fun j => ?_
     have hj : Continuous (fun p : RowProfiles m × jumpSimplex m xy => p.2.val j) :=
-      (continuous_apply j).comp (continuous_subtype_val.comp continuous_snd)
+      (continuous_apply j).comp (continuous_subtypeVal.comp continuous_snd)
     exact (isClosed_le hj continuous_const).union (isClosed_le continuous_const hj)
   -- The compact simplex makes the projection of this bad set closed.
   convert (isClosedMap_fst_of_compactSpace _ hc).measurableSet.compl using 1

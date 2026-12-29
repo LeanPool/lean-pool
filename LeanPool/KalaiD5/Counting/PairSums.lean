@@ -92,7 +92,7 @@ private theorem antipode_ne_self (hc : CentralAt 0 P) {k : ℕ} (hk1 : 1 ≤ k)
     antipode hc G ≠ G := by
   intro h
   have hG : (G.1 : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
       have := (Face.rank_eq_zero_iff G.1).2 h0
       omega
   refine hc.neg_ne_self G.1.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.1 : Set E)) h)
@@ -248,7 +248,7 @@ private theorem finsum_pairLift_toricG2_eq {F : Type*} [AddCommGroup F] [Module 
     induction π using Quotient.inductionOn with
     | h G =>
       have hne : ((G : Face X) : Set F).Nonempty :=
-        nonempty_iff_ne_empty.2 fun h0 ↦ by
+        ne_empty_iff_nonempty.1 fun h0 ↦ by
           have := G.2
           simp [(Face.rank_eq_zero_iff G.1).2 h0] at this
       have h4 : finrank ℝ (vectorSpan ℝ ((G : Face X) : Set F)) = 4 := by

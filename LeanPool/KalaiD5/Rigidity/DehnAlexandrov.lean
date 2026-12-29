@@ -119,7 +119,7 @@ theorem rowspace_twoSkeleton_of_finrank_eq_three {X : Set E} (hX : PolytopeSet X
   have hrank : finrank ℝ (eqLoads (Set.extremePoints ℝ X)) =
       finrank ℝ (rowspace (twoSkeleton X a)) := by
     omega
-  have hne : X.Nonempty := Set.nonempty_iff_ne_empty.2 fun h => by
+  have hne : X.Nonempty := Set.ne_empty_iff_nonempty.1 fun h => by
     rw [h, vectorSpan_empty, finrank_bot] at h3
     omega
   have h4 := hX.finrank_vectorSpan_add_one_le_ncard hne

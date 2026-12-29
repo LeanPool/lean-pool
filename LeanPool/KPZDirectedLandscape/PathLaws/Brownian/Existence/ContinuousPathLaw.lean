@@ -69,7 +69,7 @@ theorem existsUnique_continuousPathLaw :
   have hEae : ∀ᵐ ω ∂μ, ω ∈ E := by
     exact (prob_compl_eq_zero_iff hEm).2 hEone |> mem_ae_iff.mpr
   let : IsProbabilityMeasure μE :=
-    (MeasurableEmbedding.subtype_coe hEm).isProbabilityMeasure_comap
+    (MeasurableEmbedding.subtypeVal hEm).isProbabilityMeasure_comap
       (by simpa only [Subtype.range_coe] using hEae)
   let Q : ProbabilityMeasure C(↥I, S) := ⟨μE.map H, inferInstance⟩
   -- Each finite collection of modification equalities transfers its marginal.
@@ -87,12 +87,12 @@ theorem existsUnique_continuousPathLaw :
     change μE.map (fun ω : E => fun u : F => H ω u) = P F
     rw [Measure.map_congr hae]
     have hraw : μE.map (Subtype.val : E → (↥I → S)) = μ := by
-      exact (map_comap_subtype_coe hEm μ).trans
+      exact (map_comap_subtypeVal hEm μ).trans
         (Measure.restrict_eq_self_of_ae_mem hEae)
     calc
       μE.map (fun ω : E => fun u : F => ω.1 u) =
           (μE.map (Subtype.val : E → (↥I → S))).map F.restrict :=
-        (Measure.map_map (Finset.measurable_restrict F) measurable_subtype_coe).symm
+        (Measure.map_map (Finset.measurable_restrict F) measurable_subtypeVal).symm
       _ = P F := by rw [hraw, hμ F]
   refine ⟨Q, hQ, ?_⟩
   -- Evaluations on the whole time set determine the continuous-path law.

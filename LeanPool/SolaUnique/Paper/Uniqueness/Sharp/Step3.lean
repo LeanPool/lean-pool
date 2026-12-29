@@ -76,7 +76,7 @@ namespace PLaplace.Paper.lemSharp
 private theorem measurableEmbedding_carrierInclusion {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
     MeasurableEmbedding (carrierInclusion P Ω) := by
-  have hc : Continuous (carrierInclusion P Ω) := continuous_subtype_val.subtype_mk _
+  have hc : Continuous (carrierInclusion P Ω) := continuous_subtypeVal.subtype_mk _
   refine ⟨fun x y h => Subtype.ext (congrArg (fun z : ↥(P.carrier Ω) => (z : Fin n → ℝ)) h),
       hc.measurable, fun U hU => ?_⟩
   have heq : carrierInclusion P Ω '' U =
@@ -88,8 +88,8 @@ private theorem measurableEmbedding_carrierInclusion {n : ℕ} (P : Problem)
     · rintro ⟨y, hy, he⟩
       exact ⟨y, hy, Subtype.ext he⟩
   rw [heq]
-  exact measurable_subtype_coe
-    ((MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet).measurableSet_image.2 hU)
+  exact measurable_subtypeVal
+    ((MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet).measurableSet_image.2 hU)
 
 private theorem integrable_signed_test {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (s : SignedMeasure X) (φ : X →ᵇ ℝ) :
@@ -161,9 +161,9 @@ private theorem measure_at_height_action {n : ℕ} {P : Problem}
   intro m δ
   have hm : IsFiniteMeasure m := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
   let d := lemSlicing.domainVolume Ω
-  have hemb := MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+  have hemb := MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) d m :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
+    ⟨measurable_subtypeVal, map_comap_subtypeVal Ω.isOpen.measurableSet volume⟩
   have hd : IsFiniteMeasure d := by
     have : IsFiniteMeasure (d.map (Subtype.val : Ω → Fin n → ℝ)) := hpres.map_eq.symm ▸ hm
     exact Measure.isFiniteMeasure_of_map hpres.measurable.aemeasurable

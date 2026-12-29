@@ -242,7 +242,7 @@ theorem chart (s : G.Star) (i) : LocalHomeomorphismAt (q ∘ s.h i) s.t := by
     .of_continuous_injective_isOpenMap ?_ ?_ ?_⟩
   · rw [continuous_iff_isClosed]
     intro C hC
-    have hc := G.closedK.isClosedMap_subtype_val _ (hC.preimage G.quotient.continuous)
+    have hc := G.closedK.isClosedMap_subtypeVal _ (hC.preimage G.quotient.continuous)
     have eq : V.domRestrict (q ∘ s.h i) ⁻¹' C =
         ⋃ a, V.domRestrict (s.h a) ⁻¹' (Subtype.val '' (G.proj ⁻¹' C)) := by
       ext x
@@ -277,7 +277,7 @@ theorem chart (s : G.Star) (i) : LocalHomeomorphismAt (q ∘ s.h i) s.t := by
         exact ⟨x, hx, (((hV x.2).2.2 i y).2 ⟨a, ha⟩).symm⟩
     rw [eq]
     refine isOpen_induced (isOpen_iUnion fun a =>
-      LocalHomeomorphismAt.isOpen_image (hVo.isOpenMap_subtype_val _ hS) ?_)
+      LocalHomeomorphismAt.isOpen_image (hVo.isOpenMap_subtypeVal _ hS) ?_)
     rintro _ ⟨x, _, rfl⟩
     exact (hV x.2).2.1 a
 

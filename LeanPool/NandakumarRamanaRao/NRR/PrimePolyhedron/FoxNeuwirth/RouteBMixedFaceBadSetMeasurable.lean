@@ -168,7 +168,7 @@ theorem isClosed_mixedFaceThresholdBadSet
       StandardSimplex.ofDelta
     have hf : Continuous f := by
       rw [continuous_induced_rng]
-      exact continuous_subtype_val
+      exact continuous_subtypeVal
     have hrange : Set.range f = Set.univ := by
       ext w
       constructor

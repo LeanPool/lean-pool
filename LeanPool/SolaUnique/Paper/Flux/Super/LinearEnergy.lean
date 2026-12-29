@@ -221,7 +221,7 @@ private theorem cutoff_test_energy {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
     _ _ hTest hTestTop ⟨tsupport ψ, hψc, hψQ, Eventually.of_forall ht0⟩ _ hfHqc hfHeq
   rw [hpos, integral_zero_measure, sub_zero] at hTestEq
   let L : Set Q := Subtype.val ⁻¹' tsupport ζ
-  have hLm : MeasurableSet L := (isClosed_tsupport ζ).measurableSet.preimage measurable_subtype_coe
+  have hLm : MeasurableSet L := (isClosed_tsupport ζ).measurableSet.preimage measurable_subtypeVal
   have hLc : IsCompact L := by
     rw [Subtype.isCompact_iff, image_preimage_eq_of_subset
       (fun x hx => ⟨⟨x, hζQ hx⟩, rfl⟩)]

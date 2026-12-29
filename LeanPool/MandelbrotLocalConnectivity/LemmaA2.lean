@@ -3812,7 +3812,7 @@ lemma W0_hull {K : Set ℂ} (hK : IsCompact K) (hKW : K ⊆ W0 𝒰 B j) {x : �
       (fun z hz => hn z (hfr hz)) (subset_closure (hrV hw))
     exact ((differentiable_GG (B n)).sub differentiable_id).diffContOnCl
   have hne : (frontier V).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h
     rcases isClopen_iff.1 (isClopen_iff_frontier_eq_empty.2 h) with h1 | h1
     · rw [h1] at hxV; exact hxV
@@ -5986,7 +5986,7 @@ lemma rad_critical {c : ℂ} {F : Set ℂ} (hc : c ∈ F) {p q : ℂ → ℂ} (h
     set k : ℂ → ℂ := fun s => s * Complex.exp (g (s ^ 2) / 2)
     have hk : ∀ s ∈ ball (0 : ℂ) 1, k s ^ 2 + c = q (s ^ 2) := fun s hs => by
       simp only [k]
-      rw [hqu, ← hgu _ (hsq s hs), mul_pow, ← Complex.exp_nat_mul]
+      rw [hqu, ← hgu _ (hsq s hs), mul_pow, ← Complex.exp_natCast_mul]
       push_cast; ring_nf
     have hkd : DifferentiableOn ℂ k (ball 0 1) :=
       differentiableOn_id.mul ((hg.comp (differentiableOn_id.pow 2) hsq).div_const 2).cexp
@@ -6002,7 +6002,7 @@ lemma rad_critical {c : ℂ} {F : Set ℂ} (hc : c ∈ F) {p q : ℂ → ℂ} (h
       have e3 : deriv k 0 = Complex.exp (g 0 / 2) := by
         have : HasDerivAt k _ 0 := e2
         rw [this.deriv]; simp
-      rw [e3, ← norm_pow, ← Complex.exp_nat_mul, ← hu0, ← hgu 0 h00]
+      rw [e3, ← norm_pow, ← Complex.exp_natCast_mul, ← hu0, ← hgu 0 h00]
       push_cast; ring_nf
     rw [← hk0, h8, norm_mul]
     have := norm_nonneg (deriv p 0)

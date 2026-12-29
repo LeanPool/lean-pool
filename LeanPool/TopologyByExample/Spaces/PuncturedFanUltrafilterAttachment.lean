@@ -70,7 +70,7 @@ instance [TotallyDisconnectedSpace R] : BiconnectedSpace (FanCap R) :=
 theorem not_stronglyConnected_fan : ¬ StronglyConnectedSpace (FanCap R) := by
   let h : KnasterKuratowski.params → ℝ := fun q ↦ max 0 (1/4 - q.val.2)
   have hh : Continuous h := continuous_const.max (continuous_const.sub
-    (continuous_snd.comp continuous_subtype_val))
+    (continuous_snd.comp continuous_subtypeVal))
   let g : KnasterKuratowski.params ⊕ R → ℝ := Sum.elim h (fun _ ↦ 0)
   have hg : Continuous g := continuous_sum_dom.mpr ⟨hh,continuous_const⟩
   let f : C(FanCap R, ℝ) := ⟨extendZero g, continuous_zeroExtension hg (by

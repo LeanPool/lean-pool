@@ -164,7 +164,7 @@ theorem exists_polygon_zeroSets (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : �
       ⟨⟨depBody ν, IsFaceOf.self hK.convex⟩, ⟨p, hp⟩⟩
     have hLne : ∀ L : {L : Face (depBody ν) // L.rank = finrank ℝ (vectorSpan ℝ (depBody ν))},
         (L.1 : Set (ι → ℝ)).Nonempty := fun L ↦ by
-      rw [nonempty_iff_ne_empty]
+      rw [← ne_empty_iff_nonempty]
       intro hemp
       have := (Face.rank_eq_zero_iff L.1).2 hemp
       have := L.2

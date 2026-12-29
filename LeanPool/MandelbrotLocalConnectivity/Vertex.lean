@@ -2488,7 +2488,7 @@ theorem area_bound {k : ℕ} (hk : 0 < k) {mm Z : ℂ → ℂ} {ξ : ℂ} (hξ :
     have : Z μ / (k : ℂ) ^ 2 = ((1 / (k : ℝ) ^ 2 : ℝ) : ℂ) * Z μ := by push_cast; ring
     rw [this, re_ofReal_mul]; ring
   have hexp : ∀ μ ∈ ball (0 : ℂ) 1, exp (ν μ - Z μ / k) = 1 := fun μ hμ => by
-    rw [exp_sub, (hν μ hμ).1, hZm μ hμ, mul_pow, hξ, one_mul, ← exp_nat_mul]
+    rw [exp_sub, (hν μ hμ).1, hZm μ hμ, mul_pow, hξ, one_mul, ← exp_natCast_mul]
     have : (k : ℂ) * (Z μ / k ^ 2) = Z μ / k := by field_simp
     rw [this, div_self (exp_ne_zero _)]
   -- the difference is constant
@@ -2630,7 +2630,7 @@ lemma inverse_branch (c : ℂ) {a : ℂ} {R : ℝ} (hR : 0 < R) (j : ℕ) :
     have hs : DifferentiableOn ℂ s (ball a R) := (hl.div_const 2).cexp
     have hs2 : ∀ z ∈ ball a R, s z ^ 2 = G z - c := fun z hz => by
       simp only [s]
-      rw [← exp_nat_mul, ← hl2 z hz]; congr 1; push_cast; ring
+      rw [← exp_natCast_mul, ← hl2 z hz]; congr 1; push_cast; ring
     have hsw : s ((f c)^[j] (f c w)) ^ 2 = w ^ 2 := by rw [hs2 _ hw, hGw, hfe]; ring
     have hstep : ∀ z ∈ ball a R, ∀ y, y ^ 2 = s z ^ 2 → (f c)^[j + 1] y = z :=
       fun z hz y hy => by
@@ -3723,7 +3723,7 @@ theorem lemma_5_3 (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : �
   have hwC : C / (k : ℝ) ^ 2 ≤ C := div_le_self (by linarith) (one_le_pow₀ hk1)
   have hpow : (‖m nm (ψ 0) (G 0)‖ ^ k)⁻¹ = Real.exp (-(R / k)) :=
     by
-    rw [hM, norm_mul, hξn, one_mul, Complex.norm_exp, ← Real.exp_nat_mul, ← Real.exp_neg]
+    rw [hM, norm_mul, hξn, one_mul, Complex.norm_exp, ← Real.exp_natCast_mul, ← Real.exp_neg]
     have : Z 0 / (k : ℂ) ^ 2 = ((1 / (k : ℝ) ^ 2 : ℝ) : ℂ) * Z 0 := by push_cast; ring
     rw [this, re_ofReal_mul]; congr 1; field_simp; rfl
   have hR0 : 0 < R := by linarith

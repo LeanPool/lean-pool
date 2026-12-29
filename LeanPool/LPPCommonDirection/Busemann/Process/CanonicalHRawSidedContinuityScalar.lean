@@ -104,7 +104,7 @@ theorem canonical_H_scalar_raw_sided_continuity (μ : Measure ℝ)
   have hCoordinate (h : CoalescingTilt μ) (v : ℕ → CoalescingTilt μ)
       (hv : Tendsto v atTop (𝓝 h)) :
       Tendsto (fun n => (v n).val.1) atTop (𝓝 h.val.1) :=
-    ((continuous_fst.comp continuous_subtype_val).tendsto h).comp hv
+    ((continuous_fst.comp continuous_subtypeVal).tendsto h).comp hv
   have hDiagonalLeft (h : CoalescingTilt μ) (v : ℕ → CoalescingTilt μ)
       (hvSide : ∀ n, (v n).val.1 < h.val.1)
       (hv : Tendsto v atTop (𝓝 h)) :

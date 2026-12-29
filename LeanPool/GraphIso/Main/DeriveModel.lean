@@ -289,7 +289,7 @@ theorem derived_colPart (hW : Invariant M W) (hT : Transitive M W) (hh : IsHint 
     exact ⟨B₀, hB₀, rfl, dm_card_subLab (hsub B₀ hB₀)⟩
   have htr : ∀ γ δ : ↥Ob, ∃ g : K, restrictHom (psiK ψ K) Ob hinv g γ = δ := by
     intro γ δ
-    obtain ⟨g, hg⟩ := htrOb γ γ.2 δ δ.2
+    obtain ⟨g, hg⟩ := htrOb γ γ.property δ δ.property
     exact ⟨g, Subtype.ext (by rw [restrictHom_apply]; exact hg)⟩
   have hΨsys : IsBlockSys (restrictHom (psiK ψ K) Ob hinv) Ψ := by
     refine ⟨fun B hB => ?_, fun B hB C hC hBC => ?_, fun x => ?_, fun g B hB => ?_⟩
@@ -304,8 +304,8 @@ theorem derived_colPart (hW : Invariant M W) (hT : Transitive M W) (hh : IsHint 
       intro x hx hx'
       exact Finset.disjoint_left.1 hd (dm_mem_subLab.1 hx) (dm_mem_subLab.1 hx')
     · refine ⟨subLab Ob (p.blk x ∩ Ob), Finset.mem_image.2 ⟨_, Finset.mem_image.2
-        ⟨x, x.2, rfl⟩, rfl⟩, dm_mem_subLab.2 (Finset.mem_inter.2 ⟨hp.mem_blk _
-          (Finset.mem_univ _), x.2⟩)⟩
+        ⟨x, x.property, rfl⟩, rfl⟩, dm_mem_subLab.2 (Finset.mem_inter.2 ⟨hp.mem_blk _
+          (Finset.mem_univ _), x.property⟩)⟩
     · obtain ⟨B₀, hB₀, rfl, -⟩ := hcardB B hB
       rw [setAct_apply, ← subLab_smul]
       exact Finset.mem_image.2 ⟨_, hbinv _ ⟨g, rfl⟩ B₀ hB₀, rfl⟩

@@ -67,7 +67,7 @@ private theorem lintegral_min_edge_sq_lt_top
     rw [← hmap, lintegral_map (by fun_prop) (measurable_pi_apply _)] at hSq
     exact hSq
   refine lt_of_le_of_lt (lintegral_mono fun ω => ?_) hedge
-  exact pow_le_pow_left' (ENNReal.coe_le_coe.2
+  exact pow_le_pow_left (ENNReal.coe_le_coe.2
     ((min_le_left _ _).trans (min_le_left _ _))) 2
 
 private noncomputable def planePtEquiv : AhlbergHoffman.Plane ≃ₗ[ℝ] Pt 1 :=
@@ -100,7 +100,7 @@ private theorem isTimeConstant_shapeNormToPtNorm {P : Measure (Config 1)}
     (AhlbergHoffman.Strict.MI.ae_tendsto_radial hν z)] with ω hω
   simpa only [AhlbergHoffman.Bridge.passageTime_eq, MeasurableEquiv.apply_symm_apply,
     AhlbergHoffman.Bridge.toVertex_zero, AhlbergHoffman.Shape.toVertex_nsmul,
-    shapeNormToPtNorm, Seminorm.comp_apply, LinearEquiv.coe_coe, ← hpoint,
+    shapeNormToPtNorm, Seminorm.comp_apply, LinearEquiv.coe_toLinearMap, ← hpoint,
     LinearEquiv.symm_apply_apply] using hω
 
 /-- `ν({τ_*}) < 1/2` (with an exponential moment) implies (W) (Harris, `p_c(ℤ²) ≥ 1/2`). -/

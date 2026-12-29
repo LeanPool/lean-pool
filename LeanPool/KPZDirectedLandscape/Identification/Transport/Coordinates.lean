@@ -42,7 +42,7 @@ theorem r4upToDOV_apply (p : R4up) :
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     have h (i : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 i :=
-      (continuous_apply i).comp continuous_subtype_val
+      (continuous_apply i).comp continuous_subtypeVal
     exact (h 0).prodMk ((h 2).prodMk ((h 1).prodMk (h 3)))
 
 /-- The inverse coordinate change on a DOV point. -/

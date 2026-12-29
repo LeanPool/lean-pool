@@ -114,7 +114,7 @@ private theorem floorPaddingNumerical {d : ℕ} (hd : 0 < d)
     calc
       _ = D ^ 2 * Real.exp (-2 * Real.log 4 * (δ * L / 64)) := by
         dsimp only [e]
-        rw [mul_pow, ← Real.exp_nat_mul]
+        rw [mul_pow, ← Real.exp_natCast_mul]
         congr 2
         push_cast
         ring

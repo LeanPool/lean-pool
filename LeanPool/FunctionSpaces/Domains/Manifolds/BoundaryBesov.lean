@@ -174,8 +174,8 @@ noncomputable def boundaryChartChange : Rd.CutoffDiffeo (Set.univ : Set (bdry n)
     ((𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').source)
   U' := (fun y' : bdry n => (y' : EuclideanSpace ℝ (Fin n))) ⁻¹'
     ((𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').target)
-  isOpen_U := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U.preimage continuous_subtype_val
-  isOpen_U' := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U'.preimage continuous_subtype_val
+  isOpen_U := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U.preimage continuous_subtypeVal
+  isOpen_U' := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U'.preimage continuous_subtypeVal
   Phi x' := (flatDomain n).proj ((𝓡∂ n).extendCoordChange e e' x')
   Psi y' := (flatDomain n).proj (((𝓡∂ n).extendCoordChange e e').symm y')
   chi y' := (BesovAtlas.chartChange he he' c hc hcs).chi y'

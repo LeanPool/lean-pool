@@ -94,14 +94,14 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
     {c : ℝ} (hc : 1 ≤ c)
     (hword : ∀ rate : ℝ, c + 3 ≤ rate →
       ∀ (m : ℕ) (w : CollisionWord 4 m),
-        (∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β) →
+        (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) →
         ∀ t : ℝ, 0 < t → t ≤ T →
           WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
             (fun y : Configuration 4 => a * configurationOneNorm y) p 2
             (fun (z : FusedConfiguration β) (y : Configuration 4) =>
               ∫⁻ u in Ioo 0 t, ∫⁻ z' : FusedConfiguration β,
                 ENNReal.ofReal (collisionKernel β θ u z z') *
-                  diagramKernel θ (List.ofFn w.1) (t - u) (collisionEmbedding β z') y)
+                  diagramKernel θ (List.ofFn w.val) (t - u) (collisionEmbedding β z') y)
             (ENNReal.ofReal (c ^ (m + 1) * ((m : ℝ) + 1) ^ 3 *
               (c / Real.log (rate - c - 1)) ^ m * Real.exp (rate * t) * t ^ (-1 / p)))) :
     ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 < t → t ≤ T →
@@ -153,34 +153,34 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
     let B : ℕ → ℝ := fun m => c ^ (m + 1) * ((m : ℝ) + 1) ^ 3 *
       (c / Real.log (rate - c - 1)) ^ m * Real.exp (rate * t) * t ^ (-1 / p)
     let K : ∀ m : ℕ, CollisionWord 4 m → FusedConfiguration β → Configuration 4 → ℝ≥0∞ :=
-      fun m w z y => if hvalid : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then
+      fun m w z y => if hvalid : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then
         ∫⁻ u in Ioo 0 t, ∫⁻ z' : FusedConfiguration β,
           ENNReal.ofReal (collisionKernel β θ u z z') *
-            diagramKernel θ (List.ofFn w.1) (t - u) (collisionEmbedding β z') y
+            diagramKernel θ (List.ofFn w.val) (t - u) (collisionEmbedding β z') y
         else 0
     let D : ∀ m : ℕ, CollisionWord 4 m → ℝ≥0∞ := fun m w =>
-      if ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then ENNReal.ofReal (B m) else 0
+      if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then ENNReal.ofReal (B m) else 0
     have hmeas (m : ℕ) (w : CollisionWord 4 m) :
         Measurable (Function.uncurry (K m w)) := by
-      by_cases hw : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+      by_cases hw : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
       · have hJ : Measurable (collisionTimeKernel β θ) := measurable_collisionTimeKernel β θ
-        have hPath : Measurable (pathTimeKernel θ (List.ofFn w.1)
+        have hPath : Measurable (pathTimeKernel θ (List.ofFn w.val)
             (collisionEmbedding β) id) :=
-          measurable_pathTimeKernel θ (List.ofFn w.1) (measurable_collisionEmbedding β)
+          measurable_pathTimeKernel θ (List.ofFn w.val) (measurable_collisionEmbedding β)
             measurable_id
-        have hTail : Measurable (tailWordTimeKernel θ β (List.ofFn w.1)) :=
+        have hTail : Measurable (tailWordTimeKernel θ β (List.ofFn w.val)) :=
           measurable_timeKernelComp volume (measurable_causalKernel hJ)
             (measurable_causalKernel hPath)
         have hmap : Measurable (fun q : FusedConfiguration β × Configuration 4 =>
             (t, q.1, q.2)) := by fun_prop
         have hcomp := hTail.comp hmap
         have heq : Function.uncurry (K m w) =
-            fun q => tailWordTimeKernel θ β (List.ofFn w.1) (t, q.1, q.2) := by
+            fun q => tailWordTimeKernel θ β (List.ofFn w.val) (t, q.1, q.2) := by
           funext q
-          change (if hw' : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β then _ else 0) = _
+          change (if hw' : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then _ else 0) = _
           rw [dite_eq_left hw]
-          change tailWordKernel θ β (List.ofFn w.1) t q.1 q.2 = _
-          exact tailWordKernel_eq_tailWordTimeKernel θ β (List.ofFn w.1) t q.1 q.2
+          change tailWordKernel θ β (List.ofFn w.val) t q.1 q.2 = _
+          exact tailWordKernel_eq_tailWordTimeKernel θ β (List.ofFn w.val) t q.1 q.2
         rw [heq]
         exact hcomp
       · have heq : (Function.uncurry (K m w) :
@@ -193,11 +193,11 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
         WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
           (fun y : Configuration 4 => a * configurationOneNorm y) p 2
           (K m w) (D m w) := by
-      by_cases hw : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+      by_cases hw : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
       · have hk : K m w = fun z y =>
             ∫⁻ u in Ioo 0 t, ∫⁻ z' : FusedConfiguration β,
               ENNReal.ofReal (collisionKernel β θ u z z') *
-                diagramKernel θ (List.ofFn w.1) (t - u) (collisionEmbedding β z') y := by
+                diagramKernel θ (List.ofFn w.val) (t - u) (collisionEmbedding β z') y := by
           funext z y
           simp [K, hw]
         have hD : D m w = ENNReal.ofReal (B m) := by simp [D, hw, B]
@@ -232,7 +232,7 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
       rw [tsum_fintype]
       apply Finset.sum_congr rfl
       intro w hw
-      by_cases hw : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+      by_cases hw : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
       · simp [K, hw]
       · simp [K, hw]
     rw [hkernel] at hsumAll
@@ -244,7 +244,7 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
         ∑ w : CollisionWord 4 m, D m w ≤
             ∑ _w : CollisionWord 4 m, ENNReal.ofReal (B m) :=
           Finset.sum_le_sum fun w _ => by
-            by_cases hw : ∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β
+            by_cases hw : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
             · simp [D, hw]
             · simp [D, hw]
         _ = ENNReal.ofReal ((Fintype.card (CollisionWord 4 m) : ℝ) * B m) := by

@@ -163,7 +163,7 @@ private theorem SphereHomology.Latitude.vector_continuous (n : ℕ) :
   · exact
       (radius_continuous.comp continuous_fst).mul
         ((PiLp.continuous_apply 2 (fun _ : Fin (n + 1) => ℝ) j).comp
-          (continuous_subtype_val.comp continuous_snd))
+          (continuous_subtypeVal.comp continuous_snd))
 
 @[continuity, fun_prop]
 private theorem SphereHomology.Latitude.point_continuous (n : ℕ) :

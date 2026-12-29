@@ -167,7 +167,7 @@ theorem smoothDDC_eq_sum {u : E → ℝ} {z : E} (hu : ContDiffAt ℝ 2 u z) :
     fun v w => realHessian_eq_fderiv u z v w
   ext w
   rw [eq_vec_two w, smoothDDC_apply_eq_realHessian hu]
-  simp only [ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [sum_apply, ContinuousAlternatingMap.smul_apply,
     smul_eq_mul, coeffForm_apply]
   set H := fderiv ℝ (fderiv ℝ u) z
   have hexp : ∀ x y : E, ∑ a, ∑ b, coordCLM n a x * coordCLM n b y *

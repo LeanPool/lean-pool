@@ -312,11 +312,11 @@ private abbrev PeriodFamily.Homology.SlitBaseLift :=
 
 private def PeriodFamily.Homology.upperBaseInclusion :
     C(upperBase, SpecialPeriods.TriangleRegularQuotient) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def PeriodFamily.Homology.lowerBaseInclusion :
     C(lowerBase, SpecialPeriods.TriangleRegularQuotient) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem PeriodFamily.Homology.upperLift_existsUnique (b : SlitBaseLift) :
     ∃! s : C(upperBase, SpecialPeriods.TriangleRegularPoint),
@@ -1366,7 +1366,7 @@ private def PeriodFamily.Homology.intersectionPiece
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) (i : Fin 3) :
     TopologicalSpace.Opens (familyIntersection D) :=
   ⟨Subtype.val ⁻¹' (overlapFamily D (intersectionIndex i) : Set D.Space),
-    (overlapFamily D (intersectionIndex i)).isOpen.preimage continuous_subtype_val⟩
+    (overlapFamily D (intersectionIndex i)).isOpen.preimage continuous_subtypeVal⟩
 
 private theorem PeriodFamily.Homology.intersectionPiece_pairwise_disjoint
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) :
@@ -1419,7 +1419,7 @@ private def PeriodFamily.Homology.intersectionToLower
 private theorem PeriodFamily.Homology.intersectionToUpper_comp_piece
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) (i : Fin 3) :
     (intersectionToUpper D).comp
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(intersectionPiece D i, familyIntersection D)) =
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(intersectionPiece D i, familyIntersection D)) =
       (overlapFamilyToUpper D (intersectionIndex i)).comp
         (intersectionPieceHomeomorph D i : C(_, _)) :=
   rfl
@@ -1427,7 +1427,7 @@ private theorem PeriodFamily.Homology.intersectionToUpper_comp_piece
 private theorem PeriodFamily.Homology.intersectionToLower_comp_piece
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) (i : Fin 3) :
     (intersectionToLower D).comp
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(intersectionPiece D i, familyIntersection D)) =
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(intersectionPiece D i, familyIntersection D)) =
       (overlapFamilyToLower D (intersectionIndex i)).comp
         (intersectionPieceHomeomorph D i : C(_, _)) :=
   rfl
@@ -1543,7 +1543,7 @@ private abbrev PeriodFamily.Homology.openPartitionSum {X : Type} [TopologicalSpa
 
 private def PeriodFamily.Homology.openPartitionInclusion {X : Type} [TopologicalSpace X]
     (U : Fin 3 → TopologicalSpace.Opens X) (i : Fin 3) : C(U i, X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def PeriodFamily.Homology.openPartitionSumMap {X : Type} [TopologicalSpace X]
     (U : Fin 3 → TopologicalSpace.Opens X) : C(openPartitionSum U, X) :=
@@ -1553,8 +1553,8 @@ private def PeriodFamily.Homology.openPartitionSumMap {X : Type} [TopologicalSpa
 
 private theorem PeriodFamily.Homology.openPartitionSumMap_isOpenMap {X : Type} [TopologicalSpace X]
     (U : Fin 3 → TopologicalSpace.Opens X) : IsOpenMap (openPartitionSumMap U) :=
-  (U 0).isOpen.isOpenMap_subtype_val.sumElim
-    ((U 1).isOpen.isOpenMap_subtype_val.sumElim (U 2).isOpen.isOpenMap_subtype_val)
+  (U 0).isOpen.isOpenMap_subtypeVal.sumElim
+    ((U 1).isOpen.isOpenMap_subtypeVal.sumElim (U 2).isOpen.isOpenMap_subtypeVal)
 
 public
 theorem PeriodFamily.Homology.openPartitionInclusion_ne_mo1973_25234 {X : Type}

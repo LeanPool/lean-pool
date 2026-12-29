@@ -93,7 +93,8 @@ theorem ordering (q : P) (ho : orderOf q = 31) (b : Fin 31) :
   have cyc := Equiv.Perm.isCycle_of_prime_order'' (σ := q)
     (by rw [card]; decide) (ho.trans card.symm)
   have all : q.support = univ := eq_univ_of_card _ (cyc.orderOf.symm.trans (ho.trans card.symm))
-  have moved (i : Fin 31) : q i ≠ i := Equiv.Perm.mem_support.mp (by rw [all]; exact mem_univ _)
+  have moved (i : Fin 31) : q i ≠ i :=
+      Equiv.Perm.mem_supportFinset_iff.mp (by rw [all]; exact mem_univ _)
   let f (i : Fin 31) := (q ^ i.val) b
   have sur : Function.Surjective f := by
     intro j

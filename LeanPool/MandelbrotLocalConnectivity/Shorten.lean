@@ -471,7 +471,7 @@ lemma var_le_of_lip {c : unitInterval → ℍ} {K : ℝ}
       rfl
     have h5 :=
       MonotoneOn.eVariationOn_eq (f := (Subtype.val : unitInterval → ℝ)) (s := univ)
-        ((Subtype.mono_coe _).monotoneOn _) (mem_univ 0) (mem_univ 1)
+        ((Subtype.val_monotone _).monotoneOn _) (mem_univ 0) (mem_univ 1)
     rw [h4, ← (show univ ∩ Icc (0 : unitInterval) 1 = univ from by
       ext x;
         simp only [univ_inter, mem_Icc, mem_univ, iff_true]; exact ⟨x.2.1, x.2.2⟩),
@@ -972,7 +972,7 @@ lemma exists_geodesic (x y : ℍ) :
     refine (dist_gray x hen _ _).trans (le_of_eq ?_)
     rw [← sub_mul, abs_mul, abs_of_pos hdp, mul_comm]
   have hcont : Continuous fun t : unitInterval => gray x hen (t * d) :=
-    (continuous_gray x hen).comp (continuous_subtype_val.mul continuous_const)
+    (continuous_gray x hen).comp (continuous_subtypeVal.mul continuous_const)
   refine
     ⟨⟨⟨_, hcont⟩, (congrArg (gray x hen) (by simp)).trans hc0,
         (congrArg (gray x hen) (by simp)).trans hc1⟩,
@@ -2002,7 +2002,7 @@ lemma dil_pt (e : ℕ) {x y : ℝ} (hy : 0 < y) : dil e (pt x y) = pt (x / 2 ^ e
   · rw [div_ofReal_im]
 
 lemma ee_dil (e : ℕ) (z : ℍ) : ee (dil e z) ^ 2 ^ e = ee z := by
-  rw [ee, ee, ← exp_nat_mul, coe_dil]; congr 1; push_cast; field_simp
+  rw [ee, ee, ← exp_natCast_mul, coe_dil]; congr 1; push_cast; field_simp
 
 lemma continuous_dil (e : ℕ) : Continuous (dil e) :=
   UpperHalfPlane.isEmbedding_coe.continuous_iff.2 (UpperHalfPlane.continuous_coe.div_const _)
@@ -2300,7 +2300,7 @@ theorem IsPair.exists_end {i : ℤ} {φ ϑ : ℝ} (h : Y.IsPair i φ ϑ) : ∃ u
       isPreconnected_iff_preconnectedSpace.1 isPreconnected_Ioi
     exact
       eq_of_locInj (A := Ioi (0 : ℝ)) (q := Y.p i) (F := fun x => G x) (G := fun x =>
-        Y.Φ i (pt φ x)) (g1.comp continuous_subtype_val)
+        Y.Φ i (pt φ x)) (g1.comp continuous_subtypeVal)
         ((Y.Φ_cont i).comp (continuousOn_iff_continuous_domRestrict.1 (continuousOn_pt φ)))
         (fun x => by rw [g3 _ x.2, Y.Φ_p]) (fun a => Y.locInj_p i _) (a :=
         ⟨1, mem_Ioi.2 one_pos⟩) g2 ⟨x, hx⟩
@@ -3291,7 +3291,7 @@ lemma near {i : ℤ} {φ : ℝ} {b : ℍ} {c : Path (Y.Φ i (pt (2 ^ τ * φ) sh
   have h4 : Real.exp (-(C₀ / 2 ^ m)) ≤ ‖b‖ :=
     by
     refine le_of_pow_le_pow_left₀ (n := 2 ^ m) (by positivity) (norm_nonneg _) ?_
-    rw [← Real.exp_nat_mul]; refine le_trans (le_of_eq ?_) h3
+    rw [← Real.exp_natCast_mul]; refine le_trans (le_of_eq ?_) h3
     congr 1; push_cast; field_simp
   have h5 := Real.add_one_le_exp (-(C₀ / 2 ^ m))
   have h6 : C₀ / 2 ^ m ≤ C₀ / 2 ^ (τ - 1) :=
@@ -3721,7 +3721,7 @@ lemma chord_le {z w : ℍ} {Λ : ℝ} (h : dist z w ≤ Λ) :
     _ = _ :=
       by
       have e : Real.exp (-dist o z) * Real.exp (Λ / 2) ^ 2 = Real.exp (Λ - dist o z) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; push_cast; ring
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; push_cast; ring
       calc
         _ = 4 * Real.exp (Λ - dist o z) * (Real.exp (-dist o z) * Real.exp (Λ / 2) ^ 2) :=
           by ring
@@ -4130,15 +4130,15 @@ lemma numbers (C₀ C₈ : ℝ) (hC₈ : 0 < C₈) :
   have hexp : ∀ x : ℝ, (2 : ℝ) ^ x = Real.exp (x * Real.log 2) := fun x => by
     rw [Real.rpow_def_of_pos two_pos, mul_comm]
   have hpow : ∀ m : ℕ, Real.exp y ^ m = Real.exp (m * y) := fun m =>
-    (Real.exp_nat_mul y m).symm
+    (Real.exp_natCast_mul y m).symm
   have hb0 : 0 < b₀ := by linarith
   have hby : b₀ ≤ Real.exp y := by rw [← Real.log_le_iff_le_exp hb0]; exact h6
   refine
     ⟨Real.exp y, Real.exp (20 * y), hb₀.trans hby, hb₁.trans hby, ?_, ?_, ?_, ?_, ?_, ?_, by
       exact_mod_cast hτ1, ?_⟩
   · rw [hpow, ← Real.exp_add, Real.exp_le_exp]; push_cast; linarith [show 0 ≤ y by linarith]
-  · rw [← Real.rpow_natCast 2 τ, hexp, ← Real.exp_nat_mul, hy]; congr 1; push_cast; ring
-  · rw [hexp, ← Real.exp_nat_mul, hy, ← Real.exp_neg]; congr 1; push_cast; ring
+  · rw [← Real.rpow_natCast 2 τ, hexp, ← Real.exp_natCast_mul, hy]; congr 1; push_cast; ring
+  · rw [hexp, ← Real.exp_natCast_mul, hy, ← Real.exp_neg]; congr 1; push_cast; ring
   · rw [Real.rpow_def_of_pos hL, Real.exp_le_exp]; nlinarith
   · rw [← Real.log_le_iff_le_exp (by linarith)]; linarith
   · have := Real.add_one_le_exp y
@@ -4157,7 +4157,8 @@ lemma log_ten_le (D : Data C) {L : ℝ} (hL : Real.log (10 * D.k) ≤ L) : 0 < L
     refine le_trans ?_ hL
     rw [Real.le_log_iff_exp_le (by positivity)]
     have h2 : Real.exp (Real.exp 1) ≤ Real.exp 1 ^ (3 : ℕ) := by
-      rw [← Real.exp_nat_mul]; exact Real.exp_le_exp.2 (by push_cast; linarith [Real.exp_one_lt_d9])
+      rw [← Real.exp_natCast_mul]; exact Real.exp_le_exp.2
+          (by push_cast; linarith [Real.exp_one_lt_d9])
     have h3 : Real.exp 1 ^ (3 : ℕ) ≤ 2.72 ^ 3 := pow_le_pow_left₀ (Real.exp_pos _).le (by
         linarith [Real.exp_one_lt_d9]) 3
     have h4 : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
@@ -4166,7 +4167,7 @@ lemma log_ten_le (D : Data C) {L : ℝ} (hL : Real.log (10 * D.k) ≤ L) : 0 < L
       have h6 : Real.exp (Real.exp 1) ≤ Real.exp 2.72 := Real.exp_le_exp.2 (by linarith
           [Real.exp_one_lt_d9])
       have h7 : Real.exp 2.72 = Real.exp 1 ^ (3 : ℕ) * Real.exp (-0.28) :=
-          by rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; norm_num
+          by rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; norm_num
       have h8 : Real.exp (-0.28) * 1.28 ≤ 1 := by
         have h9 := Real.add_one_le_exp (0.28 : ℝ)
         have h10 : Real.exp (-0.28) * Real.exp 0.28 = 1 := by rw [← Real.exp_add]; norm_num
@@ -4944,10 +4945,10 @@ lemma geodesic_heights (hS : Schottky) (hC : 1 ≤ C) : ∃ (H : ℝ) (a : ℕ),
   have h3 : A ^ ⌈Real.log (32 * ℓ)⌉₊ ≤ A * 32 ^ a * ℓ ^ a := by
     have h4 : (⌈Real.log (32 * ℓ)⌉₊ : ℝ) ≤ Real.log (32 * ℓ) + 1 := (Nat.ceil_lt_add_one hlog).le
     calc A ^ ⌈Real.log (32 * ℓ)⌉₊ = Real.exp (⌈Real.log (32 * ℓ)⌉₊ * Real.log A) :=
-        by rw [Real.exp_nat_mul, Real.exp_log hA0]
+        by rw [Real.exp_natCast_mul, Real.exp_log hA0]
       _ ≤ Real.exp (Real.log A + a * Real.log (32 * ℓ)) := Real.exp_le_exp.2 (by
           nlinarith [Real.log_nonneg hA])
-      _ = A * 32 ^ a * ℓ ^ a := by rw [Real.exp_add, Real.exp_log hA0, Real.exp_nat_mul,
+      _ = A * 32 ^ a * ℓ ^ a := by rw [Real.exp_add, Real.exp_log hA0, Real.exp_natCast_mul,
           Real.exp_log (by positivity), mul_pow]; ring
   have h5 : E * A ^ ⌈Real.log (32 * ℓ)⌉₊ ≤ E * (A * 32 ^ a) * ℓ ^ a :=
       by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left h3 (by linarith)
@@ -5000,7 +5001,7 @@ lemma adm_pull (i : ℤ) {τ : ℕ} {E : ℝ} (hE : 2 * E ≤ 2 ^ τ) {z : ℍ}
     have h4 : Real.exp (-(E / 2 ^ τ)) ≤ ‖b‖ :=
       by
       refine le_of_pow_le_pow_left₀ (n := 2 ^ τ) (by positivity) (norm_nonneg _) ?_
-      rw [← Real.exp_nat_mul]; refine le_trans (le_of_eq ?_) h3
+      rw [← Real.exp_natCast_mul]; refine le_trans (le_of_eq ?_) h3
       congr 1; push_cast; field_simp
     have h5 := Real.add_one_le_exp (-(E / 2 ^ τ))
     have h6 : E / 2 ^ τ ≤ 1 / 2 := by rw [div_le_iff₀ hp]; linarith
@@ -5159,9 +5160,10 @@ theorem part_b (hS : Schottky) (hC : 1 ≤ C) : ∃ B C₂ : ℝ, 0 < B ∧ 1 �
     have h1 : (Real.log (2 * H) + a + 1) * Real.log (2 * K) ≤ τ * Real.log 2 := by
       rw [div_mul_eq_mul_div, div_le_iff₀ hl2] at hτ; exact hτ
     have h2 : 2 * (H * (2 * K) ^ a) = Real.exp (Real.log (2 * H) + a * Real.log (2 * K)) := by
-      rw [Real.exp_add, Real.exp_log (by linarith), Real.exp_nat_mul, Real.exp_log (by linarith)];
+      rw [Real.exp_add, Real.exp_log (by linarith), Real.exp_natCast_mul,
+          Real.exp_log (by linarith)];
           ring
-    have h3 : (2 : ℝ) ^ τ = Real.exp (τ * Real.log 2) := by rw [Real.exp_nat_mul,
+    have h3 : (2 : ℝ) ^ τ = Real.exp (τ * Real.log 2) := by rw [Real.exp_natCast_mul,
         Real.exp_log two_pos]
     rw [h2, h3, Real.exp_le_exp]; nlinarith
   obtain ⟨T, hT, hT1, hT2, hT3⟩ := Y.exists_deck i r
@@ -5230,7 +5232,7 @@ lemma sum_const {B' C₁₁ Ca Cb L K τ lk l2k : ℝ} (hB' : 0 < B') (hC₁₁ 
       have h6 : √K ^ 2 = K := Real.sq_sqrt (by linarith)
       have h7 : (√K + 1) ^ 4 ≤ Real.exp √K ^ 4 := pow_le_pow_left₀ (by linarith) h5 4
       nlinarith [pow_nonneg hsK 3, pow_nonneg hsK 4]
-    rw [← Real.exp_nat_mul] at h4
+    rw [← Real.exp_natCast_mul] at h4
     have := Real.log_le_log (by linarith) h4
     rw [Real.log_exp] at this; push_cast at this; exact this
   have f5 : 1 ≤ L := by have := Real.log_le_sub_one_of_pos hL0; linarith

@@ -98,7 +98,7 @@ private theorem p2g_polytope_of_compact_polyhedron_aux :
     intro s hsp hcomp hle
     classical
     by_cases hs0 : s = ∅; · exact ⟨∅, Set.finite_empty, by rw [hs0, convexHull_empty]⟩
-    obtain ⟨p₀, hp₀s⟩ := Set.nonempty_iff_ne_empty.2 hs0
+    obtain ⟨p₀, hp₀s⟩ := Set.ne_empty_iff_nonempty.1 hs0
     by_cases hsingle : ∀ v ∈ s, v = p₀
     · exact ⟨{p₀}, Set.finite_singleton _, by
         rw [convexHull_singleton]; exact (Set.eq_singleton_iff_unique_mem.2 ⟨hp₀s, hsingle⟩).symm⟩
@@ -106,7 +106,7 @@ private theorem p2g_polytope_of_compact_polyhedron_aux :
       have hfp := FACE_OF_POLYHEDRON_POLYHEDRON hsp hf.1
       have hfc := Metric.isCompact_of_isClosed_isBounded (POLYHEDRON_IMP_CLOSED hfp)
         (hcomp.isBounded.subset hf.1.1)
-      have := affDim_nonneg_iff.2 (Set.nonempty_iff_ne_empty.2 hf.2.1); have := hf.2.2
+      have := affDim_nonneg_iff.2 (Set.ne_empty_iff_nonempty.1 hf.2.1); have := hf.2.2
       exact ih (d - 1) (by omega) f hfp hfc (by omega)
     let Gfam : Set V3 → Set V3 := fun f => if hf : FacetOf f s then (hfacpoly f hf).choose else ∅
     have hG1 : ∀ f, FacetOf f s → (Gfam f).Finite := fun f hf => by
@@ -134,7 +134,7 @@ private theorem p2g_polytope_of_compact_polyhedron {s : Set V3} (hsp : polyhedro
   by_cases hs0 : s = ∅
   · exact ⟨∅, Set.finite_empty, by rw [hs0, convexHull_empty]⟩
   exact p2g_polytope_of_compact_polyhedron_aux (affDim s).toNat s hsp hcomp
-    (by rw [Int.toNat_of_nonneg (affDim_nonneg_iff.2 (Set.nonempty_iff_ne_empty.2 hs0))])
+    (by rw [Int.toNat_of_nonneg (affDim_nonneg_iff.2 (Set.ne_empty_iff_nonempty.1 hs0))])
 
 /-- pack3.hl:1274 `HD_IN_SET_OF_LIST`. -/
 theorem p2g_HD_IN_SET_OF_LIST (ul : List V3) (h : 1 ≤ ul.length) :
@@ -291,7 +291,7 @@ private theorem p2g_GLTVHUM_lemma1 (V : Set V3) (ul : List V3) (j : ℕ) (hP : P
         convexHull ℝ ({omegaListN V wl i | i ∈ Finset.Icc j (k - 1)} ∪ voronoiList V wl) := fun wl
           hbw => by
       have hkC := p2g_gltvhum_union_g V wl k hP hs hklt hbw
-      obtain ⟨p, hp⟩ := Set.nonempty_iff_ne_empty.2 (p2g_BARV_IMP_VORONOI_LIST_NOT_EMPTY V wl k hbw)
+      obtain ⟨p, hp⟩ := Set.ne_empty_iff_nonempty.1 (p2g_BARV_IMP_VORONOI_LIST_NOT_EMPTY V wl k hbw)
       obtain ⟨_, ⟨v0, hv0, rfl⟩, -⟩ := Set.mem_sUnion.1 (hkC.symm ▸ hp)
       have hstar := p2g_convexHull_sUnion_left
         {omegaListN V wl i | i ∈ Finset.Icc j (k - 1)}
@@ -968,7 +968,7 @@ theorem DUUNHOR_concl : ∀ (V : Set V3) (ul vl : List V3), Packing V → satura
       · refine (affDim_mono (p2g_INTER_VORONOI_SUBSET_BISECTOR V (hdV ul) (hdV vl)
             (p2g_BARV_SUBSET V 3 ul hul (p2g_HD_IN_SET_OF_LIST ul (by omega)))
             (p2g_BARV_SUBSET V 3 vl hvl (p2g_HD_IN_SET_OF_LIST vl (by omega))))
-            (Set.nonempty_iff_ne_empty.mpr hX0)).trans ?_
+            (Set.ne_empty_iff_nonempty.mp hX0)).trans ?_
         rw [affDim_hyperplane (smul_ne_zero two_ne_zero (sub_ne_zero.2 hduv))]; omega
     · have hbarP := p2g_TRUNCATE_SIMPLEX_BARV V (k - 1) 3 ul hul (by omega)
       have hbarPv := p2g_TRUNCATE_SIMPLEX_BARV V (k - 1) 3 vl hvl (by omega)
@@ -1020,7 +1020,7 @@ private theorem circumcenterRadVUnique_p2 (S : Set V3) (hne : S.Nonempty)
         (∃ c : ℝ, ∀ z ∈ S, dist q' z = c) → q' = q) := by
   have : Nonempty ↥S := hne.to_subtype
   have hai : AffineIndependent ℝ (fun x : S => (x : V3)) := not_not.mp hind
-  have : Finite ↥S := (finiteDimensional_iff_finite ℝ hai).mp inferInstance
+  have : Finite ↥S := (finite_vectorSpan_iff_finite ℝ hai).mp inferInstance
   have hrange : Set.range (fun x : S => (x : V3)) = S := Subtype.range_coe
   obtain ⟨cs, ⟨hcmem, hcontains⟩, hcsuniq⟩ := hai.existsUnique_dist_eq
   rw [hrange] at hcmem hcontains
@@ -1049,7 +1049,7 @@ private theorem circumcenterRadVUnique_p2 (S : Set V3) (hne : S.Nonempty)
 /-- HOL `OAPVION1_concl` (pack_concl.hl:35-36): the circumcenter lies on the affine hull. -/
 theorem OAPVION1_concl : ∀ S : Set V3, S ≠ ∅ → ¬affineDependent S →
     circumcenter S ∈ (affineSpan ℝ S : Set V3) := fun S h1 h2 => by
-  obtain ⟨q, hccp, hqm, -, -⟩ := circumcenterRadVUnique_p2 S (Set.nonempty_iff_ne_empty.mpr h1) h2
+  obtain ⟨q, hccp, hqm, -, -⟩ := circumcenterRadVUnique_p2 S (Set.ne_empty_iff_nonempty.mp h1) h2
   exact hccp ▸ hqm
 
 /-- HOL `OAPVION2_concl` (pack_concl.hl:38-39): all points are at circumradius distance. -/

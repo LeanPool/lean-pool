@@ -101,7 +101,7 @@ theorem nativeWeakWindow_envelope_quadrature {a b : ℝ} (ab : a ≤ b) (E : ℝ
           ((b - a) / ((n + 1 : ℕ) : ℝ)) * E (nativeUniformWindowTime ab (n + 1) k))
       atTop (𝓝 (∫ t in a..b, E t)) := by
   let X (s : Icc a b) (_ : Unit) (_ : Unit) := E s
-  have cont : Continuous (X · ()) := continuous_pi fun _ => hc.comp continuous_subtype_val
+  have cont : Continuous (X · ()) := continuous_pi fun _ => hc.comp continuous_subtypeVal
   have L (x y : Unit → ℝ) : (x () - y ()) ^ 2 ≤ (1 : ℝ) ^ 2 * ∑ i, (x i - y i) ^ 2 := by simp
   have hs :=
     nativePrefixDriftSum_tendsto ab X (fun x => x ()) (continuous_apply ()) L

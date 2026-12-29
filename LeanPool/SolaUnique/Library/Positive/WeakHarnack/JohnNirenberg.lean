@@ -566,7 +566,7 @@ theorem Z2_exp_bound {n : ℕ} {C : Set (Fin n → ℝ)} (hC : MeasurableSet C)
           push_cast
           have := mul_lt_mul_of_pos_left hK2 hlog
           linarith
-      _ = (3 / 2) ^ (⌊g x / A⌋₊ + 1) := by rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+      _ = (3 / 2) ^ (⌊g x / A⌋₊ + 1) := by rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   have hmeas : ∀ k : ℕ, NullMeasurableSet {y | (k : ℝ) * A ≤ g y} (volume.restrict C) :=
     fun k => hg.aemeasurable.nullMeasurable measurableSet_Ici
   have hlin : ∫⁻ y in C, ENNReal.ofReal (Real.exp (Real.log (3 / 2) / A * g y)) ≤

@@ -4246,7 +4246,7 @@ lemma lift_disk (P : Polynomial ℂ) {b : ℂ} {R : ℝ} (hR : 0 < R)
   have hGc : ContinuousOn G (ball b R) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun y => ?_
+    refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
     rw [domRestrict_apply, hGe _ y.2]; rfl
   have hGa : G z₀ = Z α := by rw [hGe z₀ hz, hg0]
   have hder : ∀ y ∈ ball b R, HasDerivAt G (P.derivative.eval (G y))⁻¹ y := fun y h =>
@@ -5277,7 +5277,7 @@ private lemma chain_growth_bound {A δ C₃ : ℝ} {N q : ℕ} (hA : 0 ≤ A)
   have h1 : (1 + A * δ) ^ N ≤ Real.exp (Real.log (2 * q) / 100) := by
     calc (1 + A * δ) ^ N ≤ Real.exp (A * δ) ^ N := by
           gcongr; linarith only [Real.add_one_le_exp (A * δ)]
-      _ = Real.exp (N * (A * δ)) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp (N * (A * δ)) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (Real.log (2 * q) / 100) := by
           refine Real.exp_le_exp.2 ?_
           have hlog : (0 : ℝ) ≤ Real.log (2 * q) := Real.log_nonneg (by

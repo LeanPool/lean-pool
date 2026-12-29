@@ -46,7 +46,7 @@ theorem natExtend_tiltFamily {k : ℕ} {T : ℝ≥0} (S N : ℝ) {x : Fin k → 
   funext j
   by_cases h : j < k
   · ext t
-    simp only [natExtend, tiltSeq, h, dite_true, Pi.add_apply, ContinuousMap.add_apply, tiltFamily]
+    simp only [natExtend, tiltSeq, h, dite_true, Pi.add_apply, add_apply, tiltFamily]
     exact tiltPath_apply (hx _) S N j (B ⟨j, h⟩) t
   · ext t
     simp [natExtend, tiltSeq, h]

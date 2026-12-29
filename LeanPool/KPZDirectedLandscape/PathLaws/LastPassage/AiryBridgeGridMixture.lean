@@ -68,15 +68,15 @@ theorem measurable_conditionalLaw {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0
   have hEmbed (a : A) : MeasurableEmbedding (embed a) := by
     let s : Set (legalGrids k ℓ) := {x | adjacency δ x.1 = a}
     have hs : MeasurableSet s :=
-      ((measurable_adjacency δ).comp measurable_subtype_coe) (measurableSet_singleton a)
+      ((measurable_adjacency δ).comp measurable_subtypeVal) (measurableSet_singleton a)
     let e : LegalFiber δ a ≃ᵐ s :=
       { toFun := fun x => ⟨embed a x, x.2.1⟩
         invFun := fun x => ⟨x.1.1, x.2, x.1.2⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
-        measurable_toFun := measurable_subtype_coe.subtype_mk.subtype_mk
-        measurable_invFun := (measurable_subtype_coe.comp measurable_subtype_coe).subtype_mk }
-    exact (MeasurableEmbedding.subtype_coe hs).comp e.measurableEmbedding
+        measurable_toFun := measurable_subtypeVal.subtype_mk.subtype_mk
+        measurable_invFun := (measurable_subtypeVal.comp measurable_subtypeVal).subtype_mk }
+    exact (MeasurableEmbedding.subtypeVal hs).comp e.measurableEmbedding
   -- Assemble preimages by taking the union over all finite adjacency labels.
   intro E hE
   have hpre : conditionalLaw (k := k) t ht hℓ δ ⁻¹' E =
@@ -106,7 +106,7 @@ theorem map_legalObservationLaw (k ℓ : ℕ) (t : ℝ) (μ : Measure LineEnsemb
     (hlegal : ∀ᵐ L ∂μ, observations (2 * k) ℓ t L ∈ legalGrids k ℓ) :
     (legalObservationLaw k ℓ t μ).map Subtype.val = μ.map (observations (2 * k) ℓ t) := by
   -- Inclusion gives the restricted pushforward, and legality makes the restriction full.
-  rw [legalObservationLaw, map_comap_subtype_coe (measurableSet_legalGrids k ℓ)]
+  rw [legalObservationLaw, map_comap_subtypeVal (measurableSet_legalGrids k ℓ)]
   exact Measure.restrict_eq_self_of_ae_mem
     ((ae_map_iff (measurable_observations (2 * k) ℓ t).aemeasurable
       (measurableSet_legalGrids k ℓ)).2 hlegal)
@@ -131,7 +131,7 @@ theorem gridMixture_isProbability (k ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0
     rw [map_legalObservationLaw k ℓ t μ hlegal]
     infer_instance
   let _ : IsProbabilityMeasure (legalObservationLaw k ℓ t μ) :=
-    Measure.isProbabilityMeasure_of_map measurable_subtype_coe.aemeasurable
+    Measure.isProbabilityMeasure_of_map measurable_subtypeVal.aemeasurable
   -- The conditional law is a pushforward of the compatible probability law.
   have hc (x : legalGrids k ℓ) : IsProbabilityMeasure (conditionalLaw t ht hℓ δ x) := by
     let a := adjacency δ x.1
@@ -185,7 +185,7 @@ theorem map_meshCellClock_brownianBridgeLaw (t : ℝ) (ht : 0 < t)
   let I : C(Set.Icc a b, Set.Icc (0 : ℝ) 1) :=
     ⟨fun u => ⟨(u.1 - a) / (b - a), div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr h).le,
       (div_le_one (sub_pos.mpr h)).2 (sub_le_sub_right u.2.2 a)⟩, by
-        exact ((continuous_subtype_val.sub continuous_const).div_const _).subtype_mk _⟩
+        exact ((continuous_subtypeVal.sub continuous_const).div_const _).subtype_mk _⟩
   let J := fun f : C(Set.Icc (0 : ℝ) 1, ℝ) => f.comp I
   have hF : Measurable F := by
     -- Use translation followed by the identification of the two duration intervals.

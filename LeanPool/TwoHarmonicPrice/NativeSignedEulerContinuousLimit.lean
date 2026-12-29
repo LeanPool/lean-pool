@@ -126,7 +126,7 @@ theorem native_periodic_signed_euler_continuous_adapted_limit {Ω d m : Type*}
     exact
       (native_signed_lift_euler_path_continuous sign β v σ (T n) (uniformClock_mono a b ab n)
             W' Y ω (fun j => (hω j).comp continuous_projIcc) n).comp
-        continuous_subtype_val
+        continuous_subtypeVal
   obtain ⟨Cstar, cstar0, cstar⟩ :=
     native_periodic_signed_euler_full_path_probability_rate P ab F W wd Wcont sign β v σ Y Ym
       period pp βc vc sc βp vp sp

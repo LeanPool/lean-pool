@@ -2760,7 +2760,7 @@ private theorem Smale.SupportedDiffeomorph.IsotopicToIdentity.homotopic {F H M :
   exact
     ⟨{  toFun := fun p => A (p.1.val, p.2)
         continuous_toFun :=
-          hA.continuous.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+          hA.continuous.comp ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
         map_zero_left := hA₀
         map_one_left := hA₁ }⟩
 
@@ -3684,8 +3684,8 @@ private def Smale.negLevelHomeomorph {M : Type*} [TopologicalSpace M] (f : M →
   invFun x := ⟨x.1, congrArg Neg.neg x.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-  continuous_invFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
+  continuous_invFun := continuous_subtypeVal.subtype_mk _
 
 private def
     Smale.twoDiskDecompositionOfSublevels {M : Type*} [TopologicalSpace M] [T2Space M] {n : ℕ}

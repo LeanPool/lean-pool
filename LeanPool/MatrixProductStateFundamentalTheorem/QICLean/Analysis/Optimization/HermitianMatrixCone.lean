@@ -97,7 +97,7 @@ noncomputable def ofMatrix (A : Matrix n n ℂ) (hA : A.IsHermitian) : Hermitian
   simp [toMatrix, matrixRealLinearEquiv]
 
 theorem continuous_toMatrix : Continuous (toMatrix n) := by
-  exact (Matrix.frobeniusEquivEuclidean n n).symm.continuous.comp continuous_subtype_val
+  exact (Matrix.frobeniusEquivEuclidean n n).symm.continuous.comp continuous_subtypeVal
 
 private theorem real_inner_eq_complex_re
     (x y : EuclideanSpace ℂ (n × n)) :

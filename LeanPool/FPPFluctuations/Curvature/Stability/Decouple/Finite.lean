@@ -135,9 +135,9 @@ private theorem decouple_measurableSet_pairEvent [Countable ι]
     MeasurableSet (decouplePairEvent x₁ y₁ x₂ y₂ π₁ π₂ I₁ I₂) := by
   rw [decouplePairEvent, ofPred_exists]
   exact MeasurableSet.iUnion fun k =>
-    ((measurable_subtype_coe.comp ((measurable_walkCost (π₁ k)).comp measurable_fst))
+    ((measurable_subtypeVal.comp ((measurable_walkCost (π₁ k)).comp measurable_fst))
       (hI₁ k).ordConnected.measurableSet).inter
-      ((measurable_subtype_coe.comp ((measurable_walkCost (π₂ k)).comp measurable_snd))
+      ((measurable_subtypeVal.comp ((measurable_walkCost (π₂ k)).comp measurable_snd))
         (hI₂ k).ordConnected.measurableSet)
 
 

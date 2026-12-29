@@ -213,7 +213,7 @@ theorem finrank_eqLoads_inf_evenLoads {X : Set E} (hX : X.Finite) (hneg : ∀ x 
     2 * finrank ℝ ↥(eqLoads X ⊓ evenLoads) + 2 * finrank ℝ E = finrank ℝ E * X.ncard := by
   classical
   have : FiniteDimensional ℝ E := by
-    have h := finiteDimensional_vectorSpan_of_finite ℝ hX
+    have h := finite_vectorSpan_of_finite ℝ hX
     rw [hspan] at h
     exact Module.Finite.equiv Submodule.topEquiv
   obtain ⟨H, hHX, hH, hcov⟩ := exists_transversal_of_involutive (σ := (Neg.neg : E → E))

@@ -102,7 +102,7 @@ theorem powTree_exists_far_bad_event
   let B := ⋃ j : ℤ, D j
   have hD (j : ℤ) : MeasurableSet (D j) :=
     measurableSet_lt measurable_const (continuous_abs.measurable.comp
-      (((continuous_subtype_val : Continuous ((↑) : ℝ≥0 → ℝ)).measurable.comp
+      (((continuous_subtypeVal : Continuous ((↑) : ℝ≥0 → ℝ)).measurable.comp
         (measurable_passageTime x (z j))).sub_const _))
   have hDprob (j : ℤ) : P (D j) ≤ ENNReal.ofReal (Real.exp (-(γ * n)) * W j) := by
     have hr : (n : ℝ) ≤ r j := le_add_of_nonneg_right (abs_nonneg _)

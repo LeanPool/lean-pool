@@ -281,7 +281,7 @@ satisfies `n(1/p - 1/r) = n/p`, so the critical embeddings below treat it by thi
 theorem exists_lp_zero_ae_eq (f : Lp ℂ p (volume : Measure V)) :
     ∃ u : Lp ℂ 0 (volume : Measure V), (u : V → ℂ) =ᵐ[volume] f ∧ ‖u‖ₑ = 0 := by
   have hmem : MemLp (f : V → ℂ) 0 volume :=
-    memLp_zero_iff_aestronglyMeasurable.2 (Lp.aestronglyMeasurable f)
+    memLp_zero_iff.2 (Lp.aestronglyMeasurable f)
   exact ⟨hmem.toLp f, hmem.coeFn_toLp,
     by rw [Lp.eNorm_toLp, eLpNorm_exponent_zero (Lp.aestronglyMeasurable f)]⟩
 

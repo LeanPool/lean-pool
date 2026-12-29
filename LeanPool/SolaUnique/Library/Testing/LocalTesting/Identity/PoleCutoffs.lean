@@ -149,7 +149,7 @@ theorem KT3_exists_pole_compact {n : ℕ} {Q : TopologicalSpace.Opens (Fin n →
       μ ({y : Q | (y : Fin n → ℝ) ∈ V ∧ u y = ⊤} \ K) < ε := by
   have : LocallyCompactSpace Q := Q.isOpen.locallyCompactSpace
   have hA : MeasurableSet {y : Q | (y : Fin n → ℝ) ∈ V ∧ u y = ⊤} :=
-    (measurable_subtype_coe hV).inter (hum (measurableSet_singleton ⊤))
+    (measurable_subtypeVal hV).inter (hum (measurableSet_singleton ⊤))
   have hAf : μ {y : Q | (y : Fin n → ℝ) ∈ V ∧ u y = ⊤} ≠ ⊤ :=
     ((measure_mono (show {y : Q | (y : Fin n → ℝ) ∈ V ∧ u y = ⊤} ⊆
       Subtype.val ⁻¹' closure V from fun y hy => subset_closure hy.1)).trans_lt
@@ -166,10 +166,10 @@ theorem KT3_map_comap_restrict_apply {n : ℕ} {Q B : TopologicalSpace.Opens (Fi
       ((μ.restrict E).map (Subtype.val : Q → Fin n → ℝ))).map Subtype.val S =
       μ.restrict E (Subtype.val ⁻¹' (S ∩ (B : Set (Fin n → ℝ)))) := by
   have hemb : MeasurableEmbedding (Subtype.val : B → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe B.isOpen.measurableSet
-  rw [Measure.map_apply measurable_subtype_coe hS, hemb.comap_apply,
+    MeasurableEmbedding.subtypeVal B.isOpen.measurableSet
+  rw [Measure.map_apply measurable_subtypeVal hS, hemb.comap_apply,
     Set.image_preimage_eq_inter_range, Subtype.range_coe,
-    Measure.map_apply measurable_subtype_coe (hS.inter B.isOpen.measurableSet)]
+    Measure.map_apply measurable_subtypeVal (hS.inter B.isOpen.measurableSet)]
 
 /-- The Wolff potential is monotone in the measure of the balls. -/
 theorem KT3_wolff_mono {n : ℕ} (p : ℝ) (hp : 1 < p) {m₁ m₂ : Measure (Fin n → ℝ)}

@@ -106,7 +106,7 @@ private theorem oriented_chain_exp_le {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (
       _ = (δ * η * Real.log K) * (n : ℝ) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hbudget (Nat.cast_nonneg n)
   change K ^ J * Real.exp (-(c / 2 * (n : ℝ))) ≤ _
-  rw [← Real.exp_log hKpos, ← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+  rw [← Real.exp_log hKpos, ← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
   linarith only [hJlog]
 
 /-- Exponential cheap-walk bound in the positive-minimum case of Jacquet's (1.21). -/

@@ -24,7 +24,7 @@ local notation "J" => Icc (0:ℝ) 1
 
 lemma injective_circlePoint : Injective circlePoint := fun _ _ g => Subtype.ext (Subtype.ext g)
 @[fun_prop] lemma continuous_circlePoint : Continuous circlePoint :=
- continuous_subtype_val.comp continuous_subtype_val
+ continuous_subtypeVal.comp continuous_subtypeVal
 
 namespace SquareCircle
 

@@ -178,9 +178,9 @@ theorem HasFiniteArcCover.union {S T : Set X} (hS : HasFiniteArcCover S)
   obtain ⟨F, hF, hFc⟩ := hS
   obtain ⟨G, hG, hGc⟩ := hT
   let f : C(S, (S ∪ T : Set X)) :=
-    ⟨fun x ↦ ⟨x.val, Or.inl x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, Or.inl x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let g : C(T, (S ∪ T : Set X)) :=
-    ⟨fun x ↦ ⟨x.val, Or.inr x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, Or.inr x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   have hf : Function.Injective f := fun _ _ he ↦
     Subtype.ext (congrArg (fun z : (S ∪ T : Set X) ↦ z.val) he)
   have hg : Function.Injective g := fun _ _ he ↦

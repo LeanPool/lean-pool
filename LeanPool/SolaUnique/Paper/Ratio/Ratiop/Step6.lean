@@ -87,7 +87,7 @@ private theorem weighted
   let w := fun t : unitInterval => |2 * (t : ℝ) - 1| ^ p
   have hw : Continuous w :=
     (Real.continuous_rpow_const (by linarith : 0 ≤ p)).comp
-      (((continuous_const.mul continuous_subtype_val).sub continuous_const).abs)
+      (((continuous_const.mul continuous_subtypeVal).sub continuous_const).abs)
   obtain ⟨φ, hφ⟩ := product_test η.continuous hk hs hw
   have h0 (x : Q') : φ (x, Set.projIcc 0 1 zero_le_one (1 / 2)) = 0 := by
     rw [hφ]

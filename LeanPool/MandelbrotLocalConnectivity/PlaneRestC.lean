@@ -323,7 +323,7 @@ lemma order_eq {F k : ℂ → ℂ} {σ : ℤ} (hF : DifferentiableOn ℂ F (ball
     have k4 : g (exp (-ζ)) ≠ 0 := fun h => by
       rw [h, zero_div] at k2
       exact zero_notMem_slitPlane k2
-    rw [k1, ← exp_nat_mul] at k3
+    rw [k1, ← exp_natCast_mul] at k3
     have k5 : exp (((m : ℂ) - σ) * ζ + k ζ) = exp (-(σ * ζ) + k ζ) * exp (m * ζ) := by
       rw [← exp_add]; congr 1; ring
     simp only [hf]

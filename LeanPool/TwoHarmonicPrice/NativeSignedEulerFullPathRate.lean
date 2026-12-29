@@ -245,8 +245,8 @@ theorem native_periodic_signed_euler_full_path_probability_rate {Ω d m : Type*}
       native_signed_lift_euler_path_continuous sign β v σ Ty (signed_clock_mono a b ab q) W' Y
         ω hc q
     exact
-      ((((continuous_apply i).comp v1).comp continuous_subtype_val).sub
-            (((continuous_apply i).comp v2).comp continuous_subtype_val)).pow
+      ((((continuous_apply i).comp v1).comp continuous_subtypeVal).sub
+            (((continuous_apply i).comp v2).comp continuous_subtypeVal)).pow
         2
   dsimp only
   apply signed_ae_continuous_crossing P Nx (fun l i => r l i) grids.1 grids.2 G ac e _ ep

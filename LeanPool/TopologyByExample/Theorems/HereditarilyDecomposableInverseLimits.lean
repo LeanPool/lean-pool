@@ -107,7 +107,7 @@ theorem hereditarilyDecomposableSpace
     let R := projection f n '' S
     let q : S → R := fun z ↦ ⟨projection f n z.val, mem_image_of_mem _ z.property⟩
     have hq : Continuous q :=
-      ((projection f n).continuous.comp continuous_subtype_val).subtype_mk _
+      ((projection f n).continuous.comp continuous_subtypeVal).subtype_mk _
     have hqs : Function.Surjective q := by
       rintro ⟨_, z, hz, rfl⟩
       exact ⟨⟨z, hz⟩, rfl⟩

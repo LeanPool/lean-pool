@@ -33,7 +33,7 @@ theorem eq14_real_floor_exp_absorb {C ρ : ℝ} (hC : 0 ≤ C) (hρ : 0 < ρ) (h
   have hneg := Real.log_neg hρ hρ₁
   have hDecay : ρ^(2*⌊R⌋₊) ≤ Real.exp (Real.log ρ * R) := by
     calc
-      _ = Real.exp (((2*⌊R⌋₊:ℕ) : ℝ) * Real.log ρ) := by rw [Real.exp_nat_mul, Real.exp_log hρ]
+      _ = Real.exp (((2*⌊R⌋₊:ℕ) : ℝ) * Real.log ρ) := by rw [Real.exp_natCast_mul, Real.exp_log hρ]
       _ ≤ _ := Real.exp_le_exp.mpr (by
         simpa only [mul_comm R (Real.log ρ)] using mul_le_mul_of_nonpos_right hRf hneg.le)
   have hC₁ : 0 < max C 1 := zero_lt_one.trans_le (le_max_right _ _)

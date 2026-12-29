@@ -409,7 +409,7 @@ private theorem finrank_vectorSpan_insert_of_notMem {X' : Set E} {x x₀ : E} (h
     (hx₀ : x₀ ∈ X') (hA : x ∉ affineSpan ℝ X') :
     finrank ℝ (vectorSpan ℝ (insert x X')) = finrank ℝ (vectorSpan ℝ X') + 1 := by
   have hv0 := sub_notMem_vectorSpan_of_notMem_affineSpan hx₀ hA
-  have : FiniteDimensional ℝ (vectorSpan ℝ X') := finiteDimensional_vectorSpan_of_finite ℝ hX'
+  have : FiniteDimensional ℝ (vectorSpan ℝ X') := finite_vectorSpan_of_finite ℝ hX'
   have hinf : Submodule.span ℝ {x - x₀} ⊓ vectorSpan ℝ X' = ⊥ := by
     refine (Submodule.eq_bot_iff _).2 fun u hu => ?_
     obtain ⟨hu1, hu2⟩ := hu

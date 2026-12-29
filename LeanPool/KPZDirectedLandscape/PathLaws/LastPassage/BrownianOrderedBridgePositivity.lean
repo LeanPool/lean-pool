@@ -152,7 +152,7 @@ theorem centered_bridge_ball_zero_pos (T : ℝ≥0) (hT : (0 : ℝ) < T)
 noncomputable def endpointInterpolant (T : ℝ≥0) (hT : (0 : ℝ) < T) (x y : ℝ) :
     C(Icc (0 : ℝ) (T : ℝ), ℝ) :=
   ⟨fun u => x + ((u : ℝ) / T) * (y - x), by
-    exact continuous_const.add ((continuous_subtype_val.div continuous_const
+    exact continuous_const.add ((continuous_subtypeVal.div continuous_const
       (fun _ => hT.ne')).mul continuous_const)⟩
 
 /-- A Brownian bridge assigns positive mass to every supremum-norm tube about
@@ -284,7 +284,7 @@ theorem ordered_bridge_paths_pos {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
       have hXj : ‖X j - A j‖ < δ / 4 := hX j (mem_univ j)
       have hi := (X i - A i).norm_coe_le_norm u
       have hj := (X j - A j).norm_coe_le_norm u
-      simp only [ContinuousMap.sub_apply, Real.norm_eq_abs] at hi hj
+      simp only [sub_apply, Real.norm_eq_abs] at hi hj
       have hi' := (abs_le.mp hi).2
       have hj' := (abs_le.mp hj).1
       have hg := hgap i j hij u

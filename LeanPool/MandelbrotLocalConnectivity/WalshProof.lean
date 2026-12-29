@@ -48,11 +48,11 @@ lemma inv_mem_cl {A : Subalgebra ℂ C(K, ℂ)} (hA : IsClosed (A : Set C(K, ℂ
 /-- `z ↦ 1/(w - z)` on `K` -/
 noncomputable def cinv (w : ℂ) (hw : w ∉ K) : C(K, ℂ) :=
   ⟨fun z => (w - z)⁻¹,
-    (continuous_const.sub continuous_subtype_val).inv₀ fun z h =>
+    (continuous_const.sub continuous_subtypeVal).inv₀ fun z h =>
       hw (by rw [sub_eq_zero.1 (show w - (z : ℂ) = 0 from h)]; exact z.2)⟩
 
 /-- `z ↦ w - z` on `K` -/
-def clin (w : ℂ) : C(K, ℂ) := ⟨fun z => w - z, continuous_const.sub continuous_subtype_val⟩
+def clin (w : ℂ) : C(K, ℂ) := ⟨fun z => w - z, continuous_const.sub continuous_subtypeVal⟩
 
 omit [CompactSpace K] in
 lemma clin_mul_cinv {w : ℂ} (hw : w ∉ K) : clin w * cinv w hw = 1 := by
@@ -301,7 +301,7 @@ theorem walsh : Walsh := by
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
     change Continuous fun p : ℝ × K => c p.1 * (χ (circleMap 0 ρ p.1) - p.2)⁻¹
     refine (hcc.comp continuous_fst).mul (((hχcirc.comp continuous_fst).sub
-      (continuous_subtype_val.comp continuous_snd)).inv₀ fun p h => ?_)
+      (continuous_subtypeVal.comp continuous_snd)).inv₀ fun p h => ?_)
     exact (hwN p.1).2 (by rw [show χ (circleMap 0 ρ p.1) = p.2 from sub_eq_zero.1 h]; exact p.2.2)
   have hmem : ∫ θ in (0 : ℝ)..2 * π, Ψ θ ∈ PA K := integral_mem_PA hΨ (fun θ => (PA K).smul_mem
     (hpole _ (hwN θ) _) _) _ _

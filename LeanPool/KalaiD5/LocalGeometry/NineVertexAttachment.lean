@@ -123,7 +123,7 @@ private theorem natCard_split {α : Type*} [Finite α] (r p q : α → Prop)
 private theorem finrank_of_rank_eq_four {P : Set E} (F : Face P) (hF : F.rank = 4) :
     finrank ℝ (vectorSpan ℝ (F : Set E)) = 3 := by
   have hne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     have := (Face.rank_eq_zero_iff F).2 h
     omega
@@ -159,7 +159,7 @@ theorem combEquiv_prism_of_typeA {Y : Set E} (hY : PolytopeSet Y)
     CombEquiv (R : Set E) (simplexModel 2 ×ˢ simplexModel 1) := by
   classical
   have hRne : (R : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     have := (Face.rank_eq_zero_iff R).2 h
     omega
@@ -396,7 +396,7 @@ private theorem five_le_ncard_cut : 5 ≤ (extremePoints ℝ (X ∩ {x | δ ≤ 
   have hX1 := polytopeSet_cut_of_flagDefect_eq_six hX h4 hu hz hgN hgX
   have h41 := finrank_cut_of_flagDefect_eq_six hX h4 hu hz hgN hgX
   have hne : (X ∩ {x | δ ≤ g x}).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rw [h, vectorSpan_empty, finrank_bot] at h41
     omega

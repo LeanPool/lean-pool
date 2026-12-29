@@ -79,7 +79,7 @@ private theorem nonempty_of_combEquiv_simplexModel_prod {X : Set E} (hX : Polyto
   have hrY : tY.rank ≠ 0 := fun h ↦ hYne.ne_empty ((Face.rank_eq_zero_iff tY).1 h)
   have hr : (Ψ.symm tY).rank ≠ 0 := by rwa [Face.rank_orderIso_apply hY hX Ψ.symm]
   rw [Ne, Face.rank_eq_zero_iff] at hr
-  exact (nonempty_iff_ne_empty.2 hr).mono (Ψ.symm tY).isFaceOf.isExtreme.subset
+  exact (ne_empty_iff_nonempty.1 hr).mono (Ψ.symm tY).isFaceOf.isExtreme.subset
 
 /-- The core case of `le_natCard_isStrictlyAntipodal_of_combEquiv_simplexModel_prod`: `F` has the
 core point `0`. -/

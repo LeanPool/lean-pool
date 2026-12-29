@@ -1543,7 +1543,7 @@ private theorem SpecialPeriods.ModularGermLift.exists_eqOn_of_countable_analytic
     exact hcover z z.2
   obtain ⟨i, z, hz⟩ := nonempty_interior_of_iUnion_of_closed hC hCU
   let V : Set ℂ := Subtype.val '' interior (C i)
-  have hV : IsOpen V := hU.isOpenMap_subtype_val _ isOpen_interior
+  have hV : IsOpen V := hU.isOpenMap_subtypeVal _ isOpen_interior
   have hzV : (z : ℂ) ∈ V := Set.mem_image_of_mem Subtype.val hz
   have heq : f =ᶠ[𝓝 (z : ℂ)] g i := by
     filter_upwards [hV.mem_nhds hzV] with w hw
@@ -1614,7 +1614,7 @@ private theorem AnalyticRootCover.ambientVal_injective (S : TopologicalSpace.Ope
 private def
     AnalyticRootCover.ambientOpen (S : TopologicalSpace.Opens ℂ) (V : TopologicalSpace.Opens S) :
     TopologicalSpace.Opens ℂ :=
-  ⟨Subtype.val '' (V : Set S), S.isOpen.isOpenMap_subtype_val _ V.isOpen⟩
+  ⟨Subtype.val '' (V : Set S), S.isOpen.isOpenMap_subtypeVal _ V.isOpen⟩
 
 private theorem AnalyticRootCover.ambientVal_mem (S : TopologicalSpace.Opens ℂ)
     (V : TopologicalSpace.Opens S) (x : V) : ambientVal S V x ∈ ambientOpen S V :=
@@ -1935,7 +1935,7 @@ private theorem
   · intro h
     obtain ⟨A, hA, hAo, hxA⟩ := mem_nhds_iff.mp h
     let B : TopologicalSpace.Opens (TopCat.of S) :=
-      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ ⟨A, hAo⟩
+      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ ⟨A, hAo⟩
     let W : TopologicalSpace.Opens (TopCat.of S) := (U ⊓ V) ⊓ B
     have hxW : x ∈ W := ⟨⟨hxU, hxV⟩, hxA⟩
     let iU : W ⟶ U := CategoryTheory.homOfLE (inf_le_left.trans inf_le_left)
@@ -2218,7 +2218,7 @@ private theorem
   · intro h
     obtain ⟨A, hA, hAo, hxA⟩ := mem_nhds_iff.mp h
     let B : TopologicalSpace.Opens (TopCat.of S) :=
-      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ ⟨A, hAo⟩
+      TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ ⟨A, hAo⟩
     let W : TopologicalSpace.Opens (TopCat.of S) := (U ⊓ V) ⊓ B
     have hxW : x ∈ W := ⟨⟨hxU, hxV⟩, hxA⟩
     let iU : W ⟶ U := CategoryTheory.homOfLE (inf_le_left.trans inf_le_left)
@@ -2300,7 +2300,7 @@ private theorem AnalyticRootCover.germ_bijective {S : TopologicalSpace.Opens ℂ
 
 private theorem AnalyticRootCover.ambientOpen_comap_of_subset (S : TopologicalSpace.Opens ℂ)
     (A : TopologicalSpace.Opens ℂ) (hAS : A ≤ S) :
-    ambientOpen S (TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A) = A := by
+    ambientOpen S (TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A) = A := by
   ext z
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -2319,7 +2319,7 @@ private theorem
     exists_analytic_square_root_ball (hF x x.2) hn (S.isOpen.mem_nhds x.2)
   let A : TopologicalSpace.Opens ℂ := ⟨Metric.ball (x : ℂ) ε, Metric.isOpen_ball⟩
   let U : TopologicalSpace.Opens S :=
-    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A
+    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A
   have hUA : ambientOpen S U = A := ambientOpen_comap_of_subset S A hball
   have hxU : x ∈ U := Metric.mem_ball_self hε
   refine ⟨U, hxU, ?_, ?_⟩
@@ -2449,7 +2449,7 @@ private theorem
     exists_local_lift_ball_subset S.isOpen x.2 (hF x x.2) (h₃ x x.2) (h₂ x x.2)
   let A : TopologicalSpace.Opens ℂ := ⟨Metric.ball (x : ℂ) r, Metric.isOpen_ball⟩
   let U : TopologicalSpace.Opens S :=
-    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A
+    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A
   have hUA : AnalyticRootCover.ambientOpen S U = A :=
     AnalyticRootCover.ambientOpen_comap_of_subset S A hball
   refine ⟨U, Metric.mem_ball_self hr, ?_, ?_⟩
@@ -2721,7 +2721,7 @@ private theorem
     Metric.mem_nhds_iff.mp (hSnear.and (hτ₀.eventually_analyticAt.and (hposnear.and hJ₀)))
   let A : TopologicalSpace.Opens ℂ := ⟨Metric.ball a r, Metric.isOpen_ball⟩
   let U : TopologicalSpace.Opens S :=
-    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ A
+    TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ A
   have hUA : AnalyticRootCover.ambientOpen S U = A :=
     AnalyticRootCover.ambientOpen_comap_of_subset S A (fun _ hz => (hball hz).1)
   have hτU : AnalyticOnNhd ℂ τ₀ (AnalyticRootCover.ambientOpen S U) := by

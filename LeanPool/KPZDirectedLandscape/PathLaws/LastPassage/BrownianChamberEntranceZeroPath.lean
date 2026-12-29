@@ -26,7 +26,7 @@ open scoped NNReal
 `existsUnique_brownianChamberEntranceContinuousLaw`. -/
 def brownianChamberEntrancePositiveRestrict {n : ℕ}
     (X : Fin n → C(ℝ≥0, ℝ)) : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ) :=
-  fun i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩
+  fun i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Positive-time restriction is measurable by coordinate evaluation, as in
 `brownianChamberEntranceCoverContinuousLaw_unique`. -/
@@ -69,7 +69,7 @@ theorem brownianChamberEntranceWindow_map_scale (n : ℕ) (a : ℝ≥0) (ha : 0 
   have hf : Measurable f := by
     apply Measurable.subtype_mk
     exact Measurable.of_eval fun i =>
-      ((measurable_pi_apply i).comp measurable_subtype_coe).const_mul _
+      ((measurable_pi_apply i).comp measurable_subtypeVal).const_mul _
   have hm : (brownianChamberEntranceMeasure n 1).map f =
       brownianChamberEntranceMeasure n (a ^ 2) :=
     brownianChamberEntranceMeasure_sq_scale n a ha
@@ -420,7 +420,7 @@ theorem exists_brownianChamberEntranceZeroPathLift {n : ℕ}
         exact congrArg (fun Y => Y i ⟨t, ht⟩) (hER X)
       rw [heval]
       exact (ContinuousMap.measurable_eval _).comp
-        ((measurable_pi_apply i).comp measurable_subtype_coe)
+        ((measurable_pi_apply i).comp measurable_subtypeVal)
     · have ht0 : t = 0 := le_antisymm (le_of_not_gt ht) bot_le
       subst t
       have heval : (fun X => E X i 0) = (fun _ => 0) := funext (fun X => hE0 X i)

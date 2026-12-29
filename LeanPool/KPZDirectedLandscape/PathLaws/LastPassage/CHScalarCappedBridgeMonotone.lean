@@ -353,7 +353,7 @@ private theorem bridge_upper_touch_null (T : ℝ≥0) (hT : (0 : ℝ) < T)
   rw [← bridge_negation T hT a b, Measure.map_apply (show Measurable (fun p : C(Icc (0 : ℝ) (T : ℝ),
     ℝ) => -p) from measurable_id.neg)
     (measurableSet_wall_touch (-g))] at hn
-  simpa only [preimage_ofPred_eq, Pi.neg_apply, id_eq, ContinuousMap.neg_apply, neg_le_neg_iff,
+  simpa only [preimage_ofPred_eq, Pi.neg_apply, id_eq, neg_apply, neg_le_neg_iff,
     neg_inj] using hn
 
 open BrownianBridgeGibbs
@@ -372,7 +372,7 @@ private theorem unit_upper_touch_null (T : ℝ≥0) (hT : (0 : ℝ) < T)
   have hm := (continuous_bridgeTimeChange hT).measurable
   -- The clock takes the unit-time upper contact event back to physical time.
   have hmeas : MeasurableSet B := by
-    simpa only [B, preimage_ofPred_eq, Pi.neg_apply, id_eq, ContinuousMap.neg_apply, neg_le_neg_iff,
+    simpa only [B, preimage_ofPred_eq, Pi.neg_apply, id_eq, neg_apply, neg_le_neg_iff,
       neg_inj] using
       (measurableSet_wall_touch (-G)).preimage (measurable_id.neg :
         Measurable (fun p : C(Icc (0 : ℝ) 1, ℝ) => -p))

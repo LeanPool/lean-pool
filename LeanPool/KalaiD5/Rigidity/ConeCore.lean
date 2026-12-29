@@ -337,7 +337,7 @@ private theorem finrank_ker_affDepMap_ge [Fintype Y] {y₀ : E} (hy₀ : y₀ �
     (Fintype.card Y : ℤ) - finrank ℝ (vectorSpan ℝ Y) - 1 ≤
       finrank ℝ (LinearMap.ker (affDepMap Y hy₀)) := by
   have : FiniteDimensional ℝ (vectorSpan ℝ Y) :=
-    finiteDimensional_vectorSpan_of_finite ℝ (Set.toFinite Y)
+    finite_vectorSpan_of_finite ℝ (Set.toFinite Y)
   have h1 := LinearMap.finrank_range_add_finrank_ker (affDepMap Y hy₀)
   have h2 := Submodule.finrank_le (LinearMap.range (affDepMap Y hy₀))
   rw [Module.finrank_fintype_fun_eq_card] at h1

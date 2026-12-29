@@ -559,7 +559,7 @@ theorem setIntegral_restrictHorizon
       (∫ v in Ioc s t, F (inc v) ∂occupationTimeMeasure u.1) =
         ∫ v in Ioc (inc s) (inc t), F v ∂occupationTimeMeasure T := by
   let inc := fun v : Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hinj : Function.Injective inc := fun v w h => Subtype.ext (congrArg (fun t : Iic T => t.1) h)
   have he := (hi.isClosedEmbedding hinj).measurableEmbedding.integral_map
     (μ := occupationTimeMeasure u.1) ((Ioc (inc s) (inc t)).indicator F)
@@ -606,7 +606,7 @@ theorem density_product_representation_of_ito {Ω ι : Type*} {mΩ : MeasurableS
   have : IsProbabilityMeasure P := hB.probability
   intro u
   let inc := fun v : Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hY' : ∀ᵐ ω ∂P, Integrable (fun v => D (inc v) ω) (occupationTimeMeasure u.1) ∧
       ∀ s t : Iic u.1, s ≤ t → Y (inc t) ω - Y (inc s) ω =
         (∑ j, (J j (inc t) ω - J j (inc s) ω)) + ∫ v in Ioc s t, D (inc v) ω ∂occupationTimeMeasure

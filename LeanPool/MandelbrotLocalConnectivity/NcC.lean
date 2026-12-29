@@ -244,7 +244,7 @@ theorem halfE : ∃ st sg sk, Half r K θ st sg sk := by
   have hs : ∀ z, f c z ∉ F → s z = z ∨ s z = -z := fun z hz =>
     by
     have h1 : s z ^ 2 = z ^ 2 := by
-      simp only [s]; rw [← Complex.exp_nat_mul]
+      simp only [s]; rw [← Complex.exp_natCast_mul]
       rw [show ((2 : ℕ) : ℂ) * (L (f c z) / 2) = L (f c z) by push_cast; ring, l2 _ hz];
       simp [f]
     exact sq_eq_sq_iff_eq_or_eq_neg.1 h1

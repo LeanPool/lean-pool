@@ -52,7 +52,7 @@ private theorem int_zero_opt_window_closed (W : Set (ℝ × ℝ × ℝ)) (hW : I
   let : CompactSpace W := isCompact_iff_compactSpace.mp hW
   let S : Set (intEpiSpace × W) := {a | intEpiReach a.1 a.2.val.1 a.2.val.2.1 a.2.val.2.2}
   have hS : IsClosed S := int_zero_opt_incidence_closed.preimage
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   have heq : Prod.fst '' S = {E : intEpiSpace | ∃ p ∈ W, intEpiReach E p.1 p.2.1 p.2.2} := by
     ext E
     constructor

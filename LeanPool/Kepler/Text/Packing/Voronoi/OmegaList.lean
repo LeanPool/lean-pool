@@ -247,7 +247,7 @@ private theorem p2g_VORONOI_CLOSED_CONTAINS_BALL (V : Set V3) (v : V3) (hV : Pac
 theorem p2g_AFF_DIM_VORONOI_CLOSED (V : Set V3) (v : V3) (hV : Packing V) :
     affDim (voronoiClosed V v) = 3 := by
   obtain ⟨r, hr, hball⟩ := p2g_VORONOI_CLOSED_CONTAINS_BALL V v hV
-  have hne : voronoiClosed V v ≠ ∅ := Set.nonempty_iff_ne_empty.1 ⟨v, hball (Metric.mem_ball_self
+  have hne : voronoiClosed V v ≠ ∅ := Set.ne_empty_iff_nonempty.2 ⟨v, hball (Metric.mem_ball_self
     hr)⟩
   have htop : affineSpan ℝ (voronoiClosed V v) = ⊤ :=
     affineSpan_eq_top_of_nonempty_interior
@@ -349,7 +349,7 @@ theorem p2g_OMEGA_LIST_N_IN_VORONOI_LIST (V : Set V3) (ul : List V3) (k i : ℕ)
     exact (p2g_CENTER_IN_VORONOI_CELL V (hdV ul)).1
   | succ n _ =>
     set K := voronoiList V (truncateSimplex (n + 1) ul)
-    have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.2
+    have hKne : K.Nonempty := Set.ne_empty_iff_nonempty.1
       (p2g_BARV_IMP_VORONOI_LIST_NOT_EMPTY V _ (n + 1)
         (p2g_TRUNCATE_SIMPLEX_BARV V (n + 1) k ul hbar hi))
     obtain ⟨y, hyK, hynorm⟩ := exists_norm_eq_iInf_of_complete_convex hKne
@@ -813,7 +813,7 @@ private lemma mem_extremePoints_of_affineIndependent {s : Set V3}
     (hs : ¬ affineDependent s) {x : V3} (hx : x ∈ s) :
     x ∈ (convexHull ℝ s).extremePoints ℝ := by
   classical
-  have hfinite : Finite ↥s := (finiteDimensional_iff_finite ℝ (not_not.mp hs)).mp inferInstance
+  have hfinite : Finite ↥s := (finite_vectorSpan_iff_finite ℝ (not_not.mp hs)).mp inferInstance
   let := Fintype.ofFinite ↥s
   refine ⟨subset_convexHull ℝ s hx, fun a ha b hb ⟨t, u, ht, hu, htu, hcomb⟩ => ?_⟩
   obtain ⟨wa, hwa0, hwa1, hwa⟩ := mem_convexHull_fintype ha
@@ -1003,7 +1003,7 @@ theorem VORONOI_CLOSED_CONTAINS_BALL (V : Set V3) (v : V3) (hV : Packing V) :
 theorem AFF_DIM_VORONOI_CLOSED (V : Set V3) (v : V3) (hV : Packing V) :
     affDim (voronoiClosed V v) = 3 := by
   obtain ⟨r, hr, hball⟩ := VORONOI_CLOSED_CONTAINS_BALL V v hV
-  have hne : voronoiClosed V v ≠ ∅ := Set.nonempty_iff_ne_empty.1 ⟨v, hball (Metric.mem_ball_self
+  have hne : voronoiClosed V v ≠ ∅ := Set.ne_empty_iff_nonempty.2 ⟨v, hball (Metric.mem_ball_self
     hr)⟩
   have hd : vectorSpan ℝ (voronoiClosed V v) = ⊤ := by
     rw [← direction_affineSpan, CONTAINS_BALL_AFFINE_HULL _ v r hr hball]; exact
@@ -1397,7 +1397,7 @@ private lemma polytope_of_compact_polyhedron_aux :
         rw [convexHull_singleton]; exact (Set.eq_singleton_iff_unique_mem.2 ⟨hp₀s, hsingle⟩).symm⟩
     have hfacpoly : ∀ f ∈ {f : Set V3 | FacetOf f s}, polytope f := fun f hf => by
       have hfp := FACE_OF_POLYHEDRON_POLYHEDRON hsp hf.1
-      have := affDim_nonneg_iff.2 (Set.nonempty_iff_ne_empty.2 hf.2.1); have := hf.2.2
+      have := affDim_nonneg_iff.2 (Set.ne_empty_iff_nonempty.1 hf.2.1); have := hf.2.2
       exact ih (d - 1) (by omega) f hfp (Metric.isCompact_of_isClosed_isBounded
         (POLYHEDRON_IMP_CLOSED hfp) (hcomp.isBounded.subset hf.1.1)) (by omega)
     let Gfam (f : Set V3) : Set V3 :=
@@ -1437,7 +1437,7 @@ theorem POLYTOPE_VORONOI_LIST (V : Set V3) (ul : List V3) (hV : Packing V)
   · exact ⟨∅, Set.finite_empty, by rw [hs0, convexHull_empty]⟩
   exact polytope_of_compact_polyhedron_aux (affDim (voronoiList V ul)).toNat _
     (POLYHEDRON_VORONOI_LIST V ul hV hs hsub) hcomp
-    (le_of_eq (Int.toNat_of_nonneg (affDim_nonneg_iff.2 (Set.nonempty_iff_ne_empty.2 hs0))).symm)
+    (le_of_eq (Int.toNat_of_nonneg (affDim_nonneg_iff.2 (Set.ne_empty_iff_nonempty.1 hs0))).symm)
 
 theorem POLYTOPE_VORONOI_LIST_BARV (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
     (hs : saturated V) (hbar : barV V k ul) : polytope (voronoiList V ul) :=
@@ -1490,7 +1490,7 @@ theorem OMEGA_LIST_N_IN_VORONOI_LIST (V : Set V3) (ul : List V3) (k i : ℕ)
     exact (CENTER_IN_VORONOI_CELL V (hdV ul)).1
   | succ n _ =>
     set K := voronoiList V (truncateSimplex (n + 1) ul)
-    have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.2
+    have hKne : K.Nonempty := Set.ne_empty_iff_nonempty.1
       (BARV_IMP_VORONOI_LIST_NOT_EMPTY V _ (n + 1) (TRUNCATE_SIMPLEX_BARV V (n + 1) k ul hbar hi))
     obtain ⟨y, hyK, hynorm⟩ := exists_norm_eq_iInf_of_complete_convex hKne
       (CLOSED_VORONOI_LIST V _).isComplete (CONVEX_VORONOI_LIST V _) (omegaListN V ul n)

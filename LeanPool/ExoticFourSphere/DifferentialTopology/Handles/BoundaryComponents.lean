@@ -95,7 +95,7 @@ lemma before_attachingRegion [Finite I] {U : CompactHausdorff} {W : CompactHausd
  rintro ⟨i, x, y⟩
  change ∀ᶠz in 𝓝 (Sigma.mk i (attachingFace (x,y))), ContinuousAt r z
  rw [←IsOpenEmbedding.sigmaMk.map_nhds_eq, eventually_map]
- have b : Continuous (fun z : D => z.1.val) := continuous_subtype_val.comp continuous_fst
+ have b : Continuous (fun z : D => z.1.val) := continuous_subtypeVal.comp continuous_fst
  filter_upwards [b.continuousAt.eventually (eventually_ne_nhds x.ne)] with z h
  rw [ContinuousAt, ← (IsOpenEmbedding.sigmaMk (σ := fun _ : I => D)).map_nhds_eq z,
    tendsto_map'_iff]

@@ -42,7 +42,7 @@ open KPZDirectedLandscape KPZIdentification.Transport KPZIdentification.Landscap
     simpa using h⟩
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
-    have h1 : Continuous fun p : R4up => p.1 := continuous_subtype_val
+    have h1 : Continuous fun p : R4up => p.1 := continuous_subtypeVal
     refine (continuous_const.mul (continuous_fst.comp h1)).prodMk ?_
     refine (continuous_const.add (continuous_const.mul (continuous_fst.comp
       (continuous_snd.comp h1)))).prodMk ?_

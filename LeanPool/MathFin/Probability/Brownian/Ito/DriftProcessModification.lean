@@ -63,7 +63,7 @@ lemma drift_norm_le_iSup_Iic (hBmeas : ∀ t, Measurable (B t))
     |driftSimpleProcess hBmeas W i ω|
       ≤ ⨆ j : Set.Iic T, |driftSimpleProcess hBmeas W (j : ℝ≥0) ω| := by
   have hcont : Continuous fun j : Set.Iic T ↦ |driftSimpleProcess hBmeas W (j : ℝ≥0) ω| :=
-    (continuous_abs.comp (driftSimpleProcess_continuous hBmeas W ω)).comp continuous_subtype_val
+    (continuous_abs.comp (driftSimpleProcess_continuous hBmeas W ω)).comp continuous_subtypeVal
   have hIic : (Set.Iic T : Set ℝ≥0) = Set.Icc 0 T := by
     ext x; simp only [Set.mem_Iic, Set.mem_Icc, zero_le, true_and]
   have : CompactSpace (Set.Iic T) := isCompact_iff_compactSpace.mp (hIic ▸ isCompact_Icc)

@@ -210,7 +210,7 @@ theorem range_affineCompMap_val (n N : ℕ) (ρs : Fin N → Equiv.Perm (Fin (n 
 theorem diam_range_affineCompMap (n N : ℕ) (ρs : Fin N → Equiv.Perm (Fin (n + 1))) :
     Metric.diam (Set.range (affineCompMap n N ρs))
       = Metric.diam (Set.range (iterVertices n N ρs (stdVerts n))) := by
-  rw [ ← isometry_subtype_coe.diam_image ];
+  rw [ ← isometry_subtypeVal.diam_image ];
   rw [ range_affineCompMap_val, convexHull_diam ]
 
 theorem exists_diam_range_affineCompMap_lt (n : ℕ) (eps : ℝ) (heps : 0 < eps) :

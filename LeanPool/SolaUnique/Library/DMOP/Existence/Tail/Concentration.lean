@@ -156,11 +156,11 @@ theorem DE1_cutoff_integral_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
     (hμ : μ (Subtype.val ⁻¹' S) ≤ ENNReal.ofReal η) :
     (∫ x, φ (x : Fin n → ℝ) ∂μ) ≤ η := by
   have hS : MeasurableSet (Subtype.val ⁻¹' S : Set ↥(Problem.dirichlet.carrier Ω)) :=
-    hSm.preimage measurable_subtype_coe
+    hSm.preimage measurable_subtypeVal
   calc
     _ ≤ ∫ x, (Subtype.val ⁻¹' S : Set ↥(Problem.dirichlet.carrier Ω)).indicator 1 x ∂μ := by
       refine integral_mono (Integrable.of_bound
-        (hφ.comp continuous_subtype_val).aestronglyMeasurable 1
+        (hφ.comp continuous_subtypeVal).aestronglyMeasurable 1
         (ae_of_all _ fun x => by rw [Real.norm_of_nonneg (hφ0 _)]; exact hφ1 _))
         ((integrable_const 1).indicator hS) (fun x => ?_)
       by_cases hx : (x : Fin n → ℝ) ∈ S
@@ -319,9 +319,9 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
   have hψμ : ∫ x, ψ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) ≤
       ∫ x, χ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) :=
     integral_mono (Integrable.of_bound ((hψ.continuous.comp
-        continuous_subtype_val).aestronglyMeasurable)
+        continuous_subtypeVal).aestronglyMeasurable)
       1 (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hψb _))
-      (Integrable.of_bound ((hχ.continuous.comp continuous_subtype_val).aestronglyMeasurable)
+      (Integrable.of_bound ((hχ.continuous.comp continuous_subtypeVal).aestronglyMeasurable)
       1 (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hχb _))
       fun x => hψχ _
   -- the limits of the terms of the bound

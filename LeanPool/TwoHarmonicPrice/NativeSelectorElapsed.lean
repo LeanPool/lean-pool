@@ -66,7 +66,7 @@ theorem disp_cont : Continuous (Function.uncurry (displacement R)) := by
     (e.comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd))).prodMk
       (continuous_const.mul
         (continuous_eval.comp
-          ((continuous_subtype_val.comp
+          ((continuous_subtypeVal.comp
                 (continuous_snd.comp
                   (continuous_fst.comp (continuous_snd.comp continuous_snd)))).prodMk
             continuous_fst)))

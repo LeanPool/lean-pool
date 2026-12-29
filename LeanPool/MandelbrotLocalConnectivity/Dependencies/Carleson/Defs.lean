@@ -48,7 +48,7 @@ open scoped NNReal
 open Real in
 /-- The Nᵗʰ partial Fourier sum of `f : ℝ → ℂ` for `N : ℕ`. -/
 def partialFourierSum (N : ℕ) (f : ℝ → ℂ) (x : ℝ) : ℂ := ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-    fourierCoeffOn Real.two_pi_pos f n * fourier n (x : AddCircle (2 * π))
+    AddCircle.fourierCoeffOn Real.two_pi_pos f n * AddCircle.fourier n (x : AddCircle (2 * π))
 
 /- Basic definitions not specific to this project: they will be added to Mathlib soon -/
 section BasicDefinitions
@@ -154,7 +154,7 @@ notation3 "edist_{" x ", " r "}" => @edist (WithFunctionDistance x r) _
 
 variable {𝕜 X : Type*} {A : ℕ} [_root_.RCLike 𝕜] [PseudoMetricSpace X]
 /-- `s` can be covered by at most `N` balls with radius `r`. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class inductive CoveredByBalls (s : Set X) (n : ℕ) (r : ℝ) : Prop where
   | mk (balls : Finset X)
     (card_balls : balls.card ≤ n)

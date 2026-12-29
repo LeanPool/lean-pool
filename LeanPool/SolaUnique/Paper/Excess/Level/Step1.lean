@@ -313,7 +313,7 @@ private theorem ramp_measure_map {n : ℕ} (P : Problem)
     cases P
     · exact Subset.rfl
     · exact subset_closure
-  rw [levelRampMeasure, map_comap_subtype_coe hc, restrict_withDensity hc,
+  rw [levelRampMeasure, map_comap_subtypeVal hc, restrict_withDensity hc,
       Measure.restrict_restrict hc,
     Set.inter_eq_right.2 hsub]
 
@@ -358,7 +358,7 @@ private theorem c0_of_smooth {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Open
     have : CompactSpace ↥(Problem.neumann.carrier Ω) := isCompact_iff_compactSpace.1
         hΩb.isCompact_closure
     have hφ' : ContDiff ℝ ∞ φ := hφ
-    exact ⟨⟨⟨fun x => φ x, hφ'.continuous.comp continuous_subtype_val⟩,
+    exact ⟨⟨⟨fun x => φ x, hφ'.continuous.comp continuous_subtypeVal⟩,
       by rw [Filter.cocompact_eq_bot]; exact tendsto_bot⟩, fun _ => rfl⟩
 
 private theorem positive_limit_from_dense {X I : Type*} [MetricSpace X] [LocallyCompactSpace X]
@@ -796,9 +796,9 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     obtain ⟨W, hW, -⟩ := _hT k hk₀
     let A := {x : X | (ℓ : ℝ) < ut x}
     have hA : MeasurableSet A := measurableSet_lt measurable_const (_hutm.comp
-        measurable_subtype_coe)
+        measurable_subtypeVal)
     have hφmeas : Measurable (fun x : X => φ x) := hφ.continuous.measurable.comp
-        measurable_subtype_coe
+        measurable_subtypeVal
     have : IsFiniteMeasure (m k).variation :=
       (m k).totalVariation_eq_variation ▸ inferInstanceAs (IsFiniteMeasure (m k).totalVariation)
     have hφi : (m k).Integrable (fun x : X => φ x) :=
@@ -822,7 +822,7 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       rw [← VectorMeasure.integral_indicator hA]
       refine VectorMeasure.tendsto_integral_filter_of_dominated_convergence (fun _ => C)
         (Eventually.of_forall fun ε => (hφmeas.mul ((hgC ε).measurable.comp
-          (_hutm.comp measurable_subtype_coe))).aestronglyMeasurable)
+          (_hutm.comp measurable_subtypeVal))).aestronglyMeasurable)
         (Eventually.of_forall fun ε => ae_of_all _ fun x => ?_) (integrable_const C)
         (ae_of_all _ fun x => ?_)
       · rw [Real.norm_eq_abs, abs_mul]
@@ -884,14 +884,14 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     ramp_measure_map P Ω a u G ℓ ε
   have hρM (ε : ℝ) (hε : 0 < ε) : ρ ε univ ≤ ENNReal.ofReal M₀ := by
     have hApply : (ρ ε).map (Subtype.val : X → Fin n → ℝ) univ = ρ ε univ := by
-      rw [Measure.map_apply measurable_subtype_coe MeasurableSet.univ, preimage_univ]
+      rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ, preimage_univ]
     rw [← hApply, hMap,
       withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
     exact (ofReal_integral_eq_lintegral_ofReal (hmass ε hε).1 (hnonneg ε hε)).symm.le.trans
       (ENNReal.ofReal_le_ofReal (hmass ε hε).2)
   have hρφ (φ : (Fin n → ℝ) → ℝ) (ε : ℝ) (hε : 0 < ε) :
       ∫ x : X, φ x ∂ρ ε = ∫ x, φ x * e ε x ∂μ := by
-    rw [← (MeasurableEmbedding.subtype_coe hc).integral_map, hMap,
+    rw [← (MeasurableEmbedding.subtypeVal hc).integral_map, hMap,
       integral_withDensity_eq_integral_toReal_smul₀ (f := d ε)
         (ENNReal.continuous_ofReal.measurable.comp_aemeasurable (hmass ε hε).1.aemeasurable)
         (ae_of_all _ fun _ => ENNReal.ofReal_lt_top)]
@@ -944,7 +944,7 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   refine ⟨hav.1.congr hFderiv, ?_⟩
   have hsplit : (m k).restrict {x : X | (ℓ : ℝ) < ut x} =
       mstar.restrict {x : X | (ℓ : ℝ) < ut x ∧ ut x < k} + (m k).restrict {x : X | k ≤ ut x} :=
-    Radon.split_upper_restriction (_hutm.comp measurable_subtype_coe) hℓ₀ hk (m k) mstar
+    Radon.split_upper_restriction (_hutm.comp measurable_subtypeVal) hℓ₀ hk (m k) mstar
       (_hmstar k (hℓ₀.trans_lt hk))
   have hfi (s : SignedMeasure X) : s.Integrable (fun x : X => φ x) := by
     rw [VectorMeasure.Integrable, ← SignedMeasure.totalVariation_eq_variation]

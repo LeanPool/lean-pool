@@ -363,7 +363,7 @@ private theorem
     change g (L 0) = x
     rw [map_zero, hg0]
   have hemb : Topology.IsClosedEmbedding (fun t : unitInterval => f t) := by
-    apply (f.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (f.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro s t hst
     exact Subtype.ext (hfinj s.property t.property hst)
   refine ⟨f, hf, hf0, ?_, hemb, ?_, ?_⟩
@@ -415,7 +415,7 @@ private theorem Smale.exists_embedded_connecting_arc_avoiding_finite_dim_two {G 
   have hyC : y ∉ C := fun hy => hy.2 rfl
   let α : Path x (g 1) :=
     { toFun := fun t => g t
-      continuous_toFun := g.continuous.comp continuous_subtype_val
+      continuous_toFun := g.continuous.comp continuous_subtypeVal
       source' := hg0
       target' := rfl }
   obtain ⟨d, hd, hfix⟩ :=
@@ -426,7 +426,7 @@ private theorem Smale.exists_embedded_connecting_arc_avoiding_finite_dim_two {G 
   · change d (g 0) = x
     rw [hg0]
     exact hfix x hxC
-  · apply (f.continuous.comp continuous_subtype_val).isClosedEmbedding
+  · apply (f.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro s t hst
     exact hemb.injective (d.injective hst)
   · intro t ht
@@ -971,7 +971,7 @@ private theorem Smale.StripCoordinates.exists_clean_strip_neighborhood {A B : Ty
     let : CompactSpace R :=
       isCompact_iff_compactSpace.mp
         (CompactIccSpace.isCompact_Icc.prod CompactIccSpace.isCompact_Icc)
-    apply (hF.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (hF.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro p q hpq
     exact Subtype.ext (hinjW (hrect p.property) (hrect q.property) hpq)
 
@@ -5359,8 +5359,8 @@ private theorem Smale.HandleCoreDeformation.denominator_pos {N P : Type*} [Norme
 private theorem
     Smale.HandleCoreDeformation.continuous_denominator {N P : Type*} [NormedAddCommGroup N]
     [NormedAddCommGroup P] : Continuous (denominator (N := N) (P := P)) :=
-  (continuous_subtype_val.comp continuous_fst).norm.max
-    (continuous_const.sub ((continuous_subtype_val.comp continuous_snd).norm.div_const 2))
+  (continuous_subtypeVal.comp continuous_fst).norm.max
+    (continuous_const.sub ((continuous_subtypeVal.comp continuous_snd).norm.div_const 2))
 
 private def
     Smale.HandleCoreDeformation.negative {N P : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N]
@@ -5387,15 +5387,15 @@ private def Smale.HandleCoreDeformation.positive {N P : Type*} [NormedAddCommGro
 private theorem Smale.HandleCoreDeformation.continuous_negative {N P : Type*} [NormedAddCommGroup N]
     [NormedSpace ℝ N] [NormedAddCommGroup P] : Continuous (negative (N := N) (P := P)) :=
   ((continuous_denominator.inv₀ (fun z => (denominator_pos z).ne')).smul
-        (continuous_subtype_val.comp continuous_fst)).subtype_mk
+        (continuous_subtypeVal.comp continuous_fst)).subtype_mk
     _
 
 private theorem Smale.HandleCoreDeformation.continuous_positive {N P : Type*} [NormedAddCommGroup N]
     [NormedAddCommGroup P] [NormedSpace ℝ P] : Continuous (positive (N := N) (P := P)) :=
   (Smale.RadialCoreShrink.continuous_shrink.comp
         ((continuous_const.mul
-              (continuous_const.sub (continuous_subtype_val.comp continuous_fst).norm)).prodMk
-          (continuous_subtype_val.comp continuous_snd))).subtype_mk
+              (continuous_const.sub (continuous_subtypeVal.comp continuous_fst).norm)).prodMk
+          (continuous_subtypeVal.comp continuous_snd))).subtype_mk
     _
 
 private def
@@ -5472,10 +5472,10 @@ private theorem Smale.HandleCoreDeformation.continuous_diskBlend {V : Type*} [No
     Continuous
       (fun q : (unitInterval) × (Smale.MorseHandle.UnitDisk V × Smale.MorseHandle.UnitDisk V) =>
         diskBlend q.1 q.2.1 q.2.2) :=
-  (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-            (continuous_subtype_val.comp continuous_snd.fst)).add
-        ((continuous_subtype_val.comp continuous_fst).smul
-          (continuous_subtype_val.comp continuous_snd.snd))).subtype_mk
+  (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+            (continuous_subtypeVal.comp continuous_snd.fst)).add
+        ((continuous_subtypeVal.comp continuous_fst).smul
+          (continuous_subtypeVal.comp continuous_snd.snd))).subtype_mk
     _
 
 @[simp]

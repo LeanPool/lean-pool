@@ -61,7 +61,7 @@ lemma exists_root {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (ball 0 1))
   · have : DifferentiableOn ℂ l (ball 0 1) := fun z hz =>
       (h1 z hz).differentiableAt.differentiableWithinAt
     exact ((this.add_const _).div_const 2).cexp
-  · rw [← exp_nat_mul]; push_cast
+  · rw [← exp_natCast_mul]; push_cast
     rw [mul_div_cancel₀ _ two_ne_zero, exp_add, h2 z hz, exp_log hf0, div_mul_cancel₀ _ hf0]
 
 lemma sq_near {x : ℂ} (hx : x ≠ 0) : ∃ V, IsOpen V ∧ x ∈ V ∧ InjOn (fun y : ℂ => y ^ 2) V :=
@@ -267,7 +267,7 @@ lemma pr_turn {pr : ℂ → ℂ} (h1 : Self pr) (h3 : ∀ u, ‖u‖ < 1 → gg 
           2).cexp
   have g2 : ∀ z ∈ S (h j), g z ^ 2 = mob (-v) (P j z) := fun z hz =>
     by
-    simp only [hg]; rw [← exp_nat_mul]; push_cast
+    simp only [hg]; rw [← exp_natCast_mul]; push_cast
     rw [mul_div_cancel₀ _ two_ne_zero, exp_add, f2 z hz, m2 _ (Pm z hz), mob,
       div_eq_mul_inv, sub_eq_add_neg]
   have g3 : ∀ z ∈ S (h j), g (z + 1) = -g z := fun z hz => by

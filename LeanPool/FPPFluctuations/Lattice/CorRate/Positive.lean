@@ -79,7 +79,7 @@ private theorem corRate_prescribed_path {F : Measure ℝ≥0} [IsProbabilityMeas
     apply Finset.prod_eq_pow_card
     intro e _
     rw [← Measure.map_apply (measurable_pi_apply e) measurableSet_Iio, (hP.2 e).map_eq]
-  refine (pow_le_pow_right_of_le_one' prob_le_one hc).trans (hA.ge.trans (measure_mono ?_))
+  refine (pow_le_pow_right_of_le_one prob_le_one hc).trans (hA.ge.trans (measure_mono ?_))
   intro ω hω
   have hwalk := corRate_walkCost_le_length γ b (ω := ω) (fun d hd => by
     have he : (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ S :=
@@ -155,7 +155,7 @@ theorem corRate_exists_positive_budget (F : Measure ℝ≥0) [IsProbabilityMeasu
     rw [mul_comm _ (n : ℝ)]
     exact mul_le_mul_of_nonneg_left hn (Nat.cast_nonneg _)
   have hc : l1Norm (n • z) ≤ 3 * corRadius k z * n := by exact_mod_cast hc'
-  exact (pow_le_pow_right_of_le_one' prob_le_one hc).trans
+  exact (pow_le_pow_right_of_le_one prob_le_one hc).trans
     ((corRate_prescribed_path P hP (n • z) b).trans (measure_mono (corFreeEvent_mono _ _ ht)))
 
 end FPPLattice

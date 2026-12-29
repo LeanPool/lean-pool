@@ -62,7 +62,7 @@ theorem measurable_indicator_of_isLocallyBoundedPshOn {u : E → ℝ}
   apply measurable_of_restrict_of_restrict_compl U.isOpen.measurableSet
   · have husc : UpperSemicontinuous
         ((U : Set E).domRestrict (fun z => (u z : EReal))) :=
-      upperSemicontinuousOn_iff_restrict.mpr hu.1.upperSemicontinuousOn
+      upperSemicontinuous_restrict_iff.mpr hu.1.upperSemicontinuousOn
     have hm := husc.measurable
     have e : (U : Set E).domRestrict ((U : Set E).indicator u) =
         fun x => EReal.toReal ((U : Set E).domRestrict (fun z => (u z : EReal)) x) := by

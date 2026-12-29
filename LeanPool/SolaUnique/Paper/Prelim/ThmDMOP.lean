@@ -88,7 +88,7 @@ private theorem levelLaws_congr_representatives {n : ℕ} (hn : 2 ≤ n)
   let S := Problem.dirichlet.carrier Ω
   have hS : MeasurableSet S := Ω.isOpen.measurableSet
   have hU₀m := hlaws.1
-  have hU₁m : Measurable (fun x : S => U x) := hUm.comp measurable_subtype_coe
+  have hU₁m : Measurable (fun x : S => U x) := hUm.comp measurable_subtypeVal
   have hae {m : Measure S}
       (hm : ∀ E : Set S, MeasurableSet E → IsPolar p (Subtype.val '' E) → m E = 0) :
       ∀ᵐ x : S ∂m, U₀ x = U x := by

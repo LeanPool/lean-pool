@@ -146,7 +146,7 @@ theorem brownian_continuum_limit_compact_holder_tail
       lt_self_iff_false] at hxy
   have hd : 0 < dist x y := dist_pos.mpr hne
   have hemb : Continuous (brownianRectanglePoint R a b c d hbc) := by
-    exact continuous_subtype_val.subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
   have hratio : dist (g (brownianRectanglePoint R a b c d hbc x))
       (g (brownianRectanglePoint R a b c d hbc y)) ^ (30 : ℝ) /
       dist x y ^ ((1 / 60 : ℝ) * 30) ≤ L ^ 30 := by

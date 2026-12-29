@@ -135,7 +135,7 @@ nonempty faces. -/
 private def Face.nonemptyOrderIso {X : Set E} {Y : Set F} (e : Face X ≃o Face Y) :
     NonemptyFace X ≃o NonemptyFace Y where
   toEquiv := e.toEquiv.subtypeEquiv fun G ↦ by
-    simp only [nonempty_iff_ne_empty, ne_eq]
+    simp only [ne_empty_iff_nonempty.symm, ne_eq]
     refine not_congr ⟨fun hG ↦ Face.orderIso_apply_eq_empty e hG, fun hG ↦ ?_⟩
     simpa using Face.orderIso_apply_eq_empty e.symm hG
   map_rel_iff' := e.le_iff_le

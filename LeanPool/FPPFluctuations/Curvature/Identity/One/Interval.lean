@@ -201,7 +201,7 @@ theorem intervalZ_tail_of_inputs
   have hEnd : A + H = (b : ℝ) * L := by dsimp [A, H]; ring
   have hk₂ : 2 ≤ k := (le_max_left ..).trans hk
   have hL : 4 ≤ L := by
-    refine (show 4 ≤ 2 ^ 19 by decide).trans (pow_le_pow_left' hk₂ _)
+    refine (show 4 ≤ 2 ^ 19 by decide).trans (pow_le_pow_left hk₂ _)
   have hLr : (4 : ℝ) ≤ L := by exact_mod_cast hL
   have hPrice : ∀ i j : ℤ, a ≤ i → i < j → j ≤ b → ∀ y w : ℤ,
         |lineOffset t 0 (cutSite (k ^ 19) j w - cutSite (k ^ 19) i y)| ≤

@@ -270,7 +270,7 @@ private theorem KT3_profile_data {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
     refine measurable_of_restrict_of_restrict_compl Q.isOpen.measurableSet ?_ ?_
     · have h1 : Measurable fun y : Q => g ((min (u y) (k : EReal)).toReal) * φ y :=
         (hg.continuous.measurable.comp (measurable_ereal_toReal.comp
-          (hum.min measurable_const))).mul (hφ.continuous.measurable.comp measurable_subtype_coe)
+          (hum.min measurable_const))).mul (hφ.continuous.measurable.comp measurable_subtypeVal)
       exact h1
     · have e : Set.domRestrict (Q : Set (Fin n → ℝ))ᶜ F = fun _ => 0 := by
         funext y
@@ -596,8 +596,8 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
       PLaplace.wolff p (by linarith) (mε.map Subtype.val) x r) ⁻¹' {⊤}) :=
       hWm (measurableSet_singleton ⊤)
     refine lt_of_le_of_lt ?_ hKμ
-    rw [← Measure.map_apply measurable_subtype_coe hTop, hmεS _ hTop,
-      Measure.restrict_apply (measurable_subtype_coe (hTop.inter B₄.isOpen.measurableSet))]
+    rw [← Measure.map_apply measurable_subtypeVal hTop, hmεS _ hTop,
+      Measure.restrict_apply (measurable_subtypeVal (hTop.inter B₄.isOpen.measurableSet))]
     refine measure_mono fun y hy => ?_
     obtain ⟨⟨hyW, -⟩, hyE⟩ := hy
     have hyD' : (y : Fin n → ℝ) ∈ (D' : Set (Fin n → ℝ)) := hyE.1
@@ -612,7 +612,7 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
       ← EReal.coe_sub, ← EReal.coe_mul] at h
     exact absurd (h.trans_lt (EReal.coe_lt_top _)) (lt_irrefl _)
   have hMev : ∀ᶠ lam in atTop, Mlam lam < ENNReal.ofReal ε :=
-    KT3_ennreal_tail_bound mε (hWm.comp measurable_subtype_coe) hLw hTopBound
+    KT3_ennreal_tail_bound mε (hWm.comp measurable_subtypeVal) hLw hTopBound
   -- the tail term tends to zero
   have hT₂ev : ∀ᶠ lam in atTop, T₂ lam < ε :=
     KT3_weighted_tail_bound (volume.restrict (D : Set (Fin n → ℝ))) hwBm
@@ -753,7 +753,7 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
   obtain ⟨K, hKc, hKsub, hKμ⟩ := KT3_exists_pole_compact μ hum (V := (D' : Set (Fin n → ℝ)))
     D'.isOpen.measurableSet hD'c hD'Q (ε := ENNReal.ofReal ε) (by simpa using hε)
   set Ka : Set (Fin n → ℝ) := Subtype.val '' K with hKa_def
-  have hKa : IsCompact Ka := hKc.image continuous_subtype_val
+  have hKa : IsCompact Ka := hKc.image continuous_subtypeVal
   -- the cutoff `θ` of the poles, supported where `u > M`
   set U : Set (Fin n → ℝ) := (D' : Set (Fin n → ℝ)) ∩
     {x | x ∈ (Q : Set (Fin n → ℝ)) ∧ (M : EReal) < u x} with hU_def
@@ -848,7 +848,7 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
   have : IsFiniteMeasure mε := by
     constructor
     have h := hmεS Set.univ MeasurableSet.univ
-    rw [Measure.map_apply measurable_subtype_coe MeasurableSet.univ, Set.preimage_univ] at h
+    rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ, Set.preimage_univ] at h
     rw [h]
     exact (measure_mono (Set.subset_univ _)).trans_lt (by
       rw [Measure.restrict_apply_univ]
@@ -856,12 +856,12 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
   have : LocallyCompactSpace B₄ := B₄.isOpen.locallyCompactSpace
   have hsupp : mε.support ⊆ {y : B₄ | (y : Fin n → ℝ) ∈ euclidBall (0 : Fin n → ℝ) R₀} := by
     refine (Measure.support_subset_of_isClosed (t := Subtype.val ⁻¹' cthickening (3 * δ) Kφ)
-      (isClosed_cthickening.preimage continuous_subtype_val) ?_).trans fun y hy => hcthB hy
+      (isClosed_cthickening.preimage continuous_subtypeVal) ?_).trans fun y hy => hcthB hy
     rw [mem_ae_iff, ← Set.preimage_compl]
     have h := hmεS _ (isClosed_cthickening (δ := 3 * δ) (E := Kφ)).isOpen_compl.measurableSet
-    rw [Measure.map_apply measurable_subtype_coe
+    rw [Measure.map_apply measurable_subtypeVal
       isClosed_cthickening.isOpen_compl.measurableSet] at h
-    rw [h, Measure.restrict_apply (measurable_subtype_coe ((isClosed_cthickening.isOpen_compl.inter
+    rw [h, Measure.restrict_apply (measurable_subtypeVal ((isClosed_cthickening.isOpen_compl.inter
       B₄.isOpen).measurableSet))]
     refine measure_mono_null (fun y hy => ?_) measure_empty
     exact absurd (thickening_subset_cthickening _ _ hy.2.1) hy.1.1
@@ -878,7 +878,7 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     have hS : MeasurableSet {y : Fin n → ℝ | len (y - x) < t} :=
       (isOpen_lt (PLaplace.continuous_len.comp (continuous_id.sub continuous_const))
         continuous_const).measurableSet
-    rw [hmεS _ hS, Measure.map_apply measurable_subtype_coe hS]
+    rw [hmεS _ hS, Measure.map_apply measurable_subtypeVal hS]
     exact (Measure.restrict_le_self _).trans (measure_mono (Set.preimage_mono
         Set.inter_subset_left))
   have hWe_eq : ∀ x ∈ (D : Set (Fin n → ℝ)), x ∉ cthickening r₁ Ka →
@@ -902,8 +902,8 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
         exact (PLaplace.norm_le_len _).trans (le_of_lt (lt_of_lt_of_le hy (htr.le.trans hrr₁)))
     have hSB : {y : Fin n → ℝ | len (y - x) < t} ⊆ (B₄ : Set (Fin n → ℝ)) :=
       fun y hy => hD'B (subset_closure (hSD' hy).1)
-    rw [hmεS _ hS, Measure.map_apply measurable_subtype_coe hS, Set.inter_eq_left.2 hSB,
-      Measure.restrict_apply (measurable_subtype_coe hS)]
+    rw [hmεS _ hS, Measure.map_apply measurable_subtypeVal hS, Set.inter_eq_left.2 hSB,
+      Measure.restrict_apply (measurable_subtypeVal hS)]
     congr 1
     exact Set.inter_eq_left.2 fun y hy => hSD' hy
   exact KT3_comparison_estimate Q p ν Λ b u G μ hp hpn hν hΛ hb hm hu hμ hφ hφc hφQ hCφ

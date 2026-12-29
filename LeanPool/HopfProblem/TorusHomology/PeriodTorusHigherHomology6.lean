@@ -305,7 +305,7 @@ private def PeriodTorusHigherHomology.CirclePaths.circleTranslationHomotopy (a :
     p := ((((1 - (p.1 : ℝ)) * a : ℝ) : (PeriodTorusHigherHomology.CircleTopology.Circle)) + p.2)
   continuous_toFun :=
     ((AddCircle.continuous_mk' (1 : ℝ)).comp
-          ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+          ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
             continuous_const)).add
       continuous_snd
   map_zero_left z := by simp
@@ -393,7 +393,7 @@ private def PeriodTorusHigherHomology.CirclePaths.uPath : Path quarterU threeQua
         constructor <;> linarith [ht.1, ht.2]⟩
   continuous_toFun :=
     PeriodTorusHigherHomology.CircleTopology.arcUHomeomorph.symm.continuous.comp
-      ((continuous_const.add (continuous_subtype_val.div_const 2)).subtype_mk
+      ((continuous_const.add (continuous_subtypeVal.div_const 2)).subtype_mk
         (fun t => by
           change (1 / 4 : ℝ) + (t : ℝ) / 2 ∈ Set.Ioo (0 : ℝ) 1
           constructor <;> linarith [t.property.1, t.property.2]))
@@ -422,7 +422,7 @@ private def PeriodTorusHigherHomology.CirclePaths.vPath : Path threeQuarterV qua
         constructor <;> linarith [ht.1, ht.2]⟩
   continuous_toFun :=
     PeriodTorusHigherHomology.CircleTopology.arcVHomeomorph.symm.continuous.comp
-      ((continuous_const.add (continuous_subtype_val.div_const 2)).subtype_mk
+      ((continuous_const.add (continuous_subtypeVal.div_const 2)).subtype_mk
         (fun t => by
           change (3 / 4 : ℝ) + (t : ℝ) / 2 ∈ Set.Ioo (1 / 2 : ℝ) (3 / 2)
           constructor <;> linarith [t.property.1, t.property.2]))
@@ -444,11 +444,11 @@ private def PeriodTorusHigherHomology.CirclePaths.vPath : Path threeQuarterV qua
 
 private def
     PeriodTorusHigherHomology.CirclePaths.uCirclePath : Path quarterPoint threeQuarterPoint :=
-  uPath.map continuous_subtype_val
+  uPath.map continuous_subtypeVal
 
 private def
     PeriodTorusHigherHomology.CirclePaths.vCirclePath : Path threeQuarterPoint quarterPoint :=
-  vPath.map continuous_subtype_val
+  vPath.map continuous_subtypeVal
 
 @[simp]
 private theorem PeriodTorusHigherHomology.CirclePaths.uCirclePath_apply (t : unitInterval) :
@@ -466,7 +466,7 @@ private def PeriodTorusHigherHomology.CirclePaths.quarterLoop : Path quarterPoin
     where
   toFun t := (((1 / 4 : ℝ) + (t : ℝ) : ℝ) : (PeriodTorusHigherHomology.CircleTopology.Circle))
   continuous_toFun :=
-    (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_const.add continuous_subtype_val)
+    (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_const.add continuous_subtypeVal)
   source' := by
     change
       (((1 / 4 : ℝ) + (0 : unitInterval) : ℝ) :
@@ -498,7 +498,7 @@ def PeriodTorusHigherHomology.CirclePaths.positiveLoop :
     Path (0 : (PeriodTorusHigherHomology.CircleTopology.Circle)) 0
     where
   toFun t := ((t : ℝ) : (PeriodTorusHigherHomology.CircleTopology.Circle))
-  continuous_toFun := (AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val
+  continuous_toFun := (AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtypeVal
   source' := AddCircle.coe_zero (1 : ℝ)
   target' := AddCircle.coe_period (1 : ℝ)
 
@@ -889,7 +889,7 @@ private theorem
     (CircleTopology.productUInclusion X).comp
         ((CircleTopology.productUHomeomorph X).symm :
           C(CircleTopology.arcU × X, CircleTopology.productU X)) =
-      (⟨Subtype.val, continuous_subtype_val⟩ :
+      (⟨Subtype.val, continuous_subtypeVal⟩ :
             C(CircleTopology.arcU, (PeriodTorusHigherHomology.CircleTopology.Circle))).prodMap
         (ContinuousMap.id X) :=
     rfl
@@ -908,7 +908,7 @@ private theorem
     (CircleTopology.productVInclusion X).comp
         ((CircleTopology.productVHomeomorph X).symm :
           C(CircleTopology.arcV × X, CircleTopology.productV X)) =
-      (⟨Subtype.val, continuous_subtype_val⟩ :
+      (⟨Subtype.val, continuous_subtypeVal⟩ :
             C(CircleTopology.arcV, (PeriodTorusHigherHomology.CircleTopology.Circle))).prodMap
         (ContinuousMap.id X) :=
     rfl
@@ -1288,7 +1288,7 @@ private def PeriodTorusHigherHomology.intersectionProductMap {X Y : Type} [Topol
     C(↥(CircleTopology.productU X ∩ CircleTopology.productV X),
       ↥(CircleTopology.productU Y ∩ CircleTopology.productV Y)) :=
   ⟨fun z => ⟨circleProductMap f z.val, z.property⟩,
-    ((circleProductMap f).continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ((circleProductMap f).continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 private theorem
     PeriodTorusHigherHomology.circleProductMap_projection {X Y : Type} [TopologicalSpace X]

@@ -146,7 +146,7 @@ private theorem exists_figure (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
     change Ytop.rank + vf.rank = top.rank at hrk
     omega
   have hYne : (Ytop : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_

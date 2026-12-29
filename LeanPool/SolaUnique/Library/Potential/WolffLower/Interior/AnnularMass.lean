@@ -452,15 +452,15 @@ theorem WI2_annular_of_cap {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)
       ENNReal.ofReal (C₁ ^ (p - 1) * r ^ ((n : ℝ) - p) * (M1 - M2) ^ (p - 1)) := by
     have hBmeas : MeasurableSet {y : Fin n → ℝ | len (y - x) < r} :=
       (euclidBall x r).isOpen.measurableSet
-    rw [Measure.map_apply measurable_subtype_coe hBmeas]
+    rw [Measure.map_apply measurable_subtypeVal hBmeas]
     have hO : IsOpen (Subtype.val ⁻¹' {y : Fin n → ℝ | len (y - x) < r} : Set U) :=
-      (euclidBall x r).isOpen.preimage continuous_subtype_val
+      (euclidBall x r).isOpen.preimage continuous_subtypeVal
     have : μ.Regular := hμ.2.1
     have : IsLocallyFiniteMeasure μ := hμ.2.2.1
     rw [hO.measure_eq_iSup_isCompact μ]
     refine iSup₂_le fun K hKO => iSup_le fun hK => ?_
     -- a smooth cutoff `φ`, equal to `1` on `K`, with compact support in `B(x, r)`
-    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
+    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtypeVal
     have hK'B : Subtype.val '' K ⊆ (euclidBall x r : Set (Fin n → ℝ)) := by
       rintro _ ⟨y, hy, rfl⟩
       exact hKO hy
@@ -498,7 +498,7 @@ theorem WI2_annular_of_cap {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)
         exact hφc
       · intro y hy
         exact image_eq_zero_of_notMem_tsupport hy
-    have hφUcont : Continuous (fun y : U => φ y) := hφs.continuous.comp continuous_subtype_val
+    have hφUcont : Continuous (fun y : U => φ y) := hφs.continuous.comp continuous_subtypeVal
     have hφUint : Integrable (fun y : U => φ y) μ :=
       hφUcont.integrable_of_hasCompactSupport hφUc
     have hKle : μ K ≤ ENNReal.ofReal (∫ y : U, φ y ∂μ) := by

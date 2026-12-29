@@ -286,7 +286,7 @@ private theorem exists_polyBar {C : Set E} (hC : PolytopeSet C)
       (Set.extremePoints ℝ C).ncard = n + 3 ∧ twoSkeleton C a = range (polyBar n v) := by
   classical
   have hne : C.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at h2
     omega

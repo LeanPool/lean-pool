@@ -56,7 +56,7 @@ private theorem contDiffOn_of_sub_mem_discrete {E : Type*} [NormedAddCommGroup E
     (L : Submodule ℤ E) [DiscreteTopology L] {f : E → E} {s : Set E} (hf : ContinuousOn f s)
     (hL : ∀ x ∈ s, f x - x ∈ L) (n : ℕ∞ω) : ContDiffOn ℂ n f s := by
   let g : s → L := fun x => ⟨f x - x, hL x x.property⟩
-  have hg : Continuous g := (hf.domRestrict.sub continuous_subtype_val).subtype_mk _
+  have hg : Continuous g := (hf.domRestrict.sub continuous_subtypeVal).subtype_mk _
   have hg' : IsLocallyConstant g := (IsLocallyConstant.iff_continuous g).mpr hg
   intro x hx
   have heq : ∀ᶠ y in 𝓝[s] x, f y - y = f x - x := by
@@ -570,7 +570,7 @@ private def
     { toPartialEquiv := e.toPartialEquiv
       open_source := e.open_source
       open_target := e.open_target
-      contMDiffOn_toFun := contMDiff_subtype_val.contMDiffOn
+      contMDiffOn_toFun := contMDiff_subtypeVal.contMDiffOn
       contMDiffOn_invFun := ?_ }
   intro x hx
   have hxU : x ∈ U := by simpa [e] using hx

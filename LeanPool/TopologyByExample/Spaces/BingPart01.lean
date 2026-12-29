@@ -415,7 +415,7 @@ theorem michael_not_paracompactSpace : ¬ ParacompactSpace Michael := by
   classical
   intro h
   obtain ⟨V, ho, hc, hf, hr⟩ := paracompactSpace_iff_sets.1 h (separatingCover mPoint)
-    (fun _ h ↦ h.1) (covers mPoint Subtype.val continuous_subtype_val fun _ ↦ rfl)
+    (fun _ h ↦ h.1) (covers mPoint Subtype.val continuous_subtypeVal fun _ ↦ rfl)
   obtain ⟨k, hk, hkm⟩ := choose_refinement hc hr
   have hl (r : ℝ) := hf.exists_mem_basis (nhds_mPoint r)
   choose l _ hlfin using hl
@@ -440,7 +440,7 @@ theorem michael_not_fullyT4Space : ¬ FullyT4Space Michael := by
   classical
   intro h
   obtain ⟨V, ho, hc, hs⟩ := h.pointStar_refinement (separatingCover mPoint)
-    (fun _ h ↦ h.1) (covers mPoint Subtype.val continuous_subtype_val fun _ ↦ rfl)
+    (fun _ h ↦ h.1) (covers mPoint Subtype.val continuous_subtypeVal fun _ ↦ rfl)
   have hchoose (r : ℝ) : ∃ v ∈ V, mPoint r ∈ v :=
     mem_sUnion.1 (hc ▸ mem_univ _)
   choose v hv hrv using hchoose

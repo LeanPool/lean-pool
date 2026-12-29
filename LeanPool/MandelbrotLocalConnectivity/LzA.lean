@@ -92,7 +92,7 @@ lemma cauchy_coef {f : E → G} (hδ : 0 < δ) (hf : AnalyticOnNhd ℂ f (ball y
     _ ≤ C * (4 / δ) ^ k * Real.exp k := by gcongr
     _ = C * KC δ ^ k := by
       rw [KC, show 4 * Real.exp 1 / δ = 4 / δ * Real.exp 1 by ring, mul_pow, ←
-        Real.exp_nat_mul, mul_one];
+        Real.exp_natCast_mul, mul_one];
       ring
 
 variable [CompleteSpace G]

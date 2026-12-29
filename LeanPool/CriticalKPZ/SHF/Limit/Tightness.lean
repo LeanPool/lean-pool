@@ -208,7 +208,7 @@ private theorem lintegral_polymerRadonProcessLaw_window (ϑ : ℝ) (N : ℕ)
     ((RandomMeasure.vagueCompactExhaustion (Plane × Plane)).isCompact k).isClosed.measurableSet
   have hEval : Measurable (fun μ : RandomMeasure.PlanePairRadonMeasure =>
       μ.1 (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)) :=
-    (Measure.measurable_coe hKmeas).comp measurable_subtype_coe
+    (Measure.measurable_coe hKmeas).comp measurable_subtypeVal
   have hg : Measurable g := hEval.comp (measurable_pi_apply i)
   calc
     ∫⁻ m, g m ∂(polymerRadonProcessLaw ϑ N D : Measure _) =
@@ -241,7 +241,7 @@ theorem lintegral_polymerRadonCoordinateLaw_window (ϑ : ℝ) (N : ℕ)
       (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) :=
     ((RandomMeasure.vagueCompactExhaustion (Plane × Plane)).isCompact k).isClosed.measurableSet
   have hg : Measurable g :=
-    (Measure.measurable_coe hKmeas).comp measurable_subtype_coe
+    (Measure.measurable_coe hKmeas).comp measurable_subtypeVal
   calc
     ∫⁻ μ, g μ ∂(polymerRadonCoordinateLaw ϑ N D i : Measure _) =
     ∫⁻ m : PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure,
@@ -266,7 +266,7 @@ theorem isTight_polymerRadonCoordinateLaws (ϑ : ℝ) (D : Set ℝ)
   have hEval (k : ℕ) : Measurable (fun μ : RandomMeasure.PlanePairRadonMeasure =>
       μ.1 (K k)) :=
     (Measure.measurable_coe ((K.isCompact k).isClosed.measurableSet)).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have hExp (k : ℕ) : ∃ M : ℝ≥0∞, M < ∞ ∧
       ∀ N : ℕ,
         (∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.1 (K k)

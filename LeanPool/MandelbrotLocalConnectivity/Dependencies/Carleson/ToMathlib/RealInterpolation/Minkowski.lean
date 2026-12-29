@@ -179,7 +179,7 @@ lemma representationLp {μ : Measure α} [SigmaFinite μ] {f : α → ℝ≥0∞
     · fun_prop
     · apply ENNReal.monotone_rpow_of_nonneg (by positivity)
     · simp only [bot_eq_zero', one_div, ENNReal.rpow_eq_zero_iff, inv_pos, true_and, zero_ne_top,
-        inv_neg'', false_and, or_false]
+        inv_neg_iff, false_and, or_false]
       positivity
   let h := fun n : ℕ ↦ (fun x ↦ g n x ^ (p - 1) / (∫⁻ y : α, ((g n y) ^ (p - 1)) ^ q ∂μ) ^ q⁻¹)
   have comp_sup : (⨆ n : ℕ, ∫⁻ (x : α), f x * h n x ∂μ) ≤

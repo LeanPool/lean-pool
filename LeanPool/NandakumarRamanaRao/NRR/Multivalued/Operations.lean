@@ -47,7 +47,7 @@ def neg (t : SignedInterval) : SignedInterval :=
 
 theorem continuous_neg :
     Continuous SignedInterval.neg :=
-  (continuous_subtype_val.neg).subtype_mk _
+  (continuous_subtypeVal.neg).subtype_mk _
 
 @[simp] theorem neg_left : SignedInterval.neg SignedInterval.left = SignedInterval.right := by
   apply Subtype.ext; simp
@@ -90,7 +90,7 @@ def ofObservable
     (hbound : ∀ x, |f x| < 1) :
     NiceMV X :=
   ofFunction (fun x t => (t : ℝ) - f x)
-    ((continuous_subtype_val.comp continuous_snd).sub (f.continuous.comp continuous_fst))
+    ((continuous_subtypeVal.comp continuous_snd).sub (f.continuous.comp continuous_fst))
     (fun x => by
       simp only [SignedInterval.coe_left]
       linarith [(abs_lt.mp (hbound x)).1])

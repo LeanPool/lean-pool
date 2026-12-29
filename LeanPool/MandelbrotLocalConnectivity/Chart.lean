@@ -981,7 +981,7 @@ theorem lemma_2_5 {K : Type*} [MetricSpace K] [CompactSpace K] [PreconnectedSpac
   have hS : IsCompact S := (isClosed_le hg continuous_const).isCompact
   have : CompactSpace S := isCompact_iff_compactSpace.1 hS
   have hxS : x₀ ∈ S := h0.le
-  have hgS : Continuous fun x : S => g x := hg.comp continuous_subtype_val
+  have hgS : Continuous fun x : S => g x := hg.comp continuous_subtypeVal
   obtain ⟨F, hF, hxF, hFr⟩ : ∃ F : Set S, IsClopen F ∧ (⟨x₀, hxS⟩ : S) ∈ F ∧ ∀ x ∈ F, g x ≠ r := by
     have hinter : Disjoint {x : S | g x = r}
         (⋂ s : {s : Set S // IsClopen s ∧ (⟨x₀, hxS⟩ : S) ∈ s}, (s : Set S)) := by
@@ -997,7 +997,7 @@ theorem lemma_2_5 {K : Type*} [MetricSpace K] [CompactSpace K] [PreconnectedSpac
       mem_iInter₂.2 fun s _ => s.2.2, fun x hx hxB => ?_⟩
     exact Set.disjoint_left.1 hT hxB hx
   have hGc : IsClosed (Subtype.val '' F : Set K) :=
-    (hF.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hF.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hGo : IsOpen (Subtype.val '' F : Set K) := by
     obtain ⟨O, hO, hOF⟩ := isOpen_induced_iff.1 hF.isOpen
     have h2 : (Subtype.val '' F : Set K) = O ∩ {x | g x < r} := by

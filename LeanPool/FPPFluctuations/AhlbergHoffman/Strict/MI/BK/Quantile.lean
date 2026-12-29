@@ -32,7 +32,7 @@ open R413.WeightedBK
 def uniformValue (u : I) : ℝ≥0 := ⟨u, u.2.1⟩
 
 theorem measurable_uniformValue : Measurable uniformValue :=
-  measurable_subtype_coe.subtype_mk
+  measurable_subtypeVal.subtype_mk
 
 /-- The uniform law on the nonnegative interval `[0,1]`. -/
 def uniformLaw : Measure ℝ≥0 := volume.map uniformValue

@@ -107,7 +107,7 @@ private theorem exists_figure_edge (hX : PolytopeSet X) (hvw : IsEdge X v w) :
       simpa using Ψ.monotone this
     exact h2
   have hYne : (Ytop : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     have h4 : Ψ ⟨e, hve, het⟩ ≤ Ytop :=
       Ψ.monotone (show (⟨e, hve, het⟩ : Set.Icc vf top) ≤ ⟨top, hvf, le_rfl⟩ from het)
     have h3 := (Face.rank_strictMono hY).monotone h4

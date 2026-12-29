@@ -21,10 +21,9 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import TauCeti.Algebra.MvPolynomial.Degrees
-public import TauCeti.Algebra.MvPolynomial.Monad
 public import TauCeti.Algebra.MvPolynomial.PDeriv
 public import TauCeti.Data.Finsupp.Multiset
-public import TauCeti.RingTheory.MvPolynomial.Homogeneous
+public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
 /-!
 # Multivariate polynomials
@@ -208,14 +207,6 @@ theorem totalDegree_list_sum_le {R : Type*} [CommSemiring R] {l : List (MvPolyno
     rw [List.sum_cons]
     exact (totalDegree_add _ _).trans (max_le (h p List.mem_cons_self)
       (ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq)))
-
-/-- Substitution by polynomials of degree at most `D` increases total degree by a factor
-of at most `D`. -/
-theorem totalDegree_aeval_le {τ R : Type*} [CommSemiring R] {f : σ → MvPolynomial τ R}
-    {D : ℕ} (p : MvPolynomial σ R) (hf : ∀ i, (f i).totalDegree ≤ D) :
-    (aeval f p).totalDegree ≤ p.totalDegree * D := by
-  rw [aeval_eq_bind₁]
-  exact totalDegree_bind₁_le hf p
 
 /-- A finite set is determined by the exponent vector of its square-free monomial. -/
 theorem _root_.Finsupp.sum_single_one_injective {ι : Type*} :
@@ -486,7 +477,7 @@ theorem weightedHomogeneousComponent_mul_self {R : Type*} [CommSemiring R] {w : 
 of squares vanishes at every point. -/
 instance {R : Type*} [CommRing R] [IsDomain R] [IsFormallyReal R] :
     IsFormallyReal (MvPolynomial σ R) :=
-  IsFormallyReal.of_eq_zero_of_eq_zero_of_mul_self_add fun {s a} hs h ↦ by
+  IsFormallyReal.of_eq_zero_of_mul_self_add fun {s a} hs h ↦ by
     have : CharZero R := IsFormallyReal.charZero R
     have : Infinite R := Infinite.of_injective _ Nat.cast_injective
     refine MvPolynomial.funext fun x ↦ ?_

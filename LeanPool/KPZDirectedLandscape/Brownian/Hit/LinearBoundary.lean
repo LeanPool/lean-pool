@@ -40,11 +40,11 @@ private theorem measurableSet_eventualLowerHit (s u : ℝ) :
       obtain ⟨n, hn⟩ := exists_nat_ge t
       refine ⟨n, t, ⟨ht, ?_⟩, ?_⟩
       · exact_mod_cast hn
-      · simp only [ContinuousMap.neg_apply]
+      · simp only [neg_apply]
         linarith
     · rintro ⟨_, t, ht, h⟩
       refine ⟨t, ht.1, ?_⟩
-      simp only [ContinuousMap.neg_apply] at h
+      simp only [neg_apply] at h
       linarith
   rw [he]
   exact MeasurableSet.iUnion fun n => (measurableSet_upperHit s n u).preimage measurable_hitNeg
@@ -88,7 +88,7 @@ theorem measure_crosses_linear_boundary_le {W : PathLaw} (hW : isTwoSidedWiener�
         refine ⟨t, ht, ?_⟩
         rw [abs_of_nonneg hx] at h
         change (-f) (s + t) - (-f) s ≤ _
-        simp only [ContinuousMap.neg_apply]
+        simp only [neg_apply]
         linarith
       · left
         refine ⟨t, ht, ?_⟩
@@ -97,7 +97,7 @@ theorem measure_crosses_linear_boundary_le {W : PathLaw} (hW : isTwoSidedWiener�
     · rintro (⟨t, ht, h⟩ | ⟨t, ht, h⟩)
       · exact ⟨t, ht, (show u + c * t ≤ -(f (s + t) - f s) by linarith).trans (neg_le_abs _)⟩
       · change (-f) (s + t) - (-f) s ≤ -(u + c * t) at h
-        simp only [ContinuousMap.neg_apply] at h
+        simp only [neg_apply] at h
         exact ⟨t, ht, (show u + c * t ≤ f (s + t) - f s by linarith).trans (le_abs_self _)⟩
   have hL : MeasurableSet L := by
     change MeasurableSet {f : C(ℝ, ℝ) | ∃ t : ℝ, 0 ≤ t ∧

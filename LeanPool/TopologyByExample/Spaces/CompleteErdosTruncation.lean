@@ -44,7 +44,7 @@ theorem continuous_truncate (n : ℕ) : Continuous (truncate n) := by
   apply continuous_finsetSum
   intro i _
   exact (lp.isometry_single (p := 2) i).continuous.comp
-    ((lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 i).continuous.comp continuous_subtype_val)
+    ((lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 i).continuous.comp continuous_subtypeVal)
 
 /-- Truncations converge in the Hilbert metric. -/
 theorem tendsto_truncate (x : CompleteErdosSpace) :
@@ -84,8 +84,8 @@ def replacePrefix (n : ℕ) (a x : CompleteErdosSpace) : CompleteErdosSpace :=
 theorem continuous_replacePrefix (n : ℕ) (a : CompleteErdosSpace) :
     Continuous (replacePrefix n a) := by
   apply Continuous.subtype_mk
-  exact (continuous_const.add continuous_subtype_val).sub
-    (continuous_subtype_val.comp (continuous_truncate n))
+  exact (continuous_const.add continuous_subtypeVal).sub
+    (continuous_subtypeVal.comp (continuous_truncate n))
 
 @[simp] theorem replacePrefix_zero (n : ℕ) (a : CompleteErdosSpace) :
     replacePrefix n a 0 = truncate n a := by

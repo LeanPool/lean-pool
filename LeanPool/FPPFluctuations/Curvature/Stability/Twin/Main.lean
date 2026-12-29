@@ -615,7 +615,7 @@ private theorem twin_count_exp (B m : ℕ) (hm : 0 < m) :
         mul_le_mul h₇ (pow_le_pow_left₀ (by positivity) he 2) (by positivity) (by positivity)
       _ = _ := by rw [pow_two, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
   have hp (k : ℕ) : (2 : ℝ) ^ k ≤ Real.exp k := by
-    rw [← mul_one (k : ℝ), Real.exp_nat_mul]
+    rw [← mul_one (k : ℝ), Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by norm_num) (by linarith only [Real.add_one_le_exp 1]) k
   have hcard : (Nat.card (TwinHeightArray m (B * m) (twinStarts m)) : ℝ) ≤
       ((twinStarts m).card : ℝ) * (2 : ℝ) ^ m * (2 : ℝ) ^ (B * m + m + 1) := by
@@ -668,7 +668,7 @@ private theorem twin_union_near_bound (F : Measure ℝ≥0) [IsProbabilityMeasur
         _ ≤ ∏ _j ∈ J, ENNReal.ofReal (Real.exp (-(2 * (B + 14)))) :=
           Finset.prod_le_prod fun j _ => hsmall j _
         _ ≤ _ := by
-          rw [Finset.prod_const, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+          rw [Finset.prod_const, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
           apply ENNReal.ofReal_le_ofReal
           apply Real.exp_le_exp.mpr
           have hJ' : (m : ℝ) ≤ 2 * (J.card : ℝ) := by exact_mod_cast hJ

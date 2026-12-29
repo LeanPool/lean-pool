@@ -86,7 +86,7 @@ private theorem dzHorizon_reanchor {k : ℕ} (B : Fin k → C(ℝ, ℝ)) (a : Fi
       rw [this]; fun_prop
     ext x
     simp only [dzHorizon, dite_eq_right hc, dite_eq_right hc', reanchor_apply,
-      ContinuousMap.zero_apply, sub_zero]
+      zero_apply, sub_zero]
 
 /-- **Shift-stationarity of DZ's tuple.** -/
 theorem horizonLaw_reanchor {k : ℕ} {a : Fin k → ℝ} (ha : StrictMono a) (c : ℝ) :

@@ -123,7 +123,7 @@ theorem ch_bridge_centered_prefix_independent_split
     intro w
     ext u
     simp only [bridgePrefix, R, Z, cut, brownianBridgePath, ContinuousMap.coe_mk,
-      ContinuousMap.add_apply, ContinuousMap.const_apply, sub_zero, mul_zero, add_zero]
+      add_apply, ContinuousMap.const_apply, sub_zero, mul_zero, add_zero]
     change w ⟨u, u.2.1⟩ - (u : ℝ) / T * w T + x + (u : ℝ) / T * (y - x) =
       (w ⟨u, u.2.1⟩ - (u : ℝ) / s * w s) +
         (0 - (u : ℝ) / s * 0 + x + (u : ℝ) / s *

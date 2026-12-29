@@ -502,14 +502,14 @@ theorem sum_coordinateWedge_wedge_eq_zero {ι : Type*} [Fintype ι] (γ : RealFo
     (h : ∑ i, (coordinateWedge (Q i) (P i) : RealForm n (2 + 2)) = 0) :
     ∑ i, coordinateWedge (coordinateWedge γ (Q i)) (P i) = 0 := by
   ext v
-  rw [ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.coe_zero, Pi.zero_apply]
+  rw [sum_apply, ContinuousAlternatingMap.coe_zero, Pi.zero_apply]
   simp_rw [coordinateWedge_assoc_apply]
   have hsum : ∑ i, coordinateWedge γ (coordinateWedge (Q i) (P i)) =
       coordinateWedge γ (∑ i, (coordinateWedge (Q i) (P i) : RealForm n (2 + 2))) :=
     (map_sum (wedgeLeftLM n γ (2 + 2)) _ _).symm
   have := congrArg (fun F : RealForm n (p + (2 + 2)) =>
     F (v ∘ Fin.cast (Nat.add_assoc p 2 2).symm)) hsum
-  simp only [h, ContinuousAlternatingMap.sum_apply] at this
+  simp only [h, sum_apply] at this
   rw [this]
   have h0 : coordinateWedge γ (0 : RealForm n (2 + 2)) = 0 :=
     map_zero (wedgeLeftLM n γ (2 + 2))

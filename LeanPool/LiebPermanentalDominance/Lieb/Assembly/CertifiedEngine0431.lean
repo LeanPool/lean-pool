@@ -2234,7 +2234,7 @@ theorem band_frob_B {L P CP Cγ T Λ e e' μ c2 lam ρ ε U : ℝ} (hL : 0 < L) 
   -- the exponential algebra
   have heB : E ^ 2 * U * Real.exp (L / 2) ^ 3 =
       Real.exp (-((2 * e - e' - 1 / 6) * L)) * (Real.exp (L / 3) ^ 4) := by
-    rw [hE, hUdef, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_nat_mul, exp_mul3,
+    rw [hE, hUdef, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, exp_mul3,
       ← Real.exp_add]
     congr 1; push_cast; ring
   have heD : U * Real.exp (L / 2) * E =
@@ -2513,7 +2513,7 @@ theorem num_Plo {L : ℝ} (hL : 30392 / 100 ≤ L) :
     have : (68700 : ℝ) ≤ L ^ 2 := by nlinarith
     nlinarith
   have he4 : Real.exp 4 ≤ L := by
-    have : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    have : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [this]
     have h1 := exp_one_le
     calc Real.exp 1 ^ 4 ≤ (27182818286 / 10 ^ 10 : ℝ) ^ 4 :=
@@ -2524,7 +2524,7 @@ theorem num_Plo {L : ℝ} (hL : 30392 / 100 ≤ L) :
   exact ⟨he4.trans (hLL.trans hmono), hLL.trans hmono⟩
 
 theorem num_CPL {L : ℝ} (hL : 30392 / 100 ≤ L) : Real.exp 4 ≤ 574 / 1000 * L := by
-  have : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+  have : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   calc Real.exp 1 ^ 4 ≤ (27182818286 / 10 ^ 10 : ℝ) ^ 4 :=
         pow_le_pow_left₀ (Real.exp_pos 1).le exp_one_le 4
@@ -2670,7 +2670,7 @@ theorem num_bulk {L : ℝ} (hL : 30392 / 100 ≤ L) :
   have hf1 := frac1_le hL
   have hf2 := frac2_le hL
   have e2 : Real.exp (L / 3) ^ 2 = Real.exp (2 * L / 3) := by
-    rw [← Real.exp_nat_mul]; push_cast; ring_nf
+    rw [← Real.exp_natCast_mul]; push_cast; ring_nf
   have i1 : Real.exp (L / 2) = Real.exp (-(1 / 6 * L)) * Real.exp (2 * L / 3) := by
     rw [← Real.exp_add]; ring_nf
   have i2 : Real.exp (L / 2) * Real.exp (ed 0 / 2 * L) =
@@ -3233,8 +3233,8 @@ theorem rf_Fd {L P Fd : ℝ} (hL : 30392 / 100 ≤ L)
   set y := Real.exp (L / 6) with hy
   have hy0 : 0 < y := Real.exp_pos _
   have hyb : (27182818283 / 10 ^ 10 : ℝ) ^ 50 ≤ y := exp_ge_pow 50 (by push_cast; linarith)
-  have e3 : Real.exp (L / 3) = y ^ 2 := by rw [hy, ← Real.exp_nat_mul]; push_cast; ring_nf
-  have e1 : Real.exp L = y ^ 6 := by rw [hy, ← Real.exp_nat_mul]; push_cast; ring_nf
+  have e3 : Real.exp (L / 3) = y ^ 2 := by rw [hy, ← Real.exp_natCast_mul]; push_cast; ring_nf
+  have e1 : Real.exp L = y ^ 6 := by rw [hy, ← Real.exp_natCast_mul]; push_cast; ring_nf
   have hsq : √(999 / 1000 * Real.exp L) = √(999 / 1000) * y ^ 3 := by
     rw [e1, Real.sqrt_mul (by norm_num), show y ^ 6 = (y ^ 3) ^ 2 by ring,
       Real.sqrt_sq (by positivity)]
@@ -3383,7 +3383,7 @@ theorem eps_facts {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 < Cγ) (hCγ
         rw [← mul_pow]; exact pow_le_pow_left₀ (hρ0 s).le (hρle s) 2
       have hexp : Real.exp (-(ed s * L)) ^ 2 * Real.exp (-(ed (s + 1) * L)) ≤
           Real.exp (-(786 / 1000 * L)) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         refine Real.exp_le_exp.2 ?_
         push_cast
         nlinarith

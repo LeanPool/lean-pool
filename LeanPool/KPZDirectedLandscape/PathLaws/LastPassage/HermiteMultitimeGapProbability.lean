@@ -91,7 +91,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
     intro i
     have hcoord : Measurable (fun Y : Fin (k + 1) → BrownianChamber n =>
         (Y l).1 i / Real.sqrt (t l : ℝ)) :=
-      ((measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply l))).div_const
+      ((measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply l))).div_const
         _
     exact hcoord measurableSet_Iic
   have htest (Y : Fin (k + 1) → BrownianChamber n) :
@@ -130,7 +130,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
     intro l
     apply Measurable.of_eval
     intro i
-    exact ((measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply
+    exact ((measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply
       l))).div_const _
   have hE : MeasurableSet {z : Fin (k + 1) → Fin n → ℝ | ∀ l i, z l i ≤ a l} := by
     simp only [Set.ofPred_forall]

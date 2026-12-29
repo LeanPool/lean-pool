@@ -32,7 +32,7 @@ private theorem iz : Function.Injective z :=
   fun _ _ h => (AddCircle.homeomorphCircle (T := 1) one_ne_zero).injective (Subtype.ext h)
 
 private theorem cz : Continuous z :=
-  (show Continuous (fun x : Circle => (x : ℂ)) from continuous_subtype_val).comp
+  (show Continuous (fun x : Circle => (x : ℂ)) from continuous_subtypeVal).comp
     (AddCircle.homeomorphCircle one_ne_zero).continuous
 
 public theorem torus_null (f : C(UnitAddCircle × UnitAddCircle, S)) : f.Homotopic 1 := by
@@ -63,7 +63,7 @@ public theorem simply : SimplyConnectedSpace S := by
   let f : C(T, S) := ⟨AddCircle.liftIco 1 0 γ.extend, AddCircle.liftIco_zero_continuous
     (by simp) γ.continuous_extend.continuousOn⟩
   let a (t : I) : T := t.1
-  have ca : Continuous a := (AddCircle.continuous_mk' _).comp continuous_subtype_val
+  have ca : Continuous a := (AddCircle.continuous_mk' _).comp continuous_subtypeVal
   have a0 : a 0 = 0 := by simp [a]
   have a1 : a 1 = 0 := by simp [a]
   have hh (t : I) (ht : t.1 < 1) : f (a t) = γ t :=
@@ -89,11 +89,11 @@ public theorem simply : SimplyConnectedSpace S := by
 public theorem locally : LocallyPathConnectedSpace S := by
   let U : Set ℍ := {x | x ≠ 0}
   let i (x : S) : U := ⟨x, nz_S x⟩
-  have ci : Continuous i := continuous_subtype_val.subtype_mk _
+  have ci : Continuous i := continuous_subtypeVal.subtype_mk _
   let r (x : U) : S := ⟨‖(x : ℍ)‖⁻¹ • (x : ℍ), by
     rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_of_nonneg (by positivity)]
     exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr x.2)⟩
-  have c := show Continuous (fun x : U => (x : ℍ)) from continuous_subtype_val
+  have c := show Continuous (fun x : U => (x : ℍ)) from continuous_subtypeVal
   have cr : Continuous r :=
     ((c.norm.inv₀ (fun x => norm_ne_zero_iff.mpr x.2)).smul c).subtype_mk _
   have h : r ∘ i = id := by

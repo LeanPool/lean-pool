@@ -265,7 +265,7 @@ lemma act_deck {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
       fun p hp z hz h => ?_⟩
   · refine hol_lift isOpen_ball isOpen_ball hf hf' ?_ (hm g) hf fun z hz => ?_
     · rw [continuousOn_iff_continuous_domRestrict]
-      exact (continuous_subtype_val.comp g.1.continuous).congr fun z => (dk_eq P g z).symm
+      exact (continuous_subtypeVal.comp g.1.continuous).congr fun z => (dk_eq P g z).symm
     · rw [dk_eq P g ⟨z, hz⟩]; exact hfP _ ⟨z, hz⟩ (congrFun g.2 _)
   · rw [dk_eq P h ⟨z, hz⟩, dk_eq P g, dk_eq P _ ⟨z, hz⟩]; rfl
   · rw [dk_eq P g ⟨z, hz⟩] at e
@@ -275,7 +275,7 @@ lemma act_deck {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
       obtain ⟨g, hg⟩ := exists_deck hP e.symm
       exact h g (by rw [dk_eq P g ⟨p, hp⟩, hg])
     have h2 : IsOpen (Subtype.val '' (P ⁻¹' {P ⟨p, hp⟩}ᶜ)) :=
-      isOpen_ball.isOpenMap_subtype_val _ (isOpen_compl_singleton.preimage hP.continuous)
+      isOpen_ball.isOpenMap_subtypeVal _ (isOpen_compl_singleton.preimage hP.continuous)
     obtain ⟨r, hr, hr'⟩ := Metric.isOpen_iff.1 h2 z ⟨⟨z, hz⟩, h1, rfl⟩
     refine ⟨r, hr, fun w hw => ?_, fun g hg => ?_⟩
     · obtain ⟨x, -, rfl⟩ := hr' hw; exact x.2
@@ -338,7 +338,7 @@ theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
       rw [← hg, ← dk_eq P g z, h4 g z z.2]
   have hBd : ∀ z ∈ ball (0 : ℂ) 1, deriv B z ≠ 0 := fun z hz => by
     obtain ⟨e, he, hee⟩ := hP.isLocalHomeomorph ⟨z, hz⟩
-    have k1 : IsOpen (Subtype.val '' e.source) := isOpen_ball.isOpenMap_subtype_val _ e.open_source
+    have k1 : IsOpen (Subtype.val '' e.source) := isOpen_ball.isOpenMap_subtypeVal _ e.open_source
     refine TauCeti.deriv_ne_zero_of_injOn (h1.mono (by rintro _ ⟨x, -, rfl⟩; exact x.2))
         k1 ?_ ⟨⟨z, hz⟩, he, rfl⟩
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
@@ -367,7 +367,7 @@ theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
         exact ⟨z, ⟨z, hu, rfl⟩, (hF z).symm⟩
       · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩; exact ⟨P z, hz, hF z⟩
     rw [k]
-    exact hopB _ (by rintro _ ⟨z, -, rfl⟩; exact z.2) (isOpen_ball.isOpenMap_subtype_val _
+    exact hopB _ (by rintro _ ⟨z, -, rfl⟩; exact z.2) (isOpen_ball.isOpenMap_subtypeVal _
         (hV.preimage hP.continuous))
   have hFe : IsOpenEmbedding F := .of_continuous_injective_isOpenMap hFc hFi hFo
   have hr : range F = B '' ball 0 1 := by
@@ -451,7 +451,7 @@ theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
     rw [hr] at hx
     obtain ⟨z, hz, rfl⟩ := hx
     change exp (l (B z) / 2) ^ 2 = g (B z)
-    rw [hl' z hz, ← hL' z hz, ← exp_nat_mul]; congr 1; push_cast; ring⟩
+    rw [hl' z hz, ← hL' z hz, ← exp_natCast_mul]; congr 1; push_cast; ring⟩
   have hsc := hsq.isSimplyConnected hFe.isOpen_range ⟨range_nonempty_iff_nonempty.2 ⟨P ⟨0, h0D⟩⟩,
       by rw [hr]; exact hD.image _ h1.continuousOn⟩
   have : SimplyConnectedSpace (range F) := hsc

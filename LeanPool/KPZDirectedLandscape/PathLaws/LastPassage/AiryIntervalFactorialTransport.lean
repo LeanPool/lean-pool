@@ -63,7 +63,7 @@ theorem measurable_intervalUpperIndex (t b : ℝ) : Measurable (intervalUpperInd
   apply measurable_find (threshold_exists t b)
   intro k
   exact measurableSet_le ((ContinuousMap.measurable_eval t).comp
-    ((measurable_pi_apply k).comp measurable_subtype_coe)) measurable_const
+    ((measurable_pi_apply k).comp measurable_subtypeVal)) measurable_const
 
 /-- The lower threshold index is measurable by evaluation, supporting the
 interval restriction in `exists_interval_label_block`. -/
@@ -73,7 +73,7 @@ theorem measurable_intervalLowerIndex (t a : ℝ) : Measurable (intervalLowerInd
   apply measurable_find (strict_threshold_exists t a)
   intro k
   exact measurableSet_lt ((ContinuousMap.measurable_eval t).comp
-    ((measurable_pi_apply k).comp measurable_subtype_coe)) measurable_const
+    ((measurable_pi_apply k).comp measurable_subtypeVal)) measurable_const
 
 /-- The least upper and lower threshold indices give the interval block of
 `exists_interval_label_block`. -/
@@ -272,7 +272,7 @@ theorem measurable_intervalConfiguration (t a b : ℝ) (hab : a ≤ b) :
       intro i
       exact (ContinuousMap.measurable_eval t).comp
         ((measurable_pi_apply (q - 1 - i.val)).comp
-          (measurable_subtype_coe.comp measurable_subtype_coe))
+          (measurable_subtypeVal.comp measurable_subtypeVal))
     have hvalid (L : S) : StrictMono (v L) ∧ ∀ i, v L i ∈ Icc a b := by
       have h := (intervalConfiguration t a b hab L.1).2.2
       change StrictMono (fun i : Fin (intervalLowerIndex t a L.1 - intervalUpperIndex t b L.1)

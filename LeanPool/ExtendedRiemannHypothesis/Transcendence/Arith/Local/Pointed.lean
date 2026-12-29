@@ -60,7 +60,7 @@ instance : CompactSpace (decompAt K ι) :=
   isCompact_iff_compactSpace.mp (isClosed_decompAt K ι).isCompact
 
 theorem isClosed_inertiaAt : IsClosed (inertiaAt K ι : Set (GK K)) :=
-  (((isClosed_inertia p).preimage continuous_subtype_val).isCompact.image
+  (((isClosed_inertia p).preimage continuous_subtypeVal).isCompact.image
     (continuous_resK K ι)).isClosed
 
 instance : CompactSpace (inertiaAt K ι) :=

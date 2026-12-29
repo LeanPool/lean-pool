@@ -120,7 +120,7 @@ lemma frontier_comp {Γ : Set ℂ} (hΓ : IsClosed Γ) (z : ℂ) : frontier (con
 lemma exists_frontier {Γ : Set ℂ} (hΓ : IsClosed Γ) (hne : Γ.Nonempty) {z : ℂ} (hz : z ∉ Γ) :
     ∃ p ∈ Γ, p ∈ closure (connectedComponentIn Γᶜ z) := by
   have h1 : (frontier (connectedComponentIn Γᶜ z)).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← isClopen_iff_frontier_eq_empty]
+    rw [← ne_empty_iff_nonempty, Ne, ← isClopen_iff_frontier_eq_empty]
     intro hc
     rcases isClopen_iff.1 hc with h | h
     · have := mem_connectedComponentIn (F := Γᶜ) (x := z) hz
@@ -190,7 +190,7 @@ lemma exists_approx_inv {Γ : Set ℂ} (hΓ : IsCompact Γ) (hne : Γ.Nonempty) 
         / 2 := by
   have : CompactSpace Γ := isCompact_iff_compactSpace.1 hΓ
   have : Nonempty Γ := hne.to_subtype
-  let x : C(Γ, ℂ) := ⟨fun z => z, continuous_subtype_val⟩
+  let x : C(Γ, ℂ) := ⟨fun z => z, continuous_subtypeVal⟩
   let S := (Algebra.adjoin ℂ {x}).topologicalClosure
   have hSc : IsClosed (S : Set C(Γ, ℂ)) := Subalgebra.isClosed_topologicalClosure _
   have : IsClosed (S : Set C(Γ, ℂ)) := hSc
@@ -199,7 +199,7 @@ lemma exists_approx_inv {Γ : Set ℂ} (hΓ : IsCompact Γ) (hne : Γ.Nonempty) 
   have hspec : spectrum ℂ x = Γ := by
     rw [ContinuousMap.spectrum_eq_range]; exact Subtype.range_coe
   have h1 : ∀ q ∈ spectrum ℂ xS, q ∈ fill Γ := fun q hq => by
-    have := Subalgebra.spectrum_isBounded_connectedComponentIn S xS hq
+    have := Subalgebra.isBounded_connectedComponentIn_spectrum_compl S xS hq
     rwa [show ((xS : S) : C(Γ, ℂ)) = x from rfl, hspec] at this
   have h2 : IsUnit (Polynomial.aeval xS g) := by
     rw [← spectrum.zero_notMem_iff ℂ, spectrum.map_polynomial_aeval_of_nonempty xS g
@@ -228,10 +228,10 @@ lemma exists_approx_inv {Γ : Set ℂ} (hΓ : IsCompact Γ) (hne : Γ.Nonempty) 
     simp
   refine ⟨P, fun z hz => ?_⟩
   have h3 := congrArg (fun φ : C(Γ, ℂ) => φ ⟨z, hz⟩) hbG
-  simp only [ContinuousMap.mul_apply, ContinuousMap.one_apply] at h3
+  simp only [mul_apply, one_apply] at h3
   have h4 : ‖(b : C(Γ, ℂ)) ⟨z, hz⟩ - P.eval z‖ ≤ 1 / (2 * (‖G‖ + 1)) := by
     have := (ContinuousMap.norm_coe_le_norm ((b : C(Γ, ℂ)) - Polynomial.aeval x P) ⟨z, hz⟩)
-    rw [ContinuousMap.sub_apply, hev] at this
+    rw [sub_apply, hev] at this
     rw [dist_eq_norm_sub] at hby
     exact this.trans hby.le
   have h5 : ‖G ⟨z, hz⟩‖ ≤ ‖G‖ := ContinuousMap.norm_coe_le_norm G ⟨z, hz⟩
@@ -5511,7 +5511,7 @@ lemma transport (hS : Schottky) {μ₁ η R : ℝ} (hμ₁ : μ₁ < 1) (hη : 0
   have hζn : ‖ζ‖ = 1 := by
     simp only [ζ]; rw [show (2 * π * I / N : ℂ) = ((2 * π / N : ℝ) : ℂ) * I by push_cast; ring];
         exact norm_exp_ofReal_mul_I _
-  have hζN : ζ ^ N = 1 := by simp only [ζ]; rw [← exp_nat_mul, mul_div_cancel₀ _ hNc,
+  have hζN : ζ ^ N = 1 := by simp only [ζ]; rw [← exp_natCast_mul, mul_div_cancel₀ _ hNc,
       exp_two_pi_mul_I]
   have hζ1 : ‖ζ - 1‖ ≤ 2 * π / N := by
     simp only [ζ]; rw [show (2 * π * I / N : ℂ) = I * ((2 * π / N : ℝ) : ℂ) by push_cast; ring]
@@ -5879,7 +5879,8 @@ lemma root_disk (c : ℂ) : ∀ (j : ℕ) {x : ℂ → ℂ}, DifferentiableOn �
         v₀]
     have h4 : ∀ s ∈ ball (0 : ℂ) 1, f c (v₀ * exp (l s / 2)) = x s := fun s hs => by
       have h1 := hle s hs
-      rw [f, mul_pow, ← exp_nat_mul, hv₀, show ((2 : ℕ) : ℂ) * (l s / 2) = l s by push_cast; ring,
+      rw [f, mul_pow, ← exp_natCast_mul, hv₀,
+          show ((2 : ℕ) : ℂ) * (l s / 2) = l s by push_cast; ring,
           h1, mul_div_cancel₀ _ (hne 0 h0)]
       ring
     have hd : DifferentiableOn ℂ (fun s => v₀ * exp (l s / 2)) (ball 0 1) := fun s hs =>

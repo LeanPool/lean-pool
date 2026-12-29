@@ -213,7 +213,7 @@ theorem gtop_lt_one_beyond_edge (ν : Measure ℝ) [IsProbabilityMeasure ν]
       have hs := (summable_geometric_of_lt_one (Real.exp_pos (-B)).le hr).mul_left A
       refine hs.congr fun n => ?_
       have hexp : -(B * (n : ℝ)) = (n : ℝ) * -B := by ring
-      rw [hexp, Real.exp_nat_mul]
+      rw [hexp, Real.exp_natCast_mul]
     exact (summable_nat_add_iff n₀).2 hgeom
   have hsum : ∑' n : ℕ, (environmentLaw ν) (E (n + n₀)) ≠ ∞ := by
     have hle : ∀ n : ℕ, (environmentLaw ν) (E (n + n₀)) ≤

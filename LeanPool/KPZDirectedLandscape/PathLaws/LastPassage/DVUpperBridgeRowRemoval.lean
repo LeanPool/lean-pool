@@ -59,7 +59,7 @@ theorem eventually_upper_bridge_block_order_iff {k m : ℕ} (T : ℝ≥0)
     · intro u i j hij
       have h' := h u (show (Fin.natAdd k i : Fin (k+m)) < Fin.natAdd k j by
         simpa only [Fin.lt_def, Fin.val_natAdd, Nat.add_lt_add_iff_left] using hij)
-      simpa only [Fin.append_right, ContinuousMap.add_apply, ContinuousMap.const_apply,
+      simpa only [Fin.append_right, add_apply, ContinuousMap.const_apply,
         add_lt_add_iff_right] using h'
   · rintro ⟨hx, hy⟩ u i j hij
     induction i using Fin.addCases with
@@ -69,7 +69,7 @@ theorem eventually_upper_bridge_block_order_iff {k m : ℕ} (T : ℝ≥0)
         simp only [Fin.append_left]
         exact hx u (by simpa only [Fin.lt_def, Fin.val_castAdd] using hij)
       | right j =>
-        simp only [Fin.append_left, Fin.append_right, ContinuousMap.add_apply,
+        simp only [Fin.append_left, Fin.append_right, add_apply,
           ContinuousMap.const_apply]
         exact hn i j u
     | right i =>
@@ -80,7 +80,7 @@ theorem eventually_upper_bridge_block_order_iff {k m : ℕ} (T : ℝ≥0)
           omega
         exact this.elim
       | right j =>
-        simp only [Fin.append_right, ContinuousMap.add_apply, ContinuousMap.const_apply,
+        simp only [Fin.append_right, add_apply, ContinuousMap.const_apply,
           add_lt_add_iff_right]
         exact hy u (by simpa only [Fin.lt_def, Fin.val_natAdd, Nat.add_lt_add_iff_left] using hij)
 

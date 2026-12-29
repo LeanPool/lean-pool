@@ -60,7 +60,7 @@ private theorem measurable_singletonComponents {n ℓ : ℕ} {δ : ℝ}
   have hx (r : Fin (ℓ + 1)) :
       Measurable (fun p : LegalFiber δ a × Rows n => p.1.1 v.1.1.1 r) :=
     (measurable_pi_apply r).comp ((measurable_pi_apply v.1.1.1).comp
-      (measurable_subtype_coe.comp measurable_fst))
+      (measurable_subtypeVal.comp measurable_fst))
   have hw (s : ℝ≥0) :
       Measurable (fun p : LegalFiber δ a × Rows n => p.2 v.1.1.1 s) :=
     (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply v.1.1.1).comp measurable_snd)
@@ -119,7 +119,7 @@ private theorem endpointJoint_embedding {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (x : LegalFiber δ a) :
     MeasurableEmbedding (withRows n (Subtype.val : Endpoints t ht hℓ a x → _)) :=
-  MeasurableEmbedding.id.prodMap (MeasurableEmbedding.subtype_coe
+  MeasurableEmbedding.id.prodMap (MeasurableEmbedding.subtypeVal
     (measurableSet_endpointSamples _ _ a x))
 
 private theorem map_endpointJoint {n ℓ : ℕ} {δ : ℝ}
@@ -161,8 +161,8 @@ theorem jointComponentLaw_concatenate_marginals {n ℓ : ℕ} {δ : ℝ}
   have hfst : P.map Prod.fst = M.map Prod.fst :=
     (Measure.map_map measurable_fst hi).symm.trans (congrArg (Measure.map Prod.fst) hmap)
   have hsnd : P.map Prod.snd = endpointSampleLaw T hT a x := by
-    apply (MeasurableEmbedding.subtype_coe (measurableSet_endpointSamples T hT a x)).map_injective
-    rw [Measure.map_map measurable_subtype_coe measurable_snd, map_endpointSampleLaw, ← hB]
+    apply (MeasurableEmbedding.subtypeVal (measurableSet_endpointSamples T hT a x)).map_injective
+    rw [Measure.map_map measurable_subtypeVal measurable_snd, map_endpointSampleLaw, ← hB]
     exact (Measure.map_map measurable_snd hi).symm.trans (congrArg (Measure.map Prod.snd) hmap)
   -- The same endpoint sample is pushed through concatenation, keeping its first coordinate.
   have hf := measurable_endpointConcatenation t ht hℓ a x
@@ -189,7 +189,7 @@ private theorem measurable_concatenatedJoint {n ℓ : ℕ} {δ : ℝ}
       ⟨_, measurable_jointComponentLaw t ht hℓ⟩
     let ι := withRows n (Subtype.val : CompatibleSamples t ht hℓ x → _)
     have hi : MeasurableEmbedding ι := MeasurableEmbedding.id.prodMap
-      (MeasurableEmbedding.subtype_coe (measurableSet_compatibleSamples t ht hℓ a x))
+      (MeasurableEmbedding.subtypeVal (measurableSet_compatibleSamples t ht hℓ a x))
     let f := withRows n (compatibleConcatenation t ht hℓ a x)
     have hf : Measurable f := measurable_id.prodMap (measurable_compatibleConcatenation t ht hℓ a x)
     convert ((K.comapRight hi).map f).measurable using 1
@@ -198,7 +198,7 @@ private theorem measurable_concatenatedJoint {n ℓ : ℕ} {δ : ℝ}
     let E (p : Rows n × Endpoints t ht hℓ a y) : Rows n × CompatibleSamples t ht hℓ x :=
       (p.1, ⟨p.2.1, endpointSamples_common_matching t ht hℓ a x y p.2⟩)
     have hE : Measurable E := measurable_fst.prodMk
-      ((measurable_subtype_coe.comp measurable_snd).subtype_mk)
+      ((measurable_subtypeVal.comp measurable_snd).subtype_mk)
     have hmap := map_endpointJoint t ht hℓ y
     have hrestrict : (K y).comap ι = (endpointJoint t ht hℓ y).map E := by
       apply hi.map_injective
@@ -235,15 +235,15 @@ concatenated paths (DOV Definition D:bridge-rep and T:airy-lp, Step 1). -/
   have hEmbed (a : A) : MeasurableEmbedding (embed a) := by
     let S : Set (legalGrids k ℓ) := {x | adjacency δ x.1 = a}
     have hS : MeasurableSet S :=
-      ((measurable_adjacency δ).comp measurable_subtype_coe) (measurableSet_singleton a)
+      ((measurable_adjacency δ).comp measurable_subtypeVal) (measurableSet_singleton a)
     let e : LegalFiber δ a ≃ᵐ S :=
       { toFun := fun x => ⟨embed a x, x.2.1⟩
         invFun := fun x => ⟨x.1.1, x.2, x.1.2⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
-        measurable_toFun := measurable_subtype_coe.subtype_mk.subtype_mk
-        measurable_invFun := (measurable_subtype_coe.comp measurable_subtype_coe).subtype_mk }
-    exact (MeasurableEmbedding.subtype_coe hS).comp e.measurableEmbedding
+        measurable_toFun := measurable_subtypeVal.subtype_mk.subtype_mk
+        measurable_invFun := (measurable_subtypeVal.comp measurable_subtypeVal).subtype_mk }
+    exact (MeasurableEmbedding.subtypeVal hS).comp e.measurableEmbedding
   -- A measurable preimage is the union of its preimages on the finite fibers.
   intro U hU
   have hpre : law ⁻¹' U = ⋃ a : A, embed a '' (concatenatedJoint t ht hℓ ⁻¹' U) := by
@@ -323,7 +323,7 @@ theorem jointGridLaw_gridMixture (k ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 
     rw [map_legalObservationLaw k ℓ t μ hlegal]
     infer_instance
   let : IsProbabilityMeasure ν :=
-    Measure.isProbabilityMeasure_of_map measurable_subtype_coe.aemeasurable
+    Measure.isProbabilityMeasure_of_map measurable_subtypeVal.aemeasurable
   have h := (jointGridLaw_marginals t ht hℓ δ ν).1
   have : IsSFiniteKernel (gridBridgeKernel (k := k) t ht hℓ δ) := by
     rw [← show (jointConditionalKernel (k := k) t ht hℓ δ).map Prod.snd =
@@ -342,7 +342,7 @@ theorem jointGridLaw_gridMixture (k ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 
 (DOV T:airy-lp, Step 1). -/
 def varianceTwoRowPath (t : ℝ) (w : C(ℝ≥0, ℝ)) : C(Icc (0 : ℝ) t, ℝ) :=
   ⟨fun u => Real.sqrt 2 * w ⟨u.1, u.2.1⟩,
-    continuous_const.mul (w.continuous.comp (continuous_subtype_val.subtype_mk _))⟩
+    continuous_const.mul (w.continuous.comp (continuous_subtypeVal.subtype_mk _))⟩
 
 private theorem measurable_varianceTwoRowPath (t : ℝ) :
     Measurable (varianceTwoRowPath t) :=
@@ -439,13 +439,13 @@ private theorem measurableSet_decompositionSupport {k ℓ : ℕ}
   refine (MeasurableSet.iInter fun i => MeasurableSet.iInter fun j => ?_).inter
     (MeasurableSet.iInter fun i => MeasurableSet.iInter fun r => ?_)
   · exact measurableSet_eq_fun ((ContinuousMap.measurable_eval _).comp (hb i))
-      ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp (measurable_subtype_coe.comp
+      ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp (measurable_subtypeVal.comp
         measurable_fst)))
   · simp_rw [imp_iff_not_or, Set.ofPred_or]
     have hcard : Measurable (fun a : Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool =>
         (componentRows a (i, r)).card) := measurable_of_finite _
     have hz : Measurable (fun p : Ω => adjacency δ p.1.1) :=
-      (measurable_adjacency δ).comp (measurable_subtype_coe.comp measurable_fst)
+      (measurable_adjacency δ).comp (measurable_subtypeVal.comp measurable_fst)
     let : CompactSpace (cell t ℓ r) := isCompact_iff_compactSpace.mp (isClosed_cell t ℓ r).isCompact
     have hR : Measurable (fun p : Ω => (rowError t ht hℓ (p.2.1 i) (p.2.2 i)).restrict (cell t ℓ r))
       :=
@@ -607,7 +607,7 @@ theorem exists_gridMixture_brownian_decomposition {k ℓ : ℕ}
   dsimp only
   refine ⟨fun i => ?_, fun i j => ⟨hp.1 i j, ?_⟩, hp.2⟩
   · abel
-  · rw [ContinuousMap.sub_apply, meshInterpolation_node, sub_self]
+  · rw [sub_apply, meshInterpolation_node, sub_self]
 
 end
 end PathLaws.LastPassage.AiryBridgeBrownianDecomposition

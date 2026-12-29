@@ -1536,7 +1536,7 @@ private theorem
   have hQ : ∀ t x, x ∈ K → IsIdempotentElem (Q t x) := fun t x hx =>
     hP _ (hstar.smul_mem hx t.property.1 t.property.2)
   have hmul : Continuous (fun q : unitInterval × K => (q.1 : ℝ) • (q.2 : E)) :=
-    (continuous_subtype_val.comp continuous_fst).smul (continuous_subtype_val.comp continuous_snd)
+    (continuous_subtypeVal.comp continuous_fst).smul (continuous_subtypeVal.comp continuous_snd)
   have hc : Continuous (fun q : unitInterval × K => Q q.1 q.2.1) :=
     hs.continuousOn.comp_continuous hmul
       (fun q => hKU (hstar.smul_mem q.2.property q.1.property.1 q.1.property.2))
@@ -5025,7 +5025,7 @@ private theorem
   have hc : IsLocallyConstant β := by
     apply (IsLocallyConstant.iff_eventually_eq β).mpr
     intro u
-    filter_upwards [continuousAt_subtype_val.eventually (hlocal u.1 u.2)] with v hv
+    filter_upwards [continuousAt_subtypeVal.eventually (hlocal u.1 u.2)] with v hv
     change F (-v.1) (γ v.1) = F (-u.1) (γ u.1)
     rw [hv, ← F.map_add]
     congr 1

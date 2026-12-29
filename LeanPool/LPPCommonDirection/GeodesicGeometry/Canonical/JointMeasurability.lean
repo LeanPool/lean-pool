@@ -120,7 +120,7 @@ theorem measurable_directionalTiltIndex
     (hmoment : HasAbsoluteMomentAbove μ 2)
     (g : Quadrant → ℝ) (hShape : IsShapeFunction μ g) (right : Bool) :
     Measurable (fun ξ => directionalTiltIndex μ hμ hmoment g hShape ξ right) :=
-  ((measurable_oneSidedSupportTilt μ g hShape right).subtype_val).subtype_mk
+  ((measurable_oneSidedSupportTilt μ g hShape right).subtypeVal).subtype_mk
 
 /-- The paired path's time is measurable as a function of direction, as
 needed to realize the joint measurability in Theorem A.1(3) of

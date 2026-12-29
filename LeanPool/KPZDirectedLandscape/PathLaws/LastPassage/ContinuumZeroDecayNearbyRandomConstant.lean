@@ -85,7 +85,7 @@ private theorem zeroDecay_shell_tail {Ω : Type*} [MeasurableSpace Ω]
         mul_le_mul_of_nonneg_left hpow (by positivity)
       _ = R ^ 10 := by dsimp [R]; rw [mul_pow]; ring
   have hexp : R ^ (10 : ℕ) = Real.exp (10 * Real.log R) := by
-    rw [show (10 : ℝ) = ((10 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul, Real.exp_log hRpos]
+    rw [show (10 : ℝ) = ((10 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul, Real.exp_log hRpos]
   have hgeom : Real.exp (-Real.log R) ≤ ((1 : ℝ) / 2) ^ (n + 1) := by
     rw [Real.exp_neg, Real.exp_log hRpos, one_div, inv_pow]
     dsimp [R]

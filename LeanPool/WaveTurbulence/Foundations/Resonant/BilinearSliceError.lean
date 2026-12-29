@@ -45,7 +45,7 @@ theorem norm_bilinearInvFourierInner_error_le_volume
   let K : ℝ≥0 := ⟨(D : ℝ) * volume.real (Metric.ball (-perpPart ℓ (-b)) (2 * R)),
     mul_nonneg D.coe_nonneg ENNReal.toReal_nonneg⟩
   have hψc : Continuous ψ :=
-    (continuous_unitPhase 1).comp (continuous_const.inner continuous_subtype_val)
+    (continuous_unitPhase 1).comp (continuous_const.inner continuous_subtypeVal)
   have hψ : ∀ w, ‖ψ w‖ ≤ 1 := fun _ => (norm_unitPhase 1 _).le
   have hsi : Integrable s := integrable_localizedSlice hL.continuous hs hℓ hψc hψ
   have hsl : LipschitzWith K s := lipschitzWith_localizedSlice hR hL hs hb hℓ hψc hψ

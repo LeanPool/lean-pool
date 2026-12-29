@@ -26,7 +26,7 @@ noncomputable def brownianDifferencePath (B D : C(ℝ≥0, ℝ)) : C(ℝ≥0, �
 /-- The normalized difference evaluates pointwise. Brownian tail route, Step 4. -/
 theorem brownianDifferencePath_apply (B D : C(ℝ≥0, ℝ)) (t : ℝ≥0) :
     brownianDifferencePath B D t = (B t - D t) / Real.sqrt 2 := by
-  simp only [brownianDifferencePath, ContinuousMap.smul_apply, ContinuousMap.sub_apply,
+  simp only [brownianDifferencePath, smul_apply, sub_apply,
     smul_eq_mul, div_eq_mul_inv, mul_comm]
 
 /-- The normalized difference of independent standard Brownian paths is standard

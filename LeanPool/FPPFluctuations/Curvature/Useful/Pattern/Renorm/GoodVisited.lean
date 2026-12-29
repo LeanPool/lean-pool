@@ -412,7 +412,7 @@ private theorem renorm_card_witnesses_le (N ρ m k : ℕ) :
       rw [Finset.sum_const, nsmul_eq_mul]
       have hL : L.card ≤ 4 ^ k :=
         (Finset.card_filter_le _ _).trans ((renorm_card_traces_le 0 _).trans
-          (pow_le_pow_right' (by norm_num) (Nat.sub_le _ _)))
+          (pow_le_pow_right (by norm_num) (Nat.sub_le _ _)))
       exact Nat.mul_le_mul_right _ hL
     _ = _ := by rw [← mul_pow]; rfl
 
@@ -500,7 +500,7 @@ private theorem renorm_probability_power_bound {D m k : ℕ} (hk : 0 < k) (hmk :
   have hle : ENNReal.ofReal (1 / 2 : ℝ) ≤ 1 := by
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal (by norm_num)
-  simpa only [pow_one] using (pow_le_pow_right_of_le_one' hle hk)
+  simpa only [pow_one] using (pow_le_pow_right_of_le_one hle hk)
 
 private theorem renorm_ofReal_half_le_compl {P : Measure (Config 1)} [IsProbabilityMeasure P]
     {E : Set (Config 1)} (hm : MeasurableSet E) (h : P E ≤ ENNReal.ofReal (1 / 2 : ℝ)) :

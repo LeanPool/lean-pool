@@ -79,7 +79,7 @@ theorem IsFaceOf.eq_sInter_facets {X : Set E} (hX : PolytopeSet X) (G : Face X)
   have hrK := hΨ K'
   have hlt := Face.rank_strictMono hX hGK'
   obtain ⟨y, hy⟩ : ((Ψ K' : Face Y) : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     change (Ψ K').rank + G.rank = K.rank at hrK
     omega
   obtain ⟨w, hw⟩ := ((Ψ K').isFaceOf.polytopeSet hY).extremePoints_nonempty ⟨y, hy⟩

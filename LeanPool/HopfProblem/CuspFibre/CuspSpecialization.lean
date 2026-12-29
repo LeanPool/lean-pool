@@ -372,7 +372,7 @@ private theorem CuspControlledRetraction.centralCompactPolar_continuous :
     Continuous centralCompactPolar :=
   (ToricSpace.compactTorusAction_continuous.comp
         (continuous_fst.prodMk
-          ((continuous_subtype_val.comp continuous_subtype_val).comp continuous_snd))).subtype_mk
+          ((continuous_subtypeVal.comp continuous_subtypeVal).comp continuous_snd))).subtype_mk
     _
 
 @[simp]
@@ -435,7 +435,7 @@ private theorem CuspControlledRetraction.normalizedPosition_puncturedPositive_co
   intro q
   exact
     (normalizedPosition_closedPositive_continuousAt C₀ hε1 hR hηε q.2).comp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
 
 private theorem CuspControlledRetraction.prescribedPositiveCollapse_continuous
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε1 : ε < 1)
@@ -633,7 +633,7 @@ private theorem CuspControlledRetraction.puncturedStraightening_continuous
   exact
     (CuspRetraction.closedTubeChangeTwist_continuous C (CuspRetraction.frozen C) hε hε1 hC
           (fun _ _ => continuousOn_const) rfl hRC hηε).comp
-      continuous_subtype_val
+      continuous_subtypeVal
 
 private theorem CuspControlledRetraction.straightenedPrescribedCollapse_continuous
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
@@ -892,10 +892,10 @@ private def CuspControlledRetraction.quotientLevelFibreHomeomorph (C : ℂ → M
   invFun q := ⟨⟨q.1, by rw [q.2]; exact htη⟩, q.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
 
 private def
     CuspControlledRetraction.levelToPunctured (η : ℝ) (t : ℂ) (ht : t ≠ 0) (x : ToricLevel η t) :
@@ -999,7 +999,7 @@ private theorem CuspControlledRetraction.exists_controlled_actual_fibre_retracti
   · unfold prescribedActualFibreCollapse
     rw [← he]
     exact
-      (R.continuous.comp continuous_subtype_val).comp
+      (R.continuous.comp continuous_subtypeVal).comp
         (quotientLevelFibreHomeomorph C r η t htη).symm.continuous
   · intro q
     exact congrFun he ((quotientLevelFibreHomeomorph C r η t htη).symm q)
@@ -1011,7 +1011,7 @@ private def CuspCentralHomology.fibreIntoOpen (C : ℂ → Matrix (Fin 2) (Fin 2
   toFun q := ⟨q.1, by rw [q.2]; exact htδ⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 private def
     CuspCentralHomology.openLevelFibreHomeomorph (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ : ℝ)
@@ -1025,7 +1025,7 @@ private def
   right_inv _ := rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
   continuous_invFun := by
     apply Continuous.subtype_mk
     exact (fibreIntoOpen C r δ t htδ).continuous
@@ -1304,7 +1304,7 @@ private theorem
 
 private def
     CuspSpecialization.positiveFibreInclusion (ρ : ℝ) : C(PositiveFibre ρ, ToricSpace.Space) :=
-  ⟨fun q => (q.1 : ToricSpace.Space), continuous_subtype_val.comp continuous_subtype_val⟩
+  ⟨fun q => (q.1 : ToricSpace.Space), continuous_subtypeVal.comp continuous_subtypeVal⟩
 
 private def CuspSpecialization.toricFibreLevelHomeomorph (η : ℝ) (t : ℂ) (htη : ‖t‖ ≤ η) :
     ToricFibre t ≃ₜ CuspControlledRetraction.ToricLevel η t
@@ -1315,12 +1315,12 @@ private def CuspSpecialization.toricFibreLevelHomeomorph (η : ℝ) (t : ℂ) (h
   right_inv _ := rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 private theorem CuspSpecialization.positiveFibre_isClosed (ρ : ℝ) :
     IsClosed {q : ToricSpace.PositivePart | ToricSpace.time (q : ToricSpace.Space) = (ρ : ℂ)} :=
-  isClosed_eq (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val)
+  isClosed_eq (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal)
     continuous_const
 
 private theorem CuspSpecialization.positiveFibreVal_isClosedEmbedding (ρ : ℝ) :
@@ -1344,7 +1344,7 @@ private theorem CuspSpecialization.positiveFibrePolarMap_continuous (ρ : ℝ) :
     Continuous (positiveFibrePolarMap ρ) :=
   (ToricSpace.compactFibreAction_continuous.comp
         (continuous_fst.prodMk
-          ((continuous_subtype_val.comp continuous_subtype_val).comp continuous_snd))).subtype_mk
+          ((continuous_subtypeVal.comp continuous_subtypeVal).comp continuous_snd))).subtype_mk
     _
 
 private theorem CuspSpecialization.modulus_positiveFibrePolarMap (ρ : ℝ)
@@ -1447,7 +1447,7 @@ private theorem CuspSpecialization.positiveFibrePolarMap_isProperMap (ρ : ℝ) 
       ((Subtype.val : ToricFibre (ρ : ℂ) → ToricSpace.Space) ∘ positiveFibrePolarMap ρ) :=
     ToricSpace.compactFibreAction_isProperMap.comp hinc
   exact
-    isProperMap_of_comp_of_inj (positiveFibrePolarMap_continuous ρ) continuous_subtype_val hcomp
+    isProperMap_of_comp_of_inj (positiveFibrePolarMap_continuous ρ) continuous_subtypeVal hcomp
       Subtype.val_injective
 
 private theorem CuspSpecialization.positiveFibrePolarMap_isClosedMap (ρ : ℝ) :
@@ -2061,7 +2061,7 @@ private theorem CuspSpecialization.baseRotationMap_continuous (ρ r : ℝ) :
     change Continuous (fun x : ToricFibre (ρ : ℂ) => baseRotationPhase r • (x : ToricSpace.Space))
     exact
       (continuous_const : Continuous (fun _ : ToricFibre (ρ : ℂ) => baseRotationPhase r)).smul
-        (continuous_subtype_val :
+        (continuous_subtypeVal :
           Continuous (fun x : ToricFibre (ρ : ℂ) => (x : ToricSpace.Space)))
   exact h.subtype_mk _
 
@@ -2078,7 +2078,7 @@ private theorem CuspSpecialization.baseInverseRotationMap_continuous (ρ r : ℝ
     exact
       (continuous_const :
             Continuous (fun _ : ToricFibre (rotatedLevel ρ r) => (baseRotationPhase r)⁻¹)).smul
-        (continuous_subtype_val :
+        (continuous_subtypeVal :
           Continuous (fun x : ToricFibre (rotatedLevel ρ r) => (x : ToricSpace.Space)))
   exact h.subtype_mk _
 
@@ -2253,12 +2253,12 @@ private theorem CuspSpecialization.rotatingCentralPoint_continuous (C₀ : Matri
   have hθp :
     Continuous
       (fun p : ℝ × CuspHoneycomb.PhasePlane => (CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).1) :=
-    continuous_subtype_val.comp hθ
+    continuous_subtypeVal.comp hθ
   have hθx :
     Continuous
       (fun p : ℝ × CuspHoneycomb.PhasePlane =>
         ((CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).1 : ToricSpace.Space)) :=
-    continuous_subtype_val.comp hθp
+    continuous_subtypeVal.comp hθp
   apply Continuous.subtype_mk
   change
     Continuous
@@ -2435,7 +2435,7 @@ private def CuspSpecialization.toricFibreChangeTwistHomeomorph (C D : ℂ → Ma
     exact
       (CuspRetraction.changeTwist_continuousOn C D hε hε1 (fun i j => (hC i j).continuousOn)
             (fun i j => (hD i j).continuousOn) hzero hRC).comp_continuous
-        continuous_subtype_val
+        continuous_subtypeVal
         (fun x => by
           change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
           rw [x.2]
@@ -2445,7 +2445,7 @@ private def CuspSpecialization.toricFibreChangeTwistHomeomorph (C D : ℂ → Ma
     exact
       (CuspRetraction.changeTwist_continuousOn D C hε hε1 (fun i j => (hD i j).continuousOn)
             (fun i j => (hC i j).continuousOn) hzero.symm hRD).comp_continuous
-        continuous_subtype_val
+        continuous_subtypeVal
         (fun x => by
           change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
           rw [x.2]
@@ -2517,7 +2517,7 @@ private def CuspSpecialization.sourceRotationHomotopy (C : ℂ → Matrix (Fin 2
   toFun p := sourceRotation C ε hε ((p.1 : ℝ) * r) p.2
   continuous_toFun := by
     have hs : Continuous (fun p : unitInterval × SourceModel (C 0) => ((p.1 : ℝ) * r, p.2)) :=
-      ((continuous_subtype_val.comp continuous_fst).mul continuous_const).prodMk continuous_snd
+      ((continuous_subtypeVal.comp continuous_fst).mul continuous_const).prodMk continuous_snd
     simpa only [Function.comp_def] using (sourceRotation_continuous C ε hε).comp hs
   map_zero_left
     q := by
@@ -3645,7 +3645,7 @@ private theorem CuspCentralHomology.prescribedActualFibreCollapse_radius
 private theorem CuspCentralHomology.levelToPunctured_continuous (η : ℝ) (t : ℂ) (ht : t ≠ 0) :
     Continuous (CuspControlledRetraction.levelToPunctured η t ht) := by
   apply Continuous.subtype_mk
-  exact continuous_subtype_val
+  exact continuous_subtypeVal
 
 private theorem CuspCentralHomology.prescribedFibreUpstairs_continuous_of_smallRadius
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ) (hr : 0 < r) {δ η : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)

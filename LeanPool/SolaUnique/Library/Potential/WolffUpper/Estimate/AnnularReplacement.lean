@@ -896,7 +896,7 @@ theorem WU2_mass {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
     linarith)
   have : IsLocallyFiniteMeasure m := hm.2.2.1
   have hS'm : MeasurableSet ((Subtype.val : D → Fin n → ℝ) ⁻¹' S) :=
-    measurable_subtype_coe hSm
+    measurable_subtypeVal hSm
   have hS'f : m ((Subtype.val : D → Fin n → ℝ) ⁻¹' S) ≠ ⊤ :=
     (PLaplace.isCompact_preimage D x (2 * ρ) hSD).measure_lt_top.ne
   have hle : ∫ y : D, χ y ∂m ≤ ∫ y : D, ((Subtype.val : D → Fin n → ℝ) ⁻¹' S).indicator 1 y ∂m := by
@@ -908,7 +908,7 @@ theorem WU2_mass {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
       have : 2 * ρ < len ((y : Fin n → ℝ) - x) := lt_of_not_ge hy
       rw [image_eq_zero_of_notMem_tsupport (hout _ (by linarith))]
   rw [integral_indicator_one hS'm] at hle
-  rw [Measure.map_apply measurable_subtype_coe hSm]
+  rw [Measure.map_apply measurable_subtypeVal hSm]
   calc ∫ y in (Q : Set (Fin n → ℝ)), dot (b y (Gv y)) (Ψ y)
       ≤ ∫ y in (Q : Set (Fin n → ℝ)), dot (b y (Gv y)) (Dχ y) := s1
     _ = ∫ y : D, χ y ∂m := by rw [e2, ← e3]; exact e4

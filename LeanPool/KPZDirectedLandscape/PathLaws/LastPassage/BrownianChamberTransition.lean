@@ -424,7 +424,7 @@ theorem brownian_chamber_killed_transition {n : ℕ}
     (fun i j hij a ha b hb => horder i j hij a
       (subset_closure ha) b (subset_closure hb)) g
     (fun j => (continuous_brownian_terminal_prediction T (ψ j)).2.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd))
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd))
     (fun j => ⟨‖ψ j‖, fun u y => (bound_brownian_terminal_prediction T u.1 y (ψ j)).2⟩)
     (fun j y => (brownian_terminal_prediction_at_end T y (ψ j)).2)
     (fun i j u =>

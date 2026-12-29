@@ -95,7 +95,7 @@ def coordinates (z : ErdosNormExtension) : ℕ → dyadicValues :=
 theorem continuous_coordinates : Continuous coordinates := by
   apply continuous_pi
   intro n
-  exact ((continuous_apply n).comp (continuous_fst.comp continuous_subtype_val)).subtype_mk _
+  exact ((continuous_apply n).comp (continuous_fst.comp continuous_subtypeVal)).subtype_mk _
 
 /-- Coordinate projection is injective on the original points. -/
 theorem original_eq_of_coordinates_eq {x y : CompleteErdosSpace}
@@ -134,7 +134,7 @@ theorem zero_mem_of_isClopen {U : Set ErdosNormExtension} (hU : IsClopen U)
   obtain ⟨O, hO, hOU⟩ := Topology.IsInducing.subtypeVal.isOpen_iff.mp hU.isOpen
   let level : (ℕ → dyadicValues) → (ℕ → ℝ) × ℝ := fun a => (fun n => (a n).val, 1)
   have hl : Continuous level :=
-    (continuous_pi fun n => continuous_subtype_val.comp (continuous_apply n)).prodMk
+    (continuous_pi fun n => continuous_subtypeVal.comp (continuous_apply n)).prodMk
       continuous_const
   have hpO : level (coordinates point) ∈ O := by
     change point ∈ Subtype.val ⁻¹' O
@@ -154,7 +154,7 @@ theorem zero_mem_of_isClopen {U : Set ErdosNormExtension} (hU : IsClopen U)
   let W : Set CompleteErdosSpace :=
     (c ⁻¹' V ∩ {x | ‖x.val‖ < 1}) ∩ ofErdos ⁻¹' Uᶜ
   have hWo : IsOpen W :=
-    ((hV.isOpen.preimage hc).inter (isOpen_lt (continuous_norm.comp continuous_subtype_val)
+    ((hV.isOpen.preimage hc).inter (isOpen_lt (continuous_norm.comp continuous_subtypeVal)
       continuous_const)).inter (hU.isClosed.isOpen_compl.preimage continuous_ofErdos)
   have he : W = (c ⁻¹' V ∩ {x | ‖x.val‖ ≤ 1}) ∩ ofErdos ⁻¹' Uᶜ := by
     ext x
@@ -170,7 +170,7 @@ theorem zero_mem_of_isClopen {U : Set ErdosNormExtension} (hU : IsClopen U)
   have hWc : IsClosed W := by
     rw [he]
     exact ((hV.isClosed.preimage hc).inter (isClosed_le
-      (continuous_norm.comp continuous_subtype_val) continuous_const)).inter
+      (continuous_norm.comp continuous_subtypeVal) continuous_const)).inter
       (hU.isOpen.isClosed_compl.preimage continuous_ofErdos)
   apply CompleteErdosSpace.not_clopen_bounded_zero ⟨hWc, hWo⟩ ?_ 1
   · intro x hx

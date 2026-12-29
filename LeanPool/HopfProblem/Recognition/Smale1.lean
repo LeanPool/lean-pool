@@ -61,9 +61,9 @@ private theorem Smale.MorseHandle.continuous_modelMap {N P : Type*} [NormedAddCo
     [NormedSpace ℝ N] [NormedAddCommGroup P] [NormedSpace ℝ P] (ρ : ℝ) :
     Continuous (modelMap (N := N) (P := P) ρ) := by
   have hu : Continuous (fun z : UnitDisk N × UnitDisk P => (z.1 : N)) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hv : Continuous (fun z : UnitDisk N × UnitDisk P => (z.2 : P)) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   exact
     ((continuous_const.mul
               (Real.continuous_sqrt.comp (continuous_const.add (hv.norm.pow 2)))).smul
@@ -260,7 +260,7 @@ private def Smale.MorseHandle.beltFaceDiskMap {N : Type*} [NormedAddCommGroup N]
 
 private theorem Smale.MorseHandle.continuous_beltFaceDiskMap {N : Type*} [NormedAddCommGroup N]
     [NormedSpace ℝ N] : Continuous (beltFaceDiskMap (N := N)) :=
-  (continuous_beltFaceMap.comp continuous_subtype_val).subtype_mk _
+  (continuous_beltFaceMap.comp continuous_subtypeVal).subtype_mk _
 
 private theorem Smale.MorseHandle.beltFaceDiskMap_bijective {N : Type*} [NormedAddCommGroup N]
     [NormedSpace ℝ N] : Function.Bijective (beltFaceDiskMap (N := N)) := by
@@ -845,7 +845,7 @@ theorem Smale.MorsePerturbation.isOpen_forall_mem_compact {P X : Type*} [Topolog
   let B : Set (P × K) := {q | (q.1, (q.2 : X)) ∉ U}
   have hB : IsClosed B :=
     hU.isClosed_compl.preimage
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   have hproj : IsClosed ((Prod.fst : P × K → P) '' B) := isClosedMap_fst_of_compactSpace B hB
   have heq : {p : P | ∀ x ∈ K, (p, x) ∈ U} = ((Prod.fst : P × K → P) '' B)ᶜ := by
     ext p
@@ -3628,11 +3628,11 @@ private def Smale.RegularLevel.sliceChart {M D : Type*} [TopologicalSpace M] [To
     change (b, v) ∈ e.target at hv
     simp only [sliceInverse, dite_eq_left hv]
     rw [e.right_inv hv]
-  open_source := e.open_source.preimage continuous_subtype_val
+  open_source := e.open_source.preimage continuous_subtypeVal
   open_target := e.open_target.preimage (continuous_const.prodMk continuous_id)
   continuousOn_toFun :=
     continuous_snd.comp_continuousOn
-      (e.continuousOn.comp continuous_subtype_val.continuousOn (fun _ hx => hx))
+      (e.continuousOn.comp continuous_subtypeVal.continuousOn (fun _ hx => hx))
   continuousOn_invFun := by
     apply ((Topology.IsInducing.subtypeVal (t := {x : M | f x = b})).continuousOn_iff
       (f := sliceInverse e he base)).mpr
@@ -4262,7 +4262,7 @@ private def Smale.ClosedAttachment.sumMap {K M : Type*} [TopologicalSpace K] [To
 
 private theorem Smale.ClosedAttachment.continuous_sumMap {K M : Type*} [TopologicalSpace K]
     [TopologicalSpace M] (A : Set M) (h : C(K, M)) : Continuous (sumMap A h) :=
-  continuous_sum_dom.mpr ⟨continuous_subtype_val.subtype_mk _, h.continuous.subtype_mk _⟩
+  continuous_sum_dom.mpr ⟨continuous_subtypeVal.subtype_mk _, h.continuous.subtype_mk _⟩
 
 private theorem Smale.ClosedAttachment.sumMap_respects {K M : Type*} [TopologicalSpace K]
     [TopologicalSpace M] (A : Set M) (B : Set K) (h : C(K, M)) (x y : A ⊕ K)
@@ -4373,7 +4373,7 @@ private def
         (by simpa only [Metric.mem_sphere, dist_zero_right] using z.1.2)⟩
   continuous_toFun :=
     ((c.attachingHandleMap ρ hρ hblock).continuous.comp
-          (((continuous_subtype_val.comp continuous_fst).subtype_mk _).prodMk
+          (((continuous_subtypeVal.comp continuous_fst).subtype_mk _).prodMk
             continuous_snd)).subtype_mk
       _
 
@@ -4510,8 +4510,8 @@ private theorem Smale.RadialExtension.continuous_radial {E F : Type*} [NormedAdd
       rw [hd]
     rw [heq]
     exact
-      continuous_subtype_val.norm.smul
-        (continuous_subtype_val.comp (hf.comp (homeomorphUnitSphereProd E).continuous.fst))
+      continuous_subtypeVal.norm.smul
+        (continuous_subtypeVal.comp (hf.comp (homeomorphUnitSphereProd E).continuous.fst))
   rw [continuous_iff_continuousAt]
   intro x
   by_cases hx : x = 0
@@ -4616,13 +4616,13 @@ private def Smale.PuncturedHandle.polar (E : Type*) [NormedAddCommGroup E] [Norm
     have hdir :
       Continuous
         (fun x : PuncturedBall E => Smale.RadialExtension.direction (x : E) x.property.1) :=
-      ((continuous_subtype_val.norm.inv₀ (fun x => norm_ne_zero_iff.mpr x.property.1)).smul
-            continuous_subtype_val).subtype_mk
+      ((continuous_subtypeVal.norm.inv₀ (fun x => norm_ne_zero_iff.mpr x.property.1)).smul
+            continuous_subtypeVal).subtype_mk
         _
-    exact hdir.prodMk (continuous_subtype_val.norm.subtype_mk _)
+    exact hdir.prodMk (continuous_subtypeVal.norm.subtype_mk _)
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_snd).smul
-          (continuous_subtype_val.comp continuous_fst)).subtype_mk
+    ((continuous_subtypeVal.comp continuous_snd).smul
+          (continuous_subtypeVal.comp continuous_fst)).subtype_mk
       _
 
 private def Smale.PuncturedHandle.exchange (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -4727,12 +4727,12 @@ private def Smale.PuncturedHandle.oldPuncturedDomain (E F : Type*) [NormedAddCom
       Continuous
         (fun p : UnitSphere E × PuncturedBall F =>
           (p.1, (⟨(p.2 : F), p.2.property.2⟩ : UnitBall F)))
-    exact continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+    exact continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).subtype_mk _)
   continuous_invFun := by
     apply Continuous.prodMk
-    · exact continuous_fst.comp continuous_subtype_val
+    · exact continuous_fst.comp continuous_subtypeVal
     · exact
-        (continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)).subtype_mk _
+        (continuous_subtypeVal.comp (continuous_snd.comp continuous_subtypeVal)).subtype_mk _
 
 private def Smale.PuncturedHandle.newPuncturedDomain (E F : Type*) [NormedAddCommGroup E]
     [NormedAddCommGroup F] :
@@ -4748,12 +4748,12 @@ private def Smale.PuncturedHandle.newPuncturedDomain (E F : Type*) [NormedAddCom
       Continuous
         (fun p : PuncturedBall E × UnitSphere F =>
           ((⟨(p.1 : E), p.1.property.2⟩ : UnitBall E), p.2))
-    exact ((continuous_subtype_val.comp continuous_fst).subtype_mk _).prodMk continuous_snd
+    exact ((continuous_subtypeVal.comp continuous_fst).subtype_mk _).prodMk continuous_snd
   continuous_invFun := by
     apply Continuous.prodMk
     · exact
-        (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).subtype_mk _
-    · exact continuous_snd.comp continuous_subtype_val
+        (continuous_subtypeVal.comp (continuous_fst.comp continuous_subtypeVal)).subtype_mk _
+    · exact continuous_snd.comp continuous_subtypeVal
 
 private theorem Smale.PuncturedHandle.oldPunctured_boundary {E F : Type*} [NormedAddCommGroup E]
     [NormedAddCommGroup F] (q : UnitSphere E × UnitSphere F) :
@@ -4848,11 +4848,11 @@ private def Smale.ClosedCover.homeomorph {X Y : Type*} [TopologicalSpace X] [Top
   exact
     { toEquiv := { toFun := F, invFun := G, left_inv := hleft, right_inv := hright }
       continuous_toFun :=
-        continuous_glue hcover hA hB e₀ f₀ (continuous_subtype_val.comp e.continuous)
-          (continuous_subtype_val.comp f.continuous) hagree
+        continuous_glue hcover hA hB e₀ f₀ (continuous_subtypeVal.comp e.continuous)
+          (continuous_subtypeVal.comp f.continuous) hagree
       continuous_invFun :=
-        continuous_glue hcover' hC hD e₁ f₁ (continuous_subtype_val.comp e.symm.continuous)
-          (continuous_subtype_val.comp f.symm.continuous) hagreeInv }
+        continuous_glue hcover' hC hD e₁ f₁ (continuous_subtypeVal.comp e.symm.continuous)
+          (continuous_subtypeVal.comp f.symm.continuous) hagreeInv }
 
 private def Smale.ClosedCover.homeomorphOfClosedPieces {R P Q X Y : Type*} [TopologicalSpace R]
     [TopologicalSpace P] [TopologicalSpace Q] [TopologicalSpace X] [TopologicalSpace Y]
@@ -5349,8 +5349,8 @@ private def Smale.MorseHandle.unitBallHomeomorph (N : Type*) [NormedAddCommGroup
   invFun z := ⟨z, mem_closedBall_zero_iff.mp z.property⟩
   left_inv := fun _ => rfl
   right_inv := fun _ => rfl
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-  continuous_invFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
+  continuous_invFun := continuous_subtypeVal.subtype_mk _
 
 attribute [local instance 100] Classical.propDecidable in
 private def Smale.ManifoldMorse.SignedMorseChart.handleBallCoordinates {E M : Type*}
@@ -5699,17 +5699,17 @@ private theorem Smale.ManifoldMorse.SignedMorseChart.flow_eqOn_descentModel {E M
   have hγc : Continuous (fun t : S => γ t.val) := by
     apply continuous_iff_continuousAt.mpr
     intro t
-    exact ((hγ t.val t.property).continuousAt).comp continuousAt_subtype_val
+    exact ((hγ t.val t.property).continuousAt).comp continuousAt_subtypeVal
   let U : Set S := {t | F t.val x = γ t.val}
   have hclosed : IsClosed U :=
-    isClosed_eq (F.continuous continuous_subtype_val continuous_const) hγc
+    isClosed_eq (F.continuous continuous_subtypeVal continuous_const) hγc
   have hopen : IsOpen U := by
     apply isOpen_iff_mem_nhds.mpr
     intro t ht
     have hlocal :=
       isMIntegralCurveAt_eventuallyEq_of_contMDiffAt_boundaryless hV.contMDiffAt
         ((hcurve x).isMIntegralCurveAt t.val) (hγ t.val t.property) ht
-    exact continuousAt_subtype_val.eventually hlocal
+    exact continuousAt_subtypeVal.eventually hlocal
   have hγzero : γ 0 = x := by
     change c.splitChart.symm (Smale.MorseHandle.descentFlow 0 (c.splitChart x)) = x
     rw [Smale.MorseHandle.descentFlow.map_zero_apply]

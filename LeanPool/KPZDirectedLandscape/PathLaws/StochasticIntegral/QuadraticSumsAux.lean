@@ -298,9 +298,9 @@ theorem sum_norm_increments_le_variation {α G : Type*} [LinearOrder α]
     apply Finset.sum_congr rfl
     intro k _
     have h₁ : Fin.clamp (k.val + 1) m = k.succ := by
-      ext; simp only [Fin.coe_clamp, Fin.val_succ]; exact min_eq_left (by omega)
+      ext; simp only [Fin.val_clamp, Fin.val_succ]; exact min_eq_left (by omega)
     have h₀ : Fin.clamp k.val m = k.castSucc := by
-      ext; simp only [Fin.coe_clamp, Fin.val_castSucc]; exact min_eq_left (by omega)
+      ext; simp only [Fin.val_clamp, Fin.val_castSucc]; exact min_eq_left (by omega)
     simp only [v, h₁, h₀]
   change (∑ n ∈ Finset.range m, edist (g (v (n + 1))) (g (v n))) ≤ _ at hsum
   rw [heq] at hsum

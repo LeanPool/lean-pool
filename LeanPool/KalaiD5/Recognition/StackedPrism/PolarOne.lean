@@ -256,7 +256,7 @@ private theorem exists_zeroSet_eq_singleton_of_active (hQ : PolytopeSet Q)
     have hdim := finrank_depDir_add e hQ h0
     rw [vectorSpan_depBody hq hpos] at hL
     simp only [hd, Fintype.card_option, Fintype.card_sum, Fintype.card_fin] at hdim
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hemp
     have := (Face.rank_eq_zero_iff L).2 hemp
     omega

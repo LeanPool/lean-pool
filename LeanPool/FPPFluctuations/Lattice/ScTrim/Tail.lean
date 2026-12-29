@@ -194,7 +194,7 @@ theorem sc_trim_measure_face_failure_le
     rw [← ENNReal.ofReal_mul (by positivity)]
     apply ENNReal.ofReal_le_ofReal
     change X ^ (2 * D + 3) * Real.exp (-v) ≤ X⁻¹
-    rw [Real.exp_neg, show v = (L : ℝ) * Real.log X from rfl, Real.exp_nat_mul,
+    rw [Real.exp_neg, show v = (L : ℝ) * Real.log X from rfl, Real.exp_natCast_mul,
       Real.exp_log hX₀, show L = (2 * D + 3) + 1 by dsimp [L], pow_succ X (2 * D + 3), mul_inv, ←
       mul_assoc,
       mul_inv_cancel₀ (pow_ne_zero _ hX₀.ne'), one_mul]

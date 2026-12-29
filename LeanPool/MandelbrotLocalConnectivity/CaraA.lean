@@ -137,7 +137,7 @@ lemma small_conn {K : Set ℂ} (hK : IsCompact K) (hl : LocallyConnectedSpace K)
     rintro _ ⟨y, -, rfl⟩
     exact y.2
   refine ⟨Subtype.val '' connectedComponentIn (ball x (ρ / 2)) x, hsub,
-      isPreconnected_connectedComponentIn.image _ continuous_subtype_val.continuousOn,
+      isPreconnected_connectedComponentIn.image _ continuous_subtypeVal.continuousOn,
       ⟨_, hxa, rfl⟩,
       ⟨⟨b, hb⟩, hx (by rw [mem_ball, Subtype.dist_eq, dist_eq_norm]; exact hab), rfl⟩, ?_⟩
   rintro _ ⟨y, hy, rfl⟩

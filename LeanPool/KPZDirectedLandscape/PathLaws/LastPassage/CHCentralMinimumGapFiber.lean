@@ -226,7 +226,7 @@ private theorem chPairContact_measurable {a b : ℝ} (δ : ℝ) :
       (continuous_apply 1).sub (continuous_apply 0)
     convert hh.preimage hm using 1
     ext p
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, ContinuousMap.sub_apply, sub_pos]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, sub_apply, sub_pos]
   exact ho.measurableSet.inter he.measurableSet
 
 private theorem ch_shifted_pair_first_hit (L : ℝ≥0) (hL : (0 : ℝ) < L) (e : ℝ)

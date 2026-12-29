@@ -72,7 +72,7 @@ def disks : Attachment X J 2 where
     let : CompactSpace (range (incl G r e)) :=
       isCompact_iff_compactSpace.mp (isCompact_range (incl G r e).continuous)
     refine IsQuotientMap.of_surjective_continuous ?_
-      (continuous_sum_dom.mpr ⟨continuous_subtype_val,
+      (continuous_sum_dom.mpr ⟨continuous_subtypeVal,
         continuous_sigma fun j => (disk G r e j).continuous⟩)
     intro y
     obtain ⟨w, rfl⟩ := e.surjective y

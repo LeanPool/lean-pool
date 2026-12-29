@@ -85,7 +85,7 @@ private theorem corCross_exists_small_window (F : Measure ℝ≥0) [IsProbabilit
     have hpow : p ^ (3 * corRadius k z.1 * (n + 1)) ≤
         P (corFreeEvent 0 ((n + 1) • z.1)
           (((n + 1 : ℕ) : ℝ) * (μ.1 (point z.1) - (aMax / 2) * corRadius k z.1))) :=
-      (pow_le_pow_left' (min_le_left q 1) _).trans (hprob k hk z.1 _ hA₁ (n + 1))
+      (pow_le_pow_left (min_le_left q 1) _).trans (hprob k hk z.1 _ hA₁ (n + 1))
     have hlog := ENNReal.log_monotone hpow
     rw [ENNReal.log_pow, ENNReal.log_pos_real hp.ne' hpTop] at hlog
     have hcost : corFreeCost P z.1 (μ.1 (point z.1) - (aMax / 2) * corRadius k z.1)
@@ -318,7 +318,7 @@ theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasu
     have hcount : (T.ncard : ℝ≥0∞) ^ 4 ≤ ENNReal.ofReal ((4 * ℓ + 1) ^ 8) := by
       calc
         _ ≤ ((((4 * corRadius k z.1 + 1) ^ 2 : ℕ) : ℝ≥0∞)) ^ 4 :=
-          pow_le_pow_left' (by exact_mod_cast hcard) _
+          pow_le_pow_left (by exact_mod_cast hcard) _
         _ = _ := by
           rw [← Nat.cast_pow, ← ENNReal.ofReal_natCast]
           push_cast

@@ -62,7 +62,7 @@ private theorem weight_eq (hX : PolytopeSet X)
           Nat.card {K : Face (R : Set E) // K.rank = 2} = 9 then 1 else 0) := by
   have hP : PolytopeSet (R : Set E) := R.isFaceOf.polytopeSet hX
   have hne : (R : Set E).Nonempty := by
-    refine Set.nonempty_iff_ne_empty.2 fun h ↦ ?_
+    refine Set.ne_empty_iff_nonempty.1 fun h ↦ ?_
     have := (Face.rank_eq_zero_iff R).2 h
     omega
   have h3 : finrank ℝ (vectorSpan ℝ (R : Set E)) = 3 := by

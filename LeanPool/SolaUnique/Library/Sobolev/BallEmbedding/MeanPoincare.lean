@@ -552,10 +552,10 @@ theorem poincare_ball_mean {n : ℕ} (hn : 1 ≤ n) (s : ℝ) [Fact (1 ≤ s)] :
   -- passage to the limit
   have hval : Filter.Tendsto (fun j => (wj j).value) Filter.atTop (nhds w.value) :=
     ((continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp
-      continuous_subtype_val)).tendsto w).comp hT
+      continuous_subtypeVal)).tendsto w).comp hT
   have hgrad : Filter.Tendsto (fun j => (wj j).grad) Filter.atTop (nhds w.grad) :=
     ((continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp
-      continuous_subtype_val)).tendsto w).comp hT
+      continuous_subtypeVal)).tendsto w).comp hT
   rw [tendsto_iff_edist_tendsto_0] at hval hgrad
   have hle : ∀ j, eLpNorm (fun x => w.value x -
         (volume.real (euclidBall x₀ R : Set (Fin n → ℝ)))⁻¹ *

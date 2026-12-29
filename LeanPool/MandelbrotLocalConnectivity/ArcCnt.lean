@@ -246,7 +246,7 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
           rw [← pathComponentIn_congr hxP]
           exact (isPathConnected_iff_pathConnectedSpace.2 h3.1).subset_pathComponentIn hx h2
         refine .inr ⟨Q k, inferInstance, ⟨fun x => ⟨x, h4 x.2⟩, by fun_prop⟩, ?_, ?_, h3⟩
-        · exact .of_comp (by fun_prop) continuous_subtype_val IsEmbedding.subtypeVal
+        · exact .of_comp (by fun_prop) continuous_subtypeVal IsEmbedding.subtypeVal
         · ext x; exact ⟨by rintro ⟨y, rfl⟩; exact y.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
       · exact .inl (eq_empty_of_forall_notMem fun x hx => h ⟨x, hx, x.2⟩)
     · right; obtain ⟨M, i1, j, h2, h3, h4⟩ := D.gen; exact ⟨M, i1, j, h2, h3.trans hr, h4⟩
@@ -260,7 +260,7 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
   · rintro _ ⟨y, rfl⟩ ⟨y', h⟩
     exact disjoint_left.1 (hne i j hij).1 ⟨y, rfl⟩ ⟨y', congrArg Subtype.val h⟩
   · exact
-      hH.map continuous_subtype_val (fun x _ => pathComponentIn_subset x.2)
+      hH.map continuous_subtypeVal (fun x _ => pathComponentIn_subset x.2)
         (by rintro _ ⟨s, hs, rfl⟩; exact ⟨s, hs, (hD s).symm⟩)
         (by rintro _ ⟨s, hs, rfl⟩; exact ⟨s, hs, (hD' s).symm⟩)
 

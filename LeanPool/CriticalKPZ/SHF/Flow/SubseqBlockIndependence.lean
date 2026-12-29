@@ -305,7 +305,7 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
   let Z' : Fin k → (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) →
       Measure (Plane × Plane) := fun i q => (q (idx i)).1
   have hZ'meas (i : Fin k) : Measurable (Z' i) := by
-    exact measurable_subtype_coe.comp (measurable_pi_apply (idx i))
+    exact measurable_subtypeVal.comp (measurable_pi_apply (idx i))
   have hZ'lf : ∀ᵐ q ∂(Q : Measure _), ∀ i, IsLocallyFiniteMeasure (Z' i q) := by
     filter_upwards [] with q i
     exact (q (idx i)).2
@@ -354,7 +354,7 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
       (fun ω => Z (t i.castSucc) (t i.succ) ω) P := (hZmeas i).aemeasurable
   have hZ'ae (i : Fin k) : AEMeasurable (Z' i) Q := (hZ'meas i).aemeasurable
   have hZ'rawInd : iIndepFun Z' Q := hQind.comp
-    (fun _ μ => (μ.1 : Measure (Plane × Plane))) (fun _ => measurable_subtype_coe)
+    (fun _ μ => (μ.1 : Measure (Plane × Plane))) (fun _ => measurable_subtypeVal)
   have hZ'pi := (iIndepFun_iff_map_fun_eq_pi_map hZ'ae).mp hZ'rawInd
   have hmarg := map_component_eq_of_map_pi_eq (measurable_pi_iff.mpr hZmeas)
     (measurable_pi_iff.mpr hZ'meas) hlaw

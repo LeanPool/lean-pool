@@ -59,7 +59,7 @@ private theorem locallyConnectedSpace_of_isPreconnected_real {S : Set ℝ} (hS :
     exact this
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hVo x.val hxV
   let I : Set S := Subtype.val ⁻¹' Metric.ball x.val ε
-  refine ⟨I, (Metric.isOpen_ball.preimage continuous_subtype_val).mem_nhds
+  refine ⟨I, (Metric.isOpen_ball.preimage continuous_subtypeVal).mem_nhds
     (Metric.mem_ball_self hε), ?_, fun y hy ↦ hWU (hVpre ▸ hball hy)⟩
   rw [← Topology.IsInducing.subtypeVal.isPreconnected_image (s := I)]
   have himg : Subtype.val '' I = S ∩ Metric.ball x.val ε := by
@@ -91,7 +91,7 @@ private theorem not_homogeneous_of_open_Ioo {X : Type*} [TopologicalSpace X]
   have hbasis_x₀ : ∀ W ∈ 𝓝 x₀, ∃ V ∈ 𝓝 x₀, IsPreconnected V ∧ V ⊆ W := by
     intro W hW
     have hWpre : (Subtype.val ∘ e.symm) ⁻¹' W ∈ 𝓝 mid :=
-      (continuous_subtype_val.comp e.symm.continuous).continuousAt.preimage_mem_nhds hW
+      (continuous_subtypeVal.comp e.symm.continuous).continuousAt.preimage_mem_nhds hW
     obtain ⟨V₀, hV₀sub, hV₀o, hmidV₀⟩ := mem_nhds_iff.1 hWpre
     obtain ⟨O, hOo, hOpre⟩ := isOpen_induced_iff.1 hV₀o
     have hmidO : mid.val ∈ O := by
@@ -101,7 +101,7 @@ private theorem not_homogeneous_of_open_Ioo {X : Type*} [TopologicalSpace X]
     let δ : ℝ := min ε ((b - a) / 4)
     have hδpos : 0 < δ := lt_min hε (by linarith)
     let J : Set (Ioo a b) := Subtype.val ⁻¹' Ioo (mid.val - δ) (mid.val + δ)
-    have hJo : IsOpen J := isOpen_Ioo.preimage continuous_subtype_val
+    have hJo : IsOpen J := isOpen_Ioo.preimage continuous_subtypeVal
     have hJimg : Subtype.val '' J = Ioo (mid.val - δ) (mid.val + δ) := by
       rw [image_preimage_eq_iff]
       intro t ht
@@ -119,10 +119,10 @@ private theorem not_homogeneous_of_open_Ioo {X : Type*} [TopologicalSpace X]
       have hδle : δ ≤ ε := min_le_left _ _
       constructor <;> linarith [hy.1, hy.2]
     let V : Set X := Subtype.val '' (e.symm '' J)
-    refine ⟨V, (hUo.isOpenMap_subtype_val _ (e.symm.isOpenMap _ hJo)).mem_nhds
+    refine ⟨V, (hUo.isOpenMap_subtypeVal _ (e.symm.isOpenMap _ hJo)).mem_nhds
       ⟨e.symm mid, ⟨mid, ⟨by linarith, by linarith⟩, rfl⟩, rfl⟩,
       (hJconn.image e.symm e.symm.continuous.continuousOn).image Subtype.val
-        continuous_subtype_val.continuousOn, ?_⟩
+        continuous_subtypeVal.continuousOn, ?_⟩
     rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
     exact hJsub hy
   rw [locallyConnectedSpace_iff_connected_subsets]
@@ -273,9 +273,9 @@ private theorem not_rigid_of_open_Ioo {X : Type*} [TopologicalSpace X] [T2Space 
       invFun := fun t ↦ ⟨(bumpHomeo hcd).symm t.val, bumpHomeo_symm_mem_Ioo hac hcd hdb t.property⟩
       left_inv := fun t ↦ Subtype.ext ((bumpHomeo hcd).symm_apply_apply t.val)
       right_inv := fun t ↦ Subtype.ext ((bumpHomeo hcd).apply_symm_apply t.val)
-      continuous_toFun := ((bumpHomeo hcd).continuous.comp continuous_subtype_val).subtype_mk _
+      continuous_toFun := ((bumpHomeo hcd).continuous.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun :=
-        ((bumpHomeo hcd).symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+        ((bumpHomeo hcd).symm.continuous.comp continuous_subtypeVal).subtype_mk _ }
   let K₀ : Set (Ioo a b) := Subtype.val ⁻¹' Icc c d
   have hK₀img : Subtype.val '' K₀ = Icc c d := by
     rw [image_preimage_eq_iff]
@@ -286,7 +286,7 @@ private theorem not_rigid_of_open_Ioo {X : Type*} [TopologicalSpace X] [T2Space 
     exact isCompact_Icc
   let K : Set X := Subtype.val '' (e.symm '' K₀)
   have hKclosed : IsClosed K :=
-    ((hK₀cmp.image e.symm.continuous).image continuous_subtype_val).isClosed
+    ((hK₀cmp.image e.symm.continuous).image continuous_subtypeVal).isClosed
   let f : X → X := fun x ↦ if hx : x ∈ U then (e.symm (g (e ⟨x, hx⟩))).val else x
   let finv : X → X := fun x ↦ if hx : x ∈ U then (e.symm (g.symm (e ⟨x, hx⟩))).val else x
   have hf_id_K : ∀ x ∈ Kᶜ, f x = x := by
@@ -333,7 +333,7 @@ private theorem not_rigid_of_open_Ioo {X : Type*} [TopologicalSpace X] [T2Space 
         · rwa [hf_id_K x hxKc]
     rw [heq]
     have h1 : IsOpen (Subtype.val '' ((fun u : U ↦ (e.symm (g (e u))).val) ⁻¹' W)) :=
-      hUo.isOpenMap_subtype_val _ (hWo.preimage (continuous_subtype_val.comp
+      hUo.isOpenMap_subtypeVal _ (hWo.preimage (continuous_subtypeVal.comp
         (e.symm.continuous.comp (g.continuous.comp e.continuous))))
     exact h1.union (hWo.inter hKclosed.isOpen_compl)
   have hfinv_cont : Continuous finv := by
@@ -355,7 +355,7 @@ private theorem not_rigid_of_open_Ioo {X : Type*} [TopologicalSpace X] [T2Space 
         · rwa [hfinv_id_K x hxKc]
     rw [heq]
     have h1 : IsOpen (Subtype.val '' ((fun u : U ↦ (e.symm (g.symm (e u))).val) ⁻¹' W)) :=
-      hUo.isOpenMap_subtype_val _ (hWo.preimage (continuous_subtype_val.comp
+      hUo.isOpenMap_subtypeVal _ (hWo.preimage (continuous_subtypeVal.comp
         (e.symm.continuous.comp (g.symm.continuous.comp e.continuous))))
     exact h1.union (hWo.inter hKclosed.isOpen_compl)
   let h : X ≃ₜ X :=
@@ -391,7 +391,7 @@ private theorem hasCountableDispersionSet_of_subset {S T : Set (ℝ × ℝ)} (hS
   obtain ⟨D, hDc, hDtd⟩ := hT.exists_set
   let incl : S → T := fun x ↦ ⟨x.val, hST x.property⟩
   have hincl_inj : Injective incl := fun _ _ h ↦ Subtype.ext (congrArg (Subtype.val : T → ℝ × ℝ) h)
-  have hincl_cont : Continuous incl := continuous_subtype_val.subtype_mk _
+  have hincl_cont : Continuous incl := continuous_subtypeVal.subtype_mk _
   refine ⟨incl ⁻¹' D, hDc.preimage hincl_inj, fun s hs hsc x hx y hy ↦ ?_⟩
   have himg_sub : incl '' s ⊆ Dᶜ := by
     rintro _ ⟨z, hz, rfl⟩
@@ -407,7 +407,7 @@ private theorem hasCountableDispersionSet_of_plane_set {S D : Set (ℝ × ℝ)} 
   have himg_sub : Subtype.val '' s ⊆ S \ D := by
     rintro _ ⟨z, hz, rfl⟩
     exact ⟨z.property, hs hz⟩
-  exact Subtype.ext (hDtd _ himg_sub (hsc.image Subtype.val continuous_subtype_val.continuousOn)
+  exact Subtype.ext (hDtd _ himg_sub (hsc.image Subtype.val continuous_subtypeVal.continuousOn)
     ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩)
 
 /-- Helper: a preconnected set of reals avoiding `ℚ` is a subsingleton. -/
@@ -455,11 +455,11 @@ theorem pseudoArc_fixedPointProperty :
     ⋃ (i : Fin C.length) (j : Fin C.length) (_ : i < j),
       (Subtype.val ⁻¹' C.link i) ∩ (f ⁻¹' (Subtype.val ⁻¹' C.link j))
   have hAo : IsOpen A := isOpen_iUnion fun i ↦ isOpen_iUnion fun j ↦ isOpen_iUnion fun _ ↦
-    ((C.isOpen_link i).preimage continuous_subtype_val).inter
-      (((C.isOpen_link j).preimage continuous_subtype_val).preimage hf)
+    ((C.isOpen_link i).preimage continuous_subtypeVal).inter
+      (((C.isOpen_link j).preimage continuous_subtypeVal).preimage hf)
   have hBo : IsOpen B := isOpen_iUnion fun i ↦ isOpen_iUnion fun j ↦ isOpen_iUnion fun _ ↦
-    ((C.isOpen_link i).preimage continuous_subtype_val).inter
-      (((C.isOpen_link j).preimage continuous_subtype_val).preimage hf)
+    ((C.isOpen_link i).preimage continuous_subtypeVal).inter
+      (((C.isOpen_link j).preimage continuous_subtypeVal).preimage hf)
   have hcov : univ ⊆ A ∪ B := by
     intro x _
     obtain ⟨i, hxi⟩ := mem_iUnion.1 (hCcov x.property)
@@ -533,7 +533,7 @@ theorem pseudoArc_dimAtMostOne :
   choose idx hidx using hLsub
   let V : Fin m → Set P := fun i ↦ ⋃ (k : Fin C.length) (_ : idx k = i), L k
   refine ⟨V, fun i ↦ isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦
-    (C.isOpen_link k).preimage continuous_subtype_val, ?_, ?_, ?_⟩
+    (C.isOpen_link k).preimage continuous_subtypeVal, ?_, ?_, ?_⟩
   · intro i x hx
     obtain ⟨k, rfl, hxk⟩ := mem_iUnion₂.1 hx
     exact hidx k hxk
@@ -703,7 +703,7 @@ private theorem exists_fixedPt_on_graph {S : Set (ℝ × ℝ)}
   let orig : S := ⟨(0, 0), h0⟩
   let c : ℝ := (f orig).val.1
   have hnhds : {p : S | c / 2 < (f p).val.1} ∈ 𝓝 orig :=
-    (isOpen_lt continuous_const (continuous_fst.comp (continuous_subtype_val.comp hf))).mem_nhds
+    (isOpen_lt continuous_const (continuous_fst.comp (continuous_subtypeVal.comp hf))).mem_nhds
       (by dsimp [c]; linarith)
   obtain ⟨δ, hδpos, hball⟩ := Metric.mem_nhds_iff.1 hnhds
   let a : ℝ := min (c / 3) (min (δ / 2) 1)
@@ -724,13 +724,13 @@ private theorem exists_fixedPt_on_graph {S : Set (ℝ × ℝ)}
        (projIcc x₀ 1 hx₀le1 t).property.2⟩)⟩
   have hγ_cont : Continuous γ := by
     have hu_cont : Continuous (fun t : ℝ ↦ (projIcc x₀ 1 hx₀le1 t : ℝ)) :=
-      continuous_subtype_val.comp (LipschitzWith.projIcc hx₀le1).continuous
+      continuous_subtypeVal.comp (LipschitzWith.projIcc hx₀le1).continuous
     have hu_ne : ∀ t : ℝ, (projIcc x₀ 1 hx₀le1 t : ℝ) ≠ 0 := fun t ↦
       (hx₀.1.trans_le (projIcc x₀ 1 hx₀le1 t).property.1).ne'
     exact (hu_cont.prodMk (continuous_sin.comp (hu_cont.inv₀ hu_ne))).subtype_mk _
   let φ : ℝ → ℝ := fun t ↦ (f (γ t)).val.1 - t
   have hφ_cont : Continuous φ :=
-    (continuous_fst.comp (continuous_subtype_val.comp (hf.comp hγ_cont))).sub continuous_id
+    (continuous_fst.comp (continuous_subtypeVal.comp (hf.comp hγ_cont))).sub continuous_id
   have hγx₀_ball : γ x₀ ∈ Metric.ball orig δ := by
     rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq]
     have hproj : (projIcc x₀ 1 hx₀le1 x₀ : ℝ) = x₀ := by
@@ -784,11 +784,11 @@ theorem closedSineCurve_fixedPointProperty : FixedPointProperty ClosedTopologist
       ⟨(0, (projIcc (-1 : ℝ) 1 (by norm_num) y : ℝ)),
         Or.inr ⟨rfl, (projIcc (-1 : ℝ) 1 (by norm_num) y).property⟩⟩
     have hseg_cont : Continuous seg :=
-      (continuous_const.prodMk (continuous_subtype_val.comp
+      (continuous_const.prodMk (continuous_subtypeVal.comp
         (LipschitzWith.projIcc (by norm_num : (-1 : ℝ) ≤ 1)).continuous)).subtype_mk _
     let φ : ℝ → ℝ := fun y ↦ (f (seg y)).val.2 - y
     have hφ_cont : Continuous φ :=
-      (continuous_snd.comp (continuous_subtype_val.comp (hf.comp hseg_cont))).sub continuous_id
+      (continuous_snd.comp (continuous_subtypeVal.comp (hf.comp hseg_cont))).sub continuous_id
     have hbounds : ∀ p : ClosedTopologistsSineCurve, -1 ≤ p.val.2 ∧ p.val.2 ≤ 1 := fun p ↦ by
       rcases p.property with hg | ⟨-, hy⟩
       · rw [(SineCurves.of_mem_graph hg).2]
@@ -838,24 +838,24 @@ private def openGraphArc {S : Set (ℝ × ℝ)} (hgraph : SineCurves.graph ⊆ S
       exact (SineCurves.of_mem_graph hg).2.symm
     right_inv := fun _ ↦ Subtype.ext rfl
     continuous_toFun :=
-      (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+      (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
     continuous_invFun := by
       have hne : ∀ t : Ioo (1 / 2 : ℝ) 1, t.val ≠ 0 := fun t ↦ by linarith [t.property.1]
-      exact ((continuous_subtype_val.prodMk
-        (continuous_sin.comp (continuous_subtype_val.inv₀ hne))).subtype_mk _).subtype_mk _ }
+      exact ((continuous_subtypeVal.prodMk
+        (continuous_sin.comp (continuous_subtypeVal.inv₀ hne))).subtype_mk _).subtype_mk _ }
 
 /-- The closed topologist's sine curve is not homogeneous. -/
 theorem closedSineCurve_not_homogeneous : ¬HomogeneousSpace ClosedTopologistsSineCurve :=
   not_homogeneous_of_open_Ioo ClosedTopologistsSineCurve.not_locallyConnectedSpace
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      (isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      (isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const))
     (by norm_num) (openGraphArc subset_union_left Subset.rfl)
 
 /-- The closed topologist's sine curve is not rigid. -/
 theorem closedSineCurve_not_rigid : ¬RigidSpace ClosedTopologistsSineCurve :=
   not_rigid_of_open_Ioo
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      (isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      (isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const))
     (by norm_num) (openGraphArc subset_union_left Subset.rfl)
 
 /-- The closed topologist's sine curve does not embed into `ℝ`. -/
@@ -867,8 +867,8 @@ theorem closedSineCurve_not_embeddableInRealLine :
 /-- The open topologist's sine curve is not homogeneous. -/
 theorem sineCurve_not_homogeneous : ¬HomogeneousSpace TopologistsSineCurve :=
   not_homogeneous_of_open_Ioo TopologistsSineCurve.not_locallyConnectedSpace
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      (isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      (isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const))
     (by norm_num)
     (openGraphArc (subset_insert _ _)
       (insert_subset (Or.inr SineCurves.zero_mem_limitSegment) subset_union_left))
@@ -876,8 +876,8 @@ theorem sineCurve_not_homogeneous : ¬HomogeneousSpace TopologistsSineCurve :=
 /-- The open topologist's sine curve is not rigid. -/
 theorem sineCurve_not_rigid : ¬RigidSpace TopologistsSineCurve :=
   not_rigid_of_open_Ioo
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      (isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      (isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const))
     (by norm_num)
     (openGraphArc (subset_insert _ _)
       (insert_subset (Or.inr SineCurves.zero_mem_limitSegment) subset_union_left))
@@ -917,27 +917,27 @@ private def openExtendedArc :
         linarith [mem_singleton_iff.1 h1, p.property.2.2]
     right_inv := fun _ ↦ Subtype.ext rfl
     continuous_toFun :=
-      (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+      (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
     continuous_invFun := by
       have hne : ∀ t : Ioo (2 / π) 1, t.val ≠ 0 := fun t ↦
         (lt_trans (by positivity) t.property.1).ne'
-      exact ((continuous_subtype_val.prodMk
-        (continuous_sin.comp (continuous_subtype_val.inv₀ hne))).subtype_mk _).subtype_mk _ }
+      exact ((continuous_subtypeVal.prodMk
+        (continuous_sin.comp (continuous_subtypeVal.inv₀ hne))).subtype_mk _).subtype_mk _ }
 
 /-- The extended topologist's sine curve is not homogeneous. -/
 theorem extendedSineCurve_not_homogeneous : ¬HomogeneousSpace ExtendedTopologistsSineCurve :=
   not_homogeneous_of_open_Ioo ExtendedTopologistsSineCurve.not_locallyConnectedSpace
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_snd.comp continuous_subtypeVal) continuous_const)))
     ((div_lt_one pi_pos).2 (by linarith [pi_gt_three])) openExtendedArc
 
 /-- The extended topologist's sine curve is not rigid. -/
 theorem extendedSineCurve_not_rigid : ¬RigidSpace ExtendedTopologistsSineCurve :=
   not_rigid_of_open_Ioo
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_snd.comp continuous_subtypeVal) continuous_const)))
     ((div_lt_one pi_pos).2 (by linarith [pi_gt_three])) openExtendedArc
 
 /-- The extended topologist's sine curve does not embed into `ℝ`. -/
@@ -970,24 +970,24 @@ private def openWarsawArc :
       · exfalso; linarith [mem_singleton_iff.1 h1, p.property.2.1]
     right_inv := fun _ ↦ Subtype.ext rfl
     continuous_toFun :=
-      (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+      (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
     continuous_invFun :=
-      ((continuous_subtype_val.prodMk continuous_const).subtype_mk _).subtype_mk _ }
+      ((continuous_subtypeVal.prodMk continuous_const).subtype_mk _).subtype_mk _ }
 
 /-- The Warsaw circle is not homogeneous. -/
 theorem warsawCircle_not_homogeneous : ¬HomogeneousSpace WarsawCircle :=
   not_homogeneous_of_open_Ioo WarsawCircle.not_locallyConnectedSpace
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_snd.comp continuous_subtypeVal) continuous_const)))
     (by norm_num) openWarsawArc
 
 /-- The Warsaw circle is not rigid. -/
 theorem warsawCircle_not_rigid : ¬RigidSpace WarsawCircle :=
   not_rigid_of_open_Ioo
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_snd.comp continuous_subtypeVal) continuous_const)))
     (by norm_num) openWarsawArc
 
 /-- The Warsaw circle does not embed into `ℝ`. -/
@@ -1046,11 +1046,11 @@ theorem combSpace_fixedPointProperty : FixedPointProperty CombSpace := by
   let base : ℝ → CombSpace := fun x ↦
     ⟨((projIcc 0 1 zero_le_one x : ℝ), 0), Or.inl ⟨(projIcc 0 1 zero_le_one x).property, rfl⟩⟩
   have hbase_cont : Continuous base :=
-    ((continuous_subtype_val.comp (LipschitzWith.projIcc zero_le_one).continuous).prodMk
+    ((continuous_subtypeVal.comp (LipschitzWith.projIcc zero_le_one).continuous).prodMk
       continuous_const).subtype_mk _
   let g : ℝ → ℝ := fun x ↦ (f (base x)).val.1 - x
   have hg_cont : Continuous g :=
-    (continuous_fst.comp (continuous_subtype_val.comp (hf.comp hbase_cont))).sub continuous_id
+    (continuous_fst.comp (continuous_subtypeVal.comp (hf.comp hbase_cont))).sub continuous_id
   have hcomb_fst : ∀ p : CombSpace, 0 ≤ p.val.1 ∧ p.val.1 ≤ 1 := fun p ↦ by
     rcases p.property with ⟨hI, -⟩ | ⟨ht, -⟩
     · exact hI
@@ -1079,7 +1079,7 @@ theorem combSpace_fixedPointProperty : FixedPointProperty CombSpace := by
         Or.inr ⟨hx₀_tooth, (projIcc 0 1 zero_le_one y).property⟩⟩
     have htooth_cont : Continuous tooth :=
       (continuous_const.prodMk
-        (continuous_subtype_val.comp (LipschitzWith.projIcc zero_le_one).continuous)).subtype_mk _
+        (continuous_subtypeVal.comp (LipschitzWith.projIcc zero_le_one).continuous)).subtype_mk _
     have htooth0 : tooth 0 = base x₀ := by
       apply Subtype.ext
       dsimp only [tooth, base]
@@ -1088,11 +1088,11 @@ theorem combSpace_fixedPointProperty : FixedPointProperty CombSpace := by
     let Z : Set ℝ := {y ∈ Icc (0 : ℝ) 1 | (f (tooth y)).val.2 = 0}
     have hZclosed : IsClosed Z :=
       isClosed_Icc.inter
-        (isClosed_eq (continuous_snd.comp (continuous_subtype_val.comp (hf.comp htooth_cont)))
+        (isClosed_eq (continuous_snd.comp (continuous_subtypeVal.comp (hf.comp htooth_cont)))
           continuous_const)
     let φ : ℝ → ℝ := fun y ↦ (f (tooth y)).val.2 - y
     have hφ_cont : Continuous φ :=
-      (continuous_snd.comp (continuous_subtype_val.comp (hf.comp htooth_cont))).sub continuous_id
+      (continuous_snd.comp (continuous_subtypeVal.comp (hf.comp htooth_cont))).sub continuous_id
     by_cases hZne : Z.Nonempty
     · let b : ℝ := sInf Z
       have hZbdd : BddBelow Z := ⟨0, fun y hy ↦ hy.1.1⟩
@@ -1118,7 +1118,7 @@ theorem combSpace_fixedPointProperty : FixedPointProperty CombSpace := by
       have hfst_y : (f (tooth y)).val.1 = x₀ := by
         have h := CombSpace.fst_eq_of_isPreconnected
           (isPreconnected_Ico.image (Subtype.val ∘ f ∘ tooth)
-            (continuous_subtype_val.comp (hf.comp htooth_cont)).continuousOn)
+            (continuous_subtypeVal.comp (hf.comp htooth_cont)).continuousOn)
           (by rintro _ ⟨r, -, rfl⟩; exact (f (tooth r)).property)
           (by rintro _ ⟨r, hr, rfl⟩; exact hpos_Ico r hr)
           (mem_image_of_mem _ ⟨hyI.1, hy_lt_b⟩)
@@ -1140,7 +1140,7 @@ theorem combSpace_fixedPointProperty : FixedPointProperty CombSpace := by
       have hfst_y : (f (tooth y)).val.1 = x₀ := by
         have h := CombSpace.fst_eq_of_isPreconnected
           (isPreconnected_Icc.image (Subtype.val ∘ f ∘ tooth)
-            (continuous_subtype_val.comp (hf.comp htooth_cont)).continuousOn)
+            (continuous_subtypeVal.comp (hf.comp htooth_cont)).continuousOn)
           (by rintro _ ⟨r, -, rfl⟩; exact (f (tooth r)).property)
           (by rintro _ ⟨r, hr, rfl⟩; exact hpos_Icc r hr)
           (mem_image_of_mem _ hyI)
@@ -1180,24 +1180,24 @@ private def openCombTooth :
             linarith [hn, p.property.1]
     right_inv := fun _ ↦ Subtype.ext rfl
     continuous_toFun :=
-      (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+      (continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
     continuous_invFun :=
-      ((continuous_const.prodMk continuous_subtype_val).subtype_mk _).subtype_mk _ }
+      ((continuous_const.prodMk continuous_subtypeVal).subtype_mk _).subtype_mk _ }
 
 /-- The comb space is not homogeneous. -/
 theorem combSpace_not_homogeneous : ¬HomogeneousSpace CombSpace :=
   not_homogeneous_of_open_Ioo CombSpace.not_locallyConnectedSpace
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter
-        (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt continuous_const (continuous_snd.comp continuous_subtypeVal)).inter
+        (isOpen_lt (continuous_snd.comp continuous_subtypeVal) continuous_const)))
     (by norm_num) openCombTooth
 
 /-- The comb space is not rigid. -/
 theorem combSpace_not_rigid : ¬RigidSpace CombSpace :=
   not_rigid_of_open_Ioo
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter
-        (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt continuous_const (continuous_snd.comp continuous_subtypeVal)).inter
+        (isOpen_lt (continuous_snd.comp continuous_subtypeVal) continuous_const)))
     (by norm_num) openCombTooth
 
 /-- The comb space does not embed into `ℝ`. -/
@@ -1225,11 +1225,11 @@ theorem closedInfiniteBroom_contractible : ContractibleSpace ClosedInfiniteBroom
     toFun := fun x ↦ ⟨((1 - (x.1 : ℝ)) * x.2.val.1, (1 - (x.1 : ℝ)) * x.2.val.2), hmem x.1 x.2⟩
     continuous_toFun := by
       have h1 : Continuous (fun x : unitInterval × ClosedInfiniteBroom ↦ 1 - (x.1 : ℝ)) :=
-        continuous_const.sub (continuous_subtype_val.comp continuous_fst)
+        continuous_const.sub (continuous_subtypeVal.comp continuous_fst)
       have h2 : Continuous (fun x : unitInterval × ClosedInfiniteBroom ↦ x.2.val.1) :=
-        continuous_fst.comp (continuous_subtype_val.comp continuous_snd)
+        continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)
       have h3 : Continuous (fun x : unitInterval × ClosedInfiniteBroom ↦ x.2.val.2) :=
-        continuous_snd.comp (continuous_subtype_val.comp continuous_snd)
+        continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)
       exact ((h1.mul h2).prodMk (h1.mul h3)).subtype_mk _
     map_zero_left := fun p ↦ Subtype.ext (Prod.ext (by simp) (by simp))
     map_one_left := fun p ↦ Subtype.ext (Prod.ext (by simp [orig]) (by simp [orig])) }⟩⟩
@@ -1266,7 +1266,7 @@ theorem closedInfiniteBroom_fixedPointProperty : FixedPointProperty ClosedInfini
           ⟨(projIcc 0 1 zero_le_one t).property, hs₀⟩, rfl⟩⟩
     have hray_cont : Continuous ray :=
       (Broom.continuous_spread.comp
-        ((continuous_subtype_val.comp (LipschitzWith.projIcc zero_le_one).continuous).prodMk
+        ((continuous_subtypeVal.comp (LipschitzWith.projIcc zero_le_one).continuous).prodMk
           continuous_const)).subtype_mk _
     have hray0 : ray 0 = orig := by
       apply Subtype.ext
@@ -1274,11 +1274,11 @@ theorem closedInfiniteBroom_fixedPointProperty : FixedPointProperty ClosedInfini
     let Z : Set ℝ := {t ∈ Icc (0 : ℝ) 1 | (f (ray t)).val.1 = 0}
     have hZclosed : IsClosed Z :=
       isClosed_Icc.inter
-        (isClosed_eq (continuous_fst.comp (continuous_subtype_val.comp (hf.comp hray_cont)))
+        (isClosed_eq (continuous_fst.comp (continuous_subtypeVal.comp (hf.comp hray_cont)))
           continuous_const)
     let φ : ℝ → ℝ := fun t ↦ (f (ray t)).val.1 - t
     have hφ_cont : Continuous φ :=
-      (continuous_fst.comp (continuous_subtype_val.comp (hf.comp hray_cont))).sub continuous_id
+      (continuous_fst.comp (continuous_subtypeVal.comp (hf.comp hray_cont))).sub continuous_id
     by_cases hZne : Z.Nonempty
     · let b : ℝ := sInf Z
       have hZbdd : BddBelow Z := ⟨0, fun t ht ↦ ht.1.1⟩
@@ -1303,7 +1303,7 @@ theorem closedInfiniteBroom_fixedPointProperty : FixedPointProperty ClosedInfini
         exact (hfst_Icc (f (ray r))).1.lt_of_ne' fun h0 ↦ hrnotZ ⟨hrI, h0⟩
       have hsl := Broom.slope_eq_of_isPreconnected
         (isPreconnected_Ico.image (Subtype.val ∘ f ∘ ray)
-          (continuous_subtype_val.comp (hf.comp hray_cont)).continuousOn)
+          (continuous_subtypeVal.comp (hf.comp hray_cont)).continuousOn)
         (by rintro _ ⟨r, -, rfl⟩; exact (f (ray r)).property)
         (by rintro _ ⟨r, hr, rfl⟩; exact hpos_Ico r hr)
         (mem_image_of_mem _ ⟨htI.1, ht_lt_b⟩)
@@ -1332,7 +1332,7 @@ theorem closedInfiniteBroom_fixedPointProperty : FixedPointProperty ClosedInfini
         intermediate_value_Icc' zero_le_one hφ_cont.continuousOn ⟨hφ1, hφ0⟩
       have hsl := Broom.slope_eq_of_isPreconnected
         (isPreconnected_Icc.image (Subtype.val ∘ f ∘ ray)
-          (continuous_subtype_val.comp (hf.comp hray_cont)).continuousOn)
+          (continuous_subtypeVal.comp (hf.comp hray_cont)).continuousOn)
         (by rintro _ ⟨r, -, rfl⟩; exact (f (ray r)).property)
         (by rintro _ ⟨r, hr, rfl⟩; exact hpos_Icc r hr)
         (mem_image_of_mem _ htI)
@@ -1436,26 +1436,26 @@ private def openBroomBristle {S : Set (ℝ × ℝ)} (hb : Broom.bristles ⊆ S)
         linarith [p.property.1, p.property.2.2]
     right_inv := fun _ ↦ Subtype.ext rfl
     continuous_toFun :=
-      (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+      (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
     continuous_invFun :=
-      ((continuous_subtype_val.prodMk continuous_subtype_val).subtype_mk _).subtype_mk _ }
+      ((continuous_subtypeVal.prodMk continuous_subtypeVal).subtype_mk _).subtype_mk _ }
 
 /-- The closed infinite broom is not homogeneous. -/
 theorem closedInfiniteBroom_not_homogeneous : ¬HomogeneousSpace ClosedInfiniteBroom :=
   not_homogeneous_of_open_Ioo ClosedInfiniteBroom.not_locallyConnectedSpace
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtype_val))
-          (continuous_snd.comp continuous_subtype_val))))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))
+          (continuous_snd.comp continuous_subtypeVal))))
     (by norm_num) (openBroomBristle subset_union_left Subset.rfl)
 
 /-- The closed infinite broom is not rigid. -/
 theorem closedInfiniteBroom_not_rigid : ¬RigidSpace ClosedInfiniteBroom :=
   not_rigid_of_open_Ioo
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtype_val))
-          (continuous_snd.comp continuous_subtype_val))))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))
+          (continuous_snd.comp continuous_subtypeVal))))
     (by norm_num) (openBroomBristle subset_union_left Subset.rfl)
 
 /-- The closed infinite broom does not embed into `ℝ`. -/
@@ -1467,19 +1467,19 @@ theorem closedInfiniteBroom_not_embeddableInRealLine :
 /-- The infinite broom is not homogeneous. -/
 theorem infiniteBroom_not_homogeneous : ¬HomogeneousSpace InfiniteBroom :=
   not_homogeneous_of_open_Ioo InfiniteBroom.not_locallyConnectedSpace
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtype_val))
-          (continuous_snd.comp continuous_subtype_val))))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))
+          (continuous_snd.comp continuous_subtypeVal))))
     (by norm_num) (openBroomBristle subset_union_left Broom.infiniteBroom_subset)
 
 /-- The infinite broom is not rigid. -/
 theorem infiniteBroom_not_rigid : ¬RigidSpace InfiniteBroom :=
   not_rigid_of_open_Ioo
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtype_val))
-          (continuous_snd.comp continuous_subtype_val))))
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))
+          (continuous_snd.comp continuous_subtypeVal))))
     (by norm_num) (openBroomBristle subset_union_left Broom.infiniteBroom_subset)
 
 /-- The infinite broom does not embed into `ℝ`. -/
@@ -1497,7 +1497,8 @@ private def swap01 (x : CompleteErdos.Ambient) : CompleteErdos.Ambient :=
 private theorem swap01_apply (x : CompleteErdos.Ambient) (n : ℕ) :
     swap01 x n = x (Equiv.swap 0 1 n) := by
   change (x + lp.single 2 0 (x 1 - x 0) + lp.single 2 1 (x 0 - x 1) : CompleteErdos.Ambient) n = _
-  rw [lp.coeFn_add, lp.coeFn_add, Pi.add_apply, Pi.add_apply, lp.coeFn_single, lp.coeFn_single]
+  rw [FunLike.coe_add, FunLike.coe_add, Pi.add_apply, Pi.add_apply, lp.coeFn_single,
+      lp.coeFn_single]
   rcases n with _ | _ | k
   · simp
   · simp
@@ -1550,8 +1551,8 @@ theorem completeErdos_not_rigid : ¬RigidSpace CompleteErdos := by
       invFun := fun x ↦ ⟨swap01 x.val, hmem x⟩
       left_inv := fun x ↦ Subtype.ext (swap01_invol x.val)
       right_inv := fun x ↦ Subtype.ext (swap01_invol x.val)
-      continuous_toFun := (continuous_swap01.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (continuous_swap01.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (continuous_swap01.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (continuous_swap01.comp continuous_subtypeVal).subtype_mk _ }
   let e₀ : CompleteErdos := ⟨lp.single 2 0 1, fun n ↦ by
     rw [lp.coeFn_single]
     by_cases hn : n = 0
@@ -1606,8 +1607,8 @@ theorem completeErdosDispersion_not_rigid : ¬RigidSpace CompleteErdosInfinity :
       invFun := fun z ↦ ⟨F z.val, hF_mem z⟩
       left_inv := fun z ↦ Subtype.ext (hF_invol z.val)
       right_inv := fun z ↦ Subtype.ext (hF_invol z.val)
-      continuous_toFun := (hF_cont.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (hF_cont.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (hF_cont.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (hF_cont.comp continuous_subtypeVal).subtype_mk _ }
   let x₀ : CompleteErdosSpace := ⟨lp.single 2 0 1, fun n ↦ by
     rw [lp.coeFn_single]
     by_cases hn : n = 0

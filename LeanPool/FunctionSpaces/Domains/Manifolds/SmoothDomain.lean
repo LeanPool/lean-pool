@@ -158,10 +158,10 @@ noncomputable def chart :
     have hB : (S.invMap y : EuclideanSpace ℝ (Fin n)) ∈ S.B := by rw [h1]; exact hy
     apply (𝓡∂ n).injective
     rw [S.coe_toMap hB, h1, S.sigma_tau]
-  open_source := S.isOpen_B.preimage continuous_subtype_val
+  open_source := S.isOpen_B.preimage continuous_subtypeVal
   open_target := S.isOpen_B.preimage (S.contDiff_tau.continuous.comp (𝓡∂ n).continuous)
   continuousOn_toFun := ((𝓡∂ n).continuous_symm.comp
-    (S.contDiff_sigma.continuous.comp continuous_subtype_val)).continuousOn
+    (S.contDiff_sigma.continuous.comp continuous_subtypeVal)).continuousOn
   continuousOn_invFun := by
     rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
     exact (S.contDiff_tau.continuous.comp (𝓡∂ n).continuous).continuousOn.congr fun y hy =>
@@ -346,7 +346,7 @@ theorem contMDiff_subtype_val :
       (Subtype.val : closure Ω.carrier → EuclideanSpace ℝ (Fin n)) := by
   intro x
   rw [contMDiffAt_iff]
-  refine ⟨continuous_subtype_val.continuousAt, ?_⟩
+  refine ⟨continuous_subtypeVal.continuousAt, ?_⟩
   set S := Ω.straightenerAt x
   have hev : (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (x : EuclideanSpace ℝ (Fin n)) ∘
       Subtype.val ∘ (extChartAt (𝓡∂ n) x).symm) =ᶠ[𝓝[range (𝓡∂ n)] (extChartAt (𝓡∂ n) x x)]
@@ -395,7 +395,7 @@ instance isSmoothMeasure_volumeOn : Manifold.IsSmoothMeasure (𝓡∂ n) Ω.volu
     obtain ⟨S, rfl⟩ := he
     refine ⟨1, continuousOn_const, fun _ _ => ⟨zero_lt_one, ENNReal.one_lt_top⟩, ?_⟩
     have hcl : MeasurableSet (closure Ω.carrier) := isClosed_closure.measurableSet
-    have hemb := MeasurableEmbedding.subtype_coe hcl
+    have hemb := MeasurableEmbedding.subtypeVal hcl
     have hσemb : MeasurableEmbedding S.sigma :=
       (Homeomorph.mk ⟨S.sigma, S.tau, S.tau_sigma, S.sigma_tau⟩ S.contDiff_sigma.continuous
         S.contDiff_tau.continuous).measurableEmbedding
@@ -407,7 +407,7 @@ instance isSmoothMeasure_volumeOn : Manifold.IsSmoothMeasure (𝓡∂ n) Ω.volu
       rw [OpenPartialHomeomorph.extend_coe, Function.comp_apply, S.chart_apply_coe hx]
       rfl
     rw [withDensity_one, hcongr, ← Measure.map_map S.contDiff_sigma.continuous.measurable
-      measurable_subtype_coe, S.extend_target]
+      measurable_subtypeVal, S.extend_target]
     have hval : Measure.map Subtype.val (Ω.volumeOn.restrict S.chart.source) =
         (volume : Measure (EuclideanSpace ℝ (Fin n))).restrict (S.B ∩ closure Ω.carrier) := by
       rw [show S.chart.source = Subtype.val ⁻¹' S.B from rfl, ← hemb.restrict_map, volumeOn,

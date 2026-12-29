@@ -208,7 +208,7 @@ private lemma grid
     hm')]
   calc
     _ ≤ (ENNReal.ofReal (∫ x in Q, m x) ^ (1 + 1/3 : ℝ)) ^ 3 :=
-      pow_le_pow_left' hbound _
+      pow_le_pow_left hbound _
     _ = _ := by
       rw [← ENNReal.rpow_mul_natCast,
         show (1 + 1/3 : ℝ) * (↑(3:ℕ)) = ↑(4:ℕ) by norm_num,

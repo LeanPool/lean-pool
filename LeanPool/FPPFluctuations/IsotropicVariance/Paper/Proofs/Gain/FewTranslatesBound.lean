@@ -113,7 +113,7 @@ theorem sq_eLpNorm_two_labelMean_sub_le {b : ℝ} (hb : X.IsUpperBound b) (hM : 
         X.P[X.labelMean b K n W Λ o | Λ.otherSigma K o i z]) 2 X.P ^ 2
       ≤ eLpNorm (fun q : X.Ω × (BlockIdx m → X.Ω) => averagedMin X b K n W L q.1 -
           averagedMin X b K n W L (q.2 ((i : ℕ), z))) 2 (X.botResampling n W L) ^ 2 :=
-        pow_le_pow_left' hJ 2
+        pow_le_pow_left hJ 2
     _ = ∫⁻ q, ENNReal.ofReal (((colCount K : ℝ)⁻¹ * ∑ j ∈ Finset.range (colCount K),
           (X.F b K n (((j : ℝ) * L * W) • e₂ m) (q.2 ((i : ℕ), z)) -
             X.F b K n (((j : ℝ) * L * W) • e₂ m) q.1)) ^ 2) ∂X.botResampling n W L := by
@@ -149,7 +149,7 @@ theorem sq_eLpNorm_one_labelMean_sub_le (hm : 1 ≤ m) {b : ℝ} (hb : X.IsUpper
         X.P[X.labelMean b K n W Λ o | Λ.otherSigma K o i z]) 1 X.P ^ 2
       ≤ eLpNorm (fun q : X.Ω × (BlockIdx m → X.Ω) => averagedMin X b K n W L q.1 -
           averagedMin X b K n W L (q.2 ((i : ℕ), z))) 1 (X.botResampling n W L) ^ 2 :=
-        pow_le_pow_left' hJ 2
+        pow_le_pow_left hJ 2
     _ = (∫⁻ q, ENNReal.ofReal |averagedMin X b K n W L (q.2 ((i : ℕ), z)) -
           averagedMin X b K n W L q.1| ∂X.botResampling n W L) ^ 2 := by
         rw [Poincare.eLpNorm_one_eq _ hme]

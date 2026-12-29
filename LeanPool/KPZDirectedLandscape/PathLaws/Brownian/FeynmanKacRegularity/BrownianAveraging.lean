@@ -70,7 +70,7 @@ theorem integrable_brownian_family {ι : Type*} [Fintype ι] [DecidableEq ι]
       _ = L w := by dsimp only [L]; rw [mul_add, Real.exp_add, mul_assoc]
   have hmap : Continuous (fun p : Iic T × (ι → C(ℝ≥0, ℝ)) =>
       (p.1, x + brownianVectorEval p.1.1 p.2)) :=
-    continuous_fst.prodMk (continuous_const.add (hv.comp (continuous_fst.subtype_val.prodMk
+    continuous_fst.prodMk (continuous_const.add (hv.comp (continuous_fst.subtypeVal.prodMk
       continuous_snd)))
   have hc := hF.comp hmap
   -- Integrate the envelope on the product space and use Fubini.
@@ -481,7 +481,7 @@ theorem exp_potential_integral_le {ι : Type*} [Finite ι]
   let _ := Fintype.ofFinite ι
   have hc : Continuous (fun u : Iic q => V (x + brownianVectorEval u.1 w)) :=
     V.continuous.comp (continuous_const.add
-      (continuous_brownianVectorEval.comp (continuous_subtype_val.prodMk continuous_const)))
+      (continuous_brownianVectorEval.comp (continuous_subtypeVal.prodMk continuous_const)))
   have hi := hc.integrable_of_hasCompactSupport (μ := occupationTimeMeasure q)
     (HasCompactSupport.of_compactSpace _)
   refine ⟨hi, Real.exp_le_exp.mpr ?_⟩
@@ -542,10 +542,10 @@ theorem continuous_weighted_brownian_expectation {ι A : Type*}
       ∂occupationTimeMeasure p.1.2.1) * F (p.1.1, p.2 + brownianVectorEval p.1.2.1 w)
   have hm : Continuous (fun p : ((A × Iic T) × EuclideanSpace ℝ ι) × (ι → C(ℝ≥0, ℝ)) => M p.1 p.2)
     :=
-    ((hrun.2.comp (continuous_fst.fst.snd.subtype_val.prodMk
+    ((hrun.2.comp (continuous_fst.fst.snd.subtypeVal.prodMk
       (continuous_fst.snd.prodMk continuous_snd))).rexp).mul
       (hF.comp (continuous_fst.fst.fst.prodMk (continuous_fst.snd.add
-        (continuous_brownianVectorEval.comp (continuous_fst.fst.snd.subtype_val.prodMk
+        (continuous_brownianVectorEval.comp (continuous_fst.fst.snd.subtypeVal.prodMk
           continuous_snd)))))
   let R := fun w : ι → C(ℝ≥0, ℝ) => ‖vectorPathOn T w‖
   have hdom (x : EuclideanSpace ℝ ι) : ∃ g : (ι → C(ℝ≥0, ℝ)) → ℝ, Integrable g P ∧

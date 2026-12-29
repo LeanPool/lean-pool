@@ -124,7 +124,7 @@ private theorem native_continuous_prefix_via_max {J : ℕ → ℝ≥0 → Ω →
     filter_upwards [hcontinuous, ae_eventually_notMem sum_finite] with ω hc hB
     obtain ⟨N, hN⟩ := eventually_atTop.mp hB
     let g (n : ℕ) : C(K, ℝ) :=
-      ⟨fun t => J (w n) t.val ω, (hc (w n)).comp continuous_subtype_val⟩
+      ⟨fun t => J (w n) t.val ω, (hc (w n)).comp continuous_subtypeVal⟩
     have norms (n : ℕ) (hn : N ≤ n) : dist (g n) (g (n + 1)) ≤ (stepRadius n : ℝ) := by
       rw [dist_eq_norm]
       apply (ContinuousMap.norm_le _ (stepRadius n).coe_nonneg).mpr

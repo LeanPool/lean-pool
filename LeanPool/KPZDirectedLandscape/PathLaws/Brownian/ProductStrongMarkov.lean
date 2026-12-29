@@ -145,7 +145,7 @@ theorem continuous_brownianVectorIncrementPathOn_provider
   apply continuous_pi
   intro i
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact ((w i).continuous.comp (continuous_fst.add continuous_snd.subtype_val)).sub
+  exact ((w i).continuous.comp (continuous_fst.add continuous_snd.subtypeVal)).sub
     ((w i).continuous.comp continuous_fst)
 
 /-- The stopped future path is measurable, the random variable used in

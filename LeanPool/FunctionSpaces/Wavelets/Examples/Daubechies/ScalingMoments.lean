@@ -92,7 +92,7 @@ theorem tsum_comp_add_int_eq_integral {f : ℝ → ℂ} (hf : Continuous f) {a b
     summable_of_ne_finset_zero (s := {0}) fun n hn => hF n (Finset.notMem_singleton.1 hn)
   have h := tsum_eq_tsum_fourier (f := ⟨f, hf⟩)
     (summable_norm_restrict_comp_addRight (f := ⟨f, hf⟩) hab) hsum x
-  have h0 : ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle) = ∫ y, f y := by
+  have h0 : ∑' n : ℤ, 𝓕 f n * AddCircle.fourier n (x : UnitAddCircle) = ∫ y, f y := by
     rw [tsum_eq_single 0, Int.cast_zero, _root_.fourier_zero, mul_one, fourier_apply_zero]
     intro n hn
     rw [hF n hn, zero_mul]

@@ -100,7 +100,7 @@ theorem measurable_glueTestBlocks (K : CompactExhaustion E) :
     (fun F : {F : TestBlockDualFamily K // CompatibleTestBlocks K F} =>
       F.val (testBlockIndex K φ) (testInChosenBlock K φ)) inferInstance ≤ _
   exact ((measurable_testBlockDual_eval (testInChosenBlock K φ)).comp
-    ((measurable_pi_apply (testBlockIndex K φ)).comp measurable_subtype_coe)).comap_le
+    ((measurable_pi_apply (testBlockIndex K φ)).comp measurable_subtypeVal)).comap_le
 
 /-- The configuration cylinder space is measurably equivalent to compatible block duals. -/
 noncomputable def distributionBlocksEquiv [FiniteDimensional ℝ E] (K : CompactExhaustion E) :

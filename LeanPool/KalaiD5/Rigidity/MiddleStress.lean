@@ -56,7 +56,7 @@ theorem finrank_le_natCard_rank_four_ge_add_two {P : Set E} (hP : PolytopeSet P)
   let top : Face P := ⟨P, IsFaceOf.self hP.convex⟩
   have hTtop : T ≤ top := T.isFaceOf.isExtreme.subset
   have hTne : (T : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hPne : P.Nonempty := hTne.mono T.isFaceOf.isExtreme.subset
   have htop : top.rank = Module.finrank ℝ (vectorSpan ℝ P) + 1 :=
@@ -70,7 +70,7 @@ theorem finrank_le_natCard_rank_four_ge_add_two {P : Set E} (hP : PolytopeSet P)
     change Ytop.rank + T.rank = top.rank at hrk
     omega
   have hYne : (Ytop : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_
@@ -111,7 +111,7 @@ theorem two_mul_mul_le_toricTau {P : Set E} (hP : PolytopeSet P) (hfull : FullDi
   have hdP : finrank ℝ (vectorSpan ℝ P) = 5 := by rw [hspan, finrank_top, h5]
   obtain ⟨a, ha⟩ := ApexChoice.exists_isAntipodal hP hc (by omega)
   have hne : (T : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hTP : (T : Set E) ≠ P := by
     intro h
@@ -171,7 +171,7 @@ theorem finsum_mul_eq_zero_of_toricTau_eq_zero {P : Set E} (hP : PolytopeSet P) 
   have hdP : finrank ℝ (vectorSpan ℝ P) = 5 := by rw [hspan, finrank_top, h5]
   refine finsum_eq_zero_of_forall_eq_zero fun C ↦ ?_
   have hne : (C.1 : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     have := C.2
     omega
   have hp : 3 ≤ (Set.extremePoints ℝ (C.1 : Set E)).ncard := by

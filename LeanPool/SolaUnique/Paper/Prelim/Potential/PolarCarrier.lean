@@ -63,18 +63,18 @@ theorem thm_potential.polar_carrier {n : ℕ} (Q : TopologicalSpace.Opens (Fin n
   refine concentrated_measure_finite_value_eq_zero p hp hpn ν Λ hνΛ.1
     (hνΛ.1.trans_le hνΛ.2) Q b hstr hmono u μ μd μc hsuper hμ ⟨hsplit, ?_, ?_⟩
   · intro A hAQ hA hAp
-    rw [Measure.map_apply measurable_subtype_coe hA]
+    rw [Measure.map_apply measurable_subtypeVal hA]
     have himage : (Subtype.val : Q → Fin n → ℝ) '' (Subtype.val ⁻¹' A) = A :=
       by rw [Set.image_preimage_eq_inter_range, Subtype.range_coe, Set.inter_eq_left.mpr hAQ]
-    apply hdiff _ (measurable_subtype_coe hA)
+    apply hdiff _ (measurable_subtypeVal hA)
     rwa [himage]
   · obtain ⟨N, hN, hpN, hNull⟩ := hcar
     refine ⟨Subtype.val '' N, Set.image_subset_iff.mpr (fun x _ => x.2),
-      (MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet).measurableSet_image.mpr hN, hpN, ?_⟩
+      (MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet).measurableSet_image.mpr hN, hpN, ?_⟩
     have hmA : MeasurableSet ((Q : Set (Fin n → ℝ)) \ (Subtype.val : Q → Fin n → ℝ) '' N) :=
       Q.isOpen.measurableSet.diff
-        ((MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet).measurableSet_image.mpr hN)
-    rw [Measure.map_apply (μ := μc) measurable_subtype_coe hmA]
+        ((MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet).measurableSet_image.mpr hN)
+    rw [Measure.map_apply (μ := μc) measurable_subtypeVal hmA]
     have he : (Subtype.val : Q → Fin n → ℝ) ⁻¹'
         ((Q : Set (Fin n → ℝ)) \ (Subtype.val : Q → Fin n → ℝ) '' N) = Nᶜ := by
       rw [Set.preimage_sdiff, Set.preimage_image_eq _ Subtype.val_injective]

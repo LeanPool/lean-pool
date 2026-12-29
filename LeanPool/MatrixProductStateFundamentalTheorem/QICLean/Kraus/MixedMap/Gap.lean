@@ -60,7 +60,7 @@ private lemma exists_eigenvalue_nnnorm_eq_spectralRadius [NeZero D₁] [NeZero D
   have : FiniteDimensional ℂ (V →L[ℂ] V) := Φ.toLinearEquiv.finiteDimensional
   let : CompleteSpace (V →L[ℂ] V) := FiniteDimensional.completeSpace ℂ (V →L[ℂ] V)
   obtain ⟨μ, hμ_spec, hμ_norm⟩ :=
-    @spectrum.exists_nnNorm_eq_spectralRadius_of_nonempty ℂ _ _
+    @exists_eNorm_spectrum_eq_spectralRadius_of_nonempty ℂ _ _
       (ContinuousLinearMap.toNormedRing : NormedRing (V →L[ℂ] V))
       (ContinuousLinearMap.toNormedAlgebra : NormedAlgebra ℂ (V →L[ℂ] V))
       inferInstance inferInstance (a := F')

@@ -124,7 +124,7 @@ public theorem _root_.ExoticFourSphere.Yamabe.Fredholm.dense_cutSubgroup (B
   (B.Regular ⊤)]
     (S : GaugeCondition X) :
     Dense {g : cutSubgroup B S | B.Gauge B ⊤ g.val.val} :=
-  (dense_gauge B).preimage (cutSubgroup B S).isOpen.isOpenMap_subtype_val
+  (dense_gauge B).preimage (cutSubgroup B S).isOpen.isOpenMap_subtypeVal
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
 public theorem _root_.ExoticFourSphere.Yamabe.Fredholm.cutSubgroup_congr (hS
@@ -408,7 +408,7 @@ theorem upper (hf : Equation.RegularFamily B.rotationBundle f) (hS : IsOpenGauge
   obtain ⟨c, hc⟩ := Filter.skolem.mp this
   -- Smooth compactness gives representatives converging smoothly.
   obtain ⟨c', u, hc', hw', hu, hlim⟩ := h.compact U (c := c) p.property
-    ((continuous_subtype_val.tendsto _).comp ht)
+    ((continuous_subtypeVal.tendsto _).comp ht)
     (hc.mono fun n hn => ⟨(t n).property, hn.1, hn.2.1⟩)
   refine ⟨_, mem_image_of_mem _ (mem_sobolevLocus_toConfigurationSpace hc' hw'), ?_⟩
   -- Hence convergence in the Sobolev quotient.
@@ -431,7 +431,7 @@ theorem iso_rep (hf : Equation.RegularFamily B.rotationBundle f) (h : IsolatedFa
     (Q := fun (t : s) x => x ∈ sobolevLocus (f t) B S (V t))
   intro U t x ht hx hq
   have ht' : Tendsto (fun n => (t n).val) U (𝓝 p.val) :=
-    (continuous_subtype_val.tendsto _).comp ht
+    (continuous_subtypeVal.tendsto _).comp ht
   -- Smooth convergence after a small gauge.
   have hs : B.SmoothConfig ⊤ (configuration (toConfigurationSpace B (gaugeOrder + 1) c)) :=
     (rep hc.1).symm ▸ hc.1

@@ -354,7 +354,7 @@ private theorem tsum_exp_cellGap_ne_top {K d a : ℝ} (hK : 0 < K) (hd : 0 < d) 
       dsimp [c]
       linarith only [h]
     _ = _ := by
-      rw [Real.exp_add, Real.exp_nat_mul, ENNReal.ofReal_mul (Real.exp_nonneg _),
+      rw [Real.exp_add, Real.exp_natCast_mul, ENNReal.ofReal_mul (Real.exp_nonneg _),
         ENNReal.ofReal_pow (Real.exp_nonneg _)]
       rfl
 

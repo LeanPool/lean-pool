@@ -1591,7 +1591,7 @@ theorem iso_preserves_staticIsRestricted {H : Hypermap α} {G : Hypermap β}
     simpa [Set.ncard_coe_finset] using h1
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro hempty
-    obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr hr.darts_ne_empty
+    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.mp hr.darts_ne_empty
     have hfx : f x ∈ G.darts := hbij.1 hx
     rw [hempty] at hfx; simp at hfx
   · unfold Hypermap.Planar Hypermap.numberOfNodes Hypermap.numberOfEdges Hypermap.numberOfFaces

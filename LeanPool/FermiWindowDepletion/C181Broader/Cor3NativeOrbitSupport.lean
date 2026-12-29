@@ -76,7 +76,7 @@ rather than selecting independent rotations for each direction. -/
     C(Cor3NativeSphere d, ℝ) :=
   ⟨fun y => cor3NativeBodySupport A (cor3NativeRotationEquiv d Q⁻¹ y),
     ((cor3_native_support_lipschitz A hA nA).choose_spec.continuous).comp
-      ((cor3NativeRotationEquiv d Q⁻¹).continuous.comp continuous_subtype_val)⟩
+      ((cor3NativeRotationEquiv d Q⁻¹).continuous.comp continuous_subtypeVal)⟩
 
 /-- The support family is continuous in the actual compact O(d)
 parameter in the uniform topology on unit directions. -/
@@ -87,7 +87,7 @@ theorem cor3_native_orbit_support_continuous {d : ℕ}
   have hQ : Continuous (fun p : Cor3NativeOrthogonal d × Cor3NativeSphere d => p.1⁻¹) :=
     continuous_fst.inv
   have hY : Continuous (fun p : Cor3NativeOrthogonal d × Cor3NativeSphere d =>
-      (p.2 : PhysicalSpace d)) := continuous_subtype_val.comp continuous_snd
+      (p.2 : PhysicalSpace d)) := continuous_subtypeVal.comp continuous_snd
   have hP : Continuous (fun p : Cor3NativeOrthogonal d × Cor3NativeSphere d =>
       (p.1⁻¹, (p.2 : PhysicalSpace d))) := hQ.prodMk hY
   let T : Cor3NativeOrthogonal d × PhysicalSpace d → PhysicalSpace d :=

@@ -351,7 +351,7 @@ theorem tendsto_complementary_hermite_series {u v d : ℝ} (hd : 0 < d) {x y clo
     have ht := hermite_complementary_tail_bound C hC.le N n J hn.1 hn.2.1 hmode
       (a*h n) (X n) (Y n) (mul_pos ha (hh n hn.1))
     have he : Real.exp (-(a*h n))^J = Real.exp (-a*((J : ℝ)*h n)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     rw [hermite_complementary_rank_mesh_factor C n hn.1, he] at ht

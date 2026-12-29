@@ -325,7 +325,7 @@ noncomputable abbrev suppPerms (n k : ℕ) : Finset (Perm (Fin n)) :=
 theorem support_viaFintypeEmbedding {π : Perm (Fin k)} (hπ : ∀ x, π x ≠ x)
     (f : Fin k ↪ Fin n) : (π.viaFintypeEmbedding f).support = univ.map f := by
   ext b
-  rw [Perm.mem_support, Finset.mem_map]
+  rw [Perm.mem_supportFinset_iff, Finset.mem_map]
   constructor
   · intro hb
     by_contra hne
@@ -420,7 +420,7 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     simp only at hfσ
     have hsupp : ∀ a, σ (f a) ∈ Set.range f := fun a => by
       have h1 : f a ∈ σ.support := by rw [← hfσ]; exact Finset.mem_map_of_mem f (mem_univ a)
-      have h2 : σ (f a) ∈ σ.support := Perm.apply_mem_support.2 h1
+      have h2 : σ (f a) ∈ σ.support := Perm.apply_mem_supportFinset.2 h1
       rw [← hfσ, Finset.mem_map] at h2
       obtain ⟨b, _, hb⟩ := h2
       exact ⟨b, hb⟩
@@ -436,7 +436,7 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     have hπ : ∀ a, π a = πf a := fun _ => rfl
     have hfpf : ∀ a, π a ≠ a := fun a h => by
       have h1 : f a ∈ σ.support := by rw [← hfσ]; exact Finset.mem_map_of_mem f (mem_univ a)
-      rw [Perm.mem_support] at h1
+      rw [Perm.mem_supportFinset_iff] at h1
       apply h1
       rw [← hπf, ← hπ, h]
     refine ⟨(f, π), Finset.mem_product.2 ⟨mem_univ _, Finset.mem_filter.2 ⟨mem_univ _, hfpf⟩⟩, ?_⟩
@@ -450,7 +450,7 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
         rw [← hfσ, Finset.mem_map]
         rintro ⟨a, _, rfl⟩
         exact hb ⟨a, rfl⟩
-      rw [Perm.notMem_support] at this
+      rw [Perm.notMem_supportFinset_iff] at this
       rw [this]
   · intro q _
     rfl
@@ -1063,7 +1063,7 @@ theorem one_add_sum_fpfWeight_le {y t : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) (ht : 
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num); linarith
     have hexp : (2 : ℝ) ^ m ≤ Real.exp (32 * M) := by
       rw [show (2 : ℝ) ^ m = Real.exp (m * Real.log 2) by
-        rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]]
+        rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]]
       refine Real.exp_le_exp.2 ?_
       have := mul_le_mul_of_nonneg_left hlog2 (Nat.cast_nonneg m)
       linarith
@@ -1119,7 +1119,7 @@ theorem pow_le_two_exp_pow_mul_descFactorial {k : ℕ} (hk : k ≤ N) :
       _ = 2 ^ k * (k : ℝ) ^ k := mul_pow _ _ _
       _ ≤ 2 ^ k * (Real.exp k * k.factorial) := mul_le_mul_of_nonneg_left hst (by positivity)
       _ = (2 * Real.exp 1) ^ k * k.factorial := by
-          rw [mul_pow, ← Real.exp_nat_mul, mul_one]; ring
+          rw [mul_pow, ← Real.exp_natCast_mul, mul_one]; ring
       _ ≤ (2 * Real.exp 1) ^ k * (N.descFactorial k : ℝ) :=
           mul_le_mul_of_nonneg_left hfac (by positivity)
 
@@ -1144,7 +1144,7 @@ theorem norm_spechtChar_div_le_fs (p : Nat.Partition N) {k : ℕ} (hk1 : 1 ≤ k
   have hD := half_pow_le_descFactorial h2k
   have hDpos : (0 : ℝ) < ((N : ℝ) / 2) ^ k := by positivity
   have hexp : Real.exp ((k : ℝ) * ((k : ℝ) - 1) / (2 * A)) ≤ Real.exp 1 ^ k := by
-    rw [← Real.exp_nat_mul, mul_one]
+    rw [← Real.exp_natCast_mul, mul_one]
     refine Real.exp_le_exp.2 ?_
     rw [div_le_iff₀ (by positivity)]
     have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
@@ -1227,7 +1227,7 @@ theorem norm_derangSum_le_large (p : Nat.Partition N) (E : Matrix (Fin N) (Fin N
     exact le_of_mul_le_mul_right this hsN
   -- the exponential prefactor
   have hpre : Real.exp (Real.pi * Real.sqrt (k / 6 : ℝ)) ≤ (Real.exp 1 ^ 2) ^ k := by
-    rw [← pow_mul, ← Real.exp_nat_mul, mul_one]
+    rw [← pow_mul, ← Real.exp_natCast_mul, mul_one]
     refine Real.exp_le_exp.2 ?_
     set t := Real.sqrt (k / 6 : ℝ)
     have ht0 : 0 ≤ t := Real.sqrt_nonneg _

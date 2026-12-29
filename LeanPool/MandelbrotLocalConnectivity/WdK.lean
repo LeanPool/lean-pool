@@ -408,7 +408,7 @@ theorem stp_near {b : ℕ} {i j : (𝕋).P} (hi : i ∈ Lt b) (hj : j ∈ Lt b) 
   obtain ⟨K, δ, Z, hδ, hZ, hZN, hev⟩ := local_copy (S.po i) (S.tu i) hx₀ oN kN
   have ev0 := ((𝕋).cont j).continuousAt.eventually hev
   have hcont : Continuous fun y : M => (((𝕋).τ i ((𝕋).τ j y) : M) : ℂ) :=
-      continuous_subtype_val.comp (((𝕋).cont i).comp ((𝕋).cont j))
+      continuous_subtypeVal.comp (((𝕋).cont i).comp ((𝕋).cont j))
   -- the Green function on `Z`
   have ev1 := near_green hcont hZ (y₀ := y₀) fun z hz => (hZN hz).1
   -- the petals of level two

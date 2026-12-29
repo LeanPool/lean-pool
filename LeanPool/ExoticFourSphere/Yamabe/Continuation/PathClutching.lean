@@ -87,7 +87,7 @@ private theorem clutched_trail [IsTopologicalGroup G]
   have j : Joined 1 b.val := by
     have aux (r : Set G) [ContractibleSpace r] (hone : 1 ∈ r) (hb : b.val ∈ r) :
         Joined (1 : G) b.val :=
-      (PathConnectedSpace.joined (⟨1, hone⟩ : r) ⟨b.val, hb⟩).map continuous_subtype_val
+      (PathConnectedSpace.joined (⟨1, hone⟩ : r) ⟨b.val, hb⟩).map continuous_subtypeVal
     rcases show (1 : G) ∈ u ∪ v from huv.ge (mem_univ _) with e|e
     · exact aux u e b.2.1
     · exact aux v e b.2.2

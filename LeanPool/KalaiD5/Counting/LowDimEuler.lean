@@ -112,7 +112,7 @@ theorem sum_range_neg_one_pow_natCard_rank (hX : PolytopeSet X) (hne : X.Nonempt
 /-- A set of positive finrank is nonempty. -/
 private theorem nonempty_of_finrank_eq {d : ℕ} (hd : d ≠ 0)
     (h : Module.finrank ℝ (vectorSpan ℝ X) = d) : X.Nonempty :=
-  nonempty_iff_ne_empty.2 fun h0 ↦ hd (by rw [h0, vectorSpan_empty, finrank_bot] at h; exact h.symm)
+  ne_empty_iff_nonempty.1 fun h0 ↦ hd (by rw [h0, vectorSpan_empty, finrank_bot] at h; exact h.symm)
 
 /-- **Euler's relation for three-polytopes**:
 `f_0 - f_1 + f_2 = 2`, where `f_i` is the number of faces of rank `i + 1`. -/
@@ -231,7 +231,7 @@ theorem ncard_extremePoints_eq_natCard_edges (hX : PolytopeSet X) {C : Face X}
     (Set.extremePoints ℝ (C : Set E)).ncard =
       Nat.card {K : Face X // (K : Set E) ⊆ C ∧ K.rank = 2} := by
   have hCne : (C : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(Face.rank_eq_zero_iff C).2 h0] at hC
+    ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(Face.rank_eq_zero_iff C).2 h0] at hC
   have hpoly : PolytopeSet (C : Set E) := C.isFaceOf.polytopeSet hX
   have h2 : Module.finrank ℝ (vectorSpan ℝ (C : Set E)) = 2 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one C hCne

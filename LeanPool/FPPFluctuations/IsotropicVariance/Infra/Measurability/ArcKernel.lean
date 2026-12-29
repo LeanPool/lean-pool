@@ -98,7 +98,7 @@ omit [MeasurableSpace E] [BorelSpace E] in
 lemma measurable_cumulativeLength (t : ℝ) :
     Measurable (fun γ : BVCurves E => γ.curve.cumulativeLength t) := by
   have h := ((measurable_variation (E := E)
-    (Icc (0 : ℝ) 1 ∩ Icc 0 (projIcc 0 1 zero_le_one t))).comp (measurable_subtype_coe : Measurable
+    (Icc (0 : ℝ) 1 ∩ Icc 0 (projIcc 0 1 zero_le_one t))).comp (measurable_subtypeVal : Measurable
     (fun γ : BVCurves E => γ.1))).ennreal_toReal
   simpa only [RectifiableCurve.cumulativeLength, variationOnFromTo,
     (projIcc 0 1 zero_le_one t).property.1, ↓reduceIte, curve, Function.comp_def] using h
@@ -130,7 +130,7 @@ theorem measurable_cost {Ω : Type*} [MeasurableSpace Ω]
     apply hρ.comp
     apply Measurable.prodMk (by fun_prop)
     exact continuous_eval.measurable.comp
-      ((measurable_subtype_coe.comp (measurable_fst.comp measurable_fst)).prodMk
+      ((measurable_subtypeVal.comp (measurable_fst.comp measurable_fst)).prodMk
         ((continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := zero_le_one)).measurable.comp
         measurable_snd))
   exact measurable_lintegral_pointwiseFinite κ (fun p =>

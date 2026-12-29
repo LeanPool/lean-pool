@@ -89,7 +89,7 @@ theorem forall_mem_nhds_infty_dense_iff :
   constructor
   · intro h K hKc hK
     by_contra hne
-    obtain ⟨x, hx⟩ := (nonempty_iff_ne_empty.symm).1 hne
+    obtain ⟨x, hx⟩ := (ne_empty_iff_nonempty).1 hne
     have hW : ((↑) '' Kᶜ ∪ {∞} : Set (OnePoint X)) ∈ 𝓝 ∞ :=
       hasBasis_nhds_infty.mem_of_mem ⟨hKc, hK⟩
     obtain ⟨z, ⟨y, hy, rfl⟩, hzW⟩ := (h _ hW).inter_open_nonempty ((↑) '' interior K)

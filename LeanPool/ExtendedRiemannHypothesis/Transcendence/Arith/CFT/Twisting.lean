@@ -34,7 +34,7 @@ variable {m : ℕ} (φ : (ZMod m)ˣ →* qbar)
 /-- A cyclotomic character. -/
 def cycChar : GalChar K where
   toMonoidHom := φ.comp ((modCyc m).comp (GK K).subtype)
-  isOpen_ker := ((isLocallyConstant_modCyc m) {x | φ x = 1}).preimage continuous_subtype_val
+  isOpen_ker := ((isLocallyConstant_modCyc m) {x | φ x = 1}).preimage continuous_subtypeVal
 
 @[simp] lemma cycChar_apply (g : GK K) : cycChar K φ g = φ (modCyc m g) := rfl
 

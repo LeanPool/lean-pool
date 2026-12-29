@@ -376,7 +376,7 @@ private theorem vmain_make_channel_change :
     exact ENNReal.ofReal_le_ofReal (Real.one_le_exp (by positivity))
   have hbndC : bnd ^ (2 * K) ≤ ENNReal.ofReal C := by
     dsimp only [bnd]
-    rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul, ← mul_assoc]
+    rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul, ← mul_assoc]
     exact ENNReal.ofReal_le_ofReal (le_max_right _ _)
   have hdensity (a) (ha : a ∈ Cand) : density a ≤ bnd := by
     rw [show density a = (P (Strength a))⁻¹ from ite_eq_left ha]
@@ -402,7 +402,7 @@ private theorem vmain_make_channel_change :
       hbnd (fun a ha => hdensity a ((enum j).2.1 ha)) hbndC
   choose T hT using hmember
   have hcard : (N : ℝ) ≤ C := by
-    have hn' := hN.trans (pow_le_pow_right' (by decide : 1 ≤ (2 : ℕ)) hCand)
+    have hn' := hN.trans (pow_le_pow_right (by decide : 1 ≤ (2 : ℕ)) hCand)
     exact (by exact_mod_cast hn' : (N : ℝ) ≤ (2 ^ M : ℕ)).trans
       ((le_max_left _ (4 * B₁ * K)).trans (le_max_left _ _))
   refine ⟨N, V, T, hcard, fun j => hboxRegion (enum j).2.1, fun j => (hT j).1,

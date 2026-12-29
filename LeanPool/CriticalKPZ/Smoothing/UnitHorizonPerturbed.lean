@@ -158,7 +158,7 @@ private theorem exp_short_clock_increment_le (β Cσ Cexp : ℝ) (M s : ℕ)
     apply pow_le_pow_left₀ (by linarith [hσnonneg])
     linarith
   have hexpNat : Real.exp ((s : ℝ) * β ^ 2) = (Real.exp (β ^ 2)) ^ s := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
   have hβexp : Real.exp (β ^ 2) = 1 + Polymer.sigmaSq β := by
     linarith [hβspec]
   have hpow : (1 + Polymer.sigmaSq β) ^ s ≤ (1 + Polymer.sigmaSq β) ^ 6 :=

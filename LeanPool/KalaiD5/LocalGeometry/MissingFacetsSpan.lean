@@ -288,7 +288,7 @@ theorem depCoord_ne_zero_of_facet (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : 
   have hdim := finrank_depDir_add e hF h0
   rw [vectorSpan_depBody hp hpos] at hL
   obtain ⟨z, hz⟩ : (L : Set (ι → ℝ)).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hemp
     have := (Face.rank_eq_zero_iff L).2 hemp
     omega

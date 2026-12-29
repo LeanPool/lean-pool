@@ -7584,7 +7584,7 @@ theorem jointEigenComponent_mem_of_invariant_sum
           · simp only [hz, Finset.notMem_empty] at hc
           · exact hz
         simpa only [hsingleton, Finset.sum_singleton] using husum
-      · obtain ⟨d, hdErase⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+      · obtain ⟨d, hdErase⟩ := Finset.ne_empty_iff_nonempty.mp hempty
         have hdc : d ≠ c := (Finset.mem_erase.mp hdErase).1
         have hd : d ∈ U := (Finset.mem_erase.mp hdErase).2
         obtain ⟨i, hi⟩ := huseparated c hc d hd (Ne.symm hdc)

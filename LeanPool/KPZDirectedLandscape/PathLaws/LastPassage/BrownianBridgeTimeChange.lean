@@ -26,8 +26,8 @@ noncomputable def bridgeMotionTime {T : ℝ} (hT : 0 < T) : C(ℝ≥0, Set.Icc (
     rw [div_le_iff₀ hd]
     nlinarith [r.coe_nonneg]⟩, by
     apply Continuous.subtype_mk
-    exact (continuous_const.mul continuous_subtype_val).div
-      (continuous_const.add continuous_subtype_val) (by
+    exact (continuous_const.mul continuous_subtypeVal).div
+      (continuous_const.add continuous_subtypeVal) (by
         intro r
         exact (add_pos_of_pos_of_nonneg zero_lt_one r.property).ne')⟩
 
@@ -35,7 +35,7 @@ noncomputable def bridgeMotionTime {T : ℝ} (hT : 0 < T) : C(ℝ≥0, Set.Icc (
 noncomputable def bridgeToMotion {T : ℝ} (hT : 0 < T)
     (p : C(Set.Icc (0 : ℝ) T, ℝ)) : C(ℝ≥0, ℝ) :=
   ⟨fun r => (1 + r) / Real.sqrt T * p (bridgeMotionTime hT r), by
-    exact ((continuous_const.add continuous_subtype_val).div_const _).mul
+    exact ((continuous_const.add continuous_subtypeVal).div_const _).mul
       (p.continuous.comp (bridgeMotionTime hT).continuous)⟩
 
 /-- The DOV §2 bridge-to-motion map is continuous for compact-open topology. -/
@@ -45,7 +45,7 @@ theorem continuous_bridgeToMotion {T : ℝ} (hT : 0 < T) :
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun q : C(Set.Icc (0 : ℝ) T, ℝ) × ℝ≥0 =>
     (1 + q.2) / Real.sqrt T * q.1 (bridgeMotionTime hT q.2))
-  exact (((continuous_const.add continuous_snd.subtype_val).div_const _).mul
+  exact (((continuous_const.add continuous_snd.subtypeVal).div_const _).mul
     (Continuous.eval continuous_fst ((bridgeMotionTime hT).continuous.comp continuous_snd)))
 
 /-- Common positive scaling preserves and reflects strict order at corresponding

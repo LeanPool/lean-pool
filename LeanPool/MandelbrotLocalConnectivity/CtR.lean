@@ -144,7 +144,7 @@ lemma exhaust {V : Set ℂ} (hV : IsOpen V) :
   let E : CompactExhaustion V := default
   refine
     ⟨fun m => Subtype.val '' E m, fun m =>
-      ⟨(E.isCompact m).image continuous_subtype_val, by rintro _ ⟨z, -, rfl⟩; exact z.2⟩,
+      ⟨(E.isCompact m).image continuous_subtypeVal, by rintro _ ⟨z, -, rfl⟩; exact z.2⟩,
       fun B hB hBc => ?_⟩
   have h1 : IsCompact (Subtype.val ⁻¹' B : Set V) := by
     rw [Subtype.isCompact_iff, Subtype.image_preimage_coe, inter_eq_right.2 hB]; exact hBc

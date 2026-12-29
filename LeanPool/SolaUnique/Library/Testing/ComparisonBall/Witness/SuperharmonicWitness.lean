@@ -136,7 +136,7 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
     rw [hId, hvi, hμp]
     obtain ⟨C, hC⟩ := hφ.continuous.bounded_above_of_compact_support hc
     have hφi : Integrable (fun y : ↥(Problem.dirichlet.carrier Ω) => φ y) μ :=
-      (memLp_top_of_bound (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable C
+      (memLp_top_of_bound (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable C
         (Eventually.of_forall fun y => by simpa only [Function.comp_apply] using hC y.1)).integrable
         le_top
     exact (add_comm _ _).trans (integral_add_compl hE hφi)
@@ -329,7 +329,7 @@ theorem KB2_wolff_far {p : ℝ} (hp : 1 < p) {x₀ : Fin n → ℝ} {R ρ : ℝ}
     {x : Fin n → ℝ} {r s : ℝ} (hrs : r + R ≤ s) (hx : s ≤ len (x - x₀)) :
     wolff p hp (μ.map Subtype.val) x r = 0 := by
   refine KB2_wolff_eq_zero hp ?_
-  rw [Measure.map_apply measurable_subtype_coe
+  rw [Measure.map_apply measurable_subtypeVal
     (show MeasurableSet {y : Fin n → ℝ | len (y - x) < r} from
       (euclidBall x r).isOpen.measurableSet)]
   refine measure_mono_null (t := (μ.support)ᶜ)

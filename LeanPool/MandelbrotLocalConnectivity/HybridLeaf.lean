@@ -851,7 +851,7 @@ lemma exists_sqrt' {q : ℂ → ℂ} (hq : DifferentiableOn ℂ q (ball 0 1))
       ((((hl z hz).div_const 2).cexp.const_mul _).differentiableAt).differentiableWithinAt
   · have e1 : ((q 0 * Complex.exp (-l 0)) ^ (1 / 2 : ℂ)) ^ 2 = q 0 * Complex.exp (-l 0) :=
       by simp
-    rw [mul_pow, e1, ← hcon z hz, ← Complex.exp_nat_mul, mul_assoc, ← Complex.exp_add]
+    rw [mul_pow, e1, ← hcon z hz, ← Complex.exp_natCast_mul, mul_assoc, ← Complex.exp_add]
     have : -l z + ((2 : ℕ) : ℂ) * (l z / 2) = 0 := by push_cast; ring
     rw [this, Complex.exp_zero, mul_one]
 

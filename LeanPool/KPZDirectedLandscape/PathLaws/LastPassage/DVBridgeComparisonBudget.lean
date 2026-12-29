@@ -19,7 +19,7 @@ namespace PathLaws.LastPassage
 
 private theorem exp_nat_mul_log {j : ℕ} {x : ℝ} (hx : 0 < x) :
     Real.exp ((j : ℝ) * Real.log x) = x ^ j := by
-  rw [Real.exp_nat_mul, Real.exp_log hx]
+  rw [Real.exp_natCast_mul, Real.exp_log hx]
 
 /-- Exponentiating the logarithmic component estimate in Dauvergne–Virág
 (47), using positivity of the three factors, gives its literal per-cell bound.

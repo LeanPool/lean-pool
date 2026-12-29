@@ -91,7 +91,7 @@ theorem lift_unique {X : Type*} [TopologicalSpace X] {c : ℂ} {S : Set X}
       obtain ⟨k, h1, h2⟩ := h x x.2
       obtain ⟨U, hU, hi⟩ := inj_near h1
       have h3 : ∀ᶠ y : S in 𝓝 x, (f c)^[k] (p y) = (f c)^[k] (q y) := by
-        rw [nhdsWithin_eq_map_subtype_coe x.2] at h2; exact h2
+        rw [nhdsWithin_eq_map_subtypeVal x.2] at h2; exact h2
       have hU' : U ∈ 𝓝 (q x) := hx ▸ hU
       filter_upwards [h3, hp'.continuousAt.preimage_mem_nhds hU,
         hq'.continuousAt.preimage_mem_nhds hU'] with y a1 a2 a3 using hi a2 a3 a1

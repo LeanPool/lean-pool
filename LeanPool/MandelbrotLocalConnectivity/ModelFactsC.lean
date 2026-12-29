@@ -362,7 +362,7 @@ theorem fill_conn (hJc : IsPreconnected (frontier (fill a))) : IsPreconnected (f
   · intro
     have h1 : interior (fill a) = ∅ := by
       by_contra hne
-      obtain ⟨w, hw⟩ := nonempty_iff_ne_empty.2 hne
+      obtain ⟨w, hw⟩ := ne_empty_iff_nonempty.1 hne
       obtain ⟨v, -, hv⟩ :=
         cl_meets (V := connectedComponentIn (interior (fill a)) w) ⟨w, hw, rfl⟩
       rw [h] at hv; exact hv

@@ -32,7 +32,7 @@ theorem rescaledMelonSubwindowObserve_comap_mono {N : ℕ}
     rcases t.2.1 with h | h
     · exact Or.inl (h.trans hl)
     · exact Or.inr (hr.trans h)), t.2.2⟩
-  have hf : Continuous f := continuous_subtype_val.subtype_mk _
+  have hf : Continuous f := continuous_subtypeVal.subtype_mk _
   let F : RescaledMelonSubwindowObservation I A B L R →
       RescaledMelonSubwindowObservation I A B l r := fun o =>
     (fun i => (o.1 i).comp ⟨f, hf⟩, o.2)

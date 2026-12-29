@@ -39,7 +39,7 @@ theorem brownianChamberEntranceMeasure_map (n : ℕ) (t : ℝ≥0) :
             (y j - y i) / ((t : ℝ) * ((j : ℝ) - (i : ℝ))))))).restrict
               {y | StrictMono y} := by
   -- Mapping the subtype comap restricts the ambient density to the chamber.
-  exact map_comap_subtype_coe (measurableSet_brownian_chamber n) _
+  exact map_comap_subtypeVal (measurableSet_brownian_chamber n) _
 
 /-- The Gaussian entrance measure has unit mass, by
     `gaussian_chamber_entrance_l1`. -/
@@ -49,7 +49,7 @@ theorem brownianChamberEntranceMeasure_isProbabilityMeasure (n : ℕ) (t : ℝ�
   constructor
   have hm := congrArg (fun μ : Measure (Fin n → ℝ) => μ Set.univ)
     (brownianChamberEntranceMeasure_map n t)
-  rw [Measure.map_apply measurable_subtype_coe MeasurableSet.univ,
+  rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ,
     Set.preimage_univ, Measure.restrict_apply_univ, withDensity_apply _
       (measurableSet_brownian_chamber n)] at hm
   rw [hm, ← ofReal_integral_eq_lintegral_ofReal (gaussian_chamber_entrance_l1 ht).1 ?_,
@@ -130,11 +130,11 @@ private theorem chamber_integral_density {n : ℕ} (ν : Measure (BrownianChambe
     IntegrableOn (fun y => f y * ρ y) {y | StrictMono y} ∧
     (∫ x, f x.1 ∂ν) = ∫ y in {y | StrictMono y}, f y * ρ y := by
   -- Bounded tests and the integrable density give the two integrability claims.
-  refine ⟨Integrable.of_bound (hf.comp measurable_subtype_coe).aestronglyMeasurable C
+  refine ⟨Integrable.of_bound (hf.comp measurable_subtypeVal).aestronglyMeasurable C
     (Filter.Eventually.of_forall (fun x => hbound x.1)),
     hρ.bdd_mul hf.aestronglyMeasurable (Filter.Eventually.of_forall hbound), ?_⟩
   -- Transfer the test to the ambient space and expand the restricted density.
-  rw [← integral_map measurable_subtype_coe.aemeasurable hf.aestronglyMeasurable, hmap,
+  rw [← integral_map measurable_subtypeVal.aemeasurable hf.aestronglyMeasurable, hmap,
     setIntegral_withDensity_eq_setIntegral_toReal_smul₀
       hρ.aestronglyMeasurable.aemeasurable.ennreal_ofReal
       (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)) f
@@ -164,7 +164,7 @@ theorem tendsto_brownianChamberDoobKernel_spaced_integral {n : ℕ} {t : ℝ≥0
   -- Extend the subtype test by zero outside the measurable chamber.
   let F : (Fin n → ℝ) → ℝ := Function.extend Subtype.val f (fun _ => 0)
   have hF : Measurable F :=
-    (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).measurable_extend
+    (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).measurable_extend
       hf measurable_const
   have hFeq (x : BrownianChamber n) : F x.1 = f x :=
     Subtype.val_injective.extend_apply f (fun _ => 0) x

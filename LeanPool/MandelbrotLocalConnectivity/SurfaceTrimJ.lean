@@ -489,7 +489,7 @@ lemma meas_free_b (T : Strips R U h P) {u : ℝ} (hu : 0 < u) :
       exact
         h2.comp
           (Measurable.subtype_mk (f := fun ℓ : Z.L => ((ℓ : Fin D.m × ℝ), Z.b ℓ))
-            (measurable_subtype_coe.prodMk (Z.meas_b.comp measurable_subtype_coe)) (h :=
+            (measurable_subtypeVal.prodMk (Z.meas_b.comp measurable_subtypeVal)) (h :=
             fun ℓ =>
             ⟨Z.L_sub ℓ.2, (Z.trim ℓ ℓ.2).a_pos.trans (Z.trim ℓ ℓ.2).lt,
               (Z.trim ℓ ℓ.2).b_lt⟩))

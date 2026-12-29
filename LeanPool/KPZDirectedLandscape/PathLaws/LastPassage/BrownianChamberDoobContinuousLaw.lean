@@ -28,7 +28,7 @@ def brownianChamberWindowRestrict {n : ℕ} (s t : ℝ≥0) (hst : s ≤ t)
     (X : Fin n → C(Set.Icc (0 : ℝ) (t : ℝ), ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) (s : ℝ), ℝ) :=
   fun i => (X i).comp ⟨fun u => ⟨u.1, u.2.1, u.2.2.trans (by exact_mod_cast hst)⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- Window restriction is measurable, by `ContinuousMap.measurable_iff_eval`. -/
 theorem measurable_brownianChamberWindowRestrict {n : ℕ} (s t : ℝ≥0) (hst : s ≤ t) :
@@ -207,7 +207,7 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
   let K : ℕ → Set ℝ≥0 := fun k => Set.Icc 0 (k : ℝ≥0)
   let Y : Ω → ∀ k, Fin n → C(K k, ℝ) := fun ω k i =>
     (ω.1 k i).comp ⟨fun t => ⟨(t.1 : ℝ), t.1.2, by exact_mod_cast t.2.2⟩,
-      (NNReal.continuous_coe.comp continuous_subtype_val).subtype_mk _⟩
+      (NNReal.continuous_coe.comp continuous_subtypeVal).subtype_mk _⟩
   -- Nested restrictions imply agreement on every overlap of two windows.
   have hcompat (ω : Ω) (i : Fin n) : ∀ a b (t : ℝ≥0) (ha : t ∈ K a) (hb : t ∈ K b),
       Y ω a i ⟨t, ha⟩ = Y ω b i ⟨t, hb⟩ := by
@@ -247,7 +247,7 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
       intro t
       change Measurable (fun ω : Ω => ω.1 k i ⟨(t.1 : ℝ), t.1.2, by exact_mod_cast t.2.2⟩)
       exact (ContinuousMap.measurable_eval _).comp
-        ((measurable_pi_apply i).comp ((measurable_pi_apply k).comp measurable_subtype_coe))
+        ((measurable_pi_apply i).comp ((measurable_pi_apply k).comp measurable_subtypeVal))
     have hg : Measurable (glue K hcover) := by
       convert measurable_glue K hcover hcompact using 1; exact BorelSpace.measurable_eq
     exact hg.comp hrows
@@ -261,7 +261,7 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
 `brownianChamberWindowRestrict`. -/
 def brownianChamberGlobalRestrict {n : ℕ} (T : ℝ≥0) (X : Fin n → C(ℝ≥0, ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨t.1, t.2.1⟩, continuous_subtype_val.subtype_mk _⟩
+  fun i => (X i).comp ⟨fun t => ⟨t.1, t.2.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 /-- Global restriction is measurable, by `ContinuousMap.measurable_iff_eval`. -/
 theorem measurable_brownianChamberGlobalRestrict {n : ℕ} (T : ℝ≥0) :
@@ -318,9 +318,9 @@ theorem exists_brownianChamberDoobContinuousLaw {n : ℕ} (x : BrownianChamber n
   have hEae : ∀ᵐ ω ∂μ, ω ∈ E := brownianChamberWindowLaw_compatible_ae x μ hμ
   let μE := μ.comap (Subtype.val : E → _)
   have hraw : μE.map (Subtype.val : E → _) = μ := by
-    exact (map_comap_subtype_coe hEm μ).trans (Measure.restrict_eq_self_of_ae_mem hEae)
+    exact (map_comap_subtypeVal hEm μ).trans (Measure.restrict_eq_self_of_ae_mem hEae)
   have hEprob : IsProbabilityMeasure μE :=
-    (MeasurableEmbedding.subtype_coe hEm).isProbabilityMeasure_comap
+    (MeasurableEmbedding.subtypeVal hEm).isProbabilityMeasure_comap
       (by simpa only [Subtype.range_coe] using hEae)
   -- Glue the compatible family and push its probability law forward.
   obtain ⟨H, hHm, hH⟩ := exists_brownianChamberWindowGlue (n := n)
@@ -338,7 +338,7 @@ theorem exists_brownianChamberDoobContinuousLaw {n : ℕ} (x : BrownianChamber n
       exact hH ω k i t
     rw [he]
     have he' : (fun ω : E => ω.1 k) = (fun ω => ω k) ∘ Subtype.val := rfl
-    rw [he', ← Measure.map_map (measurable_pi_apply k) measurable_subtype_coe,
+    rw [he', ← Measure.map_map (measurable_pi_apply k) measurable_subtypeVal,
       hraw, brownianChamberWindowLaw_marginal x μ hμ]
   refine ⟨P, fun T => ?_⟩
   -- Every real horizon is contained in an integer window and inherits its law.

@@ -445,7 +445,7 @@ theorem locallyArcConnectedSpace_prod_indiscrete_of_not_small
                     (mul_le_mul_of_nonneg_right s.property.2 t.property.1).trans
                       (by simpa using t.property.2)⟩
                   continuous_toFun := γ.continuous.comp
-                    ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+                    ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
                   source' := by
                     convert γ.source using 2
                     apply Subtype.ext

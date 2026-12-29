@@ -28,7 +28,7 @@ open Set Topology Filter
 namespace TopologyByExample
 
 /-- A P-space is a space in which every Gδ set is open. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class PSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Countable intersections of open sets are open. -/
   isOpen_of_isGδ : ∀ s : Set X, IsGδ s → IsOpen s

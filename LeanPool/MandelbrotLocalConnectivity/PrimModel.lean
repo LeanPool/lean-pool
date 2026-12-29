@@ -771,7 +771,7 @@ lemma modify (hV : Comp K V) {γ : ℝ → ℂ} {a b : ℝ} (hc : ContinuousOn �
     isCompact_Icc.of_isClosed_subset
       (hc.preimage_isClosed_of_isClosed isClosed_Icc isClosed_closure) inter_subset_left
   have hIne : I.Nonempty := by
-    rw [nonempty_iff_ne_empty]; rintro h; rw [h] at hsub; exact hsub subsingleton_empty
+    rw [← ne_empty_iff_nonempty]; rintro h; rw [h] at hsub; exact hsub subsingleton_empty
   obtain ⟨s, hs, hs'⟩ := hIc.exists_isLeast hIne
   obtain ⟨t, ht, ht'⟩ := hIc.exists_isGreatest hIne
   have hst : s < t :=
@@ -1279,7 +1279,7 @@ theorem lemma_A_2a' (hx : x ∈ K) (hz : z ∈ K) (hw : w ∈ seg K φ x z) (hwJ
   have := H.lc
   set F : Set K := Subtype.val ⁻¹' ({ w }ᶜ : Set ℂ) with hF
   set C := connectedComponentIn F ⟨x, hx⟩ with hC
-  have hFo : IsOpen F := isOpen_compl_singleton.preimage continuous_subtype_val
+  have hFo : IsOpen F := isOpen_compl_singleton.preimage continuous_subtypeVal
   have hCo : IsOpen C := hFo.connectedComponentIn
   obtain ⟨O, hO, hOC⟩ := isOpen_induced_iff.1 hCo
   have e : K ∩ O = Subtype.val '' C := by rw [← hOC, Subtype.image_preimage_coe]
@@ -1297,7 +1297,7 @@ theorem lemma_A_2a' (hx : x ∈ K) (hz : z ∈ K) (hw : w ∈ seg K φ x z) (hwJ
     have hzD : (⟨z, hz⟩ : K) ∈ (Subtype.val ⁻¹' D : Set K) := hmem
     exact h1.subset_connectedComponentIn hxD (fun u hu => (hDK hu).2) hzD
   have hpre : IsPreconnected (K ∩ O) := by
-    rw [e]; exact isPreconnected_connectedComponentIn.image _ continuous_subtype_val.continuousOn
+    rw [e]; exact isPreconnected_connectedComponentIn.image _ continuous_subtypeVal.continuousOn
   have hxO : x ∈ K ∩ O := by
     rw [e]
     exact ⟨⟨x, hx⟩, mem_connectedComponentIn (show (⟨x, hx⟩ : K) ∈ F from hwx.symm), rfl⟩
@@ -3350,7 +3350,7 @@ theorem smallCopy [T.Quarter] {𝒦 : List T.P → M → Set ℂ} (S : SmallJuli
   refine
     ⟨T.one_le_wordPeriod _, by rintro _ ⟨x, -, rfl⟩; exact x.2,
       ⟨⟨_, ⟨_, ⟨⟨0, zero_mem_M⟩, rfl⟩, rfl⟩⟩,
-        (isPreconnected_range (hcont _)).image _ continuous_subtype_val.continuousOn⟩,
+        (isPreconnected_range (hcont _)).image _ continuous_subtypeVal.continuousOn⟩,
       ⟨_, ⟨⟨0, zero_mem_M⟩, rfl⟩, rfl⟩, h0, key fun y => ?_, key fun y => ?_,
       key fun y => ?_, key fun y => ?_, key fun y => ?_, key fun y => ?_⟩
   all_goals rw [Kof_eq]

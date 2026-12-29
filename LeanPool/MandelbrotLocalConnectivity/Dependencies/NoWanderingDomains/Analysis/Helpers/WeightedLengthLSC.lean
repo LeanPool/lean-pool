@@ -66,7 +66,7 @@ theorem exists_subseq_tendstoUniformlyOn_of_lipschitzWith {γ : ℕ → ℝ → 
   -- Lift the curves (restricted to the compact `[0,1]`) to bounded continuous functions.
   set F : ℕ → BoundedContinuousFunction (↥I) ℂ :=
     fun n => BoundedContinuousFunction.mkOfCompact
-      ⟨fun x => γ n x.1, ((hlip n).continuous.comp continuous_subtype_val)⟩ with hFdef
+      ⟨fun x => γ n x.1, ((hlip n).continuous.comp continuous_subtypeVal)⟩ with hFdef
   set A : Set (BoundedContinuousFunction (↥I) ℂ) := Set.range F with hAdef
   have hFmem : ∀ (f : BoundedContinuousFunction (↥I) ℂ) (x : ↥I),
       f ∈ A → f x ∈ Metric.closedBall (0 : ℂ) R := by

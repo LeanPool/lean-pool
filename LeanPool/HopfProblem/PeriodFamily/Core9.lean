@@ -551,8 +551,8 @@ private theorem PeriodFamily.Boundary.ThirdRelation.inducedH1_add_of_zero {X G :
   let pg : Path (0 : G) 0 := (p.map g.continuous).cast hg.symm hg.symm
   have h :
     p.map (f + g).continuous =
-      (pf.add pg).cast (by simp only [ContinuousMap.add_apply, hf, hg])
-        (by simp only [ContinuousMap.add_apply, hf, hg]) := by
+      (pf.add pg).cast (by simp only [add_apply, hf, hg])
+        (by simp only [add_apply, hf, hg]) := by
     ext t
     rfl
   simp only [LinearMap.add_apply, FirstHurewicz.inducedHomology_loopHomologyClass]

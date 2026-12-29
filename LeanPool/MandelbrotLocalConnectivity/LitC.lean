@@ -168,7 +168,7 @@ lemma finite_period (F : SizeFacts T) {p : ℕ} (hp : 1 ≤ p) :
     exact disjoint_left.1 (T.disj i j hne) ⟨_, rfl⟩ ⟨_, (Subtype.val_injective e).symm⟩
 
 lemma continuous_conjM : Continuous conjM :=
-  (Complex.continuous_conj.comp continuous_subtype_val).subtype_mk _
+  (Complex.continuous_conj.comp continuous_subtypeVal).subtype_mk _
 
 lemma quarter_mem_closure (T : TuningData) :
     (⟨1 / 4, quarter_mem_M⟩ : M) ∈ closure {x : M | (x : ℂ) ≠ 1 / 4} :=

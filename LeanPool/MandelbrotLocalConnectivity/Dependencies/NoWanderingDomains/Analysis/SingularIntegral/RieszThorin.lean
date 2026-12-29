@@ -1683,7 +1683,7 @@ lemma core
     have hεmono : ∀ k, N ≤ k → ε k ≤ (2 : ℝ≥0∞)⁻¹ ^ (N + 1) := by
       intro k hk
       rw [hε]
-      exact pow_le_pow_right_of_le_one' (by simp) (by omega)
+      exact pow_le_pow_right_of_le_one (by simp) (by omega)
     have hsum_le : ε n + ε m ≤ (2 : ℝ≥0∞)⁻¹ ^ N := by
       calc ε n + ε m ≤ (2 : ℝ≥0∞)⁻¹ ^ (N + 1) + (2 : ℝ≥0∞)⁻¹ ^ (N + 1) :=
             add_le_add (hεmono n hn) (hεmono m hm)

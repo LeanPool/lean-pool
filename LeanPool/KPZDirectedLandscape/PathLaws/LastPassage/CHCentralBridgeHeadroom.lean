@@ -112,7 +112,7 @@ private theorem midpoint_tube_pointwise {T : NNReal} (hT : (0 : ℝ) < T)
     have he : (prefixPath hst.le p - brownianBridgePath hs x ((x+y)/2+K*T)
         (ContinuousMap.const NNReal 0)) u =
         p t - (x + (t : ℝ) / T * (y-x) + 2*K*min (t : ℝ) ((T : ℝ)-t)) := by
-      simp only [ContinuousMap.sub_apply, prefixPath, brownianBridgePath,
+      simp only [sub_apply, prefixPath, brownianBridgePath,
         ContinuousMap.coe_mk, ContinuousMap.const, sub_zero, mul_zero]
       rw [min_eq_left (by rw [hsval] at ht; linarith)]
       dsimp [u]
@@ -129,7 +129,7 @@ private theorem midpoint_tube_pointwise {T : NNReal} (hT : (0 : ℝ) < T)
     have he : (bridgeSuffix (c := s) p - brownianBridgePath (s := (s : ℝ)) (t := (T : ℝ)) hst
         ((x+y)/2+K*T) y (ContinuousMap.const NNReal 0)) u =
         p t - (x + (t : ℝ) / T * (y-x) + 2*K*min (t : ℝ) ((T : ℝ)-t)) := by
-      simp only [ContinuousMap.sub_apply, bridgeSuffix, brownianBridgePath,
+      simp only [sub_apply, bridgeSuffix, brownianBridgePath,
         ContinuousMap.coe_mk, ContinuousMap.const, sub_zero, mul_zero]
       rw [min_eq_right (by rw [hsval] at ht'; linarith)]
       dsimp [u]

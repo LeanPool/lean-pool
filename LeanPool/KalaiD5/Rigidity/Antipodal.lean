@@ -204,7 +204,8 @@ theorem equilibriumMap_weightNeg (hB : IsAntipodal B) (ω : B →₀ ℝ) :
     equilibriumMap B (hB.weightNeg ω) = loadNeg (equilibriumMap B ω) := by
   have h : equilibriumMap B ∘ₗ hB.weightNeg = loadNeg ∘ₗ equilibriumMap B := by
     refine Finsupp.lhom_ext fun e r => ?_
-    simp only [LinearMap.comp_apply, weightNeg, LinearEquiv.coe_coe, Finsupp.domLCongr_single,
+    simp only [LinearMap.comp_apply, weightNeg, LinearEquiv.coe_toLinearMap,
+        Finsupp.domLCongr_single,
       equilibriumMap, Finsupp.linearCombination_single, coe_barNeg, barRow_map_neg, map_smul]
   exact LinearMap.congr_fun h ω
 

@@ -47,7 +47,7 @@ theorem jet_factorial (n : ℕ) (hs : 0 < s) (j : s ≤ t) (v : Lp ℝ 2 μ) :
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
   have H := (div_le_iff₀ (by positivity : 0 < (n.factorial:ℝ))).mp
     (Real.pow_div_factorial_le_exp n (by positivity) n)
-  rw [show exp (n:ℝ) = exp 1 ^ n by rw [← Real.exp_nat_mul,mul_one]] at H
+  rw [show exp (n:ℝ) = exp 1 ^ n by rw [← Real.exp_natCast_mul,mul_one]] at H
   rw [show 1/r = (2/s)*n by unfold r;field_simp,mul_pow]
   refine (mul_le_mul_of_nonneg_left H (by positivity : 0 ≤ (2/s)^n)).trans_eq ?_
   rw [← mul_assoc,← mul_pow,div_mul_eq_mul_div]

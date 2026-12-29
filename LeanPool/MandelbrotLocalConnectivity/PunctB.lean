@@ -119,7 +119,7 @@ lemma gen_punct {C : Set ℂ} (hC : Convex ℝ C) (hO : IsOpen C) {a : ℂ} (ha 
       refine Continuous.subtype_mk ?_ _;
       exact
         continuous_const.add
-          (continuous_const.mul (continuous_subtype_val.comp e.continuous))⟩
+          (continuous_const.mul (continuous_subtypeVal.comp e.continuous))⟩
   let g : C(↥(C \ { a }), AddCircle (1 : ℝ)) :=
     ⟨fun x => e.symm (w x), e.symm.continuous.comp hwc⟩
   have hfg : ∀ x, (f (g x) : ℂ) = a + δ * (((x : ℂ) - a) / ‖(x : ℂ) - a‖) := fun x => by
@@ -147,7 +147,7 @@ lemma gen_punct {C : Set ℂ} (hC : Convex ℝ C) (hO : IsOpen C) {a : ℂ} (ha 
   refine gen_htpy f g ⟨⟨fun p => ⟨_, hin p.1 p.2⟩, ?_⟩, fun x => ?_, fun x => ?_⟩ gen_circle
   · refine Continuous.subtype_mk ?_ _
     have h1 : Continuous fun p : I × ↥(C \ { a }) => (f (g p.2) : ℂ) :=
-      continuous_subtype_val.comp ((f.continuous.comp g.continuous).comp continuous_snd)
+      continuous_subtypeVal.comp ((f.continuous.comp g.continuous).comp continuous_snd)
     fun_prop
   · exact Subtype.ext (by simp)
   · exact Subtype.ext (by simp)

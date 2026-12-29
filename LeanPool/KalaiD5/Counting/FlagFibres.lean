@@ -106,7 +106,7 @@ private theorem rank_self_of_finrank_eq (hX : PolytopeSet X) {k : ℕ}
     (hd : Module.finrank ℝ (vectorSpan ℝ X) = k + 2) :
     (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = k + 3 := by
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega

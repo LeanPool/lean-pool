@@ -590,7 +590,8 @@ theorem exists_curve (hc : G.Cons 1 a b) {g : ℂ → ℂ} (hg : G.IsCap a b g) 
     rw [h1]; exact hg.cont.comp_continuous (by fun_prop) fun t => mem_closedBall_zero_iff.2 (hpn
         t).le
   have hexp : ∀ t : ℝ, e t ^ 2 ^ l = -ζ * ex (2 ^ l * t) := fun t => by
-    simp only [he]; rw [mul_pow, hu₀, ex, ex, ← Complex.exp_nat_mul]; push_cast; congr 2; ring_nf
+    simp only [he]; rw [mul_pow, hu₀, ex, ex,
+        ← Complex.exp_natCast_mul]; push_cast; congr 2; ring_nf
   have hFα : ∀ t, F t = G.β 1 1 ↔ ex (2 ^ l * t) = -1 := fun t => by
     rw [hFe, ← hζα]
     constructor

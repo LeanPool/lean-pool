@@ -201,8 +201,8 @@ private lemma connect_rectangle_aemeasurable (X : Setting.{u} 1) {M b k : ℝ}
     (fun ω => ?_) (fun ω => ?_) (fun z => ?_)
   · have hl : Continuous (Pt.lon : Pt 1 → ℝ) :=
       WithLp.continuous_fst 2 ℝ (EuclideanSpace ℝ (Fin 1))
-    exact (((continuous_passTime hM ω).comp (continuous_const.prodMk continuous_subtype_val)).sub
-      (hl.comp continuous_subtype_val)).sub continuous_const
+    exact (((continuous_passTime hM ω).comp (continuous_const.prodMk continuous_subtypeVal)).sub
+      (hl.comp continuous_subtypeVal)).sub continuous_const
   · refine ⟨b - k, ?_⟩
     rintro _ ⟨z, rfl⟩
     exact sub_le_sub_right (hdet ω z) k

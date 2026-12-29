@@ -150,7 +150,7 @@ lemma cov_lift {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {A B : Set
   refine
     ⟨fun y => if h : y ∈ D then L ⟨y, h⟩ else 0, ?_, fun y hy => ?_, fun y hy => ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    exact (continuous_subtype_val.comp L.continuous).congr fun y => (e y y.2).symm
+    exact (continuous_subtypeVal.comp L.continuous).congr fun y => (e y y.2).symm
   · simp only [e y hy]; exact (L ⟨y, hy⟩).2
   · simp only [e y hy]; exact h2 ⟨y, hy⟩
   · simp only [e y₀ hy]; rw [h1]

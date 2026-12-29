@@ -153,7 +153,7 @@ private theorem amp_exp_chain_of_steps {Ω : Type*} [MeasurableSpace Ω] {P : Me
   let E := ENNReal.ofReal (Real.exp (η * (1 + K)))
   let H := ENNReal.ofReal (Real.exp (η * (1 + K)) * G)
   have hE : E ^ n = ENNReal.ofReal (Real.exp (η * ((n : ℝ) * (1 + K)))) := by
-    rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
+    rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_natCast_mul]
     congr 2
     ring
   have hpt : ∀ᵐ ω ∂P, ENNReal.ofReal (Real.exp (η * |Y ω| / Q)) ≤
@@ -205,7 +205,7 @@ private theorem amp_exp_chain_of_steps {Ω : Type*} [MeasurableSpace Ω] {P : Me
       refine add_le_add (hR _ _) ((mul_le_mul_right hsum _).trans_eq ?_)
       rw [mul_pow, ← mul_assoc, ← mul_pow, hH, mul_comm]
     _ ≤ (4 * H) ^ n := by
-      have h := pow_le_pow_left' (show (2 : ℝ≥0∞) ≤ 2 * H by
+      have h := pow_le_pow_left (show (2 : ℝ≥0∞) ≤ 2 * H by
         simpa only [mul_one] using mul_le_mul_right hH1 2) n
       have h₂ : (2 : ℝ≥0∞) ≤ 2 ^ n := by
         simpa only [pow_one] using pow_le_pow_right₀ (show (1 : ℝ≥0∞) ≤ 2 by norm_num) hn

@@ -114,8 +114,8 @@ private theorem exists_reference_bump_measure
   let ρS : Measure S := ρΩ.comap Subtype.val
   have hρ (E : Set S) (hE : MeasurableSet E) :
       ρS E = ∫⁻ x in (Subtype.val '' E) ∩ (Ω : Set X), ENNReal.ofReal (η x) := by
-    have himg := (MeasurableEmbedding.subtype_coe hS).measurableSet_image' hE
-    rw [MeasurableEmbedding.comap_apply (MeasurableEmbedding.subtype_coe hS), withDensity_apply
+    have himg := (MeasurableEmbedding.subtypeVal hS).measurableSet_image' hE
+    rw [MeasurableEmbedding.comap_apply (MeasurableEmbedding.subtypeVal hS), withDensity_apply
         _ himg]
     rw [Measure.restrict_restrict himg]
     simp only [hdval]
@@ -131,7 +131,7 @@ private theorem exists_reference_bump_measure
   · intro E hE
     rw [Measure.toSignedMeasure_apply_measurable hE, Measure.real, hρ E hE]
   · intro f hf
-    have hfc : Continuous fun x : S => f (x : X) := hf.comp continuous_subtype_val
+    have hfc : Continuous fun x : S => f (x : X) := hf.comp continuous_subtypeVal
     have hSc : IsCompact S := hb.isCompact_closure
     let : CompactSpace S := isCompact_iff_compactSpace.1 hSc
     constructor

@@ -114,9 +114,9 @@ theorem continuous_band : Continuous fun z : I × I => P.band j i z.1 z.2 := by
   rw [← continuousOn_univ,← cover]
   apply ContinuousOn.union_of_isClosed _ _ cs ct
   · exact continuousOn_iff_continuous_domRestrict.mpr (Tile.continuous_tile _ _
-      (hc.comp continuous_subtype_val) (fun z : S => P.band_first j i _ _ (.inr z.2)))
+      (hc.comp continuous_subtypeVal) (fun z : S => P.band_first j i _ _ (.inr z.2)))
   · exact continuousOn_iff_continuous_domRestrict.mpr (Tile.continuous_tile _ _
-      (hc.comp continuous_subtype_val) (fun z : T => P.band_second j i _ _ ⟨e,z.2⟩))
+      (hc.comp continuous_subtypeVal) (fun z : T => P.band_second j i _ _ ⟨e,z.2⟩))
 
 end CapPlan
 end WhiteheadDirect

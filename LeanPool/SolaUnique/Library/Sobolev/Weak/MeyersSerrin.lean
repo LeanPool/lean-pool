@@ -166,7 +166,7 @@ theorem W2_exists_exhaustion (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
   · rintro _ ⟨y, -, rfl⟩
     exact y.property
   · have hopen : IsOpen (Subtype.val '' interior (C (m + 1)) : Set (Fin n → ℝ)) :=
-      Ω.isOpen.isOpenMap_subtype_val _ isOpen_interior
+      Ω.isOpen.isOpenMap_subtypeVal _ isOpen_interior
     rintro _ ⟨y, hy, rfl⟩
     exact interior_maximal (image_mono interior_subset) hopen
       ⟨y, C.subset_interior_succ m hy, rfl⟩

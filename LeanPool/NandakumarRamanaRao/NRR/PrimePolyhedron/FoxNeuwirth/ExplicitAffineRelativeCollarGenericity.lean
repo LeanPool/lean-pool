@@ -595,7 +595,7 @@ theorem exists_positive_localAffineCoordinateNormMargin
       intro r
       exact continuous_finsetSum _ fun i _ => by
         have hw : Continuous (fun w : StandardSimplex p => (w : Fin (p + 1) → Real) i) :=
-          (continuous_apply i).comp continuous_subtype_val
+          (continuous_apply i).comp continuous_subtypeVal
         have hc : Continuous (fun _ : StandardSimplex p =>
             (localVertexMap hp C a q).value i r) := continuous_const
         exact hw.mul hc
@@ -604,7 +604,7 @@ theorem exists_positive_localAffineCoordinateNormMargin
         StandardSimplex.ofDelta
       have hf : Continuous f := by
         rw [continuous_induced_rng]
-        exact continuous_subtype_val
+        exact continuous_subtypeVal
       have hrange : Set.range f = Set.univ := by
         ext w
         constructor

@@ -148,13 +148,13 @@ theorem lppValue_add_le : ∀ (n : ℕ) (f φ : ℕ → C(ℝ, ℝ)), LppBdd n f
       have h3 : (⇑(φ (n + 1)) - ⇑(φ 0)) y ≤ (⇑(φ (n + 1)) - ⇑(φ 0)) x :=
         hφ 0 (n + 1) (by omega) le_rfl hyx
       simp only [Pi.sub_apply] at h3
-      simp only [Pi.add_apply, ContinuousMap.add_apply] at h1 ⊢
+      simp only [Pi.add_apply, add_apply] at h1 ⊢
       linarith
     refine ⟨(lppBdd_succ_iff n (f + φ)).2
       ⟨hb', fun x => ⟨_, by rintro _ ⟨y, rfl⟩; exact hterm x y y.2⟩⟩, fun x => ?_⟩
     rw [lppValue_succ_apply, lppValue_succ_apply]
     have hsup := ciSup_le fun y : Iic x => hterm x y y.2
-    simp only [Pi.add_apply, ContinuousMap.add_apply] at hsup ⊢
+    simp only [Pi.add_apply, add_apply] at hsup ⊢
     linarith
 
 /-- **Decoupling.** If the differences `φ j - φ i` (`i < j ≤ n`) are nondecreasing and increase
@@ -167,7 +167,7 @@ theorem lppValue_add_le_decouple : ∀ (n : ℕ) (f : ℕ → C(ℝ, ℝ)), LppB
         S * (z - y) ≤ (φ j z - φ i z) - (φ j y - φ i y)) →
       ∀ z, u ≤ z → z ≤ v → lppValue n (f + φ) z ≤ f n z + φ n z + η
   | 0, f, _, u, v, η, hη => ⟨0, fun S _ φ _ _ z _ _ => by
-      simp only [lppValue_zero, Pi.add_apply, ContinuousMap.add_apply]; linarith⟩
+      simp only [lppValue_zero, Pi.add_apply, add_apply]; linarith⟩
   | n + 1, f, hf, u, v, η, hη => by
     obtain ⟨hb, hbdd⟩ := (lppBdd_succ_iff n f).1 hf
     obtain ⟨S₁, hS₁⟩ := lppValue_add_le_decouple n (fun j => f (j + 1)) hb (u - 1) v (η / 2)
@@ -197,7 +197,7 @@ theorem lppValue_add_le_decouple : ∀ (n : ℕ) (f : ℕ → C(ℝ, ℝ)), LppB
         lppValue n (fun j => (f + φ) (j + 1)) y - (f + φ) 0 y ≤
           D z + (φ (n + 1) z - φ 0 z) + η := by
       intro y hyz
-      simp only [Pi.add_apply, ContinuousMap.add_apply]
+      simp only [Pi.add_apply, add_apply]
       have hDz : D z = f (n + 1) z - f 0 z := rfl
       have hDy : D y = f (n + 1) y - f 0 y := rfl
       rcases le_or_gt (z - 1) y with hy1 | hy1
@@ -248,7 +248,7 @@ theorem lppValue_add_le_decouple : ∀ (n : ℕ) (f : ℕ → C(ℝ, ℝ)), LppB
     rw [lppValue_succ_apply]
     have hsup := ciSup_le fun y : Iic z => hterm y y.2
     have hDz : D z = f (n + 1) z - f 0 z := rfl
-    simp only [Pi.add_apply, ContinuousMap.add_apply] at hsup ⊢
+    simp only [Pi.add_apply, add_apply] at hsup ⊢
     linarith
 
 end KPZIdentification.DZ.Tilt

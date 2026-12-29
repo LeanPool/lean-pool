@@ -92,7 +92,7 @@ theorem sum_apply_eq_zero_of_forall {m : ℕ} (R : LocalProductCurrent n U m) {�
     have evaluated := congrArg coefficient h0
     simp only [map_sum, map_smul, smul_eq_mul, map_zero] at evaluated
     simpa only [coefficient, LinearMap.comp_apply, Finsupp.lapply_apply,
-      LinearEquiv.coe_coe, mul_comm] using evaluated
+      LinearEquiv.coe_toLinearMap, mul_comm] using evaluated
   rw [hz, map_zero]
 
 /-- **A current applied to a variable test form depends only on the pointwise form** on `U`. -/
@@ -311,7 +311,7 @@ theorem oneWedge_sum_smul {p : ℕ} (ℓ : E →L[ℝ] ℝ) {ι : Type*} (s : Fi
     oneWedge ℓ (∑ i ∈ s, c i • B i) = ∑ i ∈ s, c i • oneWedge ℓ (B i) := by
   ext v
   simp only [oneWedge, ContinuousAlternatingMap.alternatizeUncurryFin_apply,
-    ContinuousLinearMap.smulRight_apply, ContinuousAlternatingMap.sum_apply,
+    ContinuousLinearMap.smulRight_apply, sum_apply,
     ContinuousAlternatingMap.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.smul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_

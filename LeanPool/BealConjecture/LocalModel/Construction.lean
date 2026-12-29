@@ -202,7 +202,7 @@ theorem exists_of_price (p : Nat.Primes) (P : PriceAt B) (hp : P.av p.val < 1)
     finite := fun i => Construction.finite p P (hS i) (hO i) _
     π := fun i => Construction.π p P (hS i) _
     π_surj := fun _ => Ideal.Quotient.mk_surjective
-    π_eq_zero := fun _ => Ideal.Quotient.eq_zero_iff_mem }
+    app_zero := fun _ => Ideal.Quotient.eq_zero_iff_mem }
   exact ⟨L, rfl, fun _ hx ho _ => Subring.subset_closure ⟨Or.inl hx, ho⟩⟩
 
 open scoped Classical in
@@ -215,7 +215,7 @@ def withPrice {p : Nat.Primes} (L : LocalModel B p) (P : PriceAt B) (h : L.toPri
     O_le_int := by subst P; exact L.O_le_int
     mem_O_of_lt := by subst P; exact L.mem_O_of_lt
     mem_O_of_alg := by subst P; exact L.mem_O_of_alg
-    π_eq_zero := by subst P; exact L.π_eq_zero }
+    app_zero := by subst P; exact L.app_zero }
 
 open scoped Classical in
 /-- Construct inner laboratory above any price over `p`. -/

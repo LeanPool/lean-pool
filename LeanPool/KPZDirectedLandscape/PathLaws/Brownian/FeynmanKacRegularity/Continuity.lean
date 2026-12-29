@@ -251,7 +251,7 @@ theorem feynmanKac_jet_continuity {ι : Type*} [Fintype ι] [DecidableEq ι]
     continuous_const.prodMk (continuous_const.prodMk continuous_id)
   have hp (w : ι → C(ℝ≥0, ℝ)) :
       Continuous (fun p : Iic T × EuclideanSpace ℝ ι => (p.1.1, (p.2, w))) :=
-    continuous_fst.subtype_val.prodMk (continuous_snd.prodMk continuous_const)
+    continuous_fst.subtypeVal.prodMk (continuous_snd.prodMk continuous_const)
   have hdom := feynmanKacWeight_local_domination D hB
   have h0 : Continuous (fun p : Iic T × EuclideanSpace ℝ ι =>
       ∫ w, feynmanKacWeight D p.1.1 p.2 w ∂μ) := by

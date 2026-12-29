@@ -101,8 +101,8 @@ lemma profileFun_spec (p : CubePair m) (h1 : 0 ≤ p.side₁) (h2 : 0 ≤ p.side
   have hc : Continuous fun q : p.first × p.second => |f ((q.1 : Pt m), (q.2 : Pt m)) -
       dist (q.1 : Pt m) q.2| := by
     have h : Continuous fun q : p.first × p.second => ((q.1 : Pt m), (q.2 : Pt m)) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd)
+      (continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd)
     exact ((hf.comp h).sub (continuous_dist.comp h)).abs
   have hb := (isCompact_range hc).bddAbove
   exact ⟨hb, iSup_eq_iSup_dense (pairDense_dense p) hc hb⟩

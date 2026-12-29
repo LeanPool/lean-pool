@@ -366,7 +366,7 @@ theorem DD3_lsc {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hae := DD3_ae_of_qe hp Ω hμ hqe
   have hmeas : ∀ w, Measurable fun x : Ω => ENNReal.ofReal (dd3Pen (r w (x : Fin n → ℝ))) :=
     fun w => ENNReal.measurable_ofReal.comp
-      (DD3_continuous_pen.measurable.comp ((hrm w).comp measurable_subtype_coe))
+      (DD3_continuous_pen.measurable.comp ((hrm w).comp measurable_subtypeVal))
   have hfat : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v (x : Fin n → ℝ))) ∂μ ≤
       liminf (fun j => ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r (u (k j)) (x : Fin n → ℝ))) ∂μ)
         atTop := by
@@ -469,8 +469,8 @@ theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     ∫ x : Ω, dd3Sig (r v x) * φ x ∂μ ≤ 2 * ‖w‖ := by
   obtain ⟨M, hM⟩ := hφc.exists_bound_of_continuous hφ.continuous
   have hM' : ∀ x : Ω, |φ x| ≤ M := fun x => by simpa [Real.norm_eq_abs] using hM x
-  have ham : Measurable fun x : Ω => r v x := (hrm v).comp measurable_subtype_coe
-  have hφm : Measurable fun x : Ω => φ x := hφ.continuous.measurable.comp measurable_subtype_coe
+  have ham : Measurable fun x : Ω => r v x := (hrm v).comp measurable_subtypeVal
+  have hφm : Measurable fun x : Ω => φ x := hφ.continuous.measurable.comp measurable_subtypeVal
   have hpen0 : Integrable (fun x : Ω => dd3Pen (r v x)) μ := by
     refine ⟨(DD3_continuous_pen.measurable.comp ham).aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun x => DD3_pen_nonneg _)]
@@ -531,7 +531,7 @@ theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
   have hfin : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v x)) ∂μ ≠ ⊤ :=
     ne_top_of_le_ne_top hJ0 (le_add_self.trans hvJ)
   refine ⟨fun x => dd3Sig (r v x),
-    DD3_continuous_sig.measurable.comp ((hrm v).comp measurable_subtype_coe),
+    DD3_continuous_sig.measurable.comp ((hrm v).comp measurable_subtypeVal),
     fun x => ⟨DD3_sig_pos _, DD3_sig_le_one _⟩, fun φ w hφ hφc hφs hwv => ?_⟩
   have h1 := DD3_integral_sig_le hp hμ Z hZv r hrm hrq v hfin hv hφ hφc hφs hwv
   have hnegv : ((-w : zeroTraceSubspace Ω p) : SobolevSpace Ω p).value
@@ -958,7 +958,7 @@ theorem DD3_positive {n : ℕ} [NeZero n] (Ω : TopologicalSpace.Opens (Fin n �
     ring
   have hid := DD3_tsum_identity (ψ := fun y : Ω => φ y) hsum hfs_int hfs1
     hφ.continuous.aestronglyMeasurable
-    (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable
+    (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable
     ((norm_nonneg _).trans (hM 0)) hM (fun y => hM y) (hsEw w) hpiece
   rw [hid, ← hS w, hG w]
 
@@ -1098,7 +1098,7 @@ theorem exists_representsLoad_of_diffuse {n : ℕ} (hn : 2 ≤ n)
     exact congrArg (dot _) hx
   have hTV : Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => φ (x : Fin n → ℝ))
       ν.totalVariation :=
-    Integrable.of_bound (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable M
+    Integrable.of_bound (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable M
       (Eventually.of_forall fun x => hM x)
   have hi₁ := DD3_integrable_dot hΩfin hp (DD3_memLp_ofLp G₁) hφ hφc
   have hi₂ := DD3_integrable_dot hΩfin hp (DD3_memLp_ofLp G₂) hφ hφc

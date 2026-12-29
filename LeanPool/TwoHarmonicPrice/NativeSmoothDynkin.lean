@@ -41,7 +41,7 @@ theorem val_zero (t : ℝ≥0) (x : World ι) :
   have a :=
     (ContinuousMap.evalCLM ℂ (0 : Pt) : Space →L[ℂ] ℂ).intervalIntegral_comp_comm
       (intv R g t x)
-  rw [value, ContinuousMap.sub_apply]
+  rw [value, sub_apply]
   simp only [ContinuousMap.evalCLM_apply] at a
   rw [← a]
   simp only [← X_proj, zero_op, Func.shift, ContinuousMap.coe_mk, sub_zero, Func.read]

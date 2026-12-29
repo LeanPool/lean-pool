@@ -39,7 +39,7 @@ private theorem measurable_free_energy (n : ℕ+) (α : ℝ)
     (β : PositiveReal) (u : ℝ) :
     Measurable (fun M : R.Model α n.val => R.F M β u) := by
   have ht : Measurable (fun M : R.Model α n.val => R.terminalEnvironment α M.val) :=
-    (continuous_terminal_environment α).measurable.comp measurable_subtype_coe
+    (continuous_terminal_environment α).measurable.comp measurable_subtypeVal
   have hc : Measurable (fun M : R.Model α n.val => R.atTemperature M β) := ht.subtype_mk
   have hm : Measurable (fun M : R.Model α n.val => (R.atTemperature M β, u)) :=
     hc.prodMk measurable_const
@@ -59,7 +59,7 @@ private theorem measurable_last_passage (n : ℕ+) (α : ℝ) (u : ℝ) :
     have hh : Continuous (fun M : R.Model α n.val =>
         H (R.terminalEnvironment α M.val) u 0 γ.val) :=
       (continuous_H_joint (0 : Fin (n.val + 1))).comp
-      ((((continuous_terminal_environment α).comp continuous_subtype_val).prodMk
+      ((((continuous_terminal_environment α).comp continuous_subtypeVal).prodMk
         continuous_const).prodMk continuous_const)
     exact hh.sub continuous_const
   exact (lowerSemicontinuous_ciSup (fun M : R.Model α n.val => M.property.2 u 0)
@@ -114,7 +114,7 @@ theorem zero_temperature_measurability_of_deps
       ⨆ u : S, ENNReal.ofReal (|R.F M β u.val.val - R.L M u.val.val|)) =ᵐ[P]
         (fun M => R.uniformError M β 0 J) := by
     filter_upwards [hcont] with M hM
-    exact hSdense.ciSup' ((ENNReal.continuous_ofReal.comp hM.abs).comp continuous_subtype_val)
+    exact hSdense.ciSup' ((ENNReal.continuous_ofReal.comp hM.abs).comp continuous_subtypeVal)
   exact (hmeas.congr heq).pow_const p
 
 end PathLaws.StationaryOCY.BF

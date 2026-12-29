@@ -436,7 +436,7 @@ theorem norm_sub_truncate_le {n : ℕ} (hn : 1 ≤ n) (u : V) :
         refine lp.norm_mono (by norm_num) fun i => ?_
         have h := J.spectralScheme.repr_sub_truncate n (J.toCLM u) i
         rw [spectralScheme_basis, spectralScheme_level] at h
-        rw [h, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+        rw [h, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
         split_ifs with hi
         · simp only [norm_zero]; positivity
         · rw [repr_apply, norm_mul, norm_mul, Complex.norm_real, Complex.norm_real,
@@ -477,7 +477,7 @@ theorem liftBound :
   calc ‖J.singularBasis.repr u‖ ≤ ‖((n : ℝ) : ℂ) • J.eigenBasis.repr a‖ := by
         refine lp.norm_mono (by norm_num) fun i => ?_
         change ‖J.singularBasis.repr u i‖ ≤ ‖(((n : ℝ) : ℂ) • J.eigenBasis.repr a) i‖
-        rw [J.repr_singularBasis_eq hu, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+        rw [J.repr_singularBasis_eq hu, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
           norm_mul ((n : ℝ) : ℂ), Complex.norm_real, Real.norm_eq_abs,
           abs_of_nonneg (Nat.cast_nonneg n)]
         exact hle i

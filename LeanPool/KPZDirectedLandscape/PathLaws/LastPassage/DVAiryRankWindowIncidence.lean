@@ -343,7 +343,7 @@ private theorem clock_window_bad_event (P : ProbabilityMeasure LineEnsemble)
       (P : Measure LineEnsemble).real E = ((P : Measure LineEnsemble).map (centerAt s)).real G :=
         (map_measureReal_apply (measurable_centerAt s) hG).symm
       _ = (μ.map c).real F := by
-        rw [← hpath, map_measureReal_apply measurable_subtype_coe hG, hGpre,
+        rw [← hpath, map_measureReal_apply measurable_subtypeVal hG, hGpre,
           map_measureReal_apply hc hF]
       _ ≤ J := (ENNReal.toReal_mono ENNReal.ofReal_ne_top hjam).trans_eq (ENNReal.toReal_ofReal hJ)
   -- The full centered-path marginal gives conull support on the original path law.
@@ -352,7 +352,7 @@ private theorem clock_window_bad_event (P : ProbabilityMeasure LineEnsemble)
         Tendsto (fun q => Y q s) atTop atBot} := by
     refine (ae_map_iff (measurable_centerAt s).aemeasurable (measurableSet_clock_support s)).1 ?_
     rw [← hpath]
-    exact (ae_map_iff measurable_subtype_coe.aemeasurable (measurableSet_clock_support s)).2
+    exact (ae_map_iff measurable_subtypeVal.aemeasurable (measurableSet_clock_support s)).2
       (Eventually.of_forall fun Z => Z.property)
   -- Pull each rank failure back by the actual detrended evaluation.
   let e : LineEnsemble → ℕ → ℝ := fun X q => X q s + s ^ 2

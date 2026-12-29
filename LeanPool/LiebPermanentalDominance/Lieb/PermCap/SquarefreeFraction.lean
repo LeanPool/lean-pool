@@ -128,7 +128,7 @@ theorem wt_tilt (t : Fin N → ℝ) (W : Matrix (Fin d) (Fin N) ℂ) (h : ℕ) (
     rw [hM, det_mul_row, norm_mul, mul_pow, norm_prod, mul_comm]
     congr 1
     simp_rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-    rw [← Real.exp_sum, ← Real.exp_nat_mul, ← sum_orderEmbOfFin S hh.2, Finset.mul_sum]
+    rw [← Real.exp_sum, ← Real.exp_natCast_mul, ← sum_orderEmbOfFin S hh.2, Finset.mul_sum]
     congr 1
     refine sum_congr rfl fun k _ => ?_
     push_cast

@@ -204,7 +204,7 @@ theorem eq_DU.exists_value {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
   have hfBound := DMOP.DR1_qe_bound hp1 (lpNorm_nonneg (f := ⇑φ.value) (p := ⊤) (μ := μ))
     hf.1 hf.2.1 (by simpa only [Real.norm_eq_abs] using ae_le_lpNorm_exponent_top hφ)
   have hfInt : α.Integrable (fun x => f (x : Fin n → ℝ)) :=
-    Integrable.of_bound (hfm.comp measurable_subtype_coe).aestronglyMeasurable _
+    Integrable.of_bound (hfm.comp measurable_subtypeVal).aestronglyMeasurable _
       ((DMOP.DR1_ae_of_qe hp1 hdiffVar hfBound).mono fun _ hx => by
         simpa only [Real.norm_eq_abs] using hx)
   refine ⟨(∫ x, dot (g x) (WithLp.ofLp (φ.grad x)) ∂μ) -

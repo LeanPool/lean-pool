@@ -109,7 +109,7 @@ private theorem iUnion_approxEvent {w : ℝ → ℝ} (hw : ContinuousOn w (Set.I
   · intro hZ
     have hW : Continuous (fun u : Set.Icc a b => w u) := hw.domRestrict
     have hψ : Continuous (fun u : Set.Icc a b => wallGap b J u) :=
-      (continuous_wallGap J).comp continuous_subtype_val
+      (continuous_wallGap J).comp continuous_subtypeVal
     let U : ℕ → Set (Set.Icc a b) := fun k =>
       {u | w u - ((k + N : ℕ) : ℝ) * wallGap b J u < Z u}
     have hUo (k : ℕ) : IsOpen (U k) :=

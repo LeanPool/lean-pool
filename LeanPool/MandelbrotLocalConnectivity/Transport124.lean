@@ -266,7 +266,7 @@ theorem Labels.coords (hB : Vertex.BasinFact) {K : Consts} {H : Moving.Sat K} {D
   rw [h8 _ h9, (h6 _ h9).1, ← h8 0 hn, h4, h2, hit]
   refine congrFun (L.congr ?_) μ
   have : ((j : ℤ)) - (j % (H.k * H.nm) : ℕ) = j - (j : ℤ) % ((H.k * H.nm : ℕ) : ℤ) := by
-    rw [Int.natCast_mod]
+    rw [Int.natCast_emod]
   rw [dvd_sub_comm, this]; exact Int.dvd_self_sub_emod
 
 /-! ## 2. The points with given Böttcher coordinate -/
@@ -332,7 +332,7 @@ lemma bp_iter {c : ℂ} {r : ℝ} (h : Gr c 0 < r) (θ : ℝ) (n : ℕ) :
       h.trans_le
         (le_mul_of_one_le_left ((Gr_nonneg c 0).trans h.le) (one_le_pow₀ (by norm_num)))
     have h2 := bp_dom h1 (2 ^ n * θ)
-    rw [Function.iterate_succ_apply', ih, bp, hY.dyn _ _ h2.1 h2.2, bp, ← exp_nat_mul]
+    rw [Function.iterate_succ_apply', ih, bp, hY.dyn _ _ h2.1 h2.2, bp, ← exp_natCast_mul]
     congr 2; push_cast; ring
 
 lemma bp_int {r θ θ' : ℝ} {m : ℤ} (h : θ' = θ + m) (c : ℂ) : bp Y r θ' c = bp Y r θ c := by

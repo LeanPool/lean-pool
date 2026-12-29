@@ -82,13 +82,13 @@ theorem exists_zero_closedBall_of_inner_pos_on_sphere
     exact hzero x.1 x.2 hx
   let r : C(SphereOddDegree.Disk d, Sphere d) :=
     radialNormalizeMap (fun x => F x.1)
-      (hF.comp continuous_subtype_val) hFne
+      (hF.comp continuous_subtypeVal) hFne
   let incl : C(Sphere d, SphereOddDegree.Disk d) :=
     ⟨fun x => ⟨x.1, by
         have hxnorm : ‖(x.1 : Ambient d)‖ = 1 := by
           simp
         simp⟩,
-      Continuous.subtype_mk continuous_subtype_val (by
+      Continuous.subtype_mk continuous_subtypeVal (by
         intro x
         have hxnorm : ‖(x.1 : Ambient d)‖ = 1 := by
           simp

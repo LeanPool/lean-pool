@@ -67,7 +67,7 @@ theorem DL2_inner_toLp {n : ℕ} (z : Fin n → ℝ) (e : EuclideanSpace ℝ (Fi
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl
     cont := (continuous_snd.comp (WithLp.prod_continuous_ofLp _ _ _)).comp
-      continuous_subtype_val }
+      continuous_subtypeVal }
 
 theorem DL2_gradCLM_apply {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : dl2GradCLM Ω p w = w.grad :=

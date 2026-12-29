@@ -85,7 +85,7 @@ theorem PC2_map_inter_eq_zero {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
   -- The restricted measure, finite, and its copy on `D`.
   set σ₀ : Measure (Fin n → ℝ) := (μ.map Subtype.val).restrict K with hσ₀
   have hσ₀fin : σ₀ Set.univ < ⊤ := by
-    rw [hσ₀, Measure.restrict_apply_univ, Measure.map_apply measurable_subtype_coe hK.measurableSet]
+    rw [hσ₀, Measure.restrict_apply_univ, Measure.map_apply measurable_subtypeVal hK.measurableSet]
     refine IsCompact.measure_lt_top ?_
     refine Topology.IsInducing.subtypeVal.isCompact_preimage' hK ?_
     rw [Subtype.range_coe]
@@ -93,11 +93,11 @@ theorem PC2_map_inter_eq_zero {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
   set σ : Measure D := Measure.comap ((↑) : D → Fin n → ℝ) σ₀ with hσ
   have hmap : σ.map ((↑) : D → Fin n → ℝ) = σ₀ := by
     rw [hσ]
-    refine (map_comap_subtype_coe D.isOpen.measurableSet σ₀).trans ?_
+    refine (map_comap_subtypeVal D.isOpen.measurableSet σ₀).trans ?_
     rw [hσ₀, Measure.restrict_restrict D.isOpen.measurableSet, Set.inter_eq_right.2 hKD]
   have hσfin : IsFiniteMeasure σ := by
     refine ⟨?_⟩
-    have h := Measure.map_apply (μ := σ) measurable_subtype_coe MeasurableSet.univ
+    have h := Measure.map_apply (μ := σ) measurable_subtypeVal MeasurableSet.univ
     rw [Set.preimage_univ, hmap] at h
     rw [← h]
     exact hσ₀fin
@@ -124,8 +124,8 @@ theorem PC2_map_inter_eq_zero {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
     unfold IsPolar at hApol ⊢
     rw [hApol] at hle
     exact nonpos_iff_eq_zero.1 hle
-  have h0 := hzero _ (measurable_subtype_coe hKA) hpol
-  rw [← Measure.map_apply measurable_subtype_coe hKA, hmap, hσ₀, Measure.restrict_apply hKA,
+  have h0 := hzero _ (measurable_subtypeVal hKA) hpol
+  rw [← Measure.map_apply measurable_subtypeVal hKA, hmap, hσ₀, Measure.restrict_apply hKA,
     Set.inter_eq_left.2 Set.inter_subset_left] at h0
   exact h0
 
@@ -160,7 +160,7 @@ theorem concentrated_measure_finite_value_eq_zero {n : ℕ} (p : ℝ) [Fact (1 �
   have : LocallyCompactSpace Q := Q.isOpen.locallyCompactSpace
   -- The carrier hypothesis on `↥Q`.
   have hcar' : μc {y : Q | (y : Fin n → ℝ) ∉ A} = 0 := by
-    rw [Measure.map_apply measurable_subtype_coe (Q.isOpen.measurableSet.diff hA)] at hcar
+    rw [Measure.map_apply measurable_subtypeVal (Q.isOpen.measurableSet.diff hA)] at hcar
     have hsub : {y : Q | (y : Fin n → ℝ) ∉ A} ⊆
         ((↑) : Q → Fin n → ℝ) ⁻¹' ((Q : Set (Fin n → ℝ)) \ A) := fun y hy => ⟨y.2, hy⟩
     exact measure_mono_null hsub hcar
@@ -180,13 +180,13 @@ theorem concentrated_measure_finite_value_eq_zero {n : ℕ} (p : ℝ) [Fact (1 �
       exact (EReal.le_coe_toReal hyt.ne).trans (EReal.coe_le_coe_iff.2 hk)
     refine measure_mono_null hsub (measure_iUnion_null fun j => measure_iUnion_null fun k => ?_)
     have hCj : IsCompact (((↑) : Q → Fin n → ℝ) '' compactCovering Q j) :=
-      (isCompact_compactCovering Q j).image continuous_subtype_val
+      (isCompact_compactCovering Q j).image continuous_subtypeVal
     have hCQ : ((↑) : Q → Fin n → ℝ) '' compactCovering Q j ⊆ (Q : Set (Fin n → ℝ)) :=
       Set.image_subset_iff.2 fun z _ => z.2
     have hK := (hu.2.2.2.1.mono hCQ).isCompact_inter_preimage_Iic hCj ((k : ℝ) : EReal)
     have h := PC2_map_inter_eq_zero p hp hpn ν Λ hν hΛ Q b hb hm u μ hu hμ _ hK
       (Set.inter_subset_left.trans hCQ) (k : ℝ) (fun y hy => hy.2) A hA hApol
-    rwa [Measure.map_apply measurable_subtype_coe (hK.measurableSet.inter hA)] at h
+    rwa [Measure.map_apply measurable_subtypeVal (hK.measurableSet.inter hA)] at h
   -- Split along the carrier.
   have hle : ∀ s : Set Q, μc s ≤ μ s := fun s => by
     rw [hμs, add_apply]

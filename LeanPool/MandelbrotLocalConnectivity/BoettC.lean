@@ -477,7 +477,7 @@ theorem conn_M : IsConnected M :=
     have hxlevel : Gr x 0 ≤ t := by
       rw [Gr_M hxM]
       exact ht.le
-    have h4 := (isClopen_iff.1 h3).resolve_left (nonempty_iff_ne_empty.1 ⟨x, hxlevel, hxW⟩)
+    have h4 := (isClopen_iff.1 h3).resolve_left (ne_empty_iff_nonempty.2 ⟨x, hxlevel, hxW⟩)
     have h5 : Bornology.IsBounded (univ : Set ℂ) := by
       rw [← h4]
       exact (hbd t).subset inter_subset_left

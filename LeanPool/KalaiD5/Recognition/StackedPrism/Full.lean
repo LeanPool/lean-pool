@@ -191,7 +191,7 @@ theorem CentralAt.le_fv_five_of_combEquiv_polar_stackedPrism
     have hB : B.rank = 1 := (Face.rank_eq_one_iff hPpoly B).2 ⟨ev k, (ev k).2, rfl⟩
     have hBu : B ≤ (ef u).1 := singleton_subset_iff.2 ((hinc k u).2 hk)
     have hBu' : B ≤ (ef u').1 := singleton_subset_iff.2 ((hinc k u').2 hk')
-    obtain ⟨x, hx⟩ : (e.symm B : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+    obtain ⟨x, hx⟩ : (e.symm B : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
       have := (Face.rank_eq_zero_iff _).2 h0
       rw [Face.rank_orderIso_apply hPpoly hFpoly e.symm] at this
       omega

@@ -989,7 +989,7 @@ lemma short_line {U K : Set ℂ} {ρ : ℂ → ℝ} (hK : Convex ℝ K) (hU : K 
         by simp only [g]; push_cast; ring, norm_mul,
       norm_real, Real.norm_eq_abs, Real.dist_eq, coe_nnNorm, mul_comm]
     exact mul_le_mul_of_nonneg_left (clip_sub s t) (norm_nonneg _)
-  let p : Path x y := ⟨⟨fun s => g s, hgL.continuous.comp continuous_subtype_val⟩, by simp [g],
+  let p : Path x y := ⟨⟨fun s => g s, hgL.continuous.comp continuous_subtypeVal⟩, by simp [g],
       by simp [g]⟩
   have he : p.extend = g := by
     funext s
@@ -1632,7 +1632,7 @@ lemma lam_pull {X : Set ℂ} (hX : IsOpen X) {c : ℂ} (hc : c ∉ X) (hsub : �
   have hk00 : k 0 = z := by simp only [hk, hl0, zero_div, Complex.exp_zero, mul_one]
   have hz2 : h 0 - c = z ^ 2 := by rw [h3, f]; ring
   have hks : ∀ t ∈ ball (0 : ℂ) 1, f c (k t) = h t := fun t ht => by
-    have e1 : exp (l t / 2) ^ 2 = exp (l t) := by rw [← exp_nat_mul]; congr 1; push_cast; ring
+    have e1 : exp (l t / 2) ^ 2 = exp (l t) := by rw [← exp_natCast_mul]; congr 1; push_cast; ring
     rw [f]; simp only [hk]
     rw [mul_pow, e1, hle t ht, hz2, mul_div_cancel₀ _ (pow_ne_zero 2 hz0)]; ring
   have hder : 2 * z * deriv k 0 = deriv h 0 := by
@@ -1813,10 +1813,10 @@ def js (n i : ℕ) : ℕ := if i = 0 then 0 else n - i
 /-! ## The forward steps -/
 
 lemma uc_double (ϑ : ℝ) : uc ϑ ^ 2 = uc (2 * ϑ) := by
-  rw [uc, uc, ← exp_nat_mul]; congr 1; push_cast; ring
+  rw [uc, uc, ← exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma wd_sq (ϑ d : ℝ) : wd ϑ d ^ 2 = wd (2 * ϑ) (d - 1) := by
-  rw [wd, wd, mul_pow, uc_double, ← ofReal_pow, ← Real.exp_nat_mul]
+  rw [wd, wd, mul_pow, uc_double, ← ofReal_pow, ← Real.exp_natCast_mul]
   congr 4
   rw [show -(d - 1) = -d + 1 by ring, Real.rpow_add two_pos, Real.rpow_one]; push_cast; ring
 
@@ -1984,7 +1984,7 @@ lemma uc_eq_one {φ : ℝ} {m : ℤ} (h : φ = m) : uc φ = 1 := by
   rw [uc, h, exp_eq_one_iff]; exact ⟨m, by push_cast; ring⟩
 
 lemma uc_pow (φ : ℝ) (e : ℕ) : uc φ ^ e = uc (e * φ) := by
-  rw [uc, uc, ← exp_nat_mul]; congr 1; push_cast; ring
+  rw [uc, uc, ← exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma uc_eq {a b : ℝ} (h : uc a = uc b) : ∃ m : ℤ, a - b = m := by
   rw [uc, uc, exp_eq_exp_iff_exists_int] at h

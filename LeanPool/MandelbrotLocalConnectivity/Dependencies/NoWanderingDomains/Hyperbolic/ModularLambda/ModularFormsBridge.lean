@@ -221,7 +221,7 @@ theorem tprod_norm_one_sub_eta_q_le :
     rw [h_re]
     rw [show -2 * Real.pi * ((n : ℝ) + 1) * (↑τ : ℂ).im
         = ((n + 1 : ℕ) : ℝ) * (-2 * Real.pi * (↑τ : ℂ).im) from by push_cast; ring]
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
   -- Step 2: per-term bound `‖eta_q n τ‖ ≤ exp(-2π(n+1))` for `τ.im ≥ 1`.
   have h_pi_pos := Real.pi_pos
   have h_eta_q_bound : ∀ n : ℕ,
@@ -254,7 +254,7 @@ theorem tprod_norm_one_sub_eta_q_le :
   have h_per_term_le : ∀ n : ℕ, ‖eta_q n (↑τ : ℂ)‖ ≤ r ^ (n + 1) := by
     intro n
     refine (h_eta_q_bound n).trans ?_
-    rw [hr_def, ← Real.exp_nat_mul]
+    rw [hr_def, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast; ring_nf; rfl
   -- `∑' n, ‖eta_q n τ‖ ≤ ∑' n, r^(n+1) = r / (1 - r)`.
@@ -588,7 +588,7 @@ theorem delta_norm_ge_qParam :
     rw [h_re]
     rw [show -2 * Real.pi * ((n : ℝ) + 1) * (↑τ : ℂ).im
         = ((n + 1 : ℕ) : ℝ) * (-2 * Real.pi * (↑τ : ℂ).im) from by push_cast; ring]
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
   have h_pi_pos := Real.pi_pos
   -- Step 2: per-term bound `‖eta_q n τ‖ ≤ exp(-2π(n+1))` for τ.im ≥ 1.
   have h_eta_q_bound : ∀ n : ℕ,
@@ -627,7 +627,7 @@ theorem delta_norm_ge_qParam :
   have h_per_term_le : ∀ n : ℕ, ‖eta_q n (↑τ : ℂ)‖ ≤ r ^ (n + 1) := by
     intro n
     refine (h_eta_q_bound n).trans ?_
-    rw [hr_def, ← Real.exp_nat_mul]
+    rw [hr_def, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast; ring_nf; rfl
   have h_tsum_le : ∑' n : ℕ, ‖eta_q n (↑τ : ℂ)‖ ≤ r / (1 - r) := by

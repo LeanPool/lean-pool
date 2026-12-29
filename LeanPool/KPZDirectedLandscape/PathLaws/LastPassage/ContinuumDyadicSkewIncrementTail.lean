@@ -148,7 +148,7 @@ theorem dyadicLandscape_skew_increment_tail
       (dyadicStationary f I (xhat, yhat)) (dyadicStationary f J (x₂, y₂))
     linarith only [h₁, h₂, ht, hf]
   have hs : P.toMeasure.real A ≤ Cs * Real.exp (-Ds * ℓ ^ 2) := by
-    simpa only [A, χ, dyadicStationary, ContinuousMap.add_apply, ContinuousMap.coe_mk] using
+    simpa only [A, χ, dyadicStationary, add_apply, ContinuousMap.coe_mk] using
       hspatial I x₁ y₁ xhat yhat ℓ hℓ
   have ht : P.toMeasure.real B ≤ Ct * Real.exp (-Dt * m ^ ((3 : ℝ) / 2)) := by
     have he := dyadic_affine_time_event σ P hP hc hdiag hterm hreflect I J a c

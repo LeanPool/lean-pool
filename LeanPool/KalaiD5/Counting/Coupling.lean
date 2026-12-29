@@ -143,7 +143,7 @@ private theorem finrank_vectorSpan_eq_five (hfull : FullDim P) (h5 : finrank ℝ
 
 /-- A face of rank `1` is nonempty. -/
 private theorem nonempty_of_rank_eq_one (G : Face P) (hG : G.rank = 1) : (G : Set E).Nonempty :=
-  nonempty_iff_ne_empty.2 fun h ↦ by simp [(Face.rank_eq_zero_iff G).2 h] at hG
+  ne_empty_iff_nonempty.1 fun h ↦ by simp [(Face.rank_eq_zero_iff G).2 h] at hG
 
 /-- A nonempty face of rank other than `6` of a five-polytope is proper. -/
 private theorem coe_ne_of_rank_ne_six (hdP : finrank ℝ (vectorSpan ℝ P) = 5) (G : Face P)

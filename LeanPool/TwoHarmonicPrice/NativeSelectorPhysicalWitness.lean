@@ -31,10 +31,10 @@ theorem measurable_liftPoint : Measurable liftPoint := by
   intro i
   fin_cases i
   · exact
-      measurable_subtype_coe.comp
+      measurable_subtypeVal.comp
         ((AddCircle.measurableEquivIco _ _).measurable.comp measurable_fst)
   · exact
-      measurable_subtype_coe.comp
+      measurable_subtypeVal.comp
         ((AddCircle.measurableEquivIco _ _).measurable.comp measurable_snd)
 
 theorem quotient_lift (x : Horizontal) : quotient (liftPoint x) = x :=

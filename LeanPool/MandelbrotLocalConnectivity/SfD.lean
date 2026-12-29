@@ -150,7 +150,7 @@ theorem hgen_face [LocallyPathConnectedSpace T] {r : ℕ} (h : HGen r T) (v : X.
   obtain ⟨γ, hγ⟩ := Path.Homotopic.Quotient.mk_surjective g.toPath
   refine
     ⟨Group.Abelianization.of
-        (.fromPath (Path.Homotopic.Quotient.mk (γ.map continuous_subtype_val))),
+        (.fromPath (Path.Homotopic.Quotient.mk (γ.map continuous_subtypeVal))),
       ?_⟩
   rw [Group.Abelianization.lift_apply_of, Coc.hom_mk, hF v γ, update_self, hγ]; rfl
 
@@ -191,11 +191,11 @@ theorem count [LocallyPathConnectedSpace T] {r : ℕ} (h : HGen r T) (hN : 0 < N
   let c : ∀ v : X.Face, Path x₀ (a v : T) := fun v => PathConnectedSpace.somePath _ _
   have hm : ∀ i s, X.m i s ∈ (X.fc i s).1 := fun i s => X.mem_face _
   let q : ∀ i s, Path x₀ (X.m i s) := fun i s => (c (X.fc i s)).trans ((κ _ i s (hm i s)).map
-      continuous_subtype_val)
+      continuous_subtypeVal)
   let e : Fin N → FundamentalGroup T x₀ := fun i => .fromPath (Path.Homotopic.Quotient.mk (((q i
       false).trans (X.cross i)).trans (q i true).symm))
   let e' : X.Face → FundamentalGroup T x₀ := fun v => .fromPath (Path.Homotopic.Quotient.mk (((c
-      v).trans ((ℓ v).map continuous_subtype_val)).trans (c v).symm))
+      v).trans ((ℓ v).map continuous_subtypeVal)).trans (c v).symm))
   let Θ : (addHom (FundamentalGroup T x₀) × (X.Face → ℚ)) →ₗ[ℚ] ((Fin N → ℚ) × ({v : X.Face //
       v.NT} → ℚ)) :=
     { toFun := fun p => (fun i => p.1.1 (e i) + p.2 (X.fc i true) - p.2 (X.fc i false),

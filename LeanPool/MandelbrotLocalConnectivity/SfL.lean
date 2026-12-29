@@ -47,8 +47,8 @@ lemma sc_union {T : Type} [TopologicalSpace T] {A B : Set T} (hA : IsOpen A) (hB
   have : SimplyConnectedSpace ↥(c ⁻¹' A) := eA.toHomotopyEquiv.simplyConnectedSpace
   have : SimplyConnectedSpace ↥(c ⁻¹' B) := eB.toHomotopyEquiv.simplyConnectedSpace
   refine TauCeti.simplyConnectedSpace_of_interior_union (A := c ⁻¹' A) (B := c ⁻¹' B) ?_ ?_
-  · rw [(hA.preimage continuous_subtype_val).interior_eq,
-      (hB.preimage continuous_subtype_val).interior_eq]
+  · rw [(hA.preimage continuous_subtypeVal).interior_eq,
+      (hB.preimage continuous_subtypeVal).interior_eq]
     exact eq_univ_of_forall fun x => x.2
   · obtain ⟨x, hx, hx'⟩ := h
     refine ⟨⟨x, .inl hx.1⟩, hx, fun {y} hy => ?_⟩
@@ -85,7 +85,7 @@ lemma open_image {A : Set T} (hA : IsOpen A) (hAW : A ⊆ W) : IsOpen (s '' A) :
     ext z; constructor
     · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, hAW hx⟩, hx, rfl⟩
     · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩
-  rw [h2]; exact h1.isOpenMap _ (hA.preimage continuous_subtype_val)
+  rw [h2]; exact h1.isOpenMap _ (hA.preimage continuous_subtypeVal)
 
 lemma closed_image {F : Set T} (hF : IsClosed F) (hFW : F ⊆ W) : IsClosed (s '' F) :=
   by

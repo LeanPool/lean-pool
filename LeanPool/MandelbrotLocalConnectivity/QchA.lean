@@ -188,7 +188,7 @@ lemma mm_cpt (u : ℕ → par p (ball 0 1)) (y : ball (0 : ℂ) 1)
       StrictMono φ ∧ ∃ x : par p (ball 0 1), Tendsto (u ∘ φ) atTop (𝓝 x) ∧ mm p x = y :=
   by
   have hy' : Tendsto (fun n => (mm p (u n) : ℂ)) atTop (𝓝 y) :=
-    (continuous_subtype_val.tendsto y).comp hy
+    (continuous_subtypeVal.tendsto y).comp hy
   have hy1 : ‖(y : ℂ)‖ < 1 := mem_ball_zero_iff.1 y.2
   obtain ⟨N, hN⟩ :=
     eventually_atTop.1
@@ -218,7 +218,7 @@ theorem covering : IsCoveringMap (mm p) :=
       (continuous_iff_continuousAt.2 fun c =>
         by
         obtain ⟨-, d, -, hd⟩ := strict c.2
-        exact hd.hasDerivAt.continuousAt.comp continuousAt_subtype_val)
+        exact hd.hasDerivAt.continuousAt.comp continuousAt_subtypeVal)
       _
   have ho : IsOpen (par p (ball 0 1)) := isOpen_iff_mem_nhds.2 fun _ h => (strict h).1
   have hloc : IsLocalHomeomorph (mm p) :=
@@ -285,7 +285,7 @@ theorem charts : Quad.Charts := by
   have hc : ContinuousOn Ψ (ball 0 1) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun y => ?_
+    refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
     rw [domRestrict_apply, hΨ _ y.2]; rfl
   refine
     ⟨Ψ,

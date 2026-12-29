@@ -108,7 +108,7 @@ theorem jacobi_diff_sq_cusp_bound :
     refine h_pow_le.trans (le_of_eq ?_)
     rw [mul_pow]
     have h_exp_pow : (Real.exp (-Real.pi * τ.im / 4)) ^ 4 = Real.exp (-Real.pi * τ.im) := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     rw [h_exp_pow]
     norm_num
   -- `‖θᵢ‖ ^ k ≤ 10 ^ k` for k = 1, 2, 3.
@@ -466,7 +466,7 @@ theorem theta2_ne_zero_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im) :
         change ‖jacobiTheta₂_term (Int.ofNat m) (τ/2) τ‖ ≤
                (if m = 0 then (0 : ℝ) else s ^ m)
         rw [ite_eq_right hm, norm_jacobiTheta₂_term, h_zim,
-            hs_def, ← Real.exp_nat_mul]
+            hs_def, ← Real.exp_natCast_mul]
         apply Real.exp_le_exp.mpr
         have h_cast : ((Int.ofNat m : ℤ) : ℝ) = (m : ℝ) := by simp
         rw [h_cast]
@@ -495,7 +495,7 @@ theorem theta2_ne_zero_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im) :
         change ‖jacobiTheta₂_term (Int.negSucc m) (τ/2) τ‖ ≤
                (if m = 0 then (0 : ℝ) else s ^ m)
         rw [ite_eq_right hm, norm_jacobiTheta₂_term, h_zim,
-            hs_def, ← Real.exp_nat_mul]
+            hs_def, ← Real.exp_natCast_mul]
         apply Real.exp_le_exp.mpr
         have h_cast : ((Int.negSucc m : ℤ) : ℝ) = -((m : ℝ) + 1) := by
           rw [Int.cast_negSucc]; push_cast; ring
@@ -677,7 +677,7 @@ theorem theta2_ne_zero_of_im_ge_half {τ : ℂ} (hτ : 1 / 2 ≤ τ.im) :
         change ‖jacobiTheta₂_term (Int.ofNat m) (τ/2) τ‖ ≤
                (if m = 0 then (0 : ℝ) else s ^ m)
         rw [ite_eq_right hm, norm_jacobiTheta₂_term, h_zim,
-            hs_def, ← Real.exp_nat_mul]
+            hs_def, ← Real.exp_natCast_mul]
         apply Real.exp_le_exp.mpr
         have h_cast : ((Int.ofNat m : ℤ) : ℝ) = (m : ℝ) := by simp
         rw [h_cast]
@@ -704,7 +704,7 @@ theorem theta2_ne_zero_of_im_ge_half {τ : ℂ} (hτ : 1 / 2 ≤ τ.im) :
         change ‖jacobiTheta₂_term (Int.negSucc m) (τ/2) τ‖ ≤
                (if m = 0 then (0 : ℝ) else s ^ m)
         rw [ite_eq_right hm, norm_jacobiTheta₂_term, h_zim,
-            hs_def, ← Real.exp_nat_mul]
+            hs_def, ← Real.exp_natCast_mul]
         apply Real.exp_le_exp.mpr
         have h_cast : ((Int.negSucc m : ℤ) : ℝ) = -((m : ℝ) + 1) := by
           rw [Int.cast_negSucc]; push_cast; ring

@@ -143,7 +143,7 @@ theorem aemeasurable_iSup_oneOptimal {Θ : Type*} [MeasurableSpace Θ] [Standard
       ∃ t : unitInterval, c < V (q.1.1, q.1.2.1, q.1.2.2.1 t)}
     have hev : ∀ t : unitInterval,
         Continuous fun γ : Infra.Measurability.BVCurves (Pt m) => γ.1 t :=
-      fun t => (continuous_eval_const t).comp continuous_subtype_val
+      fun t => (continuous_eval_const t).comp continuous_subtypeVal
     have hγ : Measurable fun q : K × Θ => q.1.2.2 := measurable_fst.snd.snd
     have hu : Measurable fun q : K × Θ => q.1.1 := measurable_fst.fst
     have hv : Measurable fun q : K × Θ => q.1.2.1 := measurable_fst.snd.fst

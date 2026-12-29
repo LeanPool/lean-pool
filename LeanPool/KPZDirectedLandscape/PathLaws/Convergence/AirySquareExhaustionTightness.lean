@@ -27,8 +27,8 @@ theorem isTightMeasureSet_plane_of_square_restrictions
     let W (m : ℕ) := {u : (Set.univ : Set ℝ) // |(u : ℝ)| ≤ (m + 1 : ℕ)}
     let e (m : ℕ) : C(W m × W m, ℝ × ℝ) :=
       ⟨fun u => (u.1.val.val, u.2.val.val),
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)).prodMk
-          (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))⟩
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst)).prodMk
+          (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))⟩
     (∀ m : ℕ, IsTightMeasureSet
       ((fun P : ProbabilityMeasure C(ℝ × ℝ, ℝ) =>
         (P.map (fun f => f.comp (e m))).toMeasure) '' S)) →
@@ -59,8 +59,8 @@ theorem isTightMeasureSet_plane_of_square_restrictions
           (hN _ ⟨x.1, x.2, rfl⟩).trans ((le_max_right _ _).trans (hm.le.trans hm'))⟩
       let j : C(A, W m × W m) :=
         ⟨fun x => (⟨⟨x.1.1, trivial⟩, (hsub x).1⟩, ⟨⟨x.1.2, trivial⟩, (hsub x).2⟩),
-          ((continuous_fst.comp continuous_subtype_val).subtype_mk _ |>.subtype_mk _).prodMk
-            ((continuous_snd.comp continuous_subtype_val).subtype_mk _ |>.subtype_mk _)⟩
+          ((continuous_fst.comp continuous_subtypeVal).subtype_mk _ |>.subtype_mk _).prodMk
+            ((continuous_snd.comp continuous_subtypeVal).subtype_mk _ |>.subtype_mk _)⟩
       obtain ⟨g, _, hg⟩ := hw m
       exact ⟨g.comp j, (ContinuousMap.continuous_precomp j).continuousAt.tendsto.comp hg⟩
     obtain ⟨f, hf⟩ :=

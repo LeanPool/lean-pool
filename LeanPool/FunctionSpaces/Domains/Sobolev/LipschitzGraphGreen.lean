@@ -411,7 +411,7 @@ theorem abs_normalWeight_le (v : V) (x' : Ω.hyperplane) :
 
 /-- The normal weight is measurable. -/
 theorem measurable_normalWeight (v : V) : Measurable (Ω.normalWeight v) :=
-  ((continuous_subtype_val.measurable.comp Ω.measurable_gradPhi).inner measurable_const).sub
+  ((continuous_subtypeVal.measurable.comp Ω.measurable_gradPhi).inner measurable_const).sub
     measurable_const
 
 /-! ### The ray integral from the graph -/

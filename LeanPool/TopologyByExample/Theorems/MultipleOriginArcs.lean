@@ -57,7 +57,7 @@ theorem EverywhereDoubledLine.locallyArcConnectedSpace :
 theorem ModifiedTelophase.not_biconnected : ¬ BiconnectedSpace ModifiedTelophase := by
   intro _
   let f (t : unitInterval) : ModifiedTelophase := emb ⟨t.val, t.property.1⟩
-  have hcont : Continuous f := continuous_emb.comp (continuous_subtype_val.subtype_mk _)
+  have hcont : Continuous f := continuous_emb.comp (continuous_subtypeVal.subtype_mk _)
   let p : Path (f 0) (f 1) := ⟨⟨f, hcont⟩, rfl, rfl⟩
   apply BiconnectedSpace.not_injective_path p
   exact fun _ _ he ↦ Subtype.ext (congrArg (fun r : ℝ≥0 ↦ (r : ℝ)) (emb_injective he))
@@ -144,6 +144,6 @@ theorem Telophase.locallyArcConnectedSpace : LocallyArcConnectedSpace Telophase 
 
 /-- The two copies of the endpoint prevent arc connectedness of the telophase space. -/
 theorem Telophase.not_arcConnectedSpace : ¬ ArcConnectedSpace Telophase :=
-  WithOrigins.not_arcConnectedSpace Subtype.val continuous_subtype_val Subtype.val_injective
+  WithOrigins.not_arcConnectedSpace Subtype.val continuous_subtypeVal Subtype.val_injective
 
 end TopologyByExample

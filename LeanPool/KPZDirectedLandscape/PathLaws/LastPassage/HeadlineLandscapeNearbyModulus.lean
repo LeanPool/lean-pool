@@ -382,7 +382,7 @@ private theorem centered_chart_edge_readout (g : Field) (f : DyadicLandscape)
   have hv := congrArg (fun S : C(ℝ × ℝ, ℝ) => S (v.1 0, v.1 1)) (hAgree I)
   change g (continuumMetricPoint (v.1 0) (v.1 1) I.1.1.1 I.1.2.1 I.2) = _ at hv
   rw [hp] at hv
-  rw [dyadicStationary, ContinuousMap.add_apply, ← hv]
+  rw [dyadicStationary, add_apply, ← hv]
   simp [strictTimeDurationHomeomorph, hstart, hend]
 
 local notation "EdgeWeight[" B "," K "," i "," n "," j "," A "]" =>

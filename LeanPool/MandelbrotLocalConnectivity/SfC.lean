@@ -157,7 +157,7 @@ lemma S_null {i : Fin N} {s : Bool} {V : Set T} (hV : X.S i s ⊆ V) {x : V} (γ
   have hr : ∀ t, (γ t : T) ∈ range X.B := fun t => image_subset_range _ _ (hγ t)
   let b : I → Fin N × ℝ × ℝ := fun t => X.inv ⟨γ t, hr t⟩
   have hb : Continuous b :=
-    X.inv_cont.comp ((continuous_subtype_val.comp γ.continuous).subtype_mk _)
+    X.inv_cont.comp ((continuous_subtypeVal.comp γ.continuous).subtype_mk _)
   have hbf : ∀ t, X.B (b t) = γ t := fun t => X.B_inv _
   have hbi : ∀ t, (b t).1 = i ∧ Sg s (b t).2.2 := fun t =>
     by
@@ -232,7 +232,7 @@ lemma S_pc (i : Fin N) (s : Bool) : IsPathConnected (X.S i s) :=
   obtain ⟨q, hq⟩ :=
     X.S_join (V := univ) (subset_univ _) (x := ⟨_, trivial⟩) (y := ⟨y, trivial⟩)
       (X.m_mem i s) hy
-  exact ⟨q.map continuous_subtype_val, hq⟩
+  exact ⟨q.map continuous_subtypeVal, hq⟩
 
 lemma S_face {i : Fin N} {s : Bool} {v : X.Face} {x : T} (h : x ∈ X.S i s) (hv : x ∈ v.1) :
     X.S i s ⊆ v.1 :=
@@ -274,9 +274,9 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
     (φ : ∀ v : X.Face, FundamentalGroup v.1 (a v) →* K) (w : Fin N → K) :
     ∃ F : Coc T K,
       (∀ (v : X.Face) (γ : Path (a v) (a v)),
-          F.c (γ.map continuous_subtype_val) =
+          F.c (γ.map continuous_subtypeVal) =
             φ v (.fromPath (Path.Homotopic.Quotient.mk γ))) ∧
-        (∃ u : X.Face → K, ∀ v i s h, F.c ((κ v i s h).map continuous_subtype_val) = u v) ∧
+        (∃ u : X.Face → K, ∀ v i s h, F.c ((κ v i s h).map continuous_subtypeVal) = u v) ∧
           ∀ i, F.c (X.cross i) = w i :=
   by
   classical
@@ -410,7 +410,7 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
     fun v x y x' y' γ γ' h =>
     by
     obtain ⟨i, s, h5⟩ :=
-      X.stay (continuous_subtype_val.comp γ.continuous)
+      X.stay (continuous_subtypeVal.comp γ.continuous)
         (fun t => by change (γ t : T) ∈ _; rw [h t]; exact (γ' t).2) fun t => v.sub (γ t).2
     have hx : (x' : T) ∈ X.S i s := by
       have := h5 0

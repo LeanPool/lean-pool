@@ -79,7 +79,7 @@ theorem continuous_upperCellTimeChangedTrajectory :
         (fun q : UpperCellTrajectory L × ℝ≥0 =>
           q.1.2.1 (upperCellInverseTime L ρ hm hρ q.2 q.1))
     have hpath : Continuous (fun q : UpperCellTrajectory L × ℝ≥0 => q.1.2.1) :=
-      continuous_subtype_val.comp (continuous_snd.comp continuous_fst)
+      continuous_subtypeVal.comp (continuous_snd.comp continuous_fst)
     have hswap : Continuous (fun q : UpperCellTrajectory L × ℝ≥0 => (q.2, q.1)) :=
       continuous_snd.prodMk continuous_fst
     have hclock :

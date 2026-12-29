@@ -334,7 +334,7 @@ theorem PolytopeSet.exists_polygon_labelling {C : Set E} (hC : PolytopeSet C)
         ∃ i : Fin (n + 3), (y = x i ∧ z = x (i + 1)) ∨ (y = x (i + 1) ∧ z = x i) := by
   obtain ⟨A, hAalt, hA⟩ := exists_alt_ne_zero h2
   have hne : C.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at h2
     omega
@@ -456,7 +456,7 @@ theorem PolytopeSet.polygon_face_cases {C : Set E} (hC : PolytopeSet C)
     (G : Set E) = ∅ ∨ (∃ v ∈ Set.extremePoints ℝ C, (G : Set E) = {v}) ∨
       (∃ v w, IsEdge C v w ∧ (G : Set E) = segment ℝ v w) ∨ (G : Set E) = C := by
   have hne : C.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at h2
     omega

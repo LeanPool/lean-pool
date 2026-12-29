@@ -114,6 +114,6 @@ theorem brownianBridge_affine_channel_tail
     ring
   have hn := ContinuousMap.norm_coe_le_norm (p - brownianBridgePath h y x 0) u
   apply hu.trans
-  simpa only [ContinuousMap.sub_apply, Real.norm_eq_abs, hc] using hn
+  simpa only [sub_apply, Real.norm_eq_abs, hc] using hn
 
 end PathLaws

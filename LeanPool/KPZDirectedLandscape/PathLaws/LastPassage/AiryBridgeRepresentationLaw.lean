@@ -86,8 +86,8 @@ theorem measurable_orderedBrownianBridgeKernel_endpoints {n : ℕ} (T : ℝ≥0)
   have hm : Measurable (fun q : {x : Fin n → ℝ // StrictMono x} ×
       {y : Fin n → ℝ // StrictMono y} => orderedBridgeRestricted T hT q.1.1 q.2.1) :=
     (measurable_orderedBridgeRestricted_endpoints T hT).comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk
-        (measurable_subtype_coe.comp measurable_snd))
+      ((measurable_subtypeVal.comp measurable_fst).prodMk
+        (measurable_subtypeVal.comp measurable_snd))
   apply Measure.measurable_of_measurable_coe
   intro E hE
   change Measurable (fun q : {x : Fin n → ℝ // StrictMono x} ×
@@ -239,7 +239,7 @@ theorem measurable_varianceTwoBridgeLaw_endpoints {n : ℕ} (T : ℝ≥0)
   have hscale : Measurable scale := by
     apply Measurable.subtype_mk
     exact Measurable.of_eval fun i => ((measurable_pi_apply i).comp
-      measurable_subtype_coe).div_const _
+      measurable_subtypeVal).div_const _
   -- Normalize before rescaling, using the shared spatial pushforward identity.
   have hm := (Measure.measurable_map S hS).comp
     ((measurable_orderedBrownianBridgeKernel_endpoints T hT).comp
@@ -272,7 +272,7 @@ theorem measurable_componentEndpoint {n ℓ m : ℕ} {δ : ℝ}
   apply Measurable.subtype_mk
   apply Measurable.of_eval
   intro i
-  exact (measurable_pi_apply r).comp ((measurable_pi_apply (rows i)).comp measurable_subtype_coe)
+  exact (measurable_pi_apply r).comp ((measurable_pi_apply (rows i)).comp measurable_subtypeVal)
 
 
 /-- The rows connected to a vertex in its cell, for a fixed adjacency matrix

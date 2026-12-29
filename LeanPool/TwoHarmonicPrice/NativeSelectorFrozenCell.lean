@@ -79,7 +79,7 @@ theorem cellPath_continuous (i : ι) : Continuous (cellPath J σ i) := by
   intro j _
   exact
     (continuous_eval.comp
-          ((continuous_subtype_val.comp
+          ((continuous_subtypeVal.comp
                 ((continuous_apply (i, j)).comp continuous_fst)).prodMk
             continuous_snd)).smul
       continuous_const

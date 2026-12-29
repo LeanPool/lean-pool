@@ -56,7 +56,7 @@ theorem planarSave_probability_pos (F : Measure ℝ≥0) [IsProbabilityMeasure F
   have hb := reg_measure_Iic_pos_of_minWeight_lt F
     (show minWeight F < b from lt_add_of_pos_right _ (Real.toNNReal_pos.mpr he))
   have hfin : F (Iic b) ^ N ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top
-    (by simpa only [one_pow] using pow_le_pow_left' (prob_le_one : F (Iic b) ≤ 1) N)
+    (by simpa only [one_pow] using pow_le_pow_left (prob_le_one : F (Iic b) ≤ 1) N)
   have hne : F (Iic b) ≠ 0 := by
     intro hz
     exact hb.ne' (by simp only [Measure.real, hz, ENNReal.toReal_zero])

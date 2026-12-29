@@ -43,8 +43,8 @@ theorem ae_compatible_of_pointwise {ι : Type*} [Countable ι]
     exact closure_minimal
       (t := {y : ↥(S i ∩ S j) | f i ⟨y.1, y.2.1⟩ = f j ⟨y.1, y.2.2⟩})
       (fun y hy => hf y hy) (isClosed_eq
-      ((f i).continuous.comp (continuous_subtype_val.subtype_mk _))
-      ((f j).continuous.comp (continuous_subtype_val.subtype_mk _))) (hdense x)
+      ((f i).continuous.comp (continuous_subtypeVal.subtype_mk _))
+      ((f j).continuous.comp (continuous_subtypeVal.subtype_mk _))) (hdense x)
   -- Countability of the index set gives one event for all pairs.
   filter_upwards [ae_all_iff.2 (fun i => ae_all_iff.2 (hp i))] with f hf
   intro i j x hi hj

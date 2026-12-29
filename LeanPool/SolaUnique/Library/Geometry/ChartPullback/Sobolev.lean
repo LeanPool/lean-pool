@@ -681,7 +681,7 @@ theorem X3_pairL_mem {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)
         (Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target) ×
           Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target))) ∈
         sobolevSubmodule ⟨Ψ.source, Ψ.open_source⟩ r} :=
-    hclosed.preimage ((x3PairL h r).continuous.comp continuous_subtype_val)
+    hclosed.preimage ((x3PairL h r).continuous.comp continuous_subtypeVal)
   obtain ⟨ws, fs, hfs, hlim⟩ := exists_smoothOn_approx ⟨Ψ.target, Ψ.open_target⟩ r w
   exact hS.mem_of_tendsto hlim
     (Eventually.of_forall fun j => X3_mem_of_smooth h (ws j) (hfs j).1 (hfs j).2)

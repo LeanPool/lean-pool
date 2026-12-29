@@ -758,7 +758,7 @@ theorem continuous_tensorMat_mulVec_apply (v : (Fin n → Fin d) → ℂ) (f : F
   refine continuous_finsetSum _ fun g _ => ?_
   refine Continuous.mul ?_ continuous_const
   exact continuous_finsetProd _ fun i _ =>
-    (continuous_subtype_val.matrix_elem (f i) (g i))
+    (continuous_subtypeVal.matrix_elem (f i) (g i))
 
 theorem integrable_of_continuous_unitary {φ : Matrix.unitaryGroup (Fin d) ℂ → ℂ}
     (hφ : Continuous φ) : Integrable φ (unitaryHaar d) :=
@@ -1215,8 +1215,8 @@ theorem integrable_flagMinorProd_conj (p : Nat.Partition n) (d : ℕ)
             ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * M * (U : Matrix (Fin d) (Fin d) ℂ)))
       (unitaryHaar d) :=
   integrable_of_continuous_unitary ((continuous_flagMinorProd p d hcol).comp
-    ((continuous_subtype_val.matrix_conjTranspose.matrix_mul continuous_const).matrix_mul
-      continuous_subtype_val))
+    ((continuous_subtypeVal.matrix_conjTranspose.matrix_mul continuous_const).matrix_mul
+      continuous_subtypeVal))
 
 /-- Conjugating a partial Gram sum conjugates its vectors. -/
 theorem conjTranspose_mul_colGramSum_mul {d : ℕ} (V : Matrix (Fin d) (Fin n) ℂ)

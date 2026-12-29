@@ -187,7 +187,7 @@ private lemma reg_subtype_aux [RegularModel X n]
   have := reg_zero X n
   constructor
   · exact fun _ => mem_chartSource_subtype.mpr (mem_chartSource _)
-  · intro x; rw [chartSource_subtype]; exact (isOpen_chartSource _).preimage continuous_subtype_val
+  · intro x; rw [chartSource_subtype]; exact (isOpen_chartSource _).preimage continuous_subtypeVal
   · intro x y hy
     apply Subtype.ext
     rw [chartInverse_subtype (show fullChart x y ∈ chartImage x from ⟨y,hy,rfl⟩)]

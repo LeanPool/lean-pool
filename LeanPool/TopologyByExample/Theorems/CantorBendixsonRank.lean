@@ -54,7 +54,7 @@ def cbDerivedSetIter : ℕ → Set X → Set X
 
 /-- A topological space has *finite Cantor–Bendixson rank* if some finite iterate of the derived
 set of `Set.univ` is empty. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class FiniteCantorBendixsonRankSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Some finite derived set is empty. -/
   exists_cbDerivedSetIter_eq_empty : ∃ n : ℕ, cbDerivedSetIter n (univ : Set X) = ∅
@@ -197,7 +197,7 @@ private theorem cbDerivedSet_subtype_val {D : Set X} (s : Set D) :
     refine ⟨⟨⟨x, hxD⟩, hxs, rfl⟩, ?_⟩
     rw [mem_closure_iff]
     intro U hUo hxU
-    have hpre : IsOpen (Subtype.val ⁻¹' U : Set D) := hUo.preimage continuous_subtype_val
+    have hpre : IsOpen (Subtype.val ⁻¹' U : Set D) := hUo.preimage continuous_subtypeVal
     obtain ⟨y, hyU, hys, hyx⟩ := mem_closure_iff.mp hxcl _ hpre hxU
     exact ⟨y.val, hyU, ⟨y, hys, rfl⟩, fun h ↦ hyx (Subtype.ext h)⟩
   · rintro ⟨⟨⟨x, hxD⟩, hxs, rfl⟩, hxcl⟩
@@ -226,8 +226,8 @@ private theorem normalSpace_of_isClosed {D : Set X} [NormalSpace X] (hD : IsClos
   have hdisj : Disjoint (Subtype.val '' s) (Subtype.val '' t) :=
     Set.disjoint_image_of_injective Subtype.val_injective hst
   obtain ⟨U, V, hUo, hVo, hsU, htV, hUV⟩ := normal_separation hs' ht' hdisj
-  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hUo.preimage continuous_subtype_val,
-    hVo.preimage continuous_subtype_val, fun a ha ↦ hsU ⟨a, ha, rfl⟩,
+  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hUo.preimage continuous_subtypeVal,
+    hVo.preimage continuous_subtypeVal, fun a ha ↦ hsU ⟨a, ha, rfl⟩,
     fun b hb ↦ htV ⟨b, hb, rfl⟩, hUV.preimage Subtype.val⟩
 
 /-- Every regular, normal space of finite Cantor–Bendixson rank is zero-dimensional. -/
@@ -266,7 +266,7 @@ theorem zeroDimensionalSpace_of_regularSpace_of_normalSpace_of_finiteCBRank
     · obtain ⟨C, ⟨hCnhds, hCcl⟩, hCU⟩ := (closed_nhds_basis x).mem_iff.mp (hUo.mem_nhds hxU)
       obtain ⟨V, hVC, hVo, hxV⟩ := mem_nhds_iff.mp hCnhds
       have hVclU : closure V ⊆ U := (closure_minimal hVC hCcl).trans hCU
-      have hVD_open : IsOpen (Subtype.val ⁻¹' V : Set D) := hVo.preimage continuous_subtype_val
+      have hVD_open : IsOpen (Subtype.val ⁻¹' V : Set D) := hVo.preimage continuous_subtypeVal
       obtain ⟨K, ⟨hKclop, hxK⟩, hKsub⟩ :=
         (zeroDimensionalSpace_iff_nhds_hasBasis_isClopen.mp hD_zd ⟨x, hxD⟩).mem_iff.mp
           (hVD_open.mem_nhds hxV)

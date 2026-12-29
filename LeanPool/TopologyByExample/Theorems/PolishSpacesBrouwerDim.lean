@@ -142,7 +142,7 @@ theorem countableDimensionalSpace_of_isEmbedding {Y : Type v} [TopologicalSpace 
       have hcomp : Topology.IsInducing (Subtype.val ∘ g) :=
         hf.isInducing.comp Topology.IsInducing.subtypeVal
       exact Topology.IsInducing.of_comp (g := Subtype.val)
-        (hf.continuous.comp continuous_subtype_val |>.subtype_mk _) continuous_subtype_val hcomp
+        (hf.continuous.comp continuous_subtypeVal |>.subtype_mk _) continuous_subtypeVal hcomp
     exact zeroDimensionalSpace_of_isInducing hg
 
 end SubspaceInheritance
@@ -1025,7 +1025,7 @@ theorem fixedPointProperty_fin_unitInterval (n : ℕ) :
           (f x0 i : ℝ) ≤ (x0 i : ℝ)).2
       · exact (Fin.castSucc_ne_last i hc.symm).elim
     have hcont_i : Continuous (fun z : Fin n → unitInterval ↦ (z i : ℝ)) :=
-      continuous_subtype_val.comp (continuous_apply i)
+      continuous_subtypeVal.comp (continuous_apply i)
     have hf_lim : Tendsto (fun r ↦ (f (p (φ r) i.castSucc) i : ℝ)) atTop (𝓝 (f x i : ℝ)) :=
       (hcont_i.comp hf).continuousAt.tendsto.comp (hlim_all i.castSucc)
     have hx_lim : Tendsto (fun r ↦ (p (φ r) i.castSucc i : ℝ)) atTop (𝓝 (x i : ℝ)) :=
@@ -1049,7 +1049,7 @@ theorem fixedPointProperty_fin_unitInterval (n : ℕ) :
           rw [hzero]
           exact (f (p (φ r) (Fin.last n)) i).property.1
     have hcont_i : Continuous (fun z : Fin n → unitInterval ↦ (z i : ℝ)) :=
-      continuous_subtype_val.comp (continuous_apply i)
+      continuous_subtypeVal.comp (continuous_apply i)
     have hx_lim : Tendsto (fun r ↦ (p (φ r) (Fin.last n) i : ℝ)) atTop (𝓝 (x i : ℝ)) :=
       hcont_i.continuousAt.tendsto.comp (hlim_all (Fin.last n))
     have hf_lim : Tendsto (fun r ↦ (f (p (φ r) (Fin.last n)) i : ℝ)) atTop (𝓝 (f x i : ℝ)) :=
@@ -1125,17 +1125,17 @@ theorem not_coveringDimLe_fin_unitInterval (n : ℕ) :
         ext x; simp
       rw [heq]
       exact isOpen_iInter_of_finite fun j ↦
-        isOpen_lt (continuous_subtype_val.comp (continuous_apply j)) continuous_const
+        isOpen_lt (continuous_subtypeVal.comp (continuous_apply j)) continuous_const
     · simp only [U, Fin.lastCases_castSucc]
       have h1 : IsOpen {x : Fin d → unitInterval | (0 : ℝ) < (x i : ℝ)} :=
-        isOpen_lt continuous_const (continuous_subtype_val.comp (continuous_apply i))
+        isOpen_lt continuous_const (continuous_subtypeVal.comp (continuous_apply i))
       have h2 : IsOpen {x : Fin d → unitInterval | ∀ j : Fin d, j < i → (x j : ℝ) < 1} := by
         have heq : {x : Fin d → unitInterval | ∀ j : Fin d, j < i → (x j : ℝ) < 1} =
             ⋂ j : {j : Fin d // j < i}, {x : Fin d → unitInterval | (x j.val : ℝ) < 1} := by
           ext x; simp
         rw [heq]
         exact isOpen_iInter_of_finite fun j ↦
-          isOpen_lt (continuous_subtype_val.comp (continuous_apply j.val)) continuous_const
+          isOpen_lt (continuous_subtypeVal.comp (continuous_apply j.val)) continuous_const
       exact h1.inter h2
   have hUcov : (⋃ k, U k) = univ := by
     ext x
@@ -1230,8 +1230,8 @@ theorem not_dimAtMostOneSpace_plane : ¬DimAtMostOneSpace (ℝ × ℝ) := by
   intro h
   let f : unitInterval × unitInterval → ℝ × ℝ := fun p ↦ (p.1, p.2)
   have hf : Topology.IsClosedEmbedding f :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd)).isClosedEmbedding fun p q hpq ↦
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd)).isClosedEmbedding fun p q hpq ↦
       Prod.ext (Subtype.ext (congrArg Prod.fst hpq)) (Subtype.ext (congrArg Prod.snd hpq))
   exact not_dimAtMostOneSpace_unitInterval_sq (dimAtMostOneSpace_of_isClosedEmbedding hf)
 
@@ -1239,7 +1239,7 @@ theorem not_dimAtMostOneSpace_plane : ¬DimAtMostOneSpace (ℝ × ℝ) := by
 theorem not_dimAtMostOneSpace_torus : ¬DimAtMostOneSpace (Circle × Circle) := by
   intro h
   let g : unitInterval → Circle := fun t ↦ Circle.exp (t : ℝ)
-  have hg_cont : Continuous g := Circle.exp.continuous.comp continuous_subtype_val
+  have hg_cont : Continuous g := Circle.exp.continuous.comp continuous_subtypeVal
   have hg_inj : Function.Injective g := by
     intro a b hab
     have hval : Complex.exp ((a : ℝ) * Complex.I) = Complex.exp ((b : ℝ) * Complex.I) :=
@@ -1280,8 +1280,8 @@ theorem not_dimAtMostOneSpace_closedHalfPlane :
     ⟨(b : ℝ) / 2, ⟨by linarith [b.property.1], by linarith [b.property.2]⟩⟩
   let f : unitInterval × unitInterval → ℝ × Set.Ico (0 : ℝ) 1 := fun p ↦ (p.1, g p.2)
   have hf_cont : Continuous f :=
-    (continuous_subtype_val.comp continuous_fst).prodMk
-      (((continuous_subtype_val.comp continuous_snd).div_const 2).subtype_mk _)
+    (continuous_subtypeVal.comp continuous_fst).prodMk
+      (((continuous_subtypeVal.comp continuous_snd).div_const 2).subtype_mk _)
   have hf_inj : Function.Injective f := by
     intro p q hpq
     have h1 : (p.1 : ℝ) = (q.1 : ℝ) := congrArg Prod.fst hpq
@@ -1320,12 +1320,12 @@ theorem not_dimAtMostOneSpace_sphere :
   have hraw_cont : Continuous raw := by
     refine (PiLp.continuous_toLp 2 (fun _ : Fin 3 ↦ ℝ)).comp (continuous_pi fun i ↦ ?_)
     fin_cases i
-    · exact (continuous_subtype_val.comp continuous_fst).div_const 2
-    · exact (continuous_subtype_val.comp continuous_snd).div_const 2
+    · exact (continuous_subtypeVal.comp continuous_fst).div_const 2
+    · exact (continuous_subtypeVal.comp continuous_snd).div_const 2
     · exact Real.continuous_sqrt.comp
         ((continuous_const.sub
-          (((continuous_subtype_val.comp continuous_fst).div_const 2).pow 2)).sub
-          (((continuous_subtype_val.comp continuous_snd).div_const 2).pow 2))
+          (((continuous_subtypeVal.comp continuous_fst).div_const 2).pow 2)).sub
+          (((continuous_subtypeVal.comp continuous_snd).div_const 2).pow 2))
   have hf_inj : Function.Injective f := by
     intro p q hpq
     have hraw_eq : raw p = raw q := congrArg Subtype.val hpq
@@ -1354,7 +1354,7 @@ theorem not_finiteDimensionalSpace_hilbertCube : ¬FiniteDimensionalSpace (ℕ �
 private lemma isClosedEmbedding_hilbertCube_to_realPower :
     Topology.IsClosedEmbedding (fun x : ℕ → unitInterval ↦ fun k : ℕ ↦ (x k : ℝ)) := by
   have hcont : Continuous (fun x : ℕ → unitInterval ↦ fun k : ℕ ↦ (x k : ℝ)) :=
-    continuous_pi fun k ↦ continuous_subtype_val.comp (continuous_apply k)
+    continuous_pi fun k ↦ continuous_subtypeVal.comp (continuous_apply k)
   exact hcont.isClosedEmbedding fun x y h ↦ funext fun k ↦ Subtype.ext (congrFun h k)
 
 /-- The countable real power `ℕ → ℝ` does not have covering dimension `≤ 1`. -/
@@ -1396,7 +1396,7 @@ theorem cube_partition_nonempty_iInter (n : ℕ) (L : Fin n → Set (Fin n → u
     fun x i ↦ Set.projIcc (0 : ℝ) 1 zero_le_one ((x i : ℝ) + g i x)
   have hf_cont : Continuous f :=
     continuous_pi fun i ↦ continuous_projIcc.comp
-      ((continuous_subtype_val.comp (continuous_apply i)).add (hg_cont i))
+      ((continuous_subtypeVal.comp (continuous_apply i)).add (hg_cont i))
   obtain ⟨x, hx⟩ := (fixedPointProperty_fin_unitInterval n).out f hf_cont
   refine ⟨x, mem_iInter.2 fun i ↦ ?_⟩
   have hUc_ne : (U i)ᶜ.Nonempty := by

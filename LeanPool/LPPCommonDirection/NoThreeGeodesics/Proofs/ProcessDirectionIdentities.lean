@@ -101,7 +101,7 @@ theorem tendsto_left_of_face_endpoint (f : Direction → ℝ) (l ξ : Direction)
   · have hDirection : l = ξ := interiorDirection_eq_of_first_coordinate (by exact_mod_cast hEq)
     simpa only [hDirection] using hLimit
   · have hNear : ∀ᶠ ζ : Direction in 𝓝 ξ, l.1.1 < ζ.1.1 :=
-      (continuous_fst.comp continuous_subtype_val).continuousAt.eventually
+      (continuous_fst.comp continuous_subtypeVal).continuousAt.eventually
         (Ioi_mem_nhds hLt)
     apply tendsto_const_nhds.congr'
     filter_upwards [hNear.filter_mono nhdsWithin_le_nhds,
@@ -122,7 +122,7 @@ theorem tendsto_right_of_face_endpoint (f : Direction → ℝ) (ξ r : Direction
   · have hDirection : ξ = r := interiorDirection_eq_of_first_coordinate (by exact_mod_cast hEq)
     simpa only [hDirection] using hLimit
   · have hNear : ∀ᶠ ζ : Direction in 𝓝 ξ, ζ.1.1 < r.1.1 :=
-      (continuous_fst.comp continuous_subtype_val).continuousAt.eventually
+      (continuous_fst.comp continuous_subtypeVal).continuousAt.eventually
         (Iio_mem_nhds hLt)
     apply tendsto_const_nhds.congr'
     filter_upwards [hNear.filter_mono nhdsWithin_le_nhds,

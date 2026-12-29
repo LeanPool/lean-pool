@@ -88,7 +88,7 @@ theorem Stage.port_meets_subcontinuum (A : Stage) {S : Set A.carrier}
 def initialStage : Stage := by
   let : LocallyPathConnectedSpace I := (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace
   let D := CountableLinearCover.ofRealInjection
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(I, ℝ)) Subtype.val_injective
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(I, ℝ)) Subtype.val_injective
   have hI : HereditarilyUnicoherentSpace I := fun _ _ _ hS _ hT ↦
     (hS.ordConnected.inter hT.ordConnected).isPreconnected
   exact {

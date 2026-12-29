@@ -185,7 +185,7 @@ theorem exists_lift_c {E X E' : Type*} [TopologicalSpace E] [TopologicalSpace X]
       ⟨a, ha⟩ ⟨e, by rw [mem_preimage, he]; exact hfT ha⟩ (Subtype.ext he)
   refine ⟨fun x => if hx : x ∈ C then (F ⟨x, hx⟩).1 else e, ?_, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp F.continuous).congr fun x => ?_
+    refine (continuous_subtypeVal.comp F.continuous).congr fun x => ?_
     simp [Set.domRestrict]
   · simp [ha, h1]
   · intro x hx; simp only [hx, dite_true]; exact congrArg Subtype.val (congrFun h2 ⟨x, hx⟩)

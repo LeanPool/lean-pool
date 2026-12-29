@@ -99,7 +99,7 @@ private theorem exists_measurable_contact_version {m M : ℝ} (X : Setting.{u} 1
       have hv_eq {x : Pt 1} (hx : x ∈ strip n) : v (c, ω) x = Fr.V x := by
         change (⨅ y : t, V ω (x, y.val.val)) = ⨅ y : terminal n, Fr.d x y
         rw [ht.ciInf' (f := fun y : terminal n => V ω (x, y.val))
-          ((hVc ω).comp (continuous_const.prodMk continuous_subtype_val))]
+          ((hVc ω).comp (continuous_const.prodMk continuous_subtypeVal))]
         refine iInf_congr fun y => hd hx ?_
         have hy : Pt.lon y.val = n := y.property
         exact ⟨by rw [hy]; exact h₀, hy.le⟩
@@ -108,9 +108,9 @@ private theorem exists_measurable_contact_version {m M : ℝ} (X : Setting.{u} 1
       have hB_eq {x : Pt 1} (hx : x ∈ strip n) : B (c, ω) x = Fr.B x + c :=
         congrArg (· + c) (hd hb hx)
       have hAc : Continuous (fun x : W => A (c, ω) x.val) :=
-        (hVc ω).comp (continuous_const.prodMk continuous_subtype_val)
+        (hVc ω).comp (continuous_const.prodMk continuous_subtypeVal)
       have hBc : Continuous (fun x : W => B (c, ω) x.val) :=
-        ((hVc ω).comp (continuous_const.prodMk continuous_subtype_val)).add continuous_const
+        ((hVc ω).comp (continuous_const.prodMk continuous_subtypeVal)).add continuous_const
       have htypeA : (∃ x : s, A (c, ω) x.val.val < B (c, ω) x.val.val) ↔
           ∃ x ∈ strip n, dist x (label p) ≤ h ∧ Fr.IsTypeA c x := by
         rw [← contact_exists_lt_iff_dense hs hAc hBc]

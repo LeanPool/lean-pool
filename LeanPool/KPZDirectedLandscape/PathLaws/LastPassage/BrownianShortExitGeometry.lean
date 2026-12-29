@@ -280,7 +280,7 @@ private theorem horizontal_zero_apply (n : ℕ+) (a : ℝ)
     rateOneHorizontalProfiles n (rectangleDriftInputs n a g) 0 t =
       g 0 t + a * (t : ℝ) := by
   simp only [rateOneHorizontalProfiles, rectangleDriftInputs, ite_true,
-    ContinuousMap.add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+    add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
     Real.toNNReal_coe, ContinuousMap.id_apply]
   ring
 
@@ -302,7 +302,7 @@ private theorem horizontal_tail_profiles (k : ℕ) (a : ℝ)
     (if j.succ = 0 then ContinuousMap.id ℝ else 0) s =
       g ⟨(k + 1) - ((k + 1) - 1) + j.val, by omega⟩ (Real.toNNReal s)
   rw [ite_eq_right (Fin.succ_ne_zero j), ite_eq_right (Fin.succ_ne_zero j), hind]
-  simp only [ContinuousMap.zero_apply, add_zero]
+  simp only [zero_apply, add_zero]
 
 /-- The literal restricted horizontal supremum is the supremum over first
 jumps of the boundary increment plus the actual forward bulk; the time-zero

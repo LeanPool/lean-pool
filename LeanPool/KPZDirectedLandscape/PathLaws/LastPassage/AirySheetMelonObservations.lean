@@ -75,7 +75,7 @@ theorem measurable_sheetMelonJumpAt {n : ℕ} (a : TimeInterval) (ha : 0 ≤ a.v
   -- Evaluate the measurable optimizer and apply the affine inverse clock.
   have hv : Measurable (fun w : Fin (n + 1) → NonnegativePath =>
       (greatestOptimizer (sheetMelonRows w) a).val j.rev) :=
-    (measurable_pi_apply j.rev).comp (measurable_subtype_coe.comp
+    (measurable_pi_apply j.rev).comp (measurable_subtypeVal.comp
       ((measurable_greatestOptimizer a).comp (continuous_sheetMelonRows n).measurable))
   exact (hv.sub_const 1).div_const _
 

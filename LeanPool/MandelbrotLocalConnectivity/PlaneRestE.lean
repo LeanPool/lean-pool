@@ -98,12 +98,12 @@ lemma unif_lc {K : Set ℂ} (hK : IsCompact K) (hL : LocallyConnectedSpace K) {�
     obtain ⟨V, hV, v1, v2, v3⟩ :=
       locallyConnectedSpace_iff_subsets_isOpen_isConnected.1 hL x
         (Subtype.val ⁻¹' ball (x : ℂ) (ε / 2))
-        (continuous_subtype_val.continuousAt.preimage_mem_nhds
+        (continuous_subtypeVal.continuousAt.preimage_mem_nhds
           (ball_mem_nhds _ (by positivity)))
     obtain ⟨O, o1, rfl⟩ := isOpen_induced_iff.1 v1
     exact
       ⟨O, o1, v2, Subtype.val '' (Subtype.val ⁻¹' O), by rintro _ ⟨y, -, rfl⟩; exact y.2,
-        v3.isPreconnected.image _ continuous_subtype_val.continuousOn, fun y hy =>
+        v3.isPreconnected.image _ continuous_subtypeVal.continuousOn, fun y hy =>
         ⟨⟨y, hy.1⟩, hy.2, rfl⟩, by rintro _ ⟨y, hy, rfl⟩; exact hV hy⟩
   choose O o1 o2 S s1 s2 s3 s4 using h1
   obtain ⟨δ, hδ, h⟩ :=

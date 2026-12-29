@@ -51,7 +51,7 @@ def vectorPathOn {ι : Type*} (q : ℝ≥0)
     (w : ι → C(ℝ≥0, ℝ)) : C(Iic q, EuclideanSpace ℝ ι) :=
   ⟨fun u => brownianVectorEval u.1 w,
     (PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp
-      (continuous_pi fun i => (w i).continuous.comp continuous_subtype_val)⟩
+      (continuous_pi fun i => (w i).continuous.comp continuous_subtypeVal)⟩
 
 /-- The continuous vector increment path after a deterministic time, on
 the actual remaining interval in [BI-4.5]. -/
@@ -60,7 +60,7 @@ def vectorIncrementPathOn {ι : Type*} [Fintype ι] (s q : ℝ≥0)
   ⟨fun u => brownianVectorEval (s + u.1) w - brownianVectorEval s w,
     ((PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp
       (continuous_pi fun i => (w i).continuous.comp
-        (continuous_const.add continuous_subtype_val))).sub continuous_const⟩
+        (continuous_const.add continuous_subtypeVal))).sub continuous_const⟩
 
 private theorem comap_continuous_path {Ω I E : Type*}
     [TopologicalSpace I] [SecondCountableTopology I] [LocallyCompactSpace I]
@@ -162,7 +162,7 @@ theorem integral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ)
       (∫ u, f (OccupationExponential.prefixTime r u) ∂occupationTimeMeasure r.1) =
         ∫ u in Iic r, f u ∂μ := by
     have hc : Continuous (OccupationExponential.prefixTime r) :=
-      continuous_subtype_val.subtype_mk _
+      continuous_subtypeVal.subtype_mk _
     have he := (hc.isClosedEmbedding (fun u v h =>
       Subtype.ext (congrArg (fun w : Iic T => w.1) h))).measurableEmbedding
     exact (show MeasurePreserving (OccupationExponential.prefixTime r)
@@ -172,7 +172,7 @@ theorem integral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ)
       (∫ u, f (OccupationExponential.intervalTime s t hst u)
         ∂occupationTimeMeasure (t.1 - s.1)) = ∫ u in Icc s t, f u ∂μ := by
     have hc : Continuous (OccupationExponential.intervalTime s t hst) :=
-      (continuous_const.add continuous_subtype_val).subtype_mk _
+      (continuous_const.add continuous_subtypeVal).subtype_mk _
     have he := (hc.isClosedEmbedding (fun u v h =>
       Subtype.ext (add_left_cancel (congrArg Subtype.val h)))).measurableEmbedding
     exact (show MeasurePreserving (OccupationExponential.intervalTime s t hst)

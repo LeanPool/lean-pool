@@ -570,14 +570,14 @@ private theorem apCell_level_probability (v : ℝ) (k : ℕ) :
     rw [Real.exp_neg, ← one_div]
     apply one_div_le_one_div_of_le (by norm_num)
     have h2 := Real.add_one_le_exp 1
-    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h4]
     linarith only [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) (by linarith only [h2]) 4]
   have he : -(apCellLevelTail v k) = -v + ((k + 1 : ℕ) : ℝ) * (-4) := by
     unfold apCellLevelTail
     push_cast
     ring
-  rw [he, Real.exp_add, Real.exp_nat_mul, ENNReal.ofReal_mul (Real.exp_nonneg _)]
+  rw [he, Real.exp_add, Real.exp_natCast_mul, ENNReal.ofReal_mul (Real.exp_nonneg _)]
   refine mul_le_mul le_rfl ?_ (by positivity) (by positivity)
   have hh : ENNReal.ofReal (1 / 8 : ℝ) = (1 / 8 : ℝ≥0∞) := by
     norm_num [ENNReal.ofReal_div_of_pos]

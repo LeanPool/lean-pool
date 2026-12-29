@@ -1248,7 +1248,7 @@ private theorem Elliptic.HigherHomology.torusCubeCoordinates_apply (x : torusExt
 private theorem Elliptic.HigherHomology.torusSquareCoordinates_basis (i : Fin 3) :
     torusSquareCoordinates (torusSquareBasis i) = Pi.single i 1 := by
   ext j
-  simp only [torusSquareCoordinates_apply, Module.Basis.repr_self, Finsupp.single_eq_pi_single]
+  simp only [torusSquareCoordinates_apply, Module.Basis.repr_self, Finsupp.coe_single]
 
 private theorem Elliptic.HigherHomology.torusCubeCoordinates_basis (i : Fin 1) :
     torusCubeCoordinates (torusCubeBasis i) = 1 := by

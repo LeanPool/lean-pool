@@ -73,7 +73,7 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
       obtain ⟨W, w1, w2, w3⟩ := A.inj_near e.2
       have hPc : ContinuousAt (fun e : S h => P e) e :=
         (A.diff.continuousOn.continuousAt ((isOpen_S h).mem_nhds e.2)).comp
-          continuous_subtype_val.continuousAt
+          continuous_subtypeVal.continuousAt
       have h1 : ∀ᶠ e' : S h in 𝓝 e, P e' ∈ ball y r :=
         hPc.eventually_mem (isOpen_ball.mem_nhds he.1)
       have h2 : ContinuousAt (fun e : S h => G i (P e)) e :=
@@ -82,7 +82,7 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
       have h3 : ∀ᶠ e' : S h in 𝓝 e, G i (P e') ∈ W :=
         h2.eventually_mem (w1.mem_nhds (by rw [he.2]; exact w2))
       have h4 : ∀ᶠ e' : S h in 𝓝 e, (e' : ℂ) ∈ W :=
-        continuous_subtype_val.continuousAt.eventually_mem (w1.mem_nhds w2)
+        continuous_subtypeVal.continuousAt.eventually_mem (w1.mem_nhds w2)
       filter_upwards [h1, h3, h4] with e' k1 k3 k4 using ⟨k1, w3 k3 k4 (g3 i _ k1)⟩
   have hGU : ∀ i, ∀ v ∈ ball y r, ∀ hv : G i v ∈ S h, (⟨G i v, hv⟩ : S h) ∈ U i :=
     fun i v hv hm => by refine ⟨?_, ?_⟩ <;> simp only [g3 i v hv]; exact hv
@@ -90,18 +90,18 @@ theorem covering (hY : IsOpen Y) : IsCoveringMap A.maps.restrict := by
   refine
     (IsEvenlyCovered.of_trivialization (I := ι) (t :=
         IsOpen.trivializationDiscrete (f := f) U V
-          (isOpen_ball.preimage continuous_subtype_val)
+          (isOpen_ball.preimage continuous_subtypeVal)
           (fun i W hW => ⟨fun hWo => ?_, fun hWo => ?_⟩) (fun i e he e' he' hee => ?_)
           (fun i v hv => ?_) (fun i j hij => ?_) (fun e he => ?_))
         ?_).to_isEvenlyCovered_preimage
   · exact (hWo.preimage hfc).inter (hUo i)
   · have hc : Continuous fun v : V => (⟨G i v.1, g2 i v.2⟩ : S h) :=
       (ContinuousOn.comp_continuous (g1 i)
-            (continuous_subtype_val.comp continuous_subtype_val) fun v => v.2).subtype_mk
+            (continuous_subtypeVal.comp continuous_subtypeVal) fun v => v.2).subtype_mk
         _
     have h1 := hWo.preimage hc
     have h2 :=
-      (isOpen_ball.preimage continuous_subtype_val : IsOpen V).isOpenMap_subtype_val _ h1
+      (isOpen_ball.preimage continuous_subtypeVal : IsOpen V).isOpenMap_subtypeVal _ h1
     convert h2 using 1
     ext v; constructor
     · intro hv

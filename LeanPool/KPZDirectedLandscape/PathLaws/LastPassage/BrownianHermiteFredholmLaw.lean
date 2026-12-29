@@ -428,7 +428,7 @@ theorem brownian_hermite_endpoint_clock_factor (N k : ℕ) (t : ℕ → ℝ≥0)
       have h := brownian_normalized_correlation_clock (hpos k le_rfl) ht
       change Real.sqrt (t k : ℝ) / Real.sqrt (t 0 : ℝ) = Real.exp (-(s 0 - s k)) at h
       rw [show -(s 0 - s k) = s k - s 0 by ring] at h
-      rw [Real.exp_nat_mul, ← h, div_pow]
+      rw [Real.exp_natCast_mul, ← h, div_pow]
       rw [← mul_div_assoc]
       exact (mul_div_cancel_left₀ (v k) (hv 0 (Nat.zero_le _))).symm
 

@@ -472,7 +472,7 @@ private theorem yk10SigmaBnd {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)
     exact congrArg (fun p : Equiv.Perm (V3 × V3) => p d) h
   by_cases hEu : ee v (ePrimeP2 E f) = ∅
   · rw [hEu, Set.ncard_empty]; exact zero_le
-  · obtain ⟨u0, hu0⟩ := Set.nonempty_iff_ne_empty.mpr hEu
+  · obtain ⟨u0, hu0⟩ := Set.ne_empty_iff_nonempty.mp hEu
     have hu0soe : u0 ∈ Fan.setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f) := hEEsoe ▸ hu0
     by_cases hcA : ee v (ePrimeP2 E f) ⊆ {u0}
     · exact (Set.ncard_le_ncard hcA (Set.finite_singleton u0)).trans (by simp)

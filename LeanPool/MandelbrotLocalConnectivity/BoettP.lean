@@ -72,7 +72,7 @@ lemma not_const (hU : IsOpen U) (hF : DifferentiableOn ℂ F U)
           fun h4 => h1 h4)
       exact hxA (h3.and (hU.mem_nhds hxU))
   have h1 : A = univ :=
-    (isClopen_iff.1 ⟨hAc, hAo⟩).resolve_left (nonempty_iff_ne_empty.1 ⟨c, hA0⟩)
+    (isClopen_iff.1 ⟨hAc, hAo⟩).resolve_left (ne_empty_iff_nonempty.2 ⟨c, hA0⟩)
   have h2 : Bornology.IsBounded (univ : Set ℂ) := by
     rw [← h1]
     exact hKc.isBounded.subset hAK

@@ -446,18 +446,18 @@ theorem countablyMetacompactSpace_compl_basePt :
           {p : Level | 1 / ((k : ℝ) + 1) ≤ dist (toPlane p) basePlane})
   have hpiece_closed : ∀ j : ι, IsClosed (piece j) := by
     rintro (n | ⟨⟩ | k)
-    · exact (closedEmbedding_bandMap n.val).isClosed_range.preimage continuous_subtype_val
+    · exact (closedEmbedding_bandMap n.val).isClosed_range.preimage continuous_subtypeVal
     · have hcl : IsClosed ({z : Σ _ : ℝ, Level | z.1 ≠ 0}) := by
         rw [isClosed_sigma_iff]
         intro i
         by_cases hi : i = 0
         · simp [hi]
         · simp [hi]
-      exact ((closedEmbedding_bandMap 0).isClosedMap _ hcl).preimage continuous_subtype_val
+      exact ((closedEmbedding_bandMap 0).isClosedMap _ hcl).preimage continuous_subtypeVal
     · have hcl : IsClosed {p : Level | 1 / ((k : ℝ) + 1) ≤ dist (toPlane p) basePlane} :=
         isClosed_le continuous_const
           (BernsteinTPDCorkscrew.continuous_toPlane.dist continuous_const)
-      exact ((closedEmbedding_chart 0 0).isClosedMap _ hcl).preimage continuous_subtype_val
+      exact ((closedEmbedding_chart 0 0).isClosedMap _ hcl).preimage continuous_subtypeVal
   have hpiece_cover : ⋃ j : ι, piece j = univ := by
     apply eq_univ_of_forall
     intro x
@@ -496,7 +496,7 @@ theorem countablyMetacompactSpace_compl_basePt :
       have hf_emb : IsEmbedding f :=
         IsEmbedding.of_comp
           ((closedEmbedding_bandMap n.val).continuous.subtype_mk hne)
-          continuous_subtype_val (closedEmbedding_bandMap n.val).isEmbedding
+          continuous_subtypeVal (closedEmbedding_bandMap n.val).isEmbedding
       have hrange : range f = piece (.inl n) := by
         ext ⟨x, hx⟩
         constructor
@@ -544,7 +544,7 @@ theorem countablyMetacompactSpace_compl_basePt :
       have hf_emb : IsEmbedding f :=
         IsEmbedding.of_comp
           (((closedEmbedding_bandMap 0).continuous.comp hg_emb.continuous).subtype_mk hne)
-          continuous_subtype_val ((closedEmbedding_bandMap 0).isEmbedding.comp hg_emb)
+          continuous_subtypeVal ((closedEmbedding_bandMap 0).isEmbedding.comp hg_emb)
       have hrange : range f = piece (.inr (.inl ())) := by
         ext ⟨x, hx⟩
         constructor
@@ -571,8 +571,8 @@ theorem countablyMetacompactSpace_compl_basePt :
       let f : K → X' := fun p ↦ ⟨copy attach 0 (gluing.chart 0 p.val), hne p⟩
       have hf_emb : IsEmbedding f :=
         IsEmbedding.of_comp
-          (((closedEmbedding_chart 0 0).continuous.comp continuous_subtype_val).subtype_mk hne)
-          continuous_subtype_val
+          (((closedEmbedding_chart 0 0).continuous.comp continuous_subtypeVal).subtype_mk hne)
+          continuous_subtypeVal
           ((closedEmbedding_chart 0 0).isEmbedding.comp IsEmbedding.subtypeVal)
       have hrange : range f = piece (.inr (.inr k)) := by
         ext ⟨x, hx⟩
@@ -646,8 +646,8 @@ private theorem pathConnectedSpace_Ico {u₁ : unitInterval} (hu₁ : (0 : unitI
     ⟨(1 - (t : ℝ)) * (a.val : ℝ) + (t : ℝ) * (b.val : ℝ),
       hnn t, (hlt t).le.trans (unitInterval.le_one u₁)⟩
   have htoI : Continuous toI :=
-    (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-      (continuous_subtype_val.mul continuous_const)).subtype_mk _
+    (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+      (continuous_subtypeVal.mul continuous_const)).subtype_mk _
   refine ⟨{
     toFun := fun t ↦ ⟨toI t, unitInterval.nonneg (toI t), hlt t⟩
     continuous_toFun := htoI.subtype_mk _
@@ -707,10 +707,10 @@ private theorem index_eq_of_endpoint_avoiding_ends {g : unitInterval → Condens
   have hV_clopen : IsClopen V := by
     refine ⟨?_, ?_⟩
     · rw [hV_eq]
-      exact (isClosedMap_copy i).isClosed_range.preimage (hg.comp continuous_subtype_val)
+      exact (isClosedMap_copy i).isClosed_range.preimage (hg.comp continuous_subtypeVal)
     · rw [← isClosed_compl_iff, hVc_eq]
       exact (hF.sdiff.isClosed_biUnion fun j _ ↦
-        (isClosedMap_copy j).isClosed_range).preimage (hg.comp continuous_subtype_val)
+        (isClosedMap_copy j).isClosed_range).preimage (hg.comp continuous_subtypeVal)
   have hV_univ : V = univ := hV_clopen.eq_univ ⟨⟨0, le_rfl, hu₁_pos⟩, h0⟩
   have hall_i (u : Ico (0 : unitInterval) u₁) : (g u.val).toPoint.index = i := by
     change u ∈ V; rw [hV_univ]; trivial
@@ -740,7 +740,7 @@ private theorem index_eq_of_endpoint_avoiding_ends {g : unitInterval → Condens
             congrArg (fun w : Condensed attach ↦ ordinary w.toPoint) hze.symm
           change δ u ∈ Z; rw [hord]; exact hz
     rw [hpre]
-    exact (isClosedMap_copy i Z hZ).preimage (hg.comp continuous_subtype_val)
+    exact (isClosedMap_copy i Z hZ).preimage (hg.comp continuous_subtypeVal)
   have hconst (u : Ico (0 : unitInterval) u₁) : g u.val = g 0 := by
     have hjoin : Joined (⟨0, le_rfl, hu₁_pos⟩ : Ico (0 : unitInterval) u₁) u :=
       PathConnectedSpace.joined _ _
@@ -802,8 +802,8 @@ theorem index_eq_of_joined {x y : Condensed attach} (h : Joined x y) :
         by nlinarith [unitInterval.nonneg u, unitInterval.le_one u,
           unitInterval.le_one s₀, unitInterval.le_one t]⟩
     have haffine_cont : Continuous affine :=
-      (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-        (continuous_subtype_val.mul continuous_const)).subtype_mk _
+      (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)).subtype_mk _
     let g : unitInterval → Condensed attach := γ ∘ affine
     have hg : Continuous g := γ.continuous.comp haffine_cont
     have hg_E (u : unitInterval) (hgu : g u ∈ E) : g u = x₀ := by
@@ -873,7 +873,7 @@ theorem totallyPathDisconnectedSpace_condensed :
         { toFun := fun s ↦ γ ⟨(s : ℝ) * (t : ℝ), mul_nonneg s.property.1 t.property.1,
             (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
           continuous_toFun := γ.continuous.comp
-            ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+            ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := by simp
           target' := by simp }
       exact ⟨δ⟩
@@ -907,8 +907,8 @@ theorem totallyPathDisconnectedSpace_condensed :
         rw [hdiff, abs_mul, abs_of_nonneg (unitInterval.nonneg u)]
         nlinarith [unitInterval.le_one u, abs_nonneg ((s : ℝ) - (t : ℝ))]
       have hseg_cont : Continuous seg :=
-        (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          (continuous_subtype_val.mul continuous_const)).subtype_mk _
+        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          (continuous_subtypeVal.mul continuous_const)).subtype_mk _
       let δ : unitInterval → BernsteinTPDCorkscrew.Space :=
         fun u ↦ ordinary (γ (seg u)).toPoint
       have hcopy_δ (u : unitInterval) : copy attach i₀ (δ u) = γ (seg u) := by

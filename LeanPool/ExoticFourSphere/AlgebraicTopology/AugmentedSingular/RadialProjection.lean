@@ -39,7 +39,7 @@ variable (r : ℝ) (P : p ∈ S)
 def displacement (x : Punct p) := x.1 - p
 omit [NormedSpace ℝ E] in
 lemma continuous_displacement : Continuous (fun x : Punct p => displacement x) :=
-    continuous_subtype_val.sub continuous_const
+    continuous_subtypeVal.sub continuous_const
 omit [NormedSpace ℝ E] in
 lemma norm_displacement_pos (x : Punct p) : 0<‖displacement x‖ :=
     norm_pos_iff.mpr (sub_ne_zero.mpr x.2)

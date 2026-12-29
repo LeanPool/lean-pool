@@ -206,10 +206,10 @@ theorem exists_actual_centered_path_interval_source
         rw [Measure.map_apply hC MeasurableSet.univ]
         simp
       simp [hWuniv, hWgood])
-    exact (map_comap_subtype_coe (s := B) hsource W).trans
+    exact (map_comap_subtypeVal (s := B) hsource W).trans
       (Measure.restrict_eq_self_of_ae_mem (s := B) hae)
   have hμprob : IsProbabilityMeasure μ :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).1 (by
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).1 (by
       rw [hμ]
       infer_instance)
   refine ⟨μ, ?_, ?_, hμprob⟩
@@ -218,7 +218,7 @@ theorem exists_actual_centered_path_interval_source
         rw [Measure.map_map]
         · rfl
         · exact he
-        · exact measurable_subtype_coe
+        · exact measurable_subtypeVal
       _ = W.map e := by rw [hμ]
       _ = (P.map (fun L j => L j s + s ^ 2) : Measure (ℕ → ℝ)) := by
         change ((P : Measure LineEnsemble).map C).map e = _

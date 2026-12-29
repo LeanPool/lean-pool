@@ -56,9 +56,9 @@ theorem chUpcrossingHitSet_compact {A B : ℝ} (j x : ℝ)
     (f : C(Set.Icc A B, ℝ)) : IsCompact (chUpcrossingHitSet j x f) := by
   -- Intersect the compact path domain with the two closed constraints.
   have hc : IsClosed {t : Set.Icc A B | t.1 ∈ Set.Icc j (j + 1) ∧ x ≤ f t} :=
-    (isClosed_Icc.preimage continuous_subtype_val).inter
+    (isClosed_Icc.preimage continuous_subtypeVal).inter
       (isClosed_Ici.preimage f.continuous)
-  exact (isCompact_univ.of_isClosed_subset hc (subset_univ _)).image continuous_subtype_val
+  exact (isCompact_univ.of_isClosed_subset hc (subset_univ _)).image continuous_subtypeVal
 
 /-- First closed threshold hit, with the right endpoint as the no-hit default.
 Source: Corwin–Hammond Lemma 5.1. -/
@@ -153,7 +153,7 @@ theorem chUpcrossingHitSet_nonempty_iff_max {A B : ℝ} (j x : ℝ)
       x ≤ sSup (f '' {t : Set.Icc A B | t.1 ∈ Set.Icc j (j + 1)}) := by
   let K : Set (Set.Icc A B) := {t | t.1 ∈ Set.Icc j (j + 1)}
   have hc : IsCompact K := isCompact_univ.of_isClosed_subset
-    (isClosed_Icc.preimage continuous_subtype_val) (subset_univ _)
+    (isClosed_Icc.preimage continuous_subtypeVal) (subset_univ _)
   have hn : K.Nonempty := ⟨⟨j, hA, by linarith⟩, by simp [K]⟩
   -- The continuous path attains its maximum on the compact search interval.
   obtain ⟨t, ht, hmax, hbound⟩ := hc.exists_sSup_image_eq_and_ge hn f.continuous.continuousOn
@@ -216,10 +216,10 @@ theorem chUpcrossing_prefix_measurable {N : ℕ}
   let : Nonempty T := ⟨⟨j, le_rfl, hjl⟩⟩
   let embed : T → S := fun t => ⟨t.1, Or.inl (t.2.2.trans hcl),
     hA.trans t.2.1, t.2.2.trans (hcB.trans hB)⟩
-  have hembed : Continuous embed := continuous_subtype_val.subtype_mk _
+  have hembed : Continuous embed := continuous_subtypeVal.subtype_mk _
   let embedFull : T → Set.Icc A B := fun t => ⟨t.1,
     hA.trans t.2.1, t.2.2.trans (hcB.trans hB)⟩
-  have hembedFull : Continuous embedFull := continuous_subtype_val.subtype_mk _
+  have hembedFull : Continuous embedFull := continuous_subtypeVal.subtype_mk _
   let F : RescaledMelonSubwindowObservation I A B l r → C(T, ℝ) := fun o =>
     if hi : i ∈ I then (o.1 ⟨i, hi⟩).comp ⟨embed, hembed⟩
     else (o.2 ⟨i, hi⟩).comp ⟨embedFull, hembedFull⟩

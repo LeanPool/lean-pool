@@ -121,7 +121,7 @@ private theorem faceCount_eq_sum {P : Set E} (hP : PolytopeSet P) :
       (Finset.univ.filter fun K : Face P ↦ K.rank = k).card := fun k ↦ by
     rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   have hne : ∀ K : Face P, (K : Set E).Nonempty ↔ K.rank ≠ 0 := fun K ↦ by
-    rw [Ne, Face.rank_eq_zero_iff, ← Ne, nonempty_iff_ne_empty]
+    rw [Ne, Face.rank_eq_zero_iff, ← Ne, ← ne_empty_iff_nonempty]
   have h1 : faceCount P = (Finset.univ.filter fun K : Face P ↦ K.rank ≠ 0).card := by
     rw [faceCount, Nat.card_eq_fintype_card, Fintype.card_subtype]
     simp only [hne]

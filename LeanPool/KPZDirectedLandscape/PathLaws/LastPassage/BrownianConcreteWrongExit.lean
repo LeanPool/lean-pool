@@ -180,7 +180,7 @@ theorem rectangleHorizontalValue_mono (n : ℕ+) (T : ℝ≥0)
       rateOneHorizontalProfiles n (rectangleDriftInputs n c g) j
       (Simplex.withEndpoints n.val 0 (T : ℝ) γ.val j.castSucc))
     simp only [rateOneHorizontalProfiles, rectangleDriftInputs,
-      ContinuousMap.add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
+      add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
     by_cases hj : j = 0
     · subst j
       simp only [ite_true, ContinuousMap.coe_mk, ContinuousMap.id_apply,
@@ -190,7 +190,7 @@ theorem rectangleHorizontalValue_mono (n : ℕ+) (T : ℝ≥0)
       simp only [Simplex.withEndpoints] at ht
       rw [Real.coe_toNNReal _ ht]
       nlinarith only [mul_nonneg (sub_nonneg.mpr hac) ht]
-    · simp only [hj, ite_false, ContinuousMap.zero_apply, add_zero, le_refl]
+    · simp only [hj, ite_false, zero_apply, add_zero, le_refl]
   -- Compactness bounds both ranges, so their real suprema preserve this order.
   exact csSup_le (pathLength_range_compact_bounded_ordinary _ _).1 (by
     rintro _ ⟨γ, rfl⟩

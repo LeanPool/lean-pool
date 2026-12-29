@@ -214,7 +214,7 @@ private theorem futureMin_forward_gap {n : ℕ} (c : ℝ)
       refine ⟨r, ?_, ?_⟩
       · change (t : ℝ) ≤ s - c
         linarith
-      · simp only [forwardIncrementHalfPath_apply, ContinuousMap.sub_apply]
+      · simp only [forwardIncrementHalfPath_apply, sub_apply]
         change f p (c + (s - c)) - f p c - (f q (c + (s - c)) - f q c) =
           f p s - f q s - (f p c - f q c)
         rw [show c + (s - c) = s by ring]
@@ -241,16 +241,16 @@ theorem forward_twoSidedRootUpdate {n : ℕ} (c : ℝ)
   by_cases hq : j = q
   · subst j
     simp only [forwardIncrementHalfPath_apply, twoSidedRootUpdate, eq_self, ite_true,
-      extendedFuturePitman, dite_eq_left ha, ContinuousMap.smul_apply, smul_eq_mul,
-      ContinuousMap.sub_apply, ContinuousMap.add_apply, futurePitmanPath,
+      extendedFuturePitman, dite_eq_left ha, smul_apply, smul_eq_mul,
+      sub_apply, add_apply, futurePitmanPath,
       ContinuousMap.coe_mk, futureWordRoot, ite_eq_right hpq.symm, Equiv.swap_apply_right]
     ring
   · by_cases hp : j = p
     · subst j
       simp only [forwardIncrementHalfPath_apply, twoSidedRootUpdate, ite_eq_right hpq, eq_self,
         ite_true,
-        extendedFuturePitman, dite_eq_left ha, ContinuousMap.smul_apply, smul_eq_mul,
-        ContinuousMap.sub_apply, ContinuousMap.add_apply, futurePitmanPath,
+        extendedFuturePitman, dite_eq_left ha, smul_apply, smul_eq_mul,
+        sub_apply, add_apply, futurePitmanPath,
         ContinuousMap.coe_mk, futureWordRoot, Equiv.swap_apply_left]
       ring
     · simp [twoSidedRootUpdate, futureWordRoot, hp, hq,
@@ -360,7 +360,7 @@ theorem brownian_forward_word_slopes
   -- The linear drift cancels in the centered increment.
   have he : forwardIncrementHalfPath c (X j ω) t - μ j * (t : ℝ) =
       Z j ω (c + (t : ℝ)) - Z j ω c := by
-    simp only [Z, forwardIncrementHalfPath_apply, ContinuousMap.sub_apply,
+    simp only [Z, forwardIncrementHalfPath_apply, sub_apply,
       linearDriftPath, ContinuousMap.coe_mk]
     ring
   rw [he]
@@ -489,7 +489,7 @@ theorem brownian_positive_word_halves_indep
     have h := (independent_increment_half_families hZ hZi 0).symm.comp hR hF
     convert h using 1 <;> funext ω j <;> ext t <;>
       simp only [R, F, Function.comp_apply, Z, reversedIncrementHalfPath_apply,
-        forwardIncrementHalfPath_apply, ContinuousMap.add_apply, ContinuousMap.sub_apply] <;> ring
+        forwardIncrementHalfPath_apply, add_apply, sub_apply] <;> ring
   -- Transport independence through the joint law of the two half-vectors.
   have hlaw := positive_root_word_identDistrib P X μ hX hi w hw
   have hpair : Measurable (fun x : Fin n → C(ℝ, ℝ) =>

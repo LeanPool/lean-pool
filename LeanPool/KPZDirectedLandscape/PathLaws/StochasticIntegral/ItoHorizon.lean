@@ -181,7 +181,7 @@ theorem IsContinuousBrownianIntegral.restrictHorizon
   have : IsProbabilityMeasure P := hB.probability
   refine ⟨fun v => hI.1 ⟨v.1, v.2.trans u.2⟩, ?_, ?_⟩
   · filter_upwards [hI.2.1] with ω hc
-    exact hc.comp (continuous_subtype_val.subtype_mk _)
+    exact hc.comp (continuous_subtypeVal.subtype_mk _)
   · intro v
     rw [brownianIntegralL2_restrictHorizon hB i u v f]
     exact hI.2.2 ⟨v.1, v.2.trans u.2⟩
@@ -196,13 +196,13 @@ def C12Function.restrictHorizon
   timeDeriv := F.timeDeriv
   spatialC2 := ⟨fun v => F.spatialC2.1 ⟨v.1, v.2.trans u.2⟩,
     F.spatialC2.2.comp
-      (((continuous_fst.subtype_val).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)⟩
+      (((continuous_fst.subtypeVal).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)⟩
   continuous := F.continuous.comp
-    (((continuous_fst.subtype_val).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)
+    (((continuous_fst.subtypeVal).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)
   continuous_gradient := F.continuous_gradient.comp
-    (((continuous_fst.subtype_val).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)
+    (((continuous_fst.subtypeVal).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)
   continuous_timeDeriv := F.continuous_timeDeriv.comp
-    (((continuous_fst.subtype_val).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)
+    (((continuous_fst.subtypeVal).subtype_mk (fun z => z.1.2.trans u.2)).prodMk continuous_snd)
   hasDerivWithinAt := by
     intro v x
     exact (F.hasDerivWithinAt ⟨v.1, v.2.trans u.2⟩ x).mono

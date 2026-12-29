@@ -218,7 +218,7 @@ private theorem oneSidedUpperHit_terminal_symmetry {W : ProbabilityMeasure C(ℝ
   {f | ∃ t ∈ Icc (0 : ℝ) (T : ℝ), u ≤ f (s + t) - f s}
 
 private def reflectHalf (k : ℝ) (f : C(ℝ, ℝ)) : C(ℝ≥0, ℝ) :=
-  ⟨fun t => k * f t, continuous_const.mul (f.continuous.comp continuous_subtype_val)⟩
+  ⟨fun t => k * f t, continuous_const.mul (f.continuous.comp continuous_subtypeVal)⟩
 
 private theorem measurable_reflectHalf (k : ℝ) : Measurable (reflectHalf k) :=
   ContinuousMap.measurable_iff_eval.2 fun t =>

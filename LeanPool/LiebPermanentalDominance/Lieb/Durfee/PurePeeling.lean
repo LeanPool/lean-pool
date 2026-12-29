@@ -2547,7 +2547,7 @@ private theorem trace_restrict_range_of_idem {ι : Type*} [Fintype ι]
     have hQy : Q *ᵥ y = 0 := hy
     have he1 : e.symm (⟨x, hx⟩, ⟨y, hy⟩) = x + y := rfl
     apply e.symm.injective
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, he1, LinearMap.prodMap_apply, LinearMap.zero_apply]
     change (A * Q) *ᵥ (x + y) = (A *ᵥ x) + 0
     rw [Matrix.mulVec_add, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hQx, hQy,

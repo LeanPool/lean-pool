@@ -249,10 +249,10 @@ private theorem measurable_foldInverse (hO : IsFoldPatch Ω Ψ O) :
     Measurable (foldInverse Ω Ψ O) := by
   classical
   let A : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) := Subtype.val ⁻¹' O
-  have hA : MeasurableSet A := measurable_subtype_coe (foldPatch_measurableSet hO)
+  have hA : MeasurableSet A := measurable_subtypeVal (foldPatch_measurableSet hO)
   have hcont : Continuous fun x : A => Ψ.symm (x.1 : Fin (k + 1) → ℝ) :=
     Ψ.continuousOn_symm.comp_continuous
-      (continuous_subtype_val.comp continuous_subtype_val) fun x => (hO.2.1 x.2).1
+      (continuous_subtypeVal.comp continuous_subtypeVal) fun x => (hO.2.1 x.2).1
   apply measurable_of_restrict_of_restrict_compl hA
   · convert hcont.measurable using 1
     funext x
@@ -309,7 +309,7 @@ theorem foldMeasure_integral (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
   let β := γ.map g
   let f := S.indicator Φ
   have hS : MeasurableSet S := (foldedPatch_isOpen Ω Ψ O hO).measurableSet
-  have hA : MeasurableSet A := measurable_subtype_coe (foldPatch_measurableSet hO)
+  have hA : MeasurableSet A := measurable_subtypeVal (foldPatch_measurableSet hO)
   have hg : Measurable g := measurable_foldInverse hO
   have hR : Measurable (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
     X4_continuous_reflectLast.measurable
@@ -377,7 +377,7 @@ theorem foldMeasure_integral_fold (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     split_ifs <;> rfl
   have hmap : Continuous (fun y : S => (⟨Ψ (foldUpper y), hFO y.2⟩ : O)) := by
     apply Continuous.subtype_mk
-    refine Ψ.continuousOn.comp_continuous (continuous_foldUpper.comp continuous_subtype_val) ?_
+    refine Ψ.continuousOn.comp_continuous (continuous_foldUpper.comp continuous_subtypeVal) ?_
     intro y
     obtain ⟨x, hx, heq⟩ := (mem_foldedPatch_iff hO y).1 y.2
     rw [← heq]
@@ -390,11 +390,11 @@ theorem foldMeasure_integral_fold (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
   obtain ⟨hL, _, hEq⟩ :=
     foldMeasure_integral Ω Ψ O hO α F hm ⟨C, fun y hy => hF hy ▸ hC _ (hFO hy)⟩
   have hA : MeasurableSet (Subtype.val ⁻¹' O : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ)))) :=
-    measurable_subtype_coe (foldPatch_measurableSet hO)
+    measurable_subtypeVal (foldPatch_measurableSet hO)
   have hi : α.IntegrableOn (fun x => φ x) (Subtype.val ⁻¹' O) := by
     have hm' : Measurable ((Subtype.val ⁻¹' O).domRestrict
         (fun x : ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) => φ x)) :=
-      hφ.comp ((measurable_subtype_coe.comp measurable_subtype_coe).subtype_mk (h := fun x => x.2))
+      hφ.comp ((measurable_subtypeVal.comp measurable_subtypeVal).subtype_mk (h := fun x => x.2))
     exact (VectorMeasure.integrable_indicator_iff hA).1
       (signed_integrable_of_bound α (measurable_indicator_of_domRestrict hA hm')
         (norm_indicator_le_of_bound fun x hx => hC x hx))
@@ -425,7 +425,7 @@ theorem foldMeasure_face (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
   let A : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) := Subtype.val ⁻¹' O
   let g := foldInverse Ω Ψ O
   let β := (α.restrict A).map g
-  have hA : MeasurableSet A := measurable_subtype_coe (foldPatch_measurableSet hO)
+  have hA : MeasurableSet A := measurable_subtypeVal (foldPatch_measurableSet hO)
   have hg : Measurable g := measurable_foldInverse hO
   have hR : Measurable (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
     X4_continuous_reflectLast.measurable

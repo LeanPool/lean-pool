@@ -111,7 +111,7 @@ theorem hereditarilyDecomposableSpace_simultaneous (hX : HereditarilyDecomposabl
   let R := simultaneousProjection D '' S
   let q : S → R := fun z ↦ ⟨simultaneousProjection D z.val, mem_image_of_mem _ z.property⟩
   have hq : Continuous q :=
-    ((simultaneousProjection D).continuous.comp continuous_subtype_val).subtype_mk _
+    ((simultaneousProjection D).continuous.comp continuous_subtypeVal).subtype_mk _
   have hqs : Function.Surjective q := by
     rintro ⟨_, z, hz, rfl⟩
     exact ⟨⟨z, hz⟩, rfl⟩
@@ -133,8 +133,8 @@ theorem hereditarilyDecomposableSpace_simultaneous (hX : HereditarilyDecomposabl
         intro z w he
         exact Subtype.ext (eq_of_selected_projection D (hsame z) (hsame w) he)
       have hsub := hI.subsingleton_of_injective_real
-        (continuous_subtype_val.comp ((continuous_apply d).comp
-          (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)))) hinj
+        (continuous_subtypeVal.comp ((continuous_apply d).comp
+          (continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)))) hinj
       intro z hz w hw
       exact congrArg Subtype.val (@Subsingleton.elim S hsub ⟨z, hz⟩ ⟨w, hw⟩)
     · intro z hz w hw

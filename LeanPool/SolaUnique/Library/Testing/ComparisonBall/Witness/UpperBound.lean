@@ -339,7 +339,7 @@ theorem KB2_upper (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : 
   have hWsh : ∀ y, 3 * R / 2 ≤ len (y - x₀) →
       wolff p (by linarith) (μ.map Subtype.val) y r ≤ K := fun y hy =>
     KB2_wolff_bound hp1 hpn fun t ht => by
-      rw [Measure.map_apply measurable_subtype_coe
+      rw [Measure.map_apply measurable_subtypeVal
         (show MeasurableSet {z : Fin n → ℝ | len (z - y) < t} from
           (euclidBall y t).isOpen.measurableSet)]
       refine measure_mono_null (t := (μ.support)ᶜ)

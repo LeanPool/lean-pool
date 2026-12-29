@@ -13,7 +13,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAirySameLawCl
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVJammedFactorialTail
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVRigidityWindowUnionBound
 import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryIntervalJammedExponential
-import all LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualRayFactorialMoments -- for the shared clock support
+import all LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualRayFactorialMoments -- for
+    the shared clock support
 import Mathlib.Analysis.Convex.Deriv
 
 /-! # DV airy component tail -/
@@ -152,10 +153,10 @@ theorem actual_finite_clock_carrier
     exact Set.mem_iInter.mpr hL
   let μ := (P : Measure LineEnsemble).comap (Subtype.val : G → LineEnsemble)
   have hmap : μ.map Subtype.val = (P : Measure LineEnsemble) :=
-    (map_comap_subtype_coe (s := G) hG (P : Measure LineEnsemble)).trans
+    (map_comap_subtypeVal (s := G) hG (P : Measure LineEnsemble)).trans
       (Measure.restrict_eq_self_of_ae_mem hae)
   have hprob : IsProbabilityMeasure μ :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).1 (by
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).1 (by
       rw [hmap]
       infer_instance)
   exact ⟨G, hG, fun L hL r => (Set.mem_iInter.mp hL r), hmap, hprob⟩
@@ -187,7 +188,7 @@ theorem actual_grid_carrier_readout
     linarith
   let centered (ω : G) (r : Fin (ℓ + 1)) : AiryIntervalSource (clock r) :=
     ⟨fun j => ω.1 j + ContinuousMap.const ℝ ((clock r)^2), by
-      simpa only [ContinuousMap.add_apply, ContinuousMap.const_apply] using hsupport ω.1 ω.2 r⟩
+      simpa only [add_apply, ContinuousMap.const_apply] using hsupport ω.1 ω.2 r⟩
   exact ⟨x, centered, fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ => rfl⟩
 
 
@@ -228,10 +229,10 @@ private theorem centered_source_map_eq {Ω : Type*} [MeasurableSpace Ω]
   have hs : MeasurableSet support :=
     measurableSet_ranked_clock_good.preimage (Measurable.of_eval fun j =>
       (ContinuousMap.measurable_eval s).comp (measurable_pi_apply j))
-  refine ⟨hmeas, (MeasurableEmbedding.subtype_coe hs).map_injective ?_⟩
+  refine ⟨hmeas, (MeasurableEmbedding.subtypeVal hs).map_injective ?_⟩
   change (μ.map g).map (Subtype.val : AiryIntervalSource s → LineEnsemble) = ν.map Subtype.val
   have hval : Measurable (Subtype.val : AiryIntervalSource s → LineEnsemble)
-    := measurable_subtype_coe
+    := measurable_subtypeVal
   rw [Measure.map_map hval hmeas, heq, ← Measure.map_map hshift hf, hmap, hν]
 
 private theorem rank_failure_bound {Ω : Type*} [MeasurableSpace Ω]
@@ -291,7 +292,7 @@ theorem airy_component_rigidity_window_bound :
   let μ := (P : Measure LineEnsemble).comap (Subtype.val : G → LineEnsemble)
   let : IsProbabilityMeasure μ := hprob
   let incl : G → LineEnsemble := Subtype.val
-  have hincl : Measurable incl := measurable_subtype_coe
+  have hincl : Measurable incl := measurable_subtypeVal
   -- Apply the graph reduction on the joint finite-clock carrier.
   have hbound := component_rigidity_window_union_bound μ (fun ω => graph (incl ω))
     x clock incl centered hread hcenter hm hb

@@ -92,7 +92,7 @@ theorem continuous_staircasePoint (hp : Nat.Prime p) (k : Fin p) :
     apply continuous_finsetSum
     intro j _
     split_ifs
-    · exact (continuous_apply j).comp continuous_subtype_val
+    · exact (continuous_apply j).comp continuous_subtypeVal
     · fun_prop
   · apply Continuous.subtype_mk
     change Continuous fun w : StandardSimplex p =>
@@ -100,7 +100,7 @@ theorem continuous_staircasePoint (hp : Nat.Prime p) (k : Fin p) :
     apply continuous_finsetSum
     intro j _
     split_ifs
-    · exact (continuous_apply j).comp continuous_subtype_val
+    · exact (continuous_apply j).comp continuous_subtypeVal
     · fun_prop
 
 /-- The staircase chart is continuous in the topological-simplex presentation. -/

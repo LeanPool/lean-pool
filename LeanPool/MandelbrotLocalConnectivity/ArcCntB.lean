@@ -200,7 +200,7 @@ lemma ends (hQ : Q.Finite) {A : Type} [TopologicalSpace A] [PreconnectedSpace A]
         ⟨1, one_pos, fun t _ b hb =>
           (h ▸ (⟨(b, t), hb, rfl⟩ : t ∈ Prod.snd '' (H ⁻¹' (Subtype.val ⁻¹' frontier D))) :
             t ∈ (∅ : Set _))⟩
-    · obtain ⟨t₀, -, ht₀⟩ := h4.exists_isMinOn h continuous_subtype_val.continuousOn
+    · obtain ⟨t₀, -, ht₀⟩ := h4.exists_isMinOn h continuous_subtypeVal.continuousOn
       exact ⟨t₀, t₀.2.1, fun t ht b hb => absurd (ht₀ ⟨(b, t), hb, rfl⟩) (not_le.2 ht)⟩
   obtain ⟨δ, hδ, h6⟩ := h5
   refine ⟨δ, hδ, fun b t ht => h1 ?_⟩
@@ -219,7 +219,7 @@ lemma ends (hQ : Q.Finite) {A : Type} [TopologicalSpace A] [PreconnectedSpace A]
     rw [this]; exact isPreconnected_Ioo
   have h8 : IsPreconnected ((fun z => (H z : W)) '' (univ ×ˢ P)) :=
     (isPreconnected_univ.prod hP).image _
-      (continuous_subtype_val.comp hH.continuous).continuousOn
+      (continuous_subtypeVal.comp hH.continuous).continuousOn
   by_contra hb
   let u : Ioo (0 : ℝ) 1 :=
     ⟨min t (δ' / 2), lt_min t.2.1 (by positivity), (min_le_left _ _).trans_lt t.2.2⟩
@@ -276,7 +276,7 @@ lemma glue {b b' : Path p p'} {F : I × Ioo (0 : ℝ) 1 → W} (hF : Continuous 
       intro O hO
       obtain ⟨δ, hδ, h⟩ := hp O hO
       have : ∀ᶠ z : I × I in 𝓝 (s, 0), (z.2 : ℝ) < min δ 1 :=
-        (continuous_subtype_val.comp continuous_snd).continuousAt.eventually_lt
+        (continuous_subtypeVal.comp continuous_snd).continuousAt.eventually_lt
           continuousAt_const (by simpa using hδ)
       change ∀ᶠ z in 𝓝 _, G z ∈ O
       filter_upwards [this] with ⟨s', t'⟩ hz
@@ -290,7 +290,7 @@ lemma glue {b b' : Path p p'} {F : I × Ioo (0 : ℝ) 1 → W} (hF : Continuous 
       obtain ⟨δ, hδ, h⟩ := hp' O hO
       have : ∀ᶠ z : I × I in 𝓝 (s, 1), 1 - min δ 1 < (z.2 : ℝ) :=
         continuousAt_const.eventually_lt
-          (continuous_subtype_val.comp continuous_snd).continuousAt (by simpa using hδ)
+          (continuous_subtypeVal.comp continuous_snd).continuousAt (by simpa using hδ)
       change ∀ᶠ z in 𝓝 _, G z ∈ O
       filter_upwards [this] with ⟨s', t'⟩ hz
       have hz' : 1 - min δ 1 < (t' : ℝ) := hz
@@ -301,7 +301,7 @@ lemma glue {b b' : Path p p'} {F : I × Ioo (0 : ℝ) 1 → W} (hF : Continuous 
         rw [g1, ← rev_rev ⟨t', ht'.1, ht'.2⟩]
         exact h _ _ (by change 1 - (t' : ℝ) < δ; linarith [min_le_left δ 1])
     · have h2 : IsOpen {z : I × I | (z.2 : ℝ) ∈ Ioo (0 : ℝ) 1} :=
-        isOpen_Ioo.preimage (continuous_subtype_val.comp continuous_snd)
+        isOpen_Ioo.preimage (continuous_subtypeVal.comp continuous_snd)
       refine
         ContinuousOn.continuousAt (s := {z : I × I | (z.2 : ℝ) ∈ Ioo (0 : ℝ) 1}) ?_
           (h2.mem_nhds ⟨ht.1, ht.2⟩)
@@ -356,7 +356,7 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
     rw [isProperMap_iff_isCompact_preimage]
     refine ⟨((b i).continuous.comp hio).subtype_mk _, fun K hK => ?_⟩
     have h1 : IsCompact (b i ⁻¹' (Subtype.val '' K)) :=
-      ((hK.image continuous_subtype_val).isClosed.preimage (b i).continuous).isCompact
+      ((hK.image continuous_subtypeVal).isClosed.preimage (b i).continuous).isCompact
     have h2 : IsEmbedding io :=
       by
       refine ⟨⟨?_⟩, fun t t' h => Subtype.ext (congrArg (Subtype.val : I → ℝ) h)⟩
@@ -417,7 +417,7 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
     have hc : Continuous fun t => (δ t : W) :=
       by
       have : (fun t => (δ t : W)) = fun t => (H (1, t) : W) := funext fun t => by rw [e2]
-      rw [this]; exact continuous_subtype_val.comp (hH.continuous.comp (by fun_prop))
+      rw [this]; exact continuous_subtypeVal.comp (hH.continuous.comp (by fun_prop))
     obtain ⟨t, ht⟩ := (show ∀ᶠ t in e0, (δ t : W) ∈ D from l1 hD).exists
     have h4 : ∀ᶠ x in 𝓝 p', x ∉ D := h2.isOpen_compl.mem_nhds h1'
     obtain ⟨t', ht'⟩ := (l2.eventually h4).exists
@@ -434,7 +434,7 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
     obtain ⟨k1, k2⟩ := key i H hH e1
     exact
       hne i j hij
-        (glue (F := fun z => (H z : W)) (continuous_subtype_val.comp hH.continuous)
+        (glue (F := fun z => (H z : W)) (continuous_subtypeVal.comp hH.continuous)
           (fun t => congrArg Subtype.val (e1 t)) (fun t => congrArg Subtype.val (e2 t)) k1
           k2)
   · rintro ⟨H, hH, e1, e2⟩

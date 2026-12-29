@@ -376,25 +376,25 @@ private theorem SpecialPeriods.Triangle.lowerOnePath_mem_lowerSlitPlane (t : uni
 
 @[simp]
 private theorem SpecialPeriods.Triangle.upperZeroPath_map_coe :
-    upperZeroPath.map continuous_subtype_val = upperZeroArc := by
+    upperZeroPath.map continuous_subtypeVal = upperZeroArc := by
   ext t
   rfl
 
 @[simp]
 private theorem SpecialPeriods.Triangle.lowerZeroPath_map_coe :
-    lowerZeroPath.map continuous_subtype_val = lowerZeroArc := by
+    lowerZeroPath.map continuous_subtypeVal = lowerZeroArc := by
   ext t
   rfl
 
 @[simp]
 private theorem SpecialPeriods.Triangle.upperOnePath_map_coe :
-    upperOnePath.map continuous_subtype_val = upperOneArc := by
+    upperOnePath.map continuous_subtypeVal = upperOneArc := by
   ext t
   rfl
 
 @[simp]
 private theorem SpecialPeriods.Triangle.lowerOnePath_map_coe :
-    lowerOnePath.map continuous_subtype_val = lowerOneArc := by
+    lowerOnePath.map continuous_subtypeVal = lowerOneArc := by
   ext t
   rfl
 
@@ -408,18 +408,18 @@ private def
 
 @[simp]
 private theorem SpecialPeriods.Triangle.positiveMeridianZero_map_coe :
-    positiveMeridianZero.map continuous_subtype_val = meridianZeroComplex := by
+    positiveMeridianZero.map continuous_subtypeVal = meridianZeroComplex := by
   change
-    (upperZeroPath.trans lowerZeroPath.symm).map continuous_subtype_val =
+    (upperZeroPath.trans lowerZeroPath.symm).map continuous_subtypeVal =
       upperZeroArc.trans lowerZeroArc.symm
   rw [Path.map_trans, ← Path.map_symm, upperZeroPath_map_coe, lowerZeroPath_map_coe]
   rfl
 
 @[simp]
 private theorem SpecialPeriods.Triangle.positiveMeridianOne_map_coe :
-    positiveMeridianOne.map continuous_subtype_val = meridianOneComplex := by
+    positiveMeridianOne.map continuous_subtypeVal = meridianOneComplex := by
   change
-    (lowerOnePath.trans upperOnePath.symm).map continuous_subtype_val =
+    (lowerOnePath.trans upperOnePath.symm).map continuous_subtypeVal =
       lowerOneArc.trans upperOneArc.symm
   rw [Path.map_trans, ← Path.map_symm, lowerOnePath_map_coe, upperOnePath_map_coe]
   rfl
@@ -667,10 +667,10 @@ private theorem SpecialPeriods.Triangle.overlap_joinedIn_iff {z w : ℂ} :
     exact (overlapStrip_joinedIn i hz hw).mono (overlapStrip_subset_overlap i)
 
 private def SpecialPeriods.Triangle.upperSlit : TopologicalSpace.Opens TwicePuncturedPlane :=
-  ⟨{z | (z : ℂ) ∈ upperSlitPlane}, upperSlitPlane_isOpen.preimage continuous_subtype_val⟩
+  ⟨{z | (z : ℂ) ∈ upperSlitPlane}, upperSlitPlane_isOpen.preimage continuous_subtypeVal⟩
 
 private def SpecialPeriods.Triangle.lowerSlit : TopologicalSpace.Opens TwicePuncturedPlane :=
-  ⟨{z | (z : ℂ) ∈ lowerSlitPlane}, lowerSlitPlane_isOpen.preimage continuous_subtype_val⟩
+  ⟨{z | (z : ℂ) ∈ lowerSlitPlane}, lowerSlitPlane_isOpen.preimage continuous_subtypeVal⟩
 
 private theorem SpecialPeriods.Triangle.mem_upperSlit_or_lowerSlit (z : TwicePuncturedPlane) :
     z ∈ upperSlit ∨ z ∈ lowerSlit := by
@@ -717,7 +717,7 @@ private theorem
 
 private def SpecialPeriods.Triangle.slitOverlapStrip (i : Fin 3) :
     TopologicalSpace.Opens TwicePuncturedPlane :=
-  ⟨{z | (z : ℂ) ∈ overlapStrip i}, (overlapStrip_isOpen i).preimage continuous_subtype_val⟩
+  ⟨{z | (z : ℂ) ∈ overlapStrip i}, (overlapStrip_isOpen i).preimage continuous_subtypeVal⟩
 
 private def SpecialPeriods.Triangle.slitOverlapStripHomeomorph (i : Fin 3) :
     slitOverlapStrip i ≃ₜ overlapStrip i
@@ -782,7 +782,7 @@ private theorem SpecialPeriods.Triangle.slitOverlap_joinedIn_iff {z w : TwicePun
       JoinedIn
         (((↑) : TwicePuncturedPlane → ℂ) '' ((upperSlit : Set TwicePuncturedPlane) ∩ lowerSlit))
         (z : ℂ) (w : ℂ) :=
-      h.map continuous_subtype_val.continuousOn
+      h.map continuous_subtypeVal.continuousOn
     have hs :
       ((↑) : TwicePuncturedPlane → ℂ) '' ((upperSlit : Set TwicePuncturedPlane) ∩ lowerSlit) ⊆
         upperSlitPlane ∩ lowerSlitPlane := by

@@ -330,8 +330,8 @@ theorem tendsto_spaced_doob_endpoint_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
   have hf (ε : {ε : ℝ // 0 < ε}) : Measurable (f ε) := by
     dsimp only [f]
     exact ((((Kernel.measurable_coe _ MeasurableSet.univ).comp
-      measurable_subtype_coe).ennreal_toReal.div
-      (hv.measurable.comp measurable_subtype_coe)).div_const _).min measurable_const
+      measurable_subtypeVal).ennreal_toReal.div
+      (hv.measurable.comp measurable_subtypeVal)).div_const _).min measurable_const
   have hfpos (ε : {ε : ℝ // 0 < ε}) (z : BrownianChamber n) : 0 ≤ f ε z := by
     dsimp only [f]
     apply le_min _ zero_le_one
@@ -534,13 +534,13 @@ theorem tendsto_spaced_doob_path_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
           ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩ := by
     rw [← integral_map he.aemeasurable (hf ε).aestronglyMeasurable,
       brownianChamberDoobPathLaw_endpoint s hs,
-      integral_map measurable_subtype_coe.aemeasurable (hf ε).aestronglyMeasurable]
+      integral_map measurable_subtypeVal.aemeasurable (hf ε).aestronglyMeasurable]
   refine ⟨?_, ?_⟩
   · intro ε
     apply (integrable_map_measure (hf ε).aestronglyMeasurable he.aemeasurable).mp
     rw [brownianChamberDoobPathLaw_endpoint s hs]
     exact (integrable_map_measure (hf ε).aestronglyMeasurable
-      measurable_subtype_coe.aemeasurable).mpr
+      measurable_subtypeVal.aemeasurable).mpr
         ((tendsto_spaced_doob_endpoint_min s hs).1 ε)
   -- The variable-endpoint limit applies to the actual compact path integral.
   simp_rw [htransfer]

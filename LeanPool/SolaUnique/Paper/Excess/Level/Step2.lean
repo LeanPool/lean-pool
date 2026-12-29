@@ -323,7 +323,7 @@ private theorem smooth_test_signed_integrable {n : ℕ} {P : Problem}
   let : IsFiniteMeasure σ.variation := σ.totalVariation_eq_variation ▸
     inferInstanceAs (IsFiniteMeasure σ.totalVariation)
   exact Integrable.mono' (integrable_const D)
-    (hm.comp measurable_subtype_coe).aestronglyMeasurable (ae_of_all _ hD)
+    (hm.comp measurable_subtypeVal).aestronglyMeasurable (ae_of_all _ hD)
 
 /-- `lem:level#step2`: `𝒯 = m_k ⌞ {ū̃ > ℓ} - ς_ℓ` is an energy measure,
 `ς_ℓ` does not charge polar sets, the identity for `w ∈ V ∩ L^∞(Ω)`, and `ς_ℓ({ū̃ < ℓ}) = 0`. -/
@@ -427,7 +427,7 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   let mA := (m k).restrict A
   let σ := mA - ς.toSignedMeasure
   have hk₀ : 0 < k := lt_of_le_of_lt (by positivity) hk
-  have hf₀ : Measurable f₀ := _hutm.comp measurable_subtype_coe
+  have hf₀ : Measurable f₀ := _hutm.comp measurable_subtypeVal
   have hA : MeasurableSet A := measurableSet_lt measurable_const hf₀
   have hsplit : mA = mstar.restrict B + (m k).restrict C :=
     Radon.split_upper_restriction hf₀ (by positivity) hk (m k) mstar (_hmstar k hk₀)
@@ -509,7 +509,7 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
         exact hy
       · simp [G]
     obtain ⟨φ, hφ, hφc, hφs, hφr, U, _, hKU, _, hφone⟩ :=
-      exists_smooth_cutoff_eq_one hG (hK.image continuous_subtype_val) hKG
+      exists_smooth_cutoff_eq_one hG (hK.image continuous_subtypeVal) hKG
     let g (t : ℝ) := dl1Cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t)
     obtain ⟨hLip, hgNonneg, hgB, hgZero, hgDeriv, hOne⟩ :=
       lower_level_cutoff (ℓ := (ℓ : ℝ)) (by positivity) hδ hδk hk₀

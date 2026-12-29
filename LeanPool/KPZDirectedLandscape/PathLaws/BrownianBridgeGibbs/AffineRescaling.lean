@@ -48,7 +48,7 @@ theorem continuous_affineBridgeRescale {a b : ℝ} (c : ℝ≥0) (e u v : ℝ) :
   convert h using 1
   funext p
   ext t
-  simp only [affineBridgeRescale, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  simp only [affineBridgeRescale, add_apply, smul_apply,
     ContinuousMap.comp_apply, ContinuousMap.coe_mk, smul_eq_mul]
   ring
 

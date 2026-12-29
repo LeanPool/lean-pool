@@ -373,7 +373,7 @@ theorem readerE {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {G : X �
   obtain ⟨g, hg⟩ := h5 ⟨x, hx⟩ ⟨x, hx⟩ (h2 _)
   rw [(h4 _).nhdsWithin_eq (h2 ⟨x, hx⟩)] at hg
   refine ⟨W ⟨x, hx⟩ * (w ⟨x, hx⟩ (G x))⁻¹ * g, ?_⟩
-  rw [nhdsWithin_eq_map_subtype_coe hx, eventually_map]
+  rw [nhdsWithin_eq_map_subtypeVal hx, eventually_map]
   filter_upwards [h7, hg] with y h8 h9
   have h10 :
     (if h : (y : X) ∈ s then W ⟨y, h⟩ else 1) =

@@ -34,7 +34,7 @@ open Set Topology
 namespace TopologyByExample
 
 /-- Every open cover admits a point-finite open refinement. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class MetacompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- A point-finite open refinement of an arbitrary open cover. -/
   pointFinite_refinement : ∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) →
@@ -42,7 +42,7 @@ class MetacompactSpace (X : Type*) [TopologicalSpace X] : Prop where
       (∀ x, {v : V | x ∈ (v : Set X)}.Finite) ∧ ∀ v ∈ V, ∃ u ∈ U, v ⊆ u
 
 /-- Every countable open cover admits a point-finite open refinement. -/
-@[mk_iff]
+@[MeasureTheory.unifIntegrable_iff_tendsto]
 class CountablyMetacompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- A point-finite open refinement of a countable open cover. -/
   pointFinite_refinement : ∀ U : Set (Set X), U.Countable → (∀ u ∈ U, IsOpen u) →

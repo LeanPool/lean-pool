@@ -73,7 +73,7 @@ theorem dau24_avoid_add_tent {s t a b c : ℝ} (hsa : s < a) (hbt : b < t) (hc :
     (g : ℝ → ℝ) (J : Set ℝ) (X : C(Set.Icc s t, ℝ)) (hX : ∀ u : Set.Icc s t, u.1 ∈ J → g u < X u) :
     ∀ u : Set.Icc s t, u.1 ∈ J → g u < (X + dau24Tent s t a b c) u := fun u hu => by
   have := dau24Tent_nonneg hsa hbt hc u
-  rw [ContinuousMap.add_apply]
+  rw [add_apply]
   linarith [hX u hu]
 
 /-- The density of the shifted bridge law in `dau24_bridge_map_add_tent`. -/
@@ -170,7 +170,7 @@ theorem dau24_bridge_map_add_tent (v : ℝ≥0) (hv : 0 < v) {s t a b : ℝ} (hs
     have hu : (((u.1 - s).toNNReal : ℝ≥0) : ℝ) = u.1 - s :=
       Real.coe_toNNReal _ (by linarith [u.2.1])
     rw [tent_eq_cmShift hsa hab hbt c u, dau24_brownianBridgePath_apply]
-    simp only [ContinuousMap.smul_apply, smul_eq_mul, dau24CMShift_apply, τ, α', α,
+    simp only [smul_apply, smul_eq_mul, dau24CMShift_apply, τ, α', α,
       Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons, h1, h2, h3, hu, min_self]
     rw [min_eq_right (show a - s ≤ t - s by linarith),
@@ -183,7 +183,7 @@ theorem dau24_bridge_map_add_tent (v : ℝ≥0) (hv : 0 < v) {s t a b : ℝ} (hs
     simp only [ρ, dau24TentDensity, Φ]
     congr 2
     rw [dau24_brownianBridgePath_apply, dau24_brownianBridgePath_apply]
-    simp only [ContinuousMap.smul_apply, smul_eq_mul, dau24CMFunctional, dau24CMEnergy, τ, α', α,
+    simp only [smul_apply, smul_eq_mul, dau24CMFunctional, dau24CMEnergy, τ, α', α,
       Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons, h1, h2, h3, min_self]
     rw [min_eq_left (show a - s ≤ b - s by linarith), min_eq_left (show a - s ≤ t - s by linarith),

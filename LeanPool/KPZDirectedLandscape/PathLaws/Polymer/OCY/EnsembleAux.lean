@@ -109,7 +109,7 @@ theorem positiveTime_integral (F : C(ℝ, ℝ)) (t : PositiveTime) :
   have hsub : Ioc 0 t.1 ⊆ Set.range (Subtype.val : PositiveTime → ℝ) := by
     intro x hx
     exact ⟨⟨x, hx.1⟩, rfl⟩
-  have hi := (MeasurableEmbedding.subtype_coe measurableSet_Ioi).integrableOn_iff_comap
+  have hi := (MeasurableEmbedding.subtypeVal measurableSet_Ioi).integrableOn_iff_comap
     (f := fun x : ℝ => F x) (μ := volume) hsub
   refine ⟨?_, ?_⟩
   · rw [← hpre]
@@ -171,7 +171,7 @@ noncomputable def logLift (N : ℕ) (c : Fin (N + 1) → ℤ) (f : InputPaths N)
     EnsemblePaths N := fun j =>
   ⟨fun t => (c j : ℝ) * Real.log t.1 + f j t.1.toNNReal, by
     apply Continuous.add
-    · exact continuous_const.mul (continuous_subtype_val.log (fun t => t.2.ne'))
+    · exact continuous_const.mul (continuous_subtypeVal.log (fun t => t.2.ne'))
     · fun_prop⟩
 
 /-- The continuous remainder update for one elementary transform in O'Connell
@@ -225,7 +225,7 @@ theorem regularizedStep_spec (N : ℕ) (i : Fin N) (c : Fin (N + 1) → ℤ)
         (i.1 : ℝ) * Real.log s.1 +
           (f i.succ s.1.toNNReal - f i.castSucc s.1.toNNReal) by
       rw [← hg]; ring]
-    rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log s.2]
+    rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log s.2]
     rfl
   intro t
   have ht : (0 : ℝ) < t.1 := t.2
@@ -261,7 +261,7 @@ theorem continuous_logLift (N : ℕ) (c : Fin (N + 1) → ℤ) :
     (c j : ℝ) * Real.log q.2.1 + q.1 j q.2.1.toNNReal)
   apply Continuous.add
   · exact continuous_const.mul
-      ((continuous_subtype_val.comp continuous_snd).log (fun q => q.2.2.ne'))
+      ((continuous_subtypeVal.comp continuous_snd).log (fun q => q.2.2.ne'))
   · exact continuous_eval.comp
       (((continuous_apply j).comp continuous_fst).prodMk (by fun_prop))
 

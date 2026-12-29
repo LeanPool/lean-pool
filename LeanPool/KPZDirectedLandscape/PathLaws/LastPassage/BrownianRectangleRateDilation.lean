@@ -50,7 +50,7 @@ theorem rateRectangleValue_one (n : ℕ+) (T : ℝ≥0)
   have he : rectangleDriftInputs n 1 eg.2 = eg.2 := by
     funext i
     ext t
-    simp only [rectangleDriftInputs, ContinuousMap.add_apply]
+    simp only [rectangleDriftInputs, add_apply]
     split_ifs <;> simp
   unfold rateRectangleValue
   rw [he]
@@ -220,10 +220,10 @@ theorem rateRectangleValue_dilate (n : ℕ+) (a : ℝ) (ha : 0 < a) (T : ℝ≥0
     apply lastPassage_dilate c T hc a ha
     intro i t ht
     simp only [rateOneHorizontalProfiles, rectangleDriftInputs, rectangleInputDilation,
-      ContinuousMap.add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+      add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
       rectanglePathDilation_apply, hnn t]
     split_ifs <;> simp only [ContinuousMap.coe_mk, ContinuousMap.id_apply,
-      ContinuousMap.zero_apply, Real.coe_toNNReal t ht]
+      zero_apply, Real.coe_toNNReal t ht]
     · dsimp only [c]
       simp only [NNReal.coe_pow, NNReal.coe_mk]
       field_simp
@@ -348,7 +348,7 @@ private theorem rectangleBrownianInput_map_dilate (n : ℕ+) (a : ℝ) (ha : 0 <
     -- Reversed increments at zero, including the row-zero sign, commute with dilation.
     ext t
     simp only [rectanglePathDilation_apply, R]
-    split_ifs <;> simp only [ContinuousMap.neg_apply, reversedIncrementHalfPath_apply,
+    split_ifs <;> simp only [neg_apply, reversedIncrementHalfPath_apply,
       rescaleBrownianPath, ContinuousMap.coe_mk, zero_sub, mul_zero, NNReal.coe_mul,
       NNReal.coe_pow, NNReal.coe_mk, mul_neg, div_eq_mul_inv] <;> ring
   have hi := (hscaled.identDistrib_provider (hB i.rev)).comp hR

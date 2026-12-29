@@ -410,7 +410,7 @@ theorem limit_closure {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin 
     have ho : IsOpenEmbedding (Set.inclusion i) := by
       apply IsOpenEmbedding.inclusion
       cases P with
-      | dirichlet => exact Ω.isOpen.preimage continuous_subtype_val
+      | dirichlet => exact Ω.isOpen.preimage continuous_subtypeVal
       | neumann =>
         have he : (Subtype.val ⁻¹' Problem.neumann.carrier Ω :
             Set ↥(closure (Ω : Set (Fin n → ℝ)))) = Set.univ :=

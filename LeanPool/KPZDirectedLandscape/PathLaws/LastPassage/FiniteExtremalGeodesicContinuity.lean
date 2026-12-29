@@ -65,9 +65,9 @@ theorem optimizer_closed_limit {k : ℕ} {ι : Type*} (f : RowProfiles k)
   have htcoord (i : Fin k) : Filter.Tendsto (fun n => (t n).val i) l (nhds (u i)) :=
     (continuous_apply i).tendsto u |>.comp ht
   have hx₁ : Filter.Tendsto (fun n => (x n).val.1) l (nhds xy.val.1) :=
-    (continuous_fst.comp continuous_subtype_val).tendsto xy |>.comp hx
+    (continuous_fst.comp continuous_subtypeVal).tendsto xy |>.comp hx
   have hx₂ : Filter.Tendsto (fun n => (x n).val.2) l (nhds xy.val.2) :=
-    (continuous_snd.comp continuous_subtype_val).tendsto xy |>.comp hx
+    (continuous_snd.comp continuous_subtypeVal).tendsto xy |>.comp hx
   have hu : u ∈ jumpSimplex k xy := by
     refine ⟨⟨?_, ?_⟩, ?_⟩
     · intro i
@@ -230,8 +230,8 @@ theorem greatestOptimizer_tendsto_from_above {k : ℕ} {ι : Type*} (f : RowProf
     have hshift := ((continuous_apply i).tendsto (greatestOptimizer f xy).val).comp
       (shifted_greatest_tendsto f xy)
     obtain ⟨m, hm⟩ := (hshift.eventually_lt_const hc).exists
-    have hx₁ := (continuous_fst.comp continuous_subtype_val).tendsto xy |>.comp hx
-    have hx₂ := (continuous_snd.comp continuous_subtype_val).tendsto xy |>.comp hx
+    have hx₁ := (continuous_fst.comp continuous_subtypeVal).tendsto xy |>.comp hx
+    have hx₂ := (continuous_snd.comp continuous_subtypeVal).tendsto xy |>.comp hx
     have h₁ := hx₁.eventually_lt_const (lt_add_of_pos_right _ (shiftAmount_pos m))
     have h₂ := hx₂.eventually_lt_const (lt_add_of_pos_right _ (shiftAmount_pos m))
     -- Eventually both moving endpoints lie below this fixed shifted interval.
@@ -258,8 +258,8 @@ theorem leastOptimizer_tendsto_from_below {k : ℕ} {ι : Type*} (f : RowProfile
     have hshift := ((continuous_apply i).tendsto (leastOptimizer f xy).val).comp
       (shifted_least_tendsto f xy)
     obtain ⟨m, hm⟩ := (hshift.eventually_const_lt hc).exists
-    have hx₁ := (continuous_fst.comp continuous_subtype_val).tendsto xy |>.comp hx
-    have hx₂ := (continuous_snd.comp continuous_subtype_val).tendsto xy |>.comp hx
+    have hx₁ := (continuous_fst.comp continuous_subtypeVal).tendsto xy |>.comp hx
+    have hx₂ := (continuous_snd.comp continuous_subtypeVal).tendsto xy |>.comp hx
     have h₁ := hx₁.eventually_const_lt (add_lt_of_neg_right _ (neg_neg_of_pos (shiftAmount_pos m)))
     have h₂ := hx₂.eventually_const_lt (add_lt_of_neg_right _ (neg_neg_of_pos (shiftAmount_pos m)))
     -- Eventually the moving endpoints lie above this fixed shifted interval.

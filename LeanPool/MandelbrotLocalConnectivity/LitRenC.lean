@@ -107,7 +107,7 @@ theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ
     have h1 : ∀ t ∈ Ioo 0 (T / q), ∃ m : ℤ, 2 * ζ t - ζ (q * t) = m * (2 * π * I) := fun t ht => by
       obtain ⟨a1, a2⟩ := hsub t ht
       have h2 : exp (2 * ζ t) = exp (ζ (q * t)) := by
-        rw [hζe' _ a2, hw2 t a1.1 a2.2, ← hζe' t a1, ← Complex.exp_nat_mul]; norm_num
+        rw [hζe' _ a2, hw2 t a1.1 a2.2, ← hζe' t a1, ← Complex.exp_natCast_mul]; norm_num
       obtain ⟨m, hm⟩ := Complex.exp_eq_exp_iff_exists_int.1 h2
       exact ⟨m, by rw [hm]; ring⟩
     have hcont : ContinuousOn (fun t => ((2 * ζ t - ζ (q * t)) / (2 * π * I)).re) (Ioo 0 (T / q))

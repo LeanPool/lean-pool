@@ -171,7 +171,7 @@ theorem norm_graphMap_sub_le (x' y' : Ω.hyperplane) :
 
 /-- The graph map is continuous. -/
 theorem continuous_graphMap : Continuous Ω.graphMap :=
-  continuous_subtype_val.add ((Ω.continuous_phi.comp continuous_subtype_val).smul continuous_const)
+  continuous_subtypeVal.add ((Ω.continuous_phi.comp continuous_subtypeVal).smul continuous_const)
 
 /-- The graph function on the hyperplane, `φ|_H`. -/
 noncomputable def phiH (x' : Ω.hyperplane) : ℝ := Ω.phi x'

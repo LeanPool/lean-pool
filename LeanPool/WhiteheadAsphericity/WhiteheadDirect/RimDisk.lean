@@ -71,8 +71,8 @@ theorem point_eq {i k : Fin n} {r s u t : I} (e : g.point i r s = g.point k u t)
   exact Subtype.ext (smul_right_injective _ h' (congrArg Subtype.val e))
 
 theorem continuous_point (i : Fin n) : Continuous fun z : I × I => g.point i z.1 z.2 :=
-  ((continuous_subtype_val.comp continuous_fst).smul
-    (continuous_subtype_val.comp ((g.arc i).continuous.comp continuous_snd))).subtype_mk _
+  ((continuous_subtypeVal.comp continuous_fst).smul
+    (continuous_subtypeVal.comp ((g.arc i).continuous.comp continuous_snd))).subtype_mk _
 
 /-- Parametrize the disk by the square sectors indexed by its rim arcs. -/
 def sectors : C((Σ _ : Fin n, I × I),Disk 2) :=

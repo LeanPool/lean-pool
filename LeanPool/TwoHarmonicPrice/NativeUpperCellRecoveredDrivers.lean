@@ -49,7 +49,7 @@ theorem measurable_upperCellRecoveredPaths (L b mprime eps : ℝ) :
 theorem measurable_upperCellRecoveredDriver (L b mprime eps : ℝ) (i : Fin 2) (t : ℝ≥0) :
     Measurable (upperCellRecoveredDriver L b mprime eps i t) :=
   (ContinuousMap.measurable_eval t).comp
-    (measurable_subtype_coe.comp
+    (measurable_subtypeVal.comp
       ((measurable_pi_apply i).comp (measurable_upperCellRecoveredPaths L b mprime eps)))
 
 theorem upperCellRecoveredDriver_zero (L b mprime eps : ℝ) (i : Fin 2)
@@ -98,7 +98,7 @@ theorem upperCellRecoveredDriver_data (L : ℝ) [Fact (0 < L)] (ρ : AddCircle L
   have hIndV : iIndepFun (fun i p => V p i) P := (iIndepFun_iff_hasLaw_pi_pi hVi).2 hV
   let ev (w : ScalarBrownianPath) (t : ℝ≥0) := w.1 t
   have hev : Measurable ev :=
-    Measurable.of_eval fun t => (ContinuousMap.measurable_eval t).comp measurable_subtype_coe
+    Measurable.of_eval fun t => (ContinuousMap.measurable_eval t).comp measurable_subtypeVal
   let hAll (p : ScalarBrownianPath × ScalarBrownianPath) (i : Fin 2) (t : ℝ≥0) :=
     ev (![p.1, p.2] i) t
   have hmAll : Measurable hAll :=

@@ -113,7 +113,7 @@ with terminal exponential density, by `brownianChamberPathsKernel_map_drift`. -/
 theorem drifted_chamber_killed_path_density {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x ξ : Fin n → ℝ) :
     ((brownianChamberPathsKernel n T x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩)).restrict
+      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩)).restrict
         (brownianChamberSurvival T) =
     ((brownianChamberPathsKernel n T x).restrict (brownianChamberSurvival T)).withDensity
       (fun p => ENNReal.ofReal (Real.exp (∑ i, (ξ i *
@@ -149,7 +149,7 @@ theorem equispaced_drift_survival_mass_ne_zero {n : ℕ} (x : Fin n → ℝ)
 `continuous_brownianChamberPath_joint` and coordinatewise drift addition. -/
 theorem measurable_drift_prefix {n : ℕ} (T : ℝ≥0) (x ξ : Fin n → ℝ) :
     Measurable (fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x i) (w i) +
-      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) := by
+      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) := by
   -- The shifted prefix is continuous in the Wiener path.
   apply measurable_pi_iff.mpr
   intro i
@@ -165,7 +165,7 @@ theorem measurableSet_drifted_chamber_survival {n : ℕ} (x ξ : Fin n → ℝ) 
     {w | ∀ t : ℝ≥0, t ≤ k → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
   let F := fun (T : ℝ≥0) (w : Fin n → C(ℝ≥0, ℝ)) i =>
     brownianChamberPath T (x i) (w i) +
-      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩
+      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩
   -- Each finite-time event is the pullback of compact path survival.
   have hF (T : ℝ≥0) : Measurable (F T) := measurable_drift_prefix T x ξ
   have hE (k : ℕ) : MeasurableSet (E k) := by
@@ -244,12 +244,12 @@ theorem drifted_chamber_prefix_event_measurable {n : ℕ} (s : ℝ≥0)
     MeasurableSet[brownianVectorNaturalFiltration (ι := Fin n) s]
       {w : Fin n → C(ℝ≥0, ℝ) |
         (fun i => brownianChamberPath s (x i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) ∈ E ∧
+          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) ∈ E ∧
         ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))} := by
   -- Every evaluation of the drifted prefix uses only a past Brownian evaluation.
   have hp : Measurable[brownianVectorNaturalFiltration (ι := Fin n) s]
       (fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath s (x i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) := by
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) := by
     let : MeasurableSpace (Fin n → C(ℝ≥0, ℝ)) := brownianVectorNaturalFiltration s
     apply Measurable.of_eval
     intro i
@@ -283,7 +283,7 @@ theorem drifted_chamber_prefix_increment_restrict {n : ℕ} (s q : ℝ≥0)
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let A := {w : Fin n → C(ℝ≥0, ℝ) |
       (fun i => brownianChamberPath s (x i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) ∈ E ∧
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) ∈ E ∧
       ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
     let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x i + w i s + ξ i * (s : ℝ)
     ((P.restrict A).map (fun w => (U w, brownianVectorIncrementPathOn q s w))) =
@@ -335,7 +335,7 @@ theorem drifted_chamber_prefix_suffix_mass {n : ℕ} (s : ℝ≥0)
     (hE : MeasurableSet E) :
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath s (x i) (w i) +
-      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩
+      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩
     let A := {w | F w ∈ E ∧
       ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
     let U := fun (w : Fin n → C(ℝ≥0, ℝ)) i => x i + w i s + ξ i * (s : ℝ)
@@ -419,7 +419,7 @@ theorem equispaced_drift_conditioned_prefix_density {n : ℕ} (T : ℝ≥0)
       ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
     (ProbabilityTheory.cond P S).map
       (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) =
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) =
     (brownianChamberPathsKernel n T x.1).withDensity
       ((brownianChamberSurvival T).indicator fun p =>
         ENNReal.ofReal (Real.exp (∑ i, (ξ i *
@@ -430,9 +430,9 @@ theorem equispaced_drift_conditioned_prefix_density {n : ℕ} (T : ℝ≥0)
           (1 - Real.exp (-r * (x.1 j - x.1 i))))) := by
   intro P ξ S
   let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.1 i) (w i) +
-    ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩
+    ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩
   let G := fun (p : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) i =>
-    p i + ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩
+    p i + ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩
   let U := brownianChamberEndpoint (n := n) T
   let K := brownianChamberPathsKernel n T x.1
   let H := brownianChamberSurvival (n := n) T
@@ -526,7 +526,7 @@ theorem equispaced_drift_conditioned_prefix_zero {n : ℕ}
       ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
     (ProbabilityTheory.cond P S).map
       (fun w i => brownianChamberPath 0 (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) =
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) =
       brownianChamberDoobPathLaw 0 x := by
   intro P ξ S
   -- Wiener rows start at zero almost surely, also under conditioning.
@@ -544,7 +544,7 @@ theorem equispaced_drift_conditioned_prefix_zero {n : ℕ}
     cond_absolutelyContinuous.ae_le hzero
   -- Every compact evaluation is at zero, so the prefix equals the initial path.
   have hp : (fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath 0 (x.1 i) (w i) +
-      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) =ᵐ[ProbabilityTheory.cond P
+      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) =ᵐ[ProbabilityTheory.cond P
         S]
       fun _ i => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x.1 i) := by
     filter_upwards [hc] with w hw

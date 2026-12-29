@@ -354,7 +354,7 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
   let : IsFiniteMeasure m := ⟨by
     change (volume.comap (Subtype.val : ↥(P.carrier Ω) → X)) Set.univ < ⊤
     rw [Measure.comap_apply _ Subtype.val_injective
-      (fun s hs => (MeasurableEmbedding.subtype_coe hcarrier).measurableSet_image' hs) _
+      (fun s hs => (MeasurableEmbedding.subtypeVal hcarrier).measurableSet_image' hs) _
           MeasurableSet.univ]
     rw [Set.image_univ, Subtype.range_coe]
     exact (measure_mono (carrier_subset_closure P Ω)).trans_lt hΩb.isCompact_closure.measure_lt_top⟩
@@ -362,7 +362,7 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
   obtain ⟨B, hB⟩ := hf.continuous.bounded_above_of_compact_support hfc
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
   have hfint : Integrable (fun x : P.carrier Ω => f x) m :=
-    Integrable.of_bound (hf.continuous.comp continuous_subtype_val).aestronglyMeasurable
+    Integrable.of_bound (hf.continuous.comp continuous_subtypeVal).aestronglyMeasurable
       B (ae_of_all _ fun x => hB x)
   have hrestrict (ψ : X → ℝ) :
       (∫ x in P.carrier Ω, f x * ψ x) = ∫ x, f x * ψ x ∂mΩ := by
@@ -383,7 +383,7 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
     obtain ⟨Bφ, hBφ⟩ := hΩb.isCompact_closure.exists_bound_of_continuousOn
         hφd.continuous.continuousOn
     have hφcm : Measurable (fun x : P.carrier Ω => φ x) :=
-      (hφd.continuous.comp continuous_subtype_val).measurable
+      (hφd.continuous.comp continuous_subtypeVal).measurable
     have hφb (x : P.carrier Ω) : ‖φ x‖ ≤ Bφ := hBφ x (carrier_subset_closure P Ω x.2)
     refine ⟨w, hw, Integrable.of_bound hφcm.aestronglyMeasurable Bφ (ae_of_all _ hφb), ?_⟩
     rw [signed_density_integral hfint hφcm hφb]
@@ -640,7 +640,7 @@ private theorem weak_difference_limit (hp : 2 < p) (P : Problem)
   obtain ⟨w, k, hk, hweak⟩ := @exists_weakly_convergent_subseq ↥S
     inferInstance inferInstance href v hbound
   let Z : S →L[ℝ] V(P) :=
-    { toLinearMap := Submodule.inclusion hSV, cont := continuous_subtype_val.subtype_mk _ }
+    { toLinearMap := Submodule.inclusion hSV, cont := continuous_subtypeVal.subtype_mk _ }
   have ha₁ := strong_L1_of_representatives
     (by simpa using hmem₁.1 : MemLp u₁ 1 mΩ) (fun j => hA (U₁ j)) hv₁
   have ha₂ := strong_L1_of_representatives

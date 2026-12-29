@@ -45,7 +45,7 @@ theorem cov_of_proper {A B : Set ℂ} {F : ℂ → ℂ} (hA : IsOpen A) (hB : Is
       ⟨hcont, fun M hM =>
         by
         have h1 :=
-          hp _ (hM.image continuous_subtype_val) (by rintro _ ⟨y, -, rfl⟩; exact y.2)
+          hp _ (hM.image continuous_subtypeVal) (by rintro _ ⟨y, -, rfl⟩; exact y.2)
         rw [Topology.IsInducing.subtypeVal.isCompact_iff]
         convert h1 using 1
         ext z; constructor
@@ -77,8 +77,8 @@ theorem cov_of_proper {A B : Set ℂ} {F : ℂ → ℂ} (hA : IsOpen A) (hB : Is
   · refine isLocalHomeomorph_iff_isOpenEmbedding_restrict.2 fun x => ?_
     obtain ⟨V, v1, v2, v3, v4⟩ := inj_near hA hF x.2 (hd x x.2)
     refine
-      ⟨Subtype.val ⁻¹' V, (v1.preimage continuous_subtype_val).mem_nhds v2,
-        .of_continuous_injective_isOpenMap (hcont.comp continuous_subtype_val) ?_
+      ⟨Subtype.val ⁻¹' V, (v1.preimage continuous_subtypeVal).mem_nhds v2,
+        .of_continuous_injective_isOpenMap (hcont.comp continuous_subtypeVal) ?_
           fun O hO => ?_⟩
     · rintro ⟨a, ha⟩ ⟨b, hb⟩ e
       exact Subtype.ext (Subtype.ext (v4 ha hb (congrArg Subtype.val e)))
@@ -87,7 +87,7 @@ theorem cov_of_proper {A B : Set ℂ} {F : ℂ → ℂ} (hA : IsOpen A) (hB : Is
       have h1 :=
         Short.isOpen_image (o2.inter v1) (hF.mono (inter_subset_right.trans v3))
           (v4.mono inter_subset_right)
-      convert h1.preimage (continuous_subtype_val (p := (· ∈ B))) using 1
+      convert h1.preimage (continuous_subtypeVal (p := (· ∈ B))) using 1
       ext w; constructor
       · rintro ⟨a, ha, rfl⟩; exact ⟨a.1.1, ⟨ha, a.2⟩, rfl⟩
       · rintro ⟨a, ⟨ha, ha'⟩, e⟩; exact ⟨⟨⟨a, v3 ha'⟩, ha'⟩, ha, Subtype.ext e⟩

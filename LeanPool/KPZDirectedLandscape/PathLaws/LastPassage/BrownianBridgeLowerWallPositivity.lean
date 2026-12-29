@@ -126,7 +126,7 @@ private theorem wiener_prefix_chord_pos (s : ℝ≥0) (hs : (0 : ℝ) < s)
     intro u
     have he : (F p - endpointInterpolant s hs x m) u =
         Z p.2 u + ((u : ℝ) / s) * (p.1 - m) := by
-      simp only [F, Z, endpointInterpolant, ContinuousMap.sub_apply, brownianBridgePath,
+      simp only [F, Z, endpointInterpolant, sub_apply, brownianBridgePath,
         ContinuousMap.coe_mk, sub_zero, mul_zero]
       ring
     have hu : 0 ≤ (u : ℝ) / s := div_nonneg u.2.1 hs.le
@@ -156,7 +156,7 @@ private theorem bridgeTimeChange_norm_lt_iff {a b : ℝ} (hab : a < b)
     (p q : C(Icc a b, ℝ)) {r : ℝ} (hr : 0 < r) :
     ‖bridgeTimeChange hab p - bridgeTimeChange hab q‖ < r ↔ ‖p - q‖ < r := by
   -- The affine parametrization covers the entire physical interval.
-  simp only [ContinuousMap.norm_lt_iff _ hr, ContinuousMap.sub_apply]
+  simp only [ContinuousMap.norm_lt_iff _ hr, sub_apply]
   constructor
   · intro h u
     let v : Icc (0 : ℝ) 1 := ⟨(u.val - a) / (b - a),
@@ -254,7 +254,7 @@ theorem bridge_two_piece_chord_tube_pos (T s : ℝ≥0) (hT : (0 : ℝ) < T)
     have hz : |z - m| < r / 2 := by
       have h := (ContinuousMap.norm_lt_iff _ (by linarith : 0 < r / 2)).1 hp
         ⟨s, s.coe_nonneg, le_rfl⟩
-      rw [ContinuousMap.sub_apply, Real.norm_eq_abs] at h
+      rw [sub_apply, Real.norm_eq_abs] at h
       have he : endpointInterpolant s hs x m ⟨s, s.coe_nonneg, le_rfl⟩ = m := by
         change x + (s : ℝ) / s * (m - x) = m
         rw [div_self hs.ne', one_mul]
@@ -270,7 +270,7 @@ theorem bridge_two_piece_chord_tube_pos (T s : ℝ≥0) (hT : (0 : ℝ) < T)
       have ht1 : t ≤ 1 :=
         (div_le_one (sub_pos.mpr hst')).mpr (sub_le_sub_right u.2.2 _)
       have he : (chord z - chord m) u = (1 - t) * (z - m) := by
-        simp only [chord, ContinuousMap.sub_apply, brownianBridgePath, ContinuousMap.coe_mk,
+        simp only [chord, sub_apply, brownianBridgePath, ContinuousMap.coe_mk,
           ContinuousMap.const, t, sub_zero, mul_zero, zero_add]
         ring
       rw [he, Real.norm_eq_abs, abs_mul, abs_of_nonneg (sub_nonneg.mpr ht1)]
@@ -372,7 +372,7 @@ theorem ordered_bridge_above_wall_pos {n : ℕ} (hn : 0 < n)
     by_cases hu : u.val ≤ (T : ℝ) / 2
     · let v : Icc (0 : ℝ) (s : ℝ) := ⟨u.val, u.2.1, by rw [hsval]; exact hu⟩
       have h := (ContinuousMap.norm_lt_iff _ hr).1 (hX i).1 v
-      rw [ContinuousMap.sub_apply, Real.norm_eq_abs] at h
+      rw [sub_apply, Real.norm_eq_abs] at h
       rw [ite_eq_left hu] at hid
       change |X i u - (endpointInterpolant T hT (x i) (y i) u + hump u)| < r
       simp only [prefixPath, endpointInterpolant, ContinuousMap.coe_mk, m, hsval] at h
@@ -381,7 +381,7 @@ theorem ordered_bridge_above_wall_pos {n : ℕ} (hn : 0 < n)
       exact h
     · let v : Icc (s : ℝ) (T : ℝ) := ⟨u.val, by rw [hsval]; linarith, u.2.2⟩
       have h := (ContinuousMap.norm_lt_iff _ hr).1 (hX i).2 v
-      rw [ContinuousMap.sub_apply, Real.norm_eq_abs] at h
+      rw [sub_apply, Real.norm_eq_abs] at h
       rw [ite_eq_right hu] at hid
       simp only [bridgeSuffix, brownianBridgePath, ContinuousMap.coe_mk,
         ContinuousMap.const, sub_zero, mul_zero, zero_add, m, hsval] at h

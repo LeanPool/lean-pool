@@ -90,7 +90,7 @@ theorem matrix_dim_ne_zero_of_spectralRadius_eq_one
     (hT : spectralRadius ℂ T = 1) : D ≠ 0 := by
   intro hD
   subst D
-  rw [spectrum.SpectralRadius.of_subsingleton] at hT
+  rw [spectralRadius_of_subsingleton] at hT
   exact zero_ne_one hT
 
 section PeripheralBasic

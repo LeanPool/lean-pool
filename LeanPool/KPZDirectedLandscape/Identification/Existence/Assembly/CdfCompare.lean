@@ -95,7 +95,7 @@ theorem exists_readout_coupling {Ω κ : Type*} [MeasurableSpace Ω] [Finite κ]
     if h : (zn n j).1 ∈ KP (i j) then ⟨(zn n j).1, h⟩ else ⟨(z j).1, hzK j⟩
   have hw (j : κ) : Tendsto (fun n => w n j) atTop (𝓝 ⟨(z j).1, hzK j⟩) := by
     rw [tendsto_subtype_rng]
-    refine ((continuous_subtype_val.tendsto (z j)).comp (hz j)).congr' ?_
+    refine ((continuous_subtypeVal.tendsto (z j)).comp (hz j)).congr' ?_
     filter_upwards [hev j] with n hn
     simp only [w, hn, dite_true, Function.comp_apply]
   have hpr (n : ℕ) : Measurable fun x : ℕ → ∀ i : I, C(KP i, ℝ) => x n := measurable_pi_apply n

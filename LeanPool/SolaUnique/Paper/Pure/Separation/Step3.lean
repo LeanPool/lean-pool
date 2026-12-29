@@ -31,11 +31,11 @@ theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
     (volume.comap (Subtype.val : ↥(P.carrier Ω) → Fin n → ℝ)).map Subtype.val =
       volume.restrict (Ω : Set (Fin n → ℝ)) := by
   cases P with
-  | dirichlet => exact map_comap_subtype_coe Ω.isOpen.measurableSet _
+  | dirichlet => exact map_comap_subtypeVal Ω.isOpen.measurableSet _
   | neumann =>
     change (volume.comap (Subtype.val : ↥(closure (Ω : Set (Fin n → ℝ))) → Fin n → ℝ)).map
       Subtype.val = volume.restrict (Ω : Set (Fin n → ℝ))
-    rw [map_comap_subtype_coe isClosed_closure.measurableSet]
+    rw [map_comap_subtypeVal isClosed_closure.measurableSet]
     apply Measure.restrict_congr_set
     have hz : ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), x ∈ (frontier (Ω : Set (Fin n → ℝ)))ᶜ :=
       ae_iff.mpr (by
@@ -244,8 +244,8 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     exact hΩb.measure_lt_top⟩
   have hem : MeasurableEmbedding (Subtype.val : X → Fin n → ℝ) := by
     cases P
-    · exact MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
-    · exact MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet
+    · exact MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
+    · exact MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet
   have hmap : m.map (Subtype.val : X → Fin n → ℝ) = μΩ := map_carrier_volume P Ω hΩb hΩL
   have hfInt (j : ℕ) : Integrable (f j) μΩ := (hf j).integrable (by simp)
   have hfX (j : ℕ) : Integrable (fun x : X => f j x) m := by
@@ -259,7 +259,7 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       Tendsto (fun j => ∫ x : X, closureTest P Ω φ x * pos i j x ∂m) atTop
         (𝓝 (∫ x, closureTest P Ω φ x ∂jp i)) := by
     let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.2⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
     let ψ := (BoundedContinuousFunction.mkOfCompact φ).compContinuous incl
     have hpart (j : ℕ) := density_jordan m (hfX j)
     by_cases hi : i = 0 ∨ i = 2

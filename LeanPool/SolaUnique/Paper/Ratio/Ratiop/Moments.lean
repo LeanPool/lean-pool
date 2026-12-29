@@ -53,7 +53,7 @@ theorem product_test {η : (Fin n → ℝ) → ℝ} (hc : Continuous η)
       (fun x hx => ⟨⟨x, hs hx⟩, rfl⟩)]
     exact hk
   refine ⟨⟨⟨fun z => η z.1 * w z.2,
-    (hc.comp (continuous_subtype_val.comp continuous_fst)).mul (hw.comp continuous_snd)⟩,
+    (hc.comp (continuous_subtypeVal.comp continuous_fst)).mul (hw.comp continuous_snd)⟩,
     HasCompactSupport.of_support_subset_isCompact (hK.prod (isCompact_univ (X := unitInterval)))
       ?_⟩, fun _ => rfl⟩
   intro z hz
@@ -134,7 +134,7 @@ private theorem marginal_ext {P : Measure (↥Q' × unitInterval)} [IsLocallyFin
   change (∫ y : Q', η y ∂(P.withDensity d).map (bandProjection Q')) = _
   rw [integral_map hf.aemeasurable
     (show AEStronglyMeasurable (fun y : Q' => η y) _ from
-      (hη.continuous.comp continuous_subtype_val).aestronglyMeasurable),
+      (hη.continuous.comp continuous_subtypeVal).aestronglyMeasurable),
     integral_withDensity_eq_integral_toReal_smul hd hdt]
   apply integral_congr_ae
   exact Eventually.of_forall fun z => by
@@ -320,20 +320,20 @@ theorem moments
     filter_upwards [hset.ae_bounds] with x hx
     rw [Set.projIcc_of_mem _ ⟨hx.2.2.2.1.le, hx.2.2.2.2.le⟩]
   have hc : Continuous (fun x : ℝ => x ^ (p - 1)) := Real.continuous_rpow_const (by linarith)
-  refine ⟨marginal_ext (hc.comp continuous_subtype_val)
+  refine ⟨marginal_ext (hc.comp continuous_subtypeVal)
     (fun t => Real.rpow_nonneg t.2.1 _) ?_, Eq.symm (marginal_ext
-      (hc.comp (continuous_const.sub continuous_subtype_val))
+      (hc.comp (continuous_const.sub continuous_subtypeVal))
       (fun t => Real.rpow_nonneg (sub_nonneg.mpr t.2.2) _) ?_), hn⟩
   · intro η hl hk hη
     rw [href η hη]
     exact moment_test hset hAE hm hpol hPi hs hv H₁ _ (.inl ⟨rfl, rfl⟩)
-      (w := fun t => (t : ℝ) ^ (p - 1)) (hc.comp continuous_subtype_val)
+      (w := fun t => (t : ℝ) ^ (p - 1)) (hc.comp continuous_subtypeVal)
       (ht.mono fun _ h => congrArg (fun x => x ^ (p - 1)) h) η hl hk hη
   · intro η hl hk hη
     rw [href η hη]
     exact moment_test hset hAE hm hpol hPi hs hv H₂ _ (.inr ⟨rfl, rfl⟩)
       (w := fun t => (1 - (t : ℝ)) ^ (p - 1)) (hc.comp (continuous_const.sub
-          continuous_subtype_val))
+          continuous_subtypeVal))
       (ht.mono fun _ h => congrArg (fun x => (1 - x) ^ (p - 1)) h) η hl hk hη
 
 end PLaplace.Paper.ratiop

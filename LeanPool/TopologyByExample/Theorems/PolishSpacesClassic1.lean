@@ -635,9 +635,9 @@ private def homeomorphIccUnitInterval {a b : ℝ} (hab : a < b) : Icc a b ≃ₜ
     by nlinarith [t.property.1], by nlinarith [t.property.2]⟩
   left_inv x := Subtype.ext (by have h : b - a ≠ 0 := (sub_pos.2 hab).ne'; field_simp [h]; ring)
   right_inv t := Subtype.ext (by have h : b - a ≠ 0 := (sub_pos.2 hab).ne'; field_simp [h]; ring)
-  continuous_toFun := ((continuous_subtype_val.sub continuous_const).div_const _).subtype_mk _
+  continuous_toFun := ((continuous_subtypeVal.sub continuous_const).div_const _).subtype_mk _
   continuous_invFun :=
-    (continuous_const.add (continuous_const.mul continuous_subtype_val)).subtype_mk _
+    (continuous_const.add (continuous_const.mul continuous_subtypeVal)).subtype_mk _
 
 /-- Helper: the two staggered families of compact intervals covering `ℝ`. -/
 private def planeTileClosed (a : Bool) (k : ℤ) : Set ℝ :=
@@ -716,7 +716,7 @@ theorem plane_finiteDimensional : FiniteDimensionalSpace (ℝ × ℝ) := by
     let eK : K ≃ₜ I × I := (Homeomorph.Set.prod _ _).trans (ea.prodCongr eb)
     have hKdim : CoveringDimLe K 3 := Homeomorph.coveringDimLe_of_homeomorph eK.symm hsq
     let UK : Fin m → Set K := fun i ↦ Subtype.val ⁻¹' U i
-    have hUKo : ∀ i, IsOpen (UK i) := fun i ↦ (hUo i).preimage continuous_subtype_val
+    have hUKo : ∀ i, IsOpen (UK i) := fun i ↦ (hUo i).preimage continuous_subtypeVal
     have hUKcov : (⋃ i, UK i) = univ := by
       ext p
       simp only [mem_iUnion, mem_univ, iff_true, UK, mem_preimage]
@@ -1579,8 +1579,8 @@ private def earringIncl : C(Circle, HawaiianEarring) where
     simp only [Earring.circle, Earring.radius, mem_ofPred_eq, Nat.cast_zero, zero_add, div_one]
     nlinarith⟩⟩
   continuous_toFun :=
-    ((continuous_const.add (Complex.continuous_re.comp continuous_subtype_val)).prodMk
-      (Complex.continuous_im.comp continuous_subtype_val)).subtype_mk _
+    ((continuous_const.add (Complex.continuous_re.comp continuous_subtypeVal)).prodMk
+      (Complex.continuous_im.comp continuous_subtypeVal)).subtype_mk _
 
 /-- Helper: retraction of `HawaiianEarring` onto `Circle` (collapsing circles `n ≥ 1` to `-1`). -/
 private def earringRetractFun (p : HawaiianEarring) : Circle := by
@@ -1614,7 +1614,7 @@ private theorem earring_circle0_ne_zero_isOpen :
     inter_mem (isOpen_ne.mem_nhds hpne)
       (hinv_cont.preimage_mem_nhds (isOpen_Iio.mem_nhds
         (show (Earring.inversion p.val).1 < 3 / 4 by linarith)))
-  refine Filter.mem_of_superset (continuous_subtype_val.continuousAt.preimage_mem_nhds hnhds) ?_
+  refine Filter.mem_of_superset (continuous_subtypeVal.continuousAt.preimage_mem_nhds hnhds) ?_
   rintro q ⟨hqne, hqlt⟩
   obtain ⟨n, hn⟩ := mem_iUnion.1 q.property
   have hqinv : (Earring.inversion q.val).1 = ((n : ℝ) + 1) / 2 := Earring.inversion_fst hn hqne
@@ -1635,7 +1635,7 @@ private def earringRetract : C(HawaiianEarring, Circle) :=
     have hAc : IsClosed A := by
       have hc0 : IsClosed (Earring.circle 0) :=
         isClosed_eq (by unfold Earring.radius; fun_prop) continuous_const
-      exact hc0.preimage continuous_subtype_val
+      exact hc0.preimage continuous_subtypeVal
     have hBc : IsClosed B := earring_circle0_ne_zero_isOpen.isClosed_compl
     have hcov : A ∪ B = univ := by
       ext p
@@ -1652,9 +1652,9 @@ private def earringRetract : C(HawaiianEarring, Circle) :=
           apply Complex.ext <;> simp
         rw [heq]
         exact Complex.equivRealProdCLM.symm.continuous.comp
-          (((continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).sub
+          (((continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)).sub
             continuous_const).prodMk
-            (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)))
+            (continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)))
       exact hval.subtype_mk _
     have hcontB : ContinuousOn earringRetractFun B := by
       have hconst : EqOn earringRetractFun (fun _ ↦ (-1 : Circle)) B := by
@@ -1710,7 +1710,7 @@ theorem hawaiianEarring_hasCountableDispersionSet : HasCountableDispersionSet Ha
     hs hp (Or.inl (Subtype.ext h0))
   have hinv_cont : ContinuousOn (fun p : HawaiianEarring ↦ Earring.inversion p.val) s :=
     fun p hp ↦ ((Earring.continuousAt_inversion (hne0 p hp)).comp
-      continuous_subtype_val.continuousAt).continuousWithinAt
+      continuous_subtypeVal.continuousAt).continuousWithinAt
   have hfst_conn : IsPreconnected ((fun p : HawaiianEarring ↦ (Earring.inversion p.val).1) '' s) :=
     hsc.image _ (continuous_fst.continuousOn.comp hinv_cont (mapsTo_image _ _))
   obtain ⟨nx, hnx⟩ := mem_iUnion.1 x.property
@@ -1808,7 +1808,7 @@ theorem hawaiianEarring_not_homogeneous : ¬HomogeneousSpace HawaiianEarring := 
   have hVo : IsOpen V := by
     have hc0 : IsClosed (Earring.circle 0) :=
       isClosed_eq (by unfold Earring.radius; fun_prop) continuous_const
-    exact (hc0.preimage continuous_subtype_val).isOpen_compl
+    exact (hc0.preimage continuous_subtypeVal).isOpen_compl
   have hcov : ({HawaiianEarring.origin}ᶜ : Set HawaiianEarring) ⊆ U ∪ V := fun q hq ↦ by
     by_cases h0 : q.val ∈ Earring.circle 0
     · exact Or.inl ⟨h0, fun hEq ↦ hq (Subtype.ext hEq)⟩
@@ -1842,10 +1842,10 @@ theorem hawaiianEarring_not_rigid : ¬RigidSpace HawaiianEarring := by
       invFun := fun p ↦ ⟨(p.val.1, -p.val.2), hrefl_mem p⟩
       left_inv := fun p ↦ Subtype.ext (Prod.ext rfl (neg_neg _))
       right_inv := fun p ↦ Subtype.ext (Prod.ext rfl (neg_neg _))
-      continuous_toFun := ((continuous_fst.comp continuous_subtype_val).prodMk
-        (continuous_snd.comp continuous_subtype_val).neg).subtype_mk _
-      continuous_invFun := ((continuous_fst.comp continuous_subtype_val).prodMk
-        (continuous_snd.comp continuous_subtype_val).neg).subtype_mk _ }
+      continuous_toFun := ((continuous_fst.comp continuous_subtypeVal).prodMk
+        (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk _
+      continuous_invFun := ((continuous_fst.comp continuous_subtypeVal).prodMk
+        (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk _ }
   let q : HawaiianEarring := ⟨(1, 1), mem_iUnion.2 ⟨0, by simp [Earring.circle, Earring.radius]⟩⟩
   have hfix : refl q = q := by rw [hrig refl]; rfl
   have h2 : (-1 : ℝ) = 1 := congrArg (fun p : HawaiianEarring ↦ p.val.2) hfix
@@ -1870,8 +1870,8 @@ theorem hilbertCube_contractible : ContractibleSpace (ℕ → I) := by
       (mul_le_mul (by linarith [p.1.property.1]) (p.2 n).property.2
         (p.2 n).property.1 zero_le_one).trans (by norm_num)⟩,
     continuous_pi fun n ↦ (((continuous_const.sub
-      (continuous_subtype_val.comp continuous_fst)).mul
-      (continuous_subtype_val.comp ((continuous_apply n).comp continuous_snd))).subtype_mk _)⟩,
+      (continuous_subtypeVal.comp continuous_fst)).mul
+      (continuous_subtypeVal.comp ((continuous_apply n).comp continuous_snd))).subtype_mk _)⟩,
     fun f ↦ by ext n; simp, fun f ↦ by ext n; simp⟩⟩⟩
 
 /-- `unitInterval` is uncountable. -/

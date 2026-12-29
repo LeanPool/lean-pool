@@ -176,7 +176,7 @@ theorem brownian_rectangle_values_bounded
   let : CompactSpace K := isCompact_iff_compactSpace.mp
     (isCompact_brownianPhysicalRectangle R a b c d)
   have hemb : Continuous (brownianRectanglePoint R a b c d hbc) :=
-    continuous_subtype_val.subtype_mk _
+    continuous_subtypeVal.subtype_mk _
   have hc : IsCompact (Set.range (fun x : K => g (brownianRectanglePoint R a b c d hbc x))) :=
     isCompact_range (g.continuous.comp hemb)
   obtain ⟨M, hM⟩ := isBounded_iff_forall_norm_le.mp hc.isBounded

@@ -35,7 +35,7 @@ theorem log_div_rpow_le_log_bin {p : ℕ} (hp : p.Prime) {σ : ℝ} (hσ : 1 < �
     _ ≤ (Real.log p / p) * Real.exp ((⌊Real.log p⌋₊ : ℝ) * (-(σ - 1))) := by
       apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (div_nonneg hl hp₀.le)
       exact mul_le_mul_of_nonpos_right (Nat.floor_le hl) (by linarith)
-    _ = _ := by rw [Real.exp_nat_mul]
+    _ = _ := by rw [Real.exp_natCast_mul]
 
 theorem prime_log_power_sum_le_geometric (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
     {σ : ℝ} (hσ : 1 < σ) :

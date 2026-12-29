@@ -2113,7 +2113,7 @@ theorem mem_permutations'_range {k : ℕ} {js : List ℕ} (h : js ∈ (List.rang
   List.mem_range.1 ((List.mem_permutations'.1 h).subset hj)
 
 theorem cellsOf_nonempty_iff (l : List ℕ) : (cellsOf m cs l).Nonempty ↔ l ≠ [] := by
-  rw [cellsOf, Finset.nonempty_iff_ne_empty, Ne, List.toFinset_eq_empty_iff, List.map_eq_nil_iff]
+  rw [cellsOf, ← Finset.ne_empty_iff_nonempty, Ne, List.toFinset_eq_empty_iff, List.map_eq_nil_iff]
 
 /-- The hyperedges of `daryCol`, on data. -/
 theorem image_fOf_eq (hcs : (cs.map (setOf m)).Nodup) {V₁ : List ℕ} (hV₁ : V₁.Nodup)

@@ -37,7 +37,7 @@ private theorem exists_dense_direction_between
     (q : ℕ → Direction) (hq : DenseRange q) (ξ ζ : Direction)
     (h : ξ.1.1 < ζ.1.1) : ∃ n, ξ.1.1 < (q n).1.1 ∧ (q n).1.1 < ζ.1.1 := by
   obtain ⟨i, hi, hlim⟩ := GeodesicGeometry.exists_dense_directions_from_right q hq ξ
-  have hcoord := ((continuous_fst.comp continuous_subtype_val).tendsto ξ).comp hlim
+  have hcoord := ((continuous_fst.comp continuous_subtypeVal).tendsto ξ).comp hlim
   obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 ζ.1.1 h).exists
   exact ⟨i n, hi n, hn⟩
 

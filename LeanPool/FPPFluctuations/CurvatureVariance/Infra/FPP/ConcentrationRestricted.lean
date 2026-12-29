@@ -179,7 +179,7 @@ theorem measure_minCost_pathFamily_ne_le {F : Measure ℝ≥0} [IsProbabilityMea
     have hj : ∀ j, P (B j) ≤
         ENNReal.ofReal (Real.exp (-(c * (R + 1))) * Real.exp (-c) ^ j) := fun j => by
       refine (hcheap u (R + 1 + j)).trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       push_cast
       ring

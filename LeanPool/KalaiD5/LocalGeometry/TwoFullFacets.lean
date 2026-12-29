@@ -53,7 +53,7 @@ local notation "f[" X ", " k "]" => Nat.card {K : Face X // Face.rank K = k}
 private theorem nonempty_ne_of_isFullFacet {Q : Set E} (hfull : FullDim Q) {F : Face Q}
     (hF : IsFullFacet F) (h2 : 2 ≤ finrank ℝ E) : (F : Set E).Nonempty ∧ (F : Set E) ≠ Q := by
   have hne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF.1]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF.1]
     omega
   refine ⟨hne, fun h ↦ ?_⟩
   have := hF.1
@@ -134,7 +134,7 @@ theorem CentralAt.natCard_edges_of_isFullFacet_of_isFullFacet {Q : Set E} (hQ : 
     · exact Or.inr (by rw [hnegG]; simpa using h)
     · exact Or.inl (by rw [hnegG]; simpa using h)
   have hRne : R.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hRe
     refine hGF' ?_
     have hsub : (F : Set E) ⊆ negG := by
@@ -151,7 +151,7 @@ theorem CentralAt.natCard_edges_of_isFullFacet_of_isFullFacet {Q : Set E} (hQ : 
     simp only [hnegG] at this
     rw [this, neg_neg]
   have hTne : T.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hTe
     refine hGF ?_
     have hsub : (F : Set E) ⊆ G := by

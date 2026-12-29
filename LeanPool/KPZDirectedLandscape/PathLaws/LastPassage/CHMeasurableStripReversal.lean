@@ -69,8 +69,8 @@ theorem ch_measurable_strip_reversal (T : ℝ≥0) (hT : (2 : ℝ) < T)
       ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ S, fR t + δ ≤ p 0 t}
   have hS : IsCompact S := by
     apply IsClosed.isCompact
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   have hr (t : Icc (0 : ℝ) (T : ℝ)) : r (r t) = t := by
     apply Subtype.ext
     simp [r]

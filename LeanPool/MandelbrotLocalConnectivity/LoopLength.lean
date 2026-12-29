@@ -608,7 +608,7 @@ theorem radial_steps {ρ₃ εₛ : ℝ} (hρ0 : 0 < ρ₃) (hρ1 : ρ₃ ≤ 1)
       linarith [Real.add_one_le_exp (-(ρ₃ / 8))]
     calc
       (1 - ρ₃ / 8) ^ m ≤ Real.exp (-(ρ₃ / 8)) ^ m := pow_le_pow_left₀ (by linarith) h0 m
-      _ = Real.exp (-(ρ₃ / 8) * m) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(ρ₃ / 8) * m) := by rw [← Real.exp_natCast_mul]; ring_nf
   have h2 : Real.log (16 / εₛ) ≤ ρ₃ / 8 * m :=
     by
     have := Nat.le_ceil (8 / ρ₃ * max 0 (Real.log (16 / εₛ)))
@@ -719,7 +719,7 @@ theorem constants_12 (C₂₁ : ℕ) {c₈ εF Cs : ℝ} (hc₈ : 0 < c₈) (hε
   · -- `⌈4L²⌉ + 10 < 4L² + 11 ≤ e^{10√L} ≤ B_δ^{C₂₂} ≤ N`
     have h1 : Real.exp (10 * Real.sqrt L) ≤ X := by
       calc Real.exp (10 * Real.sqrt L) = Real.exp (Real.sqrt L) ^ 10 := by
-            rw [← Real.exp_nat_mul]; norm_num
+            rw [← Real.exp_natCast_mul]; norm_num
         _ ≤ Bδ ^ 10 := pow_le_pow_left₀ (Real.exp_pos _).le hBL 10
         _ ≤ X := pow_le_pow_right₀ (by linarith) (by omega)
     have h2 : (10 * Real.sqrt L) ^ 4 / (Nat.factorial 4) ≤ Real.exp (10 * Real.sqrt L) :=
@@ -873,7 +873,7 @@ theorem capture_turns {c₈ δ k a a' : ℝ} (hc₈ : 0 < c₈) (hδ : 0 < δ) (
   have h3 : (1 - y) ^ m ≤ Real.exp (-(y * m)) := by
     have h0 : 1 - y ≤ Real.exp (-y) := by linarith [Real.add_one_le_exp (-y)]
     calc (1 - y) ^ m ≤ Real.exp (-y) ^ m := pow_le_pow_left₀ (by linarith) h0 m
-      _ = Real.exp (-(y * m)) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(y * m)) := by rw [← Real.exp_natCast_mul]; ring_nf
   have h4 : 2 * (a' / k) ≤ y * m := by
     have : y * (4 * a' / (c₈ * δ ^ 2)) = 2 * (a' / k) := by simp only [y]; field_simp; ring
     rw [← this]; exact mul_le_mul_of_nonneg_left hm hy0.le
@@ -938,7 +938,7 @@ lemma pow_le_exp_neg {y β : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {m : ℕ} (hm : 
     (1 - y) ^ m ≤ Real.exp (-β) := by
   have h0 : 1 - y ≤ Real.exp (-y) := by linarith [Real.add_one_le_exp (-y)]
   calc (1 - y) ^ m ≤ Real.exp (-y) ^ m := pow_le_pow_left₀ (by linarith) h0 m
-    _ = Real.exp (-(y * m)) := by rw [← Real.exp_nat_mul]; ring_nf
+    _ = Real.exp (-(y * m)) := by rw [← Real.exp_natCast_mul]; ring_nf
     _ ≤ Real.exp (-β) := Real.exp_le_exp.2 (by
         have := mul_le_mul_of_nonneg_left hm hy0.le
         rw [mul_div_cancel₀ _ hy0.ne'] at this; linarith)

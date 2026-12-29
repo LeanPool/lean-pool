@@ -43,7 +43,7 @@ def rev (u : ℝ≥0) (x : World ι) : World ι :=
 theorem flipS_pres (u : ℝ≥0) : MeasurePreserving (flipS R u) selectorLaw selectorLaw := by
   have h : Measurable (fun w : Noise => selectorQuotient R.γ (w.1 u)) :=
     (selectorQuotient_continuous _).measurable.comp
-      ((ContinuousMap.measurable_eval u).comp measurable_subtype_coe)
+      ((ContinuousMap.measurable_eval u).comp measurable_subtypeVal)
   exact
     ((MeasurePreserving.id selectorHaar).prod (preserves_W u)).comp
       (measurePreserving_independentHaarTranslate selectorHaar W h)

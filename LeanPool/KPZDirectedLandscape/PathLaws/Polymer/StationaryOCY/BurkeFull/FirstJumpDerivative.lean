@@ -372,7 +372,7 @@ theorem measurable_smoothed_vector {β : PositiveReal} {n N : ℕ}
     apply Measurable.subtype_mk
     exact (continuous_mollifiedEnvironment_input φ.toFun (mollifier_domain φ)
       ⟨ε.val, ε.property.1.le⟩).measurable.comp
-        (measurable_subtype_coe.comp measurable_subtype_coe)
+        (measurable_subtypeVal.comp measurable_subtypeVal)
   exact Measurable.of_eval fun r => (measurable_Z_F (k r)).2.comp
     (hs.prodMk measurable_const)
 

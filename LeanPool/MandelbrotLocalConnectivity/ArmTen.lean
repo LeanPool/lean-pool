@@ -952,7 +952,7 @@ theorem exists_path (hr : ∀ ϑ d, Z.ray ϑ d = Centers.ray Y Z.c ϑ d)
   set b : ℝ → ℍ := fun x => if 0 < x then u (d + (1 / x - 1)) else v
   have hL :
     Continuous fun t : I => if (t : ℝ) ≤ 1 / 2 then a (1 / 2 - t) else b (2 * t - 1) :=
-    Continuous.if_le (ha.comp (by fun_prop)) (hb.comp (by fun_prop)) continuous_subtype_val
+    Continuous.if_le (ha.comp (by fun_prop)) (hb.comp (by fun_prop)) continuous_subtypeVal
       continuous_const fun t ht => by rw [ht]; simp [a, b]
   refine ⟨⟨⟨_, hL⟩, ?_, ?_⟩, fun t => ?_⟩
   · have : s (1 / 2) = sh := by

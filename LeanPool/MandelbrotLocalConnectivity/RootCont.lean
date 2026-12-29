@@ -35,8 +35,8 @@ theorem exists_section {Pm : Type*} [NormedAddCommGroup Pm] [NormedSpace ℝ Pm]
         z₀ ∧ ∀ s ∈ D, w s ∈ V s := by
   set E := {e : D × ℂ // e.2 ∈ V e.1}
   set p : E → D := fun e => e.1.1 with hp
-  have hpc : Continuous p := continuous_fst.comp continuous_subtype_val
-  have hzc : Continuous fun e : E => e.1.2 := continuous_snd.comp continuous_subtype_val
+  have hpc : Continuous p := continuous_fst.comp continuous_subtypeVal
+  have hzc : Continuous fun e : E => e.1.2 := continuous_snd.comp continuous_subtypeVal
   -- the sheets are open
   have hsheet : ∀ (U : Set Pm) (u : Fin n → Pm → ℂ), IsOpen U → (∀ i, ContinuousOn (u i) U)
       → (∀ s ∈ U, V s = range fun i => u i s) →
@@ -45,12 +45,12 @@ theorem exists_section {Pm : Type*} [NormedAddCommGroup Pm] [NormedSpace ℝ Pm]
     intro U u hU hc hV hinj i
     rw [isOpen_iff_mem_nhds]
     rintro e ⟨he, hei⟩
-    have h1 : ∀ᶠ e' in 𝓝 e, (p e' : Pm) ∈ U := (continuous_subtype_val.comp
+    have h1 : ∀ᶠ e' in 𝓝 e, (p e' : Pm) ∈ U := (continuous_subtypeVal.comp
         hpc).continuousAt.eventually (hU.mem_nhds he)
     have h2 : ∀ j, j ≠ i → ∀ᶠ e' in 𝓝 e, e'.1.2 ≠ u j (p e') := fun j hj => by
       have hcj : ContinuousAt (fun e' : E => u j (p e')) e :=
         ContinuousAt.comp (g := u j) (f := fun e' : E => ((p e' : D) : Pm)) ((hc j).continuousAt
-            (hU.mem_nhds he)) (continuous_subtype_val.comp hpc).continuousAt
+            (hU.mem_nhds he)) (continuous_subtypeVal.comp hpc).continuousAt
       exact ((hzc.continuousAt.sub hcj).eventually_ne (sub_ne_zero.2 fun h => hj (hinj _ he _ _
           (by beta_reduce at h; rw [← h, hei])))).mono fun _ h => sub_ne_zero.1 h
     have h3 : ∀ᶠ e' in 𝓝 e, ∀ j, j ≠ i → e'.1.2 ≠ u j (p e') := eventually_all.2 fun j => by
@@ -79,10 +79,10 @@ theorem exists_section {Pm : Type*} [NormedAddCommGroup Pm] [NormedSpace ℝ Pm]
         set σ : {y : D // (y : Pm) ∈ U} → E := fun y => ⟨(y.1, u i y.1), by rw [hV _ y.2]; exact
             ⟨i, rfl⟩⟩
         have hσ : Continuous σ := by
-          refine Continuous.subtype_mk (continuous_subtype_val.prodMk ?_) _
-          exact (hc i).comp_continuous (continuous_subtype_val.comp continuous_subtype_val)
+          refine Continuous.subtype_mk (continuous_subtypeVal.prodMk ?_) _
+          exact (hc i).comp_continuous (continuous_subtypeVal.comp continuous_subtypeVal)
               fun y => y.2
-        have hopen : IsOpen {y : D | (y : Pm) ∈ U} := hU.preimage continuous_subtype_val
+        have hopen : IsOpen {y : D | (y : Pm) ∈ U} := hU.preimage continuous_subtypeVal
         have h3 : σ ⁻¹' O ∈ 𝓝 (⟨x, h2⟩ : {y : D // (y : Pm) ∈ U}) :=
             hσ.continuousAt.preimage_mem_nhds (hO _ rfl)
         have h4 := hopen.isOpenEmbedding_subtypeVal.isOpenMap.image_mem_nhds h3
@@ -91,7 +91,7 @@ theorem exists_section {Pm : Type*} [NormedAddCommGroup Pm] [NormedSpace ℝ Pm]
         exact ⟨y'.2, hy'⟩
       have h2 : ∀ᶠ y : D in 𝓝 x, ∀ i, ∃ hy : (y : Pm) ∈ U, (⟨(y, u i y), by rw [hV y hy]; exact
           ⟨i, rfl⟩⟩ : E) ∈ O := eventually_all.2 h1
-      have h3 : ∀ᶠ y : D in 𝓝 x, (y : Pm) ∈ U := continuous_subtype_val.continuousAt.eventually
+      have h3 : ∀ᶠ y : D in 𝓝 x, (y : Pm) ∈ U := continuous_subtypeVal.continuousAt.eventually
           (hU.mem_nhds hxU)
       refine mem_comap.2 ⟨_, h2.and h3, ?_⟩
       rintro ⟨⟨y, z⟩, hz⟩ ⟨hy, hyU⟩
@@ -131,7 +131,7 @@ theorem exists_section {Pm : Type*} [NormedAddCommGroup Pm] [NormedSpace ℝ Pm]
           exact Subtype.ext (Prod.ext rfl he.2.symm)
         right_inv' := fun y hy => by simp only [mem_ofPred_eq] at hy; simp only [hy, dite_true]; rfl
         open_source := hsheet U u hU hc hV hinj i
-        open_target := hU.preimage continuous_subtype_val
+        open_target := hU.preimage continuous_subtypeVal
         continuousOn_toFun := hpc.continuousOn
         continuousOn_invFun := by
           rw [continuousOn_iff_continuous_domRestrict]
@@ -140,8 +140,8 @@ theorem exists_section {Pm : Type*} [NormedAddCommGroup Pm] [NormedSpace ℝ Pm]
               fun y => ⟨(y.1, u i y.1), by rw [hV _ y.2]; exact ⟨i, rfl⟩⟩ := by
             funext y; exact dite_eq_left y.2
           rw [this]
-          refine Continuous.subtype_mk (continuous_subtype_val.prodMk ?_) _
-          exact (hc i).comp_continuous (continuous_subtype_val.comp continuous_subtype_val)
+          refine Continuous.subtype_mk (continuous_subtypeVal.prodMk ?_) _
+          exact (hc i).comp_continuous (continuous_subtypeVal.comp continuous_subtypeVal)
               fun y => y.2 }, ⟨hxU, hi.symm⟩, fun _ _ => rfl⟩
   have hct : ContractibleSpace D := hDc.contractibleSpace ⟨x₀, hx₀⟩
   have : LocallyPathConnectedSpace D := hD.locallyPathConnectedSpace

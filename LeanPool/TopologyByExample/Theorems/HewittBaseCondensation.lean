@@ -540,7 +540,7 @@ theorem exists_open_retraction_of_isOpen {U : Set B} (hU : IsOpen U) :
   have hπ_cont : Continuous π := by
     rw [continuous_def]
     intro V hV
-    have hV' : IsOpen (Subtype.val '' V) := hU.isOpenMap_subtype_val V hV
+    have hV' : IsOpen (Subtype.val '' V) := hU.isOpenMap_subtypeVal V hV
     have hEq : π ⁻¹' V = Subtype.val ⁻¹' tailGrow attach (Subtype.val '' V) := by
       ext x
       constructor
@@ -553,7 +553,7 @@ theorem exists_open_retraction_of_isOpen {U : Set B} (hU : IsOpen U) :
         rw [heq]
         exact hu
     rw [hEq]
-    exact (isOpen_tailGrow hV').preimage continuous_subtype_val
+    exact (isOpen_tailGrow hV').preimage continuous_subtypeVal
   exact ⟨W, hW, hpre, π, hπ_cont, hπ_base⟩
 
 /-! ### Local connectedness and local path connectedness -/
@@ -633,7 +633,7 @@ instance [LocallyPathConnectedSpace B] : LocallyPathConnectedSpace (Condensed B 
       { toFun := fun s ↦ γ ⟨s.val * t.val, mul_nonneg s.property.1 t.property.1,
           (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
         continuous_toFun := γ.continuous.comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := by simp
         target' := by simp }
     exact ⟨δ, fun s ↦ hγ _⟩
@@ -661,7 +661,7 @@ theorem not_locallyConnectedSpace_of_not (hB : ¬LocallyConnectedSpace B) :
     Topology.IsInducing.subtypeVal.isPreconnected_image.mp (hC'img.symm ▸ hCc)
   let D : Set B := Subtype.val '' (π '' C')
   have hDc : IsPreconnected D :=
-    (hC'c.image π hπ.continuousOn).image Subtype.val continuous_subtype_val.continuousOn
+    (hC'c.image π hπ.continuousOn).image Subtype.val continuous_subtypeVal.continuousOn
   have hDnhds : D ∈ 𝓝 b := by
     have hpreC : base attach ⁻¹' C ∈ 𝓝 b :=
       (continuous_base.tendsto b).eventually hCnhds
@@ -711,7 +711,7 @@ theorem not_locallyPathConnectedSpace_of_not (hB : ¬LocallyPathConnectedSpace B
         target' := Subtype.ext γ.target }
     let δ : Path b (π z).val :=
       { toFun := fun t ↦ (π (γW t)).val
-        continuous_toFun := continuous_subtype_val.comp (hπ.comp γW.continuous)
+        continuous_toFun := continuous_subtypeVal.comp (hπ.comp γW.continuous)
         source' := by
           rw [γW.source]
           exact congrArg Subtype.val (hπbase ⟨b, hbO⟩)

@@ -74,8 +74,8 @@ theorem sqrt_ex {U' N : Set ℂ} {Ω G B : ℂ → ℂ} {x d : ℂ} (M : Ho U' �
     have h1 : Continuous fun q : unitInterval × A => ‖Ω q.2 - Ω x‖ :=
       ((cΩ.comp continuous_snd).sub continuous_const).norm
     exact
-      (continuous_subtype_val.comp continuous_fst).add
-        ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+      (continuous_subtypeVal.comp continuous_fst).add
+        ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
           (continuous_const.div (continuous_const.add h1) fun q => (pos1 _).ne'))
   have sc0 : ∀ q, 0 < sc q := fun q =>
     by
@@ -122,7 +122,7 @@ theorem sqrt_ex {U' N : Set ℂ} {Ω G B : ℂ → ℂ} {x d : ℂ} (M : Ho U' �
   refine ⟨fun z => if h : z ∈ U' \ { x } then (L (1, ⟨z, h⟩) : ℂ) else 0, ?_, fun z h => ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     have : Continuous fun q : A => (L (1, q) : ℂ) :=
-      continuous_subtype_val.comp (L.continuous.comp (by fun_prop))
+      continuous_subtypeVal.comp (L.continuous.comp (by fun_prop))
     exact this.congr fun q => by simp only [domRestrict_apply]; rw [dite_eq_left q.2]
   · beta_reduce; rw [dite_eq_left h, hL, σ1]
 

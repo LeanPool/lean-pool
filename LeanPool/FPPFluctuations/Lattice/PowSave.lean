@@ -77,7 +77,7 @@ private theorem lowEdge_probability (F : Measure ℝ≥0) [IsProbabilityMeasure 
   have hpos := reg_measure_Iic_pos_of_minWeight_lt F hb
   have hfinite : F (Iic b) ^ N ≠ ⊤ := by
     exact ne_top_of_le_ne_top ENNReal.one_ne_top
-      (by simpa only [one_pow] using pow_le_pow_left' (prob_le_one : F (Iic b) ≤ 1) N)
+      (by simpa only [one_pow] using pow_le_pow_left (prob_le_one : F (Iic b) ≤ 1) N)
   refine ⟨ENNReal.toReal_pos ?_ hfinite, ENNReal.ofReal_toReal hfinite⟩
   apply pow_ne_zero
   intro hz

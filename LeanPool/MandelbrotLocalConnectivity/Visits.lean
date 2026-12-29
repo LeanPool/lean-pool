@@ -993,7 +993,7 @@ lemma limit_Phi (hC : 0 < C) (hS : Schottky) (U : Ultrafilter ℕ) {Z : ℕ → 
           (Yf_Qf hom.1 (orb_lt hρ hρ0 _)).symm, ?_⟩
       · calc (1 - Real.exp (t ν)) ^ m ν ≤ (Real.exp (-Real.exp (t ν))) ^ m ν := by
               gcongr; linarith [Real.add_one_le_exp (-Real.exp (t ν))]
-          _ = Real.exp (-(m ν * Real.exp (t ν))) := by rw [← Real.exp_nat_mul]; ring_nf
+          _ = Real.exp (-(m ν * Real.exp (t ν))) := by rw [← Real.exp_natCast_mul]; ring_nf
           _ ≤ _ := Real.exp_le_exp.2 (by linarith)
       · rw [h3.orbit h5 h4]
         exact
@@ -1122,7 +1122,7 @@ theorem lemma_16_2 (hC : 0 < C) (hS : Schottky) {a b : ℝ} (ha : 0 < a) (hb : b
           calc (1 - Real.exp (t ν)) ^ m ν ≤ (Real.exp (-Real.exp (t ν))) ^ m ν := by
                 gcongr
                 linarith [Real.add_one_le_exp (-Real.exp (t ν))]
-            _ = _ := by rw [← Real.exp_nat_mul]; ring_nf
+            _ = _ := by rw [← Real.exp_natCast_mul]; ring_nf
         have h6 := (Real.log_le_iff_le_exp ha).2 h5
         have h7 : K = -Real.log a := by simp [K]
         rw [h7]; linarith
@@ -1256,7 +1256,7 @@ lemma vs_line (hC : 0 < C) (hS : Schottky) {U : Filter ℕ} {Z : ℕ → Sat C �
           linarith)
     linarith
   have h7 : (1 - Real.exp (Real.log (1 - Real.exp (-(Real.exp x / j ν))))) ^ j ν = q := by
-    rw [Real.exp_log hpos, sub_sub_cancel, ← Real.exp_nat_mul, hq]; congr 1; field_simp
+    rw [Real.exp_log hpos, sub_sub_cancel, ← Real.exp_natCast_mul, hq]; congr 1; field_simp
   have h8 :=
     h (Z ν) h3 _ ((Real.log_lt_iff_lt_exp hpos).2 h5) (j ν)
       (by rw [h7]; exact ⟨le_rfl, le_rfl⟩)

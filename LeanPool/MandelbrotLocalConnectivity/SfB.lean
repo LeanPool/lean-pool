@@ -114,7 +114,7 @@ theorem glue {ι : Type} {U : ι → Set X} (hU : ∀ x, ∃ i, U i ∈ 𝓝 x) 
         (F i).c (γ.map (continuous_inclusion inter_subset_left)) =
           (F j).c (γ.map (continuous_inclusion inter_subset_right))) :
     ∃ G : Coc X K,
-      ∀ i (x y : U i) (γ : Path x y), G.c (γ.map continuous_subtype_val) = (F i).c γ :=
+      ∀ i (x y : U i) (γ : Path x y), G.c (γ.map continuous_subtypeVal) = (F i).c γ :=
   by
   let G :=
     TauCeti.FundamentalGroupoid.glue hU (fun i => (F i).functor) fun i j =>

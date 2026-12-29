@@ -176,7 +176,7 @@ theorem jammed_exponential_coefficient_le (A b : ℝ) (hA : 0 ≤ A) (hb : 0 ≤
   apply (div_le_iff₀ hf).2
   have hseries := Real.pow_div_factorial_le_exp (n : ℝ) (by positivity) n
   have hexp : Real.exp (n : ℝ) = (Real.exp 1) ^ n := by
-    rw [show (n : ℝ) = (n : ℕ) * 1 by simp, Real.exp_nat_mul]
+    rw [show (n : ℝ) = (n : ℕ) * 1 by simp, Real.exp_natCast_mul]
   have hmul := mul_le_mul_of_nonneg_left hseries (pow_nonneg (mul_nonneg hA hb) n)
   rw [hexp] at hmul
   have heq : (A * b) ^ n * (Real.exp 1) ^ n = (A * b * Real.exp 1) ^ n := by

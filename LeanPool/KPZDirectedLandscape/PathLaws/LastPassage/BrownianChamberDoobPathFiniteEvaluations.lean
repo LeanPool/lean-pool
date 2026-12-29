@@ -220,7 +220,7 @@ theorem brownianChamberDoobPathLaw_prefix_endpoint {n : ℕ} (s q : ℝ≥0)
   next hX =>
     have hm := congrArg (fun μ : Measure (Fin n → ℝ) => μ B)
       (brownianChamberDoobPathKernel_endpoint q ⟨brownianChamberEndpoint s X, hX⟩)
-    rw [Measure.map_apply (he q) hB, Measure.map_apply measurable_subtype_coe hB] at hm
+    rw [Measure.map_apply (he q) hB, Measure.map_apply measurable_subtypeVal hB] at hm
     exact hm
   next => rfl
 
@@ -276,13 +276,13 @@ theorem brownianChamberEntranceContinuousLaw_one_history {n : ℕ}
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hc : Measurable c := Measurable.of_eval fun _ => measurable_id
   have hv : Measurable v := Measurable.of_eval fun j =>
-    measurable_subtype_coe.comp (measurable_pi_apply j)
+    measurable_subtypeVal.comp (measurable_pi_apply j)
   have hd : Measurable d := Measurable.of_eval fun _ => measurable_id
   -- Apply the singleton-history embedding to the literal one-time marginal.
   change Measure.map (c ∘ e) (P : Measure _) = Measure.map v _
   rw [← Measure.map_map hc he, brownianChamberEntranceContinuousLaw_eval P hP (t 0) ht,
     brownianChamberEntranceHistoryLaw_one n t ht, Measure.map_map hv hd,
-    Measure.map_map hc measurable_subtype_coe]
+    Measure.map_map hc measurable_subtypeVal]
   rfl
 
 /-- The empty positive-time observation is the ambient image of the empty
@@ -317,7 +317,7 @@ private theorem entranceWindow_prefix_endpoint {n : ℕ} (a s q : ℝ≥0)
   let K := fun y : Fin n → ℝ => if hy : StrictMono y then
     brownianChamberDoobKernel q ⟨y, hy⟩ (Subtype.val ⁻¹' B) else 0
   have hK : Measurable K :=
-    (Kernel.measurable_coe _ (measurable_subtype_coe hB)).dite measurable_const
+    (Kernel.measurable_coe _ (measurable_subtypeVal hB)).dite measurable_const
       (measurableSet_brownian_chamber n)
   have he (u : ℝ≥0) : Measurable (brownianChamberEndpoint (n := n) u) :=
     Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
@@ -386,8 +386,8 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
     have hz : Measurable z := Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
     have hv : Measurable v := Measurable.of_eval fun j =>
-      measurable_subtype_coe.comp (measurable_pi_apply j)
-    have hw : Measurable w := measurable_subtype_coe
+      measurable_subtypeVal.comp (measurable_pi_apply j)
+    have hw : Measurable w := measurable_subtypeVal
     have hrel (j : Fin (k + 1)) : t j - a ≤ s :=
       tsub_le_tsub_right (hmono₀.monotone (Fin.le_last j)) _
     let c := fun (j : Fin (k + 1)) =>
@@ -469,7 +469,7 @@ theorem brownianChamberEntranceContinuousLaw_history {n : ℕ}
     have h := congrArg (fun ν : Measure _ => ν.map append) hpair
     rw [Measure.map_map happ (he.prodMk hz), Measure.map_map happ (hv.prodMap hw)] at h
     have hval : Measurable (fun Y : Fin (k + 2) → BrownianChamber n => fun j => (Y j).1) :=
-      Measurable.of_eval fun j => measurable_subtype_coe.comp (measurable_pi_apply j)
+      Measurable.of_eval fun j => measurable_subtypeVal.comp (measurable_pi_apply j)
     rw [brownianChamberEntranceHistoryLaw, Measure.map_map hval (measurable_snoc_history n _)]
     convert h using 2
     · funext X j

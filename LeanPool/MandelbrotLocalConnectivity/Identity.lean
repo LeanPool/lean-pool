@@ -426,7 +426,7 @@ variable {n : ℕ} {Δ : Set ℂ}
 noncomputable def muY (n : ℕ) (Δ : Set ℂ) (y : Yn n Δ) : Δ := ⟨Vertex.m n y.1.1 y.1.2, y.2.2⟩
 
 lemma continuous_muY : Continuous (muY n Δ) :=
-  Continuous.subtype_mk ((contDiff_m n).continuous.comp continuous_subtype_val) _
+  Continuous.subtype_mk ((contDiff_m n).continuous.comp continuous_subtypeVal) _
 
 lemma Dom.section (D : Dom n Δ) (y : Yn n Δ) :
     ∃ G w : ℂ → ℂ,
@@ -459,7 +459,7 @@ lemma Dom.isOpenMap (D : Dom n Δ) : IsOpenMap (muY n Δ) := by
 
 lemma Dom.locInj (D : Dom n Δ) (y : Yn n Δ) : ∃ U ∈ 𝓝 y, InjOn (muY n Δ) U := by
   obtain ⟨G, w, -, -, -, -, -, -, g6⟩ := D.section y
-  refine ⟨_, (continuous_subtype_val.tendsto y).eventually g6, fun a ha b hb hab => ?_⟩
+  refine ⟨_, (continuous_subtypeVal.tendsto y).eventually g6, fun a ha b hb hab => ?_⟩
   have h1 := ha _ a.2.1
   have h2 := hb _ b.2.1
   have h3 : Vertex.m n a.1.1 a.1.2 = Vertex.m n b.1.1 b.1.2 := congrArg Subtype.val hab
@@ -474,7 +474,7 @@ lemma Dom.localHomeo (D : Dom n Δ) : IsLocalHomeomorph (muY n Δ) :=
   obtain ⟨V, hVU, hV, hyV⟩ := _root_.mem_nhds_iff.1 hU
   exact
     ⟨V, hV.mem_nhds hyV,
-      .of_continuous_injective_isOpenMap (continuous_muY.comp continuous_subtype_val)
+      .of_continuous_injective_isOpenMap (continuous_muY.comp continuous_subtypeVal)
         (injOn_iff_injective.1 (hi.mono hVU)) (D.isOpenMap.domRestrict hV)⟩
 
 /-- properness ([Jas26d, Lemma 9.1]) -/
@@ -496,7 +496,7 @@ lemma Dom.compact (D : Dom n Δ) (u : ℕ → Yn n Δ) (l : Δ)
   have hm : Vertex.m n y.1 y.2 = l :=
     by
     refine tendsto_nhds_unique (((contDiff_m n).continuous.tendsto y).comp hl) ?_
-    exact ((continuous_subtype_val.tendsto l).comp h).comp hφ.tendsto_atTop
+    exact ((continuous_subtypeVal.tendsto l).comp h).comp hφ.tendsto_atTop
   have hfix : (f y.1)^[n] y.2 = y.2 :=
     by
     have h1 : Tendsto (fun k => Vertex.J n (u (φ k) : ℂ × ℂ)) atTop (𝓝 (Vertex.J n y)) :=
@@ -555,7 +555,7 @@ theorem Dom.lift (D : Dom n Δ) {A : Set ℂ} (hA : IsOpen A) (hAc : Convex ℝ 
   have hYc : ContinuousOn Y A :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun s => ?_
+    refine (continuous_subtypeVal.comp g.continuous).congr fun s => ?_
     rw [domRestrict_apply, hY _ s.2]; rfl
   have hcyc : ∀ s ∈ A, IsCycle (Y s).1 n (Y s).2 (h s) := fun s hs =>
     by

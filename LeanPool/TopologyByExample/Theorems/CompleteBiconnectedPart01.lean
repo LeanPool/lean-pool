@@ -692,7 +692,7 @@ theorem exists_relative_homeomorph {D : Set X} {E : Set Y}
   let g (a : A) : X × Y := (a.val, (h0 a).val)
   let K := range g
   have hKc : IsCompact K := isCompact_range
-    (continuous_subtype_val.prodMk (continuous_subtype_val.comp h0.continuous))
+    (continuous_subtypeVal.prodMk (continuous_subtypeVal.comp h0.continuous))
   have hfst : Prod.fst '' K = A := by
     ext x
     constructor
@@ -855,8 +855,8 @@ theorem isClosed_componentRelation [CompactSpace X] [T2Space X]
       rw [ConnectedComponents.coe_eq_coe.mp hp]
       exact mem_connectedComponent
   rw [he]
-  exact (hQ.isCompact.image (continuous_subtype_val.comp continuous_fst |>.prodMk
-    (continuous_subtype_val.comp continuous_snd))).isClosed
+  exact (hQ.isCompact.image (continuous_subtypeVal.comp continuous_fst |>.prodMk
+    (continuous_subtypeVal.comp continuous_snd))).isClosed
 
 /-- The closed component relation is symmetric. -/
 theorem componentRelation_symm {F : Set X} {x y : X}
