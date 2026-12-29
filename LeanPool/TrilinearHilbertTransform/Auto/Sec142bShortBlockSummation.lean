@@ -2715,9 +2715,6 @@ theorem cell_lattice_eq_interval (N : ℕ) (w : Fin 4 → ℤ → ℂ) (γ : ℝ
     integral_const_mul]
   push_cast
   field_simp
-  have hne : ((D.len I : ℂ) * D.δ) ≠ 0 :=
-    mul_ne_zero (by exact_mod_cast hr.ne') (by exact_mod_cast hδ.ne')
-  rw [mul_div_mul_left _ _ hne]
 
 theorem round_form_eq (I : ℤ × ℤ) (hI : I ∈ D.cells) (f : Fin 4 → ℝ → ℂ)
     (hf : ∀ j, Measurable (f j)) (hL : ∀ j, MemLp (f j) 2 volume) :
