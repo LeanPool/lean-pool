@@ -131,7 +131,7 @@ theorem quad_le_of_norm_normalized_le {W Sp SStarp : Mat d}
   have hop : (M *ᵥ u) ⬝ᵥ (M *ᵥ u) ≤ c ^ 2 * (u ⬝ᵥ u) := by
     have h1 : ‖(WithLp.toLp 2 (M *ᵥ u) : EuclideanSpace ℝ (Fin d))‖ ≤
         ‖M‖ * ‖(WithLp.toLp 2 u : EuclideanSpace ℝ (Fin d))‖ :=
-      Matrix.l2_opNorm_mulVec M (WithLp.toLp 2 u)
+      Matrix.l2_opNorm_mulVec M u
     have hnormMu : ‖(WithLp.toLp 2 (M *ᵥ u) : EuclideanSpace ℝ (Fin d))‖ ≤
         c * ‖(WithLp.toLp 2 u : EuclideanSpace ℝ (Fin d))‖ :=
       le_trans h1 (mul_le_mul_of_nonneg_right hnorm (norm_nonneg _))
