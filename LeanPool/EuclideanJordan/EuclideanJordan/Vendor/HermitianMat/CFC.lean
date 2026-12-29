@@ -1525,7 +1525,7 @@ lemma ker_le_ker_cfc_on_set (hs : spectrum ℝ A.mat ⊆ s) (h : ∀ i ∈ s, i 
   simp_all only [ne_eq, mat_cfc, Complex.coe_smul, WithLp.ofLp_sum, WithLp.ofLp_smul, funext_iff,
     Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Complex.real_smul, implies_true, iff_true];
   ext i; specialize h_mulVec_zero i; simp_all only [Matrix.mulVec, lin, mat_cfc,
-    Matrix.ofLp_toLpLin, Matrix.toLin'_apply, PiLp.zero_apply];
+    Matrix.ofLp_toLpLin, PiLp.zero_apply];
   refine Finset.sum_eq_zero fun j _ => ?_
   by_cases hj : A.H.eigenvalues j = 0 <;> simp_all only [Finset.mem_univ, mul_eq_zero,
       Complex.ofReal_eq_zero, not_false_eq_true, zero_mul, mul_zero]
