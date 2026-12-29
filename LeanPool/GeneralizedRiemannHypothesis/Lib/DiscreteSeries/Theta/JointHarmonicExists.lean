@@ -75,7 +75,7 @@ structure IsLayering where
   injective t : Injective (ρ t)
   sign_eq t u i j k m : ρ t i = ρ u j → ε' (κ t k) = ε' (κ u m)
   closed t i r : ε r = ε (ρ t i) → 0 < T.varSign (ρ t i, κ t i) * (l r - l (ρ t i)) → ∃ j, ρ t j = r
-  weight_eq r : ν r = T.vacuumWeight (ε r) + ∑ t, ∑ i with ρ t i = r, (T.varSign (r, κ t i)).1
+  weight_eq r : ν r = T.vacuumWeight (ε r) + ∑ t, ∑ i with ρ t i = r, (T.varSign (r, κ t i)).val
 
 attribute [local grind] pairSign IsLayering IsMatch HasGap
 attribute [local grind .] int_unit_val_eq_one_or_neg_one
@@ -132,7 +132,7 @@ lemma IsLayering.isKHighest_and_isHarmonic {P} (hP : P = ∏ t, det (of fun i j 
         ((if ρ t i = a then if T.varSign (a, κ t i) = 1 then 1 else 0 else 0) -
             if ρ t i = a then if T.varSign (a, κ t i) = -1 then 1 else 0 else 0 :
             MvPolynomial ι ℂ) =
-          MvPolynomial.C (if ρ t i = a then ((T.varSign (a, κ t i)).1 : ℂ) else 0) := by
+          MvPolynomial.C (if ρ t i = a then ((T.varSign (a, κ t i)).val : ℂ) else 0) := by
       split_ifs <;> simp_all [Int.units_ne_iff_eq_neg]
     -- so the difference of the two counts is the sum of the signs
     rw [oscRows_E_eq_polarisation_sub rfl, H.polarisation_prod_det hP a a 1 rfl (.inl rfl),
@@ -162,7 +162,8 @@ satisfies `IsHarmonic` both ways. -/
 lemma IsLayering.joint_highest_prod_det {ν'} (H' : IsLayering T.swap l' ν' κ ρ) {P} (hP : P =
   ∏ t, det (of fun i j ↦ X (T.varEquiv (ρ t i, κ t j)))) : T.IsJointHighest l l' P ν ν' :=
   ⟨by simpa [*, prod_eq_zero_iff, det_apply] using (fun t ↦ (rename_injective _
-  (T.varEquiv.injective.comp ((H.1 t).prodMap (H'.1 t)))).ne (det_mvPolynomialX_ne_zero _ ℂ)),
+  (T.varEquiv.injective.comp ((H.injective t).prodMap (H'.injective t)))).ne
+  (det_mvPolynomialX_ne_zero _ ℂ)),
   and_assoc.1 ⟨H'.isKHighest_and_isHarmonic hP,
     H.isKHighest_and_isHarmonic (by simpa only [det_transpose] using hP)⟩⟩
 

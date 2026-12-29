@@ -33,26 +33,26 @@ attribute [local simp] lastPair middlePair entrywise inclMatrix
 variable {P} (D : Data P) (ϑ : D.Twist)
 
 private lemma chosenIdele_apply_of_not_chosen (w : FinPlace D.E) (h : ¬D.IsChosen w) :
-    D.chosenIdele.1 w = 1 :=
+    D.chosenIdele.val w = 1 :=
   (Modulus.generator_spec _).2.1 w (by simpa [places, IsChosen, chosenIdele] using h)
 
 private lemma pairEval_ratio_at_N :
-    let δ := star D.chosenIdele⁻¹.1 * D.chosenIdele
-    ∀ w : FinPlace D.E, (D.N : 𝓞 D.E) ∈ w.1 →
-      δ w = 1 ∧ Valued.v (((algebraMap _ (Ô D.E) D.piGBar).1) w) = 1 := by
+    let δ := star D.chosenIdele⁻¹.val * D.chosenIdele
+    ∀ w : FinPlace D.E, (D.N : 𝓞 D.E) ∈ w.asIdeal →
+      δ w = 1 ∧ Valued.v (((algebraMap _ (Ô D.E) D.piGBar).val) w) = 1 := by
   dsimp only
   intro w hw
   have first := D.chosenIdele_apply_of_not_chosen w (D.not_isChosen_of_N_mem hw).1
   have other := D.chosenIdele_apply_of_not_chosen (star w) (D.not_isChosen_of_N_mem hw).2
-  have inverse : D.chosenIdele⁻¹.1 (star w) = 1 := by
-    have product : (D.chosenIdele.1 * D.chosenIdele⁻¹.1 : 𝔸f D.E) (star w) = 1 :=
+  have inverse : D.chosenIdele⁻¹.val (star w) = 1 := by
+    have product : (D.chosenIdele.val * D.chosenIdele⁻¹.val : 𝔸f D.E) (star w) = 1 :=
       congrArg (fun a : 𝔸f D.E ↦ a (star w)) D.chosenIdele.mul_inv
     simpa only [finAdele_mul_apply, other, one_mul] using product
   exact ⟨by rw [finAdele_mul_apply, finAdele_star_apply, inverse, map_one, first, mul_one],
     by rw [← D.v_chosenIdele, first, map_one]⟩
 
 private lemma pairEval_ratio_unitary :
-    let δ := star D.chosenIdele⁻¹.1 * D.chosenIdele
+    let δ := star D.chosenIdele⁻¹.val * D.chosenIdele
     δ * star δ = 1 := by
   let a := D.chosenIdele
   have unitary : (star a⁻¹ * a) * star (star a⁻¹ * a) = 1 := by
@@ -64,11 +64,11 @@ private lemma pairEval_ratio_unitary :
   exact congrArg Units.val unitary
 
 private lemma pairEval_ratio_divStar :
-    (star WeilData.α * WeilData.α⁻¹).1 * (divStar D.ideleA).1 =
-      star D.chosenIdele⁻¹.1 * D.chosenIdele := by
-  suffices star D.chosenIdele⁻¹.1 *
-      (star (WeilData.α.1 : 𝔸f D.E) * star (WeilData.α⁻¹.1 : 𝔸f D.E)) =
-      star D.chosenIdele⁻¹.1 by
+    (star WeilData.α * WeilData.α⁻¹).val * (divStar D.ideleA).val =
+      star D.chosenIdele⁻¹.val * D.chosenIdele := by
+  suffices star D.chosenIdele⁻¹.val *
+      (star (WeilData.α.val : 𝔸f D.E) * star (WeilData.α⁻¹.val : 𝔸f D.E)) =
+      star D.chosenIdele⁻¹.val by
     simpa [↓coe_divStar, ideleA, division_def, mul_comm, mul_assoc, mul_left_comm] using this
   rw [← star_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, star_one, mul_one]
 
@@ -76,7 +76,7 @@ private lemma isAdmissibleEval_pairEvalY_before (i : ℕ) (before : i < D.ϱ) :
     IsAdmissibleEval D.N D.piPlaces (algebraMap _ _ D.piGBar) (pairEvalY i) := by
   have L {k l} j (e : _ =
     j := by grind) := congr(Grading.SpansLattice _ _ _ (_ ^ $e)).mp (D.spansLattice_gradingY k l)
-  let δ := star D.chosenIdele⁻¹.1 * D.chosenIdele
+  let δ := star D.chosenIdele⁻¹.val * D.chosenIdele
   unfold pairEvalY
   rw [dite_eq_left before]
   apply isAdmissibleEval_finEval 1 (L (D.ϱ - i).succ) δ
@@ -84,8 +84,8 @@ private lemma isAdmissibleEval_pairEvalY_before (i : ℕ) (before : i < D.ϱ) :
     (fun x ↦ by
       let β : Ô D.E := algebraMap _ _ D.piGBar
       cases x
-      · simpa [selfOrConj, β] using And.intro (star_mem_Ô β.2) β.2
-      · simpa [selfOrConj, β] using And.intro (star_mem_Ô β.2) (star_mem_Ô β.2))
+      · simpa [selfOrConj, β] using And.intro (star_mem_Ô β.property) β.property
+      · simpa [selfOrConj, β] using And.intro (star_mem_Ô β.property) (star_mem_Ô β.property))
     (fun _ ↦ Or.inl rfl)
     D.pairEval_ratio_divStar
   all_goals
@@ -108,19 +108,19 @@ private lemma isAdmissibleEval_pairEvalY_last (i : ℕ) (final : D.ϱ = i) :
   subst i
   have L {k l} j (e : _ =
     j := by grind) := congr(Grading.SpansLattice _ _ _ (_ ^ $e)).mp (D.spansLattice_gradingY k l)
-  let δ := star D.chosenIdele⁻¹.1 * D.chosenIdele
+  let δ := star D.chosenIdele⁻¹.val * D.chosenIdele
   let β : Ô D.E := algebraMap _ (Ô D.E) D.piGBar
   have valuation (w : FinPlace D.E) :
-      Valued.v ((star β.1 * δ) w) = Valued.v (β.1 w) := by
-    change Valued.v ((star β.1 * (star D.chosenIdele⁻¹.1 * D.chosenIdele.1)) w) = _
+      Valued.v ((star β.val * δ) w) = Valued.v (β.val w) := by
+    change Valued.v ((star β.val * (star D.chosenIdele⁻¹.val * D.chosenIdele.val)) w) = _
     rw [← mul_assoc, finAdele_mul_apply, map_mul, finAdele_mul_apply, map_mul,
       v_star_apply, v_star_apply, ← D.v_chosenIdele (star w), ← D.v_chosenIdele w,
       (v_inv (star w) D.chosenIdele).1, map_inv₀, mul_inv_cancel₀, one_mul]
     intro zero
     have inverse := congrArg Valued.v (mul_inv_cancel₀ (v_inv (star w) D.chosenIdele).2)
     simp only [map_mul, zero, zero_mul, map_one, zero_ne_one] at inverse
-  have integral : star β.1 * δ ∈ Ô D.E :=
-    mem_Ô.2 fun w ↦ (valuation w).trans_le (mem_Ô.1 β.2 w)
+  have integral : star β.val * δ ∈ Ô D.E :=
+    mem_Ô.2 fun w ↦ (valuation w).trans_le (mem_Ô.1 β.property w)
   have mid : ¬D.ϱ < D.ϱ := lt_irrefl _
   unfold pairEvalY
   rw [dite_eq_right mid, dite_eq_left rfl]
@@ -130,10 +130,10 @@ private lemma isAdmissibleEval_pairEvalY_last (i : ℕ) (final : D.ϱ = i) :
     (by
       rintro (a | a | a)
       · simpa only [Sum.elim_inl, selfOrConj, Sum.isLeft_inl, ↓reduceIte, Pi.one_apply, mul_one]
-          using And.intro (star_mem_Ô β.2) β.2
+          using And.intro (star_mem_Ô β.property) β.property
       · simpa only [Sum.elim_inr, Sum.elim_inl, selfOrConj, Sum.isLeft_inr,
           Bool.false_eq_true, ↓reduceIte, Pi.one_apply, mul_one] using
-          And.intro (star_mem_Ô β.2) (star_mem_Ô β.2)
+          And.intro (star_mem_Ô β.property) (star_mem_Ô β.property)
       · simpa only [Sum.elim_inr, ite_eq_right mid, selfOrConj, Sum.isLeft_inr,
           Bool.false_eq_true, ↓reduceIte] using And.intro integral integral)
     (by rintro (a | a | a) <;> simp) D.pairEval_ratio_divStar
@@ -151,7 +151,7 @@ private lemma isAdmissibleEval_pairEvalY_last (i : ℕ) (final : D.ϱ = i) :
     rintro s t e x c ⟨o, h, k, a, b⟩ _ rfl (j | j)
     · simp only [Sum.elim_inl, Nat.sub_self, ite_eq_right mid]
       apply inv_xFin_mulVec_mem_of_spansLattice (L 1) (x ∘ .inl)
-        (add_mem a (mul_mem Weil.normNegOne.1.2 b))
+        (add_mem a (mul_mem Weil.normNegOne.val.property b))
       · rw [show 2 * D.ϱ + 1 - 2 * D.ϱ = 1 by omega]
         exact odd_one
       · intro a
@@ -171,8 +171,8 @@ private lemma isAdmissibleEval_pairEvalY_last (i : ℕ) (final : D.ϱ = i) :
             EmbeddingLike.apply_eq_iff_eq, map_zero, Pi.one_apply, mul_one, sum_const_zero,
             univ_unique, PUnit.default_eq_unit, sum_singleton, smul_eq_mul, add_tsub_cancel_left,
             Nat.add_eq_right, mul_eq_zero, OfNat.ofNat_ne_zero, false_or]
-          let η : 𝔸f D.E := Weil.normNegOne.1.1
-          let π : 𝔸f D.E := D.piIdele⁻¹.1
+          let η : 𝔸f D.E := Weil.normNegOne.val.val
+          let π : 𝔸f D.E := D.piIdele⁻¹.val
           let A : 𝔸f D.E := divStar D.ideleA
           let u := x (Sum.inl (Sum.inr ()))
           let v := x (Sum.inr (Sum.inr ()))
@@ -212,9 +212,9 @@ private lemma norm_pairChar_chain_le_one (ϑ : D.TameChar)
   have right := (weight.hasWeight_rankTwist (n := D.Y k)).norm_map_eq_one
     (G.det (s := (1 : D.Y (k + 1) → ℤˣ)) (1, y (k + 1))) (by ext; simp) σ
   simp only [pairChar_apply, map_mul, map_inv₀, Complex.norm_mul, norm_inv, ge_iff_le]
-  change ‖σ ((rankTwist (D.chainChar ϑ (k + 1)) (D.Y k)).1
+  change ‖σ ((rankTwist (D.chainChar ϑ (k + 1)) (D.Y k)).val
       (G.det (s := (1 : D.Y (k + 1) → ℤˣ)) (1, y (k + 1))) : ℂ)‖ *
-    ‖σ ((rankTwist (D.chainChar ϑ (k + 1)) (D.Y (k + 1))).1
+    ‖σ ((rankTwist (D.chainChar ϑ (k + 1)) (D.Y (k + 1))).val
       (G.det (s := (1 : D.Y k → ℤˣ)) (1, y k)) : ℂ)‖⁻¹ ≤ 1
   rw [left, right, inv_one, one_mul]
 
@@ -222,7 +222,7 @@ private lemma norm_pairChar_chain_le_one (ϑ : D.TameChar)
 ⊗_{i≤ϱ} `Data.evaluatedDatum` ϑ y i is an admissible combination of the C·`Data.reducedVacuum` t, t
 in `Data.admissibleTranslations` q, of denominator `Data.cutBound`^{2m} and, if Q = ∅, size 1. -/
 lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
-  (∀ k, y k ∈ localLevel _ {w | ϑ.levelNorm ∉ w.1}) →
+  (∀ k, y k ∈ localLevel _ {w | ϑ.levelNorm ∉ w.asIdeal}) →
   IsAdmissibleComb (C • D.reducedVacuum ·) (admissibleTranslations ϑ.levelNorm) ϑ.levelNorm
   (D.cutBound ^ (2 * D.m)) (ϑ.Q = ∅) 1 (TensorChain.pure (evaluatedDatum ϑ y) _) := by
   choose! C hC using D.isAdmissibleEval_pairEvalY
@@ -235,7 +235,7 @@ lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
       (fun x ↦ (1 : ℂ) • ((D.spaceY k).hom (D.spaceY (k + 1))).finHeisOp x (vacElem _))
       (translations (D.Y (k + 1) × D.Y k) ϑ.levelNorm (star (D.piGBar : 𝔸f D.E))).carrier
       ϑ.levelNorm (absNorm (span {D.piGBar}) ^ Fintype.card (D.Y (k + 1) × D.Y k))
-      (ϑ.Q = ∅) 1 (translatedUpsilon ϑ y k).1 := by
+      (ϑ.Q = ∅) 1 (translatedUpsilon ϑ y k).val := by
     refine .smul ?_ ?_ (fun _ σ ↦ norm_pairChar_chain_le_one D ϑ y k σ)
     · refine .bind (.map (isAdmissibleComb_name (g := D.piGBar) (B := 1) _ _ (by
         erw [Nat.cast_prod, ← prod_coe_sort]
@@ -244,9 +244,9 @@ lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
         (projOn_vacElem _)) _) 1 1 (fun x hx ↦ by
         as_aux_lemma =>
           erw [G.onHom_fin]; generalize e : Prod.snd _ = g
-          have I : g ∈ localLevel _ {w | ↑ϑ.levelNorm ∉ w.1} := by simp_all [localLevel, ← e]
+          have I : g ∈ localLevel _ {w | ↑ϑ.levelNorm ∉ w.asIdeal} := by simp_all [localLevel, ← e]
           exact isAdmissibleComb_weil_vacElem _ (mul_one _) (fun y hy ↦
-            mulVec_eq_sum _ g.1.1 ▸ (weightedTranslations ..).sum_mem fun j _ i w h
+            mulVec_eq_sum _ g.val.val ▸ (weightedTranslations ..).sum_mem fun j _ i w h
             ↦ by erw [mul_left_comm, map_mul]; exact mul_le_one ((I w h).isIntMatrix ..) (add_mem
             hx (fun j w _ ↦ mem_Ô.1 (mul_mem (star_mem_Ô (coe_mem_Ô _)) (hy j)) w) j w h))
             (fun _ _ hl ↦ by simp [← Complex.mul_conj', ← finMultiplier_inv,
@@ -258,14 +258,14 @@ lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
         localLevel_le_integralAbove_of_coprime hl (hy _)]
   refine .bind (.pure (D.cutBound ^ 4) 1 _ fun i hi ↦ (((a.map_bilinear arrowProduct.toLinearMap₁₂
     a).of_eq_isOfFinOrder_smul fun y hy ↦ ?_).map (D.pairEvalY i)).bind _ _ (hC i (by omega) _ _
-    ϑ.7.coprime_mul_left) ?_) 1 1 (fun t h ↦ (congrArg _ (pure_smul _ _ _ fun i _ ↦ ?_)).mpr
+    ϑ.coprime.coprime_mul_left) ?_) 1 1 (fun t h ↦ (congrArg _ (pure_smul _ _ _ fun i _ ↦ ?_)).mpr
     (.single t h)) (by rw [m_eq_two_mul_varrho_add_two]; ring_nf; rfl)
   · exact ⟨_, invMonoidHom.isOfFinOrder (isOfFinOrder_ψf _).pow, fun r ↦
-      r.1.elim (fun i ↦ -Weil.normNegOne.1.1 * star (y.1 (r.2, i))) (y.2 ⟨·, r.2⟩),
+      r.1.elim (fun i ↦ -Weil.normNegOne.val.val * star (y.1 (r.2, i))) (y.2 ⟨·, r.2⟩),
       Prod.rec (Sum.rec (fun i l ↦ star_star (_ : 𝔸f D.E) ▸
-        star_mem_weightedTranslations (neg_mem Weil.normNegOne.1.2) hy.1 id (l, i))
+        star_mem_weightedTranslations (neg_mem Weil.normNegOne.val.property) hy.1 id (l, i))
         fun _ _ ↦ hy.2 _), by simp [eq_inv_smul_iff₀, ← arrowProduct_vacElem,
-      finHeisOp_arrowProduct, mul_left_comm Weil.normNegOne.1.1, ← mul_assoc]; rfl⟩
+      finHeisOp_arrowProduct, mul_left_comm Weil.normNegOne.val.val, ← mul_assoc]; rfl⟩
   · simp only [↓absNorm_piGBar, Fintype.card_prod, BlockIndex.card, Fintype.card_sum,
       Fintype.card_fin, Shape.MiddleIndex, ↓card_X, n, zero_mul, add_zero, Fintype.card_unique,
       ← pow_mul, ← pow_add, Nat.card_fun, ↓card_Ohat_quot_span D.piGBar_ne_zero,
@@ -289,7 +289,7 @@ lemma projOnFinPart_pairTranslates (ϑ : D.TameChar) {t} (ht : t ∈ D.admissibl
     boxIndicator .. • heisFinPart _ y _ := Subtype.ext (projOn_finHeisOp _
     (by exact D.projOn_translateDatum (D.mem_integralAfter ht fun w ↦ by grind
     [not_isChosen_of_N_mem, D.isSplitLevel_piPlaces.natCast_mem_iff, star_star,
-    w.2.notMem_of_isCoprime_of_mem ϑ.7.coprime_mul_left.cast])) y)
+    w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.coprime_mul_left.cast])) y)
   simp only [pairTranslates, translateSum, LinearMap.coe_sum, Finset.sum_apply,
     map_tmul, map_sum, boxIndicator_apply, ite_smul, one_smul, zero_smul, ite_tmul, this]
   rw [Fintype.sum_eq_single 0 fun y hy ↦ ite_eq_right fun e ↦
@@ -311,7 +311,7 @@ lemma isAdmissibleComb_reducedVacuum {q p} ⦃t⦄ (ht : t ∈ D.admissibleTrans
     simp_intro .. [↓card_X, ← pow_mul, card_piPlaces]; gcongr; exacts [D.le_of_hasLogBound,
       D.n_mono (by grind)]))) fun y _ ↦ ⟨_, (isOfFinOrder_ψf _).mul (isOfFinOrder_ψf _), (_, _), ?_,
     .trans (by apply congrArg₂ <;> ext1 <;> apply finHeisOp_finHeisOp) (smul_tmul_smul ..)⟩
-  constructor <;> intro i w <;> simp_intro e [w.2.mul_mem_iff_mem_or_mem,
+  constructor <;> intro i w <;> simp_intro e [w.isPrime.mul_mem_iff_mem_or_mem,
     D.isSplitLevel_piPlaces.natCast_mem_iff] <;> simpa [e, apply_ite, ite_apply] using ht _ i w e.1
 
 attribute [local simp] Finsupp.sum liftInPairs_pure
@@ -334,7 +334,7 @@ lemma exists_isGoodDatum_of_invariant {w} (hw :
     using (congr(β (T $(hi b (h _ .refl))))), fun φ ↦ by
   simpa [s] using! congrArg (TensorChain.lift (TensorChain.liftInPairs (D.liftKernel ϑ · |>.lift)) φ
     _) (hw.elim fun r e ↦ by simp +contextual [e, reducedVacuum, D.projOnFinPart_pairTranslates ϑ,
-    e.1.1, ← pairTranslates.eq_1] : w = TensorChain.map (fun i ↦ translateSum .. ∘ₗ
+    e.1.support_subset, ← pairTranslates.eq_1] : w = TensorChain.map (fun i ↦ translateSum .. ∘ₗ
     TensorProduct.map (projOnFinPart ..) (projOnFinPart ..)) _ w)⟩, by simp [s, chain]⟩
 
 end Data

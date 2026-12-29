@@ -38,7 +38,7 @@ commutative rings sending B to B/γ(J)B. -/
 def aicSubrings.quotientFunctor : aicSubrings γ ⥤ CommRingCat := .mk (of <| _ ⧸ extendedIdeal J γ ·)
   fun l ↦ ofHom (quotientMap _ (inclusion l.le) (map_le_of_le_comap le_comap_map))
 
-instance instAlgebraAicSubringInclusion : Algebra S T := (inclusion h.1).toAlgebra
+instance instAlgebraAicSubringInclusion : Algebra S T := (inclusion h.out).toAlgebra
 
 instance [Fact (T ≤ U)] [Fact (S ≤ U)] : IsScalarTower S T U := .of_algebraMap_eq' rfl
 
@@ -65,7 +65,7 @@ lemma IsAIC.isLocalization_away (a : IsAIC S) (x : S) {y : K} (m : y ∈ T) (e :
     have clear : (z : K) * (x : K) ^ n = r := by
       rw [← hu, ← mapBase x, ← map_pow, ← map_mul, clearDenominator, mapBase]
     exact ⟨n, r, Subtype.ext clear⟩
-  · exact ⟨0, by rw [inclusion_injective h.1 equal]⟩
+  · exact ⟨0, by rw [inclusion_injective h.out equal]⟩
 
 /-- Let K be algebraically closed, divisibility in D total, ℓ ∈ D^× prime, B in
 `aicSubrings` γ not a valuation ring of K. There are B₁, B₂ ⊋ B generating B₃, all in
@@ -73,8 +73,9 @@ lemma IsAIC.isLocalization_away (a : IsAIC S) (x : S) {y : K} (m : y ∈ T) (e :
 the Mayer–Vietoris sequence of locally constant ℤ/ℓ-valued functions on the spectra modulo
 γ(J) is short exact. -/
 lemma aicSubrings.exists_split_mayer_vietoris [PreValuationRing D] (u : IsUnit (ℓ : D)) B (n : ¬∀ x,
-  x ∈ B.1 ∨ x⁻¹ ∈ B.1) : ∃ (B₁ B₂ B₃ : aicSubrings γ) (l₁ : B < B₁) (l₂ : B < B₂) (h₁ : B₁ ≤
-  B₃) (h₂ : B₂ ≤ B₃), B₃ = B₁.1 ⊔ B₂ ∧ (∀ V : ValuationSubring K, B ≤ V.1 → B₁ ≤ V.1 ∨ B₂ ≤ V.1) ∧
+  x ∈ B.val ∨ x⁻¹ ∈ B.val) : ∃ (B₁ B₂ B₃ : aicSubrings γ) (l₁ : B < B₁) (l₂ : B < B₂) (h₁ : B₁ ≤
+  B₃) (h₂ : B₂ ≤ B₃), B₃ = B₁.val ⊔ B₂ ∧ (∀ V : ValuationSubring K, B ≤ V.toSubring → B₁ ≤
+  V.toSubring ∨ B₂ ≤ V.toSubring) ∧
   let L {S T} (l : S ≤ T) := (quotientFunctor J γ ⋙ locConstSpec ⟨ZMod ℓ⟩).map l.hom
   (∀ l, L l₁.le l = 0 → L l₂.le l = 0 → l = 0) ∧ (∀ x y, L h₁ x = L h₂ y → ∃ l, L l₁.le l = x ∧
   L l₂.le l = y) ∧ ∀ z, ∃ x y, z = L h₁ x - L h₂ y := by
@@ -89,12 +90,12 @@ lemma aicSubrings.exists_split_mayer_vietoris [PreValuationRing D] (u : IsUnit (
   have M t (ht : t ∉ B) (hu : t⁻¹ ∉ B) : ¬_
   · obtain ⟨p, q⟩ := (sup_le_iff.1 (refl (@cl t ⊔ @cl t⁻¹))).imp mk mk
     obtain ⟨w⟩ := fun {V : ValuationSubring K} h ↦ have := @IsAICLocal.toIsAIC V _ _
-      (and_or_left.1 ⟨h, V.2 t⟩).imp o.2 o.2, mk (j.1.trans p.1),
-      a.isLocalization_away ⟨t, k⟩ (q.1 k), a.isLocalization_away ⟨t⁻¹, k⟩ (p.1 k)
+      (and_or_left.1 ⟨h, V.mem_or_inv_mem' t⟩).imp o.2 o.2, mk (j.out.trans p.out),
+      a.isLocalization_away ⟨t, k⟩ (q.out k), a.isLocalization_away ⟨t⁻¹, k⟩ (p.out k)
     -- the spectra of B₁/γ(J)B₁ and B₂/γ(J)B₂ cover that of B/γ(J)B (proved after its use)
     suffices s : (Sum.elim _ _).Surjective by
       intro H
-      refine h.1 ⟨⟨_, g.trans out, a⟩, ⟨_, g.trans out, a⟩, ⟨_, g.trans out,
+      refine h.down ⟨⟨_, g.trans out, a⟩, ⟨_, g.trans out, a⟩, ⟨_, g.trans out,
         a.of_isLocalization _⟩, ⟨out, mt (· k) ht⟩, ⟨out, mt (· k) hu⟩,
         out, out, rfl, @w, fun _ e f ↦ ext (s.forall.2 (Sum.rec (congr($e.1 ·)) (congr($f.1 ·)))),
         .imp_left (fun w x y e ↦ ?_)
@@ -109,7 +110,8 @@ lemma aicSubrings.exists_split_mayer_vietoris [PreValuationRing D] (u : IsUnit (
         (fun _ _ a ↦ (exists_map_dvd_of_mem_map ((J.map_map ..).le a)).imp'
           _ fun _ ↦ .imp_left (mem_map_of_mem _)) (by simp [J.map_map]; tauto))⟩
       choose z a b using fun {c} ↦
-        w (x.2.isClopen_fiber _) (y.2.isClopen_fiber _) congr($e.1 ⁻¹' {c})
+        w (x.isLocallyConstant.isClopen_fiber _) (y.isLocallyConstant.isClopen_fiber _)
+            congr($(e).toFun ⁻¹' {c})
       choose l o using s.forall (p := fun point ↦ ∃ c, ∀ {k}, (c = k) =
         (point ∈ basicOpen (mk _ (@z k)))).2 (Sum.rec
           (fun point ↦ ⟨_, fun {k} ↦ congrArg (fun U : Set _ ↦ point ∈ U) (@a k)⟩)
@@ -117,16 +119,16 @@ lemma aicSubrings.exists_split_mayer_vietoris [PreValuationRing D] (u : IsUnit (
       have fiber k : l ⁻¹' {k} = (basicOpen (mk _ (@z k))).carrier := by
         ext point
         exact iff_of_eq (o point)
-      exact ⟨⟨l, .iff_isOpen_fiber.2 fun k ↦ fiber k ▸ (basicOpen _).2⟩,
+      exact ⟨⟨l, .iff_isOpen_fiber.2 fun k ↦ fiber k ▸ (basicOpen _).is_open'⟩,
         ext fun _ ↦ (o _).ge (a.le rfl), ext fun _ ↦ (o _).ge (b.le rfl)⟩
     intro p
-    obtain ⟨V, h, _⟩ := (ofPrime _ (p.comap (mk _)).1).exists_le_valuationSubring
+    obtain ⟨V, h, _⟩ := (ofPrime _ (p.comap (mk _)).asIdeal).exists_le_valuationSubring
     have m {a} := (map_mem_nonunits_iff (inclusion h) _).trans
-      (AtPrime.to_map_mem_maximal_iff _ (p.comap (mk _)).1 a)
+      (AtPrime.to_map_mem_maximal_iff _ (p.comap (mk _)).asIdeal a)
     refine Sum.exists.2 ((w ((le_ofPrime ..).trans h)).imp ?_ ?_) <;> exact fun h ↦ ⟨.comap
       (quotientMap (maximalIdeal V) (inclusion h) (map_le_of_le_comap fun a n ↦ m.2 (ker_le_comap
       _ (mk_ker.ge (mem_map_of_mem _ n))))) ⊥, by ext ⟨⟩; exact eq_zero_iff_mem.trans m⟩
-  · have U b c (e : ¬(IsUnit b ∨ IsUnit (1 - b))) := M (1 - b.1⁻¹) ?_ ?_
+  · have U b c (e : ¬(IsUnit b ∨ IsUnit (1 - b))) := M (1 - b.val⁻¹) ?_ ?_
       (.inl ⟨b, ?_, ?_, i.isLocalization_away _ (sub_mem (one_mem _) k) ?_, c⟩)
     · refine n fun t ↦ by_contra (not_or.1 · |>.elim (M t) (.inr ⟨(eq_sub_of_add_eq' · ▸
         by_contra (U _ (.inr fun r _ ↦ (i.exists_pow_sub_mul_eq 2 1 r).elim fun ρ o ↦

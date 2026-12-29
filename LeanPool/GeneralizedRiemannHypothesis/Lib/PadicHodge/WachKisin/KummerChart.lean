@@ -39,8 +39,8 @@ f̂(y_l) in B_dR^+. -/
 lemma Lift.Chart.IsChartOf.dvd_extendToBPlus (hc : c.IsChartOf 𝒥.toGp) {ι} [Fintype ι] (a : ι →
   _) (ha : ∀ l, a l ∈ localFieldOf Γ) f (y : ι → _) : ∑ l, a l * algebraMap _ BdRPlus (y l) ∣ ∑ l,
   (a l : BdRPlus) * c.extendToBPlus f (y l) := by
-  let T : Subalgebra ℚ_[p] _ := ⟨c.bicommutant.1, fun r G _ ↦ LinearMap.ext
-    ((linearMap_compatibleSMul (nonZeroDivisors ℤ_[p]) ..).1 (G.restrictScalars _) r)⟩
+  let T : Subalgebra ℚ_[p] _ := ⟨c.bicommutant.toSubsemiring, fun r G _ ↦ LinearMap.ext
+    ((linearMap_compatibleSMul (nonZeroDivisors ℤ_[p]) ..).map_smul (G.restrictScalars _) r)⟩
   choose t ht using fun m l ↦ show ∃ t : T, (xi : BdRPlus) ^ m ∣ t - a l by
     obtain ⟨⟨t, k, _⟩, _, g, E⟩ := c.mem_of_fixed_thetaPhiInvS (K := T.map thetaBPlus) fun g h ↦
       (h 0 _ ⟨·, rfl⟩ ⟨_, ainfToBPlus_mem_bicommutant _, thetaBPlus_ainf _⟩) |> fun H ↦ ha l ⟨g,
@@ -50,10 +50,10 @@ lemma Lift.Chart.IsChartOf.dvd_extendToBPlus (hc : c.IsChartOf 𝒥.toGp) {ι} [
     apply_fun aeval (a l : BdRPlus) at E
     grw [m.lt_two_pow_self]
     refine m.rec ⟨⟨t, k⟩, by simpa [← thetaBdR_eq_zero_iff]⟩ fun m ⟨t, h⟩ ↦ ⟨F.aeval t, ?_⟩
-    cases (F.map (ofId _ BdRPlus).1).binom_expansion (a l) (t - a l)
+    cases (F.map (ofId _ BdRPlus).toRingHom).binom_expansion (a l) (t - a l)
     grw [pow_succ, pow_mul, h]
     simp_all [aeval_algebraMap_apply, F]
-  have I m y : (c.E : BPlus) ^ m ∣ ∑ l, (t ..).1 * _ ↔ _ ∣ (↑) ∘ a ⬝ᵥ ofId _ BdRPlus ∘ y :=
+  have I m y : (c.E : BPlus) ^ m ∣ ∑ l, (t ..).val * _ ↔ _ ∣ (↑) ∘ a ⬝ᵥ ofId _ BdRPlus ∘ y :=
     (c.associated_E_xi.map _).pow_pow.dvd_iff_dvd_left.trans (xi_pow_dvd_iff.symm.trans
     (dvd_iff_dvd_of_dvd_sub
     (by simpa [sub_mul] using! Finset.dvd_sum fun _ _ ↦ (ht ..).mul_right _)))
@@ -85,7 +85,7 @@ lemma exists_witt_coeff_of_isChartOf (hc : c.IsChartOf 𝒥.toGp) {b b' : Bcris}
     (left_ne_zero_of_mul (E 1 ▸ q)) <| E · ▸ c.extendedCoord_mem_bicommutant i _)).exists
   have I l := (IsIntegral.of_finite ℤ_[p] (w l)).algebraMap (B := Ainf)
   have := by_contra fun h ↦ N (pi_dvd_iff.2 fun _ ↦ ((IsIntegral.isLocalHom _ (integralClosure
-    _ BdR)).1 _ (.of_mul_eq_one_right ⟨_, mul_mem ((J.mul (I 1).algebraMap.tower_top).sub
+    _ BdR)).map_nonunit _ (.of_mul_eq_one_right ⟨_, mul_mem ((J.mul (I 1).algebraMap.tower_top).sub
     (I 0).algebraMap.tower_top).inv.tower_top (sub_mem (algebraMap_mem _ (u 0)) (J.tower_top.smul
     (u 1)))⟩ (Subtype.ext ((mul_assoc ..).trans ((inv_mul_eq_one₀ h).2 (by
     simp [← coe_inj _ BdR, smul_def, ← algebraMap_apply] at *
@@ -102,7 +102,7 @@ lemma Bcris.exists_witt_ratio {a b : Bcris} (h₀ : b ≠ 0) (h : ∀ᶠ g : Gp 
   g • b * a) : ∃ f n, ∃ w : WittFq f, p ^ n * a = (w : Ainf) * b :=
   have ⟨U, h⟩ := NonarchimedeanGroup.is_nonarchimedean _ h
   ⟨_, exists_witt_coeff_of_isChartOf (exists_kummer_chart _ (𝒥 :=
-    ⟨_, ⟨U.1.range_subtype ▸ U.2⟩⟩)).choose.chart_isChartOf h₀ (h ·.2)⟩
+    ⟨_, ⟨U.toSubgroup.range_subtype ▸ U.isOpen'⟩⟩)).choose.chart_isChartOf h₀ (h ·.2)⟩
 
 end
 
@@ -118,9 +118,9 @@ def galMonoid := MonoidHom.mrange (inr.comp k.Γ'.subtype)
 /-- The element δ = zτ of A_inf, where z is the coordinate of the Kummer chart. -/
 def zTau := tau * k.z
 
-lemma frobE_eq : (k.frobE a).1 = φ ^ a • k.E := by erw [phi_pow_smul, k.coe_φ_pow]
+lemma frobE_eq : (k.frobE a).val = φ ^ a • k.E := by erw [phi_pow_smul, k.coe_φ_pow]
 
-lemma p_not_dvd_frobE : ¬↑p ∣ (k.frobE a).1 := fun ⟨_, h⟩ ↦ not_p_dvd_xi (.trans
+lemma p_not_dvd_frobE : ¬↑p ∣ (k.frobE a).val := fun ⟨_, h⟩ ↦ not_p_dvd_xi (.trans
   ⟨_, by simpa [frobE_eq, ← eq_inv_smul_iff] using h⟩ k.associated_E_xi.dvd)
 
 /-- The image in W(C^♭) of the element φ^a(E) of A_inf attached to the Kummer chart, as a unit; it
@@ -136,12 +136,12 @@ variable {a} {b : ℕ} (g : k.galMonoid)
 
 attribute [local simp] Chart.theta_z_ne_zero ne frobE_dvd_iff zTau coeff_derivative
 
-@[simp high] lemma frobE_ne_zero : (k.frobE a).1 ≠ 0 := p_not_dvd_frobE a ∘ by aesop
+@[simp high] lemma frobE_ne_zero : (k.frobE a).val ≠ 0 := p_not_dvd_frobE a ∘ by aesop
 
 /-- For a Kummer chart there is a polynomial P over Λ with E dividing P(z) in S and θ(P'(z))
 dividing p^d in the integers of C_p, where d = 0 if e = 1 and d = v_p(e) + 1 otherwise. -/
 lemma exists_derivative_dvd_p_pow : ∃ P : (WittFq k.f)[X], k.E ∣ aeval k.z P ∧
-  theta (aeval k.z P.derivative).1 ∣ p ^ differentExp := by
+  theta (aeval k.z P.derivative).val ∣ p ^ differentExp := by
   choose r h u using k.weierstrass_division 0 (one_mul _)
   obtain ⟨⟨R, D⟩, _, -⟩ :=
     k.weierstrass_division 0 rfl (k.z ^ k.e)
@@ -159,7 +159,7 @@ lemma exists_derivative_dvd_p_pow : ∃ P : (WittFq k.f)[X], k.E ∣ aeval k.z P
       OC.dvd_iff_norm_le, norm_p_eq_inv, NeZero.one_le, inv_le_inv₀, pos, pow_le_pow_iff_right₀,
       Fact.out] using
       (theta.comp (algebraMap ..)).map_dvd
-        ⟨_, congr($(t).1.coeff k.e.pred).trans (nsmul_eq_mul ..)⟩
+        ⟨_, congr($(t).val.coeff k.e.pred).trans (nsmul_eq_mul ..)⟩
   rw [Nat.padicValNat_def] at impossible
   exact (lt_irrefl _) impossible
 
@@ -169,22 +169,22 @@ lemma exists_derivative_dvd_p_pow : ∃ P : (WittFq k.f)[X], k.E ∣ aeval k.z P
 
 /-- For a Kummer chart and a ≥ 0, the element p of A_inf is prime to φ^a(E), that is, not
 divisible by it. -/
-lemma not_frobE_dvd_p a : ¬(k.frobE a).1 ∣ p := by simp
+lemma not_frobE_dvd_p a : ¬(k.frobE a).val ∣ p := by simp
 
 lemma frobE_dvd_phi_pow_tau (h : a < b) :
-  (k.frobE a).1 ∣ φ ^ b • tau := have ⟨b, e⟩ := a.exists_eq_add_of_lt h
+  (k.frobE a).val ∣ φ ^ b • tau := have ⟨b, e⟩ := a.exists_eq_add_of_lt h
   by simp [e, pow_add, mul_smul, frobGroup_phi_smul, phi_pow_smul b]
 
 /-- For a Kummer chart and a ≠ b, the element φ^b(E) of A_inf is prime to φ^a(E), that is, not
 divisible by it. -/
-lemma not_frobE_dvd_frobE_of_ne (h : a ≠ b) : ¬(k.frobE a).1 ∣ k.frobE b := fun d ↦ by
+lemma not_frobE_dvd_frobE_of_ne (h : a ≠ b) : ¬(k.frobE a).val ∣ k.frobE b := fun d ↦ by
   refine h.lt_or_gt.elim (?_ ∘ (Prime.associated_of_dvd ?_ ?_ d).dvd'.trans ∘ frobE_dvd_phi_pow_tau)
     (?_ ∘ d.trans ∘ frobE_dvd_phi_pow_tau) <;> simp [Prime, isUnit_iff_dvd_one]
 
 lemma smul_phi_pow_comm {X} [MulAction (FrobGroup Γ) X] (x : X) : g • φ ^ a • x = φ ^ a • g • x :=
   by erw [smul_smul, smul_smul, Commute.pow_right (.prod (.all ..) (.one_right _))]
 
-lemma phi_pow_smul_z : φ ^ a • k.z.1 = k.z ^ p ^ a := by simp [phi_pow_smul, k.z_eq_teichmuller]
+lemma phi_pow_smul_z : φ ^ a • k.z.val = k.z ^ p ^ a := by simp [phi_pow_smul, k.z_eq_teichmuller]
 
 lemma zTau_dvd_phi_pow_smul a : k.zTau ∣ φ ^ a • k.zTau := by simp [k.z_eq_teichmuller,
   phi_pow_smul, mul_dvd_mul, tau, sub_one_dvd_pow_sub_one]

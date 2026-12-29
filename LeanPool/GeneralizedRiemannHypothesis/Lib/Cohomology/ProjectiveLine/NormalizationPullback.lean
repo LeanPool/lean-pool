@@ -102,11 +102,12 @@ lemma toda_squares {i : W' ⟶ W} [Mono i] {δ' δ} (w : δ' ≫ i = i ≫ δ) (
   κ))) m = comp (.homClass (τ ≫ Φ.map y)) s) ∧ Function.Surjective (comp (F := F) (.map Φ ω)) := by
   let D := pushout.desc i δ w
   obtain ⟨c₁, c₂, _⟩ := ShortExact.mk (exact_cokernel (Abelian.factorThruCoimage D)),
-    ShortExact.mk (exact_cokernel (kernel.ι D)), k₁.2, k₂.2
+    ShortExact.mk (exact_cokernel (kernel.ι D)), k₁.mono_f, k₂.mono_f
   have s : CommSq (pushout.desc α₁ 0 (by simp [← cancel_mono S.f, reassoc_of% w, *]))
     (cokernel.π _) S.f (Abelian.factorThruCoimage D ≫ f) := ⟨by ext1 <;> simp [D, *]⟩
   have q : pushout.desc α _ e₃ ≫ T.g = cokernel.π _ ≫ s.lift ≫ n := by ext1 <;> simp [*]
-  have ⟨u, h⟩ := k₂.1.lift' (kernel.ι D ≫ pushout.desc α _ e₃) (by simp [*, -CommSq.fac_left_assoc])
+  have ⟨u, h⟩ := k₂.exact.lift' (kernel.ι D ≫ pushout.desc α _ e₃) (by
+      simp [*, -CommSq.fac_left_assoc])
   refine ⟨_, _, cokernel.desc _ (f ≫ S.g) (by simp [← reassoc_of% s.fac_right]), kernel.lift D
     (z ≫ pushout.inr ..) (by simpa [D]), comp c₁.extClass.toTotalH c₂.extClass.toTotalH, by
       intros; use cokernel.desc _ ‹_› ?_ <;> simp [coequalizer.hom_ext_iff, pushout.hom_ext_iff, D,
@@ -173,8 +174,8 @@ lemma line_formula_of_mulClass_injective (i : Function.Injective (Θ.mulClass (S
     let π₂ : (projLineAlong (π₁ ⋙ g)).Elements ⥤ (projLineAlong g).Elements :=
       elementsProj (projLineAlong (π₁ ⋙ g))
     let a : (projLineAlong (π₂ ⋙ π₁ ⋙ g)).sections :=
-      ⟨fun X ↦ (π₂.obj X).2, fun f ↦ (π₂.map f).2⟩
-    let b : (projLineAlong (π₂ ⋙ π₁ ⋙ g)).sections := ⟨fun X ↦ X.2, fun f ↦ f.2⟩
+      ⟨fun X ↦ (π₂.obj X).val, fun f ↦ (π₂.map f).map_val⟩
+    let b : (projLineAlong (π₂ ⋙ π₁ ⋙ g)).sections := ⟨fun X ↦ X.val, fun f ↦ f.map_val⟩
     let x' : TotalH (abTensor (π₂ ⋙ π₁ ⋙ S) (freeAb (projLineAlong (π₂ ⋙ π₁ ⋙ g))))
         Θ.onElements.onElements.F :=
       TotalH.map (restrictAlong π₂) (TotalH.map (restrictAlong π₁) x)
@@ -408,15 +409,15 @@ private def tiltedDiscMap [Algebra A ℂ_[ℓ]]
       (cocycle (genericTestOver A)).extension.X₂.map f (F c x) =
         F d ((ringOf (genericTestOver A)).map f x.1, (ringOf (genericTestOver A)).map f x.2))
     (n : ∀ (c d : PadicTest) (f : c ⟶ d) (x : PadicTest.tilt c),
-      (ringOf (genericTestOver A)).map f (ρ c x) = ρ d (tiltMap f.1 x)) :
+      (ringOf (genericTestOver A)).map f (ρ c x) = ρ d (tiltMap f.toRingHom x)) :
     freeAb twoDiscs ⟶ (cocycle (genericTestOver A)).extension.X₂ := by
   let R := ringOf (genericTestOver A)
   exact freeAb.desc (fun c y ↦ F c (0, 0) -
-      F c (cond y.1.1 (· - 1, 1) (0, ·) (ρ c (y.2.1.hom (single 1 1))))) (by
+      F c (cond y.1.down (· - 1, 1) (0, ·) (ρ c (y.2.down.hom (single 1 1))))) (by
         rintro c d ψ ⟨⟨_ | _⟩, y⟩
-        · let x := y.1.hom (single 1 1)
+        · let x := y.down.hom (single 1 1)
           let source : c.GenericRing := ρ c x
-          let target : d.GenericRing := ρ d (tiltMap ψ.1 x)
+          let target : d.GenericRing := ρ d (tiltMap ψ.toRingHom x)
           let mapper : c.GenericRing →+* d.GenericRing := (R.map ψ).hom
           change F d (0, 0) - F d (0, target) =
             (ConcreteCategory.hom ((cocycle (genericTestOver A)).extension.X₂.map ψ))
@@ -426,9 +427,9 @@ private def tiltedDiscMap [Algebra A ℂ_[ℓ]]
           have image : mapper source = target := n c d ψ x
           change _ = F d (mapper 0, mapper 0) - F d (mapper 0, mapper source)
           exact congrArg₂ (fun a b ↦ F d (a, a) - F d (a, b)) zero image |>.symm
-        · let x := y.1.hom (single 1 1)
+        · let x := y.down.hom (single 1 1)
           let source : c.GenericRing := ρ c x
-          let target : d.GenericRing := ρ d (tiltMap ψ.1 x)
+          let target : d.GenericRing := ρ d (tiltMap ψ.toRingHom x)
           let mapper : c.GenericRing →+* d.GenericRing := (R.map ψ).hom
           change F d (0, 0) - F d (target - 1, 1) =
             (ConcreteCategory.hom ((cocycle (genericTestOver A)).extension.X₂.map ψ))
@@ -451,7 +452,7 @@ private def tiltedTate [Algebra A ℂ_[ℓ]] :
 
 private lemma tiltedTate_app [Algebra A ℂ_[ℓ]] (c : PadicTest) (x : twoDiscs.obj c) :
     (tiltedTate (A := A)).app c (.of x) =
-      if x.1.1 then (tateGen (genericTestOver A)).app c (.of PUnit.unit) else 0 := by
+      if x.1.down then (tateGen (genericTestOver A)).app c (.of PUnit.unit) else 0 := by
   rcases x with ⟨⟨_ | _⟩, y⟩
   · let x : twoDiscs.obj c := ⟨⟨false⟩, y⟩
     let projection := projFirst (B := fun _ ↦ monoidAlg ℚ≥0)
@@ -473,15 +474,15 @@ private lemma tiltedTate_app [Algebra A ℂ_[ℓ]] (c : PadicTest) (x : twoDiscs
 private lemma tiltedTate_gluing [Algebra A ℂ_[ℓ]] (c : PadicTest)
     (p : (tiltPointsSum pointOrTorus).obj c) :
     (tiltedTate (A := A)).app c ((gluing (𝟭 (CommAlg OFlat))).app c (.of p)) =
-      if p.1.1 then -(tateGen (genericTestOver A)).app c (.of PUnit.unit) else 0 := by
+      if p.1.down then -(tateGen (genericTestOver A)).app c (.of PUnit.unit) else 0 := by
   rcases p with ⟨⟨_ | _⟩, y⟩
-  · let a : twoDiscs.obj c := ⟨⟨false⟩, ⟨evalZero _ ≫ y.1⟩⟩
+  · let a : twoDiscs.obj c := ⟨⟨false⟩, ⟨evalZero _ ≫ y.down⟩⟩
     have glue : (gluing (𝟭 (CommAlg OFlat))).app c (.of ⟨⟨false⟩, y⟩) = .of a :=
       freeAb.desc_of ..
     rw! (transparency := .all) [glue, tiltedTate_app]
     rfl
-  · let a : twoDiscs.obj c := ⟨⟨false⟩, ⟨discToTorus (-NNRat.coeHom) ≫ y.1⟩⟩
-    let b : twoDiscs.obj c := ⟨⟨true⟩, ⟨discToTorus NNRat.coeHom ≫ y.1⟩⟩
+  · let a : twoDiscs.obj c := ⟨⟨false⟩, ⟨discToTorus (-NNRat.coeHom) ≫ y.down⟩⟩
+    let b : twoDiscs.obj c := ⟨⟨true⟩, ⟨discToTorus NNRat.coeHom ≫ y.down⟩⟩
     have glue : (gluing (𝟭 (CommAlg OFlat))).app c (.of ⟨⟨true⟩, y⟩) = .of a - .of b :=
       freeAb.desc_of ..
     rw! (transparency := .all) [glue, ((tiltedTate (A := A)).app c).hom.map_sub,
@@ -489,9 +490,9 @@ private lemma tiltedTate_gluing [Algebra A ℂ_[ℓ]] (c : PadicTest)
     exact zero_sub _
 
 lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac).HasLineFormula := by
-  have root := (@cyclotomicRootSystem _ A).2
-  have ⟨χ, hχ⟩ := exists_tilt_lift_of_character ((algebraMap A _).1.comp
-    ((Units.coeHom _).comp cyclotomicRootSystem.1)) (by aesop)
+  have root := (@cyclotomicRootSystem _ A).property
+  have ⟨χ, hχ⟩ := exists_tilt_lift_of_character ((algebraMap A _).toMonoidHom.comp
+    ((Units.coeHom _).comp cyclotomicRootSystem.val)) (by aesop)
   choose ε h using @exists_unit_smul_unimodularRow
   let R := ringOf (genericTestOver A)
   let F (c : PadicTest) (x : R.obj c × R.obj c) :
@@ -501,19 +502,20 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
   let ρ c : PadicTest.tilt c →*₀ c.GenericRing :=
     .comp (.ofClass (algebraMap ..)) (Perfection.teichmuller₀ ..)
   have n c d f x : (ringOf (genericTestOver A)).map f (ρ c x) = ρ d _ :=
-    untilt_tiltMap f.1 x ▸ c.mapGeneric_algebraMap ..
+    untilt_tiltMap f.toRingHom x ▸ c.mapGeneric_algebraMap ..
   have G c (s : OFlat) : ρ c (algebraMap _ _ s) = _ :=
     (untilt_tiltMap c.structureMap s ▸ c.structMap_coe _).symm
   let f := tiltedDiscMap F ρ hF n
   have fGenerator (c : PadicTest) (y : twoDiscs.obj c) :
       f.app c (.of y) = F c (0, 0) -
-        F c (cond y.1.1 (· - 1, 1) (0, ·) (ρ c (y.2.1.hom (single 1 1)))) := by
+        F c (cond y.1.down (· - 1, 1) (0, ·) (ρ c (y.2.down.hom (single 1 1)))) := by
     unfold f tiltedDiscMap
     exact freeAb.desc_of ..
   let power (c : PadicTest) (t : (PadicTest.tilt ⋙ reprBy (monoidAlg ℚ)).obj c) :
       (kummerSeq (genericTestOver A)).X₂ c :=
     .comp (.mk' .up (by tauto))
-      ((ρ c).toMonoidHom.comp (t.1.hom.1.1.comp (of ..))).toHomUnits.toAdditiveRight
+      ((ρ c).toMonoidHom.comp (t.down.hom.toRingHom.toMonoidHom.comp
+          (of ..))).toHomUnits.toAdditiveRight
   let powerHom : freeAb (PadicTest.tilt ⋙ reprBy (monoidAlg ℚ)) ⟶
       (kummerSeq (genericTestOver A)).X₂ :=
     freeAb.desc power fun _ _ _ _ ↦ AddMonoidHom.ext fun _ ↦ Gm.ext.2 (n ..).symm
@@ -539,7 +541,7 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
     apply freeAb.hom_ext
     rintro c ⟨⟨_ | _⟩, y⟩
     · have origin : (gluing (𝟭 (CommAlg OFlat))).app c (FreeAddCommGroup.of ⟨⟨false⟩, y⟩) =
-          FreeAddCommGroup.of ⟨⟨false⟩, ⟨evalZero _ ≫ y.1⟩⟩ := freeAb.desc_of ..
+          FreeAddCommGroup.of ⟨⟨false⟩, ⟨evalZero _ ≫ y.down⟩⟩ := freeAb.desc_of ..
       have projection : (projFirst (B := pointOrTorus)).app c
           (FreeAddCommGroup.of ⟨⟨false⟩, y⟩) = 0 := freeAb.desc_of ..
       change ((cocycle (genericTestOver A)).extension.f.app c).hom
@@ -550,14 +552,14 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
       erw [projection, origin, powerZero, ((kummerSeq (genericTestOver A)).g.app c).hom.map_zero,
         ((cocycle (genericTestOver A)).extension.f.app c).hom.map_zero]
       rw! (transparency := .all) [fGenerator]
-      have zeroCoordinate : ((evalZero _ ≫ y.1).hom : OFlat[ℚ≥0] →ₐ[OFlat] _)
+      have zeroCoordinate : ((evalZero _ ≫ y.down).hom : OFlat[ℚ≥0] →ₐ[OFlat] _)
           (single 1 1) = 0 := by simp
       change (0 : (cocycle (genericTestOver A)).extension.X₂ c) =
-        F c (0, 0) - F c (0, ρ c ((evalZero _ ≫ y.1).hom (single 1 1)))
+        F c (0, 0) - F c (0, ρ c ((evalZero _ ≫ y.down).hom (single 1 1)))
       rw [zeroCoordinate, (ρ c).map_zero]
       exact (sub_self _).symm
-    · let X : (ringOf (genericTestOver A)).obj c := ρ c (y.1.hom (single 1 1))
-      let X' : (ringOf (genericTestOver A)).obj c := ρ c (y.1.hom (single (-1) 1))
+    · let X : (ringOf (genericTestOver A)).obj c := ρ c (y.down.hom (single 1 1))
+      let X' : (ringOf (genericTestOver A)).obj c := ρ c (y.down.hom (single (-1) 1))
       let v : (cocycle (genericTestOver A)).extension.X₂ c :=
         ((cocycle (genericTestOver A)).extension.f.app c).hom
           (((kummerSeq (genericTestOver A)).g.app c).hom (power c y))
@@ -574,8 +576,8 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
         (((kummerSeq (genericTestOver A)).g.app c).hom
           (powerHom.app c ((projFirst (B := pointOrTorus)).app c (.of ⟨⟨true⟩, y⟩)))) =
         f.app c ((gluing (𝟭 (CommAlg OFlat))).app c (.of ⟨⟨true⟩, y⟩))
-      let negative := (discToTorus (-NNRat.coeHom) ≫ y.1)
-      let positive := (discToTorus NNRat.coeHom ≫ y.1)
+      let negative := (discToTorus (-NNRat.coeHom) ≫ y.down)
+      let positive := (discToTorus NNRat.coeHom ≫ y.down)
       have glue : (gluing (𝟭 (CommAlg OFlat))).app c (.of ⟨⟨true⟩, y⟩) =
           .of ⟨⟨false⟩, ⟨negative⟩⟩ - .of ⟨⟨true⟩, ⟨positive⟩⟩ := freeAb.desc_of ..
       have first : (projFirst (B := pointOrTorus)).app c (.of ⟨⟨true⟩, y⟩) = .of y :=
@@ -585,8 +587,9 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
       change v = (f.app c).hom (.of ⟨⟨false⟩, ⟨negative⟩⟩ - .of ⟨⟨true⟩, ⟨positive⟩⟩)
       have negativeValue : f.app c (.of ⟨⟨false⟩, ⟨negative⟩⟩) = F c (0, 0) - F c (0, X') := by
         rw! (transparency := .all) [fGenerator]
-        have coordinate : negative.hom (single 1 1) = y.1.hom (single (-1) 1) := by
-          change y.1.hom (AddMonoidAlgebra.mapDomain (-(NNRat.coeHom : ℚ≥0 →+ ℚ)) (single 1 1)) = _
+        have coordinate : negative.hom (single 1 1) = y.down.hom (single (-1) 1) := by
+          change y.down.hom (AddMonoidAlgebra.mapDomain (-(NNRat.coeHom : ℚ≥0 →+ ℚ)) (single 1 1)) =
+              _
           rw [AddMonoidAlgebra.mapDomain_single]
           rfl
         change _ - F c (0, ρ c (negative.hom (single 1 1))) = _
@@ -594,8 +597,8 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
       have positiveValue :
           f.app c (.of ⟨⟨true⟩, ⟨positive⟩⟩) = F c (0, 0) - F c (X - 1, 1) := by
         rw! (transparency := .all) [fGenerator]
-        have coordinate : positive.hom (single 1 1) = y.1.hom (single 1 1) := by
-          change y.1.hom (AddMonoidAlgebra.mapDomain NNRat.coeHom (single 1 1)) = _
+        have coordinate : positive.hom (single 1 1) = y.down.hom (single 1 1) := by
+          change y.down.hom (AddMonoidAlgebra.mapDomain NNRat.coeHom (single 1 1)) = _
           rw [AddMonoidAlgebra.mapDomain_single]
           rfl
         let value : R.obj c := ρ c (positive.hom (single 1 1))
@@ -627,7 +630,7 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
       rfl
     · let p : (tiltPointsSum pointOrTorus).obj c := ⟨⟨true⟩, y⟩
       let twisted : (PadicTest.tilt ⋙ reprBy (monoidAlg ℚ)).obj c :=
-        ⟨charTwist χ (.id _) ≫ y.1⟩
+        ⟨charTwist χ (.id _) ≫ y.down⟩
       let p' : (tiltPointsSum pointOrTorus).obj c := ⟨⟨true⟩, twisted⟩
       have twistImage : torus.app c (.of p) = .of p - .of p' := freeAb.desc_of ..
       have alpha (t : (PadicTest.tilt ⋙ reprBy (monoidAlg ℚ)).obj c) :
@@ -645,11 +648,11 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
         (kummerSeq (genericTestOver A)).f.app c adjoint
       have powers : power c twisted = power c y + rootImage := by
         refine AddMonoidHom.ext fun s ↦ Gm.ext.2 ?_
-        have evaluation : ρ c (y.1.hom (lift OFlat OFlat[ℚ] ℚ
+        have evaluation : ρ c (y.down.hom (lift OFlat OFlat[ℚ] ℚ
               (((algebraMap OFlat OFlat[ℚ] : OFlat →* OFlat[ℚ])).comp χ * of OFlat ℚ)
               (of OFlat ℚ (.ofAdd s)))) =
             ρ c (algebraMap OFlat _ (χ (.ofAdd s))) *
-              ρ c (y.1.hom (of OFlat ℚ (.ofAdd s))) := by
+              ρ c (y.down.hom (of OFlat ℚ (.ofAdd s))) := by
           erw [lift_of, MonoidHom.mul_apply, map_mul, map_mul, AlgHom.commutes]
           rfl
         have generator : adjoint = _ := freeAb.desc_of ..
@@ -759,27 +762,27 @@ structure map k → B. -/
 def TestOver.structurePt [IsAlgClosed k] :
     pointFunctor _ ⟶ resScalars A k ⋙ reprBy ⟨of A k, isTest_of_preValuationRing⟩ := by
   refine sectionMap ⟨fun (B : TestOver k) ↦
-    ⟨⟨CommAlg.homOfRingHom (algebraMap k B.1) (fun _ ↦ rfl)⟩⟩, ?_⟩
+    ⟨⟨CommAlg.homOfRingHom (algebraMap k B.obj) (fun _ ↦ rfl)⟩⟩, ?_⟩
   intro B B' f
-  exact congr(⟨⟨$(by ext x; exact f.1.hom.commutes x)⟩⟩)
+  exact congr(⟨⟨$(by ext x; exact f.hom.hom.commutes x)⟩⟩)
 
 lemma hasUnivPoints_structurePt [IsAlgClosed k] :
     (Comparison.restrict (TestOver.resScalars A k) Theory.locallyConstant.F).HasUnivPoints
       (TestOver.structurePt A k) := by
   intro B y
-  let φ : k →ₐ[A] B.1 := y.1.hom.hom
-  let algebra : Algebra k B.1 := φ.toRingHom.toAlgebra
-  let B' : TestOver k := ⟨of k B.1, B.2⟩
+  let φ : k →ₐ[A] B.obj := y.down.hom.hom
+  let algebra : Algebra k B.obj := φ.toRingHom.toAlgebra
+  let B' : TestOver k := ⟨of k B.obj, B.property⟩
   let s : B ⟶ (TestOver.resScalars A k).obj B' :=
-    ⟨CommAlg.homOfRingHom (RingHom.id B.1) fun x ↦ (φ.commutes x).symm⟩
+    ⟨CommAlg.homOfRingHom (RingHom.id B.obj) fun x ↦ (φ.commutes x).symm⟩
   refine ⟨B', ⟨⟩, s, rfl, ?_, ?_⟩
   · intro D z f e
-    have linear (x : k) : f.1.hom (algebraMap k B.1 x) = algebraMap k D.1 x :=
-      (congrArg (fun a ↦ a.1.hom.hom x) e).symm
-    refine ⟨⟨CommAlg.homOfRingHom f.1.hom.toRingHom linear⟩, ⟨rfl, rfl⟩, ?_⟩
+    have linear (x : k) : f.hom.hom (algebraMap k B.obj x) = algebraMap k D.obj x :=
+      (congrArg (fun a ↦ a.down.hom.hom x) e).symm
+    refine ⟨⟨CommAlg.homOfRingHom f.hom.hom.toRingHom linear⟩, ⟨rfl, rfl⟩, ?_⟩
     rintro other ⟨-, composite⟩
     ext x
-    exact congrArg (fun a ↦ a.1.hom x) composite
+    exact congrArg (fun a ↦ a.hom.hom x) composite
   · exact ConcreteCategory.bijective_of_isIso ((locConstCoeff _).map (𝟙 _))
 
 /-- The absolutely integrally closed valuation ring A, viewed as a test over itself. -/
@@ -795,7 +798,7 @@ variable [PreValuationRing A]
 /-- Let A be a valuation ring whose non-zero elements are units in all g(d), and M a coefficient
 along g with multiplication by η non-zero on the cohomology of the point. Then the
 projective line formula holds for locally constant ℤ/ℓ-valued functions on tests over A. -/
-lemma hasLineFormula_of_cupClass_ne_zero (hg : ∀ d, ∀ a ≠ 0, IsUnit (algebraMap A (g d).1 a)) (M :
+lemma hasLineFormula_of_cupClass_ne_zero (hg : ∀ d, ∀ a ≠ 0, IsUnit (algebraMap A (g d).obj a)) (M :
   TorsionCoeff g) (ne : ¬∀ y, lerayHirsch M.lineBasis (freeAb (pointFunctor C)) (.single false
   y) = 0) : Theory.locallyConstant (A := A).HasLineFormula := lerayHirsch_bijective_of_repr fun _ ↦
   lerayHirsch_bijective_of_fields isDetectedAtPoints_projLine fun ⟨k, o⟩ _ hc ↦ let := hc.toField
@@ -804,18 +807,19 @@ lemma hasLineFormula_of_cupClass_ne_zero (hg : ∀ d, ∀ a ≠ 0, IsUnit (algeb
   have z (c : TestOver k) : (@IdealFamily.ofMaximalIdeal k _ _).I c = ⊥ :=
     (congrArg (Ideal.map _) IsLocalRing.maximalIdeal_eq_bot).trans Ideal.map_bot
   let Θ : Theory (TestOver.resScalars A k ⋙ 𝟭 _) := {Theory.locallyConstant with}
-  (exists_lerayHirsch_basis Theory.locallyConstant.1.onElements isDetectedAtPoints_projLine
+  (exists_lerayHirsch_basis Theory.locallyConstant.toTorsionCoeff.onElements
+      isDetectedAtPoints_projLine
     .of_top_le ⟨2, Θ.cupClass⟩).elim fun b t ↦
     (TorsionCoeff.HasLineFormula.bijective_iff_of_hasUnivPoints _ (hasUnivPoints_structurePt A k)).2
     (line_formula_of_basis Θ _ ⟨_, t.1 fun e ↦ ne (M.comp_oneLocConst_surjective.forall.2 fun T ↦ by
   let l Q {T} h h' : (residueTest (.ofSelf A) Q).right ⟶ T :=
-    ⟨ofHom (ResidueField.liftₐ _ structureMap.1 h h')⟩
+    ⟨ofHom (ResidueField.liftₐ _ structureMap.hom' h h')⟩
   have z : etaOneClass _ = 0 := (H.map_map ..).symm.trans (((PrimeSpectrum.le_iff_specializes
     ..).1 bot_le).mem_open (isDetectedAtPoints_projLine.1 _ 2 (etaOneClass _)).1 ((H.map_map
     ..).trans ((isDetectedAtPoints_projLine.2 _ ⟨k, o⟩ (l (.comap _ ⊥) le_rfl fun _ ↦ .mk0 _)
     (Field.toIsField (ResidueField _)) hc 2).1 ((H.map_map ..).trans (((hasUnivPoints_structurePt A
     k).on_elements.isBijective 2).1 (DirectSum.of_injective _ (((comp_id.congr
-    (congrArg _ id_comp)).1 (pull_etaOneClass (M := Θ.1) _)).trans
+    (congrArg _ id_comp)).1 (pull_etaOneClass (M := Θ.toTorsionCoeff) _)).trans
       (by rw! (transparency := .all) [e]
           let Y := ringOf (𝟭 (TestOver A)) ⋙ projLine
           let φ := Functor.Elements.precomp (TestOver.resScalars A k) Y
@@ -843,7 +847,8 @@ lemma hasLineFormula_locallyConstant [Algebra A ℂ_[ℓ]] [FaithfulSMul A ℂ_[
   Theory.locallyConstant (A := A).HasLineFormula :=
   have m := isAcyclicAt_almostCoeff (N := _ ⧸ span {pFlat}) (by simp [Algebra.smul_def])
   hasLineFormula_of_cupClass_ne_zero A (fun d _ k ↦ .map d.structMap (by simpa)) (tiltTheory A _
-    m).1 fun z ↦ by simpa [Submodule.mem_smul_top_iff, mem_span_singleton_mul, pFlat_ne_zero] using
+    m).toTorsionCoeff fun z ↦ by simpa [Submodule.mem_smul_top_iff, mem_span_singleton_mul,
+    pFlat_ne_zero] using
     (LinearMap.ker_tensorProductMk _).le ((TensorProduct.lid OFlat _).symm.injective
     (ULift.up_injective ((sectionEquiv ..).injective
     ((m _).bijective_totalH.1 ((IsCohomEquiv.of_bijective (p := toUnit (_ ⋙ reprBy _)) fun _ ↦
@@ -863,7 +868,7 @@ lemma IsProperOver.isCohomDense_of_coincidences {Λ Y Z D s} (h : @IsProperOver 
       fun f y hy i j hij ↦ by simpa using congrArg (Z.map f) (hy i j hij)⟩
   refine .of_affine_cover (V := V) (fun ε ↦ isRelAffine_of_zero_unit_locus fun {R} y ↦ ?_)
     fun {K} _ _ O y ↦ ?_
-  · choose I hI using h.1
+  · choose I hI using h.diagonal_closed
     refine ⟨⋃ (i) (j ∈ ε i), I _ (P i _ y) (P j _ y), ∅, fun B f ↦ ?_⟩
     have pair (i j : J) : Z.map f ((P i).app R y) = Z.map f ((P j).app R y) ↔
         ∀ a ∈ I R ((P i).app R y) ((P j).app R y), f a = 0 :=
@@ -896,7 +901,7 @@ def multihomIdeal (Φ : MvPolynomial _ A) J (φ : A →+* B) (r : Fin d → B ×
   (Φ.coeff m) * ∏ i, (r i).1 ^ m i * (r i).2 ^ (Φ.degreeOf i - m i)) * ∏ i, (r i).2} ⊔ .map φ J
 
 lemma map_multihomIdeal Φ {J} {φ : A →+* _} (f : B →+* R) {r r'} {l : Fin d → Rˣ} (h : ∀ i, .map f f
-  (r i) = (l i).1 • r' i) : (multihomIdeal Φ J φ r).map f = multihomIdeal Φ J (f.comp φ) r' := by
+  (r i) = (l i).val • r' i) : (multihomIdeal Φ J φ r).map f = multihomIdeal Φ J (f.comp φ) r' := by
   erw [Ideal.map_sup, multihomIdeal,
     ← span_singleton_mul_right_unit (∏ i, l i * l i ^ Φ.degreeOf i).isUnit]
   simp_all only [map_span, Set.image_singleton, map_mul, map_sum, map_prod,
@@ -918,20 +923,20 @@ abbrev testSpec := (ObjectProperty.ι _ : TestOver A ⥤ _) ⋙ reprBy (of A T)
 
 /-- A point ψ of Spec T with values in a test A-algebra c, viewed as an A-algebra homomorphism T
 → c. -/
-abbrev testSpec.asAlgHom {c} (ψ : testSpec A T c) : T →ₐ[A] c.1 := ψ.1.hom
+abbrev testSpec.asAlgHom {c} (ψ : testSpec A T c) : T →ₐ[A] c.obj := ψ.down.hom
 
 /-- For a in T, the subfunctor of Spec T (on tests over A) of the points ψ at which ψ(a) is a
 unit. -/
 def testUnitLocus (a : T) : Subfunctor (testSpec A T) :=
-  ⟨fun _ ↦ {ψ | IsUnit (testSpec.asAlgHom ψ a)}, fun f _ ↦ .map f.1.1⟩
+  ⟨fun _ ↦ {ψ | IsUnit (testSpec.asAlgHom ψ a)}, fun f _ ↦ .map f.hom.hom'⟩
 
 open IsLocalization Away Algebra in
 lemma testUnitLocus.nonempty_iso_away (a : T) (L :=
   Localization.Away a) [CommRing L] [Algebra A L] [Algebra T L] [IsScalarTower A T L] [Away a L] :
   Nonempty (testSpec A L ≅ (testUnitLocus a).toFunctor) :=
   ⟨NatIso.ofComponents fun c ↦ Equiv.toIso
-    { toFun φ := ⟨⟨ofHom (algHom A T L) ≫ φ.1⟩, (algebraMap_isUnit a).map φ.1.hom⟩
-      invFun ψ := ⟨ofHom (liftAlgHom a ψ.2)⟩
+    { toFun φ := ⟨⟨ofHom (algHom A T L) ≫ φ.down⟩, (algebraMap_isUnit a).map φ.down.hom⟩
+      invFun ψ := ⟨ofHom (liftAlgHom a ψ.property)⟩
       left_inv φ := ULift.down_injective <| CommAlgCat.hom_ext <|
         algHom_ext (.powers a) (AlgHom.ext (lift_eq (S := L) _))
       right_inv ψ := Subtype.ext <| ULift.down_injective <| CommAlgCat.hom_ext <|
@@ -945,35 +950,35 @@ def affineToLines : testSpec A T ⟶ ringOf (𝟭 _) ⋙ projLinePow (Fin d) :=
 
 seal Finset.sum in
 instance : Mono (affineToLines e) := mono_of_app_injective fun c ψ χ
-  h ↦ congr(⟨$((cancel_epi (isoMk e).1).1 (by ext; exact affinePt_injective congr($h _)))⟩)
+  h ↦ congr(⟨$((cancel_epi (isoMk e).hom).1 (by ext; exact affinePt_injective congr($h _)))⟩)
 
 lemma multihomIdeal_eq_top_iff {a : T} {c : TestOver A}
     {q : (ringOf (𝟭 (TestOver A)) ⋙ projLinePow (Fin d)).obj c} :
-    multihomIdeal (e.symm a) ⊥ (algebraMap A c.1)
+    multihomIdeal (e.symm a) ⊥ (algebraMap A c.obj)
   (unimodularRow <| q ·) = ⊤ ↔ q ∈ range ((testUnitLocus a).ι ≫ affineToLines e) c := by
   have atPoint (ψ : testSpec A T c) :
-      multihomIdeal (e.symm a) ⊥ (algebraMap A c.1)
+      multihomIdeal (e.symm a) ⊥ (algebraMap A c.obj)
         (fun i ↦ unimodularRow ((affineToLines e).app c ψ i)) = ⊤ ↔
       ψ ∈ (testUnitLocus a).obj c := by
-    let χ : MvPolynomial (Fin d) A →+* c.1 :=
+    let χ : MvPolynomial (Fin d) A →+* c.obj :=
       ((testSpec.asAlgHom (A := A) (T := T) ψ).comp e.toAlgHom).toRingHom
     have rows (i : Fin d) : ∃ ε : ((ringOf (𝟭 (TestOver A))).obj c)ˣ,
         Prod.map χ χ (MvPolynomial.X i, 1) =
           ε.val • unimodularRow ((affineToLines e).app c ψ i) := by
       refine (exists_unit_smul_unimodularRow (B := (ringOf (𝟭 (TestOver A))).obj c)
-        ((χ (.X i) - 1 : c.1), 1)).imp fun ε hε ↦ ?_
+        ((χ (.X i) - 1 : c.obj), 1)).imp fun ε hε ↦ ?_
       rw [show (affineToLines e).app c ψ i =
         affinePt (B := (ringOf (𝟭 (TestOver A))).obj c) (χ (.X i)) from rfl]
       change _ = ε.val • unimodularRow
-        (⟨⟦((χ (.X i) - 1 : c.1), 1)⟧⟩ : projLine.obj ((ringOf (𝟭 (TestOver A))).obj c))
+        (⟨⟦((χ (.X i) - 1 : c.obj), 1)⟧⟩ : projLine.obj ((ringOf (𝟭 (TestOver A))).obj c))
       change (χ (.X i), χ 1) = _
-      have scalar : (1 + (χ (.X i) - 1) * 1, (1 : c.1)) = (χ (.X i), 1) :=
+      have scalar : (1 + (χ (.X i) - 1) * 1, (1 : c.obj)) = (χ (.X i), 1) :=
         Prod.ext (by ring) rfl
-      change (1 + (χ (.X i) - 1) * 1, (1 : c.1)) = _ at hε
+      change (1 + (χ (.X i) - 1) * 1, (1 : c.obj)) = _ at hε
       rw [scalar] at hε
       simpa only [map_one] using hε
     choose ε hε using rows
-    have scalar : χ.comp (algebraMap A (MvPolynomial (Fin d) A)) = algebraMap A c.1 :=
+    have scalar : χ.comp (algebraMap A (MvPolynomial (Fin d) A)) = algebraMap A c.obj :=
       ((testSpec.asAlgHom (A := A) (T := T) ψ).comp e.toAlgHom).comp_algebraMap
     rw [← scalar, ← map_multihomIdeal (J := ⊥) (e.symm a) χ hε]
     simp [χ, multihomIdeal, ← MvPolynomial.eval₂_eq', map_span, testUnitLocus]
@@ -984,12 +989,12 @@ lemma multihomIdeal_eq_top_iff {a : T} {c : TestOver A}
         Ideal.span_singleton_eq_top] at top
       exact isUnit_of_dvd_unit (dvd_mul_of_dvd_right
         (dvd_prod_of_mem (fun j ↦ (unimodularRow (q j)).2) (mem_univ i)) _) top
-    have affine (i : Fin d) : ∃ x : c.1, affinePt x = q i := by
+    have affine (i : Fin d) : ∃ x : c.obj, affinePt x = q i := by
       obtain ⟨x, hx⟩ := (unit i).dvd.imp (affinePt_eq_map (𝟙 _) (q := q i))
       refine ⟨x, hx.trans ?_⟩
       simp
     choose x hx using affine
-    let eval : MvPolynomial (Fin d) A →ₐ[A] c.1 := MvPolynomial.aeval x
+    let eval : MvPolynomial (Fin d) A →ₐ[A] c.obj := MvPolynomial.aeval x
     let ψ : testSpec A T c := ⟨ofHom (eval.comp e.symm)⟩
     have image : (affineToLines e).app c ψ = q := by
       funext i
@@ -1083,20 +1088,22 @@ def rootPairs : Subfunctor ((testUnitLocus (A := A) (AdjoinRoot.mk P.f P.g)).toF
       ∀ r : R, asAlgHom pair.1.val (AdjoinRoot.of P.f r) = asAlgHom pair.2.val (C r)}
   map f := by
     rintro ⟨w, ψ⟩ ⟨h_assoc, h_const⟩
-    refine ⟨?_, fun r ↦ congrArg f.1.hom (h_const r)⟩
-    change Associated (f.1.hom (asAlgHom ψ.val P.f))
-      (f.1.hom (asAlgHom ψ.val X) - f.1.hom (asAlgHom w.val (root P.f)))
-    simpa only [map_sub] using h_assoc.map f.1.hom
+    refine ⟨?_, fun r ↦ congrArg f.hom.hom (h_const r)⟩
+    change Associated (f.hom.hom (asAlgHom ψ.val P.f))
+      (f.hom.hom (asAlgHom ψ.val X) - f.hom.hom (asAlgHom w.val (root P.f)))
+    simpa only [map_sub] using h_assoc.map f.hom.hom
 
-lemma exists_notMem_of_rootPairs {P : StandardEtalePair R} {c : TestOver A} {t ε : c.1}
-    {m : Ideal c.1} (w : AdjoinRoot P.f →ₐ[A] c.1) (ψ : R[X] →ₐ[A] c.1) [IsPrime m]
+lemma exists_notMem_of_rootPairs {P : StandardEtalePair R} {c : TestOver A} {t ε : c.obj}
+    {m : Ideal c.obj} (w : AdjoinRoot P.f →ₐ[A] c.obj) (ψ : R[X] →ₐ[A] c.obj) [IsPrime m]
     (n : IsUnit (w (.mk _ P.g)) ∨ IsUnit (ψ P.g)) {S : ∀ d, (c ⟶ d) → _} (o :
-  ε ∉ m) (k : t ∈ m) (s : ∀ d f h i, IsUnit (f.1.hom ε) → (⟨⟨ofHom w ≫ f.1⟩, h⟩,
-  ⟨⟨ofHom ψ ≫ f.1⟩, i⟩) ∈ rootPairs P d → S d f) (j : ψ X = w (root
-  _) + t ∧ ∀ r : R, w r = ψ (C r) := by simp_all) : ∃ a ∉ m, ∀ d f, IsUnit (f.1.hom a) → S d f := by
+  ε ∉ m) (k : t ∈ m) (s : ∀ d f h i, IsUnit (f.hom.hom ε) → (⟨⟨ofHom w ≫ f.hom⟩, h⟩,
+  ⟨⟨ofHom ψ ≫ f.hom⟩, i⟩) ∈ rootPairs P d → S d f) (j : ψ X = w (root
+  _) + t ∧ ∀ r : R, w r = ψ (C r) := by simp_all) : ∃ a ∉ m, ∀ d f, IsUnit (f.hom.hom a) →
+  S d f := by
   have T p : ∃ r, ψ p = w (.mk _ p) + r * t ∧ r - ψ p.derivative ∈ m := p.recOnHorner ⟨0, by simp⟩
     (by simp; grind) fun p _ ↦ .imp' (· * w (root _) + ψ p) (by simp_all [← eq_zero_iff_mem]; grind)
-  obtain ⟨⟨r⟩, ⟨⟩, ⟨_, _, _, e⟩⟩ := T P.f, T P.g, P.4, n.imp m.notMem_of_isUnit m.notMem_of_isUnit
+  obtain ⟨⟨r⟩, ⟨⟩, ⟨_, _, _, e⟩⟩ := T P.f, T P.g, P.cond,
+      n.imp m.notMem_of_isUnit m.notMem_of_isUnit
   replace e := congr(Ideal.Quotient.mk m (ψ $e.symm))
   use w (.mk _ P.g) * ψ P.g * ε * r, fun _ ↦ by simp_all [← eq_zero_iff_mem]
   simpa using! (s · · · · · ∘ fun _ ↦ by
@@ -1104,22 +1111,22 @@ lemma exists_notMem_of_rootPairs {P : StandardEtalePair R} {c : TestOver A} {t �
 
 private def principalIdeal (a : T) (J : Ideal A) :
     IdealFamily (elementsProj (projLinePow (Fin d) ⊗ reprBy (.of A))) :=
-  ⟨fun x ↦ multihomIdeal (e.symm a) J x.2.2.1.1 (unimodularRow ∘ x.2.1),
+  ⟨fun x ↦ multihomIdeal (e.symm a) J x.val.2.down.hom' (unimodularRow ∘ x.val.1),
     (·.2 ▸ map_multihomIdeal _ _ fun _ ↦ unimodularRow_map ..)⟩
 
 private lemma principalOpen_le (a : T) :
     .range ((testUnitLocus a).ι ≫ affineToLines e) ⊔ offClosedFibre _ ≤
       (principalIdeal e a (maximalIdeal A)).pullToTests.topPoints := by
   intro c q h
-  change multihomIdeal (e.symm a) (maximalIdeal A) (algebraMap A c.1)
+  change multihomIdeal (e.symm a) (maximalIdeal A) (algebraMap A c.obj)
     (fun i ↦ unimodularRow (q i)) = ⊤
   rcases h with h | h
-  · have form : multihomIdeal (e.symm a) ⊥ (algebraMap A c.1)
+  · have form : multihomIdeal (e.symm a) ⊥ (algebraMap A c.obj)
         (fun i ↦ unimodularRow (q i)) = ⊤ :=
       (multihomIdeal_eq_top_iff e).2 h
     unfold multihomIdeal at form ⊢
     exact eq_top_mono (sup_le_sup_left (Ideal.map_mono bot_le) _) form
-  · change Ideal.map (algebraMap A c.1) (maximalIdeal A) = ⊤ at h
+  · change Ideal.map (algebraMap A c.obj) (maximalIdeal A) = ⊤ at h
     unfold multihomIdeal
     rw [h, sup_top_eq]
 
@@ -1133,7 +1140,7 @@ private lemma principalOpen_descent (a : T) :
     isCohomEquiv_of_le (U := W.whisker g) (U' := U.whisker g) (fun _ ↦ principalOpen_le e a _)
       (z fun c q m M ↦ ?_)
   exact by_cases (fun k ↦ ((principalIdeal e a ⊥).pullToTests.exists_notMem_eq_top
-    (c := ⟨q.1⟩) fun h ↦ M.ne_top (eq_top_mono (sup_le (le_sup_left.trans h) k) q.2)).imp
+    (c := ⟨q.val⟩) fun h ↦ M.ne_top (eq_top_mono (sup_le (le_sup_left.trans h) k) q.property)).imp
     fun _ ↦ .imp_right fun H c f u ↦ .inl <| (multihomIdeal_eq_top_iff e).1 <|
     H (.mk (obj := g c) _) ⟨g.map f, rfl⟩ u)
     (fun h ↦ ((Q.whisker g).exists_notMem_eq_top h).imp fun _ ha ↦
@@ -1155,7 +1162,7 @@ lemma isGood_principal_open a :
     exists_lerayHirsch_basis (Theory.onZeros ..) ((I _).isDetectedAtPoints_of_proper
     (isProperOver_projLinePow _) _ (IdealFamily.bijective_toZerosCoeff _ _) γ) δ ⟨0, 0⟩
   choose θ l using fun i : ι ↦ (δ.isCohomEquiv_of_bijective_on (α :=
-    (restrictAlong _).map (Q.toZerosCoeff _)) (fun _ ↦ Q.bijective_toZerosCoeff _ _) _).2 i.1.2
+    (restrictAlong _).map (Q.toZerosCoeff _)) (fun _ ↦ Q.bijective_toZerosCoeff _ _) _).2 i.val.2
   have t {E Y : TestOver A ⥤ Type 1} (u : E ⟶ Y)
       (h : ∀ c, Q.I c = ⊥ → Function.Bijective (u.app c)) :
       IsLerayHirschBasis θ (freeAb E) → IsLerayHirschBasis θ (freeAb Y) := by
@@ -1165,7 +1172,7 @@ lemma isGood_principal_open a :
       have source := (Theory.locallyConstant.isCohomDense_botLocus Q).isCohomEquiv_of_bijective_on b
       have target := δ.isCohomEquiv_of_bijective_on
         (α := (restrictAlong (testOfPoint A (projLinePow (Fin d)))).map (freeAb.map u))
-        (fun c hc ↦ b c.1 hc)
+        (fun c hc ↦ b c.obj hc)
       exact (Comparison.bijective_iff_of_comm_sq
         (lerayHirsch_mapRange_comp θ (map_homClass (f := freeAb.map u)))
         (mapRange_bijective _ _ source.bijective_totalH) target.bijective_totalH).2
@@ -1180,7 +1187,7 @@ lemma isGood_principal_open a :
         erw [of_comp_homClass, push_homReprEquiv_symm]
         rfl
       have factor : lerayHirsch θ _ ∘ mapRange r r.map_zero =
-          lerayHirsch (fun i : ι ↦ i.1.2) _ := by
+          lerayHirsch (fun i : ι ↦ i.val.2) _ := by
         refine _root_.funext (lerayHirsch_naturality _ r (r' := .id _) fun i x ↦ ?_)
         erw [map_comp_assoc, map_homClass, homClass_comp_of, l]
         rfl
@@ -1190,9 +1197,9 @@ lemma isGood_principal_open a :
   have represented (c : TestOver A) : IsLerayHirschBasis θ (freeAb (reprBy c)) := by
     as_aux_lemma =>
       obtain ⟨c', q, -, -, universal, killed⟩ := TestOver.exists_quotient c (Q.I c)
-      have idealZero : Q.I c' = ⊥ := (Q.2 q).symm.trans killed
+      have idealZero : Q.I c' = ⊥ := (Q.map_eq q).symm.trans killed
       refine t (reprMap q) (fun d hd ↦ ULift.map_bijective.2 ?_) (fibreBasis c' idealZero)
-      exact .of_existsUnique _ (universal d · ((Q.2 _).trans hd))
+      exact .of_existsUnique _ (universal d · ((Q.map_eq _).trans hd))
   have R {Y} (cover : IsAffinelyCovered (ObjectProperty.ι _ : TestOver A ⥤ _) Y) :
       IsLerayHirschBasis θ (freeAb (ObjectProperty.ι _ ⋙ Y)) :=
     bijective_lerayHirsch_iff.2 (@IsAffinelyCovered.devissage_bijective _ _ _ _ _ _ _
@@ -1225,7 +1232,7 @@ Step in comparing cohomology theories by duality, using a diagonal kernel on pro
 lemma isGood_standard_etale (e : MvPolynomial (Fin d) A ≃ₐ[A] R[X]) :
   D.IsGood (relFreeAb (offClosedFibre (testUnitLocus (AdjoinRoot.mk P.f P.g)).toFunctor)) := by
   let v : (rootPairs P).toFunctor ⟶ _ ⊗ projLineAlong (𝟭 (TestOver A)) :=
-    ⟨fun c ↦ ↾fun ⟨(w, ψ), _⟩ ↦ (w, affinePt (asAlgHom ψ.1 X - asAlgHom w.1 (root _))),
+    ⟨fun c ↦ ↾fun ⟨(w, ψ), _⟩ ↦ (w, affinePt (asAlgHom ψ.val X - asAlgHom w.val (root _))),
     fun _ _ f ↦ congr(↾fun _ ↦ (_, $(by erw [map_affinePt, map_sub]; rfl)))⟩
   have n c : (⇑(v c)).Injective := fun ⟨⟨_, ⟨_⟩, _⟩, _, j⟩ ⟨_, _, i⟩ e ↦ by
     cases congr($e.1)
@@ -1239,7 +1246,7 @@ lemma isGood_standard_etale (e : MvPolynomial (Fin d) A ≃ₐ[A] R[X]) :
     exact x_eq
   refine D.isGood_of_prod_projLine (Iff.mp (D.isGood_iff_of_locally_bijective v
     (fun c ⟨w, (q : projLine (.of c.1))⟩ m M ↦ by
-      let m' : Ideal c.1 := m
+      let m' : Ideal c.obj := m
       let : m'.IsPrime := M.isPrime
       by_cases h : (unimodularRow q).1 ∈ m'
       · have other : (unimodularRow q).2 ∉ m' := fun h₂ ↦ by
@@ -1248,48 +1255,49 @@ lemma isGood_standard_etale (e : MvPolynomial (Fin d) A ≃ₐ[A] R[X]) :
             have sub := m'.sub_mem h (m'.mul_mem_left q.down.out.1 h₂)
             simpa only [add_sub_cancel_right] using sub)
         obtain ⟨ε, ne, idem, z, row⟩ :=
-          exists_idempotent_dvd_of_notMem c.2.2 M (g := (unimodularRow q).2) other
-        let y : AdjoinRoot P.f →ₐ[A] c.1 := asAlgHom w.1
-        let ψ : R[X] →ₐ[A] c.1 :=
+          exists_idempotent_dvd_of_notMem c.property.isComparableRing M (g :=
+              (unimodularRow q).2) other
+        let y : AdjoinRoot P.f →ₐ[A] c.obj := asAlgHom w.val
+        let ψ : R[X] →ₐ[A] c.obj :=
           aevalTower (y.comp (ofAlgHom ..)) (y (root P.f) + z * (unimodularRow q).1)
         have point : ψ X = y (root P.f) + z * (unimodularRow q).1 := aevalTower_X ..
-        refine exists_notMem_of_rootPairs (m := m') y ψ (.inl w.2) ne (m'.mul_mem_left z h)
+        refine exists_notMem_of_rootPairs (m := m') y ψ (.inl w.property) ne (m'.mul_mem_left z h)
           (j := ⟨point, fun r ↦ by
             change y (AdjoinRoot.of P.f r) =
               aevalTower (y.comp (ofAlgHom ..)) _ (C r)
             rw [Polynomial.aevalTower_C]
             rfl⟩) fun _ f _ _ u k ↦ .inl ?_
-        have one : f.1.hom ε = 1 := u.mul_eq_left.1 (idem.map _)
+        have one : f.hom.hom ε = 1 := u.mul_eq_left.1 (idem.map _)
         have eval :
-            f.1.hom (unimodularRow q).1 =
-              f.1.hom (unimodularRow q).2 * (f.1.hom (ψ X) - f.1.hom (y (root P.f))) := by
+            f.hom.hom (unimodularRow q).1 =
+              f.hom.hom (unimodularRow q).2 * (f.hom.hom (ψ X) - f.hom.hom (y (root P.f))) := by
           rw [point, map_add, add_sub_cancel_left, map_mul, ← mul_assoc, ← map_mul,
             ← row, one, one_mul]
         exact ⟨⟨_, k⟩, Prod.ext rfl (affinePt_eq_map _ _ _ eval)⟩
       · exact ⟨_, h, fun _ _ ↦ .inr ∘ .inr ∘ isUnit_unimodularRow_map _ _⟩)) (cast
-    (by congr 2 with c ψ; exact .or .rfl (ψ.2.1.isUnit_iff.trans (.symm
+    (by congr 2 with c ψ; exact .or .rfl (ψ.property.1.isUnit_iff.trans (.symm
     isUnit_unimodularRow_affinePt_iff))) ((D.isGood_iff_of_locally_bijective (U :=
     (offClosedFibre _ ⊔ testUnitLocus P.f).preimage (ι _)) ((rootPairs P).ι ≫ snd ..) (fun c ψ m M ↦
     by
-      let m' : Ideal c.1 := m
+      let m' : Ideal c.obj := m
       let : m'.IsPrime := M.isPrime
-      let χ : R[X] →ₐ[A] c.1 := asAlgHom ψ.1
+      let χ : R[X] →ₐ[A] c.obj := asAlgHom ψ.val
       by_cases k : χ P.f ∈ m'
       · have rootMod :
             (P.f.map (χ.comp CAlgHom).toRingHom).eval₂ (Ideal.Quotient.mk m')
               (Ideal.Quotient.mk m' (χ X)) = 0 := by
           erw [eval₂_map, ← hom_eval₂, ← hom_eval₂, eval₂_C_X, eq_zero_iff_mem.2 k]
         obtain ⟨y, hy, equal⟩ :=
-          c.2.exists_root_map_eq (P.monic_f.map _) rootMod
+          c.property.exists_root_map_eq (P.monic_f.map _) rootMod
         let w := liftAlgHom P.f (χ.comp CAlgHom) y ((eval₂_eq_eval_map _).trans hy)
         have diff : χ X - y ∈ m' := Ideal.Quotient.eq.1 equal.symm
-        refine exists_notMem_of_rootPairs (m := m') w χ (.inr ψ.2) m'.one_notMem diff
+        refine exists_notMem_of_rootPairs (m := m') w χ (.inr ψ.property) m'.one_notMem diff
           (j := ⟨by simp [w], by simp [w]⟩) fun _ _ _ _ _ h ↦ .inl ⟨⟨_, h⟩, rfl⟩
       · exact ⟨_, k, by tauto⟩) fun c ⟨⟨⟨(w, ψ), a, j⟩, (χ, _), b, i⟩, rfl⟩ m M ↦
-    let : (show Ideal c.1 from m).IsPrime := M.isPrime
+    let : (show Ideal c.obj from m).IsPrime := M.isPrime
     by_cases (fun n ↦
-    exists_notMem_of_rootPairs (m := m) _ ((asAlgHom w.1).comp (.restrictScalars A (mkₐ _)))
-      (.inl χ.2) m.one_notMem (m.mem_of_dvd (b.dvd.sub a.dvd) n)
+    exists_notMem_of_rootPairs (m := m) _ ((asAlgHom w.val).comp (.restrictScalars A (mkₐ _)))
+      (.inl χ.property) m.one_notMem (m.mem_of_dvd (b.dvd.sub a.dvd) n)
       fun _ _ _ _ _ k ↦ congr(relFreeAb.mk _ ⟨(⟨⟨ofHom
         $(by ext; exacts [(k.2 _).symm, by simpa [asAlgHom] using! k.1.dvd])⟩,
           _⟩, _), _⟩)) (⟨_, ·,
@@ -1325,7 +1333,7 @@ Y × P^d contains (x,[Λ(v)]) whenever coordinates v of x satisfy the homogeneou
 g, pull-back along O → P^d is injective on H^n on p-adic tests with coefficient
 `genericCoeff`. -/
 lemma CutsOutLocus.IsNoetherNormalization.pullback_injective {p k ι F} [Field k] [EmbeddedInQpBar p
-  k] [Field F] {R} [Algebra R.1 k] [Finite ι] [Algebra k F] {g d n Y Λ} {L : LineBundle _ ι}
+  k] [Field F] {R} [Algebra R.carrier k] [Finite ι] [Algebra k F] {g d n Y Λ} {L : LineBundle _ ι}
   [Fact (L.IsProjEmbedding Y.hom)] {ξ : PointsIn Y (.of k F)} (hξ : IsUnimodCoords L ξ g) (h :
   IsNoetherNormalization (k := k) Λ g) {Γ : Subfunctor (algPointsOf k R Y ⊗ projSpace k d)} {O :
   Subfunctor _} (E : ∀ {A x v h}, IsHomogSolution k g v → IsUnimodCoords L x v → ∃ a,
@@ -1334,32 +1342,36 @@ lemma CutsOutLocus.IsNoetherNormalization.pullback_injective {p k ι F} [Field k
   choose G B _ f b N i₁ i₂ M using h.exists_galois_closure
   let W := genericOver ⋙ .mk (fun A ↦ {x : (G → _) × (B ⟶ A) // (∀ σ,
     IsUnimodCoords L (x.1 σ) (x.2 ∘ b σ)) ∧ span (.range (x.2 ∘ f ∘ X)) = ⊤}) fun φ ↦ ↾fun x ↦
-    ⟨(_, _ ≫ φ), (x.2.1 · |>.comp φ), unimodular.2 φ (a := ⟨_⟩) x.2.2⟩
-  let t σ : W ⟶ genericOver ⋙ O.toFunctor := .mk fun _ ↦ ↾fun x ↦ ⟨_, show ∃ a, ⟨(x.1.1 σ,
-    projSpace.mk _ x.2.2), a⟩ ∈ _ by convert E ((N _).1.map _) (x.2.1 σ) <;> simp [*, x.2].2⟩
+    ⟨(_, _ ≫ φ), (x.2.1 · |>.comp φ), unimodular.map φ (a := ⟨_⟩) x.property.2⟩
+  let t σ : W ⟶ genericOver ⋙ O.toFunctor := .mk fun _ ↦ ↾fun x ↦ ⟨_, show ∃ a, ⟨(x.val.1 σ,
+    projSpace.mk _ x.property.2), a⟩ ∈ _ by
+    convert E ((N _).1.map _) (x.property.1 σ) <;> simp [*, x.property].2⟩
   let π := genericOver.whiskerLeft (O.ι ≫ Γ.ι ≫ snd ..)
   choose _ _ _ _ _ _ e D using exists_transfer_map (by tauto : ∀ i, t i ≫ π = t 1 ≫ π)
   refine .of_comp ((funext (congr($(e ▸ map_nsmul (H.mapHom ..) ..) ·).symm.trans (H.map_comp
-    ..))).subst (((HasUniqueDiv.of_isTorsionFree k _).1 (by simp)).comp (D _ ?_ ?_ n).1))
+    ..))).subst (((HasUniqueDiv.of_isTorsionFree k _).nsmul_right_injective (by
+    simp)).comp (D _ ?_ ?_ n).1))
   all_goals
     refine hasZariskiDescent_genericOver (𝟭 _) (hasPartitions_periodAlg _
       exists_periodAlg_iso_genericAlg.choose) fun c x (m : Ideal (genericOver c)) hm ↦ ?_
     have I : IsTest (genericOver c) := c.isTest.localization
     choose _ _ _ _ _ O i _ using I.exists_valuationSubring_atPrime m
-    algebraize [(O.subtype.comp i.2).comp (algebraMap k _)]
-    let κ : _ →ₐ[k] _ := { toRingHom := O.subtype.comp i.2, commutes' := fun _ ↦ rfl }
+    algebraize [(O.subtype.comp i.algebraMap).comp (algebraMap k _)]
+    let κ : _ →ₐ[k] _ := { toRingHom := O.subtype.comp i.algebraMap, commutes' := fun _ ↦ rfl }
     have P {σ} [Finite σ] {r s : σ → _} (h : ∀ i, κ (r i) = κ (s i)) := (IsLocalizedModule.pi
-      m.primeCompl fun _ ↦ Algebra.linearMap ..).3 (funext (Subtype.ext <| h ·))
+      m.primeCompl fun _ ↦ Algebra.linearMap ..).exists_of_eq (funext (Subtype.ext <| h ·))
   · obtain ⟨⟨w⟩, hw⟩ := x
     obtain ⟨⟨_, π, surj, s, hs⟩, φ, E⟩ := RingHom.FinitePresentation.of_finiteType.1 i₁.finiteType,
       exists_algHom_comp_eq_of_integral f (κ.comp (aeval w)) i₁.to_isIntegral
       (comap_bot_le_of_injective _ i₂)
-    algebraize [f.1]
+    algebraize [f.toRingHom]
     rw [aeval_unique π] at *
     choose r H using fun i ↦ I.mem_range_of_isIntegralElem (.of_comp
       (congr(($E).IsIntegralElem _).mp ((i₁.to_isIntegral _).map _)))
-    obtain ⟨⟨g, n⟩, e⟩ := @P s _ _ 0 fun x ↦ ((hom_eval₂ ..).trans (eval₂Hom_congr congr($E.symm.1)
-      (funext H) rfl)).trans ((hom_eval₂ ..).symm.trans (congr(φ $(hs.le (subset_span x.2))).trans
+    obtain ⟨⟨g, n⟩, e⟩ := @P s _ _ 0 fun x ↦
+        ((hom_eval₂ ..).trans (eval₂Hom_congr congr($(E.symm).toRingHom)
+      (funext H) rfl)).trans ((hom_eval₂ ..).symm.trans
+      (congr(φ $(hs.le (subset_span x.property))).trans
       (by simp)))
     let q := aevalTower f (π ∘ X)
     have quotientSurj : Function.Surjective q := surj
@@ -1378,7 +1390,7 @@ lemma CutsOutLocus.IsNoetherNormalization.pullback_injective {p k ι F} [Field k
         simpa only [q_C, AlgHom.comp_apply, eval_C] using
           q.liftOfSurjective_apply quotientSurj (ψ.comp evaluation) (liftKernel ψ h) (C (X i))⟩
     have values {A : CommAlg k} (ψ : genericOver.obj c →ₐ[k] A) (h : IsUnit (ψ g)) (a : B) :
-        (H ψ h).1 a = ψ (evaluation (surjInv quotientSurj a)) := by
+        (H ψ h).val a = ψ (evaluation (surjInv quotientSurj a)) := by
       have value := q.liftOfSurjective_apply quotientSurj (ψ.comp evaluation) (liftKernel ψ h)
         (surjInv quotientSurj a)
       rw [surjInv_eq quotientSurj] at value
@@ -1387,11 +1399,11 @@ lemma CutsOutLocus.IsNoetherNormalization.pullback_injective {p k ι F} [Field k
     have unit : IsUnit (residue g) :=
       isUnit_iff_ne_zero.2 fun zero ↦ n (algebraMap_residueField_eq_zero.1 zero)
     let v := @H (.of k m.ResidueField) residue unit
-    have someCoordinate (σ : G) : ∃ i, v.1 (b σ i) ≠ 0 := by
-      refine ne_iff.1 fun zero : v.1 ∘ b σ = 0 ↦ ?_
+    have someCoordinate (σ : G) : ∃ i, v.val (b σ i) ≠ 0 := by
+      refine ne_iff.1 fun zero : v.val ∘ b σ = 0 ↦ ?_
       have valuesZero : ∀ j, residue (w j) = 0 := by
-        simpa [_root_.funext_iff, ← zero, N, v.2] using
-          evalForms_smul Λ (u := v.1 0) (v := 0)
+        simpa [_root_.funext_iff, ← zero, N, v.property] using
+          evalForms_smul Λ (u := v.val 0) (v := 0)
       have inIdeal : Set.range w ⊆ (m : Set _) := by
         rintro _ ⟨j, rfl⟩
         exact algebraMap_residueField_eq_zero.1 (valuesZero j)
@@ -1412,24 +1424,26 @@ lemma CutsOutLocus.IsNoetherNormalization.pullback_injective {p k ι F} [Field k
         (map_prod ψ coordinates Finset.univ))) ▸ source
     let rootUnit := isUnit_of_mul_isUnit_left product
     let v := H ψ rootUnit
-    have coordinateUnit (σ : G) : IsUnit (v.1 (b σ (i σ))) := by
+    have coordinateUnit (σ : G) : IsUnit (v.val (b σ (i σ))) := by
       have factor := Finset.dvd_prod_of_mem (fun τ ↦ ψ (coordinates τ)) (Finset.mem_univ σ)
       have factorUnit : IsUnit (ψ (coordinates σ)) :=
         isUnit_of_dvd_unit factor (IsUnit.mul_iff.1 product).2
       exact (values ψ rootUnit (b σ (i σ))).symm ▸ factorUnit
-    use ⟨(_, v), (fun σ ↦ S σ ((N σ).1.map v.1.1) (coordinateUnit σ)),
-      v.2.substr (unimodular.2 _ hw)⟩, congr(projSpace.mk $(v.2) _)
-  choose u e using projSpace.mk_eq_mk_iff_exists_unit.1 (x.2 0 1)
+    use ⟨(_, v), (fun σ ↦ S σ ((N σ).1.map v.val.hom') (coordinateUnit σ)),
+      v.property.substr (unimodular.map _ hw)⟩, congr(projSpace.mk $(v.property) _)
+  choose u e using projSpace.mk_eq_mk_iff_exists_unit.1 (x.property 0 1)
   have scaling : ((u.map κ.toMonoidHom : _) : _) •
-      (⇑(κ.comp (x.1 0).1.2.hom) ∘ f ∘ X) = ⇑(κ.comp (x.1 1).1.2.hom) ∘ f ∘ X := by
+      (⇑(κ.comp (x.val 0).val.2.hom) ∘ f ∘ X) = ⇑(κ.comp (x.val 1).val.2.hom) ∘ f ∘ X := by
     funext j
     simpa [u.smul_def, Units.smul_def, Function.comp_def] using
       congrArg κ (congrFun e j)
   choose τ q using M (κ.comp _) (κ.comp _) _ scaling
   obtain ⟨⟨g, n⟩, e⟩ := P fun l : G × ι ↦ congr($(q l.1) l.2).trans (map_mul ..).symm
   use g, n, fun _ f h ↦ ⟨.mulLeft τ, fun ρ ↦ congr(⟨⟨($(IsUnimodCoords.ext ((funext fun l ↦
-    h.mul_left_cancel (by simpa using! congr(genericOver.map f ($e (ρ, l))))).subst (((x.1 1).2.1
-    ρ).comp _)) (((x.1 0).2.1 _).map_unit_smul _ (u.map _))), $(((cech ..).map f x).2 ..)), _⟩, _⟩)⟩
+    h.mul_left_cancel (by
+        simpa using! congr(genericOver.map f ($e (ρ, l))))).subst (((x.val 1).property.1
+    ρ).comp _)) (((x.val 0).property.1 _).map_unit_smul _ (u.map _))),
+    $(((cech ..).map f x).property ..)), _⟩, _⟩)⟩
 
 end
 

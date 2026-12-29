@@ -72,7 +72,7 @@ attribute [local simp] realConv rep_apply_apply realPairWeil pairHomInf realWeil
 
 omit [WeilData E] in
 lemma integral_piTensor_eq_integratedRep {A} (hu : ∀ w, IsUnitaryRep A (π w) realInner) (k : _ →
-  _ → ℂ) (a : ∀ w, Continuous (k w)) (hk : ∀ w, Integrable fun g ↦ k w g * ‖g.1.1‖ ^ A) (v : _ →
+  _ → ℂ) (a : ∀ w, Continuous (k w)) (hk : ∀ w, Integrable fun g ↦ k w g * ‖g.val.val‖ ^ A) (v : _ →
   fockSpace η) {X} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X] (T : _ →L[ℂ] X) :
   let F (x : GInf E s) := T (piTensor fun w ↦ k w (x w) • π w (x w) (v w))
   Integrable F ∧ ∫ x, F x = T (piTensor fun w ↦
@@ -101,15 +101,17 @@ lemma isHalfEdge_of_oscillatorPair {T : _ → _} (hp : ∀ w, OscillatorPair (T 
     bumpProduct (α a), ?_⟩⟩) (isCuspKernel_typeKernel (l := -l) (hΦ · |>.hasLargeGap.neg))
   introv W hy
   obtain ⟨⟨L, hL⟩, ⟨_, _, hC⟩, B, ⟨⟩⟩ := Θ.exists_clm_lift (hy.mem_rapidFunctions h),
-    Θ.exists_norm_theta_mul_le (hy.mem_rapidFunctions h), (hΦ · |>.swap.hasLargeGap le_rfl), hy.1
+    Θ.exists_norm_theta_mul_le (hy.mem_rapidFunctions h), (hΦ · |>.swap.hasLargeGap le_rfl),
+        hy.toIsAutomorphic
   have M v g : _ = S.lift Θ (V.integrated (piTensor v) f) y g := (hL (V.integrated _ f) g).trans (by
-    erw [← (A v (_ ∘L V.integrated.flip f)).2, ← hy.3 h.1.2]
+    erw [← (A v (_ ∘L V.integrated.flip f)).2, ← hy.realConv_eq h.toIsIdempotentKernel.integrable]
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, ← W,
-      Prod.mk_one_one, ← hL, ↓Θ.lift_omega_left hy.1, Space.lift, Prod.inv_mk, inv_one,
+      Prod.mk_one_one, ← hL, ↓Θ.lift_omega_left hy.toIsAutomorphic, Space.lift, Prod.inv_mk,
+      inv_one,
       smul_eq_mul, ← integral_const_mul, realConv]
     rw [← integral_inv_eq_self, integral_integral_swap]
     · simp [-integral_const_mul, typeKernel, ((hΦ _).hasLargeGap
-        le_rfl).isIdempotentKernel_dsKernel.3, ← conj_dsKernel_neg (hΦ _).gap]
+        le_rfl).isIdempotentKernel_dsKernel.apply_inv, ← conj_dsKernel_neg (hΦ _).gap]
       ac_rfl
     · exact (((A v (V.integrated.flip f)).1.norm.comp_inv.const_mul _).comp_fst _).mono'
         (by fun_prop) (.of_forall fun ⟨x, a⟩ ↦ (hC _ (a * (x, 1)) g).trans' (by simp [← W])))
@@ -117,10 +119,10 @@ lemma isHalfEdge_of_oscillatorPair {T : _ → _} (hp : ∀ w, OscillatorPair (T 
     integral_piTensor_eq_integratedRep (hp · |>.column_rep.unitary_rep) k a b
     (fun w ↦ integratedRep (π w) (dsKernel (l w)) (Φ w)) (L g ∘L V.integrated.flip f)
   obtain ⟨R₀, Q⟩ := R (B · |>.integrable_norm_pow_smul_dsKernel), fun a ↦
-    R (k := fun w g ↦ (α a w).1.1 g⁻¹)
+    R (k := fun w g ↦ (α a w).val.val g⁻¹)
       (fun w ↦ by
         simpa only [smul_eq_mul] using
-          integrable_bump_inv_smul (fun g ↦ (↑‖g.1.1‖ : ℂ) ^ card ι)
+          integrable_bump_inv_smul (fun g ↦ (↑‖g.val.val‖ : ℂ) ^ card ι)
             (α a w) (by fun_prop))
   simp only [ContinuousMultilinearMap.map_smul_univ, ← hΩ, map_smul,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, ← W, Prod.mk_one_one,

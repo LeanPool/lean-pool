@@ -31,8 +31,8 @@ attribute [local simp] ite_mem adeleMap_idem_placesAbove adeleMap_gal_pow
 u, and μ∘Nm is trivial on the local units at u. -/
 def IsStepUnramifiedAt {F : Type} (L : Type) [Field F] [Field L] [NumberField F] [NumberField L]
     [Algebra F L] (μ : (𝔸f F)ˣ →* ℂˣ) (w : FinPlace F) :=
-  ∀ u : FinPlace L, u.below F = w → (∃ σ, σ ∉ u.1.inertia Gal(L/F)) ∧
-    ∀ x, v x.1 = 1 → μ (locIdele _ (localNorm F u x)) = 1
+  ∀ u : FinPlace L, u.below F = w → (∃ σ, σ ∉ u.asIdeal.inertia Gal(L/F)) ∧
+    ∀ x, v x.val = 1 → μ (locIdele _ (localNorm F u x)) = 1
 
 /-- The ring homomorphism between the integral finite adeles of E and of E' induced by an
 embedding f: E → E'. -/
@@ -44,16 +44,16 @@ noncomputable def intAdeleMap {F F' : Type} [Field F] [Field F'] [NumberField F]
   (adeleMap f ^ i) x := by induction i <;> tauto
 
 omit [CMType E] [CMType E'] in
-lemma notMem_inertia_of_comap_ne {u : FinPlace E'} (h : u.comap σ ≠ u) : σ ∉ u.1.inertia _ :=
-  fun a ↦ h (by ext x; simpa using! u.1.add_mem_iff_right (b := x) (a x))
+lemma notMem_inertia_of_comap_ne {u : FinPlace E'} (h : u.comap σ ≠ u) : σ ∉ u.asIdeal.inertia _ :=
+  fun a ↦ h (by ext x; simpa using! u.asIdeal.add_mem_iff_right (b := x) (a x))
 
 include hσ hμ
 
 lemma exists_isTameAtLevel_intAdeleMap : ∃ C ≠ 0, ∀ m : Ô E', intAdeleMap σ m = m →
-  (∀ u, C.cast ∈ u.1 → (∀ g, g ∈ u.1.inertia Gal(E'/E)) → reduceAt u m = 0) →
+  (∀ u, C.cast ∈ u.asIdeal → (∀ g, g ∈ u.asIdeal.inertia Gal(E'/E)) → reduceAt u m = 0) →
   IsTameAtLevel (intAdeleMap σ) (finrank E E') m := by
   obtain ⟨⟨e, _⟩, b, x, _⟩ := hμ.exists_trace_eq_one, bijective_pow_gal hσ,
-    not_forall.1 (hσ ∘ IsGaloisGroup.faithful (𝓞 E) (B := 𝓞 E').1)
+    not_forall.1 (hσ ∘ IsGaloisGroup.faithful (𝓞 E) (B := 𝓞 E').eq_of_smul_eq_smul)
   refine ⟨(span {σ • x - x}).absNorm, by simpa, fun m a h ↦ ⟨a, ⟨algebraMap _ _ e, 0, val_injective
     (by simp [b.sum_comp (· e), *, Finset.sum_range, ← map_sum, ← trace_eq_sum_automorphisms,
     -AlgEquiv.coe_pow])⟩, by ext; simp [↓adeleMap_pow_finrank_eq_one], finrank_pos,
@@ -71,15 +71,15 @@ lemma exists_isTameAtLevel_intAdeleMap : ∃ C ≠ 0, ∀ m : Ô E', intAdeleMap
 
 omit hσ [CMType E'] in
 private lemma normKer_near_level (A : Set (FinPlace E'))
-    (normTrivial : ∀ {u}, u ∈ A → ∀ x, v x.1 = 1 →
+    (normTrivial : ∀ {u}, u ∈ A → ∀ x, v x.val = 1 →
       μ (locIdele _ (localNorm E u x)) = 1) :
     ∀ᶠ x in nhds (0 : 𝔸f E'), ∀ p ∈ (Ô E' : Set (𝔸f E')) ×ˢ
       (((idelesUnitOff (K := E') ∅).carrier : Set (𝔸f E')ˣ) \ (normKer E' μ).carrier),
-      p.2.1 - (x + idem A * (1 - x)) * p.1 ∈ ({1} : Set (𝔸f E'))ᶜ := by
+      p.2.val - (x + idem A * (1 - x)) * p.1 ∈ ({1} : Set (𝔸f E'))ᶜ := by
   let F x := x + idem A * (1 - x)
   refine IsCompact.eventually_forall_mem
     (isCompact_Ô.prod (isCompact_idelesUnitOff_empty.diff hμ.isClopen_normKer.2))
-    (fun x p ↦ p.2.1 - F x * p.1) {1}ᶜ ?_
+    (fun x p ↦ p.2.val - F x * p.1) {1}ᶜ ?_
   intro z hz
   obtain ⟨_, a, b⟩ := hz
   refine isOpen_ne.mem_nhds fun e ↦ b (mem_of_locIdele_mem hμ.isClopen_normKer.1 fun u ↦ ?_)
@@ -93,11 +93,11 @@ private lemma compactLevel_near_level {H : Subgroup (Gf E n)} (hH : H.IsOpen)
     (A : Set (FinPlace E')) (hA : ∀ u : FinPlace E', u.below E ∈ S₀ → u ∉ A) :
     ∀ᶠ x in nhds (0 : 𝔸f E'), ∀ p ∈ (Ô E' : Set (𝔸f E')).matrix ×ˢ
       ((Kf E n : Set (Gf E n)) \ (H : Set (Gf E n))),
-      p.2.1.1.map (finAdeleIncl E E') - (x + idem A * (1 - x)) • p.1 ∈
+      p.2.val.val.map (finAdeleIncl E E') - (x + idem A * (1 - x)) • p.1 ∈
         ({1} : Set (Matrix n n (𝔸f E')))ᶜ := by
   let F x := x + idem A * (1 - x)
   refine IsCompact.eventually_forall_mem (isCompact_Ô.matrix.prod (isCompact_Kf.diff hH))
-    (fun x p ↦ p.2.1.1.map (finAdeleIncl E E') - F x • p.1) {1}ᶜ ?_
+    (fun x p ↦ p.2.val.val.map (finAdeleIncl E E') - F x • p.1) {1}ᶜ ?_
   intro z hz
   obtain ⟨_, a, b⟩ := hz
   refine isOpen_ne.mem_nhds fun e ↦ b (hS ⟨a, Gf.mem_trivialOn.2 ?_⟩)
@@ -142,12 +142,12 @@ lemma exists_baseChange_level {H} (hH : H.IsOpen) : ∃ K, (∀ u, K u ≤ Kw n 
     exact by_contra (U.2 (k • _, g) ⟨fun _ _ ↦ mem_Ô.2 (h.2 · ..), h.1, ·⟩
       (by erw [smul_smul, hk, one_smul, sub_sub_self]; rfl)), fun w b c u hu ↦ by
     ext; simp +contextual [↓hK, k, F, mem_intGL, sub_mem, show u ∈ A by grind [placesAbove]]⟩
-  have hL' g : g ∈ L ↔ ∀ a b, idem (placesAbove _ S) * k * (g.1.1 - 1) a b ∈ Ô _ := by
+  have hL' g : g ∈ L ↔ ∀ a b, idem (placesAbove _ S) * k * (g.val.val - 1) a b ∈ Ô _ := by
     simp only [*, mem_localLevel, mul_assoc, idem_mul_mem_Ô, finAdele_mul_apply,
       ← atPlace_sub_one_apply, forall_and, mem_intGL]
     rw [and_iff_right_of_imp fun H ↦ ?_]
     · tauto
-    · have a := (mul_mem (mem_Ô.1 m.2 _) <| H · · · ·)
+    · have a := (mul_mem (mem_Ô.1 m.property _) <| H · · · ·)
       simp only [id_eq, Matrix.sub_apply, Matrix.one_apply, sub_eq_add_neg, ← mul_assoc, ←
         finAdele_mul_apply, hk, finAdele_one_apply, one_mul, neg_mem_iff, ite_mem, one_mem,
         implies_true, zero_mem, and_self, add_mem_cancel_right] at a
@@ -163,7 +163,7 @@ lemma exists_baseChange_level {H} (hH : H.IsOpen) : ∃ K, (∀ u, K u ≤ Kw n 
     simp [*])) ?_ (hL' · |>.trans ⟨fun h ↦ ⟨(⟨_, h · ·⟩), rfl⟩, (congrFun₂ ·.choose_spec · ·
     |>.subst (prop _))⟩) fun y z _ ↦ by_contra (U.1 (_, _) ⟨y.2, by simp [coe_idelesUnitOff_empty,
       mul_mem, add_mem, Submonoid.mem_units_iff], ·⟩ (add_sub_cancel_right ..))⟩
-  · simp +zetaDelta [hL', ↓← adeleMap_mem_Ohat σ.toRingHom (x := _ * (g.1.1 - 1) _ _)]
+  · simp +zetaDelta [hL', ↓← adeleMap_mem_Ohat σ.toRingHom (x := _ * (g.val.val - 1) _ _)]
     rfl
   all_goals simp +zetaDelta [a, intAdeleMap, ← coe_inj, star_idem, preimage,
     adeleMap_star, mem_range_finAdeleIncl_iff.1, ← mul_assoc]

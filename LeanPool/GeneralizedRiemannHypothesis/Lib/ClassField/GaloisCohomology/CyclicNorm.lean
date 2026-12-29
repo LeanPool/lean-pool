@@ -43,7 +43,7 @@ lemma cokerKerIndex_local_units {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ
   [Algebra L Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} (h : IsLocalGalois Γ L A) (l : ℕ)
   [NeZero l] {Y} [AddCommGroup Y] (y : Y ≃+ Additive Lˣ) : cokerKerIndex (l : End ℤ Y) ≠ 0 ∧
   cokerKerIndex (l : End ℤ Y) = l * Nat.card (_ ⧸ Ideal.span {(l : valRingBelow L A)}) := by
-  obtain ⟨⟨π, hπ⟩, ⟨⟩⟩ := h.5.exists_irreducible, _root_.id h, (algebraMap L Ω).charZero
+  obtain ⟨⟨π, hπ⟩, ⟨⟩⟩ := h.dvr.exists_irreducible, _root_.id h, (algebraMap L Ω).charZero
   have F (x : valRingBelow L A) (hx : x ≠ 0) :
       Finite (valRingBelow L A ⧸ Ideal.span {x}) := by
     obtain ⟨n, hn⟩ := exists_maximalIdeal_pow_eq_of_principal (valRingBelow L A)
@@ -53,40 +53,48 @@ lemma cokerKerIndex_local_units {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ
     (isUniformiser_iff_irreducible.2 ⟨_, hπ⟩).val_lt_one, hπ.ne_zero
   let w := Units.mk0 (valuationVia L A (l * π)) (by simpa)
   obtain ⟨k⟩ := (by simpa [w] : w < A l), F l (by simp), F _ c
-  let r := (Units.map (Ideal.Quotient.mk (Ideal.span {l * π})).1).toAdditive.toIntLinearMap
+  let r := (Units.map (Ideal.Quotient.mk (Ideal.span {l *
+      π})).toMonoidHom).toAdditive.toIntLinearMap
   choose d hd using fun a : r.ker ↦
-    (mk_span_eq_iff_dvd_sub.1 congr($(a.2).1)).imp fun _ ↦ eq_add_of_sub_eq'
+    (mk_span_eq_iff_dvd_sub.1 congr($(a.property).val)).imp fun _ ↦ eq_add_of_sub_eq'
   let j x : r.ker := ⟨.ofMul (isUnit_of_mem_nonunits_one_sub_self (1 + l * π * x) (by
-    simp [hπ.1])).unit, by ext; simp [r]⟩
+    simp [hπ.not_isUnit])).unit, by ext; simp [r]⟩
   rw [cokerKerIndex_natCast_eq_of_ne_zero (y.trans (.symm (.ofBijective ((Units.map (algebraMap _
-    L).1).toAdditive.coprod (zmultiplesHom _ (.ofMul (.mk0 π (by simpa))))) ⟨.of_ker _ fun ⟨u,
-    n⟩ e ↦ by simp_all [Units.ext_iff, (by simpa [← (valRingBelow L A).valuation_eq_one_iff, hπ.1,
-    zpow_eq_one_iff_right₀] using congr(valRingBelow L A ($e).toMul.1) : n = 0)], fun a ↦
-    have ⟨n, u, _⟩ := h.5.exists_units_eq_smul_zpow_of_irreducible hπ a.toMul.ne_zero
-    ⟨(u, n), by aesop⟩⟩))).toIntLinearEquiv.1 (by simp), cokerKerIndex_mul_of_exact _ _
+    L).toMonoidHom).toAdditive.coprod (zmultiplesHom _ (.ofMul (.mk0 π (by simpa)))))
+    ⟨.of_ker _ fun ⟨u,
+    n⟩ e ↦ by simp_all [Units.ext_iff, (by
+    simpa [← (valRingBelow L A).valuation_eq_one_iff, hπ.not_isUnit,
+    zpow_eq_one_iff_right₀] using congr(valRingBelow L A ($e).toMul.val) : n = 0)], fun a ↦
+    have ⟨n, u, _⟩ := h.dvr.exists_units_eq_smul_zpow_of_irreducible hπ a.toMul.ne_zero
+    ⟨(u, n), by aesop⟩⟩))).toIntLinearEquiv.toLinearMap (by simp), cokerKerIndex_mul_of_exact _ _
     inr_injective .inr_fst fst_surjective cokerKerIndex_eq_pow_finrank.1,
     cokerKerIndex_eq_pow_finrank.2, ← cokerKerIndex_natCast_eq_of_ne_zero r.ker.subtype
     (by simpa using! r.toAddMonoidHom.ker.index_ne_zero_of_finite), cokerKerIndex, ker_eq_bot'.2
     fun (a : r.ker) e ↦ by ext; exact (algebraMap ..).injective (eq_of_pow_eq_one_of_val_sub_lt (by
-    simpa [← map_pow] using congr($e.1.toMul.1.1)) (by simp) (k.trans_le' (by simpa [hd, w] using
-    (mul_le_of_le_one_right' (d a).2)))), Nat.card_congr (Function.Exact.linearEquivOfSurjective
+    simpa [← map_pow] using congr($(e).val.toMul.val.val)) (by simp) (k.trans_le' (by
+        simpa [hd, w] using
+    (mul_le_of_le_one_right' (d a).property)))),
+    Nat.card_congr (Function.Exact.linearEquivOfSurjective
     (g := (AddMonoidHom.mk' (Ideal.Quotient.mk (Ideal.span {↑l}) ∘ d)
     fun a b ↦ mk_span_eq_iff_dvd_sub.2 ⟨d a * d b * π, mul_left_cancel₀ c (by
     grind -linarith [show _ * _ = _ from hd (a + b)])⟩).toIntLinearMap) (.of_comp_of_mem_range (by
     ext; simpa using mul_eq_zero_of_left (mk_singleton_self _) _) fun a e ↦ ?_) (Quot.ind fun x ↦
     ⟨_, congrArg _ (by simpa [j, c] using (hd (j x)).symm)⟩)).toEquiv]
   · simp
-  have root : ∃ z, algebraMap L Ω a.1.toMul.1 = z ^ l ∧ A (z - 1) ≤ w := by
+  have root : ∃ z, algebraMap L Ω a.val.toMul.val = z ^ l ∧ A (z - 1) ≤ w := by
     by_contra! N
     have := by simpa [hd] using N 1
     apply (dvd_iff_valuationVia_le.1 ((eq_zero_iff_dvd ..).1 e)).not_gt
-    simpa [w, derivative_pow, field, *] using ((h.2.1 (C (algebraMap L Ω a.1.toMul.1) -
+    simpa [w, derivative_pow, field,
+        *] using ((h.toIsAlgClosed.splits (C (algebraMap L Ω a.val.toMul.val) -
       X ^ l)).eval_derivative_div_eval_of_ne_zero (x := 1) (by simp [*]) ▸
       (A.valuation.ltAddSubgroup w⁻¹).multiset_sum_mem _ (by simp_all [inv_strictAnti₀,
       ↓Multiset.forall_mem_map_iff, map_sub_swap]) :)
   obtain ⟨z, E, s⟩ := root
-  obtain ⟨x, rfl⟩ := h.1.1.3.1 z fun g ↦ eq_of_div_eq_one (eq_of_pow_eq_one_of_val_sub_lt (by
-    simp [div_pow, ← smul_pow', ← E]) (by simp) (((map_sub_le _ (decompGroup.val_smul (h.4 g) _ ▸ s)
+  obtain ⟨x, rfl⟩ := h.toIsProGalois.toIsGaloisGroup.isInvariant.isInvariant z fun g ↦
+      eq_of_div_eq_one (eq_of_pow_eq_one_of_val_sub_lt (by
+    simp [div_pow, ← smul_pow', ← E]) (by
+        simp) (((map_sub_le _ (decompGroup.val_smul (h.mem_decompGroup g) _ ▸ s)
     s).trans_lt k).trans_eq' (by simp [map_eq_of_sub_lt _ (s.trans_lt (k.trans_le (by simp))),
     ← A.valuation.zero_iff, smul_sub])))
   use j ⟨(x - 1) / (l * π), by simp_all [w, field]⟩
@@ -108,8 +116,9 @@ lemma tate_index_formula_norm {K L} [Field K] [Field L] [Algebra K L] [FiniteDim
       (MonoidHom.subgroupComap ..).toAdditive.toIntLinearMap (σ g) iV
       (by simp [← card_aut_eq_finrank, ← map_pow]) (.restrictPreimage _ (Units.map_injective
       (by aesop_cat))) (fun y ↦ sub_eq_zero.trans ⟨fun a ↦
-      (Set.range_restrictPreimage ..).ge (((ofBase_bijective _).2 ⟨y.1, fun k ↦
-      Units.ext (smul_eq_self_of_mem_zpowers (hg k) congr($a.1.1))⟩).imp fun _ ↦ Subtype.ext_iff.1),
+      (Set.range_restrictPreimage ..).ge (((ofBase_bijective _).2 ⟨y.val, fun k ↦
+      Units.ext (smul_eq_self_of_mem_zpowers (hg k) congr($(a).val.val))⟩).imp fun _ ↦
+          Subtype.ext_iff.1),
       (·.choose_spec ▸ by ext; apply g.commutes)⟩) (.of_comp_of_mem_range (by
         ext y
         simp only [AddMonoidHom.coe_toIntLinearMap, MonoidHom.coe_toAdditive, Function.comp_apply,
@@ -117,13 +126,14 @@ lemma tate_index_formula_norm {K L} [Field K] [Field L] [Algebra K L] [FiniteDim
           MonoidHom.domRestrict_apply, SubgroupClass.coe_div, _root_.map_div, toMul_ofMul,
           Units.val_div_eq_div_val, Units.coe_map, Pi.zero_apply, toMul_zero, OneMemClass.coe_one,
           Units.val_one]
-        change Algebra.norm K (g y.toMul.1.val) / Algebra.norm K y.toMul.1.val = 1
+        change Algebra.norm K (g y.toMul.val.val) / Algebra.norm K y.toMul.val.val = 1
         rw [norm_eq_of_algEquiv g]
-        exact div_self (Units.map (Algebra.norm K) y.toMul.1).ne_zero) fun y hy ↦
-      (exists_div_of_norm_eq_one hg (x := y.1) congr($hy.1)).rec fun z
+        exact div_self (Units.map (Algebra.norm K) y.toMul.val).ne_zero) fun y hy ↦
+      (exists_div_of_norm_eq_one hg (x := y.val) congr($(hy).val)).rec fun z
       e ↦ ⟨.ofMul ⟨_, (h z (hg · |> mem_powers_iff_mem_zpowers.2 |>.rec fun n E ↦
       E ▸ n.rec (by simp) fun _ I ↦ Eq.subst (by ext; simp [← e, pow_succ', field]) (div_mem (hU g _
-      I) y.2))).choose_spec⟩, by ext; erw [← e, Units.val_mul, Units.coe_smul, Units.val_mul]; simp
+      I) y.property))).choose_spec⟩, by
+      ext; erw [← e, Units.val_mul, Units.coe_smul, Units.val_mul]; simp
       [field]⟩) (by ext; apply Algebra.norm_algebraMap)
   simp only [MonoidHom.domRestrict_range, Subgroup.map_le_iff_le_comap]
   intro y hy
@@ -158,7 +168,7 @@ quotient. -/
 lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (∀ x,
     (unitsModule Γ).resH2 U x = 0 ↔ ∃ w : Kˣ, x = cyclicClass _ χ (ofBase Γ Ω (.ofMul w))) ∧ ∀ w :
     (unitsModule Γ).H0, cyclicClass _ χ w = 0 ↔ ∃ y, corestrictH0 U y =
-    w.1 := by intro U; refine have := U.1.quotient_finite_of_isOpen U.2
+    w.val := by intro U; refine have := U.toSubgroup.quotient_finite_of_isOpen U.isOpen'
   let f q := (kerLift (toHom χ) q).toAdd
   (Finite.exists_max (QZ.fracRep ∘ f)).elim fun γ hγ ↦ let c p q := QZ.carry (f p) (f q)
     have E q : c q γ = 1 - ite (q = 1) 1 0 :=
@@ -166,7 +176,7 @@ lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (
       [mul_eq_right, QZ.fracRep, Equiv.injective, kerLift_injective, toAdd_mul, hγ (q * γ)]))
     let M := unitsModule Γ; let D := funLeft ℤ M (· * γ) - 1
       have H f := (hilbert90_unitsRep (M.shapiroZ1 U f)).elim (shapiro_H1 U f)
-      have j g : χ.1 g = f g ∧ ∀ q, g • q = mk' U g * q := by tauto
+      have j g : χ.val g = f g ∧ ∀ q, g • q = mk' U g * q := by tauto
       have k p q r (m : M) : c p (q * r) • m = (c p q - (c q r - c (p * q) r)) • m := ?_
       have S := (mulRight_bijective γ).sum_comp
       ⟨Quot.ind fun x ↦
@@ -200,7 +210,7 @@ lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (
 
 variable [IsScalarTower K L Ω] [IsAlgClosed Ω] [Module.Finite K L] [Algebra.IsSeparable K L]
 
-lemma corestrictH0_ofBase_eq_norm U [J : IsProGalois U.1 L Ω] (y : Lˣ) :
+lemma corestrictH0_ofBase_eq_norm U [J : IsProGalois U.toSubgroup L Ω] (y : Lˣ) :
     (unitsModule Γ).corestrictH0 U (ofBase _ Ω (.ofMul y)) =
   ofBase Γ Ω (.ofMul (y.map (Algebra.norm K))) := DiscreteUnits.ext (by
   simp only [corestrictH0, DiscreteModule.sum, Representation.IntertwiningMap.coe_mk,

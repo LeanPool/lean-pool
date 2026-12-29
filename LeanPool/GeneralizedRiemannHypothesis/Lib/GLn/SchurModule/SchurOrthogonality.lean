@@ -44,7 +44,8 @@ noncomputable abbrev ofAlgForm s :=
 lemma Space.IsStd.eq_stdSpace V [IsStd V] : V = stdSpace E n := ext point_eq_one
 
 @[elab_as_elim, induction_eliminator] lemma Space.IsStd.std_induction {p : ∀ _ V, V.IsStd →
-    Prop} (h : p 1 (stdSpace E n) ⟨rfl, rfl⟩) {s V} i : p s V i := by cases i.1; simpa [eq_stdSpace]
+    Prop} (h : p 1 (stdSpace E n) ⟨rfl, rfl⟩) {s V} i : p s V i := by
+    cases i.signs_eq_one; simpa [eq_stdSpace]
 
 open MeasureTheory Matrix ComplexConjugate Finset Fintype Fin Norms.Operator PolyRep
 variable {Φ n : Type} [Fintype Φ] [Fintype n] {κ : Φ → _} {e : _} {l : _ → n → _} {s : n → _}
@@ -136,7 +137,8 @@ lemma schur_orthogonality e (f : _ →ₗ[ℂ] ℂ) a b c : ∫ x, f (conjWeylRe
         Function.comp_def, Function.eval, GeneralLinearGroup.val_map_apply, smul_mul,
         Matrix.mul_smul]
       fun_prop)
-  obtain ⟨_, _, z, ⟨⟩⟩ := hL (traceLinearMap ..), hL (f ∘ₗ toLin'.1.flip b), scalar_of_commute_schur
+  obtain ⟨_, _, z, ⟨⟩⟩ := hL (traceLinearMap ..), hL (f ∘ₗ toLin'.toLinearMap.flip b),
+      scalar_of_commute_schur
     fun g h ↦ by simpa [smul_left_cancel_iff] using! hB fun τ ↦ U.of (by simp) (.map _ conj) (by
     simpa using! congr($(h τ)ᵀᴴ))
   simp_all [trace_mul_cycle (weylRep κ e _), ← map_mul, ← trace_mulVecLin_eq,

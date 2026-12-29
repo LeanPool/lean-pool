@@ -31,7 +31,7 @@ variable {p k} [Field k] [EmbeddedInQpBar p k]
 k-algebras, sending [v] to the coordinate of v, a unit. -/
 noncomputable def Gm.ofCoord : freeAb (@unimodular k _ 1).toFunctor ⟶ forget₂ .. ⋙ Gm :=
   desc (fun _ v ↦ ⟨(by
-  simpa [unimodular, Set.range_unique] using v.2 : IsUnit (v.1.1 0)).unit⟩)
+  simpa [unimodular, Set.range_unique] using v.property : IsUnit (v.val.down 0)).unit⟩)
     fun _ _ _ _ ↦ Gm.ext.2 rfl
 
 /-- The morphism t ↦ 1 − μt from the additive group of T = R[1/p] to the units of B =
@@ -81,7 +81,7 @@ private lemma pull_symbol_form_comp_contraction
     (ω : HodgeTest.sqZeroExt ⋙ freeAb.obj (unimodular (k := k) (d := 1)).toFunctor ⟶ hodgeCoeff)
     (hω : ∀ (c : HodgeTest k)
         (v : (unimodular (k := k) (d := 1)).toFunctor.obj (HodgeTest.sqZeroExt.obj c)),
-      ∃ w : c.Index → c.baseAlg, (v.1.1 0).fst • w = (v.1.1 0).snd ∧
+      ∃ w : c.Index → c.baseAlg, (v.val.down 0).fst • w = (v.val.down 0).snd ∧
         ω.app c (.of v) = ⟨ExteriorAlgebra.ι c.baseAlg w⟩) :
     comp
       ((Comparison.restrict HodgeTatePair.toHodgeTest hodgeCoeff).pull
@@ -157,7 +157,7 @@ private lemma pull_symbol_form_comp_contraction
       erw [freeAb.desc_of]
       exact IsUnit.unit_spec _
     erw [mul_one_sub, ← mulMu_proj_mul, proj.naturality_apply, unitValue,
-      (v 0).2, ← scaling, map_smulₛₗ]
+      (v 0).property, ← scaling, map_smulₛₗ]
     have contracted : ExteriorAlgebra.algebraMapInv (contraction f.2 (ExteriorAlgebra.ι _ w)) =
         (f.2 w).1 := by
       have h := contraction_iota_mul f.2 w 1
@@ -168,8 +168,8 @@ private lemma pull_symbol_form_comp_contraction
     let coordinate : X.PairRing :=
       (Additive.toMul
         ((Gm.ofCoord (k := k)).app (HodgeTatePair.pairAlg.obj X) (.of ⟨⟨v⟩, hv⟩)).down).val
-    change thickeningOver.map f.fst coordinate.1.1 = thickeningOver.map f.fst (v 0).1.1
-    exact congrArg (fun u : X.PairRing ↦ thickeningOver.map f.fst u.1.1) unitValue
+    change thickeningOver.map f.fst coordinate.val.1 = thickeningOver.map f.fst (v 0).val.1
+    exact congrArg (fun u : X.PairRing ↦ thickeningOver.map f.fst u.val.1) unitValue
 
 private lemma origin_comp_oneSub_eq_zero (χ : Multiplicative ℚ →* OFlat) :
     origin ⟨true⟩ (pointFunctor PadicTest) ≫
@@ -188,8 +188,8 @@ private lemma origin_comp_oneSub_eq_zero (χ : Multiplicative ℚ →* OFlat) :
   rw [target]
   erw [freeAb.desc_of]
   change FreeAddCommGroup.of q - FreeAddCommGroup.of
-    ⟨q.1, ⟨charTwist χ (coeHom : ℚ≥0 →+ ℚ) ≫ q.2.1⟩⟩ = 0
-  have twisted : charTwist χ (coeHom : ℚ≥0 →+ ℚ) ≫ q.2.1 = q.2.1 :=
+    ⟨q.1, ⟨charTwist χ (coeHom : ℚ≥0 →+ ℚ) ≫ q.2.down⟩⟩ = 0
+  have twisted : charTwist χ (coeHom : ℚ≥0 →+ ℚ) ≫ q.2.down = q.2.down :=
     charTwist_comp_evalZero χ (coeHom : ℚ≥0 →+ ℚ)
   rw [twisted]
   exact sub_self _
@@ -198,7 +198,7 @@ private lemma oneSub_comp_eq_zero_of_fixed {B : ULift.{1} Bool → CommAlg OFlat
     (Δ : ∀ i, B i ⟶ B i) {C : AbFunctor PadicTest}
     (F : freeAb (tiltPointsSum B) ⟶ C)
     (fixed : ∀ c (t : (tiltPointsSum B).obj c),
-      F.app c (.of ⟨t.1, ⟨Δ t.1 ≫ t.2.1⟩⟩) = F.app c (.of t)) :
+      F.app c (.of ⟨t.1, ⟨Δ t.1 ≫ t.2.down⟩⟩) = F.app c (.of t)) :
     oneSub Δ ≫ F = 0 := by
   apply freeAb.hom_ext
   intro c t
@@ -253,14 +253,14 @@ seal genericAlg thickeningOver
 
 private noncomputable def lineDiscCoordinates : tilt ⋙ reprBy (monoidAlg ℚ≥0) ⟶
     thickeningOver (p := p) ⋙ affineSpace k 1 :=
-    ⟨(↾fun t ↦ ⟨fun _ ↦ teichmullerLift · (t.1.hom (.single 1 1))⟩),
+    ⟨(↾fun t ↦ ⟨fun _ ↦ teichmullerLift · (t.down.hom (.single 1 1))⟩),
     by intros; ext; with_unfolding_all exact congr(⟨fun _ ↦ .mk _ $(.symm ((IsLocalization.map_eq
     (powers_le_comap_powers ..) _).trans (congrArg _ (map_teichmuller ..))))⟩)⟩
 
 private lemma lineDiscCoordinates_invariant (c : PadicTest) (i : Bool)
     (t : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c) :
     let b := lineDiscCoordinates (p := p) (k := k) ≫ whiskerRight proj _
-    b c ⟨charTwist epsPow (cond i coeHom (-coeHom)) ≫ t.1⟩ = b c t := by
+    b c ⟨charTwist epsPow (cond i coeHom (-coeHom)) ≫ t.down⟩ = b c t := by
     intro b
     let θ : Multiplicative ℚ →* genericOver.obj c :=
       (proj (k := k) c).hom.toRingHom.toMonoidHom.comp
@@ -269,9 +269,9 @@ private lemma lineDiscCoordinates_invariant (c : PadicTest) (i : Bool)
     have kernel : sign ∈ θ.ker := by
       cases i <;> simp [θ, sign, teichmullerLift_epsTilt, proj_mulMu]
     change ULift.up (fun _ : Fin 1 ↦ proj c (teichmullerLift c
-      (((charTwist epsPow (cond i (coeHom : ℚ≥0 →+ ℚ) (-coeHom)) ≫ t.1).hom)
+      (((charTwist epsPow (cond i (coeHom : ℚ≥0 →+ ℚ) (-coeHom)) ≫ t.down).hom)
         (.single 1 1)))) =
-        ULift.up (fun _ : Fin 1 ↦ proj c (teichmullerLift c (t.1.hom (.single 1 1))))
+        ULift.up (fun _ : Fin 1 ↦ proj c (teichmullerLift c (t.down.hom (.single 1 1))))
     apply congrArg ULift.up
     funext j
     simp only [charTwist, RingHom.toMonoidHom_eq_coe, yoneda_obj_obj, CommAlgCat.hom_comp,
@@ -280,13 +280,13 @@ private lemma lineDiscCoordinates_invariant (c : PadicTest) (i : Bool)
       MonoidHom.mul_apply, MonoidHom.coe_comp, MonoidHom.coe_ofClass,
       AddMonoidHom.coe_toMultiplicative, toAdd_ofAdd, AddMonoidAlgebra.of_apply, one_smul, map_mul,
       AlgHom.commutes]
-    change θ sign * proj c (teichmullerLift c (t.1.hom (.single 1 1))) =
-      proj c (teichmullerLift c (t.1.hom (.single 1 1)))
+    change θ sign * proj c (teichmullerLift c (t.down.hom (.single 1 1))) =
+      proj c (teichmullerLift c (t.down.hom (.single 1 1)))
     rw [θ.mem_ker.mp kernel, one_mul]
 
 private lemma lineDiscCoordinates_inverse (c : PadicTest) (t : monoidAlg ℚ ⟶ tilt.obj c) :
     let A := lineDiscCoordinates (p := p) (k := k)
-    (A c ⟨discToTorus coeHom ≫ t⟩).1 0 * (A c ⟨discToTorus (-coeHom) ≫ t⟩).1 0 = 1 := by
+    (A c ⟨discToTorus coeHom ≫ t⟩).down 0 * (A c ⟨discToTorus (-coeHom) ≫ t⟩).down 0 = 1 := by
     intro A
     change teichmullerLift c (((discToTorus coeHom ≫ t).hom) (.single 1 1)) *
       teichmullerLift c (((discToTorus (-coeHom) ≫ t).hom) (.single 1 1)) = 1
@@ -344,7 +344,7 @@ private noncomputable def lineDiscProjectiveMap :
     twoDiscs (p := p) ⟶ genericOver ⋙ projSpace k 1 :=
   let b := lineDiscCoordinates (p := p) (k := k) ≫ whiskerRight proj _
   sigma.desc fun i ↦ b ≫ whiskerLeft _
-    (lineStandardChartMap ≫ pointMap (projSpace.stdChart k 1 (i.1.rec 1 0)).point)
+    (lineStandardChartMap ≫ pointMap (projSpace.stdChart k 1 (i.down.rec 1 0)).point)
 
 private lemma lineGluing_false (c : PadicTest) (t : (tilt ⋙ reprBy (pointOrTorus ⟨false⟩)).obj c) :
       gluing.app c (.of ⟨⟨false⟩, t⟩) =
@@ -354,8 +354,8 @@ private lemma lineGluing_false (c : PadicTest) (t : (tilt ⋙ reprBy (pointOrTor
       (⟨⟨false⟩, ⟨x⟩⟩ : twoDiscs.obj c)) (evalZero_comp _))
 private lemma lineGluing_true (c : PadicTest) (t : (tilt ⋙ reprBy (monoidAlg ℚ)).obj c) :
       gluing.app c (.of ⟨⟨true⟩, t⟩) =
-        .of (⟨⟨false⟩, ⟨discToTorus (-coeHom) ≫ t.1⟩⟩ : twoDiscs.obj c) -
-        .of (⟨⟨true⟩, ⟨discToTorus coeHom ≫ t.1⟩⟩ : twoDiscs.obj c) := freeAb.desc_of ..
+        .of (⟨⟨false⟩, ⟨discToTorus (-coeHom) ≫ t.down⟩⟩ : twoDiscs.obj c) -
+        .of (⟨⟨true⟩, ⟨discToTorus coeHom ≫ t.down⟩⟩ : twoDiscs.obj c) := freeAb.desc_of ..
 
 private noncomputable def lineDiscLiftMap :
     freeAb (twoDiscs (p := p)) ⟶ genericOver ⋙ freeAb.obj (projSpace k 1) :=
@@ -422,9 +422,9 @@ private lemma lineDiscLift_gluing : gluing ≫ lineDiscLiftMap (p := p) (k := k)
 private noncomputable def lineDiscCoordinate (c : PadicTest)
     (t : (tilt ⋙ reprBy (monoidAlg ℚ)).obj c) :
     (unimodular (k := k) (d := 1)).toFunctor.obj (thickeningOver.obj c) :=
-  ⟨lineDiscCoordinates c ⟨discToTorus coeHom ≫ t.1⟩,
+  ⟨lineDiscCoordinates c ⟨discToTorus coeHom ≫ t.down⟩,
     projSpace.span_eq_top_of_isUnit 0
-      (.of_mul_eq_one _ (lineDiscCoordinates_inverse c t.1))⟩
+      (.of_mul_eq_one _ (lineDiscCoordinates_inverse c t.down))⟩
 
 private lemma lineDiscToda_thirdSquare
     (W : freeAb (tiltPointsSum pointOrTorus) ⟶ thickeningOver ⋙ freeAb unimodular.toFunctor)
@@ -473,8 +473,8 @@ private lemma lineDiscToda_thirdSquare
     change -(Gm.ofCoord.app (thickeningOver.obj c)) (W.app c (.of ⟨⟨true⟩, t⟩)) -
         -(Gm.ofCoord.app (thickeningOver.obj c)) (W.app c (.of ⟨⟨true⟩, twisted⟩)) = _
     erw [Wtrue c t, Wtrue c twisted, neg_sub_neg]
-    let u : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus coeHom ≫ t.1⟩
-    let v : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus (-coeHom) ≫ t.1⟩
+    let u : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus coeHom ≫ t.down⟩
+    let v : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus (-coeHom) ≫ t.down⟩
     have rightFalse : right.app c (.of (⟨⟨false⟩, v⟩ : twoDiscs.obj c)) = 0 := by
       change ε.app c ((projFirst (B := fun _ ↦ monoidAlg ℚ≥0)).app c
         (.of ⟨⟨false⟩, v⟩)) = _
@@ -649,8 +649,8 @@ private lemma lineDiscToda_firstSquare :
       (((freeAb unimodular.toFunctor).map (proj.app c)) (-W.app c (.of ⟨⟨true⟩, t⟩))) =
       V.app c (gluing.app c (.of ⟨⟨true⟩, t⟩))
     erw [Wtrue c t, glueTrue c t, _root_.map_sub]
-    let u : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus coeHom ≫ t.1⟩
-    let v : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus (-coeHom) ≫ t.1⟩
+    let u : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus coeHom ≫ t.down⟩
+    let v : (tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c := ⟨discToTorus (-coeHom) ≫ t.down⟩
     erw [projFirst_map_generator (B := fun _ ↦ monoidAlg ℚ≥0) b c ⟨⟨false⟩, v⟩,
       projFirst_map_generator (B := fun _ ↦ monoidAlg ℚ≥0) b c ⟨⟨true⟩, u⟩, zero_sub,
       _root_.map_neg, _root_.map_neg]
@@ -658,7 +658,7 @@ private lemma lineDiscToda_firstSquare :
 
 private noncomputable def linePointUnit {X : PadicTest ⥤ Type 1} : freeAb X ⟶ genericCoeff :=
   desc (fun c _ ↦ ⟨(1 : genericAlg c)⟩)
-    (by intros; exact congrArg _ (map_one (genericAlg.map _).1).symm)
+    (by intros; exact congrArg _ (map_one (genericAlg.map _).hom').symm)
 
 private lemma tensorPoint_linePointUnit_mul :
     tensorPoint (linePointUnit (X := pointFunctor PadicTest)) genericCoeff ≫

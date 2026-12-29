@@ -62,7 +62,7 @@ private lemma borel_factor_near_maximum {E n : Type} [Field E] [Fintype n]
   have d : IsBorelMatrix o c := ⟨triangular,
     det_eq_prod_diag_of_blockTriangular hi triangular ▸ by simp [prod_ne_zero_iff, c, r, *]⟩
   use U.of IsHermInvolution.isUnit (M * c) (ext fun i l ↦ ?_), c⁻¹, d.inv, by simp [d.2]
-  · have K := univ.sum_nonneg fun k _ ↦ show 0 ≤ L k * (ite (τ ≤ 0) ↑(u w m + (s m).1.toNat) B -
+  · have K := univ.sum_nonneg fun k _ ↦ show 0 ≤ L k * (ite (τ ≤ 0) ↑(u w m + (s m).val.toNat) B -
       ite (s k = 1) (ite (τ ≤ 0) 1 (2 * B)) 0 - u w k) by
       simp [L, ↓mul_nonneg_iff, p0, log_le_log_iff]; split <;> simp [*, mul_nonneg_iff,
         mul_nonpos_iff] <;> norm_cast <;> grind [HasHolGap, Units.val_one, Units.val_neg]
@@ -112,7 +112,7 @@ lemma exists_near_max {E n} [Field E] [CMType E] [Fintype n] {s : n → _} [None
   set Y := vecAtPoint _ y
   let t : G E s :=
     ofMat (1 - toAdele ς.val • vecMulVec Y (star Y) * stdForm _ s) (by simp [add_mul, *])
-  have hp h := by simpa [↓mul_assoc, t.mul_def] using ((hF.1.1.2 (g * t * g⁻¹) (by
+  have hp h := by simpa [↓mul_assoc, t.mul_def] using ((hF.1.1.rat_mul (g * t * g⁻¹) (by
     simp [← V.mem_move_Γ, mem_Γ_iff_range, t, Y, Space.vecAtPoint, star_mulVec, -coe_units_inv,
       -mul_assoc, vecMul_apply_eq_sum, ← map_mul]) _).trans (congrFun (hF.2 ⟨t.2, by
     use ?_, (⟨-Y · * star Y · |>.2, ?_⟩) <;> simp (maxDischargeDepth := 4) [t, *, mem_Kf, stdForm,

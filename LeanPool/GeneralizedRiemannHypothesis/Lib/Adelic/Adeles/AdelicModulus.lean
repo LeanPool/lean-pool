@@ -28,17 +28,18 @@ open LinearMap RingHom Subgroup Units Algebra Matrix MeasureTheory NumberField V
 
 variable {E n : Type*} [Field E] [NumberField E] [Fintype n] {w : FinPlace E} (a : GL n (𝔸 E))
 
-lemma v_uniformizer_inv_mul_le_one_iff {y} : v ((uniformizer w).1⁻¹ * y) ≤ 1 ↔
+lemma v_uniformizer_inv_mul_le_one_iff {y} : v ((uniformizer w).val⁻¹ * y) ≤ 1 ↔
   v y < 1 := by simp [← lt_mul_exp_iff_le]
 
 lemma norm_locField_eq_q_zpow {x : LocField w} : x ≠ 0 → ‖x‖ = w.q ^ (v x).log := by
   simp_all [FinitePlace.norm_def, WithZeroMulInt.toNNReal]
 
-lemma eq_norm_inv_of_uniformizer (χ : (LocField w)ˣ →* ℝ) (h : ∀ {x}, v x.1 = exp (-1) → χ x = w.q)
-  {x} : χ x = ‖x.1‖⁻¹ := by
+lemma eq_norm_inv_of_uniformizer (χ : (LocField w)ˣ →* ℝ) (h : ∀ {x}, v x.val = exp (-1) → χ x =
+    w.q)
+  {x} : χ x = ‖x.val‖⁻¹ := by
   have nonzero : (w.q : ℝ) ≠ 0 := by exact_mod_cast w.q_bounds.2.1
-  have product : χ x * (w.q : ℝ) ^ (v x.1).log * w.q = w.q := by
-    simpa [h (v_uniformizer w)] using @h (x * uniformizer w ^ (v x.1).log * uniformizer w)
+  have product : χ x * (w.q : ℝ) ^ (v x.val).log * w.q = w.q := by
+    simpa [h (v_uniformizer w)] using @h (x * uniformizer w ^ (v x.val).log * uniformizer w)
       (by simp [WithZero.exp_neg, -inv_exp])
   rw [norm_locField_eq_q_zpow x.ne_zero]
   apply (mul_eq_one_iff_eq_inv₀ (zpow_ne_zero _ nonzero)).1
@@ -56,10 +57,10 @@ noncomputable def finIdeleAbs := (@ideleAbs E).comp finIdeleIncl
 /-- The product formula, finite part: for x in E^×, the product of the normalised absolute
 values |x|_w over the finite places is |N_{E/ℚ}(x)|⁻¹. -/
 @[simp] lemma finIdeleAbs_principalIdele x : finIdeleAbs (principalIdele (x : Eˣ)) =
-  |Algebra.norm ℚ x.1|⁻¹ := by simpa [finIdeleAbs, ideleAbs,
+  |Algebra.norm ℚ x.val|⁻¹ := by simpa [finIdeleAbs, ideleAbs,
   ← (finprod_comp_equiv equivHeightOneSpectrum.symm)] using! prod_eq_inv_abs_norm x.ne_zero
 
-@[simp] lemma finIdeleAbs_locIdele x : finIdeleAbs (locIdele w x) = ‖x.1‖ := by
+@[simp] lemma finIdeleAbs_locIdele x : finIdeleAbs (locIdele w x) = ‖x.val‖ := by
     simp_all [finIdeleAbs, ideleAbs, finprod_eq_single _ w]
 
 /-- Reduction modulo `w` maps the integral finite adeles onto the residue field at `w`. -/
@@ -87,16 +88,16 @@ private lemma genIndex_locIdele_of_v_eq_exp_neg_one {x : (LocField w)ˣ} (hx : v
 /-- For a finite idele a of a number field E, the inverse of the factor by which a scales
 additive Haar measure on the finite adeles equals |a|⁻¹, where |a| = `finIdeleAbs` a is the
 adelic absolute value. -/
-lemma genIndex_eq_inv_finIdeleAbs (a : (𝔸f E)ˣ) : genIndex a.1 = (finIdeleAbs a)⁻¹ :=
-  mem_of_locIdele_mem (H := (genIndex.1.comp (coeHom
+lemma genIndex_eq_inv_finIdeleAbs (a : (𝔸f E)ˣ) : genIndex a.val = (finIdeleAbs a)⁻¹ :=
+  mem_of_locIdele_mem (H := (genIndex.toMonoidHom.comp (coeHom
   _)).eqLocus (invMonoidHom.comp _)) (isClosed_of_isOpen _ (isOpen_mono (fun _ _ ↦ .symm (by
   simp_all [Nat.card_unique, genIndex_eq_card isOpen_Ô isCompact_Ô, mem_Ô, finIdeleAbs,
   ideleAbs_eq_prod_of_v_eq_one])) (isOpen_idelesUnitOff ∅))) fun w ↦
-  .trans (eq_norm_inv_of_uniformizer ((genIndex.1.comp _).comp _)
+  .trans (eq_norm_inv_of_uniformizer ((genIndex.toMonoidHom.comp _).comp _)
     genIndex_locIdele_of_v_eq_exp_neg_one) (by simp)
 
-lemma genIndex_eq_inv_norm (a : (LocField w)ˣ) : genIndex a.1 = ‖a.1‖⁻¹ :=
-  eq_norm_inv_of_uniformizer (genIndex.1.comp (coeHom _))
+lemma genIndex_eq_inv_norm (a : (LocField w)ˣ) : genIndex a.val = ‖a.val‖⁻¹ :=
+  eq_norm_inv_of_uniformizer (genIndex.toMonoidHom.comp (coeHom _))
   (by erw [genIndex_eq_card (isOpen_valuationSubring _) (isCompact_LocInt _), ← is_generator,
   card_ResField] <;> simp_all +decide [iff, generator_eq_exp_neg_one_of_mem_range ⟨_, ·⟩])
 

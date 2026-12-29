@@ -62,7 +62,7 @@ lemma mem_classLattice {x} : x ∈ classLattice g S Q ↔ ∃ y, frameTorsionCla
   toRealVectors (A *ᵥ y) := (funext (cmEmbedding.map_mulVec _ _)).symm
 
 lemma realVecAction_mem_frameLattice {P}
-    (h : ∀ i j, (g'⁻¹.1 * A.map (algebraMap ..) * g.1 :) i j ∈ Ô E) :
+    (h : ∀ i j, (g'⁻¹.val * A.map (algebraMap ..) * g.val :) i j ∈ Ô E) :
     P ∈ frameLattice g → realVecAction A P ∈ frameLattice g'
   | ⟨_, k, e⟩ => e ▸ ⟨_, by simpa using torsionClass_mulVec_eq_zero h k,
       realVecAction_toRealVectors.symm⟩

@@ -84,7 +84,7 @@ namespace Space
 
 lemma ideleAbs_det_x [Field n'] [CMType n'] [Fintype E'] {s} (V : Space n' E' s) : ideleAbs
   V.x.det = 1 := by simpa [field, pow_eq_one_iff_of_nonneg] using congr(ideleAbs $(show (star V.x *
-  .map toAdele V.isUnit_J.unit * V.x) ^ 2 = 1 by ext1; simp [sq, star, V.3]).det)
+  .map toAdele V.isUnit_J.unit * V.x) ^ 2 = 1 by ext1; simp [sq, star, V.gram_point]).det)
 
 private lemma profileExponent {n t : Type*} [Fintype n] [Fintype t]
     (x : n → ℤ) (σ : Equiv.Perm n) (c d : ℤ)
@@ -120,7 +120,7 @@ rational n×t matrices ξ with (xgx⁻¹)⁻¹ξ ∈ Ω has finite integral in g
 Known result: Reduction theory: Mahler-Godement compactness, finite covolume, adelic Minkowski
 theorems. -/
 lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Nonempty n → 2 * card t <
-    card n) : ∫⁻ g, {ξ : Matrix n t E | (V.toRatCoords g).1⁻¹.1 * ξ.map toAdele ∈ Ω}.encard
+    card n) : ∫⁻ g, {ξ : Matrix n t E | (V.toRatCoords g).val⁻¹.val * ξ.map toAdele ∈ Ω}.encard
   ∂V.quotMeasure ≠ ⊤ := ne_of_lt ((exists_isCompact_profileBases E n).rec fun M ⟨c, hM, h₀⟩ ↦ by
   have hN := (hM.mul
     (isCompact_setOf_le_ideleAbs_det isCompact_closedBall_prod_integral.matrix one_pos)).union hM
@@ -154,7 +154,7 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
       (C₁ * (2 ^ (numInfPlaces E * (card n).succ ^ 2 * K) * rootBound)) / growth x
   have measurableWeight (p : Σ x, Elem (gram x)) :=
     (@measurable_const ℝ≥0∞ _ (borel _) _ (weight p.1)).indicator
-      (measurable_const_mul (A p.1 p.2.1)⁻¹ b.measurableSet)
+      (measurable_const_mul (A p.1 p.2.val)⁻¹ b.measurableSet)
   grw [lintegral_mono fun g ↦ ?_, lintegral_orbitMeasure_lintegral
     (.tsum (L := .unconditional _) measurableWeight),
     lintegral_tsum (measurableWeight · |>.aemeasurable), lintegral_indicator_const_le]
@@ -175,26 +175,28 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
     have ⟨σ, _, hσ⟩ := exists_ne_zero_of_sum_ne_zero ((star Y * V.isUnit_J.unit * Y).det_ne_zero
       ∘ (det_apply _).trans)
     have h i m := sub_nonneg.2 (not_lt.1 (prod_ne_zero_iff.1 (right_ne_zero_of_smul hσ) i m
-      <| hd _ · (s (V.move g).3 (.inr v) ..))); have hy i := single_le_sum h (mem_univ i)
+      <| hd _ · (s (V.move g).gram_point (.inr v) ..))); have hy i := single_le_sum h (mem_univ i)
     grw [h₁ (-x ·.2) _
-      (vec_bijective.1.comp Y⁻¹.1.mul_right_injective_of_invertible).injOn fun ξ _ ↦
+      (vec_bijective.1.comp Y⁻¹.val.mul_right_injective_of_invertible).injOn fun ξ _ ↦
       ⟨(_, _), ⟨v, ‹_›⟩, by
-        have mapInverse : ((GeneralLinearGroup.map toAdele Y)⁻¹).val = (Y⁻¹.1).map toAdele :=
+        have mapInverse : ((GeneralLinearGroup.map toAdele Y)⁻¹).val = (Y⁻¹.val).map toAdele :=
           (congrArg (fun u : GL n (𝔸 E) ↦ u.val)
             (map_inv (GeneralLinearGroup.map toAdele) Y)).symm
-        have inverseEquality : (Y.1.map toAdele)⁻¹ = (Y⁻¹.1).map toAdele :=
+        have inverseEquality : (Y.val.map toAdele)⁻¹ = (Y⁻¹.val).map toAdele :=
           (Matrix.coe_units_inv (GeneralLinearGroup.map toAdele Y)).symm.trans mapInverse
-        have productEquality : (Y.1.map toAdele)⁻¹ * ξ.map toAdele = ((Y.1)⁻¹ * ξ).map toAdele := by
+        have productEquality : (Y.val.map toAdele)⁻¹ * ξ.map toAdele =
+        ((Y.val)⁻¹ * ξ).map toAdele := by
           rw [inverseEquality, ← Matrix.map_mul, Matrix.coe_units_inv]
         funext p
         simp [coordinates, dyadicDiag, move, toRatCoords, Matrix.mul_assoc,
           productEquality, -Matrix.map_mul]⟩,
       lintegral_count, tsum_comm, ← tsum_prod, ← tsum_comp_le_tsum_of_injective (f :=
       fun Z : profileBases _ x _ ↦ ⟨⟨x, _, IsSelfAdjoint.conjugate' V.conjTranspose_J _, s (V.move
-      g).3 Z.2⟩, _, ⟨_, gram_mul_of_gram_eq (hr x _ ⟨_, _, Z.2, rfl⟩) (gram_inv_of_gram_eq rfl)⟩,
+      g).gram_point Z.property⟩, _,
+      ⟨_, gram_mul_of_gram_eq (hr x _ ⟨_, _, Z.property, rfl⟩) (gram_inv_of_gram_eq rfl)⟩,
       rfl⟩) (by simp +contextual [Function.Injective, V.ratEmbed_injective.eq_iff]), funext fun Z ↦
-      indicator_of_mem (by exact ⟨_, Set.mul_mem_mul (a x _ ⟨_, _, Z.2, rfl⟩)
-      (inv_mem_inv.2 Z.2), by simp [move, ratEmbed, toRatCoords, G.mat, U.map]⟩) _]
+      indicator_of_mem (by exact ⟨_, Set.mul_mem_mul (a x _ ⟨_, _, Z.property, rfl⟩)
+      (inv_mem_inv.2 Z.property), by simp [move, ratEmbed, toRatCoords, G.mat, U.map]⟩) _]
     let W a j := (a - x j).toNat
     simp only [sum_sub_distrib, sum_add_distrib, ne_eq, coe_univ, Set.subset_univ, σ.sum_comp,
       sum_const, card_univ, Int.nsmul_eq_mul, tsub_le_iff_right, ideleAbs_det_x, Std.le_refl,
@@ -205,7 +207,7 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
         q * p * (C₁ * (t * rootBound)) = C₁ * (t * (rootBound * q) * p) := by ac_rfl
     let scale := dyadicDiag (E := E) (fun ij : n × n ↦ W (x ij.1) ij.2)
     let box : Set (n × n → E) := {ξ | ∀ i,
-      (scale⁻¹.1 *ᵥ (toAdele ∘ ξ)) i ∈ Metric.ball 0 1 ×ˢ (Ô E : Set (𝔸f E))}
+      (scale⁻¹.val *ᵥ (toAdele ∘ ξ)) i ∈ Metric.ball 0 1 ×ˢ (Ô E : Set (𝔸f E))}
     have boxCount : ENNReal.ofReal (ideleAbs scale.det) ≤ rootBound * box.encard :=
       minkowski_first scale
     grw [mul_div, ← mul_assoc, reorder, ← mul_div,
@@ -325,7 +327,7 @@ lemma IsAutomorphic.comp_mul_right (h : V.IsAutomorphic F) a :
 Γ\G and has ⟨F, F⟩ = 0 vanishes everywhere. -/
 lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F) (b :
   MemLp F 2 V.quotMeasure) (e : V.petersson F F = 0) : F = 0 := by
-  apply h.1.ext_on
+  apply h.continuous.ext_on
     (dense_of_ae_orbitMeasure _ ((integral_eq_zero_iff_of_nonneg _ b.integrable_norm_pow').1
     _)) (by fun_prop)
   · simp_all only [petersson, RCLike.conj_mul, Complex.coe_algebraMap, EqOn, Pi.zero_apply,
@@ -333,20 +335,20 @@ lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F) (b :
       mem_ofPred_eq, implies_true]
   · simp_all only [petersson, RCLike.conj_mul, Complex.coe_algebraMap, Pi.zero_apply, ne_eq,
       OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff, norm_eq_zero, Subtype.forall,
-      Subgroup.mk_smul, smul_eq_mul, h.2, implies_true]
+      Subgroup.mk_smul, smul_eq_mul, h.rat_mul, implies_true]
   · simp_all only [petersson, RCLike.conj_mul, Complex.coe_algebraMap, Pi.le_def, Pi.zero_apply,
       norm_nonneg, pow_succ_nonneg, implies_true]
   · simp_all only [petersson, RCLike.conj_mul, Complex.coe_algebraMap]
     assumption_mod_cast
 
 lemma IsForm.isBoundedMeasurable {e} {F : G E s → ℂ} (k : V.IsForm e F) : IsBoundedMeasurable F :=
-  .of k.2 k.1.1
+  .of k.bounded k.toIsAutomorphic.continuous
 
 lemma IsForm.memLp {e} (k : V.IsForm e F) : MemLp F 2 V.quotMeasure :=
   k.isBoundedMeasurable.memLp_top.mono_exponent le_top
 
 lemma IsForm.comp_mul_right {e} (k : V.IsForm e F) a :
-    V.IsForm e (F <| · * (1, a)) := by use k.1.comp_mul_right _ <;> cases k <;> aesop
+    V.IsForm e (F <| · * (1, a)) := by use k.toIsAutomorphic.comp_mul_right _ <;> cases k <;> aesop
 
 /-- The complex vector space of forms of type e for the space V, as a type; it carries the
 Petersson inner product. -/
@@ -354,12 +356,12 @@ def Form : Type :=
   ↥(show Submodule ℂ (G E s → ℂ) from
     ofLinearComb {F : G E s → ℂ | V'.IsForm e F}
       ⟨0, isAutomorphic_const .., ⟨0, by simp⟩, by simp [realConv]⟩ fun F h F' k x y ↦ by
-    refine ⟨h.map₂ k.1 (x * · + y * ·), ?_, ?_⟩
+    refine ⟨h.map₂ k.toIsAutomorphic (x * · + y * ·), ?_, ?_⟩
     · refine ⟨‖x‖ * h.bounded.choose + ‖y‖ * k.bounded.choose, fun g ↦ ?_⟩
       simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       grw [norm_add_le, norm_mul, norm_mul, h.bounded.choose_spec, k.bounded.choose_spec]
     · have integrable (F : G E s → ℂ) (h : V'.IsForm e F) i :=
-        (And.intro (h.3 i) fun g ↦
+        (And.intro (h.realConv_eq i) fun g ↦
           (h.isBoundedMeasurable.integrable_mul_comp i (g * ⟨·, 1⟩)).const_mul)
       simp_all [mul_add, integral_add, mul_left_comm]) deriving AddCommGroup, Module ℂ
 
@@ -367,7 +369,8 @@ instance : CoeFun (V'.Form e) fun _ ↦ G E s → ℂ := ⟨(·.1)⟩
 
 instance peterssonCore : InnerProductSpace.Core ℂ (V'.Form e) := by
   have k (F F' : V'.Form e) :=
-    (integral_congr_ae (F.2.memLp.coeFn_toLp.comp₂ (inner ℂ) F'.2.memLp.coeFn_toLp)).symm
+    (integral_congr_ae (F.property.memLp.coeFn_toLp.comp₂ (inner ℂ)
+        F'.property.memLp.coeFn_toLp)).symm
   refine ⟨⟨⟨(fun F F' : V'.Form e ↦ V'.petersson F F')⟩, ?_, ?_, ?_, ?_⟩, ?_⟩
   · simp_all only [RCLike.inner_apply, ↓← L2.inner_def, petersson, mul_comm, inner_conj_symm,
       implies_true]

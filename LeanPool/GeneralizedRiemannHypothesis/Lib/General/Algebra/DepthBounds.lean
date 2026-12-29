@@ -50,7 +50,7 @@ constant term, s a series, α an exponent.
 Some exponent e with |e| ≤ |α| satisfies |coeff_α(g(f)·s)| ≤ |coeff_α(∏f_i^{e_i}·s)| for
 every series g with integral coefficients. -/
 lemma exists_monomial_max_norm_coeff [Finite X] [Finite I] {f} {h : @HasSubst I X ℂ_[p] _ f} S
-    (e : S = ((substAlgHom h).1.comp (@seriesToCp p ..)).range) s α : ∃ e :
+    (e : S = ((substAlgHom h).toRingHom.comp (@seriesToCp p ..)).range) s α : ∃ e :
     _ →₀ _, e.degree ≤ α.degree ∧ ∀ g ∈ S,
       ‖coeff α (g * s)‖ ≤ ‖coeff α (e.prod (f · ^ ·) * s)‖ := by
   let := Fintype.ofFinite X
@@ -69,7 +69,7 @@ lemma exists_monomial_max_norm_coeff [Finite X] [Finite I] {f} {h : @HasSubst I 
     ← Algebra.smul_def] using! norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun j hj ↦ by
     have upper := maximum j (by
       simpa [truncFinset] using hj)
-    have integral : ‖(g.coeff j).1‖ ≤ (1 : ℝ) := (g.coeff j).2
+    have integral : ‖(g.coeff j).val‖ ≤ (1 : ℝ) := (g.coeff j).property
     have bound := mul_le_mul integral upper (norm_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
     simpa [score, prod_fintype, norm_mul] using bound
 

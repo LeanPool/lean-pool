@@ -40,7 +40,7 @@ lemma IsMatch.swap : IsMatch T l l' → IsMatch T.swap l' l := by
 /-- A joint harmonic P for (σ, ε, ε', γ, γ', l, l') is, with rows and columns exchanged, a joint
 harmonic for (−σ, ε', ε, γ', γ, l', l). -/
 lemma IsJointHarmonic.swap (h : IsJointHarmonic T l l' P) : IsJointHarmonic T.swap l' l P :=
-  ⟨h.1.swap, by grind [FockDualPair.IsJointHighest, T.swap_swap, h.2]⟩
+  ⟨h.toIsMatch.swap, by grind [FockDualPair.IsJointHighest, T.swap_swap, h.isJointHighest]⟩
 
 namespace Fischer
 

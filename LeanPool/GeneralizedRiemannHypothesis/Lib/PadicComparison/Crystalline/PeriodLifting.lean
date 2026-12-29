@@ -63,12 +63,12 @@ lemma koszulExact_pd_line {K} [CommRing K] [Algebra A K] (E : CrysTest A) [Algeb
   γ (u a) = (η + 1) • u a ∧ p * η ∣ q) : KoszulExact (ULift.map.{0, _, 1, 1} (((Algebra.linearMap B
   E).restrictScalars A).baseChange K)) (.map ((γ.toLinearMap.restrictScalars A).baseChange K)) := by
   choose! η hu c hη using hu
-  obtain ⟨⟨d, a⟩, _, _, e⟩ := hδ, isAdicComplete_over_base (S := B) E.2.2,
-    B.2.2, by simpa using (hy 0).symm
+  obtain ⟨⟨d, a⟩, _, _, e⟩ := hδ, isAdicComplete_over_base (S := B) E.property.complete,
+    B.property.complete, by simpa using (hy 0).symm
   let s := -p ^ 2 * d • v
   choose w hw using fun n ↦ show ∃ w, γ (y n.succ) = y n.succ - q • v * (y n + p • w) from
     ((pdIdeal _).add_mem (pdIdeal_le_comap C (⟨_,
-    hy ·⟩)) (smul_mem _ X (pdIdeal_le_comap C E.2.p_mem_pdIdeal)) n.succ).elim fun P h ↦
+    hy ·⟩)) (smul_mem _ X (pdIdeal_le_comap C E.property.p_mem_pdIdeal)) n.succ).elim fun P h ↦
     (P.binom_expansion 0 s).rec fun k e ↦ ⟨-d • v * k,
         nsmul_right_injective n.succ.factorial_ne_zero
     (by
@@ -98,9 +98,10 @@ lemma koszulExact_pd_line {K} [CommRing K] [Algebra A K] (E : CrysTest A) [Algeb
     apply_ite (F _)] <;> split <;> simp [*, hη a, smul_def'] <;> grind))⟩
   have H W := hq.smul_bijective.comp (f := ((L W).restrictScalars A).baseChange K)
     (TensorProduct.map_bijective (f := 1) bijective_id (hr.smul_bijective.comp ⟨fun x z e ↦ congrFun
-    (@E.2.isDerivedComplete.1 (W^[·] x) (W^[·] z) (funext (by
+    (@E.property.isDerivedComplete.1 (W^[·] x) (W^[·] z) (funext (by
       simpa [shiftDiff, ← pow_apply_eq_iterate, pow_add] using (congr(W^[·] $e))))) 0,
-    E.2.isDerivedComplete.exists_eq_of_approx E.2.isDerivedComplete _ _ fun x ↦ ⟨x, W x, by simp⟩⟩))
+    E.property.isDerivedComplete.exists_eq_of_approx E.property.isDerivedComplete _ _ fun x ↦
+    ⟨x, W x, by simp⟩⟩))
   apply_fun (·.restrictScalars A |>.baseChange K) at h₁ h₂ h₃ h₄
   simp only [ne_eq, succ_eq_add_one, nsmul_eq_mul, Algebra.smul_mul_assoc, algebraMap_smul,
     restrictScalars_add, restrictScalars_comp, restrictScalars_neg, baseChange_add, baseChange_comp,
@@ -141,25 +142,27 @@ lemma CoeffCompBij.periodAlg_of_almostCoeff {C C'} [Category C] [Category C'] {p
     .ofBijective _ ((hc.lTensor _).bijective_rTensor _ (by simp [p_eq_zero_of_algebra_oFlat])) ≪≫ₗ
     TensorProduct.comm .. ≪≫ₗ ((cancelBaseChange _ _ OFlat ..).symm ≪≫ₗ .lTensor b
     ((assoc _ _ _ _ S _).symm ≪≫ₗ equivOfCompatibleSMul OFlat ..)).restrictScalars _
-  let e b : P b →+ _ := ((E b).1 ∘ₗ (wittConstCoeff b).lTensor _).toAddMonoidHom
+  let e b : P b →+ _ := ((E b).toLinearMap ∘ₗ (wittConstCoeff b).lTensor _).toAddMonoidHom
   let q : P ⋙ Q ⋙ forget₂ .. ⟶ almostCoeff _ ⋙ forget₂ .. := ⟨fun b ↦ ofHom (.comp
     (QuotientAddGroup.lift _ (e b) (by simp [↓le_iff_mem_imp_mem,
     ↓mem_toAddSubgroup, ↓nsmulRange.mem_span_pow_smul_top_iff, ← Nat.cast_smul_eq_nsmul OFlat]))
     (AdicCompletion.eval _ _ 1).toAddMonoidHom), fun _ _ f ↦ ConcreteCategory.coe_ext (map_ext
-    _ (DFunLike.congr_fun (tmul_ext : (e _).comp (P.2 f).1.toAddMonoidHom = .comp _ (e _)) <| · 1))⟩
+    _ (DFunLike.congr_fun (tmul_ext : (e _).comp (P.map f).hom'.toAddMonoidHom = .comp _ (e _)) <|
+    · 1))⟩
   have m {D} [Category D] {ψ : D ⥤ _} (h : ∀ A, IsPerfectTorsionFree (ψ A)) :=
     modShortExact_of_isReductionMod (Φ := ψ ⋙ P ⋙ Q) (q :=
     ψ.whiskerLeft q) fun A ↦ have := (h A).1; ((witt_reduction_spec OFlat _).1.lTensor _).elim
     fun k l ↦ ⟨isSMulRegular_completion (isSMulRegular_tensor_witt (isSMulRegular_tensor_of_flat_mod
-      c w hc (z.1.submodule (wittMaxIdeal.restrictScalars _) _) hK.regular) (h A)), .of_comp (g :=
+      c w hc (z.regular.submodule (wittMaxIdeal.restrictScalars _) _) hK.regular) (h A)),
+      .of_comp (g :=
       of _ _) ((E _).surjective.comp k), fun y : AdicCompletion .. ↦
-    (mkQ_surjective _ (y.1 1)).elim fun x a ↦ congr(Quot.lift _ _ $a.symm = 0).to_iff.trans
+    (mkQ_surjective _ (y.val 1)).elim fun x a ↦ congr(Quot.lift _ _ $a.symm = 0).to_iff.trans
     ((E _).map_eq_zero_iff.trans ((l x).trans (by simpa [↓nsmulRange.mem_span_pow_smul_top_iff,
       ← a] using! (congr(y ∈ $(pow_smul_top_eq_ker_eval (n := 1) (fg_span_singleton _)))).symm)))⟩
   let v b : _ ⟶ P b := ↟(rTensor _ _ (toSpanSingleton _ _ (1 ⊗ₜ ⟨_, toWittResidue_tau⟩)))
   have t {X Y} f (g : Y ⟶ X) (h : g ≫ f = algebraMap _ S tau • 𝟙 Y) :
-      Bijective ((Q ⋙ tensorWith K K).2 g ≫ (Q ⋙ _).2 f) := by
-    rw [← Functor.map_comp, h, Q.comp_map, (rfl : Q.2 _ = (_ : S) • 𝟙 _)]
+      Bijective ((Q ⋙ tensorWith K K).map g ≫ (Q ⋙ _).map f) := by
+    rw [← Functor.map_comp, h, Q.comp_map, (rfl : Q.map _ = (_ : S) • 𝟙 _)]
     simpa [tensorWith] using! hK.isUnit_tau.smul_bijective (β := K ⊗[S] Q Y)
   let γ := isoWhiskerRight (isoOfAppBijective (whiskerRight (⟨fun _ ↦ ↟(rTensor _ _ (liftBaseChange
     S (wittMaxIdeal.subtype.smulRight 1))), fun _ _ _ ↦ hom_ext tmul_ext⟩ : P ⟶ asModules
@@ -169,8 +172,8 @@ lemma CoeffCompBij.periodAlg_of_almostCoeff {C C'} [Category C] [Category C'] {p
     (_ ⋙ algBaseChange S).isoWhiskerLeft (isoWhiskerRight (moduleCompletionIso ..) _)) (moduleCoeff
     (𝟭 _))
   refine (isBijective_iff_of_coeff_iso (c := ⟨φ,
-    _⟩) (ψ.whiskerLeft γ.1) _ (whiskerLeft_comp_whiskerRight β γ.1)).1 (((.of_mod (m h) (m h')
-    (by ext; exact congr(⟨$(q.2 _) _⟩)) (fun _ _ ↦ ?_) ?_ H : CoeffCompBij β α
+    _⟩) (ψ.whiskerLeft γ.hom) _ (whiskerLeft_comp_whiskerRight β γ.hom)).1 (((.of_mod (m h) (m h')
+    (by ext; exact congr(⟨$(q.naturality _) _⟩)) (fun _ _ ↦ ?_) ?_ H : CoeffCompBij β α
     (P ⋙ Q)).baseChangeMap_bijective_iff hN).1 (hN' _)) <;> apply IsDerivedComplete.cohomology
     fun _ ↦ .of_isAdicComplete (AdicCompletion.isAdicComplete (fg_span_singleton _))
 

@@ -311,7 +311,7 @@ attribute [local simp] Algebra.smul_def eq_sub_iff_add_eq
 /-- Let Γ act on T, finite free over Z_p, through χ^(−a) with a ≥ 0. A crystalline cocycle c
 vanishes at every s with ρ(s) = 1, provided j(s) lies in inertia when a = 0. -/
 lemma crysCocycles.apply_eq_zero_of_cyclotomicGp {a : ℕ} (h : ∀ g x, ρ g x =
-  (χ g ^ (-a : ℤ)).1 • x) {c}
+  (χ g ^ (-a : ℤ)).val • x) {c}
   (hc : c ∈ crysCocycles ρ) {s} (e : ρ s = 1) (hs : a = 0 → IsWeilPair (toGp s) 0) : c s = 0 := by
   cases a
   -- a coordinate of `c` is `g y - y`; then `φ y - y` is invariant, so `y ∈ A_inf[1/p]`

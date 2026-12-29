@@ -34,7 +34,7 @@ namespace IdealFamily
 /-- For a compatible family I of ideals on the elements of X, the subfunctor of X of points x in
 X(c) at which I is the unit ideal. -/
 def topPoints : Subfunctor X :=
-  ⟨fun c ↦ {x | I.I (X.elementsMk c x) = ⊤}, fun f _ ↦ I.topLocus.2 ⟨f, rfl⟩ (a := ⟨⟩)⟩
+  ⟨fun c ↦ {x | I.I (X.elementsMk c x) = ⊤}, fun f _ ↦ I.topLocus.map ⟨f, rfl⟩ (a := ⟨⟩)⟩
 
 /-- The morphism ℤ[pt]/ℤ[O] → (ℤ[X]/ℤ[sp])∘g induced by the section q, where sp ⊂ X and O ⊂ pt
 are the loci where I and its pull-back along q are the unit ideal. -/
@@ -66,7 +66,8 @@ t(q') such that, after any restriction φ and in any theory Θ, δT = t(q)^*w im
 t(q')^*w · ∏_j (η_{q_j} + η_{q'_j}). -/
 lemma exists_move_kernel (K : TorsionCoeff g) (hQ : ∀ c m, m.IsMaximal → ∃ d f, RingHom.ker ((ringOf
   g).map (f : c ⟶ d)).hom = m) (t : (_ → (projLineAlong g).sections) → (g ⋙ X).sections) (h :
-  ∀ {r r'} c, (∀ j, (r j).1 c = (r' j).1 c) → (t r).1 c = (t r').1 c) : ∀ q q' (δ : TotalH _ K.F),
+  ∀ {r r'} c, (∀ j, (r j).val c = (r' j).val c) → (t r).val c =
+  (t r').val c) : ∀ q q' (δ : TotalH _ K.F),
   ∃ δ', ∀ C' [Category C'] (φ : C' ⥤ C) (Θ : Theory (φ ⋙ g)) T w, mapThenComp (restrictAlong φ)
   T δ = pullbackAlong (φ.whiskerLeft (I.atSection (t q))) w → mapThenComp _ T δ' =
   pullbackAlong (φ.whiskerLeft (I.atSection (t q'))) (foldr d (fun j ↦ comp.flip
@@ -88,7 +89,8 @@ lemma exists_move_kernel (K : TorsionCoeff g) (hQ : ∀ c m, m.IsMaximal → ∃
       obtain ⟨_, f, k⟩ := hQ c m M
       have n T := k ▸ map_eq T f ▸ Ideal.map_eq_bot_iff_le_ker _
       rcases not_or_of_imp (fun a b ↦ M.ne_top (eq_top_mono
-        ((n _).1 (congr(I.I (.mk $(z _ ((n _).2 b)))) ▸ (n (L _)).2 a)) y.2)) with outside | outside
+        ((n _).1 (congr(I.I (.mk $(z _ ((n _).2 b)))) ▸ (n (L _)).2 a)) y.property)) with outside |
+        outside
       · obtain ⟨a, ha, top⟩ := (L x).exists_notMem_eq_top outside
         exact ⟨a, ha, fun d f unit ↦ ⟨Subtype.prop _, .inl (top d f unit)⟩⟩
       · obtain ⟨a, ha, top⟩ := J.exists_notMem_eq_top outside

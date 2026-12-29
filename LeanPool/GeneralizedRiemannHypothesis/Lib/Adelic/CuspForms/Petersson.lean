@@ -42,9 +42,10 @@ open Matrix Submodule U Norms.L2Operator MatMul Space G Prod
 ≤ c and g = xyx⁻¹ acts on A by the scalar 1+c and satisfies w*Jgv = w*Jv for all v, w
 orthogonal to A. -/
 lemma exists_conj_mem_dilationGroup {n m : Type} [Fintype n] {J} {A : Matrix n m ℂ}
-    [H : IsHermInvolution J] (hA : Aᴴ * (J * A) = 0) x {c} (hc : 0 < c) : ∃ y : U J, dist y.1.1 1 ≤
+    [H : IsHermInvolution J] (hA : Aᴴ * (J * A) = 0) x {c} (hc : 0 < c) : ∃ y : U J,
+        dist y.val.val 1 ≤
   c ∧ (x * y * x⁻¹, .mk0 (1 + c) (mod_cast by positivity)) ∈ dilationGroup A := by
-  let B := Aᴴ * (J * x.1.1 * J)
+  let B := Aᴴ * (J * x.val.val * J)
   let p := toEuclideanCLM (𝕜 := ℂ).symm B.toEuclideanLin.kerᗮ.starProjection
   have projection : IsStarProjection B.toEuclideanLin.kerᗮ.starProjection := by simp
   have hp : IsStarProjection p := by
@@ -56,11 +57,11 @@ lemma exists_conj_mem_dilationGroup {n m : Type} [Fintype n] {J} {A : Matrix n m
   have k {l} (v : Matrix n l ℂ) : B * v = 0 ↔ p * v = 0 := by
     simpa [Matrix.ext_col_iff, p, starProjection_eq_self_iff]
       using! congr(∀ j, -$(p.toEuclideanCLM_toLp (vᵀ j)) = 0)
-  have e z l (w : Matrix n l ℂ) h := congr($((k (x.1.1ᴴ * J * w)).1 h)ᴴ * (p * z))
+  have e z l (w : Matrix n l ℂ) h := congr($((k (x.val.valᴴ * J * w)).1 h)ᴴ * (p * z))
   have projectionNorm (hstar : IsSelfAdjoint ((1 + c)⁻¹ • (J * p * J))) (hzero :
       p * ((1 + c)⁻¹ • (J * p * J)) = 0) :
       ‖p - (1 + c)⁻¹ • (J * p * J)‖ = max ‖p‖ ‖(1 + c)⁻¹ • (J * p * J)‖ :=
-    ((hp.2.isStarOrtho_iff_mul_eq_zero hstar).2 hzero).norm_sub
+    ((hp.isSelfAdjoint.isStarOrtho_iff_mul_eq_zero hstar).2 hzero).norm_sub
   rcases e 1, congr(-$((k _).2 hp.mul_one_sub_self)ᴴ)
   use of H.isUnit (1 + c • (p - (1 + c)⁻¹ • (J * p * J))) ?_
   on_goal 1 =>
@@ -68,10 +69,11 @@ lemma exists_conj_mem_dilationGroup {n m : Type} [Fintype n] {J} {A : Matrix n m
       IsStarProjection.norm_le (_ * _)]
   all_goals simp_all only [
     Matrix.mul_assoc, toLpLin_mul_same, isStarProjection_iff', star, ← form_mul_inv_eq,
-    InvMemClass.coe_inv, coe_units_inv, ← J.mul_assoc J, H.2, Matrix.one_mul,
+    InvMemClass.coe_inv, coe_units_inv, ← J.mul_assoc J, H.mul_self, Matrix.one_mul,
     isUnit_iff_ne_zero, ne_eq, GeneralLinearGroup.det_ne_zero, not_false_eq_true,
-    mul_nonsing_inv_cancel_left, ↓conjTranspose_mul, H.1.eq, conjTranspose_conjTranspose,
-    hp.1.mul_self_mul, conjTranspose_zero, Matrix.zero_mul, IsSelfAdjoint, conjTranspose_smul,
+    mul_nonsing_inv_cancel_left, ↓conjTranspose_mul, H.isHermitian.eq, conjTranspose_conjTranspose,
+    hp.isIdempotentElem.mul_self_mul, conjTranspose_zero, Matrix.zero_mul, IsSelfAdjoint,
+    conjTranspose_smul,
     Matrix.mul_smul, one_mul, smul_zero, (k _).1, fieldEq, forall_const, mul_one,
     one_classical, conjTranspose_sub, conjTranspose_one, Matrix.sub_mul, neg_sub, neg_zero,
     sub_eq_zero, Real.norm_eq_abs, abs_of_pos, _root_.norm_inv, zero_lt_one, add_pos, fieldLe,
@@ -147,7 +149,7 @@ lemma Space.IsForm.norm_le_of_dist_le {E n s} [Field E] [CMType E] [Fintype n] [
   (z : ∀ w, a.map (evalInf w) ≠ 0) (hK : IsCompact K) (d : ∀ x ∈ K, dist (F (g * x)) (F g) ≤ D) (k :
   V.IsForm e F) :
   let N := (dilationGroup (m := n) a).comap (_root_.GRH.G.toUnitary.toMonoidHom.prod 1)
-  (∀ u : N, ∃ γ ∈ (V.move g).Γ.subgroupOf N, γ.1 * u ∈ K) → ‖F g‖ ≤ D := by
+  (∀ u : N, ∃ γ ∈ (V.move g).Γ.subgroupOf N, γ.val * u ∈ K) → ‖F g‖ ≤ D := by
   intro N hK'
   have p γ i x := by simpa [mul_assoc] using k.rat_mul _ (V.mem_move_Γ g (g := γ).1 i) (g * x)
   have : IsClosed N.carrier := by
@@ -155,26 +157,31 @@ lemma Space.IsForm.norm_le_of_dist_le {E n s} [Field E] [CMType E] [Fintype n] [
       IsClosed.and, isClosed_eq, isClosed_iInter] | simp only [← G.mat.eq_1, ofPred_forall,
       MulEquiv.toMonoidHom_eq_coe, MonoidHom.prod_apply, MonoidHom.coe_ofClass,
       MonoidHom.one_apply, one_smul]
-  obtain ⟨c, m, C, b⟩ := k.1.1,
-    isFiniteMeasure_quotMeasure_of_cocompact (G := N) .haar ⟨_, hK.preimage_val, hK'⟩, k.2
+  obtain ⟨c, m, C, b⟩ := k.toIsAutomorphic.continuous,
+    isFiniteMeasure_quotMeasure_of_cocompact (G := N) .haar ⟨_, hK.preimage_val, hK'⟩, k.bounded
   have := isMulRightInvariant_of_finite_covolume m
   have u w x y : (x.map (evalInf w))ᴴ * (signMatrix s * .map y (evalInf w)) =
     (xᴴ * (stdForm E s * y)).map (evalInf w) := by simp [stdForm]; rfl
   convert (convex_closedBall ..).average_mem isClosed_closedBall (.of_forall (hK' · |>.elim
-    fun γ ⟨i, j⟩ ↦ p _ i _ ▸ d _ j)) (IntegrableOn.of_bound m.1 (by fun_prop) C (by simp [b]))
+    fun γ ⟨i, j⟩ ↦ p _ i _ ▸ d _ j)) (IntegrableOn.of_bound m.measure_univ_lt_top (by
+    fun_prop) C (by simp [b]))
   rw [average_eq, smul_eq_zero_of_right]
   on_goal 1 => simp
-  refine .trans (by simpa [mul_assoc, k.3 he.1.2] using (integral_mul_realConv k.isBoundedMeasurable
-    he.1.2 (integrable_const 1) (g * · : N → _))) (integral_idem_mul_eq_zero (fun g ↦ log ‖(g
-    Classical.ofNonempty)⁻¹.1.1 * a.map _‖) _ (⨅ w, (dilationGroup (a.map (evalInf w))).comap
-      (.prodMap (Pi.evalMonoidHom _ w) (.id _))) he.1 he.2 (.log ?_ ?_)
+  refine .trans (by simpa [mul_assoc, k.realConv_eq he.toIsIdempotentKernel.integrable] using
+      (integral_mul_realConv k.isBoundedMeasurable
+    he.toIsIdempotentKernel.integrable (integrable_const 1) (g * · : N → _)))
+    (integral_idem_mul_eq_zero (fun g ↦ log ‖(g
+    Classical.ofNonempty)⁻¹.val.val * a.map _‖) _ (⨅ w, (dilationGroup (a.map (evalInf w))).comap
+      (.prodMap (Pi.evalMonoidHom _ w) (.id _))) he.toIsIdempotentKernel he.integrable_moment
+      (.log ?_ ?_)
     (fun x g ↦ (abs_sub_le_iff.2 ⟨.trans_eq ?_ (U.norm_inv (g Classical.ofNonempty)), ?_⟩).trans ?_)
     (fun _ h g ↦ .trans (by erw [mul_assoc, (inv_mem (Subgroup.mem_iInf.1 h _)).1]) ?_)
     ((nhds_basis_closedBall.forall_iff (by introv _; gcongr)).2
     fun δ h ↦ ⟨_, (log_pos ((Complex.re_le_norm _).trans_lt' ?_)).ne', fun x ↦
     (Classical.skolem.1 fun w ↦
     exists_conj_mem_dilationGroup ?_ _ h).imp fun _ _ ↦ by simpa [dist_pi_le_iff', ← forall_and]⟩)
-    (.ofNormedAddCommGroup (fun x ↦ ∫ v : N, F (g * (v.1 * (x, 1))) ∂_) (continuous_of_dominated ?_
+    (.ofNormedAddCommGroup (fun x ↦ ∫ v : N,
+    F (g * (v.val * (x, 1))) ∂_) (continuous_of_dominated ?_
     ?_ (integrable_const C) (.of_forall ?_)) (C * _) fun _ ↦ norm_integral_le_of_norm_le_const ?_)
     (fun r h _ ↦ .trans ?_ (identDistrib_orbitMeasure_mul_right ⟨(r, 1), ?_, ?_⟩ ?_).integral_eq) 1)
   repeat first | fun_prop | grw [← log_div, log_le_self, div_le_iff₀,
@@ -218,23 +225,27 @@ lemma IsAutomorphic.petersson_comp_mul_right : V.IsAutomorphic F → V.IsAutomor
     .trans (by simp [petersson]) (integral_comp_mul_right x (by grind [mul_assoc])).1
 
 lemma inner_formRep k y y' : ⟪V.formRep e k y, V.formRep e k y'⟫_ℂ = ⟪y, y'⟫_ℂ :=
-  by simpa [-Prod.inv_mk] using! y.2.petersson_comp_mul_right (y'.2.comp_mul_right k).1 k
+  by simpa [-Prod.inv_mk] using! y.property.petersson_comp_mul_right (y'.property.comp_mul_right
+      k).toIsAutomorphic k
 
 @[simp] lemma conj_petersson : conj (V.petersson F F') = V.petersson F' F := by simp [petersson,
   mul_comm]
 
 include h
 
-lemma IsForm.conj : V.IsForm (star e) (star F) := ⟨h.1.conj, h.2.imp (by simp),
-  by simpa [realConv, ↓funext_iff] using! congrArg star ∘ h.3 ∘ (starL' ℝ).integrable_comp_iff.1⟩
+lemma IsForm.conj : V.IsForm (star e) (star F) := ⟨h.toIsAutomorphic.conj, h.bounded.imp (by simp),
+  by simpa [realConv, ↓funext_iff] using! congrArg star ∘ h.realConv_eq ∘
+  (starL' ℝ).integrable_comp_iff.1⟩
 
 include he
 
 /-- Rank one formula: for a cusp kernel e, a form F of type e and x in G_∞, R(e) sends the
 translate F(· x) to conj(e(x))/e(1) · F. -/
 lemma IsForm.realConv_translate x g : ∫ z, e z * F (g * (z, 1) * (x, 1)) = conj (e x) / e 1 * F g :=
-  h.3 he.1.2 ▸ by simpa [realConv, ↓he.convolution_eq, he.apply_inv,
-  mul_assoc] using congr($(realConv_realConv h.isBoundedMeasurable he.1.2 he.1.2 x) g)
+  h.realConv_eq he.toIsIdempotentKernel.integrable ▸ by
+      simpa [realConv, ↓he.convolution_eq, he.apply_inv,
+  mul_assoc] using congr($(realConv_realConv h.isBoundedMeasurable
+  he.toIsIdempotentKernel.integrable he.toIsIdempotentKernel.integrable x) g)
 
 include h'
 
@@ -243,9 +254,9 @@ with the right translate F'(· x) is conj(e(x))/e(1) times ⟨F, F'⟩. -/
 lemma IsForm.petersson_real_translate x :
   V.petersson F (F' <| · * (x, 1)) = conj (e x) / e 1 * V.petersson F F' := by
   have t := h'.isBoundedMeasurable.comp (· * (x, 1))
-  nth_rw 1 [← conj_petersson, ← h.3, petersson_realConv_right, ← integral_inv_eq_self] <;>
-    simp [he.apply_inv, h.petersson_comp_mul_right, h'.1.comp_mul_right,
-    ← petersson_realConv_right t, he.1.2, h.isBoundedMeasurable, t]
+  nth_rw 1 [← conj_petersson, ← h.realConv_eq, petersson_realConv_right, ← integral_inv_eq_self] <;>
+    simp [he.apply_inv, h.petersson_comp_mul_right, h'.toIsAutomorphic.comp_mul_right,
+    ← petersson_realConv_right t, he.toIsIdempotentKernel.integrable, h.isBoundedMeasurable, t]
   simp [petersson, realConv, h'.realConv_translate he]; ac_rfl
 
 /-- For a cusp kernel e on G_∞, forms F, F' of type e and α, β integrable on G_∞, ⟨R(α)F,
@@ -253,7 +264,8 @@ R(β)F'⟩ equals ⟨F, F'⟩ times ∫∫ conj(α(x)) β(y) conj(e(x⁻¹y))/e(
 lemma IsForm.petersson_realConv_realConv (hα : Integrable α) (hβ : Integrable β) : V.petersson
   (realConv α F) (realConv β F') = (∫ x, ∫ y, conj (α x) * β y * (conj (e (x⁻¹ * y)) / e 1)) *
   V.petersson F F' := V.conj_petersson ▸ by simp [↓petersson_realConv_right,
-  h.petersson_comp_mul_right, mul_assoc, h.petersson_real_translate he, *, h'.1.comp_mul_right,
+  h.petersson_comp_mul_right, mul_assoc, h.petersson_real_translate he, *,
+  h'.toIsAutomorphic.comp_mul_right,
   h'.isBoundedMeasurable, h.isBoundedMeasurable, fun x ↦ h.isBoundedMeasurable.comp (· * x),
   isAutomorphic_realConv _ _ h'.rat_mul h'.exists_level.choose_spec]
 

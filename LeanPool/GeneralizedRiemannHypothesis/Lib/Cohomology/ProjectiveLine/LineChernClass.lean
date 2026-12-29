@@ -57,7 +57,8 @@ variable {ℓ} {A : Type} [CommRing A] {g : C ⥤ TestOver A} [u : InvertsPrime 
 functors along g is short exact; T is the Tate module and the last map is evaluation at 1. -/
 lemma shortExact_kummerSeq (g : C ⥤ TestOver A) : (kummerSeq g).ShortExact :=
   kerComplex_shortExact fun c y ↦
-  (@exists_compatible_roots _ _ (g c).2.1 _).imp' (.comp (.mk' _ (by tauto)) ·) fun _ ↦ congrArg _
+  (@exists_compatible_roots _ _ (g c).property.toIsAIC _).imp' (.comp (.mk' _ (by tauto)) ·) fun _ ↦
+      congrArg _
 
 /-- A chosen homomorphism χ from ℚ to the units of A with χ(1) = 1 and χ(1/ℓ) a root of the ℓ-th
 cyclotomic polynomial. -/
@@ -71,9 +72,10 @@ variable (g) in
 /-- The section of the Tate module `tateModule` given by a chosen χ: ℚ → Aˣ with χ(1) = 1 and
 χ(1/ℓ) a root of the ℓ-th cyclotomic polynomial. -/
 def tateGen : freeAb (pointFunctor C) ⟶ tateModule g := freeAb.desc (fun c _ ↦
-  ⟨.comp (.mk' .up (by tauto)) ((Units.map (algebraMap A (g c).1).1).comp _).toAdditiveRight,
-  congrArg _ (congr(Units.map _ $(cyclotomicRootSystem.2.1)).trans
-  (map_one _))⟩) (by intros; congr; ext; exact Gm.ext.2 ((g.map _).1.hom.2 _).symm)
+  ⟨.comp (.mk' .up (by
+      tauto)) ((Units.map (algebraMap A (g c).obj).toMonoidHom).comp _).toAdditiveRight,
+  congrArg _ (congr(Units.map _ $(cyclotomicRootSystem.property.1)).trans
+  (map_one _))⟩) (by intros; congr; ext; exact Gm.ext.2 ((g.map _).hom.hom.commutes' _).symm)
 
 private lemma tensor_nsmul_zero {P Q : Type*} [AddCommGroup P] [AddCommGroup Q]
     (d : ℕ) (x : P) (y : Q) (killed : d • x = 0) : x ⊗ₜ[ℤ] (d • y) = 0 := by
@@ -84,34 +86,35 @@ private lemma tensor_nsmul_zero {P Q : Type*} [AddCommGroup P] [AddCommGroup Q]
 S' → S'⊗T, x ↦ x⊗ε (T the Tate module, ε = `tateGen`), induces bijections on all Ext^n(−, F). -/
 lemma isCohomEquiv_tateGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZariskiDescent (ringOf g) F) :
   IsCohomEquiv F (tensorPoint (tateGen g) S') := by
-  have D {c} (t : tateModule g c) : ℓ • t.1.comp (.mulRight ℓ⁻¹) = t.1 := by
+  have D {c} (t : tateModule g c) : ℓ • t.val.comp (.mulRight ℓ⁻¹) = t.val := by
     ext; simp [← map_nsmul, mul_left_comm]
   refine LocalIso.isCohomEquiv ⟨fun c (s : S' c) e ↦ hF fun d f m M ↦ ?_,
     fun c t ↦ t.inductionOn (fun s t ↦ hF fun d f m M ↦ ?_) fun _ _ ↦ add_mem⟩
   all_goals
     let ε := tateGen g c (.of ⟨⟩)
-    let ψ := (algebraMap _ (Localization.AtPrime m)).comp ((ringOf g).map f.1).1
-    let x := (restrictRootsOfUnity ψ ℓ).toAdditive.comp (.mk' (fun t ↦ ⟨(t.1 (1 / ℓ)).1,
-      congr($(congr($(D t) 1).trans t.2).1)⟩) (by tauto))
-    let φ := ψ.comp (algebraMap A (g c).1)
-    rcases NeZero.mk (map_natCast φ ℓ ▸ (u.3.map φ).ne_zero),
-      (IsTest.exists_valuationSubring_atPrime (by exact (g d).2) m).1
-    have genValue : (x ε).1.1 =
-        φ (cyclotomicRootSystem.1 (.ofAdd (1 / ℓ))).1 := by
+    let ψ := (algebraMap _ (Localization.AtPrime m)).comp ((ringOf g).map f.down).hom'
+    let x := (restrictRootsOfUnity ψ ℓ).toAdditive.comp (.mk' (fun t ↦ ⟨(t.val (1 / ℓ)).down,
+      congr($(congr($(D t) 1).trans t.property).down)⟩) (by tauto))
+    let φ := ψ.comp (algebraMap A (g c).obj)
+    rcases NeZero.mk (map_natCast φ ℓ ▸ (u.isUnit_prime.map φ).ne_zero),
+      (IsTest.exists_valuationSubring_atPrime (by exact (g d).property) m).1
+    have genValue : (x ε).val.val =
+        φ (cyclotomicRootSystem.val (.ofAdd (1 / ℓ))).val := by
       simp only [x, ε, tateGen]
       erw [freeAb.desc_of]
       rfl
-    have root := Polynomial.IsRoot.map φ cyclotomicRootSystem.2.2
+    have root := Polynomial.IsRoot.map φ cyclotomicRootSystem.property.2
     rw [map_cyclotomic, ← genValue] at root
-    have h : IsPrimitiveRoot (x ε).1 ℓ :=
+    have h : IsPrimitiveRoot (x ε).val ℓ :=
       .coe_units_iff.1 (isRoot_cyclotomic_iff.1 root)
   · obtain ⟨_, l⟩ := AddCommGroup.zmodModule (hS c), (h.zpowers_eq ▸ h.zmodEquivZPowers).symm
     use 1, m.one_notMem, fun _ _ _ ↦ (smul_eq_zero_iff_right (l.map_ne_zero_iff.2 (h.ne_one
       Fact.out congr($(·).1)))).1 (congrArg (TensorProduct.lift ((l.toAddMonoidHom.comp
-      x).toIntLinearMap.smulRight 1).flip) e : _ • s = 0) ▸ map_zero (S'.2 _).1
-  exact (h.zpowers_eq.ge (x t).2).elim fun i e ↦ (Localization.isLocalization.exists_of_eq (.trans
-    congr($(x.sub_mem_ker_iff.2 ((x.map_zsmul ..).trans (Subtype.ext e)).symm).1.1) (map_one
-    _).symm)).elim fun a k ↦ ⟨a, a.2, fun _ _ w ↦ (congrArg ((abCoker _).map _)
+      x).toIntLinearMap.smulRight 1).flip) e : _ • s = 0) ▸ map_zero (S'.map _).hom'
+  exact (h.zpowers_eq.ge (x t).property).elim fun i e ↦
+      (Localization.isLocalization.exists_of_eq (.trans
+    congr($(x.sub_mem_ker_iff.2 ((x.map_zsmul ..).trans (Subtype.ext e)).symm).val.val) (map_one
+    _).symm)).elim fun a k ↦ ⟨a, a.property, fun _ _ w ↦ (congrArg ((abCoker _).map _)
     (QuotientAddGroup.eq_iff_sub_mem.2 ⟨i • s, (by simp [tmul_sub]; rfl : _ = _ - s ⊗ₜ (t - i •
     ε))⟩)).trans (congrArg _ ((congrArg (_ ⊗ₜ ·) (Subtype.ext (D _).symm : (_ : tateModule g _) =
       ℓ • (⟨_, Gm.ext.2 (by
@@ -234,31 +237,31 @@ abbrev projLineAlong := ringOf g ⋙ projLine
 
 /-- For a point q of P¹(B) with chosen representing pair (u, v), its row (1 + uv, v) in B × B of
 homogeneous coordinates. -/
-def projLine.unimodularRow := (1 + q.1.out.1 * q.1.out.2, q.1.out.2)
+def projLine.unimodularRow := (1 + q.down.out.1 * q.down.out.2, q.down.out.2)
 
 /-- For a pair x = (u, v) in a commutative ring B, the row (1 + uv, v) is a unit of B times the
 chosen row `projLine.unimodularRow` of the point of P¹(B) represented by x. -/
 lemma projLine.exists_unit_smul_unimodularRow (x : B × B) : ∃ ε : Bˣ, (1 + x.1 * x.2, x.2) =
-  ε.1 • unimodularRow ⟨⟦x⟧⟩ :=
+  ε.val • unimodularRow ⟨⟦x⟧⟩ :=
   have ⟨y, _, (_ : _ = _)⟩ := exists_eq_left'.2 ((projLineSetoid B).symm' (Quotient.mk_out x))
   by use ⟨1 + (x - y).1 * x.2, 1 + (y - x).1 * y.2, ?_, ?_⟩ <;> simp [unimodularRow] <;> grind
 
-lemma projLine.smul_unimodularRow_inj {q q'} {a b : Bˣ} (h : a.1 • @unimodularRow B q =
-  b.1 • unimodularRow q') : a = b ∧ q = q' := by
+lemma projLine.smul_unimodularRow_inj {q q'} {a b : Bˣ} (h : a.val • @unimodularRow B q =
+  b.val • unimodularRow q') : a = b ∧ q = q' := by
   simp [unimodularRow] at h
   grind [Units.ext, @ULift.ext _ q q' (Quotient.out_equiv_out.1 (a.mul_right_inj.1 (by grind)))]
 
 /-- For f: B → B' and q in P¹(B), a chosen unit ε of B' such that the image under f of the row
 of q is ε times the row of f(q). -/
 def projLine.rowUnit := @FreeAddCommGroup.lift _ (Gm B') _ fun q :
-    projLine B ↦ ⟨(exists_unit_smul_unimodularRow (q.1.out.map f f)).choose⟩
+    projLine B ↦ ⟨(exists_unit_smul_unimodularRow (q.down.out.map f f)).choose⟩
 
-lemma projLine.unimodularRow_map : (unimodularRow q).map f f = (rowUnit f (.of q)).1.toMul.1 •
+lemma projLine.unimodularRow_map : (unimodularRow q).map f f = (rowUnit f (.of q)).down.toMul.val •
   unimodularRow (projLine.map f q) := by erw [lift_apply_of, ← congr(projLine.map f
-  ⟨$(q.1.out_eq)⟩), ← (exists_unit_smul_unimodularRow _).choose_spec]; simp [unimodularRow]
+  ⟨$(q.down.out_eq)⟩), ← (exists_unit_smul_unimodularRow _).choose_spec]; simp [unimodularRow]
 
-lemma projLine.add_rowUnit_eq {q' a b} (k : (a.1 • unimodularRow q).map f f =
-  b.1 • unimodularRow q') : Gm.map f ⟨a⟩ + rowUnit f (.of q) = ⟨b⟩ :=
+lemma projLine.add_rowUnit_eq {q' a b} (k : (a.val • unimodularRow q).map f f =
+  b.val • unimodularRow q') : Gm.map f ⟨a⟩ + rowUnit f (.of q) = ⟨b⟩ :=
   congrArg _ (smul_unimodularRow_inj (by erw [mul_smul, ← unimodularRow_map, ← k]; simp!; tauto)).1
 
 /-- The point (x : 1) of the projective line over B. -/
@@ -277,7 +280,7 @@ lemma projLine.affinePt_injective : (@affinePt B).Injective :=
   fun _ _ ↦ by simp [affinePt, projLine, projLineSetoid, Quotient.eq]
 
 lemma projLine.affinePt_eq_map x (h : f (unimodularRow q).1 = f (unimodularRow q).2 * x) : affinePt
-  x = projLine.map f q := congr(⟨$(q.1.out_eq ▸ Quot.sound (by grind [unimodularRow] : _ = _))⟩)
+  x = projLine.map f q := congr(⟨$(q.down.out_eq ▸ Quot.sound (by grind [unimodularRow] : _ = _))⟩)
 
 lemma projLine.isUnit_unimodularRow_map (h : IsUnit (f (unimodularRow q).1)) : IsUnit (unimodularRow
   (projLine.map f q)).1 := (IsUnit.mul_iff.1 (congr($(unimodularRow_map ..).1).subst h)).2
@@ -310,7 +313,7 @@ abbrev TorsionCoeff.etaTensor :=
 
 /-- The family `TorsionCoeff.etaTensor` along g: for each S, the chosen class S ⊗ η in
 Ext²(S ⊗ ℤ[P¹], S ⊗ T), with T the Tate module `tateModule`. -/
-def etaHomClass := TorsionCoeff.etaTensor.1 C g
+def etaHomClass := TorsionCoeff.etaTensor.val C g
 
 variable {g : C ⥤ TestOver A} {Y : C ⥤ Type 1} (M : TorsionCoeff g)
 
@@ -363,44 +366,44 @@ lemma comp_etaClass_eq_zero_of_isUnit (b : Y ⟶ projLineAlong g) (h : ∀ c x,
 0, such that q^*η + q'^*η (η = `etaClass`) comes from H² relative to the locus where
 J is the unit ideal. -/
 lemma exists_etaClass_supported_diagonal (q q' : (projLineAlong g).sections) : ∃ J : IdealFamily
-  (ringOf g), (∀ c, J.I c = ⊥ → q.1 c = q'.1 c) ∧ ∃ ξ, pullbackAlong (relFreeAb.π J.topLocus)
+  (ringOf g), (∀ c, J.I c = ⊥ → q.val c = q'.val c) ∧ ∃ ξ, pullbackAlong (relFreeAb.π J.topLocus)
   (.of _ 2 ξ) = pullbackAlong (freeAbSectionMap q + freeAbSectionMap q') (etaClass g).toTotalH :=
   let determinant {B : CommRingCat} (p p' : projLine B) : B :=
     (projLine.unimodularRow p).1 * (projLine.unimodularRow p').2 -
       (projLine.unimodularRow p).2 * (projLine.unimodularRow p').1
-  let D c := determinant (q.1 c) (q'.1 c)
+  let D c := determinant (q.val c) (q'.val c)
   have h c d (f : c ⟶ d) : (ringOf g).map f (D c) =
-      ((projLine.cocycle g).component f (.of (q.1 c) + .of (q'.1 c))).1.1 * D d := by
+      ((projLine.cocycle g).component f (.of (q.val c) + .of (q'.val c))).down.val * D d := by
     let F := (ringOf g).map f
     let unit := projLine.rowUnit F
     have fst (p : projLine ((ringOf g).obj c)) :
-        F (projLine.unimodularRow p).1 = (unit (.of p)).1.toMul.1 *
+        F (projLine.unimodularRow p).1 = (unit (.of p)).down.toMul.val *
           (projLine.unimodularRow (projLine.map F p)).1 :=
       congrArg Prod.fst (projLine.unimodularRow_map F p)
     have snd (p : projLine ((ringOf g).obj c)) :
-        F (projLine.unimodularRow p).2 = (unit (.of p)).1.toMul.1 *
+        F (projLine.unimodularRow p).2 = (unit (.of p)).down.toMul.val *
           (projLine.unimodularRow (projLine.map F p)).2 :=
       congrArg Prod.snd (projLine.unimodularRow_map F p)
-    have natural : projLine.map F (q.1 c) = q.1 d := q.2 f
-    have natural' : projLine.map F (q'.1 c) = q'.1 d := q'.2 f
-    have add : (unit (.of (q.1 c) + .of (q'.1 c))).1.toMul.1 =
-        (unit (.of (q.1 c))).1.toMul.1 * (unit (.of (q'.1 c))).1.toMul.1 := by
+    have natural : projLine.map F (q.val c) = q.val d := q.property f
+    have natural' : projLine.map F (q'.val c) = q'.val d := q'.property f
+    have add : (unit (.of (q.val c) + .of (q'.val c))).down.toMul.val =
+        (unit (.of (q.val c))).down.toMul.val * (unit (.of (q'.val c))).down.toMul.val := by
       rw [map_add]
       rfl
-    change F (D c) = (unit (.of (q.1 c) + .of (q'.1 c))).1.toMul.1 * D d
+    change F (D c) = (unit (.of (q.val c) + .of (q'.val c))).down.toMul.val * D d
     simp only [D, determinant, map_sub, map_mul, fst, snd, add, natural, natural']
     ring
   ⟨⟨(span {D ·}), by
     intro c d f
     rw [map_span, Set.image_singleton, h c d f]
     let unit : ((ringOf g).obj d)ˣ :=
-      ((projLine.cocycle g).component f (.of (q.1 c) + .of (q'.1 c))).1.toMul
+      ((projLine.cocycle g).component f (.of (q.val c) + .of (q'.val c))).down.toMul
     exact span_singleton_mul_left_unit unit.isUnit (D d)⟩,
     fun _ k ↦
     congr(⟨$(Quotient.out_equiv_out.1 (sub_eq_zero.1 (span_singleton_eq_bot.1 k)))⟩), .imp
     (by simp [homClass_comp_of]; tauto) (((LongExactSeq.contravariant (relFreeAb.shortExact _).2
     _).exact_f_g 2 _).1 ((H.map_comp ..).symm.trans (map_etaClass_eq_zero_of_coboundary _ (fun _ x ↦
-    ⟨(span_singleton_eq_top.1 x.2).unit⟩) (by simp [Gm.ext]; tauto))))⟩
+    ⟨(span_singleton_eq_top.1 x.property).unit⟩) (by simp [Gm.ext]; tauto))))⟩
 
 /-- The homomorphism sending b: ℤ[pt] → ℤ[P¹] to the class in Ext²(M, M) given by M ⊗ b, then M
 ⊗ η, then the action `TorsionCoeff.tateAction` of the Tate module. -/
@@ -418,14 +421,15 @@ lemma exists_etaClass_supported_diagonal (q q' : (projLineAlong g).sections) : �
 
 lemma TorsionCoeff.comp_etaAt b y : TotalH.comp y (M.etaAt b).toTotalH = pullbackAlong
   (tensorPoint b S') (TotalH.comp (etaHomClass g S').toTotalH (mapThenComp (abTensor.flip _)
-  M.tateAction.toTotalH y)) := by erw [etaAt, ← TotalH.comp_assoc_of_sq ((etaTensor.2 ..).1 ..),
+  M.tateAction.toTotalH y)) := by
+  erw [etaAt, ← TotalH.comp_assoc_of_sq ((etaTensor.property ..).1 ..),
   ← TotalH.comp_assoc_of_sq (y.naturality _), y.map_id, comp_of, homClass_comp_of]; rfl
 
 lemma TorsionCoeff.etaAt_naturality (M' : TorsionCoeff (φ ⋙ g)) (T : TotalH (φ ⋙ M.F) M'.F) b :
     mapThenComp (restrictAlong φ) T (M.etaAt b).toTotalH =
   TotalH.comp T (M'.etaAt (φ.whiskerLeft b)).toTotalH := by
   erw [comp_etaAt, ← M.tateAction_comm φ, etaAt, Ext.toTotalH, ← homClass_comp_of, ← comp_of,
-    map_comp_assoc, map_comp_assoc, map_homClass, (etaTensor.2 ..).2.2]; rfl
+    map_comp_assoc, map_comp_assoc, map_homClass, (etaTensor.property ..).2.2]; rfl
 
 variable {A : Type} [CommRing A] {g : C ⥤ TestOver A} {S : AbFunctor C} [InvertsPrime A ℓ] (M :
   TorsionCoeff g) [HasFlatValues S] {P : AbFunctor C}
@@ -433,7 +437,7 @@ variable {A : Type} [CommRing A] {g : C ⥤ TestOver A} {S : AbFunctor C} [Inver
 lemma TorsionCoeff.mulClass_eq_comp_etaAt (ξ : TotalH P _) ρ {b} (e : pullbackAlong ρ ξ =
   pullbackAlong b (etaClass g).toTotalH) y :
   pullbackAlong (tensorPoint ρ S) (M.mulClass ξ y) = TotalH.comp y (M.etaAt b).toTotalH := by
-  erw [comp_etaAt, (etaTensor.2 ..).2.1, map_restrictAlong_etaClass, TotalH.map_of]
+  erw [comp_etaAt, (etaTensor.property ..).2.1, map_restrictAlong_etaClass, TotalH.map_of]
   simpa [mulClass, map_comp_assoc,
     homClass_comp_homClass_comp] using! congr(pullbackAlong (tensorPoint (𝟙 _) S) (M.mulClass $e y))
 

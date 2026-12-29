@@ -53,8 +53,8 @@ variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [ok :
 private lemma phase_trace_eq [WeilData E] {T : Finset (FinPlace E)} [T.StarStable]
     [P : IntegralPlace (LocProd T)] {F} [hF : S.IsFillingLevel T F]
     [Fact (↑S.gIdele⁻¹ ∈ integralOff T)] {i : Fin 2}
-    {x : MonoidAlgebra ℂ ((w : S.chosenPlaces i) → GL 𝔰.BesselIndex (ResField w.1))}
-    (hx : IsCentralProj x) {σ : ((w : S.chosenPlaces i) → GL 𝔰.BesselIndex (ResField w.1)) →
+    {x : MonoidAlgebra ℂ ((w : S.chosenPlaces i) → GL 𝔰.BesselIndex (ResField w.val))}
+    (hx : IsCentralProj x) {σ : ((w : S.chosenPlaces i) → GL 𝔰.BesselIndex (ResField w.val)) →
       S.latStabilizer} (hσ : ∀ s, S.reduction (σ s) = Pi.mulSingle i s)
     (y : (S.latMiddle (LocProd T)).G)
     (a : y ∈ unitaryLevel R 1 (S.latMiddle (LocProd T)).splitGram) :
@@ -77,7 +77,8 @@ private lemma phase_trace_eq [WeilData E] {T : Finset (FinPlace E)} [T.StarStabl
     obtain ⟨b, e⟩ := hs.choose_spec
     simp only [← r] at o b e ⊢
     lift k to S.latStabilizer using (mem_latStabilizer_iff (T := T)).2 ⟨o.1, by
-      simpa using div_mem (mem_latStabilizer_iff.1 l.2).2 (unitaryLevel_le_unitaryLevel_one e)⟩
+      simpa using div_mem (mem_latStabilizer_iff.1 l.property).2 (unitaryLevel_le_unitaryLevel_one
+          e)⟩
     simp [↓hF.psi_simpleRootSum_eq_unipotentChar, o, by simpa [(G ..).2 e] using
       (amplitudeSum_besselU_mul (side := .full) isStable_besselS (u := 1) (one_mem _)
       (o.2.1 b) · 1), amplitudeSum_besselS_one, S.unipCovolume_pos.ne', columnDim]
@@ -94,12 +95,12 @@ private lemma phase_trace_eq [WeilData E] {T : Finset (FinPlace E)} [T.StarStabl
         mul_assoc] using Membership.mem.termPosition_mem_besselU _ hu
       cases eq_one_of_reduceAt_eq_one le_rfl _ _ ((forall_congr'
         (S.reduction_inclHFin_eq_one_iff (mem_unitaryLevel_of_besselU_mul f (inclHFin_mem_besselH y)
-        (unitaryLevel_one.ge (by simpa [latStabilizer] using k.2))).1 (i + 1))).1
+        (unitaryLevel_one.ge (by simpa [latStabilizer] using k.property))).1 (i + 1))).1
         fun _ ↦ by
           ext a b
           cases (besselH_apply_eq_or f (inclHFin_mem_besselH y) a b) <;>
             simp [*, l, reduction_apply_congr k, reduction_apply_congr 1, -Matrix.one_apply])
-      exact ⟨_, Membership.mem.map_mem_unitriangularOn _ (by simpa [y] using f : k⁻¹.1 ∈ besselU),
+      exact ⟨_, Membership.mem.map_mem_unitriangularOn _ (by simpa [y] using f : k⁻¹.val ∈ besselU),
         (G k⁻¹ _).1 (by simp [*])⟩
     simp [amplitudeSum, tsum_empty]
 
@@ -109,7 +110,7 @@ lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdm
   IsCentralProj x) (b : (x.coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) :
   (∑ s, x.coeff s * ∑ y : _ × _, S.amplitudeSum (σ := .full) (S.ratMiddle E).besselS y.1
   (Pi.mulSingle i s)⁻¹ y.1 (y.2, y.2) / S.unipCovolume).re ≤ (S.b ^ 4)⁻¹ * S.columnDim := by
-  let T := univ.biUnion fun p : Σ i, S.chosenPlaces i ↦ {p.2.1, star p.2.1}
+  let T := univ.biUnion fun p : Σ i, S.chosenPlaces i ↦ {p.2.val, star p.2.val}
   have : T.StarStable := ⟨by aesop⟩
   have := Fact.mk ((mem_integralOff T).2
     (idem_mul_mem_Ô.1 ((mul_comm ..).subst ((S.inv_gIdele_smul_mem_iff ⟨idem Tᶜ, idem_mem_Ô _⟩).2
@@ -157,7 +158,7 @@ lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdm
 omit ok in
 private lemma leadingMinor_ne_zero_of_reduction {c c' : S.Classes} {s : S.GRes}
     (hn : ∃ w : S.chosenPlaces 0, ∀ l,
-      leadingMinor ((S.latMiddle _).frameGram (s 0 w).1) l ≠ 0)
+      leadingMinor ((S.latMiddle _).frameGram (s 0 w).val) l ≠ 0)
     {γ : S.G E} (hγ : γ ∈ S.termsOver c s c') (l) :
     leadingMinor (S.frameProducts γ) l ≠ 0 := by
   obtain ⟨w, hw⟩ := hn
@@ -168,7 +169,7 @@ private lemma leadingMinor_ne_zero_of_reduction {c c' : S.Classes} {s : S.GRes}
     ← Matrix.map_mul, submatrix_map, ← RingHom.map_det,
     Subtype.ext (((Ô E).subtype.map_det _).trans _), map_zero]
   erw [RingHom.mapMatrix_apply, ← submatrix_map, Matrix.map_mul, map_splitGram_latMiddle,
-    ← submatrix_submatrix, ← frameGram, congr(frameGram _ ($f).1.1), frameGram_termPosition,
+    ← submatrix_submatrix, ← frameGram, congr(frameGram _ ($f).val.val), frameGram_termPosition,
     submatrix_map, ← RingHom.map_det]
   simpa [leadingMinor] using e
 
@@ -186,18 +187,18 @@ private lemma linkEnergy_fixingSet_le [WeilData E] (Sg : Finset (S.chosenPlaces 
   simp_rw [linkEnergy, Set.univ_inter, ← _root_.tsum_prod]
   refine (tsum_subtype_support _).ge.trans (CompleteLattice.summable.tsum_le_of_sum_le fun F ↦ ?_)
   have witnesses (j : F) :=
-    let c := j.1.1.1
-    let c' := j.1.1.2.1
-    let s : S.GRes := j.1.1.2.2.1.1
-    let Λ := j.1.1.2.2.2.1
+    let c := j.val.val.1
+    let c' := j.val.val.2.1
+    let s : S.GRes := j.val.val.2.2.1.val
+    let Λ := j.val.val.2.2.2.val
     have nonzero : S.amplitudeSum (σ := .cut) (S.termsOfLink Λ) c s c' ≠ 0 := by
       intro zero
-      apply j.1.2
+      apply j.val.property
       change ‖S.amplitudeSum (σ := .cut) (S.termsOfLink Λ) c s c'‖ₑ ^ 2 = 0
       simp [zero]
     have minors (γ : S.G E) (hγ : γ ∈ S.termsOver c s c') l :
         leadingMinor (S.frameProducts γ) l ≠ 0 :=
-      j.1.1.2.2.1.2.2.elim (fun h ↦ (j.1.1.2.2.2.2 h).elim)
+      j.val.val.2.2.1.property.2.elim (fun h ↦ (j.val.val.2.2.2.property h).elim)
         (fun hn ↦ leadingMinor_ne_zero_of_reduction hn hγ l)
     S.exists_hasSum_cosetAmplitude («π» := .cut) nonzero minors
   choose t σ n ht L H H' using witnesses
@@ -223,18 +224,19 @@ private lemma linkEnergy_fixingSet_le [WeilData E] (Sg : Finset (S.chosenPlaces 
     rintro T (o : ∀ i j, _ ∧ _) ⟨_, h₀, g, hT⟩; obtain ⟨P, G, hG⟩ := S.exists_isFillingLevel T
     obtain ⟨Y, hm, K⟩ := hG.exists_finite_sieveSystem Sg D
     apply ((Filter.Eventually.all fun i ↦ hG.sum_blocks_le_topKernel hT
-      (j := {j // t j = t i}) _ (ht · |>.1) (fun j ↦ (ht j).2.1.trans congr($(j.2)))
+      (j := {j // t j = t i}) _ (ht · |>.1) (fun j ↦ (ht j).2.1.trans congr($(j.property)))
       (ht i).2.2.1 (fun j ↦ hm (n j) (by simp [ht]))
       (o i · |>.1) ⟨i, rfl⟩ («π» := .cut) _ _ (o i · |>.2)
       ).exists_mem_basis_of_smallSets Metric.nhds_basis_closedBall).elim
     focus
       rintro ε ⟨p, M⟩; let V := IsUltrametricDist.closedBall_openAddSubgroup (LocProd T) p
-      apply ((mul_le_mul_of_nonneg_left (S.sieve T h₀ g.1 (K V (isCompact_closedBall ..))
+      apply ((mul_le_mul_of_nonneg_left (S.sieve T h₀ g.out (K V (isCompact_closedBall ..))
         le_sup_right) _).trans _).trans'
       · rw [mul_sum, ← sum_fiberwise_of_maps_to fun i ↦ mem_image_of_mem t, re_sum, mul_sum]
         use sum_le_sum (forall_mem_image.2 fun i _ ↦ by
           simpa only [← sum_subtype_eq_sum_filter, ht, subtype_univ, Subtype.prop (p := (t · = _)),
-            sum_map, Nat.not_succ_le_self] using! M i ⟨V.2, isCompact_closedBall .., zero_mem V⟩)
+            sum_map, Nat.not_succ_le_self] using! M i ⟨V.isOpen', isCompact_closedBall ..,
+            zero_mem V⟩)
       · unfold packetConst siegelConst; positivity
       · obtain D := ‹0 ≤ S.mainEnergy›, S.besselDegree_pos, volÔ_ne_zero (E := E)
         simp only [inv_pow, prod_div_distrib, prod_const, Finset.card_range, card_univ, Fin.isValue,
@@ -258,7 +260,7 @@ private lemma linkEnergy_fixingSet_le [WeilData E] (Sg : Finset (S.chosenPlaces 
   swap
   · -- the correlation integrals of the product vector are the products of the local ones
     intro i j; ext
-    have triangular : σ j.1 ∈ GT 𝔰.ϱ := (ht j).1
+    have triangular : σ j.val ∈ GT 𝔰.ϱ := (ht j).1
     rw [Finset.prod_congr rfl fun v _ ↦
       (S.besselSys v).band_limits.2 _
         (Membership.mem.ratToInf_mem_unitriangularOn triangular v) _ _ ?_ ?_]
@@ -267,7 +269,7 @@ private lemma linkEnergy_fixingSet_le [WeilData E] (Sg : Finset (S.chosenPlaces 
       simp only [inner, besselFn, besselCorrelation, Pi.mul_apply, Pi.inv_apply, star_def,
         prod_univ_sum, ratToInf_weylElem_mul, prod_mul_distrib, ← map_prod, sum_prod_type,
         ← integral_fintype_prod_volume_eq_prod, ← ofReal_prod]; rfl'
-    all_goals (repeat simp [ht, frameScaleSq, padTuple, unitOrOne, j.2])
+    all_goals (repeat simp [ht, frameScaleSq, padTuple, unitOrOne, j.property])
   · intro i p
     simp only [unitOrOne, frameScaleSq.eq_1 S _ 𝔰.ϱ, tsub_self, mul_zero, pow_zero, ofReal_div,
       ofReal_one,
@@ -287,7 +289,7 @@ private lemma linkEnergy_fixingSet_le [WeilData E] (Sg : Finset (S.chosenPlaces 
         Level.headDensity,
       Function.comp_apply, Units.coe_map, MonoidHom.coe_ofClass, RingHom.coe_comp, Pi.one_apply,
         Units.val_one, mul_one,
-      P.md_evalPlaces_rpow_half (h₀ _ (p _).2), ENNReal.toReal_mul, ENNReal.toReal_pow,
+      P.md_evalPlaces_rpow_half (h₀ _ (p _).property), ENNReal.toReal_mul, ENNReal.toReal_pow,
         ENNReal.toReal_prod,
       ENNReal.toReal_inv, toReal_eNorm, prod_inv_distrib, inv_pow, fieldEq, Fintype.card_pi,
         Nat.cast_prod,
@@ -298,11 +300,11 @@ private lemma linkEnergy_fixingSet_le [WeilData E] (Sg : Finset (S.chosenPlaces 
       congr <;> simp [sqrt_eq_rpow, rpow_pow_comm, finsetProd_rpow, ((ht i).2.2.1 _).le,
         prod_nonneg]
     have normPositive (a : Fin 𝔰.ϱ) (v : NumberField.InfinitePlace E) :
-        0 < ‖Φ v (p a).1.1‖ := norm_pos_iff.2 ((map_ne_zero (Φ v)).mpr (p a).1.ne_zero)
+        0 < ‖Φ v (p a).val.val‖ := norm_pos_iff.2 ((map_ne_zero (Φ v)).mpr (p a).val.ne_zero)
     have productNe (a : Fin 𝔰.ϱ) :
-        (∏ v, ‖Φ v (p a).1.1‖) ≠ 0 :=
+        (∏ v, ‖Φ v (p a).val.val‖) ≠ 0 :=
       Finset.prod_ne_zero_iff.2 fun v _ ↦ (normPositive a v).ne'
-    have totalNe : (∏ a : Fin 𝔰.ϱ, ∏ v, ‖Φ v (p a).1.1‖) ≠ 0 :=
+    have totalNe : (∏ a : Fin 𝔰.ϱ, ∏ v, ‖Φ v (p a).val.val‖) ≠ 0 :=
       Finset.prod_ne_zero_iff.2 fun a _ ↦ productNe a
     apply (div_eq_iff (mul_ne_zero (mul_ne_zero (pow_ne_zero _ totalNe) totalNe)
       (Finset.prod_ne_zero_iff.2 fun a _ ↦ pow_ne_zero _ (productNe a)))).2
@@ -397,21 +399,21 @@ lemma energy_compl_besselS_le [StablyUnram E] i :
     choose X Y e h using (h · bot_le)
     have firstRow := congrFun (e 0) (𝔰.besselFrame 0)
     have tail i := (h 0).2.2 i.succ (Fin.succ_pos i)
-    have firstEntry : ζ = γ.1.1 (𝔰.besselFrame 0) (𝔰.besselFrame 0) := by
+    have firstEntry : ζ = γ.val.val (𝔰.besselFrame 0) (𝔰.besselFrame 0) := by
       simpa [Matrix.mulVec_apply_eq_sum, Matrix.one_apply, Fin.sum_univ_succ,
         (h 0).1, (h 0).2.1, fun i ↦ (tail i).1, fun i ↦ (tail i).2] using firstRow
     have h3 : (1⁻¹ * stdEmbFin (U.of isUnit_one (scalar Unit ζ) (by simp [mul_comm, hζ])) *
-        1).1 () () = k.1.1 (𝔰.besselFrame 0) (𝔰.besselFrame 0) := by
+        1).val () () = k.val.val (𝔰.besselFrame 0) (𝔰.besselFrame 0) := by
       have entry := congrFun₂ (hk ▸ frameImage_termPosition) (𝔰.besselFrame 0) 0
       simp_all [classCoord_eq_fromBlocks, Matrix.mul_apply, U.of,
         Fintype.sum_sum_type, Matrix.one_apply, finAdeleMat, frameImage, submatrix_apply]
     have := S.eq_one_of_reduceAt_eq_one (by simp; omega) _ (mem_Kf.2 fun _ _ ↦
-      h3 ▸ k.2.isIntMatrix _ _) fun w ↦ by
+      h3 ▸ k.property.isIntMatrix _ _) fun w ↦ by
       ext; convert hs ▸ reduction_apply_congr 1 i w
         (mem_besselS_iff_frameImage.1 ht (𝔰.besselFrame 0) 0 bot_le)
       · use congr(reduceAt _ ⟨$h3, _⟩)
       · simp
-    cases (by simpa [U.of] using congr($this.1 () ()) : ζ = 1)
+    cases (by simpa [U.of] using congr($(this).val () ()) : ζ = 1)
     cases n (mem_besselS_iff_frameImage.2 fun j ↦
       wellFounded_lt.fix fun b ↦ by clear * - e h; grind [congrFun
       (e b) j, mulVec_apply_eq_sum, Fintype.sum_eq_single b, Matrix.one_apply, submatrix_apply])
@@ -442,8 +444,8 @@ lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ �
     · rw [Finset.sum_eq_zero (by simp; grind [fixingSet])]; bound
     choose! L hL using fun s (e : s ∉ S.fixingSet A D) h ↦ by simpa using (e ⟨hA s h, .inr ⟨w, ·⟩⟩)
     grw [← Finset.sum_fiberwise _ L, sum_le_card_nsmul _ _ (3 * univ.sum Θ / S.b ^ 10)
-      fun l _ ↦ let F b := frameImage (cond b (S.latMiddle (ResField w.1)).splitGram 1) *
-        inclMatrix (ResField w.1) (Fin.castLE l.is_le)
+      fun l _ ↦ let F b := frameImage (cond b (S.latMiddle (ResField w.val)).splitGram 1) *
+        inclMatrix (ResField w.val) (Fin.castLE l.is_le)
       (le_div_iff₀' (by bound)).2 (.trans ?_ ((card_mul_sum_det_le (.mk' (· 0 w) (by simp)) F h0 hu
       (univ.sum Θ / S.b ^ (6 * 𝔰.k)) (by bound) fun b v hv ↦ by
       grw [sum_filter, ih _ (ssubset_insert hw) _ (fun a ↦
@@ -483,7 +485,7 @@ lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ �
         grw [← sq_le_sq₀, mul_pow, sq_sqrt, card_eq_nat_card, card_resField_eq_levelPrime, hq, hq]
         focus
           simp only [Fintype.card_fin, ← pow_mul, card_sum, card_unique, ← pow_add]
-      all_goals (repeat bound [l.2])
+      all_goals (repeat bound [l.isLt])
 
 /-- Under `Filling.IsAdmissible`, let x be a central idempotent of ℂ[𝐆_i]. The ℓ² norms of the rows
 of the block matrix (∑_t x(t)ν⁻¹A_T(c, t⁻¹, c')), T the complement of 𝐒(E⁺), sum to at most
@@ -515,8 +517,8 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
     choose k hk using fun v ↦ exists_toBesselH_eq (Membership.mem.ratToInf_mem_unitriangularOn hη v)
     let A v := (S.besselSys v).rep (k v)
     let := @instDecidableEqProd
-    let tensor : Matrix S.BesselCoord S.BesselCoord ℂ := kroneckerPi fun v ↦ (A v).1
-    have starTensor : star tensor = kroneckerPi (fun v ↦ star (A v).1) := by
+    let tensor : Matrix S.BesselCoord S.BesselCoord ℂ := kroneckerPi fun v ↦ (A v).val
+    have starTensor : star tensor = kroneckerPi (fun v ↦ star (A v).val) := by
       ext i j
       simp [tensor, kroneckerPi, Matrix.star_apply]
     let rotation : Matrix S.BesselCoord S.BesselCoord ℂ :=
@@ -535,10 +537,10 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
     let conjugated := UnitaryGroup.map_star (⟨rotation, rotationMem⟩ :
       Matrix.unitaryGroup S.BesselCoord ℂ)
     let product :=
-      Matrix.kronecker (1 : Matrix S.BesselCoord S.BesselCoord ℂ) conjugated.1
+      Matrix.kronecker (1 : Matrix S.BesselCoord S.BesselCoord ℂ) conjugated.val
     have productMem : product ∈ unitary (Matrix (S.BesselCoord × S.BesselCoord)
         (S.BesselCoord × S.BesselCoord) ℂ) :=
-      kronecker_mem_unitary (one_mem _) conjugated.2
+      kronecker_mem_unitary (one_mem _) conjugated.property
     let operator := toEuclideanCLM (𝕜 := ℂ) product
     have mapped : operator ∈ unitary _ :=
       Unitary.map_mem (toEuclideanCLM (𝕜 := ℂ)) productMem
@@ -556,7 +558,8 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
       kroneckerMap_apply, Matrix.one_apply, map_apply, Matrix.smul_apply, map_inv₀, ite_mul,
       one_mul, zero_mul, sum_prod_type, sum_ite_irrel, sum_const_zero, Finset.sum_ite_eq, mem_univ,
       ↓reduceIte, operator, product, conjugated, rotation, tensor]
-    simp only [besselFn, Pi.mul_apply, hk, Pi.inv_apply, ((besselSys ..).tail.isBesselFunction _).3,
+    simp only [besselFn, Pi.mul_apply, hk, Pi.inv_apply,
+        ((besselSys ..).tail.isBesselFunction _).map_H,
       ofLp_toEuclideanCLM, ↓mulVec_eq_sum, op_smul_eq_smul, Finset.sum_apply, Pi.smul_apply,
       transpose_apply, smul_eq_mul, Fintype.prod_sum, prod_mul_distrib, map_sum, map_mul, map_prod,
       mul_sum, kroneckerPi, of_apply]

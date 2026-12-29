@@ -73,7 +73,7 @@ include ho
 lemma KummerChart.mem_cupOrthogonal_of_scaledCupBounds {Q} (hc : Q ≤ InClass F ⊥ U) (hL :
   InClass F ⊥ U' L) e x (H : ∀ Y a (P : (k.universalSide ζ hF (hc Y
   a)).SidePairing (k.universalSide ζ hF hL)) c, P.ScaledCupBounds e c x) :
-  (p : O) ^ e • x.1 ∈ cupOrthogonal Q L := fun Y P b y c ↦ mod_cast H Y b P ⟨y, c⟩ ho
+  (p : O) ^ e • x.val ∈ cupOrthogonal Q L := fun Y P b y c ↦ mod_cast H Y b P ⟨y, c⟩ ho
 
 /-- Unramified chart, p ≥ 5, L crystalline, U and U' in opposite windows, size and gap conditions.
 Z_f(L) is orthogonal to crystalline lattices with jumps in U if neither U nor U' meets
@@ -141,16 +141,18 @@ lemma tame_types_exponent (hj : Surjective Γ.overGp.toGp) {F K} (hL : InClass F
   obtain ⟨t, hm⟩ := d.isWeilPair_tameGen, show d.e ≤ p ^ r ^ 2 by
     grw [he, Nat.le_of_dvd _ (lcm_dvd_prod ..), prod_le_pow_card _ _ (p ^ r)] <;> simp_all
       [← pow_mul, sq, l.out.one_lt, le_add_right, pow_le_pow_iff_right₀, Nat.one_le_iff_ne_zero]
-  let J := MulEquiv.ofBijective toGp ⟨ho.1.2, hj⟩
-  have w (g : inertiaGroup ..) := isWeilPair_zero_iff.2 ((J.apply_symm_apply g.1).symm ▸ g.2)
+  let J := MulEquiv.ofBijective toGp ⟨ho.toIsEmbedding.injective, hj⟩
+  have w (g : inertiaGroup ..) := isWeilPair_zero_iff.2 ((J.apply_symm_apply g.val).symm ▸
+      g.property)
   have A {K U} (hK : ∀ s, IsWeilPair (toGp s) 0 → IsTameType p r N (K s)) L (H : InClass F K ..) :
     InClass (O := O) _ ⊥ U L := ⟨.mono
     ((isAdmissible_comp_iff ..).1 ((H.isPotCrys.comp _).isCrystalline_of_inertia_fixes fun s u ↦ by
-    simpa [linearFrob, Dpcris, ← map_nearOne _ ho.1.2 (@OverGp.isOpen_range d.Γ' ..)] using!
+    simpa [linearFrob, Dpcris,
+        ← map_nearOne _ ho.toIsEmbedding.injective (@OverGp.isOpen_range d.Γ' ..)] using!
       (isLocalGalois_padic.tame_inertia isUniformiser_ell
       (valuation_natCast_eq_one d.tame) d.varpi_pow_eq ⟨⟨(linearFrob _ · 0) ∘ _, by simpa using
       (linearFrob_pow H.isPotCrys t 0)⟩, by simp [linearFrob_mul H.isPotCrys (w _) (w _)]⟩
-      (Subgroup.isOpen_of_mem_nhds _ ((nhds _).3 (continuous_subtypeVal.tendsto 1
+      (Subgroup.isOpen_of_mem_nhds _ ((nhds _).sets_of_superset (continuous_subtypeVal.tendsto 1
       (mem_comap'.1 H.isPotCrys.eventually_linearFrob_eq_one)) fun g ↦ (· (J.right_inv _) (w g))))
       fun g ↦ by simpa [he] using (H.2.2 _ _ (hK _ (w g)).1 (w g)).2).1 (x :=
       ⟨J s, isWeilPair_zero_iff.1 u⟩) (d.apply_varpi s))) (sup_le nearOne_le le_rfl), H.2.1, nofun⟩

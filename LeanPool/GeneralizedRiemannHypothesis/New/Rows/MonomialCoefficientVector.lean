@@ -60,7 +60,7 @@ lemma Data.Pair.norm_conj_intAlgPart_le {P} {D} {p : @Pair P D} {n} [Fintype n] 
   simpa [denomBound, H, log_mul, NeZero.ne] using D.le_of_hasLogBound
 
 lemma Data.iota_goodProjTranslate_apply {P} {D : Data P} ϑ s z g : (ι ϑ (D.goodProjTranslate s
-  z).1).1 g = ∑ t, (Nat.card D.G * D.e₀.coeff t) • (ι ϑ z).1 (g * groupLift ϑ (t * s)) := by
+  z).val).val g = ∑ t, (Nat.card D.G * D.e₀.coeff t) • (ι ϑ z).val (g * groupLift ϑ (t * s)) := by
   simp [asAlgebraHom_eq_sum, ← mul_apply_eq_comp, ← map_mul, iota_principalRep, Finset.smul_sum,
     mul_smul]
 
@@ -70,19 +70,20 @@ so is a·ι(|𝐆|e₀sz), with e₀ =
 `Data.e₀`. -/
 lemma Data.goodProjTranslate_mem_integralForms {P} {D : Data P} {l} [Fact l.Prime] (j :
   PadicPlace l) {ϑ} {a : ℂ} {z} (h : a • iotaAtLevel ϑ z ∈ LevelForm.integralForms j) s :
-  a • iotaAtLevel ϑ (D.goodProjTranslate s z).1 ∈ LevelForm.integralForms j := fun _ ↦ by
+  a • iotaAtLevel ϑ (D.goodProjTranslate s z).val ∈ LevelForm.integralForms j := fun _ ↦ by
   erw [weylGauge_smul, iota_goodProjTranslate_apply, ← weylGauge_smul, Finset.smul_sum]
   apply weylGauge_sum_le <;> intros
   · simp
   · grw [smul_comm, weylGauge_smul, norm_le_one_of_isIntegral, one_mul, ← weylGauge_mul]
-    exacts [h _, Kf_le_localLevel (groupLift ..).2, norm_nonneg _,
+    exacts [h _, Kf_le_localLevel (groupLift ..).property, norm_nonneg _,
       D.isCentralProj_e₀.isChar.isIntegral _]
 
 /-- For the trivial twist, σ in Aut ℂ and s in 𝐆: if all values of σι_μ(z) have squared norm at
 most e^B, then σι_μ(|𝐆|e₀sz) has squared class-sum norm at most exp(x^99 + B). -/
 lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {z s B} (h : ∀ g,
-  weylNormSq (σ ∘ (D.ι .one z).1 g)
-  ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).1).normSqAt σ ≤ exp (D.x ^ 99 + B) := by
+  weylNormSq (σ ∘ (D.ι .one z).val g)
+  ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).val).normSqAt σ ≤
+  exp (D.x ^ 99 + B) := by
   have k s := by simpa [apply_ite, inv_mul_eq_one] using (Finset.single_le_sum (by simp)
     (Finset.mem_univ s)).trans ((D.isCentralProj_e₀.map σ).sum_norm_conv_le (.id _)
     (Pi.single 1 (1 : ℂ)))
@@ -112,7 +113,7 @@ lemma exists_int_vector_harmonicPoly_eq {P} {D : Data P} {n} [Fintype n] (X :
   LValueData D.E n) {r} (e : Fin r ↪ n) {α : _ →₀ ℕ} (hα : ∀ τ, ∑ i, α (τ, i, ()) = X.jetDeg τ) :
   ∃ v : _ → ℤ, X.auxPair.harmonicPoly (star ((↑) ∘ v)) = ((∏ τ, (X.jetDeg τ)!) / α.prod fun _ k ↦
   (k ! : ℂ)) • renameRowsCols e id (monomial α 1) ∧ ∀ {R} [CommRing R] [IsDomain R] [CharZero R]
-  {g : _ → GL n R} {w}, w = (↑) ∘ v → (∀ i a b, (g i).1 b (e a) = ite (b = e a) 1 0) →
+  {g : _ → GL n R} {w}, w = (↑) ∘ v → (∀ i a b, (g i).val b (e a) = ite (b = e a) 1 0) →
   weylRep _ X.auxPair.detExp g *ᵥ w = w := ⟨fun k ↦ (nablaBasis ℤ _ _ k).coeff ?δ,
   rename_injective _ (by simp) ((X.toPoly_eq_rename_harmonicPoly _).symm.trans ((range_toPoly.ge
   (by

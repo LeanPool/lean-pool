@@ -56,10 +56,10 @@ lemma isAdicComplete_of_free [IsAdicComplete I S] [Free S M] [Module.Finite S M]
 g(f) ∈ I^n C whenever β(f) ∈ I^{2n} M. Then g = G ∘ β for some S-linear G: M → C. -/
 lemma exists_adic_extension (g : F →ₗ[S] C) (h₁ : Surjective (mkQ (I • ⊤) ∘ₗ β)) (h₂ : ∀ n,
   comap β (I ^ (n + n) • ⊤) ≤ comap g (I ^ n • ⊤)) : ∃ G : M →ₗ[S] C, ∀ f, G (β f) = g f :=
-  ⟨(ofLinearEquiv I _).symm.1 ∘ₗ (LinearMap.quotKerEquivOfSurjective _
+  ⟨(ofLinearEquiv I _).symm.toLinearMap ∘ₗ (LinearMap.quotKerEquivOfSurjective _
   (map_surjective_of_mkQ_comp_surjective h₁)).congrLeft _ ℕ (liftQ _ (map I g) ((mk_surjective I
-  F).forall.2 fun a h ↦ ext (((a.map I g).2 (by simp)).trans <| zero.2 <| h₂ · (zero.1
-  congr($h.1 _) :)))) ∘ₗ of I _, by simp [← map_of, LinearEquiv.symm_apply_eq]⟩
+  F).forall.2 fun a h ↦ ext (((a.map I g).property (by simp)).trans <| zero.2 <| h₂ · (zero.1
+  congr($(h).val _) :)))) ∘ₗ of I _, by simp [← map_of, LinearEquiv.symm_apply_eq]⟩
 
 attribute [local simp] Ideal.span_insert pow_succ' mul_smul sup_smul mem_sup span_smul_eq
 
@@ -128,9 +128,9 @@ lemma free_finite_of_rank_le {S M : Type} [CommRing S] [Nontrivial S] [AddCommGr
     I M) (hz : ∀ x y : M, z • x = p • y → ∃ w, x = p • w) (d : ℕ) (hd : Module.rank S M ≤ d)
     (hp : ∀ x : M, p • x = 0 → p = 0 ∨ x = 0 := by simp) : Module.Free S M ∧ Module.Finite S M :=
   let ⟨c, _⟩ := Lift.exists_adicBasis hI hz
-  have li := linearIndependent_iff.2 (by simp_all [Finsupp.ext_iff, ← c.5])
+  have li := linearIndependent_iff.2 (by simp_all [Finsupp.ext_iff, ← c.dual])
   have := Cardinal.mk_lt_aleph0_iff.1 (by grw [li.cardinal_le_rank, hd]; simp)
-  (fun e ↦ ⟨.of_equiv e, .equiv e⟩) (.ofBijective _ ⟨li, surjective_of_mkQ_comp_surjective c.4⟩)
+  (fun e ↦ ⟨.of_equiv e, .equiv e⟩) (.ofBijective _ ⟨li, surjective_of_mkQ_comp_surjective c.dense⟩)
 
 namespace Lift.AdicBasis
 
@@ -148,7 +148,7 @@ all sufficiently large finite sets F of indices, y − Σ_{i∈F} λ_i(y) b_i li
 lemma eventually_sub_sum_mem y n : ∀ᶠ F in .atTop, y - ∑ i ∈ F,
   c.coord i y • c.b i ∈ I ^ n • (⊤ : Submodule S A) :=
   Filter.mem_atTop_sets.2 (((map_surjective_of_mkQ_comp_surjective c.dense).comp (mk_surjective I _)
-  (of I A y)).imp' (· n |>.1) fun f e F hF ↦ have hf := SModEq.sub_mem.1 congr($e.1 n).symm
+  (of I A y)).imp' (· n |>.1) fun f e F hF ↦ have hf := SModEq.sub_mem.1 congr($(e).val n).symm
   (sub_mem_iff_right _ hf).1 (by simp [linearCombination_apply_of_mem_supported _ hF, sum_mem,
       ← F.sum_sub_distrib, ← sub_smul, smul_mem_smul, c.coord_sub_mem_pow hf]))
 
@@ -158,7 +158,7 @@ lemma mem_of_coord {P : Submodule S A} {n y} (hP : I ^ n • ⊤ ≤ P) (h : ∀
   hP (c.eventually_sub_sum_mem y n).exists.choose_spec]
 
 lemma eq_zero_of_coord [H : IsHausdorff I A] {y} (h : ∀ i, c.coord i y = 0) :
-    y = 0 := H.1 _ (by simp_all [SModEq, c.mem_of_coord le_rfl])
+    y = 0 := H.haus' _ (by simp_all [SModEq, c.mem_of_coord le_rfl])
 
 end Lift.AdicBasis
 
@@ -324,9 +324,10 @@ in A equals θ(a) in the ring of integers of C_p. -/
 
 /-- The map θ: B^+ → C_p extends θ on A: for a in the period ring A, θ of the image of a in B^+
 equals θ(a), viewed in C_p. -/
-@[simp] lemma thetaBPlus_algebraMap_Amax (a : Amax) : thetaBPlus a = (thetaAmax a).1 := lift_eq _ a
+@[simp] lemma thetaBPlus_algebraMap_Amax (a : Amax) : thetaBPlus a = (thetaAmax a).val :=
+    lift_eq _ a
 
-@[simp] lemma thetaBPlus_ainf : thetaBPlus a = (theta a).1 :=
+@[simp] lemma thetaBPlus_ainf : thetaBPlus a = (theta a).val :=
   (thetaBPlus_algebraMap_Amax _).trans (by simp)
 
 /-- The ring homomorphism θ: B^+ → C_p is surjective. -/

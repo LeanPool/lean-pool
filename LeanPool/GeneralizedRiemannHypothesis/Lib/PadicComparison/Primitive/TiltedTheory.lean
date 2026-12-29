@@ -37,12 +37,13 @@ def locConstToTilt : genericTest ⋙ testIncl ⋙ locConstAlg ⟶ tilt ⋙ restr
     @exists_ringHom_of_locallyConstant _ (ModP c.ProdRing p) _ _ (algebra ..)
   refine Iso.inv (NatIso.ofComponents (F := ringFunctor ⋙ locConstAlg) (fun c ↦
     isoMk (.ofBijective (locConstAlg.map (ofHom
-    (algebraMap c.ProdRing _))).1 ⟨(coe_injective <| ((denseRange_comap_iff_ker_le_nilRadical _).2
+    (algebraMap c.ProdRing _))).hom' ⟨(coe_injective <|
+    ((denseRange_comap_iff_ker_le_nilRadical _).2
     (bot_le.trans' c.eq_zero_of_algebraMap_genericRing)).equalizer ·.continuous ·.continuous <|
     coe_inj.2 ·), locConst_comap_surjective _ (c.isTest.isComparableRing_of_associated
     exists_associated_localization)⟩)) fun f ↦ .symm (locConstAlg.map_commSq ⟨hom_ext
     (ext (mapGeneric_algebraMap f))⟩).w) ≫ ⟨fun c ↦ ConcreteCategory.ofHom (.mk' (.codRestrict
-    (.pi fun _ ↦ (φ c).comp (locConstAlg.map (ofHom (mk _))).1.1) (subring ..) fun _ _ ↦
+    (.pi fun _ ↦ (φ c).comp (locConstAlg.map (ofHom (mk _))).hom'.toRingHom) (subring ..) fun _ _ ↦
     (map_pow ..).symm.trans congr(φ c $(by ext; apply pow_card))) (map_smul _)), fun c _ f ↦ ?_⟩
   ext; exact ext fun _ ↦ toPiLocalization_injective _ (funext fun _ ↦ .trans
     (by
@@ -50,7 +51,8 @@ def locConstToTilt : genericTest ⋙ testIncl ⋙ locConstAlg ⟶ tilt ⋙ restr
       all_goals
         symm
         apply h)
-    (Localization.localRingHom_to_map _ _ (quotientMap _ f.1 (by simp)) (comap_asIdeal ..) _))
+    (Localization.localRingHom_to_map _ _ (quotientMap _ f.toRingHom (by
+    simp)) (comap_asIdeal ..) _))
 
 /-- The functor from test rings to O^♭-algebras sending S to O^♭ ⊗ LC(S), the tensor product
 over 𝔽_p, LC(S) the locally constant functions Spec S → 𝔽_p. -/
@@ -58,7 +60,8 @@ abbrev oFlatLocConst := (testIncl ⋙ locConstAlg) ⋙ algBaseChange OFlat
 
 /-- The natural map of O^♭-algebras from O^♭ ⊗ LC(Spec R[1/p], F_p) to the tilt R^♭, for p-adic
 tests with ring R, LC denoting locally constant functions. -/
-def primitiveMap : genericTest ⋙ oFlatLocConst ⟶ tilt := (baseChangeTranspose ..).2 locConstToTilt
+def primitiveMap : genericTest ⋙ oFlatLocConst ⟶ tilt :=
+    (baseChangeTranspose ..).invFun locConstToTilt
 
 end
 
@@ -67,15 +70,16 @@ variable {p} (Ω) [CommRing.{0} Ω] [InvertsPrime Ω p] [Algebra Ω ℂ_[p]] (M)
 omit [Algebra Ω ℂ_[p]] in
 /-- If the tilt map kills the ideal of sections vanishing near `I`, the generic map kills `I`. -/
 lemma killsGeneric_of_tiltNearZeros {c d : PadicTest} {f : c ⟶ d}
-    {I : Ideal c.GenericRing} (hf : c.nearZeros I (tilt.map · |>.1 |> ker) ≤ ker (tilt.map f).1) :
+    {I : Ideal c.GenericRing} (hf : c.nearZeros I (tilt.map · |>.1 |> ker) ≤
+        ker (tilt.map f).hom') :
     I ≤ ker (mapGeneric f) := by
   intro a ha
   let ι : c.ProdRing →+* c.GenericRing := algebraMap c.ProdRing c.GenericRing
   obtain ⟨r, associated⟩ : ∃ r : c.ProdRing, Associated (ι r) a := exists_associated_localization a
-  suffices vanishes : f.1 r = 0 from
+  suffices vanishes : f.toRingHom r = 0 from
     mem_of_dvd _ associated.dvd (by rw [mem_ker, mapGeneric_algebraMap, vanishes, map_zero])
   refine eq_of_forall_pow_dvd_sub (p : d.ProdRing) fun n ↦ ?_
-  obtain ⟨e, idempotent, hdiv, hdiv'⟩ := c.isTest.2 r (p ^ n)
+  obtain ⟨e, idempotent, hdiv, hdiv'⟩ := c.isTest.isComparableRing r (p ^ n)
   have eMem : ι e ∈ I := I.mem_of_dvd
     (associated.dvd'.trans ((algebraMap_pow_isUnit (p : c.ProdRing) n).dvd_mul_right.mp
       (by simpa only [map_mul, map_pow] using map_dvd ι hdiv))) ha
@@ -85,15 +89,15 @@ lemma killsGeneric_of_tiltNearZeros {c d : PadicTest} {f : c ⟶ d}
     have value : mapGeneric g (1 - ι e) = 1 :=
       hg.mul_eq_left.mp ((idempotent.map ι).one_sub.map _).eq
     rw [_root_.map_sub, map_one, sub_eq_self, mapGeneric_algebraMap] at value
-    have kills : g.1 e = 0 := d'.eq_zero_of_algebraMap_genericRing _ value
+    have kills : g.toRingHom e = 0 := d'.eq_zero_of_algebraMap_genericRing _ value
     exact Subtype.ext (funext fun _ ↦ (congrArg (Ideal.Quotient.mk _) kills).trans (map_zero _))
-  have eMod : f.1 e ∈ Ideal.span {(p : d.ProdRing)} := eq_zero_iff_mem.mp <|
+  have eMod : f.toRingHom e ∈ Ideal.span {(p : d.ProdRing)} := eq_zero_iff_mem.mp <|
     (congrArg (Perfection.coeff (ModP d.ProdRing p) p 0) (hf εMem)).trans (map_zero _)
-  have eJac : f.1 e ∈ Ring.jacobson d.ProdRing := by
+  have eJac : f.toRingHom e ∈ Ring.jacobson d.ProdRing := by
     simpa only [Ideal.jacobson_bot] using HenselianRing.jac eMod
-  have unit : IsUnit (1 - f.1 e) := by
+  have unit : IsUnit (1 - f.toRingHom e) := by
     simpa [neg_add_eq_sub] using (Ring.mem_jacobson_iff.1 eJac) (-1)
-  exact unit.dvd_mul_left.mp (by simpa using map_dvd f.1 hdiv')
+  exact unit.dvd_mul_left.mp (by simpa using map_dvd f.toRingHom hdiv')
 
 /-- The theory (ℓ = p) on p-adic tests along R ↦ R[1/p] with coefficient R^♭ ⊗ M over O^♭, assuming
 the coefficient satisfies `IsAcyclicOnPerfect` (acyclicity on every perfect O^♭-algebra). -/
@@ -102,11 +106,11 @@ def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
   have B c I := surjective_and_dies_of_quotient_sieve tilt (R := killingMaps (ringOf
     (genericTestOver Ω)) I) (ofHom (mkₐ _ (J c I))) (fun f h ↦ ⟨ofHom (liftₐ _ _ fun _ ⟨_, k, l⟩ ↦ l
     _ f ⟨1, .symm (by simpa using! le_comap_of_map_le h.le k)⟩), rfl, fun _ e ↦ hom_ext (algHom_ext
-    _ congr($e.1))⟩) (fun f g h ↦ (map_eq_bot_iff_le_ker _).2
+    _ congr($(e).hom'))⟩) (fun f g h ↦ (map_eq_bot_iff_le_ker _).2
     (killsGeneric_of_tiltNearZeros Ω (f := f) (I := I) (by
       intro x hx
       rw [← h, RingHom.mem_ker]
-      change g.1 ((mkₐ OFlat (J c I)) x) = 0
+      change g.hom' ((mkₐ OFlat (J c I)) x) = 0
       have killed : (mkₐ OFlat (J c I)) x = 0 := Ideal.Quotient.eq_zero_iff_mem.2 hx
       rw [killed, map_zero]))) (@ac _ (@perfectRing_of_pow_surjective _ _
     _ _ p_eq_zero_of_algebra_oFlat ((isRadical_iff_quotient_reduced _).1 fun _ ⟨n, h⟩ ↦ by
@@ -114,7 +118,7 @@ def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
     refine ⟨a, ha, fun d f hf ↦ ?_⟩
     have : IsReduced (tilt.obj d) := isReduced_of_perfectRing (isPerfectTorsionFree_tilt _).1
     exact isRadical_bot.comap _ ⟨n, dies d f hf⟩)
-    (Quot.ind (c.isPerfectTorsionFree_tilt.1.1.2.forall.2 (⟨⟦·⟧, rfl⟩)))))
+    (Quot.ind (c.isPerfectTorsionFree_tilt.1.bijective_frobenius.2.forall.2 (⟨⟦·⟧, rfl⟩)))))
   ⟨⟨tilt ⋙ moduleCoeff (tensorCoeff M),
     fun c x ↦ congr(⟨$(by simp [← Nat.cast_smul_eq_nsmul OFlat])⟩),
     let _ : EmbeddedInQpBar p ℚ := {}
@@ -122,10 +126,10 @@ def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
     |>.map_prod (moduleCoeff (tensorRight _) ⋙ forget _))⟩⟩,
     (B · · |>.1 (ULift.map_surjective.2 (LinearMap.rTensor_surjective _ exists_rep))),
     fun c I x h n _ l ↦ (mem_span.1 ((range_map_eq_span_tmul ..).le ((rTensor_mkQ M ((J c
-    I).restrictScalars OFlat)).le congr($((B ..).2 x h).1))) (c.nearZeros I ((tilt ⋙ tensorCoeff
+    I).restrictScalars OFlat)).le congr($((B ..).2 x h).down))) (c.nearZeros I ((tilt ⋙ tensorCoeff
     M).map · |>.1.ker)) (by
       rintro _ ⟨y, m, rfl⟩
-      obtain ⟨a, ha, dies⟩ := y.2
+      obtain ⟨a, ha, dies⟩ := y.property
       refine ⟨a, ha, fun d f hf ↦ ?_⟩
       simpa using! congr($(dies d f hf) ⊗ₜ m))).elim
     fun a h ↦ ⟨_, (n.sub_mem_iff_left (l h.1)).1.mt n.one_notMem, (congr(⟨$(h.2 · · ·)⟩))⟩⟩

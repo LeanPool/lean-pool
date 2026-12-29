@@ -77,7 +77,7 @@ private def ballFormAt (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
 private def ballForm (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
     (H : Matrix D.Index D.Index ℂ) (β : Matrix D.Index D.Index E) :
     RealVectors E D.Index →L[ℝ] BallFibre E D.Index →L[ℂ] ℂ :=
-  (restrictScalars ℝ toContinuousLinearMap.1 ∘ₗ ∑ v, ballFormAt (D := D) e H β v)
+  (restrictScalars ℝ toContinuousLinearMap.toLinearMap ∘ₗ ∑ v, ballFormAt (D := D) e H β v)
     |>.toContinuousLinearMap
 
 private lemma ballForm_apply (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
@@ -143,7 +143,7 @@ reflection in conj(e⁻¹(1,b)) and period map `ballPeriod` at (1,b). -/
 lemma exists_analyticFamily_positiveBall e {H} (hS : IsConnected (positiveBall e H)) (hn : ∀ y ≠ 0,
   (e (star y)).1 = 0 → star y ⬝ᵥ H
   *ᵥ y < 0) {ℓ g β} (hβ : IsSignedFrameFor g ℓ β) (hH : β.map (Φ v₀) = H) : ∃ f : AnalyticFamily D,
-  f.U.1 = positiveBall e H ∧ f.frame = g ∧ ∀ b ∈ f.U, f.reflection b =
+  f.U.carrier = positiveBall e H ∧ f.frame = g ∧ ∀ b ∈ f.U, f.reflection b =
   formReflection H (star (e.symm (1, b))) ∧ ⇑(f.torus b).Q = ⇑(ballPeriod E e H (1, b)) := by
   let f := ballFormAt (D := D) e H β
   have U : IsOpen (positiveBall e H) := by apply isOpen_lt <;> fun_prop
@@ -273,7 +273,7 @@ and vectors Q_b⁻¹(z_i) + P_i, Q_b the period map. -/
 and period maps, forms B scaled by the c > 0 with c·γᴴγ in ℤ̂^×. -/
 def AnalyticFamily.heckeTranslate (f : AnalyticFamily D) (γ : GUPlus E D.Index) :
   AnalyticFamily D := by
-  choose c h k using γ.2.1
+  choose c h k using γ.property.1
   exact ⟨_, f.isConnected, f.frame * γ, _, fun b ↦ let x := f.torus b
     ⟨⟨_, _, c • x.B, x.isFrameFor.mul_iff.2 k,
       x.isPeriodMap, by simp [x.re_symm], by simp [map_rat_smul, x.riemannForm_eq, Rat.smul_def,
@@ -351,11 +351,13 @@ private lemma eval_localTerm_eq_mul_det {ν : ℕ} {z : GL D.Index E} {j : D.Ind
 If z : o·(g,α) ≅ o at level K(𝔑), z separable, o.reflection = `eigenReflection` True z μ, then z :
 A(q)·(g,α) ≅ A(Kq) near 0, K linear, `localTerm`(t) = `localTerm`(0)·det(1 − tK). -/
 lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticFamily D, 0 ∈ f.U ∧
-  f.ballPoint o.P 0 = o ∧ (∀ a : ModuliPoint E D.Index ν, a.x = o.x → ∃ p ∈ f.U.1 ×ˢ .univ,
-  f.ballPoint 0 p = a) ∧ ∀ {g α z μ}, z.1.charpoly.Separable → o.reflection = eigenReflection True z
+  f.ballPoint o.P 0 = o ∧ (∀ a : ModuliPoint E D.Index ν, a.x = o.x → ∃ p ∈ f.U.carrier ×ˢ .univ,
+  f.ballPoint 0 p = a) ∧ ∀ {g α z μ}, z.val.charpoly.Separable → o.reflection =
+  eigenReflection True z
   μ → (o.act g α).IsLevelIso (levelGU D.Index D.𝔑) z o → ∃ K : Module.End ℂ _, (∀ᶠ q in 𝓝 0,
   ((f.ballPoint o.P q).act g α).IsLevelIso (levelGU D.Index D.𝔑) z (f.ballPoint o.P (K q))) ∧ ∀ t,
-  (localTerm α z.1.charpoly μ).eval t = (localTerm α z.1.charpoly μ).eval 0 * (1 - t • K).det := by
+  (localTerm α z.val.charpoly μ).eval t = (localTerm α z.val.charpoly μ).eval 0 *
+      (1 - t • K).det := by
   have ⟨_, _, _, ⟨β, S⟩, r₀⟩ := o
   obtain ⟨T, hH⟩ := ite_eq_left rfl ▸ S.2 _, S.1.isHermitian_map
   obtain ⟨u₀, hu₀, rfl⟩ := exists_eq_formReflection hH T r₀
@@ -374,8 +376,8 @@ lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticF
     have m : b ∈ f.U := hU.ge (by simpa [*, inv_mul_eq_div, div_div, mul_conj] using hu.1)
     exact ⟨(b, (f.torus b).Q ∘ P), by
       simp [(hf b m).1, m, hb, formReflection, ext_iff_mulVec, funext_iff]; simp [field, *]⟩
-  · obtain ⟨⟨c, h₀⟩, _, a, u⟩ := div_mem k.2.1 R.mem_level.1,
-      (isReflection_eigenReflection hz).2 _ r₀ R.2
+  · obtain ⟨⟨c, h₀⟩, _, a, u⟩ := div_mem k.property.1 R.mem_level.1,
+      (isReflection_eigenReflection hz).2 _ r₀ R.reflection_eq
     obtain ⟨⟨⟩, hc, h₂⟩ := (u _).1 hμ,
       S.similitude_and_root_norm (by simpa [← mul_assoc] using h₀) R.reflection_eq
     set μ := numberedRoots (Ψ.Φ v₀) _ j
@@ -384,15 +386,15 @@ lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticF
       mul_ne_zero_iff.1 (hr.trans_ne (by aesop))
     have hZ x w := by simpa [↓map_conjTranspose_mul_mul,
       dotProduct_mulVec _ _ᴴ, -dotProduct_mulVec] using congr(x ⬝ᵥ ($hc).map (Φ v₀) *ᵥ w)
-    have ⟨N, hY, hN⟩ := exists_roots_eq_erase (star μ) (e.conj (z.1.map (Φ v₀))ᴴᵀ.toLin')
+    have ⟨N, hY, hN⟩ := exists_roots_eq_erase (star μ) (e.conj (z.val.map (Φ v₀))ᴴᵀ.toLin')
       (by simp [*, ← star_mulVec, ← e.symm_apply_eq.1 he₀]) fun w ↦ by
       simpa [hμ, ← he (_ ᵥ* _), ← he (e.symm _), hu₀.ne', h₀] using hZ (e.symm (0, w)) u₀
-    erw [e.charpoly_conj, charpoly_mulVecLin, z.1.charpoly_map (star _)] at hN
+    erw [e.charpoly_conj, charpoly_mulVecLin, z.val.charpoly_map (star _)] at hN
     let G a := fibreEnd (D := D) μ N z a
     let K := ballEnd (D := D) μ N z α
-    refine ⟨K, .mono (((f.U.2.prod f.U.2).preimage (f := fun p ↦ ((K p).1, p.1))
+    refine ⟨K, .mono (((f.U.is_open'.prod f.U.is_open').preimage (f := fun p ↦ ((K p).1, p.1))
       (by fun_prop)).mem_nhds (by simpa)) fun p ⟨h', h⟩ ↦
-      have key a w : (f.torus (K p).1).Q (cmEmbedding a • z.1.map cmEmbedding *ᵥ w) =
+      have key a w : (f.torus (K p).1).Q (cmEmbedding a • z.val.map cmEmbedding *ᵥ w) =
         G a ((f.torus p.1).Q w) := by
         simp [hf _ h, hf _ h', -smul_eq_mul, ← Pi.smul_def]
         simpa [G, K, ballEnd, fibreEnd, star_mulVec,
@@ -403,7 +405,7 @@ lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticF
       by
         simpa [G, K, ballEnd, (f.torus _).Q.eq_symm_apply.2 (key ..)] using R.sub_mem_lattice⟩,
       fun t ↦ ?_⟩
-    have normRoots (r : ℂ) (hr' : r ∈ (z.1.charpoly.map (Φ v₀)).roots) :
+    have normRoots (r : ℂ) (hr' : r ∈ (z.val.charpoly.map (Φ v₀)).roots) :
         r * star r = μ * star μ := (h₂ v₀ r hr').trans hr.symm
     exact eval_localTerm_eq_mul_det (D := D) hz rfl h₀.1 normRoots hN t
 

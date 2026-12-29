@@ -40,18 +40,18 @@ def 𝒮 (_ : Space E n s) := Model (adelicHeis E s) deriving NormedAddCommGroup
 /-- The additive map from ℂ^{places × n} to 𝔸^n that multiplies the coordinates at τ by (2π Im
 τj)^(−1/2) and puts zero at the finite places. -/
 def realVec : (InfinitePlace E × n → ℂ) →+ n → 𝔸 E :=
-  .mk' (fun y i ↦ ((scaleIdele E).1.1 * (y ⟨·, i⟩), 0)) (by simp [mul_add, funext_iff])
+  .mk' (fun y i ↦ ((scaleIdele E).val.1 * (y ⟨·, i⟩), 0)) (by simp [mul_add, funext_iff])
 
 /-- The archimedean part of an adelic vector y in Fock coordinates: the complex numbers (2π Im
 τ(j))^{1/2}·y_{i,τ}, indexed by infinite places τ and coordinates i. -/
-def realCoord (p : _ × _) := (y p.2).1 p.1 / (scaleIdele E).1.1 p.1
+def realCoord (p : _ × _) := (y p.2).1 p.1 / (scaleIdele E).val.1 p.1
 
 /-- For an adelic vector y, the finite adelic vector with coordinates α⁻¹ times the finite part
 of y_i, α the finite idele of the Weil data. -/
-abbrev finCoord i := α⁻¹.1 * (y i).2
+abbrev finCoord i := α⁻¹.val * (y i).2
 
 /-- The adelic vector with finite part αx and zero real part, for a finite adelic vector x. -/
-def finVec (x : n → _) i := ((0, α.1 * x i) : 𝔸 E)
+def finVec (x : n → _) i := ((0, α.val * x i) : 𝔸 E)
 
 attribute [local simp] Finset.mul_sum Space.vecAtPoint adelicSum dotProduct realCoord realVec
 
@@ -170,7 +170,8 @@ real vectors in Fock coordinates with measure `realMeasure`. -/
 abbrev projReal := V.integrated vacVector
 
 /-- For a matrix i over E and spaces V, V' with adelic frames x, x', the adelic matrix x⁻¹ i x'. -/
-def ratMap (V' : Space E _ s') (i : Matrix n n' _) := V.x⁻¹.1 * i.map (toAdele (E := E)) * V'.x.1
+def ratMap (V' : Space E _ s') (i : Matrix n n' _) := V.x⁻¹.val * i.map (toAdele (E := E)) *
+    V'.x.val
 
 open ComplexConjugate IsVacuum
 variable {E : Type _} [Field E] [CMType E] [WeilData E]
@@ -189,7 +190,7 @@ lemma zero_apply : (0 : 𝒮 V) x = 0 := map_zero (_ ∘L _)
 
 @[ext] lemma data_ext {f f' : 𝒮 V} : (∀ x, f x = f' x) → f = f' := DFunLike.ext _ _
 
-instance : ContinuousEval (𝒮 V) _ ℂ := ⟨V.rawTheta.2.comp (by fun_prop)⟩
+instance : ContinuousEval (𝒮 V) _ ℂ := ⟨V.rawTheta.cont.comp (by fun_prop)⟩
 
 /-- Quasi-periodicity under rational vectors: for γ in E^n with image γ′ in the standard adelic
 coordinates of V, the function fTilde(x) = θ(ϱ(x)f) satisfies
@@ -223,7 +224,7 @@ lemma dataInner_vacElem_vacElem : V.dataInner V.vacElem V.vacElem = 1 :=
 
 /-- For every adelic vector y, ⟨vac, ϱ(y)vac⟩ = e(y), where e is the vacuum function `vacuumFn`. -/
 lemma dataInner_rho_of_vacElem : V.dataInner V.vacElem (V.ϱ y V.vacElem) = vacuumFn y := by
-  erw [← conj_modelInner, modelInner_heisOp_vacElem, (adelicSum E s).isVacuum.4]
+  erw [← conj_modelInner, modelInner_heisOp_vacElem, (adelicSum E s).isVacuum.conj_apply]
 
 /-- For every g in G, the matrix coefficient ⟨vac, ω(g)vac⟩ is the inverse of the complex
 conjugate of Δ(g). -/
@@ -292,13 +293,13 @@ end
 /-- For hermitian spaces S, T, the space Hom(S,T), with rational Gram matrix J_T ⊗ J_S^{-T} and
 adelic frame the Kronecker product x_T ⊗ x_S^{-T}. -/
 @[simps -isSimp J] def Space.hom : Space E _ (homSigns s s') := by
-  use! T.J ⊗ₖ S.J⁻¹ᵀ, T.x ⊗ₖ S.x⁻¹.1ᵀ, ↑T.x⁻¹ ⊗ₖ S.xᵀ
+  use! T.J ⊗ₖ S.J⁻¹ᵀ, T.x ⊗ₖ S.x⁻¹.valᵀ, ↑T.x⁻¹ ⊗ₖ S.xᵀ
   repeat simp [gram_point, map_J_inv, map_kronecker, conjTranspose_nonsing_inv]
 
 /-- The restriction of υ to the norm-one ideles, as a character of U(1)(𝔸) trivial on rational
 points. -/
 def WeilData.upsilonU1 :
-    AutChar E := ⟨υ.1.comp ⟨Unitary.toUnits, .of_coeHom_comp (by fun_prop)⟩, fun _ ↦ (υ.2 _ ·)⟩
+    AutChar E := ⟨υ.val.comp ⟨Unitary.toUnits, .of_coeHom_comp (by fun_prop)⟩, fun _ ↦ (υ.2 _ ·)⟩
 
 /-- For a character a of [U(1)] and a natural number k, the Hecke character x ↦ a(x/xBar)
 υ(x)^(−k) of E. -/
@@ -311,7 +312,7 @@ def rankTwist n [Fintype n] := a * WeilData.upsilonU1 ^ (Fintype.card n / 2)
 /-- For characters a, b of [U(1)], the complex character (g, h) ↦ a(det h) b(det g)⁻¹ of G(s) ×
 G(s′). -/
 def pairChar : G E s × G E s' →* ℂ :=
-  Circle.coeHom.comp ((b⁻¹.1.1.comp G.det).coprod (a.1.1.comp G.det))
+  Circle.coeHom.comp ((b⁻¹.val.toMonoidHom.comp G.det).coprod (a.val.toMonoidHom.comp G.det))
 
 /-- The representation (g,h) ↦ a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹) of the product of the two adelic
 unitary groups on the data space of Hom(S,T). -/

@@ -37,13 +37,14 @@ variable {R n A} [CommRing R] [Fintype n] (σ : R →+* R) [StarRing R] (h : ∀
 
 /-- The relation a·z(γ)* = z(γ) between a matrix a, a polynomial z and a unitary γ; when z(γ) is
 invertible it says a = z(γ)/z(γ)*. -/
-abbrev IsRootQuotient a := a * (z.aeval γ.1.1)ᴴ = z.aeval ↑γ
+abbrev IsRootQuotient a := a * (z.aeval γ.val.val)ᴴ = z.aeval ↑γ
 
 variable (n) in
 /-- (1−u)z = 1−u and, for unitary γ of characteristic polynomial P: det z(A) ∈ D whenever P(A) =
 0, and (uγ+1−u)·(Nz)(γ)* = (Nz)(γ), N the σ-norm. -/
-def IsNormRoot := (1 - u) • z = (1 - u) • 1 ∧ ∀ γ : type_of% γ, γ.1.1.charpoly = P →
-  (∀ m (A : Matrix (Fin m) (Fin m) R), P.aeval A = 0 → (z.aeval A).det ∈ D.1.map (Units.coeHom R)) ∧
+def IsNormRoot := (1 - u) • z = (1 - u) • 1 ∧ ∀ γ : type_of% γ, γ.val.val.charpoly = P →
+  (∀ m (A : Matrix (Fin m) (Fin m) R), P.aeval A = 0 →
+      (z.aeval A).det ∈ D.toSubmonoid.map (Units.coeHom R)) ∧
   IsRootQuotient γ (twistedNorm (.map σ) q z) (1 + u • (γ - 1))
 
 variable {σ} (K : Subgroup (type_of% γ))
@@ -53,13 +54,14 @@ a root z gives a = uz(γ)/uz(γ)* with φ(a) = f(g) if jg = γ = Nm a, and δ �
 φ(δ) ≠ 0. -/
 def IsMatchingPair f (φ : _ → ℂ) := (∀ k ∈ K, ∀ δ, φ (k⁻¹ * δ * mapEnd h k) = φ δ) ∧
   ∀ P ∈ (·.1.1.charpoly) '' (j '' Function.support f ∪ twistedNorm (mapEnd h) q '' Function.support
-  φ), P.map σ = P → ∃ z, IsNormRoot n σ q u D P z ∧ ∀ γ a, γ.1.1.charpoly = P →
-  IsRootQuotient γ (u • z) a.1 → (∀ g, j g = γ → twistedNorm (mapEnd h) q a = γ → f g = φ a) ∧ ∀ δ,
+  φ), P.map σ = P → ∃ z, IsNormRoot n σ q u D P z ∧ ∀ γ a, γ.val.val.charpoly = P →
+  IsRootQuotient γ (u • z) a.val → (∀ g, j g = γ → twistedNorm (mapEnd h) q a = γ → f g = φ a) ∧
+      ∀ δ,
   twistedNorm (mapEnd h) q δ = γ → φ δ ≠ 0 → a⁻¹ * δ ∈ K
 
 /-- Every s in K of twisted norm 1 admits t in K with (1−u)t = (1−u)·1 and u·t⁻¹sτ(t) = u·1. -/
 def CocyclesSplit τ := ∀ s ∈ K, twistedNorm τ q s = 1 →
-  ∃ t ∈ K, (1 - u) • t.1.1 = (1 - u) • 1 ∧ u • (t⁻¹ * s * τ t).1.1 = u • 1
+  ∃ t ∈ K, (1 - u) • t.val.val = (1 - u) • 1 ∧ u • (t⁻¹ * s * τ t).val.val = u • 1
 
 attribute [-simp] IsUnit.dvd Polynomial.map_add _root_.map_eq_zero
 
@@ -94,7 +96,8 @@ lemma isMatchingPair_congruence_level {O R n : Type} [CommRing O] [CommRing R] [
   IsUnit (c - star c)) (sM : star m = m) (t : IsTameAtLevel τ p m) (hτ : ∀ x, τ (star x) = star (τ
   x)) [Fintype n] [StarRing R] (_ : StarModule O R) (ic : IsIntegrallyClosedIn O R) {σ} hσ {v M L D
   A j} (em : u * M = m) (hφ : ∀ k ∈ L, mapEnd (n := n) (σ := σ) hσ k ∈ L) : let ι := algebraMap O R
-  (∀ x, ι (τ x) = σ (ι x)) → ι m * v = ι u → ι u * v = v → (∀ g, g ∈ L ↔ ∃ Y, map Y ι = v • (g.1.1 -
+  (∀ x, ι (τ x) = σ (ι x)) → ι m * v = ι u → ι u * v = v → (∀ g, g ∈ L ↔ ∃ Y,
+      map Y ι = v • (g.val.val -
     1)) → (∀ y z h, .mkOfMulEqOne (1 + ι (M * y)) (1 + ι (M * z)) h ∈ D) → CocyclesSplit p (ι u) L
     (mapEnd hσ) ∧ IsMatchingPair (A := A) hσ p (ι u) D j L (indicator L 1 ∘ j) (indicator L 1) := by
   intro ι hιτ hv hv' hL hD
@@ -112,7 +115,7 @@ lemma isMatchingPair_congruence_level {O R n : Type} [CommRing O] [CommRing R] [
       (map_injective inj congr($(show e _ = e 1 by rw [map_twistedNorm (σ := mapEnd hσ), eS,
       ← map_twistedNorm, hN] <;> simp [Units.ext_iff, *, e, U.map])))
     refine ⟨e t, (hL _).2 ⟨u • W, ?_⟩, ?_, by simpa [e, U.map, *, -hW, add_mul, mul_assoc, smul_sub]
-      using (congr(ι u • (e (t⁻¹ * $ht)).1.1))⟩ <;> simp [e, U.map, *, mul_comm v]
+      using (congr(ι u • (e (t⁻¹ * $ht)).val.val))⟩ <;> simp [e, U.map, *, mul_comm v]
   have hg : g ∈ L := by
     rcases h with ⟨x, hx, rfl⟩ | ⟨s, hs, rfl⟩
     · simpa [Set.indicator_apply] using hx
@@ -120,9 +123,9 @@ lemma isMatchingPair_congruence_level {O R n : Type} [CommRing O] [CommRing R] [
   let q := (compRingHom (v • (X - 1))).comp (mapRingHom ι)
   have F {B} [Ring B] [Algebra R B] (A : B) r := by simpa [q, ← hY g hg,
     ← map_aeval_matrix, charpoly_map] using aeval_dvd A (charpoly_dvd_charpoly_aeval_comp (Y :=
-    g.1.1) (q r))
-  have conjugateCharpoly : ((g.1.1).charpoly.map σ) = g.1.1.charpoly := by assumption
-  have mappedCharpoly : ((g.1.1).map σ).charpoly = g.1.1.charpoly :=
+    g.val.val) (q r))
+  have conjugateCharpoly : ((g.val.val).charpoly.map σ) = g.val.val.charpoly := by assumption
+  have mappedCharpoly : ((g.val.val).map σ).charpoly = g.val.val.charpoly :=
     (charpoly_map _ σ).trans conjugateCharpoly
   have shiftedCharpoly (C : Matrix n n R) : (C - 1).charpoly = C.charpoly.comp (X + 1) := by
     simpa using C.charpoly_sub_scalar (1 : R)
@@ -138,7 +141,7 @@ lemma isMatchingPair_congruence_level {O R n : Type} [CommRing O] [CommRing R] [
     (map_injective inj (by simp [*, conjTranspose_map _ hι, Matrix.map_neg,
       ← inv_val_eq_conjTranspose, ← mul_assoc, smul_sub])) ⟨_, hS g hg⟩
   use q (1 + m • z), ⟨by simp [*, q, Polynomial.map_add], fun γ e ↦ ⟨fun _ A h ↦ ?_, ?_⟩⟩, fun γ
-    a e d ↦ ?_ <;> choose _ c b using H (by simpa [ι, ← e, aeval_self_charpoly] using F γ.1.1 X)
+    a e d ↦ ?_ <;> choose _ c b using H (by simpa [ι, ← e, aeval_self_charpoly] using F γ.val.val X)
   · have detEq (r : O[X]) : ∃ w : O,
         (1 + m • aeval (v • (A - 1)) r).det = 1 + ι (M * w) := by
       have killed : aeval (-aeval (v • (A - 1)) r) ((aeval (Y g hg) (-r)).charpoly.map ι) = 0 := by
@@ -164,9 +167,9 @@ lemma isMatchingPair_congruence_level {O R n : Type} [CommRing O] [CommRing R] [
         q (twistedNorm (.map τ) p (1 + m • z)) = twistedNorm (.map σ) p (q (1 + m • z)) :=
       map_twistedNorm q.toMonoidHom commuting p _
     rw [← normEq]
-    let G : Matrix n n R := γ.1.1
+    let G : Matrix n n R := γ.val.val
     have gram : Gᴴ * G = 1 := by
-      simpa only [G, Matrix.mul_one] using mem_U.1 γ.2
+      simpa only [G, Matrix.mul_one] using mem_U.1 γ.property
     have coefficients : ι m * v * v = v := by rw [hv, hv']
     have scalar (B : Matrix n n R) : m • (v • B) = (ι m * v) • B := by
       rw [← algebraMap_smul R, smul_smul]
@@ -184,7 +187,7 @@ lemma isMatchingPair_congruence_level {O R n : Type} [CommRing O] [CommRing R] [
     simp [sM, conjTranspose_map _ hι, map_aeval_matrix, ι, smul_sub, ← hv, hY, add_assoc, mul_smul,
     -smul_smul, smul_comm
       v, by simpa [*, ι, -algebraMap_smul, mul_comm v, ← map_mul, q, mul_assoc, -mul_add, -map_add,
-      ← conjTranspose_mul] using congr(v • $d * (aeval γ.1.1 (q (1 + m • z')))ᴴ)]⟩
+      ← conjTranspose_mul] using congr(v • $d * (aeval γ.val.val (q (1 + m • z')))ᴴ)]⟩
   simp only [Function.comp_apply, indicator, SetLike.mem_coe, Pi.one_apply, ne_eq,
     ite_eq_right_iff, one_ne_zero, imp_false, Decidable.not_not, Subtype.forall]
   clear * - hφ k

@@ -37,7 +37,8 @@ variable {P D} (ϑ : D.TameChar) {p : @Data.Pair P D}
 of U(1)(𝔸) and c_a integral at all l prime to Q. -/
 def Data.TameChar.IsIntegralMeasure (F : D.TameChar → ℂ) :=
   ∃ (α : Type) (_ : Fintype α) (u c : α → _),
-  (∀ a, c a ∈ integralAway ϑ.levelNorm) ∧ ∀ ϑ', ϑ'.Q = ϑ.Q → F ϑ' = ∑ a, c a * ϑ'.toAutChar.1 (u a)
+  (∀ a, c a ∈ integralAway ϑ.levelNorm) ∧ ∀ ϑ', ϑ'.Q = ϑ.Q → F ϑ' = ∑ a,
+      c a * ϑ'.toAutChar.val (u a)
 
 /-- If the function F of tame characters is an integral measure for ϑ
 (`Data.TameChar.IsIntegralMeasure`), then so is ψ ↦ |F(ψ)|². -/
@@ -58,7 +59,7 @@ lemma Data.TameChar.IsIntegralMeasure.norm_apply_one_le {F l} [Fact l.Prime]
 
 namespace Data.Pair
 
-instance {l} [D.HasLogUpper D.t l] : D.HasLogUpper p.z l := D.hasLogUpper_of_le p.7.2
+instance {l} [D.HasLogUpper D.t l] : D.HasLogUpper p.z l := D.hasLogUpper_of_le p.z_mem.2
 
 variable {n} [Fintype n] (H : p.HasLiftRank n) (ϑ : D.TameChar) (s : ℤˣ)
 
@@ -107,7 +108,8 @@ relations. -/
 lemma isIntegralMeasure_intAlgPart : ϑ.IsIntegralMeasure (intAlgPart H) := let g (a : StdClasses
     (n := Unit) D.chosenLevel × TwistGL _ Unit) := a.1.out * (D.levelPlaces ϑ).twistLift a.2
   ⟨_ × _, _, fun x ↦ G.det (s := 1) ((1, g x.2) / (1, g x.1)), _, fun x l _ hl j ↦
-    (@embValRing _ _ ⟨j⟩).1.mul_mem (smul_classSum_mem _ (D.card_classAut_dvd_chosenGroupOrder (K :=
+    (@embValRing _ _ ⟨j⟩).toSubring.mul_mem (smul_classSum_mem _
+        (D.card_classAut_dvd_chosenGroupOrder (K :=
     (lValueData H ϑ).auxPair.levelGroup) (H.1.trans_le D.nat_le_of_hasLogBound) levelOf_le_Kf)
     (gramForm_mem_embValRing _ (weylGauge_pointKernel_le_one H (ϑ.pow 0) (g x.2) _ hl) <|
     weylGauge_pointKernel_le_one H _ (g x.1) · hl))
@@ -180,7 +182,7 @@ lemma intAlgPart_eq_mul_L : ∃ A ≠ 0, ∀ ϑ, intAlgPart H ϑ =
 twisted to untwisted L-values at ϑ^s and Q is non-zero and real. -/
 lemma ratio_ne_zero_and_real : let r := p.ratio ϑ s; r ≠ 0 ∧ star r =
     r := by simp (disch := simp [funext_iff] <;> grind [p.8 1, Pair]) [ratio,
-  ((ϑ.4.zpow s).inv.mul p.hasWeight.inv).L_ne_zero, p.hasWeight.inv.L_ne_zero]
+  ((ϑ.hasWeight.zpow s).inv.mul p.hasWeight.inv).L_ne_zero, p.hasWeight.inv.L_ne_zero]
 
 /-- The ratio ρ(ϑ) of the twisted to the untwisted L-value of the pair p = (ν, z) equals
 `Data.Pair.intAlgPart` at ϑ divided by its value at the trivial twist. -/
@@ -209,7 +211,8 @@ height at most c'. -/
 lemma IsFitFamily.heightLe_of_eq_zpow_mul {c c' y y' θ} (o : D.IsFitFamily θ) (h :
   HeightLe c y) (hc : c ≤ c') (hy : ∀ ι, y' ι ≠ 0 → ∃ k : ℤ, y' ι = (θ ι).levelNorm ^ k * y ι) :
   HeightLe c' y' := h.mono hc fun ι ↦
-  (not_or_of_imp (hy ι)).elim (by aesop) (by simp_all [(o.1 ι).norm_natCast_eq_one, -Nat.cast_prod])
+  (not_or_of_imp (hy ι)).elim (by aesop) (by
+      simp_all [(o.coprime ι).norm_natCast_eq_one, -Nat.cast_prod])
 
 variable (p)
 
@@ -222,7 +225,7 @@ def Pair.lowerPoint z :=
 away from the chosen places and Q is N(Q)^{z²} times Π(z) for ν⁻¹ away from the chosen
 places times ∏_{1≤z'≤z} ρ_{z'}², ρ_{z'} the L-value ratio `Data.Pair.ratio`. -/
 lemma Pair.lValueProd_eq (s : ℤˣ) (ϑ : D.TameChar) :
-  lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.ν * ϑ.toAutChar ^ s.1)⁻¹ p.z = ϑ.levelNorm ^ p.z ^ 2 *
+  lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.ν * ϑ.toAutChar ^ s.val)⁻¹ p.z = ϑ.levelNorm ^ p.z ^ 2 *
   (lValueProd {w | D.IsChosen w} p.ν⁻¹ p.z * ∏ z ∈ .Icc 1 p.z, (p.lowerPoint z).ratio ϑ s ^ 2) :=
   by rw [lValueProd, lValueProd, finprod_mem_union, finprod_mem_coe_finset, Nat.mul_comm]
      · push_cast [mul_pow, mul_assoc, ← prod_mul_distrib]

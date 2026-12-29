@@ -29,7 +29,7 @@ variable {E : Type} [Field E] [CMType E] {n n' p q : Type} [Fintype n] [Fintype 
 
 /-- For a matrix c over E and an adelic point g, the adelic matrix g⁻¹x⁻¹c, where x carries the
 form of S to the standard form. -/
-noncomputable def Space.coordMatrix := g⁻¹.mat * (S.x⁻¹.1 * c.map toAdele)
+noncomputable def Space.coordMatrix := g⁻¹.mat * (S.x⁻¹.val * c.map toAdele)
 
 variable {g c R} [CommRing R] [Nontrivial R] {φ : 𝔸f E →+* R} [Fintype p]
 
@@ -38,14 +38,17 @@ invertible after a ring map φ: 𝔸_f → R ≠ 0. Then X_f* M (g⁻¹x⁻¹c)_
 point of S. -/
 lemma Space.mul_coordMatrix_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix p n _} :
   HasLeftInv (M.map φ) →
-  (X.1.map snd)ᴴ * (M * (S.coordMatrix g c).map snd) ≠ 0 := fun ⟨_, h⟩ e ↦ let ψ := φ.comp (.snd ..)
+  (X.val.map snd)ᴴ * (M * (S.coordMatrix g c).map snd) ≠ 0 := fun ⟨_, h⟩ e ↦ let ψ :=
+      φ.comp (.snd ..)
   hc (map_injective (ψ.comp _).injective (mul_right_injective_of_inv _ _ ((S.x * g.toUnitary).map
-    ψ).3 (mul_right_injective_of_inv _ _ h (mul_right_injective_of_inv _ _ ((star X).map ψ).4 (by
+    ψ).val_inv (mul_right_injective_of_inv _ _ h (mul_right_injective_of_inv _ _
+    ((star X).map ψ).inv_val (by
          simpa [coordMatrix, ← RingHom.coe_snd, -coe_units_inv] using! congr(($e).map φ))))))
 
 lemma Space.coordMatrix_mul_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix n p _} (h :
   HasLeftInv (M.map φ)ᵀ) :
-  ((S.coordMatrix g c).map snd)ᴴ * (M * X.1.map snd) ≠ 0 := fun e ↦ S.mul_coordMatrix_ne_zero (φ :=
+  ((S.coordMatrix g c).map snd)ᴴ * (M * X.val.map snd) ≠ 0 := fun e ↦
+      S.mul_coordMatrix_ne_zero (φ :=
   φ.comp starRingAut.toRingHom) hc X (M := Mᴴ) (by convert h; aesop) (by simpa using congr($eᴴ))
 
 /-- If ht(g) > 2, the lattice L_g of S contains a nonzero isotropic vector x (x*Jx = 0) whose
@@ -82,7 +85,7 @@ lemma name_eq_zero_of_invariant (X : Matrix _ p (𝔸 E)) (Y : Matrix n q (𝔸 
     eq_zero_of_mul_eq_self_left · (.trans (by erw [ϱ_name hP', IsSchwartzBruhat.schrodingerAct_star
     hP' (star (u * v) • K), mul_right_comm, funext fun x ↦ mul_eq_mul_right_iff.2
     (or_not.imp (e x) (ite_eq_right ·)), LinearMap.map_smul]; simp; rfl) (congr(ℓ (ϱ _ $(by
-    ext <;> simp [finVec, stdForm]; ring) _)).trans (h (Pi.single (i, j) (0, α.1 * idem _ * star
+    ext <;> simp [finVec, stdForm]; ring) _)).trans (h (Pi.single (i, j) (0, α.val * idem _ * star
     (_ * u * v))) _))), (isLocallyConstant_psi₀.comp_continuous (by fun_prop)).eventually_eq _⟩⟩))
 
 /-- Decay estimate. For P ∩ PBar = ∅, Ψ Schwartz–Bruhat above P, f₀ in 𝒲_f, some C gives
@@ -102,7 +105,7 @@ lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, �
     C * (weightedNorm (N + A) v).toReal * ρ ^ (N + 2 * A) := by
   obtain ⟨⟨C, hC⟩, ⟨M, hM, hL⟩, R, _, -, _, hb, -, -, hA⟩ :=
     @exists_enorm_le_mul_weightedNorm_of_sub .., exists_natCast_smul_mem_of_isCompact E
-    (stdLattice.isCompact_stdLattice.smul (α (E := E))⁻¹.1) ((isLocallyConstant_rho_finVec
+    (stdLattice.isCompact_stdLattice.smul (α (E := E))⁻¹.val) ((isLocallyConstant_rho_finVec
     (name_mem_finitePart P Ψ hf)).eventually_eq 0), exists_hasFundDomain_toAdele (E := E)
   use ?_
   focus
@@ -157,7 +160,7 @@ lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, �
     grw (transparency := .default) [(norm_le_pi_norm ..).trans (b.1 ..), (norm_mul ..).ge,
       norm_mul_le_of_le ((PiLp.norm_apply_le _ (_, _)).trans (h₀.2 _)) ((PiLp.norm_apply_le _
       (_, _)).trans (h₁.2 _)), h₅]
-    exact .trans (b := (M * ∑ _ : p × q, Z * 2 * R) * ‖(scaleIdele E).1.1⁻¹‖ * ρ / t)
+    exact .trans (b := (M * ∑ _ : p × q, Z * 2 * R) * ‖(scaleIdele E).val.1⁻¹‖ * ρ / t)
       (le_of_eq (by simp; ring)) (by gcongr; exact le_max_right ..)
   intro; apply sum_mem; intros; apply_rules [mul_mem, star_mem_Ô, b.2, h₀.1, h₁.1]
 

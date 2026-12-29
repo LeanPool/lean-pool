@@ -34,7 +34,7 @@ lemma isAdmissibleComb_name {E n : Type} [Field E] [CMType E] [WeilData E] [Fint
   Ψ x ∈ integralAway q) (hB : p → ∀ σ : ℂ ≃+* ℂ, ∑ x, ‖σ (Ψ x)‖ ≤ B) (hv : V.projOn 𝔪.places u =
   v) (d : {d // 𝔪.reduction (d * q) = 0} := ⟨algebraMap _ _ g, by
   simpa using Quotient.eq_zero_iff_mem.2 hg⟩) : IsAdmissibleComb (V.finHeisOp · v) (translations n q
-  (star d.1.1)) q (absNorm (span {g}) ^ card n) p B (V.name 𝔪.places (𝔪.liftFn Ψ) u) := by
+  (star d.val.val)) q (absNorm (span {g}) ^ card n) p B (V.name 𝔪.places (𝔪.liftFn Ψ) u) := by
   rw [← (_ : ∑ a, Ψ a • ∑ b,
     (card (n → 𝔪.ResRing) : ℂ)⁻¹ • 𝔪.primAddChar (-a ⬝ᵥ b) • (𝔪.primAddChar <| · ⬝ᵥ b) = Ψ)]
   · simp only [absNorm_span_singleton, neg_dotProduct, map_sum, map_smul, sum_apply, smul_apply]
@@ -55,9 +55,10 @@ lemma isAdmissibleComb_name {E n : Type} [Field E] [CMType E] [WeilData E] [Fint
         simpa only [Nat.cast_pow, div_eq_mul_inv] using coefficientIntegral) (by simp))
       (𝔪.reduction_surjective.comp_left.forall.2 fun z _ ↦ ⟨_, isOfFinOrder_ψf _, _,
       fun i w h ↦ ?_, by erw [← (𝔪.reduction_surjective (-_)).choose_spec, primAddChar_reduction,
-      smul_smul, ← (stdLattice.psi₀ E).3, sub_add_cancel, name_char_eq_translate_projOn, hv]; rfl⟩)
+      smul_smul, ← (stdLattice.psi₀ E).map_add_eq_mul', sub_add_cancel,
+      name_char_eq_translate_projOn, hv]; rfl⟩)
     obtain := v_algebraMap_eq_one h,
-      mem_Ô.1 (star_mem_Ô (mul_mem (by simpa [↓generator_spec] using d.2) (z i).2)) w
+      mem_Ô.1 (star_mem_Ô (mul_mem (by simpa [↓generator_spec] using d.property) (z i).property)) w
     simp only [Pi.star_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul, star_mul',
       finAdele_mul_apply, finAdele_star_apply, map_mul, v_conjLoc, idem_apply]
     ac_nf at *

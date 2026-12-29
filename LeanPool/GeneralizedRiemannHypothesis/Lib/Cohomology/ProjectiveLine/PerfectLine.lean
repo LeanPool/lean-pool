@@ -41,7 +41,7 @@ abbrev monoidAlg := CommAlgCat.of OFlat OFlat[S]
 endomorphism T^s ↦ χ(f(s)) T^s of O^♭[S]. -/
 def charTwist {S} [AddCommMonoid S] (f : S →+ ℚ) : monoidAlg S ⟶ monoidAlg S :=
   ofHom ((AddMonoidAlgebra.lift ..)
-  ((algebraMap ..).1.comp (χ.comp f.toMultiplicative) * AddMonoidAlgebra.of ..))
+  ((algebraMap ..).toMonoidHom.comp (χ.comp f.toMultiplicative) * AddMonoidAlgebra.of ..))
 
 /-- For an additive map g: ℚ≥0 → ℚ, the map of monoid algebras O^♭[ℚ≥0] → O^♭[ℚ] over O^♭
 sending T^a to T^{g(a)}. -/
@@ -54,7 +54,7 @@ abbrev evalZero b : monoidAlg ℚ≥0 ⟶ b := ofHom
 
 /-- The O^♭-algebra O^♭[ℚ] (the torus with all roots of its coordinate) if the lifted Boolean a
 is true, and O^♭ itself (a point) if it is false. -/
-def pointOrTorus := cond a.1 (monoidAlg ℚ) (.of _ OFlat)
+def pointOrTorus := cond a.down (monoidAlg ℚ) (.of _ OFlat)
 
 /-- For O^♭-algebras B_i indexed by Bool and an endofunctor ψ of O^♭-algebras (default the
 identity), the functor S ↦ ⊔_i Hom(ψ(B_i), S^♭) on p-adic tests. -/
@@ -68,9 +68,9 @@ abbrev twoDiscs := tiltPointsSum (fun _ ↦ monoidAlg ℚ≥0) ψ
 true, and pt to the origin of the line false. -/
 abbrev gluing : freeAb (tiltPointsSum pointOrTorus ψ) ⟶ freeAb (twoDiscs ψ) :=
   freeAb.desc (fun
-    | _, ⟨⟨true⟩, t⟩ => .of ⟨⟨false⟩, ⟨ψ.map (discToTorus (-coeHom)) ≫ t.1⟩⟩ -
-      .of ⟨⟨true⟩, ⟨ψ.map (discToTorus coeHom) ≫ t.1⟩⟩
-    | _, ⟨⟨false⟩, t⟩ => .of ⟨⟨false⟩, ⟨ψ.map (evalZero _) ≫ t.1⟩⟩) (by bound)
+    | _, ⟨⟨true⟩, t⟩ => .of ⟨⟨false⟩, ⟨ψ.map (discToTorus (-coeHom)) ≫ t.down⟩⟩ -
+      .of ⟨⟨true⟩, ⟨ψ.map (discToTorus coeHom) ≫ t.down⟩⟩
+    | _, ⟨⟨false⟩, t⟩ => .of ⟨⟨false⟩, ⟨ψ.map (evalZero _) ≫ t.down⟩⟩) (by bound)
 
 @[simp] lemma evalZero_comp g : evalZero b ≫ g = evalZero b' := by aesop
 
@@ -90,7 +90,7 @@ abbrev projFirst : freeAb (tiltPointsSum B) ⟶ freeAb (tilt ⋙ reprBy (B ⟨tr
 /-- For endomorphisms Δ_b of the O^♭-algebras B_b, the endomorphism 1 − Δ of the functor S ↦
 ℤ[⊔_b Hom(B_b, S^♭)], sending [x] to [x] − [x∘Δ_b]. -/
 abbrev oneSub : freeAb (tiltPointsSum B) ⟶ freeAb (tiltPointsSum B) :=
-  freeAb.desc (fun _ x ↦ .of x - .of ⟨_, ⟨Δ _ ≫ x.2.1⟩⟩) (by bound)
+  freeAb.desc (fun _ x ↦ .of x - .of ⟨_, ⟨Δ _ ≫ x.2.down⟩⟩) (by bound)
 
 @[simp] lemma charTwist_comp_evalZero : charTwist χ g ≫ evalZero b =
   evalZero b := by ext; simp_all [charTwist]
@@ -99,18 +99,18 @@ abbrev oneSub : freeAb (tiltPointsSum B) ⟶ freeAb (tiltPointsSum B) :=
   discToTorus g ≫ charTwist χ (.id _) := by ext; simp [charTwist]
 
 private lemma oneSub_app_point (c : PadicTest) (x : (tiltPointsSum B).obj c) :
-    (oneSub Δ).app c (.of x) = .of x - .of ⟨_, ⟨Δ _ ≫ x.2.1⟩⟩ := freeAb.desc_of ..
+    (oneSub Δ).app c (.of x) = .of x - .of ⟨_, ⟨Δ _ ≫ x.2.down⟩⟩ := freeAb.desc_of ..
 
 private lemma gluing_app_false {ψ : CommAlg OFlat ⥤ CommAlg OFlat} (c : PadicTest)
     (t : (tilt ⋙ reprBy (ψ.obj (pointOrTorus ⟨false⟩))).obj c) :
     (gluing ψ).app c (.of ⟨⟨false⟩, t⟩) =
-      .of ⟨⟨false⟩, ⟨ψ.map (evalZero _) ≫ t.1⟩⟩ := freeAb.desc_of ..
+      .of ⟨⟨false⟩, ⟨ψ.map (evalZero _) ≫ t.down⟩⟩ := freeAb.desc_of ..
 
 private lemma gluing_app_true {ψ : CommAlg OFlat ⥤ CommAlg OFlat} (c : PadicTest)
     (t : (tilt ⋙ reprBy (ψ.obj (pointOrTorus ⟨true⟩))).obj c) :
     (gluing ψ).app c (.of ⟨⟨true⟩, t⟩) =
-      .of ⟨⟨false⟩, ⟨ψ.map (discToTorus (-coeHom)) ≫ t.1⟩⟩ -
-      .of ⟨⟨true⟩, ⟨ψ.map (discToTorus coeHom) ≫ t.1⟩⟩ := freeAb.desc_of ..
+      .of ⟨⟨false⟩, ⟨ψ.map (discToTorus (-coeHom)) ≫ t.down⟩⟩ -
+      .of ⟨⟨true⟩, ⟨ψ.map (discToTorus coeHom) ≫ t.down⟩⟩ := freeAb.desc_of ..
 
 private def pointOrTorusTwist : (i : ULift.{1} Bool) → pointOrTorus i ⟶ pointOrTorus i
   | ⟨false⟩ => 𝟙 _
@@ -140,7 +140,7 @@ private lemma oneSub_comp_gluing_twists :
     have image : gluing.app A (.of pt) = .of origin :=
       gluing_app_false (ψ := 𝟭 _) A ⟨t⟩
     have right : (oneSub (discTwist χ)).app A (.of origin) = 0 := by
-      have fixed : (⟨origin.1, ⟨discTwist χ origin.1 ≫ origin.2.1⟩⟩ : _) = origin := by
+      have fixed : (⟨origin.1, ⟨discTwist χ origin.1 ≫ origin.2.down⟩⟩ : _) = origin := by
         have eq_comp : discTwist χ ⟨false⟩ ≫ evalZero _ ≫ t = evalZero _ ≫ t := by
           change charTwist χ (-(coeHom : ℚ≥0 →+ ℚ)) ≫ evalZero _ ≫ t = _
           rw [← Category.assoc, charTwist_comp_evalZero]
@@ -178,7 +178,7 @@ lemma oneSub_comp_gluing : oneSub (fun ⟨b⟩ ↦ b.rec (𝟙 _) (charTwist χ 
     funext ⟨b⟩
     cases b <;> rfl
   have right : (fun b : ULift.{1} Bool ↦
-      charTwist χ (cond b.1 (coeHom : ℚ≥0 →+ ℚ) (- (coeHom : ℚ≥0 →+ ℚ)))) = discTwist χ := by
+      charTwist χ (cond b.down (coeHom : ℚ≥0 →+ ℚ) (- (coeHom : ℚ≥0 →+ ℚ)))) = discTwist χ := by
     funext ⟨b⟩
     cases b <;> rfl
   rw [left, right]
@@ -294,7 +294,7 @@ private noncomputable def discSection (c : PadicTest) (N : ModuleCat OFlat) {X :
     (B : ULift.{1} Bool → CommAlg OFlat) (f : ∀ b, X ⟶ underlyingModule.obj (B b))
     (x : (discValues c N).obj X) :
     freeAb (tiltPointsSum B (tensorLeft (tilt c))) ⟶ tilt ⋙ discCoefficients N :=
-  freeAb.desc (fun _ t ↦ (discCoefficients N).map t.2.1 ((discValues c N).map (f _) x))
+  freeAb.desc (fun _ t ↦ (discCoefficients N).map t.2.down ((discValues c N).map (f _) x))
     (by intro A B f t; exact (discCoefficients N).map_comp_apply ..)
 
 private lemma discSection_app (c : PadicTest) (N : ModuleCat OFlat) {X : ModuleCat OFlat}
@@ -302,7 +302,7 @@ private lemma discSection_app (c : PadicTest) (N : ModuleCat OFlat) {X : ModuleC
     (x : (discValues c N).obj X) (A : PadicTest)
     (t : (tiltPointsSum B (tensorLeft (tilt c))).obj A) :
     discSection c N B f x A (.of t) =
-      (discCoefficients N).map t.2.1 ((discValues c N).map (f t.1) x) := freeAb.desc_of ..
+      (discCoefficients N).map t.2.down ((discValues c N).map (f t.1) x) := freeAb.desc_of ..
 
 private abbrev discPair : ModuleCat OFlat :=
   ModuleCat.of OFlat (monoidAlg ℚ≥0 × monoidAlg ℚ≥0)
@@ -315,10 +315,10 @@ private lemma projectionObject (b : ULift.{1} Bool) :
 private noncomputable def discProjection (b : ULift.{1} Bool) :
     discPair ⟶ underlyingModule.obj (discFamily b) :=
   cast (congrArg (fun target : ModuleCat OFlat ↦ discPair ⟶ target)
-    (projectionObject b).symm) (pairProj b.1)
+    (projectionObject b).symm) (pairProj b.down)
 
 private lemma discProjection_eq (b : ULift.{1} Bool) :
-    discProjection b = pairProj b.1 := by
+    discProjection b = pairProj b.down := by
   unfold discProjection
   rfl
 

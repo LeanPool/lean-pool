@@ -25,7 +25,7 @@ attribute [-simp] Subtype.forall
 variable {E : Type} [Field E] [NumberField E] {P : Finset (FinPlace E)}
 
 /-- The product of the completions E_w over the places w in P. -/
-abbrev LocProd (P : Finset (FinPlace E)) := ∀ w : P, LocField w.1
+abbrev LocProd (P : Finset (FinPlace E)) := ∀ w : P, LocField w.val
 
 open Valued
 

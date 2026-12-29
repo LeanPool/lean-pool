@@ -40,7 +40,7 @@ class IsSplitLevel (P : Finset (FinPlace E)) (N : outParam ℕ) where
   star_notMem : ∀ w ∈ P, star w ∉ P
   q_eq : ∀ w ∈ P, w.q = N
   protected v_natCast : ∀ w ∈ P, v (N : LocField w) = exp (-1)
-  natCast_mem_iff w : ↑N ∈ w.1 ↔ w ∈ P ∨ star w ∈ P
+  natCast_mem_iff w : ↑N ∈ w.asIdeal ↔ w ∈ P ∨ star w ∈ P
 
 /-- For y in (ℤ/N)^P, the finite adele with component yTilde_w/N at w in P, yTilde_w the least
 non-negative representative, and 0 at the other places. -/
@@ -67,9 +67,9 @@ variable [Λ : IsSplitLevel P N] (π : Rep ℂ (GL (n ⊕ Unit) (LocProd P))) (�
 
 /-- For w in P, a ring isomorphism from the residue field of E_w, which has prime order N, to
 ℤ/N. -/
-def residueEquiv (w : P) : ResField w.1 ≃+* ZMod N :=
-  (ZMod.ringEquivOfPrime (ResField w.1) (Fact.out : N.Prime)
-    (by rw [← Nat.card_eq_fintype_card, card_ResField, Λ.q_eq w.1 w.2])).symm
+def residueEquiv (w : P) : ResField w.val ≃+* ZMod N :=
+  (ZMod.ringEquivOfPrime (ResField w.val) (Fact.out : N.Prime)
+    (by rw [← Nat.card_eq_fintype_card, card_ResField, Λ.q_eq w.val w.property])).symm
 
 /-- The ring homomorphism from the integral elements of ∏_{w∈P} E_w to (Z/N)^P reducing each
 component to its residue field, identified with Z/N. -/
@@ -78,7 +78,7 @@ def reduction : O (F := LocProd P) →+* (P → ZMod N) :=
 
 omit [WeilData E] in
 lemma reduction_eq_iff {x : O (F := LocProd P)} {c : P → ZMod N} :
-    Λ.reduction x = c ↔ ∀ w, v ((x.1 w - (c w).val) / N) ≤ 1 := by
+    Λ.reduction x = c ↔ ∀ w, v ((x.val w - (c w).val) / N) ≤ 1 := by
   simpa [funext_iff, reduction, Λ.v_natCast, div_le_iff₀, ← exp_add, ← lt_mul_exp_iff_le,
     ↓ZMod.natCast_zmod_val, -ZMod.natCast_val] using (forall_congr' fun w ↦
     (residueEquiv w).map_eq_zero_iff.trans (residueAt_eq_zero w (u := x - (c w).val)))
@@ -114,7 +114,7 @@ abbrev lastBasisVector : n ⊕ Unit → P → ZMod N := Pi.single (.inr ()) 1
 the last column and the last row of some k(y) in GL_{n+1}(R). -/
 lemma exists_GL_last_col_and_row {R : Type*} [CommRing R] :
     ∃ k : (n ⊕ Unit → R) → GL (n ⊕ Unit) R, ∀ y : n ⊕ Unit → R, IsUnit (y (.inr ())) →
-      (k y).1.col (.inr ()) = y ∧ (k y).1.row (.inr ()) = y := by
+      (k y).val.col (.inr ()) = y ∧ (k y).val.row (.inr ()) = y := by
   have determinant (y : n ⊕ Unit → R) (h : IsUnit (y (.inr ()))) :
       IsUnit (updateCol 1 (Sum.inr ()) y * updateRow 1 (Sum.inr ()) (h.unit⁻¹.val • y)).det := by
     simp [← cramer_apply, ← cramer_transpose_apply, h]
@@ -179,15 +179,17 @@ omit [WeilData E]
 integral with last column ≡ e₁ mod N; that is, 𝐞(u₀⁻¹Su₀) = 𝐛(S) for the two indicator
 functions. -/
 lemma lastRowDatum_conj_u₀ (S : Matrix (n' ⊕ _) (n ⊕ _) (LocProd P)) : lastRowDatum
-  ((Λ.diagNInv (n := n'))⁻¹.1 * S * Λ.diagNInv (n := n).1) = lastColDatum lastBasisVector S := by
+  ((Λ.diagNInv (n := n'))⁻¹.val * S * Λ.diagNInv (n := n).val) =
+      lastColDatum lastBasisVector S := by
   simp [diagNInv, diagN, ← map_inv, reduction_eq_iff, @funext_iff (_ ⊕ _), ↓mem_O_locProd,
     Λ.v_natCast, field, mul_left_comm]
   grind [mul_le_one, show exp (-1) ≤ 1 by tauto]
 
 lemma exists_inclGL_eq {f} {g : GL n (LocProd P)} (a : Λ.liftFn f g ≠ 0) (b : liftFn f ↑g⁻¹ ≠ 0) :
-    ∃ k, f (reductionGL k).1 ≠ 0 ∧ inclGL k = g := (mem_intGL.2 (by aesop) : g ∈ _).imp (by aesop)
+    ∃ k, f (reductionGL k).val ≠ 0 ∧ inclGL k = g := (mem_intGL.2 (by aesop) : g ∈ _).imp (by aesop)
 
-lemma lastColDatum_ne_zero {g} : g ∈ Λ.mirabolic (n := n) → lastColDatum lastBasisVector g.1 ≠ 0 :=
+lemma lastColDatum_ne_zero {g} : g ∈ Λ.mirabolic (n := n) →
+    lastColDatum lastBasisVector g.val ≠ 0 :=
   (·.rec (by aesop))
 
 end
@@ -326,7 +328,8 @@ attribute [local simp] Kernel.lift_equivariant Kernel.ω_ω chain compUpTo
 a_{i+1})Φ_i turns the value at φ of the chain of j lifts into its right translate by a_j. -/
 lemma chain_equivariant (h : φ ∈ levelSpace (algFormRep ..) (K 0)) (a : ∀ j, K j) Φ j :
   chain k (fun j ↦ (k j).ω
-  (a j, (a _).1) (Φ j)) j φ = algFormRep _ _ (a j).1 (chain k Φ j φ) := by induction j <;> simp_all
+  (a j, (a _).val) (Φ j)) j φ = algFormRep _ _ (a j).val (chain k Φ j φ) := by
+  induction j <;> simp_all
 
 /-- The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a
 linear map from forms of stage 0 to forms of stage 2p. -/
@@ -344,7 +347,7 @@ lemma chain₂_equivariant t p φ : chain₂ k (fun i ↦ twoKernelAction k a i 
   induction p <;> simp_all [chain₂]
   induction t _ <;> simp_all [TensorChain.liftInPairs, twoKernelAction]; rfl
 
-lemma exists_linear_chain_eq_pure j φ g : ∃ β : _ →ₗ[ℂ] _, ∀ Φ, (chain k Φ j φ).1 g =
+lemma exists_linear_chain_eq_pure j φ g : ∃ β : _ →ₗ[ℂ] _, ∀ Φ, (chain k Φ j φ).val g =
   β (TensorChain.pure Φ j) := by use! (TensorChain.lift (k · |>.lift) φ j · |>.1 g) <;> simp
 
 /-- Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint
@@ -360,9 +363,9 @@ lemma IsJointlyInvariant.sum_chain_mem_nsmul {X m s L Φ} (H : IsJointlyInvarian
   ∀ j < m, ∀ g, classAut stdRatPoints (K j) g = ⊥) (hφ : φ ∈ levelSpace (algFormRep ..) (K 0)) (P :
   ∀ _j : ℕ, _ → _ → Prop) (hs : ∀ x ∈ s, ∀ j < m, ∀ g h v, P j g v → P _ h ((k j).jetMatrix ((k
     j).ω (g,
-  h) (Φ x j)) v)) (hB : ∀ g, P 0 g (φ.1 g)) {h} {A : Set M} (hL : ∀ β : _ →ₗ[ℂ] _,
+  h) (Φ x j)) v)) (hB : ∀ g, P 0 g (φ.val g)) {h} {A : Set M} (hL : ∀ β : _ →ₗ[ℂ] _,
   let v (x : X) := β (TensorChain.pure (Φ x) m); (∀ x ∈ s, P m h (v x)) → ∑ x ∈ s, L x (v x) ∈ A) :
-  ∑ x ∈ s, L x ((chain k (Φ x) m φ).1 h) ∈ (∏ j ∈ .range m, Nat.card (StdClasses (K j))) • A := by
+  ∑ x ∈ s, L x ((chain k (Φ x) m φ).val h) ∈ (∏ j ∈ .range m, Nat.card (StdClasses (K j))) • A := by
   choose B hb using exists_linear_chain_eq_pure k
   induction m with
   | zero => simpa [← hb, *] using hL (B 0 φ h)
@@ -388,8 +391,8 @@ variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype 
   {P S : Finset (FinPlace E)} {N : ℕ} [Fact N.Prime] {m : Type} [Fintype m]
 
 omit [WeilData E] in
-@[simp] lemma scalarFin_atPlace ν (w : FinPlace E) : ((scalarFin n ν).atPlace w).1 =
-  diagonal fun _ ↦ ν.1 w := diagonal_map rfl
+@[simp] lemma scalarFin_atPlace ν (w : FinPlace E) : ((scalarFin n ν).atPlace w).val =
+  diagonal fun _ ↦ ν.val w := diagonal_map rfl
 
 lemma pairWeilFinite_scalarFin (a b : AutChar E) ν ν' : pairWeilFinite (stdSpace ..) (stdSpace ..) a
   b (scalarFin n ν, scalarFin n' ν') = pairChar (s := 1) (s' := 1) a b ((1, scalarFin n ν), 1,
@@ -405,7 +408,7 @@ def translateSum := ∑ y : n' → P → ZMod N, TensorProduct.map (((stdSpace E
 
 /-- The projection `Space.projOn` on the vectors that are vacua above S, restricted to an
 endomorphism of the finite part `Space.finitePart` of 𝒮(V). -/
-abbrev Space.projOnFinPart {s} (V : Space E n s) S := (V.projOn S).1.restrict fun _ ↦
+abbrev Space.projOnFinPart {s} (V : Space E n s) S := (V.projOn S).toLinearMap.restrict fun _ ↦
   projOn_mem_finitePart
 
 namespace IsSplitLevel
@@ -439,27 +442,27 @@ omit [WeilData E] [Fact N.Prime]
 
 lemma disjoint_star : Set.IsConjDisjoint (E := E) P := by grind [star_notMem]
 
-lemma natCast_mem : ∀ w ∈ P, ↑N ∈ w.1 := by simp_all [h.4]
+lemma natCast_mem : ∀ w ∈ P, ↑N ∈ w.asIdeal := by simp_all [h.natCast_mem_iff]
 
 lemma mem_integralAbove_of_inclGL_eq {g : Gf E n} {a} (e : inclGL a = atPlaces P g) :
   g ∈ integralAbove n N := fun w o ↦ by
-  refine ((h.4 w).1 o).elim ?_ (atPlace_star_mem_iff.1 ∘ ?_) <;> exact fun h ↦
+  refine ((h.natCast_mem_iff w).1 o).elim ?_ (atPlace_star_mem_iff.1 ∘ ?_) <;> exact fun h ↦
     mem_intGL.2 ((mem_intGL.1 ⟨a, e⟩).imp (· · · ⟨_, h⟩ ⟨⟩) (· · · ⟨_, h⟩ ⟨⟩))
 
 end
 
 omit [WeilData E] in
-lemma reduction_eq_iff_idem_mul_mem {x c u} (e : x.1 = evalPlaces P (N * u)) : reduction x = c ↔
+lemma reduction_eq_iff_idem_mul_mem {x c u} (e : x.val = evalPlaces P (N * u)) : reduction x = c ↔
   idem P * (u - residueOverN c) ∈ Ô E := by simp_all [reduction_eq_iff, sub_div]
 
 omit [WeilData E] in
 /-- Assume `IsSplitLevel` P N, w ∈ P, and ν an integral norm-one finite adele equal to 1 off w and
 its conjugate. The scalar matrix ν comes, by `IsSplitLevel.embedGL`, from an integral unit scalar x
 of ∏_{P} E_v with x ≡ 1 at all v ≠ w. -/
-lemma exists_embedGL_scalar_eq_scalarFin {ν} (w : P) (a : ↑ν ∈ Ô E ∧ ∀ v ≠ w.1, star v ≠ w →
-  ν.1 v = 1) : ∃ x : Oˣ, (∀ v ≠ w, h.reduction x v = 1) ∧ h.embedGL (inclGL (scalar n x)) =
+lemma exists_embedGL_scalar_eq_scalarFin {ν} (w : P) (a : ↑ν ∈ Ô E ∧ ∀ v ≠ w.val, star v ≠ w →
+  ν.val v = 1) : ∃ x : Oˣ, (∀ v ≠ w, h.reduction x v = 1) ∧ h.embedGL (inclGL (scalar n x)) =
   scalarFin n ν := ⟨.mkOfMulEqOne ⟨_, evalPlaces_mem_O _ a.1⟩ ⟨_,
-  evalPlaces_mem_O _ (star_mem_Ô a.1)⟩ congr(⟨evalPlaces P $(ν.2.2), _⟩), fun v e ↦
+  evalPlaces_mem_O _ (star_mem_Ô a.1)⟩ congr(⟨evalPlaces P $(ν.property.2), _⟩), fun v e ↦
   (residueEquiv v).map_eq_one_iff.2 congr(.mk _ ⟨$(a.2 v (by grind) (by grind [star_notMem])), _⟩),
   eq_of_supportedOn (embedGL_mem_supportedOn _) (by simp +contextual (disch := grind)
   [Units.ext_iff, a.2]) (by simp [Subtype.forall', embedGL, Units.ext_iff])⟩
@@ -472,7 +475,7 @@ def name : (Matrix n' n (LocProd P) → ℂ) →ₗ[ℂ]
     finitePart (hom (stdSpace E n) (stdSpace E n')) →ₗ[ℂ]
     finitePart (hom (stdSpace E n) (stdSpace E n')) := by
   apply LinearMap.mk₂ ℂ fun F v ↦
-    ⟨_, name_mem_finitePart P (F ∘ (vecToMat · |>.map (evalPlaces P))) v.2⟩
+    ⟨_, name_mem_finitePart P (F ∘ (vecToMat · |>.map (evalPlaces P))) v.property⟩
   all_goals simp [Pi.add_comp, Pi.smul_comp]
 
 omit [WeilData E] in
@@ -482,7 +485,7 @@ lemma liftFn_eq_residueDatum : h.liftFn f ∘ (vecToMat · |>.map (evalPlaces _)
 
 instance isSchwartzBruhat_liftFn : IsSchwartzBruhat P (h.liftFn f ∘ (vecToMat · |>.map
   (evalPlaces _))) := by simpa [liftFn_eq_residueDatum] using
-  isSchwartzBruhat_residueDatum (w := fun w : P ↦ w.1) _ (by grind [star_notMem])
+  isSchwartzBruhat_residueDatum (w := fun w : P ↦ w.val) _ (by grind [star_notMem])
 
 /-- Let g, k be supported on P ∪ PBar and f a function of residue matrices mod N. For every finite
 datum v, ω_{a,b}(g,k) sends the operator named by f applied to v to that named by S ↦
@@ -526,7 +529,7 @@ lemma norm_detCharAt_diagN_anti {ι : ℂ →+* ℂ_[N]} {χ k k'} (e : k ≤ k'
   gcongr
   · simp
   · rw [← one_le_sq_iff₀ (by simp), ← norm_pow, ← map_pow]; norm_cast
-    split <;> simp [norm_locField_eq_q_zpow, h.2, h.3, norm_p_eq_inv, NeZero.one_le]
+    split <;> simp [norm_locField_eq_q_zpow, h.q_eq, h.v_natCast, norm_p_eq_inv, NeZero.one_le]
 
 omit [WeilData E] in
 /-- For any finite set S of places, the element diag(1, …, 1, N) at all places of P is the
@@ -579,9 +582,9 @@ private lemma schrodinger_sum_eq_sum_liftFn (h' : IsSplitLevel S N) :
         ite p.1.isRight (-star (residueOverN (y p.2))) 0) (boxIndicator _ P)) =
     ∑ z : n' → P → ZMod N,
       (fun x : n' × (n ⊕ Unit) → 𝔸f E ↦
-        lastColDatum z ((vecToMat x).map (evalPlaces P) * (h.diagN n S).1)) ⊗ₜ[ℂ]
+        lastColDatum z ((vecToMat x).map (evalPlaces P) * (h.diagN n S).val)) ⊗ₜ[ℂ]
       (fun x : (m ⊕ Unit) × n' → 𝔸f E ↦
-        charDatum z ((h.diagN m (P \ S)).1 * (vecToMat x).map (evalPlaces P))) := by
+        charDatum z ((h.diagN m (P \ S)).val * (vecToMat x).map (evalPlaces P))) := by
   let j : 𝔸f E := idem P
   let ε : 𝔸f E := idem S
   have hz : ε * star ε = 0 := idem_mul_star h'.disjoint_star
@@ -596,7 +599,7 @@ private lemma schrodinger_sum_eq_sum_liftFn (h' : IsSplitLevel S N) :
   let p := 1 + ε * (N - 1)
   choose b e using fun i ↦
     exists_translateResidue (P := P) (S := S) h' (T (i, .inr ())) (R (.inr (), i))
-  have : (diagN n S).1 = diagonal (evalPlaces P <| ite ·.isLeft 1 p) ∧ (diagN m (P \ S)).1 =
+  have : (diagN n S).val = diagonal (evalPlaces P <| ite ·.isLeft 1 p) ∧ (diagN m (P \ S)).val =
     diagonal (evalPlaces P <|
     ite ·.isLeft 1 (N + 1 - p)) := by simp +contextual [diagN, funext_iff, apply_ite, p, ε]
   simp only [schrodingerAct, dotProduct, Pi.star_apply, Pi.smul_apply, Pi.add_apply,
@@ -644,8 +647,10 @@ lemma translateSum_eq_sum_name (h' : IsSplitLevel S N) v v' :
   have r (y : S → ZMod N) : let x := residueOverN y; (ε + star ε) * x = x ∧ (ε + star ε) * star x =
       star x ∧ star x * x = 0 := by grind
   apply Module.Flat.tensorProduct_mapIncl_injective_of_left
-  refine .trans ?_ (.trans (congrArg (TensorProduct.map ((apply ℂ _ v.1).1 ∘ₗ Space.name _ P)
-    ((apply ℂ _ v'.1).1 ∘ₗ Space.name _ P)) (?_ : ∑ y : n' → S → ZMod N, schrodingerAct P (fun p ↦
+  refine .trans ?_
+      (.trans (congrArg (TensorProduct.map ((apply ℂ _ v.val).toLinearMap ∘ₗ Space.name _ P)
+    ((apply ℂ _ v'.val).toLinearMap ∘ₗ Space.name _ P)) (?_ : ∑ y : n' → S → ZMod N,
+    schrodingerAct P (fun p ↦
     ite p.2.isRight (-residueOverN (y p.1)) 0) (boxIndicator _ P) ⊗ₜ schrodingerAct P (fun p ↦
     ite p.1.isRight (-star (residueOverN
     (y p.2))) 0) (boxIndicator _ P) = ∑ z, _ ⊗ₜ _)) (by simp_rw [map_sum]; rfl))

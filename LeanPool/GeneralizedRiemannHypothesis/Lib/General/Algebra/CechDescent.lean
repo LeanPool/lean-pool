@@ -91,7 +91,7 @@ lemma LongExactSeq.exact_of_shortComplex_exact {S} : @ShortComplex.Exact Ab _ _ 
 /-- For 0 → S₁ → S₂ → S₃ → 0 short exact, the long exact sequence Ext^n(S₃,F) → Ext^n(S₂,F) →
 Ext^n(S₁,F) → Ext^{n+1}(S₃,F) of Z-modules. -/
 noncomputable def LongExactSeq.contravariant F :=
-  {mk _ _ _ (precomp_mk₀_injective_of_epi F (hg := hS.3)) (exact_of_shortComplex_exact ∘'
+  {mk _ _ _ (precomp_mk₀_injective_of_epi F (hg := hS.epi_g)) (exact_of_shortComplex_exact ∘'
   contravariant_sequence_exact₂' hS F) (exact_of_shortComplex_exact <|
   contravariant_sequence_exact₁' hS F · _ (by lia)) fun _ ↦ exact_of_shortComplex_exact
   (contravariant_sequence_exact₃' ..) with f := H.map F _, g := H.map F _}
@@ -99,7 +99,7 @@ noncomputable def LongExactSeq.contravariant F :=
 /-- For 0 → S₁ → S₂ → S₃ → 0 short exact, the long exact sequence Ext^n(N,S₁) → Ext^n(N,S₂) →
 Ext^n(N,S₃) → Ext^{n+1}(N,S₁) of Z-modules. -/
 noncomputable def LongExactSeq.covariant N := mk _ _ _ (postcomp_mk₀_injective_of_mono N (hf :=
-  hS.2)) (exact_of_shortComplex_exact ∘' covariant_sequence_exact₂' N hS)
+  hS.mono_f)) (exact_of_shortComplex_exact ∘' covariant_sequence_exact₂' N hS)
   (exact_of_shortComplex_exact <| covariant_sequence_exact₃' _ hS · _ rfl) fun _ ↦
   exact_of_shortComplex_exact (covariant_sequence_exact₁' ..)
 
@@ -150,20 +150,20 @@ lemma LongExactSeq.f_injective_of_g_surjective (L : LongExactSeq) : (∀ m < n, 
   exact_delta_f .., exact_g_delta ..]
 
 lemma Comparison.pull_hom_contravariant c (τ : _ ⟶ S.map (restrictAlong («φ» c))) :
-  (contravariant hS F).Hom (contravariant hS' F') (c.pull τ.3) (c.pull τ.2) (c.pull τ.1) := by
+  (contravariant hS F).Hom (contravariant hS' F') (c.pull τ.τ₃) (c.pull τ.τ₂) (c.pull τ.τ₁) := by
   constructor
   · intro n x
-    exact (c.map_pull_eq_pull_map (a := τ.3) (a' := S'.g) (α := S.g) (b := τ.2)
-      τ.5.symm n x).symm
+    exact (c.map_pull_eq_pull_map (a := τ.τ₃) (a' := S'.g) (α := S.g) (b := τ.τ₂)
+      τ.comm₂₃.symm n x).symm
   · intro n x
-    exact (c.map_pull_eq_pull_map (a := τ.2) (a' := S'.f) (α := S.f) (b := τ.1)
-      τ.4.symm n x).symm
+    exact (c.map_pull_eq_pull_map (a := τ.τ₂) (a' := S'.f) (α := S.f) (b := τ.τ₁)
+      τ.comm₁₂.symm n x).symm
   · intro n x
     change Abelian.Ext S.X₁ F n at x
-    change (mk₀ τ.3).comp
+    change (mk₀ τ.τ₃).comp
       (((hS.extClass.comp x (Nat.add_comm 1 n)).mapExactFunctor (restrictAlong c.φ)).comp
         (mk₀ c.coeffHom) (Nat.add_zero _)) (Nat.zero_add _) =
-      hS'.extClass.comp ((mk₀ τ.1).comp
+      hS'.extClass.comp ((mk₀ τ.τ₁).comp
         ((x.mapExactFunctor (restrictAlong c.φ)).comp (mk₀ c.coeffHom) (Nat.add_zero n))
         (Nat.zero_add n)) (Nat.add_comm 1 n)
     rw [mapExactFunctor_comp, mapExactFunctor_extClass]
@@ -174,40 +174,40 @@ lemma Comparison.pull_hom_contravariant c (τ : _ ⟶ S.map (restrictAlong («φ
       (Nat.add_zero n) (by omega : 1 + n + 0 = n + 1)
     erw [associate]
     calc
-      _ = ((mk₀ τ.3).comp δ (Nat.zero_add 1)).comp z (Nat.add_comm 1 n) :=
-        (Abelian.Ext.comp_assoc (mk₀ τ.3) δ z (Nat.zero_add 1)
+      _ = ((mk₀ τ.τ₃).comp δ (Nat.zero_add 1)).comp z (Nat.add_comm 1 n) :=
+        (Abelian.Ext.comp_assoc (mk₀ τ.τ₃) δ z (Nat.zero_add 1)
           (Nat.add_comm 1 n) (by omega : 0 + 1 + n = n + 1)).symm
       _ = _ := by
         dsimp only [δ]
         rw [← hS'.extClass_naturality (hS.map_of_exact (restrictAlong c.φ)) τ]
-        exact Abelian.Ext.comp_assoc hS'.extClass (mk₀ τ.1) z (Nat.add_zero 1)
+        exact Abelian.Ext.comp_assoc hS'.extClass (mk₀ τ.τ₁) z (Nat.add_zero 1)
           (Nat.zero_add n) (by omega : 1 + 0 + n = n + 1)
 
 lemma Comparison.pull_hom_covariant {φ} (τ : S.map (restrictAlong φ) ⟶ _) α : Hom (covariant hS N)
-  (covariant hS' N') (pull ⟨φ, τ.1⟩ α) (pull ⟨φ, τ.2⟩ α) (pull ⟨φ, τ.3⟩ α) := by
+  (covariant hS' N') (pull ⟨φ, τ.τ₁⟩ α) (pull ⟨φ, τ.τ₂⟩ α) (pull ⟨φ, τ.τ₃⟩ α) := by
   constructor
   · intro n x
-    exact Comparison.pull_push (c := ⟨φ, τ.1⟩) (n := n) τ.2 S.f S'.f τ.4.symm α x
+    exact Comparison.pull_push (c := ⟨φ, τ.τ₁⟩) (n := n) τ.τ₂ S.f S'.f τ.comm₁₂.symm α x
   · intro n x
-    exact Comparison.pull_push (c := ⟨φ, τ.2⟩) (n := n) τ.3 S.g S'.g τ.5.symm α x
+    exact Comparison.pull_push (c := ⟨φ, τ.τ₂⟩) (n := n) τ.τ₃ S.g S'.g τ.comm₂₃.symm α x
   · intro n x
     change Abelian.Ext N S.X₃ n at x
     change (mk₀ α).comp
       (((x.comp hS.extClass rfl).mapExactFunctor (restrictAlong φ)).comp
-        (mk₀ τ.1) (Nat.add_zero _)) (Nat.zero_add _) =
-      ((mk₀ α).comp ((x.mapExactFunctor (restrictAlong φ)).comp (mk₀ τ.3) (Nat.add_zero n))
+        (mk₀ τ.τ₁) (Nat.add_zero _)) (Nat.zero_add _) =
+      ((mk₀ α).comp ((x.mapExactFunctor (restrictAlong φ)).comp (mk₀ τ.τ₃) (Nat.add_zero n))
         (Nat.zero_add n)).comp hS'.extClass rfl
     rw [mapExactFunctor_comp, mapExactFunctor_extClass]
     let δ := (hS.map_of_exact (restrictAlong φ)).extClass
     let y := x.mapExactFunctor (restrictAlong φ)
-    have associate := Abelian.Ext.comp_assoc y δ (mk₀ τ.1) rfl (Nat.add_zero 1)
+    have associate := Abelian.Ext.comp_assoc y δ (mk₀ τ.τ₁) rfl (Nat.add_zero 1)
       (by omega : n + 1 + 0 = n + 1)
     erw [associate]
     rw [(hS.map_of_exact (restrictAlong φ)).extClass_naturality hS' τ]
-    rw [Abelian.Ext.comp_assoc (mk₀ α) (y.comp (mk₀ τ.3) (Nat.add_zero n)) hS'.extClass
+    rw [Abelian.Ext.comp_assoc (mk₀ α) (y.comp (mk₀ τ.τ₃) (Nat.add_zero n)) hS'.extClass
       (Nat.zero_add n) rfl (by omega : 0 + n + 1 = n + 1)]
     exact congrArg (fun t ↦ (mk₀ α).comp t (Nat.zero_add (n + 1)))
-      (Abelian.Ext.comp_assoc y (mk₀ τ.3) hS'.extClass (Nat.add_zero n) (Nat.zero_add 1)
+      (Abelian.Ext.comp_assoc y (mk₀ τ.τ₃) hS'.extClass (Nat.add_zero n) (Nat.zero_add 1)
         (by omega : n + 0 + 1 = n + 1)).symm
 
 lemma isCohomEquiv_iff_subsingleton (hS : S.ShortExact) : IsCohomEquiv F S.f ↔ ∀ n, Subsingleton
@@ -267,7 +267,8 @@ lemma Comparison.devissage {F F'} (c : @Comparison C C' _ _ F F') (Φ : (D ⥤ _
   Φ' ⟶ Φ ⋙ restrictAlong c.φ)
   [IsExactFunctor Φ] [IsExactFunctor Φ'] : Devissage fun N ↦ (c.pull (η N) ·) :=
   let L X e := c.pull_hom_contravariant (.map_of_exact e Φ) (e.map_of_exact _) (mapNatTrans X η)
-  ⟨⟨(L _ · |>.four_lemma)⟩, by simp_all [← Φ.3, ← Φ'.3, AllBijective, Bijective, Surjective,
+  ⟨⟨(L _ · |>.four_lemma)⟩, by simp_all [← Φ.map_id, ← Φ'.map_id, AllBijective, Bijective,
+      Surjective,
         H.subsingleton_of_id_eq_zero, nontriviality], (L · · |>.five_lemma)⟩
 
 variable {f}
@@ -284,8 +285,9 @@ lemma cech_descent_step (st : StepwiseFourLemma f) {r} (h₀ : BijectiveUpTo (f 
   let R := Subfunctor.equalizer (ι ⊤ ≫ snd .. ≫ p) (ι ⊤ ≫ fst .. ≫ (range p).ι)
   let e m : witnessed R _ ≅ cech p m := NatIso.ofComponents fun _ ↦ Equiv.toIso (.mk
     (fun ⟨_, t⟩ ↦ ⟨_, (t · |>.2.trans <| t · |>.2.symm)⟩)
-    (⟨(⟨_, _, rfl⟩, _), fun i ↦ ⟨⟨⟩, ·.2 i 0⟩⟩) fun t ↦ congr(⟨(⟨$((t.2 0).2), _⟩, _), _⟩))
-  have H {m P K r} (e : _ ≅ P) (t : _ ≅ K) := @st.1 ⟨cokerBoundary R m ≫ e.1, e.2 ≫ π _ ≫ t.1,
+    (⟨(⟨_, _, rfl⟩, _), fun i ↦ ⟨⟨⟩, ·.2 i 0⟩⟩) fun t ↦ congr(⟨(⟨$((t.property 0).2), _⟩, _), _⟩))
+  have H {m P K r} (e : _ ≅ P) (t : _ ≅ K) := @st.step ⟨cokerBoundary R m ≫ e.hom,
+      e.inv ≫ π _ ≫ t.hom,
     by simp [reassoc_of% shortExact_cokerBoundary.1]⟩ r (shortExact_of_iso
     (isoMk (.refl (abCoker _)) e t) shortExact_cokerBoundary.2)
   exact H (freeAb.mapIso (e 0 ≪≫ asIso (proj _ 0 0))) (@asIso _ _ _ _ _
@@ -299,7 +301,8 @@ bijective in all degrees on Z of every fibre power of p: E → Y, E included, th
 on Z[im p]. -/
 lemma Devissage.bijective_range_of_cech (h : Devissage f) (H : ∀ m, AllBijective (f (freeAb (cech p
   m)))) : AllBijective (f (freeAb (range p).toFunctor)) := (h.isClosedClass.iff_of_isIso (freeAb.map
-  (proj p 0 0))).rec (by simp_all [forall_bijective_iff_bijectiveUpTo, cech_descent_step, h.1])
+  (proj p 0 0))).rec (by simp_all [forall_bijective_iff_bijectiveUpTo, cech_descent_step,
+  h.toStepwiseFourLemma])
 
 /-- p: E → Y is a cover for F: the inclusion of the image of p in Y induces bijections on
 Ext^n(Z[−],F) for all n. -/

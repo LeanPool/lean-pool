@@ -36,7 +36,7 @@ variable {A ι} {𝔰 : Shape} [SemilocalField A] [StarRing A] [P :
 /-- The function χ_g equal to ψ(σ(u)/g) on uK(g), for a chosen u in 𝐔, and to 0 off 𝐔K(g); σ(u)
 sums the entries at the simple roots, 𝐔 = `besselU`, K(g) = `unitaryLevel` R g. -/
 def IntegralPlace.phase g z := if h : ∃ u ∈ T.besselU,
-  u⁻¹ * z ∈ unitaryLevel R g _ then P.ψ (g⁻¹.1 * simpleRootSum h.choose) else 0
+  u⁻¹ * z ∈ unitaryLevel R g _ then P.ψ (g⁻¹.val * simpleRootSum h.choose) else 0
 
 section
 
@@ -48,7 +48,7 @@ lemma IntegralPlace.exists_besselU_of_phase_ne_zero : phase g y ≠ 0 → ∃ u 
 lemma IntegralPlace.norm_phase_le_one : ‖phase g y‖ ≤ 1 := by fun_cases phase <;> simp
 
 lemma IntegralPlace.phase_eq (hu : u ∈ besselU) (e : u⁻¹ * y ∈ unitaryLevel R g _) : phase g y =
-  P.ψ (g⁻¹.1 * simpleRootSum u) := by
+  P.ψ (g⁻¹.val * simpleRootSum u) := by
   rw [phase, dite_eq_left ⟨u, hu, e⟩]; generalize_proofs k; have := k.choose_spec
   rw [← mul_one (P.ψ _), ← (self_dual _).2 (inv_mul_simpleRootSum_mem (div_mem this.2 e)) 1
     (one_mem _), one_mul, ← P.ψ.map_add_eq_mul, ← mul_add, ← simpleRootSum_mul] <;> simp [*]
@@ -109,7 +109,7 @@ def Level.IntermediateGroup.massRatio (Z : F.IntermediateGroup) :=
 /-- The finite Bessel vector W(y): its coordinate at the coset K(g)a in Z is χ_g(ya⁻¹), with a
 the chosen representative and χ_g the function `IntegralPlace.phase`. -/
 def Level.IntermediateGroup.besselVector (Z : F.IntermediateGroup) (y : T.G) :
-  EuclideanSpace ℂ Z.Cosets := .toLp 2 fun c ↦ phase F.g (y * c.out.1⁻¹)
+  EuclideanSpace ℂ Z.Cosets := .toLp 2 fun c ↦ phase F.g (y * c.out.val⁻¹)
 
 @[simp] lemma Level.unipotentMass_ne_zero_and_ne_top : F.unipotentMass ≠ 0 ∧
   F.unipotentMass ≠ ∞ := by simp [unipotentMass, floorModulus, prod_eq_zero_iff, prod_ne_top]
@@ -120,37 +120,41 @@ lemma Level.exists_of_inner_besselVector_ne_zero (Z : F.IntermediateGroup) (e : 
   have ⟨⟨v, q, f⟩, u, p, g⟩ := (mul_ne_zero_iff.1 f).imp exists_besselU_of_phase_ne_zero
     (exists_besselU_of_phase_ne_zero ∘ star_ne_zero.1)
   ⟨_, inv_mem p, _,
-    inv_mem q, by simpa using mul_mem (unitaryLevel_le_unitaryLevel_one g) (Z.2.2 c.out.2),
-    by simpa using unitaryLevel_one_le_normalizer (Z.2.2 c.out⁻¹.2) (mul_mem (inv_mem g) f)⟩
+    inv_mem q, by
+    simpa using mul_mem (unitaryLevel_le_unitaryLevel_one g) (Z.property.2 c.out.property),
+    by simpa using unitaryLevel_one_le_normalizer (Z.property.2 c.out⁻¹.property)
+    (mul_mem (inv_mem g) f)⟩
 
-lemma Level.IntermediateGroup.isOpen (Z : F.IntermediateGroup) : Z.1.IsOpen :=
-  isOpen_mono Z.2.1 unitaryLevel_open_compact.1
+lemma Level.IntermediateGroup.isOpen (Z : F.IntermediateGroup) : Z.val.IsOpen :=
+  isOpen_mono Z.property.1 unitaryLevel_open_compact.1
 
 variable (Z : F.IntermediateGroup) [h : IsStdLevel F] {j K : ℕ} (r t) {p q : ℕ → Aˣ} {ξ : Aˣ} {Γ :
   Gauge F} (hj : j ≤ 𝔰.ϱ) (hr : r + 10 ^ 8 * 𝔰.n ^ 4 ≤ 𝔰.k) (ht : t + 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.k)
 
 lemma Level.IntermediateGroup.exists_coset {F : Level ι T (m + 1)} (Z : F.IntermediateGroup) (a :
-  y ∈ Z.1) : ∃ d, ∀ c : Z.Cosets, y * c.out.1⁻¹ ∈
+  y ∈ Z.val) : ∃ d, ∀ c : Z.Cosets, y * c.out.val⁻¹ ∈
   F.congGroup ↔ c = d := ⟨⟦⟨y, a⟩⟧, fun _ ↦ .symm (.trans Quotient.eq_mk_iff_out rightRel_apply)⟩
 
 lemma IntegralPlace.inv_md_eq_sqrt_genIndex_sq (u : Aˣ) : (P.md u)⁻¹ =
-  .ofReal √(_root_.GRH.genIndex u.1) ^ 2 := by simp [md_eq_inv_genIndex, ← ofReal_pow]
+  .ofReal √(_root_.GRH.genIndex u.val) ^ 2 := by simp [md_eq_inv_genIndex, ← ofReal_pow]
 
 namespace IntegralPlace.IsStdLevel
 
 lemma groupMeasure_ne_top {S} (e : S ≤ unitaryLevel R 1 T.splitGram) : F.groupMeasure S ≠ ∞ :=
-  (measure_lt_top_mono e (isHaarMeasure_groupMeasure.1.1 unitaryLevel_open_compact.2)).ne
+  (measure_lt_top_mono e (isHaarMeasure_groupMeasure.toIsFiniteMeasureOnCompacts.lt_top_of_isCompact
+      unitaryLevel_open_compact.2)).ne
 
 lemma massRatio_ne_zero_and_ne_top : Z.massRatio ≠ 0 ∧ Z.massRatio ≠ ∞ := by
-  simp [IntermediateGroup.massRatio, groupMeasure_ne_top, Z.2.2, unitaryLevel_le_unitaryLevel_one,
+  simp [IntermediateGroup.massRatio, groupMeasure_ne_top, Z.property.2,
+      unitaryLevel_le_unitaryLevel_one,
     Z.isOpen, unitaryLevel_open_compact, IsOpen.measure_ne_zero]
 
 lemma floorZeroForm_on_congGroup : ∫⁻ x in F.congGroup, ‖∫ y in Z, phase F.g (y * x * y⁻¹)
   ∂F.groupMeasure‖ₑ ^ 2 ∂F.groupMeasure = F.groupMeasure Z ^ 2 * F.groupMeasure F.congGroup := by
   rw [setLIntegral_congr_fun measurableSet_unitaryLevel fun x e ↦ by rw [setIntegral_congr_fun
                             Z.isOpen.measurableSet fun y a ↦
-    phase_eq (one_mem _) (by simpa using unitaryLevel_one_le_normalizer (Z.2.2 a) e)]]
-  simp [Measure.real, ← ofReal_norm, groupMeasure_ne_top Z.2.2]
+    phase_eq (one_mem _) (by simpa using unitaryLevel_one_le_normalizer (Z.property.2 a) e)]]
+  simp [Measure.real, ← ofReal_norm, groupMeasure_ne_top Z.property.2]
 
 lemma isCut_besselVector : F.IsCut Z.besselVector :=
   ⟨⟨⟨by fun_prop [IntermediateGroup.besselVector], _, fun x ↦ by
@@ -166,7 +170,7 @@ lemma unipotentMass_mul_inner_besselVector y x : F.unipotentMass.toReal * ⟪Z.b
   have A c := by simpa only [mconv_dirac_one] using
     h.unfold_besselU (θ := dirac 1) (c := c) h.integral_data.2.2
   rw [integral_congr_ae (g := fun u ↦ ∑ c : Z.Cosets,
-    {u | u * (y * c.out.1⁻¹) ∈ F.congGroup}.indicator (fun _ ↦ Z.besselVector (y * x) c * star
+    {u | u * (y * c.out.val⁻¹) ∈ F.congGroup}.indicator (fun _ ↦ Z.besselVector (y * x) c * star
     (Z.besselVector y c)) u) (ae_ascConv_mem_unipotentBelow.mono fun u hu ↦ ?_), integral_finsetSum
     _ fun c _ ↦ (integrableOn_const ((A _).trans_ne (by simp [-dirac_apply]))).integrable_indicator
     (measurable_mul_const _ measurableSet_unitaryLevel), PiLp.inner_apply, mul_sum]
@@ -177,9 +181,9 @@ lemma unipotentMass_mul_inner_besselVector y x : F.unipotentMass.toReal * ⟪Z.b
         Measure.real, A, dirac_apply_of_mem
         (by exact (exists_besselU_of_phase_ne_zero e).imp' (·⁻¹) (by simp)), mul_one]
       rfl
-  by_cases! a : u * y ∉ Z.1
+  by_cases! a : u * y ∉ Z.val
   · exact (ite_eq_right a).trans (Fintype.sum_eq_zero _ fun c ↦ ite_eq_right fun b ↦ a
-      (by simpa using mul_mem (Z.2.1 b) c.out.2)).symm
+      (by simpa using mul_mem (Z.property.1 b) c.out.property)).symm
   obtain ⟨⟨d, e⟩, i⟩ := Z.exists_coset a, inv_mem (unipotentBelow_le_besselU hu)
   have := (phase_besselU_mul (y :=
     u * y * x * (u * y)⁻¹ * _) i).trans congr(_ * $(phase_mul_of_mem_unitaryLevel ((e d).2 rfl)))
@@ -193,10 +197,11 @@ pair (W_Z, W_Z), times the product of the floor volumes fl_l over l < ϱ, is at 
 lemma pairingNorm_mul_le_massRatio : F.pairingNorm Z.besselVector Z.besselVector * F.unipotentMass ≤
   Z.massRatio := by
   have β (x y : T.G) : ENNReal.ofReal ‖⟪Z.besselVector x, Z.besselVector y⟫_ℂ‖ * F.unipotentMass ≤
-      ascConv heisenbergMeasure (𝔰.ϱ + 2) {u | u * x ∈ Z.1} := by
+      ascConv heisenbergMeasure (𝔰.ϱ + 2) {u | u * x ∈ Z.val} := by
     have bound := congr(‖$(unipotentMass_mul_inner_besselVector Z x (x⁻¹ * y))‖ₑ).trans_le
       ((eNorm_integral_le_lintegral_eNorm _).trans ((lintegral_indicator_one_le {u | u * x ∈
-      Z.1}).trans' (lintegral_mono_ae (by simp_all [apply_ite, ← ofReal_norm, norm_phase_le_one]))))
+      Z.val}).trans' (lintegral_mono_ae (by
+      simp_all [apply_ite, ← ofReal_norm, norm_phase_le_one]))))
     simpa [← ofReal_norm, mul_comm F.unipotentMass, -toReal_prod] using bound
   grw [IntermediateGroup.massRatio, ENNReal.le_div_iff_mul_le (by simp) (by simp), groupMeasure,
     stackMeasure_zero_eq, mconv_apply_eq_lintegral Z.isOpen.measurableSet, ← stackMeasure_zero_eq,
@@ -211,7 +216,7 @@ lemma pairingNorm_mul_le_massRatio : F.pairingNorm Z.besselVector Z.besselVector
     lintegral_mono fun y ↦ le_indicator_apply (fun _ ↦ ?_) fun n ↦ ?_]
   · grw [← mul_assoc, ← mul_pow, ← ofReal_norm, β, pow_le_of_le_one bot_le _ two_ne_zero]
     · rfl
-    · grw [Z.2.2, ← mconv_dirac_one (ascConv ..), h.unfold_besselU (by simp),
+    · grw [Z.property.2, ← mconv_dirac_one (ascConv ..), h.unfold_besselU (by simp),
         prob_le_one]
       simp [floorModulus]
   rw [by_contra fun e ↦ (exists_of_inner_besselVector_ne_zero Z e).elim fun v ⟨c, w, d, _, e⟩ ↦
@@ -220,7 +225,8 @@ lemma pairingNorm_mul_le_massRatio : F.pairingNorm Z.besselVector Z.besselVector
 
 lemma enorm_integral_phase_eq_upperPairing : ‖∫ y in Z, phase F.g (y * x * y⁻¹) ∂F.groupMeasure‖ₑ =
   ‖F.upperPairing 0 (translatePairing Z.besselVector Z.besselVector 1) 1 x‖ₑ * F.unipotentMass := by
-  have I := (integrableOn_of_bounded (h.groupMeasure_ne_top Z.2.2) (by fun_prop) (.of_forall fun z ↦
+  have I := (integrableOn_of_bounded (h.groupMeasure_ne_top Z.property.2) (by
+      fun_prop) (.of_forall fun z ↦
     norm_phase_le_one (g := F.g) (y := z * x * z⁻¹))).integrable_indicator Z.isOpen.measurableSet
   rw [← integral_indicator Z.isOpen.measurableSet, groupMeasure, stackMeasure_zero_eq] at *
   simp [↓(integral_mconv I).trans (integral_integral_swap (I.comp_measurable measurable_mul)),
@@ -238,20 +244,21 @@ lemma inv_two_pow_le_groupMeasure {B} (hB : 2 ≤ B ∧ volume (P.R \ P.intUnits
 z, then for all a, y the set `Level.floorValues` a x y contains a unit c of A lying in R and
 has volume at most md(c). -/
 lemma exists_unit_mem_floorValues a {z} y (e : ⟪Z.besselVector x, Z.besselVector z⟫_ℂ ≠ 0) : ∃ c :
-    Aˣ, c.1 ∈ R ∧ ↑c ∈ F.floorValues a x y ∧ volume (F.floorValues a x y) ≤ P.md c := by
-  let X := fromRows x⁻¹.1.1 (F.g⁻¹.1 • (x⁻¹.1.1 - (x * y)⁻¹.1.1)); let i : 𝔰.BesselIndex := eStar a
+    Aˣ, c.val ∈ R ∧ ↑c ∈ F.floorValues a x y ∧ volume (F.floorValues a x y) ≤ P.md c := by
+  let X := fromRows x⁻¹.val.val (F.g⁻¹.val • (x⁻¹.val.val - (x * y)⁻¹.val.val));
+      let i : 𝔰.BesselIndex := eStar a
   obtain ⟨⟨u, hu, -, -, hx, -⟩, b, t, I, L, l, k⟩ := exists_of_inner_besselVector_ne_zero Z e,
-    valPair.exists_isPrimitiveMatrix_mul (X := X) ⟨fromCols x.1 0, by simp [X]⟩ FI.level
-  have z c (l : c < a) : b.1.col i (eStar c) = 0 := t (by simp [FI.level, i]; omega)
-  have r w (z : ∀ c < a, w (eStar c) = 0) : (b⁻¹.1 *ᵥ w) i = _ :=
+    valPair.exists_isPrimitiveMatrix_mul (X := X) ⟨fromCols x.val 0, by simp [X]⟩ FI.level
+  have z c (l : c < a) : b.val.col i (eStar c) = 0 := t (by simp [FI.level, i]; omega)
+  have r w (z : ∀ c < a, w (eStar c) = 0) : (b⁻¹.val *ᵥ w) i = _ :=
     Fintype.sum_eq_single i fun x n ↦ by
     by_cases l : FI.level x < FI.level i
     · simp [blockTriangular_inv_of_blockTriangular t l]
     · obtain c | c | c := x <;> simp [FI.level, i] at l n <;>
         first | omega | rw [z, mul_zero]; omega
   let c := Units.mkOfMulEqOne _ _ ((r _ z).symm.trans (congr($b.inv_mul i i).trans (by simp)))
-  use c⁻¹, (unitriGroup_mulVec_dual (mem_unitriGroup_of_mem_besselU hu) a.2 z).subst
-    (by simpa using! (hx.1.isIntMatrix.mul (N := x⁻¹.1.1 * b.1) (I <| .inl ·) i i)), ⟨_,
+  use c⁻¹, (unitriGroup_mulVec_dual (mem_unitriGroup_of_mem_besselU hu) a.isLt z).subst
+    (by simpa using! (hx.1.isIntMatrix.mul (N := x⁻¹.val.val * b.val) (I <| .inl ·) i i)), ⟨_,
     ⟨by simpa [h.box_eq, X, sub_mul, -mul_assoc] using! (I · i), z⟩, rfl⟩, md_inv c ▸
     volume_setOf_mul_mem c ▸ measure_mono fun _ ⟨w, ⟨j, n⟩, e⟩ ↦ e ▸ (r w n).subst (motive := (·
     ∈ R)) (by simpa [← inv_eq_left_inv ((L.mul_assoc ..).trans k)] using (l.mulVec (v := X *ᵥ
@@ -261,7 +268,7 @@ lemma exists_unit_mem_floorValues a {z} y (e : ⟪Z.besselVector x, Z.besselVect
 in 𝐔 with ux, vy in the box and (vy − ux)/g of size 2. -/
 lemma exists_close_of_inner_ne_zero (e : ⟪Z.besselVector x, Z.besselVector y⟫_ℂ ≠ 0) :
   ∃ u ∈ besselU, ∃ v ∈ besselU, u * x ∈ F.boxSet ∧ v * y ∈ F.boxSet ∧ Γ.HasMatSize 2
-  (F.g⁻¹.1 • ((v * y).1.1 - (u * x).1.1)) :=
+  (F.g⁻¹.val • ((v * y).val.val - (u * x).val.val)) :=
   h.box_eq.2.1 ▸ (exists_of_inner_besselVector_ne_zero Z e).imp fun u ⟨a, v, b, k, l⟩ ↦ ⟨a, v, b,
   k, by simpa using mul_mem k (unitaryLevel_le_unitaryLevel_one l), fun i j ↦ mem_ofSize_mono (by
     simpa [mul_sub] using Γ.hasVecSize_ball (h.box_eq.2.2.2.1.ge (k.1.isIntMatrix.mul l.2 · j)) i)⟩
@@ -301,7 +308,8 @@ private lemma gauge_depth_weight_bound {α g β γ : Aˣ} (hg : g.val ∈ R)
 (2/md g)^K·Λf(p)Λf(q) whenever 4E ≤ K (`finHeadWeight` K j). -/
 lemma exists_gauge_depth_of_ne_zero (hj : j ≤ 𝔰.ϱ) K p q (e : ∃ x, F.formMajorant j p q
   Z.besselVector Z.besselVector x ≠ 0) : ∃ α a b, let Γ := (h.gauge α a b); (Γ.IsHead j p ∧ Γ.IsHead
-    j q ∧ (j ≠ 0 → ↑F.g⁻¹ ∈ Γ.ofSize 1)) ∧ (∀ i < j, (p i)⁻¹.1 - (q i)⁻¹.1 ∈ Γ.ofSize 1) ∧ ∀ E, 4 *
+    j q ∧ (j ≠ 0 → ↑F.g⁻¹ ∈ Γ.ofSize 1)) ∧ (∀ i < j, (p i)⁻¹.val - (q i)⁻¹.val ∈ Γ.ofSize 1) ∧ ∀ E,
+    4 *
     E ≤ K → Γ.Λ ^ E ≤ (2 / P.md F.g) ^ K * .ofReal (finHeadWeight K j p * finHeadWeight K j q) := by
   obtain ⟨g, c, x, y, ⟨σ, hσ, a⟩, τ, hτ, b⟩ := h.integral_data.2.2.1, isCut_besselVector Z,
     e.imp fun _ e ↦ (exists_ne_zero_of_ae ae_stackMeasure_mem e).imp fun _ k ↦
@@ -319,18 +327,18 @@ lemma exists_gauge_depth_of_ne_zero (hj : j ≤ 𝔰.ϱ) K p q (e : ∃ x, F.for
     nearPair hτ (by simpa [weylRatio, mul_assoc, ← (weylElem_mul_left_comm hτ).2] using b)
   have H (p : ℕ → Aˣ) (y : T.G) (near : F.IsNear j y)
       (nearTranslated : F.IsNear j ((weylElem j p)⁻¹ * y)) :
-      ∃ β : Aˣ, ((β.1 ∈ R ∧ ∀ l ≤ j, (β / ∏ a ∈ .range l, p a).1 ∈ R) ∧ ∀ i < j,
-      (β / p i).1 ∈ R) ∧ finHeadWeight K j p = √(_root_.GRH.genIndex β.1) ^ K := by
+      ∃ β : Aˣ, ((β.val ∈ R ∧ ∀ l ≤ j, (β / ∏ a ∈ .range l, p a).val ∈ R) ∧ ∀ i < j,
+      (β / p i).val ∈ R) ∧ finHeadWeight K j p = √(_root_.GRH.genIndex β.val) ^ K := by
     have H := minors_mem_ofSize (p := p) h.gauge.hasMatSize_box hj nearTranslated near.choose_spec
     let partialProduct (l : ℕ) := ∏ a ∈ .range l, p a
     let β := ∏ l ∈ .range (j + 1), partialProduct l
-    have integral : β.1 ∈ R ∧ ∀ l ≤ j, (β / partialProduct l).1 ∈ R := by
+    have integral : β.val ∈ R ∧ ∀ l ≤ j, (β / partialProduct l).val ∈ R := by
       simp_all [β, partialProduct, ← prod_erase_eq_div]
     refine ⟨β, ⟨integral, fun i hi ↦ ?_⟩, ?_⟩
-    · have partialProductIntegral : (partialProduct i).1 ∈ R := by
+    · have partialProductIntegral : (partialProduct i).val ∈ R := by
         simpa only [partialProduct, gauge_ofSize, Units.val_one, one_pow, one_mul,
           Set.mem_ofPred_eq] using H i hi.le
-      have productIntegral : ((β / partialProduct (i + 1)) * partialProduct i).1 ∈ R :=
+      have productIntegral : ((β / partialProduct (i + 1)) * partialProduct i).val ∈ R :=
         mul_mem (integral.2 _ (by omega)) partialProductIntegral
       have eq : (β / partialProduct (i + 1)) * partialProduct i = β / p i := by
         simp only [partialProduct, prod_range_succ]
@@ -341,26 +349,26 @@ lemma exists_gauge_depth_of_ne_zero (hj : j ≤ 𝔰.ϱ) K p q (e : ∃ x, F.for
         prod_range_succ (M := ℝ), ← Units.coe_prod]
   obtain ⟨β, ⟨⟨hβ, βprefix⟩, βentry⟩, βweight⟩ := H p y nearY nearP
   obtain ⟨γ, ⟨⟨hγ, γprefix⟩, γentry⟩, γweight⟩ := H q (y * x) nearYX nearQ
-  have starIntegral : (star (β * γ)).1 ∈ R :=
+  have starIntegral : (star (β * γ)).val ∈ R :=
     P.isAdelic.toIsStarStable.star_mem (mul_mem hβ hγ)
   let α := F.g * star (β * γ) * β * γ
-  have hα : α.1 ∈ R := mul_mem (mul_mem (mul_mem g starIntegral) hβ) hγ
-  have selfAdjoint : star α.1 = α.1 := by
+  have hα : α.val ∈ R := mul_mem (mul_mem (mul_mem g starIntegral) hβ) hγ
+  have selfAdjoint : star α.val = α.val := by
     simp [α, star_g, mul_comm, mul_left_comm]
   let Γ := h.gauge α hα selfAdjoint
-  have size (z : A) : z ∈ Γ.ofSize 1 ↔ α.1 * z ∈ R := by
+  have size (z : A) : z ∈ Γ.ofSize 1 ↔ α.val * z ∈ R := by
     simp only [Γ, gauge_ofSize, Set.mem_ofPred_eq, pow_one]
-  have left (u : Aˣ) (hu : (β / u).1 ∈ R) : α.1 * u⁻¹.1 ∈ R := by
+  have left (u : Aˣ) (hu : (β / u).val ∈ R) : α.val * u⁻¹.val ∈ R := by
     have product : α * u⁻¹ = F.g * star (β * γ) * γ * (β / u) := by
       simp only [α, div_eq_mul_inv, mul_assoc, mul_left_comm]
     rw [← Units.val_mul, product]
     exact mul_mem (mul_mem (mul_mem g starIntegral) hγ) hu
-  have right (u : Aˣ) (hu : (γ / u).1 ∈ R) : α.1 * u⁻¹.1 ∈ R := by
+  have right (u : Aˣ) (hu : (γ / u).val ∈ R) : α.val * u⁻¹.val ∈ R := by
     have product : α * u⁻¹ = F.g * star (β * γ) * β * (γ / u) := by
       simp only [α, div_eq_mul_inv, mul_assoc]
     rw [← Units.val_mul, product]
     exact mul_mem (mul_mem (mul_mem g starIntegral) hβ) hu
-  have inverseLevel : α.1 * F.g⁻¹.1 ∈ R := by
+  have inverseLevel : α.val * F.g⁻¹.val ∈ R := by
     have product : α * F.g⁻¹ = star (β * γ) * β * γ := by
       rw [mul_comm]
       simp only [α, mul_assoc, inv_mul_cancel_left]
@@ -401,7 +409,7 @@ lemma lintegral_shells_le (hj : j ≤ 𝔰.ϱ) (hr : t + 10 ^ 8 * 𝔰.n ^ 4 ≤
         volume (h.gauge.ofSize 11) ^ Fintype.card ι) 1 :=
       h.gauge.floorMassLe_one ⟨j, by lia⟩ h.gauge.hasFibreBound_floorQuadric
     simpa only [unitSize, volume_O, scale, one_pow, mul_one, Nat.mul_assoc] using floorBound
-  let D (x : T.G) := (Option.elim · 1 (F.g⁻¹.1 • (x.1.1 - 1)).uncurry)
+  let D (x : T.G) := (Option.elim · 1 (F.g⁻¹.val • (x.val.val - 1)).uncurry)
   let shell (I : Ideal R) : Set T.G :=
     {x ∈ F.positions | {ε | ∀ i, ε * D x i ∈ R} = R.subtype '' {r : R | r ∈ I}}
   grw [← setLIntegral_eq_of_support_subset fun x hx ↦ ?_, ← withDensity_apply',
@@ -411,16 +419,17 @@ lemma lintegral_shells_le (hj : j ≤ 𝔰.ϱ) (hr : t + 10 ^ 8 * 𝔰.n ^ 4 ≤
   rotate_left
   · obtain ⟨c, -, -, -, E⟩ :=
       inv_surjective.exists.1 (exists_content (p := D x) (i := none) isUnit_one)
-    have hc := mul_one c.1 ▸ (E c).2 (by simp) none
-    obtain ⟨z, I, i, b, l⟩ := isAdelic.1.1 hc, exists_ideal_cardQuot_eq c hc
+    have hc := mul_one c.val ▸ (E c).2 (by simp) none
+    obtain ⟨z, I, i, b, l⟩ := isAdelic.toIsStarStable.star_mem hc, exists_ideal_cardQuot_eq c hc
     use I, i, ⟨y, b ▸ ext E⟩
     let ⟨σ, eσ⟩ : ∃ σ, σ ^ (400 * 𝔰.n ^ 2) = P.md c * Γ.Λ ^ ((10 * 𝔰.n + 1) * (99 * 𝔰.n)) :=
       ⟨_, rpow_inv_natCast_pow (by lia) _⟩
     let Γ' := h.gauge (star c * c) (mul_mem z hc)
-    have shellContent : (R.subtype '' {r : R | r ∈ I}) = {x | c⁻¹.1 * x ∈ R} := b
+    have shellContent : (R.subtype '' {r : R | r ∈ I}) = {x | c⁻¹.val * x ∈ R} := b
     grw +useKAbstract [l, ← md_inv, Γ'.md_le 1 _ (by simp [Γ', z]), pow_le_pow_right₀
       (by simp) (by lia : m ≤ 50000 * 𝔰.n ^ 2), withDensity_apply', Γ.lintegral_positions_le Γ'
-      hk hk.1 hj H.2.1 (e := min (min σ 1) e ^ F.volumeExponent * Γ.Λ ^ (9999 * 𝔰.n)) (sq _).ge
+      hk hk.toIsBessel hj H.2.1 (e := min (min σ 1) e ^ F.volumeExponent *
+      Γ.Λ ^ (9999 * 𝔰.n)) (sq _).ge
       (fun x (k : x ∈ shell I) ↦ ⟨k.1, fun _ _ ↦ by
         simpa [Γ'] using! mul_mem z ((k.2.trans shellContent).ge (by simp) (some (_, _)))⟩)
       fun x hx ↦ ?_, min_assoc, pow_le_pow_right_of_le_one (by simp) (by lia : 400 * 𝔰.n ^ 2 *
@@ -435,40 +444,40 @@ lemma lintegral_shells_le (hj : j ≤ 𝔰.ϱ) (hr : t + 10 ^ 8 * 𝔰.n ^ 4 ≤
     split
     · grw [he (by order) x hx.1, ← Γ.one_le_Lambda]
       simp
-    grw [hf, Γ.formMajorant_sq_le (σ := min σ 1 ^ 2) hk hk.1 hj H.1 hx.1 V (by bound)
+    grw [hf, Γ.formMajorant_sq_le (σ := min σ 1 ^ 2) hk hk.toIsBessel hj H.1 hx.1 V (by bound)
       hk.isNear_of_ne_zero fun o _ z N N' ↦ ?_, Γ.two_le_and_pairs_le.1]
     rotate_left
     · simp only [sq, mul_self_lt_one_iff, min_lt_iff, lt_self_iff_false, or_false] at o
       by_contra! n
-      choose d hd E V using (exists_unit_mem_floorValues Z · x z); let C := ∏ i with j ≤ i.1, d i
-      have ⟨hC, u⟩ : C.1 ∈ R ∧ ∀ i, j ≤ i.1 → (C / d i).1 ∈ R := by
+      choose d hd E V using (exists_unit_mem_floorValues Z · x z); let C := ∏ i with j ≤ i.val, d i
+      have ⟨hC, u⟩ : C.val ∈ R ∧ ∀ i, j ≤ i.val → (C / d i).val ∈ R := by
         simp_all [C, ← prod_erase_eq_div]
-      have w := mul_mem (pow_mem a (10 * 𝔰.n + 1)) (isAdelic.1.1 hC)
+      have w := mul_mem (pow_mem a (10 * 𝔰.n + 1)) (isAdelic.toIsStarStable.star_mem hC)
       let correction := α ^ (10 * 𝔰.n + 1) * star C * C
-      have correctionMem : correction.1 ∈ R := mul_mem w hC
-      have correctionStar : star correction.1 = correction.1 := by
+      have correctionMem : correction.val ∈ R := mul_mem w hC
+      have correctionStar : star correction.val = correction.val := by
         simp [correction, sα, mul_comm, mul_left_comm]
       let Γ' := h.gauge correction correctionMem correctionStar
       have sizeCorrection (l : ℕ) (y : A) :
-          y ∈ Γ'.ofSize l ↔ correction.1 ^ l * y ∈ R := by
+          y ∈ Γ'.ofSize l ↔ correction.val ^ l * y ∈ R := by
         simp only [Γ', gauge_ofSize, Set.mem_ofPred_eq]
       have rankLift (ne : j ≠ 0) (c' : A) (m : c' ∈ Γ.ofSize (10 * 𝔰.n)) :
-          F.g⁻¹.1 * c' ∈ Γ'.ofSize 1 := by
-        have source : F.g⁻¹.1 * c' ∈ Γ.ofSize (1 + 10 * 𝔰.n) :=
+          F.g⁻¹.val * c' ∈ Γ'.ofSize 1 := by
+        have source : F.g⁻¹.val * c' ∈ Γ.ofSize (1 + 10 * 𝔰.n) :=
           Γ.mul_mem_ofSize (H.2.2 ne) m
-        have integral : α.1 ^ (10 * 𝔰.n + 1) * (F.g⁻¹.1 * c') ∈ R := by
+        have integral : α.val ^ (10 * 𝔰.n + 1) * (F.g⁻¹.val * c') ∈ R := by
           simpa only [hΓ, gauge_ofSize, Set.mem_ofPred_eq, Nat.add_comm] using source
         exact (sizeCorrection _ _).2 (by
           simpa [correction, mul_assoc, mul_left_comm] using
             mul_mem hC (mul_mem (P.isAdelic.toIsStarStable.star_mem hC) integral))
-      have quotientSize (i : Fin 𝔰.ϱ) (hi : j ≤ i.1) : (d i)⁻¹.1 ∈ Γ'.ofSize 1 := by
+      have quotientSize (i : Fin 𝔰.ϱ) (hi : j ≤ i.val) : (d i)⁻¹.val ∈ Γ'.ofSize 1 := by
         exact (sizeCorrection _ _).2 (by
           simpa only [correction, pow_one, Units.val_mul, Units.val_pow_eq_pow_val,
             Units.coe_star, div_eq_mul_inv, mul_assoc] using mul_mem w (u i hi))
-      have chartSize : Γ'.HasMatSize (99 * 𝔰.n) (F.g⁻¹.1 • (x.1.1 - 1)) :=
+      have chartSize : Γ'.HasMatSize (99 * 𝔰.n) (F.g⁻¹.val • (x.val.val - 1)) :=
         Γ'.hasMatSize_sub_one_of_floorValues Γ hj H.1 H.2.1 rankLift
           (exists_close_of_inner_ne_zero Z z) N N' fun i hi ↦ ⟨d i, E i, quotientSize i hi⟩
-      have content : correction.1 ^ (99 * 𝔰.n) ∈ {ε | ∀ i, ε * D x i ∈ R} := by
+      have content : correction.val ^ (99 * 𝔰.n) ∈ {ε | ∀ i, ε * D x i ∈ R} := by
         intro i
         cases i with
         | none => exact (sizeCorrection _ _).1 (Γ'.zero_one_mem_ofSize _).2
@@ -514,9 +523,10 @@ include ht
 ≤ `Level.IntermediateGroup.massRatio`·[R:ξR]^(t/2)·vol(R ∩ ξ⁻¹R)⁶·(2/md g)^K·Λf(p)Λf(q), Λf =
 `finHeadWeight`. -/
 lemma enorm_floorForm_le {ω} (hK : 10 ^ 10 * 𝔰.n ^ 4 ≤ K)
-    (H : (ω = fun x ↦ P.ψ (ξ * (T.frameGram x.1.1).diag ⟨j, by lia⟩)) ∨ ∃ i, j = i + 1 ∧ ω = 1 ∧ ξ =
-    F.g⁻¹ * ((p i)⁻¹.1 - (q i)⁻¹.1)) : ‖F.floorForm j p q Z.besselVector ω‖ₑ ≤
-  Z.massRatio * (.ofReal √(_root_.GRH.genIndex ξ.1) ^ t * (denomIndex R ξ.1 : ℝ≥0∞)⁻¹ ^ 6 *
+    (H : (ω = fun x ↦ P.ψ (ξ * (T.frameGram x.val.val).diag ⟨j, by lia⟩)) ∨ ∃ i, j = i + 1 ∧ ω = 1 ∧
+        ξ =
+    F.g⁻¹ * ((p i)⁻¹.val - (q i)⁻¹.val)) : ‖F.floorForm j p q Z.besselVector ω‖ₑ ≤
+  Z.massRatio * (.ofReal √(_root_.GRH.genIndex ξ.val) ^ t * (denomIndex R ξ.val : ℝ≥0∞)⁻¹ ^ 6 *
   (2 / P.md F.g) ^ K * .ofReal (finHeadWeight K j p * finHeadWeight K j q)) := by
   obtain ⟨C, n | ⟨α, a, _, D, L, E⟩⟩ := isCut_besselVector Z,
     not_or_of_imp (exists_gauge_depth_of_ne_zero Z hj K p q)
@@ -525,18 +535,18 @@ lemma enorm_floorForm_le {ω} (hK : 10 ^ 10 * 𝔰.n ^ 4 ≤ K)
     simp_all
   set Γ := h.gauge α a _
   let β := α ^ (200 * 𝔰.n ^ 2)
-  obtain ⟨η, w, u, v, e, i, d⟩ : ∃ η w : Aˣ, w.1 ∈ R ∧ ξ * w.1 ∈ R ∧
+  obtain ⟨η, w, u, v, e, i, d⟩ : ∃ η w : Aˣ, w.val ∈ R ∧ ξ * w.val ∈ R ∧
     (∀ x ∈ F.positions, formModulus j p q Z.besselVector x ω ^ 2 ≤ (P.c / P.md η) ^ Fintype.card ι *
-    Γ.selfNormProduct j p q Z.besselVector Z.besselVector x) ∧ ξ * η⁻¹.1 ∈ R ∧
-    min 1 (.ofReal √(_root_.GRH.genIndex η.1)) ^ 2 ≤ P.md w * md β⁻¹.1 := by
+    Γ.selfNormProduct j p q Z.besselVector Z.besselVector x) ∧ ξ * η⁻¹.val ∈ R ∧
+    min 1 (.ofReal √(_root_.GRH.genIndex η.val)) ^ 2 ≤ P.md w * md β⁻¹.val := by
     obtain ⟨i, hi, rfl, e⟩ | rfl := H.symm
-    · have size : F.g⁻¹.1 * ((p i)⁻¹.1 - (q i)⁻¹.1) ∈ Γ.ofSize 2 :=
+    · have size : F.g⁻¹.val * ((p i)⁻¹.val - (q i)⁻¹.val) ∈ Γ.ofSize 2 :=
         Γ.mul_mem_ofSize (D.2.2 (by omega)) (L i (by omega))
       have large := mem_ofSize_mono size (j := 200 * 𝔰.n ^ 2) (by
         have rank : 1 ≤ 𝔰.n := by simp [Shape.n]
         have square : 1 ≤ 𝔰.n ^ 2 := one_le_pow₀ rank
         omega)
-      have integral : β.1 * (F.g⁻¹.1 * ((p i)⁻¹.1 - (q i)⁻¹.1)) ∈ R := by
+      have integral : β.val * (F.g⁻¹.val * ((p i)⁻¹.val - (q i)⁻¹.val)) ∈ R := by
         simpa only [Γ, β, gauge_ofSize, Units.val_pow_eq_pow_val, Set.mem_ofPred_eq] using large
       refine ⟨ξ, β, pow_mem a _, ?_,
         (fun _ hx ↦ Γ.formModulus_sq_le_of_heads C hj D.1 hx hi e), ?_, ?_⟩
@@ -546,8 +556,8 @@ lemma enorm_floorForm_le {ω} (hK : 10 ^ 10 * 𝔰.n ^ 4 ≤ K)
       · rw [md_inv, ENNReal.mul_inv_cancel (md_ne_zero_and_ne_top β).1
           (md_ne_zero_and_ne_top β).2]
         exact pow_le_one₀ bot_le inf_le_left
-    obtain ⟨_, e, _, ⟨x, hx, _⟩, he, _, _, _⟩ := ξ.mul_inv, by simpa using valPair ξ.1 β
-    let η : Aˣ := ⟨ξ + (e - x * e) * β, ξ⁻¹.1 * x, by grind, by grind⟩
+    obtain ⟨_, e, _, ⟨x, hx, _⟩, he, _, _, _⟩ := ξ.mul_inv, by simpa using valPair ξ.val β
+    let η : Aˣ := ⟨ξ + (e - x * e) * β, ξ⁻¹.val * x, by grind, by grind⟩
     use η, η⁻¹ * β, by simp [η]; grind, by simp [η, β, pow_mem, hx, a], fun z hz ↦
       Γ.formModulus_sq_le_of_char C hj D.1 hz fun z m ↦ by simp [η, add_mul, P.ψ.map_add_eq_mul,
       (self_dual (β * z)).2 (by
@@ -597,7 +607,7 @@ lemma floorZeroForm_le_main_term : F.floorZeroForm Z ≤ F.groupMeasure Z * F.gr
     apply n
     have innerNonzero : ⟪Z.besselVector (σ * 1), Z.besselVector (σ * 1 * x)⟫_ℂ ≠ 0 := by
       simpa [k, translatePairing, mul_assoc] using a
-    have relativeSize : Γ.HasMatSize (99 * 𝔰.n) (F.g⁻¹.1 • (x.1.1 - 1)) :=
+    have relativeSize : Γ.HasMatSize (99 * 𝔰.n) (F.g⁻¹.val • (x.val.val - 1)) :=
       Γ.hasMatSize_sub_one_of_floorValues Γ bot_le H H (by simp)
         (exists_close_of_inner_ne_zero Z (by simpa using innerNonzero)) M M (fun i l ↦
     (exists_unit_mem_floorValues Z i x a).imp fun u k ↦
@@ -647,18 +657,18 @@ attribute [local simp] mul_assoc
 near p or near q, the inverses of the products r_0⋯r_{l−1}, l ≤ ϱ, have size 1. -/
 lemma exists_gauge_isHead : ∃ Γ : Gauge F, ∀ j, ∀ᶠ r in nhds (![p, q] j), Γ.IsHead 𝔰.ϱ r := by
   let bounded (a : A) (r : ℕ → Aˣ) : Prop :=
-    ∀ i ≤ 𝔰.ϱ, (star a * a) ^ 1 * (∏ l ∈ range i, r l)⁻¹.1 ∈ R
+    ∀ i ≤ 𝔰.ϱ, (star a * a) ^ 1 * (∏ l ∈ range i, r l)⁻¹.val ∈ R
   have near (r₀ : ℕ → Aˣ) : ∀ᶠ a : A in nhds 0, ∀ᶠ r : ℕ → Aˣ in nhds r₀, bounded a r := by
     refine Eventually.curry_nhds (p := fun z : A × (ℕ → Aˣ) ↦ bounded z.1 z.2) ?_
     refine (finite_le_nat 𝔰.ϱ).eventually_all.2 fun i _ ↦ ?_
     have continuousProduct : Continuous fun z : A × (ℕ → Aˣ) ↦
-        (star z.1 * z.1) ^ 1 * (∏ l ∈ range i, z.2 l)⁻¹.1 := by fun_prop
+        (star z.1 * z.1) ^ 1 * (∏ l ∈ range i, z.2 l)⁻¹.val := by fun_prop
     exact continuousProduct.continuousAt.eventually_mem (isOpen_O.mem_nhds (by simp))
   obtain ⟨_, ⟨α, rfl⟩, nearP, nearQ⟩ :=
     (dense_of_ae P.ae_isUnit).inter_nhds_nonempty ((near p).and (near q))
-  have first : (star α * α).1 ∈ R := by
+  have first : (star α * α).val ∈ R := by
     simpa [bounded] using nearP.self_of_nhds 0 (Nat.zero_le _)
-  have conjugation : star (star α * α).1 = (star α * α).1 := by simp [mul_comm]
+  have conjugation : star (star α * α).val = (star α * α).val := by simp [mul_comm]
   let Γ : Gauge F := h.gauge (star α * α) first conjugation
   have head (r : ℕ → Aˣ) : Γ.IsHead 𝔰.ϱ r ↔ bounded α r := by
     simp only [Γ, IsHead, gauge_ofSize, Set.mem_ofPred_eq, Units.val_mul, Units.coe_star, bounded]
@@ -681,7 +691,8 @@ lemma eventually_correlation_eq : ∀ᶠ z in nhds (p, 1), z.2 ∈ GT 𝔰.ϱ �
       (ENNReal.inv_le_one.1 (P.md_inv _ ▸ md_le_one _ (d j n).2))))
   refine if o : Z.besselVector y = 0 then ?_ else congr(_ * star ($(by_contra fun t ↦
     t (PiLp.ext fun c ↦ .trans ?_ (phase_mul_of_mem_unitaryLevel (unitaryLevel_one_le_normalizer
-    (Z.2.2 c.out.2) (b y ((Ne.ne_or_ne 0 t).rec (Γ.hasMatSize_of_ne_zero (isCut_besselVector Z)
+    (Z.property.2 c.out.property)
+    (b y ((Ne.ne_or_ne 0 t).rec (Γ.hasMatSize_of_ne_zero (isCut_besselVector Z)
     s ?_ o) (Γ.hasMatSize_of_ne_zero (isCut_besselVector Z) (e 0).self_of_nhds ?_ o)))))))
     _)) <;> simp [mul_mem, ↓o, IntermediateGroup.besselVector, *]
 
@@ -710,7 +721,7 @@ lemma eventually_sum_packets_le_energy (hi : IsOpen {x : A | IsUnit x}) (hc :
     (eventually_correlation_eq Z (ω p)).curry_nhds.self_of_nhds), (hi.preimage_of_continuous (f :=
     (mulVec (l o) · (𝔰.besselFrame 𝔰.top)))).mem_nhds (by simp [he])] with _ r t a ha y rfl z s
   obtain ⟨g, ⟨m, q⟩, hz, rfl⟩ := floorGroup_anti 𝔰.ϱ.le_succ ha.1,
-    (exists_eichler_orbitPoint_eq (e := l o *ᵥ a.1.1 *ᵥ y) hu).2, s
+    (exists_eichler_orbitPoint_eq (e := l o *ᵥ a.val.val *ᵥ y) hu).2, s
   have m := mul_mem (mul_mem (inv_mem f) (m fun i
     k ↦ by simpa [orbitPoint, -besselFrame_last, ← mul_assoc] using! (floorGroup_apply_besselFrame
     (mul_mem (mul_mem f g) (inv_mem hz)) (one_mem _) i).trans (ite_eq_left k))) f
@@ -723,7 +734,7 @@ lemma eventually_sum_packets_le_energy (hi : IsOpen {x : A | IsUnit x}) (hc :
     ← lintegral_tsum (by fun_prop (disch := exact measurableSet_unitaryLevel))]
   refine lintegral_le_of_ae_imp F.measureH_spec.1 fun k g' ↦ ?_
   let ξ : T.G := (l o)⁻¹ * U.of IsHermUnit.isUnit _
-    (exists_eichler_orbitPoint_eq (e := l o *ᵥ a.1.1 *ᵥ orbitPoint 𝔰.top z) hu).1 * l o
+    (exists_eichler_orbitPoint_eq (e := l o *ᵥ a.val.val *ᵥ orbitPoint 𝔰.top z) hu).1 * l o
   let gate (θ : i) : T.G := k * (z * (l θ * ξ * a)⁻¹)
   let active : Set i := {θ | gate θ ∈ F.congGroup}
   let leftWeight (θ : i) : ℝ≥0∞ :=
@@ -748,7 +759,7 @@ lemma eventually_sum_packets_le_energy (hi : IsOpen {x : A | IsUnit x}) (hc :
       (fun θ θ' matchIndex ↦ Subtype.ext (hn θ θ' ?_ matchIndex)) rightWeight)
   swap
   · have product : (gate θ)⁻¹ * gate θ' = l θ * (l θ')⁻¹ := by dsimp [gate]; group
-    exact product ▸ mul_mem (inv_mem θ.2) θ'.2
+    exact product ▸ mul_mem (inv_mem θ.property) θ'.property
   change leftWeight θ = rightWeight (n θ)
   dsimp only [leftWeight, rightWeight]
   simp_rw [← r _ m _ (hl θ).1, correlation, besselCorrelation]
@@ -758,7 +769,7 @@ lemma eventually_sum_packets_le_energy (hi : IsOpen {x : A | IsUnit x}) (hc :
 /-- Unfolding: for a standard level with W = `Level.IntermediateGroup.besselVector` Z and
 φ(x) = ψ(ξh(z, xz)), l ↦ φ(l⁻¹)⟨𝒥(p, l), 𝒥(q, l)⟩ is integrable for `Level.stackMeasure` ϱ 2,
 𝒥 = `Level.correlation` Z, with integral `Level.floorForm` ϱ p q W φ. -/
-lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.frameGram x.1 𝔰.top 𝔰.top)
+lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.frameGram x.val 𝔰.top 𝔰.top)
   let f l := φ l⁻¹ * ⟪correlation Z p l, correlation Z q l⟫_ℂ; Integrable f (F.stackMeasure 𝔰.ϱ 2) ∧
   F.floorForm 𝔰.ϱ p q Z.besselVector φ = ∫ l, f l ∂F.stackMeasure 𝔰.ϱ 2 :=
   (h.exists_gauge_isHead p q).rec fun Γ k ↦ by
@@ -774,7 +785,7 @@ lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.frameGram x.1 𝔰
     (F.groupMeasure.prod F.groupMeasure)) (F.measureH.prod ((F.floorMeasure 𝔰.ϱ).prod
     (F.measureH.prod ((F.floorMeasure 𝔰.ϱ).prod (F.groupMeasure.prod (F.stackMeasure 0 𝔰.ϱ)))))) :=
     ⟨by fun_prop, by fun_prop, ext_of_lintegral _ fun φ hφ ↦ by
-    rw [← (measurePreserving_prod_mul_swap ..).2, congrArg F.groupMeasure.prod
+    rw [← (measurePreserving_prod_mul_swap ..).map_eq, congrArg F.groupMeasure.prod
       ((descConv_add _ 2 0).trans (by simp!; rfl))]
     simp (disch := with_unfolding_all fun_prop) only [mconv, lintegral_map,
       lintegral_prod_symm', ↓lintegral_prod (μ := F.groupMeasure), ← floorMeasure_top]
@@ -786,7 +797,8 @@ lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.frameGram x.1 𝔰
     simp [weylRatio, ω, ↓← (frameGram_diag_mul (unitriGroup_inf_floorGroup_last.ge hh) _).1.trans
       (frameGram_diag_mul (unitriGroup_inf_floorGroup_last.ge (inv_mem hk))
       (σ * τ⁻¹)).2, *, ← (weylElem_mul_left_comm _).2, floorGroup_anti 𝔰.ϱ.le_succ _]⟩
-  have J : Integrable _ _ := ⟨E.1.aestronglyMeasurable, (lintegral_prod_symm _ E.1.eNorm).trans_lt
+  have J : Integrable _ _ := ⟨E.aemeasurable_fst.aestronglyMeasurable,
+      (lintegral_prod_symm _ E.aemeasurable_fst.eNorm).trans_lt
     ((setLIntegral_eq_of_support_subset fun y z ↦ by
     have ⟨l, h, n⟩ := exists_ne_zero_of_ae ae_stackMeasure_mem z
     use Γ.hasMatSize_of_ne_zero c u (inv_mem h) ?_ ?_, Γ.hasMatSize_of_ne_zero c v
@@ -819,7 +831,7 @@ lemma lintegral_energy_le_topKernel (o : IsOpen L) (hR : R.PosSemidef) {t} (ht :
   simp (disch := fun_prop) only [topKernel, ht, ← integral_const_mul, ← integral_finsetSum]
   grw (transparency := default) [and_iff_right (integral_nonneg fun _ ↦ p), ← RCLike.re_to_complex,
     ← integral_re, ofReal_integral_eq_lintegral_ofReal (.re ?_) (.of_forall fun _ ↦ p.1),
-    ← (measurePreserving_orbitPoint ..).2, lintegral_map_le, ← lintegral_indicator_le,
+    ← (measurePreserving_orbitPoint ..).map_eq, lintegral_map_le, ← lintegral_indicator_le,
     stackMeasure_top, lintegral_mconv_symm (.indicator ?_ (o.preimage_of_continuous
     ?_).measurableSet)] <;> try fun_prop [frameGram, correlation, besselCorrelation]
   refine lintegral_le_of_ae_imp ae_floorMeasure_mem fun x a ↦ indicator_apply_le' (fun k ↦
@@ -845,7 +857,7 @@ lemma lintegral_energy_le_topKernel (o : IsOpen L) (hR : R.PosSemidef) {t} (ht :
 lemma continuous_topKernel (L : OpenAddSubgroup A) : Continuous (topKernel L Z).uncurry :=
   .of_at fun x ↦ tendsto_const_nhds.congr' (by
   have A p := (Continuous.prodMk_left 1).continuousAt (eventually_correlation_eq Z p)
-  filter_upwards [prod_mem_nhds (A _) (A _), (L.2.preimage_of_continuous (f :=
+  filter_upwards [prod_mem_nhds (A _) (A _), (L.isOpen'.preimage_of_continuous (f :=
     ((x.1 𝔰.ϱ).1 - ·.1 𝔰.ϱ))).mem_nhds (by simp)] with _ a (d : _ ∈ L)
   simpa [uncurry, topKernel, ← add_mem_cancel_right (y := _ - _) d] using
     integral_congr_ae (ae_restrict_of_ae (ae_stackMeasure_mem.mono (by simp_all))))

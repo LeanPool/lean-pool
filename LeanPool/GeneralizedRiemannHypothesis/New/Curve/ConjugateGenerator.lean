@@ -45,7 +45,7 @@ lemma exists_isJetConjugate_generator P : ∃ C : ℕ, ∀ s, ∃ B : _ → 𝔸
   choose Ω hA e he β a hb H using (complex_multiplication_theta _ · latticeModule_cmCurve)
   refine (isAlgebraic_of_padic fun _ ↦ @norm_a₁_le_one _ _ P.cmCurve _ _ ⟨_⟩).elim fun p hp ↦
     (isCompact_iUnion fun x : p.rootSet ℂ ↓∩ .range (@a₁ P.d) ↦
-    IsAppellHumbert.isCompact_range_norm_thetaShift (x.2.choose.monomialSection_mem
+    IsAppellHumbert.isCompact_range_norm_thetaShift (x.property.choose.monomialSection_mem
     (1, 0))).bddAbove.imp' (⌈·⌉₊ + 4) fun M hm s ↦ ⟨finAdeleIncl .. ∘ β, fun V _ ↦ ?_⟩
   let N := P.N₁ s
   have fr (e : ℕ+) := exists_finitePart_of_isTightFrame V (N * e) (ne ((N * e) ^ 2)) (by simp [sq])

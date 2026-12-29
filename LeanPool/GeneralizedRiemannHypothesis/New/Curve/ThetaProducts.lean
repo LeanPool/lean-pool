@@ -44,7 +44,7 @@ lemma coeff_sum_frob_ne_zero_iff {Φ I} [Fintype Φ] {r : Φ → J → Q} {t : J
     (t0 : ∀ i, constantCoeff (t i) = 0) x {c} (ht : ∀ i, t i - t i ^ p ^ 2 = ∑ v, C (r v i) * X
     (v, c)) d : coeff d (∑ i, t i ^ p * C (r x i)) ≠ 0 ↔ ∃ n y,
     ∑ i, r y i ^ p ^ (2 * n + 1) * r x i ≠ 0 ∧ d = .single (y, c) (p ^ (2 * n + 1)) := by
-  rcases fp.1.one_lt, charP_of_injective_ringHom (@C_injective (Φ × I) Q _)
+  rcases fp.out.one_lt, charP_of_injective_ringHom (@C_injective (Φ × I) Q _)
   suffices sumSupport :
       (∑ ny ∈ range d.degree ×ˢ univ,
         if d = Finsupp.single (ny.2, c) (p ^ (2 * ny.1 + 1)) then
@@ -68,8 +68,8 @@ private lemma theta_derivative_support {I L : Type} [Fintype I] [Fintype L]
     (cX : ∀ i, c i PowerSeries.X = ∑ v, z v i.1 • X (v, i.2))
     (cS : ∀ i, constantCoeff (c i S) = 0)
     (relation : S - S ^ p ^ 2 = PowerSeries.X + π • E)
-    (zero : ∀ a : valRingCp p, ‖a.1‖ ≤ ‖π.1‖ → residue _ a = 0)
-    (alphaUnit : ‖α.1‖ = 1) (unitWeight : ‖u₁.1‖ = 1)
+    (zero : ∀ a : valRingCp p, ‖a.val‖ ≤ ‖π.val‖ → residue _ a = 0)
+    (alphaUnit : ‖α.val‖ = 1) (unitWeight : ‖u₁.val‖ = 1)
     (M : ℕ) (coprime : ¬p ∣ M)
     (moments : ∀ j, Odd j → ∀ v v' : P.Φ s,
       ∑ i, residue _ (z v i) ^ p ^ j * residue _ (z v' i) =
@@ -105,10 +105,10 @@ private lemma theta_null_coeff_bound {I L τ : Type} [Fintype I] [Fintype L]
     (cX : ∀ i, c i PowerSeries.X = ∑ v, z v i.1 • X (v, i.2))
     (cS : ∀ i, constantCoeff (c i S) = 0)
     (ε : S - S ^ p ^ e = PowerSeries.X + π • E)
-    (hπ : (p : ℝ)⁻¹ ≤ ‖π.1‖)
+    (hπ : (p : ℝ)⁻¹ ≤ ‖π.val‖)
     (he : e = 1 ∧ p = P.d ∨ e = 2 ∧ u₀ = 0)
     (hF : ∀ Q : Type, ∀ [CommRing Q] [CharP Q p] (g : valRingCp p →+* Q),
-      (∀ a : valRingCp p, ‖a.1‖ ≤ ‖π.1‖ → g a = 0) →
+      (∀ a : valRingCp p, ‖a.val‖ ≤ ‖π.val‖ → g a = 0) →
       ∀ j, Odd j ∨ p = P.d → ∀ v v' : P.Φ s,
         ∑ i, g (z v i) ^ p ^ j * g (z v' i) =
           if P.placeOfInt s (-p ^ j) * v = v' then g α ^ p ^ j * g α * M else 0)
@@ -120,12 +120,12 @@ private lemma theta_null_coeff_bound {I L τ : Type} [Fintype I] [Fintype L]
     (m : τ →₀ ℕ) (hm : m.degree ≤ B) :
     let σ := substAlgHom (R := valRingCp p) (hasSubst_of_constantCoeff_zero Z0)
     let ψ := u₀ • PowerSeries.X ^ 2 + u₁ • S ^ (p + 1) + u₂ • S ^ (p + p ^ e) + π • R
-    ∀ d ≤ m, ‖(coeff d (σ (∑ i, c i ψ))).1‖ ≤ ‖π.1‖ := by
+    ∀ d ≤ m, ‖(coeff d (σ (∑ i, c i ψ))).val‖ ≤ ‖π.val‖ := by
   intro σ ψ
   let Ψ := ∑ i, c i ψ
-  have hP := fp.1
+  have hP := fp.out
   have ⟨Q, φ, K⟩ : ∃ Q : CommRingCat, ∃ φ : _ →+* Q, RingHom.ker φ = (basis τ (valRingCp p)
-    ((Valuation.leIdeal _ ‖π.1‖₊).toTwoSided, m)).asIdeal := ⟨.of _, _, Ideal.mk_ker⟩
+    ((Valuation.leIdeal _ ‖π.val‖₊).toTwoSided, m)).asIdeal := ⟨.of _, _, Ideal.mk_ker⟩
   simp only [basis, Ideal.mem_toTwoSided, Valuation.mem_leIdeal_iff, NormedField.valuation_apply,
     ← NNReal.coe_le_coe, coe_nnNorm, Ideal.ext_iff, RingHom.mem_ker, TwoSidedIdeal.mem_asIdeal,
     TwoSidedIdeal.mem_mk', Set.mem_ofPred_eq] at K
@@ -165,21 +165,22 @@ characteristic p, modulo elements of valuation ≥ (1 − (p/d))/2,
 ∑_i z_{v,i}^{p^j} z_{v′,i} is β^{p^j+1}M if
 v′ = −p^j v, else 0 (j odd or p = d). -/
 lemma exists_frame_rows_frob (hp : chiK P.d p ≠ 1) {w : J → _} {M} (hw : IsTightFrame w 1 M) β :
-  ∃ z : _ → _ → valRingCp p, (∀ v i, z v i = β.1 * ιₚ (conj (Φ v (w i)))) ∧ ∀ (Q : Type)
-  [CommRing Q] [CharP Q p] (g : _ →+* Q), (∀ x, ‖x.1‖ ≤ p ^ ((chiK P.d p - 1) / 2 : ℝ) → g x = 0) →
+  ∃ z : _ → _ → valRingCp p, (∀ v i, z v i = β.val * ιₚ (conj (Φ v (w i)))) ∧ ∀ (Q : Type)
+  [CommRing Q] [CharP Q p] (g : _ →+* Q), (∀ x, ‖x.val‖ ≤ p ^ ((chiK P.d p - 1) / 2 : ℝ) → g x =
+      0) →
   ∀ j, Odd j ∨ p = P.d → ∀ v v', ∑ i, g (z v i) ^ p ^ j * g (z v' i) =
   ite (P.placeOfInt s (-p ^ j) * v = v') (g β ^ p ^ j * g β * M) 0 := by
   let N := P.N₁ s
   let x i := IsIntegralClosure.mk' (𝓞 (P.E s)) (N * w i) (algebraMap_mem_Ô.1 (by
     simpa [N, mul_assoc, finiteImage, WeilData.α] using mul_mem N₁_mul_α_mem (hw.1 i)))
-  have hd := hp ∘ @chiK_eq_one_of_dvd P p s fp.1; obtain ⟨α, ⟨⟩⟩ : ↑N ∣ β := IsUnit.dvd (by
+  have hd := hp ∘ @chiK_eq_one_of_dvd P p s fp.out; obtain ⟨α, ⟨⟩⟩ : ↑N ∣ β := IsUnit.dvd (by
     simpa [← residue_ne_zero_iff_isUnit, cast_eq_zero_iff])
   let f v := ((ιₚ.comp (Φ v)).comp (algebraMap _ (P.E s))).codRestrict (valRingCp p)
     (id (norm_ringOfIntegers_le (ιₚ.comp _)))
   use fun v i ↦ f v (star (x i)) * α, by simp [f, x, field], fun Q _ _ g h j _ v v' ↦ ?_
   simpa [by simpa using (frob_ext hd (g.comp (f v)) j (.inr ⟨rfl, rfl⟩)).2 ⟨rfl, by
     obtain ⟨⟨⟨⟩, _⟩ | _⟩ := chiK_cases P.d p, h (f v (P.sqrtNegDInE s)), congr(√‖(f v (algebraMap _
-      _ $(QuadField.sqrtNegDInt_sq P.d))).1‖) <;> simp_all [sqrtNegDInE, Real.sqrt_eq_rpow P.d,
+      _ $(QuadField.sqrtNegDInt_sq P.d))).val‖) <;> simp_all [sqrtNegDInE, Real.sqrt_eq_rpow P.d,
       neg_div]⟩, apply_ite, sum_mul, ← iterateFrobenius_def, mul_mul_mul_comm _ (iterateFrobenius Q
     p j _), mul_right_comm _ (M : Q)] using congrArg (g · * (g α ^ p ^ j * g α)) (show
     ∑ i, f v (galOfPlaceInt (P.placeOfInt s (-p ^ j)) (x i)) * f v' (star (x i)) = ite (_ = v') (N *
@@ -234,12 +235,12 @@ private lemma norm_coeff_expSubst_mul_le_one {τ : Type} (m : τ →₀ ℕ)
   simp only [mem_antidiagonal, mem_finsuppAntidiag, norm_mul, norm_inv, norm_prod] at h e ⊢
   grw [← rpow_le_norm_factorial, bound]
   · simp only [prod_const, card_range]
-    have positive : 0 < (p : ℝ) := by exact_mod_cast fp.1.pos
+    have positive : 0 < (p : ℝ) := by exact_mod_cast fp.out.pos
     rw [← Real.rpow_mul_natCast positive.le]
     ring_nf
     exact (mul_inv_cancel₀ (Real.rpow_pos_of_pos positive _).ne').le
   · grw [← h, ← e.1, ← single_le_sum _ ‹_›] <;> simp
-  · exact Real.rpow_pos_of_pos (by exact_mod_cast fp.1.pos) _
+  · exact Real.rpow_pos_of_pos (by exact_mod_cast fp.out.pos) _
 
 /-- For (p/d) ≠ 1, some ϖ, π with |ϖ| = p^{−ρ_p} (ρ_p = `nonsplitWeight`),
 |π| = p^{((p/d)−1)/2} serve all r ≤ 1 and Θ in
@@ -249,14 +250,14 @@ V integral, Ψ(0) = 0, and ∂_xΨ has unit coefficients exactly at the z_y^{p^j
 
 Normal form of theta series at non-split primes. -/
 lemma thetaProducts_normal_form (hp : chiK P.d p ≠ 1) : ∃ ϖ π, ‖ϖ‖ = p ^ (-nonsplitWeight P.d
-  p) ∧ ‖π.1‖ = p ^ ((chiK P.d p - 1) / 2 : ℝ) ∧ ∀ {I} [Fintype I], ∀ r ≤ 1, ∀ Θ ∈ P.thetaProducts
+  p) ∧ ‖π.val‖ = p ^ ((chiK P.d p - 1) / 2 : ℝ) ∧ ∀ {I} [Fintype I], ∀ r ≤ 1, ∀ Θ ∈ P.thetaProducts
   s 1 r I, (∀ B, IsIntegralOnNullCone (fun j v ↦ P.placeOfInt s (-p ^ j) * v) {j ≤ p.log B | Odd j ∨
   p = P.d} ϖ π B Θ) ∧ (chiK P.d p = -1 → r = 1 → ∃ (κ : ℂ_[p]) (Ψ V : MvPowerSeries _
   (valRingCp p)), ‖κ‖ = p ^ (1 - 1 / (p - 1) : ℝ) ∧ constantCoeff Ψ = 0 ∧ Θ.rescale (fun _ ↦ ϖ) =
   expSubst (κ • seriesToCp Ψ) * seriesToCp V ∧ ∀ x d, (pderiv x (Ψ.map (residue _))).coeff d ≠ 0 ↔
   ∃ j y, Odd j ∧ (P.placeOfInt s (-p ^ j) * y.1, y.2) = x ∧ d = .single y (p ^ j)) := by
   obtain ⟨⟨e, ϖ, π, S, E, ⟨-, hϖ, hπ, π1, S0, ε, _⟩, H⟩, hP⟩ := P.cmCurve.exists_formal_parameter,
-    fp.1
+    fp.out
   obtain ⟨u₀, u₁, u₂, R, _, hπ', he, ⟨⟩, ψ0, hV⟩ := H hp (P.thirteen_le_of_chiK_ne_one hP hp)
   set ψ := u₀ • PowerSeries.X ^ 2 + u₁ • S ^ (p + 1) + u₂ • S ^ (p + p ^ e) + π • R
   use ϖ, π, hϖ, hπ'
@@ -293,7 +294,7 @@ lemma thetaProducts_normal_form (hp : chiK P.d p ≠ 1) : ∃ ϖ π, ‖ϖ‖ = 
       exact rescale_substituted_theta_product _ linear ϖ N κ ψ ψ0 _ c scale
         (fun i ↦ ev (y i) (hy _ _))
   · let σ := substAlgHom (R := valRingCp p) (hasSubst_of_constantCoeff_zero Z0)
-    have hT : ∀ d ≤ m, ‖(coeff d (σ Ψ)).1‖ ≤ ‖π.1‖ :=
+    have hT : ∀ d ≤ m, ‖(coeff d (σ Ψ)).val‖ ≤ ‖π.val‖ :=
       theta_null_coeff_bound P s π ⟨N * ιₚ b, mul_mem hκ.1.le ha⟩ u₀ u₁ u₂ S E R e M B
         z c cX cS ε hπ (he.imp_right fun h ↦ ⟨h.1, h.2.1⟩) hF Z Z0 hq m hm
     apply_fun subst (seriesToCp <| Z ·) at eV

@@ -162,13 +162,14 @@ omit [SecondCountableTopology W'] in
 lemma map_integral_and_map_vacuum : (∀ f, σ (integral μ f) = ∫ x, σ (f (φ x)) ∂μ') ∧ ∀ x, σ (e
   (φ x)) = e' x := have _ := hβ; by
   cases ringHom_eq_id_or_conj_of_continuous σ.isometry.continuous <;> simp_all
-  [integral_conj, he'.4, (measurePreserving_equiv H H' hφ).integral_comp φ.measurableEmbedding]
+  [integral_conj, he'.conj_apply,
+      (measurePreserving_equiv H H' hφ).integral_comp φ.measurableEmbedding]
 
 /-- For a topological isomorphism φ: W′ → W matching the vacua and, up to σ, the bicharacters,
 the continuous σ-semilinear map v ↦ σ∘v∘φ between the reproducing spaces. -/
 def transport : Model H →SL[σ] Model H' := have m := measurePreserving_equiv H H' hφ
   LinearMap.mkContinuous (by use! fun v ↦ ⟨_, (σ.toSemilinearMap.mkContinuous 1
-                (by simp)).integrable_comp (m.integrable_comp_of_integrable v.2.1), by
+                (by simp)).integrable_comp (m.integrable_comp_of_integrable v.property.1), by
               simpa [map_integral_and_map_vacuum hβ hφ, ← map_sub, hβ] using
                 (congrArg σ <| v.2.2 <| φ ·)⟩ <;> aesop)
     1 fun v ↦ by erw [norm_eq, m.integral_comp φ.measurableEmbedding (‖σ <| v ·‖), norm_eq]; simp
@@ -193,15 +194,17 @@ def realBoxProd : fockSpace ε₁ →L[ℂ] fockSpace ε₂ →L[ℂ] fockSpace 
 @[local simp] lemma pi_realMeasure : .pi (fun _ ↦ realMeasure ι) =
   (realMeasure _).map (MeasurableEquiv.curry T ..) :=
   Measure.pi_eq (by simp [realMeasure, pow_mul', -inv_pow, Measure.map_smul,
-    measurePreserving_curry.2, (MeasurableEquiv.measurable _).aemeasurable])
+    measurePreserving_curry.map_eq, (MeasurableEquiv.measurable _).aemeasurable])
 
 /-- The continuous multilinear map sending a T-indexed family of Fock vectors v_τ to the product
 function x ↦ ∏ v_τ(x_τ) in the Fock space on T × ι. -/
 def piTensor :
   ContinuousMultilinearMap ℂ (fun _ : T ↦ fockSpace ε) (fockSpace (ε <| @Prod.snd T _ ·)) :=
   MultilinearMap.mkContinuous (.codRestrict (.pi fun _ ↦ .compLinearMap (.mkPiAlgebra ..) fun _ ↦
-  (modelEval _).1) _ fun v ↦ ⟨(integrable_map_equiv ..).1 (pi_realMeasure.subst (.fintype_prod
-  (v · |>.2.1))), by simpa [realHeis] using! fun _ ↦ congr(∏ τ, $((v τ).2.2 _))⟩) 1 (by aesop)
+  (modelEval _).toLinearMap) _ fun v ↦
+      ⟨(integrable_map_equiv ..).1 (pi_realMeasure.subst (.fintype_prod
+  (v · |>.2.1))), by simpa [realHeis] using! fun _ ↦ congr(∏ τ, $((v τ).property.2 _))⟩) 1 (by
+  aesop)
 
 @[simp] lemma piTensor_apply x : piTensor v x = ∏ τ, v τ (x ⟨τ, ·⟩) := rfl
 

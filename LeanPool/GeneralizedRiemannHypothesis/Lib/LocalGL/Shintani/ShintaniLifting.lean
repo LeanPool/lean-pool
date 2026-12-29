@@ -38,7 +38,7 @@ lemma sum_evalGL_prod_eq_zero_iff [LinearOrder ι] (b : n → ι) [Fintype ι] {
   Lift ℕ (F a) (F a)) (A : GL n k → End ℂ V) {v} (h : ∀ g x, A g (A x v) = A (g * x) v) : ∑ᶠ g,
   star ((∏ a, (F a).rankPart (Fintype.card {i // b i = a})).evalGL g) • A g v = 0 ↔ ∀ y, ∑ᶠ p, star
   (∏ a, (F a).evalGL (blockHom b a p)) • A (p * y) v = 0 := by
-  let L := Finsupp.lift _ ℂ _ (A · v) ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).1
+  let L := Finsupp.lift _ ℂ _ (A · v) ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).toLinearMap
   let ρ := (Representation.leftRegular ..).quotient L.ker
     (A · |> L.ker_le_ker_comp |>.trans_eq (congrArg _ (by aesop) : _ = (L ∘ₗ _).ker))
   have := (isChar_of_mem_virtualChars (prod_mem fun a _ ↦ comp_mem_virtualChars (hF
@@ -66,7 +66,7 @@ variable {k : Type*} {k'} {n : Type*} {K r} [Field k] [Field k'] [Algebra k k'] 
   [IsFaithfulMulChar K T] (σ : Gal(k'/k)) {L} [Field L] [Algebra k L] {P : k[X]} {x : K}
 
 omit [Finite k] in
-@[simp] lemma evalGL_detChar χ (g : GL n k) : (detChar χ).evalGL g = χ g.1.det := by
+@[simp] lemma evalGL_detChar χ (g : GL n k) : (detChar χ).evalGL g = χ g.val.det := by
   simp [Hall.evalGL, detChar, Matrix.det_eq_sign_charpoly_coeff]
 
 attribute [local simp ←] prod_pow_eq_pow_sum card_eq_pow_finrank finMean_const_mul
@@ -163,9 +163,10 @@ lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hL : I
   have I i t : χ 0 (Algebra.TensorProduct.map (F ^ n i).toAlgHom (.id ..) t) = (Φ ^ n i) (χ (a i.1)
     t) := by induction t <;> simp [*]; simp +zetaDelta [smul_def', mul_pow, ← map_pow, ← hn]
   have b := Surjective.bijective_of_nat_card_le (f := (F ^ n ·))
-    ((bijective_frobeniusAlgEquivOfAlgebraic_pow ..).2.forall.2 fun u ↦ (c (x ^ .card k ^ u.1) (by
-    simpa [hx] using P.aeval_algHom_apply (frobeniusAlgHom .. ^ u.1) x)).elim fun j ⟨v, l, p, t⟩ ↦
-    ⟨(j, ⟨_, Nat.div_lt_of_lt_mul (by nlinarith [u.2])⟩), .trans congr(F ^ $(Nat.mod_eq_of_modEq (by
+    ((bijective_frobeniusAlgEquivOfAlgebraic_pow ..).2.forall.2 fun u ↦ (c (x ^ .card k ^ u.val) (by
+    simpa [hx] using P.aeval_algHom_apply (frobeniusAlgHom .. ^ u.val) x)).elim fun j ⟨v, l, p, t⟩ ↦
+    ⟨(j, ⟨_, Nat.div_lt_of_lt_mul (by nlinarith [u.isLt])⟩),
+        .trans congr(F ^ $(Nat.mod_eq_of_modEq (by
     simpa only [root_pow_card_pow_eq_iff_modEq hP hx, Q, ← pow_mul, ← pow_add] using
       t) p ▸ Nat.mod_add_div ..))
     (by ext; simp [F])⟩) (by simp [↓card_aut_eq_finrank]; nlinarith [hP.natDegree_pos])
@@ -178,7 +179,7 @@ lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hL : I
   have similar (t : (k' ⊗[k] L)ˣ) :
       simClassOf (LinearMap.mulLeft k' (t : k' ⊗[k] L)) =
         simClassOf (LinearMap.mulLeft k' (π t)) :=
-    simClassOf_eq_of_equiv E fun u ↦ π.map_mul t.1 u
+    simClassOf_eq_of_equiv E fun u ↦ π.map_mul t.val u
   obtain ⟨lifted, character, descends, criterion⟩ :=
     exists_torus_induced_descendsTo _ _ _ hn (N.val.comp (χ 0))
   refine ⟨lifted, character, descends, criterion _ fun B ↦
@@ -217,7 +218,7 @@ lemma labelChar_gal_map {c : k'[X]} (hc : IsLabel r c) (g : GL n k') : (labelCha
 (`charName`). Then χ∘det and χ'∘det form a lift by true characters, in every rank.
 
 Known result: Shintani descent for GL_n(F_q), with the lift named. -/
-lemma lift_detChar {χ χ'} (h : (charName T χ').1 = algebraMap k k' (charName T χ).1) : Lift ℕ
+lemma lift_detChar {χ χ'} (h : (charName T χ').val = algebraMap k k' (charName T χ).val) : Lift ℕ
   (detChar χ) (detChar χ') := fun _ ↦ have ⟨_, a, e, f⟩ := exists_norm_char_semidirect _ ((thetaChar
     T (.card k) (algebraMap k K (charName T χ))).comp (.comp (algebraMap k' K) Matrix.detMonoidHom))
   ⟨_, a.mem_virtualChars, fun σ s ↦ by simp +contextual [DescendsOnCoset, f σ s _, RingHom.map_det,

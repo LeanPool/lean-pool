@@ -153,7 +153,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
   obtain ⟨_, c, F, e⟩ := hv
   have hy := (tsum_lineTerm A X β).2.choose_spec.choose_spec.2.1
   have l := (tsum_lineTerm A X β).2.choose_spec.choose_spec.2.2
-  let G := ((-(scaleIdele E).1.1⁻¹, 0) :
+  let G := ((-(scaleIdele E).val.1⁻¹, 0) :
     𝔸 E) • (A.kAdelic * X.kAdelicᴴ + A.lAdelic * X.lAdelicᴴ) + A.iAdelic * F * X.iAdelicᴴ
   let d w σ := det (of fun l i : {i // t' i = σ} ↦ ∑ j, C (star ((scaleIdele E * G j l).1
     w)) * if h : _ = 1 then .X (⟨(w, i, j), h⟩ : {c // realSigns E (homSigns s' t') c = 1}) else 0)
@@ -218,18 +218,18 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
       (Φ · 1) ▸ (integrable_coneIntegrand _ _ _ _ hz (weightedNorm_polyVector_ne_top · _)).1))).ne']
   intro q
   choose y a₁ a₃ using PositivePart.exists_slice_eq hy
-    (fun (w, i) ↦ (q.2.1 w) * i.isRight.toNat)
-  use -∑ w, ‖q.2.1 w‖ ^ 2 + .log (ideleAbs (q.2.map (.inl ..)) ^ z *
-    ∏ w, normSq (q.2.1 w) ^ (k + m w)); intro scalar; ext u
+    (fun (w, i) ↦ (q.2.val w) * i.isRight.toNat)
+  use -∑ w, ‖q.2.val w‖ ^ 2 + .log (ideleAbs (q.2.map (.inl ..)) ^ z *
+    ∏ w, normSq (q.2.val w) ^ (k + m w)); intro scalar; ext u
   erw [Real.exp_add, Real.exp_log (by simp [Real.rpow_pos_of_pos, prod_pos]), coneIntegrand, ext
     (K _ _ (mem_maxCompactU.1 <| q.1.2.1 · ⟨⟩) · |>.trans (H ..).symm), lineTermReal,
     IsVacuum.smul_apply]
-  have sliceValue : hy.mixedModel.slice (fun (w, i) ↦ (q.2.1 w) * i.isRight.toNat)
+  have sliceValue : hy.mixedModel.slice (fun (w, i) ↦ (q.2.val w) * i.isRight.toNat)
       (R ((scalar : ℂ) * c)) u = R ((scalar : ℂ) * c) (y u) := by
     exact a₃ u _
   erw [sliceValue, H]
   suffices a : ∀ w σ, principalMinor (posCoordMatrix s' t' G (y u) w) (t' · = σ) =
-      q.2.1 w * principalMinor (posCoordMatrix s t F u w) (t · = σ) by
+      q.2.val w * principalMinor (posCoordMatrix s t F u w) (t · = σ) by
     simp [*, ← (by simpa [star_dot_self_eq_sum] using a₃ u 1 :), ← Complex.coe_smul, detVectorFn,
       pow_add, ← conj_mul', normSq_eq_conj_mul_self, _root_.zpow_mul, prod_pow, pow_right_comm _ 2,
       prod_eq_zero_iff]
@@ -238,7 +238,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
   have := frameAt_real_unitary (by simp [IsAdapted, IsBaseAdapted.isOrthoIntegral] :
     X.IsAdapted 1 1) w; extract_lets P at this
   rw [(?_ : posCoordMatrix _ _ G _ w =
-    P * (Matrix.scalar (Unit ⊕ Unit) (q.2.1 w)).fromBlocks 0 0 (posCoordMatrix s t F u w) * Pᴴ)]
+    P * (Matrix.scalar (Unit ⊕ Unit) (q.2.val w)).fromBlocks 0 0 (posCoordMatrix s t F u w) * Pᴴ)]
   · fin_cases σ <;> simp [↓principalMinor_sign_eq_det, principalMinor_eq_det, ← posProj.eq_1,
       posProj_eq, sub_eq_add_neg, this, ← (signMatrix _).mul_assoc P, ← this.1.elim
       det_conj_of_mul_eq_one, ← Pᴴ.mul_assoc P, fromBlocks_add, fromBlocks_neg, fromBlocks_smul] <;>
@@ -258,7 +258,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
     rw [columns.1, columns.2]
     simp only [fromCols_mulVec]
     let shift : NumberField.InfinitePlace E × ((Unit × (n ⊕ Unit) ⊕ r × Unit) ⊕ Unit × Unit) →
-        ℂ := fun (w, i) ↦ q.2.1 w * i.isRight.toNat
+        ℂ := fun (w, i) ↦ q.2.val w * i.isRight.toNat
     have vanish : realVec (-shift) ∘ Sum.inl = 0 := by
       funext i
       apply Prod.ext
@@ -283,9 +283,9 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
       have mapStar {ι κ : Type} (M : Matrix ι κ (𝔸 E)) :
           Mᴴ.map (evalInf w) = (M.map (evalInf w))ᴴ :=
         M.conjTranspose_map (evalInf w) (fun _ ↦ rfl)
-      have scalarMatrix : (evalInf w) (-(scaleIdele E).1.1⁻¹, 0) •
-          ((vecToMat (fun _ : Unit × Unit ↦ ((scaleIdele E).1.1 * fun x ↦ -q.2.1 x, 0)) :
-            Matrix Unit Unit (𝔸 E)).map (evalInf w)) = Matrix.scalar Unit (q.2.1 w) := by
+      have scalarMatrix : (evalInf w) (-(scaleIdele E).val.1⁻¹, 0) •
+          ((vecToMat (fun _ : Unit × Unit ↦ ((scaleIdele E).val.1 * fun x ↦ -q.2.val x, 0)) :
+            Matrix Unit Unit (𝔸 E)).map (evalInf w)) = Matrix.scalar Unit (q.2.val w) := by
         ext i j
         cases i
         cases j
@@ -298,17 +298,17 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
           (vecToMat (realVec (posProj (realSigns E (homSigns s t)) *ᵥ u))).map (evalInf w) *
             F.map (evalInf w) := Matrix.map_mul (f := evalInf w)
       let B : Matrix Unit Unit ℂ :=
-        (vecToMat (fun _ : Unit × Unit ↦ ((scaleIdele E).1.1 * fun x ↦ -q.2.1 x, 0))).map
+        (vecToMat (fun _ : Unit × Unit ↦ ((scaleIdele E).val.1 * fun x ↦ -q.2.val x, 0))).map
           (evalInf w)
       have scalarProduct (M : Matrix r' Unit ℂ) :
-          (evalInf w) (-(scaleIdele E).1.1⁻¹, 0) • (M * (B * Mᴴ)) =
-            M * (Matrix.scalar Unit (q.2.1 w) * Mᴴ) := by
+          (evalInf w) (-(scaleIdele E).val.1⁻¹, 0) • (M * (B * Mᴴ)) =
+            M * (Matrix.scalar Unit (q.2.val w) * Mᴴ) := by
         calc
-          _ = M * (((evalInf w) (-(scaleIdele E).1.1⁻¹, 0) • B) * Mᴴ) := by
+          _ = M * (((evalInf w) (-(scaleIdele E).val.1⁻¹, 0) • B) * Mᴴ) := by
             rw [Matrix.smul_mul, Matrix.mul_smul]
           _ = _ := congrArg (fun R ↦ M * (R * Mᴴ)) scalarMatrix
-      have scalarSplit : diagonal (fun _ : Unit ⊕ Unit ↦ q.2.1 w) =
-          fromBlocks (Matrix.scalar Unit (q.2.1 w)) 0 0 (Matrix.scalar Unit (q.2.1 w)) := by
+      have scalarSplit : diagonal (fun _ : Unit ⊕ Unit ↦ q.2.val w) =
+          fromBlocks (Matrix.scalar Unit (q.2.val w)) 0 0 (Matrix.scalar Unit (q.2.val w)) := by
         ext i j
         rcases i with i | i <;> rcases j with j | j <;> simp [Matrix.scalar]
       simp only [mapStar]

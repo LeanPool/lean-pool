@@ -59,7 +59,7 @@ lemma Hall.rankInner_mul_of_isCuspidal : rankInner d c (F * H) =
       have leftNonzero : a ≠ 0 := by omega
       have rightNonzero : b ≠ 0 := by omega
       have vanishes (g₁ : (Module.End k (Fin a → k))ˣ) (g₂ : (Module.End k (Fin b → k))ˣ) :
-          c.blockAverage (simClassOf g₁.1) (simClassOf g₂.1) = 0 :=
+          c.blockAverage (simClassOf g₁.val) (simClassOf g₂.val) = 0 :=
         hc _ _ (by simpa using leftNonzero) (by simpa using rightNonzero)
       simp [vanishes]
 
@@ -98,7 +98,7 @@ attribute [local simp] mul_simClassOf sum_filter projection_apply_of_mem_left gr
 lemma isSemisimple_of_mu_ne_zero (h : moebius (simClassOf g) ≠ 0) : g.IsSemisimple :=
   isSemisimple_iff'.2
   (@crapo_complementation _ _ _ ⟨(sup_inf_le_assoc_of_le ·.1)⟩ fintypeStableSubspace _ (fun X n ↦ by
-  simpa +contextual [n, by simpa using sum_comap (g := endOnSub X) X.1.subtype (by aesop)]
+  simpa +contextual [n, by simpa using sum_comap (g := endOnSub X) X.val.subtype (by aesop)]
     using! sum_inverse_constOne (g := endOnSub X)) (by rwa [simClassOf_eq_of_equiv topEquiv]))
 
 @[simp] lemma mu_apply_of_dim_zero (h : o.dim = 0) :

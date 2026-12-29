@@ -25,7 +25,7 @@ variable {n} [Fintype n] {ε l h} (hg : @HasGap n _ ε l h) (g : USign ε)
 attribute [local simp] flenstedJensen dsCoeff ne_of_gt
 attribute [local simp↓ ←] maxCompactU.coe_inv principalMinor_coe_inv integral_conj
 
-lemma weightMinors_unitary_inv w : weightMinors w g.1.1⁻¹ = conj (weightMinors w
+lemma weightMinors_unitary_inv w : weightMinors w g.val.val⁻¹ = conj (weightMinors w
   g) := by simp [↓conj_weightMinors, weightMinors, ← principalMinor_of_forall (p := ⊤)]
 
 instance {J : Matrix n n ℂ} : SigmaCompactSpace (U J) := inferInstance
@@ -37,11 +37,11 @@ include hg
 
 /-- For a parameter l = 2λ, p, q in K and z in U(diag ε) positive definite, ψ_λ(pzq⁻¹) = c_Λ⁻¹ ∫_K
 m_Λ(pu) conj(m_Λ(qu)) / m_{−μ}(u*zu) du, c_Λ = ∫_K |m_Λ|², Haar probability on K. -/
-lemma dsCoeff_polar (p q : maxCompactU ε) {z : USign ε} (hz : z.1.1.PosDef) :
-  l.dsCoeff (p * z * q⁻¹ :) = (∫ u, weightMinors l.lowestKType (p * u.1) * conj (weightMinors
-  l.lowestKType (q * u)) / weightMinors (-paramAddRho l) (u.1.1.1ᴴ * z * u) ∂haarK ε) /
+lemma dsCoeff_polar (p q : maxCompactU ε) {z : USign ε} (hz : z.val.val.PosDef) :
+  l.dsCoeff (p * z * q⁻¹ :) = (∫ u, weightMinors l.lowestKType (p * u.val) * conj (weightMinors
+  l.lowestKType (q * u)) / weightMinors (-paramAddRho l) (u.val.val.valᴴ * z * u) ∂haarK ε) /
   l.lowestKType.kTypeNormSq := by
-    rw [dsCoeff_eq_flenstedJensen hg (mem_maxCompactU.1 (p * q⁻¹).2),
+    rw [dsCoeff_eq_flenstedJensen hg (mem_maxCompactU.1 (p * q⁻¹).property),
       flenstedJensen, ← integral_mul_left_eq_self _ q]
     · simp [mul_assoc]
     simpa [mul_assoc] using hz.isAccretive.conjTranspose_mul_mul (k := ↑q⁻¹)
@@ -65,7 +65,8 @@ lemma dsCoeff_inv : l.dsCoeff ↑g⁻¹ = conj (l.dsCoeff g) := by
 principal minors of weight Λ = λ + ρ − 2ρ_c. -/
 lemma dsCoeff_of_mem_maxCompactU {k} (hk : k ∈ maxCompactU ε) : l.dsCoeff k =
   weightMinors l.lowestKType k := by simp_all [mem_maxCompactU,
-  by simpa using (isHolOfWeight_weightMinors hg.neg.1 k fun () ↦
-  hg.isKDominant_lowestKType).integral_mul_conj_weightMinors hg.neg.1 hg.isKDominant_lowestKType]
+  by simpa using (isHolOfWeight_weightMinors hg.neg.injective k fun () ↦
+  hg.isKDominant_lowestKType).integral_mul_conj_weightMinors hg.neg.injective
+      hg.isKDominant_lowestKType]
 
 end GRH

@@ -88,7 +88,7 @@ attribute [-simp] star_smul sum_ite_irrel ite_smul Sum.elim_inl isUnit_map_iff
 @[simps -isSimp] def comparisonForm : Tables j →ₗ[ℂ] (D.auxPair ϑ j).FormV where
   toFun ζ := (D.gProd ^ (splittingV j ϑ).loss : ℂ) • ∑ b, stdClassSum (rowFixingLevel _ ((splittingV
     j ϑ).stackOverGenScalar b.1.1) (splittingV j ϑ).fixedEmb) fun h ↦ (splittingV j ϑ).productForm
-    (glueLattice j ϑ b.1) (h, b.2.out) (star ((lineScale j).1 • lineMultiplier ϑ j b.1 h)) (ζ b)
+    (glueLattice j ϑ b.1) (h, b.2.out) (star ((lineScale j).val • lineMultiplier ϑ j b.1 h)) (ζ b)
   map_add' x y := by
     simp only [PiLp.add_apply, classSum, finsum_eq_sum_of_fintype, ← smul_add,
       ← Finset.sum_add_distrib]
@@ -100,7 +100,7 @@ attribute [-simp] star_smul sum_ite_irrel ite_smul Sum.elim_inl isUnit_map_iff
     apply congrArg (_ • ·)
     exact LinearMap.map_add ((splittingV j ϑ).productForm
       (glueLattice j ϑ b.1) (t.out, b.2.out)
-      (star ((lineScale j).1 • lineMultiplier ϑ j b.1 t.out))) _ _
+      (star ((lineScale j).val • lineMultiplier ϑ j b.1 t.out))) _ _
   map_smul' a x := by
     simp only [RingHom.id_apply, PiLp.smul_apply, classSum, finsum_eq_sum_of_fintype]
     rw [smul_comm a]
@@ -115,7 +115,7 @@ attribute [-simp] star_smul sum_ite_irrel ite_smul Sum.elim_inl isUnit_map_iff
     apply congrArg (_ • ·)
     exact LinearMap.map_smul ((splittingV j ϑ).productForm
       (glueLattice j ϑ b.1) (t.out, b.2.out)
-      (star ((lineScale j).1 • lineMultiplier ϑ j b.1 t.out))) _ _
+      (star ((lineScale j).val • lineMultiplier ϑ j b.1 t.out))) _ _
 
 /-- Let β₁ = `lineScale`, β_L = `DividedLattice.weilScalar`, yQ_i = `Data.lineMultiplier` ϑ j i.
 If F♮_i = κ·`cosetKernelSum` of the vectors yQ_i for all choices i, then for good F: κBar⟨F,
@@ -125,29 +125,33 @@ lemma inner_adjoint_comparisonForm {κ} (e : ∀ i g, D.fNatural j i g =
   κ * cosetKernelSum _ (bigChar ϑ j) ((splittingV j ϑ).stackOverGenScalar i.1)
   (.trans inl inl) (lineMultiplier ϑ j i) g) F ζ : conj κ * inner ℂ F ((D.goodLift ϑ j).adjoint
   (comparisonForm j ϑ ζ)) = Nat.card (splittingV j 1).congruenceGroup * D.gProd ^
-  (splittingV j 1).loss * conj (lineScale j).1 * ∑ i, conj (glueLattice j 1 i).1.weilScalar *
-  ∫ g, conj (F.1.1 g * D.fNatural j i g) * tableTheta j (ζ ⟨i, ·⟩) g ∂(D.spaceW j).quotMeasure := by
+  (splittingV j 1).loss * conj (lineScale j).val * ∑ i, conj (glueLattice j 1 i).val.weilScalar *
+  ∫ g, conj (F.val.val g * D.fNatural j i g) *
+      tableTheta j (ζ ⟨i, ·⟩) g ∂(D.spaceW j).quotMeasure := by
   obtain _ := rank_bounds_card_bigIndex j, D.card_V, D.m_eq_two_mul_varrho_add_two
   let V := splittingV j 1
   have k b h Q := star_mul' (_ * D.fNatural j b) _ ▸ star_mem_rapidOfLevel
     (mul_modKernel_mem_rapidOfLevel (T := stdSpace _ D.SmallIndex) (a := (untwistedAuxPair j).a)
     D.ideal_untwistedModulus_eq_span (hb := hasWeight_upsilonU1_zpow (D.m / 2 - j))
     (mul_fNatural_mem_rapidOfLevel_and_hol F b).1 (Pi.single (inclMatrix _ inl) 1) Q (1, h))
-  have i Y := Space.mem_levelSpace_formRep_iff.1 F.1.2 _ (mem_levelOf.2 ⟨(liftMod _).2,
+  have i Y := Space.mem_levelSpace_formRep_iff.1 F.val.property _
+      (mem_levelOf.2 ⟨(liftMod _).property,
     funext (V.reduceAt_liftMod_congruenceGroup Y)⟩)
   have R (x : (_ × _) × V.congruenceGroup) := (k x.1.1 x.1.2.out
     (letterPoly (D.signsW j) (untwistedAuxPair j).ord (-1) _ (star (ζ x.1)))).1.elim fun A r ↦
-    (Space.integral_comp_mul_right (liftMod x.2.1) A.2 A.1).imp_right (·.2 (r.integrable A.1))
+    (Space.integral_comp_mul_right (liftMod x.2.val) A.rat_mul A.continuous).imp_right
+        (·.2 (r.integrable A.continuous))
   erw [adjoint_inner_right, inner_auxLift, ← integral_const_mul]
   refine (congrArg _ (funext fun g ↦ ?_)).trans ((integral_finsetSum univ fun x _ ↦
     (R x).2.const_mul
-    (D.gProd ^ V.loss * conj ((glueLattice j 1 x.1.1).1.weilScalar * lineScale j))).trans ?_)
+    (D.gProd ^ V.loss * conj ((glueLattice j 1 x.1.1).val.weilScalar * lineScale j))).trans ?_)
   on_goal 1 =>
     erw [comparisonForm_apply, map_smul, map_sum, Pi.smul_apply, Finset.sum_apply,
-      funext fun _ ↦ DividedSplitting.theta_stdClassSum_productForm _ (glueLattice j ϑ _).2 ..]
+      funext fun _ ↦ DividedSplitting.theta_stdClassSum_productForm _ (glueLattice j ϑ _).property
+      ..]
   on_goal 1 =>
     conv =>
-      simp [*, mul_assoc, mul_sum, ← sum_prod_type', mul_left_comm (conj (F.1.1 _)),
+      simp [*, mul_assoc, mul_sum, ← sum_prod_type', mul_left_comm (conj (F.val.val _)),
         mul_left_comm _ (conj κ)]
   on_goal 1 => rfl
   on_goal 1 =>
@@ -157,7 +161,7 @@ lemma inner_adjoint_comparisonForm {κ} (e : ∀ i g, D.fNatural j i g =
   conv =>
     simp [↓R, ↓integral_const_mul, @sum_prod_type _ _ V.congruenceGroup,
       @sum_prod_type _ _ D.SmallClasses, ← mul_sum, mul_assoc,
-      mul_left_comm _ (conj (lineScale j).1)]
+      mul_left_comm _ (conj (lineScale j).val)]
   left; congr!
   simpa [tableTheta, mul_assoc] using! (integral_mul_sum_const_mul (c := 1) fun _ ↦ k ..).symm
 
@@ -173,7 +177,7 @@ lemma comparisonForm_mem_integralForms ζ p [Fact p.Prime] (φ : PadicPlace p) (
   grw (transparency := default) [weylGauge_smul, weylGauge_deltaForm_le isOfFinOrder_level_char,
     weylGauge_mul, (splittingV j ϑ).weylGauge_cartanProduct_le (M := D.gProd)
     (D.ideal_untwistedModulus_eq_span.ge (by simp [← piGBar_mul_star, Ideal.mul_mem_right]))
-    (glueLattice ..).2, ((lineScale j).2.2
+    (glueLattice ..).property, ((lineScale j).property.2
     ..).1 _ q, hζ] <;> simp [Kf_le_localLevel _, mul_inv_le_one]; simp [weylGauge]
 
 /-- At the trivial twist, for every table ζ and automorphism σ of ℂ: 𝐇·‖gl ζ‖²_σ ≤ exp(2rB₀)·∑_a
@@ -217,7 +221,8 @@ lemma normSqAt_comparisonForm_le ζ σ : smallHookNumber j * (comparisonForm j 1
   all_goals try omega
   conv => simp [DividedSplitting.productForm]
   grw (transparency := default) [weylNormSq_deltaForm_le isOfFinOrder_level_char, map_cartanProduct
-    (f := σ.toRingHom), weylNormSq_cartanProduct, ((lineScale j).2.2 ..).2 rfl, single_le_sum (f :=
+    (f := σ.toRingHom), weylNormSq_cartanProduct, ((lineScale j).property.2 ..).2 rfl,
+    single_le_sum (f :=
     (weylNormSq <| σ ∘ ζ ·)) (by simp), Nat.le_of_dvd M (card_classAut_dvd_chosenGroupOrder ..)] <;>
     simp [this, (splittingV j 1).low, HasColumnsBelow]; lia
 
@@ -231,9 +236,11 @@ lemma tableTheta_adjoint_eq_zero {w} {hw : _ ≠ w} {hS Ξ} (h : Ξ ∈ (groupAl
   obtain ⟨⟨⟨x, a⟩, z⟩, N, _⟩ := h, rank_bounds_card_bigIndex j, D.card_V
   have H := (splittingV j ϑ).stdClassSum_inner_productForm_eq_zero (D.fitsParams_auxPair _ j)
     ((liftTamePart_eq_of_mem_Q ..).trans_ne <| ϑ.psi_ne_one _ ·.2) (fun i _ h ↦ range_le_ker_iff.2
-    ((map_mul ..).symm.trans (by erw [D.reflectionSum_mul_e₀ i (D.omega_zpow_mul_pow_eq_one j (ϑ.1.5
-    _ fun h ↦ (D.levelNorm_mem_and_notMem_of_mem_Q ϑ (.inl h)).2.1 i.2.2.1)) h rfl, map_zero])) x)
-    (by rw [← (exists_theta_to_principalForms ..).choose_spec j.2,
+    ((map_mul ..).symm.trans (by
+    erw [D.reflectionSum_mul_e₀ i (D.omega_zpow_mul_pow_eq_one j (ϑ.toTameChar.ψ_eq_one
+    _ fun h ↦ (D.levelNorm_mem_and_notMem_of_mem_Q ϑ (.inl h)).2.1 i.2.property.1)) h rfl,
+    map_zero])) x)
+    (by rw [← (exists_theta_to_principalForms ..).choose_spec j.property,
     inner_self_eq_zero.1 ((adjoint_inner_left ..).symm.trans ((D.isCentralProj_e₀.1.map
     _).mem_range_iff.1 x ▸ (innerAt_groupAlgAction _ D.isCentralProj_e₀ ..).symm.trans (z _ ⟨⟨_, _,
     rfl⟩, groupAlgAction_auxLift ..⟩)))]; rfl) a (by omega) D.ideal_untwistedModulus_eq_span
@@ -252,7 +259,7 @@ lemma tableTheta_adjoint_eq_zero {w} {hw : _ ≠ w} {hS Ξ} (h : Ξ ∈ (groupAl
       · erw [← ratCast_smul_eq ℂ ℚ, inner_smul_left, sum_inner, H .., mul_zero]
       · have zero : (∑ b : D.SmallClasses, (splittingV j ϑ).productForm
             (glueLattice j ϑ member) (t.out, b.out)
-            (star ((lineScale j).1 • lineMultiplier ϑ j member t.out)) 0) = 0 :=
+            (star ((lineScale j).val • lineMultiplier ϑ j member t.out)) 0) = 0 :=
           Finset.sum_eq_zero fun _ _ ↦ LinearMap.map_zero _
         exact (congrArg (fun u : (D.auxPair ϑ j).FormV ↦ inner ℂ (_ • u) Ξ) zero).trans
           (by simp only [smul_zero, inner_zero_left]))
@@ -289,7 +296,7 @@ lemma exists_comparison_forms : ∃ (γ : _ → ℂ) (A : Tables j →ₗ[ℂ] D
   · have := (U ..).symm.trans (mul_eq_zero_of_right _
       (inner_eq_zero_symm.1 (m _ ⟨.toLp 2 fun b ↦ ite (b.1 = i) ζ 0 b.2, rfl⟩)))
     rw [Fintype.sum_eq_single i (by simp +contextual [tableTheta, ← modKernelBilin_apply])] at this
-    simpa [(lineScale j).2.1, DividedLattice.weilScalar, NeZero.ne]
+    simpa [(lineScale j).property.1, DividedLattice.weilScalar, NeZero.ne]
   · rw [← adjoint_inner_left, adjoint_inner_right, inner_eq_zero_symm]
     simpa [hκ, tableTheta_adjoint_eq_zero _ _ m] using U 1 F ((comparisonForm j ϑ).adjoint Ξ)
 

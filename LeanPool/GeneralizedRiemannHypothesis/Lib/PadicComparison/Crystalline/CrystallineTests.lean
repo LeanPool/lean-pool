@@ -50,16 +50,16 @@ abbrev CrysTest := @FullSubcategory (CommAlg S) _ (IsCompleteTorsionFree ·)
 /-- For a ring map r: k → B/𝔡(B), the functor A ↦ A/𝔡(A) from p-torsion-free p-adically complete
 B-algebras to k-algebras, with 𝔡 the ideal `pdIdeal`. -/
 def pdReduction (r : k →+* B ⧸ pdIdeal B) : CrysTest B ⥤ CommAlg k := by
-  let (A : CrysTest B) := ((pdQuotientMap (algebraMap _ A.1)).comp r).toAlgebra
+  let (A : CrysTest B) := ((pdQuotientMap (algebraMap _ A.obj)).comp r).toAlgebra
   refine ⟨(.of _ <| ·.1.1 ⧸ _), fun f ↦ ConcreteCategory.ofHom
-    ⟨pdQuotientMap f.1.1.toRingHom, by
+    ⟨pdQuotientMap f.hom.hom'.toRingHom, by
       simp only [algebraMap, AlgHom.toRingHom_eq_coe, RingHom.toMonoidHom_eq_coe,
         OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass]
       intro x
       simp only [RingHom.comp_apply]
       generalize r x = y
       obtain ⟨a⟩ := y
-      exact congr($(f.1.1.2 a))⟩, ?_, ?_⟩ <;> intros <;> ext ⟨⟩ <;> rfl
+      exact congr($(f.hom.hom'.commutes' a))⟩, ?_, ?_⟩ <;> intros <;> ext ⟨⟩ <;> rfl
 
 /-- Restriction of scalars along S → B, from p-torsion-free p-complete B-algebras to p-torsion-free
 p-complete S-algebras. -/

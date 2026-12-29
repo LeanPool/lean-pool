@@ -38,7 +38,8 @@ cohomology along α: N' → N if N, N' have flat base change, all Hⁿ(N, ℤ_p)
 generated, and `primitiveMap` ⊗ (S/p) ⊗ 𝔪 is. -/
 lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ :
   genericTest ⋙ asModules ((testIncl ⋙ locConstAlg) ⋙ wittFunctor ℤ_[p]) ⋙ tensorWith K K ⟶
-  Ψ, (∀ A a x, γ A (a ⊗ₜ x) = θ.1 A (a ⊗ₜ .of _ _ (1 ⊗ₜ .map (locConstToTilt A).1.1 x))) ∧
+  Ψ, (∀ A a x, γ A (a ⊗ₜ x) =
+      θ.hom A (a ⊗ₜ .of _ _ (1 ⊗ₜ .map (locConstToTilt A).hom'.toRingHom x))) ∧
   ∀ {N N'} {α : N' ⟶ _ ⋙ N}, FP N → FP N' → (∀ n, Module.Finite ℤ_[p] (H N ellAdicCoeff n)) →
   CoeffCompBij primitiveMap α (almostCoeff (OFlat ⊗[Ainf] S)) →
   (ofModuleHom _ γ).IsBijective α := by
@@ -48,16 +49,17 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
     NatIso.ofComponents (fun A ↦ (cancelBaseChange ℤ_[p] S K K (Θ.obj A)).symm.toModuleIso)
       fun _ ↦ ModuleCat.hom_ext (tmul_ext fun _ _ ↦ rfl)
   let j : Θ ⋙ _ ⟶ (oFlatLocConst ⋙ wittFunctor ⋙ algBaseChange S) ⋙ 𝟭
-    _ := open Algebra.TensorProduct in (baseChangeTranspose ..).2
-    (.mk fun _ ↦ ConcreteCategory.ofHom ⟨includeRight.1.comp (map includeRight.1), fun z ↦ .trans
-    (congrArg (tmul _ 1) (ext fun _ ↦ (includeRight.2 _).trans (congrArg _ (cast_id ..))))
-    ((includeRight.2 _).trans congr($(IsScalarTower.algebraMap_eq ..) z ⊗ₜ 1).symm)⟩)
+    _ := open Algebra.TensorProduct in (baseChangeTranspose ..).invFun
+    (.mk fun _ ↦ ConcreteCategory.ofHom ⟨includeRight.toRingHom.comp (map includeRight.toRingHom),
+        fun z ↦ .trans
+    (congrArg (tmul _ 1) (ext fun _ ↦ (includeRight.commutes' _).trans (congrArg _ (cast_id ..))))
+    ((includeRight.commutes' _).trans congr($(IsScalarTower.algebraMap_eq ..) z ⊗ₜ 1).symm)⟩)
   let o : 𝟭 TestRing ⋙ asModules Θ ⋙ tensorWith S S ⟶ asModules (oFlatLocConst ⋙ periodAlg S) :=
     whiskerRight (j ≫ whiskerLeft (oFlatLocConst ⋙ wittFunctor ⋙ algBaseChange S)
       (algCompletion.of S p)) (asModules (𝟭 (CommAlg S)))
   let γ : genericTest ⋙ asModules Θ ⋙ tensorWith K K ⟶ Ψ :=
-    whiskerLeft genericTest (c.1 ≫ whiskerRight o _) ≫
-      whiskerRight primitiveMap (asModules (periodAlg S) ⋙ tensorWith K K) ≫ θ.1
+    whiskerLeft genericTest (c.hom ≫ whiskerRight o _) ≫
+      whiskerRight primitiveMap (asModules (periodAlg S) ⋙ tensorWith K K) ≫ θ.hom
   refine ⟨γ, fun _ _ _ ↦ congrArg (θ.1 _ <| _ ⊗ₜ ·) ((adicMap_algebraMap ..).trans
     (congrArg _ (congrArg₂ (tmul _) (mul_one 1) (ext fun _ ↦ one_smul OFlat _)))), ?_⟩
   intro N N' α hN hN' hf P
@@ -77,7 +79,7 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
     · intro n _
       exact Module.rank_lt_aleph0 _ _
     intro A _ _ q h
-    let B := locConstAlg.1 A.1
+    let B := locConstAlg.obj A.obj
     let g := (⟨constantCoeff, fun _ ↦ congr(algebraMap _ _ $(cast_id p _))⟩ :
       Θ A →ₐ[ℤ_[p]] B).toLinearMap
     obtain ⟨_ : IsScalarTower ℤ_[p] Ainf OFlat, ⟨t, u⟩, ⟨s, k⟩, ⟨-, e⟩⟩ := .of_compHom ..,
@@ -87,12 +89,13 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
     let E := (cancelBaseChange ..).symm ≪≫ₗ congr (.refl S S) (.ofBijective (rTensor _ B _)
       ((w _).1.bijective_rTensor ((Algebra.linearMap Ainf OFlat).restrictScalars ℤ_[p])
       (ZModModule.char_nsmul_eq_zero p)) ≪≫ₗ equivOfCompatibleSMul (ZMod p) ..)
-    have i : (wittConstCoeff ..).baseChange S ∘ₗ (j A).1.toLinearMap = E.1 ∘ₗ g.baseChange S :=
+    have i : (wittConstCoeff ..).baseChange S ∘ₗ (j A).hom'.toLinearMap =
+        E.toLinearMap ∘ₗ g.baseChange S :=
       ext fun a x ↦ congr($(by simp) ⊗ₜ ($(by simp) ⊗ₜ _))
     use t.forall.2 fun _ ↦ (E.surjective.comp s _).imp ((q.comp _).sub_mem_ker_iff.1 ∘
       (u _).2 ∘ (e _).1 ∘ LinearMap.sub_mem_ker_iff.2 ∘ congr($i ·).trans), fun x ↦ by
       erw [u, ← e, congr($i x), E.map_eq_zero_iff, k]; rfl
-  exact (isBijective_iff_of_coeff_iso (whiskerRight c.1 (moduleCoeff (𝟭 _))) _
+  exact (isBijective_iff_of_coeff_iso (whiskerRight c.hom (moduleCoeff (𝟭 _))) _
     ((isoWhiskerRight θ (moduleCoeff (𝟭 _))).eq_comp_inv.2 rfl)).2
     (((completeComparison.baseChangeMap_bijective_iff hN).1
       (hN S K K (asModules (oFlatLocConst ⋙ periodAlg S)))).trans primitiveComparison rfl)

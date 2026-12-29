@@ -78,7 +78,7 @@ lemma omega_mem_finitePart g : f ∈ V.finitePart → V.ω (1, g) f ∈ V.finite
 /-- Let g be in G_f and f in the finite part 𝒲_f. If all operators `Space.finHeisOp` at gy, y in
 Ô^n, fix f, then f is a complex multiple of ω(g)vac. -/
 lemma exists_eq_smul_omega_vacElem {g} (hf : f ∈ V.finitePart) (h : ∀ y ∈ stdLattice E n,
-  V.finHeisOp (g.1.1 *ᵥ y) f = f) : ∃ c : ℂ, f =
+  V.finHeisOp (g.val.val *ᵥ y) f = f) : ∃ c : ℂ, f =
   c • V.ω (1, g) V.vacElem := by
   let translated := V.ω (1, g⁻¹) f
   have fin : translated ∈ V.finitePart := omega_mem_finitePart _ hf

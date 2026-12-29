@@ -83,7 +83,7 @@ structure Model {E} [Field E] [CMBase E] n [Fintype n]
   /-- The action of the deck group on the cover. -/
   deck i : Δ i →* End (W i)
   deck_comp_leg i δ : ∃ κ : levelGU n 𝔑, ∀ q ∈ s i,
-    (deck i δ).asHom ≫ leg i q = leg i (κ.1 * q)
+    (deck i δ).asHom ≫ leg i q = leg i (κ.val * q)
   /-- The multiplication maps on the target scheme. -/
   m _α : Z ⟶ Z
   /-- Complex points of each cover obtained from uniformisation. -/
@@ -91,7 +91,7 @@ structure Model {E} [Field E] [CMBase E] n [Fintype n]
   point_surjective i : (point i).Surjective
   point_eq_iff i a b : point i a ≫ leg i ⟦1⟧ = point i b ≫ leg i ⟦1⟧ ↔ ∃ z,
     a.IsLevelIso (levelGU n 𝔑) z b
-  point_leg {i} g α a : ↑g ∈ s i → point i a ≫ leg i g.1 ≫ m α = point i (a.act g α) ≫ leg i ⟦1⟧
+  point_leg {i} g α a : ↑g ∈ s i → point i a ≫ leg i g.val ≫ m α = point i (a.act g α) ≫ leg i ⟦1⟧
   /-- The relative dimension of the target scheme. -/
   d : ℕ
   smooth : SmoothOfRelativeDimension d Z.hom
@@ -99,12 +99,13 @@ structure Model {E} [Field E] [CMBase E] n [Fintype n]
   [projective (i) : HasProjEmbedding (W i).hom]
   [reduction (i) : IsReduced (W i).left]
   covering i : IsGaloisCovering (leg i ⟦1⟧) (deck i)
-  tangent i g α a z μ : g.1 ∈ s i → z.1.charpoly.Separable → a.reflection = eigenReflection True z
+  tangent i g α a z μ : g.val ∈ s i → z.val.charpoly.Separable → a.reflection =
+      eigenReflection True z
     μ → (a.act g α).IsLevelIso (levelGU n 𝔑) z a → IsTangentPoly d ((algPoints ..).map (leg i ⟦1⟧))
-    ((algPoints ..).map (leg i g.1 ≫ m α)) ⟨point i a⟩ (localTerm α z.1.charpoly μ)
-  congruence w : IsSafe 𝔑 w.1 → ∀ i (𝔭 : Set R), (∀ c ∈ w.1.1, algebraMap _ _ c ∈ 𝔭) →
-    (∀ A, heckeIsogeny w A ∈ s i) → let r (A : Submodule _ (n → _)) := finrank (ResField w.1) A
-    ∀ ⦃p f⦄ [Fact p.Prime], w.1.q = p ^ f → CongruenceRelation (fun A ↦ (-1) ^ r A * w.1.q ^
+    ((algPoints ..).map (leg i g.val ≫ m α)) ⟨point i a⟩ (localTerm α z.val.charpoly μ)
+  congruence w : IsSafe 𝔑 w.val → ∀ i (𝔭 : Set R), (∀ c ∈ w.val.asIdeal, algebraMap _ _ c ∈ 𝔭) →
+    (∀ A, heckeIsogeny w A ∈ s i) → let r (A : Submodule _ (n → _)) := finrank (ResField w.val) A
+    ∀ ⦃p f⦄ [Fact p.Prime], w.val.q = p ^ f → CongruenceRelation (fun A ↦ (-1) ^ r A * w.val.q ^
       (r A).choose 2) 𝔭 p (fun A ↦ (Fintype.card n - r A) * f) (leg i <| heckeIsogeny w ·)
 
 variable {E : _} [Field E] [CMBase E] (D : PEL E) {D' : PEL E} {β' : Matrix D'.Index D'.Index E}
@@ -145,7 +146,7 @@ lemma ψf_unit_eq_one (ν : (Ô ℚ)ˣ) {a} : ψf E (finAdeleIncl ℚ E ν * a) 
 
 /-- If gᴴβg = a·1 with a a finite adele, then exp(2πi ∑_v 2 Re Φ_v(ξ zᴴβy)) = ψ_f(a ξ
 (g⁻¹z)ᴴ(g⁻¹y)) for all y, z in Eⁿ, with ξ from the datum D. -/
-lemma fourierChar_polarisationForm {g a} (h : g.1ᴴ * β'.map (algebraMap ..) * g.1 = a • 1) y z :
+lemma fourierChar_polarisationForm {g a} (h : g.valᴴ * β'.map (algebraMap ..) * g.val = a • 1) y z :
     𝐞 (polarisationForm _ β' (toRealVectors y) (toRealVectors z)) =
   ψf E (a * xiForm D'.ξ (frameCoords g y) (frameCoords g z)) := by
   simp [← ψf_eq, frameCoords, xiForm, star_mulVec_dotProduct]

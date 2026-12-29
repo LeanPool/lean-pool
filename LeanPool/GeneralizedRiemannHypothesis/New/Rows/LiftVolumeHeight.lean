@@ -97,7 +97,7 @@ lemma norm_det_compressedGramOp_arch_le (e : L = (D.goodLift ϑ j).range) (S : �
   obtain ⟨w, hw, t⟩ := (frequently_isSplit_notMem_places (D.auxPair ϑ j)).exists
   let ζ := gl.adjoint z
   have := congr(‖σ (inner ℂ (gl (.toLp 2 (star ∘ σ.symm ∘ star ∘ σ ∘ ζ ·)))
-    ($h.apply_eq_smul).1)‖).ge
+    ($h.apply_eq_smul).val)‖).ge
   conv at this =>
     simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀']
   conv at S =>
@@ -130,7 +130,7 @@ lemma heightLe_liftVolume_ratio {θ} (O : D.IsFitFamily θ) (j : D.LiftIndex) :
   have V ϑ : _ * u ϑ = _ := adjoint_comp_eq_conj_smul (ad ϑ) ▸ d ϑ ▸ det_compressedGramOp _
   have T ϑ := right_ne_zero_of_mul ((V ϑ).trans_ne (by simp [H,
     normDet_eq_zero_iff_ker_ne_bot, ← orthogonal_range, range_eq_top.2 sur]))
-  have sep ϑ z (h : (gl ϑ).adjoint z.1 = 0) :=
+  have sep ϑ z (h : (gl ϑ).adjoint z.val = 0) :=
     ker_eq_bot'.1 (equivOfDetNeZero _ (T ϑ)).ker z (by simp [compressedGramOp, h])
   refine O.heightLe_of_eq_zpow_mul (.mul (y := fun ι ↦ u ((θ ι).powTwist j) / u 1) ⟨_, _,
     (_ : ℕ) * (D.r * β), T 1, d _ ▸ norm_det_compressedGramOp_arch_le (sep 1)
@@ -145,7 +145,7 @@ lemma heightLe_liftVolume_ratio {θ} (O : D.IsFitFamily θ) (j : D.LiftIndex) :
     conv => simp [← (H _).2, field, div_pow, V 1, *]
     erw [V ((θ ι).powTwist j)]; simp; ring⟩
   exact mul_div_cancel₀ _ (T 1) ▸ d _ ▸ norm_det_compressedGramOp_padic_le (sep _)
-    (fun | ⟨_, y, rfl⟩ => tst _ y) ι (int _ · _ · (O.1 ι)) (g' ι).1
+    (fun | ⟨_, y, rfl⟩ => tst _ y) ι (int _ · _ · (O.coprime ι)) (g' ι).1
 
 end Data
 

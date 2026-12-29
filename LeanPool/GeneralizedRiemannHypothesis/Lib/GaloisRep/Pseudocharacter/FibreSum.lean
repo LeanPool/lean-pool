@@ -45,10 +45,10 @@ lemma IsTraceNondeg.twist {R : G →* GL m k} (h : IsTraceNondeg R) μ :
   apply h x
   · apply (Submodule.span_le.mpr ?_) hx
     rintro _ ⟨g, rfl⟩
-    change (μ g : k) • (R g).1 ∈ _
+    change (μ g : k) • (R g).val ∈ _
     exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self g))
   · intro g
-    have scaled : (μ g : k) * (x * (R g).1).trace = 0 := by
+    have scaled : (μ g : k) * (x * (R g).val).trace = 0 := by
       simpa [twistByChar, Units.smul_def, Matrix.mul_smul] using traceZero g
     exact (mul_eq_zero.mp scaled).resolve_left (Units.ne_zero (μ g))
 
@@ -58,9 +58,10 @@ has tr rᵢ = tr s + Σψᵢⱼ. -/
 lemma IsTraceNondeg.exists_cancel_chars {n t : Type} [Fintype n] [Fintype t] [CharZero k]
   [IsAlgClosed k] (hN : Fintype.card m = Fintype.card n + Fintype.card t) {r : _ → G →* GL m k} (h :
   ∀ i, IsTraceNondeg (r i))
-  {ψ : Fin 2 → t → G →* kˣ} (hne : ∀ i j, ψ 0 i ≠ ψ 1 j) {T : G → k} (ht : ∀ i g, (r i g).1.trace
-  = T g + ∑ j, (ψ i j g).1) : ∃ s : G →* GL n k, IsTraceNondeg s ∧ ∀ g, T g = (s g).1.trace := by
-  choose _ _ _ s f _ u a using exists_wedderburn (k := k) ⟨⟨fun g i ↦ ((r i g).1, (ψ i · g |>.1)),
+  {ψ : Fin 2 → t → G →* kˣ} (hne : ∀ i j, ψ 0 i ≠ ψ 1 j) {T : G → k} (ht : ∀ i g, (r i g).val.trace
+  = T g + ∑ j, (ψ i j g).val) : ∃ s : G →* GL n k, IsTraceNondeg s ∧ ∀ g,
+  T g = (s g).val.trace := by
+  choose _ _ _ s f _ u a using exists_wedderburn (k := k) ⟨⟨fun g i ↦ ((r i g).val, (ψ i · g |>.1)),
     by aesop⟩, by bound⟩ (.id _) fun x m ↦ by simp_all [funext_iff, Prod.ext_iff, forall_and,
     fun i ↦
     (h i).hasSemiprimeSpan (x i).1 (by induction m using Submodule.span_induction <;> aesop)]
@@ -98,7 +99,7 @@ lemma charpoly_eq_mul_of_trace_pow_add [CharZero k] {r ι} [Fintype r] {B : Matr
     -nsmul_eq_mul, ← Finset.sum_multiset_map_count] using (Multiset.toFinsupp.injective <| ((
   linearIndependent_monoidHom ..).comp _ (powersHom k).injective).restrict_scalars' ℕ · : _ → s = t)
   funext (by simp [eval_prod, (splits _).eval_eq_prod_roots_of_monic, charpoly_monic, H _
-    (_ + S.1.map α) (funext (by simpa [Pi.multiset_sum_apply, trace_pow_eq_sum_roots] using! h))])
+    (_ + S.val.map α) (funext (by simpa [Pi.multiset_sum_apply, trace_pow_eq_sum_roots] using! h))])
 
 end
 
@@ -120,7 +121,7 @@ lemma mem_uniformClosure : f ∈ uniformClosure S ↔ ∀ ε > 0, ∃ g ∈ span
 uniformly over N. -/
 def IsApproximatingMonoid (s : Set.Ioi (0 : ℝ) → ℕ) (c : ∀ _, _ → K) (N :
   Submonoid (K × ((Σ η, Fin (s η)) → K))) :=
-  IsClosed N.carrier ∧ TendstoUniformly (fun η (p : N) ↦ ∑ i, c η i * p.1.2 ⟨η, i⟩) (·.1.1) atBot
+  IsClosed N.carrier ∧ TendstoUniformly (fun η (p : N) ↦ ∑ i, c η i * p.val.2 ⟨η, i⟩) (·.1.1) atBot
 
 /-- Let f ≠ 0 be a uniform limit of combinations of functions in S. There are y_i in S,
 coefficients c and a monoid N with `IsApproximatingMonoid`, containing (λ, (λ_i)) whenever a linear
@@ -146,7 +147,7 @@ lemma isApproximatingMonoid_of_mem_closure (hf : f ≠ 0) (h : f ∈ uniformClos
   refine ⟨s, _, operators.topologicalClosure,
     ⟨isClosed_closure, tendstoUniformly_iff.2 (eventually_lt_atBot ⟨·, ·⟩
     |>.mono fun η e p ↦ (le_on_closure (by rintro q ⟨T, t, _, v⟩; simpa [v ⟨η, _⟩, *,
-    ← dist_eq_norm, mul_comm, ← mul_assoc] using t _ _ (b η) z) ?_ ?_ p.2).trans_lt e)⟩,
+    ← dist_eq_norm, mul_comm, ← mul_assoc] using t _ _ (b η) z) ?_ ?_ p.property).trans_lt e)⟩,
     (fun i : Σ η, Fin (s η) ↦ y i.1 i.2), fun p hp ↦
       (subset_closure : operators.carrier ⊆ closure operators.carrier) hp⟩ <;>
     fun_prop
@@ -180,14 +181,14 @@ lemma eval_newtonPoly (s : Multiset k) : ∀ j, eval (fun m ↦ (s.map (· ^ m))
 0, a function T: G → k satisfying every polynomial identity that holds among traces of homomorphisms
 G → GL_n(k) is the trace of a semisimple representation G → GL_n(k). -/
 lemma exists_rep_of_pseudo [IsAlgClosed k] [CharZero k] {T} (h : ∀ B, (∀ x : G →* GL n k, eval (x ·
-    |>.1.trace) B = 0) → eval T B = 0) : ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).1.trace =
+    |>.1.trace) B = 0) → eval T B = 0) : ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).val.trace =
   T g := by
-  let t := (aeval T).toLinearMap ∘ₗ Finsupp.lift _ k G X ∘ₗ (coeffLinearEquiv k).1
+  let t := (aeval T).toLinearMap ∘ₗ Finsupp.lift _ k G X ∘ₗ (coeffLinearEquiv k).toLinearMap
   have h B (b : ∀ ρ : _ →ₐ[k] _, eval (trace <| ρ ·) B = 0) : B.eval t = 0 := B.aeval_bind₁ T _
     ▸ h _ (by simpa [← aeval_eq_eval,
         comp_aeval_apply] using b <| lift _ _ _ <| (Units.coeHom _).comp ·)
   have c x y := by simpa [@trace_mul_comm n n] using h (X (x * y - y * x))
-  let I : Ideal _ := ⟨((mul k _).compr₂ t).ker.1, (by simp_all [c ·])⟩
+  let I : Ideal _ := ⟨((mul k _).compr₂ t).ker.toAddSubmonoid, (by simp_all [c ·])⟩
   have : I.IsTwoSided := ⟨by aesop⟩
   let τ : _ ⧸ I →ₗ[k] _ := liftQ _ t (mul_one · ▸ congr($(·) 1))
   have hN l : ∀ x, (∀ m, x ^ m.succ = l ^ m • x) → ∃ j : ℕ, τ x = j * l := mk_surjective.forall.2
@@ -227,7 +228,7 @@ lemma exists_rep_of_pseudo [IsAlgClosed k] [CharZero k] {T} (h : ∀ B, (∀ x :
       (by simp)) <| · ∘ b)) ((l.map' _ (ker_liftQ_eq_bot' _ _ rfl)).map' (ltoFun ..)
       (by aesop))))))
   choose size dim dim_nonzero s f matrix_nonzero u f_apply using
-    exists_wedderburn (k := k) ((mk I).1.comp (of ..))
+    exists_wedderburn (k := k) ((mk I).toMonoidHom.comp (of ..))
     (.id G) (mk_surjective.forall.2 fun x _ _ ↦ eq_zero_iff_mem.2 (by
     ext; simpa using! hN 0 ↑(x * _) (by cases · with simp_all [pow_succ', ← mul_assoc])))
   obtain ⟨representation, nondegenerate, eqTrace⟩ :=
@@ -248,9 +249,9 @@ has first coordinate eventually in a complete L, second tending to (tr r_x(g))_x
 r_x(g))_x) ∈ N for all g, some continuous semisimple R. -/
 lemma exists_trace_limit [TopologicalSpace G] [IsTopologicalGroup G] [IsAlgClosed K] [CharZero K] {s
   c N} (h : IsApproximatingMonoid s c N) (F : G → Filter N) [∀ g, (F g).NeBot] {L} (hL : IsComplete
-  L) (w : ∀ g, ∀ᶠ p in F g, p.1.1 ∈ L) {r : _ → G →* GL n K} (hr : ∀ x, Continuous (r x)) (hφ : ∀
-  g x, (F g).Tendsto (·.1.2 x) (nhds (r x g).1.trace)) : ∃ R : G →* GL n K, Continuous R ∧
-  IsTraceNondeg R ∧ ∀ g, ((R g).1.trace, (r · g |>.1.trace)) ∈ N := by
+  L) (w : ∀ g, ∀ᶠ p in F g, p.val.1 ∈ L) {r : _ → G →* GL n K} (hr : ∀ x, Continuous (r x)) (hφ : ∀
+  g x, (F g).Tendsto (·.1.2 x) (nhds (r x g).val.trace)) : ∃ R : G →* GL n K, Continuous R ∧
+  IsTraceNondeg R ∧ ∀ g, ((R g).val.trace, (r · g |>.1.trace)) ∈ N := by
   choose T _ hT using fun g ↦ hL _ ((cauchy_map_iff_tendsto ..).2 ⟨map_neBot, ((h.2.comp _).sub
     (h.2.comp _)).tendsto_of_eventually_tendsto (univ_mem' fun _ ↦ ((cauchy_map_iff_tendsto ..).1
     (tendsto_finsetSum _ fun _ _ ↦ (hφ g _).const_mul _).cauchy_map).2) (by simp)⟩)

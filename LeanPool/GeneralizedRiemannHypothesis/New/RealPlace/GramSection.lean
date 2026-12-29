@@ -66,7 +66,7 @@ lemma diagLast_sqrt_mul_inv :
 /-- For Z in the open set Ω (Z invertible, with last diagonal entry of Z⁻¹ of absolute value
 less than 1), the matrix underlying the section γ_Z ∈ G₁ equals the explicit matrix
 `sectionMatrix` at Z. -/
-lemma coe_gramSection : (gramSection Z).1.1 = sectionMatrix Z := ite_eq_left h
+lemma coe_gramSection : (gramSection Z).val.val = sectionMatrix Z := ite_eq_left h
 
 lemma gramSection_eventuallyEq : (gramSection ·|>.1.1) =ᶠ[nhds Z] sectionMatrix :=
   .mono (isOpen_openCell.mem_nhds h) (@coe_gramSection _)
@@ -81,7 +81,8 @@ lemma exists_eq_mul_gramSection_mul {γ} (y : realFrameGram γ = Z) :
     ∃ q k r l, γ = unipotentOf q * embedH k * gramSection Z * (unipotentOf r * embedH l)⁻¹ := by
   have A {s} (z : realFrameGram s = Z) : (framePair s)ᴴ * 𝔰.J₁ * framePair s =
     fromBlocks (diagLast 0 - 1) Z Zᴴ
-    (diagLast 0 - 1) := by simpa [← z] using congr(submatrix $(s.2) 𝔰.besselFrame 𝔰.besselFrame)
+    (diagLast 0 - 1) := by
+        simpa [← z] using congr(submatrix $(s.property) 𝔰.besselFrame 𝔰.besselFrame)
   have B {s} z := HasLeftInv.of_isUnit_gram (isUnit_of_mul_isUnit_right (x := fromBlocks 0 Zᴴ⁻¹
     Z⁻¹ 0) (by
       rw [@A s z]
@@ -95,8 +96,8 @@ lemma exists_eq_mul_gramSection_mul {γ} (y : realFrameGram γ = Z) :
       simpa [h.1] using determinant))
   obtain ⟨g, e⟩ := witt ⟨I, by simp⟩ isHermitian isUnit (B y) (B (realFrameGram_gramSection h)) (A
     (realFrameGram_gramSection h) ▸ A y)
-  have pairs : g.1.1 * 𝔰.frameCols = 𝔰.frameCols ∧
-      g.1.1 * (γ.1.1 * 𝔰.frameCols) = (gramSection Z).1.1 * 𝔰.frameCols := by
+  have pairs : g.val.val * 𝔰.frameCols = 𝔰.frameCols ∧
+      g.val.val * (γ.val.val * 𝔰.frameCols) = (gramSection Z).val.val * 𝔰.frameCols := by
     simpa [fromCols_ext_iff, ← mul_inclMatrix, -inclMatrix, -ext_iff] using e
   obtain ⟨⟨q, k, a⟩, p, l, b⟩ := exists_embedH_eq_of_fix_frameCols pairs.1,
     @exists_embedH_eq_of_fix_frameCols _ ((gramSection Z)⁻¹ * g * γ) (by simp [pairs, -inclMatrix])

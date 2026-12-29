@@ -29,18 +29,20 @@ abbrev ConstIfCoincident x := c (of k k[ε]) x = u _ x → x = W.map (fst ≫ st
 /-- The finite set s of k-points of W consists of coincidences of u and c, every field-valued
 coincidence comes from s, and every k[ε]-valued coincidence is constant. -/
 def IsCoincidenceSet (s : Finset _) := (∀ x, ConstIfCoincident u c x) ∧ (∀ w ∈ s, c _ w = u _ w) ∧
-  ∀ K, IsField K.1 → ∀ x, c K x = u K x → ∃ w ∈ s, x = W.map structureMap w
+  ∀ K, IsField K.carrier → ∀ x, c K x = u K x → ∃ w ∈ s, x = W.map structureMap w
 
 /-- Let k be algebraically closed, X separated, u, c: W → X with every k[ε]-valued coincidence
 constant and all field-valued coincidences in finitely many charts of W. Then the
 coincidences form a finite set of k-points. -/
 lemma exists_isCoincidenceSet [IsAlgClosed k] [hX : IsSepFunctor X] (h : ∀ x,
-  ConstIfCoincident u c x) {ι} [Finite ι] (a : ι → EtaleChart d W) (ha : ∀ K, IsField K.1 → ∀ x,
+  ConstIfCoincident u c x) {ι} [Finite ι] (a : ι → EtaleChart d W) (ha : ∀ K, IsField K.carrier →
+  ∀ x,
   c K x = u K x → ∃ i, x ∈ (a i).locus K) : ∃ s, IsCoincidenceSet u c s := by
-  choose J hJ using fun {A} y ↦ by simpa [← naturality_apply] using hX.1 A (c _ y) (u A y)
+  choose J hJ using fun {A} y ↦ by
+      simpa [← naturality_apply] using hX.exists_ideal A (c _ y) (u A y)
   choose o j using @nullstellensatz_exists_le_ker k
   use (finite_iUnion fun i ↦ .dependent_image (@finite_minimalPrimes_of_isNoetherianRing _ _
-    (FiniteType.isNoetherianRing k _) (J (a i).point)) fun p m ↦ W.2 (ofHom (o m.isPrime.1))
+    (FiniteType.isNoetherianRing k _) (J (a i).point)) fun p m ↦ W.map (ofHom (o m.isPrime.ne_top'))
     (a i).point).toFinset, h
   simp only [mem_ofPred_eq, Finite.mem_toFinset, mem_iUnion, forall_exists_index, structureMap,
     ↓existsAndEq, true_and]
@@ -51,17 +53,17 @@ lemma exists_isCoincidenceSet [IsAlgClosed k] [hX : IsSepFunctor X] (h : ∀ x,
   have : IsDomain K := hK.isDomain
   have : (RingHom.ker φ.hom).IsPrime := RingHom.ker_isPrime φ.hom
   obtain ⟨p, minimal, belowKer⟩ := exists_minimalPrimes_le ((hJ (a i).point K φ).mp coincident)
-  have tangent (v : (a i).R →ₐ[k] k[ε]) (_ : ∀ r, (v r).fst = o minimal.isPrime.1 r)
+  have tangent (v : (a i).R →ₐ[k] k[ε]) (_ : ∀ r, (v r).fst = o minimal.isPrime.ne_top' r)
       (hv : J (a i).point ≤ RingHom.ker v) (r : (a i).R) : (v r).snd = 0 := by
     have constantTangent := (a i).eq_comp_of_map_point_eq _
       (h _ ((hJ (a i).point _ (ofHom v)).mpr hv))
     exact congr(($constantTangent r).2)
   obtain ⟨b, hb, nonzero⟩ := exists_mem_colon_of_tangent (k := k) rfl
-    (minimal.le.trans (j minimal.isPrime.1)) tangent
-  have kerLe : RingHom.ker (o minimal.isPrime.1) ≤ p := fun r hr ↦
+    (minimal.le.trans (j minimal.isPrime.ne_top')) tangent
+  have kerLe : RingHom.ker (o minimal.isPrime.ne_top') ≤ p := fun r hr ↦
     (minimal.isPrime.mem_or_mem (minimal.le (Submodule.mem_colon.mp hb r hr))).resolve_left
-      fun bMem ↦ nonzero (RingHom.mem_ker.mp (j minimal.isPrime.1 bMem))
-  obtain rfl : φ = ofHom (o minimal.isPrime.1) ≫ structureMap :=
+      fun bMem ↦ nonzero (RingHom.mem_ker.mp (j minimal.isPrime.ne_top' bMem))
+  obtain rfl : φ = ofHom (o minimal.isPrime.ne_top') ≫ structureMap :=
     eq_comp_structureMap_of_ker_le (kerLe.trans belowKer)
   exact ⟨i, p, minimal, W.map_comp_apply ..⟩
 
@@ -85,7 +87,7 @@ lemma EtaleChart.tangent_mem_range_of_jet {X} (A : EtaleChart d X) {T : FGModule
   have U {α β} a b := (A.injective _).eq_iff.2 (A.lift_unique S a (ext congr($a _) <|
     congrFun b ·) : α = β)
   erw [← funext fun _ ↦ X.map_comp_apply ..] at *
-  let B := (0 + LinearMap.pi fun i ↦ (γ.1 _).2).linearEquivOfInjective (by tauto) (by simpa)
+  let B := (0 + LinearMap.pi fun i ↦ (γ.hom' _).2).linearEquivOfInjective (by tauto) (by simpa)
   use fun w H ↦ ?_, B, fun _ _ ↦ (A.injective _ · ▸ rfl)
   obtain ⟨_, ⟨⟩⟩ := A.isOpenSub.mem_of_isSquareZero _ S w (H ▸ hv)
   refine (B.surjective _).imp fun φ ↦ U (A.injective _ ?_)
@@ -100,12 +102,13 @@ lemma IsTangentPoly.hasJacobianRatio {X} {c u : W ⟶ restrictAlg E k ⋙ X} {w 
   obtain ⟨_, v, T, hT, ⟨⟩, h, hu, p⟩ := hP
   obtain ⟨⟨S, ⟨⟩⟩, V, _⟩ := (⟨(1 - T).equivOfDetNeZero (by grind [one_smul]), by simp⟩ : T ∈ range
     (1 - ·.1)),
-    EtaleChart.tangent_mem_range_of_jet _ hT v (hW.1 _ (Field.toIsField k) _).choose_spec h.of_comp
+    EtaleChart.tangent_mem_range_of_jet _ hT v (hW.exists_chart _ (Field.toIsField k) _).choose_spec
+        h.of_comp
   use fun t A hw ↦ ?_, (V · · |>.elim fun | φ, rfl, e => ((by simpa using h (e.trans (hu φ)).symm)
     ▸ .symm (W.map_comp_apply .. ▸ by congr with _ <;> simp)))
   obtain ⟨_, D, G⟩ :=
     (by simpa only [← naturality_apply] using A.tangent_mem_range_of_jet hT (c _ v) :) hw h
-  use (D ∘ₗ ((1 - t • (1 - S.1)) * S.symm.1) ∘ₗ D.symm).toMatrix', by
+  use (D ∘ₗ ((1 - t • (1 - S.toLinearMap)) * S.symm.toLinearMap) ∘ₗ D.symm).toMatrix', by
     simp [S.det_coe_symm]; grind [one_smul, sub_sub_cancel], fun v _ _ ↦ by
     rintro ⟨φ, ⟨⟩⟩ a b; simp [G φ _ b, G _ _ (hu φ ▸ a), ↓map_neg] ∘ V v
 

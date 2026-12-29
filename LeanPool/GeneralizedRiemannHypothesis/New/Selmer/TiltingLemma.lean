@@ -29,7 +29,7 @@ variable {E n O B} [Field E] [UnramCMField E] [Fintype n] [CommRing O] [CommRing
 
 /-- The linear map sending z: Gal(Ω/E) → B^n to the pair z(g), z(g^{−c}) (`idOrConjInv`). -/
 noncomputable def evalConjPair (g : Gal(Ω/E)) :=
-  (LinearEquiv.curry O B _ n).symm.1 ∘ₗ .funLeft O _ (idOrConjInv · g)
+  (LinearEquiv.curry O B _ n).symm.toLinearMap ∘ₗ .funLeft O _ (idOrConjInv · g)
 
 lemma mem_selmerZ1_of_mem_selmerModule {x A P Q K c} (h : x ∈ selmerModule ρ S L B) (l : K ⊆ L) (k :
   S ⊆ P ∪ Q := by simp [unionWithConj])
@@ -70,15 +70,18 @@ include hp
 omit [ThePrime ℓ] in
 lemma IsPencil.char_tame_gen {v} (hv : v ∈ J) w (hw : w ∈ J) : (x w).1.h (x v).1.γ =
   ite (w = v) (.ofAdd 1)
-  1 := by grind [IsPencil, IsAnticyclotomicAt, (hp.3 w hw).eq_one_of_mem_inertiaAbove, inertiaAbove]
+  1 := by grind [IsPencil, IsAnticyclotomicAt, (hp.anticyclotomic w hw).eq_one_of_mem_inertiaAbove,
+      inertiaAbove]
 
 /-- The character χ = ∏_w y_w^{h_w} takes the value y_v at the tame generator γ_v and at
 γ_v^{−c}; for v ≠ P₀ it takes the value y_{P₀} at the Frobenius φ_v and at φ_v^{−c}, P₀ the
 helper prime. -/
 lemma IsPencil.pointChar_idOrConjInv {R} [CommRing R] {y : J → R} hy (v :
   J) b : let χ := pointChar (x ·.1 |>.1.h) y hy
-  χ (idOrConjInv b (x v).1.γ) = y v ∧ (v ≠ P₀ → χ (idOrConjInv b (x v).1.φ) = y ⟨_, hp.2⟩) := by
-  simp_all [(hp.3 ..).apply_idOrConjInv, hp.char_tame_gen, hp.4, Subtype.coe_eq_iff, hp.2,
+  χ (idOrConjInv b (x v).1.γ) = y v ∧ (v ≠ P₀ → χ (idOrConjInv b (x v).1.φ) =
+      y ⟨_, hp.helper_mem⟩) := by
+  simp_all [(hp.anticyclotomic ..).apply_idOrConjInv, hp.char_tame_gen, hp.char_frob,
+      Subtype.coe_eq_iff, hp.helper_mem,
     apply_ite, ZMod.val_one_eq_one_mod, ← pow_eq_pow_mod]
 
 attribute [local simp] Finsupp.mapRange_sub' Units.smul_def funext_iff mapRel sub_smul twistRep in
@@ -107,7 +110,8 @@ lemma IsPencil.length_le_of_drop_ties i (hu : ∀ g ∈ inertiaAbove S₀ᶜ, re
   let R := twistRep (quotientMap _ e (by simp)) (pointChar (x ·.1 |>.1.h) _ (hy (by lia)))
     (reduceModPow ℓ M ρ)
   lift v to J using hI o
-  obtain ⟨⟨_, q, p⟩⟩ := hp.3 _ v.2, hp.1 _ v.2, @Algebra.smul_def O' B
+  obtain ⟨⟨_, q, p⟩⟩ := hp.anticyclotomic _ v.property, hp.auxiliary _ v.property,
+      @Algebra.smul_def O' B
   have hc g h : c (g * h) =
     c g + R g • c h := by simp +zetaDelta [mem_selmerModule_iff.1 H, twistAtPoint, reduceModPow, *]
   have C {w A} hA hw (l : w ∉ placesDividing E ℓ) := let := (hu · ⟨w, hw, A, hA, ·⟩)
@@ -138,7 +142,8 @@ lemma IsPencil.length_le_of_drop_ties i (hu : ∀ g ∈ inertiaAbove S₀ᶜ, re
           Equiv.coe_addLeft, Function.comp_apply, MulAction.toPerm_apply, smul_zero,
           Units.smul_def, coe_toHomUnits, coe_comp, MonoidHom.prod_apply, pointChar_apply,
           Finset.univ_eq_attach, one_pow, Finset.prod_const_one, MonoidHom.coe_ofClass,
-          SetLike.coe_mem, ne_eq, not_false_eq_true, hp.6, RingHom.mapMatrix_apply, map_zero,
+          SetLike.coe_mem, ne_eq, not_false_eq_true, hp.frob_trivial, RingHom.mapMatrix_apply,
+          map_zero,
           Matrix.map_one, smulMonoidHom_apply, MulHom.toFun_eq_coe, smulMulHom_apply, one_smul,
           hp.pointChar_idOrConjInv, mem_compl_iff, SetLike.mem_coe, and_self,
           idOrConjInv_mem_inertiaAbove p, funext_iff, Pi.add_apply, ← l, relEval, mapRel,
@@ -165,7 +170,7 @@ lemma IsPencil.length_le_of_drop_ties i (hu : ∀ g ∈ inertiaAbove S₀ᶜ, re
           Function.comp_apply, MulAction.toPerm_apply, smul_zero, add_zero, Units.smul_def,
           coe_toHomUnits, coe_comp, MonoidHom.prod_apply, ne_eq, not_false_eq_true,
           hp.pointChar_idOrConjInv, ↓reduceIte, map_sub, add_sub_cancel, MonoidHom.coe_ofClass,
-          SetLike.coe_mem, hp.6, RingHom.mapMatrix_apply, smulMonoidHom_apply,
+          SetLike.coe_mem, hp.frob_trivial, RingHom.mapMatrix_apply, smulMonoidHom_apply,
           MulHom.toFun_eq_coe, smulMulHom_apply, smul_assoc, one_smul, map_mul, mem_compl_iff,
           SetLike.mem_coe, and_self, idOrConjInv_mem_inertiaAbove p, funext_iff, Pi.add_apply,
           Pi.smul_apply, smul_eq_mul, ← l, relEval, mapRel, Finsupp.mapRange_sub',
@@ -193,14 +198,15 @@ private lemma IsPencil.coboundary_mem_ties
     simp [unramified g hg]
   · refine (iInf_union.ge : _ ≤ obeying ..) ⟨base, mem_obeying.2 ?_⟩
     rintro _ ⟨⟨⟨w, hw⟩, sign⟩, rfl⟩
-    have place := pencil.3 w hw
-    have aux := pencil.1 w hw
+    have place := pencil.anticyclotomic w hw
+    have aux := pencil.auxiliary w hw
     have outside : w ∈ (S : Set (FinPlace E))ᶜ ∧ star w ∈ (S : Set (FinPlace E))ᶜ :=
       ⟨fun hw ↦ aux.1 (hS hw), fun hw ↦ aux.2.2.2 (hS hw)⟩
-    have inert := unramified _ (idOrConjInv_mem_inertiaAbove place.3 place.6.1 outside sign)
+    have inert := unramified _ (idOrConjInv_mem_inertiaAbove place.isPlaceOver place.tame_gen.1
+        outside sign)
     by_cases slope : (x w).2 i = 0
     · simp [slope, inert]
-    · have frob := fixed _ (hV ▸ pencil.6 w hw i slope sign)
+    · have frob := fixed _ (hV ▸ pencil.frob_trivial w hw i slope sign)
       simp [inert, frob]
 
 omit hp pencilPrime in
@@ -210,15 +216,15 @@ private lemma IsPencil.length_localCocycles_le
     (r₂ : ∀ g ∈ inertiaAbove (S : Set (FinPlace E))ᶜ, ρ g = 1) {v : FinPlace E}
     (hv : v ∈ (S ∪ (J ∪ J.image star)) \ S) :
     (⨅ A : {A // IsPlaceOver A v},
-      length O (localCocycles ρ (L ∪ tieRelations J x i) A.1 (QuotSpan a))) ≤
+      length O (localCocycles ρ (L ∪ tieRelations J x i) A.val (QuotSpan a))) ≤
       length O (n → QuotSpan a) := by
   obtain ⟨w, hw, e⟩ : ∃ w ∈ J, v = w ∨ v = star w := by clear * - hv; grind
-  have place := pencil.3 w hw
-  choose b A o H using exists_conj_side_detects (nsmul_quot_eq_zero ha) _ place.6.2.2
-    place.5 (r₂ · ∘ .imp (by clear * - hv; grind)) e
+  have place := pencil.anticyclotomic w hw
+  choose b A o H using exists_conj_side_detects (nsmul_quot_eq_zero ha) _ place.tame_gen.2.2
+    place.notMem (r₂ · ∘ .imp (by clear * - hv; grind)) e
   grw [iInf_le _ ⟨A, o⟩, localCocycles, ← relLength_ker, ← length_top, ← relLength_bot]
   exact relLength_le_of_inj (.proj _) (by simp) fun c d (h : c _ = 0) ↦ funext ((H c d (by
-    simpa [h] using mem_obeying.1 d.1 _ (.inr (.inr ⟨(⟨w, hw⟩, b), rfl⟩)))).2 _ place.4 h)
+    simpa [h] using mem_obeying.1 d.1 _ (.inr (.inr ⟨(⟨w, hw⟩, b), rfl⟩)))).2 _ place.isFrob h)
 
 /-- Mirrors. Let ρ be balanced up to β, a ∣ ℓ^M, X the Selmer module mod a (relations L, ties at J,
 zero at γ), some member having a unit entry. If at each admissible new prime P the values of X at
@@ -260,7 +266,7 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
   choose A hA using fun v : FinPlace E ↦ @ENat.exists_eq_iInf {A // IsPlaceOver A v} ⟨_,
     v.isPlaceOver_placeOver⟩ (length O <| localCocycles ρ (L ∪ tieRelations J x i) · (QuotSpan a))
   let := ZMod.algebra' X _ (ringChar.dvd ((nsmul_one _).symm.trans (hm 1)))
-  have o : U.IsOpen := .inter (r₁ {1}) isOpen_ker_cycCharMod.1
+  have o : U.IsOpen := .inter (r₁ {1}) isOpen_ker_cycCharMod.out
   choose _ _ _ _ _ σ _ π T' _ _ lc h₁ d R using selmerZ1.exists_split_primes_relations (M :=
     X) (S := unionWithConj S J) (fun g h ↦ by ext; simp [X,
     r₂ g (h.imp (by grind))]) (A · |>.2) (fun _ ↦ localCocycles ..) (fun v k _ ⟨b, e⟩ ↦ ⟨_,
@@ -270,12 +276,12 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
     s₁.smul_left_cancel.1 ∘ by simp [X, *, sub_smul]⟩ c (k true · |>.2) d)
   grw [card_le_torsion_of_isotropic r₄ (.comp (Units.coeHom _) (cycCharIn O Ω ℓ)) conjGal_conjGal
     (H ⊓ H.comap conjGal) U γ (·.1 <|
-    π ·) (fun w v h ↦ by ext i : 2; simpa [R _ w.2, R _ v.2] using h _ (σ.isFrob
+    π ·) (fun w v h ↦ by ext i : 2; simpa [R _ w.property, R _ v.property] using h _ (σ.isFrob
     i).2) (v' · ·.1) (by simp +contextual [H]) (fun g ↦ by simpa [idOrConjInv, mul_assoc,
     commutatorElement_def] using (And.intro (inv_mem (k true g)) (k false (conjGal (γ * g))))) s₁
     hs' (by simpa [*] using mem_obeying.1 hy.1 _ (.inr (.inr rfl))) u Y hu (fun w g ↦ by
     simpa [by simpa using map_cycChar_smul (σ := g) (Ω := Ω) (.id _) _ hm]
-      using! (R _ w.2).2.1 g) (fun w h ⟨⟨z, h₂⟩, _, h₃⟩ t ↦ ?_) hα, ← card_fin (_ + _),
+      using! (R _ w.property).2.1 g) (fun w h ⟨⟨z, h₂⟩, _, h₃⟩ t ↦ ?_) hα, ← card_fin (_ + _),
     ← card_fun, ← Finset.prod_coe_sort, ← card_pi] at h₁
   · simp only [← Nat.card_prod] at h₁
     have := length_le_of_card_dvd_or_le ℓ (R :=
@@ -325,7 +331,7 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
       @eq_comm _ P, (ne_of_mem_of_not_mem · n₂), isSplit_of_q_prime, hp.char_tame_gen,
       star_eq_iff_star_eq, fun v h ↦ ((hl _ le_sup_left).eq_one_of_mem_decompGroup · (p₃ v h).3
       (p₃ v h).4.1)]) hy).elim fun x' ⟨hx, e'⟩ ↦ f.mp ?_
-    choose k e using l.exists_apply_eq_nsmul a (by simpa [P.2.pow_mem_iff_mem] using!
+    choose k e using l.exists_apply_eq_nsmul a (by simpa [P.isPrime.pow_mem_iff_mem] using!
       m ∘ .inr) j (fun g ↦ (x' (conjGal g)⁻¹, _)) ((hx.2.comp_continuous (by fun_prop)).prodMk hx.2)
       (by simp +contextual [mem_selmerModule_iff.1 hx, add_comm, by simpa [idOrConjInv] using
       (r₂ _ <| idOrConjInv_mem_inertiaAbove (τ := ·) a · (by simp [*]) ·)])
@@ -335,7 +341,7 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
           EmbeddingLike.apply_eq_iff_eq,
       @funext_iff Bool, LinearMap.funLeft_apply, Bool.forall_bool, Bool.false_eq_true,
       ↓reduceIte, cocycle_apply_inv Y, one_classical, I, v'] at e e'
-    simpa [← e, e', add_neg_eq_zero] using (R _ w.2).2.2 ![P, star P] ![c.place,
+    simpa [← e, e', add_neg_eq_zero] using (R _ w.property).2.2 ![P, star P] ![c.place,
       conjPlace c.place] ![c.φ, _] ![δ, (conjGal δ)⁻¹] (by simp [(isSplit_of_q_prime n).symm])
       (by simpa [*, -h₁, a.conjPlace_star, F.conjPlace_conjGal]) _
       (mem_selmerZ1_of_mem_selmerModule (Submodule.smul_mem _ t (nsmul_mem hx k)) le_sup_left)

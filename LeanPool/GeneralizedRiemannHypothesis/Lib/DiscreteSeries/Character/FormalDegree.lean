@@ -39,15 +39,16 @@ variable {n} [Fintype n] {ε} (l : @HCParam n ε)
 
 /-- P is D times a formal series with coefficient 1 at x^a, each of whose exponents occurs in
 the alternant `Orbital.alternant` of some μ in a + `HCParam.rootCone` l. -/
-def Orbital.IsConeSeriesMultiple a (D P : ℂ[_]) := ∃ t : _ → ℂ, (∀ γ, P.1 γ = D.1.sum fun β c ↦
-  c * t (-β + γ)) ∧ t a = 1 ∧ ∀ γ, t γ ≠ 0 → ∃ μ, (alternant ε μ).1 γ ≠ 0 ∧ μ - a ∈ l.rootCone
+def Orbital.IsConeSeriesMultiple a (D P : ℂ[_]) := ∃ t : _ → ℂ,
+    (∀ γ, P.coeff γ = D.coeff.sum fun β c ↦
+  c * t (-β + γ)) ∧ t a = 1 ∧ ∀ γ, t γ ≠ 0 → ∃ μ, (alternant ε μ).coeff γ ≠ 0 ∧ μ - a ∈ l.rootCone
 
 private lemma Orbital.integrable_weightedOrbital [Nonempty n] (hg :
     l.HasLargeGap (10 * card n ^ 5)) {d : C(maxCompactU ε, ℂ)}
     (hd : ∀ (y : maxCompactU ε) (x : n → Circle),
       d (y * diagTorusK x * y⁻¹) = torusEval x ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1))) :
     let ψ := (mk fun p : USign ε × maxCompactU ε ↦
-      l.dsCoeffSmooth.1 (p.1⁻¹ * p.2 * p.1)).curry
+      l.dsCoeffSmooth.val (p.1⁻¹ * p.2 * p.1)).curry
     Integrable (d * ψ ·) := by
   intro ψ
   let N := 4 * card n ^ 2 + 1
@@ -59,18 +60,22 @@ private lemma Orbital.integrable_weightedOrbital [Nonempty n] (hg :
       (by omega) 1).1 (2 ^ (#(oppositePairs ε) * N * 2))) (by fun_prop) (.of_forall fun x ↦
     (norm_le_of_nonempty _).2 fun k ↦ by
     let u := (b k)⁻¹ * x; let g := u⁻¹ * diagTorus ε (v k) * u
-    let φ := (MulSemiringAction.toAlgHom ℂ (Matrix n n ℂ) (toConjAct u.1⁻¹)).comp (diagonalAlgHom ℂ)
-    have p s : ‖φ (∏ i ∈ s, ((v k · : n → ℂ) - (v k i).1 • 1))‖ ≤ (‖g.1.1‖ + ‖g.1.1‖) ^ #s := by
+    let φ := (MulSemiringAction.toAlgHom ℂ (Matrix n n ℂ) (toConjAct u.val⁻¹)).comp
+    (diagonalAlgHom ℂ)
+    have p s : ‖φ (∏ i ∈ s, ((v k · : n → ℂ) - (v k i).val • 1))‖ ≤
+    (‖g.val.val‖ + ‖g.val.val‖) ^ #s := by
       induction s using cons_induction <;> simp [*, show φ _ = g by rfl, pow_succ',
         norm_mul_le_of_le, norm_sub_le_of_le, U.one_le_norm]
-    erw [← bv k, norm_mul, hd]; simp only [map_pow, torusEval_rootProd_noncompact hg.neg.1,
+    erw [← bv k, norm_mul, hd]; simp only [map_pow, torusEval_rootProd_noncompact hg.neg.injective,
       Pi.neg_apply, neg_lt_neg_iff, prod_ite, prod_const_one, not_lt, prod_const, one_mul,
       norm_pow, Complex.norm_mul, norm_neg, NormOneClass.norm_one, one_pow, dsCoeffSmooth_coe,
       Subgroup.coe_mul, InvMemClass.coe_inv, Units.val_mul, coe_units_inv,
       ContinuousMap.curry_apply, coe_mk, pow_mul, MonoidHom.id_apply, mul_one, ge_iff_le, ψ]
-    grw [show _ * _ = g.1.1 by simp [g, u, mul_assoc], norm_dsCoeff_le_pow hg (c := #(oppositePairs
+    grw [show _ * _ = g.val.val by
+    simp [g, u, mul_assoc], norm_dsCoeff_le_pow hg (c := #(oppositePairs
       ε) * N), (le_div_iff₀' (by simp)).2 (?_ : ‖principalMinor (φ _) (ε · = 1)‖ ≥
-      (‖u.1.1‖ / 2) ^ 2 * ‖_‖), norm_principalMinor_le_pow, Fintype.card_subtype, p {i | ε i ≠ 1}]
+      (‖u.val.val‖ / 2) ^ 2 * ‖_‖), norm_principalMinor_le_pow, Fintype.card_subtype,
+      p {i | ε i ≠ 1}]
     · simp [div_pow, field, oppositePairs, u, norm_mem_unitary_mul, Unitary.mem_iff, star,
         ← maxCompactU.coe_inv, conjTranspose_nonsing_inv]
       simp only [N, mul_add, mul_one, pow_add]
@@ -108,21 +113,23 @@ V_cDΘ is a W_K-antisymmetric Laurent polynomial with coefficients D convolved w
 lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
   l.HasLargeGap (10 * card n ^ 5)) : let δ := l.lowerCount Eq
   let Vc := l.rootProd Eq; let N := 4 * card n ^ 2 + 1; let D := (-l).rootProd Ne ^ N
-      ∃ P, IsWeylAntisymm ε P.1 ∧ (∀ x, torusEval x P =
+      ∃ P, IsWeylAntisymm ε P.coeff ∧ (∀ x, torusEval x P =
         torusEval x (Vc * D) * (l.formalDegree * ∫ g, l.dsCoeff (g⁻¹ * diagTorus ε x * g :))) ∧
         IsConeSeriesMultiple l (l.lowestKType + δ) D P := by
   intro δ Vc N D; let c (y : maxCompactU ε) := mk (y * diagTorusK · * y⁻¹); let W :=
     {w : Perm n // ε ∘ w = ε}
-  let ψ := (mk fun p : _ × maxCompactU ε ↦ l.dsCoeffSmooth.1 (p.1⁻¹ * p.2 * p.1)).curry
-  choose s ν hν hs using exists_sign_isKDominant hg.1; choose b v bv using
+  let ψ := (mk fun p : _ × maxCompactU ε ↦ l.dsCoeffSmooth.val (p.1⁻¹ * p.2 * p.1)).curry
+  choose s ν hν hs using exists_sign_isKDominant hg.injective; choose b v bv using
     exists_conj_diagTorusK (ε := ε)
-  have ac {μ} h γ := alternant_coeff_of_isKDominant hg.1 h (hν γ) ▸ hs γ
-    (alternant ε (μ + δ)).1 isWeylAntisymm_alternant
+  have ac {μ} h γ := alternant_coeff_of_isKDominant hg.injective h (hν γ) ▸ hs γ
+    (alternant ε (μ + δ)).coeff isWeylAntisymm_alternant
   have z {μ} h :=
-    alternant_coeff_of_isKDominant hg.1 h h ▸ (ac h (μ + δ)).symm; simp only [mul_ite, mul_one,
+    alternant_coeff_of_isKDominant hg.injective h h ▸ (ac h (μ + δ)).symm; simp only [mul_ite,
+        mul_one,
       mul_zero, ↓reduceIte, ite_eq_iff, cast_eq_one, zero_ne_one, and_false, or_false] at z
   let X γ := (s γ : ℂ) • (toHCParam ε (ν γ)).kTypeChar; have : Nonempty W := ⟨1, rfl⟩
-  choose Y he hA using fun γ ↦ ((weyl_character_kTypeChar hg.1 (hν γ)).elim fun ⟨P, h⟩ k ↦ ⟨s γ * P,
+  choose Y he hA using fun γ ↦ ((weyl_character_kTypeChar hg.injective (hν γ)).elim fun ⟨P, h⟩ k ↦
+      ⟨s γ * P,
     (fun y x ↦ by
       simp only [coe_mk, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, map_mul,
         map_intCast, ← h, _root_.mul_eq_mul_left_iff, cast_eq_zero, X, c]
@@ -133,8 +140,8 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
     (by simp [← k, h, field])⟩ : ∃ P, (∀ y x, X γ (c y x) = torusEval x P) ∧ alternant ε γ = Vc * P)
   let e (i : Subtype (IsKDominant ε (-l))) := X (i + δ)
   let Φ p := (coeff p).lift _ ℂ _ X; let L := toLp (E := ℂ) 2 (haarK ε) ℂ
-  have hX p x : torusEval x (Vc * p.1.lift _ ℂ _ Y) = ∑ w : W,
-    w.1.sign * torusEval (x ∘ w.1) p := by
+  have hX p x : torusEval x (Vc * p.coeff.lift _ ℂ _ Y) = ∑ w : W,
+    w.val.sign * torusEval (x ∘ w.val) p := by
     simp only [Finsupp.lift_apply, Finsupp.sum, mul_sum, Algebra.mul_smul_comm, ← hA, map_sum,
       map_smul, torusEval_alternant, det_apply', Matrix.of_apply, Fintype.prod_ite_zero,
       mul_ite, mul_zero, ← sum_filter, smul_eq_mul]
@@ -144,12 +151,12 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
   have key p q (H : ∀ x, _) y x : Φ p (c y x) = torusEval x q := .trans (by simp [Φ, *])
     congr(torusEval x $(mul_left_cancel₀ (by simpa [*, ·] using ac (hν 0) (ν 0 + δ))
     (eq_of_torusEval_eq fun x ↦ (hX p x).trans (H x))))
-  have av p := key (Vc * p) (∑ w : W, ⟨p.1.equivMapDomain (w.1.arrowCongr 1)⟩) (by simp [Vc,
-    weyl_denominator hg.1, ← torusEval_comp_perm, (torusEval_comp_eq_mul_iff _).2
-    (isWeylAntisymm_alternant _ (_ : W).2), ← mul_assoc, ← cast_mul])
+  have av p := key (Vc * p) (∑ w : W, ⟨p.coeff.equivMapDomain (w.val.arrowCongr 1)⟩) (by simp [Vc,
+    weyl_denominator hg.injective, ← torusEval_comp_perm, (torusEval_comp_eq_mul_iff _).2
+    (isWeylAntisymm_alternant _ (_ : W).property), ← mul_assoc, ← cast_mul])
   have pair {d D} (hd : ∀ y x, d (c y x) = torusEval x D) γ ψ : ⟪L (X γ), L (d * ψ)⟫_ℂ =
-      D.1.sum fun β a ↦ a * ⟪L (X (-β + γ)), L ψ⟫_ℂ := by
-    let S : ℂ[n → ℤ] := D.1.sum fun β a ↦ .single (-β) (star a)
+      D.coeff.sum fun β a ↦ a * ⟪L (X (-β + γ)), L ψ⟫_ℂ := by
+    let S : ℂ[n → ℤ] := D.coeff.sum fun β a ↦ .single (-β) (star a)
     have hS x : torusEval x S =
       star (torusEval x D) := by simp [S, torusEval, ← Circle.coe_inv_eq_conj]
     trans ⟪L (Φ (S * .single γ 1)), L ψ⟫_ℂ
@@ -158,25 +165,26 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
       erw [← bv k, key _ (S * Y γ) fun x ↦ ?_, hd, he]
       · simp [*, field]
       · simp [mul_left_comm Vc, by simpa using hX (.single γ 1), hS,
-          apply_comp_perm_of_conj_invariant _ (_ : W).2 hd]
+          apply_comp_perm_of_conj_invariant _ (_ : W).property hd]
         ac_rfl
     · simp [Φ, S, sum_mul, sum_inner, -Finsupp.lift_apply]
       simp [-Finsupp.sum]
-  have xe γ μ : ⟪L (X γ), L (X μ)⟫_ℂ = (alternant ε μ).1 γ := by
-    simpa [hA μ, ↓mul_comm Vc, X, L, Vc, weyl_denominator hg.1, coeff_mul_apply_left, δ,
+  have xe γ μ : ⟪L (X γ), L (X μ)⟫_ℂ = (alternant ε μ).coeff γ := by
+    simpa [hA μ, ↓mul_comm Vc, X, L, Vc, weyl_denominator hg.injective, coeff_mul_apply_left, δ,
       zero_add δ ▸ ac (by tauto), ← @integral_conj_kTypeChar _ _ ε] using pair (he μ) γ 1
   have o : Orthonormal ℂ (L ∘ e) := by simp +contextual [orthonormal_iff_ite, e, xe, ac, z]
   have hd y x : _ = torusEval x D := (av ((card W : ℂ)⁻¹ • D) y x).trans (by
     simp [D, ↓map_sum, ↓← torusEval_comp_perm,
-      torusEval_rootProd_noncompact_comp hg.neg.1 (_ : W).2]); generalize Φ _ = d at hd
+      torusEval_rootProd_noncompact_comp hg.neg.injective (_ : W).property]); generalize Φ _ =
+      d at hd
   have hI : Integrable (d * ψ ·) := integrable_weightedOrbital l hg hd
   let h := l.formalDegree • ∫ g, d * ψ g
   have hh y x : h (c y x) = h (c 1 x) := by
-    simp [h, *, ← integral_mul_left_eq_self (ψ · (c y x)) y.1]
+    simp [h, *, ← integral_mul_left_eq_self (ψ · (c y x)) y.val]
     simp [c, ψ, mul_assoc]
   choose hm m hm' _ _ using (by simpa using exists_kType_multiplicity <| hν ·); let t γ : ℂ :=
     s γ * m γ
-  have ha γ : ⟪L (X γ), L h⟫_ℂ = D.1.sum fun β c ↦ c * t (-β + γ) := by
+  have ha γ : ⟪L (X γ), L h⟫_ℂ = D.coeff.sum fun β c ↦ c * t (-β + γ) := by
     have swap : ⟪L (X γ), L (∫ g, d * ψ g)⟫_ℂ = ∫ g, ⟪L (X γ), L (d * ψ g)⟫_ℂ :=
       ((innerSL ℂ (L (X γ)) ∘L L).integral_comp_comm hI).symm
     change ⟪L (X γ), L (l.formalDegree • ∫ g, d * ψ g)⟫_ℂ = _
@@ -223,8 +231,8 @@ variable {n : Type} [Fintype n] {ε : n → _} {l : HCParam ε} {h : ℕ}
 /-- For l = 2λ and J = diag ε, the Haar integral of m_{−(λ−ρ)}(k*Jk) / m_{−(λ+ρ)}(k*Ak) over the
 k in U(n) outside the set `openOrbit` ε l; m is `weightMinors`. -/
 noncomputable def Orbital.offOrbitIntegral (l : HCParam ε) A := ∫ k in {k :
-  USign 1 | k.1.1 ∈ openOrbit ε l}ᶜ, weightMinors (-l.compactForm.lowestKType)
-  (k.1.1ᴴ * signMatrix ε * k) / weightMinors (-paramAddRho l) (k.1.1ᴴ * A * k)
+  USign 1 | k.val.val ∈ openOrbit ε l}ᶜ, weightMinors (-l.compactForm.lowestKType)
+  (k.val.valᴴ * signMatrix ε * k) / weightMinors (-paramAddRho l) (k.val.valᴴ * A * k)
 
 /-- For λ of gap h some σ, |σ| = 1, has σ∫_G ψ_λ(g⁻¹xg)dg = cχ(x) − `Orbital.offOrbitIntegral`(Jx)
 for all torus points x with Jx accretive; J = diag ε, χ = `HCParam.kTypeChar` of λ−ρ for U(n), c =
@@ -237,11 +245,13 @@ lemma Orbital.orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) : ∃ σ, �
   ⟨weightMinors (-l.compactForm.lowestKType - l.lowestKType)
     (signMatrix ε), by simp [signMatrix], by
   intro x A hA
-  have ⟨i, O⟩ := integral_haar_eq_integral_openOrbit hg.1 ε (F := fun y ↦ weightMinors
+  have ⟨i, O⟩ := integral_haar_eq_integral_openOrbit hg.injective ε (F := fun y ↦ weightMinors
     (-l.compactForm.lowestKType) (yᴴ * signMatrix ε * y) / weightMinors (-paramAddRho l) (yᴴ
-    * A * y)) (fun y b hb ↦ by simp [← mul_assoc _ y.1, mul_assoc bᴴ, hb.2, hb.diag_ne_zero hg.1,
-    lowestKType, twoRho, *, IsKDominant.weightMinors_oppBorel_mul (ε := 1) hg.1,
-    IsKDominant.weightMinors_mul_borel (ε := 1) hg.1, hg.isKDominant_neg_paramAddRho, diagChar,
+    * A * y)) (fun y b hb ↦ by
+    simp [← mul_assoc _ y.val, mul_assoc bᴴ, hb.2, hb.diag_ne_zero hg.injective,
+    lowestKType, twoRho, *, IsKDominant.weightMinors_oppBorel_mul (ε := 1) hg.injective,
+    IsKDominant.weightMinors_mul_borel (ε := 1) hg.injective, hg.isKDominant_neg_paramAddRho,
+    diagChar,
     field,
     show IsBorelMatrix (-l) bᴴ by simp_all [IsBorelMatrix, BlockTriangular], ↓← conj_mul']) ?_
   focus
@@ -265,12 +275,13 @@ lemma Orbital.orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) : ∃ σ, �
     focus
       congr with k
   focus
-    simp [↓mem_U.1 (g * k).2, U.inv_mat, ↓A, mul_assoc, signMatrix, field, mul_conj']
+    simp [↓mem_U.1 (g * k).property, U.inv_mat, ↓A, mul_assoc, signMatrix, field, mul_conj']
   focus
     simpa [mul_assoc, U.inv_mat, A] using hA.conjTranspose_mul_mul (k := g)
   focus
     have H a h :=
-      (isHolOfWeight_weightMinors hg.1 a⁻¹ (fun _ ↦ K) h).integral_mul_conj_weightMinors hg.1
+      (isHolOfWeight_weightMinors hg.injective a⁻¹ (fun _ ↦ K) h).integral_mul_conj_weightMinors
+          hg.injective
   focus
     simp_all [-ofReal_pow, integral_complex_ofReal, offOrbitIntegral, weightMinors_unitary_inv,
       kTypeNormSq, mul_assoc,
@@ -288,18 +299,20 @@ then P has no exponent γ with ⟨o,γ⟩ ≤ k. -/
 lemma Orbital.coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q} (hP : ∀ x,
     let A := signMatrix ε * diagTorus ε x; A.IsAccretive → torusEval x P =
       torusEval x Q * offOrbitIntegral l A) {o} (ho : ∀ i j, l j < l i → o i
-  < o j) γ (hk : ∀ β, Q.1 β ≠ 0 → o ⬝ᵥ γ < o ⬝ᵥ paramAddRho l + o ⬝ᵥ β + h) : P.1 γ = 0 := by
-  by_contra; have ⟨β, m, H⟩ := P.1.support.exists_min_image (o ⬝ᵥ ·) ⟨γ, by simpa⟩
-  let S e (R : ℂ[_]) m z t := ∑ γ ∈ R.1.support, R.1 γ * weightMinors γ (signMatrix ε) *
+  < o j) γ (hk : ∀ β, Q.coeff β ≠ 0 → o ⬝ᵥ γ < o ⬝ᵥ paramAddRho l + o ⬝ᵥ β + h) : P.coeff γ =
+  0 := by
+  by_contra; have ⟨β, m, H⟩ := P.coeff.support.exists_min_image (o ⬝ᵥ ·) ⟨γ, by simpa⟩
+  let S e (R : ℂ[_]) m z t := ∑ γ ∈ R.coeff.support, R.coeff γ * weightMinors γ (signMatrix ε) *
     t ^ (o ⬝ᵥ γ - (o ⬝ᵥ β - m)) * z ^ (e ⬝ᵥ γ); have z : 0 < circleMap 0 1 0 := by simp [circleMap]
   refine absurd (_root_.linearIndependent_iff'.1 ((linearIndependent_monoidHom (Multiplicative
     _) ℂ).comp (fun γ ↦ ⟨⟨fun e ↦ 2⁻¹ ^ (e.toAdd ⬝ᵥ γ), by simp⟩, by simp⟩) fun a b h ↦
     funext fun i ↦ by simpa using congr(‖$h (.ofAdd (Pi.single i 1))‖)) _ _ (funext fun e : n → ℤ ↦
     (Finset.sum_apply ..).trans (?_ : S e P 0 _ 0 = 0)) β m) (by simp_all [signMatrix])
   have ⟨C, _⟩ := Finite.exists_le (2 * |e ·|); let L := o ⬝ᵥ paramAddRho l + h
-  have ⟨r, _, hr⟩ := ((isOpen_openOrbit_and_lintegral_le hg.1 ε
+  have ⟨r, _, hr⟩ := ((isOpen_openOrbit_and_lintegral_le hg.injective ε
     1).1.isClosed_compl.isCompact.eventually_forall_of_forall_eventually (P := fun r k ↦ ∃ i j, ε
-    i ≠ ε j ∧ r * ‖weightMinors (-l.compactForm.lowestKType) (k.1.1ᴴ * signMatrix ε * k)‖ < ‖k.1 i
+    i ≠ ε j ∧ r * ‖weightMinors (-l.compactForm.lowestKType) (k.val.valᴴ * signMatrix ε * k)‖ <
+    ‖k.val i
     j ^ 2‖ ^ h / 2 ^ (C * h - e ⬝ᵥ paramAddRho l)) fun k ↦ Not.imp_symm fun y ↦ by
     have c := mem_blockDiagAlg_iff_commute.1 (mem_blockDiagAlg (x := k).2 fun i j p ↦ y.imp_symm
       fun _ ↦ (ContinuousAt.eventually_lt
@@ -308,7 +321,7 @@ lemma Orbital.coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q} (hP : ∀ x,
         simp only [zero_mul, norm_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
           zpow_sub₀, _root_.zpow_mul, zpow_natCast]
         positivity)).mono fun _ h ↦ ⟨i, j, p, h⟩)
-    exact ⟨⟨k, by simp [U, c.right_comm, by simpa [U] using k.2]⟩,
+    exact ⟨⟨k, by simp [U, c.right_comm, by simpa [U] using k.property]⟩,
       1, by simp [IsBorelMatrix]⟩).exists_gt (a := 0)
   focus
     refine norm_le_zero_iff.1 (((isClosed_le ?_ ?_ :
@@ -347,7 +360,7 @@ lemma Orbital.coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q} (hP : ∀ x,
           nsmul_eq_mul, Pi.add_apply, Pi.mul_apply, Pi.natCast_apply, neg_add_rev,
           le_add_neg_iff_add_le]; intro a c k; grind
         [Int.mul_le_mul_of_nonneg_left (ho _ _ k) s.cast_nonneg])
-        (by simp; grind [paramAddRho, by exact_mod_cast hg.3 i j p])
+        (by simp; grind [paramAddRho, by exact_mod_cast hg.gap i j p])
       simp [L, mul_pow, div_pow, field, dotProduct] at *
       grind
   · specialize hP fun i ↦ ⟨ε i * circleMap 0 1 z ^ (s • o + e) i, by simp [Submonoid.unitSphere]⟩
@@ -371,8 +384,9 @@ private lemma Orbital.rootProd_noncompact_neg {n : Type} [Fintype n] {ε : n →
     {l : HCParam ε} {h : ℕ} (hg : l.HasGap h) :
     (-l).rootProd Ne = ((-1 : ℂ) ^ #(oppositePairs ε)) • l.rootProd Ne :=
   eq_of_torusEval_eq fun x ↦ by
-    simp only [hg.neg.1, torusEval_rootProd_noncompact, Pi.neg_apply, neg_lt_neg_iff, map_smul,
-      hg.1, smul_eq_mul, ← mul_assoc, ← prod_neg, _root_.mul_eq_mul_right_iff]
+    simp only [hg.neg.injective, torusEval_rootProd_noncompact, Pi.neg_apply, neg_lt_neg_iff,
+        map_smul,
+      hg.injective, smul_eq_mul, ← mul_assoc, ← prod_neg, _root_.mul_eq_mul_right_iff]
     left
     congr! 1
     grind [HasGap, oppositePairs]
@@ -383,7 +397,7 @@ private lemma Orbital.coneSeriesMultiple_leading {n : Type} [Fintype n] {ε : n 
       b j < b i) (hP : IsConeSeriesMultiple l a ((-l).rootProd Ne ^ k) P)
     (d : a + k • (-l).lowerCount Ne = b) :
     let o := (-l).compactForm.lowerCount Eq
-    P.1 b = 1 ∧ ∀ γ, P.1 γ ≠ 0 → ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w ≤ o ⬝ᵥ b := by
+    P.coeff b = 1 ∧ ∀ γ, P.coeff γ ≠ 0 → ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w ≤ o ⬝ᵥ b := by
   intro o
   let D := (-l).rootProd Ne
   let δ := (-l).lowerCount Ne
@@ -394,13 +408,13 @@ private lemma Orbital.coneSeriesMultiple_leading {n : Type} [Fintype n] {ε : n 
     (m b a (by simpa using ab)).1
   have := by
     simpa [leadingMonomials] using pow_mem (rootProd_mem_leadingMonomials (-l) Ne o order) k
-  have e γ β (c : (D ^ k).1 β * t (-β + γ) ≠ 0) : ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w +
+  have e γ β (c : (D ^ k).coeff β * t (-β + γ) ≠ 0) : ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w +
       ite (β ∘ w = k • δ) 0 1 ≤ o ⬝ᵥ b := (ht.2 _ (right_ne_zero_of_mul c)).elim fun μ ⟨j, p⟩ ↦ by
     obtain ⟨w, q, rfl⟩ := by simpa [comp_symm_eq] using inv_surjective.exists.1 (
       exists_ne_zero_of_sum_ne_zero (j ∘ (alternant_apply _).trans))
     simp [rootCone, Pi.add_comp, Pi.neg_comp, ← d] at *
     grind [(@torusEval_comp_eq_mul_iff _ _ (D ^ k) w 1).1 (by simp [D,
-      torusEval_rootProd_noncompact_comp g.neg.1, ← q])]
+      torusEval_rootProd_noncompact_comp g.neg.injective, ← q])]
   refine ⟨(Finset.sum_eq_single (k • δ) (fun _ _ n ↦ by_contra (e _ _ · |>.elim fun w _ ↦ ?_))
     (by grind)).trans (by grind), by grind [exists_ne_zero_of_sum_ne_zero, Finsupp.sum]⟩
   simp [imp_iff_not_or] at m; simp_all [show ⇑w = id by ext i; grind [m i (w i), m (w i) i,
@@ -409,7 +423,7 @@ private lemma Orbital.coneSeriesMultiple_leading {n : Type} [Fintype n] {ε : n 
 private lemma Orbital.rootProduct_coeff_level_lt {n : Type} [Fintype n] [Nonempty n]
     {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ} (g : l.HasGap h)
     (r : ℤˣ → ℤˣ → Prop) [DecidableRel r] (x γ : n → ℤ)
-    (c : (l.compactForm.rootProd r * (-l).rootProd Ne ^ (4 * card n ^ 2)).1 γ ≠ 0) :
+    (c : (l.compactForm.rootProd r * (-l).rootProd Ne ^ (4 * card n ^ 2)).coeff γ ≠ 0) :
     let o := (-l).compactForm.lowerCount Eq
     o ⬝ᵥ (x + (-l).compactForm.lowerCount r + (4 * card n ^ 2) • (-l).lowerCount Ne) <
       o ⬝ᵥ x + o ⬝ᵥ γ + (500 * card n ^ 3 + 10 * card n ^ 5 : ℕ) := by
@@ -463,21 +477,23 @@ lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l :
   let h := 500 * Fintype.card n ^ 3 + 10 * Fintype.card n ^ 5; have g : l.HasGap h := by lia
   let o := (-l).compactForm.lowerCount Eq; let κ := paramAddRho l + o
   have hκ a : l a + Fintype.card n - 1 = 2 * κ a := by
-    simp [κ, o, lowerCount]; grind [two_mul_paramAddRho, twoRho, card_lt_add_card_gt_add_one g.1 a]
+    simp [κ, o, lowerCount]; grind [two_mul_paramAddRho, twoRho,
+        card_lt_add_card_gt_add_one g.injective a]
   have k s : (toHCParam s l).lowestKType + (toHCParam s l).lowerCount Eq =
     κ - (-toHCParam s l).lowerCount Ne := by simp [κ, o, lowestKType, twoRho, lowerCount,
     filter_and, filter_not, sdiff_inter_right_comm, funext_iff]; grind
   have vt : l.rootProd Eq * l.rootProd Ne =
     l.compactForm.rootProd Eq := by simp [rootProd, prod_filter, ← prod_mul_distrib]; grind
   obtain ⟨W, G, ⟨P, aP, eP, ht⟩, σ, s1, lk⟩ := by simpa [↓k, lowerCount, Pi.sub_def] using
-    (weyl_character_kTypeChar g.signs_one.1
-    g.signs_one.isKDominant_lowestKType).2, by exact_mod_cast g.3, exists_laurent_orbital_integral l
+    (weyl_character_kTypeChar g.signs_one.injective
+    g.signs_one.isKDominant_lowestKType).2, by
+    exact_mod_cast g.gap, exists_laurent_orbital_integral l
     hg, orbital_eq_char_sub_offOrbitIntegral g; set N := 4 * Fintype.card n ^ 2
   set D := (-l).rootProd Ne; let δ := (-l).lowerCount Ne; let s : ℂ := (-1) ^ #(oppositePairs ε)
   have e : D = s • l.rootProd Ne := rootProd_noncompact_neg g
   let c := l.formalDegree * l.compactForm.lowestKType.kTypeNormSq * s / σ; let E ε :=
     D ^ N * alternant ε κ; let b := κ + N • δ
-  have nn r [DecidableRel r] x γ (c : (l.compactForm.rootProd r * D ^ N).1 γ ≠ 0) :
+  have nn r [DecidableRel r] x γ (c : (l.compactForm.rootProd r * D ^ N).coeff γ ≠ 0) :
       o ⬝ᵥ (x + (-l).compactForm.lowerCount r + N • δ) < o ⬝ᵥ x + o ⬝ᵥ γ + h :=
     rootProduct_coeff_level_lt g r x γ c
   have m i j (p : l j < l i) : o i < o j ∧ b j < b i :=
@@ -488,8 +504,8 @@ lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l :
     · grw [card_le_univ]
       lia
     · apply add_lt_add_of_lt_of_le <;> (try gcongr 3) <;> grind⟩
-  have lev {k a} P : IsConeSeriesMultiple l a (D ^ k) P → a + k • δ = b → P.1 b = 1 ∧ ∀ γ,
-      P.1 γ ≠ 0 → ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w ≤ o ⬝ᵥ b :=
+  have lev {k a} P : IsConeSeriesMultiple l a (D ^ k) P → a + k • δ = b → P.coeff b = 1 ∧ ∀ γ,
+      P.coeff γ ≠ 0 → ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w ≤ o ⬝ᵥ b :=
     coneSeriesMultiple_leading g k P m
   obtain ⟨⟨p1, p2⟩, q1, q2⟩ := lev _ ht (by grind), lev (E ε) ⟨_,
     AddMonoidAlgebra.coeff_mul_apply_left _ _, by
@@ -503,7 +519,7 @@ lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l :
     have a τ := congr(Perm.sign τ * torusEval (x ∘ τ) $R)
     have := @torusEval_rootProd_ne_zero
     simp [↓eP, *, E, pow_succ', ← mul_assoc, ← Int.cast_mul, mul_comm s, field,
-      s, weyl_denominator g.signs_one.1 ▸ (torusEval_comp_eq_mul_iff
+      s, weyl_denominator g.signs_one.injective ▸ (torusEval_comp_eq_mul_iff
       _).2 (isWeylAntisymm_alternant _ rfl)] at a
     simp only [dsKernel, Subgroup.coe_mul, InvMemClass.coe_inv, Units.val_mul, coe_units_inv,
       integral_const_mul, integral_conj, mul_sum, ← mul_assoc, star_sum, star_mul', star_pow,
@@ -511,8 +527,9 @@ lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l :
       RingHom.id_apply, star_natCast, mul_left_comm _ (#_ : ℂ), a, W]
     exact sum_sign_mul_eval_alternant ε κ x
   ext γ; by_contra z; have ⟨w, hw, u⟩ := by_cases (fun _ ↦ q2 γ <| by simp_all) (p2 γ)
-  have y : (E 1).1 (γ ∘ w) = w.sign * (E ε).1 γ := .trans ?_ ((torusEval_comp_eq_mul_iff w).1
-    (by simp [E, *, torusEval_rootProd_noncompact_comp g.1, (torusEval_comp_eq_mul_iff w).2,
+  have y : (E 1).coeff (γ ∘ w) = w.sign * (E ε).coeff γ :=
+      .trans ?_ ((torusEval_comp_eq_mul_iff w).1
+    (by simp [E, *, torusEval_rootProd_noncompact_comp g.injective, (torusEval_comp_eq_mul_iff w).2,
     isWeylAntisymm_alternant w, field]) _)
   · apply z
     simpa [aP w, *, field] using coeff_eq_zero_of_low_level g (P :=

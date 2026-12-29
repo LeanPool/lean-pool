@@ -63,7 +63,7 @@ private lemma descent_character_integral {E n n₁ n₂} [Field E] [CMType E] [W
     let y := (inclMatrix E (o ∘ .inl)).map toAdele
     let η (d : G E (1 : n → ℤˣ)) := d.mat * y
     let t g := g⁻¹ * blockEmb hs (h₁, 1)
-    let Φ g := ‖vacuumFn ((scaleIdele E).1 • matToVec (η g))‖ ^ 2
+    let Φ g := ‖vacuumFn ((scaleIdele E).val • matToVec (η g))‖ ^ 2
     let e g := stdAddChar E (invDifferentIdele E *
       ((1 - idemAdele T.conjClosure) * u ⬝ᵥ matToVec (η g)))
     let F g := e (t g) * Φ (t g) • Y g
@@ -79,7 +79,7 @@ private lemma descent_character_integral {E n n₁ n₂} [Field E] [CMType E] [W
   have fy {g} : g ∈ i.range ↔ g.mat * y = y := ⟨(·.choose_spec ▸ by simp [i, hm]), fun h ↦
     ((U.mem_range_sum stdForm_sum (g := (reindex o.symm hs g).toUnitary).2 (by simp)).2 (by
     simpa [reindex_equiv o, y] using! h)).imp' toUnitary.symm fun a e ↦
-    (reindex _ hs).symm_apply_eq.2 (ext_mat (by simpa using! congr(($e).1.1)))⟩
+    (reindex _ hs).symm_apply_eq.2 (ext_mat (by simpa using! congr(($e).val.val)))⟩
   let A := hyperbolicSplitting E n₁
   have ⟨c', c0, hc⟩ := isAdapted_homSource A V (h :=
     ⟨isOrthoIntegral_hypSpace.2.of_eq_submatrix_mul (id ⊕ᵥ Empty.elim) .one (by
@@ -94,7 +94,7 @@ private lemma descent_character_integral {E n n₁ n₂} [Field E] [CMType E] [W
     erw [iΓ, map_comap_eq, inf_comm, ← map_comap_eq]
     simp [↓fy, mat_ratEmbed, V, y, ← (@toAdele E ..).injective.eq_iff]) c hY (x₀ :=
     inclMatrix E (o ∘ .inl)).2.imp_right congr(A.centreCoeff _ $(h (ϱ _ (((A.homSource V).kAdelic *
-    (adaptedHomBasis n₁ V).1) *ᵥ (scaleIdele E).1 • star ((1 - idemAdele T.conjClosure) • u))
+    (adaptedHomBasis n₁ V).val) *ᵥ (scaleIdele E).val • star ((1 - idemAdele T.conjClosure) • u))
     (vacElem _)) (by simp +contextual)) (A.levi (scaleIdele E • h₁.toUnitary, 1))).symm.trans
 
 seal Finset.sum in
@@ -120,9 +120,9 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
   have fy {g} : g ∈ i.range ↔ g.mat * y = y := ⟨(·.choose_spec ▸ by simp [i, hm]), fun h ↦
     ((U.mem_range_sum stdForm_sum (g := (reindex o.symm hs g).toUnitary).2 (by simp)).2 (by
     simpa [reindex_equiv o, y] using! h)).imp' toUnitary.symm fun a e ↦
-    (reindex _ hs).symm_apply_eq.2 (ext_mat (by simpa using! congr(($e).1.1)))⟩
+    (reindex _ hs).symm_apply_eq.2 (ext_mat (by simpa using! congr(($e).val.val)))⟩
   let η (d : G E (1 : n → _)) := d.mat * y
-  let Φ h := ‖vacuumFn ((scaleIdele E).1 • matToVec (η h))‖ ^ 2
+  let Φ h := ‖vacuumFn ((scaleIdele E).val • matToVec (η h))‖ ^ 2
   let e g u :=
     stdAddChar E (invDifferentIdele E * ((1 - idemAdele T.conjClosure) * u ⬝ᵥ matToVec (η g)))
   obtain ⟨hr, ce : Continuous e, _ : Continuous Φ⟩ :=

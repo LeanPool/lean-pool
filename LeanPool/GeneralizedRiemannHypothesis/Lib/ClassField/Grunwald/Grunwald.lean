@@ -31,7 +31,7 @@ E_u^× for u ∈ S and on local units where N u is not prime.
 Known result: Grunwald–Wang theorem in prime exponent. -/
 lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.Finite S)
     (ψ : _ →* _) (c : ψ.ker.IsOpen) (t : ∀ a, ψ a ^ p = 1) : ∃ χ, p • χ = 0 ∧ ∀ u x, u ∈ S ∨
-    ¬u.q.Prime ∧ Valued.v x.1 = 1 → QZChar.abelianLift χ (artinMap Gal(Ω/E) (locIdele u x)) =
+    ¬u.q.Prime ∧ Valued.v x.val = 1 → QZChar.abelianLift χ (artinMap Gal(Ω/E) (locIdele u x)) =
   ψ (locIdele u x) := by
   obtain ⟨_, T, f, _, -, g⟩ := Fact.mk hp, exists_sup_idelesUnitOff_eq_top hS
   let N := (@powMonoidHom (T.unit E) _ p).range
@@ -41,8 +41,8 @@ lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.F
     ((pow_mem_range_pow_of_coprime (.of_dvd_left (by grw [finrank_fixedFieldOf, index_ker,
     card_subgroup_dvd_card, Nat.card_units]) (by simp [hp.one_le])) _).1
     ⟨Algebra.norm E (⟨_, (h ·.2)⟩ : fixedFieldOf (cycCharMod Ω p).ker), (map_pow ..).symm.trans
-    ((congrArg _ (by bound)).trans (Algebra.norm_algebraMap q.1.out.1.1))⟩).elim
-    fun z e ↦ q.2 ((Units.ofPow _ z hp.ne_zero e ^ p).ext e ▸ by simp [t])) f
+    ((congrArg _ (by bound)).trans (Algebra.norm_algebraMap q.val.out.val.val))⟩).elim
+    fun z e ↦ q.property ((Units.ofPow _ z hp.ne_zero e ^ p).ext e ▸ by simp [t])) f
   let R q := (powMonoidHom p).range.comap (ideleAt (v q))
   obtain ⟨_, θ, k, hB⟩ := N.finiteIndex_iff.2 (index_range_pow_eq
     (mod_cast @cokerKerIndex_eq_pow_finrank _ _ _ _ (SUnit.dirichlet_unit_theorem f).1)).1,
@@ -53,12 +53,13 @@ lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.F
     rintro _ a b x ⟨⟩
     obtain ⟨⟨_, y, ⟨⟩⟩, e⟩ := QuotientGroup.mk_out_eq_mul N ⟨x, by aesop⟩
     exact by_contra fun _ ↦ (K ⟨_, e ▸ by simpa [t]⟩).2 ((H _).smul_root_eq_of_local_pow
-      (congr($e.1 ∈ (R _).comap _).mpr (mul_mem (b ..) (by simp [R]))) (hr _) _ (F _).1.1 (K _).1))
+      (congr($(e).val ∈ (R _).comap _).mpr (mul_mem (b ..) (by
+      simp [R]))) (hr _) _ (F _).1.1 (K _).1))
   have ⟨μ, C, h⟩ := exists_comp_artinMap Gal(Ω/E) θ (.of_isOpen_ker _ ((_ ⊓ _ ⊓ iInf R).isOpen_mono
     (by simp_all [LE.le]) ((c.inter (isOpen_idelesUnitOff T)).and
     (coe_iInf.substr (isOpen_iInter_of_finite fun q ↦ (isOpen_of_forall_pow_mem hp.ne_zero
     (MonoidHom.mem_range.2 ⟨·, rfl⟩)).preimage_of_continuous))))) (k ⟨·, rfl⟩)
-  use ⟨μ, C, μ.2⟩,
+  use ⟨μ, C, μ.map_mul'⟩,
     Subtype.ext (funext (artinMap_surjective _ ⟦·⟧ |>.elim (congr($(h · _ ·) ^ p).trans
     (sup_le (c := (θ ^ p).ker) (by simp_all [LE.le]) (by simpa [t] using hB ⟨· ^ p, by simp [R,
     pow_mem ·]⟩) (g.ge ⟨⟩))))), fun w x _ ↦ .trans (by rcases _ : artinMap _ _; tauto) (hB ⟨locIdele

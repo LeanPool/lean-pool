@@ -28,11 +28,11 @@ attribute [local simp] Pi.mulSingle_apply transvectionGL_mem_proIwahori
 
 variable {F W} [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] [AddCommGroup W] [Module ℂ W] {N} {ρ :
   Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {x c d} {g : GL (Fin N) F} {a b : Fin N} {φ : ρ →ₗ[ℂ] W}
-  (h : a ⋖ b) {h' : a ≠ b} {ϖ : Fˣ} (hϖ : v ϖ.1 = exp (-1)) {y z ξ l t K} (hl : IsExponent ρ ξ l)
+  (h : a ⋖ b) {h' : a ≠ b} {ϖ : Fˣ} (hϖ : v ϖ.val = exp (-1)) {y z ξ l t K} (hl : IsExponent ρ ξ l)
 
 omit [CompactSpace 𝒪[F]] in
 @[grind =] lemma mem_blockParahoric {c : ℕ → ℕ} : g ∈ blockParahoric c ↔ g ∈ intGL _ 𝒪[F] ∧
-  ∀ i j, c j.1 < c i.1 → v (g i j) < 1 := .rfl
+  ∀ i j, c j.val < c i.val → v (g i j) < 1 := .rfl
 
 omit [CompactSpace 𝒪[F]] in
 lemma mem_proIwahori_iff_blockParahoric : g ∈ proIwahori ↔ g ∈ blockParahoric id ∧ ∀ i,
@@ -44,7 +44,8 @@ omit [CompactSpace 𝒪[F]] in
 h⁻¹gh lies in the parahoric of c, with diagonal entries in S. -/
 lemma conj_monomial_mem_blockParahoric {c d : ℕ → ℕ} t (σ : Equiv.Perm (Fin N)) (S : Set F) (hk :
   g ∈ blockParahoric d ∧ ∀ i, g i i ∈ S) (h : ∀ a b, g (σ a) (σ b) = 0 ∨
-  log (v (t b).1) + ite (c b < c a) 1 0 ≤ log (v (t a).1) + ite (d (σ b) < d (σ a)) 1 0) : let k :=
+  log (v (t b).val) + ite (c b < c a) 1 0 ≤ log (v (t a).val) + ite (d (σ b) < d (σ a)) 1 0) :
+  let k :=
     (permGL σ * diagGL t)⁻¹ * g * (permGL σ * diagGL t); k ∈ blockParahoric c ∧ ∀ i, k i i ∈ S := by
   let k : GL (Fin N) F := (permGL σ * diagGL t)⁻¹ * g * (permGL σ * diagGL t)
   have entry (a b : Fin N) : k a b = (t a).val⁻¹ * g (σ a) (σ b) * (t b).val := by
@@ -75,13 +76,13 @@ lemma proIwahori_le_blockParahoric {c : ℕ → ℕ} (h : ∀ i j, c j < c i →
 
 omit [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] in
 @[local simp] lemma swap_mul_transvectionGL (h : a ≠ b) (u : Fˣ) : permGL (swap a b) *
-  transvectionGL h u.1 = transvectionGL h u.1⁻¹ * diagGL (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b
-  u) * transvectionGL h.symm u.1⁻¹ := by ext; simp [PEquiv.toMatrix_mul_apply, transvection,
+  transvectionGL h u.val = transvectionGL h u.val⁻¹ * diagGL (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b
+  u) * transvectionGL h.symm u.val⁻¹ := by ext; simp [PEquiv.toMatrix_mul_apply, transvection,
   mul_add, add_mul, single_apply, diagonal_apply, @apply_ite Fˣ]; grind
 
 omit [CompactSpace 𝒪[F]] in
 lemma exists_swap_conj_mem_proIwahori (hg : g ∈ proIwahori) : ∃ c : 𝒪[F],
-  MulAut.conj (permGL (swap a b)) (g * transvectionGL h.ne c.1) ∈ proIwahori :=
+  MulAut.conj (permGL (swap a b)) (g * transvectionGL h.ne c.val) ∈ proIwahori :=
   have : v (-g a b / g a a) ≤ 1 := by simp_all [v_diag_eq_one_of_mem_proIwahori, mem_proIwahori]
   ⟨⟨_, this⟩, by cases h; simpa using!
     mem_proIwahori_iff_blockParahoric.2 (conj_monomial_mem_blockParahoric 1 (swap a b) _
@@ -93,10 +94,10 @@ fixing y, φ(ρ(d)y) = c for d with −u⁻¹ at a, u at b, 1 elsewhere, u any u
 of y over I₁) = φ(sy) + (q−1)c. -/
 lemma quadratic_relation c (hφ : ∀ k ∈ proIwahori, ∀ z, φ (ρ k z) = φ z) (hx : ∀ c, v c ≤ 1 →
   ρ (transvectionGL h.ne' c) x = x)
-  (hc : ∀ u, v u.1 = 1 → letI t := Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u
-  (∀ i, v (t i).1 = 1) → φ (ρ (diagGL t) x) = c) : letI s := ρ (permGL (swap a b))
+  (hc : ∀ u, v u.val = 1 → letI t := Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u
+  (∀ i, v (t i).val = 1) → φ (ρ (diagGL t) x) = c) : letI s := ρ (permGL (swap a b))
   Nat.card 𝓀[F] • φ (s (compactMean ρ.ρ proIwahori x)) = φ (s x) + (.card 𝓀[F] - 1) • c := by
-  have A (k : proIwahori) {w} (o : v w ≤ 1) : φ (ρ (k.1 * (permGL (swap a b) * transvectionGL h.ne
+  have A (k : proIwahori) {w} (o : v w ≤ 1) : φ (ρ (k.val * (permGL (swap a b) * transvectionGL h.ne
     w)) x) = ite (v w < 1) (φ (ρ (permGL (swap a b)) x)) c := by
     cases h; cases o.lt_or_eq
     · simp_all [permGL_mul_transvectionGL]
@@ -106,18 +107,19 @@ lemma quadratic_relation c (hφ : ∀ k ∈ proIwahori, ∀ z, φ (ρ k z) = φ 
     fun z o ↦ by simpa [h.ne, ↓← residue_eq_zero_iff_lt, sum_ite, mul_assoc, ← map_sum,
     (Units.ext (transvection_mul_transvection_same ..) : transvectionGL .. * transvectionGL .. =
     transvectionGL ..), surjInv_eq,
-    filter_ne', card_filter] using congr(∑ r, $(A ⟨_, o⟩ (surjInv residue_surjective r - z).2)) :)
+    filter_ne', card_filter] using congr(∑ r,
+    $(A ⟨_, o⟩ (surjInv residue_surjective r - z).property)) :)
 
 /-- For F with a uniformiser and a smooth representation of GL_N(F), there is a strictly
 dominant t such that U_t is injective on the vectors fixed by the pro-p Iwahori subgroup I₁. -/
-lemma exists_iwahoriHeckeHom_injective (ρ : Rep ℂ (GL (Fin N) F)) [IsSmoothRep ρ.ρ] (hϖ : v ϖ.1 =
+lemma exists_iwahoriHeckeHom_injective (ρ : Rep ℂ (GL (Fin N) F)) [IsSmoothRep ρ.ρ] (hϖ : v ϖ.val =
   exp (-1)) : ∃ t, ∃ h :
   StrictMono _, Injective (iwahoriHeckeHom ρ ⟨t, h.monotone⟩) := let s a : dominantTorus := ⟨(if a ≤
     · then ϖ⁻¹ else 1), by simp_all +decide [dominantTorus, Monotone, apply_ite, ite_apply]; lia⟩
-  ⟨(∏ a, s a).1, by simp_all [StrictMono, prod_ite, filter_ge_eq_Iic, s], .of_ker _
+  ⟨(∏ a, s a).val, by simp_all [StrictMono, prod_ite, filter_ge_eq_Iic, s], .of_ker _
     (((nonZeroSMulDivisors ..).comap (iwahoriHeckeHom ρ)).prod_mem fun a _ x h ↦ have := a.neZero
     let n := permGL (finCycle a)⁻¹ * diagGL (s a)
-    have hy : ρ n x ∈ levelSpace _ _ := by simpa using fun k h ↦ x.2 ⟨n⁻¹ * k * n,
+    have hy : ρ n x ∈ levelSpace _ _ := by simpa using fun k h ↦ x.property ⟨n⁻¹ * k * n,
       mem_proIwahori_iff_blockParahoric.2 (conj_monomial_mem_blockParahoric _
       _ _ (mem_proIwahori_iff_blockParahoric.1 h)
       (by
@@ -142,18 +144,20 @@ lemma IsExponent.apply_proIwahori (hl : IsExponent ρ ξ l) k (hk : k ∈ proIwa
   l z := by simp [← hl.apply_compactMean, hk]
 
 include hl in
-lemma IsExponent.apply_diagGL_unit (ht : ∀ a, v (t a).1 = 1) z : l (ρ (diagGL t) z) =
+lemma IsExponent.apply_diagGL_unit (ht : ∀ a, v (t a).val = 1) z : l (ρ (diagGL t) z) =
   ξ t * l z := by rw [← map_compactMean_of_factor hl.apply_proIwahori (⟨·,
   diagGL_conj_mem_proIwahori · fun _ ↦ _, _⟩), hl] <;> aesop_cat
 
 /-- Let (ξ, l) be an exponent, y fixed by a group containing the elements of the parahoric of c
 with diagonal ≡ 1 mod ϖ. Then l(ρ(t)ρ(σ)y) = ξ(t) l(ρ(σ)y) if σb < σa implies |t_{σb}| ≤
 |t_{σa}|, or c(a) ≤ c(b) and |ϖt_{σb}| ≤ |t_{σa}|. -/
-lemma IsExponent.apply_monomial_translate {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] (hϖ : v ϖ.1 =
+lemma IsExponent.apply_monomial_translate {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ]
+    (hϖ : v ϖ.val =
   exp (-1)) {y ξ l t K c} (hl : IsExponent ρ ξ l) (hz : y ∈ levelSpace ρ.ρ K) (o : ∀ {g},
   g ∈ blockParahoric c ∧ (∀ i, v (g i i - 1) < 1) → g ∈
-  K) σ (H : ∀ a b, σ b < σ a → v (t (σ b)).1 ≤ v (t (σ a)).1 ∨ c a.1 ≤ c b.1 ∧ v (t (σ b)).1 ≤ v
-  (t (σ a)).1 * exp 1) : l (ρ (diagGL t * permGL σ) y) = ξ t * l (ρ (permGL σ) y) := by
+  K) σ (H : ∀ a b, σ b < σ a → v (t (σ b)).val ≤ v (t (σ a)).val ∨ c a.val ≤ c b.val ∧
+  v (t (σ b)).val ≤ v
+  (t (σ a)).val * exp 1) : l (ρ (diagGL t * permGL σ) y) = ξ t * l (ρ (permGL σ) y) := by
   have key {d} hd s (e : s = 1 ∨ s = t) := (map_compactMean_of_factor hl.apply_proIwahori fun g k ↦
     (exists_iwasawa_bruhat g).imp fun _ _ ↦ ⟨conj_unitriangular_mem_proIwahori hd (by tauto), by
     simpa using hz ⟨_, o (diagGL_mul_permGL s σ ▸ conj_monomial_mem_blockParahoric _ σ

@@ -47,8 +47,8 @@ variable {E : Type} {n} {n'} {F : Type} [Field E] [CMType E] [WeilData E] [Finty
   {π : 𝔸f E →+* F} {U : Set (Matrix n' n F)} (r : ReadsAt A π) (𝔠 : SplitTameChar E μ)
 
 omit [WeilData E] in
-lemma atPlaces_star {P} (g : Gf E n) : (g.1.1.map ((evalPlaces P).comp (starRingEnd _)))ᵀ =
-  (atPlaces P g⁻¹).1 ∧ g.1.1.map (evalPlaces P) = (atPlaces P g).1 :=
+lemma atPlaces_star {P} (g : Gf E n) : (g.val.val.map ((evalPlaces P).comp (starRingEnd _)))ᵀ =
+  (atPlaces P g⁻¹).val ∧ g.val.val.map (evalPlaces P) = (atPlaces P g).val :=
   ⟨congr(map $(GRH.U.inv_val_eq_conjTranspose g) (evalPlaces P)).symm, rfl⟩
 
 omit [WeilData E] [Fintype n] [Fintype n'] in
@@ -91,9 +91,9 @@ variable {S} {T} {α : AutChar E} {β : AutChar E} {f : 𝒮 (S.hom T)} {g : Gf 
 
 lemma ReadsAt.pairWeil_localDatum_of_mem_Kf (hφ : φ ∈ schwartzBruhat U) (hg : g ∈ _root_.GRH.Kf ..)
   (hh : h ∈ _root_.GRH.Kf ..) : pairWeil S T α β (g, h) (localDatum S T v φ r) =
-  (α.1 (detFin s' h) * (β.1 (detFin s g))⁻¹).1 •
+  (α.val (detFin s' h) * (β.val (detFin s g))⁻¹).val •
     localDatum S T v (φ <| h⁻¹.1.1.map π * · * g.1.1.map π) r := by
-  simp_all [pairWeil_name_of_mem r.1 (hΨ := r.isSchwartzBruhat hφ),
+  simp_all [pairWeil_name_of_mem r.disjoint_star (hΨ := r.isSchwartzBruhat hφ),
     pairWeil_eq_smul_of_projOn_eq ⊤]
 
 lemma thetaIntegral_pairWeil p g : thetaIntegral S T α β (pairWeil S T α β p f) g =
@@ -109,7 +109,8 @@ lemma IsTargetBounded.isAutFunction_thetaIntegral : IsTargetBounded S T f →
 
 lemma ReadsAt.isTargetBounded [Nontrivial F] (hv : IsRapidDatum v) (hφ :
   φ ∈ schwartzBruhat {x | HasLeftInv xᵀ}) : IsTargetBounded S T (localDatum S T v φ r) :=
-  (pairTheta_decay_of_onto S T 1 1 π r.1 (r.isSchwartzBruhat hφ) (fun _ ↦ @hφ.2.2 _) 0).imp
+  (pairTheta_decay_of_onto S T 1 1 π r.disjoint_star (r.isSchwartzBruhat hφ) (fun _ ↦
+      @hφ.2.2 _) 0).imp
   fun _ ⟨_, _, h⟩ ↦ ⟨_, by simpa [pairWeil, pairTheta, hv _] using h v⟩
 
 end GRH

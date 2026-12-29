@@ -35,18 +35,21 @@ at most (#M)^k trivialised cocycles, and B¹ ⊂ L_v on S. Then `selmerZ1`, rami
 primes of s, has #selmerZ1·(#M)^(#S+#∞) ≤ (#M)^k·∏_{v∈S} #(L_v ∩ Z¹), ∞ the infinite places of K. -/
 theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N I U ι) (hk :
   M.HasFewCocycles (PlaceAboveS N) I k)
-  (hT : ∀ v ∈ S, ↑N ∈ v.1) : .card (selmerZ1 M S A L (range s.v)) * .card M ^ (#S + card
+  (hT : ∀ v ∈ S, ↑N ∈ v.asIdeal) : .card (selmerZ1 M S A L (range s.v)) * .card M ^ (#S + card
   (InfinitePlace K)) ≤ Nat.card M ^ k * ∏ v ∈ S, .card ↥(L v ⊓ Z1 (M.restrictTo _).ρ) := by
   let J := (L · ⊓ Z1 (M.restrictTo _).ρ)
-  let T := {v : FinPlace K | ↑N ∈ v.1}
+  let T := {v : FinPlace K | ↑N ∈ v.asIdeal}
   obtain ⟨_ : Finite T, ⟨⟩⟩ := finite_natCast_mem N, Nat.card_pos_iff.1 hk.1
   let F : selmerZ1 M S A L (range s.v) × (T ⊕ InfinitePlace K → M) →+ (∀ v : S, J v) × (↥(T \ S) →
-    M) := .mk' (fun (y, m) ↦ (fun ⟨v, h⟩ ↦ ⟨_, sub_mem ⟨y.2.2.1 v h, .imp (·.comp (by fun_prop)) (by
-    tauto) y.2.1.1⟩ ⟨hL v h ⟨m (.inl ⟨v, hT v h⟩), rfl⟩, (coboundary _ _).2⟩⟩, fun v ↦ (y - d0 M.ρ
-    (m (.inl ⟨v, v.2.1⟩))) ((hA v).exists_isFrob _).choose)) (by intros; ext <;> simp <;> abel)
-  choose f hf e using fun a : F.ker ↦ a.1.1.2.elim fun ⟨b, u⟩ C ↦
+    M) := .mk' (fun (y, m) ↦ (fun ⟨v, h⟩ ↦ ⟨_, sub_mem ⟨y.property.2.1 v h, .imp (·.comp (by
+    fun_prop)) (by
+    tauto) y.property.1.1⟩ ⟨hL v h ⟨m (.inl ⟨v, hT v h⟩), rfl⟩, (coboundary _ _).property⟩⟩,
+        fun v ↦ (y - d0 M.ρ
+    (m (.inl ⟨v, v.property.1⟩))) ((hA v).exists_isFrob _).choose)) (by
+    intros; ext <;> simp <;> abel)
+  choose f hf e using fun a : F.ker ↦ a.val.1.property.elim fun ⟨b, u⟩ C ↦
     trivialisedCocycles.exists_mem_of_orbit_reps (PlaceAboveS.bijective_orbits _ N hA) b (u · ∘
-    .imp (by grind) ∘ (s.mem_inertia_iff _).1) a.1.2 (by
+    .imp (by grind) ∘ (s.mem_inertia_iff _).1) a.val.2 (by
     rintro ⟨v, n⟩ g e <;> injections
     · exact sub_eq_zero.1 (Classical.byCases (p := v ∈ S)
         (congr($(a.2).1 ⟨v, ·⟩ |>.1 ⟨g, ‹_›⟩)) fun h ↦
@@ -54,7 +57,7 @@ theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N 
           ((hA v).exists_isFrob _).choose_spec
         (fun g i ↦ by simpa [hu g ⟨v, by tauto⟩] using u g ⟨v,
         (·.elim h fun ⟨j, e⟩ ↦ s.level_notMem j (e ▸ n)), _, hA v, i⟩)
-          (congr($(a.2).2 ⟨v, n, h⟩) :) g ‹_›)
+          (congr($(a.property).2 ⟨v, n, h⟩) :) g ‹_›)
     cases eq_one_or_isComplexConj ‹_› with
     | inl identity => simpa [*] using b.2 1 1
     | inr realConjugation => simp [*, by simpa using C.2])
@@ -68,11 +71,11 @@ theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N 
 private def append_split_places {N : ℕ} {I : Set Gal(Ω/K)} {U : OpenNormalSubgroup Gal(Ω/K)}
     {ι J : Type} (s : SplitPlaces m N I U ι) (v : J → FinPlace K) (C : J → ClosurePlace)
     (φ : J → Gal(Ω/K)) (injective : Injective v)
-    (disjoint : ∀ i j, s.v i ≠ v j) (offLevel : ∀ j, (N : 𝓞 K) ∉ (v j).1)
+    (disjoint : ∀ i j, s.v i ≠ v j) (offLevel : ∀ j, (N : 𝓞 K) ∉ (v j).asIdeal)
     (placeOver : ∀ j, IsPlaceOver (C j) (v j))
     (frob : ∀ j, IsFrob (C j) (v j).q (φ j) ∧ φ j ∈ U) :
     SplitPlaces m N
-      (inertiaAbove ({v | (N : 𝓞 K) ∉ v.1} \ range (Sum.elim s.v v))) U (ι ⊕ J) where
+      (inertiaAbove ({v | (N : 𝓞 K) ∉ v.asIdeal} \ range (Sum.elim s.v v))) U (ι ⊕ J) where
   cyc_eq_one := s.cyc_eq_one
   dvd_level := s.dvd_level
   v := Sum.elim s.v v
@@ -90,7 +93,7 @@ private lemma card_relations_bound {N U I ι} [NeZero N] [Fintype ι] [Finite M]
     (s : SplitPlaces m N I U ι) (γ : ι → Gal(Ω/K))
     (zeroAtUnramified : ∀ {P : Set (FinPlace K)} {x : Gal(Ω/K) → M},
       x ∈ selmerZ1 M S A L P → ∀ i, s.v i ∉ P → x (γ i) = 0)
-    (k : M.HasFewCocycles (PlaceAboveS N) I (card ι + 1)) (hT : ∀ v ∈ S, ↑N ∈ v.1) :
+    (k : M.HasFewCocycles (PlaceAboveS N) I (card ι + 1)) (hT : ∀ v ∈ S, ↑N ∈ v.asIdeal) :
     let Z := selmerZ1 M S A L
     Nat.card (Z ∅) * Nat.card M ^ (#S + card (InfinitePlace K)) ≤
       Nat.card {n : ι → M →+ QZ | ∀ x ∈ Z (range s.v), ∑ i, n i (x (γ i)) = 0} *
@@ -154,45 +157,50 @@ other split primes. A bound on trivialised cocycles bounds their number below.
 
 Known result: Greenberg–Wiles formula, as a lower bound for the dual side. -/
 lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU :
-  M.TrivialOn U.1.1) (hUm : ∀ g ∈ U, cycCharMod Ω m g = 1) (hc : ∀ {c}, IsComplexConj c →
+  M.TrivialOn U.toOpenSubgroup.toSubgroup) (hUm : ∀ g ∈ U, cycCharMod Ω m g = 1) (hc : ∀ {c},
+  IsComplexConj c →
   c ∉ U) : let Y := selmerZ1 M S A L; ∃ q ι I, ∃ (_ : NeZero q) (_ : Fintype ι) (s :
-    SplitPlaces m q I U ι) (γ : ι → _), ∃ π T, (∀ v ∈ S, ↑q ∈ v.1) ∧ S ⊆ T ∧ IsLocallyConstant π ∧
+    SplitPlaces m q I U ι) (γ : ι → _), ∃ π T, (∀ v ∈ S, ↑q ∈ v.asIdeal) ∧ S ⊆ T ∧
+    IsLocallyConstant π ∧
     (∀ [Finite M], M.HasFewCocycles (PlaceAboveS q) I (card ι + 1) → .card (Y ∅) * .card M ^ (#S
     + card (InfinitePlace K)) ≤ .card {n : ι → M →+ QZ | ∀ x ∈ Y (.range s.v), ∑ i, n i (x (γ i)) =
     0} * .card M * ∏ v ∈ S, Nat.card ↥(L v ⊓ Z1 (M.restrictTo _).ρ)) ∧ s.FrobeniiDetectRoots ∧ ∀ n :
     ι → M →+ N, (∀ x ∈ Y (.range s.v), ∑ i, n i (x (γ i)) = 0) → (∀ i, n (π (s.φ i)) = n i) ∧
     (∀ g, ∀ a ∈ U, ∀ b ∈ U, ∀ x, n (π (a * (g * b * g⁻¹))) x = n (π a) x + n (π b)
-    ((cycCharMod Ω m g).1 • M.ρ g⁻¹ x)) ∧ ∀ {J : Type} [Fintype J] (v C φ δ : J → _), Injective v →
+    ((cycCharMod Ω m g).val • M.ρ g⁻¹ x)) ∧ ∀ {J : Type} [Fintype J] (v C φ δ : J → _),
+    Injective v →
     (∀ j, v j ∉ T ∧ IsPlaceOver (C j) (v j) ∧ IsTameGeneratorFor m (C j) (δ j) ∧
     IsFrob (C j) (v j).q (φ j) ∧ φ j ∈ U) → ∀ x ∈ Y (.range v), ∑ j, n (π (φ j)) (x (δ j)) = 0 := by
   intro Z
   have o : Monotone Z := fun _ _ _ _ ↦ by simp [Z, selmerZ1, inertiaAbove]; grind
   have h {F} [Field F] [NumberField F] {T} (t : Set.Finite T) := t.eventually_all.2 fun
-    (v : FinPlace F) _ ↦ .mono (mem_atTop _) fun _ h ↦ v.1.mem_of_dvd
-    (Nat.dvd_factorial v.one_lt_q.le h).natCast v.1.absNorm_mem
+    (v : FinPlace F) _ ↦ .mono (mem_atTop _) fun _ h ↦ v.asIdeal.mem_of_dvd
+    (Nat.dvd_factorial v.one_lt_q.le h).natCast v.asIdeal.absNorm_mem
   obtain ⟨r, hT, hr, i, d⟩ := ((h S.finite_toSet).and (.and (mem_atTop m) (.and (h (finite_ramified
-    U.1.2)) ((@finite_range _ _ (fixedFieldOf U.1.1).lift (.of_equiv _
-    IsGalois.intermediateFieldEquivSubgroup.1.symm)).eventually_all.2 fun F _ ↦ .all fun
+    U.toOpenSubgroup.isOpen')) ((@finite_range _ _ (fixedFieldOf U.toOpenSubgroup.toSubgroup).lift
+    (.of_equiv _
+    IsGalois.intermediateFieldEquivSubgroup.toEquiv.symm)).eventually_all.2 fun F _ ↦ .all fun
     _ : NumberField F ↦ (exists_sup_idelesUnitOff_eq_top finite_empty).elim fun E ⟨e, _, _, f⟩ ↦ (h
     e).mono fun r k ↦ eq_top_mono (sup_le_sup_left (idelesUnitOff_mono (K := F)
-      (S := E) (T := {v | (r.factorial : 𝓞 F) ∈ v.1}) k) _) f)))).exists
+      (S := E) (T := {v | (r.factorial : 𝓞 F) ∈ v.asIdeal}) k) _) f)))).exists
   have n := mk r.factorial_ne_zero
   -- the m-th roots of the U-fixed r!-units form a finitely generated group
   obtain ⟨T, j⟩ := fg_of_fg_map_of_fg_inf_ker (m • .id) (.of_le (Module.Finite.iff_fg.1
     (dirichlet_fixedSUnits _ r.factorial U).1) (map_comap_le ..)) (.of_le
-    (fg_range (rootPowHom Ω m).1.toIntLinearMap) fun _ h ↦ by exact ((rootPowHom ..).2.2 _).2 h.2)
+    (fg_range (rootPowHom Ω m).val.toIntLinearMap) fun _ h ↦ by
+    exact ((rootPowHom ..).property.2 _).2 h.2)
   obtain ⟨⟨O, h⟩, F⟩ := exists_openNormalSubgroup_apply_eq (Y := T) ((unitsModule
     Gal(Ω/K)).continuous.comp (f := Prod.map id (↑)) (by fun_prop)), @finite_natCast_mem K _ _ _ n
-  let ι := _ ⧸ O.1.1
+  let ι := _ ⧸ O.toOpenSubgroup.toSubgroup
   have hN {g k} (e : (⟦g⟧ : ι) = ⟦k⟧) y (m : m • y ∈ fixedSUnits _ U) : unitsRep k y =
     unitsRep g y := LinearMap.eqOn_span (by simpa using!
     (congr(unitsRep g $(h _ (QuotientGroup.eq.1 e) ·)))) (j.ge m)
   obtain ⟨_, ⟨e, _⟩, u, H⟩ := ofFinite ι, exists_injective_nat ι, seq_of_forall_finite_exists
     fun t f ↦ Classical.skolem.1 fun c ↦
-      chebotarev (U.1.2.inter (isOpen_discrete {(@invFun U ι _ (↑) c : ι)}))
+      chebotarev (U.toOpenSubgroup.isOpen'.inter (isOpen_discrete {(@invFun U ι _ (↑) c : ι)}))
         ⟨_, by simp, rfl⟩ (F.union (f.seq finite_univ))
   choose a _ P hP φ b hφ _ using fun c ↦ by simpa using H (e c) c
-  let I := inertiaAbove ({v | (r.factorial : 𝓞 K) ∉ v.1} \ range (fun c ↦ u (e c) c))
+  let I := inertiaAbove ({v | (r.factorial : 𝓞 K) ∉ v.asIdeal} \ range (fun c ↦ u (e c) c))
   let s : SplitPlaces m r.factorial I U ι :=
     ⟨hUm, Nat.dvd_factorial one_le hr, _, by grind [Injective], by grind, P, hP, φ,
       (fun i ↦ ⟨hφ i, (b i).1⟩), by intro g; simp [I, inertiaAbove, and_assoc], by grind,
@@ -207,15 +215,17 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
   · exact card_relations_bound hu hA L hL @hcM s γ (fun hx i hvi ↦ z hx i hvi) k hT
   · have fam {J I} [Fintype J] (s : SplitPlaces m r.factorial I U J) (γ : J → _) hγ i j k g (E :
       (s.φ i : ι) = ↑(s.φ j * (g * s.φ k * g⁻¹))) a : ∃ z ∈ Z (range s.v), ∀ n, z (γ n) = ite (n =
-      i) a 0 - ite (n = j) a 0 - ite (n = k) ((cycCharMod Ω m g).1 • M.ρ g⁻¹ a) 0 :=
+      i) a 0 - ite (n = j) a 0 - ite (n = k) ((cycCharMod Ω m g).val • M.ρ g⁻¹ a) 0 :=
       (s.power_residue_reciprocity γ hγ hU).rec fun b ⟨h, t⟩ ↦ by
       as_aux_lemma =>
         obtain ⟨⟨P, hP, _⟩, _, _⟩ := t.2 ⟨fun _ ↦ not_isReal_iff_isComplex.1 (exists_isComplexConj
           U.1.1 · |>.rec (flip hc ·.2))⟩ (Pi.single (i, 1) 1 - Pi.single (j, 1) 1 - Pi.single (k,
-          mk g⁻¹) ↑(cycCharMod Ω m (s.φ j * g))) (fun y ↦ (y.1.exists_nsmul (ne m)).rec fun x q ↦
-          (rootPowHom Ω m).2.1 (by simp [q, sub_mul, mul_comm (b _ _), map_cycCharMod_mul, h _ x,
+          mk g⁻¹) ↑(cycCharMod Ω m (s.φ j * g))) (fun y ↦ (y.val.exists_nsmul (ne m)).rec fun x q ↦
+          (rootPowHom Ω m).property.1 (by
+              simp [q, sub_mul, mul_comm (b _ _), map_cycCharMod_mul, h _ x,
           ← hN E, -map_mul, unitsRep.map_mul, h (fixedSUnitsRep _ U g⁻¹ y) _
-          (q ▸ map_nsmul (unitsRep _) ..).symm])) a, Classical.skolem.1 (mk_out_eq_mul U.1.1)
+          (q ▸ map_nsmul (unitsRep _) ..).symm])) a,
+          Classical.skolem.1 (mk_out_eq_mul U.toOpenSubgroup.toSubgroup)
         have c x g (e : g • x = x) := sub_eq_of_eq_add' (e ▸ hP.2.1 ..)
         have f B h g e := c (.inl ⟨B, h⟩) g congr(.inl ⟨$e, _⟩)
         use P.2, ⟨⟨trivialisedCocycles.snd_mem_Z1 hP, fun g ⟨v, n, B, k⟩ ↦
@@ -229,7 +239,7 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
         simp [*, apply_ite (M.ρ _), ite_and, -mk_inv, ← mk_one, ZMod.map_smul, s.isFrob, sub_smul]
     as_aux_lemma =>
       have T (i j k : ι) (g : Gal(Ω/K)) (E : (s.φ i : ι) = ↑(s.φ j * (g * s.φ k * g⁻¹)))
-          (a : M) : ν i a = ν j a + ν k ((cycCharMod Ω m g).1 • M.ρ g⁻¹ a) :=
+          (a : M) : ν i a = ν j a + ν k ((cycCharMod Ω m g).val • M.ρ g⁻¹ a) :=
         (fam s _ hγ i j k g E a).elim fun _ h ↦ by
           simpa [h, apply_ite (ν _), ι, sub_eq_iff_eq_add'] using (hν _ h.1)
       have atOne (a : M) : ν 1 a = 0 := by
@@ -240,8 +250,8 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
       · ext a
         have identify := T i (s.φ i) 1 1 (by simp [oneInSubgroup, ↓hκ, (s.isFrob i).2]) a
         simpa only [atOne, add_zero] using identify.symm
-      · exact T _ _ _ g (by simp [↓hκ, mul_mem ha (U.2.1 _ hb _), ha, hb])
-      have levelNotMem j (hj : (r.factorial : 𝓞 K) ∈ (v j).1) : False :=
+      · exact T _ _ _ g (by simp [↓hκ, mul_mem ha (U.isNormal'.conj_mem _ hb _), ha, hb])
+      have levelNotMem j (hj : (r.factorial : 𝓞 K) ∈ (v j).asIdeal) : False :=
         (H j).1 (by simp [F.mem_toFinset, hj])
       have placeNotMem i j : s.v i ≠ v j :=
         fun equal ↦ (H j).1 (mem_union_right _ (mem_image.2 ⟨i, mem_univ _, equal⟩))
@@ -252,7 +262,7 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
       let generators : ι ⊕ J → Gal(Ω/K) := Sum.elim γ δ
       have tameGenerators (j : ι ⊕ J) : IsTameGeneratorFor m (s'.valRing j) (generators j) :=
         Sum.rec hγ tame j
-      let quotient : Gal(Ω/K) →* ι := QuotientGroup.mk' O.1.1
+      let quotient : Gal(Ω/K) →* ι := QuotientGroup.mk' O.toOpenSubgroup.toSubgroup
       have quotientOne : quotient (s.φ 1) = 1 := (QuotientGroup.eq_one_iff _).2 oneInSubgroup
       have bridge (j : J) : quotient (φ j) = quotient (s.φ (quotient (φ j)) * s.φ 1) := by
         have positive := hκ (φ j) (frobenius j).2

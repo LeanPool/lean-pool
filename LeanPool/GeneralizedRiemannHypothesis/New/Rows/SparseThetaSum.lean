@@ -134,8 +134,8 @@ lemma firstMinimum_mul_le_hom {N} [NeZero N] (hd : ↑N ∈ differentIdeal ℤ (
     vecAtPoint_hom _ _ (vecToMat z), ratMap_mulVec_vecAtPoint]))
   have := S.firstMinimum_pos
   grw [firstMinimum_le (a _ (by simp_all [baseLattice]) (hY _)) (Function.ne_iff.1 fun H :
-    (vecToMat z * Y.1)ᵀ = 0 ↦
-    o (by simpa using! congr(matToVec ($Hᵀ * Y.2)))).choose_spec, b, hY']; simp [field]
+    (vecToMat z * Y.val)ᵀ = 0 ↦
+    o (by simpa using! congr(matToVec ($Hᵀ * Y.inv)))).choose_spec, b, hY']; simp [field]
 
 omit [Nonempty n] [Nonempty n'] in
 /-- For Ψ_t(y) = ψ(tr(yt)) modulo 𝔪 and an adelic vector z, ⟨v ⊗ Ψ_t ⊗ vac, ϱ(z)(w ⊗ Ψ_t ⊗ vac)⟩
@@ -154,7 +154,7 @@ lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S 
       traceChar t ∘ vecToMat = fun x ↦ 𝔪.primAddChar (x ⬝ᵥ 𝔪.reduction ∘ tLift) := by
     simp [funext_iff, tLift, hlift, trace, Matrix.mul_apply, dotProduct, sum_prod_type, traceChar,
       vecToMat]
-  let y : n' × n → 𝔸 E := finVec (star (idem 𝔪.places • 𝔪.generator⁻¹.1 • Subtype.val ∘ tLift))
+  let y : n' × n → 𝔸 E := finVec (star (idem 𝔪.places • 𝔪.generator⁻¹.val • Subtype.val ∘ tLift))
   let zf : n' × n → 𝔸 E := fun i ↦ (0, (z i).2)
   change _ = _ * (_ * vacuumFn zf)
   -- the pairing splits into a real and a finite part; `ϱ y` is unitary and cancels after `ϱ_swap`
@@ -177,7 +177,7 @@ lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S 
   · -- The phase of `ϱ zf` past `ϱ y` is the lift of `traceChar t` at `α⁻¹ z_f`.
     have h_beta : ((adelicHeis E (homSigns s s')).β zf y : ℂ) ^ 2 =
       (ψf E (algebraMap E (𝔸f E) j * ∑ x, star α.val *
-        (idem 𝔪.places * (𝔪.generator⁻¹.1 * (tLift x).1)) * (z x).2) : Circle) := by
+        (idem 𝔪.places * (𝔪.generator⁻¹.val * (tLift x).val)) * (z x).2) : Circle) := by
       simp [y, zf, finVec, adelicHeis, stdForm, stdAddChar, dotProduct, fst_sum, snd_sum,
         mulVec_diagonal, ← Circle.coe_pow, ← AddChar.map_nsmul_eq_pow,
         two_mul, ← map_add, ← add_mul]
@@ -185,7 +185,7 @@ lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S 
       mul_left_comm]
     simp [zf, finCoord, stdLattice.psi₀_apply, dotProduct, ← map_mul, ← map_sum, mul_sum,
       mul_assoc,
-      mul_left_comm, mul_comm (tLift _).1]
+      mul_left_comm, mul_comm (tLift _).val]
   · -- Otherwise `z_f` lies outside the support of the vacuum.
     have h_vac : vacuumFn zf = 0 := by simpa [zf, vacuumFn, finCoord] using hz
     simp only [h_vac, mul_zero]
@@ -194,7 +194,8 @@ lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S 
 τ, q > fnn′, Q homogeneous of degree d. Then for some Ψ mod 𝔪, θ[Ψ,Q](gu,hu′) is within
 (100(d+2q)/m²)^q(‖u‖‖u′‖)^{3q}‖v_Q‖² of ⟨v_Q, Ω(u,u′)v_Q⟩ for all real u, u′. -/
 lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeight γ ψ) (hb :
-  b.HasWeight γ' ψ') {c : E} (c0 : c ≠ 0) (hc : ∀ z, 𝔪.reduction z = 0 → ↑c * (α.1 * ↑z) ∈ Ô E) h m
+  b.HasWeight γ' ψ') {c : E} (c0 : c ≠ 0) (hc : ∀ z, 𝔪.reduction z = 0 → ↑c *
+  (α.val * ↑z) ∈ Ô E) h m
   q (m0 : 0 < m) (hm : ∀ w, m * ‖Φ w c‖ ≤ √(2 * .pi * (Φ w j).im) * ((S.move g).hom (T.move
   h)).firstMinimum) (hq : Fintype.card (InfinitePlace E × n' × n) < q) Q {v} (hv : v = polyVector _
   Q) (d : ℕ) (hQ : ∀ (c : ℝ) x, Q.eval (c • x) = c ^ d * Q.eval x) : ∃ Ψ, ∀ u u', ‖modKernel S T a b
@@ -206,7 +207,7 @@ lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (h
   have A (y : {y | c • y ∈ L.baseLattice ∧ y ≠ 0}) : m ≤ ‖WithLp.toLp 2
     (realCoord (L.vecAtPoint y))‖ := by
     grw [← mul_le_mul_iff_right₀ L.firstMinimum_pos, ← norm_smul_of_nonneg,
-      firstMinimum_le y.2.1, mul_comm, ← norm_smul_of_nonneg]
+      firstMinimum_le y.property.1, mul_comm, ← norm_smul_of_nonneg]
     · simp only [archCoords, ne_eq, Set.mem_ofPred_eq, AddMonoidHom.mk'_apply, LinearMap.map_smulₛₗ,
         Pi.smul_apply, smul_eq_mul, fst_mul, Pi.mul_apply, toAdele_apply_fst,
         EuclideanSpace.norm_eq, PiLp.smul_apply, Complex.real_smul, ← mul_assoc, Complex.norm_mul,
@@ -214,7 +215,8 @@ lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (h
         div_inv_eq_mul, firstMinimum_pos, Real.sqrt_nonneg, abs_of_nonneg, ← mul_rotate √_, m0]
       grw [hm]
     · simp only [le_of_lt, m0]
-    · simp only [ne_eq, Set.mem_ofPred_eq, smul_eq_zero, y.2.2, or_self, not_false_eq_true, c0]
+    · simp only [ne_eq, Set.mem_ofPred_eq, smul_eq_zero, y.property.2, or_self, not_false_eq_true,
+        c0]
     · simp only [firstMinimum_pos, le_of_lt]
   have ⟨p, r⟩ := tsum_inv_pow_le_of_separated (n := 2 * q) m0 (fun y z h ↦ by simpa [sub_div]
     using (A ⟨y - z, by grind [smul_sub, sub_mem]⟩)) A (by simp_all; omega)
@@ -242,7 +244,7 @@ lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (h
       Finset.expect, NNRat.smul_def, ← ZeroMemClass.zero_def, realCoord.eq_unfold, ← Pi.zero_def]
     simp [pairWeil, mul_mul_mul_comm _ _ (_ * _), ← coe_inv_eq_conj, mul_mul_mul_comm _ _⁻¹]
   · nth_grw 1 [Complex.re_le_norm, r, hq, hq, pow_mul, mul_assoc,
-      ← mul_pow, show ‖(pairHomInf _).1.1‖ ≤ maxOpNorm u * _ from
+      ← mul_pow, show ‖(pairHomInf _).val.val‖ ≤ maxOpNorm u * _ from
       (NonUnitalStarAlgHom.norm_apply_le
         ({ blockMatrix with .. } : _ →⋆ₙₐ[ℂ] Matrix (InfinitePlace E × n' × n) _ _) _).trans
         ((pi_norm_le_iff_of_nonempty _).2 fun w ↦ (norm_pairHom_le ..).trans (by

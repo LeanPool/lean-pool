@@ -50,8 +50,10 @@ def IsWeylAntisymm (t : (n → ℤ) → ℂ) := ∀ w : Perm n, ε ∘ w = ε �
 
 /-- The monoid of pairs (a, P), P a Laurent polynomial with coefficient 1 at x^a whose exponents
 γ are all ≥ 0 and satisfy ⟨l,γ⟩ < ⟨l,a⟩ unless γ = a. -/
-def leadingMonomials : Submonoid (Multiplicative (n → ℤ) × ℂ[n → ℤ]) := ⟨⟨{p | p.2.1 p.1.toAdd = 1 ∧
-  ∀ γ, p.2.1 γ ≠ 0 → 0 ≤ γ ∧ (γ = p.1.toAdd ∨ l ⬝ᵥ γ < l ⬝ᵥ p.1.toAdd)}, @fun a b ↦ by simp; grind
+def leadingMonomials : Submonoid (Multiplicative (n → ℤ) × ℂ[n → ℤ]) :=
+    ⟨⟨{p | p.2.coeff p.1.toAdd = 1 ∧
+  ∀ γ, p.2.coeff γ ≠ 0 → 0 ≤ γ ∧ (γ = p.1.toAdd ∨ l ⬝ᵥ γ < l ⬝ᵥ p.1.toAdd)}, @fun a b ↦ by
+  simp; grind
   [by simpa [subset_iff, mem_add] using a.2.support_coeff_mul_subset b.2, UniqueAdd, add_nonneg,
   coeff_mul_add_of_uniqueAdd, dotProduct_add, dotProduct_add l a.1.toAdd b.1.toAdd]⟩,
   by simp [← Finsupp.mem_support_iff]⟩
@@ -80,13 +82,14 @@ lemma rootProd_mem_leadingMonomials o (h : ∀ a b, l b < l a → o b < o a := b
 lemma torusEval_rootProd_ne_zero {x} : Injective x →
   torusEval x (l.rootProd r) ≠ 0 := by simp [prod_eq_zero_iff]; grind [Circle.ext]
 
-lemma alternant_apply γ : (alternant ε ν).1 γ = ∑ w : Perm n,
+lemma alternant_apply γ : (alternant ε ν).coeff γ = ∑ w : Perm n,
   ite (ε ∘ w = ε ∧ ν ∘ w = γ) ↑w.sign 0 := by simp [alternant, ite_and, Finsupp.single_apply]
 
 /-- At a point x of the torus, the alternant Σ sgn(w) x^{ν∘w} over the permutations w preserving ε
 equals the determinant of the matrix with (a,b) entry x_a^{ν_b} if ε_a = ε_b and 0 otherwise. -/
 lemma torusEval_alternant x : torusEval x (alternant ε ν) = det (of fun a b ↦ ite (ε a = ε b) ((x
-  a).1 ^ ν b) 0) := .trans (by simp [alternant, det_apply', prod_ite_zero, comm]) (det_transpose _)
+  a).val ^ ν b) 0) := .trans (by
+  simp [alternant, det_apply', prod_ite_zero, comm]) (det_transpose _)
 
 @[fun_prop] lemma continuous_torusEval : Continuous (torusEval · P) := by continuity
 
@@ -102,13 +105,14 @@ lemma denseRange_torusEval : DenseRange fun P ↦ ContinuousMap.mk (@torusEval n
   ← Finsupp.range_linearCombination] using (⟨⟨·⟩, by ext; simp [← homeomorphCircle_apply]⟩))
 
 lemma torusEval_comp_perm x : torusEval (x ∘ w) P =
-  torusEval x ⟨P.1.equivMapDomain (w.arrowCongr 1)⟩ := by simp [-Finsupp.sum]; grind [w.prod_comp]
+  torusEval x ⟨P.coeff.equivMapDomain (w.arrowCongr 1)⟩ := by
+      simp [-Finsupp.sum]; grind [w.prod_comp]
 
 lemma torusEval_comp_eq_mul_iff {c} : (∀ x, torusEval (x ∘ w) P = c * torusEval x P) ↔ ∀ ν,
-  P.1 (ν ∘ w) = c * P.1 ν := by simpa [↓torusEval_comp_perm, ← coeff_inj,
+  P.coeff (ν ∘ w) = c * P.coeff ν := by simpa [↓torusEval_comp_perm, ← coeff_inj,
   Finsupp.ext_iff] using! Iff.intro (eq_of_torusEval_eq (Q := c • P)) (by lia)
 
-lemma isWeylAntisymm_alternant : IsWeylAntisymm ε (alternant ε ν).1 := by simp_all
+lemma isWeylAntisymm_alternant : IsWeylAntisymm ε (alternant ε ν).coeff := by simp_all
   [↓torusEval_alternant, ← torusEval_comp_eq_mul_iff, ← det_permute, submatrix]
 
 variable {l w} (hl : l.Injective) (x)
@@ -141,7 +145,7 @@ lemma torusEval_rootProd_noncompact_comp (hw : ε ∘ w = ε) x : torusEval (x �
     rw [prod_equiv (w.prodCongr w)] <;> aesop
 
 lemma alternant_coeff_of_isKDominant (h : IsKDominant ε (-l) ν) (h' : IsKDominant ε (-l) ν') :
-    (alternant ε (ν + l.lowerCount Eq)).1 (ν' + l.lowerCount Eq) = ite (ν' = ν) 1 0 := by
+    (alternant ε (ν + l.lowerCount Eq)).coeff (ν' + l.lowerCount Eq) = ite (ν' = ν) 1 0 := by
   rw [alternant_apply, sum_eq_single 1 fun w _ _ ↦ ?_] <;> simp [comm]
   have ⟨i, k⟩ := w.support.exists_max_image l (by_contra (by simpa))
   have (i j) h : (_ on l.lowerCount Eq) j i :=

@@ -90,18 +90,20 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
   obtain ⟨d1, ⟨p, q⟩, ⟨_, ⟨B, rfl⟩, hG⟩, K, ⟨dq⟩, _, _, x, hR, T⟩ := _root_.GRH.formalDegree_pos hg,
     exists_equiv_decrPosition (h ()).1,
     CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.1 (weylGram_posDef.isStrictlyPositive
-    (n := WeylIndex D.shape.κ w)), isIdempotentKernel_psiInFrame (p := D.unitarySignFrameY.1) hg,
+    (n := WeylIndex D.shape.κ w)), isIdempotentKernel_psiInFrame (p :=
+    D.unitarySignFrameY.toSignFrame) hg,
     Orbital.harish_chandra_degree_and_orbital (hg.mono D.le_of_hasLogBound),
     D.shape.besselGraphMeasure_isMulRightInvariant, D.shape.besselGraphMeasure_finiteOnCompacts,
     ((D.exists_isSteep false).choose_spec v).exists_isTwoFactor_besselPairHom (b :=
     D.b) (.swap (.inr ()) i) (by simpa using (L · |>.1)) D.le_of_hasLogBound
     (by grw [show D.κ .. ≤ D.a by grind [κ]]; use D.le_of_hasLogBound) D.le_of_hasLogBound
-  let φ := MulSemiringAction.toAlgEquiv ℂ (type_of% B.1) (ConjAct.toConjAct B)
+  let φ := MulSemiringAction.toAlgEquiv ℂ (type_of% B.val) (ConjAct.toConjAct B)
   -- `rep` is Sym^(κ v 1) in an orthonormal basis for the Gram form
   let rep : U (1 : Matrix D.shape.κ _ ℂ) →* unitaryGroup _ ℂ := .mk' (fun h ↦ ⟨φ (schur w fun _ ↦
     h), by simpa [mem_unitaryGroup_iff', φ, hG, star, ← U.inv_val_eq_conjTranspose,
     conjTranspose_nonsing_inv, mul_assoc]
-    using congr(B.1ᴴ⁻¹ * $(PolyRep.schur_conjTranspose_weylGram_schur .refl (κ := w) (fun _ ↦ h.1.1)
+    using congr(B.valᴴ⁻¹ * $(PolyRep.schur_conjTranspose_weylGram_schur .refl (κ := w) (fun _ ↦
+    h.val.val)
              fun _ ↦ h) * B⁻¹)⟩) (by simp [schur_mul_left])
   let : MeasurableMul D.shape.besselGraph :=
     ⟨fun a ↦ (continuous_const_mul a).measurable, fun a ↦ (continuous_mul_const a).measurable⟩
@@ -114,9 +116,10 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
       ConjAct.ofConjAct_toConjAct,
     coe_units_inv, MonoidHom.mk'_apply, rep, φ]
     fun_prop) (v :=
-    .toLp ..) (fun k ↦ (dotProduct_comm (_ *ᵥ B.1 *ᵥ highestVector w u) (star (_ *ᵥ _))).trans (by
+    .toLp ..) (fun k ↦ (dotProduct_comm (_ *ᵥ B.val *ᵥ highestVector w u) (star (_ *ᵥ _))).trans (by
     simpa [weylRep, hG, q, rep, φ, ↓star_mulVec, ↓star_highestVector, highestVector,
-      dotProduct_mulVec, mul_assoc, dsCoeff_of_mem_maxCompactU (h.hasGap () 0) (k := ⟨k, _⟩) k.2,
+      dotProduct_mulVec, mul_assoc, dsCoeff_of_mem_maxCompactU (h.hasGap () 0) (k :=
+      ⟨k, _⟩) k.property,
       _root_.funext (h.lowestKType_eq _)] using! weylRep_coeff_eq_prod_weightMinors (κ := w) (e :=
       0) (fun _ ↦ p) _)) hg D.le_of_hasLogBound (T.laplace_method (β := D.b ^ 3)
     D.shape.besselGraphMeasure hg (h.hasGap ..)
@@ -124,7 +127,8 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     D.le_of_hasLogBound) (isProperMap_fst_besselPairHom x) (.subtype_mk (by
       simp only [SubmonoidClass.subtype_apply, MonoidHom.coe_snd]
       fun_prop) _) fun s
-    _ ↦ (CStarRing.norm_of_mem_unitary (U_one_mem_unitaryGroup s.1.2)).trans_le D.le_of_hasLogBound)
+    _ ↦ (CStarRing.norm_of_mem_unitary (U_one_mem_unitaryGroup s.val.2)).trans_le
+    D.le_of_hasLogBound)
   obtain ⟨F, V, fx, t⟩ := (pow_mul D.b .. ▸ hS).exists_cut_isCutPair hg hL D.f hR
     D.le_of_hasLogBound (ck ▸ D.nat_le_of_hasLogBound) D.le_of_hasLogBound D.nat_le_of_hasLogBound
   have s := t.isBesselFunction .full
@@ -137,9 +141,11 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     lt_tsub_iff_right.2 (ck.ge.trans_lt' D.nat_lt_of_hasLogBound),
     ck.ge.trans' D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound, D.le_of_hasLogBound⟩ d1 ((k _
     le_rfl).elim fun _ j ↦ by simpa [j] using (j.2 []).2.2) ?_).choose_spec⟩, dq, ⟨star B, (star
-    B)⁻¹.1, by simp [s.3, rep, φ, w, ← mul_assoc, hG ▸ weylGram_mul_schur _, ← star_mul]⟩,
-    fun y i ↦ by simpa [← integral_comp_frameEquiv (p := D.unitarySignFrameY.1), K.3] using!
-    (eval_integral_piLp (s.integrable_smul K.2.comp_inv y).eval_piLp i).symm.trans congr($fx y i)
+    B)⁻¹.val, by simp [s.map_H, rep, φ, w, ← mul_assoc, hG ▸ weylGram_mul_schur _, ← star_mul]⟩,
+    fun y i ↦ by simpa [← integral_comp_frameEquiv (p := D.unitarySignFrameY.toSignFrame),
+        K.apply_inv] using!
+    (eval_integral_piLp (s.integrable_smul K.integrable.comp_inv y).eval_piLp i).symm.trans
+        congr($fx y i)
   rify at hL
   simp only [dq, Shape.bandConst, volU, ck, sphereDensity, add_tsub_cancel_right, one_pow, mul_one,
     prod_div_distrib, ↓card_rowIndex]; rw [weylDimensionPoly,
@@ -164,24 +170,25 @@ instance Data.instLbHPowRealNatOfNatϱHMulLb : D.HasLogLower (ofNat(2) ^ D.ϱ) (
   use D.le_of_hasLogBound⟩
 
 private lemma chosen_dvd_iff (r : Ô D.E) : ↑(D.g 0 * D.g 1) ∣ r ↔
-    ∀ p : Σ i, D.ChosenPlace i, reduceAt p.2 r = 0 ∧ reduceAt p.2.1 (star r) = 0 := by
+    ∀ p : Σ i, D.ChosenPlace i, reduceAt p.2 r = 0 ∧ reduceAt p.2.val (star r) = 0 := by
   rw [Sigma.forall]
   have primeDivisor (i : Fin 2) : ↑(D.g i) ∣ r ↔
       ∀ p : D.ChosenPlace i, reduceAt p r = 0 ∧ reduceAt (p : FinPlace D.E) (star r) = 0 := by
     rw [← map_natCast (algebraMap (𝓞 D.E) (Ô D.E))]
     rw [dvd_iff_reduceAt_eq_zero (a := (D.g i : 𝓞 D.E))
       (Parameters.intValuation_p · (Parameters.not_dvd_N₁_mul_d_of_modEq_one (D.g_modEq_one i)))]
-    have starAbove (w : FinPlace D.E) (hw : ↑(D.g i) ∈ w.1) : ↑(D.g i) ∈ (star w).1 := by
+    have starAbove (w : FinPlace D.E) (hw : ↑(D.g i) ∈ w.asIdeal) : ↑(D.g i) ∈
+        (star w).asIdeal := by
       simpa using hw
     constructor
     · intro h p
-      exact ⟨h p.1 p.2.2, by simpa using h (star p.1) (starAbove p.1 p.2.2)⟩
+      exact ⟨h p.val p.property.2, by simpa using h (star p.val) (starAbove p.val p.property.2)⟩
     · intro h w hw
       by_cases chosen : D.IsChosen w
       · exact (h ⟨w, chosen, hw⟩).1
       · have hz := (h ⟨star w, (D.isChosen_star_iff hw).2 chosen, starAbove w hw⟩).2
         apply reduceAt_eq_zero.2
-        exact (star_star w) ▸ (by simpa using hz : Valued.v (r.1 (star (star w))) < 1)
+        exact (star_star w) ▸ (by simpa using hz : Valued.v (r.val (star (star w))) < 1)
   have coprime : (D.g 0).Coprime (D.g 1) := by
     rw [Nat.coprime_primes (D.g_prime _) (D.g_prime _)]
     exact D.g_injective.ne (by omega)
@@ -198,7 +205,7 @@ noncomputable def Data.filling : Filling D.E D.shape := by
     piBar := D.piIdele
     ϖ := P.ϖ D.s
     b := D.b
-    chosenPlaces := fun i ↦ {w : FinPlace D.E | D.piGBar ∈ w.1 ∧ (D.g i : 𝓞 D.E) ∈ w.1}
+    chosenPlaces := fun i ↦ {w : FinPlace D.E | D.piGBar ∈ w.asIdeal ∧ (D.g i : 𝓞 D.E) ∈ w.asIdeal}
     fintypeChosen := fun i ↦ inferInstanceAs (Fintype (D.ChosenPlace i))
     columnLevel := D.columnLevel 0
     aut_columnLevel := D.classAut_columnLevel_eq_bot
@@ -213,7 +220,7 @@ noncomputable def Data.filling : Filling D.E D.shape := by
     chosenPlaces_q := fun _ _ hw ↦ D.q_eq_g hw.2
     chosenPlaces_injective := by
       change Function.Injective D.chosen
-      exact D.isConjApart_chosen.1
+      exact D.isConjApart_chosen.injective
     star_notMem_chosenPlaces := fun h h' ↦ IsChosen.not_star h.1 h'.1
     g_dvd_iff := by exact chosen_dvd_iff D
     card_chosenPlaces := fun i ↦ by

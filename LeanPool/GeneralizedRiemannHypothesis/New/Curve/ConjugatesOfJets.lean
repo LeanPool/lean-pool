@@ -59,7 +59,7 @@ lemma omega_mem_standardData {ε} {V : Space (E P s) n ε} {p : ℕ} [q : Fact p
   {δ f g} (hg : g ∈ integralAbove n p) (hf : f ∈ standardData V δ) : V.ω (1,
   g) f ∈ standardData V δ := by
   have m {x : n → 𝔸f (P.E s)} (h : x ∈ integralAfter δ (↑p ∈ ·.1)) :
-      g.1.1 *ᵥ x ∈ integralAfter δ (↑p ∈ ·.1) := fun i w e ↦ by
+      g.val.val *ᵥ x ∈ integralAfter δ (↑p ∈ ·.1) := fun i w e ↦ by
     simpa [Finset.mul_sum, mulVec, dotProduct, mul_left_comm] using!
       (mulVec_mem_intVectors_iff (hg w e)).2 (h · w e) i
   refine span_induction ?_ (by simp) (by aesop) (by aesop) hf
@@ -69,7 +69,8 @@ lemma omega_mem_standardData {ε} {V : Space (E P s) n ε} {p : ℕ} [q : Fact p
     (⟨_, show ‖_‖ ≤ 1 by simp_all
       [norm_finMultiplier_eq_one, ← Complex.mul_conj', ← finMultiplier_inv]⟩ : embValRing) (by
     simpa only [← map_smul, smul_finsum] using! finHeisOp_mem_standardData (m h) (finsum_induction _
-      (by simp) (by bound) fun q ↦ subset_span ⟨_, m (integralAfter.of_integral q.out.2), rfl⟩))
+      (by simp) (by bound) fun q ↦ subset_span ⟨_, m (integralAfter.of_integral q.out.property),
+      rfl⟩))
 
 /-- Let V be standard, f standard data for ι and δ, and L a ℂ-linear form on power series. If |ι
 L(Θ)| ≤ r whenever ιΘ is a theta product in `Parameters.thetaProducts` with scale c·s₁, then |ι L| ≤
@@ -80,7 +81,7 @@ lemma norm_jetSeries_le {ε} {V : Space (E P s) n ε} {p : ℕ} [q : Fact p.Prim
   r) : ‖ιₚ (L (V.jetSeries (c * P.jetScale s) f))‖ ≤ r := by
   let M := p * (P.d * P.N₁ s) ^ 6 + 1
   obtain ⟨hM, _, _, w, k, hw, -⟩ := (by simp [M] : p.Coprime M), P.exists_isTightFrame s (by
-    unfold M; grw [← q.1.one_le]; lia : _ * 1 ≤ M * M)
+    unfold M; grw [← q.out.one_le]; lia : _ * 1 ≤ M * M)
   obtain ⟨F, hW, hF, -, K, y, _, hy, _, hs⟩ := exists_finitePart_of_isTightFrame V M (by simp :
     M * M ≠ 0) (by simp) hw.repeat_vectors (fun _ ↦ (1, 0)) (by simp) omega₀_mem_cmCurve_lattice
     (by simp [QuadField.area_eq_of_eq_scaledIdeal latticeModule_cmCurve])
@@ -98,10 +99,11 @@ lemma norm_jetSeries_le {ε} {V : Space (E P s) n ε} {p : ℕ} [q : Fact p.Prim
     RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
     MonoidHom.coe_ofClass, ZeroHom.coe_mk, map_mul, norm_mul, norm_map_psi₀, one_mul, ge_iff_le]
   have ⟨_, h', hN⟩ := exists_forall_mul_mem_Ô (finiteImage (algebraMap P.K _ δ * M • γ ·))
-  obtain ⟨_, m, _, ⟨⟩⟩ := WfDvdMonoid.max_power_factor h' q.1
+  obtain ⟨_, m, _, ⟨⟩⟩ := WfDvdMonoid.max_power_factor h' q.out
   use H _ ⟨_, _, _, _, m * M * M, _ / M / _ * (_ * _), _, hw.repeat_vectors, by
     simp [hF, PowerSeries.map_subst, linearSeries, smul_eq_C_mul, apply_ite, monomialSection]
-    rfl, by grind [q.1.dvd_mul, q.1.coprime_iff_not_dvd], by simp [hM.norm_natCast_eq_one, jetScale,
+    rfl, by grind [q.out.dvd_mul, q.out.coprime_iff_not_dvd], by
+    simp [hM.norm_natCast_eq_one, jetScale,
     field], fun (i, t) ↦ by convert neg_mem (mul_mem_of_quadInt _ (herm_mem_quadInt (_ * m • M • _)
     (mem_Ô.2 fun w ↦ by_cases (by simpa [finiteImage, add_sub, -smul_eq_mul] using nsmul_mem
                                     (sub_mem (nsmul_mem (add_mem h (integralAfter.of_integral hγ))
@@ -146,10 +148,10 @@ lemma pairWeil_mem_standardData {δ f} (ha : a.HasWeight e ψ) (hb : b.HasWeight
 /-- Theta kernel of scale c, Ψ in Std_δ, x, y integral above p, d equal to diag(u_τ) under
 `adeleExtension` at each τ. If all jet entries of all f in Std_δ, weighted by the u_τ, have
 p-adic norm ≤ B, then ω(1, xdy)Ψ multiplies gauges by at most max(B, 0). -/
-lemma mem_raises_of_jet_bound {Ψ δ} (hΦ : Ψ.1 ∈ standardData _ δ) {x d y} (hx :
-  x ∈ integralAbove _ p) (hy : y ∈ integralAbove _ p) {u : _ → _} (hu : ∀ τ, d.1.1.map
+lemma mem_raises_of_jet_bound {Ψ δ} (hΦ : Ψ.val ∈ standardData _ δ) {x d y} (hx :
+  x ∈ integralAbove _ p) (hy : y ∈ integralAbove _ p) {u : _ → _} (hu : ∀ τ, d.val.val.map
   (adeleExtension (weightEmbedding ιₚ τ)) = diagonal (u τ)) {B} (h : ∀ f ∈ standardData _ δ, ∀ i' i,
-  (∏ τ, (∏ b, ‖u τ b‖) ^ ea τ * ∏ h, ∏ j, ∏ t, ‖u τ ((i' τ).1 h j t)‖) * ‖ιₚ (schurJet κ
+  (∏ τ, (∏ b, ‖u τ b‖) ^ ea τ * ∏ h, ∏ j, ∏ t, ‖u τ ((i' τ).val h j t)‖) * ‖ιₚ (schurJet κ
   (((stdSpace _ n).hom (stdSpace ..)).jetSeries c f) i' i)‖ ≤ B) : let k := thetaKernel hκ c ha hb K
   k.ω (1, x * d * y) Ψ ∈ k.raises 1 1 B := fun g g' ξ ↦ by
   obtain ⟨⟨γ, k, -⟩, ε, _, hd⟩ := exists_mul_mem_integralAbove p g 1,
@@ -162,7 +164,7 @@ lemma mem_raises_of_jet_bound {Ψ δ} (hΦ : Ψ.1 ∈ standardData _ δ) {x d y}
 
 /-- For a theta kernel of scale c·per and δ ≠ 0, a datum Φ ∈ Std_δ multiplies gauges at ι by at
 most |ι(c)/ι(δBard)|^L, L the number of boxes in columns of κ of height below the rank n'. -/
-lemma mem_raises_of_standardData {Φ δ} (h0 : δ ≠ 0) (hΦ : Φ.1 ∈ standardData _ δ) :
+lemma mem_raises_of_standardData {Φ δ} (h0 : δ ≠ 0) (hΦ : Φ.val ∈ standardData _ δ) :
   Φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1 ((‖ιₚ c‖ / ‖ιₚ (star ↑δ * P.d)‖) ^
   boxes κ (card n')) := by
   have := ne P.d; convert mem_raises_of_jet_bound hΦ (x := 1) (d := 1) (y := 1) (u := 1) _
@@ -174,7 +176,8 @@ lemma mem_raises_of_standardData {Φ δ} (h0 : δ ≠ 0) (hΦ : Φ.1 ∈ standar
 L = `boxes` κ |n′|, then the theta kernel of scale c·per with datum M·f does not increase
 p-adic gauges (`Kernel.raises`). -/
 lemma mem_raises_of_dvd {N d M : ℕ} [NeZero N] f (hf :
-  (d : ℂ) • f.1 ∈ standardData _ N) (hc : ‖ιₚ c‖ ≤ 1) (hM : d * (N * P.d) ^ boxes κ (card n') ∣ M) :
+  (d : ℂ) • f.val ∈ standardData _ N) (hc : ‖ιₚ c‖ ≤ 1) (hM : d *
+  (N * P.d) ^ boxes κ (card n') ∣ M) :
   (M : ℂ) • f ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1 1 := by
   rw [hM.choose_spec, mul_rotate, Nat.cast_mul, mul_smul]
   use Kernel.smul_mem_raises _ (mem_raises_of_standardData out hf)
@@ -187,11 +190,12 @@ private lemma norm_omega_vac_mul_le {n : Type} [Fintype n] {V : Space (P.E s) n 
     (k : a ≤ √((exp ((C : ℝ) * ((P.N₀ : ℝ) * towerDeg s) ^ 2) ^ card n) ^ 2)) :
     a * ‖V.ω g V.vacElem y‖ ≤
       exp (((C : ℝ) + (2 * (P.d : ℝ) + 6)) * ((P.N₀ : ℝ) * towerDeg s * card n + 1) ^ 2) := by
-  let T := {γ | ∀ i, WeilData.α⁻¹.1 * ((V.move g).vecAtPoint γ i).2 ∈ Ô _}
+  let T := {γ | ∀ i, WeilData.α⁻¹.val * ((V.move g).vecAtPoint γ i).2 ∈ Ô _}
   choose hs hl using tsum_le_of_separated (I := T) one_pos (Nat.cast_nonneg _)
     (fun γ δ _ ↦ (one_le_firstMinimum).trans (map_sub (V.move g).archCoords .. ▸ firstMinimum_le (by
     simpa [WeilData.α, baseLattice, ↓← nsmul_eq_mul, mul_sub] using fun i ↦ mul_mem P.N₁_mul_α_mem
-      (sub_mem (γ.2 i) (δ.2 i))) (by simpa [-nsmul_eq_mul, ne, sub_ne_zero, coe_inj]))) (fun _ ↦
+      (sub_mem (γ.property i) (δ.property i))) (by
+      simpa [-nsmul_eq_mul, ne, sub_ne_zero, coe_inj]))) (fun _ ↦
     one_le_exp (norm_nonneg _)) (by grw [map_nsmul, norm_nsmul_le, lt_add_one ‖archCoords _ ·‖,
     add_one_le_exp]) (lt_add_one _) (by simpa using add_one_le_exp _)
   set D : ℝ := Nat.cast _ + 1
@@ -226,7 +230,7 @@ lemma exists_semilinear_isJetConjugate [i : V.IsStd] {R} (hR : Set.IsConjDisjoin
   (∀ x g y, ‖L (V.ϱ (finVec x) (V.ω (1, g) (intVacuum V))) y‖ ≤
   exp (P.c * (P.N₁ s * card n + 1) ^ 2)) ∧ ∀ Ψ, IsSchwartzBruhat R Ψ → L (V.name R Ψ V.vacElem) =
   c • V.ω (1, scalarFin n z) (V.name R (σ ∘ Ψ) V.vacElem) := by
-  cases i.1
+  cases i.signs_eq_one
   choose B _ _ W h₀ sp t _ W' ht hJ using P.exists_isJetConjugate_generator.choose_spec s
   let L := (((rename ((placePerm s σ).symm.prodCongr 1)).toLinearMap ∘ₗ V.jetSeries
     (t V σ)).domRestrict V.finitePart).leftInverse ∘ₛₗ .mk (R := ℂ) (σ :=

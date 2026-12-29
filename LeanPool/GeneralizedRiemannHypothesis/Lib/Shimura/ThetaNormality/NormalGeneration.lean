@@ -55,7 +55,8 @@ lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
     (this.2 ·.1)).finite_le (inclusion (hr ▸ subset_span))
   let A := (aeval (R := O) k).range
   obtain ⟨⟨⟨p, ⟨_, h₁⟩, h₂⟩⟩, t, ht⟩ := nonempty_minimalPrimes (span_singleton_ne_top
-    (x := algebraMap O A x) (x.2 ∘ hl.1 _ ∘ .map A.val)), exists_isTranscendenceBasis A ℂ
+    (x := algebraMap O A x) (x.property ∘ hl.map_nonunit _ ∘ .map A.val)),
+    exists_isTranscendenceBasis A ℂ
   have P {σ} : (p.map (@C A σ _)).IsPrime := p.mk_ker ▸ ker_map (Ideal.Quotient.mk p) ▸ .comap _
   let e : _ ≃+* (Algebra.adjoin ..).toSubring := ht.1.aevalEquiv.toRingEquiv
   obtain ⟨U, hU, hl⟩ := (LocalSubring.ofPrime _ ((p.map C).map e)).exists_le_valuationSubring
@@ -81,11 +82,12 @@ lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
   exact Exists₂.imp (by have := h.ne_zero; simp [V.smul_def, field]) ((radical_eq_sInf
     ((Algebra.linearMap ..).range.comap (.smulRight .id z))).ge (mem_sInf.2 fun J ⟨j, hJ⟩ ↦
     hJ.radical_le_iff.2
-    ((e.surjective.exists.1 (ht.isAlgebraic.1 z).exists_integral_multiple).elim fun w ⟨h0, d⟩ ↦ by
+    ((e.surjective.exists.1 (ht.isAlgebraic.isAlgebraic z).exists_integral_multiple).elim fun w ⟨h0,
+    d⟩ ↦ by
     obtain ⟨n, u, hu, w, rfl⟩ := w.exists_fin_rename
     simpa [↓map_le_iff_le_comap, LE.le] using! ((((J.comap this).comap e).comap (rename
       u)).eq_of_le_of_height_le (fun a m ↦ mem_map_C_iff.2 (coeff_rename_mapDomain u hu a · ▸
-      mem_map_C_iff.1 (by simpa using H.le (le_maximalIdeal (hJ.under U).1 m)) _))
+      mem_map_C_iff.1 (by simpa using H.le (le_maximalIdeal (hJ.under U).ne_top' m)) _))
       ((height_le_one_of_isPrincipal_of_mem_minimalPrimes _ _ ⟨⟨P, map_mono h₁⟩, fun _ ⟨_, k⟩ h ↦
       map_le_of_le_comap (h₂ ⟨.comap _, le_comap_of_map_le k⟩ ((comap_mono h).trans_eq
       p.comap_map_eq_self_of_faithfullyFlat))⟩).trans (by simpa [Order.one_le_iff_ne_zero,
@@ -136,7 +138,7 @@ lemma dualLattice_nsmul_le {L₀} (hr : r ≠ 0) (h : ∀ u, r • u ∈ L → u
 variable [IsFullRankLattice L]
 
 lemma IsAmpleType.thetaNorm_thetaShift (G : IsAmpleType B χ) (hu : u ∈ B.dualLattice) :
-  B.thetaNorm v (B.thetaShift u f) = B.thetaNorm v f := have := G.2
+  B.thetaNorm v (B.thetaShift u f) = B.thetaNorm v f := have := G.isPosRiemann
   .trans (iSup_congr (G.sizeAt_thetaShift ⟨_,
     G.exists_nsmul_mem_of_mem_dualLattice.imp (by tauto)⟩)) (Equiv.addRight _).iSup_comp
 
@@ -149,7 +151,8 @@ noncomputable def HasGoodReduction.normBall (_ : HasGoodReduction B χ v r) f :=
 
 @[local simp, local grind =] lemma HasGoodReduction.mem_normBall : f ∈ G.normBall g ↔
   f ∈ B.thetaSpace χ ∧ B.thetaNorm v f ≤ B.thetaNorm v
-  g := by simpa +contextual [normBall, ciSup_le_iff (bddAbove_of_mem_sizes ⟨G.1, _⟩)] using by tauto
+  g := by simpa +contextual [normBall, ciSup_le_iff (bddAbove_of_mem_sizes ⟨G.toIsAmpleType, _⟩)]
+      using by tauto
 
 @[local grind .] lemma HasGoodReduction.thetaShift_mem_normBall : u ∈ B.dualLattice → f ∈ G.normBall
   g → B.thetaShift u f ∈ G.normBall g := by grind [G.thetaNorm_thetaShift, G.thetaShift_mem_of_dual]
@@ -157,7 +160,8 @@ noncomputable def HasGoodReduction.normBall (_ : HasGoodReduction B χ v r) f :=
 include G in
 omit [IsFullRankLattice L] in
 lemma HasGoodReduction.pow j : HasGoodReduction (r ^ j • B) (χ ^ r ^ j) v r := { G.nsmul (by grind
-  [HasGoodReduction]), G with dual_torsion := G.dual_torsion.imp' (· * r ^ j) (by simp_all [G.3,
+  [HasGoodReduction]), G with dual_torsion := G.dual_torsion.imp' (· * r ^ j) (by
+  simp_all [G.val_eq_one,
   mul_smul, mem_dualLattice_nsmul]) }
 
 include G hf f0 le Z Hf Hg s in
@@ -205,7 +209,7 @@ lemma HasGoodReduction.normBall_pow (R : HasGoodReduction (r • B) (χ ^ r) v r
       simp; grind)) <;> grind [Y.thetaShift_mem, Submodule.mul_mem_mul, Submodule.pow_mem_pow,
       thetaShift_mul, (dualLattice_nsmul_le _ dv ·), thetaShift_pow, succ_nsmul,
       mem_dualLattice_nsmul, HasGoodReduction, sizeAt_mul, G.thetaNorm_thetaShift,
-      G.thetaShift_mem_of_dual, G.hasMultiplicativeNorm ⟨G.nsmul _, _⟩ ⟨G.1, _⟩]) h
+      G.thetaShift_mem_of_dual, G.hasMultiplicativeNorm ⟨G.nsmul _, _⟩ ⟨G.toIsAmpleType, _⟩]) h
 
 include hf Z Hf dv in
 /-- Integral normal generation: under good reduction, if f is a theta function for (L, χ) and

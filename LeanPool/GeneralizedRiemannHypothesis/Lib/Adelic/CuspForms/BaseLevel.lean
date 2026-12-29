@@ -70,7 +70,7 @@ variable {V κ S a f v w t} (x : Isotypic V κ)
 
 /-- A chosen system of Hecke eigenvalues, one sequence for each finite place, whose isotypic
 space is x. -/
-abbrev Isotypic.heckeEigenvalues := x.2.choose
+abbrev Isotypic.heckeEigenvalues := x.property.choose
 
 /-- The Hecke polynomial at w, of degree the rank n, formed from the chosen eigenvalues of the
 isotypic space x at w. -/
@@ -94,13 +94,14 @@ lemma heckeFun_mem_localGroupAlgebra {G} [Group G] hw (θ : G →* _) {K s} :
       MonoidHom.coe_range, zero_mem, indicator, Pi.one_apply, MonoidHom.coe_comp,
       Function.comp_apply, ite_smul, one_smul, zero_smul] <;> bound
 
-lemma hasHeckePolyAt_of_mem_eigenformsAt (h : f ∈ eigenformsAt V κ w t) hw : HasHeckePolyAt f.1 w hw
+lemma hasHeckePolyAt_of_mem_eigenformsAt (h : f ∈ eigenformsAt V κ w t) hw : HasHeckePolyAt f.val w
+    hw
   (heckePoly w.q (card n) t) := by simp_all [hasHeckePolyAt_iff, eigenformsAt]; lia
 
-lemma Isotypic.mem_iff_eventually : f ∈ x.1 ↔ ∀ᶠ w in cofinite,
+lemma Isotypic.mem_iff_eventually : f ∈ x.val ↔ ∀ᶠ w in cofinite,
   f ∈ eigenformsAt V κ w (x.heckeEigenvalues w) := by grind
 
-lemma Isotypic.map_mem (ha : a ∈ localGroupAlgebra v) (h : f ∈ x.1) : a f ∈ x.1 :=
+lemma Isotypic.map_mem (ha : a ∈ localGroupAlgebra v) (h : f ∈ x.val) : a f ∈ x.val :=
   mem_iff_eventually.2 (by
   filter_upwards [mem_iff_eventually.1 h, eventually_notMem_star_notMem 1 {star v}] with w hw away
   have C g (m : g ∈ supportedOn n {w}) :
@@ -108,14 +109,14 @@ lemma Isotypic.map_mem (ha : a ∈ localGroupAlgebra v) (h : f ∈ x.1) : a f �
     congr($(commute_of_mem_localGroupAlgebra ha (by simp_all [eq_comm])) f).symm
   simp_all [eigenformsAt, ← map_heckeSplit _ _ a, ← C])
 
-lemma Isotypic.isEigenform [StablyUnram E] (h : f ∈ x.1) (h0 : f ≠ 0) :
-  IsEigenform f.1 x.heckePolyAt := ⟨by simpa, (mem_iff_eventually.1 h).mono fun _ h ↦
+lemma Isotypic.isEigenform [StablyUnram E] (h : f ∈ x.val) (h0 : f ≠ 0) :
+  IsEigenform f.val x.heckePolyAt := ⟨by simpa, (mem_iff_eventually.1 h).mono fun _ h ↦
   (⟨isSplit_of_q_prime ·, hasHeckePolyAt_of_mem_eigenformsAt h _⟩)⟩
 
 /-- A nonzero form of maximal level off S that is a spherical Hecke eigenform at every split w
 with w, wBar not in S lies in some isotypic space. -/
-lemma exists_isotypic_of_isSphericalOff {P} (h : IsSphericalOff S f.1 P) : ∃ x : Isotypic V κ,
-  f ∈ x.1 ∧ f ≠ 0 := by
+lemma exists_isotypic_of_isSphericalOff {P} (h : IsSphericalOff S f.val P) : ∃ x : Isotypic V κ,
+  f ∈ x.val ∧ f ≠ 0 := by
   choose! _ _ _ t _ using by simpa [IsSphericalOff, hasHeckePolyAt_iff, -mem_levelSpace] using h
   use ⟨.ofLinearComb {f | ∀ᶠ w in cofinite, f ∈ eigenformsAt V κ w (t w)} ⟨0, by simp⟩ fun _ a _ b _
     _ ↦ a.out.mp (.mono b (by bound)), t, by tauto⟩, (eventually_notMem_star_notMem 1 S).mono
@@ -125,14 +126,16 @@ lemma Isotypic.iSupIndep_val {s : Set (Isotypic V κ)} : iSupIndep (·.1.1 : s �
   let I := iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero; (I _).2 fun s v h ↦ (I _).1 (.comp (.iInf _
   fun w : Subtype _ ↦ .iInf _ (heckeSplit (V.formTranslation κ) w.2.1 · |>.eigenspaces_iSupIndep))
     (f := (·.1.heckeEigenvalues ·.1)) fun x y e ↦
-    x.ext (x.1.ext (ext fun _ ↦ (mem_iff_eventually.iff mem_iff_eventually).2 (eventually_congr
+    x.ext (x.val.ext (ext fun _ ↦ (mem_iff_eventually.iff mem_iff_eventually).2 (eventually_congr
   ((s.eventually_all.2 (mem_iff_eventually.1 ∘ h ·)).mono fun w h ↦ congr(_ ∈ $(iInf_congr
     (congrFun e ⟨w, And.intro · h⟩ ▸ rfl)))))))) s v (by simp_all [eigenformsAt])
 
-lemma Isotypic.attached_galRep [Algebra E Ω] [Nonempty n] [V.IsStd] [WeilData E] (h : f ∈ x.1) (h0 :
+lemma Isotypic.attached_galRep [Algebra E Ω] [Nonempty n] [V.IsStd] [WeilData E] (h : f ∈ x.val)
+    (h0 :
   f ≠ 0) : Attached x.heckePolyAt x.galRep :=
   Classical.epsilon_spec
-    (sphericalCompat_std Classical.ofNonempty (‹V.IsStd›.eq_stdSpace ▸ f.2) (isEigenform h h0)).1
+    (sphericalCompat_std Classical.ofNonempty (‹V.IsStd›.eq_stdSpace ▸
+        f.property) (isEigenform h h0)).1
 
 end
 
@@ -176,7 +179,7 @@ namespace BaseLevel
 coordinates that ι sends to ℓ-adic integers. -/
 def ellIntegralForms : Submodule EllAdicIntegers (V.forms κ) := by
   refine {
-    carrier := {f | ∀ g ∈ integralAbove n ℓ, ∀ i, ιℓ (f.1 g i) ∈ valuation.integer}
+    carrier := {f | ∀ g ∈ integralAbove n ℓ, ∀ i, ιℓ (f.val g i) ∈ valuation.integer}
     zero_mem' := by simp
     add_mem' := ?_
     smul_mem' := ?_ }
@@ -187,9 +190,9 @@ def ellIntegralForms : Submodule EllAdicIntegers (V.forms κ) := by
     simp only [SetLike.val_smul_of_tower, Pi.smul_apply, Algebra.smul_def,
       map_mul, iota_ell_algebraMap]
     exact mul_mem (show algebraMap EllAdicIntegers (PadicAlgCl ℓ) c ∈ valuation.integer
-      from c.2) (hf g hg j)
+      from c.property) (hf g hg j)
 
-lemma localGroupAlgebra_le_endPreserving {w} (l : ↑ℓ ∉ w.1) : localGroupAlgebra w ≤
+lemma localGroupAlgebra_le_endPreserving {w} (l : ↑ℓ ∉ w.asIdeal) : localGroupAlgebra w ≤
   endPreserving (W := V.forms κ) ellIntegralForms := adjoin_le
   fun | _, ⟨_, _, rfl⟩, _, h, _ => h _ ∘ by simp_all [localLevel, (· ▸ l : _ = w → _).mt]
 
@@ -203,12 +206,12 @@ abbrev formsOfLevel := D.Y ⊓ levelSpace D.repOff (levelOf L ⊥)
 
 /-- Systems of eigenvalues of level L: the isotypic spaces that contain a nonzero form of
 `BaseLevel.formsOfLevel`. -/
-def Eigensystem := {x : Isotypic .. | ∃ f ∈ x.1 ⊓ D.formsOfLevel L, f ≠ 0}
+def Eigensystem := {x : Isotypic .. | ∃ f ∈ x.val ⊓ D.formsOfLevel L, f ≠ 0}
 
 /-- Neither w nor wBar is in S, w ∤ ℓ, and, if w splits, each isotypic form in
 `BaseLevel.formsOfLevel` L is spherical at w with the chosen eigenvalues of its system. -/
-def IsOffLevel {ℓ : ℕ} w := w ∉ D.S ∧ star w ∉ D.S ∧ ↑ℓ ∉ w.1 ∧ ∀ x ∈ D.Eigensystem L,
-  x.1 ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.heckeEigenvalues w)
+def IsOffLevel {ℓ : ℕ} w := w ∉ D.S ∧ star w ∉ D.S ∧ ↑ℓ ∉ w.asIdeal ∧ ∀ x ∈ D.Eigensystem L,
+  x.val ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.heckeEigenvalues w)
 
 lemma repOff_eq_of_mem_trivialOn k (h : k ∈ trivialOn n D.S) : D.repOff k = V.formTranslation κ k :=
   .symm (congrArg _ (k.ext (by simp_all [← supportedOn_compl])))

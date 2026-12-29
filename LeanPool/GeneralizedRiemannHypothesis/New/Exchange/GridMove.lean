@@ -54,7 +54,7 @@ def IsAdmissibleFamily {D : Data P} {ϑ : D.MFoldTwist} (g :
   ∀ a, g (_, a, a) = blockInlGL (D.gridDiagEquiv a) (g (_, a, a))
 
 /-- The tuple S moved by g: on an edge from P to P′ the matrix x becomes g_{P′}⁻¹ x g_P. -/
-def tupleAction (S : EdgeTuple ϑ') (e : Node × Node) := (g e.2)⁻¹.1 * S e * (g e.1).1
+def tupleAction (S : EdgeTuple ϑ') (e : Node × Node) := (g e.2)⁻¹.val * S e * (g e.1).val
 
 /-- The product over the edges e in w of the character `Data.edgeChar` of e at det g(target)/det
 g(source). -/
@@ -221,7 +221,7 @@ def endBranching := Classical.indefiniteDescription _
   ((D.endWeightData _).2.2.2 _ le_rfl) ((D.endWeightData _).2.2.2 _ le_rfl) D.gridParam_interlace)
 
 /-- The complex bilinear form (v′, v) ↦ v′ᵀBv of the branching matrix B = `Data.endBranching`. -/
-abbrev endPairing := (dotProductBilin ℂ ℂ).compl₂ (D.endBranching.1.map (↑)).mulVecLin
+abbrev endPairing := (dotProductBilin ℂ ℂ).compl₂ (D.endBranching.val.map (↑)).mulVecLin
 
 /-- Embed the first end point in the second end group, with the final flip scalar on the
 complementary block. -/
@@ -249,7 +249,7 @@ abbrev endChain j F := chain (endKernel ϑ z) (endDatum S z) j (D.endToAlgForm z
 
 /-- Λ applied to S ↦ the class integral over U(V_{m,m}) of `Data.endPairing` of the two chains of
 lifts `Data.endChain`, in grids V and Z, the second read at `Data.endBlockPoint`. -/
-def endPeriod (Λ : GridDatum ϑ) (y : ∀ _, _) := Λ fun S ↦ let c z := (endChain S z _ (y z)).1
+def endPeriod (Λ : GridDatum ϑ) (y : ∀ _, _) := Λ fun S ↦ let c z := (endChain S z _ (y z)).val
   classIntegral stdRatPoints (endLevel ϑ ..) fun h ↦ D.endPairing (c _ h) (c _ (endBlockPoint ϑ h))
 
 /-- Crossing a square. Let all (L i, M i) satisfy `SquareLaw` χ ε C, χ⁻¹ the product of the
@@ -270,7 +270,7 @@ lemma IsTidy.exists_square_move {P} {D : Data P} {ϑ z a b n w} {Λ : GridDatum 
   _ → J, DependsOn f w → Λ (fun S ↦ let x := (S (Q, U)).submatrix τ σ; ∑ k, ψ (k * x.toCols₂).trace
     * M (f S k) (fromRows (S (p, v)) x.toCols₁)) = C * Φ fun S ↦ let x := (S (U, R)).submatrix ρ τ
   L (f S x.toRows₂) (fromCols (S (v, r)) x.toRows₁) := by
-  obtain ⟨⟨uv, μ, bQ, hw⟩, ⟨_, W, c, s, -, hc, hΛ⟩, d, d₁, d₄⟩ := h, H.2,
+  obtain ⟨⟨uv, μ, bQ, hw⟩, ⟨_, W, c, s, -, hc, hΛ⟩, d, d₁, d₄⟩ := h, H.isShortSum,
     exists_partner_kernel χ ε (Modulus.isValuationPair_resRing _)
   simp only [List.mem_cons, List.not_mem_nil, or_false, not_or, MonoidHom.coe_comp,
     MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, Function.comp_apply, MonoidHom.inl_apply,
@@ -282,7 +282,7 @@ lemma IsTidy.exists_square_move {P} {D : Data P} {ϑ z a b n w} {Λ : GridDatum 
   have I g (hg : IsAdmissibleFamily g) (k : GL (D.NodeIndex p) (gridModulus ϑ).ResRing) d f :
     G (d <| (blockGL (g v, reindexGL τ.symm (g U)))⁻¹.1 * · * k.1) (f <| tupleAction g ·) =
     edgeCharProd g (insert (U, R) (insert (v, r) w)) * G d f := by
-    erw [(?_ : edgeCharProd .. = _ / _ * _), mul_assoc, ← H.1 _ ((hQ g hg).2 k).1]
+    erw [(?_ : edgeCharProd .. = _ / _ * _), mul_assoc, ← H.equivariant _ ((hQ g hg).2 k).1]
     · simp only [mul_assoc, LinearMap.coe_comp, Function.comp_apply, hΛ, LinearMap.pi_apply,
         graphKernel_equivariant χ ε (blockGL (g v, reindexGL τ.symm (g U))) (g r) k _ (y (s _)),
         val_blockGL_apply, val_reindexGL_apply, Equiv.symm_symm, det_classical,
@@ -311,7 +311,7 @@ lemma IsTidy.exists_square_move {P} {D : Data P} {ϑ z a b n w} {Λ : GridDatum 
       field [MulChar.apply_eq_zero_iff]
   have l S : HasLeftInv (S (Q, U)) → HasLeftInv (y S).toRows₂ := .imp' (·.submatrix (σ ∘ .inl) τ)
     (by simp_all [y, entrywise, reindex_equiv τ])
-  refine ⟨G 1, ⟨(I · · 1 1), (LinearMap.ext fun f ↦ ?_ : G 1 = G d) ▸ H.2.bind (by
+  refine ⟨G 1, ⟨(I · · 1 1), (LinearMap.ext fun f ↦ ?_ : G 1 = G d) ▸ H.isShortSum.bind (by
     simp [sq, mul_le_mul', card_matrix_le_tupleBound, *]) fun S M n m ↦ ?_⟩, fun f hL ↦ ?_⟩
   · simpa +unfoldPartialApp [tupleAction, edgeCharProd, G, hΛ, expect_sum_comm, d₁, ← expect_mul,
       ← mul_expect] using congr(𝔼 k, $(I 1 (by simp [IsAdmissibleFamily]) k d f))

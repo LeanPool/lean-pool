@@ -72,13 +72,13 @@ instance measureSpaceU : MeasureSpace (U J) := ⟨haarU J⟩
 section
 
 variable {J J' y} (g : U J) [IsHermInvolution J'] (a b : GL n ℂ) (ε : ℝˣ) (φ : U J ≃ U J')
-  (hb : b.1ᴴ * ε • J * b = J') (hφ : ∀ g, (φ g).1 = a * g * b) {V}
+  (hb : b.valᴴ * ε • J * b = J') (hφ : ∀ g, (φ g).val = a * g * b) {V}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   (e : V ≃ₗ[ℝ] Matrix n n ℝ)
 
 @[fun_prop] lemma measurable_cayleyChart : Measurable (cayleyChart J) := by
   apply isClosedEmbedding_U.measurableEmbedding.measurable_comp_iff.1
-  change Measurable (fun y ↦ (cayleyChart J y).1.1)
+  change Measurable (fun y ↦ (cayleyChart J y).val.val)
   simp only [val_cayleyChart_coe]
   have continuousDenom : Continuous (cayleyDenom J) := by fun_prop [cayleyDenom]
   have measurableInverse : Measurable (fun y ↦ (cayleyDenom J y)⁻¹) := by
@@ -104,14 +104,14 @@ lemma logDerivU_cayleyChart (h : (cayleyDenom J y).det ≠ 0) : DifferentiableAt
   simp [d.fderiv, d.differentiableAt, ← mul_assoc, -Matrix.mul_assoc, mem_U.1]; grind
 
 /-- For g in U(J), the real n×n matrix of coordinates of the complex matrix 2J(1−2(g+1)⁻¹). -/
-def cayleyChartInv := skewCoords ((2 : ℂ) • (J * (1 - (2 : ℂ) • (g.1.1 + 1)⁻¹)))
+def cayleyChartInv := skewCoords ((2 : ℂ) • (J * (1 - (2 : ℂ) • (g.val.val + 1)⁻¹)))
 
 lemma cayleyChart_injOn : {y | (cayleyDenom J y).det ≠ 0}.InjOn (cayleyChart J) :=
   .of_comp (g := cayleyChartInv) (by simp_all [cayleyChartInv, val_cayleyChart_coe])
 
-lemma cayleyChart_cayleyChartInv (h : IsUnit (g.1.1 + 1)) :
+lemma cayleyChart_cayleyChartInv (h : IsUnit (g.val.val + 1)) :
   (cayleyDenom J (cayleyChartInv g)).det ≠ 0 ∧ cayleyChart J (cayleyChartInv g) = g := by
-  obtain _ := h.mul_val_inv, U.gram_invariant g h.unit.2 h.unit.2; erw [Subtype.ext_iff,
+  obtain _ := h.mul_val_inv, U.gram_invariant g h.unit.inv h.unit.inv; erw [Subtype.ext_iff,
     Units.ext_iff, val_cayleyChart_coe, cayleyDenom,
     skewOfReal_skewCoords]
   · aesop
@@ -120,7 +120,7 @@ lemma cayleyChart_cayleyChartInv (h : IsUnit (g.1.1 + 1)) :
 
 lemma measurableEmbedding_cayleyChart : MeasurableEmbedding ({y | (cayleyDenom J
   y).det ≠ 0}.domRestrict (cayleyChart J)) := by
-  let : SecondCountableTopology (U J) := isClosedEmbedding_U.1.secondCountableTopology
+  let : SecondCountableTopology (U J) := isClosedEmbedding_U.toIsEmbedding.secondCountableTopology
   let separated : MeasurableSpace.CountablySeparated (U J) :=
     ⟨(show HasCountableSeparatingOn (U J) IsOpen Set.univ from inferInstance).mono
       (fun _ openSet ↦ openSet.measurableSet) Set.Subset.rfl⟩
@@ -142,9 +142,9 @@ lemma lintegral_eq_cayleyChart f : lintegral volume f = ∫⁻ y in {y | (cayley
 
 include hb in
 lemma cayleyChart_jacobian {y p L} (hy : HasFDerivAt y L p) {Φ : V → U J'} (h : (cayleyDenom J
-  (y p)).det ≠ 0) (E : ∀ᶠ q in nhds p, (Φ q).1.1 = a * cayleyChart J (y q) * b := by simp [*]) :
+  (y p)).det ≠ 0) (E : ∀ᶠ q in nhds p, (Φ q).val.val = a * cayleyChart J (y q) * b := by simp [*]) :
   DifferentiableAtU Φ p ∧ |(e.symm ∘ₗ skewCoords ∘ₗ logDerivU Φ p).det| =
-  |(e.symm ∘ₗ L.1).det| * cayleyDensity J (y p) := by
+  |(e.symm ∘ₗ L.toLinearMap).det| * cayleyDensity J (y p) := by
   obtain ⟨differentiable, logDerivative⟩ := logDerivU_cayleyChart h
   have detInvolution : ‖J'.det‖ = 1 := by
     simpa [← pow_two, pow_eq_one_iff_of_nonneg] using
@@ -155,11 +155,11 @@ lemma cayleyChart_jacobian {y p L} (hy : HasFDerivAt y L p) {Φ : V → U J'} (h
     ring
   have derivative :=
     (((differentiable.hasFDerivAt.comp p hy).const_mul _).mul_const' _).congr_of_eventuallyEq E
-  have derivativeValue (v : V) : fderiv ℝ (fun q : V ↦ (Φ q).1.1) p v =
-      a.val * fderiv ℝ (fun x ↦ (cayleyChart J x).1.1) (y p) (L v) * b.val := by
+  have derivativeValue (v : V) : fderiv ℝ (fun q : V ↦ (Φ q).val.val) p v =
+      a.val * fderiv ℝ (fun x ↦ (cayleyChart J x).val.val) (y p) (L v) * b.val := by
     simp [derivative.fderiv]
-  have cancelLeft : (Φ p).1.1ᴴ * J' * a.val =
-      ε • b.valᴴ * ((cayleyChart J (y p)).1.1ᴴ * J) := by
+  have cancelLeft : (Φ p).val.valᴴ * J' * a.val =
+      ε • b.valᴴ * ((cayleyChart J (y p)).val.valᴴ * J) := by
     subst hb
     rw [← U.form_mul_inv_eq, ← U.form_mul_inv_eq]
     simp [E.self_of_nhds, Matrix.mul_inv_rev]
@@ -168,7 +168,7 @@ lemma cayleyChart_jacobian {y p L} (hy : HasFDerivAt y L p) {Φ : V → U J'} (h
       LinearMap.mulLeftRight ℝ (Cᴴ, C) ∘ₗ skewOfReal ∘ₗ (ε • L).toLinearMap := by
     ext1 v
     calc logDerivU Φ p v
-      _ = (Φ p).1.1ᴴ * J' * a.val * fderiv ℝ (fun x ↦ (cayleyChart J x).1.1) (y p) (L v) *
+      _ = (Φ p).val.valᴴ * J' * a.val * fderiv ℝ (fun x ↦ (cayleyChart J x).val.val) (y p) (L v) *
           b.val := by simp [derivativeValue]
       _ = ε • b.valᴴ * logDerivU (cayleyChart J) (y p) (L v) * b.val := by
         simp [cancelLeft]
@@ -203,12 +203,12 @@ private lemma Haar.lintegral_chart_le_of_rotation [FiniteDimensional ℝ V] [Mea
     (hA : MeasurableSet A) (hi : A.InjOn Φ) {w : V → ℝ}
     (hΦ : ∀ p ∈ A, DifferentiableAtU Φ p ∧ |(e.symm ∘ₗ
       skewCoords ∘ₗ logDerivU Φ p).det| = w p) (t : ℝ)
-    (h : ∀ᵐ x ∂((volume.restrict A).map (fun p ↦ (Φ p).1.1)),
-      IsUnit ((circleScalar t : U J).1.1 * x + 1))
+    (h : ∀ᵐ x ∂((volume.restrict A).map (fun p ↦ (Φ p).val.val)),
+      IsUnit ((circleScalar t : U J).val.val * x + 1))
     (f : U J → ENNReal) :
     ∫⁻ p in A, .ofReal (w p / volU (card n)) * f (circleScalar t * Φ p) ≤
       lintegral volume f := by
-  have continuous : ContinuousOn (fun p ↦ (Φ p).1.1) A :=
+  have continuous : ContinuousOn (fun p ↦ (Φ p).val.val) A :=
     fun p hp ↦ (hΦ p hp).1.continuousAt.continuousWithinAt
   have ⟨O, o, m, h⟩ :=
     ((ae_restrict_mem hA).and (ae_of_ae_map (continuous.aemeasurable hA) h)).exists_measurable_mem
@@ -224,12 +224,13 @@ private lemma Haar.lintegral_chart_le_of_rotation [FiniteDimensional ℝ V] [Mea
     fun_prop (disch := aesop)
   have jacobian (p : V) (hp : p ∈ O) :
       w p = |(e.symm ∘ₗ (fderiv ℝ Ψ p).toLinearMap).det| * cayleyDensity J (Ψ p) := by
-    have nearby : ∀ᶠ q in nhds p, (Φ q).1.1 = ((c.1)⁻¹ * (cayleyChart J (Ψ q)).1 * 1).val := by
+    have nearby : ∀ᶠ q in nhds p, (Φ q).val.val = ((c.val)⁻¹ * (cayleyChart J (Ψ q)).val *
+        1).val := by
       filter_upwards [(((hΦ p (h p hp).1).1.const_mul _).add_const _).continuousAt
         (Units.nhds (h p hp).2.unit)] with q (hq : IsUnit _)
       simp [Ψ, cayleyChart_cayleyChartInv (c * Φ q) hq]
     rw [← (hΦ p (h p hp).1).2]
-    exact (cayleyChart_jacobian c.1⁻¹ 1 1 (by simp) e (differentiable p hp).hasFDerivAt
+    exact (cayleyChart_jacobian c.val⁻¹ 1 1 (by simp) e (differentiable p hp).hasFDerivAt
       (chart p hp).1 nearby).2
   let F (y : Matrix n n ℝ) : ENNReal :=
     ENNReal.ofReal (cayleyDensity J y / volU (card n)) * f (cayleyChart J y)
@@ -252,11 +253,11 @@ private lemma Haar.lintegral_chart_le_of_rotation [FiniteDimensional ℝ V] [Mea
     _ ≤ ∫⁻ v in e ⁻¹' {y | (cayleyDenom J y).det ≠ 0}, F (e v) :=
       lintegral_mono_set <| image_subset_iff.2 fun p hp ↦ by simpa [e'] using (chart p hp).1
     _ = lintegral volume f := by
-      rw [he.setLIntegral_comp_preimage_emb (he.1.measurableEmbedding e.injective),
+      rw [he.setLIntegral_comp_preimage_emb (he.measurable.measurableEmbedding e.injective),
         lintegral_eq_cayleyChart]
 
 private lemma rotationAlmostEverywhere (x : Matrix n n ℂ) : ∀ᵐ t : ℝ,
-    IsUnit ((circleScalar t : U J).1.1 * x + 1) := by
+    IsUnit ((circleScalar t : U J).val.val * x + 1) := by
   have countable : (circleMap 0 1 ⁻¹' (spectrum ℂ (-x))⁻¹).Countable :=
     (-x).finite_spectrum.inv.countable.preimage_circleMap 0 one_ne_zero
   filter_upwards [countable.ae_notMem volume] with t outside
@@ -266,12 +267,13 @@ private lemma rotationAlmostEverywhere (x : Matrix n n ℂ) : ∀ᵐ t : ℝ,
     (circleScalar t : U J).val.isUnit.mul resolvent
 
 private lemma ae_isUnit_rotated_matrix (ν : Measure (Matrix n n ℂ)) [SFinite ν] :
-    ∀ᵐ t : ℝ, ∀ᵐ x ∂ν, IsUnit ((circleScalar t : U J).1.1 * x + 1) := by
-  let predicate (x : Matrix n n ℂ) (t : ℝ) := IsUnit ((circleScalar t : U J).1.1 * x + 1)
-  have rotationContinuous : Continuous (fun t : ℝ ↦ (circleScalar t : U J).1.1) := by
+    ∀ᵐ t : ℝ, ∀ᵐ x ∂ν, IsUnit ((circleScalar t : U J).val.val * x + 1) := by
+  let predicate (x : Matrix n n ℂ) (t : ℝ) := IsUnit ((circleScalar t : U J).val.val * x + 1)
+  have rotationContinuous : Continuous (fun t : ℝ ↦ (circleScalar t : U J).val.val) := by
     change Continuous (fun t : ℝ ↦ ((t : ℂ) * Complex.I).exp • (1 : Matrix n n ℂ))
     exact ((Complex.continuous_ofReal.mul continuous_const).cexp).smul continuous_const
-  have shifted : Continuous (fun z : Matrix n n ℂ × ℝ ↦ (circleScalar z.2 : U J).1.1 * z.1 + 1) :=
+  have shifted : Continuous (fun z : Matrix n n ℂ × ℝ ↦ (circleScalar z.2 : U J).val.val * z.1 +
+      1) :=
     ((rotationContinuous.comp continuous_snd).mul continuous_fst).add continuous_const
   have measurable : MeasurableSet {z : Matrix n n ℂ × ℝ | predicate z.1 z.2} := by
     simp only [predicate, isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
@@ -288,8 +290,8 @@ lemma Haar.lintegral_chart_rotate_le [FiniteDimensional ℝ V] [MeasureSpace V] 
   MeasurableSet A) (hi : A.InjOn Φ) {w : V → ℝ} (hΦ : ∀ p ∈ A, DifferentiableAtU Φ p ∧ |(e.symm ∘ₗ
   skewCoords ∘ₗ logDerivU Φ p).det| = w p) : ∀ᵐ t, ∀ f, ∫⁻ p in A, .ofReal (w p / volU (card n)) * f
   (circleScalar t * Φ p) ≤ lintegral volume f := by
-  let ν : Measure (Matrix n n ℂ) := (volume.restrict A).map (fun p ↦ (Φ p).1.1)
-  have invertible : ∀ᵐ t : ℝ, ∀ᵐ x ∂ν, IsUnit ((circleScalar t : U J).1.1 * x + 1) :=
+  let ν : Measure (Matrix n n ℂ) := (volume.restrict A).map (fun p ↦ (Φ p).val.val)
+  have invertible : ∀ᵐ t : ℝ, ∀ᵐ x ∂ν, IsUnit ((circleScalar t : U J).val.val * x + 1) :=
     ae_isUnit_rotated_matrix (J := J) ν
   filter_upwards [invertible] with t h
   exact Haar.lintegral_chart_le_of_rotation e he hA hi hΦ t h
@@ -332,7 +334,7 @@ instance : (@volume (U J) _).IsHaarMeasure := by
         ⟨0, by simp [Function.mem_support, cayleyDenom]⟩
     all_goals measurability)
   have : (haarU J).IsMulLeftInvariant := ⟨fun g ↦
-    (measurePreserving_haarU g.1 1 1 (.mulLeft g) (by simp) (by simp)).2⟩
+    (measurePreserving_haarU g.val 1 1 (.mulLeft g) (by simp) (by simp)).map_eq⟩
   rw [haarMeasure_unique volume Classical.ofNonempty] at *; apply IsHaarMeasure.smul <;> aesop
 
 end

@@ -32,7 +32,8 @@ variable {k K F V} [Field k] [Finite k] [Field K] [Algebra k K] [Field F] [Finit
 1) over 0 ≤ i < n, as an identity in any field R. -/
 lemma card_GL_eq_prod {n R} [Fintype n] [Field R] : Nat.card (GL n k) =
   ∏ i ∈ range (Fintype.card n), (Nat.card k ^ i * (Nat.card k ^ (i + 1) - 1) : R) := by open Calc in
-  simp [↓Nat.card_congr (Units.mapEquiv (reindexRingEquiv k (Fintype.equivFin n)).toMulEquiv).1,
+  simp [↓Nat.card_congr
+      (Units.mapEquiv (reindexRingEquiv k (Fintype.equivFin n)).toMulEquiv).toEquiv,
     ↓card_GL_field, Nat.pow_le_pow_right Fintype.card_pos]; induction Fintype.card n <;> simp_all
     [Fin.prod_univ_succ, prod_range_succ, pow_succ, ← sub_mul]; ring
 
@@ -46,7 +47,8 @@ lemma moebius_and_greenCuspidal_lsmul η : let N : ℂ[X] := nodal (range (finra
   let g := lsmul k k V z.gen; moebius (simClassOf g) = N.eval 0 ∧ greenCuspidal k η (simClassOf g) =
   -(((minpoly k z.gen).aroots K).map η).sum * N.derivative.eval 1 := by
   intro N g; have := @finite_of_finite k V
-  let S (W : StableSubspace g) : Submodule F V := ⟨W.1.1, fun c _ ↦ (z.exists_eq_aeval'
+  let S (W : StableSubspace g) : Submodule F V := ⟨W.val.toAddSubmonoid,
+      fun c _ ↦ (z.exists_eq_aeval'
     c).choose_spec ▸ (aeval_apply_smul_mem_of_le_comap' · _ _ W.2)⟩
   rw [← Hall.one_mul moebius, (eq_of_degree_sub_lt_of_eval_index_eq _ (Nat.cast_injective.comp
     (Nat.pow_right_injective Finite.one_lt_card)).injOn ((degree_lt_iff_coeff_zero ..).2
@@ -74,14 +76,14 @@ lemma moebius_and_greenCuspidal_lsmul η : let N : ℂ[X] := nodal (range (finra
       ← SetLike.mem_coe, ← Set.range_subset_iff, ← span_le]; rw [sum_comm, sum_eq_zero]
     intro v _; let U : StableSubspace g := ⟨(span F (.range v)).restrictScalars k, by aesop⟩
     simpa [sum_filter, U, mt finrank_le_of_span_eq_top, mem_range.1 h, sum_inverse_constOne] using!
-      ((StableSubspace.sum_comap U.1.mkQ (g' := U.endOnQuot) (by bound) _).trans
+      ((StableSubspace.sum_comap U.val.mkQ (g' := U.endOnQuot) (by bound) _).trans
       (by simp)).trans congr($(Hall.mul_comm constOne moebius) (simClassOf U.endOnQuot))
 
 lemma mulMu_greenCuspidal_lsmul η [Nontrivial V] : (greenCuspidal k η).mulMu (simClassOf
   (lsmul k k V z.gen)) * (.card V - 1 : ℕ) = (((minpoly k z.gen).aroots K).map η).sum * Nat.card
   {e : V ≃ₗ[k] V // ∀ x, e (z.gen • x) = z.gen • e x} := by
   simp_rw [mulMu, moebius_and_greenCuspidal_lsmul z η]; rw [@natCard_eq_pow_finrank F V, eq_comm,
-    ← Nat.card_congr ((GeneralLinearGroup.toLin' (finBasis F V)).1.trans ?_), card_GL_eq_prod,
+    ← Nat.card_congr ((GeneralLinearGroup.toLin' (finBasis F V)).toEquiv.trans ?_), card_GL_eq_prod,
     ← Nat.sub_add_cancel finrank_pos, nodal, prod_range_succ']
   · simp [eval_prod, pow_succ, prod_range_succ, ← neg_sub (1 : ℂ), -neg_sub,
       -Nat.card_eq_fintype_card, prod_neg]

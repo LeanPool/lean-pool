@@ -44,7 +44,8 @@ over O and u(φ^{−n}) is scalar. -/
 lemma IsLatticeIn.span_eq_top_of_tame_pair {G n} [Group G] [Fintype n] {γ φ q ℓ} [ThePrime ℓ] {O :
   CoeffRing ℓ} {R} {u : G →* Matrix n n O} {ζ : ↑O} (h : IsLatticeIn R u) (hφ : R γ ^ q =
   R (φ⁻¹ * γ * φ)) (hq : ∀ i < card n,
-  ∀ j < card n, i ≠ j → ‖ζ.1 ^ q ^ i - ζ ^ q ^ j‖ = 1) (hζ : (R γ).1.charpoly.IsRoot ζ) (hγ : R (γ ^
+  ∀ j < card n, i ≠ j → ‖ζ.val ^ q ^ i - ζ ^ q ^ j‖ = 1) (hζ : (R γ).val.charpoly.IsRoot ζ)
+  (hγ : R (γ ^
   q ^ card n) = R γ) : Submodule.span O (range u) = ⊤ ∧ ∃ α : ↑O, u (φ⁻¹ ^ card n) = α • 1 := by
   have U {a b} (e : _ = R b) := map_injective (by simp) (h.choose_spec a ▸ e ▸ h.choose_spec b)
   let τ : G →* End (ResidueField ↑O) (n → ResidueField ↑O) :=

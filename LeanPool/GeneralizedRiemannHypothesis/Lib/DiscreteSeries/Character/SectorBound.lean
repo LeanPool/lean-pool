@@ -27,7 +27,7 @@ variable {n} [Fintype n] {o : n → ℤ} (ho : o.Injective) (ε : n → _) {b c}
 
 /-- The set of matrices gb with g in U(diag ε) and b invertible and upper triangular for the
 order o. -/
-def openOrbit o := {y | ∃ g : USign ε, ∃ b, IsBorelMatrix o b ∧ y = g.1.1 * b}
+def openOrbit o := {y | ∃ g : USign ε, ∃ b, IsBorelMatrix o b ∧ y = g.val.val * b}
 
 include ho
 
@@ -164,12 +164,14 @@ F minus the part outside `openOrbit ε o`. -/
 lemma integral_haar_eq_integral_openOrbit {F : _ → ℂ} (hB : ∀ (y : GL n ℂ) b, IsBorelMatrix o b →
   F (y * b) = ‖diagChar (twoRho o ⊤)
   b‖ ^ 2 * F y) (c : Continuous (F · : GL n ℂ → ℂ)) : Integrable (F · : USign ε → ℂ) ∧ ∫ g :
-  USign ε, F g = (∫ k : USign 1, F k.1.1) - ∫ k in {k : USign 1 | k.1.1 ∈ openOrbit ε o}ᶜ, F k := by
+  USign ε, F g = (∫ k : USign 1, F k.val.val) - ∫ k in {k : USign 1 | k.val.val ∈ openOrbit ε o}ᶜ,
+      F k := by
   have ⟨S, L⟩ := (isOpen_openOrbit_and_lintegral_le ho ε 1).imp_left (·.measurableSet)
   have K := integrable_of_compactSpace (X := USign 1) (ν := volume) (c.comp' continuous_subtypeVal)
   have E f h := (((isOpen_openOrbit_and_lintegral_le ho ..).2 f h).antisymm (L f h)).trans
     (lintegral_indicator S _)
-  simp only [fun g : USign ε ↦ (exists_orthonormal_mul o ⟨_, g.1.4⟩).elim (b := ↑g ∈ openOrbit 1 o)
+  simp only [fun g : USign ε ↦ (exists_orthonormal_mul o ⟨_, g.val.inv_val⟩).elim (b :=
+      ↑g ∈ openOrbit 1 o)
     (⟨⟨g * ·, by simp_all [U]⟩, _, .inv ⟨·.1, by simp⟩, by simp⟩),
     Set.indicator_of_mem, Function.comp_apply] at E
   refine (fun i ↦ ⟨i, (SeparatingDual.eq_iff_forall_dual_eq (R := ℝ)).2 fun φ ↦ ?_⟩)
@@ -191,9 +193,10 @@ lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasG
   have L (a : HCParam 1) := tendsto_finsetProd ⊤ fun i _ ↦ tendsto_finsetProd {j | l j < l i} fun j
     _ ↦ ((AddCircle.hasDerivAt_fourier 1 (a i) 0).sub (AddCircle.hasDerivAt_fourier 1
         (a j) 0)).tendsto_slope_zero
-  have E (t : ℝ) := ((weyl_character_kTypeChar hg.1 hg.isKDominant_lowestKType).2 (@toCircle 1 t ^
+  have E (t : ℝ) :=
+      ((weyl_character_kTypeChar hg.injective hg.isKDominant_lowestKType).2 (@toCircle 1 t ^
     l.lowerCount Eq ·)).trans (by rw [torusEval_alternant, ← det_transpose]; simp [weyl_denominator
-    hg.1, torusEval_alternant, transpose, zpow_comm] :
+    hg.injective, torusEval_alternant, transpose, zpow_comm] :
     _ = Orbital.torusEval (@toCircle 1 t ^ (l.lowestKType + l.lowerCount Eq) ·) (l.rootProd Eq))
   simp only [torusEval, Circle.coe_zpow, rootProd, Pi.one_apply, true_and, map_prod, map_sub,
     AddMonoidAlgebra.lift_single, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd,
@@ -205,7 +208,8 @@ lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasG
     prod_inv_distrib, prod_const, ofReal_one, div_one, smul_zero, mul_one, ← mul_sub] at E L
   obtain ⟨t, k, e, he⟩ := tendsto_nhds_unique (((L _).mul (by fun_prop : ContinuousWithinAt ..)
     ).congr ((mul_assoc ..).trans <| congrArg _ <| E ·)) (L _), fun a ↦ congr(($(two_mul_lowestKType
-    hg a) : ℂ) + $(card_lt_add_card_gt_add_one hg.1 a)), exists_equiv_fin_lt_iff hg.1
+    hg a) : ℂ) + $(card_lt_add_card_gt_add_one hg.injective a)),
+    exists_equiv_fin_lt_iff hg.injective
   simp only [mul_assoc, lowerCount, Pi.one_apply, true_and, Int.cast_natCast, kTypeChar,
     Subgroup.coe_mul, InvMemClass.coe_inv, Units.val_mul, coe_units_inv,
     QuotientAddGroup.mk_zero, toCircle_zero, zpow_natCast, one_pow, ContinuousMap.coe_mk,
@@ -227,14 +231,14 @@ lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasG
 variable {n : _} [Fintype n] (h : ℕ) (u : GL n ℂ) (l f : n → ℤ)
 
 /-- The matrix u*·diag(2^{f_i})·u, for u in GL_n(ℂ) and an integer vector f. -/
-@[simp] noncomputable abbrev twoPowDiagConj := u.1ᴴ * diagonal ((2 : ℂ) ^ f ·) * u
+@[simp] noncomputable abbrev twoPowDiagConj := u.valᴴ * diagonal ((2 : ℂ) ^ f ·) * u
 
 attribute [local simp] zpow_nonneg prod_eq_zero_iff PosSemidef.conjTranspose_mul_mul_same
 
 /-- Let u be unitary, l, f integer vectors, m an integer, f_a+|m| ≤ f_c whenever l_c < l_a, and
 h ≤ |l_i−l_j|, h natural. Then (|u_ij|² 2^m)^h·|m_l(D)| ≤ |m_l(u*Du)|, where D =
 diag(2^{f_a}). -/
-lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ a c, l c < l a →
+lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.val⁻¹) (k : ∀ a c, l c < l a →
   f a + |m| ≤ f c) (H : h ≤ |l i - l j|) : ‖weightMinors l (twoPowDiagConj 1 f)‖ *
   (‖u i j‖ ^ 2 * 2 ^ m) ^ h ≤ ‖weightMinors l (twoPowDiagConj u f)‖ := by
   have P {f g p} [DecidablePred p] (h : f ≤
@@ -296,7 +300,7 @@ lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ 
       ← zpow_add₀]
     gcongr <;> grind
   · rename_i hsep
-    let _ : IsEmpty {k // q k} := ⟨fun k ↦ hsep (mem_Ioc.mp k.2.1)⟩
+    let _ : IsEmpty {k // q k} := ⟨fun k ↦ hsep (mem_Ioc.mp k.property.1)⟩
     simp [principalMinor]
 
 end GRH

@@ -64,7 +64,8 @@ lemma logDerivU_unipotentOf_mul_embedH {𝔰 : Shape} {V} [NormedAddCommGroup V]
   {z' : V →L[ℝ] _ × 𝔰.UnipotentParams} {z p} (hz : HasFDerivAt z z'
   p) : let F p := unipotentOf (z p).2 * embedH (cayleyChart 1 (z p).1); DifferentiableAtU F p ∧ ∀ v,
     let (η, b, c) := z' v; logDerivU F p v = besselTangent (logDerivU (cayleyChart 1) (z p).1 η,
-      b * (cayleyChart 1 (z p).1).1.1, c + skewCoords (skewAdjointPart ℝ ((z p).2.1 * bᴴ))) := by
+      b * (cayleyChart 1 (z p).1).val.val,
+      c + skewCoords (skewAdjointPart ℝ ((z p).2.1 * bᴴ))) := by
   have h := (besselTangent ∘L .inr ..).hasFDerivAt.comp p hz.snd |>.const_mul 𝔰.J₁
   refine (fun h ↦ ⟨⟨_, h⟩, (congr(_ * $h.fderiv ·).trans ?_)⟩) ((((h.add ((h.mul'
     h).const_smul (2⁻¹ : ℂ))).const_add 1).mul' (((besselTangent ∘L .inl ..).hasFDerivAt.comp p
@@ -243,9 +244,9 @@ private lemma transport_tangent_column_coordinates {𝔰 : Shape}
     let Q := skewCoords (Cᴴ * (besselTangent left * C))
     let B := skewCoords (besselTangent right)
     Q 𝔰.z 𝔰.z - B 𝔰.z 𝔰.z = skewCoords left.1 𝔰.k₀ 𝔰.k₀ ∧
-    (fun x : {i : 𝔰.κ // i ≠ 𝔰.k₀} ↦ skewOfReal (Q.submatrix r r) x.1 𝔰.k₀) -
-      (fun x ↦ skewOfReal (B.submatrix r r) x.1 𝔰.k₀) =
-      fun x ↦ skewOfReal (skewCoords left.1) x.1 𝔰.k₀ := by
+    (fun x : {i : 𝔰.κ // i ≠ 𝔰.k₀} ↦ skewOfReal (Q.submatrix r r) x.val 𝔰.k₀) -
+      (fun x ↦ skewOfReal (B.submatrix r r) x.val 𝔰.k₀) =
+      fun x ↦ skewOfReal (skewCoords left.1) x.val 𝔰.k₀ := by
   intro r C Q B
   have equation := (transport_tangent_blocks left).2.2
   change Q.submatrix r r = skewCoords left.1 at equation
@@ -256,8 +257,8 @@ private lemma transport_tangent_column_coordinates {𝔰 : Shape}
     rw [diag, zero, sub_zero]
   · rw [equation]
     funext x
-    have row_zero : B 𝔰.z (r x.1) = 0 := (skewCoords_besselTangent_z right _).1
-    have col_zero : B (r x.1) 𝔰.z = 0 := (skewCoords_besselTangent_z right _).2
+    have row_zero : B 𝔰.z (r x.val) = 0 := (skewCoords_besselTangent_z right _).1
+    have col_zero : B (r x.val) 𝔰.z = 0 := (skewCoords_besselTangent_z right _).2
     simp [skewOfReal, r, chartDefiniteIndex_at_base, row_zero, col_zero]
 
 lemma exists_symm_eq_chartCoords_skewOfReal {𝔰} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePreserving e ∧ ⇑e.symm =
@@ -333,8 +334,8 @@ lemma exists_symm_eq_chartCoords_skewOfReal {𝔰} : ∃ e : _ ≃ₗ[ℝ] _, Me
     have doubled_sum (f : I → ℝ) : (∑ i, f i * (1 / 2)) * 2 = ∑ i, f i := by
       rw [Finset.sum_mul]
       exact Finset.sum_congr rfl fun i _ ↦ by ring
-    rw [doubled_sum (fun i ↦ y (𝔰.indexX₀ i.1) 𝔰.z ^ 2),
-      doubled_sum (fun i ↦ y 𝔰.z (𝔰.indexX₀ i.1) ^ 2)]
+    rw [doubled_sum (fun i ↦ y (𝔰.indexX₀ i.val) 𝔰.z ^ 2),
+      doubled_sum (fun i ↦ y 𝔰.z (𝔰.indexX₀ i.val) ^ 2)]
     simp only [Shape.indexX₀, Shape.z]
     apply sub_eq_zero.mp
     ring_nf!
@@ -393,7 +394,8 @@ with Z in Ω the chart `openCellChart` is differentiable and its logarithmic der
 (`gramDiscReal`), D_ϱ the leading principal minor of order ϱ of Z. -/
 lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePreserving e ∧
   ∀ p ∈ 𝔰.openCell ×ˢ Set.univ, DifferentiableAtU (@openCellChart 𝔰) p ∧
-  |(e.symm.1 ∘ₗ skewCoords ∘ₗ logDerivU openCellChart p).det| = gramDiscReal p.1 ^ (𝔰.k - 1) *
+  |(e.symm.toLinearMap ∘ₗ skewCoords ∘ₗ logDerivU openCellChart p).det| =
+      gramDiscReal p.1 ^ (𝔰.k - 1) *
   (cayleyDensity 1 (skewColumnEquiv 𝔰.k₀ (p.2.1, 0)) * cayleyDensity 1 p.2.2.2.1) := by
   cases Nat.exists_eq_add_of_lt (@Fintype.card_pos _ _ ⟨𝔰.k₀⟩)
   refine exists_symm_eq_chartCoords_skewOfReal.imp fun e ↦ .imp_right fun _ p ⟨hp@⟨_, _⟩, _⟩ ↦ ?_
@@ -410,20 +412,20 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
   let R := frameChange 𝔰
   let M A B := 𝔰.frameCols * ((A * Δ - 1) * 𝔰.frameColsᴴ + B * Δ * 𝔰.dualFrameColsᴴ)
   let K := 1 + M p.1⁻¹ (sectionCoeff p.1ᴴ)
-  have : (gramSection p.1).1.1 * K = R + M (sectionCoeff p.1) p.1ᴴ⁻¹ := by
+  have : (gramSection p.1).val.val * K = R + M (sectionCoeff p.1) p.1ᴴ⁻¹ := by
     simp +zetaDelta [coe_gramSection, *, frameChange,
       mul_mul_eq_of_mul_eq (diagLast_sqrt_mul_inv _)]
     abel
   have q v A B : besselTangent v * M A B = 0 ∧
     (M A B)ᴴ * besselTangent v = 0 := by simp [M, besselTangent]
   have t := abs_det_skew_congruence e.symm (F p * K) (skewCoords ∘ₗ logDerivU openCellChart p)
-  generalize hT : (e.symm.1 ∘ₗ _ : End ..) = T at t
+  generalize hT : (e.symm.toLinearMap ∘ₗ _ : End ..) = T at t
   have hT w : T w = _ := .trans (by simp [← hT, conjTranspose_logDerivU, *])
     congr(chartCoords (Kᴴ * $(sub_eq_of_eq_add (logDerivU_mul h b.1 w)) * K)).symm
   have logFormula w : logDerivU (fun x ↦ gramSection x.1) p w =
-      ((gramSection p.1).1.1ᴴ * 𝔰.J₁) * sectionDerivative w.1 := by
+      ((gramSection p.1).val.valᴴ * 𝔰.J₁) * sectionDerivative w.1 := by
     unfold logDerivU
-    exact congrArg (fun f : _ →L[ℝ] _ ↦ ((gramSection p.1).1.1ᴴ * 𝔰.J₁) * f w) γ.fderiv
+    exact congrArg (fun f : _ →L[ℝ] _ ↦ ((gramSection p.1).val.valᴴ * 𝔰.J₁) * f w) γ.fderiv
   simp only [ne_eq, openCellChart, F, inv_mul_cancel_right, logDerivU_mul a ⟨_, γ⟩,
     ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd',
     ContinuousLinearMap.coe_fst', zero_apply, ContinuousLinearEquiv.coe_coe,
@@ -435,9 +437,9 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
     abs_mul, abs_mul, det_mulLeft_mulRight_real (p.1ᴴ⁻¹ *
     Δ)ᴴ (p.1⁻¹ * Δ), abs_det_logDerivU_col_eq_cayleyDensity, ← LinearMap.det_conj _ (.prodAssoc ..),
     det_eq_mul_of_block_triangular, det_mulLeft_mulRight_real 1 (cayleyChart 1 (skewColumnEquiv _
-    (p.2.1, 0))).1.1, det_eq_mul_of_block_triangular 1, det_eq_mul_of_block_triangular
+    (p.2.1, 0))).val.val, det_eq_mul_of_block_triangular 1, det_eq_mul_of_block_triangular
     (skewCoords ∘ₗ logDerivU (cayleyChart 1) p.2.2.2.1), det_eq_mul_of_block_triangular _ _
-    (LinearMap.id.ext _), det_mulLeft_mulRight_real 1 (cayleyChart 1 p.2.2.2.1).1.1] at t
+    (LinearMap.id.ext _), det_mulLeft_mulRight_real 1 (cayleyChart 1 p.2.2.2.1).val.val] at t
   · simpa [abs_det_logDerivU_cayleyChart, mul_pow, pow_mul, Δ, diagLast, d.le, abs_of_pos, *,
       gramDiscReal_eq, prod_univ_castSucc, pow_add, field] using t.symm
   all_goals simp only [LinearEquiv.prodAssoc, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe,
@@ -472,12 +474,12 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
     let L : Matrix 𝔰.κ 𝔰.κ ℂ × 𝔰.UnipotentParams :=
       (logDerivU (cayleyChart 1) ((skewColumnEquiv 𝔰.k₀) (p.2.1, 0))
           ((skewColumnEquiv 𝔰.k₀) (v.1, 0)),
-        v.2.1.1 * (cayleyChart 1 ((skewColumnEquiv 𝔰.k₀) (p.2.1, 0))).1.1,
+        v.2.1.1 * (cayleyChart 1 ((skewColumnEquiv 𝔰.k₀) (p.2.1, 0))).val.val,
         v.2.1.2 + (2 : ℝ)⁻¹ • (skewCoords (p.2.2.1.1 * v.2.1.1ᴴ) -
           skewCoords (star (p.2.2.1.1 * v.2.1.1ᴴ))))
     let R' : Matrix 𝔰.κ 𝔰.κ ℂ × 𝔰.UnipotentParams :=
       ((logDerivU (cayleyChart 1) p.2.2.2.1) v.2.2.1,
-        v.2.2.2.1 * (cayleyChart 1 p.2.2.2.1).1.1,
+        v.2.2.2.1 * (cayleyChart 1 p.2.2.2.1).val.val,
         v.2.2.2.2 + (2 : ℝ)⁻¹ • (skewCoords (p.2.2.2.2.1 * v.2.2.2.1ᴴ) -
           skewCoords (star (p.2.2.2.2.1 * v.2.2.2.1ᴴ))))
     have coordinates := transport_tangent_column_coordinates L R'
@@ -485,7 +487,7 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
 
 /-- The chart `openCellChart` is injective where Z lies in the open cell. -/
 lemma openCellChart_injOn {𝔰 : Shape} : (𝔰.openCell ×ˢ Set.univ).InjOn openCellChart := by
-  have u : (fun q ↦ (@unipotentOf 𝔰 q).1.1 * 𝔰.dualCols).Injective := fun _ _ e ↦ by
+  have u : (fun q ↦ (@unipotentOf 𝔰 q).val.val * 𝔰.dualCols).Injective := fun _ _ e ↦ by
     simpa [by simpa using congr(𝔰.definiteColsᴴ * $e),
       Prod.ext_iff] using congr(skewCoords (𝔰.isotropicColsᴴ * $e))
   rintro ⟨Z, _, q, _, r⟩ ⟨hZ⟩ ⟨_, _, p, _, s⟩ ⟨⟩ e
@@ -493,12 +495,12 @@ lemma openCellChart_injOn {𝔰 : Shape} : (𝔰.openCell ×ˢ Set.univ).InjOn o
     Subgroup.mul_mem_sup, unipotentOf_mem_besselU0, *] using congr(realFrameGram $e)
   have c {x g} (e : openCellChart (Z, x) = g) := by
     simpa [coe_gramSection, hZ.1, hZ, diagLast_sqrt_mul_inv] using congr($(eq_mul_of_mul_inv_eq
-      e).1.1 * (𝔰.frameCols * Z⁻¹ * @diagLast 𝔰 (√(cornerDefect Z))⁻¹))
+      e).val.val * (𝔰.frameCols * Z⁻¹ * @diagLast 𝔰 (√(cornerDefect Z))⁻¹))
   obtain ⟨this, e1⟩ := @u q p, (c e).trans (c rfl).symm
   simp [entrywise, inclMatrix, forall_and] at e1 this
   simp [openCellChart, cayleyChart_col_injective _ (funext e1.2.2), e1.1.elim this] at e ⊢
   simp_all [@u r s, by simpa [Units.val_inj, cayleyChart_injOn.eq_iff] using
-    congr(𝔰.definiteColsᴴ * $e.1.1 * 𝔰.definiteCols)]
+    congr(𝔰.definiteColsᴴ * $(e).val.val * 𝔰.definiteCols)]
 
 open Real Fintype Metric
 

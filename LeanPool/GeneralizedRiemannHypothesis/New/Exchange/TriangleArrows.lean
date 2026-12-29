@@ -40,7 +40,7 @@ space, by the identification of the two unitary groups. -/
 def formNegEquiv l : S.Form (typeKernel l s) ≃ₗᵢ[ℂ] S.neg.Form (typeKernel l _) := .symm
   (LinearEquiv.isometryOfInner
   (.ofEq _ _ (.symm (SetLike.ext ((isForm_neg_iff_and_integral_neg S _).1 _))) ≪≫ₗ .ofSubmodule'
-  (.funCongrLeft ℂ ℂ G.neg.1) _) fun _ _ ↦ .symm ((isForm_neg_iff_and_integral_neg S _).2 _))
+  (.funCongrLeft ℂ ℂ G.neg.toEquiv) _) fun _ _ ↦ .symm ((isForm_neg_iff_and_integral_neg S _).2 _))
 
 /-- Given an edge from S to T and an edge from the opposite space of S with characters a⁻¹υ^{rk S},
 a⁻¹υ^{rk T} (that is, b = a⁻¹υ^{card n} at S and at T), the lift along the first with datum Ψ is the
@@ -99,7 +99,7 @@ lemma hasSum_inner_triLift (h : i < D.m) : ∃ C,
   obtain ⟨C, -, H⟩ := rallis_inner_product_euler (T :=
     gridSpace ..) e.isEdge_jointHarmonic (by simp [card_gridIndex]; grind [Bool])
   use C, fun ϑ y ↦ ?_
-  have r u := by simpa [triNegEquiv_formRep] using congr(D.triNegEquiv z i $(y.2 u))
+  have r u := by simpa [triNegEquiv_formRep] using congr(D.triNegEquiv z i $(y.property u))
   specialize H (gridChar ϑ ..) (gridChar ϑ ..) (isSharp_modDatum (F := Pi.single
     (inclMatrix (triangleModulus z ϑ).ResRing .inl) 1) _ _ (.inr nonempty_modulus_places) _ (by
     simp only [Nat.reduceAdd, Pi.single_apply, ne_eq, ite_eq_right_iff, one_ne_zero,
@@ -107,15 +107,15 @@ lemma hasSum_inner_triLift (h : i < D.m) : ∃ C,
     exact inclMatrix_transpose_mul_self .inl) (by cases z <;> exact ((auxPair ..).tame_eq_one
     · <| places_levelModulus.ge.mt ·)) (by simp)) _ fun k ⟨u, a, e⟩ g ↦ congr($(r ⟨k, e ▸ by
     cases z; exacts [D.levelY_le_chosenLevel ϑ 0 ⟨u, (LevelPlaces.ker_reductionK₀_eq _).le a, rfl⟩,
-      (mem_principalLevel_iff gridModulus_one_ideal _).2 a]⟩).1 g)
+      (mem_principalLevel_iff gridModulus_one_ideal _).2 a]⟩).val g)
   refine ⟨fun v p ↦ ⟨fun u ↦ ext_inner_right ℂ (((formRep ..).apply_bijective u).2.forall.2
     fun x ↦ ?_), fun o ↦ by simpa using H.1 (inner_self_eq_zero.1 (by erw [← p]; simp [o]))⟩,
     fun x ↦ ((H.2 _).mul_left _).congr_fun (by simp [cosetTerm, ← triNegEquiv_formRep, field,
       Bool.cond_false, -Bool.cond_eq_ite])⟩
-  let o : Kf .. := ⟨u.1, by cases z; exacts [levelOf_le_Kf u.2, u.2.1]⟩
+  let o : Kf .. := ⟨u.val, by cases z; exacts [levelOf_le_Kf u.property, u.property.1]⟩
   choose k f using reductionK₀_surjective (blockGL ((triangleModulus z ϑ).reductionK₀ o,
     (1 : GL (Fin (D.t - z.toNat)) _)))
-  erw [inner_formRep, one_smul, p, p, ← (gridSpace ..).inner_formRep k.1]
+  erw [inner_formRep, one_smul, p, p, ← (gridSpace ..).inner_formRep k.val]
   repeat erw [(isEdgeFamily_of_paramsCorrespond (D.gridChar · _ _) _
     e).isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairWeil_modDatum_single (y :=
     inclMatrix _ .inl) o k (by erw [f, ← map_inv]; simp [inclMatrix_inl]; rfl))]

@@ -29,7 +29,7 @@ open CategoryTheory AlgebraicGeometry TrivSqZeroExt CommRingCat Spec Over Matrix
 
 
 variable {S X : Scheme} {A : Over S} {ι O R M : Type} {B C C' D : CommRingCat} {V} (f : X ⟶ S)
-  [AddObj A] {t : Spec C ⟶ S} {s : Spec B ⟶ S} (ψ : C ⟶ C') (z : ι → Γ(A.1, V)) (y : .mk t ⟶ A)
+  [AddObj A] {t : Spec C ⟶ S} {s : Spec B ⟶ S} (ψ : C ⟶ C') (z : ι → Γ(A.left, V)) (y : .mk t ⟶ A)
   [CommRing O] [ModuleObj O A] [CommRing R] [AddCommGroup M] [Module R M] [Module Rᵐᵒᵖ
   M] [IsCentralScalar R M]
 
@@ -45,19 +45,22 @@ def IsInfinitesimal := (homMk _ : mk (map ψ ≫ t) ⟶ _) ≫ y = 0
 
 /-- For a C-point y of A, the vector of differences z_i(y) − z_i(0) in C of the values of the
 functions z_i at y and at the zero point. -/
-def tangentCoords i := PointFn.ofSection (z i) C y.1 - PointFn.ofSection (z i) C (0 : mk t ⟶ A).1
+def tangentCoords i := PointFn.ofSection (z i) C y.left - PointFn.ofSection (z i) C
+    (0 : mk t ⟶ A).left
 
 /-- The z_i are regular on V and étale coordinates for f: along square-zero extensions C → C',
 points in V lift uniquely over S with any prescribed lifts of the values z_i. -/
 def IsEtaleChart V (z : ι → Γ(X, V)) := ∀ ⦃C D ψ⦄ [@IsSqZeroExt C D ψ] ⦃t⦄ x l, LandsIn x V →
-  x ≫ f = map ψ ≫ t → ψ ∘ l = (PointFn.ofSection · _ x) ∘ z → ∃! y : mk t ⟶ mk f, map ψ ≫ y.1 = x ∧
+  x ≫ f = map ψ ≫ t → ψ ∘ l = (PointFn.ofSection · _ x) ∘ z → ∃! y : mk t ⟶ mk f, map ψ ≫ y.left =
+      x ∧
   (PointFn.ofSection · C y.1) ∘ z = l
 
 variable (R M) in
 /-- Reduction from a square-zero extension to its base. -/
-abbrev sqZeroReduction := specMap (fstHom R R M).1
+abbrev sqZeroReduction := specMap (fstHom R R M).toRingHom
 
-instance isSqZeroExt_fstHom : IsSqZeroExt (ofHom (fstHom R R M).1) := ⟨fst_surjective, by aesop⟩
+instance isSqZeroExt_fstHom : IsSqZeroExt (ofHom (fstHom R R M).toRingHom) := ⟨fst_surjective, by
+    aesop⟩
 
 variable (A) in
 /-- The functions z are coordinates at 0 over s where O acts by matrices m. -/
@@ -77,7 +80,7 @@ attribute [local simp] dotProduct funext_iff sq
 
 lemma IsSqZeroExt.surjective (h : IsSqZeroExt ψ) : Surjective (map ψ) :=
   ⟨(PrimeSpectrum.isHomeomorph_comap _
-  (⟨1, by simp [h.1.1 ·]⟩) fun _ _ ↦ ⟨2, by simp_all [h.1]⟩).3.2⟩
+  (⟨1, by simp [h.1.1 ·]⟩) fun _ _ ↦ ⟨2, by simp_all [h.surjective_and_mul_eq_zero]⟩).bijective.2⟩
 
 lemma IsSqZeroExt.landsIn_of_comp (h : IsSqZeroExt ψ) {y V} : @LandsIn X _ (map ψ ≫ y) V →
   LandsIn y V := (h.surjective.1.forall.2 ·)
@@ -86,7 +89,8 @@ open MvPolynomial Algebra FormallySmooth FormallyUnramified RingHom in
 /-- If f : X → S is smooth of relative dimension d, every point x of X has an open neighbourhood
 V on which some d functions are étale coordinates for f. -/
 lemma exists_isEtaleChart x {d} (H : SmoothOfRelativeDimension d f) : ∃ V, ∃ z : Fin d → _, x ∈ V ∧
-    IsEtaleChart f V z := have ⟨U, hU, V, hV, hx, e, H⟩ := H.1 x
+    IsEtaleChart f V z := have ⟨U, hU, V, hV, hx, e, H⟩ :=
+        H.exists_isStandardSmoothOfRelativeDimension x
   H.exists_etale_mvPolynomial.rec fun g ⟨hg, H⟩ ↦ ⟨V, g ∘ .X, hx, fun C C' ψ h t x l i w k ↦ by
     have K {C ρ σ l} := (by simp [-map_comp, map_inj, hg, ← hU.SpecMap_appLE_fromSpec _ hV e,
       ← map_comp_assoc, cancel_mono, CommRingCat.hom_ext_iff, comp_assoc,
@@ -95,13 +99,17 @@ lemma exists_isEtaleChart x {d} (H : SmoothOfRelativeDimension d f) : ∃ V, ∃
         eval₂Hom σ.hom l).trans RingHom.ext_iff
     obtain ⟨⟨σ, rfl⟩, ξ, rfl⟩ := landsIn_opensRange.1 (hU.opensRange_fromSpec ▸ h.landsIn_of_comp
       (w ▸ landsIn_preimage.1 (i.mono e))), landsIn_opensRange.1 (hV.opensRange_fromSpec ▸ i)
-    algebraize [g, eval₂Hom σ.1 l, eval₂Hom (σ ≫ ψ).1 (ψ ∘ l)]
-    have n : IsNilpotent (ker ψ.hom) := ⟨2, by simp_all [h.1, ← le_bot_iff, Ideal.mul_le]⟩
-    obtain ⟨ρ, rfl⟩ : ∃ ρ : AlgHom .., ofHom ρ.1 ≫ ψ = ξ := ⟨_, congr(ofHom $(comp_liftOfSurjective
-      ⟨ξ.1, K.1 (by simp [*])⟩ ⟨ψ.1, map_eval₂Hom _ _ _⟩ h.1.1 n).1)⟩
-    refine ((K (ρ := ofHom ρ)).2 ρ.2).rec (⟨homMk _ ·, ⟨by simp, ·⟩, fun ⟨y, _, a⟩ ⟨b, c⟩ ↦ ?_⟩)
+    algebraize [g, eval₂Hom σ.hom' l, eval₂Hom (σ ≫ ψ).hom' (ψ ∘ l)]
+    have n : IsNilpotent (ker ψ.hom) := ⟨2, by
+    simp_all [h.surjective_and_mul_eq_zero, ← le_bot_iff, Ideal.mul_le]⟩
+    obtain ⟨ρ, rfl⟩ : ∃ ρ : AlgHom .., ofHom ρ.toRingHom ≫ ψ = ξ :=
+    ⟨_, congr(ofHom $(comp_liftOfSurjective
+      ⟨ξ.hom', K.1 (by simp [*])⟩ ⟨ψ.hom', map_eval₂Hom _ _ _⟩ h.surjective_and_mul_eq_zero.1
+      n).toRingHom)⟩
+    refine ((K (ρ := ofHom ρ)).2 ρ.commutes').rec (⟨homMk _ ·, ⟨by simp, ·⟩, fun ⟨y, _, a⟩ ⟨b, c⟩ ↦
+    ?_⟩)
     obtain ⟨ρ', rfl⟩ := landsIn_opensRange.1 (h.landsIn_of_comp (landsIn_opensRange.2 ⟨_, b.symm⟩))
-    exact ext' _ n ⟨ρ'.1, K.1 ⟨a, c⟩⟩
+    exact ext' _ n ⟨ρ'.hom', K.1 ⟨a, c⟩⟩
       ρ (by simpa [← map_comp_assoc, -map_comp] using! congr(PointFn.ofSection · _ $b)) ▸ rfl⟩
 
 @[simp] lemma tangentCoords_zero : tangentCoords z (0 : mk t ⟶ A) = 0 := sub_self _
@@ -125,7 +133,8 @@ lemma HasSignature.of_points [Fintype ι]
     simp [sub_mul, Finset.sum_mul]; grind))), map_sum] at u
   exact (exists_of_isUnit_sum u).rec fun k ⟨_, c, u⟩ ↦ ⟨_, ⟨k, c, u⟩, fun a i ↦ by simpa using (
     congrArg φ (h (_ ⬝ᵥ qᵀ k - _ * _) (by simp_all [← mul_assoc, ← Finset.sum_mul]))), (c.2 *
-    φ ·) ∘ q k, fun i j ↦ by grind [congrArg φ (h (q k k * q i j - q i k * q k j) (by grind)), c.3]⟩
+    φ ·) ∘ q k, fun i j ↦ by grind [congrArg φ (h (q k k * q i j - q i k * q k j) (by grind)),
+    c.val_inv]⟩
 
 variable (hz : IsEtaleChart A.hom V z) (i : LandsIn (0 : mk t ⟶ A).left V) (hy :
   IsInfinitesimal ψ y) {χ}
@@ -138,7 +147,8 @@ variable {t' : Spec D ⟶ S} (a : mk t' ⟶ mk t) (e : a.left = Spec.map χ) [h 
 include e in
 omit [IsSqZeroExt ψ] in
 lemma IsInfinitesimal.precomp {φ : D ⟶ B} κ (w : χ ≫ φ = ψ ≫ κ) : IsInfinitesimal φ (a ≫ y) := by
-  ext; simpa [*, Hom.zero_def, ← dsimp% a.w, ← map_comp_assoc, -map_comp] using congr(map κ ≫ $hy.1)
+  ext; simpa [*, Hom.zero_def, ← dsimp% a.w, ← map_comp_assoc,
+      -map_comp] using congr(map κ ≫ $(hy).left)
 
 namespace IsEtaleChart
 
@@ -153,7 +163,8 @@ lemma existsUnique_tangentCoords_eq (h : IsSqZeroExt ψ) l (e : ∀ k, ψ (l k) 
 include e in
 lemma tangentCoords_comp : tangentCoords z (a ≫ y) =
   χ ∘ tangentCoords z y := have _ := hz; by simp [← comp_zero a, -comp_zero, tangentCoords,
-  PointFn.isRegularOn_ofSection _ χ, h.landsIn_of_comp (congr(LandsIn $hy.1 V).ge (i.comp _)), *]
+  PointFn.isRegularOn_ofSection _ χ, h.landsIn_of_comp (congr(LandsIn $(hy).left V).ge (i.comp _)),
+  *]
 
 lemma map_tangentCoords_eq_zero k : ψ (tangentCoords z y k) = 0 :=
   congrFun ((hy ▸ hz.tangentCoords_comp i hy _ rfl) ▸ tangentCoords_zero) k
@@ -167,8 +178,8 @@ omit hy in
 /-- Coordinates at 0 exist (Taylor's formula to first order, in two variables). -/
 lemma exists_isLieChart {g} (hd : SmoothOfRelativeDimension g A.hom) [IsLocalRing B] s : ∃ V z,
   ∃ m : O → Matrix (Fin g) _ B, ∀ {C t} {φ : B ⟶ C}, map φ ≫ s = t → IsLieChart A t V z (m · |>.map
-  φ) := (exists_isEtaleChart ((0 : mk s ⟶ A).1 (closedPoint B)) hd).imp fun V ⟨z, i, hz⟩ ↦ by
-  have i {C φ} : LandsIn (0 : mk (@map B C φ ≫ s) ⟶ A).1 V := (landsIn_iff_mem.2 i).comp _
+  φ) := (exists_isEtaleChart ((0 : mk s ⟶ A).left (closedPoint B)) hd).imp fun V ⟨z, i, hz⟩ ↦ by
+  have i {C φ} : LandsIn (0 : mk (@map B C φ ≫ s) ⟶ A).left V := (landsIn_iff_mem.2 i).comp _
   choose Y hY e using fun c ↦ (hz.existsUnique_tangentCoords_eq (@i _ (ofHom (inlHom B
     (Fin g ⊕ Fin g → B)))) isSqZeroExt_fstHom (inr ∘ (Pi.single · 1) ∘ c) (by simp)).exists
   let b (c : O) := snd ∘ tangentCoords z (c • (Y .inl + Y .inr))
@@ -179,9 +190,10 @@ lemma exists_isLieChart {g} (hd : SmoothOfRelativeDimension g A.hom) [IsLocalRin
     have N :=
       IsInfinitesimal.smul ((comp_add ..).trans ((add_eq_left.2 (hY .inr)).trans (hY .inl))) c
     have hl m : ψ (m ⬝ᵥ L) = 0 := by simp [L, hz.map_tangentCoords_eq_zero, *]
-    algebraize [φ.1]
+    algebraize [φ.hom']
     let q :=
-      (map s).2 (specOver.map (liftEquivOfComm ⟨Fintype.linearCombination B L, by bound [u.1]⟩))
+      (map s).map (specOver.map (liftEquivOfComm ⟨Fintype.linearCombination B L, by
+          bound [u.surjective_and_mul_eq_zero]⟩))
     have E c {y} hy (k : tangentCoords z y = L ∘ c) := (hz.existsUnique_tangentCoords_eq i u
       (tangentCoords z y) (hz.map_tangentCoords_eq_zero i hy)).unique ⟨(hY c).precomp
       q rfl (φ ≫ ψ) (by ext; exact (map_add ..).trans (add_eq_left.2 (hl _))),

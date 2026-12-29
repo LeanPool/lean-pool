@@ -61,14 +61,16 @@ lemma AnalyticFamily.holomorphic_immersive {Z τ} {X : ThetaFamily D Z τ} {x : 
   intro ψ H
   use by simpa [ψ] using ((H 0).comp (g := (·, _)) (by fun_prop)).comp_hom (hom _), fun v hv ↦
     f.eq_zero_of_linear _ h₀ _ fun _ ↦ sub_eq_zero.1
-    (((m _).uniformisation.immersive_of_isPullback (x _).isGroupBaseChange.1 0).2 _ ((isJet_comp_iff
+    (((m _).uniformisation.immersive_of_isPullback (x _).isGroupBaseChange.isPullback 0).2 _
+        ((isJet_comp_iff
     (by fun_prop) (H _)).2 (isFirstOrderConst_iff.2 fun U r k ↦ ?_)))
   obtain ⟨d, a, L, c⟩ := f.analyticAt _ h₀,
     (H 0 (PointFn.isRegularOn_ofSection r) k).imp_right (·.fderiv.neg.differentiableAt)
   set i : _ →L[ℂ] BallBase D.Index × BallFibre E D.Index := .inr ..
   have R w : fderiv ℂ (PointFn.ofSection r _ <| ψ ·) (b, 0)
       (i (fderiv ℂ (f.torus · |>.Q ((f.torus b).Q.symm w)) b v)) = L (i w) (v, 0) := by
-    induction eq_top_iff'.1 (m b).uniformisation.3.2.1 w using span_induction with
+    induction eq_top_iff'.1 (m b).uniformisation.isZLattice.toIsZLattice.span_top w using
+        span_induction with
     | zero => simp
     | add x y _ _ hx hy =>
       simp (disch := fun_prop) [fderiv_fun_add, hx, hy]
@@ -95,7 +97,7 @@ lemma AnalyticFamily.holomorphic_immersive {Z τ} {X : ThetaFamily D Z τ} {x : 
         simpa [periods, TorusModel.lattice_eq, mem_classLattice, (f.torus _).Q.eq_symm_apply]
           using latticeMember
       have multiple (b' : BallBase D.Index) :
-          ψ (curve b') ≫ (n • 𝟙 X.A).left = x b' ≫ (X.η 0).1 := by
+          ψ (curve b') ≫ (n • 𝟙 X.A).left = x b' ≫ (X.η 0).left := by
         have exponential_zero :=
           (Uniformisation.eq_zero_iff ..).1 (lattice b')
         simp [← (x _).isGroupBaseChange.nsmul_id_comp, ← comp_left_assoc, ← map_nsmul,
@@ -103,7 +105,7 @@ lemma AnalyticFamily.holomorphic_immersive {Z τ} {X : ThetaFamily D Z τ} {x : 
           ψ, curve, scalar, periods, hn, ← (x _).isGroupBaseChange.pullSection_comp]
       have constantJet : IsFirstOrderConst
           (fun b' ↦ ψ (curve b') ≫ (n • 𝟙 X.A).left) b v := by
-        simpa only [IsFirstOrderConst, multiple, Category.assoc] using hv.comp_hom (X.η 0).1
+        simpa only [IsFirstOrderConst, multiple, Category.assoc] using hv.comp_hom (X.η 0).left
       have jet := (isJet_comp_iff hcurve ((H _).comp_hom _)).1 constantJet
       have torsion := (H _).isFirstOrderConst_of_nsmul X.relative_dim hn jet
       have atPoint : curve b = (b, scalar • latticeVector) := by simp [curve, periods]
@@ -115,7 +117,7 @@ lemma AnalyticFamily.holomorphic_immersive {Z τ} {X : ThetaFamily D Z τ} {x : 
 /-- For 𝔪 ≠ 0 there are finitely many analytic families f_k of theta tori such that every point
 is isomorphic at level K(𝔪) to a point of some f_k lying over the domain of f_k. -/
 lemma ModuliPoint.exists_finite_reps D ν {𝔪} (h : 𝔪 ≠ 0) : ∃ (κ : Type) (f : κ → AnalyticFamily D),
-  Finite κ ∧ ∀ a : ModuliPoint E _ ν, ∃ k, ∃ p ∈ (f k).U.1 ×ˢ .univ, ∃ z,
+  Finite κ ∧ ∀ a : ModuliPoint E _ ν, ∃ k, ∃ p ∈ (f k).U.carrier ×ˢ .univ, ∃ z,
   a.IsLevelIso (levelGU _ 𝔪) z ((f k).ballPoint 0 p) := let φ := _ ∘ x
   (Classical.axiomOfChoice (exists_ball_family <| rangeSplitting φ ·)).elim fun f H ↦
     ⟨_, f, (finite_isSignedFrame_classes
@@ -136,7 +138,7 @@ lemma UniversalFamily.isHolImmersionAt_datumPoint {P : Fin ν → _} {𝔪} p (h
   simp_rw [← IsPt.eq_datumPoint (a := f.ballPoint ..) ⟨U.model (f, _), rfl⟩]
   refine (fun H ↦ ⟨H, fun (_, _) hv ↦ ?_⟩) (HasGermAt.of_jointly_mono ((Over.map U.base.hom).map <|
     Limits.Pi.π _ ·) (fun e ↦ OverMorphism.ext
-    (fibrePower_ext_iff.2 ⟨by simpa using congr($(e (.inr 0)).1 ≫ U.family.A.hom), (congr($(e
+    (fibrePower_ext_iff.2 ⟨by simpa using congr($(e (.inr 0)).left ≫ U.family.A.hom), (congr($(e
     ·).1))⟩)) (by rintro ⟨⟩ <;>
     simp only [map_obj_left, AnalyticFamily.ballPoint, ne_eq, Pi.add_apply, Function.comp_apply,
       map_map_left, pointOf_proj, tensorUnit_left, Sum.elim_inl, Sum.elim_inr] <;>
@@ -146,7 +148,7 @@ lemma UniversalFamily.isHolImmersionAt_datumPoint {P : Fin ν → _} {𝔪} p (h
   cases I.2 _ ((isJet_comp_iff hasFDerivAt_fst I.1).1
     (by simpa using hv.comp_hom (U.family.fibrePower _).hom))
   simpa [funext_iff] using fun i ↦ (Uniformisation.immersive_of_isPullback _
-    (ThetaObject.isGroupBaseChange _).1 _).elim fun h k ↦ k _
+    (ThetaObject.isGroupBaseChange _).isPullback _).elim fun h k ↦ k _
     ((isJet_comp_iff ((hasFDerivAt_apply i p.2).add_const _) h).1 (by simpa [π] using
     ((isJet_comp_iff (hasFDerivAt_prodMk_right p.1 p.2) H).2 hv).comp_hom (U.family.proj (.inr i))))
 
@@ -164,35 +166,37 @@ point of b to that of a with its 𝔪-torsion, u∘α is the V-point of a (`Thet
 lemma UniversalFamily.GraphClosure.exists_arc z : ∃ V : ValuationSubring ℂ, ∃ α, ∃ b, ∃ ρ :
   C.W.left.residueField z →+* _, specMap ρ ≫ C.W.left.fromSpecResidueField z =
   specMap (residue V) ≫ α ∧ ∀ {𝔪 u} {a : ModuliPoint E _ ν}, C.point b ≫ u = U.datumPoint 𝔪 a →
-  U.family.IsPointOf 𝔪 a (α ≫ u.1) := C.exists_level_point_eq.elim fun m M ↦ by
-  obtain ⟨_, _, f, _, H⟩ := U.isDedekindDomain, exists_finite_reps D ν (by simp : m.1 ≠ 0)
+  U.family.IsPointOf 𝔪 a (α ≫ u.left) := C.exists_level_point_eq.elim fun m M ↦ by
+  obtain ⟨_, _, f, _, H⟩ := U.isDedekindDomain, exists_finite_reps D ν (by simp : m.val ≠ 0)
   choose b _ G using fun i ↦ exists_generic_member (hom C.W) (φ := fun p ↦
-    (C.point ((f i).ballPoint 0 p)).1) ((f i).U.2.prod isOpen_univ)
-    ((f i).2.prod isConnected_univ) (fun p hp ↦ C.holomorphicAt_point 0 p hp.1)
+    (C.point ((f i).ballPoint 0 p)).left) ((f i).U.is_open'.prod isOpen_univ)
+    ((f i).isConnected.prod isConnected_univ) (fun p hp ↦ C.holomorphicAt_point 0 p hp.1)
   obtain ⟨i, V, α, l, rfl⟩ := @GRH.exists_arc _ _ (isLocallyNoetherian (hom _)) _ _
     (C.isSeparatingFamily.2.induction_on · (by simp) (H · |>.elim fun c ⟨q, h, _, r⟩ ↦ M r
     ▸ (G c q h).mem_closed (by simp) (subset_closure (mem_range_self c)))) z
-  exact (comap_closedPoint (residue _)).rec ⟨_, α, _, _, (Scheme.SpecToEquivOfField ..).3 (specMap
-    _ ≫ α), fun h ↦ .of_generic (((reassoc_of% l) _).trans congr($h.1) ▸ isPointOf_datumPoint)⟩
+  exact (comap_closedPoint (residue _)).rec ⟨_, α, _, _,
+      (Scheme.SpecToEquivOfField ..).left_inv (specMap
+    _ ≫ α), fun h ↦ .of_generic (((reassoc_of% l) _).trans congr($(h).left) ▸ isPointOf_datumPoint)⟩
 
 /-- Let W be the closure `UniversalFamily.GraphClosure` for a finite family γ, with ν ≥ 1. If a
 morphism c from W sends each point [a] to `UniversalFamily.datumPoint` of a for 𝔪 = 1, every complex
 point of W over R is some [a]. -/
 lemma UniversalFamily.GraphClosure.point_surjective {c} (hc : ∀ a, C.point a ≫ c =
   U.datumPoint 1 a) : C.point.Surjective := fun t ↦ by
-  have ⟨z, φ, hφ, _⟩ := exists_countable_residue_point (hom _) t.1
+  have ⟨z, φ, hφ, _⟩ := exists_countable_residue_point (hom _) t.left
   have ⟨V, α, b, j, hα, H⟩ := C.exists_arc z
   obtain ⟨⟨φ, rfl⟩, e, ho⟩ := exists_ringHom_complex_extend j.injective φ.injective
     (mk_quotient_le.trans (mk_set_le _)), H (hc _)
-  have hφ := reassoc_of% (by simp_all [specMap] : specMap (φ.comp (residue _)) ≫ α = t.1)
+  have hφ := reassoc_of% (by simp_all [specMap] : specMap (φ.comp (residue _)) ≫ α = t.left)
   choose x p using fun {y} ↦ exists_isPullbackAlong (X := U.family) (specMap (φ.comp (residue V))) y
   choose f w using fun {y} ↦ FullStructure.exists_pullback (@p y)
   have ⟨g, ℓ, d, Y, m, v, s₂⟩ := exists_torusModel (f e.fullStructure) (by simp [baseHom, ← p, hφ,
     reassoc_of% (by simp [← c.w, reassoc_of% ho] : ‹ThetaObject ..› ≫ hom _ = α ≫ hom _)]; tauto)
   choose P G using (@id m.π.Surjective (m.uniformisation.surjective.comp Y.Q.surjective) <|
     p.isGroupBaseChange.pullSection <| e.π ·)
-  use ⟨_, _, P ∘ b.P, ⟨_, Y.isSignedFrameFor⟩, s₂⟩, C.hom_ext fun i ↦ (γ i).2.2.1.elim fun _ q ↦ ?_
-  obtain ⟨⟨amount | amount, rfl⟩, f', h⟩ := q.2.exists_intCast_eq (γ i).2.2,
+  use ⟨_, _, P ∘ b.P, ⟨_, Y.isSignedFrameFor⟩, s₂⟩, C.hom_ext fun i ↦
+      (γ i).2.property.1.elim fun _ q ↦ ?_
+  obtain ⟨⟨amount | amount, rfl⟩, f', h⟩ := q.2.exists_intCast_eq (γ i).2.property,
     H (C.point_comp_proj _ i)
   case negSucc =>
     exfalso
@@ -200,12 +204,13 @@ lemma UniversalFamily.GraphClosure.point_surjective {c} (hc : ∀ a, C.point a �
     linarith [show (0 : ℚ) ≤ amount by positivity]
   simp only [IsScalarFrame, Int.ofNat_eq_natCast, Int.cast_natCast, Nat.cast_pos] at q
   obtain ⟨o, χ, _, _, l, _⟩ := exists_isogeny (μ := amount) 1 (by simp) e f' (by simp)
-    (γ i).2.2.2 (by simpa using q)
+    (γ i).2.property.2 (by simpa using q)
   obtain ⟨⟨ψ, a, _, K⟩, g₀, ℓ₀, d, Y', m', u, s⟩ :=
     p.isGroupBaseChange.exists_hom_baseChange p.isGroupBaseChange (𝟙 _) χ,
     exists_torusModel (f f'.fullStructure) (by simp [p.baseHom_eq_comp, o, ← m.baseHom_eq])
   exact (exists_matrix_of_hom m m' ψ q.1.ne' (by simpa [p.lineBundle_eq_pull] using!
-    (congr((ThetaObject.lineBundle _).picClass.pull $(a (𝟙 _)).1).trans congr(($l).pull _)))).elim
+    (congr((ThetaObject.lineBundle _).picClass.pull $(a (𝟙 _)).left).trans
+    congr(($l).pull _)))).elim
     fun z ⟨F, _, _⟩ ↦ (C.point_comp_proj ..).trans (OverMorphism.ext ((isPointOf_datumPoint.eq_iff
     (b := ⟨_, _, (realVecAction z <| P <| b.P ·), ⟨_, Y'.isSignedFrameFor⟩, s⟩) ⟨m', by
     rw [comp_left, ← hφ, h]; simp [fibrePower_ext_iff, ← p.comp_toFamily, ↓← F,
@@ -213,7 +218,7 @@ lemma UniversalFamily.GraphClosure.point_surjective {c} (hc : ∀ a, C.point a �
     ← (Units.ext (funext₂ fun a b ↦ sub_eq_zero.1 (eq_zero_of_forall_mul_integral
     fun x ↦ by simpa [mul_comm, mul_sub] using torsionClass_eq_iff.1 (m'.fullStructure.injective
     (.trans (by simp [*]) (torsionPoint_comp _ _ F (Pi.single b x))) :
-    torsionClass (x • (γ i).2.1.2.col b) = _) a)) : _⁻¹ = _ * g)]; simpa⟩))
+    torsionClass (x • (γ i).2.val.inv.col b) = _) a)) : _⁻¹ = _ * g)]; simpa⟩))
 
 open And LineBundle PeriodMap ProjSpace Ideal.IsPrime
 
@@ -234,17 +239,18 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
     (specOver R ℂ).hom (Function.ne_iff.1 (thetaCoord_vector_ne_zero _ _)).choose_spec.isUnit
   have Z {B} (y : B → _) :=
     Set.univ_nonempty.imp fun (C : ReducedClosure (Over.homMk (V := Over.mk _) _ <|
-    k · <| y ·)) _ ↦ let c ω := ((hyperplaneBundle _).pull Limits.prod.fst).pull (C.proj ω).1
+    k · <| y ·)) _ ↦ let c ω := ((hyperplaneBundle _).pull Limits.prod.fst).pull (C.proj ω).left
     have := HasProjEmbedding.pi C.incl (h := fun _ ↦ ⟨isProjEmbedding_projSpace⟩)
-    have A : (LineBundle.pi c).IsProjEmbedding _ ∧ ∀ a ω, (c ω).IsHomogCoords (C.point a).1 _ :=
+    have A : (LineBundle.pi c).IsProjEmbedding _ ∧ ∀ a ω, (c ω).IsHomogCoords (C.point a).left _ :=
       ⟨isProjEmbedding_pi _ (fun _ ↦ isProjEmbedding_projSpace) C.hom_ext, by
       intros; rw [IsHomogCoords.pull_iff, ← Over.comp_left, C.point_comp_proj]; apply ht⟩
     have := LocallyOfFiniteType.isLocallyNoetherian C.W.hom
     intro A fun {ι} (j : ι → B) [Finite ι] hd ↦ have H z := ((Ideal.exists_le_maximal _ (C.W.hom
-      z).2.1).elim fun m h ↦ (C.W.hom.isClosedMap.specializingMap ((PrimeSpectrum.le_iff_specializes
+      z).isPrime.ne_top').elim fun m h ↦
+      (C.W.hom.isClosedMap.specializingMap ((PrimeSpectrum.le_iff_specializes
       _ ⟨m, h.1.isPrime⟩).1 h.2)).elim fun w k ↦ Exists₃.imp (fun _ O a ↦ imp_right fun e ↦
       intro (e.symm.subst k.1) (congr(D.IsGoodAt ($(Spec.map_preimage (a ≫ C.W.hom ≫ (specOver (𝓞 E)
-      R).hom)) (closedPoint _)).1).mpr (hR _ (by erw [e, k.2]; tauto)))) (exists_arc _ hd w))
+      R).hom)) (closedPoint _)).asIdeal).mpr (hR _ (by erw [e, k.2]; tauto)))) (exists_arc _ hd w))
       intro H ((forall_and.1 (H · |>.elim fun i ⟨v, α, h, l, d⟩ ↦ by
     -- the closed point of an arc through the point of x
     let x := (y (j i)).1.torus (y (j i)).2
@@ -263,7 +269,7 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
       G.elim x.exists_peak · |>.imp fun o H u _ w ↦
       l.mem_open (LineBundle.opens ..).2 (landsIn_iff_mem.1 ((R ..).1.2 ?_)))⟩
     have L i := by simpa [thetaShift, valuation_multiplier_mul_bicharacter]
-      using congr(v ($(x.thetaShift_thetaCoord (frameTorsionClass_ratLift u.1) i) 0))
+      using congr(v ($(x.thetaShift_thetaCoord (frameTorsionClass_ratLift u.val) i) 0))
     simpa [v.mem_maximalIdeal_iff, e, le_mul_inv_iff₀, n, ← L, pos_iff_ne_zero] using!
       H _ w (u + _))).elim ((IsUnit.mul_iff.1 (by_contra (exists_max_ideal_of_mem_nonunits · |>.elim
         fun m ⟨e, k⟩ ↦ (hR m e).elim fun n ⟨_, _, _, _, a, c, _⟩ ↦ notMem_of_isCoprime_of_mem c
@@ -276,7 +282,7 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
       .of_isHomogCoords emb (fun _ ↦ Finset.analyticAt_fun_prod _ fun ω _ ↦
         (h ..).comp₂ analyticAt_id (f.analyticAt _ n (toRealVectors (ratLift f.frame _))))
         (k.mono fun _ h ↦ .pi (w := (·)) (hx _ · |>.smul h))
-    choose b hb G using fun i ↦ exists_generic_member C.W.hom (f i).U.2 (f i).2 hs
+    choose b hb G using fun i ↦ exists_generic_member C.W.hom (f i).U.is_open' (f i).isConnected hs
     -- the generic points of the finitely many balls are dense
     choose A X m hm using K (fun i ↦ (f i,
       b i)) (C.isSeparatingFamily.2.induction_on · isClosed_closure fun x ↦ by
@@ -293,7 +299,8 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
     -- smoothness
     · choose U h h' using fun z ↦
         smooth_of_immersion _ ((f _).holomorphic_immersive (m ⟨_, ·⟩) (hb _) (?l _ _ (hb _)))
-        (ha z) (fun _ ↦ Over.w _) (FaithfulSMul.algebraMap_injective ..) (((f _).U.2.eventually_mem
+        (ha z) (fun _ ↦ Over.w _) (FaithfulSMul.algebraMap_injective ..)
+            (((f _).U.is_open'.eventually_mem
         (hb _)).mono (G _)) fun _ τ h₁ h₂ ↦ ((m _).exists_model_over_arc (ha _)).elim fun m _ ↦
         tangent_bound h₁ (by
           have good := gd z
@@ -304,13 +311,13 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
         (m.isRigid_pullback (residue _) rfl) rfl
         (by simp [baseHom, reassoc_of% h₂, RingHom.comp_assoc])
       exact HasRingHomProperty.instIsZariskiLocalAtSource.of_iSup_eq_top U (top_unique fun z _ ↦
-        le_iSup U z ((l z).mem_open (U z).2 (h z ⟨⟩))) h'
+        le_iSup U z ((l z).mem_open (U z).is_open' (h z ⟨⟩))) h'
     -- the uniformisations are holomorphic in families
     · exact fun f b h z ↦
         match f.exists_analytic_thetaCoord h, (hs h).exists_isHomogCoords emb.1 with
         | ⟨_, u, v⟩, ⟨_, k, r⟩ => .of_isHomogCoords (X.embeds.mul emb) (hb := by simp; rfl) (fun _ ↦
           (u ..).mul ((k _).comp analyticAt_fst)) (((r.and v).prod_inl_nhds _).mono fun w h ↦ .mul
-          (by simpa [hm] using! ((m _).hasThetaCoords.4 _).smul h.2)
+          (by simpa [hm] using! ((m _).hasThetaCoords.hasFieldCoords _).smul h.2)
           (by simpa [IsHomogCoords] using h.1))
   all_goals
     first

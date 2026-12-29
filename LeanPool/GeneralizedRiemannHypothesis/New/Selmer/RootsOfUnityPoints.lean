@@ -33,10 +33,10 @@ variable {ℓ} [p : ThePrime ℓ] {κ : Type}
 
 private lemma root_product_division [Fintype κ] (O : CoeffRing ℓ)
     (j a : ℕ) (η : ↑O) (hη : IsPrimitiveRoot η (ℓ ^ j.succ))
-    (F Q : κ → O.1[X]) (hQ : ∀ k, ∏ i, F i = F k * Q k) (k : ℕ → κ) :
+    (F Q : κ → O.val[X]) (hQ : ∀ k, ∏ i, F i = F k * Q k) (k : ℕ → κ) :
     let roots := range (ℓ ^ j.succ)
     let factor (i : ℕ) := X - C (η ^ i - 1)
-    ∃ S : O.1[X],
+    ∃ S : O.val[X],
       (∑ i ∈ roots, ∏ t ∈ roots.erase i, factor t) =
         C ((ℓ : ↑O) ^ j.succ) * (X - C (-1)) ^ (ℓ ^ j.succ - 1) ∧
       (∑ i ∈ roots, (∏ t ∈ roots.erase i, factor t) *
@@ -63,13 +63,14 @@ polynomials F_k over O of any degree with Gauss norm of radius r at least y_k ha
 lemma exists_root_of_unity_eval_large [Finite κ] (y : κ → ℝ) {r} (hy :
   ∀ k, 0 < y k) (h0 : 0 < r) (h1 : r < 1)
   (e : ‖(ℓ : PadicAlgCl ℓ)‖ < r ^ (ℓ - 1)) : ∀ᶠ N in atTop, ∀ᶠ O : CoeffRing ℓ in atTop, ∀ F : κ →
-  O.1[X], (∀ k, ∃ i, y k ≤ ‖((F k).coeff i).1‖ * r ^ i) → ∃ ζ : ↑O, ζ ^ ℓ ^ N = 1 ∧ ∀ k, r * y k ≤
-  ‖((F k).eval (ζ - 1)).1‖ := by
+  O.val[X], (∀ k, ∃ i, y k ≤ ‖((F k).coeff i).val‖ * r ^ i) → ∃ ζ : ↑O, ζ ^ ℓ ^ N = 1 ∧ ∀ k,
+      r * y k ≤
+  ‖((F k).eval (ζ - 1)).val‖ := by
   let _ := Fintype.ofFinite κ
   obtain ⟨a, ha⟩ := exists_pow_lt_of_lt_one (by simp [ne] : 0 < ‖(ℓ : PadicAlgCl ℓ)‖) h1
   have divergent := tendsto_sum_range_one_div_nat_succ_atTop.atTop_mul_const_of_neg (log_neg h0 h1)
   refine (divergent.eventually_lt_atBot ((a : ℝ) * (∏ k, y k).log)).mono fun N J ↦ ?_
-  have roots := Eventually.all (fun j : range N ↦ eventually_primitiveRoot (ℓ ^ j.1.succ))
+  have roots := Eventually.all (fun j : range N ↦ eventually_primitiveRoot (ℓ ^ j.val.succ))
   refine roots.mono fun O η ↦ ?_
   intro F h
   contrapose! J
@@ -80,8 +81,8 @@ lemma exists_root_of_unity_eval_large [Finite κ] (y : κ → ℝ) {r} (hy :
       ρ, h0, h1]
     bound [pos ℓ]
   let g j := (@gaussNorm_isAbsoluteValue (ρ j) O _ (.comp (NormedField.toAbsoluteValue _)
-    O.1.subtype_injective) isNonarchimedean_norm (by bound)).toAbsoluteValue
-  have U {j F x} : g j F ≤ x ↔ ∀ i, ‖(F.coeff i).1‖ * _ ≤ x := ⟨swap (F.le_gaussNorm _
+    O.val.subtype_injective) isNonarchimedean_norm (by bound)).toAbsoluteValue
+  have U {j F x} : g j F ≤ x ↔ ∀ i, ‖(F.coeff i).val‖ * _ ≤ x := ⟨swap (F.le_gaussNorm _
     (by bound) · |>.trans), (exists_eq_gaussNorm ..).choose_spec.trans_le ∘ (· _)⟩
   have G k t : y k ≤ g t (F k) := (h k).rec (by grw [← U.1 le_rfl ·, ← m bot_le]; simp [ρ])
   choose Q hQ using (dvd_prod_of_mem F <| mem_univ ·)
@@ -104,16 +105,16 @@ lemma exists_root_of_unity_eval_large [Finite κ] (y : κ → ℝ) {r} (hy :
   have K t (ht : j ≤ t) :
       g t S = (ρ t ^ ℓ ^ j.succ)⁻¹ *
         (‖(ℓ : PadicAlgCl ℓ)‖ ^ j.succ * (∏ k, g t (F k)) ^ (a * j.succ)) := by
-    let factor (i : ℕ) : O.1[X] := X - C (η ^ i - 1)
+    let factor (i : ℕ) : O.val[X] := X - C (η ^ i - 1)
     let indices := range (ℓ ^ j.succ)
-    let residues (i : ℕ) : O.1[X] := C ((F (k i)).eval (η ^ i - 1)) * Q (k i)
-    let product : O.1[X] := ∏ k, F k
-    let sumFactors : O.1[X] := ∑ i ∈ indices, ∏ t ∈ indices.erase i, factor t
-    let first : O.1[X] := ∑ i ∈ indices, (∏ t ∈ indices.erase i, factor t) *
+    let residues (i : ℕ) : O.val[X] := C ((F (k i)).eval (η ^ i - 1)) * Q (k i)
+    let product : O.val[X] := ∏ k, F k
+    let sumFactors : O.val[X] := ∑ i ∈ indices, ∏ t ∈ indices.erase i, factor t
+    let first : O.val[X] := ∑ i ∈ indices, (∏ t ∈ indices.erase i, factor t) *
       residues i ^ (a * j.succ)
-    let second : O.1[X] := sumFactors * product ^ (a * j.succ)
+    let second : O.val[X] := sumFactors * product ^ (a * j.succ)
     have n : IsNonarchimedean (g t) := isNonarchimedean_gaussNorm _ isNonarchimedean_norm (by bound)
-    have linear (b : O.1) : g t (X - C b) = ‖b.1‖ ⊔ ρ t :=
+    have linear (b : O.val) : g t (X - C b) = ‖b.val‖ ⊔ ρ t :=
       eq_of_forall_ge_iff (by
         simp only [U, AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply, coeff_X,
           AddSubgroupClass.coe_sub, ← Nat.and_forall_add_one, one_ne_zero, ↓reduceIte,
@@ -121,8 +122,8 @@ lemma exists_root_of_unity_eval_large [Finite κ] (y : κ → ℝ) {r} (hy :
           Nat.right_eq_add, coeff_C_succ, sub_zero, OneMemClass.coe_one, norm_one, zero_add,
           pow_one, one_mul, Nat.add_eq_zero_iff, and_false, norm_zero, zero_mul, forall_const,
           sup_le_iff, and_congr_right_iff, and_iff_left_iff_imp]
-        bound [norm_nonneg b.1])
-    have constantNorm (b : O.1) : g t (C b) = ‖b.1‖ := gaussNorm_C ..
+        bound [norm_nonneg b.val])
+    have constantNorm (b : O.val) : g t (C b) = ‖b.val‖ := gaussNorm_C ..
     have belowRadius i := (norm_pow_sub_one_le_norm_sub_one (norm_le_one η) i).trans
       ((lt_of_pow_lt_pow_left₀ _ (by bound) (by rwa [norm_zeta_sub_one_pow (by simpa),
         Nat.totient_prime_pow_succ p.out, pow_mul,
@@ -133,13 +134,13 @@ lemma exists_root_of_unity_eval_large [Finite κ] (y : κ → ℝ) {r} (hy :
       exact sup_eq_right.mpr (by simpa using belowRadius i)
     have derivativeNorm : g t sumFactors = ‖(ℓ : PadicAlgCl ℓ)‖ ^ j.succ := by
       change g t (∑ i ∈ indices, ∏ t ∈ indices.erase i, factor t) = _
-      have oneNorm : g t (X - C (-1 : O.1)) = 1 := by
+      have oneNorm : g t (X - C (-1 : O.val)) = 1 := by
         rw [linear]
-        have coeNegOne : ((-1 : O.1) : PadicAlgCl ℓ) = -1 := by simp
+        have coeNegOne : ((-1 : O.val) : PadicAlgCl ℓ) = -1 := by simp
         rw [coeNegOne, norm_neg, norm_one, sup_eq_left.mpr (ρ1 t)]
       rw [W]
       simp only [map_mul, map_pow, oneNorm, one_pow, mul_one, constantNorm]
-      exact congrArg (fun v : PadicAlgCl ℓ ↦ ‖v‖ ^ j.succ) (map_natCast O.1.subtype ℓ)
+      exact congrArg (fun v : PadicAlgCl ℓ ↦ ‖v‖ ^ j.succ) (map_natCast O.val.subtype ℓ)
     have secondNorm : g t second =
         ‖(ℓ : PadicAlgCl ℓ)‖ ^ j.succ * (∏ k, g t (F k)) ^ (a * j.succ) := by
       simp only [second, product, map_mul, map_pow, map_prod, derivativeNorm]
@@ -221,39 +222,41 @@ v(F_{k,d}(ζ^d)) ≤ δ + B_k and all v(D_n(ζ_j)) ≤ δ.
 Roots of unity keeping polynomial valuations low, in any degree. -/
 lemma exists_roots_of_unity_ellVal_le [Finite κ] {δ : NNReal} (hδ : 0 < δ) (m L a q : ℕ) (B : κ →
   NNReal) : ∀ᶠ N in atTop, ∀ᶠ O : CoeffRing ℓ in atTop, ∀ (σ T : Type) [Fintype σ] [Fintype T],
-  Fintype.card σ ≤ q → ∀ (D : T → O.1[X]) (F : κ × Set.Icc 1 m → MvPolynomial σ _) (u : _ → _ → ↑O),
+  Fintype.card σ ≤ q → ∀ (D : T → O.val[X]) (F : κ × Set.Icc 1 m → MvPolynomial σ _) (u : _ → _ →
+      ↑O),
   (∀ n, (D n).Monic) → ∑ n, (D n).natDegree ≤ L → (∀ k j, ↑ℓ ∣ (u k j - 1) ^ a) → (∀ k,
-  ellVal ((F k).eval (u k)).1 ≤ B k.1) → ∃ ζ : σ → ↑O, (∀ k, ellVal ((F k).eval (ζ · ^ k.2.1)).1 ≤
-  ↑(δ + B k.1)) ∧ ∀ j, ζ j ^ ℓ ^ N = 1 ∧ ∀ n, ellVal ((D n).eval (ζ j)).1 ≤ δ := by
+  ellVal ((F k).eval (u k)).val ≤ B k.1) → ∃ ζ : σ → ↑O,
+  (∀ k, ellVal ((F k).eval (ζ · ^ k.2.1)).val ≤
+  ↑(δ + B k.1)) ∧ ∀ j, ζ j ^ ℓ ^ N = 1 ∧ ∀ n, ellVal ((D n).eval (ζ j)).val ≤ δ := by
   choose r r0 e r1 using exists_pow_btwn (x := ‖(ℓ : PadicAlgCl ℓ)‖ ⊔ ℓ ^ (-δ.toReal)) (q + L + ℓ +
     m * a).succ_ne_zero (by simp [norm_p_lt_one, rpow_lt_one_iff, Fact.out, *]) one_pos
   replace r1 := (pow_lt_one_iff_of_nonneg r0.le (Nat.succ_ne_zero _)).1 r1
   have R n (h : n ≤ _ := by grind) := max_lt_iff.1 (e.trans_le (pow_le_pow_of_le_one r0.le r1.le h))
   refine .mono (.all fun n : Set.Iic q ↦ exists_root_of_unity_eval_large (Option.rec (r ^ L) fun k :
-    κ × Set.Icc 1 m ↦ ℓ ^ (-B k.1 : ℝ) * r ^ n.1) (by rintro ⟨⟩ <;> bound [pos ℓ]) r0 r1 (R _).1)
+    κ × Set.Icc 1 m ↦ ℓ ^ (-B k.1 : ℝ) * r ^ n.val) (by rintro ⟨⟩ <;> bound [pos ℓ]) r0 r1 (R _).1)
     fun N Y ↦ .mono (.all Y) fun O Y σ T _ _ hq D F u hD hL hu hB ↦ ?_
-  let good (ζ : σ → ↑O) (j : σ) := ζ j ^ ℓ ^ N = 1 ∧ ∀ n, ellVal ((D n).eval (ζ j)).1 ≤ δ
+  let good (ζ : σ → ↑O) (j : σ) := ζ j ^ ℓ ^ N = 1 ∧ ∀ n, ellVal ((D n).eval (ζ j)).val ≤ δ
   have result : ∃ ζ : σ → ↑O,
       (∀ k, ℓ ^ (-B k.1 : ℝ) * r ^ #(univ : Finset σ) ≤
-        ‖((F k).eval ((univ : Finset σ).piecewise (ζ · ^ k.2.1) (u k))).1‖) ∧
+        ‖((F k).eval ((univ : Finset σ).piecewise (ζ · ^ k.2.1) (u k))).val‖) ∧
       ∀ j ∈ (univ : Finset σ), good ζ j := by
     refine (univ : Finset σ).induction_on
       (motive := fun s ↦ ∃ ζ : σ → ↑O, (∀ k, ℓ ^ (-B k.1 : ℝ) * r ^ #s ≤
-        ‖((F k).eval (s.piecewise (ζ · ^ k.2.1) (u k))).1‖) ∧ ∀ j ∈ s, good ζ j)
+        ‖((F k).eval (s.piecewise (ζ · ^ k.2.1) (u k))).val‖) ∧ ∀ j ∈ s, good ζ j)
       ⟨1, by simp [← ellVal_le_iff, *]⟩ fun j s outside ⟨ζ, H, h⟩ ↦ ?_
-    have p d x y (h : x ^ d = (y j).1) G : (MvPolynomial.eval y G : ↑O).1 = aeval (x - 1)
+    have p d x y (h : x ^ d = (y j).val) G : (MvPolynomial.eval y G : ↑O).val = aeval (x - 1)
       (G.aeval fun i ↦ ite (i = j) ((1 + X) ^ d) (C (y i))) := by
       apply G.induction_on <;> simp +contextual [*, apply_ite]
     choose z Z W using Y ⟨_, s.card_le_univ.trans hq⟩
       (Option.rec (taylor 1 (univ.prod D)) _) (·.rec
       ⟨(univ.prod D).natDegree, by simp [leadingCoeff_prod, natDegree_prod_le, hL.trans',
       pow_le_pow_iff_right_of_lt_one₀, *]⟩ fun k ↦ (not_forall₂.1
-      (mt (pow_le_norm_aeval ((X ^ k.2.1 - C (u k j).1) ^ a) (O.1.val 1) r0.le)
-      (by simpa [leadingCoeff_X_pow_sub_C k.2.2.1, norm_sub_rev]
-      using ((dvd_iff_norm_le ..).1 (hu ..)).trans_lt (R _ (by grw [k.2.2.2]; lia)).1))).rec
+      (mt (pow_le_norm_aeval ((X ^ k.2.val - C (u k j).val) ^ a) (O.val.val 1) r0.le)
+      (by simpa [leadingCoeff_X_pow_sub_C k.2.property.1, norm_sub_rev]
+      using ((dvd_iff_norm_le ..).1 (hu ..)).trans_lt (R _ (by grw [k.2.property.2]; lia)).1))).rec
       fun w ⟨hw, W⟩ ↦ (exists_norm_finsetSum_le ..).imp fun i h ↦ by
         have normBound : ‖w - 1‖ ≤ r := (lt_of_not_ge (by simpa [norm_sub_rev] using W)).le
-        have root : (w ^ k.2.1 - (u k j).1) ^ a = 0 := by
+        have root : (w ^ k.2.val - (u k j).val) ^ a = 0 := by
           simpa only [Polynomial.IsRoot, eval_pow, eval_sub, eval_X, eval_C]
             using isRoot_of_mem_roots hw
         have equation : w ^ k.2.1 = (u k j).1 := sub_eq_zero.mp (eq_zero_of_pow_eq_zero root)

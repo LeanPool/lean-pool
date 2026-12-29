@@ -60,14 +60,14 @@ lemma card_le_finrank_translatesIn {s G B} (h : ∀ j ∈ s, ∀ i, (R * Q) i j 
       (map (residue O) T).translatesIn n G (⊥ : Ideal (ResidueField O)) B :=
     ⟨residue O ∘ Q.col j ∘ (x, ·), by
       intro g hg β hβ
-      have coefficient := hs j j.2 x g hg β hβ
+      have coefficient := hs j j.property x g hg β hβ
       apply Ideal.mem_bot.2
       simpa [letterRep_map, ← map_sum] using (residue_eq_zero_iff _).2 coefficient⟩
   rw [← card_coe s]
   refine LinearIndependent.fintype_card_le_finrank (b := image)
     (linearIndependent_iff.2 fun g hg i ↦ ?_)
   simpa [image, mul_sum _, sum_comm, mul_left_comm, h, ← mul_sum, ← map_sum] using
-    congr(∑ y, residue O (R i y) * ($hg y.1).1 y.2)
+    congr(∑ y, residue O (R i y) * ($hg y.1).val y.2)
 
 /-- Let RQ = 1, w be a non-unit and βM ≡ a mod aw. If Qu − Mv = aw·F forces each F(x, ·) into
 `TwistingData.translatesIn` n G 𝔪 B, then im(βQ) + z·O^E has index (`IndexDvd`) dividing a^{|E|}z^l,
@@ -86,12 +86,13 @@ lemma of_pairing a z {w G B} (hR : R * Q = 1) (hw : ¬IsUnit w) (h : ∀ i j, a 
     (by simp_all [V.mul_apply, Q.mul_apply, Matrix.one_apply, by
     simpa [← ext_iff, ← Matrix.mul_assoc, hR, or_iff_not_imp_right] using
       congr(R * $e)]) ?_).trans_eq' (card_disjSum _ {i | t i ∣ a * w ∧ t i ≠ 0}), .trans
-    (.of_det_dvd (A := A * G.1 * Q + β * Q * R * M) ?_ ?_) (.map (.of_det_dvd (by rw [det_diagonal,
+    (.of_det_dvd (A := A * G.val * Q + β * Q * R * M) ?_ ?_) (.map (.of_det_dvd (by
+    rw [det_diagonal,
     ← prod_const, prod_filter]) le_rfl) A.mulVecLin le_rfl (le_sup_of_le_right ?_))⟩
   · simpa using ⟨fun j ↦ hn (Pi.single j _) 0 _ (by aesop), fun _ _ ⟨c, h⟩ _ ↦ hn _ _ _ (by
       simpa [-mulVec_smul, h, ↓ ← mulVec_mulVec, ↓diagonal_mulVec_single,
         ↓op_smul_eq_smul] using! congr($e *ᵥ Pi.single (_, _) c))⟩
-  · convert ((1 + w • (of W + β * U * diagonal s * G.1 * Q)).det_smul a).dvd.trans _
+  · convert ((1 + w • (of W + β * U * diagonal s * G.val * Q)).det_smul a).dvd.trans _
     · ext
       simp_all [A, ← e]
       grind
@@ -131,10 +132,10 @@ lemma exists_depth_factorization (ha : a < r) {x} (hm : ∀ β, T.depth k n r β
   have ⟨U, _, D, _, e, _⟩ := isValuationPair_top.hermite
     (.ofSurjective _ ((Prod.fst_surjective.comp hs).prodMap surjective_id)) J
   obtain ⟨K, -, P, -, t, rfl⟩ := isValuationPair_top.smith_normal_form D
-  have h0 i := @hf (t i) (P.2ᵀ i) (by simp [e, ← Matrix.mul_assoc])
-  choose t' ht using fun i ↦ by simpa using show t i ∣ (P.1 * T.w ^ x • P.2) i i from (dvd_sum
+  have h0 i := @hf (t i) (P.invᵀ i) (by simp [e, ← Matrix.mul_assoc])
+  choose t' ht using fun i ↦ by simpa using show t i ∣ (P.val * T.w ^ x • P.inv) i i from (dvd_sum
     fun ⟨y, β⟩ _ ↦ by grw [h0 i y 1 β, hm]; simp [-mulVec])
-  refine ⟨_, _, U.2.submatrix _ id, e.symm, ?_, by
+  refine ⟨_, _, U.inv.submatrix _ id, e.symm, ?_, by
     simpa [← submatrix_mul] using submatrix_one_embedding _, fun j _ _ _ l hl β ⟨i, h⟩ ↦ ?_⟩
   · simp only [Matrix.mul_assoc, det_mul, det_diagonal, isUnits_det_units, IsUnit.mul_left_dvd,
       IsUnit.mul_right_dvd]
@@ -143,11 +144,11 @@ lemma exists_depth_factorization (ha : a < r) {x} (hm : ∀ β, T.depth k n r β
       grind [@card_le_card _ (range (m + 1))]]
     erw [prod_pow_eq_pow_sum, sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
     gcongr
-    refine T.card_le_finrank_translatesIn P.2 P.1 (by simp [Matrix.one_apply]) ?_
+    refine T.card_le_finrank_translatesIn P.inv P.val (by simp [Matrix.one_apply]) ?_
     intro i hi y γ _ β hβ e
     exact (mem_filter.1 hi).2 ((e.dvd_mul_right.1 (h0 ..)).trans (pow_dvd_pow _ hβ.le))
   · -- `J` takes `P⁻¹ t' K⁻¹ j` to `w ^ x` times the value at `j` of the primitive factor
-    have hφ := congr($e *ᵥ P.2 *ᵥ diagonal t' *ᵥ K.2 *ᵥ j)
+    have hφ := congr($e *ᵥ P.inv *ᵥ diagonal t' *ᵥ K.inv *ᵥ j)
     simp only [Units.inv_eq_val_inv, coe_units_inv, mulVec_mulVec, Matrix.mul_assoc,
       isUnits_det_units,
       mul_nonsing_inv_cancel_left, ← mul_assoc (diagonal t), diagonal_mul_diagonal, ← ht,
@@ -208,7 +209,7 @@ private abbrev ProjectorTensor (N k : ℕ) (O : Type) [CommRing O] :=
     (Dual O (MvPolynomial (ZMod N × (Fin k × Fin k)) O))
 
 omit [IsDomain O] [ValuationRing O] in
-private lemma projector_pairing_mem {ℓ : ℕ} (ha : a + 1 = r.1)
+private lemma projector_pairing_mem {ℓ : ℕ} (ha : a + 1 = r.val)
     (hn : N * n * k * (ℓ + 2) ≤ T.P ^ ℓ) (hℓ : ℓ ≤ N)
     (S : ProjectorTensor N k O)
     (hS : ∀ l (f : ZMod N → MvPolynomial (Fin k × Fin k) O),
@@ -320,7 +321,7 @@ private lemma multilinear_difference_mem {ι V : Type} [Finite ι] [DecidableEq 
   | insert s rest absent _ => exact entries s rest absent
 
 omit [IsDomain O] [ValuationRing O] in
-private lemma projector_difference_dvd {ℓ : ℕ} {θ : ℝ} (ha : a + 1 = r.1)
+private lemma projector_difference_dvd {ℓ : ℕ} {θ : ℝ} (ha : a + 1 = r.val)
     (hn : N * n * k * (ℓ + 2) ≤ T.P ^ ℓ) (hℓ : ℓ ≤ N)
     (S : ProjectorTensor N k O)
     (hS : ∀ l (f : ZMod N → MvPolynomial (Fin k × Fin k) O),
@@ -340,11 +341,11 @@ private lemma projector_difference_dvd {ℓ : ℕ} {θ : ℝ} (ha : a + 1 = r.1)
       b β * T.letterRep n (transposeGL γ) β α = b α * T.letterRep n γ α β) :
     let Z := ((LinearMap.mapMatrixLinear O).flip
       (T.frobOperator r ℓ n T.frobGenericMatrix)).compMultilinearMap S
-    let Y := (dotProductBilin O O (b * y) ∘ₗ toLin'.1.flip (b' * F)).compMultilinearMap Z
+    let Y := (dotProductBilin O O (b * y) ∘ₗ toLin'.toLinearMap.flip (b' * F)).compMultilinearMap Z
     T.w ^ c ∣ Y (-κ False + κ True) - Y (κ True) := by
   let Z := ((LinearMap.mapMatrixLinear O).flip
     (T.frobOperator r ℓ n T.frobGenericMatrix)).compMultilinearMap S
-  let Y := (dotProductBilin O O (b * y) ∘ₗ toLin'.1.flip (b' * F)).compMultilinearMap Z
+  let Y := (dotProductBilin O O (b * y) ∘ₗ toLin'.toLinearMap.flip (b' * F)).compMultilinearMap Z
   change T.w ^ c ∣ Y (-κ False + κ True) - Y (κ True)
   have key := T.projector_pairing_mem c ha (n := n) (ℓ := ℓ) hn hℓ S hS
   apply mem_span_singleton.1
@@ -402,14 +403,14 @@ all ZF in `TwistingData.excessCond` at θ, y·diag(b)ZF ≡ p^{(k+k²)o₀N²} y
 and diag(b)ρ(γᵀ) = ρ(γ)ᵀdiag(b).
 
 An approximate projector from averages over generic matrices. -/
-lemma exists_projector (hp : ¬IsUnit (T.p : O)) (ha : a + 1 = r.1) {ℓ} θ (e : ℓ + ℓ = N)
+lemma exists_projector (hp : ¬IsUnit (T.p : O)) (ha : a + 1 = r.val) {ℓ} θ (e : ℓ + ℓ = N)
     (h : N * (n * (k * (ℓ + 2))) + n + k < T.P ^ ℓ) : ∃ b Z, (∀ F, Z *ᵥ F ∈ T.excessCond n a r
     (span {T.w ^ c}) θ) ∧ (∀ y ∈ T.excessCond n a r (span {T.w ^ c}) (θ - (4 * c + 2)), ∀ F,
     T.w ^ c ∣ y ⬝ᵥ (b * Z *ᵥ F) - T.p ^ ((k + k ^ 2) * (T.o₀ * N) * N) * y ⬝ᵥ F) ∧
     ∀ γ α β, b β * T.letterRep n (transposeGL γ) β α = b α * T.letterRep n γ α β := by
   obtain ⟨⟨S, hS⟩, q, b₀, hb, hx⟩ := exists_tensor_dual (ZMod N) (Fin k × Fin k) O, e ▸ Nat.pow_add
     .. ▸ Nat.mul_le_mul_right _ h, exists_invariant_diagonal_form (Fin k) T.prime hp (T.o₀ * N)
-  let b (β : ZMod N → Monomials _ n) := ∏ s, b₀ (β s).1
+  let b (β : ZMod N → Monomials _ n) := ∏ s, b₀ (β s).val
   choose b' hb' using fun β ↦ (prod_dvd_prod_of_dvd _ _ fun s _ ↦
     Dvd.intro_left _ (hb _ (by grind [Monomials.degree_eq])).symm : b β ∣ _)
   let Z := ((LinearMap.mapMatrixLinear O).flip
@@ -452,7 +453,7 @@ lemma exists_projector (hp : ¬IsUnit (T.p : O)) (ha : a + 1 = r.1) {ℓ} θ (e 
         have strict : θ < Finsupp.weight (T.excessWeight i a r) (exponentOf β) := hi
         rw [abs_of_nonneg (by linarith)]
         linarith), fun y hy F ↦ ?_, transposeWeight
-  let Y := (dotProductBilin O O (b * y) ∘ₗ toLin'.1.flip (b' * F)).compMultilinearMap Z
+  let Y := (dotProductBilin O O (b * y) ∘ₗ toLin'.toLinearMap.flip (b' * F)).compMultilinearMap Z
   have hz := T.frobOperator_mean_at_identity (n := n) (r := r) (ℓ := ℓ) S hS
     (κ True) fun j α ↦ by
       simpa only [nsmul_eq_mul, Nat.cast_pow, smul_eq_mul] using h1 True j α (Or.inl True.intro)

@@ -36,18 +36,18 @@ lemma isSignedFrame_mul_iff z (h : g ∈ GU E n) : IsSignedFrame (x * g) ℓ ↔
   ⟨(by simpa [mul_assoc] using ·.mul z (inv_mem h)), (by simpa [ratConj] using ·.mul z⁻¹ h)⟩
 
 lemma finsum_countTerm_eq_sum w (h : (countTerm ε f 1).support.Finite) : ∑ᶠ c, countTerm ε f w c =
-  ∑ c ∈ h.toFinset, countTerm ε f 1 c * w c.out.2.1.1.charpoly c.out.2.2 := by
+  ∑ c ∈ h.toFinset, countTerm ε f 1 c * w c.out.2.1.val.charpoly c.out.2.2 := by
   convert finsum_eq_sum_of_support_subset .. <;> simp [countTerm] <;> grind
 
 /-- Let P = det(X − y) be separable, J_ν = `eigenReflection` True y ν. For roots μ of Φ_{v₀}P, J_μ
 is a reflection; each reflection J commuting with Φ_{v₀}(y) has a root μ: Φ_{v₀}(y)(J+1) = μ(J+1),
 and J = J_ν iff ν = μ. -/
-lemma isReflection_eigenReflection {y : GL n E} (hz : y.1.charpoly.Separable) :
+lemma isReflection_eigenReflection {y : GL n E} (hz : y.val.charpoly.Separable) :
   (∀ i, IsReflection (eigenReflection True y i)) ∧ ∀ J, IsReflection J → ratConj y J = J → ∃ i,
-  y.1.map (Φ v₀) * (J + 1) = numberedRoots (Φ v₀) y.1.charpoly i • (J + 1) ∧ ∀ j, J =
+  y.val.map (Φ v₀) * (J + 1) = numberedRoots (Φ v₀) y.val.charpoly i • (J + 1) ∧ ∀ j, J =
   eigenReflection True y j ↔ i = j := ((isConj_diagonal_of_isRoot_charpoly
   (isRoot_numberedRoots hz _)).imp (·.mul_inv_eq_iff_eq_mul.2)).rec
-  fun k (h : toConjAct k • diagonalAlgHom ℂ _ = y.1.map (Φ v₀)) ↦ by
+  fun k (h : toConjAct k • diagonalAlgHom ℂ _ = y.val.map (Φ v₀)) ↦ by
   simp only [eigenReflection, ← h, ↓reduceIte, aeval_smul, aeval_algHom_apply, aeval_pi_apply,
     coe_aeval_eq_eval, eval_interpolate_univ_node, smul_add]
   refine .symm ⟨fun J r c ↦ (r.conj k⁻¹).elim fun u ⟨w, a, e⟩ ↦ (exists_ne_zero_of_sum_ne_zero
@@ -60,7 +60,8 @@ lemma isReflection_eigenReflection {y : GL n E} (hz : y.1.charpoly.Separable) :
   repeat grind [dotProduct, sum_eq_single i]
 
 lemma heckeAlgebra.heckeCosetFn_conj (h : x ∈ levelGU n 𝔑) : heckeCosetFn f (x⁻¹ * g * x) =
-  heckeCosetFn f g := by simpa [h] using! congr($(f.2.2 single_one_mem_levelSpace ⟨x, h⟩).1 g)
+  heckeCosetFn f g := by
+      simpa [h] using! congr($(f.property.2 single_one_mem_levelSpace ⟨x, h⟩).coeff g)
 
 lemma heckeAlgebra.mem_GUPlus_of_ne_zero : heckeCosetFn f g ≠ 0 → g ∈ GUPlus E n :=
     (spanOn.exists_mem_of_cosetFn_ne_zero f.2.1 · |>.rec fun _ ⟨d,
@@ -68,10 +69,10 @@ lemma heckeAlgebra.mem_GUPlus_of_ne_zero : heckeCosetFn f g ≠ 0 → g ∈ GUPl
 
 lemma countTerm_mk {μ w y} : countTerm ε f w ⟦(x, y, μ)⟧ =
   ite (IsSignedFrame x (eigenReflection ε y μ)) (heckeCosetFn f (γ y x) * w
-  y.1.charpoly μ) 0 := (@mk_out _ (orbitRel _ (MarkedTriple _ n)) (⟦x⟧, y, μ)).rec fun z
+  y.val.charpoly μ) 0 := (@mk_out _ (orbitRel _ (MarkedTriple _ n)) (⟦x⟧, y, μ)).rec fun z
   (e : (⟦_⟧, z * y * _, μ) = _) ↦ (QuotientGroup.mk_out_eq_mul _ (toFinGL z * x)).rec fun k h ↦ by
-  rw [← heckeAlgebra.heckeCosetFn_conj k.2, countTerm, ← e]
-  simp [h, γ, ← ratConj_eigenReflection, mul_assoc _ _ k.1,
-    ← isSignedFrame_mul_iff z k⁻¹.2.1]; group
+  rw [← heckeAlgebra.heckeCosetFn_conj k.property, countTerm, ← e]
+  simp [h, γ, ← ratConj_eigenReflection, mul_assoc _ _ k.val,
+    ← isSignedFrame_mul_iff z k⁻¹.property.1]; group
 
 end GRH

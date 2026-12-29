@@ -63,15 +63,15 @@ abbrev Data.liftTame := D.liftTamePart (.pow ϑ (j + 1)) (j + 1)
 places and places of Q. Then (k, k') multiplies `Data.upsilonY` by ∏ ψ(det g')/ψ(det g) over
 these places, ψ = `Data.liftTame`. -/
 lemma Data.thetaKernelY_omega_upsilonY {k k' g g'} (e : reduceFamily _ k = g) (e' :
-  reduceFamily (D.levelPlaces ϑ).placeAt k' = g') (h : ∀ x, (g' x).1.submatrix id (D.inclY j) =
-  inclMatrix _ (D.inclY j) * (g x).1) : (thetaKernelY ϑ j).ω ((1, k), 1, k') (upsilonY ϑ j) =
-  (∏ x, liftTame ϑ j _ (g' x).1.det / liftTame ϑ j _ (g x).1.det) • upsilonY ϑ j := by
+  reduceFamily (D.levelPlaces ϑ).placeAt k' = g') (h : ∀ x, (g' x).val.submatrix id (D.inclY j) =
+  inclMatrix _ (D.inclY j) * (g x).val) : (thetaKernelY ϑ j).ω ((1, k), 1, k') (upsilonY ϑ j) =
+  (∏ x, liftTame ϑ j _ (g' x).val.det / liftTame ϑ j _ (g x).val.det) • upsilonY ϑ j := by
   subst_vars
   simp only [upsilonY, ← modDatum_vacVector, Finset.prod_div_distrib, Fintype.prod_sum_type,
     Sum.elim_inl, Sum.elim_inr]
   rw [pairWeil_modDatum_single _ _
-    ((Modulus.matrix_ext_modulusResidue (D.levelPlaces ϑ).apart.1).2 fun x ↦ ?_)]
-  · simp [D.hasWeight_liftChar.hasWeight_rankTwist.apply_det_eq_prod (auxPair ..).apart.1
+    ((Modulus.matrix_ext_modulusResidue (D.levelPlaces ϑ).apart.injective).2 fun x ↦ ?_)]
+  · simp [D.hasWeight_liftChar.hasWeight_rankTwist.apply_det_eq_prod (auxPair ..).apart.injective
       (AuxPair.tame_eq_one _), -_root_.mul_inv_rev]
     rfl
   · simp only [map_inclMatrix, ← map_inv, Matrix.mul_assoc, Matrix.map_mul,
@@ -103,7 +103,8 @@ sends conjugate forms on Y_{j+1} to conjugate forms on Y_j. -/
 lemma Data.isArrow_datumY {j} (hj : j < D.m) : IsArrow (thetaKernelY ϑ j) (typeKernel (D.paramY j)
   _) (typeKernel (D.paramY _) _) (datumY ϑ j) ∧ IsArrow (thetaKernelY ϑ j).swap
   (star (typeKernel (D.paramY _) _)) (star (typeKernel (D.paramY j) _)) (datumY ϑ j) :=
-  (D.paramsCorrespond_grid false _ _ _ _ rfl).isEdge_jointHarmonic.isArrow _ _ (upsilonY ..).2
+  (D.paramsCorrespond_grid false _ _ _ _ rfl).isEdge_jointHarmonic.isArrow _ _
+      (upsilonY ..).property
 
 /-- Lift j + 1, from forms on Y_j to forms on Y_{j+1}: the theta lift with datum `Data.datumY`,
 multiplied by the index [K₀ : 𝒥_j], 𝒥_j = `Data.levelY`. -/
@@ -121,24 +122,26 @@ def Data.liftChainY : D.principalForms (D.spaceY 0) →ₗ[ℂ] D.FormY j :=
   compUpTo (liftY ϑ) j ∘ₗ (D.principalForms _).subtype
 
 /-- The chain of lifts ι_μ, on all forms of principal level g on Y₀. -/
-def Data.ι := (Space.toAlgForm _ D.isHCParam_Y).1 ∘ₗ liftChainY ϑ _
+def Data.ι := (Space.toAlgForm _ D.isHCParam_Y).toLinearMap ∘ₗ liftChainY ϑ _
 
 /-- If k ∈ K₀ on Y_m is block upper triangular at all chosen places, with block 0 equal to s ∈ 𝐆
 above g, then k·ι_μ y = ∏_w ∏_{l≥1} μ_{l,w}(det k_{ll}) · ι_μ(s·y). -/
 lemma Data.algFormRep_iota y k g (e : reduceFamily (D.levelPlaces ϑ).placeAt k = g) (h : ∀ x, (g
-  x).1.BlockTriangular (blockNumber _)) (h' : ∀ x, (g (.inl x)).1.submatrix (BlockIndex.firstBlock
-  _) (BlockIndex.firstBlock _) = (s x).1) : algFormRep _ _ k.1 (ι ϑ y) = (∏ x, ∏ l : Fin _, liftTame
-  ϑ l _ ((g x).1.toSquareBlock (blockNumber _) l.succ).det) • ι ϑ (D.principalRep _ s y) := by
+  x).val.BlockTriangular (blockNumber _)) (h' : ∀ x,
+  (g (.inl x)).val.submatrix (BlockIndex.firstBlock
+  _) (BlockIndex.firstBlock _) = (s x).val) : algFormRep _ _ k.val (ι ϑ y) = (∏ x, ∏ l : Fin _,
+  liftTame
+  ϑ l _ ((g x).val.toSquareBlock (blockNumber _) l.succ).det) • ι ϑ (D.principalRep _ s y) := by
   erw [← Space.toAlgForm_formRep D.isHCParam_Y, ← map_smul]; apply congrArg
   have a := @isArrow_datumY _ D ϑ; generalize D.m = j at *
   induction j with
   | zero =>
     simpa [prod_univ_zero] using! (apply_liftResidue_eq y k (funext (Units.ext <| (e ▸ h') ·))).symm
   | succ j ih =>
-    have b x l : ((g x).1.toBlocks₁₁.toSquareBlock (blockNumber j) l).det = _ :=
-      (det_submatrix_equiv_self · ((g x).1.toSquareBlock (blockNumber _) l.castSucc)) (.trans
+    have b x l : ((g x).val.toBlocks₁₁.toSquareBlock (blockNumber j) l).det = _ :=
+      (det_submatrix_equiv_self · ((g x).val.toSquareBlock (blockNumber _) l.castSucc)) (.trans
       (.ofInjective _ (Sum.inl_injective.comp (by simp))) (.subtypeEquivRight (by simp! [eq_comm])))
-    have t x : (g x).1.toBlocks₁₁.BlockTriangular (blockNumber j) := by tauto
+    have t x : (g x).val.toBlocks₁₁.BlockTriangular (blockNumber j) := by tauto
     have d x := by simpa [prod_univ_castSucc, ← b, ← by simpa using (t x).det_fintype] using (h
         x).det_fintype
     have u x := left_ne_zero_of_mul (d x ▸ (g _).det_ne_zero)
@@ -152,14 +155,14 @@ lemma Data.algFormRep_iota y k g (e : reduceFamily (D.levelPlaces ϑ).placeAt k 
 /-- The homomorphism `Data.lastResLevel` → ℂ sending κ to the product, over w chosen or in Q and
 blocks l ≥ 1, of μ_{l,w}(det κ_{ll}), μ_{l,w} the tame part of μ⁰_l ϑ^l. -/
 def Data.lastLevelChar : lastResLevel ϑ →* ℂ := ∏ x, ∏ l : Fin _,
-  (liftTame ϑ l _).1.comp (detMonoidHom.comp ((Units.coeHom
+  (liftTame ϑ l _).toMonoidHom.comp (detMonoidHom.comp ((Units.coeHom
   _).comp ((blockHom _ l.succ).comp ((Pi.evalMonoidHom _ x).restrict fun _ ↦ (· x ⟨⟩ |>.1)))))
 
 /-- The map ι_μ with its target restricted to the space of algebraic forms on Y_m
 of level `Data.lastResLevel` and its character `Data.lastLevelChar`. -/
 def Data.iotaAtLevel : D.principalForms (D.spaceY 0) →ₗ[ℂ] LevelPlaces.LevelForm _ _ (lastLevelChar
   ϑ) D.columnsY (D.lastEntry D.m) :=
-  (ι ϑ).codRestrict _ fun y ↦ mem_levelSpace.2 fun k ↦ have h := (mem_levelOf.1 k.2).2
+  (ι ϑ).codRestrict _ fun y ↦ mem_levelSpace.2 fun k ↦ have h := (mem_levelOf.1 k.property).2
   by simpa [lastLevelChar] using! algFormRep_iota ϑ 1 y _ _ rfl (h · ⟨⟩ |>.1) fun x ↦
     (h (.inl x) ⟨⟩).2 ▸ submatrix_one_embedding _
 
@@ -175,25 +178,26 @@ lemma Data.iota_principalRep y : ι ϑ (D.principalRep _ s y) =
   let g := firstBlockHom (D.levelPlaces ϑ) (@BlockIndex.firstBlock _ (Fin D.t) D.m) s
   have e {x a b} (h : blockNumber .. ≠ 0) : g x a b = ite _ 1 0 :=
     x.rec (fun _ ↦ (extendGL_spec ..).2 a (by rwa [← blockNumber_eq_zero]) b) (by tauto)
-  simpa [show ∀ x l, (g x).1.toSquareBlock (blockNumber _) (.succ l) = 1 by simp_all [← ext_iff,
+  simpa [show ∀ x l, (g x).val.toSquareBlock (blockNumber _) (.succ l) = 1 by simp_all [← ext_iff,
             toSquareBlock_def]] using! (algFormRep_iota ϑ s y _ _ (reduceFamily_liftResidue g) (by
     grind only [BlockTriangular]) fun _ ↦ (extendGL_spec ..).1).symm
 
 lemma card_parabolic_blockNumber j : ∃ k, ∀ R [CommRing R], Nat.card (parabolic (R :=
   R) (@blockNumber N T j)) = .card (GL N R) * .card (GL T R) ^ j * .card R ^ k := j.rec ⟨0, by simp!
   [parabolic, BlockTriangular]⟩ fun j ⟨k, H⟩ ↦ ⟨k + Fintype.card (T × BlockIndex N T j), fun R ↦
-  have e (u : parabolic (R := R) (@blockNumber N T j.succ)) := (ext fun _ _ ↦ u.2 (by simp!) :
-    u.1.1.toBlocks₂₁ = 0) ▸ fromBlocks_toBlocks _
+  have e (u : parabolic (R := R) (@blockNumber N T j.succ)) := (ext fun _ _ ↦ u.property (by
+      simp!) :
+    u.val.val.toBlocks₂₁ = 0) ▸ fromBlocks_toBlocks _
   have d u := isUnit_fromBlocks_zero₂₁'.1 ⟨_, (e u).symm⟩
   by simp [Nat.card_congr (β := parabolic (blockNumber j) × _ × GL T R) (.mk (fun u ↦
        (⟨(d u).1.unit, fun _ _ ↦ (u.2 ·)⟩, _, (d u).2.unit)) (fun (x, y, z) ↦
-       ⟨.mk'' (fromBlocks x.1 y 0 z) (by simp!), by simpa! [parabolic, BlockTriangular,
-       lt_asymm] using! x.2⟩) (by ext : 2; use e ·)), H, Matrix, Nat.card_pi]
+       ⟨.mk'' (fromBlocks x.val y 0 z) (by simp!), by simpa! [parabolic, BlockTriangular,
+       lt_asymm] using! x.property⟩) (by ext : 2; use e ·)), H, Matrix, Nat.card_pi]
      ring⟩
 
 lemma LevelPlaces.ker_reductionK₀_eq {N : Type} [Fintype N] : (X.levelModulus 1).reductionK₀.ker =
   (reduceFamily (n := N) X.placeAt).ker := by ext; simp [Units.ext_iff.trans
-  ((X.levelModulus 1).matrix_ext_modulusResidue X.apart.1), funext_iff]; rfl
+  ((X.levelModulus 1).matrix_ext_modulusResidue X.apart.injective), funext_iff]; rfl
 
 lemma LevelPlaces.card_levelModulus_resRing e : Fintype.card (X.levelModulus e).ResRing =
   (∏ i, (X.chosenPlace i).q) ^ e * ∏ i, (X.twistPlace i).q := by
@@ -251,7 +255,7 @@ def Data.translatedUpsilon ϑ (y : ∀ _, _) k :=
 /-- The finite evaluation `Data.pairEvalY` of pair i on the data of lifts 2i+1 and 2i+2, moved by
 (y_{2i}, y_{2i+1}) and (y_{2i+1}, y_{2i+2}) as in `Data.translatedUpsilon`. -/
 def Data.evaluatedDatum ϑ y i :=
-  D.pairEvalY i (arrowProduct (translatedUpsilon ϑ y _).1 (translatedUpsilon ϑ y _).1)
+  D.pairEvalY i (arrowProduct (translatedUpsilon ϑ y _).val (translatedUpsilon ϑ y _).val)
 
 end
 

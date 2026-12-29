@@ -128,7 +128,7 @@ def generatedBy x := ρ.restrictTo (ρ.filtration 1 x 0) (by
   simp_all [ρ.apply_eq_sum ·, ← sum_product', sum_smul_mem, E_mem_filtration])
 
 lemma casimirK_generatedBy (h : ρ.casimirK 1 x = c • x) y : (ρ.generatedBy x).casimirK 1 y =
-  c • y := by ext1; simpa [casimir] using! casimirK_eq_smul_of_mem_filtration y.2 h
+  c • y := by ext1; simpa [casimir] using! casimirK_eq_smul_of_mem_filtration y.property h
 
 end GlModule
 
@@ -167,7 +167,7 @@ lemma HCParam.HasGap.mono : h' ≤ h → l.HasGap h' := by grind
 
 /-- If l is a parameter of gap h for the signs ε, then the same vector is a parameter of gap h
 for the compact form. -/
-lemma HCParam.HasGap.signs_one : l.compactForm.HasGap h := ⟨hg.1, hg.2, by simp⟩
+lemma HCParam.HasGap.signs_one : l.compactForm.HasGap h := ⟨hg.injective, hg.parity, by simp⟩
 
 lemma HCParam.HasGap.neg : (-l).HasGap h := by grind [Function.Injective]
 
@@ -189,25 +189,28 @@ lemma GlModule.casimir_eq_diag_add_twoRho_add (hl : l.Injective) (s : Std.Symm r
   simp only [casimir, sum_filter, ← sum_product', univ_product_univ, Pi.inf_apply, inf_Prop_eq,
     two_mul, ← sum_add_distrib, twoRho, ← sum_boole, ← sum_sub_distrib, Int.cast_sum, Int.cast_sub,
     Int.cast_ite, Int.cast_one, Int.cast_zero, sum_smul, sub_smul, ite_smul, one_smul, zero_smul]
-  apply sum_ninvolution .swap <;> grind [map_single_mul_single, (σ.map_bracket · · |>.symm), s.1])
+  apply sum_ninvolution .swap <;> grind [map_single_mul_single, (σ.map_bracket · · |>.symm),
+  s.symm])
 
 attribute [local simp] HCParam.casimirKValue HCParam.IsKHighest filter_and filter_eq smul_smul
   sum_smul
 
 lemma HCParam.IsKHighest.casimirK_eq_smul [hg : l.HasGap g] (hx : l.IsKHighest σ ν x) : σ.casimirK ε
-  x = (l.casimirKValue ν : ℂ) • x := by simp_all [↓casimir_eq_diag_add_twoRho_add (ε · = ε ·) hg.1,
+  x = (l.casimirKValue ν : ℂ) • x := by
+      simp_all [↓casimir_eq_diag_add_twoRho_add (ε · = ε ·) hg.injective,
   casimir, sum_eq_zero, mul_add, add_smul, mul_comm]
 
 include h
 
-lemma IsUnitaryCasimirGe.inner_casimir : ⟪x, ρ.casimir r x⟫_ℂ = ∑ a, ∑ b with r a b, (ε a * ε b).1 *
+lemma IsUnitaryCasimirGe.inner_casimir : ⟪x, ρ.casimir r x⟫_ℂ = ∑ a, ∑ b with r a b,
+    (ε a * ε b).val *
     ‖ρ.E b a x‖ ^ 2 := by simp [casimir, ← inner_conj_symm x, sum_inner, h.1]
 
 /-- Let l = 2λ have some gap and let `IsUnitaryCasimirGe` hold (invariant inner product, Ω ≥ |λ|² −
 |ρ|²). If x ≠ 0 is K-highest of weight Λ + ν, then |ν|² + 2⟨ν, λ⟩ ≥ −n³. -/
 lemma HCParam.IsKHighest.casimir_bound [hg : l.HasGap g] (hw : l.IsKHighest ρ (l.lowestKType + ν) x)
   (o : x ≠ 0) : 0 ≤ ∑ a, (Fintype.card n ^ 2 + ν a * (ν a + l a)) := by
-  obtain ⟨k⟩ := h.2 x, congr(re ⟪x, $(ρ.casimir_eq_diag_add_twoRho_add (ε · ≠ ε ·) hg.neg.1)
+  obtain ⟨k⟩ := h.2 x, congr(re ⟪x, $(ρ.casimir_eq_diag_add_twoRho_add (ε · ≠ ε ·) hg.neg.injective)
     x + $(hw.casimirK_eq_smul)⟫_ℂ)
   simp_all only [IsKHighest, Pi.add_apply, Int.cast_add, IsCompactPrimitive, ne_eq, casimirValue,
     h.inner_casimir, Pi.one_apply, filter_true, Units.val_mul, Int.cast_mul, ofReal_sum, ofReal_mul,

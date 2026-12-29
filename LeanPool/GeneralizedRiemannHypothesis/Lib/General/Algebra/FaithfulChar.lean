@@ -28,7 +28,8 @@ instance faithfulChar_injective {k} [Field k] [Finite k] : IsFaithfulMulChar _ (
   have := (charZero_iff (map_injective _
     (ZMod.castHom_injective (AlgebraicClosure k)))).1 (toPadicInt _).charZero
   refine @Classical.epsilon_spec (MulChar ..) (Injective ·) ⟨.ringHomComp ⟨(teichmuller (ringChar
-    k)).codRestrict (integralClosure ℤ _) fun x ↦ ?_, by simp; rfl⟩ (IsAlgClosed.lift (R := ℤ)).1,
+    k)).codRestrict (integralClosure ℤ _) fun x ↦ ?_, by
+    simp; rfl⟩ (IsAlgClosed.lift (R := ℤ)).toRingHom,
     fun _ _ h ↦ congrArg (·.1.coeff 0) ((injective_iff_ker_eq_bot IsAlgClosed.lift).2
     (Ideal.eq_bot_of_liesOver_bot ℤ (.comap ..)) h)⟩
   have := Module.finite_iff_finite.1 (finite_adjoin_simple_of_isIntegral (R := k) (isIntegral x))

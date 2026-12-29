@@ -43,7 +43,7 @@ lemma exists_cut_coverMultiplicity_dvd {S A J : Subgroup (Gf E ι)} [k : IsLevel
   (∀ p : S, ↑p ∈ A → ∀ t, t ∈ T ↔ p • t ∈ T) ∧ (∀ ⦃x⦄, ↑x ∈ T → x ∈ B) ∧ ∀ x, ↑x ∈ T ∨ W x → ∃ j,
   coverMultiplicity S A T x ∣ q ^ j := ((mk '' D).exists_subset_bijOn (orbit S)).elim fun C ⟨hC, _,
   i, u⟩ ↦ (Finite.exists_finset (s := {t | ∃ p : S, ↑p ∈ A ∧ p⁻¹ • t ∈ C})
-  ((finite_quotient_image_of_isCompact o.2 (k.isCompact.mul cD)).subset fun t ⟨p, h,
+  ((finite_quotient_image_of_isCompact o.isOpen (k.isCompact.mul cD)).subset fun t ⟨p, h,
   a⟩ ↦ (hC a).elim fun d e ↦ ⟨_, ⟨p, h, d, e.1, rfl⟩, eq_inv_smul_iff.1 e.2⟩)).imp fun T m ↦ by
   simp_rw [m]
   use fun p _ _ ↦ (toPerm p).exists_congr (by simp_all [mul_mem_cancel_left, mul_smul]), fun x
@@ -53,15 +53,16 @@ lemma exists_cut_coverMultiplicity_dvd {S A J : Subgroup (Gf E ι)} [k : IsLevel
     (hW y · |>.elim fun r h ↦ u ⟨_, ⟨_, h.2, rfl⟩, orbit_smul (⟨r, h.1⟩ : S) (mk y)⟩)
   obtain ⟨⟨r, e⟩, x, hx, rfl⟩ := orbit_eq_iff.1 e.symm, hC ht
   have := FiniteIndex.mk (relIndex_comap_ne_zero S.subtype ((k.isCompact.smul (ConjAct.toConjAct
-    x)).relIndex_ne_zero (K := MulAut.conj x • A) k.2) ∘ relIndex_eq_zero_of_le_right
+    x)).relIndex_ne_zero (K := MulAut.conj x • A) k.isOpen) ∘ relIndex_eq_zero_of_le_right
     (K := stabilizer S (mk x)) fun r h ↦ ⟨_, l (QuotientGroup.eq.1 h.symm), by simp⟩)
   erw [← e, coverMultiplicity_smul, coverMultiplicity,
     (image_subset_iff.2 fun r h ↦ ?_).antisymm (b := orbit (stabilizer S
-    (mk x)) (mk 1)) fun _ ⟨r, e⟩ ↦ ⟨_, (r * 1)⁻¹.2.symm.subst ((m _).2 ⟨1, by simpa⟩), e⟩,
+    (mk x)) (mk 1)) fun _ ⟨r, e⟩ ↦ ⟨_, (r * 1)⁻¹.property.symm.subst ((m _).2 ⟨1, by simpa⟩), e⟩,
     ← index_stabilizer, congr(($(stabilizer_quotient (A.comap _)).subgroupOf _).index)]
   exacts [.imp (fun _ ↦ (index_dvd_of_le (normalCore_le _)).trans) (isPGroup_iff_card_dvd_pow.1
     (Quot.ind fun b ↦ (hD x hx).2.imp fun n h ↦ (eq_one_iff _).2 fun c ↦ by
-    simpa using! h _ (QuotientGroup.eq.1 (c * b * c⁻¹).2.symm))), ((m _).1 h).elim fun p ⟨_, e⟩ ↦
+    simpa using! h _ (QuotientGroup.eq.1 (c * b * c⁻¹).property.symm))), ((m _).1 h).elim fun p ⟨_,
+        e⟩ ↦
       ⟨⟨_, i (by rwa [mul_smul]) ht (by simp)⟩⁻¹, QuotientGroup.eq.2 (by simpa)⟩]
 
 /-- For a measurable subgroup J and a left invariant measure μ, the union of a finite non-empty
@@ -119,7 +120,7 @@ private lemma integral_indicator_smul_quotient {J : Subgroup (Gf E ι)} [hJ : Is
   have h_index : stdLevelIndex J ≠ 0 := isCompact_Kf.relIndex_ne_zero hJ.isOpen
   -- `stdLevel E ι` has volume one, so `J` has volume one over its index.
   have h_vol : volume (J : Set (Gf E ι)) = (↑(stdLevelIndex J))⁻¹ := by
-    simpa [inter_eq_left.mpr hJ.1, stdLevelIndex] using
+    simpa [inter_eq_left.mpr hJ.le, stdLevelIndex] using
       measure_inter_eq_inv_relIndex (H := J) isCompact_Kf hJ.isOpen volume (by simp)
   -- Push forward to `Gf E ι ⧸ J`, where each point has mass `volume J`.
   set μ : Measure (Gf E ι ⧸ J) := volume.map QuotientGroup.mk with hμ

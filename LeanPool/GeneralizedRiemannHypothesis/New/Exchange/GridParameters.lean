@@ -209,7 +209,8 @@ lemma paramsCorrespond_first_arrow z (h : i + j < D.m) :
       (D.gridSigns z o 0 j)
       (D.gridSigns z o' 0 j'); P (i + 1) j i (j + 1) ∧ P i (j + 1) (i + 1) j := by
   have g o := D.paramsCorrespond_grid false z o 0 j rfl
-  use fun _ ↦ ⟨(g ..).1.neg, (g ..).2.neg, ?_, ?_⟩, fun _ ↦ ⟨(g ..).2, (g ..).1.neg.neg, ?_, ?_⟩
+  use fun _ ↦ ⟨(g ..).gap.neg, (g ..).gap'.neg, ?_, ?_⟩, fun _ ↦ ⟨(g ..).gap', (g ..).gap.neg.neg,
+      ?_, ?_⟩
     <;> simp_rw [reindex_equiv D.gridBlockEquiv.symm] <;> use Sum.rec (Sum.rec (.inl ⟨.inl <|
     .inl ·, ?_⟩) nofun) (fun (l, y) ↦ (em _).imp (⟨.inr ⟨.rev ⟨l.rev, ·⟩, y⟩, ?_⟩) ?_) <;> push_cast
     [typevec, apply_ite Units.val] <;> grind -linarith [D.card_gridIndex_mod_two z 0 j]

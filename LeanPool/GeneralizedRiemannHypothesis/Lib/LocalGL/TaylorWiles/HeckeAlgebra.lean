@@ -34,10 +34,10 @@ instance : FiniteDimensional ℂ (D.formsOfLevel L) := have ⟨_, χ, o, H⟩ :=
 
 noncomputable instance : Fintype (D.Eigensystem L) := by
   let vector (x : D.Eigensystem L) : D.formsOfLevel L :=
-    ⟨x.2.choose, x.2.choose_spec.1.2⟩
+    ⟨x.property.choose, x.property.choose_spec.1.2⟩
   have independent : LinearIndependent ℂ ((D.formsOfLevel L).subtype ∘ vector) :=
-    Isotypic.iSupIndep_val.linearIndependent _ (fun x ↦ x.2.choose_spec.1.1)
-      (fun x ↦ x.2.choose_spec.2)
+    Isotypic.iSupIndep_val.linearIndependent _ (fun x ↦ x.property.choose_spec.1.1)
+      (fun x ↦ x.property.choose_spec.2)
   exact Set.Finite.fintype (LinearIndependent.of_comp _ independent).finite
 
 omit [PadicIso ℓ] in
@@ -46,7 +46,7 @@ w ∤ ℓ, and, if w splits, each isotypic form of level L is spherical at w wit
 eigenvalues of its system. -/
 lemma eventually_isOffLevel : ∀ᶠ w in .cofinite, D.IsOffLevel (ℓ := ℓ) L w := by
   simpa [IsOffLevel, Set.toFinite, FG.of_finite, fun x : Isotypic V κ ↦ fg_induction (motive :=
-    fun U _ ↦ U ≤ x.1 → ∀ᶠ w in Filter.cofinite, U ≤ eigenformsAt V κ w (x.heckeEigenvalues w))
+    fun U _ ↦ U ≤ x.val → ∀ᶠ w in Filter.cofinite, U ≤ eigenformsAt V κ w (x.heckeEigenvalues w))
     (by simp [Isotypic.mem_iff_eventually]) (by simp_all [-Filter.eventually_cofinite]),
     -Filter.eventually_cofinite] using eventually_notMem_star_notMem ..
 
@@ -57,25 +57,27 @@ lemma formsOfLevel_le_levelSpace : D.formsOfLevel L ≤ levelSpace (V.formTransl
 /-- For a function t from systems to QBar_ℓ, a chosen endomorphism of the space of forms acting on
 the isotypic space of each system x by the scalar ι⁻¹(t(x)). -/
 @[irreducible] noncomputable def diagOp : End ℂ (V.forms κ) := DFinsupp.lsum ℕ
-    (fun x ↦ ιℓ.symm (t x) • x.1.1.subtype) ∘ₗ (DFinsupp.lsum ℕ (·.1.1.subtype)).leftInverse
+    (fun x ↦ ιℓ.symm (t x) • x.val.val.subtype) ∘ₗ (DFinsupp.lsum ℕ (·.1.1.subtype)).leftInverse
 
 omit [Finite J] in
-lemma diagOp_apply x {f} (m : f ∈ x.1.1) : diagOp t f =
+lemma diagOp_apply x {f} (m : f ∈ x.val.val) : diagOp t f =
   ιℓ.symm (t x) • f := by simp [diagOp, by simpa using (leftInverse_apply_of_inj
   (ker_eq_bot.2 Isotypic.iSupIndep_val.dfinsupp_lsum_injective) (.single x ⟨f, m⟩))]
 
 /-- The space `BaseLevel.formsOfLevel` is spanned by its eigenforms: a subspace N containing its
 intersection with every isotypic space of level L contains all of it. -/
-lemma formsOfLevel_le_of_eigensystem {N} (H : ∀ x : D.Eigensystem L, x.1.1 ⊓ D.formsOfLevel L ≤ N) :
+lemma formsOfLevel_le_of_eigensystem {N} (H : ∀ x : D.Eigensystem L, x.val.val ⊓ D.formsOfLevel L ≤
+    N) :
   D.formsOfLevel L ≤ N := (le_span_isSphericalOff _ formsOfLevel_le_levelSpace fun w _ a b _ _ h ↦
   ⟨D.map_mem_Y _ (fun _ ↦ by ext; simp_all [heckeSplit_comm_of_trivialOn]) h.1, fun k ↦ by
-  simp_all [mem_Kf_iff.1 (levelOf_le_Kf k.2), ← heckeSplit_comm_of_atPlace_mem,
+  simp_all [mem_Kf_iff.1 (levelOf_le_Kf k.property), ← heckeSplit_comm_of_atPlace_mem,
     levelSpace_le_sphericalAt a b (formsOfLevel_le_levelSpace h)]⟩).trans (span_le.2 fun _ ⟨a, _,
   h⟩ ↦ (exists_isotypic_of_isSphericalOff h).elim (H ⟨·, _, by tauto⟩ ⟨·.1, a⟩))
 
-lemma formEnd_ext {a b : D.FormEnd L} (H : ∀ (x : D.Eigensystem L) y, ↑y ∈ x.1.1 → a y = b y) : a =
+lemma formEnd_ext {a b : D.FormEnd L} (H : ∀ (x : D.Eigensystem L) y, ↑y ∈ x.val.val → a y =
+    b y) : a =
   b := a.ext fun y ↦ by simpa using formsOfLevel_le_of_eigensystem (N :=
-  (eqLocus ..).map (formsOfLevel L).subtype) (fun x _ ⟨p, q⟩ ↦ ⟨_, H x ⟨_, q⟩ p, rfl⟩) y.2
+  (eqLocus ..).map (formsOfLevel L).subtype) (fun x _ ⟨p, q⟩ ↦ ⟨_, H x ⟨_, q⟩ p, rfl⟩) y.property
 
 /-- The O-algebra map sending a function t from systems to QBar_ℓ to the operator on
 `BaseLevel.formsOfLevel` L that multiplies forms of the system x by ι⁻¹(t(x)). -/

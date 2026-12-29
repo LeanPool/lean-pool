@@ -94,8 +94,9 @@ def IsTraceIdeal {A K} [CommRing A] [Algebra O A] [Algebra A L] (u : Y → G →
 /-- Ribet's element: β lies in S and some f ∈ S has fβ ∈ 𝒥; on 𝓧, β vanishes and f has no
 monomial properly dividing ∏X_j, whose coefficient at π is c. -/
 def IsRibetElement [Fintype J] (β : Y → L) {𝓧 : Set Y} (π : 𝓧) c := (.C <| β ·) ∈ S ∧ ∃ f :
-    S, f.1 * (.C <| β ·) ∈ 𝒥 ∧ (∀ x : 𝓧, β x = 0 ∧ ∀ d < ∑ j, .single j 1, (f.1 x).coeff d = 0) ∧
-    (f.1 π).coeff (∑ j, .single j 1) = c
+    S, f.val * (.C <| β ·) ∈ 𝒥 ∧ (∀ x : 𝓧, β x = 0 ∧ ∀ d < ∑ j, .single j 1, (f.val x).coeff d =
+        0) ∧
+    (f.val π).coeff (∑ j, .single j 1) = c
 
 attribute [local instance] algebraMvPolynomial
 
@@ -131,10 +132,12 @@ private lemma lift_reindex_fromBlocks {O R G r σ : Type} [CommRing O] [CommRing
     (u : G →* Matrix σ σ O) (ρ : G →* Matrix r r O) (ξ : Fin t → G →* O)
     (blocks : ∀ g, u g = reindex coordinateEquivalence coordinateEquivalence
       (fromBlocks (ρ g) 0 0 (diagonal (ξ · g)))) (a : R[G]) :
-    lift R (Matrix σ σ R) G ((Algebra.ofId O R).mapMatrix.1.1.comp u) a =
+    lift R (Matrix σ σ R) G ((Algebra.ofId O R).mapMatrix.toRingHom.toMonoidHom.comp u) a =
       reindex coordinateEquivalence coordinateEquivalence
-        (fromBlocks (lift R (Matrix r r R) G ((Algebra.ofId O R).mapMatrix.1.1.comp ρ) a) 0 0
-          (diagonal (fun i ↦ lift R R G ((Algebra.ofId O R).1.1.comp (ξ i)) a))) := by
+        (fromBlocks (lift R (Matrix r r R) G
+            ((Algebra.ofId O R).mapMatrix.toRingHom.toMonoidHom.comp ρ) a) 0 0
+          (diagonal (fun i ↦ lift R R G ((Algebra.ofId O R).toRingHom.toMonoidHom.comp (ξ i))
+          a))) := by
   apply (Equiv.symm_apply_eq _).mp
   ext1 ⟨⟩ ⟨⟩ <;> simp [blocks, lift_apply, Finsupp.sum, Matrix.sum_apply, diagonal,
     apply_ite (Algebra.ofId O R)]
@@ -159,7 +162,7 @@ private lemma det_character_rows {O G J W : Type} [CommRing O] [Group G]
   let Λ := MvPolynomial J O;
   let U := MonoidAlgebra.of Λ G;
   let κ := Algebra.ofId O Λ;
-  let η := fun e ↦ (lift Λ Λ G) (κ.1.1.comp (ξ e));
+  let η := fun e ↦ (lift Λ Λ G) (κ.toRingHom.toMonoidHom.comp (ξ e));
   (∀ (e : Fin t) (g : G), (η e) (U g) = MvPolynomial.C ((algebraMap O O) ((ξ e) g))) →
     ∀ (q : Fin t → Λ[G]),
       (∀ (e k : Fin t), (η k) (q e) = if k = e then MvPolynomial.C C else 0) →
@@ -360,7 +363,7 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
   b₀ < addVal O p₀) (hb₀ : length O ↥(obeyingCocycles u (ρ π) p₀ ⊓ .pi (.range τ) ⊥ ⊓
   (LinearMap.proj (γ π)).ker) ≤ b₀) [Fintype W] {δ : W → G} {o : W → _} (hδ : ∀ v e,
   ξ e (δ v) = 1) (hH : ∀ v x, Polynomial.aeval (u x (δ v)) (o v * (.X - 1)) = 0) {s} {b : _ →
-  _} (hb : ∀ e Z, (∀ c ∈ Z, c ∈ obeyingCocycles u ((scalar Unit).1.comp (ξ e)) p ∧
+  _} (hb : ∀ e Z, (∀ c ∈ Z, c ∈ obeyingCocycles u ((scalar Unit).toMonoidHom.comp (ξ e)) p ∧
   (∀ v, c (δ v) = 0) ∧ ∀ m, (∀ g, c g = (ξ e g - 1) • m) → ∀ g, (ξ e a - 1) • c g = 0) →
   HasTriangleCost Z τ φ {j | ty j = e} C (b e) ∧ ∀ c ∈ Z, (∀ g ∈ s, c g = 0) → c = 0) : ∃ c,
   IsRibetElement 𝒥 β π (algebraMap O L c) ∧ addVal O c ≤ b₀ + (∑ e, b e + t * (∑ v, addVal O
@@ -370,9 +373,9 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
   let U := of Λ G
   let κ := Algebra.ofId O Λ
   let μ := κ.mapMatrix (m := σ)
-  let χ x := (lift Λ ..) (μ.1.1.comp (u x))
-  let ψ x := (lift Λ ..) (κ.mapMatrix.1.1.comp (ρ x))
-  let η e := (lift Λ ..) (κ.1.1.comp (ξ e))
+  let χ x := (lift Λ ..) (μ.toRingHom.toMonoidHom.comp (u x))
+  let ψ x := (lift Λ ..) (κ.mapMatrix.toRingHom.toMonoidHom.comp (ρ x))
+  let η e := (lift Λ ..) (κ.toRingHom.toMonoidHom.comp (ξ e))
   have hη e g : η e (U g) = .C _ := lift_of ..
   obtain ⟨k, hk', hk⟩ := univ.induction_on (motive := (∃ k, (∀ e, η e k = 1) ∧ ∀ x ∈ ·, ψ x k = 0))
     ⟨1, by simp⟩ fun x _ _ ⟨k, h', h⟩ ↦ (hy x).exists_left_inv.elim fun z e ↦ ⟨k * z • (κ (y x)
@@ -419,7 +422,7 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
     (fun k ↦ by simp [ψ₀, Matrix.map_smul']) (h₀ π) (hy π) hp₀ hlt hb₀ hg hx hK
     (fun k ↦ by simpa only [smul_assoc] using hτ k)
     (sub_mem (hω (γ π)) (N.smul_mem (U (γ π) - 1) (hg (γ π) a)))
-  have R x a : χ x.1 a = reindex coordinateEquivalence coordinateEquivalence
+  have R x a : χ x.val a = reindex coordinateEquivalence coordinateEquivalence
       (fromBlocks (ψ x a) 0 0 (diagonal (η · a))) :=
     lift_reindex_fromBlocks coordinateEquivalence (u x) (ρ x) ξ (hu x) a
   have D (x : 𝓧) (M : type_of% B₀) := det_comp_map_fromBlocks coordinateEquivalence (R x) M
@@ -483,14 +486,15 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
     coeff_mul_monomial'] using 𝔮.mul_mem_left D ((sub_eq_of_eq_add' (prod_add_ordered univ d
     ζ)).symm.subst (sum_mem fun e _ ↦ 𝔮.mem_of_dvd (by simp [h₃, mul_dvd_mul_left,
     prod_fiberwise_eq_prod_filter, Dvd.dvd.mul_right]) (hI e ⟨_, rfl, rfl⟩)))
-  have ⟨hS, P⟩ := exists_ribet_element_cramer χ (MvPolynomial.aeval (⟨_, h𝒥.1 ·⟩)).1 (by ext <;>
+  have ⟨hS, P⟩ := exists_ribet_element_cramer χ (MvPolynomial.aeval (⟨_, h𝒥.1 ·⟩)).toRingHom (by
+      ext <;>
     simp [Λ]) (by simp +zetaDelta [Algebra.ofId, ↓charpoly_map, h𝒥.2.1]) 𝒥 (v ω) V (.C <| β ·)
     (by simp [hβ, hv, ω, μ, hz, Finsupp.linearCombination, det_apply', κ, Λ])
   choose f hf hf' using fun i ↦ P (k * (∏ e, w e (i e)) • q 0) (B₀ + k • (M i - B₀)) fun j ↦
     add_mem (hB₀ j) (N.smul_mem _ (sub_mem (j.rec (fun v ↦ le (Pi.single _ _) fun y ↦ by
     simpa [V, x, hU] using congr(μ $(hH v y))) (Sum.rec hn
       (N.sum_smul_mem _ fun e _ ↦ h e _ ·))) (hB₀ j)))
-  have H (y : 𝓧) n hn : ((∑ i, f i).1 y).coeff n = _ := .trans (by
+  have H (y : 𝓧) n hn : ((∑ i, f i).val y).coeff n = _ := .trans (by
     simp [(hf · y fun m (k : _ = _) ↦ by simp +contextual [*]), ↓D, (det_classical _).symm.trans
       (det_blockDiagonal _), R, trace, e, ← hw, ← e', hq, Fintype.prod_sum, hk, hk',
       ← coordinateEquivalence.sum_comp, Matrix.map, κ, Λ, ← MvPolynomial.coeff_map]
@@ -501,7 +505,7 @@ lemma ribet_first_order [DVR O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type
     rw [hβ, det_rowCombination_eq_zero coordinateEquivalence ξ₀ (hu y), map_zero]
   let basePolynomial := ((Matrix.comp ..) (B₀.map (ψ π))).det
   let coefficient := (basePolynomial * κ (C * a ^ t) * ∏ e, Γ e).constantCoeff
-  have chosen : ((∑ i, f i).1 π).coeff (∑ j, Finsupp.single j 1) =
+  have chosen : ((∑ i, f i).val π).coeff (∑ j, Finsupp.single j 1) =
       algebraMap O L coefficient := by
     simpa only [le_refl, ↓reduceIte, tsub_self, ← constantCoeff_eq, coefficient, basePolynomial]
       using H π _ le_rfl

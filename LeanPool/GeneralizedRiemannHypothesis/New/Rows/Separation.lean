@@ -81,16 +81,16 @@ noncomputable def Data.linePair {P : Parameters} {D : Data P} (j : D.LiftIndex) 
     · intro v
       exact (Nat.mono_cast (Nat.sub_le ..)).trans (by grind [w_le_two_mul_b])
   | some s =>
-    refine ⟨(upsilonU1 ^ D.eSign s)⁻¹ * D.χ ^ (s.1 * j), (fun _ ↦ D.eSign s),
-      D.ω ^ (s.1 * j), D.eSign s, ?_, ?_, ?_, fun _ ↦ le_rfl, ?_⟩
+    refine ⟨(upsilonU1 ^ D.eSign s)⁻¹ * D.χ ^ (s.val * j), (fun _ ↦ D.eSign s),
+      D.ω ^ (s.val * j), D.eSign s, ?_, ?_, ?_, fun _ ↦ le_rfl, ?_⟩
     · simpa [Pi.neg_def] using (WeilData.hasWeight_upsilonU1_pow (D.eSign s)).inv.mul
-        (D.chi_hasWeight.zpow (s.1 * j))
+        (D.chi_hasWeight.zpow (s.val * j))
     · intro w hw
       simp [Pi.pow_apply, D.omega_eq_one_of_not_isChosen hw]
     · grind [eSign]
     · intro v
       have mBound : D.eSign s ≤ D.w j v := by grind [eSign]
-      have weight := D.w_le_two_mul_b (show j.1 ≤ 2 * D.m from by have := j.2.2; omega) v
+      have weight := D.w_le_two_mul_b (show j.val ≤ 2 * D.m from by have := j.property.2; omega) v
       have nonnegative : (0 : ℝ) ≤ D.b := by
         have := (Nat.cast_nonneg (α := ℝ) (D.w j v)).trans weight
         linarith
@@ -99,7 +99,7 @@ noncomputable def Data.linePair {P : Parameters} {D : Data P} (j : D.LiftIndex) 
 /-- The product, over the three pairs (ν, z) of `Data.linePair`, of `lValueProd`((νϑ^{±1})⁻¹, z)
 off the chosen places and Q; the exponent is −1 only for the sign −1. -/
 noncomputable def Data.heckeValueProd {P} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist) := ∏ i,
-    (lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) ((linePair j i).ν * ϑ.toAutChar ^ (i.getD 1).1)⁻¹
+    (lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) ((linePair j i).ν * ϑ.toAutChar ^ (i.getD 1).val)⁻¹
   (linePair j i).z : ℂ)
 
 namespace Data
@@ -110,8 +110,9 @@ variable {P : _} {D : Data P}
 places, equals ν·υ^z for a pair (ν, z) of parallel weight −z with the same tame part. -/
 lemma exists_isFlat n [Fintype n] (hn : 4 ≤ Fintype.card n ∧ Fintype.card n ≤
   D.t ∧ 2 ∣ Fintype.card n := by simp; grind) (χ : AutChar.tameChars D.finite_isChosen.toFinset) :
-  ∃ p : D.Pair, (rankTwist p.ν n = χ.1.1 ∧ p.ψ = χ.1.2) ∧ p.IsFlat n := ⟨⟨_, _, _, Fintype.card
-  n / 2, by simpa using! χ.2.1.mul (hasWeight_upsilonU1_pow _).inv, by simp_all [χ.2.2], by
+  ∃ p : D.Pair, (rankTwist p.ν n = χ.val.1 ∧ p.ψ = χ.val.2) ∧ p.IsFlat n := ⟨⟨_, _, _, Fintype.card
+  n / 2, by simpa using! χ.property.1.mul (hasWeight_upsilonU1_pow _).inv, by
+  simp_all [χ.property.2], by
     grind, fun _ ↦ le_rfl, fun _ ↦
   .trans (mod_cast by lia) (D.le_of_hasLogBound : ↑D.t ≤ _)⟩, by simp [rankTwist]; lia⟩
 
@@ -157,14 +158,14 @@ private lemma separation_kernel_expansion {P} {D : Data P} {a : Type}
     stdClassSum (Kf D.E D.CarrierIndex) fun x ↦
       carrierXi D.m (twistedChi ϑ j) x *
         modKernelI ((stdSpace D.E D.CarrierIndex).sum (((D.spaceW j).sum
-          ((stdSpace D.E (Fin j.1)).neg.sum (stdSpace D.E (Fin (2 * D.m + (D.m - j.1)))))).sum
+          ((stdSpace D.E (Fin j.val)).neg.sum (stdSpace D.E (Fin (2 * D.m + (D.m - j.val)))))).sum
           (stdSpace D.E D.FlatIndex))) (bigChar ϑ j * upsilonU1 ^ D.m)
           (bigChar ϑ j) (D.𝔪 ϑ 2) (fun x ↦
             matchedColumnDatum j ϑ w
               (x.toCols₂.submatrix id (show D.RowIndex ↪ BigIndex j from .trans .inl .inl)) *
             if FixesColsOff (show D.RowIndex ↪ BigIndex j from .trans .inl .inl) x.toCols₂ then
               ∑ k : GL D.CarrierIndex (D.untwistedModulus 2).ResRing,
-                traceChar i.1 (x.toCols₁.map (forgetTwist ϑ) * k.1)
+                traceChar i.1 (x.toCols₁.map (forgetTwist ϑ) * k.val)
             else 0)
           (renameRowsCols id (Equiv.ofBijective _ bijective ∘ inl)
             (stackedDetProd (posEquiv j) (detRows j i.2)))
@@ -226,7 +227,7 @@ private lemma heckeValueProd_eq_three_factors {P} {D : Data P} (j : D.LiftIndex)
         upsilonU1 ^ (Fintype.card D.CarrierIndex + D.heckeCount)) D.heckeCount : ℂ) *
       ((lValueProd (D.𝔪 ϑ 2).places ((twistedChi ϑ j)⁻¹ * upsilonU1 ^ D.m) D.m : ℂ) *
         (lValueProd (D.𝔪 ϑ 2).places (twistedChi ϑ j * upsilonU1 ^ (D.m / 2)) (D.m / 2) : ℂ)) := by
-  let shift := j.1 + (D.t - 11 * D.m - 1) / 2
+  let shift := j.val + (D.t - 11 * D.m - 1) / 2
   let offset := Fintype.card D.CarrierIndex + D.heckeCount
   have exponent : shift + offset = bigCharExp j + D.m := by
     have hm := Nat.even_iff.1 D.m_even
@@ -253,15 +254,15 @@ private lemma heckeValueProd_eq_three_factors {P} {D : Data P} (j : D.LiftIndex)
   have plusChar :
       ((linePair j (some 1)).ν * ϑ.toAutChar)⁻¹ =
         (twistedChi ϑ j)⁻¹ * upsilonU1 ^ D.m := by
-    change (((upsilonU1 ^ D.eSign 1)⁻¹ * D.χ ^ ((1 : ℤˣ).1 * (j.1 : ℤ))) * ϑ.toAutChar)⁻¹ =
-      (D.χ ^ (j.1 : ℤ) * ϑ.toAutChar)⁻¹ * upsilonU1 ^ D.m
+    change (((upsilonU1 ^ D.eSign 1)⁻¹ * D.χ ^ ((1 : ℤˣ).val * (j.val : ℤ))) * ϑ.toAutChar)⁻¹ =
+      (D.χ ^ (j.val : ℤ) * ϑ.toAutChar)⁻¹ * upsilonU1 ^ D.m
     rw [show D.eSign 1 = D.m from ite_eq_left rfl, Units.val_one, one_mul, mul_assoc,
       _root_.mul_inv_rev, inv_inv]
   have minusChar :
       ((linePair j (some (-1))).ν * ϑ.toAutChar⁻¹)⁻¹ =
         twistedChi ϑ j * upsilonU1 ^ (D.m / 2) := by
-    change (((upsilonU1 ^ D.eSign (-1))⁻¹ * D.χ ^ ((-1 : ℤˣ).1 * (j.1 : ℤ))) *
-      ϑ.toAutChar⁻¹)⁻¹ = (D.χ ^ (j.1 : ℤ) * ϑ.toAutChar) * upsilonU1 ^ (D.m / 2)
+    change (((upsilonU1 ^ D.eSign (-1))⁻¹ * D.χ ^ ((-1 : ℤˣ).val * (j.val : ℤ))) *
+      ϑ.toAutChar⁻¹)⁻¹ = (D.χ ^ (j.val : ℤ) * ϑ.toAutChar) * upsilonU1 ^ (D.m / 2)
     rw [show D.eSign (-1) = D.m / 2 from ite_eq_right (by norm_num [Units.ext_iff]),
       Units.val_neg, Units.val_one, neg_mul, one_mul, _root_.zpow_neg, mul_assoc,
       _root_.mul_inv_rev, inv_inv, _root_.mul_inv_rev, inv_inv, inv_inv,
@@ -343,9 +344,9 @@ lemma Data.cosetKernelSum_eq_fNatural {P} {D : Data P} {a} [Fintype a] j : ∃ C
       $(stdClassSum_rowStabilizer_eq hν (by
       rw [hs]; simpa [-regroupEquiv] using! realPairWeil_stackedDetProd _ _
         (funext (by simp [← card_detIndex_add_bigCharExp j])) (detRows j i.2) 1) (forgetTwist _) w
-      (.trans .inl .inl) (F := fun y ↦ ∑ k : GL _ _, traceChar i.1 (y.map (forgetTwist _) * k.1))
+      (.trans .inl .inl) (F := fun y ↦ ∑ k : GL _ _, traceChar i.1 (y.map (forgetTwist _) * k.val))
       fun A a ↦ by
-        simp [traceChar, Matrix.mul_assoc, trace_mul_comm (A.1.map _), ← H, a.2])))
+        simp [traceChar, Matrix.mul_assoc, trace_mul_comm (A.val.map _), ← H, a.2])))
     simp_rw [mul_classSum, @classSum_comm (Gf _ D.CarrierIndex), ← e,
       cosetKernelSum]; congr with h; clear * -
     change modKernelBilin (D.spaceW j) _ _ _ _ _ _ (columnDatum _ (forgetTwist _) _ _) (letterPoly _
@@ -377,7 +378,8 @@ namespace Data
 variable {P : _} {D : Data P} {j : D.LiftIndex} (F : D.goodForms (D.spaceW j))
 
 lemma goodForms_mem_rapidOfLevel {a} (d : D.piGBar ∣ a := by simp) :
-  F.1.1.1 ∈ rapidOfLevel (D.spaceW j) a := ⟨F.1.1.2.mem_rapidFunctions D.isCuspKernel_paramW,
+  F.val.val.val ∈ rapidOfLevel (D.spaceW j) a :=
+      ⟨F.val.val.property.mem_rapidFunctions D.isCuspKernel_paramW,
   (funext <| Space.mem_levelSpace_formRep_iff.1 F.1.2 _ <| D.principalLevel_le_chosenLevel d ·.2)⟩
 
 /-- For a good form F on U(W_j), F·F♮_i is rapidly decreasing of level πBar², where πBar is
@@ -396,7 +398,7 @@ lemma mul_fNatural_mem_rapidOfLevel_and_hol i : F * fNatural j i ∈ rapidOfLeve
       intros; erw [realPairWeil_fockLetters, star_mulVec]; simp [letterPoly, weylRep,
         ← mulVec_transpose, comp_def, conjTranspose_transpose])
       (letterPoly_highestVector_holomorphic isPosFirstOrder_orderW (paramW_lt_of_orderW_lt 1)
-      (G.paramsCorrespond 1).2.1 (G.ord_eq 1) _ G.colsPlus_eq_zero).2) ·)⟩
+      (G.paramsCorrespond 1).gap'.injective (G.ord_eq 1) _ G.colsPlus_eq_zero).2) ·)⟩
 
 end Data
 
@@ -415,9 +417,9 @@ private lemma goodForm_star_isAdelicHol {P} {D : Data P} {j : D.LiftIndex}
   have o := @isPosFirstOrder_orderW _ D j
   have G := D.fitsParams_auxPair (.one : D.TameChar) j
   obtain ⟨⟨_, e'⟩, _, J, k, _⟩ := (_ ∘ₗ _).surjective_of_injective
-    ((LinearMap.self_comp_adjoint_injective_iff _).2 (D.auxLift_injective .one)) F.1,
+    ((LinearMap.self_comp_adjoint_injective_iff _).2 (D.auxLift_injective .one)) F.val,
     G.exists_isJointHarmonic
-  erw [← e', (exists_theta_to_principalForms ..).choose_spec j.2]
+  erw [← e', (exists_theta_to_principalForms ..).choose_spec j.property]
   simpa [θ, AuxPair.conjKernel, classSum, Rat.smul_def] using! (.sum _ fun _ ↦
     isAdelicHol_pairTheta (mem_holomorphicData_of_highestVector (_ ∘ₗ _) (J · |>.gap.1)
     (realPairWeil_harmonicPoly _) (congr(polyVector _
@@ -428,7 +430,7 @@ all choices i and all ζ, where F♮ = `Data.fNatural` and θo = `Data.tableThet
 
 Products of theta forms detect all good forms. -/
 lemma Data.eq_zero_of_integral_fNatural_tableTheta {P} {D : Data P} {j : D.LiftIndex} (F :
-  D.goodForms (D.spaceW j)) (h : ∀ i ζ, ∫ g, conj (F.1.1 g * fNatural j i g) * tableTheta j ζ
+  D.goodForms (D.spaceW j)) (h : ∀ i ζ, ∫ g, conj (F.val.val g * fNatural j i g) * tableTheta j ζ
   g ∂(D.spaceW j).quotMeasure = 0) : F = 0 := by
   obtain ⟨o, N, G, _, _, _, ε, C, M⟩ := @isPosFirstOrder_orderW _ D j, rank_bounds_card_bigIndex j,
     D.fitsParams_auxPair _ j, exists_fNatural_approx j
@@ -441,20 +443,22 @@ lemma Data.eq_zero_of_integral_fNatural_tableTheta {P} {D : Data P} {j : D.LiftI
     using D.le_of_hasLogBound) (star_mem_rapidOfLevel (goodForms_mem_rapidOfLevel F (.mul_right ⟨_,
     D.piGBar_mul_star.symm⟩ (sqrtNegDInE ..)))) H · |> fun ⟨g, g0, g2, hl⟩ ↦
     ε.not_ge (isolation (by bound) D.le_of_hasLogBound D.le_of_hasLogBound o w2
-    w3 w4 w5 w6 F.1.1.2.continuous.star H g0 g2 C fun I z a ↦ ⟨_, .sum _ (hG · _), (M _ (hl _
+    w3 w4 w5 w6 F.val.val.property.continuous.star H g0 g2 C fun I z a ↦ ⟨_, .sum _ (hG · _),
+    (M _ (hl _
     a)).choose_spec, ((reproducing_formula_modKernel o D.ideal_untwistedModulus_eq_span
     nonempty_modulus_places _ (hasWeight_upsilonU1_pow _) (hasWeight_upsilonU1_zpow _) w2 I
     (by simp [N]; omega) .inl (letterPoly_highestVector_holomorphic o (paramW_lt_of_orderW_lt 1)
-    (G.paramsCorrespond 1).2.1 (G.ord_eq 1) _ G.colsMinus_eq_zero) (fun _ ↦ fockLetters (D.signsW j)
+    (G.paramsCorrespond 1).gap'.injective (G.ord_eq 1) _ G.colsMinus_eq_zero) (fun _ ↦
+    fockLetters (D.signsW j)
     (untwistedAuxPair j).ord (-1) ∘ nablaBasis ℂ _ (untwistedAuxPair j).colsMinus)
     (by intros; erw [realPairWeil_fockLetters]; clear * -; aesop (add safe sum_mem,
-    simp [toPoly, linearCombination_apply])) z).choose_spec _ (star_star F.1.1.1 ▸
+    simp [toPoly, linearCombination_apply])) z).choose_spec _ (star_star F.val.val.val ▸
     mul_sum_mem_rapidOfLevel lG :)).trans (Fintype.sum_eq_zero _ fun c ↦ ?_)⟩)))
   simp only [Function.comp_apply, star_star, Pi.mul_apply, mul_eq_zero]
   apply Or.inr
   conv_lhs => simp [mul_assoc, Finset.sum_mul]
   refine (integral_mul_sum_const_mul (V := D.spaceW j) (a := D.piGBar ^ 2)
-    (F := F.1.1) fun i ↦ (mul_assoc ..).subst
+    (F := F.val.val) fun i ↦ (mul_assoc ..).subst
       (mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (lG i) ..)).trans
     (Fintype.sum_eq_zero _ fun i ↦ mul_eq_zero_of_right _ ?_)
   let ⟨v, e'⟩ := range_toPoly.ge (prod_tableauPoly_mem_nabla : nablaBasis ℂ _ _ c.2 ∈ _)

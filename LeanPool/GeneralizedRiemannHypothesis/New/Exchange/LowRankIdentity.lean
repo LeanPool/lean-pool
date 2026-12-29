@@ -43,17 +43,17 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
   (adaptedFrame h D).stdDatum fun y : Matrix a _ (LocProd P) ↦ ε * invOnUnits χ (y * N).det) (hv :
   IsRapidDatum v) (hβ : β' = β * upsilonU1 ^ card b) c z q g : let f := localDatum X V v Φ h;
     let p := D.radicalElt c z * D.levi (q, g); (D.HasIntegrableTerms V β' γ f p ∧ ∀ x x' (Y :
-      Matrix a b (𝔸 E)), V.x⁻¹.1 * Matrix.map x toAdele = x' → x' * q.1 = scaleIdele E • Y →
-      ∀ k, let y := k.2⁻¹.1.1 * Y.map snd; (delta% D.thetaTerm V β' γ f p x k) = stdAddChar E
-        (toAdele 2⁻¹ * (z * (xᴴ * V.J * x).map toAdele).trace) * (((γ.spaceChar (card a)).1
+      Matrix a b (𝔸 E)), V.x⁻¹.val * Matrix.map x toAdele = x' → x' * q.val = scaleIdele E • Y →
+      ∀ k, let y := k.2⁻¹.val.val * Y.map snd; (delta% D.thetaTerm V β' γ f p x k) = stdAddChar E
+        (toAdele 2⁻¹ * (z * (xᴴ * V.J * x).map toAdele).trace) * (((γ.spaceChar (card a)).val
         q.det : ℂ)⁻¹ * √(ideleAbs q.det) ^ card a * (ite (IsIntMatrix (Ô E) y) (vacuumFactor
-        (isAdapted_homSource D V)).1 0 * thetaOnRealData W₁ V β γ (namedVector _ V (fun y' ↦
+        (isAdapted_homSource D V)).val 0 * thetaOnRealData W₁ V β γ (namedVector _ V (fun y' ↦
         ite (IsIntMatrix O y') (ε * invOnUnits χ (fromCols (y.map π) y' * N).det) 0) h) (x' * cᴴ *
         stdForm E s) (g, k) (realSlice D V (k⁻¹.mat * Y) v)))) ∧ ∀ t' T, ¬RepresentedBy t'
       (T.map toAdele) → (∀ x, realSlice D V x v ≠ 0 → RepresentedBy t' (xᴴ * stdForm E t * x)) →
       D.centreCoeff ((j : E) • T) (thetaIntegral X V β' γ f) p = 0 := by
   intro f p; refine (fun O ↦ ⟨O, fun _ T hT hv ↦ ?_⟩) ⟨D.hasIntegrableTerms_integrated_name _ _ _
-    h.1 (h.isSchwartzBruhat hΦ) π hv fun y i ↦ ?_, fun x x' Y hx hY k ↦ ?_⟩
+    h.disjoint_star (h.isSchwartzBruhat hΦ) π hv fun y i ↦ ?_, fun x x' Y hx hY k ↦ ?_⟩
   · convert ← D.centreCoeff_integral_eq_tsum O.1 T
     · simp [thetaIntegral]
     · convert tsum_zero with ⟨x, ⟨⟩⟩
@@ -158,49 +158,49 @@ private lemma gram_toCols_left {u v : Type} [Fintype u] [Fintype v] [DecidableEq
 
 omit [WeilData E] in
 private lemma left_frame_integral (l : Gf E (b ⊕ n)) (y : Gf E b) (d : Gf E n)
-    (u : Gf E b) (Y K : Matrix b b (𝔸f E)) (hu : u.1.1 = Y * K)
-    (hi : IsIntMatrix (Ô E) ((U.blockSumOne (y, d) * l)⁻¹.1.1 * fromRows Y 0))
+    (u : Gf E b) (Y K : Matrix b b (𝔸f E)) (hu : u.val.val = Y * K)
+    (hi : IsIntMatrix (Ô E) ((U.blockSumOne (y, d) * l)⁻¹.val.val * fromRows Y 0))
     (hk : IsIntMatrix (Ô E) K) :
-    IsIntMatrix (Ô E) (l⁻¹ * U.blockSumOne (y⁻¹ * u, 1)).1.1.toCols₁ := by
+    IsIntMatrix (Ô E) (l⁻¹ * U.blockSumOne (y⁻¹ * u, 1)).val.val.toCols₁ := by
   have column (p : Gf E b) (q : Gf E n) :
-      (U.blockSumOne (p, q)).1.1.toCols₁ = fromRows p.1.1 0 := by
+      (U.blockSumOne (p, q)).val.val.toCols₁ = fromRows p.val.val 0 := by
     ext i j
     cases i <;> rfl
   let source : Matrix (b ⊕ n) b (𝔸f E) :=
-    (U.blockSumOne (y, d) * l)⁻¹.1.1 * fromRows Y 0
-  have matrixEq : (l⁻¹ * U.blockSumOne (y⁻¹ * u, 1)).1.1.toCols₁ = source * K := by
-    change (l⁻¹.1.1 * (U.blockSumOne (y⁻¹ * u, 1)).1.1).toCols₁ = _
-    let leftMatrix : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E) := l⁻¹.1.1
-    let rightMatrix : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E) := (U.blockSumOne (y⁻¹ * u, 1)).1.1
+    (U.blockSumOne (y, d) * l)⁻¹.val.val * fromRows Y 0
+  have matrixEq : (l⁻¹ * U.blockSumOne (y⁻¹ * u, 1)).val.val.toCols₁ = source * K := by
+    change (l⁻¹.val.val * (U.blockSumOne (y⁻¹ * u, 1)).val.val).toCols₁ = _
+    let leftMatrix : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E) := l⁻¹.val.val
+    let rightMatrix : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E) := (U.blockSumOne (y⁻¹ * u, 1)).val.val
     change (leftMatrix * rightMatrix).toCols₁ = _
     have productCols : (leftMatrix * rightMatrix).toCols₁ = leftMatrix * rightMatrix.toCols₁ := rfl
     rw [productCols]
-    change leftMatrix * (U.blockSumOne (y⁻¹ * u, 1)).1.1.toCols₁ = _
+    change leftMatrix * (U.blockSumOne (y⁻¹ * u, 1)).val.val.toCols₁ = _
     rw [column]
     have yinverse : (U.blockSumOne (y, d) * l)⁻¹ = l⁻¹ * U.blockSumOne (y⁻¹, d⁻¹) := by
       rw [_root_.mul_inv_rev, ← map_inv]
       rfl
-    let projection (g : Gf E (b ⊕ n)) : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E) := g.1.1
+    let projection (g : Gf E (b ⊕ n)) : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E) := g.val.val
     have projected := congrArg projection yinverse
-    change leftMatrix * fromRows (y⁻¹.1.1 * u.1.1) 0 =
+    change leftMatrix * fromRows (y⁻¹.val.val * u.val.val) 0 =
       (projection (U.blockSumOne (y, d) * l)⁻¹ * fromRows Y 0) * K
     rw [projected]
-    change leftMatrix * fromRows (y⁻¹.1.1 * u.1.1) 0 =
+    change leftMatrix * fromRows (y⁻¹.val.val * u.val.val) 0 =
       ((leftMatrix * projection (U.blockSumOne (y⁻¹, d⁻¹))) * fromRows Y 0) * K
     let diagonalMatrix : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E) :=
-      fromBlocks y⁻¹.1.1 0 0 d⁻¹.1.1
-    change leftMatrix * fromRows (y⁻¹.1.1 * u.1.1) 0 =
+      fromBlocks y⁻¹.val.val 0 0 d⁻¹.val.val
+    change leftMatrix * fromRows (y⁻¹.val.val * u.val.val) 0 =
       ((leftMatrix * diagonalMatrix) * fromRows Y 0) * K
     let stacked : Matrix (b ⊕ n) b (𝔸f E) := fromRows Y 0
-    have diagonalAction : diagonalMatrix * stacked = fromRows (y⁻¹.1.1 * Y) 0 := by
+    have diagonalAction : diagonalMatrix * stacked = fromRows (y⁻¹.val.val * Y) 0 := by
       simp only [diagonalMatrix, stacked, fromBlocks_mul_fromRows, Matrix.zero_mul,
         Matrix.mul_zero, add_zero]
-    have columnProduct : (diagonalMatrix * stacked) * K = fromRows (y⁻¹.1.1 * (Y * K)) 0 := by
+    have columnProduct : (diagonalMatrix * stacked) * K = fromRows (y⁻¹.val.val * (Y * K)) 0 := by
       rw [diagonalAction, fromRows_mul, Matrix.zero_mul, Matrix.mul_assoc]
     calc
-      _ = leftMatrix * fromRows (y⁻¹.1.1 * (Y * K)) 0 :=
+      _ = leftMatrix * fromRows (y⁻¹.val.val * (Y * K)) 0 :=
         congrArg (fun M : Matrix b b (𝔸f E) ↦
-          leftMatrix * (fromRows (y⁻¹.1.1 * M) 0 : Matrix (b ⊕ n) b (𝔸f E))) hu
+          leftMatrix * (fromRows (y⁻¹.val.val * M) 0 : Matrix (b ⊕ n) b (𝔸f E))) hu
       _ = leftMatrix * ((diagonalMatrix * stacked) * K) :=
         congrArg (fun M : Matrix (b ⊕ n) b (𝔸f E) ↦ leftMatrix * M) columnProduct.symm
       _ = (leftMatrix * (diagonalMatrix * stacked)) * K :=
@@ -211,16 +211,16 @@ private lemma left_frame_integral (l : Gf E (b ⊕ n)) (y : Gf E b) (d : Gf E n)
   exact hi.mul hk
 
 private lemma exists_integral_blockSum (l : Gf E (b ⊕ n)) (w : Gf E b × Gf E n)
-    (sourceIntegral : IsIntMatrix (Ô E) (l⁻¹ * U.blockSumOne w).1.1.toCols₁) :
+    (sourceIntegral : IsIntMatrix (Ô E) (l⁻¹ * U.blockSumOne w).val.val.toCols₁) :
     ∃ l₁ : Gf E b × Gf E n, U.blockSumOne l₁ * l ∈ Kf E (b ⊕ n) := by
   let shifted : Gf E (b ⊕ n) := l⁻¹ * U.blockSumOne w
-  have gram := gram_toCols_left shifted.1.1 shifted.2
+  have gram := gram_toCols_left shifted.val.val shifted.property
   let frame : Matrix (b ⊕ n) b (𝔸f E) := fromRows 1 0
   have frameGram : frameᴴ * (1 : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E)) * frame = 1 := by
     simp [frame]
   have frameIntegral : IsIntMatrix (Ô E) frame := by simp [frame, ite_mem]
   obtain ⟨k, hk, e⟩ := witt_Ohat_of_orthonormal gram frameGram sourceIntegral frameIntegral
-  have image : (k * shifted).1.1.toCols₁ = frame := e
+  have image : (k * shifted).val.val.toCols₁ = frame := e
   obtain ⟨m, f⟩ := (U.mem_range_sum fromBlocks_one' (g := k * shifted)).2 isUnit_one |>.2 image
   have hblock : U.blockSumOne (1, m) = k * (l⁻¹ * U.blockSumOne w) := f
   have equality : U.blockSumOne ((1, m) / w) * l = k := by
@@ -267,11 +267,12 @@ holds. -/
 lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn : 2 ∣ card n) {ρ :
   GInf E (t' ⊕ᵥ s) → ℝ} (h₀ : 0 ≤ ρ) (h₁ : ∀ᶠ h in nhds 1, ρ h ≠ 0) (hv : IsRapidDatum v) (hv' :
   IsRapidDatum v') (hc : ∀ 𝔠 : SplitTameChar E μ, let γ := rankTwist 𝔠.ν⁻¹ n; ∀ h, ∃ p,
-    ∀ (B : GL b _) (z : _ˣ), (det <| atRealPlace B.1 ·) = z.1 → ∀ β f x g
+    ∀ (B : GL b _) (z : _ˣ), (det <| atRealPlace B.1 ·) = z.val → ∀ β f x g
     y, ∫ l, thetaOnRealData W₁ (V'.sum W₁) γ (γ * β) (boxProd homSigns_sum_target f
     (namedVector W₁ W₁ (stdColDatum 𝔠.χ 1) 𝔠.readsAt)) (fromRows x 0) (g, .sum (y, l))
     (realPairWeil (card n / 2 - μ ·) 0 (1, (G.sum p).1 * h) (realSlice D (V'.sum W₁) (G.mat ((G.sum
-    p).1 * h, 1)⁻¹ * fromRows (m₂ := n) B.1 0) v)) ∂W₁.quotMeasure = ρ h * l 𝔠 / (𝔠.ν.baseChange.1
+    p).1 * h, 1)⁻¹ * fromRows (m₂ := n) B.val 0) v)) ∂W₁.quotMeasure = ρ h *
+    l 𝔠 / (𝔠.ν.baseChange.val
     (z.map (.inl ..)) * √(ideleAbs (z.map (.inl ..))) ^ card n) * thetaOnRealData W₁ V' γ β f x (g,
     y) (realSlice D V' B v')) (hz : (∀ x, realSlice D (V'.sum W₁) x v ≠ 0 → RepresentedBy t'
   (xᴴ * stdForm E (t' ⊕ᵥ s) * x)) ∨ t' = -1 ∧ ∃ i, s i = 1 ∧ 2 * negCount s ≤ card n) :
@@ -287,7 +288,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
   obtain ⟨r, ⟨half, N⟩, ε, epsilonNorm, P⟩ := 𝔠.readsAt, hn,
     (adaptedFrame 𝔠.readsAt D).exists_stdRowDatum_eq_stdDatum (χ := 𝔠.χ) σ'
   obtain ⟨r', L, _, _, h, K⟩ := r.star, (adaptedFrame r D).blocks_spec.1, exists_isEquivariantLift X
-    (V'.sum W₁) V' 𝔠 σ' (D.card_eq ▸ by omega) hv hv' (R * (κ * ε * 𝔠.ν.baseChange.1 a * l 𝔠))
+    (V'.sum W₁) V' 𝔠 σ' (D.card_eq ▸ by omega) hv hv' (R * (κ * ε * 𝔠.ν.baseChange.val a * l 𝔠))
   obtain ⟨S', S, e⟩ := Membership.mem.transpose_mem_schwartzBruhat
     (stdColDatum_mem_schwartzBruhat 𝔠.χ L),
     K (stdColDatum_mem_schwartzBruhat _ L).1 (isPartner_stdRowDatum_stdColDatum _ L)
@@ -295,7 +296,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
   have rankIndex : (card (b ⊕ n) : ℤ) - (card m : ℤ) / 2 = (card n : ℤ) / 2 := by
     rw [D.card_eq, card_sum]
     omega
-  have normalized : ‖R * κ‖⁻¹ ^ 2 * ‖R * (κ * ε * 𝔠.ν.baseChange.1 a * l 𝔠)‖ ^ 2 =
+  have normalized : ‖R * κ‖⁻¹ ^ 2 * ‖R * (κ * ε * 𝔠.ν.baseChange.val a * l 𝔠)‖ ^ 2 =
       lValueProdInt 𝔠 ((card (b ⊕ n) : ℤ) - (card m : ℤ) / 2) *
         (‖l 𝔠‖ ^ 2 / lValueProdInt 𝔠 ((card n : ℤ) / 2)) := by
     rw [exchange_scalar_factor _ _ _ _ _ (mul_ne_zero hR κne) epsilonNorm (Circle.norm_coe _),
@@ -311,7 +312,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
     D (V'.sum W₁) r _ _ ε 1 (stdRowDatum_mem ..) (by simpa) hv (rankTwist_eq_mul_of_splitting D) c z
     q g, thetaTerm_stdDatum_spec _ D V' r' _ _ 1 (fromRows 1 0) S'
       (stdColDatum_transpose_eq_stdDatum X D 𝔠) hv' (rankTwist_eq_mul_of_splitting D) c z q g, t
-  · specialize O (fromRows 1 0) (fromRows V'.x.2 0) (fromRows Y 0) (by simp [sum]) (by simp)
+  · specialize O (fromRows 1 0) (fromRows V'.x.inv 0) (fromRows Y 0) (by simp [sum]) (by simp)
     obtain ⟨⟨v, I, H₂⟩, -, -, J⟩ := D.centreCoeff_eq_integral_stabilizer i (x₀ :=
       fromRows 1 0) (by simp) (S := W₁.Γ.map (G.sum.comp (.inr ..))) fun _ ↦
       .symm ((exists_congr fun γ ↦ and_congr_left'
@@ -330,8 +331,9 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
       conv_lhs => enter [2, l']; rw [factor_product_right,
         ← rep_apply_apply, pairWeil_stdRowDatum_eq_self σ' L ‹_›,
         O, show _ * Matrix.map _ _ =
-        fromRows x 0 by simp [G.sum, U.sum, x], (by simp : IsIntMatrix .. ↔ IsIntMatrix (Ô E) x.1)]
-      simp_rw [O' 1 _ Y rfl (by simp), show _ * Y.1.map snd = x by rfl, integral_const_mul]
+        fromRows x 0 by simp [G.sum, U.sum, x], (by
+        simp : IsIntMatrix .. ↔ IsIntMatrix (Ô E) x.val)]
+      simp_rw [O' 1 _ Y rfl (by simp), show _ * Y.val.map snd = x by rfl, integral_const_mul]
       split_ifs with i
       · have o : x.det ∈ _ := coe_idelesUnitOff_empty.ge
           ⟨i.det_mem, ((mul_mem_cancel_right hk).1
@@ -351,9 +353,9 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
             ← mul_inv_eq_of_eq_mul (_ : B.det = .map _ _ * finIdeleIncl x.det)]
           · simp [thetaOnRealData, HeckeChar.finPart,
               ↓← eq_of_div_eq_one (𝔠.invOnUnits_mul_div_star o), rankTwist, pairWeil,
-              AutChar.spaceChar, (congr(𝔠.ν.1 ⟨_ * $(star_star _), _⟩) :
-                𝔠.ν.baseChange.1 (Unitary.toUnits _) = 𝔠.ν.1 (_ * _)),
-              (Units.ext rfl : y.toUnitary.1.det = Unitary.toUnits y.det),
+              AutChar.spaceChar, (congr(𝔠.ν.val ⟨_ * $(star_star _), _⟩) :
+                𝔠.ν.baseChange.val (Unitary.toUnits _) = 𝔠.ν.val (_ * _)),
+              (Units.ext rfl : y.toUnitary.val.det = Unitary.toUnits y.det),
               ideleAbs_eq_one_of_mem_unitary, κ, N, B, G.mat,
               (ideleAbs_eq_prod_of_v_eq_one (mem_idelesUnitOff.1 o · id) :
                 ideleAbs (finIdeleIncl x.det) = _)]
@@ -361,13 +363,14 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
           · ext : 2 <;> simp only [GeneralLinearGroup.val_det_apply, snd_det, Units.val_mul,
               Units.coe_map, MonoidHom.coe_fst, fst_det, MonoidHom.inl_apply, MonoidHom.inr_apply,
               mk_mul_mk, mul_one, one_mul]
-            have eq : B.1.map (RingHom.snd ..) = x.1 := by
-              change (y⁻¹.toUnitary.1 * Y.1).map (RingHom.snd ..) = _
+            have eq : B.val.map (RingHom.snd ..) = x.val := by
+              change (y⁻¹.toUnitary.val * Y.val).map (RingHom.snd ..) = _
               rw [Matrix.map_mul]
               rfl
             exact congrArg det eq
         · unfold vacuum
-          rw [name_boxIndicator r.1, projOn_vacElem, ← projOn_vacElem, ← name_boxIndicator r'.1,
+          rw [name_boxIndicator r.disjoint_star, projOn_vacElem, ← projOn_vacElem,
+              ← name_boxIndicator r'.disjoint_star,
             smul_name, namedVector]
           congr with value
           simp only [IsIntMatrix, Matrix.map_apply, fromCols_mul_fromRows, mul_one, Matrix.mul_zero,
@@ -377,7 +380,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
           erw [← RingHom.map_det]
           rfl
         · unfold vacuum
-          rw [boxProd_name _ r.1 (Ψ := boxIndicator _ 𝔠.S) (hΨ' :=
+          rw [boxProd_name _ r.disjoint_star (Ψ := boxIndicator _ 𝔠.S) (hΨ' :=
             r.isSchwartzBruhat (stdColDatum_mem_schwartzBruhat _ .one)) rfl, smul_name, namedVector]
           congr with value
           simp only [← r.mem_iff, stdColDatum, ← ite_and, mul_assoc, IsIntMatrix, Matrix.map_apply,
@@ -386,7 +389,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
             Function.comp_apply, Equiv.sumProdDistrib_symm_apply_left, Prod.forall,
             ite_mul, one_mul, zero_mul, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
           erw [← fromBlocks_toBlocks (fromCols _ _), det_fromBlocks_zero₂₁',
-            ← (evalPlaces _).map_det x.1]
+            ← (evalPlaces _).map_det x.val]
           exact if_ctx_congr and_comm
             (congrArg _ <| invOnUnits_mul (evalPlaces_mem_O _ i.det_mem) <|
               IsIntMatrix.det_mem ·.1) (by simp)
@@ -398,13 +401,13 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
           let frame : Gf E b := ⟨_, u⟩
           apply exists_integral_blockSum l (y.2⁻¹ * frame, 1)
           have datum : IsIntMatrix (Ô E)
-              ((U.blockSumOne (y.2, z.2) * l)⁻¹.1.1 * fromRows (Y.1.map snd) 0) := by
+              ((U.blockSumOne (y.2, z.2) * l)⁻¹.val.val * fromRows (Y.val.map snd) 0) := by
             have projection : (G.sum (y, z)).2 = U.blockSumOne (y.2, z.2) := rfl
             have mapZero : (0 : Matrix n b (𝔸 E)).map snd = 0 := by ext; rfl
             rw [map_one, one_mul, fromRows_map, mapZero, Prod.snd_mul, projection] at i
             intro row col
             exact i row col
-          exact left_frame_integral l y.2 z.2 frame (Y.1.map snd) k.1 rfl datum hk.isIntMatrix)]
+          exact left_frame_integral l y.2 z.2 frame (Y.val.map snd) k.val rfl datum hk.isIntMatrix)]
       simp [↓zero_mul]
   · erw [hz.elim (Z _ _ T) fun ⟨e, _, a, l⟩ ↦ centreCoeff_eq_zero_of_not_negative (.inr _)
       (by simp [N]; linarith [negCount_neg_add s, 𝔠.weight_pos ·]) a (by simp [e])

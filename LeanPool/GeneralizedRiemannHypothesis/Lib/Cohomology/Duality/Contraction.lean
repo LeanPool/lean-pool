@@ -287,7 +287,7 @@ lemma surjective_and_dies_of_quotient_sieve {A} {R :
     simp only [homOfValue_app, NatTrans.app_zero, map_zero]
     change _ = (0 : (F.obj (φ.obj a)))
     simpa using congrArg ((Comparison.restrict φ F).coeffHom.app a)
-      (killed a _ (v.app a generator).2)
+      (killed a _ (v.app a generator).property)
 
 /-- For φ: C' → C and a section q of X∘φ, the functor a ↦ (φ(a), q(a)) from C' to the category
 of elements of X. -/
@@ -308,13 +308,13 @@ lemma Comparison.HasUnivPoints.on_elements {E'} {u : E' ⟶ _} (h : c.HasUnivPoi
     (Y := _root_.GRH.elementsProj X ⋙ E) ((_root_.GRH.elementsProj _).whiskerLeft u) :=
   (h ·.1 · |>.elim fun b ⟨x, s, e, k, B⟩ ↦ ⟨(c.φ ⋙ X).elementsMk b _, x, ⟨s, rfl⟩, e,
   fun _ w f l ↦
-  (k _ w f.1 l).elim fun g m _ ↦ ⟨⟨g, X.map_comp_apply .. ▸ m.2 ▸ f.2⟩, by bound⟩, B⟩)
+  (k _ w f.hom l).elim fun g m _ ↦ ⟨⟨g, X.map_comp_apply .. ▸ m.2 ▸ f.2⟩, by bound⟩, B⟩)
 
 /-- For an element a = (c, x) of E, the forgetful map from morphisms out of a to morphisms out
 of c has universal points (`Comparison.HasUnivPoints`) for the restriction of G to the category of
 elements of E. -/
 lemma hasUnivPoints_reprBy_elements (a : E.Elements) :
-  HasUnivPoints (.restrict (elementsProj E) G) (Y := reprBy a.1) (Y' := reprBy a) {app _
+  HasUnivPoints (.restrict (elementsProj E) G) (Y := reprBy a.obj) (Y' := reprBy a) {app _
   := ↾(⟨·.1.1⟩)} := (⟨E.elementsMk · _, ⟨⟨·.1, rfl⟩⟩, 𝟙 _, by aesop, by
   rintro _ ⟨_, e⟩ f ⟨⟩; use ⟨f, E.map_comp_apply .. ▸ e⟩; aesop, by simpa using! bijective_id⟩)
 
@@ -416,7 +416,7 @@ structure IdealFamily where
 /-- For an ideal I of ι(c), the subfunctor of Hom(c, −) of the morphisms f: c → d such that ι(f)
 sends I to zero. -/
 def killingMaps {c} (I : Ideal (ι c)) : Subfunctor (reprFunctor ⟨c⟩) :=
-  ⟨fun _ ↦ {f | I.map (ι.map f.1).hom = ⊥}, by simp_all [reprFunctor, ← I.map_map]⟩
+  ⟨fun _ ↦ {f | I.map (ι.map f.down).hom = ⊥}, by simp_all [reprFunctor, ← I.map_map]⟩
 
 /-- A coefficient F such that H^n(Hom(c, −), F) surjects onto the cohomology of the maps killing
 an ideal I, and sections dying on those maps vanish near maximal ideals containing I. -/
@@ -430,7 +430,7 @@ variable {g ι} (I : IdealFamily ι) (G)
 
 /-- The pull-back of a compatible family of ideals I along a functor φ: C' → C, with ideal
 I_{φ(c')} at the object c'. -/
-def IdealFamily.whisker φ : @IdealFamily C' _ (φ ⋙ ι) := ⟨_, fun _ ↦ I.2 _⟩
+def IdealFamily.whisker φ : @IdealFamily C' _ (φ ⋙ ι) := ⟨_, fun _ ↦ I.map_eq _⟩
 
 /-- For a compatible family of ideals I, the subfunctor of the one-point functor that is
 non-empty exactly at the objects c with I_c = 0. -/
@@ -473,9 +473,9 @@ lemma IsCohomDense.isCohomEquiv_of_bijective_on {V} (h : @IsCohomDense C _ (poin
 lemma TestOver.exists_quotient (B : TestOver A)
     (I : Ideal ((ringOf (𝟭 (TestOver A))).obj B)) :
     ∃ (D : TestOver A) (π : B ⟶ D),
-      RingHom.ker ((ringOf (𝟭 (TestOver A))).map π).hom = radical I ∧ Surjective π.1.1 ∧
+      RingHom.ker ((ringOf (𝟭 (TestOver A))).map π).hom = radical I ∧ Surjective π.hom.hom' ∧
         (∀ (E : TestOver A) (f : B ⟶ E), ⟨f⟩ ∈ killingMaps _ I E → ∃! k : D ⟶ E, π ≫ k = f) ∧
-        I.map π.1.1 = ⊥ := by
+        I.map π.hom.hom' = ⊥ := by
   change Ideal B.obj at I
   let quotientIdeal : Ideal B.obj := radical I
   let : quotientIdeal.IsTwoSided := ⟨fun b hx ↦ mul_comm b _ ▸ quotientIdeal.smul_mem b hx⟩
@@ -485,26 +485,27 @@ lemma TestOver.exists_quotient (B : TestOver A)
   have kernel : RingHom.ker ((ringOf (𝟭 (TestOver A))).map π).hom = radical I := by
     change RingHom.ker (Ideal.Quotient.mk quotientIdeal) = quotientIdeal
     exact Ideal.mk_ker
-  have kills : I.map π.1.1 = ⊥ := by
+  have kills : I.map π.hom.hom' = ⊥ := by
     change I.map (Ideal.Quotient.mk quotientIdeal) = ⊥
     exact map_mk_eq_bot_of_le le_radical
   refine ⟨D, π, kernel, mk_surjective, fun E f hf ↦ ?_, kills⟩
   have killed : I.map ((ringOf (𝟭 (TestOver A))).map f).hom = ⊥ := hf
   have reduced : (⊥ : Ideal ((ringOf (𝟭 (TestOver A))).obj E)).IsRadical :=
-    Ideal.isRadical_bot_iff.2 E.2.isReduced
+    Ideal.isRadical_bot_iff.2 E.property.isReduced
   have radicalKilled : radical I ≤ comap ((ringOf (𝟭 (TestOver A))).map f).hom ⊥ :=
     (radical_mono (le_comap_of_map_le killed.le)).trans (reduced.comap _)
-  let factor : D ⟶ E := ⟨ofHom (Quotient.liftₐ _ f.1.1 radicalKilled)⟩
+  let factor : D ⟶ E := ⟨ofHom (Quotient.liftₐ _ f.hom.hom' radicalKilled)⟩
   refine ⟨factor, rfl, fun k hk ↦ ?_⟩
   have equality : π ≫ k = π ≫ factor := hk
   exact hom_ext _ (CommAlgCat.hom_ext (Ideal.Quotient.algHom_ext _
-    (congrArg (fun u : B ⟶ E ↦ u.1.1) equality)))
+    (congrArg (fun u : B ⟶ E ↦ u.hom.hom') equality)))
 
 /-- For a locally constant s: Spec g(c) → ℤ/ℓ and a prime P there is a ∉ P such that s becomes
 the constant s(P) along every map c → d making a invertible. -/
-lemma exists_locConst_eq_const {c} (s : locConstAlong g c) P : ∃ a ∉ P.1, ∀ d f,
+lemma exists_locConst_eq_const {c} (s : locConstAlong g c) P : ∃ a ∉ P.asIdeal, ∀ d f,
   IsUnit ((ringOf g).map (Y := d) f a) →
-  (locConstAlong g).map f s = ⟨.const _ (s.1.1 P)⟩ := have ⟨_, e⟩ := s.1.2 {_}
+  (locConstAlong g).map f s = ⟨.const _ (s.down.toFun P)⟩ := have ⟨_, e⟩ :=
+      s.down.isLocallyConstant {_}
   (Set.not_subset.1 (e.le · rfl)).imp fun _ h ↦ ⟨h.2, fun _ _ u ↦
                congr(⟨⟨$(funext (of_not_not <| mt (e.ge · h.1) <| ·.1.notMem_of_isUnit u)), _⟩⟩)⟩
 
@@ -515,9 +516,9 @@ def Theory.locallyConstant : Theory (𝟭 (TestOver A)) where
   killed _ _ := congr(⟨⟨$(by aesop), _⟩⟩)
   zariski_descent := by
     refine HasPartitions.hasZariskiDescent ⟨fun B e he _ ↦ ?_, fun _ _ ↦ by
-      apply hasPartitions_locConstCoeff.2⟩ (𝟙 _) (by simp) (·.2.2)
+      apply hasPartitions_locConstCoeff.bijective_prod⟩ (𝟙 _) (by simp) (·.2.2)
     obtain ⟨D, π, kernel, surjective, universal, killed⟩ := B.exists_quotient (span {e})
-    refine ⟨D, π, ?_, ?_, surjective, kernel.le.trans (B.2.isRadical_span_idempotent he)⟩
+    refine ⟨D, π, ?_, ?_, surjective, kernel.le.trans (B.property.isRadical_span_idempotent he)⟩
     · exact RingHom.mem_ker.1
         (kernel.ge (le_radical (Ideal.subset_span (Set.mem_singleton e))))
     · simpa [killingMaps, map_span] using universal
@@ -526,14 +527,15 @@ def Theory.locallyConstant : Theory (𝟭 (TestOver A)) where
     refine (surjective_and_dies_of_quotient_sieve (𝟭 _) π @universal ?_
       (IsCohomEquiv.of_isIso _).bij).1 ?_
     · rintro E _ f rfl
-      exact (killingMaps ..).2 f killed
+      exact (killingMaps ..).map f killed
     · exact ULift.map_surjective.2 (locConst_comap_surjective _
-        (B.2.isComparableRing_of_associated (surjective.forall.2 fun x ↦ ⟨x, Associated.refl _⟩)))
+        (B.property.isComparableRing_of_associated (surjective.forall.2 fun x ↦
+        ⟨x, Associated.refl _⟩)))
   dies_near B I s hs m hm hIm := by
     change Ideal B.obj at I m
     let : m.IsMaximal := hm
     let : m.IsTwoSided := ⟨fun b hx ↦ mul_comm b _ ▸ m.smul_mem b hx⟩
-    let D : TestOver A := ⟨CommAlgCat.of A (B.obj ⧸ m), B.2.quotient hm.isPrime.isRadical⟩
+    let D : TestOver A := ⟨CommAlgCat.of A (B.obj ⧸ m), B.property.quotient hm.isPrime.isRadical⟩
     let projection : B.obj →ₐ[A] D.obj := Quotient.mkₐ A m
     let π : B ⟶ D := ⟨CommAlgCat.ofHom projection⟩
     have kills : ⟨π⟩ ∈ killingMaps (ringOf (𝟭 (TestOver A))) I D := by
@@ -545,7 +547,7 @@ def Theory.locallyConstant : Theory (𝟭 (TestOver A)) where
     obtain ⟨a, ha, localValue⟩ := exists_locConst_eq_const (g := 𝟭 (TestOver A)) s basePrime
     have kernel : RingHom.ker (Ideal.Quotient.mk m) = m := Ideal.mk_ker
     refine ⟨a, fun h ↦ ha (kernel.ge h), fun d f hf ↦ (localValue d f hf).trans ?_⟩
-    exact congr(⟨.const _ (($vanishes).1.1 _)⟩)
+    exact congr(⟨.const _ (($vanishes).down.toFun _)⟩)
 
 variable (Θ : Theory g) (I : IdealFamily (ringOf g)) (M : TorsionCoeff g)
 
@@ -558,11 +560,11 @@ def oneLocConst : freeAb (pointFunctor C) ⟶ locConstAlong g :=
 category of elements of X along the projection (c, x) ↦ c. -/
 protected def TorsionCoeff.onElements : TorsionCoeff (elementsProj X ⋙ g) := ⟨_, (M.killed ·.1),
   fun Y U k a y ↦ ((hasUnivPoints_reprBy_elements a).isCohomEquiv_incl_iff ⟨fun b ↦ {f |
-  ⟨⟨_, rfl⟩⟩ ∈ U.preimage (pointMap y) (X.elementsMk b (X.map f.1 a.2))}, fun g _ ↦
+  ⟨⟨_, rfl⟩⟩ ∈ U.preimage (pointMap y) (X.elementsMk b (X.map f.down a.val))}, fun g _ ↦
   ((U.preimage _).2
   (Functor.Elements.homMk (y := X.elementsMk _ _) g (by simp [reprBy, reprFunctor])) ·)⟩
   (by ext @⟨d, x⟩ ⟨_ : _ ⟶ d, rfl : X.map _ _ = x⟩; rfl)).1
-  (IsCohomDense.isCohomEquiv (M.zariski_descent fun b f ↦ (k (X.elementsMk b (X.map f.1 a.2))
+  (IsCohomDense.isCohomEquiv (M.zariski_descent fun b f ↦ (k (X.elementsMk b (X.map f.down a.val))
   (Y.map ⟨_, rfl⟩ y) · · |>.imp fun _ ↦ .imp_right fun h b f ↦ congr($(Y.4 ..) _ ∈ _).ge ∘
   h (X.elementsMk b _) ⟨f, by simp [reprBy, reprFunctor]⟩)))⟩
 
@@ -573,8 +575,8 @@ def Theory.onElements : Theory (_root_.GRH.elementsProj X ⋙ g) := ⟨.onElemen
   I n)).forall.2 (⟨Equiv.ofBijective _ ((hasUnivPoints_reprBy_elements a).isBijective n) ·,
   map_pull_eq_pull_map ..⟩), fun a I x h m hm hI ↦ by
     obtain ⟨b, hb, vanishes⟩ := Θ.dies_near _ I x
-      (fun d f ↦ h (X.elementsMk d (X.map f a.2)) ⟨f, rfl⟩) m hm hI
-    exact ⟨b, hb, fun d f ↦ vanishes d.1 f.1⟩⟩
+      (fun d f ↦ h (X.elementsMk d (X.map f a.val)) ⟨f, rfl⟩) m hm hI
+    exact ⟨b, hb, fun d f ↦ vanishes d.obj f.hom⟩⟩
 
 /-- Let x in F(c), F the coefficient of Θ, be killed by every c → d with I_d = 0. Each maximal
 ideal of g(c) misses some a such that every c → d making a invertible kills x or has I_d the
@@ -642,7 +644,7 @@ variable [NeZero ℓ] [HasFlatValues N]
 
 lemma shortExact_nsmul_abCoker : ∃ w,
   ShortComplex.ShortExact ⟨ℓ • 𝟙 N, abCoker.π (ℓ • 𝟙 N), w⟩ := have := @HasFlatValues.flat
-  shortExact_of_app (fun _ ↦ (HasUniqueDiv.of_isTorsionFree ℤ _).1 NeZero.out)
+  shortExact_of_app (fun _ ↦ (HasUniqueDiv.of_isTorsionFree ℤ _).nsmul_right_injective NeZero.out)
                          (fun _ ↦ eq_zero_iff) fun _ ↦ mk_surjective
 
 lemma TorsionCoeff.comp_abCoker_surjective : Surjective (pullbackAlong (G :=
@@ -655,7 +657,7 @@ lemma TorsionCoeff.comp_abCoker_surjective : Surjective (pullbackAlong (G :=
 def IdealFamily.constToZeros : abCoker (ℓ • 𝟙 (_root_.GRH.relFreeAb I.topLocus)) ⟶ zerosCoeff
   (locConstAlong g) I := abCoker.desc (abCoker.desc (oneLocConst ≫ I.toZerosCoeff _) (freeAb.hom_ext
   fun _ u ↦ (eq_zero_iff _).2 fun _ f e ↦ congr(⟨$(funext (·.2.1.elim (eq_top_mono bot_le
-  (e ▸ I.topLocus.2 f u.2)))), _⟩))) (relFreeAb.hom_ext fun c
+  (e ▸ I.topLocus.map f u.property)))), _⟩))) (relFreeAb.hom_ext fun c
   x ↦ congr(⟦$(by
     change (oneLocConst (g := g)).app c (ℓ • (FreeAddCommGroup.of x : _)) = 0
     erw [map_nsmul]
@@ -693,7 +695,7 @@ lemma TorsionCoeff.comp_oneLocConst_surjective : Surjective (@pullbackAlong _ _ 
   M.F oneLocConst) := let I := IdealFamily.mk ⊥ (by simp); (((isCohomEquiv_quotient_of_acyclic
     (relFreeAb.shortExact (I.whisker g).topLocus).2 fun n _ ↦ ((M.zariski_descent (U := ⊥) fun _ y _
   ↦ (·.1.1.elim (eq_top_mono bot_le (prop y)))).isCohomEquiv n).1
-    ((subsingleton_of_id_eq_zero (freeAb.hom_ext nofun) ..).1 ..)).bijective_totalH.2.comp
+    ((subsingleton_of_id_eq_zero (freeAb.hom_ext nofun) ..).allEq ..)).bijective_totalH.2.comp
     M.comp_abCoker_surjective).comp (I.isCohomEquiv_constToZeros g .locallyConstant rfl
     M.zariski_descent).bijective_totalH.2).forall.2 (fun x ↦
       ⟨pullbackAlong (g.whiskerLeft (I.toZerosCoeff _)) x, .symm (by

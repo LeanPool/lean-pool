@@ -45,8 +45,8 @@ def pairHomInf := blockU.comp (.pi fun w ↦ (pairHom ..).comp ((Pi.evalMonoidHo
 
 /-- The real Weil representation of the pair with weights γ, γ′: (x, y) acts by ∏_w (det
 y_w)^{γ_w} (det x_w)^{−γ′_w} times the Fock operator of z ↦ y z x⁻¹. -/
-@[simps! -isSimp apply_apply] def realPairWeil := (⟨⟨fun p ↦ (∏ w, (p.2 w).1.1.det ^ γ w *
-  (p.1 w).1.1.det ^ (-γ' w)) • realWeil (pairHomInf p), by simp⟩, by
+@[simps! -isSimp apply_apply] def realPairWeil := (⟨⟨fun p ↦ (∏ w, (p.2 w).val.val.det ^ γ w *
+  (p.1 w).val.val.det ^ (-γ' w)) • realWeil (pairHomInf p), by simp⟩, by
   simp_intro .. [mul_zpow]; module⟩ : _ →* PairFock E s s' →L[ℂ] PairFock ..)
 
 @[fun_prop] lemma continuous_realPairWeil : Continuous fun q : _ × PairFock E s s' ↦
@@ -63,7 +63,7 @@ y_w)^{γ_w} (det x_w)^{−γ′_w} times the Fock operator of z ↦ y z x⁻¹. 
 
 attribute [simp] principalMinor_of_forall principalMinor_of_forall_not
 
-lemma det_eq_prod_principalMinor {u : USign s} (h : ↑u ∈ blockDiagAlg s) : u.1.1.det = ∏ σ,
+lemma det_eq_prod_principalMinor {u : USign s} (h : ↑u ∈ blockDiagAlg s) : u.val.val.det = ∏ σ,
   principalMinor u (s · = σ) := by
   simpa using! BlockTriangular.det_fintype (mem_blockDiagAlg.1 h · · ·.ne')
 
@@ -74,8 +74,9 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
   ↑(y w) ∈ blockDiagAlg s') P : realPairWeil γ γ' (x, y) (polyVector _ P) =
   (∏ w, ∏ σ ∈ {1, -1}, principalMinor (y w) (s' · = σ) ^ (γ w - Nat.card {i //
   s i = -σ}) * principalMinor (x w) (s · = σ) ^ (Nat.card {i // s' i = -σ} - γ' w)) •
-  polyVector _ (aeval (fun c ↦ ∑ i, ∑ j, ite (s' c.2.1 = s c.2.2) ((y c.1).1.1 i c.2.1 *
-  (x c.1)⁻¹.1.1 c.2.2 j) ((y c.1)⁻¹.1.1 c.2.1 i * (x c.1).1.1 j c.2.2) • X (c.1, i, j)) P) := by
+  polyVector _ (aeval (fun c ↦ ∑ i, ∑ j, ite (s' c.2.1 = s c.2.2) ((y c.1).val.val i c.2.1 *
+  (x c.1)⁻¹.val.val c.2.2 j) ((y c.1)⁻¹.val.val c.2.1 i * (x c.1).val.val j c.2.2) • X (c.1, i,
+  j)) P) := by
   have e := maxCompactU.coe_inv ⟨pairHomInf (x, y), ?_⟩
   focus
     erw [_root_.smul_apply, weilRep_eq_integral, ← integrated_vacElem (polyVector _ (aeval _ P)),

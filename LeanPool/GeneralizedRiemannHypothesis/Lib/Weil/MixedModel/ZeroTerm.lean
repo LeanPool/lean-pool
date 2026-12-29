@@ -49,7 +49,7 @@ section
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n n₁ : Type*} [Fintype n] {s : n → _}
   [Fintype n₁] {s₁ : n₁ → ℤˣ} (g : G E s)
 
-lemma G.mat_preserves_stdForm : g.matᴴ * stdForm E s * g.mat = stdForm E s := g.toUnitary.2
+lemma G.mat_preserves_stdForm : g.matᴴ * stdForm E s * g.mat = stdForm E s := g.toUnitary.property
 
 omit [IsCMField E] [Fintype n₁] in
 @[simp] lemma stdForm_mul_stdForm_mul (a : Matrix n n₁ (𝔸 E)) : stdForm E s * (stdForm E s * a) =
@@ -66,8 +66,8 @@ lemma Space.ratMap_mulVec_vecAtPoint i y : V.ratMap V₁ i *ᵥ V₁.vecAtPoint 
   V.vecAtPoint (i *ᵥ y) := by simp
 
 lemma Space.gram_at_point_eq_map {a b} (A : Matrix n a E) (B : Matrix n b E) :
-  (V.x⁻¹.1 * A.map toAdele)ᴴ *
-  stdForm E s * (V.x⁻¹.1 * B.map toAdele) = (Aᴴ * V.J * B).map toAdele := by simp [map_J]
+  (V.x⁻¹.val * A.map toAdele)ᴴ *
+  stdForm E s * (V.x⁻¹.val * B.map toAdele) = (Aᴴ * V.J * B).map toAdele := by simp [map_J]
 
 seal dotProduct
 
@@ -107,11 +107,11 @@ namespace Space.Splitting
 
 /-- For a splitting of V, the adelic n×p matrix x⁻¹k, x the adelic frame of V: the isotropic
 frame k in standard coordinates. -/
-def kAdelic := V.x⁻¹.1 * D.k.map toAdele
+def kAdelic := V.x⁻¹.val * D.k.map toAdele
 
 /-- For a splitting of V, the adelic n×p matrix x⁻¹l, x the adelic frame of V: the isotropic
 frame l in standard coordinates. -/
-def lAdelic := V.x⁻¹.1 * D.l.map toAdele
+def lAdelic := V.x⁻¹.val * D.l.map toAdele
 
 /-- For a splitting of V over V₀, the adelic matrix ι = x⁻¹ i x₀, with x, x₀ the adelic frames:
 the embedding i in standard coordinates. -/
@@ -185,8 +185,9 @@ lemma sum_frame_mul_coord_eq_one : D.kAdelic * D.kCoord + D.iAdelic * D.iCoord +
 gk = kc in adelic coordinates. -/
 @[simp] abbrev ActsOnFrame (g : G E s) (c : Matrix p p (𝔸 E)) := g.mat * D.kAdelic = D.kAdelic * c
 
-lemma lCoord_mul_mat {a : GL p _} (hk : D.ActsOnFrame g a.1) : D.lCoord * g.mat =
-  a⁻¹.1ᴴ * D.lCoord := by simpa [*] using! congr(($g.mat_preserves_stdForm * D.kAdelic * a⁻¹.1)ᴴ)
+lemma lCoord_mul_mat {a : GL p _} (hk : D.ActsOnFrame g a.val) : D.lCoord * g.mat =
+  a⁻¹.valᴴ * D.lCoord := by
+      simpa [*] using! congr(($g.mat_preserves_stdForm * D.kAdelic * a⁻¹.val)ᴴ)
 
 lemma ActsOnFrame.isUnit (hk : D.ActsOnFrame g a) : IsUnit a :=
   .of_mul_eq_one_right (D.kCoord * g.mat⁻¹ * D.kAdelic) (by simp [← hk, mat])
@@ -196,7 +197,7 @@ end
 /-- The homomorphism GL_p(𝔸) × G(V₀) → G(V) sending (m, g₀) to the element with k ↦ km, ι ↦ ιg₀,
 l ↦ l m*⁻¹. -/
 @[local simp] def levi : GL p (𝔸 E) × G E s₀ →* G E s := .mk' (fun x ↦
-  ofMat (D.kAdelic * x.1.1 * D.kCoord + D.iAdelic * x.2.mat * D.iCoord + D.lAdelic * x.1⁻¹.1ᴴ *
+  ofMat (D.kAdelic * x.1.val * D.kCoord + D.iAdelic * x.2.mat * D.iCoord + D.lAdelic * x.1⁻¹.valᴴ *
   D.lCoord) (by simp [← Matrix.mul_assoc]; simp [↓mat_preserves_stdForm,
   eq_sub_of_add_eq' D.sum_frame_mul_coord_eq_one])) fun _ _ ↦ ext_mat (by simp)
 
@@ -204,13 +205,13 @@ section
 
 omit [WeilData E]
 
-lemma levi_mul_lAdelic a g : (D.levi (a, g)).mat * D.lAdelic = D.lAdelic * a⁻¹.1ᴴ := by simp
+lemma levi_mul_lAdelic a g : (D.levi (a, g)).mat * D.lAdelic = D.lAdelic * a⁻¹.valᴴ := by simp
 
 lemma levi_mul_iAdelic a g : (D.levi (a, g)).mat * D.iAdelic = D.iAdelic * g.mat := by simp
 
 /-- The Levi element of a splitting attached to a in GL_p(𝔸) and g in the group of V₀ sends the
 adelic isotropic frame k to ka. -/
-lemma levi_mul_kAdelic a g : D.ActsOnFrame (D.levi (a, g)) a.1 := by simp
+lemma levi_mul_kAdelic a g : D.ActsOnFrame (D.levi (a, g)) a.val := by simp
 
 end
 
@@ -265,8 +266,9 @@ lemma radicalElt_mul_iAdelic : (D.radicalElt c b).mat * D.iAdelic =
 lemma radicalElt_inv : (D.radicalElt c b)⁻¹ = D.radicalElt (-c) (-b) :=
   inv_eq_of_mul_eq_one_right (ext_mat (by simp))
 
-lemma levi_conj_radicalElt a g : D.levi (a, g) * D.radicalElt c b = D.radicalElt (g.mat * c * a.1ᴴ)
-  (a.1 * b * a.1ᴴ) * D.levi (a, g) := ext_mat (by simp [mat, ofMat, ← U.form_mul_inv_eq]; abel)
+lemma levi_conj_radicalElt a g : D.levi (a, g) * D.radicalElt c b = D.radicalElt (g.mat * c *
+    a.valᴴ)
+  (a.val * b * a.valᴴ) * D.levi (a, g) := ext_mat (by simp [mat, ofMat, ← U.form_mul_inv_eq]; abel)
 
 lemma exists_levi_mul_radicalElt_eq : ∃ a b', D.levi (a, 1) * D.radicalElt c b' =
   D.radicalElt c b' * D.radicalElt c b * D.levi (a, 1) := by
@@ -286,7 +288,8 @@ lemma radicalElt_zero_mul b' : D.radicalElt 0 b * D.radicalElt c b' =
 /-- If g in G satisfies gk = ka for some adelic p×p matrix a, then g is a unipotent element
 `Space.Splitting.radicalElt` times an element of the Levi subgroup `Space.Splitting.levi`. -/
 lemma exists_eq_radicalElt_mul_levi (hk : D.ActsOnFrame g a) : ∃ c b t g₀,
-    g = D.radicalElt c b * D.levi (t, g₀) ∧ t.1 = a ∧ g₀.mat = D.iCoord * (g.mat * D.iAdelic) := by
+    g = D.radicalElt c b * D.levi (t, g₀) ∧ t.val = a ∧ g₀.mat = D.iCoord *
+        (g.mat * D.iAdelic) := by
   obtain ⟨⟨a, ⟨⟩⟩, e, k, l⟩ := hk.isUnit, congr($D.sum_frame_mul_coord_eq_one * g.mat).symm,
     congr($g.mat_preserves_stdForm * D.iAdelic), congr($g.mat_preserves_stdForm *
     D.lAdelic)
@@ -298,7 +301,7 @@ lemma exists_eq_radicalElt_mul_levi (hk : D.ActsOnFrame g a) : ∃ c b t g₀,
     Matrix.add_mul, Matrix.mul_add,
     ↓coord_mul_frame_mul, Matrix.mul_zero, add_zero, zero_add, coord_mul_frame,
     ← eq_sub_iff_add_eq', one_classical, mul_one] at k l
-  use -Y * D.lAdelic * a.1ᴴ, -toAdele (j : E) • X * D.lAdelic * a.1ᴴ, a,
+  use -Y * D.lAdelic * a.valᴴ, -toAdele (j : E) • X * D.lAdelic * a.valᴴ, a,
     ofMat (Y * D.iAdelic) (by aesop), ext_mat (g.mat.mul_one ▸
     D.sum_frame_mul_coord_eq_one ▸ ?_) <;>
     simp only [mat_ofMat, ← Matrix.mul_assoc, true_and, Matrix.mul_add, radicalElt, one_classical,
@@ -323,7 +326,7 @@ abbrev IsMixedLaw (T : _ → 𝒮 V →L[ℂ] 𝒮 V₀) := ∀ x y f, T x (V.ϱ
 variable (g : G E s) (t : GL p (𝔸 E))
 
 /-- For g in G and t in GL_p(𝔸), the adelic matrix g⁻¹(l t*⁻¹, kt, ι) with three column blocks. -/
-def frameAt := g⁻¹.mat * ((D.lAdelic * t⁻¹.1ᴴ).fromCols (D.kAdelic * t.1)).fromCols D.iAdelic
+def frameAt := g⁻¹.mat * ((D.lAdelic * t⁻¹.valᴴ).fromCols (D.kAdelic * t.val)).fromCols D.iAdelic
 
 omit [WeilData E] in
 lemma gram_frameAt : (D.frameAt g t)ᴴ * stdForm E s * D.frameAt g t =
@@ -337,10 +340,10 @@ def IsAdapted := IsOrthoIntegral (D.frameAt g t)
 equals (l t*⁻¹, kt, ι)(x ⊕ 1) after a sign-matching reordering of its columns, x the point
 of `hypSpace`. -/
 lemma exists_isAdapted_and_frame_eq : ∃ g, D.IsAdapted g t ∧ ∃ e : _ ≃ n, s ∘ e = hypSigns p ⊕ᵥ s₀ ∧
-  D.frameAt 1 t * fromBlocks (o := n₀) (hypSpace E p).x.1 0 0 1 = g.mat.submatrix id e :=
-  let m := D.frameAt 1 t * (hypSpace E p).x.1.fromBlocks (o := n₀) 0 0 1
+  D.frameAt 1 t * fromBlocks (o := n₀) (hypSpace E p).x.val 0 0 1 = g.mat.submatrix id e :=
+  let m := D.frameAt 1 t * (hypSpace E p).x.val.fromBlocks (o := n₀) 0 0 1
   have h : mᴴ * stdForm E s * m = stdForm E (hypSigns p ⊕ᵥ s₀) := by
-    simp [m, ↓gram_mul, ↓gram_frameAt, ← stdForm_sum, ← (hypSpace ..).3]
+    simp [m, ↓gram_mul, ↓gram_frameAt, ← stdForm_sum, ← (hypSpace ..).gram_point]
   have e := equivOfCardEq (by simp +arith [D.card_eq])
   let M := m.map (evalInf Classical.ofNonempty)
   have H : Mᴴ * signMatrix s * M = signMatrix (hypSigns p ⊕ᵥ s₀) := by
@@ -352,7 +355,7 @@ lemma exists_isAdapted_and_frame_eq : ∃ g, D.IsAdapted g t ∧ ∃ e : _ ≃ n
     let g := ofMat (m.reindex 1 f) (congr(($h).reindex f f).trans (by simp [stdForm]; grind))
     have h := by aesop
     ⟨g, .of_eq_submatrix_mul .one f (isOrthoIntegral_hypSpace.2.block_diag .one)
-      (g.toUnitary.1.inv_mul ▸ .trans (by simp [frameAt]) congr(g⁻¹.mat * $(h.2) * _)), f, h⟩
+      (g.toUnitary.val.inv_mul ▸ .trans (by simp [frameAt]) congr(g⁻¹.mat * $(h.2) * _)), f, h⟩
 
 attribute [local simp] kAdelic lAdelic iAdelic kCoord iCoord lCoord mem_Γ_iff_range
 
@@ -366,7 +369,7 @@ attribute [-simp] Matrix.one_apply coe_units_inv in
 over E, x₀ the adelic frame of V₀ and b a rational hermitian matrix, lies in the rational group Γ
 of V. -/
 lemma radicalElt_mem_Gamma (c : Matrix n₀ p E) {b} : b ∈ ratMatrices E p p →
-  D.radicalElt (V₀.x⁻¹.1 * c.map toAdele) b ∈ V.Γ
+  D.radicalElt (V₀.x⁻¹.val * c.map toAdele) b ∈ V.Γ
   | ⟨_, h⟩ => by simp [← h, ↓ ← map_J]
                  simp [← Matrix.map_mul, ← map_add, ← map_sub, ← map_mul, coe_units_inv,
                    ← Matrix.map_one toAdele, ← V₀.gram_point]
@@ -466,7 +469,8 @@ include hT h
 /-- Let g be adapted to t, T obey `Space.Splitting.IsMixedLaw`, and u = ω(g)P^∞f, P^∞ the real
 vacuum projection. For a real vector x = `realVec` a with Fock coordinates a, T(t*⁻¹x)u =
 exp(−|a|²)·P^∞T(0)u. -/
-lemma IsAdapted.omega_projReal_of_isMixedLaw a f : T (t.1⁻¹ᴴ *ᵥ realVec a) (V.ω g (V.projReal f)) =
+lemma IsAdapted.omega_projReal_of_isMixedLaw a f : T (t.val⁻¹ᴴ *ᵥ realVec a) (V.ω g (V.projReal f))
+    =
     exp (-(star a ⬝ᵥ a)) • V₀.projReal (T 0 (V.ω g (V.projReal f))) := by
   have r := realMatrix_orthonormal _ h
   have o (y : InfinitePlace E × ((p ⊕ p) ⊕ n₀) → ℂ) :
@@ -495,8 +499,8 @@ lemma IsAdapted.omega_projReal_of_isMixedLaw a f : T (t.1⁻¹ᴴ *ᵥ realVec a
       innerIntegrable.integral_prod_left).2.symm
   have character (y b : InfinitePlace E × p → ℂ) :
       (adelicHeis E 1).β (realVec y) (realVec b) = (realHeis 1).β y b := by
-    simpa [realHeis, signMatrix, adelicHeis] using (adelicSum E (n := p) 1).2 (y, 0) (b, 0)
-  let N (x : InfinitePlace E × p → ℂ) : 𝒮 V →L[ℂ] 𝒮 V₀ := T (t.1⁻¹ᴴ *ᵥ realVec x) ∘L V.ω g
+    simpa [realHeis, signMatrix, adelicHeis] using (adelicSum E (n := p) 1).beta_equiv (y, 0) (b, 0)
+  let N (x : InfinitePlace E × p → ℂ) : 𝒮 V →L[ℂ] 𝒮 V₀ := T (t.val⁻¹ᴴ *ᵥ realVec x) ∘L V.ω g
   have law (x c b : InfinitePlace E × p → ℂ) (w : InfinitePlace E × n₀ → ℂ) :
       N x (V.ϱ (realVec (coord c b w)) f) =
         (realHeis 1).β (x + (x + c)) b • V₀.ϱ (realVec w) (N (x + c) f) := by
@@ -517,7 +521,7 @@ lemma IsAdapted.omega_projReal_of_isMixedLaw a f : T (t.1⁻¹ᴴ *ᵥ realVec a
           M (V₀.projReal (N c f)) ∂realMeasure _ := by
     have integrable : Integrable (fun y ↦ realVac y • M (N x (V.ϱ (realVec y) f)))
         (realMeasure _) :=
-      (vacVector (ε := realSigns E s)).2.1.smul_bdd (‖M ∘L N x‖ * ‖f‖) (by fun_prop)
+      (vacVector (ε := realSigns E s)).property.1.smul_bdd (‖M ∘L N x‖ * ‖f‖) (by fun_prop)
         (.of_forall fun y ↦ by simpa using (M ∘L N x).le_opNorm (V.ϱ (realVec y) f))
     have innerProjection (u : 𝒮 V₀) :
         ∫ w, realVac w • M (V₀.ϱ (realVec w) u) ∂realMeasure _ = M (V₀.projReal u) := by
@@ -551,7 +555,7 @@ vacuum projection. -/
 lemma IsAdapted.exists_real_zeroTerm : ∃ L : _ →L[ℂ] _, ∀ v f,
     T 0 (V.ω g (V.integrated v f)) = V₀.integrated (L v) (T 0 (V.ω g (V.projReal f))) := by
   let a (y : InfinitePlace E × n → ℂ) : InfinitePlace E × p → ℂ :=
-    realMatrix (t.1ᴴ * D.lCoord * g.mat) *ᵥ y
+    realMatrix (t.valᴴ * D.lCoord * g.mat) *ᵥ y
   let character (y : InfinitePlace E × n → ℂ) : ℂ :=
     (adelicHeis E 1).β ((D.lCoord * g.mat) *ᵥ realVec y) ((D.kCoord * g.mat) *ᵥ realVec y)
   let K (y : InfinitePlace E × n → ℂ) : Model (realHeis (realSigns E s₀)) :=
@@ -648,8 +652,9 @@ include hT
 
 omit h in
 lemma IsMixedLaw.apply_omega_rho_finFrameVector :
-  T (t.1⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.ϱ (finVec (D.finFrameVector g t a w b)) f)) = psi₀ E
-  (half * star b ⬝ᵥ (x + (x + a))) • V₀.ϱ (finVec w) (T (t.1⁻¹ᴴ *ᵥ finVec (x + a)) (V.ω g f)) := by
+  T (t.val⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.ϱ (finVec (D.finFrameVector g t a w b)) f)) = psi₀ E
+  (half * star b ⬝ᵥ (x + (x + a))) • V₀.ϱ (finVec w) (T (t.val⁻¹ᴴ *ᵥ finVec (x +
+      a)) (V.ω g f)) := by
   let v : n → 𝔸 E := g.mat *ᵥ D.frameAt g t *ᵥ finVec (a ⊕ᵥ b ⊕ᵥ w)
   have split :
       finVec (a ⊕ᵥ b ⊕ᵥ w) = finVec a ⊕ᵥ finVec b ⊕ᵥ finVec w := by
@@ -678,9 +683,9 @@ lemma IsMixedLaw.apply_omega_rho_finFrameVector :
 open scoped Pointwise in
 /-- Let g be adapted to t, T obey `Space.Splitting.IsMixedLaw`, x be finite adelic, x′ its part off
 S ∪ SBar, u = ω(g)P^S f. Then T(t*⁻¹αx)u is P^S T(t*⁻¹αx′)u if x is integral on S ∪ SBar, else 0. -/
-lemma IsAdapted.omega_projOn_of_isMixedLaw : T (t.1⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.projOn S f)) =
+lemma IsAdapted.omega_projOn_of_isMixedLaw : T (t.val⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.projOn S f)) =
   boxIndicator p S.conjClosure x •
-  V₀.projOn S (T (t.1⁻¹ᴴ *ᵥ finVec (idem S.conjClosureᶜ • x)) (V.ω g (V.projOn S f))) := by
+  V₀.projOn S (T (t.val⁻¹ᴴ *ᵥ finVec (idem S.conjClosureᶜ • x)) (V.ω g (V.projOn S f))) := by
   simp only [boxIndicator_apply, integralBox, AddSubgroup.mem_comap, AddMonoidHom.smul_apply,
     AddMonoidHom.id_apply, compl_sup, Set.star_preimage, ite_smul, one_smul, zero_smul]
   split
@@ -716,9 +721,9 @@ lemma IsAdapted.omega_projOn_of_isMixedLaw : T (t.1⁻¹ᴴ *ᵥ finVec x) (V.ω
         AddSubgroup.comap_id, zero_mem, and_self]
 
 lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw : ∃ c : ℂ, ∀ x, T x (V.ω g V.vacElem) =
-  (c * ‖vacuumFn (t.1ᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem :=
+  (c * ‖vacuumFn (t.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem :=
   ⟨V₀.dataInner V₀.vacElem (T 0 (V.ω g V.vacElem)), fun x ↦
-    have ⟨(a, z), e⟩ := (adelicSum E 1).equiv.surjective (t.1ᴴ *ᵥ x)
+    have ⟨(a, z), e⟩ := (adelicSum E 1).equiv.surjective (t.valᴴ *ᵥ x)
     by
       have whole : (Set.univ : Set (FinPlace E)).conjClosure = Set.univ := by simp
       have fullIdem : idem (Set.univ : Set (FinPlace E)).conjClosure = (1 : 𝔸f E) := by simp [whole]
@@ -729,7 +734,7 @@ lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw : ∃ c : ℂ, ∀ x, T x (V.
       simp only [boxIndicator, integralBox, AddSubgroup.mem_comap, AddMonoidHom.id_apply,
         fullIdem, one_smul] at finitePart
       by_cases z ∈ stdLattice .. <;>
-        simp_all [e ▸ (adelicSum ..).3 _, ↓integrated_finHeisOp, finFrameVector,
+        simp_all [e ▸ (adelicSum ..).vac_equiv _, ↓integrated_finHeisOp, finFrameVector,
           ↓star_dot_finFrameVector, stdLattice.finVac, sq, ω_ϱ, mul_comm (cexp _),
           star_dot_self_eq_sum, realVac, show realVec a + finVec z =
             _ by simpa [realVec, finVec] using! e]⟩
@@ -738,12 +743,12 @@ lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw : ∃ c : ℂ, ∀ x, T x (V.
 `Space.Splitting.IsMixedLaw`, x finite adelic: T(t*⁻¹αx)ω(g)(Ψ⊗f) = Ψ_x ⊗ T(t*⁻¹αx′)ω(g)P^S f, with
 Ψ_x = `Space.Splitting.sliceDatum` and x′ the part of x off S ∪ SBar. -/
 lemma IsAdapted.omega_name_of_isMixedLaw (hS : S.IsConjDisjoint) (hΨ : IsSchwartzBruhat S Ψ) :
-  T (t.1⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.name S Ψ f)) = V₀.name S (D.sliceDatum S g t Ψ x)
-  (T (t.1⁻¹ᴴ *ᵥ finVec (idem S.conjClosureᶜ • x)) (V.ω g (V.projOn S f))) := by
+  T (t.val⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.name S Ψ f)) = V₀.name S (D.sliceDatum S g t Ψ x)
+  (T (t.val⁻¹ᴴ *ᵥ finVec (idem S.conjClosureᶜ • x)) (V.ω g (V.projOn S f))) := by
   obtain ⟨c, rfl : ∑ _ ∈ _, _ = _⟩ := exists_schrodingerComb_eq hS hΨ
   rw [show D.sliceDatum S g t _ x = ∑ y ∈ _, c y • D.sliceDatum S g t _ x by
     simpa [mul_left_comm (psi₀ E _), finFrameVector, add_comm (_ *ᵥ x), add_assoc] using fun _ ↦
-      integral_finsetSum _ fun y _ ↦ (IsSchwartzBruhat.comp ((t⁻¹.1 * D.kCoord * g.mat).map snd)
+      integral_finsetSum _ fun y _ ↦ (IsSchwartzBruhat.comp ((t⁻¹.val * D.kCoord * g.mat).map snd)
       (by simp [← coe_snd]) _).integrableOn (by fun_prop)]
   simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
       LinearEquiv.coe_toLinearMap,
@@ -883,7 +888,7 @@ lemma hasSum_theta_mixedTerm : HasSum (fun x ↦ V₀.θ (D.mixedTerm (toAdele �
 /-- If g is adapted to t in the splitting D, there is c ≠ 0 with (ω(g)vac)[x] = c·|e(t*x)|²·vac,
 the vacuum of V₀, for all x in 𝔸^p; here f[x] is the mixed model and e = `vacuumFn`. -/
 lemma IsAdapted.mixedTerm_omega_vacElem {g t} (h : D.IsAdapted g t) : ∃ c ≠ (0 : ℂ), ∀ x,
-  D.mixedTerm x (V.ω g V.vacElem) = (c * ‖vacuumFn (t.1ᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
+  D.mixedTerm x (V.ω g V.vacElem) = (c * ‖vacuumFn (t.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
   obtain ⟨coefficient, formula⟩ := h.exists_omega_vacElem_of_isMixedLaw D.isMixedLaw_mixedTerm
   refine ⟨coefficient, ?_, formula⟩
   intro zero

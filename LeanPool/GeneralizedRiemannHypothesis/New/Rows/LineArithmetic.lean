@@ -37,16 +37,16 @@ lemma Data.norm_mul_gProd_pow_mem_modulus {ϑ c} : ↑(ϑ.levelNorm * D.gProd ^ 
 
 private lemma detRows_mul_transpose (i : D.LineChoice)
     (u : U (stdSpace D.E D.FlatIndex).J) (v : U (stdSpace D.E D.CarrierIndex).J) :
-    Data.detRows j i (D.shortRows i * u.1.1ᵀ) = fun τ k ↦ Data.detRows j i (D.shortRows i) τ k *
+    Data.detRows j i (D.shortRows i * u.val.valᵀ) = fun τ k ↦ Data.detRows j i (D.shortRows i) τ k *
       (fromBlocks 1 0 0 ((U.blockSumOne
-        ((1 : U (stdSpace D.E (Fin (2 * D.m + (D.m - j)))).J), U.blockSumOne (u, v))).1.1.map
+        ((1 : U (stdSpace D.E (Fin (2 * D.m + (D.m - j)))).J), U.blockSumOne (u, v))).val.val.map
           (Φ τ)))ᵀ := by
   funext τ k
-  let A := u.1.1.map (Φ τ)
-  let B := v.1.1.map (Φ τ)
+  let A := u.val.val.map (Φ τ)
+  let B := v.val.val.map (Φ τ)
   have blocks :
       (fromBlocks (1 : Matrix (Fin (D.posRank j)) (Fin (D.posRank j)) ℂ) 0 0 ((U.blockSumOne
-        ((1 : U (stdSpace D.E (Fin (2 * D.m + (D.m - j)))).J), U.blockSumOne (u, v))).1.1.map
+        ((1 : U (stdSpace D.E (Fin (2 * D.m + (D.m - j)))).J), U.blockSumOne (u, v))).val.val.map
           (Φ τ)))ᵀ = fromBlocks 1 0 0 (fromBlocks 1 0 0 (fromBlocks Aᵀ 0 0 Bᵀ)) := by
     simp [A, B, U.sum, fromBlocks_transpose]
   rw [blocks]
@@ -80,7 +80,7 @@ private lemma detRows_mul_transpose (i : D.LineChoice)
       · simp only [M, e, dite_eq_right h, fromBlocks_apply₂₂, fromBlocks_apply₁₂,
         Matrix.one_apply, Sum.inr.injEq,
           reduceCtorEq, ↓reduceIte, Matrix.zero_apply]
-  · have mapped : ((D.shortRows i * u.1.1ᵀ).map (Φ τ)).submatrix (i.2 τ k) id =
+  · have mapped : ((D.shortRows i * u.val.valᵀ).map (Φ τ)).submatrix (i.2 τ k) id =
         ((D.shortRows i).map (Φ τ)).submatrix (i.2 τ k) id * Aᵀ := by
       rw [Matrix.map_mul]
       change (((D.shortRows i).map (Φ τ)) * Aᵀ).submatrix (i.2 τ k) id = _
@@ -92,7 +92,7 @@ private lemma detRows_mul_transpose (i : D.LineChoice)
     let N : Matrix (Fin (D.posRank j) ⊕ Data.LPlusIndex j)
         (Fin (D.posRank j) ⊕ Data.LPlusIndex j) ℂ :=
       fromBlocks 1 0 0 (fromBlocks 1 0 0 (fromBlocks Aᵀ 0 0 Bᵀ))
-    change full (((D.shortRows i * u.1.1ᵀ).map (Φ τ)).submatrix (i.2 τ k) id) = full _ * N
+    change full (((D.shortRows i * u.val.valᵀ).map (Φ τ)).submatrix (i.2 τ k) id) = full _ * N
     rw [mapped]
     dsimp only [full, N]
     iterate 3
@@ -165,7 +165,7 @@ lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, 
       <;> first
         | have rank := D.r_add
           have size := D.hundred_mul_m_le_k
-          have liftRank := j.2.2
+          have liftRank := j.property.2
           omega
         | intro x
           split <;> norm_num)).2]
@@ -204,7 +204,7 @@ lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, 
     (by simp)) ((K₁ _ (by simp)).1 _ hp (by simp) (hγ h) (by simp))) ?_ (.inr (norm_nonneg _))
   erw [← (?_ : (stdSpace ..).weightRep _ 0 _⁻¹ _ = star _), ← weylGauge_embFin,
     Representation.self_inv_apply, weylGauge_le_one_iff _ (hγ _)]
-  · use fun l ↦ @(K₂ _ _ _ (hQ i (D.shortRows i * (γ _).1.1ᵀ) l).1).1 p _ ⟨ι⟩ hp
+  · use fun l ↦ @(K₂ _ _ _ (hQ i (D.shortRows i * (γ _).val.valᵀ) l).1).1 p _ ⟨ι⟩ hp
       (sum_mem_integralAbove 1 1 (by simp) (sum_mem_integralAbove _ _ (hγ i.1.out) (hγ w))) (hγ h)
       ((hQ ..).2 _ fun τ x y ↦ let σ := ι.comp (Φ τ); by simpa [← Matrix.map_mul,
         shortRows, ← transpose_mul, mul_assoc, Function.comp_def] using!

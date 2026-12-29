@@ -31,26 +31,26 @@ lemma Parameters.coe_trace_eq_sum z : Algebra.trace P.K (P.E s) z = ∑ τ, Φ �
 lemma Parameters.herm_mem_quadInt {y} x (h : finiteImage id x ∈ Ô (P.E s)) (k :
     finiteImage id y ∈ Ô _) : ∑ τ, Φ τ x * conj (Φ τ y) ∈ quadInt P.d := by
   let d := P.relDifferentGen s
-  let D : P.E s := d.1
+  let D : P.E s := d.val
   let α := P.α s
-  have integralFactor : (α.1 * star α.1 * D : 𝔸f (P.E s)) ∈ Ô (P.E s) :=
+  have integralFactor : (α.val * star α.val * D : 𝔸f (P.E s)) ∈ Ô (P.E s) :=
     mem_Ô.2 fun w ↦ (v_alpha_mul_relDifferentGen w).le
   have factor : algebraMap (P.E s) (𝔸f (P.E s)) (x * star y * D) =
-      α.1 * star α.1 * D * (finiteImage id x * star (finiteImage id y)) := by
-    have inverse : α.1 * α⁻¹.1 * (star α.1 * star α⁻¹.1) = 1 := by simp [← star_mul']
-    have finite (z : P.E s) : finiteImage id z = α⁻¹.1 * algebraMap (P.E s) (𝔸f (P.E s)) z := rfl
+      α.val * star α.val * D * (finiteImage id x * star (finiteImage id y)) := by
+    have inverse : α.val * α⁻¹.val * (star α.val * star α⁻¹.val) = 1 := by simp [← star_mul']
+    have finite (z : P.E s) : finiteImage id z = α⁻¹.val * algebraMap (P.E s) (𝔸f (P.E s)) z := rfl
     have conjugation : star (algebraMap (P.E s) (𝔸f (P.E s)) y) =
         algebraMap (P.E s) (𝔸f (P.E s)) (star y) := by simp
     simp only [finite, map_mul, star_mul', conjugation]
     calc
       _ = (algebraMap (P.E s) (𝔸f (P.E s)) x *
           algebraMap (P.E s) (𝔸f (P.E s)) (star y) * algebraMap (P.E s) (𝔸f (P.E s)) D) *
-            (α.1 * α⁻¹.1 * (star α.1 * star α⁻¹.1)) := by rw [inverse, mul_one]
+            (α.val * α⁻¹.val * (star α.val * star α⁻¹.val)) := by rw [inverse, mul_one]
       _ = _ := by ac_rfl
-  have integral : IsIntegral ℤ (x * star y * d.1) := by
+  have integral : IsIntegral ℤ (x * star y * d.val) := by
     refine algebraMap_mem_Ô.1 ?_
     exact factor.symm ▸ mul_mem integralFactor (mul_mem h (star_mem_Ô k))
-  have nonzero : d.1 ≠ 0 := P.relDifferentGen_ne_zero s
+  have nonzero : d.val ≠ 0 := P.relDifferentGen_ne_zero s
   have nonzeroIdeal : d ≠ 0 := fun e ↦ nonzero (congrArg Subtype.val e)
   have inverseDifferent : x * star y ∈ ((Ideal.span {d} : Ideal (𝓞 (P.E s))) :
       FractionalIdeal (nonZeroDivisors (𝓞 (P.E s))) (P.E s))⁻¹ := by
@@ -69,15 +69,16 @@ omit [PadicPlace p] in
 /-- For φ : E → ℂ_p, the component of the idele α at the place induced by φ, read through φ, is
 1/φ(P′(ζ)) (P the N₁-th cyclotomic polynomial) if that place divides (1 + √−d)/2, and 1
 otherwise. -/
-@[local simp] lemma Parameters.adeleExtension_alpha (φ : _ →+* ℂ_[p]) : adeleExtension φ (P.α s).1 =
-  ite (P.c₀InE s ∈ (placeOfEmb φ).1)
+@[local simp] lemma Parameters.adeleExtension_alpha (φ : _ →+* ℂ_[p]) : adeleExtension φ (P.α s).val
+    =
+  ite (P.c₀InE s ∈ (placeOfEmb φ).asIdeal)
   (φ (P.relDifferentGen s))⁻¹ 1 := by split <;> simp [α] <;> simp [adeleExtension, *]
 
 /-- For every ring map ι : ℂ → ℂ_p and every place τ, |ι(s₁)|, s₁ = `Parameters.periodFactor`,
 is the inverse of the absolute
 value of the component of the idele α along the embedding x ↦ ι(τ(xBar)) of E into ℂ_p. -/
 lemma Parameters.norm_iota_periodFactor τ : ‖ιₚ (P.periodFactor s)‖ = ‖adeleExtension
-  (weightEmbedding ιₚ τ) (P.α s).1‖⁻¹ := by
+  (weightEmbedding ιₚ τ) (P.α s).val‖⁻¹ := by
   have A u := (isEquiv_placeOfEmb (weightEmbedding ιₚ 1)).eq_iff.2
     (@valuation_map_relDifferentGen P s (galOfPlaceInt u) (MulAction.injective _) _)
   rw [← pow_left_inj₀ _ _ (ne (Fintype.card (P.Φ s))), ← norm_pow, ← map_pow] <;> simp_all
@@ -100,8 +101,8 @@ lemma Parameters.norm_iota_periodFactor_eq_one (h : ¬p ∣ P.N₁ s) : ‖ιₚ
 /-- The powers ζ^i, 0 ≤ i < N₁, of the primitive N₁-th root of unity ζ in E, each taken k times,
 form a tight frame of length kN₁ in the sense of `IsTightFrame`. -/
 lemma Parameters.isTightFrame_zeta_pow k :
-  IsTightFrame (fun i : Fin (N₁ P s) ↦ P.ζ s ^ i.1) (fun _ ↦ k) (k * P.N₁ s) :=
-  ⟨fun _ ↦ mul_mem inv_α_mem (algebraMap_mem_Ô.2 ((zetaInt ..).2.pow _)), fun σ τ ↦ by
+  IsTightFrame (fun i : Fin (N₁ P s) ↦ P.ζ s ^ i.val) (fun _ ↦ k) (k * P.N₁ s) :=
+  ⟨fun _ ↦ mul_mem inv_α_mem (algebraMap_mem_Ô.2 ((zetaInt ..).property.pow _)), fun σ τ ↦ by
   split
   · simp [*, starRingEnd_apply, ← map_star_complex, -inv_pow, ← mul_pow, ↓← mul_sum,
       isPrimitiveRoot_zeta.ne_zero out]
@@ -109,8 +110,8 @@ lemma Parameters.isTightFrame_zeta_pow k :
       map_inv₀, ← mul_pow, ← sum_range, mul_eq_zero, Nat.cast_eq_zero]
     erw [geom_sum_eq fun h ↦ ‹¬_›
       (Function.LeftInverse.injective mk_Φ congr($((isPrimitiveRoot_zeta.powerBasis P.K).algHom_ext
-      (eq_of_mul_inv_eq_one h)).1))]
-    simp [mul_pow, ← map_pow, isPrimitiveRoot_zeta.1]⟩
+      (eq_of_mul_inv_eq_one h)).toRingHom))]
+    simp [mul_pow, ← map_pow, isPrimitiveRoot_zeta.pow_eq_one]⟩
 
 /-- Let ζ be a primitive N-th root of unity in a domain R of characteristic 0, l a prime factor
 of N = lr. Some M ≤ N, divisible by every prime factor of N but l, and some V dividing M in
@@ -118,10 +119,11 @@ R have Φ_N′(ζ)(ζ^r − 1)M = NV. -/
 lemma Parameters.exists_cyclotomic_different_factor {R N} [CommRing R] [IsDomain R] [CharZero R] {ζ}
   (hζ : IsPrimitiveRoot ζ N) (l : N.primeFactors) : ∃ r, ∃ M ≤ N, N = l * r ∧ (∀ p ∈ N.primeFactors,
   p ∣ M ↔ p ≠ l) ∧ ∃ V, V ∣ ↑M ∧ (cyclotomic N R).derivative.eval ζ * (ζ ^ r - 1) * M = N * V := by
-  have ⟨hl, ⟨r, e⟩, hN⟩ := N.mem_primeFactors.1 l.2
+  have ⟨hl, ⟨r, e⟩, hN⟩ := N.mem_primeFactors.1 l.property
   obtain ⟨⟨q, hq⟩, a, M, hM, rfl⟩ := @X_pow_sub_one_mul_cyclotomic_dvd_X_pow_sub_one_of_dvd R _ r N
     (by simp_all [hl.one_lt, pos_iff_ne_zero]), r.exists_eq_pow_mul_and_not_dvd (by lia) _ hl.ne_one
-  have := by simpa [← expand_mul, expand_pow_cyclotomic hl, ← e, M.mul_comm, mul_assoc, hζ.1,
+  have := by simpa [← expand_mul, expand_pow_cyclotomic hl, ← e, M.mul_comm, mul_assoc,
+      hζ.pow_eq_one,
     derivative_expand, (hζ.isRoot_cyclotomic hN.bot_lt).eq_zero, pow_sub_one_mul hN,
     derivative_X_pow, -Nat.cast_mul] using congr(((expand R (l ^ a)
     $(cyclotomic_expand_eq_cyclotomic_mul hl hM R)).derivative.eval ζ, (derivative $hq).eval ζ * ζ))
@@ -169,7 +171,7 @@ lemma Parameters.exists_isTightFrame {m R} (hR : (P.d * P.N₁ s) ^ 6 * (R + 1) 
     rw [Fintype.sum_sigma, sum_congr rfl fun l ↦ ?_, ← ite_sum_zero (σ = τ), ← Nat.cast_sum, ← E]
     · split <;> norm_cast
       lia
-    have := Fact.mk (N.prime_of_mem_primeFactors l.2)
+    have := Fact.mk (N.prime_of_mem_primeFactors l.property)
     have C := (hζ.pow h0.bot_lt (hr l ▸ mul_comm ..)).geom_sum_eq_zero Fact.out
     have := congr((Φ τ $hcoordinateEquivalence, ($he : ℂ), Φ τ $(P.star_c₀InE s),
       $(hr l ▸ hG.2 σ τ), Φ σ $C, conj (Φ τ $C)))
@@ -195,9 +197,11 @@ lemma Parameters.exists_isTightFrame {m R} (hR : (P.d * P.N₁ s) ^ 6 * (R + 1) 
     sub_dvd_pow_sub_pow (P.c₀InE s) (n * -z) N
   have I y : ↑N ∣ y * t * (M l * (a l - 1)) → v.valuation _ (y * u ⟨l, j, k, i⟩) ≤ 1
     | ⟨c,
-      _⟩ => by convert v.valuation_le_one (P.zetaInt s ^ j.1 * (y * 0 ^ k.1 * a l ^ i.1 + c * g))
+      _⟩ => by convert v.valuation_le_one (P.zetaInt s ^ j.val * (y * 0 ^ k.val * a l ^ i.val + c *
+      g))
                simpa [field, -coe_zetaInt] using mod_cast by grobner
-  by_cases g : P.c₀InE s ∈ v.1 <;> [convert I (relDifferentGen ..) ⟨t * V l, by grind⟩; convert I
+  by_cases g : P.c₀InE s ∈ v.asIdeal <;> [convert I (relDifferentGen ..) ⟨t * V l, by
+      grind⟩; convert I
     (P.c₀InE s ^ N) (.mul_right ⟨n * e * w + f * (-z) ^ N * t, by grind [mul_pow, congr((t + $he,
     t + $hf))]⟩ _)] <;> simp [finiteImage, WeilData.α, α, g, v.valuation_eq_one_iff_notMem.2]
 

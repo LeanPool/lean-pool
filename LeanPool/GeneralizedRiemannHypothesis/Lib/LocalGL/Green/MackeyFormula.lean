@@ -57,10 +57,10 @@ def simClassOf : SimClass k := .mk _ ⟨_, (finBasis ..).equivFun.conj g⟩
 abbrev StableSubspace := {W : Submodule k V // ∀ x ∈ W, g x ∈ W}
 
 /-- The endomorphism of a g-stable subspace W obtained by restricting g. -/
-def StableSubspace.endOnSub {g : End k V} (W : StableSubspace g) : End k W := g.restrict W.2
+def StableSubspace.endOnSub {g : End k V} (W : StableSubspace g) : End k W := g.restrict W.property
 
 /-- The endomorphism of the quotient of V by a g-stable subspace W induced by g. -/
-def StableSubspace.endOnQuot {g : End k V} (W : StableSubspace g) := W.1.mapQ _ g W.2
+def StableSubspace.endOnQuot {g : End k V} (W : StableSubspace g) := W.val.mapQ _ g W.property
 
 /-- The function sending the class of an endomorphism of k^n to the dimension n. -/
 abbrev SimClass.dim := c.out.1
@@ -85,7 +85,7 @@ instance : One (Hall k) := ⟨.rankPart 0 .constOne⟩
 
 /-- For a complex function F on similarity classes and an invertible matrix g in GL_n(k), the
 value of F at the class of the endomorphism g. -/
-def Hall.evalGL (F : Hall k) {n} [Fintype n] (g : GL n k) := F (simClassOf g.1.toLin')
+def Hall.evalGL (F : Hall k) {n} [Fintype n] (g : GL n k) := F (simClassOf g.val.toLin')
 
 variable {k V V' : Type*} [Field k] [AddCommGroup V] [Module k V] [Module.Finite k V] [AddCommGroup
   V'] [Module k V'] [Module.Finite k V'] {g : Module.End k V} {g' : End k V'} (e : V
@@ -116,7 +116,7 @@ lemma exists_equiv_simClassOf_out : ∃ e : _ ≃ₗ[k] V, ∀ x, e ((simClassOf
 
 lemma Hall.mul_apply_eq_zero_of_dim_lt {m n} (F : ∀ c, c.dim < m → f c = 0) (H : ∀ c, c.dim < n →
   h c = 0) c (e : c.dim < m + n) : (f * h) c = 0 := finsum_eq_zero_of_forall_eq_zero fun W ↦ by
-    grind [W.1.finrank_quotient_add_finrank, simClassOf_out c, dim_simClassOf]
+    grind [W.val.finrank_quotient_add_finrank, simClassOf_out c, dim_simClassOf]
 
 @[simp] lemma Hall.add_apply : (f + h) c = f c + h c := rfl
 
@@ -157,7 +157,8 @@ variable {f h : Hall k} (n) (F : Hall k) (H : Hall k)
 
 variable [Finite k]
 
-lemma StableSubspace.sum_comap (F : _ → ℂ) : ∑ W with p.ker ≤ W.1, F W = ∑ W with W.1 ≤ p.range, F
+lemma StableSubspace.sum_comap (F : _ → ℂ) : ∑ W with p.ker ≤ W.val, F W = ∑ W with W.val ≤ p.range,
+    F
     (comap p hp W) := by apply Finset.sum_nbij' (⟨.map p ·, by aesop⟩) (comap p _) <;>
   simp_all [comap, comap_map_eq, map_comap_eq, map_le_range]
 
@@ -195,9 +196,9 @@ lemma simClassOf_eq_dualMap : simClassOf g = simClassOf g.dualMap := let ⟨_, _
 lemma Hall.mul_assoc (F₁ F₂ F₃ : Hall k) : F₁ * F₂ * F₃ = F₁ * (F₂ * F₃) := by
   ext _ g
   have below (W : StableSubspace g) :=
-    StableSubspace.sum_comap (g := W.endOnSub) W.1.subtype (congrFun rfl)
+    StableSubspace.sum_comap (g := W.endOnSub) W.val.subtype (congrFun rfl)
   have above (W : StableSubspace g) :=
-    StableSubspace.sum_comap (g := g) (g' := W.endOnQuot) W.1.mkQ (fun _ ↦ rfl)
+    StableSubspace.sum_comap (g := g) (g' := W.endOnQuot) W.val.mkQ (fun _ ↦ rfl)
   simp_all only [ker_subtype, bot_le, Finset.filter_true, range_subtype, Subtype.coe_le_coe,
     Finset.sum_filter, Subtype.forall, ker_mkQ, range_mkQ, le_top, mul_simClassOf,
     ↓finsum_eq_sum_of_fintype, Subtype.coe_eta, simClassOf_endOnSub_comap, Finset.sum_mul,
@@ -321,7 +322,7 @@ def Hall.IsCuspidal (F : Hall k) := ∀ a b, a.dim ≠ 0 → b.dim ≠ 0 → F.b
 /-- For n and complex functions F, H on similarity classes, the average over GL_n(k) of the
 conjugate of F times H. -/
 def Hall.rankInner :=
-  @finMean (End k (Fin n → k))ˣ fun g ↦ conj (F (simClassOf g.1)) * H (simClassOf g.1)
+  @finMean (End k (Fin n → k))ˣ fun g ↦ conj (F (simClassOf g.val)) * H (simClassOf g.val)
 
 /-- The function sending a class a to the mean over b in GL_n(k) of conj F(b) times the block
 average `Hall.blockAverage` of H at (a, b). -/
@@ -362,10 +363,11 @@ private lemma sum_blockAverage_mul_blockAverage_eq (F H : Hall k)
         (F.blockAverage (simClassOf A.endOnSub) * H.blockAverage (simClassOf A.endOnQuot))
           (simClassOf b) =
       ∑ P : StableSubspace a × StableSubspace b,
-        (∑ z : (P.2.1 →ₗ[k] P.1.1) × (W ⧸ P.2.1 →ₗ[k] V ⧸ P.1.1),
+        (∑ z : (P.2.val →ₗ[k] P.1.val) × (W ⧸ P.2.val →ₗ[k] V ⧸ P.1.val),
           F (simClassOf (blockTriangularEnd P.1.endOnSub P.2.endOnSub z.1)) *
             H (simClassOf (blockTriangularEnd P.1.endOnQuot P.2.endOnQuot z.2))) /
-          ((Fintype.card (P.2.1 →ₗ[k] P.1.1) * Fintype.card (W ⧸ P.2.1 →ₗ[k] V ⧸ P.1.1) : ℕ) :
+          ((Fintype.card (P.2.val →ₗ[k] P.1.val) *
+              Fintype.card (W ⧸ P.2.val →ₗ[k] V ⧸ P.1.val) : ℕ) :
             ℂ) := by
   -- Expand the Hall product and the two block averages, and multiply the two means.
   simp only [Hall.mul_simClassOf, ↓Hall.blockAverage_simClassOf, finMean_eq,
@@ -376,10 +378,11 @@ private lemma sum_blockAverage_mul_blockAverage_eq (F H : Hall k)
 lemma Hall.blockAverage_mul (H : Hall k) (a : End k V) (b : End k W) :
   (F * H).blockAverage (simClassOf a) (simClassOf b) = ∑ A : StableSubspace a, (F.blockAverage
   (simClassOf A.endOnSub) * H.blockAverage (simClassOf A.endOnQuot)) (simClassOf b) := by
-  let S (P : StableSubspace a × StableSubspace b) := P.2.1.compatibleMaps P.1.1
+  let S (P : StableSubspace a × StableSubspace b) := P.2.val.compatibleMaps P.1.val
   let φ : (Σ P, S P × _ ⧸ S P) → Σ x, StableSubspace (blockTriangularEnd a b x)
     | ⟨⟨A, B⟩, y, s⟩ =>
-      ⟨a ∘ₗ s.out - s.out ∘ₗ b + y, StableSubspace.comap (LinearEquiv.skewProd 1 1 s.out).1
+      ⟨a ∘ₗ s.out - s.out ∘ₗ b + y,
+          StableSubspace.comap (LinearEquiv.skewProd 1 1 s.out).toLinearMap
         (g' := blockTriangularEnd a b y) (by simp; grind) ⟨.prod B A, by aesop⟩⟩
   have bijective : φ.Bijective := by
     constructor
@@ -402,8 +405,8 @@ lemma Hall.blockAverage_mul (H : Hall k) (a : End k V) (b : End k W) :
       let s := (S ⟨StableSubspace.comap (inr ..) (by simp) ⟨U, u⟩,
         U.map (LinearMap.fst ..), by aesop⟩).mkQ (-LinearMap.snd .. ∘ₗ U.subtype ∘ₗ t)
       have e : (φ ⟨_, 0, s⟩).2 = U := SetLike.ext fun z ↦ (and_congr_right fun h ↦ by
-        simpa [Prod.sub_def, (congr($R ⟨_, h⟩) : (t z.1).1.1 = _)] using! U.sub_mem_iff_left
-          (x := z) (add_mem (t z.1).2 (QuotientAddGroup.eq.1 s.out_eq h))).trans (by tauto)
+        simpa [Prod.sub_def, (congr($R ⟨_, h⟩) : (t z.1).val.1 = _)] using! U.sub_mem_iff_left
+          (x := z) (add_mem (t z.1).property (QuotientAddGroup.eq.1 s.out_eq h))).trans (by tauto)
       exact ⟨⟨_, ⟨_, fun w h ↦ by simpa [sub_add, ← sub_eq_add_neg] using (e.ge (u (w, -_)
         (e.le ⟨h, by simp⟩))).2⟩, s⟩, Sigma.subtype_ext (add_sub_cancel ..) ‹_›⟩
   have expanded : (F * H).blockAverage (simClassOf a) (simClassOf b) =
@@ -451,13 +454,14 @@ lemma Hall.blockAverage_of_dim_eq_zero {o} (h : o.dim = 0) a : F.blockAverage o 
 omit [Finite k] in
 lemma Hall.charpoly_endOnSub_mul_endOnQuot (U : StableSubspace a) :
   U.endOnSub.charpoly * U.endOnQuot.charpoly = a.charpoly := by
-  let subBasis := Free.chooseBasis k U.1
-  let quotientBasis := Free.chooseBasis k (V ⧸ U.1)
+  let subBasis := Free.chooseBasis k U.val
+  let quotientBasis := Free.chooseBasis k (V ⧸ U.val)
   let M := toMatrix (subBasis.sumQuot quotientBasis) (subBasis.sumQuot quotientBasis) a
   have blocks : M = .fromBlocks (toMatrix subBasis subBasis U.endOnSub) M.toBlocks₁₂ 0
       (toMatrix quotientBasis quotientBasis U.endOnQuot) := by
     ext (i | i) (j | j) <;>
-      simp [M, U.2, StableSubspace.endOnSub, LinearMap.restrict_apply, (Quotient.mk_eq_zero _).2,
+      simp [M, U.property, StableSubspace.endOnSub, LinearMap.restrict_apply,
+          (Quotient.mk_eq_zero _).2,
         Matrix.toBlocks₁₂, StableSubspace.endOnQuot, ← Basis.sumQuot_inr subBasis quotientBasis,
         -Basis.sumQuot_inr, LinearMap.toMatrix_apply]
   have charpoly : a.charpoly = M.charpoly := (a.charpoly_toMatrix _).symm

@@ -36,9 +36,10 @@ open NumberField Complex MeasureTheory Valued Function IsDedekindDomain
 variable {K} [Field K] [NumberField K] {ψ : (𝔸f K)ˣ →* ℂˣ}
 
 lemma CharUnramifiedAt.apply_locIdele_eq_zpow {w} (h : CharUnramifiedAt ψ w) x : ψ (locIdele w x) =
-  ψ (locIdele w (uniformizer w)) ^ (-(v x.1).log)
+  ψ (locIdele w (uniformizer w)) ^ (-(v x.val).log)
   := by
-  simpa [← div_eq_one] using h (x * _ ^ (v x.1).log) (by simp [-WithZero.inv_exp, WithZero.exp_neg])
+  simpa [← div_eq_one] using h (x * _ ^ (v x.val).log) (by
+      simp [-WithZero.inv_exp, WithZero.exp_neg])
 
 namespace IsHeckeOfType
 
@@ -48,10 +49,11 @@ attribute [-simp] Function.extend_apply' map_smul pow_eq_one_iff map_sub Prod.al
 attribute [local fun_prop] Continuous.rpow_const
 
 /-- A Hecke character ψ of type n on the finite ideles of K is unitary: |ψ(x)| = 1 for every x. -/
-lemma norm_eq_one x : ‖(ψ x).1‖ = 1 := by
+lemma norm_eq_one x : ‖(ψ x).val‖ = 1 := by
   let U := (normHom.toMonoidHom.comp (Units.coeHom ℂ)).ker.comap ψ
   simpa [U, pow_eq_one_iff_of_nonneg, (finiteIndex_idele_subgroup_of_isOpen U (ψ.ker.isOpen_mono
-    (by aesop_cat) h.1) fun x _ ↦ by simpa using congr(‖$(h.2 x)‖)).1] using U.pow_index_mem x
+    (by aesop_cat) h.1) fun x _ ↦ by
+    simpa using congr(‖$(h.2 x)‖)).index_ne_zero] using U.pow_index_mem x
 
 lemma norm_heckeCoeff_le v : ‖heckeCoeff ψ S v‖ ≤ 1 :=
   h.norm_eq_one _ ▸ norm_indicator_le_norm_self ..
@@ -72,16 +74,16 @@ open Real HeightOneSpectrum UniqueFactorizationMonoid FractionalIdeal Set in
 S-components of integral ideles, with fψ = 1_V on Ô^×, V ∋ 1 open. Then κ = μ(Ô^× ∩ V) ≠ 0
 and ∫ fψ|·|^s dμ converges to κ L^S(s, ψ) for real s > 1. -/
 lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOpen V) (h₂ : 1 ∈ V)
-  (h₀ : ∀ x, f x ≠ 0 → (∀ w ∉ S, v (x.1 w) ≤ 1) ∧ ∀ w ∈ S, v (x.1 w) = 1) (h₁ :
+  (h₀ : ∀ x, f x ≠ 0 → (∀ w ∉ S, v (x.val w) ≤ 1) ∧ ∀ w ∈ S, v (x.val w) = 1) (h₁ :
   ∀ u ∈ idelesUnitOff ∅, f u * ψ u = if u ∈ V then 1 else 0) (h₃ : ∀ x y, ↑x ∈ Ô K → ↑y ∈ Ô K →
-  (∀ w ∈ S, y.1 w = x.1 w) → f y = f x) : μ.real (SetLike.coe (idelesUnitOff ∅) ∩ V) ≠ 0 ∧
+  (∀ w ∈ S, y.val w = x.val w) → f y = f x) : μ.real (SetLike.coe (idelesUnitOff ∅) ∩ V) ≠ 0 ∧
   ∀ s > 1, let Z x := f x * ψ x * (finIdeleAbs x ^ s : ℝ)
   Integrable Z μ ∧ ∫ x, Z x ∂μ =
     eulerProd (heckeCoeff ψ S) s * μ.real (SetLike.coe (idelesUnitOff ∅) ∩ V) := by
   let χ : _ →* ℂ := ⟨⟨fun I ↦ ite (I = 0) 0 ((normalizedFactors I).map (asIdeal.extend (heckeCoeff ψ
     S) 0)).prod, by simp [↓normalizedFactors_one]⟩, by simp +contextual [ite_eq_iff', or_imp]⟩
-  have e v : χ v.1 = heckeCoeff ψ S v := by
-    simp [χ, v.3, asIdeal_injective, normalizedFactors_irreducible, irreducible]
+  have e v : χ v.asIdeal = heckeCoeff ψ S v := by
+    simp [χ, v.ne_bot, asIdeal_injective, normalizedFactors_irreducible, irreducible]
   obtain ⟨U, _, _, _, d, _, _, hl, -⟩ := (isOpen_idelesUnitOff ∅).inter hV, h.norm_heckeCoeff_le
     (S := S), isCompact_idelesUnitOff_empty.measure_ne_top (μ := μ), Countable.of_preimage_singleton
     (Ring.HasFiniteQuotients.finite_absNorm_eq (S := 𝓞 K) · |>.countable),
@@ -117,7 +119,7 @@ lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOp
         not_false_eq_true, indicator_of_notMem, zero_mul, mul_zero, *]
     · simp only [Units.val_mul, coe_mk0, coeIdeal_mul, mul_eq_mul_left_iff, coeIdeal_eq_zero,
         v.3, or_self, ↓reduceIte, heckeCoeff, mem_compl_iff, not_false_eq_true, indicator_of_mem,
-        mul_zero, *] : ∀ I, ∃ t, ‖χ I‖ ≤ 1 ∧ ∀ x, ite ((d x).1 = I) (Z x) 0 =
+        mul_zero, *] : ∀ I, ∃ t, ‖χ I‖ ≤ 1 ∧ ∀ x, ite ((d x).val = I) (Z x) 0 =
     χ I * I.absNorm ^ (-s : ℂ) * indicator (@idelesUnitOff K _ _ ∅ ∩ V) 1 (t * x))
   have E := funext e ▸ hasSum_eulerProd χ hχ hs
   refine (⟨.of_integral_ne_zero (by simp [eulerProd_eq_exp, *]), ·⟩)
@@ -149,16 +151,19 @@ lemma exists_analyticAt_one_eulerProd (h0 : ψ ≠ 1) :
   obtain ⟨⟨M, hM, H⟩, S, rfl⟩ := mem_nhds_zero_finAdele_iff.1
     ((isOpen_Ô.sdiff ((isCompact_idelesUnitOff_empty.diff h.1).image_auto
     val).isClosed).add_right (t := {-1}).mem_nhds (by simp)), hS.exists_finset_coe
-  let X := (coeHom ℂ).comp (.coprod (∏ w, (.id _ / map (ofRealHom.1.comp normHom.toMonoidHom)).comp
-    (map (p w).1.1.1) ^ n w) ψ); let d := (@isUnit_natCast_finAdele K _ _ _ hM).unit⁻¹
-  choose T hT using @Set.Finite.exists_finset _ {w | ¬v (d.1 w) ≤ 1} d.1.2
+  let X := (coeHom ℂ).comp (.coprod (∏ w,
+      (.id _ / map (ofRealHom.toMonoidHom.comp normHom.toMonoidHom)).comp
+    (map (p w).toAlgHom.toRingHom.toMonoidHom) ^ n w) ψ); let d :=
+    (@isUnit_natCast_finAdele K _ _ _ hM).unit⁻¹
+  choose T hT using @Set.Finite.exists_finset _ {w | ¬v (d.val w) ≤ 1} d.val.property
   replace H y e := by simpa [d, ← mul_assoc, val_inj] using H (d * (val y - 1)) e
-  choose hκ hI J using h.tate_integral T (adelicTent 1 d ⟨1, ·⟩) {y | d * (y.1 - 1) ∈ Ô K}
+  choose hκ hI J using h.tate_integral T (adelicTent 1 d ⟨1, ·⟩) {y | d * (y.val - 1) ∈ Ô K}
     .haar isOpen_Ô.preimage_of_continuous
     (by simp) (by simp_all [↓ite_eq_right_iff, le_antisymm_iff, mem_Ô]; grind
     [map_sub_eq_of_lt_right]) (by aesop) (by simp [mem_Ô]; grind [mul_le_one, map_sub_le])
   have ⟨c, c1, hc⟩ : ∃ c, ideleModule c = 1 ∧ X c ≠ 1 := (exists_ne h0).imp' (fun a ↦
-    (map (algebraMap ..).1 (mk0 _ (rpow_pos_of_pos (ideleModule_pos (1, a⁻¹)) (finrank ℚ K)⁻¹).ne'),
+    (map (algebraMap ..).toMonoidHom (mk0 _ (rpow_pos_of_pos (ideleModule_pos (1,
+        a⁻¹)) (finrank ℚ K)⁻¹).ne'),
     a)) (by simp [X, ideleModule, finIdeleAbs,
     ↓mixedEmbedding.finrank, rpow_inv_natCast_pow, finrank_pos.ne', rpow_nonneg, abs_of_nonneg])
   let A ρ (s : ℝ) a := X a * adelicTent ρ d (a.map val val) * ↑(ideleModule a ^ s)
@@ -173,7 +178,7 @@ lemma exists_analyticAt_one_eulerProd (h0 : ψ ≠ 1) :
       adelicTent, Prod.map_snd, Prod.map_fst, map_one, val_one, mul_one, sub_self,
       mul_zero, zero_mem, ↓reduceIte, A, X]
     fun_prop (disch := simp [IsUnit.ne_zero, ↓IsUnit.map, ne_of_gt])
-  choose r hr Hr using (Metric.nhds_basis_closedBall.1 _).1 (isOpenMap_val.image_mem_nhds
+  choose r hr Hr using (Metric.nhds_basis_closedBall.mem_iff' _).1 (isOpenMap_val.image_mem_nhds
     ((Ac 1 0).tendsto 1 ((isOpen_re_gt 0).mem_nhds (by simp [A, X]))))
   have hA {b s} := (Ac (r / 3 ^ b) s).integrable_of_hasCompactSupport (μ := .haar) (.intro
     (isOpenEmbedding_val.isCompact_preimage' (isCompact_closedBall ..) (Hr.trans (by simp)))

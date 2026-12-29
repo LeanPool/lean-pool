@@ -26,14 +26,15 @@ variable {P : Parameters} {D : Data P}
 /-- Pairs are finitely many. -/
 instance Data.finite_pair : Finite (@Pair P D) := .of_injective (β := Set.Iic (fun _ ↦ ⌊_⌋₊) ×
   Set.Icc 1 _ × AutChar.tameChars D.finite_isChosen.toFinset) (fun p ↦
-  ⟨⟨_, id (Nat.le_floor <| p.9 ·)⟩, ⟨_, p.7⟩, (_, _),
+  ⟨⟨_, id (Nat.le_floor <| p.9 ·)⟩, ⟨_, p.z_mem⟩, (_, _),
   id ⟨by simpa [Set.apply_rangeSplitting Pair.c] using p.hasWeight.mul (Set.rangeSplitting
   Pair.c ⟨_, p, rfl⟩).hasWeight.inv, by simp_all [Pair.ψ_eq_one]⟩⟩) (by rintro ⟨⟩ ⟨⟩; aesop)
 
 /-- For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q
 and tame part ψⁿ. -/
 noncomputable def Data.TameChar.pow ϑ n :=
-  @mk P D (toAutChar ϑ ^ n) _ (ϑ.ψ ^ n) (mod_cast ϑ.hasWeight.zpow n) (by simp_all [ϑ.5]) ϑ.6 ϑ.7
+  @mk P D (toAutChar ϑ ^ n) _ (ϑ.ψ ^ n) (mod_cast ϑ.hasWeight.zpow n) (by
+      simp_all [ϑ.ψ_eq_one]) ϑ.star_notMem ϑ.coprime
 
 /-- An m-fold twist: a twist ϑ whose tame part has ψ_wⁿ non-trivial for all w in Q and 1 ≤ n ≤
 m. -/
@@ -50,14 +51,14 @@ instance Data.instCoeTwsTwist (D : Data P) : Coe D.MFoldTwist D.Twist := ⟨MFol
 
 /-- For an m-fold twist ϑ and 1 ≤ n ≤ m, the power ϑⁿ as a twist. -/
 noncomputable def Data.MFoldTwist.powTwist ϑ (n : LiftIndex D) :=
-  Twist.mk (ϑ.pow n) (@pow_ne_one P D ϑ n n.2)
+  Twist.mk (ϑ.pow n) (@pow_ne_one P D ϑ n n.property)
 
-lemma Data.twist_one_spec : ((1 : D.Twist).toAutChar = 1 ∧ (1 : D.MFoldTwist).1 = 1) ∧
+lemma Data.twist_one_spec : ((1 : D.Twist).toAutChar = 1 ∧ (1 : D.MFoldTwist).toTwist = 1) ∧
   (1 : D.Twist).Q = ∅ := by tauto
 
 /-- The ratio |L(z, (νϑ^s)⁻¹)| / |L(z, ν⁻¹)|, Euler factors removed at the chosen places above g in
 both, and at Q in the numerator. -/
 noncomputable def Data.Pair.ratio (p : D.Pair) (ϑ : D.TameChar) (s : ℤˣ := 1) := (‖(p.ν *
-  ϑ.toAutChar ^ s.1)⁻¹.L ({w | D.IsChosen w} ∪ ϑ.Q) p.z‖ / ‖p.ν⁻¹.L {w | D.IsChosen w} p.z‖ : ℂ)
+  ϑ.toAutChar ^ s.val)⁻¹.L ({w | D.IsChosen w} ∪ ϑ.Q) p.z‖ / ‖p.ν⁻¹.L {w | D.IsChosen w} p.z‖ : ℂ)
 
 end GRH

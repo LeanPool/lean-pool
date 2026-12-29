@@ -101,7 +101,7 @@ nonzero prime other than w contain p and β − b, β − b is coprime to βBar 
 βBar − b). -/
 def PEL.IsGoodAt w := (↑D.r ∉ w ∧ ↑(Nat.card D.T) ∉ w) ∧ ∃ p b, Nat.Prime p ∧ ↑p ∈ w ∧
   D.β - (b : ℤ) ∈ w ∧ IsCoprime (D.β - b) (Star.star D.β - b) ∧ Ideal.span {D.𝔑} ⊔ w * .span
-  {↑p, Star.star D.β - b} = ⊤ ∧ ∃ v : FinPlace E, v ≠ w ∧ ↑p ∈ v.1 ∧ D.β - b ∈ v.1
+  {↑p, Star.star D.β - b} = ⊤ ∧ ∃ v : FinPlace E, v ≠ w ∧ ↑p ∈ v.asIdeal ∧ D.β - b ∈ v.asIdeal
 
 /-- The class c in Pic A satisfies the parallelogram law `Pic.ParallelogramLaw` and, for all
 T-points x, y of A, ⟨βx, y⟩ = ⟨x, (1 − β)y⟩ and y^*c = ⟨βy, y⟩ + 0^*c, with the pairing
@@ -112,26 +112,28 @@ def PEL.HasClassLaws [ModuleObj (𝓞 E) A] (c : Pic _) := c.ParallelogramLaw �
 
 /-- For an O-compatible base change p : A' → A and an S'-scheme T, the O-linear bijection x ↦
 p∘x from T-points of A' over S' to T-points of A over S. -/
-@[simps! -isSimp apply] noncomputable def IsGroupBaseChange.pointEquiv {T} := LinearEquiv.mk (@h.2
-  T).mk' (homMk <| h.1.lift _ _ ·.w) (by have := @h.1.hom_ext; cat_disch) (by cat_disch)
+@[simps! -isSimp apply] noncomputable def IsGroupBaseChange.pointEquiv {T} :=
+    LinearEquiv.mk (@h.linear
+  T).mk' (homMk <| h.1.lift _ _ ·.w) (by have := @h.isPullback.hom_ext; cat_disch) (by cat_disch)
 
 /-- For a base change A' of A along b : S' → S, the O-linear map pulling sections of A over S
 back to sections of A' over S'. -/
 noncomputable def IsGroupBaseChange.pullSection : (𝟙_ _ ⟶ A) →ₗ[O] 𝟙_ _ ⟶ A' :=
-  h.pointEquiv.symm.1 ∘ₗ ⟨⟨_, comp_add (SemiCartesianMonoidalCategory.toUnit _)⟩, by simp⟩
+  h.pointEquiv.symm.toLinearMap ∘ₗ ⟨⟨_, comp_add (SemiCartesianMonoidalCategory.toUnit _)⟩, by simp⟩
 
 @[reassoc] lemma IsGroupBaseChange.pullSection_comp z : (h.pullSection z).left ≫ p.left =
   b ≫ z.left := by simp [pullSection, pointEquiv]
 
 /-- For a base change p : A' → A, a line bundle N on A and a T-point x of A', the pull-back of
 the class of p*N along x equals the pull-back of the class of N along the point p∘x of A. -/
-lemma IsGroupBaseChange.atPoint_picClass_pull {T ι N} x : @Pic.atPoint _ A' T (N.pull p.1).picClass
+lemma IsGroupBaseChange.atPoint_picClass_pull {T ι N} x : @Pic.atPoint _ A' T
+    (N.pull p.left).picClass
   x = (@LineBundle.picClass _ ι N).atPoint (h.pointEquiv x) := rfl
 
 include h
 
 lemma IsGroupBaseChange.smul_id_comp (m : O) : (m • 𝟙 A').left ≫ p.left = p.left ≫ (m • 𝟙 A).left :=
-    congr($(h.2.2 ..).1).trans (by simp [← comp_left])
+    congr($(h.linear.map_smul ..).left).trans (by simp [← comp_left])
 
 lemma IsGroupBaseChange.nsmul_id_comp (m : ℕ) : (m • 𝟙 A').left ≫ p.left =
   p.left ≫ (m • 𝟙 A).left := mod_cast h.smul_id_comp m
@@ -139,16 +141,17 @@ lemma IsGroupBaseChange.nsmul_id_comp (m : ℕ) : (m • 𝟙 A').left ≫ p.lef
 lemma IsGroupBaseChange.translation_comp z : (_root_.GRH.translation (h.pullSection z)).left ≫
     p.left =
   p.left ≫ (_root_.GRH.translation z).left :=
-  congr($(h.2.1 ..).1).trans (by simp [← comp_left, ← h.pointEquiv_apply, pullSection])
+  congr($(h.linear.map_add ..).left).trans (by
+      simp [← comp_left, ← h.pointEquiv_apply, pullSection])
 
 /-- Let A', B' be base changes of A, B along b, c : S' → S, and F a natural map from c- to
 b-structures. An O-linear homomorphism χ : A → B induces one A' → B', acting on points
 through F and χ, compatible with pulled-back sections. -/
 lemma IsGroupBaseChange.exists_hom_baseChange {c B' B} [AddObj B'] [AddObj B] [ModuleObj O B']
   [ModuleObj O B] {q} (k : IsGroupBaseChange c q) (F : Over.map c ⟶ _) χ [IsLinear χ] : ∃ ψ :
-  _ ⟶ B', (∀ {T} u, k.pointEquiv (u ≫ ψ) = F.1 T ≫ h.pointEquiv u ≫ χ) ∧ IsLinear ψ ∧ ∀ z,
+  _ ⟶ B', (∀ {T} u, k.pointEquiv (u ≫ ψ) = F.app T ≫ h.pointEquiv u ≫ χ) ∧ IsLinear ψ ∧ ∀ z,
   h.pullSection z ≫ ψ = k.pullSection (z ≫ (χ : _ ⟶ B)) := (k.pointEquiv.surjective
-  (F.1 _ ≫ p ≫ χ)).imp fun _ _ ↦ have G := by simp_all [pointEquiv]
+  (F.app _ ≫ p ≫ χ)).imp fun _ _ ↦ have G := by simp_all [pointEquiv]
   ⟨G, by use {isAdditive_of_universal ?_ with smul_id_comp := ?_} <;> simp [pullSection,
     ← k.pointEquiv.apply_eq_iff_eq, G, ← G (𝟙 _)]⟩
 

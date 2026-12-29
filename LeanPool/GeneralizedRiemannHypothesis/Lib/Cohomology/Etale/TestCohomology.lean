@@ -81,7 +81,7 @@ noncomputable def pointsToBase {X R} (s : X ⟶ Spec R) : Scheme.Spec.rightOp �
 
 /-- For s: X → h_R and a point x ∈ X(B), the ring homomorphism R → B that is the image of x
 under s. -/
-def baseRingMap (x : X B) : R ⟶ B := (s B x).1
+def baseRingMap (x : X B) : R ⟶ B := (s B x).down
 
 @[simp] lemma baseRingMap_map {B'} f x : baseRingMap s (@X.map B B' f x) =
   baseRingMap s x ≫ f := by aesop (add simp baseRingMap)

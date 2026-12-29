@@ -41,7 +41,7 @@ variable {E : Type _} [Field E] [CMType E] {n : Type _} [Fintype n] (y : GL n (�
 /-- For E CM, y ∈ GL_n(𝔸) and measurable S ⊂ 𝔸^n, |det y|·vol(S) is the integral over x in
 𝔸^n/E^n, for the quotient measure, of #{ξ ∈ E^n : y⁻¹(ξ + x) ∈ S}. -/
 lemma lintegral_encard_rat_points {S} (hS : MeasurableSet S) : .ofReal (ideleAbs y.det) * volume S =
-    ∫⁻ x, {ξ | y⁻¹.1 *ᵥ (toAdele ∘ ξ + x) ∈ S}.encard ∂(ratVectors E n).qms := .trans (by simp)
+    ∫⁻ x, {ξ | y⁻¹.val *ᵥ (toAdele ∘ ξ + x) ∈ S}.encard ∂(ratVectors E n).qms := .trans (by simp)
   (((MeasurePreserving.comp ⟨by fun_prop, volume_map_mulVec_adele _⟩
   measurePreserving_addOrbitMeasure).measure_preimage (by aesop)).symm.trans (.trans (prod_apply (by
   measurability)) (lintegral_congr fun _ ↦ (count_apply .of_discrete).trans (mod_cast encard_congr
@@ -51,7 +51,7 @@ lemma lintegral_encard_rat_points {S} (hS : MeasurableSet S) : .ofReal (ideleAbs
 rd)^{fn} times the number of ξ in E^n with y⁻¹ξ integral at finite places and all entries of
 absolute value below 1 at the f infinite places. -/
 lemma minkowski_first : ENNReal.ofReal (ideleAbs y.det) ≤ .ofReal (((2 * rootDiscr E) ^ numInfPlaces
-  E) ^ card n) * {ξ | ∀ i, (y⁻¹.1 *ᵥ toAdele ∘ ξ) i ∈ ball 0 1 ×ˢ Ô E}.encard := by
+  E) ^ card n) * {ξ | ∀ i, (y⁻¹.val *ᵥ toAdele ∘ ξ) i ∈ ball 0 1 ×ˢ Ô E}.encard := by
   have := rootDiscr_pos E
   grw [← (lintegral_encard_rat_points y (.univ_pi fun _ ↦ ((@isOpen_ball _ _ 0 2⁻¹).prod
     isOpen_Ô).measurableSet)).trans_le (lintegral_le_const (.of_forall fun x ↦ ENat.toENNReal_mono
@@ -64,7 +64,7 @@ lemma minkowski_first : ENNReal.ofReal (ideleAbs y.det) ≤ .ofReal (((2 * rootD
 
 lemma exists_ne_zero_inv_mulVec_mem (h :
   ((2 * rootDiscr E) ^ numInfPlaces E) ^ card n < ideleAbs y.det) :
-  ∃ ξ, (∀ i, (y⁻¹.1 *ᵥ toAdele ∘ ξ) i ∈ ball 0 1 ×ˢ Ô E) ∧ ξ ≠ 0 := exists_ne_of_one_lt_encard
+  ∃ ξ, (∀ i, (y⁻¹.val *ᵥ toAdele ∘ ξ) i ∈ ball 0 1 ×ˢ Ô E) ∧ ξ ≠ 0 := exists_ne_of_one_lt_encard
   (mod_cast one_lt_of_lt_mul_right (α := ℝ≥0∞) ((minkowski_first y).trans_lt' (by simpa))) 0
 
 variable {n : Type _} [Fintype n] {E : Type _} [Field E] [CMType E]
@@ -73,8 +73,9 @@ variable {n : Type _} [Fintype n] {E : Type _} [Field E] [CMType E]
 /-- The group of pairs (g, c) in U(J) × Rˣ with gA = cA and wᴴJgv = wᴴJv for all square matrices
 v, w with AᴴJv = AᴴJw = 0. -/
 noncomputable def dilationGroup {R : Type*} [CommRing R] [StarRing R] {m : Type*} (A : Matrix n m R)
-  {J} := Subgroup.ofDiv {g : U J × Rˣ | g.1.1.1 * A = g.2 • A ∧ ∀ v w : Matrix n n R, Aᴴ * (J *
-  v) = 0 → Aᴴ * (J * w) = 0 → wᴴ * (J * (g.1.1.1 * v)) = wᴴ * (J * v)} ⟨1, by simp⟩ fun _ g k h ↦ by
+  {J} := Subgroup.ofDiv {g : U J × Rˣ | g.1.val.val * A = g.2 • A ∧ ∀ v w : Matrix n n R, Aᴴ * (J *
+  v) = 0 → Aᴴ * (J * w) = 0 → wᴴ * (J * (g.1.val.val * v)) = wᴴ * (J * v)} ⟨1, by
+  simp⟩ fun _ g k h ↦ by
     constructor <;> intros <;> [rw [← smul_left_cancel_iff k.2, ← Matrix.mul_smul, ← h.1];
       erw [mul_assoc, g.2, ← h.2]] <;> simp_all [↓← Matrix.mul_assoc, smul_smul,
       ← U.gram_invariant k.1 _ _⁻¹]
@@ -112,7 +113,8 @@ closed embedding. -/
 lemma G.isClosedEmbedding_mat : Topology.IsClosedEmbedding (mat : G E s → _) :=
   have e := U.isClosedEmbedding_mat (by simp)
   e.comp
-    (toUnitary.1.3.isClosedEmbedding (.prodMk (continuous_pi (U.continuous_map <| continuous_apply
+    (toUnitary.toEquiv.left_inv.isClosedEmbedding (.prodMk (continuous_pi (U.continuous_map <|
+        continuous_apply
     · |>.fst')) (U.continuous_map continuous_snd)) (e.continuous_iff.2 continuous_mat))
 
 lemma G.ext_mat {g g' : G E s} : g.mat = g'.mat → g = g' := (isClosedEmbedding_mat.1.2 ·)
@@ -145,7 +147,7 @@ lemma sum_norm_sq_mulVec_of_isometry {m} [Fintype m] {Q : Matrix m n ℂ} (h : Q
   simpa [← ofReal_inj, ← conj_mul', star_mulVec, h] using Q.dotProduct_mulVec (star (Q *ᵥ v)) v
 
 lemma ideleAbs_det_mkAdelicGL a (b : GL n (𝔸f E)) : ideleAbs (mkAdelicGL (a, b)).det =
-  (∏ w, ‖(a w).1.det‖ ^ 2) * finIdeleAbs b.det := by simp [finIdeleAbs, ideleAbs, det_apply]
+  (∏ w, ‖(a w).val.det‖ ^ 2) * finIdeleAbs b.det := by simp [finIdeleAbs, ideleAbs, det_apply]
 
 /-- For an integer vector x, the diagonal adelic matrix whose i-th entry is 2^{x_i} at the
 infinite places and 1 at the finite places. -/
@@ -165,7 +167,7 @@ lemma ideleAbs_det_dyadicDiag : @ideleAbs E _ _ (dyadicDiag x).det = (2 ^ (2 * n
 lemma ideleAbs_det_dyadicDiag_natCast (x : n → ℕ) : @ideleAbs E _ _ (dyadicDiag (x ·)).det =
   ((2 ^ numInfPlaces E) ^ ∑ i, x i) ^ 2 := (ideleAbs_det_dyadicDiag _).trans (mod_cast by ring)
 
-lemma dyadicDiag_inv_mem (x : n → ℕ) : (dyadicDiag (x ·))⁻¹.1 ∈ Set.matrix
+lemma dyadicDiag_inv_mem (x : n → ℕ) : (dyadicDiag (x ·))⁻¹.val ∈ Set.matrix
   (closedBall 0 1 ×ˢ Ô E) := by
   simp only [dyadicDiag, twoAtInfinity, zpow_natCast, ← map_inv, coe_diagGL, Pi.inv_apply,
     Units.inv_pow_eq_pow_inv, Units.coe_map, Units.val_inv_eq_inv_val, Units.val_mk0,
@@ -183,14 +185,14 @@ integers x_j with y⁻¹Y_j integral at finite places, of Euclidean length ≤ 2
 infinite places together, and |det y|_𝔸 · 4^{f∑x_j} ≤ (8fn·rd)^{fn}, rd the root
 discriminant. -/
 lemma minkowski_second (y : GL n _) : ∃ Y, ∃ (x : n → ℤ), (det Y ≠ 0 ∧ ∀ j,
-  let v := y⁻¹.1 *ᵥ toAdele ∘ Y j
+  let v := y⁻¹.val *ᵥ toAdele ∘ Y j
   (∀ i, (v i).2 ∈ Ô E) ∧ ‖WithLp.toLp 2 fun p : _ × _ ↦ (v p.2).1 p.1‖ ≤ 2 ^ x j) ∧ ideleAbs y.det *
   (2 ^ (2 * numInfPlaces E)) ^ ∑ i, x i ≤
   (8 * (numInfPlaces E * card n) * NumberField.rootDiscr E) ^ (numInfPlaces E * card n) := by
   cases isEmpty_or_nonempty n
   · simp [univ_eq_empty, ideleAbs]
   by_contra! H
-  choose N o h using exists_forall_mul_mem_Ô (Prod.snd ∘ y.2.uncurry)
+  choose N o h using exists_forall_mul_mem_Ô (Prod.snd ∘ y.inv.uncurry)
   obtain ⟨_, ⟨Y, x, hY, ⟨⟩⟩, hm⟩ :=
     @exists_least_of_bdd (∃ Y x, _ ∧ Finset.univ.sum x = ·) ⟨_, fun _ ⟨Y, x, h, e⟩ ↦
     e ▸ (le_zpow_iff_clog_le (by simp) (by simp [rootDiscr_pos, pos_iff_ne_zero])).1 (@cast_pow .. ▸
@@ -199,7 +201,8 @@ lemma minkowski_second (y : GL n _) : ∃ Y, ∃ (x : n → ℤ), (det Y ≠ 0 �
   let g := .map toAdele (.mk'' Yᵀ (by simp [*]))⁻¹ * y
   let A w := g.map (evalInf w); let B := g.map (.snd ..)
   choose b t u using fun w ↦
-    exists_orthonormal_mul x ⟨_, (Units.mk0 (2 * √(numInfPlaces E * card n)) (by simp) • (A w)⁻¹).4⟩
+    exists_orthonormal_mul x ⟨_, (Units.mk0 (2 * √(numInfPlaces E * card n)) (by
+        simp) • (A w)⁻¹).inv_val⟩
   choose c hc _ using exists_ne_zero_inv_mulVec_mem (mkAdelicGL (b, B) * dyadicDiag x) (by
     contrapose! H; use Y, x, hY
     have e w := by simpa [field, (A _).det_ne_zero] using congr(‖$(u w).det‖).symm
@@ -220,7 +223,7 @@ lemma minkowski_second (y : GL n _) : ∃ Y, ∃ (x : n → ℤ), (det Y ≠ 0 �
   simpa [← vecMul_eq_sum, comp_def, RingHom.map_vecMul, mulVec_vecMul, zpow_sub₀, sum_prod_type,
     PiLp.norm_eq_of_L2, mul_pow, @mul_comm ℝ, field, ← mul_sum, -coe_units_inv, Real.sqrt_le_iff]
     using! (hc.symm.imp_right fun h ↦ sum_mono fun w ↦ (sum_norm_sq_mulVec_of_isometry (u w)
-    ((b w).2 *ᵥ _)).trans_le (sum_le_card_nsmul _ _ ((2 ^ x j) ^ 2) fun l _ ↦ by
+    ((b w).inv *ᵥ _)).trans_le (sum_le_card_nsmul _ _ ((2 ^ x j) ^ 2) fun l _ ↦ by
       gcongr; by_contra! k; have := by simpa using k.trans (h ..)
       simp +contextual [Finset.sum_eq_zero, or_iff_not_imp_right, not_lt.2,
         blockTriangular_inv_of_blockTriangular (t w) (this.trans_le' (hj' ..))] at k) :)
@@ -232,7 +235,7 @@ lemma tsum_prod_le_prod_tsum {α} (f : α → ℝ≥0∞) : ∑' x : n → α, �
     ← prod_univ_sum, sum_le_tsum]
 
 lemma encard_le_of_dyadic_box {α B} (hB : IsCompact B) : ∃ C ≠ ∞, ∀ (x : n → ℤ) {S} (f : α → n → E),
-  Set.InjOn f S → (∀ a ∈ S, (fun i ↦ (twoAtInfinity E ^ (-x i)).1 * f a i) ∈ B) → S.encard ≤
+  Set.InjOn f S → (∀ a ∈ S, (fun i ↦ (twoAtInfinity E ^ (-x i)).val * f a i) ∈ B) → S.encard ≤
   C * .ofReal (((2 ^ numInfPlaces E) ^ ∑ i, (x i).toNat) ^ 2) := by
   choose _ hF _ a s using IsCovolOneLattice.exists_compact_cover (ratVectors E n)
   have hS := isCompact_univ_pi (fun _ ↦ isCompact_closedBall_prod_integral) |> fun p ↦

@@ -55,7 +55,7 @@ lemma ext_weylEval [IsDomain R] {M} [AddCommGroup M] [Module R M] [Free R M] {L 
 lemma map_weylKernel : map φ (weylKernel n κ y) =
   weylKernel n κ (φ ∘ y) := by simp [weylKernel, rowSubst, map_aeval_eq_aeval_map_map, ← C_mul']
 
-lemma rowSubst_highestPoly : rowSubst (fun τ ↦ of fun i a ↦ y (⟨τ, a⟩, i.1)) (highestPoly R κ N) =
+lemma rowSubst_highestPoly : rowSubst (fun τ ↦ of fun i a ↦ y (⟨τ, a⟩, i.val)) (highestPoly R κ N) =
   ∏ τ, ∏ h ∈ range (N τ), (of fun s t : Fin h ↦ ∑ a,
   y (⟨τ, a⟩, s) • X (⟨τ, a⟩, ↑t)).det ^ κ τ h := by simp [highestPoly, prod_range, rowSubst]
 
@@ -135,7 +135,7 @@ lemma PolyRep.weylGram_eq_submatrix {Ψ} [Fintype Ψ] κ (p : Φ ≃ Ψ) : weylG
 include h
 
 lemma PolyRep.vecMul_schur_eq_iff {c x} : c ᵥ* schur κ z = x ↔ rowSubst z (nablaCombination κ c) =
-  nablaCombination κ x * detPow R n (schurDetExp n n' κ) := (isRegular_detPow.2.comp
+  nablaCombination κ x * detPow R n (schurDetExp n n' κ) := (isRegular_detPow.right.comp
   nablaCombination_injective).eq_iff.symm.trans (by simp [h, vecMul_eq_sum, sum_mul]; rfl)
 
 variable [IsDomain R] [CharZero R]

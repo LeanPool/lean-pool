@@ -100,8 +100,9 @@ a of O_E is finite, flat and surjective. -/
 lemma ThetaObject.finite_flat_surjective_smul {a : 𝓞 E} (ha : a ≠ 0) :
   IsIsogeny (a • 𝟙 y.groupScheme) := by
   choose c e using Ideal.mem_span_singleton'.1 (Ideal.span {a}).absNorm_mem
-  refine finite_flat_of_quasiFinite _ (@.of_comp _ _ _ _ (c • 𝟙 y.groupScheme).1 ?_) (@.of_comp _ _
-    _ (c • 𝟙 y.groupScheme).1 _ ?_) <;> simp_all [← Over.comp_left, smul_smul, mul_comm,
+  refine finite_flat_of_quasiFinite _ (@.of_comp _ _ _ _ (c • 𝟙 y.groupScheme).left ?_)
+      (@.of_comp _ _
+    _ (c • 𝟙 y.groupScheme).left _ ?_) <;> simp_all [← Over.comp_left, smul_smul, mul_comm,
     cast_smul_eq_nsmul,
     -cast_natAbs, IsAbelianScheme.nsmul_surjective, locallyQuasiFinite_of_pull_picClass
     y.isProjEmbedding _ (pull_nsmul_eq_sq_smul y.hasClassLaws.1 _)]
@@ -130,7 +131,7 @@ variable {O : Type} [CommRing O] [ValuativeArc O]
 attribute [local simp, local grind] ofLinearComb IsHomogCoords atGeneric IsSection IsFrame
 
 lemma Uniformisation.atGeneric_add a z : atGeneric u.expMap (z + a) =
-  atGeneric u.expMap z ≫ (translation (u.expMap a)).1 := by simp [← Over.comp_left]
+  atGeneric u.expMap z ≫ (translation (u.expMap a)).left := by simp [← Over.comp_left]
 
 namespace HasThetaCoords
 
@@ -138,13 +139,13 @@ include h
 
 lemma pull {S' L' e' f} F (he : ∀ z, e (F z) = e' z ≫ f) (hF : ∀ l ∈ L', F l ∈ L := by aesop) :
     @HasThetaCoords S' _ V' _ L' e' (N.pull f) (B.pullForm F) (χ ∘ F) (θ ∘ F) :=
-  ⟨h.1.pull f, h.rec (by simp_all [isAppellHumbert_iff, riemannForm]),
+  ⟨h.isLinearSystem.pull f, h.rec (by simp_all [isAppellHumbert_iff, riemannForm]),
   (h.3 · |>.imp (by fun_prop) (by aesop)), (he · ▸ h.4 _ :)⟩
 
 /-- If θ gives theta coordinates of type (B, χ) for N along e, then the monomials of degree m in
 θ give theta coordinates of type (mB, χ^m) for the m-th power of N. -/
 lemma pow m : HasThetaCoords L e (N.pow m) (m • B) (χ ^ m) fun z i ↦ ∏ a, θ z (i a) := by
-  obtain ⟨⟨⟩, ⟨⟩⟩ := forall_and.1 h.3, h
+  obtain ⟨⟨⟩, ⟨⟩⟩ := forall_and.1 h.mem_thetaSpace, h
   constructor <;>
     simp_all only [thetaSpace, ofLinearComb, Submodule.mem_mk, AddSubmonoid.mem_mk,
       AddSubsemigroup.mem_mk, Set.mem_ofPred_eq, implies_true, and_self, IsHomogCoords,
@@ -156,13 +157,17 @@ lemma pow m : HasThetaCoords L e (N.pow m) (m • B) (χ ^ m) fun z i ↦ ∏ a,
   fun_prop
 
 lemma pull_translate {f a} (he : ∀ z, e (z + a) = e z ≫ f) : HasThetaCoords L e (N.pull f) B
-  (fun l ↦ χ l * B.riemannPhase l a) fun z i ↦ B.thetaShift a (θ · i) z := ⟨h.1.pull f,
-  h.2.shift a, by simp [↓h.2.thetaShift_mem, h.3], (he · ▸ h.4 _ |>.smul (by simp))⟩
+  (fun l ↦ χ l * B.riemannPhase l a) fun z i ↦ B.thetaShift a (θ · i) z := ⟨h.isLinearSystem.pull f,
+  h.isAppellHumbert.shift a, by simp [↓h.isAppellHumbert.thetaShift_mem, h.mem_thetaSpace],
+  (he · ▸ h.4 _ |>.smul (by simp))⟩
 
 include h'
 
-lemma mul : HasThetaCoords L e (N.mul M) (B + B') (χ * χ') fun z p ↦ θ z p.1 * θ' z p.2 := ⟨h.1.mul
-  h'.1, h.2.add h'.2, fun _ ↦ thetaSpace.mul (h.3 _) (h'.3 _), fun _ ↦ (h.4 _).mul (h'.4 _)⟩
+lemma mul : HasThetaCoords L e (N.mul M) (B + B') (χ * χ') fun z p ↦ θ z p.1 * θ' z p.2 :=
+    ⟨h.isLinearSystem.mul
+  h'.isLinearSystem, h.isAppellHumbert.add h'.isAppellHumbert,
+  fun _ ↦ thetaSpace.mul (h.mem_thetaSpace _) (h'.mem_thetaSpace _),
+  fun _ ↦ (h.hasFieldCoords _).mul (h'.hasFieldCoords _)⟩
 
 /-- Let e be holomorphic, and let θ, θ' be theta coordinates along e of N, M, of types (B, χ),
 (B', χ') for L. A section w of N ⊗ M⁻¹, L-periodic along e, pulls back to Gθ'_a/θ_i where
@@ -173,7 +178,8 @@ lemma exists_theta_of_isSection {w} (hw : (N.mul M.inv).IsSection w) (he : ∀ z
   a z, θ z i ≠ 0 → θ' z a ≠ 0 → w (i, a) _ (e z) = G z * θ' z a / θ z i := by
   choose p hp using (exists_landsIn _ <| e ·)
   use! fun z ↦ w (p z) _ (e z) * θ z (p z).1 / θ' z (p z).2, fun z ↦ (he z (hw.1 _)
-    (hp z)).elim fun a b ↦ ((b.differentiableAt.mul ((h.3 (p z).1).1 z)).mul (((h'.3 (p z).2).1
+    (hp z)).elim fun a b ↦
+    ((b.differentiableAt.mul ((h.mem_thetaSpace (p z).1).1 z)).mul (((h'.mem_thetaSpace (p z).2).1
     z).inv ?_)).congr_of_eventuallyEq (a.mono ?_) <;> cases_type* HasThetaCoords <;>
     simp [thetaSpace, add_div, exp_add, exp_neg, neg_div, field] at * <;> grind
 
@@ -186,7 +192,8 @@ lemma riemannForm_eq_of_isFrame [IsFullRankLattice L] {w} (r : (N.mul M.inv).IsF
   e (z + l) = e z := by grind [atGeneric]) : B.riemannForm = B'.riemannForm ∧ (∀ l ∈ L, χ l =
   χ' l) ∧ ∃ c, ∀ i a z, θ z i ≠ 0 → θ' z a ≠ 0 → w (i, a) _ (e z) = c * exp ((B z z - B' z z) / 2) *
   θ' z a / θ z i := (h.exists_theta_of_isSection h' r.1 o).elim fun G H ↦ .imp_right
-  (.imp_right (⟨G 0, ·⟩)) (by grind [by simpa using ((h.2.add h'.2.neg).eq_exp_of_ne_zero H.1 fun z
+  (.imp_right (⟨G 0, ·⟩)) (by grind [by
+      simpa using ((h.isAppellHumbert.add h'.isAppellHumbert.neg).eq_exp_of_ne_zero H.1 fun z
   ↦ by grind [(N.mul M.inv).exists_landsIn (e z), HasThetaCoords, landsIn_inf, mul_opens, inv_opens,
   isUnit_iff_ne_zero])])
 

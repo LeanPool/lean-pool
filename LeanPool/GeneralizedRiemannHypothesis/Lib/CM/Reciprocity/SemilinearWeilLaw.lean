@@ -37,7 +37,7 @@ attribute [local simp] smul_mem_stdLattice omega_mem_finitePart smul_smul rep_ap
 
 /-- For an embedding σ of ℂ into itself and a finite point g of the unitary group, the square of
 the factor σΔ(g)/Δ(g) (`multiplierRatio`) equals υ(det g)/σ(υ(det g)). -/
-lemma multiplierRatio_sq : multiplierRatio σ g ^ 2 = upsilonU1.1 (detFin 1 g) / σ (upsilonU1.1
+lemma multiplierRatio_sq : multiplierRatio σ g ^ 2 = upsilonU1.val (detFin 1 g) / σ (upsilonU1.val
   (detFin 1 g)) := by grind [multiplierRatio, finMultiplier_ne_zero, map_finMultiplier_mul_conj,
   map_eq_zero, by simpa using weilMultiplier_neg (g := (1, g)) rfl (G.mat_neg (s := 1) (1, g))]
 
@@ -56,21 +56,21 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
   have (f) (h : f ∈ V.finitePart) x : L (V.finHeisOp x f) =
     V.finHeisOp (b • x) (L f) := by simp [finHeisOp, semichar, *]; ac_rfl
   obtain ⟨a, a', u, i, rfl, h⟩ : ∃ (a a' : Ô E) (u : unitary _),
-      a.1 * a' = 1 ∧ b = u.1 * a ∧ idem R * a = idem R := by
+      a.val * a' = 1 ∧ b = u.val * a ∧ idem R * a = idem R := by
     obtain ⟨⟨a, a', i⟩, e⟩ := exists_norm_eq_Ô (star_mul_star b b) fun w ↦ by
       have k x := forall_psi₀_mul_eq_one_iff (singleAdele w x)
       simp_rw [← σ.injective.eq_iff (b := 1), hψ, map_one, ← mul_assoc,
         stdLattice.forall_psi₀_mul_eq_one_iff] at k
       simp_all [mem_Ô, ← and_forall_ne w, mul_comm, -map_mul]
-      grind [v_uniformizer_inv_mul_le_one_iff, k (uniformizer w).1⁻¹,
+      grind [v_uniformizer_inv_mul_le_one_iff, k (uniformizer w).val⁻¹,
         v_uniformizer_inv_mul_le_one_iff (y := 1)]
     simp only [Subtype.ext_iff, Subring.coe_mul, OneMemClass.coe_one] at e i
     let g x (y : Ô E := ⟨_, idem_mem_Ô R⟩ * (1 - x)) := x + y - star y * x
     use! g a, g a', b * g a' <;> simp [g, mem_iff] <;>
       grind [idem_mul_self, idem_mul_star, star_mul, star_one]
   choose c j using fun g ↦ exists_eq_smul_omega_vacElem (g :=
-    scalarFin n u * g) (L _).2 fun y _ ↦ by simpa [scalarFin, mul_assoc, *,
-    ← smul_one_eq_diagonal] using congr((L $(V.omega_finHeisOp g (a'.1 • y) V.vacElem)).1).symm
+    scalarFin n u * g) (L _).property fun y _ ↦ by simpa [scalarFin, mul_assoc, *,
+    ← smul_one_eq_diagonal] using congr((L $(V.omega_finHeisOp g (a'.val • y) V.vacElem)).val).symm
   have := by simpa using j 1
   have k : ∀ f ∈ V.finitePart, V.dataInner (V.ω (scalarFin n u) V.vacElem) (L f) =
     c 1 * σ (V.dataInner V.vacElem f) := by
@@ -80,9 +80,10 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
       intro x
       erw [mul_smul, ← diagonal_const_mulVec, ← omega_finHeisOp _ (1, scalarFin n u),
         dataInner_omega, ← projOn_vacElem (S := ⊤)]
-      have preserves : a.1 • x ∈ stdLattice E n ↔ x ∈ stdLattice E n := by
-        refine ⟨fun mem ↦ ?_, smul_mem_stdLattice a.2⟩
-        simpa only [smul_smul, mul_comm a'.1 a.1, i, one_smul] using smul_mem_stdLattice a'.2 mem
+      have preserves : a.val • x ∈ stdLattice E n ↔ x ∈ stdLattice E n := by
+        refine ⟨fun mem ↦ ?_, smul_mem_stdLattice a.property⟩
+        simpa only [smul_smul, mul_comm a'.val a.val, i,
+            one_smul] using smul_mem_stdLattice a'.property mem
       by_cases hx : x ∈ stdLattice E n <;>
         simp [hx, preserves, conjClosure_univ, ↓dataInner_projOn]
     · simp +contextual only [map_zero, ZeroMemClass.coe_zero, mul_zero]
@@ -95,7 +96,7 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
     grind [multiplierRatio, map_finMultiplier_mul_conj, finMultiplier_ne_zero, map_eq_zero, by
       simpa [j, dataInner_omega_left] using (k _ <| omega_mem_finitePart · vacElem_mem_finitePart)]
   rintro ⟨d, rfl : ∑ _ ∈ _, _ = _⟩
-  rw [show σ ∘ _ = ∑ y ∈ _, σ (d y) • schrodingerAct R (a.1 • y) (boxIndicator n R) by
+  rw [show σ ∘ _ = ∑ y ∈ _, σ (d y) • schrodingerAct R (a.val • y) (boxIndicator n R) by
     ext
     simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
       LinearEquiv.coe_toLinearMap, LinearEquiv.invFun_eq_symm, Equiv.symm_mk,
@@ -109,7 +110,7 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
       AddMonoidHom.id_apply, mul_ite, mul_one, mul_zero, map_sum, apply_ite σ, map_mul,
       star_mul', map_zero, star_smul, smul_smul, smul_dotProduct, hψ, h]
     congr! 4
-    grind [u.2.2]]
+    grind [u.property.2]]
   simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
       LinearEquiv.coe_toLinearMap,
     LinearEquiv.invFun_eq_symm, Equiv.symm_mk, AddEquiv.toEquiv_eq_coe, EquivLike.coe_coe,
@@ -120,6 +121,6 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
     AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, vacElem_mem_finitePart, smul_smul, ω_ϱ,
     mulVec_finVec, mulVec_smul, Finset.smul_sum, hR, hL, this]
   congr! 1
-  erw [diagonal_const_mulVec u.1]; simp; ring_nf
+  erw [diagonal_const_mulVec u.val]; simp; ring_nf
 
 end GRH

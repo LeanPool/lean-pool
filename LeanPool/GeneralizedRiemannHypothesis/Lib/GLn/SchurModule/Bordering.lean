@@ -120,11 +120,12 @@ lemma exists_bordering h (H : γ ∈ interlacing ((columnWeight τ h).curry (c x
     grind
   · erw [map_prod]; refine .prod fun j ↦ ?_; dsimp +instances; rcases h : e j with _ | ⟨⟨⟩⟩ <;>
       [convert HasLeadingTerm.of_monomial; convert HasLeadingTerm.sum (t := univ) (fun s ↦
-      @.of_monomial (MatrixPoly _ R) _ (single s.1 1) ((-1) ^ (k j + s.1) * det
+      @.of_monomial (MatrixPoly _ R) _ (single s.val 1) ((-1) ^ (k j + s.val) * det
       (of (X ⟨I j · |>.1, s.succAbove ·⟩)))) (last _) (by grind [columnOrder_lt_of_eq_above (k
-      j)]); lia] <;> simp [rowExpansion, (I ..).1.2, ↓det_succ_row' _ (last _), monomial_eq]; ac_rfl
+      j)]); lia] <;> simp [rowExpansion, (I ..).val.property, ↓det_succ_row' _ (last _),
+      monomial_eq]; ac_rfl
 
-lemma alternant_succ {N} (A : Antitone l) i x : @alternant (N + 1) x l = (-1) ^ i.1 * (∏ a, (x
+lemma alternant_succ {N} (A : Antitone l) i x : @alternant (N + 1) x l = (-1) ^ i.val * (∏ a, (x
   (i.succAbove a) - x i)) * ∑ γ ∈ interlacing l,
   x i ^ degree γ * alternant (x ∘ i.succAbove) (l - γ) := by
   have := @A (N + 1); erw [alternant, interlacing, ← det_classical,

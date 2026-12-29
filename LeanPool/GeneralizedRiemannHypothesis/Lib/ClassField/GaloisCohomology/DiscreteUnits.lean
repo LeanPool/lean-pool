@@ -49,7 +49,8 @@ lemma exists_primitive_relation {Y ι} [Fact ℓ.Prime] [AddCommGroup Y] [Fintyp
     rintro _ ⟨⟨_, n, ⟨⟩⟩, ⟨⟩⟩; use ℓ • n, by tauto, map_nsmul ..)).trans (index_range (f := ℓ • .id
     _).trans_le (Nat.card_le_card_of_injective (fun x ↦
     ((ofZMod _).comp (QuotientAddGroup.lift (range (ℓ • .id _))
-    x.1.1.1 (by simpa [LE.le] using (congr($(x.2).1.1 ·)))), fun j ↦ (⟨_, congr($(x.2).1.2 j)⟩ : ker
+    x.val.val.1 (by simpa [LE.le] using (congr($(x.2).1.1 ·)))),
+    fun j ↦ (⟨_, congr($(x.property).val.2 j)⟩ : ker
     (ℓ • .id _)))) fun x y e ↦ by ext z; exacts [ofZMod_injective congr($e.1 z), congr($e.2 z)])))
   erw [index_pi, index_range, Nat.card_prod, Nat.card_fun,
     IsAddCyclic.card_nsmulAddMonoidHom_ker] at *
@@ -109,7 +110,7 @@ abbrev H2 := GRH.H2 A.ρ
 /-- For a continuous homomorphism φ: G → Γ, the discrete Γ-module A viewed as a discrete
 G-module through φ. -/
 abbrev restrictAlong {G} [Group G] [TopologicalSpace G] (A : DiscreteModule R Γ) (φ : G →ₜ* Γ) :=
-  of (A.ρ.comp φ.1)
+  of (A.ρ.comp φ.toMonoidHom)
 
 variable (U : Subgroup Γ) {M N P : DiscreteModule R Γ}
 
@@ -137,7 +138,7 @@ abbrev submodule W h := of (A.ρ.subrepresentation W h)
 
 lemma isShortExact_submodule W h : (A.submodule W h).IsShortExact (P := of (A.ρ.quotient W h)
   ((IsOpenQuotientMap.id.prodMap W.isOpenQuotientMap_mkQ).continuous_comp_iff.1
-  (W.mkQL.2.comp A.continuous)) (discrete := ⟨A.discrete.1 ▸
+  (W.mkQL.cont.comp A.continuous)) (discrete := ⟨A.discrete.eq_bot ▸
   rfl⟩)) ⟨W.subtype, by aesop⟩ ⟨W.mkQ, by aesop⟩ := ⟨by simp, by aesop_cat, Quot.exists_rep⟩
 
 variable [IsTopologicalGroup Γ] (U : Subgroup Γ) [Finite (Γ ⧸ U)] [DiscreteTopology (Γ ⧸ U)]
@@ -196,14 +197,14 @@ abbrev HasFewCocycles := .card (trivialisedCocycles X I V) ∈ Set.Ioc 0 (.card 
 with u. -/
 def trivialisedCocycles.map (u : A.Hom B) :
   A.trivialisedCocycles X I →+ B.trivialisedCocycles X I where
-  toFun p := ⟨(u ∘ p.1.1, u ∘ p.1.2), by
-    rcases p.2 with ⟨continuous, equivariant, zero_on⟩
+  toFun p := ⟨(u ∘ p.val.1, u ∘ p.val.2), by
+    rcases p.property with ⟨continuous, equivariant, zero_on⟩
     refine ⟨(continuous_of_discreteTopology (f := (u : A → B))).comp continuous, ?_, ?_⟩
     · intro g x
-      change B.ρ g (u (p.1.1 x)) = u (p.1.1 (g • x)) + u (p.1.2 g)
+      change B.ρ g (u (p.val.1 x)) = u (p.val.1 (g • x)) + u (p.val.2 g)
       rw [← u.isIntertwining, equivariant, map_add]
     · intro g hg
-      change u (p.1.2 g) = 0
+      change u (p.val.2 g) = 0
       rw [zero_on g hg, map_zero]⟩
   map_zero' := Subtype.ext (Prod.ext (funext fun _ ↦ u.map_zero) (funext fun _ ↦ u.map_zero))
   map_add' p q := Subtype.ext (Prod.ext (funext fun _ ↦ u.map_add _ _)
@@ -237,14 +238,16 @@ lemma trivialisedCocycles.exists_mem_of_orbit_reps {V : DiscreteModule R G} {κ 
 trivialised for P. Then y ↦ ∑_{s ∈ G/P} s f(s⁻¹y) trivialises some z, with z(g) = ∑ s
 c(s⁻¹gs) when all conjugates of g lie in P. -/
 lemma trivialisedCocycles.corestrict_mem [IsTopologicalGroup G] (P : OpenSubgroup G) [Fintype (G ⧸
-  P.1)] (hI : ∀ g ∈ I, g ∈ P ∧ ∀ s, s⁻¹ * g * s ∈ I) {p} : p ∈ (C.restrictTo P).trivialisedCocycles
-  X ((↑) ⁻¹' I) → (fun y ↦ ∑ x : G ⧸ P.1, C.ρ x.out (p.1 (x.out⁻¹ • y)), fun g ↦ ∑ x, C.ρ x.out
+  P.toSubgroup)] (hI : ∀ g ∈ I, g ∈ P ∧ ∀ s,
+  s⁻¹ * g * s ∈ I) {p} : p ∈ (C.restrictTo P).trivialisedCocycles
+  X ((↑) ⁻¹' I) → (fun y ↦ ∑ x : G ⧸ P.toSubgroup, C.ρ x.out (p.1 (x.out⁻¹ • y)), fun g ↦ ∑ x,
+      C.ρ x.out
   (p.2 ⟨_, QuotientGroup.leftRel_apply.1 (mk_eq_iff_out.1 (Quotient.mk_smul_out _ g⁻¹ x))⟩)) ∈
   C.trivialisedCocycles X I := .imp (by fun_prop) (.imp
   (fun a g y ↦ by simpa [← Finset.sum_add_distrib] using
   Fintype.sum_equiv (toPerm g) _ _ fun x ↦ by simp [mul_smul, subgroupIncl, ← sub_eq_of_eq_add'
   (a _ (x.out⁻¹ • y)), -ContinuousMonoidHom.coe_toMonoidHom]) fun _ g _ ↦ by simp [show ∀ x :
-  G ⧸ P.1, g⁻¹ • x = x by simp_all [QuotientGroup.forall_mk, QuotientGroup.eq], *])
+  G ⧸ P.toSubgroup, g⁻¹ • x = x by simp_all [QuotientGroup.forall_mk, QuotientGroup.eq], *])
 
 /-- For 0 → A → B → C → 0 exact: if the trivialised cocycles `DiscreteModule.trivialisedCocycles` of
 A and C are finite in number, at most (#A)^k and (#C)^k, likewise for B; equality for B forces
@@ -258,23 +261,23 @@ lemma trivialisedCocycles.card_le_of_isShortExact {k} (s : A.IsShortExact ι π)
   use ⟨mul_pos ‹_› Nat.card_pos, ?_⟩, fun h ↦ ⟨eq_top_of_le_card _ ?_, ?_⟩
   repeat nlinarith [(map X I π).range.card_le_card_addGroup]
 
-@[ext] lemma _root_.GRH.DiscreteUnits.ext : x.toMul.1 = y.toMul.1 → x = y := Units.ext
+@[ext] lemma _root_.GRH.DiscreteUnits.ext : x.toMul.val = y.toMul.val → x = y := Units.ext
 
 /-- A non-zero element a of the field Ω, viewed as an element of the additively written
 multiplicative group `DiscreteUnits` Ω. -/
 def _root_.GRH.DiscreteUnits.ofNeZero : a ≠ 0 → DiscreteUnits Ω := .mk0 a
 
 @[simp] lemma _root_.GRH.DiscreteUnits.val_ofNeZero h :
-    (DiscreteUnits.ofNeZero a h).toMul.1 = a := rfl
+    (DiscreteUnits.ofNeZero a h).toMul.val = a := rfl
 
 variable (x) {Γ : Type*} [Group Γ] [MulSemiringAction Γ Ω] {K} [Field K] [Algebra K Ω]
   [SMulCommClass Γ K Ω]
 
 @[simp] lemma _root_.GRH.DiscreteUnits.val_unitsRep (g : Γ) :
-    (unitsRep g x).toMul.1 = g • x.toMul := rfl
+    (unitsRep g x).toMul.val = g • x.toMul := rfl
 
-@[simp] lemma _root_.GRH.DiscreteUnits.val_ofBase a : (DiscreteUnits.ofBase Γ Ω a).1.toMul.1 =
-  algebraMap K Ω a.toMul.1 := rfl
+@[simp] lemma _root_.GRH.DiscreteUnits.val_ofBase a : (DiscreteUnits.ofBase Γ Ω a).val.toMul.val =
+  algebraMap K Ω a.toMul.val := rfl
 
 lemma _root_.GRH.DiscreteUnits.exists_nsmul [IsAlgClosed Ω] {n} (hn : n ≠ 0) : ∃ y, n • y = x :=
   (IsAlgClosed.exists_pow_nat_eq _ hn.pos).rec (⟨.ofPow _ · hn ·, DiscreteUnits.ext ‹_›⟩)

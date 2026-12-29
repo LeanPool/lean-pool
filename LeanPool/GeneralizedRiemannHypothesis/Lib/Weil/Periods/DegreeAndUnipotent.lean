@@ -110,7 +110,8 @@ lemma HasDegreeGe.mul {R ι κ} [CommRing R] {w'' w' w d d' y x} (h : @HasDegree
   HasDegreeGe w'' w e (x * y) := by grind [HasDegreeGe, Matrix.mul_apply, Finset.sum_eq_zero]
 
 @[fun_prop] lemma Space.isEmbedding_ratCoordMatrix : Topology.IsEmbedding V.ratCoordMatrix :=
-    (isHomeomorph_smul (ConjAct.toConjAct V.x)).isEmbedding.comp G.isClosedEmbedding_mat.1
+    (isHomeomorph_smul (ConjAct.toConjAct V.x)).isEmbedding.comp
+        G.isClosedEmbedding_mat.toIsEmbedding
 
 lemma Space.mem_Gamma_iff_ratCoordMatrix : g ∈ V.Γ ↔ ∀ i k,
   V.ratCoordMatrix g i k ∈ toAdele.range := mem_Γ_iff_range _

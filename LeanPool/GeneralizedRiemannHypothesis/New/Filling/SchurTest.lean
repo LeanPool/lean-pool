@@ -35,7 +35,7 @@ noncomputable def energy := ∑ c, ∑ c', ∑ s with s ∈ Ω, ‖A c s c'‖ ^
 /-- The sum, over c, c', s ∈ Ω and links Λ ∈ R, of the squared norms of the blocks over (c,s,c')
 of the elements of T with link Λ. -/
 noncomputable def linkEnergy {σ : Side} (R : Set _) := ∑' (c) (c') (s : Ω') (Λ :
-  R), ‖S.amplitudeSum (σ := σ) (T ∩ link ⁻¹' {Λ.1}) c s.1 c'‖ₑ ^ 2
+  R), ‖S.amplitudeSum (σ := σ) (T ∩ link ⁻¹' {Λ.val}) c s.val c'‖ₑ ^ 2
 
 variable [StablyUnram E] [S.IsAdmissible] (U : Set ↥(S.G E)) {ε : ℝ}
   {A B : S.Classes → S.GRes → S.Classes → V} {Ω : Set _}
@@ -89,7 +89,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰) (c 
 /-- The number τ²·√(D/(M·g^(2min(ϱ,j)kf)·x^(k+1))), with M = `Filling.countWeight` 0, k = |κ|, f the
 number of infinite places, and D = 𝐝 for j > ϱ, else τ^(13−32j)𝐝₁. -/
 noncomputable def classSize (j : Fin (𝔰.ϱ + 2)) x := S.tailScale ^ 2 * √(ite (𝔰.ϱ < j) S.mainEnergy
-  (S.tailScale ^ 13 / (S.tailScale ^ 32) ^ j.1 * S.besselEnergy) /
+  (S.tailScale ^ 13 / (S.tailScale ^ 32) ^ j.val * S.besselEnergy) /
   (S.countWeight 0 * S.g ^ (2 * min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) * x ^ (𝔰.k + 1)))
 
 /-- Let γ be near with x = ∏_v|𝐠_v(γ)| ≥ 1, and let a be the top-level class size
@@ -211,8 +211,8 @@ lemma lintegral_boxCutoff_le_of_average [S.IsAdmissible] c (m : Measure X) [SFin
     on_goal 1 => by_cases x ∈ S.boxedPoints
   all_goals simp +contextual only [boxCutoff, classCutoff, SetLike.coe_mem, implies_true,
     mul_mem_boxedPoints_iff, Set.indicator_of_mem, Set.indicator_of_notMem, Pi.mul_apply,
-    mem_sup_left, (isBoxPartition_epsilon c).2, Subgroup.mem_inf.1 (_ : besselU0).2,
-    ((S.besselSys _).tail.isBesselFunction _).2, ← ofReal_norm, norm_smul, norm_wave,
+    mem_sup_left, (isBoxPartition_epsilon c).2, Subgroup.mem_inf.1 (_ : besselU0).property,
+    ((S.besselSys _).tail.isBesselFunction _).map_U, ← ofReal_norm, norm_smul, norm_wave,
     one_mul, mul_right_comm _ _ (F _), ← mul_assoc, not_false_eq_true, zero_mul,
     lintegral_const, zero_le, FixesLeft, *]
   on_goal 1 =>

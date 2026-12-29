@@ -32,30 +32,32 @@ kernel as the cyclotomic character modulo q, and for x ∈ K^×, χ(Art x) = 0 e
 N_{K/ℚ} x > 0. -/
 lemma artin_reciprocity_cyclotomic {q : ℕ} [P : Fact q.Prime] (hq : Fact (2 < q)) :
     ∃ χ, ker χ = (cycCharMod Ω q).ker ∧ ∀ x,
-  abelianLift χ (artinMap Γ (principalIdele x)) = 1 ↔ 0 < Algebra.norm ℚ x.1 := by
+  abelianLift χ (artinMap Γ (principalIdele x)) = 1 ↔ 0 < Algebra.norm ℚ x.val := by
   obtain ⟨⟨ξ, h⟩, ⟨v, ⟨⟨⟩, o⟩, π, -⟩, O, n, ζ, z⟩ := exists_ker_eq_of_isCyclic ⟨cycloGalGroup q,
-    isOpen_ker_cycCharMod.1⟩ (isCyclic_of_injective _ (QuotientGroup.kerLift_injective _)),
-    exists_rat_place_of_prime P.1, @FinPlace.isPlaceOver_placeOver ℚ, sub_ne_zero_of_lt hq.1.le,
+    isOpen_ker_cycCharMod.out⟩ (isCyclic_of_injective _ (QuotientGroup.kerLift_injective _)),
+    exists_rat_place_of_prime P.out, @FinPlace.isPlaceOver_placeOver ℚ, sub_ne_zero_of_lt hq.out.le,
     @HasEnoughRootsOfUnity.prim Ω _ q _
   let F := (abelianLift ξ).comp ((artinMap _).comp principalIdele)
   let A := placeOver v
   obtain ⟨⟨ε, e⟩, π, f⟩ := (Rat.associated_zeta_sub_one_pow_prime _ z).map ((algebraMap
     ..).codRestrict A (algebraMap_ringOfIntegers_mem A)), (O v).isUniformiser_iff.2 π,
     (O · |>.exists_isFrob Gal(Ω/ℚ) |>.choose_spec)
-  let ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq ε.1.1 n.bot_lt
+  let ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq ε.val.val n.bot_lt
   have T (k : ℤ) {g u} hu hx : abelianLift ξ (artinAt _ v u) = toHom ξ g ↔ k =
-    (cycCharMod Ω v.q g).1 := ((O v).exists_inertia_eq_localArtin hu).rec fun s ⟨hs, E⟩ ↦
+    (cycCharMod Ω v.q g).val := ((O v).exists_inertia_eq_localArtin hu).rec fun s ⟨hs, E⟩ ↦
     ((O v).artinAt_eq_of_localArtin_eq E).substr (by
     erw [(toHom ξ).eq_iff, ← ker, h, ← (cycCharMod ..).eq_iff, Units.ext_iff, Eq.congr_left]
     simpa [← intCast_eq_intCast_iff_dvd_sub, ↓Algebra.norm_algebraMap, RingOfIntegers.rank] using
       (Ideal.absNorm_dvd_norm_of_mem ((O v (algebraMap ℤ _ (k - .ofNat _))).1 (by
-      simpa [geom_sum_eq, z.ne_one hq.1.le, ← Finset.sum_mul, -natCast_val, mul_div_mul_comm,
-      smul_sub, cycCharMod_spec s.1 z.1] using map_sub_lt _ (A.valuation.map_sum_lt' one_pos (s :=
-      .range (cycCharMod Ω v.q s.1).1.val) fun i _ ↦ A.principalUnitGroup.mul_mem (pow_mem (x :=
-      ↑z.toRootsOfUnity) ((pow_lt_one_iff n).1 (by simpa using congr(A $e.1).trans_lt π.val_lt_one))
+      simpa [geom_sum_eq, z.ne_one hq.out.le, ← Finset.sum_mul, -natCast_val, mul_div_mul_comm,
+      smul_sub, cycCharMod_spec s.val z.pow_eq_one] using map_sub_lt _ (A.valuation.map_sum_lt'
+      one_pos (s :=
+      .range (cycCharMod Ω v.q s.val).val.val) fun i _ ↦ A.principalUnitGroup.mul_mem (pow_mem (x :=
+      ↑z.toRootsOfUnity) ((pow_lt_one_iff n).1 (by
+          simpa using congr(A $(e).val).trans_lt π.val_lt_one))
         i) (y := .mk0 _ (by simpa [n] using congr( $hw = 0))) (valuation_smul_div_sub_one_lt_one hs
         (by simpa [n] using congr(A $hw))) :) (((O v).localArtin_tame_symbol π
-      hu E (x := k) ((mul_pow (ζ - 1) w _).trans (hw ▸ congr($e.1)))).1 hx))) :))
+      hu E (x := k) ((mul_pow (ζ - 1) w _).trans (hw ▸ congr($(e).val)))).1 hx))) :))
   have u w := (O w).valuationVia_eq_one_iff.2 ∘ o w
   have V w n := (O w).abelianLift_artinAt_of_unramified ξ (h.ge <|
     cycCharMod_of_mem_inertiaGroup (σ := ·) · (u w n)) (f w)
@@ -68,14 +70,14 @@ lemma artin_reciprocity_cyclotomic {q : ℕ} [P : Fact q.Prime] (hq : Fact (2 < 
     obtain ⟨⟨⟨⟩⟩ | n, E⟩ := eq_or_ne w v, S w (.mk0 _ t) o'
     · simpa [E] using abelianLift_artinAt_of_mem_closure (subset_closure (h ▸ ⟨_, congrArg _
         (norm_zeta_sub_one_of_prime_ne_two _
-        (cyclotomic.irreducible_rat r.pos) hq.1.ne')⟩))
+        (cyclotomic.irreducible_rat r.pos) hq.out.ne')⟩))
     · simpa [*, inv_mul_eq_iff_eq_mul] using!
         (T w.q (by erw [v_algebraMap_eq_valuation, o' v n.symm])
           (by simp [ideleAt])).2 (by simp [(f w).cycCharMod_eq (u w n)])
   have M y := by simpa [↓N, ↓F.map_mul, apply_ite, S v, ideleAt,
     principalIdele, by simpa [neg_one_ne_one]
-    using (@T (-1) 1 (-1))] using congrArg (F · = 1) (show y * .mk0 y.1.den (by simp) = ite (0 <
-    y.1) 1 (-1) * .mk0 y.1.num.natAbs (by simp) by ext; split <;> simp_all [abs, le_of_lt])
+    using (@T (-1) 1 (-1))] using congrArg (F · = 1) (show y * .mk0 y.val.den (by simp) = ite (0 <
+    y.val) 1 (-1) * .mk0 y.val.num.natAbs (by simp) by ext; split <;> simp_all [abs, le_of_lt])
   use QZChar.comap ⟨toAlgAut .., continuous_of_equivariant_emb 1⟩ ξ, congrArg (Subgroup.comap _) h,
     fun x ↦ (artinMap Γ _).out_eq' ▸ congr(abelianLift ξ $((artinMap_adeleNorm (Quot.out_eq
     _).symm).symm.trans (congrArg _ (map_adeleNorm_principalIdele x)))).congr_left.trans (M _)
@@ -95,12 +97,13 @@ lemma artin_reciprocity {ξ x} (U : OpenSubgroup Γ) (c : ∀ c, IsComplexConj c
   refine (abelianLift_artinMap_eq_finprod ..).trans ((em' _).elim finprod_of_infinite_mulSupport
     fun s ↦ (nonempty_compl.2 ((@AddSubgroup.exists_finiteIndex_of_leftCoset_cover _ _ _ H 0
     (s.toFinset.sigma (primeFactors ∘ n))).mt fun ⟨⟨v, l⟩, hl, ⟨i⟩⟩ ↦ ?_)).elim fun χ f ↦
-    (((cyclicClass_spec χ.1).1 _).1 (albert_brauer_hasse_noether _ (fun {A w} o ↦ ?_) (U.comap _
-    (subgroupIncl _).2) (c ·) (DiscreteModule.resH2_swap (congrArg _ e) :))).elim fun y E ↦
+    (((cyclicClass_spec χ.val).1 _).1 (albert_brauer_hasse_noether _ (fun {A w} o ↦ ?_) (U.comap _
+    (subgroupIncl _).continuous_toFun) (c ·) (DiscreteModule.resH2_swap (congrArg _ e) :))).elim
+    fun y E ↦
     .trans (finprod_congr (have h := FinPlace.isPlaceOver_placeOver ·
     (h.decompGroup_spec Γ).1.isClassOfInv_classOfInv.1 (by erw [h.abelianLift_artinAt_principal, E,
       h.abelianLift_artinAt_principal])))
-    ((abelianLift_artinMap_eq_finprod ..).symm.trans (χ.2 _ ⟨y, rfl⟩)))
+    ((abelianLift_artinMap_eq_finprod ..).symm.trans (χ.property _ ⟨y, rfl⟩)))
   focus
     simp only [Finset.mem_sigma, Finite.mem_toFinset, Function.mem_mulSupport, ne_eq,
       Function.comp_apply, mem_primeFactors] at hl
@@ -119,15 +122,16 @@ lemma artin_reciprocity {ξ x} (U : OpenSubgroup Γ) (c : ∀ c, IsComplexConj c
       (by simpa [p.ne_one] using dvd_sub · e))).trans z.le)
     exact (artin_reciprocity_cyclotomic (q := q) ⟨by grw [hl.two_le, le_of_dvd o u, z]⟩).elim
       fun χ ⟨E, A⟩ ↦ ((H ⟨v, l⟩).nsmul_index_mem ⟨χ + χ, fun _ ⟨x, k⟩ ↦ k ▸ by
-      simpa [map_add] using! A (x * x)⟩).elim fun m _ ↦ hl.coprime_iff_not_dvd.1 m.2 (u.trans
-      (y.2 _ (by simpa [Units.ext_iff, (hσ v).cycCharMod_eq (((isUnit_iff_coprime _ q).1 (by
+      simpa [map_add] using! A (x * x)⟩).elim fun m _ ↦ hl.coprime_iff_not_dvd.1 m.property (u.trans
+      (y.dvd_of_pow_eq_one _ (by
+      simpa [Units.ext_iff, (hσ v).cycCharMod_eq (((isUnit_iff_coprime _ q).1 (by
       simpa [*] using y.isUnit o.ne')).valuation_eq_one v.isPlaceOver_placeOver.valuation_q_lt_one)]
-      using (E.le (by simpa [pow_mul, sq] : (σ v ^ _) ^ m.1 ∈ _)))))
+      using (E.le (by simpa [pow_mul, sq] : (σ v ^ _) ^ m.val ∈ _)))))
   refine (unitsModule ..).resH2_swap (V := decompGroup ..) <| (LinearMap.ker _).neg_mem_iff.1
     ((o.isPlaceOver_below.abelianLift_artinAt_principal ..).subst
     ((o.isPlaceOver_below.decompGroup_spec Γ).1.resH2_classOfInv_eq_zero
     ⟨_, (isOpen_ker _).preimage_val⟩ (addOrderOf_dvd_iff_nsmul_eq_zero.1 ?_)))
-  have ⟨b, a, c, hb, d⟩ := (n (w.below K)).exists_coprime ((ker χ.1).relIndex (decompGroup Γ A))
+  have ⟨b, a, c, hb, d⟩ := (n (w.below K)).exists_coprime ((ker χ.val).relIndex (decompGroup Γ A))
   exact by_contra fun h ↦ f (mem_iUnion₂.2 ⟨⟨_, b.minFac⟩, by simpa [n] using ⟨(h <| by simp [·]),
     (h <| by simpa [·, gcd_eq_left_iff_dvd] using! hb.symm), b.minFac_dvd.trans ⟨_, hb⟩,
     isAddTorsion _⟩, _,
@@ -141,20 +145,20 @@ principal finite idele of every x ∈ K^×.
 
 Known result: Global class field theory: Albert–Brauer–Hasse–Noether, reciprocity, existence,
 norms. -/
-lemma char_artinMap_principalIdele_eq_one χ x (h : ∀ c, IsComplexConj c → χ.1 c = 0) :
+lemma char_artinMap_principalIdele_eq_one χ x (h : ∀ c, IsComplexConj c → χ.val c = 0) :
     abelianLift χ (artinMap Γ (principalIdele x)) = 1 :=
   artin_reciprocity _ h (((cyclicClass_spec χ).1 _).2 ⟨x, rfl⟩)
 
 /-- The global Artin map kills the principal finite idele of every totally positive x ∈ K^×. -/
-lemma artinMap_principalIdele {x} (h : IsTotallyPositive x.1) :
+lemma artinMap_principalIdele {x} (h : IsTotallyPositive x.val) :
     artinMap Γ (principalIdele x) = 1 := abelianization_ext fun _ ↦
   (h.exists_resH2_cyclicClass_eq_zero.choose_spec.elim (artin_reciprocity _)).trans (by simp)
 
 /-- Sign law: let K be a number field and χ a continuous character of its Galois group Γ
 non-trivial on every complex conjugation in Γ. Then for b in K^×, χ(Art b) is trivial
 exactly when the norm of b to ℚ is positive. -/
-lemma char_artinMap_principalIdele_eq_one_iff {χ} (h : ∀ c, IsComplexConj c → χ.1 c ≠ 0) b :
-  abelianLift χ (artinMap Γ (principalIdele b)) = 1 ↔ 0 < Algebra.norm ℚ b.1 :=
+lemma char_artinMap_principalIdele_eq_one_iff {χ} (h : ∀ c, IsComplexConj c → χ.val c ≠ 0) b :
+  abelianLift χ (artinMap Γ (principalIdele b)) = 1 ↔ 0 < Algebra.norm ℚ b.val :=
   (artin_reciprocity_cyclotomic ⟨.refl⟩).elim fun ξ ⟨e, l⟩ ↦ (div_eq_one.1 (.trans (by
   rcases artinMap _ _; rfl) (char_artinMap_principalIdele_eq_one (χ - ξ) b fun c g ↦ sub_eq_zero.2 (
   have k χ := (Fin.exists_fin_two.1 (exists_ofZMod ((two_nsmul _).trans (map_mul_eq_one (toHom χ)

@@ -41,7 +41,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
   IsEigenform f P) (hr : Attached P r) (h : HasProductLabel f hw T d c χ t) (hA : IsPlaceOver A w) :
   IsFiniteTypeAt r A ∧ HasJumpsAt r A (jumps κ (Fintype.card n)) ∧
   IsLabelledAt A T d.factorial (fun s Q ↦ PolyKillsAt r A s Q ∧ (A.valuation
-  ℓ = 1 → (r s).1.det = Q.roots.prod)) (c * ∏ l, (X - C (charName T (χ l)).1) ^ t l) := by
+  ℓ = 1 → (r s).val.det = Q.roots.prod)) (c * ∏ l, (X - C (charName T (χ l)).val) ^ t l) := by
   suffices ∀ ⦃σ a⦄ _, _ ∧ _ ∧ _ from .imp_right (⟨·.1, (@this · · · |>.2.2)⟩)
     (this (exists_isTameExponent T hA d).1.choose_spec)
   have (x : K) a := (h.1.root_pow_eq_one (x := x) a).1
@@ -60,13 +60,13 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
       (Fintype.equivFin n) (.of_comp (f := (charName T · |>.1)) (g := append ψ χ) (by simpa [←
       separable_prod_X_sub_C_iff])) (m := append 1 t) (by simpa) (x := ⟨f, hf⟩) (by
       simpa [-Units.ext_iff] using! h₄.1) (surjInv_eq _) (by simpa [labelChar_X_sub_C] using! h₄.2)
-    choose θ M using hr.exists_det_eq_avatar z.2 (he.of_mem_cyclicSpan hz l.1)
+    choose θ M using hr.exists_det_eq_avatar z.property (he.of_mem_cyclicSpan hz l.1)
     rw [← congr(map ιℓ.toRingHom $(hξ _ v)).trans (c := Multiset.prod _)]
     on_goal 1 =>
       simpa +contextual [M, v, hA.valuation_natCast_eq_one_iff, (θ.avatar_localArtin hA · u) ∘ .inl,
         (M.2.1 ..).1 v (.trans congr(rightRegular ℂ _ _ (atSplit hw $(by simp [reindexGL]))
         _) congr($((compactMean_eq_self _ (map_mem_levelSpace_of_commute l.2.1 fun _ ↦
-        .map (by ext; simp [mul_comm]) _)).symm.trans (l.2.2 (fun _ ↦ x) monotone_const)).1)),
+        .map (by ext; simp [mul_comm]) _)).symm.trans (l.2.2 (fun _ ↦ x) monotone_const)).val)),
         torusChar, normAbsChar, Pi.monoidHomMulEquiv] using hr.local_global_of_eigencharacter l
         (he.of_mem_cyclicSpan hz l.1) o hA ⟨_, _⟩ _ 0 (inv_mem hσ) u v
     simp [aroots, Y.pow_apply_charName T v u, Multiset.map_bind, Multiset.map_nsmul]; rfl
@@ -82,7 +82,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     obtain ⟨a, ⟨j, hj⟩, i, e⟩ := (hA.ramification_in_tower _ B).2.1 H, exists_resField_hom w
       ((algebraMap (𝓞 (stepField μ)) (ResField u)).comp _)
         (fun _ ↦ (algebraMap_ResField_eq_zero.2 ·)),
-      exists_resField_hom u (φ.comp (algebraMap ..)) (B.centrePrime_liesOver.1 ▸ fun _ ↦ (k ·))
+      exists_resField_hom u (φ.comp (algebraMap ..)) (B.centrePrime_liesOver.over ▸ fun _ ↦ (k ·))
     have hq' : w.q ^ p =
       u.q := by simp [← hd, ← u.ncard_above_mul_ef_eq_finrank, *, absNorm_pow_inertiaDeg]
     algebraize [j, i]

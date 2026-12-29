@@ -44,7 +44,7 @@ lemma Space.integral_quotMeasure_eq_classSum {F f} (hi : V.Γ.FixesLeft F) (hx :
   f g) K [o : IsLevel K] (H : K ≤ rightStab f) (hF : Continuous F := by fun_prop) :
   V.quotMeasure[F] = (stdLevelIndex K : W)⁻¹ * classSum V.Γf K f := by
   choose s hs s' using
-    exists_transporter (u := fun γ : V.Γ ↦ γ.1.2) V.Γf (V.fact_embFin_injective.1.injOn_range
+    exists_transporter (u := fun γ : V.Γ ↦ γ.val.2) V.Γf (V.fact_embFin_injective.out.injOn_range
     (g := Prod.snd)).injective (range_subset_iff.2 (⟨⟨_, ·, rfl⟩, rfl⟩)) K
   have i u := (fun k ↦ k.integrableOn F (ν := volume).integrable_indicator
     k.measurableSet) (isCompact_univ.prod (o.isCompact.image_auto (u * ·)))
@@ -54,7 +54,7 @@ lemma Space.integral_quotMeasure_eq_classSum {F f} (hi : V.Γ.FixesLeft F) (hx :
     (i c.out)).1.integral_prod_left.smul ((s c.out c.out).card⁻¹ : ℝ) with g d
   · simp [← indicator_comp_right (Subtype.val · * g), out_eq', s', smul_def, hi, real_def,
       ← mul_assoc, apply_ite, Function.comp_def, Finset.measurableSet, preimage, -mem_classAut,
-      ← (hs · · · |>.trans (and_iff_right (‹V.Γ›.2.choose_spec ▸ ⟨_, rfl⟩)))]
+      ← (hs · · · |>.trans (and_iff_right (‹V.Γ›.property.choose_spec ▸ ⟨_, rfl⟩)))]
   erw [integral_smul, (measurePreserving_orbitMeasure.fubini (i _)).2, integral_prod_symm _ (i _),
     ← integral_mul_left_eq_self _ d.out]
   have sectionIntegral :
@@ -67,14 +67,15 @@ lemma Space.integral_quotMeasure_eq_classSum {F f} (hi : V.Γ.FixesLeft F) (hx :
     · have fixed : f (d.out * x) = f d.out := H hm d.out
       simp [hm, hx, fixed]
     · simp [hm]
-  erw [sectionIntegral, integral_indicator_const _ o.2.measurableSet]
+  erw [sectionIntegral, integral_indicator_const _ o.isOpen.measurableSet]
   simp [*, Algebra.smul_def, real_def,
-    inter_eq_left.2 o.1 ▸ measure_inter_eq_inv_relIndex isCompact_Kf o.2]; ring
+    inter_eq_left.2 o.le ▸ measure_inter_eq_inv_relIndex isCompact_Kf o.isOpen]; ring
 
 instance : IsMulCommutative (Gf E Unit) := ⟨⟨by aesop (add simp [Matrix.mul_apply, mul_comm])⟩⟩
 
 lemma measureReal_pos_of_isLevel (K : Subgroup (Gf E n)) [o : IsLevel K] : 0 < volume.real
-  (SetLike.coe K) := ENNReal.toReal_pos (o.2.measure_ne_zero _ (by simp)) o.isCompact.measure_ne_top
+  (SetLike.coe K) := ENNReal.toReal_pos (o.isOpen.measure_ne_zero _ (by
+      simp)) o.isCompact.measure_ne_top
 
 open Finset Matrix.Norms.L2Operator CompactlySupported Asymptotics
 
@@ -86,23 +87,23 @@ variable {E n : _} [Field E] [CMType E] [Fintype n] {s : _} {V : Space E n s} {F
 /-- For smooth compactly supported functions α_w on U(diag s), one per infinite place w, the
 compactly supported continuous function x ↦ ∏_w α_w(x_w⁻¹) on G_∞. -/
 noncomputable def bumpProduct (α : NumberField.InfinitePlace E → Bumps s) : C_c(GInf E s, ℂ) := by
-  refine ⟨⟨fun x ↦ ∏ w, (α w).1.1 (x w)⁻¹, by fun_prop⟩,
-    .intro (isCompact_univ_pi fun w ↦ (α w).2.inv) ?_⟩
+  refine ⟨⟨fun x ↦ ∏ w, (α w).val.val (x w)⁻¹, by fun_prop⟩,
+    .intro (isCompact_univ_pi fun w ↦ (α w).property.inv) ?_⟩
   intro x hx
-  have hpoint : ∃ w, (x w)⁻¹ ∉ tsupport (α w).1.1 := by
+  have hpoint : ∃ w, (x w)⁻¹ ∉ tsupport (α w).val.val := by
     simpa only [Set.mem_pi, Set.mem_univ, forall_const, Set.mem_inv, not_forall] using hx
   obtain ⟨w, hw⟩ := hpoint
   exact prod_eq_zero (mem_univ w) (image_eq_zero_of_notMem_tsupport hw)
 
-lemma le_prod_opNorm [Nonempty n] (g : GInf E s) : 1 ≤ ∏ w, ‖(g w).1.1‖ ∧ ∀ w, ‖(g w).1.1‖ ≤
-    ∏ w, ‖(g w).1.1‖ := ⟨by simp [one_le_prod₀], (by grw [← Finset.subset_univ {·}] <;> simp)⟩
+lemma le_prod_opNorm [Nonempty n] (g : GInf E s) : 1 ≤ ∏ w, ‖(g w).val.val‖ ∧ ∀ w, ‖(g w).val.val‖ ≤
+    ∏ w, ‖(g w).val.val‖ := ⟨by simp [one_le_prod₀], (by grw [← Finset.subset_univ {·}] <;> simp)⟩
 
 /-- A cusp kernel of order B on G_∞: a kernel e with ‖x‖^j e(x) integrable for j ≤ B+1, ‖x‖^B
 e(x) bounded (‖x‖ = ∏‖x_w‖), and α ∗ e = e for some continuous compactly supported α. -/
 structure IsCuspKernel B (e : GInf E s → ℂ) extends IsIdempotentKernel e where
-  integrable_moment : Integrable fun x ↦ ‖e x‖ * (∏ w, ‖(x w).1.1‖) ^ (B + 1)
+  integrable_moment : Integrable fun x ↦ ‖e x‖ * (∏ w, ‖(x w).val.val‖) ^ (B + 1)
   exists_bump : ∃ α : C_c(_, ℂ), ∀ y, ∫ x, α x * e (x⁻¹ * y) = e y
-  decay : ∃ C, ∀ x, ‖e x‖ * (∏ w, ‖(x w).1.1‖) ^ B ≤ C
+  decay : ∃ C, ∀ x, ‖e x‖ * (∏ w, ‖(x w).val.val‖) ^ B ≤ C
 
 attribute [local simp ←] prod_mul_distrib integral_fintype_prod_volume_eq_prod Finset.prod_pow
 
@@ -112,8 +113,8 @@ cusp kernel of order B. -/
 lemma isCuspKernel_typeKernel [Nonempty n] {l B} (h : ∀ w, (toHCParam s (l w)).HasLargeGap B) :
   IsCuspKernel B (typeKernel (E := E) l s) :=
   ⟨by use by fun_prop, .fintype_prod (h · |>.isIdempotentKernel_dsKernel.2) <;> simp [← (h
-  _).isIdempotentKernel_dsKernel.3, (h _).isIdempotentKernel_dsKernel.4,
-  prod_eq_zero_iff, ← prod_div_distrib, ← (h _).isIdempotentKernel_dsKernel.5],
+  _).isIdempotentKernel_dsKernel.apply_inv, (h _).isIdempotentKernel_dsKernel.apply_one_ne_zero,
+  prod_eq_zero_iff, ← prod_div_distrib, ← (h _).isIdempotentKernel_dsKernel.convolution_eq],
   .congr (.norm (.fintype_prod (h · |>.integrable_norm_pow_smul_dsKernel
   B.succ))) (by simp), ⟨bumpProduct (h · |>.exists_bump_conv_dsKernel.choose),
   fun y ↦ by simp [← (h _).exists_bump_conv_dsKernel.choose_spec (y _), bumpProduct]⟩,
@@ -131,7 +132,7 @@ include o
 lemma eventually_norm_realConv_sub_le {ε} (p : 0 < ε) : ∀ᶠ z in nhds 1, ∀ {F} C,
   IsBoundedMeasurable F → HasLevel F K → ∀ g, (∀ x, α (z.1⁻¹ * x) ≠ α x → ‖F (g * (x, 1))‖ ≤
   C) → ‖realConv α F (g * z) - realConv α F g‖ ≤ ε * ‖C‖ := by
-  filter_upwards [prod_mem_nhds ((Lp.instContinuousSMulDomMulAct.1.comp
+  filter_upwards [prod_mem_nhds ((Lp.instContinuousSMulDomMulAct.continuous_smul.comp
     (f := (.mk ·⁻¹, o.toL1)) (by fun_prop)).continuousAt (eventually_norm_sub_lt _ p))
     K.mem_nhds_one] with ⟨u, a⟩ ⟨e, ha⟩ F C m l (g, k) b
   have d := (o.comp_mul_left u⁻¹).sub (o.comp_mul_left 1⁻¹)
@@ -163,7 +164,7 @@ include r l
 subgroup of G_f, and α is integrable on G_∞, then R(α)F is automorphic (continuous,
 Γ-invariant, with a level) and bounded. -/
 lemma Space.isAutomorphic_realConv : V.IsAutomorphic (realConv α F) ∧
-  IsBoundedMeasurable (realConv α F) := b.2.elim fun C _ ↦ by
+  IsBoundedMeasurable (realConv α F) := b.bounded.elim fun C _ ↦ by
   refine (fun c ↦ ⟨⟨c, ?_, K, ?_⟩, .of ⟨_, fun g ↦ norm_integral_le_of_norm_le
     (o.norm.mul_const C) ?_⟩ c⟩) (.of_at fun g ↦ tendsto_sub_nhds_zero_iff.1 (map_mul_left_nhds_one
     g ▸ (IsLittleO.of_bound fun _ p ↦ (eventually_norm_realConv_sub_le K o p).mono fun _ h ↦
@@ -173,8 +174,9 @@ omit o
 
 /-- Let e be a kernel on G_∞ (`IsIdempotentKernel`), K open in G_f, and F bounded, measurable, left
 Γ-invariant and right K-invariant. Then R(e)F is a form of type e fixed by K. -/
-lemma Space.exists_form_eq_realConv (k : IsIdempotentKernel α) : ∃ y : levelSpace (V.formRep α) K.1,
-  y.1.1 = realConv α F := ⟨⟨⟨_, (isAutomorphic_realConv K b r l k.2).elim (⟨·, ·.2, (by
+lemma Space.exists_form_eq_realConv (k : IsIdempotentKernel α) : ∃ y : levelSpace (V.formRep α)
+    K.toSubgroup,
+  y.val.val = realConv α F := ⟨⟨⟨_, (isAutomorphic_realConv K b r l k.integrable).elim (⟨·, ·.2, (by
     simpa [-realConv, k.convolution_self] using realConv_realConv b · k.2 1)⟩)⟩,
   mem_levelSpace_formRep_iff.2 (by aesop)⟩, rfl⟩
 

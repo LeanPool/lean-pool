@@ -55,7 +55,8 @@ lemma adelicToFin_adelicEquiv_inclX a : S.adelicToFin (h.adelicEquiv (Y.inclX a)
   and_intros <;> intros <;> first | rfl | grind
 
 lemma finiteEquiv_inclX a : h.finiteEquiv (Y.inclX a).2 = S.inclHFin a.2 := by
-  rw [finiteEquiv_eq_adelicToFin, adelicToFin_adelicEquiv_inclX, ((h.5 _).map _).inv_mul_cancel]
+  rw [finiteEquiv_eq_adelicToFin, adelicToFin_adelicEquiv_inclX,
+      ((h.central _).map _).inv_mul_cancel]
 
 lemma adelicToInf_inclX a : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = (toBesselH 𝔰 1 ⟨a.1 ·,
   @signMatrix_one .. ▸ (a.1 _).2⟩) := by
@@ -106,7 +107,7 @@ coordinates): evaluate at class representatives, then change coordinates by
 `Filling.Fits.weylBesselEquiv`. -/
 noncomputable def columnCoords : levelSpace (algFormRep kw 0) S.columnLevel ≃ₗ[ℂ] EuclideanSpace ℂ
   (S.Classes × S.BesselCoord) := freeLevelEquiv _ _ 1 S.aut_columnLevel ≪≫ₗ .piCongrRight (fun _ ↦
-  h.weylBesselEquiv.1) ≪≫ₗ .symm (WithLp.linearEquiv .. ≪≫ₗ .curry ..)
+  h.weylBesselEquiv.val) ≪≫ₗ .symm (WithLp.linearEquiv .. ≪≫ₗ .curry ..)
 
 end Filling.Fits
 

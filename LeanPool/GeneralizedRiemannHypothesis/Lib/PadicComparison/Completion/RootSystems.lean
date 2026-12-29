@@ -113,7 +113,7 @@ lemma modShortExact_of_isReductionMod {F} {q : Φ ⋙ forget₂ _ _ ⟶ F} {m : 
   simp only [IsSMulRegular, ← Nat.cast_smul_eq_nsmul S, IsReductionMod, comp_obj, forget₂_obj,
     forall_and] at h
   exact ⟨_, (shortExact_of_app (α := whiskerRight ((m : S) • 𝟙 Φ) _) (g := q) h.1 h.2.2
-    h.2.1).2.map_of_exact ((whiskeringRight ..).1 AddCommGrpCat.uliftFunctor)⟩
+    h.2.1).2.map_of_exact ((whiskeringRight ..).obj AddCommGrpCat.uliftFunctor)⟩
 
 lemma ModShortExact.exists_smul_eq_of_push_eq_zero (h : ModShortExact a q) {n} x :
   push N q n x = 0 → ∃ y, a • y = x := x.covariant_sequence_exact₂ N h.2
@@ -137,10 +137,10 @@ lemma Comparison.IsBijective.of_mod {q'} {γ : _ ⟶ G'} (h : ModShortExact a q)
     ((k _).2 _).choose_spec |>.imp (by tauto))⟩)
 
 lemma IsCompleteTorsionFree.isDerivedComplete (h : IsCompleteTorsionFree B) :
-  IsDerivedComplete (p : S) B := .of_isAdicComplete (isAdicComplete_over_base h.2)
+  IsDerivedComplete (p : S) B := .of_isAdicComplete (isAdicComplete_over_base h.complete)
 
 lemma IsCompleteTorsionFree.isSMulRegular_natCast (h : IsCompleteTorsionFree B) :
-  IsSMulRegular B (p : S) := fun _ _ e ↦ h.1 (mod_cast e)
+  IsSMulRegular B (p : S) := fun _ _ e ↦ h.regular (mod_cast e)
 
 open AdicCompletion Submodule.Quotient LinearMap IsScalarTower Comparison LinearEquiv
 
@@ -170,7 +170,8 @@ map E → Y. -/
 lemma IsBijOnCompletion.linearMap_comp_bijective {j : X →ₗ[W] E} (h :
   IsBijOnCompletion p j) [Module W Y] [IsAdicComplete (span {(p : W)}) Y] :
   Bijective (· ∘ₗ j : (E →ₗ[W] Y) → _) := bijective_iff_has_inverse.2 ⟨fun g ↦ (ofLinearEquiv
-  ..).symm.1 ∘ₗ (AdicCompletion.map _ g ∘ₗ (ofBijective _ h).symm.1).restrictScalars _ ∘ₗ of .., by
+  ..).symm.toLinearMap ∘ₗ (AdicCompletion.map _ g ∘ₗ
+  (ofBijective _ h).symm.toLinearMap).restrictScalars _ ∘ₗ of .., by
   constructor <;> intro <;> ext <;> simp [← map_of, ← AdicCompletion.map_comp_apply, symm_apply_eq]⟩
 
 /-- If an additive map q on the p-adic completion of a ring B is onto with kernel the multiples
@@ -197,7 +198,7 @@ lemma FP.isBijective_of_isReductionMod {Θ : C ⥤ CommAlg W} (hN : FP N) (hW : 
   IsReductionMod p q → IsReductionMod p (q ∘ j.app A)) : (ofModuleHom _ j).IsBijective (𝟙 N) := by
   let q := (asModules X).whiskerLeft ({app _ := ↟(Submodule.mkQ _)} :
     𝟭 _ ⟶ .mk _ (ofHom <| QuotSMulTop.map ↑p ·.1))
-  have E {A} : IsReductionMod p (q A).1.toAddMonoidHom := ⟨Quot.exists_rep, by
+  have E {A} : IsReductionMod p (q A).hom'.toAddMonoidHom := ⟨Quot.exists_rep, by
     simpa [← Nat.cast_smul_eq_nsmul S] using! exact_lsmul_mkQ_smul_top _ _⟩
   use .of_mod (q := coeffMap (j ≫ q)) (q' := coeffMap q) (modShortExact_of_isReductionMod fun A ↦
     ⟨fun _ _ e ↦ (hΘ A).isSMulRegular_natCast.lTensor S (mod_cast e), hj A _ E⟩)
@@ -236,17 +237,18 @@ sets preserves finite products, then U(X) → U(Y) × U(Z) is bijective. -/
 lemma _root_.Function.Bijective.map_prod {S} [Ring S] {X Y Z : ModuleCat S} {f : X ⟶ Y}
   {g : X ⟶ Z} (b : Bijective fun x ↦ (f x, g x)) (U : _ ⥤ Type*) [PreservesFiniteProducts U] :
   Bijective fun x ↦ (U.map f x, U.map g x) := ((mapIsLimitOfPreservesOfIsLimit U _ _
-  ((Y.binaryProductLimitCone Z).2.ofPointIso (i := by rwa [ConcreteCategory.isIso_iff_bijective]
+  ((Y.binaryProductLimitCone Z).isLimit.ofPointIso (i := by
+  rwa [ConcreteCategory.isIso_iff_bijective]
   ))).conePointUniqueUpToIso (Types.binaryProductLimit ..)).toEquiv.bijective
 
 /-- The functor sending a p-adic test S to its tilt S^♭, as an O^♭-module, preserves binary products
 of tests. -/
 lemma bijective_prod_tilt {p} [ThePrime p] {c d d' : PadicTest} (f : c ⟶ d) (g : c ⟶ d') (b :
-  Bijective fun x ↦ (f.1 x, g.1 x)) : Bijective fun x ↦
+  Bijective fun x ↦ (f.toRingHom x, g.toRingHom x)) : Bijective fun x ↦
   ((asModules tilt).map f x, (asModules _).map g x) := ((quotientMulEquiv
   ..).bijective_comp _).1 ((((ofBijective _ b.comp_left).trans (arrowProdEquivProdArrow
   ..)).subtypeEquiv (by simp [← b.1.eq_iff, forall_and])).trans (subtypeProdEquivProd.trans
-  ((quotientMulEquiv ..).1.prodCongr (quotientMulEquiv ..).1))).bijective
+  ((quotientMulEquiv ..).toEquiv.prodCongr (quotientMulEquiv ..).toEquiv))).bijective
 
 section
 
@@ -275,7 +277,7 @@ lemma hasPartitions_periodAlg (θ : asModules (tilt ⋙ periodAlg S) ⋙ tensorW
   have i {A} := (θ.symm.app A).toLinearEquiv.bijective
   exact ⟨exists_isIdemQuotient, fun f g b ↦ .map_prod
     ((Comparison.bijective_iff_of_comm_sq (by simp; tauto) i (i.prodMap i)).2 (((@id (Function.prod
-  ((asModules (tilt ⋙ wittFunctor)).2 f) ((asModules (tilt ⋙ wittFunctor)).2 g)).Bijective
+  ((asModules (tilt ⋙ wittFunctor)).map f) ((asModules (tilt ⋙ wittFunctor)).map g)).Bijective
     (((arrowProdEquivProdArrow ..).trans (e.prodCongr e).symm).bijective.comp ((bijective_prod_tilt
     f g b).comp_left.comp e.bijective))).map_prod (tensorWith .. ⋙ forget _)).map_prod
     (moduleCompletion .. ⋙ tensorWith .. ⋙ forget _))) (forget _ ⋙ uliftFunctor)⟩
@@ -286,7 +288,7 @@ variable {K}
 annihilates O^♭ ⊗ S, the tensor product over A_inf. -/
 lemma IsPeriodRingPair.pFlat_smul_eq_zero (h : IsPeriodRingPair p S K) (x : OFlat ⊗[Ainf] S) :
   pFlat • x = 0 := (smul_def xi x).trans
-  (by simpa [p_eq_zero_of_algebra_oFlat] using! (map_dvd includeRight h.2).mul_right x)
+  (by simpa [p_eq_zero_of_algebra_oFlat] using! (map_dvd includeRight h.dvd_xi).mul_right x)
 
 end
 
@@ -321,7 +323,7 @@ abbrev rootSystemsAt {A} y := fibreProd ((ψ.prod (𝟭 _)).whiskerLeft rootSyst
 
 /-- For every object A and unit y of ψ(A), the root systems of y (`rootSystemsAt`), modulo the
 action of ℕ, have the cohomology of Hom(A, −) with coefficients F. -/
-abbrev RootSystemsAreLines := ∀ A (y : (ψ ⋙ underlyingSet) A), IsUnit y.1 →
+abbrev RootSystemsAreLines := ∀ A (y : (ψ ⋙ underlyingSet) A), IsUnit y.down →
   IsLine F (Y := rootSystemsAt ψ y) (fibreProd.snd ..)
 
 end

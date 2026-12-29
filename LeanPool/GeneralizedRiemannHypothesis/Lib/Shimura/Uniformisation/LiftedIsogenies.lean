@@ -108,7 +108,7 @@ lemma exists_torusModel {τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (e :
     fun y a ↦ ⟨z - P (toRealVectors y), by simp_all [h y (e.injective _), two_smul], by simp⟩))
     |> IsIntegrallyClosed.isIntegral_iff.1 |>.imp fun _ ↦ congrArg Rat.den)
   let Q := (LinearEquiv.ofBijective P (bijective_of_surjective_of_finrank_le P (range_eq_top.1
-    (eq_top_mono (Submodule.span_le.2 fun _ ↦ by simp; grind) u.3.2.1))
+    (eq_top_mono (Submodule.span_le.2 fun _ ↦ by simp; grind) u.isZLattice.toIsZLattice.span_top))
     (by simp [abelianDim.eq_1 E, mul_assoc]))).toContinuousLinearEquiv
   have K c w : Q (c • w) = G c (Q w) := by simp [Q, P, G.map_mul_iff.2 (ext_basis d d fun i j ↦
     u.linear_ext (by simp [← map_mul, mul_smul, *]))]
@@ -125,7 +125,7 @@ lemma exists_torusModel {τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (e :
     use! f <;> simp [← e.injective.eq_iff, *]), e.weil_pairing 1,
     u.appell_humbert x.isProjEmbedding x.hasClassLaws.1
   simp only [LinearMap.coe_mk, AddHom.coe_mk, ← e.injective.eq_iff, v] at Y
-  let R := BilinForm.congr Q.1.symm B.riemannForm
+  let R := BilinForm.congr Q.toLinearEquiv.symm B.riemannForm
   let M := finAdeleIncl ℚ E ε • mᴴ * m
   have W y z : 𝐞 (R (toRealVectors y) (toRealVectors z)) =
     ψf _ (xiForm D.ξ (M *ᵥ frameCoords 1 y) (frameCoords 1 z)) := Circle.ext (by
@@ -145,8 +145,9 @@ lemma exists_torusModel {τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (e :
   have v y : e.torsionPoint (frameTorsionClass m⁻¹ y) = _ :=
     .trans (by simp [frameCoords, frameTorsionClass]) (Y y)
   refine ⟨m⁻¹, _, _, ⟨_, Q, B, ⟨ε, gram_inv_of_gram_eq (by simp [*, M])⟩, fun w ↦
-    Q.eq_symm_apply.1 (Matrix.ext fun j v ↦ _root_.cast ?_ congr(Q.symm $(A w) j v)), h.2.1,
-    congr_fun₂ rf, hp⟩, ⟨b, u, χ, θ, h, by simp [*], by simp [e.3, PeriodMap.torsionLift, ← v],
+    Q.eq_symm_apply.1 (Matrix.ext fun j v ↦ _root_.cast ?_ congr(Q.symm $(A w) j v)),
+        h.isAppellHumbert.re_symm,
+    congr_fun₂ rf, hp⟩, ⟨b, u, χ, θ, h, by simp [*], by simp [e.eta_eq, PeriodMap.torsionLift, ← v],
     Submodule.ext ?_⟩, LinearMap.ext (by simp [TorusModel.fullStructure,
     ← v]), (X · v₀), (I / (Φ v₀ D.β.val).im) • (ξ <| Q <| Pi.single · 1), ?_, rfl⟩
   · by_cases hv : v = v₀
@@ -186,9 +187,11 @@ lemma ThetaObject.IsRigid.eq_zero_of_pairing_eq_zero (hx : x.IsRigid) {l} [hl : 
     u.isProjEmbedding (exists_isTranslationLift_iff.2
     (by simpa [hp.lineBundle_eq_pull, Pic.pairing,
     hp.isGroupBaseChange.atPoint_picClass_pull] using! h (homMk _ rfl) hp.schemeMap)).choose_spec
-  exact section_eq_zero_of_torsion u.smoothOfRelativeDimension u.obj_isThetaStructure.4 this
+  exact section_eq_zero_of_torsion u.smoothOfRelativeDimension u.obj_isThetaStructure.isUnit_card
+      this
     ((nsmul_eq_zero_iff_of_coprime
-    (hl.1.coprime_pow_of_not_dvd ((CharP.isUnit_natCast_iff hl.1).1 x.obj_isThetaStructure.4))).1
+    (hl.out.coprime_pow_of_not_dvd ((CharP.isUnit_natCast_iff hl.out).1
+    x.obj_isThetaStructure.isUnit_card))).1
     ⟨by simp_all [← comp_nsmul], hp.isGroupBaseChange.pointEquiv.injective (by simpa)⟩) ▸ map_zero _
 
 /-- Rigidity: over a local noetherian ring, let x₁ be a pull-back of a rigid object and j: x₁ →
@@ -229,9 +232,9 @@ lemma isLinear_and_pairing_eq_of_reduction : IsLinear f ∧ (∀ {T} y, y ≫ f 
     T) (hq.isGroupBaseChange.pointEquiv.symm (a • v)) ∧ x'.lineBundle.picClass.atPoint (v ≫ f) =
     x.lineBundle.picClass.atPoint (a • v) := (reindex_equiv hq.isGroupBaseChange.pointEquiv).1.2
     (by simp; simp [IsGroupBaseChange.pointEquiv_apply, ← (IsPullbackAlong.isGroupBaseChange
-    _).2.2, Pic.atPoint, ← IsPullbackAlong.lineBundle_eq_pull, *])
+    _).linear.map_smul, Pic.atPoint, ← IsPullbackAlong.lineBundle_eq_pull, *])
   cases by exact_mod_cast x.finite_flat_surjective_smul (a := ringChar k) NeZero.out
-  use ⟨fun c ↦ (epi_of_epi_left (ringChar k • 𝟙 _)).1 _ _ (sub_eq_zero.1 (by simpa
+  use ⟨fun c ↦ (epi_of_epi_left (ringChar k • 𝟙 _)).left_cancellation _ _ (sub_eq_zero.1 (by simpa
     [← smul_sub] using (AgreeModEps.ringChar_smul_and_smul_eq_zero hq' (by simp [AgreeModEps,
     ← assoc, F, smul_comm c])).1))⟩, fun _ h _ _ t ↦ by simpa [← assoc, F, -map_smul] using t ≫= h,
     (pairing_eq_of_fpqc_cover ·.isGroupBaseChange.1 (ringChar k • 𝟙 _) f f _ _ fun T y z ↦ ?_)
@@ -254,26 +257,31 @@ lemma exists_lift_of_kills_ker (ha : a ≠ 0) {x₁} (hq₁ : IsPullbackAlong _ 
   (hF : hq.schemeMap ≫ F = (c * a) • hq₁.schemeMap) (h : ∀ S [CommRing S] [IsLocalRing S]
   [Algebra k[ε] S] [Module.Finite k[ε] S] [IsNoetherianRing S] (y : specOver _ S ⟶ _), y ≫ f = 0 →
   a • a • y = 0 → y ≫ F = 0) : ∃ μ, IsAdditive μ ∧ hq'.schemeMap ≫ μ = c • hq₁.schemeMap := by
-  obtain ⟨e, ⟨_, L, -⟩⟩ := by simpa [← hf] using congr($(hq'.isGroupBaseChange.2.2 a (𝟙 _)).1),
+  obtain ⟨e, ⟨_, L, -⟩⟩ := by
+      simpa [← hf] using congr($(hq'.isGroupBaseChange.linear.map_smul a (𝟙 _)).left),
     isLinear_and_pairing_eq_of_reduction f hf, of_finite k k[ε], x₀.finite_flat_surjective_smul ha,
-    of_isPullback hq'.isGroupBaseChange.1.flip isSqZeroExt_fstHom.surjective, of_isPullback
-    hq'.isGroupBaseChange.1.flip (IsClosedImmersion.spec_of_surjective _ isSqZeroExt_fstHom.1.1)
+    of_isPullback hq'.isGroupBaseChange.isPullback.flip isSqZeroExt_fstHom.surjective, of_isPullback
+    hq'.isGroupBaseChange.isPullback.flip (IsClosedImmersion.spec_of_surjective _
+        isSqZeroExt_fstHom.surjective_and_mul_eq_zero.1)
   obtain ⟨G⟩ := finite_flat_of_quasiFinite f (.of_finite_preimage_singleton _ fun z ↦
-    .of_preimage (e ▸ (_ ≫ hq'.schemeMap.1).finite_preimage_singleton z :)
-    (of_isPullback hq.isGroupBaseChange.1.flip isSqZeroExt_fstHom.surjective).1)
-    (@.of_comp _ _ _ hq.schemeMap.1 _ (e ▸ inferInstance)), epi_of_epi_left (a • 𝟙 x₀.groupScheme)
+    .of_preimage (e ▸ (_ ≫ hq'.schemeMap.left).finite_preimage_singleton z :)
+    (of_isPullback hq.isGroupBaseChange.isPullback.flip isSqZeroExt_fstHom.surjective).surj)
+    (@.of_comp _ _ _ hq.schemeMap.left _ (e ▸ inferInstance)),
+        epi_of_epi_left (a • 𝟙 x₀.groupScheme)
   refine (exists_factor_through_isogeny f F fun _ ↦ fun y g ↦ h _ y g ?_).imp fun _ ↦ .imp_right
     (by simp [← hF, ← cancel_epi ((CategoryTheory.Over.map (sqZeroReduction k k)).map (a • 𝟙
     x₀.groupScheme)), ← assoc, (IsPullbackAlong.isGroupBaseChange _).2.2, smul_smul, ← ·, hf])
-  choose S ι _ _ _ h₀ H using exists_finite_kernel_ring G.2
+  choose S ι _ _ _ h₀ H using exists_finite_kernel_ring G.toIsFinite
   obtain ⟨⟨z, rfl⟩, ⟨⟨γ⟩, ⟨o⟩⟩, _, ψ, b, w, -, ⟨e⟩⟩ :=
     H y g, by simpa [specOver.map_bijective.2.exists, h₀] using
     (⟨H (a • ι), @H (specOver _ k[ε]) 0⟩ : _ ∧ _), exists_isSqZeroExt_mod_eps (specOver k[ε] S).hom
   let u : .mk (b ≫ sqZeroReduction k k) ⟶ specOver _ S := homMk _ w
   choose d e using
     fun s ↦ by simpa [specOver.map, u, ← RingHom.sub_mem_ker_iff, e, dvd_def, -map_sub,
-    sub_eq_iff_eq_add] using congr(Spec.preimage ($((mono_of_mono_left ι).1 (u ≫ specOver.map γ)
-    (u ≫ specOver.map (ofId ..) ≫ specOver.map o) (by simpa [-map_smul, *] using L _ h₀ ..))).1 s)
+    sub_eq_iff_eq_add] using congr(Spec.preimage ($((mono_of_mono_left ι).right_cancellation
+    (u ≫ specOver.map γ)
+    (u ≫ specOver.map (ofId ..) ≫ specOver.map o) (by simpa [-map_smul, *] using L _ h₀ ..))).left
+    s)
   simpa [← specOver.map_comp_assoc, *] using congr(z ≫ specOver.map $(show γ.comp γ =
     ((ofId ..).comp o).comp γ by ext s; simp [e s, e (d _), ← Algebra.smul_def, smul_smul]) ≫ ι)
 

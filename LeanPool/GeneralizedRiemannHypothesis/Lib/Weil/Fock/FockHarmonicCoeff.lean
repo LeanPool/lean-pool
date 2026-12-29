@@ -84,8 +84,8 @@ and complex polynomials P, Q with Fock vectors v_P, v_Q (`polyVector`). -/
 @[simp] noncomputable abbrev fockMatrixCoeff := realInner P (realWeil u Q)
 
 lemma fockMatrixCoeff_raiseOp_lowerOp j : fockMatrixCoeff u Q (raiseOp ε j P) = ∑ i,
-  u.1 i j * ε i * fockMatrixCoeff u (lowerOp ε i Q) P ∧ ε j * fockMatrixCoeff u Q
-  (lowerOp ε j P) = ∑ i, conj (u.1 i j) * fockMatrixCoeff u (raiseOp ε i Q) P := by
+  u.val i j * ε i * fockMatrixCoeff u (lowerOp ε i Q) P ∧ ε j * fockMatrixCoeff u Q
+  (lowerOp ε j P) = ∑ i, conj (u.val i j) * fockMatrixCoeff u (raiseOp ε i Q) P := by
   have h (c : ℂ) :=
     (((realInner Q ∘L realWeil u).restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt 0
       (hasDerivAt_realHeisOp (Pi.single j c) P)).unique (by
@@ -111,7 +111,7 @@ lemma realInner_polyVector {ι} [Fintype ι] {ε : ι → ℤˣ} (P : MvPolynomi
 
 /-- The vectors v_P = P(ζ)·exp(−|x|²/2), P a complex polynomial, are dense in the Fock space 𝓕. -/
 lemma denseRange_polyVector : DenseRange (polyVector ε) := let V := (polyVector ε).range.closure
-  have := V.2; (V.ker_mkQ.le congr($((hom_ext fun _ ↦
+  have := V.isClosed'; (V.ker_mkQ.le congr($((hom_ext fun _ ↦
     V.ker_mkQ.ge ((exists_tendsto_weightedNorm fun _ ↦ ENNReal.mul_ne_top (by simp)
     (isRapidDatum_vacVector _) ∘ eq_top_mono (weightedNorm_realHeisOp_le ..)).elim fun _ h ↦
   mem_closure_of_tendsto (by simpa [weightedNorm_zero, eNorm_sub_rev,
@@ -121,16 +121,16 @@ lemma denseRange_polyVector : DenseRange (polyVector ε) := let V := (polyVector
 /-- For u in U(diag ε) with positive block a and negative block d, the block diagonal matrix
 with blocks a and the entrywise conjugate of d. -/
 noncomputable def complexLinearPart :=
-  posProj ε * u * posProj ε + posProj (-ε) * u.1.1ᴴᵀ * posProj (-ε)
+  posProj ε * u * posProj ε + posProj (-ε) * u.val.valᴴᵀ * posProj (-ε)
 
 attribute [local simp] mul_sum sum_mul C_eq_smul_one coeff_homogeneousComponent coeff_pderiv
   complexLinearPart realInner_X_mul linSubst neg_eq_iff_eq_neg raiseOp lowerOp posProj realVac
 
 noncomputable instance : Invertible (complexLinearPart u) :=
-  invertibleOfIsUnitDet _ <| have := (realAction ε).7 u u
+  invertibleOfIsUnitDet _ <| have := (realAction ε).cocycle u u
   by rw [twoBlockTriangular_det₀ _ (ε · = -1), (_ : _ * _ = realMultiplier u * principalMinor u
     (¬ε · = -1)), U.principalMinor_compl] <;> aesop (add simp [principalMinor,
-    realMultiplier, RingHom.map_det, realAction, (u.1.det_ne_zero)], 1% congr)
+    realMultiplier, RingHom.map_det, realAction, (u.val.det_ne_zero)], 1% congr)
 
 omit [Fintype ι] in
 lemma harmonic_induction [Finite ι] {r : Rel ι ι} (S : Submodule ℂ (MvPolynomial ι ℂ))
@@ -153,7 +153,7 @@ attribute [local instance] Prop.linearOrder in
 /-- Let u in U(ε) be block diagonal for labels d, A = (`complexLinearPart` u)⁻¹. If ∂_iQ = 0 for
 all i with d_i = d_j, ε_i ≠ ε_j, then ⟨v_{X_jQ}, ω₀(u)v_P⟩ = ∑_i conj(A_ij) ⟨v_Q,
 ω₀(u)v_{∂_iP}⟩. -/
-lemma fockMatrixCoeff_X_mul {d : ι → κ} (hd : ∀ i j, d i ≠ d j → u.1 i j = 0) P {Q j}
+lemma fockMatrixCoeff_X_mul {d : ι → κ} (hd : ∀ i j, d i ≠ d j → u.val i j = 0) P {Q j}
     (h : ∀ i, d i = d j ∧ ε i ≠ ε j → pderiv i Q = 0) : fockMatrixCoeff u (X j * Q) P = ∑ i,
   (complexLinearPart u)ᴴ⁻¹ j i * fockMatrixCoeff u Q (pderiv i P) := by apply
                           (congrFun (inv_mulVec_eq_vec rfl) j).symm.trans (sum_congr rfl fun i _ ↦
@@ -184,7 +184,7 @@ variable {ι : Type} [Fintype ι] {ε : ι → _} (u : USign ε)
 ∑_i A_ij X_i, A = (`complexLinearPart` u)⁻¹.
 
 Known result: Bargmann–Fock model of the harmonic (oscillator) representation of U(p,q). -/
-lemma fockMatrixCoeff_eq_realInner {κ} {d : ι → κ} (hd : ∀ i j, d i ≠ d j → u.1 i j = 0)
+lemma fockMatrixCoeff_eq_realInner {κ} {d : ι → κ} (hd : ∀ i j, d i ≠ d j → u.val i j = 0)
     : let K := {P | ∀ i j, d i = d j ∧ ε i ≠ ε j → pderiv i (pderiv j P) = 0}
   ∀ Q ∈ K, ∀ P ∈ K, fockMatrixCoeff u Q P = (principalMinor u (ε · = -1))⁻¹ * realInner
     (polyVector ε (linSubst (complexLinearPart u)⁻¹ Q)) P := by

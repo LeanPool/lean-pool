@@ -55,24 +55,24 @@ lemma exp_eq_of_mem_lattice {s t} : x ∈ L → y ∈ L → s = t + B x y - B y 
 lemma poincareSeries_add l (hl : l ∈ L) : h.isAppellHumbert.poincareSeries (x + l) y =
   (h.multiplier l)⁻¹ * exp (-(B l x + B l l / 2)) * h.isAppellHumbert.poincareSeries x y :=
   ((Equiv.addRight ⟨l, hl⟩).tsum_eq _).symm.trans ((tsum_congr (by
-  simp [IsAppellHumbert.poincareTerm, h.isAppellHumbert.3, *, ← exp_add,
+  simp [IsAppellHumbert.poincareTerm, h.isAppellHumbert.semicharacter, *, ← exp_add,
     field]; grind [h.isAppellHumbert.sub_eq_riemannForm])).trans tsum_mul_left)
 
 variable [IsFullRankLattice L]
 
 lemma isContPeriodic_poincareSeries a w : IsContPeriodic L.toAddSubgroup fun x ↦
   h.isAppellHumbert.poincareSeries (F (star a) (x + w)) (F a (x + w)) :=
-  (h.isAppellHumbert.poincareSeries_spec h.3).2.elim fun _ A ↦
+  (h.isAppellHumbert.poincareSeries_spec h.pos).2.elim fun _ A ↦
   ⟨by fun_prop, by simp_all [add_rotate _ _ w, poincareSeries_add,
-  (A.1 _).2, multiplier_eq_exp, action_comm, h.4, h.1, exp_neg, exp_add, field]⟩
+  (A.1 _).2, multiplier_eq_exp, action_comm, h.adjoint, h.map_mem, exp_neg, exp_add, field]⟩
 
 omit [IsFullRankLattice L] in
 private lemma gaussTerm_eq_of_sub_mem {c κ : R} (k : κ = c - star c)
     (x : h.divLattice κ) (y : V) (l : (x : V) - y ∈ L) :
     exp (B x (F (κ * (star β * κ - c)) x)) = exp (B y (F (κ * (star β * κ - c)) y)) := by
   refine h.exp_eq_of_mem_lattice l
-    (h.1 (star β * κ - c) _ (sub_mem x.2 (h.1 (β * κ) _ l))) ?_
-  simp [k, h.4, action_comm, h.6]
+    (h.map_mem (star β * κ - c) _ (sub_mem x.property (h.map_mem (β * κ) _ l))) ?_
+  simp [k, h.adjoint, action_comm, h.star_eq_one_sub]
   ring
 
 seal Finset.sum in
@@ -85,7 +85,7 @@ private lemma hasSum_poincareSeries_mulKernel [IsDomain R] [Module.Finite ℤ R]
   let representatives : L × h.MulKernel κ ≃ h.divLattice κ :=
     ((preimageMkEquivAddSubgroupProdSet (L.toAddSubgroup.addSubgroupOf (h.divLattice κ))
         Set.univ).trans
-      (.prodCongr (L.toAddSubgroup.addSubgroupOfEquivOfLe (h.1 κ)).1
+      (.prodCongr (L.toAddSubgroup.addSubgroupOfEquivOfLe (h.map_mem κ)).toEquiv
         (Equiv.Set.univ _))).symm.trans (Equiv.Set.univ _)
   let multiply : h.divLattice κ ≃ L :=
     (LinearEquiv.ofInjectiveEndo _ (action_injective κ)).subtypeEquivOfSubtype
@@ -93,7 +93,7 @@ private lemma hasSum_poincareSeries_mulKernel [IsDomain R] [Module.Finite ℤ R]
       h.isAppellHumbert.poincareTerm (F (star c) x) (F c x) (multiply (representatives p)))
       (h.isAppellHumbert.poincareSeries (F (star c) x) (F c x)) :=
     (representatives.trans multiply).hasSum_iff.2
-      ((h.isAppellHumbert.poincareSeries_spec h.3).1 ..).hasSum
+      ((h.isAppellHumbert.poincareSeries_spec h.pos).1 ..).hasSum
   refine reindexed.prod_fiberwise fun l ↦ (hasSum_fintype _).congr_fun fun z ↦ ?_
   change h.isAppellHumbert.poincareTerm _ _ ⟨F κ (z.out + l), _⟩ = _
   have sameClass : (z.out : V) - (z.out + l) ∈ L := by
@@ -101,7 +101,7 @@ private lemma hasSum_poincareSeries_mulKernel [IsDomain R] [Module.Finite ℤ R]
   rw [IsAppellHumbert.poincareTerm, h.multiplier_eq_exp, ← exp_sub,
     h.gaussTerm_eq_of_sub_mem k z.out (z.out + l) sameClass, ← exp_add]
   apply congrArg exp
-  simp [k, h.4, action_comm, h.6]
+  simp [k, h.adjoint, action_comm, h.star_eq_one_sub]
   ring
 
 /-- If c − cBar acts invertibly on V, the mean over V/L of x ↦ K(cBarx, cx), times the complex
@@ -116,18 +116,19 @@ lemma isSelfAdjoint_quotMean_pow [IsDomain R] [Module.Finite ℤ R]
   let b : Basis ι ℂ V := finBasis ℂ V
   let e : (ι → ℂ) ≃L[ℂ] V := b.equivFun.symm.toContinuousLinearEquiv
   let μ : Measure V := (realMeasure ι).map e
-  let M (a : R) : Matrix ι ι ℂ := (.pi (B <| b ·) ∘ₗ (F a).1 ∘ₗ e.1.1).toMatrix'
-  have adjoint (a : R) : (M a)ᴴ = M (star a) := ext (by simp [M, e, ← h.2, h.4])
+  let M (a : R) : Matrix ι ι ℂ :=
+      (.pi (B <| b ·) ∘ₗ (F a).toLinearMap ∘ₗ e.toLinearEquiv.toLinearMap).toMatrix'
+  have adjoint (a : R) : (M a)ᴴ = M (star a) := ext (by simp [M, e, ← h.conj_symm, h.adjoint])
   have quadratic (a : R) (x : ι → ℂ) :
       star x ⬝ᵥ M a *ᵥ x = conj (B (F a (e x)) (e x)) := by
-    simp [M, e, dotProduct, ← h.2]
+    simp [M, e, dotProduct, ← h.conj_symm]
   have matrixProduct : M (κ * star c) = M κ * (F (star c)).toMatrix b b :=
     (Matrix.ext (by simp [M, e])).trans (LinearMap.toMatrix'_mul ..)
   have positive : ((M (κ * star c))ᴴ + (M (κ * star c))ᴴᴴ).PosDef := by
     refine .of_dotProduct_mulVec_pos (isHermitian_add_transpose_self _) fun x _ ↦ ?_
     have nonzero : F κ (e x) ≠ 0 := by simpa [map_eq_zero_iff, action_injective]
-    refine (zero_lt_real.2 (h.3 _ nonzero)).trans_eq ?_
-    simp [re_eq_add_conj, h.4, ← h.2, adjoint, quadratic, k, add_mulVec]
+    refine (zero_lt_real.2 (h.pos _ nonzero)).trans_eq ?_
+    simp [re_eq_add_conj, h.adjoint, ← h.conj_symm, adjoint, quadratic, k, add_mulVec]
     ring
   obtain ⟨matrixDetNonzero, actionDetNonzero⟩ : (M κ).det ≠ 0 ∧ (F (star c)).det ≠ 0 := by
     simpa [matrixProduct, and_comm] using IsAccretive.det_ne_zero positive
@@ -142,7 +143,7 @@ lemma isSelfAdjoint_quotMean_pow [IsDomain R] [Module.Finite ℤ R]
   have integralGaussian :
       ∫ x, g c x ∂μ = (conj (M κ).det)⁻¹ * (conj (F (star c)).det)⁻¹ := by
     refine .trans ?_ ((integral_gauss positive 0).trans (by simp [matrixProduct]))
-    simp (disch := fun_prop) [μ, integral_map, g, ← h.2, adjoint, quadratic, k]
+    simp (disch := fun_prop) [μ, integral_map, g, ← h.conj_symm, adjoint, quadratic, k]
   have integralNonzero : ∫ x, g c x ∂μ ≠ 0 := by
     simp [integralGaussian, matrixDetNonzero, actionDetNonzero]
   have translateIntegrable (z : V) (a : ℂ) : Integrable (fun x ↦ a * g c (x + z)) μ :=

@@ -163,14 +163,14 @@ lemma Uniformisation.appell_humbert {A} [AddObj A] {ι V} [Finite ι] [FinComple
   @IsProjEmbedding _ _ ι N A.hom) (c : N.picClass.ParallelogramLaw) : ∃ B χ θ,
   HasThetaCoords u.L (atGeneric u.expMap) N B χ θ ∧ IsPosRiemann B := by
   obtain ⟨e, L, s, hL, O⟩ := u; dsimp at O ⊢
-  let X := (((N.pull (fst A A).1).mul (N.pull (snd A A).1)).pow 2).mul
-    ((N.pull (fst A A + snd A A).1).mul (N.pull (fst A A - snd A A).1)).inv
+  let X := (((N.pull (fst A A).left).mul (N.pull (snd A A).left)).pow 2).mul
+    ((N.pull (fst A A + snd A A).left).mul (N.pull (fst A A - snd A A).left)).inv
   have ⟨w, (⟨o, n⟩ : X.IsFrame w)⟩ := picClass_eq_iff.1 (by simpa using! (c _ _).symm)
-  choose J K using fun x : ComplexPoint A ↦ N.exists_landsIn x.1; have T {x} := hN.1.2 (K x)
-  have h0 {x y} : LandsIn (lift x y).1 (X.opens (fun _ ↦ (J x, J y), J (x + y), J (x - y))) := by
+  choose J K using fun x : ComplexPoint A ↦ N.exists_landsIn x.left; have T {x} := hN.1.2 (K x)
+  have h0 {x y} : LandsIn (lift x y).left (X.opens (fun _ ↦ (J x, J y), J (x + y), J (x - y))) := by
     simp [X, K]
-  let Φ z w := N.transition (J (e w)) (J (e z)) _ (e w).1
-  have {z} : Φ z z = 1 := N.5 _ _ _ (K _)
+  let Φ z w := N.transition (J (e w)) (J (e z)) _ (e w).left
+  have {z} : Φ z z = 1 := N.transition_self _ _ _ (K _)
   have Z {z} : ∀ᶠ w in _, Φ z w ≠ 0 :=
     ((O z).1 (isRegularOn_ofSection 0) (K _)).1.mono (by simp [Φ, T _])
   have hf j {z} := ((O z).1 (hN.1.1 ..).1 (K _)).2.congr (Z.mono fun _ ↦ ((T _).2 j ·.isUnit))
@@ -188,7 +188,7 @@ lemma Uniformisation.appell_humbert {A} [AddObj A] {ι V} [Finite ι] [FinComple
   choose r _ R S H using nhds_zero_basis_norm_lt.eventually_iff.1 (Z.and (hP.eventually_hasSum.and
     (Metric.eball_mem_nhds _ (hP.radius_pos.trans_le (G.radius_le_of_le fun n ↦ by simpa [G] using
     (mul_le_of_le_one_left (norm_nonneg _) (2 ^ n - 4 : ℤ).natAbs.cast_inv_le_one))))))
-  have w := (@measure V (⌊‖·‖ / r⌋₊)).2
+  have w := (@measure V (⌊‖·‖ / r⌋₊)).wf
   have lt {z} (h : ¬‖z‖ < r) : ⌊‖d z‖ / r⌋₊ < ⌊‖z‖ / r⌋₊ := by
     grw [Nat.floor_lt, ← Nat.div_two_lt_floor] <;> simp_all [d, field]
   let c z := (q z z).exp * C (e z) (e z) / C 0 0
@@ -206,7 +206,7 @@ lemma Uniformisation.appell_humbert {A} [AddObj A] {ι V} [Finite ι] [FinComple
     simpa [transition_self, K] using R k)).congr (.mono (tendsto_norm (gt_mem_nhds k))
     (by simp +contextual [F, Φ]))⟩ else (ih _ (lt k)).imp (by simp [F z, k]) fun a ↦
     (((a.pow 4).mul ((h.mul (q.analyticAt_bilinear _).cexp).comp₂ analyticAt_id analyticAt_id)).comp
-    (d.analyticAt z)).congr (.mono (d.2.tendsto z Z) (by simp +contextual [hh · ▸ hd _, *, -F])))
+    (d.analyticAt z)).congr (.mono (d.cont.tendsto z Z) (by simp +contextual [hh · ▸ hd _, *, -F])))
   replace F := (hL · |>.1)
   let W := fun (x, y) ↦ (σ x * σ y) ^ 2 * C (e x) (e y) / σ (x - y) / σ (x + y) / C 0 0
   have hW {u} : AnalyticAt ℂ W u := by
@@ -223,7 +223,7 @@ lemma Uniformisation.appell_humbert {A} [AddObj A] {ι V} [Finite ι] [FinComple
   have constantDerivative (l : L) :
       ∃ a : V →L[ℂ] ℂ, ∀ z, HasFDerivAt (fun w ↦ σ (l + w) / σ w)
         ((σ (l + z) / σ z) • a) z := by
-    have vanishes := F l l.2
+    have vanishes := F l l.property
     have analytic : AnalyticAt ℂ (fun w ↦ σ (l + w) / σ w) 0 := by
       refine (((@hP (l + 0)).comp (by fun_prop)).div (@hP 0) ?_).congr (Z.mono ?_)
       · simp [Φ, transition_self, K, h0]
@@ -231,14 +231,14 @@ lemma Uniformisation.appell_humbert {A} [AddObj A] {ι V} [Finite ι] [FinComple
         have sameTransition : Φ (↑l + 0) (↑l + w) = Φ 0 w := by simp [Φ, vanishes]
         change σ (↑l + w) * Φ (↑l + 0) (↑l + w) / (σ w * Φ 0 w) = σ (↑l + w) / σ w
         rw [sameTransition, mul_div_mul_right _ _ hw]
-    refine exists_const_logDeriv (l := l.1) W_nonzero derivative
+    refine exists_const_logDeriv (l := l.val) W_nonzero derivative
       (fun z ↦ div_ne_zero h0 h0) analytic.differentiableAt fun x y ↦ ?_
     simp [W, vanishes]
     field_simp [h0]
     rw [add_sub_assoc, add_assoc, mul_comm]
   obtain ⟨B, hB, hs⟩ := exists_factor_of_automorphy (L := L) @h0 constantDerivative
   let χ l := σ l / σ 0 / (B l l / 2).exp
-  let θ x := σ x • fun j ↦ N.transition (J (e x)) j (.of ℂ) (e x).1
+  let θ x := σ x • fun j ↦ N.transition (J (e x)) j (.of ℂ) (e x).left
   have doubles (l : V) (hl : l ∈ L) : σ (l + l) = σ l ^ 4 * (q l l).exp := by
     simpa [c, F l hl] using hd l
   have coords : HasThetaCoords L (atGeneric e) N B χ θ := by
@@ -253,8 +253,10 @@ lemma Uniformisation.appell_humbert {A} [AddObj A] {ι V} [Finite ι] [FinComple
   have lineZero : ContinuousLinearMap.toSpanSingletonCLE (𝕜 := ℂ) (E := V) v = 0 := by
     refine linear_ext ⟨e, L, s, hL, O, ‹_›⟩ fun t ↦ OverMorphism.ext ?_
     have alongLine : θ (t • v) = (t * t * B v v / 2).exp • θ 0 :=
-      funext fun i ↦ coords.2.apply_smul_of_nonpos (hf := coords.3 i) v hnonpositive t
-    exact hN.eq_of_isHomogCoords (by simp) (alongLine ▸ coords.4 _) ((coords.4 0).smul (by simp))
+      funext fun i ↦ coords.isAppellHumbert.apply_smul_of_nonpos (hf :=
+          coords.mem_thetaSpace i) v hnonpositive t
+    exact hN.eq_of_isHomogCoords (by
+        simp) (alongLine ▸ coords.hasFieldCoords _) ((coords.hasFieldCoords 0).smul (by simp))
   exact ContinuousLinearMap.toSpanSingletonCLE.map_eq_zero_iff.1 lineZero
 
 end GRH

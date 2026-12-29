@@ -44,13 +44,13 @@ lemma bijective_cmType_restrict : (Φ · |>.comp (maximalRealSubfield L).subtype
 private lemma realIdele_eq_principalIdele_mul_adeleNorm
     (b : (𝔸f (maximalRealSubfield L))ˣ) {s : InfinitePlace L → ℤˣ} (hs : univ.prod s = 1) :
     ∃ (x : (maximalRealSubfield L)ˣ) (y : (𝔸f L)ˣ),
-      (b = 1 → ∀ φ : L →+* ℂ, 0 < s (mk φ) * φ x.1) ∧
+      (b = 1 → ∀ φ : L →+* ℂ, 0 < s (mk φ) * φ x.val) ∧
       b = principalIdele x * y.map (adeleNorm (maximalRealSubfield L) L) := by
   let K := maximalRealSubfield L
   algebraize [Ω.fieldEmb L]
   obtain ⟨χ, _⟩ := exists_char_of_isCyclic (K := K) (isQuadraticExtension L).isCyclic
   let f := (abelianLift χ).comp (artinMap _)
-  have S b : f (principalIdele b) = 1 ↔ 0 < ∏ w, Φ w b.1.1 :=
+  have S b : f (principalIdele b) = 1 ↔ 0 < ∏ w, Φ w b.val.val :=
     ((RingHom.equivRatAlgHom ..).bijective.comp bijective_cmType_restrict).prod_comp
     (· b.1) ▸ by simp [char_artinMap_principalIdele_eq_one_iff fun c h e ↦
     h.false_of_isTotallyComplex (c := (⟨c, e⟩ : ker χ)), f, lt_def, ← norm_eq_prod_embeddings]
@@ -62,7 +62,8 @@ private lemma realIdele_eq_principalIdele_mul_adeleNorm
   lift trace K L y to Kˣ using .mk0 _ (by simp [·] at ha) with a
   have ⟨x, z, c⟩ :=
     (char_artinMap_eq_one_iff χ (b / principalIdele a)).1 ((f.ker.mul_mem_iff_of_index_two
-    ((isQuadraticExtension L).2 ▸ index_ker_char_artinMap ..)).2 ∘ by unfold r; split <;> simp <;>
+    ((isQuadraticExtension L).finrank_eq_two' ▸ index_ker_char_artinMap ..)).2 ∘ by
+    unfold r; split <;> simp <;>
     norm_cast <;> simp_all [asymm] <| univ.prod_pos fun w _ ↦ ha (Φ w))
   refine ⟨a * x, z, fun m φ ↦ ?_, ?_⟩
   · simpa [r, m, field] using mul_pos (ha φ)
@@ -73,19 +74,19 @@ private lemma realIdele_eq_principalIdele_mul_adeleNorm
 /-- L CM. A conjugation-invariant finite idele t is x z zBar, x ∈ L^×, with any signs of product 1
 if t = 1. For real a ∈ L^×, a z zBar = 1 forces ∏Φ_w(a) > 0. A splitting character is −1 on
 the uniformiser at every w = wBar. -/
-lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.1 = ↑t → ∀ s : InfinitePlace L → ℤˣ, ∏ w,
-  s w = 1 → ∃ x z, (t = 1 → ∀ φ, 0 < s (mk φ) * φ x.1) ∧ t = principalIdele x * (z * star z)) ∧
-  (∀ a z, star a.1 = ↑a → principalIdele (a : Lˣ) * (z * star z) = 1 → 0 < ∏ w, Φ w a.1) ∧
+lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.val = ↑t → ∀ s : InfinitePlace L → ℤˣ, ∏ w,
+  s w = 1 → ∃ x z, (t = 1 → ∀ φ, 0 < s (mk φ) * φ x.val) ∧ t = principalIdele x * (z * star z)) ∧
+  (∀ a z, star a.val = ↑a → principalIdele (a : Lˣ) * (z * star z) = 1 → 0 < ∏ w, Φ w a.val) ∧
   ∀ [SplittingChar L] (w : FinPlace L), star w = w → υ.atUnif w = -1 := by
   let K := maximalRealSubfield L
   algebraize [Ω.fieldEmb L]
   obtain ⟨χ, _⟩ := exists_char_of_isCyclic (K := K) (isQuadraticExtension L).isCyclic
   have v {P} := by simpa [pair_complexConj_eq_univ] using (forall_mem_insert 1 {complexConj L} P).2
   let f := (abelianLift χ).comp (artinMap _)
-  let J := Units.map (finAdeleIncl K L).1
+  let J := Units.map (finAdeleIncl K L).toMonoidHom
   have N {x z} : J (principalIdele x * z.map (adeleNorm ..)) = principalIdele (x.map K.subtype) *
       (z * star z) := by aesop
-  have S b : f (principalIdele b) = 1 ↔ 0 < ∏ w, Φ w b.1.1 :=
+  have S b : f (principalIdele b) = 1 ↔ 0 < ∏ w, Φ w b.val.val :=
     ((RingHom.equivRatAlgHom ..).bijective.comp bijective_cmType_restrict).prod_comp
     (· b.1) ▸ by simp [char_artinMap_principalIdele_eq_one_iff fun c h e ↦
     h.false_of_isTotallyComplex (c := (⟨c, e⟩ : ker χ)), f, lt_def, ← norm_eq_prod_embeddings]
@@ -100,8 +101,9 @@ lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.1 = ↑t → ∀ s : 
     (((FinPlace.isPlaceOver_placeOver _).artinAt_trivial_iff_decompGroup_le χ).1 fun x ↦
     (A (locIdele _ x) prod_const_one).elim fun a ⟨y, d⟩ ↦ ?_) w rfl).2 _ (complexConj_ne_one L) c⟩
   rcases upsilon_atUnif_mul_star w,
-    (upsilon_eq_atUnif_zpow w (x := (a.map K.subtype).map toAdele.1 * (finIdeleIncl y * star
-    (finIdeleIncl y))) fun u e ↦ by erw [← congr($(N).1 u), ← d.2, adeleMap_apply _ rfl,
+    (upsilon_eq_atUnif_zpow w (x := (a.map K.subtype).map toAdele.toMonoidHom *
+        (finIdeleIncl y * star
+    (finIdeleIncl y))) fun u e ↦ by erw [← congr($(N).val u), ← d.2, adeleMap_apply _ rfl,
     locIdele_of_ne (exists_gal_comap_eq ·.symm |>.elim (v e.symm (by bound)))]; simp).symm
   simp_all only [map_mul, MonoidHom.coe_comp, comp_apply, fieldLt, le_bot_iff, fieldEq, val_one,
     Int.cast_one, one_mul, _root_.mul_right_inj, exists_and_left, exists_apply_eq_apply', and_true,
@@ -118,9 +120,9 @@ lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.1 = ↑t → ∀ s : 
   change f (principalIdele a) * f (y.map (adeleNorm K L)) = 1
   rw [normSymbol, mul_one]
   apply (S a).2
-  have normsPositive : (0 : ℂ) < ∏ w, (‖Φ w a.1.1‖ : ℂ) :=
+  have normsPositive : (0 : ℂ) < ∏ w, (‖Φ w a.val.val‖ : ℂ) :=
     Finset.prod_pos fun w _ ↦ by simp
-  have value : (∏ w, Φ w a.1.1) / (∏ w, (‖Φ w a.1.1‖ : ℂ)) = 1 := by assumption
+  have value : (∏ w, Φ w a.val.val) / (∏ w, (‖Φ w a.val.val‖ : ℂ)) = 1 := by assumption
   rw [(div_eq_iff normsPositive.ne').1 value, one_mul]
   exact normsPositive
 

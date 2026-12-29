@@ -43,10 +43,10 @@ lemma IsCutBessel.continuous_sieveVector : Continuous (sieveVector F) := .of_at 
     fun_prop (disch := simp [ne_of_gt])
   have nearby : ∀ᶠ c : ℕ → ℂˣ in 𝓝 p, Γ.IsHead 𝔰.ϱ c := by
     refine (Set.finite_Iic _).eventually_all.2 fun i l ↦ ?_
-    have h : ‖(∏ a ∈ range i, p a)⁻¹.1‖ ≤ L ^ 1 := head i l
-    have spread : ‖(∏ a ∈ range i, p a)⁻¹.1‖ < L + 1 := h.trans_lt (by simp)
+    have h : ‖(∏ a ∈ range i, p a)⁻¹.val‖ ≤ L ^ 1 := head i l
+    have spread : ‖(∏ a ∈ range i, p a)⁻¹.val‖ < L + 1 := h.trans_lt (by simp)
     have partialProduct : ContinuousAt
-        (fun a : ℕ → ℂˣ ↦ (∏ k ∈ range i, a k)⁻¹.1) p := by fun_prop
+        (fun a : ℕ → ℂˣ ↦ (∏ k ∈ range i, a k)⁻¹.val) p := by fun_prop
     simpa only [Γ, RealPlaceSizes.gauge, Set.mem_ofPred_eq, pow_one] using
       partialProduct.norm.eventually_le_const spread
   let g (i : I × I) (c : ℕ → ℂˣ) (x : 𝔰.G₁) : ℂ :=
@@ -94,7 +94,7 @@ private lemma IsCutBessel.top_band_step [Nonempty I] (p q : ℕ → ℂˣ) (ξ :
     (hF.complexLevel.measureH_spec.1.mono unitriGroup_inf_floorGroup_last.ge) (by simp)
     ((ite_eq_right (by simp)).trans (ite_eq_left rfl)) (Place.ae_isUnit.mono fun
       | _, ⟨z, rfl⟩ => ?_)
-  by_cases! hl : ‖z.1‖ ≤ 1
+  by_cases! hl : ‖z.val‖ ≤ 1
   · simp [sieveVector, hl, hF.k_eq]
   let (a : ℕ) : SFinite (heisenbergMeasure a ∗ₘ hF.complexLevel.floorMeasure a) := by
     unfold Measure.mconv
@@ -106,7 +106,8 @@ private lemma IsCutBessel.top_band_step [Nonempty I] (p q : ℕ → ℂˣ) (ξ :
   erw [← stackMeasure_top, grouped, v]
   simp only [sieveVector, normCorrelation, unitOrOne_val, update_self, weylElem_update,
     CStarModule.inner_smul_right_real, CStarModule.inner_smul_left_real, cellChart_mem,
-    inner_besselCorrelation _ c F.2 x y, _root_.mul_inv_rev, inner_conj_symm, Complex.real_smul,
+    inner_besselCorrelation _ c F.continuous_toFun x y, _root_.mul_inv_rev, inner_conj_symm,
+    Complex.real_smul,
     Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_pow, Complex.ofReal_natCast,
     Complex.ofReal_prod, ← mul_assoc _ _ (integral ..), ne_eq, Fin.val_last, cellDensity,
     lt_self_iff_false, ↓reduceIte, sphereDensity, toReal_mul, realFrameGram_cellChart hl,
@@ -155,22 +156,22 @@ private lemma IsCutBessel.top_band_step [Nonempty I] (p q : ℕ → ℂˣ) (ξ :
 
 private lemma IsCutBessel.full_bessel : Place.IsBessel W 1 := by
   have hW : IsBesselFunction rep W := hF.isBesselFunction .full
-  refine ⟨hW.1, fun u hu y ↦ ?_⟩
+  refine ⟨hW.toIsBoundedMeasurable, fun u hu y ↦ ?_⟩
   rw [Units.val_one, one_mul]
   change W (u * y) = wave (simpleRootSum u) • W y
-  exact hW.2 u hu y
+  exact hW.map_U u hu y
 
 private lemma IsCutBessel.error_bessel : Place.IsBessel (⇑F - ⇑W) 1 := by
   have B : IsBesselFunction rep F := hF.isBesselFunction .cut
   have hW : IsBesselFunction rep W := hF.isBesselFunction .full
-  obtain ⟨_, _, a⟩ := B.1
-  obtain ⟨_, _, d⟩ := hW.1
+  obtain ⟨_, _, a⟩ := B.toIsBoundedMeasurable
+  obtain ⟨_, _, d⟩ := hW.toIsBoundedMeasurable
   refine (⟨⟨by fun_prop, _,
     (norm_sub_le_of_le (a _) <| d ·)⟩, by
       intro u hu y
       rw [Units.val_one, one_mul]
       change F (u * y) - W (u * y) = wave (simpleRootSum u) • (F y - W y)
-      rw [B.2 u hu y, hW.2 u hu y, smul_sub]⟩ :
+      rw [B.map_U u hu y, hW.map_U u hu y, smul_sub]⟩ :
     Place.IsBessel (⇑F - ⇑W) 1)
 
 private lemma IsCutBessel.band_pairing (V : 𝔰.G₁ → EuclideanSpace ℂ I)
@@ -289,7 +290,7 @@ private lemma IsCutBessel.band_comparison (p q : ℕ → ℂˣ) (x : 𝔰.G₁) 
   have c := hF.isCut_complexLevel
   let Γ := hF.gauge
   let δ := hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1
-  have k := hF.band_pairing F c.1
+  have k := hF.band_pairing F c.toIsBessel
   have error := hF.band_pairing (⇑F - ⇑W) hF.error_bessel
   change hF.complexLevel.formModulus 0 p q F x 1 ≤
     ‖δ x‖ₑ ^ 2 + 2 * hF.complexLevel.formMajorant 0 p q F (F - W) x
@@ -396,12 +397,13 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     fun i p q h y ↦ ite_eq_left h ▸ hF.norm_floorForm_le h y.unit (by simp)
     (·.formModulus_sq_le_of_heads c h · ⟨⟩ rfl (by simp))⟩, fun σ h p q e f ↦ by
     -- the isometry clause
-    by_cases! t : ‖(p 𝔰.ϱ).1‖ ≤ 1
+    by_cases! t : ‖(p 𝔰.ϱ).val‖ ≤ 1
     · simp [sieveVector, hF.k_eq, *]
     obtain ⟨k, k', rfl⟩ := cartan_decomposition h e t
     simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, ↓reduceIte, sieveVector,
       normCorrelation, CStarModule.inner_smul_right_real, CStarModule.inner_smul_left_real,
-      ne_eq, cellChart_mem, inner_besselCorrelation _ c F.2 (x p q), _root_.mul_inv_rev,
+      ne_eq, cellChart_mem, inner_besselCorrelation _ c F.continuous_toFun (x p q),
+      _root_.mul_inv_rev,
       inner_conj_symm, Complex.real_smul, Complex.ofReal_mul, Complex.ofReal_div,
       Complex.ofReal_pow, Complex.ofReal_natCast, Complex.ofReal_prod, mul_eq_mul_left_iff,
       mul_eq_zero, _root_.div_eq_zero_iff, Complex.ofReal_eq_zero, sqrt_eq_zero',
@@ -411,7 +413,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     nth_rw 2 [← integral_mul_left_eq_self (μ := (volume : Measure 𝔰.G₁).prod volume)
       _ (embedH k, embedH k)]
     simp [mul_assoc, ← map_inv _ k',
-      -map_inv, B.3, weylElem_mul_left_comm]⟩
+      -map_inv, B.map_H, weylElem_mul_left_comm]⟩
   · obtain h | rfl := hi.lt_or_eq
     · simpa [h, wave] using Γ.integral_floorForm_succ (p := p) (q := q) c ⟨i, h⟩
         (hF.formConst : ℂ) ξ (hF.lintegral_formMajorant_ne_top hi)

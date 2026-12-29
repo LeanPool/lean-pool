@@ -60,9 +60,9 @@ instance : IsSchemeTheoreticallyDominant ‹ValuativeArc O›.genericPt := gener
 over O. -/
 lemma bijective_restrict_genericPt [IsProper A.hom] : (toUnit (Over.mk genericPt) ≫ · : _ →
   (_ ⟶ A)).Bijective := ⟨fun _ _ e ↦ ext (ext_of_isDominant_of_isSeparated A.hom (by simp)
-  genericPt congr($e.1) :), (have ⟨⟨l⟩⟩ :=
+  genericPt congr($(e).left) :), (have ⟨⟨l⟩⟩ :=
     (eq_valuativeCriterion.le _ _ _ inferInstance).1 ⟨O, ℂ, _, _, ⟨·.w.trans genericPt_eq⟩⟩
-  ⟨homMk _ l.3, ext ((genericPt_eq =≫ _).trans l.2)⟩)⟩
+  ⟨homMk _ l.3, ext ((genericPt_eq =≫ _).trans l.fac_left)⟩)⟩
 
 /-- For a family s of sections of A over Spec O, O a valuation ring of ℂ, the complex point of A
 given by s(z) at the generic point. -/
@@ -161,7 +161,7 @@ lemma of_affine (hU : IsAffineOpen U) (h : ∀ᶠ w in 𝓝 w₀, LandsIn (φ w)
     exists_eq_pow_mul_of_isAffineOpen _ _ hU _ ‹_›
   have nonzero : PointFn.ofSection H _ (φ w₀) ≠ 0 :=
     isUnit_iff_ne_zero.mp ((landsIn_basicOpen h.self_of_nhds H).mp (landsIn_iff_mem.mpr m))
-  have c := hQ.1 (k <| ![G, H] ·)
+  have c := hQ.comp (k <| ![G, H] ·)
   refine .imp_right (c.2 (((proj 0).analyticAt _).div (((proj 1).analyticAt _).pow n) (by aesop)))
     (eventually_and.1 ((h.and ((c.1.apply_nhds 1).eventually_ne nonzero)).mono fun w _ ↦ ?_))
   have := congr(PointFn.ofSection $e.symm _ (φ w))
@@ -175,9 +175,9 @@ lemma of_isHomogCoords {s b} (hN : @IsProjEmbedding X (Spec R) ι N s) (hp : ∀
   Q (p · i)) (h : ∀ᶠ w in 𝓝 w₀, N.IsHomogCoords
   (φ w) (p w)) (hb : ∀ w, φ w ≫ s = b := by intro; apply Over.w) : HasGermAt Q φ w₀ :=
   h.self_of_nhds.ne_zero.elim fun i a ↦ have ⟨u, _, s, V⟩ := hN.exists_affine_chart i
-  have E := (((hQ.1 hp).1.apply_nhds i).eventually_ne a).and h
-  of_affine u (E.mono (by aesop)) (s.forall.2 fun F ↦ (hQ.1 hp).2 (.aeval_mvPolynomial (proj ·
-  |>.analyticAt _ |>.div ((proj i).analyticAt _) a) (F.map (preimage b).1)) (E.mono (by aesop)))
+  have E := (((hQ.comp hp).1.apply_nhds i).eventually_ne a).and h
+  of_affine u (E.mono (by aesop)) (s.forall.2 fun F ↦ (hQ.comp hp).2 (.aeval_mvPolynomial (proj ·
+  |>.analyticAt _ |>.div ((proj i).analyticAt _) a) (F.map (preimage b).hom')) (E.mono (by aesop)))
 
 /-- Let W be proper over R with finitely many jointly monomorphic maps π_l to projective
 R-schemes, and φ a family of complex points over one point b. If each π_l∘φ pulls regular
@@ -188,7 +188,7 @@ lemma of_jointly_mono {W : Over (Spec R)} [p : IsProper W.hom] {Z : ι → _} (�
   b := by intro; apply Over.w) : HasGermAt Q φ w₀ := by
   choose ν N _ hN using ((hasProjEmbedding_iff _).1 <| e ·)
   choose p hp k using (h · |>.exists_isHomogCoords (hN _).1)
-  exact of_isHomogCoords (isProjEmbedding_pi π hN H) (fun i ↦ (hQ.1 (hp · (i _))).2
+  exact of_isHomogCoords (isProjEmbedding_pi π hN H) (fun i ↦ (hQ.comp (hp · (i _))).2
     (g := (∏ l, · l)) (ContDiffAt.analyticAt (by fun_prop)) .rfl) (.mono (.all k) (by
     simp_all [landsIn_iInf, Finset.prod_eq_zero_iff])) o
 
@@ -218,7 +218,7 @@ lemma comp_hom (p : X ⟶ Y) : IsJet (φ · ≫ p) w₀ ℓ (τ ≫ p) := (h _ <
 lemma congr (e : φ =ᶠ[𝓝 w₀] ψ) : IsJet ψ w₀ ℓ τ :=
   (by erw [← (e.fun_comp _).fderiv_eq, ← e.eq_of_nhds]; apply h · ·)
 
-lemma fst_comp : specMap (fstHom ℂ ℂ M).1 ≫ τ =
+lemma fst_comp : specMap (fstHom ℂ ℂ M).toRingHom ≫ τ =
   φ w₀ := have ⟨U', a⟩ := exists_isAffineOpen_landsIn (φ w₀)
   by apply point_eq_of_ofSection_eq a.1 <;> simp_all [isRegularOn_ofSection _ _, h U' 0]
 
@@ -234,12 +234,13 @@ lemma HolomorphicAt.comp (h : HolomorphicAt φ (g v₀)) (hg : AnalyticAt ℂ g 
 for every ℂ-linear map ℓ from the continuous dual of the parameter space P to M. -/
 lemma HolomorphicAt.exists_isJet (h : HolomorphicAt φ w₀) ℓ : ∃ τ, IsJet (M := M) φ w₀ ℓ τ :=
   have H {U} a s := @h U _ (isRegularOn_ofSection s) (landsIn_iff_mem.2 a)
-  have C {f g} (e : f =ᶠ[𝓝 w₀] g) := congr(inl $e.eq_of_nhds + inr (ℓ $e.fderiv_eq.1))
+  have C {f g} (e : f =ᶠ[𝓝 w₀] g) := congr(inl $e.eq_of_nhds + inr (ℓ $(e.fderiv_eq).toLinearMap))
   let j {U} (a : _ ∈ U) : Γ(X, U) →+* _ := by
     use! fun s ↦ inl (PointFn.ofSection s _ (φ w₀)) + inr (ℓ (fderiv ℂ (PointFn.ofSection s _ <|
       φ ·) w₀)) <;> simp [C ((H a 0).1.mono fun _ ↦ (ofSection_eq · 1 ▸ map_one _)), fderiv_fun_add,
       (H a _).2.differentiableAt]
-  ⟨map (colimit.desc _ ⟨_, by use (ofHom <| j ·.1.2), fun _ V _ ↦ by ext; exact C ((H V.1.2
+  ⟨map (colimit.desc _ ⟨_, by use (ofHom <| j ·.1.2), fun _ V _ ↦ by
+      ext; exact C ((H V.unop.property
     0).1.mono fun _ ↦ ofSection_map _ _)⟩) ≫ X.fromSpecStalk _, fun _ _ b ↦ have a :=
       (landsIn_fromSpecStalk (landsIn_iff_mem.1 b)); ⟨a.comp _, by erw [isRegularOn_ofSection,
       ofSection_fromSpecStalk, colimit.ι_desc_apply] <;> tauto⟩⟩
@@ -272,7 +273,7 @@ lemma HolomorphicAt.isFirstOrderConst_of_nsmul {𝒜 : Over X} [AddObj 𝒜] {φ
       exact t.fst_comp.trans (by simp))
   hd (𝟙 _) n).1 (by simpa [isUnit_iff_isUnit_fst]) (by
             simp_rw [smul_sub, sub_eq_zero, ← comp_nsmul]
-            ext; exact (t.comp_hom _).unique k))).1)) : τ = _).subst t
+            ext; exact (t.comp_hom _).unique k))).left)) : τ = _).subst t
 
 /-- Let O act on A = V/L by linear F_a on V and by matrices m_a in dim V coordinates at 0. Some
 ρ-eigenline of m contains the image of m_b − ρ(c) iff some ρ-eigenline of F contains that of
@@ -288,16 +289,18 @@ lemma Uniformisation.hasSignature_iff {O g} [CommRing O] [ModuleObj O A] {F : O 
   have N v : IsInfinitesimal _ (h.pointEquiv (τ v)) :=
     OverMorphism.ext (((k v).fst_comp =≫ _).trans (by simp [Z]))
   let D := LinearMap.pi fun j ↦ (fderiv ℂ (PointFn.ofSection (z j) _ <|
-    atGeneric u.expMap · ≫ p.1) 0).1
+    atGeneric u.expMap · ≫ p.1) 0).toLinearMap
   have d v : tangentCoords z (h.pointEquiv (τ v)) =
     inr ∘ D v := by simp [isRegularOn_ofSection _ _, tangentCoords, τ, Z, D, (k v).comp_hom _ U,
     IsGroupBaseChange.pointEquiv, by simpa using (J.2 (map_id _ =≫ s)).1]
   let D := D.linearEquivOfInjective (.of_ker _ fun v _ ↦
-    (u.immersive_of_isPullback h.1 0).2 v ((congr($(J.1.eq_zero_of_tangentCoords
-    (J.2 rfl).1 (N v) (by simp [*])).1).trans (by simp [Z])).subst ((k v).comp_hom _))) (by simpa)
+    (u.immersive_of_isPullback h.isPullback 0).2 v ((congr($(J.1.eq_zero_of_tangentCoords
+    (J.2 rfl).1 (N v) (by simp [*])).left).trans (by simp [Z])).subst ((k v).comp_hom _))) (by
+    simpa)
   have M a v : D (F a v) = m a *ᵥ D v := by simpa [d, mulVec_eq_sum, snd_sum, ← map_smul,
     ← (by ext; exact ((isJet_comp_iff (by fun_prop) (u.immersive _).1).2 ((F a).map_zero ▸
-    k _)).unique (by simpa [hF, ← comp_left] using (k v).comp_hom (τ := (τ v).1) (a • 𝟙 A).1) :
+    k _)).unique (by
+    simpa [hF, ← comp_left] using (k v).comp_hom (τ := (τ v).left) (a • 𝟙 A).left) :
     τ (F a v) = a • τ v)] using! congr(snd ∘ $(((J.2 rfl).2 (N v)).1 a))
   simp [HasSignature, ↓reindex_equiv D.symm, ← D.apply_eq_iff_eq, M, ext_iff_mulVec,
     reindex_equiv (D.symm.dualMap ≪≫ₗ (dotProductEquiv ..).symm).symm, vecMulVec_mulVec]

@@ -53,7 +53,7 @@ abbrev permModule {Δ} [Group Δ] [TopologicalSpace Δ] [DiscreteTopology Δ] Y 
   Y] := of ⟨⟨fun g : G × Δ ↦ .pi fun x : Y ↦ A.ρ g.1 ∘ₗ .proj (g.2⁻¹ • x), by aesop⟩, by aesop⟩
 
 variable {l n U Q i z m j A} (φ : ∀ A : DiscreteModule R G,
-  FiniteKilledFixedInj l U.1.1 z 1 A → ℚ≥0)
+  FiniteKilledFixedInj l U.toOpenSubgroup.toSubgroup z 1 A → ℚ≥0)
 
 lemma FiniteKilledFixedInj.of_isShortExact {B M ι π} (s : A.IsShortExact ι (π : Hom B M)) :
   B.FiniteKilledFixedInj n Q z m → A.FiniteKilledFixedInj n Q z m ∧ M.FiniteKilledFixedInj n Q z
@@ -75,7 +75,7 @@ some g^(l^i) acting trivially. -/
   DiscreteModule R G, FiniteKilledFixedInj n Q z m A → Prop} (H : ∀ g ∈ P, ∃ i, g ^ l ^ i ∈ Q) (h :
   ∀ A c, FiniteKilledFixedInj l P z m A → p A c) (k : ∀ {A B C ι π} (s : IsShortExact ι π) c,
   p A (c.of_isShortExact s).1 → p C (c.of_isShortExact s).2 → p B c) : ∀ B c, p B c :=
-  (invImage (Module.length R ·.V) inferInstance).2.fix fun B ih ⟨f, a, t, i⟩ ↦
+  (invImage (Module.length R ·.V) inferInstance).wf.fix fun B ih ⟨f, a, t, i⟩ ↦
   (IsPGroup.card_eq_or_dvd (G := Multiplicative B) (⟨j, e ▸ a ·⟩)).elim (h _ _ ⟨f,
   card_le_one_iff_subsingleton.1 ·.le |>.rec (by tauto)⟩) fun d ↦ (exists_prime_addOrderOf_dvd_card'
   (G := FixedPoints.addSubgroup (P.map B.ρ.toHomUnits) B) l (((IsPGroup.card_modEq_card_fixedPoints
@@ -95,39 +95,43 @@ variable (R l U) [IsTopologicalGroup G] [CompactSpace G] (w : ∀ g, ⁅z, g⁆ 
 
 /-- Sylow's theorem for G/U: for a compact group G, an open normal subgroup U and a prime l,
 some open subgroup P ⊇ U has index prime to l, and each g in P has g^(l^k) ∈ U for some k. -/
-lemma exists_open_sylow : ∃ P : OpenSubgroup G, U.1.1 ≤ P ∧ l.Coprime P.1.index ∧
+lemma exists_open_sylow : ∃ P : OpenSubgroup G, U.toOpenSubgroup.toSubgroup ≤ P ∧
+    l.Coprime P.toSubgroup.index ∧
   ∀ g ∈ P, ∃ k, g ^ l ^ k ∈ U := have P : Sylow l _ := default
-  ⟨⟨_, isOpen_mono (le_comap_mk' _ P.1) U.1.2⟩, le_comap_mk' .., by simp [P.not_dvd_index,
-  index_comap, F.1.coprime_iff_not_dvd],
+  ⟨⟨_, isOpen_mono (le_comap_mk' _ P.toSubgroup) U.toOpenSubgroup.isOpen'⟩, le_comap_mk' .., by
+      simp [P.not_dvd_index,
+  index_comap, F.out.coprime_iff_not_dvd],
     (by simpa [Subtype.ext_iff, ← mk_pow] using! P.isPGroup ⟨·, ·⟩)⟩
 
 include w in
 /-- Let z be central modulo U. Some normal S in Δ = G/U satisfies: for finite A killed by l,
 fixed by U, with z − 1 injective, and finite Δ/S-sets Y, Fun(Y, A) keeps these properties,
 and meets Higman's criterion for U if some Y → ℤ/l has trace 1 over Δ/S. -/
-lemma exists_permModule_isHigmanProjective : ∃ S : Subgroup (G ⧸ U.1.1), ∃ _ : S.Normal,
+lemma exists_permModule_isHigmanProjective : ∃ S : Subgroup (G ⧸ U.toOpenSubgroup.toSubgroup),
+    ∃ _ : S.Normal,
   ∀ {A : DiscreteModule R G}, A.FiniteKilledFixedInj l U z 1 →
   ∀ Y [Finite Y] [MulAction (_ ⧸ S) Y], let := compHom Y (mk' S)
   let B :=
-    (A.permModule Y).restrictAlong ⟨.prod (.id G) (mk' U.1), .prodMk continuous_id continuous_mk⟩
+    (A.permModule Y).restrictAlong ⟨.prod (.id G) (mk' U.toOpenSubgroup),
+        .prodMk continuous_id continuous_mk⟩
   B.FiniteKilledFixedInj l U z 1 ∧ ∀ a : Y → ZMod l, (∀ y, ∑ g : _ ⧸ S, a (g⁻¹ • y) = 1) →
     B.IsHigmanProjective U :=
   by
     obtain ⟨j, n, notDivides, orderEq⟩ :=
-      WfDvdMonoid.max_power_factor (orderOf_pos (@mk _ _ U z)).ne' F.1
-    let S : Subgroup (G ⧸ U.1.1) := zpowers (↑z ^ l ^ j)
+      WfDvdMonoid.max_power_factor (orderOf_pos (@mk _ _ U z)).ne' F.out
+    let S : Subgroup (G ⧸ U.toOpenSubgroup.toSubgroup) := zpowers (↑z ^ l ^ j)
     have normalS : S.Normal := ⟨by
       rintro _ ⟨i, rfl⟩ ⟨g⟩
       exact ⟨i, eq_mul_inv_of_mul_eq (((commutatorElement_eq_one_iff_commute.1
         ((eq_one_iff _).2 (w g))).pow_left _).zpow_left i)⟩⟩
     have cardS : Nat.card S = n := by
-      simp [S, card_zpowers, orderOf_pow, orderEq, F.1.pos]
-    have powerInS : (↑z : G ⧸ U.1.1) ^ l ^ j ∈ S := mem_zpowers _
+      simp [S, card_zpowers, orderOf_pow, orderEq, F.out.pos]
+    have powerInS : (↑z : G ⧸ U.toOpenSubgroup.toSubgroup) ^ l ^ j ∈ S := mem_zpowers _
     refine ⟨S, normalS, ?_⟩
     intro A ⟨_, killed, trivial, injective⟩ Y _ _ _ B
     let : Module (ZMod l) A := AddCommGroup.zmodModule killed
     have action (g : G) (f : B) (y : Y) :
-        B.ρ g f y = A.ρ g (f ((mk' S (↑g : G ⧸ U.1.1))⁻¹ • y)) := rfl
+        B.ρ g f y = A.ρ g (f ((mk' S (↑g : G ⧸ U.toOpenSubgroup.toSubgroup))⁻¹ • y)) := rfl
     refine ⟨⟨Pi.finite, fun f ↦ funext fun y ↦ killed (f y), ?_, ?_⟩, ?_⟩
     · intro g hg f
       funext y
@@ -140,14 +144,15 @@ lemma exists_permModule_isHigmanProjective : ∃ S : Subgroup (G ⧸ U.1.1), ∃
       funext y
       have value : (A.ρ z ^ l ^ j) (f y) = f y := by
         have fixedValue : B.ρ (z ^ l ^ j) f y = f y := congrFun fixedPower y
-        have powerActsTrivially : (mk' S) ((↑(z ^ l ^ j)) : G ⧸ U.1.1) = 1 := by
-          change mk' S ((↑z : G ⧸ U.1.1) ^ l ^ j) = 1
+        have powerActsTrivially : (mk' S) ((↑(z ^ l ^ j)) : G ⧸ U.toOpenSubgroup.toSubgroup) =
+            1 := by
+          change mk' S ((↑z : G ⧸ U.toOpenSubgroup.toSubgroup) ^ l ^ j) = 1
           exact (eq_one_iff _).2 powerInS
         rw [action, powerActsTrivially, inv_one, one_smul, map_pow] at fixedValue
         exact fixedValue
       have frobenius (x : A) : (A.ρ z ^ l ^ j) x = ((A.ρ z - 1) ^ l ^ j) x + x := by
         simpa [killed] using LinearMap.congr_fun
-          ((Commute.one_right (A.ρ z - 1)).add_pow_prime_pow_eq F.1 j) x
+          ((Commute.one_right (A.ρ z - 1)).add_pow_prime_pow_eq F.out j) x
       exact iterate_injective injective (l ^ j) (a₂ := 0)
         (by simpa [frobenius, ← pow_apply_eq_iterate] using value)
     · intro a trace
@@ -156,12 +161,12 @@ lemma exists_permModule_isHigmanProjective : ∃ S : Subgroup (G ⧸ U.1.1), ∃
       refine ⟨.pi fun y ↦ (a y / Nat.card S) • Pi.evalAddMonoidHom (fun _ ↦ A) y,
         fun f ↦ funext fun y ↦ ?_⟩
       have traceOverGroup :
-          ∑ g : G ⧸ U.1.1, a ((mk' S g)⁻¹ • y) = (Nat.card S : ZMod l) :=
+          ∑ g : G ⧸ U.toOpenSubgroup.toSubgroup, a ((mk' S g)⁻¹ • y) = (Nat.card S : ZMod l) :=
         calc
-          _ = ∑ p : ((G ⧸ U.1.1) ⧸ S) × S, a (p.1⁻¹ • y) :=
+          _ = ∑ p : ((G ⧸ U.toOpenSubgroup.toSubgroup) ⧸ S) × S, a (p.1⁻¹ • y) :=
             S.groupEquivQuotientProdSubgroup.sum_comp fun p ↦ a (p.1⁻¹ • y)
           _ = Nat.card S := by simp [sum_prod_type_right, trace y]
-      change (∑ g : G ⧸ U.1.1, fun x : Y ↦ B.ρ g.out
+      change (∑ g : G ⧸ U.toOpenSubgroup.toSubgroup, fun x : Y ↦ B.ρ g.out
         ((AddMonoidHom.pi fun y ↦ (a y / Nat.card S) • Pi.evalAddMonoidHom (fun _ ↦ A) y)
           (B.ρ g.out⁻¹ f)) x) y = f y
       simp only [Finset.sum_apply, action, AddMonoidHom.pi_apply, AddMonoidHom.smul_apply,
@@ -180,7 +185,7 @@ lemma eq_one_of_prod_quotient.{u, v} (Δ : Type (max u v)) {X : Type v} [Group �
   (mem_orbit_of_mem_orbit ·))ᶜ * f (Δ ⧸ stabilizer Δ y)) (H : ∀ K : Subgroup Δ, f (X × Δ ⧸ K) = 1) :
   ∀ K : Subgroup Δ, f (Δ ⧸ K) = 1 := WellFoundedLT.fix fun K ih ↦ by
   rw [← pow_eq_one_iff_left, ← H, (h (X × Δ ⧸ K)).2 (x, ⟦1⟧), pow_succ, (by aesop :
-  stabilizer Δ _ = K), ← (((measure _).2.fix fun Y r _ _ p ↦ (isEmpty_or_nonempty Y).elim
+  stabilizer Δ _ = K), ← (((measure _).wf.fix fun Y r _ _ p ↦ (isEmpty_or_nonempty Y).elim
   (fun _ ↦ by simp [h]) fun ⟨y⟩ ↦ (p
   y).exists_rep.rec fun g e ↦ (h _).2 (g⁻¹ • y) ▸ mul_mem (r _ (card_subtype_lt (by tauto)) ⟨(p ·),
   by simp⟩) ((eq_or_lt_of_le (b := K) fun _ a ↦ by simpa [← e] using congr(p $a)).elim (· ▸
@@ -234,7 +239,7 @@ lemma IsMultiplicative.eq_one_of_isHigmanProjective :
     let := act 0
     obtain ⟨⟨⟩, _⟩ := PSigma.mk _ (discreteTopology_bot (Perm Λ.ker)), @Unique.mk' (Δ ⧸ ⊤) _
       subsingleton_quotient_top
-    let H : Subgroup (G × Perm Λ.ker) := ⟨⟨⟨{p | ∀ y z, (p.2 y).1 - p.2 z = (p.1 : Δ) • (y -
+    let H : Subgroup (G × Perm Λ.ker) := ⟨⟨⟨{p | ∀ y z, (p.2 y).val - p.2 z = (p.1 : Δ) • (y -
       z)}, by simp_all [-Subtype.forall]⟩, by simp⟩, (by simp [eq_inv_smul_iff, ← · _])⟩
     let s e : G →ₜ* H :=
       .mk (.mk' (fun g ↦ ⟨(g, (act e).toPerm ↑↑g), fun _ _ ↦ by
@@ -245,8 +250,8 @@ lemma IsMultiplicative.eq_one_of_isHigmanProjective :
           fun_prop)
     let P₀ := ((MonoidHom.fst ..).domRestrict H).ker
     have power (g : H) (hg : g ∈ P₀) : g ^ l = 1 := by
-      change g.1.1 = 1 at hg
-      ext <;> simp [hg, congr($(ext (g := .addLeft (g.1.2 0)) (by simpa [hg, Subtype.ext_iff,
+      change g.val.1 = 1 at hg
+      ext <;> simp [hg, congr($(ext (g := .addLeft (g.val.2 0)) (by simpa [hg, Subtype.ext_iff,
         sub_eq_iff_eq_add'] using (g.2 · 0))) ^ l)]
     have tw e B a : ∀ b, φ (restrictAlong B (s 0)) a = φ (restrictAlong B (s e)) b :=
       restrictAlong_value_eq (R := R) (l := l) (U := U) φ h k P₀ power

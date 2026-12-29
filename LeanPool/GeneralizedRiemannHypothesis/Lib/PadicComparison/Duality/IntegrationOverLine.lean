@@ -121,7 +121,7 @@ variable {N N' : AbFunctor (TestOver A)} {d ι} [Fintype ι]
 tautological point x placed before the d points of t. -/
 def LineStage.consTautPoint (t : LineStage A d) : LineStage A (d + 1) :=
   ⟨t.Θ.onElements (X := projLineAlong _), t.line_formula.onElements, (cons ·.2
-  _), (funext <| cases ·.2 (congrFun (t.points.2 _)))⟩
+  _), (funext <| cases ·.2 (congrFun (t.points.property _)))⟩
 
 /-- Integrating out the first parameter of r: pull back to the points of P¹, apply r with the
 tautological point as first parameter, and integrate over the line. -/
@@ -235,7 +235,7 @@ lemma isGood_topPoints_of_surjective {J d θ} (k : Surjective (@lerayHirsch _ _ 
       apply congrArg
       exact (I.zerosEquiv K (φ.sectionsPrecomp t.points)).eq_symm_apply.2
         (((mapThenComp_comp map_homClass).congr (mapThenComp_comp map_homClass)).1
-          congr(mapThenComp _ b $((I.zerosEquiv ..).1.4 _)))⟩
+          congr(mapThenComp _ b $((I.zerosEquiv ..).toEquiv.right_inv _)))⟩
   let E := ((elementsProj X ⋙ 𝟭 (TestOver A)) ⋙ X).Elements
   have maximalKernel (c : E) (q : Ideal _) (hq : q.IsMaximal) : ∃ (c' : E) (f : c ⟶ c'),
       RingHom.ker ((ringOf (elementsProj _ ⋙ elementsProj X ⋙ 𝟭 _)).map f).hom = q := by
@@ -245,20 +245,21 @@ lemma isGood_topPoints_of_surjective {J d θ} (k : Surjective (@lerayHirsch _ _ 
   have movedKernel := I.exists_move_kernel
     ((Theory.locallyConstant.onElements (X := X).onZeros I).onElements (X := _ ⋙ X))
     maximalKernel
-    (fun r ↦ ⟨_, fun f ↦ funext fun j ↦ (r j).2 f⟩) (fun _ hr ↦ funext hr)
-    (projLinePow.component ⟨_, fun f ↦ f.hom.map_val⟩) (projLinePow.component ⟨_, fun f ↦ f.2⟩)
+    (fun r ↦ ⟨_, fun f ↦ funext fun j ↦ (r j).property f⟩) (fun _ hr ↦ funext hr)
+    (projLinePow.component ⟨_, fun f ↦ f.hom.map_val⟩) (projLinePow.component ⟨_,
+        fun f ↦ f.map_val⟩)
     (pullbackAlong ((elementsProj _).whiskerLeft (abCoker.π _))
       (.homClass ((elementsProj _).whiskerLeft I.constToZeros)))
   obtain ⟨β, moved⟩ :=
     ((isBijective_relFreeAb_taut (I.topPoints.whisker (elementsProj X))).bijective_totalH.2.comp
       k).exists.1 movedKernel
-  refine D.isGood_of_integrate_params I (β.1.restrict β) a id (fun i ↦ operations i)
+  refine D.isGood_of_integrate_params I (β.support.restrict β) a id (fun i ↦ operations i)
     fun t q' w ↦ ?_
   have pairing :
-      ∑ i : β.1, mapThenComp (restrictAlong t.g) ((operations i).app t w) (β i) =
+      ∑ i : β.support, mapThenComp (restrictAlong t.g) ((operations i).app t w) (β i) =
         comp (TotalH.map (restrictAlong (sectionLift (X := X) t.g t.points)) (lerayHirsch θ _ β) :)
           (I.extendToZeros t.Θ t.points w) := by
-    simp_rw [show lerayHirsch θ _ β = _ from (β.1.sum_coe_sort _).symm, map_sum,
+    simp_rw [show lerayHirsch θ _ β = _ from (β.support.sum_coe_sort _).symm, map_sum,
       AddMonoidHom.finsetSum_apply]
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     exact (mapThenComp_comp (map_restrictAlong_restrictAlong (elementsProj X)

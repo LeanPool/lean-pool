@@ -73,7 +73,7 @@ lemma zariski_dense_unitary [Finite Φ] x P
     ((analyticOnNhd_evalMat.comp (fun _ _ ↦ .comp (exp_analytic _)
       (f := I • (· • (-ℜ y).1 + ℑ y)) (by fun_prop)) (by simp)).eq_of_frequently_eq
       analyticOnNhd_const (((hasDerivAt_id 0).ofReal_comp.tendsto_nhdsNE one_ne_zero).frequently
-        (.of_forall fun t ↦ h _ (congrFun (selfAdjoint.expUnitary (t • -ℜ y + ℑ y)).2.1)))) I
+        (.of_forall fun t ↦ h _ (congrFun (selfAdjoint.expUnitary (t • -ℜ y + ℑ y)).property.1)))) I
 
 lemma posDef_cauchy_schwarz {ι} [Fintype ι] {M} (h : PosDef M) (x :
   ι → ℂ) y : ‖star x ⬝ᵥ M *ᵥ y‖ ^ 2 ≤
@@ -200,7 +200,8 @@ f+1. Some integer c>0, at most L^{3L} whenever L ≥ ∑_τ∑_{q≤h<|n_τ|} h�
 vector η satisfy c·K_γ·K_{κ'} = `toPoly` η, kernels `weylKernel` at the permutation arrays of f and
 `rowPos`. -/
 lemma exists_smul_weylKernel_mul_eq_toPoly {κ₀ q} (f : ∀ τ, _ ≃ Fin (rankAt n τ)) (p : ∀ τ a,
-  (rowPos n τ a).1 ≤ f τ a + 1) (hq : ∀ τ, ∀ i < q, κ' τ i = 0) (h₀ : ∀ τ, ∀ h ∈ Ioo 0 (rankAt n τ),
+  (rowPos n τ a).val ≤ f τ a + 1) (hq : ∀ τ, ∀ i < q, κ' τ i = 0) (h₀ : ∀ τ,
+  ∀ h ∈ Ioo 0 (rankAt n τ),
   κ₀ τ h = (κ' + γ) τ h) : ∃ c : ℤ, 0 < c ∧
   (∀ L, ∑ τ, ∑ h ∈ Ico q (rankAt n τ), h * κ₀ τ h ≤ L → c ≤ (L ^ L) ^ 3) ∧ ∃ η, c • (weylKernel n γ
   (permArray f) * weylKernel n κ' (permArray (rowPos n)) : MatrixPoly _ ℤ) = toPoly n κ₀ η := by

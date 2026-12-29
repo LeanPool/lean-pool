@@ -121,14 +121,14 @@ private lemma lineDegree_error_bound {P} {D : Data P} (j : D.LiftIndex) :
 
 private lemma carrier_minimum_comparison {P} {D : Data P} (j : D.LiftIndex)
     (x : GRH.G D.E ((1 : Fin (2 * D.m) → ℤˣ) ⊕ᵥ (-1 : Fin D.m → ℤˣ)))
-    (g : GRH.G D.E (D.signsW j.1))
+    (g : GRH.G D.E (D.signsW j.val))
     (hx : (√(5 * D.b * D.x₁))⁻¹ ≤ ((signedSpace ..).move x).firstMinimum)
     (hl : (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum)
     (h4 : card D.CarrierIndex ≤ D.t) (n : card (D.RowIndex ⊕ PadIndex j) ≤ D.t)
     (w : InfinitePlace D.E) :
     let S := signedSpace D.E ((1 : Fin (2 * D.m) → ℤˣ) ⊕ᵥ (-1 : Fin D.m → ℤˣ))
-    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.1)).neg.sum (stdSpace D.E (Fin (2 * D.m +
-      (D.m - j.1)))))
+    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.val)).neg.sum (stdSpace D.E (Fin (2 * D.m +
+      (D.m - j.val)))))
     (D.b ^ 7 * D.x) * ‖Φ w ((D.N₁ : D.E) / ((D.piGBar ^ 2 : 𝓞 D.E) : D.E))‖ ≤
       √(2 * Real.pi * (Φ w (WeilData.j : D.E)).im) * ((S.move x).hom
         (T.move (G.sum (g, 1)))).firstMinimum := by
@@ -153,11 +153,11 @@ private lemma natural_sum_kernel {P} {D : Data P} (j : D.LiftIndex)
     (f : Matrix D.CarrierIndex (BigIndex j) (D.untwistedModulus 2).ResRing → ℂ)
     (hf : (∑ u, f u • traceChar u) = fun x ↦
       Ψ x.toRows₁ * (Pi.single (inclMatrix _ e) 1 : _ → ℂ) x.toRows₂)
-    (g : GRH.G D.E (D.signsW j.1)) (b : D.LineChoice)
+    (g : GRH.G D.E (D.signsW j.val)) (b : D.LineChoice)
     (cl : ∀ N, carrierForm D.E D.m ∈ rapidOfLevel (signedSpace ..) N) :
     let S := signedSpace D.E ((1 : Fin (2 * D.m) → ℤˣ) ⊕ᵥ (-1 : Fin D.m → ℤˣ))
-    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.1)).neg.sum (stdSpace D.E (Fin (2 * D.m +
-      (D.m - j.1)))))
+    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.val)).neg.sum (stdSpace D.E (Fin (2 * D.m +
+      (D.m - j.val)))))
     (∑ i, f i * fNatural j (i, b) g) =
       ∫ z, (carrierForm D.E D.m z *
         modKernel S T (upsilonU1 ^ D.m) (carrierChar j) (D.untwistedModulus 2) Ψ (linePoly j)
@@ -188,14 +188,14 @@ private lemma natural_sum_reproduction {P} {D : Data P} (j : D.LiftIndex)
     (f : Matrix D.CarrierIndex (BigIndex j) (D.untwistedModulus 2).ResRing → ℂ)
     (hf : (∑ u, f u • traceChar u) = fun x ↦
       Ψ x.toRows₁ * (Pi.single (inclMatrix _ e) 1 : _ → ℂ) x.toRows₂)
-    (g : GRH.G D.E (D.signsW j.1)) (y : GInf D.E (D.signsW j.1))
+    (g : GRH.G D.E (D.signsW j.val)) (y : GInf D.E (D.signsW j.val))
     (c : D.LineChoice → ℂ)
     (cl : ∀ N, carrierForm D.E D.m ∈ rapidOfLevel (signedSpace ..) N) :
     let S := signedSpace D.E ((1 : Fin (2 * D.m) → ℤˣ) ⊕ᵥ (-1 : Fin D.m → ℤˣ))
-    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.1)).neg.sum (stdSpace D.E (Fin (2 * D.m +
-      (D.m - j.1)))))
+    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.val)).neg.sum (stdSpace D.E (Fin (2 * D.m +
+      (D.m - j.val)))))
     let 𝔪 := D.untwistedModulus 2
-    let ι (y : GInf D.E (D.signsW j.1)) : GInf D.E (padSigns j) := (G.sum ((y, 1), 1)).1
+    let ι (y : GInf D.E (D.signsW j.val)) : GInf D.E (padSigns j) := (G.sum ((y, 1), 1)).1
     let ψ : GRH.G D.E (1 ⊕ᵥ -1) → ℂ := carrierForm D.E D.m *
       (fun z ↦ modKernel S T (upsilonU1 ^ D.m) (carrierChar j) 𝔪 Ψ (linePoly j) z
         (G.sum (g, 1) * (ι y, 1)))
@@ -210,9 +210,9 @@ private lemma natural_sum_reproduction {P} {D : Data P} (j : D.LiftIndex)
   refine Finset.sum_congr rfl fun b _ ↦ ?_
   simp only [mul_assoc, ← Finset.mul_sum]
   congr 1
-  let U := GRH.G D.E ((-1 : Fin j.1 → ℤˣ) ⊕ᵥ
-    (1 : Fin (2 * D.m + (D.m - j.1)) → ℤˣ))
-  let embed : GRH.G D.E (D.signsW j.1) × U →* GRH.G D.E (padSigns j) := G.sum
+  let U := GRH.G D.E ((-1 : Fin j.val → ℤˣ) ⊕ᵥ
+    (1 : Fin (2 * D.m + (D.m - j.val)) → ℤˣ))
+  let embed : GRH.G D.E (D.signsW j.val) × U →* GRH.G D.E (padSigns j) := G.sum
   have groupArg : embed (g * (y, 1), 1) = embed (g, 1) * (ι y, 1) := by
     calc
       _ = embed ((g, 1) * ((y, 1), 1)) := congrArg embed (by simp)
@@ -255,7 +255,7 @@ lemma Data.exists_fNatural_approx {P} {D : Data P} (j : D.LiftIndex) :
   ∃ (K₀ : _ → ℂ) (C ε : ℝ), 4 * ε * (5 * D.b) ^ (7 * nStar D) + ε < ‖K₀ 1‖ ∧ (∀ y, ‖K₀ y‖ ≤ C) ∧
   ∀ g, (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum → ∃ c : _ → ℂ, ∀ y, ‖∑ a,
   c a * fNatural j a (g * (y, 1)) - K₀ y‖ ≤ maxOpNorm y ^ (6 * nStar D) * ε := by
-  obtain ⟨hm, ⟨h4, n⟩, hr, b2, cl, _, ho, cH⟩ := (by simp [card_neg_signsW, j.2.2, *] :
+  obtain ⟨hm, ⟨h4, n⟩, hr, b2, cl, _, ho, cH⟩ := (by simp [card_neg_signsW, j.property.2, *] :
     negCount (padSigns j) = D.m), (by simp [↓card_rowIndex]; grind : card D.CarrierIndex ≤ D.t ∧
     card (D.RowIndex ⊕ PadIndex j) ≤ D.t), negIndex_posRowIndex_spec j, D.nStar_bounds,
     carrierForm_spec D.m_even (isTameFor_twistedChi (c := 2) j 1)
@@ -329,16 +329,17 @@ lemma Data.exists_fNatural_approx {P} {D : Data P} (j : D.LiftIndex) :
     · exact lineDegree_error_bound j
   · intro g hl
     let S := signedSpace D.E ((1 : Fin (2 * D.m) → ℤˣ) ⊕ᵥ (-1 : Fin D.m → ℤˣ))
-    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.1)).neg.sum (stdSpace D.E (Fin (2 * D.m +
-      (D.m - j.1)))))
+    let T := (D.spaceW j).sum ((stdSpace D.E (Fin j.val)).neg.sum (stdSpace D.E (Fin (2 * D.m +
+      (D.m - j.val)))))
     let 𝔪 := D.untwistedModulus 2
     obtain ⟨Ψ, hΨ⟩ := norm_modKernel_sub_realInner_le (S := S) (g := x)
       (𝔪 := 𝔪) T (hasWeight_upsilonU1_pow _) pb
       (div_ne_zero (NeZero.ne (D.N₁ : D.E)) v0)
       (by simpa [𝔪, Modulus.reduction_eq_zero_iff, ideal_untwistedModulus_eq_span,
         Ideal.mem_span_singleton, ↓dvd_def, -Subtype.forall, ← mul_assoc,
-        mul_right_comm _ α.1, ← map_pow, ← map_mul, -Nat.cast_mul, ↓div_mul_cancel₀ _ v0,
-        -Subtype.exists] using! fun z : Ô D.E ↦ mul_right_comm _ _ z.1 ▸ mul_mem P.N₁_mul_α_mem z.2)
+        mul_right_comm _ α.val, ← map_pow, ← map_mul, -Nat.cast_mul, ↓div_mul_cancel₀ _ v0,
+        -Subtype.exists] using! fun z : Ô D.E ↦ mul_right_comm _ _ z.val ▸
+        mul_mem P.N₁_mul_α_mem z.property)
       (.sum (g, 1)) (D.b ^ 7 * D.x) (2 * nStar D) (HasLogBound.pos D)
       (carrier_minimum_comparison j x g (xl _ le_rfl) hl h4 n)
       (by grw [card_prod, card_prod, h4, n]; use D.nat_lt_of_hasLogBound) (linePoly j) rfl degree

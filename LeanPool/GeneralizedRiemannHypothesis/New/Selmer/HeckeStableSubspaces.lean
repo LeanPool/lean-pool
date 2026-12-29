@@ -90,7 +90,7 @@ lemma isConjSelfDual_of_attached [ThePrime j] [PadicIso j] {M} {f : Gf D.E n →
       cycInv_eq_of_isFrob y, Nat.choose, *] at *
     grind)))
   cases k.even_or_odd <;> simp_all [trace_eq_neg_charpoly_nextCoeff, nextCoeff,
-    field, coeff_zero_eq_eval_zero, by simpa using (r g⁻¹).1.charpoly_inv]⟩
+    field, coeff_zero_eq_eval_zero, by simpa using (r g⁻¹).val.charpoly_inv]⟩
 
 attribute [local simp] Units.ext_iff Units.smul_def cycInv in
 /-- Let R satisfy `IsConjSelfDual` for j and `IsFiniteTypeAt` at the conjugate of A. Then it
@@ -101,20 +101,24 @@ lemma local_clauses_of_conjPlace {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {R : 
   ∧ (∀ κ, HasJumpsAt R (conjPlace A) (jumps κ j) → HasJumpsAt R A (jumps κ j)) ∧ ∀ s ∈ inertiaGroup
   _ (conjPlace A), ∀ Q, PolyKillsAt R (conjPlace A) s Q → PolyKillsAt R A (conjGal s⁻¹) Q := by
   let r' := twistByChar (cycCharIn _ Ω ℓ ^ j.pred)⁻¹ (.mk' (transposeGL <| R ·⁻¹) (by simp))
-  choose P h using (.twist (fun x hx h ↦ transpose_injective (hd.2 _ (span_mono (by simp [-map_inv])
-    (apply_mem_span_image_of_mem_span (transposeLinearEquiv ..).1 hx))
+  choose P h using (.twist (fun x hx h ↦ transpose_injective (hd.nondeg _ (span_mono (by
+      simp [-map_inv])
+    (apply_mem_span_image_of_mem_span (transposeLinearEquiv ..).toLinearMap hx))
     (by simpa [← trace_transpose_mul x] using h ·⁻¹))) _ :
     IsTraceNondeg r').exists_conj_of_trace_eq _ (.id ..)
-    (hd.2.comp conjGal ⟨fun _ _ _ ↦ ⟨_, conjGal_conjGal _⟩⟩).hasSemiprimeSpan (by simp [hd.3])
+    (hd.nondeg.comp conjGal ⟨fun _ _ _ ↦ ⟨_, conjGal_conjGal _⟩⟩).hasSemiprimeSpan (by
+        simp [hd.trace_conj])
   choose a b d using local_clauses_of_retract cmConj starRingAut.toRingHom (by simp)
     (by simp [conjGal]) (Homeomorph.mk
-    ⟨_, _, conjGal_conjGal, conjGal_conjGal⟩).isOpenEmbedding Filter.univ_mem (fun g _ ↦ h g) P.4
+    ⟨_, _, conjGal_conjGal, conjGal_conjGal⟩).isOpenEmbedding Filter.univ_mem (fun g _ ↦
+    h g) P.inv_val
   choose z q t using fun [H : PadicPlaceEmbedding D.E (conjPlace A) ℓ] ↦
     (fun e ↦ And.intro (jump_eq_of_pairing (σ := decompRep r' _) hf.2 (dotProductEquiv ..) (-j.pred)
     e (γ := ·) (u := ·)) (hf.2.of_pairing le_rfl _ _ e)) (by simp [r', H.cyclotomicGp_eq_cycChar,
     mulVec_transpose, ← dotProduct_mulVec, @Algebra.smul_def ℤ_[ℓ]])
   refine ⟨a ⟨(hf.1 · |>.mono fun s b h ↦ by simp [b h, cycChar_of_mem_inertiaGroup ℓ h ‹_›]), @q⟩,
-    fun κ h ↦ b P.3 fun H γ τ hτ u ↦ ?_, fun s hs Q h ↦ d _ ⟨⟩ ⟨fun l ↦ ?_, @fun H _ n w ↦ ?_⟩⟩
+    fun κ h ↦ b P.val_inv fun H γ τ hτ u ↦ ?_, fun s hs Q h ↦ d _ ⟨⟩ ⟨fun l ↦ ?_, @fun H _ n w ↦
+    ?_⟩⟩
   · erw [@z H, ← h hτ]
     simp only [jumps, AlgEquiv.toRingEquiv_toRingHom, RingEquiv.toRingHom_eq_coe, Nat.cast_sum,
       Multiset.count_map, Nat.pred_eq_sub_one, sub_neg_eq_add, conjPlace]
@@ -135,7 +139,7 @@ lemma orthogonal_mem_invtSubmodule_hecke (hT : ∀ w hw hS X,
 isotypic vectors do. -/
 lemma le_of_isotypic_mem {N : Submodule ℂ O.FormV} (hT : ∀ w hw hS X,
   Z ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule) (h : ∀ (x : Isotypic ..), ∀ v ∈ Z,
-  v.toSmoothForm ∈ x.1 ∧ v.toSmoothForm ≠ 0 → v ∈ N) : Z ≤ N := (gciMapComap (f := toSmoothForm)
+  v.toSmoothForm ∈ x.val ∧ v.toSmoothForm ≠ 0 → v ∈ N) : Z ≤ N := (gciMapComap (f := toSmoothForm)
   Subtype.val_injective).l_le_l_iff.1 (.trans (le_span_isSphericalOff _ (S := .image O.placeAt ⊤)
   (by
     simp only [LE.le, Submodule.mem_map, top_eq_univ, mem_levelSpace, MonoidHom.one_apply, one_smul,

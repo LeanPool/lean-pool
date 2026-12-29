@@ -43,7 +43,7 @@ def Shape.bandConst := volU 𝔰.k / volU 𝔰.r * π ^ ((2 * 𝔰.ϱ + 1) * �
 variable {𝔰} (y : 𝔰.G₁) {I : Type} [Fintype I] (b) (W : 𝔰.G₁ → EuclideanSpace ℂ I) (deg f)
 
 /-- For y in G₁, the infimum of ‖sy‖ + 1 (operator norm) over s in the Bessel subgroup S. -/
-def besselSize := ⨅ s : besselS, ‖(s.1 * y).1.1‖ + 1
+def besselSize := ⨅ s : besselS, ‖(s.val * y).val.val‖ + 1
 
 /-- The size `besselSize` of y is at most b^(6ϱ+8); the cut Bessel function vanishes where this
 fails. -/
@@ -81,8 +81,8 @@ def HasSchurBound rep B D := ∃ V : _ → C(_, _), W = V [] ∧ ∀ w, IsBessel
 /-- The tensor J(w_p y) of `besselCorrelation` times √c_G·√(|p_ϱ|² −
 1)^(k−1)·|I|⁻¹·∏_{a<ϱ}|p_a|^(k+1+2(ϱ−a−1)), where w_p is the Weyl element of length ϱ, k =
 |κ|, c_G = `Shape.openCellConst`. -/
-def normCorrelation p := (√𝔰.openCellConst * √(‖(p 𝔰.ϱ).1‖ ^ 2 - 1) ^ (𝔰.k - 1) / card I * ∏ a ∈
-  .range 𝔰.ϱ, ‖(p a).1‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) • besselCorrelation volume W
+def normCorrelation p := (√𝔰.openCellConst * √(‖(p 𝔰.ϱ).val‖ ^ 2 - 1) ^ (𝔰.k - 1) / card I * ∏ a ∈
+  .range 𝔰.ϱ, ‖(p a).val‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) • besselCorrelation volume W
   (weylElem 𝔰.ϱ p * y)
 
 /-- Band limits: the forms J are a `SieveSystem` on ℂ with bottom bound (1 + b⁻¹⁰)/deg and explicit
@@ -128,7 +128,7 @@ structure BesselSystem where
   /-- The representation that acts on the Bessel function values. -/
   (rep)
   tail : IsCutPair b f rep W
-  irreducible M : (∀ h, Commute M (rep h).1) → M ∈ range (scalar I)
+  irreducible M : (∀ h, Commute M (rep h).val) → M ∈ range (scalar I)
   hasSchurBound : ∀ P ≥ b ^ 5, HasSchurBound (W .full) rep P (.ofReal deg⁻¹ * card I)
   eight_mul_rank_le : 8 * 𝔰.r ≤ b
   /-- The spectral bounds for the cut Bessel function. -/

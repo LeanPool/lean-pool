@@ -80,7 +80,7 @@ lemma realInner_realPairWeil_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP 
     pderiv_eq_zero_of_notMem_vars ∘ Set.notMem_subset (MvPolynomial.mem_supported.1 hP)]
   all_goals simp [← linSubst_mul, ← U.principalMinor_coe_inv, ← inv_eq_conj, holMinors_ite_sign,
     one_kronecker, jacobi_complementary_minor, ← fun w ↦ prod_fiberwise' s' fun σ ↦
-    principalMinor (u w) (σ * s · = 1) / (u w).1.1.det, zpow_add₀, field,
+    principalMinor (u w) (σ * s · = 1) / (u w).val.val.det, zpow_add₀, field,
     zpow_sub₀, div_pow, prod_ne_zero_iff, neg_eq_iff_eq_neg]
 
 /-- For signature (p,q) and a definite second space of rank n′, the product over places of the
@@ -90,14 +90,14 @@ lemma prod_letterMinor_mem_holomorphicData {O} (ho : @IsPosFirstOrder (p ⊕ q) 
   p ↪ n') d γ : let Q := ∏ w, ∏ _ : Fin d, letterMinor w i inl
   Q ≠ 0 ∧ polyVector _ Q ∈ holomorphicData (E := E) (1 ⊕ᵥ -1) 1 O (fun _ ↦ -d ⊕ᵥ card n') γ 0 := by
   apply prod_mem_holomorphicData ho (by tauto) fun w ↦
-    IsLayering.joint_highest_prod_det (l := 0) ⟨const _ i.2, ?_, ?_, by tauto⟩
+    IsLayering.joint_highest_prod_det (l := 0) ⟨const _ i.inj', ?_, ?_, by tauto⟩
     ⟨const (Fin d) inl_injective, ?_, ?_, ?_⟩ rfl <;> simp [filter_eq']
 
 lemma realPairWeil_mem_span_pairedDetProd i {Y : Matrix n' n' E} (hY : IsUnit Y) d γ y :
   realPairWeil (s := 1 ⊕ᵥ -1) (s' := 1) γ 0 (1, y) (polyVector _ (∏ w, ∏ _ : Fin d,
   letterMinor w i (@inl p q))) ∈ span ℂ (.range fun I : _ → Fin d → _ ↦
   polyVector _ (pairedDetProd (X ⟨·, ·, inl ·⟩) fun w k ↦ (Y.map (Φ w)).submatrix (I w k) id)) := by
-  choose M e using fun w ↦ (hY.map (Φ w).mapMatrix).unit.mulRight.surjective (y w).1.1ᵀ
+  choose M e using fun w ↦ (hY.map (Φ w).mapMatrix).unit.mulRight.surjective (y w).val.valᵀ
   rw [realPairWeil_polyVector]
   · simp_rw [map_prod]
     rw [prod_congr _ _ fun w ↦
@@ -163,16 +163,18 @@ lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN :
   rotate_left 2
   · have' convolutionZero := congrFun (realConv_eq_zero_of_lift_eq_zero
       (isSharp_modDatum T b _ (inclMatrix _ e)ᵀ ..) _
-      (forall_mem_image.2 (congrFun <| ψ.2.2 ⟨·, (𝔪.mem_principalLevel_iff hN _).2 ·⟩)) ψ.2.1 _ (by
+      (forall_mem_image.2 (congrFun <| ψ.2.2 ⟨·, (𝔪.mem_principalLevel_iff hN _).2 ·⟩)) ψ.property.1
+      _ (by
       ext y; choose p g w _ using
         exists_eq_map_mul_rep_mul T.embFin (principalLevel _ N) (·.out_eq) y.2
       rw [show y = T.ratEmbed g * ↑p.out * ↑w * ((T.ratEmbed g⁻¹ * y).1, 1) by aesop,
         lift_mul_right,
         lift_mul_right, ThetaKernel.fixesLeft_lift _ _ ⟨g, rfl⟩, pairWeil_integrated_right c,
-        (by simpa [hc.apply_det_eq_one w.2.1, modDatum, (𝔪.mem_principalLevel_iff hN _).1] using
-        (pairWeil_modDatum_Kf S T c b 𝔪 1 ⟨_, w.2.1⟩) :)]
+        (by simpa [hc.apply_det_eq_one w.property.1, modDatum,
+        (𝔪.mem_principalLevel_iff hN _).1] using
+        (pairWeil_modDatum_Kf S T c b 𝔪 1 ⟨_, w.property.1⟩) :)]
       exact mem_span.1 (hs p _) (.proj _ ∘ₗ (pairThetaKer ..).liftBilin.flip _ ∘ₗ
-        ((integrated _).flip _).1).ker (by aesop)) γ' _) x
+        ((integrated _).flip _).toLinearMap).ker (by aesop)) γ' _) x
     all_goals try revert convolutionZero
     all_goals simp [*, (hQ.2 (realInner Q₀)).eq_holMinorsPi_mul ho hd (by
       rw [conj_modelInner, ← modelInner_weilRep (realAction _) <| pairHomInf ⟨·, 1⟩]
@@ -180,6 +182,7 @@ lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN :
       eq_zero_of_modelInner_self.mt, mul_left_comm (holMinorsPi ..)]
   all_goals simp [*, mul_add, mul_left_comm (holMinorsPi ..), integral_add,
     fun ψ : rapidOfLevel S N ↦
-      IsBoundedMeasurable.integrable_mul_comp (.of ψ.2.1.2.bounded ψ.2.1.1.1) hi (x * ⟨·, 1⟩)]
+      IsBoundedMeasurable.integrable_mul_comp (.of ψ.property.1.2.bounded ψ.property.1.1.continuous)
+          hi (x * ⟨·, 1⟩)]
 
 end GRH

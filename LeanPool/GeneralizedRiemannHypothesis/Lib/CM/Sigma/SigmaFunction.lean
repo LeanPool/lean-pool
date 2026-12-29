@@ -234,7 +234,7 @@ uniformisation. -/
 lemma exists_sigma : ∃ f ∈ L.hermitianForm.thetaSpace (sigmaSign L), f.Odd ∧ deriv f 0 = 1 := by
   let ⟨f, hf, hf0⟩ := (@isAppellHumbert_hermitianForm L).exists_theta_ne_zero
   have hg := sub_mem hf (hf.imp (·.comp differentiable_neg) (by simp_all [neg_div, ↓neg_add]))
-  have e m := hf.2 _ (mem_lattice.2 ⟨m, 1, rfl⟩) ((m * L.1 + L.2) / -2)
+  have e m := hf.2 _ (mem_lattice.2 ⟨m, 1, rfl⟩) ((m * L.ω₁ + L.ω₂) / -2)
   refine ⟨_, Submodule.smul_mem _ _ hg, ?_, (deriv_const_mul_field _).trans (inv_mul_cancel₀
     ((thetaSpace_two_eq_span hg (fun E ↦ L.ω₁_div_two_notMem_lattice (((thetaSpace_two_eq_span
     (thetaShift_mem hf (L.ω₂ / 2)) (by simpa using

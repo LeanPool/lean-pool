@@ -113,7 +113,8 @@ lemma sum_coords_nablaBasis (h : f ∈ nablaFam R n κ) : ∑ i,
 /-- Over any commutative ring R and for any exponents e_τ, the polynomials b_i · ∏_τ
 det(y_τ)^{e_τ}, with b_i the basis minor products for κ, are linearly independent over R. -/
 lemma PolyRep.linearIndependent_nablaBasis_mul_detPow : LinearIndependent R (nablaBasis R n κ · *
-  detPow R n e) := linearIndependent_nablaBasis.map_injOn (.mulRight ..) isRegular_detPow.2.injOn
+  detPow R n e) := linearIndependent_nablaBasis.map_injOn (.mulRight ..)
+  isRegular_detPow.right.injOn
 
 /-- If f = Σ_j x_j b_j · ∏_τ det_τ^{e_τ}, with b_j the basis minor products, and all
 coefficients of f lie in an additive subgroup A of R, then every x_i lies in A. -/
@@ -137,7 +138,7 @@ lemma PolyRep.schur_eq_of_expansion {z} (h : ∀ i, ∑ j, M i j • (nablaBasis
   (.trans (invFun_eq ⟨_, h i⟩) (h i).symm)
 
 @[local simp] lemma schur_diagonal_eq_prod : schur κ (diagonal <| x ·) = diagonal fun i ↦ ∏ τ, ∏ h,
-  ∏ j, ∏ s, x τ ((i τ).1 h j s) :=
+  ∏ j, ∏ s, x τ ((i τ).val h j s) :=
   schur_eq_of_expansion (by simp [diagonal, nablaBasis, rowSubst, ← prod_mul_distrib])
 
 /-- Weyl's character formula over ℂ: for diagonal matrices with entries x_τ, the trace of

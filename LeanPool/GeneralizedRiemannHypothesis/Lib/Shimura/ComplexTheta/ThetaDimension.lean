@@ -83,7 +83,7 @@ lemma IsPosRiemann.isDualFamily :
   IsDualFamily L.toAddSubgroup fun (a : B.dualLattice) x ↦ 𝐞 (B.riemannForm x a) := by
   use fun a ↦ ⟨by continuity, (a.2 · · |>.rec ?_)⟩, ?_, ?_, ?_, fun x h ↦ ?_,
     fun a h ↦ a.ext (hp.nondegenerate.flip.ker_eq_bot.le (eq_zero_of_exp_eq_one _ h))
-  iterate 4 simp_all [riemannForm_swap (_ : B.dualLattice).1, exp_add, exp_neg]
+  iterate 4 simp_all [riemannForm_swap (_ : B.dualLattice).val, exp_add, exp_neg]
   rw [← (finBasis ℤ L).ofZLatticeBasis_span ℝ, RealComplexForm.dualLattice, copy_eq] at *
   exact (dualSubmodule_flip_dualSubmodule_of_basis _ nondegenerate _).le (by
     simpa [↓Circle.coe_eq_one, ↓fourierChar_eq_one, riemannForm_swap x, eq_comm] using h ⟨·, ·⟩)
@@ -111,7 +111,7 @@ lemma IsAppellHumbert.apply_smul_of_nonpos u (h : B.riemannForm u (I • u) ≤ 
     rintro C H ⟨⟩
     grw [← H]
     gcongr
-    simp [mul_smul, hB.1, riemannForm] at *; nlinarith)
+    simp [mul_smul, hB.re_symm, riemannForm] at *; nlinarith)
     (isCompact_range_norm_thetaShift hf).bddAbove)) t 0
 
 /-- If a theta function f for Appell–Humbert data (B, χ) on a lattice L in V vanishes nowhere,
@@ -142,12 +142,13 @@ lemma IsAppellHumbert.summable_and_analyticAt_tsum {P b} [FinComplexSpace P] {T 
       simp_all [X]; grind [sq_nonneg, norm_zero, sq_abs, zero_re])).curry_nhds.exists_gt
   have s := (summable_of_isBigO (ZLattice.summable_norm_rpow _ _ (sub_one_lt _)) (.comp_tendsto
     (isLittleO_exp_neg_mul_rpow_atTop one_pos _).isBigO (tendsto_norm_cocompact_atTop.comp
-    (L.toAddSubgroup.tendsto_coe_cofinite_of_isDiscrete ⟨‹IsFullRankLattice _›.1⟩)))).mul_left
+    (L.toAddSubgroup.tendsto_coe_cofinite_of_isDiscrete
+    ⟨‹IsFullRankLattice _›.toDiscreteTopology⟩)))).mul_left
     (c⁻¹ ^ 2).exp
   exact (fun n ↦ ⟨s.of_norm_bounded (n.self_of_nhds · |>.2), funext (integral_count_eq_tsum <| t ·)
     ▸ analyticAt_of_eventually_differentiable (eventually_differentiableAt_integral
     (integrable_count_iff.2 s.abs) (by fun_prop) n)⟩) (G.mp ((h.prod_inl_nhds p).mono fun q _ G l ↦
-    ⟨by fun_prop, by simpa [t, hB.2, X, -Prod.norm_mk, k.ne'] using
+    ⟨by fun_prop, by simpa [t, hB.norm_eq_one, X, -Prod.norm_mk, k.ne'] using
     (G (NormedSpace.normalize (c⁻¹, l)) (by aesop)).le⟩))
 
 /-- If Re B(x,x) > 0 for x ≠ 0, the Poincaré series K(x, y) converges, is continuous, and is a
@@ -160,7 +161,8 @@ lemma IsAppellHumbert.poincareSeries_spec (h : ∀ x ≠ 0, 0 < (B x x).re) : (�
   (fun k ↦ ⟨fun _ _ ↦ (A (_, _, _)).1, .of_at fun _ ↦ (A _
     ).2.continuousAt.comp (f := (I, _, _, Prod.snd ·)) (by fun_prop), fun x ↦ ⟨(.comp (f :=
               (I, _, _, ·)) · (A _).2.differentiableAt (by fun_prop)), fun m hm z ↦ (tsum_congr (by
-    have := @hB.ne_zero; simp [poincareTerm, hB.3, *, field]; grind [sub_eq_riemannForm])).trans
+    have := @hB.ne_zero; simp [poincareTerm, hB.semicharacter, *, field];
+        grind [sub_eq_riemannForm])).trans
     (((Equiv.addLeft ⟨m, hm⟩).tsum_eq _).trans tsum_mul_left)⟩, k, by contrapose! k; simp [k,
     hB.ne_zero, eq_comm]⟩) (by delta poincareSeries; convert ((isPosRiemann_of_re_pos
     h).isDualFamily.tsum_coeff_eq_quotMean (⟨_, hB.le_dualLattice ·.2⟩) (S :=
@@ -174,12 +176,12 @@ private lemma exists_injective_thetaQuotient {n : ℕ} {s : Fin n → B.thetaSpa
       (B.dualLattice ⧸ (L.submoduleOf B.dualLattice).toAddSubgroup) → ℂ, Function.Injective ψ :=
   let T := (I / 2) • (B ∘L .lsmul ℝ ℂ I + I • B)
   have {u v} : T u v = T v u := by
-    simpa [T, Complex.ext_iff, hB.1, add_comm] using hB.1 (I • u) (I • v)
+    simpa [T, Complex.ext_iff, hB.re_symm, add_comm] using hB.re_symm (I • u) (I • v)
   have adjusted : IsAppellHumbert (B + T) χ := by simp_all [riemannForm]
   let N : AddSubgroup B.dualLattice := (L.submoduleOf B.dualLattice).toAddSubgroup
   let P s t b x := (T b b / 2).exp * ∑ i, conj (B.thetaShift x (s i) 0) * B.thetaShift x (t i) b
   have (f : B.thetaSpace χ) : Continuous ↿(B.thetaShift · f) :=
-    .mul (by fun_prop) (f.2.1.continuous.comp (by fun_prop))
+    .mul (by fun_prop) (f.property.1.continuous.comp (by fun_prop))
   have p {s t b} : IsContPeriodic _ (P s t b) := ⟨by fun_prop, (by
     simp_all [add_comm ·, P, hB.thetaShift_add_mem, mul_mul_mul_comm _ (conj _)])⟩
   let m s t b := quotMean L.toAddSubgroup (P s t b)
@@ -197,7 +199,7 @@ private lemma exists_injective_thetaQuotient {n : ℕ} {s : Fin n → B.thetaSpa
       add_comm b, ← integral_conj, map_sum, conj_I, neg_div, neg_mul, mul_neg,
       RingHomCompTriple.comp_apply, RingHom.id_apply, P, T, m]
     congr! 6
-    simp only [Complex.ext_iff, add_re, div_ofNat_re, mul_re, I_re, zero_div, hB.1,
+    simp only [Complex.ext_iff, add_re, div_ofNat_re, mul_re, I_re, zero_div, hB.re_symm,
       map_smul, smul_eq_mul, zero_mul, I_im, one_mul, zero_sub, mul_neg, neg_zero,
       div_ofNat_im, one_div, mul_zero, mul_one, neg_mul, mul_im, add_zero, sub_zero,
       neg_re, conj_re, conj_im, sub_neg_eq_add, zero_add, add_right_inj, add_im,
@@ -224,7 +226,7 @@ private lemma exists_injective_thetaQuotient {n : ℕ} {s : Fin n → B.thetaSpa
             phase * B.riemannPhase x a * exp (-(B a (b - a) + B a a / 2)) *
               B.thetaShift x (s i) b := by
         change B.thetaShift x (B.thetaShift ((a : V) + l) (s i)) (b - a) = _
-        rw [hB.thetaShift_add_mem (hf := (s i).2) (a : V) hl, map_smul,
+        rw [hB.thetaShift_add_mem (hf := (s i).property) (a : V) hl, map_smul,
           hB.thetaShift_comm x (a : V)]
         simp only [Pi.smul_apply, smul_eq_mul, thetaShift_apply B a, sub_add_cancel, phase]
         ring_nf
@@ -258,7 +260,7 @@ lemma IsAppellHumbert.finrank_sq_eq_relIndex : span ℂ (Set.range hB.thetaShift
   finrank ℂ (B.thetaSpace χ) := by
   let T := (I / 2) • (B ∘L .lsmul ℝ ℂ I + I • B)
   have {u v} : T u v = T v u := by
-    simpa [T, Complex.ext_iff, hB.1, add_comm] using hB.1 (I • u) (I • v)
+    simpa [T, Complex.ext_iff, hB.re_symm, add_comm] using hB.re_symm (I • u) (I • v)
   have A : IsAppellHumbert (B + T) χ := by simp_all [riemannForm]
   have ⟨_, _, h, _, w, k⟩ :=
     A.poincareSeries_spec (by clear this A; simp_all [T, riemannForm]; grind)
@@ -268,9 +270,10 @@ lemma IsAppellHumbert.finrank_sq_eq_relIndex : span ℂ (Set.range hB.thetaShift
   have x := of_riemannForm_eq hB (by simp [riemannForm, *]) (by simp) (h w)
   have := Finite.pi_iff.1 ((exists_injective_thetaQuotient (hB := hB) (hp := hp) (s := ![⟨_, x⟩])
     (by simp; tauto)).elim .of_injective) 0
-  let phase (q : B.dualLattice ⧸ N) (y : B.dualLattice) := B.riemannPhase q.out y.1
+  let phase (q : B.dualLattice ⧸ N) (y : B.dualLattice) := B.riemannPhase q.out y.val
   have distinctPhases : Function.Injective phase := fun _ _ eq ↦
-    out_equiv_out.1 (leftRel_apply.2 (hp.isDualFamily.5 _ (by simp_all [phase, exp_add, exp_neg])))
+    out_equiv_out.1 (leftRel_apply.2 (hp.isDualFamily.mem_of_forall_eq_one _ (by
+        simp_all [phase, exp_add, exp_neg])))
   let conjugation (y : B.dualLattice) : End ℂ (End ℂ (B.thetaSpace χ)) :=
     .mulLeftRight ℂ (hB.thetaShiftEnd (-y), hB.thetaShiftEnd y)
   have eigenvector (q : B.dualLattice ⧸ N) :
@@ -287,7 +290,7 @@ lemma IsAppellHumbert.finrank_sq_eq_relIndex : span ℂ (Set.range hB.thetaShift
     rw [hB.thetaShift_comm (q.out : V) (y : V), map_smul, inverse]
   have nonzeroShift (q : B.dualLattice ⧸ N) : hB.thetaShiftEnd q.out ≠ 0 := by
     intro zero
-    simpa [thetaShift, k] using congr(($zero ⟨_, x⟩).1 (w - q.out))
+    simpa [thetaShift, k] using congr(($zero ⟨_, x⟩).val (w - q.out))
   have independentCharacters :
       iSupIndep (fun c : B.dualLattice → ℂ ↦ ⨅ y, (conjugation y).eigenspace (c y)) :=
     iSupIndep.iInf _ fun y ↦ (conjugation y).eigenspaces_iSupIndep
@@ -308,7 +311,7 @@ lemma IsAppellHumbert.finrank_sq_eq_relIndex : span ℂ (Set.range hB.thetaShift
     exact index
   · refine finrank_pos_iff_exists_ne_zero.2 ⟨⟨_, x⟩, ?_⟩
     intro zero
-    have evaluation := congrArg (fun f : B.thetaSpace χ ↦ f.1 w) zero
+    have evaluation := congrArg (fun f : B.thetaSpace χ ↦ f.val w) zero
     exact k ((mul_eq_zero.1 evaluation).resolve_left (Complex.exp_ne_zero _))
 
 /-- Irreducibility: for Appell–Humbert data with positive Riemann form, a complex space of

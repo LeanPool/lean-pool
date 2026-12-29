@@ -36,7 +36,7 @@ variable {𝔰} {I : Type} {ε} [Fintype I] [p : Frame 𝔰 ε] {rep} {A : ℕ} 
 
 omit p in
 private lemma dsModule_norm_sq_eq_integral (hg : l.HasLargeGap A) (x : l.DsModule) :
-    ‖x‖ ^ 2 = l.formalDegree * ∫ g : USign ε, ‖x.1.1 g‖ ^ 2 := by
+    ‖x‖ ^ 2 = l.formalDegree * ∫ g : USign ε, ‖x.val.val g‖ ^ 2 := by
   have innerRight := hg.toL2_spec.2.2 x x 1
   change ‖hg.toL2 x‖ ^ 2 = _
   simpa [Complex.mul_conj', ← Complex.ofReal_pow, integral_complex_ofReal] using
@@ -54,23 +54,26 @@ lemma IsBesselFunction.hasSchurBound_of_convolve_eq (hg : l.HasLargeGap A) (hL :
   intro e fx H; obtain ⟨⟨β, hβ⟩, ⟨o, u, -⟩, k⟩ := exists_smear_dsCoeffSmooth_eq hg l.dsGenerator,
     hg.isUnitaryCasimirGe_dsAction, isIdempotentKernel_psiInFrame hg
   let π := frameEquiv (ε := ε); let γ w := (bumpDeriv.adTwist p.p⁻¹).word w β
-  let S := smear l.dsCoeffSmooth.1 (SmoothU.continuous _)
+  let S := smear l.dsCoeffSmooth.val (SmoothU.continuous _)
   let X w g := l.formalDegree * S (γ w) (π g)
-  have c := (fx ▸ hW.continuous_convolve k.2).comp π.3
+  have c := (fx ▸ hW.continuous_convolve k.integrable).comp π.continuous_invFun
   have hb : IsBoundedMeasurable e :=
-    .of ⟨_, fun _ ↦ by grw [norm_mul, HCParam.psiInFrame, norm_dsCoeff_le_one hg]⟩ k.1
+    .of ⟨_, fun _ ↦ by grw [norm_mul, HCParam.psiInFrame, norm_dsCoeff_le_one hg]⟩ k.continuous
   have t w : Integrable (X w) ∧ convolve e (X w) = X w ∧ convolve F (X w) = smear _ c (γ w) ∘ π :=
     have invIntegrable :=
       integrable_bump_inv_smul (fun _ ↦ (1 : ℂ)) (γ w) continuous_const
-    have int : Integrable ((γ w).1.1) := by
+    have int : Integrable ((γ w).val.val) := by
       simpa [smul_eq_mul] using invIntegrable.comp_inv
     have z := measurePreserving_frameEquiv.integrable_comp_of_integrable int
     by
     rw [← show convolve e (_ ∘ π) = X w by
       ext; simp [X, S, e, π, convolve, ↓← integral_comp_frameEquiv, ← map_mul,
-        mul_left_comm _ (l.formalDegree : ℂ)]; tauto, ← hb.convolve_assoc k.2 z, show convolve e e =
-      e by ext; simpa [k.4] using! k.integral_inv_mul_translate _ 1, ← hW.convolve_assoc k.2 z, fx]
-    use integrable_convolve k.2 z, rfl, by ext; simp [π, convolve, ← integral_comp_frameEquiv]
+        mul_left_comm _ (l.formalDegree : ℂ)]; tauto, ← hb.convolve_assoc k.integrable z,
+        show convolve e e =
+      e by ext; simpa [k.apply_one_ne_zero] using! k.integral_inv_mul_translate _ 1,
+      ← hW.convolve_assoc k.integrable z, fx]
+    use integrable_convolve k.integrable z, rfl, by
+        ext; simp [π, convolve, ← integral_comp_frameEquiv]
   have X_nil : X [] = e := by
     funext g
     change l.formalDegree * S β (π g) = l.formalDegree * l.psiInFrame g
@@ -79,12 +82,12 @@ lemma IsBesselFunction.hasSchurBound_of_convolve_eq (hg : l.HasLargeGap A) (hL :
   use fun w ↦ ⟨_, hW.continuous_convolve (t w).1⟩, reproduced, fun w ↦ ?_
   let ⟨j, ex, a⟩ := t w; dsimp
   obtain ⟨x, -, b, s⟩ : ∃ x ∈ l.dsAction.filtration ε l.dsGenerator w.length,
-      ‖x‖ ≤ ((𝔰.r + 1) ^ 4 * (L + 𝔰.r + 1 + w.length)) ^ w.length ∧ S (γ w) = x.1 := by
+      ‖x‖ ≤ ((𝔰.r + 1) ^ 4 * (L + 𝔰.r + 1 + w.length)) ^ w.length ∧ S (γ w) = x.val := by
     refine w.rec ⟨_, GlModule.self_mem_filtration, u.le, hβ⟩ fun q w ⟨x, m, b, s⟩ ↦ ⟨_,
       ((isKHighest_dsGenerator hg).norm_apply_le_of_mem_filtration o (abs_lowestKType_le hg hL) m
       _).imp_right (⟨·.trans ?_, rightDeriv_smear _ _ s _⟩)⟩
     simp only [card_sum, card_fin, card_unique, Nat.cast_add, Nat.cast_one, coe_units_inv,
-      inv_eq_left_inv p.2.1, inv_inv, LinearMap.mulLeftRight_apply, p.2,
+      inv_eq_left_inv p.mem_unitary.1, inv_inv, LinearMap.mulLeftRight_apply, p.mem_unitary,
       CStarRing.norm_mul_mem_unitary, Unitary.star_mem_iff, CStarRing.norm_mem_unitary_mul,
       l2_opNorm_single, norm_one, mul_one, List.length_cons, pow_succ' _ w.length]
     grw [b]
@@ -92,14 +95,15 @@ lemma IsBesselFunction.hasSchurBound_of_convolve_eq (hg : l.HasLargeGap A) (hL :
   use ?_, fun g Z r h ↦ a ▸ .congr_deriv (hasDerivAt_smear _ _ c ?_) (by
     erw [(bumpDeriv.adTwist p.p⁻¹).apply_eq_sum Z]; simp [t, -smear_apply]; rfl), fun hw φ i ↦ ?_
   · constructor <;> simp +contextual [hW.convolve_right j, convolve, mul_assoc,
-      hW.2, hW.3, smul_comm (X w _), integral_smul,
+      hW.map_U, hW.map_H, smul_comm (X w _), integral_smul,
       ← ContinuousLinearMap.integral_comp_comm, hW.integrable_smul j.comp_inv]
   · simpa [π, frameEquiv, U.conj, mul_assoc] using (h.const_mul _).mul_const _
   · have norm_sq : ‖x‖ ^ 2 = (∫ g, ‖X w g‖ ^ 2) / l.formalDegree := by
       rw [dsModule_norm_sq_eq_integral hg, ← integral_comp_frameEquiv]
       simp [X, π, s, field, mul_pow, integral_const_mul]
     grw [pow_mul', ← H, ← hw, ← b, norm_sq,
-      ← hW.lintegral_sq_convolve_convolve_le rfl ?_ hW.2 h2 j k ?_ fx hb ex i] <;> simp [convolve,
+      ← hW.lintegral_sq_convolve_convolve_le rfl ?_ hW.map_U h2 j k ?_ fx hb ex i] <;>
+      simp [convolve,
       HCParam.psiInFrame]
 
 private lemma peak_norm_le {Y : 𝔰.G₁ → EuclideanSpace ℂ I} (hY : IsBesselFunction rep Y)
@@ -109,7 +113,7 @@ private lemma peak_norm_le {Y : 𝔰.G₁ → EuclideanSpace ℂ I} (hY : IsBess
     (μ : Measure 𝔰.G₁) (C : ENNReal) {b : ℝ} {n : ℕ}
     (m : μ univ ≤ .ofReal (b ^ n) * ‖Y x‖ₑ * (C * C))
     (majorant : ∀ y : 𝔰.G₁,
-      (∫⁻ t, φ (x⁻¹ * (t.1.1 * y)) ∂𝔰.besselGraphMeasure) ≤ μ univ)
+      (∫⁻ t, φ (x⁻¹ * (t.val.1 * y)) ∂𝔰.besselGraphMeasure) ≤ μ univ)
     (pointwise : ∀ t : 𝔰.G₁,
       ‖(l.formalDegree * l.psiInFrame t⁻¹ : ℂ) • Y (x * t)‖ₑ ^ 2 ≤
         φ t * (.ofReal l.formalDegree ^ 2 * (‖Y (x * t)‖ₑ ^ 2 * φ t))) :
@@ -169,7 +173,7 @@ lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ 
   (H : HasPeakAt (I := I) l rep Y x (b ^ n)) (hR : besselSize x ≤ b ^ (5 * 𝔰.n)) (b2 : 2000 ≤ b)
   (hM : n + 99 * 𝔰.r ^ 2 ≤ 𝔰.r ^ 3) (hb : 𝔰.r + L + 1 ≤ b ^ 4) (hf : 3 * 𝔰.r ^ 3 * f ≤ A) : ∃ F V :
   C(_, _), convolve F (l.formalDegree * l.psiInFrame ·) = F ∧ IsCutPair b f rep (·.rec F V) := by
-  let M := 8 * 𝔰.r ^ 2 + 1; let B := {g : 𝔰.G₁ | ‖g.1.1 - 1‖ ≤ 1}
+  let M := 8 * 𝔰.r ^ 2 + 1; let B := {g : 𝔰.G₁ | ‖g.val.val - 1‖ ≤ 1}
   have b3 : 2 ≤ b := by linarith only [b2]
   have b8 : 8 ≤ b := by linarith only [b2]
   have b9 : 16 ≤ b := by linarith only [b2]
@@ -177,22 +181,22 @@ lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ 
   obtain ⟨hY, fx, h0, hS, z⟩ := H
   have d := formalDegree_pos hg
   obtain ⟨i, j⟩ := integral_tail_le hL (M * 2) (by lia)
-  have a (g : 𝔰.G₁) : ‖(frameEquiv g).1.1‖ = ‖g.1.1‖ := by simp [frameEquiv, U.conj,
-    inv_eq_left_inv p.2.1, p.2]
+  have a (g : 𝔰.G₁) : ‖(frameEquiv g).val.val‖ = ‖g.val.val‖ := by simp [frameEquiv, U.conj,
+    inv_eq_left_inv p.mem_unitary.1, p.mem_unitary]
   have hr : 0 < 𝔰.r := Fintype.card_pos
   have hr_sq : 0 < 𝔰.r ^ 2 := pow_pos hr _
   have hr_cube : 𝔰.r ^ 2 ≤ 𝔰.r ^ 3 := by
     rw [pow_succ]
     exact Nat.le_mul_of_pos_right _ hr
   have k {n : ℕ} (o : n ≤ A) (g : 𝔰.G₁) :
-      ‖l.psiInFrame g‖ ≤ (2 / ‖g.1.1‖) ^ (M * 2 + n) := by
+      ‖l.psiInFrame g‖ ≤ (2 / ‖g.val.val‖) ^ (M * 2 + n) := by
     rw [← a g]
     refine norm_dsCoeff_le_pow (c := M * 2 + n) hg ?_ (frameEquiv g)
     change ((M * 2 + n : ℕ) : ℝ) ≤ 500 * (𝔰.r : ℝ) ^ 3 + A
     exact_mod_cast (show M * 2 + n ≤ 500 * 𝔰.r ^ 3 + A by dsimp [M]; omega)
   let C : ℝ≥0∞ := .ofReal (16 ^ M)
-  let ω c (g : 𝔰.G₁) : ℝ≥0∞ := .ofReal ((2 / ‖g.1.1‖) ^ c); let R := b ^ (6 * 𝔰.n + 2)
-  let φ := ω (M * 2); let Φ y := ∫⁻ s, φ (x⁻¹ * (s.1.1 * y)) ∂𝔰.besselGraphMeasure
+  let ω c (g : 𝔰.G₁) : ℝ≥0∞ := .ofReal ((2 / ‖g.val.val‖) ^ c); let R := b ^ (6 * 𝔰.n + 2)
+  let φ := ω (M * 2); let Φ y := ∫⁻ s, φ (x⁻¹ * (s.val.1 * y)) ∂𝔰.besselGraphMeasure
   have j : .ofReal l.formalDegree * (∫⁻ g, φ g) * (C * C) ≤ .ofReal b ^ (99 * 𝔰.r ^ 2) := (by
     simp_rw [φ, ω, C, ← a]; grw [lintegral_const_mul_le, (ofReal_mul d.le).ge,
     (measurePreserving_frameEquiv.lintegral_comp (by fun_prop)).trans
@@ -200,15 +204,15 @@ lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ 
     fun _ ↦ by positivity)).symm, j, hb, b2, b8, b3, b9]
     simp (disch := positivity) only [← pow_mul, ← pow_add, ← pow_succ', ← ofReal_mul, ← ofReal_pow]
     gcongr; lia)
-  have continuousY := fx ▸ hY.continuous_convolve (isIdempotentKernel_psiInFrame hg).2
-  have r {y} (s : 𝔰.besselGraph) (h : ‖(x⁻¹ * (s.1.1 * y)).1.1‖ ≤ b * 2) : besselSize y + 1 ≤
+  have continuousY := fx ▸ hY.continuous_convolve (isIdempotentKernel_psiInFrame hg).integrable
+  have r {y} (s : 𝔰.besselGraph) (h : ‖(x⁻¹ * (s.val.1 * y)).val.val‖ ≤ b * 2) : besselSize y + 1 ≤
     R := by
     grw [← besselSize_besselS_mul (besselGraph_fst_mem_besselS s), besselSize_le_norm_mul x, hR, h,
       add_one_le_two_mul, b3, b3]
     · ring_nf!
       bound
     · bound
-  have hB {g} (h : g ∈ B) : ‖g.1.1‖ ≤ 16 := by grw [norm_le_insert' _ 1, h.out]; bound
+  have hB {g} (h : g ∈ B) : ‖g.val.val‖ ≤ 16 := by grw [norm_le_insert' _ 1, h.out]; bound
   have proper : IsProperMap (MonoidHom.id 𝔰.G₁) := GRH.IsProperMap.monoidHom_id
   have finiteBall : (volume : Measure 𝔰.G₁) B ≠ ⊤ :=
     measure_ball_ne_top_of_isProperMap volume proper 1
@@ -254,7 +258,8 @@ lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ 
   have peak_ne : ‖Y x‖ₑ ≠ 0 := eNorm_ne_zero.2 h0
   have iY : Integrable Y besselQuotMeasure := ⟨by fun_prop, (lintegral_mono hS).trans_lt
     (lintegral_unfold_besselGraphMeasure (‖l.psiInFrame ·‖ₑ) (by fun_prop) ▸
-    ((integrable_const_mul_iff (by simp [d.ne']) _).1 (isIdempotentKernel_psiInFrame hg).2).2)⟩
+    ((integrable_const_mul_iff (by
+    simp [d.ne']) _).1 (isIdempotentKernel_psiInFrame hg).integrable).2)⟩
   have Q_finite : Q ≠ ∞ := (lintegral_enorm_sq iY hY.memLp_top).trans_ne ofReal_ne_top
   have Q_nonzero : Q ≠ 0 := fun h ↦
     peak_ne (le_antisymm (by simpa only [h, mul_zero] using h5) bot_le)
@@ -299,10 +304,10 @@ lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ 
         gcongr
   have phi_invariant (s : 𝔰.G₁) (hs : s ∈ besselU) (y : 𝔰.G₁) : Φ (s * y) = Φ y := by
     let shift : 𝔰.besselGraph := 𝔰.besselGraphChart (⟨s, hs⟩, 1)
-    let integrand (t : 𝔰.besselGraph) := φ (x⁻¹ * (t.1.1 * y))
+    let integrand (t : 𝔰.besselGraph) := φ (x⁻¹ * (t.val.1 * y))
     have shifted := (𝔰.measurePreserving_besselGraph_mul_right shift).lintegral_comp
       (f := integrand) (by fun_prop)
-    have fixed (t : 𝔰.besselGraph) : φ (x⁻¹ * (t.1.1 * (s * y))) = integrand (t * shift) := by
+    have fixed (t : 𝔰.besselGraph) : φ (x⁻¹ * (t.val.1 * (s * y))) = integrand (t * shift) := by
       simp [integrand, shift, mul_assoc]
     exact (lintegral_congr fixed).trans shifted
   refine ⟨F, V, by simpa [F, funext_iff, convolve, smul_comm _ c, integral_smul]
@@ -315,7 +320,7 @@ lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ 
   · rintro ⟨⟩ <;> use ⟨by fun_prop, hY.bounded.imp' _ fun _ k y ↦ .trans (b := ‖F y‖)
       (by simp [← eNorm_le_iff_norm_le, v]) (by erw [norm_smul]; grw [k])⟩ <;> simp +contextual [F,
       V, besselSize_besselS_mul ∘ mem_unitriGroup_of_mem_besselU, besselSize_besselS_mul
-      (mem_unitriGroup_of_mem_floorGroup (toBesselH_mem _)), hY.2, hY.3, smul_comm (wave _)]
+      (mem_unitriGroup_of_mem_floorGroup (toBesselH_mem _)), hY.map_U, hY.map_H, smul_comm (wave _)]
   · grw [← ENNReal.mul_le_mul_iff_right (a := .ofReal (b ^ (3 * 𝔰.r ^ 3 * f)) ^ 2), ← mul_assoc,
       ← mul_pow, ← ofReal_mul, ← @ofReal_pow (_ * _), ← Z.trans (mul_le_mul' ?_ le_rfl),
       lintegral_const_mul_le, ← lintegral_const_mul _ (by fun_prop), lintegral_mono fun y ↦ ?_] <;>

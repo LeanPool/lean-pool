@@ -30,7 +30,7 @@ variable {E E' : Type} {L} [Field L] [NumberField L] [IsCMField L] [Field E] [Fi
   [Algebra E L]
 
 lemma exists_star_principalIdele_mul_eq (x : L) {w : 𝔸f L} (h : w = x * star w) : ∃ y, IsSelfAdjoint
-  ((principalIdele y).1 * w) :=
+  ((principalIdele y).val * w) :=
   ⟨(by grind [@exists_isUnit_sub_star L, star_one L, Ne.isUnit] : ∃ z, IsUnit (z + x *
   star z)).choose_spec.star.unit, by simp [IsSelfAdjoint]; grind [by simpa using congr(star $h)]⟩
 
@@ -41,17 +41,17 @@ lemma IsStep.exists_selfAdjoint_of_norm [NumberField E] [IsCMField E] [Algebra E
   [IsScalarTower E E' L] {μ} (hμ : IsStep (E := E) E' μ) {g : Gal(L/E)} {x} (hx : g x = x) (hL :
   E'[x] = ⊤) u (hu : u ∈ normKer L μ) (hN : let N := (u.1 * adeleMap g ·)^[orderOf g] 1; N =
     x • star N) :
-  ∃ z c, IsUnit c ∧ IsSelfAdjoint (star c * ((principalIdele z * u).1 * adeleMap g c)) := by
+  ∃ z c, IsUnit c ∧ IsSelfAdjoint (star c * ((principalIdele z * u).val * adeleMap g c)) := by
   let K := fixedField (zpowers g)
   algebraize [Ω.fieldEmb L, (Ω.fieldEmb L).comp (algebraMap E L),
     (Ω.fieldEmb L).comp (algebraMap E' L)]
   lift x to K using (smul_eq_self_of_mem_zpowers ·.2 hx)
   rcases IsScalarTower.to₁₂₄ E E' L Ω, @id (IsGalois K L) (of_fixed_field ..),
     (subgroupEquivAlgEquiv _).isCyclic.1 (isCyclic_zpowers g), isCMField_of_forall_exists_conj E
-    fun y : K ↦ ⟨⟨_, fun a ↦ (map_star_CM a.1.toRingHom y).trans (congrArg _ (y.2 a))⟩,
+    fun y : K ↦ ⟨⟨_, fun a ↦ (map_star_CM a.val.toRingHom y).trans (congrArg _ (y.property a))⟩,
     (by simp [← lift_algebraMap_apply L ·])⟩
   have nm w := (finAdeleIncl_adeleNorm K L w).trans (((finEquivZPowers
-    (isOfFinOrder_of_finite g)).trans (subgroupEquivAlgEquiv _).1).prod_comp _).symm
+    (isOfFinOrder_of_finite g)).trans (subgroupEquivAlgEquiv _).toEquiv).prod_comp _).symm
   obtain ⟨⟨y, a, w, -, e⟩, ⟨χ, i⟩, ψ, j⟩ := (exists_star_principalIdele_mul_eq x (adeleMap_injective
     _ ((nm u).trans (by simpa [adeleMap_star, nm, iterate_mul_apply, adeleMap_gal_pow,
     prod_range] using! hN)))).imp ((@exists_eq_principalIdele_mul_norm K _ {}).1 (t :=
@@ -64,7 +64,7 @@ lemma IsStep.exists_selfAdjoint_of_norm [NumberField E] [IsCMField E] [Algebra E
     ..).2 (by simpa [← (((adeleNorm E K).comp (adeleNorm K L)).ext adeleNorm_adeleNorm),
     isTotallyPositive_of_isTotallyComplex, ← hμ.apply_norm_eq_one_iff, hμ.apply_principal,
     map_adeleNorm_principalIdele, units_map_adeleNorm_star, eq_inv_mul_of_mul_eq e] using
-    hu)) ⟨_, ·, rfl⟩)⟩ (algHom ..) (forall_eq.2 (f.4 x))) ⟨⟩)
+    hu)) ⟨_, ·, rfl⟩)⟩ (algHom ..) (forall_eq.2 (f.commutes' x))) ⟨⟩)
   have ⟨k, H⟩ : (s * star s / u).map (adeleNorm ..) ∈ principalIdele.range :=
     ⟨y / (a * c * star c), by simp [div_eq_div_iff_mul_eq_mul, e, Units.ext_iff]; ring⟩
   obtain ⟨z, rfl⟩ :=
@@ -113,20 +113,22 @@ lemma U.hasse_principle_coboundary [IsCMField E']
   (map (algebraMap E' _)) s = u * (galoisGf σ u)⁻¹) (hN : twistedNorm (mapEnd (map_star_CM σ))
   (finrank E E') s = 1) : ∃ g, mapEnd (map_star_CM σ) g = s⁻¹ * g := by
   let a := algebraMap E' (𝔸f E')
-  choose g _ hg _ using (isTameAtLevel_gal σ).hilbert90_gl (by tauto) s.1 (Y :=
+  choose g _ hg _ using (isTameAtLevel_gal σ).hilbert90_gl (by tauto) s.val (Y :=
     s - 1) (by simp) (by erw [← map_twistedNorm (U 1).subtype,
     orderOf_eq_prime (card_aut_eq_finrank E E' ▸ pow_card_eq_one')] <;> aesop)
   obtain ⟨⟨y, hy⟩, J, hJ⟩ := exists_gl_map_eq_of_fixed (adeleMap_injective _)
-    (adeleMap_galois_descent hσ) (g := u.1⁻¹ * g.map a) (by ext1; simpa [a, (congr($hs.1.1) :
-    s.1.1.map _ = _), comp_def, mul_assoc] using! congr(u⁻¹ * ($hg).map a)),
+    (adeleMap_galois_descent hσ) (g := u.val⁻¹ * g.map a) (by
+        ext1; simpa [a, (congr($(hs).val.val) :
+    s.val.val.map _ = _), comp_def, mul_assoc] using! congr(u⁻¹ * ($hg).map a)),
     exists_gl_map_eq_of_fixed (RingHom.injective _) (galois_descent_prime hσ) (g :=
     star g * 1 * g) (by ext1; simpa [star, conjTranspose_map _ (map_star_CM _),
     ← inv_val_eq_conjTranspose, mul_assoc, -RingHom.coe_coe] using congr($hgᴴ * $hg))
   choose l hl using Space.landherr ⟨J, _, gram_mkAdelicGL (fun w ↦ gram_inv_of_gram_eq (x :=
-    g.map _) (by simpa [entrywise] using congr($hJ.symm.1.map (ComplexEmbedding.lift _ (Φ w)))))
+    g.map _) (by simpa [entrywise] using congr($(hJ.symm).val.map (ComplexEmbedding.lift _ (Φ w)))))
     (gram_inv_of_gram_eq (Matrix.map_injective (adeleMap_injective (algebraMap _ E'))
-    (by simpa [← hy, ↓map_conjTranspose_mul_mul, adeleMap_star] using (gram_mul_of_gram_eq u⁻¹.2
-    (y := g.map a) (by simpa [entrywise, a] using congr($hJ.symm.1.map a))))))⟩ (stdSpace E n)
+    (by simpa [← hy, ↓map_conjTranspose_mul_mul,
+    adeleMap_star] using (gram_mul_of_gram_eq u⁻¹.property
+    (y := g.map a) (by simpa [entrywise, a] using congr($(hJ.symm).val.map a))))))⟩ (stdSpace E n)
   use ⟨g * l.map (algebraMap ..),
     gram_mul_of_gram_eq congr($hJ.symm) (by simp [← map_conjTranspose_mul_mul, map_star_CM,
     hl])⟩, eq_inv_mul_of_mul_eq (by ext; simp_all [map, ← mul_assoc, comp_def])
@@ -136,24 +138,25 @@ variable {R S n : Type _} [CommRing R] [StarRing R] [Fintype n] {γ γ' a c : U 
   {σ : R →+* R} {z : Polynomial R} {w : Polynomial R} {p : ℕ} {u : R} {v : R} {D : Subgroup Rˣ}
   {x : Matrix n n R} {y : Matrix n n R} [CommRing S] [StarRing S] {hσ : ∀ _x, σ _ = _}
 
-instance : IsStarNormal γ.1.1 := ⟨by simp [commute_iff_eq, star, ← inv_val_eq_conjTranspose]⟩
+instance : IsStarNormal γ.val.val := ⟨by simp [commute_iff_eq, star, ← inv_val_eq_conjTranspose]⟩
 
 attribute [local simp] mul_assoc mul_add conjTranspose_nonsing_inv map_aeval_matrix IsRootQuotient
 
 lemma U.isRootQuotient_conj (h : γ * c = c * γ') : IsRootQuotient γ' z a → IsRootQuotient γ z
-  ↑(c * a * c⁻¹) := by simp [← c.1.mul_inv_eq_iff_eq_mul.2 (aeval_semiconj congr($h.1.1).symm _),
+  ↑(c * a * c⁻¹) := by
+      simp [← c.val.mul_inv_eq_iff_eq_mul.2 (aeval_semiconj congr($(h).val.val).symm _),
   ← inv_val_eq_conjTranspose]; grind
 
 lemma U.isRootQuotient_map {f : R →+* S} hf (h : IsRootQuotient γ z a) : IsRootQuotient ((map f hf)
   γ) (z.map f) ((map f hf) a : U 1) := by simpa [conjTranspose_map _ hf] using! congr(($h).map f)
 
-lemma U.existsUnique_isRootQuotient (h : IsUnit (aeval γ.1.1 z)) : ∃! a : U 1,
-  IsRootQuotient γ z a.1.1 :=
+lemma U.existsUnique_isRootQuotient (h : IsUnit (aeval γ.val.val z)) : ∃! a : U 1,
+  IsRootQuotient γ z a.val.val :=
   have := h.invertible; ⟨of isUnit_one _ (by simp [commute_conjTranspose_aeval, Commute.left_comm]),
     invOf_mul_cancel_right .., by aesop (add simp mul_right_eq_iff_eq_mul_invOf)⟩
 
 lemma IsRootQuotient.mul : IsRootQuotient γ z x → IsRootQuotient γ w y → IsRootQuotient γ (z * w)
-  (x * y) := by grind [(commute_conjTranspose_aeval γ.1.1).eq, conjTranspose_mul]
+  (x * y) := by grind [(commute_conjTranspose_aeval γ.val.val).eq, conjTranspose_mul]
 
 lemma IsMatchingPair.mul {A j K L f f' φ φ'} (h : IsMatchingPair (A := A) (n := n) hσ p u D j K f φ)
   (h' : IsMatchingPair hσ p v D j L f' φ') : u * v = 0 → u * u = u → v * v = v → star u = u →
@@ -170,12 +173,13 @@ lemma IsMatchingPair.mul {A j K L f f' φ φ'} (h : IsMatchingPair (A := A) (n :
   congr((u • $hr, v • $hr, z * u • $b.symm, v • $a.symm * w))]⟩⟩ <;> revert H <;> gcongr <;> simp
 
 lemma IsRootQuotient.twistedNorm_eq_mul (h : IsRootQuotient γ (twistedNorm (.map σ) p z) γ) (hc :
-  γ * c = c * mapEnd hσ γ) (ha : IsRootQuotient γ z a) (hu : IsUnit (aeval γ.1.1 z)) : twistedNorm
+  γ * c = c * mapEnd hσ γ) (ha : IsRootQuotient γ z a) (hu : IsUnit (aeval γ.val.val z)) :
+  twistedNorm
   (mapEnd hσ) p c = γ * twistedNorm (mapEnd hσ) p (a⁻¹ * c) := eq_mul_of_mul_inv_eq (And.elim
   (existsUnique_isRootQuotient · |>.unique · h) (p.rec (by simp [twistedNorm]) fun _ ih ↦ by
-  erw [twistedNorm_succ' (mapRingHom σ).1, mul_comm]
-  simpa [*, aeval_semiconj (x := γ.1.1.map σ) congr($hc.1.1).symm, twistedNorm_succ']
-  using! ih.imp (c.1.isUnit.mul ∘ .map σ.mapMatrix)
+  erw [twistedNorm_succ' (mapRingHom σ).toMonoidHom, mul_comm]
+  simpa [*, aeval_semiconj (x := γ.val.val.map σ) congr($(hc).val.val).symm, twistedNorm_succ']
+  using! ih.imp (c.val.isUnit.mul ∘ .map σ.mapMatrix)
     (isRootQuotient_map hσ · |> isRootQuotient_conj hc |>.mul ha)))
 
 end GRH

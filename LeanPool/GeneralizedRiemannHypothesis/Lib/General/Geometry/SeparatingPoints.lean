@@ -32,13 +32,13 @@ include s
 lemma countable_sections {W} (h : IsAffineOpen W) : Countable Γ(X, W) :=
   (HasRingHomProperty.Spec_iff.1 (map_preimage (h.fromSpec ≫ s) ▸ locallyOfFiniteType_comp ..) |>
   (@FiniteType.iff_quotient_mvPolynomial _ _ _ _ (_)).1).choose_spec.choose_spec.comp
-  AddMonoidAlgebra.coeffEquiv.3.surjective |>.countable
+  AddMonoidAlgebra.coeffEquiv.left_inv.surjective |>.countable
 
 /-- Let X be locally of finite type over a countable ring R. Every field-valued point t of X
 factors through the residue field of some point z of X, and this residue field is countable. -/
 lemma exists_countable_residue_point {K} [Field K] t : ∃ z, ∃ (φ : X.residueField z →+* K), specMap
   φ ≫ X.fromSpecResidueField z = t ∧ Countable (X.residueField z) := ⟨_, _, (X.SpecToEquivOfField
-  _).3 t, (exists_isAffineOpen_landsIn t).elim fun _ ⟨W, h⟩ ↦ have := countable_sections s W
+  _).left_inv t, (exists_isAffineOpen_landsIn t).elim fun _ ⟨W, h⟩ ↦ have := countable_sections s W
   (residue_surjective.comp (W.isLocalization_stalk (id ⟨_, h ⟨⟩⟩)).mk'_surjective).countable⟩
 
 /-- Let X be locally of finite type over a countable ring R. A family φ of complex points of X,
@@ -103,7 +103,7 @@ an open U that agree at all ξ_z lying in U agree at every ring-valued point of 
 lemma pointFn_ext (hξ : IsSeparatingFamily ξ) {U f g} (hf : IsRegularOn f U) (hg : IsRegularOn g U)
   (h : ∀ z, LandsIn (ξ z) U → f _ (ξ z) = g _ (ξ z)) A t : LandsIn t U → f A t = g A t :=
   by_contra fun _ ↦ have ⟨_, x⟩ := hξ.2.exists_mem_open (X.basicOpen (hf.exists_ofSection.choose -
-    hg.exists_ofSection.choose)).2 (by simp [← ne_empty_iff_nonempty, hξ.1]; grind)
+    hg.exists_ofSection.choose)).is_open' (by simp [← ne_empty_iff_nonempty, hξ.1]; grind)
   by grind [landsIn_iff_mem.2 x, landsIn_basicOpen, ofSection_eq, LandsIn.mono, X.basicOpen_le,
     isUnit_iff_ne_zero]
 
@@ -113,14 +113,14 @@ include he
 
 lemma hom_ext [IsSeparated G.hom] {f g : X ⟶ G} (h : ∀ z, e z ≫ f = e z ≫ g) : f = g := have := he.1
   have := he.2.surjective _ _ (congr($(lift_ι _ <| h ·).1))
-  by ext; exact ext_of_isDominant_of_isSeparated G.hom (by simp) _ congr($(condition f g).1)
+  by ext; exact ext_of_isDominant_of_isSeparated G.hom (by simp) _ congr($(condition f g).left)
 
 /-- Let e_z, p_z be complex points of S-schemes X, G over the same η_z, with X reduced and the e_z
 dense. If a linear system W on X and a projective embedding M of G give e_z, p_z the same
 homogeneous coordinates, then some S-morphism d : X → G has d∘e_z = p_z and d^*M = W. -/
 lemma exists_map_of_coords {W M} (hW : IsLinearSystem W) (hM : IsProjEmbedding M G.hom) (h : ∀ z,
-  W.IsHomogCoords (e z).1 (v z)) (k : ∀
-  z, M.IsHomogCoords (p z).1 (v z)) : ∃ d, (∀ z, e z ≫ d = p z) ∧ M.pull d.left = W := by
+  W.IsHomogCoords (e z).left (v z)) (k : ∀
+  z, M.IsHomogCoords (p z).left (v z)) : ∃ d, (∀ z, e z ≫ d = p z) ∧ M.pull d.left = W := by
   obtain ⟨⟨f, b, rfl⟩, ⟨_, D⟩, j, _, a, rfl⟩ := hW.exists_hom_projSpace X.hom,
     he, hM.exists_isClosedImmersion
   have E z : _ ≫ j = _ ≫ f := isProjEmbedding_projSpace.eq_of_isHomogCoords (by aesop) (k z) (h z)

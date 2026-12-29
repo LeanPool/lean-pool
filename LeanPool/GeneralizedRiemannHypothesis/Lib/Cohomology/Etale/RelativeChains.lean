@@ -41,7 +41,7 @@ variable {U} (v u) (h : U'' ≤ U'.preimage v) (h' : U' ≤ U.preimage u)
 
 lemma relFreeAb.mk_eq_zero {A x} : x ∈ U A → mk U x = 0 := ((eq_zero_iff _).2 ⟨of ⟨x, ·⟩, rfl⟩)
 
-instance : HasFlatValues (freeAb V) := ⟨fun _ ↦ .of_linearEquiv (basis _).1⟩
+instance : HasFlatValues (freeAb V) := ⟨fun _ ↦ .of_linearEquiv (basis _).repr⟩
 
 lemma relFreeAb.mem_of_mk_mem {A} (S : AddSubgroup (relFreeAb U A)) (h : ∀ y, mk U y ∈ S) :
     ∀ s, s ∈ S := Quot.ind (·.induction_on S.zero_mem h (fun _ ↦ neg_mem) fun _ _ ↦ add_mem)
@@ -55,7 +55,7 @@ def freeAb.prod X Y : freeAb (X ⊗ Y : C ⥤ _) ⟶ abTensor (freeAb X) (freeAb
   desc (fun _ x ↦ of x.1 ⊗ₜ of x.2) (by tauto)
 
 instance : IsIso (freeAb.prod V V') := (isoOfAppBijective _ fun _ ↦ congr(Bijective $(lift_ext
-  ((basis _).1.trans ((basis _).tensorProduct (basis _)).1.symm).toAddMonoidHom _
+  ((basis _).repr.trans ((basis _).tensorProduct (basis _)).repr.symm).toAddMonoidHom _
   (by aesop (add simp basis)))).mp (LinearEquiv.bijective _)).isIso_hom
 
 /-- Let u: V' → V, φ: ℤ[V'] → N and S ⊂ N(A) a subgroup containing φ[x] − φ[y] when u(x) = u(y)
@@ -85,7 +85,7 @@ lemma cohomology_eq_zero_of_locallyZero {N} (h : ∀ A s, s ∈ locallyZero F N 
   (cohomology_eq_zero_of_locallyZero (fun _ _ ↦ by exact (relFreeAb.mem_of_mk_mem (locallyZero ..)
   (h _ · |>.mono fun _ _ ↦ (relFreeAb.mk_eq_zero ·)) _).mono fun _ _ ↦
   (Subtype.ext ·)) _ · ▸ ⟨0, map_zero _⟩)) (((relFreeAb.isCohomEquiv_iff_subsingleton
-  (zeroSection N)).1 (IsCohomDense.isCohomEquiv (h · · |>.isCohomEquiv)) n).1 ..)
+  (zeroSection N)).1 (IsCohomDense.isCohomEquiv (h · · |>.isCohomEquiv)) n).allEq ..)
 
 /-- If every section of the kernel and of the cokernel of α: M → N is killed by a sieve that is
 dense for F (`locallyZero`), then α induces bijections on all Ext^n(−, F). -/
@@ -93,8 +93,9 @@ lemma LocalIso.isCohomEquiv (h : (∀ c s, α c s = 0 → s ∈ locallyZero F M 
   abCoker.π α c t ∈ locallyZero F _ c) : IsCohomEquiv F α := (isCohomEquiv_quotient_of_acyclic
   (@kerComplex_shortExact _ _ _ (kerComplex (abCoker.π α)).X₁ ⟨(ofHom <| α · |>.1.codRestrict
   _ ((eq_zero_iff _).2 ⟨·, rfl⟩)), fun _ _ f ↦ ext (congr(⟨$(α.2 f) ·, _⟩))⟩ fun
-  _ y ↦ ((eq_zero_iff _).1 y.2).imp fun _ ↦ Subtype.ext) (cohomology_eq_zero_of_locallyZero fun _
-  s ↦ (h.1 _ _ congr($(s.2).1)).mono fun _ _ ↦ (Subtype.ext ·))).comp_iff.2
+  _ y ↦ ((eq_zero_iff _).1 y.property).imp fun _ ↦
+  Subtype.ext) (cohomology_eq_zero_of_locallyZero fun _
+  s ↦ (h.1 _ _ congr($(s.property).val)).mono fun _ _ ↦ (Subtype.ext ·))).comp_iff.2
   ((isCohomEquiv_iff_subsingleton (kerComplex_shortExact fun _ ↦ mk_surjective)).2
   (subsingleton_of_forall_eq 0 ∘' cohomology_eq_zero_of_locallyZero (Quot.ind ∘' h.2)))
 
@@ -102,7 +103,7 @@ lemma LocalIso.isCohomEquiv (h : (∀ c s, α c s = 0 → s ∈ locallyZero F M 
 for some m, l, ν; l is an equivalence when the image of p, and the pairs in V' ×_V V' whose
 tuples (f_i w) agree up to order, are dense. -/
 lemma exists_transfer_map {ι} [Fintype ι] {f : ι → (V' ⟶ V'')} {p : _ ⟶ V} {p'} (h : ∀ i, f i ≫ p' =
-  p) : let P : Subfunctor (cech p 1) := ⟨({x | ∃ e : ι ≃ ι, ∀ i, f i · (x.1 1) = f (e i) _ (x.1
+  p) : let P : Subfunctor (cech p 1) := ⟨({x | ∃ e : ι ≃ ι, ∀ i, f i · (x.val 1) = f (e i) _ (x.val
   0)}), by delta cech; aesop⟩; ∃ Q m l ν, m ≫ l = freeAb.map p ∧ m ≫ ν = ∑ i, freeAb.map (f i) ∧
     ν ≫ freeAb.map p' = card ι • l ∧ ∀ F, IsCohomDense F (.range p) → IsCohomDense F P →
     IsCohomEquiv F (N' := Q) l := by

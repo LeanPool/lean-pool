@@ -57,7 +57,7 @@ private def WeightedTraceLimit {ℓ} [ThePrime ℓ] {G m I : Type} [Group G] [Fi
     (r : G →* GL m (PadicAlgCl ℓ)) {ι : I → Type} [∀ η, Fintype (ι η)] (F : Filter I)
     (a : ∀ η, ι η → PadicAlgCl ℓ) (ρ : ∀ η, ι η → PadicRep G ℓ)
     (b : PadicAlgCl ℓ) (c : ∀ η, ι η → PadicAlgCl ℓ) : Prop :=
-  TendstoUniformly (fun η g ↦ ∑ x, (a * c) η x * ((ρ η x).rep g).1.trace)
+  TendstoUniformly (fun η g ↦ ∑ x, (a * c) η x * ((ρ η x).rep g).val.trace)
     ((b * ·.1.trace) ∘ r) F
 
 private lemma weightedTraceLimit_groupRing {ℓ} [ThePrime ℓ] {G m I : Type} [Group G] [Fintype m]
@@ -70,7 +70,7 @@ private lemma weightedTraceLimit_groupRing {ℓ} [ThePrime ℓ] {G m I : Type} [
   exact (tendstoUniformly_iff.1 H ε hε).mono fun n h y ↦ by
     simpa [lift_apply, Finsupp.sum, mul_sum, univ.sum_comm, smul_sub, smul_sum, -mem_ball] using!
       sum_mem (S := ball_openAddSubgroup _ hε) fun g _ ↦ balanced_ball_zero.smul_mem
-        (y.coeff g).2 (mem_ball_zero_iff.2 (mem_ball_iff_norm.1 (h g)))
+        (y.coeff g).property (mem_ball_zero_iff.2 (mem_ball_iff_norm.1 (h g)))
 
 private lemma weightedTraceLimit_relation {ℓ} [ThePrime ℓ] {G m I : Type} [Group G] [Fintype m]
     {r : G →* GL m (PadicAlgCl ℓ)} {ι : I → Type} [∀ η, Fintype (ι η)]
@@ -88,7 +88,7 @@ private lemma weightedTraceLimit_relation {ℓ} [ThePrime ℓ] {G m I : Type} [G
     (fun ε hε ↦ (weightedTraceLimit_groupRing (@H l) hε).mono fun θ ht ↦ ht (y θ l * .single g 1))
   exact (tendsto_const_nhds_iff.1 (limit.congr fun θ ↦
     by simpa [e θ, sum_mul, mul_sum, mul_assoc, S.sum_comm] using
-      congr(∑ x, _ * ($(h θ x) * ((ρ θ x).rep g).1).trace))).trans sum_const_zero
+      congr(∑ x, _ * ($(h θ x) * ((ρ θ x).rep g).val).trace))).trans sum_const_zero
 
 /-- Let tr r (r continuous, with `IsTraceNondeg`) be a uniform limit of combinations of traces of
 continuous representations unramified or crystalline at A, finitely many in all or all with jumps J.
@@ -101,14 +101,14 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
   r) R {R' J} {ι : I → Type} [∀ η, Fintype (ι η)] F [NeBot F] (a J' : ∀ _ _, _) (ρ : ∀ η, ι η →
   PadicRep _ ℓ) (hc : ∀ η i, Continuous (ρ η i).rep) (hU : ∀ η i, IsGoodAt (ρ η i).rep A) (hJ :
   ∀ η i, JumpsRelAt (ρ η i).rep A R' (J' η i)) (hS : Finite I ∨ ∀ η i, HasJumpsAt (ρ η i).rep A J)
-  (T : TendstoUniformly (fun η g ↦ ∑ i, a η i * ((ρ η i).rep g).1.trace) (r · |>.1.trace) F) (h' :
+  (T : TendstoUniformly (fun η g ↦ ∑ i, a η i * ((ρ η i).rep g).val.trace) (r · |>.1.trace) F) (h' :
   ∀ τ u (x : ∀ _ _, ℕ) (n : ℕ), (∀ η i, R' ((J' η i τ).count u) (x η i)) → F.Tendsto (fun η ↦ ∑ i,
   a η i * x η i) (nhds n) → R ((J τ).count u) n) : IsGoodAt r A ∧ JumpsRelAt r A R J ∧
   ∀ ⦃s N P⦄ ⦃Q : ∀ _ _, _⦄, natDegree P < N → (∀ η i, natDegree (Q η i) < N ∧ PolyKillsAt
   (ρ η i).rep A s (Q η i)) → (∀ l, TendstoUniformly (fun η g ↦ ∑ i, a η i * (Q η i).coeff l *
-  ((ρ η i).rep g).1.trace) (fun g ↦ P.coeff l * (r g).1.trace) F) → PolyKillsAt r A s P := by
+  ((ρ η i).rep g).val.trace) (fun g ↦ P.coeff l * (r g).val.trace) F) → PolyKillsAt r A s P := by
   classical
-  let W b c := TendstoUniformly (fun η g ↦ ∑ x, (a * c) η x * ((ρ η x).rep g).1.trace)
+  let W b c := TendstoUniformly (fun η g ↦ ∑ x, (a * c) η x * ((ρ η x).rep g).val.trace)
     ((b * ·.1.trace) ∘ r) F
   obtain ⟨⟨t₀⟩, T : W 1 1⟩ := F.nonempty_of_neBot, by simpa [W]
   have B {b c} (H : W b c) η hη := weightedTraceLimit_groupRing H (ε := η) hη
@@ -129,8 +129,8 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
         (Q : ∀ θ, ι θ → (PadicAlgCl ℓ)[X]), natDegree P < n →
         (∀ θ i, natDegree (Q θ i) < n ∧ PolyKillsAt (ρ θ i).rep A s (Q θ i)) →
         (∀ j, TendstoUniformly
-          (fun θ g ↦ ∑ i, a θ i * (Q θ i).coeff j * ((ρ θ i).rep g).1.trace)
-          (fun g ↦ P.coeff j * (r g).1.trace) F) →
+          (fun θ g ↦ ∑ i, a θ i * (Q θ i).coeff j * ((ρ θ i).rep g).val.trace)
+          (fun g ↦ P.coeff j * (r g).val.trace) F) →
         ∀ (m : s ∈ Δ) (k : ℕ), IsWeilPair (embedding.toGp ⟨s, m⟩) k →
           IsKilledBy (decompRep r A) ⟨s, m⟩ k P := by
     choose L q u _ _ hs hu _ U using fun η ↦ exists_finite_groupRing_quotient Δ (τ :=
@@ -145,7 +145,7 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
       simp at h; erw [← H η x (hg γ)]; simp [*])).image Int.natAbs).bddAbove
     let α := singleHom.comp (((Units.coeHom _).comp (χ⁻¹ ^ d)).prod Δ.subtype)
     have ew {σ} g x : viaGroupRing α σ g x =
-      (χ g ^ (-d : ℤ)).1 • decompRep σ.rep A g x := by simp [α]
+      (χ g ^ (-d : ℤ)).val • decompRep σ.rep A g x := by simp [α]
     have K η o c : IsCrystalline .. ∧ IsCrystallineUpTo (2 * d) (viaGroupRing α (X η o)) := ⟨c,
       c.tate_twist _ ew, fun γ u h ↦ by have := hd ⟨u -
       d, by simp [← jump_twist_cyclotomicGp _ ew]; tauto, rfl⟩; omega⟩
@@ -210,7 +210,7 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
         simp; rfl) fun θ ↦ ext_iff_mulVec.2 fun v ↦ (E t₀ none hP v f).symm.trans
         (periodTensorMap_injective (V t₀ none hP v ▸ V θ none hP v) ▸ E ..)
       use (C t₀ none).isPotCrys, (isBaseChange ..).algHom_ext _ _ fun v ↦ ?_
-      simpa [D.ne_zero, Algebra.smul_def δ, (NeZero.of_faithfulSMul ℚ_[ℓ] _ ℓ).1,
+      simpa [D.ne_zero, Algebra.smul_def δ, (NeZero.of_faithfulSMul ℚ_[ℓ] _ ℓ).out,
         tensor_eq_zero_of_separating c.eq_zero_of_coord _
         fun f ↦ (E ..).trans (Z _ ▸ zero_mulVec v)] using! (V t₀ none hP v).symm
   refine ⟨⟨?_, @fun l ↦ (@atPlace l).1⟩, fun l γ g b w ↦ (@atPlace l).2.1 γ g b w, ?_⟩

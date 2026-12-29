@@ -38,7 +38,8 @@ lemma div_mem_integralAway (h : c ∣ d * q ^ k) : (d / c : ℂ) ∈ integralAwa
 
 omit [Fact l.Prime] in
 lemma localLevel_le_integralAbove_of_coprime (hl : l.Coprime q) : localLevel n {w : FinPlace E
-  | ↑q ∉ w.1} ≤ integralAbove n l := fun _ h w ↦ h w ∘ w.2.notMem_of_isCoprime_of_mem hl.cast
+  | ↑q ∉ w.asIdeal} ≤ integralAbove n l := fun _ h w ↦
+  h w ∘ w.isPrime.notMem_of_isCoprime_of_mem hl.cast
 
 lemma Parameters.norm_finMultiplier_eq_one [WeilData E] (hg : g ∈ integralAbove n l) : ‖ι
   (finMultiplier g)‖ = 1 := by simp_all (maxDischargeDepth := 4) [finMultiplier, glMultiplier,
@@ -46,7 +47,7 @@ lemma Parameters.norm_finMultiplier_eq_one [WeilData E] (hg : g ∈ integralAbov
   Sat.v_det_saturatingElem rfl ∘ .of_mem, mem_subring_matrix_iff, mem_intGL]
 
 lemma AutChar.HasWeight.norm_padic_det {a : AutChar E} {e ψ s} [ha : a.HasWeight e ψ] (hg :
-  g ∈ integralAbove n l) : ‖ι (a.1 (detFin s g))‖ = 1 := by simp [ha.norm_padic_eq_prod,
+  g ∈ integralAbove n l) : ‖ι (a.val (detFin s g))‖ = 1 := by simp [ha.norm_padic_eq_prod,
   funext_iff, ↓(norm_adeleExtension_eq_iff _ 1).2, mem_intGL_iff_det.1 (hg ..)]
 
 end GRH

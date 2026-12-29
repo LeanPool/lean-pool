@@ -59,11 +59,11 @@ namespace ThetaKernel
   ⟨K.ω.comp MulEquiv.prodComm.toMonoidHom, K.θ, by
     simp only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp, MonoidHom.coe_ofClass,
       MulEquiv.coe_prodComm, Function.comp_apply]
-    fun_prop, by simp_all [K.4]⟩
+    fun_prop, by simp_all [K.rat_mul]⟩
 
 omit [CompleteSpace X] in
 lemma theta_rat_mul {h} : ∀ γ ∈ S.Γ, ∀ g, K.θ (K.ω (γ * g, h) φ) = K.θ (K.ω (g, h) φ) := by
-  grind [K.4, one_mul h, one_mem]
+  grind [K.rat_mul, one_mul h, one_mem]
 
 omit [CompleteSpace X] in
 lemma isAutomorphic (L : OpenSubgroup _) (a : ∀ k ∈ L, K.ω ((1, k), 1) φ = φ) h : S.IsAutomorphic
@@ -78,7 +78,7 @@ lemma moderate_growth : ∃ C A, ∀ g h φ, ‖K.θ (K.ω (g, h) φ)‖ ≤
   choose A a _ _ b using
     ((K.swap.exists_rat_norm_le_height 1).and (K.exists_rat_norm_le_height 1)).exists
   choose _ _ a using a
-  exact ⟨_ * (2 * 2) ^ A, _, fun g h φ ↦ by simpa [*, mul_right_comm, K.4] using
+  exact ⟨_ * (2 * 2) ^ A, _, fun g h φ ↦ by simpa [*, mul_right_comm, K.rat_mul] using
     (K.θ.le_opNorm_of_le ((_ ∘L _).le_of_opNorm_le (norm_mul_le_of_le (a g) (b h)) φ))⟩
 
 lemma isModerate φ h : S.IsModerate (K.θ <| K.ω ⟨·, h⟩ φ) :=
@@ -110,19 +110,19 @@ lemma integrable_theta_mul φ h : Integrable (fun g ↦ K.θ (K.ω (g, h) φ) * 
 
 /-- The theta lift (φ, y) ↦ `Space.lift` K φ y as a ℂ-bilinear map from X and rapidly
 decaying automorphic functions for S to functions on the group of T. -/
-def liftBilin : X →ₗ[ℂ] S.rapidFunctions.1 →ₗ[ℂ] G E t → ℂ := by
+def liftBilin : X →ₗ[ℂ] S.rapidFunctions.toSubmodule →ₗ[ℂ] G E t → ℂ := by
   refine .mk₂ ℂ (lift K · ·) ?_ ?_ ?_ ?_
   · intro φ₁ φ₂ y
     funext h
     simpa only [lift, map_add, add_mul, Pi.add_apply] using
-      integral_add (K.integrable_theta_mul y.2 φ₁ h) (K.integrable_theta_mul y.2 φ₂ h)
+      integral_add (K.integrable_theta_mul y.property φ₁ h) (K.integrable_theta_mul y.property φ₂ h)
   · intro a φ y
     funext h
     simp only [lift, map_smul, smul_eq_mul, Pi.smul_apply, mul_assoc, integral_const_mul]
   · intro φ y₁ y₂
     funext h
     simpa only [lift, Submodule.coe_add, Pi.add_apply, mul_add] using
-      integral_add (K.integrable_theta_mul y₁.2 φ h) (K.integrable_theta_mul y₂.2 φ h)
+      integral_add (K.integrable_theta_mul y₁.property φ h) (K.integrable_theta_mul y₂.property φ h)
   · intro φ a y
     funext h
     simp only [lift, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, mul_left_comm,
@@ -144,7 +144,7 @@ lemma integrable_prod_weightFn {m} [Fintype m] {u F} {U : Space E m u} (w : U.Mo
   grw [norm_mul, (K.exists_norm_theta_mul_le hr).choose_spec.choose_spec, w.4.choose_spec ·.1,
     le_abs_self (_ ^ _)] <;> simp only [Prod.forall, Complex.norm_mul, mul_pow, abs_mul,
       height_pos, pow_pos, abs_of_pos, abs_pow, ← mul_assoc, le_of_lt]
-  grw [(r.2.mul w.3 _).choose_spec]))
+  grw [(r.2.mul w.isModerate _).choose_spec]))
 
 /-- The theta lifts in the two directions are transposes: for y, y' automorphic of rapid decay
 for S, T, ∫_{[T]} y'·(lift of y by φ) = ∫_{[S]} y·(lift of y' by φ along the swapped

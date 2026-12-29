@@ -56,7 +56,8 @@ lemma rowSubst_rowSubst z' f : rowSubst z (rowSubst (n' := n'') z' f) =
   rowSubst (fun τ ↦ z' τ * z τ) f := by
   simp [comp_aeval_apply, mul_smul, sum_smul, @sum_comm (n' _)]
 
-@[simp] lemma rowSubst_one (f : MatrixPoly (Sigma n) R) : rowSubst (fun _ ↦ 1) f = f := by simp
+@[simp] lemma rowSubst_one (f : MatrixPoly (Sigma n) R) : rowSubst (fun _ ↦ 1) f = f := by
+  simp [aeval_X_left_apply]
 
 lemma fockPairing_comm : fockPairing R p q = fockPairing R q p := by
   simp [fockPairing, jet_eq_sum]; grind [sum_congr_of_eq_on_inter]

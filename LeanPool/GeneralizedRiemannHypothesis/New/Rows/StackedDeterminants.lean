@@ -99,7 +99,7 @@ variable {E r n} (O : AuxPair E r n)
 
 /-- The subgroup of K₀ of elements fixing the basis vectors indexed by `O.incl` modulo places of M
 and preserving the span of the others modulo places of Q. -/
-abbrev levelGroup := levelOf _ (auxLevel O.1 O.incl)
+abbrev levelGroup := levelOf _ (auxLevel O.toLevelPlaces O.incl)
 
 /-- The function on families X of n×r residue matrices: ∏_{w∈Q} ψ_w(det of the `O.incl`-rows of X_w)
 if X_w is the inclusion matrix of `O.incl` at every w in M, else 0. -/
@@ -115,9 +115,10 @@ abbrev detExp τ := -((∑ i ∈ .Ico 1 (card n), O.colsMinus τ i :) : ℤ)
 
 /-- The character g ↦ ∏_{w∈Q} ψ_w⁻¹(det g_{w,00}) of `auxLevel`, with ψ the tame part of μ and
 g_{w,00} the block of g_w with rows and columns indexed by `O.incl`. -/
-def auxLevelChar : auxLevel O.1 O.incl →* ℂ :=
-  ⟨⟨fun g ↦ ∏ i, O.ψ⁻¹ _ ((g.1 (inr i)).1.submatrix O.incl O.incl).det,
-  by bound⟩, fun g ↦ by simp [submatrix_mul_of_mem_rangeParabolic _ (g.2 (.inr _) ⟨⟩), -elim_inr]⟩
+def auxLevelChar : auxLevel O.toLevelPlaces O.incl →* ℂ :=
+  ⟨⟨fun g ↦ ∏ i, O.ψ⁻¹ _ ((g.val (inr i)).val.submatrix O.incl O.incl).det,
+  by bound⟩, fun g ↦ by simp [submatrix_mul_of_mem_rangeParabolic _ (g.property (.inr _) ⟨⟩),
+  -elim_inr]⟩
 
 /-- The character of the level subgroup of the auxiliary pair O obtained by reducing modulo the
 places of M and Q and applying `AuxPair.auxLevelChar`. -/
@@ -131,7 +132,7 @@ abbrev FormV := O.LevelForm _ O.auxLevelChar O.κ O.detExp
 character `O.levelChar`: g acts by ∏ ψ_w(det g_w) times π of a lift of diag(g, 1). -/
 def chosenGLRep {W} [AddCommGroup W] [Module ℂ W] (π : Representation ℂ _ W) :
   Representation ℂ (O.ChosenGL r) (levelSpace π _ O.levelChar) :=
-  ⟨⟨fun g ↦ (∏ i, O.ψ _ (g i).1.det) • levelRep π _ (firstBlockHom _ O.incl) (by
+  ⟨⟨fun g ↦ (∏ i, O.ψ _ (g i).val.det) • levelRep π _ (firstBlockHom _ O.incl) (by
   delta auxLevelChar firstBlockHom auxLevel LevelPlaces.placeAt Sum.elim
   simp [mem_pi, ↓mem_stabilizer_col_iff, inv_mul_eq_iff_eq_mul_of_invertible]
   simp_all [← Matrix.mul_assoc]) g, by simp⟩, by simp [← smul_mul_smul]⟩
@@ -154,7 +155,7 @@ omit [WeilData E] in
 
 /-- The linear map ξ ↦ P_ξ: apply the matrix `mixedCartan`, read the result as a polynomial
 (`toPoly`), and substitute the Fock variables by `fockLetters`. -/
-def harmonicPoly := O.tensorPoly ∘ₗ ((mixedCartan ..).1.map (↑)).mulVecLin
+def harmonicPoly := O.tensorPoly ∘ₗ ((mixedCartan ..).matrix.map (↑)).mulVecLin
 
 /-- The adelic character υ raised to the number r₋ of basis vectors of W with sign −1. -/
 abbrev a : AutChar E := upsilonU1 ^ negCount O.signs
@@ -174,7 +175,7 @@ def auxDatum := delta% vacuumDatum O.W (stdSpace ..) (O.levelModulus 2)
 
 /-- The datum v_{P_ξ} ⊗ Υ in 𝒮(Hom(W, V)): the Fock vector of the polynomial P_ξ =
 `AuxPair.harmonicPoly` ξ tensored with the finite datum `AuxPair.auxDatum`. -/
-@[simp] abbrev fockDatum ξ := integrated _ (O.harmonicPoly ξ) O.auxDatum.1
+@[simp] abbrev fockDatum ξ := integrated _ (O.harmonicPoly ξ) O.auxDatum.val
 
 /-- For g in U(W)(𝔸) and finite h in U(V), the linear form ξ ↦ conj θ(ω_{a,b}(g, h)(v_{P_ξBar} ⊗
 Υ)), with ξBar the complex conjugate of ξ. -/
@@ -196,7 +197,7 @@ def heckePolyOnForms (X : ℂ) : Module.End ℂ O.FormV :=
   by simp [heckePolyOp, heckePolyEval, sum_mem, Submodule.smul_mem, *]
 
 omit [WeilData E] in
-lemma heckePolyOnForms_eq_smul {y p} (h : IsSphericalWith (rightRegular ..) hw p y.1.1) X :
+lemma heckePolyOnForms_eq_smul {y p} (h : IsSphericalWith (rightRegular ..) hw p y.val.val) X :
   O.heckePolyOnForms hw hS X y = p X • y := Subtype.ext
   (Subtype.ext ((map_heckePolyOp (Submodule.subtype _) _).trans (h.2 X)))
 
@@ -211,7 +212,8 @@ def testValue w := (O.a.frobValue r w * w.q ^ (O.rankDiff - 1))⁻¹
 − q^l νT) · H_{z(w)}(q^{n−r} νT/ν'), ν, ν' the `AutChar.frobValue` of a, b in ranks r, n. -/
 def Lifts (y : O.FormV) (z : _ → _) := ∀ w (hw : _ ≠ w), w ∉ O.places.conjClosure →
   IsSphericalWith (rightRegular ..) hw (fun T ↦ trivialHecke w.q O.rankDiff (O.a.frobValue r w *
-  T) * heckePolyEval r w (z w) (w.q ^ O.rankDiff * O.a.frobValue r w / O.b.frobValue n w * T)) y.1.1
+  T) * heckePolyEval r w (z w) (w.q ^ O.rankDiff * O.a.frobValue r w / O.b.frobValue n w *
+  T)) y.val.val
 
 end AuxPair
 
@@ -248,7 +250,7 @@ variable {E r n : Type} (N m a : Type) [Field E] [CMType E] [Fintype r] [Fintype
   [Fintype m] {S : LevelPlaces E} (O : AuxPair E r n)
 
 lemma atPlace_twistPlace_eq_one {k} (h : k ∈ supportedOn n (Set.range S.chosenPlace)) i :
-  k.atPlace (S.twistPlace i) = 1 := S.7.rec (by simp_all [eq_comm])
+  k.atPlace (S.twistPlace i) = 1 := S.apart.rec (by simp_all [eq_comm])
 
 /-- A splitting N ⊕ m ≃ n carrying z to `O.incl`, embeddings of r and of a in N, and
 `HasColumnsBelow` for k⁺ on N and k⁻ on m. -/
@@ -272,10 +274,11 @@ abbrev AuxPair.genIntAdele : Ô E := ⟨O.genIdele, (generator_spec _).1⟩
 variable {N} {m} {a} {O} {z : r ↪ m} (V : DividedSplitting N m a O z)
 
 lemma genIdele_apply_of_notMem {w} : w ∉ Set.range O.chosenPlace →
-  O.genIdele.1 w = 1 := by simp_all [generator_spec, AuxPair.genIdele, places_levelModulus_false]
+  O.genIdele.val w = 1 := by simp_all [generator_spec, AuxPair.genIdele, places_levelModulus_false]
 
 lemma reduction_levelModulus_eq_zero_iff {c x} : (O.levelModulus c false).reduction x = 0 ↔
-  O.genIdele⁻¹.1 ^ c * x ∈ Ô E := by have := (O.levelModulus 1).2; simp_all [↓generator_spec, mem_Ô,
+  O.genIdele⁻¹.val ^ c * x ∈ Ô E := by have := (O.levelModulus 1).ne_bot; simp_all [↓generator_spec,
+      mem_Ô,
   v_inv, AuxPair.genIdele, valued_generator, levelModulus,
   multiplicity_pow, (_ : FinPlace E).prime]
 
@@ -292,7 +295,7 @@ lemma genResidue_smul_eq_iff {k c} (S : Matrix k c (O.levelModulus 2).ResRing) u
     (add_left_surjective (inclMatrix _ u a b)).comp (reduction_surjective _) (S a b)
   simpa [inclMatrix, apply_ite (_ : _ →+* _), ← ext_iff, ← e, ← map_mul,
     reduction_levelModulus_eq_zero_iff, sq, mul_add, mul_assoc,
-    -elim_inl] using! matrix_ext_modulusResidue O.isConjApart_chosenPlace.1 (x :=
+    -elim_inl] using! matrix_ext_modulusResidue O.isConjApart_chosenPlace.injective (x :=
     (of X).map (O.levelModulus 1 false).reduction) (y := 0)
 
 end DividedSplitting
@@ -334,7 +337,7 @@ variable {Φ a L N : Type} [Fintype a] [Fintype N] [Fintype L] (e : a ⊕ N ≃ 
 lemma exists_det_fromCols (e : L ≃ a ⊕ N) Z : ∃ (Y : Matrix a L ℂ) (γ : ℂ), (∀ X, ((fromCols X
   Z).submatrix id e).det = γ * (Y * X)ᵀ.det) ∧ ‖γ‖ ^ 2 * ‖(Y * Yᴴ).det‖ ≤ ‖(Zᴴ * Z).det‖ :=
   (isValuationPair_top.exists_mul_clear_cols Zᴴ (.trans .inr e.symm.toEmbedding)).elim fun V _ ↦ by
-  let U := V.1.submatrix id e.symm
+  let U := V.val.submatrix id e.symm
   have G W X := ((U.toCols₁.fromCols W).submatrix id e)ᴴ.det_mul ((fromCols X Z).submatrix id e)
   simp only [Function.Embedding.coe_trans, Function.Embedding.coeFn_mk, Set.mem_range,
     Function.comp_apply, Function.Embedding.inr_apply, not_exists, conjTranspose_submatrix,
@@ -396,7 +399,7 @@ lemma twoSidedSubst_firstColsCoord {F F'} {s : ℂ} (H : twoSidedSubst c (fromBl
   g ·) F' = s • F) κ l : twoSidedSubst c g (∑ l', schur κ c l l' • firstColsCoord κ F' l') =
   s • firstColsCoord (p := p) κ F l := by
   obtain ⟨_, H⟩ :=
-    map_fockPairing (twoSidedSubst c g).1 (inFirstCols F'), congr(firstColsCoord κ $H l)
+    map_fockPairing (twoSidedSubst c g).toRingHom (inFirstCols F'), congr(firstColsCoord κ $H l)
   rw [firstColsCoord, comp_aeval_apply, (MvPolynomial.algHom_ext (by simp [inFirstCols, rowSubst,
     ← C_mul']) : aeval _ = ((rowSubst fun τ ↦ ((c τ).map C)ᵀ).restrictScalars ℂ).comp
     ((mapAlgHom (twoSidedSubst c g)).comp inFirstCols))] at H

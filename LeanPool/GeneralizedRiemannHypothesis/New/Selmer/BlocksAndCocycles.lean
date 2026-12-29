@@ -34,7 +34,7 @@ the value at (u(g) − 1) + a^k v (any v) of an equivariant map defined on a sub
 its graph. -/
 lemma obeyingCocycles.exists_graph_subrepresentation {a c} (h : c ∈ obeyingCocycles u ρ a) : ∃ k,
   ∃ Y : Subrepresentation (.prod (actionRep O _ (.pi u)) (actionRep O _ ρ)),
-  (·.1.1 : Y.1 → _).Injective ∧ ∀ g v, ((u · g - 1) + a ^ k • v, c g) ∈ Y := by
+  (·.1.1 : Y.toSubmodule → _).Injective ∧ ∀ g v, ((u · g - 1) + a ^ k • v, c g) ∈ Y := by
   let L := linearCombination O fun g ↦ (u · g - 1)
   have ⟨k, hk⟩ := (span {a}).exists_pow_inf_eq_pow_smul L.range
   simp only [obeyingCocycles, one_classical, mem_ker, Submodule.mem_inf, mem_obeying_cocycleRels,

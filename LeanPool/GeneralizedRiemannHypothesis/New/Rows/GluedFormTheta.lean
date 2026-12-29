@@ -59,7 +59,7 @@ private lemma depth_vacuum_norm {P} (D : Data P) (m : D.Φ → ℕ)
 
 private lemma coeff_rename_blocks {ι β R : Type*} [Finite ι] [Fintype β] [CommSemiring R]
     (F : β → MvPowerSeries (ι × Unit) R) (a : β → (ι × Unit) →₀ ℕ) :
-    coeff (Finsupp.equivFunOnFinite.2 fun (u, b, ()) ↦ a b (u, ()))
+    coeff (Finsupp.equivFunOnFinite.invFun fun (u, b, ()) ↦ a b (u, ()))
         (∏ b, rename (fun x : ι × Unit ↦ (x.1, b, ())) (F b)) =
       ∏ b, coeff (a b) (F b) := by
   let := Fintype.ofFinite ι
@@ -90,21 +90,21 @@ private lemma inverse_theta_isCarriedBy (P : Parameters) {p : ℕ} [Fact p.Prime
   obtain ⟨⟨_, _, H⟩, j, hj⟩ := P.cmCurve.exists_log_theta, isClosed_property denseRange_natCast
     (isCompact_range (f := (∑ b, · b ^ 2)) (by fun_prop)).isClosed (·.sum_four_squares.elim
     fun a ⟨b, c, d, e⟩ ↦ ⟨![(a : ℤ_[p]), b, c, d], by simp [← e]⟩) (-1 + -1)
-  have r b {k H} (h : IsCarriedBy N k H) := h.mul (H' := Θ.rescale fun _ ↦ (j b).1 • 1)
+  have r b {k H} (h : IsCarriedBy N k H) := h.mul (H' := Θ.rescale fun _ ↦ (j b).val • 1)
     (hΘ 1 (by simp) · |>.mono (by
       simp only [coeff_rescale, Finsupp.prod_pow, norm_mul, norm_prod, norm_pow,
         Algebra.norm_smul_one_eq_norm,
         norm_coe, one_mul]
       grw [norm_le_one]; simp))
   have ⟨u, v, k⟩ := P.cmCurve.isSeriesGenerator_translatedWpDeriv.exists_mul_eq_one (SetLike.coe_mem
-    (∏ b, ⟨_, (H.2.2.2.2.2 ((j b).1 • 1, (j
-    b).1 ^ 2 • 1) (denseRange_natCast.induction_on (j b) (isClosed_closure.preimage (by fun_prop))
+    (∏ b, ⟨_, (H.2.2.2.2.2 ((j b).val • 1, (j
+    b).val ^ 2 • 1) (denseRange_natCast.induction_on (j b) (isClosed_closure.preimage (by fun_prop))
     (subset_closure ⟨·, by simp [sq, Algebra.smul_def]⟩))).2.1⟩)) (by simp [*])
   convert r 3 (r 2
     (r 1 (r 0 (hΘ _ (SetLike.coe_mem (∏ i, ⟨_, subst_mem_multiPhiRing _ v i⟩ ^ c i))))))
   refine .mp ?_ congr(∏ i, PowerSeries.substAlgHom (a := linearSeries (μ i)) (by simp) $k ^ c i)
   simp [*, Θ, MvPowerSeries.inv_eq_iff_mul_eq_one, expSubst_add, rescale_subst, add_smul,
-    ← sum_smul, mul_pow, ← expSubst_sum, by simpa using congr(($hj).1)]
+    ← sum_smul, mul_pow, ← expSubst_sum, by simpa using congr(($hj).val)]
   ring_nf
 
 private lemma depth_indicator_at_prime {P} (D : Data P) (m : D.Φ → ℕ)
@@ -123,8 +123,10 @@ private lemma depth_indicator_at_prime {P} (D : Data P) (m : D.Φ → ℕ)
   intro V Q
   dsimp only
   have Q0 : Q ≠ 0 := by unfold Q Data.depthLossInt; positivity
-  obtain ⟨a, rfl⟩ : ∃ a : _ × _ →₀ _, (a ⟨·, ()⟩) = m := ⟨Finsupp.equivFunOnFinite.2 (m ·.1), rfl⟩
-  obtain ⟨q, hp1, J, _, w, c, hw, hc, i, h⟩ := o.1.pos, o.1.one_lt, @exists_isTightFrame P D.s p _ _
+  obtain ⟨a, rfl⟩ : ∃ a : _ × _ →₀ _, (a ⟨·, ()⟩) = m := ⟨Finsupp.equivFunOnFinite.invFun (m ·.1),
+      rfl⟩
+  obtain ⟨q, hp1, J, _, w, c, hw, hc, i, h⟩ := o.out.pos, o.out.one_lt,
+      @exists_isTightFrame P D.s p _ _
     D.gProd (a.degree * 3)
     (by rify [Finsupp.degree_eq_sum]; grw [(hm _).2, D.nominalWeight_add_le]; simpa using
     D.le_of_hasLogBound)
@@ -164,10 +166,10 @@ private lemma depth_indicator_at_prime {P} (D : Data P) (m : D.Φ → ℕ)
         exact Real.rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ p by exact_mod_cast hp1.le)
           (by linarith [Finset.sum_nonneg fun x (_ : x ∈ univ) ↦
             (Nat.cast_nonneg (α := ℝ) (padicValNat p (D.depthLossInt (a x))))])
-    · have k i := (coprime_primes o.1 (D.g_prime i)).2 (l <|
+    · have k i := (coprime_primes o.out (D.g_prime i)).2 (l <|
         chiK_eq_one_of_modEq_one <| · ▸ D.g_modEq_one _)
       obtain ⟨s1, i, y, A, h4⟩ := (@norm_iota_periodFactor_eq_one P D.s p _ ·
-        (l ∘ chiK_eq_one_of_dvd _ o.1)), D.exists_isFrobPacking hm o.1 l
+        (l ∘ chiK_eq_one_of_dvd _ o.out)), D.exists_isFrobPacking hm o.out l
       obtain ⟨b, e, τ, t, u, z, G⟩ := exists_hasLargeSplit_of_pairs l A (by simpa using hΘ 1)
         (by simp [Θ]) r ⟨_, _, _, _, 1, S, 0, hw.repeat_vectors, by
         simpa [Θ, μ, S, *, prod_prod_type, Fintype.prod_sigma] using .mul_right (k 0) (k 1)⟩
@@ -194,7 +196,7 @@ private lemma depth_indicator_at_prime {P} (D : Data P) (m : D.Φ → ℕ)
             simp [Finsupp.single_apply]
           simpa [μ, mul_sum, mul_assoc, mul_left_comm (ιₚ S), apply_ite ιₚ, cast_comm,
             apply_ite factorial, Finsupp.single_left_inj] using congr(ιₚ (conj S * S * $(hw.2 _ y)))
-        apply (G.mul (h6 _ F.2 _)).mono
+        apply (G.mul (h6 _ F.property _)).mono
         simp [H a, Data.gProd, (k _).norm_natCast_eq_one, show ‖ιₚ (conj _)‖ = 1 from s1 ⟨.comp ..⟩,
           *, S,
           nonsplitWeight, sq,
@@ -208,12 +210,13 @@ private lemma depth_indicator_at_prime {P} (D : Data P) (m : D.Φ → ℕ)
           hp1, q, ← mul_sum, div_eq_inv_mul, Finsupp.degree_eq_sum,
             sum_prod_type] at h4 ⊢ <;> linarith
   obtain ⟨α, hα, H⟩ := split
-  let γ := Finsupp.equivFunOnFinite.2 fun (s, i, ()) ↦ α i (s, ())
+  let γ := Finsupp.equivFunOnFinite.invFun fun (s, i, ()) ↦ α i (s, ())
   set L := V.jetSeries _
   have he b i : e (α b) i * 3 ≤ c i := by
     grw [Finsupp.le_degree, he, ← hc, ← hα, map_sum, ← single_le_sum] <;> simp
   obtain ⟨F, -, hF, hA, K, u, k, hx, hK, hs⟩ := exists_finitePart_of_isTightFrame V D.piG g0
-    (by simpa [Data.gProd] using congr($(D.norm_piG).val.1)) hw (fun (i, b, _) ↦ (_, 0, e (α b) i))
+    (by simpa [Data.gProd] using congr($(D.norm_piG).val.val)) hw (fun (i, b, _) ↦
+        (_, 0, e (α b) i))
     (Nat.sub_add_cancel <| he _ ·.1) omega₀_mem_cmCurve_lattice
     (by simp [QuadField.area_eq_of_eq_scaledIdeal latticeModule_cmCurve])
   obtain ⟨x, -, E⟩ := (by simpa only [(exists_heis_vacElem_eq_sum_modDatum _ _ hS (hx
@@ -286,7 +289,7 @@ structure DividedLattice {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] (O
   /-- The finite adelic point defining this lattice. -/
   γ : Gf E n
   mem_supportedOn : γ ∈ Gf.supportedOn n (Set.range O.chosenPlace)
-  integral a b : O.genIdele * γ⁻¹.1.1 a b ∈ Ô E
+  integral a b : O.genIdele * γ⁻¹.val.val a b ∈ Ô E
 
 variable {E r n N m a} [Field E] [CMType E] [Fintype r] [Fintype n] [Fintype N] [Fintype m] [Fintype
   a] [WeilData E] {O : AuxPair E r n} {z} (V : DividedSplitting N m a O z) (s :
@@ -299,8 +302,8 @@ noncomputable def DividedLattice.reducedInverse := of fun a b ↦
 
 /-- The number χ(δ)|δ|^(−r/2), with δ the idele equal to det γ at the chosen places and 1
 elsewhere, r the rank of W, χ = `AutChar.spaceChar` of O.a and r. -/
-noncomputable def DividedLattice.weilScalar : ℂ := let δ := detOn (Set.range O.chosenPlace) L.γ.1
-                      (O.a.spaceChar (Fintype.card r)).1 δ / √(ideleAbs δ) ^ Fintype.card r
+noncomputable def DividedLattice.weilScalar : ℂ := let δ := detOn (Set.range O.chosenPlace) L.γ.val
+                      (O.a.spaceChar (Fintype.card r)).val δ / √(ideleAbs δ) ^ Fintype.card r
 
 section
 
@@ -308,18 +311,18 @@ omit [WeilData E]
 
 /-- If j ∈ K₀ is 1 modulo M², then γ⁻¹jγ lies in K₀ and reduces to 1 at every chosen place. -/
 lemma DividedLattice.reduceAt_conj_eq_one j (t : O.chosenModulusSq.reductionK₀ j = 1) : ∃ h, ∀ i,
-  Kf.reduceAt (O.chosenPlace i) ⟨L.γ⁻¹ * j.1 * L.γ,
+  Kf.reduceAt (O.chosenPlace i) ⟨L.γ⁻¹ * j.val * L.γ,
   h⟩ = 1 := have F k (h : O.chosenModulusSq.reductionK₀ k = 1) c d :=
     reduction_levelModulus_eq_zero_iff.1 ((Kf.map_eq_one n).1 h c d)
-  have H c d : star O.genIdele⁻¹.1 * (O.genIdele⁻¹ ^ 2 * (j.1.1.1 - 1) c d) ∈ _ :=
+  have H c d : star O.genIdele⁻¹.val * (O.genIdele⁻¹ ^ 2 * (j.val.val.val - 1) c d) ∈ _ :=
     mem_Ô.2 fun w ↦ by
-    obtain _ := U.inv_val_eq_conjTranspose j.1,
-      star_mem_Ô (mul_mem O.genIntAdele.2 (F j⁻¹ (by simp [t]) d c)), F j t c d
+    obtain _ := U.inv_val_eq_conjTranspose j.val,
+      star_mem_Ô (mul_mem O.genIntAdele.property (F j⁻¹ (by simp [t]) d c)), F j t c d
     obtain _ | _ := imp_iff_not_or.1 (@Set.disjoint_left.1 O.chosenModulusSq.disjoint_places_star
       w) <;> simp_all [-F, mem_Ô, places_levelModulus_false, genIdele_apply_of_notMem, sq,
       mul_assoc, v_inv, apply_ite star, @eq_comm n]
-  have G a b : O.genIdele⁻¹ * ((L.γ⁻¹ * j * L.γ).1.1 - 1) a b ∈ Ô E := by
-    rw [(by simp [mul_sub, sub_mul] : _ - 1 = L.γ⁻¹.1.1 * (j.1.1.1 - 1) * L.γ.1.1)]
+  have G a b : O.genIdele⁻¹ * ((L.γ⁻¹ * j * L.γ).val.val - 1) a b ∈ Ô E := by
+    rw [(by simp [mul_sub, sub_mul] : _ - 1 = L.γ⁻¹.val.val * (j.val.val.val - 1) * L.γ.val.val)]
     rw [Matrix.mul_assoc, Matrix.mul_apply, Finset.mul_sum]
     refine sum_mem fun c _ ↦ ?_
     rw [Matrix.mul_apply, Finset.mul_sum, Finset.mul_sum]
@@ -336,7 +339,7 @@ lemma DividedLattice.reduceAt_conj_eq_one j (t : O.chosenModulusSq.reductionK₀
 lemma DividedLattice.exists_reducedInverse_eq (C G : Matrix n n (Ô E)) (h : C * G = O.genIntAdele •
   1) : ∃ L : DividedLattice O, L.reducedInverse = G.map O.chosenModulusSq.reduction := by
   let c := cutGL (idem_mul_self O.chosenModulusSq.places)
-    ⟨C.map (Ô E).subtype, O.genIdele⁻¹.1 • G.map (Ô E).subtype, ?e, mul_eq_one_comm.1 ?e⟩
+    ⟨C.map (Ô E).subtype, O.genIdele⁻¹.val • G.map (Ô E).subtype, ?e, mul_eq_one_comm.1 ?e⟩
   case e => ext; simp [← Matrix.map_mul, h, apply_ite, -Subring.coe_subtype]
   have e := idem_mul_star O.chosenModulusSq.disjoint_places_star
   have k : Commute (star c) c := Units.ext (by
@@ -345,8 +348,8 @@ lemma DividedLattice.exists_reducedInverse_eq (C G : Matrix n n (Ô E)) (h : C *
     by simp +contextual [Gf.atPlace, c, map_evalAt_cutGL, Units.ext_iff,
     evalAt_star_GL (star_star _), places_levelModulus_false], fun a b ↦ ?_⟩, Matrix.ext fun a b ↦
     reduction_congr _ fun w m ↦ ?_⟩ <;> simp (maxDischargeDepth := 5) [c, cutGL, mul_add, add_mul,
-    e, mul_left_comm O.genIdele.1, ← mul_assoc (star _), mul_comm (star _),
-    star_mem_Ô, O.genIntAdele.2, add_mem, mul_mem, sub_mem, ite_mem]
+    e, mul_left_comm O.genIdele.val, ← mul_assoc (star _), mul_comm (star _),
+    star_mem_Ô, O.genIntAdele.property, add_mem, mul_mem, sub_mem, ite_mem]
   split <;> simp [idem_apply] <;> grind [disjoint_places_star]
 
 /-- For an a×N matrix s over O_E/M², the matrix obtained by stacking s over ϖ·1_N, where ϖ is
@@ -370,18 +373,19 @@ noncomputable def DividedSplitting.congruenceGroup := MulAction.stabilizer
 
 omit [Fintype a] in
 lemma DividedSplitting.reduceAt_liftMod_congruenceGroup (Y : V.congruenceGroup) i : Kf.reduceAt
-  (O.placeAt (inl i)) (liftMod Y.1) = 1 := Units.ext ((reductionK₀_map_modulusResidue ..).symm.trans
-  ((V.genResidue_smul_eq_iff ..).1 (by simpa using! show _ * _ = _ from Y.2) i))
+  (O.placeAt (inl i)) (liftMod Y.val) = 1 :=
+      Units.ext ((reductionK₀_map_modulusResidue ..).symm.trans
+  ((V.genResidue_smul_eq_iff ..).1 (by simpa using! show _ * _ = _ from Y.property) i))
 
 /-- L is glued for s: the indicator of Gx = ϖ·inc is the sum over Y ≡ 1 (ϖ) of the indicators of
 block conditions on xY, and some invertible K makes ϖG′′K vanish off the columns `V.dividedEmb`. -/
 structure DividedSplitting.IsGlued where
   indicator_eq_sum (x : Matrix n r O.chosenModulusSq.ResRing) (c : ℂ) : ite (L.reducedInverse * x =
     V.genResidue • inclMatrix _ O.incl) c 0 = ∑ Y : V.congruenceGroup, ite
-    ((x * Y.1.1).submatrix (V.ε ∘ inr) id = inclMatrix _ z ∧ V.stackOverGenScalar s *
-    (x * Y.1.1).submatrix (V.ε ∘ inl) id = V.stackOverGenScalar s * inclMatrix _ V.fixedEmb) c 0
+    ((x * Y.val.val).submatrix (V.ε ∘ inr) id = inclMatrix _ z ∧ V.stackOverGenScalar s *
+    (x * Y.val.val).submatrix (V.ε ∘ inl) id = V.stackOverGenScalar s * inclMatrix _ V.fixedEmb) c 0
   exists_cols_eq_zero : ∃ K : GL N O.chosenModulusSq.ResRing, ∀ x, ∀ y ∉ univ.map V.dividedEmb,
-    V.genResidue * (L.reducedInverse.submatrix id (V.ε ∘ inl) * K.1) x y = 0
+    V.genResidue * (L.reducedInverse.submatrix id (V.ε ∘ inl) * K.val) x y = 0
 
 /-- The linear map sending η to the point form (`pointForm`) of the product y·η (`cartanProduct`) at
 diag(h₁, h₂)·γ_L, with columns `O.incl` at M and rows ε ∘ inl ∘ `V.fixedEmb` at Q. -/
@@ -391,10 +395,10 @@ noncomputable def DividedSplitting.productForm h (y : WeylIndex N O.colsPlus →
 
 omit [Fintype a] in
 lemma DividedSplitting.exists_congruenceGroup_inv_eq_one_sub {Y} (h : V.genResidue • Y = 0) : ∃ A :
-    V.congruenceGroup, A⁻¹.1.1 = 1 - Y := by
+    V.congruenceGroup, A⁻¹.val.val = 1 - Y := by
   have square : Y ^ 2 = 0 := by
     choose X e using fun i j ↦ reduction_surjective O.chosenModulusSq (Y i j)
-    have divisible (i j : r) : O.genIdele⁻¹.1 * (X i j).1 ∈ Ô E := by
+    have divisible (i j : r) : O.genIdele⁻¹.val * (X i j).val ∈ Ô E := by
       have zero : O.chosenModulusSq.reduction (O.genIntAdele * X i j) = 0 := by
         simpa [e, genResidue] using congrFun₂ h i j
       simpa [sq, mul_assoc] using reduction_levelModulus_eq_zero_iff.1 zero
@@ -412,20 +416,20 @@ lemma DividedSplitting.exists_isGlued : ∃ L, V.IsGlued s L := by
   choose t hs using (reduction_surjective _ <| s · ·)
   obtain ⟨U, -, D, -, P, Q⟩ :=
     isValuationPair_Ohat.top.hermite .inr ((of t).fromRows (O.genIntAdele • 1))
-  obtain ⟨L, e⟩ := DividedLattice.exists_reducedInverse_eq (O := O) ((fromBlocks U.1.toBlocks₂₂
+  obtain ⟨L, e⟩ := DividedLattice.exists_reducedInverse_eq (O := O) ((fromBlocks U.val.toBlocks₂₂
     (inclMatrix (Ô E) V.fixedEmb * (inclMatrix (Ô E) z)ᵀ) 0 (.diagonal (if · ∈ Set.range z then 1
     else O.genIntAdele))).reindex V.ε V.ε) ((fromBlocks D (-D.submatrix id V.fixedEmb *
     (inclMatrix (Ô E) z)ᵀ) 0 (.diagonal (if · ∈ Set.range z then O.genIntAdele else 1))).reindex
-    V.ε V.ε) (by simp +contextual [← mul_inclMatrix, ← U.1.toBlocks₂₂.mul_assoc,
+    V.ε V.ε) (by simp +contextual [← mul_inclMatrix, ← U.val.toBlocks₂₂.mul_assoc,
                    inclMatrix_transpose_mul, Matrix.mul_assoc
-                   _ _ᵀ, show U.1.toBlocks₂₂ * D = O.genIntAdele • 1 from congr(toRows₂ $P).symm]
+                   _ _ᵀ, show U.val.toBlocks₂₂ * D = O.genIntAdele • 1 from congr(toRows₂ $P).symm]
                  simp [entrywise, reindex_equiv V.ε, inclMatrix, diagonal_apply, mul_sum])
   apply_fun (·.map O.chosenModulusSq.reduction) at P Q
   have reducedT : (of t).map O.chosenModulusSq.reduction = s := Matrix.ext hs
   simp only [fromRows_map, reducedT, map_mul, implies_true, map_smul', map_zero, map_one,
     Matrix.map_one, Matrix.map_mul, coe_units_inv] at P Q
   refine ⟨L, fun x c ↦ .trans ?_ (Finset.sum_congr rfl fun Y _ ↦ if_congr (P := x.submatrix O.incl
-    id = Y⁻¹.1 ∧ L.reducedInverse * x = V.genResidue • inclMatrix _ O.incl) ?_ rfl rfl),
+    id = Y⁻¹.val ∧ L.reducedInverse * x = V.genResidue • inclMatrix _ O.incl) ?_ rfl rfl),
     ((isValuationPair_resRing _).exists_mul_clear_cols s V.dividedEmb).imp fun K h ↦ ?_⟩
   · split_ifs with h
     · simp only [InvMemClass.coe_inv, coe_units_inv, h, and_true]
@@ -453,24 +457,24 @@ lemma DividedSplitting.exists_isGlued : ∃ L, V.IsGlued s L := by
       V.stackOverGenScalar s * Y ↔ D.map O.chosenModulusSq.reduction * X =
       D.map O.chosenModulusSq.reduction * Y by grind [Matrix.mul_assoc, stackOverGenScalar],
       ← Units.mul_eq_one_iff_eq_inv, ← inclMatrix_transpose_mul, ←
-      mul_left_inj_of_invertible (m := n) Y.1, smul_mul, ← Matrix.mul_smul,
-      (mul_smul_one ..).symm.trans Y.2, Matrix.mul_assoc, L.reducedInverse.mul_assoc]
-    generalize x * Y.1.1 = X
+      mul_left_inj_of_invertible (m := n) Y.val, smul_mul, ← Matrix.mul_smul,
+      (mul_smul_one ..).symm.trans Y.property, Matrix.mul_assoc, L.reducedInverse.mul_assoc]
+    generalize x * Y.val.val = X
     simp +contextual [e, entrywise, reindex_equiv V.ε, ← V.ε_ι, inclMatrix,
       apply_ite O.chosenModulusSq.reduction, diagonal_apply, iff_def, sum_mul, sum_comm]
     grind
   have square : V.genResidue * V.genResidue = 0 := by
     simp [← map_mul, reduction_levelModulus_eq_zero_iff, sq, mul_assoc]
   have clear (i : a ⊕ N) (j : N) (hj : j ∉ Set.range V.dividedEmb) :
-      V.genResidue * (V.stackOverGenScalar s * K.1) i j = 0 := by
+      V.genResidue * (V.stackOverGenScalar s * K.val) i j = 0 := by
     cases i with
     | inl i => simp [stackOverGenScalar, fromRows_mul, h.2 i j hj]
     | inr i => simp [stackOverGenScalar, fromRows_mul, ← mul_assoc, square]
   have reduced (i j : N) (hj : j ∉ Set.range V.dividedEmb) :
-      V.genResidue * (D.map O.chosenModulusSq.reduction * K.1) i j = 0 := by
+      V.genResidue * (D.map O.chosenModulusSq.reduction * K.val) i j = 0 := by
     rw [← Q, Matrix.mul_assoc]
-    change V.genResidue * ((((U.1)⁻¹.submatrix (⇑Function.Embedding.inr) id).map
-      O.chosenModulusSq.reduction) * (V.stackOverGenScalar s * K.1)) i j = 0
+    change V.genResidue * ((((U.val)⁻¹.submatrix (⇑Function.Embedding.inr) id).map
+      O.chosenModulusSq.reduction) * (V.stackOverGenScalar s * K.val)) i j = 0
     rw [Matrix.mul_apply, Finset.mul_sum]
     apply Finset.sum_eq_zero
     intro k _
@@ -518,10 +522,10 @@ lemma DividedSplitting.theta_pointForm e v g h :
           idem (O.levelModulus 2).places * y (a, b) ∈ Ô E := by
         refine idem_mul_mem_Ô.mpr fun w hw ↦ ?_
         let Y : Matrix n r (𝔸f E) := Matrix.of (fun i j ↦ y (i, j))
-        let A : Matrix n n (𝔸f E) := star (O.genIdele : 𝔸f E) • L.γ.1.1
-        let B : Matrix n r (𝔸f E) := (idem (O.levelModulus 2).places) • (L.γ⁻¹.1.1 * Y)
+        let A : Matrix n n (𝔸f E) := star (O.genIdele : 𝔸f E) • L.γ.val.val
+        let B : Matrix n r (𝔸f E) := (idem (O.levelModulus 2).places) • (L.γ⁻¹.val.val * Y)
         have integralA i j : A i j ∈ Ô E := by
-          have entry : star (L.γ⁻¹.1.1 j i) = L.γ.1.1 i j := by
+          have entry : star (L.γ⁻¹.val.val j i) = L.γ.val.val i j := by
             exact (congrArg star (congrFun₂ (U.inv_val_eq_conjTranspose L.γ) j i)).trans
               (star_star _)
           simpa only [A, Matrix.smul_apply, smul_eq_mul, star_mul', entry, mul_comm] using
@@ -551,15 +555,15 @@ lemma DividedSplitting.theta_pointForm e v g h :
         apply congrArg (IsLocalRing.residue _)
         apply Subtype.ext
         change idem (O.levelModulus 2).places (O.twistPlace i) *
-            ((L.γ⁻¹.1.1 * Matrix.of (fun i j ↦ y (i, j))) a b) (O.twistPlace i) =
+            ((L.γ⁻¹.val.val * Matrix.of (fun i j ↦ y (i, j))) a b) (O.twistPlace i) =
           idem (O.levelModulus 2).places (O.twistPlace i) * y (a, b) (O.twistPlace i)
         apply congrArg (idem (O.levelModulus 2).places (O.twistPlace i) * ·)
-        have atTwist : L.γ⁻¹.1.1.map (GRH.evalAt (O.twistPlace i)) = 1 :=
+        have atTwist : L.γ⁻¹.val.val.map (GRH.evalAt (O.twistPlace i)) = 1 :=
           congrArg Units.val (atPlace_twistPlace_eq_one (inv_mem L.mem_supportedOn) i)
         let Y : Matrix n r (𝔸f E) := Matrix.of fun i j ↦ y (i, j)
         let evaluation := GRH.evalAt (O.twistPlace i)
-        have mapped : (L.γ⁻¹.1.1 * Y).map evaluation =
-            L.γ⁻¹.1.1.map evaluation * Y.map evaluation := Matrix.map_mul
+        have mapped : (L.γ⁻¹.val.val * Y).map evaluation =
+            L.γ⁻¹.val.val.map evaluation * Y.map evaluation := Matrix.map_mul
         exact congrFun₂ (mapped.trans (by rw [atTwist, Matrix.one_mul])) a b
     · split_ifs with _ H <;> try rfl
       exfalso
@@ -567,7 +571,7 @@ lemma DividedSplitting.theta_pointForm e v g h :
       intro a b w hw
       have entry := H a b
       have integral : idem (O.levelModulus 2).places *
-          matToVec (L.γ⁻¹.1.1 * Matrix.of (fun i j ↦ y (i, j))) (a, b) ∈ Ô E := by
+          matToVec (L.γ⁻¹.val.val * Matrix.of (fun i j ↦ y (i, j))) (a, b) ∈ Ô E := by
         simpa [matToVec, mul_assoc, Matrix.mul_apply, Matrix.of_apply, mul_sum, mul_left_comm,
           inclMatrix, sq, reduction_levelModulus_eq_zero_iff.2, ← map_mul,
           reduction_levelModulus_eq_zero_iff, ← map_sum] using congr(V.genResidue * $entry)
@@ -581,7 +585,7 @@ include H hb
 conjugate of β_L·S, with S the sum, over Y ≡ 1 mod ϖ, of the Y-translates of a product of
 kernels on V′′ (for y) and V° (for η). -/
 lemma DividedSplitting.theta_productForm h h' y η g : O.θ (V.productForm L (h, h') y η) g = conj
-  (L.weilScalar * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.1).1
+  (L.weilScalar * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.val).val
   modKernelI O.W O.a b _ (columnDatum (charOfTamePart _ O.ψ) reduceToR₀ (V.stackOverGenScalar s)
     V.fixedEmb) (letterPoly O.signs O.ord 1 _ (star y)) g h *
   modKernelI O.W O.a b' O.chosenModulusSq (Pi.single (inclMatrix _ z) 1)
@@ -592,7 +596,7 @@ lemma DividedSplitting.theta_productForm h h' y η g : O.θ (V.productForm L (h,
   congr
   · ext
     simp only [Function.Embedding.coe_trans, Function.Embedding.coeFn_mk, H.indicator_eq_sum,
-      detFin, O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.1 O.tame_eq_one,
+      detFin, O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.injective O.tame_eq_one,
       prod_sum_type, reduceAt_liftMod_congruenceGroup, Units.val_one, one_classical, det_one,
       map_one, prod_const_one, one_mul, columnDatum, ← submatrix_map, Matrix.map_mul,
       factor_reductionK₀, reductionK₀_liftMod, submatrix_submatrix, CompTriple.comp_eq,
@@ -600,7 +604,7 @@ lemma DividedSplitting.theta_productForm h h' y η g : O.θ (V.productForm L (h,
       smul_eq_mul]
     congr!
     · simp only [show charOfTamePart _ _ _ = ∏ᶠ j, O.ψ _ (levelResidueAt j _) from
-          (finprod_comp_equiv (.trans (.ofInjective _ O.apart.1)
+          (finprod_comp_equiv (.trans (.ofInjective _ O.apart.injective)
             (Set.equivOfEq places_levelModulus.symm))).symm,
         RingHom.map_det, RingHom.mapMatrix_apply, ← submatrix_map, finprod_eq_prod_of_fintype,
         prod_sum_type]
@@ -620,7 +624,7 @@ conj(β_L c)·∑_Y conj(`cosetKernelSum`(y)·θ^{W,V°}[1_{inc z}, ηBar](·, h
 over Y ∈ GL_r(O/M²), Y ≡ 1 mod M, YTilde lifts. -/
 lemma DividedSplitting.theta_stdClassSum_productForm h' c y η g : O.θ (stdClassSum (rowFixingLevel _
   (V.stackOverGenScalar s) V.fixedEmb) fun h ↦ V.productForm L (h, h') (star (c • y h)) η) g = conj
-  (L.weilScalar * c) * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.1).1
+  (L.weilScalar * c) * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.val).val
   conj (cosetKernelSum O b (V.stackOverGenScalar s) V.fixedEmb y g * modKernelI O.W O.a b'
     O.chosenModulusSq (Pi.single (inclMatrix _ z) 1) (letterPoly O.signs O.ord (-1) _ (star η)) g
     h') := show (.proj g ∘ₗ O.θ) _ = _ by simp [cosetKernelSum, map_classSum, ← classSum_sum,

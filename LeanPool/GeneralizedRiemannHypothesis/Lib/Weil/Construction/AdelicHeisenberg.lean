@@ -26,7 +26,8 @@ open Matrix Real WeilData
 the finite part x_f lies in αÔ^n, and 0 otherwise. -/
 noncomputable def vacuumFn {E} [Field E] [CMType E]
   [WeilData E] {n} [Fintype n] (x : n → 𝔸 E) := (-∑ i, ∑ w, π * (Φ w j).im * ‖(x i).1 w‖ ^ 2).exp *
-  ite (∀ i, α⁻¹.1 * (x i).2 ∈ Ô E) (ψf E ((traceOne * j / 2 : E) * ∑ i, star (x i).2 * (x i).2)).1 0
+  ite (∀ i, α⁻¹.val * (x i).2 ∈ Ô E) (ψf E ((traceOne * j / 2 : E) * ∑ i, star (x i).2 *
+      (x i).2)).val 0
 
 /-- The Heisenberg datum on adelic n-space with bicharacter β(x,y)=ψ(½j h(y,x)), h being the
 standard hermitian form of signs s. -/

@@ -33,7 +33,7 @@ lemma stdForm_dotProduct_fst a b w : (star a ⬝ᵥ stdForm E s *ᵥ b).1 w =
     star (a · |>.1 w) ⬝ᵥ signMatrix s *ᵥ (b · |>.1 w) := by simp
 
 lemma eq_zero_of_vecAtPoint_fst {a w} (h : (V.vecAtPoint a · |>.1 w) = 0) : a = 0 := by
-  simpa [vecAtPoint] using (by simp_all [mulVec] : ((V.x.1 *ᵥ V.vecAtPoint a) · |>.1 w) = 0)
+  simpa [vecAtPoint] using (by simp_all [mulVec] : ((V.x.val *ᵥ V.vecAtPoint a) · |>.1 w) = 0)
 
 lemma move_vecAtPoint g ξ : (V.move g).vecAtPoint ξ = g⁻¹.mat *ᵥ V.vecAtPoint ξ :=
   (mulVec_mulVec ..).symm
@@ -71,7 +71,7 @@ norm of V moved by g, if g⁻¹γg' (γ rational) has finite
 part in Ω and operator norm ≤ R at infinity, then y ∈ L_{g'} implies cγy ∈ L_g and ‖cγy‖_g ≤
 cR‖y‖_{g'}. -/
 lemma exists_smul_mulVec_mem_latticeBall {Ω} (hΩ : IsCompact Ω) : ∃ c ≠ (0 : ℕ), ∀ {γ g g' R},
-  let x := g⁻¹ * V.ratEmbed γ * g'; x.2 ∈ Ω → (∀ w, ‖(x.1 w).1.1‖ ≤ R) →
+  let x := g⁻¹ * V.ratEmbed γ * g'; x.2 ∈ Ω → (∀ w, ‖(x.1 w).val.val‖ ≤ R) →
     ∀ y ∈ (V.move g').baseLattice,
   (c : E) • γ *ᵥ y ∈ (V.move g).latticeBall (c * R * ‖(V.move g').archCoords y‖) := by
   obtain ⟨c, nonzero, integral⟩ := exists_natCast_smul_mem_of_isCompact E
@@ -102,7 +102,7 @@ lemma one_le_firstMinimum (h : ∀ i j, s i = s j := by simp) : 1 ≤ V.firstMin
 /-- For every space V, λ > 0, where λ is the first minimum of the lattice of V cut off at 1
 (`Space.firstMinimum`). -/
 lemma firstMinimum_pos : 0 <
-  V.firstMinimum := let ⟨N, _⟩ := exists_forall_mul_mem_Ô V.xFin.1.uncurry
+  V.firstMinimum := let ⟨N, _⟩ := exists_forall_mul_mem_Ô V.xFin.val.uncurry
   .trans_le (by simp) (le_firstMinimum_iff.2 ⟨div_le_self zero_le_one le_sup_left, fun y _ _ ↦
     let ⟨_, q⟩ := (stdSpace ..).mem_and_norm_le_of_vecAtPoint (N • y) V y V.x N (norm_le_pi_norm _)
       (by simp [vecAtPoint])

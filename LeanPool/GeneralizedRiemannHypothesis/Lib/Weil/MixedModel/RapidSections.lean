@@ -29,7 +29,7 @@ open Continuous Complex ContDiff ContinuousLinearMap ENNReal Finset Matrix Measu
 rapid vector Φ has value τ(x)ω₀(u(x))ξ at every x in the mixed model. -/
 lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι → _} {ε' : ι' → _}
     {p : Type} [Fintype p] (h : MixedModel ε' ε p) {τ : _ → ℂ} (hτ : ContDiff ℝ ∞ τ)
-    (hc : HasCompactSupport τ) {u : _ → _} (hu : ContDiff ℝ ∞ fun x ↦ (u x).1.1) {ξ}
+    (hc : HasCompactSupport τ) {u : _ → _} (hu : ContDiff ℝ ∞ fun x ↦ (u x).val.val) {ξ}
     (hξ : IsRapidDatum ξ) : ∃ Φ, IsRapidDatum Φ ∧ ∀ x, h.slice x Φ = τ x • realWeil (u x) ξ := by
   set S := (u · |>.1.1)
   let k := ((-π * Complex.I) • h.K.toLpLin 2 ⊤).toContinuousLinearMap

@@ -43,7 +43,7 @@ lemma zeroTermFin_spec : (∀ f ∈ V.finitePart, zeroTermFin D f ∈ V₀.finit
   v₀ (zeroTermFin D (V.finHeisOp (finCoord y) f)) := by
   have h := (D.exists_isAdapted_and_frame_eq 1).choose_spec.1; set g := Exists.choose _
   cases h.mixedTerm_omega_vacElem
-  use fun f hf ↦ ((D.zeroTerm ∘L V.ω g).1.map_span_le ..).2
+  use fun f hf ↦ ((D.zeroTerm ∘L V.ω g).toLinearMap.map_span_le ..).2
     (by aesop (add simp [rho_finVec_mem_finitePart, finHeisOp,
     ω_ϱ])) ⟨_, omega_mem_finitePart g.2⁻¹ (projReal_of_mem_finitePart hf ▸ hf), by simp [g]⟩,
     (V.exists_rho_integrated_eq · · |>.imp' _ fun w e f ↦ by simpa [e, g] using
@@ -69,7 +69,7 @@ lemma zeroTermFin_support M M' {f y} (h : zeroTermFin D (V.finHeisOp y f) ≠ 0)
 /-- If B = ig + kc is integral (i, k the frames of the splitting), some C makes, for all y, the zero
 term of the vacuum translated by y equal to ζC·ω(g)ϱ_f(Bᴴy)vac, with ζ zero or a root of unity. -/
 lemma zeroTermFin_finHeisOp_vacElem g (c : Matrix p _ (𝔸f E)) {B} (e : B =
-  D.iAdelic.map snd * g.1.1 + D.kAdelic.map snd * c) (hB : IsIntMatrix (Ô E) B) : ∃ C, ∀ y, ∃ ζ,
+  D.iAdelic.map snd * g.val.val + D.kAdelic.map snd * c) (hB : IsIntMatrix (Ô E) B) : ∃ C, ∀ y, ∃ ζ,
   (ζ = 0 ∨ IsOfFinOrder ζ) ∧ zeroTermFin D (V.finHeisOp y V.vacElem) = (ζ * C : ℂ) • V₀.ω (1,
   g) (V₀.finHeisOp (Bᴴ *ᵥ y) V₀.vacElem) := .imp (fun C hC y ↦ by_contra fun H ↦ by
   choose l hx o using by simpa using zeroTermFin_support D 1 1 (H ⟨0, by simpa using ·⟩) (by simp)
@@ -219,7 +219,7 @@ def GradeZeroPart.hom (Z : GradeZeroPart V V'' w) (hs' : Even s') (hw : ∀ i, E
       obtain ⟨m, hm⟩ := hs'
       obtain ⟨n, hn⟩ := hw a
       have castEven : (s' : ℤ) = m + m := by exact_mod_cast hm
-      have different : w a ≠ (s' : ℤ) - 1 - 2 * index.1 := by omega
+      have different : w a ≠ (s' : ℤ) - 1 - 2 * index.val := by omega
       simp only [Grading.gradeOf, Equiv.symm_apply_apply, Sum.elim_inr, sub_eq_zero,
         different, iff_false]
       rintro ⟨⟨c, j⟩, h⟩
@@ -286,10 +286,11 @@ def ArrowPair.splitting := D.homZeroPart.splitting.comp ((removePlanes q _).homT
 /-- The finite evaluation on data for Hom(V', V⁻ ⊕ V''): translate by α⁻¹(T*, T'), take the
 finite zero term along `ArrowPair.splitting`, and apply a left inverse of `arrowTensor`. -/
 def ArrowPair.finEval :=
-  arrowTensor.leftInverse ∘ₗ (zeroTermFin D.splitting ∘L finHeisOp _ (stackedTFin Y Y' Y'')).1
+  arrowTensor.leftInverse ∘ₗ (zeroTermFin D.splitting ∘L finHeisOp _
+      (stackedTFin Y Y' Y'')).toLinearMap
 
 lemma ArrowPair.arrowTensor_finEval (Φ Ψ : finitePart _) : arrowTensor (D.finEval (arrowProduct Φ
-  Ψ.1)) = zeroTermFin D.splitting (finHeisOp _ (stackedTFin Y Y' Y'') (arrowProduct Φ.1 Ψ)) :=
+  Ψ.val)) = zeroTermFin D.splitting (finHeisOp _ (stackedTFin Y Y' Y'') (arrowProduct Φ.val Ψ)) :=
   Function.LeftInverse.rightInvOn_range leftInverse_arrowTensor (range_arrowTensor.ge
   ((zeroTermFin_spec _).1 _ (finHeisOp_mem_finitePart _ (range_arrowTensor.le ⟨Φ ⊗ₜ Ψ, rfl⟩))))
 
@@ -309,7 +310,7 @@ private lemma GradeZeroPart.zeroTerm_hom_omega (Z : GradeZeroPart V V'' w) (hs' 
     (h_comm : V.ratCoordMatrix g * Z.incl.map toAdele = Z.incl.map toAdele * V''.ratCoordMatrix g₀)
     (h : G E (1 : X' → ℤˣ)) (f : 𝒮 (V'.hom V)) :
     (Z.hom Y' hs' hw).splitting.zeroTerm (ω (V'.hom V) (G.onHom (Y'.inclX h, g)) f) =
-      (WeilData.upsilonU1.1 (g.det ^ (s' / 2) * h.det⁻¹ ^ #{i : ι | 0 < w i}) : ℂ)⁻¹ •
+      (WeilData.upsilonU1.val (g.det ^ (s' / 2) * h.det⁻¹ ^ #{i : ι | 0 < w i}) : ℂ)⁻¹ •
         ω ((stdSpace E X').hom V'') (G.onHom (h, g₀)) ((Z.hom Y' hs' hw).splitting.zeroTerm f) := by
   -- On the columns of positive weight, `G.onHom (Y'.inclX h, g)` agrees with a product `C` of two
   -- block diagonal matrices: `g` acts where the weight of `Y'` is negative, `h⁻¹` where `0 < w`.
@@ -362,7 +363,7 @@ lemma ArrowPair.zeroTerm_splitting_tripleWeil a b g g' k f :
     constructor <;> simp [P, r', kAdelic, iAdelic, Space.ratMap, removePlanes, hypSum, sum,
       blockGL, -coe_units_inv, fromRows_map, fromBlocks_mul_fromRows, fromBlocks_multiply]
   have h_planes : ∀ f, (P.homTarget (stdSpace E X')).zeroTerm (ω _ (.onHom (g', r')) f) =
-      ((WeilData.upsilonU1.1 g'.det).1 : ℂ) ^ card q •
+      ((WeilData.upsilonU1.val g'.det).val : ℂ) ^ card q •
         ω _ (.onHom (g', r)) ((P.homTarget (stdSpace E X')).zeroTerm f) := by
     simpa [pairWeil, inv_smul_eq_iff₀, r'] using P.homTarget_zeroTerm_pairWeil (stdSpace E X')
       1 1 r' r 1 (by simp [ActsOnFrame, h_k]) (by simp [h_i]) g'
@@ -430,8 +431,8 @@ private lemma stackedTFin_finVec : finVec (stackedTFin Y Y' Y'') = V'.homAtPoint
       finite • V'.homAtPoint (flipSum V V'') (stackedT Y Y' Y'') := by
     funext i
     let data := stackedT Y Y' Y''
-    change ((flipSum V V'').x⁻¹.1 * (finite • data) * V'.x.1) i.1 i.2 =
-      finite * (((flipSum V V'').x⁻¹.1 * data * V'.x.1) i.1 i.2)
+    change ((flipSum V V'').x⁻¹.val * (finite • data) * V'.x.val) i.1 i.2 =
+      finite * (((flipSum V V'').x⁻¹.val * data * V'.x.val) i.1 i.2)
     rw [Matrix.mul_smul, Matrix.smul_mul]
     rfl
   change _ = V'.homAtPoint (flipSum V V'')
@@ -449,8 +450,8 @@ private lemma stackedTFin_finVec : finVec (stackedTFin Y Y' Y'') = V'.homAtPoint
 /-- The finite evaluation `ArrowPair.finEval` commutes with the finite points of U(X) × U(X') ×
 U(X₀). -/
 lemma ArrowPair.finEval_inclXFin a b {g g' k k' x} (hx : Y''.inclXFin k = x) (e : D.embX (1, k) =
-  (1, k')) Φ Φ' : D.finEval (arrowProduct (liftWeilFin a (Y.inclXFin g, Y'.inclXFin g') Φ).1
-  (liftWeilFin b (Y'.inclXFin g', x) Φ').1) = .map (liftWeilFin a (g, g'))
+  (1, k')) Φ Φ' : D.finEval (arrowProduct (liftWeilFin a (Y.inclXFin g, Y'.inclXFin g') Φ).val
+  (liftWeilFin b (Y'.inclXFin g', x) Φ').val) = .map (liftWeilFin a (g, g'))
   (liftWeilFin b (g', k')) (D.finEval (arrowProduct Φ Φ')) := by
   subst x
   let W := tripleWeil (V := V) (V' := V') (V'' := V'') a b
@@ -498,12 +499,12 @@ def middlePair (h : s ≠ 1) : ArrowPair X₀ Unit Y Y' Y'' :=
             Matrix.one_apply, sub_eq_zero]
           grind
         gram_incl := by
-          simp [j, z, z', Y.2, Y''.2, inclMatrix,
+          simp [j, z, z', Y.gram_eq, Y''.gram_eq, inclMatrix,
             conjTranspose_fromCols_eq_fromRows_conjTranspose, flipSpace, gradedGram, hypSum,
             ← Matrix.ext_iff, Matrix.mul_apply, Matrix.one_apply]
-          grind [Y.3]
+          grind [Y.N_spec]
         grade_add := by
-          simp [↓reindex_equiv Y.indexEquiv, ↓reindex_equiv Y''.indexEquiv, Y.2, Y''.2,
+          simp [↓reindex_equiv Y.indexEquiv, ↓reindex_equiv Y''.indexEquiv, Y.gram_eq, Y''.gram_eq,
             flipSpace, gradedGram]
           grind }
     string_spec := H
@@ -520,7 +521,7 @@ def middlePair (h : s ≠ 1) : ArrowPair X₀ Unit Y Y' Y'' :=
       simp [j, z, z', ↓reindex_equiv Y'.indexEquiv, ↓Y.formAdjoint_apply Y', apply_ite star,
         stackedT, stringMap, ← Function.Embedding.toFun_eq_coe, inclMatrix, Matrix.one_apply,
         gradedGram, stringReversal]
-      grind [Y.3] }
+      grind [Y.N_spec] }
 
 /-- The pair data for s = 1 and Y'' without string, N = ppBar: no plane is removed, and z/p is
 adjoined to X₀ as last basis vector of X''. -/
@@ -541,11 +542,11 @@ def lastPair (e : p * star p = N) (h : s = 1) : ArrowPair (X₀ ⊕ Unit) Empty 
           simp [j, ↓reindex_equiv Y.indexEquiv, ↓reindex_equiv Y''.indexEquiv, sub_eq_zero]
           grind
         gram_incl := by
-          simp [j, Y.2, Y''.2, apply_ite star, flipSpace, gradedGram, hypSum,
+          simp [j, Y.gram_eq, Y''.gram_eq, apply_ite star, flipSpace, gradedGram, hypSum,
             ← Matrix.ext_iff, Matrix.mul_apply, Matrix.one_apply]
-          grind [Y.3]
+          grind [Y.N_spec]
         grade_add := by
-          simp [↓reindex_equiv Y.indexEquiv, ↓reindex_equiv Y''.indexEquiv, Y.2, Y''.2,
+          simp [↓reindex_equiv Y.indexEquiv, ↓reindex_equiv Y''.indexEquiv, Y.gram_eq, Y''.gram_eq,
             flipSpace, gradedGram]
           grind }
     string_spec := H

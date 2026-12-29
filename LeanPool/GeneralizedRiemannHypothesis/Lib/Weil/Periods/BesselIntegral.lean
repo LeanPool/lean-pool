@@ -45,10 +45,10 @@ noncomputable abbrev Space.twistedPairWeil := pairWeil V V' (a ι) (a ι')
 
 lemma Space.homBicharacter_eq : V.homBicharacter V' x y = stdAddChar E
   (toAdele (A.j / 2) * (V.formAdjoint V' y * x).trace) := by simp [homBicharacter, adelicHeis,
-  homAtPoint, kronecker_mulVec_eq_matToVec, formAdjoint, map_J_inv, map_J, V.x.1.trace_mul_cycle']
+  homAtPoint, kronecker_mulVec_eq_matToVec, formAdjoint, map_J_inv, map_J, V.x.val.trace_mul_cycle']
 
 lemma Space.finCoord_homAtPoint : finCoord (V.homAtPoint V' x) =
-  matToVec (A.α⁻¹.1 • (V'.xFin⁻¹.1 * x.map Prod.snd * V.xFin.1)) :=
+  matToVec (A.α⁻¹.val • (V'.xFin⁻¹.val * x.map Prod.snd * V.xFin.val)) :=
   funext (by simp [homAtPoint, matToVec, xFin, Matrix.mul_apply, Prod.snd_sum, ← map_inv])
 
 /-- The Heisenberg operator ϱ on 𝒮(Hom(V, V′)) at the frame coordinates `Space.homAtPoint` of an
@@ -60,7 +60,7 @@ satisfies ∫ θ(`twistedPairWeil` (a o) (g, h)(v_P ⊗ Φ))·t(g_∞⁻¹φ(g_f
 for all o, Φ, φ, h. -/
 def Space.IsThetaLift {O : Type*} κ e e' (a : O → _) (k : O → ((stdSpace E ι).hom
   (stdSpace E ι')).finitePart →ₗ[ℂ] AlgForm (E := E) ι κ e →ₗ[ℂ] AlgForm ι' κ e') := ∀ P t, ∃ t',
-  ∀ o Φ φ h, ∫ g, θ _ (twistedPairWeil (a o) (g, h) (integrated _ (polyVector _ P) Φ.1)) *
+  ∀ o Φ φ h, ∫ g, θ _ (twistedPairWeil (a o) (g, h) (integrated _ (polyVector _ P) Φ.val)) *
   algFormCoeff 1 t φ g ∂(stdSpace ..).quotMeasure = algFormCoeff 1 t' (k o Φ φ) h
 
 namespace Grading
@@ -192,15 +192,15 @@ lemma integral_besselMeasure_eq_of_mean [Fintype X] {q} [Finite q]
   intro _ row
   obtain ⟨⟨p, hp, hu, hX, h1', hΓ⟩, C⟩ := Y.exists_besselGroup_proj, Y.isCocompact_ratBessel
   choose u v' e using fun b : q × X → _ ↦ Y.exists_eichlerMap (Pi.single 1 1 ∘ Y.gradeOf) (fun l ↦
-    ∑ k, ite (l = Y.indexEquiv (.inl k.2)) ↑Y.c.1⁻¹ 0 * star (b k)) 0
+    ∑ k, ite (l = Y.indexEquiv (.inl k.2)) ↑Y.c.val⁻¹ 0 * star (b k)) 0
   have := V.isEmbedding_ratCoordMatrix.continuous_iff.2
     ((continuous_congr e).2 (by fun_prop [eichlerMap]))
   have w (n : Y.unipotent) b : row (n * u b) = b + row n := funext fun k ↦ by
-    have := (Y.mem_unipotent.1 n.2).mul (Y.mem_unipotent.1 (v' b)) le_rfl
+    have := (Y.mem_unipotent.1 n.property).mul (Y.mem_unipotent.1 (v' b)) le_rfl
     suffices row (u b) k = b k by simp [row, mul_sub, sub_mul] at *; grind
-    have := @v.2.subsingleton _ _ _ ⟨by simp [reindex_equiv Y.indexEquiv]; omega⟩
-    simp [row, e, (v _).2, vecMulVec_apply, Y.vecMul_J_apply, stringReversal, gradedGram,
-      ← mul_assoc, Y.c.2, sum_prod_type, sum_subsingleton _ k.1, ← map_mul]
+    have := @v.inj'.subsingleton _ _ _ ⟨by simp [reindex_equiv Y.indexEquiv]; omega⟩
+    simp [row, e, (v _).property, vecMulVec_apply, Y.vecMul_J_apply, stringReversal, gradedGram,
+      ← mul_assoc, Y.c.property, sum_prod_type, sum_subsingleton _ k.1, ← map_mul]
   have o : IsClosed ((stdSpace ..).Γ.comap p).carrier := isClosed_of_discreteTopology.preimage hp
   refine (exists_integral_quotMeasure_push _ _ _ hp (⟨_, hX ·⟩) hΓ).imp' _ fun κ H φ f M hi hc k fp
     l l' ↦ .trans (sub_eq_zero.1 ((integral_sub ?_ ?_).symm.trans
@@ -215,9 +215,11 @@ lemma integral_besselMeasure_eq_of_mean [Fintype X] {q} [Finite q]
       _root_.mul_inv_rev, inv_inv, inv_mul_cancel, one_mul, smul_eq_mul, zero_mul,
       (isMulRightInvariant_of_finite_covolume (isFiniteMeasure_quotMeasure_of_cocompact haar
         (Γ := (Y.ratBessel.subgroupOf _).subgroupOf _) (C.imp' _ fun _ ↦
-          .imp (·.preimage_val o) (· · |>.rec (⟨⟨·, hΓ _ ‹_ ∧ _›.1⟩, ·⟩))))).1, one_smul]
+          .imp (·.preimage_val o) (· · |>.rec (⟨⟨·, hΓ _ ‹_ ∧ _›.1⟩, ·⟩))))).map_mul_right_eq_self,
+              one_smul]
   simp only [fun b ↦ by simpa [↓w ⟨_, inv_mem (hu _)⟩] using (hi _
-    (Y.inclX_mem_ratBessel g.2) _).trans (k _ (mul_mem (inv_mem (hu g⁻¹)) (v' b)) (p r)), l' _ g.2]
+    (Y.inclX_mem_ratBessel g.property) _).trans (k _ (mul_mem (inv_mem (hu g⁻¹)) (v' b)) (p r)),
+    l' _ g.property]
   rw [← (fp _).2, ← quotMean_translate (fp _).1, ← average_quotMeasure_eq_quotMean _ volume,
     integral_sub_average]
   exact (fp _).1.imp (by fun_prop) (by simp +contextual [add_assoc])

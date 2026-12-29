@@ -68,12 +68,14 @@ lemma IsSolutionClosed.isTest (h : IsSolutionClosed g) : IsTest V → IsTest W
 with every E(A) a test ring and a natural map θ: A → E(A) such that every homomorphism from
 an R_o to a test ring factors through θ at R_o. -/
 lemma exists_functorial_test (R : J → _) : ∃ E, ∃ θ : 𝟭 CommRingCat ⟶ E, (∀ A, IsTest (E A)) ∧
-  ∀ o (A : TestRing) φ, ∃ ψ : _ ⟶ A.1, θ (R o) ≫ ψ =
+  ∀ o (A : TestRing) φ, ∃ ψ : _ ⟶ A.obj, θ (R o) ≫ ψ =
   φ := let e {S} := Pi.evalRingHom fun x : Σ q : {q : Σ o, Ideal
-    (MvPolynomial (SolutionName (R o)) (R o)) // IsTest (_ ⧸ q.2)}, S ⟶ of (_ ⧸ q.1.2) ↦ _ ⧸ x.1.1.2
+    (MvPolynomial (SolutionName (R o)) (R o)) // IsTest (_ ⧸ q.2)}, S ⟶ of (_ ⧸ q.val.2) ↦
+    _ ⧸ x.1.val.2
   ⟨.mk _ fun f ↦ ofHom (.pi (e ⟨_, f ≫ ·.2⟩)), .mk fun _ ↦ ofHom (.pi (·.2.1)),
-        fun _ ↦ .pi (·.1.2), fun _ A φ ↦ (exists_isSolutionClosed φ.1).elim fun g h ↦
-    ⟨ofHom (g.kerLift.comp (e ⟨⟨⟨_, _⟩, h.2.isTest A.2⟩, ofHom (algebraMap ..)⟩)), hom_ext h.1⟩⟩
+        fun _ ↦ .pi (·.1.2), fun _ A φ ↦ (exists_isSolutionClosed φ.hom').elim fun g h ↦
+    ⟨ofHom (g.kerLift.comp (e ⟨⟨⟨_, _⟩, h.2.isTest A.property⟩, ofHom (algebraMap ..)⟩)),
+        hom_ext h.1⟩⟩
 
 end Envelope
 

@@ -49,12 +49,14 @@ lemma ComparedTheory.mem_of_isClosedClass_of_isCharting [PreValuationRing A] {P}
     _ ·))
   have ⟨s, e⟩ := finite_cover_nhds (isOpen_basicOpen.mem_nhds ∘' n)
   exact b.2 ((D.isGood_iff_of_locally_bijective (⨆ p : s, testUnitLocus (a p)).ι fun c φ m M ↦
-    (iUnion₂_eq_univ_iff.1 e (comap φ.1.1.1 ⟨m, M.isPrime⟩)).elim fun _ ↦ (⟨_, ·.2, by aesop⟩)).1
+    (iUnion₂_eq_univ_iff.1 e (comap φ.down.hom'.toRingHom ⟨m, M.isPrime⟩)).elim fun _ ↦ (⟨_, ·.2, by
+        aesop⟩)).1
     (b.1 (c.freeAb_iSup {testUnitLocus (a p * f) | (p) (f)} (fun | _, ⟨p, f, rfl⟩ => ((fun x ↦ (k
-    p).of_isLocalizationAway (Sₛ := Away x) x) (algebraMap _ _ f)).1.elim fun P ↦ ⟨(c.iff_of_isIso
-    (freeAb.map ((testUnitLocus.nonempty_iso_away _).some.2 ≫ (ι _).whiskerLeft (reprMap
-    (CommAlgCat.isoMk ((P.equivRing.trans P.equivAwayAdjoinRoot).restrictScalars A)).1) ≫
-    (testUnitLocus.nonempty_iso_away _ _).some.1))).1 (b.2 (D.isGood_standard_etale
+    p).of_isLocalizationAway (Sₛ := Away x) x)
+    (algebraMap _ _ f)).nonempty_standardEtalePresentation.elim fun P ↦ ⟨(c.iff_of_isIso
+    (freeAb.map ((testUnitLocus.nonempty_iso_away _).some.inv ≫ (ι _).whiskerLeft (reprMap
+    (CommAlgCat.isoMk ((P.equivRing.trans P.equivAwayAdjoinRoot).restrictScalars A)).hom) ≫
+    (testUnitLocus.nonempty_iso_away _ _).some.hom))).1 (b.2 (D.isGood_standard_etale
     (b.1 (c.of_bijective _ pointMap_ofSelf_bijective h)) _ (MvPolynomial.finSuccEquiv ..))), fun _
     ⟨q, g, _⟩ ↦ ⟨p, f * a q * g, by aesop (add simp testUnitLocus)⟩⟩) (⟨·, 1, by simp⟩))))) :))))
 
@@ -71,10 +73,10 @@ noncomputable def algToBaseChange : algPointsOf A R Y ⟶ forget₂ .. ⋙ geomP
 lemma isBijective_algToBaseChange F : (Comparison.restrict (TestOver.toTest A) F).IsBijective
   (freeAbMap (Y := testIncl ⋙ _) ((ι _).whiskerLeft (algToBaseChange A Y))) :=
   HasUnivPoints.isBijective fun c y ↦ by
-    let algebra : Algebra A c.obj := y.1.2.1.1.toAlgebra
-    let B : TestOver A := ⟨.of A c.obj, c.2⟩
+    let algebra : Algebra A c.obj := y.val.2.down.hom'.toAlgebra
+    let B : TestOver A := ⟨.of A c.obj, c.property⟩
     let x : (ι _ ⋙ algPointsOf A R Y).obj B :=
-      ⟨Over.homMk _ (Spec.homEquiv.eq_symm_apply.2 congr($(y.2).1))⟩
+      ⟨Over.homMk _ (Spec.homEquiv.eq_symm_apply.2 congr($(y.property).down))⟩
     refine ⟨B, x, 𝟙 c, ?_, fun d z f k ↦ ?_, ?_⟩
     · have mapId : (testIncl ⋙ geomPoints R A Y).map (𝟙 c) = 𝟙 _ :=
         CategoryTheory.Functor.map_id _ _
@@ -83,7 +85,7 @@ lemma isBijective_algToBaseChange F : (Comparison.restrict (TestOver.toTest A) F
       exact projected.trans (congrArg
         (fun f : (testIncl ⋙ geomPoints R A Y).obj c ⟶ _ ↦ f y) mapId).symm
     · exact ⟨⟨CommAlg.homOfRingHom _ (congr($k.1.2.1.1 ·).symm)⟩,
-        ⟨.symm congr(⟨$k.1.1.1, _, _⟩), rfl⟩, by bound⟩
+        ⟨.symm congr(⟨$(k).val.1.down, _, _⟩), rfl⟩, by bound⟩
     · exact ConcreteCategory.bijective_of_isIso (F.map (𝟙 c))
 
 private lemma maximalIdeal_le_radical_span {A : ClosurePlace} {p : ℕ} [Fact p.Prime]
@@ -106,17 +108,18 @@ private lemma offClosedFibre_comparison {A : ClosurePlace} {p : ℕ} [Fact p.Pri
   let κ := Comparison.restrict (TestOver.resScalars A Ω) (locConstAlong (𝟭 _))
   let u : TestOver.resScalars A Ω ⋙ X ⟶ κ.φ ⋙ (offClosedFibre X).toFunctor :=
     {app c := ↾fun y ↦ ⟨y, eq_top_of_isUnit_mem _ (mem_map_of_mem _
-      ((A.valuation_lt_one_iff p).2 hp)) ((isUnit_of_invertible ↑p).map (algebraMap Ω c.1))⟩}
+      ((A.valuation_lt_one_iff p).2 hp)) ((isUnit_of_invertible ↑p).map (algebraMap Ω c.obj))⟩}
   have universal : κ.HasUnivPoints u := by
     intro c y
-    have unit (a : A⁰) : IsUnit (algebraMap A c.1 a) := by
-      let map := algebraMap A c.1
+    have unit (a : A⁰) : IsUnit (algebraMap A c.obj a) := by
+      let map := algebraMap A c.obj
       have radicalLe : Ideal.map map (Ideal.radical (Ideal.span {(a : A)})) ≤
           Ideal.radical (Ideal.map map (Ideal.span {(a : A)})) :=
         map_radical_le (I := Ideal.span {(a : A)}) map
       have idealTop : Ideal.map map (Ideal.span {(a : A)}) = ⊤ := by
         apply Ideal.radical_eq_top.1
-        exact eq_top_mono ((map_mono (maximalIdeal_le_radical_span hp a)).trans radicalLe) y.2
+        exact eq_top_mono ((map_mono (maximalIdeal_le_radical_span hp a)).trans radicalLe)
+            y.property
       rw [Ideal.map_span, Set.image_singleton] at idealTop
       exact Ideal.span_singleton_eq_top.1 idealTop
     obtain ⟨B, _, s, _, point, bijective⟩ := hasUnivPoints_structurePt A Ω c
@@ -150,8 +153,8 @@ lemma isCohomEquiv_generic_fibre {A : ClosurePlace} {p : ℕ} [Fact p.Prime] (hp
       ((relFreeAb.isCohomEquiv_iff_subsingleton _).trans
         ⟨fun _ ↦ ⟨Unique.bijective (B := TotalH (relFreeAb _) (locConstAlong ..)),
           .of_subsingleton⟩, fun h n ↦ ⟨fun _ _ ↦ DirectSum.of_injective _
-            (h.1.2.subsingleton.1 ..)⟩⟩))
-      ‹IsCharted ..›.1
+            (h.1.2.subsingleton.allEq ..)⟩⟩))
+      ‹IsCharted ..›.exists_isCharting
     (by simpa using! (κ.isBijective_of_repr (u := 𝟙 _) ⟨⟨structureMap⟩⟩ (((pointMap_ofSelf_bijective
     _).of_comp_iff' _).1 ∘' pointMap_ofSelf_bijective) (((@bijective_const_of_isDomain (.of A) _
     _).of_comp_iff _).1

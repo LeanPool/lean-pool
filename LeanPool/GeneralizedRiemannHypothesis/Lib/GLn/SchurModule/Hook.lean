@@ -29,7 +29,7 @@ attribute [local simp] tableauWeight rowSubst permArray weylEval minor tableauPo
   AlgHom.map_det Matrix.map diagramWeight sum_card_fiberwise_eq_card_filter Fin.val_inj weylKernel
 
 omit [Fintype Φ] in
-lemma tableau_col_injective [Finite Φ] τ h j : ((i τ).1 h j).Injective := by
+lemma tableau_col_injective [Finite Φ] τ h j : ((i τ).val h j).Injective := by
   let := Fintype.ofFinite Φ
   intro _ _ equal
   by_contra different
@@ -48,7 +48,7 @@ lemma sum_tableauWeight τ : ∑ a, tableauWeight i τ a = ∑ h ∈ range (rank
 height at most |A| lie in A. -/
 lemma sum_tableauWeight_le τ A : A.sum (tableauWeight i τ ·) ≤ (range #A).sum
   (diagramWeight (rankAt n) κ ⟨τ, ·⟩) ∧ (∑ x ∈ range #A, (diagramWeight (rankAt n) κ) (τ, x) ≤
-  A.sum (tableauWeight i τ ·) → ∀ h j s, h.1 ≤ #A → (i τ).1 h j s ∈ A) := by
+  A.sum (tableauWeight i τ ·) → ∀ h j s, h.val ≤ #A → (i τ).val h j s ∈ A) := by
   have c (p : Σ h, Fin (κ ..)) := le_min (card_le_card_of_injOn (t := A) _
     (mem_filter_univ · |>.1) (tableau_col_injective i τ _ p.2).injOn) (card_le_univ _)
   simpa [-mem_range, mul_comm, Fintype.sum_sigma, sum_range (n := rankAt ..), sum_comm] using
@@ -83,7 +83,7 @@ product. If φ(b_i) ≠ 0 forces b_i to have degree ≥ λ_τ(e a) in every row 
 lemma map_nablaBasis_eq_mul_weylEval (φ : _ →ₗ[R] R) (h : φ (nablaBasis R n κ i) ≠ 0 → ∀ τ a,
   diagramWeight (rankAt n) κ (τ, e τ a) ≤ tableauWeight i τ a) : φ (nablaBasis R n κ i) =
   φ (weylKernel n κ (permArray e)) * weylEval n κ (permArray e) i := by
-  by_cases! p : ∀ τ h j s, e τ ((i τ).1 h j s) < h
+  by_cases! p : ∀ τ h j s, e τ ((i τ).val h j s) < h
   · rw [mul_comm, ← smul_eq_mul, ← map_smul]
     simp only [nablaBasis, tableauPoly, minor, Function.comp_apply, weylEval, map_prod,
       RingHom.map_det, RingHom.mapMatrix_apply, Matrix.map, of_apply, eval_X, permArray, weylKernel,
@@ -112,7 +112,7 @@ lemma schur_one_row_eq_symPowMatrix {a m σ} [Fintype m] [Fintype σ] {k} (q : �
   (hκ : ∀ i > 0, i < card m → k i = ite (i = 1) a 0) : ∃ φ : _ ≃ _, ∀ (c : ℂ) z i j, c ^ a * schur
   (fun () ↦ k) (fun _ ↦ z) i j = symPowMatrix a (c • zᵀ.submatrix q q) (φ j) (φ i) := by
   have s : ∑ h ∈ range (card m), h * k h = a := by grind [sum_eq_ite 1]
-  choose φ B using fun i ↦ (⟨⟨∑ h, ∑ j, ∑ s, .single (q.symm ((i ()).1 h j s)) 1, by
+  choose φ B using fun i ↦ (⟨⟨∑ h, ∑ j, ∑ s, .single (q.symm ((i ()).val h j s)) 1, by
     simp [@sum_comm _ _ σ, ← s, sum_range, mul_comm]⟩, by
     simp only [nablaBasis, univ_unique, PUnit.default_eq_unit, tableauPoly, minor,
       Function.comp_apply, prod_singleton, monomial_sum_one, ← X.eq_1, map_prod, aeval_X,

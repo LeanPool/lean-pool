@@ -50,7 +50,7 @@ variable {p : ℕ} [ThePrime p] {R} [CommRing R] {D} [CommRing D] [IsDomain D]
 /-- The shift f ↦ (k ↦ f(k+1)) on periodic R-valued sequences, as an O^♭-algebra endomorphism. -/
 @[local simp] def periodicSeq.shift R [CommRing R] [Algebra OFlat R] :
     periodicSeq R →ₐ[OFlat] periodicSeq R where
-  toFun f := ⟨f.1 ∘ succ, f.2.mono (by grind [Periodic])⟩
+  toFun f := ⟨f.val ∘ succ, f.property.mono (by grind [Periodic])⟩
   map_one' := by aesop
   map_mul' := by aesop
   map_zero' := by aesop
@@ -110,7 +110,8 @@ lemma periodicSeq.koszulExact_shift {R} [CommRing R] [Algebra OFlat R] {M} :
 finitely many sequences w_i, there is one index k with ψ(w_i) = ψ(w_i(k)) for all i, w_i(k)
 read as a constant sequence. -/
 lemma periodicSeq.exists_eq_eval {ι} [Finite ι] (ψ : _ →+* D) (w : ι → periodicSeq R) : ∃ k, ∀ i,
-  ψ (w i) = ψ (algebraMap _ _ ((w i).1 k)) := (eventually_all.2 (w · |>.2)).exists.elim fun N h ↦ by
+  ψ (w i) = ψ (algebraMap _ _ ((w i).val k)) :=
+      (eventually_all.2 (w · |>.2)).exists.elim fun N h ↦ by
   by_contra! E; choose f E using E
   apply (range N !).prod_ne_zero_iff.2 fun k _ ↦ sub_ne_zero.2 (E k)
   simp only [← map_sub, ← map_prod]
@@ -122,21 +123,21 @@ lemma periodicSeq.exists_eq_eval {ι} [Finite ι] (ψ : _ →+* D) (w : ι → p
 without zero divisors, s: D → E any map. If s(f(x_a(k))) = ζ(a)^k r(a), then f: R → D
 extends uniquely to φ on periodic sequences with s(φ(x_a)) = u(a). -/
 lemma periodicSeq.existsUnique_hom {E} [CommRing E] [IsDomain E] f (s : D → E) (ζ r u :
-  Multiplicative ℚ≥0 →* E) (x : _ → _) (hx : ∀ n k, s (f ((x n).1 k)) = (ζ ^ k * r) n) (h :
+  Multiplicative ℚ≥0 →* E) (x : _ → _) (hx : ∀ n k, s (f ((x n).val k)) = (ζ ^ k * r) n) (h :
   r (ofAdd 1) ≠ 0) (z : ∀ a, IsPrimitiveRoot (ζ a) a.toAdd.den) (hu : u (ofAdd 1) = r
   (ofAdd 1)) : ∃! ϕ : periodicSeq R →+* D, ϕ.comp (algebraMap ..) = f ∧ ∀ n, s (ϕ (x n)) = u n := by
   have e n : ofAdd 1 = ofAdd (n ! : ℚ≥0)⁻¹ ^ n ! := by bound
   replace z {n} := by simpa [den_inv_of_ne_zero] using z (ofAdd (n !)⁻¹)
   choose a b ha using fun n : ℕ ↦ by
     simpa [e n, ← Polynomial.mem_nthRoots pos', z.nthRoots_eq rfl] using hu
-  choose N m using fun y : periodicSeq R ↦ y.2.exists.imp fun n i k H ↦ z.pow_inj (b n)
-    (mod_lt k pos') (pow_eq_pow_mod k z.1 ▸ mul_right_cancel₀ (by grind [ne_zero_pow])
+  choose N m using fun y : periodicSeq R ↦ y.property.exists.imp fun n i k H ↦ z.pow_inj (b n)
+    (mod_lt k pos') (pow_eq_pow_mod k z.pow_eq_one ▸ mul_right_cancel₀ (by grind [ne_zero_pow])
     ((ha _).trans (.symm H))) ▸ i.map_mod_nat k
   have d {n} : ∀ᶠ m in _, ofAdd n ∈ (ζ ^ a m * r).eqLocusM u := .mono (mem_atTop n.den) fun m h ↦
     powers_le.2 (ha m) ⟨n.num * (m ! / n.den), by simp [← ofAdd_nsmul, field, dvd_factorial, h]⟩
   have hL {x} : _ =ᶠ[_] _ := d.mono (m x <| a ·)
   let eval : periodicSeq R →+* R :=
-    { toFun x := x.1 (a (N x))
+    { toFun x := x.val (a (N x))
       map_one' := rfl
       map_zero' := rfl
       map_mul' x y := eventually_const.1 (hL.trans (hL.comp₂ (· * ·) hL).symm)
@@ -146,9 +147,9 @@ lemma periodicSeq.existsUnique_hom {E} [CommRing E] [IsDomain E] f (s : D → E)
   rintro ψ ⟨rfl, H⟩
   ext y
   obtain ⟨k, values⟩ := exists_eq_eval ψ ![y, x (ofAdd (((N y)! : ℕ) : ℚ≥0)⁻¹)]
-  have atIndex : y.1 (a (N y)) = y.1 k :=
+  have atIndex : y.val (a (N y)) = y.val k :=
     m y k ((hx ..).symm.trans (values 1 ▸ H _))
-  change ψ y = ψ (algebraMap R (periodicSeq R) (y.1 (a (N y))))
+  change ψ y = ψ (algebraMap R (periodicSeq R) (y.val (a (N y))))
   rw [atIndex]
   exact values 0
 
@@ -158,50 +159,61 @@ cohomology of Hom(c, S), coefficients S^♭ ⊗ M.
 
 Known result: Faltings' toric towers and their Koszul complexes. -/
 lemma PadicTest.isLine_rootSystems {M} (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) c
-  (v : (algFunctor ⋙ underlyingSet) c) (h : IsUnit v.1) :
+  (v : (algFunctor ⋙ underlyingSet) c) (h : IsUnit v.down) :
   FP (freeAb (TimesBNat.incl _ ⋙ rootSystemsAt _ v)) ∧
   IsLine (tilt ⋙ moduleCoeff (tensorCoeff M)) (Y := rootSystemsAt _ v) (fibreProd.snd ..) := by
   choose σ H using untilt_surjective_of_isAIC (R := c.ProdRing) (p := p)
   have ⟨s, e⟩ := exists_compatible_roots (S := c.ProdRing) h.unit
   let r := (Units.coeHom _).comp (s.comp coeHom.toAddMonoidHom).toMultiplicativeLeft
-  cases (congr(⟨$e.1⟩) : ⟨r (ofAdd 1)⟩ = v)
+  cases (congr(⟨$(e).val⟩) : ⟨r (ofAdd 1)⟩ = v)
   have : PerfectRing (periodicSeq _) p := ⟨((piCongrRight fun _ ↦ (powMulEquiv c.TiltRing
-    p).1).subtypeEquiv (by simp [periodicSeq, powMulEquiv])).bijective⟩
-  let ζ := c.structureMap.1.comp (untilt.comp epsNonneg)
+    p).toEquiv).subtypeEquiv (by simp [periodicSeq, powMulEquiv])).bijective⟩
+  let ζ := c.structureMap.toMonoidHom.comp (untilt.comp epsNonneg)
   let x n : periodicSeq _ := ⟨fun k ↦ σ ((ζ ^ k * r) n), periodicSeq.mem_of_periodic _ n.den_pos
     (by simp [pow_add, show ζ n ^
-    n.den = 1 by simpa using! congr(c.structureMap $((isPrimitiveRoot_untilt_epsPow ..).1))])⟩
+    n.den = 1 by
+    simpa using! congr(c.structureMap $((isPrimitiveRoot_untilt_epsPow ..).pow_eq_one))])⟩
   let F {D} (ϕ : periodicSeq c.TiltRing →ₐ[_] TiltRing D) := tilt.preimage (X :=
     c) (ofHom (ϕ.comp (toAlgHom ..)))
-  have U {D ϕ y} : tiltMap (@F D ϕ).1 y = ϕ (algebraMap _ _ y) :=
+  have U {D ϕ y} : tiltMap (@F D ϕ).toRingHom y = ϕ (algebraMap _ _ y) :=
     ConcreteCategory.congr_hom (tilt.map_preimage _) y
-  have Q {D ϕ w} t w' (h : ∀ k, (w.1 k).untilt = t * (w'.1 k).untilt := by simp [x, H, ↓map_mul, ζ,
-      _root_.pow_succ', mul_assoc]) : (ϕ w).untilt = (@F D ϕ).1 t * (ϕ w').untilt :=
-    funext fun j ↦ (periodicSeq.exists_eq_eval ((tiltMap (Pi.evalRingHom _ j)).comp ϕ.1) ![w,
-    w']).elim fun k l ↦ by simpa [← U, h] using congr(untilt $(l 0) = (F ϕ).1 t j * untilt $(l 1))
+  have Q {D ϕ w} t w' (h : ∀ k, (w.val k).untilt = t * (w'.val k).untilt := by
+      simp [x, H, ↓map_mul, ζ,
+      _root_.pow_succ', mul_assoc]) : (ϕ w).untilt = (@F D ϕ).toRingHom t * (ϕ w').untilt :=
+    funext fun j ↦ (periodicSeq.exists_eq_eval ((tiltMap (Pi.evalRingHom _ j)).comp ϕ.toRingHom)
+        ![w,
+    w']).elim fun k l ↦ by
+    simpa [← U, h] using congr(untilt $(l 0) = (F ϕ).toRingHom t j * untilt $(l 1))
   let t {D} (ϕ : _ →ₐ[_] TiltRing D) : _ →* _ := ⟨⟨untilt ∘ ϕ ∘ x, by simpa using Q 1 1⟩,
     fun a b ↦ by simpa using Q 1 (_ * _)⟩
-  exact let e := by exact (NatIso.ofComponents (fun D ↦ toIso (.ofBijective (fun ϕ ↦ ⟨(⟨t ϕ.1.1⟩,
-      ⟨F ϕ.1.1⟩), congr(⟨$(by simpa using! Q _ 1)⟩)⟩) (.of_existsUnique _ fun ⟨⟨⟨u⟩, ⟨f⟩⟩, hu⟩ ↦ by
+  exact let e := by
+      exact (NatIso.ofComponents (fun D ↦ toIso (.ofBijective (fun ϕ ↦ ⟨(⟨t ϕ.down.hom'⟩,
+      ⟨F ϕ.down.hom'⟩), congr(⟨$(by simpa using! Q _ 1)⟩)⟩) (.of_existsUnique _ fun ⟨⟨⟨u⟩, ⟨f⟩⟩,
+      hu⟩ ↦ by
       choose ϕ a W using fun j ↦ let g :=
-          (Pi.evalRingHom _ j).comp f.1; periodicSeq.existsUnique_hom
-          (tiltMap g) untilt (.comp g ζ) (g.1.comp r) ((Pi.evalMonoidHom _ j).comp u) x (by simp [x,
+          (Pi.evalRingHom _ j).comp f.toRingHom; periodicSeq.existsUnique_hom
+          (tiltMap g) untilt (.comp g ζ) (g.toMonoidHom.comp r) ((Pi.evalMonoidHom _ j).comp u) x
+          (by simp [x,
           H]) (h.map g).ne_zero (fun _ ↦ (isPrimitiveRoot_untilt_epsPow ..).map_of_injective
           (.of_ker (g.comp c.structureMap) fun _ e ↦ by simpa [IsCell.p_ne_zero] using fun h ↦
-          (e ▸ map_dvd _ (OC.exists_dvd_pow (s := p) Fact.out h).choose_spec :))) congr($hu.1 j)
+          (e ▸ map_dvd _ (OC.exists_dvd_pow (s := p) Fact.out h).choose_spec :)))
+              congr($(hu).down j)
       let k {y} :=
         D.tiltPiEquiv.symm_apply_eq.2 (funext (congr($(a · |>.1) y).trans (tiltMap_comp ..)))
       use ⟨ofHom ⟨D.tiltPiEquiv.symm.toRingHom.comp (.pi ϕ), (k.trans <| (tilt.map f).1.2 ·)⟩⟩,
-        congr(⟨(⟨$(by ext n j; exact (untilt_tiltMap ..).symm.trans (congrFun (D.tiltPiEquiv.1.4
+        congr(⟨(⟨$(by
+        ext n j; exact (untilt_tiltMap ..).symm.trans (congrFun (D.tiltPiEquiv.toEquiv.right_inv
         (ϕ · _)) j ▸ (a j).2 n))⟩, ⟨$(tilt.map_injective (by ext; exact k ▸ U))⟩), _⟩)
       rintro ⟨⟨ψ⟩⟩ ⟨⟩; congr; ext
-      exact D.tiltPiEquiv.eq_symm_apply.2 (funext (congr($(W · ((tiltMap _).comp ψ.1) ⟨RingHom.ext
+      exact D.tiltPiEquiv.eq_symm_apply.2
+      (funext (congr($(W · ((tiltMap _).comp ψ.toRingHom) ⟨RingHom.ext
         fun y ↦ .symm ((tiltMap_comp ..).trans (U ▸ rfl)), fun _ ↦ untilt_tiltMap ..⟩) _))))))
-      fun f ↦ by ext; exact congr(⟨(⟨$(MonoidHom.ext fun _ ↦ untilt_tiltMap f.1 _)⟩, ⟨$(.symm
+      fun f ↦ by ext; exact congr(⟨(⟨$(MonoidHom.ext fun _ ↦ untilt_tiltMap f.toRingHom _)⟩,
+      ⟨$(.symm
       (tilt.preimage_map f ▸ (tilt.preimage_comp _ (tilt.map f)).symm :))⟩), _⟩))
     ⟨hasFlatBaseChange_of_iso_reprBy (homTiltIso.symm ≪≫ e), .of_acyclic e (ac _) _ _ (by
     intros; apply tilt.map_preimage) ⟨by ext; exact congr(⟨(⟨$(MonoidHom.ext fun n ↦
-      Q (ζ n) _ (w := periodicSeq.shift _ _).trans congr($((F _).2 _) * _))⟩, _),
+      Q (ζ n) _ (w := periodicSeq.shift _ _).trans congr($((F _).commutes' _) * _))⟩, _),
       _⟩)⟩ periodicSeq.koszulExact_shift⟩
 
 attribute [local simp] Algebra.smul_def floor_add_natCast floor_le lt_floor_add_one mu
@@ -217,36 +229,42 @@ lemma rootSystemsAreLines_crysTest {p} [ThePrime p] [h : CrysPeriodAlgebra] :
     (⟨c - ⌊c⌋₊, by simp [tsub_lt_iff_left]⟩, ⌊c⌋₊), fun (a, n) ↦ a + n, by aesop_cat, by aesop_cat⟩)
     (single · 1) (by simp) rfl).choose_spec.choose_spec
   let E := Envelope _ {z}
-  let v := (algebraMap _ E).1.comp (AddMonoidAlgebra.of A _)
+  let v := (algebraMap _ E).toMonoidHom.comp (AddMonoidAlgebra.of A _)
   have hw := (Ideal.Quotient.eq.2 (by simpa [z] using! algebraMap_mem_pdIdeal _ {z} rfl)).symm
   let x : (TimesBNat.incl _ ⋙ rootSystemsAt (pdReduction _) ⟨⟦t⟧⟩) E :=
-    ⟨(⟨(pdQuotientMk _).1.comp v⟩, ⟨⟨ofHom (Algebra.algHom ..)⟩⟩), congr(⟨$hw⟩)⟩
+    ⟨(⟨(pdQuotientMk _).toMonoidHom.comp v⟩, ⟨⟨ofHom (Algebra.algHom ..)⟩⟩), congr(⟨$hw⟩)⟩
   have hx B := Bijective.of_existsUnique (pointMap x B) fun ⟨(⟨w⟩, ⟨f⟩), hw⟩ ↦ by
-    obtain ⟨χ, rfl⟩ := B.2.monoidHom_lift_bijective.2 w
-    obtain ⟨g, c, H⟩ := existsUnique_lift _ {z} (liftNCAlgHom f.1.hom χ fun _ _ ↦ .all ..)
-      (by simpa [z] using! SModEq.sub_mem.1 congr($hw.1).symm)
-    obtain ⟨rfl, rfl⟩ : .comp g.1.1 v = χ ∧ x.1.2.1 ≫ g = f := by
+    obtain ⟨χ, rfl⟩ := B.property.monoidHom_lift_bijective.2 w
+    obtain ⟨g, c, H⟩ := existsUnique_lift _ {z} (liftNCAlgHom f.hom.hom χ fun _ _ ↦ .all ..)
+      (by simpa [z] using! SModEq.sub_mem.1 congr($(hw).down).symm)
+    obtain ⟨rfl, rfl⟩ : .comp g.hom.hom' v = χ ∧ x.val.2.down ≫ g = f := by
       constructor <;> ext <;> exact congr($c _).trans (by simp)
-    use ⟨g⟩, rfl, fun ⟨g⟩ e ↦ H g (c ▸ algHom_ext' (B.2.monoidHom_lift_bijective.1 congr($e.1.1.1))
-      congr($e.1.2.1.1.1)) ▸ rfl
+    use ⟨g⟩, rfl, fun ⟨g⟩ e ↦
+        H g (c ▸ algHom_ext' (B.property.monoidHom_lift_bijective.1 congr($(e).val.1.down))
+      congr($(e).val.2.down.hom.hom')) ▸ rfl
   ((hx E).2 _).elim fun ⟨γ⟩ hγ ↦ .of_acyclic (ψ := 𝟭 _) (F' := crysPeriodCoeff) (isoOfAppBijective _
-    hx) (IsCohomEquiv.of_isIso _).bij x.1.2.1 γ (by tauto) ⟨uliftCoyonedaEquiv.injective hγ⟩ (by
-  let e := (algebraMap _ Amax).1.comp ((WittVector.teichmuller p).comp epsNonneg)
+    hx) (IsCohomEquiv.of_isIso _).bij x.val.2.down γ (by
+    tauto) ⟨uliftCoyonedaEquiv.injective hγ⟩ (by
+  let e := (algebraMap _ Amax).toMonoidHom.comp ((WittVector.teichmuller p).comp epsNonneg)
   have hv :=
-    @E.2.monoidHom_lift_bijective.1 (.comp γ.1.1 v) ((algebraMap _ E).1.comp e * v) (MonoidHom.ext
+    @E.property.monoidHom_lift_bijective.1 (.comp γ.hom.hom' v) ((algebraMap _ E).toMonoidHom.comp e
+        * v) (MonoidHom.ext
     (congr($hγ.1.1.1 ·).trans (congrArg (pdQuotientMap _ · * _) (ocToAmaxModPd_untilt _))))
   refine koszulExact_pd_line A E isBijOnCompletion_completion (congr(algebraMap _
     _ $(o.1 · ·)).trans (map_mul ..)) (by simpa [z] using! congr(algebraMap _ _ $(o.2 ·)))
-    (E.2.isLocalHom_pdQuotientMk.1 _ (hw ▸ hy.map (pdQuotientMap _))) rfl h.3
-    h.4 ⟨γ.1.1, (congr($hγ.1.2.1.1.1 ·))⟩ (by simpa [← epsPow_one] using! congr($hv _))
+    (E.property.isLocalHom_pdQuotientMk.map_nonunit _ (hw ▸ hy.map (pdQuotientMap _))) rfl
+    h.p_cube_dvd_mu
+    h.isUnit_mu ⟨γ.hom.hom', (congr($hγ.1.2.1.1.1 ·))⟩ (by simpa [← epsPow_one] using! congr($hv _))
     fun a ha ↦ ⟨_ - 1, by simpa using! congr($hv _), ?_⟩
-  let x := e (.ofAdd a.1.den⁻¹)
-  have t := Nat.lt_of_le_of_ne a.1.den_pos (ha <| by simpa [← ·, NNRat.lt_def, num] using a.2.2)
-  have m := by simpa using isPrimitiveRoot_untilt_epsPow (.ofAdd a.1.den⁻¹)
-  have := mul_dvd_mul (h.2.2.trans (map_dvd _ (theta_eq_zero_iff_xi_dvd.1 ((theta.map_geom_sum
-    ..).trans (theta_teichmuller _ ▸ m.geom_sum_eq_zero t))))) ((h.isLocalHom_pdQuotientMk.1 (∑ i ∈
+  let x := e (.ofAdd a.val.den⁻¹)
+  have t := Nat.lt_of_le_of_ne a.val.den_pos (ha <| by simpa [← ·, NNRat.lt_def, num] using a.2.2)
+  have m := by simpa using isPrimitiveRoot_untilt_epsPow (.ofAdd a.val.den⁻¹)
+  have := mul_dvd_mul (h.toIsPeriodRingPair.dvd_xi.trans
+  (map_dvd _ (theta_eq_zero_iff_xi_dvd.1 ((theta.map_geom_sum
+    ..).trans (theta_teichmuller _ ▸ m.geom_sum_eq_zero t)))))
+    ((h.isLocalHom_pdQuotientMk.map_nonunit (∑ i ∈
     _, x ^ i) (by simpa using!
-    (m.geom_sum_isUnit t a.1.coprime_num_den).map ocToAmaxModPd)).mul_left_dvd.2 (refl (x - 1)))
+    (m.geom_sum_isUnit t a.val.coprime_num_den).map ocToAmaxModPd)).mul_left_dvd.2 (refl (x - 1)))
   simp [geom_sum_mul, e, x] at this
   simpa [← map_pow, ← ofAdd_nsmul, ← cast_def, ← division_def])
 

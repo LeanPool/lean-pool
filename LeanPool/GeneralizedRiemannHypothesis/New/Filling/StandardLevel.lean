@@ -32,7 +32,7 @@ attribute [local simp] HyperbolicBasis.floorBasis Finset.mul_sum IsIntMatrix mul
 
 /-- The vector x − (ππBar)⁻¹t z of X₀ ⊕ Az, for x in A^κ and t in A, in lattice coordinates. -/
 noncomputable def tailVector {A : Type} {𝔰} [CommRing A] [StarRing A] (π : Aˣ) t x :=
-  (besselLatticeBasis 𝔰 π)⁻¹.1 *ᵥ (0 ⊕ᵥ ((x ⊕ᵥ fun _ ↦ -(π * star π)⁻¹ * t) ⊕ᵥ 0))
+  (besselLatticeBasis 𝔰 π)⁻¹.val *ᵥ (0 ⊕ᵥ ((x ⊕ᵥ fun _ ↦ -(π * star π)⁻¹ * t) ⊕ᵥ 0))
 
 variable {A ι : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A]
   [Fintype ι] {m : ℕ} {π : Aˣ} {N : A} [P : Place A] {t : A} {x : 𝔰.κ → A}
@@ -40,7 +40,7 @@ variable {A ι : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpac
 omit [TopologicalSpace A] [MeasureSpace A] [Place A] in
 lemma form_tailVector (hN : π * star ↑π = N) : let J :=
     (latMiddleGram 𝔰 N).splitGram; let e := tailVector π t x; star e ⬝ᵥ
-      J *ᵥ e = star x ⬝ᵥ x - (π * star π)⁻¹.1 * t * star t ∧ (J *ᵥ e) 𝔰.z = t := by
+      J *ᵥ e = star x ⬝ᵥ x - (π * star π)⁻¹.val * t * star t ∧ (J *ᵥ e) 𝔰.z = t := by
   simp [← gram_besselLatticeBasis π N hN, ← mulVec_mulVec, ← star_mulVec_dotProduct, tailVector]
   simp [besselLatticeBasis, splitGram, middleGram, entrywise]; grind [π.mul_inv, star_mul, star_one]
 
@@ -54,7 +54,7 @@ lemma form_tailVector (hN : π * star ↑π = N) : let J :=
 
 private noncomputable def tailCoordinateMatrix (𝔰 : Shape) (π : Aˣ) :
     Matrix 𝔰.MiddleIndex 𝔰.MiddleIndex A :=
-  (middleBaseChange 𝔰 π).fromCols (fromRows 0 (-(π * star π)⁻¹.1 • 1))
+  (middleBaseChange 𝔰 π).fromCols (fromRows 0 (-(π * star π)⁻¹.val • 1))
 
 omit [TopologicalSpace A] [MeasureSpace A] [Place A] in
 private lemma tailCoordinateMatrix_eq (τ : A) (y : 𝔰.κ → A) :
@@ -64,7 +64,7 @@ private lemma tailCoordinateMatrix_eq (τ : A) (y : 𝔰.κ → A) :
 
 private lemma tailCoordinateMatrix_map :
     volume.map (tailCoordinateMatrix 𝔰 π *ᵥ ·) = P.md π • volume := by
-  have detT : (tailCoordinateMatrix 𝔰 π).det = -π⁻¹.1 := by
+  have detT : (tailCoordinateMatrix 𝔰 π).det = -π⁻¹.val := by
     simp [tailCoordinateMatrix, middleBaseChange, Filling.scaleAt, Matrix.det_diagonal,
       ← mul_assoc, ← star_mul]
   rw [P.map_mulVec_volume _ _ (detT ▸ (π⁻¹.isUnit.neg)), detT, (P.md_star_and_neg _).2,
@@ -77,13 +77,13 @@ lemma HyperbolicBasis.eventually_mass_near_quadric_le [IsHermUnit (latMiddleGram
   (F : HyperbolicBasis ι (latMiddleGram 𝔰 N) m) (hN : π * star ↑π = N) {Φ : _ → ℝ≥0} (hΦ :
   Continuous Φ) (cΦ : HasCompactSupport Φ) {c} (hc : ∫⁻ e, Φ e ∂F.floorQuadric 𝔰.top < c) : ∀ᶠ S in
   (𝓝 0).smallSets, MeasurableSet S → ∫⁻ τ, ∫⁻ y in {y | star y ⬝ᵥ y - ((π * star π)⁻¹ * τ * star τ -
-  N) ∈ S}, Φ (tailVector π τ y) ≤ P.md π * P.skewMeasure {Γ | P.skewUnit⁻¹.1 * Γ ∈ S} * c := by
+  N) ∈ S}, Φ (tailVector π τ y) ≤ P.md π * P.skewMeasure {Γ | P.skewUnit⁻¹.val * Γ ∈ S} * c := by
   filter_upwards [eventually_smallSets_forall.2
-    (((continuous_sub_right N).const_mul skewUnit.1).tendsto' 0 _ (by simp [splitGram,
+    (((continuous_sub_right N).const_mul skewUnit.val).tendsto' 0 _ (by simp [splitGram,
     latMiddleGram]) (eventually_comap.1 ((nhds_subtype ..).ge (((F.isDisintegration_floorVolume _
     rfl).continuousOn_lintegral hΦ cΦ).1.upperSemicontinuous _ _ hc))))] with S k mS
   grw [mul_right_comm, mul_assoc, ← measure_preimage_add_right _
-    (P.skewUnitMul _ (star_mul_star π.1 π))]
+    (P.skewUnitMul _ (star_mul_star π.val π))]
   grw [← lintegral_indicator_const_le]
   let density (a : A × (𝔰.BesselIndex → A)) : ENNReal :=
     S.indicator 1 (a.1 + N) * Φ a.2
@@ -92,17 +92,17 @@ lemma HyperbolicBasis.eventually_mass_near_quadric_le [IsHermUnit (latMiddleGram
       unfold density
       fun_prop)
   let translated : Set (skewAdjoint A) :=
-    (fun h ↦ h + P.skewUnitMul (π.1 * star π.1) (star_mul_star π.1 π)) ⁻¹'
-      {Γ : skewAdjoint A | P.skewUnit⁻¹.1 * Γ.1 ∈ S}
+    (fun h ↦ h + P.skewUnitMul (π.val * star π.val) (star_mul_star π.val π)) ⁻¹'
+      {Γ : skewAdjoint A | P.skewUnit⁻¹.val * Γ.val ∈ S}
   have bounded (Γ : skewAdjoint A) :
-      (∫⁻ e, density (P.skewUnit⁻¹.1 * Γ, e) ∂F.floorQuadric 𝔰.top Γ) ≤
+      (∫⁻ e, density (P.skewUnit⁻¹.val * Γ, e) ∂F.floorQuadric 𝔰.top Γ) ≤
         translated.indicator (fun _ ↦ c) Γ := by
-    have member : Γ ∈ translated ↔ P.skewUnit⁻¹.1 * Γ.1 + N ∈ S := by
-      change P.skewUnit⁻¹.1 * (Γ.1 + (P.skewUnitMul (π.1 * star π.1) _).1) ∈ S ↔ _
+    have member : Γ ∈ translated ↔ P.skewUnit⁻¹.val * Γ.val + N ∈ S := by
+      change P.skewUnit⁻¹.val * (Γ.val + (P.skewUnitMul (π.val * star π.val) _).val) ∈ S ↔ _
       simp [skewUnitMul, mul_add, ← mul_assoc, hN]
-    have equality : Γ.1 = P.skewUnit.1 * (P.skewUnit⁻¹.1 * Γ.1 + N - N) := by
+    have equality : Γ.val = P.skewUnit.val * (P.skewUnit⁻¹.val * Γ.val + N - N) := by
       simp [← mul_assoc]
-    by_cases hΓ : P.skewUnit⁻¹.1 * Γ.1 + N ∈ S
+    by_cases hΓ : P.skewUnit⁻¹.val * Γ.val + N ∈ S
     · rw [Set.indicator_of_mem (member.mpr hΓ)]
       simpa [density, hΓ] using (k _ hΓ Γ equality).le
     · rw [Set.indicator_of_notMem (fun h ↦ hΓ (member.mp h))]
@@ -147,8 +147,8 @@ noncomputable abbrev Level.congGroup := unitaryLevel O F.g T.splitGram
 positions y⁻¹uy·K(g) with u in 𝐔, μH(K) = 1, θ(K) ≥ vol R^×, and an isotropic u with h(u, ·)
 the z-coordinate. -/
 structure IntegralPlace.IsLatticeLevel where
-  integral_data : IsUnimodular R T.splitGram ∧ IsIntMatrix R F.basisMatrix ∧ F.g.1 ∈ R ∧
-    star F.g.1 = F.g
+  integral_data : IsUnimodular R T.splitGram ∧ IsIntMatrix R F.basisMatrix ∧ F.g.val ∈ R ∧
+    star F.g.val = F.g
   box_eq : volume P.intUnits ≤ F.θ F.boxSet ∧ F.boxSet = unitaryLevel R 1 T.splitGram ∧
     F.measureH F.boxSet = 1 ∧ F.𝔅 = intVectors P.R 𝔰.BesselIndex ∧ F.positions =
     {y⁻¹ * u * y | (y) (u ∈ T.besselU)} * F.congGroup
@@ -231,7 +231,7 @@ private lemma floorBasis_top_row {N : A} (F : HyperbolicBasis ι (latMiddleGram 
 and |κ| = |ι| + 2m + 1, the form in the lattice basis has a lattice level
 `IntegralPlace.IsLatticeLevel` of modulus g. -/
 lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddleGram 𝔰 N).splitGram] (hN :
-  N ∈ R ∧ star N = N) (hg : g.1 ∈ R ∧ star g.1 = g) (hm : 𝔰.k = card ι + 2 * m + 1) : ∃ F :
+  N ∈ R ∧ star N = N) (hg : g.val ∈ R ∧ star g.val = g) (hm : 𝔰.k = card ι + 2 * m + 1) : ∃ F :
   Level ι (latMiddleGram 𝔰 N) m, P.IsLatticeLevel F ∧ F.g = g := by
   have u := isUnimodular_latMiddleGram 𝔰 hN
   obtain ⟨F, hE, h_last⟩ := exists_integral_hyperbolic_basis hN hm
@@ -278,16 +278,16 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddleGram 𝔰 N)
     ((quasiMeasurePreserving_fst.ae (quasiMeasurePreserving_fst.ae ae_isUnit)).mono fun p k ↦
     (exists_eichler_orbitPoint_eq hx).2.2 ?_ (by simpa [t])))
     (Measure.map_map (g := mulVec _) (by fun_prop) (by fun_prop)).symm)⟩ ⟨w.ae_map_iff.2 (by simp),
-    fun s k ↦ (mconv_dirac ..).trans ((w.2.measurePreserving _).of_semiconj
-    (measurePreserving_mul_right ν ⟨s, k⟩) (by tauto) (by fun_prop)).2, fun y ↦ by
+    fun s k ↦ (mconv_dirac ..).trans ((w.measurable.measurePreserving _).of_semiconj
+    (measurePreserving_mul_right ν ⟨s, k⟩) (by tauto) (by fun_prop)).map_eq, fun y ↦ by
     simp_rw [← n, w.map_apply]; exact measure_le_of_div_mem fun x ⟨v, b, c⟩ ↦ ⟨x, fun k ⟨w, e, f⟩ ↦
       mem_unitaryLevel_of_besselU_mul (mul_mem e ((besselS_le_normalizer_besselU
-      (mem_unitriGroup_of_mem_floorGroup (k / x).2) _).1 (inv_mem b))) (k / x).2 (by
+      (mem_unitriGroup_of_mem_floorGroup (k / x).property) _).1 (inv_mem b))) (k / x).property (by
       simpa [div_eq_mul_inv] using div_mem f c)⟩⟩ hg.2 ⟨intVectors_open_compact_vol.1, by simp,
     intVectors_open_compact_vol.2.1.closure⟩ ⟨unitaryLevel_open_compact.2,
     unitaryLevel_open_compact.1.mul_left.measurableSet⟩, ⟨⟨u.splitGram, hE, hg⟩, ⟨.trans (by
     simp [intVectors_open_compact_vol, -intVectors]) ((measure_mono (s := (intUnits ×ˢ intVectors R
-    _) ×ˢ {b | b.1 ∈ R}) ?_).trans (le_map_apply M.aemeasurable _)), by tauto⟩, x, hx⟩, rfl⟩
+    _) ×ˢ {b | b.val ∈ R}) ?_).trans (le_map_apply M.aemeasurable _)), by tauto⟩, x, hx⟩, rfl⟩
   · dsimp; erw [star_mulVec_dotProduct, mulVec_mulVec, mulVec_mulVec, F.gram_floorBasis,
       form_flatChart] <;> simp +zetaDelta [k]
   rintro ⟨⟨_, w⟩, b⟩ ⟨⟨⟨d, v, r, rfl⟩, y⟩, a⟩
@@ -299,13 +299,13 @@ namespace IntegralPlace.IsStdLevel
 
 /-- The gauge of depth α, for a self-conjugate unit α of A lying in R: x has size j if α^j x ∈
 R, and Λ = 2/md(α). -/
-@[simp, no_expose] noncomputable def gauge (α : Aˣ := 1) (hα : α.1 ∈ R := by simp)
-    (sα : star α.1 = α := by simp [*] <;> ring) : Gauge F := by
+@[simp, no_expose] noncomputable def gauge (α : Aˣ := 1) (hα : α.val ∈ R := by simp)
+    (sα : star α.val = α := by simp [*] <;> ring) : Gauge F := by
   have l : (2 : ENNReal) ≤ 2 / P.md α := by
     simpa using ENNReal.div_le_div_left (md_le_one α hα) 2
   obtain ⟨J, c, _, G, o⟩ := h.integral_data.1.isIntMatrix, le_two_of_pow_le_ofReal h.zeta_rank.1,
     h.zeta_rank, h.integral_data.2, one_le_two.trans l
-  have L j : (md (α ^ j).1)⁻¹ ≤ (2 / P.md α) ^ j := by grw [← one_le_two]; simp [ENNReal.inv_pow]
+  have L j : (md (α ^ j).val)⁻¹ ≤ (2 / P.md α) ^ j := by grw [← one_le_two]; simp [ENNReal.inv_pow]
   have Z {j n k} (e : j * n + 1 ≤ k) := (mul_le_mul' (c.trans l) (pow_le_pow_left (L j) n)).trans
     ((pow_le_pow_right o e).trans_eq' (by ring))
   refine { ofSize j := {x | α ^ j * x ∈ R}
@@ -330,10 +330,10 @@ R, and Λ = 2/md(α). -/
     rintro x hx _ ⟨_, ⟨y, u, hu, rfl⟩, k, hk, rfl⟩ v W
     have σ : SplitIndex 𝔰.ϱ (Fin 𝔰.ϱ) ⊕ Fin (F.volumeExponent + (m + 5)) ≃ ι :=
       equivOfCardEq (by simp; lia)
-    let N := (y * x⁻¹).1.1 * F.orthonormalPart
+    let N := (y * x⁻¹).val.val * F.orthonormalPart
     obtain ⟨V, hV, z⟩ := valPair.exists_mul_clear_cols (v.fromRows
-      (N ∘ inr ∘ inr ⊕ᵥ ((u⁻¹.1.1 - 1) * N) ∘ inl)) (.trans .inl σ.toEmbedding)
-    let Y := V.1.submatrix id (σ ∘ inr)
+      (N ∘ inr ∘ inr ⊕ᵥ ((u⁻¹.val.val - 1) * N) ∘ inl)) (.trans .inl σ.toEmbedding)
+    let Y := V.val.submatrix id (σ ∘ inr)
     have w t (a : t ∈ intVectors R _) : Y *ᵥ t ∈ W := by
       have z a j := z a (σ (inr j)) (by simp)
       have integralBasis : IsIntMatrix R F.orthonormalPart := by
@@ -346,7 +346,7 @@ R, and Λ = 2/md(α). -/
         fun i j ↦ hV.isIntMatrix i (σ (inr j))
       have r := hx.1.isIntMatrix_inv.mul (integralBasis.mul integralY)
       have NY_at_star (i : Fin 𝔰.ϱ) j : (N * Y) (eStar i) j = 0 := z (inr (inl i)) j
-      have fixed : (u⁻¹.1.1 - 1) * N * Y = 0 := by
+      have fixed : (u⁻¹.val.val - 1) * N * Y = 0 := by
         ext i j
         rcases i with i | i
         · exact z (inr (inr i)) j
@@ -361,27 +361,27 @@ R, and Λ = 2/md(α). -/
               Matrix.one_apply, sub_self, zero_mul]
       have vanish : v * Y = 0 := Matrix.ext fun i j ↦ z (inl i) j
       have v_zero : v *ᵥ Y *ᵥ t = 0 := by rw [mulVec_mulVec, vanish, zero_mulVec]
-      have first : (x⁻¹.1.1 * (F.orthonormalPart * Y)) *ᵥ t ∈ intVectors R _ := r.mulVec a
-      have once : u⁻¹.1.1 * (N * Y) = N * Y := by
+      have first : (x⁻¹.val.val * (F.orthonormalPart * Y)) *ᵥ t ∈ intVectors R _ := r.mulVec a
+      have once : u⁻¹.val.val * (N * Y) = N * Y := by
         apply sub_eq_zero.mp
         simpa only [Matrix.sub_mul, Matrix.mul_assoc, Matrix.one_mul] using fixed
-      have productAction : (x * (y⁻¹ * u * y) * k)⁻¹.1.1 *ᵥ F.orthonormalPart *ᵥ Y *ᵥ t =
-          k⁻¹.1.1 *ᵥ (x⁻¹.1.1 * (F.orthonormalPart * Y)) *ᵥ t := by
+      have productAction : (x * (y⁻¹ * u * y) * k)⁻¹.val.val *ᵥ F.orthonormalPart *ᵥ Y *ᵥ t =
+          k⁻¹.val.val *ᵥ (x⁻¹.val.val * (F.orthonormalPart * Y)) *ᵥ t := by
         simp only [_root_.mul_inv_rev, Subgroup.coe_mul, GeneralLinearGroup.coe_mul, inv_inv,
           mulVec_mulVec, Matrix.mul_assoc]
-        have step : u⁻¹.1.1 * (y.1.1 * (x⁻¹.1.1 * (F.orthonormalPart * Y))) =
-            y.1.1 * (x⁻¹.1.1 * (F.orthonormalPart * Y)) := by
+        have step : u⁻¹.val.val * (y.val.val * (x⁻¹.val.val * (F.orthonormalPart * Y))) =
+            y.val.val * (x⁻¹.val.val * (F.orthonormalPart * Y)) := by
           simpa only [N, Subgroup.coe_mul, GeneralLinearGroup.coe_mul, Matrix.mul_assoc] using once
-        rw [step, ← Matrix.mul_assoc y⁻¹.1.1 y.1.1]
+        rw [step, ← Matrix.mul_assoc y⁻¹.val.val y.val.val]
         simp
       refine ⟨v_zero, ?_, ?_⟩
-      · change x⁻¹.1.1 *ᵥ F.orthonormalPart *ᵥ Y *ᵥ t ∈ intVectors R _
+      · change x⁻¹.val.val *ᵥ F.orthonormalPart *ᵥ Y *ᵥ t ∈ intVectors R _
         simpa only [mulVec_mulVec, Matrix.mul_assoc] using first
       · dsimp only
         rw [← _root_.mul_assoc x (y⁻¹ * u * y) k, productAction]
         simp only [mulVec_mulVec]
-        have congruent : IsIntMatrix R (F.g⁻¹.1 • (k⁻¹.1.1 - 1)) := (inv_mem hk).2
-        have integral : IsIntMatrix R (x⁻¹.1.1 * (F.orthonormalPart * Y)) := r
+        have congruent : IsIntMatrix R (F.g⁻¹.val • (k⁻¹.val.val - 1)) := (inv_mem hk).2
+        have integral : IsIntMatrix R (x⁻¹.val.val * (F.orthonormalPart * Y)) := r
         have result := (congruent.mul integral).neg.mulVec a
         simp only [Matrix.smul_mul, Matrix.sub_mul, Matrix.one_mul, Matrix.smul_mulVec,
           Matrix.sub_mulVec, ← smul_neg, neg_sub] at result
@@ -395,9 +395,9 @@ R, and Λ = 2/md(α). -/
       (lintegral_contentIndex_pow_le c σ 0 _ hV ⟨rfl, card_fin _, by lia⟩).trans
         (Z (by simp; nlinarith))⟩
     have H {v w} (a : v ∈ intVectors R _) b : star v ⬝ᵥ T.splitGram *ᵥ w ∈ R :=
-      sum_mem fun i _ ↦ mul_mem (isAdelic.1.1 (a i)) (J.mulVec b i)
+      sum_mem fun i _ ↦ mul_mem (isAdelic.toIsStarStable.star_mem (a i)) (J.mulVec b i)
     obtain ⟨_, ⟨a, b⟩, _, ⟨c, d⟩, e⟩ := a _ (w _ (single_mem_intVectors i))
-    simpa [entrywise, mul_comm] using isAdelic.1.1
+    simpa [entrywise, mul_comm] using isAdelic.toIsStarStable.star_mem
       ((e.trans (by simp [mulVec_sub, ← inverse_star_unit, G]; grind)).symm.subst
       (sub_mem (add_mem (H a d) (H b c)) (mul_mem G.2.1 (H b d))))
   exacts [(by grind [R.mul_mem · ·]), by simp_all [pow_succ'], ⟨by simp, by constructor
@@ -409,40 +409,41 @@ R, and Λ = 2/md(α). -/
     (L · |>.trans (by bound) |> (volume_setOf_mul_mem _).trans_le),
     fun σ _ j k n ↦ (quadricMeasure_cone_le c k _).trans (Z (by nlinarith))]
 
-@[simp] lemma gauge_ofSize (α : Aˣ) (hα : α.1 ∈ R) (sα : star α.1 = α) (j : ℕ) :
-    (h.gauge α hα sα).ofSize j = {x : A | (α.1 ^ j) * x ∈ R} := by
+@[simp] lemma gauge_ofSize (α : Aˣ) (hα : α.val ∈ R) (sα : star α.val = α) (j : ℕ) :
+    (h.gauge α hα sα).ofSize j = {x : A | (α.val ^ j) * x ∈ R} := by
   simp [gauge]
 
-@[simp] lemma gauge_Lambda (α : Aˣ) (hα : α.1 ∈ R) (sα : star α.1 = α) :
+@[simp] lemma gauge_Lambda (α : Aˣ) (hα : α.val ∈ R) (sα : star α.val = α) :
     (h.gauge α hα sα).Λ = 2 / P.md α := by
   simp [gauge]
 
 /-- For a standard level, a self-conjugate unit g in R, a < ϱ and a subgroup S of 𝒩_{<a}, the
 set S·K(g) has η_a-mass md(g)^(k + 1 + 2(ϱ − a − 1) + 1/2), the number `Level.floorModulus`. -/
-lemma heisenbergMeasure_eq_floorModulus (hg : g.1 ∈ R ∧ star g.1 = g) (a : Fin 𝔰.ϱ) {S} (hS : S ≤
+lemma heisenbergMeasure_eq_floorModulus (hg : g.val ∈ R ∧ star g.val =
+    g) (a : Fin 𝔰.ϱ) {S} (hS : S ≤
   unipotentBelow a) : heisenbergMeasure a {y | ∃ u ∈ S,
   u * (y * 1) ∈ unitaryLevel R g T.splitGram} = F.floorModulus a g := by
-  rw [heisenbergMeasure, dite_eq_left a.2, map_apply (by fun_prop)
+  rw [heisenbergMeasure, dite_eq_left a.isLt, map_apply (by fun_prop)
     measurableSet_exists_mul_mem_level,
-    (Set.ext fun p ↦ ?_ : _ ⁻¹' _ = Set.univ.pi (fun _ ↦ {x | g⁻¹.1 * x ∈ R}) ×ˢ _), prod_prod,
+    (Set.ext fun p ↦ ?_ : _ ⁻¹' _ = Set.univ.pi (fun _ ↦ {x | g⁻¹.val * x ∈ R}) ×ˢ _), prod_prod,
     skewMeasure_setOf_mul_mem g⁻¹ (by simp [← inverse_star_unit, *])]
   · simp [volume_pi_pi, floorModulus, ↓card_succ_le_floorOf, ENNReal.inv_rpow]
   · obtain ⟨w, e⟩ := MulAction.surjective g (inclMatrix A Subtype.val *ᵥ p.1)
     rw [Set.mem_prod, show p.1 ∈ _ ↔
-      g⁻¹.1 • g • w ∈ intVectors R _ by simp [e, inclMatrix_val_mulVec, dite_mem, -inclMatrix]]
+      g⁻¹.val • g • w ∈ intVectors R _ by simp [e, inclMatrix_val_mulVec, dite_mem, -inclMatrix]]
     refine ⟨fun ⟨u, b, k⟩ ↦ (h.gauge.mem_vecsOfSize_of_heisenbergElem (i := 0) ⟨u, hS b,
       (by simpa using! k.2 · _)⟩).elim ?_,
       (⟨1, S.one_mem, h.integral_data.1.mem_unitaryLevel hg.1 <| ·.elim ?_⟩)⟩ <;> simp +contextual
       (maxDischargeDepth := 19) [-Sum.forall, -sum_sum_type, TraceOne.heisenbergElem, eichlerMap,
-      vecMulVec, Units.smul_def, ← mul_assoc, ↓← e, hg, mul_right_comm _ _ g.1, sub_eq_add_neg,
+      vecMulVec, Units.smul_def, ← mul_assoc, ↓← e, hg, mul_right_comm _ _ g.val, sub_eq_add_neg,
       add_mem_cancel_right, vecMul, mulVec, dotProduct, add_assoc, h.integral_data.1.isIntMatrix _]
 
-lemma ascConv_unitaryLevel (hg : g.1 ∈ R ∧ star g.1 = g) j : j ≤ 𝔰.ϱ →
+lemma ascConv_unitaryLevel (hg : g.val ∈ R ∧ star g.val = g) j : j ≤ 𝔰.ϱ →
   ascConv heisenbergMeasure j (SetLike.coe (unitaryLevel R g T.splitGram)) = ∏ l ∈ .range j,
   F.floorModulus l g := j.rec (by simp) fun j i a ↦ by rw [Finset.prod_range_succ, ← i (by lia),
   ← heisenbergMeasure_eq_floorModulus hg ⟨j, a⟩ le_rfl, ← ascConv_mconv_unfolding]; simp
 
-lemma unfold_besselU {c} {θ : Measure T.G} [SFinite θ] (hg : g.1 ∈ R ∧ star g.1 = g) :
+lemma unfold_besselU {c} {θ : Measure T.G} [SFinite θ] (hg : g.val ∈ R ∧ star g.val = g) :
     (ascConv heisenbergMeasure (𝔰.ϱ + 2) ∗ₘ θ) {y | y * c ∈ unitaryLevel R g _} =
   (∏ l ∈ .range 𝔰.ϱ, F.floorModulus l g) * θ {y | ∃ u ∈ T.besselU, u * (y * c) ∈ unitaryLevel R g
   _} := by simp [↓ascConv_mconv_unfolding, unipotentBelow_eq_besselU, h.ascConv_unitaryLevel hg]

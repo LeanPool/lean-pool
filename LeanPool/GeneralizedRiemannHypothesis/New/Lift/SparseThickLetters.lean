@@ -43,12 +43,12 @@ class TameChart extends KummerChart Γ where
   /-- The tame inertia element that acts by `zetaE` on the Kummer coordinate. -/
   tameGen : Γ
   primitive : IsPrimitiveRoot (zetaE.coeff 0) e
-  tameGen_pow_smul_z k : toGp (tameGen ^ k) • chart.z.1 = ↑(zetaE ^ k) * chart.z
+  tameGen_pow_smul_z k : toGp (tameGen ^ k) • chart.z.val = ↑(zetaE ^ k) * chart.z
   (isWeilPair_tameGen : IsWeilPair (toGp tameGen) 0) fixesLambda_tameGen_pow k :
     FixesLambda f (toGp (tameGen ^ k))
   /-- The chosen e-th root of p, fixed by the chart's normal subgroup. -/
   ϖ : PadicAlgCl p
-  apply_varpi (g : Γ') : toGp g.1 ϖ = ϖ
+  apply_varpi (g : Γ') : toGp g.val ϖ = ϖ
   (varpi_pow_eq : ϖ ^ e = p) (tame : ¬p ∣ e) [normal : Γ'.Normal]
 
 namespace TameChart
@@ -62,7 +62,7 @@ maps the Kisin module N into z·M, with M = `Lift.KummerChart.JumpLattice.kisinA
 lemma exists_z_smul_eq_sum_tameGen (r : aeval (linearFrob L.ρ d.tameGen 0) q = 0) {x}
     (hx : x ∈ L.kisinModule) :
     ∃ y ∈ L.kisinAinf,
-      d.z.1 • y = ∑ k ∈ range (q.natDegree + 1), q.coeff k • inr (d.tameGen ^ k) • x :=
+      d.z.val • y = ∑ k ∈ range (q.natDegree + 1), q.coeff k • inr (d.tameGen ^ k) • x :=
     have n g := (d.normal.1 · · g)
     frame_theorem.1.2.2.2.elim fun u v ↦ v _ d.z_dvd_of_dvd_E_pow_mul _ (by
     simp [↓sum_mem, ↓smul_of_tower_mem, ↓smul_mem_kisinAinf (n _) hx.1]) fun μ ⟨hl, l, E⟩ ↦ by
@@ -87,7 +87,7 @@ lemma exists_z_smul_eq_sum_tameGen (r : aeval (linearFrob L.ρ d.tameGen 0) q = 
     smul_of_tower_mem _ (q.coeff k) (pow_smul_gal_sub_mem_span_of_dvd
       (d.z_dvd_sub (d.fixesLambda_tameGen_pow k))
       (u _ ⟨conjForm_mem_forms (n (d.tameGen ^ k)) hl,
-        (liftBaseChangeEquiv _).2 (Λ (d.tameGen ^ k)),
+        (liftBaseChangeEquiv _).invFun (Λ (d.tameGen ^ k)),
         by simp [Λ, E]⟩ _ hx))
 
 include hK
@@ -136,7 +136,7 @@ lemma killsCokernel_of_isKilledBy (hn : ∀ i, ∀ u ∈ S.U i, u ≤ n) (hq : q
     obtain ⟨u, K⟩ := S.exists_lift_of_mem_liftIdeal (f := p ^ _ * d.z ^ _) h₀
     obtain ⟨w, t, rfl⟩ := d.exists_z_dvd_sub_const u
     refine (smul_mem_iff_of_isUnit _ ((isUnit_of_coeff_zero_ne_zero _ ‹_›).map (algebraMap ..))).1
-      (mem_liftIdeal_iff.2 ⟨Q.sum fun k a ↦ a • toGp (d.tameGen ^ k) • t.1 * d.zetaE ^ k, fun c ↦
+      (mem_liftIdeal_iff.2 ⟨Q.sum fun k a ↦ a • toGp (d.tameGen ^ k) • t.val * d.zetaE ^ k, fun c ↦
       (K _ (constantAt_mem_locLetterPart c)).rec fun x ⟨m, f⟩ ↦
       have ⟨X, v, b⟩ := exists_z_smul_eq_sum_tameGen (q := Q)
         (aeval_linearFrob_extLattice_eq_zero hK)
@@ -171,7 +171,7 @@ lemma Lift.exists_tameChart {p e} [hp : ThePrime p] [Γ : GroupOverGp p] (hj : F
   Γ.overGp.toGp) (f : ℕ+) (hf : ¬p ∣ f) (he : e ∣ p ^ f.val - 1) : ∃ d : TameChart Γ, d.e = e := by
   obtain n := @not_dvd_pow_sub_one p _ f, NeZero.mk (ne_zero_of_dvd_ne_zero NeZero.out he)
   obtain ⟨⟨ϖ, hϖ⟩, a, Z⟩ := IsSepClosed.exists_pow_nat_eq (p : PadicAlgCl p) e,
-    (HasEnoughRootsOfUnity.of_dvd (flatFq f) he).1
+    (HasEnoughRootsOfUnity.of_dvd (flatFq f) he).prim
   obtain ⟨c, rfl, _, _, ⟨⟨⟩⟩⟩ := (@exists_chart_of_pow_mul_eq_neg p _ f ⟨ϖ, by
     simp [le_of_pow_le_pow_left₀ (NeZero.ne e), ← norm_pow, *, norm_p_lt_one.le]⟩ e (-1)
     (Subtype.ext (by simp [PadicComplex.coe_eq, ← map_pow, *]))).choose_spec.2 (-1) (by simp)
@@ -183,13 +183,15 @@ lemma Lift.exists_tameChart {p e} [hp : ThePrime p] [Γ : GroupOverGp p] (hj : F
     (Gp p) (PadicAlgCl p) _ _ _ N g _ _ _ 1), (fixes_roots_iff_fixesLambda · |>.1 <|
     apply_eq_self_of_mem_inertiaGroup n ·), ne_zero_pow NeZero.out (hϖ.trans_ne NeZero.out)
   let U : OpenSubgroup _ :=
-    ⟨(cycCharMod _ N).ker, isOpen_ker_cycCharMod.1⟩ ⊓ ⟨_, isLocalGalois_padic.1.6 ϖ⟩
+    ⟨(cycCharMod _ N).ker, isOpen_ker_cycCharMod.out⟩ ⊓ ⟨_,
+        isLocalGalois_padic.toIsProGalois.isOpen_stabilizer ϖ⟩
   have M {g} : g ∈ U ↔ c.FixesThetaZ g :=
     (K.trans (fixes_roots_iff_fixesLambda g)).and (by simp [*, c.z_eq_teichmuller, Subtype.ext_iff])
   have Pe {g} h : g ^ N ∈ U := ⟨pow_mem h _, by
     simp [*, @Function.Commute.iterate_eq_of_map_eq _ g (g ϖ / ϖ * ·) fun _ ↦ by aesop]⟩
   have : U.Normal := ⟨fun n c g ↦ by have := K.1 c.1 _ (q g⁻¹); simp_all [U, -K]⟩
-  exact (T (a * c.varpiFlat) (by simp [mul_pow, ← map_pow, ← Subring.coe_pow, Z.1])).rec fun s i ↦
+  exact (T (a * c.varpiFlat) (by simp [mul_pow, ← map_pow, ← Subring.coe_pow, Z.pow_eq_one])).rec
+      fun s i ↦
     ⟨@.mk _ _
     _ ⟨c, .comap toGp U, U.index_comap_of_surjective hj ▸ .of_dvd_left (IsPGroup.exists_card_dvd_pow
     (⟨1, ·.ind fun g ↦ by simpa [← QuotientGroup.mk_pow, pow_mul] using Pe (K.2 fun
@@ -236,7 +238,7 @@ lemma killsCokernel_at_cut (w : ∀ i n, β i + W ≤ n → ∀ u ∈ S.U i, u �
   obtain ⟨⟨e, t⟩ | ⟨_, hk, q, e⟩, ⟨a, H, f⟩, hp⟩ :=
     hK i c, exists_z_pow_mem_liftIdeal (w · (2 * b) (by grind)) κ.succ, j.out.one_lt
   · have K x (l : p * a ≤ p ^ (J + 1) * x) :
-        p ^ (J * X) * k.z.1 ^ (x + n) ∈ S.liftIdeal (p ^ κ.succ) 0 i := by
+        p ^ (J * X) * k.z.val ^ (x + n) ∈ S.liftIdeal (p ^ κ.succ) 0 i := by
       clear hδ h₈ hκ hK c e
       induction J generalizing i x with
       | zero => exact Ideal.mem_of_dvd _ (by simp_all [pow_dvd_pow, hp.pos, le_add_right]) (H i)

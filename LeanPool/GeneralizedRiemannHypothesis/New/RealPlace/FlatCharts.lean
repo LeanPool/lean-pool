@@ -34,8 +34,8 @@ variable {A ι} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpace A] [M
 /-- Let u be a unit, v in V_{a+1}. If the column e*_{a+1} of (ν·ν(v,β) − 1)/u has size i for
 some ν in 𝒩_{<a}, then v/u and (β − τh(v,v))/u have size i. -/
 lemma Size.mem_vecsOfSize_of_heisenbergElem {S : Size T} {u :
-  Aˣ} {t} : let v := inclMatrix A (↑) *ᵥ t.1; (∃ ν ∈ T.unipotentBelow a, u⁻¹.1 • (((ν *
-    heisenbergElem a t).1.1 - 1) · (eStar a)) ∈ S.vecsOfSize i) → u⁻¹.1 • v ∈ S.vecsOfSize i ∧
+  Aˣ} {t} : let v := inclMatrix A (↑) *ᵥ t.1; (∃ ν ∈ T.unipotentBelow a, u⁻¹.val • (((ν *
+    heisenbergElem a t).val.val - 1) · (eStar a)) ∈ S.vecsOfSize i) → u⁻¹.val • v ∈ S.vecsOfSize i ∧
     u⁻¹ * (t.2 - τ * star v ⬝ᵥ T.splitGram *ᵥ v) ∈ S.ofSize i := fun ⟨ν, hν, h⟩ ↦ by
   have E n k l := congr(_ * ($(unipotentBelow_mulVec_apply hν n k l) - _) ∈ _).mp (h k)
   simp [heisenbergElem, eichlerMap, vecMulVec, inclMatrix_val_mulVec, -inclMatrix] at *; grind
@@ -66,7 +66,7 @@ lemma Level.upperMeasure_isNear_le {V} (hV : ∀ a : Fin 𝔰.n, F.FloorMassLe a
       Measure.restrict_apply, Set.subset_univ, inf_of_le_right, one_mul, Subtype.forall,
       preimage_ofPred_eq, mem_ofPred_eq, mul_assoc] at *
     grw [← setLIntegral_eq_of_support_subset, ih, setLIntegral_const,
-      hV ⟨l, by lia⟩ _ c.2, pow_succ]
+      hV ⟨l, by lia⟩ _ c.property, pow_succ]
     exacts [by lia, support_subset_iff'.2 fun _ _ ↦
       mono_null (by grind [IsNear.of_floorGroup_mul]) (ae_descConv_mem ae_floorMeasure_mem)]
 
@@ -202,10 +202,10 @@ lemma hasFibreBound_floorQuadric_of_le (e : quadricMeasure (hyperbolicGram (Floo
   have N := MeasurePreserving.comp ⟨by fun_prop, rfl⟩ (measurePreserving_shuffle_coords.comp (.prod
     ⟨measurable_prodMk_right, by rw [volume_pi_eq_dirac, prod_dirac]⟩ (.id _)))
   ⟨_, _, _, _, _, _, inferInstance, .comp ⟨by fun_prop, rfl⟩ measurePreserving_shuffle_coords,
-    rfl, by tauto, measurable_measure_prodMk_left (N.1 measurableSet_vecsOfSize), fun p w ↦
+    rfl, by tauto, measurable_measure_prodMk_left (N.measurable measurableSet_vecsOfSize), fun p w ↦
     measure_le_of_sub_mem fun y k ↦ ⟨y, fun z h ↦ by simp [flatChart, star_sumElim] at *; grind
     [mem_ofSize_mono, Size.sub_mem_ofSize, sub_mem_ofSize h.1.1 k.1.1]⟩, ((N.measure_preimage_le
-    _).trans e).trans_eq' (Measure.prod_apply (N.1 measurableSet_vecsOfSize))⟩
+    _).trans e).trans_eq' (Measure.prod_apply (N.measurable measurableSet_vecsOfSize))⟩
 
 /-- In a gauge, the quadric measure δ^(b) on V_b satisfies the fibre bound `Gauge.HasFibreBound`
 at size j with constant Λ^{99(ϱ+1)(j+6)}. -/
@@ -231,14 +231,14 @@ and column e*_{a+1} of (ν'ν(v,β)⁻¹−1)/u of size j for some ν' ∈ 𝒩_
 fl_a(u)Λ^{j+2}∫_{size j}Ψ dv. -/
 lemma lintegral_heisenbergMeasure_le {Φ Ψ : _ → _} (u : Aˣ) (k : ∫⁻ x in Γ.vecsOfSize j,
   Ψ x ∂floorVolume a.succ ≤ M) (h : ∀ t, let n := heisenbergElem a t; Φ n ≠ 0 →
-    (∃ ν ∈ T.unipotentBelow a, u⁻¹.1 • (((ν * n⁻¹).1.1 - 1) · (eStar a)) ∈ Γ.vecsOfSize j) ∧
-  Φ n ≤ C * Ψ (u⁻¹.1 • inclMatrix A (·.1) *ᵥ t.1)) (e : F.floorModulus a u * (Γ.Λ ^ (j + 2) * M) ≤
+    (∃ ν ∈ T.unipotentBelow a, u⁻¹.val • (((ν * n⁻¹).val.val - 1) · (eStar a)) ∈ Γ.vecsOfSize j) ∧
+  Φ n ≤ C * Ψ (u⁻¹.val • inclMatrix A (·.1) *ᵥ t.1)) (e : F.floorModulus a u * (Γ.Λ ^ (j + 2) * M) ≤
   K := by simp [floorModulus]; ring_nf; gcongr <;> simp) (m : Measurable Ψ := by fun_prop) : ∫⁻ n,
   Φ n ∂heisenbergMeasure a ≤ C * K := by
   grw [← e, mul_rotate', mul_rotate, floorModulus, mul_mul_mul_comm, mul_assoc, heisenbergMeasure,
     dite_eq_left, ← k, ← lintegral_mul_const, setLIntegral_map, ← lintegral_indicator_le,
     lintegral_map_le, ← lintegral_mul_const', lintegral_prod_le,
-    lintegral_eq_mul_lintegral_map (map_mulVec_volume _ (u.1 • 1) _), lintegral_map_le]
+    lintegral_eq_mul_lintegral_map (map_mulVec_volume _ (u.val • 1) _), lintegral_map_le]
   focus
     gcongr
     focus simp [↓card_succ_le_floorOf]
@@ -279,14 +279,15 @@ lemma measurableSet_positionsOfSize : MeasurableSet Γ.positionsOfSize :=
 /-- Let g lie in the box, and let x, y be positions with (x−1)/𝑔 and (y−1)/𝑔 of size 1, 𝑔 the
 unit of the level. Then (gx(gy)⁻¹ − 1)/𝑔 has size 14. -/
 lemma conj_mul_inv_close_to_one (hg : g ∈ F.boxSet) (h : x ∈ Γ.positionsOfSize) (k :
-  y ∈ Γ.positionsOfSize) (e : σ = g * x * (g * y)⁻¹) : Γ.HasMatSize 14 (F.g⁻¹.1 • (σ.1.1 - 1)) := by
+  y ∈ Γ.positionsOfSize) (e : σ = g * x *
+  (g * y)⁻¹) : Γ.HasMatSize 14 (F.g⁻¹.val • (σ.val.val - 1)) := by
   simpa [e] using ((Γ.hasMatSize_box hg).mul (h.2.sub k.2)).mul (((Γ.hasMatSize_box hg).mul fun a
     b ↦ by simpa using sub_mem_ofSize (Γ.mul_mem_ofSize Γ.data_mem_ofSize.1
     (k.2 a b)) (Γ.neg_star_mem_ofSize.1.2 (HasMatSize.one a b))).inv (x := g * y))
 
 /-- In a gauge, let b ≤ ϱ, σ lie in H_b and g have entries of size i. If σg is near at b+1, then
 the vector σ⁻¹f_{b+1} has size i+6. -/
-lemma orbitPoint_mem_vecsOfSize (hσ : σ ∈ GT b) (hg : Γ.HasMatSize i g.1.1) :
+lemma orbitPoint_mem_vecsOfSize (hσ : σ ∈ GT b) (hg : Γ.HasMatSize i g.val.val) :
     F.IsNear (b + 1) (σ * g) → orbitPoint b σ ∈ Γ.vecsOfSize (i + 6) := fun ⟨ξ, a, c⟩ k ↦ by
   simpa [orbitPoint, by simpa using floorGroup_apply_besselFrame (inv_mem hσ) (inv_mem a) k] using
     fun _ ↦ hg.mul (Γ.hasMatSize_box c).inv ..
@@ -294,8 +295,8 @@ lemma orbitPoint_mem_vecsOfSize (hσ : σ ∈ GT b) (hg : Γ.HasMatSize i g.1.1)
 /-- In a gauge, let p be a head of length j ≤ ϱ. If g and w_p⁻¹g are near at j, some σ in H_j
 makes σg of size 60(ϱ+1)² and σw_p⁻¹g of size 99(ϱ+1)². -/
 lemma exists_hasMatSize_of_isNear (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p) : F.IsNear j g →
-  F.IsNear j ((weylElem j p)⁻¹ * g) → ∃ σ ∈ GT j, Γ.HasMatSize (60 * 𝔰.n ^ 2) (σ * g).1.1 ∧
-  Γ.HasMatSize (99 * 𝔰.n ^ 2) (σ * ((weylElem j p)⁻¹ * g)).1.1 :=
+  F.IsNear j ((weylElem j p)⁻¹ * g) → ∃ σ ∈ GT j, Γ.HasMatSize (60 * 𝔰.n ^ 2) (σ * g).val.val ∧
+  Γ.HasMatSize (99 * 𝔰.n ^ 2) (σ * ((weylElem j p)⁻¹ * g)).val.val :=
   fun ⟨_, a, c⟩ h ↦ (exists_floorGroup_mul_unipotentBelow a).imp fun σ ⟨b, ν, n, _⟩ ↦
   ⟨b, ((weylElem_mul_left_comm b).2 ▸ (hasMatSize_of_isHead Γ.hasMatSize_box
   hj · ⟨unipotentBelow_le_unitriGroup (conj_mem_unipotentBelow b n), by aesop⟩ hp
@@ -307,19 +308,23 @@ at j, and each 𝔤_a(x,y), a > j, holds a unit with inverse of Γ-size 1, then 
 Γ-size 99(ϱ+1). -/
 lemma hasMatSize_sub_one_of_floorValues {q} (S : Gauge F) (hj : j ≤ 𝔰.ϱ) (hp : S.IsHead j p) (hq :
   S.IsHead j q) (hS : j ≠ 0 → ∀ c ∈ S.ofSize (10 * 𝔰.n), F.g⁻¹ * c ∈ Γ.ofSize 1) : (∃ u ∈ T.besselU,
-  ∃ v ∈ T.besselU, u * x ∈ F.boxSet ∧ v * (x * y) ∈ F.boxSet ∧ Γ.HasMatSize 2 (F.g⁻¹.1 • ((v *
-  (x * y)).1.1 - (u * x).1.1))) → F.IsNear j ((weylElem j p)⁻¹ * x) → F.IsNear j ((weylElem j q)⁻¹ *
-  (x * y)) → (∀ a, j ≤ a.1 → ∃ c : Aˣ, ↑c ∈ F.floorValues a x y ∧ ↑c⁻¹ ∈ Γ.ofSize 1) → Γ.HasMatSize
-  (99 * 𝔰.n) (F.g⁻¹.1 • (y.1.1 - 1)) := fun ⟨u, hu, v, hv, k, n, d⟩ l o hc ↦ .mono
+  ∃ v ∈ T.besselU, u * x ∈ F.boxSet ∧ v * (x * y) ∈ F.boxSet ∧ Γ.HasMatSize 2 (F.g⁻¹.val • ((v *
+  (x * y)).val.val - (u * x).val.val))) → F.IsNear j ((weylElem j p)⁻¹ * x) →
+  F.IsNear j ((weylElem j q)⁻¹ *
+  (x * y)) → (∀ a, j ≤ a.val → ∃ c : Aˣ, ↑c ∈ F.floorValues a x y ∧ ↑c⁻¹ ∈ Γ.ofSize 1) →
+  Γ.HasMatSize
+  (99 * 𝔰.n) (F.g⁻¹.val • (y.val.val - 1)) := fun ⟨u, hu, v, hv, k, n, d⟩ l o hc ↦ .mono
   (by simpa using (Γ.hasMatSize_box k).inv.mul (d.mono.sub (.mul (hasMatSize_one_sub_inv (c := 6)
   ((unipotentBelow_eq_besselU .refl).ge (mul_mem hv (inv_mem hu))) ⟨F.star_g, Γ.data_mem_ofSize.1⟩
   fun a _ ↦ if e : a < j then have z := (hS e.ne_bot _ <| (head_entries_mem_ofSize S.hasMatSize_box
     hj l ⟨mem_unitriGroup_of_mem_besselU hu, k⟩ hp e).2.2 ·)
-  ⟨u.1.1 *ᵥ Pi.single (eStar a) 1, by grind [unitriGroup_mulVec_dual (mem_unitriGroup_of_mem_besselU
+  ⟨u.val.val *ᵥ Pi.single (eStar a) 1, by
+  grind [unitriGroup_mulVec_dual (mem_unitriGroup_of_mem_besselU
     hu)], (mem_ofSize_mono <| by simpa using Γ.mul_mem_ofSize Γ.data_mem_ofSize.1 <| z ·),
     fun i ↦ by simpa [↓mulVec_mulVec] using mem_ofSize_mono (sub_mem_ofSize (z i) (hS e.ne_bot _
     ((head_entries_mem_ofSize S.hasMatSize_box hj o ⟨mem_unitriGroup_of_mem_besselU hv, n⟩ hq e).2.2
-    i)))⟩ else (hc a (by lia)).elim fun c ⟨⟨w, ⟨⟨m, r⟩, z⟩, e⟩, h⟩ ↦ ⟨c⁻¹.1 • u *ᵥ w, by simp; grind
+    i)))⟩ else (hc a (by lia)).elim fun c ⟨⟨w, ⟨⟨m, r⟩, z⟩, e⟩, h⟩ ↦ ⟨c⁻¹.val • u *ᵥ w, by
+    simp; grind
   [c.inv_mul, unitriGroup_mulVec_dual (mem_unitriGroup_of_mem_besselU hu)], (mem_ofSize_mono <| by
   simpa using Γ.mul_mem_ofSize h <| (Γ.hasMatSize_box k).mulVec (Γ.hasVecSize_ball m) ·),
   fun i ↦ by simpa using (Γ.mul_mem_ofSize h (sub_mem_ofSize (mem_ofSize_mono ((Γ.hasMatSize_box

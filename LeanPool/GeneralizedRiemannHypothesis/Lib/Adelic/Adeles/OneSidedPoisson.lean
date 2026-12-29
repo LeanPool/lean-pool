@@ -35,7 +35,8 @@ lemma IsDualFamily.sum_le_of_fourier {E} [Field E] [NumberField E] [IsTotallyCom
     lowerSemicontinuousAt_sum (a := T) (add_zero ·.1 ▸ hT _ · |>.comp (by fun_prop)) m (by simpa),
     mk_zero (ratAdeles E)⟩)
   refine have p : IsContPeriodic (ratAdeles E) (f ·) := ⟨by fun_prop, ?_⟩
-    have J := f.2.integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ := addHaarMeasure ⊤) (x := 0)
+    have J := f.continuous_toFun.integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ :=
+        addHaarMeasure ⊤) (x := 0)
       fc hf ?_
     have := (average_quotMeasure_eq_quotMean _ volume p).symm
     have c Y := by
@@ -43,7 +44,8 @@ lemma IsDualFamily.sum_le_of_fourier {E} [Field E] [NumberField E] [IsTotallyCom
       gcongr
       simp only [quotMean, mk_add, Quotient.out_eq, ← integral_const_mul, ← mul_assoc,
         ContinuousMap.toFun_eq_coe, mul_neg]
-      rw [integral_integral_swap ((hF.comp_snd _).ofReal.bdd_mul (c := 1) ((isDualFamily_ratAdeles.1
+      rw [integral_integral_swap ((hF.comp_snd _).ofReal.bdd_mul (c :=
+          1) ((isDualFamily_ratAdeles.periodic
         x).integrable_out.1.comp_fst.mul (by fun_prop)) ?_)]
       simp only [↓integral_mul_const, by
         simpa [quotMean, ← eq_inv_mul_iff_mul_eq₀] using mul_quotMean_translate p x,

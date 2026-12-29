@@ -33,7 +33,7 @@ noncomputable def skewColumnEquiv :
   classical
   let splitColumn : Matrix n n ℝ →ₗ[ℝ]
       (ℝ × (Subtype (· ≠ k₀) → ℂ)) × Matrix (Subtype (· ≠ k₀)) (Subtype (· ≠ k₀)) ℝ :=
-    ⟨⟨fun y ↦ ((y k₀ k₀, (fun i : Subtype (· ≠ k₀) ↦ skewOfReal y i.1 k₀)),
+    ⟨⟨fun y ↦ ((y k₀ k₀, (fun i : Subtype (· ≠ k₀) ↦ skewOfReal y i.val k₀)),
       y.toBlock (· ≠ k₀) (· ≠ k₀)), by aesop⟩, by aesop⟩
   letI : (volume : Measure (ℝ × (Subtype (· ≠ k₀) → ℂ))).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure _ _
@@ -74,14 +74,14 @@ noncomputable def skewColumnEquiv :
   k₀).symm y = ((y k₀ k₀, (skewOfReal y ·.1 k₀)), y.toBlock _ _) := by simp [skewColumnEquiv]; grind
 
 @[simp] lemma skewOfReal_skewColumnEquiv : ∀ p, letI S := skewOfReal (skewColumnEquiv k₀ p)
-  S k₀ k₀ = p.1.1 * I ∧ ∀ i, S i.1 k₀ = p.1.2 i ∧ S k₀ i = -star (p.1.2 i) ∧ ∀ j, S i j.1 =
+  S k₀ k₀ = p.1.1 * I ∧ ∀ i, S i.val k₀ = p.1.2 i ∧ S k₀ i = -star (p.1.2 i) ∧ ∀ j, S i j.val =
     skewOfReal p.2 i j := by simp [↓reindex_equiv
   (skewColumnEquiv _).symm, -skewColumnEquiv_spec]; simp [skewOfReal]; grind
 
 /-- For J = 1, the map sending θ to the k₀-th column of the Cayley chart at the point
 `skewColumnEquiv` k₀ (θ, 0), whose coordinate submatrix off k₀ vanishes, is injective. -/
 lemma cayleyChart_col_injective :
-  (fun θ ↦ (cayleyChart 1 (skewColumnEquiv k₀ (θ, 0))).1.1.col k₀).Injective := by
+  (fun θ ↦ (cayleyChart 1 (skewColumnEquiv k₀ (θ, 0))).val.val.col k₀).Injective := by
   classical
   let S (θ : ℝ × (Subtype (· ≠ k₀) → ℂ)) := skewOfReal (skewColumnEquiv k₀ (θ, 0))
   let D (θ : ℝ × (Subtype (· ≠ k₀) → ℂ)) := cayleyDenom 1 (skewColumnEquiv k₀ (θ, 0))
@@ -141,14 +141,16 @@ lemma cayleyChart_col_injective :
 /-- For the family θ ↦ Cayley chart of U(n) at `skewColumnEquiv` k₀ (θ,0), the form g⁻¹dg read in
 the column coordinates has absolute determinant the Cayley weight `cayleyDensity` (J = 1) at that
 point. -/
-lemma abs_det_logDerivU_col_eq_cayleyDensity θ : |(fst .. ∘ₗ (skewColumnEquiv _).symm.1.1 ∘ₗ
+lemma abs_det_logDerivU_col_eq_cayleyDensity θ :
+    |(fst .. ∘ₗ (skewColumnEquiv _).symm.toLinearEquiv.toLinearMap ∘ₗ
   skewCoords ∘ₗ logDerivU (cayleyChart 1) (skewColumnEquiv k₀ (θ, 0)) ∘ₗ
-  (skewColumnEquiv k₀).1.1 ∘ₗ inl ..).det| = cayleyDensity 1 (skewColumnEquiv _ (θ, 0)) := by
-  have h := abs_det_skew_congruence (skewColumnEquiv k₀).1.symm ?D
-    (coprod ?L ((skewColumnEquiv _).1.1 ∘ₗ inr ..))
+  (skewColumnEquiv k₀).toLinearEquiv.toLinearMap ∘ₗ inl ..).det| =
+  cayleyDensity 1 (skewColumnEquiv _ (θ, 0)) := by
+  have h := abs_det_skew_congruence (skewColumnEquiv k₀).toLinearEquiv.symm ?D
+    (coprod ?L ((skewColumnEquiv _).toLinearEquiv.toLinearMap ∘ₗ inr ..))
   · rw [← LinearMap.det_conj _ (.prodComm ..), det_eq_mul_of_block_triangular id _ (id.ext _),
       det_eq_mul_of_block_triangular
-        (fst .. ∘ₗ (skewColumnEquiv _).symm.1.1 ∘ₗ ?L) _ (id.ext _)] at h
+        (fst .. ∘ₗ (skewColumnEquiv _).symm.toLinearEquiv.toLinearMap ∘ₗ ?L) _ (id.ext _)] at h
     all_goals first
       | simpa [cayleyDensity, pow_mul] using eq_inv_of_mul_eq_one_right (h.symm.trans (by simp))
       | repeat simp [conjTranspose_nonsing_inv, Prod.mk_zero_zero, logDerivU_cayleyChart,

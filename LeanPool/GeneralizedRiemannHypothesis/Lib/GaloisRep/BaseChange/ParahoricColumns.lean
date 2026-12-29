@@ -50,10 +50,11 @@ lemma exists_coboundary_proIwahori (hσ : σ ^ p = 1) {c} (vc : v c ≤ 1) (hc :
   (σ ^ i) c = 1) {s : GL (Fin N) F} (hs : s ∈ proIwahori) (e : twistedNorm (.map σ) p s = 1) :
   ∃ t ∈ proIwahori, s * t.map σ = t :=
   have := (mem_proIwahori.1 <| twistedNorm_mem (.map σ) · (by simp [*]) hs)
-  (exists_proIwahori_coe_eq (∑ l ∈ range p, (σ ^ l) c • (twistedNorm (.map σ) l s).1)
+  (exists_proIwahori_coe_eq (∑ l ∈ range p, (σ ^ l) c • (twistedNorm (.map σ) l s).val)
     (by simp_all [v.map_sum_le, mul_le_one]) (by simp_all (maxDischargeDepth := 3) [← hc,
     ← sum_sub_distrib, ← mul_sub_one, v.map_sum_lt, mul_lt_of_le_one_of_lt])).imp fun _ ⟨k, h⟩ ↦
-    ⟨k, Units.ext (h ▸ fixed_sum (.comp (.mulLeft s.1) σ.mapMatrix.toAddMonoidHom) _ (by aesop) :)⟩
+    ⟨k, Units.ext (h ▸ fixed_sum (.comp (.mulLeft s.val) σ.mapMatrix.toAddMonoidHom) _ (by
+        aesop) :)⟩
 
 /-- If the norm Nm is onto on principal units, t strictly dominant, I, I' pro-unipotent Iwahori:
 either no point of I'Nm(t)I' and no norm from ItI has characteristic polynomial P, or some z
@@ -61,12 +62,12 @@ with P ∣ Nm z − X matches the two double cosets by γ ↦ z(γ), uniquely mo
 lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
     (hσ : σ ^ p = 1) (hp : 0 < p) (cont : Continuous σ) {ι :
   F' →+* F} (fix : ∀ x, σ x = x → x ∈ ι.range) (he : (v.comap ι).IsEquiv v) (hn : ∀ x,
-  v (ι x - 1) < 1 → ∃ y : Fˣ, v (y.1 - 1) < 1 ∧ ∏ i ∈ range p, (σ ^ i) y = ι x)
+  v (ι x - 1) < 1 → ∃ y : Fˣ, v (y.val - 1) < 1 ∧ ∏ i ∈ range p, (σ ^ i) y = ι x)
     {t s : Fin N → _} (ht :
   StrictMono (v <| t · |>.1)) (ht' : StrictMono (v <| s · |>.1)) (hs : (diagGL s).map ι =
   twistedNorm (.map σ) p (diagGL t)) P (H : P ∈ (·.1.charpoly) '' (.map ι '' iwahoriDoubleCoset s ∪
   twistedNorm (.map σ) p '' iwahoriDoubleCoset t)) : ∃ z, P ∣ twistedNorm (.map σ) p z - X ∧
-  ∀ γ a : GL (Fin N) F, γ.1.charpoly = P → a = aeval γ.1 z → (∀ x, x.map ι = γ →
+  ∀ γ a : GL (Fin N) F, γ.val.charpoly = P → a = aeval γ.val z → (∀ x, x.map ι = γ →
   twistedNorm (.map σ) p a = γ → (x ∈ iwahoriDoubleCoset s ↔ a ∈ iwahoriDoubleCoset t)) ∧
   ∀ δ ∈ iwahoriDoubleCoset t, twistedNorm (.map σ) p δ = γ → a⁻¹ * δ ∈ proIwahori := by
   have fp k : (GeneralLinearGroup.map (n := Fin N) σ)^[p] k =
@@ -81,7 +82,7 @@ lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
     choose k u d h H using exists_twisted_conj_diag ht' 1 (by simp) continuous_id surjective_id g
     rw [← map_mem_proIwahori_iff_of_isEquiv he] at *; choose y o e using (hn _ <| h.2.2 ·)
     exact ⟨_, u, y, by simpa [Units.ext_iff, ρ, *, -H] using congr(GeneralLinearGroup.map ι $H)⟩
-  obtain ⟨d₀, h₀, ⟨⟩⟩ : ∃ d, diagGL d ∈ proIwahori ∧ (ν d).1.charpoly = P := by
+  obtain ⟨d₀, h₀, ⟨⟩⟩ : ∃ d, diagGL d ∈ proIwahori ∧ (ν d).val.charpoly = P := by
     simp at H; grind [twistedNorm_conj, charpoly_units_conj', Units.val_mul, coe_units_inv]
   have inj {d} (h : diagGL d ∈ proIwahori) i l (e : ρ d i = ρ d₀ l) := ht.injective
     (by simpa [ρ, *, hp.ne', (by simpa using And.intro (v_diag_eq_one_of_mem_proIwahori h)
@@ -97,7 +98,7 @@ lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
     a := by
     simpa [↓mul_inv_eq_iff_eq_mul, Units.ext_iff, ↓aeval_algHom_apply, aeval_pi_apply, *, fun i ↦
       Exists.elim (by simpa [prod_eq_zero_iff, -mul_assoc, cν, hγ] using
-      congr(($h).1.charpoly.IsRoot (ρ d i))) fun l e ↦ (inj o i l e).symm ▸ e] using
+      congr(($h).val.charpoly.IsRoot (ρ d i))) fun l e ↦ (inj o i l e).symm ▸ e] using
       aeval_semiconj (x := diagonalAlgHom F (ρ d)) (by simp [← cν, ← h]) z
   use fun x r _ ↦ ⟨(mem_doubleCoset.2 <| hT · |>.imp fun k ⟨u, _⟩ ↦ ⟨u, _, mul_mem h₀
     (inv_mem u), by grind⟩), ?_⟩, ?_ <;> intros <;> choose k u d o h using A _ ‹_› <;>
@@ -147,7 +148,7 @@ diagonal, has φ((m i)z) = a_i + (1−1/q)∑_{j>i} a_j for i ≥ m. -/
 lemma exists_line_orbit_sums {ρ : Rep ℂ (GL _ F)} [IsSmoothRep ρ.ρ] {x} {φ : ρ →ₗ[ℂ] ℂ}
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     (hφ : ∀ k ∈ blockParahoric (min N), ∀ z, φ (ρ k z) = φ z) : let q : ℂ := Nat.card 𝓀[F]
-  let a j := q ^ N * ((1 - q⁻¹) / q ^ j.rev.1) * φ (ρ (permGL (.swap m j)) x)
+  let a j := q ^ N * ((1 - q⁻¹) / q ^ j.rev.val) * φ (ρ (permGL (.swap m j)) x)
   ∃ y, ∃ z ∈ levelSpace ρ.ρ (blockParahoric (Function.update (min m) m N)),
     φ (compactMean ρ.ρ (blockParahoric (min m)) y) =
     ∑ j ≥ m, a j ∧ ∀ i ≥ m, φ (ρ (permGL (.swap m i)) z) = (1 - q⁻¹) * ∑ j > i, a j + a i := by
@@ -156,7 +157,8 @@ lemma exists_line_orbit_sums {ρ : Rep ℂ (GL _ F)} [IsSmoothRep ρ.ρ] {x} {φ
   have M k p : κ k *ᵥ π p = π (k * p) := by simp [π]; rfl
   let X := π.extend (ρ · x) 0
   have S p : X (π p) = _ := FactorsThrough.extend_apply (fun u t e ↦ by simpa using (hx _ (t⁻¹ *
-    u).2 fun a _ ↦ by simpa [↓M, π, κ, *, ← ZeroMemClass.zero_def] using congr((κ t⁻¹ *ᵥ $e) a))) ..
+    u).property fun a _ ↦ by
+    simpa [↓M, π, κ, *, ← ZeroMemClass.zero_def] using congr((κ t⁻¹ *ᵥ $e) a))) ..
   let Y (I : Finset _) := ∑ c with ∀ s ∈ I, c s ≠ 0, X c
   have C I : φ (Y I) = _ := .trans (by
     simp only [ne_eq, map_sum, gt_iff_lt, Function.comp_apply, Y]

@@ -39,18 +39,19 @@ lemma PadicTest.bijective_generic_points {Y : Over (Spec R)} [IsProper Y.hom] (c
   w⟩)) := have := QuasiCompact.compactSpace_of_compactSpace Y.hom
   ⟨fun x y h ↦ down_injective
     (OverMorphism.ext (up.inj ((isProperOver_pointsToBase Y.hom).ext_of_jointly_injective
-    _ (c.eq_zero_of_algebraMap_genericRing · <| · ()) fun _ ↦ congr(⟨$h.1.1⟩)))), fun z ↦ by
+    _ (c.eq_zero_of_algebraMap_genericRing · <| · ()) fun _ ↦ congr(⟨$(h).down.left⟩)))), fun z ↦ by
     have H i := (CommSq.mk ((ofHom_comp ..).symm.trans (congr(ofHom $(IsLocalization.Away.lift_comp
       (S := c.GenericRing) (g :=
       (algebraMap _ (FractionRing (c.Cell i))).comp (Pi.evalRingHom _ i)) (p : c.ProdRing)
       (by simp [-map_natCast, IsCell.p_ne_zero]))).symm.trans (ofHom_comp ..)))).op.map Scheme.Spec
     have l i := ((UniversallyClosed.eq_valuativeCriterion.le _ _ _ inferInstance).1 ⟨_, _, _, _,
-      (H i).horiz_comp ⟨z.1.w.trans w.symm⟩⟩).1.some
+      (H i).horiz_comp ⟨z.down.w.trans w.symm⟩⟩).exists_lift.some
     refine (pointsPi_surjective (of <| c.Cell ·) _ (l · |>.l)).elim fun x e ↦ ⟨⟨homMk x
-      (pointsPi_injective _ _ (funext fun i ↦ by simpa [pointsPi, ← congrFun e] using (l i).3))⟩,
+      (pointsPi_injective _ _ (funext fun i ↦ by
+      simpa [pointsPi, ← congrFun e] using (l i).fac_right))⟩,
       down_injective (OverMorphism.ext
       (up.inj ((isProperOver_pointsToBase Y.hom).ext_of_jointly_injective _ (fun t h ↦
-      ?_) fun i ↦ down_injective (((H i).w_assoc x).trans (congrFun e i ▸ (l i).2 :)))))⟩
+      ?_) fun i ↦ down_injective (((H i).w_assoc x).trans (congrFun e i ▸ (l i).fac_left :)))))⟩
     obtain ⟨r, u, rfl⟩ := exists_associated_localization t
     simp_all [← funext_iff, ← Pi.zero_def, (u.isUnit.map _).ne_zero]⟩
 
@@ -72,9 +73,10 @@ private lemma isGood_freeAb_offClosedFibre {C : Type 1} [Category.{0, 1} C] {ℓ
   have empty : D.IsGood (freeAb (offClosedFibre X).toFunctor) :=
     (D.isGood_iff_of_isCohomEquiv (freeAb.map (Subfunctor.ι ⊥)) fun chart z ↦
       (z (U := .whisker (Y := (offClosedFibre X).toFunctor) ⊥ _) fun c y _ m ↦ by
-        have top : Ideal.map (algebraMap Ω (chart.obj c).1) (IsLocalRing.maximalIdeal Ω) = ⊤ := y.2
+        have top : Ideal.map (algebraMap Ω (chart.obj c).obj) (IsLocalRing.maximalIdeal Ω) = ⊤ :=
+            y.property
         rw [maximal, Ideal.map_bot] at top
-        exact (m.1.1 (eq_top_mono bot_le top)).elim).isCohomEquiv).1
+        exact (m.out.1 (eq_top_mono bot_le top)).elim).isCohomEquiv).1
       (D.isClosedClass_isGood.1 _ (freeAb.hom_ext nofun))
   exact D.isClosedClass_isGood.2 _ (relFreeAb.shortExact _).2 empty
 
@@ -127,7 +129,7 @@ private lemma primitive_target_flatBaseChange (Y : Over (Spec R))
     [IsProper Y.hom] :
     FP (freeAb (ObjectProperty.ι (fun A : CommAlg Ω ↦ IsTest A) ⋙ algPointsOf Ω R Y)) :=
   (isAffinelyCovered_algPoints (ι := ObjectProperty.ι (fun A : CommAlg Ω ↦ IsTest A))
-    (fun c ↦ c.2.2) Y).hasFlatBaseChange
+    (fun c ↦ c.property.isComparableRing) Y).hasFlatBaseChange
 
 omit [ThePrime p] [Algebra Ω ℂ_[p]] in
 private lemma primitive_source_flatBaseChange (Y : Over (Spec R))
@@ -165,7 +167,7 @@ lemma finite_and_primitive_comparison [IsAlgClosed Ω] (ac : IsAcyclicOnPerfect 
   ∀ [Algebra R OC] he, CoeffCompBij primitiveMap (freeAbMap (Y :=
     X) (toGenericPoints Ω he Y ≫ whiskerLeft _ (whiskerLeft _ (algToBaseChange Ω Y))))
     (tensorCoeff M) := by
-  have := InvertsPrime.mk (NeZero.nat_of_neZero (algebraMap Ω ℂ_[p])).1.isUnit
+  have := InvertsPrime.mk (NeZero.nat_of_neZero (algebraMap Ω ℂ_[p])).out.isUnit
   let := Module.restrictScalars (ZMod p) OFlat M
   let γ := isoWhiskerRight (NatIso.ofComponents (fun _ ↦ ((cancelBaseChange ..).symm ≪≫ₗ
     TensorProduct.comm ..).toModuleIso) fun _ ↦ ModuleCat.hom_ext tmul_ext :
@@ -174,12 +176,12 @@ lemma finite_and_primitive_comparison [IsAlgClosed Ω] (ac : IsAcyclicOnPerfect 
   let b := Module.Free.chooseBasis (ZMod p) M
   let c : Comparison (TestOver.toTest Ω ⋙ oFlatLocConst ⋙ moduleCoeff (tensorCoeff M)) _ :=
     ⟨genericTestOver .., whiskerRight primitiveMap (moduleCoeff _)⟩
-  let θ i := mk₀ (whiskerLeft _ (tensorWith.mk _ (b i) _ ≫ γ.1) ≫ c.2)
+  let θ i := mk₀ (whiskerLeft _ (tensorWith.mk _ (b i) _ ≫ γ.hom) ≫ c.coeffHom)
   let D :=
     ComparedTheory.mk _ _ θ (hasLineFormula_tiltTheory _ ac) (hasLineFormula_locallyConstant Ω)
            -- M ⊗ L is a sum of copies of L
   have i {Y Y'} (h : FP (freeAb Y)) (u : Y' ≅ _ ⋙ Y) : IsLerayHirschBasis D.b (freeAb Y) ↔
-    c.IsBijective (freeAbMap u.1) := by
+    c.IsBijective (freeAbMap u.hom) := by
     let E := ((equivFinsuppOfBasisLeft b).symm ≪≫ₗ directSumRight ..).toAddEquiv.trans
       (congrAddEquiv (.trans (.ofBijective _ (h ..)) <| .ofBijective _ <|
       H.push_bijective_of_isIso γ.isIso_hom ·))
@@ -202,7 +204,7 @@ lemma finite_and_primitive_comparison [IsAlgClosed Ω] (ac : IsAcyclicOnPerfect 
     erw [DirectSum.map_of, ← of_comp_homClass, ← of_comp_homClass, DirectSum.lof_eq_of]
     rfl
   have k := D.mem_of_isClosedClass_of_isCharting D.isClosedClass_isGood
-    (isGood_freeAb_offClosedFibre Ω D) ‹IsCharted ..›.1
+    (isGood_freeAb_offClosedFibre Ω D) ‹IsCharted ..›.exists_isCharting
     ⟨(i (hasFlatBaseChange_reprFunctor _) (tilt_representable_iso Ω)).2
       (.transfer (ac _) (bijective_of_isIso ((moduleCoeff _).map (primitive_base_iso Ω).hom))
     (by intros; erw [← (moduleCoeff

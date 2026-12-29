@@ -62,18 +62,19 @@ def posProj := diagonal fun i ↦ ite (ε i = 1) (1 : ℂ) 0
 
 /-- For signs ε and x in ℂ^ι, the vector whose i-th coordinate is the conjugate of xᵢ if εᵢ = 1
 and xᵢ otherwise. -/
-def holCoord := (1 + (posProj ε).mulVecBilin ℝ ℝ * ((starL' ℝ).1.1 - 1)).toContinuousLinearMap
+def holCoord := (1 + (posProj ε).mulVecBilin ℝ ℝ *
+    ((starL' ℝ).toLinearEquiv.toLinearMap - 1)).toContinuousLinearMap
 
 lemma holCoord_eq : holCoord ε x = fun i ↦
   ite (ε i = 1) (star x i) (x i) := by aesop (add simp [holCoord, posProj])
 
 /-- For signs ε and index a, the linear operator on complex polynomials: multiplication by X_a
 if ε_a = 1, otherwise −∂/∂X_a. -/
-def raiseOp := ite (ε a = 1) (.mulLeft ℂ (X a)) (-(pderiv a).1)
+def raiseOp := ite (ε a = 1) (.mulLeft ℂ (X a)) (-(pderiv a).toLinearMap)
 
 /-- For signs ε and index a, the linear operator on complex polynomials: ∂/∂X_a if ε_a = 1,
 otherwise multiplication by X_a. -/
-def lowerOp := ite (ε a = 1) (pderiv a).1 (.mulLeft ℂ (X a))
+def lowerOp := ite (ε a = 1) (pderiv a).toLinearMap (.mulLeft ℂ (X a))
 
 /-- For indices a, b, the composite A_a∘B_b on polynomials, with A_a = X_a or −∂_a and B_b = ∂_b
 or X_b according as the sign is positive or negative. -/
@@ -112,7 +113,7 @@ lemma lintegral_inv_add_rpow {s c} (hc : 0 < c) (ha : a < s) (h0 : ∀ x, 0 ≤ 
     lintegral_lintegral_swap (by fun_prop), setLIntegral_congr_fun measurableSet_Ioi
     fun t (p : 0 < t) ↦ (j ?_ ?_ (.of_forall ?_)).symm, k]
   any_goals finiteness
-  simp_all [← neg_mul, h.1, mul_comm _ t, mul_add, Real.exp_add, rpow_sub,
+  simp_all [← neg_mul, h.integral_exp_eq, mul_comm _ t, mul_add, Real.exp_add, rpow_sub,
     div_rpow, le_of_lt, pi_pos, field]
 
 instance : @HasGaussianIntegral ℝ _ (1 / 2) (· ^ 2) := ⟨by simp [↓integral_gaussian, sqrt_eq_rpow]⟩
@@ -121,11 +122,13 @@ instance : @HasGaussianIntegral ℂ _ 1 (‖·‖ ^ 2) := ⟨(by simp [↓integr
 
 instance [k : HasGaussianIntegral b q'] : HasGaussianIntegral (a + b) fun x : V × W ↦
   q x.1 + q' x.2 := ⟨(by simp [·,
-  rpow_add, pi_pos, ← h.1, ← k.1, ← integral_prod_mul, Real.exp_add, mul_add, volume])⟩
+  rpow_add, pi_pos, ← h.integral_exp_eq, ← k.integral_exp_eq, ← integral_prod_mul, Real.exp_add,
+                           mul_add, volume])⟩
 
 instance HasGaussianIntegral.pi : HasGaussianIntegral (a * card ι) fun x : ι → V ↦ ∑ i, q (x i) :=
   ⟨(by simp (disch :=
-  bound) [rpow_mul, ← h.1 ·, ← integral_fintype_prod_volume_eq_pow, ← Real.exp_sum, mul_sum])⟩
+  bound) [rpow_mul, ← h.integral_exp_eq ·, ← integral_fintype_prod_volume_eq_pow, ← Real.exp_sum,
+         mul_sum])⟩
 
 /-- For a natural number l, real x ≥ 0 and real v: x^l ≤ l!·exp(lv + x·e^{−v}). -/
 lemma pow_le_exp_log_factorial_add (l : ℕ) (x : NNReal) v : x ^ l ≤ Real.exp (.log l.factorial + l *
@@ -196,7 +199,7 @@ lemma principalMinor_mul (h : ∀ i j k, p i → ¬p j → p k → x i j = 0 ∨
   rw [Matrix.add_apply, add_eq_left, Matrix.mul_apply]
   apply Finset.sum_eq_zero
   intro j _
-  rcases h i j k i.2 j.2 k.2 with zero | zero <;> simp [toBlock, zero]
+  rcases h i j k i.property j.property k.property with zero | zero <;> simp [toBlock, zero]
 
 lemma principalMinor_submatrix (e : m ≃ n) : principalMinor (x.submatrix e e) (p <| e ·) =
   principalMinor x p := .symm (det_submatrix_equiv_self e.subtypeEquivOfSubtype _).symm
@@ -209,8 +212,9 @@ lemma U.principalMinor_coe_inv : principalMinor ↑g⁻¹ p = conj
 
 /-- For g in U(diag ε), the principal minor on the complement of p is det g times the conjugate
 of the principal minor on p. -/
-lemma U.principalMinor_compl : principalMinor g (¬p ·) = g.1.1.det * conj (principalMinor g p) := by
-  simp [↓← principalMinor_coe_inv, jacobi_complementary_minor, g.1.det_ne_zero, field]
+lemma U.principalMinor_compl : principalMinor g (¬p ·) = g.val.val.det *
+    conj (principalMinor g p) := by
+  simp [↓← principalMinor_coe_inv, jacobi_complementary_minor, g.val.det_ne_zero, field]
 
 lemma norm_det_le_norm_pow : ‖x.det‖ ≤ ‖x‖ ^ Fintype.card
   n := by simpa using @norm_principalMinor_le_pow _ _ x ⊤
