@@ -719,7 +719,7 @@ theorem IsMPPLocallyFinite.ofReal_sub_le_klDiv_trim (hloc : IsMPPLocallyFinite �
   set L := poissonPredGirsanovDensityAt ν y t with hLdef
   set ε := ∫⁻ ω, L ω ^ (1 / 2 : ℝ) ∂P with hε
   obtain ⟨L', hLL', hmart⟩ := hloc.exists_martingale_poissonPredGirsanovDensityAt z₀ hy hexpl
-  have hf : Measurable[𝒢 t] fun ω => (L' t ω).toReal := (hmart.1 t).measurable
+  have hf : Measurable[𝒢 t] fun ω => (L' t ω).toReal := (hmart.stronglyAdapted t).measurable
   set B := {ω | (L' t ω).toReal ≤ 1} with hBdef
   have hB : MeasurableSet[𝒢 t] B := measurableSet_le hf measurable_const
   have hLm := hloc.measurable_poissonPredGirsanovDensityAt z₀ hy (ENNReal.coe_lt_top (r := t))
