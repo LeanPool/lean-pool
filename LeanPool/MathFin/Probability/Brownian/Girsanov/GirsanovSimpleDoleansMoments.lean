@@ -137,7 +137,7 @@ lemma measurable_simpleDoleans {s : ℕ → ℝ≥0} (hs : Monotone s) {c : ℕ 
     (hc_bdd : ∀ i ω, |c i ω| ≤ K) (N : ℕ) (T : ℝ≥0) :
     Measurable (fun ω ↦ simpleDoleansExp (X := X) s (fun i ω ↦ -(c i ω)) N T ω) :=
   (((simpleDoleansExp_isMartingale (X := X) (P := P) s hs (fun i ω ↦ -(c i ω))
-    (fun i ↦ (hc i).neg) (fun i ω ↦ by rw [abs_neg]; exact hc_bdd i ω) N).1 T).mono
+    (fun i ↦ (hc i).neg) (fun i ω ↦ by rw [abs_neg]; exact hc_bdd i ω) N).stronglyAdapted T).mono
       (𝓕.le T)).measurable
 
 include hX in

@@ -429,9 +429,9 @@ rectangle (when `T > 0`) and supports `trim_T` fully; for `T = 0`, `trim_T` is
 the zero measure and the total integral is trivially zero. -/
 
 /-- `trimMeasure` is a finite measure (product of `timeMeasureHorizon` — bounded
-by `T` — and the probability measure `μ`, then trimmed). -/
-instance (T : ℝ≥0) (hBmeas : ∀ t, Measurable (B t)) :
-    IsFiniteMeasure (trimMeasure (μ := μ) T hBmeas) := by
+by `T` — and the probability measure `ν`, then trimmed). -/
+instance {ν : Measure Ω} [IsProbabilityMeasure ν] (T : ℝ≥0) (hBmeas : ∀ t, Measurable (B t)) :
+    IsFiniteMeasure (trimMeasure (μ := ν) T hBmeas) := by
   unfold trimMeasure
   infer_instance
 
@@ -694,7 +694,7 @@ theorem simpleAssemblyHorizon_denseRange (T : ℝ≥0) (hBmeas : ∀ t, Measurab
   let : MeasurableSpace (ℝ≥0 × Ω) := 𝓕.predictable
   refine (Lp.eq_zero_iff_ae_eq_zero (f := g)).mpr ?_
   exact Lp.ae_eq_zero_of_forall_setIntegral_eq_zero g
-    (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
+    (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
     (fun _ _ _ ↦ ((Lp.memLp g).integrable one_le_two).integrableOn)
     (fun s hs _ ↦ setIntegral_eq_zero_of_orthogonal_pred T hBmeas
       ((Lp.memLp g).integrable one_le_two) h_orth s hs)
