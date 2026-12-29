@@ -208,7 +208,7 @@ instance instCompleteSpaceIsonormalCenteredDerivRange {W : H →ₗ[ℝ] (Ω →
 
 private noncomputable def isonormalInvDerivFun {W : H →ₗ[ℝ] (Ω → ℝ)} {P : Measure Ω}
     (hW : IsIsonormalProcess W P) (u : isonormalCenteredDerivRange hW) : Lp ℝ 2 P :=
-  ((mem_isonormalCenteredDerivRange_iff hW).mp u.2).choose
+  ((mem_isonormalCenteredDerivRange_iff hW).mp u.property).choose
 
 omit [CompleteSpace H] in
 private lemma isonormalInvDerivFun_spec {W : H →ₗ[ℝ] (Ω → ℝ)} {P : Measure Ω}
@@ -216,7 +216,7 @@ private lemma isonormalInvDerivFun_spec {W : H →ₗ[ℝ] (Ω → ℝ)} {P : Me
     InIsonormalSobolev W P (isonormalInvDerivFun hW u) ∧
       (∫ ω, isonormalInvDerivFun hW u ω ∂P = 0) ∧
       isonormalDeriv W P (isonormalInvDerivFun hW u) = (u : Lp H 2 P) :=
-  ((mem_isonormalCenteredDerivRange_iff hW).mp u.2).choose_spec
+  ((mem_isonormalCenteredDerivRange_iff hW).mp u.property).choose_spec
 
 /-- Bounded inverse Malliavin gradient `D₀⁻¹ : isonormalCenteredDerivRange hW →L[ℝ] Lp ℝ 2 P` of
 operator norm at most `1` guaranteed by the Gaussian Poincaré inequality. -/
@@ -390,7 +390,7 @@ theorem isonormalNegDerivPseudoInvOU_of_mem_isonormalWienerChaos
   let u_rhs : isonormalCenteredDerivRange hW := ⟨(q : ℝ)⁻¹ • isonormalDeriv W P F, hmem_rhs⟩
   suffices hu : u_lhs = u_rhs from congrArg Subtype.val hu
   refine ext_inner_left ℝ fun v ↦ ?_
-  obtain ⟨G, hG, hmG, hDG⟩ := v.2
+  obtain ⟨G, hG, hmG, hDG⟩ := v.property
   have h1 : inner ℝ v u_lhs = inner ℝ (v : Lp H 2 P) (isonormalNegDerivPseudoInvOU hW F) := rfl
   have h2 : inner ℝ v u_rhs = inner ℝ (v : Lp H 2 P) ((q : ℝ)⁻¹ • isonormalDeriv W P F) := rfl
   rw [h1, L2.inner_def, ← hDG, inner_isonormalDeriv_isonormalNegDerivPseudoInvOU hW hG hmF,

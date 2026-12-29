@@ -845,7 +845,7 @@ theorem span_isonormalWienerChaos_fourthMoment_steinWeight_variance_le
   rw [Submodule.mem_span_set] at hG
   obtain ⟨c, hc_supp, hc_sum⟩ := hG
   let s : Finset (Lp ℝ 2 P) := c.support
-  choose h hh_norm hk_ae using fun k : s ↦ hc_supp k.2
+  choose h hh_norm hk_ae using fun k : s ↦ hc_supp k.property
   -- 2. Orthonormal basis `e : Fin m → H` spanning `{h k | k : s}`
   let K : Submodule ℝ H := Submodule.span ℝ (Set.range h)
   have hK_fin : FiniteDimensional ℝ K := FiniteDimensional.span_of_finite ℝ (Set.finite_range h)

@@ -112,7 +112,11 @@ private lemma eLpNorm_one_sub_isonormalSteinWeight_eq_top {W : H →ₗ[ℝ] (Ω
       ((memLp_const (1 : ℝ)).sub hg).ae_eq (Eventually.of_forall fun ω ↦ by
         dsimp only [g, Pi.sub_apply]; ring)
     exact hnot hrec
-  exact eq_top_iff.mpr (not_lt.mp hg_not)
+  apply eq_top_iff.mpr
+  apply not_lt.mp
+  intro hlt
+  apply hg_not
+  exact (memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)).2 hlt
 
 /-- Unconditional `L²` contraction of `-D L⁻¹` relative to `D` on `InIsonormalSobolev W P`:
 `eLpNorm (isonormalNegDerivPseudoInvOU hW F) 2 P ≤ eLpNorm (isonormalDeriv W P F) 2 P`. -/
