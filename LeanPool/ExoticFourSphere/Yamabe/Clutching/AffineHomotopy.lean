@@ -121,8 +121,8 @@ public theorem affine {A : ℍ →L[ℝ] ℍ} (ha : Function.Injective A)
   change (x : ℍ) ≠ (1 - (t : ℝ)) • p
   intro he
   have hx := norm_S x
-  rw [he, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.2.2)] at hx
-  nlinarith [norm_nonneg p, t.2.1]
+  rw [he, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.property.2)] at hx
+  nlinarith [norm_nonneg p, t.property.1]
 
 end HomotopicToPower
 end Yamabe.Clutching.Hopf

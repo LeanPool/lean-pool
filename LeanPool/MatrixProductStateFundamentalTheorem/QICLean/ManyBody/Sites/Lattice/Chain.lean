@@ -235,7 +235,7 @@ theorem interval_eq_empty {a b : ℕ} (h : b ≤ a) : interval L a b = ∅ := by
 theorem interval_zero_eq_univ {b : ℕ} (hb : L ≤ b) : interval L 0 b = Finset.univ := by
   ext i
   simp only [mem_interval, Finset.mem_univ, iff_true]
-  exact ⟨Nat.zero_le _, lt_of_lt_of_le i.2 hb⟩
+  exact ⟨Nat.zero_le _, lt_of_lt_of_le i.isLt hb⟩
 
 /-- The initial segment `[0, k)` of a chain of `L` sites has `min L k` sites. -/
 theorem card_interval_zero (L k : ℕ) : (interval L 0 k).card = min L k := by
@@ -246,7 +246,7 @@ theorem card_interval_zero (L k : ℕ) : (interval L 0 k).card = min L k := by
 theorem compl_interval_zero (L k : ℕ) : (interval L 0 k)ᶜ = interval L k L := by
   ext x
   simp only [Finset.mem_compl, mem_interval]
-  have := x.2
+  have := x.isLt
   omega
 
 /-- The exact closed neighborhood of radius `⌊ρ⌋` of a clipped interval in the path graph.
@@ -434,11 +434,11 @@ theorem IsChainSupport.eq_interval_of_splits_of_range_one {L k : ℕ} {X : Finse
 /-- The path distance between two sites of a range-`R` support is at most `R`.
 Hastings, arXiv:0705.2024v4, finite-range condition, lines 90–94. -/
 theorem ChainSupport.edist_le {L R : ℕ} (X : ChainSupport L R)
-    (x : Fin L) (hx : x ∈ X.1) (z : Fin L) (hz : z ∈ X.1) :
+    (x : Fin L) (hx : x ∈ X.val) (z : Fin L) (hz : z ∈ X.val) :
     (SimpleGraph.pathGraph L).edist x z ≤ (R : ℕ∞) := by
   rw [SimpleGraph.pathGraph_edist]
-  have hxz := X.2.2 x hx z hz
-  have hzx := X.2.2 z hz x hx
+  have hxz := X.property.2 x hx z hz
+  have hzx := X.property.2 z hz x hx
   exact_mod_cast (show Nat.dist x.val z.val ≤ R by
     simp only [Nat.dist]
     omega)
@@ -466,7 +466,7 @@ theorem leftPosition_injOn :
     Set.InjOn leftPosition (SimpleGraph.pathGraph L).edgeSet := by
   intro e he e' he' h
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
   induction e' using Sym2.ind with
   | h x' y' =>
   rw [SimpleGraph.mem_edgeSet, SimpleGraph.pathGraph_adj] at he he'
@@ -493,7 +493,7 @@ theorem mem_boundaryEdges {A : Finset (Fin L)} {p : ℕ} :
   constructor
   · rintro ⟨e, he, rfl⟩
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
     rw [mk_mem_edgeBoundary_iff, SimpleGraph.pathGraph_adj] at he
     obtain ⟨hadj, hxy⟩ := he
     simp only [leftPosition_mk]

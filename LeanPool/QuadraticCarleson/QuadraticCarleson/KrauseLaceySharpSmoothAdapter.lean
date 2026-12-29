@@ -614,7 +614,7 @@ def finiteRadiusSmoothHighPassMaxNNNorm
     (f : L0Infinity) (x : ℝ) : NNReal :=
   s.sup fun ε ↦
     ‖smoothQuadraticHighPass lam
-      (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊
+      (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊
 
 /-- Complex-valued test-operator packaging of the preceding finite smooth
 maximum, parallel to `finiteRadiusQuadraticHilbertMaxTestOperator`. -/
@@ -669,39 +669,39 @@ theorem finiteRadiusQuadraticHilbertMaxTestOperator_locallyIntegrable
     | empty => simp only [Finset.sup_empty, bot_eq_zero', NNReal.coe_zero, measurable_const]
     | @insert ε s hε ih =>
         simp only [Finset.sup_insert, NNReal.coe_max, coe_nnNorm]
-        exact (measurable_quadraticHilbertTrunc lam ε.1.1 f.measurable_toFun).norm.max ih
+        exact (measurable_quadraticHilbertTrunc lam ε.val.val f.measurable_toFun).norm.max ih
   have hmeas : Measurable
       (finiteRadiusQuadraticHilbertMaxTestOperator lam s f) := by
     exact Complex.measurable_ofReal.comp hmeasReal
   rw [locallyIntegrable_iff]
   intro K hK
-  let C : ℝ := ∑ ε ∈ s, (1 / ε.1.1) * ∫ y, ‖f y‖
+  let C : ℝ := ∑ ε ∈ s, (1 / ε.val.val) * ∫ y, ‖f y‖
   apply IntegrableOn.of_bound hK.measure_lt_top
     hmeas.aestronglyMeasurable.restrict C
   exact Filter.Eventually.of_forall (fun x ↦ by
     rw [norm_finiteRadiusQuadraticHilbertMaxTestOperator]
-    change (↑(s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊) : ℝ) ≤ C
-    have hsup : (s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊) ≤
-        ∑ ε ∈ s, ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊ := by
+    change (↑(s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.val.val f x‖₊) : ℝ) ≤ C
+    have hsup : (s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.val.val f x‖₊) ≤
+        ∑ ε ∈ s, ‖quadraticHilbertTrunc lam ε.val.val f x‖₊ := by
       apply Finset.sup_le
       intro ε hεs
       exact Finset.single_le_sum
         (fun δ hδ ↦ (bot_le : (0 : NNReal) ≤
-          ‖quadraticHilbertTrunc lam δ.1.1 f x‖₊)) hεs
+          ‖quadraticHilbertTrunc lam δ.val.val f x‖₊)) hεs
     calc
-      (↑(s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊) : ℝ) ≤
-          ∑ ε ∈ s, ‖quadraticHilbertTrunc lam ε.1.1 f x‖ := by
+      (↑(s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.val.val f x‖₊) : ℝ) ≤
+          ∑ ε ∈ s, ‖quadraticHilbertTrunc lam ε.val.val f x‖ := by
         have hcoe :
-            (↑(s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊) : ℝ) ≤
-              ↑(∑ ε ∈ s, ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊) :=
+            (↑(s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.val.val f x‖₊) : ℝ) ≤
+              ↑(∑ ε ∈ s, ‖quadraticHilbertTrunc lam ε.val.val f x‖₊) :=
           NNReal.coe_le_coe.mpr hsup
         rw [NNReal.coe_sum] at hcoe
         exact hcoe
-      _ ≤ ∑ ε ∈ s, (1 / ε.1.1) * ∫ y, ‖f y‖ := by
+      _ ≤ ∑ ε ∈ s, (1 / ε.val.val) * ∫ y, ‖f y‖ := by
         apply Finset.sum_le_sum
         intro ε hεs
         exact quadraticHilbertTrunc_norm_le_inv_radius_mul_integral
-          lam ε.1.2 f x)
+          lam ε.val.property f x)
 
 theorem finiteRadiusSmoothHighPassMaxNNNorm_add_le
     (lam : ℝ) (s : Finset densePositiveRadii) (f g : L0Infinity) (x : ℝ) :
@@ -713,22 +713,22 @@ theorem finiteRadiusSmoothHighPassMaxNNNorm_add_le
   apply Finset.sup_le
   intro ε hε
   calc
-    ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.1.1 ε.1.2)
+    ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.val.val ε.val.property)
         (L0Infinity.add f g) x‖₊ =
-        ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.1.1 ε.1.2) f x +
-          smoothQuadraticHighPass lam (dyadicCeilRadius ε.1.1 ε.1.2) g x‖₊ := by
-      rw [smoothQuadraticHighPass_add lam (dyadicCeilRadius_pos ε.1.1 ε.1.2)]
-    _ ≤ ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊ +
-        ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.1.1 ε.1.2) g x‖₊ :=
+        ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.val.val ε.val.property) f x +
+          smoothQuadraticHighPass lam (dyadicCeilRadius ε.val.val ε.val.property) g x‖₊ := by
+      rw [smoothQuadraticHighPass_add lam (dyadicCeilRadius_pos ε.val.val ε.val.property)]
+    _ ≤ ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊ +
+        ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.val.val ε.val.property) g x‖₊ :=
       nnNorm_add_le _ _
     _ ≤ (s.sup fun δ ↦ ‖smoothQuadraticHighPass lam
-          (dyadicCeilRadius δ.1.1 δ.1.2) f x‖₊) +
+          (dyadicCeilRadius δ.val.val δ.val.property) f x‖₊) +
         s.sup fun δ ↦ ‖smoothQuadraticHighPass lam
-          (dyadicCeilRadius δ.1.1 δ.1.2) g x‖₊ :=
+          (dyadicCeilRadius δ.val.val δ.val.property) g x‖₊ :=
       add_le_add (Finset.le_sup (s := s) (f := fun δ ↦
-        ‖smoothQuadraticHighPass lam (dyadicCeilRadius δ.1.1 δ.1.2) f x‖₊) hε)
+        ‖smoothQuadraticHighPass lam (dyadicCeilRadius δ.val.val δ.val.property) f x‖₊) hε)
         (Finset.le_sup (s := s) (f := fun δ ↦
-          ‖smoothQuadraticHighPass lam (dyadicCeilRadius δ.1.1 δ.1.2) g x‖₊) hε)
+          ‖smoothQuadraticHighPass lam (dyadicCeilRadius δ.val.val δ.val.property) g x‖₊) hε)
 
 theorem finiteRadiusSmoothHighPassMaxNNNorm_smul
     (lam : ℝ) (s : Finset densePositiveRadii) (c : ℂ)
@@ -739,20 +739,20 @@ theorem finiteRadiusSmoothHighPassMaxNNNorm_smul
   unfold finiteRadiusSmoothHighPassMaxNNNorm
   calc
     (s.sup fun ε ↦ ‖smoothQuadraticHighPass lam
-        (dyadicCeilRadius ε.1.1 ε.1.2) (L0Infinity.smul c f) x‖₊) =
+        (dyadicCeilRadius ε.val.val ε.val.property) (L0Infinity.smul c f) x‖₊) =
         s.sup fun ε ↦ ‖c * smoothQuadraticHighPass lam
-          (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊ := by
+          (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊ := by
       apply Finset.sup_congr rfl
       intro ε _
       rw [smoothQuadraticHighPass_smul lam
-        (dyadicCeilRadius_pos ε.1.1 ε.1.2)]
+        (dyadicCeilRadius_pos ε.val.val ε.val.property)]
     _ = s.sup fun ε ↦ ‖c‖₊ * ‖smoothQuadraticHighPass lam
-          (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊ := by
+          (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊ := by
       congr 1
       funext ε
       rw [nnNorm_mul]
     _ = ‖c‖₊ * (s.sup fun ε ↦ ‖smoothQuadraticHighPass lam
-          (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊) :=
+          (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊) :=
       (NNReal.mul_finset_sup ‖c‖₊ s _).symm
 
 theorem finiteRadiusSmoothHighPassMaxTestOperator_isSublinear
@@ -791,17 +791,17 @@ theorem finiteRadiusSharpMax_enorm_le_smoothHighPassMax_add_maximal
   apply Finset.sup_le
   intro ε hεs
   calc
-    (↑‖quadraticHilbertTrunc lam ε.1.1 f x‖₊ : ℝ≥0∞) =
-        ‖quadraticHilbertTrunc lam ε.1.1 f x‖ₑ := by
+    (↑‖quadraticHilbertTrunc lam ε.val.val f x‖₊ : ℝ≥0∞) =
+        ‖quadraticHilbertTrunc lam ε.val.val f x‖ₑ := by
       simp only [eNorm_eq_nnNorm]
     _ ≤ ‖smoothQuadraticHighPass lam
-          (dyadicCeilRadius ε.1.1 ε.1.2) f x‖ₑ +
+          (dyadicCeilRadius ε.val.val ε.val.property) f x‖ₑ +
           16 * centeredHardyLittlewoodMaximal (fun y ↦ ‖f y‖ₑ) x :=
       quadraticHilbertTrunc_enorm_le_dyadicSmoothHighPass_add_maximal
-        lam ε.1.2 f.measurable_toFun f.integrable x
+        lam ε.val.property f.measurable_toFun f.integrable x
     _ ≤ (s.sup fun δ ↦
           (↑‖smoothQuadraticHighPass lam
-            (dyadicCeilRadius δ.1.1 δ.1.2) f x‖₊ : ℝ≥0∞)) +
+            (dyadicCeilRadius δ.val.val δ.1.2) f x‖₊ : ℝ≥0∞)) +
           16 * centeredHardyLittlewoodMaximal (fun y ↦ ‖f y‖ₑ) x := by
       apply add_le_add
       · simpa [eNorm_eq_nnNorm] using Finset.le_sup (s := s)

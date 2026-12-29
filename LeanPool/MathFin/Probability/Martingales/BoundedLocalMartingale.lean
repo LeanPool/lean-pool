@@ -170,7 +170,8 @@ theorem isLocalMartingale_congr_ae {Y : ℝ≥0 → Ω → ℝ} (hX : IsLocalMar
     filter_upwards [hXY] with ω h
     simp only [stoppedProcess, Set.indicator_apply, h]
   exact ⟨⟨hY.stoppedProcess_indicator (fun ω ↦ (hYc ω).isRightContinuous) (hτ.isStoppingTime n),
-    fun i j hij ↦ (condExp_congr_ae (ht j).symm).trans ((hmart.2 i j hij).trans (ht i))⟩,
+    fun i j hij ↦ (condExp_congr_ae (ht j).symm).trans ((hmart.condExp_ae_eq i j hij).trans
+        (ht i))⟩,
     isStable_isCadlag Y hYc _ (hτ.isStoppingTime n)⟩
 
 end MathFin

@@ -134,7 +134,7 @@ private lemma discreteSample_martingale
     exact hM.stronglyAdapted (n : ℝ)
   · intro i j hij
     have hij' : (i : ℝ) ≤ (j : ℝ) := by exact_mod_cast hij
-    exact hM.2 (i : ℝ) (j : ℝ) hij'
+    exact hM.condExp_ae_eq (i : ℝ) (j : ℝ) hij'
 
 /-- L^1-norm bound from L^p-norm bound on a finite measure space (Hölder). -/
 lemma eLpNorm_one_le_of_eLpNorm_p
@@ -505,7 +505,7 @@ private lemma incrementProc_bddAbove_ae
   dsimp only
   rw [← ENNReal.toReal_ofReal (norm_nonneg (incrementProc M n i ω))]
   exact ENNReal.toReal_mono hω.ne
-    (by rw [ofReal_norm]; exact le_iSup₂_of_le i i.2 le_rfl)
+    (by rw [ofReal_norm]; exact le_iSup₂_of_le i i.property le_rfl)
 
 /-- Theorem 4.3.10 (Saporito Ch 4.3), real-time convergence in measure.
 

@@ -1624,7 +1624,7 @@ theorem completeErdosDispersion_not_rigid : ¬RigidSpace CompleteErdosInfinity :
     (NormInfinity.height x₀.val ^ 2 • x₀.val) 0 at h0
   rw [swap01_apply] at h0
   have hhpos : 0 < NormInfinity.height x₀.val ^ 2 := sq_pos_of_pos (NormInfinity.height_pos x₀.val)
-  simp [x₀, lp.coeFn_single] at h0
+  simp [x₀] at h0
   exact hhpos.ne' h0.symm
 
 /-- The complete Erdős dispersion-point space does not embed into `ℝ` (it is connected,

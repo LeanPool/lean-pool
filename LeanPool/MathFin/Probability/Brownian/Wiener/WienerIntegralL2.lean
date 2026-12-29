@@ -91,15 +91,15 @@ namespace StepIndex
 variable {T : ℝ≥0}
 
 /-- Lower endpoint of the interval, as a real. -/
-def lo (i : StepIndex T) : ℝ := (i.1.1 : ℝ)
+def lo (i : StepIndex T) : ℝ := (i.val.1 : ℝ)
 
 /-- Upper endpoint of the interval, as a real. -/
-def hi (i : StepIndex T) : ℝ := (i.1.2 : ℝ)
+def hi (i : StepIndex T) : ℝ := (i.val.2 : ℝ)
 
 /-- The right endpoint `hi i` of a `StepIndex` is `≤ T`. -/
 lemma hi_le_T (i : StepIndex T) : i.hi ≤ (T : ℝ) := by
   unfold hi
-  exact_mod_cast i.2.2
+  exact_mod_cast i.property.2
 
 /-- The half-open interval `(lo, hi]` as a subset of ℝ. -/
 def interval (i : StepIndex T) : Set ℝ := Set.Ioc i.lo i.hi
@@ -112,7 +112,7 @@ lemma measurableSet_interval (i : StepIndex T) :
 lemma interval_subset_Ioc_zero_T (i : StepIndex T) :
     i.interval ⊆ Set.Ioc (0 : ℝ) (T : ℝ) := by
   rintro x ⟨hx_lo, hx_hi⟩
-  exact ⟨lt_of_le_of_lt (i.1.1 : ℝ≥0).coe_nonneg hx_lo,
+  exact ⟨lt_of_le_of_lt (i.val.1 : ℝ≥0).coe_nonneg hx_lo,
     hx_hi.trans i.hi_le_T⟩
 
 /-- The `StepIndex` interval has finite Lebesgue measure. -/
@@ -140,7 +140,7 @@ noncomputable def stepIndicatorLp (T : ℝ≥0) (i : StepIndex T) :
 /-- The Wiener increment `B(hi) - B(lo)` as an element of `Lp ℝ 2 μ`. -/
 noncomputable def wienerIncrementLp (B : ℝ≥0 → Ω → ℝ)
     (hB : IsPreBrownianReal B μ) {T : ℝ≥0} (i : StepIndex T) : Lp ℝ 2 μ :=
-  (memLp_increment hB i.1.1 i.1.2).toLp _
+  (memLp_increment hB i.val.1 i.val.2).toLp _
 
 variable [IsProbabilityMeasure μ]
 
@@ -251,16 +251,16 @@ private lemma inner_wienerIncrementLp_eq (hB : IsPreBrownianReal B μ)
     have h_eq : ∀ᵐ ω ∂μ,
         (⟪(wienerIncrementLp B hB i : Ω → ℝ) ω,
           (wienerIncrementLp B hB j : Ω → ℝ) ω⟫_ℝ : ℝ) =
-        (B i.1.2 ω - B i.1.1 ω) * (B j.1.2 ω - B j.1.1 ω) := by
-      filter_upwards [MemLp.coeFn_toLp (memLp_increment hB i.1.1 i.1.2),
-                       MemLp.coeFn_toLp (memLp_increment hB j.1.1 j.1.2)]
+        (B i.val.2 ω - B i.val.1 ω) * (B j.val.2 ω - B j.val.1 ω) := by
+      filter_upwards [MemLp.coeFn_toLp (memLp_increment hB i.val.1 i.val.2),
+                       MemLp.coeFn_toLp (memLp_increment hB j.val.1 j.val.2)]
         with ω hωI hωJ
-      rw [show (wienerIncrementLp B hB i : Ω → ℝ) ω = B i.1.2 ω - B i.1.1 ω from hωI,
-          show (wienerIncrementLp B hB j : Ω → ℝ) ω = B j.1.2 ω - B j.1.1 ω from hωJ]
-      change (B j.1.2 ω - B j.1.1 ω) * (B i.1.2 ω - B i.1.1 ω) = _
+      rw [show (wienerIncrementLp B hB i : Ω → ℝ) ω = B i.val.2 ω - B i.val.1 ω from hωI,
+          show (wienerIncrementLp B hB j : Ω → ℝ) ω = B j.val.2 ω - B j.val.1 ω from hωJ]
+      change (B j.val.2 ω - B j.val.1 ω) * (B i.val.2 ω - B i.val.1 ω) = _
       ring
     rw [integral_congr_ae h_eq]
-    exact covariance_increment_aux hB i.1.1 i.1.2 j.1.1 j.1.2 i.2.1 j.2.1
+    exact covariance_increment_aux hB i.val.1 i.val.2 j.val.1 j.val.2 i.property.1 j.property.1
   -- RHS: indicator inner product = volume of intersection = max 0 (min hi - max lo).
   have hRHS : ⟪stepIndicatorLp T i, stepIndicatorLp T j⟫_ℝ =
               max 0 ((min (i.hi : ℝ) j.hi) - (max (i.lo : ℝ) j.lo)) := by

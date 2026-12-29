@@ -326,7 +326,7 @@ theorem can_liftAdd :
   · exact map_zero _
   · exact map_add _
   · eff
-  · simp only [bind₂_monomial]; eff
+  · simp only [eval₂Hom_monomial]; eff
 
 @[effect] theorem can_bind₁ :
     Can (MV R σ, ALL (τ : Type*) [ERep τ],

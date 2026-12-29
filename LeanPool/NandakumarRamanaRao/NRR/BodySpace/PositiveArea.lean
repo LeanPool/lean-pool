@@ -59,12 +59,12 @@ instance instT2Space : T2Space (BodySpace K A) :=
   inferInstanceAs (T2Space {C : ConvexSubbody K // A ≤ C.area})
 
 /-- The underlying convex subbody of an element of `BodySpace K A`. -/
-def body (C : BodySpace K A) : ConvexSubbody K := C.1
+def body (C : BodySpace K A) : ConvexSubbody K := C.val
 
 /-- The area lower bound satisfied by every element of `BodySpace K A`. -/
 theorem area_lower (C : BodySpace K A) :
     A ≤ C.body.area :=
-  C.2
+  C.property
 
 /-- The projection to the underlying subbody is continuous (it is the subtype inclusion). -/
 theorem continuous_body :

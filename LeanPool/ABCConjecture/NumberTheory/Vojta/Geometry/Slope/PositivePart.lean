@@ -55,9 +55,9 @@ lemma deg_quotient_sub [FiniteDimensional K F] (hm : m.Good)
     intro x
     constructor
     · intro h
-      exact ⟨⟨x.1, show f x.1 = 0 from congrArg Subtype.val h⟩, rfl⟩
+      exact ⟨⟨x.val, show f x.val = 0 from congrArg Subtype.val h⟩, rfl⟩
     · rintro ⟨y, rfl⟩
-      exact Subtype.ext y.2
+      exact Subtype.ext y.property
   have hq : (m.sub S).quotient g hg = (m.quotient f hf).sub T := by
     funext v
     apply UltrametricSeminorm.ext
@@ -87,11 +87,11 @@ lemma supermodular (hm : m.Good) (S T : Submodule K E) :
     intro x
     constructor
     · intro h
-      have hx : T.mkQ x.1 = 0 := congrArg Subtype.val h
-      have hT : x.1 ∈ T := by simpa using hx
-      exact ⟨⟨x.1, x.2, hT⟩, rfl⟩
+      have hx : T.mkQ x.val = 0 := congrArg Subtype.val h
+      have hT : x.val ∈ T := by simpa using hx
+      exact ⟨⟨x.val, x.property, hT⟩, rfl⟩
     · rintro ⟨y, rfl⟩
-      exact Subtype.ext (show T.mkQ y.1 = 0 by simpa using y.2.2)
+      exact Subtype.ext (show T.mkQ y.val = 0 by simpa using y.property.2)
   have hd := hm.deg_quotient_sub T.mkQ T.mkQ_surjective U
   have hU : U.comap T.mkQ = S ⊔ T := by
     rw [show U = S.map T.mkQ from rfl, Submodule.comap_map_eq, T.ker_mkQ]

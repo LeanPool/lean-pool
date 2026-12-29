@@ -151,36 +151,36 @@ theorem hausdorffMeasure_one_null_of_gradient_density (_ : ParabolicPoint → Ve
   obtain ⟨hδpos, hδle1, hδtendsto0⟩ := inverse_successor_scale_bounds
   -- the target set, as a subtype, and a chosen radius at each point and scale
   set ι : Type := ↥(S ∩ vec3Ball (0 : Vec3) 1) with hιdef
-  have hsmall : ∀ z : ι, ∀ n : ℕ, ∃ r : ℝ, 0 < r ∧ r < δ n ∧ r < 1 - vec3EuclideanNorm z.1 ∧
-      ENNReal.ofReal (ε * r) ≤ ∫⁻ w in vec3Ball z.1 r ×ˢ Set.Ioo (-(r ^ 2)) 0, F w := by
+  have hsmall : ∀ z : ι, ∀ n : ℕ, ∃ r : ℝ, 0 < r ∧ r < δ n ∧ r < 1 - vec3EuclideanNorm z.val ∧
+      ENNReal.ofReal (ε * r) ≤ ∫⁻ w in vec3Ball z.val r ×ˢ Set.Ioo (-(r ^ 2)) 0, F w := by
     intro z n
-    have hzS : z.1 ∈ S := z.2.1
-    have hzB : z.1 ∈ vec3Ball (0 : Vec3) 1 := z.2.2
-    have hz1 : vec3EuclideanNorm z.1 < 1 := by
-      have hz1' : vec3EuclideanNorm (z.1 - 0) < 1 := hzB
+    have hzS : z.val ∈ S := z.property.1
+    have hzB : z.val ∈ vec3Ball (0 : Vec3) 1 := z.property.2
+    have hz1 : vec3EuclideanNorm z.val < 1 := by
+      have hz1' : vec3EuclideanNorm (z.val - 0) < 1 := hzB
       rwa [sub_zero] at hz1'
-    have hmarg : (0 : ℝ) < 1 - vec3EuclideanNorm z.1 := by linarith only [hz1]
-    have hr0pos : 0 < min (δ n) (1 - vec3EuclideanNorm z.1) := lt_min (hδpos n) hmarg
-    obtain ⟨r, hrpos, hrlt, hbound⟩ := hdens z.1 hzS _ hr0pos
+    have hmarg : (0 : ℝ) < 1 - vec3EuclideanNorm z.val := by linarith only [hz1]
+    have hr0pos : 0 < min (δ n) (1 - vec3EuclideanNorm z.val) := lt_min (hδpos n) hmarg
+    obtain ⟨r, hrpos, hrlt, hbound⟩ := hdens z.val hzS _ hr0pos
     exact ⟨r, hrpos, hrlt.trans_le (min_le_left _ _), hrlt.trans_le (min_le_right _ _), hbound⟩
   set radius : ℕ → ι → ℝ := fun n z => Classical.choose (hsmall z n) with hraddef
   have radius_spec : ∀ n z, 0 < radius n z ∧ radius n z < δ n ∧
-      radius n z < 1 - vec3EuclideanNorm z.1 ∧ ENNReal.ofReal (ε * radius n z) ≤
-        ∫⁻ w in vec3Ball z.1 (radius n z) ×ˢ Set.Ioo (-(radius n z) ^ 2) 0, F w := by
+      radius n z < 1 - vec3EuclideanNorm z.val ∧ ENNReal.ofReal (ε * radius n z) ≤
+        ∫⁻ w in vec3Ball z.val (radius n z) ×ˢ Set.Ioo (-(radius n z) ^ 2) 0, F w := by
     intro n z
     rw [hraddef]
     exact Classical.choose_spec (hsmall z n)
   set ball : ℕ → ι → Set ParabolicPoint :=
-    fun n z => vec3Ball z.1 (radius n z) ×ˢ Set.Ioo (-(radius n z) ^ 2) (0 : ℝ) with hballdef
+    fun n z => vec3Ball z.val (radius n z) ×ˢ Set.Ioo (-(radius n z) ^ 2) (0 : ℝ) with hballdef
   have radius_le_one : ∀ n z, radius n z ≤ 1 :=
     fun n z => ((radius_spec n z).2.1.trans_le (hδle1 n)).le
   have ball_nonempty : ∀ n z, (ball n z).Nonempty := by
     intro n z
     have hr := radius_spec n z
-    refine ⟨(z.1, -(radius n z) ^ 2 / 2), ?_⟩
+    refine ⟨(z.val, -(radius n z) ^ 2 / 2), ?_⟩
     rw [hballdef]
     refine ⟨?_, ?_⟩
-    · change vec3EuclideanNorm (z.1 - z.1) < radius n z
+    · change vec3EuclideanNorm (z.val - z.val) < radius n z
       rw [sub_self, vec3EuclideanNorm_zero]
       exact hr.1
     · exact ⟨by nlinarith only [hr.1], by nlinarith only [hr.1]⟩
@@ -201,14 +201,14 @@ theorem hausdorffMeasure_one_null_of_gradient_density (_ : ParabolicPoint → Ve
   -- applications to `lintegral_iUnion` do not force it through an extra `.1`-composition,
   -- which elaborates very slowly against that lemma's higher-order unification problem),
   -- and lie in the unit cylinder
-  have cylinder_measurable_index : ∀ n (i : index n), MeasurableSet (ball n i.1) := by
+  have cylinder_measurable_index : ∀ n (i : index n), MeasurableSet (ball n i.val) := by
     intro n i
     rw [hballdef]
-    exact (isOpen_vec3Ball i.1.1 (radius n i.1)).measurableSet.prod measurableSet_Ioo
+    exact (isOpen_vec3Ball i.val.val (radius n i.val)).measurableSet.prod measurableSet_Ioo
   have cylinder_measurable : ∀ n z, MeasurableSet (ball n z) := by
     intro n z
     rw [hballdef]
-    exact (isOpen_vec3Ball z.1 (radius n z)).measurableSet.prod measurableSet_Ioo
+    exact (isOpen_vec3Ball z.val (radius n z)).measurableSet.prod measurableSet_Ioo
   have cylinder_subset_unitCylinder : ∀ n z, ball n z ⊆ unitCylinder := by
     intro n z
     have hr := radius_spec n z
@@ -225,25 +225,26 @@ theorem hausdorffMeasure_one_null_of_gradient_density (_ : ParabolicPoint → Ve
   -- countability of the selected family at each scale, from a finite Dirichlet-integral bound
   have hindex_countable : ∀ n, Countable (index n) := by
     intro n
-    exact countable_of_positive_disjoint_integrals F (fun i : index n => ball n i.1) unitCylinder
-      (fun i => ENNReal.ofReal (ε * radius n i.1)) (fun i j hij => (selected_spec n).1 i.2 j.2
+    exact countable_of_positive_disjoint_integrals F (fun i : index n => ball n i.val) unitCylinder
+      (fun i => ENNReal.ofReal (ε * radius n i.val)) (fun i j hij => (selected_spec n).1 i.property
+          j.property
       (fun h => hij (Subtype.ext h))) (cylinder_measurable_index n) (fun i =>
-      cylinder_subset_unitCylinder n i.1) (fun i => (radius_spec n i.1).2.2.2) (fun i =>
-      (ENNReal.ofReal_pos.mpr (mul_pos hε (radius_spec n i.1).1)).ne') hfin
+      cylinder_subset_unitCylinder n i.val) (fun i => (radius_spec n i.val).2.2.2) (fun i =>
+      (ENNReal.ofReal_pos.mpr (mul_pos hε (radius_spec n i.val).1)).ne') hfin
   -- the enlarged spatial balls, and the containment they satisfy
-  set enlarged : ∀ n, index n → Set Vec3 := fun n i => vec3Ball i.1.1 (5 * radius n i.1)
+  set enlarged : ∀ n, index n → Set Vec3 := fun n i => vec3Ball i.val.val (5 * radius n i.val)
     with henldef
-  have cylinder_disjoint : ∀ n {i j : index n}, i ≠ j → Disjoint (ball n i.1) (ball n j.1) :=
-    fun n {i j} hij => (selected_spec n).1 i.2 j.2 (fun h => hij (Subtype.ext h))
-  have enlarged_contains : ∀ n (a : ι), a.1 ∈ ⋃ i : index n, enlarged n i := by
+  have cylinder_disjoint : ∀ n {i j : index n}, i ≠ j → Disjoint (ball n i.val) (ball n j.val) :=
+    fun n {i j} hij => (selected_spec n).1 i.property j.property (fun h => hij (Subtype.ext h))
+  have enlarged_contains : ∀ n (a : ι), a.val ∈ ⋃ i : index n, enlarged n i := by
     intro n a
     obtain ⟨b, hb, hab, hrad⟩ := (selected_spec n).2 a
     obtain ⟨w, hwa, hwb⟩ := hab
-    have hfinal := mem_vec3Ball_enlargement_of_intersection a.1 b.1 w.1
+    have hfinal := mem_vec3Ball_enlargement_of_intersection a.val b.val w.1
       (radius n a) (radius n b) hwa.1 hwb.1 hrad
     refine mem_iUnion.2 ⟨⟨b, hb⟩, ?_⟩
     rw [henldef]
-    change vec3EuclideanNorm (a.1 - b.1) < 5 * radius n b
+    change vec3EuclideanNorm (a.val - b.val) < 5 * radius n b
     exact hfinal
   -- the shrinking backward slab, and the finiteness/limit of its Dirichlet integral
   set Uset : ℕ → Set ParabolicPoint :=
@@ -256,24 +257,24 @@ theorem hausdorffMeasure_one_null_of_gradient_density (_ : ParabolicPoint → Ve
     have hcomp := (tendsto_lintegral_top_slab F hfin).comp hwithin
     rw [hIdef, hUdef]
     exact hcomp
-  have cylinder_subset_U : ∀ n (i : index n), ball n i.1 ⊆ Uset n := by
+  have cylinder_subset_U : ∀ n (i : index n), ball n i.val ⊆ Uset n := by
     intro n i
-    have hr := radius_spec n i.1
+    have hr := radius_spec n i.val
     rw [hballdef, hUdef]
     refine Set.prod_mono ?_ ?_
     · exact vec3Ball_subset_unitBall_of_radius_lt_margin hr.2.2.1
-    · have hsq : (radius n i.1) ^ 2 ≤ δ n := by
-        have h1 : radius n i.1 < δ n := hr.2.1
-        have h2 : (0 : ℝ) < radius n i.1 := hr.1
+    · have hsq : (radius n i.val) ^ 2 ≤ δ n := by
+        have h1 : radius n i.val < δ n := hr.2.1
+        have h2 : (0 : ℝ) < radius n i.val := hr.1
         have h3 : δ n ≤ 1 := hδle1 n
         have h4 : (0 : ℝ) < δ n := hδpos n
         nlinarith only [h1, h2, h3, h4]
       exact Set.Ioo_subset_Ioo_left (by linarith only [hsq])
-  have sum_integral_le : ∀ n, (∑' i : index n, ∫⁻ w in ball n i.1, F w) ≤ I n := by
+  have sum_integral_le : ∀ n, (∑' i : index n, ∫⁻ w in ball n i.val, F w) ≤ I n := by
     intro n
     have hInstCountable := hindex_countable n
-    have heq : (∫⁻ w in ⋃ i : index n, ball n i.1, F w) =
-        ∑' i : index n, ∫⁻ w in ball n i.1, F w :=
+    have heq : (∫⁻ w in ⋃ i : index n, ball n i.val, F w) =
+        ∑' i : index n, ∫⁻ w in ball n i.val, F w :=
       lintegral_iUnion (cylinder_measurable_index n) (fun i j hij => cylinder_disjoint n hij) F
     rw [← heq, hIdef]
     exact lintegral_mono_set (Set.iUnion_subset (fun i => cylinder_subset_U n i))
@@ -284,26 +285,27 @@ theorem hausdorffMeasure_one_null_of_gradient_density (_ : ParabolicPoint → Ve
     congr 1
     field_simp
   have diameter_integral_le : ∀ n (i : index n),
-      Metric.ediam (enlarged n i) ≤ K * (∫⁻ w in ball n i.1, F w) := by
+      Metric.ediam (enlarged n i) ≤ K * (∫⁻ w in ball n i.val, F w) := by
     intro n i
-    have hstep : ENNReal.ofReal (10 * radius n i.1) = K * ENNReal.ofReal (ε * radius n i.1) := by
+    have hstep : ENNReal.ofReal (10 * radius n i.val) = K * ENNReal.ofReal (ε *
+        radius n i.val) := by
       rw [ENNReal.ofReal_mul hε.le, ← mul_assoc, hKe,
         ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 10)]
-    calc Metric.ediam (enlarged n i) ≤ ENNReal.ofReal (2 * (5 * radius n i.1)) := by
-          rw [henldef]; exact ediam_vec3Ball_le i.1.1 (5 * radius n i.1)
-      _ = ENNReal.ofReal (10 * radius n i.1) := by rw [show 2 * (5 * radius n i.1) =
-            10 * radius n i.1 by ring]
-      _ = K * ENNReal.ofReal (ε * radius n i.1) := hstep
-      _ ≤ K * (∫⁻ w in ball n i.1, F w) :=
-          mul_le_mul_of_nonneg_left (radius_spec n i.1).2.2.2 bot_le
+    calc Metric.ediam (enlarged n i) ≤ ENNReal.ofReal (2 * (5 * radius n i.val)) := by
+          rw [henldef]; exact ediam_vec3Ball_le i.val.val (5 * radius n i.val)
+      _ = ENNReal.ofReal (10 * radius n i.val) := by rw [show 2 * (5 * radius n i.val) =
+            10 * radius n i.val by ring]
+      _ = K * ENNReal.ofReal (ε * radius n i.val) := hstep
+      _ ≤ K * (∫⁻ w in ball n i.val, F w) :=
+          mul_le_mul_of_nonneg_left (radius_spec n i.val).2.2.2 bot_le
   have diameter_sum_le : ∀ n, (∑' i : index n, Metric.ediam (enlarged n i) ^ (1 : ℝ)) ≤ K * I n
     := by
     intro n
     calc (∑' i : index n, Metric.ediam (enlarged n i) ^ (1 : ℝ))
         = ∑' i : index n, Metric.ediam (enlarged n i) := by simp only [ENNReal.rpow_one]
-      _ ≤ ∑' i : index n, K * (∫⁻ w in ball n i.1, F w) :=
+      _ ≤ ∑' i : index n, K * (∫⁻ w in ball n i.val, F w) :=
           tsum_le_tsum (fun i => diameter_integral_le n i)
-      _ = K * ∑' i : index n, ∫⁻ w in ball n i.1, F w := ENNReal.tsum_mul_left
+      _ = K * ∑' i : index n, ∫⁻ w in ball n i.val, F w := ENNReal.tsum_mul_left
       _ ≤ K * I n := mul_le_mul_of_nonneg_left (sum_integral_le n) bot_le
   -- the covering radius bound tends to `0`
   have hr_tendsto : Tendsto (fun n : ℕ => (10 : ℝ≥0∞) * ENNReal.ofReal (δ n)) atTop (nhds 0) := by
@@ -318,14 +320,14 @@ theorem hausdorffMeasure_one_null_of_gradient_density (_ : ParabolicPoint → Ve
   have hdiam_eventually : ∀ n, ∀ i : index n,
       Metric.ediam (enlarged n i) ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (δ n) := by
     intro n i
-    calc Metric.ediam (enlarged n i) ≤ ENNReal.ofReal (2 * (5 * radius n i.1)) := by
-          rw [henldef]; exact ediam_vec3Ball_le i.1.1 (5 * radius n i.1)
-      _ = (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) := by
-          rw [show 2 * (5 * radius n i.1) = 10 * radius n i.1 by ring,
+    calc Metric.ediam (enlarged n i) ≤ ENNReal.ofReal (2 * (5 * radius n i.val)) := by
+          rw [henldef]; exact ediam_vec3Ball_le i.val.val (5 * radius n i.val)
+      _ = (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) := by
+          rw [show 2 * (5 * radius n i.val) = 10 * radius n i.val by ring,
             ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 10)]
           norm_num
       _ ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (δ n) :=
-          mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal (radius_spec n i.1).2.1.le) bot_le
+          mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal (radius_spec n i.val).2.1.le) bot_le
   have hausdorff_le_liminf : μH[(1 : ℝ)] (S ∩ vec3Ball (0 : Vec3) 1) ≤
         liminf (fun n => ∑' i : index n, Metric.ediam (enlarged n i) ^ (1 : ℝ)) atTop := by
     have hInstCountable := hindex_countable

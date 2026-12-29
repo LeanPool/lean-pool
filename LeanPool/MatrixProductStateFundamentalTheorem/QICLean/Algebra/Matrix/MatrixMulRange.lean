@@ -53,7 +53,7 @@ theorem mem_range_mulLeft_iff_cols
     rcases (LinearMap.mem_range).1 hM with ⟨X, rfl⟩
     refine (LinearMap.mem_range).2 ?_
     refine ⟨X.col j, ?_⟩
-    simp [LinearMap.mulLeft_apply, Matrix.mulVecLin_apply, col_mul_eq_mulVec_col]
+    simp [LinearMap.mulLeft_apply, col_mul_eq_mulVec_col]
   · intro hcols
     have hcols' : ∀ j : Fin D, ∃ x : Fin D → ℂ, (Matrix.toLin' P) x = M.col j :=
       fun j => (LinearMap.mem_range).1 (hcols j)

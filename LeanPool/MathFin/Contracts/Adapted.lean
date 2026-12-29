@@ -234,7 +234,7 @@ theorem Payoff.exists_bound_eval (e : Payoff ι) {X : ι → ℝ≥0 → Ω → 
   | rpow a p ha =>
       obtain ⟨C, hC⟩ := ha
       exact ⟨C ^ (p : ℝ), fun ω ↦ (Real.abs_rpow_le_abs_rpow _ _).trans
-        (Real.rpow_le_rpow (abs_nonneg _) (hC ω) p.2)⟩
+        (Real.rpow_le_rpow (abs_nonneg _) (hC ω) p.val_nonneg)⟩
 
 /-- **A bounded model prices every fixed-date contract.** Against a finite measure and a measurable
 model whose every coordinate is bounded, every contract that pays at fixed dates

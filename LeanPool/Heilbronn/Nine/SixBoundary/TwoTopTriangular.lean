@@ -981,9 +981,9 @@ theorem cell_holds (hfam : TriangularFamily a h b c d f X P Q)
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith
   have h230 : ip = 4 ∧ iq = 22 → ∀ e ∈ Model.c230F, 0 ≤ e.eval (zeta a h b c d f X P Q) := by
     rintro ⟨rfl, rfl⟩
-    have e1 : p = fun i => (case230P i : ℕ) := funext fun i => (hpr i.1 i.2).trans (by
+    have e1 : p = fun i => (case230P i : ℕ) := funext fun i => (hpr i.val i.isLt).trans (by
       fin_cases i <;> rfl)
-    have e2 : q = fun i => (case230Q i : ℕ) := funext fun i => (hqr i.1 i.2).trans (by
+    have e2 : q = fun i => (case230Q i : ℕ) := funext fun i => (hqr i.val i.isLt).trans (by
       fin_cases i <;> rfl)
     subst e1 e2
     obtain ⟨-, -, -, -, l1, l2, l3, l4⟩ := cell_CXF_bounds hfam hmin hp hq

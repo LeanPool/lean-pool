@@ -142,7 +142,7 @@ noncomputable def energyStandardSourceTailMaximal
     (S : Finset RealInterval) (f : ℝ → ℂ) (I₀ : RealInterval) (k₀ s : ℤ)
     (scale : RealInterval → ℤ) (N : Finset RealInterval) (x : ℝ) : ℝ :=
   ⨆ ell : {ell : ℤ // k₀ + s ≤ ell},
-    ‖badLengthTailAction S f I₀ k₀ s scale N ell.1 x‖
+    ‖badLengthTailAction S f I₀ k₀ s scale N ell.val x‖
 
 theorem energyStandardGenerationPrefixMaximal_nonneg
     (S : Finset RealInterval) (f : ℝ → ℂ) (I₀ : RealInterval) (k₀ s : ℤ)
@@ -180,7 +180,7 @@ theorem energyStandardSourceTailMaximal_le_prefix
     (N : Finset RealInterval) (hN : N ⊆ energyStandardIntervals S f I₀ k₀ s scale) (x : ℝ) :
     energyStandardSourceTailMaximal S f I₀ k₀ s scale N x ≤
       2 * energyStandardGenerationPrefixMaximal S f I₀ k₀ s scale N x :=
-  ciSup_le fun ell ↦ norm_energyStandard_tailAction_le_prefix I₀ k₀ s scale hlam N hN ell.1 x
+  ciSup_le fun ell ↦ norm_energyStandard_tailAction_le_prefix I₀ k₀ s scale hlam N hN ell.val x
 
 theorem energyStandardSourceTailMaximal_nonneg
     {S : Finset RealInterval} {f : ℝ → ℂ} (I₀ : RealInterval) (k₀ s : ℤ)
@@ -190,7 +190,7 @@ theorem energyStandardSourceTailMaximal_nonneg
     (N : Finset RealInterval) (hN : N ⊆ energyStandardIntervals S f I₀ k₀ s scale) (x : ℝ) :
     0 ≤ energyStandardSourceTailMaximal S f I₀ k₀ s scale N x := by
   have hb : BddAbove (Set.range fun ell : {ell : ℤ // k₀ + s ≤ ell} ↦
-      ‖badLengthTailAction S f I₀ k₀ s scale N ell.1 x‖) :=
+      ‖badLengthTailAction S f I₀ k₀ s scale N ell.val x‖) :=
     ⟨2 * energyStandardGenerationPrefixMaximal S f I₀ k₀ s scale N x, by
       rintro _ ⟨ell, rfl⟩
       exact norm_energyStandard_tailAction_le_prefix I₀ k₀ s scale hlam N hN ell x⟩
@@ -207,7 +207,7 @@ theorem aemeasurable_energyStandardSourceTailMaximal
   apply AEStronglyMeasurable.norm
   apply Finset.aestronglyMeasurable_fun_sum
   intro I hI
-  by_cases he : (2 : ℝ) ^ ell.1 ≤ I.length
+  by_cases he : (2 : ℝ) ^ ell.val ≤ I.length
   · simpa only [ite_eq_left he] using
       (memLp_localizedPiece_of_integrable (scale I) I
         (integrable_badScaleInput S hf I₀ k₀ (scale I + 2 - s))).aestronglyMeasurable

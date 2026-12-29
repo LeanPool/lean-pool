@@ -37,7 +37,7 @@ theorem cofinite_subspace {X : Type*} (hX : 𝔠 ≤ #X)
     Uᶜ ∪ {(x : _root_.CofiniteTopology X), (y : _root_.CofiniteTopology X)}
   have hG : G.Finite := hU.union (toFinite _)
   have hcard : #(Gᶜ : Set (_root_.CofiniteTopology X)) = #(_root_.CofiniteTopology X) :=
-    mk_compl_of_infinite G (hG.lt_aleph0.trans_le (aleph0_le_continuum.trans hc))
+    mk_compl_of_infinite G (hG.mk_lt_aleph0.trans_le (aleph0_le_continuum.trans hc))
   obtain ⟨e⟩ : Nonempty (unitInterval ↪ (Gᶜ : Set (_root_.CofiniteTopology X))) := by
     rw [← lift_mk_le', mk_unitInterval, lift_continuum, hcard, lift_uzero]
     exact hc

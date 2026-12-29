@@ -326,9 +326,9 @@ private theorem exists_candidates {D : ℕ} (hD : 0 < D) {B L ε : ℝ} (hB : 0 
     exact ⟨{ X := S
              vec := Function.Embedding.subtype _
              size := by rw [Fintype.card_coe, ← start_pow]; exact hS.le
-             small := fun x => hsmall _ x.2
-             bound := fun x => (power_bound hB (hsmall _ x.2)).trans
-               ((add_le_add_left (hms _ x.2) _).trans he) }⟩
+             small := fun x => hsmall _ x.property
+             bound := fun x => (power_bound hB (hsmall _ x.property)).trans
+               ((add_le_add_left (hms _ x.property) _).trans he) }⟩
 
 section
 variable {v : FinPlace K} {B L W C : ℝ} {d : ℕ}
