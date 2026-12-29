@@ -53,7 +53,7 @@ noncomputable instance instCompactSpaceDualUnitBall : CompactSpace (dualUnitBall
 noncomputable def dualEval (x : E) : C(dualUnitBall E, ℝ) where
   toFun φ := (φ : WeakDual ℝ E) x
   continuous_toFun := by
-    exact (WeakDual.continuous_eval x).comp continuous_subtypeVal
+    exact (WeakDual.continuous_eval continuous_id x).comp continuous_subtypeVal
 
 @[simp]
 theorem dualEval_apply (x : E) (φ : dualUnitBall E) :
