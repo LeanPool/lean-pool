@@ -109,7 +109,7 @@ lemma inclToSides_projToSides_eq_of {n : ℕ} (y : I^Fin (n + 1 + 1))
   rw [h_pj]
   ext i
   simp only [inclToSides, inclToBoundaryJarSides, splitAtLastComm, splitAtLast, boundaryIncl,
-    ContinuousMap.coe_mk, ContinuousMap.comp_apply,
+    ContinuousMap.coe_mk, ContinuousMap.coe_ofClass, ContinuousMap.comp_apply,
     ContinuousMap.prodMap_apply, ContinuousMap.coe_id, Prod.map_apply, id_eq,
     Function.comp_apply,
     Homeomorph.symm_trans_apply, Homeomorph.prodCongr_symm, Homeomorph.refl_symm,
@@ -130,7 +130,7 @@ lemma inclToBoundaryJarSides_projToSides_eq_of {n : ℕ} (y : I^Fin (n + 1 + 1))
   ext i
   -- Reduce inclToBoundaryJarSides to its underlying ContinuousMap component
   simp only [inclToBoundaryJarSides, splitAtLastComm, splitAtLast, boundaryIncl,
-    ContinuousMap.coe_mk, ContinuousMap.comp_apply,
+    ContinuousMap.coe_mk, ContinuousMap.coe_ofClass, ContinuousMap.comp_apply,
     ContinuousMap.prodMap_apply, ContinuousMap.coe_id, Prod.map_apply, id_eq,
     Homeomorph.symm_trans_apply,
     Homeomorph.prodCongr_symm, Homeomorph.refl_symm, Homeomorph.symm_symm,
@@ -303,11 +303,11 @@ def hequivBoundaryJar {n : ℕ} : (I^ Fin n) ≃ₕ ⊔I^(n + 1) where
         simp only [ContinuousMap.comp_apply, ContinuousMap.prodMap_apply, ContinuousMap.coe_id,
           Prod.map_apply, id_eq, ContinuousMap.coe_mk, mul_zero, ne_eq]
         unfold splitAtLast homeoNeqLast
-        simp only [ne_eq, Homeomorph.trans_apply, Homeomorph.funSplitAt_apply,
-          Homeomorph.coe_prodCongr, Homeomorph.refl_apply, Prod.map_apply,
-          id_eq, Homeomorph.symm_trans_apply, Homeomorph.prodCongr_symm, Homeomorph.refl_symm,
-          Homeomorph.symm_symm, Homeomorph.apply_symm_apply, EmbeddingLike.apply_eq_iff_eq,
-          Prod.mk.injEq, true_and]
+        simp only [ne_eq, ContinuousMap.coe_ofClass, Homeomorph.trans_apply,
+          Homeomorph.funSplitAt_apply, Homeomorph.coe_prodCongr, Homeomorph.refl_apply,
+          Prod.map_apply, id_eq, Homeomorph.symm_trans_apply, Homeomorph.prodCongr_symm,
+          Homeomorph.refl_symm, Homeomorph.symm_symm, Homeomorph.apply_symm_apply,
+          EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq, true_and]
         ext i
         simp only [Homeomorph.piCongr_apply,
           ]
@@ -315,7 +315,7 @@ def hequivBoundaryJar {n : ℕ} : (I^ Fin n) ≃ₕ ⊔I^(n + 1) where
       map_one_left y := by
         unfold boundaryJarDeformRetrToBot boundaryJarIncl deformRetrToBot
         simp only [ContinuousMap.prodMap_apply, ContinuousMap.coe_id, ContinuousMap.coe_mk,
-          Prod.map_apply, id_eq, ContinuousMap.comp_apply, mul_one,
+          ContinuousMap.coe_ofClass, Prod.map_apply, id_eq, ContinuousMap.comp_apply, mul_one,
           Prod.mk.eta, Homeomorph.symm_apply_apply, Subtype.coe_eta, ContinuousMap.id_apply] }
 
 /-- Deformation retraction from the cube to the point `0`. -/

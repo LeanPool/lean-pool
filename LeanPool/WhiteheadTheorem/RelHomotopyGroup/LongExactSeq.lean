@@ -170,7 +170,7 @@ noncomputable def g'
       · -- `f'` maps the bottom face to `a`
         have h_le : (0 : ℝ) ≤ 1 / 2 := by norm_num
         simp only [show g'' = kerBdSubsetImJStar.g'' n X A a f' hf0 from rfl,
-          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk,
+          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk, ContinuousMap.coe_ofClass,
           Cube.splitAtLast_fst_eq, hin0, dite_eq_ite, Set.Icc.coe_zero, h_le, ↓reduceIte,
           mul_zero, Set.projIcc_left, Set.Icc.mk_zero]
         apply f'.property.right
@@ -179,7 +179,7 @@ noncomputable def g'
         · intro hfalse; simp [Cube.splitAtLast] at hfalse
       · -- `H` maps the top face to `a`
         simp only [show g'' = kerBdSubsetImJStar.g'' n X A a f' hf0 from rfl,
-          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk,
+          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk, ContinuousMap.coe_ofClass,
           Cube.splitAtLast_fst_eq, hin1, dite_eq_ite, Set.Icc.coe_one]
         have hne : ¬((1 : ℝ) ≤ 1 / 2) := by norm_num
         simp only [hne, ↓reduceIte]
@@ -192,7 +192,7 @@ noncomputable def g'
         have h_le : (y (Fin.last n) : ℝ) ≤ 1 / 2 := by
           rw [show (1 : ℝ) / 2 = 2⁻¹ by norm_num]; exact hyn
         simp only [show g'' = kerBdSubsetImJStar.g'' n X A a f' hf0 from rfl,
-          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk,
+          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk, ContinuousMap.coe_ofClass,
           Cube.splitAtLast_fst_eq, dite_eq_ite, h_le, ↓reduceIte]
         apply f'.property.right
         apply Cube.mem_boundaryJar_of_lt_last
@@ -204,7 +204,7 @@ noncomputable def g'
         have h_nle : ¬ (y (Fin.last n) : ℝ) ≤ 1 / 2 := by
           rw [show (1 : ℝ) / 2 = 2⁻¹ by norm_num]; exact hyn
         simp only [show g'' = kerBdSubsetImJStar.g'' n X A a f' hf0 from rfl,
-          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk,
+          kerBdSubsetImJStar.g'', comp_apply, ContinuousMap.coe_mk, ContinuousMap.coe_ofClass,
           Cube.splitAtLast_fst_eq, dite_eq_ite, h_nle, ↓reduceIte]
         have y_mem_bd : (Cube.splitAtLast y).2 ∈ ∂I^n := by
           use ⟨i, Fin.lt_last_iff_ne_last.mpr hin⟩
@@ -298,8 +298,8 @@ theorem kerBdSubsetImJStar (f : π_rel (n + 1) X A a) :
           simp only [Cube.boundaryLid, Set.mem_ofPred_eq] at hy
           by_cases hyn : (Cube.splitAtLast y).fst.val ≤ (1 + t) / 2
           · -- `f'` maps the top face into `A`
-            simp only [kerBdSubsetImJStar.G'', ContinuousMap.coe_mk, dite_eq_ite, hyn,
-              ↓reduceIte]
+            simp only [kerBdSubsetImJStar.G'', ContinuousMap.coe_mk, ContinuousMap.coe_ofClass,
+              dite_eq_ite, hyn, ↓reduceIte]
             rw [Cube.splitAtLast_fst_eq, hy] at hyn
             have t1 : t.val = 1 := by
               apply le_antisymm t.property.2
@@ -311,11 +311,12 @@ theorem kerBdSubsetImJStar (f : π_rel (n + 1) X A a) :
             apply f'.property.left
             use (Fin.last _); right; exact hy
           · -- `H` maps the top face into `A`
-            simp only [kerBdSubsetImJStar.G'', Function.comp_apply, coe_mk, dite_eq_ite, hyn,
-              ↓reduceIte, Subtype.coe_prop]
+            simp only [kerBdSubsetImJStar.G'', Function.comp_apply, coe_mk,
+              ContinuousMap.coe_ofClass, dite_eq_ite, hyn, ↓reduceIte, Subtype.coe_prop]
         · intro y hy -- `y` is in the `boundaryJar`
-          simp only [kerBdSubsetImJStar.G'', Function.comp_apply, coe_mk, dite_eq_ite,
-            comp_apply, prodMap_apply, coe_id, Prod.map_apply, id_eq]
+          simp only [kerBdSubsetImJStar.G'', Function.comp_apply, coe_mk,
+            ContinuousMap.coe_ofClass, dite_eq_ite, comp_apply, prodMap_apply, coe_id,
+            Prod.map_apply, id_eq]
           by_cases hbot : y (Fin.last _) = 0
           · -- `f'` maps the bottom face to `a`
             rw [Cube.splitAtLast_fst_eq, hbot]
@@ -389,7 +390,7 @@ theorem ker_iStar_supset_im_bd (f : π_ n A a) :
         simp only [comp_apply, Function.comp_apply, coe_mk]
         congr 1
       prop' t y hy := by
-        simp only [comp_apply, coe_mk, GenLoop.const, const_apply]
+        simp only [comp_apply, coe_mk, ContinuousMap.coe_ofClass, GenLoop.const, const_apply]
         apply g'.property.right
         apply Cube.mem_boundaryJar_of_lt_last
         obtain ⟨i, hi⟩ := hy
@@ -438,7 +439,7 @@ theorem ker_iStar_subset_im_bd (f : π_ n A a) :
   congr 1  -- exact equality, no need to construct a homotopy
   ext y
   simp only [Function.comp_apply, GenLoop.mk_apply, coe_mk]
-  simp only [Cube.inclToTop, coe_mk, comp_apply,
+  simp only [Cube.inclToTop, coe_mk, ContinuousMap.coe_ofClass, comp_apply,
     Homeomorph.apply_symm_apply, Homotopy.coe_toContinuousMap, Homotopy.apply_one,
     Function.comp_apply, H]
   simp_all
