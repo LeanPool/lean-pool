@@ -3228,6 +3228,12 @@ noncomputable def gWpplitphnordimssndvStage1 (C Q : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_y_not_C : y ∉ C.fv := by
     intro h
     exact fresh_y (Finset.mem_union_left _ (h))
@@ -3764,6 +3770,12 @@ noncomputable def gWpppowset2imssndvStage1 (C Q : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_y_not_C : y ∉ C.fv := by
     intro h
     exact fresh_y (Finset.mem_union_left _ (h))

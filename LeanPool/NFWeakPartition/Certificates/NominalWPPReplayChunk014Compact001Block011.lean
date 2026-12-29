@@ -506,6 +506,12 @@ noncomputable def gHwnisoclasseqbclStage1 (A B C : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -1422,6 +1428,12 @@ noncomputable def gHnwcutclassinjclStage1 (B C D R : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_B : x ∉ B.fv := by
     intro h
     exact
@@ -1740,6 +1752,12 @@ noncomputable def gHnwcutmapf1Stage1 (D R : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_q_not_D : q ∉ D.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (h))
@@ -2533,6 +2551,15 @@ noncomputable def gHnqmap1rnStage1 (A : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact fresh_z (h)
@@ -3147,6 +3174,9 @@ noncomputable def gLefinlteq0Stage1 (A B V W : Class) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact

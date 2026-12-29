@@ -1060,6 +1060,12 @@ noncomputable def gLnquounionbStage1 (u : Var) (C R S : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_b_ne_u : b ≠ u := by
     intro h
     exact
@@ -1999,11 +2005,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Stage 1 of the certificate `gLnqordwe`, deriving `fresh_x_not_C` through `fresh_w_ne_b`. -/
+/-- Stage 1 of the certificate `gLnqordwe`, deriving `fresh_x_not_C` through `fresh_u_ne_v`. -/
 @[expose]
 noncomputable def gLnqordweStage1 (C R : Class) {Result : Type} (continuation : _ → _ → _ → _ → _ →
     _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → Result) :=
+    _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var := C.fv ∪ R.fv
   let x : Var := freshVar proofSupport 0
@@ -2046,6 +2052,30 @@ noncomputable def gLnqordweStage1 (C R : Class) {Result : Type} (continuation : 
     by
     change freshVar proofSupport 7 ∉ proofSupport
     exact freshVar_not_mem proofSupport 7
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_t :
+    t ∉ proofSupport :=
+    fresh_t
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_x_not_C : x ∉ C.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
@@ -2154,6 +2184,22 @@ noncomputable def gLnqordweStage1 (C R : Class) {Result : Type} (continuation : 
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 7
     exact freshVar_injective proofSupport (i := 3) (j := 7) (by decide)
+  exact continuation fresh_x_not_C fresh_x_not_R fresh_y_not_C fresh_y_not_R fresh_z_not_C
+      fresh_z_not_R fresh_u_not_C fresh_u_not_R fresh_t_not_C fresh_t_not_R fresh_w_not_C
+      fresh_w_not_R fresh_b_not_C fresh_b_not_R fresh_v_not_C fresh_v_not_R fresh_x_ne_y
+      fresh_x_ne_z fresh_x_ne_u fresh_x_ne_t fresh_x_ne_w fresh_x_ne_b fresh_x_ne_v fresh_y_ne_z
+      fresh_y_ne_u fresh_y_ne_t fresh_y_ne_v fresh_z_ne_u fresh_u_ne_t fresh_u_ne_w fresh_u_ne_v
+
+/-- Stage 2 of the certificate `gLnqordwe`, deriving `fresh_t_ne_w` through `fresh_w_ne_b`. -/
+@[expose]
+noncomputable def gLnqordweStage2 (C R : Class) {Result : Type}
+    (continuation : _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var := C.fv ∪ R.fv
+  let t : Var := freshVar proofSupport 4
+  let w : Var := freshVar proofSupport 5
+  let b : Var := freshVar proofSupport 6
+  let v : Var := freshVar proofSupport 7
   have fresh_t_ne_w : t ≠ w :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 5
@@ -2166,16 +2212,11 @@ noncomputable def gLnqordweStage1 (C R : Class) {Result : Type} (continuation : 
     by
     change freshVar proofSupport 5 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 5) (j := 6) (by decide)
-  exact continuation fresh_x_not_C fresh_x_not_R fresh_y_not_C fresh_y_not_R fresh_z_not_C
-      fresh_z_not_R fresh_u_not_C fresh_u_not_R fresh_t_not_C fresh_t_not_R fresh_w_not_C
-      fresh_w_not_R fresh_b_not_C fresh_b_not_R fresh_v_not_C fresh_v_not_R fresh_x_ne_y
-      fresh_x_ne_z fresh_x_ne_u fresh_x_ne_t fresh_x_ne_w fresh_x_ne_b fresh_x_ne_v fresh_y_ne_z
-      fresh_y_ne_u fresh_y_ne_t fresh_y_ne_v fresh_z_ne_u fresh_u_ne_t fresh_u_ne_w fresh_u_ne_v
-      fresh_t_ne_w fresh_t_ne_v fresh_w_ne_b
+  exact continuation fresh_t_ne_w fresh_t_ne_v fresh_w_ne_b
 
-/-- Stage 2 of the certificate `gLnqordwe`, deriving `fresh_y_ne_x` through `dv_cache_0011`. -/
+/-- Stage 3 of the certificate `gLnqordwe`, deriving `fresh_y_ne_x` through `dv_cache_0011`. -/
 @[expose]
-noncomputable def gLnqordweStage2 (C R : Class) (dv_C_R : Disjoint C.fv R.fv)
+noncomputable def gLnqordweStage3 (C R : Class) (dv_C_R : Disjoint C.fv R.fv)
     (x y z u t w b v : Var) (fresh_w_not_C : w ∉ C.fv) (fresh_w_not_R : w ∉ R.fv)
     (fresh_b_not_C : b ∉ C.fv) (fresh_b_not_R : b ∉ R.fv) (fresh_x_ne_y : x ≠ y)
     (fresh_x_ne_z : x ≠ z) (fresh_x_ne_u : x ≠ u) (fresh_x_ne_t : x ≠ t) (fresh_x_ne_w : x ≠ w)
@@ -2357,9 +2398,9 @@ noncomputable def gLnqordweStage2 (C R : Class) (dv_C_R : Disjoint C.fv R.fv)
       dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
       dv_cache_0011
 
-/-- Stage 3 of the certificate `gLnqordwe`, deriving `dv_cache_0012` through `dv_cache_0028`. -/
+/-- Stage 4 of the certificate `gLnqordwe`, deriving `dv_cache_0012` through `dv_cache_0028`. -/
 @[expose]
-noncomputable def gLnqordweStage3 (C R : Class) (x y u t w v : Var) (fresh_y_not_C : y ∉ C.fv)
+noncomputable def gLnqordweStage4 (C R : Class) (x y u t w v : Var) (fresh_y_not_C : y ∉ C.fv)
     (fresh_y_not_R : y ∉ R.fv) (fresh_u_not_C : u ∉ C.fv) (fresh_u_not_R : u ∉ R.fv)
     (fresh_t_not_C : t ∉ C.fv) (fresh_t_not_R : t ∉ R.fv) (fresh_v_not_C : v ∉ C.fv)
     (fresh_v_not_R : v ∉ R.fv) (fresh_u_ne_x : u ≠ x) (fresh_t_ne_x : t ≠ x) (fresh_w_ne_x : w ≠ x)
@@ -2524,9 +2565,9 @@ noncomputable def gLnqordweStage3 (C R : Class) (x y u t w v : Var) (fresh_y_not
       dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
       dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
 
-/-- Stage 4 of the certificate `gLnqordwe`, deriving `dv_cache_0029` through `dv_cache_0035`. -/
+/-- Stage 5 of the certificate `gLnqordwe`, deriving `dv_cache_0029` through `dv_cache_0035`. -/
 @[expose]
-noncomputable def gLnqordweStage4 (C R : Class) (x y z u t v : Var) (fresh_y_not_C : y ∉ C.fv)
+noncomputable def gLnqordweStage5 (C R : Class) (x y z u t v : Var) (fresh_y_not_C : y ∉ C.fv)
     (fresh_y_not_R : y ∉ R.fv) (fresh_z_not_R : z ∉ R.fv) (fresh_t_not_R : t ∉ R.fv)
     (fresh_v_not_C : v ∉ C.fv) (fresh_v_not_R : v ∉ R.fv) (fresh_y_ne_x : y ≠ x)
     (fresh_z_ne_x : z ≠ x) (fresh_t_ne_x : t ≠ x) (fresh_v_ne_x : v ≠ x) (fresh_y_ne_z : y ≠ z)
@@ -2696,9 +2737,9 @@ noncomputable def gLnqordweStage4 (C R : Class) (x y z u t v : Var) (fresh_y_not
   exact continuation dv_cache_0029 dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
       dv_cache_0034 dv_cache_0035
 
-/-- Stage 5 of the certificate `gLnqordwe`, deriving `dv_cache_0036` through `dv_cache_0048`. -/
+/-- Stage 6 of the certificate `gLnqordwe`, deriving `dv_cache_0036` through `dv_cache_0048`. -/
 @[expose]
-noncomputable def gLnqordweStage5 (C R : Class) (x y z u : Var) (fresh_x_not_C : x ∉ C.fv)
+noncomputable def gLnqordweStage6 (C R : Class) (x y z u : Var) (fresh_x_not_C : x ∉ C.fv)
     (fresh_x_not_R : x ∉ R.fv) (fresh_y_not_C : y ∉ C.fv) (fresh_y_not_R : y ∉ R.fv)
     (fresh_z_not_C : z ∉ C.fv) (fresh_z_not_R : z ∉ R.fv) (fresh_u_not_C : u ∉ C.fv)
     (fresh_u_not_R : u ∉ R.fv) (fresh_x_ne_y : x ≠ y) (fresh_x_ne_z : x ≠ z) (fresh_z_ne_x : z ≠ x)
@@ -2880,9 +2921,9 @@ noncomputable def gLnqordweStage5 (C R : Class) (x y z u : Var) (fresh_x_not_C :
       dv_cache_0041 dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046
       dv_cache_0047 dv_cache_0048
 
-/-- Stage 6 of the certificate `gLnqordwe`, deriving `p0000` through `p0076`. -/
+/-- Stage 7 of the certificate `gLnqordwe`, deriving `p0000` through `p0076`. -/
 @[expose]
-noncomputable def gLnqordweStage6 (C R : Class) (x u t w b : Var)
+noncomputable def gLnqordweStage7 (C R : Class) (x u t w b : Var)
     (dv_cache_0001 : Disjoint (C).fv (R).fv) (dv_cache_0002 : w ∉ ((synCuni (.cv x))).fv)
     (dv_cache_0003 : b ∉ ((Class.cv x)).fv) (dv_cache_0004 : Disjoint (C).fv ((Class.cv b)).fv)
     (dv_cache_0005 : w ∉ (C).fv) (dv_cache_0006 : Disjoint ((Class.cv b)).fv (R).fv)
@@ -3061,9 +3102,9 @@ noncomputable def gLnqordweStage6 (C R : Class) (x u t w b : Var)
       p0028 p0075
   exact continuation p0002 p0007 p0012 p0017 p0018 p0019 p0022 p0076
 
-/-- Stage 7 of the certificate `gLnqordwe`, deriving `p0077_e01_recanon` through `p0127`. -/
+/-- Stage 8 of the certificate `gLnqordwe`, deriving `p0077_e01_recanon` through `p0127`. -/
 @[expose]
-noncomputable def gLnqordweStage7 (C R : Class) (x y u t w v : Var)
+noncomputable def gLnqordweStage8 (C R : Class) (x y u t w v : Var)
     (dv_cache_0001 : Disjoint (C).fv (R).fv) (dv_cache_0005 : w ∉ (C).fv)
     (dv_cache_0012 : u ∉ (C).fv) (dv_cache_0013 : t ∉ (C).fv)
     (dv_cache_0014 : u ∉ ((synCdif R (synCcnv R))).fv)
@@ -3245,9 +3286,9 @@ noncomputable def gLnqordweStage7 (C R : Class) (x y u t w v : Var)
       (synWbr (.cv y) (synClnqord R C) (synCec (.cv u) (synClnker R)))
   exact continuation p0077 p0100 p0115 p0120 p0121 p0124 p0125 p0126 p0127
 
-/-- Stage 8 of the certificate `gLnqordwe`, deriving `p0128` through `p0211`. -/
+/-- Stage 9 of the certificate `gLnqordwe`, deriving `p0128` through `p0211`. -/
 @[expose]
-noncomputable def gLnqordweStage8 (C R : Class) (x y u t v : Var)
+noncomputable def gLnqordweStage9 (C R : Class) (x y u t v : Var)
     (dv_cache_0001 : Disjoint (C).fv (R).fv) (p0121 : _) (p0124 : _) (p0125 : _) (p0126 : _)
     (p0127 : _) {Result : Type} (continuation : _ → _ → _ → _ → _ → Result) :=
   show Result from by
@@ -3427,9 +3468,9 @@ noncomputable def gLnqordweStage8 (C R : Class) (x y u t v : Var)
   have p0211 := @gSyl syntaxFormula0018 syntaxFormula0016 syntaxFormula0014 p0209 p0210
   exact continuation p0191 p0202 p0207 p0208 p0211
 
-/-- Stage 9 of the certificate `gLnqordwe`, deriving `p0212` through `p0285`. -/
+/-- Stage 10 of the certificate `gLnqordwe`, deriving `p0212` through `p0285`. -/
 @[expose]
-noncomputable def gLnqordweStage9 (C R : Class) (x y u t v : Var)
+noncomputable def gLnqordweStage10 (C R : Class) (x y u t v : Var)
     (dv_cache_0001 : Disjoint (C).fv (R).fv) (p0120 : _) (p0191 : _) (p0202 : _) (p0207 : _)
     (p0208 : _) (p0211 : _) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
@@ -3609,9 +3650,9 @@ noncomputable def gLnqordweStage9 (C R : Class) (x y u t v : Var)
   have p0285 := @gSimpl syntaxFormula0014 syntaxFormula0015
   exact continuation p0223 p0228 p0273 p0274 p0283 p0284 p0285
 
-/-- Stage 10 of the certificate `gLnqordwe`, deriving `p0286` through `p0365`. -/
+/-- Stage 11 of the certificate `gLnqordwe`, deriving `p0286` through `p0365`. -/
 @[expose]
-noncomputable def gLnqordweStage10 (C R : Class) (x y u t v : Var)
+noncomputable def gLnqordweStage11 (C R : Class) (x y u t v : Var)
     (dv_cache_0001 : Disjoint (C).fv (R).fv) (p0273 : _) (p0274 : _) (p0283 : _) (p0284 : _)
     (p0285 : _) {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
   show Result from by
@@ -3791,23 +3832,17 @@ noncomputable def gLnqordweStage10 (C R : Class) (x y u t v : Var)
   have p0365 := @gSimpr syntaxFormula0016 syntaxFormula0017
   exact continuation p0352 p0363 p0364 p0365
 
-/-- Stage 11 of the certificate `gLnqordwe`, deriving `p0366` through `p0398`. -/
+/-- Stage 12 of the certificate `gLnqordwe`, deriving `p0366` through `p0398`. -/
 @[expose]
-noncomputable def gLnqordweStage11 (C R : Class) (x y z u t v : Var) (dv_cache_0013 : t ∉ (C).fv)
+noncomputable def gLnqordweStage12 (C R : Class) (x y z u t v : Var) (dv_cache_0013 : t ∉ (C).fv)
     (dv_cache_0028 : t ∉ ((Class.cv v)).fv) (dv_cache_0029 : _)
     (dv_cache_0030 : v ∉ ((Wff.classEq (.cv y) (synCec (.cv u) (synClnker R)))).fv)
     (dv_cache_0031 : _) (dv_cache_0032 : _)
     (dv_cache_0033 : y ∉ ((Wff.classEq (.cv z) (synCec (.cv u) (synClnker R)))).fv)
     (dv_cache_0034 : z ∉ ((synCec (.cv u) (synClnker R))).fv)
     (dv_cache_0035 : z ∉ ((Class.cv x)).fv) (dv_cache_0036 : _) (dv_cache_0037 : _)
-    (dv_cache_0038 : _) (p0077 : Nominal.NPrf (.imp (synWa (synWa (synWa (synWa (.classMem R
-    (synCvv)) (.classMem C (synCvv))) (synWa (synWa (synWa (synWbr R (synCref) C) (synWbr R
-    (synCtrans) C)) (synWbr R (synCconnex) C)) (synWss R (synCxp C C)))) (synWbr (synCdif R (synCcnv
-    R)) (synCfound) C)) (synWa (synWss (.cv x) (synClnquo R C)) (synWne (.cv x) (synC0)))) (synWrex
-    u C (synWa (.classMem (.cv u) (synCuni (.cv x))) (synWral t C (.imp (synWa (.classMem (.cv t)
-    (synCuni (.cv x))) (synWbr (.cv t) (synCdif R (synCcnv R)) (.cv u))) (.objEq t u)))))))
-    (p0100 : _) (p0115 : _) (p0223 : _) (p0228 : _) (p0352 : _) (p0363 : _) (p0364 : _) (p0365 : _)
-    {Result : Type} (continuation : _ → Result) :=
+    (dv_cache_0038 : _) (p0077 : _) (p0100 : _) (p0115 : _) (p0223 : _) (p0228 : _) (p0352 : _)
+    (p0363 : _) (p0364 : _) (p0365 : _) {Result : Type} (continuation : _ → Result) :=
   show Result from by
   let syntaxFormula0000 : Wff :=
     (synWa (synWa (synWbr R (synCref) C) (synWbr R (synCtrans) C))
@@ -3849,6 +3884,11 @@ noncomputable def gLnqordweStage11 (C R : Class) (x y z u t v : Var) (dv_cache_0
   let syntaxFormula0029 : Wff :=
     (synWral y (.cv x)
       (.imp (synWbr (.cv y) (synClnqord R C) (.cv z)) (.classEq (.cv y) (.cv z))))
+  have p0077 :
+    Nominal.NPrf (.imp syntaxFormula0004 (synWrex u C (synWa (.classMem (.cv u) (synCuni (.cv x)))
+      (synWral t C (.imp (synWa (.classMem (.cv t) (synCuni (.cv x))) (synWbr (.cv t) (synCdif R
+      (synCcnv R)) (.cv u))) (.objEq t u)))))) :=
+    p0077
   have p0366 :=
     @gSimpl (.classMem (.cv v) C) (.classEq (.cv y) (synCec (.cv v) (synClnker R)))
   have p0367 :=
@@ -3964,19 +4004,14 @@ noncomputable def gLnqordweStage11 (C R : Class) (x y z u t v : Var) (dv_cache_0
       p0398_e00_recanon p0397
   exact continuation p0398
 
-/-- Stage 12 of the certificate `gLnqordwe`, deriving `p0399_e02_recanon` through `p0406`. -/
+/-- Stage 13 of the certificate `gLnqordwe`, deriving `p0399_e02_recanon` through `p0406`. -/
 @[expose]
-noncomputable def gLnqordweStage12 (C R : Class) (x y z : Var)
+noncomputable def gLnqordweStage13 (C R : Class) (x y z : Var)
     (dv_cache_0039 : x ∉ ((synClnquo R C)).fv) (dv_cache_0040 : y ∉ ((synClnquo R C)).fv)
     (dv_cache_0041 : z ∉ ((synClnquo R C)).fv) (dv_cache_0042 : x ∉ ((synClnqord R C)).fv)
     (dv_cache_0043 : y ∉ ((synClnqord R C)).fv) (dv_cache_0044 : z ∉ ((synClnqord R C)).fv)
     (dv_cache_0045 : _) (dv_cache_0046 : x ≠ y) (dv_cache_0047 : x ≠ z) (dv_cache_0048 : y ≠ z)
-    (p0002 : _) (p0007 : _) (p0012 : _) (p0398 : Nominal.NPrf (.imp (synWa (synWa (synWa (synWa
-    (.classMem R (synCvv)) (.classMem C (synCvv))) (synWa (synWa (synWa (synWbr R (synCref) C)
-    (synWbr R (synCtrans) C)) (synWbr R (synCconnex) C)) (synWss R (synCxp C C)))) (synWbr (synCdif
-    R (synCcnv R)) (synCfound) C)) (synWa (synWss (.cv x) (synClnquo R C)) (synWne (.cv x)
-    (synC0)))) (synWrex z (.cv x) (synWral y (.cv x) (.imp (synWbr (.cv y) (synClnqord R C) (.cv z))
-    (.classEq (.cv y) (.cv z))))))) {Result : Type} (continuation : _ → Result) :=
+    (p0002 : _) (p0007 : _) (p0012 : _) (p0398 : _) {Result : Type} (continuation : _ → Result) :=
   show Result from by
   let syntaxFormula0000 : Wff :=
     (synWa (synWa (synWbr R (synCref) C) (synWbr R (synCtrans) C))
@@ -3989,9 +4024,15 @@ noncomputable def gLnqordweStage12 (C R : Class) (x y z : Var)
   let syntaxFormula0004 : Wff :=
     (synWa syntaxFormula0003
       (synWa (synWss (.cv x) (synClnquo R C)) (synWne (.cv x) (synC0))))
+  let syntaxFormula0029 : Wff :=
+    (synWral y (.cv x)
+      (.imp (synWbr (.cv y) (synClnqord R C) (.cv z)) (.classEq (.cv y) (.cv z))))
   let syntaxFormula0030 : Wff :=
     (synWa (synWbr (synClnqord R C) (synCstrict) (synClnquo R C))
       (synWbr (synClnqord R C) (synCfound) (synClnquo R C)))
+  have p0398 :
+    Nominal.NPrf (.imp syntaxFormula0004 (synWrex z (.cv x) syntaxFormula0029)) :=
+    p0398
   have p0399_e02_recanon :
     Nominal.NPrf
       (.imp syntaxFormula0004 (synWrex z (.cv x) (synWral y (.cv x)
@@ -4064,8 +4105,9 @@ noncomputable def gLnqordwe (C : Class) (R : Class) (dv_C_R : Disjoint C.fv R.fv
       fresh_w_not_C fresh_w_not_R fresh_b_not_C fresh_b_not_R fresh_v_not_C fresh_v_not_R
       fresh_x_ne_y fresh_x_ne_z fresh_x_ne_u fresh_x_ne_t fresh_x_ne_w fresh_x_ne_b fresh_x_ne_v
       fresh_y_ne_z fresh_y_ne_u fresh_y_ne_t fresh_y_ne_v fresh_z_ne_u fresh_u_ne_t fresh_u_ne_w
-      fresh_u_ne_v fresh_t_ne_w fresh_t_ne_v fresh_w_ne_b ↦ ?_
-  refine gLnqordweStage2 C R dv_C_R x y z u t w b v fresh_w_not_C fresh_w_not_R fresh_b_not_C
+      fresh_u_ne_v ↦ ?_
+  refine gLnqordweStage2 C R fun fresh_t_ne_w fresh_t_ne_v fresh_w_ne_b ↦ ?_
+  refine gLnqordweStage3 C R dv_C_R x y z u t w b v fresh_w_not_C fresh_w_not_R fresh_b_not_C
       fresh_b_not_R fresh_x_ne_y fresh_x_ne_z fresh_x_ne_u fresh_x_ne_t fresh_x_ne_w fresh_x_ne_b
       fresh_x_ne_v fresh_y_ne_z fresh_y_ne_u fresh_y_ne_v fresh_z_ne_u fresh_u_ne_t fresh_u_ne_w
       fresh_u_ne_v fresh_t_ne_w fresh_t_ne_v fresh_w_ne_b fun fresh_y_ne_x fresh_z_ne_x fresh_u_ne_x
@@ -4073,42 +4115,42 @@ noncomputable def gLnqordwe (C : Class) (R : Class) (dv_C_R : Disjoint C.fv R.fv
       fresh_t_ne_u fresh_w_ne_u fresh_v_ne_u fresh_w_ne_t fresh_v_ne_t dv_cache_0001 dv_cache_0002
       dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008
       dv_cache_0009 dv_cache_0010 dv_cache_0011 ↦ ?_
-  refine gLnqordweStage3 C R x y u t w v fresh_y_not_C fresh_y_not_R fresh_u_not_C fresh_u_not_R
+  refine gLnqordweStage4 C R x y u t w v fresh_y_not_C fresh_y_not_R fresh_u_not_C fresh_u_not_R
       fresh_t_not_C fresh_t_not_R fresh_v_not_C fresh_v_not_R fresh_u_ne_x fresh_t_ne_x fresh_w_ne_x
       fresh_v_ne_y fresh_u_ne_t fresh_u_ne_w fresh_w_ne_u fresh_t_ne_w fresh_w_ne_t fresh_t_ne_v fun
       dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
       dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
       dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 ↦ ?_
-  refine gLnqordweStage4 C R x y z u t v fresh_y_not_C fresh_y_not_R fresh_z_not_R fresh_t_not_R
+  refine gLnqordweStage5 C R x y z u t v fresh_y_not_C fresh_y_not_R fresh_z_not_R fresh_t_not_R
       fresh_v_not_C fresh_v_not_R fresh_y_ne_x fresh_z_ne_x fresh_t_ne_x fresh_v_ne_x fresh_y_ne_z
       fresh_y_ne_u fresh_y_ne_t fresh_v_ne_y fresh_z_ne_u fresh_t_ne_u fresh_v_ne_u fresh_t_ne_v
       fresh_v_ne_t fun dv_cache_0029 dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
       dv_cache_0034 dv_cache_0035 ↦ ?_
-  refine gLnqordweStage5 C R x y z u fresh_x_not_C fresh_x_not_R fresh_y_not_C fresh_y_not_R
+  refine gLnqordweStage6 C R x y z u fresh_x_not_C fresh_x_not_R fresh_y_not_C fresh_y_not_R
       fresh_z_not_C fresh_z_not_R fresh_u_not_C fresh_u_not_R fresh_x_ne_y fresh_x_ne_z fresh_z_ne_x
       fresh_u_ne_x fresh_y_ne_z fresh_z_ne_y fresh_u_ne_y fresh_z_ne_u fresh_u_ne_z fun
       dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
       dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
       dv_cache_0048 ↦ ?_
-  refine gLnqordweStage6 C R x u t w b dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+  refine gLnqordweStage7 C R x u t w b dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
       dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
       dv_cache_0011 fun p0002 p0007 p0012 p0017 p0018 p0019 p0022 p0076 ↦ ?_
-  refine gLnqordweStage7 C R x y u t w v dv_cache_0001 dv_cache_0005 dv_cache_0012 dv_cache_0013
+  refine gLnqordweStage8 C R x y u t w v dv_cache_0001 dv_cache_0005 dv_cache_0012 dv_cache_0013
       dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019
       dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025
       dv_cache_0026 dv_cache_0027 p0017 p0018 p0019 p0022 p0076 fun p0077 p0100 p0115 p0120 p0121
       p0124 p0125 p0126 p0127 ↦ ?_
-  refine gLnqordweStage8 C R x y u t v dv_cache_0001 p0121 p0124 p0125 p0126 p0127 fun p0191 p0202
+  refine gLnqordweStage9 C R x y u t v dv_cache_0001 p0121 p0124 p0125 p0126 p0127 fun p0191 p0202
       p0207 p0208 p0211 ↦ ?_
-  refine gLnqordweStage9 C R x y u t v dv_cache_0001 p0120 p0191 p0202 p0207 p0208 p0211 fun p0223
+  refine gLnqordweStage10 C R x y u t v dv_cache_0001 p0120 p0191 p0202 p0207 p0208 p0211 fun p0223
       p0228 p0273 p0274 p0283 p0284 p0285 ↦ ?_
-  refine gLnqordweStage10 C R x y u t v dv_cache_0001 p0273 p0274 p0283 p0284 p0285 fun p0352 p0363
+  refine gLnqordweStage11 C R x y u t v dv_cache_0001 p0273 p0274 p0283 p0284 p0285 fun p0352 p0363
       p0364 p0365 ↦ ?_
-  refine gLnqordweStage11 C R x y z u t v dv_cache_0013 dv_cache_0028 dv_cache_0029 dv_cache_0030
+  refine gLnqordweStage12 C R x y z u t v dv_cache_0013 dv_cache_0028 dv_cache_0029 dv_cache_0030
       dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036
       dv_cache_0037 dv_cache_0038 p0077 p0100 p0115 p0223 p0228 p0352 p0363 p0364 p0365 fun
       p0398 ↦ ?_
-  refine gLnqordweStage12 C R x y z dv_cache_0039 dv_cache_0040 dv_cache_0041 dv_cache_0042
+  refine gLnqordweStage13 C R x y z dv_cache_0039 dv_cache_0040 dv_cache_0041 dv_cache_0042
       dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047 dv_cache_0048 p0002
       p0007 p0012 p0398 fun p0406 ↦ ?_
   exact p0406

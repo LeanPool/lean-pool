@@ -39,6 +39,9 @@ noncomputable def gWeincsegcutorwholendvStage1 (x y : Var) (D R : Class) {Result
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -792,6 +795,9 @@ noncomputable def gElwecutisoclterminalndvStage1 (x u : Var) (D R S E K : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
   have fresh_h_ne_x : h ≠ x := by
     intro h
     exact
@@ -1169,6 +1175,9 @@ noncomputable def gWecutisouniondmcutorwholendvStage1 (y : Var) (D R S E : Class
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_x_ne_y : x ≠ y := by
     intro h
     exact
@@ -1462,6 +1471,9 @@ noncomputable def gWecutisounionrncutorwholendvStage1 (u : Var) (D R S E : Class
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_x_ne_u : x ≠ u := by
     intro h
     exact
@@ -1949,6 +1961,12 @@ noncomputable def gWecutisogenrawclStage1 (A B C : Class) (f r : Var) {Result : 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_v_not_A : v ∉ A.fv := by
     intro h
     exact
@@ -2679,6 +2697,9 @@ noncomputable def gWecutisogenrangedecodeStage1 (x : Var) (B D R : Class) {Resul
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_u_ne_x : u ≠ x := by
     intro h
     exact

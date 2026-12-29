@@ -149,13 +149,13 @@ noncomputable def gCfbhnqinjcodecoverddndvStage1Stage1 (u : Var) (P : Class) (k 
 /-- Stage 2 of the certificate `gCfbhnqinjcodecoverddndvStage1`, deriving `fresh_k_ne_a` through
 `dv_cache_0014`. -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage1Stage2 (u : Var) (P : Class) (k : Var)
-    (dv_P_u : u ∉ P.fv) (r y x f a : Var) (fresh_r_ne_u : r ≠ u) (fresh_y_ne_u : y ≠ u)
-    (fresh_y_ne_k : y ≠ k) (fresh_x_ne_u : x ≠ u) (fresh_x_ne_k : x ≠ k) (fresh_f_ne_u : f ≠ u)
-    (fresh_f_ne_k : f ≠ k) (fresh_a_ne_k : a ≠ k) (fresh_r_ne_y : r ≠ y) (fresh_r_ne_x : r ≠ x)
-    (fresh_r_ne_f : r ≠ f) (fresh_y_ne_x : y ≠ x) (fresh_y_ne_f : y ≠ f) (fresh_x_ne_f : x ≠ f)
-    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → Result) :=
+noncomputable def gCfbhnqinjcodecoverddndvStage1Stage2 (u : Var) (P : Class) (k r y x f a : Var)
+    (dv_P_u : u ∉ P.fv) (fresh_r_ne_u : r ≠ u) (fresh_y_ne_u : y ≠ u) (fresh_y_ne_k : y ≠ k)
+    (fresh_x_ne_u : x ≠ u) (fresh_x_ne_k : x ≠ k) (fresh_f_ne_u : f ≠ u) (fresh_f_ne_k : f ≠ k)
+    (fresh_a_ne_k : a ≠ k) (fresh_r_ne_y : r ≠ y) (fresh_r_ne_x : r ≠ x) (fresh_r_ne_f : r ≠ f)
+    (fresh_y_ne_x : y ≠ x) (fresh_y_ne_f : y ≠ f) (fresh_x_ne_f : x ≠ f) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → Result) :=
   show Result from by
   have fresh_k_ne_a : k ≠ a := Ne.symm fresh_a_ne_k
   have fresh_y_ne_r : y ≠ r := Ne.symm fresh_r_ne_y
@@ -486,9 +486,9 @@ noncomputable def gCfbhnqinjcodecoverddndvStage1Stage3 (u k r y x f : Var) (fres
 `p0027`. -/
 @[expose]
 noncomputable def gCfbhnqinjcodecoverddndvStage1Stage4 (u : Var) (P : Class) (k : Var) (Y : Class)
-    (hyp_cfbhnqinjcodecoverddndv_1 : Nominal.NPrf (.classMem P (synCvv)))
-    (hyp_cfbhnqinjcodecoverddndv_2 : Nominal.NPrf (.classMem Y (synCvv))) (a : Var)
-    (fresh_a_ne_u : a ≠ u) (fresh_a_ne_k : a ≠ k) (fresh_k_ne_a : k ≠ a) (fresh_a_not_Y : a ∉ Y.fv)
+    (a : Var) (hyp_cfbhnqinjcodecoverddndv_1 : Nominal.NPrf (.classMem P (synCvv)))
+    (hyp_cfbhnqinjcodecoverddndv_2 : Nominal.NPrf (.classMem Y (synCvv))) (fresh_a_ne_u : a ≠ u)
+    (fresh_a_ne_k : a ≠ k) (fresh_k_ne_a : k ≠ a) (fresh_a_not_Y : a ∉ Y.fv)
     (dv_cache_0001 : u ∉ (P).fv) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ →
     _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
@@ -1582,8 +1582,8 @@ noncomputable def gCfbhnqinjcodecoverddndvStage1Stage9 (u : Var) (P : Class) (k 
 -/
 @[expose]
 noncomputable def gCfbhnqinjcodecoverddndvStage1Stage10 (u : Var) (P : Class) (k : Var) (Y : Class)
-    (hyp_cfbhnqinjcodecoverddndv_1 : Nominal.NPrf (.classMem P (synCvv)))
-    (hyp_cfbhnqinjcodecoverddndv_2 : Nominal.NPrf (.classMem Y (synCvv))) (a : Var)
+    (a : Var) (hyp_cfbhnqinjcodecoverddndv_1 : Nominal.NPrf (.classMem P (synCvv)))
+    (hyp_cfbhnqinjcodecoverddndv_2 : Nominal.NPrf (.classMem Y (synCvv)))
     (dv_cache_0022 : a ∉ ((synChwcn (synCrn (.cv k)))).fv) (dv_cache_0023 : a ∉ ((synChwcn Y)).fv)
     (dv_cache_0024 : a ∉ ((synWf1 (.cv k) (synCfv (synC2nd) (.cv u)) Y)).fv) (p0003 : _) (p0010 : _)
     (p0286 : _) (p0288 : _) (p0320 : _) (p0324 : _) {Result : Type}
@@ -1759,7 +1759,7 @@ noncomputable def gCfbhnqinjcodecoverddndvStage1 (u : Var) (P : Class) (k : Var)
       fresh_y_ne_k fresh_x_ne_u fresh_x_ne_k fresh_f_ne_u fresh_f_ne_k fresh_a_ne_u fresh_a_ne_k
       fresh_a_not_Y fresh_r_ne_y fresh_r_ne_x fresh_r_ne_f fresh_y_ne_x fresh_y_ne_f
       fresh_x_ne_f ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage1Stage2 u P k dv_P_u r y x f a fresh_r_ne_u fresh_y_ne_u
+  refine gCfbhnqinjcodecoverddndvStage1Stage2 u P k r y x f a dv_P_u fresh_r_ne_u fresh_y_ne_u
       fresh_y_ne_k fresh_x_ne_u fresh_x_ne_k fresh_f_ne_u fresh_f_ne_k fresh_a_ne_k fresh_r_ne_y
       fresh_r_ne_x fresh_r_ne_f fresh_y_ne_x fresh_y_ne_f fresh_x_ne_f fun fresh_k_ne_a fresh_y_ne_r
       fresh_x_ne_r fresh_f_ne_r fresh_x_ne_y fresh_f_ne_y fresh_f_ne_x dv_cache_0001 dv_cache_0002
@@ -1769,8 +1769,8 @@ noncomputable def gCfbhnqinjcodecoverddndvStage1 (u : Var) (P : Class) (k : Var)
       fresh_y_ne_k fresh_x_ne_u fresh_x_ne_k fresh_f_ne_u fresh_f_ne_k fresh_y_ne_r fresh_x_ne_r
       fresh_f_ne_r fresh_x_ne_y fresh_f_ne_y fresh_f_ne_x fun dv_cache_0015 dv_cache_0016
       dv_cache_0017 dv_cache_0018 dv_cache_0019 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage1Stage4 u P k Y hyp_cfbhnqinjcodecoverddndv_1
-      hyp_cfbhnqinjcodecoverddndv_2 a fresh_a_ne_u fresh_a_ne_k fresh_k_ne_a fresh_a_not_Y
+  refine gCfbhnqinjcodecoverddndvStage1Stage4 u P k Y a hyp_cfbhnqinjcodecoverddndv_1
+      hyp_cfbhnqinjcodecoverddndv_2 fresh_a_ne_u fresh_a_ne_k fresh_k_ne_a fresh_a_not_Y
       dv_cache_0001 fun dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 p0000
       p0001 p0003 p0005 p0006 p0008 p0010 p0011 p0013 p0014 p0022 p0023 p0025 p0027 ↦ ?_
   refine gCfbhnqinjcodecoverddndvStage1Stage5 u P k Y p0008 p0025 p0027 fun p0036 p0042 p0050 p0052
@@ -1791,8 +1791,8 @@ noncomputable def gCfbhnqinjcodecoverddndvStage1 (u : Var) (P : Class) (k : Var)
   refine gCfbhnqinjcodecoverddndvStage1Stage9 u P k Y a dv_cache_0020 dv_cache_0021 p0005 p0014
       p0082 p0095 p0159 p0164 p0217 p0223 fun p0282 p0286 p0288 p0291 p0292 p0296 p0306 p0310 p0320
       p0324 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage1Stage10 u P k Y hyp_cfbhnqinjcodecoverddndv_1
-      hyp_cfbhnqinjcodecoverddndv_2 a dv_cache_0022 dv_cache_0023 dv_cache_0024 p0003 p0010 p0286
+  refine gCfbhnqinjcodecoverddndvStage1Stage10 u P k Y a hyp_cfbhnqinjcodecoverddndv_1
+      hyp_cfbhnqinjcodecoverddndv_2 dv_cache_0022 dv_cache_0023 dv_cache_0024 p0003 p0010 p0286
       p0288 p0320 p0324 fun p0330 p0340 p0346 p0348 p0359 p0360 p0363 ↦ ?_
   exact
     continuation p0000 p0001 p0006 p0010 p0011 p0013 p0022 p0023 p0036 p0050 p0069 p0082
@@ -1986,13 +1986,13 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2Stage1 (u : Var) (P : Class) (k 
 /-- Stage 2 of the certificate `gCfbhnqinjcodecoverddndvStage2`, deriving `fresh_u_ne_a` through
 `dv_cache_0034`. -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage2Stage2 (u : Var) (P Y : Class) (dv_P_u : u ∉ P.fv)
-    (y x a z p q h : Var) (fresh_x_ne_u : x ≠ u) (fresh_x_not_P : x ∉ P.fv)
-    (fresh_x_not_Y : x ∉ Y.fv) (fresh_a_ne_u : a ≠ u) (fresh_y_ne_x : y ≠ x) (fresh_y_ne_p : y ≠ p)
-    (fresh_y_ne_q : y ≠ q) (fresh_y_ne_h : y ≠ h) (fresh_x_ne_p : x ≠ p) (fresh_x_ne_q : x ≠ q)
-    (fresh_x_ne_h : x ≠ h) (fresh_z_ne_p : z ≠ p) (fresh_z_ne_q : z ≠ q) (fresh_p_ne_q : p ≠ q)
-    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → Result) :=
+noncomputable def gCfbhnqinjcodecoverddndvStage2Stage2 (u : Var) (P Y : Class) (y x a z p q h : Var)
+    (dv_P_u : u ∉ P.fv) (fresh_x_ne_u : x ≠ u) (fresh_x_not_P : x ∉ P.fv) (fresh_x_not_Y : x ∉ Y.fv)
+    (fresh_a_ne_u : a ≠ u) (fresh_y_ne_x : y ≠ x) (fresh_y_ne_p : y ≠ p) (fresh_y_ne_q : y ≠ q)
+    (fresh_y_ne_h : y ≠ h) (fresh_x_ne_p : x ≠ p) (fresh_x_ne_q : x ≠ q) (fresh_x_ne_h : x ≠ h)
+    (fresh_z_ne_p : z ≠ p) (fresh_z_ne_q : z ≠ q) (fresh_p_ne_q : p ≠ q) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → _ → _ → Result) :=
   show Result from by
   have fresh_u_ne_a : u ≠ a := Ne.symm fresh_a_ne_u
   have fresh_x_ne_y : x ≠ y := Ne.symm fresh_y_ne_x
@@ -2481,8 +2481,8 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2Stage4 (u : Var) (P Y : Class) (
 /-- Stage 5 of the certificate `gCfbhnqinjcodecoverddndvStage2`, deriving `dv_cache_0051` through
 `p0386`. -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage2Stage5 (u : Var) (P Y : Class) (p0001 : _)
-    (p0010 : _) (p0359 : _) (p0363 : _) (y x p h : Var) (fresh_y_ne_u : y ≠ u)
+noncomputable def gCfbhnqinjcodecoverddndvStage2Stage5 (u : Var) (P Y : Class) (y x p h : Var)
+    (p0001 : _) (p0010 : _) (p0359 : _) (p0363 : _) (fresh_y_ne_u : y ≠ u)
     (fresh_y_not_P : y ∉ P.fv) (fresh_x_ne_u : x ≠ u) (fresh_x_not_P : x ∉ P.fv)
     (fresh_x_not_Y : x ∉ Y.fv) (fresh_h_ne_u : h ≠ u) (fresh_h_not_P : h ∉ P.fv)
     (fresh_h_not_Y : h ∉ Y.fv) (fresh_x_ne_y : x ≠ y) (fresh_y_ne_p : y ≠ p) (fresh_h_ne_y : h ≠ y)
@@ -2663,9 +2663,9 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2Stage5 (u : Var) (P Y : Class) (
 /-- Stage 6 of the certificate `gCfbhnqinjcodecoverddndvStage2`, deriving `p0387` through `p0427`.
 -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage2Stage6 (u : Var) (P Y : Class)
+noncomputable def gCfbhnqinjcodecoverddndvStage2Stage6 (u : Var) (P Y : Class) (y x z p : Var)
     (hyp_cfbhnqinjcodecoverddndv_1 : Nominal.NPrf (.classMem P (synCvv))) (p0001 : _) (p0010 : _)
-    (p0011 : _) (p0023 : _) (p0360 : _) (y x z p : Var) (dv_cache_0025 : x ∉ ((synCsn (.cv u))).fv)
+    (p0011 : _) (p0023 : _) (p0360 : _) (dv_cache_0025 : x ∉ ((synCsn (.cv u))).fv)
     (dv_cache_0028 : x ∉ ((synCec (.cv u) (synChwniso (synCun P Y)))).fv)
     (dv_cache_0029 : x ∉ ((synChnqmap1 (synCun P Y))).fv) (dv_cache_0031 : _)
     (dv_cache_0032 : x ∉ ((synCec (.cv u) (synChwniso (synCfv (synC2nd) (.cv u))))).fv)
@@ -2843,8 +2843,8 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2Stage6 (u : Var) (P Y : Class)
 /-- Stage 7 of the certificate `gCfbhnqinjcodecoverddndvStage2`, deriving `p0428` through `p0513`.
 -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage2Stage7 (u : Var) (P Y : Class) (p0291 : _)
-    (p0292 : _) (y x a z p q : Var) (dv_cache_0039 : q ∉ ((Class.cv x)).fv)
+noncomputable def gCfbhnqinjcodecoverddndvStage2Stage7 (u : Var) (P Y : Class) (y x a z p q : Var)
+    (p0291 : _) (p0292 : _) (dv_cache_0039 : q ∉ ((Class.cv x)).fv)
     (dv_cache_0040 : q ∉ ((Class.cv z)).fv) (dv_cache_0041 : q ∉ ((synChnqmap1 (synCun P Y))).fv)
     (dv_cache_0042 : q ∉ ((synCcnv (synChnqmap1 (synCfv (synC2nd) (.cv u))))).fv)
     (dv_cache_0043 : _)
@@ -3024,8 +3024,8 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2Stage7 (u : Var) (P Y : Class) (
 /-- Stage 8 of the certificate `gCfbhnqinjcodecoverddndvStage2`, deriving `p0523` through `p0575`.
 -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage2Stage8 (u : Var) (P Y : Class) (p0001 : _)
-    (p0010 : _) (p0023 : _) (p0291 : _) (p0292 : _) (p0360 : _) (a p q : Var)
+noncomputable def gCfbhnqinjcodecoverddndvStage2Stage8 (u : Var) (P Y : Class) (a p q : Var)
+    (p0001 : _) (p0010 : _) (p0023 : _) (p0291 : _) (p0292 : _) (p0360 : _)
     (dv_cache_0001 : u ∉ (P).fv)
     (dv_cache_0045 : Disjoint ((synCun P Y)).fv ((synCfv (synC1st) (.cv a))).fv)
     (dv_cache_0046 : a ∉ ((synChwcn (synCfv (synC2nd) (.cv u)))).fv)
@@ -3208,8 +3208,8 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2Stage8 (u : Var) (P Y : Class) (
 /-- Stage 9 of the certificate `gCfbhnqinjcodecoverddndvStage2`, deriving `p0576` through `p0641`.
 -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage2Stage9 (u : Var) (P Y : Class) (p0023 : _)
-    (y x p q : Var) (dv_cache_0049 : y ∉ ((synCuni (.cv q))).fv)
+noncomputable def gCfbhnqinjcodecoverddndvStage2Stage9 (u : Var) (P Y : Class) (y x p q : Var)
+    (p0023 : _) (dv_cache_0049 : y ∉ ((synCuni (.cv q))).fv)
     (dv_cache_0050 : x ∉ ((synCuni (.cv p))).fv) (p0503 : _) (p0555 : _) (p0570 : _) (p0575 : _)
     {Result : Type}
     (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
@@ -3646,7 +3646,7 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2 (u : Var) (P : Class) (k : Var)
       fresh_p_not_P fresh_p_not_Y fresh_q_ne_u fresh_q_not_P fresh_q_not_Y fresh_h_ne_u
       fresh_h_not_P fresh_h_not_Y fresh_y_ne_x fresh_y_ne_p fresh_y_ne_q fresh_y_ne_h fresh_x_ne_p
       fresh_x_ne_q fresh_x_ne_h fresh_z_ne_p fresh_z_ne_q fresh_p_ne_q ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage2Stage2 u P Y dv_P_u y x a z p q h fresh_x_ne_u fresh_x_not_P
+  refine gCfbhnqinjcodecoverddndvStage2Stage2 u P Y y x a z p q h dv_P_u fresh_x_ne_u fresh_x_not_P
       fresh_x_not_Y fresh_a_ne_u fresh_y_ne_x fresh_y_ne_p fresh_y_ne_q fresh_y_ne_h fresh_x_ne_p
       fresh_x_ne_q fresh_x_ne_h fresh_z_ne_p fresh_z_ne_q fresh_p_ne_q fun fresh_u_ne_a fresh_x_ne_y
       fresh_p_ne_y fresh_q_ne_y fresh_h_ne_y fresh_p_ne_x fresh_q_ne_x fresh_h_ne_x fresh_p_ne_z
@@ -3661,25 +3661,25 @@ noncomputable def gCfbhnqinjcodecoverddndvStage2 (u : Var) (P : Class) (k : Var)
   refine gCfbhnqinjcodecoverddndvStage2Stage4 u P Y y x a p q fresh_a_ne_u fresh_u_ne_a
       fresh_a_not_P fresh_a_not_Y fresh_y_ne_q fresh_x_ne_p fun dv_cache_0044 dv_cache_0045
       dv_cache_0046 dv_cache_0047 dv_cache_0048 dv_cache_0049 dv_cache_0050 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage2Stage5 u P Y p0001 p0010 p0359 p0363 y x p h fresh_y_ne_u
+  refine gCfbhnqinjcodecoverddndvStage2Stage5 u P Y y x p h p0001 p0010 p0359 p0363 fresh_y_ne_u
       fresh_y_not_P fresh_x_ne_u fresh_x_not_P fresh_x_not_Y fresh_h_ne_u fresh_h_not_P
       fresh_h_not_Y fresh_x_ne_y fresh_y_ne_p fresh_h_ne_y fresh_x_ne_p fresh_h_ne_x dv_cache_0025
       dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029 dv_cache_0030 fun dv_cache_0051
       dv_cache_0052 dv_cache_0053 dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057
       dv_cache_0058 p0364 p0370 p0374 p0376 p0377 p0380 p0385 p0386 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage2Stage6 u P Y hyp_cfbhnqinjcodecoverddndv_1 p0001 p0010 p0011
-      p0023 p0360 y x z p dv_cache_0025 dv_cache_0028 dv_cache_0029 dv_cache_0031 dv_cache_0032
+  refine gCfbhnqinjcodecoverddndvStage2Stage6 u P Y y x z p hyp_cfbhnqinjcodecoverddndv_1 p0001
+      p0010 p0011 p0023 p0360 dv_cache_0025 dv_cache_0028 dv_cache_0029 dv_cache_0031 dv_cache_0032
       dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038 p0374
       p0376 p0377 p0380 p0385 p0386 fun p0395 p0400 p0401 p0403 p0406 p0415 p0417 p0419 p0420 p0421
       p0424 p0425 p0426 p0427 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage2Stage7 u P Y p0291 p0292 y x a z p q dv_cache_0039
+  refine gCfbhnqinjcodecoverddndvStage2Stage7 u P Y y x a z p q p0291 p0292 dv_cache_0039
       dv_cache_0040 dv_cache_0041 dv_cache_0042 dv_cache_0043 dv_cache_0044 p0370 p0401 p0426 p0427
       fun p0430 p0431 p0440 p0442 p0444 p0451 p0453 p0455 p0458 p0462 p0466 p0469 p0478 p0480 p0481
       p0489 p0494 p0498 p0499 p0503 p0505 p0512 p0513 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage2Stage8 u P Y p0001 p0010 p0023 p0291 p0292 p0360 a p q
+  refine gCfbhnqinjcodecoverddndvStage2Stage8 u P Y a p q p0001 p0010 p0023 p0291 p0292 p0360
       dv_cache_0001 dv_cache_0045 dv_cache_0046 dv_cache_0047 dv_cache_0048 p0498 p0499 p0503 p0505
       p0512 p0513 fun p0534 p0541 p0548 p0553 p0555 p0557 p0558 p0560 p0562 p0565 p0570 p0575 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage2Stage9 u P Y p0023 y x p q dv_cache_0049 dv_cache_0050 p0503
+  refine gCfbhnqinjcodecoverddndvStage2Stage9 u P Y y x p q p0023 dv_cache_0049 dv_cache_0050 p0503
       p0555 p0570 p0575 fun p0580 p0585 p0586 p0590 p0605 p0609 p0621 p0624 p0626 p0628 p0630 p0636
       p0638 p0639 p0640 p0641 ↦ ?_
   refine gCfbhnqinjcodecoverddndvStage2Stage10 u P Y y x p q h dv_cache_0007 dv_cache_0051
@@ -4465,9 +4465,9 @@ noncomputable def gCfbhnqinjcodecoverddndvStage3Stage5 (u k : Var) (Y : Class) (
 /-- Stage 6 of the certificate `gCfbhnqinjcodecoverddndvStage3`, deriving `dv_cache_0092` through
 `p0726`. -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage3Stage6 (u : Var) (P Y : Class) (p0001 : _)
-    (p0555 : _) (p0557 : _) (p0590 : _) (p0605 : _) (p0609 : _) (p0626 : _) (p0628 : _) (p0677 : _)
-    (p0689 : _) (p0690 : _) (y x p q : Var) (fresh_y_ne_u : y ≠ u) (fresh_x_ne_u : x ≠ u)
+noncomputable def gCfbhnqinjcodecoverddndvStage3Stage6 (u : Var) (P Y : Class) (y x p q : Var)
+    (p0001 : _) (p0555 : _) (p0557 : _) (p0590 : _) (p0605 : _) (p0609 : _) (p0626 : _) (p0628 : _)
+    (p0677 : _) (p0689 : _) (p0690 : _) (fresh_y_ne_u : y ≠ u) (fresh_x_ne_u : x ≠ u)
     (dv_cache_0059 : y ∉ ((synCvv)).fv) (dv_cache_0060 : _) {Result : Type}
     (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
@@ -4647,9 +4647,9 @@ noncomputable def gCfbhnqinjcodecoverddndvStage3Stage6 (u : Var) (P Y : Class) (
 /-- Stage 7 of the certificate `gCfbhnqinjcodecoverddndvStage3`, deriving `p0727` through `p0773`.
 -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage3Stage7 (u : Var) (P Y : Class) (p0001 : _)
-    (p0431 : _) (p0440 : _) (p0444 : _) (p0458 : _) (p0469 : _) (p0494 : _) (p0565 : _) (p0585 : _)
-    (y x z p q : Var) (dv_cache_0061 : q ∉ ((Wff.classMem (.cv u) (synChwcn P))).fv)
+noncomputable def gCfbhnqinjcodecoverddndvStage3Stage7 (u : Var) (P Y : Class) (y x z p q : Var)
+    (p0001 : _) (p0431 : _) (p0440 : _) (p0444 : _) (p0458 : _) (p0469 : _) (p0494 : _) (p0565 : _)
+    (p0585 : _) (dv_cache_0061 : q ∉ ((Wff.classMem (.cv u) (synChwcn P))).fv)
     (dv_cache_0062 : q ∉ ((Wff.classEq (.cv y) (.cv z))).fv) (p0712 : _) (p0725 : _) (p0726 : _)
     {Result : Type}
     (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
@@ -4830,10 +4830,9 @@ noncomputable def gCfbhnqinjcodecoverddndvStage3Stage7 (u : Var) (P Y : Class) (
 /-- Stage 8 of the certificate `gCfbhnqinjcodecoverddndvStage3`, deriving `p0774` through `p0815`.
 -/
 @[expose]
-noncomputable def gCfbhnqinjcodecoverddndvStage3Stage8 (u : Var) (P Y : Class) (p0023 : _)
-    (p0370 : _) (p0419 : _) (p0424 : _) (p0425 : _) (p0430 : _) (p0481 : _) (p0555 : _)
-    (y x z p q : Var) (dv_cache_0007 : x ≠ y)
-    (dv_cache_0055 : x ∉ ((Wff.classMem (.cv u) (synChwcn P))).fv)
+noncomputable def gCfbhnqinjcodecoverddndvStage3Stage8 (u : Var) (P Y : Class) (y x z p q : Var)
+    (p0023 : _) (p0370 : _) (p0419 : _) (p0424 : _) (p0425 : _) (p0430 : _) (p0481 : _) (p0555 : _)
+    (dv_cache_0007 : x ≠ y) (dv_cache_0055 : x ∉ ((Wff.classMem (.cv u) (synChwcn P))).fv)
     (dv_cache_0057 : y ∉ ((Wff.classMem (.cv u) (synChwcn P))).fv)
     (dv_cache_0063 : p ∉ ((Wff.classMem (.cv u) (synChwcn P))).fv)
     (dv_cache_0064 : p ∉ ((Wff.classEq (.cv y) (.cv z))).fv)
@@ -5016,7 +5015,7 @@ noncomputable def gCfbhnqinjcodecoverddndvStage3Stage8 (u : Var) (P Y : Class) (
 -/
 @[expose]
 noncomputable def gCfbhnqinjcodecoverddndvStage3Stage9 (u : Var) (P : Class) (k : Var) (Y : Class)
-    (p0006 : _) (p0011 : _) (p0023 : _) (p0082 : _) (p0395 : _) (p0421 : _) (x a b : Var)
+    (x a b : Var) (p0006 : _) (p0011 : _) (p0023 : _) (p0082 : _) (p0395 : _) (p0421 : _)
     (dv_cache_0071 : a ∉ ((Class.cv u)).fv)
     (dv_cache_0072 : x ∉ ((synCima (synChwniso (synCfv (synC2nd) (.cv u))) (synCsn (.cv a)))).fv)
     (dv_cache_0073 : _) (dv_cache_0074 : _) (dv_cache_0075 : b ∉ ((synCsn (.cv x))).fv) (p0814 : _)
@@ -5691,18 +5690,18 @@ noncomputable def gCfbhnqinjcodecoverddndvStage3 (u : Var) (P : Class) (k : Var)
       fresh_t_ne_a fun dv_cache_0078 dv_cache_0079 dv_cache_0080 dv_cache_0081 dv_cache_0082
       dv_cache_0083 dv_cache_0084 dv_cache_0085 dv_cache_0086 dv_cache_0087 dv_cache_0088
       dv_cache_0089 dv_cache_0090 dv_cache_0091 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage3Stage6 u P Y p0001 p0555 p0557 p0590 p0605 p0609 p0626 p0628
-      p0677 p0689 p0690 y x p q fresh_y_ne_u fresh_x_ne_u dv_cache_0059 dv_cache_0060 fun
+  refine gCfbhnqinjcodecoverddndvStage3Stage6 u P Y y x p q p0001 p0555 p0557 p0590 p0605 p0609
+      p0626 p0628 p0677 p0689 p0690 fresh_y_ne_u fresh_x_ne_u dv_cache_0059 dv_cache_0060 fun
       dv_cache_0092 dv_cache_0093 p0691 p0697 p0705 p0712 p0715 p0717 p0719 p0721 p0722 p0724 p0725
       p0726 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage3Stage7 u P Y p0001 p0431 p0440 p0444 p0458 p0469 p0494 p0565
-      p0585 y x z p q dv_cache_0061 dv_cache_0062 p0712 p0725 p0726 fun p0734 p0736 p0738 p0742
+  refine gCfbhnqinjcodecoverddndvStage3Stage7 u P Y y x z p q p0001 p0431 p0440 p0444 p0458 p0469
+      p0494 p0565 p0585 dv_cache_0061 dv_cache_0062 p0712 p0725 p0726 fun p0734 p0736 p0738 p0742
       p0744 p0746 p0747 p0752 p0754 p0764 p0766 p0771 p0772 p0773 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage3Stage8 u P Y p0023 p0370 p0419 p0424 p0425 p0430 p0481 p0555
-      y x z p q dv_cache_0007 dv_cache_0055 dv_cache_0057 dv_cache_0063 dv_cache_0064 dv_cache_0065
-      dv_cache_0066 dv_cache_0067 dv_cache_0068 dv_cache_0069 dv_cache_0070 p0772 p0773 fun p0779
-      p0781 p0791 p0794 p0796 p0798 p0805 p0807 p0809 p0814 p0815 ↦ ?_
-  refine gCfbhnqinjcodecoverddndvStage3Stage9 u P k Y p0006 p0011 p0023 p0082 p0395 p0421 x a b
+  refine gCfbhnqinjcodecoverddndvStage3Stage8 u P Y y x z p q p0023 p0370 p0419 p0424 p0425 p0430
+      p0481 p0555 dv_cache_0007 dv_cache_0055 dv_cache_0057 dv_cache_0063 dv_cache_0064
+      dv_cache_0065 dv_cache_0066 dv_cache_0067 dv_cache_0068 dv_cache_0069 dv_cache_0070 p0772
+      p0773 fun p0779 p0781 p0791 p0794 p0796 p0798 p0805 p0807 p0809 p0814 p0815 ↦ ?_
+  refine gCfbhnqinjcodecoverddndvStage3Stage9 u P k Y x a b p0006 p0011 p0023 p0082 p0395 p0421
       dv_cache_0071 dv_cache_0072 dv_cache_0073 dv_cache_0074 dv_cache_0075 p0814 p0815 fun p0820
       p0824 p0825 p0827 p0828 p0831 p0834 p0835 p0836 p0837 p0838 p0839 p0842 p0846 p0848 p0850
       p0853 p0857 p0859 ↦ ?_

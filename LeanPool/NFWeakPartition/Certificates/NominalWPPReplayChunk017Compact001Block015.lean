@@ -54,6 +54,18 @@ noncomputable def gWppstopgammafixedhwdndvStage1 (x y : Var) (C F : Class) (p : 
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_m :
+    m ∉ proofSupport :=
+    fresh_m
   have fresh_r_ne_x : r ≠ x := by
     intro h
     exact

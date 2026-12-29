@@ -214,6 +214,12 @@ noncomputable def gLnqordrefStage1 (C R : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_not_C : x ∉ C.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
@@ -792,6 +798,24 @@ noncomputable def gLnqordtransStage1 (C R : Class) {Result : Type} (continuation
     by
     change freshVar proofSupport 5 ∉ proofSupport
     exact freshVar_not_mem proofSupport 5
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_x_not_C : x ∉ C.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
@@ -2844,6 +2868,18 @@ noncomputable def gLnqordconnexStage1 (C R : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_x_not_C : x ∉ C.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))

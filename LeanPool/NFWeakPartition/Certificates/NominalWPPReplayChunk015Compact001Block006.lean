@@ -894,6 +894,21 @@ noncomputable def gLnpwquofnrawexactStage1 (D R : Class) {Result : Type} (contin
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_c :
+    c ∉ proofSupport :=
+    fresh_c
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_c_not_D : c ∉ D.fv := by
     intro h
     exact fresh_c (Finset.mem_union_left _ (h))
@@ -2032,6 +2047,27 @@ noncomputable def gLnsifnimageexactgStage1 (R : Class) {Result : Type} (continua
     by
     change freshVar proofSupport 6 ∉ proofSupport
     exact freshVar_not_mem proofSupport 6
+  have fresh_c :
+    c ∉ proofSupport :=
+    fresh_c
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
   have fresh_c_not_R : c ∉ R.fv := by
     intro h
     exact fresh_c (h)
@@ -3650,6 +3686,9 @@ noncomputable def gHwbaseswevStage1 (r d : Var) {Result : Type} (continuation : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_u_ne_r : u ≠ r := by
     intro h
     exact fresh_u (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))
@@ -4085,6 +4124,9 @@ noncomputable def gElhwcardswevStage1 (k s d : Var) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_r_ne_k : r ≠ k := by
     intro h
     exact
@@ -5266,6 +5308,12 @@ noncomputable def gElwpppredfamStage1 (C D F : Class) (q : Var) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_y_not_C : y ∉ C.fv := by
     intro h
     exact

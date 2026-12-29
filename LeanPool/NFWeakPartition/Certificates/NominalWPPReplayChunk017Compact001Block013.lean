@@ -27,11 +27,11 @@ open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
 /-- Stage 1 of the certificate `gWpphitprefixtransferpackdndv`, deriving `fresh_n_ne_k` through
-`fresh_a_ne_b`. -/
+`fresh_y_ne_z`. -/
 @[expose]
 noncomputable def gWpphitprefixtransferpackdndvStage1 (k : Var) (F G I L : Class) (q : Var)
     {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var :=
     ({ k } : Finset Var) ∪ F.fv ∪ G.fv ∪ I.fv ∪ L.fv ∪ ({ q } : Finset Var)
@@ -62,6 +62,21 @@ noncomputable def gWpphitprefixtransferpackdndvStage1 (k : Var) (F G I L : Class
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_n_ne_k : n ≠ k := by
     intro h
     exact
@@ -192,6 +207,23 @@ noncomputable def gWpphitprefixtransferpackdndvStage1 (k : Var) (F G I L : Class
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 2) (j := 4) (by decide)
+  exact continuation fresh_n_ne_k fresh_n_not_F fresh_n_not_G fresh_n_not_I fresh_n_not_L
+      fresh_n_ne_q fresh_x_ne_k fresh_x_not_F fresh_x_not_G fresh_x_not_I fresh_y_ne_k fresh_y_not_F
+      fresh_y_not_G fresh_y_not_I fresh_y_not_L fresh_y_ne_q fresh_a_ne_k fresh_z_ne_k fresh_n_ne_x
+      fresh_x_ne_y fresh_x_ne_a fresh_x_ne_z fresh_x_ne_r fresh_x_ne_b fresh_y_ne_a fresh_y_ne_z
+
+/-- Stage 2 of the certificate `gWpphitprefixtransferpackdndv`, deriving `fresh_a_ne_z` through
+`fresh_r_ne_b`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage2 (k : Var) (F G I L : Class) (q : Var)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var :=
+    ({ k } : Finset Var) ∪ F.fv ∪ G.fv ∪ I.fv ∪ L.fv ∪ ({ q } : Finset Var)
+  let a : Var := freshVar proofSupport 3
+  let z : Var := freshVar proofSupport 4
+  let r : Var := freshVar proofSupport 5
+  let b : Var := freshVar proofSupport 6
   have fresh_a_ne_z : a ≠ z :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 4
@@ -204,23 +236,6 @@ noncomputable def gWpphitprefixtransferpackdndvStage1 (k : Var) (F G I L : Class
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 3) (j := 6) (by decide)
-  exact continuation fresh_n_ne_k fresh_n_not_F fresh_n_not_G fresh_n_not_I fresh_n_not_L
-      fresh_n_ne_q fresh_x_ne_k fresh_x_not_F fresh_x_not_G fresh_x_not_I fresh_y_ne_k fresh_y_not_F
-      fresh_y_not_G fresh_y_not_I fresh_y_not_L fresh_y_ne_q fresh_a_ne_k fresh_z_ne_k fresh_n_ne_x
-      fresh_x_ne_y fresh_x_ne_a fresh_x_ne_z fresh_x_ne_r fresh_x_ne_b fresh_y_ne_a fresh_y_ne_z
-      fresh_a_ne_z fresh_a_ne_r fresh_a_ne_b
-
-/-- Stage 2 of the certificate `gWpphitprefixtransferpackdndv`, deriving `fresh_z_ne_r` through
-`fresh_r_ne_b`. -/
-@[expose]
-noncomputable def gWpphitprefixtransferpackdndvStage2 (k : Var) (F G I L : Class) (q : Var)
-    {Result : Type} (continuation : _ → _ → _ → Result) :=
-  show Result from by
-  let proofSupport : Finset Var :=
-    ({ k } : Finset Var) ∪ F.fv ∪ G.fv ∪ I.fv ∪ L.fv ∪ ({ q } : Finset Var)
-  let z : Var := freshVar proofSupport 4
-  let r : Var := freshVar proofSupport 5
-  let b : Var := freshVar proofSupport 6
   have fresh_z_ne_r : z ≠ r :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 5
@@ -233,7 +248,7 @@ noncomputable def gWpphitprefixtransferpackdndvStage2 (k : Var) (F G I L : Class
     by
     change freshVar proofSupport 5 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 5) (j := 6) (by decide)
-  exact continuation fresh_z_ne_r fresh_z_ne_b fresh_r_ne_b
+  exact continuation fresh_a_ne_z fresh_a_ne_r fresh_a_ne_b fresh_z_ne_r fresh_z_ne_b fresh_r_ne_b
 
 /-- Stage 3 of the certificate `gWpphitprefixtransferpackdndv`, deriving `fresh_q_ne_y` through
 `dv_cache_0013`. -/
@@ -3208,10 +3223,9 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       fresh_n_not_G fresh_n_not_I fresh_n_not_L fresh_n_ne_q fresh_x_ne_k fresh_x_not_F
       fresh_x_not_G fresh_x_not_I fresh_y_ne_k fresh_y_not_F fresh_y_not_G fresh_y_not_I
       fresh_y_not_L fresh_y_ne_q fresh_a_ne_k fresh_z_ne_k fresh_n_ne_x fresh_x_ne_y fresh_x_ne_a
-      fresh_x_ne_z fresh_x_ne_r fresh_x_ne_b fresh_y_ne_a fresh_y_ne_z fresh_a_ne_z fresh_a_ne_r
-      fresh_a_ne_b ↦ ?_
-  refine gWpphitprefixtransferpackdndvStage2 k F G I L q fun fresh_z_ne_r fresh_z_ne_b
-      fresh_r_ne_b ↦ ?_
+      fresh_x_ne_z fresh_x_ne_r fresh_x_ne_b fresh_y_ne_a fresh_y_ne_z ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage2 k F G I L q fun fresh_a_ne_z fresh_a_ne_r fresh_a_ne_b
+      fresh_z_ne_r fresh_z_ne_b fresh_r_ne_b ↦ ?_
   refine gWpphitprefixtransferpackdndvStage3 k F G I q n x y a z r b fresh_x_ne_k fresh_x_not_F
       fresh_x_not_G fresh_x_not_I fresh_y_ne_q fresh_n_ne_x fresh_x_ne_y fresh_x_ne_r fresh_x_ne_b
       fresh_y_ne_a fresh_y_ne_z fresh_a_ne_r fresh_a_ne_b fresh_z_ne_r fresh_z_ne_b fresh_r_ne_b fun
@@ -3329,6 +3343,15 @@ noncomputable def gWppreachprefixbidvStage1 (D F G L : Class) (q : Var) {Result 
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_n_not_D : n ∉ D.fv := by
     intro h
     exact
@@ -4587,6 +4610,9 @@ noncomputable def gWppgammaprefixeqpointndvStage1 (F G L : Class) (q : Var) {Res
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
   have fresh_k_not_F : k ∉ F.fv := by
     intro h
     exact
@@ -5003,6 +5029,12 @@ noncomputable def gWecomparisonnclecclndvStage1 (D R S E : Class) {Result : Type
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_h_not_D : h ∉ D.fv := by
     intro h
     exact

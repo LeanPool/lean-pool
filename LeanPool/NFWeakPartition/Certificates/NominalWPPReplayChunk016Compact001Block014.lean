@@ -1227,6 +1227,9 @@ noncomputable def gLetc2w6ndvStage1 (M N : Class) (p : Var) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_M : q ∉ M.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -1631,6 +1634,9 @@ noncomputable def gLetc3w6ndvStage1 (M N : Class) (p : Var) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_M : q ∉ M.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2093,6 +2099,9 @@ noncomputable def gLetc4w6ndvStage1 (M N : Class) (p : Var) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_M : q ∉ M.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2558,6 +2567,9 @@ noncomputable def gLetc5w6ndvStage1 (M N : Class) (p : Var) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_M : q ∉ M.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -3061,6 +3073,9 @@ noncomputable def gLetc6w6ndvStage1 (M N : Class) (p : Var) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_M : q ∉ M.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -3592,6 +3607,9 @@ noncomputable def gWppconcrete6dmcovndvStage1 (D : Class) (p : Var) {Result : Ty
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_D : q ∉ D.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (h))
@@ -4048,6 +4066,9 @@ noncomputable def gWppconcrete6dmpaircovndvStage1 (D : Class) (p : Var) {Result 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_D : q ∉ D.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (h))
@@ -4604,6 +4625,18 @@ noncomputable def gSisuppdndvStage1 (ph : Wff) (D R : Class) {Result : Type} (co
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_x_not_ph : x ∉ ph.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))

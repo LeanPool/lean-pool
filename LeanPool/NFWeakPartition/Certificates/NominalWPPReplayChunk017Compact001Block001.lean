@@ -58,6 +58,21 @@ noncomputable def gSifrreflectndvStage1 (D R : Class) {Result : Type} (continuat
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
@@ -1407,6 +1422,18 @@ noncomputable def gSidownrecoverclndvStage1 (x y : Var) (D S : Class) {Result : 
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_a_ne_x : a ≠ x := by
     intro h
     exact
@@ -2263,6 +2290,12 @@ noncomputable def gSidownsuppclndvStage1 (x y : Var) (D S : Class) {Result : Typ
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
   have fresh_a_ne_x : a ≠ x := by
     intro h
     exact
@@ -3362,6 +3395,18 @@ noncomputable def gSieqdndvStage1 (ph : Wff) (A B : Class) {Result : Type} (cont
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_x_not_ph : x ∉ ph.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -3804,6 +3849,18 @@ noncomputable def gHnsicodemapfondvStage1 (A : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (h)
@@ -4641,6 +4698,12 @@ noncomputable def gHnsicodemapf1ndvStage1 (A : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_q_not_A : q ∉ A.fv := by
     intro h
     exact fresh_q (h)

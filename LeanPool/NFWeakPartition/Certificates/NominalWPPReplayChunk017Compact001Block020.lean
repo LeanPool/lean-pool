@@ -44,6 +44,12 @@ noncomputable def gHninjraisedselfcutcmpndvStage1 (x u : Var) (A : Class) (f : V
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
   have fresh_r_ne_x : r ≠ x := by
     intro h
     exact
@@ -755,6 +761,9 @@ noncomputable def gLetc6ncrepdvStage1 (z : Var) (M N : Class) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
   have fresh_p_ne_z : p ≠ z := by
     intro h
     exact
@@ -1222,6 +1231,9 @@ noncomputable def gWppconcrete6tcbandgrowthfrompointhwclecdndvStage1 (y : Var) {
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_y : z ≠ y := by
     intro h
     exact fresh_z (Finset.mem_singleton.mpr h)
@@ -2176,6 +2188,9 @@ noncomputable def gWppconcrete6stoppedgrowthfrompointndvStage1 (y : Var) {Result
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
   have fresh_p_ne_y : p ≠ y := by
     intro h
     exact fresh_p (Finset.mem_singleton.mpr h)

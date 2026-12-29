@@ -27,11 +27,11 @@ open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
 /-- Stage 1 of the certificate `gWppstopgammacontrgrowthstagedndv`, deriving `fresh_m_ne_x` through
-`fresh_m_ne_n`. -/
+`fresh_r_not_C`. -/
 @[expose]
 noncomputable def gWppstopgammacontrgrowthstagedndvStage1 (x y : Var) (C F : Class) (p : Var)
     {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var :=
     ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ C.fv ∪ F.fv ∪ ({ p } : Finset Var)
@@ -65,6 +65,24 @@ noncomputable def gWppstopgammacontrgrowthstagedndvStage1 (x y : Var) (C F : Cla
     by
     change freshVar proofSupport 5 ∉ proofSupport
     exact freshVar_not_mem proofSupport 5
+  have fresh_m :
+    m ∉ proofSupport :=
+    fresh_m
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_m_ne_x : m ≠ x := by
     intro h
     exact
@@ -188,6 +206,32 @@ noncomputable def gWppstopgammacontrgrowthstagedndvStage1 (x y : Var) (C F : Cla
     exact
       fresh_r
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ (h))))
+  exact continuation fresh_m_ne_x fresh_m_ne_y fresh_m_not_C fresh_m_not_F fresh_m_ne_p fresh_z_ne_x
+      fresh_z_ne_y fresh_z_not_C fresh_z_not_F fresh_z_ne_p fresh_k_ne_x fresh_k_ne_y fresh_k_not_C
+      fresh_k_not_F fresh_k_ne_p fresh_n_ne_x fresh_n_ne_y fresh_n_not_C fresh_n_not_F fresh_n_ne_p
+      fresh_q_ne_x fresh_q_not_C fresh_q_not_F fresh_r_ne_x fresh_r_ne_y fresh_r_not_C
+
+/-- Stage 2 of the certificate `gWppstopgammacontrgrowthstagedndv`, deriving `fresh_r_not_F` through
+`fresh_n_ne_r`. -/
+@[expose]
+noncomputable def gWppstopgammacontrgrowthstagedndvStage2 (x y : Var) (C F : Class) (p : Var)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var :=
+    ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ C.fv ∪ F.fv ∪ ({ p } : Finset Var)
+  let m : Var := freshVar proofSupport 0
+  let z : Var := freshVar proofSupport 1
+  let k : Var := freshVar proofSupport 2
+  let n : Var := freshVar proofSupport 3
+  let q : Var := freshVar proofSupport 4
+  let r : Var := freshVar proofSupport 5
+  have fresh_r : r ∉ proofSupport :=
+    by
+    change freshVar proofSupport 5 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 5
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_r_not_F : r ∉ F.fv := by
     intro h
     exact fresh_r (Finset.mem_union_left _ (Finset.mem_union_right _ (h)))
@@ -206,26 +250,6 @@ noncomputable def gWppstopgammacontrgrowthstagedndvStage1 (x y : Var) (C F : Cla
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
-  exact continuation fresh_m_ne_x fresh_m_ne_y fresh_m_not_C fresh_m_not_F fresh_m_ne_p fresh_z_ne_x
-      fresh_z_ne_y fresh_z_not_C fresh_z_not_F fresh_z_ne_p fresh_k_ne_x fresh_k_ne_y fresh_k_not_C
-      fresh_k_not_F fresh_k_ne_p fresh_n_ne_x fresh_n_ne_y fresh_n_not_C fresh_n_not_F fresh_n_ne_p
-      fresh_q_ne_x fresh_q_not_C fresh_q_not_F fresh_r_ne_x fresh_r_ne_y fresh_r_not_C fresh_r_not_F
-      fresh_r_ne_p fresh_m_ne_z fresh_m_ne_k fresh_m_ne_n
-
-/-- Stage 2 of the certificate `gWppstopgammacontrgrowthstagedndv`, deriving `fresh_m_ne_q` through
-`fresh_n_ne_r`. -/
-@[expose]
-noncomputable def gWppstopgammacontrgrowthstagedndvStage2 (x y : Var) (C F : Class) (p : Var)
-    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
-  show Result from by
-  let proofSupport : Finset Var :=
-    ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ C.fv ∪ F.fv ∪ ({ p } : Finset Var)
-  let m : Var := freshVar proofSupport 0
-  let z : Var := freshVar proofSupport 1
-  let k : Var := freshVar proofSupport 2
-  let n : Var := freshVar proofSupport 3
-  let q : Var := freshVar proofSupport 4
-  let r : Var := freshVar proofSupport 5
   have fresh_m_ne_q : m ≠ q :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 4
@@ -258,8 +282,8 @@ noncomputable def gWppstopgammacontrgrowthstagedndvStage2 (x y : Var) (C F : Cla
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 3) (j := 5) (by decide)
-  exact continuation fresh_m_ne_q fresh_z_ne_k fresh_z_ne_n fresh_z_ne_q fresh_k_ne_n fresh_k_ne_q
-      fresh_n_ne_q fresh_n_ne_r
+  exact continuation fresh_r_not_F fresh_r_ne_p fresh_m_ne_z fresh_m_ne_k fresh_m_ne_n fresh_m_ne_q
+      fresh_z_ne_k fresh_z_ne_n fresh_z_ne_q fresh_k_ne_n fresh_k_ne_q fresh_n_ne_q fresh_n_ne_r
 
 /-- Stage 3 of the certificate `gWppstopgammacontrgrowthstagedndv`, deriving `fresh_x_ne_m` through
 `dv_cache_0022`. -/
@@ -2630,10 +2654,10 @@ noncomputable def gWppstopgammacontrgrowthstagedndv (x : Var) (y : Var) (C : Cla
       fresh_m_not_C fresh_m_not_F fresh_m_ne_p fresh_z_ne_x fresh_z_ne_y fresh_z_not_C fresh_z_not_F
       fresh_z_ne_p fresh_k_ne_x fresh_k_ne_y fresh_k_not_C fresh_k_not_F fresh_k_ne_p fresh_n_ne_x
       fresh_n_ne_y fresh_n_not_C fresh_n_not_F fresh_n_ne_p fresh_q_ne_x fresh_q_not_C fresh_q_not_F
-      fresh_r_ne_x fresh_r_ne_y fresh_r_not_C fresh_r_not_F fresh_r_ne_p fresh_m_ne_z fresh_m_ne_k
-      fresh_m_ne_n ↦ ?_
-  refine gWppstopgammacontrgrowthstagedndvStage2 x y C F p fun fresh_m_ne_q fresh_z_ne_k
-      fresh_z_ne_n fresh_z_ne_q fresh_k_ne_n fresh_k_ne_q fresh_n_ne_q fresh_n_ne_r ↦ ?_
+      fresh_r_ne_x fresh_r_ne_y fresh_r_not_C ↦ ?_
+  refine gWppstopgammacontrgrowthstagedndvStage2 x y C F p fun fresh_r_not_F fresh_r_ne_p
+      fresh_m_ne_z fresh_m_ne_k fresh_m_ne_n fresh_m_ne_q fresh_z_ne_k fresh_z_ne_n fresh_z_ne_q
+      fresh_k_ne_n fresh_k_ne_q fresh_n_ne_q fresh_n_ne_r ↦ ?_
   refine gWppstopgammacontrgrowthstagedndvStage3 x y C F p dv_C_x dv_F_x m z k n q r fresh_m_ne_x
       fresh_m_ne_y fresh_m_not_C fresh_m_not_F fresh_m_ne_p fresh_z_ne_x fresh_z_ne_y fresh_z_ne_p
       fresh_k_ne_x fresh_k_ne_y fresh_k_not_C fresh_k_not_F fresh_k_ne_p fresh_n_ne_x fresh_n_not_C

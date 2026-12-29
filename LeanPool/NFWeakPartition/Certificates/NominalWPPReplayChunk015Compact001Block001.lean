@@ -2747,6 +2747,12 @@ noncomputable def gBrlnqrelgStage1 (x y : Var) (C D R V W : Class) {Result : Typ
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
   have fresh_b_ne_x : b ≠ x := by
     intro h
     exact
@@ -4000,6 +4006,12 @@ noncomputable def gBrlnqrelkernStage1 (C R X Y : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_u_not_C : u ∉ C.fv := by
     intro h
     exact
@@ -4344,6 +4356,24 @@ noncomputable def gLnqrelexgStage1 (R : Class) {Result : Type} (continuation : _
     by
     change freshVar proofSupport 5 ∉ proofSupport
     exact freshVar_not_mem proofSupport 5
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_t :
+    t ∉ proofSupport :=
+    fresh_t
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_a_not_R : a ∉ R.fv := by
     intro h
     exact fresh_a (h)

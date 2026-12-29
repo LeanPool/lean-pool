@@ -457,6 +457,12 @@ noncomputable def gElwpphitfamStage1 (C D F : Class) (q : Var) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_y_not_C : y ∉ C.fv := by
     intro h
     exact
@@ -2901,6 +2907,12 @@ noncomputable def gWpppowateqallStage1 (D F N : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_m :
+    m ∉ proofSupport :=
+    fresh_m
   have fresh_n_not_D : n ∉ D.fv := by
     intro h
     exact fresh_n (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -4228,6 +4240,12 @@ noncomputable def gWpppowcommallStage1 (F N : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_m :
+    m ∉ proofSupport :=
+    fresh_m
   have fresh_n_not_F : n ∉ F.fv := by
     intro h
     exact fresh_n (Finset.mem_union_left _ (h))
@@ -4943,6 +4961,9 @@ noncomputable def gWppreachincblayersclStage1 (B C F : Class) (d : Var) {Result 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
   have fresh_n_not_B : n ∉ B.fv := by
     intro h
     exact

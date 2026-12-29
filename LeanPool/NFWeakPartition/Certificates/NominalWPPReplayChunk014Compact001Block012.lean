@@ -36,6 +36,9 @@ noncomputable def gLtfinsucleStage1 (A B : Class) {Result : Type} (continuation 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
   have fresh_p_not_A : p ∉ A.fv := by
     intro h
     exact fresh_p (Finset.mem_union_left _ (h))
@@ -2283,6 +2286,15 @@ noncomputable def gFinleastnnStage1 (y z : Var) (V X : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_t :
+    t ∉ proofSupport :=
+    fresh_t
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
   have fresh_t_ne_y : t ≠ y := by
     intro h
     exact

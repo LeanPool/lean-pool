@@ -44,6 +44,12 @@ noncomputable def gHnwcutambfactorranbrimpndvStage1 (x z u : Var) (A : Class) {R
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_p_ne_x : p ≠ x := by
     intro h
     exact
@@ -1337,6 +1343,21 @@ noncomputable def gHnwcutambstrictsegranimpndvStage1 (u : Var) (A : Class) (r : 
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_z_ne_u : z ≠ u := by
     intro h
     exact
@@ -3289,6 +3310,12 @@ noncomputable def gHnwcutambstrictsegresisomralias0ndvStage1 (u : Var) (A : Clas
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_p_ne_u : p ≠ u := by
     intro h
     exact

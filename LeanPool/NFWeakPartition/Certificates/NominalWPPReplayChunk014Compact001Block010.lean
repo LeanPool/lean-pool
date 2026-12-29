@@ -38,6 +38,9 @@ noncomputable def gStrictsegcutStage1 (x y : Var) (D R : Class) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -793,6 +796,9 @@ noncomputable def gStrictsegltnoisoStage1 (x y : Var) (D R H : Class) {Result : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -2209,6 +2215,9 @@ noncomputable def gStrictseghwnisonoStage1 (x y : Var) (D R : Class) {Result : T
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact

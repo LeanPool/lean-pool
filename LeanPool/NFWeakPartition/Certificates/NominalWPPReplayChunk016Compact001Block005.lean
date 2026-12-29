@@ -41,6 +41,9 @@ noncomputable def gWecutisogenfixedfwdStage1 (x y : Var) (D R S : Class) (f : Va
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_r_ne_x : r ≠ x := by
     intro h
     exact
@@ -1031,6 +1034,15 @@ noncomputable def gWecutisossgenStage1 (D R S E : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_f_not_D : f ∉ D.fv := by
     intro h
     exact
@@ -1427,6 +1439,18 @@ noncomputable def gWecutisogensswecutisoStage1 (D R S E : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_f_not_D : f ∉ D.fv := by
     intro h
     exact
@@ -3549,6 +3573,15 @@ noncomputable def gSiorndvStage1 (D R : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))

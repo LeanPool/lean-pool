@@ -157,6 +157,9 @@ noncomputable def gFuneqfixStage1 (A P Q : Class) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact fresh_z (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -1067,6 +1070,12 @@ noncomputable def gFrectchom0Stage1 (x : Var) (F G I N : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_m :
+    m ∉ proofSupport :=
+    fresh_m
   have fresh_n_not_F : n ∉ F.fv := by
     intro h
     exact
@@ -2393,6 +2402,12 @@ noncomputable def gHwnisobaseextclStage1 (A B C D : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -3442,6 +3457,21 @@ noncomputable def gHnqincfunStage1 (A D : Class) {Result : Type} (continuation :
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
@@ -4368,6 +4398,18 @@ noncomputable def gHnqincf1Stage1 (A D : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))

@@ -333,6 +333,15 @@ noncomputable def gHncodepw12repdndvStage1 (v u : Var) (A : Class) {Result : Typ
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_t :
+    t ∉ proofSupport :=
+    fresh_t
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_t_ne_v : t ≠ v := by
     intro h
     exact
@@ -2185,6 +2194,12 @@ noncomputable def gHncodecmpquotbrproxyimpclndvStage1 (A B C : Class) (r : Var) 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact
@@ -4442,6 +4457,12 @@ noncomputable def gHnwcutambfactorf1noarndvStage1 (A D R : Class) {Result : Type
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_q_not_A : q ∉ A.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))

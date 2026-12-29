@@ -43,6 +43,12 @@ noncomputable def gCfbwpphwcncarrierinjndvStage1 (C : Class) (k : Var) (X : Clas
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
   have fresh_r_not_C : r ∉ C.fv := by
     intro h
     exact fresh_r (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -1252,6 +1258,9 @@ noncomputable def gCfbhnpw13genericcodepointcoverndvStage1 (C Q X : Class) {Resu
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
   have fresh_k_not_C : k ∉ C.fv := by
     intro h
     exact fresh_k (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -1671,6 +1680,9 @@ noncomputable def gCfbhnpw13pointcoverndvStage1 (X : Class) (q : Var) {Result : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_u_not_X : u ∉ X.fv := by
     intro h
     exact fresh_u (Finset.mem_union_left _ (h))
@@ -3215,6 +3227,9 @@ noncomputable def gCfbwppfixedblockhnqimagecoverndvStage1 (X : Class) {Result : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_X : q ∉ X.fv := by
     intro h
     exact fresh_q (h)

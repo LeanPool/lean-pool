@@ -2105,7 +2105,7 @@ noncomputable def g_tz6_12_1 (y : Var) (A : Class) (B : Class) (F : Class)
 
 /-- Stage 1 of the certificate `g_tz6_12_2`, deriving `fresh_x_ne_y` through `fresh_x_ne_z`. -/
 @[expose]
-noncomputable def g_tz6_12_2Stage1 (y : Var) (A F : Class) {Result : Type}
+noncomputable def gTz6122Stage1 (y : Var) (A F : Class) {Result : Type}
     (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var := ({ y } : Finset Var) ∪ A.fv ∪ F.fv
@@ -2150,7 +2150,7 @@ noncomputable def g_tz6_12_2Stage1 (y : Var) (A F : Class) {Result : Type}
 
 /-- Stage 2 of the certificate `g_tz6_12_2`, deriving `fresh_y_ne_x` through `p0009`. -/
 @[expose]
-noncomputable def g_tz6_12_2Stage2 (y : Var) (A F : Class) (dv_A_y : y ∉ A.fv) (dv_F_y : y ∉ F.fv)
+noncomputable def gTz6122Stage2 (y : Var) (A F : Class) (dv_A_y : y ∉ A.fv) (dv_F_y : y ∉ F.fv)
     (x z : Var) (fresh_x_ne_y : x ≠ y) (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_F : x ∉ F.fv)
     (fresh_z_ne_y : z ≠ y) (fresh_z_not_A : z ∉ A.fv) (fresh_z_not_F : z ∉ F.fv)
     (fresh_x_ne_z : x ≠ z) {Result : Type} (continuation : _ → _ → Result) :=
@@ -2330,7 +2330,7 @@ noncomputable def g_tz6_12_2Stage2 (y : Var) (A F : Class) (dv_A_y : y ∉ A.fv)
 
 /-- Stage 3 of the certificate `g_tz6_12_2`, deriving `p0010_e00_recanon` through `p0010`. -/
 @[expose]
-noncomputable def g_tz6_12_2Stage3 (y : Var) (A F : Class) (x : Var) (p0000 : Nominal.NPrf (.classEq
+noncomputable def gTz6122Stage3 (y : Var) (A F : Class) (x : Var) (p0000 : Nominal.NPrf (.classEq
     (synCfv F A) (.cab x (synWa (synWex y (synWa (.classMem (.cv x) (.cv y)) (synWbr A F (.cv y))))
     (synWeu y (synWbr A F (.cv y))))))) (p0009 : _) {Result : Type} (continuation : _ → Result) :=
   show Result from by
@@ -2379,11 +2379,11 @@ noncomputable def g_tz6_12_2 (y : Var) (A : Class) (F : Class) (dv_A_y : y ∉ A
   let proofSupport : Finset Var := ({ y } : Finset Var) ∪ A.fv ∪ F.fv
   let x : Var := freshVar proofSupport 0
   let z : Var := freshVar proofSupport 1
-  refine g_tz6_12_2Stage1 y A F fun fresh_x_ne_y fresh_x_not_A fresh_x_not_F fresh_z_ne_y
-      fresh_z_not_A fresh_z_not_F fresh_x_ne_z ↦ ?_
-  refine g_tz6_12_2Stage2 y A F dv_A_y dv_F_y x z fresh_x_ne_y fresh_x_not_A fresh_x_not_F
-      fresh_z_ne_y fresh_z_not_A fresh_z_not_F fresh_x_ne_z fun p0000 p0009 ↦ ?_
-  refine g_tz6_12_2Stage3 y A F x p0000 p0009 fun p0010 ↦ ?_
+  refine gTz6122Stage1 y A F fun fresh_x_ne_y fresh_x_not_A fresh_x_not_F fresh_z_ne_y fresh_z_not_A
+      fresh_z_not_F fresh_x_ne_z ↦ ?_
+  refine gTz6122Stage2 y A F dv_A_y dv_F_y x z fresh_x_ne_y fresh_x_not_A fresh_x_not_F fresh_z_ne_y
+      fresh_z_not_A fresh_z_not_F fresh_x_ne_z fun p0000 p0009 ↦ ?_
+  refine gTz6122Stage3 y A F x p0000 p0009 fun p0010 ↦ ?_
   exact p0010
 
 /-- Checked nominal proof certificate identified upstream as `g_tz6_12c`. -/

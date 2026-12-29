@@ -23,11 +23,11 @@ open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
 /-- Stage 1 of the certificate `gWppstopfixedhitcontrgrowfixdndv`, deriving `fresh_q_ne_y` through
-`fresh_a_ne_k`. -/
+`fresh_a_ne_x`. -/
 @[expose]
 noncomputable def gWppstopfixedhitcontrgrowfixdndvStage1 (ph ps ch : Wff) (x y : Var) (C : Class)
     (k m n : Var) (F I : Class) (p : Var) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _
-    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var :=
     ph.fv ∪ ps.fv ∪ ch.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ C.fv ∪
@@ -62,6 +62,21 @@ noncomputable def gWppstopfixedhitcontrgrowfixdndvStage1 (ph ps ch : Wff) (x y :
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
   have fresh_q_ne_y : q ≠ y := by
     intro h
     exact
@@ -181,32 +196,16 @@ noncomputable def gWppstopfixedhitcontrgrowfixdndvStage1 (ph ps ch : Wff) (x y :
               (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
                     (Finset.mem_union_left _ (Finset.mem_union_left _
                         (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))))))))
-  have fresh_a_ne_y : a ≠ y := by
-    intro h
-    exact
-      fresh_a
-        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
-              (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
-                    (Finset.mem_union_left _
-                      (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))))))))
-  have fresh_a_ne_k : a ≠ k := by
-    intro h
-    exact
-      fresh_a
-        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
-              (Finset.mem_union_left _ (Finset.mem_union_left _
-                  (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))))))
   exact continuation fresh_q_ne_y fresh_q_not_C fresh_q_ne_k fresh_q_ne_n fresh_q_not_F
       fresh_q_not_I fresh_r_not_ph fresh_r_not_ps fresh_r_not_ch fresh_r_ne_x fresh_r_ne_y
       fresh_r_not_C fresh_r_ne_n fresh_r_not_F fresh_r_not_I fresh_s_ne_k fresh_d_ne_k fresh_a_ne_x
-      fresh_a_ne_y fresh_a_ne_k
 
-/-- Stage 2 of the certificate `gWppstopfixedhitcontrgrowfixdndv`, deriving `fresh_z_ne_x` through
+/-- Stage 2 of the certificate `gWppstopfixedhitcontrgrowfixdndv`, deriving `fresh_a_ne_y` through
 `fresh_z_ne_b`. -/
 @[expose]
 noncomputable def gWppstopfixedhitcontrgrowfixdndvStage2 (ph ps ch : Wff) (x y : Var) (C : Class)
     (k m n : Var) (F I : Class) (p : Var) {Result : Type}
-    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var :=
     ph.fv ∪ ps.fv ∪ ch.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ C.fv ∪
@@ -222,6 +221,10 @@ noncomputable def gWppstopfixedhitcontrgrowfixdndvStage2 (ph ps ch : Wff) (x y :
   let a : Var := freshVar proofSupport 4
   let z : Var := freshVar proofSupport 5
   let b : Var := freshVar proofSupport 6
+  have fresh_a : a ∉ proofSupport :=
+    by
+    change freshVar proofSupport 4 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 4
   have fresh_z : z ∉ proofSupport :=
     by
     change freshVar proofSupport 5 ∉ proofSupport
@@ -230,6 +233,30 @@ noncomputable def gWppstopfixedhitcontrgrowfixdndvStage2 (ph ps ch : Wff) (x y :
     by
     change freshVar proofSupport 6 ∉ proofSupport
     exact freshVar_not_mem proofSupport 6
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_a_ne_y : a ≠ y := by
+    intro h
+    exact
+      fresh_a
+        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+              (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+                    (Finset.mem_union_left _
+                      (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))))))))
+  have fresh_a_ne_k : a ≠ k := by
+    intro h
+    exact
+      fresh_a
+        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+              (Finset.mem_union_left _ (Finset.mem_union_left _
+                  (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))))))
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -289,8 +316,8 @@ noncomputable def gWppstopfixedhitcontrgrowfixdndvStage2 (ph ps ch : Wff) (x y :
     by
     change freshVar proofSupport 5 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 5) (j := 6) (by decide)
-  exact continuation fresh_z_ne_x fresh_z_ne_y fresh_z_ne_k fresh_b_ne_x fresh_r_ne_a fresh_r_ne_z
-      fresh_r_ne_b fresh_s_ne_d fresh_a_ne_z fresh_a_ne_b fresh_z_ne_b
+  exact continuation fresh_a_ne_y fresh_a_ne_k fresh_z_ne_x fresh_z_ne_y fresh_z_ne_k fresh_b_ne_x
+      fresh_r_ne_a fresh_r_ne_z fresh_r_ne_b fresh_s_ne_d fresh_a_ne_z fresh_a_ne_b fresh_z_ne_b
 
 /-- Stage 3 of the certificate `gWppstopfixedhitcontrgrowfixdndv`, deriving `fresh_y_ne_q` through
 `dv_cache_0011`. -/
@@ -5967,11 +5994,10 @@ noncomputable def gWppstopfixedhitcontrgrowfixdndv (ph : Wff) (ps : Wff) (ch : W
   refine gWppstopfixedhitcontrgrowfixdndvStage1 ph ps ch x y C k m n F I p fun fresh_q_ne_y
       fresh_q_not_C fresh_q_ne_k fresh_q_ne_n fresh_q_not_F fresh_q_not_I fresh_r_not_ph
       fresh_r_not_ps fresh_r_not_ch fresh_r_ne_x fresh_r_ne_y fresh_r_not_C fresh_r_ne_n
-      fresh_r_not_F fresh_r_not_I fresh_s_ne_k fresh_d_ne_k fresh_a_ne_x fresh_a_ne_y
-      fresh_a_ne_k ↦ ?_
-  refine gWppstopfixedhitcontrgrowfixdndvStage2 ph ps ch x y C k m n F I p fun fresh_z_ne_x
-      fresh_z_ne_y fresh_z_ne_k fresh_b_ne_x fresh_r_ne_a fresh_r_ne_z fresh_r_ne_b fresh_s_ne_d
-      fresh_a_ne_z fresh_a_ne_b fresh_z_ne_b ↦ ?_
+      fresh_r_not_F fresh_r_not_I fresh_s_ne_k fresh_d_ne_k fresh_a_ne_x ↦ ?_
+  refine gWppstopfixedhitcontrgrowfixdndvStage2 ph ps ch x y C k m n F I p fun fresh_a_ne_y
+      fresh_a_ne_k fresh_z_ne_x fresh_z_ne_y fresh_z_ne_k fresh_b_ne_x fresh_r_ne_a fresh_r_ne_z
+      fresh_r_ne_b fresh_s_ne_d fresh_a_ne_z fresh_a_ne_b fresh_z_ne_b ↦ ?_
   refine gWppstopfixedhitcontrgrowfixdndvPhase1 ph ps ch x y C k m n F I p dv_C_k dv_C_m dv_C_n
       dv_C_p dv_C_x dv_C_y dv_F_k dv_F_m dv_F_n dv_F_p dv_F_x dv_F_y dv_I_k dv_I_m dv_I_n dv_I_x
       dv_I_y dv_ch_n dv_ch_x dv_ch_y dv_k_m dv_k_n dv_k_x dv_k_y dv_m_n dv_m_x dv_n_ph dv_n_ps

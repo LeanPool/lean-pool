@@ -27,11 +27,11 @@ open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
 /-- Stage 1 of the certificate `gWecutisofamilychainndv`, deriving `fresh_x_not_D` through
-`fresh_u_ne_v`. -/
+`fresh_x_ne_v`. -/
 @[expose]
 noncomputable def gWecutisofamilychainndvStage1 (D R S : Class) (f g : Var) (E : Class)
     {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var :=
     D.fv ∪ R.fv ∪ S.fv ∪ ({ f } : Finset Var) ∪ ({ g } : Finset Var) ∪ E.fv
@@ -55,6 +55,18 @@ noncomputable def gWecutisofamilychainndvStage1 (D R S : Class) (f g : Var) (E :
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact
@@ -195,6 +207,23 @@ noncomputable def gWecutisofamilychainndvStage1 (D R S : Class) (f g : Var) (E :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
+  exact continuation fresh_x_not_D fresh_x_not_R fresh_x_not_S fresh_x_ne_f fresh_x_ne_g
+      fresh_x_not_E fresh_u_not_D fresh_u_not_R fresh_u_not_S fresh_u_ne_f fresh_u_ne_g
+      fresh_u_not_E fresh_y_not_D fresh_y_not_R fresh_y_not_S fresh_y_ne_f fresh_y_ne_g
+      fresh_y_not_E fresh_v_not_D fresh_v_not_R fresh_v_not_S fresh_v_ne_f fresh_v_ne_g
+      fresh_v_not_E fresh_x_ne_u fresh_x_ne_y fresh_x_ne_v
+
+/-- Stage 2 of the certificate `gWecutisofamilychainndv`, deriving `fresh_u_ne_y` through
+`fresh_y_ne_v`. -/
+@[expose]
+noncomputable def gWecutisofamilychainndvStage2 (D R S : Class) (f g : Var) (E : Class)
+    {Result : Type} (continuation : _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var :=
+    D.fv ∪ R.fv ∪ S.fv ∪ ({ f } : Finset Var) ∪ ({ g } : Finset Var) ∪ E.fv
+  let u : Var := freshVar proofSupport 1
+  let y : Var := freshVar proofSupport 2
+  let v : Var := freshVar proofSupport 3
   have fresh_u_ne_y : u ≠ y :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
@@ -203,26 +232,11 @@ noncomputable def gWecutisofamilychainndvStage1 (D R S : Class) (f g : Var) (E :
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 1) (j := 3) (by decide)
-  exact continuation fresh_x_not_D fresh_x_not_R fresh_x_not_S fresh_x_ne_f fresh_x_ne_g
-      fresh_x_not_E fresh_u_not_D fresh_u_not_R fresh_u_not_S fresh_u_ne_f fresh_u_ne_g
-      fresh_u_not_E fresh_y_not_D fresh_y_not_R fresh_y_not_S fresh_y_ne_f fresh_y_ne_g
-      fresh_y_not_E fresh_v_not_D fresh_v_not_R fresh_v_not_S fresh_v_ne_f fresh_v_ne_g
-      fresh_v_not_E fresh_x_ne_u fresh_x_ne_y fresh_x_ne_v fresh_u_ne_y fresh_u_ne_v
-
-/-- Stage 2 of the certificate `gWecutisofamilychainndv`, deriving `fresh_y_ne_v`. -/
-@[expose]
-noncomputable def gWecutisofamilychainndvStage2 (D R S : Class) (f g : Var) (E : Class)
-    {Result : Type} (continuation : _ → Result) :=
-  show Result from by
-  let proofSupport : Finset Var :=
-    D.fv ∪ R.fv ∪ S.fv ∪ ({ f } : Finset Var) ∪ ({ g } : Finset Var) ∪ E.fv
-  let y : Var := freshVar proofSupport 2
-  let v : Var := freshVar proofSupport 3
   have fresh_y_ne_v : y ≠ v :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 2) (j := 3) (by decide)
-  exact continuation fresh_y_ne_v
+  exact continuation fresh_u_ne_y fresh_u_ne_v fresh_y_ne_v
 
 /-- Stage 3 of the certificate `gWecutisofamilychainndv`, deriving `fresh_f_ne_x` through
 `dv_cache_0020`. -/
@@ -1312,8 +1326,8 @@ noncomputable def gWecutisofamilychainndv (D : Class) (R : Class) (S : Class) (f
       fresh_x_ne_f fresh_x_ne_g fresh_x_not_E fresh_u_not_D fresh_u_not_R fresh_u_not_S fresh_u_ne_f
       fresh_u_ne_g fresh_u_not_E fresh_y_not_D fresh_y_not_R fresh_y_not_S fresh_y_ne_f fresh_y_ne_g
       fresh_y_not_E fresh_v_not_D fresh_v_not_R fresh_v_not_S fresh_v_ne_f fresh_v_ne_g
-      fresh_v_not_E fresh_x_ne_u fresh_x_ne_y fresh_x_ne_v fresh_u_ne_y fresh_u_ne_v ↦ ?_
-  refine gWecutisofamilychainndvStage2 D R S f g E fun fresh_y_ne_v ↦ ?_
+      fresh_v_not_E fresh_x_ne_u fresh_x_ne_y fresh_x_ne_v ↦ ?_
+  refine gWecutisofamilychainndvStage2 D R S f g E fun fresh_u_ne_y fresh_u_ne_v fresh_y_ne_v ↦ ?_
   refine gWecutisofamilychainndvStage3 D R S f g E x u y v fresh_x_not_D fresh_x_not_R fresh_x_not_S
       fresh_x_ne_f fresh_x_not_E fresh_u_not_D fresh_u_not_R fresh_u_not_S fresh_u_ne_f
       fresh_u_not_E fresh_y_not_D fresh_y_not_R fresh_y_not_S fresh_y_ne_g fresh_y_not_E
@@ -1757,6 +1771,12 @@ noncomputable def gElwecutisodmrnssStage1 (D R S : Class) (f : Var) (E : Class) 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact
@@ -2335,6 +2355,12 @@ noncomputable def gWecutisouniondirectedndvStage1 (B C D R S : Class) (h : Var) 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
+  have fresh_g :
+    g ∉ proofSupport :=
+    fresh_g
   have fresh_f_not_B : f ∉ B.fv := by
     intro h
     exact
@@ -2950,6 +2976,12 @@ noncomputable def gWecutisomemberrelndvStage1 (C D R S : Class) (f : Var) (E K L
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_not_C : x ∉ C.fv := by
     intro h
     exact
@@ -3902,6 +3934,12 @@ noncomputable def gWecutisounionisondvStage1 (D R S E : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact
@@ -4265,6 +4303,12 @@ noncomputable def gWecutisomemberdmdownndvStage1 (y z : Var) (D R S : Class) (f 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_ne_y : x ≠ y := by
     intro h
     exact

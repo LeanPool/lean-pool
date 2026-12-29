@@ -1915,6 +1915,9 @@ noncomputable def gWppconcrete6stoppedtchomndvStage1 (x : Var) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
   have fresh_p_ne_x : p ≠ x := by
     intro h
     exact fresh_p (Finset.mem_singleton.mpr h)
@@ -2175,6 +2178,9 @@ noncomputable def gWppconcrete6rnhwcardsredndvStage1 (u : Var) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_u : z ≠ u := by
     intro h
     exact fresh_z (Finset.mem_singleton.mpr h)
@@ -3720,6 +3726,9 @@ noncomputable def gWppcandtchwboundedimagebindvStage1 (x : Var) (C : Class) (k :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_ne_x : q ≠ x := by
     intro h
     exact
@@ -4576,6 +4585,12 @@ noncomputable def gWppgammatchwboundedeqndvStage1 (x : Var) (C F G : Class) (r p
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
   have fresh_k_ne_x : k ≠ x := by
     intro h
     exact
@@ -5169,6 +5184,9 @@ noncomputable def gWppgammaleasthithwndvStage1 (C : Class) (m n : Var) (F : Clas
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_not_C : q ∉ C.fv := by
     intro h
     exact
