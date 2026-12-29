@@ -25,7 +25,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 private theorem fieldPairSup_le_of_preserves_nndist {S T Ω : Type*}
     [MetricSpace S] [MetricSpace T] (f : S → T) (hf : Function.Injective f)
-    (hd : ∀ x y, nndist (f x) (f y) = nndist x y)
+    (hd : ∀ x y, nnDist (f x) (f y) = nnDist x y)
     (U : T → Ω → ℝ) (p b : ℝ) (ω : Ω) :
     fieldPairSup (fun x => U (f x)) p b ω ≤ fieldPairSup U p b ω := by
   refine iSup_le fun x => iSup_le fun y => iSup_le fun hxy => ?_
@@ -82,8 +82,8 @@ private theorem lintegral_fieldPairSup_finset_subtype_le {K Ω : Type*}
         ∀ x : K, ∃ y ∈ v, dist x y ≤ r)
     (μ : Measure Ω) (D : Set K) (U : D → Ω → ℝ) (A : ℝ≥0)
     (hU : ∀ x, Measurable (U x))
-    (hA : ∀ x y, ∫⁻ ω, (↑(nndist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
-      (↑(A * nndist x y ^ q) : ℝ≥0∞)) (s : Finset D) :
+    (hA : ∀ x y, ∫⁻ ω, (↑(nnDist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
+      (↑(A * nnDist x y ^ q) : ℝ≥0∞)) (s : Finset D) :
     ∫⁻ ω, fieldPairSup (fun x : s => U x) (p : ℝ) b ω ∂μ ≤
       (↑(A * fieldFinitePairBound C₀ Δ Q q b p) : ℝ≥0∞) := by
   let e : D ↪ K := ⟨Subtype.val, Subtype.val_injective⟩
@@ -97,8 +97,8 @@ private theorem lintegral_fieldPairSup_finset_subtype_le {K Ω : Type*}
     : K)) h))
   have hmono := fieldPairSup_le_of_preserves_nndist f hf (fun _ _ => rfl) (fun x => U (g x)) p b
   have hAt (x y : t) :
-      ∫⁻ ω, (↑(nndist (U (g x) ω) (U (g y) ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
-        (↑(A * nndist x y ^ q) : ℝ≥0∞) :=
+      ∫⁻ ω, (↑(nnDist (U (g x) ω) (U (g y) ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
+        (↑(A * nnDist x y ^ q) : ℝ≥0∞) :=
     hA (g x) (g y)
   exact (lintegral_mono hmono).trans
     (lintegral_fieldFinitePair_moment_le C₀ Δ hΔ Q q b p hq hq₀ hp hb hba
@@ -147,8 +147,8 @@ theorem exists_countable_fieldPair_moment_le (C₀ Q : ℝ) (p : ℝ≥0) (q : �
       have hb : 0 ≤ b := mul_nonneg hβ.1.le hpR.le
       have hba : b < q - Q := (lt_div_iff₀ hpR).mp hβ.2
       have hAn (x y : D) :
-          ∫⁻ ω, (↑(nndist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
-            (↑(A * nndist x y ^ q) : ℝ≥0∞) := by
+          ∫⁻ ω, (↑(nnDist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
+            (↑(A * nnDist x y ^ q) : ℝ≥0∞) := by
         simpa only [← ENNReal.ofReal_coe_nnreal, NNReal.coe_mul, NNReal.coe_rpow, dist_nnDist]
           using hA x y
       let _ : Countable D := hD.to_subtype

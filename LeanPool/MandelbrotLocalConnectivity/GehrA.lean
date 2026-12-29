@@ -88,7 +88,7 @@ lemma nu_apply {B E : Set ℂ} (hB : IsCompact B) (hc : ContinuousOn ψ B) (hi :
   rw [nu, Measure.map_apply measurable_subtypeVal hE, hg.comap_apply]
   congr 1
   ext w; constructor
-  · rintro ⟨z, hz, rfl⟩; exact ⟨z, ⟨hz, z.2⟩, rfl⟩
+  · rintro ⟨z, hz, rfl⟩; exact ⟨z, ⟨hz, z.property⟩, rfl⟩
   · rintro ⟨z, hz, rfl⟩; exact ⟨⟨z, hz.2⟩, hz.1, rfl⟩
 
 lemma nu_finite {B : Set ℂ} (hB : IsCompact B) (hc : ContinuousOn ψ B) (hi : InjOn ψ B) :
@@ -333,7 +333,7 @@ lemma line_est (hc : ContinuousOn ψ N) (hi : InjOn ψ N) {B : Set ℂ} (hBc : I
       filter_upwards [hev] with r hr q
       refine (hdiam r hr q).trans (ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt ?_))
       exact mul_le_mul_of_nonneg_left ((Finset.single_le_sum (fun q _ => hS0 r q)
-          q.2).trans (hsum r hr.1)) (by positivity))
+          q.property).trans (hsum r hr.1)) (by positivity))
     (by
       filter_upwards [hev] with r hr
       rintro _ ⟨x, hx, rfl⟩

@@ -219,14 +219,14 @@ private theorem upperCell_edge_threshold (μ : PtNorm 1) {ρ c D H a₁ : ℝ}
       0 < n → 0 < w → c * Z ^ 2 * n ^ ρ ≤ Q → 1 ≤ Z → 1 ≤ x → x ≤ H * Z ^ 2 → 1 ≤ v →
       n * secondDiff μ t (w / n) = Q →
       (b = symmSecant μ t (w / n) ∨ ∀ u : ℝ, slopeCost μ t + b * (u - t) ≤ slopeCost μ u) →
-      |symmSecant μ t (w / n)| + Q / w ≤ μ.1 (pt2 0 1) →
+      |symmSecant μ t (w / n)| + Q / w ≤ μ.val (pt2 0 1) →
       0 < δ → δ ≤ a₁ → 32 ≤ n * δ → θ ≤ 1 / 8 →
       n * δ / 4 ≤ s → s ≤ 2 * n * δ → |y| ≤ θ * δ → |k - t * s - w * y| ≤ 3 →
       D * scCellTail x v *
           (scPairWeight ρ (s / n) y * Q + Z * max 1 ((s / n) ^ ((1 - ρ) / 4))) +
         (s * slopeCost μ (k / s) - (s * slopeCost μ t + b * (k - t * s))) ≤
         2 * θ * δ * Q + B * δ ^ ρ * Q * scCellTail x v := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   let M := 2 * (a₁ + a₁ ^ 2)
   have hL : 0 ≤ L := apply_nonneg _ _
   have hM : 0 < M := by dsimp [M]; positivity

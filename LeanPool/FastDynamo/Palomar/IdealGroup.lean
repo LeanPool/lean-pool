@@ -125,7 +125,7 @@ theorem mFourierCoeff_challengeIdealGroup_sub (B : L2σ) (m : Fin 3 → ℤ) (i 
     simp only [literalFourierCoeff_eq_mFourierCoeff] at h
     refine h.trans (intervalIntegral.integral_congr fun τ _ ↦ ?_)
     refine (congrArg₂ (· - ·) rfl (Finset.sum_congr rfl fun j _ ↦ ?_)).trans
-      (mFourierCoeff_literalStretchL2_sub_eq_inductionRHS m i (challengeIdealGroup τ B).2)
+      (mFourierCoeff_literalStretchL2_sub_eq_inductionRHS m i (challengeIdealGroup τ B).property)
     exact congrArg _ (mFourierCoeff_literalComponentMul _ j _ m i)
   change X t - X s = _
   rw [show X t - X s = (X t - X 0) - (X s - X 0) by ring, h0 t, h0 s,

@@ -217,7 +217,7 @@ theorem step8 (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     ring) hm
   refine ⟨hn, hn0, hpos.congr fun N => integral_subtype_comap hΩ (fun x => max (D N x) 0), ?_⟩
   intro φ f
-  have he (x : Y) : f x = φ x := dite_eq_left x.2
+  have he (x : Y) : f x = φ x := dite_eq_left x.property
   refine ⟨(hlim φ).1.congr fun N => ?_, fun N hN => ?_, (hlim φ).2.congr fun N => ?_⟩
   · rw [← integral_subtype_comap hΩ]
     exact integral_congr_ae (Eventually.of_forall fun x => by simp only [he, d])

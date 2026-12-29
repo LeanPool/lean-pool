@@ -58,7 +58,7 @@ theorem center_displacement_step_budget (μ : PtNorm 1)
       A₁ + A₂ ≤ (1 + e) * profileK μ t (2 * l) (w₁ + w₂) + Err + B * scaleR μ l t →
       D * ((1 + Y) ^ p + a ^ 2) * scaleU μ l t ≤ u →
       (|w₁| ≤ u * l → |w₂| ≤ u * l →
-        (1 - 3 * e) * profileK μ t l w₁ - (2 * Err + 2 * μ.1 (pt2 0 1)) ≤ A₁ ∧
+        (1 - 3 * e) * profileK μ t l w₁ - (2 * Err + 2 * μ.val (pt2 0 1)) ≤ A₁ ∧
         (1 - 3 * e) * profileK μ t l w₂ - Err ≤ A₂) →
       (∀ E₁ E₂ E₃ b : ℝ, 0 ≤ E₁ → 0 ≤ E₂ → 0 ≤ E₃ → 0 ≤ b →
         |w₁| ≤ u * l → |w₂| ≤ u * l →
@@ -69,7 +69,7 @@ theorem center_displacement_step_budget (μ : PtNorm 1)
       X ≤ ρ * Y + H * f := by
   obtain ⟨D, hD, hBoot⟩ := center_bootstrap_linear hc
     (show 0 ≤ 4 * K by positivity) (show 0 ≤ A + B by positivity) hp hq
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let H := C * (1 + B + 4 * A + 2 * V)
   have hH : 0 < H := by dsimp [H]; positivity

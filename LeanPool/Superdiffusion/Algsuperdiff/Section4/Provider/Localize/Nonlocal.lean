@@ -122,20 +122,20 @@ private theorem eventG0_term_le_one (M : ABKModel d) (Ccg : ℝ) (m : ℤ)
     {omega : Cutoff.CutoffSample d} (homega : omega ∈ Support.eventG0 M Ccg m)
     (k : {k : ℤ // k ≤ m - 1}) :
     ENNReal.ofReal
-          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-        ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+        ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
           ENNReal.ofReal
-            ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                Support.lambdaAnnulusAtom M k.1
-                  (Support.triadicLatticePoint (k.1 - 2) v.1) omega - Ccg) ≤ 1 :=
+            ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                Support.lambdaAnnulusAtom M k.val
+                  (Support.triadicLatticePoint (k.val - 2) v.1) omega - Ccg) ≤ 1 :=
   le_trans (le_iSup (fun k : {k : ℤ // k ≤ m - 1} =>
     ENNReal.ofReal
-        (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-      ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+        (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+      ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
         ENNReal.ofReal
-          ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-              Support.lambdaAnnulusAtom M k.1
-                (Support.triadicLatticePoint (k.1 - 2) v.1) omega - Ccg)) k) homega
+          ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+              Support.lambdaAnnulusAtom M k.val
+                (Support.triadicLatticePoint (k.val - 2) v.1) omega - Ccg)) k) homega
 
 /-- **`e.localize.lambdas.for.regularity.nonlocal`, per lattice point.**
 

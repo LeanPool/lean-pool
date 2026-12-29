@@ -293,6 +293,69 @@ private theorem vertex_half_disc_boundary_equals_cuff_interval
     · have := (hin₂ (-θ) ⟨by linarith, by linarith [hθ.1]⟩).mpr (by linarith [hθ.1])
       rwa [neg_neg] at this
 
+private theorem exists_vertex_bd_aux (j : S → T) (K : Set T) (hi : range j ∩ K = j '' bd S)
+    (Γ : Drawing T) (y : S) (f : ℝ → S) (ε : ℝ) (W : Set T) (hpi : 3 < Real.pi) (hε1 : ε < 1)
+    (R : Set T) (hR : IsStarDisc Γ (j y) R) (hRW : R ⊆ W)
+    (hRoff : ∀ x ∈ bd S, j x ∈ R → x ∈ f '' Ioo (-ε) ε)
+    (hform₁ : ∀ θ ∈ Icc (0 : ℝ) Real.pi, ∃ (u : (↑I : Type)), ((1 : ℝ) - Subtype.val u) * Real.pi =
+      θ) (τ₁ τ₂ : (↑I : Type)) (ℓ P E c : Set T) (eℓ : ℓ = j '' f '' Icc (-Real.pi) Real.pi ∩ R)
+    (dP : IsClosedDisc P) (hU : P ∪ E = R) (bP : discBd P = c ∪ ℓ) (hPB : P ⊆ range j)
+    (hlts : ∀ {a b : ↑I}, (1 - Subtype.val a) * Real.pi < (1 - Subtype.val b) * Real.pi ↔ b < a)
+    (hℓP : ℓ ⊆ P) (hoffE : ∀ z ∈ E, z ∈ range j → z ∈ ℓ) (hℓK : ℓ ⊆ K) (hcbd : c ⊆ discBd R)
+    (hsplit : ∀ z ∈ discBd R, z ∈ range j → z ∉ K → z ∈ c) :
+    let g₁ : ↑I → T := fun (u : (↑I : Type)) ↦ j (f (((1 : ℝ) - Subtype.val u) * Real.pi))
+    let g₂ : ↑I → T := fun (u : (↑I : Type)) ↦ j (f (-(((1 : ℝ) - Subtype.val u) * Real.pi)))
+    (∀ (t : ↑I), τ₁ < t → g₁ t ∈ discInt R) →
+    (∀ (t : ↑I), τ₂ < t → g₂ t ∈ discInt R) →
+    let σ₁ : ℝ := (1 - Subtype.val τ₁) * Real.pi
+    let σ₂ : ℝ := (1 - Subtype.val τ₂) * Real.pi
+    0 < σ₁ →
+    0 < σ₂ →
+    σ₁ < ε →
+    σ₂ < ε →
+    ℓ = j '' f '' Icc (-σ₂) σ₁ →
+    ∃ R P σ₁ σ₂, IsStarDisc Γ (j y) R ∧ R ⊆ W ∧ IsClosedDisc P ∧ P ⊆ R ∧ P ⊆ range j ∧ (∀ z ∈ R, z ∈
+      range j → z ∈ P) ∧ (∀ z ∈ discBd R, z ∈ range j → z ∉ K → z ∈ discBd P) ∧ (∀ z ∈ discInt R, z
+      ∈ range j → z ∉ K → z ∈ discInt P) ∧ 0 < σ₁ ∧ σ₁ < ε ∧ 0 < σ₂ ∧ σ₂ < ε ∧ P ∩ K = j '' f '' Icc
+      (-σ₂) σ₁ ∧ j '' f '' Icc (-σ₂) σ₁ ⊆ discBd P ∧ j '' f '' Ioo (-σ₂) σ₁ ⊆ discInt R := by
+  intro g₁ g₂ ha₁' ha₂' σ₁ σ₂ hσp₁ hσp₂ hσε₁ hσε₂ hℓ
+  have hRP : ∀ z ∈ R, z ∈ range j → z ∈ P := fun z h1 h2 => by
+    have h3 : z ∈ P ∪ E := hU ▸ h1
+    rcases h3 with h3 | h3
+    · exact h3
+    · exact hℓP (hoffE z h3 h2)
+  refine ⟨R, P, σ₁, σ₂, hR, hRW, dP, fun x hx => hU ▸ Or.inl hx, hPB, hRP, fun z h1 h2 h3 => ?_,
+    fun z h1 h2 h3 => ?_, hσp₁, hσε₁, hσp₂, hσε₂,
+    ?_, ?_, ?_⟩
+  · exact bP ▸ Or.inl (hsplit z h1 h2 h3)
+  · refine ⟨hRP z h1.1 h2, fun h4 => ?_⟩
+    rw [bP] at h4
+    rcases h4 with h4 | h4
+    · exact h1.2 (hcbd h4)
+    · exact h3 (hℓK h4)
+  · rw [← hℓ]
+    ext z
+    constructor
+    · rintro ⟨h1, h2⟩
+      have hzr : z ∈ range j ∩ K := ⟨hPB h1, h2⟩
+      rw [hi] at hzr
+      obtain ⟨x, hx, rfl⟩ := hzr
+      have hxR : j x ∈ R := hU ▸ Or.inl h1
+      obtain ⟨t, ht, e⟩ := hRoff x hx hxR
+      rw [eℓ]
+      exact ⟨⟨x, ⟨t, ⟨by linarith [ht.1], by linarith [ht.2]⟩, e⟩, rfl⟩, hxR⟩
+    · exact fun h => ⟨hℓP h, hℓK h⟩
+  · rw [← hℓ, bP]
+    exact subset_union_right
+  · rintro _ ⟨_, ⟨θ, hθ, rfl⟩, rfl⟩
+    rcases le_total 0 θ with h0 | h0
+    · obtain ⟨u, hu⟩ := hform₁ θ ⟨h0, by linarith [hθ.2]⟩
+      have := ha₁' u (hlts.mp (by rw [hu]; exact hθ.2))
+      simpa only [g₁, hu] using this
+    · obtain ⟨u, hu⟩ := hform₁ (-θ) ⟨by linarith, by linarith [hθ.1]⟩
+      have := ha₂' u (hlts.mp (by rw [hu]; linarith [hθ.1]))
+      simpa only [g₂, hu, neg_neg] using this
+
 /-- **The half disc at a vertex on a cuff.** -/
 theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsClosedSurface T)
   (hj : IsClosedEmbedding j)
@@ -473,42 +536,8 @@ theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsCl
     have h4 : z ∈ c ∪ c' := huc ▸ h1
     refine h4.resolve_right fun h5 => h3 (hℓK (hoffE z ?_ h2))
     exact GM11.discBd_subset E (bE ▸ Or.inl h5)
-  have hRP : ∀ z ∈ R, z ∈ range j → z ∈ P := fun z h1 h2 => by
-    have h3 : z ∈ P ∪ E := hU ▸ h1
-    rcases h3 with h3 | h3
-    · exact h3
-    · exact hℓP (hoffE z h3 h2)
-  refine ⟨R, P, σ₁, σ₂, hR, hRW, dP, fun x hx => hU ▸ Or.inl hx, hPB, hRP, fun z h1 h2 h3 => ?_,
-    fun z h1 h2 h3 => ?_, hσp₁, hσε₁, hσp₂, hσε₂,
-    ?_, ?_, ?_⟩
-  · exact bP ▸ Or.inl (hsplit z h1 h2 h3)
-  · refine ⟨hRP z h1.1 h2, fun h4 => ?_⟩
-    rw [bP] at h4
-    rcases h4 with h4 | h4
-    · exact h1.2 (hcbd h4)
-    · exact h3 (hℓK h4)
-  · rw [← hℓ]
-    ext z
-    constructor
-    · rintro ⟨h1, h2⟩
-      have hzr : z ∈ range j ∩ K := ⟨hPB h1, h2⟩
-      rw [hi] at hzr
-      obtain ⟨x, hx, rfl⟩ := hzr
-      have hxR : j x ∈ R := hU ▸ Or.inl h1
-      obtain ⟨t, ht, e⟩ := hRoff x hx hxR
-      rw [eℓ]
-      exact ⟨⟨x, ⟨t, ⟨by linarith [ht.1], by linarith [ht.2]⟩, e⟩, rfl⟩, hxR⟩
-    · exact fun h => ⟨hℓP h, hℓK h⟩
-  · rw [← hℓ, bP]
-    exact subset_union_right
-  · rintro _ ⟨_, ⟨θ, hθ, rfl⟩, rfl⟩
-    rcases le_total 0 θ with h0 | h0
-    · obtain ⟨u, hu⟩ := hform₁ θ ⟨h0, by linarith [hθ.2]⟩
-      have := ha₁' u (hlts.mp (by rw [hu]; exact hθ.2))
-      simpa only [g₁, hu] using this
-    · obtain ⟨u, hu⟩ := hform₁ (-θ) ⟨by linarith, by linarith [hθ.1]⟩
-      have := ha₂' u (hlts.mp (by rw [hu]; linarith [hθ.1]))
-      simpa only [g₂, hu, neg_neg] using this
+  exact exists_vertex_bd_aux j K hi Γ y f ε W hpi hε1 R hR hRW hRoff hform₁ τ₁ τ₂ ℓ P E c eℓ dP hU
+    bP hPB hlts hℓP hoffE hℓK hcbd hsplit ha₁' ha₂' hσp₁ hσp₂ hσε₁ hσε₂ hℓ
 
 /-- The part of `bd(Σ)` off a piece of the cuff is closed. -/
 theorem CuffMark.isClosed_rest' {f : ℝ → S} {ε : ℝ} {y : S} [T2Space S]

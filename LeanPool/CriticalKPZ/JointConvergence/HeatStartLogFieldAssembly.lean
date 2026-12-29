@@ -35,17 +35,17 @@ namespace Critical2DKPZ.JointConvergence
 private theorem abs_latticeSiteSum_le {Ω : Type*} (m : ℕ) (S : Finset Site)
     (G : Site → Ω → ℝ) {R : ℝ} (hR : 0 ≤ R) (hG : ∀ z ω, |G z ω| ≤ R)
     (q : Plane × Ω) :
-    |∑ z : S.attach, if latticePoint m q.1 = z.1 then G z.1 q.2 else 0| ≤
+    |∑ z : S.attach, if latticePoint m q.1 = z.val then G z.val q.2 else 0| ≤
       (Fintype.card (↥S.attach) : ℝ) * R := by
   classical
   calc
-    _ ≤ ∑ z : S.attach, |if latticePoint m q.1 = z.1 then G z.1 q.2 else 0| :=
+    _ ≤ ∑ z : S.attach, |if latticePoint m q.1 = z.val then G z.val q.2 else 0| :=
       Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _z : S.attach, R := by
       apply Finset.sum_le_sum
       intro z hz
       split_ifs
-      · exact hG z.1 q.2
+      · exact hG z.val q.2
       · simpa only [abs_zero] using hR
     _ = _ := by simp [nsmul_eq_mul]
 
@@ -110,7 +110,7 @@ private theorem integral_shf_log_cell_approximation (ϑ : ℝ) {Ω : Type*} [Mea
       heatStartLogClamp R (shfPairing Z s T
         (fun y => heatKernel δ (y - latticeRepresentative m z)) (fun y => Real.exp (h₀ y)) ω)
     let Yl : Ω → ℝ := fun ω =>
-      ∑ z : S.attach, (∫ x in cell m z.1, φ x) * Fshf z.1 ω
+      ∑ z : S.attach, (∫ x in cell m z.val, φ x) * Fshf z.val ω
     let L : Ω → ℝ := fun ω =>
       ∫ x, φ x * Real.log (shfPairing Z s T
         (fun y => heatKernel δ (y - x)) (fun y => Real.exp (h₀ y)) ω)
@@ -123,7 +123,7 @@ private theorem integral_shf_log_cell_approximation (ϑ : ℝ) {Ω : Type*} [Mea
   let F : Plane × Ω → ℝ := fun q => Real.log (shfPairing Z s T
     (fun y => heatKernel δ (y - q.1)) (fun y => Real.exp (h₀ y)) q.2)
   let H : Plane × Ω → ℝ := fun q =>
-    ∑ z : S.attach, if latticePoint m q.1 = z.1 then Fshf z.1 q.2 else 0
+    ∑ z : S.attach, if latticePoint m q.1 = z.val then Fshf z.val q.2 else 0
   have hFjoint : AEMeasurable F (volume.prod P) := by
     simpa [F] using aemeasurable_shfLogField_joint ϑ P Z hZ s T δ hs hsT hδ h₀
   have hFsec (x : Plane) : AEMeasurable (fun ω => F (x, ω)) P := by
@@ -171,7 +171,7 @@ private theorem integral_shf_log_cell_approximation (ϑ : ℝ) {Ω : Type*} [Mea
     have hsample (ω : Ω) : H (x, ω) = Fshf (latticePoint m x) ω := by
       dsimp [H]
       change (∑ z : S.attach,
-        if latticePoint m x = z.1 then Fshf z.1 ω else 0) = _
+        if latticePoint m x = z.val then Fshf z.val ω else 0) = _
       exact latticeSiteSum_eq_sample_of_mem m S Fshf (x := x) ω hxS
     have hposx := (hpos s T δ x h₀ hs hsT hδ).1
     have hlogMeas := (hpos s T δ x h₀ hs hsT hδ).2
@@ -288,7 +288,7 @@ private theorem integral_polymer_log_cell_approximation (ϑ : ℝ) {N : ℕ}
         (∫ p, heatKernel δ (p.1 - latticeRepresentative m z) *
           Real.exp (h₀ p.2) ∂polymerMeasure ϑ N s T ω)
     let Y : Disorder → ℝ := fun ω =>
-      ∑ z : S.attach, (∫ x in cell m z.1, φ x) * Fpoly z.1 ω
+      ∑ z : S.attach, (∫ x in cell m z.val, φ x) * Fpoly z.val ω
     let X : Disorder → ℝ := fun ω =>
       ∫ x, φ x * heatStartLogProfile ϑ N s T δ x h₀ ω
     Integrable (fun ω => |X ω - Y ω|) disorderLaw ∧
@@ -301,7 +301,7 @@ private theorem integral_polymer_log_cell_approximation (ϑ : ℝ) {N : ℕ}
   let F : Plane × Disorder → ℝ := fun q =>
     heatStartLogProfile ϑ N s T δ q.1 h₀ q.2
   let H : Plane × Disorder → ℝ := fun q =>
-    ∑ z : S.attach, if latticePoint m q.1 = z.1 then Fpoly z.1 q.2 else 0
+    ∑ z : S.attach, if latticePoint m q.1 = z.val then Fpoly z.val q.2 else 0
   have hFjoint : AEMeasurable F (volume.prod disorderLaw) := by
     simpa [F] using aemeasurable_heatStartLogProfile_joint ϑ N
       s T δ h₀
@@ -366,7 +366,7 @@ private theorem integral_polymer_log_cell_approximation (ϑ : ℝ) {N : ℕ}
         H (x, ω) = Fpoly (latticePoint m x) ω := by
       dsimp [H]
       change (∑ z : S.attach,
-        if latticePoint m x = z.1 then Fpoly z.1 ω else 0) = _
+        if latticePoint m x = z.val then Fpoly z.val ω else 0) = _
       exact latticeSiteSum_eq_sample_of_mem m S Fpoly
         (x := x) ω hxS
     have hsampleEq (ω : Disorder) :
@@ -569,9 +569,9 @@ theorem heatStart_logField_tendsto_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace �
         (fun y => heatKernel (δ i) (y - latticeRepresentative (m j) z))
         (fun y => Real.exp (h₀ i y)) ω)
   let Y : ℕ → ℕ → Disorder → Fin k → ℝ := fun j N ω i =>
-    ∑ z : (S j).attach, (∫ x in cell (m j) z.1, φ i x) * Fpoly j N i z.1 ω
+    ∑ z : (S j).attach, (∫ x in cell (m j) z.val, φ i x) * Fpoly j N i z.val ω
   let Yl : ℕ → Ω → Fin k → ℝ := fun j ω i =>
-    ∑ z : (S j).attach, (∫ x in cell (m j) z.1, φ i x) * Fshf j i z.1 ω
+    ∑ z : (S j).attach, (∫ x in cell (m j) z.val, φ i x) * Fshf j i z.val ω
   have hXmeas : ∀ N, AEMeasurable (X N) disorderLaw := by
     intro N
     apply aemeasurable_pi_iff.mpr
@@ -595,9 +595,9 @@ theorem heatStart_logField_tendsto_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace �
     intro z
     have hz := aemeasurable_shf_heatPairing_clamp_at P Z hZ hpair
       (s i) T (δ i) (hs i).1 (hs i).2.1 (hs i).2.2
-      (latticeRepresentative (m j) z.1) (h₀ i) (R j)
-    have hz' : AEMeasurable (fun ω => Fshf j i z.1 ω *
-        (∫ x in cell (m j) z.1, φ i x)) P := hz.mul_const _
+      (latticeRepresentative (m j) z.val) (h₀ i) (R j)
+    have hz' : AEMeasurable (fun ω => Fshf j i z.val ω *
+        (∫ x in cell (m j) z.val, φ i x)) P := hz.mul_const _
     apply hz'.congr
     filter_upwards [] with ω
     ring

@@ -40,6 +40,9 @@ noncomputable def gWppcandstrictsliceleastdndvvStage1 (C D R : Class) (k m : Var
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_g :
+    g ∉ proofSupport :=
+    fresh_g
   have fresh_g_not_C : g ∉ C.fv := by
     intro h
     exact

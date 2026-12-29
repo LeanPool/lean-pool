@@ -119,7 +119,7 @@ theorem exists_smooth_whittaker_doob_top_bridge (N : ℕ) :
   let f : (TodaState N × (Fin N → E)) → E → ℝ≥0 :=
     fun q z => ⟨ρ₀ q.2 z, (h0b q.2 z).1.le⟩
   have hf : Measurable (Function.uncurry f) :=
-    (h0m.comp (measurable_fst.snd.prodMk measurable_snd)).subtype_mk
+    (h0m.comp (measurable_fst.snd.prodMk measurable_snd)).nnreal_mk
   have hpos : ∀ q z, 0 < f q z := fun q z => (h0b q.2 z).1
   have hbound : ∀ q z, f q z ≤ 1 := fun q z => (h0b q.2 z).2
   let C := BrownianBridgeGibbs.tiltedKernel κ f hf hpos 1 hbound

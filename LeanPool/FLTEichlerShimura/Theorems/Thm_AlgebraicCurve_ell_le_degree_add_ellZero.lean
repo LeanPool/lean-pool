@@ -178,7 +178,7 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
       have := (mem_lSpace_iff_ord.mp hg).resolve_left hg0 P
       linarith
   let ψ : LSpace D →ₗ[K] P.toValuationSubring :=
-    { toFun := fun f => ⟨t ^ (D P) * (f : F), hmem _ f.2⟩
+    { toFun := fun f => ⟨t ^ (D P) * (f : F), hmem _ f.property⟩
       map_add' := by intro f g; apply Subtype.ext; push_cast; ring
       map_smul' := by
         intro c f; apply Subtype.ext
@@ -194,10 +194,10 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
       IsLocalRing.ResidueField.algebraMap_eq]
   let φ : LSpace D →ₗ[K] P.ResidueField := res ∘ₗ ψ
   have hphi : ∀ f : LSpace D, φ f = 0 ↔
-      (⟨t ^ (D P) * (f : F), hmem _ f.2⟩ : P.toValuationSubring)
+      (⟨t ^ (D P) * (f : F), hmem _ f.property⟩ : P.toValuationSubring)
         ∈ IsLocalRing.maximalIdeal P.toValuationSubring := by
     intro f
-    rw [show φ f = IsLocalRing.residue P.toValuationSubring ⟨t ^ (D P) * (f : F), hmem _ f.2⟩
+    rw [show φ f = IsLocalRing.residue P.toValuationSubring ⟨t ^ (D P) * (f : F), hmem _ f.property⟩
           from hres (ψ f),
       IsLocalRing.residue_eq_zero_iff]
   have hED : E ≤ D := by
@@ -216,7 +216,7 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
     · simp only [hf0, mul_zero, true_or, true_iff]
       exact (LSpace E).zero_mem
     · rw [mem_lSpace_iff_ord]
-      have hfD := (mem_lSpace_iff_ord.mp f.2).resolve_left hf0
+      have hfD := (mem_lSpace_iff_ord.mp f.property).resolve_left hf0
       constructor
       · rintro (h | h)
         · exact absurd h (mul_ne_zero htn0 hf0)

@@ -47,6 +47,12 @@ noncomputable def gWecutisomemberrndownndvStage1 (w v : Var) (D R S : Class) (f 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_ne_w : x ≠ w := by
     intro h
     exact
@@ -959,6 +965,9 @@ noncomputable def gWecutisouniondmsscutndvStage1 (x : Var) (D R S E : Class) {Re
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_y_ne_x : y ≠ x := by
     intro h
     exact
@@ -1293,6 +1302,9 @@ noncomputable def gWecutisounionrnsscutndvStage1 (u : Var) (D R S E : Class) {Re
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_v_ne_u : v ≠ u := by
     intro h
     exact
@@ -1627,6 +1639,9 @@ noncomputable def gWecutisouniondmexactcutndvStage1 (x : Var) (D R S E : Class) 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_y_ne_x : y ≠ x := by
     intro h
     exact
@@ -2117,6 +2132,9 @@ noncomputable def gWecutisounionrnexactcutndvStage1 (u : Var) (D R S E : Class) 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_v_ne_u : v ≠ u := by
     intro h
     exact
@@ -2761,6 +2779,12 @@ noncomputable def gWecutisoaddpairisondvStage1 (x u : Var) (D R S E H : Class) {
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_y_ne_x : y ≠ x := by
     intro h
     exact
@@ -4167,6 +4191,12 @@ noncomputable def gWedifleastssndvStage1 (x y : Var) (C D R : Class) {Result : T
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -4691,6 +4721,9 @@ noncomputable def gWeincsegsscutndvStage1 (x y : Var) (D R : Class) {Result : Ty
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -5333,6 +5366,9 @@ noncomputable def gWedownexactcutndvStage1 (x : Var) (C D R : Class) {Result : T
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_y_ne_x : y ≠ x := by
     intro h
     exact

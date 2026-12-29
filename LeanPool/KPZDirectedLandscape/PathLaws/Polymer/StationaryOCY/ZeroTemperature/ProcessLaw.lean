@@ -222,7 +222,7 @@ theorem horizontal_error_le {n : ℕ+} (x : DownRightPath n)
     (s : horizontalInterval x k) (hs : s.val.val ≤ N) :
     edist (horizontalAlong f x k s) (horizontalAlong g x k s) ≤ e + e := by
   have hpoint (i : Fin n.val) : -A ≤ x.val i ∧ x.val i ≤ A := abs_le.mp (hA i)
-  have hs0 := s.val.property
+  have hs0 := s.val.val_nonneg
   have hsub (a b c d : ℝ) : edist (a - b) (c - d) ≤ edist a c + edist b d := by
     simp only [eDist_eq_eNorm_sub]
     rw [show a - b - (c - d) = (a - c) - (b - d) by ring]

@@ -34,7 +34,13 @@ noncomputable section
 namespace MLC.Ct
 
 /-- `d_* = (d!) ^ ((d!) ^ τ)`, the bound for the order of the local monodromy groups. -/
-irreducible_def dS (d τ : ℕ) : ℕ := d.factorial ^ (d.factorial ^ τ)
+@[no_expose] def dS (d τ : ℕ) : ℕ := d.factorial ^ (d.factorial ^ τ)
+
+theorem dS_def (d τ : ℕ) : dS d τ = d.factorial ^ (d.factorial ^ τ) := by
+  unfold dS
+  rfl
+
+attribute [irreducible] dS
 
 /-! ## Degrees in a tower, at the level `T p` -/
 

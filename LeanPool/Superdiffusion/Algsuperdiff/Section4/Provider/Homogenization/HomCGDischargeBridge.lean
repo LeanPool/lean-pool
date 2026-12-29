@@ -108,7 +108,7 @@ theorem localFluxDefect_smoothDualAverage_le {m n : ℤ} (hnm : n < m)
     (s : FractionalOrder) (p : FiniteLpExponent) :
     centeredCubeLocalFluxDefectSmoothDualLpAverage m n hnm a sigma0 u s p ≤
       cubeEuclideanNegativeWspSmoothDualBesovConstant d *
-          ENNReal.ofReal (Real.rpow 3 (s.1 * (n : ℝ))) *
+          ENNReal.ofReal (Real.rpow 3 (s.val * (n : ℝ))) *
         localFluxDefectNegativeBesovLpAverage (originCube d m) n hn a sigma0 u s p := by
   classical
   set t : ℝ := p.exponent.toReal with ht_def
@@ -116,20 +116,20 @@ theorem localFluxDefect_smoothDualAverage_le {m n : ℤ} (hnm : n < m)
   set Cd : ℝ≥0∞ := cubeEuclideanNegativeWspSmoothDualBesovConstant d with hCd_def
   set D := descendantsAtScale (originCube d m) n with hD_def
   set g : {x // x ∈ D} → ℝ≥0∞ := fun R =>
-    cubeEuclideanNegativeBesovESeminorm R.1 s p
+    cubeEuclideanNegativeBesovESeminorm R.val s p
       (localFluxDefectL2Field a
-        (openCubeSet_subset_of_mem_descendantsAtScale hn R.2) sigma0 u) with hg_def
+        (openCubeSet_subset_of_mem_descendantsAtScale hn R.property) sigma0 u) with hg_def
   set f : {x // x ∈ D} → ℝ≥0∞ := fun R =>
-    cubeEuclideanNegativeWspSmoothDualENorm R.1 s p
-      (centeredCubeLocalFluxDefectL2Field m n hnm a sigma0 u R.1 R.2) with hf_def
+    cubeEuclideanNegativeWspSmoothDualENorm R.val s p
+      (centeredCubeLocalFluxDefectL2Field m n hnm a sigma0 u R.val R.property) with hf_def
   /- the pointwise comparison, at the identified fie -/
   have hpt : ∀ R : {x // x ∈ D}, f R ≤ Cd * g R := by
     intro R
     have h := cubeEuclideanNegativeWspSmoothDualENorm_le_cubeEuclideanNegativeBesovESeminorm
-      d R.1 s p (localFluxDefectL2Field a
-        (openCubeSet_subset_of_mem_descendantsAtScale hn R.2) sigma0 u)
+      d R.val s p (localFluxDefectL2Field a
+        (openCubeSet_subset_of_mem_descendantsAtScale hn R.property) sigma0 u)
     rw [hf_def, hg_def, hCd_def]
-    simpa only [centeredCubeLocalFluxDefectL2Field_eq hnm hn a sigma0 u R.1 R.2] using h
+    simpa only [centeredCubeLocalFluxDefectL2Field_eq hnm hn a sigma0 u R.val R.property] using h
   /- the aggregated comparis -/
   have hsum : (∑ R ∈ D.attach, f R ^ t) ≤ Cd ^ t * ∑ R ∈ D.attach, g R ^ t := by
     rw [Finset.mul_sum]
@@ -155,24 +155,24 @@ theorem localFluxDefect_smoothDualAverage_le {m n : ℤ} (hnm : n < m)
       _ = Cd * ((D.card : ℝ≥0∞)⁻¹ * ∑ R ∈ D.attach, g R ^ t) ^ t⁻¹ := by
           rw [← ENNReal.rpow_mul, mul_inv_cancel₀ (ne_of_gt ht), ENNReal.rpow_one]
   /- restore the printed normalizati -/
-  have hnorm : ENNReal.ofReal (Real.rpow 3 (s.1 * (n : ℝ))) *
-      ENNReal.ofReal (Real.rpow 3 (-s.1 * (n : ℝ))) = 1 := by
-    have h3 : (0 : ℝ) ≤ Real.rpow 3 (s.1 * (n : ℝ)) :=
+  have hnorm : ENNReal.ofReal (Real.rpow 3 (s.val * (n : ℝ))) *
+      ENNReal.ofReal (Real.rpow 3 (-s.val * (n : ℝ))) = 1 := by
+    have h3 : (0 : ℝ) ≤ Real.rpow 3 (s.val * (n : ℝ)) :=
       Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 3) _
-    have hadd : s.1 * (n : ℝ) + -s.1 * (n : ℝ) = 0 := by ring
-    have hprod : Real.rpow 3 (s.1 * (n : ℝ)) * Real.rpow 3 (-s.1 * (n : ℝ)) = 1 := by
-      change (3 : ℝ) ^ (s.1 * (n : ℝ)) * (3 : ℝ) ^ (-s.1 * (n : ℝ)) = 1
+    have hadd : s.val * (n : ℝ) + -s.val * (n : ℝ) = 0 := by ring
+    have hprod : Real.rpow 3 (s.val * (n : ℝ)) * Real.rpow 3 (-s.val * (n : ℝ)) = 1 := by
+      change (3 : ℝ) ^ (s.val * (n : ℝ)) * (3 : ℝ) ^ (-s.val * (n : ℝ)) = 1
       rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 3), hadd, Real.rpow_zero]
     rw [← ENNReal.ofReal_mul h3, hprod, ENNReal.ofReal_one]
-  have hfinal : Cd * ENNReal.ofReal (Real.rpow 3 (s.1 * (n : ℝ))) *
-        (ENNReal.ofReal (Real.rpow 3 (-s.1 * (n : ℝ))) *
+  have hfinal : Cd * ENNReal.ofReal (Real.rpow 3 (s.val * (n : ℝ))) *
+        (ENNReal.ofReal (Real.rpow 3 (-s.val * (n : ℝ))) *
           ((D.card : ℝ≥0∞)⁻¹ * ∑ R ∈ D.attach, g R ^ t) ^ t⁻¹) =
       Cd * ((D.card : ℝ≥0∞)⁻¹ * ∑ R ∈ D.attach, g R ^ t) ^ t⁻¹ := by
-    calc Cd * ENNReal.ofReal (Real.rpow 3 (s.1 * (n : ℝ))) *
-          (ENNReal.ofReal (Real.rpow 3 (-s.1 * (n : ℝ))) *
+    calc Cd * ENNReal.ofReal (Real.rpow 3 (s.val * (n : ℝ))) *
+          (ENNReal.ofReal (Real.rpow 3 (-s.val * (n : ℝ))) *
             ((D.card : ℝ≥0∞)⁻¹ * ∑ R ∈ D.attach, g R ^ t) ^ t⁻¹)
-        = (ENNReal.ofReal (Real.rpow 3 (s.1 * (n : ℝ))) *
-              ENNReal.ofReal (Real.rpow 3 (-s.1 * (n : ℝ)))) *
+        = (ENNReal.ofReal (Real.rpow 3 (s.val * (n : ℝ))) *
+              ENNReal.ofReal (Real.rpow 3 (-s.val * (n : ℝ)))) *
             (Cd * ((D.card : ℝ≥0∞)⁻¹ * ∑ R ∈ D.attach, g R ^ t) ^ t⁻¹) := by ring
       _ = 1 * (Cd * ((D.card : ℝ≥0∞)⁻¹ * ∑ R ∈ D.attach, g R ^ t) ^ t⁻¹) := by
           rw [hnorm]

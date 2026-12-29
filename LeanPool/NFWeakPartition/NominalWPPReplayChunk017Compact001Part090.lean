@@ -23,11 +23,11 @@ open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
 /-- Stage 1 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_y_not_A` through
-`fresh_b_not_A`. -/
+`fresh_c_not_X`. -/
 @[expose]
 noncomputable def gCfbfdwppcarrierimpndvStage1 (A R : Class) (k : Var) (X : Class) {Result : Type}
     (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var := A.fv ∪ R.fv ∪ ({ k } : Finset Var) ∪ X.fv
   let y : Var := freshVar proofSupport 0
@@ -38,8 +38,6 @@ noncomputable def gCfbfdwppcarrierimpndvStage1 (A R : Class) (k : Var) (X : Clas
   let e : Var := freshVar proofSupport 5
   let d : Var := freshVar proofSupport 6
   let c : Var := freshVar proofSupport 7
-  let a : Var := freshVar proofSupport 8
-  let b : Var := freshVar proofSupport 9
   have fresh_y : y ∉ proofSupport :=
     by
     change freshVar proofSupport 0 ∉ proofSupport
@@ -72,14 +70,30 @@ noncomputable def gCfbfdwppcarrierimpndvStage1 (A R : Class) (k : Var) (X : Clas
     by
     change freshVar proofSupport 7 ∉ proofSupport
     exact freshVar_not_mem proofSupport 7
-  have fresh_a : a ∉ proofSupport :=
-    by
-    change freshVar proofSupport 8 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 8
-  have fresh_b : b ∉ proofSupport :=
-    by
-    change freshVar proofSupport 9 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 9
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_e :
+    e ∉ proofSupport :=
+    fresh_e
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_c :
+    c ∉ proofSupport :=
+    fresh_c
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -184,46 +198,26 @@ noncomputable def gCfbfdwppcarrierimpndvStage1 (A R : Class) (k : Var) (X : Clas
   have fresh_c_not_X : c ∉ X.fv := by
     intro h
     exact fresh_c (Finset.mem_union_right _ (h))
-  have fresh_a_not_A : a ∉ A.fv := by
-    intro h
-    exact
-      fresh_a
-        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ (h))))
-  have fresh_a_not_R : a ∉ R.fv := by
-    intro h
-    exact
-      fresh_a
-        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ (h))))
-  have fresh_a_not_X : a ∉ X.fv := by
-    intro h
-    exact fresh_a (Finset.mem_union_right _ (h))
-  have fresh_b_not_A : b ∉ A.fv := by
-    intro h
-    exact
-      fresh_b
-        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ (h))))
   exact continuation fresh_y_not_A fresh_y_not_R fresh_y_not_X fresh_x_not_A fresh_x_not_R
       fresh_x_not_X fresh_z_not_A fresh_z_not_R fresh_z_not_X fresh_f_not_A fresh_f_not_R
       fresh_f_not_X fresh_q_not_A fresh_q_not_R fresh_q_not_X fresh_e_not_A fresh_e_not_R
       fresh_e_not_X fresh_d_not_A fresh_d_not_R fresh_d_not_X fresh_c_not_A fresh_c_not_R
-      fresh_c_not_X fresh_a_not_A fresh_a_not_R fresh_a_not_X fresh_b_not_A
+      fresh_c_not_X
 
-/-- Stage 2 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_b_not_R` through
-`fresh_f_ne_p`. -/
+/-- Stage 2 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_a_not_A` through
+`fresh_y_ne_d`. -/
 @[expose]
 noncomputable def gCfbfdwppcarrierimpndvStage2 (A R : Class) (k : Var) (X : Class) {Result : Type}
     (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var := A.fv ∪ R.fv ∪ ({ k } : Finset Var) ∪ X.fv
   let y : Var := freshVar proofSupport 0
   let x : Var := freshVar proofSupport 1
   let z : Var := freshVar proofSupport 2
-  let f : Var := freshVar proofSupport 3
   let q : Var := freshVar proofSupport 4
   let e : Var := freshVar proofSupport 5
   let d : Var := freshVar proofSupport 6
-  let c : Var := freshVar proofSupport 7
   let a : Var := freshVar proofSupport 8
   let b : Var := freshVar proofSupport 9
   let r : Var := freshVar proofSupport 10
@@ -231,6 +225,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage2 (A R : Class) (k : Var) (X : Clas
   let g : Var := freshVar proofSupport 12
   let h : Var := freshVar proofSupport 13
   let i : Var := freshVar proofSupport 14
+  have fresh_a : a ∉ proofSupport :=
+    by
+    change freshVar proofSupport 8 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 8
   have fresh_b : b ∉ proofSupport :=
     by
     change freshVar proofSupport 9 ∉ proofSupport
@@ -255,6 +253,45 @@ noncomputable def gCfbfdwppcarrierimpndvStage2 (A R : Class) (k : Var) (X : Clas
     by
     change freshVar proofSupport 14 ∉ proofSupport
     exact freshVar_not_mem proofSupport 14
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_g :
+    g ∉ proofSupport :=
+    fresh_g
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
+  have fresh_i :
+    i ∉ proofSupport :=
+    fresh_i
+  have fresh_a_not_A : a ∉ A.fv := by
+    intro h
+    exact
+      fresh_a
+        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ (h))))
+  have fresh_a_not_R : a ∉ R.fv := by
+    intro h
+    exact
+      fresh_a
+        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ (h))))
+  have fresh_a_not_X : a ∉ X.fv := by
+    intro h
+    exact fresh_a (Finset.mem_union_right _ (h))
+  have fresh_b_not_A : b ∉ A.fv := by
+    intro h
+    exact
+      fresh_b
+        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ (h))))
   have fresh_b_not_R : b ∉ R.fv := by
     intro h
     exact
@@ -345,6 +382,35 @@ noncomputable def gCfbfdwppcarrierimpndvStage2 (A R : Class) (k : Var) (X : Clas
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 0) (j := 6) (by decide)
+  exact continuation fresh_a_not_A fresh_a_not_R fresh_a_not_X fresh_b_not_A fresh_b_not_R
+      fresh_b_not_X fresh_r_not_A fresh_r_not_R fresh_p_not_A fresh_p_not_R fresh_p_not_X
+      fresh_g_not_A fresh_g_not_R fresh_g_not_X fresh_h_not_A fresh_h_not_R fresh_h_not_X
+      fresh_i_not_A fresh_i_not_R fresh_i_not_X fresh_y_ne_x fresh_y_ne_z fresh_y_ne_q fresh_y_ne_e
+      fresh_y_ne_d
+
+/-- Stage 3 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_y_ne_c` through
+`fresh_p_ne_h`. -/
+@[expose]
+noncomputable def gCfbfdwppcarrierimpndvStage3 (A R : Class) (k : Var) (X : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var := A.fv ∪ R.fv ∪ ({ k } : Finset Var) ∪ X.fv
+  let y : Var := freshVar proofSupport 0
+  let x : Var := freshVar proofSupport 1
+  let z : Var := freshVar proofSupport 2
+  let f : Var := freshVar proofSupport 3
+  let q : Var := freshVar proofSupport 4
+  let e : Var := freshVar proofSupport 5
+  let d : Var := freshVar proofSupport 6
+  let c : Var := freshVar proofSupport 7
+  let a : Var := freshVar proofSupport 8
+  let b : Var := freshVar proofSupport 9
+  let r : Var := freshVar proofSupport 10
+  let p : Var := freshVar proofSupport 11
+  let g : Var := freshVar proofSupport 12
+  let h : Var := freshVar proofSupport 13
+  let i : Var := freshVar proofSupport 14
   have fresh_y_ne_c : y ≠ c :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 7
@@ -385,32 +451,6 @@ noncomputable def gCfbfdwppcarrierimpndvStage2 (A R : Class) (k : Var) (X : Clas
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 11
     exact freshVar_injective proofSupport (i := 3) (j := 11) (by decide)
-  exact continuation fresh_b_not_R fresh_b_not_X fresh_r_not_A fresh_r_not_R fresh_p_not_A
-      fresh_p_not_R fresh_p_not_X fresh_g_not_A fresh_g_not_R fresh_g_not_X fresh_h_not_A
-      fresh_h_not_R fresh_h_not_X fresh_i_not_A fresh_i_not_R fresh_i_not_X fresh_y_ne_x
-      fresh_y_ne_z fresh_y_ne_q fresh_y_ne_e fresh_y_ne_d fresh_y_ne_c fresh_x_ne_z fresh_x_ne_q
-      fresh_x_ne_e fresh_x_ne_d fresh_x_ne_c fresh_f_ne_q fresh_f_ne_a fresh_f_ne_b fresh_f_ne_p
-
-/-- Stage 3 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_f_ne_g` through
-`fresh_h_ne_i`. -/
-@[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage3 (A R : Class) (k : Var) (X : Class) {Result : Type}
-    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
-  show Result from by
-  let proofSupport : Finset Var := A.fv ∪ R.fv ∪ ({ k } : Finset Var) ∪ X.fv
-  let f : Var := freshVar proofSupport 3
-  let q : Var := freshVar proofSupport 4
-  let e : Var := freshVar proofSupport 5
-  let d : Var := freshVar proofSupport 6
-  let c : Var := freshVar proofSupport 7
-  let a : Var := freshVar proofSupport 8
-  let b : Var := freshVar proofSupport 9
-  let r : Var := freshVar proofSupport 10
-  let p : Var := freshVar proofSupport 11
-  let g : Var := freshVar proofSupport 12
-  let h : Var := freshVar proofSupport 13
-  let i : Var := freshVar proofSupport 14
   have fresh_f_ne_g : f ≠ g :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 12
@@ -527,6 +567,24 @@ noncomputable def gCfbfdwppcarrierimpndvStage3 (A R : Class) (k : Var) (X : Clas
     by
     change freshVar proofSupport 11 ≠ freshVar proofSupport 13
     exact freshVar_injective proofSupport (i := 11) (j := 13) (by decide)
+  exact continuation fresh_y_ne_c fresh_x_ne_z fresh_x_ne_q fresh_x_ne_e fresh_x_ne_d fresh_x_ne_c
+      fresh_f_ne_q fresh_f_ne_a fresh_f_ne_b fresh_f_ne_p fresh_f_ne_g fresh_f_ne_h fresh_f_ne_i
+      fresh_q_ne_e fresh_q_ne_a fresh_q_ne_p fresh_q_ne_g fresh_q_ne_h fresh_q_ne_i fresh_e_ne_d
+      fresh_e_ne_c fresh_e_ne_a fresh_e_ne_b fresh_d_ne_c fresh_d_ne_b fresh_c_ne_a fresh_c_ne_b
+      fresh_c_ne_r fresh_c_ne_h fresh_a_ne_b fresh_a_ne_r fresh_a_ne_p fresh_a_ne_g fresh_a_ne_h
+      fresh_a_ne_i fresh_b_ne_r fresh_b_ne_h fresh_p_ne_g fresh_p_ne_h
+
+/-- Stage 4 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_p_ne_i` through
+`fresh_h_ne_i`. -/
+@[expose]
+noncomputable def gCfbfdwppcarrierimpndvStage4 (A R : Class) (k : Var) (X : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var := A.fv ∪ R.fv ∪ ({ k } : Finset Var) ∪ X.fv
+  let p : Var := freshVar proofSupport 11
+  let g : Var := freshVar proofSupport 12
+  let h : Var := freshVar proofSupport 13
+  let i : Var := freshVar proofSupport 14
   have fresh_p_ne_i : p ≠ i :=
     by
     change freshVar proofSupport 11 ≠ freshVar proofSupport 14
@@ -543,16 +601,12 @@ noncomputable def gCfbfdwppcarrierimpndvStage3 (A R : Class) (k : Var) (X : Clas
     by
     change freshVar proofSupport 13 ≠ freshVar proofSupport 14
     exact freshVar_injective proofSupport (i := 13) (j := 14) (by decide)
-  exact continuation fresh_f_ne_g fresh_f_ne_h fresh_f_ne_i fresh_q_ne_e fresh_q_ne_a fresh_q_ne_p
-      fresh_q_ne_g fresh_q_ne_h fresh_q_ne_i fresh_e_ne_d fresh_e_ne_c fresh_e_ne_a fresh_e_ne_b
-      fresh_d_ne_c fresh_d_ne_b fresh_c_ne_a fresh_c_ne_b fresh_c_ne_r fresh_c_ne_h fresh_a_ne_b
-      fresh_a_ne_r fresh_a_ne_p fresh_a_ne_g fresh_a_ne_h fresh_a_ne_i fresh_b_ne_r fresh_b_ne_h
-      fresh_p_ne_g fresh_p_ne_h fresh_p_ne_i fresh_g_ne_h fresh_g_ne_i fresh_h_ne_i
+  exact continuation fresh_p_ne_i fresh_g_ne_h fresh_g_ne_i fresh_h_ne_i
 
-/-- Stage 4 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_x_ne_y` through
+/-- Stage 5 of the certificate `gCfbfdwppcarrierimpndv`, deriving `fresh_x_ne_y` through
 `dv_cache_0012`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage4 (A R X : Class) (dv_A_R : Disjoint A.fv R.fv)
+noncomputable def gCfbfdwppcarrierimpndvStage5 (A R X : Class) (dv_A_R : Disjoint A.fv R.fv)
     (dv_A_X : Disjoint A.fv X.fv) (dv_R_X : Disjoint R.fv X.fv)
     (y x z f q e d c a b r p g h i : Var) (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_R : y ∉ R.fv)
     (fresh_y_not_X : y ∉ X.fv) (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_R : x ∉ R.fv)
@@ -726,10 +780,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage4 (A R X : Class) (dv_A_R : Disjoin
       dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
       dv_cache_0011 dv_cache_0012
 
-/-- Stage 5 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0013` through
+/-- Stage 6 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0013` through
 `dv_cache_0027`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage5 (A R X : Class) (y x z q e : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage6 (A R X : Class) (y x z q e : Var)
     (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_X : y ∉ X.fv)
     (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_X : x ∉ X.fv)
     (fresh_z_not_A : z ∉ A.fv) (fresh_z_not_R : z ∉ R.fv) (fresh_z_not_X : z ∉ X.fv)
@@ -908,10 +962,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage5 (A R X : Class) (y x z q e : Var)
       dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
       dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
 
-/-- Stage 6 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0028` through
+/-- Stage 7 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0028` through
 `dv_cache_0044`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage6 (A R X : Class) (y x q e : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage7 (A R X : Class) (y x q e : Var)
     (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_X : y ∉ X.fv)
     (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_X : x ∉ X.fv)
     (fresh_e_not_R : e ∉ R.fv) (fresh_e_not_X : e ∉ X.fv) (fresh_y_ne_x : y ≠ x)
@@ -1091,10 +1145,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage6 (A R X : Class) (y x q e : Var)
       dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038
       dv_cache_0039 dv_cache_0040 dv_cache_0041 dv_cache_0042 dv_cache_0043 dv_cache_0044
 
-/-- Stage 7 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0045` through
+/-- Stage 8 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0045` through
 `dv_cache_0062`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage7 (A R : Class) (y x e d c : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage8 (A R : Class) (y x e d c : Var)
     (fresh_y_not_R : y ∉ R.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_d_not_A : d ∉ A.fv)
     (fresh_d_not_R : d ∉ R.fv) (fresh_c_not_A : c ∉ A.fv) (fresh_c_not_R : c ∉ R.fv)
     (fresh_e_ne_y : e ≠ y) (fresh_d_ne_y : d ≠ y) (fresh_c_ne_y : c ≠ y) (fresh_e_ne_x : e ≠ x)
@@ -1275,10 +1329,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage7 (A R : Class) (y x e d c : Var)
       dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059 dv_cache_0060 dv_cache_0061
       dv_cache_0062
 
-/-- Stage 8 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0063` through
+/-- Stage 9 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0063` through
 `dv_cache_0081`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage8 (A R : Class) (y x e d c a b r : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage9 (A R : Class) (y x e d c a b r : Var)
     (fresh_c_not_A : c ∉ A.fv) (fresh_c_not_R : c ∉ R.fv) (fresh_a_not_A : a ∉ A.fv)
     (fresh_a_not_R : a ∉ R.fv) (fresh_b_not_A : b ∉ A.fv) (fresh_b_not_R : b ∉ R.fv)
     (fresh_r_not_A : r ∉ A.fv) (fresh_r_not_R : r ∉ R.fv) (fresh_c_ne_y : c ≠ y)
@@ -1461,10 +1515,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage8 (A R : Class) (y x e d c a b r : 
       dv_cache_0074 dv_cache_0075 dv_cache_0076 dv_cache_0077 dv_cache_0078 dv_cache_0079
       dv_cache_0080 dv_cache_0081
 
-/-- Stage 9 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0082` through
+/-- Stage 10 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0082` through
 `dv_cache_0093`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage9 (A R X : Class) (y x q e d a b : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage10 (A R X : Class) (y x q e d a b : Var)
     (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_X : y ∉ X.fv)
     (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_X : x ∉ X.fv)
     (fresh_d_not_A : d ∉ A.fv) (fresh_d_not_R : d ∉ R.fv) (fresh_d_not_X : d ∉ X.fv)
@@ -1643,10 +1697,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage9 (A R X : Class) (y x q e d a b : 
       dv_cache_0087 dv_cache_0088 dv_cache_0089 dv_cache_0090 dv_cache_0091 dv_cache_0092
       dv_cache_0093
 
-/-- Stage 10 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0094` through
+/-- Stage 11 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0094` through
 `dv_cache_0106`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage10 (A R X : Class) (y x q e : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage11 (A R X : Class) (y x q e : Var)
     (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_X : y ∉ X.fv)
     (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_X : x ∉ X.fv)
     (fresh_q_not_A : q ∉ A.fv) (fresh_q_not_R : q ∉ R.fv) (fresh_q_not_X : q ∉ X.fv)
@@ -1823,10 +1877,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage10 (A R X : Class) (y x q e : Var)
       dv_cache_0099 dv_cache_0100 dv_cache_0101 dv_cache_0102 dv_cache_0103 dv_cache_0104
       dv_cache_0105 dv_cache_0106
 
-/-- Stage 11 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0107` through
+/-- Stage 12 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0107` through
 `dv_cache_0121`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage11 (A R X : Class) (f q p g h i : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage12 (A R X : Class) (f q p g h i : Var)
     (fresh_f_not_A : f ∉ A.fv) (fresh_f_not_R : f ∉ R.fv) (fresh_f_not_X : f ∉ X.fv)
     (fresh_q_not_X : q ∉ X.fv) (fresh_p_not_A : p ∉ A.fv) (fresh_p_not_R : p ∉ R.fv)
     (fresh_p_not_X : p ∉ X.fv) (fresh_h_not_A : h ∉ A.fv) (fresh_h_not_R : h ∉ R.fv)
@@ -2007,10 +2061,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage11 (A R X : Class) (f q p g h i : V
       dv_cache_0112 dv_cache_0113 dv_cache_0114 dv_cache_0115 dv_cache_0116 dv_cache_0117
       dv_cache_0118 dv_cache_0119 dv_cache_0120 dv_cache_0121
 
-/-- Stage 12 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0122` through
+/-- Stage 13 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0122` through
 `dv_cache_0132`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage12 (A R X : Class) (f q a b p g i : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage13 (A R X : Class) (f q a b p g i : Var)
     (fresh_f_not_A : f ∉ A.fv) (fresh_f_not_R : f ∉ R.fv) (fresh_f_not_X : f ∉ X.fv)
     (fresh_q_not_A : q ∉ A.fv) (fresh_q_not_R : q ∉ R.fv) (fresh_q_not_X : q ∉ X.fv)
     (fresh_a_not_A : a ∉ A.fv) (fresh_a_not_R : a ∉ R.fv) (fresh_a_not_X : a ∉ X.fv)
@@ -2188,10 +2242,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage12 (A R X : Class) (f q a b p g i :
   exact continuation dv_cache_0122 dv_cache_0123 dv_cache_0124 dv_cache_0125 dv_cache_0126
       dv_cache_0127 dv_cache_0128 dv_cache_0129 dv_cache_0130 dv_cache_0131 dv_cache_0132
 
-/-- Stage 13 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0133` through
+/-- Stage 14 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0133` through
 `dv_cache_0148`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage13 (A R X : Class) (f q a b p h : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage14 (A R X : Class) (f q a b p h : Var)
     (fresh_f_not_A : f ∉ A.fv) (fresh_f_not_R : f ∉ R.fv) (fresh_f_not_X : f ∉ X.fv)
     (fresh_q_not_X : q ∉ X.fv) (fresh_a_not_A : a ∉ A.fv) (fresh_a_not_R : a ∉ R.fv)
     (fresh_a_not_X : a ∉ X.fv) (fresh_b_not_A : b ∉ A.fv) (fresh_b_not_R : b ∉ R.fv)
@@ -2373,10 +2427,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage13 (A R X : Class) (f q a b p h : V
       dv_cache_0138 dv_cache_0139 dv_cache_0140 dv_cache_0141 dv_cache_0142 dv_cache_0143
       dv_cache_0144 dv_cache_0145 dv_cache_0146 dv_cache_0147 dv_cache_0148
 
-/-- Stage 14 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0149` through
+/-- Stage 15 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0149` through
 `dv_cache_0157`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage14 (A R X : Class) (q a p g h i : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage15 (A R X : Class) (q a p g h i : Var)
     (fresh_a_not_A : a ∉ A.fv) (fresh_a_not_R : a ∉ R.fv) (fresh_a_not_X : a ∉ X.fv)
     (fresh_g_not_A : g ∉ A.fv) (fresh_g_not_R : g ∉ R.fv) (fresh_g_not_X : g ∉ X.fv)
     (fresh_h_not_A : h ∉ A.fv) (fresh_h_not_R : h ∉ R.fv) (fresh_h_not_X : h ∉ X.fv)
@@ -2556,10 +2610,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage14 (A R X : Class) (q a p g h i : V
   exact continuation dv_cache_0149 dv_cache_0150 dv_cache_0151 dv_cache_0152 dv_cache_0153
       dv_cache_0154 dv_cache_0155 dv_cache_0156 dv_cache_0157
 
-/-- Stage 15 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0158` through
+/-- Stage 16 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0158` through
 `dv_cache_0168`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage15 (A R X : Class) (q c b p h : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage16 (A R X : Class) (q c b p h : Var)
     (fresh_q_not_A : q ∉ A.fv) (fresh_q_not_R : q ∉ R.fv) (fresh_q_not_X : q ∉ X.fv)
     (fresh_c_not_A : c ∉ A.fv) (fresh_c_not_R : c ∉ R.fv) (fresh_c_not_X : c ∉ X.fv)
     (fresh_b_not_A : b ∉ A.fv) (fresh_b_not_R : b ∉ R.fv) (fresh_b_not_X : b ∉ X.fv)
@@ -2728,10 +2782,10 @@ noncomputable def gCfbfdwppcarrierimpndvStage15 (A R X : Class) (q c b p h : Var
   exact continuation dv_cache_0158 dv_cache_0159 dv_cache_0160 dv_cache_0161 dv_cache_0162
       dv_cache_0163 dv_cache_0164 dv_cache_0165 dv_cache_0166 dv_cache_0167 dv_cache_0168
 
-/-- Stage 16 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0169` through `p0033`.
+/-- Stage 17 of the certificate `gCfbfdwppcarrierimpndv`, deriving `dv_cache_0169` through `p0033`.
 -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage16 (A R : Class) (k : Var) (X : Class)
+noncomputable def gCfbfdwppcarrierimpndvStage17 (A R : Class) (k : Var) (X : Class)
     (dv_A_k : k ∉ A.fv) (dv_X_k : k ∉ X.fv)
     (hyp_cfbfdwppcarrierimpndv_1 : Nominal.NPrf (.classMem R (synCvv)))
     (hyp_cfbfdwppcarrierimpndv_2 : Nominal.NPrf (.classMem A (synCvv)))
@@ -2910,9 +2964,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage16 (A R : Class) (k : Var) (X : Cla
   exact continuation dv_cache_0169 dv_cache_0170 dv_cache_0171 dv_cache_0172 dv_cache_0173
       dv_cache_0174 dv_cache_0175 p0003 p0009 p0011 p0013 p0021 p0025 p0027 p0030 p0033
 
-/-- Stage 17 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0034` through `p0083`. -/
+/-- Stage 18 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0034` through `p0083`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage17 (A R X : Class) (y x z : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage18 (A R X : Class) (y x z : Var)
     (dv_cache_0004 : x ∉ ((synCpw1fn)).fv) (dv_cache_0005 : y ∉ ((synCpw1fn)).fv)
     (dv_cache_0006 : x ∉ ((synCpw1 (synCpw (synCpw (synCfdif R A X))))).fv)
     (dv_cache_0007 : y ∉ ((synCpw1 (synCpw (synCpw (synCfdif R A X))))).fv) (dv_cache_0008 : x ≠ y)
@@ -3088,9 +3142,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage17 (A R X : Class) (y x z : Var)
       (synCpw1fn)
   exact continuation p0035 p0057 p0068 p0070 p0078 p0082 p0083
 
-/-- Stage 18 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0084` through `p0134`. -/
+/-- Stage 19 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0084` through `p0134`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage18 (A R X : Class) (y x z : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage19 (A R X : Class) (y x z : Var)
     (dv_cache_0004 : x ∉ ((synCpw1fn)).fv) (dv_cache_0005 : y ∉ ((synCpw1fn)).fv)
     (dv_cache_0008 : x ≠ y) (dv_cache_0009 : z ∉ ((Class.cv x)).fv)
     (dv_cache_0010 : z ∉ ((synCpw (synCfdif R A X))).fv) (dv_cache_0011 : z ∉ ((Class.cv y)).fv)
@@ -3270,9 +3324,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage18 (A R X : Class) (y x z : Var)
       (synWa syntaxFormula0012 syntaxFormula0020) syntaxFormula0021 p0132 p0133
   exact continuation p0134
 
-/-- Stage 19 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0135` through `p0189`. -/
+/-- Stage 20 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0135` through `p0189`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage19 (A R X : Class)
+noncomputable def gCfbfdwppcarrierimpndvStage20 (A R X : Class)
     (hyp_cfbfdwppcarrierimpndv_1 : Nominal.NPrf (.classMem R (synCvv)))
     (hyp_cfbfdwppcarrierimpndv_2 : Nominal.NPrf (.classMem A (synCvv)))
     (hyp_cfbfdwppcarrierimpndv_3 : Nominal.NPrf (.classMem X (synCvv))) (y x q e d : Var)
@@ -3455,9 +3509,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage19 (A R X : Class)
       (.classMem (.cv d) (synCfpiv R A (.cv x) (.cv y))) p0188
   exact continuation p0141 p0143 p0145 p0153 p0155 p0157 p0175 p0180 p0181 p0184 p0189
 
-/-- Stage 20 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0190` through `p0255`. -/
+/-- Stage 21 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0190` through `p0255`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage20 (A R X : Class) (y x e d c a b r : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage21 (A R X : Class) (y x e d c a b r : Var)
     (dv_cache_0002 : Disjoint (A).fv (R).fv) (dv_cache_0027 : e ∉ (A).fv)
     (dv_cache_0033 : e ∉ (R).fv) (dv_cache_0040 : Disjoint (A).fv ((Class.cv x)).fv)
     (dv_cache_0041 : Disjoint (A).fv ((Class.cv y)).fv)
@@ -3640,9 +3694,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage20 (A R X : Class) (y x e d c a b r
       a b (.cv c) (.cv c) dv_cache_0064 dv_cache_0065 p0254
   exact continuation p0190 p0217 p0245 p0246 p0249 p0250 p0255
 
-/-- Stage 21 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0256` through `p0284`. -/
+/-- Stage 22 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0256` through `p0284`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage21 (A R X : Class) (y x e d c a b r : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage22 (A R X : Class) (y x e d c a b r : Var)
     (dv_cache_0002 : Disjoint (A).fv (R).fv) (dv_cache_0027 : e ∉ (A).fv)
     (dv_cache_0033 : e ∉ (R).fv) (dv_cache_0040 : Disjoint (A).fv ((Class.cv x)).fv)
     (dv_cache_0041 : Disjoint (A).fv ((Class.cv y)).fv)
@@ -3821,9 +3875,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage21 (A R X : Class) (y x e d c a b r
       (.classEq (.cv e) (.cv b)) (.classEq (.cv e) (.cv d)) p0282 p0283
   exact continuation p0262 p0268 p0274 p0279 p0284
 
-/-- Stage 22 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0285` through `p0315`. -/
+/-- Stage 23 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0285` through `p0315`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage22 (A R X : Class) (y x q e d a b : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage23 (A R X : Class) (y x q e d a b : Var)
     (dv_cache_0067 : b ∉ (A).fv) (dv_cache_0069 : a ∉ (A).fv) (dv_cache_0075 : a ≠ b)
     (dv_cache_0081 : a ∉ ((Class.cv e)).fv) (dv_cache_0082 : b ∉ ((Class.cv e)).fv)
     (dv_cache_0083 : b ∉ ((Class.cv d)).fv) (dv_cache_0084 : _) (dv_cache_0085 : _)
@@ -4004,9 +4058,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage22 (A R X : Class) (y x q e d a b :
   have p0315 := @gEqeq2 (synCsn (.cv e)) (synCfpiv R A (.cv x) (.cv y)) (.cv q)
   exact continuation p0314 p0315
 
-/-- Stage 23 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0316` through `p0356`. -/
+/-- Stage 24 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0316` through `p0356`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage23 (A R X : Class) (y x q e : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage24 (A R X : Class) (y x q e : Var)
     (dv_cache_0090 : y ∉ ((synWa (synWbr R (synCwe) A) (synWss A (synCpw X)))).fv)
     (dv_cache_0091 : y ∉ ((Wff.classMem (.cv q) (synCfdpivrange2 R A X))).fv)
     (dv_cache_0092 : x ∉ ((synWa (synWbr R (synCwe) A) (synWss A (synCpw X)))).fv)
@@ -4187,9 +4241,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage23 (A R X : Class) (y x q e : Var)
       (.classMem (.cv q) (synCfdpivrange2 R A X)) e (synCfdif R A X) p0355
   exact continuation p0354 p0356
 
-/-- Stage 24 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0357` through `p0406`. -/
+/-- Stage 25 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0357` through `p0406`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage24 (A R X : Class)
+noncomputable def gCfbfdwppcarrierimpndvStage25 (A R X : Class)
     (hyp_cfbfdwppcarrierimpndv_1 : Nominal.NPrf (.classMem R (synCvv)))
     (hyp_cfbfdwppcarrierimpndv_2 : Nominal.NPrf (.classMem A (synCvv)))
     (hyp_cfbfdwppcarrierimpndv_3 : Nominal.NPrf (.classMem X (synCvv))) (y x q e : Var)
@@ -4372,9 +4426,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage24 (A R X : Class)
       syntaxFormula0062 p0389 p0394 p0405
   exact continuation p0364 p0366 p0386 p0392 p0394 p0396 p0406
 
-/-- Stage 25 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0407` through `p0470`. -/
+/-- Stage 26 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0407` through `p0470`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage25 (A R X : Class)
+noncomputable def gCfbfdwppcarrierimpndvStage26 (A R X : Class)
     (hyp_cfbfdwppcarrierimpndv_1 : Nominal.NPrf (.classMem R (synCvv)))
     (hyp_cfbfdwppcarrierimpndv_2 : Nominal.NPrf (.classMem A (synCvv)))
     (hyp_cfbfdwppcarrierimpndv_3 : Nominal.NPrf (.classMem X (synCvv)))
@@ -4553,9 +4607,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage25 (A R X : Class)
   have p0470 := @gNotnot1 syntaxFormula0072
   exact continuation p0418 p0429 p0447 p0448 p0449 p0458 p0460 p0469 p0470
 
-/-- Stage 26 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0471` through `p0535`. -/
+/-- Stage 27 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0471` through `p0535`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage26 (A R X : Class)
+noncomputable def gCfbfdwppcarrierimpndvStage27 (A R X : Class)
     (hyp_cfbfdwppcarrierimpndv_3 : Nominal.NPrf (.classMem X (synCvv))) (hyp_cfbfdwppcarrierimpndv_4
     : Nominal.NPrf (synWbr (synChncard (synCxp (synCxpk X X) (synCnnc))) (synClec) (synCtc (synCtc
     (synChncard X))))) (p0396 : _) (p0418 : _) (p0429 : _) (p0447 : _) (p0448 : _) (p0449 : _)
@@ -4735,9 +4789,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage26 (A R X : Class)
       p0534
   exact continuation p0535
 
-/-- Stage 27 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0536` through `p0584`. -/
+/-- Stage 28 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0536` through `p0584`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage27 (A R X : Class)
+noncomputable def gCfbfdwppcarrierimpndvStage28 (A R X : Class)
     (hyp_cfbfdwppcarrierimpndv_3 : Nominal.NPrf (.classMem X (synCvv))) (f q a b p g h i : Var)
     (dv_cache_0107 : p ∉ ((synCnc (synCpw1 (synCfdif R A X)))).fv)
     (dv_cache_0108 : p ∉ ((synCnc (synChnord X))).fv)
@@ -4915,9 +4969,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage27 (A R X : Class)
       (synWf1 (.cv f) (synCpw1 (synCfdif R A X)) (synChnord X)) f dv_cache_0129 p0583
   exact continuation p0538 p0539 p0540 p0565 p0577 p0578 p0579 p0580 p0582 p0584
 
-/-- Stage 28 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0585` through `p0621`. -/
+/-- Stage 29 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0585` through `p0621`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage28 (A R X : Class) (f q a b p g h i : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage29 (A R X : Class) (f q a b p g h i : Var)
     (dv_cache_0075 : a ≠ b) (dv_cache_0110 : p ≠ q) (dv_cache_0111 : p ≠ g) (dv_cache_0112 : q ≠ g)
     (dv_cache_0114 : h ∉ ((synCpw1 (synCfdif R A X))).fv) (dv_cache_0115 : i ∉ ((Class.cv q)).fv)
     (dv_cache_0130 : a ∉ ((synCpw1 (synCfdif R A X))).fv)
@@ -5101,9 +5155,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage28 (A R X : Class) (f q a b p g h i
       (synWf1 (.cv g) (.cv p) (.cv q)) p0620
   exact continuation p0596 p0598 p0602 p0604 p0607 p0608 p0610 p0619 p0621
 
-/-- Stage 29 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0622` through `p0662`. -/
+/-- Stage 30 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0622` through `p0662`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage29 (A R X : Class) (q c a b p g h i : Var)
+noncomputable def gCfbfdwppcarrierimpndvStage30 (A R X : Class) (q c a b p g h i : Var)
     (dv_cache_0110 : p ≠ q)
     (dv_cache_0152 : h ∉ ((synCcom (synCcom (.cv i) (.cv g)) (synCcnv (.cv a)))).fv)
     (dv_cache_0153 : _) (dv_cache_0154 : _) (dv_cache_0155 : _) (dv_cache_0156 : _)
@@ -5286,9 +5340,9 @@ noncomputable def gCfbfdwppcarrierimpndvStage29 (A R X : Class) (q c a b p g h i
       (synWb syntaxFormula0101 syntaxFormula0112) p0604 p0608 p0661
   exact continuation p0645 p0660 p0662
 
-/-- Stage 30 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0663` through `p0696`. -/
+/-- Stage 31 of the certificate `gCfbfdwppcarrierimpndv`, deriving `p0663` through `p0696`. -/
 @[expose]
-noncomputable def gCfbfdwppcarrierimpndvStage30 (A R : Class) (k : Var) (X : Class)
+noncomputable def gCfbfdwppcarrierimpndvStage31 (A R : Class) (k : Var) (X : Class)
     (hyp_cfbfdwppcarrierimpndv_2 : Nominal.NPrf (.classMem A (synCvv))) (c b h : Var)
     (dv_cache_0174 : k ∉ ((synCpw1 (synCpw1 (synCpw1 A)))).fv)
     (dv_cache_0175 : k ∉ ((synCpw (synCpw (synChnord X)))).fv) (p0021 : _) (p0141 : _) (p0596 : _)
@@ -5383,8 +5437,8 @@ noncomputable def gCfbfdwppcarrierimpndvStage30 (A R : Class) (k : Var) (X : Cla
       p0688 p0695
   exact continuation p0696
 
-/-- Phase 1 of the certificate `gCfbfdwppcarrierimpndv`, chaining `gCfbfdwppcarrierimpndvStage4`
-through `gCfbfdwppcarrierimpndvStage15`. -/
+/-- Phase 1 of the certificate `gCfbfdwppcarrierimpndv`, chaining `gCfbfdwppcarrierimpndvStage5`
+through `gCfbfdwppcarrierimpndvStage16`. -/
 @[expose]
 noncomputable def gCfbfdwppcarrierimpndvPhase1 (A R X : Class) (dv_A_R : Disjoint A.fv R.fv)
     (dv_A_X : Disjoint A.fv X.fv) (dv_R_X : Disjoint R.fv X.fv)
@@ -5424,7 +5478,7 @@ noncomputable def gCfbfdwppcarrierimpndvPhase1 (A R X : Class) (dv_A_R : Disjoin
     _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
     _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
-  refine gCfbfdwppcarrierimpndvStage4 A R X dv_A_R dv_A_X dv_R_X y x z f q e d c a b r p g h i
+  refine gCfbfdwppcarrierimpndvStage5 A R X dv_A_R dv_A_X dv_R_X y x z f q e d c a b r p g h i
       fresh_y_not_A fresh_y_not_R fresh_y_not_X fresh_x_not_A fresh_x_not_R fresh_x_not_X
       fresh_z_not_A fresh_z_not_R fresh_z_not_X fresh_y_ne_x fresh_y_ne_z fresh_y_ne_e fresh_y_ne_d
       fresh_y_ne_c fresh_x_ne_z fresh_x_ne_e fresh_x_ne_d fresh_x_ne_c fresh_f_ne_q fresh_f_ne_a
@@ -5441,25 +5495,25 @@ noncomputable def gCfbfdwppcarrierimpndvPhase1 (A R X : Class) (dv_A_R : Disjoin
       fresh_h_ne_p fresh_i_ne_p fresh_h_ne_g fresh_i_ne_g fresh_i_ne_h dv_cache_0001 dv_cache_0002
       dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008
       dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage5 A R X y x z q e fresh_y_not_A fresh_y_not_R fresh_y_not_X
+  refine gCfbfdwppcarrierimpndvStage6 A R X y x z q e fresh_y_not_A fresh_y_not_R fresh_y_not_X
       fresh_x_not_A fresh_x_not_R fresh_x_not_X fresh_z_not_A fresh_z_not_R fresh_z_not_X
       fresh_e_not_A fresh_e_not_R fresh_e_not_X fresh_y_ne_x fresh_y_ne_z fresh_z_ne_y fresh_z_ne_x
       fresh_e_ne_q fun dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
       dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
       dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage6 A R X y x q e fresh_y_not_A fresh_y_not_R fresh_y_not_X
+  refine gCfbfdwppcarrierimpndvStage7 A R X y x q e fresh_y_not_A fresh_y_not_R fresh_y_not_X
       fresh_x_not_A fresh_x_not_R fresh_x_not_X fresh_e_not_R fresh_e_not_X fresh_y_ne_x
       fresh_x_ne_y fresh_y_ne_q fresh_y_ne_e fresh_e_ne_y fresh_x_ne_q fresh_x_ne_e fresh_e_ne_x fun
       dv_cache_0028 dv_cache_0029 dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
       dv_cache_0034 dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039
       dv_cache_0040 dv_cache_0041 dv_cache_0042 dv_cache_0043 dv_cache_0044 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage7 A R y x e d c fresh_y_not_R fresh_x_not_R fresh_d_not_A
+  refine gCfbfdwppcarrierimpndvStage8 A R y x e d c fresh_y_not_R fresh_x_not_R fresh_d_not_A
       fresh_d_not_R fresh_c_not_A fresh_c_not_R fresh_e_ne_y fresh_d_ne_y fresh_c_ne_y fresh_e_ne_x
       fresh_d_ne_x fresh_c_ne_x fresh_d_ne_e fresh_c_ne_e fresh_c_ne_d fun dv_cache_0045
       dv_cache_0046 dv_cache_0047 dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051
       dv_cache_0052 dv_cache_0053 dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057
       dv_cache_0058 dv_cache_0059 dv_cache_0060 dv_cache_0061 dv_cache_0062 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage8 A R y x e d c a b r fresh_c_not_A fresh_c_not_R fresh_a_not_A
+  refine gCfbfdwppcarrierimpndvStage9 A R y x e d c a b r fresh_c_not_A fresh_c_not_R fresh_a_not_A
       fresh_a_not_R fresh_b_not_A fresh_b_not_R fresh_r_not_A fresh_r_not_R fresh_c_ne_y
       fresh_c_ne_x fresh_c_ne_e fresh_a_ne_e fresh_c_ne_d fresh_c_ne_a fresh_a_ne_c fresh_c_ne_b
       fresh_b_ne_c fresh_c_ne_r fresh_r_ne_c fresh_a_ne_b fresh_a_ne_r fresh_r_ne_a fresh_b_ne_r
@@ -5467,18 +5521,18 @@ noncomputable def gCfbfdwppcarrierimpndvPhase1 (A R X : Class) (dv_A_R : Disjoin
       dv_cache_0068 dv_cache_0069 dv_cache_0070 dv_cache_0071 dv_cache_0072 dv_cache_0073
       dv_cache_0074 dv_cache_0075 dv_cache_0076 dv_cache_0077 dv_cache_0078 dv_cache_0079
       dv_cache_0080 dv_cache_0081 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage9 A R X y x q e d a b fresh_y_not_A fresh_y_not_R fresh_y_not_X
+  refine gCfbfdwppcarrierimpndvStage10 A R X y x q e d a b fresh_y_not_A fresh_y_not_R fresh_y_not_X
       fresh_x_not_A fresh_x_not_R fresh_x_not_X fresh_d_not_A fresh_d_not_R fresh_d_not_X
       fresh_a_not_R fresh_b_not_R fresh_y_ne_q fresh_d_ne_y fresh_x_ne_q fresh_d_ne_x fresh_d_ne_e
       fresh_a_ne_e fresh_b_ne_e fresh_b_ne_d fresh_a_ne_b fun dv_cache_0082 dv_cache_0083
       dv_cache_0084 dv_cache_0085 dv_cache_0086 dv_cache_0087 dv_cache_0088 dv_cache_0089
       dv_cache_0090 dv_cache_0091 dv_cache_0092 dv_cache_0093 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage10 A R X y x q e fresh_y_not_A fresh_y_not_R fresh_y_not_X
+  refine gCfbfdwppcarrierimpndvStage11 A R X y x q e fresh_y_not_A fresh_y_not_R fresh_y_not_X
       fresh_x_not_A fresh_x_not_R fresh_x_not_X fresh_q_not_A fresh_q_not_R fresh_q_not_X
       fresh_e_not_A fresh_e_not_R fresh_e_not_X fresh_x_ne_y fresh_e_ne_q fun dv_cache_0094
       dv_cache_0095 dv_cache_0096 dv_cache_0097 dv_cache_0098 dv_cache_0099 dv_cache_0100
       dv_cache_0101 dv_cache_0102 dv_cache_0103 dv_cache_0104 dv_cache_0105 dv_cache_0106 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage11 A R X f q p g h i fresh_f_not_A fresh_f_not_R fresh_f_not_X
+  refine gCfbfdwppcarrierimpndvStage12 A R X f q p g h i fresh_f_not_A fresh_f_not_R fresh_f_not_X
       fresh_q_not_X fresh_p_not_A fresh_p_not_R fresh_p_not_X fresh_h_not_A fresh_h_not_R
       fresh_h_not_X fresh_i_not_A fresh_i_not_R fresh_i_not_X fresh_f_ne_g fresh_f_ne_h fresh_h_ne_f
       fresh_f_ne_i fresh_p_ne_q fresh_q_ne_g fresh_h_ne_q fresh_i_ne_q fresh_p_ne_g fresh_h_ne_p
@@ -5486,7 +5540,7 @@ noncomputable def gCfbfdwppcarrierimpndvPhase1 (A R X : Class) (dv_A_R : Disjoin
       dv_cache_0109 dv_cache_0110 dv_cache_0111 dv_cache_0112 dv_cache_0113 dv_cache_0114
       dv_cache_0115 dv_cache_0116 dv_cache_0117 dv_cache_0118 dv_cache_0119 dv_cache_0120
       dv_cache_0121 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage12 A R X f q a b p g i fresh_f_not_A fresh_f_not_R fresh_f_not_X
+  refine gCfbfdwppcarrierimpndvStage13 A R X f q a b p g i fresh_f_not_A fresh_f_not_R fresh_f_not_X
       fresh_q_not_A fresh_q_not_R fresh_q_not_X fresh_a_not_A fresh_a_not_R fresh_a_not_X
       fresh_b_not_A fresh_b_not_R fresh_b_not_X fresh_p_not_A fresh_p_not_R fresh_p_not_X
       fresh_g_not_A fresh_g_not_R fresh_g_not_X fresh_i_not_A fresh_i_not_R fresh_i_not_X
@@ -5494,21 +5548,21 @@ noncomputable def gCfbfdwppcarrierimpndvPhase1 (A R X : Class) (dv_A_R : Disjoin
       fresh_i_ne_q fresh_g_ne_p fresh_i_ne_p fresh_i_ne_g fun dv_cache_0122 dv_cache_0123
       dv_cache_0124 dv_cache_0125 dv_cache_0126 dv_cache_0127 dv_cache_0128 dv_cache_0129
       dv_cache_0130 dv_cache_0131 dv_cache_0132 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage13 A R X f q a b p h fresh_f_not_A fresh_f_not_R fresh_f_not_X
+  refine gCfbfdwppcarrierimpndvStage14 A R X f q a b p h fresh_f_not_A fresh_f_not_R fresh_f_not_X
       fresh_q_not_X fresh_a_not_A fresh_a_not_R fresh_a_not_X fresh_b_not_A fresh_b_not_R
       fresh_b_not_X fresh_p_not_A fresh_p_not_R fresh_p_not_X fresh_h_not_X fresh_a_ne_f
       fresh_b_ne_f fresh_f_ne_h fresh_a_ne_b fresh_a_ne_p fun dv_cache_0133 dv_cache_0134
       dv_cache_0135 dv_cache_0136 dv_cache_0137 dv_cache_0138 dv_cache_0139 dv_cache_0140
       dv_cache_0141 dv_cache_0142 dv_cache_0143 dv_cache_0144 dv_cache_0145 dv_cache_0146
       dv_cache_0147 dv_cache_0148 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage14 A R X q a p g h i fresh_a_not_A fresh_a_not_R fresh_a_not_X
+  refine gCfbfdwppcarrierimpndvStage15 A R X q a p g h i fresh_a_not_A fresh_a_not_R fresh_a_not_X
       fresh_g_not_A fresh_g_not_R fresh_g_not_X fresh_h_not_A fresh_h_not_R fresh_h_not_X
       fresh_i_not_A fresh_i_not_R fresh_i_not_X fresh_a_ne_q fresh_g_ne_q fresh_i_ne_q fresh_a_ne_p
       fresh_a_ne_g fresh_a_ne_h fresh_h_ne_a fresh_a_ne_i fresh_i_ne_a fresh_g_ne_p fresh_i_ne_p
       fresh_g_ne_h fresh_h_ne_g fresh_i_ne_g fresh_h_ne_i fresh_i_ne_h fun dv_cache_0149
       dv_cache_0150 dv_cache_0151 dv_cache_0152 dv_cache_0153 dv_cache_0154 dv_cache_0155
       dv_cache_0156 dv_cache_0157 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage15 A R X q c b p h fresh_q_not_A fresh_q_not_R fresh_q_not_X
+  refine gCfbfdwppcarrierimpndvStage16 A R X q c b p h fresh_q_not_A fresh_q_not_R fresh_q_not_X
       fresh_c_not_A fresh_c_not_R fresh_c_not_X fresh_b_not_A fresh_b_not_R fresh_b_not_X
       fresh_p_not_A fresh_p_not_R fresh_p_not_X fresh_h_not_A fresh_h_not_R fresh_h_not_X
       fresh_q_ne_h fresh_h_ne_c fresh_h_ne_b fresh_p_ne_h fun dv_cache_0158 dv_cache_0159
@@ -5544,8 +5598,8 @@ noncomputable def gCfbfdwppcarrierimpndvPhase1 (A R X : Class) (dv_A_R : Disjoin
       dv_cache_0161 dv_cache_0162 dv_cache_0163 dv_cache_0164 dv_cache_0165 dv_cache_0166
       dv_cache_0167 dv_cache_0168
 
-/-- Phase 2 of the certificate `gCfbfdwppcarrierimpndv`, chaining `gCfbfdwppcarrierimpndvStage16`
-through `gCfbfdwppcarrierimpndvStage27`. -/
+/-- Phase 2 of the certificate `gCfbfdwppcarrierimpndv`, chaining `gCfbfdwppcarrierimpndvStage17`
+through `gCfbfdwppcarrierimpndvStage28`. -/
 @[expose]
 noncomputable def gCfbfdwppcarrierimpndvPhase2 (A R : Class) (k : Var) (X : Class)
     (dv_A_k : k ∉ A.fv) (dv_X_k : k ∉ X.fv)
@@ -5641,21 +5695,21 @@ noncomputable def gCfbfdwppcarrierimpndvPhase2 (A R : Class) (k : Var) (X : Clas
     (dv_cache_0129 : f ∉ ((Wff.classEq (.cv b) (synChnord X))).fv) {Result : Type} (continuation : _
     → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
-  refine gCfbfdwppcarrierimpndvStage16 A R k X dv_A_k dv_X_k hyp_cfbfdwppcarrierimpndv_1
+  refine gCfbfdwppcarrierimpndvStage17 A R k X dv_A_k dv_X_k hyp_cfbfdwppcarrierimpndv_1
       hyp_cfbfdwppcarrierimpndv_2 hyp_cfbfdwppcarrierimpndv_3 c b h fresh_c_not_A fresh_c_not_R
       fresh_c_not_X fresh_b_not_A fresh_b_not_R fresh_b_not_X fresh_b_ne_c fresh_c_ne_h fresh_b_ne_h
       dv_cache_0001 dv_cache_0002 dv_cache_0003 fun dv_cache_0169 dv_cache_0170 dv_cache_0171
       dv_cache_0172 dv_cache_0173 dv_cache_0174 dv_cache_0175 p0003 p0009 p0011 p0013 p0021 p0025
       p0027 p0030 p0033 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage17 A R X y x z dv_cache_0004 dv_cache_0005 dv_cache_0006
+  refine gCfbfdwppcarrierimpndvStage18 A R X y x z dv_cache_0004 dv_cache_0005 dv_cache_0006
       dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012
       dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 p0013
       p0033 fun p0035 p0057 p0068 p0070 p0078 p0082 p0083 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage18 A R X y x z dv_cache_0004 dv_cache_0005 dv_cache_0008
+  refine gCfbfdwppcarrierimpndvStage19 A R X y x z dv_cache_0004 dv_cache_0005 dv_cache_0008
       dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0013 dv_cache_0015 dv_cache_0019
       dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 p0011 p0030 p0035 p0057 p0068 p0078
       p0082 p0083 fun p0134 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage19 A R X hyp_cfbfdwppcarrierimpndv_1 hyp_cfbfdwppcarrierimpndv_2
+  refine gCfbfdwppcarrierimpndvStage20 A R X hyp_cfbfdwppcarrierimpndv_1 hyp_cfbfdwppcarrierimpndv_2
       hyp_cfbfdwppcarrierimpndv_3 y x q e d dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0008
       dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
       dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
@@ -5663,13 +5717,13 @@ noncomputable def gCfbfdwppcarrierimpndvPhase2 (A R : Class) (k : Var) (X : Clas
       dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047 p0003
       p0025 p0027 p0070 p0134 fun p0141 p0143 p0145 p0153 p0155 p0157 p0175 p0180 p0181 p0184
       p0189 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage20 A R X y x e d c a b r dv_cache_0002 dv_cache_0027
+  refine gCfbfdwppcarrierimpndvStage21 A R X y x e d c a b r dv_cache_0002 dv_cache_0027
       dv_cache_0033 dv_cache_0040 dv_cache_0041 dv_cache_0044 dv_cache_0045 dv_cache_0046
       dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
       dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059
       dv_cache_0060 dv_cache_0061 dv_cache_0062 dv_cache_0063 dv_cache_0064 dv_cache_0065 p0003
       p0189 fun p0190 p0217 p0245 p0246 p0249 p0250 p0255 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage21 A R X y x e d c a b r dv_cache_0002 dv_cache_0027
+  refine gCfbfdwppcarrierimpndvStage22 A R X y x e d c a b r dv_cache_0002 dv_cache_0027
       dv_cache_0033 dv_cache_0040 dv_cache_0041 dv_cache_0044 dv_cache_0045 dv_cache_0046
       dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
       dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059
@@ -5677,24 +5731,24 @@ noncomputable def gCfbfdwppcarrierimpndvPhase2 (A R : Class) (k : Var) (X : Clas
       dv_cache_0072 dv_cache_0073 dv_cache_0074 dv_cache_0075 dv_cache_0076 dv_cache_0077
       dv_cache_0078 dv_cache_0079 dv_cache_0080 p0249 p0250 p0255 fun p0262 p0268 p0274 p0279
       p0284 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage22 A R X y x q e d a b dv_cache_0067 dv_cache_0069 dv_cache_0075
+  refine gCfbfdwppcarrierimpndvStage23 A R X y x q e d a b dv_cache_0067 dv_cache_0069 dv_cache_0075
       dv_cache_0081 dv_cache_0082 dv_cache_0083 dv_cache_0084 dv_cache_0085 dv_cache_0086
       dv_cache_0087 dv_cache_0088 dv_cache_0089 p0181 p0184 p0190 p0217 p0245 p0246 p0262 p0268
       p0274 p0279 p0284 fun p0314 p0315 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage23 A R X y x q e dv_cache_0090 dv_cache_0091 dv_cache_0092
+  refine gCfbfdwppcarrierimpndvStage24 A R X y x q e dv_cache_0090 dv_cache_0091 dv_cache_0092
       dv_cache_0093 dv_cache_0094 dv_cache_0095 p0145 p0153 p0155 p0157 p0175 p0180 p0314 p0315 fun
       p0354 p0356 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage24 A R X hyp_cfbfdwppcarrierimpndv_1 hyp_cfbfdwppcarrierimpndv_2
+  refine gCfbfdwppcarrierimpndvStage25 A R X hyp_cfbfdwppcarrierimpndv_1 hyp_cfbfdwppcarrierimpndv_2
       hyp_cfbfdwppcarrierimpndv_3 y x q e dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0008
       dv_cache_0096 dv_cache_0097 dv_cache_0098 dv_cache_0099 dv_cache_0100 dv_cache_0101
       dv_cache_0102 dv_cache_0103 dv_cache_0104 dv_cache_0105 dv_cache_0106 p0009 p0143 p0354 p0356
       fun p0364 p0366 p0386 p0392 p0394 p0396 p0406 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage25 A R X hyp_cfbfdwppcarrierimpndv_1 hyp_cfbfdwppcarrierimpndv_2
+  refine gCfbfdwppcarrierimpndvStage26 A R X hyp_cfbfdwppcarrierimpndv_1 hyp_cfbfdwppcarrierimpndv_2
       hyp_cfbfdwppcarrierimpndv_3 dv_cache_0001 dv_cache_0002 dv_cache_0003 p0003 p0386 p0392 p0394
       p0396 p0406 fun p0418 p0429 p0447 p0448 p0449 p0458 p0460 p0469 p0470 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage26 A R X hyp_cfbfdwppcarrierimpndv_3 hyp_cfbfdwppcarrierimpndv_4
+  refine gCfbfdwppcarrierimpndvStage27 A R X hyp_cfbfdwppcarrierimpndv_3 hyp_cfbfdwppcarrierimpndv_4
       p0396 p0418 p0429 p0447 p0448 p0449 p0458 p0460 p0469 p0470 fun p0535 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage27 A R X hyp_cfbfdwppcarrierimpndv_3 f q a b p g h i
+  refine gCfbfdwppcarrierimpndvStage28 A R X hyp_cfbfdwppcarrierimpndv_3 f q a b p g h i
       dv_cache_0107 dv_cache_0108 dv_cache_0109 dv_cache_0110 dv_cache_0111 dv_cache_0112
       dv_cache_0113 dv_cache_0114 dv_cache_0115 dv_cache_0116 dv_cache_0117 dv_cache_0118
       dv_cache_0119 dv_cache_0120 dv_cache_0121 dv_cache_0122 dv_cache_0123 dv_cache_0124
@@ -5704,8 +5758,8 @@ noncomputable def gCfbfdwppcarrierimpndvPhase2 (A R : Class) (k : Var) (X : Clas
       dv_cache_0174 dv_cache_0175 p0021 p0141 p0364 p0396 p0538 p0539 p0540 p0565 p0577 p0578 p0579
       p0580 p0582 p0584
 
-/-- Phase 3 of the certificate `gCfbfdwppcarrierimpndv`, chaining `gCfbfdwppcarrierimpndvStage28`
-through `gCfbfdwppcarrierimpndvStage30`. -/
+/-- Phase 3 of the certificate `gCfbfdwppcarrierimpndv`, chaining `gCfbfdwppcarrierimpndvStage29`
+through `gCfbfdwppcarrierimpndvStage31`. -/
 @[expose]
 noncomputable def gCfbfdwppcarrierimpndvPhase3 (A R : Class) (k : Var) (X : Class)
     (hyp_cfbfdwppcarrierimpndv_2 : Nominal.NPrf (.classMem A (synCvv))) (f q c a b p g h i : Var)
@@ -5749,20 +5803,20 @@ noncomputable def gCfbfdwppcarrierimpndvPhase3 (A R : Class) (k : Var) (X : Clas
     (p0396 : _) (p0538 : _) (p0539 : _) (p0540 : _) (p0565 : _) (p0577 : _) (p0578 : _) (p0579 : _)
     (p0580 : _) (p0582 : _) (p0584 : _) {Result : Type} (continuation : _ → Result) :=
   show Result from by
-  refine gCfbfdwppcarrierimpndvStage28 A R X f q a b p g h i dv_cache_0075 dv_cache_0110
+  refine gCfbfdwppcarrierimpndvStage29 A R X f q a b p g h i dv_cache_0075 dv_cache_0110
       dv_cache_0111 dv_cache_0112 dv_cache_0114 dv_cache_0115 dv_cache_0130 dv_cache_0131
       dv_cache_0132 dv_cache_0133 dv_cache_0134 dv_cache_0135 dv_cache_0136 dv_cache_0137
       dv_cache_0138 dv_cache_0139 dv_cache_0140 dv_cache_0141 dv_cache_0142 dv_cache_0143
       dv_cache_0144 dv_cache_0145 dv_cache_0146 dv_cache_0147 dv_cache_0148 dv_cache_0149
       dv_cache_0150 dv_cache_0151 p0364 p0396 p0538 p0539 p0540 p0577 p0578 p0579 p0580 p0582 p0584
       fun p0596 p0598 p0602 p0604 p0607 p0608 p0610 p0619 p0621 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage29 A R X q c a b p g h i dv_cache_0110 dv_cache_0152
+  refine gCfbfdwppcarrierimpndvStage30 A R X q c a b p g h i dv_cache_0110 dv_cache_0152
       dv_cache_0153 dv_cache_0154 dv_cache_0155 dv_cache_0156 dv_cache_0157 dv_cache_0158
       dv_cache_0159 dv_cache_0160 dv_cache_0161 dv_cache_0162 dv_cache_0163 dv_cache_0164
       dv_cache_0165 dv_cache_0166 dv_cache_0167 dv_cache_0168 dv_cache_0169 dv_cache_0170
       dv_cache_0171 dv_cache_0172 dv_cache_0173 p0565 p0602 p0604 p0607 p0608 p0610 p0619 p0621 fun
       p0645 p0660 p0662 ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage30 A R k X hyp_cfbfdwppcarrierimpndv_2 c b h dv_cache_0174
+  refine gCfbfdwppcarrierimpndvStage31 A R k X hyp_cfbfdwppcarrierimpndv_2 c b h dv_cache_0174
       dv_cache_0175 p0021 p0141 p0596 p0598 p0604 p0607 p0645 p0660 p0662 fun p0696 ↦ ?_
   exact continuation p0696
 
@@ -5802,20 +5856,21 @@ noncomputable def gCfbfdwppcarrierimpndv (A : Class) (R : Class) (k : Var) (X : 
       fresh_x_not_A fresh_x_not_R fresh_x_not_X fresh_z_not_A fresh_z_not_R fresh_z_not_X
       fresh_f_not_A fresh_f_not_R fresh_f_not_X fresh_q_not_A fresh_q_not_R fresh_q_not_X
       fresh_e_not_A fresh_e_not_R fresh_e_not_X fresh_d_not_A fresh_d_not_R fresh_d_not_X
-      fresh_c_not_A fresh_c_not_R fresh_c_not_X fresh_a_not_A fresh_a_not_R fresh_a_not_X
-      fresh_b_not_A ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage2 A R k X fun fresh_b_not_R fresh_b_not_X fresh_r_not_A
-      fresh_r_not_R fresh_p_not_A fresh_p_not_R fresh_p_not_X fresh_g_not_A fresh_g_not_R
-      fresh_g_not_X fresh_h_not_A fresh_h_not_R fresh_h_not_X fresh_i_not_A fresh_i_not_R
-      fresh_i_not_X fresh_y_ne_x fresh_y_ne_z fresh_y_ne_q fresh_y_ne_e fresh_y_ne_d fresh_y_ne_c
-      fresh_x_ne_z fresh_x_ne_q fresh_x_ne_e fresh_x_ne_d fresh_x_ne_c fresh_f_ne_q fresh_f_ne_a
-      fresh_f_ne_b fresh_f_ne_p ↦ ?_
-  refine gCfbfdwppcarrierimpndvStage3 A R k X fun fresh_f_ne_g fresh_f_ne_h fresh_f_ne_i
-      fresh_q_ne_e fresh_q_ne_a fresh_q_ne_p fresh_q_ne_g fresh_q_ne_h fresh_q_ne_i fresh_e_ne_d
-      fresh_e_ne_c fresh_e_ne_a fresh_e_ne_b fresh_d_ne_c fresh_d_ne_b fresh_c_ne_a fresh_c_ne_b
-      fresh_c_ne_r fresh_c_ne_h fresh_a_ne_b fresh_a_ne_r fresh_a_ne_p fresh_a_ne_g fresh_a_ne_h
-      fresh_a_ne_i fresh_b_ne_r fresh_b_ne_h fresh_p_ne_g fresh_p_ne_h fresh_p_ne_i fresh_g_ne_h
-      fresh_g_ne_i fresh_h_ne_i ↦ ?_
+      fresh_c_not_A fresh_c_not_R fresh_c_not_X ↦ ?_
+  refine gCfbfdwppcarrierimpndvStage2 A R k X fun fresh_a_not_A fresh_a_not_R fresh_a_not_X
+      fresh_b_not_A fresh_b_not_R fresh_b_not_X fresh_r_not_A fresh_r_not_R fresh_p_not_A
+      fresh_p_not_R fresh_p_not_X fresh_g_not_A fresh_g_not_R fresh_g_not_X fresh_h_not_A
+      fresh_h_not_R fresh_h_not_X fresh_i_not_A fresh_i_not_R fresh_i_not_X fresh_y_ne_x
+      fresh_y_ne_z fresh_y_ne_q fresh_y_ne_e fresh_y_ne_d ↦ ?_
+  refine gCfbfdwppcarrierimpndvStage3 A R k X fun fresh_y_ne_c fresh_x_ne_z fresh_x_ne_q
+      fresh_x_ne_e fresh_x_ne_d fresh_x_ne_c fresh_f_ne_q fresh_f_ne_a fresh_f_ne_b fresh_f_ne_p
+      fresh_f_ne_g fresh_f_ne_h fresh_f_ne_i fresh_q_ne_e fresh_q_ne_a fresh_q_ne_p fresh_q_ne_g
+      fresh_q_ne_h fresh_q_ne_i fresh_e_ne_d fresh_e_ne_c fresh_e_ne_a fresh_e_ne_b fresh_d_ne_c
+      fresh_d_ne_b fresh_c_ne_a fresh_c_ne_b fresh_c_ne_r fresh_c_ne_h fresh_a_ne_b fresh_a_ne_r
+      fresh_a_ne_p fresh_a_ne_g fresh_a_ne_h fresh_a_ne_i fresh_b_ne_r fresh_b_ne_h fresh_p_ne_g
+      fresh_p_ne_h ↦ ?_
+  refine gCfbfdwppcarrierimpndvStage4 A R k X fun fresh_p_ne_i fresh_g_ne_h fresh_g_ne_i
+      fresh_h_ne_i ↦ ?_
   refine gCfbfdwppcarrierimpndvPhase1 A R X dv_A_R dv_A_X dv_R_X y x z f q e d c a b r p g h i
       fresh_y_not_A fresh_y_not_R fresh_y_not_X fresh_x_not_A fresh_x_not_R fresh_x_not_X
       fresh_z_not_A fresh_z_not_R fresh_z_not_X fresh_f_not_A fresh_f_not_R fresh_f_not_X

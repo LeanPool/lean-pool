@@ -69,13 +69,13 @@ the function g ↦ ∫ α(y⁻¹)F(gy) dy. -/
 /-- Derivatives of a convolution fall on the test function: if a curve γ in U(diag ε) has γ'(t)
 = γ(t)X, then `smear` α along γ has derivative at t the value at γ(t) of
 `smear` (Xα), Xα the right derivative. -/
-lemma hasDerivAt_smear {γ : ℝ → USign ε} {t X} (h : HasDerivAt (γ · |>.1.1) ((γ t).val * X) t) :
+lemma hasDerivAt_smear {γ : ℝ → USign ε} {t X} (h : HasDerivAt (γ · |>.val.val) ((γ t).val * X) t) :
     HasDerivAt (smear F hF α <| γ ·) (smear F hF (bumpDeriv X α) (γ t)) t := by
   obtain ⟨⟨A, a⟩, ⟨C, c⟩, N, k, m⟩ := α.val.property, h.isBigO_sub.bound,
       exists_compact_mem_nhds (γ t)
   obtain ⟨K, n⟩ := α.property.mul k.inv, mem_of_mem_nhds m
   obtain ⟨L, l⟩ := (contDiff_infty.1 A.property 1).locallyLipschitz.locallyLipschitzOn
-    |>.exists_lipschitzOnWith_of_compact ((K.mul k).image_auto (·.1.1))
+    |>.exists_lipschitzOnWith_of_compact ((K.mul k).image_auto (·.val.val))
   have ⟨i, j⟩ := hasFDerivAt_integral_of_dominated_loc_of_lip' (c.and
     (isClosedEmbedding_U.continuousAt_iff.2 h.continuousAt m)) (by fun_prop) (.congr
     ((integrable_bump_inv_smul (F <| γ t * ·) α

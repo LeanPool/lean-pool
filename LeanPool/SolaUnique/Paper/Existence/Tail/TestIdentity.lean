@@ -559,9 +559,76 @@ private theorem strip_algebra {σ r J D F L A B J' D' F' L' C : ℝ} (hσ : σ =
     simp [hne] at h ⊢
     linarith only [h]
 
-/-- `lem:tail#test-identity`: the signed tail identity,
-its distributional specialization, and the two strip identities. -/
-theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+private theorem strip_subset_sublevel {α : Type*} {u : α → ℝ} (κ : ℝ) {ℓ σ : ℝ} (hℓ : 0 < ℓ)
+    (hσ : σ = 1 ∨ σ = -1) :
+    {x | κ < σ * u x ∧ σ * u x < κ + ℓ} ⊆ {x | |u x| < |κ| + ℓ + 1} := by
+  intro x hx
+  change κ < σ * u x ∧ σ * u x < κ + ℓ at hx
+  change |u x| < |κ| + ℓ + 1
+  apply abs_lt.mpr
+  rcases hσ with rfl | rfl
+  · simp only [one_mul] at hx
+    constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ, hℓ]
+  · simp only [neg_mul, one_mul] at hx
+    constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ, hℓ]
+
+/-- A function that is continuous and bounded on the closure restricts to a bounded continuous
+function on the carrier. -/
+private theorem exists_carrier_restriction {P : Problem} {φ : (Fin n → ℝ) → ℝ} {C : ℝ}
+    (hφ : ContinuousOn φ (closure (Ω : Set (Fin n → ℝ))))
+    (hC : ∀ x ∈ closure (Ω : Set (Fin n → ℝ)), ‖φ x‖ ≤ C) :
+    (∀ x : ↥(P.carrier Ω), ‖φ x‖ ≤ C) ∧
+      ∃ φc : ↥(P.carrier Ω) →ᵇ ℝ, ∀ x : ↥(P.carrier Ω), φc x = φ x := by
+  have hcar : P.carrier Ω ⊆ closure (Ω : Set (Fin n → ℝ)) := by
+    cases P
+    · exact subset_closure
+    · exact subset_rfl
+  refine ⟨fun x => hC x (hcar x.property), BoundedContinuousFunction.mkOfBound
+    ⟨fun x => φ x, (hφ.mono hcar).domRestrict⟩ (2 * C) (fun x y => ?_), fun _ => rfl⟩
+  change dist (φ x) (φ y) ≤ 2 * C
+  rw [two_mul]
+  exact (dist_le_norm_add_norm _ _).trans (add_le_add (hC x (hcar x.property))
+    (hC y (hcar y.property)))
+
+/-- Test functions of both problems are `C¹` near the closure, and compactly supported in the
+domain for the Dirichlet problem. -/
+private theorem test_near_closure {P : Problem} {φ : (Fin n → ℝ) → ℝ}
+    (hφ : match P with
+      | .dirichlet => Problem.dirichlet.IsSmoothTest Ω φ
+      | .neumann => ∃ O : Set (Fin n → ℝ), IsOpen O ∧
+          closure (Ω : Set (Fin n → ℝ)) ⊆ O ∧ ContDiffOn ℝ 1 φ O) :
+    (∃ O : Set (Fin n → ℝ), IsOpen O ∧
+      closure (Ω : Set (Fin n → ℝ)) ⊆ O ∧ ContDiffOn ℝ 1 φ O) ∧
+    (P = .dirichlet → HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ))) := by
+  constructor
+  · cases P
+    · exact ⟨univ, isOpen_univ, subset_univ _, (hφ.1.of_le (by simp)).contDiffOn⟩
+    · exact hφ
+  · intro h
+    subst P
+    exact hφ.2
+
+private theorem indicator_energy_congr {μ : Measure (Fin n → ℝ)} {S : Set (Fin n → ℝ)}
+    {φ : (Fin n → ℝ) → ℝ} {B : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+    {G G₀ : (Fin n → ℝ) → (Fin n → ℝ)} (h : G =ᵐ[μ] G₀) :
+    S.indicator (fun y => φ y * dot (B y (G y)) (G y)) =ᵐ[μ]
+      S.indicator (fun y => φ y * dot (B y (G₀ y)) (G₀ y)) := by
+  filter_upwards [h] with x hx
+  by_cases hS : x ∈ S
+  · rw [indicator_of_mem hS, indicator_of_mem hS, hx]
+  · rw [indicator_of_notMem hS, indicator_of_notMem hS]
+
+private theorem integrable_ramp_mul {μ : Measure (Fin n → ℝ)} {u D : (Fin n → ℝ) → ℝ}
+    (hu : AEStronglyMeasurable u μ) (hD : Integrable D μ) (κ ℓ : ℝ) (hℓ : 0 < ℓ) (σ : ℝ) :
+    Integrable (fun x => ramp κ ℓ hℓ (σ * u x) * D x) μ := by
+  obtain ⟨L, hL⟩ := ramp_lipschitz κ ℓ hℓ σ
+  exact hD.bdd_mul (hL.continuous.comp_aestronglyMeasurable hu)
+    (Eventually.of_forall fun x => by
+      simpa only [Real.norm_eq_abs] using ramp_bounded κ ℓ hℓ (σ * u x))
+
+section TailTestIdentity
+
+variable (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -581,7 +648,13 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
           ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * N)) ∧
       ∀ t : ℝ, 0 < t →
         ∫⁻ x in {x | |u x| < t}, ENNReal.ofReal (len (G x) ^ p)
-          ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * (1 + t))) :
+          ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * (1 + t)))
+
+include P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ ℒ u hu henergy
+
+/-- `lem:tail#test-identity`: the signed tail identity,
+its distributional specialization, and the two strip identities. -/
+theorem lem_tail.test_identity :
     (∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G →
      ∀ ut : (Fin n → ℝ) → ℝ,
       (∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
@@ -659,15 +732,7 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
   let e (x : Fin n → ℝ) := dot (hF x) (G₀ x)
   obtain ⟨Cu, hCu⟩ := henergy
   intro G hG ut hut μd μp μm hdec φ hφ
-  have hQ : ∃ O : Set (Fin n → ℝ), IsOpen O ∧
-      closure (Ω : Set (Fin n → ℝ)) ⊆ O ∧ ContDiffOn ℝ 1 φ O := by
-    cases P
-    · exact ⟨univ, isOpen_univ, subset_univ _, (hφ.1.of_le (by simp)).contDiffOn⟩
-    · exact hφ
-  have hφsupport (h : P = .dirichlet) : HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ))
-      := by
-    subst P
-    exact hφ.2
+  obtain ⟨hQ, hφsupport⟩ := test_near_closure hφ
   let H (x : Fin n → ℝ) (i : Fin n) := fderiv ℝ φ x (Pi.single i 1)
   obtain ⟨hφcont, ⟨Cφ, hφbound, hφLp⟩, hφJet, hHLp, M, hM, hMtest⟩ :=
     spatial_multiplier (P := P) (p := p) (φ := φ) hΩb hQ hφsupport
@@ -685,21 +750,7 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
   have htest_eq {w v : ↥(P.testSubmodule Ω p)}
       (h : (w : SobolevSpace Ω p).value =ᵐ[m] (v : SobolevSpace Ω p).value) : w = v :=
     Subtype.ext (eq_of_value_ae h)
-  have hΩcar : (Ω : Set (Fin n → ℝ)) ⊆ P.carrier Ω := by
-    cases P
-    · exact subset_rfl
-    · exact subset_closure
-  have hcar : P.carrier Ω ⊆ closure (Ω : Set (Fin n → ℝ)) := by
-    cases P
-    · exact subset_closure
-    · exact subset_rfl
-  let φc : ↥(P.carrier Ω) →ᵇ ℝ := BoundedContinuousFunction.mkOfBound
-    ⟨fun x => φ x, (hφcont.mono hcar).domRestrict⟩ (2 * Cφ) (fun x y => by
-      change dist (φ x) (φ y) ≤ 2 * Cφ
-      rw [two_mul]
-      exact (dist_le_norm_add_norm _ _).trans (add_le_add (hφbound x (hcar x.property))
-        (hφbound y (hcar y.property))))
-  have hφc (x : ↥(P.carrier Ω)) : φc x = φ x := rfl
+  obtain ⟨hφcar, φc, hφc⟩ := exists_carrier_restriction (P := P) hφcont hφbound
   have hφae : ∀ᵐ x ∂m, |φ x| ≤ Cφ := by
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
     simpa only [Real.norm_eq_abs] using hφbound x (subset_closure hx)
@@ -717,21 +768,10 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
     (nullMeasurableSet_lt aemeasurable_const (aemeasurable_const.mul humeas)).inter
       (nullMeasurableSet_lt (aemeasurable_const.mul humeas) aemeasurable_const)
   have hE (κ ℓ σ : ℝ) (hℓ : 0 < ℓ) (hσ : σ = 1 ∨ σ = -1) : Integrable (E κ ℓ σ) m := by
-    let k := |κ| + ℓ + 1
-    have hk₀ : 0 < k := by dsimp [k]; linarith [abs_nonneg κ]
-    have hsub : S κ ℓ σ ⊆ {x | |u x| < k} := by
-      intro x hx
-      change κ < σ * u x ∧ σ * u x < κ + ℓ at hx
-      change |u x| < k
-      apply abs_lt.mpr
-      dsimp [k]
-      rcases hσ with rfl | rfl
-      · simp only [one_mul] at hx
-        constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ, hℓ]
-      · simp only [neg_mul, one_mul] at hx
-        constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ, hℓ]
+    have hk₀ : 0 < |κ| + ℓ + 1 := by linarith [abs_nonneg κ]
     obtain ⟨v, hv⟩ := hk _ hk₀
-    have he := (energy_on_sublevel hΩb hp₁ hB hgrow hG₀ hk₀ v hv).mono_set hsub
+    have he := (energy_on_sublevel hΩb hp₁ hB hgrow hG₀ hk₀ v hv).mono_set
+      (strip_subset_sublevel κ hℓ hσ)
     have hmul := he.bdd_mul ((hφLp.aestronglyMeasurable).mono_measure Measure.restrict_le_self)
       (ae_mono Measure.restrict_le_self hφae)
     exact (integrable_indicator_iff₀ (hS κ ℓ σ)).mpr hmul
@@ -742,11 +782,8 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
         v.value =ᵐ[m] (R κ ℓ hℓ σ ∘ u) ∧
         (fun x => WithLp.ofLp (v.grad x)) =ᵐ[m] fun x => (σ * ℓ⁻¹) • (S κ ℓ σ).indicator G₀ x :=
     ramp_jet hΩb hG₀ hk κ ℓ hℓ hσ
-  have hRD (κ ℓ : ℝ) (hℓ : 0 < ℓ) (σ : ℝ) : Integrable (fun x => R κ ℓ hℓ σ (u x) * D x) m := by
-    obtain ⟨L, hL⟩ := ramp_lipschitz κ ℓ hℓ σ
-    exact hD.bdd_mul (hL.continuous.comp_aestronglyMeasurable hG₀.1.aestronglyMeasurable)
-      (Eventually.of_forall fun x => by
-        simpa only [Real.norm_eq_abs] using ramp_bounded κ ℓ hℓ (σ * u x))
+  have hRD (κ ℓ : ℝ) (hℓ : 0 < ℓ) (σ : ℝ) : Integrable (fun x => R κ ℓ hℓ σ (u x) * D x) m :=
+    integrable_ramp_mul hG₀.1.aestronglyMeasurable hD κ ℓ hℓ σ
   have hRv {κ ℓ : ℝ} {hℓ : 0 < ℓ} {σ : ℝ} {v : SobolevSpace Ω p}
       (hv : v.value =ᵐ[m] R κ ℓ hℓ σ ∘ u) :
       (T v : SobolevSpace Ω p).value =ᵐ[m] fun x => R κ ℓ hℓ σ (u x) * φ x := by
@@ -770,7 +807,7 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
     exact ⟨T v, (hTval v).trans (hv.mono fun x hx => by dsimp at hx ⊢; rw [hx, mul_comm])⟩
   have htail := lem_tail.test_identity.cutoff_limit hΩb hp₁ humeas hTscalar
     (fun N hN σ => hRtest N N hN σ) ramp_lipschitz ramp_bounded (hCu G₀ hG₀).1
-    (fun x => hφbound x (hcar x.property)) μd₀ μp₀ μm₀ ℒ T hT (Subtype.ext M.map_zero)
+    hφcar μd₀ μp₀ μm₀ ℒ T hT (Subtype.ext M.map_zero)
     hTval A (gradient_pair_sub hF) (gradient_pair_smul hF) D hD E hRD
     (fun N hN σ hσ v hv hg => @hRint N N hN σ v hσ hv hg)
     (by simpa only [E, S, one_mul] using hbP)
@@ -804,15 +841,8 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
     obtain ⟨v, hv, hg⟩ := hRtest κ ℓ hℓ σ hσ
     have hEeq :
         (fun x => {y | κ < σ * u y ∧ σ * u y < κ + ℓ}.indicator
-          (fun y => φ y * dot (B y (G y)) (G y)) x) =ᵐ[m] E κ ℓ σ := by
-      filter_upwards [hGae] with x hx
-      change G x = G₀ x at hx
-      change (S κ ℓ σ).indicator (fun y => φ y * dot (B y (G y)) (G y)) x = E κ ℓ σ x
-      by_cases h : x ∈ S κ ℓ σ
-      · rw [indicator_of_mem h]
-        unfold E
-        rw [indicator_of_mem h, hx]
-      · simp only [E, indicator_of_notMem h]
+          (fun y => φ y * dot (B y (G y)) (G y)) x) =ᵐ[m] E κ ℓ σ :=
+      indicator_energy_congr hGae
     have hRD_eq : (fun x => R κ ℓ hℓ σ (u x) * dot (B x (G x)) (H x)) =ᵐ[m]
         fun x => R κ ℓ hℓ σ (u x) * D x :=
       hDeq.mono fun x hx => congrArg (fun q => R κ ℓ hℓ σ (u x) * q) hx
@@ -822,13 +852,12 @@ theorem lem_tail.test_identity (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
     refine ⟨(hE κ ℓ σ hℓ hσ).congr hEeq.symm, (hRD κ ℓ hℓ σ).congr hRD_eq.symm,
       hd.congr (heq_diff _), ⟨T v, hRv hv⟩, fun w hw => ?_⟩
     have hwEq : w = T v := htest_eq (hw.trans (hRv hv).symm)
-    have hpol : (if σ = 1 then (∫ x, φ x ∂(μp₀ : Measure ↥(P.carrier Ω))) else
-          ∫ x, φ x ∂(μm₀ : Measure ↥(P.carrier Ω))) =
-        ∫ x, φ x ∂(if σ = 1 then (μp₀ : Measure ↥(P.carrier Ω)) else (μm₀ : Measure _)) := by
-      by_cases h : σ = 1 <;> simp [h]
     exact strip_algebra hσ ((hRint hσ hv hg).2.symm.trans hI)
       (integral_congr_ae hEeq) (integral_congr_ae hRD_eq).symm
-      (VectorMeasure.integral_congr_ae (heq_diff (R κ ℓ hℓ σ))) (congrArg ℒ hwEq.symm) hpol
+      (VectorMeasure.integral_congr_ae (heq_diff (R κ ℓ hℓ σ))) (congrArg ℒ hwEq.symm)
+      (apply_ite (fun τ : Measure ↥(P.carrier Ω) => ∫ x, φ x ∂τ) (σ = 1) _ _).symm
+
+end TailTestIdentity
 
 end PLaplace.Paper
 

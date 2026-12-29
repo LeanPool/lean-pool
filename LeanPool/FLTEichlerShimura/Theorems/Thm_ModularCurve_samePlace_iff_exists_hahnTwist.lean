@@ -330,16 +330,16 @@ theorem exists_monoChar_of_induces [IsAlgClosed K] [CharZero K]
       ∃ g : ℚ, 0 < g ∧ ∀ x, (v x : ℚ) * g = (φ x).order} := fun k =>
     ⟨(hahnTwist (χ ^ (k : ℕ))).toAlgHom.comp ψ,
       hahnTwist_normalised (pow_mem hχ1 _) hψ, induces_hahnTwist _ ⟨g, hg, hgx⟩⟩
-  have hΦ : ∀ (k : Fin n) (x : F), (Φ k).1 x = hahnTwist (χ ^ (k : ℕ)) (ψ x) := fun k x => rfl
+  have hΦ : ∀ (k : Fin n) (x : F), (Φ k).val x = hahnTwist (χ ^ (k : ℕ)) (ψ x) := fun k x => rfl
   have hΦinj : Function.Injective Φ := by
     intro k l hkl
-    have h : ((Φ k).1 π).coeff (1 / (n : ℚ)) = ((Φ l).1 π).coeff (1 / (n : ℚ)) := by rw [hkl]
+    have h : ((Φ k).val π).coeff (1 / (n : ℚ)) = ((Φ l).val π).coeff (1 / (n : ℚ)) := by rw [hkl]
     rw [hΦ, hΦ, coeff_hahnTwist, coeff_hahnTwist, MonoidHom.pow_apply, MonoidHom.pow_apply,
       hχn] at h
     have h' : ((ζ : K)) ^ (k : ℕ) = (ζ : K) ^ (l : ℕ) := by
       have := mul_right_cancel₀ hc h
       rwa [Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val] at this
-    exact Fin.ext (hζ.pow_inj k.2 l.2 h')
+    exact Fin.ext (hζ.pow_inj k.isLt l.isLt h')
   have : Finite {φ : F →ₐ[K] HahnSeries ℚ K //
       φ jb = HahnSeries.C j₀ + HahnSeries.single (1 : ℚ) (1 : K) ∧
       ∃ g : ℚ, 0 < g ∧ ∀ x, (v x : ℚ) * g = (φ x).order} :=

@@ -115,7 +115,10 @@ theorem lastPassage_clipped_sub_le_selected_negative_remainder
     _ ≤ _ := Finset.sum_le_sum fun v _ => clipped_sub_le_negative_remainder L (ω v)
 
 /-- Earlier name of `integrable_sparseMinimum_residual` (same statement). -/
-alias integrable_negative_remainder := integrable_sparseMinimum_residual
+theorem integrable_negative_remainder (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (hμ : Integrable (fun x : ℝ => x) μ) (L : ℝ) :
+    Integrable (fun x : ℝ => max (-L - x) 0) μ :=
+  integrable_sparseMinimum_residual μ hμ L
 
 /-- Clipped finite passage times are integrable without an additional moment premise. -/
 theorem integrable_clipped_lastPassage (μ : Measure ℝ) [IsProbabilityMeasure μ]

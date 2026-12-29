@@ -59,7 +59,7 @@ permutations. -/
 def fixingEquiv (f : Fin n → Fin N) :
     {π : Perm (Fin n) // f ∘ π = f} ≃
     (∀ j : Fin N, Perm {i : Fin n // f i = j}) where
-  toFun πh := toFibrePerms f πh.1 πh.2
+  toFun πh := toFibrePerms f πh.val πh.property
   invFun σ := ⟨ofFibrePerms f σ, ofFibrePerms_fixes f σ⟩
   left_inv := by
     rintro ⟨π, hπ⟩

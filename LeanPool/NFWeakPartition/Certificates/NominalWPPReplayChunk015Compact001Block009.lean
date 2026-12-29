@@ -2197,6 +2197,9 @@ noncomputable def gWecutisocompatndvStage1 (x y v u : Var) (D R S : Class) (f g 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact

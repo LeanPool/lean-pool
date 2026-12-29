@@ -139,11 +139,11 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
   obtain ⟨⟨d, hd⟩, ⟨C, _, k⟩, ⟨C₁, _, h₁⟩, b⟩ := exists_eq_zero_of_zpow_mul_mem hS,
     encard_hermitian_le (n' := n) hS.matrix,
     encard_le_of_dyadic_box ((hM.prod hΩ).image_auto coordinates coordinatesContinuous),
-    G.isClosedEmbedding_mat.isCompact_preimage ((hN.mul hN.inv).image_auto (·.1))
+    G.isClosedEmbedding_mat.isCompact_preimage ((hN.mul hN.inv).image_auto (·.val))
   let K := 9 * (2 * c - card n * d + |d|).toNat
   let rootBound : ℝ≥0∞ :=
     .ofReal (((2 * NumberField.rootDiscr E) ^ numInfPlaces E) ^ card (n × n))
-  choose! A r a hr using (@id <| ∃ g, ∃ Z ∈ profileBases _ · (V.move g).x, star Z.1 * V.J * Z = ·)
+  choose! A r a hr using (@id <| ∃ g, ∃ Z ∈ profileBases _ · (V.move g).x, star Z.val * V.J * Z = ·)
   let gram (x : n → ℤ) : Set (Matrix n n E) :=
     {T | Tᴴ = T ∧
       (of fun i j ↦ ↑(twoAtInfinity E ^ (-(x i + x j))) * toAdele (T i j)) ∈ S.matrix}
@@ -211,7 +211,7 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
     have boxCount : ENNReal.ofReal (ideleAbs scale.det) ≤ rootBound * box.encard :=
       minkowski_first scale
     grw [mul_div, ← mul_assoc, reorder, ← mul_div,
-      ← encard_image_le (Y.2 * ·.1 - 1 |>.vec), ← encard_mono (a := box) fun u k ↦ ?_,
+      ← encard_image_le (Y.inv * ·.val - 1 |>.vec), ← encard_mono (a := box) fun u k ↦ ?_,
       ← boxCount, ideleAbs_det_dyadicDiag_natCast,
       prod_pow_eq_pow_sum, ← ENNReal.inv_pow, ← division_def]
     focus
@@ -365,7 +365,7 @@ def Form : Type :=
           (h.isBoundedMeasurable.integrable_mul_comp i (g * ⟨·, 1⟩)).const_mul)
       simp_all [mul_add, integral_add, mul_left_comm]) deriving AddCommGroup, Module ℂ
 
-instance : CoeFun (V'.Form e) fun _ ↦ G E s → ℂ := ⟨(·.1)⟩
+instance : CoeFun (V'.Form e) fun _ ↦ G E s → ℂ := ⟨(·.val)⟩
 
 instance peterssonCore : InnerProductSpace.Core ℂ (V'.Form e) := by
   have k (F F' : V'.Form e) :=

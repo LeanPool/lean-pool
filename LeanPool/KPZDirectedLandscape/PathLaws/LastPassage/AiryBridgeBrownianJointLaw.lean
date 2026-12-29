@@ -342,7 +342,7 @@ theorem jointGridLaw_gridMixture (k ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 
 (DOV T:airy-lp, Step 1). -/
 def varianceTwoRowPath (t : ℝ) (w : C(ℝ≥0, ℝ)) : C(Icc (0 : ℝ) t, ℝ) :=
   ⟨fun u => Real.sqrt 2 * w ⟨u.1, u.2.1⟩,
-    continuous_const.mul (w.continuous.comp (continuous_subtypeVal.subtype_mk _))⟩
+    continuous_const.mul (w.continuous.comp (continuous_subtypeVal.nnRealMk _))⟩
 
 private theorem measurable_varianceTwoRowPath (t : ℝ) :
     Measurable (varianceTwoRowPath t) :=

@@ -247,7 +247,7 @@ theorem isIdealSolutionGroup_of_isIdealGroup {T' : ℝ → L2σ →L[ℂ] L2σ}
       continuous_subtypeVal.comp (hT'.continuous B')
     refine isIdealWeakSolution_of_charTestField (W := fun t ↦ ((T' t B' : L2σ) : L2))
       hcont.continuousOn fun s _ t _ n k ↦ ?_
-    exact (idealWeakIdentity_charTestField_iff (fun τ ↦ (T' τ B').2) s t n k).2
+    exact (idealWeakIdentity_charTestField_iff (fun τ ↦ (T' τ B').property) s t n k).2
       (hT'.weak B' n k s t)
 
 /-- **I2, uniqueness.**  Every solution group of the ideal induction equation of the theorem's

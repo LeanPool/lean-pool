@@ -58,7 +58,7 @@ theorem epsilonAffinePhysicalCoeff_ae
     (⇑(epsilonAffinePhysicalCoeff epsilon hepsilon center a abar).1 :
         CoeffField d) =ᵐ[volume]
       fun z ↦ epsilonCoefficientScale epsilon •
-        (a.1 (z + epsilon⁻¹ •
+        (a.val (z + epsilon⁻¹ •
           matVecMul (matSqrt (symmPart abar)) center) - skewPart abar) := by
   let z0 := epsilon⁻¹ • matVecMul (matSqrt (symmPart abar)) center
   let aTrans := realTranslateCoeff z0 a
@@ -72,7 +72,7 @@ theorem epsilonAffinePhysicalCoeff_ae
   filter_upwards [hscale, hskew, htranslate] with z hscalez hskewz htranslatez
   change
     (aSkew.positiveScale c (epsilonCoefficientScale_pos hepsilon)).1 z =
-      c • (a.1 (z + z0) - skewPart abar)
+      c • (a.val (z + z0) - skewPart abar)
   rw [hscalez, hskewz, htranslatez]
 
 /-- The affine pullback of the preceding sample is exactly the translated

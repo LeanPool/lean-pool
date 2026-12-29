@@ -63,8 +63,8 @@ conjugation of E. -/
 /-- The endomorphism g ↦ g^c = cgc of the Galois group of Ω over E, c the chosen complex
 conjugation. -/
 def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
-  .mk' (.ofCommutes (cmConj * ·.restrictScalars ℚ * cmConj : Gal(Ω/ℚ)).toRingEquiv (by simp))
-    (by aesop)
+  .mk' (fun g ↦ .ofCommutes (cmConj * g.restrictScalars ℚ * cmConj : Gal(Ω/ℚ)).toRingEquiv
+    (by simp)) (by aesop)
 
 /-- χ is locally constant and χ(Art x) = η(x/xBar), where the finite idele character η is trivial
 on E^× and on ideles that off S ∪ SBar are units and ≡ 1 at the places of I outside S ∪ SBar. -/

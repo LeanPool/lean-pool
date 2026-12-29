@@ -100,7 +100,7 @@ lemma taylorAtZero_congr {f g} (h : ∀ z, z + C.t ∉ C.Λ → f z = g z) : tay
     taylorAtZero g := by
   have eq : Set.EqOn f g {z : ℂ | z + C.t ∉ C.Λ} := h
   exact congr(.mk ($(eq.iteratedDeriv_of_isOpen
-    C.isClosed_lattice.1.preimage_of_continuous · (C.t_notMem ∘ by simp)) / _))
+    C.isClosed_lattice.isOpen_compl.preimage_of_continuous · (C.t_notMem ∘ by simp)) / _))
 
 lemma taylorVia_curve_eq : taylorVia ι C.translatedWpDeriv ^ 2 + .C (ι C.a₁) * taylorVia ι
   C.translatedWp * taylorVia ι C.translatedWpDeriv = taylorVia ι C.translatedWp ^ 3 + taylorVia ι

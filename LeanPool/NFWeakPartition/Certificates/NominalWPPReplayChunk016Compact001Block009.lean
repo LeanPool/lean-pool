@@ -1466,6 +1466,12 @@ noncomputable def gWppcandstrictslicecutrepfixdrfdvStage1 (C D R : Class) (k : V
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_e :
+    e ∉ proofSupport :=
+    fresh_e
   have fresh_s_not_C : s ∉ C.fv := by
     intro h
     exact
@@ -1981,6 +1987,9 @@ noncomputable def gWppcandstrictslicenonemptyminndvStage1 (z : Var) (C D R : Cla
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_m :
+    m ∉ proofSupport :=
+    fresh_m
   have fresh_m_ne_z : m ≠ z := by
     intro h
     exact
@@ -2847,6 +2856,21 @@ noncomputable def gWppcandminfixedpivotdrfdvStage1 (z : Var) (C D R : Class) (n 
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_c :
+    c ∉ proofSupport :=
+    fresh_c
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_c_not_C : c ∉ C.fv := by
     intro h
     exact
@@ -4376,6 +4400,12 @@ noncomputable def gWppcandminfixedpivotsetdeddrfdvStage1 (z : Var) (C D R : Clas
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_F : x ∉ F.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
@@ -4901,6 +4931,15 @@ noncomputable def gWppcandminhwndvStage1 (z : Var) (C : Class) (n : Var) (F : Cl
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_c :
+    c ∉ proofSupport :=
+    fresh_c
   have fresh_s_ne_z : s ≠ z := by
     intro h
     exact

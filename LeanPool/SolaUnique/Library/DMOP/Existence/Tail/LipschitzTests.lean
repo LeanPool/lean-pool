@@ -81,7 +81,7 @@ theorem DE1_diffQuot {h : ℝ → ℝ} {L : NNReal} (hL : LipschitzWith L h) {M 
       rw [Real.dist_eq, Real.dist_eq, abs_of_nonneg (show (0 : ℝ) ≤ s - t by linarith [hs.1])]
         at this
       rw [Real.norm_eq_abs]
-      exact this.trans (mul_le_mul_of_nonneg_left (by linarith [hs.2]) L.2)
+      exact this.trans (mul_le_mul_of_nonneg_left (by linarith [hs.2]) L.property)
     rw [add_sub_cancel_left, abs_of_pos hε, Real.norm_eq_abs] at h2
     rw [h1, abs_mul, abs_inv, abs_of_pos hε]
     calc ε⁻¹ * |∫ s in t..t + ε, (h s - h t)| ≤ ε⁻¹ * (L * ε * ε) :=
@@ -132,7 +132,7 @@ theorem DE1_mul_mem_zero_of_const {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
     have e1 := hL.dist_le_mul (trunc M hM t) 0
     rw [Real.dist_eq, Real.dist_eq, sub_zero, comp_trunc_eq_of_constOutside hM hkM hkm] at e1
     rw [hk']
-    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.2)
+    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.property)
   obtain ⟨z1, hz1, hz1v⟩ := DE1_comp_mul_mem_zero hΩ hp hL' h'0 hb hφ hφb V hV
   obtain ⟨z0, hz0, hz0v⟩ := hc
   refine ⟨z1 + z0, add_mem hz1 hz0, ?_⟩
@@ -243,16 +243,9 @@ private theorem DE1_shifted_lipschitz_approximation {h : ℝ → ℝ} {L : NNRea
   have hk0 : ∀ m, k m 0 = h 0 := fun m => by rw [hkd]; simp
   exact ⟨k, hkL, hk0, hkcont, hktop, hkbot, hkpt, hkb, hkdb, hkd0, hkdlim⟩
 
-/-- From `h` with continuous derivative to Lipschitz `h`: if the product identity of the limit
-holds for every Lipschitz `k` with continuous `k'` (hypothesis `HS`), it holds for every Lipschitz
-`h` constant off `[-M, M]` with `h(u) φ ∈ W^{1,p}_0(Ω)`. Apply `HS` to the shifted difference
-quotients `k_m = h_{ε_m} - h_{ε_m}(0) + h(0)` (`DE1_diffQuot`, constant off `[-(M+1), M+1]`) and
-pass to the limit: `k_m → h` uniformly, `k_m' → h'` at every point where `h` is differentiable,
-which
-is a.e. (Rademacher), and `G = 0` a.e. where `u` takes values in the exceptional null set
-(vanishing of the weak gradient on null preimages). The
-diffuse terms are rewritten with `DE1_diffuse_product`. -/
-theorem DE1_product_of_smooth {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+section ProductOfSmooth
+
+variable {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p)
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
@@ -281,6 +274,19 @@ theorem DE1_product_of_smooth {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Op
       V.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) ∧
       (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         {x | |u x| < k}.indicator G)
+
+include hn Ω hΩ p hp ha hk₀ hgrow hdiff hf hg hrepr hrep hTk
+
+/-- From `h` with continuous derivative to Lipschitz `h`: if the product identity of the limit
+holds for every Lipschitz `k` with continuous `k'` (hypothesis `HS`), it holds for every Lipschitz
+`h` constant off `[-M, M]` with `h(u) φ ∈ W^{1,p}_0(Ω)`. Apply `HS` to the shifted difference
+quotients `k_m = h_{ε_m} - h_{ε_m}(0) + h(0)` (`DE1_diffQuot`, constant off `[-(M+1), M+1]`) and
+pass to the limit: `k_m → h` uniformly, `k_m' → h'` at every point where `h` is differentiable,
+which
+is a.e. (Rademacher), and `G = 0` a.e. where `u` takes values in the exceptional null set
+(vanishing of the weak gradient on null preimages). The
+diffuse terms are rewritten with `DE1_diffuse_product`. -/
+theorem DE1_product_of_smooth
     {φ : (Fin n → ℝ) → ℝ} {Gφ : (Fin n → ℝ) → (Fin n → ℝ)}
     (hφ : MemSobolev Ω p Fact.out φ Gφ)
     (hφb : MemLp φ ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))))
@@ -481,6 +487,8 @@ theorem DE1_product_of_smooth {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Op
     (hS2.mul_const (∫ x, φ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω))))
   have heq := tendsto_nhds_unique (hL'.congr fun m => by rw [hid m, hDm m]) hR
   rw [heq, hD]
+
+end ProductOfSmooth
 
 end PLaplace.DMOP
 

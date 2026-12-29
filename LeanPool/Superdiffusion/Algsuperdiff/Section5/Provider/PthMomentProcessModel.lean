@@ -228,12 +228,12 @@ theorem streamProcess_moment_removal_bounds_of_confinement
         (∀ (i : ℤ) (omega : Cutoff.CutoffSample d),
           S i omega = displacementScale delta M.gamma (Y i omega)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-          IsConfinementScale (fun n => widenedScale (fun i => S i omega.1) n) L
-            (confinementScale S L omega.1)) →
+          IsConfinementScale (fun n => widenedScale (fun i => S i omega.val) n) L
+            (confinementScale S L omega.val)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           let R : ℝ := (3 : ℝ) ^ m
           let Q := (streamExhaustionTailInput M omega).wholeSpaceProcess
             ((0 : Vec d) : OnePoint (Vec d))
@@ -243,12 +243,12 @@ theorem streamProcess_moment_removal_bounds_of_confinement
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          cubeExitProbability M omega (confinementScale S L omega.1) t.toNNReal ≤
+          cubeExitProbability M omega (confinementScale S L omega.val) t.toNNReal ≤
             M.gamma ^ (100 : ℕ)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           vecNormSq ((∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
               ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d)))) -
@@ -257,7 +257,7 @@ theorem streamProcess_moment_removal_bounds_of_confinement
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           abs ((∫ path, vecNormSq (onePointRetract (0 : Vec d) (path t.toNNReal))
               ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d)))) -
@@ -299,7 +299,7 @@ theorem streamProcess_moment_removal_bounds_of_confinement
     let _ := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
     let streamMarkovKernel : IsMarkovKernel (streamProcess M omega) :=
       (streamExhaustionTailInput M omega).wholeSpaceProcess_spec.1
-    let m : ℤ := confinementScale S L omega.1
+    let m : ℤ := confinementScale S L omega.val
     let U : Set (OnePoint (Vec d)) := ((↑) : Vec d → OnePoint (Vec d)) '' cubeSetAt (0 : Vec d) m
     have hR : 0 < (3 : ℝ) ^ m := zpow_pos (by norm_num) m
     have hU : IsOpen U := isOpen_image_coe_of_isOpen (isOpen_cubeSetAt (0 : Vec d) m)
@@ -365,7 +365,7 @@ theorem streamProcess_moment_removal_bounds_of_confinement
     let _ := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
     let streamMarkovKernel : IsMarkovKernel (streamProcess M omega) :=
       (streamExhaustionTailInput M omega).wholeSpaceProcess_spec.1
-    let m : ℤ := confinementScale S L omega.1
+    let m : ℤ := confinementScale S L omega.val
     let U : Set (OnePoint (Vec d)) := ((↑) : Vec d → OnePoint (Vec d)) '' cubeSetAt (0 : Vec d) m
     have hR : 0 < (3 : ℝ) ^ m := zpow_pos (by norm_num) m
     have hU : IsOpen U := isOpen_image_coe_of_isOpen (isOpen_cubeSetAt (0 : Vec d) m)

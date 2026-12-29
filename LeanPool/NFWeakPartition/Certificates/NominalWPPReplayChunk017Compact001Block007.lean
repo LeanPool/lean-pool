@@ -697,6 +697,9 @@ noncomputable def gHnwcutcodepartsclndvStage1 (u : Var) (A B : Class) {Result : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_x_ne_u : x ≠ u := by
     intro h
     exact
@@ -1101,6 +1104,9 @@ noncomputable def gHnwcutcodeisoimagendvStage1 (x v u : Var) (A : Class) (h : Va
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_g :
+    g ∉ proofSupport :=
+    fresh_g
   have fresh_g_ne_x : g ≠ x := by
     intro h
     exact
@@ -2377,6 +2383,9 @@ noncomputable def gHnwcutcodetransportndvStage1 (x y v u : Var) (A : Class) {Res
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
   have fresh_h_ne_x : h ≠ x := by
     intro h
     exact
@@ -2941,6 +2950,9 @@ noncomputable def gHnwcutcodetransporttgtclndvStage1 (x y u : Var) (A C : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_w_ne_x : w ≠ x := by
     intro h
     exact
@@ -3388,6 +3400,9 @@ noncomputable def gHnwcutcodetransportintocutndvStage1 (x y z v u : Var) (A : Cl
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_w_ne_x : w ≠ x := by
     intro h
     exact

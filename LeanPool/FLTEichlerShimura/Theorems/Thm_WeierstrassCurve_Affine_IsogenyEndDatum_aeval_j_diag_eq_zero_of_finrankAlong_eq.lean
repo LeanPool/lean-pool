@@ -20,7 +20,7 @@ module
 
 public import LeanPool.FLTEichlerShimura.Definitions.Def_Isogeny_ConditionalCurrency
 public import LeanPool.FLTEichlerShimura.Definitions.Def_ModularCurve_X0
-
+import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Algebraic.Cardinality
 import LeanPool.FLTEichlerShimura.Theorems.Thm_AlgebraicCurve_normFormulaAlong
@@ -100,9 +100,9 @@ p2m_open "ModularCurve"
 open Cardinal IntermediateField
 
 private def kw_d5eu_ratEquivStrip {A B : Type*} [Semiring A] [Semiring B]
-    {iA : Algebra ℚ A} {iB : Algebra ℚ B} (e : @AlgEquiv ℚ A B _ _ _ iA iB) :
+    {iA : SMul ℚ A} {iB : SMul ℚ B} (e : @AlgEquiv ℚ A B _ _ _ _ iA iB) :
     A ≃+* B :=
-  @AlgEquiv.toRingEquiv ℚ A B _ _ _ iA iB e
+  @AlgEquiv.toRingEquiv ℚ A B _ _ _ _ iA iB e
 
 theorem kw_countable_algebraicClosure (K₀ : Type u) [Field K₀] [Countable K₀] :
     Countable (AlgebraicClosure K₀) :=

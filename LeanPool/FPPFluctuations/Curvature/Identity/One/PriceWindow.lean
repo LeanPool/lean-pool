@@ -89,7 +89,7 @@ private theorem cutIndexWeight_lower {R : ℝ} (q : ℤ × ℤ × ℤ × ℤ)
       (R ^ 2)⁻¹ ≤ oneIndexWeight x := by
     have hx₀ : 0 < 2 + |x| := by linarith only [abs_nonneg x]
     have hj₀ := hx₀.trans_le hx
-    have he := Real.exp_natCast_mul (Real.log (R)) 2
+    have he := Real.exp_natCast_mul 2 (Real.log (R))
     norm_num only [Nat.cast_ofNat, Real.exp_log hj₀] at he
     rw [← oneIndexWeight_exp, ← he, ← Real.exp_neg]
     exact Real.exp_le_exp.mpr (by linarith only [Real.log_le_log hx₀ hx])
@@ -287,7 +287,7 @@ theorem one_measure_cut_price_window
         rw [Real.exp_neg]
         exact inv_anti₀ (by positivity) hpolyExp
       have hExpH : Real.exp (-(8 * Real.log HH)) = (HH ^ 8)⁻¹ := by
-        have hh := Real.exp_natCast_mul (Real.log HH) 8
+        have hh := Real.exp_natCast_mul 8 (Real.log HH)
         norm_num only [Nat.cast_ofNat, Real.exp_log (show 0 < HH by linarith only [hHH])] at hh
         rw [Real.exp_neg, hh]
       let n : ℝ := (k : ℝ) ^ 20

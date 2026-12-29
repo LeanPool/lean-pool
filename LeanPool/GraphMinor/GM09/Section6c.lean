@@ -403,6 +403,36 @@ private theorem pairedPrefixEnds (L : List α) {k m : ℕ} (hlen : L.length = 2 
       congr 1
       omega
 
+private theorem statementSt_succ_case_replacement_hcatches (p k : ℕ) (P_t : Set (Graph α β))
+    (L : List α) (R : Fin k → Graph α β) (φ : Fin k → Fin k) (hp2 : 2 ≤ p)
+    (E : S.IsEndEnumeration P_t L R φ) (hk : p + 6 ≤ k) (i₀ : Fin k) (hi₀ : i₀.val = 0)
+    (hempty : S.Ω.interval (E.endA i₀) (E.endB i₀) = ∅)
+    (hcatch : Catches (S.Ω.interval (E.endB i₀) (E.endA i₀)) (deleteVertices S.G V(R i₀)))
+    (hends₀ : ∀ (i : Fin k), i.val < p + 5 → S.IsOmegaPathWithEnds (R i) (E.endA i) (E.endB i))
+    (ha₀ : E.endA i₀ ∈ S.Ω.bar) (hb₀ : E.endB i₀ ∈ S.Ω.bar) :
+    let m : Fin k := ⟨p + 4, by omega⟩
+    m.val < p + 5 →
+    Catches (S.Ω.bar \ {E.endA i₀, E.endB i₀}) (deleteVertices S.G V(R i₀)) := by
+  classical
+  intro m hm
+  have heq : S.Ω.bar \ {E.endA i₀, E.endB i₀} = S.Ω.interval (E.endB i₀) (E.endA i₀) := by
+    ext x
+    constructor
+    · rintro ⟨hx, hne⟩
+      simp only [mem_insert_iff, mem_singleton_iff, not_or] at hne
+      rcases S.Ω.mem_interval_or_interval_swap ha₀ hb₀ hx (hends₀ i₀ (by omega)).2.1 hne.1
+        hne.2 with h | h
+      · rw [hempty] at h
+        exact h.elim
+      · exact h
+    · intro hx
+      refine ⟨hx.1.1, ?_⟩
+      simp only [mem_insert_iff, mem_singleton_iff, not_or]
+      exact ⟨fun h => S.Ω.not_mem_interval_right _ _ (h ▸ hx),
+        fun h => S.Ω.not_mem_interval_left _ _ (h ▸ hx)⟩
+  rw [heq]
+  exact hcatch
+
 /-- The second case of the step of (6.1): all of `P₁, …, P_{p+5}` are separating, and (5.5) gives a
 non-separating path on the far side of `P_{p+5}`, which we add to `P_{p+6}, …`. -/
 theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph α β)}
@@ -480,24 +510,9 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
     refine ⟨A, B, IsFenceFor.mono hF ?_⟩
     rintro _ ⟨i, rfl⟩
     exact E.mem _
-  have hcatches : Catches (S.Ω.bar \ {E.endA i₀, E.endB i₀}) (deleteVertices S.G V(R i₀)) := by
-    have heq : S.Ω.bar \ {E.endA i₀, E.endB i₀} = S.Ω.interval (E.endB i₀) (E.endA i₀) := by
-      ext x
-      constructor
-      · rintro ⟨hx, hne⟩
-        simp only [mem_insert_iff, mem_singleton_iff, not_or] at hne
-        rcases S.Ω.mem_interval_or_interval_swap ha₀ hb₀ hx (hends₀ i₀ (by omega)).2.1 hne.1
-          hne.2 with h | h
-        · rw [hempty] at h
-          exact h.elim
-        · exact h
-      · intro hx
-        refine ⟨hx.1.1, ?_⟩
-        simp only [mem_insert_iff, mem_singleton_iff, not_or]
-        exact ⟨fun h => S.Ω.not_mem_interval_right _ _ (h ▸ hx),
-          fun h => S.Ω.not_mem_interval_left _ _ (h ▸ hx)⟩
-    rw [heq]
-    exact hcatch
+  have hcatches : Catches (S.Ω.bar \ {E.endA i₀, E.endB i₀}) (deleteVertices S.G V(R i₀)) :=
+    statementSt_succ_case_replacement_hcatches p k P_t L R φ hp2 E hk i₀ hi₀ hempty hcatch hends₀
+      ha₀ hb₀ hm
   obtain ⟨-, P', hP'_nonsep, hP'_le⟩ := S.theorem_5_5_proof (S₀ := S₀) (p := p)
     (Q := fun i => R (ι i)) (a := fun i => E.endA (ι i)) (b := fun i => E.endB (ι i)) (r := r)
     hconn hp2 hp3 (E.inj.comp hι) htr_Q (fun i => hall _ (hιlt i)) (fun i => hint _ (hιlt i))

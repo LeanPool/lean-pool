@@ -113,7 +113,7 @@ theorem _root_.PathLaws.brownian_potentialOccupationExponential_short_block_prov
   have hfin := (PathLaws.brownian_potentialOccupation_first_moment_provider hB V hV hmass d).2.mono
     (fun _ h => h.2)
   have hratio : (α : ℝ≥0∞) * ENNReal.ofReal (Real.sqrt ((T : ℝ) / Real.pi)) ≤ 2⁻¹ := by
-    rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (p := (α : ℝ)) α.2]
+    rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (p := (α : ℝ)) α.val_nonneg]
     exact (ENNReal.ofReal_le_ofReal hsmall).trans_eq (by norm_num [ENNReal.ofReal_div_of_pos,
       one_div])
   exact exponential_le_two_of_factorial_moments _ hm hfin α _

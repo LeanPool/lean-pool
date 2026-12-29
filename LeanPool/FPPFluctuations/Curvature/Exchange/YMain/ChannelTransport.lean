@@ -60,7 +60,7 @@ theorem yMain_layerOf_shift {L : ℕ} (hL : 0 < L) (k h : ℤ) (x : Edge 1) :
   have hn : (L : ℤ) ≠ 0 := by omega
   obtain ⟨e, he⟩ := x
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hm : min (u.1 + k * L) (v.1 + k * L) = min u.1 v.1 + k * L := by omega
     change min (u.1 + k * L) (v.1 + k * L) / (L : ℤ) =
       min u.1 v.1 / (L : ℤ) + k ∧

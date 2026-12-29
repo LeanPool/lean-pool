@@ -222,12 +222,12 @@ theorem kickAnnMax_le_of_mem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 < s}) {
       ≤ XrowE M s k omega := by
     have h1 : annularWeight (s : ℝ) (k - i) * errorAnnSup M s j i omega
         ≤ ∑' n : {n : ℤ // n ≤ j - 1},
-            annularWeight (s : ℝ) (k - n.1) * errorAnnSup M s j n.1 omega :=
+            annularWeight (s : ℝ) (k - n.val) * errorAnnSup M s j n.val omega :=
       le_tsum (fun n : {n : ℤ // n ≤ j - 1} =>
-          annularWeight (s : ℝ) (k - n.1) * errorAnnSup M s j n.1 omega)
+          annularWeight (s : ℝ) (k - n.val) * errorAnnSup M s j n.val omega)
         (⟨i, hij⟩ : {n : ℤ // n ≤ j - 1})
     have h2 : (∑' n : {n : ℤ // n ≤ j - 1},
-          annularWeight (s : ℝ) (k - n.1) * errorAnnSup M s j n.1 omega)
+          annularWeight (s : ℝ) (k - n.val) * errorAnnSup M s j n.val omega)
         = annularWeight (s : ℝ) (k - j) * XcalE M s j omega :=
       inner_eq_annularWeight_mul_XcalE M s k j omega
     have h3 : annularWeight (s : ℝ) (k - j) * XcalE M s j omega ≤ XrowE M s k omega :=

@@ -288,22 +288,22 @@ private theorem continuousKFunctionalCompetitorValue_constMatrixMul_le
       (continuousKFunctionalCompetitorValue_nonneg t F G))).mp
   unfold continuousKFunctionalCompetitorValue
   rw [Real.sq_sqrt (add_nonneg (sq_nonneg _)
-      (mul_nonneg (sq_nonneg t.1) (sq_nonneg _))),
+      (mul_nonneg (sq_nonneg t.val) (sq_nonneg _))),
     mul_pow,
     Real.sq_sqrt (add_nonneg (sq_nonneg _)
-      (mul_nonneg (sq_nonneg t.1) (sq_nonneg _)))]
+      (mul_nonneg (sq_nonneg t.val) (sq_nonneg _)))]
   calc
     continuousKResidualNorm (unitCubeEuclideanL2FieldConstMatrixMul A F)
           (continuousKCompetitorConstMatrixMul A G) ^ 2 +
-        t.1 ^ 2 *
+        t.val ^ 2 *
           continuousKGradientNorm (continuousKCompetitorConstMatrixMul A G) ^ 2 ≤
       (‖A‖ * continuousKResidualNorm F G) ^ 2 +
-        t.1 ^ 2 * (‖A‖ * continuousKGradientNorm G) ^ 2 :=
+        t.val ^ 2 * (‖A‖ * continuousKGradientNorm G) ^ 2 :=
       add_le_add hresidualSq
-        (mul_le_mul_of_nonneg_left hgradientSq (sq_nonneg t.1))
+        (mul_le_mul_of_nonneg_left hgradientSq (sq_nonneg t.val))
     _ = ‖A‖ ^ 2 *
         (continuousKResidualNorm F G ^ 2 +
-          t.1 ^ 2 * continuousKGradientNorm G ^ 2) := by
+          t.val ^ 2 * continuousKGradientNorm G ^ 2) := by
       ring
 
 private theorem continuousKFunctional_le_of_forall_competitorValue_le
@@ -472,16 +472,16 @@ theorem unitCubeNormalizedContinuousKEnergy_constMatrixMul_le
     (s : FractionalOrder) (A : Mat d) (F : UnitCubeEuclideanL2Field d) :
     ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞)
           (unitCubeEuclideanL2FieldConstMatrixMul A F)) ^ 2 +
-        ENNReal.ofReal (2 * s.1) *
+        ENNReal.ofReal (2 * s.val) *
           (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-            continuousKSeminormIntegrand s.1
+            continuousKSeminormIntegrand s.val
               (unitCubeEuclideanL2FieldConstMatrixMul A F) t) ≤
       ENNReal.ofReal (‖A‖ ^ 2) *
         (((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞)
             F) ^ 2 +
-          ENNReal.ofReal (2 * s.1) *
+          ENNReal.ofReal (2 * s.val) *
             ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-              continuousKSeminormIntegrand s.1 F t) := by
+              continuousKSeminormIntegrand s.val F t) := by
   let Lout : ℝ≥0∞ :=
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞)
       (unitCubeEuclideanL2FieldConstMatrixMul A F)
@@ -489,11 +489,11 @@ theorem unitCubeNormalizedContinuousKEnergy_constMatrixMul_le
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F
   let Iout : ℝ≥0∞ :=
     ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-      continuousKSeminormIntegrand s.1
+      continuousKSeminormIntegrand s.val
         (unitCubeEuclideanL2FieldConstMatrixMul A F) t
   let Iin : ℝ≥0∞ :=
-    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 F t
-  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.1)
+    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val F t
+  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.val)
   let c : ℝ≥0∞ := ENNReal.ofReal (‖A‖ ^ 2)
   have hL : Lout ≤ ENNReal.ofReal ‖A‖ * Lin := by
     simpa only [Lout, Lin] using
@@ -508,7 +508,7 @@ theorem unitCubeNormalizedContinuousKEnergy_constMatrixMul_le
         rw [ENNReal.ofReal_pow (norm_nonneg A)]
   have hI : Iout ≤ c * Iin := by
     simpa only [Iout, Iin, c] using
-      continuousKSeminormIntegral_constMatrixMul_le s.1 A F
+      continuousKSeminormIntegral_constMatrixMul_le s.val A F
   change Lout ^ 2 + p * Iout ≤ c * (Lin ^ 2 + p * Iin)
   calc
     Lout ^ 2 + p * Iout ≤ c * Lin ^ 2 + p * (c * Iin) :=

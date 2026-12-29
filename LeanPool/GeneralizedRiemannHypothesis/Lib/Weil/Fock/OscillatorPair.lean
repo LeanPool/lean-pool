@@ -35,11 +35,11 @@ open Finset Matrix Heisenberg.IsVacuum Norms.L2Operator
 
 Known result: Bargmann–Fock model of the harmonic (oscillator) representation of U(p,q). -/
 lemma hasDerivAt_realWeil {ι : Type} [Fintype ι] {ε : ι → _} {γ : ℝ → _} {Y} (h0 : γ 0 = 1) (h :
-    HasDerivAt (γ · |>.1.1) Y 0) P :
+    HasDerivAt (γ · |>.val.val) Y 0) P :
   HasDerivAt (fun t ↦ realWeil (γ t) (polyVector ε P)) (weilDeriv ε Y P) 0 := by
   obtain ⟨hd, hi, hY⟩ := hasDerivAt_det (by simp [*]) ((h.const_mul (1 - posProj ε)).const_add
     (posProj ε)), h.differentiableAt.inverse (by simp),
-    ((h.star.mul_const (diagonal _)).mul h).unique (funext (γ · |>.2) ▸ hasDerivAt_const ..)
+    ((h.star.mul_const (diagonal _)).mul h).unique (funext (γ · |>.property) ▸ hasDerivAt_const ..)
   have hD P : DifferentiableAt ℝ (fun t ↦ realWeil (γ t) (polyVector ε P)) 0 := by
     have' := hd.differentiableAt.star.smul (((differentiableAt_superposition ε P (fun (a, b) (_,
       y) ↦ (a *ᵥ y + posProj ε *ᵥ (star y ᵥ* b - a *ᵥ y), -(star y ᵥ* b ⬝ᵥ a *ᵥ y) / 2))

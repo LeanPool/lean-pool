@@ -41,7 +41,7 @@ theorem measurable_streamField_apply (x : Vec d) :
   have hvalue (z : Vec d) : Measurable fun j : ShellField d => j z :=
     (hcont z).measurable
   have hshell (z : Vec d) : Measurable fun omega : Field.FullSample d gamma =>
-      omega.1.1 n z :=
+      omega.val.val n z :=
     (hvalue z).comp
       ((measurable_pi_apply n).comp (measurable_subtypeVal.comp measurable_subtypeVal))
   exact ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp (hshell x))).sub

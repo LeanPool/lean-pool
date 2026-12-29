@@ -65,7 +65,8 @@ lemma exists_mul_prod_eq_one {G ι} [Monoid G] [Finite ι] (ψ : G →* ℂ) c
     simp [funext_iff, ← mul_sum, ← powerset_univ, ← prod_one_add]; grind [prod_eq_zero_iff]) : ∑ T,
     .single (Finset.prod T c) 1 = ∑ T, .single (ψ * Finset.prod T c) 1) 1
   have nonempty : ∅ ∈ univ.filter (fun T : Finset ι ↦ T.prod c = 1) := by simp
-  simpa [Finsupp.single_apply, this] using Finset.card_ne_zero_of_mem nonempty
+  simpa [Finsupp.single_apply, this, eq_comm (a := (1 : G →* ℂ))] using
+    Finset.card_ne_zero_of_mem nonempty
 
 /-- Let W be an open subgroup of the finite ideles containing the totally positive elements of
 K, f a complex character of the quotient. The f(ϖ_v) have density 1 − m (f trivial) or −m

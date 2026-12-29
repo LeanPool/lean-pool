@@ -62,7 +62,7 @@ theorem rescaledBrownian_backward_readout_tendsto
       rescaledMelonTime ⟨n m + 1, by omega⟩ z)
     (P : ProbabilityMeasure (RowProfiles k)) :
     let M := fun m ω => pitmanCanonicalAction (fun i =>
-      (B m i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)
+      (B m i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)
     let rows := fun m ω (i : Fin (k + 1)) =>
       rescaledBrownianMelonRow ⟨n m + 1, by omega⟩ (M m ω ⟨i.val, by have := hk m; omega⟩)
     Tendsto (fun m => (μ m).map (rows m)) atTop (𝓝 P) →
@@ -94,7 +94,7 @@ theorem rescaledBrownian_backward_readout_tendsto
     apply AEMeasurable.of_eval
     intro j
     exact (ContinuousMap.continuous_precomp
-      (⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩ : C(ℝ≥0, ℝ))).measurable.comp_aemeasurable
+      (⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩ : C(ℝ≥0, ℝ))).measurable.comp_aemeasurable
         (hB m j).aemeasurable_and_zero_provider.1
   -- The finite reverse-melon identity identifies each actual readout law.
   have heq (m : ℕ) : (μ m).map (fun ω =>
@@ -235,7 +235,7 @@ theorem rescaledBrownian_centered_forward_readout_tendsto
       (f i).comp ⟨fun t => t - z, continuous_id.sub continuous_const⟩ +
         ⟨fun t => -2 * z * t + z ^ 2, by fun_prop⟩) P.toMeasure = P.toMeasure) :
     let M := fun m ω => pitmanCanonicalAction (fun i =>
-      (B m i ω).comp ⟨((↑) : ℝ≥0 → ℝ), continuous_subtypeVal⟩)
+      (B m i ω).comp ⟨((↑) : ℝ≥0 → ℝ), NNReal.continuous_coe⟩)
     let rows := fun m ω (i : Fin (k + 1)) =>
       rescaledBrownianMelonRow ⟨n m + 1, by omega⟩ (M m ω ⟨i.val, by have := hk m; omega⟩)
     Tendsto (fun m => (μ m).map (rows m)) atTop (𝓝 P) →

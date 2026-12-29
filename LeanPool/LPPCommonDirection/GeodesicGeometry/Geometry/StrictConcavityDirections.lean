@@ -30,20 +30,20 @@ namespace LPP.GeodesicGeometry
 
 private def supportObjective (g : Quadrant → ℝ) (h : SupportTilt g)
     (z : ℝ × ℝ) : ℝ :=
-  quadrantExtension g z + (h.1.1 * z.1 + h.1.2 * z.2)
+  quadrantExtension g z + (h.val.1 * z.1 + h.val.2 * z.2)
 
 private theorem supportObjective_isMaxOn
     (g : Quadrant → ℝ) (ξ : InteriorDirection) (h : SupportTilt g)
-    (hξ : SupportsAt g ξ h.1) :
+    (hξ : SupportsAt g ξ h.val) :
     IsMaxOn (supportObjective g h) (quadrantInclusion '' closedUnitDirections)
-      (quadrantInclusion ξ.1) := by
+      (quadrantInclusion ξ.val) := by
   rw [isMaxOn_iff]
   intro z hz
   rcases hz with ⟨q, hq, rfl⟩
   -- The support inequality says the affine-adjusted shape is maximal at ξ.
   have hsupp := hξ q
-  change (-h.1.1) * ((ξ.1.1 : ℝ) - (q.1 : ℝ)) +
-      (-h.1.2) * ((ξ.1.2 : ℝ) - (q.2 : ℝ)) ≤ g ξ.1 - g q at hsupp
+  change (-h.val.1) * ((ξ.val.1 : ℝ) - (q.1 : ℝ)) +
+      (-h.val.2) * ((ξ.val.2 : ℝ) - (q.2 : ℝ)) ≤ g ξ.val - g q at hsupp
   simp only [supportObjective, quadrantExtension_quadrantInclusion]
   simp only [quadrantInclusion]
   nlinarith
@@ -53,35 +53,35 @@ private theorem supportFace_eq_singleton_of_strictConcavity
     (hstrict : StrictConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
       (quadrantExtension g))
     (ξ : InteriorDirection) (h : SupportTilt g)
-    (hξ : SupportsAt g ξ h.1) :
+    (hξ : SupportsAt g ξ h.val) :
     supportFace g h = {ξ} := by
   -- Adding a linear functional preserves strict concavity on the direction set.
   have hlinear : ConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
-      (fun z : ℝ × ℝ => h.1.1 * z.1 + h.1.2 * z.2) := by
+      (fun z : ℝ × ℝ => h.val.1 * z.1 + h.val.2 * z.2) := by
     refine ⟨hstrict.1, ?_⟩
     intro x hx y hy a b ha hb hab
-    change a * (h.1.1 * x.1 + h.1.2 * x.2) +
-        b * (h.1.1 * y.1 + h.1.2 * y.2) ≤
-      h.1.1 * (a * x.1 + b * y.1) + h.1.2 * (a * x.2 + b * y.2)
+    change a * (h.val.1 * x.1 + h.val.2 * x.2) +
+        b * (h.val.1 * y.1 + h.val.2 * y.2) ≤
+      h.val.1 * (a * x.1 + b * y.1) + h.val.2 * (a * x.2 + b * y.2)
     nlinarith
   have hFstrict : StrictConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
       (supportObjective g h) := by
     unfold supportObjective
     exact hstrict.add_concaveOn hlinear
-  have hξmem : quadrantInclusion ξ.1 ∈ quadrantInclusion '' closedUnitDirections := by
-    exact ⟨ξ.1, ξ.2.2.2, rfl⟩
+  have hξmem : quadrantInclusion ξ.val ∈ quadrantInclusion '' closedUnitDirections := by
+    exact ⟨ξ.val, ξ.property.2.2, rfl⟩
   -- Two contact directions would be two maxima of a strictly concave function.
   apply Set.ext
   intro η
   constructor
   · intro hη
-    have hηsupport : SupportsAt g η h.1 := hη
+    have hηsupport : SupportsAt g η h.val := hη
     have hηmem : quadrantInclusion η.1 ∈ quadrantInclusion '' closedUnitDirections := by
       exact ⟨η.1, η.2.2.2, rfl⟩
     have hηmax := supportObjective_isMaxOn g η h hηsupport
     have hξmax := supportObjective_isMaxOn g ξ h hξ
     have hpoints := hFstrict.eq_of_isMaxOn hηmax hξmax hηmem hξmem
-    have hcoords : η.1 = ξ.1 := by
+    have hcoords : η.1 = ξ.val := by
       have hcoords := congrArg toQuadrant hpoints
       simpa only [toQuadrant_quadrantInclusion] using hcoords
     apply Subtype.ext

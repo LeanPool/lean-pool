@@ -654,6 +654,9 @@ noncomputable def gHncodecmptransisonisondvStage1 (w v u : Var) (A : Class) {Res
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_w : z ≠ w := by
     intro h
     exact
@@ -928,6 +931,9 @@ noncomputable def gHncodecmptransisoncutndvStage1 (y w v u : Var) (A : Class) {R
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_y : z ≠ y := by
     intro h
     exact
@@ -1619,6 +1625,9 @@ noncomputable def gHncodecmptranscutonisondvStage1 (x w v u : Var) (A : Class) {
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -2294,6 +2303,9 @@ noncomputable def gHncodecmptranscutoncutndvStage1 (x y w v u : Var) (A : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -3191,6 +3203,12 @@ noncomputable def gHncodecmpsettransptndvStage1 (w v u : Var) (A : Class) {Resul
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_ne_w : x ≠ w := by
     intro h
     exact
@@ -3782,6 +3800,15 @@ noncomputable def gHncodecmpsettransndvStage1 (A : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (h)
@@ -4122,6 +4149,9 @@ noncomputable def gHnwcutcodeselfnoisondvStage1 (x u : Var) (A : Class) {Result 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
   have fresh_h_ne_x : h ≠ x := by
     intro h
     exact

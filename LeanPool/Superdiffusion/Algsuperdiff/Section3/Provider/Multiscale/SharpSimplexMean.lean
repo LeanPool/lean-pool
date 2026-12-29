@@ -279,12 +279,12 @@ theorem probe_w1Infinity_incrementUnitCube₂_le_simplexMean_add_cubeOscGauge
     (Q : TriadicCube d) (n L : ℤ) (omega : CutoffSample d) (T : KuhnCell d)
     (hTQ : T.openCarrier ⊆ openCubeSet Q) :
     (incrementUnitCube₂ Q n L omega).w1Infinity ≤
-      cubeOscGauge Q (shellIncrement omega.1 n L) +
+      cubeOscGauge Q (shellIncrement omega.val n L) +
         (d : ℝ) ^ 2 *
-          (matrixOperatorNorm (simplexIncrementValue n L omega.1 T) +
-            Real.sqrt (d : ℝ) * cubeOscGauge Q (shellIncrement omega.1 n L)) := by
-  let G : ℝ := cubeOscGauge Q (shellIncrement omega.1 n L)
-  let H : ℝ := matrixOperatorNorm (simplexIncrementValue n L omega.1 T)
+          (matrixOperatorNorm (simplexIncrementValue n L omega.val T) +
+            Real.sqrt (d : ℝ) * cubeOscGauge Q (shellIncrement omega.val n L)) := by
+  let G : ℝ := cubeOscGauge Q (shellIncrement omega.val n L)
+  let H : ℝ := matrixOperatorNorm (simplexIncrementValue n L omega.val T)
   let V : ℝ := (d : ℝ) ^ 2 * (H + Real.sqrt (d : ℝ) * G)
   have hG : 0 ≤ G := cubeOscGauge_nonneg Q _
   have hH : 0 ≤ H := matrixOperatorNorm_nonneg _
@@ -309,10 +309,10 @@ theorem probe_w1Infinity_incrementUnitCube₂_le_simplexMean_add_cubeOscGauge
           ≤ (incrementUnitCube₂ Q n L omega).gradientW1Infinity := hfirst
       _ ≤ G := gradientW1Infinity_incrementUnitCube₂_le Q n L omega
       _ ≤ G + V := le_add_of_nonneg_right hV
-      _ = cubeOscGauge Q (shellIncrement omega.1 n L) +
+      _ = cubeOscGauge Q (shellIncrement omega.val n L) +
           (d : ℝ) ^ 2 *
-            (matrixOperatorNorm (simplexIncrementValue n L omega.1 T) +
-              Real.sqrt (d : ℝ) * cubeOscGauge Q (shellIncrement omega.1 n L)) := rfl
+            (matrixOperatorNorm (simplexIncrementValue n L omega.val T) +
+              Real.sqrt (d : ℝ) * cubeOscGauge Q (shellIncrement omega.val n L)) := rfl
   · have hvalue :
         (eLpNorm (fun y => matrixNorm
             ((incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y)) ∞
@@ -324,11 +324,11 @@ theorem probe_w1Infinity_incrementUnitCube₂_le_simplexMean_add_cubeOscGauge
       rw [Real.norm_eq_abs, abs_of_nonneg (matrixNorm_nonneg _),
         matrixNorm_eq_matrixOperatorNorm]
       change matrixOperatorNorm
-          (shellIncrement omega.1 n L
+          (shellIncrement omega.val n L
             (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q)) ≤ V
       rw [shellIncrement_apply]
       exact probe_matrixOperatorNorm_increment_le_simplexMean_add_cubeOscGauge
-        Q n L omega.1 T hTQ hxy
+        Q n L omega.val T hTQ hxy
     calc
       (eLpNorm (fun y => matrixNorm
             ((incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y)) ∞
@@ -336,10 +336,10 @@ theorem probe_w1Infinity_incrementUnitCube₂_le_simplexMean_add_cubeOscGauge
             ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))).toReal
           ≤ V := hvalue
       _ ≤ G + V := le_add_of_nonneg_left hG
-      _ = cubeOscGauge Q (shellIncrement omega.1 n L) +
+      _ = cubeOscGauge Q (shellIncrement omega.val n L) +
           (d : ℝ) ^ 2 *
-            (matrixOperatorNorm (simplexIncrementValue n L omega.1 T) +
-              Real.sqrt (d : ℝ) * cubeOscGauge Q (shellIncrement omega.1 n L)) := rfl
+            (matrixOperatorNorm (simplexIncrementValue n L omega.val T) +
+              Real.sqrt (d : ℝ) * cubeOscGauge Q (shellIncrement omega.val n L)) := rfl
 
 /-- The dimension-dependent Sobolev constant for the simplex probe. -/
 def probeSimplexW1Const (d : ℕ) : ℝ :=
@@ -354,11 +354,11 @@ theorem probe_w1Infinity_incrementUnitCube₂_sq_le_simplexMean_sq_add_cubeOscGa
     (hTQ : T.openCarrier ⊆ openCubeSet Q) :
     (incrementUnitCube₂ Q n L omega).w1Infinity ^ 2 ≤
       2 * probeSimplexW1Const d ^ 2 *
-        (matrixOperatorNorm (simplexIncrementValue n L omega.1 T) ^ 2 +
-          cubeOscGauge Q (shellIncrement omega.1 n L) ^ 2) := by
+        (matrixOperatorNorm (simplexIncrementValue n L omega.val T) ^ 2 +
+          cubeOscGauge Q (shellIncrement omega.val n L) ^ 2) := by
   let w : ℝ := (incrementUnitCube₂ Q n L omega).w1Infinity
-  let H : ℝ := matrixOperatorNorm (simplexIncrementValue n L omega.1 T)
-  let G : ℝ := cubeOscGauge Q (shellIncrement omega.1 n L)
+  let H : ℝ := matrixOperatorNorm (simplexIncrementValue n L omega.val T)
+  let G : ℝ := cubeOscGauge Q (shellIncrement omega.val n L)
   let a : ℝ := (d : ℝ) ^ 2
   let r : ℝ := Real.sqrt (d : ℝ)
   let C : ℝ := probeSimplexW1Const d
@@ -391,8 +391,8 @@ theorem probe_w1Infinity_incrementUnitCube₂_sq_le_simplexMean_sq_add_cubeOscGa
     _ ≤ C ^ 2 * (2 * (H ^ 2 + G ^ 2)) :=
       mul_le_mul_of_nonneg_left hsumSq (sq_nonneg C)
     _ = 2 * probeSimplexW1Const d ^ 2 *
-          (matrixOperatorNorm (simplexIncrementValue n L omega.1 T) ^ 2 +
-            cubeOscGauge Q (shellIncrement omega.1 n L) ^ 2) := by
+          (matrixOperatorNorm (simplexIncrementValue n L omega.val T) ^ 2 +
+            cubeOscGauge Q (shellIncrement omega.val n L) ^ 2) := by
       dsimp only [C, H, G]
       ring
 
@@ -402,17 +402,17 @@ theorem probe_w1Infinity_incrementUnitCube₂_sq_le_simplexMean_sq_add_oscThresh
     (hTQ : T.openCarrier ⊆ openCubeSet Q) :
     (incrementUnitCube₂ Q Q.scale L omega).w1Infinity ^ 2 ≤
       2 * probeSimplexW1Const d ^ 2 *
-        (matrixOperatorNorm (simplexIncrementValue Q.scale L omega.1 T) ^ 2 +
+        (matrixOperatorNorm (simplexIncrementValue Q.scale L omega.val T) ^ 2 +
           oscThreshold M Q.scale ^ 2) := by
   have hbase :=
     probe_w1Infinity_incrementUnitCube₂_sq_le_simplexMean_sq_add_cubeOscGauge_sq
       Q Q.scale L omega T hTQ
-  have hG0 : 0 ≤ cubeOscGauge Q (shellIncrement omega.1 Q.scale L) :=
+  have hG0 : 0 ≤ cubeOscGauge Q (shellIncrement omega.val Q.scale L) :=
     cubeOscGauge_nonneg Q _
-  have hG : cubeOscGauge Q (shellIncrement omega.1 Q.scale L) ≤
+  have hG : cubeOscGauge Q (shellIncrement omega.val Q.scale L) ≤
       oscThreshold M Q.scale := by
     exact incrementOscGauge_le_oscThreshold M Q homega hL
-  have hGsq : cubeOscGauge Q (shellIncrement omega.1 Q.scale L) ^ 2 ≤
+  have hGsq : cubeOscGauge Q (shellIncrement omega.val Q.scale L) ^ 2 ≤
       oscThreshold M Q.scale ^ 2 := pow_le_pow_left₀ hG0 hG 2
   have hcoef : 0 ≤ 2 * probeSimplexW1Const d ^ 2 := by positivity
   exact hbase.trans
@@ -483,7 +483,7 @@ def probeLayerSimplexMeanSq (m : ℤ) (hn : ℕ → ℕ) (n : ℕ)
   ∑ Q ∈ whitneyLayer (d := d) m hn n,
     ∑ T ∈ whitneySimplexCells (d := d) m hn n Q,
       cellWeight m T *
-        matrixOperatorNorm (simplexIncrementValue n1 n2 omega.1 T) ^ 2
+        matrixOperatorNorm (simplexIncrementValue n1 n2 omega.val T) ^ 2
 
 theorem probeLayerSimplexMeanSq_le_sqrt_mass_mul_sqrt_fourth
     (m : ℤ) (hn : ℕ → ℕ) (n : ℕ)
@@ -500,7 +500,7 @@ theorem probeLayerSimplexMeanSq_le_sqrt_mass_mul_sqrt_fourth
   have hcs := probe_sum_weight_mul_sq_le_sqrt_mul_sqrt
     (layerCells (d := d) m hn n)
     (cellWeight m)
-    (fun T => matrixOperatorNorm (simplexIncrementValue n1 n2 omega.1 T))
+    (fun T => matrixOperatorNorm (simplexIncrementValue n1 n2 omega.val T))
     (fun T _ => cellWeight_nonneg m T)
   have hmass :
       (∑ T ∈ layerCells (d := d) m hn n, cellWeight m T) =
@@ -557,7 +557,7 @@ theorem probe_sum_collarLayer_meanSq_le_sqrt_mass_mul_sqrt_fourth
     (∑ Q ∈ collarLayer M m hn n omega,
       ∑ T ∈ whitneySimplexCells (d := d) m hn n Q,
         cellWeight m T *
-          matrixOperatorNorm (simplexIncrementValue n1 n2 omega.1 T) ^ 2) ≤
+          matrixOperatorNorm (simplexIncrementValue n1 n2 omega.val T) ^ 2) ≤
       Real.sqrt (∑ Q ∈ collarLayer M m hn n omega,
         cubeMassRatio (originCube d m) Q) *
       Real.sqrt (layerSimplexFourthMass m hn n n1 n2 omega) := by
@@ -565,18 +565,18 @@ theorem probe_sum_collarLayer_meanSq_le_sqrt_mass_mul_sqrt_fourth
   let S := collarLayer M m hn n omega
   let F : TriadicCube d → ℝ := fun Q =>
     ∑ T ∈ whitneySimplexCells (d := d) m hn n Q,
-      cellWeight m T * matrixOperatorNorm (simplexIncrementValue n1 n2 omega.1 T) ^ 4
+      cellWeight m T * matrixOperatorNorm (simplexIncrementValue n1 n2 omega.val T) ^ 4
   have hcell : ∀ Q ∈ S,
       (∑ T ∈ whitneySimplexCells (d := d) m hn n Q,
         cellWeight m T *
-          matrixOperatorNorm (simplexIncrementValue n1 n2 omega.1 T) ^ 2) ≤
+          matrixOperatorNorm (simplexIncrementValue n1 n2 omega.val T) ^ 2) ≤
         Real.sqrt (cubeMassRatio (originCube d m) Q) * Real.sqrt (F Q) := by
     intro Q hQ
     have hQ' : Q ∈ whitneyLayer (d := d) m hn n :=
       collarLayer_subset M m hn n omega hQ
     have hcs := probe_sum_weight_mul_sq_le_sqrt_mul_sqrt
       (whitneySimplexCells (d := d) m hn n Q) (cellWeight m)
-      (fun T => matrixOperatorNorm (simplexIncrementValue n1 n2 omega.1 T))
+      (fun T => matrixOperatorNorm (simplexIncrementValue n1 n2 omega.val T))
       (fun T _ => cellWeight_nonneg m T)
     rw [sum_cellWeight_whitneySimplexCells_eq hstep hQ'] at hcs
     simpa only [F] using hcs

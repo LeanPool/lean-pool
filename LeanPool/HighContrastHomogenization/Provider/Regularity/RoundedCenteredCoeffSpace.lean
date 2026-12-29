@@ -43,7 +43,7 @@ theorem normalizedCenteredCoeff_ae [NeZero d]
     (hS : (symmPart abar).PosDef) :
     (⇑(normalizedCenteredCoeff a abar hS).1 : CoeffField d) =ᵐ[volume]
       fun x ↦ specBound ((symmPart abar)⁻¹) •
-        ((a.1 x : Mat d) - skewPart abar) := by
+        ((a.val x : Mat d) - skewPart abar) := by
   have hscale := CoeffSpace.positiveScale_ae
     (specBound ((symmPart abar)⁻¹)) (normalizedRootScale_pos hS)
     (a.subSkew (skewPart abar) (matTranspose_skewPart abar))

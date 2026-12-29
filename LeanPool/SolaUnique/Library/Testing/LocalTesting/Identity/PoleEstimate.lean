@@ -356,7 +356,15 @@ private theorem KT3_measurable_zero_extension {X : Type*} [MeasurableSpace X]
     rw [e]
     exact measurable_const
 
-private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
+private theorem KT3_eq_top_of_top_le {u : EReal} {C m₀ : ℝ} (hm₀ : (m₀ : EReal) < u)
+    (h : ⊤ ≤ (C : EReal) * (u - m₀)) : u = ⊤ := by
+  by_contra hu
+  rw [← EReal.coe_toReal hu (ne_bot_of_gt hm₀), ← EReal.coe_sub, ← EReal.coe_mul] at h
+  exact absurd (h.trans_lt (EReal.coe_lt_top _)) (lt_irrefl _)
+
+section ComparisonEstimate
+
+variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     (p ν Λ : ℝ) [Fact (1 ≤ p)] (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (u : (Fin n → ℝ) → EReal) (G : (Fin n → ℝ) → (Fin n → ℝ)) (μ : Measure Q)
     (hp : 2 < p) (hpn : p < (n : ℝ)) (hν : 0 < ν) (hΛ : 0 < Λ)
@@ -426,6 +434,12 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
           ENNReal.ofReal (len (Gw x)) ^ p ∂(volume.restrict (B₄ : Set (Fin n → ℝ))) ≤
         ENNReal.ofReal lam * mε {y | ENNReal.ofReal (lam / Lw) <
           PLaplace.wolff p (by linarith) (mε.map Subtype.val) (y : Fin n → ℝ) r})
+
+include Q p ν Λ b u G μ hp hpn hν hΛ hb hm hu hμ hφ hφc hφQ hCφ hg hgB hgM hδ hδQ hm₀ hη₀ hη₀c
+  hη₀Q hη₀0 hη₁ hη₁c hη₁0 hη₁1 hDc hDQ hD₀D hDD' hKφD₀ hD'B hD'lower hη₀D' hη₁D' hη₁D₀' hθ hθU hθ0
+  hθ1 hθ1' hC₁ hC₂ hC₃ hWLx hWUx hBi mε hmεS hWe_le hWe_eq hw hw0 hwR hGw hLw hwbd hband
+
+private theorem KT3_comparison_estimate
     {ε : ℝ} (hε : 0 < ε)
     (hKμ : μ ({y : Q | (y : Fin n → ℝ) ∈ D' ∧ u y = ⊤} \ K) < ENNReal.ofReal ε) :
     |((∫ x in (Q : Set (Fin n → ℝ)), deriv g ((u x).toReal) * φ x * dot (b x (G x)) (G x)) +
@@ -455,9 +469,7 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
     intro x hx
     by_contra hF0
     obtain ⟨hxK, huM⟩ := hFne x hF0
-    refine hx ⟨hKφD₀ hxK, fun hθx => ?_⟩
-    have := hθU x hθx
-    exact absurd (lt_trans this huM) (lt_irrefl _)
+    exact hx ⟨hKφD₀ hxK, fun hθx => absurd ((hθU x hθx).trans huM) (lt_irrefl _)⟩
   -- the cutoff `ζ = η₁ (1 - θ)`
   set ζ : (Fin n → ℝ) → ℝ := fun x => η₁ x * (1 - θ x) with hζ_def
   have hζ : ContDiff ℝ ∞ ζ := hη₁.mul (contDiff_const.sub hθ)
@@ -592,9 +604,7 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
     PLaplace.measurable_wolff p _ (mε.map Subtype.val) r
   have hTopBound : mε (Subtype.val ⁻¹' ((fun x : Fin n → ℝ =>
       PLaplace.wolff p (by linarith) (mε.map Subtype.val) x r) ⁻¹' {⊤})) < ENNReal.ofReal ε := by
-    have hTop : MeasurableSet ((fun x : Fin n → ℝ =>
-      PLaplace.wolff p (by linarith) (mε.map Subtype.val) x r) ⁻¹' {⊤}) :=
-      hWm (measurableSet_singleton ⊤)
+    have hTop := hWm (measurableSet_singleton ⊤)
     refine lt_of_le_of_lt ?_ hKμ
     rw [← Measure.map_apply measurable_subtypeVal hTop, hmεS _ hTop,
       Measure.restrict_apply (measurable_subtypeVal (hTop.inter B₄.isOpen.measurableSet))]
@@ -603,14 +613,9 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
     have hyD' : (y : Fin n → ℝ) ∈ (D' : Set (Fin n → ℝ)) := hyE.1
     have hWtop : PLaplace.wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r = ⊤ :=
       top_le_iff.1 (hyW ▸ hWe_le (y : Fin n → ℝ))
-    have hm₀y : (m₀ : EReal) < u y :=
-      hD'lower y hyD'
-    refine ⟨⟨hyD', ?_⟩, fun hyK => hyE.2 ⟨y, hyK, rfl⟩⟩
-    by_contra hu
     have h := hWLx y hyD'
-    rw [hWtop, EReal.coe_ennreal_top, ← EReal.coe_toReal hu (ne_bot_of_gt hm₀y),
-      ← EReal.coe_sub, ← EReal.coe_mul] at h
-    exact absurd (h.trans_lt (EReal.coe_lt_top _)) (lt_irrefl _)
+    rw [hWtop, EReal.coe_ennreal_top] at h
+    exact ⟨⟨hyD', KT3_eq_top_of_top_le (hD'lower y hyD') h⟩, fun hyK => hyE.2 ⟨y, hyK, rfl⟩⟩
   have hMev : ∀ᶠ lam in atTop, Mlam lam < ENNReal.ofReal ε :=
     KT3_ennreal_tail_bound mε (hWm.comp measurable_subtypeVal) hLw hTopBound
   -- the tail term tends to zero
@@ -646,12 +651,11 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
   refine hb'.trans (mul_le_mul_of_nonneg_left (add_le_add hT1 hl8.le)
     (mul_nonneg ((abs_nonneg _).trans (hgB 0)) ((abs_nonneg _).trans (hCφ 0))))
 
-/-- The estimate at a fixed `ε > 0`: with the fixed patch data (`δ`, a lower bound `m₀` of `u`
-near the support of `φ`, cutoffs `η₀`, `η₁`) and the structural constants of the Wolff lower
-bound, the Wolff upper bound and the comparison witness theorem,
-`|L - ∫ F dμ| ≤ B (C ε^{1/p} + ε)` for the left side `L` of the identity, the profile test
-`F = g(min(u, M + 1)) φ`, and `C` independent of `ε`. -/
-theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
+end ComparisonEstimate
+
+section EpsCore
+
+variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     (p ν Λ : ℝ) [Fact (1 ≤ p)] (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (u : (Fin n → ℝ) → EReal) (G : (Fin n → ℝ) → (Fin n → ℝ)) (μ : Measure Q)
     (hp : 2 < p) (hpn : p < (n : ℝ)) (hν : 0 < ν) (hΛ : 0 < Λ)
@@ -713,6 +717,16 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
                       ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤
                   ENNReal.ofReal lam * μ {y | ENNReal.ofReal (lam / L) <
                     PLaplace.wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r})
+
+include Q p ν Λ b u G μ hp hpn hν hΛ hb hm hu hμ hφ hφc hφQ hCφ hg hgB hgM hδ hδQ hm₀ hη₀ hη₀c
+  hη₀Q hη₀0 hη₀D hη₁ hη₁c hη₁D hη₁0 hη₁1 hη₁D0 hC₁ hWL hC₂ hWU hC₃ hKB
+
+/-- The estimate at a fixed `ε > 0`: with the fixed patch data (`δ`, a lower bound `m₀` of `u`
+near the support of `φ`, cutoffs `η₀`, `η₁`) and the structural constants of the Wolff lower
+bound, the Wolff upper bound and the comparison witness theorem,
+`|L - ∫ F dμ| ≤ B (C ε^{1/p} + ε)` for the left side `L` of the identity, the profile test
+`F = g(min(u, M + 1)) φ`, and `C` independent of `ε`. -/
+theorem KT3_eps_core
     {ε : ℝ} (hε : 0 < ε) :
     |((∫ x in (Q : Set (Fin n → ℝ)), deriv g ((u x).toReal) * φ x * dot (b x (G x)) (G x)) +
         ∫ x in (Q : Set (Fin n → ℝ)), g ((u x).toReal) *
@@ -913,6 +927,8 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       (thickening_subset_cthickening _ _ hy))) hη₀D hη₁D hη₁D0 hθ
     (fun _ hx => (hθU hx).2.2) hθ0 hθ1 hθ1' hC₁ hC₂ hC₃ hWLx hWUx hBi mε hmεS
     hWe_le hWe_eq hw hw0 hwR hGw hLw hwbd hband hε hKμ
+
+end EpsCore
 
 /-- The diagonal identity for a profile vanishing at the top:for a bounded Lipschitz `g` with
 `g = 0` on `[M, ∞)`, `∫ g'(u) φ b(x, G) · G + ∫ g(u) b(x, G) · Dφ = ∫ g(min(u, M + 1)) φ dμ`

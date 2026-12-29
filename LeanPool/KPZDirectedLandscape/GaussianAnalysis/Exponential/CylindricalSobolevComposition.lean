@@ -179,7 +179,7 @@ theorem bounded_gradient_smoothing {E : Type*} [NormedAddCommGroup E] [NormedSpa
   · intro n x
     have ht := (φ n).dist_normed_convolution_le (μ := μ) hg.continuous.aestronglyMeasurable
       (fun y hy => (hLip.dist_le_mul y x).trans
-        (mul_le_mul_of_nonneg_left (Metric.mem_ball.mp hy).le B.2))
+        (mul_le_mul_of_nonneg_left (Metric.mem_ball.mp hy).le B.val_nonneg))
     exact ht
   · intro x
     have ht : Tendsto (fun n => (φ n).rOut) atTop (𝓝 0) := by
@@ -232,7 +232,8 @@ theorem chain_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace 
       (fun n => (hn n).1.aestronglyMeasurable.sub htarget.aestronglyMeasurable) (memLp_const _)
     · intro n
       exact Eventually.of_forall fun s => (hval n (F s)).trans
-        ((mul_le_of_le_one_right B.2 (hr n)).trans_eq (Real.norm_of_nonneg B.2).symm)
+        ((mul_le_of_le_one_right B.val_nonneg (hr n)).trans_eq
+            (Real.norm_of_nonneg B.val_nonneg).symm)
     · apply Eventually.of_forall
       intro s
       apply tendsto_zero_iff_norm_tendsto_zero.mpr

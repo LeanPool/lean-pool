@@ -143,7 +143,7 @@ theorem DL1_measure_of_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
           ∫ᵛ x, φ x ∂<•s) ∧
       s.totalVariation.real Set.univ ≤ C := by
   choose φf hφf hφfx using fun f : smoothTestSubmodule Problem.dirichlet Ω hΩ =>
-    DL1_span_tests hΩ f f.2
+    DL1_span_tests hΩ f f.property
   have hval : ∀ (f : smoothTestSubmodule Problem.dirichlet Ω hΩ) (x : Fin n → ℝ)
       (hx : x ∈ (Ω : Set (Fin n → ℝ))),
       φf f x = (f : C₀(↥(Problem.dirichlet.carrier Ω), ℝ)) ⟨x, hx⟩ := fun f x hx =>
@@ -323,7 +323,7 @@ theorem DL1_grad_zero_level {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Open
     ((EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp'
       (Lp.memLp v.grad)).mono_exponent hp1
   have hw : HasWeakGradient Ω (fun x => v.value x - c) (fun x => WithLp.ofLp (v.grad x)) := by
-    have h1 : HasWeakGradient Ω (⇑v.value) (fun x i => v.grad x i) := v.2
+    have h1 : HasWeakGradient Ω (⇑v.value) (fun x i => v.grad x i) := v.property
     have h2 := hasWeakGradient_of_contDiff (Ω := Ω) (contDiff_const (c := -c))
     refine hasWeakGradient_congr_of_aeEq (DL1_hasWeakGradient_add h1 h2)
       (Eventually.of_forall fun x => ?_) (Eventually.of_forall fun x => ?_)
@@ -444,7 +444,7 @@ theorem DL1_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     nlinarith [K.coe_nonneg]
   have hsob : MemSobolev Ω p hp1 v.value (fun x => WithLp.ofLp (v.grad x)) :=
     ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp'
-      (Lp.memLp v.grad), v.2⟩
+      (Lp.memLp v.grad), v.property⟩
   have hhv : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
       |h (v.value x)| ≤ |h 0| + K * m := by
     filter_upwards [hvv] with x hx
@@ -474,7 +474,7 @@ theorem DL1_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       ((hcv.and hhv).mono fun x hx => by
         rw [hx.1, Real.norm_eq_abs]; exact hx.2)
   obtain ⟨z, hz⟩ := mul_memW10_of_bounded ⟨b, hb0⟩ c hbtop hctop
-  refine ⟨z, z.2, ?_, ?_, ?_⟩
+  refine ⟨z, z.property, ?_, ?_, ?_⟩
   · refine memLp_top_of_bound (Lp.aestronglyMeasurable _) (C * (|h 0| + K * m))
       ((hz.1.and (hbv.and (hcv.and hhv))).mono fun x hx => ?_)
     rw [hx.1, Real.norm_eq_abs, abs_mul, hx.2.1, hx.2.2.1]
@@ -511,7 +511,7 @@ theorem DL1_test_one {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     nlinarith [K.coe_nonneg]
   have hsob : MemSobolev Ω p hp1 v.value (fun x => WithLp.ofLp (v.grad x)) :=
     ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp'
-      (Lp.memLp v.grad), v.2⟩
+      (Lp.memLp v.grad), v.property⟩
   have hhv : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
       |h (v.value x)| ≤ |h 0| + K * m := by
     filter_upwards [hvv] with x hx
@@ -581,7 +581,7 @@ theorem DL1_action {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n 
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨x.2, hx⟩
+        exact ⟨x.property, hx⟩
       · rintro ⟨hy, hne⟩
         exact ⟨⟨y, hy⟩, hne, rfl⟩
     have hq : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |

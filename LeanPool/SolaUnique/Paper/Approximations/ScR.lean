@@ -160,7 +160,7 @@ theorem eq_sc_R.bounded {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     rw [B.lpPairing_eq_integral, remainderAction]
     exact integral_congr_ae (hpair φ)
   · refine R.opNorm_le_bound (mul_nonneg hC (Real.rpow_nonneg lpNorm_nonneg _)) fun φ => ?_
-    have hgrad : ‖φ.grad‖ ≤ ‖φ‖ := WithLp.norm_snd_le (x := φ.1)
+    have hgrad : ‖φ.grad‖ ≤ ‖φ‖ := WithLp.norm_snd_le (x := φ.val)
     have hB : ‖B‖ ≤ 1 := norm_innerSL_le ℝ
     calc
       ‖R φ‖ = ‖L1.integral (B.holder 1 f φ.grad)‖ := by

@@ -53,6 +53,18 @@ noncomputable def gHncodecmpsetconnexndvStage1 (A : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (h)

@@ -292,11 +292,9 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
     split_three ω a G0 sl x i0 i1 hi01
   subst hw
   have hnP : ((dP.1 : ℝ) + (dP.2 : ℝ)) ≤ r0 := by
-    have : dP.1 + dP.2 ≤ r0 := by omega
-    exact_mod_cast this
+    exact_mod_cast (show dP.1 + dP.2 ≤ r0 by omega)
   have hnT : ((dT.1 : ℝ) + (dT.2 : ℝ)) ≤ r0 := by
-    have : dT.1 + dT.2 ≤ r0 := by omega
-    exact_mod_cast this
+    exact_mod_cast (show dT.1 + dT.2 ≤ r0 by omega)
   have hMd : Path.supportDefect a G0 sl ω xM < -(ε * 2 ^ k) + ε * 2 ^ k / 64 := by
     have h1 := mul_le_mul_of_nonneg_right hnP hBd0
     have h2 := mul_le_mul_of_nonneg_right hnT hBd0

@@ -149,6 +149,18 @@ private theorem radial_push_avoids_outer_set
     nlinarith [hun z, norm_nonneg z]
   linarith
 
+private theorem exists_disc_push_off_hdir (u : ℂ → ℝ) (hun : ∀ (z : ℂ), 1 ≤ u z) (m : ℂ → ℂ)
+    (hmz : ∀ (z : ℂ), z ≠ 0 → m z = ↑(‖z‖ * u z) * dirOf z) (z : ℂ) (hz : z ≠ 0) :
+    dirOf (m z) = dirOf z := by
+  classical
+  have h1 : 0 < ‖z‖ * u z := by
+    have := hun z
+    have := norm_pos_iff.mpr hz
+    positivity
+  have h5 : dirOf z ≠ 0 := fun h => by simpa [h] using norm_dirOf hz
+  rw [hmz z hz, dirOf_mul_pos h1 h5]
+  exact dirOf_of_norm_one (norm_dirOf hz)
+
 /-- **Pushing a disc off a closed set.** A closed disc `B` inside `E` lies in a slightly larger
 closed disc, which adds no point of `Z`, and whose boundary
 meets `B` only in points of `Z`. -/
@@ -210,14 +222,8 @@ theorem exists_disc_push_off {B E Z : Set T} (hB : IsClosedDisc B) (hE : IsClose
       abs_of_nonneg]
     have := hun z
     positivity
-  have hdir : ∀ z, z ≠ 0 → dirOf (m z) = dirOf z := fun z hz => by
-    have h1 : 0 < ‖z‖ * u z := by
-      have := hun z
-      have := norm_pos_iff.mpr hz
-      positivity
-    have h5 : dirOf z ≠ 0 := fun h => by simpa [h] using norm_dirOf hz
-    rw [hmz z hz, dirOf_mul_pos h1 h5]
-    exact dirOf_of_norm_one (norm_dirOf hz)
+  have hdir : ∀ z, z ≠ 0 → dirOf (m z) = dirOf z := fun z hz =>
+    exists_disc_push_off_hdir u hun m hmz z hz
   have hminj : Injective m := fun a b he => by
     exact radial_push_injective Z₁ m u hu hun hm0 hmne hnorm hdir a b he
   have hmr : ∀ z ∈ closedBall (0 : ℂ) 1, ‖m z‖ ≤ 3 / 2 := fun z hz => by

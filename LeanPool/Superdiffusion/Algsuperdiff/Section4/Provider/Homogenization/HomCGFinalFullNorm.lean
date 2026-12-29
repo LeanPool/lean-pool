@@ -153,24 +153,24 @@ private theorem inv_toReal_le_one (q : FiniteLpExponent) : (q.exponent.toReal)�
 theorem cubeEuclideanWspFullENorm_le_of_holder {Q : TriadicCube d}
     {s' : FractionalOrder} {q : FiniteLpExponent} {phi : Vec d → Vec d}
     {alpha Ksup KHol : ℝ} (hKHol : 0 ≤ KHol)
-    (hlo : 0 < (alpha - s'.1) * q.exponent.toReal)
-    (hhi : (alpha - s'.1) * q.exponent.toReal < (d : ℝ))
+    (hlo : 0 < (alpha - s'.val) * q.exponent.toReal)
+    (hhi : (alpha - s'.val) * q.exponent.toReal < (d : ℝ))
     (hsup : ∀ x, ‖phi x‖ ≤ Ksup)
     (hg : HolderSeminormBoundOn (openCubeSet Q) alpha KHol phi) :
     cubeEuclideanWspFullENorm Q s' q phi ≤
-      ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.1) * ((d : ℝ) * Ksup)) +
+      ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.val) * ((d : ℝ) * Ksup)) +
         ENNReal.ofReal ((d : ℝ) * KHol *
           Regularity.radialKernelConst d
-              (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) ^
+              (cgGagliardoBeta d alpha s'.val q.exponent.toReal) ^
             (q.exponent.toReal)⁻¹ *
-          cubeScaleFactor Q ^ (alpha - s'.1)) := by
+          cubeScaleFactor Q ^ (alpha - s'.val)) := by
   have htpos : 0 < q.exponent.toReal := finiteLpExponent_toReal_pos q
   have htinv : (0 : ℝ) ≤ (q.exponent.toReal)⁻¹ := le_of_lt (inv_pos.mpr htpos)
   have htinv1 : (q.exponent.toReal)⁻¹ ≤ 1 := inv_toReal_le_one q
   have hR : (0 : ℝ) < cubeScaleFactor Q := cubeScaleFactor_pos Q
   have halpha : 0 < alpha := by
-    have hdiff : 0 < alpha - s'.1 := pos_of_mul_pos_left hlo htpos.le
-    linarith only [hdiff, s'.2.1]
+    have hdiff : 0 < alpha - s'.val := pos_of_mul_pos_left hlo htpos.le
+    linarith only [hdiff, s'.property.1]
   have hA := normalizedEuclideanLpENorm_le_of_bound (Q := Q) (r := q.exponent) hsup
     (aestronglyMeasurable_euclideanNorm_of_holder hKHol halpha hg)
   have hS := cubeEuclideanWspESeminorm_le_of_holder (Q := Q) (s' := s') (q := q)
@@ -178,8 +178,8 @@ theorem cubeEuclideanWspFullENorm_le_of_holder {Q : TriadicCube d}
   set a : ℝ≥0∞ := ENNReal.ofReal ((d : ℝ) * Ksup) with ha
   set b : ℝ≥0∞ := ENNReal.ofReal ((d : ℝ) * KHol *
     Regularity.radialKernelConst d
-        (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) ^ (q.exponent.toReal)⁻¹ *
-    cubeScaleFactor Q ^ (alpha - s'.1)) with hb
+        (cgGagliardoBeta d alpha s'.val q.exponent.toReal) ^ (q.exponent.toReal)⁻¹ *
+    cubeScaleFactor Q ^ (alpha - s'.val)) with hb
   set W : ℝ≥0∞ := cubeEuclideanWspScalePowerWeight Q s' q with hW
   have hmono : W * ((cubeBoundedMeasurableDomain Q).normalizedEuclideanLpENorm
         q.exponent phi) ^ q.exponent.toReal +
@@ -194,9 +194,9 @@ theorem cubeEuclideanWspFullENorm_le_of_holder {Q : TriadicCube d}
     rw [ENNReal.mul_rpow_of_nonneg _ _ htinv, ← ENNReal.rpow_mul,
       mul_inv_cancel₀ (ne_of_gt htpos), ENNReal.rpow_one]
   have hWroot : W ^ (q.exponent.toReal)⁻¹ =
-      ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.1)) := by
+      ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.val)) := by
     rw [hW, cubeEuclideanWspScalePowerWeight, ← ENNReal.rpow_mul]
-    have hexp : -s'.1 * q.exponent.toReal * (q.exponent.toReal)⁻¹ = -s'.1 := by
+    have hexp : -s'.val * q.exponent.toReal * (q.exponent.toReal)⁻¹ = -s'.val := by
       rw [mul_assoc, mul_inv_cancel₀ (ne_of_gt htpos), mul_one]
     rw [hexp, ENNReal.ofReal_rpow_of_pos hR]
   calc cubeEuclideanWspFullENorm Q s' q phi
@@ -209,9 +209,9 @@ theorem cubeEuclideanWspFullENorm_le_of_holder {Q : TriadicCube d}
     _ ≤ (W * a ^ q.exponent.toReal) ^ (q.exponent.toReal)⁻¹ +
           (b ^ q.exponent.toReal) ^ (q.exponent.toReal)⁻¹ :=
         ENNReal.rpow_add_le_add_rpow _ _ htinv htinv1
-    _ = ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.1)) * a + b := by
+    _ = ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.val)) * a + b := by
         rw [hWapow, hbpow, hWroot]
-    _ = ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.1) * ((d : ℝ) * Ksup)) + b := by
+    _ = ENNReal.ofReal (cubeScaleFactor Q ^ (-s'.val) * ((d : ℝ) * Ksup)) + b := by
         rw [ha, ← ENNReal.ofReal_mul (Real.rpow_nonneg hR.le _)]
 
 /-! ## 4. The test constant, and the gauge comparison -/
@@ -251,38 +251,38 @@ comparison: the `W^{s′,q}` unit-ball gauge of a `C^{0,α}` field is at most
 theorem cubeEuclideanWspFullENorm_le_gauge {Q : TriadicCube d}
     {s' : FractionalOrder} {q : FiniteLpExponent} {phi : Vec d → Vec d}
     {alpha Ksup KHol : ℝ} (hKsup : 0 ≤ Ksup) (hKHol : 0 ≤ KHol)
-    (hlo : 0 < (alpha - s'.1) * q.exponent.toReal)
-    (hhi : (alpha - s'.1) * q.exponent.toReal < (d : ℝ))
+    (hlo : 0 < (alpha - s'.val) * q.exponent.toReal)
+    (hhi : (alpha - s'.val) * q.exponent.toReal < (d : ℝ))
     (hsup : ∀ x, ‖phi x‖ ≤ Ksup)
     (hg : HolderSeminormBoundOn (openCubeSet Q) alpha KHol phi) :
     cubeEuclideanWspFullENorm Q s' q phi ≤
-      ENNReal.ofReal (cgTestConst d Q alpha s'.1 q.exponent.toReal *
+      ENNReal.ofReal (cgTestConst d Q alpha s'.val q.exponent.toReal *
         wsInftyGauge Q alpha Ksup KHol) := by
   have hR : (0 : ℝ) < cubeScaleFactor Q := cubeScaleFactor_pos Q
-  have hblt : cgGagliardoBeta d alpha s'.1 q.exponent.toReal < (d : ℝ) :=
+  have hblt : cgGagliardoBeta d alpha s'.val q.exponent.toReal < (d : ℝ) :=
     cgGagliardoBeta_lt hlo
   set Cc : ℝ := Regularity.radialKernelConst d
-    (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) ^ (q.exponent.toReal)⁻¹ with hCcdef
+    (cgGagliardoBeta d alpha s'.val q.exponent.toReal) ^ (q.exponent.toReal)⁻¹ with hCcdef
   have hCc : (0 : ℝ) ≤ Cc :=
     Real.rpow_nonneg (Regularity.radialKernelConst_pos hblt).le _
-  set P : ℝ := cubeScaleFactor Q ^ (alpha - s'.1) with hPdef
+  set P : ℝ := cubeScaleFactor Q ^ (alpha - s'.val) with hPdef
   have hP : (0 : ℝ) < P := Real.rpow_pos_of_pos hR _
   set U : ℝ := cubeScaleFactor Q ^ (-alpha) * Ksup with hUdef
   have hU : (0 : ℝ) ≤ U :=
     mul_nonneg (Real.rpow_nonneg hR.le _) hKsup
   have hd : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
-  have hsplit : cubeScaleFactor Q ^ (-s'.1) = P * cubeScaleFactor Q ^ (-alpha) := by
+  have hsplit : cubeScaleFactor Q ^ (-s'.val) = P * cubeScaleFactor Q ^ (-alpha) := by
     rw [hPdef, ← Real.rpow_add hR]
     congr 1
     ring
   have hgauge : wsInftyGauge Q alpha Ksup KHol = U + KHol := by
     rw [wsInftyGauge_def, hUdef, three_rpow_neg_scale_eq]
-  have hX : cubeScaleFactor Q ^ (-s'.1) * ((d : ℝ) * Ksup) = (d : ℝ) * P * U := by
+  have hX : cubeScaleFactor Q ^ (-s'.val) * ((d : ℝ) * Ksup) = (d : ℝ) * P * U := by
     rw [hsplit, hUdef]
     ring
-  have hkey : cubeScaleFactor Q ^ (-s'.1) * ((d : ℝ) * Ksup) +
+  have hkey : cubeScaleFactor Q ^ (-s'.val) * ((d : ℝ) * Ksup) +
       (d : ℝ) * KHol * Cc * P ≤
-      cgTestConst d Q alpha s'.1 q.exponent.toReal * wsInftyGauge Q alpha Ksup KHol := by
+      cgTestConst d Q alpha s'.val q.exponent.toReal * wsInftyGauge Q alpha Ksup KHol := by
     rw [hX, cgTestConst_def, hgauge, ← hCcdef, ← hPdef]
     have hid : (d : ℝ) * P * (1 + Cc) * (U + KHol) -
         ((d : ℝ) * P * U + (d : ℝ) * KHol * Cc * P) =
@@ -295,7 +295,7 @@ theorem cubeEuclideanWspFullENorm_le_gauge {Q : TriadicCube d}
   have hbase := cubeEuclideanWspFullENorm_le_of_holder (Q := Q) (s' := s') (q := q)
     (phi := phi) (alpha := alpha) (Ksup := Ksup) hKHol hlo hhi hsup hg
   refine hbase.trans ?_
-  have hXnn : (0 : ℝ) ≤ cubeScaleFactor Q ^ (-s'.1) * ((d : ℝ) * Ksup) :=
+  have hXnn : (0 : ℝ) ≤ cubeScaleFactor Q ^ (-s'.val) * ((d : ℝ) * Ksup) :=
     mul_nonneg (Real.rpow_nonneg hR.le _) (mul_nonneg hd hKsup)
   rw [← ENNReal.ofReal_add hXnn
     (mul_nonneg (mul_nonneg (mul_nonneg hd hKHol) hCc) hP.le)]

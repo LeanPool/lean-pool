@@ -369,6 +369,18 @@ noncomputable def gHncodetrncndndvStage1 (u : Var) (D E F : Class) {Result : Typ
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
   have fresh_r_ne_u : r ≠ u := by
     intro h
     exact
@@ -1806,6 +1818,21 @@ noncomputable def gHnqinctrnvaldndvStage1 (u : Var) (A D E F : Class) {Result : 
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_x_ne_u : x ≠ u := by
     intro h
     exact
@@ -4447,6 +4474,15 @@ noncomputable def gHnqinctrnrnssndvStage1 (A D E F : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact

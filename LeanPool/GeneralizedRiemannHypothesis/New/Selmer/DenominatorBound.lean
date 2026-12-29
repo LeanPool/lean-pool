@@ -42,7 +42,7 @@ lemma exists_cycChar_pow_sub_one_dvd {P} (D : Data P) ℓ [ThePrime ℓ] : ∃ h
   (exists_inertia_cycChar_eq (valuation_comap_intQpBar_lt_one
   (IsAlgClosed.lift (R := ℚ)).toRingHom) (ZMod.val_coe_unit_coprime b).symm).elim fun γ i ↦
   ⟨0, bot_le,
-  .inr rfl, 
+  .inr rfl,
   .ofCommutes γ.toRingEquiv fun x ↦ D.algebraMap_mem_cycloField x ⟨γ, cycCharMod_of_mem_inertiaGroup
   i.1 ((Nat.coprime_of_lt_prime out (D.nat_le_of_hasLogBound.trans_lt l) Fact.out).valuation_eq_one
   (valuation_comap_intQpBar_lt_one _))⟩, fun a h ↦ (IsUnit.of_map toZMod _ (by

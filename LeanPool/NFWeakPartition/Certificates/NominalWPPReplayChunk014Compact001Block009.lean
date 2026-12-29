@@ -41,6 +41,12 @@ noncomputable def gHwnisodmStage1 (A : Class) {Result : Type} (continuation : _ 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (h)
@@ -764,6 +770,12 @@ noncomputable def gFrrdStage1 (ph : Wff) (x y z : Var) (B S : Class) {Result : T
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_a_ne_x : a ≠ x := by
     intro h
     exact
@@ -1425,6 +1437,12 @@ noncomputable def gHwisowitnessclStage1 (A B C : Class) (h : Var) {Result : Type
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_v_not_A : v ∉ A.fv := by
     intro h
     exact
@@ -1989,6 +2007,15 @@ noncomputable def gWerestrStage1 (ph : Wff) (A B R : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_x_not_ph : x ∉ ph.fv := by
     intro h
     exact
@@ -2856,6 +2883,15 @@ noncomputable def gWerestrndvStage1 (ph : Wff) (B D S : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_x_not_ph : x ∉ ph.fv := by
     intro h
     exact
@@ -4373,6 +4409,15 @@ noncomputable def gStrictsegnoisoStage1 (x : Var) (D R H : Class) {Result : Type
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_z_not_D : z ∉ D.fv := by
     intro h
     exact
@@ -5523,14 +5568,9 @@ noncomputable def gStrictsegnoisoStage7 (x : Var) (D R H : Class) (z y w : Var)
 /-- Stage 8 of the certificate `gStrictsegnoiso`, deriving `p0650` through `p1029`. -/
 @[expose]
 noncomputable def gStrictsegnoisoStage8 (x : Var) (D R H : Class) (z y : Var) (dv_cache_0020 : _)
-    (dv_cache_0021 : _) (p0074 : _) (p0076 : _) (p0213 : Nominal.NPrf (.imp (synWa (synWa (synWa
-    (synWbr R (synCwe) D) (.classMem (.cv x) D)) (.classMem H (synCvv))) (synWiso H R (synCin R
-    (synCxp (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))) (synCin D (synCima
-    (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))) D (synCin D (synCima (synCcnv (synCdif R
-    (synCid))) (synCsn (.cv x)))))) (synWrex y (synCdif D (synCdm (synCin H R))) (synWral z (synCdif
-    D (synCdm (synCin H R))) (.imp (synWbr (.cv z) R (.cv y)) (.objEq z y)))))) (p0214 : _)
-    (p0233 : _) (p0243 : _) (p0246 : _) (p0262 : _) (p0301 : _) (p0304 : _) (p0433 : _) (p0585 : _)
-    (p0592 : _) (p0629 : _) (p0649 : _) {Result : Type} (continuation : _ → Result) :=
+    (dv_cache_0021 : _) (p0074 : _) (p0076 : _) (p0213 : _) (p0214 : _) (p0233 : _) (p0243 : _)
+    (p0246 : _) (p0262 : _) (p0301 : _) (p0304 : _) (p0433 : _) (p0585 : _) (p0592 : _) (p0629 : _)
+    (p0649 : _) {Result : Type} (continuation : _ → Result) :=
   show Result from by
   let syntaxFormula0000 : Wff :=
     (synWa (synWa (synWbr R (synCwe) D) (.classMem (.cv x) D)) (.classMem H (synCvv)))
@@ -5561,6 +5601,10 @@ noncomputable def gStrictsegnoisoStage8 (x : Var) (D R H : Class) (z y : Var) (d
   let syntaxFormula0040 : Wff :=
     (synWf1 H D (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
   let syntaxFormula0041 : Wff := (.neg syntaxFormula0003)
+  have p0213 :
+    Nominal.NPrf (.imp syntaxFormula0004 (synWrex y (synCdif D (synCdm (synCin H R))) (synWral z
+      (synCdif D (synCdm (synCin H R))) (.imp (synWbr (.cv z) R (.cv y)) (.objEq z y))))) :=
+    p0213
   have p0650 :=
     @gSyl syntaxFormula0017 (synWa (synWfn H D) (.classMem (synCfv H (.cv y)) D))
       (synWb (.classMem (synCfv H (.cv y)) (synCdm (synCin H R)))

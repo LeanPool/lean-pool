@@ -53,7 +53,7 @@ def cellQuarterEnergy {q : Mat d} (hq : q.PosDef) (k t : ℤ) (w : Fin d → ℤ
     (a : CoeffSpace d) (p r : Vec d) : ℝ :=
   (1 / 4 : ℝ) * Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
     blockVecDot (diagonalWeakState hq t a p r x)
-      (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+      (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
         (diagonalWeakState hq t a p r x)))
 
 /-- **The equal-volume parent-energy partition.**  The normalized average of the

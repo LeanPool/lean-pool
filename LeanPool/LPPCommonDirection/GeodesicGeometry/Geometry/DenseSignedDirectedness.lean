@@ -57,11 +57,11 @@ theorem signedCocyclePath_fst_mono_of_direction_lt
     (hSignOrder : ∀ (ξ : InteriorDirection) (z : Lattice),
       B ξ true z (z + (1, 0)) ≤ B ξ false z (z + (1, 0)) ∧
         B ξ false z (z + (0, 1)) ≤ B ξ true z (z + (0, 1)))
-    (hDirectionOrder : ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (hDirectionOrder : ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ z : Lattice,
         B ζ false z (z + (1, 0)) ≤ B ξ true z (z + (1, 0)) ∧
           B ξ true z (z + (0, 1)) ≤ B ζ false z (z + (0, 1)))
-    (ξ ζ : InteriorDirection) (hξζ : ξ.1.1 < ζ.1.1)
+    (ξ ζ : InteriorDirection) (hξζ : ξ.val.1 < ζ.val.1)
     (sign : Bool) (x : Lattice) (n : ℕ) :
     (signedCocyclePath (B ξ sign) sign x n).1 ≤
       (signedCocyclePath (B ζ sign) sign x n).1 := by
@@ -93,7 +93,7 @@ theorem isDirectedInto_signedCocyclePath_of_dense
     (hSignOrder : ∀ (ξ : InteriorDirection) (z : Lattice),
       B ξ true z (z + (1, 0)) ≤ B ξ false z (z + (1, 0)) ∧
         B ξ false z (z + (0, 1)) ≤ B ξ true z (z + (0, 1)))
-    (hDirectionOrder : ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (hDirectionOrder : ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ z : Lattice,
         B ζ false z (z + (1, 0)) ≤ B ξ true z (z + (1, 0)) ∧
           B ξ true z (z + (0, 1)) ≤ B ζ false z (z + (0, 1)))
@@ -101,7 +101,7 @@ theorem isDirectedInto_signedCocyclePath_of_dense
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (oneSidedSupportTilt μ g hShape ξ false)
         (oneSidedSupportTilt μ g hShape ξ true) ↔
-          (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+          (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (D : ℕ → InteriorDirection) (hDense : DenseRange D)
     (hSample : ∀ ξ ∈ range D ∪ exceptionalExtremeTiltDirections μ g hShape,
       ∀ (sign : Bool) (x : Lattice),
@@ -127,8 +127,8 @@ theorem isDirectedInto_signedCocyclePath_of_dense
   obtain ⟨iLeft, iRight, hLeftSide, hRightSide, hLeftLim, hRightLim⟩ :=
     exists_dense_directions_from_both_sides D hDense ξ
   have hSampleBounds (k : ℕ) :
-      ((left (D k)).1.1 : ℝ) ≤ liminf (a (D k)) atTop ∧
-        limsup (a (D k)) atTop ≤ ((right (D k)).1.1 : ℝ) := by
+      ((left (D k)).val.1 : ℝ) ≤ liminf (a (D k)) atTop ∧
+        limsup (a (D k)) atTop ≤ ((right (D k)).val.1 : ℝ) := by
     have hDirected := hSample (D k) (Or.inl (mem_range_self k)) sign x
     have hUnionDirected : IsDirectedInto (π (D k)) (Subtype.val '' U (D k)) := by
       intro η hη
@@ -167,9 +167,9 @@ theorem isDirectedInto_signedCocyclePath_of_dense
     g hShape.1 hShape.2.2.1 hShape.2.1 (fun ζ => tilt ζ false) (fun ζ => tilt ζ true)
     left right hExtreme hInterval ξ (fun k => D (iRight k)) hRightLim
     (fun k => (hRightSide k).le)
-  have hcoord : Continuous (fun ζ : InteriorDirection => (ζ.1.1 : ℝ)) := by fun_prop
-  have hBounds : ((left ξ).1.1 : ℝ) ≤ liminf (a ξ) atTop ∧
-      limsup (a ξ) atTop ≤ ((right ξ).1.1 : ℝ) :=
+  have hcoord : Continuous (fun ζ : InteriorDirection => (ζ.val.1 : ℝ)) := by fun_prop
+  have hBounds : ((left ξ).val.1 : ℝ) ≤ liminf (a ξ) atTop ∧
+      limsup (a ξ) atTop ≤ ((right ξ).val.1 : ℝ) :=
     ⟨le_of_tendsto' ((hcoord.tendsto _).comp hLeftEndpoint) hLeftBound,
       ge_of_tendsto' ((hcoord.tendsto _).comp hRightEndpoint) hRightBound⟩
   have hUnionDirected : IsDirectedInto (π ξ) (Subtype.val '' U ξ) :=

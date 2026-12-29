@@ -115,7 +115,7 @@ lemma eventually_omega_eq_self : f ∈ V.finitePart → ∀ᶠ k in nhds 1, V.ω
   simp only [Set.mem_range, forall_exists_index, forall_apply_eq_imp_iff, omega_finHeisOp]
   intro y
   filter_upwards [((isLocallyConstant_rho_finVec V.vacElem_mem_finitePart).comp_continuous (f :=
-    (·.1.1 *ᵥ ‹_›)) (by fun_prop)).eventually_eq 1, isOpen_Kf.mem_nhds (by simp)]
+    (·.val.val *ᵥ ‹_›)) (by fun_prop)).eventually_eq 1, isOpen_Kf.mem_nhds (by simp)]
   simp_all [finHeisOp, @ω_of_mem_Kf (S := ⊤)]
 
 attribute [irreducible] finitePart

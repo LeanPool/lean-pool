@@ -23,11 +23,11 @@ open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
 /-- Stage 1 of the certificate `gHninjraisedselfcutalldndv`, deriving `fresh_a_ne_x` through
-`fresh_v_ne_u`. -/
+`fresh_w_ne_r`. -/
 @[expose]
 noncomputable def gHninjraisedselfcutalldndvStage1 (x u : Var) (A : Class) (f s r : Var)
     {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var :=
     ({ x } : Finset Var) ∪ ({ u } : Finset Var) ∪ A.fv ∪ ({ f } : Finset Var) ∪
@@ -38,7 +38,6 @@ noncomputable def gHninjraisedselfcutalldndvStage1 (x u : Var) (A : Class) (f s 
   let b : Var := freshVar proofSupport 2
   let z : Var := freshVar proofSupport 3
   let w : Var := freshVar proofSupport 4
-  let v : Var := freshVar proofSupport 5
   have fresh_a : a ∉ proofSupport :=
     by
     change freshVar proofSupport 0 ∉ proofSupport
@@ -59,10 +58,21 @@ noncomputable def gHninjraisedselfcutalldndvStage1 (x u : Var) (A : Class) (f s 
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
-  have fresh_v : v ∉ proofSupport :=
-    by
-    change freshVar proofSupport 5 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 5
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_a_ne_x : a ≠ x := by
     intro h
     exact
@@ -186,31 +196,17 @@ noncomputable def gHninjraisedselfcutalldndvStage1 (x u : Var) (A : Class) (f s 
   have fresh_w_ne_r : w ≠ r := by
     intro h
     exact fresh_w (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
-  have fresh_v_ne_x : v ≠ x := by
-    intro h
-    exact
-      fresh_v
-        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
-              (Finset.mem_union_left _
-                (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))))
-  have fresh_v_ne_u : v ≠ u := by
-    intro h
-    exact
-      fresh_v
-        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
-              (Finset.mem_union_left _
-                (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))))
   exact continuation fresh_a_ne_x fresh_a_not_A fresh_a_ne_f fresh_a_ne_s fresh_y_ne_x fresh_y_not_A
       fresh_y_ne_f fresh_y_ne_s fresh_y_ne_r fresh_b_ne_x fresh_b_ne_f fresh_b_ne_s fresh_z_ne_x
       fresh_z_not_A fresh_z_ne_f fresh_z_ne_s fresh_z_ne_r fresh_w_ne_x fresh_w_not_A fresh_w_ne_f
-      fresh_w_ne_s fresh_w_ne_r fresh_v_ne_x fresh_v_ne_u
+      fresh_w_ne_s fresh_w_ne_r
 
-/-- Stage 2 of the certificate `gHninjraisedselfcutalldndv`, deriving `fresh_v_not_A` through
+/-- Stage 2 of the certificate `gHninjraisedselfcutalldndv`, deriving `fresh_v_ne_x` through
 `fresh_v_ne_k`. -/
 @[expose]
 noncomputable def gHninjraisedselfcutalldndvStage2 (x u : Var) (A : Class) (f s r : Var)
     {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var :=
     ({ x } : Finset Var) ∪ ({ u } : Finset Var) ∪ A.fv ∪ ({ f } : Finset Var) ∪
@@ -231,6 +227,26 @@ noncomputable def gHninjraisedselfcutalldndvStage2 (x u : Var) (A : Class) (f s 
     by
     change freshVar proofSupport 6 ∉ proofSupport
     exact freshVar_not_mem proofSupport 6
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
+  have fresh_v_ne_x : v ≠ x := by
+    intro h
+    exact
+      fresh_v
+        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+              (Finset.mem_union_left _
+                (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))))
+  have fresh_v_ne_u : v ≠ u := by
+    intro h
+    exact
+      fresh_v
+        (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+              (Finset.mem_union_left _
+                (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))))
   have fresh_v_not_A : v ∉ A.fv := by
     intro h
     exact
@@ -322,9 +338,10 @@ noncomputable def gHninjraisedselfcutalldndvStage2 (x u : Var) (A : Class) (f s 
     by
     change freshVar proofSupport 5 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 5) (j := 6) (by decide)
-  exact continuation fresh_v_not_A fresh_v_ne_f fresh_v_ne_s fresh_v_ne_r fresh_k_ne_u fresh_k_not_A
-      fresh_k_ne_f fresh_k_ne_s fresh_k_ne_r fresh_a_ne_y fresh_a_ne_b fresh_a_ne_z fresh_a_ne_w
-      fresh_y_ne_b fresh_y_ne_z fresh_y_ne_w fresh_b_ne_z fresh_b_ne_w fresh_z_ne_w fresh_v_ne_k
+  exact continuation fresh_v_ne_x fresh_v_ne_u fresh_v_not_A fresh_v_ne_f fresh_v_ne_s fresh_v_ne_r
+      fresh_k_ne_u fresh_k_not_A fresh_k_ne_f fresh_k_ne_s fresh_k_ne_r fresh_a_ne_y fresh_a_ne_b
+      fresh_a_ne_z fresh_a_ne_w fresh_y_ne_b fresh_y_ne_z fresh_y_ne_w fresh_b_ne_z fresh_b_ne_w
+      fresh_z_ne_w fresh_v_ne_k
 
 /-- Stage 3 of the certificate `gHninjraisedselfcutalldndv`, deriving `fresh_x_ne_a` through
 `dv_cache_0015`. -/
@@ -7127,12 +7144,11 @@ noncomputable def gHninjraisedselfcutalldndv (x : Var) (u : Var) (A : Class) (f 
   refine gHninjraisedselfcutalldndvStage1 x u A f s r fun fresh_a_ne_x fresh_a_not_A fresh_a_ne_f
       fresh_a_ne_s fresh_y_ne_x fresh_y_not_A fresh_y_ne_f fresh_y_ne_s fresh_y_ne_r fresh_b_ne_x
       fresh_b_ne_f fresh_b_ne_s fresh_z_ne_x fresh_z_not_A fresh_z_ne_f fresh_z_ne_s fresh_z_ne_r
-      fresh_w_ne_x fresh_w_not_A fresh_w_ne_f fresh_w_ne_s fresh_w_ne_r fresh_v_ne_x
-      fresh_v_ne_u ↦ ?_
-  refine gHninjraisedselfcutalldndvStage2 x u A f s r fun fresh_v_not_A fresh_v_ne_f fresh_v_ne_s
-      fresh_v_ne_r fresh_k_ne_u fresh_k_not_A fresh_k_ne_f fresh_k_ne_s fresh_k_ne_r fresh_a_ne_y
-      fresh_a_ne_b fresh_a_ne_z fresh_a_ne_w fresh_y_ne_b fresh_y_ne_z fresh_y_ne_w fresh_b_ne_z
-      fresh_b_ne_w fresh_z_ne_w fresh_v_ne_k ↦ ?_
+      fresh_w_ne_x fresh_w_not_A fresh_w_ne_f fresh_w_ne_s fresh_w_ne_r ↦ ?_
+  refine gHninjraisedselfcutalldndvStage2 x u A f s r fun fresh_v_ne_x fresh_v_ne_u fresh_v_not_A
+      fresh_v_ne_f fresh_v_ne_s fresh_v_ne_r fresh_k_ne_u fresh_k_not_A fresh_k_ne_f fresh_k_ne_s
+      fresh_k_ne_r fresh_a_ne_y fresh_a_ne_b fresh_a_ne_z fresh_a_ne_w fresh_y_ne_b fresh_y_ne_z
+      fresh_y_ne_w fresh_b_ne_z fresh_b_ne_w fresh_z_ne_w fresh_v_ne_k ↦ ?_
   refine gHninjraisedselfcutalldndvStage3 x u A f s r dv_A_r dv_f_x a y b z w v k fresh_a_ne_x
       fresh_a_ne_s fresh_y_ne_x fresh_y_not_A fresh_y_ne_f fresh_b_ne_x fresh_b_ne_f fresh_z_ne_x
       fresh_w_ne_x fresh_v_ne_x fresh_v_ne_u fresh_v_ne_r fresh_a_ne_y fresh_a_ne_b fresh_a_ne_w

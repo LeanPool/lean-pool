@@ -196,14 +196,15 @@ def ordValuation (τ₀ : ℍ) : Valuation (ring N) (WithZero (Multiplicative �
     · rw [ordFun_zero' N τ₀ hG, ordFun_zero' N τ₀ (by simp [hG]), mul_zero]
     have hFG : ((F * G : ring N) : ℍ → ℂ) ≠ 0 := by
       intro h
-      rcases eq_zero_or_eq_zero_of_mul_eq_zero N F.2 G.2 (by simpa using h) with h' | h'
+      rcases eq_zero_or_eq_zero_of_mul_eq_zero N F.property G.property (by simpa using h) with h' |
+          h'
       · exact hF h'
       · exact hG h'
     rw [ordFun_of_ne_zero N τ₀ hF, ordFun_of_ne_zero N τ₀ hG, ordFun_of_ne_zero N τ₀ hFG,
       ← WithZero.exp_add]
     congr 1
     rw [show ((F * G : ring N) : ℍ → ℂ) = (F : ℍ → ℂ) * (G : ℍ → ℂ) from rfl,
-      ordAt_mul N F.2 G.2 hF hG]
+      ordAt_mul N F.property G.property hF hG]
     push_cast
     ring
   map_add_le_max' F G := by
@@ -222,7 +223,7 @@ def ordValuation (τ₀ : ℍ) : Valuation (ring N) (WithZero (Multiplicative �
       rw [this, ordFun_zero' N τ₀ hG]
       exact le_max_left _ _
     rw [ordFun_of_ne_zero N τ₀ hF, ordFun_of_ne_zero N τ₀ hG, ordFun_of_ne_zero N τ₀ hFG]
-    have hmin := min_ordAt_le_ordAt_add N F.2 G.2 hF hG (by simpa using hFG) τ₀
+    have hmin := min_ordAt_le_ordAt_add N F.property G.property hF hG (by simpa using hFG) τ₀
     rw [show ((F + G : ring N) : ℍ → ℂ) = (F : ℍ → ℂ) + (G : ℍ → ℂ) from rfl]
     rcases le_total (ordAt τ₀ (F : ℍ → ℂ)) (ordAt τ₀ (G : ℍ → ℂ)) with h | h
     · rw [min_eq_left h] at hmin
@@ -289,13 +290,13 @@ theorem jSub_ne_zero (τ₀ : ℍ) : (jSub N τ₀ : ring N) ≠ 0 := by
 
 theorem ordAt_jSub_pos (τ₀ : ℍ) : 0 < ordAt τ₀ ((jSub N τ₀ : ring N) : ℍ → ℂ) := by
   have hne : ((jSub N τ₀ : ring N) : ℍ → ℂ) ≠ 0 := fun h => jSub_ne_zero N τ₀ (Subtype.ext h)
-  have hcast := ordAt_cast N (jSub N τ₀).2 hne τ₀
+  have hcast := ordAt_cast N (jSub N τ₀).property hne τ₀
   by_contra h0
   push Not at h0
   have h0' : ordAt τ₀ ((jSub N τ₀ : ring N) : ℍ → ℂ) = 0 := Nat.le_zero.mp h0
   rw [h0', Nat.cast_zero, eq_comm, analyticOrderAt_eq_zero] at hcast
   rcases hcast with h | h
-  · exact h (analyticAt_ext N (jSub N τ₀).2 τ₀)
+  · exact h (analyticAt_ext N (jSub N τ₀).property τ₀)
   · apply h
     rw [ext_apply_coe, coe_jSub]
     simp
@@ -376,7 +377,7 @@ theorem exists_pos_neg_log_eq_mul_ord (τ₀ : ℍ) :
   have hπ0 : (π : K) ≠ 0 := by
     intro h; exact hπ.ne_zero (Subtype.ext h)
   have hvπ0 : v (π : K) ≠ 0 := (Valuation.ne_zero_iff v).mpr hπ0
-  have hvπle : v (π : K) ≤ 1 := (hmem _).mp π.2
+  have hvπle : v (π : K) ≤ 1 := (hmem _).mp π.property
   have hvπlt : v (π : K) < 1 := by
     rcases hvπle.lt_or_eq with h | h
     · exact h
@@ -397,9 +398,9 @@ theorem exists_pos_neg_log_eq_mul_ord (τ₀ : ℍ) :
   have hu0 : ((u : W.toValuationSubring) : K) ≠ 0 := by
     simp [ne_eq, ZeroMemClass.coe_eq_zero]
   have hvu : v ((u : W.toValuationSubring) : K) = 1 := by
-    apply le_antisymm ((hmem _).mp (u : W.toValuationSubring).2)
+    apply le_antisymm ((hmem _).mp (u : W.toValuationSubring).property)
     have hinv : v (((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring) : K) ≤ 1 :=
-      (hmem _).mp ((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring).2
+      (hmem _).mp ((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring).property
     have hprod : ((u : W.toValuationSubring) : K) *
         (((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring) : K) = 1 := by
       rw [← Subring.coe_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one]; rfl

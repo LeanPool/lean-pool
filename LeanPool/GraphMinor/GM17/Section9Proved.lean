@@ -895,8 +895,7 @@ private theorem disc_inside_cell_has_its_nodes_on_boundary {S : Type}
 
 private theorem exists_truer_of_splitInternalCell
     {α : Type u} {β : Type v} {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ : ℕ}
-    (h𝒯 : IsTangle G θ 𝒯) (hθ : 3 < θ)
+    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ : ℕ} (h𝒯 : IsTangle G θ 𝒯) (hθ : 3 < θ)
     (π : Portrayal G) (hcentral : π.IsCentral 𝒯) (hdom : π.domγ = π.Γ.N)
     {c₀ : Set π.S} (hc₀ : c₀ ∈ π.Γ.C) (hint₀ : ¬ (c₀ ∩ bd π.S).Nonempty)
     (htc₀_ge2 : 2 ≤ (tilde c₀).ncard)
@@ -907,8 +906,7 @@ private theorem exists_truer_of_splitInternalCell
     (hA_disj_E : Disjoint A₁.edgeSet A₂.edgeSet)
     (hA₁_tc : ∀ n ∈ tilde c₀ \ {n₂}, π.nodeVertex n ∈ A₁.vertexSet)
     (hA₂_tc : ∀ n ∈ tilde c₀ \ {n₁}, π.nodeVertex n ∈ A₂.vertexSet)
-    (hA₁_not_n₂ : π.nodeVertex n₂ ∉ A₁.vertexSet)
-    (hA₂_not_n₁ : π.nodeVertex n₁ ∉ A₂.vertexSet)
+    (hA₁_not_n₂ : π.nodeVertex n₂ ∉ A₁.vertexSet) (hA₂_not_n₁ : π.nodeVertex n₁ ∉ A₂.vertexSet)
     (hA_inter_V : A₁.vertexSet ∩ A₂.vertexSet ⊆ π.nodeVertex '' (tilde c₀ \ {n₁, n₂})) :
     ∃ π' : Portrayal G, π'.IsCentral 𝒯 ∧ π'.Resembles π ∧ π'.IsTruer π ∧
       ((tilde c₀).ncard = 3 → π'.truth 0 < π.truth 0 ∧

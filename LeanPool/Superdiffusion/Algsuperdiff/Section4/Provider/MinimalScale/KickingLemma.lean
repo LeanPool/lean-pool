@@ -290,7 +290,7 @@ theorem inner_le_scoreG1b (M : ABKModel d) {i k : ℤ} (hik : i ≤ k)
     (omega : Cutoff.CutoffSample d) :
     ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (i : ℝ))) *
         ⨆ v : ↥(latticeCubeSet d i k),
-          ENNReal.ofReal (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.1 i)) ≤
+          ENNReal.ofReal (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.val i)) ≤
       ENNReal.ofReal (Proportion.scoreG1b M k i omega) := by
   rw [ENNReal.mul_iSup]
   refine iSup_le fun v => ?_

@@ -33,7 +33,7 @@ noncomputable section
 
 private theorem continuousKFunctionalCompetitorValue_le_rescaled
     {d : ℕ} {A : ℝ} (hA : 0 ≤ A) {t u : ContinuousKScale}
-    (htu : u.1 = A * t.1) (F H : UnitCubeEuclideanL2Field d)
+    (htu : u.val = A * t.val) (F H : UnitCubeEuclideanL2Field d)
     (V G : ContinuousKCompetitor d)
     (hresidual : continuousKResidualNorm F V ≤ continuousKResidualNorm H G)
     (hgradient : continuousKGradientNorm V ≤ A * continuousKGradientNorm G) :
@@ -51,13 +51,13 @@ private theorem continuousKFunctionalCompetitorValue_le_rescaled
   unfold continuousKFunctionalCompetitorValue
   apply Real.sqrt_le_sqrt
   calc
-    continuousKResidualNorm F V ^ 2 + t.1 ^ 2 * continuousKGradientNorm V ^ 2 ≤
+    continuousKResidualNorm F V ^ 2 + t.val ^ 2 * continuousKGradientNorm V ^ 2 ≤
         continuousKResidualNorm H G ^ 2 +
-          t.1 ^ 2 * (A * continuousKGradientNorm G) ^ 2 :=
+          t.val ^ 2 * (A * continuousKGradientNorm G) ^ 2 :=
       add_le_add hresidualSq
-        (mul_le_mul_of_nonneg_left hgradientSq (sq_nonneg t.1))
+        (mul_le_mul_of_nonneg_left hgradientSq (sq_nonneg t.val))
     _ = continuousKResidualNorm H G ^ 2 +
-        u.1 ^ 2 * continuousKGradientNorm G ^ 2 := by
+        u.val ^ 2 * continuousKGradientNorm G ^ 2 := by
       rw [htu]
       ring
 
@@ -72,7 +72,7 @@ theorem exists_unitCubeDirichletContinuousKFunctional_rescaled
         (w : H10Function (openCubeSet (originCube d 0)))
         (t u : ContinuousKScale),
         CubeDirichletDivergenceProblem (originCube d 0) w h →
-          u.1 = A * t.1 →
+          u.val = A * t.val →
             continuousKFunctional t (unitCubeGradientEuclideanL2Field w) ≤
               continuousKFunctional u h := by
   rcases exists_unitCubeDirichletContinuousKCompetitorBounds d with

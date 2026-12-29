@@ -113,7 +113,7 @@ theorem solution (K : Type*) [Field K] (h2 : (2 : K) ≠ 0) (N n : ℕ) (hn : Od
       = (z : CongruenceSubgroup.Gamma0 N → ↥(HeckeEis.BinaryForm K n)) g +
         ((HeckeEis.binaryFormRepSL K n).comp (CongruenceSubgroup.Gamma0 N).subtype) g ((z :
         CongruenceSubgroup.Gamma0 N → ↥(HeckeEis.BinaryForm K n)) h) :=
-    (HeckeEis.mem_coeffCocycles_iff _ _).mp z.2.1
+    (HeckeEis.mem_coeffCocycles_iff _ _).mp z.property.1
   have key : ∀ g : CongruenceSubgroup.Gamma0 N,
       (2 : K) • (z : CongruenceSubgroup.Gamma0 N → ↥(HeckeEis.BinaryForm K n)) g = (z :
         CongruenceSubgroup.Gamma0 N → ↥(HeckeEis.BinaryForm K n)) (HeckeEis.OddSol.m N)

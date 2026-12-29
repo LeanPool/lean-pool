@@ -232,6 +232,21 @@ private theorem transport_cuff_reachability_to_chart
   · rw [hρR hwE, hρR huE]
     exact h3
 
+private theorem exists_free_disc_hint (hc : IsCappedCuff C T j D) (E : Set T) {R : Type}
+    [TopologicalSpace R] (τ : T → R) (hτi : InjOn τ E) (Gi : Drawing S) (hGiK : Gi.U ⊆ j ⁻¹' E)
+    (Γ : Drawing R) (hΓU : Γ.U = τ ∘ j '' Gi.U) (hDE : D ⊆ E)
+    (hB₀b : discBd (τ '' D) = τ '' discBd D) : Disjoint Γ.U (discInt (τ '' D)) := by
+  classical
+  rw [disjoint_left]
+  intro x hx hi
+  rw [hΓU] at hx
+  obtain ⟨y, hy, rfl⟩ := hx
+  obtain ⟨⟨z, hz, he⟩, hnb⟩ := hi
+  have hzy : z = j y := hτi (hDE hz) (hGiK hy) he
+  refine not_mem_discInt_cap hc y ⟨hzy ▸ hz, fun hb => hnb ?_⟩
+  rw [hB₀b]
+  exact ⟨j y, hb, rfl⟩
+
 /-- **An `O`-arc off `G` around the cuff.** Let `K` be a set of vertices strictly inside `Δ`, with
 all vertices of `C`, closed under neighbours, and such that each vertex of `K` off `C` has a
 neighbour in `K` that is closer to `C`, as `ρ` measures.
@@ -338,16 +353,8 @@ theorem exists_free_disc [T2Space S] [CompactSpace S] [Nonempty S] (hc : IsCappe
     have hyC := hBb (hGiK hy) hb
     rw [hΓV]
     exact ⟨y, hinV y (hG ⟨hCsub hyC, hGiUU hy⟩) (hGiU hy), rfl⟩
-  have hint' : Disjoint Γ.U (discInt (τ '' D)) := by
-    rw [disjoint_left]
-    intro x hx hi
-    rw [hΓU] at hx
-    obtain ⟨y, hy, rfl⟩ := hx
-    obtain ⟨⟨z, hz, he⟩, hnb⟩ := hi
-    have hzy : z = j y := hτi (hDE hz) (hGiK hy) he
-    refine not_mem_discInt_cap hc y ⟨hzy ▸ hz, fun hb => hnb ?_⟩
-    rw [hB₀b]
-    exact ⟨j y, hb, rfl⟩
+  have hint' : Disjoint Γ.U (discInt (τ '' D)) :=
+    exists_free_disc_hint hc E τ hτi Gi hGiK Γ hΓU hDE hB₀b
   have hΛm : ∀ y ∈ Gi.U, κ y ∈ τ '' Δp := fun y hy => mem_image_of_mem τ (hsp (hGiU hy))
   have hEU : Γ.U ∩ closure (univ \ τ '' Δp) ⊆ Γ.V := by
     rintro _ ⟨hx, hb⟩

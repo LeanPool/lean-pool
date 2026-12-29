@@ -70,7 +70,7 @@ block is. -/
 theorem isSymmetricBlockMat_coarseBlock_sub {U : Set (Vec d)} (a : CoeffSpace d)
     {E : BlockMat d} (hE : IsSymmetricBlockMat E) :
     IsSymmetricBlockMat (blockSub (coarseBlock U a) E) :=
-  isSymmetricBlockMat_blockSub (isSymmetricBlockMat_coarseBlockMatrix U (⇑a.1)) hE
+  isSymmetricBlockMat_blockSub (isSymmetricBlockMat_coarseBlockMatrix U (⇑a.val)) hE
 
 /-- **An entry of a normalized block has `L^Q` norm at most the mixed norm of the
 block.**  This is the entrywise spectral comparison of

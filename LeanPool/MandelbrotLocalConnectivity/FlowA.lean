@@ -377,7 +377,7 @@ theorem exists_coord : ∃ R ≥ R₀, ∃ φ : ℂ → ℂ, DifferentiableOn �
     have hTc : ContractingWith (1 / 8) (hTm.restrict T B B) := by
       refine ⟨by rw [← NNReal.coe_lt_coe]; push_cast; norm_num, LipschitzWith.of_dist_le_mul fun x
           y => ?_⟩
-      have := hTl x x.2 y y.2
+      have := hTl x x.property y y.property
       rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]; push_cast; exact this
     obtain ⟨Z, hZ, hZT, -⟩ := hTc.exists_fixedPoint' isClosed_closedBall.isComplete hTm hw0
         (edist_ne_top _ _)

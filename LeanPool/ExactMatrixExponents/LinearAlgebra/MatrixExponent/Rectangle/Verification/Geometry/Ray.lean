@@ -37,7 +37,7 @@ variable {K J : Type*} [Field K] {W : J → Type*}
 
 /-- Transforms the indexed data by `⨆ j, (P j).map (rename (Sigma.mk j))`. -/
 def productIdeal (P : ∀ j, Ideal (MvPolynomial (W j) K)) : Ideal (MvPolynomial (Sigma W) K) :=
-  ⨆ j, (P j).map (rename (Sigma.mk j))
+  ⨆ j, (P j).map (rename (Sigma.mk j)).toRingHom
 
 namespace BlockProduct
 variable {Z R : Type*} [CommRing R] [Algebra K R]
@@ -139,7 +139,7 @@ private theorem ev_rename (x : Points P) (j : J) (f : MvPolynomial (W j) K) :
 omit [DecidableEq J] in
 private theorem ev_zero (x : Points P) {p : MvPolynomial (Sigma W) K} (hp : p ∈ productIdeal P) :
     ev P x p = 0 := by
-  have h : productIdeal P ≤ RingHom.ker (ev P x) := by
+  have h : productIdeal P ≤ RingHom.ker (ev P x).toRingHom := by
     refine iSup_le fun j => Ideal.map_le_iff_le_comap.mpr fun f hf => ?_
     exact (ev_rename P x j f).trans ((x j).property f hf)
   exact h hp
@@ -167,7 +167,7 @@ private theorem vanishes [Finite J] (p : MvPolynomial (Sigma W) K) (hp : ∀ x, 
   let φ (j : J) := f.comp (rename (Sigma.mk j))
   have hφ (j : J) (p : MvPolynomial (W j) K) (h : p ∈ P j) : φ j p = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr
-      ((le_iSup (fun j => (P j).map (rename (Sigma.mk j))) j) (Ideal.mem_map_of_mem _ h))
+      ((le_iSup (fun j => (P j).map (rename (Sigma.mk j)).toRingHom) j) (Ideal.mem_map_of_mem _ h))
   let X' (s : Finset J) (x : Points P) (j : J) (t : W j) : R :=
     if j ∈ s then φ j (X t) else algebraMap K R ((x j).val t)
   have H (s : Finset J) (x : Points P) : total (X' s x) p = 0 := by
@@ -288,11 +288,12 @@ theorem productIdeal_prime [Finite J] : (productIdeal P).IsPrime := by
     exact hz (ev_zero P z h)
 
 /-- The product equations impose no new relations within a single block. -/
-theorem productIdeal_comap (j : J) : (productIdeal P).comap (rename (Sigma.mk j)) = P j := by
+theorem productIdeal_comap (j : J) :
+    (productIdeal P).comap (rename (Sigma.mk j)).toRingHom = P j := by
   classical
   let _ := hP j
   refine le_antisymm ?_ (Ideal.map_le_iff_le_comap.mp (le_iSup (fun j
-    => (P j).map (rename (Sigma.mk j))) j))
+    => (P j).map (rename (Sigma.mk j)).toRingHom) j))
   intro p hp
   by_contra h
   obtain ⟨z, hz, hn⟩ := point (P j) p h

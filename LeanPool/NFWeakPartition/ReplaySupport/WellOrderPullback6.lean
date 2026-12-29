@@ -1017,8 +1017,8 @@ noncomputable def gPwpullwesetimpndvStage6Stage6 (x y f r a b c z e u v : Var)
 /-- Stage 7 of the certificate `gPwpullwesetimpndvStage6`, deriving `dv_cache_0221` through `p1314`.
 -/
 @[expose]
-noncomputable def gPwpullwesetimpndvStage6Stage7 (x y f r : Var) (p1293 : _) (p1294 : _) (p1299 : _)
-    (a b c z u v : Var) (fresh_b_ne_x : b ≠ x) (fresh_b_ne_f : b ≠ f) (fresh_b_ne_r : b ≠ r)
+noncomputable def gPwpullwesetimpndvStage6Stage7 (x y f r a b c z u v : Var) (p1293 : _) (p1294 : _)
+    (p1299 : _) (fresh_b_ne_x : b ≠ x) (fresh_b_ne_f : b ≠ f) (fresh_b_ne_r : b ≠ r)
     (fresh_c_ne_x : c ≠ x) (fresh_c_ne_f : c ≠ f) (fresh_c_ne_r : c ≠ r) (fresh_b_ne_a : b ≠ a)
     (fresh_c_ne_a : c ≠ a) (fresh_b_ne_z : b ≠ z) (fresh_b_ne_u : b ≠ u) (fresh_c_ne_z : c ≠ z)
     (fresh_c_ne_u : c ≠ u) (dv_cache_0006 : c ≠ b) (dv_cache_0024 : c ≠ a) (dv_cache_0025 : b ≠ a)
@@ -1196,8 +1196,8 @@ noncomputable def gPwpullwesetimpndvStage6Stage7 (x y f r : Var) (p1293 : _) (p1
 
 /-- Stage 8 of the certificate `gPwpullwesetimpndvStage6`, deriving `p1315` through `p1326`. -/
 @[expose]
-noncomputable def gPwpullwesetimpndvStage6Stage8 (x y f r : Var) (p0690 : _) (p0693 : _) (p0694 : _)
-    (p0696 : _) (a z u v : Var) (dv_cache_0198 : a ∉ ((Class.cv u)).fv) (dv_cache_0199 : _)
+noncomputable def gPwpullwesetimpndvStage6Stage8 (x y f r a z u v : Var) (p0690 : _) (p0693 : _)
+    (p0694 : _) (p0696 : _) (dv_cache_0198 : a ∉ ((Class.cv u)).fv) (dv_cache_0199 : _)
     (dv_cache_0200 : z ∉ ((synWa synWtru (synWa (synWss (.cv u) (.cv x)) (synWne (.cv u)
     (synC0))))).fv) (p1308 : _) (p1314 : _) {Result : Type} (continuation : _ → _ → Result) :=
   show Result from by
@@ -1374,7 +1374,7 @@ noncomputable def gPwpullwesetimpndvStage6Stage8 (x y f r : Var) (p0690 : _) (p0
 
 /-- Stage 9 of the certificate `gPwpullwesetimpndvStage6`, deriving `p1327` through `p1374`. -/
 @[expose]
-noncomputable def gPwpullwesetimpndvStage6Stage9 (x y f r : Var) (p0607 : _) (a b c d z e u v : Var)
+noncomputable def gPwpullwesetimpndvStage6Stage9 (x y f r a b c d z e u v : Var) (p0607 : _)
     (dv_cache_0004 : d ≠ c) (dv_cache_0005 : d ≠ b) (dv_cache_0028 : b ∉ ((Class.cv x)).fv)
     (dv_cache_0029 : c ∉ ((Class.cv x)).fv) (dv_cache_0032 : b ≠ c) (dv_cache_0054 : d ≠ e)
     (dv_cache_0087 : d ∉ ((synCpwpull (.cv f) (.cv r))).fv) (dv_cache_0088 : d ∉ ((Class.cv x)).fv)
@@ -1912,8 +1912,8 @@ noncomputable def gPwpullwesetimpndvStage6Stage11 (x y f r a b c z u v : Var) (d
 
 /-- Stage 12 of the certificate `gPwpullwesetimpndvStage6`, deriving `p1444` through `p1473`. -/
 @[expose]
-noncomputable def gPwpullwesetimpndvStage6Stage12 (x y f r : Var) (p0000 : _) (p0115 : _)
-    (p0117 : _) (p0440 : _) (p0687 : _) (p0777 : _) (a b c z u v : Var) (dv_cache_0006 : c ≠ b)
+noncomputable def gPwpullwesetimpndvStage6Stage12 (x y f r a b c z u v : Var) (p0000 : _)
+    (p0115 : _) (p0117 : _) (p0440 : _) (p0687 : _) (p0777 : _) (dv_cache_0006 : c ≠ b)
     (dv_cache_0024 : c ≠ a) (dv_cache_0025 : b ≠ a)
     (dv_cache_0026 : b ∉ ((synCpwpull (.cv f) (.cv r))).fv)
     (dv_cache_0027 : c ∉ ((synCpwpull (.cv f) (.cv r))).fv) (dv_cache_0028 : b ∉ ((Class.cv x)).fv)
@@ -2176,16 +2176,16 @@ noncomputable def gPwpullwesetimpndvStage6 (x : Var) (y : Var) (f : Var) (r : Va
       dv_cache_0208 dv_cache_0209 dv_cache_0210 dv_cache_0211 dv_cache_0212 dv_cache_0213
       dv_cache_0214 dv_cache_0215 dv_cache_0216 dv_cache_0217 dv_cache_0218 dv_cache_0219
       dv_cache_0220 ↦ ?_
-  refine gPwpullwesetimpndvStage6Stage7 x y f r p1293 p1294 p1299 a b c z u v fresh_b_ne_x
+  refine gPwpullwesetimpndvStage6Stage7 x y f r a b c z u v p1293 p1294 p1299 fresh_b_ne_x
       fresh_b_ne_f fresh_b_ne_r fresh_c_ne_x fresh_c_ne_f fresh_c_ne_r fresh_b_ne_a fresh_c_ne_a
       fresh_b_ne_z fresh_b_ne_u fresh_c_ne_z fresh_c_ne_u dv_cache_0006 dv_cache_0024 dv_cache_0025
       dv_cache_0028 dv_cache_0029 dv_cache_0032 dv_cache_0084 dv_cache_0085 dv_cache_0086
       dv_cache_0125 dv_cache_0129 dv_cache_0173 dv_cache_0183 dv_cache_0189 dv_cache_0190
       dv_cache_0191 dv_cache_0192 dv_cache_0193 dv_cache_0194 dv_cache_0195 dv_cache_0196
       dv_cache_0197 fun dv_cache_0221 dv_cache_0222 p1308 p1314 ↦ ?_
-  refine gPwpullwesetimpndvStage6Stage8 x y f r p0690 p0693 p0694 p0696 a z u v dv_cache_0198
+  refine gPwpullwesetimpndvStage6Stage8 x y f r a z u v p0690 p0693 p0694 p0696 dv_cache_0198
       dv_cache_0199 dv_cache_0200 p1308 p1314 fun p1324 p1326 ↦ ?_
-  refine gPwpullwesetimpndvStage6Stage9 x y f r p0607 a b c d z e u v dv_cache_0004 dv_cache_0005
+  refine gPwpullwesetimpndvStage6Stage9 x y f r a b c d z e u v p0607 dv_cache_0004 dv_cache_0005
       dv_cache_0028 dv_cache_0029 dv_cache_0032 dv_cache_0054 dv_cache_0087 dv_cache_0088
       dv_cache_0096 dv_cache_0097 dv_cache_0146 dv_cache_0147 dv_cache_0148 dv_cache_0195
       dv_cache_0196 dv_cache_0201 dv_cache_0202 dv_cache_0203 dv_cache_0204 dv_cache_0205
@@ -2196,7 +2196,7 @@ noncomputable def gPwpullwesetimpndvStage6 (x : Var) (y : Var) (f : Var) (r : Va
       dv_cache_0029 dv_cache_0032 dv_cache_0072 dv_cache_0112 dv_cache_0208 dv_cache_0209
       dv_cache_0210 dv_cache_0211 dv_cache_0212 p1355 p1356 p1360 p1361 p1375 p1391 p1411 p1416
       p1421 fun p1443 ↦ ?_
-  refine gPwpullwesetimpndvStage6Stage12 x y f r p0000 p0115 p0117 p0440 p0687 p0777 a b c z u v
+  refine gPwpullwesetimpndvStage6Stage12 x y f r a b c z u v p0000 p0115 p0117 p0440 p0687 p0777
       dv_cache_0006 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
       dv_cache_0029 dv_cache_0032 dv_cache_0076 dv_cache_0077 dv_cache_0084 dv_cache_0085
       dv_cache_0086 dv_cache_0213 dv_cache_0214 dv_cache_0215 dv_cache_0216 dv_cache_0217

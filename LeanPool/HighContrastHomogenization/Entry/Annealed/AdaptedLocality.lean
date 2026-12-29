@@ -88,13 +88,13 @@ private theorem coarseBlock_translateCoeff_eq_translateSet {d : ℕ}
   calc
     coarseBlock U (translateCoeff z a)
         = coarseBlockMatrix U
-            (translateCoeffField (Source.AKL.intTranslation z) (⇑a.1)) := by
+            (translateCoeffField (Source.AKL.intTranslation z) (⇑a.val)) := by
           simpa [translateCoeffField] using!
             (coarseBlock_eq_of_ae_eq (U := U) (translateCoeff z a)
-              (Source.AKL.translateField_ae z a.1))
-    _ = coarseBlockMatrix (translateSet (Source.AKL.intTranslation z) U) (⇑a.1) := by
+              (Source.AKL.translateField_ae z a.val))
+    _ = coarseBlockMatrix (translateSet (Source.AKL.intTranslation z) U) (⇑a.val) := by
           exact (coarseBlockMatrix_translateSet_eq_translateCoeffField
-            (Source.AKL.intTranslation z) U (⇑a.1)).symm
+            (Source.AKL.intTranslation z) U (⇑a.val)).symm
     _ = coarseBlock (translateSet (Source.AKL.intTranslation z) U) a := rfl
 
 theorem coarseBlock_adapted_translateCoeff
@@ -288,13 +288,13 @@ theorem measurableSet_aeeSlice_of_entryTest_response
 private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)]
     (hvol : 0 < (volume U).toReal) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) (P0 : BlockVec d) :
-    Mu U P0 a.1 = ⨅ n : ℕ, blockEnergyAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0
+    Mu U P0 a.val = ⨅ n : ℕ, blockEnergyAverage U a.val (canonicalMuGeneratorAffineField (U := U) P0
           (TopologicalSpace.denseSeq (canonicalMuBlockCorrectionGeneratorSubmodule U) n)) := by
-  let system : AEEMuOperatorSystemData U a.1 :=
+  let system : AEEMuOperatorSystemData U a.val :=
     { correctionSpace := (PotentialSolenoidalL2Data.ofSubmoduleClosures U).toMuCorrectionSpaceData
-      coeffOperatorData := AEEMuCoeffOperatorData.ofIsAEEllipticFieldOn a.2 hvol }
-  let H : MuHilbertRealization U a.1 := system.toMuHilbertRealization
-  have hMu : Mu U P0 a.1 = H.muCandidate P0 := by
+      coeffOperatorData := AEEMuCoeffOperatorData.ofIsAEEllipticFieldOn a.property hvol }
+  let H : MuHilbertRealization U a.val := system.toMuHilbertRealization
+  have hMu : Mu U P0 a.val = H.muCandidate P0 := by
     let gen : canonicalMuBlockCorrectionGeneratorSubmodule U →
         H.correctionSpace.correctionSpace.toSubmodule := by
       intro Y
@@ -311,7 +311,7 @@ private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (
       simpa [s] using H.muCandidate_eq_sInf_quadraticEnergy_denseRange P0 gen hgen_dense
     have hCandidateLe :
         ∀ X : BlockState d, IsBlockMuAdmissible U P0 X →
-          H.muCandidate P0 ≤ blockEnergyAverage U a.1 X := by
+          H.muCandidate P0 ≤ blockEnergyAverage U a.val X := by
       intro X hX
       have hXmem : MemBlockL2 U X.eval := hX.memBlockL2_eval
       have hcorr_mem :
@@ -332,21 +332,21 @@ private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (
       calc
         H.muCandidate P0 ≤
             quadraticEnergy H.energyBilin (toHilbertBlockL2OfBlockField (U := U) hXmem) := hmin
-        _ = blockEnergyAverage U a.1 X := by
+        _ = blockEnergyAverage U a.val X := by
           simpa [H, system, AEEMuOperatorSystemData.toMuHilbertRealization,
             MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
             system.toMuOperatorRealization.quadraticEnergy_eq_blockEnergyAverage_of_blockState
               (X := X) hXmem
-    have hBddBelow : BddBelow (muValueSet U P0 a.1) := by
+    have hBddBelow : BddBelow (muValueSet U P0 a.val) := by
       refine ⟨H.muCandidate P0, ?_⟩
       intro m hm
       rcases hm with ⟨X, hX, rfl⟩
       simpa [blockEnergyAverage] using hCandidateLe X hX
-    have hCandidate_le_Mu : H.muCandidate P0 ≤ Mu U P0 a.1 := by
+    have hCandidate_le_Mu : H.muCandidate P0 ≤ Mu U P0 a.val := by
       apply le_Mu_of_forall_isBlockMuAdmissible
       intro X hX
       simpa [blockEnergyAverage] using hCandidateLe X hX
-    have hs_subset_mu : s ⊆ muValueSet U P0 a.1 := by
+    have hs_subset_mu : s ⊆ muValueSet U P0 a.val := by
       intro m hm
       rcases hm with ⟨Y, rfl⟩
       rcases Y.property with ⟨f, g, hf, hg, hY, hpot, hsol⟩
@@ -405,7 +405,7 @@ private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (
                   MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator]
       have hEnergy :
           quadraticEnergy H.energyBilin (H.constantField P0 + (gen Y : HilbertBlockL2 U)) =
-            blockEnergyAverage U a.1 X := by
+            blockEnergyAverage U a.val X := by
         rw [← hsplit]
         simpa [H, system, AEEMuOperatorSystemData.toMuHilbertRealization,
           MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
@@ -416,15 +416,15 @@ private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (
     have hs_nonempty : s.Nonempty := by
       refine ⟨quadraticEnergy H.energyBilin (H.constantField P0 + (gen 0 : HilbertBlockL2 U)), ?_⟩
       exact ⟨0, rfl⟩
-    have hMu_le_sInf : Mu U P0 a.1 ≤ sInf s := by
+    have hMu_le_sInf : Mu U P0 a.val ≤ sInf s := by
       apply le_csInf hs_nonempty
       intro m hm
       exact csInf_le hBddBelow (hs_subset_mu hm)
-    have hMu_le_candidate : Mu U P0 a.1 ≤ H.muCandidate P0 := by
+    have hMu_le_candidate : Mu U P0 a.val ≤ H.muCandidate P0 := by
       calc
-        Mu U P0 a.1 ≤ sInf s := hMu_le_sInf
+        Mu U P0 a.val ≤ sInf s := hMu_le_sInf
         _ = H.muCandidate P0 := hCandidate_sInf.symm
-    have hEq : Mu U P0 a.1 = H.muCandidate P0 :=
+    have hEq : Mu U P0 a.val = H.muCandidate P0 :=
       le_antisymm hMu_le_candidate hCandidate_le_Mu
     exact hEq
   let ξ := TopologicalSpace.denseSeq (canonicalMuBlockCorrectionGeneratorSubmodule U)
@@ -451,7 +451,7 @@ private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (
   have hEnergy :
       ∀ n : ℕ,
         quadraticEnergy H.energyBilin (H.constantField P0 + (gen n : HilbertBlockL2 U)) =
-          blockEnergyAverage U a.1
+          blockEnergyAverage U a.val
             (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) := by
     intro n
     have hsplit :
@@ -467,7 +467,7 @@ private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (
               (toHilbertBlockL2OfBlockField (U := U)
                 (canonicalMuGeneratorAffineField_memBlockL2 (U := U) P0 (ξ n))) := by
             rw [hsplit]
-      _ = blockEnergyAverage U a.1
+      _ = blockEnergyAverage U a.val
             (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) := by
             simpa [H, system, AEEMuOperatorSystemData.toMuHilbertRealization,
               MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
@@ -475,11 +475,11 @@ private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (
                 (X := canonicalMuGeneratorAffineField (U := U) P0 (ξ n))
                 (canonicalMuGeneratorAffineField_memBlockL2 (U := U) P0 (ξ n))
   calc
-    Mu U P0 a.1 = H.muCandidate P0 := hMu
+    Mu U P0 a.val = H.muCandidate P0 := hMu
     _ = ⨅ n : ℕ,
           quadraticEnergy H.energyBilin (H.constantField P0 + (gen n : HilbertBlockL2 U)) := by
       rw [hCandidate, sInf_range]
-    _ = ⨅ n : ℕ, blockEnergyAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) :=
+    _ = ⨅ n : ℕ, blockEnergyAverage U a.val (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) :=
       iInf_congr hEnergy
 
 /-- Public general-cell countable-energy presentation used by the response measurable-selection
@@ -489,8 +489,8 @@ theorem mu_eq_iInf_energy_for_responseSelection
     {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)]
     (hvol : 0 < (volume U).toReal) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) (P0 : BlockVec d) :
-    Mu U P0 a.1 = ⨅ n : ℕ,
-      blockEnergyAverage U a.1
+    Mu U P0 a.val = ⨅ n : ℕ,
+      blockEnergyAverage U a.val
         (canonicalMuGeneratorAffineField (U := U) P0
           (TopologicalSpace.denseSeq (canonicalMuBlockCorrectionGeneratorSubmodule U) n)) :=
   Mu_eq_iInf_energy hvol k a P0
@@ -507,7 +507,7 @@ private theorem exists_measurable_regCoeffField (d : ℕ) :
           {s | ∃ (i j : Fin d) (φ : Vec d → ℝ), IsLocalTest U φ ∧
             ∃ t : Set ℝ, MeasurableSet t ∧ s = entryTestR i j φ ⁻¹' t}) A := by
   have hloc (a : CoeffSpace d) (i j : Fin d) :
-      LocallyIntegrable (fun x => a.1 x i j) volume := by
+      LocallyIntegrable (fun x => a.val x i j) volume := by
     rw [locallyIntegrable_iff]
     intro K hK
     obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.2 hK.isBounded
@@ -581,7 +581,7 @@ private theorem measurable_Mu_coeffSigma_open
   have hc : ∀ a : CoeffSpace d, ∃ k, a ∈ t k := by
     intro a
     obtain ⟨lam, Lam, hlam, -, hell⟩ :=
-      a.2.exists_ae_isEllipticMatrix_of_isBounded hUb
+      a.property.exists_ae_isEllipticMatrix_of_isBounded hUb
     have hEll : IsAEEllipticFieldOn lam Lam U (A a).toFun := by
       refine ⟨hU.measurableSet,
         fun i j => aestronglyMeasurable_restrictCoeffField_carrier U hU.measurableSet (A a) i j,
@@ -603,7 +603,7 @@ private theorem measurable_Mu_coeffSigma_open
   have hagree : ∀ (i j : ℕ) (a : CoeffSpace d) (hi : a ∈ t i) (hj : a ∈ t j),
       f i ⟨a, hi⟩ = f j ⟨a, hj⟩ := fun _ _ _ _ _ => rfl
   have hm := measurable_liftCover t ht f hf hagree hcover
-  have heq : (fun a : CoeffSpace d => Mu U P (⇑a.1)) =
+  have heq : (fun a : CoeffSpace d => Mu U P (⇑a.val)) =
       Set.liftCover t f hagree hcover := by
     funext a
     obtain ⟨k, hk⟩ := hc a
@@ -642,11 +642,11 @@ theorem measurable_coarseBlock_entry_adapted
   let : MeasurableSpace (CoeffSpace d) := coeffSigma d U
   have hMu := measurable_Mu_coeffSigma_open hU hUb hvol
   have heq : (fun a : CoeffSpace d => blockMatEntry (coarseBlock U a) α β) =
-      fun a : CoeffSpace d => if α = β then 2 * Mu U (blockBasis α) (⇑a.1)
-        else Mu U (blockBasis α + blockBasis β) (⇑a.1) -
-          Mu U (blockBasis α) (⇑a.1) - Mu U (blockBasis β) (⇑a.1) := by
+      fun a : CoeffSpace d => if α = β then 2 * Mu U (blockBasis α) (⇑a.val)
+        else Mu U (blockBasis α + blockBasis β) (⇑a.val) -
+          Mu U (blockBasis α) (⇑a.val) - Mu U (blockBasis β) (⇑a.val) := by
     funext a
-    exact blockMatEntry_coarseBlockMatrix U (⇑a.1) α β
+    exact blockMatEntry_coarseBlockMatrix U (⇑a.val) α β
   change Measurable (fun a : CoeffSpace d => blockMatEntry (coarseBlock U a) α β)
   rw [heq]
   split_ifs

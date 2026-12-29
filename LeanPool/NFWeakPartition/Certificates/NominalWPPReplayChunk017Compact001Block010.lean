@@ -42,6 +42,9 @@ noncomputable def gHncodepredstrictdescentndvStage1 (x y z v u : Var) (A : Class
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_t :
+    t ∉ proofSupport :=
+    fresh_t
   have fresh_t_ne_x : t ≠ x := by
     intro h
     exact
@@ -1574,6 +1577,12 @@ noncomputable def gHncodepredrepminimalndvStage1 (x y z v u : Var) (A X : Class)
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_t :
+    t ∉ proofSupport :=
+    fresh_t
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
   have fresh_t_ne_x : t ≠ x := by
     intro h
     exact
@@ -3336,6 +3345,12 @@ noncomputable def gHncodepredemptyminimalndvStage1 (y v : Var) (A X : Class) {Re
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_t :
+    t ∉ proofSupport :=
+    fresh_t
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
   have fresh_t_ne_y : t ≠ y := by
     intro h
     exact
@@ -4119,6 +4134,12 @@ noncomputable def gHncodeprednonemptyminimalndvStage1 (z v u : Var) (A X : Class
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_a_ne_z : a ≠ z := by
     intro h
     exact

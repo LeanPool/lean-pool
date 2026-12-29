@@ -93,7 +93,7 @@ theorem approach_walkEdgeSet_subset_regionEdges {L : ℕ} {i j : ℤ} {u v : Ver
     (hp : IsSegmentIn L i j R p) :
     walkEdgeSet p ⊆ regionEdges L i j R := by
   intro e he
-  obtain ⟨d, hd, hde⟩ := List.mem_map.mp (show e.1 ∈ p.darts.map Dart.edge from he)
+  obtain ⟨d, hd, hde⟩ := List.mem_map.mp (show e.val ∈ p.darts.map Dart.edge from he)
   have heq : (⟨d.edge, d.edge_mem⟩ : Edge 1) = e := Subtype.ext hde
   rw [← heq]
   exact ⟨(hp.1.1 d hd).1, (hp.1.1 d hd).2.1, (hp.1.1 d hd).2.2,

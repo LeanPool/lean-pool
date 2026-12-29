@@ -231,7 +231,7 @@ theorem ToddG_main {g : ℝ → ℝ} {N V K : ℝ} (hg : SmoothData g N V K) {α
     simp only [h]; exact h3.mul_left
   have hP := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable hcont one_lt_two
     (isBigO_of_hasCompactSupport hcs 2) hsummF 0
-  simp only [zero_add, QuotientAddGroup.mk_zero, fourier_eval_zero, mul_one] at hP
+  simp only [zero_add, QuotientAddGroup.mk_zero, AddCircle.fourier_eval_zero, mul_one] at hP
   -- Step F: separate the zero frequency.
   refine ⟨∑' k : ℤ, if k = 0 then 0 else 𝓕 h k, ?_, ?_⟩
   · rw [hA, hP, hsummF.tsum_eq_add_tsum_ite 0, hF 0]

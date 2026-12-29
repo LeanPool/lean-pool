@@ -312,7 +312,7 @@ theorem gStr_inl (u : Fin n) :
   rw [StrData.denote, get_gStr (ptEquiv n (.inl u)).2, Recursion.if_neg']
   rw [mem_strWrites, ptEquiv_inl]
   rintro ⟨_, _, _, _, h⟩
-  have := u.2
+  have := u.isLt
   omega
 
 theorem gStr_inr (hX : X.ValidD Δ n) (u v : Fin n) :
@@ -325,7 +325,7 @@ theorem gStr_inr (hX : X.ValidD Δ n) (u v : Fin n) :
   · rintro ⟨u', v', hu', huv, h⟩
     have hv' := hX.lt _ _ huv
     obtain ⟨h₁, h₂⟩ := div_mod_pair (u := u') hv'
-    obtain ⟨h₃, h₄⟩ := div_mod_pair (u := u.val) v.2
+    obtain ⟨h₃, h₄⟩ := div_mod_pair (u := u.val) v.isLt
     have e : v.val + n * u.val = v' + n * u' := by omega
     rw [e] at h₃ h₄
     rw [h₁] at h₃

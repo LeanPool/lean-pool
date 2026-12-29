@@ -27,11 +27,11 @@ open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
 /-- Stage 1 of the certificate `gWppfdpivrangencdlitraw`, deriving `fresh_v_not_A` through
-`fresh_f_ne_g`. -/
+`fresh_h_ne_t`. -/
 @[expose]
 noncomputable def gWppfdpivrangencdlitrawStage1 (A B R : Class) {Result : Type} (continuation : _ →
     _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
-    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
   show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv
   let v : Var := freshVar proofSupport 0
@@ -59,6 +59,18 @@ noncomputable def gWppfdpivrangencdlitrawStage1 (A B R : Class) {Result : Type} 
     by
     change freshVar proofSupport 6 ∉ proofSupport
     exact freshVar_not_mem proofSupport 6
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
   have fresh_v_not_A : v ∉ A.fv := by
     intro h
     exact fresh_v (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -191,6 +203,24 @@ noncomputable def gWppfdpivrangencdlitrawStage1 (A B R : Class) {Result : Type} 
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 4) (j := 5) (by decide)
+  exact continuation fresh_v_not_A fresh_v_not_B fresh_v_not_R fresh_u_not_A fresh_u_not_B
+      fresh_u_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_f_not_A fresh_f_not_B
+      fresh_f_not_R fresh_v_ne_u fresh_v_ne_k fresh_v_ne_y fresh_v_ne_h fresh_v_ne_t fresh_v_ne_f
+      fresh_v_ne_g fresh_v_ne_z fresh_u_ne_k fresh_u_ne_y fresh_u_ne_h fresh_u_ne_t fresh_u_ne_f
+      fresh_u_ne_g fresh_u_ne_z fresh_k_ne_y fresh_k_ne_h fresh_k_ne_t fresh_y_ne_h fresh_y_ne_t
+      fresh_y_ne_f fresh_y_ne_g fresh_y_ne_z fresh_h_ne_t
+
+/-- Stage 2 of the certificate `gWppfdpivrangencdlitraw`, deriving `fresh_h_ne_f` through
+`fresh_g_ne_z`. -/
+@[expose]
+noncomputable def gWppfdpivrangencdlitrawStage2 (A B R : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv
+  let h : Var := freshVar proofSupport 4
+  let f : Var := freshVar proofSupport 6
+  let g : Var := freshVar proofSupport 7
+  let z : Var := freshVar proofSupport 8
   have fresh_h_ne_f : h ≠ f :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 6
@@ -222,7 +252,7 @@ noncomputable def gWppfdpivrangencdlitrawStage2 (A B R : Class) {Result : Type}
     by
     change freshVar proofSupport 7 ≠ freshVar proofSupport 8
     exact freshVar_injective proofSupport (i := 7) (j := 8) (by decide)
-  exact continuation fresh_g_ne_z
+  exact continuation fresh_h_ne_f fresh_h_ne_g fresh_f_ne_g fresh_g_ne_z
 
 /-- Stage 3 of the certificate `gWppfdpivrangencdlitraw`, deriving `fresh_u_ne_v` through
 `dv_cache_0016`. -/
@@ -1241,9 +1271,9 @@ noncomputable def gWppfdpivrangencdlitraw (A : Class) (B : Class) (R : Class)
       fresh_f_not_A fresh_f_not_B fresh_f_not_R fresh_v_ne_u fresh_v_ne_k fresh_v_ne_y fresh_v_ne_h
       fresh_v_ne_t fresh_v_ne_f fresh_v_ne_g fresh_v_ne_z fresh_u_ne_k fresh_u_ne_y fresh_u_ne_h
       fresh_u_ne_t fresh_u_ne_f fresh_u_ne_g fresh_u_ne_z fresh_k_ne_y fresh_k_ne_h fresh_k_ne_t
-      fresh_y_ne_h fresh_y_ne_t fresh_y_ne_f fresh_y_ne_g fresh_y_ne_z fresh_h_ne_t fresh_h_ne_f
-      fresh_h_ne_g fresh_f_ne_g ↦ ?_
-  refine gWppfdpivrangencdlitrawStage2 A B R fun fresh_g_ne_z ↦ ?_
+      fresh_y_ne_h fresh_y_ne_t fresh_y_ne_f fresh_y_ne_g fresh_y_ne_z fresh_h_ne_t ↦ ?_
+  refine gWppfdpivrangencdlitrawStage2 A B R fun fresh_h_ne_f fresh_h_ne_g fresh_f_ne_g
+      fresh_g_ne_z ↦ ?_
   refine gWppfdpivrangencdlitrawStage3 A B R dv_A_B dv_A_R dv_B_R v u k y h t f g z fresh_v_not_A
       fresh_v_not_B fresh_v_not_R fresh_u_not_A fresh_u_not_B fresh_u_not_R fresh_y_not_A
       fresh_y_not_B fresh_y_not_R fresh_f_not_A fresh_f_not_B fresh_f_not_R fresh_v_ne_u
@@ -2382,6 +2412,12 @@ noncomputable def gWppqkrelcanonicalfiberndvStage1 (A B D : Class) {Result : Typ
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2811,6 +2847,21 @@ noncomputable def gWppqkrelresfnndvStage1 (A B : Class) {Result : Type} (continu
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
   have fresh_s_not_A : s ∉ A.fv := by
     intro h
     exact fresh_s (Finset.mem_union_left _ (h))

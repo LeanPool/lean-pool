@@ -78,7 +78,7 @@ def eventG1a (M : ABKModel d) (m : ℤ) (T : ℝ) : Set (Cutoff.CutoffSample d) 
   {omega |
     (∑' k : {k : ℤ // m ≤ k},
       ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
-        shellW1InfGradNorm m (omega.1 k.1))) ≤ ENNReal.ofReal T}
+        shellW1InfGradNorm m (omega.val k.val))) ≤ ENNReal.ofReal T}
 
 /-- **The second condition of `𝒢₁(m; s, T)`**, named for the `½θ` split; it is the
 lane of `SmallWaves`. -/
@@ -86,12 +86,12 @@ def eventG1b (M : ABKModel d) (m : ℤ) (s T : ℝ) : Set (Cutoff.CutoffSample d
   {omega |
     (∑' n : {n : ℤ // n ≤ m},
       ENNReal.ofReal
-          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ))) *
-        ∑ k ∈ Finset.Icc (n.1 - 1) m,
+          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ))) *
+        ∑ k ∈ Finset.Icc (n.val - 1) m,
           (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
               ⨆ v : ↥(latticeCubeSet d k m),
                 ENNReal.ofReal
-                  (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.1 k))) ^ 2) ≤
+                  (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.val k))) ^ 2) ≤
       ENNReal.ofReal (T ^ 2)}
 
 /-- The frozen `𝒢₁` is the intersection of the two named conditions. -/
@@ -123,13 +123,13 @@ weight rate `s' ≤ 1 - γ`. -/
 theorem score_le_wt_mul_atomG1a (M : ABKModel d) {sprime : ℝ}
     (hsle : sprime ≤ 1 - M.gamma) {m k : ℤ} (hmk : m ≤ k)
     (omega : Cutoff.CutoffSample d) :
-    Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) * shellW1InfGradNorm m (omega.1 k) ≤
+    Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) * shellW1InfGradNorm m (omega.val k) ≤
       wt sprime m k * atomG1a M k omega := by
   have hmk' : ((m : ℤ) : ℝ) ≤ ((k : ℤ) : ℝ) := by exact_mod_cast hmk
   have hA : (0 : ℝ) ≤ Real.rpow 3 ((2 - M.gamma) * (m : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hstep := mul_le_mul_of_nonneg_left
-    (shellW1InfGradNorm_le_zpow_mul_of_le hmk (omega.1 k)) hA
+    (shellW1InfGradNorm_le_zpow_mul_of_le hmk (omega.val k)) hA
   have hexp : Real.rpow 3 (-((1 - M.gamma) * ((k : ℝ) - (m : ℝ)))) ≤
       Real.rpow 3 (-(sprime * ((k : ℝ) - (m : ℝ)))) := by
     refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
@@ -138,11 +138,11 @@ theorem score_le_wt_mul_atomG1a (M : ABKModel d) {sprime : ℝ}
   have hwt : wt sprime m k = Real.rpow 3 (-(sprime * ((k : ℝ) - (m : ℝ)))) := by
     rw [wt, idist_of_le hmk]
     rfl
-  calc Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) * shellW1InfGradNorm m (omega.1 k)
+  calc Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) * shellW1InfGradNorm m (omega.val k)
       ≤ Real.rpow 3 ((2 - M.gamma) * (m : ℝ)) *
-          ((3 : ℝ) ^ (k - m) * shellW1InfGradNorm k (omega.1 k)) := hstep
+          ((3 : ℝ) ^ (k - m) * shellW1InfGradNorm k (omega.val k)) := hstep
     _ = (Real.rpow 3 ((2 - M.gamma) * (m : ℝ)) * (3 : ℝ) ^ (k - m)) *
-          shellW1InfGradNorm k (omega.1 k) := by ring
+          shellW1InfGradNorm k (omega.val k) := by ring
     _ = Real.rpow 3 (-((1 - M.gamma) * ((k : ℝ) - (m : ℝ)))) * atomG1a M k omega := by
         rw [rpow_link M.gamma m k, atomG1a]
         ring
@@ -187,13 +187,13 @@ theorem eventG1a_lhs_le_rowGE (M : ABKModel d) {sprime : ℝ}
     (hsle : sprime ≤ 1 - M.gamma) (m : ℤ) (omega : Cutoff.CutoffSample d) :
     (∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
-          shellW1InfGradNorm m (omega.1 k.1))) ≤
+          shellW1InfGradNorm m (omega.val k.val))) ≤
       rowGE (arrayG1a M) sprime m omega := by
   calc (∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
-          shellW1InfGradNorm m (omega.1 k.1)))
+          shellW1InfGradNorm m (omega.val k.val)))
       ≤ ∑' k : {k : ℤ // m ≤ k},
-          ENNReal.ofReal (wt sprime m k.1 * atomG1a M k.1 omega) :=
+          ENNReal.ofReal (wt sprime m k.val * atomG1a M k.val omega) :=
         tsum_le_tsum fun k => ENNReal.ofReal_le_ofReal
           (score_le_wt_mul_atomG1a M hsle k.2 omega)
     _ ≤ ∑' k : ℤ, ENNReal.ofReal (wt sprime m k * atomG1a M k omega) :=

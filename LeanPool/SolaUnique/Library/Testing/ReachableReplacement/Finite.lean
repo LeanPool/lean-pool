@@ -292,7 +292,7 @@ theorem ae_finite_of_reaching {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → 
     filter_upwards [hFev] with j hj
     obtain ⟨hFj, hΦ⟩ := hj
     obtain ⟨z, hz, -⟩ := exists_truncation k hk (v j : SobolevSpace Ω p)
-    have hz0 : z ∈ zeroTraceSubspace Ω p := truncW_mem_zero k hk (v j).2 hz
+    have hz0 : z ∈ zeroTraceSubspace Ω p := truncW_mem_zero k hk (v j).property hz
     obtain ⟨h1, h2, h3, h4⟩ := hv j ⟨z, hz0⟩
     have hgi : Integrable (g j) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
       ((hgt j).1.continuous.integrable_of_hasCompactSupport (hgt j).2.1).integrableOn

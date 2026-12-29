@@ -188,6 +188,25 @@ structure IsCut {ι : Type*} (ℓ : ι → Set S) (s t : ι → S) (I : Finset �
 /-- The ends of the lines `ℓ i` with `i ∈ I`. -/
 def cutEnds {ι : Type*} (s t : ι → S) (I : Finset ι) : Set S := ⋃ i ∈ I, {s i, t i}
 
+omit [T2Space S] in
+private theorem exists_cut_line_aux {ι : Type*} (ℓ : ι → Set S) (s t : ι → S) (u v x y : S)
+    (L₁ L₂ : Set S) (hD : Disjoint L₁ L₂) (I₁ I₂ : Finset ι) (𝓐₁ : Set (Set S))
+    (c₁ : IsCut ℓ s t I₁ L₁ ({u, x} ∪ cutEnds s t I₁) 𝓐₁) (𝓐₂ : Set (Set S))
+    (c₂ : IsCut ℓ s t I₂ L₂ ({y, v} ∪ cutEnds s t I₂) 𝓐₂) :
+    ∀ A ∈ 𝓐₁ ∪ 𝓐₂, ∀ A' ∈ 𝓐₁ ∪ 𝓐₂, A ≠ A' → Disjoint A A' := by
+  classical
+  have hsubA : ∀ A ∈ 𝓐₁, A ⊆ L₁ := fun A hA => by
+    obtain ⟨a, c, -, -, h5, -⟩ := c₁.line A hA
+    exact h5
+  have hsubB : ∀ A ∈ 𝓐₂, A ⊆ L₂ := fun A hA => by
+    obtain ⟨a, c, -, -, h5, -⟩ := c₂.line A hA
+    exact h5
+  rintro A (hA | hA) A' (hA' | hA') hne
+  · exact c₁.disj A hA A' hA' hne
+  · exact hD.mono (hsubA A hA) (hsubB A' hA')
+  · exact (hD.mono (hsubA A' hA') (hsubB A hA)).symm
+  · exact c₂.disj A hA A' hA' hne
+
 /-- **Cutting a line.** A line `L` with sub-lines `ℓ i`, which are disjoint and miss the ends of
 `L`, is cut into lines. -/
 theorem exists_cut_line {ι : Type*} {ℓ : ι → Set S} {s t : ι → S}
@@ -343,17 +362,7 @@ theorem exists_cut_line {ι : Type*} {ℓ : ι → Set S} {s t : ι → S}
         · exact .inl (.inr rfl)
         · obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.mp h7
           exact .inr (hend₂ i hi z hzi)
-  · have hsubA : ∀ A ∈ 𝓐₁, A ⊆ L₁ := fun A hA => by
-      obtain ⟨a, c, -, -, h5, -⟩ := c₁.line A hA
-      exact h5
-    have hsubB : ∀ A ∈ 𝓐₂, A ⊆ L₂ := fun A hA => by
-      obtain ⟨a, c, -, -, h5, -⟩ := c₂.line A hA
-      exact h5
-    rintro A (hA | hA) A' (hA' | hA') hne
-    · exact c₁.disj A hA A' hA' hne
-    · exact hD.mono (hsubA A hA) (hsubB A' hA')
-    · exact (hD.mono (hsubA A' hA') (hsubB A hA)).symm
-    · exact c₂.disj A hA A' hA' hne
+  · exact exists_cut_line_aux ℓ s t u v x y L₁ L₂ hD I₁ I₂ 𝓐₁ c₁ 𝓐₂ c₂
   · intro z hz
     have h3 : z ∈ L₁ ∪ ℓ i₀ ∪ L₂ := hU ▸ hz
     have lhs : z ∈ L₁ → (∃ A ∈ 𝓐₁ ∪ 𝓐₂, z ∈ A) ∨ ∃ i ∈ I, z ∈ ℓ i ∧ z ≠ s i ∧ z ≠ t i := fun h4
@@ -623,6 +632,23 @@ private theorem connected_drawing_subset_of_closed_edge_condition
       · exact ⟨u, (hcap ▸ rfl : u ∈ closure e ∩ H'.V)⟩
     exact hcl e he u huV huc (hcy u huV) (subset_closure hze)
 
+omit [T2Space S] in
+/-- A line with distinct ends, without its ends, is an edge with exactly two ends. -/
+private theorem ncard_tilde_line_diff_ends {A : Set S} {a b : S} (hA : IsLineWithEnds A a b)
+    (hne : a ≠ b) (hclosure : closure (A \ {a, b}) = A) : (tilde (A \ {a, b})).ncard = 2 := by
+  have h1 : tilde (A \ {a, b}) = {a, b} := by
+    unfold tilde
+    rw [hclosure]
+    ext z
+    simp only [mem_sdiff, mem_insert_iff, mem_singleton_iff, not_and, not_not]
+    constructor
+    · rintro ⟨h2, h3⟩
+      exact h3 h2
+    · rintro (rfl | rfl)
+      · exact ⟨hA.left_mem, fun _ => .inl rfl⟩
+      · exact ⟨hA.right_mem, fun _ => .inr rfl⟩
+  rw [h1, ncard_pair hne]
+
 /-- **The matching around discs.** Given discs `c y` for `y ∈ Y`, and pieces `ℓ y` of their
 boundaries, the lines left when we cut the
 boundaries at the `ℓ y` form a matching `G`. It strictly surrounds every drawing `H` with `V(H) ∩
@@ -774,19 +800,8 @@ theorem exists_matching_of_discs {Y : Set S} (hYf : Y.Finite) {c ℓ : S → Set
   have hAclo : ∀ A ∈ 𝓑, closure (A \ {ea A, eb A}) = A := fun A hA =>
     subset_antisymm (closure_minimal sdiff_subset (hla A hA).isCompact.isClosed)
       (hla A hA).subset_closure_diff
-  have htilde : ∀ A ∈ 𝓑, (tilde (A \ {ea A, eb A})).ncard = 2 := fun A hA => by
-    have h1 : tilde (A \ {ea A, eb A}) = {ea A, eb A} := by
-      unfold tilde
-      rw [hAclo A hA]
-      ext z
-      simp only [mem_sdiff, mem_insert_iff, mem_singleton_iff, not_and, not_not]
-      constructor
-      · rintro ⟨h2, h3⟩
-        exact h3 h2
-      · rintro (rfl | rfl)
-        · exact ⟨(hla A hA).left_mem, fun _ => .inl rfl⟩
-        · exact ⟨(hla A hA).right_mem, fun _ => .inr rfl⟩
-    rw [h1, ncard_pair (hne A hA)]
+  have htilde : ∀ A ∈ 𝓑, (tilde (A \ {ea A, eb A})).ncard = 2 := fun A hA =>
+    ncard_tilde_line_diff_ends (hla A hA) (hne A hA) (hAclo A hA)
   have hexA : ∀ v ∈ V, ∃ A ∈ 𝓑, v ∈ A := fun v hv => by
     obtain ⟨i, h1, h2⟩ := hVend hv
     let D : 𝒟 := ⟨c i.val, i, rfl⟩

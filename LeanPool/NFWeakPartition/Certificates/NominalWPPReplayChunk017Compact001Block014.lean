@@ -53,6 +53,18 @@ noncomputable def gHwcardslecconnexndvStage1 (K L : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_e :
+    e ∉ proofSupport :=
+    fresh_e
   have fresh_r_not_K : r ∉ K.fv := by
     intro h
     exact fresh_r (Finset.mem_union_left _ (h))
@@ -664,6 +676,12 @@ noncomputable def gWppgammaprefixeqhwselfmapndvStage1 (y : Var) (F G L : Class) 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
   have fresh_q_ne_y : q ≠ y := by
     intro h
     exact
@@ -2261,6 +2279,12 @@ noncomputable def gWppstopgammaleasthitpairndvStage1 (x : Var) (C : Class) (k m 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_p_ne_x : p ≠ x := by
     intro h
     exact

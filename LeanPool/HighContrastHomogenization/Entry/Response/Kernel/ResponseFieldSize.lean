@@ -392,7 +392,7 @@ theorem coarseBlock_le_sq_smul_respMean (P : Measure (CoeffSpace d))
     sqrt_le_sqrt_mul_rpow_of_weighted_le n hM0 hwt
   have hZherm : (toFullBlockMat Z).IsHermitian :=
     (Analysis.toFullBlockMat_isHermitian_iff Z).mpr
-      (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
+      (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
   exact le_smul_of_specBound_le hZherm hE
     (one_add_le_sq hb0 (by linarith only [hsq]))
 
@@ -618,9 +618,9 @@ theorem cellAverage_scalarCanonicalMaximizer_eq_canonicalOfAEEq
 /-- The library's actual a.e.-quotient coefficient carrier, realized in CG's regular carrier. -/
 @[expose]
 def selectionRegCoeffField (a : CoeffSpace d) : RegCoeffField d where
-  toFun := ⇑a.1
+  toFun := ⇑a.val
   entry_measurable := fun i j =>
-    (measurable_pi_apply j).comp ((measurable_pi_apply i).comp a.1.measurable)
+    (measurable_pi_apply j).comp ((measurable_pi_apply i).comp a.val.measurable)
   entry_locInt := by
     intro i j
     rw [locallyIntegrable_iff]
@@ -633,7 +633,7 @@ def selectionRegCoeffField (a : CoeffSpace d) : RegCoeffField d where
     simpa [Real.norm_eq_abs] using hx hxK i j
 
 @[simp] theorem selectionRegCoeffField_toFun (a : CoeffSpace d) :
-    (selectionRegCoeffField a).toFun = (⇑a.1 : CoeffField d) := rfl
+    (selectionRegCoeffField a).toFun = (⇑a.val : CoeffField d) := rfl
 
 /-- The `hEntry` obligation of the Galerkin selection chain is dischargeable from the
 actual coefficient carrier and its global smooth-test sigma algebra; it is not an additional

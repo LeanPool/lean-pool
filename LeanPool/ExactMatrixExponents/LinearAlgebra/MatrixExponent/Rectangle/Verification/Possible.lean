@@ -599,8 +599,9 @@ open Finset MvPolynomial
 variable {F K E : Type*} [Field F] [Field K] [Field E] {n q r : ℕ}
 
 open scoped Classical in
-theorem rank_minor {I : Type} [Fintype I] [DecidableEq I] (S : Finset I) (P : Matrix I I F)
+theorem rank_minor {I : Type} [Finite I] [DecidableEq I] (S : Finset I) (P : Matrix I I F)
     (h : ∀ i ∈ S, ∀ j ∈ S, P i j = if i = j then 1 else 0) : S.card ≤ P.rank := by
+  have := Fintype.ofFinite I
   let f : ↥S → I := Subtype.val
   have he : P.submatrix f f = 1 := by
     ext i j

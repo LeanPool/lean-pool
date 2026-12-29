@@ -718,7 +718,7 @@ theorem levels : ∀ a, i.bank.depth a ≤ i.q := by
 
 open scoped Classical in
 theorem rows : Fintype.card i.endpts ≤ (i.q + 1) ^ 2 * i.hosts := by
-  change Fintype.card (Σ j : i.bank.Level i.q (2 ^ i.p), i.bank.AtDepth j.1.val) ≤ _
+  change Fintype.card (Σ j : i.bank.Level i.q (2 ^ i.p), i.bank.AtDepth j.val.val) ≤ _
   rw [Fintype.card_sigma]
   calc
     _ ≤ ∑ _ : i.bank.Level i.q (2 ^ i.p), Fintype.card i.bank.Slot :=

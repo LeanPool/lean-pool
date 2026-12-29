@@ -156,7 +156,7 @@ theorem energyBilin_cellMuCandidate_eq_blockPairingAverage
     (Z : canonicalMuBlockCorrectionGeneratorSubmodule U) :
     (cellMuHilbert hvol a).energyBilin (toHilbertBlockL2OfBlockField (U := U) hY)
         (cellMuCandidate (U := U) P0 Z) =
-      blockPairingAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0 Z) Y := by
+      blockPairingAverage U a.val (canonicalMuGeneratorAffineField (U := U) P0 Z) Y := by
   rw [energyBilin_cellMuHilbert, ← toHilbertBlockL2_generatorAffineField (U := U) P0 Z]
   exact (cellMuSystem hvol
     a).toMuOperatorRealization.energyBilin_eq_blockPairingAverage_of_blockState

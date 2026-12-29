@@ -36,16 +36,16 @@ theorem ae_native_uniform_passage_difference_bounds_left_of_support_face
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
+    (hh : SupportsAt g η h.val)
     (hext : (∀ k : SupportTilt g,
-      SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
+      SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
       (∀ k : SupportTilt g,
-        SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+        SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
       (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i)
+        -finiteTiltCoordinate h.val i)
     (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1)
-    (hθface : ∀ ζ ∈ supportFace g h, θ < (ζ.1.1 : ℝ)) :
+    (hθface : ∀ ζ ∈ supportFace g h, θ < (ζ.val.1 : ℝ)) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∃ N : ℕ, ∀ d : ℕ × ℕ,
       N ≤ d.1 + d.2 → ((d.1 : ℝ) / ((d.1 + d.2 : ℕ) : ℝ) ≤ θ) →
       0 < d.1 + d.2 ∧
@@ -113,16 +113,16 @@ theorem ae_native_uniform_passage_difference_bounds_right_of_support_face
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
+    (hh : SupportsAt g η h.val)
     (hext : (∀ k : SupportTilt g,
-      SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
+      SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
       (∀ k : SupportTilt g,
-        SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+        SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
       (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i)
+        -finiteTiltCoordinate h.val i)
     (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ ≤ 1)
-    (hθface : ∀ ζ ∈ supportFace g h, (ζ.1.1 : ℝ) < θ) :
+    (hθface : ∀ ζ ∈ supportFace g h, (ζ.val.1 : ℝ) < θ) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∃ N : ℕ, ∀ d : ℕ × ℕ,
       N ≤ d.1 + d.2 → (θ ≤ (d.1 : ℝ) / ((d.1 + d.2 : ℕ) : ℝ)) →
       0 < d.1 + d.2 ∧

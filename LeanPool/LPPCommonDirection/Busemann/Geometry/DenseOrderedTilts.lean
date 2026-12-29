@@ -94,14 +94,14 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
     (hg : IsExpectedRateShape μ g) :
     ∃ D : ℕ → SupportTilt g, DenseRange D ∧
       ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-        StrictMono (fun n => (D (a n)).1.1) ∧
-        StrictAnti (fun n => (D (b n)).1.1) ∧
-        (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-        Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-        Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1) ∧
-        StrictAnti (fun n => (D (a n)).1.2) ∧
-        StrictMono (fun n => (D (b n)).1.2) ∧
-        (∀ n, h.1.2 < (D (a n)).1.2 ∧ (D (b n)).1.2 < h.1.2) := by
+        StrictMono (fun n => (D (a n)).val.1) ∧
+        StrictAnti (fun n => (D (b n)).val.1) ∧
+        (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+        Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+        Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val) ∧
+        StrictAnti (fun n => (D (a n)).val.2) ∧
+        StrictMono (fun n => (D (b n)).val.2) ∧
+        (∀ n, h.val.2 < (D (a n)).val.2 ∧ (D (b n)).val.2 < h.val.2) := by
   classical
   obtain ⟨_, hhom', hconc'⟩ := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   have hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z := hhom'
@@ -121,14 +121,14 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
   have hbelow : ∀ l : ℝ, l < f h → ∀ r : ℝ, 0 < r →
       ∃ y : SupportTilt g, dist y h < r ∧ l < f y ∧ f y < f h := by
     intro l hl r hr
-    have hgap : 0 < h.1.1 - l := sub_pos.mpr hl
-    let ρ := min r (h.1.1 - l) / 2
+    have hgap : 0 < h.val.1 - l := sub_pos.mpr hl
+    let ρ := min r (h.val.1 - l) / 2
     have hρ : 0 < ρ := by dsimp only [ρ]; positivity
     have hρr : ρ < r := by
-      have hle := min_le_left r (h.1.1 - l)
+      have hle := min_le_left r (h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hr]
-    have hρgap : ρ < h.1.1 - l := by
-      have hle := min_le_right r (h.1.1 - l)
+    have hρgap : ρ < h.val.1 - l := by
+      have hle := min_le_right r (h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hgap]
     obtain ⟨y, _, hy₁, hy₂, _, _, hyside, _, _, _⟩ :=
       exists_nearby_support_tilts_of_absolute_moment μ hmoment hμ g hg h ρ hρ
@@ -143,14 +143,14 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
   have habove : ∀ l : ℝ, l < -f h → ∀ r : ℝ, 0 < r →
       ∃ y : SupportTilt g, dist y h < r ∧ l < -f y ∧ -f y < -f h := by
     intro l hl r hr
-    have hgap : 0 < -h.1.1 - l := sub_pos.mpr hl
-    let ρ := min r (-h.1.1 - l) / 2
+    have hgap : 0 < -h.val.1 - l := sub_pos.mpr hl
+    let ρ := min r (-h.val.1 - l) / 2
     have hρ : 0 < ρ := by dsimp only [ρ]; positivity
     have hρr : ρ < r := by
-      have hle := min_le_left r (-h.1.1 - l)
+      have hle := min_le_left r (-h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hr]
-    have hρgap : ρ < -h.1.1 - l := by
-      have hle := min_le_right r (-h.1.1 - l)
+    have hρgap : ρ < -h.val.1 - l := by
+      have hle := min_le_right r (-h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hgap]
     obtain ⟨_, y, _, _, hy₁, hy₂, _, hyside, _, _⟩ :=
       exists_nearby_support_tilts_of_absolute_moment μ hmoment hμ g hg h ρ hρ
@@ -166,19 +166,19 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
     exists_increasing_dense_approximants f hf D hD h hbelow
   obtain ⟨b, hbNegMono, hbNegSide, hbConv⟩ :=
     exists_increasing_dense_approximants (fun k => -f k) hf.neg D hD h habove
-  have hbAnti : StrictAnti (fun n => (D (b n)).1.1) := by
+  have hbAnti : StrictAnti (fun n => (D (b n)).val.1) := by
     intro m n hmn
     exact neg_lt_neg_iff.mp (hbNegMono hmn)
-  have hbSide (n : ℕ) : h.1.1 < (D (b n)).1.1 := neg_lt_neg_iff.mp (hbNegSide n)
-  have haSecond : StrictAnti (fun n => (D (a n)).1.2) := by
+  have hbSide (n : ℕ) : h.val.1 < (D (b n)).val.1 := neg_lt_neg_iff.mp (hbNegSide n)
+  have haSecond : StrictAnti (fun n => (D (a n)).val.2) := by
     intro m n hmn
     exact ((supportTilt_coordinate_order g hhom (D (a m)) (D (a n))).1
       (haMono hmn)).1
-  have hbSecond : StrictMono (fun n => (D (b n)).1.2) := by
+  have hbSecond : StrictMono (fun n => (D (b n)).val.2) := by
     intro m n hmn
     exact ((supportTilt_coordinate_order g hhom (D (b n)) (D (b m))).1
       (hbAnti hmn)).1
-  have hsecondSides (n : ℕ) : h.1.2 < (D (a n)).1.2 ∧ (D (b n)).1.2 < h.1.2 :=
+  have hsecondSides (n : ℕ) : h.val.2 < (D (a n)).val.2 ∧ (D (b n)).val.2 < h.val.2 :=
     ⟨((supportTilt_coordinate_order g hhom (D (a n)) h).1 (haSide n)).1,
       ((supportTilt_coordinate_order g hhom h (D (b n))).1 (hbSide n)).1⟩
   exact ⟨a, b, haMono, hbAnti, fun n => ⟨haSide n, hbSide n⟩,

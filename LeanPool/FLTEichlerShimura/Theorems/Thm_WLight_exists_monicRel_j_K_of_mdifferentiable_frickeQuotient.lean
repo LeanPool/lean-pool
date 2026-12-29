@@ -173,17 +173,17 @@ lemma jf_smul {jf : ℍ → ℂ} (hjf : ∀ τ : ℍ, jf τ = ModularForm.E₄ �
 variable (jf : ℍ → ℂ) (fricke : (Fin 2 → ZMod N) → ℍ → ℂ)
 
 def gen : Option {v : Fin 2 → ZMod N // v ≠ 0} → ℍ → ℂ :=
-  fun o => o.elim jf fun v => fricke v.1
+  fun o => o.elim jf fun v => fricke v.val
 
 variable {jf fricke}
 
 def genPerm (γ : SL(2, ℤ)) :
     Option {v : Fin 2 → ZMod N // v ≠ 0} → Option {v : Fin 2 → ZMod N // v ≠ 0} :=
-  Option.map fun v => ⟨Matrix.vecMul v.1
+  Option.map fun v => ⟨Matrix.vecMul v.val
     ((Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N)) γ :
       Matrix.SpecialLinearGroup (Fin 2) (ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)), by
     intro h
-    apply v.2
+    apply v.property
     have := congrArg (fun w => Matrix.vecMul w
       ((Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N)) γ⁻¹ :
         Matrix.SpecialLinearGroup (Fin 2) (ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N))) h
@@ -215,7 +215,7 @@ lemma aeval_gen_comp_smul {R : Type*} [CommSemiring R] [Algebra R ℂ]
     funext o
     cases o with
     | none => funext τ; exact hjinv γ τ
-    | some v => funext τ; exact hfslash v.1 γ τ
+    | some v => funext τ; exact hfslash v.val γ τ
   rw [MvPolynomial.aeval_rename, h1, ← AlgHom.comp_apply, MvPolynomial.comp_aeval, h2]
 
 lemma mem_adjoin_gen_iff {R : Type*} [CommRing R] [Algebra R ℂ] {x : ℍ → ℂ} :
@@ -394,8 +394,8 @@ lemma adjoin_props (hg : GenData jf fricke) {x : ℍ → ℂ}
     cases o with
     | none => exact ⟨hg.jmd, hg.jbd, fun τ => hg.jinv _ τ⟩
     | some v =>
-      refine ⟨hg.fmd v.1 v.2, hg.fbd v.1 v.2, fun τ => ?_⟩
-      change fricke v.1 _ = fricke v.1 τ
+      refine ⟨hg.fmd v.val v.property, hg.fbd v.val v.property, fun τ => ?_⟩
+      change fricke v.val _ = fricke v.val τ
       rw [hg.fslash, map_T_pow_eq_one, Matrix.vecMul_one]
   | algebraMap c =>
     refine ⟨mdifferentiable_const, ⟨0, ?_⟩, fun τ => rfl⟩
@@ -531,11 +531,11 @@ theorem isBoundedAtImInfty_smul_quotient_of_aeval
     {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
     (P₀ Q₀ : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) ≠ 0)
+      o.elim jf fun v => fricke v.val) (Q₀.map (algebraMap ↥K ℂ)) ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) =
+        o.elim jf fun v => fricke v.val) (Q₀.map (algebraMap ↥K ℂ)) =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (P₀.map (algebraMap ↥K ℂ))) :
+        o.elim jf fun v => fricke v.val) (P₀.map (algebraMap ↥K ℂ))) :
     ∀ γ : Matrix.SpecialLinearGroup (Fin 2) ℤ, ∃ m : ℕ,
       IsBoundedAtImInfty ((G ∘ (γ • ·)) * ModularForm.discriminant ^ m) := by
   have _hL := hL
@@ -547,7 +547,7 @@ theorem isBoundedAtImInfty_smul_quotient_of_aeval
   have hg : GenData jf fricke := ⟨hR4b12.1.1, by simpa only [CuspForm.coe_discriminant] using
     hR4b12.1.2, fun v hv => (hR4b12.2 v hv).1, fun v hv => by
       simpa only [CuspForm.coe_discriminant] using (hR4b12.2 v hv).2, jf_smul hjf, hR4c⟩
-  have hgen : (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} => o.elim jf fun v => fricke v.1) =
+  have hgen : (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} => o.elim jf fun v => fricke v.val) =
       gen jf fricke := rfl
   rw [hgen] at hQ0 hGQ
   set q : ℍ → ℂ := MvPolynomial.aeval (gen jf fricke) (Q₀.map (algebraMap ↥K ℂ)) with hqdef
@@ -865,7 +865,7 @@ private lemma kPole_algebraMap {K : IntermediateField ℚ ℂ} [NeZero N] (c : �
       qExpansion_one, PowerSeries.coeff_smul, smul_eq_mul, PowerSeries.coeff_one]
     split
     · rw [mul_one]
-      exact c.2
+      exact c.property
     · rw [mul_zero]
       exact zero_mem _
 
@@ -996,10 +996,10 @@ private lemma kPole_fricke {fricke : (Fin 2 → ZMod N) → ℍ → ℂ}
 private lemma kPole_aeval [NeZero N]
     {fricke : (Fin 2 → ZMod N) → ℍ → ℂ} {jf : ℍ → ℂ}
     (hkjf : KPole K N jf)
-    (hkfr : ∀ v : {v : Fin 2 → ZMod N // v ≠ 0}, KPole K N (fricke v.1))
+    (hkfr : ∀ v : {v : Fin 2 → ZMod N // v ≠ 0}, KPole K N (fricke v.val))
     (p : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K) :
     KPole K N (MvPolynomial.aeval
-      (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} => o.elim jf fun v => fricke v.1)
+      (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} => o.elim jf fun v => fricke v.val)
       (p.map (algebraMap ↥K ℂ))) := by
   induction p using MvPolynomial.induction_on with
   | C c =>
@@ -1037,7 +1037,7 @@ private lemma descend_KPole_relation (N : ℕ) [NeZero N] (K : IntermediateField
       ∀ n : ℕ, (UpperHalfPlane.qExpansion N
         ((w : ℍ → ℂ) * ModularForm.discriminant ^ m)).coeff n ∈ K := by
     intro w
-    obtain ⟨o, ho⟩ := hbsub w.2
+    obtain ⟨o, ho⟩ := hbsub w.property
     obtain ⟨hmd, m, hper, hbd, hmem⟩ := ho ▸ hkU o
     have hsh : ((w : ℍ → ℂ) * ⇑CuspForm.discriminant ^ m : ℍ → ℂ) =
         (w : ℍ → ℂ) * ModularForm.discriminant ^ m := by
@@ -1194,7 +1194,7 @@ private lemma exists_monicRel_K_of_KPole_fraction
       rw [Polynomial.eval_eq_sum_range' (hdeg i), Finset.sum_mul, Finset.sum_mul]
       refine Finset.sum_congr rfl fun k _ => ?_
       have hsplit : Qt τ ^ d = Qt τ ^ (d - (i : ℕ)) * Qt τ ^ (i : ℕ) := by
-        rw [← pow_add, Nat.sub_add_cancel (le_of_lt i.2)]
+        rw [← pow_add, Nat.sub_add_cancel (le_of_lt i.isLt)]
       rw [hsplit]
       linear_combination (p i).coeff k * jf τ ^ k * Qt τ ^ (d - (i : ℕ)) * hpow τ (i : ℕ)
     calc Pt τ ^ d + ∑ i : Fin d, ∑ k ∈ Finset.range D,
@@ -1282,7 +1282,7 @@ private lemma exists_monicRel_K_of_KPole_fraction
       rw [hp'eval, Finset.sum_mul, Finset.sum_mul]
       refine Finset.sum_congr rfl fun k _ => ?_
       have hsplit : Qt τ ^ d = Qt τ ^ (d - (i : ℕ)) * Qt τ ^ (i : ℕ) := by
-        rw [← pow_add, Nat.sub_add_cancel (le_of_lt i.2)]
+        rw [← pow_add, Nat.sub_add_cancel (le_of_lt i.isLt)]
       rw [hsplit]
       linear_combination ((y (i, k) : ↥K) : ℂ) * jf τ ^ (k : ℕ) *
         Qt τ ^ (d - (i : ℕ)) * hpow τ (i : ℕ)
@@ -1341,11 +1341,11 @@ theorem solution
     (G : ℍ → ℂ) (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
     (P₀ Q₀ : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) ≠ 0)
+      o.elim jf fun v => fricke v.val) (Q₀.map (algebraMap ↥K ℂ)) ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) =
+        o.elim jf fun v => fricke v.val) (Q₀.map (algebraMap ↥K ℂ)) =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (P₀.map (algebraMap ↥K ℂ)))
+        o.elim jf fun v => fricke v.val) (P₀.map (algebraMap ↥K ℂ)))
     :
     ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0 := by
@@ -1392,11 +1392,12 @@ theorem solution
   clear hR4a
   classical
   set gen : Option {v : Fin 2 → ZMod N // v ≠ 0} → ℍ → ℂ :=
-    fun o => o.elim jf fun v => fricke v.1 with hgen
+    fun o => o.elim jf fun v => fricke v.val with hgen
   have hkjf : KPole K N jf := kPole_jf K hjf
-  have hkfr : ∀ v : {v : Fin 2 → ZMod N // v ≠ 0}, KPole K N (fricke v.1) := fun v =>
-    kPole_fricke ((hR4b12.2 v.1 v.2).1) (hQrat v.1 v.2).1 (hQrat v.1 v.2).2.1
-      (hQrat v.1 v.2).2.2
+  have hkfr : ∀ v : {v : Fin 2 → ZMod N // v ≠ 0}, KPole K N (fricke v.val) := fun v =>
+    kPole_fricke ((hR4b12.2 v.val v.property).1) (hQrat v.val v.property).1
+        (hQrat v.val v.property).2.1
+      (hQrat v.val v.property).2.2
   have hkA : ∀ r : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K,
       KPole K N (MvPolynomial.aeval gen (r.map (algebraMap ↥K ℂ))) := fun r =>
     kPole_aeval hkjf hkfr r
@@ -1407,7 +1408,7 @@ theorem solution
     · rintro ⟨o, rfl⟩
       cases o with
       | none => exact Set.mem_insert _ _
-      | some v => exact Set.mem_insert_of_mem _ ⟨v.1, v.2, rfl⟩
+      | some v => exact Set.mem_insert_of_mem _ ⟨v.val, v.property, rfl⟩
     · rintro (rfl | ⟨v, hv, rfl⟩)
       · exact ⟨none, rfl⟩
       · exact ⟨some ⟨v, hv⟩, rfl⟩
@@ -1453,11 +1454,11 @@ theorem WLight.exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
     (G : ℍ → ℂ) (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
     (P₀ Q₀ : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) ≠ 0)
+      o.elim jf fun v => fricke v.val) (Q₀.map (algebraMap ↥K ℂ)) ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) =
+        o.elim jf fun v => fricke v.val) (Q₀.map (algebraMap ↥K ℂ)) =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) (P₀.map (algebraMap ↥K ℂ))) :
+        o.elim jf fun v => fricke v.val) (P₀.map (algebraMap ↥K ℂ))) :
     ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0 :=
   solution N L hL W hW fricke hfricke jf hjf K hK G hG P₀ Q₀ hQ0 hGQ

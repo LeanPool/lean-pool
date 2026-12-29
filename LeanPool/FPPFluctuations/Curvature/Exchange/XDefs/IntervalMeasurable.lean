@@ -64,9 +64,9 @@ theorem xDefs_measurableSet_intervalTest (μ : PtNorm 1) (t : ℝ) (k : ℕ)
       (measurable_primaryField.comp (measurable_sampleOf e))) ?_
     let kinds : Set OptionKind := {κ | I = (0, 1) ∧ κ.IsAdmissible cell}
     let _ : Countable kinds :=
-      Function.Injective.countable (f := fun κ : kinds => (⟨κ.1, κ.2.2⟩ :
+      Function.Injective.countable (f := fun κ : kinds => (⟨κ.val, κ.property.2⟩ :
         {κ : OptionKind // κ.IsAdmissible cell})) (fun _ _ h => Subtype.ext (congrArg (fun x : {κ :
-          OptionKind // κ.IsAdmissible cell} => x.1) h))
+          OptionKind // κ.IsAdmissible cell} => x.val) h))
     let f (κ : OptionKind) (z : PairSample) :=
       intervalZ μ t ((((pairSite o ō e).2 * respShift μ k t : ℤ) : ℝ) -
         t * (((pairSite o ō e).1 : ℝ) * (k ^ 19 : ℕ))) (k ^ 19)
@@ -76,7 +76,7 @@ theorem xDefs_measurableSet_intervalTest (μ : PtNorm 1) (t : ℝ) (k : ℕ)
     change Measurable (fun z => ⨆ κ, ⨆ (_ : κ ∈ kinds), f κ z)
     simp_rw [← iSup_subtype'' kinds]
     exact Measurable.iSup fun κ : kinds => (measurable_intervalZ ..).comp
-      ((xDefs_measurable_optionField _ _ _ _ κ.1).comp (measurable_sampleOf e))
+      ((xDefs_measurable_optionField _ _ _ _ κ.val).comp (measurable_sampleOf e))
   unfold intervalTest arrangementTest
   refine measurableSet_setOfPred.mpr (Measurable.forall fun A => measurable_const.imp
     (Measurable.forall fun e => measurableSet_setOfPred.mp (measurableSet_le ?_ measurable_const)))

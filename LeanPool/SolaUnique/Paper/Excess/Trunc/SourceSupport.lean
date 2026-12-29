@@ -218,8 +218,9 @@ private theorem positive_source_level_support {n : ℕ} (P : Problem)
     VectorMeasure.variation_restrict hBm, Measure.restrict_apply hEm,
     Set.inter_eq_left.2 hEB, ← SignedMeasure.totalVariation_eq_variation] at hE
 
+section PositiveSource
 
-private theorem positiveSource {n : ℕ} (P : Problem)
+variable {n : ℕ} (P : Problem)
  (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
@@ -254,6 +255,10 @@ private theorem positiveSource {n : ℕ} (P : Problem)
     (hrep : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
       IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut x)))
+
+include P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm ut hut hrep
+
+private theorem positiveSource
     (k : ℝ) (hk : 0 < k) :
     (∀ E : Set ↥(P.carrier Ω), MeasurableSet E →
       0 ≤ (m k).restrict {x | k ≤ ut (x : Fin n → ℝ)} E) ∧
@@ -448,6 +453,8 @@ private theorem positiveSource {n : ℕ} (P : Problem)
     · change dot (A x) _ = 0
       simp only [ha (le_of_not_gt h), dot, Pi.zero_apply, zero_mul, Finset.sum_const_zero]
   exact positive_source_level_support P Ω hΩb (m k) hut k hPos hzero
+
+end PositiveSource
 
 /-- `lem:trunc#source-support`: positivity, diffuseness, exact-level support, and both
 decompositions. -/

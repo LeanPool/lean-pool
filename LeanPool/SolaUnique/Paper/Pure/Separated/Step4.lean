@@ -139,7 +139,7 @@ private theorem collar_constant_zero {n : ℕ} (Ω : TopologicalSpace.Opens (Fin
   have hG : ⇑(t : SobolevSpace Ω p).grad =ᵐ[volume.restrict (Ω : Set _)] 0 :=
     hgrad.mono (fun x hx => by simpa using hx)
   obtain ⟨C, _, hC⟩ := poincare_zero_boundary_domain hn Ω hΩb hΩL p hpn
-  have hb := hC t t.2
+  have hb := hC t t.property
   rw [eLpNorm_congr_ae hG, eLpNorm_zero, mul_zero] at hb
   have hp1 : 1 ≤ p := Fact.out
   have hq : (ENNReal.ofReal p : ENNReal) ≠ 0 := ENNReal.ofReal_ne_zero_iff.2 (by linarith)

@@ -18,7 +18,7 @@ Licensed under Apache License 2.0
 module
 
 public import Mathlib.NumberTheory.ModularForms.Discriminant
-
+import Mathlib.RingTheory.MvPolynomial.Tower
 import Mathlib.Algebra.CharP.Pi
 import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
@@ -130,7 +130,7 @@ def genSet : Set (ℍ → ℂ) := insert jf {g : ℍ → ℂ | ∃ v : Fin 2 →
 abbrev Idx : Type := Option {v : Fin 2 → ZMod N // v ≠ 0}
 
 def gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) : Idx N → ℍ → ℂ :=
-  fun o => o.elim jf fun v => fricke N (t v.1)
+  fun o => o.elim jf fun v => fricke N (t v.val)
 
 section Cyclo
 
@@ -183,7 +183,7 @@ omit [NeZero N] in
 theorem phiOf_apply (σ : (kN N) ≃ₐ[ℚ] (kN N)) (z : kN N) : phiOf N σ z = ((σ z : kN N) : ℂ) := rfl
 
 omit [NeZero N] in
-theorem phiOf_mem (σ : (kN N) ≃ₐ[ℚ] (kN N)) (z : kN N) : phiOf N σ z ∈ kN N := (σ z).2
+theorem phiOf_mem (σ : (kN N) ≃ₐ[ℚ] (kN N)) (z : kN N) : phiOf N σ z ∈ kN N := (σ z).property
 
 omit [NeZero N] in
 theorem phiOf_zeta (σ : (kN N) ≃ₐ[ℚ] (kN N)) {s : ℕ} (hs : σ (zetaK N) = zetaK N ^ s)
@@ -524,7 +524,7 @@ theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 N := by
 
 theorem conj_mem_Gamma1 {γ g : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (hg : g ∈ Gamma1 N) :
     γ * g * γ⁻¹ ∈ Gamma1 N := by
-  have hA0 : g ∈ Gamma0 N := Gamma1_in_Gamma0 N hg
+  have hA0 : g ∈ Gamma0 N := Gamma1_le_Gamma0 N hg
   set A₀ : Gamma0 N := ⟨g, hA0⟩
   set γ₀ : Gamma0 N := ⟨γ, hγ⟩
   have hA1 : A₀ ∈ Gamma1' N := by
@@ -752,7 +752,7 @@ theorem tσ_gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ht : ∀ v, v �
     Tσ σ (gen N t o) (gen N (ds N s ∘ t) o) := by
   cases o with
   | none => exact tσ_jf σ
-  | some v => exact tσ_fricke σ hs hσ (ht v.1 v.2)
+  | some v => exact tσ_fricke σ hs hσ (ht v.val v.property)
 
 include hs hσ in
 theorem tσ_ev (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ht : ∀ v, v ≠ 0 → t v ≠ 0)
@@ -763,7 +763,7 @@ theorem cw_gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (α : SL(2, ℤ))
     cw (gen N t o) α = gen N (vm N α ∘ t) o := by
   cases o with
   | none => exact cw_jf α
-  | some v => exact cw_fricke N (t v.1) α
+  | some v => exact cw_fricke N (t v.val) α
 
 theorem cw_aeval {ι : Type} (g : ι → ℍ → ℂ) (R : MvPolynomial ι ℂ) (α : SL(2, ℤ)) :
     cw (MvPolynomial.aeval g R) α = MvPolynomial.aeval (fun i => cw (g i) α) R := by
@@ -790,7 +790,7 @@ omit [NeZero N] in
 theorem gen_id_mem (o : Idx N) : gen N id o ∈ genSet N := by
   cases o with
   | none => exact Set.mem_insert _ _
-  | some v => exact Set.mem_insert_of_mem _ ⟨v.1, v.2, rfl⟩
+  | some v => exact Set.mem_insert_of_mem _ ⟨v.val, v.property, rfl⟩
 
 omit [NeZero N] in
 theorem aeval_mem_adjoin (R : MvPolynomial (Idx N) ℂ) :
@@ -897,7 +897,7 @@ theorem exists_ev_of_mem_adjoin {x : ℍ → ℂ} (hx : x ∈ Algebra.adjoin (kN
 omit [NeZero N] in
 theorem coeff_map_mem (R : MvPolynomial (Idx N) (kN N)) (m : Idx N →₀ ℕ) :
     (MvPolynomial.map (algebraMap (kN N) ℂ) R).coeff m ∈ kN N := by
-  rw [MvPolynomial.coeff_map]; exact (R.coeff m).2
+  rw [MvPolynomial.coeff_map]; exact (R.coeff m).property
 
 theorem descent {m : ℕ} {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
     (hinv : ∀ g ∈ CongruenceSubgroup.Gamma N, ∀ τ : ℍ, G (g • τ) = G τ)

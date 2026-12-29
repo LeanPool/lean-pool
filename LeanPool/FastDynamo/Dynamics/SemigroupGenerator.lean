@@ -416,7 +416,8 @@ theorem mem_generator_restrict_domain_iff (S : StronglyContinuousSemigroup X)
     exact ⟨y, tendsto_subtype_rng.1 hy⟩
   · rintro ⟨y, hy⟩
     have hyW : y ∈ W :=
-      hW.mem_of_tendsto hy (Eventually.of_forall fun h ↦ ((S.restrict W hinv).diffQuotient x h).2)
+      hW.mem_of_tendsto hy
+        (Eventually.of_forall fun h ↦ ((S.restrict W hinv).diffQuotient x h).property)
     exact ⟨⟨y, hyW⟩, tendsto_subtype_rng.2 hy⟩
 
 /-- On its domain the generator of the restriction of `S` to an invariant subspace `W` agrees

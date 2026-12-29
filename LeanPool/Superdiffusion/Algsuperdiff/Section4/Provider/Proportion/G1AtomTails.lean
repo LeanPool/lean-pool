@@ -90,7 +90,7 @@ variable {d : ℕ}
 
 /-- The `k`-th shell of a cutoff sample, as a measurable map. -/
 theorem measurable_shellCoord (k : ℤ) :
-    Measurable fun omega : Cutoff.CutoffSample d => omega.1 k :=
+    Measurable fun omega : Cutoff.CutoffSample d => omega.val k :=
   (measurable_pi_apply k).comp measurable_subtypeVal
 
 /-! ## 2. The two exponent identities
@@ -309,7 +309,7 @@ private theorem isBigOWith_valueLeg (M : ABKModel d) (k : ℤ) :
 /-- **The large-waves atom**: `X_k = 3^{(2-γ)k} ‖∇j_k‖_{W^{1,∞}(□_k)}`, the score
 field of `𝒢₁`'s first condition read at its own scale. -/
 def atomG1a (M : ABKModel d) (k : ℤ) (omega : Cutoff.CutoffSample d) : ℝ :=
-  Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.1 k)
+  Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.val k)
 
 theorem atomG1a_nonneg (M : ABKModel d) (k : ℤ) (omega : Cutoff.CutoffSample d) :
     0 ≤ atomG1a M k omega :=
@@ -347,7 +347,7 @@ theorem atomG1bScale_pos : 0 < atomG1bScale := by
 at the centre `z`. -/
 def atomG1b (M : ABKModel d) (k : ℤ) (z : Vec d)
     (omega : Cutoff.CutoffSample d) : ℝ :=
-  Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW2InfNormAt z k (omega.1 k)
+  Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW2InfNormAt z k (omega.val k)
 
 theorem measurable_atomG1b (M : ABKModel d) (k : ℤ) (z : Vec d) :
     Measurable (atomG1b M k z) :=
@@ -363,7 +363,7 @@ theorem isBigOWith_atomG1b (M : ABKModel d) (k : ℤ) (z : Vec d) :
       (atomG1b M k z) atomG1bScale := by
   have hbase : IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
       (fun omega : Cutoff.CutoffSample d =>
-        Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * w2Gauge k (omega.1 k))
+        Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * w2Gauge k (omega.val k))
       atomG1bScale := by
     have hsum : IsBigOWith M.P.toMeasure (gammaSigma 2)
         (fun omega : Cutoff.ShellSeq d =>
@@ -387,7 +387,7 @@ theorem isBigOWith_atomG1b (M : ABKModel d) (k : ℤ) (z : Vec d) :
     exact Provider.Stream.isBigOWith_cutoffSampleLaw_of_forall_eq_comp_val
       (fun _ => rfl) hdom
   have hmeas : Measurable fun omega : Cutoff.CutoffSample d =>
-      Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * w2Gauge k (omega.1 k) :=
+      Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * w2Gauge k (omega.val k) :=
     ((measurable_w2Gauge k).comp (measurable_shellCoord k)).const_mul _
   exact Provider.Stream.isBigOWith_comp_translateCutoffSample M z hmeas hbase
 

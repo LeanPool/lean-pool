@@ -44,6 +44,12 @@ noncomputable def gHncodecmpstrictnoreversendvStage1 (x v u : Var) (A : Class) {
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_y_ne_x : y ≠ x := by
     intro h
     exact
@@ -1090,6 +1096,12 @@ noncomputable def gHncodecmpkerptndvStage1 (v u : Var) (A : Class) {Result : Typ
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_ne_v : x ≠ v := by
     intro h
     exact
@@ -1548,6 +1560,18 @@ noncomputable def gHncodecmplnkerndvStage1 (A : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (h)
@@ -3123,6 +3147,9 @@ noncomputable def gHncodepredendsmemndvStage1 (x v u : Var) (A X : Class) {Resul
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
   have fresh_p_ne_x : p ≠ x := by
     intro h
     exact
@@ -3902,6 +3929,9 @@ noncomputable def gHnwcutcodetransportintocutsegndvStage1 (x y z v u : Var) (A :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_w :
+    w ∉ proofSupport :=
+    fresh_w
   have fresh_w_ne_x : w ≠ x := by
     intro h
     exact

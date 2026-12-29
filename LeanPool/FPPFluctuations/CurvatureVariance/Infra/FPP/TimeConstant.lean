@@ -121,7 +121,7 @@ theorem exists_ptNorm_eq_latticeTimeConstant {F : Measure ℝ≥0} [IsProbabilit
     (hF : Integrable (fun x : ℝ≥0 => (x : ℝ)) F) {P : Measure (Config m)}
     [IsProbabilityMeasure P] (hP : IsIIDWeights P F) {a c : ℝ} (ha : 0 < a) (hc : 0 < c)
     (hcheap : CheapPaths P a c) :
-    ∃ μ : PtNorm m, ∀ z : Vertex m, μ.1 (point z) = latticeTimeConstant P z := by
+    ∃ μ : PtNorm m, ∀ z : Vertex m, μ.val (point z) = latticeTimeConstant P z := by
   have hT := IsIIDWeights.measurePreserving_translate hP
   have hI := IsIIDWeights.integrable_passageTime hP hF
   exact exists_ptNorm_extend ha (latticeTimeConstant_nsmul hT hI) (latticeTimeConstant_add_le hT hI)
@@ -137,7 +137,7 @@ theorem exists_isTimeConstant_of_cheapPaths {F : Measure ℝ≥0} [IsProbability
     (hcheap : CheapPaths P a c) {C₀ c₀ : ℝ} (hc₀ : 0 < c₀)
     (hconc : PassageTimeConcentration P C₀ c₀) :
     ∃ μ : PtNorm m, IsTimeConstant P μ ∧ ∀ x : Vertex m,
-      Tendsto (fun n : ℕ => ∫ ω, |(passageTime ω 0 (n • x) : ℝ) / n - μ.1 (point x)| ∂P) atTop
+      Tendsto (fun n : ℕ => ∫ ω, |(passageTime ω 0 (n • x) : ℝ) / n - μ.val (point x)| ∂P) atTop
         (𝓝 0) := by
   have hT := IsIIDWeights.measurePreserving_translate hP
   have hI := IsIIDWeights.integrable_passageTime hP hF
@@ -166,7 +166,7 @@ theorem exists_tendsto_passageTime_div_of_cheapPaths {F : Measure ℝ≥0} [IsPr
       Tendsto (fun n : ℕ => ∫ ω, |(passageTime ω 0 ((n : ℤ), 0) : ℝ) / n - μ₁| ∂P) atTop
         (𝓝 0) := by
   obtain ⟨μ, hμ, hL1⟩ := exists_isTimeConstant_of_cheapPaths hF hP ha hc hcheap hc₀ hconc
-  refine ⟨μ.1 (point ((1, 0) : Vertex m)), apply_nonneg _ _, ?_, ?_⟩
+  refine ⟨μ.val (point ((1, 0) : Vertex m)), apply_nonneg _ _, ?_, ?_⟩
   · filter_upwards [hμ ((1, 0) : Vertex m)] with ω hω
     exact hω.congr fun n => by rw [nsmul_longitudinal]
   · exact (hL1 ((1, 0) : Vertex m)).congr fun n => by rw [nsmul_longitudinal]

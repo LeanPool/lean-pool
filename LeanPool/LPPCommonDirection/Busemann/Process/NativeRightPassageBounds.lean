@@ -39,14 +39,14 @@ theorem ae_native_passage_difference_bounds_right_of_support_face
     (η : InteriorDirection) (h : SupportTilt g)
     (hh : SupportsAt g η h.1)
     (hext : (∀ k : SupportTilt g,
-      SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
+      SupportsAt g η k.val → h.1.1 ≤ k.val.1) ∨
       (∀ k : SupportTilt g,
-        SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+        SupportsAt g η k.val → k.val.1 ≤ h.1.1))
     (hMean : ∀ i : Fin 2,
       (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
         -finiteTiltCoordinate h.1 i)
     (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ ≤ 1)
-    (hθface : ∀ ζ ∈ supportFace g h, (ζ.1.1 : ℝ) < θ) :
+    (hθface : ∀ ζ ∈ supportFace g h, (ζ.val.1 : ℝ) < θ) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ,
       (∀ n, (d n).1 + (d n).2 = n) →
       (∀ᶠ n : ℕ in atTop, θ ≤ ((d n).1 : ℝ) / (n : ℝ)) →
@@ -74,7 +74,7 @@ theorem ae_native_passage_difference_bounds_right_of_support_face
     dsimp [τ]
     linarith [hθface right hRight]
   have hτone : τ ≤ 1 := (le_of_lt hτθ).trans hθ1
-  have hτface : ∀ ζ ∈ supportFace g h, (ζ.1.1 : ℝ) < τ := by
+  have hτface : ∀ ζ ∈ supportFace g h, (ζ.val.1 : ℝ) < τ := by
     intro ζ hζ
     exact lt_of_le_of_lt (hRightMax ζ hζ) (by dsimp [τ]; linarith [hθface right hRight])
   have hEast := ae_native_strict_east_boundary_deficit μ hmoment hnonconstant

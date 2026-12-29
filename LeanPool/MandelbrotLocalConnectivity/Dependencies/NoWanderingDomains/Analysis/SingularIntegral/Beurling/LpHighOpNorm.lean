@@ -334,7 +334,8 @@ lemma eLpNorm_czOperator_beurling_Lp_high {p p' : ℝ≥0∞} (hp2 : 2 < p) (hp_
     have hhLp : MemLp h p volume := hh.memLp p
     -- `czOp r h ∈ L² ∩ L∞ ⊆ Lᵖ`.
     have hczL2 : MemLp (czOperator beurlingKernel r h) 2 volume :=
-      (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr (hh.memLp 2))
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+        (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr (hh.memLp 2))
           (ENNReal.mul_lt_top (by finiteness) (hh.memLp 2).eLpNorm_lt_top))
     -- The `L¹` operator eNorm bound: `‖czOp r h x‖ₑ ≤ ofReal(r⁻²)·‖h‖₁`.
     have hOpBoundE : ∀ x : ℂ, ‖czOperator beurlingKernel r h x‖ₑ

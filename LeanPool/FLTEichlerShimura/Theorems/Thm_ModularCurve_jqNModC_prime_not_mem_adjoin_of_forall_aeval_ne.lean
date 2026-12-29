@@ -151,7 +151,7 @@ theorem jqNModC_not_mem_adjoin_of_forall_aeval_ne
       (LaurentSeries K)) a)
   have hmemA : jqNModC K p ∈ Algebra.adjoin K ({jqModC K} : Set (LaurentSeries K)) := by
     rw [hcoe]
-    exact a.2
+    exact a.property
   rw [Algebra.adjoin_singleton_eq_range_aeval] at hmemA
   obtain ⟨P, hP⟩ := (AlgHom.mem_range _).mp hmemA
   exact h P hP

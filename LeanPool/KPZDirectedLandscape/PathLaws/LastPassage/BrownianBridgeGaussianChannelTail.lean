@@ -47,29 +47,31 @@ theorem brownianBridge_gaussian_channel_tail
         2 * c * pathAbsMax T w := by
     apply (ContinuousMap.norm_le _ (mul_nonneg (mul_nonneg (by norm_num) hc.le) (norm_nonneg _))).2
     intro u
-    let v : ℝ≥0 := ⟨u.1 - s, sub_nonneg.mpr u.2.1⟩
+    let v : ℝ≥0 := ⟨u.val - s, sub_nonneg.mpr u.property.1⟩
     have hv : v ≤ T := by
-      change u.1 - s ≤ t - s
-      linarith [u.2.2]
+      change u.val - s ≤ t - s
+      linarith [u.property.2]
     have hvbound := (pathAbsMax_le_iff_provider T w _).1 le_rfl v hv
     have hTbound := (pathAbsMax_le_iff_provider T w _).1 le_rfl T le_rfl
-    have hr0 : 0 ≤ (u.1 - s) / (t - s) := div_nonneg (sub_nonneg.mpr u.2.1) (sub_nonneg.mpr h.le)
-    have hr1 : (u.1 - s) / (t - s) ≤ 1 := by
+    have hr0 : 0 ≤ (u.val - s) / (t - s) :=
+        div_nonneg (sub_nonneg.mpr u.property.1) (sub_nonneg.mpr h.le)
+    have hr1 : (u.val - s) / (t - s) ≤ 1 := by
       apply (div_le_one₀ (sub_pos.mpr h)).2
-      linarith [u.2.2]
-    have habs : |(u.1 - s) / (t - s)| ≤ 1 := by rwa [abs_of_nonneg hr0]
+      linarith [u.property.2]
+    have habs : |(u.val - s) / (t - s)| ≤ 1 := by rwa [abs_of_nonneg hr0]
     change |brownianBridgePath h y x (c • w) u - brownianBridgePath h y x 0 u| ≤ _
     have heq : brownianBridgePath h y x (c • w) u - brownianBridgePath h y x 0 u =
-        c * (w v - ((u.1 - s) / (t - s)) * w T) := by
-      change (c * w v - ((u.1 - s) / (t - s)) * (c * w T) + y + ((u.1 - s) / (t - s)) * (x - y)) -
-        (0 - ((u.1 - s) / (t - s)) * 0 + y + ((u.1 - s) / (t - s)) * (x - y)) = _
+        c * (w v - ((u.val - s) / (t - s)) * w T) := by
+      change (c * w v - ((u.val - s) / (t - s)) * (c * w T) + y + ((u.val - s) / (t - s)) *
+          (x - y)) -
+        (0 - ((u.val - s) / (t - s)) * 0 + y + ((u.val - s) / (t - s)) * (x - y)) = _
       ring
     rw [heq, abs_mul, abs_of_pos hc]
-    have htri := abs_sub (w v) (((u.1 - s) / (t - s)) * w T)
+    have htri := abs_sub (w v) (((u.val - s) / (t - s)) * w T)
     rw [abs_mul] at htri
     have hm := mul_le_mul habs hTbound (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
-    have hbnd : |w v - ((u.1 - s) / (t - s)) * w T| ≤ 2 * pathAbsMax T w := by linarith
-    change |w v - ((u.1 - s) / (t - s)) * w T| ≤ 2 * ‖w.restrict (Icc 0 T)‖ at hbnd
+    have hbnd : |w v - ((u.val - s) / (t - s)) * w T| ≤ 2 * pathAbsMax T w := by linarith
+    change |w v - ((u.val - s) / (t - s)) * w T| ≤ 2 * ‖w.restrict (Icc 0 T)‖ at hbnd
     nlinarith [mul_le_mul_of_nonneg_left hbnd hc.le]
   -- Push the bridge event back to Wiener space and apply the reflected maximum tail.
   change ((W : Measure C(ℝ≥0, ℝ)).map (fun w => c • w)).map
@@ -103,14 +105,14 @@ theorem brownianBridge_affine_channel_tail
     (hW : IsBrownianReal (fun u w => w u) (W : Measure C(ℝ≥0, ℝ)))
     (a : ℝ) (ha : 0 < a) :
     (brownianBridgeLaw h y x (scaledPathLaw 2 W) : Measure C(Icc s t, ℝ))
-      {p | ∃ u : Icc s t, a ≤ |p u - (y + (u.1 - s) / (t - s) * (x - y))|} ≤
+      {p | ∃ u : Icc s t, a ≤ |p u - (y + (u.val - s) / (t - s) * (x - y))|} ≤
       ENNReal.ofReal (4 * Real.exp (-(a ^ 2) / (16 * (t - s)))) := by
   -- A pointwise deviation is bounded by the compact-interval supremum.
   refine (measure_mono ?_).trans (brownianBridge_gaussian_channel_tail h y x W hW a ha)
   rintro p ⟨u, hu⟩
   have hc : brownianBridgePath h y x 0 u =
-      y + (u.1 - s) / (t - s) * (x - y) := by
-    change (0 : ℝ) - ((u.1 - s) / (t - s)) * 0 + y + ((u.1 - s) / (t - s)) * (x - y) = _
+      y + (u.val - s) / (t - s) * (x - y) := by
+    change (0 : ℝ) - ((u.val - s) / (t - s)) * 0 + y + ((u.val - s) / (t - s)) * (x - y) = _
     ring
   have hn := ContinuousMap.norm_coe_le_norm (p - brownianBridgePath h y x 0) u
   apply hu.trans

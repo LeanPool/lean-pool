@@ -48,6 +48,12 @@ noncomputable def gWecutisobranchccknfdvStage1 (x y z v u : Var) (D R S : Class)
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_b :
+    b ∉ proofSupport :=
+    fresh_b
   have fresh_a_ne_y : a ≠ y := by
     intro h
     exact

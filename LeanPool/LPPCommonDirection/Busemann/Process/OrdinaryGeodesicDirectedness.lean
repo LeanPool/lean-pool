@@ -33,8 +33,8 @@ open scoped ENNReal NNReal Topology
 namespace LPP.Busemann
 
 private theorem dense_directions_approach (D ξ : ℕ → InteriorDirection) (hD : DenseRange D)
-    (target : Quadrant) (hξ : Tendsto (fun n => (ξ n).1) atTop (𝓝 target)) :
-    ∃ i : ℕ → ℕ, Tendsto (fun n => (D (i n)).1) atTop (𝓝 target) := by
+    (target : Quadrant) (hξ : Tendsto (fun n => (ξ n).val) atTop (𝓝 target)) :
+    ∃ i : ℕ → ℕ, Tendsto (fun n => (D (i n)).val) atTop (𝓝 target) := by
   let radius (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
   have hpos (n : ℕ) : 0 < radius n := by dsimp [radius]; positivity
   choose i hi using fun n => hD.exists_dist_lt (ξ n) (hpos n)
@@ -50,7 +50,7 @@ private theorem upper_limsup_of_barrier
     (left right : InteriorDirection) (hFace : approachesFaceInterval d left right)
     (hOrder : pathSoutheastLE γ ψ) :
     let a : ℕ → ℝ := fun n => (((γ n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)
-    (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) a → limsup a atTop ≤ (right.1.1 : ℝ) := by
+    (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) a → limsup a atTop ≤ (right.val.1 : ℝ) := by
   intro a hBelow
   let ratio (n : ℕ) : ℝ := ((d n).1 : ℝ) / (n : ℝ)
   have hComp (n : ℕ) : a n ≤ ratio n := by
@@ -85,7 +85,7 @@ private theorem upper_limsup_of_barrier
     limsup_le_limsup (Filter.Eventually.of_forall hComp)
       hBelow.isCoboundedUnder_le hRatioBounded
   have hLen (n : ℕ) : (d n).1 + (d n).2 = n := (hEnd n).1
-  have hRight : limsup ratio atTop ≤ (right.1.1 : ℝ) := by
+  have hRight : limsup ratio atTop ≤ (right.val.1 : ℝ) := by
     simpa only [ratio, hLen] using hFace.2.2
   exact hLim.trans hRight
 
@@ -97,22 +97,22 @@ private theorem interior_clusters_in_support_faces
     (hL hR : InteriorDirection → SupportTilt g)
     (left right : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hEndpoints : ∀ ξ : InteriorDirection,
       left ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
       right ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
       ∀ η : InteriorDirection,
         η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-          (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+          (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (hGradient : ∀ n, hL (D n) = hR (D n))
     (b : ℝ) (hbPos : 0 < b) (hbLtOne : b < 1) (a : ℕ → ℝ) (v : ℕ → ℝ × ℝ)
     (hCluster : ∀ η, MapClusterPt η atTop v → b ≤ η.1 ∧ η.1 ≤ limsup a atTop ∧ η.1 + η.2 = 1)
-    (hCompareLimit : ∀ k, b < ((left (D k)).1.1 : ℝ) →
-      limsup a atTop ≤ ((right (D k)).1.1 : ℝ)) :
+    (hCompareLimit : ∀ k, b < ((left (D k)).val.1 : ℝ) →
+      limsup a atTop ≤ ((right (D k)).val.1 : ℝ)) :
     ∃ ξ : InteriorDirection, ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
-      ∃ ηI : InteriorDirection, (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
+      ∃ ηI : InteriorDirection, (((ηI.val.1 : ℝ), (ηI.val.2 : ℝ)) : ℝ × ℝ) = η ∧
         ηI ∈ supportFacesUnion g (hL ξ) (hR ξ) := by
   obtain ⟨hCont, hHom, hConc⟩ := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   let β : InteriorDirection :=
@@ -122,19 +122,19 @@ private theorem interior_clusters_in_support_faces
           rw [Real.coe_toNNReal _ hbPos.le,
             Real.coe_toNNReal _ (sub_nonneg.mpr hbLtOne.le)]
           ring⟩⟩
-  have hβ : (β.1.1 : ℝ) = b := Real.coe_toNNReal _ hbPos.le
+  have hβ : (β.val.1 : ℝ) = b := Real.coe_toNNReal _ hbPos.le
   let ξ := right β
-  have hReciprocal : SupportsAt g β (hL ξ).1 :=
+  have hReciprocal : SupportsAt g β (hL ξ).val :=
     support_left_at_right_endpoint_of_extreme_face
       g hHom hL hR left right hExtreme
       (fun ζ η => (hEndpoints ζ).2.2 η) β
-  have hLeftBound : (left ξ).1.1 ≤ β.1.1 :=
+  have hLeftBound : (left ξ).val.1 ≤ β.val.1 :=
     (((hEndpoints ξ).2.2 β).mp (Or.inl hReciprocal)).1
   obtain ⟨i, hiSide, hiConv⟩ := exists_dense_directions_from_right D hDense ξ
   have hStrictGap (n : ℕ) : b < ((left (D (i n))).1.1 : ℝ) := by
     let ζ := D (i n)
     have hFaceR : ∀ q ∈ supportFace g (hR β),
-        (q.1.1 : ℝ) ≤ (ξ.1.1 : ℝ) := by
+        (q.val.1 : ℝ) ≤ (ξ.val.1 : ℝ) := by
       intro q hq
       have hq' := (((hEndpoints β).2.2 q).mp (Or.inr hq)).2
       exact_mod_cast hq'
@@ -162,20 +162,20 @@ private theorem interior_clusters_in_support_faces
     (fun ζ η => (hEndpoints ζ).2.2 η) ξ
     (fun n => D (i n)) hiConv (fun n => (hiSide n).le)
   have hRightCoord : Tendsto (fun n => ((right (D (i n))).1.1 : ℝ))
-      atTop (𝓝 ((right ξ).1.1 : ℝ)) := by
+      atTop (𝓝 ((right ξ).val.1 : ℝ)) := by
     have hc : Continuous (fun ζ : InteriorDirection => (ζ.1.1 : ℝ)) := by fun_prop
     exact (hc.tendsto (right ξ)).comp hRightLimit
-  have hUpper : limsup a atTop ≤ ((right ξ).1.1 : ℝ) :=
+  have hUpper : limsup a atTop ≤ ((right ξ).val.1 : ℝ) :=
     ge_of_tendsto' hRightCoord hOutward
   refine ⟨ξ, ?_⟩
   intro η hη
   have hc := hCluster η hη
   have hηLow : b ≤ η.1 := hc.1
-  have hηHigh : η.1 ≤ ((right ξ).1.1 : ℝ) := hc.2.1.trans hUpper
+  have hηHigh : η.1 ≤ ((right ξ).val.1 : ℝ) := hc.2.1.trans hUpper
   have hηPos : 0 < η.1 := hbPos.trans_le hηLow
-  have hRightLtOne : ((right ξ).1.1 : ℝ) < 1 := by
-    have hp : (0 : ℝ) < ((right ξ).1.2 : ℝ) := by exact_mod_cast (right ξ).2.2.1
-    linarith only [(right ξ).2.2.2, hp]
+  have hRightLtOne : ((right ξ).val.1 : ℝ) < 1 := by
+    have hp : (0 : ℝ) < ((right ξ).val.2 : ℝ) := by exact_mod_cast (right ξ).property.2.1
+    linarith only [(right ξ).property.2.2, hp]
   have hηSecondPos : 0 < η.2 := by
     linarith only [hc.2.2, hηHigh, hRightLtOne]
   let ηI : InteriorDirection :=
@@ -184,18 +184,18 @@ private theorem interior_clusters_in_support_faces
         rw [Real.coe_toNNReal _ hηPos.le,
           Real.coe_toNNReal _ hηSecondPos.le]
         exact hc.2.2⟩⟩
-  have hηI : (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η := by
+  have hηI : (((ηI.val.1 : ℝ), (ηI.val.2 : ℝ)) : ℝ × ℝ) = η := by
     apply Prod.ext <;>
       simp only [ηI, Real.coe_toNNReal _ hηPos.le,
         Real.coe_toNNReal _ hηSecondPos.le]
-  have hηCoord : (ηI.1.1 : ℝ) = η.1 := congrArg Prod.fst hηI
+  have hηCoord : (ηI.val.1 : ℝ) = η.1 := congrArg Prod.fst hηI
   refine ⟨ηI, hηI, ?_⟩
   apply ((hEndpoints ξ).2.2 ηI).mpr
   constructor
   · apply NNReal.coe_le_coe.mp
     rw [hηCoord]
-    have hl : ((left ξ).1.1 : ℝ) ≤ b := by
-      have hh : ((left ξ).1.1 : ℝ) ≤ (β.1.1 : ℝ) := by
+    have hl : ((left ξ).val.1 : ℝ) ≤ b := by
+      have hh : ((left ξ).val.1 : ℝ) ≤ (β.val.1 : ℝ) := by
         exact_mod_cast hLeftBound
       rwa [hβ] at hh
     exact hl.trans hηLow
@@ -215,8 +215,8 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
     (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
     ∃ g : Quadrant → ℝ, IsExpectedRateShape μ g ∧
     ∃ hL hR : InteriorDirection → SupportTilt g, (∀ ξ : InteriorDirection,
-        SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-        ∀ h : SupportTilt g, SupportsAt g ξ h.1 → (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) ∧
+        SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+        ∀ h : SupportTilt g, SupportsAt g ξ h.1 → (hL ξ).val.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).val.1) ∧
     ∃ A : Set LPPDifferentiability.Environment, MeasurableSet A ∧ environmentLaw μ A = 1 ∧
       ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice, γ 0 = u → (∀ n : ℕ,
           γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨ γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
@@ -227,8 +227,8 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
             ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((0 : ℝ), (1 : ℝ))) ∨
           (ξ = ((1 : ℝ≥0), (0 : ℝ≥0)) ∧
             ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((1 : ℝ), (0 : ℝ))) ∨
-          ∃ ξI : InteriorDirection, ξI.1 = ξ ∧ ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
-              ∃ ηI : InteriorDirection, (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
+          ∃ ξI : InteriorDirection, ξI.val = ξ ∧ ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
+              ∃ ηI : InteriorDirection, (((ηI.val.1 : ℝ), (ηI.val.2 : ℝ)) : ℝ × ℝ) = η ∧
                 ηI ∈ supportFacesUnion g (hL ξI) (hR ξI)) := by
   classical
   have hMomentSource := hmoment
@@ -285,8 +285,8 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
           ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((0 : ℝ), (1 : ℝ))) ∨
         (ξ = ((1 : ℝ≥0), (0 : ℝ≥0)) ∧
           ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((1 : ℝ), (0 : ℝ))) ∨
-        ∃ ξI : InteriorDirection, ξI.1 = ξ ∧ ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
-            ∃ ηI : InteriorDirection, (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
+        ∃ ξI : InteriorDirection, ξI.val = ξ ∧ ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
+            ∃ ηI : InteriorDirection, (((ηI.val.1 : ℝ), (ηI.val.2 : ℝ)) : ℝ × ℝ) = η ∧
               ηI ∈ supportFacesUnion g (hL ξI) (hR ξI)) := by
     let a : ℕ → ℝ := fun n => (((γ n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)
     let v : ℕ → ℝ × ℝ := fun n =>
@@ -395,7 +395,7 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
     obtain ⟨ξ, hFaces⟩ := interior_clusters_in_support_faces μ hμ hMomentSource g hg D hDense
       hL hR left right hExtreme hEndpoints (fun n => (hGradient n).1)
       b hbPos hbLtOne a v hCluster hCompareLimit
-    exact ⟨ξ.1, ξ.2.2.2, Or.inr (Or.inr ⟨ξ, rfl, hFaces⟩)⟩
+    exact ⟨ξ.val, ξ.property.2.2, Or.inr (Or.inr ⟨ξ, rfl, hFaces⟩)⟩
   -- A compact-image full subset gives one measurable physical event for
   -- every signed start and ordinary maximizing ray at once.
   have hContinuous : Continuous (processEnvironment : ProcessSample →

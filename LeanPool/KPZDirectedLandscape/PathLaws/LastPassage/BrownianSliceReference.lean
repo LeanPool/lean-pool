@@ -27,7 +27,7 @@ theorem prefixSliceValue_zero {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
   -- Read the collapsed physical interval as a zero-duration bulk value.
   have h := lastPassage_prefix_readout k (fun i => B i ω) ℓ 0 A A (le_refl A)
   have he : (⟨A - A, sub_nonneg.mpr (le_refl A)⟩ : ℝ≥0) = 0 := by
-    apply Subtype.ext
+    apply NNReal.eq
     simp
   rw [he] at h
   simpa [prefixSliceValue] using h.trans (shortExitBulkValue_zero_duration k _)
@@ -40,7 +40,7 @@ theorem suffixSliceValue_zero {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
   -- Read the collapsed physical interval as a zero-duration bulk value.
   have h := lastPassage_suffix_readout k (fun i => B i ω) j 0 C C (le_refl C)
   have he : (⟨C - C, sub_nonneg.mpr (le_refl C)⟩ : ℝ≥0) = 0 := by
-    apply Subtype.ext
+    apply NNReal.eq
     simp
   rw [he] at h
   simpa [suffixSliceValue] using h.trans (shortExitBulkValue_zero_duration k _)
@@ -153,7 +153,7 @@ theorem brownian_slice_scaled_log_time_barrier :
       (le_add_of_nonneg_right t.coe_nonneg)
     have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t
       := by
-      apply Subtype.ext
+      apply NNReal.eq
       simp
     rw [he] at h
     exact h
@@ -163,7 +163,7 @@ theorem brownian_slice_scaled_log_time_barrier :
     have h := lastPassage_suffix_readout k (fun i => B i ω) j extra C (C - t)
       (sub_le_self C t.coe_nonneg)
     have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t := by
-      apply Subtype.ext
+      apply NNReal.eq
       simp
     rw [he] at h
     exact h
@@ -253,7 +253,7 @@ private theorem reference_upper (k : ℕ+) (T : ℝ≥0) (hT : 0 < T)
   -- The logarithmic coordinate sends the scaled exponential time back to t.
   have htime : (NNReal.mk (Real.sqrt (T : ℝ)) hr.le) ^ 2 *
       Real.toNNReal (Real.exp (Real.log ((t : ℝ) / (T : ℝ)))) = t := by
-    apply Subtype.ext
+    apply NNReal.eq
     change (Real.sqrt (T : ℝ)) ^ 2 * (Real.toNNReal (Real.exp (Real.log ((t : ℝ) / (T : ℝ)))) : ℝ)
       = (t : ℝ)
     rw [Real.exp_log hratio, Real.coe_toNNReal _ hratio.le, Real.sq_sqrt hTr.le]

@@ -204,7 +204,7 @@ theorem levelDatum_in_dual {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens
           L w = ∫ᵛ x, wt (x : Fin n → ℝ) ∂<•α := by
     intro w hw wt hwt hwte
     obtain ⟨-, hId, hIp, hIm, heq⟩ :=
-      hlaw k hk (w : SobolevSpace Ω p) w.2 hw wt hwt hwte
+      hlaw k hk (w : SobolevSpace Ω p) w.property hw wt hwt hwte
     have hIp' : (βp k : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure.Integrable
         (fun x => wt (x : Fin n → ℝ)) := by
       simpa [VectorMeasure.Integrable] using hIp

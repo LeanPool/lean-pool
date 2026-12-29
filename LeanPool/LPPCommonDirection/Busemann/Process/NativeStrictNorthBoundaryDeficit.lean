@@ -39,11 +39,11 @@ theorem ae_native_strict_north_boundary_deficit (μ : Measure ℝ) [IsProbabilit
     (processShift z) P P) (B : Lattice → Lattice → ProcessSample → ℝ) (hB :
     isShiftCovariantCocycle P processShift B) (hInt : ∀ x y, Integrable (B x y) P) (hRec :
     recoversWeightMapAE P processEnvironment B) (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
-    (η : InteriorDirection) (h : SupportTilt g) (hh : SupportsAt g η h.1) (hext : (∀ k :
-    SupportTilt g, SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨ (∀ k : SupportTilt g, SupportsAt g η k.1
-    → k.1.1 ≤ h.1.1)) (hMean : ∀ i : Fin 2, (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
-    -finiteTiltCoordinate h.1 i) (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (hθface : ∀ ζ ∈ supportFace g
-    h, θ < (ζ.1.1 : ℝ)) : ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ, (∀ n, (d n).1 + (d n).2 = n) →
+    (η : InteriorDirection) (h : SupportTilt g) (hh : SupportsAt g η h.val) (hext : (∀ k :
+    SupportTilt g, SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨ (∀ k : SupportTilt g, SupportsAt g η
+    k.val → k.val.1 ≤ h.val.1)) (hMean : ∀ i : Fin 2, (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
+    -finiteTiltCoordinate h.val i) (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (hθface : ∀ ζ ∈ supportFace g
+    h, θ < (ζ.val.1 : ℝ)) : ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ, (∀ n, (d n).1 + (d n).2 = n) →
     (∀ᶠ n : ℕ in atTop, ((d n).1 : ℝ) / (n : ℝ) ≤ θ) → ∀ᶠ n : ℕ in atTop, 0 < n ∧ (let v : Lattice
     := x + (((d n).1 : ℤ), ((d n).2 : ℤ))
          let N : Environment := fun z =>
@@ -66,7 +66,7 @@ theorem ae_native_strict_north_boundary_deficit (μ : Measure ℝ) [IsProbabilit
   obtain ⟨left, right, hLeft, hRight, _, _, hContact⟩ :=
     exists_support_face_interval_with_contact_characterization
       g hGeometry.1 hConc hHom h hGaps.1 hGaps.2
-  obtain ⟨ζ, hζ⟩ := h.2
+  obtain ⟨ζ, hζ⟩ := h.property
   have hMajorant := ((supportsAt_iff_through_origin_majorant_and_contact g ζ h.1 hHom).mp hζ).1
   have hConeSep : θ < (left.1.1 : ℝ) := hθface left hLeft
   have hProfiles := ae_native_restrictedNE_shape_profiles
@@ -95,14 +95,14 @@ theorem ae_native_strict_north_boundary_deficit (μ : Measure ℝ) [IsProbabilit
   have hPinned := ae_canonical_drift_pinned_at_extreme_support
     μ ⟨p, hp, hmomentp⟩ P hMarginal hShift B hB hInt hRec g hg η h hh hext hMean
   change ∀ᵐ s ∂P, SupportsAt g η (-u 0 s, -u 1 s) ∧
-    ∀ i : Fin 2, u i s = -finiteTiltCoordinate h.1 i at hPinned
+    ∀ i : Fin 2, u i s = -finiteTiltCoordinate h.val i at hPinned
   -- One event is fixed before every signed start and oscillating endpoint sequence.
   filter_upwards [hProfiles, hOrdinary, hTriangle, hPinned, hB.2.2, hRec]
     with s hprofiles hs ht hpin ha hr
   intro x d hlen hratio
-  have hu0 : u 0 s = -h.1.1 := by
+  have hu0 : u 0 s = -h.val.1 := by
     simpa only [finiteTiltCoordinate, Fin.val_zero, ite_true] using hpin.2 0
-  have hu1 : u 1 s = -h.1.2 := by
+  have hu1 : u 1 s = -h.val.2 := by
     simpa only [finiteTiltCoordinate, Fin.val_one, one_ne_zero, ite_false] using hpin.2 1
   let q : ℝ → Quadrant := fun t => (Real.toNNReal t, Real.toNNReal (1 - t))
   have hContinuous : Continuous (fun t : ℝ => g (q t)) :=
@@ -125,10 +125,10 @@ theorem ae_native_strict_north_boundary_deficit (μ : Measure ℝ) [IsProbabilit
       intro n; simp only [axis, zero_add]) (fun n : ℕ => n) strictMono_id 0 hAxisRatio
   -- The exact axis uses the actual full-invariant triangle estimate and pinning.
   have hAxisCocycle : Tendsto (fun n : ℕ => B x (x + ((0 : ℤ), (n : ℤ))) s / (n : ℝ))
-      atTop (𝓝 (-h.1.2)) := by
+      atTop (𝓝 (-h.val.2)) := by
     refine tendsto_normalized_along_finite_sets Δ (fun n => ((0 : ℤ), (n : ℤ)))
       (fun n => natural_point_mem_lattice_triangle (d := (0, n)) (by simp))
-      (fun z => B x (x + z) s) (fun z => u 0 s * (z.1 : ℝ) + u 1 s * (z.2 : ℝ)) (-h.1.2) ?_ (ht x)
+      (fun z => B x (x + z) s) (fun z => u 0 s * (z.1 : ℝ) + u 1 s * (z.2 : ℝ)) (-h.val.2) ?_ (ht x)
     intro n
     simp [hu0, hu1]
   have hAxisDeficit : ∀ᶠ n : ℕ in atTop, 0 < n ∧
@@ -202,9 +202,9 @@ theorem ae_native_strict_north_boundary_deficit (μ : Measure ℝ) [IsProbabilit
     simpa only [hlen, q, Real.coe_toNNReal _ ht01.1] using hratioν
   have hProfilesν := hprofiles x (q t) hunit (fun j => d (ν j)) hpositive hsize hratioSize
   let H : ℝ := sSup ((fun a : ℝ =>
-    g (Real.toNNReal (t - a), Real.toNNReal (1 - t)) - h.1.1 * a) '' Set.Icc 0 t)
+    g (Real.toNNReal (t - a), Real.toNNReal (1 - t)) - h.val.1 * a) '' Set.Icc 0 t)
   let V : ℝ := sSup ((fun a : ℝ =>
-    g (Real.toNNReal t, Real.toNNReal (1 - t - a)) - h.1.2 * a) '' Set.Icc 0 (1 - t))
+    g (Real.toNNReal t, Real.toNNReal (1 - t - a)) - h.val.2 * a) '' Set.Icc 0 (1 - t))
   let RN : ℕ → ℝ := fun j => restrictedNE (processEnvironment s) (fun a b => B a b s)
     x (d (ν j)) 0 (by simpa using (hpositive j).1)
   let RE : ℕ → ℝ := fun j => restrictedNE (processEnvironment s) (fun a b => B a b s)

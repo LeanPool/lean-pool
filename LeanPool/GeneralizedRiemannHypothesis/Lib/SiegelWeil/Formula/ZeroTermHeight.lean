@@ -213,7 +213,7 @@ lemma norm_zeroTerm_vacElem_pos g : 0 < ‖P.lagrangian.zeroTerm T
   (splitWeil S T (g, 1) (vacElem _))‖ := by
   simp only [pairWeil, one_mul, pairChar_apply, SubmonoidClass.coe_pow,
     _root_.pow_apply, Circle.coe_pow, OneMemClass.coe_one,
-    ContinuousMonoidHom.one_toFun, Circle.coe_one, inv_one, mul_one, MonoidHom.coe_mk,
+    _root_.one_apply, Circle.coe_one, inv_one, mul_one, MonoidHom.coe_mk,
     OneHom.coe_mk, map_one, one_pow, one_smul, zeroTerm_lagrangian_eq_theta, θ_apply,
     norm_pos_iff, ne_eq]; generalize P.homSource T = P,
     G.onHom (g, 1) (s' := t) = g

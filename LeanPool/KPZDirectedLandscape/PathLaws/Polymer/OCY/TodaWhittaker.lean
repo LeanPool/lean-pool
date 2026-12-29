@@ -52,7 +52,7 @@ has an integrable negative exponential. -/
 theorem whittaker_weight_integrable (N : ℕ) (x : TodaState N)
     (a : ℝ) (ha : 0 < a) :
     Integrable (fun u : TriangleCoordinates N => Real.exp (-a * whittakerEnergy N x u)) := by
-  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) + 1 : ℕ) : ℝ) *
+  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.val + 1)) + 1 : ℕ) : ℝ) *
     (N + 1 : ℕ)
   have hC : 0 < C := by dsimp only [C]; positivity
   have hc : 0 < a / C := div_pos ha hC
@@ -98,7 +98,7 @@ theorem exists_continuous_whittaker_values (N : ℕ) :
   rw [heq]
   apply continuous_iff_continuousAt.mpr
   intro x₀
-  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) + 1 : ℕ) : ℝ) *
+  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.val + 1)) + 1 : ℕ) : ℝ) *
     (N + 1 : ℕ)
   have hC : 0 < C := by dsimp only [C]; positivity
   let bound : TriangleCoordinates N → ℝ := fun u =>
@@ -134,7 +134,7 @@ theorem whittaker_weight_derivatives_locally_dominated (N : ℕ) (n : ℕ) (x : 
     ∃ g : TriangleCoordinates N → ℝ, Integrable g ∧
       ∀ y ∈ Metric.ball x 1, ∀ u,
         ‖iteratedFDeriv ℝ n (fun z => Real.exp (-whittakerEnergy N z u)) y‖ ≤ g u := by
-  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) + 1 : ℕ) : ℝ) *
+  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.val + 1)) + 1 : ℕ) : ℝ) *
     (N + 1 : ℕ)
   have hC : 0 < C := by dsimp only [C]; positivity
   let A : ℝ := (n.factorial : ℝ) * (2 ^ n * (n.factorial : ℝ) * Real.exp (1 / 2))
@@ -204,8 +204,8 @@ theorem whittaker_values_iteratedFDeriv (N : ℕ) (ψ : TodaState N → ℝ)
 /-- The free indices at the next rank split into the lower triangle and its
 last free row, as in O'Connell, equation `ior`. -/
 noncomputable def triangleIndexSplit (N : ℕ) :
-    ((Σ k : Fin N, Fin (k.1 + 1)) ⊕ Fin (N + 1)) ≃
-      (Σ k : Fin (N + 1), Fin (k.1 + 1)) :=
+    ((Σ k : Fin N, Fin (k.val + 1)) ⊕ Fin (N + 1)) ≃
+      (Σ k : Fin (N + 1), Fin (k.val + 1)) :=
   Equiv.ofBijective
     (Sum.elim (fun a => ⟨a.1.castSucc, a.2⟩) (fun i => ⟨Fin.last N, i⟩)) (by
     constructor
@@ -216,26 +216,26 @@ noncomputable def triangleIndexSplit (N : ℕ) :
         | inl b =>
           rcases a with ⟨k, i⟩
           rcases b with ⟨l, j⟩
-          have hkl : k = l := Fin.ext (congrArg (fun z => z.1.1) hab)
+          have hkl : k = l := Fin.ext (congrArg (fun z => z.1.val) hab)
           subst l
-          have hij : i = j := Fin.ext (congrArg (fun z => z.2.1) hab)
+          have hij : i = j := Fin.ext (congrArg (fun z => z.2.val) hab)
           subst j
           rfl
         | inr b =>
-          have h := congrArg (fun z => z.1.1) hab
-          have hk := a.1.2
+          have h := congrArg (fun z => z.1.val) hab
+          have hk := a.1.isLt
           dsimp at h
           omega
       | inr a =>
         cases b with
         | inl b =>
-          have h := congrArg (fun z => z.1.1) hab
-          have hk := b.1.2
+          have h := congrArg (fun z => z.1.val) hab
+          have hk := b.1.isLt
           dsimp at h
           omega
         | inr b =>
           congr 1
-          exact Fin.ext (congrArg (fun z => z.2.1) hab)
+          exact Fin.ext (congrArg (fun z => z.2.val) hab)
     · rintro ⟨k, i⟩
       revert i
       refine Fin.lastCases ?_ (fun k => ?_) k
@@ -249,8 +249,8 @@ coordinate reindexing, with the lower triangle followed by its last free row. -/
 noncomputable def triangleCoordinatesEquiv (N : ℕ) :
     TriangleCoordinates N × TodaState N ≃ᵐ TriangleCoordinates (N + 1) :=
   (MeasurableEquiv.sumPiEquivProdPi
-    (fun _ : (Σ k : Fin N, Fin (k.1 + 1)) ⊕ Fin (N + 1) => ℝ)).symm.trans
-      (MeasurableEquiv.piCongrLeft (fun _ : Σ k : Fin (N + 1), Fin (k.1 + 1) => ℝ)
+    (fun _ : (Σ k : Fin N, Fin (k.val + 1)) ⊕ Fin (N + 1) => ℝ)).symm.trans
+      (MeasurableEquiv.piCongrLeft (fun _ : Σ k : Fin (N + 1), Fin (k.val + 1) => ℝ)
         (triangleIndexSplit N))
 
 /-- The coordinate split of O'Connell, equation `ior`, preserves product
@@ -258,15 +258,15 @@ Lebesgue volume. -/
 theorem triangleCoordinatesEquiv_measurePreserving (N : ℕ) :
     MeasurePreserving (triangleCoordinatesEquiv N) volume volume := by
   exact (volume_measurePreserving_piCongrLeft
-    (fun _ : Σ k : Fin (N + 1), Fin (k.1 + 1) => ℝ) (triangleIndexSplit N)).comp
+    (fun _ : Σ k : Fin (N + 1), Fin (k.val + 1) => ℝ) (triangleIndexSplit N)).comp
       (volume_measurePreserving_sumPiEquivProdPi_symm
-        (fun _ : (Σ k : Fin N, Fin (k.1 + 1)) ⊕ Fin (N + 1) => ℝ))
+        (fun _ : (Σ k : Fin N, Fin (k.val + 1)) ⊕ Fin (N + 1) => ℝ))
 
 /-- The lower triangular entries are unchanged by the split in O'Connell `ior`. -/
 theorem triangleCoordinatesEquiv_lower (N : ℕ) (u : TriangleCoordinates N) (y : TodaState N)
-    (k : Fin N) (i : Fin (k.1 + 1)) :
+    (k : Fin N) (i : Fin (k.val + 1)) :
     triangleCoordinatesEquiv N (u, y) ⟨k.castSucc, i⟩ = u ⟨k, i⟩ := by
-  change (Equiv.piCongrLeft (fun _ : Σ k : Fin (N + 1), Fin (k.1 + 1) => ℝ)
+  change (Equiv.piCongrLeft (fun _ : Σ k : Fin (N + 1), Fin (k.val + 1) => ℝ)
     (triangleIndexSplit N) (Sum.elim u y)) (triangleIndexSplit N (Sum.inl ⟨k, i⟩)) = _
   rw [Equiv.piCongrLeft_apply_apply]
   rfl
@@ -274,7 +274,7 @@ theorem triangleCoordinatesEquiv_lower (N : ℕ) (u : TriangleCoordinates N) (y 
 /-- The last free row is the row variable in O'Connell `ior`. -/
 theorem triangleCoordinatesEquiv_top (N : ℕ) (u : TriangleCoordinates N) (y : TodaState N)
     (i : Fin (N + 1)) : triangleCoordinatesEquiv N (u, y) ⟨Fin.last N, i⟩ = y i := by
-  change (Equiv.piCongrLeft (fun _ : Σ k : Fin (N + 1), Fin (k.1 + 1) => ℝ)
+  change (Equiv.piCongrLeft (fun _ : Σ k : Fin (N + 1), Fin (k.val + 1) => ℝ)
     (triangleIndexSplit N) (Sum.elim u y)) (triangleIndexSplit N (Sum.inr i)) = _
   rw [Equiv.piCongrLeft_apply_apply]
   rfl
@@ -282,7 +282,7 @@ theorem triangleCoordinatesEquiv_top (N : ℕ) (u : TriangleCoordinates N) (y : 
 /-- Below the fixed last row, the coordinate split in O'Connell `ior` agrees
 with the same triangular entries at the preceding rank. -/
 theorem triangleEntry_coordinate_split (N : ℕ) (x : TodaState (N + 1))
-    (u : TriangleCoordinates N) (y : TodaState N) (k : Fin (N + 1)) (i : Fin (k.1 + 1)) :
+    (u : TriangleCoordinates N) (y : TodaState N) (k : Fin (N + 1)) (i : Fin (k.val + 1)) :
     triangleEntry (N + 1) x (triangleCoordinatesEquiv N (u, y)) k.castSucc i =
       triangleEntry N y u k i := by
   revert i
@@ -293,7 +293,7 @@ theorem triangleEntry_coordinate_split (N : ℕ) (x : TodaState (N + 1))
     exact triangleCoordinatesEquiv_top N u y i
   · intro i
     simp only [triangleEntry, Fin.val_castSucc]
-    rw [dite_eq_left (lt_trans k.2 (Nat.lt_succ_self N)), dite_eq_left k.2]
+    rw [dite_eq_left (lt_trans k.isLt (Nat.lt_succ_self N)), dite_eq_left k.isLt]
     exact triangleCoordinatesEquiv_lower N u y k i
 
 /-- O'Connell, equation `ior`: splitting off the last free row splits the
@@ -361,10 +361,11 @@ theorem whittaker_value_succ_integral (N : ℕ) (x : TodaState (N + 1))
 whose zero-drift Whittaker value is one. -/
 theorem whittaker_value_zero_iff (x : TodaState 0) (r : ℝ) :
     whittakerValue 0 x r ↔ r = 1 := by
-  let : ∀ a : (Σ k : Fin 0, Fin (k.1 + 1)), IsProbabilityMeasure (volume : Measure ℝ) :=
+  let : ∀ a : (Σ k : Fin 0, Fin (k.val + 1)), IsProbabilityMeasure (volume : Measure ℝ) :=
     fun a => Fin.elim0 a.1
   have : IsProbabilityMeasure (volume : Measure (TriangleCoordinates 0)) := by
-    change IsProbabilityMeasure (Measure.pi fun _ : Σ k : Fin 0, Fin (k.1 + 1) => (volume : Measure
+    change IsProbabilityMeasure (Measure.pi fun _ : Σ k : Fin 0, Fin (k.val +
+        1) => (volume : Measure
       ℝ))
     infer_instance
   have hvalue : whittakerValue 0 x 1 := by

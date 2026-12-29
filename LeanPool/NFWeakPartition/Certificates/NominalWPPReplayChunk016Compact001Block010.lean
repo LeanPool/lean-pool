@@ -39,6 +39,9 @@ noncomputable def gWppcandleastreundvStage1 (ph : Wff) (C : Class) (k m : Var) (
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
   have fresh_n_not_C : n ∉ C.fv := by
     intro h
     exact
@@ -1553,6 +1556,9 @@ noncomputable def gWppreachorbitextcbidvStage1 (x : Var) (C D F G : Class) (r p 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
   have fresh_n_not_C : n ∉ C.fv := by
     intro h
     exact
@@ -2436,6 +2442,9 @@ noncomputable def gWppnnstageextcbidvStage1 (D H : Class) (p a : Var) {Result : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
   have fresh_n_not_D : n ∉ D.fv := by
     intro h
     exact
@@ -3143,6 +3152,12 @@ noncomputable def gWppreachtcbidvStage1 (x : Var) (C D F G : Class) (r : Var) {R
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
   have fresh_p_not_C : p ∉ C.fv := by
     intro h
     exact
@@ -3614,6 +3629,18 @@ noncomputable def gHwcardstcclndvStage1 (K : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_s_not_K : s ∉ K.fv := by
     intro h
     exact fresh_s (h)
@@ -4046,6 +4073,21 @@ noncomputable def gHwcardsdownltcndvStage1 (C : Class) (d : Var) {Result : Type}
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
+  have fresh_e :
+    e ∉ proofSupport :=
+    fresh_e
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_s :
+    s ∉ proofSupport :=
+    fresh_s
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
   have fresh_r_not_C : r ∉ C.fv := by
     intro h
     exact fresh_r (Finset.mem_union_left _ (h))

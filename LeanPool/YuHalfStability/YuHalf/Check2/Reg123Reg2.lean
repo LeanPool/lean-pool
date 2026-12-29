@@ -1173,8 +1173,8 @@ private theorem firstMethodNumeratorBound (b : BandSpec) (r0 dhS : B) (qr qt0 : 
     let alLin_val : ℝ := b.alR * qr + (1 - b.alR)
     let cgFac_val : ℝ := 1 - cgs_ub * qt0
     let sFac1_val : ℝ := alLin_val * cgFac_val + lamB_val
-    ∀ (hcgFac_pos : 0 < cgFac_val),
-    ∀ (halLin_pos : 0 < alLin_val),
+    ∀ (_hcgFac_pos : 0 < cgFac_val),
+    ∀ (_halLin_pos : 0 < alLin_val),
     let qHi_val : ℝ := dhS.mid * (1 - dhS.mid) * (1 - r0.mid ^ 2) ^ 2 / r0.mid ^ 2
     let sq1q_val : ℝ := √(1 + qHi_val)
     let f1_val : ℝ := (1 + sq1q_val) / 2
@@ -1183,7 +1183,7 @@ private theorem firstMethodNumeratorBound (b : BandSpec) (r0 dhS : B) (qr qt0 : 
     let c11_val : ℝ := 1 + 2 * √(b.alR * (1 - b.alR))
     let remD_val : ℝ := w0s_ub * qt0 ^ 2 * (1 + qr) * alLin_val / (1 - dhS.mid)
     let num2_val : ℝ := prodLo_val * c11_val * cgFac_val - remD_val + dFac1_val * lamB_val
-    ∀ (hamgm : have qHi := qHi_val;
+    ∀ (_hamgm : have qHi := qHi_val;
         have sq1q := √(1 + qHi);
         have f1 := (1 + sq1q) / 2;
         have f2 := (1 + √(1 + (sq1q - 1) / 2)) / 2;
@@ -1596,106 +1596,105 @@ private theorem secondMethodOfEquations (b : BandSpec) (hb : b.Valid)
     (hr1_le1 : r1.mid ≤ 1) (ht0a_nn : 0 ≤ t0a.mid) (ht0b_8 : t0b.mid ≤ 1 / 8)
     (hqr_lo : r0.mid ≤ qr) (hqr_hi : qr ≤ r1.mid) (hqt0_lo : t0a.mid ≤ qt0)
     (hqt0_hi : qt0 ≤ t0b.mid) (hdl_qd : dlS.mid ≤ qd) (hqd_dh : qd ≤ dhS.mid)
-    (hdh_lt16 : dhS.mid < 1 / 16) (hdh_pos : 0 < dhS.mid) (hqd2 : qd ≤ 1 / 2)
-    (hdh2 : dhS.mid ≤ 1 / 2) :
+    (hdh_lt16 : dhS.mid < 1 / 16) (hqd2 : qd ≤ 1 / 2) :
     let qp0 : ℝ := 1 - qt0 ^ 2
     let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2
-    let qz : ℝ := qp1 - qp0
-    ∀ (hqr2_lt1 : qr ^ 2 < 1),
-    ∀ (hqp0_pos : 0 < qp0),
-    ∀ (hqp01 : qp0 < qp1),
-    ∀ (hqp1_le1 : qp1 ≤ 1),
-    ∀ (hD_nn : 0 ≤ DTwoPt qp0 qp1 qd),
-    ∀ (hsh_nn : 0 ≤ shTwoPt qp0 qp1),
-    ∀ (hal_pos : 0 < b.alR),
-    ∀ (hal_lt1 : b.alR < 1),
-    ∀ (hlam_pos : 0 < b.lamR),
-    ∀ (hmem_r0 : Bmem r0 r0.mid),
-    ∀ (hmem_r1 : Bmem r1 r1.mid),
-    ∀ (hmem_t0a : Bmem t0a t0a.mid),
-    ∀ (hmem_t0b : Bmem t0b t0b.mid),
-    ∀ (hmem_dl : Bmem dlS dlS.mid),
-    ∀ (hmem_dh : Bmem dhS dhS.mid),
-    ∀ (hmem_rIv : Bmem (r0.hull r1) qr),
+    let _qz : ℝ := qp1 - qp0
+    ∀ (_hqr2_lt1 : qr ^ 2 < 1),
+    ∀ (_hqp0_pos : 0 < qp0),
+    ∀ (_hqp01 : qp0 < qp1),
+    ∀ (_hqp1_le1 : qp1 ≤ 1),
+    ∀ (_hD_nn : 0 ≤ DTwoPt qp0 qp1 qd),
+    ∀ (_hsh_nn : 0 ≤ shTwoPt qp0 qp1),
+    ∀ (_hal_pos : 0 < b.alR),
+    ∀ (_hal_lt1 : b.alR < 1),
+    ∀ (_hlam_pos : 0 < b.lamR),
+    ∀ (_hmem_r0 : Bmem r0 r0.mid),
+    ∀ (_hmem_r1 : Bmem r1 r1.mid),
+    ∀ (_hmem_t0a : Bmem t0a t0a.mid),
+    ∀ (_hmem_t0b : Bmem t0b t0b.mid),
+    ∀ (_hmem_dl : Bmem dlS dlS.mid),
+    ∀ (_hmem_dh : Bmem dhS dhS.mid),
+    ∀ (_hmem_rIv : Bmem (r0.hull r1) qr),
     ∀ (klo_val : ℝ),
-    ∀ (hmem_klo : Bmem (KOdeArb dlS) klo_val),
-    ∀ (hklo_pos : 0 < klo_val),
-    ∀ (hs2_le : sReal qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val),
-    ∀ (ht0a_posB : t0a.pos = true),
-    ∀ (ht0a_pos : 0 < t0a.mid),
+    ∀ (_hmem_klo : Bmem (KOdeArb dlS) klo_val),
+    ∀ (_hklo_pos : 0 < klo_val),
+    ∀ (_hs2_le : sReal qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val),
+    ∀ (_ht0a_posB : t0a.pos = true),
+    ∀ (_ht0a_pos : 0 < t0a.mid),
     ∀ (kd : B),
-    ∀ (hkd_eq : KdRArb (r0.hull r1) dhS = kd),
+    ∀ (_hkd_eq : KdRArb (r0.hull r1) dhS = kd),
     ∀ (kdPq : B),
-    ∀ (hkdPq_eq : KdAbArb ((B.one.sub t0b.sq).hull (B.one.sub t0a.sq))
+    ∀ (_hkdPq_eq : KdAbArb ((B.one.sub t0b.sq).hull (B.one.sub t0a.sq))
             ((B.one.sub (r1.mul t0b).sq).hull (B.one.sub (r0.mul t0a).sq)) dhS =
           kdPq),
     ∀ (twIv : B),
-    ∀ (htwIv_eq : (r0.mul t0a).hull t0b = twIv),
+    ∀ (_htwIv_eq : (r0.mul t0a).hull t0b = twIv),
     ∀ (pj0 : B),
     ∀ (pj1 : B),
     ∀ (pj2 : B),
-    ∀ (hpsi : psiJet twIv = (pj0, pj1, pj2)),
+    ∀ (_hpsi : psiJet twIv = (pj0, pj1, pj2)),
     ∀ (w0w : B),
-    ∀ (hw0w_eq : (((B.three.mul pj0).add ((B.five.mul twIv).mul pj1)).add (twIv.sq.mul pj2)).div
+    ∀ (_hw0w_eq : (((B.three.mul pj0).add ((B.five.mul twIv).mul pj1)).add (twIv.sq.mul pj2)).div
             B.four =
           w0w),
     ∀ (rem1_raw : B),
-    ∀ (hrem1_eq : (w0w.upperBall.mul t0b.sq).div ((B.one.sub dhS).mul (B.one.add r0)) = rem1_raw),
+    ∀ (_hrem1_eq : (w0w.upperBall.mul t0b.sq).div ((B.one.sub dhS).mul (B.one.add r0)) = rem1_raw),
     ∀ (rem2_raw : B),
-    ∀ (hrem2_eq : ((t0b.mul t0b.sq).mul w0w.upperBall).div (B.two.mul (r0.mul t0a)) = rem2_raw),
+    ∀ (_hrem2_eq : ((t0b.mul t0b.sq).mul w0w.upperBall).div (B.two.mul (r0.mul t0a)) = rem2_raw),
     ∀ (remUse : B),
-    ∀ (hremUse_eq : (if r0.pos = true then rem1_raw.upperBall.min rem2_raw.upperBall
+    ∀ (_hremUse_eq : (if r0.pos = true then rem1_raw.upperBall.min rem2_raw.upperBall
           else rem1_raw.upperBall) =
           remUse),
     ∀ (dPol : B),
-    ∀ (hdPol_eq : ((B.four.mul kd.lowerBall).add
+    ∀ (_hdPol_eq : ((B.four.mul kd.lowerBall).add
                 ((B.four.mul (t0a.mul t0a.sq)).mul kdPq.lowerBall)).sub
             remUse =
           dPol),
-    ∀ (hdPolPosB : dPol.pos = true),
+    ∀ (_hdPolPosB : dPol.pos = true),
     ∀ (sPol : B),
-    ∀ (hsPol_eq : ((b.al.toB.mul r0).mul (gtildeVal (r1.mul t0b)).lowerBall).add
+    ∀ (_hsPol_eq : ((b.al.toB.mul r0).mul (gtildeVal (r1.mul t0b)).lowerBall).add
             ((B.one.sub b.al.toB).mul (gtildeVal t0b).lowerBall) =
           sPol),
     ∀ (lamPol : B),
-    ∀ (hlamPol_eq : (if dlS.exactEq B.zero = true then B.zero
+    ∀ (_hlamPol_eq : (if dlS.exactEq B.zero = true then B.zero
           else
             ((b.lam.toB.mul dlS).mul (B.one.sub dlS)).mul
               ((B.one.sub r1.sq).sq.mul dPol)) =
           lamPol),
     ∀ (shPolHi : B),
-    ∀ (hshPolHi_eq : ((B.one.div (cL.mul (B.one.add r0))).sub
+    ∀ (_hshPolHi_eq : ((B.one.div (cL.mul (B.one.add r0))).sub
                 (t0a.div
                   (cL.mul
                     ((B.one.sub t0a.sq).sqrt.add
                       (B.one.sub (r0.mul t0a).sq).sqrt)))).add
             (t0b.mul (B.one.sub ((GDerivPt t0b.sq).lowerBall.div fourL))) =
           shPolHi),
-    ∀ (hshPolPosB : shPolHi.pos = true),
+    ∀ (_hshPolPosB : shPolHi.pos = true),
     ∀ (lbB : B),
-    ∀ (hlbB_eq : ((((KOdeArb dlS).div B.four).mul dPol).mul (sPol.add lamPol)).div shPolHi.sq =
+    ∀ (_hlbB_eq : ((((KOdeArb dlS).div B.four).mul dPol).mul (sPol.add lamPol)).div shPolHi.sq =
           lbB),
-    ∀ (hmu_ltB : b.mu.toB.lt lbB = true),
-    ∀ (hok_dPol : dPol.ok = true),
-    ∀ (hok_add_kd : ((B.four.mul kd.lowerBall).add
+    ∀ (_hmu_ltB : b.mu.toB.lt lbB = true),
+    ∀ (_hok_dPol : dPol.ok = true),
+    ∀ (_hok_add_kd : ((B.four.mul kd.lowerBall).add
               ((B.four.mul (t0a.mul t0a.sq)).mul kdPq.lowerBall)).ok =
           true),
-    ∀ (hok_kd : kd.ok = true),
-    ∀ (hok_kdPq : kdPq.ok = true),
-    ∀ (hok_remUse : remUse.ok = true),
-    ∀ (hok_rem1 : rem1_raw.ok = true),
-    ∀ (hok_w0w : w0w.ok = true),
-    ∀ (hok_sPol : sPol.ok = true),
-    ∀ (hok_gRt : (gtildeVal (r1.mul t0b)).ok = true),
-    ∀ (hok_gT : (gtildeVal t0b).ok = true),
-    ∀ (hok_gpT0b : (GDerivPt t0b.sq).ok = true),
-    ∀ (hmem_w0w_at : ∀ (t : ℝ), r0.mid * t0a.mid ≤ t → t ≤ t0b.mid → Bmem w0w (w0Kern t)),
-    ∀ (hw0w_nn : 0 ≤ w0w.ubOf),
-    ∀ (hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0Kern t ≤ w0w.ubOf),
-    ∀ (hmem_kd : Bmem kd (KdReal dhS.mid (qr ^ 2) 1)),
-    ∀ (hmem_kdPq : Bmem kdPq (KdReal dhS.mid qp0 qp1)),
-    ∀ (hmem_rem1 : Bmem rem1_raw (w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)))),
-    ∀ (hrem1_ub : w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)) ≤ rem1_raw.ubOf),
+    ∀ (_hok_kd : kd.ok = true),
+    ∀ (_hok_kdPq : kdPq.ok = true),
+    ∀ (_hok_remUse : remUse.ok = true),
+    ∀ (_hok_rem1 : rem1_raw.ok = true),
+    ∀ (_hok_w0w : w0w.ok = true),
+    ∀ (_hok_sPol : sPol.ok = true),
+    ∀ (_hok_gRt : (gtildeVal (r1.mul t0b)).ok = true),
+    ∀ (_hok_gT : (gtildeVal t0b).ok = true),
+    ∀ (_hok_gpT0b : (GDerivPt t0b.sq).ok = true),
+    ∀ (_hmem_w0w_at : ∀ (t : ℝ), r0.mid * t0a.mid ≤ t → t ≤ t0b.mid → Bmem w0w (w0Kern t)),
+    ∀ (_hw0w_nn : 0 ≤ w0w.ubOf),
+    ∀ (_hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0Kern t ≤ w0w.ubOf),
+    ∀ (_hmem_kd : Bmem kd (KdReal dhS.mid (qr ^ 2) 1)),
+    ∀ (_hmem_kdPq : Bmem kdPq (KdReal dhS.mid qp0 qp1)),
+    ∀ (_hmem_rem1 : Bmem rem1_raw (w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)))),
+    ∀ (_hrem1_ub : w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)) ≤ rem1_raw.ubOf),
     b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
       DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
   intro qp0 qp1 qz hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn hal_pos hal_lt1 hlam_pos hmem_r0
@@ -1947,7 +1946,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
           le_ubOf_of_ok hmem_rem1 hok_rem1
         exact secondMethodOfEquations b hb r0 r1 t0a t0b dlS dhS qr qt0 qd hqr0 hqr1 hqt0_pos
           hqt0_8 hqd0 hr0_nn hr1_le1 ht0a_nn ht0b_8 hqr_lo hqr_hi hqt0_lo hqt0_hi hdl_qd hqd_dh
-          hdh_lt16 hdh_pos hqd2 hdh2 hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn hal_pos hal_lt1
+          hdh_lt16 hqd2 hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn hal_pos hal_lt1
           hlam_pos hmem_r0 hmem_r1 hmem_t0a hmem_t0b hmem_dl hmem_dh hmem_rIv klo_val hmem_klo
           hklo_pos hs2_le ht0a_posB ht0a_pos kd hkd_eq kdPq hkdPq_eq twIv htwIv_eq pj0 pj1 pj2
           hpsi w0w hw0w_eq rem1_raw hrem1_eq rem2_raw hrem2_eq remUse hremUse_eq dPol hdPol_eq

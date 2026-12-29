@@ -46,7 +46,7 @@ variable {d : ℕ}
 private theorem shellIncrement_translateCutoffSample (z : Vec d)
     (omega : CutoffSample d) (n L : ℤ) :
     shellIncrement (translateCutoffSample z omega).1 n L =
-      ShellField.translate z (shellIncrement omega.1 n L) := by
+      ShellField.translate z (shellIncrement omega.val n L) := by
   rw [translateCutoffSample_val]
   unfold shellIncrement
   rw [ShellField.translate_sum]
@@ -63,8 +63,8 @@ private theorem incrementOscGauge₂_originCube_translateCutoffSample
   have hfield :
       ShellField.translate (cubeBasePoint (originCube d Q.scale))
           (ShellField.translate (triadicCubeShift Q)
-            (shellIncrement omega.1 n L)) =
-        ShellField.translate (cubeBasePoint Q) (shellIncrement omega.1 n L) := by
+            (shellIncrement omega.val n L)) =
+        ShellField.translate (cubeBasePoint Q) (shellIncrement omega.val n L) := by
     rw [hbase, cubeBasePoint_eq_triadicCubeShift]
     apply ShellField.ext
     intro x

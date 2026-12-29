@@ -53,6 +53,18 @@ noncomputable def gWppreachincballfinStage1 (C F N : Class) {Result : Type}
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_m :
+    m ∉ proofSupport :=
+    fresh_m
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_e :
+    e ∉ proofSupport :=
+    fresh_e
   have fresh_n_not_C : n ∉ C.fv := by
     intro h
     exact fresh_n (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2634,6 +2646,12 @@ noncomputable def gWecutisoendpointseqclndvStage1 (B C D R H : Class) {Result : 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_B : x ∉ B.fv := by
     intro h
     exact
@@ -3564,6 +3582,12 @@ noncomputable def gIsostrictsegresndvStage1 (x : Var) (D R S E H : Class) {Resul
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_u_ne_x : u ≠ x := by
     intro h
     exact
@@ -4263,6 +4287,9 @@ noncomputable def gWeisouniqueclStage1 (D R S E F G : Class) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact

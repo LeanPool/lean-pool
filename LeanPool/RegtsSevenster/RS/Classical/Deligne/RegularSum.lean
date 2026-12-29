@@ -200,8 +200,8 @@ theorem eval_hSub_univ {k : ℕ} (x : Fin k → ℂ) (m : ℕ) :
     (fun w _ => fun i _ => Finset.mem_univ i)]
   rw [map_sum]
   refine Finset.sum_congr rfl fun w _ => ?_
-  rw [show (eval x) (w.1.map X).prod =
-    ((w.1.map X).map (eval x)).prod from
+  rw [show (eval x) (w.val.map X).prod =
+    ((w.val.map X).map (eval x)).prod from
       (map_multiset_prod (eval x) _)]
   rw [Multiset.map_map]
   congr 1

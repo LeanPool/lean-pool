@@ -72,7 +72,7 @@ theorem exists_lipschitz_approx {n : ℕ} {S : Set (Fin n → ℝ)} {v : (Fin n 
       BddBelow (Set.range fun z : S => v z + j * dist y (z : Fin n → ℝ)) := fun j y =>
     ⟨m, by
       rintro w ⟨z, rfl⟩
-      have h1 := hm z z.2
+      have h1 := hm z z.property
       have h2 : (0 : ℝ) ≤ j * dist y (z : Fin n → ℝ) := by positivity
       dsimp only
       linarith⟩
@@ -97,7 +97,7 @@ theorem exists_lipschitz_approx {n : ℕ} {S : Set (Fin n → ℝ)} {v : (Fin n 
     rw [add_mul, one_mul]
     linarith
   · refine hge j x _ fun z => ?_
-    have h1 := hm z z.2
+    have h1 := hm z z.property
     have h2 : (0 : ℝ) ≤ j * dist x z := by positivity
     linarith
   · simpa using hle j x ⟨x, hx⟩

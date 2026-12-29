@@ -39,6 +39,9 @@ noncomputable def gHncodecutreledgedecodeStage1 (x v u : Var) (A C : Class) {Res
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_p :
+    p ∉ proofSupport :=
+    fresh_p
   have fresh_p_ne_x : p ≠ x := by
     intro h
     exact
@@ -595,6 +598,12 @@ noncomputable def gHncodecutreledgedecodetargetStage1 (x v : Var) (A C : Class) 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -1270,6 +1279,12 @@ noncomputable def gHncodecmpsetstrictcutsemdvStage1 (x v u : Var) (A : Class) {R
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_c :
+    c ∉ proofSupport :=
+    fresh_c
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_c_ne_x : c ≠ x := by
     intro h
     exact
@@ -2163,6 +2178,12 @@ noncomputable def gHncodecutreltargetclndvStage1 (v : Var) (A C : Class) {Result
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_ne_v : x ≠ v := by
     intro h
     exact
@@ -2468,6 +2489,15 @@ noncomputable def gHncodecmpsetssxpndvStage1 (A : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_c :
+    c ∉ proofSupport :=
+    fresh_c
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (h)
@@ -3107,6 +3137,12 @@ noncomputable def gHncodecmpsetstrictcutsemclndvStage1 (x : Var) (A B C : Class)
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_v_ne_x : v ≠ x := by
     intro h
     exact

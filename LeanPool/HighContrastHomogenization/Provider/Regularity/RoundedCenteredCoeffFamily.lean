@@ -41,15 +41,15 @@ whose representative is unchanged on every reference cube. -/
 theorem exists_coeffFamily_of_coeffSpace (a : CoeffSpace d) :
     ∃ aRef : Book.Ch03.CoeffFamily d,
       ∀ Q : TriadicCube d,
-        (aRef.coeffOn Q).toCoeffField = (⇑a.1 : CoeffField d) := by
+        (aRef.coeffOn Q).toCoeffField = (⇑a.val : CoeffField d) := by
   classical
   have hdata : ∀ Q : TriadicCube d, ∃ lam Lam : ℝ, 0 < lam ∧ lam ≤ Lam ∧
       ∀ᵐ x ∂volume, x ∈ openCubeSet Q →
-        IsEllipticMatrix lam Lam ((⇑a.1 : CoeffField d) x) := fun Q =>
-    a.2.exists_ae_isEllipticMatrix_of_isBounded (isBounded_openCubeSet Q)
+        IsEllipticMatrix lam Lam ((⇑a.val : CoeffField d) x) := fun Q =>
+    a.property.exists_ae_isEllipticMatrix_of_isBounded (isBounded_openCubeSet Q)
   let aRef : Book.Ch03.CoeffFamily d :=
     { coeffOn := fun Q ↦
-        { toCoeffField := ⇑a.1
+        { toCoeffField := ⇑a.val
           lam := (hdata Q).choose
           Lam := (hdata Q).choose_spec.choose
           lam_pos := (hdata Q).choose_spec.choose_spec.1
@@ -57,9 +57,9 @@ theorem exists_coeffFamily_of_coeffSpace (a : CoeffSpace d) :
           aeStronglyMeasurable := by
             intro i j
             have hentry : AEStronglyMeasurable
-                (fun x : Vec d ↦ (⇑a.1 : CoeffField d) x i j) volume :=
+                (fun x : Vec d ↦ (⇑a.val : CoeffField d) x i j) volume :=
               (continuous_id.matrix_elem i j).comp_aestronglyMeasurable
-                a.1.aestronglyMeasurable
+                a.val.aestronglyMeasurable
             refine hentry.restrict.congr ?_
             filter_upwards [ae_restrict_mem
               (Book.Ch02.cubeDomain Q).measurableSet] with x hx

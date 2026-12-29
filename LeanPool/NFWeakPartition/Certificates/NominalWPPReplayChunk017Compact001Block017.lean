@@ -40,6 +40,9 @@ noncomputable def gHnwcutcodecmpbrndvStage1 (x y u : Var) (A : Class) {Result : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -3286,6 +3289,12 @@ noncomputable def gHnwcutcodecmpbrclndvStage1 (u : Var) (A B C : Class) {Result 
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_ne_u : x ≠ u := by
     intro h
     exact
@@ -4026,6 +4035,9 @@ noncomputable def gIsostrictsegresclndvStage1 (B D R S E H : Class) {Result : Ty
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_x_not_B : x ∉ B.fv := by
     intro h
     exact
@@ -4733,6 +4745,9 @@ noncomputable def gHnsiquomaprepvalcl2ndvStage1 (A C : Class) (q : Var) {Result 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_u_not_A : u ∉ A.fv := by
     intro h
     exact fresh_u (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))

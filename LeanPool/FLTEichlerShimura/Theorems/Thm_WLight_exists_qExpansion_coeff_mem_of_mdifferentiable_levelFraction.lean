@@ -484,7 +484,7 @@ private lemma kPole_algebraMap {K : IntermediateField ℚ ℂ} [NeZero N] (c : �
       qExpansion_one, PowerSeries.coeff_smul, smul_eq_mul, PowerSeries.coeff_one]
     split
     · rw [mul_one]
-      exact c.2
+      exact c.property
     · rw [mul_zero]
       exact zero_mem _
 
@@ -743,11 +743,11 @@ theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
     (P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ)
     (hPK : ∀ m, P.coeff m ∈ K) (hQK : ∀ m, Q.coeff m ∈ K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) Q ≠ 0)
+      o.elim jf fun v => fricke v.val) Q ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) Q =
+        o.elim jf fun v => fricke v.val) Q =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) P)
+        o.elim jf fun v => fricke v.val) P)
     (hint : ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0) :
     ∃ m : ℕ, Function.Periodic ((G * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧
@@ -763,14 +763,14 @@ theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
   simp only [show (ModularForm.discriminant : ℍ → ℂ) = ⇑CuspForm.discriminant from
     CuspForm.coe_discriminant.symm] at hR2
   set gen : Option {v : Fin 2 → ZMod N // v ≠ 0} → ℍ → ℂ :=
-    fun o => o.elim jf fun v => fricke v.1 with hgen_def
+    fun o => o.elim jf fun v => fricke v.val with hgen_def
   have hgenKP : ∀ o, KPole K N (gen o) := by
     intro o
     cases o with
     | none => exact kPole_jf K hjf
     | some v =>
-      obtain ⟨m, hper, hbd, hmem⟩ := hR2 v.1 v.2
-      exact ⟨hR4a v.1 v.2, m, hper, hbd, hmem⟩
+      obtain ⟨m, hper, hbd, hmem⟩ := hR2 v.val v.property
+      exact ⟨hR4a v.val v.property, m, hper, hbd, hmem⟩
   set Ptil : ℍ → ℂ := MvPolynomial.aeval gen P with hPtil_def
   set Qtil : ℍ → ℂ := MvPolynomial.aeval gen Q with hQtil_def
   have hPKP : KPole K N Ptil := kPole_aeval hgenKP hPK
@@ -785,8 +785,8 @@ theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
       exact jf_smul hjf γ τ
     | some v =>
       funext τ
-      change fricke v.1 (γ • τ) = fricke v.1 τ
-      rw [hR4c v.1 γ τ, map_castRingHom_eq_one hγ, Matrix.vecMul_one]
+      change fricke v.val (γ • τ) = fricke v.val τ
+      rw [hR4c v.val γ τ, map_castRingHom_eq_one hγ, Matrix.vecMul_one]
   have haeval_inv : ∀ γ ∈ CongruenceSubgroup.Gamma N,
       ∀ R : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ,
         MvPolynomial.aeval gen R ∘ (γ • ·) = MvPolynomial.aeval gen R := by
@@ -937,11 +937,11 @@ theorem solution
     (P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ)
     (hPK : ∀ m, P.coeff m ∈ K) (hQK : ∀ m, Q.coeff m ∈ K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) Q ≠ 0)
+      o.elim jf fun v => fricke v.val) Q ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) Q =
+        o.elim jf fun v => fricke v.val) Q =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) P)
+        o.elim jf fun v => fricke v.val) P)
     (hint : ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0) :
     ∃ m : ℕ, Function.Periodic ((G * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧
@@ -998,11 +998,11 @@ theorem WLight.exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
     (P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ)
     (hPK : ∀ m, P.coeff m ∈ K) (hQK : ∀ m, Q.coeff m ∈ K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) Q ≠ 0)
+      o.elim jf fun v => fricke v.val) Q ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) Q =
+        o.elim jf fun v => fricke v.val) Q =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) P)
+        o.elim jf fun v => fricke v.val) P)
     (hint : ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0) :
     ∃ m : ℕ, Function.Periodic ((G * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧

@@ -53,12 +53,12 @@ theorem probeSharpAfterBandTerm_nonneg (M : ABKModel d) (m ell : ℤ)
   exact mul_nonneg (Real.rpow_nonneg (by norm_num) _)
     (mul_nonneg
       (mul_nonneg (Real.sqrt_nonneg _) (Real.rpow_nonneg (by norm_num) _))
-      (streamIncrementLpNorm_nonneg 4 m (ell + (k₀ : ℤ)) L omega.1))
+      (streamIncrementLpNorm_nonneg 4 m (ell + (k₀ : ℤ)) L omega.val))
 
 theorem waveGauge_mul_upperNorm_eq_probe (M : ABKModel d) (m ell : ℤ)
     (k₀ : ℕ) (L : ℤ) (omega : CutoffSample d) :
     Real.sqrt M.gamma * (3 : ℝ) ^ (-(M.gamma * (ell : ℝ))) *
-        streamIncrementLpNorm 4 m (ell + (k₀ : ℤ)) L omega.1 =
+        streamIncrementLpNorm 4 m (ell + (k₀ : ℤ)) L omega.val =
       probeSharpAfterBandTerm M m ell k₀ L omega := by
   rw [probeSharpAfterBandTerm, waveSharpUpperTerm]
   have hpow :
@@ -81,7 +81,7 @@ theorem streamIncrementLpNorm_deepBand_waveGauge_origin_probe
     (hm : m = ell + (k₀ : ℤ) + (g₀ : ℤ)) :
     (∀ omega : CutoffSample d,
         Real.sqrt M.gamma * (3 : ℝ) ^ (-(M.gamma * (ell : ℝ))) *
-            streamIncrementLpNorm 4 m ell (ell + (k₀ : ℤ)) omega.1 ≤
+            streamIncrementLpNorm 4 m ell (ell + (k₀ : ℤ)) omega.val ≤
           waveBandMean (probeDeepBandMeanAmplitude d) M.gamma k₀ +
             probeDeepBandGaugedTail M (originCube d m) ell k₀ N omega) ∧
       IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
@@ -96,7 +96,7 @@ theorem streamIncrementLpNorm_deepBand_waveGauge_origin_probe
   intro omega
   have h := hband.1 omega
   rw [cubeStreamIncrementLpNorm_originCube_eq_probe
-    (d := d) (p := 4) (by norm_num) m ell (ell + (k₀ : ℤ)) omega.1] at h
+    (d := d) (p := 4) (by norm_num) m ell (ell + (k₀ : ℤ)) omega.val] at h
   exact h
 
 /-- The wave-gauged amplitude split at a root cube: random-depth head,
@@ -109,7 +109,7 @@ theorem waveL4Amplitude_le_head_deepBand_sharpUpper_tail_probe
     (htopL : ell + (k₀ : ℤ) ≤ L) (omega : CutoffSample d) :
     Real.sqrt M.gamma * (3 : ℝ) ^ (-(M.gamma * (ell : ℝ))) *
         streamIncrementLpNorm 4 m
-          (ell - (Percolation.hsep M m E b omega : ℤ)) L omega.1 ≤
+          (ell - (Percolation.hsep M m E b omega : ℤ)) L omega.val ≤
       waveHeadTerm M m E b ell omega +
         waveBandMean (probeDeepBandMeanAmplitude d) M.gamma k₀ +
         probeDeepBandGaugedTail M (originCube d m) ell k₀ N omega +
@@ -123,19 +123,19 @@ theorem waveL4Amplitude_le_head_deepBand_sharpUpper_tail_probe
     omega
   have helltop : ell ≤ ell + (k₀ : ℤ) := by omega
   have hfirst := streamIncrementLpNorm_add_le (d := d) (p := 4) (by norm_num)
-    m hstart (helltop.trans htopL) omega.1
+    m hstart (helltop.trans htopL) omega.val
   have hsecond := streamIncrementLpNorm_add_le (d := d) (p := 4) (by norm_num)
-    m helltop htopL omega.1
+    m helltop htopL omega.val
   have hlower := streamIncrementLpNorm_le_waveL4Head_add_waveL4Tail M m ell
     (Percolation.hsep M m E b omega) omega
   have hsumle := waveL4Tail_le_range_sum M m ell
     (Percolation.hsep M m E b omega) omega
   have htotal :
       streamIncrementLpNorm 4 m
-          (ell - (Percolation.hsep M m E b omega : ℤ)) L omega.1 ≤
+          (ell - (Percolation.hsep M m E b omega : ℤ)) L omega.val ≤
         waveL4Head M ell (Percolation.hsep M m E b omega) +
-          streamIncrementLpNorm 4 m ell (ell + (k₀ : ℤ)) omega.1 +
-          streamIncrementLpNorm 4 m (ell + (k₀ : ℤ)) L omega.1 +
+          streamIncrementLpNorm 4 m ell (ell + (k₀ : ℤ)) omega.val +
+          streamIncrementLpNorm 4 m (ell + (k₀ : ℤ)) L omega.val +
           ∑ i ∈ Finset.range (Percolation.hsep M m E b omega),
             waveL4Tail M m ell (i + 1) omega := by
     linarith

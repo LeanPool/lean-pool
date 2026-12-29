@@ -192,19 +192,19 @@ file report; the missing steps are the straddling-pair measure bound at the
 near bands and the tail-kernel integral at the far bands). -/
 def GridDepthGagliardoBandInput (d : ℕ) (p : FiniteLpExponent) (Cd : ℝ≥0∞) : Prop :=
   ∀ (Q : TriadicCube d) (s : FractionalOrder),
-    s.1 * p.conjugate.exponent.toReal ≤ 1 / 2 →
+    s.val * p.conjugate.exponent.toReal ≤ 1 / 2 →
     ∀ (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ),
       ∃ G : CubeEuclideanWspL2Field Q s p.conjugate,
         G.toField =
             gridDualDepthTest Q j
-              (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j) ∧
+              (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j) ∧
           cubeEuclideanWspESeminorm Q s p.conjugate
               (gridDualDepthTest Q j
-                (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j))
+                (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j))
               ^ p.conjugate.exponent.toReal ≤
             Cd *
                 ENNReal.ofReal
-                  (gridDepthBandFactor (s.1 * p.conjugate.exponent.toReal) j) *
+                  (gridDepthBandFactor (s.val * p.conjugate.exponent.toReal) j) *
               cubeEuclideanNegativeBesovDepthEnergy Q s p F j
 
 /-- The DEPTH-EXACT constant delivered by the band input at order weight `x` and
@@ -238,20 +238,20 @@ band factor of the depth actually used — no pin needed, no depth uniformity
 claimed. -/
 theorem depthEnergy_rpow_le_smoothDual_of_bandInput {d : ℕ} {p : FiniteLpExponent}
     {Cd : ℝ≥0∞} (h : GridDepthGagliardoBandInput d p Cd) (Q : TriadicCube d)
-    (s : FractionalOrder) (hband : s.1 * p.conjugate.exponent.toReal ≤ 1 / 2)
+    (s : FractionalOrder) (hband : s.val * p.conjugate.exponent.toReal ≤ 1 / 2)
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ) :
     cubeEuclideanNegativeBesovDepthEnergy Q s p F j ^ (p.exponent.toReal)⁻¹ ≤
-      gridDepthConverseConstAt p Cd (s.1 * p.conjugate.exponent.toReal) j *
+      gridDepthConverseConstAt p Cd (s.val * p.conjugate.exponent.toReal) j *
         cubeEuclideanNegativeWspSmoothDualENorm Q s p F := by
   obtain ⟨G, hGfield, hgag⟩ := h Q s hband F j
   set r : ℝ := p.conjugate.exponent.toReal with hrs
   have hr : 0 < r := finiteLpExponent_toReal_pos p.conjugate
   set A : ℝ≥0∞ :=
-    Cd * ENNReal.ofReal (gridDepthBandFactor (s.1 * r) j) with hA
+    Cd * ENNReal.ofReal (gridDepthBandFactor (s.val * r) j) with hA
   have hpow : (A ^ r⁻¹) ^ r = A := ENNReal.rpow_inv_rpow hr.ne' A
   have hgag' : cubeEuclideanWspESeminorm Q s p.conjugate
         (gridDualDepthTest Q j
-          (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j)) ^ r ≤
+          (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j)) ^ r ≤
       (A ^ r⁻¹) ^ r * cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
     rw [hpow]
     exact hgag
@@ -266,8 +266,8 @@ theorem depthEnergy_rpow_le_smoothDual_of_bandInput {d : ℕ} {p : FiniteLpExpon
 theorem depthEnergy_rpow_le_smoothDual_of_bandInput_pin {d : ℕ} {p : FiniteLpExponent}
     {Cd : ℝ≥0∞} {x₀ : ℝ} (hx₀ : 0 < x₀) (h : GridDepthGagliardoBandInput d p Cd)
     (Q : TriadicCube d) (s : FractionalOrder)
-    (hpin : x₀ ≤ s.1 * p.conjugate.exponent.toReal)
-    (hband : s.1 * p.conjugate.exponent.toReal ≤ 1 / 2)
+    (hpin : x₀ ≤ s.val * p.conjugate.exponent.toReal)
+    (hband : s.val * p.conjugate.exponent.toReal ≤ 1 / 2)
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ) :
     cubeEuclideanNegativeBesovDepthEnergy Q s p F j ^ (p.exponent.toReal)⁻¹ ≤
       gridDepthConverseConst p Cd x₀ * cubeEuclideanNegativeWspSmoothDualENorm Q s p F := by
@@ -284,8 +284,8 @@ needs, and it discharges the interface verbatim. -/
 
 /-- The two-sided order pin, as the predicate the clause producer takes. -/
 def DepthBandPin (p : FiniteLpExponent) (x₀ : ℝ) (s : FractionalOrder) : Prop :=
-  x₀ ≤ s.1 * p.conjugate.exponent.toReal ∧
-    s.1 * p.conjugate.exponent.toReal ≤ 1 / 2
+  x₀ ≤ s.val * p.conjugate.exponent.toReal ∧
+    s.val * p.conjugate.exponent.toReal ≤ 1 / 2
 
 /-- **the CONSUMPTION INTERFACE, DISCHARGED** at the explicit pinned
 constant. -/

@@ -218,7 +218,8 @@ private theorem HD2_limit_mem_interval {n : ℕ} {x : Fin n → ℝ} {R : ℝ}
   exact ⟨ge_of_tendsto hv (hev.mono fun t ht => ht.1),
     le_of_tendsto hv (hev.mono fun t ht => ht.2)⟩
 
-private theorem exists_locHolder_of_osc_decay_hconv {n : ℕ} {C β : ℝ} (hβ : (0 : ℝ) < β)
+/-- Averages over shrinking balls converge at every point of the ball. -/
+private theorem exists_tendsto_average_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : (0 : ℝ) < β)
     (x : Fin n → ℝ) (R : ℝ) (h : (Fin n → ℝ) → ℝ)
     (hA : ∀ (y : Fin n → ℝ) (t : ℝ),
           (0 : ℝ) < t →
@@ -374,7 +375,7 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
   have hconv : ∀ y ∈ (euclidBall x R : Set (Fin n → ℝ)), ∃ v : ℝ,
       Tendsto (fun t : ℝ => ⨍ u in (euclidBall y t : Set (Fin n → ℝ)), h u) (𝓝[>] 0)
         (𝓝 v) := by
-    exact exists_locHolder_of_osc_decay_hconv hβ x R h hA hB hE
+    exact exists_tendsto_average_of_osc_decay hβ x R h hA hB hE
   have hlim : ∀ y ∈ (euclidBall x R : Set (Fin n → ℝ)),
       Tendsto (fun t : ℝ => ⨍ u in (euclidBall y t : Set (Fin n → ℝ)), h u) (𝓝[>] 0)
         (𝓝 (hd2Rep h y)) :=

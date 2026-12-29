@@ -94,18 +94,18 @@ variable {P : Measure Ω}
 Gaussian endpoint law, including the zero time; [BI-4.1] and [BI-4.5]. -/
 theorem IsBrownianVectorOn.hasLaw_coordinate
     (hB : IsBrownianVectorOn ℱ 1 T B P) (q : Set.Iic T) (i : ι) :
-    HasLaw (fun ω => B q ω i) (gaussianReal 0 q.1) P := by
+    HasLaw (fun ω => B q ω i) (gaussianReal 0 q.val) P := by
   -- Pinning turns the increment from zero into the endpoint vector.
   have hv : HasLaw (B q)
-      (multivariateGaussian 0 ((q.1 : ℝ) • (1 : Matrix ι ι ℝ))) P := by
-    have h := hB.hasLaw_sub ⟨0, T.2⟩ q (show (0 : ℝ≥0) ≤ q.1 from zero_le)
+      (multivariateGaussian 0 ((q.val : ℝ) • (1 : Matrix ι ι ℝ))) P := by
+    have h := hB.hasLaw_sub ⟨0, T.val_nonneg⟩ q (show (0 : ℝ≥0) ≤ q.val from zero_le)
     simp only [NNReal.coe_zero, sub_zero] at h
     apply h.congr
     filter_upwards [hB.zero] with ω hω
     simp only [hω, sub_zero]
   -- Project the isotropic Gaussian vector to the specified coordinate.
   have h := (measurePreserving_eval_multivariateGaussian
-    (Matrix.PosSemidef.one.smul q.1.2) (i := i)).hasLaw.comp hv
+    (Matrix.PosSemidef.one.smul q.val.val_nonneg) (i := i)).hasLaw.comp hv
   simp only [Function.comp_def, PiLp.zero_apply, Matrix.smul_apply,
     Matrix.one_apply_eq, smul_eq_mul, mul_one] at h
   convert! h using 1
@@ -117,10 +117,10 @@ theorem IsBrownianVectorOn.restrict_provider
     (hB : IsBrownianVectorOn ℱ a T B P)
     {S : ℝ≥0} (hST : S ≤ T) :
     IsBrownianVectorOn ℱ a S
-      (fun u ω => B ⟨u.1, u.2.trans hST⟩ ω) P := by
+      (fun u ω => B ⟨u.val, u.property.trans hST⟩ ω) P := by
   -- Every field restricts along the continuous inclusion of the shorter interval.
   refine ⟨hB.probability, hB.posSemidef, hB.zero, ?_, ?_, ?_, ?_⟩
-  · exact fun u => hB.adapted ⟨u.1, u.2.trans hST⟩
+  · exact fun u => hB.adapted ⟨u.val, u.property.trans hST⟩
   · filter_upwards [hB.continuous] with ω hω
     exact hω.comp (continuous_subtypeVal.subtype_mk _)
   · exact fun s t hst => hB.hasLaw_sub _ _ hst
@@ -185,13 +185,13 @@ theorem IsBrownianVectorOn.linear_image_provider
     exact f.continuous.comp hω
   · intro s t hst
     -- The image increment is Gaussian with the pushed-forward covariance.
-    have hdt : 0 ≤ (t.1 : ℝ) - (s.1 : ℝ) := sub_nonneg.mpr (by exact_mod_cast hst)
+    have hdt : 0 ≤ (t.val : ℝ) - (s.val : ℝ) := sub_nonneg.mpr (by exact_mod_cast hst)
     have hcov := map_multivariateGaussian_linear (hB.posSemidef.smul hdt) L
     have hlaw : HasLaw f
-        (multivariateGaussian 0 (((t.1 : ℝ) - (s.1 : ℝ)) • (L * a * L.transpose)))
-        (multivariateGaussian 0 (((t.1 : ℝ) - (s.1 : ℝ)) • a)) := by
+        (multivariateGaussian 0 (((t.val : ℝ) - (s.val : ℝ)) • (L * a * L.transpose)))
+        (multivariateGaussian 0 (((t.val : ℝ) - (s.val : ℝ)) • a)) := by
       refine ⟨f.measurable.aemeasurable, ?_⟩
-      change (multivariateGaussian 0 (((t.1 : ℝ) - (s.1 : ℝ)) • a)).map f = _ at hcov
+      change (multivariateGaussian 0 (((t.val : ℝ) - (s.val : ℝ)) • a)).map f = _ at hcov
       simpa only [Matrix.mul_smul, Matrix.smul_mul] using hcov
     simpa only [Function.comp_def, map_sub] using hlaw.comp (hB.hasLaw_sub s t hst)
   · intro s t hst
@@ -278,14 +278,14 @@ theorem IsBrownianVectorOn.indep_future_provider
       (MeasurableSpace.comap
         (brownianVectorFutureIncrements B s)
         (inferInstance :
-          MeasurableSpace (Set.Icc s.1 T → EuclideanSpace ℝ ι)))
-      (ℱ s.1) P := by
+          MeasurableSpace (Set.Icc s.val T → EuclideanSpace ℝ ι)))
+      (ℱ s.val) P := by
   let := hB.probability
   -- Work on the actual finite horizon and extend finite observation independence.
   let F : Filtration (Set.Iic T) mΩ :=
-    ⟨fun u => ℱ u.1, fun _ _ h => ℱ.mono h, fun u => ℱ.le u.1⟩
+    ⟨fun u => ℱ u.val, fun _ _ h => ℱ.mono h, fun u => ℱ.le u.val⟩
   exact VectorFiltrationAux.indep_future F B P hB.adapted hB.indep_past s
-    (fun u : Set.Icc s.1 T => (⟨u.1, u.2.2⟩ : Set.Iic T)) (fun u => u.2.1)
+    (fun u : Set.Icc s.val T => (⟨u.val, u.property.2⟩ : Set.Iic T)) (fun u => u.property.1)
 
 /-- Independent standard Brownian path laws form standard vector Brownian
 motion in their joint natural filtration. Used in [BI-3.4a], [BI-4.1],
@@ -298,7 +298,7 @@ theorem isBrownianVectorOn_pi_provider
     IsBrownianVectorOn
       (brownianVectorNaturalFiltration (ι := ι))
       (1 : Matrix ι ι ℝ) T
-      (fun u w => brownianVectorEval u.1 w)
+      (fun u w => brownianVectorEval u.val w)
       (Measure.pi (fun i => (W i).toMeasure)) := by
   let μ := fun i => (W i).toMeasure
   -- The independent coordinate path laws give a probability measure and pinned paths.
@@ -311,9 +311,9 @@ theorem isBrownianVectorOn_pi_provider
     exact funext hw
   · intro u
     apply measurable_iff_comap_le.mpr
-    change MeasurableSpace.comap (brownianVectorEval (ι := ι) u.1) _ ≤
-      ⨆ (v : ℝ≥0) (_ : v ≤ u.1), MeasurableSpace.comap (brownianVectorEval v) _
-    exact le_iSup₂_of_le u.1 le_rfl le_rfl
+    change MeasurableSpace.comap (brownianVectorEval (ι := ι) u.val) _ ≤
+      ⨆ (v : ℝ≥0) (_ : v ≤ u.val), MeasurableSpace.comap (brownianVectorEval v) _
+    exact le_iSup₂_of_le u.val le_rfl le_rfl
   · exact Filter.Eventually.of_forall fun w =>
       (PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp (continuous_pi fun i =>
         (w i).continuous.comp continuous_subtypeVal)
@@ -323,15 +323,15 @@ theorem isBrownianVectorOn_pi_provider
     have hvec := (iIndepFun_pi (fun i => (hscalar i).aemeasurable)).hasLaw_pi
       (fun i => (hscalar i).comp (measurePreserving_eval μ i).hasLaw)
     have hmap : HasLaw (WithLp.toLp 2 : (ι → ℝ) → EuclideanSpace ℝ ι)
-        (multivariateGaussian 0 (((t.1 : ℝ) - (s.1 : ℝ)) • (1 : Matrix ι ι ℝ)))
-        (Measure.pi fun _ : ι => gaussianReal 0 (t.1 - s.1)) := by
+        (multivariateGaussian 0 (((t.val : ℝ) - (s.val : ℝ)) • (1 : Matrix ι ι ℝ)))
+        (Measure.pi fun _ : ι => gaussianReal 0 (t.val - s.val)) := by
       refine ⟨(WithLp.measurable_toLp _ _).aemeasurable, ?_⟩
       rw [VectorFiltrationAux.map_gaussian_pi, NNReal.coe_sub hst]
     exact hmap.comp hvec
   · intro s t hst
     -- Independence holds jointly across coordinates and their entire scalar pasts.
     have hi := VectorFiltrationAux.indepFun_pi_pairs μ
-      (fun _ w => w t.1 - w s.1) (fun _ w (u : Set.Iic s.1) => w u)
+      (fun _ w => w t.val - w s.val) (fun _ w (u : Set.Iic s.val) => w u)
       (fun _ => (ContinuousMap.measurable_eval _).sub (ContinuousMap.measurable_eval _))
       (fun _ => Measurable.of_eval fun _ => ContinuousMap.measurable_eval _)
       (fun i => VectorFiltrationAux.scalar_indep_past (hW i) hst)
@@ -340,10 +340,10 @@ theorem isBrownianVectorOn_pi_provider
     rw [brownianVectorNaturalFiltration_eq_iSup_provider]
     refine iSup_le fun i => iSup₂_le fun v hv => ?_
     have hm : Measurable
-        (fun f : ι → Set.Iic s.1 → ℝ => f i ⟨v, hv⟩) :=
+        (fun f : ι → Set.Iic s.val → ℝ => f i ⟨v, hv⟩) :=
       (measurable_pi_apply _).comp (measurable_pi_apply _)
-    change MeasurableSpace.comap ((fun f : ι → Set.Iic s.1 → ℝ => f i ⟨v, hv⟩) ∘
-      (fun (w : ι → C(ℝ≥0, ℝ)) i (u : Set.Iic s.1) => w i u)) _ ≤ _
+    change MeasurableSpace.comap ((fun f : ι → Set.Iic s.val → ℝ => f i ⟨v, hv⟩) ∘
+      (fun (w : ι → C(ℝ≥0, ℝ)) i (u : Set.Iic s.val) => w i u)) _ ≤ _
     rw [← MeasurableSpace.comap_comp]
     exact MeasurableSpace.comap_mono hm.comap_le
 
@@ -359,7 +359,7 @@ theorem isBrownianReal_iff_forall_isBrownianVectorOn_provider
           (Filtration.natural X (fun u => (hm u).stronglyMeasurable))
           (1 : Matrix (Fin 1) (Fin 1) ℝ) T
           (fun u ω =>
-            WithLp.toLp 2 (fun _ : Fin 1 => X u.1 ω)) P := by
+            WithLp.toLp 2 (fun _ : Fin 1 => X u.val ω)) P := by
   let F := Filtration.natural X (fun u => (hm u).stronglyMeasurable)
   have hmad (u : ℝ≥0) : Measurable[F u] (X u) :=
     (Filtration.stronglyAdapted_natural (fun u => (hm u).stronglyMeasurable) u).measurable
@@ -372,7 +372,7 @@ theorem isBrownianReal_iff_forall_isBrownianVectorOn_provider
     · filter_upwards [h.eval_zero_ae_eq_zero] with ω hω
       ext i
       exact hω
-    · exact fun u => hemb.comp (hmad u.1)
+    · exact fun u => hemb.comp (hmad u.val)
     · filter_upwards [h.cont] with ω hω
       exact (PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).comp
         (continuous_pi fun _ => hω.comp continuous_subtypeVal)
@@ -383,8 +383,8 @@ theorem isBrownianReal_iff_forall_isBrownianVectorOn_provider
       exact hl
     · intro s t hst
       have hi := (VectorFiltrationAux.scalar_indep_past h hst).comp hemb measurable_id
-      change Indep (.comap (fun ω => WithLp.toLp 2 (fun _ : Fin 1 => X t.1 ω - X s.1 ω)) _)
-        (.comap (fun ω (u : Set.Iic s.1) => X u ω) _) P at hi
+      change Indep (.comap (fun ω => WithLp.toLp 2 (fun _ : Fin 1 => X t.val ω - X s.val ω)) _)
+        (.comap (fun ω (u : Set.Iic s.val) => X u ω) _) P at hi
       rw [← Filtration.natural_eq_comap X (fun u => (hm u).stronglyMeasurable)] at hi
       exact hi
   · intro h
@@ -426,7 +426,7 @@ theorem isBrownianReal_iff_forall_isBrownianVectorOn_provider
     refine ⟨hpre, ?_⟩
     -- A countable collection of finite horizons gives one global continuity event.
     have hc : ∀ᵐ ω ∂P, ∀ n : ℕ,
-        Continuous (fun u : Set.Iic (n : ℝ≥0) => X u.1 ω) := by
+        Continuous (fun u : Set.Iic (n : ℝ≥0) => X u.val ω) := by
       apply ae_all_iff.mpr
       intro n
       filter_upwards [(h (n : ℝ≥0)).continuous] with ω hω

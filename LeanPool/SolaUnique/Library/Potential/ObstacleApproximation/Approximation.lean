@@ -168,7 +168,7 @@ theorem OA4_obstacles {n : ℕ} {S : Set (Fin n → ℝ)} {u : (Fin n → ℝ) �
       BddBelow (Set.range fun z : S => v j z + j * dist y (z : Fin n → ℝ)) := fun j y =>
     ⟨m, by
       rintro w ⟨z, rfl⟩
-      have h1 := hvm j z z.2
+      have h1 := hvm j z z.property
       have h2 : (0 : ℝ) ≤ j * dist y (z : Fin n → ℝ) := by positivity
       dsimp only
       linarith⟩
@@ -223,7 +223,7 @@ theorem OA4_obstacles {n : ℕ} {S : Set (Fin n → ℝ)} {u : (Fin n → ℝ) �
       have h4 := mul_le_mul hjJ hz hr.le (Nat.cast_nonneg j)
       linarith
   · refine hge j x _ fun z => ?_
-    have h1 : 0 ≤ v j z := hvge j z z.2 0 (le_min (hnn z z.2)
+    have h1 : 0 ≤ v j z := hvge j z z.property 0 (le_min (hnn z z.property)
       (EReal.coe_le_coe_iff.2 (Nat.cast_nonneg j)))
     have h2 : (0 : ℝ) ≤ j * dist x z := by positivity
     linarith
@@ -804,7 +804,7 @@ theorem OA4_VI_target {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p 
     filter_upwards [Lp.coeFn_add wa.value (w : SobolevSpace B p).value, hwav, hh] with y h1 h2 h3
     rw [h1, Pi.add_apply, h2, h3]
   · rw [add_sub_cancel_left]
-    exact w.2
+    exact w.property
   · exact (ae_restrict_iff' hBm).2 (ae_of_all _ hge)
   · intro w' hw' hψw'
     set z : zeroTraceSubspace B p := ⟨w' - wa, hw'⟩ with hz

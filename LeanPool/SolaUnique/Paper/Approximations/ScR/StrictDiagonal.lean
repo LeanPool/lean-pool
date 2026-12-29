@@ -573,7 +573,7 @@ private theorem choose_strict_heights {n : ℕ} (P : Problem)
   intro admissible htests hdense hm rerr verr hrerr hverr
   let Test := {φ // admissible φ}
   let test : ℕ → Test := fun i => ⟨tests i, htests i⟩
-  have hb (φ : Test) : ∃ B, ∀ x, ‖φ.1 x‖ ≤ B := by
+  have hb (φ : Test) : ∃ B, ∀ x, ‖φ.val x‖ ≤ B := by
     rcases φ with ⟨φ, hφ⟩
     cases P with
     | dirichlet => exact hφ.1.bounded_above_of_compact_support (hφ.2 rfl)
@@ -583,16 +583,17 @@ private theorem choose_strict_heights {n : ℕ} (P : Problem)
       obtain ⟨C, hC⟩ := isCompact_univ.bddAbove_image hφ.1.norm.continuousOn
       exact ⟨C, fun x => hC ⟨x, Set.mem_univ _, rfl⟩⟩
   have hmconv (l : ℕ) (φ : Test) :
-      Tendsto (fun k => ∫ᵛ x, φ.1 x ∂<•(measures l k)) atTop (𝓝 (∫ᵛ x, φ.1 x ∂<•lam)) := by
+      Tendsto (fun k => ∫ᵛ x, φ.val x ∂<•(measures l k)) atTop (𝓝 (∫ᵛ x, φ.val x ∂<•lam)) := by
     cases P with
-    | dirichlet => exact (hm l).1 (⟨⟨φ.1, φ.2.1⟩, φ.2.2 rfl⟩ : C_c(↥(Problem.dirichlet.carrier
+    | dirichlet => exact (hm l).1 (⟨⟨φ.val, φ.property.1⟩,
+        φ.property.2 rfl⟩ : C_c(↥(Problem.dirichlet.carrier
         Ω), ℝ))
-    | neumann => exact (hm l).1 (⟨φ.1, φ.2.1⟩ : C(↥(Problem.neumann.carrier Ω), ℝ))
+    | neumann => exact (hm l).1 (⟨φ.val, φ.property.1⟩ : C(↥(Problem.neumann.carrier Ω), ℝ))
   have hmtv (l : ℕ) : Tendsto (fun k => (measures l k).totalVariation Set.univ) atTop
       (𝓝 (lam.totalVariation Set.univ)) := by cases P <;> exact (hm l).2
   obtain ⟨k, hk, hdiagTV, hdiagTest⟩ :=
-    choose_diagonal (fun φ : Test => φ.1) (fun φ => φ.2.1.measurable) hb test
-      (fun φ ε hε => hdense φ.1 φ.2 ε hε) measures lam hmtv hmconv rerr verr hrerr hverr
+    choose_diagonal (fun φ : Test => φ.val) (fun φ => φ.property.1.measurable) hb test
+      (fun φ ε hε => hdense φ.val φ.property ε hε) measures lam hmtv hmconv rerr verr hrerr hverr
   have hstrict : IsStrictlyConvergent P Ω hΩb (fun l => measures l (k l)) lam := by
     cases P with
     | dirichlet => exact ⟨fun φ => hdiagTest ⟨φ, φ.continuous, fun _ => φ.hasCompactSupport⟩,

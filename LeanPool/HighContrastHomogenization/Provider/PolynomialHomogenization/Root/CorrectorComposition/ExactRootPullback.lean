@@ -125,7 +125,7 @@ almost everywhere.**  The scalar normalizer is exactly the one
 `normalizedCenteredCoeff` applies, so no factor survives. -/
 theorem exactRootCenteredCoefficient_ae [NeZero d] (a : CoeffSpace d)
     (abar : Mat d) (hS : (symmPart abar).PosDef) :
-    exactRootCenteredCoefficient abar hS (⇑a.1) =ᵐ[volume]
+    exactRootCenteredCoefficient abar hS (⇑a.val) =ᵐ[volume]
       affineCoefficient (Selection.normalizedRoot (symmPart abar))
         (isUnit_det_exactRoot hS) (⇑(normalizedCenteredCoeff a abar hS).1) :=
   affineCoefficient_congr_ae _ _ (normalizedCenteredCoeff_ae a abar hS).symm

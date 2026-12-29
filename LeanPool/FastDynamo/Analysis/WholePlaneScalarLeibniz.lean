@@ -114,7 +114,7 @@ private lemma wholePlaneScalarMulL2_schwartz_toTempered
         (wholePlaneScalarMulL2 a (u.toLp 2 volume)) =
       TemperedDistribution.smulLeftCLM ℂ (u : WholePlane → ℂ)
         (wholePlaneLInfToTempered ℂ a) := by
-  rw [wholePlaneScalarMulL2_schwartz_eq_lpSMul]
+  rw [wholePlaneScalarMulL2_schwartz_eq_lpSMul, SchwartzMap.toLp_of_ne_zero _ two_ne_zero]
   exact Lp.toTemperedDistribution_smul_eq
     u.hasTemperateGrowth (u.memLp 2 (by norm_num) volume) a
 

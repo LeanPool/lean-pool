@@ -3293,6 +3293,9 @@ noncomputable def gElwecutisoStage1 (x u : Var) (D R S : Class) (h : Var) (E : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_f :
+    f ∉ proofSupport :=
+    fresh_f
   have fresh_f_ne_x : f ≠ x := by
     intro h
     exact
@@ -3707,6 +3710,12 @@ noncomputable def gElwecutisofun11Stage1 (D R S : Class) (f : Var) (E : Class) {
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact

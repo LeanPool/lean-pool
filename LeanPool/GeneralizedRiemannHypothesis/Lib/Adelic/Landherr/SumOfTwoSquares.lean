@@ -39,7 +39,7 @@ lemma exists_sq_add_sq_quadraticAlgebra {E} [Field.{0} E] [CMType E] [StablyUnra
   have := IsQuadraticExtension.mk (finrank_eq_two (-1 : M) 0)
   have n z : norm M z = _ := @det_toLinearMap_eq_norm M _ (-1) 0 z
   refine (@hasse_norm _ _ _ _ _ _ _ (of_module_finite M _) _ (.mk0 _ (k ⟨0, by simp [·]⟩))
-    (fun w ↦ ?_) (t <| ·.comp i)).elim (k ⟨·.1, n _ ▸ congr($(·).1)⟩)
+    (fun w ↦ ?_) (t <| ·.comp i)).elim (k ⟨·.val, n _ ▸ congr($(·).val)⟩)
   obtain ⟨⟨I, _⟩, ⟨u, o⟩, y, e⟩ := ‹StablyUnram E›.exists_i_c₀, (w.comap i).comap_surjective
     (algebraMap _ E), exists_norm_eq_Ô (u := ((q⁻¹ - p) * idem S.conjClosure + p :))
     (by simp [mem_maximalRealSubfield_iff_star_eq.1]) (by aesop (add simp idem_apply))

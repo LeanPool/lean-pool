@@ -165,9 +165,9 @@ private theorem left_profile_comparison (g : Quadrant → ℝ)
           ⟨Real.toNNReal_pos.mpr htPos, Real.toNNReal_pos.mpr (sub_pos.mpr htLtOne), by
               rw [Real.coe_toNNReal t ht0, Real.coe_toNNReal (1 - t) hOneMinusT]
               ring⟩⟩
-      have hξFirst : (ξ.1.1 : ℝ) = t := Real.coe_toNNReal t ht0
-      have hξSecond : (ξ.1.2 : ℝ) = 1 - t := Real.coe_toNNReal (1 - t) hOneMinusT
-      let a : ℝ := (ξ.1.1 : ℝ)
+      have hξFirst : (ξ.val.1 : ℝ) = t := Real.coe_toNNReal t ht0
+      have hξSecond : (ξ.val.2 : ℝ) = 1 - t := Real.coe_toNNReal (1 - t) hOneMinusT
+      let a : ℝ := (ξ.val.1 : ℝ)
       let U1 : ℝ → ℝ := fun s => quadrantExtension g (a + s, 1 - a)
       let U2 : ℝ → ℝ := fun s => quadrantExtension g (a, 1 - a + s)
       let kL : ℝ × ℝ := (-derivWithin U1 (Iio 0) 0, -derivWithin U2 (Ioi 0) 0)
@@ -268,78 +268,78 @@ theorem restricted_profiles_compare_outside_contact
       (c : ℝ) * g a + (d : ℝ) * g b ≤ g (c • a + d • b))
     (h : SupportTilt g)
     (hmajorant : ∀ z : Quadrant,
-      g z ≤ (-h.1.1) * (z.1 : ℝ) + (-h.1.2) * (z.2 : ℝ))
+      g z ≤ (-h.val.1) * (z.1 : ℝ) + (-h.val.2) * (z.2 : ℝ))
     (left right : InteriorDirection)
     (hleft : left ∈ supportFace g h)
     (hright : right ∈ supportFace g h)
     (hcontact : ∀ t : ℝ, t ∈ Set.Icc 0 1 →
       (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
-        h.1.1 * t + h.1.2 * (1 - t) = 0 ↔
-          (left.1.1 : ℝ) ≤ t ∧ t ≤ (right.1.1 : ℝ)))
+        h.val.1 * t + h.val.2 * (1 - t) = 0 ↔
+          (left.val.1 : ℝ) ≤ t ∧ t ≤ (right.val.1 : ℝ)))
     (t : ℝ) (ht : t ∈ Set.Icc 0 1) :
     let H : ℝ := sSup ((fun u : ℝ =>
-      g (Real.toNNReal (t - u), Real.toNNReal (1 - t)) - h.1.1 * u)
+      g (Real.toNNReal (t - u), Real.toNNReal (1 - t)) - h.val.1 * u)
         '' Set.Icc 0 t)
     let V : ℝ := sSup ((fun u : ℝ =>
-      g (Real.toNNReal t, Real.toNNReal (1 - t - u)) - h.1.2 * u)
+      g (Real.toNNReal t, Real.toNNReal (1 - t - u)) - h.val.2 * u)
         '' Set.Icc 0 (1 - t))
-    (t < (left.1.1 : ℝ) →
+    (t < (left.val.1 : ℝ) →
       H = g (Real.toNNReal t, Real.toNNReal (1 - t)) ∧
-      V = (-h.1.1) * t + (-h.1.2) * (1 - t) ∧ H < V) ∧
-    ((right.1.1 : ℝ) < t →
+      V = (-h.val.1) * t + (-h.val.2) * (1 - t) ∧ H < V) ∧
+    ((right.val.1 : ℝ) < t →
       V = g (Real.toNNReal t, Real.toNNReal (1 - t)) ∧
-      H = (-h.1.1) * t + (-h.1.2) * (1 - t) ∧ V < H) := by
-  have hleftFirstPos : (0 : ℝ) < (left.1.1 : ℝ) := NNReal.coe_pos.2 left.2.1
-  have hleftSecondPos : (0 : ℝ) < (left.1.2 : ℝ) := NNReal.coe_pos.2 left.2.2.1
-  have hleftFirstLtOne : (left.1.1 : ℝ) < 1 := by
-    have hs := left.2.2.2
+      H = (-h.val.1) * t + (-h.val.2) * (1 - t) ∧ V < H) := by
+  have hleftFirstPos : (0 : ℝ) < (left.val.1 : ℝ) := NNReal.coe_pos.2 left.property.1
+  have hleftSecondPos : (0 : ℝ) < (left.val.2 : ℝ) := NNReal.coe_pos.2 left.property.2.1
+  have hleftFirstLtOne : (left.val.1 : ℝ) < 1 := by
+    have hs := left.property.2.2
     linarith
-  have hrightFirstPos : (0 : ℝ) < (right.1.1 : ℝ) := NNReal.coe_pos.2 right.2.1
-  have hrightSecondPos : (0 : ℝ) < (right.1.2 : ℝ) := NNReal.coe_pos.2 right.2.2.1
-  have hrightFirstLtOne : (right.1.1 : ℝ) < 1 := by
-    have hs := right.2.2.2
+  have hrightFirstPos : (0 : ℝ) < (right.val.1 : ℝ) := NNReal.coe_pos.2 right.property.1
+  have hrightSecondPos : (0 : ℝ) < (right.val.2 : ℝ) := NNReal.coe_pos.2 right.property.2.1
+  have hrightFirstLtOne : (right.val.1 : ℝ) < 1 := by
+    have hs := right.property.2.2
     linarith
   have hleftSupport :=
-    ((supportsAt_iff_through_origin_majorant_and_contact g left h.1 hhom).mp hleft).2
+    ((supportsAt_iff_through_origin_majorant_and_contact g left h.val hhom).mp hleft).2
   have hrightSupport :=
-    ((supportsAt_iff_through_origin_majorant_and_contact g right h.1 hhom).mp hright).2
+    ((supportsAt_iff_through_origin_majorant_and_contact g right h.val hhom).mp hright).2
   have hleftContact :
-      g (Real.toNNReal (left.1.1 : ℝ), Real.toNNReal (1 - (left.1.1 : ℝ))) =
-        (-h.1.1) * (left.1.1 : ℝ) + (-h.1.2) * (1 - (left.1.1 : ℝ)) := by
-    have hs := left.2.2.2
-    have hq : (Real.toNNReal (left.1.1 : ℝ),
-        Real.toNNReal (1 - (left.1.1 : ℝ))) = left.1 := by
+      g (Real.toNNReal (left.val.1 : ℝ), Real.toNNReal (1 - (left.val.1 : ℝ))) =
+        (-h.val.1) * (left.val.1 : ℝ) + (-h.val.2) * (1 - (left.val.1 : ℝ)) := by
+    have hs := left.property.2.2
+    have hq : (Real.toNNReal (left.val.1 : ℝ),
+        Real.toNNReal (1 - (left.val.1 : ℝ))) = left.val := by
       apply Prod.ext <;> apply NNReal.coe_injective
       · rw [Real.coe_toNNReal _ hleftFirstPos.le]
-      · rw [Real.coe_toNNReal _ (by linarith : 0 ≤ 1 - (left.1.1 : ℝ))]
-        exact_mod_cast (by linarith : (1 : ℝ) - (left.1.1 : ℝ) = (left.1.2 : ℝ))
+      · rw [Real.coe_toNNReal _ (by linarith : 0 ≤ 1 - (left.val.1 : ℝ))]
+        exact_mod_cast (by linarith : (1 : ℝ) - (left.val.1 : ℝ) = (left.val.2 : ℝ))
     rw [hq]
-    have hsSecond : (left.1.2 : ℝ) = 1 - (left.1.1 : ℝ) := by linarith [hs]
+    have hsSecond : (left.val.2 : ℝ) = 1 - (left.val.1 : ℝ) := by linarith [hs]
     rw [hsSecond] at hleftSupport
     exact hleftSupport
   have hrightContact :
-      g (Real.toNNReal (right.1.1 : ℝ), Real.toNNReal (1 - (right.1.1 : ℝ))) =
-        (-h.1.1) * (right.1.1 : ℝ) + (-h.1.2) * (1 - (right.1.1 : ℝ)) := by
-    have hs := right.2.2.2
-    have hq : (Real.toNNReal (right.1.1 : ℝ),
-        Real.toNNReal (1 - (right.1.1 : ℝ))) = right.1 := by
+      g (Real.toNNReal (right.val.1 : ℝ), Real.toNNReal (1 - (right.val.1 : ℝ))) =
+        (-h.val.1) * (right.val.1 : ℝ) + (-h.val.2) * (1 - (right.val.1 : ℝ)) := by
+    have hs := right.property.2.2
+    have hq : (Real.toNNReal (right.val.1 : ℝ),
+        Real.toNNReal (1 - (right.val.1 : ℝ))) = right.val := by
       apply Prod.ext <;> apply NNReal.coe_injective
       · rw [Real.coe_toNNReal _ hrightFirstPos.le]
-      · rw [Real.coe_toNNReal _ (by linarith : 0 ≤ 1 - (right.1.1 : ℝ))]
-        exact_mod_cast (by linarith : (1 : ℝ) - (right.1.1 : ℝ) = (right.1.2 : ℝ))
+      · rw [Real.coe_toNNReal _ (by linarith : 0 ≤ 1 - (right.val.1 : ℝ))]
+        exact_mod_cast (by linarith : (1 : ℝ) - (right.val.1 : ℝ) = (right.val.2 : ℝ))
     rw [hq]
-    have hsSecond : (right.1.2 : ℝ) = 1 - (right.1.1 : ℝ) := by linarith [hs]
+    have hsSecond : (right.val.2 : ℝ) = 1 - (right.val.1 : ℝ) := by linarith [hs]
     rw [hsSecond] at hrightSupport
     exact hrightSupport
   have hstrict (s : ℝ) (hs : s ∈ Set.Icc 0 1)
-      (hout : s < (left.1.1 : ℝ) ∨ (right.1.1 : ℝ) < s) :
+      (hout : s < (left.val.1 : ℝ) ∨ (right.val.1 : ℝ) < s) :
       g (Real.toNNReal s, Real.toNNReal (1 - s)) <
-        (-h.1.1) * s + (-h.1.2) * (1 - s) := by
+        (-h.val.1) * s + (-h.val.2) * (1 - s) := by
     have hm := hmajorant (Real.toNNReal s, Real.toNNReal (1 - s))
     rw [Real.coe_toNNReal _ hs.1,
       Real.coe_toNNReal _ (sub_nonneg.mpr hs.2)] at hm
     have hne : g (Real.toNNReal s, Real.toNNReal (1 - s)) +
-        h.1.1 * s + h.1.2 * (1 - s) ≠ 0 := by
+        h.val.1 * s + h.val.2 * (1 - s) ≠ 0 := by
       intro heq
       have hc := (hcontact s hs).mp heq
       rcases hout with hlt | hgt
@@ -349,8 +349,8 @@ theorem restricted_profiles_compare_outside_contact
   constructor
   · intro htl
     simpa only [sub_eq_add_neg, neg_mul] using
-      left_profile_comparison g hhom hconc (-h.1.1) (-h.1.2) hmajorant
-        (left.1.1 : ℝ) hleftFirstPos hleftFirstLtOne hleftContact
+      left_profile_comparison g hhom hconc (-h.val.1) (-h.val.2) hmajorant
+        (left.val.1 : ℝ) hleftFirstPos hleftFirstLtOne hleftContact
         t ht.1 ht.2 htl (hstrict t ht (Or.inl htl))
   · intro hrt
     -- Coordinate exchange gives the right-side comparison on the same profiles.
@@ -366,26 +366,26 @@ theorem restricted_profiles_compare_outside_contact
       simpa only [Prod.smul_mk, Prod.mk_add_mk] using
         hconc (a.2, a.1) (b.2, b.1) c d hcd
     have hmajorS (z : Quadrant) :
-        gs z ≤ (-h.1.2) * (z.1 : ℝ) + (-h.1.1) * (z.2 : ℝ) := by
+        gs z ≤ (-h.val.2) * (z.1 : ℝ) + (-h.val.1) * (z.2 : ℝ) := by
       have hm := hmajorant (z.2, z.1)
       dsimp [gs]
       linarith only [hm]
     have hswapT : 0 ≤ 1 - t ∧ 1 - t ≤ 1 := by constructor <;> linarith [ht.1, ht.2]
-    have hswapLeft : 1 - t < 1 - (right.1.1 : ℝ) := by linarith
+    have hswapLeft : 1 - t < 1 - (right.val.1 : ℝ) := by linarith
     have hcontactS :
-        gs (Real.toNNReal (1 - (right.1.1 : ℝ)),
-            Real.toNNReal (1 - (1 - (right.1.1 : ℝ)))) =
-          (-h.1.2) * (1 - (right.1.1 : ℝ))+
-            (-h.1.1) * (1 - (1 - (right.1.1 : ℝ))) := by
+        gs (Real.toNNReal (1 - (right.val.1 : ℝ)),
+            Real.toNNReal (1 - (1 - (right.val.1 : ℝ)))) =
+          (-h.val.2) * (1 - (right.val.1 : ℝ))+
+            (-h.val.1) * (1 - (1 - (right.val.1 : ℝ))) := by
       dsimp [gs]
       convert hrightContact using 1 <;> ring_nf
     have hstrictS :
         gs (Real.toNNReal (1 - t), Real.toNNReal (1 - (1 - t))) <
-          (-h.1.2) * (1 - t) + (-h.1.1) * (1 - (1 - t)) := by
+          (-h.val.2) * (1 - t) + (-h.val.1) * (1 - (1 - t)) := by
       dsimp [gs]
       convert hstrict t ht (Or.inr hrt) using 1 <;> ring_nf
     have hs := left_profile_comparison gs hhomS hconcS
-      (-h.1.2) (-h.1.1) hmajorS (1 - (right.1.1 : ℝ))
+      (-h.val.2) (-h.val.1) hmajorS (1 - (right.val.1 : ℝ))
       (by linarith [hrightFirstLtOne]) (by linarith [hrightFirstPos])
       hcontactS (1 - t) hswapT.1 hswapT.2 hswapLeft hstrictS
     have hident : (1 : ℝ) - (1 - t) = t := by ring

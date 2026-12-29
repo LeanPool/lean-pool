@@ -102,7 +102,7 @@ theorem transport_drift_subrow {d : ℕ} (W : Set (Vec d)) (q : Mat d) (hq : IsU
     intro p v h
     apply Subtype.ext
     apply Subtype.ext
-    exact congrArg (fun x : R => x.1) h
+    exact congrArg (fun x : R => x.val) h
   have hm := bridge_maximal_row_mass W q hq cap r hfin (volume W).toReal
   let w : R → ℝ := fun p => (volume (adaptedCellAtCenter q p.1.1.1 p.1.1.2)).toReal / (volume
     W).toReal

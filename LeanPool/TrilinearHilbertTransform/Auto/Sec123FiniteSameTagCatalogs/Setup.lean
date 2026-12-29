@@ -55,7 +55,7 @@ theorem integral_comp_plane {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
       ∫ v : Fin 2 → ℝ, g (e (f v)) := by
     rw [← he.integral_comp' (g := fun z : ℝ × ℝ => g (p * z.1 + q * z.2, r * z.1 + s * z.2))]
     congr 1; funext v
-    simp [e, f, M, planeMatrix, Matrix.mulVecLin_apply, dotProduct, Fin.sum_univ_two,
+    simp [e, f, M, planeMatrix, dotProduct, Fin.sum_univ_two,
       MeasurableEquiv.finTwoArrow]
   have hinj : Function.Injective f := by
     have hu : IsUnit M := (Matrix.isUnit_iff_isUnit_det M).mpr (isUnit_iff_ne_zero.mpr hM)
@@ -97,7 +97,7 @@ theorem integrable_comp_plane {E : Type*} [NormedAddCommGroup E]
   have h2 : (fun z : ℝ × ℝ => g (p * z.1 + q * z.2, r * z.1 + s * z.2)) =
       (fun v => (g ∘ e) (f v)) ∘ e.symm := by
     funext z
-    simp [e, f, M, planeMatrix, Matrix.mulVecLin_apply, dotProduct, Fin.sum_univ_two,
+    simp [e, f, M, planeMatrix, dotProduct, Fin.sum_univ_two,
       MeasurableEquiv.finTwoArrow]
   rw [h2]
   exact (he.symm.integrable_comp_emb e.symm.measurableEmbedding).mpr h1

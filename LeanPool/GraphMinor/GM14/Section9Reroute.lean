@@ -1383,20 +1383,17 @@ private theorem cylindrical_and_inner_disc_pullback_edges_disjoint
 Minors
 XIV, (9.6) (page 49). -/
 private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
-    (hS : IsClosedSurface S)
-    {G_amb G' J : Graph α β}
+    (hS : IsClosedSurface S) {G_amb G' J : Graph α β}
     {H : Drawing S} {η : SpanEmbedding H G_amb} {η' : SpanEmbedding H G'}
     {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
     {Δ Δ₂ : Set S} {localSociety : Society α β}
     (hV_fin : V(G_amb).Finite) (hE_fin : E(G_amb).Finite)
     (hJ_le : J ≤ G_amb) (hG'_le : G' ≤ G_amb)
     (hDisj_E : Disjoint E(G') E(J)) (hInter_V : V(G') ∩ V(J) ⊆ V(η.imageGraph))
-    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v)
-    (hSeg : IsThreeSegregation G' S_seg)
+    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v) (hSeg : IsThreeSegregation G' S_seg)
     (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
     (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
-    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂)
-    (hin : Δ₂ ⊆ Δ \ subBd Δ)
+    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂) (hin : Δ₂ ⊆ Δ \ subBd Δ)
     (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
     (hNorm_Δ₂ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ₂))
     (hVJ_Δ₂ : ∀ v ∈ H.V, η.vMap v ∈ V(J) → v ∈ Δ₂ \ subBd Δ₂)
@@ -2063,16 +2060,12 @@ private theorem small_orphan_discs_are_pairwise_disjoint
 /-- Construction of the 3-segregation `S_seg_1` of `N.G` and its compatible surface arrangement
 `(α_disc_1, α_pt)` in the cylinder `Δ \ discInt Δ₂` for Graph Minors XIV, (9.6) (page 49). -/
 private theorem cylinder_segregation_9_6 [T2Space S] {α : Type u} {β : Type v}
-    (hS : IsClosedSurface S)
-    {G' : Graph α β} {H : Drawing S} {η' : SpanEmbedding H G'}
+    (hS : IsClosedSurface S) {G' : Graph α β} {H : Drawing S} {η' : SpanEmbedding H G'}
     {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
-    {Δ Δ₂ : Set S} {N : Neighborhood α β}
-    {η_1 : SpanEmbedding (H.interSet (Δ \ discInt Δ₂)) N.G}
-    (hSeg : IsThreeSegregation G' S_seg)
-    (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
+    {Δ Δ₂ : Set S} {N : Neighborhood α β} {η_1 : SpanEmbedding (H.interSet (Δ \ discInt Δ₂)) N.G}
+    (hSeg : IsThreeSegregation G' S_seg) (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
     (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
-    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂)
-    (hin : Δ₂ ⊆ Δ \ subBd Δ)
+    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂) (hin : Δ₂ ⊆ Δ \ subBd Δ)
     (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
     (hNorm_Δ₂ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ₂))
     (hN_G : N.G = arrangementPullbackGraph G' S_seg α_disc α_pt (Δ \ discInt Δ₂))
@@ -2519,35 +2512,26 @@ private theorem rerouted_path_avoids_cleared_drawing_edges
 (`Theorem84DiscStatement`). -/
 theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
     {G_amb G G' J : Graph α β} {B_J B_rem : Set (Graph α β)}
-    {H : Drawing S} {η : SpanEmbedding H G_amb} {η' : SpanEmbedding H G'}
-    {θ π beta : ℕ}
-    {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {d : Set S → Set S → ℕ}
-    {z : Set S}
+    {H : Drawing S} {η : SpanEmbedding H G_amb} {η' : SpanEmbedding H G'} {θ π beta : ℕ}
+    {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))} {d : Set S → Set S → ℕ} {z : Set S}
     {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
     (hS : IsClosedSurface S) (hConn : ConnectedSpace S)
-    (hV_fin : V(G_amb).Finite) (hE_fin : E(G_amb).Finite)
-    (hRig : IsRigid H)
+    (hV_fin : V(G_amb).Finite) (hE_fin : E(G_amb).Finite) (hRig : IsRigid H)
     (hπ1 : π ≠ 1) (hπ3 : π ≠ 3) (hbeta : 2 * π + 8 ≤ beta)
     (hB_J : ∀ B ∈ B_J, IsBridge G_amb η.imageGraph B)
-    (hB_rem : ∀ B ∈ B_rem, IsBridge G_amb η.imageGraph B)
-    (hDisj_B : Disjoint B_J B_rem)
+    (hB_rem : ∀ B ∈ B_rem, IsBridge G_amb η.imageGraph B) (hDisj_B : Disjoint B_J B_rem)
     (hJ_eq : J = subgraphSUnion G_amb B_J)
     (hG'_eq : G' = subgraphSUnion G_amb {η.imageGraph, subgraphSUnion G_amb B_rem})
-    (hG_eq : G = subgraphUnion G_amb G' J)
-    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v)
+    (hG_eq : G = subgraphUnion G_amb G' J) (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v)
     (hη'_e : ∀ e ∈ H.E, η'.eMap e = η.eMap e)
-    (hJ_dist : ∀ v ∈ H.V, η.vMap v ∈ V(J) → d z {v} < beta)
-    (hSeg : IsThreeSegregation G' S_seg)
+    (hJ_dist : ∀ v ∈ H.V, η.vMap v ∈ V(J) → d z {v} < beta) (hSeg : IsThreeSegregation G' S_seg)
     (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
     (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
     {Λ Δ : Set S} {C C_out : Drawing S} {X_bf : Set S}
     {clearedEmbedding : SpanEmbedding (clearedSubdrawing H Λ) G_amb}
     {clearedSociety localSociety : Society α β} {inv_v : α → S}
-    (hBf : IsBattlefield H T d θ beta z Λ C X_bf)
-    (hΔ_disc : IsClosedDisc Δ)
-    (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
-    (hclΛ_sub_Δ : closure Λ ⊆ Δ)
+    (hBf : IsBattlefield H T d θ beta z Λ C X_bf) (hΔ_disc : IsClosedDisc Δ)
+    (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ)) (hclΛ_sub_Δ : closure Λ ⊆ Δ)
     (hCout_cir : C_out.IsCircuit)
     (hCout_sub : C_out.IsSubdrawing (H.interSet (closure (univ \ Δ))))
     (hη_Λ_v : ∀ v ∈ (clearedSubdrawing H Λ).V, clearedEmbedding.vMap v = η.vMap v)
@@ -2563,16 +2547,13 @@ theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
     (hsoc_star_Ω : IsPullbackPerm S_seg α_pt (subBd Δ) localSociety.Ω)
     (hCr_star : ∃ P_set : Set (Graph α β), localSociety.IsCrookedTransaction P_set ∧ π
       ≤ P_set.ncard)
-    {C₂ : Drawing S} {Λ_C₂ F₂ Δ₂ : Set S}
-    (hC₂H : C₂.IsSubdrawing H) (hC₂ : C₂.IsCircuit)
+    {C₂ : Drawing S} {Λ_C₂ F₂ Δ₂ : Set S} (hC₂H : C₂.IsSubdrawing H) (hC₂ : C₂.IsCircuit)
     (hOpen_C₂ : IsOpenDisc Λ_C₂) (hcl_C₂_sub : closure Λ_C₂ ⊆ Λ)
-    (hcl_C₂_disc : IsClosedDisc (closure Λ_C₂))
-    (hbd_cl_C₂ : subBd (closure Λ_C₂) = C₂.U)
+    (hcl_C₂_disc : IsClosedDisc (closure Λ_C₂)) (hbd_cl_C₂ : subBd (closure Λ_C₂) = C₂.U)
     (hdiff_C₂ : closure Λ_C₂ \ C₂.U = Λ_C₂)
     (hdist_C₂ : beta / 2 ≤ regionalDistance H (closure Λ_C₂) (subBd Λ))
     (hF₂_norm : IsArrangementNormal S_seg α_disc α_pt F₂)
-    (hΔ₂_disc : IsClosedDisc Δ₂) (hbd_Δ₂ : subBd Δ₂ = F₂)
-    (hΔ₂_sub_cl_C₂ : Δ₂ ⊆ closure Λ_C₂)
+    (hΔ₂_disc : IsClosedDisc Δ₂) (hbd_Δ₂ : subBd Δ₂ = F₂) (hΔ₂_sub_cl_C₂ : Δ₂ ⊆ closure Λ_C₂)
     (hD₀_sub_Δ₂ : discIns (closure Λ) C ⊆ Δ₂)
     (hΔ₂_atoms : ∀ x ∈ H.A, d z x < beta → x ⊆ Δ₂ \ subBd Δ₂) :
     ∃ P_set : Set (Graph α β),

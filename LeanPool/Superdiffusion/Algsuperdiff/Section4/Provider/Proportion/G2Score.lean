@@ -223,26 +223,26 @@ prefactor `K₂ε^{−2}`: `Σ_{n ≤ j−1} 3^{−¼s(j−n)} max_{z ∈ 3^nℤ
 def XcalE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (j : ℤ)
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
   ∑' n : {n : ℤ // n ≤ j - 1},
-    annularWeight (s : ℝ) (j - n.1) * errorAnnSup M s j n.1 omega
+    annularWeight (s : ℝ) (j - n.val) * errorAnnSup M s j n.val omega
 
 /-- **The one-sided row sum `Y_m`**, before the `K₂ε^{−2}` normalization. -/
 def XrowE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (m : ℤ)
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
-  ∑' j : {j : ℤ // j ≤ m}, annularWeight (s : ℝ) (m - j.1) * XcalE M s j omega
+  ∑' j : {j : ℤ // j ≤ m}, annularWeight (s : ℝ) (m - j.val) * XcalE M s j omega
 
 /-! ### The `ℕ`-enumeration of the inner scales -/
 
 /-- The inner scales `n ≤ j − 1` enumerated by the offset `j − n − 1 ∈ ℕ`. -/
 def innerScaleEquiv (j : ℤ) : ℕ ≃ {n : ℤ // n ≤ j - 1} where
   toFun i := ⟨j - 1 - (i : ℤ), by omega⟩
-  invFun n := (j - 1 - n.1).toNat
+  invFun n := (j - 1 - n.val).toNat
   left_inv i := by
     change (j - 1 - (j - 1 - (i : ℤ))).toNat = i
     omega
   right_inv n := by
     refine Subtype.ext ?_
-    change j - 1 - (((j - 1 - n.1).toNat : ℕ) : ℤ) = n.1
-    have hn := n.2
+    change j - 1 - (((j - 1 - n.val).toNat : ℕ) : ℤ) = n.val
+    have hn := n.property
     omega
 
 /-- **The atom is the `SeriesTail` weighted series** at the `𝒢₀` lane's weight
@@ -256,7 +256,7 @@ theorem XcalE_eq_wsumE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (j : ℤ)
         (fun i => weightThird ((s : ℝ) / 4) (i + 1)) omega := by
   rw [XcalE, ← (innerScaleEquiv j).tsum_eq
       (fun n : {n : ℤ // n ≤ j - 1} =>
-        annularWeight (s : ℝ) (j - n.1) * errorAnnSup M s j n.1 omega),
+        annularWeight (s : ℝ) (j - n.val) * errorAnnSup M s j n.val omega),
     wsumE]
   refine tsum_congr fun i => ?_
   have hsub : j - (j - 1 - (i : ℤ)) = (i : ℤ) + 1 := by ring
@@ -277,7 +277,7 @@ of the `𝒢₂` display is *exactly* the discounted atom.  This is an equality 
 theorem inner_eq_annularWeight_mul_XcalE (M : ABKModel d) (s : {s : ℝ // 0 < s})
     (m j : ℤ) (omega : Cutoff.CutoffSample d) :
     (∑' n : {n : ℤ // n ≤ j - 1},
-        annularWeight (s : ℝ) (m - n.1) * errorAnnSup M s j n.1 omega)
+        annularWeight (s : ℝ) (m - n.val) * errorAnnSup M s j n.val omega)
       = annularWeight (s : ℝ) (m - j) * XcalE M s j omega := by
   rw [XcalE, ← ENNReal.tsum_mul_left]
   refine tsum_congr fun n => ?_
@@ -292,13 +292,13 @@ theorem eventG2_eq_row (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s}) (ep :
       {omega | ENNReal.ofReal (s : ℝ) * XrowE M s m omega ≤ ENNReal.ofReal (ep ^ 2)} := by
   ext omega
   have hkey :
-      (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
+      (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
           ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ))) *
-            ⨆ v : ↥(Support.latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
+            ⨆ v : ↥(Support.latticeAnnulusSet d n.val j.val (j.val - 1)),
               ENNReal.ofReal
-                (Support.annularErrorObservable M n.1 s
-                  (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.1 v.1)
+                (Support.annularErrorObservable M n.val s
+                  (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.val v.1)
                     omega) ^ 2))
         = XrowE M s m omega := by
     rw [XrowE]

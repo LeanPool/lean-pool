@@ -115,7 +115,7 @@ theorem binaryFormRepSL_apply_of_zero {R : Type*} [CommRing R] (g : SL(2, ℤ))
   have hP : (P : MvPolynomial (Fin 2) R) = MvPolynomial.C (AddMonoidAlgebra.coeff (P : MvPolynomial
     (Fin 2) R) 0) :=
     by
-    have h := (MvPolynomial.mem_homogeneousSubmodule 0 (P : MvPolynomial (Fin 2) R)).mp P.2
+    have h := (MvPolynomial.mem_homogeneousSubmodule 0 (P : MvPolynomial (Fin 2) R)).mp P.property
     rw [← MvPolynomial.totalDegree_zero_iff_isHomogeneous] at h
     exact (MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp h)
   rw [hP, binarySubst_C]
@@ -164,8 +164,8 @@ theorem SolMain.A4 (n N : ℕ) [NeZero N] (m : ℤ) (hm : m ≠ 0)
     have h2 : (z : Gamma0 N → ↥(BinaryForm ℤ 0)) g = 0 := (smul_eq_zero.mp h1).resolve_left hm
     rw [h2, sub_eq_zero]
     exact binaryFormRepSL_apply_of_zero _ _
-  · obtain ⟨w₁, hw₁⟩ := z.2.2 (gammaT N) (trace_sq_gammaT N)
-    obtain ⟨w₂, hw₂⟩ := z.2.2 (gammaL N) (trace_sq_gammaL N)
+  · obtain ⟨w₁, hw₁⟩ := z.property.2 (gammaT N) (trace_sq_gammaT N)
+    obtain ⟨w₂, hw₂⟩ := z.property.2 (gammaL N) (trace_sq_gammaL N)
     have hfix : ∀ (γ : Gamma0 N) (w : ↥(BinaryForm ℤ n)), (((binaryFormRepSL ℤ n).comp (Gamma0
       N).subtype) γ - 1) w = (z : Gamma0 N → _) γ →
         binaryFormRepSL ℤ n (γ : SL(2, ℤ)) (v - m • w) = v - m • w :=

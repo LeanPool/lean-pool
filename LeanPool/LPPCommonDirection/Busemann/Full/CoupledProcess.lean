@@ -52,6 +52,25 @@ private theorem two_level_extended_bounds (side : Prop) [Decidable side]
       ge_of_tendsto (EReal.tendsto_coe.mpr (hin j)) (Eventually.of_forall (h j))
     exact ge_of_tendsto (EReal.tendsto_coe.mpr hout) (Eventually.of_forall hm)
 
+private theorem exists_seq_gt_tendsto (ξ : InteriorDirection) :
+    ∃ t : ℕ → InteriorDirection, (∀ k, ξ.val.1 < (t k).val.1) ∧ Tendsto t atTop (𝓝 ξ) := by
+  obtain ⟨_, t, hs, _, ht⟩ := exists_strict_left_right_direction_sequences ξ
+  exact ⟨t, fun k => (hs k).2, ht⟩
+
+private theorem exists_seq_lt_tendsto (ξ : InteriorDirection) :
+    ∃ t : ℕ → InteriorDirection, (∀ k, (t k).val.1 < ξ.val.1) ∧ Tendsto t atTop (𝓝 ξ) := by
+  obtain ⟨t, _, hs, ht, _⟩ := exists_strict_left_right_direction_sequences ξ
+  exact ⟨t, fun k => (hs k).1, ht⟩
+
+private theorem integral_edge_eq_neg_tiltCoordinate (P : Measure ProcessSample)
+    (B : Lattice → Lattice → ProcessSample → ℝ) (h : ℝ × ℝ)
+    (h₁ : (∫ s, B 0 (0 + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1)
+    (h₂ : (∫ s, B 0 (0 + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.2) (i : Fin 2) :
+    (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h i := by
+  fin_cases i
+  · simpa [finiteEdgeStep, finiteTiltCoordinate] using h₁
+  · simpa [finiteEdgeStep, finiteTiltCoordinate] using h₂
+
 /-- There is a coupled zero-temperature Busemann process whose one-sided fields bound passage
 differences along every sequence approaching a fixed direction face. These are the
 fixed-direction bounds of Theorem 3.4 of arXiv:1510.00860v2. -/
@@ -72,9 +91,9 @@ theorem exists_coupled_busemann_process_and_fixed_direction_squeeze (μ : Measur
       (∀ h : SupportTilt g, ∀ x y : Lattice,
         Integrable (Bminus h x y) P ∧ Integrable (Bplus h x y) P) ∧
       (∀ h : SupportTilt g, ∀ x : Lattice, (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) =
-        -h.1.1 ∧ (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧ (∫ s, Bminus h x (x +
-        ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2 ∧ (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) =
-        -h.1.2) ∧
+        -h.val.1 ∧ (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.val.1 ∧ (∫ s, Bminus h x (x +
+        ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.val.2 ∧ (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) =
+        -h.val.2) ∧
       MeasurableSet C ∧ P C = 1 ∧
       (∀ z : Lattice, ∀ s ∈ C, processShift z s ∈ C) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice, Bminus h (x + z) (y + z) s = Bminus h x y
@@ -85,13 +104,13 @@ theorem exists_coupled_busemann_process_and_fixed_direction_squeeze (μ : Measur
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x : Lattice, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
           Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.1.1 < h'.1.1 → ∀ x : Lattice,
+      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.val.1 < h'.val.1 → ∀ x : Lattice,
         Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥ Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, (hs n).1.1 <
-          h.1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, (hs n).val.1 <
+          h.val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.1.1 < (hs
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.val.1 < (hs
           n).1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bplus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s → ∀ hs : ℕ →
@@ -99,10 +118,11 @@ theorem exists_coupled_busemann_process_and_fixed_direction_squeeze (μ : Measur
         (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
       (∀ h : SupportTilt g, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧
         ∀ s ∈ E, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s) ∧
-      (∀ ξ : InteriorDirection, SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-        ∀ h : SupportTilt g, SupportsAt g ξ h.1 → (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) ∧
+      (∀ ξ : InteriorDirection, SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+        ∀ h : SupportTilt g, SupportsAt g ξ h.val → (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
+          ∧
       (∀ ξ η : InteriorDirection, η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-          (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint ξ).1.1) ∧
+          (leftEndpoint ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (rightEndpoint ξ).val.1) ∧
       (∀ ξ : InteriorDirection, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧ ∀ s ∈
         E, ∀ x : Lattice, ∀ i : Fin 2, ∀ v : ℕ → ℕ × ℕ, approachesFaceInterval v (leftEndpoint ξ)
         (rightEndpoint ξ) → ∃ (N : ℕ) (hreach : ∀ n : ℕ, N ≤ n → x ≤ latticeEndpoint (v n) ∧ x +
@@ -132,9 +152,7 @@ theorem exists_coupled_busemann_process_and_fixed_direction_squeeze (μ : Measur
                     else Bminus (hL (leftEndpoint (leftEndpoint ξ))) x
                       (x + finiteEdgeStep i) s)))) := by
   classical
-  obtain ⟨pMoment, hpMoment, hmMoment⟩ := hmoment
-  have hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞ :=
-    ⟨pMoment, hpMoment, hmMoment⟩
+  have ⟨pMoment, hpMoment, hmMoment⟩ := hmoment
   have hpos := (ProbabilityBasics.negative_moment_and_positive_tail_of_absolute_moment
       μ hpMoment hmMoment).2
   have hneg := ProbabilityBasics.integrated_sqrt_lower_tail_lt_top_of_absolute_moment
@@ -149,52 +167,30 @@ theorem exists_coupled_busemann_process_and_fixed_direction_squeeze (μ : Measur
     exists_native_extreme_tilts_and_face_endpoints μ hμ hmoment g hRate
   have hShiftMP (z : Lattice) : MeasurePreserving (processShift z) P P :=
     ⟨measurable_processShift z, hShift z⟩
-  have hOnMinus : ∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice, Bminus h (x + z) (y + z) s =
-      Bminus h x y (processShift z s) ∧ Bminus h x y s + Bminus h y z s = Bminus h x z s := by
-    intro s hs h x y z
-    exact ⟨(hCAdd s hs h x y z).1, (hCAdd s hs h x y z).2.2.1⟩
-  have hOnPlus : ∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice, Bplus h (x + z) (y + z) s =
-      Bplus h x y (processShift z s) ∧ Bplus h x y s + Bplus h y z s = Bplus h x z s := by
-    intro s hs h x y z
-    exact ⟨(hCAdd s hs h x y z).2.1, (hCAdd s hs h x y z).2.2.2⟩
   have hBminus : ∀ h : SupportTilt g, isShiftCovariantCocycle P processShift (Bminus h) ∧
     recoversWeightMapAE P processEnvironment (Bminus h) := @cocycle_and_recovery_ae_of_full_event
-    g P ⟨hP⟩ Bminus C hCMeas hCProb hMeasMinus hOnMinus (fun s hs h => (hCRec s hs h).1)
+    g P ⟨hP⟩ Bminus C hCMeas hCProb hMeasMinus
+    (fun s hs h x y z => ⟨(hCAdd s hs h x y z).1, (hCAdd s hs h x y z).2.2.1⟩)
+    (fun s hs h => (hCRec s hs h).1)
   have hBplus : ∀ h : SupportTilt g, isShiftCovariantCocycle P processShift (Bplus h) ∧
     recoversWeightMapAE P processEnvironment (Bplus h) := @cocycle_and_recovery_ae_of_full_event g
-    P ⟨hP⟩ Bplus C hCMeas hCProb hMeasPlus hOnPlus (fun s hs h => (hCRec s hs h).2)
-  have hMeanMinus : ∀ h : SupportTilt g, ∀ i : Fin 2, (∫ s, Bminus h 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i := by
-    intro h i
-    fin_cases i
-    · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).1
-    · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).2.2.1
-  have hMeanPlus : ∀ h : SupportTilt g, ∀ i : Fin 2, (∫ s, Bplus h 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i := by
-    intro h i
-    fin_cases i
-    · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).2.1
-    · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).2.2.2
+    P ⟨hP⟩ Bplus C hCMeas hCProb hMeasPlus
+    (fun s hs h x y z => ⟨(hCAdd s hs h x y z).2.1, (hCAdd s hs h x y z).2.2.2⟩)
+    (fun s hs h => (hCRec s hs h).2)
+  have hMeanMinus : ∀ h : SupportTilt g, ∀ i : Fin 2,
+      (∫ s, Bminus h 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i := fun h =>
+    integral_edge_eq_neg_tiltCoordinate P (Bminus h) h.val (hMeans h 0).1 (hMeans h 0).2.2.1
+  have hMeanPlus : ∀ h : SupportTilt g, ∀ i : Fin 2,
+      (∫ s, Bplus h 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i := fun h =>
+    integral_edge_eq_neg_tiltCoordinate P (Bplus h) h.val (hMeans h 0).2.1 (hMeans h 0).2.2.2
   refine ⟨g, P, Bminus, Bplus, hL, hR, leftEndpoint, rightEndpoint, C, hShape, hRate, hP,
     hMarginal, hShift, hMeasMinus, hMeasPlus, hIndep, hInt, hMeans, hCMeas, hCProb, hCShift,
     hCAdd, hCRec, hWithin, hCross, hLower, hUpper, hEqual, hFixed, hExtreme, hInterval, ?_⟩
   intro ξ
-  obtain ⟨p, _pr, hpSides, hpLim, _⟩ :=
-    exists_strict_left_right_direction_sequences (leftEndpoint ξ)
-  obtain ⟨_ql, q, hqSides, _, hqLim⟩ :=
-    exists_strict_left_right_direction_sequences (rightEndpoint ξ)
-  have hpSide (j : ℕ) : (p j).1.1 < (leftEndpoint ξ).1.1 := (hpSides j).1
-  have hqSide (j : ℕ) : (rightEndpoint ξ).1.1 < (q j).1.1 := (hqSides j).2
-  have hInnerR (j : ℕ) : ∃ t : ℕ → InteriorDirection, (∀ k, (rightEndpoint (q j)).1.1 < (t k).1.1)
-      ∧ Tendsto t atTop (𝓝 (rightEndpoint (q j))) := by
-    obtain ⟨_, t, hs, _, ht⟩ := exists_strict_left_right_direction_sequences (rightEndpoint (q j))
-    exact ⟨t, (fun k => (hs k).2), ht⟩
-  choose t htSide htLim using hInnerR
-  have hInnerL (j : ℕ) : ∃ u : ℕ → InteriorDirection,
-      (∀ k, (u k).1.1 < (leftEndpoint (p j)).1.1) ∧ Tendsto u atTop (𝓝 (leftEndpoint (p j))) := by
-    obtain ⟨u, _, hs, hu, _⟩ := exists_strict_left_right_direction_sequences (leftEndpoint (p j))
-    exact ⟨u, (fun k => (hs k).1), hu⟩
-  choose u huSide huLim using hInnerL
+  obtain ⟨p, hpSide, hpLim⟩ := exists_seq_lt_tendsto (leftEndpoint ξ)
+  obtain ⟨q, hqSide, hqLim⟩ := exists_seq_gt_tendsto (rightEndpoint ξ)
+  choose t htSide htLim using fun j => exists_seq_gt_tendsto (rightEndpoint (q j))
+  choose u huSide huLim using fun j => exists_seq_lt_tendsto (leftEndpoint (p j))
   obtain ⟨E, hEmeas, hEsub, hEprob, hEvent⟩ := @exists_common_fixed_ray_bounds_event μ
     inferInstance hμ hmoment P ⟨hP⟩ hMarginal hShiftMP g hRate Bminus Bplus hBminus hBplus (fun h
     x y => (hInt h x y).1) (fun h x y => (hInt h x y).2) hMeanMinus hMeanPlus hL hR leftEndpoint

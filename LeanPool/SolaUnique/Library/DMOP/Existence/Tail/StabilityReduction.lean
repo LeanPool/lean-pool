@@ -271,20 +271,9 @@ theorem DE1_exists_isTail_of_limitIdentity {n : ℕ} (hn : 2 ≤ n)
     μ μd μp μm hd ⟨u, G, U, hlim f g ρP ρM hiP hiM w h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
       ⟨C, hC⟩ σ u G U hσ hu hG hU hmom hT⟩
 
-/-- The target reduced to two convergence statements for the approximating sequence (hypothesis
-`hterm`, not proved here): for the data of `DE1_exists_approxSeq` and the subsequence `w_{σ j}` with
-its limits (`DE1_exists_limit`), `hterm` supplies a further subsequence `σ ∘ τ` along which, for
-every `M > 0`, (a) the singular approximations concentrate: the masses of `ρP` on `{w < M}` and
-of `ρM` on `{w > -M}` tend to `0`; and (b) the truncations converge strongly: there are elements
-`v_j`, `V` of `W^{1,p}(Ω)` with gradients `1_{|w|<M} Dw` and `1_{|u|<M} G` and
-`‖Dv_j - DV‖ₚ → 0`. Everything else is proved here: the product identity for tests with continuous
-`h'` (`DE1_product_of_tendsto`, with the singular limit `DE1_tendsto_singular`, the energy limit
-`DE1_tendsto_energy` from `DE1_energy_of_strong` and `DE1_trunc_grad_ae`, the flux term
-`DE1_tendsto_flux`, the term `g·φ h'(w_j) Dw_j` `DE1_tendsto_dot_deriv`), its extension to all
-Lipschitz tests (`DE1_product_of_smooth`), and the integrability conjuncts
-(`DE1_integrable_energy`, `DE1_tendsto_flux`, `DE1_diffuse_product`,
-`integrable_dirichletCarrier_of_memLp_top`). -/
-theorem DE1_exists_isTail_of_termLimits {n : ℕ} (hn : 2 ≤ n)
+section TermLimits
+
+variable {n : ℕ} (hn : 2 ≤ n)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p)
     (hpn : p ≤ (n : ℝ))
@@ -359,7 +348,24 @@ theorem DE1_exists_isTail_of_termLimits {n : ℕ} (hn : 2 ≤ n)
           (fun x => if |(w (σ (τ j))).value x| < M then (w (σ (τ j))).grad x else 0)) ∧
         (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
           {x | |u x| < M}.indicator G ∧
-        Tendsto (fun j => ‖(v j).grad - V.grad‖) atTop (𝓝 0)) :
+        Tendsto (fun j => ‖(v j).grad - V.grad‖) atTop (𝓝 0))
+
+include hn Ω hΩ p hp hpn a ν Λ k₀ ha hν hΛ hk₀ hfield μ μd μp μm hd hterm
+
+/-- The target reduced to two convergence statements for the approximating sequence (hypothesis
+`hterm`, not proved here): for the data of `DE1_exists_approxSeq` and the subsequence `w_{σ j}` with
+its limits (`DE1_exists_limit`), `hterm` supplies a further subsequence `σ ∘ τ` along which, for
+every `M > 0`, (a) the singular approximations concentrate: the masses of `ρP` on `{w < M}` and
+of `ρM` on `{w > -M}` tend to `0`; and (b) the truncations converge strongly: there are elements
+`v_j`, `V` of `W^{1,p}(Ω)` with gradients `1_{|w|<M} Dw` and `1_{|u|<M} G` and
+`‖Dv_j - DV‖ₚ → 0`. Everything else is proved here: the product identity for tests with continuous
+`h'` (`DE1_product_of_tendsto`, with the singular limit `DE1_tendsto_singular`, the energy limit
+`DE1_tendsto_energy` from `DE1_energy_of_strong` and `DE1_trunc_grad_ae`, the flux term
+`DE1_tendsto_flux`, the term `g·φ h'(w_j) Dw_j` `DE1_tendsto_dot_deriv`), its extension to all
+Lipschitz tests (`DE1_product_of_smooth`), and the integrability conjuncts
+(`DE1_integrable_energy`, `DE1_tendsto_flux`, `DE1_diffuse_product`,
+`integrable_dirichletCarrier_of_memLp_top`). -/
+theorem DE1_exists_isTail_of_termLimits :
     ∃ (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)) (U : (Fin n → ℝ) → EReal),
       IsTail hn Ω hΩ p hp a μd μp μm u G U := by
   refine DE1_exists_isTail_of_limitIdentity hn Ω hΩ p hp hpn a ν Λ k₀ ha hν hΛ hk₀ hfield
@@ -542,6 +548,8 @@ theorem DE1_exists_isTail_of_termLimits {n : ℕ} (hn : 2 ≤ n)
   exact DE1_product_of_smooth hn Ω hΩ p hp ha hk₀ hgrow hd.2.1 h2 h3 h4 hU hT hφp hφb hφc hflux
     (fun k Lk Mk hMk hkL hkc hktop hkbot hkz =>
       key r hr hr1 φ Gφ k Mk Lk hMk hφ hφb hφc hkL hkc hktop hkbot hkz) hL hM hhM hhm hz
+
+end TermLimits
 
 end PLaplace.DMOP
 

@@ -136,7 +136,7 @@ theorem coarseBlock_adaptedCell_posSemidef [NeZero d] (q : Mat d) (hq : IsUnit q
     (a : CoeffSpace d) :
     (toFullBlockMat (coarseBlock (adaptedCell q j) a)).PosSemidef := by
   have hsymm : IsSymmetricBlockMat (coarseBlock (adaptedCell q j) a) :=
-    isSymmetricBlockMat_coarseBlockMatrix (adaptedCell q j) (⇑a.1)
+    isSymmetricBlockMat_coarseBlockMatrix (adaptedCell q j) (⇑a.val)
   have hpos : Book.Ch02.BlockPosDef (coarseBlock (adaptedCellTranslate q j 0) a) :=
     blockPosDef_coarseBlock_adapted q hq j 0 a
   rw [adaptedCellTranslate_zero] at hpos
@@ -655,7 +655,7 @@ theorem parent_child_recurrence_of_averaging (d : ℕ) (hd : 2 ≤ d)
     have hc := coarseBlock_aligned_children_le q hq j h.toNat a
     rw [hhn] at hc
     exact normalizedBlock_loewnerLE
-      (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1)) hGa hAk hc
+      (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val)) hGa hAk hc
   have hFpos : ∀ᵐ a ∂P, BlockMatLoewnerLE (ofFullBlockMat 0) (Fnorm a) :=
     ae_of_all P fun a => normalizedBlock_nonneg
       (coarseBlock_adaptedCell_posSemidef q hq (j + h) a) hAk

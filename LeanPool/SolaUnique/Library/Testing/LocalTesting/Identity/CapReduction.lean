@@ -538,7 +538,7 @@ theorem KT3_core_of_cap {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
         cPlus * ∫ y : Q, φ y ∂μ := by
     rw [← integral_const_mul, ← integral_add hvμ (hφμ.const_mul cPlus)]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    have hyb : u y ≠ ⊥ := hbot y y.2
+    have hyb : u y ≠ ⊥ := hbot y y.property
     by_cases hyt : u y = ⊤
     · simp only [hyt, ↓reduceIte, min_eq_right (le_top : ((M + 1 : ℝ) : EReal) ≤ ⊤),
         EReal.toReal_coe, hcp, sub_self, zero_mul, zero_add]

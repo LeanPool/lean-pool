@@ -576,10 +576,10 @@ theorem gaugedPrincipalLoadShell_val (sigma : PositiveScalar) {Q : TriadicCube d
     (wD : Cutoff.ShellSeq d → H10Function (openCubeSet Q))
     (wN : Cutoff.ShellSeq d → H1MeanZeroFunction (openCubeSet Q))
     (omega : CutoffSample d) :
-    gaugedPrincipalLoadShell sigma R lowScale highScale e e' wD wN omega.1 =
+    gaugedPrincipalLoadShell sigma R lowScale highScale e e' wD wN omega.val =
       gaugedSwitchLoad R omega lowScale highScale
-        (principalPz sigma omega.1 lowScale highScale e e' R (wD omega.1)
-          (wN omega.1)) :=
+        (principalPz sigma omega.val lowScale highScale e e' R (wD omega.val)
+          (wN omega.val)) :=
   rfl
 
 /-- **The `hWmeas` input of `integral_blockQuadratic_shellSplit_eq`, at the exact

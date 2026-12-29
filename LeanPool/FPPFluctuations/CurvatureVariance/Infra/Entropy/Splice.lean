@@ -174,7 +174,7 @@ theorem measurePreserving_splice (T : Set ι) :
   classical
   refine ⟨measurable_splice T, ?_⟩
   refine Measure.eq_infinitePi μ fun I t ht => ?_
-  rw [Measure.map_apply (measurable_splice T) (.pi I.countable_toSet fun j _ => ht j)]
+  rw [Measure.map_apply (measurable_splice T) (.pi I.countable_toSet ht)]
   have : (fun p : (∀ i, X i) × (∀ i, X i) => splice T p.1 p.2) ⁻¹' Set.pi ↑I t =
       Set.pi ↑(I.filter (· ∉ T)) t ×ˢ Set.pi ↑(I.filter (· ∈ T)) t := by
     ext ⟨a, b⟩
@@ -188,8 +188,10 @@ theorem measurePreserving_splice (T : Set ι) :
       by_cases hjT : j ∈ T
       · rw [splice_apply_of_mem hjT]; exact h2 j ⟨hj, hjT⟩
       · rw [splice_apply_of_notMem hjT]; exact h1 j ⟨hj, hjT⟩
-  rw [this, Measure.prod_prod, Measure.infinitePi_pi _ (fun j _ => ht j),
-    Measure.infinitePi_pi _ (fun j _ => ht j), mul_comm, Finset.prod_filter_mul_prod_filter_not]
+  rw [this, Measure.prod_prod,
+    Measure.infinitePi_pi _ (fun j hj => ht j (Finset.mem_filter.mp hj).1),
+    Measure.infinitePi_pi _ (fun j hj => ht j (Finset.mem_filter.mp hj).1),
+    mul_comm, Finset.prod_filter_mul_prod_filter_not]
 
 theorem measurable_update [DecidableEq ι] (i : ι) :
     Measurable fun p : (∀ j, X j) × X i => Function.update p.1 i p.2 := by

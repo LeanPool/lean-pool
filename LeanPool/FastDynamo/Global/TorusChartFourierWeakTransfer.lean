@@ -96,9 +96,9 @@ theorem euclideanMonomial_hasLineDerivAt
     have hadd : HasDerivAt (fun t : ℝ ↦ x 0 + t) 1 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).const_add (x 0)
     have hbase : HasDerivAt (fun y : ℝ ↦
-        fourier (frequency 0) (y : UnitAddCircle))
+        AddCircle.fourier (frequency 0) (y : UnitAddCircle))
         (2 * Real.pi * Complex.I * (frequency 0 : ℂ) / (1 : ℂ) *
-          fourier (frequency 0) (x 0 : UnitAddCircle)) (x 0 + 0) := by
+          AddCircle.fourier (frequency 0) (x 0 : UnitAddCircle)) (x 0 + 0) := by
       simpa using AddCircle.hasDerivAt_fourier (1 : ℝ) (frequency 0) (x 0)
     have hcomp := hbase.scomp (0 : ℝ) hadd
     have hzero : HasDerivAt
@@ -128,9 +128,9 @@ theorem euclideanMonomial_hasLineDerivAt
     have hadd : HasDerivAt (fun t : ℝ ↦ x 1 + t) 1 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).const_add (x 1)
     have hbase : HasDerivAt (fun y : ℝ ↦
-        fourier (frequency 1) (y : UnitAddCircle))
+        AddCircle.fourier (frequency 1) (y : UnitAddCircle))
         (2 * Real.pi * Complex.I * (frequency 1 : ℂ) / (1 : ℂ) *
-          fourier (frequency 1) (x 1 : UnitAddCircle)) (x 1 + 0) := by
+          AddCircle.fourier (frequency 1) (x 1 : UnitAddCircle)) (x 1 + 0) := by
       simpa using AddCircle.hasDerivAt_fourier (1 : ℝ) (frequency 1) (x 1)
     have hcomp := hbase.scomp (0 : ℝ) hadd
     have hone : HasDerivAt

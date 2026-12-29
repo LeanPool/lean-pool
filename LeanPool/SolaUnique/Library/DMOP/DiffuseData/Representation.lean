@@ -763,7 +763,7 @@ theorem DD3_exists_class {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 /-- The gradient norm of a zero-trace element is at most its graph norm. -/
 theorem DD3_norm_grad_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : zeroTraceSubspace Ω p) : ‖(w : SobolevSpace Ω p).grad‖ ≤ ‖w‖ :=
-  WithLp.norm_snd_le _ (w : SobolevSpace Ω p).1
+  WithLp.norm_snd_le _ (w : SobolevSpace Ω p).val
 
 /-- A series of functions with summable `L¹` norms has an integrable pointwise sum. -/
 theorem DD3_integrable_tsum {α : Type*} [MeasurableSpace α] {μ : Measure α} {F : ℕ → α → ℝ}

@@ -824,20 +824,18 @@ private theorem firstQuadraticCertificate
 /-- Bound on the linear shift coefficient of region 3a when its raw enclosure is nonnegative. -/
 private theorem region3aShiftSlopeBound (cg_val : ℝ) (hcg_pos : 0 < cg_val)
     (hcg_8 : cg_val * (1 / 8) < 1) (ta tb : B) (qt qd : ℝ) (hqtd_256 : qt * qd ≤ 1 / 256)
-    (hqt_lo : ta.mid ≤ qt) (hqt_nn : 0 ≤ qt) (hmem_ta : Bmem ta ta.mid) (cgHiB : B)
-    (hmem_cg : Bmem cgHiB cg_val) (dhEff vHi bShRaw : B)
-    (hbShR_eq : (ta.sqrtNonneg.div cL).mul (B.one.sub (cgHiB.mul vHi.sqrtNonneg)) = bShRaw) :
+    (dhEff vHi bShRaw : B) :
     let vHi_val : ℝ := if delta1.lt (tb.mul dhEff) = true then 1 / 256 else tb.mid * dhEff.mid
-    ∀ (hmem_vHi : Bmem vHi vHi_val),
-    ∀ (hqv_le_vHi : qt * qd ≤ vHi_val),
+    ∀ (_hmem_vHi : Bmem vHi vHi_val),
+    ∀ (_hqv_le_vHi : qt * qd ≤ vHi_val),
     let bShRaw_val : ℝ := √ta.mid / cLReal * (1 - cg_val * √vHi_val)
-    ∀ (hmem_bShRaw : Bmem bShRaw bShRaw_val),
-    ∀ (hc : bShRaw.nonneg = true),
-    ∀ (hbR_nn : 0 ≤ bShRaw_val),
-    ∀ (hsv_le : √(qt * qd) ≤ √vHi_val),
-    ∀ (hcg_step : 1 - cg_val * √vHi_val ≤ 1 - cg_val * √(qt * qd)),
-    ∀ (hsv_eq : √(qt * qd) = √qt * √qd),
-    ∀ (hta_le_qt : √ta.mid / cLReal ≤ √qt / cLReal),
+    ∀ (_hmem_bShRaw : Bmem bShRaw bShRaw_val),
+    ∀ (_hc : bShRaw.nonneg = true),
+    ∀ (_hbR_nn : 0 ≤ bShRaw_val),
+    ∀ (_hsv_le : √(qt * qd) ≤ √vHi_val),
+    ∀ (_hcg_step : 1 - cg_val * √vHi_val ≤ 1 - cg_val * √(qt * qd)),
+    ∀ (_hsv_eq : √(qt * qd) = √qt * √qd),
+    ∀ (_hta_le_qt : √ta.mid / cLReal ≤ √qt / cLReal),
     bShRaw_val * √qd ≤ √(qt * qd) / cLReal * (1 - cg_val * √(qt * qd)) := by
   intro vHi_val hmem_vHi hqv_le_vHi bShRaw_val hmem_bShRaw hc hbR_nn hsv_le hcg_step hsv_eq
     hta_le_qt
@@ -1040,9 +1038,8 @@ private theorem region3aQuadraticComparison
         div_le_div_of_nonneg_right (Real.sqrt_le_sqrt hqt_lo) cL_real_pos.le
       have hbR_step : bShRaw_val * Real.sqrt qd ≤
           (Real.sqrt (qt * qd) / cLReal) * (1 - cg_val * Real.sqrt (qt * qd)) := by
-        exact region3aShiftSlopeBound cg_val hcg_pos hcg_8 ta tb qt qd hqtd_256
-          hqt_lo hqt_nn hmem_ta cgHiB hmem_cg dhEff vHi bShRaw hbShR_eq hmem_vHi hqv_le_vHi
-          hmem_bShRaw hc hbR_nn hsv_le hcg_step hsv_eq hta_le_qt
+        exact region3aShiftSlopeBound cg_val hcg_pos hcg_8 ta tb qt qd hqtd_256 dhEff vHi
+          bShRaw hmem_vHi hqv_le_vHi hmem_bShRaw hc hbR_nn hsv_le hcg_step hsv_eq hta_le_qt
       dsimp only [aSh_val]
       linarith only [hf0_ge, hf1_ub, hbR_step]
     · rw [ite_eq_right hc]
@@ -1083,7 +1080,7 @@ private theorem region3bShiftLinearBound (cg_val : ℝ) (hcg_pos : 0 < cg_val)
     (hqp0_hi : qp0 ≤ p0b.mid) (hqv_256 : qv ≤ 1 / 256) (hqv_pos : 0 < qv) (hqp0_nn : 0 ≤ qp0)
     (hqp01 : qp0 < 1 - qv) (hqp1_le1 : 1 - qv ≤ 1) (svHi bShRaw : B) :
     let svHi_val : ℝ := svHi.ubOf
-    ∀ (hsv_le_svHi : √qv ≤ svHi_val),
+    ∀ (_hsv_le_svHi : √qv ≤ svHi_val),
     let aSh_val : ℝ := 1 - fShReal p0a.mid
     let bShRaw_val : ℝ := 1 / cLReal * (1 - cg_val * svHi_val)
     let bSh_val : ℝ := if bShRaw.nonneg = true then bShRaw_val else 0

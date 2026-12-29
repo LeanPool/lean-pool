@@ -1394,6 +1394,12 @@ noncomputable def gHnwcutclassinjclndvStage1 (B C D R : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_B : x ∉ B.fv := by
     intro h
     exact
@@ -2492,6 +2498,15 @@ noncomputable def gFdifssaStage1 (A B R : Class) {Result : Type}
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_d :
+    d ∉ proofSupport :=
+    fresh_d
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_d_not_A : d ∉ A.fv := by
     intro h
     exact fresh_d (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -4342,6 +4357,9 @@ noncomputable def gNntcpreimStage1 (x : Var) (P : Class) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q :
+    q ∉ proofSupport :=
+    fresh_q
   have fresh_q_ne_x : q ≠ x := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))

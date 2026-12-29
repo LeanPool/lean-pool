@@ -48,6 +48,12 @@ noncomputable def gWecutisoextendedterminaldfdvStage1 (x y u : Var) (D R S : Cla
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -1989,6 +1995,12 @@ noncomputable def gWecomparisonterminalsetfdvStage1 (x : Var) (D R S : Class) (h
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_y_ne_x : y ≠ x := by
     intro h
     exact
@@ -4415,6 +4427,9 @@ noncomputable def gWecomparisoncutrepltfdvStage1 (x : Var) (D R S E : Class) {Re
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
   have fresh_h_ne_x : h ≠ x := by
     intro h
     exact

@@ -226,10 +226,10 @@ theorem c3p_mem_classA_finRange (f : Fin m → ℕ) (u : Fin m) (w : ℕ) :
   constructor
   · rintro ⟨hw, he⟩
     refine ⟨hw, ?_⟩
-    simpa [List.getD_eq_getElem?_getD, hw, u.2] using he
+    simpa [List.getD_eq_getElem?_getD, hw, u.isLt] using he
   · rintro ⟨hw, he⟩
     refine ⟨hw, ?_⟩
-    simpa [List.getD_eq_getElem?_getD, hw, u.2] using he
+    simpa [List.getD_eq_getElem?_getD, hw, u.isLt] using he
 
 theorem setOf_classA_finRange (f : Fin m → ℕ) (u : Fin m) :
     setOf m (classA ((List.finRange m).map f) u) = univ.filter fun w => f w = f u := by
@@ -276,7 +276,7 @@ theorem domA_col1D_none_iff (W : Array ℕ) (x : List (Fin m)) {t : ℕ} :
   rw [domA_eq_none, length_col1D]
   constructor
   · intro h u
-    have := h u u.2
+    have := h u u.property
     unfold col1D at this
     rwa [List.length_map, cntA_eq] at this
   · intro h u hu
@@ -304,7 +304,7 @@ theorem colOf_skelCD (W : Array ℕ) (x : List (Fin m)) {C : List ℕ} (hC : ∀
       skel2 (toFun (k := k) W) x ⟨C.getD i 0, hC _ (c3p_getD_mem (by omega))⟩
         ⟨C.getD j 0, hC _ (c3p_getD_mem (by omega))⟩ := by
   unfold colOf skelCD
-  rw [Toolkit.get_matrixOf i.2 j.2, List.length_map]
+  rw [Toolkit.get_matrixOf i.isLt j.isLt, List.length_map]
   have h := codePad2_eq (k := k) x ⟨C.getD i 0, hC _ (c3p_getD_mem (by omega))⟩
     ⟨C.getD j 0, hC _ (c3p_getD_mem (by omega))⟩
   simp only at h
@@ -322,7 +322,7 @@ theorem classB_lt {M : ℕ} {V C : List ℕ} (hV : ∀ v ∈ V, v < M) (hC : ∀
 theorem eFin_classB_val {M : ℕ} {V C : List ℕ} (h : ∀ v ∈ classB V C, v < M)
     (i : Fin (classB V C).length) :
     (eFin (classB V C) h i).val = V.getD (C.getD i 0) 0 := by
-  have hi : i.val < C.length := by simpa [length_classB] using i.2
+  have hi : i.val < C.length := by simpa [length_classB] using i.isLt
   simp only [eFin, classB]
   rw [List.getD_eq_getElem _ _ hi]
   exact List.getElem_map _

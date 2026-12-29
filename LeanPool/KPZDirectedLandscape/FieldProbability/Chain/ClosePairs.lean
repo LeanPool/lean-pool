@@ -83,20 +83,20 @@ private theorem field_projected_dist_le {S : Type*} [MetricSpace S] (π : S → 
 
 private theorem field_close_nndist_le {S Ω : Type*} (U : S → Ω → ℝ)
     (π : S → S) (E : Finset (S × S)) (P : Ω → ℝ≥0)
-    (hP : ∀ x ω, nndist (U x ω) (U (π x) ω) ≤ P ω)
+    (hP : ∀ x ω, nnDist (U x ω) (U (π x) ω) ≤ P ω)
     {x y z : S} (hx : (z, π x) ∈ E) (hy : (z, π y) ∈ E) (ω : Ω) :
-    nndist (U x ω) (U y ω) ≤ 4 * max (P ω) (fieldEdgeMax E U ω) := by
+    nnDist (U x ω) (U y ω) ≤ 4 * max (P ω) (fieldEdgeMax E U ω) := by
   let m := max (P ω) (fieldEdgeMax E U ω)
-  have he (t : S) (ht : (z, π t) ∈ E) : nndist (U z ω) (U (π t) ω) ≤ m :=
-    (Finset.le_sup (f := fun e => nndist (U e.1 ω) (U e.2 ω)) ht).trans (le_max_right _ _)
-  have hproj (t : S) : nndist (U t ω) (U (π t) ω) ≤ m := (hP t ω).trans (le_max_left _ _)
-  have hm : nndist (U (π x) ω) (U (π y) ω) ≤ m + m := by
+  have he (t : S) (ht : (z, π t) ∈ E) : nnDist (U z ω) (U (π t) ω) ≤ m :=
+    (Finset.le_sup (f := fun e => nnDist (U e.1 ω) (U e.2 ω)) ht).trans (le_max_right _ _)
+  have hproj (t : S) : nnDist (U t ω) (U (π t) ω) ≤ m := (hP t ω).trans (le_max_left _ _)
+  have hm : nnDist (U (π x) ω) (U (π y) ω) ≤ m + m := by
     refine (nnDist_triangle _ (U z ω) _).trans ?_
     rw [nnDist_comm (U (π x) ω) (U z ω)]
     exact add_le_add (he x hx) (he y hy)
   calc
-    _ ≤ nndist (U x ω) (U (π x) ω) +
-        nndist (U (π x) ω) (U (π y) ω) + nndist (U (π y) ω) (U y ω) :=
+    _ ≤ nnDist (U x ω) (U (π x) ω) +
+        nnDist (U (π x) ω) (U (π y) ω) + nnDist (U (π y) ω) (U y ω) :=
       NNReal.coe_le_coe.mp (by
         simpa only [NNReal.coe_add, dist_nnDist] using
           dist_triangle4 (U x ω) (U (π x) ω) (U (π y) ω) (U y ω))
@@ -163,11 +163,11 @@ theorem exists_fieldClosePair_moment_le {K Ω : Type*} [MetricSpace K] [Measurab
     (hcover : ∀ r : ℝ≥0, 0 < r → (r : ℝ) ≤ Metric.diam (univ : Set K) →
       ∃ v : Finset K, (v.card : ℝ) ≤ (C₀ : ℝ) * (r : ℝ) ^ (-Q) ∧
         ∀ x : K, ∃ y ∈ v, dist x y ≤ r)
-    (hA : ∀ x y, ∫⁻ ω, (↑(nndist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
-      (↑(A * nndist x y ^ q) : ℝ≥0∞))
+    (hA : ∀ x y, ∫⁻ ω, (↑(nnDist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
+      (↑(A * nnDist x y ^ q) : ℝ≥0∞))
     (k : ℕ) (hk : 0 < k) (hkcard : C₀ * (δ / 2) ^ (-Q) ≤ (2 : ℝ≥0) ^ k) :
     ∃ F : Ω → ℝ≥0∞, Measurable F ∧
-      (∀ x y : s, nndist x y ≤ δ → ∀ ω, (↑(nndist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ≤ F ω) ∧
+      (∀ x y : s, nnDist x y ≤ δ → ∀ ω, (↑(nnDist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ≤ F ω) ∧
       ∫⁻ ω, F ω ∂μ ≤
         (↑(A * ((fieldClosePairFactor C₀ Q p q * δ ^ (q - Q)) *
           (1 + (k : ℝ≥0) ^ q))) : ℝ≥0∞) := by
@@ -182,7 +182,7 @@ theorem exists_fieldClosePair_moment_le {K Ω : Type*} [MetricSpace K] [Measurab
   have hcard : (E.card : ℝ≥0) ≤ 2 * (C₀ * (δ / 2) ^ (-Q)) := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left hv zero_le)
     exact_mod_cast hEc
-  have hrad (e : s × s) (he : e ∈ E) : nndist e.1 e.2 ≤ 5 * δ * (k : ℝ≥0) := by
+  have hrad (e : s × s) (he : e ∈ E) : nnDist e.1 e.2 ≤ 5 * δ * (k : ℝ≥0) := by
     apply NNReal.coe_le_coe.mp
     simpa only [dist_nnDist, NNReal.coe_mul, NNReal.coe_ofNat, NNReal.coe_natCast]
       using (hEd e he).2.2

@@ -54,11 +54,11 @@ theorem streamHolderExponent_pos (M : ABKModel d) : 0 < streamHolderExponent M :
 
 /-- A concrete sample constant for the sharp two-sided shell estimates. -/
 def streamSharpConst (M : ABKModel d) (omega : FullSample d M.gamma) : ℕ :=
-  Classical.choose (fullTailGood_sharp omega.2)
+  Classical.choose (fullTailGood_sharp omega.property)
 
 theorem streamSharpConst_spec (M : ABKModel d) (omega : FullSample d M.gamma) :
-    SharpTailBounded M.gamma (streamSharpConst M omega) omega.1 :=
-  Classical.choose_spec (fullTailGood_sharp omega.2)
+    SharpTailBounded M.gamma (streamSharpConst M omega) omega.val :=
+  Classical.choose_spec (fullTailGood_sharp omega.property)
 
 /-- The geometric ratio for the low-frequency part of the Hölder estimate. -/
 def holderLowerRatio (M : ABKModel d) : ℝ := Real.rpow 3 (-M.gamma)
@@ -209,7 +209,7 @@ private theorem abs_entry_sub_le_of_mem_openOriginCube_two (ell : ℤ)
 
 private theorem localCubeDerivNorm_le_sharpGradientGauge
     (ell n : ℤ) (omega : CutoffSample d) :
-    localCubeDerivNorm ell (omega.1 n) ≤ sharpGradientGauge ell n omega := by
+    localCubeDerivNorm ell (omega.val n) ≤ sharpGradientGauge ell n omega := by
   rw [sharpGradientGauge_eq]
   exact le_add_of_nonneg_right
     (mul_nonneg (zpow_pos (by norm_num) _).le (localCubeSecondDerivNorm_nonneg _ _))
@@ -231,18 +231,18 @@ private theorem sum_abs_entries_le_of_forall_holder (A : Mat d) {b : ℝ}
 private theorem summable_shellEntry_descending (omega : CutoffSample d)
     (ell m : ℤ) {x : Vec d} (hx : x ∈ openCubeSet (originCube d ell))
     (i k : Fin d) :
-    Summable fun r : ℕ => omega.1 (m - (r : ℤ)) x i k := by
+    Summable fun r : ℕ => omega.val (m - (r : ℤ)) x i k := by
   exact (summable_localCubeControl_descending omega ell m).of_norm_bounded fun r => by
     simpa only [Real.norm_eq_abs] using
-      abs_entry_le_localCubeControl ell (omega.1 (m - (r : ℤ))) hx i k
+      abs_entry_le_localCubeControl ell (omega.val (m - (r : ℤ))) hx i k
 
 private theorem cutoff_entry_sub_eq_tsum (omega : CutoffSample d)
     (ell m : ℤ) {x y : Vec d}
     (hx : x ∈ openCubeSet (originCube d ell))
     (hy : y ∈ openCubeSet (originCube d ell)) (i k : Fin d) :
     cutoff m omega x i k - cutoff m omega y i k =
-      ∑' r : ℕ, (omega.1 (m - (r : ℤ)) x i k -
-        omega.1 (m - (r : ℤ)) y i k) := by
+      ∑' r : ℕ, (omega.val (m - (r : ℤ)) x i k -
+        omega.val (m - (r : ℤ)) y i k) := by
   rw [cutoff_apply_entry, cutoff_apply_entry,
     (summable_shellEntry_descending omega ell m hx i k).tsum_sub
       (summable_shellEntry_descending omega ell m hy i k)]
@@ -259,22 +259,22 @@ private theorem summable_lowerCrossoverMajorant (M : ABKModel d)
 
 private theorem abs_cutoff_entry_sub_le_crossover (M : ABKModel d)
     (omega : FullSample d M.gamma) {C : ℕ}
-    (hC : SharpTailBounded M.gamma C omega.1) (ell m : ℤ)
+    (hC : SharpTailBounded M.gamma C omega.val) (ell m : ℤ)
     {x y : Vec d} (hx : x ∈ openCubeSet (originCube d ell))
     (hy : y ∈ openCubeSet (originCube d ell)) (i k : Fin d) :
-    |cutoff m omega.1 x i k - cutoff m omega.1 y i k| ≤
+    |cutoff m omega.val x i k - cutoff m omega.val y i k| ≤
       6 * (C : ℝ) * sharpTailWeight m ell *
         Real.rpow 3 (M.gamma * (m : ℝ)) * holderLowerSum M := by
   have hmaj : ∀ r : ℕ,
-      |omega.1.1 (m - (r : ℤ)) x i k - omega.1.1 (m - (r : ℤ)) y i k| ≤
+      |omega.val.val (m - (r : ℤ)) x i k - omega.val.val (m - (r : ℤ)) y i k| ≤
         6 * (C : ℝ) * sharpTailWeight m ell *
           Real.rpow 3 (M.gamma * (m : ℝ)) *
             (((r : ℝ) + 1) * holderLowerRatio M ^ r) := by
     intro r
     have hxv := abs_entry_le_localCubeControl ell
-      (omega.1.1 (m - (r : ℤ))) hx i k
+      (omega.val.val (m - (r : ℤ))) hx i k
     have hyv := abs_entry_le_localCubeControl ell
-      (omega.1.1 (m - (r : ℤ))) hy i k
+      (omega.val.val (m - (r : ℤ))) hy i k
     have hshell := (hC (m - (r : ℤ)) ell).1
     have hw := sharpTailWeight_sub_crossover_le m ell r
     have hC0 : (0 : ℝ) ≤ (C : ℝ) := Nat.cast_nonneg C
@@ -283,10 +283,10 @@ private theorem abs_cutoff_entry_sub_le_crossover (M : ABKModel d)
     have hratio0 : 0 ≤ holderLowerRatio M ^ r :=
       pow_nonneg (holderLowerRatio_pos M).le _
     calc
-      |omega.1.1 (m - (r : ℤ)) x i k - omega.1.1 (m - (r : ℤ)) y i k| ≤
-          |omega.1.1 (m - (r : ℤ)) x i k| +
-            |omega.1.1 (m - (r : ℤ)) y i k| := abs_sub _ _
-      _ ≤ 2 * localCubeControl ell (omega.1.1 (m - (r : ℤ))) := by
+      |omega.val.val (m - (r : ℤ)) x i k - omega.val.val (m - (r : ℤ)) y i k| ≤
+          |omega.val.val (m - (r : ℤ)) x i k| +
+            |omega.val.val (m - (r : ℤ)) y i k| := abs_sub _ _
+      _ ≤ 2 * localCubeControl ell (omega.val.val (m - (r : ℤ))) := by
         linarith only [hxv, hyv]
       _ ≤ 2 * ((C : ℝ) * Real.rpow 3
           (M.gamma * ((m - (r : ℤ) : ℤ) : ℝ)) *
@@ -306,18 +306,18 @@ private theorem abs_cutoff_entry_sub_le_crossover (M : ABKModel d)
           Real.rpow 3 (M.gamma * (m : ℝ)) *
             (((r : ℝ) + 1) * holderLowerRatio M ^ r) := by ring
   have hsummableAbs : Summable fun r : ℕ =>
-      |omega.1.1 (m - (r : ℤ)) x i k - omega.1.1 (m - (r : ℤ)) y i k| :=
+      |omega.val.val (m - (r : ℤ)) x i k - omega.val.val (m - (r : ℤ)) y i k| :=
     Summable.of_nonneg_of_le (fun _ => abs_nonneg _) hmaj
       (summable_lowerCrossoverMajorant M C m ell)
   have hsummableNorm : Summable fun r : ℕ =>
-      ‖omega.1.1 (m - (r : ℤ)) x i k - omega.1.1 (m - (r : ℤ)) y i k‖ := by
+      ‖omega.val.val (m - (r : ℤ)) x i k - omega.val.val (m - (r : ℤ)) y i k‖ := by
     simpa only [Real.norm_eq_abs] using hsummableAbs
   rw [cutoff_entry_sub_eq_tsum omega ell m hx hy i k]
   calc
-    |∑' r : ℕ, (omega.1.1 (m - (r : ℤ)) x i k -
-        omega.1.1 (m - (r : ℤ)) y i k)| ≤
-      ∑' r : ℕ, |omega.1.1 (m - (r : ℤ)) x i k -
-          omega.1.1 (m - (r : ℤ)) y i k| := by
+    |∑' r : ℕ, (omega.val.val (m - (r : ℤ)) x i k -
+        omega.val.val (m - (r : ℤ)) y i k)| ≤
+      ∑' r : ℕ, |omega.val.val (m - (r : ℤ)) x i k -
+          omega.val.val (m - (r : ℤ)) y i k| := by
       rw [← Real.norm_eq_abs]
       simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hsummableNorm
     _ ≤ ∑' r : ℕ, 6 * (C : ℝ) * sharpTailWeight m ell *
@@ -341,32 +341,32 @@ private theorem summable_upperCrossoverMajorant (M : ABKModel d)
 
 private theorem abs_upperTail_entry_sub_le_crossover (M : ABKModel d)
     (omega : FullSample d M.gamma) {C : ℕ}
-    (hC : SharpTailBounded M.gamma C omega.1) (ell m : ℤ)
+    (hC : SharpTailBounded M.gamma C omega.val) (ell m : ℤ)
     {x y : Vec d} (hx : x ∈ openCubeSet (originCube d ell))
     (hy : y ∈ openCubeSet (originCube d ell)) (i k : Fin d) :
-    |∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) x i k -
-        omega.1.1 (m + 1 + (r : ℤ)) y i k)| ≤
+    |∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) x i k -
+        omega.val.val (m + 1 + (r : ℤ)) y i k)| ≤
       3 * (d : ℝ) * (C : ℝ) * sharpTailWeight m ell * ‖x - y‖ *
         Real.rpow 3 ((M.gamma - 1) * ((m : ℝ) + 1)) * holderUpperSum M := by
   have hmaj : ∀ r : ℕ,
-      |omega.1.1 (m + 1 + (r : ℤ)) x i k -
-          omega.1.1 (m + 1 + (r : ℤ)) y i k| ≤
+      |omega.val.val (m + 1 + (r : ℤ)) x i k -
+          omega.val.val (m + 1 + (r : ℤ)) y i k| ≤
         3 * (d : ℝ) * (C : ℝ) * sharpTailWeight m ell * ‖x - y‖ *
           Real.rpow 3 ((M.gamma - 1) * ((m : ℝ) + 1)) *
             (((r : ℝ) + 1) * holderUpperRatio M ^ r) := by
     intro r
     have hmv := abs_entry_sub_le_of_mem_openOriginCube_two ell
-      (omega.1.1 (m + 1 + (r : ℤ))) hx hy i k
+      (omega.val.val (m + 1 + (r : ℤ))) hx hy i k
     have hgrad := localCubeDerivNorm_le_sharpGradientGauge ell
-      (m + 1 + (r : ℤ)) omega.1
+      (m + 1 + (r : ℤ)) omega.val
     have hshell := (hC (m + 1 + (r : ℤ)) ell).2
     have hw := sharpTailWeight_add_crossover_le m ell r
     calc
-      |omega.1.1 (m + 1 + (r : ℤ)) x i k -
-          omega.1.1 (m + 1 + (r : ℤ)) y i k| ≤
+      |omega.val.val (m + 1 + (r : ℤ)) x i k -
+          omega.val.val (m + 1 + (r : ℤ)) y i k| ≤
         (d : ℝ) * localCubeDerivNorm ell
-          (omega.1.1 (m + 1 + (r : ℤ))) * ‖x - y‖ := hmv
-      _ ≤ (d : ℝ) * sharpGradientGauge ell (m + 1 + (r : ℤ)) omega.1 *
+          (omega.val.val (m + 1 + (r : ℤ))) * ‖x - y‖ := hmv
+      _ ≤ (d : ℝ) * sharpGradientGauge ell (m + 1 + (r : ℤ)) omega.val *
           ‖x - y‖ :=
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left hgrad (Nat.cast_nonneg d)) (norm_nonneg (x - y))
@@ -394,19 +394,19 @@ private theorem abs_upperTail_entry_sub_le_crossover (M : ABKModel d)
           Real.rpow 3 ((M.gamma - 1) * ((m : ℝ) + 1)) *
             (((r : ℝ) + 1) * holderUpperRatio M ^ r) := by ring
   have hsummableAbs : Summable fun r : ℕ =>
-      |omega.1.1 (m + 1 + (r : ℤ)) x i k -
-        omega.1.1 (m + 1 + (r : ℤ)) y i k| :=
+      |omega.val.val (m + 1 + (r : ℤ)) x i k -
+        omega.val.val (m + 1 + (r : ℤ)) y i k| :=
     Summable.of_nonneg_of_le (fun _ => abs_nonneg _) hmaj
       (summable_upperCrossoverMajorant M C m ell ‖x - y‖)
   have hsummableNorm : Summable fun r : ℕ =>
-      ‖omega.1.1 (m + 1 + (r : ℤ)) x i k -
-        omega.1.1 (m + 1 + (r : ℤ)) y i k‖ := by
+      ‖omega.val.val (m + 1 + (r : ℤ)) x i k -
+        omega.val.val (m + 1 + (r : ℤ)) y i k‖ := by
     simpa only [Real.norm_eq_abs] using hsummableAbs
   calc
-    |∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) x i k -
-        omega.1.1 (m + 1 + (r : ℤ)) y i k)| ≤
-      ∑' r : ℕ, |omega.1.1 (m + 1 + (r : ℤ)) x i k -
-        omega.1.1 (m + 1 + (r : ℤ)) y i k| := by
+    |∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) x i k -
+        omega.val.val (m + 1 + (r : ℤ)) y i k)| ≤
+      ∑' r : ℕ, |omega.val.val (m + 1 + (r : ℤ)) x i k -
+        omega.val.val (m + 1 + (r : ℤ)) y i k| := by
       rw [← Real.norm_eq_abs]
       simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hsummableNorm
     _ ≤ ∑' r : ℕ, 3 * (d : ℝ) * (C : ℝ) * sharpTailWeight m ell * ‖x - y‖ *
@@ -423,20 +423,20 @@ private theorem streamField_entry_sub_eq_crossover {gamma : ℝ}
     (omega : FullSample d gamma)
     (m : ℤ) (x y : Vec d) (i k : Fin d) :
     streamField omega x i k - streamField omega y i k =
-      (cutoff m omega.1 x i k - cutoff m omega.1 y i k) +
-        ∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) x i k -
-          omega.1.1 (m + 1 + (r : ℤ)) y i k) := by
+      (cutoff m omega.val x i k - cutoff m omega.val y i k) +
+        ∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) x i k -
+          omega.val.val (m + 1 + (r : ℤ)) y i k) := by
   have hx := streamField_eq_cutoff_add_upperTail omega m x i k
   have hy := streamField_eq_cutoff_add_upperTail omega m y i k
   have hsx := summable_streamIncrement_ascending omega (m + 1) x i k
   have hsy := summable_streamIncrement_ascending omega (m + 1) y i k
   have hsub :
-      (∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) x i k -
-        omega.1.1 (m + 1 + (r : ℤ)) 0 i k)) -
-      (∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) y i k -
-        omega.1.1 (m + 1 + (r : ℤ)) 0 i k)) =
-      ∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) x i k -
-        omega.1.1 (m + 1 + (r : ℤ)) y i k) := by
+      (∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) x i k -
+        omega.val.val (m + 1 + (r : ℤ)) 0 i k)) -
+      (∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) y i k -
+        omega.val.val (m + 1 + (r : ℤ)) 0 i k)) =
+      ∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) x i k -
+        omega.val.val (m + 1 + (r : ℤ)) y i k) := by
     rw [← hsx.tsum_sub hsy]
     apply tsum_congr
     intro r
@@ -446,7 +446,7 @@ private theorem streamField_entry_sub_eq_crossover {gamma : ℝ}
 
 private theorem abs_streamField_entry_sub_le_crossover (M : ABKModel d)
     (omega : FullSample d M.gamma) {C : ℕ}
-    (hC : SharpTailBounded M.gamma C omega.1) (ell m : ℤ)
+    (hC : SharpTailBounded M.gamma C omega.val) (ell m : ℤ)
     {x y : Vec d} (hx : x ∈ openCubeSet (originCube d ell))
     (hy : y ∈ openCubeSet (originCube d ell)) (i k : Fin d) :
     |streamField omega x i k - streamField omega y i k| ≤
@@ -458,12 +458,12 @@ private theorem abs_streamField_entry_sub_le_crossover (M : ABKModel d)
   have hlo := abs_cutoff_entry_sub_le_crossover M omega hC ell m hx hy i k
   have hup := abs_upperTail_entry_sub_le_crossover M omega hC ell m hx hy i k
   calc
-    |cutoff m omega.1 x i k - cutoff m omega.1 y i k +
-        ∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) x i k -
-          omega.1.1 (m + 1 + (r : ℤ)) y i k)| ≤
-      |cutoff m omega.1 x i k - cutoff m omega.1 y i k| +
-        |∑' r : ℕ, (omega.1.1 (m + 1 + (r : ℤ)) x i k -
-          omega.1.1 (m + 1 + (r : ℤ)) y i k)| := abs_add_le _ _
+    |cutoff m omega.val x i k - cutoff m omega.val y i k +
+        ∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) x i k -
+          omega.val.val (m + 1 + (r : ℤ)) y i k)| ≤
+      |cutoff m omega.val x i k - cutoff m omega.val y i k| +
+        |∑' r : ℕ, (omega.val.val (m + 1 + (r : ℤ)) x i k -
+          omega.val.val (m + 1 + (r : ℤ)) y i k)| := abs_add_le _ _
     _ ≤ 6 * (C : ℝ) * sharpTailWeight m ell *
           Real.rpow 3 (M.gamma * (m : ℝ)) * holderLowerSum M +
         3 * (d : ℝ) * (C : ℝ) * sharpTailWeight m ell * ‖x - y‖ *

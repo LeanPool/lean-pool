@@ -189,7 +189,7 @@ theorem productL2ToHMinus2_generator_solenoidalInductionSemigroup
   rw [coe_generator_solenoidalInductionSemigroup u hu hε x B hB]
   exact productInductionAction_toHMinus2_eq_physical u hu ε B
     ((productH2Embedding_mem_productSolenoidalSubspace_iff B).1
-      (hB ▸ (x : productSolenoidalSubspace).2))
+      (hB ▸ (x : productSolenoidalSubspace).property))
 
 /-! ## Uniqueness and the growth rate -/
 

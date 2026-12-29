@@ -232,7 +232,7 @@ def FluxCorrectedParentIdentification (M : ABKModel d) (m : ℤ) (jn : ℕ)
         ((originCube d m).scale - (jn : ℤ)) (recutParentScale m jn)
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
         ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 t ≤
-      fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨t.1, t.2.1⟩ omega
+      fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨t.val, t.property.1⟩ omega
 
 /-! ## 6. The two domination slots, at the re-pinned base and the print's field -/
 

@@ -62,14 +62,14 @@ coefficient field.  This is the symmetry half of the first of the coarse-block
 properties taken from HC; it holds on every subset of `ℝ^d`. -/
 theorem isSymmetricBlockMat_coarseBlock_adaptedCell (q : Mat d) (j : ℤ)
     (a : CoeffSpace d) : IsSymmetricBlockMat (coarseBlock (adaptedCell q j) a) :=
-  isSymmetricBlockMat_coarseBlockMatrix (adaptedCell q j) ⇑a.1
+  isSymmetricBlockMat_coarseBlockMatrix (adaptedCell q j) ⇑a.val
 
 /-- **The coarse response on an aligned adapted cell is symmetric**, pathwise in
 the coefficient field. -/
 theorem isSymmetricBlockMat_coarseBlock_adaptedCellAt (q : Mat d) (r : ℤ)
     (w : Fin d → ℤ) (a : CoeffSpace d) :
     IsSymmetricBlockMat (coarseBlock (adaptedCellAt q r w) a) :=
-  isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAt q r w) ⇑a.1
+  isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAt q r w) ⇑a.val
 
 /-- **The adapted response `A_r^q(z)` is symmetric**, in the carrier the
 fixed-grid estimates are written in. -/

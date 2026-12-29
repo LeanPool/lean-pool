@@ -90,16 +90,16 @@ theorem exists_uniform_ordered_coupling_under_ceiling {m : ℕ}
   let : Finite {z : Heights 1 m // Admissible Set.univ c l r p z} :=
     finite_admissible Set.univ c l r p
   let : Finite A := Finite.of_injective
-    (fun z : A => (⟨z.1, z.2.1⟩ : {z : Heights 1 m // Admissible Set.univ b l r p z}))
+    (fun z : A => (⟨z.val, z.property.1⟩ : {z : Heights 1 m // Admissible Set.univ b l r p z}))
     (fun x y h => Subtype.ext (congrArg (fun z : {z : Heights 1 m //
-      Admissible Set.univ b l r p z} => z.1) h))
+      Admissible Set.univ b l r p z} => z.val) h))
   let : Finite B := Finite.of_injective
-    (fun z : B => (⟨z.1, z.2.1⟩ : {z : Heights 1 m // Admissible Set.univ c l r p z}))
+    (fun z : B => (⟨z.val, z.property.1⟩ : {z : Heights 1 m // Admissible Set.univ c l r p z}))
     (fun x y h => Subtype.ext (congrArg (fun z : {z : Heights 1 m //
-      Admissible Set.univ c l r p z} => z.1) h))
+      Admissible Set.univ c l r p z} => z.val) h))
   let : Fintype A := Fintype.ofFinite A
   let : Fintype B := Fintype.ofFinite B
-  let T : Set (A × B) := {z | ∀ t, z.1.1 0 t ≤ z.2.1 0 t}
+  let T : Set (A × B) := {z | ∀ t, z.1.val 0 t ≤ z.2.val 0 t}
   let : Fintype T := Fintype.ofFinite T
   let : MeasurableSpace T := ⊤
   let : MeasurableSingletonClass T := ⟨fun _ => trivial⟩
@@ -110,21 +110,21 @@ theorem exists_uniform_ordered_coupling_under_ceiling {m : ℕ}
   -- Turn the finite stationary weights into a probability mass function.
   obtain ⟨mass, hm, hsum, hfirst, hsecond⟩ :
       ∃ mass : T → ℝ, (∀ z, 0 ≤ mass z) ∧ (∑ z, mass z = 1) ∧
-        (∀ x : A, ∑ z with z.1.1 = x, mass z = (Fintype.card A : ℝ)⁻¹) ∧
-        (∀ y : B, ∑ z with z.1.2 = y, mass z = (Fintype.card B : ℝ)⁻¹) := by
+        (∀ x : A, ∑ z with z.val.1 = x, mass z = (Fintype.card A : ℝ)⁻¹) ∧
+        (∀ y : B, ∑ z with z.val.2 = y, mass z = (Fintype.card B : ℝ)⁻¹) := by
     exact exists_uniform_ordered_capped_mass b c g p l r hbc hB.to_subtype
   have hnorm : ∑ z, ENNReal.ofReal (mass z) = 1 := by
     rw [← ENNReal.ofReal_sum_of_nonneg (fun z _ => hm z), hsum, ENNReal.ofReal_one]
   let q : PMF T := PMF.ofFintype (fun z => ENNReal.ofReal (mass z)) hnorm
-  have hfirst' (a : A) : ∑ z with z.1.1 = a, q z =
+  have hfirst' (a : A) : ∑ z with z.val.1 = a, q z =
       ENNReal.ofReal (Fintype.card A : ℝ)⁻¹ := by
     simp only [q, PMF.ofFintype_apply]
     rw [← ENNReal.ofReal_sum_of_nonneg (fun z _ => hm z), hfirst]
-  have hsecond' (a : B) : ∑ z with z.1.2 = a, q z =
+  have hsecond' (a : B) : ∑ z with z.val.2 = a, q z =
       ENNReal.ofReal (Fintype.card B : ℝ)⁻¹ := by
     simp only [q, PMF.ofFintype_apply]
     rw [← ENNReal.ofReal_sum_of_nonneg (fun z _ => hm z), hsecond]
-  let J (z : T) : Heights 1 m × Heights 1 m := (z.1.1.1, z.1.2.1)
+  let J (z : T) : Heights 1 m × Heights 1 m := (z.val.1.val, z.val.2.val)
   have hJ : Measurable J := measurable_of_countable _
   let Q : ProbabilityMeasure (Heights 1 m × Heights 1 m) :=
     ⟨Measure.map J q.toMeasure, (Measure.isProbabilityMeasure_map_iff hJ.aemeasurable).mpr
@@ -133,16 +133,16 @@ theorem exists_uniform_ordered_coupling_under_ceiling {m : ℕ}
   · -- The first projection has the uniform law on the literal lower feasible set.
     change Measure.map Prod.fst (Measure.map J q.toMeasure) = uniformOn A
     rw [Measure.map_map measurable_fst hJ]
-    exact map_uniform_mass A (Set.toFinite A) (Equiv.refl A) q (fun z => z.1.1) hfirst'
+    exact map_uniform_mass A (Set.toFinite A) (Equiv.refl A) q (fun z => z.val.1) hfirst'
   · -- The second projection has the corresponding upper feasible law.
     change Measure.map Prod.snd (Measure.map J q.toMeasure) = uniformOn B
     rw [Measure.map_map measurable_snd hJ]
-    exact map_uniform_mass B (Set.toFinite B) (Equiv.refl B) q (fun z => z.1.2) hsecond'
+    exact map_uniform_mass B (Set.toFinite B) (Equiv.refl B) q (fun z => z.val.2) hsecond'
   · -- Every point of the ordered pair subtype belongs to the order event.
     change Measure.map J q.toMeasure {z | ∀ t, z.1 0 t ≤ z.2 0 t} = 1
     rw [Measure.map_apply hJ ((Set.to_countable _).measurableSet)]
     apply (PMF.toMeasure_apply_eq_one_iff q ((Set.to_countable _).measurableSet)).mpr
     intro z _
-    exact z.2
+    exact z.property
 
 end PathLaws.AvoidingWalk

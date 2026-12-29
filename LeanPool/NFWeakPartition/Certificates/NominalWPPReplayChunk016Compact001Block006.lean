@@ -57,6 +57,21 @@ noncomputable def gSifrndvStage1 (D R : Class) {Result : Type} (continuation : _
     by
     change freshVar proofSupport 4 ∉ proofSupport
     exact freshVar_not_mem proofSupport 4
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_v :
+    v ∉ proofSupport :=
+    fresh_v
+  have fresh_u :
+    u ∉ proofSupport :=
+    fresh_u
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
@@ -1911,6 +1926,9 @@ noncomputable def gWecutssndvStage1 (x y : Var) (D R : Class) {Result : Type}
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
@@ -2425,6 +2443,12 @@ noncomputable def gWecutnclecclndvStage1 (A B D R : Class) {Result : Type}
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -3468,6 +3492,9 @@ noncomputable def gWecutcardrepleastdndvStage1 (y : Var) (D R : Class) (k : Var)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_z_ne_y : z ≠ y := by
     intro h
     exact

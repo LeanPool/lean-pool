@@ -65,7 +65,7 @@ theorem brownian_on_full_event
   · intro s t hst
     have hm : Measurable (fun ω => B t ω - B s ω) :=
       ((hB.adapted t).mono (ℱ.le _) le_rfl).sub ((hB.adapted s).mono (ℱ.le _) le_rfl)
-    have hi := indep_comap_measurePreserving hm.comap_le (ℱ.le s.1) hmp
+    have hi := indep_comap_measurePreserving hm.comap_le (ℱ.le s.val) hmp
       (hB.indep_past s t hst)
     rw [MeasurableSpace.comap_comp] at hi
     exact hi

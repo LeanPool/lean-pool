@@ -122,7 +122,7 @@ lemma isIntegralMeasure_intAlgPart : ϑ.IsIntegralMeasure (intAlgPart H) := let 
       RCLike.star_def,
     rankTwist, pairWeil_apply, pairChar_apply, SubmonoidClass.coe_pow, negCount_one_and_neg_one,
       pow_zero,
-    ContinuousMonoidHom.one_toFun, Circle.coe_one, Subgroup.coe_mul, _root_.mul_apply,
+    _root_.one_apply, Circle.coe_one, Subgroup.coe_mul, _root_.mul_apply,
     _root_.pow_apply, Circle.coe_mul, Circle.coe_pow, mul_inv_rev, one_mul,
       map_smul, Matrix.smul_mulVec,
     CompTriple.comp_eq, map_sum, LinearMap.map_smulₛₗ, map_mul, map_inv₀, map_pow,

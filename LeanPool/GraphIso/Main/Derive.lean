@@ -1509,7 +1509,7 @@ theorem dv_baseHom_val {N n : ℕ} {G : Subgroup (Perm (Fin N))}
     (baseHom G n hinv ⟨π, hπ⟩ γ).val = pAt π (n + γ.val) - n := by
   have h := congrArg Fin.val (baseHom_apply (hG := hinv) ⟨π, hπ⟩ γ)
   change n + (baseHom G n hinv ⟨π, hπ⟩ γ).val = (π (basePos γ)).val at h
-  rw [pAt_of_lt _ (show n + γ.val < N by have := γ.2; omega)]
+  rw [pAt_of_lt _ (show n + γ.val < N by have := γ.isLt; omega)]
   change _ = (π (basePos γ)).val - n
   omega
 
@@ -1723,7 +1723,7 @@ theorem dv_pAt_base {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseSet
     {π : Perm (Fin N)} (hπ : π ∈ G) (γ : Fin (N - n)) :
     pAt π (n + γ.val) = n + (baseHom G n hinv ⟨π, hπ⟩ γ).val := by
   rw [dv_baseHom_val hinv hπ γ]
-  have hlt : n + γ.val < N := by have := γ.2; omega
+  have hlt : n + γ.val < N := by have := γ.isLt; omega
   have : n ≤ pAt π (n + γ.val) := by
     rw [pAt_of_lt _ hlt]
     exact hinv π hπ ⟨n + γ.val, hlt⟩ (show n ≤ n + γ.val by omega)
@@ -2347,6 +2347,22 @@ theorem dv_cellPos_flatten_length_le {m n : ℕ} {jd : Align.JData}
     obtain ⟨c, hc, hac⟩ := List.mem_flatten.1 ha
     exact hJv.cell_lt c hc a hac
 
+/-- The Johnson union labels are at most as long as the number of cells. -/
+private theorem dv_labJU_length_le {nc : ℕ} {v0 : Array Bool} {fA : Array (List ℕ)}
+    {L : LabelData} {O : List ℕ} (hO : O.Nodup) :
+    ∀ i ∈ O, ((labJUD nc v0 fA L O).getD i []).length ≤ nc := by
+  intro i hi
+  rw [dv_getD_labJU hO hi]
+  refine mf_length_le_of_nodup (nodup_jUnionData _ _ _ _) fun c hc => ?_
+  exact ((mem_jUnionData _ _ _ _ c).1 hc).1
+
+/-- Reading the first point of a list, with default `0`. -/
+private theorem dv_runsWithin_headD (O : List ℕ) : RunsWithin X body
+    (Prog.caseList (a := .nat) O (.op0 (.natLit 0)) fun u _ => .ret u) (O.headD 0) 2 := by
+  cases O with
+  | nil => exact (RunsWithin.caseList_nil (RunsWithin.prim _ _)).mono (by simp [Prim.cost])
+  | cons u rest => exact (RunsWithin.caseList_cons (RunsWithin.ret _)).mono (by omega)
+
 /-- **The Johnson step.** When the labels, but not those outside `V₀`, are not constant on
 `O`: the Johnson union re-based onto the cells (`johnUnion`), the Johnson fallback in the group
 re-based onto the cells (`johnFallback`, at most `u!` cosets for `u ≤ uB` union cells), or
@@ -2399,21 +2415,13 @@ theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O) (hPre : 
     refine (RunsWithin.jUnionProg _ _ jd.2.2.2 (L.getD i [])
       (s := jd.2.1.length) fun j _ => dv_fl_len hJv j).mono ?_
     exact jUnionCost_mono le_rfl (hS.lab_len i hi) le_rfl
-  have hLUlen : ∀ i ∈ O, ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD i
-      []).length ≤ jd.2.1.length := by
-    intro i hi
-    rw [dv_getD_labJU hS.nodup hi]
-    refine mf_length_le_of_nodup (nodup_jUnionData _ _ _ _) fun c hc => ?_
-    exact ((mem_jUnionData _ _ _ _ c).1 hc).1
   have hncU := RunsWithin.ncBProg (X := X) (body := body) n (n + jd.2.1.length)
-    (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) O hLUlen
+    (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) O (dv_labJU_length_le hS.nodup)
   have hncUc : ncBCost n (n + jd.2.1.length) O.length jd.2.1.length ≤ ncBCost n N O.length (N - n)
     := ncBCost_mono (by omega) hnc
   have hLUc : O.length * (jUnionCost jd.2.1.length (N - n) jd.2.1.length + 6) ≤
-      O.length * (jUnionCost (N - n) (N - n) (N - n) + 6) := by
-    have := jUnionCost_mono (nc := jd.2.1.length) (nc' := N - n) (t := N - n) (t' := N - n)
-      (s := jd.2.1.length) (s' := N - n) hnc le_rfl hnc
-    gcongr
+      O.length * (jUnionCost (N - n) (N - n) (N - n) + 6) :=
+    Nat.mul_le_mul_left _ (Nat.add_le_add_right (jUnionCost_mono hnc le_rfl hnc) _)
   have hmk := RunsWithin.mkWindow (X := X) (body := body) (n + (cellPosD n jd.2.1).length) O
   cases hcU : ncBD n (n + jd.2.1.length)
       (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) O
@@ -2435,11 +2443,7 @@ theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O) (hPre : 
     rw [hm, e4]
     refine ⟨?_, houtF⟩
     rw [hcU] at hncU
-    have hhead : RunsWithin X body
-        (Prog.caseList (a := .nat) O (.op0 (.natLit 0)) fun u _ => .ret u) (O.headD 0) 2 := by
-      cases O with
-      | nil => exact (RunsWithin.caseList_nil (RunsWithin.prim _ _)).mono (by simp [Prim.cost])
-      | cons u rest => exact (RunsWithin.caseList_cons (RunsWithin.ret _)).mono (by omega)
+    have hhead := dv_runsWithin_headD (X := X) (body := body) O
     have hFc := jfallbackCost_mono (Bt := B.Btr) (Bs := B.Bstab)
       (show n + (cellPosD n jd.2.1).length ≤ N by rw [hk]; omega) hu
     apply RunsWithin.mono
@@ -3139,7 +3143,7 @@ theorem dv_m1_colour {X : Ctx (groupSig D)} (hO : MeetsContractOn DV m1Ops X.O) 
     rw [hLAdef, dv_getD_labDiff hS.nodup hk, List.mem_filter] at hγk
     intro hV
     have : getB (markArr (N - n) e.1.1) γ.val = true :=
-      (getB_markArr _ _ _).2 ⟨γ.2, SoJProg.mem_setOf.1 hV⟩
+      (getB_markArr _ _ _).2 ⟨γ.isLt, SoJProg.mem_setOf.1 hV⟩
     rw [this] at hγk
     simp at hγk
   -- the orbit lies in the colour class of `γ` outside `V₀`
@@ -3151,7 +3155,7 @@ theorem dv_m1_colour {X : Ctx (groupSig D)} (hO : MeetsContractOn DV m1Ops X.O) 
     obtain ⟨hγN, hyN, g, hg, he⟩ := (horb _ hγOb y).1 hy
     set σ := baseHom (GensData.denote N gs) n hS.base_inv ⟨g, hg⟩
     have hv := dv_baseHom_val hS.base_inv hg γ
-    rw [pAt_of_lt _ (by have := γ.2; omega), he] at hv
+    rw [pAt_of_lt _ (by have := γ.isLt; omega), he] at hv
     have hyn := (hb y hy).1
     refine Finset.mem_image.2 ⟨σ γ, ?_, ?_⟩
     · simp only [hC, Finset.mem_filter, Finset.mem_univ, true_and]

@@ -553,7 +553,7 @@ theorem exists_interior_block_tilt (N : ℕ) (I : Finset (Fin (N + 1)))
   have hκ o : κ o = F o := blockBridgeKernel_apply _ _ _
   let v : InteriorBlockObservation I t a b → ({i // i ∈ I} → InteriorBlockWindow a b) → ℝ≥0 :=
     fun o z => ⟨ρ o z, (hb o z).1.le⟩
-  have hv : Measurable (Function.uncurry v) := hm.subtype_mk
+  have hv : Measurable (Function.uncurry v) := hm.nnreal_mk
   have hp : ∀ o z, 0 < v o z := fun o z => (hb o z).1
   have hvb : ∀ o z, v o z ≤ 1 := fun o z => (hb o z).2
   -- Tilt the measurable free kernel and use the bounds on each fiber.

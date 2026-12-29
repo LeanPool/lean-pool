@@ -62,12 +62,12 @@ def HasDisplacementRemovalBounds (d : ℕ) [NeZero d] (cstar : ℝ) : Prop :=
           (∀ (i : ℤ) (omega : Cutoff.CutoffSample d),
             S i omega = displacementScale delta M.gamma (Y i omega)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-          IsConfinementScale (fun n => widenedScale (fun i => S i omega.1) n) L
-            (confinementScale S L omega.1)) →
+          IsConfinementScale (fun n => widenedScale (fun i => S i omega.val) n) L
+            (confinementScale S L omega.val)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           let R : ℝ := (3 : ℝ) ^ m
           let Q := (streamExhaustionTailInput M omega).wholeSpaceProcess
             ((0 : Vec d) : OnePoint (Vec d))
@@ -78,12 +78,12 @@ def HasDisplacementRemovalBounds (d : ℕ) [NeZero d] (cstar : ℝ) : Prop :=
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          cubeExitProbability M omega (confinementScale S L omega.1) t.toNNReal ≤
+          cubeExitProbability M omega (confinementScale S L omega.val) t.toNNReal ≤
             M.gamma ^ (100 : ℕ)) →
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           vecNormSq ((∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
               ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d)))) -
@@ -92,7 +92,7 @@ def HasDisplacementRemovalBounds (d : ℕ) [NeZero d] (cstar : ℝ) : Prop :=
         (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
           letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-          let m := confinementScale S L omega.1
+          let m := confinementScale S L omega.val
           abs ((∫ path, vecNormSq (onePointRetract (0 : Vec d) (path t.toNNReal))
               ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d)))) -
@@ -293,19 +293,19 @@ theorem superdiffusivity_v2_provider_of_removalBounds
             2 * (d : ℝ) * intrinsicScale M.nu cstar M.gamma t ^ 2|) ≤
           C0 * (EB (confinementScale S
             (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-            omega.1) omega.1 + Real.sqrt M.gamma * |Real.log M.gamma|) *
+            omega.val) omega.val + Real.sqrt M.gamma * |Real.log M.gamma|) *
             ((3 : ℝ) ^ confinementScale S
               (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-              omega.1) ^ 2 := by
+              omega.val) ^ 2 := by
       filter_upwards [hcorrector, hconf, hearly, hprof, h6] with omega hrenOmega hconfOmega
         hearlyOmega hprofOmega h6Omega
       exact secondMoment_quenched_of_moments M cstar t C0 omega S EB _
-        (cubeCutoff d (confinementScale S _ omega.1))
-        (sigmaBar (confinementScale S _ omega.1))
-        (cubeExitProbability M omega (confinementScale S _ omega.1) t.toNNReal)
+        (cubeCutoff d (confinementScale S _ omega.val))
+        (sigmaBar (confinementScale S _ omega.val))
+        (cubeExitProbability M omega (confinementScale S _ omega.val) t.toNNReal)
         10 C6 ((d : ℝ) * (1 + 2 * Cren)) ht M.shellPrefix.gamma_le_quarter hC6nn
         hEBnn (cubeExitProbability_nonneg M omega _ _)
-        (sq_nonneg ((3 : ℝ) ^ confinementScale S _ omega.1))
+        (sq_nonneg ((3 : ℝ) ^ confinementScale S _ omega.val))
         (dim_mul_sigmaBar_mul_le_three_zpow_sq_of_isConfinementScale M.nu_pos hcstar
           M.shellPrefix.gamma_pos M.shellPrefix.gamma_le_quarter ht hK hKd hconfOmega
           (hsigma _) hCren.le hsmall hsmall' (hprofile _))
@@ -325,15 +325,15 @@ theorem superdiffusivity_v2_provider_of_removalBounds
                   ((0 : Vec d) : OnePoint (Vec d))))) ≤
           C0 * (EB (confinementScale S
             (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-            omega.1) omega.1 ^ 2 + M.gamma ^ (80 : ℕ)) *
+            omega.val) omega.val ^ 2 + M.gamma ^ (80 : ℕ)) *
             ((3 : ℝ) ^ confinementScale S
               (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t)
-              omega.1) ^ 2 := by
+              omega.val) ^ 2 := by
       filter_upwards [hcorrector, h4] with omega hrenOmega h4Omega
       exact meanSq_quenched_of_moments M t C0 omega S EB _
-        (cubeStoppedMean M omega (confinementScale S _ omega.1) t.toNNReal)
+        (cubeStoppedMean M omega (confinementScale S _ omega.val) t.toNNReal)
         (4 * (d : ℝ)) C4 M.shellPrefix.gamma_le_quarter
-        (sq_nonneg ((3 : ℝ) ^ confinementScale S _ omega.1)) hC4nn
+        (sq_nonneg ((3 : ℝ) ^ confinementScale S _ omega.val)) hC4nn
         (vecNormSq_cubeStoppedMean_le M omega _ (hEBnn _ _) (hrenOmega _) _)
         h4Omega
         ((stoppedMeanCoefficient_le_providerComponentConstant d CSbar Cren Ktop C4 C6).trans

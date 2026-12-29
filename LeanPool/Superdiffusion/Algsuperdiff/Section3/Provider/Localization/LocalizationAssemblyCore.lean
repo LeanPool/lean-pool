@@ -359,7 +359,7 @@ private theorem responseJ_transpose_injection_priced_ae_forall_cubes_and_loads (
                             (3 : ℝ) ^ (4 * (Q.scale : ℝ) -
                               2 * M.gamma * (Q.scale : ℝ))) *
                           underlineW2Gauge Q
-                            (shellIncrement omega.1 (Q.scale - (hgap : ℤ)) L) ^ 2 := by
+                            (shellIncrement omega.val (Q.scale - (hgap : ℤ)) L) ^ 2 := by
   obtain ⟨C, hC0, hprim⟩ := responseJ_injection_priced_ae_forall_loads d
   refine ⟨C, hC0, ?_⟩
   intro M m0 E hm0 hstate hCE hgammaE Ccg hCcg
@@ -445,7 +445,7 @@ theorem breakdownLegA_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
                           8 * (324 * responseSensitivityConst d *
                               (16 * Ccg + 8 * Ccg ^ 2) *
                               ((Disorder.cstar M)⁻¹ * M.gamma)) *
-                            MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 +
+                            MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 +
                           Cs * (48 * Ccg) * switchRemainder M.gamma (E : ℝ) hgap j := by
   obtain ⟨Cs, hCs0, hsw⟩ := breakdownLegA_le_of_shom_switch d
   obtain ⟨Cg, hCg0, hchain⟩ := lambda_gate_chain_forall_cubes d
@@ -495,7 +495,7 @@ theorem breakdownLegA_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
               (Annealed.sigmaBar M (R.scale - (hgap : ℤ)))) +
           (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
               ((Disorder.cstar M)⁻¹ * M.gamma)) *
-            MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 := by
+            MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 := by
     intro v hv
     rw [← carrier_bridge M R hnm omega]
     have h1 := hstep v hv
@@ -503,7 +503,7 @@ theorem breakdownLegA_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
       (Q := originCube d m) (k := m - (j : ℤ))
       (coefficientCutoffTriadicCoeffFamily M (R.scale - (hgap : ℤ)) omega)
       (Annealed.sigmaBar M (R.scale - (hgap : ℤ))) hR hv
-    have h3 := injection_waveLeg_le_waveSizeW2_sq M hCcg.le R hgap m omega.1
+    have h3 := injection_waveLeg_le_waveSizeW2_sq M hCcg.le R hgap m omega.val
     linarith
   have hc0 : (0 : ℝ) ≤
       3 * breakdownLegA R
@@ -512,7 +512,7 @@ theorem breakdownLegA_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
             (Annealed.sigmaBar M (R.scale - (hgap : ℤ)))) +
         (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
             ((Disorder.cstar M)⁻¹ * M.gamma)) *
-          MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 := by
+          MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 := by
     have hleg := breakdownLegA_nonneg R
       (coefficientCutoffTriadicCoeffFamily M (R.scale - (hgap : ℤ)) omega)
       (Observable.isotropicComparatorMatrix
@@ -524,7 +524,7 @@ theorem breakdownLegA_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
     have hwave : (0 : ℝ) ≤
         (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
             ((Disorder.cstar M)⁻¹ * M.gamma)) *
-          MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 := by
+          MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 := by
       have : (0 : ℝ) ≤ 324 * responseSensitivityConst d *
           (16 * Ccg + 8 * Ccg ^ 2) * ((Disorder.cstar M)⁻¹ * M.gamma) := by
         have := hCcg.le
@@ -578,7 +578,7 @@ theorem breakdownLegB_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
                           8 * (324 * responseSensitivityConst d *
                               (16 * Ccg + 8 * Ccg ^ 2) *
                               ((Disorder.cstar M)⁻¹ * M.gamma)) *
-                            MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 +
+                            MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 +
                           Cs * (48 * Ccg) * switchRemainder M.gamma (E : ℝ) hgap j := by
   obtain ⟨Cs, hCs0, hsw⟩ := breakdownLegB_le_of_shom_switch d
   obtain ⟨Cg, hCg0, hchain⟩ := lambda_gate_chain_forall_cubes d
@@ -626,7 +626,7 @@ theorem breakdownLegB_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
               (Annealed.sigmaBar M (R.scale - (hgap : ℤ)))) +
           (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
               ((Disorder.cstar M)⁻¹ * M.gamma)) *
-            MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 := by
+            MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 := by
     intro v hv
     rw [← responseJ_cutoffFamily_transpose_eq_originCube_translate M m R _ _ omega]
     have h1 := hstep v hv
@@ -634,7 +634,7 @@ theorem breakdownLegB_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
       (Q := originCube d m) (k := m - (j : ℤ))
       (coefficientCutoffTriadicCoeffFamily M (R.scale - (hgap : ℤ)) omega)
       (Annealed.sigmaBar M (R.scale - (hgap : ℤ))) hR hv
-    have h3 := injection_waveLeg_le_waveSizeW2_sq M hCcg.le R hgap m omega.1
+    have h3 := injection_waveLeg_le_waveSizeW2_sq M hCcg.le R hgap m omega.val
     linarith
   have hc0 : (0 : ℝ) ≤
       3 * breakdownLegB R
@@ -643,7 +643,7 @@ theorem breakdownLegB_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
             (Annealed.sigmaBar M (R.scale - (hgap : ℤ)))) +
         (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
             ((Disorder.cstar M)⁻¹ * M.gamma)) *
-          MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 := by
+          MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 := by
     have hleg := breakdownLegB_nonneg R
       (coefficientCutoffTriadicCoeffFamily M (R.scale - (hgap : ℤ)) omega)
       (Observable.isotropicComparatorMatrix
@@ -655,7 +655,7 @@ theorem breakdownLegB_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
     have hwave : (0 : ℝ) ≤
         (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
             ((Disorder.cstar M)⁻¹ * M.gamma)) *
-          MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 := by
+          MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 := by
       have : (0 : ℝ) ≤ 324 * responseSensitivityConst d *
           (16 * Ccg + 8 * Ccg ^ 2) * ((Disorder.cstar M)⁻¹ * M.gamma) := by
         have := hCcg.le

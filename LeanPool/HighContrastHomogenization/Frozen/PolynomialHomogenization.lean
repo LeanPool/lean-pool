@@ -233,7 +233,7 @@ theorem HCPoly.Frozen.polynomial_homogenization_random_source
                 -- (2a) ...corrector.equation
                 (∀ a ∈ Ωend, ∀ e : HCPolySupport.Vec d,
                   HCPolySupport.HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-                    HCPolySupport.HighContrast.IsWeakSolutionOn (fun x => a.1 x)
+                    HCPolySupport.HighContrast.IsWeakSolutionOn (fun x => a.val x)
                       Set.univ
                       (fun x => e + gradPhi e a x)) ∧
                 -- (2b) ...corrector: the inverse-radius factor is written on
@@ -252,7 +252,7 @@ theorem HCPoly.Frozen.polynomial_homogenization_random_source
                         (fun x => HCPolySupport.matVecMul
                           (HCPolySupport.HighContrast.matSqrt (HCPolySupport.symmPart
                           abar))⁻¹
-                          (HCPolySupport.matVecMul (a.1 x - HCPolySupport.skewPart abar)
+                          (HCPolySupport.matVecMul (a.val x - HCPolySupport.skewPart abar)
                               (e + gradPhi e a x) -
                             HCPolySupport.matVecMul (HCPolySupport.symmPart abar) e)) ≤
                     ENNReal.ofReal
@@ -263,36 +263,36 @@ theorem HCPoly.Frozen.polynomial_homogenization_random_source
                 (∀ a ∈ Ωend, ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                   (∀ (v : HCPolySupport.Vec d → ℝ) (Dv : HCPolySupport.Vec d →
                     HCPolySupport.Vec d),
-                    HCPolySupport.HighContrast.MemLiouvilleClass (fun x => a.1 x) ϑ v
+                    HCPolySupport.HighContrast.MemLiouvilleClass (fun x => a.val x) ϑ v
                       Dv →
                     ∃ (e : HCPolySupport.Vec d) (c : ℝ),
                       v =ᵐ[MeasureTheory.volume] fun x => HCPolySupport.vecDot e x +
                         Phi e a x + c) ∧
                   (∀ (e : HCPolySupport.Vec d) (c : ℝ),
-                    HCPolySupport.HighContrast.MemLiouvilleClass (fun x => a.1 x) ϑ
+                    HCPolySupport.HighContrast.MemLiouvilleClass (fun x => a.val x) ϑ
                       (fun x => HCPolySupport.vecDot e x + Phi e a x + c)
                       (fun x => e + gradPhi e a x))) ∧
                 -- (4) ...lipschitz and (5) ...C1
                 (∀ a ∈ Ωend, ∀ R : ℝ, X a ≤ R →
                   ∀ (u : HCPolySupport.Vec d → ℝ) (Du : HCPolySupport.Vec d →
                     HCPolySupport.Vec d),
-                    HCPolySupport.HighContrast.MemH1a (fun x => a.1 x)
+                    HCPolySupport.HighContrast.MemH1a (fun x => a.val x)
                       (HCPolySupport.HighContrast.ellipsoid abar R) u Du →
-                    HCPolySupport.HighContrast.IsWeakSolutionOn (fun x => a.1 x)
+                    HCPolySupport.HighContrast.IsWeakSolutionOn (fun x => a.val x)
                       (HCPolySupport.HighContrast.ellipsoid abar R) Du →
                     (∀ r : ℝ, r ∈ Set.Icc (X a) R →
-                      HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1 x)
+                      HCPolySupport.HighContrast.weightedGradNorm (fun x => a.val x)
                         (HCPolySupport.HighContrast.ellipsoid abar r) Du ≤
                         ENNReal.ofReal C *
-                          HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1 x)
+                          HCPolySupport.HighContrast.weightedGradNorm (fun x => a.val x)
                             (HCPolySupport.HighContrast.ellipsoid abar R) Du) ∧
                     (∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                       ∃ e : HCPolySupport.Vec d, ∀ r : ℝ, r ∈ Set.Icc (X a) R →
-                        HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1 x)
+                        HCPolySupport.HighContrast.weightedGradNorm (fun x => a.val x)
                           (HCPolySupport.HighContrast.ellipsoid abar r)
                             (fun x => Du x - (e + gradPhi e a x)) ≤
                           ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
-                            HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1
+                            HCPolySupport.HighContrast.weightedGradNorm (fun x => a.val
                               x)
                               (HCPolySupport.HighContrast.ellipsoid abar R) Du))
     := by

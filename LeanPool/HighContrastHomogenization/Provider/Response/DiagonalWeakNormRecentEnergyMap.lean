@@ -54,7 +54,7 @@ theorem metricBlockNormSq_recent_difference_le [NeZero d]
               (diagonalWeakChildState hq k w a p r x -
                 diagonalWeakState hq t a p r x)
               (blockMatVecMul
-                (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+                (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
                 (diagonalWeakChildState hq k w a p r x -
                   diagonalWeakState hq t a p r x))) := by
   obtain ⟨f, hae, hfamily⟩ :=
@@ -103,8 +103,8 @@ theorem metricBlockNormSq_recent_difference_le [NeZero d]
     filter_upwards [ae_restrict_of_ae hae] with x hx
     change matVecMul (c.toCoeffField x) (v.toH1.grad x) -
         matVecMul (c.toCoeffField x) (u.toH1.grad x) =
-      matVecMul ((⇑a.1 : CoeffField d) x) (v.toH1.grad x) -
-        matVecMul ((⇑a.1 : CoeffField d) x)
+      matVecMul ((⇑a.val : CoeffField d) x) (v.toH1.grad x) -
+        matVecMul ((⇑a.val : CoeffField d) x)
           ((diagonalWeakOptimizer hq t a p r).toH1.grad x)
     rw [hcf, hx, hu]
   have henergy :
@@ -116,7 +116,7 @@ theorem metricBlockNormSq_recent_difference_le [NeZero d]
           (diagonalWeakChildState hq k w a p r x -
             diagonalWeakState hq t a p r x)
           (blockMatVecMul
-            (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+            (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x))) := by
     apply Book.Ch02.average_eq_of_ae_eq
