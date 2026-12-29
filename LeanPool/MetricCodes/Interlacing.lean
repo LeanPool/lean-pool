@@ -6,6 +6,7 @@ Authors: OpenAI, Dean Cureton
 module
 
 public import LeanPool.MetricCodes.Branching
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.MvPolynomial.Monad
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 
@@ -2638,8 +2639,8 @@ def axialTransverseRetraction {r n : ℕ} :
         (MvPolynomial.X
           (variableIndex (r := r + 1) i.castSucc j.castSucc)) =
       (MvPolynomial.X (variableIndex (r := r) i j) : PolynomialSpace r n) := by
-  simp only [axialTransverseRetraction, MvPolynomial.aeval_eq_bind₁, variableIndex,
-    MvPolynomial.bind₁_X_right, axialTransverseCoordinate, Equiv.symm_apply_apply,
+  simp only [axialTransverseRetraction, variableIndex,
+    MvPolynomial.aeval_X, axialTransverseCoordinate, Equiv.symm_apply_apply,
     Fin.lastCases_castSucc]
 
 @[simp] theorem axialTransverseRetraction_X_lastCoordinate
@@ -2650,12 +2651,12 @@ def axialTransverseRetraction {r n : ℕ} :
       (0 : PolynomialSpace r n) := by
   induction i using Fin.lastCases with
   | last =>
-      simp only [axialTransverseRetraction, MvPolynomial.aeval_eq_bind₁, variableIndex,
-        MvPolynomial.bind₁_X_right, axialTransverseCoordinate, Equiv.symm_apply_apply,
+      simp only [axialTransverseRetraction, variableIndex,
+        MvPolynomial.aeval_X, axialTransverseCoordinate, Equiv.symm_apply_apply,
         Fin.lastCases_last]
   | cast i =>
-      simp only [axialTransverseRetraction, MvPolynomial.aeval_eq_bind₁, variableIndex,
-        MvPolynomial.bind₁_X_right, axialTransverseCoordinate, Equiv.symm_apply_apply,
+      simp only [axialTransverseRetraction, variableIndex,
+        MvPolynomial.aeval_X, axialTransverseCoordinate, Equiv.symm_apply_apply,
         Fin.lastCases_last, Fin.lastCases_castSucc]
 
 @[simp] theorem axialTransverseRetraction_X_lastRow
@@ -2664,8 +2665,8 @@ def axialTransverseRetraction {r n : ℕ} :
         (MvPolynomial.X
           (variableIndex (r := r + 1) (Fin.last (r + 1)) j)) =
       (0 : PolynomialSpace r n) := by
-  simp only [axialTransverseRetraction, MvPolynomial.aeval_eq_bind₁, variableIndex,
-    MvPolynomial.bind₁_X_right, axialTransverseCoordinate, Equiv.symm_apply_apply,
+  simp only [axialTransverseRetraction, variableIndex,
+    MvPolynomial.aeval_X, axialTransverseCoordinate, Equiv.symm_apply_apply,
     Fin.lastCases_last]
 
 @[simp] theorem axialTransverseRetraction_transversePolynomial
@@ -2761,7 +2762,8 @@ theorem axialTransverseRetraction_rowPairingPolynomial_mem
 
 theorem map_axialTransverseRetraction_youngGramRadialIdeal_le
     {r n : ℕ} :
-    Ideal.map axialTransverseRetraction
+    Ideal.map (axialTransverseRetraction (r := r) (n := n) :
+        PolynomialSpace (r + 1) (n + 1) →+* PolynomialSpace r n)
       (youngGramRadialIdeal (r + 1) (n + 1)) ≤
         youngGramRadialIdeal r n := by
   rw [Ideal.map_le_iff_le_comap, youngGramRadialIdeal,
@@ -2787,7 +2789,8 @@ open MetricCodes.Spherical.HigherYoungArbitraryRowAxialFiltrationIdeal
 
 theorem map_axialTransverseRetraction_lowerAxisIdeal_eq_bot
     {r n : ℕ} (row : Fin (r + 2)) :
-    Ideal.map (axialTransverseRetraction (r := r) (n := n))
+    Ideal.map (axialTransverseRetraction (r := r) (n := n) :
+        PolynomialSpace (r + 1) (n + 1) →+* PolynomialSpace r n)
         (lowerAxisIdeal (Fin.last n) row) = ⊥ := by
   apply le_antisymm _ bot_le
   rw [Ideal.map_le_iff_le_comap, lowerAxisIdeal, Ideal.span_le]
@@ -2799,7 +2802,8 @@ theorem map_axialTransverseRetraction_lowerAxisIdeal_eq_bot
 
 theorem map_axialTransverseRetraction_lowerAxisGramIdeal_le
     {r n : ℕ} (row : Fin (r + 2)) :
-    Ideal.map (axialTransverseRetraction (r := r) (n := n))
+    Ideal.map (axialTransverseRetraction (r := r) (n := n) :
+        PolynomialSpace (r + 1) (n + 1) →+* PolynomialSpace r n)
         (lowerAxisGramIdeal (Fin.last n) row) ≤
       youngGramRadialIdeal r n := by
   rw [lowerAxisGramIdeal, Ideal.map_sup,
@@ -2813,7 +2817,8 @@ theorem axialTransverseRetraction_mem_lowerAxisGramIdeal
     (hp : p ∈ lowerAxisGramIdeal (Fin.last n) row) :
     axialTransverseRetraction p ∈ youngGramRadialIdeal r n := by
   exact map_axialTransverseRetraction_lowerAxisGramIdeal_le row
-    (Ideal.mem_map_of_mem axialTransverseRetraction hp)
+    (Ideal.mem_map_of_mem (axialTransverseRetraction (r := r) (n := n) :
+      PolynomialSpace (r + 1) (n + 1) →+* PolynomialSpace r n) hp)
 
 end ArbitraryRankAxialRetractionLowerIdeal
 

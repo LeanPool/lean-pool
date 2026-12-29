@@ -3713,7 +3713,7 @@ theorem sourceColumnRoot_self_columnWeightComponent {m : ℕ}
       (ν i : ℂ) • columnWeightComponent ν p := by
   classical
   ext d
-  rw [coeff_sourceColumnRoot_self, MvPolynomial.coeff_smul,
+  rw [coeff_sourceColumnRoot_self, AddMonoidAlgebra.coeff_smul_apply,
     coeff_columnWeightComponent]
   by_cases hd : (fun j : Fin m => sourceColumnDegree d j) = ν
   · have hi : sourceColumnDegree d i = ν i := congrFun hd i
@@ -3748,8 +3748,8 @@ theorem sourceColumnDegree_single {m : ℕ}
   classical
   by_cases h : column = target
   · subst target
-    simp only [sourceColumnDegree, Finsupp.single_apply, Prod.mk.injEq, and_true, Finset.sum_ite_eq,
-      Finset.mem_univ, ↓reduceIte]
+    simp only [sourceColumnDegree, Finsupp.single_apply, Prod.mk.injEq, and_true,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
   · simp only [sourceColumnDegree, ne_eq, Prod.mk.injEq, h, and_false, not_false_eq_true,
       Finsupp.single_eq_of_ne', Finset.sum_const_zero, ↓reduceIte]
 
@@ -4091,7 +4091,7 @@ theorem sourceColumnRoot_self_eq_rowWeight_of_biHighest
   classical
   apply MvPolynomial.ext
   intro d
-  rw [coeff_sourceColumnRoot_self, MvPolynomial.coeff_smul]
+  rw [coeff_sourceColumnRoot_self, AddMonoidAlgebra.coeff_smul_apply]
   by_cases hd : p.coeff d = 0
   · simp only [hd, nsmul_zero, smul_eq_mul, mul_zero]
   · have hdegree := congrFun
@@ -4150,8 +4150,8 @@ theorem rowDerivation_self_of_mem_fullYoungComplexPolynomialSpan
     rw [hweight, map_smul]
     apply MvPolynomial.ext
     intro d
-    simp only [polynomialComplexification_apply, MvPolynomial.coeff_smul, Complex.real_smul,
-      Complex.ofReal_natCast, smul_eq_mul]
+    simp only [polynomialComplexification_apply, AddMonoidAlgebra.coeff_smul_apply,
+      Complex.real_smul, Complex.ofReal_natCast, smul_eq_mul]
   · simp only [map_zero, smul_zero]
   · intro p q _ _ hp hq
     rw [map_add, hp, hq, smul_add]
@@ -7404,7 +7404,7 @@ theorem coeff_signedDiagonalDerivation
       ((2 : ℂ) * ((Finsupp.weight w d p : ℤ) : ℂ)) * q.coeff d := by
   let _ : Fintype ι := Fintype.ofFinite ι
   rw [signedDiagonalDerivation_apply]
-  simp_rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul,
+  simp_rw [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_smul_apply,
     coeff_X_mul_pderiv, smul_eq_mul]
   rw [signedWeight_apply]
   push_cast
@@ -7424,7 +7424,7 @@ theorem signedDiagonal_weightedHomogeneousComponent
   classical
   let _ : Fintype ι := Fintype.ofFinite ι
   ext d
-  rw [coeff_signedDiagonalDerivation, MvPolynomial.coeff_smul,
+  rw [coeff_signedDiagonalDerivation, AddMonoidAlgebra.coeff_smul_apply,
     MvPolynomial.coeff_weightedHomogeneousComponent]
   by_cases hd : Finsupp.weight w d = mu
   · have hdp : Finsupp.weight w d p = mu p := congrFun hd p

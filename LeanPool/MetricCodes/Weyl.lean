@@ -111,7 +111,7 @@ theorem rootExteriorEulerCharacteristic_eq_rootFamilyEulerCharacteristic
   by_cases hP : P S
   · simp only [Int.reduceNeg, hP, ↓reduceIte, F]
   · simp only [Int.reduceNeg, hP, ↓reduceIte, mul_zero, signedJointHarmonicWeightDimension,
-      ↓reduceDIte, P, F]
+      ↓reduceDIte, P]
 
 end
 

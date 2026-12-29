@@ -6,6 +6,7 @@ Authors: OpenAI, Dean Cureton
 module
 
 public import LeanPool.MetricCodes.Interlacing
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
@@ -3740,7 +3741,7 @@ theorem sourceRowDegree_eq_of_coeff_ne_zero {m : ℕ}
     (d : Fin m × Fin m →₀ ℕ) (hd : p.coeff d ≠ 0)
     (i : Fin m) : sourceRowDegree d i = lam i := by
   have hcoeff := congrArg (·.coeff d) (hp i)
-  rw [coeff_sourceRowRoot_self, MvPolynomial.coeff_smul] at hcoeff
+  rw [coeff_sourceRowRoot_self, AddMonoidAlgebra.coeff_smul_apply] at hcoeff
   have hmul :
       (sourceRowDegree d i : ℂ) * p.coeff d =
         (lam i : ℂ) * p.coeff d := by
@@ -3753,7 +3754,7 @@ theorem sourceColumnDegree_eq_of_coeff_ne_zero {m : ℕ}
     (d : Fin m × Fin m →₀ ℕ) (hd : p.coeff d ≠ 0)
     (i : Fin m) : sourceColumnDegree d i = lam i := by
   have hcoeff := congrArg (·.coeff d) (hp i)
-  rw [coeff_sourceColumnRoot_self, MvPolynomial.coeff_smul] at hcoeff
+  rw [coeff_sourceColumnRoot_self, AddMonoidAlgebra.coeff_smul_apply] at hcoeff
   have hmul :
       (sourceColumnDegree d i : ℂ) * p.coeff d =
         (lam i : ℂ) * p.coeff d := by
@@ -4095,7 +4096,7 @@ def polynomialComplexification {r n : ℕ} :
   map_smul' c p := by
     apply MvPolynomial.ext
     intro d
-    simp only [MvPolynomial.coeff_map, MvPolynomial.coeff_smul, smul_eq_mul,
+    simp only [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
       Complex.ofRealHom_eq_coe, Complex.ofReal_mul, Real.ringHom_apply, Complex.real_smul]
 
 @[simp] theorem polynomialComplexification_apply
@@ -4127,8 +4128,8 @@ theorem polynomialRealPart_complex_smul {r n : ℕ} (c : ℂ)
         c.im • polynomialImaginaryPart p := by
   apply MvPolynomial.ext
   intro d
-  simp only [coeff_polynomialRealPart, MvPolynomial.coeff_smul, smul_eq_mul, Complex.mul_re,
-    MvPolynomial.coeff_sub, coeff_polynomialImaginaryPart]
+  simp only [coeff_polynomialRealPart, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
+    Complex.mul_re, AddMonoidAlgebra.coeff_sub, sub_apply, coeff_polynomialImaginaryPart]
 
 theorem polynomialImaginaryPart_complex_smul {r n : ℕ} (c : ℂ)
     (p : MvPolynomial (Fin ((r + 1) * n)) ℂ) :
@@ -4137,8 +4138,8 @@ theorem polynomialImaginaryPart_complex_smul {r n : ℕ} (c : ℂ)
         c.im • polynomialRealPart p := by
   apply MvPolynomial.ext
   intro d
-  simp only [coeff_polynomialImaginaryPart, MvPolynomial.coeff_smul, smul_eq_mul, Complex.mul_im,
-    AddMonoidAlgebra.coeff_add, add_apply, coeff_polynomialRealPart]
+  simp only [coeff_polynomialImaginaryPart, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
+    Complex.mul_im, AddMonoidAlgebra.coeff_add, add_apply, coeff_polynomialRealPart]
 
 /-- The polynomial complex span used in the spherical-code argument. -/
 def polynomialComplexSpan {r n : ℕ}
@@ -4848,7 +4849,7 @@ theorem ambientPositiveRoot_nullSubstitution_sourceColumnRoot
   classical
   induction q using MvPolynomial.induction_on with
   | C c =>
-      simp only [nullSubstitution, MvPolynomial.aeval_eq_bind₁, MvPolynomial.algHom_C,
+      simp only [nullSubstitution, MvPolynomial.algHom_C,
         MvPolynomial.algebraMap_eq, MvPolynomial.derivation_C, map_zero, smul_zero]
   | add p q hp hq =>
       simp only [map_add, hp, hq, smul_add]
@@ -5228,11 +5229,12 @@ def sourceDiagonalExponent {m : ℕ} (lam : Fin m → ℕ) :
   by_cases hij : i = j
   · subst j
     simp only [sourceDiagonalExponent, FunLike.coe_sum, Finset.sum_apply,
-      Finsupp.single_apply, Prod.mk.injEq, and_self, Finset.sum_ite_eq', Finset.mem_univ,
+      Finsupp.single_apply, Prod.mk.injEq, and_self, Finset.sum_ite_eq, Finset.mem_univ,
       ↓reduceIte]
   · simp only [sourceDiagonalExponent, FunLike.coe_sum, Finset.sum_apply,
       Finsupp.single_apply, Prod.mk.injEq, hij, ↓reduceIte, Finset.sum_eq_zero_iff, Finset.mem_univ,
-      ite_eq_right_iff, and_imp, forall_const, forall_eq, IsEmpty.forall_iff]
+      ite_eq_right_iff, and_imp, forall_const]
+    exact fun x hi hj => absurd (hi.trans hj.symm) hij
 
 theorem rowWeightedEntry_le_columnWeightedEntry {m : ℕ}
     (d : Fin m × Fin m →₀ ℕ)
@@ -5374,7 +5376,7 @@ theorem belowDiagonalMass_add_single {m : ℕ}
   unfold belowDiagonalMass
   simp_rw [add_apply, Finsupp.single_apply, mul_add,
     Finset.sum_add_distrib]
-  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+  simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
 theorem belowDiagonalMass_sub_single_add {m : ℕ}
     (d : Fin m × Fin m →₀ ℕ) (z : Fin m × Fin m)
@@ -5705,7 +5707,7 @@ theorem sourceHighest_eq_of_diagonalCoeff_eq
     rw [map_sub, hcolumnp i, hcolumnq i, smul_sub]
   · intro i j hij
     rw [map_sub, hhighestp i j hij, hhighestq i j hij, sub_self]
-  · simp only [MvPolynomial.coeff_sub, hdiagonal, sub_self]
+  · simp only [AddMonoidAlgebra.coeff_sub, sub_apply, hdiagonal, sub_self]
 
 theorem sourceHighestWeightPolynomial_diagonal_coeff_ne_zero
     {r : ℕ} (lam : Fin (r + 1) → ℕ) (hdom : Antitone lam) :
@@ -5772,7 +5774,7 @@ theorem sourceMatrixHighestSubmodule_eq_span
       intro i j hij
       rw [(sourceRowRoot i j).map_smul, hw.2.2 i j hij, smul_zero]
     have hdiag : p.coeff d = (c • w).coeff d := by
-      rw [MvPolynomial.coeff_smul]
+      rw [AddMonoidAlgebra.coeff_smul_apply]
       change p.coeff d = c * w.coeff d
       dsimp [c]
       field_simp
@@ -6778,13 +6780,13 @@ def inverseIsotropicCoordinateHom {r n : ℕ}
     (h : 2 * (r + 1) ≤ n) (v : Fin ((r + 1) * n)) :
     isotropicCoordinateHom h (MvPolynomial.X v) =
       isotropicCoordinateGenerator h v := by
-  simp only [isotropicCoordinateHom, MvPolynomial.aeval_eq_bind₁, MvPolynomial.bind₁_X_right]
+  simp only [isotropicCoordinateHom, MvPolynomial.aeval_X]
 
 @[simp] theorem inverseIsotropicCoordinateHom_X {r n : ℕ}
     (h : 2 * (r + 1) ≤ n) (v : Fin ((r + 1) * n)) :
     inverseIsotropicCoordinateHom h (MvPolynomial.X v) =
       inverseIsotropicCoordinateGenerator h v := by
-  simp only [inverseIsotropicCoordinateHom, MvPolynomial.aeval_eq_bind₁, MvPolynomial.bind₁_X_right]
+  simp only [inverseIsotropicCoordinateHom, MvPolynomial.aeval_X]
 
 lemma isotropic_inverse_even_identity
     {V : Type*} [AddCommGroup V] [Module ℂ V] (x y : V) :
@@ -7252,7 +7254,7 @@ theorem isotropicCoordinateEquiv_symm_isHomogeneous
     ((isotropicCoordinateEquiv h).symm p).IsHomogeneous m := by
   change
     (MvPolynomial.aeval (inverseIsotropicCoordinateGenerator h) p).IsHomogeneous m
-  simpa only [MvPolynomial.aeval_eq_bind₁, one_mul] using
+  simpa only [one_mul] using
     hp.aeval (inverseIsotropicCoordinateGenerator h)
       (inverseIsotropicCoordinateGenerator_isHomogeneous h)
 
