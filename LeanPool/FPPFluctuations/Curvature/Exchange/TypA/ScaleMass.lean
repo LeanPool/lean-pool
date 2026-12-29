@@ -263,7 +263,7 @@ private theorem typA_mem_typicalSet_of_good (F : Measure ℝ≥0)
     (fun e => (hA' e).1) hconf hS hIbad' hT hG
 
 open Classical in
-private theorem typA_mass_of_events_core_part1 (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+private theorem typA_mass_of_events_core_part1 (F : Measure ℝ≥0)
     (μ : PtNorm (1 : ℕ)) (t : ℝ) (k : ℕ) (h₀ B₀ : ℝ) (pr : LayerProblem)
     (c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D σ σ' b h CZ B' g A₀ Cct η pstar : ℝ) (B : ℕ) {CT : ℝ≥0∞}
     (Test : Site → Site → ℕ → Set PairSample)
