@@ -20,7 +20,6 @@ entry_module: LeanPool.SuperasymmetryFlowDensity
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: SuperasymmetryFlowDensity original Lean formalization by Joe Bolle with Kai

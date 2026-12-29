@@ -26,7 +26,6 @@ license: Apache-2.0
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: LightBounceMassFeedback original Lean formalization by Joe Bolle with Kai

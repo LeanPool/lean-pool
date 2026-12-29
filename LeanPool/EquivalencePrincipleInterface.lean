@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.EquivalencePrincipleInterface.Regimes
 # Equivalence principle interface: physical readout ranges and pair observations
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/7af7e17c8878c3037a87f02254e77d53557b6e52/LeanPool/EquivalencePrincipleInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.EquivalencePrincipleInterface.eotvos_null_condition`,
   `LeanPool.EquivalencePrincipleInterface.hesitance_width_identification`,

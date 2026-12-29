@@ -30,7 +30,6 @@ entry_module: LeanPool.TriangularHankelCompanion
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original TriangularHankelCompanion Lean formalization

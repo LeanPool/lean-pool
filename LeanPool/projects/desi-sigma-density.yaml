@@ -18,7 +18,6 @@ branch: mathematical physics
 entry_module: LeanPool.DesiSigmaDensity
 authors:
 - Joseph Bolle
-- Kai
 source:
   title: Original DesiSigmaDensity Lean formalization
   authors:

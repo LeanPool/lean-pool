@@ -24,7 +24,6 @@ entry_module: LeanPool.GravityHesitanceAtmosphere
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: GravityHesitanceAtmosphere original Lean formalization by Joe Bolle with Kai

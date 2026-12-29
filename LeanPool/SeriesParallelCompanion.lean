@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.SeriesParallelCompanion.Independence
 # Effective resistance of sequential series-parallel circuits
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/6a7b64e2a6b961ce4480461255cfb6fee099226d/LeanPool/SeriesParallelCompanion
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.SeriesParallelCompanion.attachmentResistance_injective`,
   `LeanPool.SeriesParallelCompanion.card_attachmentResistances`,

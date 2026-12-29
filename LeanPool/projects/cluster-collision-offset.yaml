@@ -20,7 +20,6 @@ entry_module: LeanPool.ClusterCollisionOffset
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original ClusterCollisionOffset Lean formalization

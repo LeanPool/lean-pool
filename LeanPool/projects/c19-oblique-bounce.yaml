@@ -29,7 +29,6 @@ entry_module: LeanPool.C19ObliqueBounce
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: C19ObliqueBounce original Lean formalization by Joe Bolle with Kai

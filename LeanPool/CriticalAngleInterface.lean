@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.CriticalAngleInterface.Regimes
 # Critical angle interface: width moves the feasibility threshold
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/3c058f0f9e5c3602045ca53e6597c82f2ec34632/LeanPool/CriticalAngleInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.CriticalAngleInterface.softening_exact`,
   `LeanPool.CriticalAngleInterface.feasibility_threshold`,

@@ -22,7 +22,6 @@ entry_module: LeanPool.InterfaceWidthEvolution
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: InterfaceWidthEvolution original Lean formalization by Joe Bolle with Kai

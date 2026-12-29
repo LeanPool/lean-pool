@@ -13,7 +13,6 @@ branch: mathematical physics
 entry_module: LeanPool.DensitySigmaBeat
 authors:
 - Joseph Bolle
-- Kai
 source:
   title: DensitySigmaBeat original Lean development
   authors:

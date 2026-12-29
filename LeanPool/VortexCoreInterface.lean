@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.VortexCoreInterface.Regimes
 # Vortex core interface: joint recovery and sampled turnover
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/12f1320558ddefab64c5d0b01817e2f3db0c7e6e/LeanPool/VortexCoreInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.VortexCoreInterface.core_profile_exact`,
   `LeanPool.VortexCoreInterface.peak_maximum`, `LeanPool.VortexCoreInterface.side_monotonicity`,

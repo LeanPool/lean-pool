@@ -19,7 +19,6 @@ entry_module: LeanPool.PlanetYSpinPerihelion
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: Original PlanetYSpinPerihelion Lean development
