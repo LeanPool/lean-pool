@@ -53,7 +53,7 @@ theorem norm_PhiG_fP_le (δ u : ℝ) : ‖PhiG (fP δ) u‖ ≤ 3.4 * Real.exp (
           have ha0 : 0 ≤ a := by linarith
           have hq := Real.quadratic_le_exp_of_nonneg (show 0 ≤ 2 * a by linarith)
           have hsq : Real.exp (-u) ^ 2 = Real.exp (2 * a) := by
-            rw [← Real.exp_nat_mul]; congr 1
+            rw [← Real.exp_natCast_mul]; congr 1
           rw [hsq]
           have hle : -(3 / 2) * u + -Real.exp (2 * a) / 2 ≤ 1 / 16 + -(1 * -u) := by
             have hu' : u = -a := by rw [ha]; ring
@@ -106,7 +106,7 @@ theorem integral_log_sq_etaPlus_sq_le :
       have hnp : etaPlus v ^ 2 ≤ 3.15 ^ 2 * (v ^ 2 * Real.exp (-v ^ 2)) := by
         refine this.trans (le_of_eq ?_)
         have e : Real.exp (-v ^ 2 / 2) ^ 2 = Real.exp (-v ^ 2) := by
-          rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+          rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
         rw [mul_pow, mul_pow, e]
       simpa [Real.rpow_two] using hnp
     have e : R v = (v + v⁻¹ - 2) * (3.15 ^ 2 * (v ^ (2 : ℝ) * Real.exp (-v ^ (2 : ℝ)))) := by

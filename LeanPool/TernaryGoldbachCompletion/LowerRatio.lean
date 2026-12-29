@@ -38,7 +38,7 @@ theorem lower_principal_ratio {N : ℝ} (hn : 2 * 10 ^ 19 ≤ N) (q : ℕ)
   have hn0 : 0 < N := lt_of_lt_of_le (by norm_num) hn
   have hL : 44 ≤ Real.log N := by
     apply (Real.le_log_iff_exp_le hn0).mpr
-    calc Real.exp 44 = Real.exp 1 ^ 44 := by rw [← Real.exp_nat_mul]; norm_num
+    calc Real.exp 44 = Real.exp 1 ^ 44 := by rw [← Real.exp_natCast_mul]; norm_num
          _ ≤ (2.7182818286 : ℝ) ^ 44 := pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_d9.le _
          _ ≤ 2 * 10 ^ 19 := by norm_num
          _ ≤ _ := hn

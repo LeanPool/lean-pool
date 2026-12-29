@@ -53,7 +53,7 @@ private theorem weight_point (N : ℝ) (hN : 0 < N) (n : ℕ) (hn : 0 < n) :
   rw [Real.log_div (by positivity) hN.ne'] at hlog
   have hΛ : (Λ n : ℝ) ≤ Real.log N + (t - 1) := by dsimp [t]; linarith [vonMangoldt_le_log (n := n)]
   have he2 : exp (-2) ≤ (0.14 : ℝ) := by
-    rw [Real.exp_neg, show (2 : ℝ) = (2 : ℕ) * 1 by norm_num, Real.exp_nat_mul, inv_le_comm₀ (by
+    rw [Real.exp_neg, show (2 : ℝ) = (2 : ℕ) * 1 by norm_num, Real.exp_natCast_mul, inv_le_comm₀ (by
       positivity) (by norm_num)]
     nlinarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2.7) (show (2.7 : ℝ) ≤ exp 1 by linarith
       [Real.exp_one_gt_d9]) 2]
@@ -65,7 +65,7 @@ private theorem weight_point (N : ℝ) (hN : 0 < N) (n : ℕ) (hn : 0 < n) :
   have h1 : Λ n * exp (-2 * t) ≤ Real.log N * exp (-2 * t) + 0.14 * exp (-t) := by
     linarith [mul_le_mul_of_nonneg_right hΛ (exp_pos (-2 * t)).le]
   have hmul := mul_le_mul_of_nonneg_left h1 (vonMangoldt_nonneg (n := n))
-  rw [← exp_nat_mul,← exp_nat_mul]
+  rw [← exp_natCast_mul,← exp_natCast_mul]
   rw [show (n : ℝ) * (-(2 / N)) = -2 * t by dsimp [t]; ring,
     show (n : ℝ) * (-(1 / N)) = -t by dsimp [t]; ring,
     show - 2 * (n : ℝ) / N = -2 * t by dsimp [t]; ring]
@@ -76,7 +76,7 @@ theorem energy_range_sharp_from_two_e19 (N : ℝ) (hN : (2 * 10 ^ 19) ≤ N) (M 
   have hN0 : 0 < N := lt_of_lt_of_le (by norm_num) hN
   have hL : 44 ≤ Real.log N := by
     apply Real.le_log_iff_exp_le hN0 |>.mpr
-    calc exp 44 = exp 1 ^ 44 := by rw [← exp_nat_mul]; norm_num
+    calc exp 44 = exp 1 ^ 44 := by rw [← exp_natCast_mul]; norm_num
          _ ≤ (2.7182818286 : ℝ) ^ 44 := pow_le_pow_left₀ (exp_pos 1).le exp_one_lt_d9.le 44
          _ ≤ (2 * 10 ^ 19) := by norm_num
          _ ≤ N := hN

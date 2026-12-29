@@ -37,7 +37,8 @@ theorem major_scale {N : ℝ} (hn : 2 * 10 ^ 19 ≤ N) :
   have hpow := Real.exp_le_exp.mpr hlog
   rw [Real.exp_log (pow_pos (by positivity) 2)] at hpow
   have hnum : (45 : ℝ) ^ 2 ≤ 0.000000455 * Real.exp (45 / 2) := by
-    rw [show (45 : ℝ) / 2 = (22 : ℕ) * (1 : ℝ) + 1 / 2 by norm_num, Real.exp_add, Real.exp_nat_mul]
+    rw [show (45 : ℝ) / 2 = (22 : ℕ) * (1 : ℝ) + 1 / 2 by norm_num, Real.exp_add,
+      Real.exp_natCast_mul]
     have he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
     have hhalf := Real.add_one_le_exp (1 / 2)
     have hh := mul_le_mul (pow_le_pow_left₀ (by norm_num) he 22) hhalf (by norm_num) (by positivity)

@@ -38,7 +38,7 @@ theorem sqrt_ge_log_sq {T : ℝ} (hT : 1 ≤ T) : Real.log T ^ 2 / 16 ≤ √T :
   have hT0 : 0 < T := by linarith
   have hL : 0 ≤ Real.log T := Real.log_nonneg hT
   have h1 : √T = rexp (Real.log T / 4) ^ 2 := by
-    rw [← Real.exp_nat_mul, Real.sqrt_eq_rpow, Real.rpow_def_of_pos hT0]; ring_nf
+    rw [← Real.exp_natCast_mul, Real.sqrt_eq_rpow, Real.rpow_def_of_pos hT0]; ring_nf
   have h2 := Real.add_one_le_exp (Real.log T / 4)
   rw [h1]
   have : 0 ≤ Real.log T / 4 + 1 := by linarith

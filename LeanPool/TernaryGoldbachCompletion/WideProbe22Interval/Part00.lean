@@ -220,7 +220,8 @@ private theorem c0 : Covered 268503344130 268570452994 := checked_prime_product_
   := 3200) WideSource22.certifiedSource sound r0 (by decide) (by decide) (by decide +kernel)
   (by decide +kernel)
 
-private def r8 : List Row := [⟨4194304, 116, packedHex% "\
+/-- Row 0 of the certificate table `r8`. -/
+private def r8Row0 : Row := ⟨4194304, 116, packedHex% "\
     52c0b5905870bc205900a1807390554093d08ad0a27060e08710c1f0a7b0b66067\
     30526063a06bb050e04f904d304cc04c904ba04ac04a20497047f0461045b044b0\
     445041503ee03ec03e803dd03da03d403c103b0039403910389037403650364035\
@@ -245,7 +246,9 @@ private def r8 : List Row := [⟨4194304, 116, packedHex% "\
     e26d541d49f964a15b8674c60758ebf6cf695c4644f15e37bbb85509334f26b124\
     76a7248fb95d1f5ebbe20be322770e398ae1e7250b3f768fe13600c7afa24ce8ae\
     18e04ba4e3bb5033ec05531d7e6e2e2907e9414212abf0e8fecda3ea23e464db84\
-    a5689d355cfc9b0be63a7c9dc83b42bea03de55911286"⟩,
+    a5689d355cfc9b0be63a7c9dc83b42bea03de55911286"⟩
+
+private def r8 : List Row := [r8Row0,
 ⟨4194304, 109, packedHex% "\
     b0d0802061508e90af50b5005e6057904f20b0506b70519084a081005610bb2069\
     a04bc04b0049804830475045604530444043c042f04260421040f040503f403f30\

@@ -331,7 +331,7 @@ private theorem coefQ_first_le {T t c : ℝ} {q : ℕ} (hT : 6e6 ≤ T) (ht : 0 
     refine max_eq_left ?_
     have he := Real.exp_one_lt_d9
     have he3 : rexp 3 ≤ 20.1 := by
-      calc rexp 3 = rexp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+      calc rexp 3 = rexp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
         _ ≤ 2.7182818286 ^ 3 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 3
         _ ≤ 20.1 := by norm_num
     have hη5 : (5.5 : ℝ) ≤ eta2'L1 := by unfold eta2'L1; have := Real.log_two_gt_d9; linarith
