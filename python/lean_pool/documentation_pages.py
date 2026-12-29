@@ -15,6 +15,10 @@ address. Only these spellings change:
 
 doc-gen's scripts do not depend on them. They build links from the `SITE_ROOT`
 constant, which stays, and otherwise read resolved addresses or follow a link.
+
+One element goes: the `<link>` that asks the browser for the search data ahead of
+the script that needs it. `documentation_search` moves that data.
+
 Pages outside `LeanPool/` keep doc-gen's spelling. They are few, and `404.html` is
 served at every missing address, so it has no address of its own to shorten from.
 """
@@ -26,6 +30,8 @@ import re
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
+from lean_pool.documentation_search import SEARCH_DATA
 
 LOGGER = logging.getLogger(__name__)
 SPACE = rb"[ \t\n\f\r]"
@@ -50,6 +56,7 @@ ADDRESSES = frozenset({b"href", b"src"})
 # A path with an escape or a backslash can mean another one; it stays as it is.
 LOCAL_ADDRESS = re.compile(rb"((?:\.\.?/)[^?#&%\\\x00-\x20]*+)((?:[?#].*)?)", re.S)
 NEEDS_QUOTES = re.compile(rb"[\x00-\x20\"'<>=`]|/\Z|\A\Z")
+SEARCH_DATA_LINK = re.compile(rb"<link\b.*/" + re.escape(SEARCH_DATA.encode()), re.S)
 PAGES_PER_TASK = 64
 
 
@@ -100,6 +107,8 @@ class Tags(dict[bytes, bytes]):
         closing, name, attributes, *_ = TAG.fullmatch(tag).groups()
         if closing:
             short = b"" if closing.lower() in NO_END_TAG else tag
+        elif SEARCH_DATA_LINK.match(tag):
+            short = b""
         else:
             short = b"<" + name + ATTRIBUTES.sub(self.attribute, attributes) + b">"
         self[tag] = short

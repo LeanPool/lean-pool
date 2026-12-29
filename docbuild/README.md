@@ -108,9 +108,19 @@ shortens the module pages
 ([`documentation_pages.py`](../python/lean_pool/documentation_pages.py)): links take
 the shortest path to the same address, and quotes and end tags go where HTML does not
 need them. The browser builds the same document from a shortened page. On the site of
-December 29, 2026 this took 1.16 GB off 8.67 GB of pages. A page with markup the module
+December 29, 2026 this took 1.17 GB off 8.67 GB of pages. A page with markup the module
 does not know stops the publication and is named in the error; extend the module's
 grammar for it, with a test.
+
+The search box, the instance lists, the "imported by" lists, `find/` and the 404 page
+read one JSON file, `declarations/declaration-data.bmp`. On the same site it had 562
+million characters, and Chrome allows 537 million in one string, so none of them worked
+there. The render step replaces it by eight gzip parts, `declaration-data-0.json.gz` to
+`declaration-data-7.json.gz`, 0.03 GB in total, and changes doc-gen's
+`declaration-data.js` to merge them
+([`documentation_search.py`](../python/lean_pool/documentation_search.py)). The script
+must contain the replaced text exactly once: after a doc-gen update that rewrites it,
+rendering stops until the module is adapted.
 
 ## Size limit
 
