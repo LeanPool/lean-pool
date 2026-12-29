@@ -27,6 +27,7 @@ variable {E H X ι β : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [Fintype ι] [PreconnectedSpace X] [LocallyCompactSpace X]
   [SecondCountableTopology X] [FiniteDimensional ℝ E]
 
+omit [LocallyCompactSpace X] [SecondCountableTopology X] [FiniteDimensional ℝ E] in
 theorem Accessible.interior (a : Accessible V) {A : ι → X → ℝ}
     (b : ∀ x, InteriorAt V A x) :
     letI := a.metric

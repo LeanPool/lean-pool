@@ -39,7 +39,10 @@ theorem euclidean_action [FiniteDimensional ℝ E] (u w : Field J E) {g : E → 
   let U (z : E) : E := u.val z
   let W (z : E) : E := w.val z
   unfold horizontal
-  simp only [lie, mvfderiv_eq_fderiv, ← mlieBracketWithin_univ,
+  change mvfderiv J g y (mlieBracket J u.val w.val y) =
+    mvfderiv J (fun z => mvfderiv J g z (w.val z)) y (u.val y) -
+      mvfderiv J (fun z => mvfderiv J g z (u.val z)) y (w.val y)
+  simp only [mvfderiv_eq_fderiv, ← mlieBracketWithin_univ,
     mlieBracketWithin_eq_lieBracketWithin]
   change fderiv ℝ g y (lieBracketWithin ℝ U W univ y) =
     fderiv ℝ (fun z => fderiv ℝ g z (W z)) y (U y) -
