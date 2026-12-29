@@ -527,8 +527,7 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
   have hv x i : (γ *ᵥ x) i = x i + A * (x e + l * x e') * ρ i := by
     simp [entrywise, q, θ, T, add_mul, mul_add]; ring
   let h : Gf E T →* Gf E (_ × X') := (U.kron (one_mul 1) (by simp)).comp (.inr ..)
-  have kron (u : Gf E T) : (h u).val.val = u.val.val ⊗ₖ (1 : Matrix X' X' (𝔸f E)) := by
-    simp [h]
+  have kron (u : Gf E T) : (h u).val.val = u.val.val ⊗ₖ (1 : Matrix X' X' (𝔸f E)) := by simp [h]
   have kv (u : Gf E T) (x : T × X' → 𝔸f E) (i : T × X') :
       ((h u).val.val *ᵥ x) i = (u.val.val *ᵥ (x ⟨·, i.2⟩)) i.1 := by
     rw [kron]
