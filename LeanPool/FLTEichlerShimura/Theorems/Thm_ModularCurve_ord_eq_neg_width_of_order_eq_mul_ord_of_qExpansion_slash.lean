@@ -739,7 +739,7 @@ theorem place_eq_of_readouts (σ : SL(2, ℤ))
   · have hΦ : Φ' x = Φ x := by
       obtain ⟨k, g, hf, hf0, hxp⟩ :=
         exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
-          Γ hT (x : LaurentSeries ℂ) x.2
+          Γ hT (x : LaurentSeries ℂ) x.property
       have h1 := hpres x k g hf hf0 hxp
       have h2 := hpres' x k g hf hf0 hxp
       exact mul_right_cancel₀ (hB k hf hf0) (h2.trans h1.symm)
