@@ -238,7 +238,7 @@ theorem jqNModC_mem_mffC_mul_prime_of_prod (M : ℕ) [NeZero M] (p : ℕ) [hp : 
     phiAtSeed data (⟨jqNModC K (M * p), hjNmem⟩ : modularFunctionFieldC K (M * p)) with hA
   let ι₀ : (IntermediateField.adjoin K ({jqModC K} : Set (LaurentSeries K))) →+*
     modularFunctionFieldC K (M * p) :=
-    { toFun := fun x => ⟨(x : LaurentSeries K), hle x.2⟩
+    { toFun := fun x => ⟨(x : LaurentSeries K), hle x.property⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
@@ -362,7 +362,7 @@ theorem jqNModC_mem_mffC_mul_prime_of_prod (M : ℕ) [NeZero M] (p : ℕ) [hp : 
   have hf' : qExpand K (M * p) (f : LaurentSeries K) = qExpand K (M * p) (jqNModC K M) := hf
   have hval : (f : LaurentSeries K) = jqNModC K M := qExpand_injective (M * p) hf'
   rw [← hval]
-  exact f.2
+  exact f.property
 
 end W1
 end ModularCurve

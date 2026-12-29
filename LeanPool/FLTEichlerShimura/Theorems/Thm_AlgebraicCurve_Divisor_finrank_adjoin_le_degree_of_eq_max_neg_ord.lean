@@ -100,7 +100,7 @@ theorem solution
   have hfrac : IsFractionRing A E := by
     refine IsFractionRing.of_field A E fun z => ?_
     obtain ⟨r, s, hzrs⟩ :=
-      (IntermediateField.mem_adjoin_simple_iff K (x := (z : F))).mp z.2
+      (IntermediateField.mem_adjoin_simple_iff K (x := (z : F))).mp z.property
     have hrA : Polynomial.aeval xE r ∈ A := by
       rw [hA, Algebra.adjoin_singleton_eq_range_aeval]; exact ⟨r, rfl⟩
     have hsA : Polynomial.aeval xE s ∈ A := by
@@ -132,7 +132,7 @@ theorem solution
         rw [AlgHom.map_adjoin, Set.image_singleton]; rfl
       have ha : algebraMap A F a = (IsScalarTower.toAlgHom K E F) (a : E) := rfl
       rw [ha, ← hmap]
-      exact ⟨(a : E), hA ▸ a.2, rfl⟩
+      exact ⟨(a : E), hA ▸ a.property, rfl⟩
     let φ : A →+* Algebra.adjoin K ({x} : Set F) :=
       (algebraMap A F).codRestrict _ hrange
     have hcomp : (algebraMap (Algebra.adjoin K ({x} : Set F)) F).comp φ = algebraMap A F := by

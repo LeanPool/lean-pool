@@ -160,8 +160,8 @@ theorem solution
   set b := Module.finBasis K ↥(riemannRochSpace D) with hb
   set n := ell (K := K) D with hn
   set e : Fin n → ↥(LSpace (K := K') (Finsupp.mapDomain lift D)) :=
-    fun i => ⟨algebraMap F F' (b i).1,
-      algebraMap_mem_lSpace hfg hlift_ord hlift_inj hlift_new (b i).2⟩ with he
+    fun i => ⟨algebraMap F F' (b i).val,
+      algebraMap_mem_lSpace hfg hlift_ord hlift_inj hlift_new (b i).property⟩ with he
   have hLI : LinearIndependent K' e := by
     have hLI0 : LinearIndependent K' (fun i => algebraMap F F' (b i : F)) :=
       linearIndependent_of_constantFieldExtension_of_isAlgClosed K F K' F' hfg hfg' hgen
@@ -189,7 +189,7 @@ theorem solution
         rw [this]
         exact Submodule.sum_mem _ fun i _ =>
           Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-      · rintro _ ⟨i, rfl⟩; exact ⟨_, (b i).2, rfl⟩
+      · rintro _ ⟨i, rfl⟩; exact ⟨_, (b i).property, rfl⟩
     rw [heq] at hmem_img
     have hmap : Submodule.span K' (Set.range fun i => algebraMap F F' (b i : F)) =
         (Submodule.span K' (Set.range e)).map

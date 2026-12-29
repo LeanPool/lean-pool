@@ -355,11 +355,11 @@ theorem good_of_PB {F : ℍ → ℂ} (hF : F ∈ ring N) {m : ℕ} (hm : PB F m)
   bdd := hm
 
 open Classical in
-def poleOrder (F : ring N) : ℕ := Nat.find (exists_isBoundedAtImInfty_mul_pow N F.2)
+def poleOrder (F : ring N) : ℕ := Nat.find (exists_isBoundedAtImInfty_mul_pow N F.property)
 
 theorem poleOrder_spec (F : ring N) : PB (F : ℍ → ℂ) (poleOrder N F) := by
   classical
-  exact Nat.find_spec (exists_isBoundedAtImInfty_mul_pow N F.2)
+  exact Nat.find_spec (exists_isBoundedAtImInfty_mul_pow N F.property)
 
 def qexpFun (F : ring N) : LaurentSeries ℂ :=
   Q N ((F : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ poleOrder N F) / Q N (Δ : ℍ → ℂ) ^ poleOrder N F
@@ -370,8 +370,8 @@ theorem qexpFun_mul_pow (F : ring N) {m : ℕ} (hm : PB (F : ℍ → ℂ) m) :
   set m₀ := poleOrder N F with hm₀
   have hm₀' : PB (F : ℍ → ℂ) m₀ := poleOrder_spec N F
   have hΔ0 : Q N (Δ : ℍ → ℂ) ≠ 0 := Q_discriminant_ne_zero N
-  have hgood₀ := good_of_PB N F.2 hm₀'
-  have hgoodm := good_of_PB N F.2 hm
+  have hgood₀ := good_of_PB N F.property hm₀'
+  have hgoodm := good_of_PB N F.property hm
   have hkey : Q N ((F : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ m₀) * Q N (Δ : ℍ → ℂ) ^ m =
       Q N ((F : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ m) * Q N (Δ : ℍ → ℂ) ^ m₀ := by
     rw [← Q_pow hN (good_discriminant N), ← Q_pow hN (good_discriminant N),
@@ -406,7 +406,8 @@ def qexpA : ring N →+* LaurentSeries ℂ where
     have h2 : (((F * G : ring N)) : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ (mF + mG) =
         ((F : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ mF) * ((G : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ mG) := by
       change ((F : ℍ → ℂ) * (G : ℍ → ℂ)) * (Δ : ℍ → ℂ) ^ (mF + mG) = _; ring
-    rw [h2, Q_mul hN (good_of_PB N F.2 hF) (good_of_PB N G.2 hG), ← qexpFun_mul_pow N F hF,
+    rw [h2, Q_mul hN (good_of_PB N F.property hF) (good_of_PB N G.property hG),
+        ← qexpFun_mul_pow N F hF,
       ← qexpFun_mul_pow N G hG] at h
     apply mul_right_cancel₀ (pow_ne_zero (mF + mG) hΔ0)
     rw [h]; ring
@@ -432,7 +433,8 @@ def qexpA : ring N →+* LaurentSeries ℂ where
     have h2 : (((F + G : ring N)) : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ m =
         (F : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ m + (G : ℍ → ℂ) * (Δ : ℍ → ℂ) ^ m := by
       change ((F : ℍ → ℂ) + (G : ℍ → ℂ)) * (Δ : ℍ → ℂ) ^ m = _; ring
-    rw [h2, Q_add hN (good_of_PB N F.2 hF) (good_of_PB N G.2 hG), ← qexpFun_mul_pow N F hF,
+    rw [h2, Q_add hN (good_of_PB N F.property hF) (good_of_PB N G.property hG),
+        ← qexpFun_mul_pow N F hF,
       ← qexpFun_mul_pow N G hG] at h
     apply mul_right_cancel₀ (pow_ne_zero m hΔ0)
     rw [h]; ring
@@ -445,11 +447,12 @@ theorem qexpA_mul_pow (F : ℍ → ℂ) (hF : F ∈ ring N) {m : ℕ}
 theorem qexpA_algebraMap (c : ℂ) : qexpA N (algebraMap ℂ (ring N) c) = HahnSeries.C c := by
   have hcoe : ((algebraMap ℂ (ring N) c : ring N) : ℍ → ℂ) = fun _ => c := by
     funext τ; simp [Algebra.algebraMap_eq_smul_one]
-  have h := qexpA_mul_pow N (fun _ : ℍ => c) (by rw [← hcoe]; exact (algebraMap ℂ (ring N) c).2)
+  have h := qexpA_mul_pow N (fun _ : ℍ => c) (by rw [← hcoe]; exact (algebraMap ℂ
+      (ring N) c).property)
     (m := 0) (by rw [pow_zero, mul_one]; exact (Good.const (N : ℝ) c).bdd)
   rw [pow_zero, mul_one, pow_zero, mul_one, Q_const (castN_pos N)] at h
   have hc : algebraMap ℂ (ring N) c = ⟨fun _ : ℍ => c, by
-    rw [← hcoe]; exact (algebraMap ℂ (ring N) c).2⟩ :=
+    rw [← hcoe]; exact (algebraMap ℂ (ring N) c).property⟩ :=
     Subtype.ext hcoe
   rw [hc]
   exact h
@@ -460,9 +463,9 @@ theorem qexpA_injective : Function.Injective (qexpA N) := by
   rw [← map_sub] at hFG
   set H := F - G
   have hm := poleOrder_spec N H
-  have h := qexpA_mul_pow N (H : ℍ → ℂ) H.2 hm
-  rw [show (⟨(H : ℍ → ℂ), H.2⟩ : ring N) = H from rfl, hFG, zero_mul, eq_comm,
-    Q_eq_zero_iff (castN_pos N) (good_of_PB N H.2 hm), mul_discriminant_pow_eq_zero_iff] at h
+  have h := qexpA_mul_pow N (H : ℍ → ℂ) H.property hm
+  rw [show (⟨(H : ℍ → ℂ), H.property⟩ : ring N) = H from rfl, hFG, zero_mul, eq_comm,
+    Q_eq_zero_iff (castN_pos N) (good_of_PB N H.property hm), mul_discriminant_pow_eq_zero_iff] at h
   exact Subtype.ext h
 
 variable (K : Type*) [Field K] [Algebra ℂ K] [Algebra (ring N) K] [IsScalarTower ℂ (ring N) K]

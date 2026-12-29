@@ -99,7 +99,7 @@ theorem exists_polynomial_of_not_linearIndependent {ι : Type*} [Fintype ι] (α
     α rs.1 :=
     by
     intro i
-    obtain ⟨r, s, hrs⟩ := (mem_adjoin_simple_iff K ((c i : K⟮α⟯) : E)).mp (c i).2
+    obtain ⟨r, s, hrs⟩ := (mem_adjoin_simple_iff K ((c i : K⟮α⟯) : E)).mp (c i).property
     by_cases hs : aeval α s = 0
     · refine ⟨(0, 1), by simp, ?_⟩
       simp only [map_one, mul_one, map_zero]
@@ -505,7 +505,7 @@ private theorem inv_mem_of_finiteDimensional {k F : Type*} [Field k] [Field F]
   rcases eq_or_ne u 0 with rfl | hu0
   · rw [inv_zero]; exact V.zero_mem
   let μ : V →ₗ[k] V :=
-    { toFun := fun v => ⟨u * v, hmul u hu v v.2⟩
+    { toFun := fun v => ⟨u * v, hmul u hu v v.property⟩
       map_add' := fun v v' => Subtype.ext (mul_add _ _ _)
       map_smul' := fun r v => Subtype.ext (mul_smul_comm _ _ _) }
   have hμinj : Function.Injective μ := fun v v' h =>
@@ -514,7 +514,7 @@ private theorem inv_mem_of_finiteDimensional {k F : Type*} [Field k] [Field F]
   obtain ⟨v, hv⟩ := (LinearMap.injective_iff_surjective.mp hμinj) ⟨1, hone⟩
   have huv : u * v = 1 := congrArg Subtype.val hv
   rw [inv_eq_of_mul_eq_one_right huv]
-  exact v.2
+  exact v.property
 
 private theorem span_monomials_eq_top
     (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) (x : FK k Γ)
@@ -591,7 +591,7 @@ theorem main (A : ValuationSubring L) (π : A →+* k)
         (fun i : Fin T.card => ((T.equivFin.symm i : (↑T : Set (FK k Γ))) : FK k Γ)) :=
       hli.comp (fun i => T.equivFin.symm i) (T.equivFin.symm.injective)
     exact card_le_finrank_of_linearIndependent A π a b X hX x hx htr _ (fun i => hT (T.equivFin.symm
-      i).2) hli'
+      i).property) hli'
   obtain ⟨B, hBsub, hspan, hBli⟩ := exists_linearIndependent k⟮x⟯ (monomials L k Γ)
   have hBfin : B.Finite := by
     by_contra hinf

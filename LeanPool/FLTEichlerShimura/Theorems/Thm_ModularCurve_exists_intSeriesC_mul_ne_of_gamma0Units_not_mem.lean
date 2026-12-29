@@ -211,8 +211,8 @@ private theorem gamma1_le_gammaH (H : Subgroup (ZMod M)ˣ) :
   intro β hβ
   rw [CohCarrier.mem_GammaH_iff]
   have hβ' := (CongruenceSubgroup.Gamma1_mem M β).mp hβ
-  refine ⟨CongruenceSubgroup.Gamma1_in_Gamma0 M hβ, ?_⟩
-  have h1 : CohCarrier.gamma0Units M ⟨β, CongruenceSubgroup.Gamma1_in_Gamma0 M hβ⟩ = 1 := by
+  refine ⟨CongruenceSubgroup.Gamma1_le_Gamma0 M hβ, ?_⟩
+  have h1 : CohCarrier.gamma0Units M ⟨β, CongruenceSubgroup.Gamma1_le_Gamma0 M hβ⟩ = 1 := by
     refine Units.ext ?_
     rw [CohCarrier.val_gamma0Units]
     simpa [CongruenceSubgroup.Gamma0Map] using hβ'.2.1
