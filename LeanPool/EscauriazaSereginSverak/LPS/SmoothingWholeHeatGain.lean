@@ -246,6 +246,57 @@ private lemma lps_sobolev_normsq_congr
   filter_upwards [hEq α (mem_sobolevWords.1 hα)] with p hp
   rw [hp]
 
+/-- The squared norms of a source family built from a time cutoff are bounded by those of
+the original source and solution families. -/
+private lemma lps_cutoff_source_normSq_le {m : ℕ} {a b L NZ NG : ℝ} {c c' : ℝ → ℝ}
+    {Dz DG DH : List (Fin 3) → Vec3 × ℝ → ℝ}
+    (hDz : ∀ α, α.length ≤ m → MemLp (Dz α) 2 (volume.restrict (vlSlab a b)))
+    (hDG : ∀ α, α.length ≤ m - 1 → MemLp (DG α) 2 (volume.restrict (vlSlab a b)))
+    (hc : Continuous c) (hc' : Continuous c') (hcb : ∀ t, |c t| ≤ 1) (hcb' : ∀ t, |c' t| ≤ L)
+    (hDH : ∀ α p, DH α p = c p.2 * DG α p + c' p.2 * Dz α p)
+    (hNZ : ∑ α ∈ sobolevWords m, ∫ p in vlSlab a b, Dz α p ^ 2 = NZ)
+    (hNG : ∑ α ∈ sobolevWords (m - 1), ∫ p in vlSlab a b, DG α p ^ 2 = NG) :
+    ∑ α ∈ sobolevWords (m - 1), ∫ p in vlSlab a b, DH α p ^ 2 ≤ 2 * NG + 2 * L ^ 2 * NZ := by
+  have hNzm1 : ∑ α ∈ sobolevWords (m - 1), ∫ p in vlSlab a b, Dz α p ^ 2 ≤ NZ := by
+    rw [← hNZ]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (sobolevWords_mono (Nat.sub_le m 1))
+      fun _ _ _ => integral_nonneg fun _ => sq_nonneg _
+  have h1 : ∑ α ∈ sobolevWords (m - 1), ∫ p in vlSlab a b, DH α p ^ 2 ≤
+      ∑ α ∈ sobolevWords (m - 1), (2 * (∫ p in vlSlab a b, DG α p ^ 2) +
+        2 * L ^ 2 * ∫ p in vlSlab a b, Dz α p ^ 2) := by
+    refine Finset.sum_le_sum fun α hα => ?_
+    simp only [hDH]
+    exact integral_sq_time_mul_add_le
+      (hDz α ((mem_sobolevWords.1 hα).trans (Nat.sub_le m 1)))
+      (hDG α (mem_sobolevWords.1 hα)) hc hc' hcb hcb'
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hNG] at h1
+  have h2 : 0 ≤ 2 * L ^ 2 := by positivity
+  have h3 := mul_le_mul_of_nonneg_left hNzm1 h2
+  linarith only [h1, h3]
+
+/-- The slices of a curve representing a cut-off function agree, once the cutoff is one,
+with the slices of any function that is almost everywhere equal to the original one. -/
+private lemma lps_curve_slices_ae_eq {a s b : ℝ} (has : a < s)
+    {Zc : Icc a b → Lp ℝ 2 (volume : Measure Vec3)} {Z₀ : ℝ → Vec3 → ℝ}
+    {w v z : Vec3 × ℝ → ℝ}
+    (hZ : ∀ t (ht : t ∈ Icc a b), Z₀ t = (Zc ⟨t, ht⟩ : Vec3 → ℝ))
+    (hcurve : ∀ᵐ t ∂(volume.restrict (Ioo a b)), ∀ ht : t ∈ Icc a b,
+      (Zc ⟨t, ht⟩ : Vec3 → ℝ) =ᵐ[volume] fun x => w (x, t))
+    (hzv : z =ᵐ[volume.restrict ((univ : Set Vec3) ×ˢ Ioo a b)] v)
+    (hwv : ∀ p : Vec3 × ℝ, s ≤ p.2 → w p = v p) :
+    ∀ᵐ t ∂(volume.restrict (Ioo s b)), Z₀ t =ᵐ[volume] fun x => z (x, t) := by
+  have hsub : Ioo s b ⊆ Ioo a b := Ioo_subset_Ioo_left has.le
+  have h1 := ae_restrict_of_ae_restrict_of_subset hsub hcurve
+  have h2 := ae_restrict_of_ae_restrict_of_subset hsub
+    (ae_slices_of_ae_prod (B := univ) (I := Ioo a b) hzv)
+  filter_upwards [h1, h2, ae_restrict_mem measurableSet_Ioo] with t ht1 ht2 htmem
+  have htab : t ∈ Icc a b := Ioo_subset_Icc_self (hsub htmem)
+  rw [hZ t htab]
+  rw [Measure.restrict_univ] at ht2
+  filter_upwards [ht1 htab, ht2] with x hx3 hx4
+  rw [hx3, hx4]
+  exact hwv (x, t) htmem.1.le
+
 /-- `lem:local-heat-gain` on the whole space and for every order `m ≥ 1`
 (`prop:lps-smoothing`). The family `Dz'` of the gained regularity agrees with
 the given family `Dz` through order `m`. -/
@@ -358,20 +409,9 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
     rw [← hNDzm]
     exact Finset.sum_le_sum fun α hα =>
       integral_sq_time_mul_le (hDzmF.memL2 α (mem_sobolevWords.1 hα)) hc.continuous hcb
-  have hNzm1 : ∑ α ∈ sobolevWords (m - 1), ∫ p in vlSlab a b, Dzm α p ^ 2 ≤ NDz := by
-    rw [← hNDzm]
-    exact Finset.sum_le_sum_of_subset_of_nonneg (sobolevWords_mono (Nat.sub_le m 1))
-      fun _ _ _ => integral_nonneg fun _ => sq_nonneg _
-  have hNH' : NDH ≤ 2 * NDG + 2 * Lθ ^ 2 * NDz := by
-    have h1 : NDH ≤ ∑ α ∈ sobolevWords (m - 1), (2 * (∫ p in vlSlab a b, DGm α p ^ 2) +
-        2 * Lθ ^ 2 * ∫ p in vlSlab a b, Dzm α p ^ 2) :=
-      Finset.sum_le_sum fun α hα => integral_sq_time_mul_add_le
-        (hDzmF.memL2 α ((mem_sobolevWords.1 hα).trans (Nat.sub_le m 1)))
-        (hDGmF.memL2 α (mem_sobolevWords.1 hα)) hc.continuous hc'.continuous hcb hdcb
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hNDGm] at h1
-    have h2 : 0 ≤ 2 * Lθ ^ 2 := by positivity
-    have h3 := mul_le_mul_of_nonneg_left hNzm1 h2
-    linarith only [h1, h3]
+  have hNH' : NDH ≤ 2 * NDG + 2 * Lθ ^ 2 * NDz :=
+    lps_cutoff_source_normSq_le hDzmF.memL2 hDGmF.memL2 hc.continuous hc'.continuous hcb hdcb
+      (fun _ _ => rfl) hNDzm hNDGm
   set S : ℝ := NDz + NDG with hS
   have hS0 : 0 ≤ S := add_nonneg hNDz0 hNDG0
   have hQ : 2 * (NDH + NDw) ≤ Q₀ * S := by
@@ -433,19 +473,9 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
       (hZD α (mem_sobolevWords.2 hα)).1 (fun t' => Z t' α)
       (fun t' ht' => hZt t' ht' α (mem_sobolevWords.2 hα)) t ht
   · -- the time slices
-    have hsub : Ioo s b ⊆ Ioo a b := Ioo_subset_Ioo_left has.le
-    have h1 := ae_restrict_of_ae_restrict_of_subset hsub
-      (hZD [] (mem_sobolevWords.2 (Nat.zero_le _))).2.1
-    have h2 := ae_restrict_of_ae_restrict_of_subset hsub
-      (ae_slices_of_ae_prod (B := univ) (I := Ioo a b) (hz.zero.symm.trans
-        (hDzm_eq [] (Nat.zero_le _))))
-    filter_upwards [h1, h2, ae_restrict_mem measurableSet_Ioo] with t ht1 ht2 htmem
-    have htab : t ∈ Icc a b := Ioo_subset_Icc_self (hsub htmem)
-    rw [hZt t htab [] (mem_sobolevWords.2 (Nat.zero_le _))]
-    rw [Measure.restrict_univ] at ht2
-    filter_upwards [ht1 htab, ht2] with x hx3 hx4
-    rw [hx3, hx4]
-    exact hone [] (x, t) htmem.1.le
+    have h0 : [] ∈ sobolevWords m := mem_sobolevWords.2 (Nat.zero_le _)
+    exact lps_curve_slices_ae_eq has (fun t ht => hZt t ht [] h0) (hZD [] h0).2.1
+      (hz.zero.symm.trans (hDzm_eq [] (Nat.zero_le _))) (hone [])
   · -- the `L²_t H^{m+1}_x` family
     exact lps_extended_family_sobolev hz hVm hWV
       (fun α hα => by simp only [Dz', hα, ite_true])

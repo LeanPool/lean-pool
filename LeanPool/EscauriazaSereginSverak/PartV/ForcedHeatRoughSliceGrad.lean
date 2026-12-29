@@ -75,6 +75,22 @@ private lemma forcedHeat_weighted_component_pairing_bound
     _ ≤ ‖v - w‖ₑ * (ENNReal.ofReal c * ENNReal.ofReal W) := mul_le_mul' h1 h2
     _ = _ := by ring
 
+/-- If a function multiplied by `w` is within finite distance of an integrable product,
+then its own product with `w` is integrable. -/
+private lemma forcedHeat_integrable_mul_of_difference
+    {f g w : Vec3 → ℝ} (hg : AEStronglyMeasurable g volume)
+    (hw : AEStronglyMeasurable w volume) (hf : Integrable (fun x => f x * w x))
+    (hfin : ∫⁻ x, ‖(f x - g x) * w x‖ₑ < ∞) : Integrable (fun x => g x * w x) := by
+  refine ⟨hg.mul hw, ?_⟩
+  have hsplit (x : Vec3) : ‖g x * w x‖ₑ ≤ ‖(f x - g x) * w x‖ₑ + ‖f x * w x‖ₑ := by
+    rw [← eNorm_neg ((f x - g x) * w x)]
+    refine le_trans (le_of_eq ?_) (eNorm_add_le _ _)
+    congr 1
+    ring
+  refine lt_of_le_of_lt (lintegral_mono hsplit) ?_
+  rw [lintegral_add_right' _ hf.aestronglyMeasurable.eNorm]
+  exact ENNReal.add_lt_top.2 ⟨hfin, hf.hasFiniteIntegral⟩
+
 /-- Slicewise weak gradients of the rough forced heat response along a smooth
 approximation whose spatial gradients converge in `L²(Q_τ)`. -/
 theorem forcedHeat_slice_weakGradient_of_approx {τ : ℝ} (hτ : 0 < τ)
@@ -220,35 +236,18 @@ theorem forcedHeat_slice_weakGradient_of_approx {τ : ℝ} (hτ : 0 < τ)
   have hint_n (n : ℕ) : Integrable (fun x => kernelResponse (gs (m n)) (x, s) i *
       fderiv ℝ χ x (CKN.basisVec j)) :=
     ((hZn n).continuous.mul hDχc).integrable_of_hasCompactSupport hDχs.mul_left
-  have hdiff (n : ℕ) (x : Vec3) :
-      ‖(kernelResponse (gs (m n)) (x, s) i - kernelResponse g (x, s) i) *
-        fderiv ℝ χ x (CKN.basisVec j)‖ₑ ≤ ENNReal.ofReal c * (ENNReal.ofReal (forcedHeatWeight x) *
-          ‖kernelResponse (gs (m n)) (x, s) - kernelResponse g (x, s)‖ₑ) := by
-    exact forcedHeat_weighted_component_pairing_bound i hc0 (hcχ x)
   have hlint (n : ℕ) : ∫⁻ x, ‖(kernelResponse (gs (m n)) (x, s) i - kernelResponse g (x, s) i) *
       fderiv ℝ χ x (CKN.basisVec j)‖ₑ ≤ ENNReal.ofReal c * ∫⁻ x, ENNReal.ofReal
         (forcedHeatWeight x) * ‖kernelResponse (gs (m n)) (x, s) - kernelResponse g (x, s)‖ₑ := by
     rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    exact lintegral_mono fun x => hdiff n x
+    exact lintegral_mono fun x => forcedHeat_weighted_component_pairing_bound i hc0 (hcχ x)
   obtain ⟨n0, hn0⟩ := (hS.eventually (gt_mem_nhds zero_lt_one)).exists
   have hint : Integrable (fun x => kernelResponse g (x, s) i * fderiv ℝ χ x (CKN.basisVec j)) := by
     have hcomp : AEStronglyMeasurable (fun x : Vec3 => kernelResponse g (x, s) i) volume :=
       (continuous_apply i).comp_aestronglyMeasurable hzmeas
-    refine ⟨hcomp.mul hDχc.aestronglyMeasurable, ?_⟩
-    have hsplit (x : Vec3) : ‖kernelResponse g (x, s) i * fderiv ℝ χ x (CKN.basisVec j)‖ₑ ≤
-        ‖(kernelResponse (gs (m n0)) (x, s) i - kernelResponse g (x, s) i) *
-          fderiv ℝ χ x (CKN.basisVec j)‖ₑ +
-        ‖kernelResponse (gs (m n0)) (x, s) i * fderiv ℝ χ x (CKN.basisVec j)‖ₑ := by
-      rw [← eNorm_neg ((kernelResponse (gs (m n0)) (x, s) i - kernelResponse g (x, s) i) *
-        fderiv ℝ χ x (CKN.basisVec j))]
-      refine le_trans (le_of_eq ?_) (eNorm_add_le _ _)
-      congr 1
-      ring
-    refine lt_of_le_of_lt (lintegral_mono hsplit) ?_
-    rw [lintegral_add_right' _ (hint_n n0).aestronglyMeasurable.eNorm]
-    refine ENNReal.add_lt_top.2 ⟨?_, (hint_n n0).hasFiniteIntegral⟩
-    exact lt_of_le_of_lt (hlint n0) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-      (lt_trans hn0 ENNReal.one_lt_top))
+    exact forcedHeat_integrable_mul_of_difference hcomp hDχc.aestronglyMeasurable (hint_n n0)
+      (lt_of_le_of_lt (hlint n0) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+        (lt_trans hn0 ENNReal.one_lt_top)))
   have hLHS : Tendsto (fun n => ∫ x, kernelResponse (gs (m n)) (x, s) i *
       fderiv ℝ χ x (CKN.basisVec j)) atTop
       (𝓝 (∫ x, kernelResponse g (x, s) i * fderiv ℝ χ x (CKN.basisVec j))) := by

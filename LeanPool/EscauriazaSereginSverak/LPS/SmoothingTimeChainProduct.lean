@@ -279,7 +279,7 @@ theorem lpsLeraySlotCLM_apply (M : ℕ) (α : List (Fin 3)) (i : Fin 3)
 @[expose] def lpsLerayCLM (M : ℕ) : (Fin 3 → lpsSobolevSpace M) →L[ℝ] (Fin 3 → lpsSobolevSpace M) :=
   ContinuousLinearMap.pi fun i =>
     (ContinuousLinearMap.pi fun α : {α : List (Fin 3) // α ∈ sobolevWords M} =>
-      lpsLeraySlotCLM M α.1 i).codRestrict (lpsSobolevSpace M) fun F =>
+      lpsLeraySlotCLM M α.val i).codRestrict (lpsSobolevSpace M) fun F =>
     mem_lpsSobolevSpace.2 fun α j h => by
       have hα : α.length < M := by
         have := mem_sobolevWords.1 h

@@ -184,9 +184,9 @@ theorem pvPositiveBound
     (isCompact_closure_vec3Ball (by positivity)).prod isCompact_Icc
   have hKcover : K ⊆ ⋃ z : K, N z.1 := fun z hz =>
     mem_iUnion.mpr ⟨⟨z, hz⟩, (hfacts z hz.2.1).2.2.1⟩
-  obtain ⟨F, hF⟩ := hK.elim_finite_subcover (fun z : K => N z.1) (fun z => hNopen z.1)
+  obtain ⟨F, hF⟩ := hK.elim_finite_subcover (fun z : K => N z.val) (fun z => hNopen z.val)
     hKcover
-  choose Bk hBk using fun z : K => hlocal z.1 z.2.2.1
+  choose Bk hBk using fun z : K => hlocal z.val z.property.2.1
   have hsum : 0 ≤ ∑ i ∈ F, |Bk i| := Finset.sum_nonneg (fun i _ => abs_nonneg _)
   have hCR : 0 ≤ C / R := div_nonneg hC hR.le
   refine ⟨C / R + ∑ i ∈ F, |Bk i|, pv_ae_of_local ?_⟩

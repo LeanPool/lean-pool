@@ -39,7 +39,7 @@ theorem lps_hasDerivWithinAt_Icc_of_integral {a b : ℝ} (hab : a < b) {f g : �
   intro t ht
   let G : ℝ → ℝ := fun τ => g (Set.projIcc a b hab.le τ : ℝ)
   have hGc : Continuous G :=
-    hg.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+    hg.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
       (fun τ => (Set.projIcc a b hab.le τ).2)
   have hGg : ∀ τ ∈ Icc a b, G τ = g τ := by
     intro τ hτ

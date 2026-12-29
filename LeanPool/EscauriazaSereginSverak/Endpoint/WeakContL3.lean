@@ -478,7 +478,7 @@ private theorem weakContL3_denseWeakRepresentative
         funext t
         exact htestval t m
       rw [heq]
-      exact (hell m).comp continuous_subtype_val
+      exact (hell m).comp continuous_subtypeVal
     exact (CKN.Leray.continuous_inner_of_dense_test_continuous v ψ hψdense C
       hCnonneg hvabs hdensecont) w
   exact ⟨v, hvbound, hvweak, htestval, hpairBound, hcontinuous⟩

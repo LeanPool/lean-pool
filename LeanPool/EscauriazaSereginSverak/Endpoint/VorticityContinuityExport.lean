@@ -519,6 +519,56 @@ private theorem vorticityContinuityExport_energyBound
     _ ≤ Ch * S + 1 := add_le_add (mul_le_mul_of_nonneg_left hX hCh) le_rfl
     _ = A := hA.symm
 
+/-- The inner box of the representative lies in the box carrying the equations. -/
+private theorem vorticityContinuityExport_innerBox_subset (x₀ : Vec3) (a t₀ : ℝ) :
+    vec3Ball x₀ (38 / 64) ×ˢ Ioo (a + 1 / 64) t₀ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ := by
+  rintro ⟨x, t⟩ ⟨hx, ht1, ht2⟩
+  refine ⟨vec3Ball_mono (by norm_num) hx, ?_, ht2⟩
+  change a < t
+  change a + 1 / 64 < t at ht1
+  linarith only [ht1]
+
+/-- A pointwise limit of continuous functions agrees almost everywhere with their `L²` limit. -/
+private theorem vorticityContinuityExport_pointwiseLimit_ae_eq
+    {B : Set (Vec3 × ℝ)} (hBm : MeasurableSet B) (hBb : Bornology.IsBounded B)
+    {f : ℕ → Vec3 × ℝ → ℝ} {w ω : Vec3 × ℝ → ℝ} (hf : ∀ n, Continuous (f n))
+    (hw : MemLp w 2 (volume.restrict B))
+    (hconv : Tendsto (fun n => eLpNorm (f n - w) 2 (volume.restrict B)) atTop (𝓝 0))
+    (hlim : ∀ z ∈ B, Tendsto (fun n => f n z) atTop (𝓝 (ω z))) :
+    ω =ᵐ[volume.restrict B] w := by
+  obtain ⟨φ, hφ, hae⟩ := vorticity_exists_subseq_ae (μ := volume.restrict B)
+    (ι := Unit) (f := fun _ n => f n) (F := fun _ => w)
+    (fun _ n => vorticity_memLp_two_of_continuous_bounded (hf n) hBb)
+    (fun _ => hw) (fun _ => hconv)
+  filter_upwards [hae, ae_restrict_mem hBm] with z hz hzB
+  exact tendsto_nhds_unique ((hlim z hzB).comp hφ.tendsto_atTop) (hz ())
+
+/-- The square integrability, convergence and energy bound of an `L²` limit of slices pass to
+the pointwise limit of the same slices. -/
+private theorem vorticityContinuityExport_pointwiseSliceData
+    {Bs : Set Vec3} (f : ℕ → Vec3 → ℝ) {Q q : Vec3 → ℝ} {A : ℝ}
+    (hBsmeas : MeasurableSet Bs)
+    (hfmem : ∀ n, MemLp (f n) 2 (volume.restrict Bs))
+    (hQmem : MemLp Q 2 (volume.restrict Bs))
+    (hQconv : Tendsto (fun n => eLpNorm (fun x => f n x - Q x) 2
+      (volume.restrict Bs)) atTop (𝓝 0))
+    (hQbound : ∫ x in Bs, Q x ^ 2 ≤ A)
+    (hpointwise : ∀ x, x ∈ Bs → Tendsto (fun n => f n x) atTop (𝓝 (q x))) :
+    MemLp q 2 (volume.restrict Bs) ∧
+      Tendsto (fun n => eLpNorm (fun x => f n x - q x) 2 (volume.restrict Bs)) atTop (𝓝 0) ∧
+      ∫ x in Bs, q x ^ 2 ≤ A := by
+  have hae : Q =ᵐ[volume.restrict Bs] q :=
+    vorticityContinuityExport_identifyTimeSliceLimit f Q q hBsmeas hfmem hQmem hQconv hpointwise
+  refine ⟨MemLp.ae_eq hae hQmem, hQconv.congr fun n => ?_, ?_⟩
+  · apply eLpNorm_congr_ae
+    filter_upwards [hae] with x hx
+    simp only [hx]
+  · have heq : (∫ x in Bs, q x ^ 2) = ∫ x in Bs, Q x ^ 2 := by
+      apply integral_congr_ae
+      filter_upwards [hae] with x hx
+      rw [hx]
+    exact heq.trans_le hQbound
+
 /-- A continuous representative and uniform time-slice `H²` data from heat equations for the field
 and its first and second spatial weak derivatives. -/
 theorem vorticity_continuousRep_export (Kw K1 K2 : ℝ) :
@@ -603,16 +653,15 @@ theorem vorticity_continuousRep_export (Kw K1 K2 : ℝ) :
   obtain ⟨ε, hεpos, hεlim, hεle⟩ := vorticity_engine_radii (show (0 : ℝ) < 1 / 768 by norm_num)
   set bm : (Vec3 × ℝ → ℝ) → ℕ → Vec3 × ℝ → ℝ :=
     fun f n => vorticityBackMollify W f (ε n) (hεpos n) with hbmdef
-  have hat' : a + 1 / 64 < t₀ := hat
   let heatControl : VorticityContinuityExportHeatControl x₀ t₀ a Ch W bm := {
     squareBound := by
       intro q F hq hF hweak
       simpa [bm, W, vorticityContinuityExportHeatWeak] using
-        (hsup x₀ a t₀ q F hat' hta hq hF hweak ε hεpos hεlim).1
+        (hsup x₀ a t₀ q F hat hta hq hF hweak ε hεpos hεlim).1
     pairCauchy := by
       intro q F hq hF hweak δ hδ
       simpa [bm, W, vorticityContinuityExportHeatWeak] using
-        (hsup x₀ a t₀ q F hat' hta hq hF hweak ε hεpos hεlim).2 δ hδ
+        (hsup x₀ a t₀ q F hat hta hq hF hweak ε hεpos hεlim).2 δ hδ
   }
   have hbmS : ∀ f : Vec3 × ℝ → ℝ, MemLp f 2 (volume.restrict W) → ∀ n,
       ContDiff ℝ (⊤ : ℕ∞) (bm f n) := fun f hf n =>
@@ -675,90 +724,37 @@ theorem vorticity_continuousRep_export (Kw K1 K2 : ℝ) :
     vorticityContinuityExport_uniformCauchyLimit x₀ a t₀ Cs A hCs (fun n => bm w n)
       (fun n => hc _ hw n) hbd hcauchy
   refine ⟨ε, hεpos, ω, hωcontinuous, hωbounded, ?_, ?_, ?_⟩
-  · set B := (vec3Ball x₀ (38 / 64) ×ˢ Ioo (a + 1 / 64) t₀ : Set (Vec3 × ℝ)) with hBdef
-    have hBW : B ⊆ W := by
-      rintro ⟨x, t⟩ ⟨hx, ht1, ht2⟩
-      refine ⟨vec3Ball_mono (by norm_num) hx, ?_, ht2⟩
-      change a < t
-      change a + 1 / 64 < t at ht1
-      linarith only [ht1]
-    have hBm : MeasurableSet B := (vorticityBox_isOpen x₀ _ _ t₀).measurableSet
-    have hBb : Bornology.IsBounded B := hWb.subset hBW
-    obtain ⟨φ, hφ, hae⟩ := vorticity_exists_subseq_ae (μ := volume.restrict B)
-      (ι := Unit) (f := fun _ n => bm w n) (F := fun _ => w)
-      (fun _ n => vorticity_memLp_two_of_continuous_bounded (hc _ hw n) hBb)
-      (fun _ => hw.mono_measure (Measure.restrict_mono hBW le_rfl))
-      (fun _ => vorticityBackMollify_tendsto_restrict hWm hBm hBW hw hεlim hεpos)
-    filter_upwards [hae, ae_restrict_mem hBm] with z hz hzB
-    have hzK : z ∈ K := ⟨show vec3EuclideanNorm (z.1 - x₀) ≤ 38 / 64 from le_of_lt hzB.1,
-      le_of_lt hzB.2.1, le_of_lt hzB.2.2⟩
-    exact tendsto_nhds_unique ((hlim z hzK).comp hφ.tendsto_atTop) (hz ())
+  · have hBW : vec3Ball x₀ (38 / 64) ×ˢ Ioo (a + 1 / 64) t₀ ⊆ W :=
+      vorticityContinuityExport_innerBox_subset x₀ a t₀
+    have hBm := (vorticityBox_isOpen x₀ (38 / 64) (a + 1 / 64) t₀).measurableSet
+    exact vorticityContinuityExport_pointwiseLimit_ae_eq hBm (hWb.subset hBW)
+      (fun n => hc _ hw n) (hw.mono_measure (Measure.restrict_mono hBW le_rfl))
+      (vorticityBackMollify_tendsto_restrict hWm hBm hBW hw hεlim hεpos)
+      (fun z hz => hlim z ⟨le_of_lt hz.1, le_of_lt hz.2.1, le_of_lt hz.2.2⟩)
   · simpa only [bm, hWdef] using hTU
   · intro t ht
     set Bs : Set Vec3 := vec3Ball x₀ (38 / 64) with hBsdef
     have hBsmeas : MeasurableSet Bs := (isOpen_vec3Ball x₀ _).measurableSet
-    have hBs42 : Bs ⊆ vec3Ball x₀ (42 / 64) := by
-      intro x hx
-      have hx' : x ∈ vec3Ball x₀ (38 / 64) := by simpa only [Bs] using hx
-      exact vec3Ball_mono (by norm_num) hx'
+    have hBs42 : Bs ⊆ vec3Ball x₀ (42 / 64) := vec3Ball_mono (by norm_num)
     have hsmem : ∀ (q : Vec3 × ℝ → ℝ) (hq : MemLp q 2 (volume.restrict W)) (n : ℕ),
-        MemLp (fun x : Vec3 => bm q n (x, t)) 2 (volume.restrict Bs) := by
-      intro q hq n
-      apply (memLp_two_iff_integrable_sq
-        (hsl _ (hc q hq n) t).aestronglyMeasurable).2
-      exact vorticityHeatSmooth_integrableOn_ball ((hsl _ (hc q hq n) t).pow 2) x₀ _
-    set S : ℝ := |Kw| + |K1| + |K2| with hSdef
-    have hsliceLimit : ∀ (q : Vec3 × ℝ → ℝ) (F : Fin 3 → Vec3 × ℝ → ℝ),
-        MemLp q 2 (volume.restrict W) →
-        (∀ j, MemLp (F j) 2 (volume.restrict W)) →
-        vorticityContinuityExportHeatWeak W q F →
-        (∫ y in W, (q y ^ 2 + ∑ j : Fin 3, F j y ^ 2)) ≤ S →
-        ∃ Q : Vec3 → ℝ, MemLp Q 2 (volume.restrict Bs) ∧
-          Tendsto (fun n => eLpNorm (fun x : Vec3 => bm q n (x, t) - Q x) 2
-            (volume.restrict Bs)) atTop (𝓝 0) ∧ (∫ x in Bs, Q x ^ 2) ≤ A := by
-      intro q F hq hF hheat hbudget; have henergy := vorticityContinuityExport_energyBound Ch S
-        (∫ y in W, (q y ^ 2 + ∑ j : Fin 3, F j y ^ 2)) A hCh hbudget
-        (by simpa [S] using hAdef)
-      exact vorticityContinuityExport_sliceMollificationLimit x₀ a t₀ t Ch A ht bm
-        heatControl q F hq hF hheat henergy (fun n => hsmem q hq n)
-        (fun n => (hsl _ (hc q hq n) t)) hBsmeas hBs42
-    have hstageLimit : ∀ q F, MemLp q 2 (volume.restrict W) →
-        (∀ j, MemLp (F j) 2 (volume.restrict W)) →
-        vorticityContinuityExportHeatWeak W q F →
-        (∫ y in W, (q y ^ 2 + ∑ j : Fin 3, F j y ^ 2)) ≤ |Kw| + |K1| + |K2| →
-        ∃ Q : Vec3 → ℝ, MemLp Q 2 (volume.restrict Bs) ∧
-          Tendsto (fun n => eLpNorm (fun x : Vec3 => bm q n (x, t) - Q x) 2
-            (volume.restrict Bs)) atTop (𝓝 0) ∧ (∫ x in Bs, Q x ^ 2) ≤ A := by
-      intro q F hq hF hheat hbudget
-      apply hsliceLimit q F hq hF hheat
-      simpa [S] using hbudget
+        MemLp (fun x : Vec3 => bm q n (x, t)) 2 (volume.restrict Bs) := fun q hq n =>
+      (memLp_two_iff_integrable_sq (hsl _ (hc q hq n) t).aestronglyMeasurable).2
+        (vorticityHeatSmooth_integrableOn_ball ((hsl _ (hc q hq n) t).pow 2) x₀ _)
     obtain ⟨hWlim, hGlim, hHlim⟩ :=
-      vorticityContinuityExport_stageTimeSliceLimits x₀ t A Kw K1 K2 bm hstageLimit
+      vorticityContinuityExport_stageTimeSliceLimits x₀ t A Kw K1 K2 bm
+        (fun q F hq hF hheat hbudget =>
+          vorticityContinuityExport_sliceMollificationLimit x₀ a t₀ t Ch A ht bm
+            heatControl q F hq hF hheat
+            (vorticityContinuityExport_energyBound Ch (|Kw| + |K1| + |K2|) _ A hCh hbudget hAdef)
+            (fun n => hsmem q hq n) (fun n => hsl _ (hc q hq n) t) hBsmeas hBs42)
         w g h Fw Fg Fh hw hg hh hFw hFg hFh hheatw hheatg hheath hKw hK1 hK2
     obtain ⟨Wslice, hWsliceMem, hWsliceConv, hWsliceBound⟩ := hWlim
     choose G hGmem hGconv hGbound using hGlim
     choose H hHmem hHconv hHbound using hHlim
-    have hWae : Wslice =ᵐ[volume.restrict Bs] (fun x => ω (x, t)) :=
-      vorticityContinuityExport_identifyTimeSliceLimit (fun n x => bm w n (x, t)) Wslice
-        (fun x => ω (x, t)) hBsmeas (fun n => hsmem w hw n) hWsliceMem hWsliceConv
-        (fun x hx => by
-          apply hlim (x, t)
-          change vec3EuclideanNorm (x - x₀) ≤ 38 / 64 ∧
-            t ∈ Icc (a + 1 / 64) t₀
-          exact ⟨le_of_lt hx, ht⟩)
-    have hωmem : MemLp (fun x : Vec3 => ω (x, t)) 2 (volume.restrict Bs) :=
-      MemLp.ae_eq hWae hWsliceMem
-    have hωconv : Tendsto (fun n => eLpNorm (fun x : Vec3 => bm w n (x, t) - ω (x, t)) 2
-        (volume.restrict Bs)) atTop (𝓝 0) := hWsliceConv.congr fun n => by
-      apply eLpNorm_congr_ae
-      filter_upwards [hWae] with x hx
-      simp only [hx]
-    have hωboundSlice : (∫ x in Bs, ω (x, t) ^ 2) ≤ A := by
-      have heq : (∫ x in Bs, ω (x, t) ^ 2) = ∫ x in Bs, Wslice x ^ 2 := by
-        apply integral_congr_ae
-        filter_upwards [hWae, ae_restrict_mem hBsmeas] with x hx hxB
-        rw [hx]
-      exact heq.trans_le hWsliceBound
+    obtain ⟨hωmem, hωconv, hωboundSlice⟩ :=
+      vorticityContinuityExport_pointwiseSliceData (q := fun x => ω (x, t))
+        (fun n x => bm w n (x, t)) hBsmeas (fun n => hsmem w hw n) hWsliceMem hWsliceConv
+        hWsliceBound (fun x hx => hlim (x, t) ⟨le_of_lt hx, ht⟩)
     have hlimitData := vorticityContinuityExport_limitSliceDerivatives (Bs := Bs)
       (fun x => ω (x, t))
       (fun n x => bm w n (x, t)) (fun j n x => bm (g j) n (x, t))
@@ -767,18 +763,15 @@ theorem vorticity_continuousRep_export (Kw K1 K2 : ℝ) :
       (fun j n => (hbmS _ (hg j) n).comp (contDiff_id.prodMk contDiff_const))
       (fun n => hsmem w hw n) (fun j n => hsmem (g j) (hg j) n)
       (fun j k n => hsmem (h j k) (hh j k) n) hωmem hGmem hHmem hωconv hGconv hHconv
-      (fun n x hx j => by
-        calc
-          spatialDeriv (fun y : Vec3 => bm w n (y, t)) j x = spatialPartial (bm w n) j (x, t) := rfl
-          _ = bm (g j) n (x, t) := r1 n (x, t) (hreg t ht x (hBs42 hx)) j)
-      (fun n x hx j k => by
-        calc
-          spatialDeriv (fun y : Vec3 => bm (g j) n (y, t)) k x =
-              spatialPartial (bm (g j) n) k (x, t) := rfl
-          _ = bm (h j k) n (x, t) := r2 n (x, t) (hreg t ht x (hBs42 hx)) j k)
+      (fun n x hx j =>
+        r1 n (x, t) (hreg t ht x (hBs42 hx)) j)
+      (fun n x hx j k =>
+        r2 n (x, t) (hreg t ht x (hBs42 hx)) j k)
       hωboundSlice hGbound hHbound
     refine ⟨G, H, hlimitData.1, hlimitData.2.1, ?_⟩
-    dsimp [A, S]; nlinarith only [hlimitData.2.2, hCh,
-      (show 0 ≤ |Kw| + |K1| + |K2| from by positivity)]
+    have hbound := hlimitData.2.2
+    rw [hAdef] at hbound
+    have hsum : 0 ≤ |Kw| + |K1| + |K2| := by positivity
+    nlinarith only [hbound, hCh, hsum]
 
 end ESS

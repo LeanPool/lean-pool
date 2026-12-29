@@ -178,7 +178,7 @@ private theorem isOpen_subtype_union_preimage
     ext z
     simp
   rw [hEq]
-  exact isOpen_iUnion fun i => (hU i).preimage continuous_subtype_val
+  exact isOpen_iUnion fun i => (hU i).preimage continuous_subtypeVal
 
 
 private theorem isOpen_subtype_union_inter
@@ -248,7 +248,7 @@ private theorem goodPoint_compact_representative {ε₀ γ₀ C₄ : ℝ} (hγ�
     (fun _ => Metric.isOpen_ball) hcover
   have hcoverIndices := goodPoint_finite_cover_indices t (fun z => Metric.ball z.1 (δ z / 2)) ht
   have hhalfcover := hcoverIndices.1
-  have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hKempty
+  have hKne : K.Nonempty := Set.ne_empty_iff_nonempty.mp hKempty
   have htn : t.Nonempty := hcoverIndices.2 hKne
   let Ui : t → Set ParabolicPoint := fun i =>
     Metric.ball i.1.1 (δ i.1) ∩ goodPointDomain

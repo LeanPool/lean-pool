@@ -29,6 +29,32 @@ noncomputable section
 
 namespace ESS
 
+/-- The topological support of a difference lies in any set containing both supports. -/
+private lemma forcedHeat_tsupport_sub_subset {f g : Vec3 × ℝ → ℝ} {S : Set (Vec3 × ℝ)}
+    (hf : tsupport f ⊆ S) (hg : tsupport g ⊆ S) : tsupport (fun p => f p - g p) ⊆ S := by
+  have hsupp : Function.support (fun p => f p - g p) ⊆
+      Function.support f ∪ Function.support g := by
+    intro p hp
+    by_contra hno
+    simp only [mem_union, Function.mem_support, not_or, not_not] at hno
+    apply hp
+    change f p - g p = 0
+    rw [hno.1, hno.2, sub_zero]
+  refine (closure_mono hsupp).trans ?_
+  rw [closure_union]
+  exact union_subset hf hg
+
+/-- The `L²` triangle inequality through a common approximated function. -/
+private lemma forcedHeat_eLpNorm_two_sub_le (f g h : Vec3 × ℝ → ℝ) :
+    eLpNorm (fun p => f p - g p) 2 volume ≤
+      eLpNorm (fun p => f p - h p) 2 volume + eLpNorm (fun p => g p - h p) 2 volume := by
+  have hsplit : (fun p => f p - g p) = (fun p => f p - h p) - fun p => g p - h p := by
+    funext p
+    change f p - g p = (f p - h p) - (g p - h p)
+    ring
+  rw [hsplit]
+  exact eLpNorm_sub_le (by norm_num)
+
 /-- The `L²(Q_τ)` limit of the spatial gradients of smooth responses along a fast
 smooth approximation of a rough tensor, with the energy bound. -/
 theorem forcedHeat_rough_gradient :
@@ -101,19 +127,8 @@ theorem forcedHeat_rough_gradient :
       HasCompactSupport (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) :=
     (hGsc k i j).sub (hGsc l i j)
   have hsubpos (k l : ℕ) (i j : Fin 3) :
-      tsupport (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) ⊆ {p | 0 < p.2} := by
-    have hsupp : Function.support (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) ⊆
-        Function.support (fun p : Vec3 × ℝ => Gs k i j p) ∪
-          Function.support (fun p : Vec3 × ℝ => Gs l i j p) := by
-      intro p hp
-      by_contra hno
-      simp only [mem_union, Function.mem_support, not_or, not_not] at hno
-      apply hp
-      change Gs k i j p - Gs l i j p = 0
-      rw [hno.1, hno.2, sub_zero]
-    refine (closure_mono hsupp).trans ?_
-    rw [closure_union]
-    exact union_subset (hGspos k i j) (hGspos l i j)
+      tsupport (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) ⊆ {p | 0 < p.2} :=
+    forcedHeat_tsupport_sub_subset (hGspos k i j) (hGspos l i j)
   -- the gradient sequence
   let DZs : ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ := fun k i j z =>
     CKN.spatialPartial (fun w => forcedHeat (Gs k) w i) j z
@@ -172,15 +187,8 @@ theorem forcedHeat_rough_gradient :
       (hsubsmooth k l i j).continuous.aestronglyMeasurable).trans ?_) _
     have hpt (i j : Fin 3) : eLpNorm (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) 2 volume ≤
         eLpNorm (fun p : Vec3 × ℝ => Gs k i j p - G i j p) 2 volume +
-          eLpNorm (fun p : Vec3 × ℝ => Gs l i j p - G i j p) 2 volume := by
-      have hsplit : (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) =
-          (fun p : Vec3 × ℝ => Gs k i j p - G i j p) -
-            fun p : Vec3 × ℝ => Gs l i j p - G i j p := by
-        funext p
-        change Gs k i j p - Gs l i j p = (Gs k i j p - G i j p) - (Gs l i j p - G i j p)
-        ring
-      rw [hsplit]
-      exact eLpNorm_sub_le (by norm_num)
+          eLpNorm (fun p : Vec3 × ℝ => Gs l i j p - G i j p) 2 volume :=
+      forcedHeat_eLpNorm_two_sub_le (Gs k i j) (Gs l i j) (G i j)
     calc
       _ ≤ ∑ i : Fin 3, ∑ j : Fin 3,
           (eLpNorm (fun p : Vec3 × ℝ => Gs k i j p - G i j p) 2 volume +
@@ -189,7 +197,7 @@ theorem forcedHeat_rough_gradient :
       _ = es k + es l := by
         simp only [es, Finset.sum_add_distrib]
       _ ≤ r ^ k + r ^ l := add_le_add (hes k) (hes l)
-  have hrN {N k : ℕ} (hk : N ≤ k) : r ^ k ≤ r ^ N := pow_le_pow_right_of_le_one' hr1.le hk
+  have hrN {N k : ℕ} (hk : N ≤ k) : r ^ k ≤ r ^ N := pow_le_pow_right_of_le_one hr1.le hk
   have hrfin (N : ℕ) : r ^ N ≠ ∞ := ENNReal.pow_ne_top (by simp [r])
   let B : ℕ → ℝ≥0∞ := fun N => (2 * C' + 1) * r ^ N
   have hB : ∑' N, B N ≠ ∞ := by

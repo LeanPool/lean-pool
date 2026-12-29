@@ -56,8 +56,8 @@ theorem lps_curve_eq_of_continuous {a b : ℝ} (hab : a < b) {F : Vec3 × ℝ �
     refine continuous_iff_continuousAt.2 fun t => ?_
     refine tendsto_iff_dist_tendsto_zero.2 ?_
     have hval : Tendsto (fun s : Icc a b => (s : ℝ)) (𝓝 t) (nhdsWithin t.1 (Icc a b)) :=
-      tendsto_nhdsWithin_iff.2 ⟨continuous_subtype_val.tendsto t,
-        Eventually.of_forall fun s => s.2⟩
+      tendsto_nhdsWithin_iff.2 ⟨continuous_subtypeVal.tendsto t,
+        Eventually.of_forall fun s => s.property⟩
     have h1 := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp ((hFc t.1 t.2).comp hval)
     rw [ENNReal.toReal_zero] at h1
     refine h1.congr fun s => ?_

@@ -487,9 +487,9 @@ theorem lps_slice_pairing_ae_tendsto_slope {t₀ T : ℝ} (hT : t₀ < T)
   have : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by simp⟩
   -- a countable family of tests, dense in `L²` among all tests
   let 𝒯 : Type := {ψ : Vec3 → ℝ // ContDiff ℝ (⊤ : ℕ∞) ψ ∧ HasCompactSupport ψ}
-  have hmem : ∀ ψ : 𝒯, MemLp ψ.1 2 volume := fun ψ =>
-    ψ.2.1.continuous.memLp_of_hasCompactSupport ψ.2.2
-  let ιL : 𝒯 → Lp ℝ 2 (volume : Measure Vec3) := fun ψ => (hmem ψ).toLp ψ.1
+  have hmem : ∀ ψ : 𝒯, MemLp ψ.val 2 volume := fun ψ =>
+    ψ.property.1.continuous.memLp_of_hasCompactSupport ψ.property.2
+  let ιL : 𝒯 → Lp ℝ 2 (volume : Measure Vec3) := fun ψ => (hmem ψ).toLp ψ.val
   have hR : TopologicalSpace.IsSeparable (Set.range ιL) :=
     TopologicalSpace.IsSeparable.of_separableSpace _
   obtain ⟨C, hCR, hCcount, hCdense⟩ := hR.exists_countable_dense_subset

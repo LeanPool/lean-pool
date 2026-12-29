@@ -36,12 +36,12 @@ theorem uc_unit_ball_finite_half_cover :
   let K : Set Vec3 := closure (vec3Ball 0 1)
   have hK : IsCompact K := isCompact_closure_vec3Ball (by norm_num)
   have hcover (y : Vec3) (hy : y ∈ K) :
-      y ∈ ⋃ c : K, vec3Ball c.1 (1 / 2) := by
+      y ∈ ⋃ c : K, vec3Ball c.val (1 / 2) := by
     exact mem_iUnion.mpr ⟨⟨y, hy⟩, by
       simpa only [mem_vec3Ball, sub_self, vec3EuclideanNorm_zero] using
         (by norm_num : (0 : ℝ) < 1 / 2)⟩
   obtain ⟨G, hG⟩ := hK.elim_finite_subcover
-    (fun c : K => vec3Ball c.1 (1 / 2))
+    (fun c : K => vec3Ball c.val (1 / 2))
     (fun c => isOpen_vec3Ball _ _) hcover
   let F : Finset Vec3 := G.image Subtype.val
   refine ⟨F, ?_, ?_⟩

@@ -294,7 +294,7 @@ theorem blowup_limit_rescaled_trace_pairing_source_formula
           ∑ i : Fin 3, v t y i * ψ y i) -
         (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
           ∑ i : Fin 3, v s y i * ψ y i) =
-        ∫ τ in s.1..t.1, ∫ y in vec3Ball (0 : Vec3) 1,
+        ∫ τ in s.val..t.val, ∫ y in vec3Ball (0 : Vec3) 1,
           (∑ i : Fin 3, ∑ j : Fin 3,
             u (y,τ) i * u (y,τ) j * spatialDeriv (fun z => ψ z i) j y)
           - (∑ i : Fin 3, ∑ j : Fin 3,
@@ -313,11 +313,11 @@ theorem blowup_limit_rescaled_trace_pairing_source_formula
       t₀ + r ^ 2 * t ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0) :
     ∀ s t : Icc a b,
       (∫ x : Vec3, ∑ i : Fin 3,
-        blowupLimitTraceRescaling W x₀ t₀ r (x,t.1) i * w x i) -
+        blowupLimitTraceRescaling W x₀ t₀ r (x,t.val) i * w x i) -
       (∫ x : Vec3, ∑ i : Fin 3,
-        blowupLimitTraceRescaling W x₀ t₀ r (x,s.1) i * w x i) =
+        blowupLimitTraceRescaling W x₀ t₀ r (x,s.val) i * w x i) =
       r⁻¹ ^ 2 *
-        (∫ τ in (t₀ + r ^ 2 * s.1)..(t₀ + r ^ 2 * t.1),
+        (∫ τ in (t₀ + r ^ 2 * s.val)..(t₀ + r ^ 2 * t.val),
           ∫ y in vec3Ball (0 : Vec3) 1,
             (∑ i : Fin 3, ∑ j : Fin 3,
               u (y,τ) i * u (y,τ) j *
@@ -341,12 +341,12 @@ theorem blowup_limit_rescaled_trace_pairing_source_formula
     exact blowupLimitPullbackTest_hasCompactSupport hwsupport hC x₀ r hr
   have hformula' := hformula ψ hψsmooth hψcompact hψsupport
   intro s t
-  let τs : Icc (-(3 / 4 : ℝ) ^ 2) 0 := ⟨t₀ + r ^ 2 * s.1, htime s.1 s.2⟩
-  let τt : Icc (-(3 / 4 : ℝ) ^ 2) 0 := ⟨t₀ + r ^ 2 * t.1, htime t.1 t.2⟩
+  let τs : Icc (-(3 / 4 : ℝ) ^ 2) 0 := ⟨t₀ + r ^ 2 * s.val, htime s.val s.property⟩
+  let τt : Icc (-(3 / 4 : ℝ) ^ 2) 0 := ⟨t₀ + r ^ 2 * t.val, htime t.val t.property⟩
   have hleft := blowupLimit_trace_pairing_affine v W hW
-    hwsupport hC x₀ t₀ r hr himage s.1 (htime s.1 s.2)
+    hwsupport hC x₀ t₀ r hr himage s.val (htime s.val s.property)
   have hright := blowupLimit_trace_pairing_affine v W hW
-    hwsupport hC x₀ t₀ r hr himage t.1 (htime t.1 t.2)
+    hwsupport hC x₀ t₀ r hr himage t.val (htime t.val t.property)
   rw [hright, hleft]
   have htimeFormula := hformula' τs τt
   change r⁻¹ ^ 2 *
@@ -391,7 +391,7 @@ theorem blowup_limit_rescaled_trace_pairing_source_time_formula
           ∑ i : Fin 3, v t y i * ψ y i) -
         (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
           ∑ i : Fin 3, v s y i * ψ y i) =
-        ∫ τ in s.1..t.1, ∫ y in vec3Ball (0 : Vec3) 1,
+        ∫ τ in s.val..t.val, ∫ y in vec3Ball (0 : Vec3) 1,
           (∑ i : Fin 3, ∑ j : Fin 3,
             u (y,τ) i * u (y,τ) j * spatialDeriv (fun z => ψ z i) j y)
           - (∑ i : Fin 3, ∑ j : Fin 3,
@@ -410,10 +410,10 @@ theorem blowup_limit_rescaled_trace_pairing_source_time_formula
       t₀ + r ^ 2 * t ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0) :
     ∀ s t : Icc a b,
       (∫ x : Vec3, ∑ i : Fin 3,
-        blowupLimitTraceRescaling W x₀ t₀ r (x,t.1) i * w x i) -
+        blowupLimitTraceRescaling W x₀ t₀ r (x,t.val) i * w x i) -
       (∫ x : Vec3, ∑ i : Fin 3,
-        blowupLimitTraceRescaling W x₀ t₀ r (x,s.1) i * w x i) =
-      ∫ τ in s.1..t.1, ∫ y in vec3Ball (0 : Vec3) 1,
+        blowupLimitTraceRescaling W x₀ t₀ r (x,s.val) i * w x i) =
+      ∫ τ in s.val..t.val, ∫ y in vec3Ball (0 : Vec3) 1,
         (∑ i : Fin 3, ∑ j : Fin 3,
           u (y,t₀ + r ^ 2 * τ) i * u (y,t₀ + r ^ 2 * τ) j *
             spatialDeriv (fun z => blowupLimitPullbackTest x₀ r w z i) j y)
@@ -439,7 +439,7 @@ theorem blowup_limit_rescaled_trace_pairing_source_time_formula
       ∂volume
   rw [hsource s t]
   simpa only [F] using
-    blowupLimit_interval_integral_comp_add_mul F t₀ r s.1 t.1 hr
+    blowupLimit_interval_integral_comp_add_mul F t₀ r s.val t.val hr
 
 
 end ESS

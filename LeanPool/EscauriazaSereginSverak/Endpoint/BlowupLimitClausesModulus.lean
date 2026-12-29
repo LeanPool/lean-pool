@@ -286,7 +286,7 @@ theorem blowupLimitClauses_pairing_modulus {u : ParabolicPoint → Vec3}
       ∀ s t : Icc (-(3 / 4 : ℝ) ^ 2) 0, (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
           ∑ i : Fin 3, v t y i * ψ y i) -
         (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ), ∑ i : Fin 3, v s y i * ψ y i) =
-        ∫ τ in s.1..t.1, ∫ y in vec3Ball (0 : Vec3) 1, (∑ i : Fin 3, ∑ j : Fin 3,
+        ∫ τ in s.val..t.val, ∫ y in vec3Ball (0 : Vec3) 1, (∑ i : Fin 3, ∑ j : Fin 3,
             u (y,τ) i * u (y,τ) j * spatialDeriv (fun z => ψ z i) j y)
           - (∑ i : Fin 3, ∑ j : Fin 3, Du (y,τ) i j * spatialDeriv (fun z => ψ z i) j y)
           + p (y,τ) * ∑ i : Fin 3, spatialDeriv (fun z => ψ z i) i y

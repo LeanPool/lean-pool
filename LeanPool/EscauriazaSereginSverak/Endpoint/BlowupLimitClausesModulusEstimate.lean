@@ -337,6 +337,31 @@ private theorem blowupLimitClauses_pressureIntegral_bound
       mul_le_mul_of_nonneg_left (by rw [hint]; exact hreal) hDw
     _ = Dw * B * (volume C).toReal ^ (1 / 3 : ℝ) * (t - s) ^ (1 / 3 : ℝ) := by ring
 
+/-- A field with finite Euclidean energy is square integrable. -/
+private theorem blowupLimitClauses_memLp_two_of_energy {α : Type*} [MeasurableSpace α]
+    {μ : Measure α} {g : α → Vec3} (hg : AEStronglyMeasurable g μ)
+    (hfin : ∫⁻ x, ENNReal.ofReal (vec3EuclideanNorm (g x)) ^ (2 : ℝ) ∂μ < ⊤) :
+    MemLp g 2 μ := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
+    (by norm_num) (by norm_num) hg]
+  apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
+  refine ne_of_lt (lt_of_le_of_lt (lintegral_mono fun x => ?_) hfin)
+  rw [ENNReal.toReal_ofNat]
+  exact ENNReal.rpow_le_rpow (blowupLimitClauses_enorm_le_euclid _) (by norm_num)
+
+/-- The three separate bounds are absorbed by the product form of the modulus. -/
+private theorem blowupLimitClauses_modulus_algebra {S q V B δ θ Lw Gw Dw : ℝ}
+    (hS : 0 ≤ S) (hq : 0 ≤ q) (hV : 0 ≤ V) (hB : 0 ≤ B) (hδ : 0 ≤ δ) (hθ : 0 ≤ θ)
+    (hLw : 0 ≤ Lw) (hGw : 0 ≤ Gw) (hDw : 0 ≤ Dw) :
+    9 * Gw * S * δ + 3 * q * Lw * δ + Dw * B * V * θ ≤
+      (9 * S + 3 * q + B * V) * (δ * (Lw + Gw) + θ * Dw) := by
+  have h1 : 0 ≤ 9 * S * (δ * Lw) := by positivity
+  have h2 : 0 ≤ 3 * q * (δ * Gw) := by positivity
+  have h3 : 0 ≤ B * V * (δ * (Lw + Gw)) := by positivity
+  have h4 : 0 ≤ 9 * S * (θ * Dw) := by positivity
+  have h5 : 0 ≤ 3 * q * (θ * Dw) := by positivity
+  nlinarith only [h1, h2, h3, h4, h5]
+
 /-- The explicit pairing modulus for one field (`prop:blowup-limit`,
 clause (b)). -/
 theorem blowupLimitClauses_modulus_of_formula
@@ -424,20 +449,9 @@ theorem blowupLimitClauses_modulus_of_formula
     have hdc : Continuous d := continuous_finsetSum _ fun i _ => (hφs i i).continuous
     -- the square integrability of the slices on the slab
     have hfE := blowupLimitClauses_slice_energy_le (C := C) (s := s) (t := t) hf hslice
-    have hfL2 : MemLp f 2 μ := by
-      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
-        (by norm_num) (by norm_num) hf.aestronglyMeasurable]
-      apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
-      apply ne_of_lt
-      calc
-        (∫⁻ z, ‖f z‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) ≤
-            ∫⁻ z in Q, ENNReal.ofReal (vec3EuclideanNorm (f z)) ^ (2 : ℝ) := by
-          apply lintegral_mono
-          intro z
-          rw [ENNReal.toReal_ofNat]
-          exact ENNReal.rpow_le_rpow (blowupLimitClauses_enorm_le_euclid _) (by norm_num)
-        _ ≤ ENNReal.ofReal S * ENNReal.ofReal (t - s) := hfE
-        _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
+    have hfL2 : MemLp f 2 μ :=
+      blowupLimitClauses_memLp_two_of_energy hf.aestronglyMeasurable
+        (hfE.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top))
     have hfi : ∀ i, MemLp (fun z => f z i) 2 μ := fun i => hfL2.eval i
     have hDfμ : MemLp Df 2 μ := hDfL2.mono_measure hμle
     have hPμ : MemLp P (3 / 2 : ℝ≥0∞) μ := hP.mono_measure hμle
@@ -507,20 +521,9 @@ theorem blowupLimitClauses_modulus_of_formula
       filter_upwards [hDslice, hgradI] with τ hτD hτg
       have hfs : Measurable (fun x : Vec3 => f (x, τ)) := hf.comp measurable_prodMk_right
       have hDfs : Measurable (fun x : Vec3 => Df (x, τ)) := hDf.comp measurable_prodMk_right
-      have hg2 : MemLp (fun x => f (x, τ)) 2 (volume.restrict C) := by
-        rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
-          (by norm_num) (by norm_num) hfs.aestronglyMeasurable]
-        apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
-        apply ne_of_lt
-        calc
-          (∫⁻ x in C, ‖f (x, τ)‖ₑ ^ (2 : ℝ≥0∞).toReal) ≤
-              ∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (f (x, τ))) ^ (2 : ℝ) := by
-            apply lintegral_mono
-            intro x
-            rw [ENNReal.toReal_ofNat]
-            exact ENNReal.rpow_le_rpow (blowupLimitClauses_enorm_le_euclid _) (by norm_num)
-          _ ≤ ENNReal.ofReal S := hslice τ
-          _ < ⊤ := ENNReal.ofReal_lt_top
+      have hg2 : MemLp (fun x => f (x, τ)) 2 (volume.restrict C) :=
+        blowupLimitClauses_memLp_two_of_energy hfs.aestronglyMeasurable
+          ((hslice τ).trans_lt ENNReal.ofReal_lt_top)
       have hDg2 : MemLp (fun x => Df (x, τ)) 2 (volume.restrict C) := by
         rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
           (by norm_num) (by norm_num) hDfs.aestronglyMeasurable]
@@ -559,14 +562,8 @@ theorem blowupLimitClauses_modulus_of_formula
           Dw * B * (volume C).toReal ^ (1 / 3 : ℝ) * (t - s) ^ (1 / 3 : ℝ) := by
         linarith only [hK1, hK2, hK3]
       _ ≤ (9 * S + 3 * Real.sqrt S + B * (volume C).toReal ^ (1 / 3 : ℝ)) *
-          ((t - s) * (Lw + Gw) + (t - s) ^ (1 / 3 : ℝ) * Dw) := by
-        have h1 : 0 ≤ 9 * S * ((t - s) * Lw) := by positivity
-        have h2 : 0 ≤ 3 * Real.sqrt S * ((t - s) * Gw) := by positivity
-        have h3 : 0 ≤ B * (volume C).toReal ^ (1 / 3 : ℝ) * ((t - s) * (Lw + Gw)) := by
-          positivity
-        have h4 : 0 ≤ 9 * S * ((t - s) ^ (1 / 3 : ℝ) * Dw) := by positivity
-        have h5 : 0 ≤ 3 * Real.sqrt S * ((t - s) ^ (1 / 3 : ℝ) * Dw) := by positivity
-        nlinarith only [h1, h2, h3, h4, h5]
+          ((t - s) * (Lw + Gw) + (t - s) ^ (1 / 3 : ℝ) * Dw) :=
+        blowupLimitClauses_modulus_algebra hS0 hSq hV hB0 hts0 hT hLw hGw hDw
   intro s t hs ht
   rcases le_total s t with hst | hts
   · have h := hmain s t hs ht hst

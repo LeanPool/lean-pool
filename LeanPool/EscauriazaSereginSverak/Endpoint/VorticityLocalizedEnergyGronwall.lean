@@ -40,7 +40,7 @@ theorem vl_gronwall {a τ K L : ℝ} (hat : a ≤ τ) (hL : 0 < L) {e d : ℝ �
   -- a continuous extension of `e`
   let eExt : ℝ → ℝ := fun s => e (projIcc a τ hat s)
   have heExtc : Continuous eExt :=
-    he.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+    he.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
       (fun s => (projIcc a τ hat s).2)
   have heExteq : ∀ s ∈ Icc a τ, eExt s = e s := fun s hs => by
     simp only [eExt, projIcc_of_mem hat hs]
