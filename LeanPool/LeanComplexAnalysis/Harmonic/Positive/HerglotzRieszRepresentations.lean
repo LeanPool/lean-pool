@@ -688,7 +688,7 @@ lemma Λ_seq_converging_subsequence (p : ℂ → ℂ) (r : ℕ → ℝ)
   obtain ⟨Λ, hΛ⟩ := hphi.2
   refine ⟨phi, Λ, hphi.1, ?_⟩
   intro f
-  exact (WeakDual.continuous_eval f).continuousAt.tendsto.comp hΛ
+  exact (WeakDual.continuous_eval continuous_id f).continuousAt.tendsto.comp hΛ
 
 /-- Each ΛN is a positive functional. -/
 lemma Λ_n_nonneg (p : ℂ → ℂ) (r : ℕ → ℝ) (n : ℕ)

@@ -85,7 +85,7 @@ theorem exists_simultaneous_weak_subsequence [CompleteSpace E]
       (tendsto_pi_nhds.mp hvlim) i
     have hi : Tendsto (fun n => (v (φ n) i).val) atTop (𝓝 (vlim i).val) :=
       continuous_subtypeVal.continuousAt.tendsto.comp hi'
-    have he := (WeakDual.continuous_eval h).continuousAt.tendsto.comp hi
+    have he := (WeakDual.continuous_eval continuous_id h).continuousAt.tendsto.comp hi
     simpa [v, g, Function.comp_def] using he
 
 /-- A scalar convergence already arranged before the simultaneous extraction is
