@@ -34,7 +34,7 @@ variable {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β] [Measur
 namespace ProbabilityTheory
 variable {μ : Measure α} {ν : Measure β} {f f' : α → γ} {g g' : β → γ} {s : Set γ}
 
-attribute [MeasureTheory.unifIntegrable_iff_tendsto] IdentDistrib
+attribute [mk_iff] IdentDistrib
 
 lemma identDistrib_id_left {X : α
   → β} (hX : AEMeasurable X μ) : IdentDistrib id X (μ.map X) μ where
