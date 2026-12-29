@@ -1024,7 +1024,7 @@ theorem ordered_packets (G : Diagram F a b) (r : ℕ)
     unfold ordinal
     apply Finset.card_bij (fun x _ => x.val)
     · intro x hx
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, x.2.trans he.symm,
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, x.property.trans he.symm,
         (Finset.mem_filter.mp hx).2⟩
     · exact fun _ _ _ _ h => Subtype.ext h
     · intro x hx

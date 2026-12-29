@@ -392,7 +392,7 @@ def SourceSpot.run (p : SourceSpot A N) (h : ℕ)
     (X : Lines h (p.1.reqPins A)) (Y : Lines h (p.1.edgePins K × ℕ)) : K :=
   if he : p.1.1.2.Direct K (p.1.1.2.tensor A (.inl p.2)) (p.1.1.priceCap A d M p.2) then
     (localSupply A d M p.1.1 p.2 he).kernel () p.1.2 h (fun i => X ⟨p.2, i⟩)
-      (fun o => Y (⟨o.1.1.1, ⟨o.1.2, o.2⟩⟩, o.1.1.2.val))
+      (fun o => Y (⟨o.val.1.1, ⟨o.val.2, o.property⟩⟩, o.val.1.2.val))
   else 0
 
 variable (hr : b.ready A d) (hc : UniformCap N A M) (u : SupplyUnit g z s)
@@ -401,12 +401,12 @@ open Classical in
 theorem SupplyUnit.local_value (h : ℕ) (X : Lines h (Pin (request b A) s))
     (Y : Lines h (Pin (edge K b) s × ℕ)) :
     (supplyAt A d M b g hr hc u.req).kernel () s h (fun i => X ⟨u.req, i⟩)
-        (fun o => Y (⟨o.1.1.1, ⟨o.1.2, o.2⟩⟩, o.1.1.2.val)) =
+        (fun o => Y (⟨o.val.1.1, ⟨o.val.2, o.property⟩⟩, o.val.1.2.val)) =
       u.spot.run d M h (fun l => X (placeReq A u.1 l))
         (fun p => Y (placeEdge K u.1 p.1, p.2)) := by
   let F (w : b.Source A) (hw : b.request A w.1 w.2 = u.req) :=
     (supplyFrom A d M b hr hc u.req w hw).kernel () s h (fun i => X ⟨u.req, i⟩)
-      (fun o => Y (⟨o.1.1.1, ⟨o.1.2, o.2⟩⟩, o.1.1.2.val))
+      (fun o => Y (⟨o.val.1.1, ⟨o.val.2, o.property⟩⟩, o.val.1.2.val))
   change F (b.depot A g u.req) (b.depot_spec A g u.req).1 = _
   have key : F (b.depot A g u.req) (b.depot_spec A g u.req).1 = F ⟨u.1.1, u.2.1⟩ rfl := by
     simp only [u.depot]

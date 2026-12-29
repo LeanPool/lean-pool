@@ -511,7 +511,7 @@ theorem Family.assisted_star [Infinite E] (h : Family A d) (f : ITensor (integra
     (x : K0 E) (hx : 0 ≤ val E x) : assisted (pad U) f (A x) ≤ Real.exp μ := by
   let v := (Set.finite_singleton (0 : E)).infinite_compl.natEmbedding _
   let D : Star.Data E n := ⟨c, hc, hd, r, hr, v.trans (Function.Embedding.subtype _),
-    fun i => (v i).2⟩
+    fun i => (v i).property⟩
   let H := extensionData (U := U) f hf
   obtain ⟨C, hC, hb⟩ := Star.linear_size D R μ d
   refine H.test_with_loss _ (Real.exp_nonneg _) hC fun N _ s hs => ?_

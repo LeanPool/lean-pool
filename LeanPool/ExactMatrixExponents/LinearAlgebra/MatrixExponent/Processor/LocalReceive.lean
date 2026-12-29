@@ -518,10 +518,10 @@ namespace Controller
 open Classical in
 /-- The pair count of type `Fin (3 * r) → Fin (3 * r) → ℕ` for the given inputs. -/
 def pairCount (R : P.Reports A hn B) : Fin (3 * r) → Fin (3 * r) → ℕ :=
-  Links.count (Encoded.left (A.extraSrc hn N R.1 (Worker.index r) (Pin.src (P.route A hn B R)))
-    (A.extraDst hn N R.1 (Worker.index r) (Pin.dst (P.route A hn B R))) (A.extraSize R.1))
-    (Encoded.right (A.extraSrc hn N R.1 (Worker.index r) (Pin.src (P.route A hn B R)))
-    (A.extraDst hn N R.1 (Worker.index r) (Pin.dst (P.route A hn B R))) (A.extraSize R.1))
+  Links.count (Encoded.left (A.extraSrc hn N R.val (Worker.index r) (Pin.src (P.route A hn B R)))
+    (A.extraDst hn N R.val (Worker.index r) (Pin.dst (P.route A hn B R))) (A.extraSize R.val))
+    (Encoded.right (A.extraSrc hn N R.val (Worker.index r) (Pin.src (P.route A hn B R)))
+    (A.extraDst hn N R.val (Worker.index r) (Pin.dst (P.route A hn B R))) (A.extraSize R.val))
 
 omit [LinearOrder (Name n r)] in
 include C in
@@ -529,12 +529,12 @@ open Classical in
 theorem pairSum (R : P.Reports A hn B) (u : Fin (3 * r)) :
     ∑ v, pairCount R u v ≤ N / 64 :=
   Encoded.count_bound _ _ _
-    (A.extra_bound hn N R.1 (Worker.index r) R.2.2 _ _ (C.pins R.1)) u
+    (A.extra_bound hn N R.val (Worker.index r) R.property.2 _ _ (C.pins R.val)) u
 
 variable [NeZero (3 * r)] (hw : Limits A N r (B * P.count) w) (hi : Fintype.card I ≤ 2 ^ w)
   (inp : S → I → Bool) (idx : A.CountBit r (B * P.count) → I)
   (rep : S → P.Reports A hn B) (i : Fin n)
-  (hc : ∀ s, (rep s).1.1 = i) (he : ∀ s, inp s ∘ idx = A.countBits (rep s).1)
+  (hc : ∀ s, (rep s).val.1 = i) (he : ∀ s, inp s ∘ idx = A.countBits (rep s).val)
 
 omit [Fintype F] in
 include hw hi hc he in
@@ -543,12 +543,12 @@ theorem packed_count :
     Vector.packed (U := Vector.raw I) F inp (Vector.matrix w (fun s => pairCount (rep s))) 49 := by
   let get (u : Coloring.B w) : Query n r :=
     ((Vector.atPair (3 * r) u).1, (Vector.atPair (3 * r) u).2, none)
-  have hp := packed_lengths A hn P.colors hw hi inp idx (fun s => (rep s).1) i hc he get
+  have hp := packed_lengths A hn P.colors hw hi inp idx (fun s => (rep s).val) i hc he get
   convert hp using 1
   funext s j
   unfold Vector.matrix get
   rw [addressSum_total]
-  exact (grouping P.colors A hn (rep s).1).channels.count _ _
+  exact (grouping P.colors A hn (rep s).val).channels.count _ _
 
 include C hw hi hc he in
 open Classical in
@@ -752,16 +752,16 @@ def wrap : Bit P B → Edge P B
 open Classical in
 /-- Computes the source by the application `A.extraSrc hn N s.report.1 (Worker.index r) (Pin.src
 (P.route A hn B s.report))`. -/
-abbrev source (s : X) := A.extraSrc hn N s.report.1 (Worker.index r) (Pin.src (P.route A hn B
+abbrev source (s : X) := A.extraSrc hn N s.report.val (Worker.index r) (Pin.src (P.route A hn B
     s.report))
 open Classical in
 /-- Computes the target by the application `A.extraDst hn N s.report.1 (Worker.index r) (Pin.dst
 (P.route A hn B s.report))`. -/
-abbrev target (s : X) := A.extraDst hn N s.report.1 (Worker.index r) (Pin.dst (P.route A hn B
+abbrev target (s : X) := A.extraDst hn N s.report.val (Worker.index r) (Pin.dst (P.route A hn B
     s.report))
 open Classical in
 /-- Computes the width by the application `A.extraSize s.report.1`. -/
-abbrev width (s : X) : Edge P B → ℕ := A.extraSize s.report.1
+abbrev width (s : X) : Edge P B → ℕ := A.extraSize s.report.val
 open Classical in
 /-- The value specified by `(Worker.index r).symm s.site`. -/
 abbrev workerAt (s : X) := (Worker.index r).symm s.site
@@ -773,7 +773,7 @@ open Classical in
 /-- The receive used in the `Controller` construction. -/
 def receive (s : X) (z : Encoded.Bits (source s) (target s) (width s)) (he : incident s z.1.val) :=
   s.physical (Encoded.location (source s) (target s) (width s)
-    (A.extra_bound hn N s.report.1 (Worker.index r) s.report.2.2 _ _ (C.pins s.report.1))
+    (A.extra_bound hn N s.report.val (Worker.index r) s.report.property.2 _ _ (C.pins s.report.val))
     C.links (C.number s.report) s.site z he)
 
 open Classical in
@@ -801,21 +801,22 @@ def Matches (s : X) (x : LocalBit s → Bool) : Prop :=
 open Classical in
 /-- Computes the classes by the application `PacketKernel.Incident A hn N s.report.1 (workerAt
 s)`. -/
-abbrev Classes (s : X) := PacketKernel.Incident A hn N s.report.1 (workerAt s)
+abbrev Classes (s : X) := PacketKernel.Incident A hn N s.report.val (workerAt s)
 open Classical in
 /-- Computes the symbols by the application `PacketKernel.Family A hn N s.report.1 (workerAt
 s)`. -/
-abbrev Symbols (s : X) := PacketKernel.Family A hn N s.report.1 (workerAt s)
+abbrev Symbols (s : X) := PacketKernel.Family A hn N s.report.val (workerAt s)
 open Classical in
 /-- The value specified by `Encoded.Local (source s) (target s) (A.ExtraSymbol hn N s.report.1)
 s.site`. -/
 abbrev Local (s : X) :=
-  Encoded.Local (source s) (target s) (A.ExtraSymbol hn N s.report.1) s.site
+  Encoded.Local (source s) (target s) (A.ExtraSymbol hn N s.report.val) s.site
 
 omit [Fintype F] in
 open Classical in
 theorem class_here (s : X) (c : Class r) : incident s (.inr (.inr c)) ↔
-    A.src hn N s.report.1 (.inr c) = workerAt s ∨ A.dst hn N s.report.1 (.inr c) = workerAt s := by
+    A.src hn N s.report.val (.inr c) = workerAt s ∨ A.dst hn N s.report.val (.inr c) =
+        workerAt s := by
   simp only [workerAt, incident, source, target, Expansion.extraSrc, Expansion.extraDst,
     Function.comp_apply, Sum.elim_inr, Equiv.eq_symm_apply]
 
@@ -969,15 +970,15 @@ variable {F : Type} [Field F] [Fintype F] {N l n d r h B : ℕ}
 open Classical in
 /-- The received used in the `Controller` construction. -/
 abbrev Received (v : Local s) :=
-  Encoded.receives (source s) (target s) (A.ExtraSymbol hn N s.report.1) (width s)
-    (A.extraCode hn N s.report.1)
-    (A.extra_bound hn N s.report.1 (Worker.index r) s.report.2.2 _ _ (C.pins s.report.1))
+  Encoded.receives (source s) (target s) (A.ExtraSymbol hn N s.report.val) (width s)
+    (A.extraCode hn N s.report.val)
+    (A.extra_bound hn N s.report.val (Worker.index r) s.report.property.2 _ _ (C.pins s.report.val))
     C.links (C.number s.report) s.site s.physical v
 
 open Classical in
 private theorem received_iff (v : Local s) :
     C.Received s v ↔ ∀ (e : Edge P B) (he : incident s e), source s e ≠ target s e →
-      ∀ j, A.extraCode hn N s.report.1 e (v ⟨e, he⟩) j = C.physicalBit s e j.val := by
+      ∀ j, A.extraCode hn N s.report.val e (v ⟨e, he⟩) j = C.physicalBit s e j.val := by
   have atBit (e : Edge P B) (hi : incident s e) (he : source s e ≠ target s e)
       (j : Fin (width s e)) : C.physicalBit s e j.val = C.receive s ⟨⟨e, he⟩, j⟩ hi := by
     rw [physicalBit, dite_eq_left ⟨he, hi, j.isLt⟩]
@@ -991,8 +992,8 @@ private theorem received_iff (v : Local s) :
 open Classical in
 /-- The streams of type `Prop` for the given inputs. -/
 def streams (z : Symbols s) : Prop :=
-  ∀ c : Classes s, A.src hn N s.report.1 (.inr c.val) ≠ A.dst hn N s.report.1 (.inr c.val) →
-    ∀ j, A.alphabetCode hn N s.report.1 c.val (z c) j = C.physicalBit s (.inr (.inr c.val)) j.val
+  ∀ c : Classes s, A.src hn N s.report.val (.inr c.val) ≠ A.dst hn N s.report.val (.inr c.val) →
+    ∀ j, A.alphabetCode hn N s.report.val c.val (z c) j = C.physicalBit s (.inr (.inr c.val)) j.val
 
 open Classical in
 theorem received_split (x : LocalBit s → Bool) (z : Symbols s) :
@@ -1005,7 +1006,8 @@ theorem received_split (x : LocalBit s → Bool) (z : Symbols s) :
       · exact h (.inl e) hi he (0 : Fin 1)
       · exact h (.inr (.inl e)) hi he (0 : Fin 1)
     · intro c he j
-      exact h (.inr (.inr c.val)) ((class_here s _).mpr c.2) ((Worker.index r).injective.ne he) j
+      exact h (.inr (.inr c.val)) ((class_here s _).mpr c.property)
+          ((Worker.index r).injective.ne he) j
   · rintro ⟨hx, hz⟩ (e|e|c) hi he j
     · change Fin 1 at j
       rw [Fin.eq_zero j]
@@ -1018,18 +1020,18 @@ theorem received_split (x : LocalBit s → Bool) (z : Symbols s) :
 omit [Fintype F] in
 open Classical in
 theorem symbols_exist :
-    Nonempty ((e : Edge P B) → A.ExtraSymbol hn N s.report.1 e) :=
-  (A.feasible_symbols hn s.report.1 N).mp s.feasible
+    Nonempty ((e : Edge P B) → A.ExtraSymbol hn N s.report.val e) :=
+  (A.feasible_symbols hn s.report.val N).mp s.feasible
 
 open Classical in
 /-- This is the extension in the localization of a vertex table. -/
 def extendLocal (x : LocalBit s → Bool) (z : Symbols s) (e : Edge P B) :
-    A.ExtraSymbol hn N s.report.1 e :=
+    A.ExtraSymbol hn N s.report.val e :=
   if he : incident s e then localEquiv s (x, z) ⟨e, he⟩ else (choice (symbols_exist s)) e
 
 open Classical in
 /-- Evaluates `extendLocal s x z (.inr e)` at the input `e`. -/
-def localAssignment (x : LocalBit s → Bool) (z : Symbols s) : A.Assignment hn N s.report.1 :=
+def localAssignment (x : LocalBit s → Bool) (z : Symbols s) : A.Assignment hn N s.report.val :=
   fun e => extendLocal s x z (.inr e)
 
 omit [Fintype F] in
@@ -1037,7 +1039,7 @@ open Classical in
 theorem assigned_class (x : LocalBit s → Bool) (z : Symbols s) (c : Classes s) :
     localAssignment s x z (.inr c.val) = z c := by
   unfold localAssignment extendLocal
-  rw [dite_eq_left ((class_here s c.val).mpr c.2)]
+  rw [dite_eq_left ((class_here s c.val).mpr c.property)]
   rfl
 
 omit [Fintype F] in
