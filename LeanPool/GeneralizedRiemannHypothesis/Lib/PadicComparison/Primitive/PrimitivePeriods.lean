@@ -83,7 +83,8 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
       exact Module.rank_lt_aleph0 _ _
     intro A _ _ q h
     let B := locConstAlg.obj A.obj
-    let g := (⟨constantCoeff, fun _ ↦ congr(algebraMap _ _ $(cast_id p _))⟩ :
+    let g := ({ toRingHom := constantCoeff
+                commutes' := fun _ ↦ congr(algebraMap _ _ $(cast_id p _)) } :
       Θ A →ₐ[ℤ_[p]] B).toLinearMap
     obtain ⟨_ : IsScalarTower ℤ_[p] Ainf OFlat, ⟨t, u⟩, ⟨s, k⟩, ⟨-, e⟩⟩ := .of_compHom ..,
       h.comp_algebraMap, (v _).1.lTensor g (L := S), (w _).1.lTensor (wittConstCoeff (oFlatLocConst

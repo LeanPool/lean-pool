@@ -173,7 +173,7 @@ private lemma pull_symbol_form_comp_contraction
 
 private lemma origin_comp_oneSub_eq_zero (χ : Multiplicative ℚ →* OFlat) :
     origin ⟨true⟩ (pointFunctor PadicTest) ≫
-      oneSub (charTwist χ <| cond ·.1 (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom)) = 0 := by
+      oneSub (charTwist χ <| cond ·.down (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom)) = 0 := by
   apply freeAb.hom_ext
   intro c y
   let q : (twoDiscs.obj c) := ⟨⟨true⟩, ⟨evalZero (tilt.obj c)⟩⟩
@@ -337,7 +337,7 @@ private lemma lineDiscCoordinates_mulMu_twist (c : PadicTest) (t : monoidAlg ℚ
 
 private noncomputable def lineStandardChartMap :
     affineSpace k 1 ⟶ reprBy (projSpace.stdChart k 1 0).R :=
-  ⟨fun _ ↦ ↾(⟨ofHom <| aeval ·.1⟩), by
+  ⟨fun _ ↦ ↾(⟨ofHom <| aeval ·.down⟩), by
     intros; ext; congrm ⟨ofHom $((comp_aeval ..).symm)⟩⟩
 
 private noncomputable def lineDiscProjectiveMap :
@@ -683,7 +683,7 @@ private lemma lineDiscToda_relativePullback
         (s : (genericOver ⋙ relFreeAb (unimodular (k := k) (d := 1))) ⟶ R),
         gluing ≫ g = 0 →
         oneSub (B := fun _ ↦ monoidAlg ℚ≥0)
-          (charTwist epsPow <| cond ·.1 (coeHom : ℚ≥0 →+ ℚ) (-coeHom)) ≫ g = 0 →
+          (charTwist epsPow <| cond ·.down (coeHom : ℚ≥0 →+ ℚ) (-coeHom)) ≫ g = 0 →
         g ≫ r = (projFirst ≫ freeAb.map b) ≫
           genericOver.whiskerLeft (relFreeAb.π unimodular) ≫ s →
         ∃ t, t ≫ r = j ≫ s)
@@ -718,7 +718,7 @@ private lemma lineDiscToda_relativePullback
   have liftGenerator := lineDiscLift_generator (p := p) (k := k)
   have gluingLift := lineDiscLift_gluing (p := p) (k := k)
   have twistLift : oneSub (B := fun _ ↦ monoidAlg ℚ≥0)
-      (charTwist epsPow <| cond ·.1 (coeHom : ℚ≥0 →+ ℚ) (-coeHom)) ≫ liftMap = 0 := by
+      (charTwist epsPow <| cond ·.down (coeHom : ℚ≥0 →+ ℚ) (-coeHom)) ≫ liftMap = 0 := by
     apply oneSub_comp_eq_zero_of_fixed
     rintro c ⟨⟨i⟩, t⟩
     erw [liftGenerator, liftGenerator]

@@ -235,9 +235,8 @@ private lemma realConv_tsum_cutBessel [StablyUnram E] (δ : GRH.G E ε) :
   simp only [realConv, sum, tsum_cutBessel_classUnip]
   split
   · simp only [besselFn]
-    rw [← funext (X.1 · |>.3 ..), ← integral_fintype_prod_volume_eq_prod]
+    rw [← funext (X.isBessel · |>.kernel_fix ..), ← integral_fintype_prod_volume_eq_prod]
     simp [realHomeo]
-    rfl
   · simp only [mul_zero, integral_zero]
 
 /-- The Poincaré series φ ↦ `Filling.Fits.poincare` φ as a linear map into the forms on V of type

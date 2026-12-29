@@ -56,7 +56,7 @@ def IsDetectedAtPoints F := (∀ c n x, let z := {P | H.map F (freeAb.map
 over A and x ∈ X(B) the ideal of I at x and the structure map A → B. -/
 def IdealFamily.pullToTests : IdealFamily (ringOf (testOfPoint A X)) :=
   I.whisker (sectionLift (ringOf (testOfPoint A X))
-  ⟨(·.2, ⟨ofHom _⟩), fun f ↦ congr(⟨$(f.map_val), ⟨ofHom $(f.hom.hom.hom'.comp_algebraMap)⟩⟩)⟩)
+  ⟨(·.val, ⟨ofHom _⟩), fun f ↦ congr(⟨$(f.map_val), ⟨ofHom $(f.hom.hom.hom'.comp_algebraMap)⟩⟩)⟩)
 
 private def IdealFamily.botLocusBaseChange (p : X ⟶ reprBy (CommRingCat.of ℤ)) :
     Subfunctor (baseChangeOf p (zIsInitial.to (of A))) :=
@@ -77,7 +77,7 @@ private lemma IdealFamily.isProperOver_botLocusBaseChange {p : X ⟶ reprBy (of 
       fibreProd.snd p (reprMap (zIsInitial.to (of A)))) := by
   obtain ⟨h, T, a, ha⟩ := hX.baseChange (zIsInitial.to (of A))
   have k {C} f := @I.map_eq ⟨a.val⟩ (.mk (obj := C) ((baseChangeOf ..).map f a).val) ⟨f, rfl⟩
-  exact ⟨(by convert h · ·.1 ·.1; exact Subtype.ext_iff), _,
+  exact ⟨(by convert h · ·.val ·.val; exact Subtype.ext_iff), _,
     ⟨_, (k (ofHom _)).symm.trans (map_quotient_self _)⟩, fun O z i ↦
       (ha O z.val i).elim fun u e ↦ ⟨ofHom (Ideal.Quotient.lift _ _ fun _ b ↦
         Subtype.ext (((k _).trans (e ▸ z.property)).le (le_comap_map b))),
@@ -108,7 +108,7 @@ lemma IdealFamily.isDetectedAtPoints_of_proper (I : IdealFamily _) [InvertsPrime
   have t c := Comparison.HasUnivPoints.isBijective (u :=
     u c) fun T y ↦ let : Algebra A T.obj := y.val.1.val.val.2.down.hom'.toAlgebra
     ⟨.mk (obj := ⟨_, T.property⟩) _, ⟨⟨⟨CommAlgCat.ofHom
-        { toRingHom := _, commutes' := (congr($(y.2).1.1 ·).symm) }⟩⟩,
+        { toRingHom := _, commutes' := (congr($(y.property).down.hom' ·).symm) }⟩⟩,
         y.val.1.property⟩,
       𝟙 T, .symm
       (Functor.map_id_apply ..), fun _ _ f k ↦

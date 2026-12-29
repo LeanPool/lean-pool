@@ -403,6 +403,6 @@ lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (
     e (freeAb.homEquiv X _ ((𝟭 _).whiskerRight (H := _ ⋙ sqZeroExt) ⟨fun _ ↦
     ofHom (TrivSqZeroExt.inlAlgHom ..), by intros; ext; exact TrivSqZeroExt.ext rfl (by ext ⟨⟩)⟩
     (freeAb X) ≫ (withIndex _).whiskerLeft (Abelian.Ext.homEquiv₀ x)) ≫ ⟨fun A ↦ ↾(⟨fun _ ↦
-    formBasis.repr ·.1 i⟩), by intros; ext; congrm ⟨fun _ ↦ $(repr_withIndex_map ..)⟩⟩))))
+    formBasis.repr ·.down i⟩), by intros; ext; congrm ⟨fun _ ↦ $(repr_withIndex_map ..)⟩⟩))))
 
 end GRH

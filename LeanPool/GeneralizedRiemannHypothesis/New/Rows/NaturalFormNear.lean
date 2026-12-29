@@ -43,7 +43,7 @@ lemma carrierForm_spec (he : Even m) {𝔪 c χ} (hc : IsTameFor (E := E) 𝔪 c
   use fun _ ↦ H ▸ (one_mul _).subst (mul_sum_mem_rapidOfLevel fun _ ↦ (one_mul _).substr
     ⟨⟨⟨by fun_prop [modKernel], (pairThetaKer ..).theta_rat_mul, ⟨_, isOpen_Kf⟩, ?l⟩,
     isRapid_modKernel _ _ _ _ n (⟨_, ·.nonsing_inv_mul <| χ.apply_ne_zero_iff.1 ·⟩) _ _⟩,
-    (funext <| ?l _ ·.2.1)⟩), (-1 - ·) ⊕ᵥ (·), ?q, H ▸ (.sum _ fun _ ↦ isAdelicHol_pairTheta
+    (funext <| ?l _ ·.property.1)⟩), (-1 - ·) ⊕ᵥ (·), ?q, H ▸ (.sum _ fun _ ↦ isAdelicHol_pairTheta
     (by simpa +arith using (prod_letterMinor_mem_holomorphicData ?q (@.inl _ (Fin m)) 0 _).2) ·)
   · simp [↓Subtype.forall', modKernel_mul_Kf_left, hc.apply_det, Pi.smul_def, mul_comm,
       χ.apply_eq_zero_iff]
@@ -357,7 +357,7 @@ lemma Data.exists_fNatural_approx {P} {D : Data P} (j : D.LiftIndex) :
         fun_prop)
     have opNorm : maxOpNorm (ι y) ≤ maxOpNorm y := by
       simp [ι, G.sum, U.sum, pi_norm_le_iff_of_nonempty, one_le_maxOpNorm,
-        norm_le_pi_norm (y · |>.1.1)]
+        norm_le_pi_norm (y · |>.val.val)]
     let ψ : GRH.G D.E (1 ⊕ᵥ -1) → ℂ := carrierForm D.E D.m *
       (fun z ↦ modKernel S T (upsilonU1 ^ D.m) (carrierChar j) 𝔪 Ψ (linePoly j) z
         (G.sum (g, 1) * (ι y, 1)))

@@ -67,8 +67,8 @@ variable {ℓ} [ThePrime ℓ] {R : CommRingCat} (A) [CommRing A] [Algebra R A] (
 /-- For Y over R, the map sending a point of Y over R in an A-algebra c to the point of the base
 change Y_A given by it and the structure map A → c. -/
 noncomputable def algToBaseChange : algPointsOf A R Y ⟶ forget₂ .. ⋙ geomPoints R A Y :=
-  ⟨fun c ↦ ↾(⟨(⟨_⟩, ⟨ofHom _⟩), congr(⟨$(Spec.homEquiv.eq_symm_apply.1 ·.1.w)⟩)⟩), fun _ _ f ↦ by
-  ext; exact baseChangeOf.ext rfl (f.1.2 · |>.symm)⟩
+  ⟨fun c ↦ ↾(⟨(⟨_⟩, ⟨ofHom _⟩), congr(⟨$(Spec.homEquiv.eq_symm_apply.1 ·.down.w)⟩)⟩), fun _ _ f ↦ by
+  ext; exact baseChangeOf.ext rfl (f.hom'.commutes' · |>.symm)⟩
 
 lemma isBijective_algToBaseChange F : (Comparison.restrict (TestOver.toTest A) F).IsBijective
   (freeAbMap (Y := testIncl ⋙ _) ((ι _).whiskerLeft (algToBaseChange A Y))) :=
@@ -84,7 +84,7 @@ lemma isBijective_algToBaseChange F : (Comparison.restrict (TestOver.toTest A) F
         Subtype.ext (Prod.ext rfl rfl)
       exact projected.trans (congrArg
         (fun f : (testIncl ⋙ geomPoints R A Y).obj c ⟶ _ ↦ f y) mapId).symm
-    · exact ⟨⟨CommAlg.homOfRingHom _ (congr($(k).val.2.1.1 ·).symm)⟩,
+    · exact ⟨⟨CommAlg.homOfRingHom _ (congr($(k).val.2.down.hom' ·).symm)⟩,
         ⟨.symm congr(⟨$(k).val.1.down, _, _⟩), rfl⟩, by bound⟩
     · exact ConcreteCategory.bijective_of_isIso (F.map (𝟙 c))
 

@@ -550,7 +550,7 @@ private lemma rowPairing (α β₁ : ℂ)
     (J : ∀ (ϑ : D.MFoldTwist) (Ξ : D.GridForm false 0 D.m) (φ : D.gridLevelForms D.m),
       stdLevelIndex (D.levelY ϑ D.m) * ∫ x, Ξ x * D.liftChainY ϑ _ (r φ)
         x ∂(D.spaceY D.m).quotMeasure =
-      α * (β₁ * (D.endPeriod (Φ ϑ) (·.rec Ξ φ.1) / ↑(c ϑ))))
+      α * (β₁ * (D.endPeriod (Φ ϑ) (·.rec Ξ φ.val) / ↑(c ϑ))))
     (t : ℂˣ) (f : (α * β₁) * (t : ℂ) = (α * β₁) / (α * β₁))
     (η : ℤ) (ϑ : D.MFoldTwist) (x : Gf D.E (D.Y D.m))
     (v : WeylIndex (D.Y D.m) (D.endWeightData false).fst → ℂ) (φ : D.gridLevelForms D.m) :
@@ -559,7 +559,7 @@ private lemma rowPairing (α β₁ : ℂ)
     let Ξ := (D.endToAlgForm false).symm ξ.val
     v ⬝ᵥ A.map (↑) *ᵥ (((c ϑ).val / c 1) • D.ι ϑ ((t.val * c 1 * η * N / card
       (WeylIndex (D.Y D.m) D.columnsY)) • r φ)).val x =
-      η * ((α * β₁) / (α * β₁) * (N * D.endPeriod (Φ ϑ) (·.rec Ξ φ.1))) := by
+      η * ((α * β₁) / (α * β₁) * (N * D.endPeriod (Φ ϑ) (·.rec Ξ φ.val))) := by
   let ξ ϑ x v : levelSpace (algFormRep (D.endWeightData false).1 (endDetExp false 0))
     (levelY ϑ D.m) := deltaForm _ _ 1 x v
   let Ξ ϑ x v := (D.endToAlgForm false).symm (ξ ϑ x v).val
@@ -614,13 +614,13 @@ lemma Data.crude_rows : ∃ c : _ → ℂˣ, D.CostsSquares (2 * D.m * D.m) (c �
     (D.x ^ 99 * D.b ^ 2).exp) (classAut_eq_bot_of_le_chosenLevel (principalLevel_le_chosenLevel
     piGBar_dvd_gridLevelGen) (a _ zero_le)) P.cycloConductor_mem_different (by grw [b, a] <;> simp)
     (by grw [shortBasisConst, a _ zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound)) ?_
-  have E ϑ x v (φ : D.gridLevelForms _) : FixedByEndLevels ϑ (·.rec (Ξ ϑ x v) φ.1) := Bool.rec
+  have E ϑ x v (φ : D.gridLevelForms _) : FixedByEndLevels ϑ (·.rec (Ξ ϑ x v) φ.val) := Bool.rec
     (h' .. ▸ levelSpace_anti (Subgroup.map_mono fun k b ↦ funext fun i ↦ by simpa using! (congrArg
-    (·.1.map (modulusResidue _ (places_levelModulus.ge ⟨i, rfl⟩))) b)) (ξ ..).property)
+    (·.val.map (modulusResidue _ (places_levelModulus.ge ⟨i, rfl⟩))) b)) (ξ ..).property)
     (levelSpace_anti (endLevel_le_principalLevel ..) (e.symm φ).property)
   have δ (η : ℤ) ϑ x v φ : v ⬝ᵥ A.map (↑) *ᵥ (((c ϑ).val / c 1) • D.ι ϑ ((t.val * c 1 * η * N / card
     (WeylIndex (D.Y D.m) D.columnsY)) • r φ)).val x =
-    η * (β / β * (N * endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.1))) := by
+    η * (β / β * (N * endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.val))) := by
     exact rowPairing D α _ r N n c Φ A L l J t f η ϑ x v φ
   refine fun φ k ↦ (smul_mem_iff _ ?_).1 (subset_span ⟨fun ϑ p _ _ q ↦
     weylGauge_le_one_of_integralAbove _ fun x _ i ↦ congr($(mul_left_cancel₀ (by simp)

@@ -145,7 +145,7 @@ lemma FP.pdReduction_reprBy [CommRing S] G :
         (congr((pdReduction _).map f $(x.property ·)))⟩)
   isClosedClass.of_bijective (Subfunctor.range (.mk fun _ ↦ ↾(·.val.1) : L ⟶ _)).ι (fun B ↦
     (Equiv.subtypeUnivEquiv
-    fun y ↦ ⟨⟨(y, _), (Quot.out_eq <| y.down ·)⟩, rfl⟩).bijective) fun _ _ _ ↦ fun _ ↦ by
+    fun y ↦ ⟨⟨(y, _), (Quot.out_eq <| y.down.hom' ·)⟩, rfl⟩).bijective) fun _ _ _ ↦ fun _ ↦ by
     refine Ten.devissage.bijective_range_of_cech _ fun m ↦ have hy :=
         ((eval₂Hom (G.algebra.algebraMap.comp (pdQuotientMk S))
             Prod.snd).liftOfSurjective_comp_apply
@@ -162,7 +162,7 @@ lemma FP.pdReduction_reprBy [CommRing S] G :
           exact (ha g).symm.trans (hb g)
         rfl
       erw [Subtype.ext_iff]
-      simp [← h.eq_iff, funext_iff, MvPolynomial.algHom_ext_iff]
+      simp [← h.eq_iff, _root_.funext_iff, MvPolynomial.algHom_ext_iff]
       rfl
     · let reduction : G →+* B ⧸ pdIdeal B := (e.val 0).val.1.down.hom'.toRingHom
       let assignment : Fin (m + 1) × G → B := fun (i, g) ↦ (e.val i).val.2 g
