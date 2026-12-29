@@ -291,7 +291,7 @@ theorem B2_exists_zero
   let t : closedBall (0 : X) R → Set (WeakDual ℝ (StrongDual ℝ X)) := fun v =>
     {φ | φ (A v) ≤ A v v}
   have htc : ∀ v, IsClosed (t v) := fun v =>
-    isClosed_le (WeakDual.continuous_eval (A v)) continuous_const
+    isClosed_le (WeakDual.continuous_eval continuous_id (A v)) continuous_const
   have hfin : ∀ s : Finset (closedBall (0 : X) R), (K ∩ ⋂ v ∈ s, t v).Nonempty := by
     intro s
     obtain ⟨w, hw, hwv⟩ := B2_exists_finset A hm hR.le s (fun v => (v : X))

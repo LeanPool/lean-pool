@@ -151,9 +151,8 @@ theorem W2_memLp_mul {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ≥0�
       rw [norm_mul, norm_mul]
       gcongr
       exact (hC x).trans (Real.le_norm_self C))
-  change eLpNorm _ p volume < ⊤
-  rw [← eLpNorm_restrict_eq_of_support_subset hm.aestronglyMeasurable hsupp]
-  exact h1
+  rw [← Set.indicator_eq_self.mpr hsupp]
+  exact (memLp_indicator_iff_restrict Ω.isOpen.measurableSet.nullMeasurableSet).2 h1
 
 /-- A compact exhaustion of `Ω`. -/
 theorem W2_exists_exhaustion (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
@@ -444,7 +443,9 @@ theorem W2_main (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1
   have hfm : ∀ j, MemLp (f j) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     intro j
     have h1 : MemLp (fun x => f j x - U x) (ENNReal.ofReal r)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) := (hfv j).trans_lt ENNReal.ofReal_lt_top
+        (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+      (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+        ((hfv j).trans_lt ENNReal.ofReal_lt_top)
     exact MemLp.ae_eq (Eventually.of_forall fun x => by simp) (h1.add hU)
   have hGmeas : ∀ j, AEStronglyMeasurable (fun x => Gf j x - u.grad x)
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
@@ -472,7 +473,9 @@ theorem W2_main (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1
   have hGfm : ∀ j, MemLp (Gf j) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     intro j
     have h1 : MemLp (fun x => Gf j x - u.grad x) (ENNReal.ofReal r)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) := (hGerr j).trans_lt ENNReal.ofReal_lt_top
+        (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+      (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+        ((hGerr j).trans_lt ENNReal.ofReal_lt_top)
     exact MemLp.ae_eq (Eventually.of_forall fun x => by simp) (h1.add (Lp.memLp u.grad))
   -- the approximating Sobolev elements
   have hW : ∀ j, HasWeakGradient Ω ⇑((hfm j).toLp (f j))

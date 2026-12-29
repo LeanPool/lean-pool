@@ -548,7 +548,7 @@ theorem DE1_moments {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n
   have hGlm : AEStronglyMeasurable (fun x => len (G x) ^ (p - 1))
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (DE1_continuous_len.rpow_const fun _ => Or.inr hp1.le).comp_aestronglyMeasurable hGm
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (ENNReal.ofReal_pos.2 hq0).ne'
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (ENNReal.ofReal_pos.2 hq0).ne'
     ENNReal.ofReal_ne_top hGlm, ENNReal.toReal_ofReal hq0.le]
   refine lt_of_le_of_lt (le_of_eq ?_) (hfatou.trans_lt (lt_top_iff_ne_top.2 hB))
   refine lintegral_congr fun x => ?_

@@ -182,7 +182,7 @@ theorem DF1_norm_eq {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : 
     (w : SobolevSpace D p) : ‖w‖ = (‖w.value‖ ^ p + ‖w.grad‖ ^ p) ^ (1 / p) := by
   have hp : 0 < p := lt_of_lt_of_le one_pos Fact.out
   have h := WithLp.prod_norm_eq_add (p := ENNReal.ofReal p)
-    (by rw [ENNReal.toReal_ofReal hp.le]; exact hp) w.1
+    (by rw [ENNReal.toReal_ofReal hp.le]; exact hp) w.val
   rw [ENNReal.toReal_ofReal hp.le] at h
   exact h
 
@@ -199,7 +199,7 @@ theorem DF1_norm_le_of_le {n : ℕ} {D D' : TopologicalSpace.Opens (Fin n → �
 /-- The value is bounded by the graph norm. -/
 theorem DF1_norm_value_le {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace D p) : ‖w.value‖ ≤ ‖w‖ :=
-  WithLp.norm_fst_le _ w.1
+  WithLp.norm_fst_le _ w.val
 
 /-- Graph convergence gives convergence of the values. -/
 theorem DF1_tendsto_value {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
@@ -702,7 +702,7 @@ theorem isProduct_of_isTail {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Open
           (min (M : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x)}) := by
     refine isPolar_mono ?_ hqe
     rintro _ ⟨x, hx, rfl⟩
-    refine ⟨x.2, fun hx' => hx ?_⟩
+    refine ⟨x.property, fun hx' => hx ?_⟩
     rw [hx']
   have hae := Capacity.ae_of_qe_of_diffuse hp _ hS hd.2.1 hpol
   rw [SignedMeasure.totalVariation_eq_variation] at hae

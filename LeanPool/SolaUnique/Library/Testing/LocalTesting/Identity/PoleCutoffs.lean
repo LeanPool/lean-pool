@@ -343,7 +343,7 @@ theorem KT3_witness_cutoff {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
           (hwm.min measurable_const))
       have e : Set.domRestrict (B : Set (Fin n → ℝ)) Ψ =
           fun y : (B : Set (Fin n → ℝ)) => kt3Cut lam (c y) :=
-        funext fun y => hΨB y y.2
+        funext fun y => hΨB y y.property
       rw [e]
       exact hm'
     · have e : Set.domRestrict (B : Set (Fin n → ℝ))ᶜ Ψ = fun _ => 0 := by

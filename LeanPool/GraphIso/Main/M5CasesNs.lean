@@ -342,14 +342,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {N : ℕ} {gs : GensData} {d : D.denote} {n₀ n : ℕ} {L : LabelData} {st : ℕ × CJData}
   {sIn Lg Blift Bgen Bo Bk Bcr Bd : ℕ}
 
-/-- **M5's dispatch with no stuck orbit.** Under the hypotheses of `RunsWithin.m5Dispatch`,
-with `m · (sIn + 1) ≤ Lg` instead of `m! · (sIn + 1)`, `st` not a coloured Johnson structure,
-and the leaves of Cases 2b and 3 colored `t`-partitions with `4t ≤ 3m` (`hpart₂ᵦ`, `hpart₃`;
-in Case 3 also no more than `t` pairwise twins, `hnt₃`, which `m5_no_twins` gives under the
-thresholds), each assumed only in its case (`m5Sel`): no orbit is stuck and Case 3 never runs
-the kernel reduction. The children's factor is `m5CFns` (`m` per aligned coset in Cases 1, 2b
-and 3, none in Case 2a) and the work `m5Wns` (no stuck work). -/
-theorem RunsWithin.m5Dispatch_ns (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+section M5DispatchNs
+
+variable (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
     GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
     some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
     (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
@@ -432,6 +427,19 @@ theorem RunsWithin.m5Dispatch_ns (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀
       n N (N, fys, ey)).2.length (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 -
       1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
+
+include hO hPre hI hφ halt hwS h5 hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs hB hLg hst β hFxv
+  hFyv hFxs hFys hFxe hFye hBgP hBmem hBkA hBlA hBg hBgk hBgs hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ
+  hBpb hBgm hBlift hBker hsK hBgn hBg1₂ᵦ hBgen₂ᵦ
+
+/-- **M5's dispatch with no stuck orbit.** Under the hypotheses of `RunsWithin.m5Dispatch`,
+with `m · (sIn + 1) ≤ Lg` instead of `m! · (sIn + 1)`, `st` not a coloured Johnson structure,
+and the leaves of Cases 2b and 3 colored `t`-partitions with `4t ≤ 3m` (`hpart₂ᵦ`, `hpart₃`;
+in Case 3 also no more than `t` pairwise twins, `hnt₃`, which `m5_no_twins` gives under the
+thresholds), each assumed only in its case (`m5Sel`): no orbit is stuck and Case 3 never runs
+the kernel reduction. The children's factor is `m5CFns` (`m` per aligned coset in Cases 1, 2b
+and 3, none in Case 2a) and the work `m5Wns` (no stuck work). -/
+theorem RunsWithin.m5Dispatch_ns
     (hD₂ᵦ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → ∀ gs' d'
       O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn
       gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
@@ -594,19 +602,9 @@ theorem RunsWithin.m5Dispatch_ns (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀
         rw [m5Wns, hsel]
         simp
       · change iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) = ∅
-        refine Set.eq_empty_of_forall_notMem fun g hg => hok ?_
-        have hly := m5_large_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi (hcx.1.1 h2)
-        have h2y : (m5Cs X.O n N (N, fys, ey)).1 = 2 := hcy.1.2 hly
-        obtain ⟨hΦyn, hΦyl, hΦy2, hΦyo⟩ := hcy.2.1 h2y
-        have hiffx := m5_isA_iff hOcs hPcs B Bm hFxv hFxs hFx₀ hFxi h2
-        have hiffy := m5_isA_iff hOcs hPcs B Bm hFyv hFys hFy₀ hFyi h2y
-        have htt := m5_tupTrans_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo
-          hΦyn hΦyl hΦy2 hΦyo
-        have hAeq : m5IsA X.O n N (N, fxs, ex) = m5IsA X.O n N (N, fys, ey) := by
-          rw [Bool.eq_iff_iff, ← hiffx, ← hiffy]
-          exact htt.symm
-        rw [hAeq, h2y]
-        cases m5IsA X.O n N (N, fys, ey) <;> simp
+        exact Set.eq_empty_of_forall_notMem fun g hg => hok <|
+          m5_case2_agree hOcs hPcs B Bm hC φ k hwS hWG hg hFxv hFyv hFxs hFys hFxe hFye hFx₀ hFy₀
+            hFxi hFyi h2
   · -- Case 3
     have h3 : (m5Cs X.O n N (N, fxs, ex)).1 = 3 := by
       rcases m5_caseD_tag (N - n) (m5Os X.O n N (N, fxs, ex)) with h | h | h
@@ -635,6 +633,8 @@ theorem RunsWithin.m5Dispatch_ns (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀
       omega
     · simpa only [m5CFns, hsel] using hch
 
+
+end M5DispatchNs
 
 end DispatchNs
 

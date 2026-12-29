@@ -203,7 +203,7 @@ theorem RR6_norm_le_grad [NeZero n] (Ω : TopologicalSpace.Opens (Fin n → ℝ)
 /-- The gradient norm of a Sobolev element is at most its graph norm. -/
 theorem RR6_norm_grad_le {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : ‖w.grad‖ ≤ ‖w‖ :=
-  WithLp.norm_snd_le (x := w.1)
+  WithLp.norm_snd_le (x := w.val)
 
 /-- Strict monotonicity of the Leray–Lions operator `A`: for `u ≠ v`, the defect
 `∫ (a(x, Du) - a(x, Dv))·(Du - Dv)` is positive, since it vanishes only when `Du = Dv` a.e.,

@@ -207,11 +207,7 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
     nlinarith
   have hG'1 := hG's 1 le_rfl hs1
   have hG''G' : G'' =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] G' :=
-    weakGradient_ae_eq (fun i => KB2_locallyIntegrableOn_comp le_rfl hG''S.2.1 i)
-      (fun i => KB2_locallyIntegrableOn_comp le_rfl hG'1.2.1 i) fun i φ hφ hc hs => by
-        have h1 := (hG''S.2.2 i φ hφ hc hs).2.2
-        have h2 := (hG'1.2.2 i φ hφ hc hs).2.2
-        exact neg_inj.1 (h1.symm.trans h2)
+    weakGradient_ae_eq_of_memLpLoc hG''S hG'1
   -- the caps of `w` and of `u` have the same gradients, so `G' = G` a.e.
   have hcapk : ∀ j : ℕ, (fun x => if (fun x => ⨆ r : {r : ℝ // 0 < r},
       essInf (fun x => ((u x : ℝ) : EReal))
@@ -232,21 +228,11 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
       rw [h1, h2, KB2_toReal_min_coe]
       unfold trunc
       exact (max_eq_right (le_min (by linarith) (by linarith))).symm
+    have hvw := hasWeakGradient_congr_ae hvS.2.2 hfe.symm EventuallyEq.rfl
     refine (weakGradient_ae_eq (fun i => KB2_locallyIntegrableOn_comp _ hc1.2.1 i)
       (fun i => KB2_locallyIntegrableOn_comp (r := p) Fact.out
         (KB2_memLpLoc_of_memLp Fact.out hvS.2.1) i) fun i φ hφ hc hs => ?_).trans ?_
-    · have h1 := (hc1.2.2 i φ hφ hc hs).2.2
-      have h2 := (hvS.2.2 i φ hφ hc hs).2.2
-      have h1' : ∫ x in (Ω : Set (Fin n → ℝ)), v.value x * fderiv ℝ φ x (Pi.single i 1) =
-          -∫ x in (Ω : Set (Fin n → ℝ)), (fun x => if (fun x => ⨆ r : {r : ℝ // 0 < r},
-            essInf (fun x => ((u x : ℝ) : EReal))
-              (volume.restrict ((Ω : Set (Fin n → ℝ)) ∩ euclidBall x r.val))) x <
-              (((j : ℝ) + 1 : ℝ) : EReal) then G' x else 0) x i * φ x := by
-        rw [← h1]
-        refine integral_congr_ae ?_
-        filter_upwards [hfe] with x hx
-        rw [hx]
-      exact neg_inj.1 (h1'.symm.trans h2)
+    · exact neg_inj.1 ((hc1.2.2 i φ hφ hc hs).2.2.symm.trans (hvw i φ hφ hc hs).2.2)
     · filter_upwards [hvg] with x hx
       rw [← hx]
   have hG'G : G' =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] G := by

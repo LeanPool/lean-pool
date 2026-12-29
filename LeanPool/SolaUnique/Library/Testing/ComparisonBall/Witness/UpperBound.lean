@@ -29,6 +29,26 @@ variable {n : ℕ}
 
 /-! ### The upper bound -/
 
+/-- The gradient term of the truncated ramp vanishes if `G x = 0` where `M < u x < 2M`. -/
+private theorem KB2_smul_deriv_ramp_indicator {M : ℝ} (hM : 0 < M) (h2M : 0 < 2 * M)
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} {a : ℝ} {x : Fin n → ℝ}
+    (h : M < u x → u x < 2 * M → a ≠ 0 → G x = 0) :
+    a • (deriv (kb2Ramp M) (trunc (2 * M) h2M (u x)) •
+      {x | |u x| < 2 * M}.indicator G x) = 0 := by
+  by_cases hu2 : |u x| < 2 * M
+  · have htr : trunc (2 * M) h2M (u x) = u x := by
+      unfold trunc
+      rw [abs_lt] at hu2
+      rw [min_eq_left hu2.2.le, max_eq_right hu2.1.le]
+    rw [htr, Set.indicator_of_mem (show x ∈ {x | |u x| < 2 * M} from hu2)]
+    rcases lt_trichotomy (u x) M with hlt | heq | hgt
+    · rw [KB2_deriv_ramp_of_lt hM.le hlt, zero_smul, smul_zero]
+    · rw [heq, KB2_deriv_ramp_self hM, zero_smul, smul_zero]
+    · by_cases hφx : a = 0
+      · rw [hφx, zero_smul]
+      · rw [h hgt (lt_of_abs_lt hu2) hφx, smul_zero, smul_zero]
+  · rw [Set.indicator_of_notMem (show x ∉ {x | |u x| < 2 * M} from hu2), smul_zero, smul_zero]
+
 /-- The zero-trace exterior maximum argument: if `u ≤ M` a.e. on the shell
 `3R/2 < |y - x₀| < 2R`, then `u ≤ M` a.e. on `|y - x₀| > 7R/4`. Test the product identity with
 the ramp `(min(u, 2M) - M)₊` and `φ = 1 - ψ`, `ψ` a radial cutoff equal to `1` on `B̄(x₀, 13R/8)`
@@ -193,21 +213,12 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
         (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) x := by
     filter_upwards [hZv, hv2v] with x h1 h2
     rw [h1, Function.comp_apply, h2, KB2_ramp_trunc_eq hM h2M]
+  have hPw := hasWeakGradient_congr_ae hP.1.2.2 hval.symm EventuallyEq.rfl
   have hgrad := weakGradient_ae_eq
     (fun i => KB2_locallyIntegrableOn_comp hpf (KB2_memLpLoc_of_memLp hpf hZS.2.1) i)
     (fun i => KB2_locallyIntegrableOn_comp hpf (KB2_memLpLoc_of_memLp hpf hP.1.2.1) i)
-    fun i φt hφt hct hst => by
-      have h1 := (hZS.2.2 i φt hφt hct hst).2.2
-      have h2 := (hP.1.2.2 i φt hφt hct hst).2.2
-      have h1' : ∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-          (kb2Ramp M ∘ ⇑v2.value) x * (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) x *
-            fderiv ℝ φt x (Pi.single i 1) =
-          -∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), (v2 - v1 - z).grad x i * φt x := by
-        rw [← h1]
-        refine integral_congr_ae ?_
-        filter_upwards [hval] with x hx
-        rw [hx]
-      exact neg_inj.1 (h1'.symm.trans h2)
+    fun i φt hφt hct hst =>
+      neg_inj.1 ((hZS.2.2 i φt hφt hct hst).2.2.symm.trans (hPw i φt hφt hct hst).2.2)
   have hHf : ∀ᵐ x ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))),
       (kb2Ramp M ∘ ⇑v2.value) x • ((fun y => (0 : Fin n → ℝ) -
         fun i => fderiv ℝ (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1)) x) +
@@ -225,21 +236,8 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
       · rw [not_or, not_lt, not_lt] at hx
         rw [KB2_ramp_of_le hM.le (h5 (by linarith [hx.1]) (by linarith [hx.2])), zero_smul]
     have t2 : (1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) x) • (deriv (kb2Ramp M)
-        (trunc (2 * M) h2M (u x)) • {x | |u x| < 2 * M}.indicator G x) = 0 := by
-      by_cases hu2 : |u x| < 2 * M
-      · have htr : trunc (2 * M) h2M (u x) = u x := by
-          unfold trunc
-          rw [abs_lt] at hu2
-          rw [min_eq_left hu2.2.le, max_eq_right hu2.1.le]
-        rw [htr, Set.indicator_of_mem (show x ∈ {x | |u x| < 2 * M} from hu2)]
-        rcases lt_trichotomy (u x) M with hlt | heq | hgt
-        · rw [KB2_deriv_ramp_of_lt hM.le hlt, zero_smul, smul_zero]
-        · rw [heq, KB2_deriv_ramp_self hM, zero_smul, smul_zero]
-        · by_cases hφx : 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) x = 0
-          · rw [hφx, zero_smul]
-          · rw [h4 hgt (lt_of_abs_lt hu2) hφx, smul_zero, smul_zero]
-      · rw [Set.indicator_of_notMem (show x ∉ {x | |u x| < 2 * M} from hu2), smul_zero,
-          smul_zero]
+        (trunc (2 * M) h2M (u x)) • {x | |u x| < 2 * M}.indicator G x) = 0 :=
+      KB2_smul_deriv_ramp_indicator hM h2M h4
     rw [t1, t2, add_zero]
   have hgrad0 : (v2 - v1 - z).grad =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
       0 := by

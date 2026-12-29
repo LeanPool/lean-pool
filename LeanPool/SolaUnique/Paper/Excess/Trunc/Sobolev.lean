@@ -164,7 +164,8 @@ private theorem truncFluxLp {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
   have he : ENNReal.ofReal ((p - 1) * q) / ENNReal.ofReal (p - 1) = ENNReal.ofReal q := by
     rw [mul_comm, ENNReal.ofReal_mul (by linarith : 0 ≤ q),
       ENNReal.mul_div_cancel_right (ENNReal.ofReal_pos.2 hp1).ne' ENNReal.ofReal_ne_top]
-  have hpow := hMG.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hpow := hMG.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [ENNReal.toReal_ofReal hp1.le, he] at hpow
   refine (((memLp_const (1 : ℝ)).add hpow).const_mul Λ).mono' hm ?_
   filter_upwards [hg] with x hx

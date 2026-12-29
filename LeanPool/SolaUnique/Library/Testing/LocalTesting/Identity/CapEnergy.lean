@@ -430,7 +430,8 @@ theorem KT3_residual {n : ℕ} (hn : 0 < n) {Q D : TopologicalSpace.Opens (Fin n
   have hf : MemLp (fun x => len (Gℓ x) ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (D : Set (Fin n → ℝ))) := by
     have hp1 : 0 < p - 1 := by linarith
-    have h := (PLaplace.memLp_len hGℓ).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (PLaplace.memLp_len hGℓ).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     refine h.congr_norm ?_ ?_
     · exact (PLaplace.continuous_len.comp_aestronglyMeasurable

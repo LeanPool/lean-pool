@@ -363,7 +363,7 @@ theorem UT2_ball_weakLimit (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
     calc ‖G x‖ ≤ len (G x) := PLaplace.norm_le_len _
       _ = ‖zl.grad x‖ := (PLaplace.norm_symm_eq_len (G x)).symm
   have hgradW : HasWeakGradient W v G := by
-    have h0 : HasWeakGradient W (⇑zl.value) (fun x i => zl.grad x i) := zl.2
+    have h0 : HasWeakGradient W (⇑zl.value) (fun x i => zl.grad x i) := zl.property
     exact PLaplace.hasWeakGradient_congr_ae_coord h0 hval (ae_of_all _ fun x i => rfl)
   refine ⟨G, k, C0, hk, hvW, hGW, hgradW, hHWn, fun i g hg => ?_⟩
   have hg' : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (W : Set (Fin n → ℝ))) := hg

@@ -1062,8 +1062,8 @@ theorem rd_base_inv_of_iso {N N' n : ℕ} {K : Subgroup (Perm (Fin N))}
     rw [this]
     exact p.symm_apply_apply u
   rw [h1, h2] at e
-  have hs := isInvariant_strSet hK g.1 g.2 ⟨j, hjN⟩ hlt'
-  change (g.1 ⟨j, hjN⟩).val < n at hs
+  have hs := isInvariant_strSet hK g.val g.property ⟨j, hjN⟩ hlt'
+  change (g.val ⟨j, hjN⟩).val < n at hs
   omega
 
 /-- **Tag `5`** (the Johnson fallback): through the group `P` re-based onto the cells, a branch

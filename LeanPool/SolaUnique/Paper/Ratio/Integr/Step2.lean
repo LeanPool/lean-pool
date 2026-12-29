@@ -89,7 +89,7 @@ private theorem cutoff_limit_integral {n : ℕ} {Q' : TopologicalSpace.Opens (Fi
     IntegrableOn e K ∧ (∫ x in K, e x) ≤ C := by
   let μ := volume.restrict (Q' : Set (Fin n → ℝ))
   let a (N : Ici (1 : ℝ)) x := η x * evenCutoffN N (zero_lt_one.trans_le N.2) (S x) * e x
-  have ha (N : Ici (1 : ℝ)) : Integrable (a N) μ := (hC N N.2).1
+  have ha (N : Ici (1 : ℝ)) : Integrable (a N) μ := (hC N N.property).1
   have hpos (N : Ici (1 : ℝ)) : 0 ≤ᵐ[μ] a N := by
     filter_upwards [hS, he] with x hs hx
     exact mul_nonneg (mul_nonneg (hη x) (cutoff_between _ hs).1) hx

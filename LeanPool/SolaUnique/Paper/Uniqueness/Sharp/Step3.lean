@@ -297,7 +297,9 @@ private theorem dual_tendsto_of_norm {E : Type*} [NormedAddCommGroup E] [NormedS
     Tendsto F atTop (𝓝 L) :=
   tendsto_iff_norm_sub_tendsto_zero.2 h
 
-private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+section SmoothAtHeight
+
+variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
     (hp : 2 < p) (hpn : p < (n : ℝ)) (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
@@ -338,11 +340,15 @@ private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
     (w : SobolevSpace Ω p)
     (hw : w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)))
     (Fw : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
-    (hFw' : ∀ v : ↥(P.testSubmodule Ω p),
-      Integrable (fun x => dot (B x (WithLp.ofLp (w.grad x)))
-        (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      Fw v = ∫ x in (Ω : Set (Fin n → ℝ)), dot (B x (WithLp.ofLp (w.grad x)))
-        (WithLp.ofLp ((v : SobolevSpace Ω p).grad x)))
+
+include P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol Du hDu ut hut μd μp μm hdec
+  hUt f Gℒ hrep Z S hInt hSlice k hk hkZ hkD hkU w hw Fw
+
+private theorem smooth_at_height
+    (hFw' : ∀ v : ↥(P.testSubmodule Ω p), Integrable (fun x => dot (B x (WithLp.ofLp (w.grad x)))
+      (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ Fw
+      v = ∫ x in (Ω : Set (Fin n → ℝ)), dot (B x (WithLp.ofLp (w.grad x))) (WithLp.ofLp ((v :
+      SobolevSpace Ω p).grad x)))
     (Lk : ℝ → ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
     (hcor : ∀ k (φ : ↥(P.testSubmodule Ω p)),
       let m := volume.restrict (Ω : Set (Fin n → ℝ))
@@ -529,6 +535,8 @@ private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
   refine ⟨η, hη, hIα, (hFw' η).1.congr hGrad, ?_, hEη⟩
   rw [← integral_congr_ae hGrad, ← (hFw' η).2]
   exact sub_eq_iff_eq_add.mp hEη
+
+end SmoothAtHeight
 
 private theorem corrected_loads {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]

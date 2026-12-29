@@ -69,7 +69,7 @@ variable {m : ℕ}
 def permIdx (σ : Perm (Fin m)) (v : ℕ) : ℕ := if h : v < m then (σ ⟨v, h⟩).val else v
 
 theorem permIdx_fin (σ : Perm (Fin m)) (x : Fin m) : permIdx σ x.val = (σ x).val := by
-  simp [permIdx, x.2]
+  simp [permIdx, x.isLt]
 
 theorem permIdx_injective (σ : Perm (Fin m)) : Function.Injective (permIdx σ) := by
   intro u v h
@@ -242,7 +242,7 @@ a tuple `S` of `x` to that of `σ(S)`. -/
 theorem get_q2bD_smul {m : ℕ} (σ : Perm (Fin m)) {Φx Φy S : List ℕ} (hS : S.Nodup)
     (hΦ : σ • setOf m Φx = setOf m Φy) (x : Fin m) :
     get (q2bD m Φy (S.map (permIdx σ))) (σ x).val = get (q2bD m Φx S) x.val := by
-  rw [get_q2bD (hS.map (permIdx_injective σ)) (σ x).2, get_q2bD hS x.2, ← permIdx_fin]
+  rw [get_q2bD (hS.map (permIdx_injective σ)) (σ x).2, get_q2bD hS x.isLt, ← permIdx_fin]
   have hΦx : permIdx σ x.val ∈ Φy ↔ x.val ∈ Φx := by
     rw [permIdx_fin, ← mem_setOf, ← mem_setOf, ← hΦ, show σ x = σ • x from rfl,
       Finset.smul_mem_smul_finset_iff]
@@ -705,7 +705,7 @@ theorem cj3_hq {M k : ℕ} {V : List ℕ} (hV : ∀ v ∈ V, v < M) (hnd : V.Nod
       · have hemp : (univ.filter fun v : Fin M => v.val ∉ C ∧ get (q3D M V C) v.val = c') =
             ∅ := by
           refine Finset.filter_eq_empty_iff.2 fun v _ ⟨hvC, hq⟩ => ?_
-          rw [get_q3D v.2] at hq
+          rw [get_q3D v.isLt] at hq
           simp only [hvC, ↓reduceIte] at hq
           split_ifs at hq <;> omega
         rw [hemp, card_empty]

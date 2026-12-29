@@ -67,7 +67,7 @@ private theorem weighted
     {Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval)}
     (hPi : ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
         cStar hset A E hAE
-      N N.2 (Pi N))
+      N N.property (Pi N))
     (hcv :
     ∀ φ : C_c(↥Q' × unitInterval, ℝ),
       Tendsto (fun N : Set.Ici (1 : ℝ) => ∫ z, φ z ∂(Pi N)) atTop
@@ -79,7 +79,7 @@ private theorem weighted
     {K : Set (Fin n → ℝ)} (hK : IsCompact K) (hq : K ⊆ (Q' : Set (Fin n → ℝ))) :
       Tendsto (fun N : Set.Ici (1 : ℝ) =>
           ENNReal.ofReal (1 / (N : ℝ)) *
-            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
               ENNReal.ofReal (|2 * ratioT v₁ v₂ cStar x - 1| ^ p * len (H₁ x + H₂ x) ^ p))
         atTop (𝓝 0) := by
   obtain ⟨η, hη, hk, hs, hval⟩ :=
@@ -102,7 +102,7 @@ private theorem weighted
   simp only [mul_zero, ENNReal.ofReal_zero, Function.comp_def] at hu
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hu (fun _ => zero_le)
   intro N
-  let D := ratioBand Q' v₁ v₂ cStar N N.2
+  let D := ratioBand Q' v₁ v₂ cStar N N.property
   let F := bandIntegrand Q' A v₁ v₂ cStar H₁ H₂ φ
   let W := fun x => H₁ x + H₂ x
   have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
@@ -156,7 +156,7 @@ theorem step6
     {Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval)}
     (hPi : ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
         cStar hset A E hAE
-      N N.2 (Pi N))
+      N N.property (Pi N))
     (hcv :
     ∀ φ : C_c(↥Q' × unitInterval, ℝ),
       Tendsto (fun N : Set.Ici (1 : ℝ) => ∫ z, φ z ∂(Pi N)) atTop
@@ -168,19 +168,19 @@ theorem step6
     ∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ (Q' : Set (Fin n → ℝ)) →
       Tendsto (fun N : Set.Ici (1 : ℝ) =>
           ENNReal.ofReal (1 / (N : ℝ)) *
-            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
               ENNReal.ofReal (|2 * ratioT v₁ v₂ cStar x - 1| ^ p * len (H₁ x + H₂ x) ^ p))
         atTop (𝓝 0) ∧
       Tendsto (fun N : Set.Ici (1 : ℝ) =>
           ENNReal.ofReal (1 / (N : ℝ)) *
-            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
               ENNReal.ofReal (len (ratioXi H₁ x - ratioZeta H₂ x) ^ p))
         atTop (𝓝 0) := by
   intro K hK hq
   have hw := weighted hset hAE (m := m) hPi hcv hK hq
   refine ⟨hw, ?_⟩
   let Z := ratioZ v₁ v₂ cStar H₁ H₂
-  let D := fun N : Set.Ici (1 : ℝ) => K ∩ ratioBand Q' v₁ v₂ cStar N N.2
+  let D := fun N : Set.Ici (1 : ℝ) => K ∩ ratioBand Q' v₁ v₂ cStar N N.property
   have hsmall := (lem_integr Q p hp hpn b A E I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar
     hset hAE m hm hpol).2.2.2.2.2 K hK hq
   have hz : Tendsto (fun N : Set.Ici (1 : ℝ) => ENNReal.ofReal (1 / (N : ℝ)) *

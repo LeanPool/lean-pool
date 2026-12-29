@@ -155,7 +155,32 @@ private theorem supported_signed_integral_le {X : Type*} [MeasurableSpace X]
     measureReal_restrict_apply MeasurableSet.univ, univ_inter,
     ← SignedMeasure.totalVariation_eq_variation] at h
 
-private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+/-- The flux term of the boundary cutoff, by Young's inequality. -/
+private theorem abs_cutoff_flux_le {n : ℕ} {p q s K y r : ℝ} (hpq : p.HolderConjugate q)
+    (hs : 0 < s) (hK : 0 ≤ K) (hy : 1 ≤ |y|) (hr : |r| ≤ 1) {A D : Fin n → ℝ}
+    (hD : ‖D‖ ≤ K / s) :
+    |r * dot A D| ≤ ((n : ℝ) * K) * (|y| ^ p / s ^ p + len A ^ q) := by
+  have hY := Real.young_inequality_of_nonneg (div_nonneg (abs_nonneg y) hs.le) (len_nonneg A) hpq
+  have hY' : (|y| / s) * len A ≤ |y| ^ p / s ^ p + len A ^ q := by
+    rw [Real.div_rpow (abs_nonneg _) hs.le] at hY
+    have hP : 0 ≤ |y| ^ p / s ^ p := by positivity
+    exact hY.trans (add_le_add (div_le_self hP hpq.lt.le)
+      (div_le_self (Real.rpow_nonneg (len_nonneg _) _) hpq.symm.lt.le))
+  calc |r * dot A D| ≤ |dot A D| := by
+        rw [abs_mul]
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hr (abs_nonneg _)
+    _ ≤ (n : ℝ) * (len A * (K / s)) :=
+      (abs_dot_le_mul_norm _ _).trans (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hD (len_nonneg _)) (by positivity))
+    _ = ((n : ℝ) * K) * ((1 / s) * len A) := by ring
+    _ ≤ ((n : ℝ) * K) * ((|y| / s) * len A) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+        (div_le_div_of_nonneg_right hy hs.le) (len_nonneg _)) (by positivity)
+    _ ≤ _ := mul_le_mul_of_nonneg_left hY' (by positivity)
+
+section BoundaryMassLimit
+
+variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -177,18 +202,18 @@ private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens
       (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G ℓ ε x) ∧
       Integrable (levelEnergyDensity a u G ℓ ε) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
       (∫ x in (Ω : Set (Fin n → ℝ)), levelEnergyDensity a u G ℓ ε x) ≤ M₀)
+
+include Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth u ut _hutm G m ℓ hℓ M₀ V hV W _hW hRamp
+
+private theorem level_boundary_mass_limit
     -- (eq:level-id) at the height k = ℓ + 1, with W representing T_k ū.
-    (hId : ∀ (ε : ℝ) (hε : 0 < ε), ε < 1 →
-      ∀ (φ : (Fin n → ℝ) → ℝ) (K : NNReal), LipschitzWith K φ →
-        (∃ C : ℝ, ∀ x, |φ x| ≤ C) →
-        Integrable (fun x => ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
-          dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
-          (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-        (∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x) =
-          (∫ᵛ x, φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x) ∂<•(m ((ℓ : ℝ) + 1))) -
-          ∫ x in (Ω : Set (Fin n → ℝ)),
-            ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
-              dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1))) :
+    (hId : ∀ (ε : ℝ) (hε : 0 < ε), ε < 1 → ∀ (φ : (Fin n → ℝ) → ℝ) (K : NNReal), LipschitzWith K φ
+      → (∃ C : ℝ, ∀ x, |φ x| ≤ C) → Integrable (fun x => ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by
+      positivity) (u x)) * dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single
+      i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ (∫ x in (Ω : Set (Fin n → ℝ)), φ x *
+      levelEnergyDensity a u G ℓ ε x) = (∫ᵛ x, φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x) ∂<•(m ((ℓ :
+      ℝ) + 1))) - ∫ x in (Ω : Set (Fin n → ℝ)), ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity)
+      (u x)) * dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1))) :
     let τ (s : ℝ) := sSup {t : ℝ | ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧
       t = ∫ x in (Ω : Set (Fin n → ℝ)), levelBoundaryCutoff Ω s x * levelEnergyDensity a u G ℓ ε x}
     Tendsto τ (𝓝[>] 0) (𝓝 0) ∧
@@ -328,28 +353,7 @@ private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens
             unfold r ramp
             rw [abs_of_nonneg (le_min zero_le_one (by positivity))]
             exact min_le_left _ _
-          have hy := Real.young_inequality_of_nonneg (div_nonneg (abs_nonneg (v.value x)) hs.le)
-            (len_nonneg (A x)) hpq
-          have hy' : (|v.value x| / s) * len (A x) ≤ Pval x + len (A x) ^ q := by
-            rw [Real.div_rpow (abs_nonneg _) hs.le] at hy
-            have hPval0 : 0 ≤ Pval x := by dsimp [Pval]; positivity
-            exact hy.trans (add_le_add (div_le_self hPval0 hp₁.le)
-              (div_le_self (Real.rpow_nonneg (len_nonneg _) _) hpq.symm.lt.le))
-          calc |L x| ≤ |dot (A x) (Dη x)| := by
-                 unfold L
-                 rw [abs_mul]
-                 simpa only [one_mul] using mul_le_mul_of_nonneg_right hr (abs_nonneg _)
-            _ ≤ (n : ℝ) * (len (A x) * ((K : ℝ) / s)) :=
-              (abs_dot_le_mul_norm _ _).trans (mul_le_mul_of_nonneg_left
-                (mul_le_mul_of_nonneg_left (hDηb x) (len_nonneg _)) (by positivity))
-            _ ≤ ((n : ℝ) * (K : ℝ)) * ((|v.value x| / s) * len (A x)) := by
-              rw [hv']
-              calc _ = ((n : ℝ) * (K : ℝ)) * ((1 / s) * len (A x)) := by ring
-                _ ≤ _ := by
-                  exact mul_le_mul_of_nonneg_left
-                    (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hℓ₁ hs.le)
-                      (len_nonneg _)) (by positivity)
-            _ ≤ _ := mul_le_mul_of_nonneg_left hy' (by positivity)
+          exact abs_cutoff_flux_le hpq hs K.2 (hℓ₁.trans hv'.ge) hr (hDηb x)
         · have hr0 : r (trunc k₀ hk₀ (u x)) = 0 := by
             apply (ramp_spec _ _ hε).1
             exact max_le (by dsimp [k₀]; linarith) ((min_le_left _ _).trans (le_of_not_gt hu))
@@ -392,9 +396,11 @@ private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens
       exact hηStrip s hs ε hε he (by linarith [show s < sΓ / 2 from hs'])
   exact ⟨hτlim, hηInt, hτle⟩
 
-/-- `lem:level#step3`: the boundary strip bound for all ramp widths
-in `(0, 1)` and the extension of (eq:Y-eq) to ambient tests in the Dirichlet problem. -/
-theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+end BoundaryMassLimit
+
+section LevelStep3
+
+variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -432,9 +438,15 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
           ∫ x in (Ω : Set (Fin n → ℝ)),
             ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
               dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
-    (hUpper : ∃ Y : SobolevSpace Ω p,
-      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        fun x => max (min (u x) ((ℓ : ℝ) + 1) - ℓ) 0)
+
+include Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth u ut hutm G m mstar hmstar ℓ hℓ M₀ V hV W
+  _hW hRamp hId
+
+/-- `lem:level#step3`: the boundary strip bound for all ramp widths
+in `(0, 1)` and the extension of (eq:Y-eq) to ambient tests in the Dirichlet problem. -/
+theorem lem_level.step3
+    (hUpper : ∃ Y : SobolevSpace Ω p, Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x =>
+      max (min (u x) ((ℓ : ℝ) + 1) - ℓ) 0)
     (ς : Measure ↥(Problem.dirichlet.carrier Ω)) [IsFiniteMeasure ς]
     -- Step 1 restricted to admissible tests.
     (hInterior : ∀ φ : (Fin n → ℝ) → ℝ, Problem.dirichlet.IsSmoothTest Ω φ →
@@ -623,6 +635,8 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
           fun x => hC x)
   rw [hsplit, VectorMeasure.integral_add_vectorMeasure (hi _) (hi _)] at hEq
   linarith
+
+end LevelStep3
 
 end PLaplace.Paper
 

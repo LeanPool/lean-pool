@@ -126,8 +126,8 @@ theorem subset_cellsOf_iff {m d : ℕ} {cs : List (List ℕ)} (hcs : (cs.map (se
   simp only [digits, List.mem_ofFn, Function.comp_apply, Finset.mem_univ, forall_const,
     forall_exists_index, forall_apply_eq_imp_iff, Toolkit.getB_markArr]
   refine forall_congr' fun i => ?_
-  rw [coe_cellSub, ← getD_eq_get, setOf_mem_cellsOf hcs hlt (y i).2]
-  exact ⟨fun h' => ⟨(y i).2, h'⟩, fun h' => h'.2⟩
+  rw [coe_cellSub, ← getD_eq_get, setOf_mem_cellsOf hcs hlt (y i).isLt]
+  exact ⟨fun h' => ⟨(y i).isLt, h'⟩, fun h' => h'.2⟩
 
 /-- **The colouring on codes is `daryCol`**, for duplicate-free cells and hyperedges `hs`
 (index lists) that are distinct as families of cells. -/
@@ -246,7 +246,7 @@ theorem card_filter_fin (v : ℕ) (Q : ℕ → Bool) :
     Finset.mem_range]
   constructor
   · rintro ⟨w, hw, rfl⟩
-    exact ⟨w.2, hw⟩
+    exact ⟨w.isLt, hw⟩
   · rintro ⟨hn, hq⟩
     exact ⟨⟨n, hn⟩, hq, rfl⟩
 
@@ -280,7 +280,7 @@ theorem bigTwins_decode {m d : ℕ} {cs : List (List ℕ)} (hcs : (cs.map (setOf
     exact hlt
   · rintro ⟨u, hu, rfl⟩
     obtain ⟨j, rfl⟩ := hb.2 u
-    refine ⟨j.val, ⟨j.2, ?_⟩, by rw [coe_cellSub, getD_eq_get]⟩
+    refine ⟨j.val, ⟨j.isLt, ?_⟩, by rw [coe_cellSub, getD_eq_get]⟩
     rw [hcard, hcnt] at hu
     exact hu
 

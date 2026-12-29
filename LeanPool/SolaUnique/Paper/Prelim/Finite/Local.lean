@@ -229,7 +229,7 @@ theorem lem_finite.local {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) 
             ∀ V : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure (V : Set (Fin n → ℝ))) →
               closure (V : Set (Fin n → ℝ)) ⊆ Q →
               Tendsto (fun k : Set.Ioi (0 : ℝ) =>
-                  eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.2 (u x)) (ENNReal.ofReal p)
+                  eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.property (u x)) (ENNReal.ofReal p)
                     (volume.restrict (V : Set (Fin n → ℝ)))) atTop (𝓝 0) ∧
               Tendsto (fun k : Set.Ioi (0 : ℝ) =>
                   eLpNorm ((k : ℝ)⁻¹ • G k) (ENNReal.ofReal p)
@@ -294,7 +294,7 @@ theorem lem_finite.local {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) 
         MemSobolevLoc Q p (le_of_lt (one_lt_two.trans hp)) (fun x => trunc k hk (u x)) (G k))
       (V : TopologicalSpace.Opens (Fin n → ℝ)) (hVc : IsCompact (closure (V : Set (Fin n → ℝ))))
       (hVQ : closure (V : Set (Fin n → ℝ)) ⊆ Q) :
-      Tendsto (fun k : Set.Ioi (0 : ℝ) => eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.2 (u x))
+      Tendsto (fun k : Set.Ioi (0 : ℝ) => eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.property (u x))
         (ENNReal.ofReal p) (volume.restrict (V : Set (Fin n → ℝ)))) atTop (𝓝 0) ∧
       Tendsto (fun k : Set.Ioi (0 : ℝ) => eLpNorm ((k : ℝ)⁻¹ • G k)
         (ENNReal.ofReal p) (volume.restrict (V : Set (Fin n → ℝ)))) atTop (𝓝 0) := by
@@ -308,38 +308,39 @@ theorem lem_finite.local {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) 
       map_val_Ioi_atTop 0 |>.le
     constructor
     · refine finite_local_tendsto_eLpNorm hp₀
-        (fun k => ((hG k k.2).1 V hVc hVQ).const_mul _) (b := fun k =>
+        (fun k => ((hG k k.property).1 V hVc hVQ).const_mul _) (b := fun k =>
           (k : ℝ)⁻¹ * ∫ x, |u x| ∂μV) ?_ ?_
       · simpa only [zero_mul, Function.comp_apply] using
           (tendsto_inv_atTop_zero.comp hcoe).mul_const (∫ x, |u x| ∂μV)
       · refine .of_forall fun k => ?_
-        have hI := (((hG k k.2).1 V hVc hVQ).const_mul (k : ℝ)⁻¹).integrable_norm_rpow
+        have hI := (((hG k k.property).1 V hVc hVQ).const_mul (k : ℝ)⁻¹).integrable_norm_rpow
           (ENNReal.ofReal_pos.2 hp₀).ne' ENNReal.ofReal_ne_top
         rw [ENNReal.toReal_ofReal hp₀.le] at hI
         rw [← integral_const_mul]
         refine integral_mono hI (hL1.abs.const_mul _) fun x => ?_
         have hkinv := inv_nonneg.mpr k.2.le
         rw [Real.norm_eq_abs, abs_mul, abs_of_pos (inv_pos.mpr k.2)]
-        have h1 : (k : ℝ)⁻¹ * |trunc k k.2 (u x)| ≤ 1 := by
+        have h1 : (k : ℝ)⁻¹ * |trunc k k.property (u x)| ≤ 1 := by
           calc
-            (k : ℝ)⁻¹ * |trunc k k.2 (u x)| ≤ (k : ℝ)⁻¹ * k :=
-              mul_le_mul_of_nonneg_left (abs_trunc_le_height k k.2 _) hkinv
+            (k : ℝ)⁻¹ * |trunc k k.property (u x)| ≤ (k : ℝ)⁻¹ * k :=
+              mul_le_mul_of_nonneg_left (abs_trunc_le_height k k.property _) hkinv
             _ = 1 := inv_mul_cancel₀ k.2.ne'
         exact (Real.rpow_le_self_of_le_one (mul_nonneg hkinv (abs_nonneg _)) h1 hp₁.le).trans
-          (mul_le_mul_of_nonneg_left (abs_trunc_le k k.2 _) hkinv)
+          (mul_le_mul_of_nonneg_left (abs_trunc_le k k.property _) hkinv)
     · obtain ⟨C, hC⟩ := hC _ hVc hVQ
       refine finite_local_tendsto_eLpNorm hp₀
-        (fun k => ((hG k k.2).2.1 V hVc hVQ).const_smul _) (b := fun k =>
+        (fun k => ((hG k k.property).2.1 V hVc hVQ).const_smul _) (b := fun k =>
           C * ((k : ℝ) ^ (-p) + (k : ℝ) ^ (-(p - 1)))) ?_ ?_
       · have ht := (tendsto_rpow_neg_atTop hp₀).add (tendsto_rpow_neg_atTop (sub_pos.mpr hp₁))
         simpa only [add_zero, mul_zero, Function.comp_def] using (ht.const_mul C).comp hcoe
       · filter_upwards [hcoe.eventually (eventually_ge_atTop (1 : ℝ))] with k hk
         have hkpow := Real.rpow_nonneg (inv_nonneg.mpr k.2.le) p
-        have hlen := (memLp_len (memLp_of_isCompact (hG k k.2).2.1 hVc hVQ)).integrable_norm_rpow
-          (ENNReal.ofReal_pos.2 hp₀).ne' ENNReal.ofReal_ne_top
+        have hlen :=
+          (memLp_len (memLp_of_isCompact (hG k k.property).2.1 hVc hVQ)).integrable_norm_rpow
+            (ENNReal.ofReal_pos.2 hp₀).ne' ENNReal.ofReal_ne_top
         rw [ENNReal.toReal_ofReal hp₀.le] at hlen
         simp only [norm_len] at hlen
-        have hI := (((hG k k.2).2.1 V hVc hVQ).const_smul (k : ℝ)⁻¹).integrable_norm_rpow
+        have hI := (((hG k k.property).2.1 V hVc hVQ).const_smul (k : ℝ)⁻¹).integrable_norm_rpow
           (ENNReal.ofReal_pos.2 hp₀).ne' ENNReal.ofReal_ne_top
         rw [ENNReal.toReal_ofReal hp₀.le] at hI
         calc
@@ -351,12 +352,11 @@ theorem lem_finite.local {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) 
             gcongr
             exact norm_le_len _
           _ ≤ ∫ x, (k : ℝ)⁻¹ ^ p * len (G k x) ^ p ∂μK :=
-            integral_mono_measure hμ
-              (.of_forall fun _ => mul_nonneg hkpow (Real.rpow_nonneg (len_nonneg _) p))
-                  (hlen.const_mul _)
+            integral_mono_measure hμ (.of_forall fun _ => mul_nonneg hkpow
+              (Real.rpow_nonneg (len_nonneg _) p)) (hlen.const_mul _)
           _ ≤ (k : ℝ)⁻¹ ^ p * (C * (1 + k)) := by
             rw [integral_const_mul]
-            exact mul_le_mul_of_nonneg_left (hC k k.2 hk (G k) (hG k k.2)) hkpow
+            exact mul_le_mul_of_nonneg_left (hC k k.property hk (G k) (hG k k.property)) hkpow
           _ = _ := by
             rw [← Real.rpow_neg_eq_inv_rpow, show -(p - 1) = -p + 1 by ring,
               Real.rpow_add_one k.2.ne']

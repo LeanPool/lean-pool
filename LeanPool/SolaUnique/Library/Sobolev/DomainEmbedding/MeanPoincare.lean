@@ -57,10 +57,10 @@ open ContinuousLinearMap Metric Set
 /-- The `W^{1,s}` norm is at most the sum of the value and gradient norms. -/
 theorem DC3_norm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
     (w : SobolevSpace Ω s) : ‖w‖ ≤ ‖w.value‖ + ‖w.grad‖ := by
-  have h : w.1 = WithLp.toLp _ (w.value, 0) + WithLp.toLp _ (0, w.grad) := by
+  have h : w.val = WithLp.toLp _ (w.value, 0) + WithLp.toLp _ (0, w.grad) := by
     rw [← WithLp.toLp_add, Prod.mk_add_mk, add_zero, zero_add]
     rfl
-  calc ‖w‖ = ‖w.1‖ := rfl
+  calc ‖w‖ = ‖w.val‖ := rfl
     _ ≤ ‖w.value‖ + ‖w.grad‖ := by
       rw [h]
       refine (norm_add_le _ _).trans (le_of_eq ?_)

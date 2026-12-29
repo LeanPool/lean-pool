@@ -70,12 +70,12 @@ theorem SR1_integral_eq_of_smoothTests {n : ℕ} (Q : TopologicalSpace.Opens (Fi
   have hK₀ : IsCompact K₀ := f.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hK₀Q : K₀ ⊆ (Q : Set (Fin n → ℝ)) := by
     rintro _ ⟨x, -, rfl⟩
-    exact x.2
+    exact x.property
   obtain ⟨L, hL, hK₀L, hLQ⟩ := exists_compact_between hK₀ Q.isOpen hK₀Q
   -- the zero extension of `f`
   let g : (Fin n → ℝ) → ℝ := fun y =>
     if h : y ∈ (Q : Set (Fin n → ℝ)) then f ⟨y, h⟩ else 0
-  have hgf : ∀ x : Q, g x = f x := fun x => dite_eq_left x.2
+  have hgf : ∀ x : Q, g x = f x := fun x => dite_eq_left x.property
   have hgK : ∀ y, y ∉ K₀ → g y = 0 := by
     intro y hy
     simp only [g]

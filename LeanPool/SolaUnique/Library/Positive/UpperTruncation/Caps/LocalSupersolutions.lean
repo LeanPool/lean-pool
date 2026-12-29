@@ -199,7 +199,7 @@ theorem UT2_memLp_of_finite_cover {n : ℕ} {F : Type*} [NormedAddCommGroup F] {
     obtain ⟨k, hk, hxk⟩ := Set.mem_iUnion₂.1 (hV hx)
     exact Set.mem_iUnion.2 ⟨⟨k, hk⟩, hxk⟩
   have hm : AEStronglyMeasurable f (volume.restrict (⋃ k : t, B k)) :=
-    aestronglyMeasurable_iUnion_iff.2 fun k => (hf k k.2).aestronglyMeasurable
+    aestronglyMeasurable_iUnion_iff.2 fun k => (hf k k.property).aestronglyMeasurable
   refine (hsum.restrict V).mono' (hm.mono_measure (Measure.restrict_mono hU le_rfl)) ?_
   refine ae_restrict_of_forall_mem hVm fun x hx => ?_
   obtain ⟨k, hk, hxk⟩ := Set.mem_iUnion₂.1 (hV hx)
@@ -218,7 +218,7 @@ theorem UT2_memLpLoc_of_cover {n : ℕ} {F : Type*} [NormedAddCommGroup F]
   have hloc : ∀ x : closure (V : Set (Fin n → ℝ)), ∃ i, ∃ ε > 0,
       Metric.ball (x : Fin n → ℝ) ε ⊆ (U i : Set (Fin n → ℝ)) := by
     intro x
-    obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hcov (hVQ x.2))
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hcov (hVQ x.property))
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (U i).isOpen x hi
     exact ⟨i, ε, hε, hball⟩
   choose j ε hε hball using hloc
@@ -433,7 +433,7 @@ theorem UT2_isSupersolution_of_local {n : ℕ} {Q : TopologicalSpace.Opens (Fin 
     ∃ G : (Fin n → ℝ) → (Fin n → ℝ), IsSupersolution Q p b v G := by
   have hloc' : ∀ x : (Q : Set (Fin n → ℝ)), ∃ U : TopologicalSpace.Opens (Fin n → ℝ),
       (x : Fin n → ℝ) ∈ U ∧ (U : Set (Fin n → ℝ)) ⊆ Q ∧
-        ∃ G : (Fin n → ℝ) → (Fin n → ℝ), IsSupersolution U p b v G := fun x => hloc x x.2
+        ∃ G : (Fin n → ℝ) → (Fin n → ℝ), IsSupersolution U p b v G := fun x => hloc x x.property
   choose U hxU hUQ G hG using hloc'
   obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
     (fun x : (Q : Set (Fin n → ℝ)) => (U x : Set (Fin n → ℝ))) fun x => (U x).isOpen

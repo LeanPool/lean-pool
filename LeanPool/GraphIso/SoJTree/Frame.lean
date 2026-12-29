@@ -1108,7 +1108,7 @@ theorem eQ_apply (hcs : (cs.map (setOf m)).Nodup) (u : Fin (m + cs.length)) :
 
 theorem eQ_inl (hcs : (cs.map (setOf m)).Nodup) (x : Fin m) :
     eQ hcs ⟨x.val, by omega⟩ = .inl x := by
-  simp [eQ_apply, eQf, x.2]
+  simp [eQ_apply, eQf, x.isLt]
 
 theorem eQ_eq_inl_iff (hcs : (cs.map (setOf m)).Nodup) (u : Fin (m + cs.length)) (x : Fin m) :
     eQ hcs u = .inl x ↔ u.val = x.val := by
@@ -1118,7 +1118,7 @@ theorem eQ_eq_inl_iff (hcs : (cs.map (setOf m)).Nodup) (u : Fin (m + cs.length))
     exact ⟨fun e => by rw [← e], fun e => Fin.ext e⟩
   · simp only [false_iff]
     intro e
-    exact h (e ▸ x.2)
+    exact h (e ▸ x.isLt)
 
 theorem eQ_eq_inr_iff (hcs : (cs.map (setOf m)).Nodup) (u : Fin (m + cs.length))
     (s : Finset (Fin m)) : eQ hcs u = .inr s ↔ m ≤ u.val ∧ cellAt m cs (u.val - m) = s := by
@@ -1180,15 +1180,15 @@ def arrOfD (N : ℕ) (f : ℕ → ℕ → ℕ) : Array ℕ :=
 
 theorem colOf_arrOfD (N : ℕ) (f : ℕ → ℕ → ℕ) (u v : Fin N) : colOf N (arrOfD N f) u v = f u v := by
   have hlt : u.val * N + v.val < N * N := by
-    have := u.2
-    have := v.2
+    have := u.isLt
+    have := v.isLt
     nlinarith
   rw [colOf, arrOfD, get, Array.getD_eq_getD_getElem?, List.getElem?_toArray, List.getElem?_map,
     List.getElem?_range hlt]
   simp only [Option.map_some, Option.getD_some]
-  have hN : 0 < N := by have := v.2; omega
-  rw [Nat.add_comm, Nat.add_mul_div_right _ _ hN, Nat.div_eq_of_lt v.2, Nat.zero_add,
-    Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt v.2]
+  have hN : 0 < N := by have := v.isLt; omega
+  rw [Nat.add_comm, Nat.add_mul_div_right _ _ hN, Nat.div_eq_of_lt v.isLt, Nat.zero_add,
+    Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt v.isLt]
 
 end Numbering
 
@@ -1282,12 +1282,12 @@ theorem relOf_rows {cs : List (List ℕ)} (hcs : (cs.map (setOf m)).Nodup) (F : 
     (hF : ∀ x, (F x).length = cs.length) (x : Fin m) {j : ℕ} (hj : j < cs.length) :
     relOf m cs ((List.range m).flatMap F).toArray x (setOf m (cs.getD j [])) =
       (F x).getD j false := by
-  rw [relOf_cell (getD_inj_of_nodup hcs) hj, getD_rows cs.length F hF x.2 hj]
+  rw [relOf_cell (getD_inj_of_nodup hcs) hj, getD_rows cs.length F hF x.isLt hj]
 
 theorem mem_setOf_range_filter (l : List ℕ) (x : Fin m) :
     x ∈ setOf m ((List.range m).filter fun y => y ∈ l) ↔ x.val ∈ l := by
   rw [mem_setOf, List.mem_filter, List.mem_range]
-  simp [x.2]
+  simp [x.isLt]
 
 theorem setOf_range_filter (l : List ℕ) :
     setOf m ((List.range m).filter fun y => y ∈ l) = setOf m l := by
@@ -1731,7 +1731,7 @@ theorem idxQ_none {ps : List ℕ} (hcs : (cs.map (setOf m)).Nodup) {u : Fin (m +
   split_ifs at h with h1 h2 h3
   · rw [eQ_apply, eQf, dite_eq_left h1, Finset.inl_mem_disjSum, mem_setOf]
     exact h2
-  · exact absurd u.2 h3
+  · exact absurd u.isLt h3
 
 /-- **`cQd` reads the classical refinement of `dlCont`** on all points and cells. -/
 theorem cQd_spec (hcs : (cs.map (setOf m)).Nodup) {ps : List ℕ} (hps : ∀ i ∈ ps, i < m)
@@ -1895,7 +1895,7 @@ theorem get_flatMap_range {n n' : ℕ} (g : ℕ → ℕ → ℕ) {u v : ℕ} (hu
 
 theorem fA_cQArr {ps : List ℕ} {k : ℕ} {W2 : Array ℕ} (u v : Fin (m + k)) :
     fA (offsArr (m + k)) (cQArr m ps k W2) u v = cQd m ps k W2 u v := by
-  rw [fA_offsArr, colOf, cQArr, get_flatMap_range _ u.2 v.2]
+  rw [fA_offsArr, colOf, cQArr, get_flatMap_range _ u.isLt v.isLt]
 
 theorem get2_rectArr {k : ℕ} (f : ℕ → ℕ → ℕ) {y j : ℕ} (hy : y < m) (hj : j < k) :
     get2 (rectArr m k f) y j = f y (m + j) := by
@@ -2453,7 +2453,7 @@ def sojAtD (m t : ℕ) (c : Array ℕ) (x : ℕ) : OutD ⊕ FrameD :=
 theorem get_rowD (c : Array ℕ) (x : ℕ) (y : Fin m) :
     get (rowD m c x) y.val = get c (x * m + y.val) := by
   rw [rowD, get, Array.getD_eq_getD_getElem?, List.getElem?_toArray, List.getElem?_map,
-    List.getElem?_range y.2]
+    List.getElem?_range y.isLt]
   rfl
 
 theorem setOf_range : setOf m (List.range m) = univ := by
@@ -2468,7 +2468,7 @@ theorem setOf_sojBigD (c : Array ℕ) {x : ℕ} (hx : x < m) :
   have hc := card_filter_setOf (m := m) List.nodup_range (fun z hz => List.mem_range.1 hz)
     (fun z => decide (get c (x * m + z) = get c (x * m + y.val)))
   simp only [decide_eq_true_eq, setOf_range] at hc
-  simp only [colOf, List.mem_range, y.2, true_and, decide_eq_true_eq, Finset.mem_univ]
+  simp only [colOf, List.mem_range, y.isLt, true_and, decide_eq_true_eq, Finset.mem_univ]
   rw [← hc]
   exact Iff.rfl
 

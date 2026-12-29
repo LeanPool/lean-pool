@@ -435,7 +435,7 @@ theorem N1_exists_lp_inner_density_norm_eq {α : Type*} [MeasurableSpace α] {μ
       hg_meas.aestronglyMeasurable (ae_of_all _ hconv)).trans
       (liminf_le_of_frequently_le' (Frequently.of_forall hbound_e))
   have hgmem : MemLp (n1Density hP L) (ENNReal.ofReal (p / (p - 1))) μ :=
-    hgLp.trans_lt ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero hQ0).2 (hgLp.trans_lt ENNReal.ofReal_lt_top)
   have hrep : ∀ f : Lp E (ENNReal.ofReal p) μ,
       L f = ∫ x, inner ℝ (hgmem.toLp _ x) (f x) ∂μ :=
     N1_eq_pairing hP L (hgmem.toLp _) (n1Density hP L) MeasurableSet.univ

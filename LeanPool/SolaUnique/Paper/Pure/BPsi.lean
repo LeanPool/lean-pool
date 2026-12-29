@@ -250,17 +250,17 @@ private theorem measurable_foldInverse (hO : IsFoldPatch Ω Ψ O) :
   classical
   let A : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) := Subtype.val ⁻¹' O
   have hA : MeasurableSet A := measurable_subtypeVal (foldPatch_measurableSet hO)
-  have hcont : Continuous fun x : A => Ψ.symm (x.1 : Fin (k + 1) → ℝ) :=
+  have hcont : Continuous fun x : A => Ψ.symm (x.val : Fin (k + 1) → ℝ) :=
     Ψ.continuousOn_symm.comp_continuous
-      (continuous_subtypeVal.comp continuous_subtypeVal) fun x => (hO.2.1 x.2).1
+      (continuous_subtypeVal.comp continuous_subtypeVal) fun x => (hO.2.1 x.property).1
   apply measurable_of_restrict_of_restrict_compl hA
   · convert hcont.measurable using 1
     funext x
-    exact ite_eq_left x.2
+    exact ite_eq_left x.property
   · have heq : (Aᶜ : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ)))).domRestrict
         (foldInverse Ω Ψ O) = fun _ => 0 := by
       funext x
-      exact ite_eq_right x.2
+      exact ite_eq_right x.property
     rw [heq]
     exact measurable_const
 
@@ -270,10 +270,10 @@ private theorem measurable_indicator_of_domRestrict {X : Type*} [MeasurableSpace
   apply measurable_of_restrict_of_restrict_compl hS
   · convert hf using 1
     funext x
-    exact Set.indicator_of_mem x.2 _
+    exact Set.indicator_of_mem x.property _
   · convert (measurable_const : Measurable fun _ : (Sᶜ : Set X) => (0 : ℝ)) using 1
     funext x
-    exact Set.indicator_of_notMem x.2 _
+    exact Set.indicator_of_notMem x.property _
 
 private theorem norm_indicator_le_of_bound {X : Type*} {S : Set X} {f : X → ℝ} {C : ℝ}
     (hC : ∀ x ∈ S, ‖f x‖ ≤ C) (x : X) : ‖S.indicator f x‖ ≤ max C 0 := by
@@ -375,17 +375,17 @@ theorem foldMeasure_integral_fold (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     rw [show F y = foldFunction Ω Ψ O hO φ y from rfl, foldFunction, ite_eq_left hy]
     unfold foldUpper
     split_ifs <;> rfl
-  have hmap : Continuous (fun y : S => (⟨Ψ (foldUpper y), hFO y.2⟩ : O)) := by
+  have hmap : Continuous (fun y : S => (⟨Ψ (foldUpper y), hFO y.property⟩ : O)) := by
     apply Continuous.subtype_mk
     refine Ψ.continuousOn.comp_continuous (continuous_foldUpper.comp continuous_subtypeVal) ?_
     intro y
-    obtain ⟨x, hx, heq⟩ := (mem_foldedPatch_iff hO y).1 y.2
+    obtain ⟨x, hx, heq⟩ := (mem_foldedPatch_iff hO y).1 y.property
     rw [← heq]
     exact Ψ.map_target (hO.2.1 hx).1
   have hm : Measurable (S.domRestrict F) := by
     convert hφ.comp hmap.measurable using 1
     funext y
-    exact hF y.2
+    exact hF y.property
   obtain ⟨C, hC⟩ := hφb
   obtain ⟨hL, _, hEq⟩ :=
     foldMeasure_integral Ω Ψ O hO α F hm ⟨C, fun y hy => hF hy ▸ hC _ (hFO hy)⟩
@@ -394,7 +394,8 @@ theorem foldMeasure_integral_fold (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
   have hi : α.IntegrableOn (fun x => φ x) (Subtype.val ⁻¹' O) := by
     have hm' : Measurable ((Subtype.val ⁻¹' O).domRestrict
         (fun x : ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) => φ x)) :=
-      hφ.comp ((measurable_subtypeVal.comp measurable_subtypeVal).subtype_mk (h := fun x => x.2))
+      hφ.comp ((measurable_subtypeVal.comp measurable_subtypeVal).subtype_mk (h :=
+          fun x => x.property))
     exact (VectorMeasure.integrable_indicator_iff hA).1
       (signed_integrable_of_bound α (measurable_indicator_of_domRestrict hA hm')
         (norm_indicator_le_of_bound fun x hx => hC x hx))

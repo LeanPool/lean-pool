@@ -217,7 +217,7 @@ theorem integral_qc_of_representsLoad {n : ℕ} (hn : 2 ≤ n)
       ¬ w₀ x = wt x}) := by
     refine isPolar_of_subset hPR2 ?_
     rintro _ ⟨x, hx, rfl⟩
-    exact ⟨x.2, hx⟩
+    exact ⟨x.property, hx⟩
   have hae : ∀ᵐ x : ↥(Problem.dirichlet.carrier Ω) ∂ν.totalVariation, w₀ x = wt x :=
     Capacity.ae_of_qe_of_diffuse hp _ hSm hdiff hqe2
   have hv : ν.variation = ν.totalVariation := (SignedMeasure.totalVariation_eq_variation ν).symm

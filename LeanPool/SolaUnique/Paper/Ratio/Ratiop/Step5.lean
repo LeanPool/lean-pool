@@ -123,7 +123,7 @@ theorem step5
     {Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval)}
     (hPi : ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
         cStar hset A E hAE
-      N N.2 (Pi N))
+      N N.property (Pi N))
     (hz : ∀ (s : ℕ → Set.Ici (1 : ℝ)), Tendsto s atTop atTop →
       ∀ P : Measure (↥Q' × unitInterval), IsLocallyFiniteMeasure P →
       (∀ φ : C_c(↥Q' × unitInterval, ℝ),

@@ -239,6 +239,267 @@ private theorem identities_open {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n :
     refine isPolar_mono ?_ hqe
     exact fun x hx => ⟨hx.1, fun he => hx.2 (zero_on_pos_of_trunc_product_zero he)⟩
 
+/-- Extension of Sobolev functions on `Ω` to a neighbourhood `N` of the closure, together with the
+comparison of quasi continuous functions on `N` with representatives on the closure. -/
+private theorem exists_closure_extensions {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 2 < p)
+    (hpn : p < (n : ℝ)) (Ω : Opens (Fin n → ℝ)) (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) :
+    ∃ (N : Opens (Fin n → ℝ)) (T : SobolevSpace Ω p → SobolevSpace N p)
+      (D : SobolevSpace N p → SobolevSpace Ω p),
+      IsFiniteMeasure (volume.restrict (N : Set (Fin n → ℝ))) ∧ (Ω : Set (Fin n → ℝ)) ⊆ N ∧
+      (∀ z, (D z).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] z.value) ∧
+      (∀ b, (T b).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] b.value) ∧
+      (∀ b, MemLp b.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →
+        MemLp (T b).value ⊤ (volume.restrict (N : Set (Fin n → ℝ)))) ∧
+      (∀ (z : SobolevSpace N p) (b : SobolevSpace Ω p) (g r : (Fin n → ℝ) → ℝ),
+        IsQuasiContinuousOn p (N : Set (Fin n → ℝ)) g →
+        g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] z.value →
+        z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] b.value →
+        IsQuasiRepOn p Problem.neumann Ω hb hL b r →
+        QuasiEverywhereOn p (closure (Ω : Set (Fin n → ℝ))) (fun x => r x = g x)) ∧
+      ∀ (b : SobolevSpace Ω p) (f : (Fin n → ℝ) → ℝ),
+        IsQuasiRepOn p Problem.neumann Ω hb hL b f →
+        ∃ g : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (N : Set (Fin n → ℝ)) g ∧
+          g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (T b).value ∧
+            Set.EqOn g f (closure (Ω : Set (Fin n → ℝ))) := by
+  have hp' : 1 < p := one_lt_two.trans hp
+  have hA := A1.{0} (n := n) hp hpn
+  let S := closure (Ω : Set (Fin n → ℝ))
+  have hSc : IsCompact S := Metric.isCompact_of_isClosed_isBounded isClosed_closure hb.closure
+  obtain ⟨N₀, hNo, hSN, _, hNc⟩ :=
+    exists_open_between_and_isCompact_closure hSc isOpen_univ (Set.subset_univ S)
+  let N : Opens (Fin n → ℝ) := ⟨N₀, hNo⟩
+  have hΩN : (Ω : Set (Fin n → ℝ)) ⊆ N := subset_closure.trans hSN
+  have : IsFiniteMeasure (volume.restrict (N : Set (Fin n → ℝ))) :=
+      P4_isFiniteMeasure_restrict hNc
+  obtain ⟨ζ, hζ, hζc, hζN, -, U₀, hUo, hSU, hUN, hζU⟩ :=
+    Capacity.Q5_exists_cutoff hNo hSc hSN
+  let U : Opens (Fin n → ℝ) := ⟨U₀, hUo⟩
+  have hΩU : (Ω : Set (Fin n → ℝ)) ⊆ U := subset_closure.trans hSU
+  obtain ⟨L, hLoc⟩ := X8_exists_localize N p hζ hζc hζN
+  obtain ⟨E, _, _, hE⟩ := exists_reflection_extension Ω hb hL p
+  obtain ⟨R, hR⟩ := exists_sobolev_restrict (V := N) (U := ⊤) (by simp) p
+  obtain ⟨D, hD⟩ := exists_sobolev_restrict (V := Ω) (U := N) hΩN p
+  have hres {a b : (Fin n → ℝ) → ℝ}
+      (h : a =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] b) :
+      a =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] b :=
+    ae_mono (Measure.restrict_mono hΩN le_rfl) h
+  have hcompare (z : SobolevSpace N p) (b : SobolevSpace Ω p) {g r : (Fin n → ℝ) → ℝ}
+      (hg : IsQuasiContinuousOn p (N : Set (Fin n → ℝ)) g)
+      (hgz : g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] z.value)
+      (hz : z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] b.value)
+      (hr : IsQuasiRepOn p Problem.neumann Ω hb hL b r) :
+      QuasiEverywhereOn p S (fun x => r x = g x) := by
+    obtain ⟨q, hq, -⟩ := hA.2.1.1 (L z)
+    have hLU : (L z).value =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] z.value := by
+      filter_upwards [ae_restrict_of_ae (s := (U : Set (Fin n → ℝ))) (hLoc z),
+        ae_restrict_mem U.isOpen.measurableSet] with x hx hxU
+      simp only [hx, hζU x hxU, one_mul]
+    have hLΩ : (L z).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] z.value :=
+      ae_mono (Measure.restrict_mono hΩU le_rfl) hLU
+    have hqL : q =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] (L z).value := ae_restrict_of_ae hq.2
+    have hgU : g =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] z.value :=
+      ae_mono (Measure.restrict_mono hUN le_rfl) hgz
+    exact quasiEverywhere_eq_trans hp' hSU (hr.2.2 (L z) q (hLΩ.trans hz) hq)
+      (hA.2.2.1 U q g (quasiContinuous_restrict (Set.subset_univ _) hq.1)
+        (quasiContinuous_restrict hUN hg) (hqL.trans (hLU.trans hgU.symm)))
+  have hext (b : SobolevSpace Ω p) (f : (Fin n → ℝ) → ℝ)
+      (hf : IsQuasiRepOn p Problem.neumann Ω hb hL b f) :
+      ∃ g : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (N : Set (Fin n → ℝ)) g ∧
+        g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (R (E b)).value ∧ Set.EqOn g f S := by
+    obtain ⟨q, hq, -⟩ := hA.2.1.1 (E b)
+    obtain ⟨g, hg, hgq, hgf⟩ := install_closure_values hp' hq.1 (hf.2.2 (E b) q (hE b).1 hq)
+    have hgb : g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (E b).value :=
+      ae_restrict_of_ae (hgq.trans hq.2)
+    exact ⟨g, quasiContinuous_restrict (Set.subset_univ _) hg, hgb.trans (hR (E b)).symm, hgf⟩
+  have hbounded (b : SobolevSpace Ω p)
+      (hb' : MemLp b.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))) :
+      MemLp (R (E b)).value ⊤ (volume.restrict (N : Set (Fin n → ℝ))) := by
+    let k := (eLpNorm b.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal
+    have hk : 0 ≤ k := ENNReal.toReal_nonneg
+    have hb₀ : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), -k ≤ b.value x ∧ b.value x ≤ k :=
+      (ae_abs_le_essSup hb').mono fun _ hx => abs_le.mp hx
+    have hEb := (hE b).2.2.2.1 (-k) k hb₀
+    refine MemLp.of_bound (Lp.aestronglyMeasurable _) k ?_
+    filter_upwards [ae_restrict_of_ae (s := (N : Set (Fin n → ℝ))) hEb, hR (E b)] with x h₁ h₂
+    rw [h₂, Real.norm_eq_abs]
+    exact abs_le.2 ⟨by simpa only [min_eq_left (neg_nonpos.mpr hk)] using h₁.1,
+      by simpa only [max_eq_left hk] using h₁.2⟩
+  exact ⟨N, fun b => R (E b), D, inferInstance, hΩN, hD, fun b => (hres (hR (E b))).trans (hE b).1,
+    hbounded, fun z b _ _ => hcompare z b, hext⟩
+
+/-- The clause of (q4) on `closure Ω`. -/
+private theorem identities_closure {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
+    letI : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
+    ∀ (Ω : Opens (Fin n → ℝ))
+      (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+      (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+      (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))),
+    ∀ (w v : SobolevSpace Ω p) (fw fv : (Fin n → ℝ) → ℝ),
+      IsQuasiRepOn p Problem.neumann Ω hΩb hΩL w fw →
+      IsQuasiRepOn p Problem.neumann Ω hΩb hΩL v fv →
+      (∀ fs : (Fin n → ℝ) → ℝ, IsQuasiRepOn p Problem.neumann Ω hΩb hΩL (w + v) fs →
+        QuasiEverywhereOn p (closure (Ω : Set (Fin n → ℝ))) (fun x => fs x = fw x + fv x)) ∧
+      (∀ (K : NNReal) (F : ℝ → ℝ), LipschitzWith K F →
+        (∃ Fw : SobolevSpace Ω p,
+          Fw.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => F (w.value x))) ∧
+        ∀ (Fw : SobolevSpace Ω p),
+          Fw.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => F (w.value x)) →
+        ∀ fF : (Fin n → ℝ) → ℝ, IsQuasiRepOn p Problem.neumann Ω hΩb hΩL Fw fF →
+          QuasiEverywhereOn p (closure (Ω : Set (Fin n → ℝ))) (fun x => fF x = F (fw x))) ∧
+      (MemLp w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →
+        MemLp v.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →
+        (∃ wv : SobolevSpace Ω p,
+          wv.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+            (fun x => w.value x * v.value x)) ∧
+        ∀ (wv : SobolevSpace Ω p),
+          wv.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => w.value x * v.value x) →
+          ∀ fwv : (Fin n → ℝ) → ℝ, IsQuasiRepOn p Problem.neumann Ω hΩb hΩL wv fwv →
+            QuasiEverywhereOn p (closure (Ω : Set (Fin n → ℝ)))
+              (fun x => fwv x = fw x * fv x)) ∧
+      (MemLp w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →
+        QuasiEverywhereOn p (closure (Ω : Set (Fin n → ℝ)))
+          (fun x => |fw x| ≤
+            (eLpNorm w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal)) ∧
+      ((∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 < v.value x → w.value x = 0) →
+        QuasiEverywhereOn p (closure (Ω : Set (Fin n → ℝ))) (fun x => 0 < fv x → fw x = 0)) := by
+  let : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
+  have hp' : 1 < p := one_lt_two.trans hp
+  intro Ω hb hc hL w v fw fv hfw hfv
+  let S := closure (Ω : Set (Fin n → ℝ))
+  obtain ⟨N, T, D, _, hΩN, hD, hT, hbounded, hcompare, hext⟩ :=
+    exists_closure_extensions hp hpn Ω hb hL
+  have hres {a b : (Fin n → ℝ) → ℝ}
+      (h : a =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] b) :
+      a =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] b :=
+    ae_mono (Measure.restrict_mono hΩN le_rfl) h
+  let W := T w
+  let V := T v
+  obtain ⟨g, hg, hgW, hgw⟩ := hext w fw hfw
+  obtain ⟨a, ha, haV, hav⟩ := hext v fv hfv
+  have hW : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value := hT w
+  have hV : V.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] v.value := hT v
+  have hcomp (K : NNReal) (F : ℝ → ℝ) (hF : LipschitzWith K F) :
+      (∃ z : SobolevSpace Ω p, z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => F (w.value x))) ∧
+      ∀ (z : SobolevSpace Ω p),
+        z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => F (w.value x)) →
+        ∀ fz, IsQuasiRepOn p Problem.neumann Ω hb hL z fz →
+          QuasiEverywhereOn p S (fun x => fz x = F (fw x)) := by
+    obtain ⟨Z, hZ⟩ := exists_sobolev_comp_on_finite W hF
+    have hZΩ : Z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => F (w.value x)) :=
+      (hres hZ).trans (hW.fun_comp F)
+    refine ⟨⟨D Z, (hD Z).trans hZΩ⟩, ?_⟩
+    intro z hz fz hfz
+    have hqe := hcompare Z z _ _ (quasiContinuous_comp hF.continuous hg)
+      ((hgW.fun_comp F).trans hZ.symm) (hZΩ.trans hz.symm) hfz
+    refine isPolar_mono ?_ hqe
+    exact fun x hx => ⟨hx.1, fun he => hx.2 (by simpa only [Function.comp_apply, hgw hx.1]
+        using he)⟩
+  refine ⟨?_, hcomp, ?_, ?_, ?_⟩
+  · intro fs hfs
+    have hsum : (fun x => g x + a x) =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (W + V).value := by
+      filter_upwards [hgW, haV, Lp.coeFn_add W.value V.value] with x hx hy hz
+      change g x + a x = (⇑(W.value + V.value)) x
+      rw [hx, hy, hz]
+      rfl
+    have hsumΩ : (W + V).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (w + v).value := by
+      filter_upwards [hres hsum.symm, hres hgW, hres haV, hW, hV, Lp.coeFn_add w.value v.value]
+        with x h₁ h₂ h₃ h₄ h₅ h₆
+      change (W + V).value x = (⇑(w.value + v.value)) x
+      change g x = W.value x at h₂
+      change a x = V.value x at h₃
+      rw [h₁, h₂, h₃, h₄, h₅, h₆, Pi.add_apply]
+    have hqc := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 + x.2)
+      (continuous_fst.add continuous_snd) hg ha
+    refine isPolar_mono ?_ (hcompare (W + V) (w + v) _ _ hqc hsum hsumΩ hfs)
+    exact fun x hx => ⟨hx.1, fun he => hx.2 (by simpa only [hgw hx.1, hav hx.1] using he)⟩
+  · intro hw hv
+    obtain ⟨Z, hZ, -⟩ := exists_sobolev_of_memSobolev_fact
+      (bounded_mul_jet Fact.out (memSobolev_of_sobolevSpace W) (memSobolev_of_sobolevSpace V)
+        (hbounded w hw) (hbounded v hv)).1
+    have hZΩ : Z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => w.value x * v.value x) := by
+      filter_upwards [hres hZ, hW, hV] with x hx h₁ h₂
+      rwa [h₁, h₂] at hx
+    refine ⟨⟨D Z, (hD Z).trans hZΩ⟩, ?_⟩
+    intro z hz fz hfz
+    have hqc := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
+      (continuous_fst.mul continuous_snd) hg ha
+    have hga : (fun x => g x * a x) =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] Z.value := by
+      filter_upwards [hgW, haV, hZ] with x h₁ h₂ hx
+      rw [h₁, h₂, hx]
+    refine isPolar_mono ?_ (hcompare Z z _ _ hqc hga (hZΩ.trans hz.symm) hfz)
+    exact fun x hx => ⟨hx.1, fun he => hx.2 (by simpa only [hgw hx.1, hav hx.1] using he)⟩
+  · intro hw
+    let k := (eLpNorm w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal
+    have hT : LipschitzWith 1 (fun t : ℝ => max (-k) (min t k)) :=
+      (LipschitzWith.id.min_const k).const_max (-k)
+    have hTw : w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => max (-k) (min (w.value x) k)) :=
+      (ae_abs_le_essSup hw).mono fun x hx => by
+        change |w.value x| ≤ k at hx
+        change w.value x = max (-k) (min (w.value x) k)
+        rw [min_eq_left (abs_le.mp hx).2, max_eq_right (abs_le.mp hx).1]
+    exact quasiEverywhere_abs_le_of_clamp_eq ENNReal.toReal_nonneg ((hcomp 1 _ hT).2 w hTw fw hfw)
+  · intro hzero
+    let F (t : ℝ) := min |t| 1
+    let H (t : ℝ) := max (min t 1) 0
+    have hF : LipschitzWith 1 F := by
+      simpa only [F, Real.norm_eq_abs] using
+        (lipschitzWith_one_norm (E := ℝ)).min_const 1
+    have hH : LipschitzWith 1 H := (LipschitzWith.id.min_const 1).max_const 0
+    obtain ⟨Zw, hZw⟩ := exists_sobolev_comp_on_finite W hF
+    obtain ⟨Zv, hZv⟩ := exists_sobolev_comp_on_finite V hH
+    have hbw : MemLp Zw.value ⊤ (volume.restrict (N : Set (Fin n → ℝ))) := by
+      refine MemLp.of_bound (Lp.aestronglyMeasurable _) 1 ?_
+      filter_upwards [hZw] with x hx
+      rw [hx, Function.comp_apply, Real.norm_eq_abs]
+      exact abs_le.2 ⟨(by norm_num : -(1 : ℝ) ≤ 0).trans (le_min (abs_nonneg _) zero_le_one),
+        min_le_right _ _⟩
+    have hbv : MemLp Zv.value ⊤ (volume.restrict (N : Set (Fin n → ℝ))) := by
+      refine MemLp.of_bound (Lp.aestronglyMeasurable _) 1 ?_
+      filter_upwards [hZv] with x hx
+      rw [hx, Function.comp_apply, Real.norm_eq_abs]
+      exact abs_le.2 ⟨(by norm_num : -(1 : ℝ) ≤ 0).trans (le_max_right _ _),
+        max_le (min_le_right _ _) zero_le_one⟩
+    obtain ⟨Z, hZ, -⟩ := exists_sobolev_of_memSobolev_fact
+      (bounded_mul_jet Fact.out (memSobolev_of_sobolevSpace Zw) (memSobolev_of_sobolevSpace Zv)
+        hbw hbv).1
+    have hzeroΩ : Z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        ((0 : SobolevSpace Ω p).value) := by
+      filter_upwards [hres hZ, hres hZw, hres hZv, hW, hV, hzero,
+        Lp.coeFn_zero (E := ℝ) (p := ENNReal.ofReal p) (μ := volume.restrict (Ω : Set (Fin n →
+            ℝ)))]
+        with x hz h₁ h₂ h₃ h₄ hx h₀
+      change ((0 : SobolevSpace Ω p).value x) = 0 at h₀
+      rw [hz, h₁, h₂, Function.comp_apply, Function.comp_apply, h₃, h₄, h₀]
+      by_cases hxv : 0 < v.value x
+      · simp [F, hx hxv]
+      · have hs : min (v.value x) 1 ≤ 0 := (min_le_left _ _).trans (le_of_not_gt hxv)
+        simp [H, max_eq_right hs]
+    have hqz := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
+      (continuous_fst.mul continuous_snd) (quasiContinuous_comp hF.continuous hg)
+      (quasiContinuous_comp hH.continuous ha)
+    have hae : (fun x => F (g x) * H (a x)) =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] Z.value
+        := by
+      filter_upwards [hgW, haV, hZw, hZv, hZ] with x h₁ h₂ h₃ h₄ hz
+      rw [hz, h₃, h₄, Function.comp_apply, Function.comp_apply, h₁, h₂]
+    have hClosure := (lem_qc.closure_representative p hp hpn).1 Ω hb hc hL
+    obtain ⟨f₀, hf₀, -⟩ := hClosure.1 (0 : SobolevSpace Ω p)
+    have hq₁ := hcompare Z 0 _ _ hqz hae hzeroΩ hf₀
+    have h0ae : (fun _ : Fin n → ℝ => (0 : ℝ)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (0 : SobolevSpace Ω p).value := (Lp.coeFn_zero _ _ _).symm
+    have hq₂ := hClosure.2 0 (fun _ => 0) continuous_const.continuousOn h0ae f₀ hf₀
+    refine isPolar_mono ?_ (isPolar_union hp' hq₁ hq₂)
+    intro x hx
+    by_cases he : f₀ x = F (g x) * H (a x)
+    · exact Or.inr ⟨hx.1, fun he' => hx.2 (fun hpos => by
+        have hprod := he.symm.trans he'
+        rw [hgw hx.1, hav hx.1] at hprod
+        exact zero_on_pos_of_trunc_product_zero hprod hpos)⟩
+    · exact Or.inl ⟨hx.1, he⟩
+
 /-- `lem:qc#identities`: clause (q4) of `lem:qc`, on `closure Ω` and on an
 open set `Q`. -/
 theorem lem_qc.identities {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
@@ -308,201 +569,7 @@ theorem lem_qc.identities {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
           (fun x => |fw x| ≤ (eLpNorm w ⊤ (volume.restrict (Q : Set (Fin n → ℝ)))).toReal)) ∧
       ((∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), 0 < v x → w x = 0) →
         QuasiEverywhereOn p (Q : Set (Fin n → ℝ)) (fun x => 0 < fv x → fw x = 0))) := by
-  let : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
-  have hp' : 1 < p := one_lt_two.trans hp
-  have hA := A1.{0} (n := n) hp hpn
-  constructor
-  · intro Ω hb hc hL w v fw fv hfw hfv
-    let S := closure (Ω : Set (Fin n → ℝ))
-    have hSc : IsCompact S := Metric.isCompact_of_isClosed_isBounded isClosed_closure hb.closure
-    obtain ⟨N₀, hNo, hSN, _, hNc⟩ :=
-      exists_open_between_and_isCompact_closure hSc isOpen_univ (Set.subset_univ S)
-    let N : Opens (Fin n → ℝ) := ⟨N₀, hNo⟩
-    have hΩN : (Ω : Set (Fin n → ℝ)) ⊆ N := subset_closure.trans hSN
-    have : IsFiniteMeasure (volume.restrict (N : Set (Fin n → ℝ))) :=
-        P4_isFiniteMeasure_restrict hNc
-    obtain ⟨ζ, hζ, hζc, hζN, -, U₀, hUo, hSU, hUN, hζU⟩ :=
-      Capacity.Q5_exists_cutoff hNo hSc hSN
-    let U : Opens (Fin n → ℝ) := ⟨U₀, hUo⟩
-    have hΩU : (Ω : Set (Fin n → ℝ)) ⊆ U := subset_closure.trans hSU
-    obtain ⟨L, hLoc⟩ := X8_exists_localize N p hζ hζc hζN
-    obtain ⟨E, _, _, hE⟩ := exists_reflection_extension Ω hb hL p
-    obtain ⟨R, hR⟩ := exists_sobolev_restrict (V := N) (U := ⊤) (by simp) p
-    obtain ⟨D, hD⟩ := exists_sobolev_restrict (V := Ω) (U := N) hΩN p
-    have hres {a b : (Fin n → ℝ) → ℝ}
-        (h : a =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] b) :
-        a =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] b :=
-      ae_mono (Measure.restrict_mono hΩN le_rfl) h
-    have hcompare (z : SobolevSpace N p) (b : SobolevSpace Ω p) {g r : (Fin n → ℝ) → ℝ}
-        (hg : IsQuasiContinuousOn p (N : Set (Fin n → ℝ)) g)
-        (hgz : g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] z.value)
-        (hz : z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] b.value)
-        (hr : IsQuasiRepOn p Problem.neumann Ω hb hL b r) :
-        QuasiEverywhereOn p S (fun x => r x = g x) := by
-      obtain ⟨q, hq, -⟩ := hA.2.1.1 (L z)
-      have hLU : (L z).value =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] z.value := by
-        filter_upwards [ae_restrict_of_ae (s := (U : Set (Fin n → ℝ))) (hLoc z),
-          ae_restrict_mem U.isOpen.measurableSet] with x hx hxU
-        simp only [hx, hζU x hxU, one_mul]
-      have hLΩ : (L z).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] z.value :=
-        ae_mono (Measure.restrict_mono hΩU le_rfl) hLU
-      have hqL : q =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] (L z).value := ae_restrict_of_ae hq.2
-      have hgU : g =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] z.value :=
-        ae_mono (Measure.restrict_mono hUN le_rfl) hgz
-      exact quasiEverywhere_eq_trans hp' hSU (hr.2.2 (L z) q (hLΩ.trans hz) hq)
-        (hA.2.2.1 U q g (quasiContinuous_restrict (Set.subset_univ _) hq.1)
-          (quasiContinuous_restrict hUN hg) (hqL.trans (hLU.trans hgU.symm)))
-    have hext (b : SobolevSpace Ω p) (f : (Fin n → ℝ) → ℝ)
-        (hf : IsQuasiRepOn p Problem.neumann Ω hb hL b f) :
-        ∃ g : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (N : Set (Fin n → ℝ)) g ∧
-          g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (R (E b)).value ∧ Set.EqOn g f S := by
-      obtain ⟨q, hq, -⟩ := hA.2.1.1 (E b)
-      obtain ⟨g, hg, hgq, hgf⟩ := install_closure_values hp' hq.1 (hf.2.2 (E b) q (hE b).1 hq)
-      have hgb : g =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (E b).value :=
-        ae_restrict_of_ae (hgq.trans hq.2)
-      exact ⟨g, quasiContinuous_restrict (Set.subset_univ _) hg, hgb.trans (hR (E b)).symm, hgf⟩
-    let W := R (E w)
-    let V := R (E v)
-    obtain ⟨g, hg, hgW, hgw⟩ := hext w fw hfw
-    obtain ⟨a, ha, haV, hav⟩ := hext v fv hfv
-    have hW : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value :=
-      (hres (hR (E w))).trans (hE w).1
-    have hV : V.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] v.value :=
-      (hres (hR (E v))).trans (hE v).1
-    have hbounded (b : SobolevSpace Ω p)
-        (hb' : MemLp b.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))) :
-        MemLp (R (E b)).value ⊤ (volume.restrict (N : Set (Fin n → ℝ))) := by
-      let k := (eLpNorm b.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal
-      have hk : 0 ≤ k := ENNReal.toReal_nonneg
-      have hb₀ : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), -k ≤ b.value x ∧ b.value x ≤ k :=
-        (ae_abs_le_essSup hb').mono fun _ hx => abs_le.mp hx
-      have hEb := (hE b).2.2.2.1 (-k) k hb₀
-      refine MemLp.of_bound (Lp.aestronglyMeasurable _) k ?_
-      filter_upwards [ae_restrict_of_ae (s := (N : Set (Fin n → ℝ))) hEb, hR (E b)] with x h₁ h₂
-      rw [h₂, Real.norm_eq_abs]
-      exact abs_le.2 ⟨by simpa only [min_eq_left (neg_nonpos.mpr hk)] using h₁.1,
-        by simpa only [max_eq_left hk] using h₁.2⟩
-    have hcomp (K : NNReal) (F : ℝ → ℝ) (hF : LipschitzWith K F) :
-        (∃ z : SobolevSpace Ω p, z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          (fun x => F (w.value x))) ∧
-        ∀ (z : SobolevSpace Ω p),
-          z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => F (w.value x)) →
-          ∀ fz, IsQuasiRepOn p Problem.neumann Ω hb hL z fz →
-            QuasiEverywhereOn p S (fun x => fz x = F (fw x)) := by
-      obtain ⟨Z, hZ⟩ := exists_sobolev_comp_on_finite W hF
-      have hZΩ : Z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => F (w.value x)) :=
-        (hres hZ).trans (hW.fun_comp F)
-      refine ⟨⟨D Z, (hD Z).trans hZΩ⟩, ?_⟩
-      intro z hz fz hfz
-      have hqe := hcompare Z z (quasiContinuous_comp hF.continuous hg)
-        ((hgW.fun_comp F).trans hZ.symm) (hZΩ.trans hz.symm) hfz
-      refine isPolar_mono ?_ hqe
-      exact fun x hx => ⟨hx.1, fun he => hx.2 (by simpa only [Function.comp_apply, hgw hx.1]
-          using he)⟩
-    refine ⟨?_, hcomp, ?_, ?_, ?_⟩
-    · intro fs hfs
-      have hsum : (fun x => g x + a x) =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (W + V).value := by
-        filter_upwards [hgW, haV, Lp.coeFn_add W.value V.value] with x hx hy hz
-        change g x + a x = (⇑(W.value + V.value)) x
-        rw [hx, hy, hz]
-        rfl
-      have hsumΩ : (W + V).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (w + v).value := by
-        filter_upwards [hres hsum.symm, hres hgW, hres haV, hW, hV, Lp.coeFn_add w.value v.value]
-          with x h₁ h₂ h₃ h₄ h₅ h₆
-        change (W + V).value x = (⇑(w.value + v.value)) x
-        change g x = W.value x at h₂
-        change a x = V.value x at h₃
-        rw [h₁, h₂, h₃, h₄, h₅, h₆, Pi.add_apply]
-      have hqc := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 + x.2)
-        (continuous_fst.add continuous_snd) hg ha
-      refine isPolar_mono ?_ (hcompare (W + V) (w + v) hqc hsum hsumΩ hfs)
-      exact fun x hx => ⟨hx.1, fun he => hx.2 (by simpa only [hgw hx.1, hav hx.1] using he)⟩
-    · intro hw hv
-      obtain ⟨Z, hZ, -⟩ := exists_sobolev_of_memSobolev_fact
-        (bounded_mul_jet Fact.out (memSobolev_of_sobolevSpace W) (memSobolev_of_sobolevSpace V)
-          (hbounded w hw) (hbounded v hv)).1
-      have hZΩ : Z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          (fun x => w.value x * v.value x) := by
-        filter_upwards [hres hZ, hW, hV] with x hx h₁ h₂
-        rwa [h₁, h₂] at hx
-      refine ⟨⟨D Z, (hD Z).trans hZΩ⟩, ?_⟩
-      intro z hz fz hfz
-      have hqc := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
-        (continuous_fst.mul continuous_snd) hg ha
-      have hga : (fun x => g x * a x) =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] Z.value := by
-        filter_upwards [hgW, haV, hZ] with x h₁ h₂ hx
-        rw [h₁, h₂, hx]
-      refine isPolar_mono ?_ (hcompare Z z hqc hga (hZΩ.trans hz.symm) hfz)
-      exact fun x hx => ⟨hx.1, fun he => hx.2 (by simpa only [hgw hx.1, hav hx.1] using he)⟩
-    · intro hw
-      let k := (eLpNorm w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal
-      have hT : LipschitzWith 1 (fun t : ℝ => max (-k) (min t k)) :=
-        (LipschitzWith.id.min_const k).const_max (-k)
-      have hTw : w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          (fun x => max (-k) (min (w.value x) k)) :=
-        (ae_abs_le_essSup hw).mono fun x hx => by
-          change |w.value x| ≤ k at hx
-          change w.value x = max (-k) (min (w.value x) k)
-          rw [min_eq_left (abs_le.mp hx).2, max_eq_right (abs_le.mp hx).1]
-      exact quasiEverywhere_abs_le_of_clamp_eq ENNReal.toReal_nonneg ((hcomp 1 _ hT).2 w hTw fw hfw)
-    · intro hzero
-      let F (t : ℝ) := min |t| 1
-      let H (t : ℝ) := max (min t 1) 0
-      have hF : LipschitzWith 1 F := by
-        simpa only [F, Real.norm_eq_abs] using
-          (lipschitzWith_one_norm (E := ℝ)).min_const 1
-      have hH : LipschitzWith 1 H := (LipschitzWith.id.min_const 1).max_const 0
-      obtain ⟨Zw, hZw⟩ := exists_sobolev_comp_on_finite W hF
-      obtain ⟨Zv, hZv⟩ := exists_sobolev_comp_on_finite V hH
-      have hbw : MemLp Zw.value ⊤ (volume.restrict (N : Set (Fin n → ℝ))) := by
-        refine MemLp.of_bound (Lp.aestronglyMeasurable _) 1 ?_
-        filter_upwards [hZw] with x hx
-        rw [hx, Function.comp_apply, Real.norm_eq_abs]
-        exact abs_le.2 ⟨(by norm_num : -(1 : ℝ) ≤ 0).trans (le_min (abs_nonneg _) zero_le_one),
-          min_le_right _ _⟩
-      have hbv : MemLp Zv.value ⊤ (volume.restrict (N : Set (Fin n → ℝ))) := by
-        refine MemLp.of_bound (Lp.aestronglyMeasurable _) 1 ?_
-        filter_upwards [hZv] with x hx
-        rw [hx, Function.comp_apply, Real.norm_eq_abs]
-        exact abs_le.2 ⟨(by norm_num : -(1 : ℝ) ≤ 0).trans (le_max_right _ _),
-          max_le (min_le_right _ _) zero_le_one⟩
-      obtain ⟨Z, hZ, -⟩ := exists_sobolev_of_memSobolev_fact
-        (bounded_mul_jet Fact.out (memSobolev_of_sobolevSpace Zw) (memSobolev_of_sobolevSpace Zv)
-          hbw hbv).1
-      have hzeroΩ : Z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          ((0 : SobolevSpace Ω p).value) := by
-        filter_upwards [hres hZ, hres hZw, hres hZv, hW, hV, hzero,
-          Lp.coeFn_zero (E := ℝ) (p := ENNReal.ofReal p) (μ := volume.restrict (Ω : Set (Fin n →
-              ℝ)))]
-          with x hz h₁ h₂ h₃ h₄ hx h₀
-        change ((0 : SobolevSpace Ω p).value x) = 0 at h₀
-        rw [hz, h₁, h₂, Function.comp_apply, Function.comp_apply, h₃, h₄, h₀]
-        by_cases hxv : 0 < v.value x
-        · simp [F, hx hxv]
-        · have hs : min (v.value x) 1 ≤ 0 := (min_le_left _ _).trans (le_of_not_gt hxv)
-          simp [H, max_eq_right hs]
-      have hqz := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
-        (continuous_fst.mul continuous_snd) (quasiContinuous_comp hF.continuous hg)
-        (quasiContinuous_comp hH.continuous ha)
-      have hae : (fun x => F (g x) * H (a x)) =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] Z.value
-          := by
-        filter_upwards [hgW, haV, hZw, hZv, hZ] with x h₁ h₂ h₃ h₄ hz
-        rw [hz, h₃, h₄, Function.comp_apply, Function.comp_apply, h₁, h₂]
-      have hClosure := (lem_qc.closure_representative p hp hpn).1 Ω hb hc hL
-      obtain ⟨f₀, hf₀, -⟩ := hClosure.1 (0 : SobolevSpace Ω p)
-      have hq₁ := hcompare Z 0 hqz hae hzeroΩ hf₀
-      have h0ae : (fun _ : Fin n → ℝ => (0 : ℝ)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          (0 : SobolevSpace Ω p).value := (Lp.coeFn_zero _ _ _).symm
-      have hq₂ := hClosure.2 0 (fun _ => 0) continuous_const.continuousOn h0ae f₀ hf₀
-      refine isPolar_mono ?_ (isPolar_union hp' hq₁ hq₂)
-      intro x hx
-      by_cases he : f₀ x = F (g x) * H (a x)
-      · exact Or.inr ⟨hx.1, fun he' => hx.2 (fun hpos => by
-          have hprod := he.symm.trans he'
-          rw [hgw hx.1, hav hx.1] at hprod
-          exact zero_on_pos_of_trunc_product_zero hprod hpos)⟩
-      · exact Or.inl ⟨hx.1, he⟩
-  · exact identities_open p hp hpn
+  exact ⟨identities_closure p hp hpn, identities_open p hp hpn⟩
 
 end PLaplace.Paper
 

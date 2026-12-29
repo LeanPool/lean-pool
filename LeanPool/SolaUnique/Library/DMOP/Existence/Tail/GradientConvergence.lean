@@ -289,15 +289,9 @@ theorem DE1_abs_trunc_eq {k : ℝ} (hk : 0 < k) {t : ℝ} (ht : k ≤ |t|) : |tr
   · rw [min_eq_right h, max_eq_right (by linarith), abs_of_pos hk]
   · rw [min_eq_left (by linarith), max_eq_left (by linarith), abs_neg, abs_of_pos hk]
 
-/-- Step 4, a.e. convergence of the gradients: energy solutions `w_j ∈ W^{1,p}_0(Ω)` of
-`-div a(x, Dw_j) = F_j - div g` with `‖F_j‖₁ ≤ B`, truncation estimates
-`‖D T_k w_j‖ₚ^p ≤ C k` and `w_j → u` a.e. have gradients that are Cauchy in measure, hence a
-subsequence of gradients converging a.e. Off `{|Dw_j| > λ} ∪ {|Dw_l| > λ}` (small by the level
-estimates and Poincaré), off `{|w_j - w_l| ≥ ε}` (small by convergence in measure) and off the
-exceptional set of `DE1_exists_defect_null`, a gap `|Dw_j - Dw_l| > η` forces a monotonicity defect
-`≥ 1/(m+1)`, whose set is small since `∫_{|w_j - w_l| < ε}` of the defect is at most
-`2 ε B` (`DE1_trunc_defect_le`). -/
-theorem DE1_exists_subseq_grad_ae {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+section SubseqGradAe
+
+variable {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     (hmono : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
@@ -320,8 +314,20 @@ theorem DE1_exists_subseq_grad_ae {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpac
         (fun x => if |(w j).value x| < k then (w j).grad x else 0) ∧
       ‖v.grad‖ ^ p ≤ C * k)
     {u : (Fin n → ℝ) → ℝ}
-    (hu : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => (w j).value x) atTop (𝓝 (u x))) :
+
+include hn hΩ hp ha hmono hF hFB hw heq hC
+
+/-- Step 4, a.e. convergence of the gradients: energy solutions `w_j ∈ W^{1,p}_0(Ω)` of
+`-div a(x, Dw_j) = F_j - div g` with `‖F_j‖₁ ≤ B`, truncation estimates
+`‖D T_k w_j‖ₚ^p ≤ C k` and `w_j → u` a.e. have gradients that are Cauchy in measure, hence a
+subsequence of gradients converging a.e. Off `{|Dw_j| > λ} ∪ {|Dw_l| > λ}` (small by the level
+estimates and Poincaré), off `{|w_j - w_l| ≥ ε}` (small by convergence in measure) and off the
+exceptional set of `DE1_exists_defect_null`, a gap `|Dw_j - Dw_l| > η` forces a monotonicity defect
+`≥ 1/(m+1)`, whose set is small since `∫_{|w_j - w_l| < ε}` of the defect is at most
+`2 ε B` (`DE1_trunc_defect_le`). -/
+theorem DE1_exists_subseq_grad_ae
+    (hu : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), Tendsto (fun j => (w j).value x) atTop (𝓝
+      (u x))) :
     ∃ (σ : ℕ → ℕ) (G : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)), StrictMono σ ∧
       ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
         Tendsto (fun j => (w (σ j)).grad x) atTop (𝓝 (G x)) := by
@@ -529,6 +535,8 @@ theorem DE1_exists_subseq_grad_ae {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpac
     {x | lam < ‖(w j).grad x‖} {x | lam < ‖(w l).grad x‖}
   change (volume.restrict (Ω : Set (Fin n → ℝ))).real _ ≤ δ
   linarith
+
+end SubseqGradAe
 
 end PLaplace.DMOP
 

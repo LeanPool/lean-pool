@@ -91,7 +91,7 @@ theorem tr_matches (hn : n ≤ N) (hn' : n ≤ N') (hK : IsInvariant K (strSet n
     {pts : List ℕ} (hpts : ∀ i ∈ pts, i < n) {x y : Fin N → ℕ} {x' y' : Fin N' → ℕ}
     (hx : ∀ j (hj : j < N) (hj' : j < N'), j < n → x' ⟨j, hj'⟩ = x ⟨j, hj⟩)
     (hy : ∀ j (hj : j < N) (hj' : j < N'), j < n → y' ⟨j, hj'⟩ = y ⟨j, hj⟩) (g : ↥K) :
-    Matches (ptsSet N pts) g.1 x y ↔ Matches (ptsSet N' pts) (θ g : Perm (Fin N')) x' y' := by
+    Matches (ptsSet N pts) g.val x y ↔ Matches (ptsSet N' pts) (θ g : Perm (Fin N')) x' y' := by
   have hgn : ∀ u : Fin N, u.val < n → (g.1 u).val < n := fun u hu => hK g.1 g.2 u hu
   constructor
   · intro h u hu

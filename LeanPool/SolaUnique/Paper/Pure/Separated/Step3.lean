@@ -77,7 +77,7 @@ private theorem collar_geometry {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
       rw [hempty] at hmem
       exact hmem.elim
     · have hcont : Continuous fun yz : ↥(Problem.dirichlet.carrier Ω) × (Fin n → ℝ) =>
-          len ((yz.1 : Fin n → ℝ) - yz.2) :=
+          len ((yz.val : Fin n → ℝ) - yz.property) :=
         A17_continuous_len_sub (continuous_subtypeVal.comp continuous_fst) continuous_snd
       obtain ⟨yz, hyz, hmin⟩ := ((hK i).prod hf).exists_isMinOn hne hcont.continuousOn
       have hy : (yz.1 : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ)) := yz.1.property
@@ -231,7 +231,8 @@ private theorem integrable_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
   obtain ⟨_, Λ, hcar, _, _, _, hstr⟩ := hb
   have hnorm := ((EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap.comp_memLp' hG).norm
   have hp₁ : 0 < p - 1 := by linarith
-  have hLp := hnorm.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hLp := hnorm.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [ENNReal.div_self (ENNReal.ofReal_ne_zero_iff.mpr hp₁) ENNReal.ofReal_ne_top,
     ENNReal.toReal_ofReal hp₁.le] at hLp
   have hdom : Integrable (fun x => Λ * len (G x) ^ (p - 1)) (volume.restrict (Ω : Set (Fin n →
@@ -273,7 +274,7 @@ private theorem cutoff_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
     ((ae_restrict_mem Ω.isOpen.measurableSet).mono fun x hx => hB x (subset_closure hx))
   have hηg : HasWeakGradient Ω η Dη := hasWeakGradient_of_contDiff hη
   obtain ⟨v, hv, -⟩ := exists_truncation k hk (z : SobolevSpace Ω p)
-  have hvzero := truncW_mem_zero k hk z.2 hv
+  have hvzero := truncW_mem_zero k hk z.property hv
   obtain ⟨M, hM, -⟩ := exists_mul_w1infty (r := p) hηm hDηm hηg
   let φ : zeroTraceSubspace Ω p := ⟨M v, mulW_mem_zero hηm hDηm hηg hvzero (hM v)⟩
   have hφ : (φ : SobolevSpace Ω p).value =ᵐ[μ] fun x => η x * trunc k hk (w x) := by
@@ -330,7 +331,7 @@ private theorem cutoff_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
   have hφG := ((memSobolev_of_sobolevSpace (φ : SobolevSpace Ω p)).2.1).integrable
     (by simpa using ENNReal.ofReal_le_ofReal (Fact.out : 1 ≤ p))
   have he := ae_eq_of_hasWeakGradient
-    (hasWeakGradient_congr_of_aeEq (φ : SobolevSpace Ω p).2 hφ (EventuallyEq.refl _ _)) hWG'
+    (hasWeakGradient_congr_of_aeEq (φ : SobolevSpace Ω p).property hφ (EventuallyEq.refl _ _)) hWG'
     (locallyIntegrableOn_of_locallyIntegrable_restrict hφG.locallyIntegrable)
     (locallyIntegrableOn_of_locallyIntegrable_restrict hHm.locallyIntegrable)
   rwa [inf_idem] at he

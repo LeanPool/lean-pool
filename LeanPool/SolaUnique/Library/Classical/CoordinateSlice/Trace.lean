@@ -11,6 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Classical.CoordinateSlice.Defs
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -488,7 +489,8 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
       (((hJQ t.val).integral_prod_right).sub ((hJQ s.val).integral_prod_right)) ?_
     filter_upwards [Lp.coeFn_sub (Uf t) (Uf s), hUf t, hUf s, hgood] with y h1 h2 h3 hy
     rw [h1, Pi.sub_apply, h2, h3,
-      show c y + V t.val y - (c y + V s.val y) = V t.val y - V s.val y by ring, hVdiff s.val t.val y hy]
+      show c y + V t.val y - (c y + V s.val y) = V t.val y - V s.val y by
+          ring, hVdiff s.val t.val y hy]
     refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)
     rw [integral_congr_ae (ae_of_all _ fun r => S1_norm_indicator_sub_eq hst _ r),
       integral_sub (hy.norm.indicator measurableSet_Iic) (hy.norm.indicator measurableSet_Iic)]
@@ -560,8 +562,10 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
     have hmem : ∀ x : Icc a b, x.val ∈ uIcc a b := fun x => by
       rw [uIcc_of_le hab.le]
       exact x.property
-    have e1 : V t.val y = ∫ r in a..t.val, g (r, y) := S1_integral_indicator_Iic t.property.1 t.property.2 _
-    have e2 : V s.val y = ∫ r in a..s.val, g (r, y) := S1_integral_indicator_Iic s.property.1 s.property.2 _
+    have e1 : V t.val y = ∫ r in a..t.val, g (r, y) :=
+        S1_integral_indicator_Iic t.property.1 t.property.2 _
+    have e2 : V s.val y = ∫ r in a..s.val, g (r, y) :=
+        S1_integral_indicator_Iic s.property.1 s.property.2 _
     rw [e1, e2, intervalIntegral.integral_interval_sub_left
       (hii.mono_set (uIcc_subset_uIcc left_mem_uIcc (hmem t)))
       (hii.mono_set (uIcc_subset_uIcc left_mem_uIcc (hmem s)))]

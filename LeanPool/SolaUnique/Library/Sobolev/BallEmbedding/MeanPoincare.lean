@@ -535,7 +535,7 @@ theorem poincare_ball_mean {n : ℕ} (hn : 1 ≤ n) (s : ℝ) [Fact (1 ≤ s)] :
       ((Lp.memLp (wj j).value).integrable hp1).congr hv
     have hg : ⇑(wj j).grad =ᵐ[volume.restrict (euclidBall x₀ R : Set (Fin n → ℝ))]
         e3Grad (fj j) := by
-      refine E3_grad_ae_eq hC hv (fun i => ?_) (wj j).2
+      refine E3_grad_ae_eq hC hv (fun i => ?_) (wj j).property
       exact IntegrableOn.locallyIntegrableOn (((EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp'
         (Lp.memLp (wj j).grad)).integrable hp1)
     have e1 : (fun x => (wj j).value x -

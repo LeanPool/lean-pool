@@ -52,7 +52,7 @@ private theorem pairing_sub_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n →
     apply eLpNormEssSup_le_of_ae_bound
     simpa only [Real.norm_eq_abs] using hz
   have hzTop : MemLp (z : SobolevSpace Ω p).value ⊤ m :=
-    hnorm.trans_lt ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 (hnorm.trans_lt ENNReal.ofReal_lt_top)
   have hamp : (eLpNorm (z : SobolevSpace Ω p).value ⊤ m).toReal ≤ t := by
     simpa only [ENNReal.toReal_ofReal ht.le] using ENNReal.toReal_mono ENNReal.ofReal_ne_top hnorm
   suffices ∃ (φ : ℕ → (Fin n → ℝ) → ℝ) (v : ℕ → P.testSubmodule Ω p),
@@ -251,6 +251,39 @@ private theorem truncation_energy_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin
   rw [integral_const_mul, integral_sub hi₁ hi₂, he₁, he₂, add_sub_add_right_eq_sub] at hmono
   exact hmono.trans (pairing_sub_le hΩb hΩc hΩL hp hpn hL₁ hL₂ z ht hz)
 
+private theorem dual_dimension_exponent {n : ℕ} {p : ℝ} (hp : 2 < p) (hpn : p < n) :
+    (n : ℝ) / ((n : ℝ) - 1) * (1 / sStar n p hp hpn) = 1 / (p - 1) := by
+  have hn : (0 : ℝ) < n := by linarith
+  have hn₁ : (1 : ℝ) < n := by linarith
+  have hp₁ : 0 < p - 1 := by linarith
+  dsimp [sStar]
+  field_simp [hn.ne', (sub_pos.2 hn₁).ne', hp₁.ne']
+
+/-- A power bound for the distribution function gives a weak-type bound for the supremum. -/
+private theorem weak_supremum_le {X : Type*} [MeasurableSpace X] {m : Measure X} {g : X → ℝ}
+    {C e d r β : ℝ} (hC : 0 < C) (he : 0 ≤ e) (hr : 0 < r) (hdr : d * (1 / r) = β)
+    (hdist : ∀ α : ℝ, 0 < α → m {x | α < g x} ≤ ENNReal.ofReal (C * e ^ d * α ^ (-r))) :
+    (⨆ (α : ℝ) (_ : 0 < α), ENNReal.ofReal α * (m {x | α < g x}) ^ (1 / r)) ≤
+      ENNReal.ofReal (C ^ (1 / r) * e ^ β) := by
+  refine iSup_le fun α => iSup_le fun hα => ?_
+  have hαr : -r * (1 / r) = -1 := by field_simp [hr.ne']
+  refine (mul_le_mul_right (ENNReal.rpow_le_rpow (hdist α hα) (by positivity)) _).trans_eq ?_
+  rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity),
+    ← ENNReal.ofReal_mul hα.le, Real.mul_rpow (by positivity) (by positivity),
+    Real.mul_rpow hC.le (Real.rpow_nonneg he _), ← Real.rpow_mul he, hdr,
+    ← Real.rpow_mul hα.le, hαr, Real.rpow_neg_one]
+  congr 1
+  rw [show α * (C ^ (1 / r) * e ^ β * α⁻¹) = (C ^ (1 / r) * e ^ β) * (α * α⁻¹) by ring,
+    mul_inv_cancel₀ hα.ne', mul_one]
+
+private theorem integral_rpow_eq_average {n : ℕ} {Ω : Set (Fin n → ℝ)}
+    (hV : 0 < volume.real Ω) {f : (Fin n → ℝ) → ℝ} (hf : ∀ x, 0 ≤ f x) (s : ℝ) :
+    (∫ x in Ω, f x) ^ s⁻¹ = volume.real Ω ^ (1 / s) * (⨍ x in Ω, f x) ^ (1 / s) := by
+  have hi : 0 ≤ ∫ x in Ω, f x := integral_nonneg hf
+  rw [setAverage_eq, smul_eq_mul, one_div,
+    ← Real.mul_rpow hV.le (mul_nonneg (inv_nonneg.2 hV.le) hi), ← mul_assoc,
+    mul_inv_cancel₀ hV.ne', one_mul]
+
 /-- `stablem`: truncation stability. For a Carathéodory
 field `B` with (growth), a load `ℒ ∈ V'` and energy solutions `U₁, U₂` for `(B, λ, ℒ)` and
 `(B, μ, ℒ)` with the same trace (Dirichlet) or zero mean (Neumann), `w = U₁ - U₂` and `c_w = 0`
@@ -410,24 +443,8 @@ theorem stablem {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   have hdist := hdistribution Ω hΩb w.value G hw₁ c_w e he hetests
   have hmoment := (hmoments Ω hΩb w.value G hw₁ c_w e he hetests).2
   have hweak : (⨆ (α : ℝ) (_ : 0 < α),
-      ENNReal.ofReal α * (m {x | α < len (G x)}) ^ (1 / r)) ≤ ENNReal.ofReal (C_w * e ^ β) := by
-    have hdr : d * (1 / r) = β := by
-      have hn : (0 : ℝ) < n := by linarith
-      have hn₁ : (1 : ℝ) < n := by linarith
-      have hp₁ : 0 < p - 1 := by linarith
-      dsimp [d, r, β, sStar]
-      field_simp [hn.ne', (sub_pos.2 hn₁).ne', hp₁.ne']
-    refine iSup_le fun α => iSup_le fun hα => ?_
-    have hαr : -r * (1 / r) = -1 := by field_simp [hr.ne']
-    refine (mul_le_mul_right (ENNReal.rpow_le_rpow (hdist α hα) (by positivity)) _).trans_eq ?_
-    rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity),
-      ← ENNReal.ofReal_mul hα.le, Real.mul_rpow (by positivity) (by positivity),
-      Real.mul_rpow hC_d.le (Real.rpow_nonneg he _), ← Real.rpow_mul he, hdr,
-      ← Real.rpow_mul hα.le, hαr, Real.rpow_neg_one]
-    congr 1
-    change α * (C_w * e ^ β * α⁻¹) = C_w * e ^ β
-    rw [show α * (C_w * e ^ β * α⁻¹) = (C_w * e ^ β) * (α * α⁻¹) by ring,
-      mul_inv_cancel₀ hα.ne', mul_one]
+      ENNReal.ofReal α * (m {x | α < len (G x)}) ^ (1 / r)) ≤ ENNReal.ofReal (C_w * e ^ β) :=
+    weak_supremum_le hC_d he hr (dual_dimension_exponent hp hpn) hdist
   have hgradNorm : eLpNorm (⇑w.grad) (ENNReal.ofReal s) m ≤ ENNReal.ofReal (C_g * e ^ β) := by
     have hwg : MemLp (⇑w.grad) (ENNReal.ofReal s) m :=
       (Lp.memLp w.grad).mono_exponent (ENNReal.ofReal_le_ofReal hsp)
@@ -436,14 +453,9 @@ theorem stablem {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     apply ENNReal.ofReal_le_ofReal
     have habs : (∫ x, ‖w.grad x‖ ^ s ∂m) ^ s⁻¹ =
         V ^ (1 / s) * (⨍ x in (Ω : Set (Fin n → ℝ)), len (G x) ^ s) ^ (1 / s) := by
-      have hi : 0 ≤ ∫ x, len (G x) ^ s ∂m :=
-        integral_nonneg fun x => Real.rpow_nonneg (len_nonneg (G x)) _
-      rw [setAverage_eq, smul_eq_mul, one_div,
-        ← Real.mul_rpow hV.le (mul_nonneg (inv_nonneg.2 hV.le) hi)]
-      change _ = (V * (V⁻¹ * ∫ x, len (G x) ^ s ∂m)) ^ s⁻¹
-      rw [← mul_assoc, mul_inv_cancel₀ hV.ne', one_mul]
-      simp only [G, norm_ofLp_eq_len]
-    rw [habs]
+      refine Eq.trans ?_
+        (integral_rpow_eq_average hV (fun x => Real.rpow_nonneg (len_nonneg (G x)) s) s)
+      simp only [G, m, norm_ofLp_eq_len]
     refine (mul_le_mul_of_nonneg_left hmoment (by positivity)).trans_eq ?_
     dsimp [C_g, β, r]
     ring

@@ -213,7 +213,7 @@ theorem lem_trunc.limiting_data {n : ℕ} (P : Problem) (Ω : TopologicalSpace.O
     | smul c f _ hf =>
       obtain ⟨l, hl⟩ := hf
       exact ⟨c * l, by simpa only [map_smul, smul_eq_mul] using tendsto_const_nhds.mul hl⟩
-  choose l hl using fun f : A => hconv f f.2
+  choose l hl using fun f : A => hconv f f.property
   let T : A →ₗ[ℝ] ℝ :=
     { toFun := l
       map_add' := fun f g => tendsto_nhds_unique (hl (f + g))
