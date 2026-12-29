@@ -866,7 +866,8 @@ theorem isZeroAtImInfty_slash {ω : Ω[K⁄ℂ]} (hω : ω ∈ AlgebraicCurve.re
   set e : ring N := den N K π
   have hb0 : (b : ℍ → ℂ) ≠ 0 := den_ne_zero N K f
   have he0 : (e : ℍ → ℂ) ≠ 0 := den_ne_zero N K π
-  have hid := hF a b c e a.property b.property c.property e.property hb0 he0 (by rw [hω', num_div_den, num_div_den])
+  have hid := hF a b c e a.property b.property c.property e.property hb0 he0 (by
+    rw [hω', num_div_den, num_div_den])
   have hrf : realq N K δ f = fun q => cfδ N δ (a : ℍ → ℂ) q / cfδ N δ (b : ℍ → ℂ) q := rfl
   have hrπ : realq N K δ π = fun q => cfδ N δ (c : ℍ → ℂ) q / cfδ N δ (e : ℍ → ℂ) q := rfl
   set κ : ℂ := 2 * ↑Real.pi * Complex.I / (N : ℝ) with hκ
