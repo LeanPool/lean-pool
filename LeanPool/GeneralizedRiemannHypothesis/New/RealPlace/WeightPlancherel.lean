@@ -42,7 +42,14 @@ lemma Gauge.floorMassLe_of_chart {f K} (hi : (unitriGroup (b + 1)).FixesLeft f) 
         measurableSet_vecsOfSize n, ← lintegral_indicator_le,
         ← lintegral_floorMeasure_mul_right le_top
         (by simp +contextual [indicator, hi]) ⟨c, ⟨⟩⟩, lintegral_le_of_ae_imp ae_floorMeasure_mem]
-      grind [orbitPoint_mem_vecsOfSize, hasMatSize_box, indicator, zero_le]
+      intro σ hσ
+      by_cases near : F.IsNear (b + 1) (σ * (ξ * g))
+      · have size := orbitPoint_mem_vecsOfSize hσ (Γ.hasMatSize_box k) near
+        rw [indicator_of_mem (by simpa [mul_assoc] using near), indicator_of_mem (by exact size),
+          mul_assoc]
+        exact h σ hσ
+      · rw [indicator_of_notMem (by simpa [mul_assoc] using near)]
+        exact bot_le
 
 /-- In a gauge of exponent s, for a position x, a < ϱ and any g, the θ_a-integral of
 vol(𝔤_{a+1}(σg, σgx))^{−s} over the σ with σg near at a+1 is at most Λ^{10⁴(ϱ+1)}. -/
@@ -71,7 +78,7 @@ lemma Gauge.floorMassLe_one b {M} (e : Γ.HasFibreBound b (F.floorQuadric b) 7 M
 at the unit of the level and c is the Plancherel constant of the place. -/
 noncomputable abbrev Gauge.floorConst l := F.floorModulus l * P.c ^ card ι * Γ.Λ ^ (4600 * 𝔰.n)
 
-attribute [-simp] InvMemClass.coe_inv Subgroup.coe_inv in
+attribute [-simp] InvMemClass.coe_inv in
 /-- In a gauge, let j ≤ ϱ and g be near at j. The η_{<j}-integral of the weight ℘_j of the pair
 (g, νy), over the ν with g⁻¹νy in `Gauge.positionsOfSize`, is at most ∏_{l<j} K_l, where K_l =
 `Gauge.floorConst`. -/
@@ -148,7 +155,6 @@ private lemma Gauge.lintegral_invWeight_of_box {z : T.G} (hz : z ∈ F.boxSet)
                   revert i
                   simp [level]
                   lia))] <;> simp [mulVec_apply_eq_sum, weylElem, weylOn, level]
-        lia
     · exact Or.inl Level.floorWeight_ne_zero_and_ne_top.1
     · exact Or.inl Level.floorWeight_ne_zero_and_ne_top.2
 
@@ -198,7 +204,7 @@ lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSiz
   obtain ⟨⟨Z, _, ζ, _, K, μ, _, ⟨_, rfl⟩, o, c, _, hμ, l⟩, A, _, e⟩ := Γ.hasFibreBound_floorQuadric,
     exists_factor_orbitPoint b (Φ :=
     f) (by fun_prop) (by simp +contextual [f, hk.upperPairing_invariant])
-  let r v := (v, (Γ.vecsOfSize (j + 6)).indicator (A <| t⁻¹.1.1 *ᵥ ·) v)
+  let r v := (v, (Γ.vecsOfSize (j + 6)).indicator (A <| t⁻¹.val.val *ᵥ ·) v)
   have : Measurable r := by fun_prop (disch := apply measurableSet_vecsOfSize)
   have H := (IdentDistrib.of_ae_eq (f := fun σ ↦ (t *ᵥ orbitPoint b σ, f σ)) (by fun_prop) (s.mp
     (ae_floorMeasure_mem.mono (by simp +contextual [r, indicator, not_imp_comm, *])))).trans

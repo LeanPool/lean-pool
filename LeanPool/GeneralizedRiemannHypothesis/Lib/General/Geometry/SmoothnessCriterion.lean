@@ -132,14 +132,15 @@ lemma smooth_of_immersion {d : ℕ} {X : Scheme} {R : CommRingCat} {b : Fin d �
     simpa [← hτ.fst_comp, specMap] using
       congr(specMap $((FormallyUnramified.of_surjective π hπ).ext'
         _ ⟨2, kerIdeal_sq ℂ ℂ⟩
-        ⟨(inlHom ..).comp ((fstHom ..).toRingHom.comp τ.hom), fun Q ↦ by
-          have := And.intro (hτ.comp_base_eq hs) (hτ W <| z ·)
-          simp [derivative, values, ← hρ, ← map_comp_assoc, ← Spec.map_comp,
-            _root_.funext_iff] at this h0
-          apply Q.induction_on <;>
-            simp +contextual [A, evaluation, algebraMap_toAlgebra, algebraMap_eq_inl,
-              IsScalarTower.algebraMap_apply A B, *]⟩
-        ⟨τ.hom, by tauto⟩ (by tauto)).toRingHom ≫ _)
+        { toRingHom := (inlHom ..).comp ((fstHom ℂ ℂ ℂ).toRingHom.comp τ.hom)
+          commutes' := fun Q ↦ by
+            have := And.intro (hτ.comp_base_eq hs) (hτ W <| z ·)
+            simp [derivative, values, ← hρ, ← map_comp_assoc, ← Spec.map_comp,
+              _root_.funext_iff] at this h0
+            apply Q.induction_on <;>
+              simp +contextual [A, evaluation, algebraMap_toAlgebra, algebraMap_eq_inl,
+                IsScalarTower.algebraMap_apply A B, *] }
+        { toRingHom := τ.hom, commutes' := by tauto } (by tauto)).toRingHom ≫ _)
   have faithful : FaithfulSMul A V := (faithfulSMul_iff_algebraMap_injective A V).2
     (.of_ker _ fun Q hQ ↦ MvPolynomial.map_injective _ hi (MvPolynomial.funext (by
       intro w

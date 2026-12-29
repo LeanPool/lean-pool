@@ -325,7 +325,7 @@ lemma RealPlaceSizes.haarRatio_spec : (hF.haarRatio ≠ 0 ∧ hF.haarRatio ≠ �
   · intro f measurableF invariant
     simpa using (identDistrib_orbitMeasure_of_unfold (.id _) (.comp ⟨measurable_mul,
       n⟩ (.comp (.prod ⟨by fun_prop, rfl⟩ (.id _)) measurePreserving_swap)) measurableF
-      measurable_id (invariant _ ·.2)).lintegral_eq.symm
+      measurable_id (invariant _ ·.property)).lintegral_eq.symm
 
 
 instance :

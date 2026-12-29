@@ -93,14 +93,14 @@ lemma trans (h : IsCohomDense F V) (k : IsCohomDense F (U.preimage V.ι)) : IsCo
 /-- If the subfunctor U of Y is dense for F and V is a subfunctor of Y containing U, then V is
 dense for F. -/
 lemma mono (h : IsCohomDense F U) (hU : U ≤ V) : IsCohomDense F V :=
-  h.trans (of_top_le (fun _ ↦ hU · ·.2))
+  h.trans (of_top_le (fun _ ↦ hU · ·.property))
 
 lemma of_preimage_le (h : IsCohomDense F U) p {W} : U.preimage p ≤ W → @IsCohomDense C _ E F W :=
   (h.preimage p).mono
 
 /-- If the subfunctors U and V of Y are both dense for F, then so is their intersection U ∩ V. -/
 lemma inf (h : IsCohomDense F U) (k : IsCohomDense F V) : IsCohomDense F (U ⊓ V) :=
-  h.trans (k.of_preimage_le _ fun _ ↦ (⟨·.2, ·⟩))
+  h.trans (k.of_preimage_le _ fun _ ↦ (⟨·.property, ·⟩))
 
 end IsCohomDense
 
@@ -130,7 +130,8 @@ uniquely through z, then z represents U: the map Hom(L,D) → U(D) is bijective 
 lemma pointMap_bijective_of_existsUnique {L} (U : Subfunctor (reprBy A)) (z : U.toFunctor L) (h :
   ∀ D y, .up y ∈
   U D → ∃! a, z.val.down ≫ a = y) : AllBijective (pointMap z ·) := fun D ↦ .of_existsUnique _
-  ((Equiv.ulift.existsUnique_congr fun _ ↦ Subtype.ext_iff.trans ULift.ext_iff).2 <| h D _ ·.2)
+  ((Equiv.ulift.existsUnique_congr fun _ ↦ Subtype.ext_iff.trans ULift.ext_iff).2 <| h D _
+      ·.property)
 
 /-- Let f: E → B be a map to a commutative ring with `IsComparableRing` f, and g an element
 outside a maximal ideal m of B. Then some idempotent e of E has f(e) ∉ m and g ∣ f(e). -/
