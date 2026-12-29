@@ -13,9 +13,10 @@ Examples: [warm main run](https://github.com/LeanPool/lean-pool/actions/runs/352
 ## Cache ownership
 
 Lean CI saves the toolchain and pinned dependencies under `LeanDependencies-v1`,
-keyed by OS, toolchain, and dependency manifest. The separate `LeanPoolBuild-v1`
-cache contains only `.lake/build`, with the build configuration and commit in
-its key. All consumers use the same paths and compatibility keys. Preflight and
+keyed by OS, toolchain, and dependency manifest. The separate `LeanPoolBuild-v2`
+cache contains only `.lake/build`, as one filesystem image, with the build
+configuration and commit in its key. All consumers use the same paths and
+compatibility keys. Preflight and
 Mathlib documentation restore only dependencies. Existing `Lake-` caches expire
 normally; the first run after this migration must seed the new namespaces.
 
@@ -215,6 +216,47 @@ took 826 and 1103 seconds one after the other, and 709 and 988 seconds side by
 side. The restores alone vary more than that between runners, by 300 seconds in
 these four jobs, so the time of the deletions themselves is the better estimate.
 
+### The pool build as one file
+
+A restore spent two to three minutes on the download and seven to eight on
+creating two million files. A job already keeps `.lake` on a btrfs filesystem in
+one file (see below), so main now saves that file (`save-pool-build`) and
+`restore-pool-build` mounts it in place of the empty one.
+
+The Actions cache is a poor place for it. `actions/cache` writes what it
+downloads to the disk and then unpacks it to the disk again. All its requests use
+one link that expires after ten minutes, which a slow runner needs longer than.
+So the file is an uncompressed workflow artifact, and `fetch.py` reads ranges of
+it in parallel, straight into place, with a new link when the old one ages. The
+cache keeps the number of the artifact under the key of the build: lookups by
+prefix, the trust in main's entries only and pruning work as before.
+
+Six runners fetched the whole build in one run
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52597565824)), after a
+seventh had restored the archive of files that main saves today:
+
+| | Restore |
+|---|---|
+| Archive of files (31.6 GB) | 1002 s |
+| Image in an artifact (40.9 GB), eastus | 102, 102 s |
+| Image in an artifact, other regions | 192, 202, 203, 203 s |
+| Image in the cache, on four earlier runners | 161 s less than the archive, on average |
+
+The network sets the pace: 8, 16 and 32 requests at once were equally fast. A scrub
+found every block of the six copies intact. Writing the image took 12 seconds and
+the upload 343, on main only. The build no longer counts against the cache limit.
+Cache maintenance deletes an image together with the cache entry that names it,
+and GitHub deletes it after 30 days otherwise.
+
+A few things did not help. Eight smaller archives unpacked four at a time took 385
+to 502 seconds, and a squashfs image was not finished after 100 minutes.
+
+`restore-pool-build` falls back to an archive (`LeanPoolBuild-v1`) while main has
+saved no image. The last archive is kept until `exposition-verify.yml` reads images
+too. The archives and the fallback, there and in `proof-profile.yml`, can then go.
+
+### Packing and checkout
+
 Packing the projects of a pull request walked the whole build output, for 80 to
 96 seconds. It now visits only those projects.
 
@@ -264,10 +306,9 @@ that differed only in this, the 79 GiB build and the dependencies left 101 GiB
 of the disk free where the plain disk had 30. The restore step took 489
 seconds against 624, the build that followed 730 against 848, and reading and
 compressing the build as a cache save does 222 against 386; Lake recompiled
-no pool module in either. The caches keep their format: a restore unpacks
-into the filesystem and a save reads from it, so a job with and a job without
-it can share a cache. Hard links and renames between the build and the
-staging directories beside it stay inside one filesystem.
+no pool module in either. Hard links and renames between the build and the
+staging directories beside it stay inside one filesystem. Since December 29,
+2026 the pool build cache is that filesystem itself.
 Workflow Lint requires the mount, from the action or an exact inline copy of
 its script, before every restore of the pool build.
 `report-disk-headroom` prints what the filesystem holds when a job ends.

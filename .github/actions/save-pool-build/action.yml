@@ -1,0 +1,87 @@
+name: Save pool build
+description: >-
+  Save `.lake/build` for `restore-pool-build` as one file: the compressed
+  filesystem that a job keeps `.lake` on. The file is a workflow artifact, and
+  the Actions cache holds only its number, under the key that identifies the
+  build. Everything else in `.lake` is deleted and `.lake` is unmounted, so no
+  step that needs a build may follow.
+inputs:
+  revision:
+    description: Identity of the Lean sources, from `lean_pool.ci_cache revision`.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Keep only the pool build and cut the file to its size
+      shell: bash
+      run: |
+        set -euo pipefail
+        lake="$GITHUB_WORKSPACE/.lake"
+        image="$RUNNER_TEMP/lean-pool-lake.btrfs"
+        find "$lake" -mindepth 1 -maxdepth 1 ! -name build -exec rm -rf {} +
+        sync
+        # The deletions leave holes. Moving what is left in half-empty chunks
+        # lets the filesystem end earlier, and trimming empties the rest, which
+        # would otherwise be saved with its old contents.
+        sudo btrfs balance start -dusage=50 "$lake"
+        sudo fstrim "$lake"
+        # The smallest size is an estimate that drops as chunks move.
+        for _ in 1 2 3 4; do
+          bytes=$(sudo btrfs inspect-internal min-dev-size "$lake" | cut -d' ' -f1)
+          sudo btrfs filesystem resize "$bytes" "$lake" || break
+        done
+        bytes=$(sudo btrfs filesystem show --raw "$lake" | awk '/devid/ {print $4}')
+        device=$(findmnt -no SOURCE "$lake")
+        sudo umount "$lake"
+        sudo losetup -d "$device"
+        truncate -s "$bytes" "$image"
+        mv "$image" "$RUNNER_TEMP/lean-pool-build.btrfs"
+        echo "The pool build image is $((bytes / 1048576)) MiB long."
+        du -m "$RUNNER_TEMP/lean-pool-build.btrfs"
+
+    # Uncompressed: the file already is, and `fetch.py` reads ranges of it.
+    # Cache maintenance deletes the artifact together with its cache entry.
+    - name: Upload the pool build image
+      id: image
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ inputs.revision }}
+        path: ${{ runner.temp }}/lean-pool-build.btrfs
+        if-no-files-found: error
+        compression-level: 0
+        overwrite: true
+        retention-days: 30
+
+    - name: Name the pool build image
+      shell: bash
+      env:
+        ARTIFACT: ${{ steps.image.outputs.artifact-id }}
+      run: echo "$ARTIFACT" > "$RUNNER_TEMP/pool-build-image"
+
+    - name: Save the name of the pool build image
+      uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      with:
+        path: ${{ runner.temp }}/pool-build-image
+        key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ inputs.revision }}
+
+    # actions/cache only warns when a save fails; a missing main build makes
+    # every later run rebuild from an older one, so fail loudly instead.
+    # The listing can trail the save by a moment, so ask for a minute first.
+    - name: Verify that the pool build was saved
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        KEY: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ inputs.revision }}
+      run: |
+        set -euo pipefail
+        for attempt in 1 2 3 4 5 6; do
+          saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --json key --jq length) || saved=0
+          if [ "$saved" != 0 ]; then
+            exit 0
+          fi
+          if [ "$attempt" != 6 ]; then
+            sleep 10
+          fi
+        done
+        echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
+        exit 1

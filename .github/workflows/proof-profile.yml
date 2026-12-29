@@ -61,6 +61,8 @@ permissions:
   # read PR metadata but never post (the `Proof Profile Comment` workflow
   # does).
   pull-requests: read
+  # The pool build image is an artifact of main's run.
+  actions: read
 
 # Workflow-level concurrency applies to every run regardless of the job-level
 # `if:`, so an `issue_comment` event for a non-`/profile` comment (e.g. `/review`)
@@ -154,8 +156,31 @@ jobs:
 
       # Only checks whether a warm build cache exists (the comparison is
       # unaffordable without one); the measurement jobs download it.
-      - name: Check for a warm build cache
-        id: lake-cache
+      - name: Look up the pool build image
+        id: pool-pointer
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/pool-build-image
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ steps.pr.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Check that the pool build image still exists
+        id: pool-image
+        if: steps.pool-pointer.outputs.cache-matched-key != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fetch=.github/actions/restore-pool-build/fetch.py
+          git show "origin/main:$fetch" > "$RUNNER_TEMP/fetch.py" \
+            || cp "$fetch" "$RUNNER_TEMP/fetch.py"
+          python3 "$RUNNER_TEMP/fetch.py" find "$RUNNER_TEMP/pool-build-image" >> "$GITHUB_OUTPUT"
+
+      # The format before December 29, 2026; see restore-pool-build.
+      - name: Check for a warm build archive
+        id: pool-archive
+        if: steps.pool-image.outputs.artifact == ''
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           lookup-only: true
@@ -168,7 +193,7 @@ jobs:
         id: files
         env:
           BASE_SHA: ${{ steps.pr.outputs.base_sha }}
-          CACHE_MATCHED: ${{ steps.lake-cache.outputs.cache-matched-key }}
+          CACHE_MATCHED: ${{ steps.pool-image.outputs.artifact || steps.pool-archive.outputs.cache-matched-key }}
         run: |
           set -euo pipefail
           added=$(git diff --no-renames --name-only --diff-filter=A "$BASE_SHA"...HEAD \
@@ -361,7 +386,38 @@ jobs:
           sudo chown "$(id -u):$(id -g)" "$lake"
           df -h / "$lake"
 
-      - name: Restore pool build
+      # These steps do what restore-pool-build does, for the same reason.
+      - name: Look up the pool build image
+        id: pool-pointer
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/pool-build-image
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Download and mount the pool build image
+        id: pool-image
+        if: steps.pool-pointer.outputs.cache-matched-key != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for script in fetch.py mount.sh; do
+            action=.github/actions/restore-pool-build
+            git show "origin/main:$action/$script" > "$RUNNER_TEMP/$script" \
+              || cp "$action/$script" "$RUNNER_TEMP/$script"
+          done
+          found=$(python3 "$RUNNER_TEMP/fetch.py" find "$RUNNER_TEMP/pool-build-image")
+          echo "$found" >> "$GITHUB_OUTPUT"
+          artifact=${found#artifact=}
+          if [ -n "$artifact" ]; then
+            python3 "$RUNNER_TEMP/fetch.py" fetch "$artifact" "$RUNNER_TEMP/lean-pool-build.btrfs"
+            bash "$RUNNER_TEMP/mount.sh"
+          fi
+
+      - name: Restore the pool build archive
+        if: steps.pool-image.outputs.artifact == ''
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
@@ -570,7 +626,38 @@ jobs:
           sudo chown "$(id -u):$(id -g)" "$lake"
           df -h / "$lake"
 
-      - name: Restore pool build
+      # These steps do what restore-pool-build does, for the same reason.
+      - name: Look up the pool build image
+        id: pool-pointer
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/pool-build-image
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Download and mount the pool build image
+        id: pool-image
+        if: steps.pool-pointer.outputs.cache-matched-key != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for script in fetch.py mount.sh; do
+            action=.github/actions/restore-pool-build
+            git show "origin/main:$action/$script" > "$RUNNER_TEMP/$script" \
+              || cp "$action/$script" "$RUNNER_TEMP/$script"
+          done
+          found=$(python3 "$RUNNER_TEMP/fetch.py" find "$RUNNER_TEMP/pool-build-image")
+          echo "$found" >> "$GITHUB_OUTPUT"
+          artifact=${found#artifact=}
+          if [ -n "$artifact" ]; then
+            python3 "$RUNNER_TEMP/fetch.py" fetch "$artifact" "$RUNNER_TEMP/lean-pool-build.btrfs"
+            bash "$RUNNER_TEMP/mount.sh"
+          fi
+
+      - name: Restore the pool build archive
+        if: steps.pool-image.outputs.artifact == ''
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build

@@ -40,13 +40,9 @@ jobs:
       uses: ./.github/actions/free-disk-space
     - name: Restore pool build
       id: pool-build
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: ./.github/actions/restore-pool-build
       with:
-        path: .lake/build
-        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
-          }}-${{ inputs.build_revision }}
-        restore-keys: |
-          LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+        revision: ${{ inputs.build_revision }}
     - name: Restore Lean dependencies
       id: dependency-cache
       uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
