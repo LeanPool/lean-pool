@@ -175,7 +175,8 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
     have hE : ∀ x, x ∉ cap.emb '' cuffEnds P₀ b Θ := fun _ ⟨y, hy, _⟩ => hY ⟨y, hy⟩
     exact ⟨(hM.finite_cuffEnds Θ).image _, fun x hx => absurd hx (hE x),
       fun x hx => absurd hx (hE x), fun x hx => absurd hx (hE x), fun x hx => absurd hx (hE x),
-      fun x hx => absurd hx (hE x), fun a _ _ ha => absurd ha (hE _)⟩
+      fun x hx => absurd hx (hE x), fun x hx => absurd hx (hE x),
+      fun a _ _ ha => absurd ha (hE _)⟩
   obtain ⟨y₀, e₀, he₀, heΘ, hy₀⟩ := hY
   obtain ⟨s₀, hs₀, hs₀Θ, -⟩ := exists_side_of_cuffEnds hS hM.edge hΘ he₀ heΘ
   obtain ⟨n₀, hn₀, hn₀Θ⟩ := Frame.exists_vertex_of_side hS hs₀ hΘ hs₀Θ
