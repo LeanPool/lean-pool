@@ -104,7 +104,7 @@ theorem bernoulliFiberCenter_integral_tendsto (f : ℝ →ᵇ ℝ) :
       atTop (𝓝 (∫ x, f x ∂gaussianReal 0 1)) := by
   have h := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp
     bernoulliFiberCenter_clt.tendsto f
-  simp only [ProbabilityMeasure.coe_mk, Measure.map_id] at h
+  simp only [Measure.map_id] at h
   simp_rw [integral_map (bernoulliFiberCenter_clt.forall_aemeasurable _)
     f.continuous.aestronglyMeasurable] at h
   exact h
