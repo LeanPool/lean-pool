@@ -41,7 +41,6 @@ namespace SetTheory
   convert (IsOrdinal.toV α).symm using 1
   simp only [IsOrdinal, isOrdinal_iff_forall_mem_isTransitive, toZFSet_simps]
 
-omit hM in
 @[simp] lemma isOrdinal_empty : IsOrdinal (∅ : M) := by
   simp [IsOrdinal, IsTransitive]
 
