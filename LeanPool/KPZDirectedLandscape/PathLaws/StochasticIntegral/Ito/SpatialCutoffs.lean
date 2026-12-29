@@ -31,12 +31,12 @@ is the boundedness used at the first stage of [BI-3.4a]. -/
 theorem C12Function.bounds_of_uniform_spatial_support
     {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function ι T)
     (K : Set (EuclideanSpace ℝ ι)) (hK : IsCompact K)
-    (hsupport : ∀ u : Set.Iic T, ∀ x ∉ K, F.toFun (u.1 : ℝ) x = 0) :
+    (hsupport : ∀ u : Set.Iic T, ∀ x ∉ K, F.toFun (u.val : ℝ) x = 0) :
     ∃ C D : ℝ, 0 ≤ C ∧ 0 ≤ D ∧
       (∀ u x, ‖F.gradient u x‖ ≤ C) ∧
       ∀ u x, ‖spatialHessian
-        ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x‖ ≤ D := by
-  have ht (u : Set.Iic T) : tsupport (F.toFun (u.1 : ℝ)) ⊆ K := by
+        ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x‖ ≤ D := by
+  have ht (u : Set.Iic T) : tsupport (F.toFun (u.val : ℝ)) ⊆ K := by
     apply closure_minimal _ hK.isClosed
     intro x hx
     by_contra hxK
@@ -44,14 +44,14 @@ theorem C12Function.bounds_of_uniform_spatial_support
   have hg (u : Set.Iic T) (x) (hx : x ∉ K) : F.gradient u x = 0 :=
     fderiv_of_notMem_tsupport ℝ (fun hx' => hx (ht u hx'))
   have hh (u : Set.Iic T) (x) (hx : x ∉ K) : spatialHessian
-      ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x = 0 :=
+      ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x = 0 :=
     fderiv_of_notMem_tsupport ℝ
       (fun hx' => hx ((tsupport_fderiv_subset ℝ).trans (ht u) hx'))
   have hcompact : IsCompact ((Set.univ : Set (Set.Iic T)) ×ˢ K) := isCompact_univ.prod hK
   obtain ⟨C, hC⟩ := hcompact.exists_bound_of_continuousOn F.continuous_gradient.continuousOn
   let H : Set.Iic T × EuclideanSpace ℝ ι →
       EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ :=
-    fun z => spatialHessian ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ z.1 z.2
+    fun z => spatialHessian ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ z.1 z.2
   have hH : Continuous H := F.spatialC2.2
   have hHnorm : Continuous (fun z => ‖H z‖) := Continuous.norm (f := H) hH
   obtain ⟨D, hD⟩ := hcompact.exists_bound_of_continuousOn hHnorm.continuousOn
@@ -64,7 +64,7 @@ theorem C12Function.bounds_of_uniform_spatial_support
   · intro u x
     by_cases hx : x ∈ K
     · have hb : ‖spatialHessian
-          ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩ u x‖ ≤ D := by
+          ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩ u x‖ ≤ D := by
         change ‖H (u, x)‖ ≤ D
         have hb := hD (u, x) ⟨Set.mem_univ _, hx⟩
         change |‖H (u, x)‖| ≤ D at hb
@@ -89,7 +89,7 @@ theorem C12Function.spatialCutoff_bounds
     ∃ C D : ℝ, 0 ≤ C ∧ 0 ≤ D ∧
       (∀ u x, ‖(F.spatialCutoff r hr).gradient u x‖ ≤ C) ∧
       ∀ u x, ‖spatialHessian
-        ⟨fun v : Set.Iic T => (F.spatialCutoff r hr).toFun (v.1 : ℝ),
+        ⟨fun v : Set.Iic T => (F.spatialCutoff r hr).toFun (v.val : ℝ),
           (F.spatialCutoff r hr).spatialC2⟩ u x‖ ≤ D := by
   apply (F.spatialCutoff r hr).bounds_of_uniform_spatial_support
     (Metric.closedBall 0 (r + 1)) (isCompact_closedBall _ _)
@@ -98,7 +98,7 @@ theorem C12Function.spatialCutoff_bounds
     (not_le.mp hx).le
   have hzero := (ContDiffBump.mk r (r + 1) hr (by linarith) :
     ContDiffBump (0 : EuclideanSpace ℝ ι)).zero_of_le_dist hx'
-  change F.toFun (u.1 : ℝ) x *
+  change F.toFun (u.val : ℝ) x *
     (ContDiffBump.mk r (r + 1) hr (by linarith) : ContDiffBump (0 : EuclideanSpace ℝ ι)) x = 0
   rw [hzero, mul_zero]
 
@@ -109,16 +109,16 @@ theorem C12Function.spatialCutoff_eq
     {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
     (F : C12Function ι T) (r : ℝ) (hr : 0 < r) (u : Set.Iic T)
     (x : EuclideanSpace ℝ ι) (hx : ‖x‖ < r) :
-    (F.spatialCutoff r hr).toFun (u.1 : ℝ) x = F.toFun (u.1 : ℝ) x ∧
+    (F.spatialCutoff r hr).toFun (u.val : ℝ) x = F.toFun (u.val : ℝ) x ∧
       (F.spatialCutoff r hr).gradient u x = F.gradient u x ∧
       ∀ a : Matrix ι ι ℝ, (F.spatialCutoff r hr).generator a u x = F.generator a u x := by
   let b : ContDiffBump (0 : EuclideanSpace ℝ ι) := ⟨r, r + 1, hr, by linarith⟩
   have hb (y : EuclideanSpace ℝ ι) (hy : ‖y‖ ≤ r) : b y = 1 :=
     b.one_of_mem_closedBall (by simpa only [Metric.mem_closedBall, dist_zero_right] using hy)
-  have hloc : (F.spatialCutoff r hr).toFun (u.1 : ℝ) =ᶠ[𝓝 x] F.toFun (u.1 : ℝ) := by
+  have hloc : (F.spatialCutoff r hr).toFun (u.val : ℝ) =ᶠ[𝓝 x] F.toFun (u.val : ℝ) := by
     filter_upwards [Metric.isOpen_ball.mem_nhds (show x ∈ Metric.ball (0 : EuclideanSpace ℝ ι) r by
       simpa only [Metric.mem_ball, dist_zero_right] using hx)] with y hy
-    change F.toFun (u.1 : ℝ) y * b y = F.toFun (u.1 : ℝ) y
+    change F.toFun (u.val : ℝ) y * b y = F.toFun (u.val : ℝ) y
     have hyr : ‖y‖ < r := by simpa only [Metric.mem_ball, dist_zero_right] using hy
     rw [hb y hyr.le, mul_one]
   have hgrad := hloc.fderiv_eq (𝕜 := ℝ)
@@ -126,7 +126,7 @@ theorem C12Function.spatialCutoff_eq
   refine ⟨hloc.eq_of_nhds, hgrad, fun a => ?_⟩
   dsimp only [C12Function.generator, spatialHessian]
   rw [hhess]
-  change (F.timeDeriv (u.1 : ℝ) x * b x + F.toFun (u.1 : ℝ) x * 0) + _ = _
+  change (F.timeDeriv (u.val : ℝ) x * b x + F.toFun (u.val : ℝ) x * 0) + _ = _
   rw [hb x hx.le, mul_one, mul_zero, add_zero]
 
 end PathLaws

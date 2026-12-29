@@ -274,7 +274,7 @@ lemma projLine.map_affinePt : projLine.map f (affinePt x) = affinePt (f x) := by
 
 lemma projLine.isUnit_unimodularRow_affinePt_iff {x : B} : IsUnit (unimodularRow (affinePt x)).1 ↔
   IsUnit x := have ⟨_, k⟩ := exists_unit_smul_unimodularRow (x - 1, 1)
-  by simpa using! congr(IsUnit $k.1).symm
+  by simpa using! congr(IsUnit $(k).1).symm
 
 lemma projLine.affinePt_injective : (@affinePt B).Injective :=
   fun _ _ ↦ by simp [affinePt, projLine, projLineSetoid, Quotient.eq]

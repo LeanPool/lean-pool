@@ -874,7 +874,7 @@ lemma ext_func {f g : M} (hf : IsFunc f) (hg : IsFunc g)
     (subset_func hf hg (le_of_eq dom_eq) ext)
     (subset_func hg hf (ge_of_eq dom_eq) fun x hx => (ext x (dom_eq ▸ hx)).symm)
 
-@[simp] lemma sSup_empty : sSup (∅ : Set M) = ∅ := by
+lemma sSup_empty : sSup (∅ : Set M) = ∅ := by
   simp only [SetTheory.ext_iff, EmptyCollection.emptyCollection.spec, iff_false]
   change ∀ x, x ∉ sInf (upperBounds ∅)
   simpa [sInf, upperBounds] using fun _ _ => ⟨_, not_mem_self⟩

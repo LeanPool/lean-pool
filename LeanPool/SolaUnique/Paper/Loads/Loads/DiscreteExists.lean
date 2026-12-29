@@ -149,7 +149,7 @@ theorem prop_loads.discrete_exists {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n
       | .neumann, lam, ℒ => IsNeumannBalanced Ω hΩb p lam ℒ
     let datum (h : ℝ) (hh : 0 < h) :=
       (volume.comap (Subtype.val : ↥(P.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
-        (fun x => (smoothMeasureDiscretization Ω hΩb h hh).1 P lam (x : Fin n → ℝ))
+        (fun x => (smoothMeasureDiscretization Ω hΩb h hh).val P lam (x : Fin n → ℝ))
     let Prescribed : SobolevSpace Ω p → Prop := match P, g with
       | .dirichlet, g => fun U => Submodule.Quotient.mk U = g
       | .neumann, _ => fun U => ∫ x in (Ω : Set (Fin n → ℝ)), U.value x = 0

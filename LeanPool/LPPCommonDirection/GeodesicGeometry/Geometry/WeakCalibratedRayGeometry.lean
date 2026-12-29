@@ -109,12 +109,12 @@ theorem exists_fixed_direction_calibrated_ray_event (μ : Measure ℝ) [IsProbab
                 processEnvironment s ((p n).vertex k.castSucc)) →
             approachesFaceInterval d left right := by
     intro sign
-    have hSupport : SupportsAt g ξ (tilt ξ sign).1 := by
+    have hSupport : SupportsAt g ξ (tilt ξ sign).val := by
       cases sign with
       | false => exact hTilt.1
       | true => exact hTilt.2.1
-    have hExtreme : (∀ k : SupportTilt g, SupportsAt g ξ k.val → (tilt ξ sign).1.1 ≤ k.val.1) ∨
-        (∀ k : SupportTilt g, SupportsAt g ξ k.val → k.val.1 ≤ (tilt ξ sign).1.1) := by
+    have hExtreme : (∀ k : SupportTilt g, SupportsAt g ξ k.val → (tilt ξ sign).val.1 ≤ k.val.1) ∨
+        (∀ k : SupportTilt g, SupportsAt g ξ k.val → k.val.1 ≤ (tilt ξ sign).val.1) := by
       cases sign with
       | false =>
           left

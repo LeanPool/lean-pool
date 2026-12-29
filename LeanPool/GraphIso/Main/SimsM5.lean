@@ -8,6 +8,7 @@ module
 
 public import LeanPool.GraphIso.Main.SimsM4
 public import LeanPool.GraphIso.Main.M5StepCJ
+public import Mathlib.Data.List.Flatten
 
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 

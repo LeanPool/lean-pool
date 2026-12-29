@@ -68,7 +68,7 @@ lemma evalAt_conjAtSplit_of_ne {u} : u ≠ w.val → star u ≠ w → (conjAtSpl
 
 lemma conj_conjAtSplit {g} : g ∈ GU E n → ∀ m, g * conjAtSplit w m * g⁻¹ =
   conjAtSplit w (dualComponent w g * m * (dualComponent w g)⁻¹) := fun ⟨c, l, _, e⟩ m ↦ by
-  apply congrArg (·.1) (Gf.eq_of_supportedOn (S := {w.val}) (k := ⟨conjAtSplit w _,
+  apply congrArg (·.val) (Gf.eq_of_supportedOn (S := {w.val}) (k := ⟨conjAtSplit w _,
       (entryConj _).property⟩)
       (g := U.conj g rfl ⟨_, by simp [U, by simpa [l.ne', map_smul'] using congr((c⁻¹ : E) • $e)]⟩)
     ..) <;> simp_all [Gf.atPlace, dualComponent, evalAt_conjAtSplit_of_ne]
@@ -169,7 +169,7 @@ def tauHecke : heckeAlgebra n k 𝔑 := ⟨_, mem_heckeAlgebra (s.1.property.2.2
   tau_mem_spanOn (by simp [heckeIsogeny_mem_GUPlus]; simp_all [heckeIsogeny, commute_scalar_GL])
   fun _ _ _ π _ h ↦ (asAlgebraHom_tau s h).symm.subst (map_mem_levelSpace_of_commute
   ((isBiInvariant_basicDoubleCoset _).heckeFun_mem (SafePlace.mem_levelSpace_conjAtSplit s h) ⟨_,
-  conjAtSplit_mem_intGL_iff.1 ·.2.2.1⟩) (by simp [commute_scalar_GL]))⟩
+  conjAtSplit_mem_intGL_iff.1 ·.property.2.1⟩) (by simp [commute_scalar_GL]))⟩
 
 lemma asAlgebraHom_tauHecke_comm : let T s := π.asAlgebraHom (tauHecke s).val; T s (T s' x) =
     T s' (T s x) := by
@@ -249,19 +249,24 @@ lemma exists_isCuspidalType N [NeZero N] : ∃ θ, IsCuspidalType (localCongruen
       _ _ ↦ by convert! charpoly_leftMulMatrix h ▸ minpoly.irreducible h.isIntegral_gen
   choose u hu using not_forall.1 (eq_zero_of_forall_hom_eq_zero (a :=
     mk' (v.leAddSubgroup (.exp (-2))) a).mt (by simp_all -dsimp +decide))
-  have U {Z} h : u (b.map (·.1) * Z).trace = 0 := u.map_zero ▸ congrArg u ((eq_zero_iff _).2
-    (sum_mem fun _ _ ↦ by simpa using! v_matrix_mul_le (b · · |>.2) h ..))
+  have U {Z} h : u (b.map (·.val) * Z).trace = 0 := u.map_zero ▸ congrArg u ((eq_zero_iff _).2
+    (sum_mem fun _ _ ↦ by simpa using! v_matrix_mul_le (b · · |>.property) h ..))
   use (Units.coeHom _).comp (expUnit.comp (.mk' (fun k ↦
-      .ofAdd (u (b.map (·.1) * (k.val - 1)).trace))
+      .ofAdd (u (b.map (·.val) * (k.val - 1)).trace))
     fun x y ↦ Multiplicative.ext ?_)), fun ε he _ _ ↦ ?_, fun _ ↦ (by simpa using U ·.2)
   · simpa -dsimp [mul_sub, sub_mul, sub_eq_iff_eq_add, add_sub] using
       U (v_matrix_mul_le (A := _ - 1) x.property.2 y.property.2)
   obtain ⟨K, ⟨k, hk⟩, q, -, d, rfl⟩ := (isValuationPair_valuationSubring _).smith_normal_form ε
   rw [charpoly_map, ← charpoly_units_conj' k, ← charpoly_map] at hb
   let := Prop.linearOrder
-  obtain ⟨j, i, ⟨⟩, _⟩ := by simpa [BlockTriangular] using (hb.2 <| BlockTriangular.charmatrix (b :=
+  have charmatrix_block (M : Matrix (Fin N) (Fin N) (ResField w)) (p : Fin N → Prop)
+      [Fintype {i // p i}] [DecidableEq {i // p i}] :
+      (M.charmatrix.toBlock p p).det = (M.toBlock p p).charpoly :=
+    congrArg det (charmatrix_submatrix _ Subtype.val_injective).symm
+  obtain ⟨j, i, ⟨⟩, _⟩ := by
+      simpa [BlockTriangular] using (hb.isUnit_or_isUnit <| BlockTriangular.charmatrix (b :=
     (d · = 0)) · |>.det_fintype.trans (prod_Prop _)).mt (by rintro ⟨⟩ <;> simp_all
-    [← charmatrix_toSquareBlock, ← charpoly.eq_1, -det_classical,
+    [-det_classical,
     card_subtype, Pi.isUnit_iff, isUnit_iff_degree_eq_zero, IsIdempotentElem.iff_eq_one_of_isUnit])
   obtain ⟨t, rfl⟩ : (k⁻¹ * b * k) j i * d i ∣ a := IsUnit.dvd (by aesop)
   let s := Matrix.single i j t
@@ -282,7 +287,7 @@ lemma exists_isCuspidalType N [NeZero N] : ∃ θ, IsCuspidalType (localCongruen
     rw [Matrix.map_mul, Matrix.map_mul]
   have entry :
       (↑(((k⁻¹).val * b * k.val) j i) : LocField w) =
-        ((k⁻¹).val.map (·.1) * b.map (·.1) * k.val.map (·.1)) j i :=
+        ((k⁻¹).val.map (·.val) * b.map (·.val) * k.val.map (·.val)) j i :=
     congrArg (fun M : Matrix (Fin N) (Fin N) (LocField w) ↦ M j i) mapped
   have coordinate := by simpa only [Matrix.coe_units_inv] using entry
   simpa [s, ← hk, ← mul_assoc, trace_mul_cycle _ s, trace_mul_single, Matrix.mul_diagonal,

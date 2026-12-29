@@ -111,7 +111,7 @@ theorem exists_coupled_busemann_process_and_fixed_direction_squeeze (μ : Measur
           h.val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.val.1 < (hs
-          n).1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+          n).val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bplus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s → ∀ hs : ℕ →
         SupportTilt g, Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
@@ -200,11 +200,11 @@ theorem exists_coupled_busemann_process_and_fixed_direction_squeeze (μ : Measur
   obtain ⟨N, hreach⟩ := eventually_reaches_of_approachesFaceInterval v
       (leftEndpoint ξ) (rightEndpoint ξ) hv x i
   let wR : ℕ → ℕ → ℕ × ℕ := fun j n =>
-    (⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((q j).1.1 : ℝ))⌋₊, (v n).1 + (v n).2 -
-        ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((q j).1.1 : ℝ))⌋₊)
+    (⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((q j).val.1 : ℝ))⌋₊, (v n).1 + (v n).2 -
+        ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((q j).val.1 : ℝ))⌋₊)
   let wL : ℕ → ℕ → ℕ × ℕ := fun j n =>
-    (⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((p j).1.1 : ℝ))⌋₊, (v n).1 + (v n).2 -
-        ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((p j).1.1 : ℝ))⌋₊)
+    (⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((p j).val.1 : ℝ))⌋₊, (v n).1 + (v n).2 -
+        ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * ((p j).val.1 : ℝ))⌋₊)
   let aInf : EReal := liminf (fun n : {k : ℕ // N ≤ k} =>
     (passageDifferenceOnTail (processEnvironment s) x i v N hreach n : EReal)) atTop
   let aSup : EReal := limsup (fun n : {k : ℕ // N ≤ k} =>

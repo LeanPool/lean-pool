@@ -202,7 +202,8 @@ lemma _root_.GRH.exists_tensor_dual ι σ R [Fintype ι] [CommRing R] : ∃ S :
       (Dual R (MvPolynomial (ι × σ) R)), ∀ l
     (f : _ → _), S l (∏ j, rename (j, ·) (f j)) = ∏ j, l j (f j) := ⟨((aeval fun (i, v) ↦
     singleAlgHom i (X v)).toLinearMap.dualMap ∘ₗ dualDistrib).compMultilinearMap (tprod R), by
-  simp [aeval_rename, comp_def, ← comp_aeval, -singleAlgHom_apply]; simp [← tprod_prod]⟩
+  simp [aeval_rename, comp_def, ← comp_aeval, -singleAlgHom_apply]
+  simp [← tprod_prod, aeval_X_left_apply]⟩
 
 private abbrev ProjectorTensor (N k : ℕ) (O : Type) [CommRing O] :=
   MultilinearMap (RingHom.id O) (fun _ : ZMod N ↦ Dual O (MvPolynomial (Fin k × Fin k) O))
@@ -242,7 +243,7 @@ private lemma projector_pairing_mem {ℓ : ℕ} (ha : a + 1 = r.val)
       simp only [letterConj, Matrix.map, map, Function.comp_apply, RingHom.coe_comp,
         coe_units_inv, mul_assoc, conjSubst, linSubst, kroneckerMap_apply, transpose_apply, ←
         C_mul', map_mul, sum_prod_type, aeval_X, map_sum, algHom_C,
-        algebraMap_eq, rename_X, coe_aeval_eq_eval₂Hom, of_apply, RingHom.coe_coe, map_pow,
+        algebraMap_eq, rename_X, of_apply, map_pow,
         MonoidHom.coe_mk, OneHom.coe_mk, inv_inv]
       ext s d
       congr 3
@@ -511,8 +512,8 @@ lemma hasType_twisted_hecke (hp : ¬IsUnit (T.p : O)) {r ℓ κ y z} (big : Heck
     hp ha y e h1, T.exists_depth_factorization c ha.le hm _ _ ((prodAssoc H ..).symm.surjective.comp
     (surjective_id.prodMap hs.bijective_of_finite.2)), T.exists_depth_factorization c ha.le hm (.map
     id (·.1)) (·.2.2.out⁻¹) (⟨prodAssoc H X _ ·, by simp⟩)
-  obtain ⟨l, L, key⟩ := T.of_pairing Q (blockDiagonal (u · |>.2) ⊗ₖ Z * R'ᵀ) R
-    (Q'ᵀ * blockDiagonal (u · |>.1) ⊗ₖ diagonal b) (T.w ^ _) (T.p ^ m) hR hu (fun i j ↦ by
+  obtain ⟨l, L, key⟩ := T.of_pairing Q (blockDiagonal (u · |>.inv) ⊗ₖ Z * R'ᵀ) R
+    (Q'ᵀ * blockDiagonal (u · |>.val) ⊗ₖ diagonal b) (T.w ^ _) (T.p ^ m) hR hu (fun i j ↦ by
     grw [← pow_succ, one_le_two]
     convert univ.dvd_sum fun y _ ↦ hZ' _ (hQ' (Pi.single i 1) y (by bound)) (R' j ⟨y, ·⟩)
     simp [← transpose_eq_one.2 hR', ← (_ ⊗ₖ _).mul_assoc, ← mul_kronecker_mul, w_sq,

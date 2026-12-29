@@ -302,7 +302,7 @@ private theorem comparison_limsup
     filter_upwards [hFjle j] with x hx
     rwa [norm_len, Real.norm_of_nonneg (hb₀ x)]
   obtain ⟨R, hR, hRlarge⟩ := exists_coercive_radius (E := ℝ) hp1 zero_lt_one hν
-    (mul_nonneg ht.le M₀.2)
+    (mul_nonneg ht.le M₀.val_nonneg)
     (fun q => ν * ‖q‖ ^ p - t * M₀) norm (fun q => by simp) (fun _ => le_rfl) (B + 1)
   have hRg (j : ℕ) : ‖(v j).grad‖ ≤ R := by
     by_contra! h
@@ -442,7 +442,7 @@ private theorem comparison_in_measure
     rw [e]
     exact mul_lt_of_lt_one_right (by positivity)
       ((div_lt_one (by positivity)).2 (by
-        have hM : (0 : ℝ) ≤ (M₀ : ℝ) := M₀.2
+        have hM : (0 : ℝ) ≤ (M₀ : ℝ) := M₀.val_nonneg
         linarith))
   obtain ⟨uH, huH⟩ := hT H hH
   obtain ⟨ψ, hψ, ⟨K, hK⟩, hlimsup⟩ := hcomp t H ht hH uH huH

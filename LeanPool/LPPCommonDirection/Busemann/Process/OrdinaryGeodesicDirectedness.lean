@@ -131,7 +131,7 @@ private theorem interior_clusters_in_support_faces
   have hLeftBound : (left ξ).val.1 ≤ β.val.1 :=
     (((hEndpoints ξ).2.2 β).mp (Or.inl hReciprocal)).1
   obtain ⟨i, hiSide, hiConv⟩ := exists_dense_directions_from_right D hDense ξ
-  have hStrictGap (n : ℕ) : b < ((left (D (i n))).1.1 : ℝ) := by
+  have hStrictGap (n : ℕ) : b < ((left (D (i n))).val.1 : ℝ) := by
     let ζ := D (i n)
     have hFaceR : ∀ q ∈ supportFace g (hR β),
         (q.val.1 : ℝ) ≤ (ξ.val.1 : ℝ) := by
@@ -155,15 +155,15 @@ private theorem interior_clusters_in_support_faces
       exact hm
     rw [← hβ]
     exact (hβθ.trans (hθFace (left ζ) hLeftFace))
-  have hOutward (n : ℕ) : limsup a atTop ≤ ((right (D (i n))).1.1 : ℝ) :=
+  have hOutward (n : ℕ) : limsup a atTop ≤ ((right (D (i n))).val.1 : ℝ) :=
     hCompareLimit (i n) (hStrictGap n)
   have hRightLimit := tendsto_rightEndpoint_of_tendsto_from_right
     g hCont hConc hHom hL hR left right hExtreme
     (fun ζ η => (hEndpoints ζ).2.2 η) ξ
     (fun n => D (i n)) hiConv (fun n => (hiSide n).le)
-  have hRightCoord : Tendsto (fun n => ((right (D (i n))).1.1 : ℝ))
+  have hRightCoord : Tendsto (fun n => ((right (D (i n))).val.1 : ℝ))
       atTop (𝓝 ((right ξ).val.1 : ℝ)) := by
-    have hc : Continuous (fun ζ : InteriorDirection => (ζ.1.1 : ℝ)) := by fun_prop
+    have hc : Continuous (fun ζ : InteriorDirection => (ζ.val.1 : ℝ)) := by fun_prop
     exact (hc.tendsto (right ξ)).comp hRightLimit
   have hUpper : limsup a atTop ≤ ((right ξ).val.1 : ℝ) :=
     ge_of_tendsto' hRightCoord hOutward
@@ -216,7 +216,8 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
     ∃ g : Quadrant → ℝ, IsExpectedRateShape μ g ∧
     ∃ hL hR : InteriorDirection → SupportTilt g, (∀ ξ : InteriorDirection,
         SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
-        ∀ h : SupportTilt g, SupportsAt g ξ h.1 → (hL ξ).val.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).val.1) ∧
+        ∀ h : SupportTilt g, SupportsAt g ξ h.val → (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤
+            (hR ξ).val.1) ∧
     ∃ A : Set LPPDifferentiability.Environment, MeasurableSet A ∧ environmentLaw μ A = 1 ∧
       ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice, γ 0 = u → (∀ n : ℕ,
           γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨ γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
@@ -312,7 +313,7 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
             ray k n = u + (((d n).1 : ℤ), ((d n).2 : ℤ))) ∧
           approachesFaceInterval d (left (D k)) (right (D k)) at h
       exact ⟨h.1, h.2.2⟩
-    have hCompare (k : ℕ) (hsep : b < ((left (D k)).1.1 : ℝ)) :
+    have hCompare (k : ℕ) (hsep : b < ((left (D k)).val.1 : ℝ)) :
         pathSoutheastLE γ (ray k) := by
       obtain ⟨hLocal, d, hEnd, hFace⟩ := hRayData k
       have hGap : ∃ᶠ n : ℕ in atTop, (γ n).1 < (ray k n).1 :=
@@ -320,8 +321,8 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
           (fun _ => rfl) hABounds d hEnd (left (D k)) (right (D k)) hFace hsep
       exact pathSoutheastLE_of_frequently_lt_locallyRightmostGeodesic
         (processEnvironment s) u γ (ray k) hstart hsteps hsegments hLocal hGap
-    have hCompareLimit (k : ℕ) (hsep : b < ((left (D k)).1.1 : ℝ)) :
-        limsup a atTop ≤ ((right (D k)).1.1 : ℝ) := by
+    have hCompareLimit (k : ℕ) (hsep : b < ((left (D k)).val.1 : ℝ)) :
+        limsup a atTop ≤ ((right (D k)).val.1 : ℝ) := by
       obtain ⟨hLocal, d, hEnd, hFace⟩ := hRayData k
       exact upper_limsup_of_barrier u γ (ray k) hstart hLocal.1 d hEnd _ _ hFace
         (hCompare k hsep) hBelow
@@ -335,9 +336,9 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
             simp only [h, Prod.fst_add] <;> omega
       have hFirst (n : ℕ) : (γ n).1 = u.1 := by
         obtain ⟨k, hk⟩ := (hPrefix s hs u n).exists
-        have hsep : b < ((left (D (iN k))).1.1 : ℝ) := by
+        have hsep : b < ((left (D (iN k))).val.1 : ℝ) := by
           rw [hZero]
-          exact_mod_cast (left (D (iN k))).2.1
+          exact_mod_cast (left (D (iN k))).property.1
         have hOrder := hCompare (iN k) hsep
         have hSameLevel :
             (γ 0).1 + (γ 0).2 + (n : ℤ) =

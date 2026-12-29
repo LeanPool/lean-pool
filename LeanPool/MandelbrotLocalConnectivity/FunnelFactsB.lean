@@ -56,7 +56,7 @@ lemma dbl_lift {C : Set ℂ} (hC : Convex ℝ C) {g : ℂ → ℂ} (hg : Continu
   obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
     B.cov.existsUnique_continuousMap_lifts
       (⟨fun y : C => g y, continuousOn_iff_continuous_domRestrict.1 hg⟩ : C(C, ℂ)) (a₀ :=
-      ⟨y₀, hy⟩) (e₀ := a) ha (fun y => h0 y y.2)
+      ⟨y₀, hy⟩) (e₀ := a) ha (fun y => h0 y y.property)
   have h2 : ∀ y : C, F (L y) = g y := fun y => congrFun h2 y
   refine ⟨fun y => if h : y ∈ C then L ⟨y, h⟩ else 0, ?_, fun y hy => ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]

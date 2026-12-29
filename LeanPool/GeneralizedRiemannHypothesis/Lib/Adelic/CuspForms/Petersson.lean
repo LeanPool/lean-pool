@@ -68,7 +68,7 @@ lemma exists_conj_mem_dilationGroup {n m : Type} [Fintype n] {J} {A : Matrix n m
   use of H.isUnit (1 + c • (p - (1 + c)⁻¹ • (J * p * J))) ?_
   on_goal 1 =>
     grw [val_of_coe, dist_self_add_left, norm_smul, projectionNorm, norm_smul, hp.norm_le,
-      IsStarProjection.norm_le (_ * _)]
+      IsStarProjection.norm_le (e := _ * _)]
   all_goals simp_all only [
     Matrix.mul_assoc, toLpLin_mul_same, isStarProjection_iff', star, ← form_mul_inv_eq,
     InvMemClass.coe_inv, coe_units_inv, ← J.mul_assoc J, H.mul_self, Matrix.one_mul,
@@ -217,7 +217,8 @@ attribute [local simp ←] integral_conj integral_const_mul integral_mul_const
 lemma integral_comp_mul_right x (a : V.Γ.FixesLeft F) (c : Continuous F := by fun_prop) :
     ∫ g, F (g * x) ∂V.quotMeasure = ∫ g, F g ∂V.quotMeasure ∧
   (Integrable (F <| · * x) V.quotMeasure ↔ Integrable F V.quotMeasure) :=
-  identDistrib_orbitMeasure_mul_right x (a _ ·.2) |> fun i ↦ ⟨i.integral_eq, i.integrable_iff⟩
+  identDistrib_orbitMeasure_mul_right x (a _ ·.property) |> fun i ↦ ⟨i.integral_eq,
+      i.integrable_iff⟩
 
 lemma inner_eq_petersson (y y' : V.Form e) : ⟪y, y'⟫_ℂ = V.petersson y y' := rfl
 

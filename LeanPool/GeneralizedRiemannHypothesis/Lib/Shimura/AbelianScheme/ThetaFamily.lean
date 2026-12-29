@@ -55,7 +55,8 @@ lemma exists_factor_through_isogeny {k} [CommRing k] [IsArtinianRing k] {A B C} 
   have : ι ≫ g = 0 := by
     simpa [eq_zero_iff_factors_zero_section] using (r (.id _)).1 (eq_zero_of_localization ·
       fun J _ ↦ (r _).2 (eq_zero_iff_factors_zero_section.1 (@h _ _ _ _ .of_quasiFinite
-      (EssFiniteType.isNoetherianRing k _) (specOver.map ⟨_, by tauto⟩ ≫ ι) (by simp [o]))) ·)
+      (EssFiniteType.isNoetherianRing k _) (specOver.map
+        { toRingHom := _, commutes' := by tauto } ≫ ι) (by simp [o]))) ·)
   refine (exists_hom_of_rel g _ (by bound) (by simp) (H · · |>.elim (by aesop))
     (.singleton f.left) (by simp) (fun _ _ ⟨⟩ ↦ ⟨homMk (𝟙 _), rfl⟩)).imp ?_
   rintro j ⟨additive, equation⟩

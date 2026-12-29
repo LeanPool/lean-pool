@@ -3596,8 +3596,8 @@ private theorem Degree.MorseRearrangement.exists_supported_ambient_transverse_in
     isCompact_univ.elim_finite_subcover (fun x : X => interior (p x).core)
       (fun _ => isOpen_interior) hcover
   obtain ⟨e, C, hC, hCU, hIso, -, ht⟩ :=
-    exists_finite_relative_patch_diffeomorph (fun i : s => p i.1) hf hg (fun i => hp i.1) hdim
-      (fun i => hs i.1) Finset.univ
+    exists_finite_relative_patch_diffeomorph (fun i : s => p i.val) hf hg (fun i => hp i.val) hdim
+      (fun i => hs i.val) Finset.univ
   refine ⟨e, C, hC, hCU, hIso, ?_⟩
   intro x y
   obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp (hscover (Set.mem_univ x))
@@ -4958,7 +4958,7 @@ private def MorseCancel.nativeIndexThreeAttachingSphere {E M : Type} [NormedAddC
   exact
     (S.data p).surgery.attachingSphere.comp
       ((Smale.SphereCoordinates.standardParametrization (S.data p).chart.NegativeCoordinates
-            2).toHomeomorph :
+            2).toHomeomorph.toContinuousMap :
         C((Smale.Hemisphere.Sphere 2),
           Metric.sphere (0 : (S.data p).chart.NegativeCoordinates) 1))
 

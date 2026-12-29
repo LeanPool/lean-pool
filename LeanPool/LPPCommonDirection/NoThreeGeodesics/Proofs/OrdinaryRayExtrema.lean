@@ -40,7 +40,7 @@ face.
 theorem exists_ordinary_ray_extrema_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2) (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment, MeasurableSet E ∧ weightLaw μ E = 1 ∧ E ⊆ P.event ∧
       ∀ ω ∈ E, ∀ (ξ : Direction) (u : Lattice),

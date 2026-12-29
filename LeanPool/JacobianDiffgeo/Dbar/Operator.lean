@@ -67,7 +67,6 @@ instance : FunLike (SmoothC X) X ℂ where
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 theorem contMDiff (f : SmoothC X) : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (⇑f) := f.property
 
-omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 /-- **Compat** (design §4.7): the chart representative of a `SmoothC` function is planar-smooth
 on the whole chart target (not just at the chart's own centre): compose the globally `ContMDiff`
 function with the (mathlib) chart-inverse smoothness `contMDiffOn_extChartAt_symm`, then reduce
@@ -83,13 +82,11 @@ theorem contDiffOn_comp_chartAt_symm (f : SmoothC X) (x : X) :
     hg.comp hf' (fun z _ => Set.mem_univ _)
   exact contMDiffOn_iff_contDiffOn.1 hcomp
 
-omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 theorem contDiffAt_comp_chartAt_symm_self (f : SmoothC X) (x : X) :
     ContDiffAt ℝ ∞ (⇑f ∘ ⇑(chartAt ℂ x).symm) (chartAt ℂ x x) :=
   (f.contDiffOn_comp_chartAt_symm x).contDiffAt
     ((chartAt ℂ x).open_target.mem_nhds (mem_chart_target ℂ x))
 
-omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 theorem differentiableAt_comp_chartAt_symm (f : SmoothC X) (x : X) {z : ℂ}
     (hz : z ∈ (chartAt ℂ x).target) :
     DifferentiableAt ℝ (⇑f ∘ ⇑(chartAt ℂ x).symm) z :=
@@ -306,7 +303,6 @@ theorem dbar_eq_iff {f : SmoothC X} {η : Form01 X} : dbar f = η ↔ IsDbarOn (
   exact eqOn_coeffAt_of_isDbarOn (chartAt ℂ x).open_source (Set.Subset.refl _)
     (f.contMDiff.contMDiffOn) (fun y _ => h y (Set.mem_univ y)) hmem
 
-omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 /-- `ContMDiffOn` on a fixed chart's target, transported from a `ContMDiffOn` hypothesis on `X`
 via one composition with the (mathlib) chart-inverse smoothness — the "any-chart" analogue of
 `SmoothC.contDiffOn_comp_chartAt_symm` for a merely-local `ContMDiffOn` hypothesis. -/

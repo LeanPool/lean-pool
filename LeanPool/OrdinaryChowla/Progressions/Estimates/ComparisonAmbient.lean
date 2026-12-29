@@ -37,7 +37,7 @@ theorem realSquarefreeLayerMap_tmul (a : SquarefreeIndex ι) (r : ℝ)
     F.realSquarefreeLayerMap π a
       (realificationSubmoduleEquiv (F.layer (blockDegree π a.val)) (r ⊗ₜ[ℚ] v)) =
       r ⊗ₜ[ℚ] F.squarefreeLayerMap π a v := by
-  simp only [realSquarefreeLayerMap, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [realSquarefreeLayerMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, LinearMap.baseChange_tmul]
 
 theorem realSquarefreeLayerMap_zero (a : SquarefreeIndex ι) (ha : a.val = 0)
@@ -160,7 +160,7 @@ theorem realSquarefreePermute_monomial (e : Equiv.Perm ι) (a : SquarefreeIndex 
       (squarefreeMonomial (SquarefreeIndex.permute e a)).baseChange ℝ x := by
   induction x using TensorProduct.inductionOn with
   | tmul r x =>
-    simp only [LinearMap.baseChange_tmul, LinearEquiv.coe_coe, squarefreePermute_monomial]
+    simp only [LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap, squarefreePermute_monomial]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 namespace MultidegreeLieFiltration
@@ -328,7 +328,7 @@ noncomputable def realComparisonGraphLift (a : σ → ℕ) (ha : a ≠ 0) :
 theorem realComparisonGraphLift_tmul (a : σ → ℕ) (ha : a ≠ 0) (r : ℝ) (x : F.layer a) :
     F.realComparisonGraphLift π a ha (realificationSubmoduleEquiv (F.layer a) (r ⊗ₜ[ℚ] x)) =
       r ⊗ₜ[ℚ] F.comparisonGraphLift π a ha x := by
-  simp only [realComparisonGraphLift, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [realComparisonGraphLift, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, LinearMap.baseChange_tmul]
 
 theorem realComparisonGraphLift_first (a : σ → ℕ) (ha : a ≠ 0)

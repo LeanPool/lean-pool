@@ -40,17 +40,17 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 
 /-- A fermion external of `C` (the out-vertex or the in-vertex) is attached to a vertex of `T`. -/
 def PeelPFermAt (C : Contraction 1 nA κ) (T : Fin N → Prop) : Prop :=
-  (∃ s, C.1.1 (.inl 0) = .inr s ∧ T s.1) ∨ (∃ s, C.1.1 (.inr s) = .inl 0 ∧ T s.1)
+  (∃ s, C.val.1 (.inl 0) = .inr s ∧ T s.val) ∨ (∃ s, C.val.1 (.inr s) = .inl 0 ∧ T s.val)
 
 theorem peelP_extAt_iff (C : Contraction 1 nA κ) (T : Fin N → Prop) :
-    PeelExtAt C T ↔ PeelPFermAt C T ∨ ∃ j a, C.1.2 (.inl j) = .inr a ∧ T a.1 := by
+    PeelExtAt C T ↔ PeelPFermAt C T ∨ ∃ j a, C.val.2 (.inl j) = .inr a ∧ T a.1 := by
   unfold PeelExtAt PeelPFermAt
   exact or_assoc.symm
 
 /-- **A photon-leg cut**: a photon bridge `g` whose side of the end `w` carries no fermion
 external. -/
 def PeelPCut (C : Contraction 1 nA κ) (g : PhotonLine C) (w : Fin N) : Prop :=
-  IsBridge (.inr g : Line C) ∧ (w = g.1.1 ∨ w = g.head.1) ∧ ¬ PeelPFermAt C (tadComp C g w)
+  IsBridge (.inr g : Line C) ∧ (w = g.val.1 ∨ w = g.head.1) ∧ ¬ PeelPFermAt C (tadComp C g w)
 
 /-- Photon-leg reducible: the contraction has a photon-leg cut. -/
 abbrev peelRedP : CountSel 1 1 := fun C _ => ∃ g w, PeelPCut C g w

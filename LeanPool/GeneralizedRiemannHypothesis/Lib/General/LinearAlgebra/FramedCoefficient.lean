@@ -106,6 +106,7 @@ lemma norm_entryMask_le {r} [DecidableRel r] : ‖entryMask r
   gcongr with i j
   by_cases h : r i j <;> simp [entryMask, h]
 
+open scoped ComplexOrder in
 lemma isAccretive_of_norm_sub_one_lt (h : ‖X - 1‖ < 1) : X.IsAccretive :=
   ((StarOrderedRing.isStrictlyPositive_iff_spectrum_pos _ (.add_star_self X)).2 fun x ↦ Not.imp_symm
     fun _ ↦ ⟨Units.mk0 (x - 2 : ℝ) (by grind) • .oneSub ((2 - x)⁻¹ • (1 - X - star (X - 1))) (by
@@ -180,10 +181,10 @@ measure. -/
 lemma isIdempotentKernel_psiInFrame [Nonempty n]
     (hg : l.HasLargeGap A) : IsIdempotentKernel (l.formalDegree *
   l.psiInFrame ·) := have h := HCParam.HasLargeGap.isIdempotentKernel_dsKernel hg.neg
-  by simpa [dsKernel, formalDegree] using! show IsIdempotentKernel ((-l).dsKernel <| frameEquiv
-    ·) by
+  have transported : IsIdempotentKernel ((-l).dsKernel <| frameEquiv ·) := by
     use by fun_prop, measurePreserving_frameEquiv.integrable_comp_of_integrable h.integrable <;>
     simp [h.apply_one_ne_zero, ← h.apply_inv, ← h.convolution_eq, ← integral_comp_frameEquiv]
+  by simpa [dsKernel, formalDegree] using! transported
 
 end
 

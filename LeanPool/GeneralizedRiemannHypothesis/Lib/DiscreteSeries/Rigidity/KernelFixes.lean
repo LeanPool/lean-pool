@@ -101,7 +101,7 @@ some linear P from U(𝔤)ψ_{−λ} to bounded operators has P(ψ_{−λ}) = π
 lemma exists_integration_by_parts : ∃ P : _ →ₗ[ℂ] _, integratedRep π l.dsKernel = P dsGenerator ∧
     ∀ Y f v, P f (ι (ρ Y v)) = -P ((-l).dsAction Y f) (ι v) := by
   have i f := integrable_smul_rep hu (HasLargeGap.integrable_norm_pow_smul hg.neg f)
-  let P : (-l).DsModule →ₗ[ℂ] _ := by use! (integratedRep π ·.1) <;> simp [DFunLike.ext_iff,
+  let P : (-l).DsModule →ₗ[ℂ] _ := by use! (integratedRep π ·.val) <;> simp [DFunLike.ext_iff,
     integratedRep, i, add_smul, mul_smul, Integrable.fun_smul]
   have k Y (f : (-l).DsModule) v := by simpa [i, add_eq_zero_iff_eq_neg, -map_mul, integral_sub,
     (i ..).comp_mul_right, integral_mul_right_eq_self fun g ↦ f.val.val g • π g (ι v)] using
@@ -140,7 +140,7 @@ lemma integratedRep_eq_zero_of_notMem_rootCone {ν} (hv : l.IsKHighest ρ ν v) 
   rcases (hv.integral_conj_weightMinors_smul hu hd hν <| B ·),
     (integral_conj_weightMinors_mul_dsCoeff hg y · hν (.inr q) |>.trans
     (ite_eq_right (q <| by simp [·, rootCone]))), fun w ↦
-    (_root_.GRH.integral_conv (y * ·.1)⁻¹ (ν := haarK ε)
+    (_root_.GRH.integral_conv (y * ·.val)⁻¹ (ν := haarK ε)
     (k := (conj <| weightMinors ν ·)) integrable_of_compactSpace
     (hg.integrable_norm_pow_smul l.dsGenerator 0) (F := fun g : USign ε ↦ B w (π g⁻¹ (ι v)))
     (.of ⟨_, fun g ↦ by grw [← e, norm_inner_le_norm, u]⟩)).elim (·.symm.trans)
@@ -259,7 +259,8 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
   obtain ⟨⟨H, _, _, j, f, U⟩⟩ := hu.exists_innerProductSpace, hd.form_E_eq_sign_mul hu; let x :=
     (j.toLinearMap ∘ₗ ι).rangeRestrict v
   have ⟨σ, q⟩ := ρ.onRange (j.toLinearMap ∘ₗ ι) fun X v h ↦
-    inner_self_eq_zero (𝕜 := ℂ).1 (by nth_rw 1 [apply_eq_sum]; simp_all)
+    inner_self_eq_zero (𝕜 := ℂ).1 (by
+    nth_rw 1 [apply_eq_sum]; simp_all [sum_inner, inner_smul_left])
   have generatedApply X y : σ.generatedBy x X y = ⟨_, _⟩ := rfl
   obtain ⟨⟨_, normGenerator, b⟩⟩ := hg.isUnitaryCasimirGe_dsAction, isKHighest_dsGenerator hg,
     (⟨fun a b ⟨⟨_, v, rfl⟩, _⟩ ⟨⟨_, w, rfl⟩, _⟩ ↦ by
@@ -294,7 +295,7 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
   have perpendicular : vector (-inner ℂ x x) ∈ (P.filtration ε (vector 1) 0)ᗮ :=
     (W 1).filtration_le_of_word_mem (innerSLFlip ℂ _).ker
       (by simp +contextual [I.1, (W _).2, -neg_smul])
-      (by simp [vector, generator, word, norm_coe, normGenerator])
+      (by simp [vector, generator, word, normGenerator, inner_smul_right])
   let coefficient (g : USign ε) : WithLp 2 (σ.filtration 1 x 0 × l.DsModule) →ₗ[ℂ] ℂ :=
     { toFun w := B (ι v) (π g (j.symm w.fst)) - inner ℂ x x * w.snd.val.val g
       map_add' w w' := by simp [mul_add, add_sub_add_comm]

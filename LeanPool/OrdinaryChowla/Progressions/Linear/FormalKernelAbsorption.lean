@@ -37,7 +37,7 @@ theorem homogeneous_one_pderiv {σ L : Type*} [LieRing L] [LieAlgebra ℚ L]
   rw [coefficients_pderiv, coefficients_monomial]
   by_cases hα : α = 0
   · subst α
-    simp only [Finsupp.zero_apply, Nat.cast_zero, zero_add, one_smul, Finsupp.single_eq_same]
+    simp only [zero_apply, Nat.cast_zero, zero_add, one_smul, Finsupp.single_eq_same]
   · have hp := NilpotentLieFiltration.positive_weight_of_ne_zero (fun _ : σ => 1) (by simp) hα
     have hweight : Finsupp.weight (fun _ : σ => (1 : ℕ)) (α + Finsupp.single i 1) ≠ 1 := by
       rw [map_add, Finsupp.weight_single]

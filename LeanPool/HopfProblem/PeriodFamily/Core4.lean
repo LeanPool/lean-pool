@@ -934,7 +934,8 @@ private theorem PeriodFamily.Boundary.flatTorusAffine_eq_translation_triangle (j
     ((Elliptic.flatTorusAffine j v).toContinuousMap : C(RealTorus₄, RealTorus₄)) =
       (PeriodTorusHigherHomology.rightTranslation
             (standardLattice.mkQ ((1 / (j.order : ℝ)) • Elliptic.realCast v))).comp
-        (SpecialPeriods.triangleTorusHomeomorph (SpecialPeriods.Triangle.ellipticGenerator j) :
+        ((SpecialPeriods.triangleTorusHomeomorph
+            (SpecialPeriods.Triangle.ellipticGenerator j)).toContinuousMap :
           C(RealTorus₄, RealTorus₄)) := by
   apply ContinuousMap.ext
   intro x
@@ -1462,7 +1463,7 @@ private theorem PeriodFamily.Homology.upperHomotopyEquiv_comp_overlap
 private theorem PeriodFamily.Homology.lowerHomotopyEquiv_comp_overlap
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) (b : SlitBaseLift) (i : Fin 3) :
     (lowerHomotopyEquiv D b).toFun.comp (overlapFamilyToLower D i) =
-      (SpecialPeriods.triangleTorusHomeomorph (overlapTransition b i) :
+      ((SpecialPeriods.triangleTorusHomeomorph (overlapTransition b i)).toContinuousMap :
             C(RealTorus₄, RealTorus₄)).comp
         (overlapHomotopyEquiv D b i).toFun := by
   apply ContinuousMap.ext
@@ -1520,7 +1521,7 @@ private theorem PeriodFamily.Homology.lowerHomologyEquiv_overlap
     lowerHomologyEquiv D b n
         (SingularMayerVietoris.singularHomologyMap (overlapFamilyToLower D i) n a) =
       SingularMayerVietoris.singularHomologyMap
-        (SpecialPeriods.triangleTorusHomeomorph (overlapTransition b i) :
+        ((SpecialPeriods.triangleTorusHomeomorph (overlapTransition b i)).toContinuousMap :
           C(RealTorus₄, RealTorus₄))
         n (overlapHomologyEquiv D b i n a) := by
   rw [lowerHomologyEquiv_apply, ← LinearMap.comp_apply, ←
@@ -1861,7 +1862,8 @@ private theorem PeriodFamily.Homology.lowerHomologyEquiv_intersectionPiece
         (SingularMayerVietoris.singularHomologyMap
           ((intersectionToLower D).comp (openPartitionInclusion (intersectionPiece D) i)) n a) =
       SingularMayerVietoris.singularHomologyMap
-        (SpecialPeriods.triangleTorusHomeomorph (overlapTransition b (intersectionIndex i)) :
+        ((SpecialPeriods.triangleTorusHomeomorph
+            (overlapTransition b (intersectionIndex i))).toContinuousMap :
           C(RealTorus₄, RealTorus₄))
         n (intersectionPieceHomologyEquiv D b i n a) := by
   rw [openPartitionInclusion, intersectionToLower_comp_piece,
@@ -1890,11 +1892,11 @@ private theorem PeriodFamily.Homology.lowerHomologyEquiv_intersection
         (SingularMayerVietoris.singularHomologyMap (intersectionToLower D) n a) =
       (intersectionHomologyEquiv D b n a).1 +
           SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 0) :
+            ((SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 0)).toContinuousMap :
               C(RealTorus₄, RealTorus₄))
             n (intersectionHomologyEquiv D b n a).2.1 +
         SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 2) :
+          ((SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 2)).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           n (intersectionHomologyEquiv D b n a).2.2 := by
   have hidentity :
@@ -1921,11 +1923,11 @@ private theorem PeriodFamily.Homology.pairHomologyEquiv_leftHomologyMap
           a) =
       TrianglePeriodFamilyHomologyAlgebra.overlapMap
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 0) :
+          ((SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 0)).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           n)
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 2) :
+          ((SpecialPeriods.triangleTorusHomeomorph (overlapTransition b 2)).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           n)
         (intersectionHomologyEquiv D b n a) := by

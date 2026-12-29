@@ -52,7 +52,7 @@ theorem exists_isWindow (f : ℝ → ℂ) (a ℓ : ℝ) (hℓ : 0 < ℓ) (hf : C
 /-- The mean value of the constant function `1` is `1`. -/
 theorem coeff_one_zero : coeff 1 0 = 1 := by
   obtain ⟨e, -, he, hc⟩ := exists_character 0
-  have : (1 : Wiener) = e := ev_ext fun x => by rw [he x, fourier_zero, ev_one]
+  have : (1 : Wiener) = e := ev_ext fun x => by rw [he x, AddCircle.fourier_zero, ev_one]
   rw [this, hc]; simp
 
 /-- Some `r` in the Wiener algebra has mean value `0` and is `1` away from `π`, namely where
@@ -135,11 +135,11 @@ theorem parseval_le (P : Wiener) (κ : ℝ) (h : ∀ n, ‖coeff P n‖ ≤ κ) 
     rw [AddCircle.volume_eq_smul_haarAddCircle, integral_smul_measure,
       ENNReal.toReal_ofReal Real.two_pi_pos.le, smul_eq_mul]
   have e3 : ∑' n : ℤ, ‖coeff P n‖ ^ 2 = ∫ x : 𝕋, ‖ev P x‖ ^ 2 ∂AddCircle.haarAddCircle := by
-    have h1 := tsum_sq_fourierCoeff (T := 2 * Real.pi)
+    have h1 := AddCircle.tsum_sq_fourierCoeff (T := 2 * Real.pi)
       (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ (P : C(𝕋, ℂ)))
     have h2 : ∀ n : ℤ,
-        fourierCoeff (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ (P : C(𝕋, ℂ))) n =
-        coeff P n := fun n => fourierCoeff_toLp (P : C(𝕋, ℂ)) n
+        AddCircle.fourierCoeff (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ (P : C(𝕋, ℂ))) n =
+        coeff P n := fun n => AddCircle.fourierCoeff_toLp (P : C(𝕋, ℂ)) n
     simp only [h2] at h1
     rw [h1]
     refine integral_congr_ae ?_

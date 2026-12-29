@@ -47,7 +47,7 @@ theorem lintegral_potential_zero_lt_top
     (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
     (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ)
-    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x) (n : ℕ+) :
+    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x) (n : ℕ+) :
     ∫⁻ ω, potential h n ω 0 ∂P < ∞ := by
   classical
   obtain ⟨K₀, -, C, c, hC, hc, htail, -⟩ := proxy_path P F hPF p hp hMoment hAtom μ hμ
@@ -69,7 +69,7 @@ theorem lintegral_potential_zero_lt_top
     have : 0 ≤ 1 / (2 * (n : ℝ) ^ 2) := by positivity
     linarith
   have hKnn : 0 ≤ ‖h‖ := norm_nonneg h
-  have hμg : ∀ z : ℤ × ℤ, μ.1 (toPlane z) ≤ (meanPassage P z).toReal := fun z =>
+  have hμg : ∀ z : ℤ × ℤ, μ.val (toPlane z) ≤ (meanPassage P z).toReal := fun z =>
     shapeNorm_le_meanPassage P F hPF p hp hMoment hAtom μ hμ z
   -- the summands
   let term : ℤ × ℤ → Config → ℝ≥0∞ := fun z ω =>
@@ -98,15 +98,15 @@ theorem lintegral_potential_zero_lt_top
       0 < tilt n * h (toPlane z) - (passageTime ω 0 z : ℝ) →
       (passageTime ω 0 z : ℝ) < (meanPassage P z).toReal - C * ((l1 z : ℕ) : ℝ) ^ (7 / 8 : ℝ) := by
     intro z hz ω hpos
-    have h1 : tilt n * h (toPlane z) ≤ tilt n * μ.1 (toPlane z) :=
+    have h1 : tilt n * h (toPlane z) ≤ tilt n * μ.val (toPlane z) :=
       mul_le_mul_of_nonneg_left (hdom _) hlam0
-    have h2 : κ * (l1 z : ℝ) ≤ (1 / (2 * (n : ℝ) ^ 2)) * μ.1 (toPlane z) := by
+    have h2 : κ * (l1 z : ℝ) ≤ (1 / (2 * (n : ℝ) ^ 2)) * μ.val (toPlane z) := by
       calc κ * (l1 z : ℝ) = (1 / (2 * (n : ℝ) ^ 2)) * (c₀ * (l1 z : ℝ)) := by
             rw [hκdef]; field_simp
-        _ ≤ (1 / (2 * (n : ℝ) ^ 2)) * μ.1 (toPlane z) :=
+        _ ≤ (1 / (2 * (n : ℝ) ^ 2)) * μ.val (toPlane z) :=
             mul_le_mul_of_nonneg_left (hlow z) (by positivity)
-    have h3 : tilt n * μ.1 (toPlane z) =
-        μ.1 (toPlane z) - (1 / (2 * (n : ℝ) ^ 2)) * μ.1 (toPlane z) := by
+    have h3 : tilt n * μ.val (toPlane z) =
+        μ.val (toPlane z) - (1 / (2 * (n : ℝ) ^ 2)) * μ.val (toPlane z) := by
       rw [hlam]; ring
     have h4 := hR₀ (l1 z) hz
     have h5 := hμg z

@@ -4347,7 +4347,7 @@ private theorem Smale.SphereBoundary.common_kernel_of_immersive_sphere_extension
     {G H N : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace H]
     {J : ModelWithCorners ℝ G H} [TopologicalSpace N] [ChartedSpace H N] {f : E → N}
     (hf : ContMDiff 𝓘(ℝ, E) J ∞ f) {γ : Metric.sphere (0 : E) 1 → N}
-    (hext : ∀ x : Metric.sphere (0 : E) 1, f x.1 = γ x)
+    (hext : ∀ x : Metric.sphere (0 : E) 1, f x.val = γ x)
     (hγ : ∀ x, Function.Injective (mfderiv (𝓡 n) J γ x)) :
     ∀ y,
       definingFunction y = 0 →

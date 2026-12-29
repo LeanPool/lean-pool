@@ -81,8 +81,8 @@ private noncomputable def planePtEquiv : AhlbergHoffman.Plane ≃ₗ[ℝ] Pt 1 :
           simp [AhlbergHoffman.Shape.planeToPt]⟩⟩
 
 private noncomputable def shapeNormToPtNorm (ν : AhlbergHoffman.PlaneNorm) : PtNorm 1 :=
-  ⟨ν.1.comp planePtEquiv.symm.toLinearMap, fun _ hx =>
-    planePtEquiv.symm.injective ((ν.2 _ hx).trans planePtEquiv.symm.map_zero.symm)⟩
+  ⟨ν.val.comp planePtEquiv.symm.toLinearMap, fun _ hx =>
+    planePtEquiv.symm.injective ((ν.property _ hx).trans planePtEquiv.symm.map_zero.symm)⟩
 
 private theorem isTimeConstant_shapeNormToPtNorm {P : Measure (Config 1)}
     {ν : AhlbergHoffman.PlaneNorm}
@@ -122,7 +122,7 @@ theorem strictConvex_timeConstant_of_atom_lt_half (F : Measure ℝ≥0) [IsProba
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1} := by
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1} := by
   let e := AhlbergHoffman.Bridge.configEquiv
   let P' := P.map e.symm
   let : IsProbabilityMeasure P' :=

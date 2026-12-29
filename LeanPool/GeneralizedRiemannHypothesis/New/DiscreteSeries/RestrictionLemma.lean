@@ -385,7 +385,7 @@ lemma IsSteep.exists_isTwoFactor_restriction {n X} [Fintype n] [Fintype X] {ε B
   let ω := U.of IsHermInvolution.isUnit (Matrix.reindex f e' C) hω
   ⟨ω, by
   refine ⟨sq (_ : ℝ) ▸ l2_opNorm_le_of_apply ((reindex_equiv f).1.2 ?_), have A s := ?_; ⟨⟨H,
-      fun s ↦ ?_, by simp [trace_conj']; simp [trace], by simp, by simp, by simp [H'.sign_inl,
+      fun s ↦ ?_, by simp [trace_conj'], by simp, by simp, by simp [H'.sign_inl,
       H'.weight_eq_zero], by
               simp only [↓reindex_equiv e', lowestKType_neg, Pi.neg_apply, Int.neg_nonneg, ne_eq,
                 Int.cast_neg, Sum.forall, H'.weight_eq_zero, Std.le_refl, Int.cast_zero,

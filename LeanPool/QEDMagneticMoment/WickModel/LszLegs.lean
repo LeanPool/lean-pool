@@ -294,7 +294,7 @@ theorem tendsto_electronLeg_out_spinor {m : ℝ} (hm : m ≠ 0) {A B : ℝ → �
 `A_loop = selfEnergyLoopA P` and `B_loop = selfEnergyLoopB P`. -/
 theorem selfEnergyAB_eq_loop (P : Params) (hm : 0 < P.m) (hmγ : 0 < P.mγ) (hΛ : 0 < P.Λ) :
     selfEnergyAB P hm hmγ hΛ =
-      fun s => (selfEnergyLoopA P s.1 - P.δ₂, selfEnergyLoopB P s.1 - P.δm) :=
+      fun s => (selfEnergyLoopA P s.val - P.δ₂, selfEnergyLoopB P s.val - P.δm) :=
   eq_selfEnergyLoop_of_tendsto P hm hmγ hΛ (selfEnergyAB_spec P hm hmγ hΛ).1
 
 /-- **The on-shell conditions give the leg hypotheses.** For `m, m_γ, Λ > 0` and counterterms

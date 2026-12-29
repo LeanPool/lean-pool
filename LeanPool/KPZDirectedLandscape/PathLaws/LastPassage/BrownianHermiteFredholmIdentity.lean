@@ -309,7 +309,7 @@ theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (
     let X := Fin (k + 1) × ℝ
     let ν (n : ℕ) : Measure X := Measure.count.prod (volume.restrict (fredholmBox n))
     let H := fun Y : Fin (k + 1) → BrownianChamber N =>
-      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).1 i / Real.sqrt (t l : ℝ))
+      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).val i / Real.sqrt (t l : ℝ))
     let s (l : Fin (k + 1)) := Real.log (t l : ℝ) / 2
     let K (x y : X) := hermiteExtendedFiniteKernel N (s y.1 - s x.1) x.2 y.2 * (1 - q y.1 y.2)
     ∃ (Kn : ℕ → X → X → ℝ) (M : ℕ → Bool → Matrix (Fin N) (Fin N) ℝ), (∀ n m, Integrable (fun x :
@@ -527,7 +527,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_signed_fredholm_identity (N k 
     let μ : Measure X := Measure.count.prod volume
     let s (l : Fin (k + 1)) := Real.log (t l : ℝ) / 2
     let H := fun Y : Fin (k + 1) → BrownianChamber N =>
-      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).1 i / Real.sqrt (t l : ℝ))
+      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).val i / Real.sqrt (t l : ℝ))
     let K (x y : X) := hermiteExtendedFiniteKernel N (s y.1 - s x.1) x.2 y.2 * (1 - q y.1 y.2)
     Integrable H (brownianChamberEntranceHistoryLaw N t (k + 1)) ∧
     (∀ m, Integrable (fun x : Fin m → X => (Matrix.of fun i j => K (x i) (x j)).det)
@@ -568,7 +568,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_fredholm_identity (N k : ℕ)
     let μ : Measure X := Measure.count.prod volume
     let s (l : Fin (k + 1)) := Real.log (t l : ℝ) / 2
     let H := fun Y : Fin (k + 1) → BrownianChamber N =>
-      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).1 i / Real.sqrt (t l : ℝ))
+      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).val i / Real.sqrt (t l : ℝ))
     let K (x y : X) := hermiteExtendedFiniteKernel N (s y.1 - s x.1) x.2 y.2 * (1 - q y.1 y.2)
     Integrable H (brownianChamberEntranceHistoryLaw N t (k + 1)) ∧
     (∀ m, Integrable (fun x : Fin m → X => (Matrix.of fun i j => K (x i) (x j)).det)
@@ -595,7 +595,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_fredholm_count (N k r : ℕ)
     let q (l : Fin (k + 1)) (x : ℝ) := ∏ j : Fin r, if a l j < x then z l j else 1
     let H (Y : Fin (k + 1) → BrownianChamber N) :=
       ∏ l : Fin (k + 1), ∏ j : Fin r, (z l j) ^
-        (Finset.univ.filter (fun i : Fin N => a l j < (Y l).1 i / Real.sqrt (t l : ℝ))).card
+        (Finset.univ.filter (fun i : Fin N => a l j < (Y l).val i / Real.sqrt (t l : ℝ))).card
     let K (x y : X) := hermiteExtendedFiniteKernel N (s y.1 - s x.1) x.2 y.2 * (1 - q y.1 y.2)
     Integrable H (brownianChamberEntranceHistoryLaw N t (k + 1)) ∧
     (∀ m, Integrable (fun x : Fin m → X => (Matrix.of fun i j => K (x i) (x j)).det)
@@ -610,8 +610,8 @@ theorem brownianChamberEntranceHistoryLaw_hermite_fredholm_count (N k r : ℕ)
   -- Apply the shared threshold-mask facts at the normalized chamber coordinates.
   obtain ⟨hq, hq₀, hq₁, hc⟩ := hermiteMultitimeThresholdMask_facts N k r a z hz₀ hz₁
   have hcount (Y : Fin (k + 1) → BrownianChamber N) :
-      (∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).1 i / Real.sqrt (t l : ℝ))) = H Y :=
-    hc (fun l i => (Y l).1 i / Real.sqrt (t l : ℝ))
+      (∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).val i / Real.sqrt (t l : ℝ))) = H Y :=
+    hc (fun l i => (Y l).val i / Real.sqrt (t l : ℝ))
   -- Apply the Fredholm identity to this combined mask.
   obtain ⟨hI, hcoeff, hsum, hEq⟩ :=
     brownianChamberEntranceHistoryLaw_hermite_fredholm_identity N k t ht hs q hq hq₀ hq₁

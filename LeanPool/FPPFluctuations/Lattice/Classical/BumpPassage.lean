@@ -83,8 +83,8 @@ theorem integral_passageTime_bumpConfig_sub_timeConstant_bounds (F : Measure ℝ
     [IsProbabilityMeasure F] (hW : AssumptionW 1 F) (v : ℝ≥0) :
     ∃ C : ℝ, 0 < C ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μp : PtNorm 1, IsTimeConstant (P.map (bumpConfig v)) μp → ∀ x y : Vertex 1, x ≠ y →
-        μp.1 (point y - point x) ≤ ∫ ω, (passageTime (bumpConfig v ω) x y : ℝ) ∂P ∧
-          ∫ ω, (passageTime (bumpConfig v ω) x y : ℝ) ∂P ≤ μp.1 (point y - point x) +
+        μp.val (point y - point x) ≤ ∫ ω, (passageTime (bumpConfig v ω) x y : ℝ) ∂P ∧
+          ∫ ω, (passageTime (bumpConfig v ω) x y : ℝ) ∂P ≤ μp.val (point y - point x) +
             C * Real.sqrt ‖point y - point x‖ * Real.log (2 + ‖point y - point x‖) := by
   obtain ⟨C, hC, h⟩ :=
     integral_passageTime_sub_timeConstant_bounds _ (assumptionW_map_bumpWeight hW v)

@@ -172,7 +172,7 @@ private lemma integral_character (h : ℤ) :
     simp
   · simp only [hh, ↓reduceIte]
     exact integral_eq_zero_of_add_right_eq_neg (μ := circleHaar)
-      (fourier_add_half_inv_index hh (by norm_num))
+      (AddCircle.fourier_add_half_inv_index hh (by norm_num))
 
 lemma integral_fejerPolynomial {N : ℕ} (hN : 0 < N) :
     ∫ x : Circle, fejerPolynomial N x ∂circleHaar = 1 := by

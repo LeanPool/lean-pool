@@ -98,7 +98,7 @@ theorem tendsto_tilt_leftComp (hx : Monotone x) (hxT : ∀ i, |x i| + k + 2 ≤ 
   set φ : ℕ → ℕ → C(ℝ, ℝ) := fun n => tiltSeq (T : ℝ) n ((k + 2) * n) x
   set xi := x i
   have hxi : |xi| + k + 2 ≤ T := hxT i
-  have hik : (i : ℕ) < k := i.2
+  have hik : (i : ℕ) < k := i.isLt
   have hik' : ((i : ℕ) : ℝ) + 1 ≤ k := by exact_mod_cast hik
   have hxabs : ∀ j, |x j| ≤ T := fun j => by linarith [hxT j, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
   -- the tilted horizon in terms of `lppValue`

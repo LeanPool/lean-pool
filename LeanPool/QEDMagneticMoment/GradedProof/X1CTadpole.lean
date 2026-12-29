@@ -89,15 +89,15 @@ variable {C : Contraction 1 nA κ} {T : Fin N → Prop} [DecidablePred T]
 
 theorem externalMomentum_eq_zero_of_tadSide (hT : TadSide C T) (pOut pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin nA → Fin 4 → ℝ) {v : Fin N} (hv : T v) : externalMomentum C pOut pIn kIn v = 0 := by
-  have h1 : ∀ i, ¬ ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inr t) = .inl i := by
+  have h1 : ∀ i, ¬ ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inr t) = .inl i := by
     rintro i ⟨t, rfl, h⟩
     have := hT.closed (.inr t)
     rw [h] at this
     simp [isZ, hv] at this
-  have h2 : ∀ j, ¬ ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.1.2 (.inl j) = .inr a := by
+  have h2 : ∀ j, ¬ ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.val.2 (.inl j) = .inr a := by
     rintro j ⟨a, rfl, h⟩
     exact hT.photon j a h hv
-  have h3 : ∀ i, ¬ ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inl i) = .inr t := by
+  have h3 : ∀ i, ¬ ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inl i) = .inr t := by
     rintro i ⟨t, rfl, h⟩
     have := hT.closed (.inl i)
     rw [h] at this

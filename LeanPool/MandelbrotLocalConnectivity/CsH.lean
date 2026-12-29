@@ -103,13 +103,14 @@ lemma mem_off {z : ℂ} (hz : z ∈ U) : r z ∈ U' \ ⋃ i, K' i ↔ z ∈ U \ 
 /-- `r` as a homeomorphism of the complements of the islands -/
 def homeo : ↥(U \ ⋃ i, K i) ≃ₜ ↥(U' \ ⋃ i, K' i)
     where
-  toFun z := ⟨r z, (c.mem_off hKU hK z.2.1).2 z.2⟩
+  toFun z := ⟨r z, (c.mem_off hKU hK z.property.1).2 z.property⟩
   invFun
     w :=
     ⟨invFunOn r U w,
-      (c.mem_off hKU hK (c.inv_mem w.2.1).1).1 (by rw [(c.inv_mem w.2.1).2]; exact w.2)⟩
-  left_inv z := Subtype.ext (c.inv_eq z.2.1)
-  right_inv w := Subtype.ext (c.inv_mem w.2.1).2
+      (c.mem_off hKU hK (c.inv_mem w.property.1).1).1 (by rw [(c.inv_mem w.property.1).2]; exact
+                                                            w.property)⟩
+  left_inv z := Subtype.ext (c.inv_eq z.property.1)
+  right_inv w := Subtype.ext (c.inv_mem w.property.1).2
   continuous_toFun :=
     (continuousOn_iff_continuous_domRestrict.1
           (c.hol.continuousOn.mono sdiff_subset)).subtype_mk

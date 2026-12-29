@@ -293,7 +293,7 @@ theorem blockLayerMap_chosen_height (p : ℝ) (a : σ → ℕ) (ha : a ≠ 0)
       change squarefreePolynomialEquiv
         (M.filtration.blockLayerMap π a ha (M.comparisonLayerBasis p a j)).val k.1 = 0
       rw [M.filtration.blockLayerMap_coe, factorialBlockMonomial_coefficient, ite_eq_right hka]
-    rw [hv, map_zero, Finsupp.zero_apply]
+    rw [hv, map_zero, zero_apply]
     exact rationalHeightLE_zero (multidegreeFactorial_pos a)
 
 end Erdos3.RationalFilteredNilmanifold.MultidegreeStructure
@@ -443,7 +443,7 @@ theorem exists_comparison_layer_basis_height {p : ℝ} (hM : M.ComplexityLE p) (
                 (comparisonBasisHeight_ge_ceil bound p)
           | inr k =>
               change RationalHeightLE ((M.squarefreeFinBasis p).repr 0 k) _
-              simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hpos
+              simpa only [map_zero, zero_apply] using rationalHeightLE_zero hpos
       · intro y hy
         let b := M.filtration.squarefreeDegreeBasis π (M.squarefreeCoefficientBasis p) (n + 1)
         let f := (LinearMap.inr ℚ L A).comp (M.filtration.squarefreeDegreeLayer π (n + 1)).subtype
@@ -457,7 +457,7 @@ theorem exists_comparison_layer_basis_height {p : ℝ} (hM : M.ComplexityLE p) (
           cases k with
           | inl k =>
               change RationalHeightLE (D.basis.repr 0 k) _
-              simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hpos
+              simpa only [map_zero, zero_apply] using rationalHeightLE_zero hpos
           | inr k =>
               exact (M.squarefreeFinBasis_degree_height p (n + 1) j k).mono hpos
       · intro a ha hab hn x

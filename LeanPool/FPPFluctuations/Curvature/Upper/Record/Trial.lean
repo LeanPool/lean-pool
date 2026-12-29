@@ -161,12 +161,12 @@ private theorem upper_record_ordinary (F : Measure ℝ≥0) [IsProbabilityMeasur
   have ha : 1 ≤ a := by
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt
       (one_le_mul_of_one_le_of_one_le hn' hlog)
-  have hcenter : μ.1 (point (vtx n y)) = g := norm_point_vtx_eq_mul_slopeCost μ n hn y
+  have hcenter : μ.val (point (vtx n y)) = g := norm_point_vtx_eq_mul_slopeCost μ n hn y
   have hbias : |m - g| ≤ K * a := by
     by_cases hr' : 1 < r
     · obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ (vtx n y) hr'
-      change μ.1 (point (vtx n y)) ≤ m at hlo
-      change m ≤ μ.1 (point (vtx n y)) + D * Real.sqrt (r * Real.log r) at hhi
+      change μ.val (point (vtx n y)) ≤ m at hlo
+      change m ≤ μ.val (point (vtx n y)) + D * Real.sqrt (r * Real.log r) at hhi
       rw [hcenter] at hlo hhi
       have hlogr : Real.log r ≤ 2 * Real.log (2 + n) := calc
         _ ≤ Real.log ((2 + (n : ℝ)) ^ 2) :=
@@ -353,13 +353,13 @@ theorem upper_failure_scales (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF 
   obtain ⟨c, hc, hbounds⟩ := scWidth_bounds μ hρ hρ'.le
   let K := 4 * K₀
   let L := K * (3 + 2 * max 1 (5 * K / c))
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   let G := slopeCost μ 0 + M
   have hK : 0 < K := mul_pos (by norm_num) hK₀
   have hM : 0 < M := by
     refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
     intro h
-    have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+    have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
     change (1 : ℝ) = 0 at hz
     exact one_ne_zero hz
   let C := max K ((L + 2 * G) / M)

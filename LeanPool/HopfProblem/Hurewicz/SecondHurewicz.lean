@@ -1345,7 +1345,7 @@ private def SecondHurewicz.pathSquareCycle {X : Type} [TopologicalSpace X] (x : 
 @[simp]
 private theorem SecondHurewicz.pathSquareCycle_val {X : Type} [TopologicalSpace X] (x : X)
     (p : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
-    (pathSquareCycle x p).1 = suspensionOne x (FirstHurewicz.pathChain p) :=
+    (pathSquareCycle x p).val = suspensionOne x (FirstHurewicz.pathChain p) :=
   rfl
 
 private def SecondHurewicz.pathSquareClass {X : Type} [TopologicalSpace X] (x : X)
@@ -1358,7 +1358,7 @@ private theorem SecondHurewicz.pathSquare_homotopy_boundary {X : Type} [Topologi
     {p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const} (H : p.Homotopy q) :
     ((FirstHurewicz.singularComplex X).d 3 2).hom
         (suspensionTwo x (FirstHurewicz.homotopyChain H)) =
-      (pathSquareCycle x p).1 - (pathSquareCycle x q).1 := by
+      (pathSquareCycle x p).val - (pathSquareCycle x q).val := by
   rw [boundaryThree_suspensionTwo, FirstHurewicz.boundaryTwo_loopHomotopy, map_sub]
   rfl
 
@@ -1390,7 +1390,8 @@ private theorem SecondHurewicz.pathSquare_concat_boundary {X : Type} [Topologica
     (p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
     ((FirstHurewicz.singularComplex X).d 3 2).hom
         (-suspensionTwo x (FirstHurewicz.concatChain p q)) =
-      (pathSquareCycle x (p.trans q)).1 - ((pathSquareCycle x p).1 + (pathSquareCycle x q).1) := by
+      (pathSquareCycle x (p.trans q)).val - ((pathSquareCycle x p).val +
+          (pathSquareCycle x q).val) := by
   rw [map_neg, boundaryThree_suspensionTwo, FirstHurewicz.boundaryTwo_concatChain, map_add,
     map_sub]
   simp only [pathSquareCycle_val]
@@ -1873,7 +1874,7 @@ private def SecondHurewicz.SimplyConnected.straightenedTwoCycle {X : Type} [Topo
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 2) :
     SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 2 :=
   SingularMayerVietoris.ModuleHomology.mkCycle (FirstHurewicz.singularComplex X) 2
-    (simplexEndpointOperator 2 H₂ 1 c.1)
+    (simplexEndpointOperator 2 H₂ 1 c.val)
     (by
       rw [simplexEndpointOperator_boundary 1 H₁ H₂ h,
         SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 2
@@ -1892,7 +1893,7 @@ private theorem
   apply
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_iff (FirstHurewicz.singularComplex X) 2 _
         _).mpr
-  refine ⟨simplexPrismOperator 2 H₂ c.1, ?_⟩
+  refine ⟨simplexPrismOperator 2 H₂ c.val, ?_⟩
   rw [simplexPrismOperator_boundary 1 H₁ H₂ h, simplexEndpointOperator_zero 2 H₂ h₀,
     SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 2 c,
     map_zero, sub_zero]
@@ -4736,7 +4737,7 @@ private theorem SecondHurewicz.SimplyConnected.secondHomologyDesc_cycleClass {X 
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 2) :
     secondHomologyDesc F hF
         (SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) 2 c) =
-      F c.1 :=
+      F c.val :=
   PeriodTorusHigherHomology.homologyDesc_cycleClass (FirstHurewicz.singularComplex X) 2 _ _ c
 
 private theorem SecondHurewicz.SimplyConnected.comp_secondHomologyDesc_eq_id {X : Type}
@@ -4746,7 +4747,7 @@ private theorem SecondHurewicz.SimplyConnected.comp_secondHomologyDesc_eq_id {X 
     (g : M →ₗ[ℤ] SingularMayerVietoris.SingularHomology X 2)
     (hg :
       ∀ c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 2,
-        g (F c.1) =
+        g (F c.val) =
           SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) 2 c) :
     g.comp (secondHomologyDesc F hF) = LinearMap.id := by
   apply PeriodTorusHigherHomology.homologyLinearMap_ext (FirstHurewicz.singularComplex X) 2
@@ -4779,11 +4780,11 @@ private theorem SecondHurewicz.SimplyConnected.chainAugmentation_boundaryTwo (X 
 private theorem
     SecondHurewicz.SimplyConnected.chainAugmentation_twoCycle (X : Type) [TopologicalSpace X]
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 2) :
-    chainAugmentation X 2 c.1 = 0 := by
+    chainAugmentation X 2 c.val = 0 := by
   rw [← chainAugmentation_boundaryTwo]
   have hc :=
     SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 2 c
-  change FirstHurewicz.boundaryTwo X c.1 = 0 at hc
+  change FirstHurewicz.boundaryTwo X c.val = 0 at hc
   rw [hc, map_zero]
 
 private theorem
@@ -4809,7 +4810,8 @@ private theorem SecondHurewicz.SimplyConnected.chainLift_sub_constant_twoCycle (
     [TopologicalSpace X] {M : Type} [AddCommGroup M] [Module ℤ M]
     (f : FirstHurewicz.SingularSimplex X 2 → M) (m : M)
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 2) :
-    FirstHurewicz.chainLift X 2 (fun smp => f smp - m) c.1 = FirstHurewicz.chainLift X 2 f c.1 := by
+    FirstHurewicz.chainLift X 2 (fun smp => f smp - m) c.val =
+        FirstHurewicz.chainLift X 2 f c.val := by
   rw [chainLift_sub_constant, chainAugmentation_twoCycle, zero_smul, sub_zero]
 
 private def SecondHurewicz.SimplyConnected.triangleClassOperator {X : Type} [TopologicalSpace X]

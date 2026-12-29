@@ -54,8 +54,8 @@ theorem evariance_and_mean_passageTime_oneThird_of_useful_of_inputs
           evariance (fun ω => (passageTime ω 0 z : ℝ)) P ∧
       evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
           ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 3)) ^ 2) ∧
-      c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
-      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) := by
+      c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ∧
+      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) := by
   have hU := UsefulLaw.mk' hexp huse₀ huse
   obtain ⟨cR, CR, hcR, hCR, hthird⟩ :=
     scaleR_oneThird_of_useful_of_inputs h_contDiff_two_slopeCost_of_useful F hU P hP μ hμ
@@ -145,8 +145,8 @@ theorem evariance_and_mean_passageTime_oneThird_of_useful (F : Measure ℝ≥0)
           evariance (fun ω => (passageTime ω 0 z : ℝ)) P ∧
       evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
           ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 3)) ^ 2) ∧
-      c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
-      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) := by
+      c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ∧
+      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) := by
   refine evariance_and_mean_passageTime_oneThird_of_useful_of_inputs ?_ F hexp huse₀ huse P hP μ hμ
   intro F _ hexp huse₀ huse P _ hP μ hμ
   obtain ⟨hg, _, hbounds⟩ :=

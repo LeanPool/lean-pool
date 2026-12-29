@@ -20,7 +20,7 @@ variable {p : Nat.Primes}
 namespace Loop
 variable (L : Loop p)
 
-lemma pn : (p : ℕ) * L.e ≠ 0 := mul_ne_zero p.2.ne_zero L.ne
+lemma pn : (p : ℕ) * L.e ≠ 0 := mul_ne_zero p.property.ne_zero L.ne
 
 /-- A chosen `(p * L.e)`-th root of `p` in `QL p`. -/
 def q := (exists_radical p (pn L)).choose
@@ -39,7 +39,7 @@ lemma q_lt : ‖L.q‖ < 1 := by
 lemma cut_μ {a : F p} (ha : a ≠ 0) : ‖μ a - 1‖ = ‖L.q‖ ^ L.cut := by
   have pe : L.cut * ((p : ℕ)-1) = (p : ℕ)*L.e := by rw [cut,L.size]; ring
   apply (pow_left_inj₀ (norm_nonneg _) (pow_nonneg (norm_nonneg _) _)
-    (Nat.sub_ne_zero_of_lt p.2.one_lt)).mp
+    (Nat.sub_ne_zero_of_lt p.property.one_lt)).mp
   rw [μ_dist ha, ← pow_mul, pe, ← norm_pow,L.spec]
 
 lemma anti : StrictAnti (fun n : ℤ => ‖L.q‖ ^ n) := zpow_right_strictAnti₀ L.q_pos L.q_lt
@@ -70,7 +70,7 @@ lemma fixed_extract {x : QL p} (hx : x ≠ 0) (h : ∀ g : L.H, g.val x = x)
     ∃ n : ℤ, r = ‖L.q‖ ^ n := by
   obtain ⟨n,hn⟩ := L.fixed_norm hx h
   rw [he,mul_comm _ n,zpow_mul,zpow_natCast] at hn
-  exact ⟨n, (pow_left_inj₀ hr (zpow_nonneg (norm_nonneg _) _) p.2.ne_zero).mp hn⟩
+  exact ⟨n, (pow_left_inj₀ hr (zpow_nonneg (norm_nonneg _) _) p.property.ne_zero).mp hn⟩
 
 /-- The value of `hue` at `tau p` on the radical `L.q`. -/
 def lamp := hue p (tau p) L.q

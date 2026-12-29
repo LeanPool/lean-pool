@@ -346,7 +346,7 @@ theorem fresh_of_neg_of_growth (m M : ℝ) (X : Setting.{u} 1) (hnorm : X.IsNorm
   let U := annulus (label p) (P * ℓ / 2) (2 * P * ℓ)
   let F := gateCands ℓ
   let I := {i // i ∈ F}
-  let t (i : I) := FreshTest X hm hX n a b hn hab p i.1.1 i.1.2 K P ℓ H g B₂ p₁ k
+  let t (i : I) := FreshTest X hm hX n a b hn hab p i.val.1 i.val.2 K P ℓ H g B₂ p₁ k
   let r : ℝ := p₁ ^ k
   let b₀ : ℝ := C * ℓ ^ C * Real.exp (-(c * B₂ * k))
   have hr : 0 < r := pow_pos hp₁ _
@@ -356,9 +356,9 @@ theorem fresh_of_neg_of_growth (m M : ℝ) (X : Setting.{u} 1) (hnorm : X.IsNorm
   have hall (i : I) : ∃ E : Set X.Ω, MeasurableSet[X.info U] E ∧
       X.P E ≤ ENNReal.ofReal (b₀ / (r / 2)) ∧
       ∀ᵐ ω ∂X.P, ω ∉ E → t i ω := by
-    let θ := i.1.1
-    let σ := i.1.2
-    have hσmem : σ ∈ ({-1, 1} : Finset ℝ) := (Finset.mem_product.mp i.2).2
+    let θ := i.val.1
+    let σ := i.val.2
+    have hσmem : σ ∈ ({-1, 1} : Finset ℝ) := (Finset.mem_product.mp i.property).2
     have hσ : |σ| = 1 := by
       rcases (show σ = -1 ∨ σ = 1 by
         simpa only [Finset.mem_insert, Finset.mem_singleton] using hσmem) with he | he

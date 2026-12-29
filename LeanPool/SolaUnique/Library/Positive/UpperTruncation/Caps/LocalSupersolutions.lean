@@ -28,7 +28,7 @@ open scoped ContDiff
 
 namespace PLaplace.Positive
 
-/-! ### Supersolutions through the reflection `b̃(x, ξ) = -b(x, -ξ)` -/
+/-! ### Supersolutions through the reflection `b~(x, ξ) = -b(x, -ξ)` -/
 
 /-- **Caccioppoli for supersolutions bounded above.** If `h ≤ M` on `Q`, then
 `∫_Q η^p |Dh|^p ≤ A ∫_Q (M + 1 - h)^p |Dη|^p` (the subsolution bound for the reflection

@@ -104,7 +104,7 @@ theorem negSobolevNorm_eq_top_of_not_integrableOn (V : Set (Vec d)) (s : ℝ)
   eq_top_iff.2 <|
     le_trans (le_of_eq (dualPairing_eq_top_of_not_integrableOn V F ψ h).symm)
       (le_iSup (fun ψ' : {ψ' : Vec d → Vec d //
-          IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F ψ'.1)
+          IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F ψ'.val)
         ⟨ψ, hψ, hnorm⟩)
 
 /-- The same for the `H_underlined^{-1}` dual norm. -/
@@ -115,7 +115,7 @@ theorem negOneNorm_eq_top_of_not_integrableOn (V : Set (Vec d))
   eq_top_iff.2 <|
     le_trans (le_of_eq (dualPairing_eq_top_of_not_integrableOn V F ψ h).symm)
       (le_iSup (fun ψ' : {ψ' : Vec d → Vec d //
-          IsLocalVecTest V ψ' ∧ h1NormSq V ψ' ≤ 1} => dualPairing V F ψ'.1)
+          IsLocalVecTest V ψ' ∧ h1NormSq V ψ' ≤ 1} => dualPairing V F ψ'.val)
         ⟨ψ, hψ, hnorm⟩)
 
 /-! ## The index family is nonempty (no empty-supremum junk) -/
@@ -190,10 +190,10 @@ theorem negSobolevNorm_zero (V : Set (Vec d)) (s : ℝ) :
     negSobolevNorm V s (fun _ => (0 : Vec d)) = 0 := by
   unfold negSobolevNorm
   have h : ∀ ψ : {ψ : Vec d → Vec d // IsLocalVecTest V ψ ∧ hsNormSq V s ψ ≤ 1},
-      dualPairing V (fun _ => (0 : Vec d)) ψ.1 = 0 := by
+      dualPairing V (fun _ => (0 : Vec d)) ψ.val = 0 := by
     intro ψ
     have hint : IntegrableOn
-        (fun x => vecDot ((fun _ => (0 : Vec d)) x) (ψ.1 x)) V volume := by
+        (fun x => vecDot ((fun _ => (0 : Vec d)) x) (ψ.val x)) V volume := by
       simp [vecDot]
     rw [dualPairing_eq_ofReal V _ _ hint]
     simp [volumeAverage, vecDot]
@@ -203,10 +203,10 @@ theorem negOneNorm_zero (V : Set (Vec d)) :
     negOneNorm V (fun _ => (0 : Vec d)) = 0 := by
   unfold negOneNorm
   have h : ∀ ψ : {ψ : Vec d → Vec d // IsLocalVecTest V ψ ∧ h1NormSq V ψ ≤ 1},
-      dualPairing V (fun _ => (0 : Vec d)) ψ.1 = 0 := by
+      dualPairing V (fun _ => (0 : Vec d)) ψ.val = 0 := by
     intro ψ
     have hint : IntegrableOn
-        (fun x => vecDot ((fun _ => (0 : Vec d)) x) (ψ.1 x)) V volume := by
+        (fun x => vecDot ((fun _ => (0 : Vec d)) x) (ψ.val x)) V volume := by
       simp [vecDot]
     rw [dualPairing_eq_ofReal V _ _ hint]
     simp [volumeAverage, vecDot]
@@ -271,7 +271,7 @@ theorem ofReal_abs_pairing_le_negSobolevNorm (V : Set (Vec d)) (s : ℝ)
     have hle : ENNReal.ofReal p ≤ negSobolevNorm V s F := by
       refine le_trans (le_of_eq ?_)
         (le_iSup (fun ψ' : {ψ' : Vec d → Vec d //
-            IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F ψ'.1)
+            IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F ψ'.val)
           ⟨ψ, hψ, hnorm⟩)
       exact (dualPairing_eq_ofReal V F ψ hint).symm
     have hneg_int : IntegrableOn (fun x => vecDot (F x) ((-ψ) x)) V volume := by
@@ -284,7 +284,7 @@ theorem ofReal_abs_pairing_le_negSobolevNorm (V : Set (Vec d)) (s : ℝ)
         rw [hswap, volumeAverage_neg_aux, hp]
       refine le_trans (le_of_eq hval.symm)
         (le_iSup (fun ψ' : {ψ' : Vec d → Vec d //
-            IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F ψ'.1)
+            IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F ψ'.val)
           ⟨-ψ, isLocalVecTest_neg hψ, by rw [hsNormSq_neg]; exact hnorm⟩)
     rcases abs_cases p with ⟨habs, _⟩ | ⟨habs, _⟩
     · rw [habs]; exact hle

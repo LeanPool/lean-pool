@@ -81,9 +81,9 @@ theorem exists_native_extreme_tilts_and_face_endpoints
       (exists_unique_right_extreme_tilt g hconc hhom ξ).exists
   have hLeftSpec (ξ : InteriorDirection) :
       ∃ hMinus hPlus : SupportTilt g,
-        SupportsAt g ξ hMinus.1 ∧ SupportsAt g ξ hPlus.1 ∧
+        SupportsAt g ξ hMinus.val ∧ SupportsAt g ξ hPlus.val ∧
         (∀ k : SupportTilt g, SupportsAt g ξ k.val →
-          hMinus.1.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.1.1) ∧
+          hMinus.val.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.val.1) ∧
         leftEndpoint ξ ∈ supportFacesUnion g hMinus hPlus ∧
         ∀ ζ ∈ supportFacesUnion g hMinus hPlus,
           (leftEndpoint ξ).val.1 ≤ (ζ.val.1 : ℝ) :=
@@ -91,9 +91,9 @@ theorem exists_native_extreme_tilts_and_face_endpoints
       (exists_unique_left_face_endpoint μ hmoment hnonconstant g hg ξ).exists
   have hRightSpec (ξ : InteriorDirection) :
       ∃ hMinus hPlus : SupportTilt g,
-        SupportsAt g ξ hMinus.1 ∧ SupportsAt g ξ hPlus.1 ∧
+        SupportsAt g ξ hMinus.val ∧ SupportsAt g ξ hPlus.val ∧
         (∀ k : SupportTilt g, SupportsAt g ξ k.val →
-          hMinus.1.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.1.1) ∧
+          hMinus.val.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.val.1) ∧
         rightEndpoint ξ ∈ supportFacesUnion g hMinus hPlus ∧
         ∀ ζ ∈ supportFacesUnion g hMinus hPlus,
           (ζ.val.1 : ℝ) ≤ (rightEndpoint ξ).val.1 :=

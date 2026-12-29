@@ -79,8 +79,8 @@ theorem lastPassage_isLUB_lastRow (n : ℕ) (W : RowProfiles (n + 1)) {x T : ℝ
         (W (Fin.last (n + 1)) T - W (Fin.last (n + 1)) u)} (lastPassage W ⟨(x, T), h⟩) := by
   have hc := lastPassage_comp_adjacent_rows_provider n 0 W ⟨(x, T), h⟩
   set F : Set.Icc x T → ℝ := fun z =>
-    lastPassage (fun j : Fin (n + 1) => W j.castSucc) ⟨(x, z.1), z.2.1⟩ +
-      (W (Fin.last (n + 1)) T - W (Fin.last (n + 1)) z.1) with hF
+    lastPassage (fun j : Fin (n + 1) => W j.castSucc) ⟨(x, z.val), z.property.1⟩ +
+      (W (Fin.last (n + 1)) T - W (Fin.last (n + 1)) z.val) with hF
   have hc' : lastPassage W ⟨(x, T), h⟩ = sSup (range F) := by
     rw [hc]
     congr 1
@@ -88,7 +88,7 @@ theorem lastPassage_isLUB_lastRow (n : ℕ) (W : RowProfiles (n + 1)) {x T : ℝ
     rw [lastPassage_oneRow]
     rfl
   have hcont : Continuous F := by
-    have h0 : Continuous fun z : Set.Icc x T => (⟨(x, z.1), z.2.1⟩ : TimeInterval) :=
+    have h0 : Continuous fun z : Set.Icc x T => (⟨(x, z.val), z.property.1⟩ : TimeInterval) :=
       (continuous_const.prodMk continuous_subtypeVal).subtype_mk _
     have h1 := (continuous_lastPassage_endpoints (fun j : Fin (n + 1) => W j.castSucc)).comp h0
     exact h1.add (by fun_prop)
@@ -101,7 +101,7 @@ theorem lastPassage_isLUB_lastRow (n : ℕ) (W : RowProfiles (n + 1)) {x T : ℝ
   · rintro ⟨u, h₁, h₂, rfl⟩
     exact ⟨⟨u, h₁, h₂⟩, rfl⟩
   · rintro ⟨z, rfl⟩
-    exact ⟨z.1, z.2.1, z.2.2, rfl⟩
+    exact ⟨z.val, z.property.1, z.property.2, rfl⟩
 
 /-- **Dynamic programming.** -/
 theorem isLUB_queueIter : ∀ (n : ℕ) (W : RowProfiles n) (f : C(ℝ, ℝ)), QueueOK (n + 1) W f →

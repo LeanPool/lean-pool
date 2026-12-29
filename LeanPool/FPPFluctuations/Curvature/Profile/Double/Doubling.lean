@@ -52,10 +52,10 @@ private theorem double_short_deriv_increments
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 2))
     {κ k : ℝ} (hκ : 0 < κ)
-    (hgap : ∀ t : ℝ, |t| ≤ 2 → |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+    (hgap : ∀ t : ℝ, |t| ≤ 2 → |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (hk : 0 < k)
     (hquarter : ∀ n : ℕ, 1 ≤ n → ∀ t : ℝ, |t| ≤ 2 →
       k * (n : ℝ) ^ (1 / 4 : ℝ) ≤ scaleR μ n t)
@@ -81,7 +81,7 @@ private theorem double_short_deriv_increments
   obtain ⟨D, hD, hstrip⟩ := measure_stripTime_gt_passageTime_add_le_of_isC1HolderOnCircle
     F hW P hP μ hμ hS (by norm_num) (by norm_num) hC1 3 (by norm_num)
   obtain ⟨E, _, hstrip⟩ := hstrip 1
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   obtain ⟨N₃, herr⟩ := regDouble_eventually_trial_errors (B := L / 2) (D := D) (E := E) hc hk
   let N := max N₁ (max 2 N₃)
@@ -201,12 +201,12 @@ theorem slopeCost_deriv_adjacent_doubling_of_useful_of_inputs
     (h_strictConvex_timeConstant_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-          StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+          StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
           ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-            |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+            |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights
             P F)

@@ -366,7 +366,7 @@ theorem choiceLeavesD_along (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {g
   obtain ⟨J₀, hJe, hJ⟩ := hj _ (ld_decodeOut_two h2)
   refine ⟨_, phiE (N - n) Φl Sl, J₀, _, fun v => ?_, hJe, hJ, by omega⟩
   rw [hr, mem_sdiff, mem_setOf, mem_setOf, mem_phiSD]
-  exact ⟨fun h => ⟨v.2, h.1, h.2⟩, fun h => ⟨h.2.1, h.2.2⟩⟩
+  exact ⟨fun h => ⟨v.isLt, h.1, h.2⟩, fun h => ⟨h.2.1, h.2.2⟩⟩
 
 end Case2bData
 
@@ -428,7 +428,7 @@ theorem outcomeD_along {M k : ℕ} {V : List ℕ} (hV : ∀ v ∈ V, v < M) (hnd
       rw [hwj]
       rw [hC, ← hset, mem_setOf] at hw
       refine List.mem_map.2 ⟨_, hw, ?_⟩
-      rw [lkE_val, List.getD_eq_getElem _ _ w.2]
+      rw [lkE_val, List.getD_eq_getElem _ _ w.isLt]
       rfl
     · intro hv
       obtain ⟨i, hi, hiv⟩ := List.mem_map.1 hv
@@ -481,7 +481,7 @@ theorem mem_c3ClsD_iff {M k : ℕ} {V : List ℕ} (hV : ∀ v ∈ V, v < M) (hnd
     · rintro ⟨w, hw, rfl⟩
       rw [hC, ← hset, mem_setOf] at hw
       refine List.mem_map.2 ⟨_, hw, ?_⟩
-      rw [lkE_val, List.getD_eq_getElem _ _ w.2]
+      rw [lkE_val, List.getD_eq_getElem _ _ w.isLt]
       rfl
 
 /-- **The dominant class of the data**: duplicate-free, inside `V`, and of more than

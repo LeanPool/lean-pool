@@ -62,7 +62,7 @@ lemma ω_wild {g : G p} (hg : g ∈ wild p) : ω p g = 1 := by
 def μ (a : F p) : QL p := via p (zeta p) ^ a.val
 
 private lemma root_p (p : Nat.Primes) : via p (zeta p) ^ (p : ℕ) = 1 :=
-  (via_primitive p p.2.ne_zero).pow_eq_one
+  (via_primitive p p.property.ne_zero).pow_eq_one
 
 lemma μ_add (a b : F p) : μ (a+b) = μ a * μ b := root_add (root_p p) a b
 
@@ -80,33 +80,33 @@ lemma μ_sub (a b : F p) : μ (a-b) = μ a / μ b := by
 lemma μ_pow (a : F p) : μ a ^ (p : ℕ) = 1 := by
   rw [μ, pow_right_comm, root_p, one_pow]
 
-lemma μ_inj : Injective (μ (p := p)) := root_injective (via_primitive p p.2.ne_zero)
+lemma μ_inj : Injective (μ (p := p)) := root_injective (via_primitive p p.property.ne_zero)
 
 lemma μ_hits {x : QL p} (hx : x ^ (p : ℕ) = 1) : ∃ a, μ a = x := by
-  obtain ⟨i,_,hi⟩ := (via_primitive p p.2.ne_zero).eq_pow_of_pow_eq_one hx
+  obtain ⟨i,_,hi⟩ := (via_primitive p p.property.ne_zero).eq_pow_of_pow_eq_one hx
   exact ⟨i, (root_nat (root_p p) i).trans hi⟩
 
 lemma μ_ne (a : F p) : μ a ≠ 0 := by
   intro h
   have := μ_pow a
-  rw [h, zero_pow p.2.ne_zero] at this
+  rw [h, zero_pow p.property.ne_zero] at this
   exact zero_ne_one this
 
 lemma μ_act (g : G p) (a : F p) : g (μ a) = μ (ω p g * a) := by
   rw [cycl₁_pow_loc p p g (μ_pow _), mul_comm, μ_mul, ω_cycl]
 
 lemma μ_norm (a : F p) : ‖μ a‖ = 1 := by
-  apply pow_left_inj₀ (norm_nonneg _) zero_le_one p.2.ne_zero |>.mp
+  apply pow_left_inj₀ (norm_nonneg _) zero_le_one p.property.ne_zero |>.mp
   rw [← norm_pow, μ_pow, norm_one, one_pow]
 
 lemma μ_primitive {a : F p} (ha : a ≠ 0) : IsPrimitiveRoot (μ a) p :=
-  (via_primitive p p.2.ne_zero).pow_of_coprime _
-    (p.2.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt
+  (via_primitive p p.property.ne_zero).pow_of_coprime _
+    (p.property.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt
       (Nat.pos_of_ne_zero ((ZMod.val_ne_zero _).mpr ha)) (ZMod.val_lt _))).symm
 
 lemma μ_dist {a : F p} (ha : a ≠ 0) :
     ‖μ a - 1‖ ^ ((p : ℕ)-1) = ‖((p : ℕ) : QL p)‖ := by
-  simpa only [pow_one, Nat.totient_prime p.2] using
+  simpa only [pow_one, Nat.totient_prime p.property] using
     primitive_norm_pow p (n := 1) (by decide) (z := μ a) (by rw [pow_one]; exact μ_primitive ha)
 
 end OAI.NumberTheory.RankCircuits.XL.Pit

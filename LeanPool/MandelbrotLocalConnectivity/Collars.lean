@@ -209,7 +209,7 @@ lemma exists_approx_inv {Γ : Set ℂ} (hΓ : IsCompact Γ) (hne : Γ.Nonempty) 
   obtain ⟨b, hb⟩ := h2.exists_left_inv
   have hbS : (b : C(Γ, ℂ)) ∈ closure ((Algebra.adjoin ℂ {x} : Subalgebra ℂ C(Γ, ℂ)) : Set C(Γ, ℂ))
       := by
-    rw [← Subalgebra.topologicalClosure_coe]; exact b.2
+    rw [← Subalgebra.topologicalClosure_coe]; exact b.property
   let G : C(Γ, ℂ) := Polynomial.aeval x g
   have hbG : (b : C(Γ, ℂ)) * G = 1 := by
     have := congrArg (Subtype.val) hb
@@ -2331,9 +2331,10 @@ lemma inside_const (hG : ∀ τ : ℝ, 0 ≤ τ → Good Z (s - τ) a c b) (i j 
   let T := Ici (0 : ℝ)
   let σ : T → ℂ := fun t => s - (t : ℝ)
   have hσ : Continuous σ := by fun_prop
-  have hσΛ : ∀ t : T, (σ t).re < Λ := fun t => (hG t t.2).hs
+  have hσΛ : ∀ t : T, (σ t).re < Λ := fun t => (hG t t.property).hs
   let S : Set T := {t | A.α j (σ t) ∈ Z.inside i (σ t) lam}
-  have hoff : ∀ t : T, A.α j (σ t) ∉ Z.curve i (σ t) lam := fun t => (hG t t.2).fixed_off i hl
+  have hoff : ∀ t : T, A.α j (σ t) ∉ Z.curve i (σ t) lam :=
+      fun t => (hG t t.property).fixed_off i hl
       (A.fixed (hσΛ t) j)
   have hα : ∀ t : T, ContinuousAt (fun t => A.α j (σ t)) t := fun t =>
     ContinuousAt.comp_of_eq (A.cont j _ (hσΛ t)) hσ.continuousAt rfl
@@ -2345,18 +2346,20 @@ lemma inside_const (hG : ∀ τ : ℝ, 0 ≤ τ → Good Z (s - τ) a c b) (i j 
   have hup : (b * I : ℂ).im ∈ Ioc lam b := by simpa using hlb
   have hdn : (a * I : ℂ).im ∈ Ico a lam := by simpa using h0.ac.trans_le hl.1
   have hopen : IsOpen S := isOpen_iff_mem_nhds.2 fun t ht => by
-    have h1 := (hG t t.2).in_joined i hl hlb ht (hoff t) hup
-    filter_upwards [joined_stable ((hG t t.2).isCompact_curve i hl') (hα t) (hp (b * I) t) (hΓ t)
+    have h1 := (hG t t.property).in_joined i hl hlb ht (hoff t) hup
+    filter_upwards [joined_stable ((hG t t.property).isCompact_curve i hl') (hα t) (hp (b *
+        I) t) (hΓ t)
         (hoff t) h1] with t' h2
     exact fill_conn isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _) h2.2
-      ((hG t' t'.2).up_in i hl hlb hup) (mem_connectedComponentIn h2.1)
+      ((hG t' t'.property).up_in i hl hlb hup) (mem_connectedComponentIn h2.1)
   have hclosed : IsClosed S := by
     rw [← isOpen_compl_iff]
     refine isOpen_iff_mem_nhds.2 fun t ht => ?_
-    have h1 := (hG t t.2).out_joined i hl hlb ht hdn
-    filter_upwards [joined_stable ((hG t t.2).isCompact_curve i hl') (hα t) (hp (a * I) t) (hΓ t)
+    have h1 := (hG t t.property).out_joined i hl hlb ht hdn
+    filter_upwards [joined_stable ((hG t t.property).isCompact_curve i hl') (hα t) (hp (a *
+        I) t) (hΓ t)
         (hoff t) h1] with t' h2 h3
-    exact (hG t' t'.2).dn_out i hl hdn (fill_conn isPreconnected_connectedComponentIn
+    exact (hG t' t'.property).dn_out i hl hdn (fill_conn isPreconnected_connectedComponentIn
         (connectedComponentIn_subset _ _)
       (mem_connectedComponentIn h2.1) h3 h2.2)
   have : PreconnectedSpace T := isPreconnected_iff_preconnectedSpace.1 isPreconnected_Ici

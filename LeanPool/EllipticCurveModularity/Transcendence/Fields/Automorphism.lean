@@ -178,7 +178,7 @@ variable {F}
 theorem fixed_iff_mem [CharZero E] (K : IntermediateField F E) (x : E) :
     (∀ σ : E ≃ₐ[K] E, σ x = x) ↔ x ∈ K := by
   rw [fixed_iff]
-  exact ⟨fun ⟨y,hy⟩ => hy ▸ y.2, fun h => ⟨⟨x,h⟩,rfl⟩⟩
+  exact ⟨fun ⟨y,hy⟩ => hy ▸ y.property, fun h => ⟨⟨x,h⟩,rfl⟩⟩
 
 theorem exists_auto_eqOn (f : E →ₐ[F] E) {s : Set E} (h : s.Finite) :
     ∃ σ : E ≃ₐ[F] E, EqOn σ f s := by

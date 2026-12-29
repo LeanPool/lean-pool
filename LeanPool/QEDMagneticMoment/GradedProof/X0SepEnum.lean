@@ -70,8 +70,8 @@ theorem jointEnergyFirstIntegrable_relabel_graded (P : Params) (Φ : Lepton.Flav
 /-- The normal-form goal: `TwoLoopClosedGoal` for the contractions whose fermion pairing is in
 `stdList`. -/
 def TwoLoopStdGoal (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F) : Prop :=
-  ∀ C : Contraction 1 1 (gauges 5), C.1.1 ∈ stdList → ExternalsAttached C →
-    VerticesConnected C → ¬ (∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) →
+  ∀ C : Contraction 1 1 (gauges 5), C.val.1 ∈ stdList → ExternalsAttached C →
+    VerticesConnected C → ¬ (∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) →
     ∀ pOut pIn kIn : Fin 1 → Fin 4 → ℝ, pOut 0 = pIn 0 + kIn 0 → ∀ αOut βIn μ : Fin 1 → Fin 4,
       QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C)
         (integrand P Φ D C 0 pOut pIn kIn αOut βIn μ)
@@ -83,17 +83,17 @@ theorem relabelK_gauges (π : Equiv.Perm (Fin 5)) (C : Contraction 1 1 (gauges 5
 theorem twoLoopClosedGoal_of_std (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
     (h : TwoLoopStdGoal P Φ D) : TwoLoopClosedGoal P Φ D := by
   intro C hA hV hcyc pOut pIn kIn hmom αOut βIn μ
-  obtain ⟨ρ, hρ⟩ := exists_std C.1.1
+  obtain ⟨ρ, hρ⟩ := exists_std C.val.1
   have hA' := (externalsAttached_relabel_iff ρ C).mpr hA
   have hV' := (QED.TwoLoop.Relabel.verticesConnected_relabel_iff ρ C).mpr hV
   have hback : relabel ρ⁻¹ (relabel ρ C) = C := by
     rw [← relabel_mul, inv_mul_cancel, relabel_one]
-  have hcyc' : ¬ ∀ x, Equiv.Perm.SameCycle (relabel ρ C).1.1 x (.inl 0) := fun h' => by
+  have hcyc' : ¬ ∀ x, Equiv.Perm.SameCycle (relabel ρ C).val.1 x (.inl 0) := fun h' => by
     have := cycle_relabel ρ⁻¹ h'
     rw [hback] at this
     exact hcyc this
   have hmom' : ∑ i, pOut i = ∑ i, pIn i + ∑ j, kIn j := by simp [hmom]
-  have hρ' : (relabel ρ C).1.1 ∈ stdList := hρ
+  have hρ' : (relabel ρ C).val.1 ∈ stdList := hρ
   have h0 := h (relabel ρ C) hρ' hA' hV' hcyc' pOut pIn kIn hmom αOut βIn μ
   unfold integrand at h0
   have h1 := jointEnergyFirstIntegrable_relabel_graded P Φ D ρ⁻¹ (κ := gauges 5)
@@ -105,7 +105,7 @@ theorem twoLoopClosedGoal_of_std (P : Params) (Φ : Lepton.Flavors F) (D : Count
 
 /-- The separated test for one fermion pairing. -/
 def SepCheckσ (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (gauges 5))) : Prop :=
-  ∀ C ∈ withSigma σ, C.1.2 (.inl 0) ≠ .inl 0 →
+  ∀ C ∈ withSigma σ, C.val.2 (.inl 0) ≠ .inl 0 →
     (∀ (h : 0 < 5) (w : Fin 5), w ∈ reachE (lineData C) (fun _ => true) ⟨0, h⟩ 5) →
       SepLines C → SepClosedCrit C
 

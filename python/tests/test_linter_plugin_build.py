@@ -39,7 +39,7 @@ def module_list_builds() -> list[tuple[str, str]]:
 def test_module_list_builds_link_the_plugin_first() -> None:
     """A shard build links the plugin alone, under the watchdog, before its modules."""
     builds = module_list_builds()
-    assert [job for job, _ in builds] == ["shard"]
+    assert [job for job, _ in builds] == ["projects", "shard"]
     for job, script in builds:
         build = MODULE_LIST_BUILD.search(script)
         assert build is not None

@@ -104,7 +104,7 @@ private theorem exists_reference_bump_measure
         ρ.Integrable (fun x => f (x : X)) ∧
         (∫ᵛ x, f (x : X) ∂<•ρ) = ∫ x, η x * f x ∂mΩ := by
   let d : X → NNReal := fun x => ⟨η x, hη.2.2.2.1 x⟩
-  have hd : Measurable d := hη.1.continuous.measurable.subtype_mk
+  have hd : Measurable d := (hη.1.continuous.nonnegMk _).measurable
   have hdval : ∀ x, (d x : ENNReal) = ENNReal.ofReal (η x) :=
     fun x => (ENNReal.ofReal_eq_coe_nnreal (hη.2.2.2.1 x)).symm
   let S := Problem.neumann.carrier Ω
@@ -177,12 +177,12 @@ private theorem reference_subcritical_bound (hb : Bornology.IsBounded (Ω : Set 
     refine (eLpNorm_le_eLpNorm_mul_rpow_measure_univ hspₑ (Lp.aestronglyMeasurable _)).trans ?_
     rw [← Lp.eNorm_def, ← ofReal_norm]
     gcongr
-    exact (WithLp.norm_fst_le _ (H j).1).trans (hM j)
+    exact (WithLp.norm_fst_le _ (H j).val).trans (hM j)
   have hHgrad (j : ℕ) : eLpNorm (⇑(H j).grad) (ENNReal.ofReal s) mΩ ≤ ENNReal.ofReal M * d := by
     refine (eLpNorm_le_eLpNorm_mul_rpow_measure_univ hspₑ (Lp.aestronglyMeasurable _)).trans ?_
     rw [← Lp.eNorm_def, ← ofReal_norm]
     gcongr
-    exact (WithLp.norm_snd_le _ (H j).1).trans (hM j)
+    exact (WithLp.norm_snd_le _ (H j).val).trans (hM j)
   refine (iSup_le (a := C + (ENNReal.ofReal M * d + ENNReal.ofReal M * d)) fun j => ?_).trans_lt ?_
   · have h := add_le_add (hTriangle (U j).value (H j).value) (hTriangle (U j).grad (H j).grad)
     change _ ≤ (eLpNorm (⇑(U j - H j).value) _ _ + _) +

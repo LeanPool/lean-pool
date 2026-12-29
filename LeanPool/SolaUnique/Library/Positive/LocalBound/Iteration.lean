@@ -36,7 +36,7 @@ such that for every weak subsolution `v` of a structural field in `Q` and every 
 
 The levels are measured in `Lᵖ` norms, using the volume bound `|B(x, σ)| ≤ (2σ)^n`.
 1. Cutoffs (`PLaplace.exists_cutoff`): `η = S((R² - |y - x|²)/(R² - r²))` with Mathlib's smooth
-   transition `S` equals `1` on `B̄(x, r)`, vanishes off `B̄(x, R)`, and `|Dη| ≤ M / (R - r)`.
+   transition `S` equals `1` on `B‾(x, r)`, vanishes off `B‾(x, R)`, and `|Dη| ≤ M / (R - r)`.
 2. Jets: the truncated positive part `min((v - l)₊, 2K) = T_K(v - l - K) + K` is a local jet
    (`U3_posPart_min_locJet`, from `trunc_locJet` and constant shifts `PLaplace.add_const_locJet`);
    the product rule with a smooth cutoff (`PLaplace.hasWeakGradient_smooth_mul`) puts `η w` in

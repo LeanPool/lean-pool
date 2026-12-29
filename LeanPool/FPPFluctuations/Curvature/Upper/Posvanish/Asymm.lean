@@ -39,25 +39,25 @@ open scoped NNReal ENNReal Topology
 
 private theorem upper_posvanish_vertical_left (c : ScStripFrame) (μ : PtNorm 1)
     (ω : Config 1) (i : ℤ) (e : ℝ) (hw : 0 < c.width μ)
-    (hcost : (passageTime ω 0 (vtx 0 i) : ℝ) ≤ μ.1 (pt2 0 1) * |(i : ℝ)| + e * c.Q) :
+    (hcost : (passageTime ω 0 (vtx 0 i) : ℝ) ≤ μ.val (pt2 0 1) * |(i : ℝ)| + e * c.Q) :
     c.reduced μ 0 (vtx 0 i) (passageTime ω 0 (vtx 0 i) : ℝ) ≤
-      c.width μ / c.Q * (μ.1 (pt2 0 1) * |c.startHeight μ i| -
+      c.width μ / c.Q * (μ.val (pt2 0 1) * |c.startHeight μ i| -
         c.secant μ * c.startHeight μ i) + e := by
   have hc : scLinear μ c.t (c.secant μ) (vtx 0 i) = c.secant μ * (i : ℝ) := by
     simp [scLinear, vtx]
   rw [ScStripFrame.reduced, sub_zero, hc, div_le_iff₀ c.hQ, ScStripFrame.startHeight,
     abs_div, abs_of_pos hw]
   calc
-    _ ≤ μ.1 (pt2 0 1) * |(i : ℝ)| + e * c.Q - c.secant μ * (i : ℝ) :=
+    _ ≤ μ.val (pt2 0 1) * |(i : ℝ)| + e * c.Q - c.secant μ * (i : ℝ) :=
       sub_le_sub_right hcost _
     _ = _ := by field_simp [hw.ne', c.hQ.ne']; ring
 
 private theorem upper_posvanish_vertical_right (c : ScStripFrame) (μ : PtNorm 1)
     (ω : Config 1) (y k : ℤ) (ht : c.t = (y : ℝ) / c.n) (e : ℝ) (hw : 0 < c.width μ)
     (hcost : (passageTime ω (vtx c.n k) (vtx c.n y) : ℝ) ≤
-      μ.1 (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q) :
+      μ.val (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q) :
     c.reduced μ (vtx c.n k) (vtx c.n y) (passageTime ω (vtx c.n k) (vtx c.n y) : ℝ) ≤
-      c.width μ / c.Q * (μ.1 (pt2 0 1) * |c.endHeight μ c.n k| +
+      c.width μ / c.Q * (μ.val (pt2 0 1) * |c.endHeight μ c.n k| +
         c.secant μ * c.endHeight μ c.n k) + e := by
   have hn : (c.n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt (zero_lt_one.trans_le c.hn))
   have hy : c.t * (c.n : ℝ) = y := by rw [ht, div_mul_cancel₀ _ hn]
@@ -69,7 +69,7 @@ private theorem upper_posvanish_vertical_right (c : ScStripFrame) (μ : PtNorm 1
   rw [ScStripFrame.reduced, hc, div_le_iff₀ c.hQ, ScStripFrame.endHeight, hy,
     abs_div, abs_of_pos hw, ← Int.cast_sub]
   calc
-    _ ≤ μ.1 (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q - -(c.secant μ * ((k - y : ℤ) : ℝ)) :=
+    _ ≤ μ.val (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q - -(c.secant μ * ((k - y : ℤ) : ℝ)) :=
       sub_le_sub_right hcost _
     _ = _ := by field_simp [hw.ne', c.hQ.ne']; ring
 
@@ -117,7 +117,7 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF
         |(passageTime ω 0 (vtx (n j) (y j)) : ℝ) - n j * slopeCost μ ((y j : ℝ) / n j)|})
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
-    (hd₀ : 0 < d) (hdmv : d ≤ μ.1 (pt2 0 1)) (η : ℝ) (hη : 0 < η) :
+    (hd₀ : 0 < d) (hdmv : d ≤ μ.val (pt2 0 1)) (η : ℝ) (hη : 0 < η) :
     Tendsto (fun j => P {ω | η * envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) <
         (passageTime ω 0 (vtx (n j) (y j)) : ℝ) - n j * slopeCost μ ((y j : ℝ) / n j)})
       atTop (𝓝 0) := by
@@ -129,8 +129,8 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF
     refine tendsto_const_nhds.congr fun j => ?_
     simp only [Int.cast_zero, zero_mul, add_zero, one_mul]
     exact (div_self (Nat.cast_ne_zero.mpr (ne_of_gt (zero_lt_one.trans_le (hn j))))).symm
-  have hσ : ((0 : ℤ) = 0 ∧ (0 < d ∨ ∀ j, |p j| ≤ 7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) < |p j| ∧
+  have hσ : ((0 : ℤ) = 0 ∧ (0 < d ∨ ∀ j, |p j| ≤ 7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) < |p j| ∧
         ((0 : ℤ) : ℝ) = SignType.sign (t j)) := Or.inl ⟨rfl, Or.inl hd₀⟩
   obtain ⟨_, _, _, _, _, _, _, _, _, hQTop, hwTop, hregime⟩ := upper_tight_regime F hF P hP μ hμ ρ
     hρ hρ' X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN
@@ -142,7 +142,7 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF
     X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN (ε / 8) (by positivity)
   let B := 4 * (2 * C + max 0 Z)
   have hB : 0 < B := by dsimp [B]; positivity
-  let mv := μ.1 (pt2 0 1)
+  let mv := μ.val (pt2 0 1)
   obtain ⟨δ, lam, hδ, hδd, hδmv, hδerr, hlam, hlam₁, hU⟩ :=
     upper_posvanish_asymm_parameters hd₀ hdmv hη hB
   let U := 2 * ((mv - δ) * lam / d) + η / 8

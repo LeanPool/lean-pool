@@ -30,8 +30,8 @@ variable {n : ℕ} {Q Q' : TopologicalSpace.Opens (Fin n → ℝ)}
 
 private theorem convex_pair {r : ℝ} (hr : 1 ≤ r) (t : unitInterval) :
     (2 : ℝ) ^ (1 - r) ≤ (t : ℝ) ^ r + (1 - (t : ℝ)) ^ r := by
-  have h := (convexOn_rpow hr).2 (show (t : ℝ) ∈ Set.Ici 0 from t.2.1)
-    (show 1 - (t : ℝ) ∈ Set.Ici 0 from sub_nonneg.mpr t.2.2)
+  have h := (convexOn_rpow hr).2 (show (t : ℝ) ∈ Set.Ici 0 from t.property.1)
+    (show 1 - (t : ℝ) ∈ Set.Ici 0 from sub_nonneg.mpr t.property.2)
     (show (0 : ℝ) ≤ 1 / 2 by norm_num) (show (0 : ℝ) ≤ 1 / 2 by norm_num) (by norm_num)
   simp only [smul_eq_mul, show 1 / 2 * (t : ℝ) + 1 / 2 * (1 - (t : ℝ)) = 1 / 2 by ring,
     A2_half_rpow] at h
@@ -66,8 +66,8 @@ private theorem comparisons {P : Measure (↥Q' × unitInterval)}
         ENNReal.ofReal (((t : ℝ) ^ p + (1 - (t : ℝ)) ^ p - 2 ^ (1 - p)) / p) • μ := by
   let u := fun t : unitInterval => (t : ℝ) ^ (p - 1)
   let v := fun t : unitInterval => (1 - (t : ℝ)) ^ (p - 1)
-  have hu0 (t) : 0 ≤ u t := Real.rpow_nonneg t.2.1 _
-  have hv0 (t) : 0 ≤ v t := Real.rpow_nonneg (sub_nonneg.mpr t.2.2) _
+  have hu0 (t) : 0 ≤ u t := Real.rpow_nonneg t.property.1 _
+  have hv0 (t) : 0 ≤ v t := Real.rpow_nonneg (sub_nonneg.mpr t.property.2) _
   have hum : Measurable u := measurable_subtypeVal.pow_const _
   have hvm : Measurable v := (measurable_const.sub measurable_subtypeVal).pow_const _
   have add (f : unitInterval → ℝ) (hf : ∀ t, 0 ≤ f t) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -106,8 +106,8 @@ private theorem comparisons {P : Measure (↥Q' × unitInterval)}
     let h : unitInterval := (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)
     have hp0 : 0 < p := by linarith
     have ha : 0 ≤ a := by unfold a; positivity
-    have hb : 0 ≤ b := div_nonneg (Real.rpow_nonneg (sub_nonneg.mpr t.2.2) _) hp0.le
-    have hd : 0 ≤ d := div_nonneg (Real.rpow_nonneg t.2.1 _) hp0.le
+    have hb : 0 ≤ b := div_nonneg (Real.rpow_nonneg (sub_nonneg.mpr t.property.2) _) hp0.le
+    have hd : 0 ≤ d := div_nonneg (Real.rpow_nonneg t.property.1 _) hp0.le
     have hk : 0 ≤ k := div_nonneg (sub_nonneg.mpr (convex_pair (by linarith : 1 ≤ p) t)) hp0.le
     have hsum : b + d = k + (a + a) := by
       unfold b d k a
@@ -181,7 +181,7 @@ theorem step3
       exact hset.compact_closure
     apply lt_of_le_of_lt (measure_mono _) hK.measure_lt_top
     rintro _ ⟨x, _, rfl⟩
-    exact subset_closure x.2
+    exact subset_closure x.property
   obtain ⟨h₁, h₂, hn⟩ := moments hset hAE hm hpol hPi hs hv
   obtain ⟨hub, hj⟩ := comparisons (μ := μ) hp h₁ h₂
   refine ⟨⟨h₁, h₂⟩, limit_test hset hAE hm hpol hPi hs hv, hub, hj, hn, hfin, ⟨?_⟩⟩

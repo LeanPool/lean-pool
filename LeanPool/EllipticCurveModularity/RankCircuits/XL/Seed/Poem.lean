@@ -76,7 +76,7 @@ private lemma size_score {d : ℕ} (h : 0 < d) :
   intro z
   rw [slash_V h,sub_self,zpow_zero,mul_one,← inj.hasSum_iff]
   · refine (E.spray_sum _).congr_fun (fun n ↦ ?_)
-    rw [Function.comp_apply,push_mul h,pow_mul,qParam,qParam,smul_V h,← exp_nat_mul]
+    rw [Function.comp_apply,push_mul h,pow_mul,qParam,qParam,smul_V h,← exp_natCast_mul]
     congr 3
     ring
   intro n hn

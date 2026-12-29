@@ -30,12 +30,12 @@ theorem strictConvex_timeConstant_input_of_useful_of_inputs
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1} := by
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1} := by
   exact h_strictConvex_timeConstant_of_useful F hU P hP μ hμ
 
 /-- The weight-law assumptions required by the INT engine follow from usefulness. -/

@@ -81,7 +81,7 @@ theorem covOn {T : Type*} [TopologicalSpace T] {ι₀ : T → ℂ} (hι : IsOpen
         (fun t _ => hinj _ ⟨_, rfl⟩)
         (fun t ht => by rw [comp_apply, comp_apply, e t ht, e' t ht]) hv₀ (congrArg ι₀ h) v
         hv)
-  choose G g1 g3 g4 using fun i : ι => hl y hyb i.1 i.2
+  choose G g1 g3 g4 using fun i : ι => hl y hyb i.val i.property
   let f : T → ℂ := fun t => P (ι₀ t)
   have hfc : Continuous f := hP.comp_continuous hι.continuous fun t => ⟨t, rfl⟩
   let U : ι → Set T := fun i => {e | f e ∈ ball y r ∧ G i (f e) = e}

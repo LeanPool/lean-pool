@@ -49,8 +49,8 @@ theorem vf0_gauge (P : Params) (D : Counterterms F) (x : F) (M : ℝ)
 
 /-- A `gauge` vertex factor vanishes on a same-block index pair. -/
 theorem vertexFactor_gauge_eq_zero_of_blk (e : ℝ) (α β : Wick.FermionVertex κ → Fin 4)
-    (lor : Wick.PhotonSlot κ → Fin 4) (s : Wick.FermionVertex κ) (hs : κ s.1 = .gauge)
-    (h : blk (α s) = blk (β s)) : Wick.vertexFactor e 0 0 0 0 0 α β lor 0 0 s.1 = 0 := by
+    (lor : Wick.PhotonSlot κ → Fin 4) (s : Wick.FermionVertex κ) (hs : κ s.val = .gauge)
+    (h : blk (α s) = blk (β s)) : Wick.vertexFactor e 0 0 0 0 0 α β lor 0 0 s.val = 0 := by
   rw [vertexFactor_pure]
   simp [h, hs]
 
@@ -123,12 +123,12 @@ variable {Z : Wick.FermionVertex κ → Prop} [DecidablePred Z] {C : Contraction
 
 /-- **The sign product of the lines of a closed loop** whose vertex pairs are all
 different-block is `(-1)^r`. -/
-theorem prod_sgn_zLine (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x)
-    (α β : Wick.FermionVertex κ → Fin 4) (hd : ∀ s : {s // Z s}, ¬ blk (α s.1) = blk (β s.1)) :
-    ∏ f : ZLine C Z, sgn (β f.1.1) * sgn (α f.1.tail) =
+theorem prod_sgn_zLine (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x)
+    (α β : Wick.FermionVertex κ → Fin 4) (hd : ∀ s : {s // Z s}, ¬ blk (α s.val) = blk (β s.val)) :
+    ∏ f : ZLine C Z, sgn (β f.val.val) * sgn (α f.val.tail) =
       (-1 : ℂ) ^ Fintype.card (ZLine C Z) := by
   have h := prod_sgn_closed hZ α β
-  have h1 : ∏ s : {s // Z s}, sgn (α s.1) * sgn (β s.1) =
+  have h1 : ∏ s : {s // Z s}, sgn (α s.val) * sgn (β s.val) =
       (-1 : ℂ) ^ Fintype.card (ZLine C Z) := by
     rw [card_zLine hZ, ← Finset.card_univ, ← Finset.prod_const]
     refine Finset.prod_congr rfl fun s _ => ?_
@@ -138,7 +138,7 @@ theorem prod_sgn_zLine (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x)
   have h2 : ((-1 : ℂ) ^ Fintype.card (ZLine C Z)) * (-1) ^ Fintype.card (ZLine C Z) = 1 := by
     rw [← mul_pow]; norm_num
   calc _ = ((-1 : ℂ) ^ Fintype.card (ZLine C Z) * (-1) ^ Fintype.card (ZLine C Z)) *
-        ∏ f : ZLine C Z, sgn (β f.1.1) * sgn (α f.1.tail) := by rw [h2, one_mul]
+        ∏ f : ZLine C Z, sgn (β f.val.val) * sgn (α f.val.tail) := by rw [h2, one_mul]
     _ = _ := by rw [mul_comm ((-1 : ℂ) ^ _) ((-1 : ℂ) ^ _), mul_assoc, h, mul_one]
 
 /-- **(T₉′) of a closed loop carrying one loop momentum, summed over the flavours**, at any
@@ -148,14 +148,14 @@ theorem jointEnergyFirstIntegrable_zGroup (Φ : Lepton.Flavors F) (rep : F → F
     (hPV₁ : ∀ b, rep b = b → ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f = 0)
     (hPV₂ : ∀ b, rep b = b →
       ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f * Φ.mass f ^ 2 = 0)
-    {ε : ℝ} (hε : 0 < ε) (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x)
-    (α β : Wick.FermionVertex κ → Fin 4) (hd : ∀ s : {s // Z s}, ¬ blk (α s.1) = blk (β s.1))
+    {ε : ℝ} (hε : 0 < ε) (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x)
+    (α β : Wick.FermionVertex κ → Fin 4) (hd : ∀ s : {s // Z s}, ¬ blk (α s.val) = blk (β s.val))
     (c : ZLine C Z → ℝ) (hc : ∀ l, c l ≠ 0) (q : ZLine C Z → Fin 4 → ℝ)
     (h1 : 1 ≤ Fintype.card (ZLine C Z)) (h4 : Fintype.card (ZLine C Z) ≤ 4) :
     QED.TwoLoop.jointEnergyFirstIntegrable 1 fun ℓ =>
       ∑ f, (Φ.coeff f : ℂ) * ∏ l : ZLine C Z, (1 / I) *
-        QED.OneLoop.electronPropagator (Φ.mass f) ε (c l • ℓ 0 + q l) (β l.1.1)
-          (α l.1.tail) := by
+        QED.OneLoop.electronPropagator (Φ.mass f) ε (c l • ℓ 0 + q l) (β l.val.val)
+          (α l.val.tail) := by
   classical
   exact jointEnergyFirstIntegrable_propLoop Φ rep hrep hPV₁ hPV₂ c hc q hε _ _
     (prod_sgn_zLine hZ α β hd) h1 h4

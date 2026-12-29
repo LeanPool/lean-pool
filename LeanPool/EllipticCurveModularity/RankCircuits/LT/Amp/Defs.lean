@@ -98,11 +98,11 @@ instance addCommGroup : AddCommGroup (Amp X) := inferInstanceAs (AddCommGroup (s
 instance module : Module ℂ (Amp X) := inferInstanceAs (Module ℂ (space X))
 
 /-- The underlying functional on functions of an element of `Amp X`. -/
-def run (A : Amp X) : (X → ℂ) → ℂ := A.1
+def run (A : Amp X) : (X → ℂ) → ℂ := A.val
 instance : CoeFun (Amp X) (fun _ => (X → ℂ) → ℂ) := ⟨run⟩
 
-lemma admissible (A : Amp X) : Admissible A := A.2.1
-lemma apply_of_not_continuous (A : Amp X) (hf : ¬Continuous f) : A f = 0 := A.2.2 _ hf
+lemma admissible (A : Amp X) : Admissible A := A.property.1
+lemma apply_of_not_continuous (A : Amp X) (hf : ¬Continuous f) : A f = 0 := A.property.2 _ hf
 
 @[ext] lemma ext (h : ∀ f : X → ℂ, Continuous f → A f = B f) : A = B := by
   apply Subtype.ext

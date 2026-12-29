@@ -28,10 +28,10 @@ lemma Fol.flow_speed {m : ℕ} {X : Fin m → ℝ} {q : Fin m → ℂ → ℂ} {
     (Y : Fol X q L e g κ U Sg AS) (hκ : 0 ≤ κ) {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) :
     (Y.flow hκ).speed z =
       ENNReal.ofReal
-        ‖fderiv ℝ g (Y.vp (Y.pos z)) (deriv (q z.1.1.1.1) (pt z) * Complex.I)‖ :=
+        ‖fderiv ℝ g (Y.vp (Y.pos z)) (deriv (q z.1.1.val.1) (pt z) * Complex.I)‖ :=
   by
     rw [← Y.qq_pos hz]
-    exact indicator_of_mem hz fun z => ENNReal.ofReal (Fol.sp X q g z.1.1.1.1 (pt z))
+    exact indicator_of_mem hz fun z => ENNReal.ofReal (Fol.sp X q g z.1.1.val.1 (pt z))
 
 lemma det_iter {F : ℂ → ℂ} {x₀ : ℂ} (hF : ContDiff ℝ (⊤ : ℕ∞) F)
     (hloc : ∀ z ≠ x₀, (fderiv ℝ F z).det ≠ 0) (n : ℕ) (v : ℂ) (h : F^[n] v ∉ CV F x₀ n) :
@@ -95,7 +95,7 @@ def fol : Fol D.XH D.qh Z.L (R.deg o) F^[n] κ U (R.Sg o) (R.AS o (volume.restri
       by fun_prop
     convert h1.inter (h2 (Surf.meas_dom_U T.hU R D)) using 1
     ext z; constructor
-    · rintro ⟨h3, h4⟩; exact ⟨h3, Z.L_sub z.1.1.2, hsub Z z.1.1 h3, h4⟩
+    · rintro ⟨h3, h4⟩; exact ⟨h3, Z.L_sub z.1.1.property, hsub Z z.1.1 h3, h4⟩
     · rintro ⟨h3, -, -, h4⟩; exact ⟨h3, h4⟩
   pos z := gm o Z pos z.1 z.2
   meas_pos := hmp.comp (by fun_prop)
@@ -113,9 +113,9 @@ def fol : Fol D.XH D.qh Z.L (R.deg o) F^[n] κ U (R.Sg o) (R.AS o (volume.restri
 lemma piece_dom {ℓ : Z.L} {i : ℕ} (hi : i < Z.N ℓ) :
     Ioo (Z.c ℓ i) (Z.d ℓ i) ⊆ {y | y ∈ Icc (Z.a ℓ) (Z.b ℓ) ∧ F^[n] (lp D.qh (ℓ, y)) ∈ U} :=
   fun y hy => by
-  have h1 := Z.le_c ℓ ℓ.2 i hi
-  have h2 := Z.d_le ℓ ℓ.2 i hi
-  have h3 := Z.trim ℓ ℓ.2
+  have h1 := Z.le_c ℓ ℓ.property i hi
+  have h2 := Z.d_le ℓ ℓ.property i hi
+  have h3 := Z.trim ℓ ℓ.property
   exact
     ⟨⟨by linarith [hy.1], by linarith [hy.2]⟩,
       h3.dom y ⟨by linarith [h3.a_pos, hy.1], by linarith [hy.2]⟩⟩
@@ -154,13 +154,13 @@ theorem utest (Tu : Tuned E t₀ η) (hκ : 0 ≤ κ) (α : Fin D.m × Bool) :
       ((Z.cls ℓ.1 i).1,
         some (orb (Z.k (Z.cls ℓ.1 i).1) ((fun z : ℂ => z + m) '' CC E t α))) :=
     Prod.ext rfl hm
-  obtain ⟨h4, h5, l, hl⟩ := Z.lift_CC H ℓ.1.2 hi hcls
+  obtain ⟨h4, h5, l, hl⟩ := Z.lift_CC H ℓ.1.property hi hcls
   rw [← h4] at hsrc hl
   rw [hsrc] at h1 r3
   have h6 :=
-    Z.test_len T H ℓ.1.2 hi hF h5 h1 hl (ρ := fun w => ρ (F^[n] w)) fun z hz =>
+    Z.test_len T H ℓ.1.property hi hF h5 h1 hl (ρ := fun w => ρ (F^[n] w)) fun z hz =>
       by
-      have h7 : z - m ∈ S (h (Z.src ℓ.1 i).1.1) := by
+      have h7 : z - m ∈ S (h (Z.src ℓ.1 i).val.1) := by
         simpa [sub_eq_add_neg] using add_S hz (-m)
       have h8 := r3 _ h7
       have h9 := T.P_int _ hz (-m); have h10 := deriv_int T _ hz (-m)

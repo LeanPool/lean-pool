@@ -63,17 +63,17 @@ private theorem apLarge_pt2_add (a b c d : ℝ) :
 
 private theorem apLarge_norm_le (μ : PtNorm 1) {L t a b : ℝ} (hL : 0 ≤ L)
     (ha : |a - L| ≤ 1) (hb : |b - L * t| ≤ 1) :
-    μ.1 (pt2 a b) ≤ L * slopeCost μ t + (μ.1 (pt2 1 0) + μ.1 (pt2 0 1)) := by
+    μ.val (pt2 a b) ≤ L * slopeCost μ t + (μ.val (pt2 1 0) + μ.val (pt2 0 1)) := by
   have he : pt2 a b = L • pt2 1 t + (a - L) • pt2 1 0 + (b - L * t) • pt2 0 1 := by
     simp only [apGeom_pt2_smul, apLarge_pt2_add, mul_one, mul_zero, add_zero, add_sub_cancel]
   rw [he]
   refine (map_add_le_add _ _ _).trans ?_
-  have h := add_le_add_left (map_add_le_add μ.1 (L • pt2 1 t) ((a - L) • pt2 1 0))
-    (μ.1 ((b - L * t) • pt2 0 1))
+  have h := add_le_add_left (map_add_le_add μ.val (L • pt2 1 t) ((a - L) • pt2 1 0))
+    (μ.val ((b - L * t) • pt2 0 1))
   refine h.trans ?_
   simp only [map_smul_eq_mul, Real.norm_eq_abs, abs_of_nonneg hL, slopeCost]
-  linarith only [mul_le_of_le_one_left (apply_nonneg μ.1 (pt2 1 0)) ha,
-    mul_le_of_le_one_left (apply_nonneg μ.1 (pt2 0 1)) hb]
+  linarith only [mul_le_of_le_one_left (apply_nonneg μ.val (pt2 1 0)) ha,
+    mul_le_of_le_one_left (apply_nonneg μ.val (pt2 0 1)) hb]
 
 private theorem apLarge_pair_factor {k : ℕ} (hk : 2 ≤ k) {r w : ℝ}
     (hr : 0 < r) (hrk : r ≤ 2 / (k : ℝ)) (hw : |w| ≤ r) :
@@ -112,8 +112,8 @@ private theorem apLarge_chord_bounds (μ : PtNorm 1) {n k : ℕ} (y : ℤ)
     let z := apLargeVertex n y k i.succ
     x.1 < z.1 ∧ |(vtxY z : ℝ) - vtxY x| ≤ 2 * ((z.1 : ℝ) - x.1) ∧
       (l1Dist x z : ℝ) ≤ 6 * ((n : ℝ) / k) ∧
-      μ.1 (point z - point x) ≤ ((n : ℝ) / k) * slopeCost μ c.slope +
-        (μ.1 (pt2 1 0) + μ.1 (pt2 0 1)) ∧
+      μ.val (point z - point x) ≤ ((n : ℝ) / k) * slopeCost μ c.slope +
+        (μ.val (pt2 1 0) + μ.val (pt2 0 1)) ∧
       aperturePairFactor (c.coords μ z - c.coords μ x).1
         (c.coords μ z - c.coords μ x).2 ≤ 6 / (k : ℝ) ^ ((1 : ℝ) / 3) := by
   dsimp only
@@ -412,7 +412,7 @@ private theorem apLarge_fixed_chords {P : Measure (Config 1)} [IsProbabilityMeas
     (hB : 6 ≤ B) (hJB : 2 * B + 5 ≤ (J : ℝ)) (hC : 0 ≤ C)
     (hA : 0 < A) (hd : 0 < d) (hx : 0 < x)
     (hL : 10 ≤ (n : ℝ) / k) (hs : |c.slope| ≤ 3 / 2) (hw : 6 * (k : ℝ) ≤ c.width μ)
-    (hround : (k : ℝ) * (μ.1 (pt2 1 0) + μ.1 (pt2 0 1)) ≤ d * c.Q / 4)
+    (hround : (k : ℝ) * (μ.val (pt2 1 0) + μ.val (pt2 0 1)) ≤ d * c.Q / 4)
     (hbad : ∀ u v : Vertex 1, (l1Dist u v : ℝ) ≤ 6 * ((n : ℝ) / k) →
       P {ω | apertureBallTime u (B * ((n : ℝ) / k)) ω v ≠ (passageTime ω u v : ℝ≥0∞)} ≤
         ENNReal.ofReal (C * Real.exp (-(β * ((n : ℝ) / k)))))
@@ -421,7 +421,7 @@ private theorem apLarge_fixed_chords {P : Measure (Config 1)} [IsProbabilityMeas
       ∀ p : ℝ, 1 ≤ p →
         P {ω | (A / 6) * apertureCellTail (p / x) *
           aperturePairFactor (c.coords μ v - c.coords μ u).1 (c.coords μ v - c.coords μ u).2 <
-          |((passageTime ω u v : ℝ) - μ.1 (point v - point u)) / c.Q|} ≤
+          |((passageTime ω u v : ℝ) - μ.val (point v - point u)) / c.Q|} ≤
             ENNReal.ofReal (Real.exp (-p)))
     (hv₀ : 1 ≤ x * apLargeRate k (d / A / (4 * (k : ℝ))))
     (hv₁ : x * apLargeRate k (d / A + d / A / (4 * (k : ℝ))) ≤ β * ((n : ℝ) / k)) :
@@ -443,7 +443,7 @@ private theorem apLarge_fixed_chords {P : Measure (Config 1)} [IsProbabilityMeas
   have ha : 0 < a := by dsimp [a]; positivity
   let z := apLargeVertex n y k
   let T (i : Fin k) (ω : Config 1) := apertureBallTime (z i.castSucc) R ω (z i.succ)
-  let N (i : Fin k) := μ.1 (point (z i.succ) - point (z i.castSucc))
+  let N (i : Fin k) := μ.val (point (z i.succ) - point (z i.castSucc))
   let Z (i : Fin k) (ω : Config 1) := ((T i ω).toReal - N i) / (c.Q * A)
   let X (i : Fin k) (ω : Config 1) := apLargeClip D a (Z i ω)
   let color (i : Fin k) : Fin J := ⟨i.val % J, Nat.mod_lt _ hJ⟩
@@ -586,9 +586,9 @@ theorem apertureRecord_upper_ratio_tendsto_zero (F : Measure ℝ≥0) [IsProbabi
   have hprob : ∀ᶠ j in atTop, P (E j) ≤ ENNReal.ofReal
       (K * Real.exp (-(rate₀ * (k : ℝ) ^ ((1 : ℝ) / 21) * S.x j))) := by
     filter_upwards [hLdiv.eventually_ge_atTop 10, hs, hwidth.eventually_ge_atTop (6 * (k : ℝ)),
-      hQdiv.eventually_ge_atTop ((k : ℝ) * (μ.1 (pt2 1 0) + μ.1 (pt2 0 1)) * 4 / d),
+      hQdiv.eventually_ge_atTop ((k : ℝ) * (μ.val (pt2 1 0) + μ.val (pt2 0 1)) * 4 / d),
       hpair S hQ, hv₀, hv₁] with j hLj hsj hwj hQj hpj hv₀j hv₁j
-    have hround : (k : ℝ) * (μ.1 (pt2 1 0) + μ.1 (pt2 0 1)) ≤ d * (c j).Q / 4 := by
+    have hround : (k : ℝ) * (μ.val (pt2 1 0) + μ.val (pt2 0 1)) ≤ d * (c j).Q / 4 := by
       have hh := (div_le_iff₀ hd).mp hQj
       linarith only [hh]
     have hcoeff : A / 6 = C₀ := by dsimp [A]; ring

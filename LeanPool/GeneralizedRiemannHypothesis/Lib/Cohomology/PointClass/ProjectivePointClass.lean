@@ -42,7 +42,8 @@ lemma projSpace.hodgeTateMap_pointClass_ne_zero {p k} [Field k] [EmbeddedInQpBar
     (Exists.rec span_eq_top_of_isUnit hj))).symm.trans
       (n (ofHom (LaurentPolynomial.invert.toAlgHom.comp toLaurentAlg)) (affinePoint 0
       (monomial 1 ∘ u ∘ succ)) rfl))).rec fun _ e ↦ (n (ofHom (aeval (u 0))) _).trans ((congr(
-    aeval _ $e.1 = aeval _ $e.2).mpr (by simp)).trans (n (ofHom (aeval 0)) _).symm) else n (𝟙 _) _
+    aeval _ $(e).1 = aeval _ $(e).2).mpr (by simp)).trans (n (ofHom (aeval 0)) _).symm)
+    else n (𝟙 _) _
   have M {d} (z := @affinePoint k _ d _ 0 0) : hodgeTateMap d.succ (.map (freeAb.map (lineProductMap
     k d)) (pointClass d.succ (affinePoint 0 0))) = 0 ↔ hodgeTateMap d (pointClass d z) = 0 := by
     obtain ⟨⟨ξ, hx⟩, δ, h⟩ := IsChartCovered.pairRestrictBijective.exists_hodgeTateMap_eq d

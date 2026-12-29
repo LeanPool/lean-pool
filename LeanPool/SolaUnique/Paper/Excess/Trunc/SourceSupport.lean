@@ -121,7 +121,7 @@ private theorem sourceSmoothPos {n : ℕ} (P : Problem)
     ((L : C₀(P.carrier Ω, ℝ) →ₗ[ℝ] ℝ).comp (smoothTestSubmodule P Ω hb).subtype) s
     (fun f => hL f) ?_
   intro f hf
-  obtain ⟨φ, hφ, hfφ⟩ := M4_exists_of_mem P Ω hb f.2
+  obtain ⟨φ, hφ, hfφ⟩ := M4_exists_of_mem P Ω hb f.property
   change 0 ≤ L (f : C₀(P.carrier Ω, ℝ))
   rw [hL]
   simp_rw [hfφ]
@@ -135,8 +135,8 @@ private theorem sourceSmoothBound {n : ℕ} (P : Problem)
   obtain ⟨C, hC⟩ := (hb.isCompact_closure.image hφs.continuous.norm).bddAbove
   refine ⟨hφs.continuous, C, fun x => hC ⟨x, ?_, rfl⟩⟩
   cases P
-  · exact subset_closure x.2
-  · exact x.2
+  · exact subset_closure x.property
+  · exact x.property
 
 private theorem positive_source_level_support {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -190,7 +190,7 @@ private theorem positive_source_level_support {n : ℕ} (P : Problem)
         let C := (Subtype.val : X → (Fin n → ℝ)) '' K j
         obtain ⟨φ, hφ, hφc, hφs, hφb, U, _, hCU, _, hφ1⟩ :=
           exists_smooth_cutoff_eq_one Ω.isOpen ((K.isCompact j).image continuous_subtypeVal)
-            (show C ⊆ (Ω : Set (Fin n → ℝ)) from by rintro x ⟨y, _, rfl⟩; exact y.2)
+            (show C ⊆ (Ω : Set (Fin n → ℝ)) from by rintro x ⟨y, _, rfl⟩; exact y.property)
         exact ht φ ⟨hφ, hφc, hφs⟩ (fun x => (hφb x).1)
           (fun x hx => hφ1 _ (hCU ⟨x, hx, rfl⟩))
       | neumann =>
@@ -507,7 +507,7 @@ theorem lem_trunc.source_support {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
                 ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)}) E = 0 ∧
               SignedMeasure.totalVariation
                 (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k}) E = 0) ∧
-            -- `β_k^+` is carried by `{ū̃ = k}`, `β_k^-` by `{ū̃ = -k}`
+            -- `β_k^+` is carried by `{ū~ = k}`, `β_k^-` by `{ū~ = -k}`
             SignedMeasure.totalVariation ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})
                 {x | ut (x : Fin n → ℝ) ≠ k} = 0 ∧
             SignedMeasure.totalVariation (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k})

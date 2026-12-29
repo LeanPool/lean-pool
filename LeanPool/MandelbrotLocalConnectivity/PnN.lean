@@ -79,7 +79,7 @@ theorem sqrt_ex {U' N : Set ℂ} {Ω G B : ℂ → ℂ} {x d : ℂ} (M : Ho U' �
           (continuous_const.div (continuous_const.add h1) fun q => (pos1 _).ne'))
   have sc0 : ∀ q, 0 < sc q := fun q =>
     by
-    have h1 := q.1.2.1; have h2 := q.1.2.2
+    have h1 := q.1.property.1; have h2 := q.1.property.2
     have h3 : 0 < δ / (1 + ‖Ω q.2 - Ω x‖) := div_pos d1 (pos1 _)
     rcases h1.eq_or_lt with h | h
     · change 0 < (q.1 : ℝ) + (1 - q.1) * _; rw [← h]; linarith
@@ -89,14 +89,15 @@ theorem sqrt_ex {U' N : Set ℂ} {Ω G B : ℂ → ℂ} {x d : ℂ} (M : Ho U' �
     l1.comp
       (continuous_const.add
         ((continuous_ofReal.comp csc).mul ((cΩ.comp continuous_snd).sub continuous_const)))
-  have hΩ : ∀ q : A, Ω q - Ω x ≠ 0 := fun q h => q.2.2 (M.inj q.2.1 hxU (sub_eq_zero.1 h))
+  have hΩ : ∀ q : A, Ω q - Ω x ≠ 0 :=
+      fun q h => q.property.2 (M.inj q.property.1 hxU (sub_eq_zero.1 h))
   have σU : ∀ q, σ q ∈ U' := fun q => (l2 _).1
   have σx : ∀ q, σ q ≠ x := fun q h =>
     by
     have h1 : Ω (σ q) = Ω x := by rw [h]
     rw [(l2 _).2, add_eq_left] at h1
     exact mul_ne_zero (ofReal_ne_zero.2 (sc0 q).ne') (hΩ q.2) h1
-  have σ1 : ∀ q, σ (1, q) = q := fun q => by simp [σ, sc, l3 q q.2.1]
+  have σ1 : ∀ q, σ (1, q) = q := fun q => by simp [σ, sc, l3 q q.property.1]
   have σ0 : ∀ q, σ (0, q) ∈ N := fun q =>
     by
     refine d2 _ ?_
@@ -123,7 +124,7 @@ theorem sqrt_ex {U' N : Set ℂ} {Ω G B : ℂ → ℂ} {x d : ℂ} (M : Ho U' �
   · rw [continuousOn_iff_continuous_domRestrict]
     have : Continuous fun q : A => (L (1, q) : ℂ) :=
       continuous_subtypeVal.comp (L.continuous.comp (by fun_prop))
-    exact this.congr fun q => by simp only [domRestrict_apply]; rw [dite_eq_left q.2]
+    exact this.congr fun q => by simp only [domRestrict_apply]; rw [dite_eq_left q.property]
   · beta_reduce; rw [dite_eq_left h, hL, σ1]
 
 /-- **The lift.** -/

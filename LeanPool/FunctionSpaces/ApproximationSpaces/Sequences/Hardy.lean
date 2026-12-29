@@ -26,10 +26,10 @@ first controls partial sums of dyadic blocks (Bernstein side), the second contro
 (Jackson and Nikolskii side).  Both are Young's inequality `‖w * c‖_q ≤ ‖w‖_1 ‖c‖_q` for the
 geometric kernel `w i = 2^(-iα)`.  The proof writes the convolution as a series of shifted
 copies of `c` and uses the **countable Minkowski inequality** `lqNorm_tsum_le`, the case of
-`MeasureTheory.eLpNorm_tsum_le` for the counting measure; monotone convergence (`lqNorm_iSup`, the
-case of `MeasureTheory.eLpNorm_iSup_of_directed`) gives the norm of a sequence as the supremum of
-the norms of its truncations, which increase (`lqNorm_eq_iSup_lqNorm_ite`, `monotone_ite_lt`).
-Shifts do not increase the norm, so window sums cost a constant:
+`MeasureTheory.eLpNorm_tsum_le_of_one_le` for the counting measure; monotone convergence
+(`lqNorm_iSup`, the case of `MeasureTheory.eLpNorm_iSup_of_directed`) gives the norm of a sequence
+as the supremum of the norms of its truncations, which increase (`lqNorm_eq_iSup_lqNorm_ite`,
+`monotone_ite_lt`). Shifts do not increase the norm, so window sums cost a constant:
 `‖(∑_{k = j - c}^{j + c} b_k)_j‖_q ≤ (2c + 1) ‖b‖_q` (`lqNorm_sum_Icc_le`).
 
 Together they bound an **almost diagonal sum**: with `c_{ij} = 2^(-(i-j)L)` for `j ≤ i` and
@@ -87,10 +87,10 @@ theorem lqNorm_sum_le (hq : 1 ≤ q) {ι : Type*} (s : Finset ι) (f : ι → κ
 
 omit [Countable κ] [MeasurableSingletonClass κ] in
 /-- **Minkowski's inequality for series** of families: the norm of a pointwise sum is at most the
-sum of the norms (`MeasureTheory.eLpNorm_tsum_le` for the counting measure). -/
+sum of the norms (`MeasureTheory.eLpNorm_tsum_le_of_one_le` for the counting measure). -/
 theorem lqNorm_tsum_le (hq : 1 ≤ q) (f : ℕ → κ → ℝ≥0∞) :
     lqNorm q (fun k => ∑' i, f i k) ≤ ∑' i, lqNorm q (f i) :=
-  eLpNorm_tsum_le hq
+  eLpNorm_tsum_le_of_one_le hq
 
 /-- **Powers inside an `ℓ_u` norm**: `‖(a_i^r)_i‖_{ℓ_u} = ‖a‖_{ℓ_{u r}}^r` for `r > 0`
 (`MeasureTheory.eLpNorm_fun_rpow` for the counting measure). -/

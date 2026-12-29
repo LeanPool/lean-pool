@@ -51,7 +51,7 @@ open scoped Classical in
   ext v
   have h := congrArg (fun I : D K ↦ I v)
     (congrArg divisor (neg_sq x))
-  simp only [divisor_pow, Finsupp.smul_apply] at h
+  simp only [divisor_pow, smul_apply] at h
   simpa [nsmul_eq_mul] using h
 
 namespace V
@@ -111,11 +111,11 @@ lemma Halo.mul (hx : v.Halo m x) (hy : v.Halo n y) : v.Halo (m+n) (x*y) := by
 
 open scoped Classical in
 lemma At.mul (hx : v.At m x) (hy : v.At n y) : v.At (m+n) (x*y) :=
-  ⟨mul_ne_zero hx.1 hy.1, by rw [divisor_mul hx.1 hy.1,Finsupp.add_apply,hx.2,hy.2]⟩
+  ⟨mul_ne_zero hx.1 hy.1, by rw [divisor_mul hx.1 hy.1,add_apply,hx.2,hy.2]⟩
 
 open scoped Classical in
 lemma At.inv (hx : v.At m x) : v.At (-m) x⁻¹ :=
-  ⟨inv_ne_zero hx.1, by rw [divisor_inv,Finsupp.neg_apply,hx.2]⟩
+  ⟨inv_ne_zero hx.1, by rw [divisor_inv,neg_apply,hx.2]⟩
 
 open scoped Classical in
 lemma At.div (hx : v.At m x) (hy : v.At n y) : v.At (m-n) (x/y) := by

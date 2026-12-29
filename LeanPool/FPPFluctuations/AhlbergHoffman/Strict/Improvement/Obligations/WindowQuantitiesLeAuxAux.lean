@@ -141,16 +141,16 @@ theorem Covering.defect_nonneg {h : Plane →L[ℝ] ℝ} {ω : Config} (hc : Cov
   exact le_rfl
 
 theorem lt_cutParameter_succ_of_floor_eq (q : ParametrizedWalk) {i : ℤ} {u : ℝ}
-    (hu : ⌊q.1.2 u⌋ = i) : u < cutParameter q ((i + 1 : ℤ) : ℝ) := by
+    (hu : ⌊q.val.2 u⌋ = i) : u < cutParameter q ((i + 1 : ℤ) : ℝ) := by
   by_contra hn
   have h1 := (Roads.cutParameter_le_iff q ((i + 1 : ℤ) : ℝ) u).1 (not_lt.1 hn)
-  have h2 := Int.lt_floor_add_one (q.1.2 u)
+  have h2 := Int.lt_floor_add_one (q.val.2 u)
   rw [hu] at h2
   push_cast at h1
   linarith
 
 theorem defect_between {π : RoadPair P g n} {c : RoadCopy Λ} {x : World π.U Λ}
-    (hc : Covering f.h n x.1) {i : ℤ} {u : ℝ} (hu : ⌊(copyWalk π c x).1.2 u⌋ = i) :
+    (hc : Covering f.h n x.1) {i : ℤ} {u : ℝ} (hu : ⌊(copyWalk π c x).val.2 u⌋ = i) :
     0 ≤ occurrenceDefect f.h n x.1 (copyWalk π c x) (copyCut π c x i) u ∧
       occurrenceDefect f.h n x.1 (copyWalk π c x) (copyCut π c x i) u ≤ periodDefect π c x i := by
   have h1 := GaugeInterpolationAux.copyCut_le_of_floor_eq π c x hu
@@ -164,7 +164,7 @@ theorem defect_between {π : RoadPair P g n} {c : RoadCopy Λ} {x : World π.U �
   exact h
 
 theorem gauge_sub_potential_abs_le {π : RoadPair P g n} {c : RoadCopy Λ} {x : World π.U Λ}
-    (hc : Covering f.h n x.1) {i : ℤ} {u : ℝ} (hu : ⌊(copyWalk π c x).1.2 u⌋ = i) :
+    (hc : Covering f.h n x.1) {i : ℤ} {u : ℝ} (hu : ⌊(copyWalk π c x).val.2 u⌋ = i) :
     |gaugeAt π c x u - (occurrencePotential f.h n x.1 (copyWalk π c x) u).toReal -
         anchorGap π c x i| ≤ periodDefect π c x i + |periodSlope π c x i| := by
   have e := GaugeInterpolationAux.gauge_error_eq π c x hu
@@ -172,20 +172,20 @@ theorem gauge_sub_potential_abs_le {π : RoadPair P g n} {c : RoadCopy Λ} {x : 
   have e' : gaugeAt π c x u - (occurrencePotential f.h n x.1 (copyWalk π c x) u).toReal -
         anchorGap π c x i =
       occurrenceDefect f.h n x.1 (copyWalk π c x) (copyCut π c x i) u -
-        ((copyWalk π c x).1.2 u - i) * periodSlope π c x i := by
+        ((copyWalk π c x).val.2 u - i) * periodSlope π c x i := by
     unfold anchorGap
     linarith only [e]
   rw [e']
-  have ht0 : 0 ≤ (copyWalk π c x).1.2 u - i := by
-    have := Int.floor_le ((copyWalk π c x).1.2 u)
+  have ht0 : 0 ≤ (copyWalk π c x).val.2 u - i := by
+    have := Int.floor_le ((copyWalk π c x).val.2 u)
     rw [hu] at this
     linarith
-  have ht1 : (copyWalk π c x).1.2 u - i < 1 := by
-    have := Int.lt_floor_add_one ((copyWalk π c x).1.2 u)
+  have ht1 : (copyWalk π c x).val.2 u - i < 1 := by
+    have := Int.lt_floor_add_one ((copyWalk π c x).val.2 u)
     rw [hu] at this
     linarith
   calc _ ≤ |occurrenceDefect f.h n x.1 (copyWalk π c x) (copyCut π c x i) u| +
-        |((copyWalk π c x).1.2 u - i) * periodSlope π c x i| := abs_sub _ _
+        |((copyWalk π c x).val.2 u - i) * periodSlope π c x i| := abs_sub _ _
     _ ≤ periodDefect π c x i + |periodSlope π c x i| := by
       rw [abs_of_nonneg hD0, abs_mul, abs_of_nonneg ht0]
       have := abs_nonneg (periodSlope π c x i)
@@ -199,16 +199,16 @@ theorem gaugeGap_eq (π : RoadPair P g n) (c c' : RoadCopy Λ) (x : World π.U �
 /-- The gauges at two occurrences at the same position differ by at most the auxiliary sum. -/
 theorem gauge_diff_le {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo hi : RoadCopy Λ → ℝ}
     {x : World π.U Λ} (hcov : Covering f.h n x.1) {c c' : RoadCopy Λ} (hc : c ∈ S) (hc' : c' ∈ S)
-    {u u' : ℝ} (hu1 : lo c ≤ (copyWalk π c x).1.2 u) (hu2 : (copyWalk π c x).1.2 u ≤ hi c)
-    (hu1' : lo c' ≤ (copyWalk π c' x).1.2 u') (hu2' : (copyWalk π c' x).1.2 u' ≤ hi c')
+    {u u' : ℝ} (hu1 : lo c ≤ (copyWalk π c x).val.2 u) (hu2 : (copyWalk π c x).val.2 u ≤ hi c)
+    (hu1' : lo c' ≤ (copyWalk π c' x).val.2 u') (hu2' : (copyWalk π c' x).val.2 u' ≤ hi c')
     (hpt : walkPoint (copyWalk π c x) u = walkPoint (copyWalk π c' x) u') :
     |gaugeAt π c x u - gaugeAt π c' x u'| ≤ Areal π S lo hi x := by
   have hD : ∀ c i, 0 ≤ periodDefect π c x i := fun c i => hcov.defect_nonneg _ i
   have hCD : ∀ c i, 0 ≤ |periodSlope π c x i| + periodDefect π c x i :=
     fun c i => add_nonneg (abs_nonneg _) (hD c i)
-  have hm : ⌊(copyWalk π c x).1.2 u⌋ ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋ :=
+  have hm : ⌊(copyWalk π c x).val.2 u⌋ ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋ :=
     Finset.mem_Icc.2 ⟨Int.floor_mono hu1, Int.floor_mono hu2⟩
-  have hm' : ⌊(copyWalk π c' x).1.2 u'⌋ ∈ Finset.Icc ⌊lo c'⌋ ⌊hi c'⌋ :=
+  have hm' : ⌊(copyWalk π c' x).val.2 u'⌋ ∈ Finset.Icc ⌊lo c'⌋ ⌊hi c'⌋ :=
     Finset.mem_Icc.2 ⟨Int.floor_mono hu1', Int.floor_mono hu2'⟩
   have b1 := gauge_sub_potential_abs_le hcov (c := c) (u := u) rfl
   have b2 := gauge_sub_potential_abs_le hcov (c := c') (u := u') rfl
@@ -219,16 +219,16 @@ theorem gauge_diff_le {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo hi : 
     (fun c i => |periodSlope π c x i| + periodDefect π c x i) hCD hc' hm'
   have t3 := le_sum_gap S (fun c => Finset.Icc ⌊lo c⌋ ⌊hi c⌋)
     (fun c i c' i' => |gaugeGap π c c' x i i'|) (fun _ _ _ _ => abs_nonneg _) hc hc' hm hm'
-  have hG := gaugeGap_eq π c c' x ⌊(copyWalk π c x).1.2 u⌋ ⌊(copyWalk π c' x).1.2 u'⌋
+  have hG := gaugeGap_eq π c c' x ⌊(copyWalk π c x).val.2 u⌋ ⌊(copyWalk π c' x).val.2 u'⌋
   have key : gaugeAt π c x u - gaugeAt π c' x u' =
       (gaugeAt π c x u - (occurrencePotential f.h n x.1 (copyWalk π c x) u).toReal -
-          anchorGap π c x ⌊(copyWalk π c x).1.2 u⌋) -
+          anchorGap π c x ⌊(copyWalk π c x).val.2 u⌋) -
         (gaugeAt π c' x u' - (occurrencePotential f.h n x.1 (copyWalk π c' x) u').toReal -
-          anchorGap π c' x ⌊(copyWalk π c' x).1.2 u'⌋) -
-        gaugeGap π c c' x ⌊(copyWalk π c x).1.2 u⌋ ⌊(copyWalk π c' x).1.2 u'⌋ := by
+          anchorGap π c' x ⌊(copyWalk π c' x).val.2 u'⌋) -
+        gaugeGap π c c' x ⌊(copyWalk π c x).val.2 u⌋ ⌊(copyWalk π c' x).val.2 u'⌋ := by
     rw [hG, hP]
     ring
-  have hg := abs_nonneg (gaugeGap π c c' x ⌊(copyWalk π c x).1.2 u⌋ ⌊(copyWalk π c' x).1.2 u'⌋)
+  have hg := abs_nonneg (gaugeGap π c c' x ⌊(copyWalk π c x).val.2 u⌋ ⌊(copyWalk π c' x).val.2 u'⌋)
   have habs := abs_le.1 b1
   have habs' := abs_le.1 b2
   unfold Areal
@@ -242,34 +242,34 @@ theorem gauge_diff_le {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo hi : 
   have h5 := abs_le.1 b2
   rw [abs_le]
   constructor <;> linarith only [b1, b2, t1, t2, t3, hD, hA, h3, h4, h5, abs_nonneg (gaugeGap π c
-    c' x ⌊(copyWalk π c x).1.2 u⌋ ⌊(copyWalk π c' x).1.2 u'⌋)]
+    c' x ⌊(copyWalk π c x).val.2 u⌋ ⌊(copyWalk π c' x).val.2 u'⌋)]
 
 /-- Two occurrences of one copy in the same marked period: the corrected cost is at most `|C_i|`. -/
 theorem cost_le_of_floor_eq {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo hi : RoadCopy Λ → ℝ}
     {x : World π.U Λ} (hcov : Covering f.h n x.1) {c : RoadCopy Λ} (hc : c ∈ S)
-    {u u' : ℝ} (hu1 : lo c ≤ (copyWalk π c x).1.2 u) (hu2 : (copyWalk π c x).1.2 u ≤ hi c)
-    (heq : ⌊(copyWalk π c x).1.2 u⌋ = ⌊(copyWalk π c x).1.2 u'⌋) :
+    {u u' : ℝ} (hu1 : lo c ≤ (copyWalk π c x).val.2 u) (hu2 : (copyWalk π c x).val.2 u ≤ hi c)
+    (heq : ⌊(copyWalk π c x).val.2 u⌋ = ⌊(copyWalk π c x).val.2 u'⌋) :
     |correctedCost π c x u u'| ≤ Areal π S lo hi x := by
   have hD : ∀ c i, 0 ≤ periodDefect π c x i := fun c i => hcov.defect_nonneg _ i
   have hCD : ∀ c i, 0 ≤ |periodSlope π c x i| + periodDefect π c x i :=
     fun c i => add_nonneg (abs_nonneg _) (hD c i)
-  have hm : ⌊(copyWalk π c x).1.2 u⌋ ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋ :=
+  have hm : ⌊(copyWalk π c x).val.2 u⌋ ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋ :=
     Finset.mem_Icc.2 ⟨Int.floor_mono hu1, Int.floor_mono hu2⟩
   have t1 := le_sum_window S (fun c => Finset.Icc ⌊lo c⌋ ⌊hi c⌋)
     (fun c i => |periodSlope π c x i| + periodDefect π c x i) hCD hc hm
   beta_reduce at t1
-  have e := GaugeInterpolationAux.correctedCost_eq π c x (i := ⌊(copyWalk π c x).1.2 u⌋) rfl
+  have e := GaugeInterpolationAux.correctedCost_eq π c x (i := ⌊(copyWalk π c x).val.2 u⌋) rfl
     heq.symm
-  have h0 := Int.floor_le ((copyWalk π c x).1.2 u)
-  have h1 := Int.lt_floor_add_one ((copyWalk π c x).1.2 u)
-  have h0' := Int.floor_le ((copyWalk π c x).1.2 u')
-  have h1' := Int.lt_floor_add_one ((copyWalk π c x).1.2 u')
+  have h0 := Int.floor_le ((copyWalk π c x).val.2 u)
+  have h1 := Int.lt_floor_add_one ((copyWalk π c x).val.2 u)
+  have h0' := Int.floor_le ((copyWalk π c x).val.2 u')
+  have h1' := Int.lt_floor_add_one ((copyWalk π c x).val.2 u')
   rw [← heq] at h0' h1'
-  have hd : |(copyWalk π c x).1.2 u' - (copyWalk π c x).1.2 u| ≤ 1 := by
+  have hd : |(copyWalk π c x).val.2 u' - (copyWalk π c x).val.2 u| ≤ 1 := by
     rw [abs_le]
     constructor <;> linarith
-  have hC := abs_nonneg (periodSlope π c x ⌊(copyWalk π c x).1.2 u⌋)
-  have hDi := hD c ⌊(copyWalk π c x).1.2 u⌋
+  have hC := abs_nonneg (periodSlope π c x ⌊(copyWalk π c x).val.2 u⌋)
+  have hDi := hD c ⌊(copyWalk π c x).val.2 u⌋
   have hA : 0 ≤ ∑ c ∈ S, ∑ i ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋, (|periodSlope π c x i| + periodDefect π c
     x i) :=
     Finset.sum_nonneg fun c _ => Finset.sum_nonneg fun i _ => hCD c i
@@ -280,9 +280,9 @@ theorem cost_le_of_floor_eq {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo
       Finset.sum_nonneg fun c' _ => Finset.sum_nonneg fun i' _ => abs_nonneg _
   unfold Areal
   rw [e, abs_mul]
-  have : |(copyWalk π c x).1.2 u' - (copyWalk π c x).1.2 u| *
-      |periodSlope π c x ⌊(copyWalk π c x).1.2 u⌋| ≤
-      |periodSlope π c x ⌊(copyWalk π c x).1.2 u⌋| := by
+  have : |(copyWalk π c x).val.2 u' - (copyWalk π c x).val.2 u| *
+      |periodSlope π c x ⌊(copyWalk π c x).val.2 u⌋| ≤
+      |periodSlope π c x ⌊(copyWalk π c x).val.2 u⌋| := by
     nlinarith
   linarith only [this, t1, hA, hΓ, hDi, hC]
 
@@ -290,15 +290,15 @@ theorem cost_le_of_floor_eq {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo
 theorem cost_le_of_le {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo hi : RoadCopy Λ → ℝ}
     {x : World π.U Λ} (hcov : Covering f.h n x.1) {c : RoadCopy Λ} (hc : c ∈ S)
     {u u' : ℝ} (huu : u ≤ u')
-    (hu1 : lo c ≤ (copyWalk π c x).1.2 u) (hu2 : (copyWalk π c x).1.2 u ≤ hi c)
-    (hu1' : lo c ≤ (copyWalk π c x).1.2 u') (hu2' : (copyWalk π c x).1.2 u' ≤ hi c)
-    (hne : ⌊(copyWalk π c x).1.2 u⌋ ≠ ⌊(copyWalk π c x).1.2 u'⌋) :
+    (hu1 : lo c ≤ (copyWalk π c x).val.2 u) (hu2 : (copyWalk π c x).val.2 u ≤ hi c)
+    (hu1' : lo c ≤ (copyWalk π c x).val.2 u') (hu2' : (copyWalk π c x).val.2 u' ≤ hi c)
+    (hne : ⌊(copyWalk π c x).val.2 u⌋ ≠ ⌊(copyWalk π c x).val.2 u'⌋) :
     |correctedCost π c x u u'| ≤ Areal π S lo hi x := by
   have hD : ∀ c i, 0 ≤ periodDefect π c x i := fun c i => hcov.defect_nonneg _ i
   have hCD : ∀ c i, 0 ≤ |periodSlope π c x i| + periodDefect π c x i :=
     fun c i => add_nonneg (abs_nonneg _) (hD c i)
-  set i := ⌊(copyWalk π c x).1.2 u⌋ with hi_def
-  set i' := ⌊(copyWalk π c x).1.2 u'⌋ with hi'_def
+  set i := ⌊(copyWalk π c x).val.2 u⌋ with hi_def
+  set i' := ⌊(copyWalk π c x).val.2 u'⌋ with hi'_def
   have hm : i ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋ := Finset.mem_Icc.2 ⟨Int.floor_mono hu1, Int.floor_mono
     hu2⟩
   have hm' : i' ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋ :=
@@ -379,10 +379,10 @@ theorem cost_le_of_le {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo hi : 
 /-- Two occurrences of one copy in its window. -/
 theorem cost_le {π : RoadPair P g n} {S : Finset (RoadCopy Λ)} {lo hi : RoadCopy Λ → ℝ}
     {x : World π.U Λ} (hcov : Covering f.h n x.1) {c : RoadCopy Λ} (hc : c ∈ S)
-    {u u' : ℝ} (hu1 : lo c ≤ (copyWalk π c x).1.2 u) (hu2 : (copyWalk π c x).1.2 u ≤ hi c)
-    (hu1' : lo c ≤ (copyWalk π c x).1.2 u') (hu2' : (copyWalk π c x).1.2 u' ≤ hi c) :
+    {u u' : ℝ} (hu1 : lo c ≤ (copyWalk π c x).val.2 u) (hu2 : (copyWalk π c x).val.2 u ≤ hi c)
+    (hu1' : lo c ≤ (copyWalk π c x).val.2 u') (hu2' : (copyWalk π c x).val.2 u' ≤ hi c) :
     |correctedCost π c x u u'| ≤ Areal π S lo hi x := by
-  by_cases heq : ⌊(copyWalk π c x).1.2 u⌋ = ⌊(copyWalk π c x).1.2 u'⌋
+  by_cases heq : ⌊(copyWalk π c x).val.2 u⌋ = ⌊(copyWalk π c x).val.2 u'⌋
   · exact cost_le_of_floor_eq hcov hc hu1 hu2 heq
   · rcases le_or_gt u u' with huu | huu
     · exact cost_le_of_le hcov hc huu hu1 hu2 hu1' hu2' heq

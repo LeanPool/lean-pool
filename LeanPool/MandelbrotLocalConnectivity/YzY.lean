@@ -62,7 +62,7 @@ theorem ac_glue {u : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
   obtain ⟨t, t0, tm, ⟨m, hm⟩, ht⟩ :=
     exists_monotone_Icc_subset_open_cover_Icc hab (c := fun x : Icc a b =>
       Subtype.val ⁻¹' Ioo (p x) (q x)) (fun x => isOpen_Ioo.preimage continuous_subtypeVal)
-      fun x _ => mem_iUnion.2 ⟨x, hp x x.2, hq x x.2⟩
+      fun x _ => mem_iUnion.2 ⟨x, hp x x.property, hq x x.property⟩
   have key : ∀ n, AbsolutelyContinuousOnInterval u a (t n : ℝ) := fun n => by
     induction n with
     | zero => rw [t0]
@@ -71,8 +71,8 @@ theorem ac_glue {u : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
       obtain ⟨x, hx⟩ := ht n
       have e1 : (t n : ℝ) ∈ Ioo (p x) (q x) := hx ⟨le_rfl, tm n.le_succ⟩
       have e2 : (t (n + 1) : ℝ) ∈ Ioo (p x) (q x) := hx ⟨tm n.le_succ, le_rfl⟩
-      exact ac_union (t n).2.1 h2 ih ((hac x x.2).mono (by
-        rw [uIcc_of_le h2, uIcc_of_le ((hp x x.2).trans (hq x x.2)).le];
+      exact ac_union (t n).property.1 h2 ih ((hac x x.property).mono (by
+        rw [uIcc_of_le h2, uIcc_of_le ((hp x x.property).trans (hq x x.property)).le];
               exact Icc_subset_Icc e1.1.le e2.2.le))
   have := key m
   rwa [hm m le_rfl] at this

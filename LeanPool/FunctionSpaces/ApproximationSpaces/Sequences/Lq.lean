@@ -12,6 +12,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
 /-
 Modified for Lean Pool: module names and imports adapted.
@@ -88,7 +89,8 @@ Hilbert basis.
 For `L_p` norms of functions with values in `[0, ∞]` the file proves the rule for powers inside the
 norm (`MeasureTheory.eLpNorm_fun_rpow`), monotone convergence
 (`MeasureTheory.eLpNorm_iSup_of_directed`) and Minkowski's inequality for series
-(`MeasureTheory.eLpNorm_tsum_le`); the `ℓ_q` versions are their cases for the counting measure.
+(`MeasureTheory.eLpNorm_tsum_le_of_one_le`); the `ℓ_q` versions are their cases for the counting
+measure.
 For a function bounded between step values `a_n` on disjoint pieces of equal measure `c`, the
 `L_q` norm compares with `c^(1/q) ‖a‖_{ℓ_q}` (`MeasureTheory.eLpNorm_le_of_le_on_pieces`,
 `MeasureTheory.le_eLpNorm_of_le_on_pieces`), and `∫ u^r ≤ c^(r-1) ∫ u` for `u ≤ c`
@@ -1090,16 +1092,6 @@ theorem rpow_mul_rpow_ne_top {a b : ℝ≥0∞} (ha0 : a ≠ 0) (ha : a ≠ ∞)
 
 /-! ### The constant of the quasi-triangle inequality -/
 
-/-- Mathlib's constant `LpAddConst q` of the quasi-triangle inequality is at least `1`: it is `1`
-outside `(0, 1)` and `2^(1/q - 1)` with `1/q - 1 > 0` inside. -/
-theorem one_le_LpAddConst (q : ℝ≥0∞) : 1 ≤ LpAddConst q := by
-  rw [LpAddConst]
-  split_ifs with h
-  · refine one_le_two_rpow ?_
-    rw [one_div, sub_nonneg, ← ENNReal.toReal_inv, ← ENNReal.toReal_one]
-    exact ENNReal.toReal_mono (by simpa using h.1.ne') (ENNReal.one_le_inv.2 h.2.le)
-  · exact le_rfl
-
 /-- **`2^(1/q)` and the constant of the quasi-triangle inequality**: `2^(1/q) ≤ 2 C_q` for every
 `q`, with Mathlib's constant `C_q = LpAddConst q` (and `1/0 = 1/∞ = 0` for the real value of
 `q`). For `0 < q < 1` both sides are equal, since `C_q = 2^(1/q - 1)`; otherwise `C_q = 1` and
@@ -1220,7 +1212,8 @@ theorem eLpNorm_iSup_of_directed {β : Type*} [Countable β] {F : β → α → 
 measurable, then `‖g_i‖_p = ∞` and so is the right side. Otherwise the series is the supremum of
 its finite partial sums, and this follows from Mathlib's finite version `eLpNorm_sum_le` by
 monotone convergence (`MeasureTheory.eLpNorm_iSup_of_directed`). -/
-theorem eLpNorm_tsum_le {ι : Type*} [Countable ι] {g : ι → α → ℝ≥0∞} {p : ℝ≥0∞} (hp1 : 1 ≤ p) :
+theorem eLpNorm_tsum_le_of_one_le {ι : Type*} [Countable ι] {g : ι → α → ℝ≥0∞} {p : ℝ≥0∞}
+    (hp1 : 1 ≤ p) :
     eLpNorm (fun x => ∑' i, g i x) p μ ≤ ∑' i, eLpNorm (g i) p μ := by
   by_cases hg : ∀ i, AEMeasurable (g i) μ
   swap

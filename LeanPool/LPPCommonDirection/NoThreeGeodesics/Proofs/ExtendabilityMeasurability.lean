@@ -31,15 +31,15 @@ open MeasureTheory Set LPPDifferentiability
 namespace LPP.NoThreeGeodesics
 
 private abbrev PathAt (u : Lattice) (n : ℕ) :=
-  Σ d : {d : ℕ × ℕ // d.1 + d.2 = n}, Path u d.1
+  Σ d : {d : ℕ × ℕ // d.1 + d.2 = n}, Path u d.val
 
 private instance finiteDisplacement (n : ℕ) :
     Finite {d : ℕ × ℕ // d.1 + d.2 = n} := by
   apply Finite.of_injective
-    (fun d => (⟨d.1.1, by omega⟩ : Fin (n + 1)))
+    (fun d => (⟨d.val.1, by omega⟩ : Fin (n + 1)))
   intro a b hab
   apply Subtype.ext
-  have hf : a.1.1 = b.1.1 := congrArg Fin.val hab
+  have hf : a.val.1 = b.val.1 := congrArg Fin.val hab
   apply Prod.ext
   · exact hf
   · omega
@@ -49,8 +49,8 @@ private noncomputable instance pathAtFintype (u : Lattice) (n : ℕ) :
 
 private def pathAtPrefix {u : Lattice} {m n : ℕ} (p : PathAt u n) (hmn : m ≤ n) :
     PathAt u m := by
-  let k : Fin (p.1.1.1 + p.1.1.2 + 1) := ⟨m, by
-    have hn := p.1.2
+  let k : Fin (p.1.val.1 + p.1.val.2 + 1) := ⟨m, by
+    have hn := p.1.property
     omega⟩
   refine ⟨⟨p.2.splitDisplacement k, ?_⟩, p.2.prefixPath k⟩
   simpa [k] using p.2.splitDisplacement_length k
@@ -59,13 +59,13 @@ private def PathAtHasPrefix {u : Lattice} {d : ℕ × ℕ}
     (σ : Path u d) (n : ℕ) (p : PathAt u (d.1 + d.2 + 1 + n)) : Prop :=
   ∀ i : Fin (d.1 + d.2 + 1),
     p.2.vertex ⟨i.val, by
-      have hn := p.1.2
+      have hn := p.1.property
       omega⟩ = σ.vertex i
 
 private def GoodPrefixPath {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d) (n : ℕ) : Type :=
   {p : PathAt u (d.1 + d.2 + 1 + n) //
-    PathAtHasPrefix σ n p ∧ pathWeight ω p.2 = lastPassage ω u p.1.1}
+    PathAtHasPrefix σ n p ∧ pathWeight ω p.2 = lastPassage ω u p.1.val}
 
 private instance finiteGoodPrefixPath {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d) (n : ℕ) :
@@ -80,7 +80,7 @@ private theorem measurableSet_finitePrefixTest {u : Lattice} {d : ℕ × ℕ}
       {ω : Environment | Nonempty (GoodPrefixPath ω σ n)} =
         {ω | ∃ p : PathAt u (d.1 + d.2 + 1 + n),
           PathAtHasPrefix σ n p ∧
-            pathWeight ω p.2 = lastPassage ω u p.1.1} := by
+            pathWeight ω p.2 = lastPassage ω u p.1.val} := by
     ext ω
     constructor
     · rintro ⟨⟨p, hp⟩⟩
@@ -94,37 +94,37 @@ private theorem measurableSet_finitePrefixTest {u : Lattice} {d : ℕ × ℕ}
   by_cases hp : PathAtHasPrefix σ n p
   · simpa [hp] using
       (measurableSet_eq_fun (measurable_pathWeight p.2)
-        (measurable_lastPassage u p.1.1))
+        (measurable_lastPassage u p.1.val))
   · simp [hp]
 private def goodPrefixPathProjection {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d) {i j : ℕ} (hij : i ≤ j)
     (p : GoodPrefixPath ω σ j) : GoodPrefixPath ω σ i := by
-  let q := pathAtPrefix p.1 (by omega : d.1 + d.2 + 1 + i ≤ d.1 + d.2 + 1 + j)
+  let q := pathAtPrefix p.val (by omega : d.1 + d.2 + 1 + i ≤ d.1 + d.2 + 1 + j)
   refine ⟨q, ?_, ?_⟩
   · intro k
     change q.2.vertex ⟨k.val, by
       have hk := k.isLt
-      have hq := q.1.2
+      have hq := q.1.property
       omega⟩ = σ.vertex k
     simp only [q, pathAtPrefix, Path.prefixPath]
-    exact p.2.1 k
-  · change pathWeight ω (p.1.2.prefixPath
+    exact p.property.1 k
+  · change pathWeight ω (p.val.2.prefixPath
       ⟨d.1 + d.2 + 1 + i, by
-        have hp := p.1.1.2
+        have hp := p.val.1.property
         omega⟩) = lastPassage ω u
-        (p.1.2.splitDisplacement
+        (p.val.2.splitDisplacement
           ⟨d.1 + d.2 + 1 + i, by
-            have hp := p.1.1.2
+            have hp := p.val.1.property
             omega⟩)
-    exact (p.1.2.maximizing_segments ω p.2.2
+    exact (p.val.2.maximizing_segments ω p.property.2
       ⟨d.1 + d.2 + 1 + i, by
-        have hp := p.1.1.2
+        have hp := p.val.1.property
         omega⟩).1
 private def pathAtVertex {u : Lattice} {n : ℕ} (p : PathAt u n)
     (i : Fin (n + 1)) : Lattice :=
   p.2.vertex ⟨i.val, by
     have hi := i.isLt
-    have hp := p.1.2
+    have hp := p.1.property
     omega⟩
 private theorem pathAtVertex_eq {u : Lattice} {n : ℕ} (p q : PathAt u n)
     (h : p = q) (i : Fin (n + 1)) : pathAtVertex p i = pathAtVertex q i := by
@@ -149,39 +149,39 @@ private structure FiniteWitnessStage {u : Lattice} {d : ℕ × ℕ}
   levelPath : ∀ j, j ≤ k → GoodPrefixPath ω σ j
   coherent : ∀ {i j} (hij : i ≤ j) (hj : j ≤ k),
     ∀ t : Fin (d.1 + d.2 + 1 + i + 1),
-      pathAtVertex (levelPath j hj).1 ⟨t.val, by omega⟩ =
-        pathAtVertex (levelPath i (by omega)).1 t
+      pathAtVertex (levelPath j hj).val ⟨t.val, by omega⟩ =
+        pathAtVertex (levelPath i (by omega)).val t
   stable : ∀ (n : ℕ) (hn : n ∈ indices),
     goodPrefixPathProjection ω σ (long n hn)
       (chosenGoodPrefixPath ω σ htest n) = levelPath k (le_rfl)
 private theorem goodPrefixPathProjection_vertex {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d) {i j : ℕ} (hij : i ≤ j)
     (p : GoodPrefixPath ω σ j) (t : Fin (d.1 + d.2 + 1 + i + 1)) :
-    pathAtVertex (goodPrefixPathProjection ω σ hij p).1 t =
-      pathAtVertex p.1 ⟨t.val, by omega⟩ := by
-  change pathAtVertex (pathAtPrefix p.1 (by omega)) t = _
-  exact pathAtVertex_prefix p.1 (by omega) t
+    pathAtVertex (goodPrefixPathProjection ω σ hij p).val t =
+      pathAtVertex p.val ⟨t.val, by omega⟩ := by
+  change pathAtVertex (pathAtPrefix p.val (by omega)) t = _
+  exact pathAtVertex_prefix p.val (by omega) t
 private theorem finiteWitnessStage_vertex_eq {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d)
     (htest : ∀ n, Nonempty (GoodPrefixPath ω σ n)) {k : ℕ}
     (stage : FiniteWitnessStage ω σ htest k) {n : ℕ} (hn : n ∈ stage.indices)
     (t : Fin (d.1 + d.2 + 1 + k + 1)) :
-    pathAtVertex (chosenGoodPrefixPath ω σ htest n).1 ⟨t.val, by
+    pathAtVertex (chosenGoodPrefixPath ω σ htest n).val ⟨t.val, by
       have hnk := stage.long n hn
       omega⟩ =
-      pathAtVertex (stage.levelPath k le_rfl).1 t := by
+      pathAtVertex (stage.levelPath k le_rfl).val t := by
   have hnk : k ≤ n := stage.long n hn
   have hpath := congrArg Subtype.val (stage.stable n hn)
   calc
-    pathAtVertex (chosenGoodPrefixPath ω σ htest n).1 ⟨t.val, by
+    pathAtVertex (chosenGoodPrefixPath ω σ htest n).val ⟨t.val, by
       have hnk := stage.long n hn
       omega⟩ =
         pathAtVertex (goodPrefixPathProjection ω σ (stage.long n hn)
-          (chosenGoodPrefixPath ω σ htest n)).1 t := by
+          (chosenGoodPrefixPath ω σ htest n)).val t := by
             symm
             exact goodPrefixPathProjection_vertex ω σ (stage.long n hn)
               (chosenGoodPrefixPath ω σ htest n) t
-    _ = pathAtVertex (stage.levelPath k le_rfl).1 t :=
+    _ = pathAtVertex (stage.levelPath k le_rfl).val t :=
           pathAtVertex_eq _ _ hpath t
 private noncomputable def finiteWitnessStageZero {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d)
@@ -235,14 +235,14 @@ private noncomputable def extendFiniteWitnessStage {u : Lattice} {d : ℕ × ℕ
   have hadmissible : admissible.Infinite :=
     stage.infinite.sdiff (Set.finite_Iio (k + 1))
   haveI : Infinite admissible := hadmissible.to_subtype
-  have hlong : ∀ n : admissible, k + 1 ≤ n.1 := by
+  have hlong : ∀ n : admissible, k + 1 ≤ n.val := by
     intro n
-    have hnot := (Set.mem_sdiff n.1).mp n.2 |>.2
+    have hnot := (Set.mem_sdiff n.val).mp n.property |>.2
     simpa only [Set.mem_Iio, not_lt] using hnot
   -- Lemma 6.2(b): extract a common next prefix after discarding witnesses too short for it.
   let candidates : admissible → GoodPrefixPath ω σ (k + 1) := fun n =>
     goodPrefixPathProjection ω σ (hlong n)
-      (chosenGoodPrefixPath ω σ htest n.1)
+      (chosenGoodPrefixPath ω σ htest n.val)
   let fiber := Finite.exists_infinite_fiber candidates
   let p := Classical.choose fiber
   have hp := Classical.choose_spec fiber
@@ -253,8 +253,8 @@ private noncomputable def extendFiniteWitnessStage {u : Lattice} {d : ℕ × ℕ
     change (Subtype.val '' (candidates ⁻¹' {p})).Infinite
     exact hfiber.image (Set.injOn_of_injective Subtype.val_injective)
   have htop : ∀ t : Fin (d.1 + d.2 + 1 + k + 1),
-      pathAtVertex p.1 ⟨t.val, by omega⟩ =
-        pathAtVertex (stage.levelPath k le_rfl).1 t := by
+      pathAtVertex p.val ⟨t.val, by omega⟩ =
+        pathAtVertex (stage.levelPath k le_rfl).val t := by
     intro t
     obtain ⟨a, ha⟩ := hp.nonempty
     have haIndices := (Set.mem_sdiff a.val).mp a.property |>.1
@@ -264,18 +264,18 @@ private noncomputable def extendFiniteWitnessStage {u : Lattice} {d : ℕ × ℕ
     have hcandidate : candidates a = p := by simpa using ha
     have hpath := congrArg Subtype.val hcandidate
     calc
-      pathAtVertex p.1 ⟨t.val, by omega⟩ =
-          pathAtVertex (candidates a).1 ⟨t.val, by omega⟩ := by
+      pathAtVertex p.val ⟨t.val, by omega⟩ =
+          pathAtVertex (candidates a).val ⟨t.val, by omega⟩ := by
             symm
             exact pathAtVertex_eq _ _ hpath ⟨t.val, by omega⟩
-      _ = pathAtVertex (chosenGoodPrefixPath ω σ htest a.val).1
+      _ = pathAtVertex (chosenGoodPrefixPath ω σ htest a.val).val
           ⟨t.val, by omega⟩ :=
             by
               simpa [candidates] using
                 (goodPrefixPathProjection_vertex ω σ (i := k + 1) (j := a.val)
                   haLong (chosenGoodPrefixPath ω σ htest a.val)
                   ⟨t.val, by omega⟩)
-      _ = pathAtVertex (stage.levelPath k le_rfl).1 t :=
+      _ = pathAtVertex (stage.levelPath k le_rfl).val t :=
             finiteWitnessStage_vertex_eq ω σ htest stage haIndices t
   let newPaths : ∀ j, j ≤ k + 1 → GoodPrefixPath ω σ j := fun j hj =>
     if hjk : j ≤ k then stage.levelPath j hjk else by
@@ -320,8 +320,8 @@ private theorem finiteWitnessDiagonalStages_prefix_vertex {u : Lattice} {d : ℕ
     (ω : Environment) (σ : Path u d)
     (htest : ∀ n, Nonempty (GoodPrefixPath ω σ n)) {i j : ℕ} (hij : i ≤ j)
     (t : Fin (d.1 + d.2 + 1 + i + 1)) :
-    pathAtVertex ((finiteWitnessDiagonalStages ω σ htest j).levelPath i hij).1 t =
-      pathAtVertex ((finiteWitnessDiagonalStages ω σ htest i).levelPath i le_rfl).1 t := by
+    pathAtVertex ((finiteWitnessDiagonalStages ω σ htest j).levelPath i hij).val t =
+      pathAtVertex ((finiteWitnessDiagonalStages ω σ htest i).levelPath i le_rfl).val t := by
   induction j generalizing i with
   | zero =>
       have hi : i = 0 := by omega
@@ -331,8 +331,8 @@ private theorem finiteWitnessDiagonalStages_prefix_vertex {u : Lattice} {d : ℕ
       by_cases hik : i ≤ j
       · have hretain :
             pathAtVertex ((finiteWitnessDiagonalStages ω σ htest (j + 1)).levelPath i
-                (by omega)).1 t =
-              pathAtVertex ((finiteWitnessDiagonalStages ω σ htest j).levelPath i hik).1 t := by
+                (by omega)).val t =
+              pathAtVertex ((finiteWitnessDiagonalStages ω σ htest j).levelPath i hik).val t := by
           simp [finiteWitnessDiagonalStages, extendFiniteWitnessStage, hik]
         exact hretain.trans (ih hik t)
       · have hi : i = j + 1 := by omega
@@ -342,16 +342,16 @@ private theorem finiteWitnessDiagonal_vertex_eq {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d)
     (htest : ∀ n, Nonempty (GoodPrefixPath ω σ n)) {i j : ℕ} (hij : i ≤ j)
     (t : Fin (d.1 + d.2 + 1 + i + 1)) :
-    pathAtVertex ((finiteWitnessDiagonalStages ω σ htest j).levelPath j le_rfl).1
+    pathAtVertex ((finiteWitnessDiagonalStages ω σ htest j).levelPath j le_rfl).val
       ⟨t.val, by omega⟩ =
-      pathAtVertex ((finiteWitnessDiagonalStages ω σ htest i).levelPath i le_rfl).1 t := by
+      pathAtVertex ((finiteWitnessDiagonalStages ω σ htest i).levelPath i le_rfl).val t := by
   let later := finiteWitnessDiagonalStages ω σ htest j
   let earlier := finiteWitnessDiagonalStages ω σ htest i
   calc
-    pathAtVertex (later.levelPath j le_rfl).1 ⟨t.val, by omega⟩ =
-        pathAtVertex (later.levelPath i hij).1 t :=
+    pathAtVertex (later.levelPath j le_rfl).val ⟨t.val, by omega⟩ =
+        pathAtVertex (later.levelPath i hij).val t :=
           later.coherent hij le_rfl t
-    _ = pathAtVertex (earlier.levelPath i le_rfl).1 t :=
+    _ = pathAtVertex (earlier.levelPath i le_rfl).val t :=
           finiteWitnessDiagonalStages_prefix_vertex ω σ htest hij t
 private theorem extendable_of_finitePrefixTests {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d)
@@ -360,16 +360,16 @@ private theorem extendable_of_finitePrefixTests {u : Lattice} {d : ℕ × ℕ}
   -- Lemma 6.2(b): compatible stabilized prefixes define the diagonal limit path.
   let stages := finiteWitnessDiagonalStages ω σ htest
   let γ : ℕ → Lattice := fun n =>
-    pathAtVertex ((stages n).levelPath n le_rfl).1 ⟨n, by omega⟩
+    pathAtVertex ((stages n).levelPath n le_rfl).val ⟨n, by omega⟩
   refine ⟨γ, ?_, ?_⟩
   · refine ⟨?_, ?_, ?_⟩
-    · change pathAtVertex ((stages 0).levelPath 0 le_rfl).1 0 = u
-      exact ((stages 0).levelPath 0 le_rfl).1.2.start
+    · change pathAtVertex ((stages 0).levelPath 0 le_rfl).val 0 = u
+      exact ((stages 0).levelPath 0 le_rfl).val.2.start
     · intro n
       let r := (stages (n + 1)).levelPath (n + 1) le_rfl
-      let p := r.1.2
-      let disp := r.1.1.1
-      have hlen := r.1.1.2
+      let p := r.val.2
+      let disp := r.val.1.val
+      have hlen := r.val.1.property
       change disp.1 + disp.2 = d.1 + d.2 + 1 + (n + 1) at hlen
       let edge : Fin (disp.1 + disp.2) := ⟨n, by
         have hbound : n < d.1 + d.2 + 1 + (n + 1) := by omega
@@ -393,14 +393,14 @@ private theorem extendable_of_finitePrefixTests {u : Lattice} {d : ℕ × ℕ}
         rw [hlen]
         omega
       have hnext : γ (n + 1) = p.vertex edge.succ := by
-        change r.1.2.vertex ⟨n + 1, hnextIndex⟩ = p.vertex edge.succ
+        change r.val.2.vertex ⟨n + 1, hnextIndex⟩ = p.vertex edge.succ
         apply congrArg p.vertex
         apply Fin.ext
         rfl
       have hprev : γ n = p.vertex edge.castSucc := by
         have hsame := finiteWitnessDiagonal_vertex_eq ω σ htest (Nat.le_succ n)
           ⟨n, by
-            have hn := ((stages (n + 1)).levelPath (n + 1) le_rfl).1.1.2
+            have hn := ((stages (n + 1)).levelPath (n + 1) le_rfl).val.1.property
             omega⟩
         simpa [stages, γ, p, r, edge, pathAtVertex] using hsame.symm
       rcases hstep with he | hn
@@ -416,32 +416,32 @@ private theorem extendable_of_finitePrefixTests {u : Lattice} {d : ℕ × ℕ}
           _ = γ n + (0, 1) := by rw [← hprev]
     · intro m N hN
       let r := (stages (m + N)).levelPath (m + N) le_rfl
-      let p := r.1.2
-      let k₀ : Fin (r.1.1.1.1 + r.1.1.1.2 + 1) := ⟨m, by
-        have hr := r.1.1.2
+      let p := r.val.2
+      let k₀ : Fin (r.val.1.val.1 + r.val.1.val.2 + 1) := ⟨m, by
+        have hr := r.val.1.property
         omega⟩
       let s := p.suffix k₀
-      let e := r.1.1.1 - p.splitDisplacement k₀
+      let e := r.val.1.val - p.splitDisplacement k₀
       let k₁ : Fin (e.1 + e.2 + 1) := ⟨N, by
         have hs := p.suffix_length k₀
         have hklen := p.splitDisplacement_length k₀
-        have htotal := r.1.1.2
+        have htotal := r.val.1.property
         have hkval : k₀.val = m := rfl
-        have hs' : e.1 + e.2 = r.1.1.1.1 + r.1.1.1.2 - k₀.val := by
+        have hs' : e.1 + e.2 = r.val.1.val.1 + r.val.1.val.2 - k₀.val := by
           simpa [e] using hs
         have heq : e.1 + e.2 = d.1 + d.2 + 1 + N := by omega
         omega⟩
       let q := s.prefixPath k₁
       let dseg := s.splitDisplacement k₁
       -- Restrict the finite geodesic twice; its maximizing-segment property persists.
-      have hpmax := r.2.2
+      have hpmax := r.property.2
       have hsmax := p.maximizing_segments ω hpmax k₀ |>.2
       have hqmax := s.maximizing_segments ω hsmax k₁ |>.1
       have hstart : γ m = p.vertex k₀ := by
         simpa [stages, r, γ, k₀, pathAtVertex] using
           (finiteWitnessDiagonal_vertex_eq ω σ htest (Nat.le_add_right m N)
             ⟨m, by
-              have hr := r.1.1.2
+              have hr := r.val.1.property
               omega⟩).symm
       let q' : Path (γ m) dseg :=
         { vertex := q.vertex
@@ -460,12 +460,12 @@ private theorem extendable_of_finitePrefixTests {u : Lattice} {d : ℕ × ℕ}
         have hij : m + i.val ≤ m + N := by omega
         have hcoord := finiteWitnessDiagonal_vertex_eq ω σ htest hij
           ⟨m + i.val, by
-            have hfi := ((stages (m + N)).levelPath (m + N) le_rfl).1.1.2
+            have hfi := ((stages (m + N)).levelPath (m + N) le_rfl).val.1.property
             omega⟩
         change q.vertex i = γ (m + i.val)
         have htrace : q.vertex i = p.vertex
             ⟨m + i.val, by
-              have hr := r.1.1.2
+              have hr := r.val.1.property
               have hi := i.isLt
               omega⟩ := by
           apply congrArg p.vertex
@@ -480,8 +480,8 @@ private theorem extendable_of_finitePrefixTests {u : Lattice} {d : ℕ × ℕ}
             exact congrArg (fun x => lastPassage ω x dseg) hstart.symm
   · intro k
     -- The diagonal path retains every prescribed-prefix vertex.
-    change pathAtVertex ((stages k).levelPath k le_rfl).1 ⟨k, by omega⟩ = σ.vertex k
-    simpa [pathAtVertex] using ((stages k).levelPath k le_rfl).2.1 k
+    change pathAtVertex ((stages k).levelPath k le_rfl).val ⟨k, by omega⟩ = σ.vertex k
+    simpa [pathAtVertex] using ((stages k).levelPath k le_rfl).property.1 k
 private theorem finitePrefixTest_of_extendable {u : Lattice} {d : ℕ × ℕ}
     (ω : Environment) (σ : Path u d) (h : IsExtendablePrefix ω σ) :
     ∀ n, Nonempty (GoodPrefixPath ω σ n) := by

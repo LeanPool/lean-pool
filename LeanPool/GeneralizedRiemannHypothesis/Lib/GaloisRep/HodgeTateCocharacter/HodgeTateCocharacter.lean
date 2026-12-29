@@ -35,7 +35,7 @@ lemma aeval_cocharacter_eq_zero {p} [ThePrime p] {n} [Finite n] (κ : n → ℤ)
   let := Fintype.ofFinite n
   simp_rw [F.aeval_def, F.eval₂_eq', ← F.support.sum_coe_sort, ← Algebra.smul_def] at *
   let ⟨V, h⟩ := NonarchimedeanGroup.is_nonarchimedean _ h
-  refine le_of_hodgeTate_stable le_rfl (∑ i, ·.1 i * κ i) (of _).vecMulLinear.ker
+  refine le_of_hodgeTate_stable le_rfl (∑ i, ·.val i * κ i) (of _).vecMulLinear.ker
     (Fintype.linearCombination ..).ker (fun a u ↦ .mono V.mem_nhds_one fun k o ↦ funext fun g ↦ ?_)
     (fun v i a _ e _ _ ↦ .trans (sum_congr rfl fun l _ ↦ by cases e l <;> simp [*, T, C]; rfl)
     (sum_smul.symm.trans (congr($a 1 • T _).trans (by simp)))) (funext fun g : V ↦ h g.property)

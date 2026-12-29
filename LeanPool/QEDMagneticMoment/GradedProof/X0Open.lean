@@ -37,7 +37,7 @@ theorem sixList_sepCrit : ∀ C ∈ sixList, SepCrit (lineData C) := by decide +
 /-- (T₉′) at T1 for a member of `sixList`. -/
 theorem jointEnergyFirstIntegrable_six (P : Params) (hε : 0 < P.ε)
     {C : Contraction 1 1 (gauges 5)} (hC : C ∈ sixList)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin 1 → Fin 4 → ℝ) (αOut βIn μ : Fin 1 → Fin 4) :
     QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C) fun ℓ =>
       (((2 * Real.pi) ^ (4 * loopCount C) : ℝ) : ℂ)⁻¹ *
@@ -53,7 +53,7 @@ open scoped Classical in
 theorem jointEnergyFirstIntegrable_open (P : Params) {F : Type} [Fintype F]
     [DecidableEq F] (Φ : Lepton.Flavors F) (D : QED.Graded.Counterterms F) (hε : 0 < P.ε)
     (C : Contraction 1 1 (gauges 5)) (hA : ExternalsAttached C) (hV : VerticesConnected C)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin 1 → Fin 4 → ℝ) (hmom : pOut 0 = pIn 0 + kIn 0) (αOut βIn μ : Fin 1 → Fin 4) :
     QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C) fun ℓ =>
       (((2 * Real.pi) ^ (4 * loopCount C) : ℝ) : ℂ)⁻¹ *

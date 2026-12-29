@@ -26,16 +26,16 @@ namespace LPP.NoThreeGeodesics
 -- An extendable finite greedy trace supplies a geodesic matching any finite window.
 private theorem exists_matching_geodesic {u : Lattice} {d : ℕ × ℕ}
     (σ : Path u d) (ω : ExtendableEnvironment σ) (r : ℕ) :
-    ∃ π : ℕ → Lattice, π ∈ 𝒢[ω.1,u] ∧
+    ∃ π : ℕ → Lattice, π ∈ 𝒢[ω.val,u] ∧
       ∀ k ≤ r, π k = eastFirstExtension σ ω k := by
-  let p : ExtensionPath u := (greedyPathStep ω.1)^[r] ⟨d, σ⟩
-  have hp : IsExtendablePrefix ω.1 p.2 :=
-    greedyPathIter_extendable ω.1 ⟨d, σ⟩ ω.2 r
+  let p : ExtensionPath u := (greedyPathStep ω.val)^[r] ⟨d, σ⟩
+  have hp : IsExtendablePrefix ω.val p.2 :=
+    greedyPathIter_extendable ω.val ⟨d, σ⟩ ω.property r
   obtain ⟨π, hπ, hprefix⟩ := hp
   refine ⟨π, hπ, ?_⟩
   intro k hk
   have hlen : p.1.1 + p.1.2 + 1 = d.1 + d.2 + 1 + r := by
-    have h := greedyPathIter_trace_length ω.1 (⟨d, σ⟩ : ExtensionPath u) r
+    have h := greedyPathIter_trace_length ω.val (⟨d, σ⟩ : ExtensionPath u) r
     simpa only [List.length_ofFn, p] using h
   have hk' : k < d.1 + d.2 + 1 + r := by omega
   calc
@@ -46,9 +46,9 @@ private theorem exists_matching_geodesic {u : Lattice} {d : ℕ × ℕ}
 /-- The east-first selection is an ordinary geodesic and preserves its prefix, Lemma 6.2(a). -/
 theorem eastFirstExtension_geodesic {u : Lattice} {d : ℕ × ℕ}
     (σ : Path u d) (ω : ExtendableEnvironment σ) :
-    eastFirstExtension σ ω ∈ 𝒢[ω.1,u] ∧ IsPrefix σ (eastFirstExtension σ ω) := by
+    eastFirstExtension σ ω ∈ 𝒢[ω.val,u] ∧ IsPrefix σ (eastFirstExtension σ ω) := by
   constructor
-  · change GeodesicGeometry.IsSemiInfiniteGeodesic ω.1 u (eastFirstExtension σ ω)
+  · change GeodesicGeometry.IsSemiInfiniteGeodesic ω.val u (eastFirstExtension σ ω)
     refine ⟨?_, ?_, ?_⟩
     · obtain ⟨π, hπ, hmatch⟩ := exists_matching_geodesic σ ω 0
       exact (hmatch 0 le_rfl).symm.trans hπ.1
@@ -74,13 +74,13 @@ theorem eastFirstExtension_geodesic {u : Lattice} {d : ℕ × ℕ}
           _ = π (m + i.val) := htrace i
           _ = eastFirstExtension σ ω (m + i.val) := hmatch _ (by have hi := i.isLt; omega)
       · calc
-          pathWeight ω.1 q = pathWeight ω.1 p := by
+          pathWeight ω.val q = pathWeight ω.val p := by
             unfold pathWeight
             apply Finset.sum_congr rfl
             intro i _
-            exact congrArg ω.1 (hvertex i.castSucc)
-          _ = lastPassage ω.1 (π m) e := hweight
-          _ = lastPassage ω.1 (eastFirstExtension σ ω m) e := by rw [hstart]
+            exact congrArg ω.val (hvertex i.castSucc)
+          _ = lastPassage ω.val (π m) e := hweight
+          _ = lastPassage ω.val (eastFirstExtension σ ω m) e := by rw [hstart]
   · intro k
     simp only [eastFirstExtension, k.isLt, ↓reduceDIte]
 

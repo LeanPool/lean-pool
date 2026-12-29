@@ -42,16 +42,16 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind} {F : Type} {C : Contracti
 
 /-- The index pair of a fermion line is in one chirality block. -/
 def sameB (α β : Wick.FermionVertex κ → Fin 4) : Line C → Bool
-  | .inl f => decide (blk (β f.1) = blk (α f.tail))
+  | .inl f => decide (blk (β f.val) = blk (α f.tail))
   | .inr _ => false
 
 @[simp] theorem sameB_inl (α β : Wick.FermionVertex κ → Fin 4) (f : FermionLine C) :
-    sameB α β (Sum.inl f : Line C) = decide (blk (β f.1) = blk (α f.tail)) := rfl
+    sameB α β (Sum.inl f : Line C) = decide (blk (β f.val) = blk (α f.tail)) := rfl
 
 @[simp] theorem sameB_inr (α β : Wick.FermionVertex κ → Fin 4) (g : PhotonLine C) :
     sameB α β (Sum.inr g : Line C) = false := rfl
 
-@[simp] theorem isZL_inl (f : FermionLine C) : isZL C (Sum.inl f) = decide (zOf C f.1) := rfl
+@[simp] theorem isZL_inl (f : FermionLine C) : isZL C (Sum.inl f) = decide (zOf C f.val) := rfl
 
 @[simp] theorem isZL_inr (g : PhotonLine C) : isZL C (Sum.inr g) = false := rfl
 
@@ -60,14 +60,14 @@ noncomputable def nsNum (P : Params) (Φ : Lepton.Flavors F) (C : Contraction 1 
     (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4) :
     Line C → (Fin 4 → ℝ) → ℂ
   | .inl f, k => if isZL C (.inl f) = true then
-      (1 / I) * (if blk (β f.1) = blk (α f.tail) then (1 : Matrix (Fin 4) (Fin 4) ℂ) (β f.1)
-        (α f.tail) else -Dirac.slash k (β f.1) (α f.tail))
+      (1 / I) * (if blk (β f.val) = blk (α f.tail) then (1 : Matrix (Fin 4) (Fin 4) ℂ) (β f.val)
+        (α f.tail) else -Dirac.slash k (β f.val) (α f.tail))
       else if isTree C (.inl f) = true then
-        (1 / I) * QED.OneLoop.electronPropagator (Φ.mass Φ.openLine) P.ε k (β f.1) (α f.tail)
-      else (1 / I) * electronNumerator (Φ.mass Φ.openLine) k (β f.1) (α f.tail)
+        (1 / I) * QED.OneLoop.electronPropagator (Φ.mass Φ.openLine) P.ε k (β f.val) (α f.tail)
+      else (1 / I) * electronNumerator (Φ.mass Φ.openLine) k (β f.val) (α f.tail)
   | .inr g, k => if isTree C (.inr g) = true then
-      (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε k (lor g.1) (lor g.head)
-      else (1 / I) * ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)
+      (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε k (lor g.val) (lor g.head)
+      else (1 / I) * ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)
 
 /-- The masses of the denominators of a line off the loop. -/
 def nsMs (P : Params) (Φ : Lepton.Flavors F) (C : Contraction 1 nA κ) : Line C → List ℝ
@@ -80,8 +80,8 @@ noncomputable def nsFac (P : Params) (Φ : Lepton.Flavors F) (C : Contraction 1 
     (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4) (M : ℝ) :
     Line C → (Fin 4 → ℝ) → ℂ
   | .inl f, k => (1 / I) * QED.OneLoop.electronPropagator
-      (if isZL C (.inl f) = true then M else Φ.mass Φ.openLine) P.ε k (β f.1) (α f.tail)
-  | .inr g, k => (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε k (lor g.1) (lor g.head)
+      (if isZL C (.inl f) = true then M else Φ.mass Φ.openLine) P.ε k (β f.val) (α f.tail)
+  | .inr g, k => (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε k (lor g.val) (lor g.head)
 
 /-- The product of the inverse denominators with the masses of a list. -/
 noncomputable def dProd (ε : ℝ) (ms : List ℝ) (k : Fin 4 → ℝ) : ℂ :=
@@ -129,7 +129,7 @@ theorem prod_nsFac (P : Params) (Φ : Lepton.Flavors F) (hε : P.ε ≠ 0)
     (k : Line C → Fin 4 → ℝ) :
     ∏ l, nsFac P Φ C α β lor M l (k l) =
       (M : ℂ) ^ nsP α β C * (∏ l, (nsNum P Φ C α β lor l (k l) *
-        dProd P.ε (nsMs P Φ C l) (k l))) * ∏ x : ZL C, (propDenom M P.ε (k x.1))⁻¹ := by
+        dProd P.ε (nsMs P Φ C l) (k l))) * ∏ x : ZL C, (propDenom M P.ε (k x.val))⁻¹ := by
   classical
   simp only [nsFac_eq P Φ hε α β lor M _ (k _), Finset.prod_mul_distrib]
   congr 1
@@ -147,7 +147,7 @@ theorem prod_nsNum_zExt (P : Params) (Φ : Lepton.Flavors F) (α β : Wick.Fermi
     (lor : Wick.PhotonSlot κ → Fin 4) (G : ZL C → List ℝ) (k : Line C → Fin 4 → ℝ) :
     ∏ l, (nsNum P Φ C α β lor l (k l) * dProd P.ε (nsMs P Φ C l ++ zExt G l) (k l)) =
       (∏ l, (nsNum P Φ C α β lor l (k l) * dProd P.ε (nsMs P Φ C l) (k l))) *
-        ∏ x : ZL C, dProd P.ε (G x) (k x.1) := by
+        ∏ x : ZL C, dProd P.ε (G x) (k x.val) := by
   classical
   have h1 : ∀ l, dProd P.ε (nsMs P Φ C l ++ zExt G l) (k l) =
       dProd P.ε (nsMs P Φ C l) (k l) * dProd P.ε (zExt G l) (k l) := fun l => by
@@ -164,7 +164,7 @@ theorem prod_nsNum_zExt (P : Params) (Φ : Lepton.Flavors F) (α β : Wick.Fermi
         else 1 := fun l => by split_ifs <;> rfl
   rw [Finset.prod_congr rfl fun l _ => h3 l, prod_ite_one_eq_subtype (fun l => isZL C l = true)]
   refine Finset.prod_congr rfl fun x _ => ?_
-  simp only [x.2, ↓reduceDIte]
+  simp only [x.property, ↓reduceDIte]
 
 theorem zExt_pos (G : ZL C → List ℝ) {l : Line C} (h : isZL C l = true) :
     zExt G l = G ⟨l, h⟩ := by
@@ -175,7 +175,7 @@ theorem zExt_neg (G : ZL C → List ℝ) {l : Line C} (h : isZL C l = false) : z
 
 /-- The lengths of the lists of masses. -/
 theorem length_nsMs_zExt (P : Params) (Φ : Lepton.Flavors F) (G : ZL C → List ℝ)
-    (g : Line C → ℕ) (hG : ∀ x, (G x).length = 1 + g x.1)
+    (g : Line C → ℕ) (hG : ∀ x, (G x).length = 1 + g x.val)
     (hg : ∀ l, isZL C l = false → g l = 0) :
     (fun l => (nsMs P Φ C l ++ zExt G l).length) = fun l => baseN C l + g l := by
   funext l
@@ -200,9 +200,9 @@ factors. -/
 noncomputable def nsConst (P : Params) (C : Contraction 1 nA κ) (αOut βIn : Fin 1 → Fin 4)
     (μ : Fin nA → Fin 4) (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4) :
     ℂ :=
-  (if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-      (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-      (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+  (if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+      (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+      (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
     ∏ t, Wick.vertexFactor P.e 0 0 0 0 0 α β lor 0 0 t
 
 /-- **An index term with flavour `f` on the closed loop** as a product of line factors. -/
@@ -216,9 +216,9 @@ theorem ampTerm_ns (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
       (Φ.mass (flOf Φ (closedFlavoring Φ (zOf C) f) t)) α β lor (psiMomentum₂ C pIn k)
       (photonMomentum₂ C kIn k) t = Wick.vertexFactor P.e 0 0 0 0 0 α β lor 0 0 t :=
     fun t => vf0_gauge _ _ _ _ _ _ _ _ _ t (hκ t)
-  have hm : ∀ fl : FermionLine C, Φ.mass (closedFlavoring Φ (zOf C) f fl.1) =
+  have hm : ∀ fl : FermionLine C, Φ.mass (closedFlavoring Φ (zOf C) f fl.val) =
       if isZL C (.inl fl) = true then Φ.mass f else Φ.mass Φ.openLine := fun fl => by
-    by_cases h : zOf C fl.1 <;> simp [closedFlavoring, isZL, h]
+    by_cases h : zOf C fl.val <;> simp [closedFlavoring, isZL, h]
   unfold ampTerm nsConst
   rw [Fintype.prod_sum_type]
   simp only [hv, hm, nsFac]
@@ -233,19 +233,20 @@ theorem lineMomentum₂_eq_rowMom (pOut pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fi
 
 /-- **Parity**: an even number of loop entries are same-block. -/
 theorem even_nsP (α β : Wick.FermionVertex κ → Fin 4)
-    (hZ : ∀ x, isZ (zOf C) (C.1.1 x) = isZ (zOf C) x)
+    (hZ : ∀ x, isZ (zOf C) (C.val.1 x) = isZ (zOf C) x)
     (hd : ∀ s : Wick.FermionVertex κ, ¬ blk (α s) = blk (β s)) : Even (nsP α β C) := by
   classical
-  have h := even_card_blk_of_prod (fun f : ZLine C (zOf C) => β f.1.1)
-    (fun f => α f.1.tail) (prod_sgn_zLine hZ α β fun s => hd s.1)
-  have hc : (Finset.univ.filter fun f : ZLine C (zOf C) => blk (β f.1.1) = blk (α f.1.tail)).card
+  have h := even_card_blk_of_prod (fun f : ZLine C (zOf C) => β f.val.val)
+    (fun f => α f.val.tail) (prod_sgn_zLine hZ α β fun s => hd s.val)
+  have hc : (Finset.univ.filter fun f : ZLine C (zOf C) => blk (β f.val.val) =
+      blk (α f.val.tail)).card
       = nsP α β C := by
-    refine Finset.card_bij (fun f _ => (Sum.inl f.1 : Line C)) (fun f hf => ?_)
+    refine Finset.card_bij (fun f _ => (Sum.inl f.val : Line C)) (fun f hf => ?_)
       (fun f _ f' _ h => Subtype.ext (Sum.inl_injective h)) (fun l hl => ?_)
     · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hf
       simp only [zSet, Finset.mem_filter, Finset.mem_univ, true_and, isZL_inl, sameB_inl,
         decide_eq_true_eq]
-      exact ⟨f.2, hf⟩
+      exact ⟨f.property, hf⟩
     · simp only [zSet, Finset.mem_filter, Finset.mem_univ, true_and] at hl
       rcases l with fl | g
       · refine ⟨⟨fl, by simpa [isZL] using hl.1⟩, ?_, rfl⟩
@@ -283,13 +284,13 @@ theorem affPoly_nsNum (P : Params) (Φ : Lepton.Flavors F) (α β : Wick.Fermion
   rcases l with f | g
   · by_cases hz : isZL C (.inl f) = true
     · refine Or.inl ?_
-      by_cases hb : blk (β f.1) = blk (α f.tail)
+      by_cases hb : blk (β f.val) = blk (α f.tail)
       · have hE : (Sum.inl f : Line C) ∉ nsE α β C := by
           simp only [nsE, Finset.mem_filter, sameB_inl, hb, decide_true, Bool.true_eq_false,
             and_false, not_false_eq_true]
         simp only [baseD, hz, hE, ↓reduceIte]
         refine (congrArg (AffPoly 0) (funext fun k => ?_)).mp (AffPoly.const ((1 / I) *
-          (1 : Matrix (Fin 4) (Fin 4) ℂ) (β f.1) (α f.tail)))
+          (1 : Matrix (Fin 4) (Fin 4) ℂ) (β f.val) (α f.tail)))
         simp [nsNum, hz, hb]
       · have hE : (Sum.inl f : Line C) ∈ nsE α β C := by
           simp only [nsE, zSet, Finset.mem_filter, Finset.mem_univ, true_and, sameB_inl, hb,
@@ -297,14 +298,14 @@ theorem affPoly_nsNum (P : Params) (Φ : Lepton.Flavors F) (α β : Wick.Fermion
           exact hz
         simp only [baseD, hz, hE, ↓reduceIte]
         refine (congrArg (AffPoly 1) (funext fun k => ?_)).mp
-          ((affPoly_of_affine (electronNumerator_affine 0 (β f.1) (α f.tail))).const_mul (1 / I))
+          ((affPoly_of_affine (electronNumerator_affine 0 (β f.val) (α f.tail))).const_mul (1 / I))
         simp [nsNum, hz, hb, electronNumerator]
     · by_cases ht : isTree C (.inl f) = true
       · exact Or.inr (rowOf_eq_zero ht)
       · refine Or.inl ?_
         simp only [baseD, hz, ht, Bool.false_eq_true, ↓reduceIte]
         refine (congrArg (AffPoly 1) (funext fun k => ?_)).mp
-          ((affPoly_of_affine (electronNumerator_affine (Φ.mass Φ.openLine) (β f.1)
+          ((affPoly_of_affine (electronNumerator_affine (Φ.mass Φ.openLine) (β f.val)
             (α f.tail))).const_mul (1 / I))
         simp [nsNum, hz, ht]
   · by_cases ht : isTree C (.inr g) = true
@@ -312,7 +313,7 @@ theorem affPoly_nsNum (P : Params) (Φ : Lepton.Flavors F) (α β : Wick.Fermion
     · refine Or.inl ?_
       simp only [baseD]
       refine (congrArg (AffPoly 0) (funext fun k => ?_)).mp (AffPoly.const ((1 / I) *
-        ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
+        ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
       simp [nsNum, ht]
 
 end QED.GradedProof.X0

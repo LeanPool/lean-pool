@@ -237,6 +237,12 @@ local instance splittingFormulaTensorReciprocalPolynomialAlgebra :
     Algebra S[X] (S ⊗[C] integralClosure C[X] N) :=
   infinityBridgeTensorPolynomialAlgebra C S N
 
+/-- The scalar action of `S[X]` on `(S ⊗[C] integralClosure C[X] N)` given by its algebra
+    structure. -/
+local instance splittingFormulaTensorReciprocalPolynomialSMul :
+    SMul S[X] (S ⊗[C] integralClosure C[X] N) :=
+  Algebra.toSMul
+
 variable (hExact : algebraicClosure C N =
   (⊥ : IntermediateField C N))
 

@@ -46,7 +46,7 @@ variable {N N₁ N₂ : ℕ} {F : Type} {κ : Fin N → Wick.VertexKind}
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
 
 theorem glueP_comm_right (z : Fin 0 ⊕ Wick.FermionVertex (rightKinds κ e)) :
-    (glueP e C₁ C₂).1.1 (fL κ e 1 (.inr z)) = fL κ e 1 (.inr (C₂.1.1 z)) :=
+    (glueP e C₁ C₂).val.1 (fL κ e 1 (.inr z)) = fL κ e 1 (.inr (C₂.val.1 z)) :=
   dsum_apply_inr _ _ _ _
 
 theorem fermionFlavor_fLr (Φ : Lepton.Flavors F) (φ : Flavoring F κ)
@@ -77,14 +77,14 @@ theorem preserves_glueP_iff (Φ : Lepton.Flavors F) (φ : Flavoring F κ) :
 
 /-- The closed loops of the pieces, as closed loops of `glueP e C₁ C₂`. -/
 noncomputable def loopMapP : ClosedLoop C₁ ⊕ ClosedLoop C₂ → ClosedLoop (glueP e C₁ C₂)
-  | .inl q => ⟨Quotient.mk _ (fL κ e 1 (.inl q.1.out)), fun i h => by
+  | .inl q => ⟨Quotient.mk _ (fL κ e 1 (.inl q.val.out)), fun i h => by
       rw [Subsingleton.elim i 0] at h
       obtain ⟨n, hn⟩ := Quotient.exact h
       rw [show (Sum.inl 0 : Fin 1 ⊕ Wick.FermionVertex κ) = fL κ e 1 (.inl (.inl 0)) from rfl,
         zpow_apply_of_comm_all (glueP_fermion_left e C₁ C₂)] at hn
       exact not_sameCycle_closed q 0
         (Equiv.Perm.SameCycle.symm ⟨n, Sum.inl_injective ((fL κ e 1).injective hn)⟩)⟩
-  | .inr q => ⟨Quotient.mk _ (fL κ e 1 (.inr q.1.out)), fun i h => by
+  | .inr q => ⟨Quotient.mk _ (fL κ e 1 (.inr q.val.out)), fun i h => by
       obtain ⟨n, hn⟩ := Equiv.Perm.SameCycle.symm (Quotient.exact h)
       rw [zpow_apply_of_comm_all (glueP_comm_right C₁ C₂),
         show (Sum.inl i : Fin 1 ⊕ Wick.FermionVertex κ) = fL κ e 1 (.inl (.inl i)) from rfl]
@@ -106,26 +106,26 @@ theorem loopMapP_bijective : Function.Bijective (loopMapP C₁ C₂ (e := e)) :=
       exact congrArg Sum.inr (closedLoop_eq ⟨n, Sum.inr_injective ((fL κ e 1).injective hn)⟩)
   · intro Q
     have hQ := not_sameCycle_closed Q 0
-    obtain ⟨w, hw⟩ := (fL κ e 1).surjective Q.1.out
+    obtain ⟨w, hw⟩ := (fL κ e 1).surjective Q.val.out
     rcases w with w | w
-    · have hw' : ¬ SameCycle C₁.1.1 w (.inl 0) := fun ⟨n, hn⟩ => hQ ⟨n, by
+    · have hw' : ¬ SameCycle C₁.val.1 w (.inl 0) := fun ⟨n, hn⟩ => hQ ⟨n, by
         rw [← hw, hc₁, hn]
         rfl⟩
       let q : ClosedLoop C₁ := ⟨Quotient.mk _ w, fun i h => by
         rw [Subsingleton.elim i 0] at h
         exact hw' (Equiv.Perm.SameCycle.symm (Quotient.exact h))⟩
       refine ⟨.inl q, closedLoop_eq ?_⟩
-      have h1 : SameCycle (glueP e C₁ C₂).1.1 (loopMapP C₁ C₂ (.inl q)).1.out
-          (fL κ e 1 (.inl q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
-      obtain ⟨n, hn⟩ : SameCycle C₁.1.1 q.1.out w :=
+      have h1 : SameCycle (glueP e C₁ C₂).val.1 (loopMapP C₁ C₂ (.inl q)).val.out
+          (fL κ e 1 (.inl q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+      obtain ⟨n, hn⟩ : SameCycle C₁.val.1 q.val.out w :=
         Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
       refine h1.trans ⟨n, ?_⟩
       rw [hc₁, hn, hw]
     · let q : ClosedLoop C₂ := ⟨Quotient.mk _ w, fun i => i.elim0⟩
       refine ⟨.inr q, closedLoop_eq ?_⟩
-      have h1 : SameCycle (glueP e C₁ C₂).1.1 (loopMapP C₁ C₂ (.inr q)).1.out
-          (fL κ e 1 (.inr q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
-      obtain ⟨n, hn⟩ : SameCycle C₂.1.1 q.1.out w :=
+      have h1 : SameCycle (glueP e C₁ C₂).val.1 (loopMapP C₁ C₂ (.inr q)).val.out
+          (fL κ e 1 (.inr q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+      obtain ⟨n, hn⟩ : SameCycle C₂.val.1 q.val.out w :=
         Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
       refine h1.trans ⟨n, ?_⟩
       rw [hc₂, hn, hw]
@@ -141,12 +141,12 @@ theorem loopWeight_glueP (Φ : Lepton.Flavors F) {φ : Flavoring F κ}
     Fintype.prod_sum_type]
   congr 1
   · refine Finset.prod_congr rfl fun q _ => ?_
-    have h : SameCycle (glueP e C₁ C₂).1.1 (loopMapP C₁ C₂ (.inl q)).1.out
-        (fL κ e 1 (.inl q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+    have h : SameCycle (glueP e C₁ C₂).val.1 (loopMapP C₁ C₂ (.inl q)).val.out
+        (fL κ e 1 (.inl q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
     rw [fermionFlavor_eq_of_sameCycle hφ h, fermionFlavor_fL]
   · refine Finset.prod_congr rfl fun q _ => ?_
-    have h : SameCycle (glueP e C₁ C₂).1.1 (loopMapP C₁ C₂ (.inr q)).1.out
-        (fL κ e 1 (.inr q.1.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
+    have h : SameCycle (glueP e C₁ C₂).val.1 (loopMapP C₁ C₂ (.inr q)).val.out
+        (fL κ e 1 (.inr q.val.out)) := Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid _) _
     rw [fermionFlavor_eq_of_sameCycle hφ h, fermionFlavor_fLr]
 
 end QED.GradedProof.X1C

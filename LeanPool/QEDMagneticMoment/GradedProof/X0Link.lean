@@ -39,16 +39,16 @@ def openParams (P : Params) {F : Type} (Φ : Lepton.Flavors F) : Params :=
   { P with m := Φ.mass Φ.openLine }
 
 theorem onOpen_of_cycle {C : Contraction 1 nA κ}
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (t : Wick.FermionVertex κ) :
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (t : Wick.FermionVertex κ) :
     OnOpen C t :=
   ⟨0, hcyc _⟩
 
 theorem isSimple_of_cycle {C : Contraction 1 nA κ}
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) : IsSimple C :=
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) : IsSimple C :=
   ⟨fun t h => absurd (onOpen_of_cycle hcyc t) h, fun t _ h _ => absurd (onOpen_of_cycle hcyc t) h⟩
 
 theorem not_hasLoop_of_cycle {C : Contraction 1 nA κ}
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) : ¬ HasLoop C :=
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) : ¬ HasLoop C :=
   fun ⟨t, h⟩ => h (onOpen_of_cycle hcyc t)
 
 /-- The amplitude with equal open-line and loop masses is the T1 amplitude at the all-electron
@@ -69,13 +69,13 @@ open scoped Classical in
 /-- **The graded integrand at the zero grading without a closed loop.** -/
 theorem regulatedAmplitude_zero_eq_contractionAmplitude₂ (P : Params) {F : Type} [Fintype F]
     [DecidableEq F] (Φ : Lepton.Flavors F) (D : Counterterms F) (hκ : ∀ t, κ t = .gauge)
-    (C : Contraction 1 nA κ) (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0))
+    (C : Contraction 1 nA κ) (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0))
     (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin nA → Fin 4) :
     regulatedAmplitude P Φ D C 0 pIn kIn k αOut βIn μ =
       QED.WickModel.contractionAmplitude₂ (openParams P Φ) C
         (QED.TwoLoop.Insertion.zeroFlavoring κ) pIn kIn k αOut βIn μ := by
-  have hct : QED.GradedProof.CtReaches C := fun t ht => absurd (hκ t.1) ht
+  have hct : QED.GradedProof.CtReaches C := fun t ht => absurd (hκ t.val) ht
   rw [QED.GradedProof.regulatedAmplitude_zero_eq P (openParams P Φ) Φ D C hct rfl rfl rfl rfl
       (fun t ht => absurd ht (by rw [hκ t]; decide))
       (fun t ht => absurd ht (by rw [hκ t]; decide))

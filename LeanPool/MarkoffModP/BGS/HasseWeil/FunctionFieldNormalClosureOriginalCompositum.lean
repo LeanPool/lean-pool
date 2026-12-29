@@ -181,6 +181,9 @@ local instance originalCompositumConstantModule
     Module (FunctionFieldNormalClosureConstantField K F)
       (FunctionFieldNormalClosureOriginalCompositum K F hExact) := Algebra.toModule
 
+-- Find the scalar actions of the constants through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
+
 /-- The tensor/compositum equivalence respects the enlarged constants. -/
 noncomputable def exactConstantExtensionOriginalCompositumConstantAlgEquiv
     (hExact : algebraicClosure K F = (⊥ : IntermediateField K F)) :
@@ -454,6 +457,36 @@ private theorem originalMultiplicationCanonicalRatFunc_X [Finite K] :
   rw [RatFunc.algebraMap_X]
   exact (functionFieldToNormalClosure K F).commutes RatFunc.X
 
+/-- The scalar action of `K` on the normal closure. -/
+local instance canonicalNormalClosureSMul :
+    SMul K (FunctionFieldNormalClosure K F) := Algebra.toSMul
+
+/-- The `K`-module structure of the normal closure. -/
+local instance canonicalNormalClosureModule :
+    Module K (FunctionFieldNormalClosure K F) := Algebra.toModule
+
+local instance canonicalNormalClosureSelfTower :
+    IsScalarTower K K (FunctionFieldNormalClosure K F) :=
+  ⟨fun x y z => (smul_smul x y z).symm⟩
+
+/-- The scalar action of `K` on the constant field of the normal closure. -/
+local instance canonicalBaseConstantSMul :
+    SMul K (FunctionFieldNormalClosureConstantField K F) := Algebra.toSMul
+
+/-- The `K`-module structure of the constant field of the normal closure. -/
+local instance canonicalBaseConstantModule :
+    Module K (FunctionFieldNormalClosureConstantField K F) := Algebra.toModule
+
+local instance canonicalConstantFieldSMulCommClass :
+    SMulCommClass K (FunctionFieldNormalClosureConstantField K F)
+      (FunctionFieldNormalClosureConstantField K F) :=
+  Algebra.to_smulCommClass
+
+local instance canonicalConstantFieldIsScalarTower :
+    IsScalarTower K (FunctionFieldNormalClosureConstantField K F)
+      (FunctionFieldNormalClosureConstantField K F) :=
+  IsScalarTower.right
+
 /-- For the canonical restricted constant algebra, the tensor/compositum
 equivalence is linear over `C(t)`, not merely over `K`. -/
 noncomputable def
@@ -476,6 +509,10 @@ noncomputable def
     RingHom.toAlgebra
       ((algebraMap (RatFunc K) F).comp
         (algebraMap K[X] (RatFunc K)))
+  letI : SMul C E := Algebra.toSMul
+  letI : Algebra C M :=
+    functionFieldNormalClosureOriginalCompositumConstantAlgebra K F hExact
+  letI : SMul C M := Algebra.toSMul
   let eC : E ≃ₐ[C] M :=
     exactConstantExtensionOriginalCompositumConstantAlgEquiv K F hExact
   let f : RatFunc C →ₐ[C] M :=

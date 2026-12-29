@@ -42,29 +42,29 @@ theorem powRate_limit_of_block
     [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0})
     (n : ℕ+) (w : Vertex 1) {H L B : ℝ}
-    (hcost : μ.1 (point w) + L + H / 2 ≤
-      (n.val : ℝ) / (corRadius k z.1 : ℝ) * μ.1 (point z.1) + H)
-    (hblock : ENNReal.ofReal (Real.exp (-B)) ≤ P (corFreeEvent 0 w (μ.1 (point w) - H)))
+    (hcost : μ.val (point w) + L + H / 2 ≤
+      (n.val : ℝ) / (corRadius k z.val : ℝ) * μ.val (point z.val) + H)
+    (hblock : ENNReal.ofReal (Real.exp (-B)) ≤ P (corFreeEvent 0 w (μ.val (point w) - H)))
     (hclose : (2 : ℝ≥0∞)⁻¹ ≤
-      P (corFreeEvent 0 (n.val • z.1 - corRadius k z.1 • w) ((corRadius k z.1 : ℝ) * L)))
+      P (corFreeEvent 0 (n.val • z.val - corRadius k z.val • w) ((corRadius k z.val : ℝ) * L)))
     (hlim : Tendsto (corRateTerm P μ k z (H / (2 * n.val))) atTop
       (𝓝 (corRate P μ k z (H / (2 * n.val))))) :
     corRate P μ k z (H / (2 * n.val)) ≤ ((B + Real.log 2) / n.val : ℝ) := by
-  let r := corRadius k z.1
-  let b := μ.1 (point w) - H
+  let r := corRadius k z.val
+  let b := μ.val (point w) - H
   let a := H / (2 * n.val)
-  let t := μ.1 (point z.1) - a * r
-  let q := n.val • z.1 - r • w
-  have hr : 0 < (r : ℝ) := by exact_mod_cast corRadius_pos k z.2
+  let t := μ.val (point z.val) - a * r
+  let q := n.val • z.val - r • w
+  have hr : 0 < (r : ℝ) := by exact_mod_cast corRadius_pos k z.property
   have hn : 0 < (n.val : ℝ) := by exact_mod_cast n.pos
-  have hend : r • w + q = n.val • z.1 := by dsimp [q]; abel
+  have hend : r • w + q = n.val • z.val := by dsimp [q]; abel
   have hthreshold : (r : ℝ) * b + r * L ≤ n.val * t := by
     have hh := mul_le_mul_of_nonneg_left hcost hr.le
-    change (r : ℝ) * (μ.1 (point w) + L + H / 2) ≤
-      r * ((n.val : ℝ) / r * μ.1 (point z.1) + H) at hh
-    have h₁ : (r : ℝ) * ((n.val : ℝ) / r * μ.1 (point z.1) + H) =
-        n.val * μ.1 (point z.1) + r * H := by field_simp
-    have h₂ : (n.val : ℝ) * t = n.val * μ.1 (point z.1) - r * H / 2 := by
+    change (r : ℝ) * (μ.val (point w) + L + H / 2) ≤
+      r * ((n.val : ℝ) / r * μ.val (point z.val) + H) at hh
+    have h₁ : (r : ℝ) * ((n.val : ℝ) / r * μ.val (point z.val) + H) =
+        n.val * μ.val (point z.val) + r * H := by field_simp
+    have h₂ : (n.val : ℝ) * t = n.val * μ.val (point z.val) - r * H / 2 := by
       dsimp only [t, a]
       field_simp
     rw [h₁] at hh
@@ -76,7 +76,7 @@ theorem powRate_limit_of_block
     · norm_num
     · norm_num
   have hp : ENNReal.ofReal (Real.exp (-((r : ℝ) * B + Real.log 2))) ≤
-      P (corFreeEvent 0 (n.val • z.1) (n.val * t)) := by
+      P (corFreeEvent 0 (n.val • z.val) (n.val * t)) := by
     rw [neg_add, Real.exp_add, ENNReal.ofReal_mul (Real.exp_nonneg _), hhalf,
       show -((r : ℝ) * B) = (r : ℝ) * (-B) by ring, Real.exp_natCast_mul, ENNReal.ofReal_pow
         (Real.exp_nonneg _)]
@@ -84,20 +84,20 @@ theorem powRate_limit_of_block
       _ ≤ P (corFreeEvent 0 (r • w) ((r : ℝ) * b)) * P (corFreeEvent 0 q ((r : ℝ) * L)) :=
         mul_le_mul' ((pow_le_pow_left hblock r).trans
           (powRate_repeat_probability hP w b r)) hclose
-      _ ≤ P (corFreeEvent 0 (n.val • z.1) (n.val * t)) := by
+      _ ≤ P (corFreeEvent 0 (n.val • z.val) (n.val * t)) := by
         refine (corFreeEvent_measure_mul_le hP _ _ _ _).trans ?_
         rw [hend]
         exact measure_mono (corFreeEvent_mono _ _ hthreshold)
   have hc := EReal.neg_le_neg_iff.mpr (ENNReal.log_monotone hp)
   rw [ENNReal.log_ofReal_of_pos (Real.exp_pos _), Real.log_exp, ← EReal.coe_neg, neg_neg] at hc
-  change corFreeCost P z.1 t n.val ≤ _ at hc
+  change corFreeCost P z.val t n.val ≤ _ at hc
   let price := (r : ℝ) * B + Real.log 2
-  have hc' (m : ℕ) : corFreeCost P z.1 t (n.val * m) ≤ ((m : ℝ) * price : ℝ) := by
+  have hc' (m : ℕ) : corFreeCost P z.val t (n.val * m) ≤ ((m : ℝ) * price : ℝ) := by
     induction m with
     | zero => simp [corFreeCost, corFreeEvent, passageTime_self]
     | succ m ih =>
       rw [Nat.mul_succ, Nat.cast_succ, add_mul, one_mul, EReal.coe_add]
-      exact (corFreeCost_concat hP z.1 _ _ t t t (by rw [Nat.cast_add, add_mul])).trans
+      exact (corFreeCost_concat hP z.val _ _ t t t (by rw [Nat.cast_add, add_mul])).trans
         (add_le_add ih hc)
   let i (m : ℕ) := n.val * (m + 1) - 1
   have hi (m : ℕ) : i m + 1 = n.val * (m + 1) := by
@@ -121,7 +121,7 @@ theorem powRate_limit_of_block
     field_simp
   have hlim' : Tendsto (corRateTerm P μ k z a ∘ i) atTop (𝓝 (corRate P μ k z a)) := hlim.comp hit
   have hdiv : (r * B + Real.log 2) / ((n.val : ℝ) * r) ≤ (B + Real.log 2) / n.val := by
-    have hr₁ : 1 ≤ (r : ℝ) := by exact_mod_cast (corRadius_pos k z.2 : 1 ≤ r)
+    have hr₁ : 1 ≤ (r : ℝ) := by exact_mod_cast (corRadius_pos k z.property : 1 ≤ r)
     have hlog : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
     have hh := mul_le_mul_of_nonneg_right hr₁ hlog
     calc

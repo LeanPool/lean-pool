@@ -43,8 +43,8 @@ theorem ae_centeredCut_covariance (hB : Calibration.IsCalibration P h B)
   filter_upwards [R.covariance, hmp.quasiMeasurePreserving.ae hB.identities] with q hq hω
   have hh := hq i z hz
   have hh' : ∃ k : ℤ,
-      (∀ j : ℤ, (R.rule q).1.1 (j + k) = (R.rule (inputShift U z q)).1.1 j + z) ∧
-      ∀ t : ℝ, (R.rule q).1.2 (t + k) = (R.rule (inputShift U z q)).1.2 t + i := by
+      (∀ j : ℤ, (R.rule q).val.1 (j + k) = (R.rule (inputShift U z q)).val.1 j + z) ∧
+      ∀ t : ℝ, (R.rule q).val.2 (t + k) = (R.rule (inputShift U z q)).val.2 t + i := by
     simpa only [inputShift, privateShift, Shape.shift_apply] using hh
   obtain ⟨k, hv, hc⟩ := hh'
   have hcut := cutParameter_translate k i hc 0

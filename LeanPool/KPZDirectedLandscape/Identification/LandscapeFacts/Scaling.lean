@@ -31,20 +31,21 @@ open PathLaws.DL PathLaws.DL.Draft
 /-- The 1:2:3 dilation of the landscape domain, `(x, s; y, t) ↦ (q⁻² x, q⁻³ s; q⁻² y, q⁻³ t)`. -/
 @[expose] noncomputable def landscapeDomainScale (q : ℝ) (hq : 0 < q) :
     C(DirectedLandscapeDomain, DirectedLandscapeDomain) where
-  toFun u := ⟨![(q ^ 2)⁻¹ * u.1 0, (q ^ 2)⁻¹ * u.1 1, (q ^ 3)⁻¹ * u.1 2, (q ^ 3)⁻¹ * u.1 3], by
-    simpa using mul_lt_mul_of_pos_left u.2 (by positivity : 0 < (q ^ 3)⁻¹)⟩
+  toFun u := ⟨![(q ^ 2)⁻¹ * u.val 0, (q ^ 2)⁻¹ * u.val 1, (q ^ 3)⁻¹ * u.val 2,
+      (q ^ 3)⁻¹ * u.val 3], by
+    simpa using mul_lt_mul_of_pos_left u.property (by positivity : 0 < (q ^ 3)⁻¹)⟩
   continuous_toFun := by
-    have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
+    have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.val j :=
       (continuous_apply j).comp continuous_subtypeVal
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     fin_cases i
-    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 2)⁻¹ * u.1 0)
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 2)⁻¹ * u.val 0)
       exact continuous_const.mul (hc 0)
-    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 2)⁻¹ * u.1 1)
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 2)⁻¹ * u.val 1)
       exact continuous_const.mul (hc 1)
-    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 3)⁻¹ * u.1 2)
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 3)⁻¹ * u.val 2)
       exact continuous_const.mul (hc 2)
-    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 3)⁻¹ * u.1 3)
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 3)⁻¹ * u.val 3)
       exact continuous_const.mul (hc 3)
 
 /-- The 1:2:3 rescaled field `q L(q⁻² x, q⁻³ s; q⁻² y, q⁻³ t)`. -/
@@ -136,14 +137,14 @@ theorem landscapeSheetScale_comp_scaleSheet (q d : ℝ) (hq : 0 < q) (hd : 0 < d
 theorem map_landscapeScale {P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)}
     (hP : IsDirectedLandscapeLaw P) (q : ℝ) (hq : 0 < q) : P.map (landscapeScale q hq) = P := by
   refine map_eq_of_transfer hP _ (measurableEmbedding_landscapeScale q hq)
-    (fun i => ⟨((q ^ 3)⁻¹ * i.1.1, (q ^ 3)⁻¹ * i.1.2),
-      mul_lt_mul_of_pos_left i.2 (by positivity)⟩)
+    (fun i => ⟨((q ^ 3)⁻¹ * i.val.1, (q ^ 3)⁻¹ * i.val.2),
+      mul_lt_mul_of_pos_left i.property (by positivity)⟩)
     (fun _ => landscapeSheetScale q) (fun _ => measurable_landscapeSheetScale q)
     (fun g i => rfl) ?_ ?_ ?_
   · -- The dilated sheet of the compressed slab is the original scaled sheet.
     intro σ _ i
-    have hd : 0 < i.1.2 - i.1.1 := sub_pos.mpr i.2
-    have he : 0 < (q ^ 3)⁻¹ * (i.1.2 - i.1.1) := by positivity
+    have hd : 0 < i.val.2 - i.val.1 := sub_pos.mpr i.property
+    have he : 0 < (q ^ 3)⁻¹ * (i.val.2 - i.val.1) := by positivity
     rw [continuumLandscapeScaleSheet_congr _ he (by ring),
       Measure.map_map (measurable_landscapeSheetScale q)
         (measurable_continuumLandscapeScaleSheet _ he),

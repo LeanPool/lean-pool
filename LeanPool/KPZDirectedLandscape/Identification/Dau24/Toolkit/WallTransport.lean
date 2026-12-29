@@ -45,8 +45,8 @@ variable {a b : ℝ}
 
 /-- The affine time parametrization `[a, b] → [0, 1]`. -/
 private noncomputable def unitParam (hab : a < b) : C(Set.Icc a b, Set.Icc (0 : ℝ) 1) :=
-  ⟨fun u => ⟨(u.1 - a) / (b - a), div_nonneg (by linarith [u.2.1]) (by linarith),
-    (div_le_one (by linarith)).2 (by linarith [u.2.2])⟩, by fun_prop⟩
+  ⟨fun u => ⟨(u.val - a) / (b - a), div_nonneg (by linarith [u.property.1]) (by linarith),
+    (div_le_one (by linarith)).2 (by linarith [u.property.2])⟩, by fun_prop⟩
 
 /-- A unit-interval path read on `[a, b]`. -/
 private noncomputable def physOfUnit (hab : a < b) (p : C(Set.Icc (0 : ℝ) 1, ℝ)) :
@@ -59,17 +59,17 @@ private theorem measurable_physOfUnit (hab : a < b) : Measurable (physOfUnit hab
 private theorem physOfUnit_bridgeTimeChange (hab : a < b) (p : C(Set.Icc a b, ℝ)) :
     physOfUnit hab (bridgeTimeChange hab p) = p := by
   ext u
-  change p ⟨a + (b - a) * ((u.1 - a) / (b - a)), _⟩ = p u
+  change p ⟨a + (b - a) * ((u.val - a) / (b - a)), _⟩ = p u
   congr 1
   apply Subtype.ext
-  change a + (b - a) * ((u.1 - a) / (b - a)) = u.1
+  change a + (b - a) * ((u.val - a) / (b - a)) = u.val
   field_simp [(sub_pos.2 hab).ne']
   ring
 
 private theorem unitParam_bridgeUnitTime (hab : a < b) (r : Set.Icc (0 : ℝ) 1) :
     unitParam hab (bridgeUnitTime hab r) = r := by
   apply Subtype.ext
-  change (a + (b - a) * r.1 - a) / (b - a) = r.1
+  change (a + (b - a) * r.val - a) / (b - a) = r.val
   field_simp [(sub_pos.2 hab).ne']
   ring
 
@@ -168,16 +168,16 @@ private theorem preimage_physLine_above (hab : a < b) {c : ℝ} (hc : 0 < c) (w 
     rw [Subsingleton.elim i 0]
     have hu := h (bridgeUnitTime hab r)
     rw [hval, unitParam_bridgeUnitTime] at hu
-    change w (a + (0 + ((b - a) - 0) * r.1)) / c < Z 0 r
-    have hr : a + (0 + ((b - a) - 0) * r.1) = (bridgeUnitTime hab r).1 := by
-      change _ = a + (b - a) * r.1
+    change w (a + (0 + ((b - a) - 0) * r.val)) / c < Z 0 r
+    have hr : a + (0 + ((b - a) - 0) * r.val) = (bridgeUnitTime hab r).val := by
+      change _ = a + (b - a) * r.val
       ring
     rw [div_lt_iff₀ hc, hr, mul_comm]
     exact hu
   · rintro ⟨h, -⟩ u
     have hr := h 0 (unitParam hab u)
-    change w (a + (0 + ((b - a) - 0) * ((u.1 - a) / (b - a)))) / c < Z 0 (unitParam hab u) at hr
-    have hu : a + (0 + ((b - a) - 0) * ((u.1 - a) / (b - a))) = u.1 := by
+    change w (a + (0 + ((b - a) - 0) * ((u.val - a) / (b - a)))) / c < Z 0 (unitParam hab u) at hr
+    have hu : a + (0 + ((b - a) - 0) * ((u.val - a) / (b - a))) = u.val := by
       field_simp [(sub_pos.2 hab).ne']
       ring
     rw [hu, div_lt_iff₀ hc, mul_comm] at hr

@@ -215,8 +215,8 @@ private lemma contDiffOne_wirtinger_tsum {v : ℕ → ℂ → ℂ} {a b c : ℕ 
       exact ((ContinuousLinearMap.lsmul ℂ ℂ) I).uniformContinuous.comp
         (uniformContinuous_fst.sub uniformContinuous_snd)
     have hclm :=
-      ((ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.reCLM).uniformContinuous.comp hadd).add
-        ((ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.imCLM).uniformContinuous.comp hsub)
+      ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.reCLM).uniformContinuous.comp hadd).add
+        ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.imCLM).uniformContinuous.comp hsub)
     have hpair : TendstoUniformly (fun m z => (ds m z, db m z)) (fun z => (u₁ z, u₂ z)) atTop := by
       rw [Metric.tendstoUniformly_iff] at hdsTU hdbTU ⊢
       intro ε hε
@@ -243,8 +243,8 @@ private lemma contDiffOne_wirtinger_tsum {v : ℕ → ℂ → ℂ} {a b c : ℕ 
     have hc1 : Continuous (fun z => u₁ z + u₂ z) := hu₁cont.add hu₂cont
     have hc2 : Continuous (fun z => Complex.I * (u₁ z - u₂ z)) :=
       continuous_const.mul (hu₁cont.sub hu₂cont)
-    exact (((ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.reCLM).continuous.comp hc1).add
-      (((ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.imCLM).continuous.comp hc2)))
+    exact (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.reCLM).continuous.comp hc1).add
+      (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.imCLM).continuous.comp hc2)))
   -- ===== The Wirtinger derivatives of `φ` are the summed series. =====
   refine ⟨hφC1, fun z => ?_⟩
   change dz φ z = u₁ z

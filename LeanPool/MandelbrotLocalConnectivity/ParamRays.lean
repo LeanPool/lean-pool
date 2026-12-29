@@ -2092,8 +2092,9 @@ lemma var_const {γ : ℝ → ℂ} {g₀ g₁ y : ℝ} (hg : g₀ ≤ g₁) (hγ
     have h3 : Continuous fun x : ℝ => ((projIcc a b hab x : ℝ) : ℂ) := continuous_ofReal.comp
         (continuous_subtypeVal.comp continuous_projIcc)
     exact (h2.comp continuous_fst).sub ((h3.comp continuous_snd).add continuous_const)
-  obtain ⟨q, hq, hqe⟩ := exists_lift hF (fun x => sub_ne_zero.2 (hne _ (projIcc a b hab x.2).2 _
-      (projIcc g₀ g₁ hg x.1).2)) (0, 0)
+  obtain ⟨q, hq, hqe⟩ :=
+      exists_lift hF (fun x => sub_ne_zero.2 (hne _ (projIcc a b hab x.2).property _
+      (projIcc g₀ g₁ hg x.1).property)) (0, 0)
   have hqe' : ∀ s ∈ Icc g₀ g₁, ∀ x ∈ Icc a b, exp (q (s, x)) = γ s - (x + y * I) :=
       fun s hs x hx => by
     rw [hqe]; simp only [projIcc_of_mem hg hs, projIcc_of_mem hab hx]

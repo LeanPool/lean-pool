@@ -11,6 +11,7 @@ public import LeanPool.EllipticCurveModularity.RankCircuits.Analytic.HW.Reductio
 public import LeanPool.EllipticCurveModularity.RankCircuits.Arithmetic
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import LeanPool.EllipticCurveModularity.RankCircuits.Cash
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-! # Local Euler factors at primes -/
 

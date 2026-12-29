@@ -45,7 +45,7 @@ lemma TotalH.extClass_sign_comm {Ψ Ξ Φ : _ ⥤ AbFunctor C} [IsExactFunctor �
   | h T t n x ih =>
     convert comp_assoc_of_eq ih (-map Ψ t.extClass.toTotalH) using 1 <;> simp [← comp_of, map_comp,
       pow_add, comp_assoc]
-    rcases (h · |>.2), (h · |>.3), t.mono_f, t.epi_g
+    rcases (h · |>.mono_f), (h · |>.epi_g), t.mono_f, t.epi_g
     have N {S A B} (h : ShortExact S) α [@Mono (AbFunctor C) _ A B α] a {b} w := have := h.epi_g
       (h.exact.desc' _ (by simp [← reassoc_of% w])).imp fun c e ↦
               Exists.intro e (h.extClass_naturality ⟨exact_cokernel α⟩ ⟨a, b, c, w, e.symm⟩)
@@ -303,7 +303,7 @@ lemma HodgeTest.existsUnique_lift_away g (h : (Submonoid.powers g).IsLocalizatio
   ∃! y : _ ⟶ Z, (withIndex ι).map f ≫ y = φ := have s i : f ∘ _ = Pi.single i 1 := by bound
   let := f.hom'.toAlgebra; have : Away g B := ⟨h⟩
     Injective.existsUnique_of_mem_range (fun _ _ e ↦ hom_ext (CommAlgCat.Hom.ext
-      (algHom_ext (.powers g) (by congrm $e.1.hom'))) (s · ▸ congr($e.2 _))) ⟨⟨CommAlgCat.ofHom
+      (algHom_ext (.powers g) (by congrm $(e).1.hom'))) (s · ▸ congr($(e).2 _))) ⟨⟨CommAlgCat.ofHom
       (Away.liftAlgHom _ u), semilinearOfBasis ..⟩,
       hom_ext (by ext; apply lift_eq) (s · ▸ semilinearOfBasis_single ..)⟩
 
@@ -329,8 +329,9 @@ lemma EtaleChart.exists_univPoint [Field E] {X : CommAlg E ⥤ Type 1} (a : Etal
   ⟶ HodgeTest.sqZeroExt ⟨_, Fin q⟩, LeftInverse TrivSqZeroExt.fst u ∧ AllBijective (pointMap (Y := _
   ⋙ reprBy a.R) ⟨u⟩ ·) := have ⟨u, ⟨h, e⟩, _⟩ := etale_polyEval_iff.1 a.etale (HodgeTest.baseProj _)
                             fst_surjective_and_kerIdeal_sq (𝟙 _) (_, Pi.single · 1) (by tauto)
-  ⟨u, (congr($h ·)), fun c ↦ bijective_iff_has_inverse.2 ⟨(⟨·.1 ≫ c.baseProj, semilinearOfBasis
-    ..⟩), fun f ↦ congrArg _ (HodgeTest.hom_ext (h =≫ _) (by simpa using! congr(f.1.2 $(e ·).2))),
+  ⟨u, (congr($h ·)), fun c ↦ bijective_iff_has_inverse.2 ⟨(⟨·.down ≫ c.baseProj, semilinearOfBasis
+    ..⟩), fun f ↦ congrArg _ (HodgeTest.hom_ext (h =≫ _)
+        (by simpa using! congr(f.down.2 $(e ·).2))),
     fun _ ↦ congrArg ULift.up (lift_unique _ (π := c.baseProj) fst_surjective_and_kerIdeal_sq
     (h =≫ _ ≫ c.baseProj) (congr(HodgeTest.sqZeroExt.map _ $(e ·)).trans
     (TrivSqZeroExt.ext rfl (semilinearOfBasis_single ..))))⟩⟩

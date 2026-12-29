@@ -12,6 +12,7 @@ public import LeanPool.MandelbrotLocalConnectivity.Dependencies.NoWanderingDomai
 public import LeanPool.MandelbrotLocalConnectivity.Dependencies.NoWanderingDomains.QC.MRMT.SmoothCase.Stability
 public import LeanPool.MandelbrotLocalConnectivity.Dependencies.NoWanderingDomains.QC.Calculus.AnalyticClosedness
 public import LeanPool.MandelbrotLocalConnectivity.Dependencies.NoWanderingDomains.QC.Calculus.Compactness
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
 # Existence of quasiconformal solutions of the Beltrami equation

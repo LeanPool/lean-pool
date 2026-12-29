@@ -68,7 +68,7 @@ less than 1), the matrix underlying the section γ_Z ∈ G₁ equals the explici
 `sectionMatrix` at Z. -/
 lemma coe_gramSection : (gramSection Z).val.val = sectionMatrix Z := ite_eq_left h
 
-lemma gramSection_eventuallyEq : (gramSection ·|>.1.1) =ᶠ[nhds Z] sectionMatrix :=
+lemma gramSection_eventuallyEq : (gramSection ·|>.val.val) =ᶠ[nhds Z] sectionMatrix :=
   .mono (isOpen_openCell.mem_nhds h) (@coe_gramSection _)
 
 /-- For Z in Ω, the element γ_Z of G₁ has frame matrix Z(γ_Z) = Z. -/

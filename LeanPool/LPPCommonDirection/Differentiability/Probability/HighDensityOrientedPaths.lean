@@ -108,7 +108,7 @@ private theorem measure_all_bad_forward_sites_le
     (hIndep : ∀ T : Finset (ℕ × ℕ),
       (∀ u ∈ T, ∀ v ∈ T, u ≠ v →
         k < Nat.dist u.1 v.1 ∨ k < Nat.dist u.2 v.2) →
-      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.1) P)
+      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.val) P)
     (S : Finset (ℕ × ℕ)) (hm : m ≤ 4 * S.card) :
     P.real {ω : Ω | ∀ v ∈ S, ω ∉ G v} ≤
       ζ ^ ((m : ℝ) / (4 * (((2 * k + 1) ^ 2 : ℕ) : ℝ))) := by
@@ -158,7 +158,7 @@ theorem exists_high_density_oriented_path_cutoff (k : ℕ) :
         (∀ T : Finset (ℕ × ℕ),
           (∀ u ∈ T, ∀ v ∈ T, u ≠ v →
             k < Nat.dist u.1 v.1 ∨ k < Nat.dist u.2 v.2) →
-          iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.1) P) →
+          iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.val) P) →
         MeasurableSet
           {ω : Ω | ∃ q : ℕ → ℕ × ℕ, q 0 = (0, 0) ∧
             (∀ i, q (i + 1) = q i + (1, 0) ∨ q (i + 1) = q i + (0, 1)) ∧

@@ -115,7 +115,7 @@ private theorem bounded_density_isEnergyMeasure
     infer_instance
   have hφi : σ.Integrable (fun x => φ (x : Fin n → ℝ)) :=
     Integrable.of_bound hφcont.aestronglyMeasurable M
-      (ae_of_all _ fun x => hM ⟨(x : Fin n → ℝ), hcarrier x.2, rfl⟩)
+      (ae_of_all _ fun x => hM ⟨(x : Fin n → ℝ), hcarrier x.property, rfl⟩)
   refine ⟨w, hw, hφi, ?_⟩
   have hB : 0 ≤ B := lpNorm_nonneg
   have hwint : Integrable (fun x => ‖φ x‖) mΩ :=
@@ -167,7 +167,7 @@ theorem pureprop.step1 (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ
       (volume.comap (Subtype.val : ↥(P.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
         (fun x => f (x : Fin n → ℝ))
     let μ (h : ℝ) (hh : 0 < h) :=
-      datum ((smoothMeasureDiscretization Ω hΩb h hh).1 P lam)
+      datum ((smoothMeasureDiscretization Ω hΩb h hh).val P lam)
     let Prescribed : SobolevSpace Ω p → Prop :=
       match P, g with
       | .dirichlet, g => fun U => Submodule.Quotient.mk U = g
@@ -192,7 +192,7 @@ theorem pureprop.step1 (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ
     isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
   have hdata (h : ℝ) (hh : 0 < h) :
       IsEnergyMeasure P Ω hΩb p (μ h hh) ∧ μ h hh Set.univ = lam Set.univ := by
-    let J := (smoothMeasureDiscretization Ω hΩb h hh).1 P lam
+    let J := (smoothMeasureDiscretization Ω hΩb h hh).val P lam
     obtain ⟨hd, hc, _⟩ := (hJh.1 h hh).1
     obtain ⟨C, hC⟩ := hd.continuous.bounded_above_of_compact_support hc
     have hJmem : MemLp J ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) :=

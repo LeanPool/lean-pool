@@ -108,26 +108,28 @@ theorem s_facts (g : RoadGeometry f) :
 theorem band_level (g : RoadGeometry f) (n : ℕ+) (φ : ℝ) (i k : ℤ) (hn : roundErr g n ≤ 1 / 2)
     (p : ParametrizedWalk)
     (ht : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) •
-        toPlane (gridRoad g n φ (true, i)).shift - p.1.2 u • copyDirection g (gridRoad g n φ (true,
+        toPlane (gridRoad g n φ (true, i)).shift - p.val.2 u • copyDirection g (gridRoad g n φ
+            (true,
         i)))‖ ≤
         (g.s : ℝ) / 1000)
-    (a : ℤ) (hband : |uyCoord g ((1 / (n : ℝ)) • toPlane (p.1.1 a)) 1 - rowHeight g k| ≤ bandWidth
+    (a : ℤ) (hband : |uyCoord g ((1 / (n : ℝ)) • toPlane (p.val.1 a)) 1 - rowHeight g k| ≤ bandWidth
     g) :
-    wallLevel g φ i k - 1 ≤ p.1.2 a ∧ p.1.2 a ≤ wallLevel g φ i k + 1 := by
+    wallLevel g φ i k - 1 ≤ p.val.2 a ∧ p.val.2 a ≤ wallLevel g φ i k + 1 := by
   obtain ⟨hs0, hs1, -, -⟩ := s_facts g
-  obtain ⟨e0, e1, he0, he1, hn0, hn1⟩ := wall_nominal_coords g n φ i (p.1.2 a)
+  obtain ⟨e0, e1, he0, he1, hn0, hn1⟩ := wall_nominal_coords g n φ i (p.val.2 a)
   have h := ht (a : ℝ)
   rw [WallStripAux.walkPoint_intCast] at h
   have hdir : copyDirection g (gridRoad g n φ (true, i)) = directionB g := by simp [copyDirection,
   gridRoad]
-  have hE : (1 / (n : ℝ)) • toPlane (p.1.1 a) - (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true,
+  have hE : (1 / (n : ℝ)) • toPlane (p.val.1 a) - (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true,
   i)).shift -
-      p.1.2 (a : ℝ) • copyDirection g (gridRoad g n φ (true, i)) =
-      (1 / (n : ℝ)) • toPlane (p.1.1 a) - copyNominal g n (gridRoad g n φ (true, i)) (p.1.2 a) := by
+      p.val.2 (a : ℝ) • copyDirection g (gridRoad g n φ (true, i)) =
+      (1 / (n : ℝ)) • toPlane (p.val.1 a) - copyNominal g n (gridRoad g n φ (true, i))
+          (p.val.2 a) := by
     simp only [copyNominal]; abel
   rw [hE] at h
-  have hb := coords_bound g ((1 / (n : ℝ)) • toPlane (p.1.1 a) -
-    copyNominal g n (gridRoad g n φ (true, i)) (p.1.2 a)) 1
+  have hb := coords_bound g ((1 / (n : ℝ)) • toPlane (p.val.1 a) -
+    copyNominal g n (gridRoad g n φ (true, i)) (p.val.2 a)) 1
   rw [map_sub, Pi.sub_apply, hn1, ← uyCoord_eq] at hb
   have hb' := (abs_le.1 (hb.trans (mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 2))))
   have hband' := abs_le.1 hband

@@ -271,23 +271,23 @@ noncomputable def functorToType (n : ℕ) : PointedTopCat.{u} ⥤ Type u where
   map_comp := functorToType_map_comp n
 
 /-- Morphism helper for `functorToPointed`. -/
-noncomputable abbrev functorToPointed_map (n : ℕ) {X Y : PointedTopCat.{u}} (f : X ⟶ Y) :
+noncomputable abbrev functorToPointedMap (n : ℕ) {X Y : PointedTopCat.{u}} (f : X ⟶ Y) :
     Pointed.of (default : π_ n X.as X.point) ⟶ Pointed.of (default : π_ n Y.as Y.point) :=
   { toFun := (functorToType n).map f
     map_point := inducedMap'_default n f }
 
 /-- `map_id` helper for `functorToPointed`. -/
-lemma functorToPointed_map_id (n : ℕ) (X : PointedTopCat.{u}) :
-    functorToPointed_map n (𝟙 X) = 𝟙 (Pointed.of (default : π_ n X.as X.point)) := by
-  simp only [functorToPointed_map, CategoryTheory.Functor.map_id]
+lemma functorToPointedMap_id (n : ℕ) (X : PointedTopCat.{u}) :
+    functorToPointedMap n (𝟙 X) = 𝟙 (Pointed.of (default : π_ n X.as X.point)) := by
+  simp only [functorToPointedMap, CategoryTheory.Functor.map_id]
   congr
 
 /-- `map_comp` helper for `functorToPointed`. -/
-lemma functorToPointed_map_comp (n : ℕ) {X Y Z : PointedTopCat.{u}}
+lemma functorToPointedMap_comp (n : ℕ) {X Y Z : PointedTopCat.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    functorToPointed_map n (f ≫ g) =
-      functorToPointed_map n f ≫ functorToPointed_map n g := by
-  simp only [functorToPointed_map, Functor.map_comp]
+    functorToPointedMap n (f ≫ g) =
+      functorToPointedMap n f ≫ functorToPointedMap n g := by
+  simp only [functorToPointedMap, Functor.map_comp]
   congr
 
 /-- `π_n` is a functor sending a based topological space `(X, x₀)`
@@ -296,9 +296,9 @@ to its `n`-th homotopy group
 based at `x₀`. -/
 noncomputable def functorToPointed (n : ℕ) : PointedTopCat.{u} ⥤ Pointed.{u} where
   obj X := Pointed.of (default : π_ n X.as X.point)
-  map f := functorToPointed_map n f
-  map_id := functorToPointed_map_id n
-  map_comp := functorToPointed_map_comp n
+  map f := functorToPointedMap n f
+  map_id := functorToPointedMap_id n
+  map_comp := functorToPointedMap_comp n
 
 -- TODO (phase 3): The `functorToGrp` definition was here.
 -- Its `map_mul` proof relied on subtle definitional equalities between the

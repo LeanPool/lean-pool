@@ -58,12 +58,12 @@ theorem corners_mem_box
     (htA : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) •
         walkPoint (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))).shift -
-        (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) x).1.2 u •
+        (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) x).val.2 u •
           copyDirection g (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))))‖ ≤ (g.s : ℝ) / 1000)
     (htB : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) •
         walkPoint (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))).shift -
-        (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) x).1.2 u •
+        (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) x).val.2 u •
           copyDirection g (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))))‖ ≤ (g.s : ℝ) / 1000)
     {a₁ b₁ a₃ b₃ : ℤ}
     (h00 : CrossingData π (z.1 - ((S / 2 : ℕ) : ℤ)) (z.2 - ((S / 2 : ℕ) : ℤ)) x a₁ b₁)
@@ -77,8 +77,8 @@ theorem corners_mem_box
   have hpar3 := copyParameterAt_B_eq g n (z.1 + (m : ℤ)) (z.2 + (m : ℤ)) (hexB _)
   rw [hpar0] at k00
   rw [hpar3] at l11
-  refine ⟨(copyWalk π (gridRoad g n 0 (false, z.2 - (m : ℤ))) x).1.1 a₁,
-    (copyWalk π (gridRoad g n 0 (false, z.2 + (m : ℤ))) x).1.1 a₃, ?_, ?_, ?_, ?_⟩
+  refine ⟨(copyWalk π (gridRoad g n 0 (false, z.2 - (m : ℤ))) x).val.1 a₁,
+    (copyWalk π (gridRoad g n 0 (false, z.2 + (m : ℤ))) x).val.1 a₃, ?_, ?_, ?_, ?_⟩
   · simp only [southWestCorner, gridCrossingVertex, ← hm, c00, Option.map_some]
   · simp only [northEastCorner, gridCrossingVertex, ← hm, c11, Option.map_some]
   · exact A_road_in_box π x S z (z.1 - (m : ℤ)) (z.1 - (m : ℤ)) (z.2 - (m : ℤ)) (hexA _) htA le_rfl

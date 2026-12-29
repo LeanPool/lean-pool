@@ -307,10 +307,6 @@ variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ B)
     (μ : SignedMeasure ↥(P.carrier Ω)) (L : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
     (u : (Fin n → ℝ) → ℝ)
-    (hsol : match P, μ, L with
-      | .dirichlet, μ, L => ∃ g : TraceSpace Ω hΩb hΩL p,
-          IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ L g u
-      | .neumann, μ, L => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ L u)
     (Du : (Fin n → ℝ) → (Fin n → ℝ)) (hDu : MemSobolev Ω 1 le_rfl u Du)
     (ut : (Fin n → ℝ) → ℝ)
     (hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
@@ -341,10 +337,14 @@ variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hw : w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)))
     (Fw : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
 
-include P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol Du hDu ut hut μd μp μm hdec
+include P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u Du hDu ut hut μd μp μm hdec
   hUt f Gℒ hrep Z S hInt hSlice k hk hkZ hkD hkU w hw Fw
 
 private theorem smooth_at_height
+    (hsol : match (generalizing := false) P, μ, L with
+      | .dirichlet, μ, L => ∃ g : TraceSpace Ω hΩb hΩL p,
+          IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ L g u
+      | .neumann, μ, L => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ L u)
     (hFw' : ∀ v : ↥(P.testSubmodule Ω p), Integrable (fun x => dot (B x (WithLp.ofLp (w.grad x)))
       (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ Fw
       v = ∫ x in (Ω : Set (Fin n → ℝ)), dot (B x (WithLp.ofLp (w.grad x))) (WithLp.ofLp ((v :
@@ -813,8 +813,8 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   intro k hk hkZ hkD hkU w hw
   obtain ⟨Fw, hFw'⟩ := truncated_flux_functional P Ω hΩb p hp hpn ν Λ hν hνΛ B hB hgrowth w
   have hmain := smooth_at_height P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth
-    μ L u hsol Du hDu ut hut μd μp μm hdec hUt f Gℒ hrep Z S hInt hSlice
-    k hk hkZ hkD hkU w hw Fw hFw' Lk hcor
+    μ L u Du hDu ut hut μd μp μm hdec hUt f Gℒ hrep Z S hInt hSlice
+    k hk hkZ hkD hkU w hw Fw hsol hFw' Lk hcor
   exact energy_from_smooth P Ω hΩb hΩL p B (α k) Fw (Lk k) w hFw' hmain
 
 end PLaplace.Paper.lemSharp

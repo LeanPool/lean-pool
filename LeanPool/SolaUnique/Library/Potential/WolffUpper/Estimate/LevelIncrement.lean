@@ -416,7 +416,7 @@ private theorem WU2_flux_absorb {ν D J F₂ F₃ μ₀ K a δ R S : ℝ} (hK : 
 
 /-- The level increment (Korte–Kuusi (3.4)–(3.18) at one scale `ρ`): for a supersolution `v ≥ M`
 on `B(x, 4ρ)`, a solution on the annulus `ρ < |y - x| < 3ρ/2`, with the mass bound `μ₀` for tests
-supported in `B̄(x, 4ρ/3)`, and levels `a < a'` with `|{v > a} ∩ B(x, 2ρ)| ≤ δ |B(x, 2ρ)|` and
+supported in `B‾(x, 4ρ/3)`, and levels `a < a'` with `|{v > a} ∩ B(x, 2ρ)| ≤ δ |B(x, 2ρ)|` and
 `|{v ≥ a'} ∩ B(x, ρ)| ≥ δ |B(x, ρ)|`,
 `a' - a ≤ C₁ (μ₀ / ρ^{n-p})^{1/(p-1)} + m/2` with `m = ess inf_{B(x, 2ρ)} (v - M)`. -/
 theorem WU2_level_step {n : ℕ} (p ν Λ : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) (hν : 0 < ν)

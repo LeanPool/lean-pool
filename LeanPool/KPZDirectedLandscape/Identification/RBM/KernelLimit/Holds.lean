@@ -129,7 +129,7 @@ theorem nqrRbmKernelConvergence_holds : NqrRbmKernelConvergence := by
       Real.exp ((i : ℕ) * u) * |nqrRbmScaledKernel h t x ε (i, u) (j, u')| *
         (Real.exp ((j : ℕ) * u'))⁻¹ ≤ C * Real.exp u' := by
     have hi0 : (0 : ℝ) ≤ (i : ℕ) := Nat.cast_nonneg _
-    have hjm : ((j : ℕ) : ℝ) ≤ m := by exact_mod_cast j.2.le
+    have hjm : ((j : ℕ) : ℝ) ≤ m := by exact_mod_cast j.isLt.le
     obtain ⟨C, hC, hH⟩ := eventually_abs_klHitTerm_le (A := -a j) ht tendsto_klDelta hc hpair
       (hB j) (hn i) (hO i) (hn' j) (hO j) (hc₁ i) (hc₂ j)
     obtain ⟨E, hE, hV⟩ : ∃ E : ℝ, 0 ≤ E ∧ ∀ᶠ ε in positiveAtZero, ∀ u, ∀ u' ≤ -a j,

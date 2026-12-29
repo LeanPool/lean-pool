@@ -75,7 +75,7 @@ theorem pow_binary_tree_of_atom_lt_half_of_inputs
   obtain ⟨S, hS, hsum⟩ := powTree_sum_dyadic_error
   obtain ⟨D, hD, N₂, _hN₂, hadditive⟩ := powTree_eventually_sum_additive_le hL.le
   obtain ⟨c, hc, hlow⟩ := powTree_error_scale_ge μ
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
   let A := K + T + 14 * M
   have hA : 0 < A := by dsimp [A]; positivity

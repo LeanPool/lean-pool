@@ -308,7 +308,7 @@ theorem exact_windowConnectT_H1TailIncl {D D' : RS.Divisor X} (h : D ≤ D') :
 
 /-! ### The rank ledger, and `chiT`'s additivity -/
 
-omit [T1Space X] [DecidableEq X] [IsManifold 𝓘(ℂ, ℂ) ω X] in
+omit [T1Space X] [DecidableEq X] in
 /-- `sixterm_rank1`'s tail-level analogue — unchanged from `Finiteness.Chi`'s own proof (no `H¹`
 appears in it at all: it is purely about `L(D)`/`L(D')`/`Window D D'`). -/
 private theorem sixterm_rankT1 {D D' : RS.Divisor X} (h : D ≤ D') :

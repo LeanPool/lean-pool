@@ -52,7 +52,7 @@ theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N 
     .imp (by grind) ∘ (s.mem_inertia_iff _).1) a.val.2 (by
     rintro ⟨v, n⟩ g e <;> injections
     · exact sub_eq_zero.1 (Classical.byCases (p := v ∈ S)
-        (congr($(a.property).1 ⟨v, ·⟩ |>.1 ⟨g, ‹_›⟩)) fun h ↦
+        (congr($(a.property).1 ⟨v, ·⟩ |>.val ⟨g, ‹_›⟩)) fun h ↦
         Z1.eq_zero_on_decompGroup (⟨_, b⟩ - M.coboundary _) (hA v)
           ((hA v).exists_isFrob _).choose_spec
         (fun g i ↦ by simpa [hu g ⟨v, by tauto⟩] using u g ⟨v,
@@ -63,10 +63,16 @@ theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N 
     | inr realConjugation => simp [*, by simpa using C.2])
   have {v} : Finite (J v) :=
     .inter_of_right (((hA v).decompGroup_spec _).1.finite_Z1_local (M.restrictTo _)) _
+  have injective : Injective fun a : F.ker ↦
+      (⟨_, hf a⟩ : trivialisedCocycles (PlaceAboveS N) I M) := fun a b same ↦ by
+    have values : f a = f b := congrArg (fun p ↦ p.val.1) same
+    have functions : a.val.1.val = b.val.1.val := congrArg (fun p ↦ p.val.2) same
+    refine Subtype.ext (Prod.ext (Subtype.ext functions) (funext fun i ↦ ?_))
+    rw [← e a i, ← e b i, values]
   simpa [Nat.card_fun, Nat.card_pi, ← ncard_sdiff_add_ncard_of_subset (t := T) hT, pow_add,
     ← S.prod_attach, add_rotate (ncard _), ← mul_assoc] using! F.ker.card_mul_index.ge.trans
-    (mul_le_mul' (hk.2.trans' (Nat.card_le_card_of_injective (⟨_, hf ·⟩) fun _ _ _ ↦ by
-    ext <;> grind)) ((AddSubgroup.index_ker F).trans_le F.range.card_le_card_addGroup))
+    (mul_le_mul' (hk.2.trans' (Nat.card_le_card_of_injective (⟨_, hf ·⟩) injective))
+    ((AddSubgroup.index_ker F).trans_le F.range.card_le_card_addGroup))
 
 private def append_split_places {N : ℕ} {I : Set Gal(Ω/K)} {U : OpenNormalSubgroup Gal(Ω/K)}
     {ι J : Type} (s : SplitPlaces m N I U ι) (v : J → FinPlace K) (C : J → ClosurePlace)
@@ -219,7 +225,8 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
       (s.power_residue_reciprocity γ hγ hU).rec fun b ⟨h, t⟩ ↦ by
       as_aux_lemma =>
         obtain ⟨⟨P, hP, _⟩, _, _⟩ := t.2 ⟨fun _ ↦ not_isReal_iff_isComplex.1 (exists_isComplexConj
-          U.toOpenSubgroup.toSubgroup · |>.rec (flip hc ·.2))⟩ (Pi.single (i, 1) 1 - Pi.single (j,
+          U.toOpenSubgroup.toSubgroup · |>.rec (flip hc ·.property))⟩ (Pi.single
+              (i, 1) 1 - Pi.single (j,
           1) 1 - Pi.single (k,
           mk g⁻¹) ↑(cycCharMod Ω m (s.φ j * g))) (fun y ↦ (y.val.exists_nsmul (ne m)).rec fun x q ↦
           (rootPowHom Ω m).property.1 (by
@@ -234,7 +241,7 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
             f B (by grind [s.mem_inertia_iff, k.1.valuation_natCast_lt_one_iff]) g k.2.1 ▸
               by simp [hu g ⟨v, n ∘ .inl, _, k⟩]⟩,
           fun v h ↦ hL v h ⟨_, funext (f _ ((hA v).valuation_natCast_lt_one_iff.2
-            (hT v h)) _ ·.2)⟩, fun g h ↦ c (.inr _) g (congrArg _
+            (hT v h)) _ ·.property)⟩, fun g h ↦ c (.inr _) g (congrArg _
             ((mem_stabilizer_mk_iff ..).2 (.inr (RingHom.ext h.choose_spec).symm))) ▸
               by simp [hcM h]⟩
         simp [*, apply_ite (M.ρ _), ite_and, -mk_inv, ← mk_one, ZMod.map_smul, s.isFrob, sub_smul]

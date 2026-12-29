@@ -354,7 +354,8 @@ private lemma nonempty_splittingChar_of_cmOver {E L : Type} [Field E] [CMType E]
         MonoidHom.pi_apply, MonoidHom.finsetProd_apply, Pi.evalMonoidHom_apply, normMap]
       algebraize [Φ w]
       erw [norm_eq_prod_embeddings]
-      refine prod_bij' (fun σ _ ↦ .mk σ) (fun u hu ↦ ⟨Φ u, ?_⟩) ?_ ?_ ?_ ?_ ?_
+      refine prod_bij' (fun σ _ ↦ .mk σ) (fun u hu ↦
+        { toRingHom := Φ u, commutes' := ?_ }) ?_ ?_ ?_ ?_ ?_
       all_goals simp [algebraMap_toAlgebra, i, ← (h.mem_type_iff _).2]
       all_goals aesop
     · simp [normMap, ← e]
@@ -397,9 +398,11 @@ private lemma differentMultiplicity_of_not_dvd {E L : Type} [Field E] [NumberFie
   apply multiplicity_eq_of_emultiplicity_eq_some
   rw [differentIdeal_eq_differentIdeal_mul_differentIdeal ℤ (𝓞 E) (𝓞 L),
     emultiplicity_mul u.prime, emultiplicity_eq_zero.mpr unramified]
-  rw [← multiplicity_map_eq_ramificationIdx_mul (u.below E).asIdeal u.1 u.ne_bot,
-    ← FiniteMultiplicity.emultiplicity_eq_multiplicity] <;>
-    simp [finiteMultiplicity, ne_bot, u.prime.ne_one, map_eq_bot_iff_of_injective]
+  rw [← multiplicity_map_eq_ramificationIdx_mul (u.below E).asIdeal u.asIdeal u.ne_bot,
+    ← FiniteMultiplicity.emultiplicity_eq_multiplicity]
+  · exact zero_add _
+  · exact .of_prime_left u.prime (by simp [map_eq_bot_iff_of_injective
+      (FaithfulSMul.algebraMap_injective (𝓞 E) (𝓞 L))])
 
 private lemma log_valuation_j_of_star_eq {E : Type} [Field E] [CMType E] [WeilData E]
     (w : FinPlace E) (hw : star w = w) :
@@ -484,7 +487,14 @@ lemma nonempty_weilData_of_unramified {E L : Type} [Field E] [CMType E] [Field L
   have halves : halfOrder u + halfOrder (star u) = -(v (s.val u)).log := by
     dsimp only [halfOrder]
     rw [order_star, star_star]
-    grind
+    rcases lt_trichotomy u (star u) with less | same | greater
+    · simp only [less, less.not_gt, ite_true, ite_false]
+      omega
+    · have even := order_even u same.symm
+      simp only [← same, lt_irrefl, ite_false]
+      omega
+    · simp only [greater, greater.not_gt, ite_true, ite_false]
+      omega
   have logValue :
       (v ((algebraMap L (𝔸f L) (i j) * β.val * star β.val : 𝔸f L) u)).log =
         (u.valuation L (i j)).log + halfOrder u + halfOrder (star u) := by

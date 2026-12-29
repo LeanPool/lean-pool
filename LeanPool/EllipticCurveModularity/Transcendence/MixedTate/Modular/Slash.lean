@@ -571,7 +571,7 @@ theorem W_conj (h : 0 < N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
 
 theorem W_conj1 (h : 0 < N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) :
     ∃ δ ∈ Gamma1 N, W N * qsl γ = qsl δ * W N := by
-  obtain ⟨δ, hδ, e, d⟩ := W_conj h (Gamma1_in_Gamma0 N hγ)
+  obtain ⟨δ, hδ, e, d⟩ := W_conj h (Gamma1_le_Gamma0 N hγ)
   exact ⟨δ, gamma1_of_gamma0 hδ (by rw [d]; exact ((Gamma1_mem ..).mp hγ).1), e⟩
 
 theorem InvAt.slash_W (hf : InvAt k (Gamma1 N) f) (h : 0 < N) :

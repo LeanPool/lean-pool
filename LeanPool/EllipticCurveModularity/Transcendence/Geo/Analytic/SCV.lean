@@ -86,7 +86,7 @@ def bdyCLM (hr : 0 ≤ r) : C(Bdy r, E) →L[ℂ] E :=
 
 /-- The continuous function `z ↦ z - w` on the circle of radius `r`. -/
 def denom (r : ℝ) (w : ℂ) : C(Bdy r, ℂ) :=
-  (⟨Subtype.val, continuous_subtype_val⟩ : C(Bdy r, ℂ)) - w • 1
+  (⟨Subtype.val, continuous_subtypeVal⟩ : C(Bdy r, ℂ)) - w • 1
 
 lemma denom_apply (w : ℂ) (z : Bdy r) : denom r w z = z.val - w := by
   change z.val - w * 1 = z.val - w
@@ -183,12 +183,12 @@ lemma exists_boundary {f : X → E} {U V : Set X} {d : X} {r : ℝ}
   refine ⟨fun q ↦ ContinuousMap.mkD (fun z ↦ f (q + z.val • d)) 0,
     ContinuousMap.continuousOn_mkD_of_uncurry _ _ ?_, ?_⟩
   · exact hf.comp
-      (continuous_fst.add ((continuous_subtype_val.comp continuous_snd).smul
+      (continuous_fst.add ((continuous_subtypeVal.comp continuous_snd).smul
         continuous_const)).continuousOn
       (fun p hp ↦ hbox _ hp.1 _ (sphere_subset_closedBall p.2.property))
   · intro q hq z
     apply ContinuousMap.mkD_apply_of_continuous
-    exact hf.comp_continuous (continuous_const.add (continuous_subtype_val.smul continuous_const))
+    exact hf.comp_continuous (continuous_const.add (continuous_subtypeVal.smul continuous_const))
       (fun t ↦ hbox _ hq _ (sphere_subset_closedBall t.property))
 
 variable [CompleteSpace E] [CompleteSpace F]

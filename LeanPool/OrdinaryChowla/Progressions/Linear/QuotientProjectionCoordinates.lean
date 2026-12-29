@@ -35,7 +35,7 @@ theorem sum_basisBlockProjection [Fintype ι] [DecidableEq δ]
   apply b.repr.injective
   ext i
   have hi : c i ∈ Finset.univ.image c := Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
-  simp only [map_sum, Finsupp.finsetSum_apply, basisCoordinateProjection_repr]
+  simp only [map_sum, sum_apply, basisCoordinateProjection_repr]
   change (∑ d ∈ Finset.univ.image c, if c i = d then b.repr x i else 0) = b.repr x i
   simp [hi]
 

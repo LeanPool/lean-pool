@@ -251,12 +251,13 @@ lemma rootSystemsAreLines_crysTest {p} [ThePrime p] [h : CrysPeriodAlgebra] :
   have hv :=
     @E.property.monoidHom_lift_bijective.1 (.comp γ.hom.hom' v) ((algebraMap _ E).toMonoidHom.comp e
         * v) (MonoidHom.ext
-    (congr($hγ.1.1.1 ·).trans (congrArg (pdQuotientMap _ · * _) (ocToAmaxModPd_untilt _))))
+    (congr($(hγ).1.1.1 ·).trans (congrArg (pdQuotientMap _ · * _) (ocToAmaxModPd_untilt _))))
   refine koszulExact_pd_line A E isBijOnCompletion_completion (congr(algebraMap _
     _ $(o.1 · ·)).trans (map_mul ..)) (by simpa [z] using! congr(algebraMap _ _ $(o.2 ·)))
     (E.property.isLocalHom_pdQuotientMk.map_nonunit _ (hw ▸ hy.map (pdQuotientMap _))) rfl
     h.p_cube_dvd_mu
-    h.isUnit_mu ⟨γ.hom.hom', (congr($hγ.1.2.1.1.1 ·))⟩ (by simpa [← epsPow_one] using! congr($hv _))
+    h.isUnit_mu ⟨γ.hom.hom', (congr($(hγ).1.2.1.1.1 ·))⟩
+      (by simpa [← epsPow_one] using! congr($hv _))
     fun a ha ↦ ⟨_ - 1, by simpa using! congr($hv _), ?_⟩
   let x := e (.ofAdd a.val.den⁻¹)
   have t := Nat.lt_of_le_of_ne a.val.den_pos (ha <| by simpa [← ·, NNRat.lt_def, num] using a.2.2)

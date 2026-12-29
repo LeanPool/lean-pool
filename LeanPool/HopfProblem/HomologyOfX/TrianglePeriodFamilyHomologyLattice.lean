@@ -77,8 +77,8 @@ private theorem ThreefoldHomology.BoundaryFirst.boundaryMonodromy_one_coordinate
     change
       PeriodFamily.FlatTorus.singularH1Equiv
           (FirstHurewicz.inducedHomology
-            (SpecialPeriods.triangleTorusHomeomorph
-                (SpecialPeriods.triangleCuspGenerator ^ (1 : ℤ)) :
+            ((SpecialPeriods.triangleTorusHomeomorph
+                (SpecialPeriods.triangleCuspGenerator ^ (1 : ℤ))).toContinuousMap :
               C(RealTorus₄, RealTorus₄))
             a) =
         _
@@ -97,8 +97,8 @@ private theorem ThreefoldHomology.BoundaryFirst.boundaryMonodromy_one_coordinate
     change
       PeriodFamily.FlatTorus.singularH1Equiv
           (FirstHurewicz.inducedHomology
-            (SpecialPeriods.triangleTorusHomeomorph
-                (SpecialPeriods.Triangle.ellipticGenerator j) :
+            ((SpecialPeriods.triangleTorusHomeomorph
+                (SpecialPeriods.Triangle.ellipticGenerator j)).toContinuousMap :
               C(RealTorus₄, RealTorus₄))
             a) =
         _

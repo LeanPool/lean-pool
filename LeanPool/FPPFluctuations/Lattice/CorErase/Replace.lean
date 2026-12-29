@@ -94,14 +94,14 @@ private theorem cor_erase_refill_time {k N : ℤ} {M : ℝ} {ω ξ : Config 1}
   exact EReal.coe_le_coe_iff.mpr (hreal x y hx hy)
 
 private theorem corErase_contact_of_refill_part1 {k N : ℤ} {μ : PtNorm 1} {ε C₀ a M : ℝ}
-    {K₀ K r W B : ℕ} (A : ℕ) {L : ℕ} (hk : |k| ≤ 1) (hN : 2 ≤ N) (hr : 1 ≤ r) (hK₀ : 2 ≤ K₀)
-    (hW : 2 ≤ W) (hBW : W ≤ B) (hBL : B ≤ L) (hε : 0 ≤ ε) (hεa : 2 * ε ≤ a / 2) (ha : 0 < a)
-    (hC₀ : 0 ≤ C₀) (hM₀ : 0 ≤ M)
+    {K₀ K r W B : ℕ} (_A : ℕ) {L : ℕ} (hk : |k| ≤ 1) (hN : 2 ≤ N) (hr : 1 ≤ r) (_hK₀ : 2 ≤ K₀)
+    (_hW : 2 ≤ W) (hBW : W ≤ B) (hBL : B ≤ L) (_hε : 0 ≤ ε) (hεa : 2 * ε ≤ a / 2) (ha : 0 < a)
+    (_hC₀ : 0 ≤ C₀) (hM₀ : 0 ≤ M)
     (haμ : ∀ (z : Vertex 1), a * (↑(corRadius k z) : ℝ) ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ)
-        (point z)) (hWa : 1 < a / 2 * (↑W : ℝ)) (hBa : M + 1 + a * (↑W : ℝ) < a / 2 * (↑B : ℝ))
-    (hM : 2 * C₀ * (↑(max 2 K) : ℝ) ≤ M) {S T : Finset ℤ} {G H f : ℤ → ℝ} {h c : ℝ}
-    (hhr : h ≤ (↑r : ℝ)) {p : Vertex 1} {ω ξ : Config 1} (hp : corContact k N S T G H f h c ω p)
-    (hreg : corRegularAbove μ k N ε C₀ K₀ ω p (2 * r))
+        (point z)) (_hWa : 1 < a / 2 * (↑W : ℝ)) (hBa : M + 1 + a * (↑W : ℝ) < a / 2 * (↑B : ℝ))
+    (_hM : 2 * C₀ * (↑(max 2 K) : ℝ) ≤ M) {S T : Finset ℤ} {G H f : ℤ → ℝ} {h c : ℝ}
+    (hhr : h ≤ (↑r : ℝ)) {p : Vertex 1} {ω ξ : Config 1} (_hp : corContact k N S T G H f h c ω p)
+    (_hreg : corRegularAbove μ k N ε C₀ K₀ ω p (2 * r))
     (hgeo : ∀ (D : Set (Edge 1)) (u v : Vertex 1), corTimeIn D ω u v < ∞ → ∃ (γ : (latticeGraph
         1).Walk u v), γ.IsPath ∧ corWalkIn D γ ∧ (↑(walkCost ω γ) : ℝ≥0∞) = corTimeIn D ω u v)
     (hout : ∀ e ∉ corInternalEdges (corBox k p (K * r)), ω e = ξ e)
@@ -114,23 +114,23 @@ private theorem corErase_contact_of_refill_part1 {k N : ℤ} {μ : PtNorm 1} {ε
     (holdU : ∀ (x y : Vertex 1), corInStrip k 0 N x → corInStrip k 0 N y → x ∈ corBox k p (K * r)
         → y ∈ corBox k p (K * r) → corTime k 0 N ω x y ≤ ENNReal.ofReal (M * (↑r : ℝ)))
     (hps : corInStrip k 0 N p) (x y : Vertex 1) (hxs : corInStrip k 0 N x)
-    (hys : corInStrip k 0 N y) (hx : corEraseDist k N ω p x ≤ h) (hy : corEraseDist k N ω p y ≤ h)
+    (hys : corInStrip k 0 N y) (_hx : corEraseDist k N ω p x ≤ h) (_hy : corEraseDist k N ω p y ≤ h)
     (hxstrict : corArrival k N (↑S : Set ℤ) G 0 ω x < corArrival k N (↑T : Set ℤ) H c ω x)
     (hystrict : corArrival k N (↑T : Set ℤ) H c ω y < corArrival k N (↑S : Set ℤ) G 0 ω y)
-    (hwit : ∀ (z : Vertex 1), corInStrip k 0 N z → corEraseDist k N ω p z ≤ h → z ∈ corBox k p (W
+    (_hwit : ∀ (z : Vertex 1), corInStrip k 0 N z → corEraseDist k N ω p z ≤ h → z ∈ corBox k p (W
         * r)) (hxW : x ∈ corBox k p (W * r)) (hyW : y ∈ corBox k p (W * r)) (hS : S.Nonempty)
     (hT : T.Nonempty) (i : ℤ) (hi : i ∈ S)
     (hix : corArrival k N (↑S : Set ℤ) G 0 ω x = (↑(G i + 0 + corEraseDist k N ω (corVtx k 0 i) x)
         : EReal)) (j : ℤ) (hj : j ∈ T)
     (hjy : corArrival k N (↑T : Set ℤ) H c ω y = (↑(H j + c + corEraseDist k N ω (corVtx k 0 j) y)
         : EReal)) (u : ℤ)
-    (hu : corArrival k N (↑S : Set ℤ) G 0 ω p = (↑(G u + 0 + corEraseDist k N ω (corVtx k 0 u) p)
+    (_hu : corArrival k N (↑S : Set ℤ) G 0 ω p = (↑(G u + 0 + corEraseDist k N ω (corVtx k 0 u) p)
         : EReal)) (v : ℤ)
-    (hv : corArrival k N (↑T : Set ℤ) H c ω p = (↑(H v + c + corEraseDist k N ω (corVtx k 0 v) p)
+    (_hv : corArrival k N (↑T : Set ℤ) H c ω p = (↑(H v + c + corEraseDist k N ω (corVtx k 0 v) p)
         : EReal)) :
     let d : ℝ := min (G u + 0 + corEraseDist k N ω (corVtx k 0 u) p) (H v + c + corEraseDist k N ω
         (corVtx k 0 v) p)
-    ∀ (hd : corArrivalMin k N (↑S : Set ℤ) (↑T : Set ℤ) G H c ω p = (↑d : EReal))
+    ∀ (_hd : corArrivalMin k N (↑S : Set ℤ) (↑T : Set ℤ) G H c ω p = (↑d : EReal))
       (_hDx : corArrival k N (↑S : Set ℤ) G 0 ω x ≤ (↑(d + h) : EReal))
       (_hDy : corArrival k N (↑T : Set ℤ) H c ω y ≤ (↑(d + h) : EReal))
       (_hfar : B * r ≤ corRadius k (corVtx k 0 i - p) ∧ B * r ≤ corRadius k (corVtx k 0 j - p)),
@@ -203,8 +203,8 @@ theorem corErase_contact_of_refill {k N : ℤ} {μ : PtNorm 1} {ε C₀ κ a V M
     (hBL : B ≤ L) (hLA : 2 * A < L)
     (hε : 0 ≤ ε) (hεa : 2 * ε ≤ a / 2) (hεκ : 6 * ε ≤ κ / 2)
     (ha : 0 < a) (hκ : 0 < κ) (hC₀ : 0 ≤ C₀) (hM₀ : 0 ≤ M)
-    (haμ : ∀ z : Vertex 1, a * corRadius k z ≤ μ.1 (point z))
-    (hV : corVertical μ k ≤ V) (hV' : μ.1 (pt2 1 0) ≤ V)
+    (haμ : ∀ z : Vertex 1, a * corRadius k z ≤ μ.val (point z))
+    (hV : corVertical μ k ≤ V) (hV' : μ.val (pt2 1 0) ≤ V)
     (hWa : 1 < a / 2 * W) (hBa : M + 1 + a * W < a / 2 * B)
     (hM : 2 * C₀ * (max 2 K : ℕ) ≤ M) (hML : M < κ / 4 * L)
     (hA : 2 * C₀ * B + 1 + V * (B + 2 * W) + 2 * ε * (2 + B + W) ≤ κ / 2 * A)

@@ -102,7 +102,7 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
         fst_zero, ofId_apply, map_zero, snd_zero, LinearMap.comp_zero, inr_zero, add_zero, zero_mul,
         zero_add, ← smul_add, sub_add_cancel] using (A (n.smul c) N).symm
     And.intro N @hL
-  refine finrank_le_of_placeTorsion hw h₀ e (fun _ ↦ ⟨⟨(snd <| ω <| c • Y ·.1), fun y
+  refine finrank_le_of_placeTorsion hw h₀ e (fun _ ↦ ⟨⟨(snd <| ω <| c • Y ·.val), fun y
     z ↦ by
       simp only [↓hL (y + z) (Y y + Y z), smul_add, A (N y) (N z), snd_add]⟩, fun a y ↦ by
       simp [↓hL (a • y) (a • Y y), smul_comm c, L (N y)]⟩)
@@ -189,7 +189,7 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
       EmbeddingLike.apply_eq_iff_eq, OverMorphism.ext_iff, map_obj_left, mk_left, comp_left,
       tensorUnit_left, by simpa using t.w, Category.assoc,
       ← hq₀.isGroupBaseChange.pullSection_comp_assoc, ← hq₀.levelPoints_eq_pullSection,
-      hq.levelPoints_eq_pullSection, ← comp_left _ _ _ hq₀.schemeMap, g, one_smul,
+      hq.levelPoints_eq_pullSection, ← comp_left hq₀.schemeMap, g, one_smul,
       ← hq.isGroupBaseChange.pullSection_comp]
   simpa only [Ideal.span_insert, mul_comm (ker _), Ideal.sup_mul, sup_le_iff,
     Ideal.span_singleton_mul_le_iff, mem_ker, Ideal.mem_torsionOf_iff, ← smul_smul,

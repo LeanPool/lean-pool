@@ -86,7 +86,7 @@ theorem lineMomentum_loopAct_smul {m : ℕ} (L : Matrix (Fin 4) (Fin 4) ℝ)
 /-- **Two-loop self-energy contractions of four `gauge` vertices with covariant numerators have
 the covariant form.** -/
 theorem hasSEForm_gggg (C : Contraction 1 0 kindsGggg)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (hL : loopCount C = 2)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (hL : loopCount C = 2)
     (hcard : Fintype.card (FermionLine C) = 3) (a : Fin 7 → Fin 2 → ℤ)
     (hcrit : IntNoSubdivergenceRefined 2 {0, 1, 2} a) (Q : Params) (cs : Fin 7 → ℝ)
     (e : FermionLine C → Fin 7) (he : Function.Injective e)
@@ -195,12 +195,12 @@ theorem r_tails : rf1.tail = fvK kindsGggg 0 ∧ rf2.tail = fvK kindsGggg 1 ∧
 theorem r_cond (a b : Wick.FermionVertex kindsGggg → Fin 4) (lor : Wick.PhotonSlot kindsGggg →
   Fin 4)
     (α β : Fin 4) (μ : Fin 0 → Fin 4) :
-    ((∀ i t, repR.1.1 (.inl i) = .inr t → a t = ![α] i) ∧
-        (∀ t i, repR.1.1 (.inr t) = .inl i → b t = ![β] i) ∧
-        (∀ j s, repR.1.2 (.inl j) = .inr s → lor s = μ j)) ↔
+    ((∀ i t, repR.val.1 (.inl i) = .inr t → a t = ![α] i) ∧
+        (∀ t i, repR.val.1 (.inr t) = .inl i → b t = ![β] i) ∧
+        (∀ j s, repR.val.2 (.inl j) = .inr s → lor s = μ j)) ↔
       a (fvK kindsGggg 3) = α ∧ b (fvK kindsGggg 0) = β := by
-  have h1 : ∀ t, repR.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGggg 3 := by decide +kernel
-  have h2 : ∀ t, repR.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggg 0 := by decide +kernel
+  have h1 : ∀ t, repR.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGggg 3 := by decide +kernel
+  have h2 : ∀ t, repR.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggg 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, forall_eq, IsEmpty.forall_iff, and_true,
     Matrix.cons_val_zero]
 
@@ -235,9 +235,9 @@ theorem amplitudeNumerator_repR (P : Params) (pIn : Fin 1 → Fin 4 → ℝ)
     vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggg 2 = .gauge from rfl),
     vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggg 3 = .gauge from rfl),
     t1, t2, t3, h1, h2]
-  simp only [show rf1.1 = fvK kindsGggg 1 from rfl, show rf2.1 = fvK kindsGggg 2 from rfl,
-    show rf3.1 = fvK kindsGggg 3 from rfl, show rg1.1 = psK kindsGggg 0 0 from rfl,
-    show rg2.1 = psK kindsGggg 1 0 from rfl, psK, fvK, QED.TwoLoop.Insertion.zeroFlavoring,
+  simp only [show rf1.val = fvK kindsGggg 1 from rfl, show rf2.val = fvK kindsGggg 2 from rfl,
+    show rf3.val = fvK kindsGggg 3 from rfl, show rg1.val = psK kindsGggg 0 0 from rfl,
+    show rg2.val = psK kindsGggg 1 0 from rfl, psK, fvK, QED.TwoLoop.Insertion.zeroFlavoring,
     Params.mass,
     Matrix.cons_val_zero, wR, pvEta]
   ring
@@ -250,12 +250,12 @@ theorem x_tails : xf1.tail = fvK kindsGggg 0 ∧ xf2.tail = fvK kindsGggg 1 ∧
 theorem x_cond (a b : Wick.FermionVertex kindsGggg → Fin 4) (lor : Wick.PhotonSlot kindsGggg →
   Fin 4)
     (α β : Fin 4) (μ : Fin 0 → Fin 4) :
-    ((∀ i t, repX.1.1 (.inl i) = .inr t → a t = ![α] i) ∧
-        (∀ t i, repX.1.1 (.inr t) = .inl i → b t = ![β] i) ∧
-        (∀ j s, repX.1.2 (.inl j) = .inr s → lor s = μ j)) ↔
+    ((∀ i t, repX.val.1 (.inl i) = .inr t → a t = ![α] i) ∧
+        (∀ t i, repX.val.1 (.inr t) = .inl i → b t = ![β] i) ∧
+        (∀ j s, repX.val.2 (.inl j) = .inr s → lor s = μ j)) ↔
       a (fvK kindsGggg 3) = α ∧ b (fvK kindsGggg 0) = β := by
-  have h1 : ∀ t, repX.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGggg 3 := by decide +kernel
-  have h2 : ∀ t, repX.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggg 0 := by decide +kernel
+  have h1 : ∀ t, repX.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGggg 3 := by decide +kernel
+  have h2 : ∀ t, repX.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggg 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, forall_eq, IsEmpty.forall_iff, and_true,
     Matrix.cons_val_zero]
 
@@ -290,9 +290,9 @@ theorem amplitudeNumerator_repX (P : Params) (pIn : Fin 1 → Fin 4 → ℝ)
     vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggg 2 = .gauge from rfl),
     vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggg 3 = .gauge from rfl),
     t1, t2, t3, h1, h2]
-  simp only [show xf1.1 = fvK kindsGggg 1 from rfl, show xf2.1 = fvK kindsGggg 2 from rfl,
-    show xf3.1 = fvK kindsGggg 3 from rfl, show xg1.1 = psK kindsGggg 0 0 from rfl,
-    show xg2.1 = psK kindsGggg 1 0 from rfl, psK, fvK, QED.TwoLoop.Insertion.zeroFlavoring,
+  simp only [show xf1.val = fvK kindsGggg 1 from rfl, show xf2.val = fvK kindsGggg 2 from rfl,
+    show xf3.val = fvK kindsGggg 3 from rfl, show xg1.val = psK kindsGggg 0 0 from rfl,
+    show xg2.val = psK kindsGggg 1 0 from rfl, psK, fvK, QED.TwoLoop.Insertion.zeroFlavoring,
     Params.mass,
     Matrix.cons_val_zero, wX, pvEta]
   ring

@@ -211,7 +211,7 @@ lemma cover_deriv {D V : Set ℂ} (hD : IsOpen D) {P : ℂ → ℂ} (hP : Differ
     MLC.Koebe.deriv_ne_zero_of_injOn
       (hD.isOpenEmbedding_subtypeVal.isOpenMap _ e.open_source) (hP.mono ?_) ?_
       (⟨_, he, rfl⟩ : z ∈ (↑) '' e.source)
-  · rintro _ ⟨y, -, rfl⟩; exact y.2
+  · rintro _ ⟨y, -, rfl⟩; exact y.property
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     exact congrArg _ (e.injOn hx hy (by rw [← heq]; exact Subtype.ext hxy))
 

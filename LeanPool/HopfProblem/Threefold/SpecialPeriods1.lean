@@ -60,7 +60,7 @@ private theorem SpecialPeriods.CuspFamily.mem_puncturedDisc (ε : ℝ) (t : ℂ)
     t ∈ puncturedDisc ε ↔ ‖t‖ < ε ∧ t ≠ 0 := by simp [puncturedDisc, Metric.mem_ball]
 
 private def SpecialPeriods.CuspFamily.baseExponential (ε : ℝ) (s : LogBase ε) : puncturedDisc ε :=
-  ⟨CuspUniformization.exponential s, s.2, CuspUniformization.exponential_ne_zero s⟩
+  ⟨CuspUniformization.exponential s, s.property, CuspUniformization.exponential_ne_zero s⟩
 
 private theorem SpecialPeriods.CuspFamily.baseExponential_surjective (ε : ℝ) :
     Function.Surjective (baseExponential ε) := by
@@ -69,9 +69,9 @@ private theorem SpecialPeriods.CuspFamily.baseExponential_surjective (ε : ℝ) 
     ⟨CuspUniformization.logarithm t,
       by
       change CuspUniformization.exponential (CuspUniformization.logarithm t) ∈ Metric.ball 0 ε
-      rw [CuspUniformization.exponential_logarithm t.2.2]
-      exact t.2.1⟩
-  exact ⟨s, Subtype.ext (CuspUniformization.exponential_logarithm t.2.2)⟩
+      rw [CuspUniformization.exponential_logarithm t.property.2]
+      exact t.property.1⟩
+  exact ⟨s, Subtype.ext (CuspUniformization.exponential_logarithm t.property.2)⟩
 
 private theorem SpecialPeriods.CuspFamily.exponential_sub_int (s : ℂ) (k : ℤ) :
     CuspUniformization.exponential (s - k) = CuspUniformization.exponential s := by
@@ -84,7 +84,7 @@ private def
     by
     change CuspUniformization.exponential ((s : ℂ) - k) ∈ Metric.ball 0 ε
     rw [exponential_sub_int]
-    exact s.2⟩
+    exact s.property⟩
 
 @[simp]
 private theorem SpecialPeriods.CuspFamily.logBaseTranslate_coe (ε : ℝ) (k : ℤ) (s : LogBase ε) :
@@ -248,14 +248,14 @@ private instance SpecialPeriods.CuspFamily.logBaseProductManifold (ε : ℝ) :
 private def SpecialPeriods.CuspFamily.logCoverProductEquiv (ε : ℝ) :
     CuspUniformization.LogCover ε ≃ (LogBase ε × ComplexPlane₂)
     where
-  toFun p := (⟨p.1.1, p.2⟩, p.1.2)
-  invFun p := ⟨((p.1 : ℂ), p.2), p.1.2⟩
+  toFun p := (⟨p.val.1, p.property⟩, p.val.2)
+  invFun p := ⟨((p.1 : ℂ), p.2), p.1.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
 @[simp]
 private theorem SpecialPeriods.CuspFamily.logCoverProductEquiv_snd (ε : ℝ)
-    (p : CuspUniformization.LogCover ε) : (logCoverProductEquiv ε p).2 = p.1.2 :=
+    (p : CuspUniformization.LogCover ε) : (logCoverProductEquiv ε p).2 = p.val.2 :=
   rfl
 
 private theorem SpecialPeriods.CuspFamily.logCoverProductEquiv_holomorphic (ε : ℝ) :
@@ -263,22 +263,23 @@ private theorem SpecialPeriods.CuspFamily.logCoverProductEquiv_holomorphic (ε :
       (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) ω (logCoverProductEquiv ε) := by
   have hb :
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ℂ) ω
-      (fun p : CuspUniformization.LogCover ε => p.1.1) :=
+      (fun p : CuspUniformization.LogCover ε => p.val.1) :=
     contDiff_fst.contMDiff.comp contMDiff_subtypeVal
   have hb' :
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ℂ) ω
-      (fun p : CuspUniformization.LogCover ε => (⟨p.1.1, p.2⟩ : LogBase ε)) := by
+      (fun p : CuspUniformization.LogCover ε => (⟨p.val.1, p.property⟩ : LogBase ε)) := by
     intro p
     have he :
       ContMDiffAt (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ℂ) ω
-          (Subtype.val ∘ fun q : CuspUniformization.LogCover ε => (⟨q.1.1, q.2⟩ : LogBase ε)) p ↔
+          (Subtype.val ∘ fun q : CuspUniformization.LogCover ε => (⟨q.val.1,
+              q.property⟩ : LogBase ε)) p ↔
         ContMDiffAt (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ℂ) ω
-          (fun q : CuspUniformization.LogCover ε => (⟨q.1.1, q.2⟩ : LogBase ε)) p :=
+          (fun q : CuspUniformization.LogCover ε => (⟨q.val.1, q.property⟩ : LogBase ε)) p :=
       ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
     exact he.mp (hb p)
   have hz :
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ComplexPlane₂)
-      ω (fun p : CuspUniformization.LogCover ε => p.1.2) :=
+      ω (fun p : CuspUniformization.LogCover ε => p.val.2) :=
     contDiff_snd.contMDiff.comp contMDiff_subtypeVal
   rw [modelWithCornersSelf_prod]
   exact hb'.prodMk hz
@@ -349,7 +350,7 @@ private theorem
     (s : SpecialPeriods.CuspFamily.LogBase D.radius) :
     Real.log ‖CuspUniformization.exponential (s : ℂ)‖ < 0 :=
   Real.log_neg (norm_pos_iff.mpr (CuspUniformization.exponential_ne_zero _))
-    (((SpecialPeriods.CuspFamily.mem_logBase _ _).mp s.2).trans D.radius_lt_one)
+    (((SpecialPeriods.CuspFamily.mem_logBase _ _).mp s.property).trans D.radius_lt_one)
 
 private theorem
     SpecialPeriods.CuspFamily.Data.logarithmic_drift (D : SpecialPeriods.CuspFamily.Data)
@@ -358,7 +359,7 @@ private theorem
         (ToricSpace.driftMatrix D.correction (CuspUniformization.exponential (s : ℂ))) ≤
       -Real.log ‖CuspUniformization.exponential (s : ℂ)‖ / 4 :=
   D.smallDrift _ (norm_pos_iff.mpr (CuspUniformization.exponential_ne_zero _))
-    ((SpecialPeriods.CuspFamily.mem_logBase _ _).mp s.2)
+    ((SpecialPeriods.CuspFamily.mem_logBase _ _).mp s.property)
 
 private def SpecialPeriods.CuspFamily.Data.point (D : SpecialPeriods.CuspFamily.Data)
     (s : SpecialPeriods.CuspFamily.LogBase D.radius) : PeriodDomain :=
@@ -373,7 +374,7 @@ private theorem SpecialPeriods.CuspFamily.Data.correction_entry_holomorphic
   have hC :
     ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ω
       (fun t => D.correction t i j) (CuspUniformization.exponential (s : ℂ)) :=
-    ((D.holomorphic i j).contDiffAt (Metric.isOpen_ball.mem_nhds s.2)).contMDiffAt
+    ((D.holomorphic i j).contDiffAt (Metric.isOpen_ball.mem_nhds s.property)).contMDiffAt
   exact
     hC.comp s
       ((CuspUniformization.exponential_holomorphic.contMDiff.comp
@@ -417,7 +418,7 @@ private def SpecialPeriods.CuspFamily.Data.familyCover (D : SpecialPeriods.CuspF
 private theorem
     SpecialPeriods.CuspFamily.Data.familyCover_apply (D : SpecialPeriods.CuspFamily.Data)
     (x : CuspUniformization.LogCover D.radius) :
-    D.familyCover x = D.periods.quotientMap (⟨x.1.1, x.2⟩, x.1.2) :=
+    D.familyCover x = D.periods.quotientMap (⟨x.val.1, x.property⟩, x.val.2) :=
   rfl
 
 private theorem SpecialPeriods.CuspFamily.Data.familyCover_surjective
@@ -474,41 +475,42 @@ private theorem
     SpecialPeriods.CuspFamily.Data.familyCover_eq_iff (D : SpecialPeriods.CuspFamily.Data)
     (x y : CuspUniformization.LogCover D.radius) :
     D.familyCover x = D.familyCover y ↔
-      x.1.1 = y.1.1 ∧
+      x.val.1 = y.val.1 ∧
         ∃ m n : Fin 2 → ℤ,
-          x.1.2 =
-            y.1.2 + (fun i => (m i : ℂ)) +
-              CuspUniformization.logarithmicPeriod D.correction y.1.1 *ᵥ (fun i => (n i : ℂ)) := by
-  let s : SpecialPeriods.CuspFamily.LogBase D.radius := ⟨y.1.1, y.2⟩
+          x.val.2 =
+            y.val.2 + (fun i => (m i : ℂ)) +
+              CuspUniformization.logarithmicPeriod D.correction y.val.1 *ᵥ (fun i =>
+                  (n i : ℂ)) := by
+  let s : SpecialPeriods.CuspFamily.LogBase D.radius := ⟨y.val.1, y.property⟩
   have hlat :
     (D.periods.point s).lattice =
-      (CuspUniformization.periodData D.correction y.1.1 (D.logarithmic_height s)
+      (CuspUniformization.periodData D.correction y.val.1 (D.logarithmic_height s)
           (D.logarithmic_drift s)).lattice := by
     exact
-      (SpecialPeriods.cusp_period_lattice_eq D.μ D.b D.h (D.point s) y.1.1 rfl rfl rfl
+      (SpecialPeriods.cusp_period_lattice_eq D.μ D.b D.h (D.point s) y.val.1 rfl rfl rfl
           (D.logarithmic_height s) (D.logarithmic_drift s)).symm
   rw [familyCover_apply, familyCover_apply, D.quotientMap_eq_iff]
   change
-    (⟨x.1.1, x.2⟩ : SpecialPeriods.CuspFamily.LogBase D.radius) = s ∧
-        x.1.2 - y.1.2 ∈ (D.periods.point s).lattice ↔
+    (⟨x.val.1, x.property⟩ : SpecialPeriods.CuspFamily.LogBase D.radius) = s ∧
+        x.val.2 - y.val.2 ∈ (D.periods.point s).lattice ↔
       _
   rw [hlat, FullPeriodMatrix.mem_lattice_iff]
   constructor
   · rintro ⟨hs, m, n, hmn⟩
     refine ⟨congrArg Subtype.val hs, m, n, ?_⟩
     change
-      x.1.2 - y.1.2 =
+      x.val.2 - y.val.2 =
         (fun i => (m i : ℂ)) +
-          CuspUniformization.logarithmicPeriod D.correction y.1.1 *ᵥ (fun i => (n i : ℂ)) at hmn
+          CuspUniformization.logarithmicPeriod D.correction y.val.1 *ᵥ (fun i => (n i : ℂ)) at hmn
     rw [sub_eq_iff_eq_add] at hmn
     rw [hmn]
     abel
   · rintro ⟨hs, m, n, hmn⟩
     refine ⟨Subtype.ext hs, m, n, ?_⟩
     change
-      x.1.2 - y.1.2 =
+      x.val.2 - y.val.2 =
         (fun i => (m i : ℂ)) +
-          CuspUniformization.logarithmicPeriod D.correction y.1.1 *ᵥ (fun i => (n i : ℂ))
+          CuspUniformization.logarithmicPeriod D.correction y.val.1 *ᵥ (fun i => (n i : ℂ))
     rw [hmn]
     abel
 
@@ -788,15 +790,15 @@ private theorem SpecialPeriods.CuspFamily.Data.familyCover_logarithmicShift
         (SpecialPeriods.CuspFamily.logCoverProductEquiv D.radius x) := by
     apply Prod.ext
     · apply Subtype.ext
-      change x.1.1 + (k : ℂ) = x.1.1 - ((-k : ℤ) : ℂ)
+      change x.val.1 + (k : ℂ) = x.val.1 - ((-k : ℤ) : ℂ)
       simp only [Int.cast_neg, sub_neg_eq_add]
     · simp only [SpecialPeriods.CuspFamily.logCoverProductEquiv_snd,
         CuspUniformization.logCoverTransform_coe, CuspUniformization.logDeckTransform_snd,
         Pi.zero_apply, Int.cast_zero, ofAdd_neg]
       change
-        x.1.2 + (0 : ComplexPlane₂) +
-            CuspUniformization.logarithmicPeriod D.correction x.1.1 *ᵥ 0 =
-          x.1.2
+        x.val.2 + (0 : ComplexPlane₂) +
+            CuspUniformization.logarithmicPeriod D.correction x.val.1 *ᵥ 0 =
+          x.val.2
       rw [add_zero, Matrix.mulVec_zero, add_zero]
   change D.periods.quotientMap (SpecialPeriods.CuspFamily.logCoverProductEquiv D.radius _) = _
   rw [he, D.complexLift_quotientMap]
@@ -809,7 +811,7 @@ private theorem
       D.familyCover x := by
   apply (D.familyCover_eq_iff _ x).mpr
   refine ⟨?_, m, n, rfl⟩
-  change x.1.1 + ((0 : ℤ) : ℂ) = x.1.1
+  change x.val.1 + ((0 : ℤ) : ℂ) = x.val.1
   simp
 
 private theorem
@@ -966,7 +968,7 @@ private theorem SpecialPeriods.CuspFamily.Data.iteratedCover_isLocalDiffeomorph
 @[simp]
 private theorem SpecialPeriods.CuspFamily.Data.projection_iteratedCover
     (D : SpecialPeriods.CuspFamily.Data) (x : CuspUniformization.LogCover D.radius) :
-    (D.projection (D.iteratedCover x) : ℂ) = CuspUniformization.exponential x.1.1 :=
+    (D.projection (D.iteratedCover x) : ℂ) = CuspUniformization.exponential x.val.1 :=
   rfl
 
 end Mathoverflow1973

@@ -42,13 +42,13 @@ multiplicities pass `PadCrit`. -/
 theorem jointEnergyFirstIntegrable_nsLines (P : Params) (Φ : Lepton.Flavors F) (hε : 0 < P.ε)
     (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4)
     (pOut pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (G : ZL C → List ℝ)
-    (g : Line C → ℕ) (hG : ∀ x, (G x).length = 1 + g x.1)
+    (g : Line C → ℕ) (hG : ∀ x, (G x).length = 1 + g x.val)
     (hg : ∀ l, isZL C l = false → g l = 0)
     (hcrit : PadCrit (rowOf C) (fun l => baseN C l + g l) (baseD C (nsE α β C))) (z : ℂ) :
     QED.TwoLoop.jointEnergyFirstIntegrable 2 fun ℓ =>
       z * ((∏ l, (nsNum P Φ C α β lor l (lineMomentum₂ C pOut pIn kIn ℓ l) *
         dProd P.ε (nsMs P Φ C l) (lineMomentum₂ C pOut pIn kIn ℓ l))) *
-        ∏ x : ZL C, dProd P.ε (G x) (lineMomentum₂ C pOut pIn kIn ℓ x.1)) := by
+        ∏ x : ZL C, dProd P.ε (G x) (lineMomentum₂ C pOut pIn kIn ℓ x.val)) := by
   classical
   rw [← length_nsMs_zExt P Φ G g hG hg] at hcrit
   have h := jointEnergyFirstIntegrable_lines_pad (rowOf C) (extPart C pOut pIn kIn)
@@ -95,7 +95,7 @@ theorem jointEnergyFirstIntegrable_nsTerm (P : Params) (Φ : Lepton.Flavors F)
     (hPV₁ : ∀ b, rep b = b → ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f = 0)
     (hPV₂ : ∀ b, rep b = b →
       ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f * Φ.mass f ^ 2 = 0)
-    (hε : 0 < P.ε) (hκ : ∀ t, κ t = .gauge) (hZ : ∀ x, isZ (zOf C) (C.1.1 x) = isZ (zOf C) x)
+    (hε : 0 < P.ε) (hκ : ∀ t, κ t = .gauge) (hZ : ∀ x, isZ (zOf C) (C.val.1 x) = isZ (zOf C) x)
     (hr : (zSet C).card ≤ 4) (hpat : AllPatOK C) (pOut pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin nA → Fin 4 → ℝ) (αOut βIn : Fin 1 → Fin 4) (μ : Fin nA → Fin 4)
     (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4) (z : ℂ) :
@@ -122,7 +122,7 @@ theorem jointEnergyFirstIntegrable_nsTerm (P : Params) (Φ : Lepton.Flavors F)
     · exact h0 (by omega)
     · exact (h2 (by omega)).2
   set k : ZL C → (Fin 2 → Fin 4 → ℝ) → Fin 4 → ℝ :=
-    fun x ℓ => lineMomentum₂ C pOut pIn kIn ℓ x.1 with hk
+    fun x ℓ => lineMomentum₂ C pOut pIn kIn ℓ x.val with hk
   set W : (Fin 2 → Fin 4 → ℝ) → ℂ := fun ℓ =>
     ∏ l, (nsNum P Φ C α β lor l (lineMomentum₂ C pOut pIn kIn ℓ l) *
       dProd P.ε (nsMs P Φ C l) (lineMomentum₂ C pOut pIn kIn ℓ l)) with hW
@@ -135,13 +135,13 @@ theorem jointEnergyFirstIntegrable_nsTerm (P : Params) (Φ : Lepton.Flavors F)
     intro i hi X b z'
     simp only [hE, hi, ↓reduceIte, zero_mul, mul_zero]
     exact jointEnergyFirstIntegrable_zero_fun'
-  have hmemZ : ∀ x : ZL C, x.1 ∈ zSet C := fun x => by
+  have hmemZ : ∀ x : ZL C, x.val ∈ zSet C := fun x => by
     simp only [zSet, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact x.2
+    exact x.property
   have hgZ : ∀ (x : ZL C) (c : ℕ) (l : Line C), isZL C l = false →
-      (if l = x.1 then c else 0) = 0 := fun x c l hl => by
+      (if l = x.val then c else 0) = 0 := fun x c l hl => by
     refine ite_eq_right_iff.mpr fun h => ?_
-    rw [h, x.2] at hl
+    rw [h, x.property] at hl
     exact Bool.noConfusion hl
   -- two extra lines on one loop line
   have key₀₁ : ∀ i, (j = i → MultiOK C (nsE α β C)) → ∀ b (M : ℝ) (z' : ℂ) (l : ZL C),
@@ -151,14 +151,14 @@ theorem jointEnergyFirstIntegrable_nsTerm (P : Params) (Φ : Lepton.Flavors F)
     intro i hi b M z' l
     by_cases hji : j = i
     · have h := hL (fun x => 0 :: (if x = l then [0, M] else []))
-        (fun l' => if l' = l.1 then 2 else 0)
+        (fun l' => if l' = l.val then 2 else 0)
         (fun x => by
           by_cases hx : x = l
           · subst hx
             simp
-          · have hx' : x.1 ≠ l.1 := fun h => hx (Subtype.ext h)
+          · have hx' : x.val ≠ l.val := fun h => hx (Subtype.ext h)
             simp [hx, hx'])
-        (hgZ l 2) ((hi hji).1 l.1 (hmemZ l)) (z' * (z * K))
+        (hgZ l 2) ((hi hji).1 l.val (hmemZ l)) (z' * (z * K))
       refine (congrArg _ (funext fun ℓ => ?_)).mp h
       rw [prod_dProd_one P.ε (fun x => k x ℓ) l [0, M]]
       simp only [hE, hji, ↓reduceIte, dProd_cons, dProd_nil, mul_one, hk]
@@ -172,7 +172,7 @@ theorem jointEnergyFirstIntegrable_nsTerm (P : Params) (Φ : Lepton.Flavors F)
     intro i hi b M z' S hS
     by_cases hji : j = i
     · set S' := S.map (Function.Embedding.subtype fun l => isZL C l = true) with hS'
-      have hmem : ∀ x : ZL C, x.1 ∈ S' ↔ x ∈ S := fun x =>
+      have hmem : ∀ x : ZL C, x.val ∈ S' ↔ x ∈ S := fun x =>
         Finset.mem_map' (Function.Embedding.subtype fun l => isZL C l = true)
       have h := hL (fun x => 0 :: (if x ∈ S then [M] else []))
         (fun l' => if l' ∈ S' then 1 else 0)
@@ -180,7 +180,7 @@ theorem jointEnergyFirstIntegrable_nsTerm (P : Params) (Φ : Lepton.Flavors F)
         (fun l' hl' => by
           refine ite_eq_right_iff.mpr fun hm => ?_
           obtain ⟨x, -, rfl⟩ := Finset.mem_map.mp hm
-          simp only [Function.Embedding.coe_subtype, x.2, Bool.true_eq_false] at hl')
+          simp only [Function.Embedding.coe_subtype, x.property, Bool.true_eq_false] at hl')
         ((hi hji).2 S' (Finset.mem_powerset.mpr fun l hl => by
             obtain ⟨x, -, rfl⟩ := Finset.mem_map.mp hl
             exact hmemZ x)
@@ -202,14 +202,14 @@ theorem jointEnergyFirstIntegrable_nsTerm (P : Params) (Φ : Lepton.Flavors F)
     (fun b z' l => by
       by_cases hj1 : j = 1
       · have h := hL (fun x => 0 :: (if x = l then [0] else []))
-          (fun l' => if l' = l.1 then 1 else 0)
+          (fun l' => if l' = l.val then 1 else 0)
           (fun x => by
             by_cases hx : x = l
             · subst hx
               simp
-            · have hx' : x.1 ≠ l.1 := fun h => hx (Subtype.ext h)
+            · have hx' : x.val ≠ l.val := fun h => hx (Subtype.ext h)
               simp [hx, hx'])
-          (hgZ l 1) ((h2 (by omega)).1 l.1 (hmemZ l)) (z' * (z * K))
+          (hgZ l 1) ((h2 (by omega)).1 l.val (hmemZ l)) (z' * (z * K))
         refine (congrArg _ (funext fun ℓ => ?_)).mp h
         rw [prod_dProd_one P.ε (fun x => k x ℓ) l [0]]
         simp only [hE, hj1, ↓reduceIte, dProd_cons, dProd_nil, mul_one, hk]

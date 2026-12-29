@@ -40,7 +40,7 @@ lemma exists_line_stabilizer_log {E} [Field E] [NumberField E] {w : FinPlace E} 
   have ⟨l, hz⟩ : ∃ l : _ →* Multiplicative (ZMod m), l (Λ u) = .ofAdd 1 :=
     ⟨_, (@K _ _ u rfl rfl).rec (monoidHomOfForallMemZpowers_apply_gen hu
     (by simpa [orderOf_eq_card_of_forall_mem_zpowers hu, card_units, ← card_ResField] using! hm))⟩
-  let a := l.comp (⟨⟨(·.1 0 0), by simp⟩, fun _ h ↦ Matrix.mul_apply.trans
+  let a := l.comp (⟨⟨(·.val 0 0), by simp⟩, fun _ h ↦ Matrix.mul_apply.trans
     (Fintype.sum_eq_single 0 fun x hx ↦ by
     simp [@h.property x 0 (by simpa [Fin.pos_iff_ne_zero] using hx)])⟩ : H →* _).toHomUnits;
         let d :=

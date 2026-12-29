@@ -172,10 +172,10 @@ theorem test_pair (hDC : Pseudo.DiskChart) (hS : Annul.Schoenflies)
                         (Icc (Z.c ℓ' (nrun Z m ℓ' j').1) (Z.d ℓ' (nrun Z m ℓ' j').2)) ∧
                       (∀ y ∈ Icc (Z.c ℓ' (nrun Z m ℓ' j').1) (Z.d ℓ' (nrun Z m ℓ' j').2),
                           w y ∈ S r ∧ G (w y) = lp D.qh (ℓ', y)) ∧
-                        (((w (Z.c ℓ' (nrun Z m ℓ' j').1)).im / r ≤ t / h Y.1.1 ∧
-                            (Θ (w (Z.d ℓ' (nrun Z m ℓ' j').2))).im / r' ≤ t / h Y'.1.1) ∨
-                          ((Θ (w (Z.c ℓ' (nrun Z m ℓ' j').1))).im / r' ≤ t / h Y'.1.1 ∧
-                            (w (Z.d ℓ' (nrun Z m ℓ' j').2)).im / r ≤ t / h Y.1.1)) :=
+                        (((w (Z.c ℓ' (nrun Z m ℓ' j').1)).im / r ≤ t / h Y.val.1 ∧
+                            (Θ (w (Z.d ℓ' (nrun Z m ℓ' j').2))).im / r' ≤ t / h Y'.val.1) ∨
+                          ((Θ (w (Z.c ℓ' (nrun Z m ℓ' j').1))).im / r' ≤ t / h Y'.val.1 ∧
+                            (w (Z.d ℓ' (nrun Z m ℓ' j').2)).im / r ≤ t / h Y.val.1)) :=
   by
   have hq := AlignActual.nrun_runs Z hj
   have hY : Y ∈ Ct R m := h1 ▸ (Z.mem_runs.1 hq).2.1

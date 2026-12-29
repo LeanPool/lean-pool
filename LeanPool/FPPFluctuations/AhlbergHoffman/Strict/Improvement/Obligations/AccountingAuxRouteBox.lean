@@ -51,7 +51,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 def Tracks (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (ℓ : Bool × ℤ) : Prop :=
   ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n 0 ℓ) w) u -
     (1 / (n : ℝ)) • toPlane (gridRoad g n 0 ℓ).shift -
-    (copyWalk π (gridRoad g n 0 ℓ) w).1.2 u • copyDirection g (gridRoad g n 0 ℓ))‖ ≤
+    (copyWalk π (gridRoad g n 0 ℓ) w).val.2 u • copyDirection g (gridRoad g n 0 ℓ))‖ ≤
       (g.s : ℝ) / 1000
 
 /-- The rounding of the origins of all grid roads is exact. -/
@@ -83,9 +83,11 @@ clock and the transverse coordinate within `4r/3` of the label. -/
 theorem vertex_ab (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (ℓ : Bool × ℤ) (hex : ExactShifts
 g n)
     (ht : Tracks π w ℓ) (k : ℤ) :
-    |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 k)) (cond ℓ.1 1 0) -
-        (copyWalk π (gridRoad g n 0 ℓ) w).1.2 k| ≤ 4 / 3 * ((g.s : ℝ) / 1000) ∧
-      |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 k)) (cond ℓ.1 0 1)
+    |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 k))
+        (cond ℓ.1 1 0) -
+        (copyWalk π (gridRoad g n 0 ℓ) w).val.2 k| ≤ 4 / 3 * ((g.s : ℝ) / 1000) ∧
+      |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 k))
+          (cond ℓ.1 0 1)
       - ℓ.2| ≤
         4 / 3 * ((g.s : ℝ) / 1000) := by
   obtain ⟨b, j⟩ := ℓ
@@ -115,10 +117,11 @@ coordinate of `z` and its label within `S/2 + 1` of the transverse coordinate. -
 theorem vertex_mem_box (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (ℓ : Bool × ℤ) (hex :
 ExactShifts g n)
     (ht : Tracks π w ℓ) (S : ℕ) (z : ℤ × ℤ) (k : ℤ)
-    (hl : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 k - (longitudinal ℓ.1 z : ℝ)| ≤ ((S / 2 : ℕ) : ℝ) +
+    (hl : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 k - (longitudinal ℓ.1 z : ℝ)| ≤
+        ((S / 2 : ℕ) : ℝ) +
     1)
     (hτ : |(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ ((S / 2 : ℕ) : ℝ) + 1) :
-    (copyWalk π (gridRoad g n 0 ℓ) w).1.1 k ∈ boxVertices g n S z := by
+    (copyWalk π (gridRoad g n 0 ℓ) w).val.1 k ∈ boxVertices g n S z := by
   intro i
   obtain ⟨h1, h2⟩ := vertex_ab π w ℓ hex ht k
   have hδ := delta_le_one g
@@ -138,20 +141,21 @@ in a window inside `[long - S/2 - 1, long + S/2 + 1]`. -/
 theorem piece_mem_box (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (ℓ : Bool × ℤ) (hex :
 ExactShifts g n)
     (ht : Tracks π w ℓ) (S : ℕ) (z : ℤ × ℤ) {a₁ a₂ : ℤ} {L U : ℝ}
-    (hL : L ≤ (copyWalk π (gridRoad g n 0 ℓ) w).1.2 a₁) (hU : (copyWalk π (gridRoad g n 0 ℓ) w).1.2
+    (hL : L ≤ (copyWalk π (gridRoad g n 0 ℓ) w).val.2 a₁) (hU : (copyWalk π
+        (gridRoad g n 0 ℓ) w).val.2
     a₂ ≤ U)
     (hLb : (longitudinal ℓ.1 z : ℝ) - ((S / 2 : ℕ) : ℝ) - 1 ≤ L)
     (hUb : U ≤ (longitudinal ℓ.1 z : ℝ) + ((S / 2 : ℕ) : ℝ) + 1)
     (hτ : |(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ ((S / 2 : ℕ) : ℝ) + 1) (k : ℤ) (hk₁ : a₁ ≤ k) (hk₂
     : k ≤ a₂) :
-    (copyWalk π (gridRoad g n 0 ℓ) w).1.1 k ∈ boxVertices g n S z := by
+    (copyWalk π (gridRoad g n 0 ℓ) w).val.1 k ∈ boxVertices g n S z := by
   refine vertex_mem_box π w ℓ hex ht S z k ?_ hτ
-  have hmono := (copyWalk π (gridRoad g n 0 ℓ) w).2.2.1
-  have c1 : (copyWalk π (gridRoad g n 0 ℓ) w).1.2 (a₁ : ℝ) ≤
-      (copyWalk π (gridRoad g n 0 ℓ) w).1.2 (k : ℝ) :=
+  have hmono := (copyWalk π (gridRoad g n 0 ℓ) w).property.2.1
+  have c1 : (copyWalk π (gridRoad g n 0 ℓ) w).val.2 (a₁ : ℝ) ≤
+      (copyWalk π (gridRoad g n 0 ℓ) w).val.2 (k : ℝ) :=
     hmono (by exact_mod_cast hk₁)
-  have c2 : (copyWalk π (gridRoad g n 0 ℓ) w).1.2 (k : ℝ) ≤
-      (copyWalk π (gridRoad g n 0 ℓ) w).1.2 (a₂ : ℝ) :=
+  have c2 : (copyWalk π (gridRoad g n 0 ℓ) w).val.2 (k : ℝ) ≤
+      (copyWalk π (gridRoad g n 0 ℓ) w).val.2 (a₂ : ℝ) :=
     hmono (by exact_mod_cast hk₂)
   rw [abs_le]
   constructor <;> linarith

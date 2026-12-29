@@ -107,8 +107,8 @@ lemma kernel_compact : HasCompactSupport (s.kernel h) := by
 
 lemma kernel_left (k : rots 𝕜) (g : GL2 𝕜) :
     s.kernel h ((k:GL2 𝕜)⁻¹ * g) = s.χ k * s.kernel h g := by
-  simp only [kernel, recipe, depth_mul, depth_orth (inv_mem k.2.1), zero_add,
-    radial_orth_mul _ (inv_mem k.2.1), s.left]
+  simp only [kernel, recipe, depth_mul, depth_orth (inv_mem k.property.1), zero_add,
+    radial_orth_mul _ (inv_mem k.property.1), s.left]
   ring
 
 lemma kernel_inv (g : GL2 𝕜) : s.kernel h g⁻¹ = conj (s.kernel h g) := by
@@ -184,7 +184,7 @@ def day : Shade ℝ where
   ne h := by rw [onPos_eq h]; simp
   χ _ := 1
   conj_χ _ := by simp
-  left k _ := onPos_left (inv_mem k.2.2) (by simp)
+  left k _ := onPos_left (inv_mem k.property.2) (by simp)
   inv _ := onPos_inv fun _ ↦ by simp
   twist _ := by simp [onPos, det_snap]
   val _ := 1
@@ -200,8 +200,9 @@ def night : Shade ℝ where
   zero h := onPos_zero h _
   ne h := by rw [onPos_eq h]; exact spin_ne h
   χ k := (letter k)⁻¹
-  conj_χ k := by rw [map_inv₀, letter_conj k.2]
-  left k _ := onPos_left (inv_mem k.2.2) (by rw [spin_left _ (inv_mem k.2), letter_inv k.2])
+  conj_χ k := by rw [map_inv₀, letter_conj k.property]
+  left k _ := onPos_left (inv_mem k.property.2) (by rw [spin_left _ (inv_mem k.property),
+                                                      letter_inv k.property])
   inv _ := onPos_inv spin_inv
   twist _ := by simp [onPos, det_snap, spin_snap]
   val t := 2 * Real.cosh (t/2)

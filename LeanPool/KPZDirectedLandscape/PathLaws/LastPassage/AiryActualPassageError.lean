@@ -49,7 +49,7 @@ private abbrev bridgeResidual {x : ℝ} (hx : 0 < x) {k ℓ : ℕ} (hℓ : 0 < �
 private abbrev MeshSupport {x : ℝ} (hx : 0 < x) {k ℓ : ℕ} (hℓ : 0 < ℓ) (δ : ℝ)
     (p : GridSample x k ℓ) :=
   (∀ i j, bridgeResidual hx hℓ p i (meshNode x hx ℓ hℓ j) = 0) ∧
-  ∀ i r, (componentRows (adjacency δ p.1.1) (i, r)).card = 1 →
+  ∀ i r, (componentRows (adjacency δ p.1.val) (i, r)).card = 1 →
     (bridgeResidual hx hℓ p i).restrict (cell x ℓ r) = 0
 
 private theorem lift_grid_sample (k ℓ : ℕ) (x : ℝ) (hx : 0 < x) (hℓ : 0 < ℓ) (δ : ℝ)
@@ -134,7 +134,7 @@ private def extendSlab {x : ℝ} (hx : 0 < x) (w : C(Slab x, ℝ)) : C(ℝ, ℝ)
   w.comp ⟨projIcc 0 x hx.le, continuous_projIcc⟩
 private theorem extendSlab_apply {x : ℝ} (hx : 0 < x) (w : C(Slab x, ℝ)) (u : Slab x) :
     extendSlab hx w u = w u := by
-  change w (projIcc 0 x hx.le u) = w u; rw [projIcc_of_mem hx.le u.2]
+  change w (projIcc 0 x hx.le u) = w u; rw [projIcc_of_mem hx.le u.property]
 private theorem passage_congr_slab {m : ℕ} {x : ℝ} (hx : 0 < x) (f g : RowProfiles m)
     (h : ∀ i (u : Slab x), f i u = g i u) :
     lastPassage f (interval x hx) = lastPassage g (interval x hx) := by
@@ -149,7 +149,8 @@ private theorem passage_congr_slab {m : ℕ} {x : ℝ} (hx : 0 < x) (f g : RowPr
     refine Fin.cases ?_ (fun q => Fin.lastCases ?_ (fun i => ?_) q) q
     · simp [Simplex.withEndpoints, hx.le]
     · simp [Simplex.withEndpoints, hx.le]
-    · simpa [Simplex.withEndpoints] using (show t.val i ∈ Slab x from ⟨t.2.1.1 i, t.2.1.2 i⟩)
+    · simpa [Simplex.withEndpoints] using (show t.val i ∈ Slab x from ⟨t.property.1.1 i,
+          t.property.1.2 i⟩)
   exact congrArg₂ Sub.sub (h j ⟨_, hmem j.succ⟩) (h j ⟨_, hmem j.castSucc⟩)
 private def cellPoint {x : ℝ} (hx : 0 < x) {ℓ : ℕ} (hℓ : 0 < ℓ) (r : Fin ℓ)
     (u : Icc (meshTime x ℓ r.castSucc) (meshTime x ℓ r.succ)) : Slab x :=
@@ -173,7 +174,7 @@ private def wienerSlab (x : ℝ) {k : ℕ} (w : Fin k → C(ℝ≥0, ℝ)) (j : 
 private theorem measurable_wienerSlab (x : ℝ) (k : ℕ) :
     Measurable (wienerSlab x (k := k)) :=
   Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-    ((ContinuousMap.measurable_eval (⟨u.1, u.2.1⟩ : ℝ≥0)).comp
+    ((ContinuousMap.measurable_eval (⟨u.val, u.property.1⟩ : ℝ≥0)).comp
       (measurable_pi_apply i)).const_mul _
 private theorem sigma_embedding {S : ℕ → Type*} [∀ i, MeasurableSpace (S i)] (n : ℕ) :
     MeasurableEmbedding (Sigma.mk n : S n → Sigma S) := by
@@ -232,7 +233,7 @@ private theorem wiener_estimates (x : ℝ) (hx : 0 < x) :
     have he := passage_congr_slab hx (wienerProfiles x hx n (W n b))
       (fun i => Real.sqrt 2 • b i.rev.val) (fun i u => by
         rw [wienerProfiles, extendSlab_apply]
-        have he := forwardIncrementHalfPath_apply 0 (b i.rev.val) (⟨u.1, u.2.1⟩ : ℝ≥0)
+        have he := forwardIncrementHalfPath_apply 0 (b i.rev.val) (⟨u.val, u.property.1⟩ : ℝ≥0)
         rw [zero_add, hb, sub_zero] at he; exact congrArg (Real.sqrt 2 * ·) he)
     change (1 < |lastPassage (wienerProfiles x hx n (W n b)) (interval x hx) - center x n|) ↔ _
     rw [he]; simp only [center, rows, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one,
@@ -258,14 +259,14 @@ private theorem wiener_estimates (x : ℝ) (hx : 0 < x) :
             t.val / x ∈ Icc ((r.val : ℝ) / ℓ) ((r.val + 1 : ℝ) / ℓ) := by
           change _ ≤ _ ∧ _ ≤ _
           rw [le_div_iff₀ hx, div_le_iff₀ hx]
-          simpa [meshTime, div_mul_eq_mul_div] using t.2
+          simpa [meshTime, div_mul_eq_mul_div] using t.property
         refine ⟨i, r, v.val / x, u.val / x, hcell v, hcell u, ?_⟩
         have he (t : Icc (meshTime x ℓ r.castSucc) (meshTime x ℓ r.succ)) :
             Real.sqrt 2 * U i b (t.val / x) =
               (wienerSlab x (W n b) i (cellPoint hx hl r t)) / Real.sqrt x := by
           simp only [U, brownianAffinePath, reanchorPath, smul_apply, smul_eq_mul,
             ContinuousMap.comp_apply, ContinuousMap.coe_mk, mul_div_cancel₀ _ hx.ne', add_zero]
-          let v : ℝ≥0 := ⟨t.val, (cellPoint hx hl r t).2.1⟩
+          let v : ℝ≥0 := ⟨t.val, (cellPoint hx hl r t).property.1⟩
           change _ = Real.sqrt 2 * (forwardIncrementHalfPath 0 (b i.val)) v / Real.sqrt x
           rw [forwardIncrementHalfPath_apply, zero_add]
           change _ = Real.sqrt 2 * (b i.val t - b i.val 0) / Real.sqrt x; ring
@@ -386,7 +387,7 @@ private theorem deterministic_mesh {x : ℝ} (hx : 0 < x) (n : ℕ)
     have ht : meshTime x ℓ r.castSucc ≤ meshTime x ℓ r.succ := (meshTime_lt x hx ℓ hl r).le
     simpa only [meshTime, mul_comm x] using ht
   -- E:Mk and E:Xk use the slope bound and the incident rows in each floor box.
-  have hbound := passage_mesh_error_bounds x hx hl B H R X a a a a (meshGap n) p.1.1 N
+  have hbound := passage_mesh_error_bounds x hx hl B H R X a a a a (meshGap n) p.1.val N
     (fun i t => rfl) hnode ?_ (fun i r => hBo r i _ ⟨le_rfl, hnodes_le r⟩ _ ⟨hnodes_le r, le_rfl⟩)
     (fun i r => hWo r i _ ⟨le_rfl, hnodes_le r⟩ _ ⟨hnodes_le r, le_rfl⟩) hBo hWo ?_ ?_
   · have hr : (ℓ : ℝ) * (a + a) ≤ C := by
@@ -423,9 +424,9 @@ private theorem deterministic_mesh {x : ℝ} (hx : 0 < x) (n : ℕ)
     let b : Fin ℓ := ⟨ℓ - 1 - q.1.val, by have := q.1.isLt; omega⟩
     have hb : b.val + 1 = ℓ - q.1.val := by have := q.1.isLt; dsimp [b]; omega
     rw [← hb]
-    change incidentCount (meshGap n) p.1.1 (b, q.2) ≤ N
+    change incidentCount (meshGap n) p.1.val (b, q.2) ≤ N
     refine (Nat.le_floor_iff (sq_nonneg _)).mpr ?_
-    exact (Nat.cast_le.mpr (Finset.le_sup (f := incidentCount (meshGap n) p.1.1)
+    exact (Nat.cast_le.mpr (Finset.le_sup (f := incidentCount (meshGap n) p.1.val)
         (Finset.mem_univ (b, q.2)))).trans (le_of_not_gt hN)
 private theorem mesh_scale (x : ℝ) (hx : 0 < x) (d : ℕ) :
     ∀ᶠ n : ℕ in atTop, 1 ≤ Real.log (n + 1 : ℕ) ∧

@@ -96,7 +96,7 @@ lemma coeffEmb_surjective : (coeffEmb O).Surjective := (let := ·.toAlgebra
                 have := isAlgebraic_iff_top ℤ_[ℓ] O (A := PadicAlgCl ℓ).1 inferInstance
                 have := (faithfulSMul_tower_top ℤ_[ℓ] O ℂ_[ℓ]).to_isTorsionFree
                 (exists_gp_eq_algHom (lift.restrictScalars (S := O) _)).imp fun _ h ↦ AlgHom.ext
-                  ((h _).symm.trans <| lift.2 ·))
+                  ((h _).symm.trans <| lift.commutes' ·))
 
 lemma tateTwist_smul {A} {h : PadicPlaceEmbedding E A ℓ} c g (x : Unit → ↑O) :
   tateTwist ℓ E O c g.val • x = cyclotomicGp (h.toGp g) ^ (-c : ℤ) • x := by

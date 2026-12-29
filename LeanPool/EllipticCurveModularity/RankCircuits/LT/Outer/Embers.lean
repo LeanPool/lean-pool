@@ -49,7 +49,7 @@ lemma ripple (ha : a ∈ embers) (j : ZMod M) :
   have hj := ZMod.stdAddChar_coe (N := M) ((j.val : ℤ) * n)
   push_cast at hj ⊢
   rw [ZMod.natCast_zmod_val] at hj
-  rw [hj, ← Complex.exp_nat_mul]
+  rw [hj, ← Complex.exp_natCast_mul]
   ring_nf
 
 lemma color (ha : a ∈ embers) (c : ZMod M → ℂ) :

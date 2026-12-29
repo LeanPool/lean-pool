@@ -92,10 +92,10 @@ theorem diam_image_closedBall_le_diam_image_sphere {f : ℂ → ℂ} (hf : IsHom
     have hcoe' : f '' frontier (Metric.closedBall x ρ) = frontier (f '' Metric.closedBall x ρ) := by
       have e1 : (hf.homeomorph f) '' frontier (Metric.closedBall x ρ)
           = f '' frontier (Metric.closedBall x ρ) := by
-        apply Set.image_congr'
+        refine Set.image_congr' rfl ?_
         intro z; rfl
       have e2 : (hf.homeomorph f) '' Metric.closedBall x ρ = f '' Metric.closedBall x ρ := by
-        apply Set.image_congr'
+        refine Set.image_congr' rfl ?_
         intro z; rfl
       rw [e1, e2] at hcoe
       exact hcoe

@@ -779,7 +779,7 @@ lemma nest {T : TuningData} [T.Quarter] {rot : T.P → ℝ} {Φ : ℂ → ℂ} (
     rw [hp1] at h4
     exact absurd (hW.rep _ h) (not_lt.2 h4)
   have hrM : ∀ u : List T.P, T.root u ∈ M := fun u =>
-    (T.comp u _).2
+    (T.comp u _).property
       -- no ray of `w` meets the smaller wake
   have hray :
     ∀ ϑ : ℝ,

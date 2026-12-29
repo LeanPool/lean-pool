@@ -81,7 +81,7 @@ private theorem TrianglePeriodFamilyHomologyAlgebra.middleToKernel_surjective {C
     (δ : C →ₗ[ℤ] D) (d : D →ₗ[ℤ] E) (hδd : Function.Exact δ d) :
     Function.Surjective (middleToKernel δ d hδd) := by
   intro y
-  obtain ⟨c, hc⟩ := (hδd y.1).mp y.2
+  obtain ⟨c, hc⟩ := (hδd y.val).mp y.property
   exact ⟨c, Subtype.ext hc⟩
 
 attribute [local instance] TrianglePeriodFamilyHomologyAlgebra.cokernelQuotientModule

@@ -33,7 +33,7 @@ theorem IsBrownianVectorOn.tendsto_weighted_increment_product
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P)
     (H : Set.Iic T → Ω → ℝ)
-    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (H u))
+    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (H u))
     (hHcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => H u ω))
     (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C)
     (p : ℕ → TimePartition T)
@@ -48,14 +48,14 @@ theorem IsBrownianVectorOn.tendsto_weighted_increment_product
   let Q := fun n => (p n).centeredQuadraticSum B a H i j
   let D := fun n ω => a i j * ∑ k : Fin (p n).count,
     H ((p n).point k.castSucc) ω *
-      ((((p n).point k.succ).1 : ℝ) - (((p n).point k.castSucc).1 : ℝ))
+      ((((p n).point k.succ).val : ℝ) - (((p n).point k.castSucc).val : ℝ))
   have hmH (u : Set.Iic T) : Measurable (H u) := (hHadapted u).mono (ℱ.le _) le_rfl
   have hmB (u : Set.Iic T) : Measurable (B u) := (hB.adapted u).mono (ℱ.le _) le_rfl
   have hmQ (n : ℕ) : Measurable (Q n) := by
     change Measurable (fun ω => ∑ k : Fin (p n).count, H ((p n).point k.castSucc) ω *
       ((B ((p n).point k.succ) ω i - B ((p n).point k.castSucc) ω i) *
         (B ((p n).point k.succ) ω j - B ((p n).point k.castSucc) ω j) -
-        a i j * ((((p n).point k.succ).1 : ℝ) - (((p n).point k.castSucc).1 : ℝ))))
+        a i j * ((((p n).point k.succ).val : ℝ) - (((p n).point k.castSucc).val : ℝ))))
     fun_prop
   have hmD (n : ℕ) : Measurable (D n) := by dsimp only [D]; fun_prop
   have hQ : TendstoInMeasure P Q atTop (fun _ => 0) :=
@@ -92,7 +92,7 @@ theorem IsBrownianVectorOn.tendsto_bilinear_quadraticSum
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P)
     (L : Set.Iic T → Ω → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ)
-    (hadapted : ∀ u, Measurable[ℱ u.1] (L u))
+    (hadapted : ∀ u, Measurable[ℱ u.val] (L u))
     (hcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => L u ω))
     (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ᵐ ω ∂P, ∀ u, ‖L u ω‖ ≤ C)
     (p : ℕ → TimePartition T)
@@ -110,7 +110,7 @@ theorem IsBrownianVectorOn.tendsto_bilinear_quadraticSum
   classical
   have : IsProbabilityMeasure P := hB.probability
   let H := fun i j u ω => L u ω (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
-  have hHa i j u : Measurable[ℱ u.1] (H i j u) := by dsimp only [H]; fun_prop
+  have hHa i j u : Measurable[ℱ u.val] (H i j u) := by dsimp only [H]; fun_prop
   have hHc i j : ∀ᵐ ω ∂P, Continuous (fun u => H i j u ω) := by
     filter_upwards [hcontinuous] with ω hc
     dsimp only [H]
@@ -175,8 +175,8 @@ theorem TimePartition.ae_tendsto_leftStep_interval_mask {T : ℝ≥0}
     ∀ᵐ v ∂occupationTimeMeasure T,
       Tendsto (fun n => (p n).leftStep (fun u => if σ < u ∧ u ≤ τ then G u else 0) v)
         atTop (𝓝 (if σ < v ∧ v ≤ τ then G v else 0)) := by
-  have hpos : ∀ᵐ v ∂occupationTimeMeasure T, (0 : ℝ≥0) < v.1 := by
-    filter_upwards [(occupationTimeMeasure T).ae_ne ⟨0, T.2⟩] with v hv
+  have hpos : ∀ᵐ v ∂occupationTimeMeasure T, (0 : ℝ≥0) < v.val := by
+    filter_upwards [(occupationTimeMeasure T).ae_ne ⟨0, T.val_nonneg⟩] with v hv
     exact pos_iff_ne_zero.mpr (fun hz => hv (Subtype.ext hz))
   filter_upwards [hpos, (occupationTimeMeasure T).ae_ne σ,
     (occupationTimeMeasure T).ae_ne τ] with v hv hvσ hvτ
@@ -222,8 +222,8 @@ theorem TimePartition.tendsto_integral_sq_leftStep_interval_mask {T : ℝ≥0}
     exact ((hs.sub hmH).pow_const 2).aestronglyMeasurable
   have hb (n) : ∀ᵐ v ∂occupationTimeMeasure T,
       ‖((p n).leftStep H v - H v) ^ 2‖ ≤ (2 * R) ^ 2 := by
-    filter_upwards [(occupationTimeMeasure T).ae_ne ⟨0, T.2⟩] with v hv
-    have hv0 : (0 : ℝ≥0) < v.1 := pos_iff_ne_zero.mpr (fun hz => hv (Subtype.ext hz))
+    filter_upwards [(occupationTimeMeasure T).ae_ne ⟨0, T.val_nonneg⟩] with v hv
+    have hv0 : (0 : ℝ≥0) < v.val := pos_iff_ne_zero.mpr (fun hz => hv (Subtype.ext hz))
     obtain ⟨k, hk⟩ := (p n).exists_cell v hv0
     rw [(p n).leftStep_eq H v k hk, Real.norm_of_nonneg (sq_nonneg _)]
     have he := (norm_sub_le (H ((p n).point k.castSucc)) (H v)).trans

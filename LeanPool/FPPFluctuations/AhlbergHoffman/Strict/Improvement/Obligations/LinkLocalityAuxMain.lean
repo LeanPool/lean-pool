@@ -54,7 +54,7 @@ def Tracks {g : RoadGeometry f} {n : ℕ+} {P : Measure Config} [IsProbabilityMe
     {Λ : Type} (c : RoadCopy Λ) (x : World π.U Λ) : Prop :=
   ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift
     -
-    (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
+    (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
 
 /-- Deterministic core: if both walls track in `x`, the link of the merge along the square is at
 most that of `x`.

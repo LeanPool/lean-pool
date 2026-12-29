@@ -27,9 +27,9 @@ lemma cov_away {X : Type} [TopologicalSpace X] {G : X → ℂ} {O : Set ℂ}
   by
   obtain ⟨hdisc, V, hwV, hV, hV', H, hH⟩ := h w hw
   have hfin : Finite (G ⁻¹' { w }) := hf
-  have key : ∀ i : G ⁻¹' { w }, ∀ᶠ v : V in 𝓝 ⟨w, hwV⟩, (H.symm (v, i)).1 ∉ C := fun i =>
+  have key : ∀ i : G ⁻¹' { w }, ∀ᶠ v : V in 𝓝 ⟨w, hwV⟩, (H.symm (v, i)).val ∉ C := fun i =>
     by
-    have h1 : Continuous fun v : V => (H.symm (v, i)).1 :=
+    have h1 : Continuous fun v : V => (H.symm (v, i)).val :=
       continuous_subtypeVal.comp (H.symm.continuous.comp (by fun_prop))
     refine
       h1.continuousAt.eventually_mem (hC.isOpen_compl.mem_nhds fun h2 => hwC ⟨_, h2, ?_⟩)
@@ -50,7 +50,7 @@ theorem Geo.gen (hP : PunctFact) {ι X Isl : Type} [TopologicalSpace X] [T2Space
     (hD : Y.dg I ≤ D) (hCV : IsClosed Y.CV) : Gen (D * q + 1) (Y.ile I) :=
   by
   obtain ⟨β, hβ, hr⟩ := hc
-  have hGW : ∀ y : Y.ile I, Y.G y ∈ range β := fun y => by rw [hr]; exact Y.ile_W I y y.2
+  have hGW : ∀ y : Y.ile I, Y.G y ∈ range β := fun y => by rw [hr]; exact Y.ile_W I y y.property
   choose f hf using hGW
   have hfc : Continuous f :=
     by
@@ -89,7 +89,7 @@ theorem Geo.gen (hP : PunctFact) {ι X Isl : Type} [TopologicalSpace X] [T2Space
         rintro ⟨y, hy, e⟩
         obtain ⟨J, hJ, hyJ⟩ := Y.ile_at (Y.own I) y (e ▸ hwW)
         obtain ⟨_, h2, ⟨z, hz, rfl⟩⟩ := mem_closure_iff.1 hy _ (Y.ile_open J) hyJ
-        obtain rfl := Y.ile_disj _ _ _ h2 z.2
+        obtain rfl := Y.ile_disj _ _ _ h2 z.property
         have h3 : (⟨y, hyJ⟩ : Y.ile J) ∈ C := by
           rw [← hC.closure_eq, closure_subtype]; exact hy
         exact hwC ⟨⟨y, hyJ⟩, h3, Subtype.ext (hβ.injective (by rw [hf]; exact e))⟩
@@ -111,7 +111,7 @@ theorem Geo.gen (hP : PunctFact) {ι X Isl : Type} [TopologicalSpace X] [T2Space
   · refine le_trans ?_ ((Y.fib I (β w)).trans (by exact_mod_cast hD))
     rw [← Subtype.val_injective.encard_image]
     refine encard_le_encard ?_
-    rintro _ ⟨y, hy, rfl⟩; exact ⟨y.2, hfib w hy⟩
+    rintro _ ⟨y, hy, rfl⟩; exact ⟨y.property, hfib w hy⟩
 
 /-! ## 38. The number of classes ([Jas26a, proof of Lemma 3.7]) -/
 
@@ -216,9 +216,9 @@ theorem topo_pre {j : ℕ} (hj : 1 ≤ j) (P : Finset Λ) {R I : Isl} {bf : Set 
       have := (ha i).2; rwa [Sys.pre_zero, Sys.pre_one] at this
     have hRI := ((hP _ (ha ⟨0, hN⟩).1).1.arc_pre hj (ha' ⟨0, hN⟩).1 (ha' ⟨0, hN⟩).2).2.2.2
     let V' : Finset Isl := V.filter (· ∈ bf)
-    let Q : Fin #V' → Set X := fun k => W.Q (V'.equivFin.symm k).1
-    have hV' : ∀ k, (V'.equivFin.symm k).1 ∈ bf := fun k => (Finset.mem_filter.1 (V'.equivFin.symm
-        k).2).2
+    let Q : Fin #V' → Set X := fun k => W.Q (V'.equivFin.symm k).val
+    have hV' : ∀ k, (V'.equivFin.symm k).val ∈ bf := fun k => (Finset.mem_filter.1 (V'.equivFin.symm
+        k).property).2
     have hRn : R ∉ bf := fun hR => by
       have h4 := hP _ (ha ⟨0, hN⟩).1
       rw [← h4.2.2.2.2] at hR
@@ -241,9 +241,9 @@ theorem topo_pre {j : ℕ} (hj : 1 ≤ j) (P : Finset Λ) {R I : Isl} {bf : Set 
       obtain rfl := Option.some.inj (h4.2.2.2.1.symm.trans h7)
       have h8 : Z.M (a ⟨0, hN⟩) i < Z.M (a ⟨0, hN⟩) j := Walks.hit_lt_hit i2 h4.1.ex
       exact h6 (mem_met.2 ⟨Z.M (a ⟨0, hN⟩) i, Nat.le_sub_one_of_lt h8, i3⟩)
-    have hRb : ∀ k, (V'.equivFin.symm k).1 ≠ R := fun k he => hRn (he ▸ hV' k)
-    have hIb : ∀ k, (V'.equivFin.symm k).1 ≠ I := fun k he => hIn (he ▸ hV' k)
-    have hQ1 : ∀ k J (κ : B.Cir J), (V'.equivFin.symm k).1 ≠ J → Disjoint (Q k) (range (B.ring J
+    have hRb : ∀ k, (V'.equivFin.symm k).val ≠ R := fun k he => hRn (he ▸ hV' k)
+    have hIb : ∀ k, (V'.equivFin.symm k).val ≠ I := fun k he => hIn (he ▸ hV' k)
+    have hQ1 : ∀ k J (κ : B.Cir J), (V'.equivFin.symm k).val ≠ J → Disjoint (Q k) (range (B.ring J
         κ).c) := fun k J κ hne => disjoint_left.2 (by
       rintro _ hx ⟨s, rfl⟩; exact hne (W.Q_disj _ _ _ hx (W.isle_Q _ (B.sub J κ s))))
     refine (hT X hX (A.S bf) (B.surf bf) (B.ring R κ) (B.ring I κ') (B.side R κ bf hRn)
@@ -309,8 +309,8 @@ theorem topo_term {j : ℕ} (hj : 1 ≤ j) (P : Finset Λ) {I : Isl} {V : Finset
             (Z.inj (x₁ := (ℓ', y')) (x₂ := (ℓ, y)) (Z.sub ℓ' j hj (hP ℓ' hℓ').1 (h2' hy'))
               (Z.sub ℓ j hj (hP ℓ hℓ).1 (h2 hy)) e)).symm
   refine
-    (count_circles (K := Σ J : V, B.Cir J.1) P (fun ℓ => Z.term ℓ j) (Z.lcls B j)
-          (fun k => B.ring k.1.1 k.2) (B.ring I) (fun ℓ hℓ => ?_) (fun ℓ hℓ => ?_) hd (t :=
+    (count_circles (K := Σ J : V, B.Cir J.val) P (fun ℓ => Z.term ℓ j) (Z.lcls B j)
+          (fun k => B.ring k.1.val k.2) (B.ring I) (fun ℓ hℓ => ?_) (fun ℓ hℓ => ?_) hd (t :=
           bd T₀ 0 0 #E) fun κ κ' N a ha hne => ?_).trans
       ?_
   · obtain ⟨J, h2, h3⟩ := ((hP ℓ hℓ).1.wk hj).mem_c _ (hM ℓ hℓ)
@@ -358,10 +358,10 @@ theorem topo_term {j : ℕ} (hj : 1 ≤ j) (P : Finset Λ) {I : Isl} {V : Finset
     · exact
         hne i i' hii
           ((Z.lcls_eq B).2 (.inr ⟨(hP _ (ha i).1).1, (hP _ (ha i').1).1, R, I, κ, κ', hH⟩))
-  · have h1 : Fintype.card (Σ J : V, B.Cir J.1) ≤ #V * D :=
+  · have h1 : Fintype.card (Σ J : V, B.Cir J.val) ≤ #V * D :=
       by
       rw [Fintype.card_sigma]
-      refine (Finset.sum_le_card_nsmul _ _ D fun J _ => card_le (hD J.1 J.2)).trans ?_
+      refine (Finset.sum_le_card_nsmul _ _ D fun J _ => card_le (hD J.val J.property)).trans ?_
       simp
     gcongr <;> exact card_le (by assumption)
 

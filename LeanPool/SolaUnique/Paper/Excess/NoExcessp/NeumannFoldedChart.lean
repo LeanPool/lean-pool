@@ -916,7 +916,7 @@ theorem neumann_folded_chart {l : ℕ} (Ω : TopologicalSpace.Opens (Fin (l + 1)
         ∫ x in (Ω : Set (Fin (l + 1) → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin (l + 1) → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin (l + 1) → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin (l + 1) → ℝ))] (fun x => trunc k hk (u x)) →

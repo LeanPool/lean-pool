@@ -751,7 +751,7 @@ theorem dirichlet_ball_estimate {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
@@ -795,7 +795,7 @@ theorem dirichlet_ball_estimate {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p
                 {x | (ℓ : ℝ) < ut (x : Fin n → ℝ) ∧ ut (x : Fin n → ℝ) < k})) +
               (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
               ∫ x, φ (x : Fin n → ℝ) ∂ςp)
-    -- `ς_ℓ^-`: the measure of `lem_level` for `(a⁻, -ū)`, with `-m_k`, `-ū̃`, `-m_*`
+    -- `ς_ℓ^-`: the measure of `lem_level` for `(a⁻, -ū)`, with `-m_k`, `-ū~`, `-m_*`
     (ςm : Measure ↥(P.carrier Ω)) [IsFiniteMeasure ςm]
     (_hςm : ςm Set.univ ≤ ENNReal.ofReal M₀ ∧
       (∀ E : Set ↥(P.carrier Ω), MeasurableSet E → IsPolar p (Subtype.val '' E) → ςm E = 0) ∧

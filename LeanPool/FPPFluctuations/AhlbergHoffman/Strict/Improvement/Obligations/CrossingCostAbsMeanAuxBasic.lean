@@ -48,7 +48,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 
 /-- The occurrences chosen by `crossingIdx` visit the same vertex. -/
 theorem crossingIdx_vertex_eq {pA pB : ParametrizedWalk} {tA tB r : ℝ} {a b : ℤ}
-    (h : CrossingTripLocal.crossingIdx pA pB tA tB r = some (a, b)) : pB.1.1 b = pA.1.1 a := by
+    (h : CrossingTripLocal.crossingIdx pA pB tA tB r = some (a, b)) : pB.val.1 b = pA.val.1 a := by
   classical
   unfold CrossingTripLocal.crossingIdx at h
   split_ifs at h with hex

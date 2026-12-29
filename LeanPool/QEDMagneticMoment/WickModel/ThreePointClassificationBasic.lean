@@ -144,12 +144,12 @@ end VertexFactor
 
 /-- An internal fermion line runs to the `Ψ` that is contracted with the `Ψ_bar` of its tail. -/
 theorem FermionLine.apply_eq_inr_tail {C : Contraction nf nA κ} (f : FermionLine C) :
-    C.1.1 (.inr f.1) = .inr f.tail := by
+    C.val.1 (.inr f.val) = .inr f.tail := by
   rw [FermionLine.tail, Sum.inr_getRight]
 
 /-- The indexing field of an internal photon line is contracted with its head. -/
 theorem PhotonLine.apply_eq_inr_head {C : Contraction nf nA κ} (g : PhotonLine C) :
-    C.1.2 (.inr g.1) = .inr g.head := by
+    C.val.2 (.inr g.val) = .inr g.head := by
   rw [PhotonLine.head, Sum.inr_getRight]
 
 /-- A vertex has at most two photon fields. -/
@@ -161,8 +161,8 @@ theorem photonKey_injective : Function.Injective (Wick.photonKey (κ := κ)) := 
   rintro ⟨t, i⟩ ⟨s, j⟩ h
   have hi := (photonSlots_le_two (κ t))
   have hj := (photonSlots_le_two (κ s))
-  have hi' := i.2
-  have hj' := j.2
+  have hi' := i.isLt
+  have hj' := j.isLt
   simp only [Wick.photonKey] at h
   have hts : t = s := Fin.ext (by omega)
   subst hts
@@ -189,28 +189,28 @@ theorem IsLoopLine.isLoopLine_iff {C : Contraction nf nA κ} {l : Line C} (hl : 
 
 /-- The indexing field of an internal photon line has the smaller key. -/
 theorem PhotonLine.key_lt_head {C : Contraction nf nA κ} (g : PhotonLine C) :
-    Wick.photonKey g.1 < Wick.photonKey g.head := by
-  obtain ⟨b, hb, hk⟩ := g.2
+    Wick.photonKey g.val < Wick.photonKey g.head := by
+  obtain ⟨b, hb, hk⟩ := g.property
   rwa [PhotonLine.head_eq hb]
 
 /-- Two internal photon lines through a common photon field are equal. -/
 theorem PhotonLine.eq_of_mem {C : Contraction nf nA κ} {g₁ g₂ : PhotonLine C}
-    {z : Wick.PhotonSlot κ} (h₁ : g₁.1 = z ∨ g₁.head = z) (h₂ : g₂.1 = z ∨ g₂.head = z) :
+    {z : Wick.PhotonSlot κ} (h₁ : g₁.val = z ∨ g₁.head = z) (h₂ : g₂.val = z ∨ g₂.head = z) :
     g₁ = g₂ := by
   have k₁ := g₁.key_lt_head
   have k₂ := g₂.key_lt_head
   have e₁ := g₁.apply_eq_inr_head
   have e₂ := g₂.apply_eq_inr_head
-  have hinv : ∀ a, C.1.2 (C.1.2 a) = a := fun a => (C.2 a).1
+  have hinv : ∀ a, C.val.2 (C.val.2 a) = a := fun a => (C.property a).1
   rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂
   · exact Subtype.ext (h₁.trans h₂.symm)
-  · have : g₁.head = g₂.1 := by
+  · have : g₁.head = g₂.val := by
       apply Sum.inr_injective
       rw [← e₁, h₁, ← h₂, ← e₂, hinv]
     rw [this] at k₁
     rw [h₂, ← h₁] at k₂
     omega
-  · have : g₂.head = g₁.1 := by
+  · have : g₂.head = g₁.val := by
       apply Sum.inr_injective
       rw [← e₂, h₂, ← h₁, ← e₁, hinv]
     rw [this] at k₂
@@ -218,34 +218,34 @@ theorem PhotonLine.eq_of_mem {C : Contraction nf nA κ} {g₁ g₂ : PhotonLine 
     omega
   · apply Subtype.ext
     apply Sum.inr_injective
-    apply C.1.2.injective
+    apply C.val.2.injective
     rw [e₁, e₂, h₁, h₂]
 
 /-- The internal photon line joining two contracted vertex fields `s` and `s'`. -/
 def photonLineOfPair {C : Contraction nf nA κ} {s s' : Wick.PhotonSlot κ}
-    (h : C.1.2 (.inr s) = .inr s') (hne : s ≠ s') : PhotonLine C :=
+    (h : C.val.2 (.inr s) = .inr s') (hne : s ≠ s') : PhotonLine C :=
   if hlt : Wick.photonKey s < Wick.photonKey s' then ⟨s, s', h, hlt⟩
-  else ⟨s', s, by rw [← h, (C.2 _).1], by
+  else ⟨s', s, by rw [← h, (C.property _).1], by
     have := photonKey_injective.ne hne
     omega⟩
 
 /-- The photon line joining `s` and `s'` is indexed by one of them, with the other as head. -/
 theorem photonLineOfPair_spec {C : Contraction nf nA κ} {s s' : Wick.PhotonSlot κ}
-    (h : C.1.2 (.inr s) = .inr s') (hne : s ≠ s') :
-    ((photonLineOfPair h hne).1 = s ∧ (photonLineOfPair h hne).head = s') ∨
-      ((photonLineOfPair h hne).1 = s' ∧ (photonLineOfPair h hne).head = s) := by
+    (h : C.val.2 (.inr s) = .inr s') (hne : s ≠ s') :
+    ((photonLineOfPair h hne).val = s ∧ (photonLineOfPair h hne).head = s') ∨
+      ((photonLineOfPair h hne).val = s' ∧ (photonLineOfPair h hne).head = s) := by
   unfold photonLineOfPair
   split
   · exact Or.inl ⟨rfl, PhotonLine.head_eq h⟩
-  · exact Or.inr ⟨rfl, PhotonLine.head_eq (by rw [← h, (C.2 _).1])⟩
+  · exact Or.inr ⟨rfl, PhotonLine.head_eq (by rw [← h, (C.property _).1])⟩
 
 /-- The ends of the photon line joining `s` and `s'`. -/
 theorem ends_photonLineOfPair {C : Contraction nf nA κ} {s s' : Wick.PhotonSlot κ}
-    (h : C.1.2 (.inr s) = .inr s') (hne : s ≠ s') :
+    (h : C.val.2 (.inr s) = .inr s') (hne : s ≠ s') :
     Line.ends (.inr (photonLineOfPair h hne) : Line C) = (s.1, s'.1) ∨
       Line.ends (.inr (photonLineOfPair h hne) : Line C) = (s'.1, s.1) := by
-  change ((photonLineOfPair h hne).1.1, (photonLineOfPair h hne).head.1) = _ ∨
-    ((photonLineOfPair h hne).1.1, (photonLineOfPair h hne).head.1) = _
+  change ((photonLineOfPair h hne).val.1, (photonLineOfPair h hne).head.1) = _ ∨
+    ((photonLineOfPair h hne).val.1, (photonLineOfPair h hne).head.1) = _
   rcases photonLineOfPair_spec h hne with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · rw [h1, h2]; exact Or.inl rfl
   · rw [h1, h2]; exact Or.inr rfl
@@ -315,19 +315,19 @@ theorem not_verticesConnected_of_forall_not_crosses {C : Contraction nf nA κ} {
 /-- **An isolated vertex.** If the fermion and photon fields of `v` are contracted only with
 fields of `v` or with external fields, no line crosses the cut around `v`. -/
 theorem forall_not_crosses_of_isolated {C : Contraction nf nA κ} {v : Fin N}
-    (hσ : ∀ t s : Wick.FermionVertex κ, C.1.1 (.inr t) = .inr s → (t.1 = v ↔ s.1 = v))
-    (hτ : ∀ a b : Wick.PhotonSlot κ, C.1.2 (.inr a) = .inr b → (a.1 = v ↔ b.1 = v)) :
+    (hσ : ∀ t s : Wick.FermionVertex κ, C.val.1 (.inr t) = .inr s → (t.val = v ↔ s.val = v))
+    (hτ : ∀ a b : Wick.PhotonSlot κ, C.val.2 (.inr a) = .inr b → (a.1 = v ↔ b.1 = v)) :
     ∀ f : Line C, ¬ f.Crosses v := by
   rintro (f | g) ⟨hne, h⟩
   · have := hσ _ _ f.apply_eq_inr_tail
-    change f.tail.1 ≠ f.1.1 at hne
-    change f.tail.1 = v ∨ f.1.1 = v at h
+    change f.tail.val ≠ f.val.val at hne
+    change f.tail.val = v ∨ f.val.val = v at h
     rcases h with h | h
     · exact hne (h.trans (this.mpr h).symm)
     · exact hne ((this.mp h).trans h.symm)
   · have := hτ _ _ g.apply_eq_inr_head
-    change g.1.1 ≠ g.head.1 at hne
-    change g.1.1 = v ∨ g.head.1 = v at h
+    change g.val.1 ≠ g.head.1 at hne
+    change g.val.1 = v ∨ g.head.1 = v at h
     rcases h with h | h
     · exact hne (h.trans (this.mp h).symm)
     · exact hne ((this.mpr h).trans h.symm)
@@ -437,18 +437,18 @@ theorem lineMomentum_of_joined {C : Contraction nf nA κ} {f g : Line C} (hf : �
 /-- The external momentum at a vertex, with `Ψ(x)` attached to `a`, `Ψ_bar(y)` to `b` and `A(z)` to
 the photon field `s₀`. -/
 theorem externalMomentum_eq_of_one {C : Contraction 1 1 κ} {a b : Wick.FermionVertex κ}
-    {s₀ : Wick.PhotonSlot κ} (ha : C.1.1 (.inl 0) = .inr a) (hb : C.1.1 (.inr b) = .inl 0)
-    (hs : C.1.2 (.inl 0) = .inr s₀) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (v : Fin N) :
+    {s₀ : Wick.PhotonSlot κ} (ha : C.val.1 (.inl 0) = .inr a) (hb : C.val.1 (.inr b) = .inl 0)
+    (hs : C.val.2 (.inl 0) = .inr s₀) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (v : Fin N) :
     externalMomentum C pOut pIn kIn v =
-      (if b.1 = v then pIn 0 else 0) + (if s₀.1 = v then kIn 0 else 0) -
-        (if a.1 = v then pOut 0 else 0) := by
-  have h1 : (∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inr t) = .inl 0) ↔ b.1 = v :=
-    ⟨fun ⟨t, ht, h⟩ => by rwa [Sum.inr_injective (C.1.1.injective (h.trans hb.symm))] at ht,
+      (if b.val = v then pIn 0 else 0) + (if s₀.1 = v then kIn 0 else 0) -
+        (if a.val = v then pOut 0 else 0) := by
+  have h1 : (∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inr t) = .inl 0) ↔ b.val = v :=
+    ⟨fun ⟨t, ht, h⟩ => by rwa [Sum.inr_injective (C.val.1.injective (h.trans hb.symm))] at ht,
       fun h => ⟨b, h, hb⟩⟩
-  have h2 : (∃ s : Wick.PhotonSlot κ, s.1 = v ∧ C.1.2 (.inl 0) = .inr s) ↔ s₀.1 = v :=
+  have h2 : (∃ s : Wick.PhotonSlot κ, s.1 = v ∧ C.val.2 (.inl 0) = .inr s) ↔ s₀.1 = v :=
     ⟨fun ⟨s, hsv, h⟩ => by rwa [Sum.inr_injective (h.symm.trans hs)] at hsv,
       fun h => ⟨s₀, h, hs⟩⟩
-  have h3 : (∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inl 0) = .inr t) ↔ a.1 = v :=
+  have h3 : (∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inl 0) = .inr t) ↔ a.val = v :=
     ⟨fun ⟨t, ht, h⟩ => by rwa [Sum.inr_injective (h.symm.trans ha)] at ht,
       fun h => ⟨a, h, ha⟩⟩
   unfold externalMomentum
@@ -457,7 +457,7 @@ theorem externalMomentum_eq_of_one {C : Contraction 1 1 κ} {a b : Wick.FermionV
 /-- The momentum through the `Ψ` of an internal fermion line is the momentum of the line. -/
 theorem psiMomentum_eq_lineMomentum {C : Contraction nf nA κ} (f : FermionLine C)
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (ℓ : Fin 4 → ℝ) :
-    psiMomentum C pOut pIn kIn ℓ f.1 = lineMomentum C pOut pIn kIn ℓ (.inl f) := by
+    psiMomentum C pOut pIn kIn ℓ f.val = lineMomentum C pOut pIn kIn ℓ (.inl f) := by
   rw [psiMomentum]
   split
   · next i h => rw [f.apply_eq_inr_tail] at h; exact absurd h Sum.inr_ne_inl
@@ -466,20 +466,20 @@ theorem psiMomentum_eq_lineMomentum {C : Contraction nf nA κ} (f : FermionLine 
 /-- With the external photon contracted with the vertex field `s₀`, the constraint on the Lorentz
 indices of the vertex fields fixes that of `s₀`. -/
 theorem lorentz_constraint_iff_of_one {C : Contraction nf 1 κ} {s₀ : Wick.PhotonSlot κ}
-    (h : C.1.2 (.inl 0) = .inr s₀) (lor : Wick.PhotonSlot κ → Fin 4) (μ : Fin 1 → Fin 4) :
-    (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) ↔ lor s₀ = μ 0 := by
+    (h : C.val.2 (.inl 0) = .inr s₀) (lor : Wick.PhotonSlot κ → Fin 4) (μ : Fin 1 → Fin 4) :
+    (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) ↔ lor s₀ = μ 0 := by
   simp only [Fin.forall_fin_one, h, Sum.inr.injEq, forall_eq']
 
 /-- The electron flavoring gives every fermion the electron mass. -/
 @[simp]
 theorem mass_electronFlavoring (P : Params) (x : Wick.FermionVertex κ) :
-    P.mass ((electronFlavoring κ).1 x) = P.m := rfl
+    P.mass ((electronFlavoring κ).val x) = P.m := rfl
 
 /-- With one external photon, it is attached to a vertex field. -/
 theorem photon_attached_of_one {C : Contraction nf 1 κ} (i j : Fin 1) :
-    C.1.2 (.inl i) ≠ .inl j := by
+    C.val.2 (.inl i) ≠ .inl j := by
   rw [Subsingleton.elim i j]
-  exact (C.2 _).2
+  exact (C.property _).2
 
 /-! ### Splitting off the 1PI part -/
 
@@ -514,16 +514,16 @@ attached externals is 1PI. -/
 theorem isOnePI_of_le_one (hN : N ≤ 1) {C : Contraction nf nA κ} (hext : ExternalsAttached C)
     (hconn : VerticesConnected C) : IsOnePI C :=
   ⟨hext, hconn, fun f => not_isBridge_of_ends_eq (by
-    have h1 := f.ends.1.2
-    have h2 := f.ends.2.2
+    have h1 := f.ends.1.isLt
+    have h2 := f.ends.2.isLt
     exact Fin.ext (by omega))⟩
 
 /-- Without vertices an external `Ψ(x)` can only be contracted with an external `Ψ_bar(y)`. -/
 theorem not_externalsAttached_of_fin_zero {κ : Fin 0 → Wick.VertexKind} {n : ℕ}
     (C : Contraction (n + 1) nA κ) : ¬ ExternalsAttached C := fun h => by
-  rcases hC : C.1.1 (.inl 0) with i | t
+  rcases hC : C.val.1 (.inl 0) with i | t
   · exact h.1 0 i hC
-  · exact t.1.elim0
+  · exact t.val.elim0
 
 end QED.WickModel
 

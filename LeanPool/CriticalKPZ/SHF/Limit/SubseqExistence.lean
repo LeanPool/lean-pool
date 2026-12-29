@@ -33,7 +33,7 @@ private def polymerSubseqLimitMeasure (D : Set ℝ)
     (s t : ℝ) : Measure (Plane × Plane) := by
   classical
   exact if h : s ∈ D ∧ t ∈ D ∧ s < t then
-    (m (polymerPairIndexOfProof h)).1.1 else 0
+    (m (polymerPairIndexOfProof h)).1.val else 0
 
 private theorem measurable_polymerSubseqLimitMeasure (D : Set ℝ)
     (s t : ℝ) :
@@ -200,18 +200,18 @@ theorem exists_polymerSubseqLimit (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
           (fun n => polymerPairMarginalRadonProcessLaw ϑ (φ (ψ n)) D)
           Q hweak (continuous_apply i)
         exact Tendsto.congr' (Filter.Eventually.of_forall fun n => rfl) hmap
-      have hZ (m : Ω) : Z s t m = ((m i).1.1 : Measure (Plane × Plane)) := by
+      have hZ (m : Ω) : Z s t m = ((m i).1.val : Measure (Plane × Plane)) := by
         simp [Z, polymerSubseqLimitMeasure, i, polymerPairIndexOfProof, hs, ht, hst]
       have hpairLF : ∀ᵐ m ∂P, IsLocallyFiniteMeasure (Z s t m) := by
         filter_upwards [] with m
         rw [hZ m]
-        exact (m i).1.2
+        exact (m i).1.property
       have hprojLF : ∀ᵐ m ∂P, IsLocallyFiniteMeasure
           ((Z s t m).map Prod.fst) := by
         have hlocal := ae_polymerPairMarginal_projection_locallyFinite
           ϑ D hD0 i (φ ∘ ψ) hφψ (Q.map fun m => m i) hcoordWeak
         have hpull : ∀ᵐ m ∂P, IsLocallyFiniteMeasure
-            (Measure.map Prod.fst (((m i).1.1 : Measure (Plane × Plane)))) :=
+            (Measure.map Prod.fst (((m i).1.val : Measure (Plane × Plane)))) :=
           (Measure.tendsto_ae_map (continuous_apply i).aemeasurable).eventually hlocal
         filter_upwards [hpull] with m hm
         rw [hZ m]
@@ -235,7 +235,7 @@ theorem exists_polymerSubseqLimit (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
       apply measurable_pi_iff.mpr
       intro i
       exact measurable_polymerPairMarginalRadonMeasure ϑ (N n)
-        (i.1.1 : ℝ) (i.1.2 : ℝ)
+        (i.val.1 : ℝ) (i.val.2 : ℝ)
     have hsourceEq (n : ℕ) : sourceReadout n = fun ω =>
         F (polymerPairMarginalRadonProcess ϑ (N n) D ω) := by
       funext ω i
@@ -279,7 +279,7 @@ theorem exists_polymerSubseqLimit (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
         ϑ D hD0 j (φ ∘ ψ) hφψ (Q.map fun m => m j) (χs i) hcoordWeak
       have hpull : ∀ᵐ m ∂P,
           polymerFlatPairing (χs i) (m j) =
-            ∫ x, χs i x ∂Measure.map Prod.fst (((m j).1.1 : Measure (Plane × Plane))) :=
+            ∫ x, χs i x ∂Measure.map Prod.fst (((m j).1.val : Measure (Plane × Plane))) :=
         (Measure.tendsto_ae_map (continuous_apply j).aemeasurable).eventually hflat
       filter_upwards [hpull] with m hm
       change
@@ -287,7 +287,7 @@ theorem exists_polymerSubseqLimit (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
           RandomMeasure.vaguePairing (m j).2 (χs i)) =
         ((∫ p, φs i p ∂Z (s i) (t i) m),
           ∫ x, χs i x ∂((Z (s i) (t i) m).map Prod.fst))
-      have hZ : Z (s i) (t i) m = ((m j).1.1 : Measure (Plane × Plane)) := by
+      have hZ : Z (s i) (t i) m = ((m j).1.val : Measure (Plane × Plane)) := by
         simp [Z, polymerSubseqLimitMeasure, j, polymerSubseqIndexOfTimes,
           polymerPairIndexOfProof, hTimes i]
       rw [hZ]

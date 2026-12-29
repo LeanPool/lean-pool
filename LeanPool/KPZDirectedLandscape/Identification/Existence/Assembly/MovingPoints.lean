@@ -82,10 +82,10 @@ the cover containing the point, once the scale has passed that rectangle's thres
 theorem blppLandscapeReadout_eq_jointField_of_grid {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ)) (i : I)
     (n : ℕ) (hn : brownianSequenceStart (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
       (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i) ≤ n) (hn1 : 1 ≤ n)
-    (z : DirectedLandscapeDomain) (hz : z.1 ∈ KP i) {p q : ℤ}
-    (ht : z.1 2 = (p : ℝ) / n) (hs : z.1 3 = (q : ℝ) / n) (ω : Ω) :
+    (z : DirectedLandscapeDomain) (hz : z.val ∈ KP i) {p q : ℤ}
+    (ht : z.val 2 = (p : ℝ) / n) (hs : z.val 3 = (q : ℝ) / n) (ω : Ω) :
     blppLandscapeReadout W n z ω =
-      brownianJointField R₀ a₀ b₀ c₀ d₀ hR₀ hab₀ hbc₀ hcd₀ W n ω i ⟨z.1, hz⟩ := by
+      brownianJointField R₀ a₀ b₀ c₀ d₀ hR₀ hab₀ hbc₀ hcd₀ W n ω i ⟨z.val, hz⟩ := by
   set k := n - brownianSequenceStart (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
     (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i)
   have hk : brownianSequenceIndex (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
@@ -95,12 +95,12 @@ theorem blppLandscapeReadout_eq_jointField_of_grid {Ω : Type*} (W : ℤ → Ω 
   have hfl (u : ℝ) (m : ℤ) (hu : u = (m : ℝ) / n) : (⌊(n : ℝ) * u⌋ : ℝ) / n = u := by
     rw [hu, mul_div_cancel₀ _ hn0, Int.floor_intCast]
   have g := sequence_point_guards (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)
-    (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i) k ⟨z.1, hz⟩
+    (hR₀ i) (hab₀ i) (hbc₀ i) (hcd₀ i) k ⟨z.val, hz⟩
   rw [hk] at g
   have hguard : BlppGuard n z := ⟨by exact_mod_cast hn1, g.2.2.2.2⟩
   rw [blppLandscapeReadout_of_guard W n z hguard,
     brownianJointField_eq R₀ a₀ b₀ c₀ d₀ hR₀ hab₀ hbc₀ hcd₀ W i n hn ω,
-    ← sequenceEvaluation_eq_field_of_grid W _ _ _ _ _ _ _ _ _ k ⟨z.1, hz⟩
+    ← sequenceEvaluation_eq_field_of_grid W _ _ _ _ _ _ _ _ _ k ⟨z.val, hz⟩
       (by rw [hk]; exact hfl _ p ht) (by rw [hk]; exact hfl _ q hs) ω]
   unfold brownianSequenceContinuumEvaluation
   exact readout_scale_congr W _ _ _ _ _ _ hk.symm _ _ _ _ _ _ _ ω

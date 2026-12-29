@@ -58,9 +58,9 @@ theorem integral_passageTime_le_timeConstant_add {m : ℕ} (hm : 1 ≤ m) (F : M
     [IsProbabilityMeasure F] (hW : AssumptionW m F) :
     ∃ C : ℝ, 0 < C ∧ ∀ (P : Measure (Config m)) [IsProbabilityMeasure P],
       IsIIDWeights P F → ∀ μ : PtNorm m, IsTimeConstant P μ → ∀ x : Vertex m, 1 < ‖point x‖ →
-        μ.1 (point x) ≤ ∫ ω, (passageTime ω 0 x : ℝ) ∂P ∧
+        μ.val (point x) ≤ ∫ ω, (passageTime ω 0 x : ℝ) ∂P ∧
           ∫ ω, (passageTime ω 0 x : ℝ) ∂P ≤
-            μ.1 (point x) + C * √(‖point x‖ * Real.log ‖point x‖) :=
+            μ.val (point x) + C * √(‖point x‖ * Real.log ‖point x‖) :=
   Infra.FPP.integral_passageTime_le_timeConstant_add hm F hW
 
 end CurvatureVariance.Providers

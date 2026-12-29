@@ -43,11 +43,12 @@ lemma IsSplitPrimeToDisc.exists_place_above_ne [U : StablyUnram E] {u} (h :
       ramificationIdx_eq_of_not_dvd _ K _ n, inertiaDeg_eq_of_not_dvd _ K _ n, one_mul,
       sum_const, card_univ, fintypeCard_eq_ncard, smul_eq_mul]
     grw [orderOf_le_of_pow_eq_one k.property (t.2.2 _ (ZMod.isUnit_prime_of_not_dvd p.out n)),
-      ncard_le_ncard (t := Finset.image (·.below K |>.1) {a, b, star a, star b}) fun P l ↦ by
+      ncard_le_ncard (t := Finset.image (·.below K |>.asIdeal) {a, b, star a, star b}) fun P l ↦ by
       obtain ⟨v, ⟨⟩⟩ := FinPlace.comap_surjective (algebraMap K E)
         ⟨P, l.1, by cases l.2; aesop (add simp u.ne_bot)⟩
       exact mem_image_of_mem _ (by grind [=_ below_star, star_star, (o (v.below _)).2
-        (by simpa using l.2.over.le)]), ncard_coe_finset, card_image_le, card_le_four]) _
+        (by simpa using l.2.over.le)]), ncard_coe_finset, card_image_le, card_le_four]
+    exact le_rfl) _
     ((z.pow (by lia) t.1).intermediateField_adjoin_isCyclotomicExtension _))
   exact p.out.not_dvd_one (dvd_gcd (H 80 63 4) (H 63 80 6))
 

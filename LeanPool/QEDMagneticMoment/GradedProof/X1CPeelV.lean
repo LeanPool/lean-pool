@@ -64,18 +64,18 @@ theorem peelV_not_bridge_photon {C : Contraction 1 1 κ} (hA : ExternalsAttached
   intro hl
   obtain ⟨x, hx⟩ := count_exists_out hA
   obtain ⟨y, hy⟩ := count_exists_in hA
-  have hxy : ReflTransGen (Joined C {.inr g}) x.1 y.1 :=
+  have hxy : ReflTransGen (Joined C {.inr g}) x.val y.val :=
     peel_reach_out_in hx hy fun f hf => Sum.inl_ne_inr (Set.mem_singleton_iff.1 hf)
-  have key : ∀ w', ¬ ReflTransGen (Joined C {.inr g}) w' x.1 →
+  have key : ∀ w', ¬ ReflTransGen (Joined C {.inr g}) w' x.val →
       ¬ PeelPFermAt C (tadComp C g w') := by
     rintro w' hne (⟨s, hs, hr⟩ | ⟨s, hs, hr⟩)
     · cases Sum.inr_injective (hx.symm.trans hs)
       exact hne hr
-    · cases Sum.inr_injective (C.1.1.injective (hy.trans hs.symm))
+    · cases Sum.inr_injective (C.val.1.injective (hy.trans hs.symm))
       exact hne (hr.trans (peel_reach_symm hxy))
-  rcases peel_reach_sides hV (.inr g) x.1 with h | h
+  rcases peel_reach_sides hV (.inr g) x.val with h | h
   · exact hP ⟨g, g.head.1, hl, .inr rfl, key _ fun h' => peel_sides_disjoint hl h h'⟩
-  · exact hP ⟨g, g.1.1, hl, .inl rfl, key _ fun h' => peel_sides_disjoint hl h' h⟩
+  · exact hP ⟨g, g.val.1, hl, .inl rfl, key _ fun h' => peel_sides_disjoint hl h' h⟩
 
 /-- **A fully peeled contraction is 1PI, and conversely.** -/
 theorem peelV_iff_isOnePI (C : Contraction 1 1 κ) (g : Grading κ) :

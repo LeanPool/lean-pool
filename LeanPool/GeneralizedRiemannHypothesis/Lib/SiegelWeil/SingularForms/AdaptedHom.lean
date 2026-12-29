@@ -130,7 +130,7 @@ lemma centreCoeff_rat_mul T {γ} (hγ : γ ∈ W.Γ) c (h : H.ActsOnFrame γ (c.
   H.centreCoeff T D (γ * g) =
   H.centreCoeff (cᴴ * T * c) D g := h.isUnit.rec fun a e ↦ .trans (quotMean_comp _
   (.comp (.mulLeft ↑a) (.mulRight aᴴ)) (isContPeriodic_mul (H.isContPeriodic_radicalCentre hD _) T)
-  (by simp_all [ratMatrices, ← Matrix.map_mul]) (⟨a.2 * · * aᴴ⁻¹, by simp⟩)).symm (congrArg _ (by
+  (by simp_all [ratMatrices, ← Matrix.map_mul]) (⟨a.inv * · * aᴴ⁻¹, by simp⟩)).symm (congrArg _ (by
   simp [← hD.2 _ hγ (_ * g), ← mul_assoc γ, H.mul_radicalCentre h, (_ᴴ.map _).trace_mul_comm, e]))
 
 /-- For automorphic D, D' on the group of W, F(g) = D(gY) − c·D'(g) is automorphic, and along
@@ -152,7 +152,8 @@ variable {E} [Field E] [CMType E] [WeilData E] {n m} [Fintype n] [Fintype m] {s 
 instance : CompactSpace (maxCompact E t) := isCompact_maxCompact.compactSpace
 
 lemma map_conjugate_selfAdjoint {a : GL Unit (𝔸 E)} μ [IsAddHaarMeasure μ] :
-  μ.map (β := selfAdjoint _) (⟨_, .conjugate ·.2 a.1⟩) = ENNReal.ofReal (ideleAbs a.det)⁻¹ • μ := by
+  μ.map (β := selfAdjoint _) (⟨_,
+      .conjugate ·.property a.val⟩) = ENNReal.ofReal (ideleAbs a.det)⁻¹ • μ := by
   have := prod.instIsAddHaarMeasure μ μ; ext
   rw [← (ENNReal.pow_right_strictMono two_ne_zero).injective.eq_iff, sq, ← prod_prod, map_prod_map,
     map_haar_eq_smul_of_semiconj (μ.prod μ) (.mk ⟨⟨fun (p, q) ↦
@@ -179,7 +180,7 @@ lemma exists_isCompact_rat_mul_radicalElt_mem : ∃ K, IsCompact K ∧ ∀ c b, 
   obtain ⟨⟨_, c, H⟩, _, d, K⟩ := IsCovolOneLattice.exists_compact_cover (ratMatrices E n Unit),
     IsCovolOneLattice.exists_compact_cover (ratMatrices E Unit Unit)
   simpa [D.radicalElt_mul, add_assoc] using ⟨_, (c.prod d).image_auto ↿(D.radicalElt <|
-    V.x⁻¹.1 * ·), fun x _ ↦ let ⟨_, ⟨y, rfl⟩, h⟩ := H (V.x.val * x); ⟨_, (K _).imp fun _ ↦ .imp
+    V.x⁻¹.val * ·), fun x _ ↦ let ⟨_, ⟨y, rfl⟩, h⟩ := H (V.x.val * x); ⟨_, (K _).imp fun _ ↦ .imp
     (D.radicalElt_mem_Gamma y) (⟨(_, _), ⟨h, ·⟩, congr(D.radicalElt $(by simp) _)⟩)⟩⟩
 
 variable {E : _} [Field E] [CMType E] {n : _} {n' r} (p) [Fintype n] [Fintype n']

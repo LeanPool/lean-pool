@@ -93,7 +93,7 @@ theorem accessJ_iid
         (∀ z : ℤ × ℤ, Measurable (J z)) ∧
         (∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ z : ℤ × ℤ, J z x < ⊤) ∧
         (∀ c : ℤ × ℤ,
-          iIndepFun (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} => J z.1)
+          iIndepFun (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} => J z.val)
             (worldLaw P π.U (Bool × ℤ))) ∧
         ∀ c z z' : ℤ × ℤ, (S : ℤ) ∣ z.1 - c.1 → (S : ℤ) ∣ z.2 - c.2 →
           (S : ℤ) ∣ z'.1 - c.1 → (S : ℤ) ∣ z'.2 - c.2 →
@@ -136,13 +136,13 @@ theorem accessJ_iid
     have hR : 2 * R < S := by dsimp only [R]; omega
     exact worldLaw_indep_disjoint P F hPF π.U
       (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} =>
-        observationRegion g n R z.1)
-      (fun z z' hne => AccessJIidAux.disjoint_regions S R hR c z.2 z'.2
+        observationRegion g n R z.val)
+      (fun z z' hne => AccessJIidAux.disjoint_regions S R hR c z.property z'.property
         (fun h => hne (Subtype.ext h)))
-      (fun z => AccessJIidAux.field π ap cS z.1)
-      (fun z => AccessJIidAux.measurable_field π ap cS z.1)
+      (fun z => AccessJIidAux.field π ap cS z.val)
+      (fun z => AccessJIidAux.measurable_field π ap cS z.val)
       (fun z => AccessJIidAux.ae_field_local F hPF p hp hMoment hAtom hμ π hn'
-        ap r₀ hm hHw hK cS z.1)
+        ap r₀ hm hHw hK cS z.val)
   · intro c z z' _ _ _ _
     exact AccessJIidAux.identDistrib_field F hPF p hp hMoment hAtom hμ π ha hb ap cS z z'
 

@@ -39,7 +39,7 @@ theorem corRate_exists_positive_budget_of_useful (F : Measure ℝ≥0) [IsProbab
     ∃ aMax : ℝ, 0 < aMax ∧ ∃ q : ℝ≥0∞, 0 < q ∧
       ∀ (k : ℤ), |k| ≤ 1 → ∀ (z : Vertex 1) (a : ℝ), a < aMax → ∀ n : ℕ,
         q ^ (3 * corRadius k z * n) ≤
-          P (corFreeEvent 0 (n • z) ((n : ℝ) * (μ.1 (point z) - a * corRadius k z))) :=
+          P (corFreeEvent 0 (n • z) ((n : ℝ) * (μ.val (point z) - a * corRadius k z))) :=
   corRate_exists_positive_budget F (exists_gap_of_useful F hU) P hP μ hμ
 
 theorem corRate_properties_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -60,12 +60,12 @@ theorem corRate_properties_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure
 private theorem corRateTerm_le_of_power_budget (P : Measure (Config 1)) (μ : PtNorm 1)
     (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ) (n : ℕ) {q : ℝ≥0∞}
     (hq : 0 < q) (hqOne : q ≤ 1)
-    (hprob : q ^ (3 * corRadius k z.1 * (n + 1)) ≤
-      P (corFreeEvent 0 ((n + 1) • z.1)
-        (((n + 1 : ℕ) : ℝ) * (μ.1 (point z.1) - a * corRadius k z.1)))) :
+    (hprob : q ^ (3 * corRadius k z.val * (n + 1)) ≤
+      P (corFreeEvent 0 ((n + 1) • z.val)
+        (((n + 1 : ℕ) : ℝ) * (μ.val (point z.val) - a * corRadius k z.val)))) :
     corRateTerm P μ k z a n ≤ ((3 * (-ENNReal.log q).toReal : ℝ) : EReal) := by
-  let d : ℝ := (n + 1 : ℝ) * corRadius k z.1
-  have hd : 0 < d := mul_pos (by positivity) (by exact_mod_cast corRadius_pos k z.2)
+  let d : ℝ := (n + 1 : ℝ) * corRadius k z.val
+  have hd : 0 < d := mul_pos (by positivity) (by exact_mod_cast corRadius_pos k z.property)
   have hlogTop : ENNReal.log q ≠ ⊤ :=
     ((ENNReal.log_le_zero_iff.mpr hqOne).trans_lt (EReal.coe_lt_top 0)).ne
   have hlogBot : ENNReal.log q ≠ ⊥ := (ENNReal.bot_lt_log_iff.mpr hq).ne'
@@ -74,10 +74,10 @@ private theorem corRateTerm_le_of_power_budget (P : Measure (Config 1)) (μ : Pt
     ← EReal.coe_toReal (x := -ENNReal.log q) (by simpa using hlogBot) (by simpa using hlogTop)]
     at hlog
   rw [corRateTerm_eq_freeCost]
-  change corFreeCost P z.1 _ (n + 1) / (d : EReal) ≤ _
+  change corFreeCost P z.val _ (n + 1) / (d : EReal) ≤ _
   apply (EReal.div_le_iff_le_mul (by exact_mod_cast hd) (EReal.coe_ne_top d)).2
   rw [← EReal.coe_mul]
-  have hcast : ((3 * corRadius k z.1 * (n + 1) : ℕ) : ℝ) = d * 3 := by
+  have hcast : ((3 * corRadius k z.val * (n + 1) : ℕ) : ℝ) = d * 3 := by
     push_cast
     dsimp [d]
     ring
@@ -108,7 +108,7 @@ theorem exists_corRate_le_linear_of_useful (F : Measure ℝ≥0) [IsProbabilityM
   have hrate : corRate P μ k z a₀ ≤ (C : EReal) :=
     (iInf_le (corRateTerm P μ k z a₀) 0).trans
       (corRateTerm_le_of_power_budget P μ k z a₀ 0 hp hpOne
-        ((pow_le_pow_left (min_le_left q 1) _).trans (hprob k hk z.1 a₀ haA 1)))
+        ((pow_le_pow_left (min_le_left q 1) _).trans (hprob k hk z.val a₀ haA 1)))
   obtain ⟨hfinite, _, hconv, _, hzero, _⟩ := hprops k hk z
   have hbot (x : ℝ) (hx : x < B) : corRate P μ k z x ≠ ⊥ :=
     ((EReal.bot_lt_coe 0).trans_le (hfinite x hx).1).ne'

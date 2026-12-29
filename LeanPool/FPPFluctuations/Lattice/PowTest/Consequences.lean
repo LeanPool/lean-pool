@@ -110,9 +110,9 @@ theorem powLocalTest_passageTime_bounds {μ : PtNorm 1} {n r K : ℕ}
     {x u v : Vertex 1} {A δ : ℝ} {ω : Config 1}
     (hK : 1 ≤ K) (hA : 0 ≤ A) (hδ : 0 ≤ δ) (h : PowLocalTest μ n x r K A δ ω)
     (hu : u ∈ stripCompareBox x r) (hv : v ∈ stripCompareBox x r) :
-    |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ A * δ * r ∧
+    |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ A * δ * r ∧
       (InStrip 0 n u → InStrip 0 n v → 10 * δ * r ≤ n →
-        |(stripTime 0 n ω u v).toReal - μ.1 (point v - point u)| ≤ A * δ * r) := by
+        |(stripTime 0 n ω u v).toReal - μ.val (point v - point u)| ≤ A * δ * r) := by
   have hf := (h.1 u hu v hv).2.2
   rw [powLocalTest_squareTime_eq_passageTime hK h hu hv, ENNReal.coe_toReal] at hf
   refine ⟨hf, fun hus hvs hn => ?_⟩
@@ -122,7 +122,7 @@ theorem powLocalTest_passageTime_bounds {μ : PtNorm 1} {n r K : ℕ}
   have hlow := ENNReal.toReal_mono hfin.ne (passageTime_le_stripTime 0 n ω u v)
   rw [ENNReal.coe_toReal] at hlow
   have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hupper
-  rw [ENNReal.toReal_ofReal (add_nonneg (apply_nonneg μ.1 _) (by positivity))] at hreal
+  rw [ENNReal.toReal_ofReal (add_nonneg (apply_nonneg μ.val _) (by positivity))] at hreal
   exact abs_le.mpr ⟨(abs_le.mp hf).1.trans (sub_le_sub_right hlow _), by linarith only [hreal]⟩
 
 end FPPLattice

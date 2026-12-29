@@ -329,19 +329,19 @@ lemma change_le {u : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
   obtain ⟨t, t0, tm, ⟨m, hm⟩, ht⟩ :=
     exists_monotone_Icc_subset_open_cover_Icc hab (c := fun x : Icc a b =>
       Subtype.val ⁻¹' Ioo (p x) (q x)) (fun x => isOpen_Ioo.preimage continuous_subtypeVal)
-      fun x _ => mem_iUnion.2 ⟨x, hp x x.2, hq x x.2⟩
+      fun x _ => mem_iUnion.2 ⟨x, hp x x.property, hq x x.property⟩
   have key : ∀ n, ENNReal.ofReal |u (t n) - u a| ≤ ∫⁻ x in Ioc a (t n : ℝ), ‖deriv u x‖ₑ :=
     fun n => by
     induction n with
     | zero => rw [t0]; simp
     | succ n ih =>
-      have h1 : a ≤ (t n : ℝ) := (t n).2.1
+      have h1 : a ≤ (t n : ℝ) := (t n).property.1
       have h2 : (t n : ℝ) ≤ t (n + 1) := tm n.le_succ
       obtain ⟨x, hx⟩ := ht n
       have e1 : (t n : ℝ) ∈ Ioo (p x) (q x) := hx ⟨le_rfl, tm n.le_succ⟩
       have e2 : (t (n + 1) : ℝ) ∈ Ioo (p x) (q x) := hx ⟨tm n.le_succ, le_rfl⟩
-      have h3 : AbsolutelyContinuousOnInterval u (t n) (t (n + 1)) := (hac x x.2).mono (by
-        rw [uIcc_of_le h2, uIcc_of_le ((hp x x.2).trans (hq x x.2)).le];
+      have h3 : AbsolutelyContinuousOnInterval u (t n) (t (n + 1)) := (hac x x.property).mono (by
+        rw [uIcc_of_le h2, uIcc_of_le ((hp x x.property).trans (hq x x.property)).le];
             exact Icc_subset_Icc e1.1.le e2.2.le)
       have h4 :
         ENNReal.ofReal |u (t (n + 1)) - u (t n)| ≤

@@ -164,7 +164,7 @@ theorem pow_endpoint_mean_error (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     omega
   have hp : point (vtx n y) - point (vtx 0 0) = pt2 (n : ℝ) (y : ℝ) := by
     simpa only [zero_add, Int.cast_natCast] using pow_point_vtx_sub (n : ℤ) y 0
-  have hshape : μ.1 (point (vtx n y) - point (vtx 0 0)) = n * slopeCost μ ((y : ℝ) / n) := by
+  have hshape : μ.val (point (vtx n y) - point (vtx 0 0)) = n * slopeCost μ ((y : ℝ) / n) := by
     rw [hp, ← norm_point_vtx_eq_mul_slopeCost μ n (by omega) y]
     congr 1
   obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ _ _ hxy

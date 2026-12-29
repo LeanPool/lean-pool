@@ -281,18 +281,18 @@ private theorem CuspCentralHomology.chartPoint_stabilizer_snd_zero (i : Fin 6)
 
 private theorem CuspCentralHomology.positiveBoundary_chart_coordinates (k : Fin 6)
     (q : CuspHoneycombHexagon.positiveBoundary k)
-    (hprev : q.1 ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
-    (hcurr : q.1 ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
-    (∃ z, CuspHoneycombHexagon.chartPoint k z = q.1.1 ∧ z 0 = 0 ∧ z 1 ≠ 0) ∨
+    (hprev : q.val ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
+    (hcurr : q.val ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
+    (∃ z, CuspHoneycombHexagon.chartPoint k z = q.val.val ∧ z 0 = 0 ∧ z 1 ≠ 0) ∨
       ∃ (i : Fin 6) (z : ToricCharts.CoordinateSpace 2),
-        i + 1 = k ∧ CuspHoneycombHexagon.chartPoint i z = q.1.1 ∧ z 0 ≠ 0 ∧ z 1 = 0 := by
-  obtain ⟨i, z, he⟩ := CuspHoneycombHexagon.chartPoint_jointly_surjective q.1.1
+        i + 1 = k ∧ CuspHoneycombHexagon.chartPoint i z = q.val.val ∧ z 0 ≠ 0 ∧ z 1 = 0 := by
+  obtain ⟨i, z, he⟩ := CuspHoneycombHexagon.chartPoint_jointly_surjective q.val.val
   have hqzero (hz0 : z 0 = 0) (hz1 : z 1 = 0) :
-    q.1 = CuspHoneycombHexagon.squarePoint i CuspHoneycombHexagon.cornerZero := by
+    q.val = CuspHoneycombHexagon.squarePoint i CuspHoneycombHexagon.cornerZero := by
     apply Subtype.ext
     change
-      q.1.1 =
-        CuspHoneycombHexagon.chartPoint i (fun j => (CuspHoneycombHexagon.cornerZero.1 j : ℂ))
+      q.val.val =
+        CuspHoneycombHexagon.chartPoint i (fun j => (CuspHoneycombHexagon.cornerZero.val j : ℂ))
     rw [← he]
     apply congrArg (CuspHoneycombHexagon.chartPoint i)
     funext j
@@ -316,9 +316,9 @@ private theorem CuspCentralHomology.positiveBoundary_chart_coordinates (k : Fin 
 
 private theorem CuspCentralHomology.positiveBoundary_stabilizer_eq_edgeCircle (k : Fin 6)
     (q : CuspHoneycombHexagon.positiveBoundary k)
-    (hprev : q.1 ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
-    (hcurr : q.1 ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
-    MulAction.stabilizer ToricSpace.CompactFibreTorus (q.1.1 : ToricSpace.Space) =
+    (hprev : q.val ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
+    (hcurr : q.val ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
+    MulAction.stabilizer ToricSpace.CompactFibreTorus (q.val.val : ToricSpace.Space) =
       ToricSpace.edgeCircle (ToricComponent.hexagonRay k) := by
   rcases positiveBoundary_chart_coordinates k q hprev hcurr with ⟨z, h, hz0, hz1⟩ |
     ⟨i, z, hi, h, hz0, hz1⟩
@@ -330,7 +330,7 @@ private theorem CuspCentralHomology.positiveBoundary_stabilizer_eq_edgeCircle (k
 private theorem CuspCentralHomology.compatibleBoundaryArc_stabilizer (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
     MulAction.stabilizer ToricSpace.CompactFibreTorus
-        ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1.1 : ToricSpace.Space) =
+        ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val.val : ToricSpace.Space) =
       ToricSpace.edgeCircle (ToricComponent.hexagonRay k) := by
   apply
     positiveBoundary_stabilizer_eq_edgeCircle k
@@ -366,7 +366,7 @@ private def CuspCollapse.centralPhaseOrbitToFibre (q : CuspPositiveRetraction.Po
 private theorem CuspCentralHomology.centralPhaseOrbit_eq_iff_character (k : Fin 6)
     (q : CuspPositiveRetraction.PositiveCentralFibre)
     (hq :
-      MulAction.stabilizer ToricSpace.CompactFibreTorus (q.1 : ToricSpace.Space) =
+      MulAction.stabilizer ToricSpace.CompactFibreTorus (q.val : ToricSpace.Space) =
         ToricSpace.edgeCircle (ToricComponent.hexagonRay k))
     (u v : ToricSpace.CompactFibreTorus) :
     CuspCollapse.centralPhaseOrbit q u = CuspCollapse.centralPhaseOrbit q v ↔
@@ -384,7 +384,7 @@ private def CuspCentralHomology.characterCircleOrbit (k : Fin 6)
 private theorem CuspCentralHomology.characterCircleOrbit_character (k : Fin 6)
     (q : CuspPositiveRetraction.PositiveCentralFibre)
     (hq :
-      MulAction.stabilizer ToricSpace.CompactFibreTorus (q.1 : ToricSpace.Space) =
+      MulAction.stabilizer ToricSpace.CompactFibreTorus (q.val : ToricSpace.Space) =
         ToricSpace.edgeCircle (ToricComponent.hexagonRay k))
     (u : ToricSpace.CompactFibreTorus) :
     characterCircleOrbit k q (hexagonCharacter k u) = CuspCollapse.centralPhaseOrbitToFibre q u :=
@@ -396,7 +396,7 @@ private theorem CuspCentralHomology.characterCircleOrbit_character (k : Fin 6)
 private theorem CuspCentralHomology.characterCircleOrbit_injective (k : Fin 6)
     (q : CuspPositiveRetraction.PositiveCentralFibre)
     (hq :
-      MulAction.stabilizer ToricSpace.CompactFibreTorus (q.1 : ToricSpace.Space) =
+      MulAction.stabilizer ToricSpace.CompactFibreTorus (q.val : ToricSpace.Space) =
         ToricSpace.edgeCircle (ToricComponent.hexagonRay k)) :
     Function.Injective (characterCircleOrbit k q) := by
   intro a b hab
@@ -405,16 +405,16 @@ private theorem CuspCentralHomology.characterCircleOrbit_injective (k : Fin 6)
 
 private def CuspCentralHomology.edgeArcPositive (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6)
     (t : unitInterval) : CuspPositiveRetraction.PositiveCentralFibre :=
-  ⟨⟨(CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1.1,
-      (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1.2⟩,
+  ⟨⟨(CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val.val,
+      (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val.property⟩,
     ToricSpace.time_eq_zero_of_mem_rayDivisor
-      (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1.1.2⟩
+      (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val.val.property⟩
 
 @[simp]
 private theorem CuspCentralHomology.edgeArcPositive_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6)
     (t : unitInterval) :
-    (edgeArcPositive C₀ k t).1.1 =
-      ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1.1 : ToricSpace.Space) :=
+    (edgeArcPositive C₀ k t).val.val =
+      ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val.val : ToricSpace.Space) :=
   rfl
 
 private theorem CuspCentralHomology.edgeArcPositive_continuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
@@ -434,13 +434,13 @@ private theorem CuspCentralHomology.edgeArcPositive_injective (C₀ : Matrix (Fi
   apply Subtype.ext
   apply Subtype.ext
   apply Subtype.ext
-  exact congrArg (fun q : CuspPositiveRetraction.PositiveCentralFibre => q.1.1) h
+  exact congrArg (fun q : CuspPositiveRetraction.PositiveCentralFibre => q.val.val) h
 
 private theorem
     CuspCentralHomology.edgeArcPositive_stabilizer (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6)
     (t : unitInterval) (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
     MulAction.stabilizer ToricSpace.CompactFibreTorus
-        ((edgeArcPositive C₀ k t).1 : ToricSpace.Space) =
+        ((edgeArcPositive C₀ k t).val : ToricSpace.Space) =
       ToricSpace.edgeCircle (ToricComponent.hexagonRay k) :=
   compatibleBoundaryArc_stabilizer C₀ k t ht0 ht1
 
@@ -453,7 +453,7 @@ private theorem CuspCentralHomology.edgeCylinder_coe (C₀ : Matrix (Fin 2) (Fin
     (p : unitInterval × Circle) :
     (edgeCylinder C₀ k p : ToricSpace.Space) =
       ToricSpace.compactFibreAction (hexagonCharacterSection k p.2)
-        ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k p.1).1.1 : ToricSpace.Space) :=
+        ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k p.1).val.val : ToricSpace.Space) :=
   rfl
 
 private theorem
@@ -724,7 +724,7 @@ private theorem CuspCentralHomology.threeCirclesHomologyZeroEquiv_map_homotopyEq
 
 private def CuspCentralHomology.sumCoordinatesKernelEquiv :
     LinearMap.ker sumCoordinates ≃ₗ[ℤ] (Fin 2 → ℤ) :=
-  ({    toFun a := ![a.1 1, a.1 2]
+  ({    toFun a := ![a.val 1, a.val 2]
         invFun
           a :=
           ⟨![-a 0 - a 1, a 0, a 1],
@@ -736,11 +736,11 @@ private def CuspCentralHomology.sumCoordinatesKernelEquiv :
         left_inv
           a := by
           apply Subtype.ext
-          have ha : a.1 0 + a.1 1 + a.1 2 = 0 := by
-            simpa only [LinearMap.mem_ker, sumCoordinates_apply] using a.2
+          have ha : a.val 0 + a.val 1 + a.val 2 = 0 := by
+            simpa only [LinearMap.mem_ker, sumCoordinates_apply] using a.property
           ext i
           fin_cases i
-          · change -a.1 1 - a.1 2 = a.1 0
+          · change -a.val 1 - a.val 2 = a.val 0
             omega
           · rfl
           · rfl
@@ -922,9 +922,10 @@ private theorem CuspCentralHomology.chartPoint_branchVertices_snd_zero (i : Fin 
 
 private theorem CuspCentralHomology.positiveBoundary_branchVertices (k : Fin 6)
     (q : CuspHoneycombHexagon.positiveBoundary k)
-    (hprev : q.1 ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
-    (hcurr : q.1 ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
-    ToricSpace.branchVertices (q.1.1 : ToricSpace.Space) = {0, ToricComponent.hexagonRay k} := by
+    (hprev : q.val ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
+    (hcurr : q.val ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
+    ToricSpace.branchVertices (q.val.val : ToricSpace.Space) =
+        {0, ToricComponent.hexagonRay k} := by
   rcases positiveBoundary_chart_coordinates k q hprev hcurr with ⟨z, h, hz0, hz1⟩ |
     ⟨i, z, hi, h, hz0, hz1⟩
   · rw [← h]
@@ -936,7 +937,7 @@ private theorem
     CuspCentralHomology.compatibleBoundaryArc_branchVertices (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
     ToricSpace.branchVertices
-        ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1.1 : ToricSpace.Space) =
+        ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val.val : ToricSpace.Space) =
       {0, ToricComponent.hexagonRay k} := by
   apply positiveBoundary_branchVertices k (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t)
   · intro h
@@ -952,7 +953,7 @@ private theorem
 
 private theorem CuspCentralHomology.edgeArcPositive_branchVertices (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
-    ToricSpace.branchVertices ((edgeArcPositive C₀ k t).1 : ToricSpace.Space) =
+    ToricSpace.branchVertices ((edgeArcPositive C₀ k t).val : ToricSpace.Space) =
       {0, ToricComponent.hexagonRay k} :=
   compatibleBoundaryArc_branchVertices C₀ k t ht0 ht1
 
@@ -971,7 +972,7 @@ private theorem CuspCentralHomology.edgeCylinder_branchVertices (C₀ : Matrix (
 
 private theorem CuspCentralHomology.edgeArcPositive_branchCount (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
-    ToricSpace.branchCount ((edgeArcPositive C₀ k t).1 : ToricSpace.Space) = 2 := by
+    ToricSpace.branchCount ((edgeArcPositive C₀ k t).val : ToricSpace.Space) = 2 := by
   rw [← ToricSpace.branchVertices_ncard, edgeArcPositive_branchVertices C₀ k t ht0 ht1]
   exact Set.ncard_pair (ToricComponent.hexagonRay_ne_zero k).symm
 
@@ -983,13 +984,13 @@ private theorem
   exact Set.ncard_pair (ToricComponent.hexagonRay_ne_zero k).symm
 
 private theorem CuspCentralHomology.edgeArcPositive_zero_branchCount (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
-    (k : Fin 6) : ToricSpace.branchCount ((edgeArcPositive C₀ k 0).1 : ToricSpace.Space) = 3 := by
+    (k : Fin 6) : ToricSpace.branchCount ((edgeArcPositive C₀ k 0).val : ToricSpace.Space) = 3 := by
   rw [edgeArcPositive_coe, CuspHoneycombHexagon.compatibleBoundaryArc_zero_point,
     CuspHoneycombHexagon.squarePoint_cornerZero_coe, ToricSpace.branchCount_inclusion,
     ToricCharts.zeroCount_zero]
 
 private theorem CuspCentralHomology.edgeArcPositive_one_branchCount (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
-    (k : Fin 6) : ToricSpace.branchCount ((edgeArcPositive C₀ k 1).1 : ToricSpace.Space) = 3 := by
+    (k : Fin 6) : ToricSpace.branchCount ((edgeArcPositive C₀ k 1).val : ToricSpace.Space) = 3 := by
   rw [edgeArcPositive_coe, CuspHoneycombHexagon.compatibleBoundaryArc_one_point,
     CuspHoneycombHexagon.squarePoint_cornerZero_coe, ToricSpace.branchCount_inclusion,
     ToricCharts.zeroCount_zero]
@@ -1386,7 +1387,7 @@ private theorem
               CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v) ∧
           p.1⁻¹ * (CuspCollapse.deckFibrePhase (C 0) v * q.1) ∈
             MulAction.stabilizer ToricSpace.CompactFibreTorus
-              ((CuspHoneycomb.honeycombHomeomorph (C 0) (p.2 : (CuspHoneycombTiling.Plane))).1 :
+              ((CuspHoneycomb.honeycombHomeomorph (C 0) (p.2 : (CuspHoneycombTiling.Plane))).val :
                 ToricSpace.Space) :=
   CuspHoneycomb.honeycombCollapseMap_eq_iff C ε hε (fundamentalCellInclusion p)
     (fundamentalCellInclusion q)
@@ -1423,7 +1424,7 @@ private theorem
   have hpcell :
     (p.2 : (CuspHoneycombTiling.Plane)) ∈ CuspHoneycombTiling.cell (ToricSpace.cuspVector u) := by
     rw [hb, CuspHoneycombTiling.mem_cell, add_sub_cancel_right]
-    exact q.2.2
+    exact q.2.property
   have hpinterior : (p.2 : (CuspHoneycombTiling.Plane)) ∈ interior (CuspHoneycombTiling.cell 0) :=
     by simpa only [CuspHoneycombTiling.cell_zero] using hp
   have hcells :=
@@ -1474,7 +1475,7 @@ private theorem
   · exact Or.inl (fundamentalCellMap_eq_of_interior C ε hε p q hp h)
   · right
     rw [CuspHoneycombTiling.baseCell_isClosed.frontier_eq]
-    refine ⟨⟨p.2.2, hp⟩, q.2.2, ?_⟩
+    refine ⟨⟨p.2.property, hp⟩, q.2.property, ?_⟩
     intro hq
     exact hp ((fundamentalCellMap_interior_iff_of_eq C ε hε p q h).mpr hq)
 
@@ -1704,9 +1705,9 @@ private theorem CuspCentralHomology.innerRegion_isOpen (C : ℂ → Matrix (Fin 
 
 private theorem CuspCentralHomology.honeycombHomeomorph_baseCell_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (x : CuspHoneycombTiling.baseCell) :
-    ((CuspHoneycomb.honeycombHomeomorph C₀ (x : (CuspHoneycombTiling.Plane))).1 :
+    ((CuspHoneycomb.honeycombHomeomorph C₀ (x : (CuspHoneycombTiling.Plane))).val :
         ToricSpace.Space) =
-      ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀ x).1 : ToricSpace.Space) := by
+      ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀ x).val : ToricSpace.Space) := by
   let y : CuspHoneycombTiling.cell 0 := CuspHoneycombTiling.cellTranslationHomeomorph 0 x
   have hy : (y : (CuspHoneycombTiling.Plane)) = (x : (CuspHoneycombTiling.Plane)) := by
     change
@@ -1722,14 +1723,14 @@ private theorem CuspCentralHomology.honeycombHomeomorph_baseCell_coe (C₀ : Mat
 private def CuspCentralHomology.edgeArcBase (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6)
     (t : unitInterval) : CuspHoneycombTiling.baseCell :=
   (CuspHoneycombHexagon.compatibleCellHomeomorph C₀).symm
-    (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1
+    (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val
 
 @[simp]
 private theorem
     CuspCentralHomology.compatibleCellHomeomorph_edgeArcBase (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) :
     CuspHoneycombHexagon.compatibleCellHomeomorph C₀ (edgeArcBase C₀ k t) =
-      (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1 :=
+      (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val :=
   (CuspHoneycombHexagon.compatibleCellHomeomorph C₀).apply_symm_apply _
 
 private theorem
@@ -1737,11 +1738,11 @@ private theorem
     (t : unitInterval) :
     (edgeArcBase C₀ k t : (CuspHoneycombTiling.Plane)) ∈ frontier CuspHoneycombTiling.baseCell := by
   rw [CuspHoneycombTiling.frontier_baseCell, Set.mem_iUnion]
-  refine ⟨k, (edgeArcBase C₀ k t).2, ?_⟩
+  refine ⟨k, (edgeArcBase C₀ k t).property, ?_⟩
   apply
     (CuspHoneycombHexagon.compatibleCellHomeomorph_mem_boundary_iff C₀ (edgeArcBase C₀ k t) k).mp
   rw [compatibleCellHomeomorph_edgeArcBase]
-  exact (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).2
+  exact (CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).property
 
 @[simp]
 private theorem CuspCentralHomology.honeycombHomeomorph_edgeArcBase (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
@@ -1751,9 +1752,9 @@ private theorem CuspCentralHomology.honeycombHomeomorph_edgeArcBase (C₀ : Matr
   apply Subtype.ext
   apply Subtype.ext
   change
-    ((CuspHoneycomb.honeycombHomeomorph C₀ (edgeArcBase C₀ k t : (CuspHoneycombTiling.Plane))).1 :
+    ((CuspHoneycomb.honeycombHomeomorph C₀ (edgeArcBase C₀ k t : (CuspHoneycombTiling.Plane))).val :
         ToricSpace.Space) =
-      ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).1.1 : ToricSpace.Space)
+      ((CuspHoneycombHexagon.compatibleBoundaryArc C₀ k t).val.val : ToricSpace.Space)
   rw [honeycombHomeomorph_baseCell_coe, compatibleCellHomeomorph_edgeArcBase]
 
 private theorem
@@ -2106,7 +2107,7 @@ private abbrev CuspCentralHomology.InteriorPhaseCell :=
   ToricSpace.CompactFibreTorus × (interior CuspHoneycombTiling.baseCell)
 
 private def CuspCentralHomology.interiorCellInclusion (p : InteriorPhaseCell) : FundamentalCell :=
-  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), interior_subset p.2.2⟩)
+  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), interior_subset p.2.property⟩)
 
 @[simp]
 private theorem CuspCentralHomology.interiorCellInclusion_snd_coe (p : InteriorPhaseCell) :
@@ -2155,7 +2156,7 @@ private theorem
   apply interiorCellInclusion_injective
   exact
     fundamentalCellMap_eq_of_interior C ε hε (interiorCellInclusion p) (interiorCellInclusion q)
-      p.2.2 hpq
+      p.2.property hpq
 
 private def
     CuspCentralHomology.interiorImage (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε) :
@@ -2168,9 +2169,9 @@ private theorem CuspCentralHomology.fundamentalCellMap_mem_interiorImage_iff
       (p.2 : (CuspHoneycombTiling.Plane)) ∈ interior CuspHoneycombTiling.baseCell := by
   constructor
   · rintro ⟨q, hq⟩
-    have he := fundamentalCellMap_eq_of_interior C ε hε (interiorCellInclusion q) p q.2.2 hq
+    have he := fundamentalCellMap_eq_of_interior C ε hε (interiorCellInclusion q) p q.2.property hq
     rw [← he]
-    exact q.2.2
+    exact q.2.property
   · intro hp
     exact ⟨(p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), hp⟩), rfl⟩
 
@@ -2200,12 +2201,13 @@ private def
     (hε : 0 < ε) : InteriorPhaseCell ≃ₜ (fundamentalCellMap C ε hε ⁻¹' interiorImage C ε hε)
     where
   toFun
-    p := ⟨interiorCellInclusion p, (fundamentalCellMap_mem_interiorImage_iff C ε hε _).mpr p.2.2⟩
+    p := ⟨interiorCellInclusion p,
+        (fundamentalCellMap_mem_interiorImage_iff C ε hε _).mpr p.2.property⟩
   invFun
     p :=
-    (p.1.1,
-      ⟨(p.1.2 : (CuspHoneycombTiling.Plane)),
-        (fundamentalCellMap_mem_interiorImage_iff C ε hε p.1).mp p.2⟩)
+    (p.val.1,
+      ⟨(p.val.2 : (CuspHoneycombTiling.Plane)),
+        (fundamentalCellMap_mem_interiorImage_iff C ε hε p.val).mp p.property⟩)
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := interiorCellInclusion_continuous.subtype_mk _
@@ -2310,12 +2312,12 @@ private def CuspCentralHomology.Radial.interiorCellContract (s : unitInterval) (
   ⟨(1 - (s : ℝ)) • (x : CuspHoneycombTiling.Plane),
     by
     apply (mem_interior_baseCell_iff _).mpr
-    rw [cellGauge_smul_of_nonneg _ (sub_nonneg.mpr s.2.2)]
+    rw [cellGauge_smul_of_nonneg _ (sub_nonneg.mpr s.property.2)]
     calc
       (1 - (s : ℝ)) * cellGauge x ≤ 1 * cellGauge x :=
-        mul_le_mul_of_nonneg_right (sub_le_self 1 s.2.1) (cellGauge_nonneg x)
+        mul_le_mul_of_nonneg_right (sub_le_self 1 s.property.1) (cellGauge_nonneg x)
       _ = cellGauge x := (one_mul _)
-      _ < 1 := (mem_interior_baseCell_iff x).mp x.2⟩
+      _ < 1 := (mem_interior_baseCell_iff x).mp x.property⟩
 
 private theorem CuspCentralHomology.Radial.interiorCellContract_continuous :
     Continuous (fun p : unitInterval × InteriorCell => interiorCellContract p.1 p.2) :=
@@ -2393,33 +2395,33 @@ private theorem CuspCentralHomology.Radial.normalize_continuousOn :
 private noncomputable def CuspCentralHomology.Radial.direction
     (x : { x : (CuspHoneycombTiling.Plane) // x ≠ 0 }) : CellFrontier :=
   ⟨CuspCentralHomology.Radial.normalize x,
-    (mem_frontier_baseCell_iff _).mpr (normalize_gauge x x.2)⟩
+    (mem_frontier_baseCell_iff _).mpr (normalize_gauge x x.property)⟩
 
 private theorem CuspCentralHomology.Radial.direction_continuous : Continuous direction :=
   normalize_continuousOn.domRestrict.subtype_mk _
 
 private theorem CuspCentralHomology.Radial.cellGauge_smul_frontier (c : ℝ) (hc : 0 ≤ c)
     (u : CellFrontier) : cellGauge (c • (u : (CuspHoneycombTiling.Plane))) = c := by
-  rw [cellGauge_smul_of_nonneg c hc, (mem_frontier_baseCell_iff _).mp u.2, mul_one]
+  rw [cellGauge_smul_of_nonneg c hc, (mem_frontier_baseCell_iff _).mp u.property, mul_one]
 
 private noncomputable def CuspCentralHomology.Radial.radialRangeHomeomorph (R : Set ℝ)
     (hR : ∀ r ∈ R, 0 < r) :
     { x : (CuspHoneycombTiling.Plane) // cellGauge x ∈ R } ≃ₜ CellFrontier × R
     where
-  toFun x := (direction ⟨x, (cellGauge_pos_iff x).mp (hR _ x.2)⟩, ⟨cellGauge x, x.2⟩)
+  toFun x := (direction ⟨x, (cellGauge_pos_iff x).mp (hR _ x.property)⟩, ⟨cellGauge x, x.property⟩)
   invFun
     p :=
     ⟨(p.2 : ℝ) • (p.1 : (CuspHoneycombTiling.Plane)),
       by
-      rw [cellGauge_smul_frontier _ (hR _ p.2.2).le]
-      exact p.2.2⟩
+      rw [cellGauge_smul_frontier _ (hR _ p.2.property).le]
+      exact p.2.property⟩
   left_inv
     x := by
     apply Subtype.ext
     change
       cellGauge x • ((cellGauge x)⁻¹ • (x : (CuspHoneycombTiling.Plane))) =
         (x : (CuspHoneycombTiling.Plane))
-    rw [smul_smul, mul_inv_cancel₀ (hR _ x.2).ne', one_smul]
+    rw [smul_smul, mul_inv_cancel₀ (hR _ x.property).ne', one_smul]
   right_inv
     p := by
     apply Prod.ext
@@ -2427,10 +2429,10 @@ private noncomputable def CuspCentralHomology.Radial.radialRangeHomeomorph (R : 
       change
         CuspCentralHomology.Radial.normalize ((p.2 : ℝ) • (p.1 : (CuspHoneycombTiling.Plane))) =
           (p.1 : (CuspHoneycombTiling.Plane))
-      rw [CuspCentralHomology.Radial.normalize, cellGauge_smul_frontier _ (hR _ p.2.2).le,
-        smul_smul, inv_mul_cancel₀ (hR _ p.2.2).ne', one_smul]
+      rw [CuspCentralHomology.Radial.normalize, cellGauge_smul_frontier _ (hR _ p.2.property).le,
+        smul_smul, inv_mul_cancel₀ (hR _ p.2.property).ne', one_smul]
     · apply Subtype.ext
-      exact cellGauge_smul_frontier _ (hR _ p.2.2).le p.1
+      exact cellGauge_smul_frontier _ (hR _ p.2.property).le p.1
   continuous_toFun :=
     (direction_continuous.comp (continuous_subtypeVal.subtype_mk _)).prodMk
       ((cellGauge_continuous.comp continuous_subtypeVal).subtype_mk _)
@@ -2483,7 +2485,7 @@ private def CuspCentralHomology.Radial.radiusBlend (c : ℝ) (s : unitInterval) 
 
 private theorem CuspCentralHomology.Radial.radiusBlend_mem {R : Set ℝ} (hconv : Convex ℝ R) (c : ℝ)
     (hc : c ∈ R) (s : unitInterval) (r : ℝ) (hr : r ∈ R) : radiusBlend c s r ∈ R :=
-  hconv hr hc (sub_nonneg.mpr s.2.2) s.2.1 (sub_add_cancel 1 (s : ℝ))
+  hconv hr hc (sub_nonneg.mpr s.property.2) s.property.1 (sub_add_cancel 1 (s : ℝ))
 
 private def CuspCentralHomology.Radial.radiusHomotopyMap (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (hconv : Convex ℝ R) (c : ℝ) (hc : c ∈ R) : C(unitInterval × RadialDomain R, RadialDomain R)
@@ -2492,7 +2494,7 @@ private def CuspCentralHomology.Radial.radiusHomotopyMap (R : Set ℝ) (hR : ∀
     p :=
     (radialRangeHomeomorph R hR).symm
       ((radialRangeHomeomorph R hR p.2).1,
-        ⟨radiusBlend c p.1 (cellGauge p.2), radiusBlend_mem hconv c hc p.1 _ p.2.2⟩)
+        ⟨radiusBlend c p.1 (cellGauge p.2), radiusBlend_mem hconv c hc p.1 _ p.2.property⟩)
   continuous_toFun :=
     (radialRangeHomeomorph R hR).symm.continuous.comp
       ((continuous_fst.comp ((radialRangeHomeomorph R hR).continuous.comp continuous_snd)).prodMk
@@ -2510,7 +2512,7 @@ private theorem CuspCentralHomology.Radial.radiusHomotopyMap_coe (R : Set ℝ) (
 private theorem CuspCentralHomology.Radial.radiusHomotopyMap_gauge (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (hconv : Convex ℝ R) (c : ℝ) (hc : c ∈ R) (s : unitInterval) (x : RadialDomain R) :
     cellGauge (radiusHomotopyMap R hR hconv c hc (s, x)) = radiusBlend c s (cellGauge x) :=
-  cellGauge_smul_frontier _ (hR _ (radiusBlend_mem hconv c hc s _ x.2)).le
+  cellGauge_smul_frontier _ (hR _ (radiusBlend_mem hconv c hc s _ x.property)).le
     (radialRangeHomeomorph R hR x).1
 
 private theorem CuspCentralHomology.Radial.radiusHomotopyMap_zero (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
@@ -2522,7 +2524,7 @@ private theorem CuspCentralHomology.Radial.radiusHomotopyMap_zero (R : Set ℝ) 
     ((1 - (0 : ℝ)) * cellGauge x + 0 * c) • CuspCentralHomology.Radial.normalize x =
       (x : (CuspHoneycombTiling.Plane))
   rw [sub_zero, one_mul, MulZeroClass.zero_mul, add_zero, CuspCentralHomology.Radial.normalize,
-    smul_smul, mul_inv_cancel₀ (hR _ x.2).ne', one_smul]
+    smul_smul, mul_inv_cancel₀ (hR _ x.property).ne', one_smul]
 
 private theorem CuspCentralHomology.Radial.radiusHomotopyMap_one (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (hconv : Convex ℝ R) (c : ℝ) (hc : c ∈ R) (x : RadialDomain R) :
@@ -2543,7 +2545,7 @@ private theorem CuspCentralHomology.Radial.radiusHomotopyMap_fixed (R : Set ℝ)
     ring
   apply Subtype.ext
   rw [radiusHomotopyMap_coe, hblend, CuspCentralHomology.Radial.normalize, smul_smul,
-    mul_inv_cancel₀ (hR _ x.2).ne', one_smul]
+    mul_inv_cancel₀ (hR _ x.property).ne', one_smul]
 
 private def CuspCentralHomology.Radial.radiusHomotopy (R : Set ℝ) (hR : ∀ r ∈ R, 0 < r)
     (hconv : Convex ℝ R) (c : ℝ) (hc : c ∈ R) :
@@ -2575,7 +2577,7 @@ private def CuspCentralHomology.Radial.frontierIntoOpenCollar (a : ℝ) (ha1 : a
     C(CellFrontier, OpenCollar a) :=
   ⟨fun u =>
     ⟨u, by
-      rw [(mem_frontier_baseCell_iff _).mp u.2]
+      rw [(mem_frontier_baseCell_iff _).mp u.property]
       exact ⟨ha1, le_rfl⟩⟩,
     continuous_subtypeVal.subtype_mk _⟩
 
@@ -2614,7 +2616,8 @@ private theorem CuspCentralHomology.Radial.outwardOpenCollarHomotopy_coe (a : �
   change radiusBlend 1 s (cellGauge x) • CuspCentralHomology.Radial.normalize x = _
   rw [CuspCentralHomology.Radial.normalize, smul_smul]
   congr 1
-  rw [radiusBlend, mul_one, add_mul, mul_assoc, mul_inv_cancel₀ (ha.trans_lt x.2.1).ne', mul_one,
+  rw [radiusBlend, mul_one, add_mul, mul_assoc, mul_inv_cancel₀ (ha.trans_lt x.property.1).ne',
+      mul_one,
     div_eq_mul_inv]
 
 private theorem CuspCentralHomology.Radial.outwardOpenCollarHomotopy_gauge (a : ℝ) (ha : 0 ≤ a)
@@ -2783,7 +2786,8 @@ private abbrev CuspCentralHomology.OverlapPhaseCell (a : ℝ) :=
 
 private def CuspCentralHomology.annulusCellInclusion (a : ℝ) (p : OverlapPhaseCell a) :
     InteriorPhaseCell :=
-  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), (Radial.mem_interior_baseCell_iff _).mpr p.2.2.2⟩)
+  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)),
+      (Radial.mem_interior_baseCell_iff _).mpr p.2.property.2⟩)
 
 @[simp]
 private theorem CuspCentralHomology.annulusCellInclusion_snd_coe (a : ℝ) (p : OverlapPhaseCell a) :
@@ -2811,7 +2815,7 @@ private def
 private def
     CuspCentralHomology.overlapIntoInner (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε)
     (a : ℝ) : C(overlapRegion C ε hε a, innerRegion C ε hε) :=
-  ⟨fun q => ⟨(q : CuspRetraction.QuotientCentralFibre C ε), q.2.2⟩,
+  ⟨fun q => ⟨(q : CuspRetraction.QuotientCentralFibre C ε), q.property.2⟩,
     continuous_subtypeVal.subtype_mk _⟩
 
 private def
@@ -2824,8 +2828,8 @@ private def
     constructor
     · change a < centralRadius C ε hε _
       rw [innerRegionHomeomorph_radius, annulusCellInclusion_snd_coe]
-      exact p.2.2.1
-    · exact (innerRegionHomeomorph C ε hε hε1 hC hR (annulusCellInclusion a p)).2⟩
+      exact p.2.property.1
+    · exact (innerRegionHomeomorph C ε hε hε1 hC hR (annulusCellInclusion a p)).property⟩
 
 @[simp]
 private theorem CuspCentralHomology.overlapCellMap_coe (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -2863,8 +2867,8 @@ private def
       · rw [← innerRegionHomeomorph_radius C ε hε hε1 hC hR p]
         dsimp only [p]
         rw [Homeomorph.apply_symm_apply]
-        exact q.2.1
-      · exact (Radial.mem_interior_baseCell_iff _).mp p.2.2⟩)
+        exact q.property.1
+      · exact (Radial.mem_interior_baseCell_iff _).mp p.2.property⟩)
 
 private theorem
     CuspCentralHomology.overlapCellInverse_interior (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -2956,7 +2960,7 @@ private abbrev CuspCentralHomology.CollarPhaseCell (a : ℝ) :=
 
 private def
     CuspCentralHomology.collarCellInclusion (a : ℝ) (p : CollarPhaseCell a) : FundamentalCell :=
-  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), (Radial.mem_baseCell_iff _).mpr p.2.2.2⟩)
+  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), (Radial.mem_baseCell_iff _).mpr p.2.property.2⟩)
 
 private theorem CuspCentralHomology.collarCellInclusion_continuous (a : ℝ) :
     Continuous (collarCellInclusion a) :=
@@ -2981,7 +2985,7 @@ private def
     CuspCentralHomology.collarCellMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε)
     (a : ℝ) (p : CollarPhaseCell a) : outerRegion C ε hε a :=
   ⟨fundamentalCellMap C ε hε (collarCellInclusion a p),
-    (fundamentalCellMap_mem_outerRegion_iff C ε hε a _).mpr p.2.2.1⟩
+    (fundamentalCellMap_mem_outerRegion_iff C ε hε a _).mpr p.2.property.1⟩
 
 @[simp]
 private theorem CuspCentralHomology.collarCellMap_coe (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -3011,7 +3015,8 @@ private theorem
     apply (fundamentalCellMap_mem_outerRegion_iff C ε hε a p).mp
     rwa [hp]
   refine
-    ⟨(p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), hg, (Radial.mem_baseCell_iff _).mp p.2.2⟩), ?_⟩
+    ⟨(p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), hg, (Radial.mem_baseCell_iff _).mp p.2.property⟩),
+        ?_⟩
   apply Subtype.ext
   exact hp
 
@@ -3021,13 +3026,14 @@ private def CuspCentralHomology.collarPreimageHomeomorph (C : ℂ → Matrix (Fi
     where
   toFun
     p :=
-    ⟨collarCellInclusion a p, (fundamentalCellMap_mem_outerRegion_iff C ε hε a _).mpr p.2.2.1⟩
+    ⟨collarCellInclusion a p,
+        (fundamentalCellMap_mem_outerRegion_iff C ε hε a _).mpr p.2.property.1⟩
   invFun
     p :=
-    (p.1.1,
-      ⟨(p.1.2 : (CuspHoneycombTiling.Plane)),
-        (fundamentalCellMap_mem_outerRegion_iff C ε hε a p.1).mp p.2,
-        (Radial.mem_baseCell_iff _).mp p.1.2.2⟩)
+    (p.val.1,
+      ⟨(p.val.2 : (CuspHoneycombTiling.Plane)),
+        (fundamentalCellMap_mem_outerRegion_iff C ε hε a p.val).mp p.property,
+        (Radial.mem_baseCell_iff _).mp p.val.2.property⟩)
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := (collarCellInclusion_continuous a).subtype_mk _
@@ -3113,7 +3119,7 @@ private def
     CuspCentralHomology.outerRegionBoundaryInclusion (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (a : ℝ) (ha1 : a < 1) : C(centralBoundary C ε hε, outerRegion C ε hε a)
     where
-  toFun x := ⟨x, centralBoundary_subset_outerRegion C ε hε a ha1 x.2⟩
+  toFun x := ⟨x, centralBoundary_subset_outerRegion C ε hε a ha1 x.property⟩
   continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private def CuspCentralHomology.outerRegionDeformation (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -3257,7 +3263,7 @@ private theorem CuspCentralHomology.outerRegionRetraction_comp_inclusion
   exact
     congrArg Subtype.val
       (outerRegionDeformation_fixed C ε hε a ha ha1 1
-        (outerRegionBoundaryInclusion C ε hε a ha1 x) x.2)
+        (outerRegionBoundaryInclusion C ε hε a ha1 x) x.property)
 
 private def CuspCentralHomology.outerRegionHomotopyRel (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (hε1 : ε < 1)
@@ -3305,7 +3311,7 @@ private theorem CuspCentralHomology.honeycombCollapseMap_frontier_mem_boundary
     CuspHoneycomb.honeycombCollapseMap C ε hε (p.1, (p.2 : (CuspHoneycombTiling.Plane))) ∈
       centralBoundary C ε hε := by
   rw [centralBoundary_eq_image]
-  exact ⟨(p.1, (p.2 : (CuspHoneycombTiling.Plane))), ⟨Set.mem_univ _, p.2.2⟩, rfl⟩
+  exact ⟨(p.1, (p.2 : (CuspHoneycombTiling.Plane))), ⟨Set.mem_univ _, p.2.property⟩, rfl⟩
 
 private def
     CuspCentralHomology.boundaryCellMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε) :
@@ -3346,7 +3352,7 @@ private theorem
 private def
     CuspCentralHomology.overlapIntoOuter (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε)
     (a : ℝ) : C(overlapRegion C ε hε a, outerRegion C ε hε a) :=
-  ⟨fun q => ⟨(q : CuspRetraction.QuotientCentralFibre C ε), q.2.1⟩,
+  ⟨fun q => ⟨(q : CuspRetraction.QuotientCentralFibre C ε), q.property.1⟩,
     continuous_subtypeVal.subtype_mk _⟩
 
 @[simp]
@@ -3358,7 +3364,7 @@ private theorem CuspCentralHomology.overlapIntoOuter_coe (C : ℂ → Matrix (Fi
 
 private def
     CuspCentralHomology.annulusIntoCollar (a : ℝ) (p : OverlapPhaseCell a) : CollarPhaseCell a :=
-  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), p.2.2.1, p.2.2.2.le⟩)
+  (p.1, ⟨(p.2 : (CuspHoneycombTiling.Plane)), p.2.property.1, p.2.property.2.le⟩)
 
 private theorem
     CuspCentralHomology.overlapIntoOuter_phaseHomeomorph (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -3482,9 +3488,9 @@ private theorem CuspCentralHomology.phaseOrbitSegment_mem_frontier (s : unitInte
   apply max_eq_left
   apply max_le
   · apply abs_le.mpr
-    constructor <;> linarith [s.2.1, s.2.2]
+    constructor <;> linarith [s.property.1, s.property.2]
   · apply abs_le.mpr
-    constructor <;> linarith [s.2.1, s.2.2]
+    constructor <;> linarith [s.property.1, s.property.2]
 
 private def CuspCentralHomology.phaseOrbitSegment : C(unitInterval, Radial.CellFrontier)
     where
@@ -3861,18 +3867,18 @@ private theorem
 private theorem
     CuspCentralHomology.centralCollapseMap_branchCount (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (ε : ℝ) (hε : 0 < ε) (p : CuspCollapse.PhasePositiveSpace) :
-    CuspQuotient.branchCount C ε (CuspCollapse.centralCollapseMap C ε hε p).1 =
-      ToricSpace.branchCount (p.2.1 : ToricSpace.Space) := by
-  change ToricSpace.branchCount (ToricSpace.compactFibreAction p.1 (p.2.1 : ToricSpace.Space)) = _
+    CuspQuotient.branchCount C ε (CuspCollapse.centralCollapseMap C ε hε p).val =
+      ToricSpace.branchCount (p.2.val : ToricSpace.Space) := by
+  change ToricSpace.branchCount (ToricSpace.compactFibreAction p.1 (p.2.val : ToricSpace.Space)) = _
   exact ToricSpace.branchCount_torusAction _ _
 
 @[simp]
 private theorem
     CuspCentralHomology.fundamentalCellMap_branchCount (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (ε : ℝ) (hε : 0 < ε) (p : FundamentalCell) :
-    CuspQuotient.branchCount C ε (fundamentalCellMap C ε hε p).1 =
+    CuspQuotient.branchCount C ε (fundamentalCellMap C ε hε p).val =
       ToricSpace.branchCount
-        ((CuspHoneycomb.honeycombHomeomorph (C 0) (p.2 : (CuspHoneycombTiling.Plane))).1 :
+        ((CuspHoneycomb.honeycombHomeomorph (C 0) (p.2 : (CuspHoneycombTiling.Plane))).val :
           ToricSpace.Space) :=
   centralCollapseMap_branchCount C ε hε
     (p.1, CuspHoneycomb.honeycombHomeomorph (C 0) (p.2 : (CuspHoneycombTiling.Plane)))
@@ -3880,7 +3886,7 @@ private theorem
 private theorem
     CuspCentralHomology.edgeArcPositive_branchCount_ge_two (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) :
-    2 ≤ ToricSpace.branchCount ((edgeArcPositive C₀ k t).1 : ToricSpace.Space) := by
+    2 ≤ ToricSpace.branchCount ((edgeArcPositive C₀ k t).val : ToricSpace.Space) := by
   by_cases ht0 : t = 0
   · subst t
     rw [edgeArcPositive_zero_branchCount]
@@ -3894,7 +3900,7 @@ private theorem
 private theorem
     CuspCentralHomology.mem_centralBoundary_iff_branchCount (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (ε : ℝ) (hε : 0 < ε) (q : CuspRetraction.QuotientCentralFibre C ε) :
-    q ∈ centralBoundary C ε hε ↔ 2 ≤ CuspQuotient.branchCount C ε q.1 := by
+    q ∈ centralBoundary C ε hε ↔ 2 ≤ CuspQuotient.branchCount C ε q.val := by
   constructor
   · intro hq
     obtain ⟨k, t, u, rfl⟩ := (mem_centralBoundary_iff_edgeArc C ε hε q).mp hq
@@ -3905,10 +3911,10 @@ private theorem
     apply (fundamentalCellMap_mem_centralBoundary_iff C ε hε p).mpr
     by_contra hp
     have hi : (p.2 : (CuspHoneycombTiling.Plane)) ∈ interior CuspHoneycombTiling.baseCell :=
-      (mem_interior_iff_notMem_frontier p.2.2).mpr hp
+      (mem_interior_iff_notMem_frontier p.2.property).mpr hp
     have hb :
       ToricSpace.branchCount
-          ((CuspHoneycomb.honeycombHomeomorph (C 0) (p.2 : (CuspHoneycombTiling.Plane))).1 :
+          ((CuspHoneycomb.honeycombHomeomorph (C 0) (p.2 : (CuspHoneycombTiling.Plane))).val :
             ToricSpace.Space) =
         1 :=
       (CuspHoneycomb.honeycombHomeomorph_branchCount_eq_one_iff (C 0)
@@ -3930,7 +3936,7 @@ private theorem
   refine ⟨v, hv, ?_⟩
   change
     (u * p.1)⁻¹ * (CuspCollapse.deckFibrePhase C₀ v * (u * q.1)) ∈
-      MulAction.stabilizer ToricSpace.CompactFibreTorus (p.2.1 : ToricSpace.Space)
+      MulAction.stabilizer ToricSpace.CompactFibreTorus (p.2.val : ToricSpace.Space)
   have he :
     (u * p.1)⁻¹ * (CuspCollapse.deckFibrePhase C₀ v * (u * q.1)) =
       p.1⁻¹ * (CuspCollapse.deckFibrePhase C₀ v * q.1) := by
@@ -3969,8 +3975,8 @@ private theorem
     CuspCentralHomology.centralPhaseAction_branchCount (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (ε : ℝ) (hε : 0 < ε) (u : ToricSpace.CompactFibreTorus)
     (x : CuspRetraction.QuotientCentralFibre C ε) :
-    CuspQuotient.branchCount C ε (centralPhaseAction C ε hε u x).1 =
-      CuspQuotient.branchCount C ε x.1 := by
+    CuspQuotient.branchCount C ε (centralPhaseAction C ε hε u x).val =
+      CuspQuotient.branchCount C ε x.val := by
   obtain ⟨p, rfl⟩ := CuspCollapse.centralCollapseMap_surjective C ε hε x
   rw [centralPhaseAction_collapse, centralCollapseMap_branchCount, centralCollapseMap_branchCount]
 
@@ -3985,7 +3991,8 @@ private theorem
 private def CuspCentralHomology.boundaryPhaseAction (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (u : ToricSpace.CompactFibreTorus) (x : centralBoundary C ε hε) :
     centralBoundary C ε hε :=
-  ⟨centralPhaseAction C ε hε u x.1, (centralPhaseAction_mem_boundary_iff C ε hε u x.1).mpr x.2⟩
+  ⟨centralPhaseAction C ε hε u x.val,
+      (centralPhaseAction_mem_boundary_iff C ε hε u x.val).mpr x.property⟩
 
 private theorem CuspCentralHomology.centralPhaseAction_continuous (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (ε : ℝ) (hε : 0 < ε) (hC : ∀ i j, ContDiffOn ℂ ω (fun t => C t i j) (Metric.ball 0 ε)) :
@@ -4370,7 +4377,7 @@ private theorem
   change
     PeriodTorusHigherHomology.circleProjectionHomology X (n + 1)
         (SingularMayerVietoris.singularHomologyMap
-          ((circleParametrizedSourceHomeomorph X).symm :
+          ((circleParametrizedSourceHomeomorph X).symm.toContinuousMap :
             C(X × _root_.Circle, AddCircle (1 : ℝ) × X))
           (n + 1) a) =
       _
@@ -4687,21 +4694,22 @@ private def CuspCentralHomology.middleLeftKernelToProjectionEquiv (C : ℂ → M
           (n + 1)) :=
   ({    toFun
           z :=
-          ⟨middleOverlapHomologyEquiv C ε hε hε1 hC hR a ha ha1 (n + 1) z.1,
-            (middleLeftHomology_mem_ker_iff C ε hε hε1 hC hR a ha ha1 n z.1).mp z.2⟩
+          ⟨middleOverlapHomologyEquiv C ε hε hε1 hC hR a ha ha1 (n + 1) z.val,
+            (middleLeftHomology_mem_ker_iff C ε hε hε1 hC hR a ha ha1 n z.val).mp z.property⟩
         invFun
           z :=
-          ⟨(middleOverlapHomologyEquiv C ε hε hε1 hC hR a ha ha1 (n + 1)).symm z.1,
+          ⟨(middleOverlapHomologyEquiv C ε hε hε1 hC hR a ha ha1 (n + 1)).symm z.val,
             (middleLeftHomology_mem_ker_iff C ε hε hε1 hC hR a ha ha1 n _).mpr
               (by
                 rw [LinearEquiv.apply_symm_apply]
-                exact z.2)⟩
-        left_inv z := Subtype.ext (LinearEquiv.symm_apply_apply _ z.1)
-        right_inv z := Subtype.ext (LinearEquiv.apply_symm_apply _ z.1)
+                exact z.property)⟩
+        left_inv z := Subtype.ext (LinearEquiv.symm_apply_apply _ z.val)
+        right_inv z := Subtype.ext (LinearEquiv.apply_symm_apply _ z.val)
         map_add' z
           w := by
           apply Subtype.ext
-          exact map_add (middleOverlapHomologyEquiv C ε hε hε1 hC hR a ha ha1 (n + 1)) z.1 w.1 } :
+          exact map_add (middleOverlapHomologyEquiv C ε hε hε1 hC hR a ha ha1 (n +
+              1)) z.val w.val } :
       LinearMap.ker
           (SingularMayerVietoris.leftHomologyMap (outerRegion C ε hε a) (innerRegion C ε hε)
             (n + 1)) ≃+
@@ -5315,31 +5323,32 @@ private theorem CuspControlledRetraction.normalizedPosition_twistedTranslate
 private theorem CuspControlledRetraction.normalizedPosition_closedPositive_continuousAt
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε)
-    {q : ToricSpace.ClosedPositiveTube η} (hq : ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0) :
+    {q : ToricSpace.ClosedPositiveTube η} (hq : ToricSpace.time (q.val : ToricSpace.Space) ≠ 0) :
     ContinuousAt
-      (fun r : ToricSpace.ClosedPositiveTube η => normalizedPosition C₀ (r.1 : ToricSpace.Space))
+      (fun r : ToricSpace.ClosedPositiveTube η => normalizedPosition C₀ (r.val : ToricSpace.Space))
       q :=
-  ContinuousAt.comp (f := fun r : ToricSpace.ClosedPositiveTube η => (r.1 : ToricSpace.Space))
-    (g := normalizedPosition C₀) (normalizedPosition_continuousAt C₀ hε1 hR hq (q.2.trans_lt hηε))
+  ContinuousAt.comp (f := fun r : ToricSpace.ClosedPositiveTube η => (r.val : ToricSpace.Space))
+    (g := normalizedPosition C₀) (normalizedPosition_continuousAt C₀ hε1 hR hq
+        (q.property.trans_lt hηε))
     (continuous_subtypeVal.comp continuous_subtypeVal).continuousAt
 
 private theorem CuspControlledRetraction.normalizedPosition_closedPositive_continuousOn
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) :
     ContinuousOn
-      (fun q : ToricSpace.ClosedPositiveTube η => normalizedPosition C₀ (q.1 : ToricSpace.Space))
-      {q | ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0} := by
+      (fun q : ToricSpace.ClosedPositiveTube η => normalizedPosition C₀ (q.val : ToricSpace.Space))
+      {q | ToricSpace.time (q.val : ToricSpace.Space) ≠ 0} := by
   intro q hq
   exact (normalizedPosition_closedPositive_continuousAt C₀ hε1 hR hηε hq).continuousWithinAt
 
 private theorem CuspControlledRetraction.normalizedPosition_closedPositive_twistedTranslate
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (v : Fin 2 → ℤ)
-    {q : ToricSpace.ClosedPositiveTube η} (hq : ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0) :
-    normalizedPosition C₀ ((CuspPositive.closedPositiveTranslate C₀ η v q).1 : ToricSpace.Space) =
-      normalizedPosition C₀ (q.1 : ToricSpace.Space) +
+    {q : ToricSpace.ClosedPositiveTube η} (hq : ToricSpace.time (q.val : ToricSpace.Space) ≠ 0) :
+    normalizedPosition C₀ ((CuspPositive.closedPositiveTranslate C₀ η v q).val : ToricSpace.Space) =
+      normalizedPosition C₀ (q.val : ToricSpace.Space) +
         CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v) :=
-  normalizedPosition_twistedTranslate C₀ hε1 hR v hq (q.2.trans_lt hηε)
+  normalizedPosition_twistedTranslate C₀ hε1 hR v hq (q.property.trans_lt hηε)
 
 private noncomputable def CuspControlledRetraction.Interpolation.tentWeight (ρ r : ℝ) : ℝ :=
   Max.max 0 (1 - |r - ρ| / (ρ / 2))
@@ -5436,7 +5445,7 @@ private theorem CuspControlledRetraction.Interpolation.interpolate_continuous {X
 
 private def
     CuspControlledRetraction.positiveHeight {η : ℝ} (q : ToricSpace.ClosedPositiveTube η) : ℝ :=
-  ‖ToricSpace.time (q.1 : ToricSpace.Space)‖
+  ‖ToricSpace.time (q.val : ToricSpace.Space)‖
 
 private theorem CuspControlledRetraction.positiveHeight_continuous {η : ℝ} :
     Continuous (positiveHeight : ToricSpace.ClosedPositiveTube η → ℝ) :=
@@ -5450,7 +5459,7 @@ private theorem
   change
     ‖ToricSpace.time
           (ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v
-            (q.1 : ToricSpace.Space))‖ =
+            (q.val : ToricSpace.Space))‖ =
       _
   rw [ToricSpace.time_twistedTranslate]
   rfl
@@ -5459,10 +5468,10 @@ private def CuspControlledRetraction.positiveEndpoint {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0) :
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0) :
     C(ToricSpace.ClosedPositiveTube η, CuspPositiveRetraction.PositiveCentralFibre)
     where
-  toFun q := ⟨(P (1, q)).1, hone q⟩
+  toFun q := ⟨(P (1, q)).val, hone q⟩
   continuous_toFun :=
     (continuous_subtypeVal.comp
           (P.continuous.comp (continuous_const.prodMk continuous_id))).subtype_mk
@@ -5472,7 +5481,7 @@ private def CuspControlledRetraction.endpointPosition {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) :
     C(ToricSpace.ClosedPositiveTube η, CuspHoneycombTiling.Plane)
     where
@@ -5485,7 +5494,7 @@ private theorem CuspControlledRetraction.positiveEndpoint_equivariant {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (hequiv :
       ∀ s v q,
@@ -5495,13 +5504,13 @@ private theorem CuspControlledRetraction.positiveEndpoint_equivariant {η : ℝ}
     positiveEndpoint P hone (CuspPositive.closedPositiveTranslate C₀ η v q) =
       CuspCollapse.positiveCentralTranslate C₀ v (positiveEndpoint P hone q) := by
   apply Subtype.ext
-  exact congrArg (fun x : ToricSpace.ClosedPositiveTube η => x.1) (hequiv 1 v q)
+  exact congrArg (fun x : ToricSpace.ClosedPositiveTube η => x.val) (hequiv 1 v q)
 
 private theorem CuspControlledRetraction.endpointPosition_equivariant {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (hequiv :
       ∀ s v q,
@@ -5523,7 +5532,7 @@ private theorem CuspControlledRetraction.normalizedPosition_height_continuousOn_
     {η : ℝ} (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) :
     ContinuousOn
-      (fun q : ToricSpace.ClosedPositiveTube η => normalizedPosition C₀ (q.1 : ToricSpace.Space))
+      (fun q : ToricSpace.ClosedPositiveTube η => normalizedPosition C₀ (q.val : ToricSpace.Space))
       {q | positiveHeight q ≠ 0} := by
   simpa only [positiveHeight, ne_eq, norm_eq_zero] using
     normalizedPosition_closedPositive_continuousOn C₀ hε1 hR hηε
@@ -5532,7 +5541,7 @@ private def CuspControlledRetraction.centralInterpolation {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ) :
@@ -5543,12 +5552,12 @@ private def CuspControlledRetraction.centralInterpolation {η : ℝ}
     CuspPositiveRetraction.positiveCentralInclusion η hη
       (CuspHoneycomb.honeycombHomeomorph C₀
         (Interpolation.interpolate ρ positiveHeight (endpointPosition P hone C₀)
-          (fun q => normalizedPosition C₀ (q.1 : ToricSpace.Space)) p))
+          (fun q => normalizedPosition C₀ (q.val : ToricSpace.Space)) p))
   continuous_toFun :=
     (CuspPositiveRetraction.positiveCentralInclusion η hη).continuous.comp
       ((CuspHoneycomb.honeycombHomeomorph C₀).continuous.comp
         (Interpolation.interpolate_continuous ρ positiveHeight (endpointPosition P hone C₀)
-          (fun q => normalizedPosition C₀ (q.1 : ToricSpace.Space)) hρ positiveHeight_continuous
+          (fun q => normalizedPosition C₀ (q.val : ToricSpace.Space)) hρ positiveHeight_continuous
           (endpointPosition P hone C₀).continuous
           (normalizedPosition_height_continuousOn_mo1973_13101 C₀ hε1 hR hηε)))
 
@@ -5556,7 +5565,7 @@ private theorem CuspControlledRetraction.centralInterpolation_apply {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ) (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η) :
@@ -5564,14 +5573,14 @@ private theorem CuspControlledRetraction.centralInterpolation_apply {η : ℝ}
       CuspPositiveRetraction.positiveCentralInclusion η hη
         (CuspHoneycomb.honeycombHomeomorph C₀
           (Interpolation.interpolate ρ positiveHeight (endpointPosition P hone C₀)
-            (fun r => normalizedPosition C₀ (r.1 : ToricSpace.Space)) (s, q))) :=
+            (fun r => normalizedPosition C₀ (r.val : ToricSpace.Space)) (s, q))) :=
   rfl
 
 private theorem CuspControlledRetraction.centralInterpolation_zero {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ) (q : ToricSpace.ClosedPositiveTube η) :
@@ -5589,22 +5598,22 @@ private theorem CuspControlledRetraction.centralInterpolation_central {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ) (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η) :
     ToricSpace.time
-        ((centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ (s, q)).1 : ToricSpace.Space) =
+        ((centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ (s, q)).val : ToricSpace.Space) =
       0 :=
   (CuspHoneycomb.honeycombHomeomorph C₀
       (Interpolation.interpolate ρ positiveHeight (endpointPosition P hone C₀)
-        (fun r => normalizedPosition C₀ (r.1 : ToricSpace.Space)) (s, q))).2
+        (fun r => normalizedPosition C₀ (r.val : ToricSpace.Space)) (s, q))).property
 
 private theorem CuspControlledRetraction.centralInterpolation_eq_endpoint_of_height_le_half {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ) (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η)
@@ -5624,13 +5633,13 @@ private theorem CuspControlledRetraction.centralInterpolation_fixed {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ)
-    (hfix : ∀ s q, ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+    (hfix : ∀ s q, ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η)
-    (hq : ToricSpace.time (q.1 : ToricSpace.Space) = 0) :
+    (hq : ToricSpace.time (q.val : ToricSpace.Space) = 0) :
     centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ (s, q) = q := by
   rw [centralInterpolation_eq_endpoint_of_height_le_half P hone C₀ hε1 hR hηε hη ρ hρ s q
       (by simpa only [positiveHeight, hq, norm_zero] using (half_pos hρ).le)]
@@ -5640,7 +5649,7 @@ private theorem CuspControlledRetraction.centralInterpolation_equivariant {η : 
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ)
@@ -5655,7 +5664,7 @@ private theorem CuspControlledRetraction.centralInterpolation_equivariant {η : 
         (centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ (s, q)) := by
   have he :=
     Interpolation.interpolate_translate ρ positiveHeight (endpointPosition P hone C₀)
-      (fun q => normalizedPosition C₀ (q.1 : ToricSpace.Space)) hρ
+      (fun q => normalizedPosition C₀ (q.val : ToricSpace.Space)) hρ
       (CuspPositive.closedPositiveTranslate C₀ η v)
       (CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v))
       (positiveHeight_translate C₀ η v) (endpointPosition_equivariant P hone C₀ hequiv v)
@@ -5670,7 +5679,7 @@ private theorem CuspControlledRetraction.centralInterpolation_nonincreasing {η 
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ) (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η) :
@@ -5678,7 +5687,7 @@ private theorem CuspControlledRetraction.centralInterpolation_nonincreasing {η 
       positiveHeight q := by
   change
     ‖ToricSpace.time
-          ((centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ (s, q)).1 : ToricSpace.Space)‖ ≤
+          ((centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ (s, q)).val : ToricSpace.Space)‖ ≤
       _
   rw [centralInterpolation_central, norm_zero]
   exact norm_nonneg _
@@ -5687,13 +5696,13 @@ private theorem CuspControlledRetraction.centralInterpolation_one_of_height_eq {
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) (hη : 0 ≤ η)
     (ρ : ℝ) (hρ : 0 < ρ) (q : ToricSpace.ClosedPositiveTube η) (hq : positiveHeight q = ρ) :
     centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ (1, q) =
       CuspPositiveRetraction.positiveCentralInclusion η hη
-        (CuspHoneycomb.honeycombHomeomorph C₀ (normalizedPosition C₀ (q.1 : ToricSpace.Space))) :=
+        (CuspHoneycomb.honeycombHomeomorph C₀ (normalizedPosition C₀ (q.val : ToricSpace.Space))) :=
   by rw [centralInterpolation_apply, Interpolation.interpolate_one_of_height_eq _ _ _ _ q hq]
 
 private def CuspControlledRetraction.Concatenation.slice {X Y : Type*} [TopologicalSpace X]

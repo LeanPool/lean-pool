@@ -270,7 +270,7 @@ theorem exists_outcome (S : PF) (P : TopologicalSpace.Closeds 𝕋) (x : ℕ →
     obtain ⟨T, D, h1, h2, h3, h4⟩ := run_even_succ hx n
     have : (runSet s x (2*n+2)).Nonempty := by
       rw [runSet_eq h1]
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro h
       have h' : (D : Set 𝕋) = ∅ := h
       rw [h'] at h3

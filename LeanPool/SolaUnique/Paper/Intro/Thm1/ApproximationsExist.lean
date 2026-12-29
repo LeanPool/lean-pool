@@ -69,7 +69,7 @@ theorem thm1.approximations_exist {n : ℕ}
   let h (j : ℕ) : ℝ := 1 / ((j : ℝ) + 1)
   have hh (j : ℕ) : 0 < h j := by dsimp [h]; positivity
   obtain ⟨⟨U, hU⟩, hstrict⟩ := happrox h hh tendsto_one_div_add_atTop_nhds_zero_nat
-  refine ⟨fun j => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1 Problem.dirichlet μ,
+  refine ⟨fun j => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val Problem.dirichlet μ,
     U, ?_, hstrict U hU⟩
   intro j
   exact ((lem_Jh Ω hΩb hΩc hΩL Problem.dirichlet μ).1 (h j) (hh j)).1

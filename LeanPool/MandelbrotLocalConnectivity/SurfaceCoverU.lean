@@ -48,7 +48,7 @@ lemma dvis_meas (i : ℕ) (q : Option R.Disk) :
   cases i with
   | zero =>
     convert cls_meas T H Z 0 {s | some s.1 = q} using 1
-    ext ℓ; exact ⟨fun h => ⟨Z.N_pos ℓ ℓ.2, h.2⟩, fun h => ⟨Nat.zero_le _, h.2⟩⟩
+    ext ℓ; exact ⟨fun h => ⟨Z.N_pos ℓ ℓ.property, h.2⟩, fun h => ⟨Nat.zero_le _, h.2⟩⟩
   | succ i => exact cls_meas T H Z i {s | Z.sTgt s = q}
 
 /-- **The long leaves form a measurable set.** -/
@@ -104,7 +104,7 @@ lemma vv_down (ℓ : Z.L × Fin (R.deg o)) {i : ℕ} (hi : i ≤ Z.N ℓ.1) :
   cases i with
   | zero =>
     change some ((𝐍).down (useg T H hRU hpos ℓ 0).src) = some (Z.cls ℓ.1 0).1
-    rw [← (𝐍).sdown_fst, useg_down T H hRU hpos ℓ (Z.N_pos ℓ.1 ℓ.1.2)]
+    rw [← (𝐍).sdown_fst, useg_down T H hRU hpos ℓ (Z.N_pos ℓ.1 ℓ.1.property)]
   | succ
     i =>
     change ((useg T H hRU hpos ℓ i).tgt).map (R.down o) = Z.sTgt (Z.cls ℓ.1 i)
@@ -131,7 +131,7 @@ include hmp in
 lemma st_meas : Measurable (𝐒).st := by
   have h1 := at_meas o Z hmp (f := fun ℓ => Z.a ℓ) (Z.meas_a.comp measurable_subtypeVal)
   convert h1 using 1
-  funext ℓ; exact congrArg (gm o Z pos ℓ) (Z.c_zero ℓ.1 ℓ.1.2)
+  funext ℓ; exact congrArg (gm o Z pos ℓ) (Z.c_zero ℓ.1 ℓ.1.property)
 
 include hmp in
 /-- `coord_meas` -/
@@ -144,7 +144,7 @@ lemma st_intr {ℓ : Z.L × Fin (R.deg o)} (h3 : (𝐒).Hits ℓ 1) (I : R.Isl o
   by
   obtain ⟨h4, h5, h6⟩ := hit_seg T H hRU hpos ℓ le_rfl h3
   have h7 :=
-    seg_S0 T H hRU hpos ℓ (Z.N_pos ℓ.1 ℓ.1.2) (h6 0 h4) (c_mem ℓ (Z.N_pos ℓ.1 ℓ.1.2))
+    seg_S0 T H hRU hpos ℓ (Z.N_pos ℓ.1 ℓ.1.property) (h6 0 h4) (c_mem ℓ (Z.N_pos ℓ.1 ℓ.1.property))
   exact ((𝐘).arch.mem_S.1 h7).2 I (by simp)
 
 /-- the leaves with given vertices -/

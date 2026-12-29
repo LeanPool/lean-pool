@@ -34,19 +34,19 @@ before `eq:app-dirindex` in Appendix A, in the proof of Theorems 3.4 and 3.5.
 theorem support_tilt_eq_directionTilt
     (g : DifferentiableShape)
     (hconc : ∀ (x y : Quadrant) (a b : ℝ≥0), a + b = 1 →
-      (a : ℝ) * g.1 x + (b : ℝ) * g.1 y ≤ g.1 (a • x + b • y))
-    (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g.1 (c • z) = (c : ℝ) * g.1 z)
-    (ξ : Direction) (h : SupportTilt g.1)
-    (hh : SupportsAt g.1 ξ h.1) :
-    h.1 = directionTilt g ξ := by
+      (a : ℝ) * g.val x + (b : ℝ) * g.val y ≤ g.val (a • x + b • y))
+    (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g.val (c • z) = (c : ℝ) * g.val z)
+    (ξ : Direction) (h : SupportTilt g.val)
+    (hh : SupportsAt g.val ξ h.val) :
+    h.val = directionTilt g ξ := by
   -- Differentiability puts the given direction in the domain of the support identity.
-  have hdiff : DifferentiableAt ℝ (quadrantExtension g.1)
-      (quadrantInclusion ξ.1) := by
-    apply g.2
-    · exact_mod_cast ξ.2.1
-    · exact_mod_cast ξ.2.2.1
+  have hdiff : DifferentiableAt ℝ (quadrantExtension g.val)
+      (quadrantInclusion ξ.val) := by
+    apply g.property
+    · exact_mod_cast ξ.property.1
+    · exact_mod_cast ξ.property.2.1
   have hid := supporting_tilt_eq_negative_fderiv
-    g.1 hconc hhom ξ hdiff h hh
+    g.val hconc hhom ξ hdiff h hh
   simpa [directionTilt, shapeGradient] using hid
 
 /--
@@ -56,20 +56,20 @@ in the proof of Theorems 3.4 and 3.5.
 -/
 theorem oneSidedSupportTilt_val_eq_directionTilt
     (μ : Measure ℝ)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (plusBranch : Bool) :
-    (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ plusBranch).val =
+    (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ plusBranch).val =
       directionTilt g ξ := by
   -- The one-sided construction supplies a support for either branch choice.
   have hSupports := GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme
-    μ g.1 hShape ξ
-  have hSupport : SupportsAt g.1 ξ
-      (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ plusBranch).val := by
+    μ g.val hShape ξ
+  have hSupport : SupportsAt g.val ξ
+      (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ plusBranch).val := by
     cases plusBranch with
     | false => exact hSupports.1
     | true => exact hSupports.2.1
   exact support_tilt_eq_directionTilt g hShape.2.2.1 hShape.2.1 ξ
-    (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ plusBranch) hSupport
+    (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ plusBranch) hSupport
 
 /--
 Equality of direction tilts is equivalent to equality of the full gradient linear maps

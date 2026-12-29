@@ -84,8 +84,8 @@ theorem oneSidedSupportTilt_axis_gaps
         (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     let tilt := oneSidedSupportTilt μ g hShape
     ∀ (ξ : InteriorDirection) (sign : Bool),
-      g (1, 0) < -(tilt ξ sign).1.1 ∧
-      g (0, 1) < -(tilt ξ sign).1.2 := by
+      g (1, 0) < -(tilt ξ sign).val.1 ∧
+      g (0, 1) < -(tilt ξ sign).val.2 := by
   intro tilt ξ sign
   -- The moment assumptions give a finite mean and identify the shape on both axes.
   have hPositiveMomentForHelpers := hpos
@@ -110,7 +110,7 @@ theorem oneSidedSupportTilt_axis_gaps
     hMeasurePreserving (fun x y => B ξ sign x y) hFixed.2.1
     (fun x i => hIntegrable ξ sign x (x + finiteEdgeStep i)) hFixed.2.2.1
   -- The prescribed edge means turn the strict mean inequalities into both gaps.
-  have hEast : g (1, 0) < -(tilt ξ sign).1.1 := by
+  have hEast : g (1, 0) < -(tilt ξ sign).val.1 := by
     have h := hEdgeMean 0
     have hPrescribed :
         (∫ s, B ξ sign 0 (finiteEdgeStep 0) s ∂P) =
@@ -119,7 +119,7 @@ theorem oneSidedSupportTilt_axis_gaps
     rw [hPrescribed] at h
     rw [hAxes.1]
     exact h
-  have hNorth : g (0, 1) < -(tilt ξ sign).1.2 := by
+  have hNorth : g (0, 1) < -(tilt ξ sign).val.2 := by
     have h := hEdgeMean 1
     have hPrescribed :
         (∫ s, B ξ sign 0 (finiteEdgeStep 1) s ∂P) =
@@ -208,7 +208,7 @@ theorem exists_supportFace_endpoints
     have hGap := hGaps ξ sign
     have hSupports := oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
     let h := tilt ξ sign
-    have hAt : SupportsAt g ξ h.1 := by
+    have hAt : SupportsAt g ξ h.val := by
       cases sign
       · exact hSupports.1
       · exact hSupports.2.1
@@ -340,8 +340,8 @@ theorem exists_supportFacesUnion_endpoints
       hGapMinus.1 hGapMinus.2 hGapPlus.1 hGapPlus.2
     obtain ⟨left, hleft, _⟩ := hExtrema.2.2.1
     obtain ⟨right, hright, _⟩ := hExtrema.2.2.2
-    have hAtMinus : SupportsAt g ξ hMinus.1 := hSupports.1
-    have hAtPlus : SupportsAt g ξ hPlus.1 := hSupports.2.1
+    have hAtMinus : SupportsAt g ξ hMinus.val := hSupports.1
+    have hAtPlus : SupportsAt g ξ hPlus.val := hSupports.2.1
     -- The two-face interval lemma fills every direction between these extrema.
     have hInterval := supportFacesUnion_mem_iff_between_extrema
       g hShape.2.2.1 hShape.2.1 hMinus hPlus ξ left right

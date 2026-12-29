@@ -345,7 +345,8 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
       (fun i hi ↦ ?_)).trans ?_)
   · let p t := Z + e (Function.update x j t)
     let g t := gramSection (p t) * (embedH ω.1⁻¹ * ω.2.val⁻¹)
-    choose! A hA' hA using fun {t} (q : p t ∈ Q) ↦ show ∃ A, HasDerivAt (g · |>.1.1) (g t * A) t ∧
+    choose! A hA' hA using fun {t} (q : p t ∈ Q) ↦ show ∃ A, HasDerivAt (g · |>.val.val) (g t *
+        A) t ∧
         ‖P ^ 40 • A‖ ≤ P ^ 112 by
       have ⟨a, b⟩ := norm_sectionMatrix_le (o q) (by positivity) h8 fun _ k ↦
         (B (ball_half_subset _ q k)).2

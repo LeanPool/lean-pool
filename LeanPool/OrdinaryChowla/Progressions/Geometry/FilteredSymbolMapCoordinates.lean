@@ -40,7 +40,7 @@ theorem filteredPolynomialSymbolMap_basis_repr [DecidableEq σ]
     F.adaptedMonomialBasis_coe, coefficients_monomial]
   by_cases hab : a.val.1 = b.val.1
   · simp only [hab, Finsupp.single_eq_same, ite_true]
-  · rw [Finsupp.single_eq_of_ne (Ne.symm hab), map_zero, map_zero, Finsupp.zero_apply,
+  · rw [Finsupp.single_eq_of_ne (Ne.symm hab), map_zero, map_zero, zero_apply,
       ite_eq_right hab]
 
 theorem filteredPolynomialSymbolMap_monomial_blocks

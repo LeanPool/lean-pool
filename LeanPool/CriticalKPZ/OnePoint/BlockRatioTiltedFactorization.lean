@@ -33,8 +33,8 @@ noncomputable def pairFactorInverseProduct {r s : ℕ} (β : ℝ) (t : ℕ → �
     (F G : Finset (ℕ × ℕ)) (x : pairFactorIndex r s F G) (ω : Disorder) : ℝ := by
   classical
   cases x with
-  | inl c => exact ∏ i ∈ Finset.Icc c.1.1 c.1.2, (blockMass β t i ω)⁻¹
-  | inr i => exact (blockMass β t i.1 ω)⁻¹
+  | inl c => exact ∏ i ∈ Finset.Icc c.val.1 c.val.2, (blockMass β t i ω)⁻¹
+  | inr i => exact (blockMass β t i.val ω)⁻¹
 
 /-- A pair factor weighted by the inverse masses on its own block span. -/
 noncomputable def pairWeightedFactorValue {r s : ℕ} (β : ℝ) (t : ℕ → ℕ)
@@ -51,19 +51,19 @@ theorem measurable_pairFactorInverseProduct_block {r s : ℕ} (β : ℝ) (t : �
   classical
   cases x with
   | inl c =>
-      change Measurable[Gaussian.disorderBlock (t (c.1.1 - 1)) (t c.1.2)]
-        (fun ω => ∏ i ∈ Finset.Icc c.1.1 c.1.2, (blockMass β t i ω)⁻¹)
+      change Measurable[Gaussian.disorderBlock (t (c.val.1 - 1)) (t c.val.2)]
+        (fun ω => ∏ i ∈ Finset.Icc c.val.1 c.val.2, (blockMass β t i ω)⁻¹)
       apply Finset.measurable_prod
       intro i hi
       have hi' := Finset.mem_Icc.mp hi
-      have hstart : t (c.1.1 - 1) ≤ t (i - 1) := ht (by omega)
-      have hstop : t i ≤ t c.1.2 := ht hi'.2
+      have hstart : t (c.val.1 - 1) ≤ t (i - 1) := ht (by omega)
+      have hstop : t i ≤ t c.val.2 := ht hi'.2
       exact ((measurable_blockMass β t i).mono
         (Gaussian.disorderBlock_mono hstart hstop) le_rfl).inv
   | inr i =>
-      change Measurable[Gaussian.disorderBlock (t (i.1 - 1)) (t i.1)]
-        (fun ω => (blockMass β t i.1 ω)⁻¹)
-      exact (measurable_blockMass β t i.1).inv
+      change Measurable[Gaussian.disorderBlock (t (i.val - 1)) (t i.val)]
+        (fun ω => (blockMass β t i.val ω)⁻¹)
+      exact (measurable_blockMass β t i.val).inv
 
 /-- The local inverse-mass products are independent across component spans. -/
 theorem pairFactorInverseProduct_iIndepFun {r s : ℕ} (β : ℝ) (t : ℕ → ℕ)
@@ -134,24 +134,24 @@ theorem pairFactorInverseProduct_prod_eq_global {r s : ℕ} (β : ℝ) (t : ℕ 
       ∏ i ∈ Finset.Icc r s, (blockMass β t i ω)⁻¹ := by
   classical
   have hCattach (f : ℕ × ℕ → ℝ) :
-      ∏ c : pairComponentIndex r s F G, f c.1 =
+      ∏ c : pairComponentIndex r s F G, f c.val =
         ∏ c ∈ pairComponents r s F G, f c := by
     rw [Finset.univ_eq_attach, Finset.prod_attach]
   have hUattach (f : ℕ → ℝ) :
-      ∏ i : pairUncoveredIndex r s F G, f i.1 =
+      ∏ i : pairUncoveredIndex r s F G, f i.val =
         ∏ i ∈ pairUncoveredBlocks r s F G, f i := by
     rw [Finset.univ_eq_attach, Finset.prod_attach]
   rw [Fintype.prod_sum_type]
   simp only [pairFactorInverseProduct]
   have hC :
       (∏ c : pairComponentIndex r s F G,
-        ∏ i ∈ Finset.Icc c.1.1 c.1.2, (blockMass β t i ω)⁻¹) =
+        ∏ i ∈ Finset.Icc c.val.1 c.val.2, (blockMass β t i ω)⁻¹) =
         ∏ c ∈ pairComponents r s F G,
           ∏ i ∈ Finset.Icc c.1 c.2, (blockMass β t i ω)⁻¹ := by
     simpa only [pairComponentIndex] using hCattach
       (fun c => ∏ i ∈ Finset.Icc c.1 c.2, (blockMass β t i ω)⁻¹)
   have hU :
-      (∏ i : pairUncoveredIndex r s F G, (blockMass β t i.1 ω)⁻¹) =
+      (∏ i : pairUncoveredIndex r s F G, (blockMass β t i.val ω)⁻¹) =
         ∏ i ∈ pairUncoveredBlocks r s F G, (blockMass β t i ω)⁻¹ := by
     simpa only [pairUncoveredIndex] using hUattach
       (fun i => (blockMass β t i ω)⁻¹)

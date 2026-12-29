@@ -8683,7 +8683,6 @@ private def candidate27RadicalMask493HeadPackedChunk7 : List ℕ :=
     137022414979514549403648, 0, 0]
 
 private def candidate27RadicalMask493HeadPacked : Array ℕ :=
-
     (candidate27RadicalMask493HeadPackedChunk0 ++ candidate27RadicalMask493HeadPackedChunk1 ++
       candidate27RadicalMask493HeadPackedChunk2 ++ candidate27RadicalMask493HeadPackedChunk3 ++
       candidate27RadicalMask493HeadPackedChunk4 ++ candidate27RadicalMask493HeadPackedChunk5 ++

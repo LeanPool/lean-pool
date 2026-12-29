@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Analytic.Pattern
+import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
 # Weighted Eisenstein series

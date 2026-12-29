@@ -65,7 +65,7 @@ private def CuspQuotient.sectionLift (ε : ℝ) (t : disc ε) : ToricSpace.Tube 
     change
       ToricSpace.time (ToricSpace.inclusion ToricSpace.referenceTriangle (sectionCoordinates t)) ∈
         disc ε
-    simpa only [ToricSpace.time_inclusion, time_sectionCoordinates] using t.2⟩
+    simpa only [ToricSpace.time_inclusion, time_sectionCoordinates] using t.property⟩
 
 private theorem CuspQuotient.sectionLift_continuous (ε : ℝ) : Continuous (sectionLift ε) :=
   (((ToricSpace.inclusion_openEmbedding ToricSpace.referenceTriangle).continuous.comp
@@ -94,7 +94,8 @@ private def CuspQuotient.discLoopContraction {ε : ℝ} {z : disc ε} (p : Path 
   toFun
     u :=
     ⟨(1 - (u.1 : ℝ)) • (p u.2 : ℂ) + (u.1 : ℝ) • (z : ℂ),
-      (convex_ball (0 : ℂ) ε) (p u.2).2 z.2 (sub_nonneg.mpr u.1.2.2) u.1.2.1 (sub_add_cancel _ _)⟩
+      (convex_ball (0 : ℂ) ε) (p u.2).property z.property (sub_nonneg.mpr u.1.property.2)
+          u.1.property.1 (sub_add_cancel _ _)⟩
   continuous_toFun := by fun_prop
   map_zero_left t := by apply Subtype.ext; simp
   map_one_left t := by apply Subtype.ext; simp
@@ -214,41 +215,43 @@ private theorem DiagonalQuotient.quotient_loop_lift_of_projection_eq_refl {G B F
   induction γ using Path.Homotopic.Quotient.ind with
   | mk γ =>
     let cov := (quotientCoveringMap (F := F) hq).isCoveringMap
-    let L : C(unitInterval, B × F) := cov.liftPath γ (b, c) γ.source
+    let L : C(unitInterval, B × F) := cov.liftPath γ.toContinuousMap (b, c) γ.source
     let γb : Path (baseQuotient G B b) (baseQuotient G B b) := γ.map (projection_continuous G B F)
     let Lb : C(unitInterval, B) := ⟨fun t => (L t).1, continuous_fst.comp L.continuous⟩
-    have hLb : Lb = hq.isCoveringMap.liftPath γb b γb.source := by
+    have hLb : Lb = hq.isCoveringMap.liftPath γb.toContinuousMap b γb.source := by
       apply (hq.isCoveringMap.eq_liftPath_iff' γb.source).mpr
       constructor
       · funext t
-        exact congrArg (projection G B F) (congrFun (cov.liftPath_lifts γ (b, c) γ.source) t)
-      · exact congrArg Prod.fst (cov.liftPath_zero γ (b, c) γ.source)
+        exact congrArg (projection G B F) (congrFun (cov.liftPath_lifts γ.toContinuousMap
+            (b, c) γ.source) t)
+      · exact congrArg Prod.fst (cov.liftPath_zero γ.toContinuousMap (b, c) γ.source)
     have hnull : γb.Homotopic (Path.refl (baseQuotient G B b)) := by
       apply Path.Homotopic.Quotient.eq.mp
       exact hγ
-    have hbaseEnd : hq.isCoveringMap.liftPath γb b γb.source 1 = b := by
+    have hbaseEnd : hq.isCoveringMap.liftPath γb.toContinuousMap b γb.source 1 = b := by
       have h := hq.isCoveringMap.liftPath_apply_one_eq_of_homotopicRel hnull b γb.source rfl
-      have hc : hq.isCoveringMap.liftPath (Path.refl (baseQuotient G B b)) b rfl 1 = b := by
+      have hc : hq.isCoveringMap.liftPath (Path.refl (baseQuotient G B b)).toContinuousMap b rfl 1 =
+          b := by
         exact
           congrArg (fun p : C(unitInterval, B) => p 1)
             (hq.isCoveringMap.liftPath_const (e := b) rfl)
       exact h.trans hc
     have hfirst : (L 1).1 = b := (congrArg (fun p : C(unitInterval, B) => p 1) hLb).trans hbaseEnd
     have hquot : quotient G B F (L 1) = quotient G B F (b, c) :=
-      (congrFun (cov.liftPath_lifts γ (b, c) γ.source) 1).trans γ.target
+      (congrFun (cov.liftPath_lifts γ.toContinuousMap (b, c) γ.source) 1).trans γ.target
     have hsecond : (L 1).2 = c := by
       apply fibreInclusion_injective (F := F) hq b
       have hp : (b, (L 1).2) = L 1 := Prod.ext hfirst.symm rfl
       exact (congrArg (quotient G B F) hp).trans hquot
     have hlast : L 1 = (b, c) := Prod.ext hfirst hsecond
-    let δ : Path (b, c) (b, c) := ⟨L, cov.liftPath_zero γ (b, c) γ.source, hlast⟩
+    let δ : Path (b, c) (b, c) := ⟨L, cov.liftPath_zero γ.toContinuousMap (b, c) γ.source, hlast⟩
     refine ⟨Path.Homotopic.Quotient.mk δ, ?_⟩
     change
       Path.Homotopic.Quotient.mk (δ.map (quotient_continuous G B F)) =
         Path.Homotopic.Quotient.mk γ
     apply congrArg Path.Homotopic.Quotient.mk
     ext t
-    exact congrFun (cov.liftPath_lifts γ (b, c) γ.source) t
+    exact congrFun (cov.liftPath_lifts γ.toContinuousMap (b, c) γ.source) t
 
 private theorem DiagonalQuotient.product_loop_eq_vertical_of_fst_eq_refl {B F : Type*}
     [TopologicalSpace B] [TopologicalSpace F] (b : B) (c : F)
@@ -359,14 +362,16 @@ private def
       ⟨fun f : F => fibreInclusion G B F b (g • f),
         (fibreInclusion_continuous G B F b).comp (ContinuousConstSMul.continuous_const_smul g)⟩
     where
-  toFun p := quotient G B F (hq.isCoveringMap.liftPath γ b γ.source p.1, p.2)
+  toFun p := quotient G B F (hq.isCoveringMap.liftPath γ.toContinuousMap b γ.source p.1, p.2)
   continuous_toFun :=
     (quotient_continuous G B F).comp
-      (((hq.isCoveringMap.liftPath γ b γ.source).continuous.comp continuous_fst).prodMk
+      (((hq.isCoveringMap.liftPath γ.toContinuousMap b γ.source).continuous.comp
+          continuous_fst).prodMk
         continuous_snd)
   map_zero_left
     f := by
-    change quotient G B F (hq.isCoveringMap.liftPath γ b γ.source 0, f) = quotient G B F (b, f)
+    change quotient G B F (hq.isCoveringMap.liftPath γ.toContinuousMap b γ.source 0, f) =
+        quotient G B F (b, f)
     rw [hq.isCoveringMap.liftPath_zero]
   map_one_left
     f := by
@@ -431,9 +436,11 @@ private theorem
         Path.Homotopic.Quotient.mk (γ.map (zeroSection_continuous c hc))
     apply congrArg Path.Homotopic.Quotient.mk
     ext t
-    change quotient G B F (hq.isCoveringMap.liftPath γ b γ.source t, c) = zeroSection c hc (γ t)
-    have hlift : baseQuotient G B (hq.isCoveringMap.liftPath γ b γ.source t) = γ t :=
-      congrFun (hq.isCoveringMap.liftPath_lifts γ b γ.source) t
+    change quotient G B F (hq.isCoveringMap.liftPath γ.toContinuousMap b γ.source t, c) =
+        zeroSection c hc (γ t)
+    have hlift : baseQuotient G B (hq.isCoveringMap.liftPath γ.toContinuousMap b γ.source t) =
+        γ t :=
+      congrFun (hq.isCoveringMap.liftPath_lifts γ.toContinuousMap b γ.source) t
     exact congrArg (zeroSection c hc) hlift
   have hi (w : FundamentalGroup F c) :
     FundamentalGroup.mapOfEq i rfl w = fibreFundamentalGroupHom b c w := by

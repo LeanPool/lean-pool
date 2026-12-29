@@ -196,7 +196,7 @@ private def
         (SpecialPeriods.Threefold.specialBaseCover.radius (Option.some j)))
     (θ : ℝ) : (specialBoundaryInclusion j).Homotopy (specialBoundaryInclusionAt j a θ) :=
   (ContinuousMap.Homotopy.refl
-        ((specialPuncturedHomeomorph j).symm :
+        ((specialPuncturedHomeomorph j).symm.toContinuousMap :
           C(PuncturedFilling j j.twist (Elliptic.mainTwist_admissible j)
               (SpecialPeriods.Threefold.specialBaseCover.radius (Option.some j)),
             ThreefoldOverlapMappingTorus.PuncturedPiece (Option.some j)))).comp
@@ -700,7 +700,7 @@ private def MappingTorusHomology.Covering.arcSumCycle (m : ℕ) [NeZero m] :
 
 @[simp]
 private theorem MappingTorusHomology.Covering.arcSumCycle_val (m : ℕ) [NeZero m] :
-    (arcSumCycle m).1 = arcSumChain m :=
+    (arcSumCycle m).val = arcSumChain m :=
   rfl
 
 private theorem MappingTorusHomology.Covering.chainClass_arcSumChain (m : ℕ) :
@@ -896,7 +896,8 @@ private def MappingTorusHomology.Covering.monodromyHomologyMonoidHom {X : Type} 
     where
   toFun B := MappingTorusHomology.monodromyHomologyMap B n
   map_one' := PeriodTorusHigherHomology.singularHomologyMap_id X n
-  map_mul' B D := PeriodTorusHigherHomology.singularHomologyMap_comp (D : C(X, X)) (B : C(X, X)) n
+  map_mul' B D :=
+    PeriodTorusHigherHomology.singularHomologyMap_comp D.toContinuousMap B.toContinuousMap n
 
 @[simp]
 private theorem
@@ -986,7 +987,7 @@ private def MappingTorusHomology.Covering.uCrossChain {X : Type} [TopologicalSpa
     FirstHurewicz.Chains (MappingTorus.HomologyCover.U f) (n + 1) :=
   FirstHurewicz.inducedChain (uStrip f k) (n + 1)
     (PeriodTorusHigherHomology.crossProductEdge unitInterval X n (FirstHurewicz.pathChain Path.id)
-      b.1)
+      b.val)
 
 private def MappingTorusHomology.Covering.vCrossChain {X : Type} [TopologicalSpace X] (f : X ≃ₜ X)
     (k n : ℕ)
@@ -994,7 +995,7 @@ private def MappingTorusHomology.Covering.vCrossChain {X : Type} [TopologicalSpa
     FirstHurewicz.Chains (MappingTorus.HomologyCover.V f) (n + 1) :=
   FirstHurewicz.inducedChain (vStrip f k) (n + 1)
     (PeriodTorusHigherHomology.crossProductEdge unitInterval X n (FirstHurewicz.pathChain Path.id)
-      b.1)
+      b.val)
 
 private theorem MappingTorusHomology.Covering.uCrossChain_boundary {X : Type} [TopologicalSpace X]
     (f : X ≃ₜ X) (k n : ℕ)
@@ -1002,14 +1003,14 @@ private theorem MappingTorusHomology.Covering.uCrossChain_boundary {X : Type} [T
     ((FirstHurewicz.singularComplex (MappingTorus.HomologyCover.U f)).d (n + 1) n).hom
         (uCrossChain f k n b) =
       FirstHurewicz.inducedChain (MappingTorus.HomologyCover.intersectionToU f) n
-        (FirstHurewicz.inducedChain (upperSection f k) n b.1 -
-          FirstHurewicz.inducedChain (lowerSection f k) n b.1) := by
+        (FirstHurewicz.inducedChain (upperSection f k) n b.val -
+          FirstHurewicz.inducedChain (lowerSection f k) n b.val) := by
   rw [uCrossChain, ← FirstHurewicz.inducedChain_boundary,
     PeriodTorusHigherHomology.crossProductEdge_path_boundary, map_sub, map_sub]
   congr 1
-  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.1) (uStrip_one f k)
+  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.val) (uStrip_one f k)
     simpa only [FirstHurewicz.inducedChain_comp, LinearMap.comp_apply] using h
-  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.1) (uStrip_zero f k)
+  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.val) (uStrip_zero f k)
     simpa only [FirstHurewicz.inducedChain_comp, LinearMap.comp_apply] using h
 
 private theorem MappingTorusHomology.Covering.vCrossChain_boundary {X : Type} [TopologicalSpace X]
@@ -1018,14 +1019,14 @@ private theorem MappingTorusHomology.Covering.vCrossChain_boundary {X : Type} [T
     ((FirstHurewicz.singularComplex (MappingTorus.HomologyCover.V f)).d (n + 1) n).hom
         (vCrossChain f k n b) =
       FirstHurewicz.inducedChain (MappingTorus.HomologyCover.intersectionToV f) n
-        (FirstHurewicz.inducedChain (lowerSection f (k + 1)) n b.1 -
-          FirstHurewicz.inducedChain (upperSection f k) n b.1) := by
+        (FirstHurewicz.inducedChain (lowerSection f (k + 1)) n b.val -
+          FirstHurewicz.inducedChain (upperSection f k) n b.val) := by
   rw [vCrossChain, ← FirstHurewicz.inducedChain_boundary,
     PeriodTorusHigherHomology.crossProductEdge_path_boundary, map_sub, map_sub]
   congr 1
-  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.1) (vStrip_one f k)
+  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.val) (vStrip_one f k)
     simpa only [FirstHurewicz.inducedChain_comp, LinearMap.comp_apply] using h
-  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.1) (vStrip_zero f k)
+  · have h := congrArg (fun g => FirstHurewicz.inducedChain g n b.val) (vStrip_zero f k)
     simpa only [FirstHurewicz.inducedChain_comp, LinearMap.comp_apply] using h
 
 private def
@@ -1061,10 +1062,10 @@ private def
 private theorem MappingTorusHomology.Covering.differenceCycle_val {X : Type} [TopologicalSpace X]
     (f : X ≃ₜ X) (m n : ℕ)
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
-    (differenceCycle f m n b).1 =
+    (differenceCycle f m n b).val =
       ∑ k ∈ Finset.range m,
-        (FirstHurewicz.inducedChain (upperSection f k) n b.1 -
-          FirstHurewicz.inducedChain (lowerSection f k) n b.1) := by
+        (FirstHurewicz.inducedChain (upperSection f k) n b.val -
+          FirstHurewicz.inducedChain (lowerSection f k) n b.val) := by
   simp only [differenceCycle, Submodule.coe_sum, Submodule.coe_sub,
     SingularMayerVietoris.ModuleHomology.mapCycles_val]
 
@@ -1072,12 +1073,12 @@ private theorem
     MappingTorusHomology.Covering.lowerSection_chain_sum_shift {X : Type} [TopologicalSpace X]
     (f : X ≃ₜ X) (m : ℕ) (hf : f ^ m = 1) (n : ℕ)
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
-    (∑ k ∈ Finset.range m, FirstHurewicz.inducedChain (lowerSection f (k + 1)) n b.1) =
-      ∑ k ∈ Finset.range m, FirstHurewicz.inducedChain (lowerSection f k) n b.1 := by
-  apply add_right_cancel (b := FirstHurewicz.inducedChain (lowerSection f 0) n b.1)
+    (∑ k ∈ Finset.range m, FirstHurewicz.inducedChain (lowerSection f (k + 1)) n b.val) =
+      ∑ k ∈ Finset.range m, FirstHurewicz.inducedChain (lowerSection f k) n b.val := by
+  apply add_right_cancel (b := FirstHurewicz.inducedChain (lowerSection f 0) n b.val)
   calc
-    _ = ∑ k ∈ Finset.range (m + 1), FirstHurewicz.inducedChain (lowerSection f k) n b.1 :=
-      (Finset.sum_range_succ' (fun k => FirstHurewicz.inducedChain (lowerSection f k) n b.1)
+    _ = ∑ k ∈ Finset.range (m + 1), FirstHurewicz.inducedChain (lowerSection f k) n b.val :=
+      (Finset.sum_range_succ' (fun k => FirstHurewicz.inducedChain (lowerSection f k) n b.val)
           m).symm
     _ = _ := by rw [Finset.sum_range_succ, lowerSection_period f m hf]
 
@@ -1088,7 +1089,7 @@ private theorem
     ((FirstHurewicz.singularComplex (MappingTorus.HomologyCover.U f)).d (n + 1) n).hom
         (uCrossChainSum f m n b) =
       FirstHurewicz.inducedChain (MappingTorus.HomologyCover.intersectionToU f) n
-        (differenceCycle f m n b).1 := by
+        (differenceCycle f m n b).val := by
   simp only [uCrossChainSum, differenceCycle_val, map_sum, uCrossChain_boundary]
 
 private theorem
@@ -1098,13 +1099,13 @@ private theorem
     ((FirstHurewicz.singularComplex (MappingTorus.HomologyCover.V f)).d (n + 1) n).hom
         (vCrossChainSum f m n b) =
       -FirstHurewicz.inducedChain (MappingTorus.HomologyCover.intersectionToV f) n
-          (differenceCycle f m n b).1 := by
+          (differenceCycle f m n b).val := by
   calc
     _ =
         FirstHurewicz.inducedChain (MappingTorus.HomologyCover.intersectionToV f) n
           (∑ k ∈ Finset.range m,
-            (FirstHurewicz.inducedChain (lowerSection f (k + 1)) n b.1 -
-              FirstHurewicz.inducedChain (upperSection f k) n b.1)) := by
+            (FirstHurewicz.inducedChain (lowerSection f (k + 1)) n b.val -
+              FirstHurewicz.inducedChain (upperSection f k) n b.val)) := by
       simp only [vCrossChainSum, map_sum, vCrossChain_boundary]
     _ = _ := by
       rw [differenceCycle_val]
@@ -1170,7 +1171,7 @@ private theorem
     (SingularMayerVietoris.ModuleHomology.mapCycles
           (SingularMayerVietoris.smallInclusion (MappingTorus.HomologyCover.U f)
             (MappingTorus.HomologyCover.V f))
-          (n + 1) (coverSmallCycle f m hf n b)).1 =
+          (n + 1) (coverSmallCycle f m hf n b)).val =
       FirstHurewicz.inducedChain (MappingTorus.HomologyCover.inclusionU f) (n + 1)
           (uCrossChainSum f m n b) +
         FirstHurewicz.inducedChain (MappingTorus.HomologyCover.inclusionV f) (n + 1)
@@ -1186,7 +1187,7 @@ private theorem MappingTorusHomology.Covering.coverSmallCycle_ambient_sum_val {X
     (SingularMayerVietoris.ModuleHomology.mapCycles
           (SingularMayerVietoris.smallInclusion (MappingTorus.HomologyCover.U f)
             (MappingTorus.HomologyCover.V f))
-          (n + 1) (coverSmallCycle f m hf n b)).1 =
+          (n + 1) (coverSmallCycle f m hf n b)).val =
       ∑ k ∈ Finset.range m,
         (FirstHurewicz.inducedChain (MappingTorus.HomologyCover.inclusionU f) (n + 1)
             (uCrossChain f k n b) +
@@ -1330,13 +1331,13 @@ private theorem MappingTorusHomology.Covering.coverSmallCycle_productCover_eq {X
           FirstHurewicz.inducedChain (MappingTorus.HomologyCover.inclusionV B.symm) (n + 1)
             (vCrossChain B.symm k n b))) =
       FirstHurewicz.inducedChain (productCover m B hB) (n + 1)
-        (PeriodTorusHigherHomology.crossProductEdge (MappingTorus.Circle) X n (arcSumChain m) b.1)
+        (PeriodTorusHigherHomology.crossProductEdge (MappingTorus.Circle) X n (arcSumChain m) b.val)
   simp only [arcSumChain, map_sum, LinearMap.sum_apply, map_add, LinearMap.add_apply]
   apply Finset.sum_congr rfl
   intro k _
   exact
-    congrArg₂ (· + ·) (uStrip_inclusion_crossProduct m B hB k n b.1)
-      (vStrip_inclusion_crossProduct m B hB k n b.1)
+    congrArg₂ (· + ·) (uStrip_inclusion_crossProduct m B hB k n b.val)
+      (vStrip_inclusion_crossProduct m B hB k n b.val)
 
 private theorem MappingTorusHomology.Covering.coverSmallCycle_productCover_class {X : Type}
     [TopologicalSpace X] [CompactSpace X] [T2Space X] (m : ℕ) [NeZero m] (B : X ≃ₜ X)

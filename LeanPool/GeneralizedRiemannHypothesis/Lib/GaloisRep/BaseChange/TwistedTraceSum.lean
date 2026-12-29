@@ -55,7 +55,7 @@ lemma exists_commuting_hecke_family L {L₀ B C} (hK : L ≤ Kf ..) {J X} {F : J
   refine (fun E w ↦ ⟨E, w, Sum.rec (E ▸ fun j v h ↦ ⟨(hF j).heckeFun_mem h.1, by simp [T, D, hF,
     sum_mem, W.smul_mem, (w _).1 _ h.2]⟩) fun _ _ h ↦ heckeSplit_mem_levelSpace _ _ (levelSpace_anti
     (hX _).2 h) hK h, ?_⟩) ?_ fun g ↦
-    ⟨fun _ h ↦ map_mem_levelSpace_of_commute h (commute_supportedOn_trivialOn (p g) ·.2.1
+    ⟨fun _ h ↦ map_mem_levelSpace_of_commute h (commute_supportedOn_trivialOn (p g) ·.property.1
     |>.symm.map _), fun x ↦ LinearMap.ext (by simp_all [T, ρ, heckeSplit_comm_of_trivialOn])⟩
   · simp +contextual +zetaDelta only [SetLike.ext_iff, mem_levelSpace, MonoidHom.one_apply,
       one_smul, Subtype.forall, Subgroup.mem_inf, mem_comap, and_imp, Submodule.mem_inf,
@@ -127,8 +127,9 @@ lemma Space.isSampleTotal_twisted_trace {E n} [Field E] [CMType E] [Fintype n] (
     (by simp [j, *, mul_assoc, ← QuotientGroup.eq, eq_comm])) _
   exact ⟨∑ i, ∑ γ ∈ _, .single (_, γ) _, (trace_eq_weighted_sum (·.out) _ (LinearMap.domRestrict
     (Submodule.subtype _) _) (le_antisymm (fun _ ⟨φ, e⟩ ↦ e ▸ ⟨⟨φ.val.property.2, by
-    simp⟩, (congr($(φ.2
-    ·).1))⟩) fun F h ↦ ⟨⟨⟨F, mem_smoothFunctions_of_eigen _ oL h.2, h.1.1⟩, (Subtype.ext <| h.2 ·)⟩,
+    simp⟩, (congr($(φ.property
+    ·).val))⟩) fun F h ↦ ⟨⟨⟨F, mem_smoothFunctions_of_eigen _ oL h.2, h.1.1⟩,
+          (Subtype.ext <| h.2 ·)⟩,
     rfl⟩) σ _ (by simp [*, mul_assoc]) (D := ∅) ((ite_eq_left id).mpr <| N le_rfl · |>.trans
       (by simp))
     (fun _ ↦ by simpa [-map_mul, asAlgebraHom_eq_sum_support] using! congr($(C _).val)) hσ).2.trans

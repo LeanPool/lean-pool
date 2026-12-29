@@ -64,7 +64,7 @@ theorem mergeWorld_mergeWorld_self {U : PrivateField} (R : Set Plane) (x y : Wor
 def Tracks (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) : Prop :=
   ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift
     -
-    (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
+    (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
 
 /-- What the occurrence shift `κ` of a window agreement transports for one wall: its vertices, first
 cuts, gauges and
@@ -72,12 +72,12 @@ signed excesses on the occurrences of the window of levels `[lo, hi]`. -/
 structure WallAgree (π : RoadPair P g n) (c : RoadCopy Λ) (x x' : World π.U Λ) (lo hi : ℝ) (κ : ℤ) :
 Prop where
   cut : ∀ t : ℝ, lo ≤ t → t ≤ hi → copyCut π c x' t = copyCut π c x t + κ
-  vertex : ∀ a : ℤ, lo ≤ (copyWalk π c x).1.2 a → (copyWalk π c x).1.2 a ≤ hi →
-    (copyWalk π c x').1.1 (a + κ) = (copyWalk π c x).1.1 a
-  gauge : ∀ u : ℝ, lo ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi →
+  vertex : ∀ a : ℤ, lo ≤ (copyWalk π c x).val.2 a → (copyWalk π c x).val.2 a ≤ hi →
+    (copyWalk π c x').val.1 (a + κ) = (copyWalk π c x).val.1 a
+  gauge : ∀ u : ℝ, lo ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi →
     gaugeAt π c x' (u + κ) = gaugeAt π c x u
-  excess : ∀ u u' : ℝ, lo ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi →
-    lo ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi →
+  excess : ∀ u u' : ℝ, lo ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi →
+    lo ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi →
     signedExcess f.h n x'.1 (copyWalk π c x') (u + κ) (u' + κ) =
       signedExcess f.h n x.1 (copyWalk π c x) u u'
 
@@ -144,8 +144,8 @@ theorem walkExcess_congr (h : Plane →L[ℝ] ℝ) (ω ω' : Config) {u v : ℤ 
 
 theorem le_link_iff (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x : World π.U (Bool × ℤ)) (y : EReal) :
     y ≤ link π φ j k x ↔ ∀ (a a' : ℤ)
-      (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-        ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a')),
+      (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+        ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a')),
       IsAdmissibleCrossing g n φ j k γ → y ≤ (linkCost π φ j k x a a' γ : EReal) := by
   simp only [link, le_iInf_iff]
 
@@ -160,19 +160,19 @@ theorem link_le_of_agree (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x x' : Wo
     hi₀)
     (ht₁ : lo₁ ≤ rowHeight g k - ((j + 1 : ℤ) : ℝ) * (g.s : ℝ) - φ ∧
       rowHeight g k - ((j + 1 : ℤ) : ℝ) * (g.s : ℝ) - φ ≤ hi₁)
-    (hlev₀ : ∀ a : ℤ, InBand g n j k ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a) →
-      lo₀ ≤ (copyWalk π (gridRoad g n φ (true, j)) x).1.2 a ∧
-        (copyWalk π (gridRoad g n φ (true, j)) x).1.2 a ≤ hi₀)
-    (hlev₁ : ∀ a : ℤ, InBand g n j k ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a) →
-      lo₁ ≤ (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 a ∧
-        (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 a ≤ hi₁)
+    (hlev₀ : ∀ a : ℤ, InBand g n j k ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a) →
+      lo₀ ≤ (copyWalk π (gridRoad g n φ (true, j)) x).val.2 a ∧
+        (copyWalk π (gridRoad g n φ (true, j)) x).val.2 a ≤ hi₀)
+    (hlev₁ : ∀ a : ℤ, InBand g n j k ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a) →
+      lo₁ ≤ (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 a ∧
+        (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 a ≤ hi₁)
     (hw : ∀ e : Edge, edgeMidpoint e ∈ columnRegion g n j → x'.1 e = x.1 e) :
     link π φ j k x' ≤ link π φ j k x := by
   rw [le_link_iff]
   intro a a' γ hγ
-  have hb0 : InBand g n j k ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a) :=
+  have hb0 : InBand g n j k ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a) :=
     inBand_of_admissible hγ γ.start_mem_support
-  have hb1 : InBand g n j k ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a') :=
+  have hb1 : InBand g n j k ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a') :=
     inBand_of_admissible hγ γ.end_mem_support
   obtain ⟨la0, la1⟩ := hlev₀ a hb0
   obtain ⟨lb0, lb1⟩ := hlev₁ a' hb1
@@ -185,13 +185,13 @@ theorem link_le_of_agree (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x x' : Wo
   congr 1
   have e0 : wallCenter π φ j k x' = wallCenter π φ j k x + κ₀ := h₀.cut _ ht₀.1 ht₀.2
   have e1 : wallCenter π φ (j + 1) k x' = wallCenter π φ (j + 1) k x + κ₁ := h₁.cut _ ht₁.1 ht₁.2
-  have c0 : lo₀ ≤ (copyWalk π (gridRoad g n φ (true, j)) x).1.2 (wallCenter π φ j k x) ∧
-      (copyWalk π (gridRoad g n φ (true, j)) x).1.2 (wallCenter π φ j k x) ≤ hi₀ := by
+  have c0 : lo₀ ≤ (copyWalk π (gridRoad g n φ (true, j)) x).val.2 (wallCenter π φ j k x) ∧
+      (copyWalk π (gridRoad g n φ (true, j)) x).val.2 (wallCenter π φ j k x) ≤ hi₀ := by
     unfold wallCenter copyCut
     rw [clock_cutParameter]
     exact ht₀
-  have c1 : lo₁ ≤ (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 (wallCenter π φ (j + 1) k x) ∧
-      (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 (wallCenter π φ (j + 1) k x) ≤ hi₁ := by
+  have c1 : lo₁ ≤ (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 (wallCenter π φ (j + 1) k x) ∧
+      (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 (wallCenter π φ (j + 1) k x) ≤ hi₁ := by
     unfold wallCenter copyCut
     rw [clock_cutParameter]
     simpa using ht₁

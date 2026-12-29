@@ -73,16 +73,16 @@ lemma projection (q : Nat.Primes) :
   let U := spur (frob q)
   have : CompactSpace U := isCompact_iff_compactSpace.mp (compact _)
   let a := (air q).comp U.subtype
-  have ac : Continuous a := (continuous_air q).comp continuous_subtype_val
+  have ac : Continuous a := (continuous_air q).comp continuous_subtypeVal
   have ai : Function.Injective a := (injective_iff_map_eq_one _).mpr fun g h =>
-    Subtype.ext (spur_disjoint g.2 ((air_eq_one _).mp h))
+    Subtype.ext (spur_disjoint g.property ((air_eq_one _).mp h))
   let F : U := ⟨_, sits _⟩
   have sur := MonoidHom.range_eq_top.mp (drift_generates q a.range
     (isCompact_range ac).isClosed ⟨F, (air_eq_drift q).mpr (froben_frob q)⟩)
   let e := MulEquiv.ofBijective a ⟨ai,sur⟩
   let b := e.symm.toMonoidHom.comp (air q)
   have eq (g) : a (b g) = air q g := e.apply_symm_apply _
-  refine ⟨U.subtype.comp b, continuous_subtype_val.comp ?_,
+  refine ⟨U.subtype.comp b, continuous_subtypeVal.comp ?_,
     congrArg Subtype.val (ai (show a (b _) = a F from eq _)), fun g hg => ?_, fun g => ?_⟩
   · exact (ac.isClosedEmbedding ai).isEmbedding.continuous_iff.mpr
       ((continuous_air q).congr fun g => (eq g).symm)

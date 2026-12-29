@@ -265,7 +265,7 @@ theorem IsCZFamily.setLIntegral_compl_czEnlarged_tsum_le (h : IsCZFamily θ B H)
 Hörmander constant `H`, an integrable `f` and the cubes of any `G` at any height `t`,
 `∫_{V \ Ω*} ‖((θ_j ⋆ czBadC f)(x))_j‖_{ℓ_2} dx ≤ 2H ∫ |f|`. At every `x` the sequence is the
 series of the sequences of the pieces (`Rd.hasSum_conv_czBadPart`), whose `ℓ_2` norms add up
-(`MeasureTheory.eLpNorm_tsum_le` for the counting measure) and are bounded by
+(`MeasureTheory.eLpNorm_tsum_le_of_one_le` for the counting measure) and are bounded by
 `Rd.IsCZFamily.lqNorm_conv_le_setLIntegral`, since the pieces have mean zero. -/
 theorem IsCZFamily.setLIntegral_lqNorm_conv_czBadC_le (h : IsCZFamily θ B H) {f : V → ℂ}
     (hf : Integrable f) :
@@ -280,7 +280,7 @@ theorem IsCZFamily.setLIntegral_lqNorm_conv_czBadC_le (h : IsCZFamily θ B H) {f
           ENNReal.lqNorm_mono fun j => (hasSum_conv_czBadPart (h.continuous j) (h.bddAbove j)
             hf x).eNorm_le_of_bounded CompleteLattice.summable.hasSum fun _ => le_rfl
       _ ≤ ∑' km : czMaximal G t, lqNorm 2 (fun j => ‖conv (θ j) (czBadPart f km.val) volume x‖ₑ) :=
-          eLpNorm_tsum_le one_le_two
+          eLpNorm_tsum_le_of_one_le one_le_two
       _ ≤ _ := tsum_le_tsum fun km => h.lqNorm_conv_le_setLIntegral
           (integrable_czBadPart hf.integrableOn) (fun y hy => czBadPart_of_notMem f hy)
           (integral_czBadPart f km.val) _ x

@@ -396,6 +396,7 @@ theorem intermediateFrobeniusTwistOverFixedField_apply
   let T := ExactConstantExtension C N S
   let : Field T := exactConstantExtensionField C N S hExact
   let : Algebra L T := exactConstantExtensionBaseAlgebra C L N S
+  let : SMul L T := Algebra.toSMul
   change (exactConstantExtensionFrobeniusTwist
     C L N S g).toEquiv x = _
   rfl

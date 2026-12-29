@@ -51,10 +51,10 @@ theorem pair_prob_le
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (C₁ : ℝ) (hC₁ : 0 < C₁) :
     ∃ (C c : ℝ) (N₀ : ℕ), 0 < C ∧ 0 < c ∧ ∀ n : ℕ, N₀ ≤ n → ∀ x y : ℤ × ℤ,
       (((y - x).1.natAbs + (y - x).2.natAbs : ℕ) : ℝ) ≤ 4 * C₁ * n →
-      P {ω | (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤
+      P {ω | (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤
         ENNReal.ofReal (C * Real.exp (-(c * (n : ℝ) ^ (9 / 80 : ℝ)))) := by
   obtain ⟨K₀, hK₀, C, c, hC, hc, hmain, -⟩ := proxy_path P F hPF p hp hMoment hAtom μ hμ
-  set M : ℝ := μ.1 (toPlane (1, 0)) + μ.1 (toPlane (0, 1)) with hM
+  set M : ℝ := μ.val (toPlane (1, 0)) + μ.val (toPlane (0, 1)) with hM
   set A : ℝ := C * (4 * C₁) ^ (7 / 8 : ℝ) with hA
   have hev : ∀ᶠ n : ℕ in atTop, 1 ≤ n ∧ M ≤ (n : ℝ) ^ (9 / 20 : ℝ) ∧ A ≤ (n : ℝ) ^ (1 / 40 : ℝ) :=
     by
@@ -71,13 +71,13 @@ theorem pair_prob_le
   rw [toPlane_sub]
   set R : ℕ := (y - x).1.natAbs + (y - x).2.natAbs with hRdef
   have hR0 : (0 : ℝ) ≤ R := Nat.cast_nonneg R
-  have hμz : μ.1 (toPlane (y - x)) ≤ M * R := seminorm_toPlane_le μ.1 (y - x)
+  have hμz : μ.val (toPlane (y - x)) ≤ M * R := seminorm_toPlane_le μ.val (y - x)
   by_cases hsmall : (R : ℝ) ≤ (n : ℝ) ^ (9 / 20 : ℝ)
   · -- short pairs: the event is empty
     have hempty : {ω : Config | (passageTime ω x y : ℝ) <
-        μ.1 (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ)} = ∅ := by
+        μ.val (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ)} = ∅ := by
       refine Set.eq_empty_iff_forall_notMem.2 fun ω hω => ?_
-      have hω' : (passageTime ω x y : ℝ) < μ.1 (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ) := hω
+      have hω' : (passageTime ω x y : ℝ) < μ.val (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ) := hω
       have hT : (0 : ℝ) ≤ passageTime ω x y := NNReal.coe_nonneg _
       have hsq : (n : ℝ) ^ (9 / 20 : ℝ) * (n : ℝ) ^ (9 / 20 : ℝ) = (n : ℝ) ^ (9 / 10 : ℝ) := by
         rw [← Real.rpow_add hnpos]; norm_num
@@ -93,7 +93,7 @@ theorem pair_prob_le
       have : (1 : ℝ) < R := lt_of_le_of_lt hn1' hlarge
       exact_mod_cast this.le
     have htail := (hmain R hR1 (y - x) rfl).2.2.2
-    have hg : μ.1 (toPlane (y - x)) ≤ (meanPassage P (y - x)).toReal :=
+    have hg : μ.val (toPlane (y - x)) ≤ (meanPassage P (y - x)).toReal :=
       shapeNorm_le_meanPassage P F hPF p hp hMoment hAtom μ hμ (y - x)
     -- `C R^(7/8) ≤ n^(9/10)`
     have h78 : C * (R : ℝ) ^ (7 / 8 : ℝ) ≤ (n : ℝ) ^ (9 / 10 : ℝ) := by
@@ -109,11 +109,11 @@ theorem pair_prob_le
         rw [← Real.rpow_add hnpos]; norm_num
       linarith
     have hsub : {ω : Config | (passageTime ω x y : ℝ) <
-        μ.1 (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ)} ⊆
+        μ.val (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ)} ⊆
         {ω : Config | (passageTime ω x y : ℝ) <
           (meanPassage P (y - x)).toReal - C * (R : ℝ) ^ (7 / 8 : ℝ)} := by
       intro ω hω
-      have hω' : (passageTime ω x y : ℝ) < μ.1 (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ) := hω
+      have hω' : (passageTime ω x y : ℝ) < μ.val (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ) := hω
       change (passageTime ω x y : ℝ) < (meanPassage P (y - x)).toReal - C * (R : ℝ) ^ (7 / 8 : ℝ)
       linarith
     -- `R^(1/4) ≥ n^(9/80)`
@@ -121,7 +121,7 @@ theorem pair_prob_le
       have := Real.rpow_le_rpow (Real.rpow_nonneg hnpos.le _) hlarge.le (by norm_num : (0 : ℝ) ≤
         1 / 4)
       rwa [← Real.rpow_mul hnpos.le, show (9 / 20 : ℝ) * (1 / 4) = 9 / 80 by norm_num] at this
-    calc P {ω : Config | (passageTime ω x y : ℝ) < μ.1 (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ)}
+    calc P {ω : Config | (passageTime ω x y : ℝ) < μ.val (toPlane (y - x)) - (n : ℝ) ^ (9 / 10 : ℝ)}
         ≤ P {ω : Config | (passageTime ω x y : ℝ) <
             (meanPassage P (y - x)).toReal - C * (R : ℝ) ^ (7 / 8 : ℝ)} := measure_mono hsub
       _ = P {ω : Config | (passageTime ω 0 (y - x) : ℝ) <
@@ -144,7 +144,7 @@ theorem box_prob_le
       P {ω | ∃ x y : ℤ × ℤ,
           (∀ i : Fin 2, |toPlane x i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |toPlane y i - a i| ≤
             C₁ * n) ∧
-          (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤
+          (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤
         ENNReal.ofReal ((2 * (C₁ * n) + 1) ^ 4 * (C * Real.exp (-(c * (n : ℝ) ^ (9 / 80 : ℝ))))) :=
           by
   obtain ⟨C, c, N₀, hC, hc, hpair⟩ := pair_prob_le P F hPF p hp hMoment hAtom μ hμ C₁ hC₁
@@ -156,14 +156,14 @@ theorem box_prob_le
   have hsub : {ω : Config | ∃ x y : ℤ × ℤ,
           (∀ i : Fin 2, |toPlane x i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |toPlane y i - a i| ≤
             C₁ * n) ∧
-          (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ⊆
+          (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ⊆
       ⋃ q ∈ B ×ˢ B, {ω : Config | (passageTime ω q.1 q.2 : ℝ) <
-          μ.1 (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)} := by
+          μ.val (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)} := by
     rintro ω ⟨x, y, hx, hy, hxy⟩
     simp only [Set.mem_iUnion]
     exact ⟨(x, y), Finset.mem_product.2 ⟨mem_latticeBox.2 hx, mem_latticeBox.2 hy⟩, hxy⟩
   have hq : ∀ q ∈ B ×ˢ B, P {ω : Config | (passageTime ω q.1 q.2 : ℝ) <
-      μ.1 (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤ ENNReal.ofReal b := by
+      μ.val (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤ ENNReal.ofReal b := by
     intro q hq
     obtain ⟨hx, hy⟩ := Finset.mem_product.1 hq
     have hx' := mem_latticeBox.1 hx
@@ -189,9 +189,10 @@ theorem box_prob_le
           mul_le_mul h1 h1 (Nat.cast_nonneg _) (by positivity)
       _ = (2 * (C₁ * n) + 1) ^ 4 := by ring
   calc _ ≤ P (⋃ q ∈ B ×ˢ B, {ω : Config | (passageTime ω q.1 q.2 : ℝ) <
-          μ.1 (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)}) := measure_mono hsub
+          μ.val (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)}) := measure_mono hsub
     _ ≤ ∑ q ∈ B ×ˢ B, P {ω : Config | (passageTime ω q.1 q.2 : ℝ) <
-          μ.1 (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)} := measure_biUnion_finset_le _ _
+          μ.val (toPlane q.2 - toPlane q.1) - (n : ℝ) ^ (9 / 10 : ℝ)} := measure_biUnion_finset_le _
+              _
     _ ≤ (B ×ˢ B).card • ENNReal.ofReal b := Finset.sum_le_card_nsmul _ _ _ hq
     _ = ENNReal.ofReal (((B ×ˢ B).card : ℝ) * b) := by
         rw [nsmul_eq_mul, ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
@@ -210,7 +211,7 @@ theorem tendsto_main
         ⨆ a : Plane, P {ω | ∃ x y : ℤ × ℤ,
           (∀ i : Fin 2, |toPlane x i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |toPlane y i - a i| ≤
             C₁ * n) ∧
-          (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)})
+          (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)})
       atTop (𝓝 0) := by
   obtain ⟨C, c, N₀, hC, hc, hbox⟩ := box_prob_le P F hPF p hp hMoment hAtom μ hμ C₁ hC₁
   -- the real bound `n^k (2 C₁ n + 1)⁴ C exp (-c n^(9/80)) ≤ C (2 C₁ + 1)⁴ n^(k+4) exp (-c
@@ -225,7 +226,7 @@ theorem tendsto_main
       ⨆ a : Plane, P {ω | ∃ x y : ℤ × ℤ,
           (∀ i : Fin 2, |toPlane x i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |toPlane y i - a i| ≤
             C₁ * n) ∧
-          (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤
+          (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)} ≤
       ENNReal.ofReal (G n) := by
     intro n hn
     have hn1 : 1 ≤ n := (le_max_right _ _).trans hn
@@ -235,7 +236,7 @@ theorem tendsto_main
     have hsup : (⨆ a : Plane, P {ω | ∃ x y : ℤ × ℤ,
           (∀ i : Fin 2, |toPlane x i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |toPlane y i - a i| ≤
             C₁ * n) ∧
-          (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)}) ≤
+          (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)}) ≤
         ENNReal.ofReal ((2 * (C₁ * n) + 1) ^ 4 * (C * Real.exp (-(c * (n : ℝ) ^ (9 / 80 : ℝ))))) :=
       iSup_le fun a => hbox n hnN a
     calc (n : ℝ≥0∞) ^ k * _ ≤ (n : ℝ≥0∞) ^ k *

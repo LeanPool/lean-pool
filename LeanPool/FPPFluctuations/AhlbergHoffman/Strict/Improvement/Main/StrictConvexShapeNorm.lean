@@ -38,7 +38,7 @@ theorem strictConvex_shapeNorm
     (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
     (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) :
-    StrictConvex ℝ {x : Plane | μ.1 x ≤ 1} := by
+    StrictConvex ℝ {x : Plane | μ.val x ≤ 1} := by
   by_contra hsc
   obtain ⟨f, -⟩ := AhlbergHoffman.Strict.Providers.StageA.exists_flatFace_of_not_strictConvex μ hsc
   exact noFlatFace P F hPF p hp hMoment hAtom μ hμ f

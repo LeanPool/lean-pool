@@ -172,7 +172,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.val + 1 = 
     let p := ∑ u, .mulRight K (monomial (γ u) 1) ∘ₗ (expand m).toLinearMap ∘ₗ polyOfCoeffs ∘ₗ
       (T.excessCond n a a' ⊥ h).subtype ∘ₗ .proj u
     -- `p F` is determined by its coefficients at these exponents, one translate per flag
-    convert (LinearMap.pi fun x : R × Λ ↦ lcoeff K (equivFunOnFinite.symm (⌊x.2.1 · * m⌋₊)) ∘ₗ
+    convert (LinearMap.pi fun x : R × Λ ↦ lcoeff K (equivFunOnFinite.symm (⌊x.2.val · * m⌋₊)) ∘ₗ
       (T.polyAction x.1).toLinearMap ∘ₗ p).finrank_le_finrank_of_injective (.of_ker _ fun F f0 ↦ ?_)
     iterate 2 simp [relIndex, ← hR.card_right, mul_comm, Λ, region, scale, basis]
     ext u β; by_contra
@@ -188,7 +188,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.val + 1 = 
         MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sum, FunLike.coe_sum,
         coeff_monomial, ne_eq, true_and, p]
       rw [Fintype.sum_eq_single u fun v n ↦ Finset.sum_eq_zero fun _ _ ↦ ite_eq_right fun e ↦ n (by
-      ext x; simpa [γ, mod_eq_of_lt, -mul_ite] using congr($e x % m))]; simpa [m1.ne']⟩
+      ext x; simpa [γ, mod_eq_of_lt, -mul_ite] using congr($(e.symm) x % m))]; simpa [m1.ne']⟩
     refine absurd (congrFun f0 ⟨x, (α · / m), ?_, BoxIntegral.unitPartition.mem_smul_span_iff.2
       (⟨α ·, by simp [field]⟩)⟩) (by simpa using hα); clear f0
     -- its exponent is `m δ + ε`, with `δ` in a translate of some `F_u`, `ε` of the degrees of `γ u`
@@ -214,7 +214,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.val + 1 = 
     simp_rw [dotProduct, mul_div, ← sum_div, ← nsmul_eq_mul', ← weight_eq_sum, field, mul_ite_zero]
     split
     · grw [map_add, map_nsmul, (by omega : b = a), ‹b' = _›,
-        not_lt.1 (hu <| (F u).2 _ x.1.2 δ ⟨i, ·⟩),
+        not_lt.1 (hu <| (F u).property _ x.val.property δ ⟨i, ·⟩),
         weight_eq_sum, T.excessWeight_mem_Icc.2, ← univ.sum_smul, sum_prod_type_right,
         (he _).2]
       simp [field]

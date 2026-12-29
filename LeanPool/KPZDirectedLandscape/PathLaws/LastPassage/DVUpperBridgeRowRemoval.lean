@@ -188,10 +188,12 @@ theorem map_brownianBridge_add_const {a b : ℝ} (h : a < b) (x y c : ℝ) :
   apply Measure.map_congr
   filter_upwards with w
   ext u
-  change (w ⟨u.1-a, sub_nonneg.mpr u.2.1⟩ - (u.1-a)/(b-a)*w ⟨b-a, sub_nonneg.mpr h.le⟩ + x +
-    (u.1-a)/(b-a)*(y-x)) + c =
-    w ⟨u.1-a, sub_nonneg.mpr u.2.1⟩ - (u.1-a)/(b-a)*w ⟨b-a, sub_nonneg.mpr h.le⟩ + (x+c) +
-      (u.1-a)/(b-a)*((y+c)-(x+c))
+  change (w ⟨u.val-a, sub_nonneg.mpr u.property.1⟩ - (u.val-a)/(b-a)*w ⟨b-a,
+      sub_nonneg.mpr h.le⟩ + x +
+    (u.val-a)/(b-a)*(y-x)) + c =
+    w ⟨u.val-a, sub_nonneg.mpr u.property.1⟩ - (u.val-a)/(b-a)*w ⟨b-a,
+        sub_nonneg.mpr h.le⟩ + (x+c) +
+      (u.val-a)/(b-a)*((y+c)-(x+c))
   ring
 
 /-- Coordinatewise constant shifts transport the free bridge product to the

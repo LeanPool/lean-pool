@@ -116,7 +116,7 @@ private theorem ordinary_ray_bracketed_by_separated_barriers
   have hBetween : ∀ᶠ n : ℕ in atTop, qNW n < a n ∧ a n < qSE n := by
     apply eventually_between_separated_barrier_ratios a qNW qSE
       lower upper
-      ((rightNW).1.1 : ℝ) ((leftSE).1.1 : ℝ)
+      ((rightNW).val.1 : ℝ) ((leftSE).val.1 : ℝ)
       hABounds
       (hRatioBounds dNW (fun n => (hNWEnd n).1))
       (hRatioBounds dSE (fun n => (hSEEnd n).1))
@@ -213,7 +213,7 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     rintro ⟨c, hc⟩
     exact (ne_of_lt (hμ c))
       ((mem_ae_iff_prob_eq_one (measurableSet_singleton c)).mp hc)
-  have hGaps (n : ℕ) : g (1, 0) < -(hL (D n)).1.1 ∧ g (0, 1) < -(hL (D n)).1.2 :=
+  have hGaps (n : ℕ) : g (1, 0) < -(hL (D n)).val.1 ∧ g (0, 1) < -(hL (D n)).val.2 :=
     support_tilt_strict_axis_gaps_of_absolute_moment
       μ hMomentSource hNonconstant g hg (hL (D n))
   let : IsProbabilityMeasure P := (isProbabilityMeasure_iff).mpr hNative.1
@@ -280,12 +280,12 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     have hABounds : ∀ n, 0 ≤ a n ∧ a n ≤ 1 :=
       (ordinary_ray_normalized_cluster_bounds u γ hstart hsteps).1
     have hScalarCluster (z : ℝ) (hz : MapClusterPt z atTop a) :
-        ((left ξI).1.1 : ℝ) ≤ z ∧ z ≤ ((right ξI).1.1 : ℝ) := by
+        ((left ξI).val.1 : ℝ) ≤ z ∧ z ≤ ((right ξI).val.1 : ℝ) := by
       have hv := normalized_ray_cluster_of_horizontal_ratio_cluster
         u γ hstart hsteps z hz
       obtain ⟨ηI, hη, hFace⟩ := hClusterI (z, 1 - z) hv
       have hFaceBounds := ((hEndpoints ξI).2.2 ηI).mp hFace
-      have hCoord : (ηI.1.1 : ℝ) = z := congrArg Prod.fst hη
+      have hCoord : (ηI.val.1 : ℝ) = z := congrArg Prod.fst hη
       rw [← hCoord]
       exact ⟨by exact_mod_cast hFaceBounds.1,
         by exact_mod_cast hFaceBounds.2⟩
@@ -315,7 +315,7 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     obtain ⟨hOrderNW, hOrderSE⟩ :=
       ordinary_ray_bracketed_by_separated_barriers u γ ρNW ρSE dNW dSE
         (left (D kNW)) (right (D kNW)) (left (D kSE)) (right (D kSE))
-        ((left ξI).1.1 : ℝ) ((right ξI).1.1 : ℝ)
+        ((left ξI).val.1 : ℝ) ((right ξI).val.1 : ℝ)
         hNWEnd hSEEnd hNWFace hSEFace hSepNW hSepSE hABounds hScalarCluster
     intro x
     have hBound := eventually_neighbor_upper_bounds_between_face_barriers

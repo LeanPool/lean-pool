@@ -201,9 +201,9 @@ theorem brownianChamberEntranceHistoryLaw_symmetric_hermite_multiplier (n k : �
       (∀ i j : Fin n, Integrable (fun y =>
         (g (Fin.last k) i y * q (Fin.last k) y) * hermiteMode j y)) ∧
       Integrable (fun Y => ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
+        q l ((Y l).val i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
       (∫ Y, ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
+        q l ((Y l).val i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
         (∏ l : Fin k, ∏ i : Fin n, (Real.sqrt (t l.succ : ℝ) /
           Real.sqrt (t l.castSucc : ℝ)) ^ i.val) *
           (Matrix.of fun i j : Fin n => ∫ y,

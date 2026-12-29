@@ -94,7 +94,7 @@ theorem common_bound (hp : 0 ≤ p) (hm : (m : ℝ) ≤ p) (hF : F.Bounds e p)
   rw [Nat.cast_pow, Fintype.card_prod, Fintype.card_prod, Fintype.card_option,
     Fintype.card_bool, Fintype.card_fin, Fintype.card_fin]
   apply (pow_le_pow_left₀ (by positivity) (Nat.floor_le (exp_pos _).le) _).trans
-  rw [← exp_nat_mul, exp_le_exp, show 109 = 3 + 106 by decide, pow_add]
+  rw [← exp_natCast_mul, exp_le_exp, show 109 = 3 + 106 by decide, pow_add]
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
   push_cast
   have hk : (F.k : ℝ) ≤ p := (Nat.cast_le.mpr F.hk.le).trans hm

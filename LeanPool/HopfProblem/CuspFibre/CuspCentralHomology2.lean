@@ -184,8 +184,8 @@ private theorem CuspCentralHomology.Suspension.middleBand_isOpen {X : Type*} [To
   northOpen_isOpen.inter southOpen_isOpen
 
 private theorem CuspCentralHomology.Suspension.middleCylinder_height_mo1973_4378 {X : Type*}
-    (p : middleCylinder X) : (1 / 4 : ℝ) < (p.1.1 : ℝ) ∧ (p.1.1 : ℝ) < 3 / 4 :=
-  ⟨p.2.2, p.2.1⟩
+    (p : middleCylinder X) : (1 / 4 : ℝ) < (p.val.1 : ℝ) ∧ (p.val.1 : ℝ) < 3 / 4 :=
+  ⟨p.property.2, p.property.1⟩
 
 private theorem CuspCentralHomology.Suspension.middleBand_restrict_injective {X : Type*} :
     Function.Injective
@@ -193,16 +193,16 @@ private theorem CuspCentralHomology.Suspension.middleBand_restrict_injective {X 
         (fun p : unitInterval × X => CuspCentralHomology.Suspension.mk p.1 p.2)) := by
   intro p q h
   have hmk :
-    CuspCentralHomology.Suspension.mk p.1.1 p.1.2 =
-      CuspCentralHomology.Suspension.mk q.1.1 q.1.2 :=
+    CuspCentralHomology.Suspension.mk p.val.1 p.val.2 =
+      CuspCentralHomology.Suspension.mk q.val.1 q.val.2 :=
     congrArg Subtype.val h
   obtain ⟨ht, hx⟩ := (mk_eq_mk_iff _ _ _ _).mp hmk
   have hp := middleCylinder_height_mo1973_4378 p
-  have hx' : p.1.2 = q.1.2 := by
+  have hx' : p.val.2 = q.val.2 := by
     rcases hx with h0 | h1 | hx
-    · have hz : (p.1.1 : ℝ) = 0 := congrArg Subtype.val h0
+    · have hz : (p.val.1 : ℝ) = 0 := congrArg Subtype.val h0
       linarith [hp.1]
-    · have hz : (p.1.1 : ℝ) = 1 := congrArg Subtype.val h1
+    · have hz : (p.val.1 : ℝ) = 1 := congrArg Subtype.val h1
       linarith [hp.2]
     · exact hx
   exact Subtype.ext (Prod.ext ht hx')
@@ -219,8 +219,9 @@ private def
     CuspCentralHomology.Suspension.middleCylinderHomeomorph {X : Type*} [TopologicalSpace X] :
     middleCylinder X ≃ₜ (Set.Ioo (1 / 4 : ℝ) (3 / 4) × X)
     where
-  toFun p := (⟨p.1.1, middleCylinder_height_mo1973_4378 p⟩, p.1.2)
-  invFun p := ⟨(⟨p.1, by constructor <;> linarith [p.1.2.1, p.1.2.2]⟩, p.2), p.1.2.2, p.1.2.1⟩
+  toFun p := (⟨p.val.1, middleCylinder_height_mo1973_4378 p⟩, p.val.2)
+  invFun p := ⟨(⟨p.1, by constructor <;> linarith [p.1.property.1, p.1.property.2]⟩, p.2),
+      p.1.property.2, p.1.property.1⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by
@@ -314,10 +315,10 @@ private theorem CuspCentralHomology.Suspension.northProjection_isQuotientMap_mo1
 private def CuspCentralHomology.Suspension.northCylinderContraction_mo1973_4397 {X : Type*}
      (p : unitInterval × NorthCylinder_mo1973_4394 X) :
     (northOpen : Set (CuspCentralHomology.Suspension X)) :=
-  ⟨CuspCentralHomology.Suspension.mk (unitInterval.symm p.1 * p.2.1.1) p.2.1.2,
+  ⟨CuspCentralHomology.Suspension.mk (unitInterval.symm p.1 * p.2.val.1) p.2.val.2,
     by
-    change ((unitInterval.symm p.1 * p.2.1.1 : unitInterval) : ℝ) < 3 / 4
-    exact lt_of_le_of_lt unitInterval.mul_le_right p.2.2⟩
+    change ((unitInterval.symm p.1 * p.2.val.1 : unitInterval) : ℝ) < 3 / 4
+    exact lt_of_le_of_lt unitInterval.mul_le_right p.2.property⟩
 
 private theorem CuspCentralHomology.Suspension.northCylinderContraction_respects_mo1973_4398
     {X : Type*} (s : unitInterval) (a b : NorthCylinder_mo1973_4394 X)
@@ -325,20 +326,20 @@ private theorem CuspCentralHomology.Suspension.northCylinderContraction_respects
     northCylinderContraction_mo1973_4397 (s, a) = northCylinderContraction_mo1973_4397 (s, b) := by
   apply Subtype.ext
   have hab :
-    CuspCentralHomology.Suspension.mk a.1.1 a.1.2 =
-      CuspCentralHomology.Suspension.mk b.1.1 b.1.2 :=
+    CuspCentralHomology.Suspension.mk a.val.1 a.val.2 =
+      CuspCentralHomology.Suspension.mk b.val.1 b.val.2 :=
     congrArg Subtype.val h
   rcases (mk_eq_mk_iff _ _ _ _).mp hab with ⟨ht, hzero | hone | hx⟩
   · apply (mk_eq_mk_iff _ _ _ _).mpr
     exact
       ⟨congrArg (fun t => unitInterval.symm s * t) ht,
         Or.inl (by rw [hzero, MulZeroClass.mul_zero])⟩
-  · have ha : (a.1.1 : ℝ) < 3 / 4 := a.2
+  · have ha : (a.val.1 : ℝ) < 3 / 4 := a.property
     rw [hone] at ha
     norm_num at ha
   · change
-      CuspCentralHomology.Suspension.mk (unitInterval.symm s * a.1.1) a.1.2 =
-        CuspCentralHomology.Suspension.mk (unitInterval.symm s * b.1.1) b.1.2
+      CuspCentralHomology.Suspension.mk (unitInterval.symm s * a.val.1) a.val.2 =
+        CuspCentralHomology.Suspension.mk (unitInterval.symm s * b.val.1) b.val.2
     rw [ht, hx]
 
 private theorem CuspCentralHomology.Suspension.northCylinderContraction_continuous_mo1973_4399
@@ -347,7 +348,7 @@ private theorem CuspCentralHomology.Suspension.northCylinderContraction_continuo
   apply Continuous.subtype_mk
   apply
     continuous_mk.comp (f := fun p : unitInterval × NorthCylinder_mo1973_4394 X =>
-      (unitInterval.symm p.1 * p.2.1.1, p.2.1.2))
+      (unitInterval.symm p.1 * p.2.val.1, p.2.val.2))
   apply Continuous.prodMk
   · apply Continuous.subtype_mk
     exact
@@ -387,15 +388,15 @@ private def CuspCentralHomology.Suspension.northContraction {X : Type*} [Topolog
     rw [northContract_projection_mo1973_4401]
     apply Subtype.ext
     change
-      CuspCentralHomology.Suspension.mk (unitInterval.symm 0 * a.1.1) a.1.2 =
-        CuspCentralHomology.Suspension.mk a.1.1 a.1.2
+      CuspCentralHomology.Suspension.mk (unitInterval.symm 0 * a.val.1) a.val.2 =
+        CuspCentralHomology.Suspension.mk a.val.1 a.val.2
     simp
   map_one_left
     q := by
     obtain ⟨a, rfl⟩ := northProjection_isQuotientMap_mo1973_4396.surjective q
     rw [northContract_projection_mo1973_4401]
     apply Subtype.ext
-    change CuspCentralHomology.Suspension.mk (unitInterval.symm 1 * a.1.1) a.1.2 = north
+    change CuspCentralHomology.Suspension.mk (unitInterval.symm 1 * a.val.1) a.val.2 = north
     simp
 
 private instance CuspCentralHomology.Suspension.northOpen_contractibleSpace {X : Type*}
@@ -422,18 +423,18 @@ private def CuspCentralHomology.Suspension.southCylinderContraction_mo1973_4409 
      (p : unitInterval × SouthCylinder_mo1973_4406 X) :
     (southOpen : Set (CuspCentralHomology.Suspension X)) :=
   ⟨CuspCentralHomology.Suspension.mk
-      (unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.1.1)) p.2.1.2,
+      (unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.val.1)) p.2.val.2,
     by
     change
       1 / 4 <
-        ((unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.1.1) : unitInterval) :
+        ((unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.val.1) : unitInterval) :
           ℝ)
-    have hle : unitInterval.symm p.1 * unitInterval.symm p.2.1.1 ≤ unitInterval.symm p.2.1.1 :=
+    have hle : unitInterval.symm p.1 * unitInterval.symm p.2.val.1 ≤ unitInterval.symm p.2.val.1 :=
       unitInterval.mul_le_right
     have hbound :
-      p.2.1.1 ≤ unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.1.1) :=
+      p.2.val.1 ≤ unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.val.1) :=
       unitInterval.le_symm_comm.mpr hle
-    exact lt_of_lt_of_le p.2.2 hbound⟩
+    exact lt_of_lt_of_le p.2.property hbound⟩
 
 private theorem CuspCentralHomology.Suspension.southCylinderContraction_respects_mo1973_4410
     {X : Type*} (s : unitInterval) (a b : SouthCylinder_mo1973_4406 X)
@@ -441,11 +442,11 @@ private theorem CuspCentralHomology.Suspension.southCylinderContraction_respects
     southCylinderContraction_mo1973_4409 (s, a) = southCylinderContraction_mo1973_4409 (s, b) := by
   apply Subtype.ext
   have hab :
-    CuspCentralHomology.Suspension.mk a.1.1 a.1.2 =
-      CuspCentralHomology.Suspension.mk b.1.1 b.1.2 :=
+    CuspCentralHomology.Suspension.mk a.val.1 a.val.2 =
+      CuspCentralHomology.Suspension.mk b.val.1 b.val.2 :=
     congrArg Subtype.val h
   rcases (mk_eq_mk_iff _ _ _ _).mp hab with ⟨ht, hzero | hone | hx⟩
-  · have ha : 1 / 4 < (a.1.1 : ℝ) := a.2
+  · have ha : 1 / 4 < (a.val.1 : ℝ) := a.property
     rw [hzero] at ha
     norm_num at ha
   · apply (mk_eq_mk_iff _ _ _ _).mpr
@@ -455,9 +456,9 @@ private theorem CuspCentralHomology.Suspension.southCylinderContraction_respects
     simp [hone]
   · change
       CuspCentralHomology.Suspension.mk
-          (unitInterval.symm (unitInterval.symm s * unitInterval.symm a.1.1)) a.1.2 =
+          (unitInterval.symm (unitInterval.symm s * unitInterval.symm a.val.1)) a.val.2 =
         CuspCentralHomology.Suspension.mk
-          (unitInterval.symm (unitInterval.symm s * unitInterval.symm b.1.1)) b.1.2
+          (unitInterval.symm (unitInterval.symm s * unitInterval.symm b.val.1)) b.val.2
     rw [ht, hx]
 
 private theorem CuspCentralHomology.Suspension.southCylinderContraction_continuous_mo1973_4411
@@ -466,7 +467,7 @@ private theorem CuspCentralHomology.Suspension.southCylinderContraction_continuo
   apply Continuous.subtype_mk
   apply
     continuous_mk.comp (f := fun p : unitInterval × SouthCylinder_mo1973_4406 X =>
-      (unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.1.1), p.2.1.2))
+      (unitInterval.symm (unitInterval.symm p.1 * unitInterval.symm p.2.val.1), p.2.val.2))
   apply Continuous.prodMk
   · apply Continuous.subtype_mk
     exact
@@ -509,8 +510,8 @@ private def CuspCentralHomology.Suspension.southContraction {X : Type*} [Topolog
     apply Subtype.ext
     change
       CuspCentralHomology.Suspension.mk
-          (unitInterval.symm (unitInterval.symm 0 * unitInterval.symm a.1.1)) a.1.2 =
-        CuspCentralHomology.Suspension.mk a.1.1 a.1.2
+          (unitInterval.symm (unitInterval.symm 0 * unitInterval.symm a.val.1)) a.val.2 =
+        CuspCentralHomology.Suspension.mk a.val.1 a.val.2
     simp
   map_one_left
     q := by
@@ -519,7 +520,7 @@ private def CuspCentralHomology.Suspension.southContraction {X : Type*} [Topolog
     apply Subtype.ext
     change
       CuspCentralHomology.Suspension.mk
-          (unitInterval.symm (unitInterval.symm 1 * unitInterval.symm a.1.1)) a.1.2 =
+          (unitInterval.symm (unitInterval.symm 1 * unitInterval.symm a.val.1)) a.val.2 =
         south
     simp
 

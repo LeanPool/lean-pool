@@ -54,7 +54,8 @@ private lemma tail_unit {I : D K} (h : ∀ v ∈ above K p, I v = 0) :
   · intro v hv
     have ne : ¬ (p : ℕ) ∣ (v.p : ℕ) := by
       intro d
-      have : p = v.p := Subtype.ext (((Nat.dvd_prime v.p.2).mp d).resolve_left p.2.ne_one)
+      have : p = v.p := Subtype.ext (((Nat.dvd_prime v.p.property).mp d).resolve_left
+          p.property.ne_one)
       exact (Finsupp.mem_support_iff.mp hv) (h v (mem_above.mpr this.symm))
     rw [D.norm_atom, Rat.cast_natCast, v.q_eq, Nat.cast_pow, norm_pow, norm_nat_unit p ne, one_pow]
 
@@ -113,7 +114,7 @@ lemma spot_exponent (a : Emb K) {i j : ℕ} (hi : i < (label p a).f) (hj : j < (
     (h : ∀ z, spot p a z ^ (p : ℕ) ^ i = spot p a z ^ (p : ℕ) ^ j) :
     i = j := by
   by_contra ne
-  have lt := pow_right_strictMono₀ p.2.one_lt
+  have lt := pow_right_strictMono₀ p.property.one_lt
   let P : Polynomial (kL p) := X ^ (p : ℕ)^i - X ^ (p : ℕ)^j
   have pn : P ≠ 0 := fun he => ne (lt.injective (by
       have := congrArg natDegree (sub_eq_zero.mp he)
@@ -144,7 +145,7 @@ private lemma ringlet_card (a : Emb K) : (label p a).e ≤ (ringlet p a).ncard :
   · have sub : Set.range (fun g : inertia p => (g : GLoc p) (here p a x)) ⊆
         (fun b => here p b x) '' ringlet p a := by
       rintro _ ⟨g,rfl⟩
-      exact ⟨_, ⟨g,g.2,rfl⟩, here_smul p a g x⟩
+      exact ⟨_, ⟨g,g.property,rfl⟩, here_smul p a g x⟩
     exact (Set.ncard_le_ncard sub ((ringlet p a).toFinite.image _)).trans Set.ncard_image_le
 
 open scoped Classical in
@@ -166,7 +167,7 @@ private lemma wraps (a : Emb K) :
     obtain rfl := Fin.ext this
     exact Prod.ext (Subtype.ext (smul_left_cancel _ h)) rfl
   have reached (t) : ∃ g, loc p g • a = f t := by
-    obtain ⟨g,_,h⟩ := t.1.2
+    obtain ⟨g,_,h⟩ := t.1.property
     exact ⟨φ ^ t.2.val * g, by rw [map_mul, mul_smul, h]⟩
   have c : (Set.range f).ncard = (ringlet p a).ncard * d := by
     rw [Set.ncard_range_of_injective inj, Nat.card_prod, Nat.card_coe_set_eq, Nat.card_fin]

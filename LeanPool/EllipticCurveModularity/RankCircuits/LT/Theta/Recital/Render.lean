@@ -47,7 +47,7 @@ lemma render_zero : t.Render δ (fun _ _ => 0) 0 where
 open scoped Classical in
 lemma Render.cont_left (p : t.Render δ f a) (h : (Ade L)ˣ) :
     Continuous (fun u : t.circle => ∑' x, f (h*u.val) x) :=
-  p.cont.comp (continuous_const.mul continuous_subtype_val)
+  p.cont.comp (continuous_const.mul continuous_subtypeVal)
 
 open scoped Classical in
 lemma Render.add (p : t.Render δ f a) (q : t.Render δ g c) :

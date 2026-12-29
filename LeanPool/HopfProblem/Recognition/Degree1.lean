@@ -3221,7 +3221,8 @@ private theorem Smale.NativeTransversality.exists_ambient_transverse_diffeomorph
     isCompact_univ.elim_finite_subcover (fun x : X => interior (p x).core)
       (fun _ => isOpen_interior) hcover
   obtain ⟨e, hisotopy, -, ht⟩ :=
-    exists_finite_patch_diffeomorph (fun i : s => p i.1) hf hg (fun i => hp i.1) hdim Finset.univ
+    exists_finite_patch_diffeomorph (fun i : s => p i.val) hf hg
+        (fun i => hp i.val) hdim Finset.univ
   refine ⟨e, hisotopy, ?_⟩
   intro x y
   obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
@@ -3659,7 +3660,8 @@ private theorem Degree.PassageHomology.punctured_cylinder_endpoint_relation {E :
   let outer := outerSphere b (Real.exp 1) hbR
   let link := linkingSphere b ε hε hεb
   let e := puncturedCylinderHomeomorph τ u
-  let e' : C(twoPunctureSet 0 b, ({(τ, u)}ᶜ : Set (ℝ × Metric.sphere (0 : E) 1))) := e.symm
+  let e' : C(twoPunctureSet 0 b, ({(τ, u)}ᶜ : Set (ℝ × Metric.sphere (0 : E) 1))) :=
+    e.symm.toContinuousMap
   have hinner : e'.comp inner = cylinderSlice τ u 0 hτ.1.ne := by
     apply ContinuousMap.ext
     intro v

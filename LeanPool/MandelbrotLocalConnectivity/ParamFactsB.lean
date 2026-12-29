@@ -450,7 +450,7 @@ lemma chart_inv [T.Quarter] {w : List T.P} (hw : ∀ j ∈ w, T.satellite j) {χ
   classical
   obtain ⟨ψ₀, -, h0⟩ := F.mult w
   let g : closedBall (0 : ℂ) 1 → M := fun l =>
-    ⟨_, cardioid_mem (mem_closedBall_zero_iff.1 l.2)⟩
+    ⟨_, cardioid_mem (mem_closedBall_zero_iff.1 l.property)⟩
   have hg : Continuous g :=
     Continuous.subtype_mk (Chart.cardioid_diff.continuous.comp continuous_subtypeVal) _
   have hG : Continuous fun l => ((T.comp w (g l) : M) : ℂ) :=
@@ -464,7 +464,7 @@ lemma chart_inv [T.Quarter] {w : List T.P} (hw : ∀ j ∈ w, T.satellite j) {χ
         have h2 : g l = y := T.comp_injective w (Subtype.ext e)
         have h3 := congrArg Subtype.val h2
         rw [hy] at h3
-        exact hl (cardioid_inj (mem_closedBall_zero_iff.1 l.2) hξ h3 ▸ hu))] with
+        exact hl (cardioid_inj (mem_closedBall_zero_iff.1 l.property) hξ h3 ▸ hu))] with
     c hc l hl hlc
   by_contra hcon
   refine hc ⟨⟨l, ball_subset_closedBall hl⟩, fun h => hcon (hus h), ?_⟩
@@ -640,7 +640,7 @@ theorem wakeCycle {T : TuningData} [T.Quarter] {rot : T.P → ℝ} {Φ : ℂ →
     rw [ex1 _ h9, m4.mult]
     exact ⟨m4, mem_ball_zero_iff.1 hl⟩
   · have hcW : c ∈ WP Φ t t' r := (hcopy hc).resolve_left hcr
-    have hcM : c ∈ M := by obtain ⟨u, -, rfl⟩ := hc; exact u.2
+    have hcM : c ∈ M := by obtain ⟨u, -, rfl⟩ := hc; exact u.property
     obtain ⟨⟨m, h8, h9⟩, h10⟩ := x3 c hcW
     rw [ex2 c hcW]
     refine ⟨by rw [h8.mult]; exact h9, fun a ha j => ?_⟩
@@ -692,9 +692,9 @@ lemma disk_compl {B : ℂ → ℂ} (hB : ContinuousOn B (closedBall 0 1))
   let σ : unitInterval × closedBall (0 : ℂ) 1 → closedBall (0 : ℂ) 1 := fun x =>
     ⟨((x.1 : ℝ) : ℂ) * x.2,
       by
-      rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_real, Real.norm_of_nonneg x.1.2.1]
-      have h1 := x.1.2.2; have h2 := mem_closedBall_zero_iff.1 x.2.2
-      have h3 := x.1.2.1; have h4 := norm_nonneg (x.2 : ℂ)
+      rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_real, Real.norm_of_nonneg x.1.property.1]
+      have h1 := x.1.property.2; have h2 := mem_closedBall_zero_iff.1 x.2.property
+      have h3 := x.1.property.1; have h4 := norm_nonneg (x.2 : ℂ)
       calc
         ((x.1 : unitInterval) : ℝ) * ‖(x.2 : ℂ)‖ ≤ 1 * 1 := by gcongr
         _ = 1 := one_mul 1⟩
@@ -707,7 +707,7 @@ lemma disk_compl {B : ℂ → ℂ} (hB : ContinuousOn B (closedBall 0 1))
       (((hc.comp hσ).sub continuous_const).div ((hc.comp hσ).sub continuous_const) fun x =>
         hv' _)
       (fun x => div_ne_zero (hu' _) (hv' _))
-      (fun s x y hxy => by rw [Subtype.ext (hi x.2 y.2 hxy)])
+      (fun s x y hxy => by rw [Subtype.ext (hi x.property y.property hxy)])
       ⟨fun _ => log ((B 0 - u) / (B 0 - v)), continuous_const, fun _ _ _ => rfl, fun x =>
         by
         have e : φ (σ (0, x)) = B 0 := by simp [hφ, σ]
@@ -975,18 +975,20 @@ theorem Charts₀.charts {Y : ℂ → ℂ → ℂ} (hY : Ext Y) (hM : MotionExt)
     · exact h.a_diff.mono hsub
     · intro μ hμ
       have h2 : DifferentiableAt ℂ ψ μ := hψ.differentiableAt (isOpen_ball.mem_nhds (hsub hμ))
-      exact ((hY.diff v (ψ μ) v.2 (hlog μ (hsub hμ) v v.2)).comp μ h2).differentiableWithinAt
+      exact ((hY.diff v (ψ μ) v.property (hlog μ (hsub hμ) v v.property)).comp μ
+          h2).differentiableWithinAt
   have hPi : ∀ μ ∈ ball μ₀ R, Injective fun o => P o μ := by
     have key : ∀ μ ∈ ball μ₀ R, ∀ v : {v : ℂ // 1 < ‖v‖}, a μ ≠ Y v (ψ μ) := fun μ hμ v e => by
-      have h3 := hY.gr v (ψ μ) v.2 (hlog μ (hsub hμ) v v.2)
+      have h3 := hY.gr v (ψ μ) v.property (hlog μ (hsub hμ) v v.property)
       rw [← e, h.Gr_a (hsub hμ)] at h3
-      linarith [Real.log_pos v.2]
+      linarith [Real.log_pos v.property]
     rintro μ hμ (i | v) (j | v') e
     · rfl
     · exact absurd e (key μ hμ v')
     · exact absurd e.symm (key μ hμ v)
-    · rw [Subtype.ext (hY.inj v v' (ψ μ) v.2 (hlog μ (hsub hμ) v v.2) v'.2 (hlog μ (hsub hμ)
-        v' v'.2) e)]
+    · rw [Subtype.ext (hY.inj v v' (ψ μ) v.property (hlog μ (hsub hμ) v v.property) v'.property
+          (hlog μ (hsub hμ)
+        v' v'.property) e)]
   have hinv : ∀ o, invFun (fun o => P o μ₀) (P o μ₀) = o := leftInverse_invFun (hPi μ₀
       (mem_ball_self hR0))
   obtain ⟨H, hH, hHid, hHc, -, hHq⟩ := hM (range fun o => P o μ₀) μ₀ R (fun μ a => P (invFun (fun

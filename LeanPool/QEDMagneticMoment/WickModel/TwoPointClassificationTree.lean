@@ -51,7 +51,7 @@ theorem eq_oneVertex (κ : Fin 1 → Wick.VertexKind) : κ = oneVertex (κ 0) :=
 /-- Without vertices, no contraction with an external fermion pair is 1PI. -/
 theorem not_isOnePI_of_fin_zero_left {κ : Fin 0 → Wick.VertexKind} {n nA : ℕ}
     (C : Contraction (n + 1) nA κ) : ¬ IsOnePI C :=
-  haveI : IsEmpty (Wick.FermionVertex κ) := ⟨fun t => t.1.elim0⟩
+  haveI : IsEmpty (Wick.FermionVertex κ) := ⟨fun t => t.val.elim0⟩
   not_isOnePI_of_isEmpty_fermionVertex C
 
 /-- Without vertices, no contraction with an external photon is 1PI. -/
@@ -63,7 +63,7 @@ theorem not_isOnePI_of_fin_zero_right {κ : Fin 0 → Wick.VertexKind} {nf n : �
 /-! ### Single vertices that do not contribute -/
 
 /-- A single `photonCt` vertex carries no `Ψ_bar Ψ`. -/
-instance : IsEmpty (Wick.FermionVertex (oneVertex .photonCt)) := ⟨fun t => t.2 rfl⟩
+instance : IsEmpty (Wick.FermionVertex (oneVertex .photonCt)) := ⟨fun t => t.property rfl⟩
 
 /-- A single `fermionCt` vertex carries no photon field. -/
 instance : IsEmpty (Wick.PhotonSlot (oneVertex .fermionCt)) := ⟨fun a => by
@@ -118,7 +118,7 @@ instance : IsEmpty (FermionLine selfEnergyTree) :=
     simp [selfEnergyTree] at ht⟩
 
 /-- The tree has no internal photon line. -/
-instance : IsEmpty (PhotonLine selfEnergyTree) := ⟨fun g => isEmptyElim g.1⟩
+instance : IsEmpty (PhotonLine selfEnergyTree) := ⟨fun g => isEmptyElim g.val⟩
 
 /-- The tree has no internal line. -/
 instance : IsEmpty (Line selfEnergyTree) := inferInstanceAs (IsEmpty (_ ⊕ _))
@@ -128,15 +128,15 @@ theorem isOnePI_iff_eq_selfEnergyTree (C : Contraction 1 0 (oneVertex .fermionCt
     IsOnePI C ↔ C = selfEnergyTree := by
   constructor
   · intro hC
-    have h0 : C.1.1 (.inl 0) = .inr ctFv := by
-      rcases h : C.1.1 (.inl 0) with i | t
+    have h0 : C.val.1 (.inl 0) = .inr ctFv := by
+      rcases h : C.val.1 (.inl 0) with i | t
       · exact absurd h (hC.1.1 0 i)
       · rw [eq_ctFv t]
-    have h1 : C.1.1 (.inr ctFv) = .inl 0 := by
-      rcases h : C.1.1 (.inr ctFv) with i | t
+    have h1 : C.val.1 (.inr ctFv) = .inl 0 := by
+      rcases h : C.val.1 (.inr ctFv) with i | t
       · rw [Subsingleton.elim i 0]
       · rw [eq_ctFv t] at h
-        exact absurd (C.1.1.injective (h.trans h0.symm)) Sum.inr_ne_inl
+        exact absurd (C.val.1.injective (h.trans h0.symm)) Sum.inr_ne_inl
     apply Subtype.ext
     apply Prod.ext
     · ext1 x
@@ -180,7 +180,7 @@ theorem contractionValue_selfEnergyTree (P : Params) (pOut pIn : Fin 1 → Fin 4
         ((P.δm * P.m : ℝ) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) (αOut 0) (βIn 0)) := by
   have hφ : ∀ φ : Flavoring (oneVertex .fermionCt), Preserves selfEnergyTree φ →
       φ = electronFlavoring _ := fun φ _ =>
-    Subtype.ext (funext fun t => φ.2 t (by intro h; cases h))
+    Subtype.ext (funext fun t => φ.property t (by intro h; cases h))
   have hψ : psiMomentum selfEnergyTree pOut pIn kIn 0 ctFv = pIn 0 :=
     psiMomentum_of_eq_inl (by simp [selfEnergyTree]) _ _ _ _
   rw [contractionValue_of_isEmpty, regulatedAmplitude_eq_of_forall_preserves P hφ,
@@ -287,7 +287,7 @@ instance : IsEmpty (Fin 0 ⊕ Wick.FermionVertex (oneVertex .photonCt)) :=
   inferInstanceAs (IsEmpty (_ ⊕ _))
 
 /-- The tree has no internal fermion line. -/
-instance : IsEmpty (FermionLine (polarizationTree a b hab)) := ⟨fun f => isEmptyElim f.1⟩
+instance : IsEmpty (FermionLine (polarizationTree a b hab)) := ⟨fun f => isEmptyElim f.val⟩
 
 /-- The tree has no internal photon line. -/
 instance : IsEmpty (PhotonLine (polarizationTree a b hab)) := ⟨fun g => by
@@ -317,24 +317,24 @@ theorem isOnePI_iff_polarizationTree (C : Contraction 0 2 (oneVertex .photonCt))
     IsOnePI C ↔ C = polarizationTree 0 1 (by decide) ∨ C = polarizationTree 1 0 (by decide) := by
   constructor
   · intro hC
-    have hext : ∀ j, ∃ a, C.1.2 (.inl j) = .inr (ctPs a) := fun j => by
-      rcases h : C.1.2 (.inl j) with i | s
+    have hext : ∀ j, ∃ a, C.val.2 (.inl j) = .inr (ctPs a) := fun j => by
+      rcases h : C.val.2 (.inl j) with i | s
       · exact absurd h (hC.1.2 j i)
       · exact ⟨s.2, by rw [← eq_ctPs]⟩
     obtain ⟨a, ha⟩ := hext 0
     obtain ⟨b, hb⟩ := hext 1
     have hab : a ≠ b := by
       rintro rfl
-      exact absurd (C.1.2.injective (ha.trans hb.symm)) (by decide)
-    have ha' : C.1.2 (.inr (ctPs a)) = .inl 0 := by rw [← ha, (C.2 _).1]
-    have hb' : C.1.2 (.inr (ctPs b)) = .inl 1 := by rw [← hb, (C.2 _).1]
+      exact absurd (C.val.2.injective (ha.trans hb.symm)) (by decide)
+    have ha' : C.val.2 (.inr (ctPs a)) = .inl 0 := by rw [← ha, (C.property _).1]
+    have hb' : C.val.2 (.inr (ctPs b)) = .inl 1 := by rw [← hb, (C.property _).1]
     have key : C = polarizationTree a b hab := by
       apply Subtype.ext
       apply Prod.ext
       · ext1 x
         exact isEmptyElim x
       · ext1 x
-        change C.1.2 x = polarizationPairing a b x
+        change C.val.2 x = polarizationPairing a b x
         rcases x with i | s
         · obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
           · rw [ha, polarizationPairing_inl_zero]
@@ -368,9 +368,9 @@ theorem contractionValue_polarizationTree (P : Params) (a b : Fin 2) (hab : a �
         kIn a (μ 0) * kIn a (μ 1)) : ℝ) : ℂ) := by
   have hφ : ∀ φ : Flavoring (oneVertex .photonCt), Preserves (polarizationTree a b hab) φ →
       φ = electronFlavoring _ := fun φ _ => Subtype.ext (funext fun t => isEmptyElim t)
-  have h0 : (polarizationTree a b hab).1.2 (.inl 0) = .inr (ctPs a) :=
+  have h0 : (polarizationTree a b hab).val.2 (.inl 0) = .inr (ctPs a) :=
     polarizationPairing_inl_zero a b
-  have h1 : (polarizationTree a b hab).1.2 (.inl 1) = .inr (ctPs b) :=
+  have h1 : (polarizationTree a b hab).val.2 (.inl 1) = .inr (ctPs b) :=
     polarizationPairing_inl_one a b hab
   rw [contractionValue_of_isEmpty, regulatedAmplitude_eq_of_forall_preserves P hφ,
     contractionAmplitude]
@@ -391,7 +391,7 @@ theorem contractionValue_polarizationTree (P : Params) (a b : Fin 2) (hab : a �
 /-- The two `photonCt` trees are distinct. -/
 theorem polarizationTree_ne :
     polarizationTree 0 1 (by decide) ≠ polarizationTree 1 0 (by decide) := fun h => by
-  have h' := congrArg (fun C : Contraction 0 2 (oneVertex .photonCt) => C.1.2 (.inl 0)) h
+  have h' := congrArg (fun C : Contraction 0 2 (oneVertex .photonCt) => C.val.2 (.inl 0)) h
   simp only [polarizationTree, polarizationPairing_inl_zero, Sum.inr.injEq, ctPs_inj] at h'
   exact absurd h' (by decide)
 

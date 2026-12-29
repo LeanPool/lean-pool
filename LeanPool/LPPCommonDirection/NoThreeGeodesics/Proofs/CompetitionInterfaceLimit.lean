@@ -214,9 +214,9 @@ private theorem face_directed_ray_ratio_eventually_between
     (left right : Direction → Direction)
     (hFaceInterval : ∀ ξ η : Direction,
       η ∈ gFace g ξ ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (hDirected : IsFaceDirectedRay g ξ π)
-    (a b : ℝ) (ha : a < (left ξ).1.1) (hb : (right ξ).1.1 < b) :
+    (a b : ℝ) (ha : a < (left ξ).val.1) (hb : (right ξ).val.1 < b) :
     ∀ᶠ n : ℕ in atTop,
       a < (((((π (n + 1)).1 - u.1 : ℤ).toNat : ℝ) /
         ((n + 1 : ℕ) : ℝ))) ∧
@@ -256,7 +256,7 @@ private theorem face_directed_ray_ratio_eventually_between
 private theorem singleton_face_endpoints (g : DifferentiableShape) (c : Direction)
     (left right : Direction → Direction)
     (hFaceInterval : ∀ ξ η : Direction, η ∈ gFace g ξ ↔
-      (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+      (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (hFace : 𝒰[g, c] = {c}) : left c = c ∧ right c = c := by
   have hCenter := (hFaceInterval c c).mp (by
     change shapeGradient g c = shapeGradient g c
@@ -279,21 +279,21 @@ private theorem singleton_face_endpoints (g : DifferentiableShape) (c : Directio
 
 private theorem interface_limit_and_direction (ω : WeightEnvironment) (y : Lattice)
     (c : Direction) (hFirst : Tendsto (fun n => (normalizedCompetitionInterface ω y n).1)
-      atTop (𝓝 (c.1.1 : ℝ))) :
-    Tendsto (normalizedCompetitionInterface ω y) atTop (𝓝 (quadrantInclusion c.1)) ∧
+      atTop (𝓝 (c.val.1 : ℝ))) :
+    Tendsto (normalizedCompetitionInterface ω y) atTop (𝓝 (quadrantInclusion c.val)) ∧
       competitionDirection ω y = c := by
   classical
   -- The exact root-level error supplies the second-coordinate limit.
   have hVector : Tendsto (normalizedCompetitionInterface ω y) atTop
-      (𝓝 (quadrantInclusion c.1)) := by
-    have hSecond : 1 - (c.1.1 : ℝ) = (c.1.2 : ℝ) := by
-      linarith only [c.2.2.2]
+      (𝓝 (quadrantInclusion c.val)) := by
+    have hSecond : 1 - (c.val.1 : ℝ) = (c.val.2 : ℝ) := by
+      linarith only [c.property.2.2]
     simpa only [hSecond, quadrantInclusion] using
-      normalizedCompetitionInterface_tendsto_of_fst ω y (c.1.1 : ℝ) hFirst
+      normalizedCompetitionInterface_tendsto_of_fst ω y (c.val.1 : ℝ) hFirst
   -- Uniqueness of limits identifies the defaulted definition with this direction.
   have hExists : ∃ ξ : Direction,
       Tendsto (normalizedCompetitionInterface ω y) atTop
-        (𝓝 (quadrantInclusion ξ.1)) := ⟨c, hVector⟩
+        (𝓝 (quadrantInclusion ξ.val)) := ⟨c, hVector⟩
   have hDirection : competitionDirection ω y = c := by
     unfold competitionDirection
     rw [dite_eq_left hExists]
@@ -306,17 +306,17 @@ private theorem interface_limit_and_direction (ω : WeightEnvironment) (y : Latt
 theorem exists_competition_interface_limit_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2) (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment, MeasurableSet E ∧ weightLaw μ E = 1 ∧ E ⊆ P.event ∧
       ∀ ω ∈ E, ∀ (y : Lattice) (c : Direction),
-      𝒰[g, c] = {c} → (∀ (ζ : Direction) (plus : Bool), ζ.1.1 < c.1.1 →
-        branchField P ζ plus ω (y + e₁) (y + e₂) < 0) → (∀ (ζ : Direction) (plus : Bool), c.1.1 <
-          ζ.1.1 →
+      𝒰[g, c] = {c} → (∀ (ζ : Direction) (plus : Bool), ζ.val.1 < c.val.1 →
+        branchField P ζ plus ω (y + e₁) (y + e₂) < 0) → (∀ (ζ : Direction) (plus : Bool), c.val.1 <
+          ζ.val.1 →
         0 < branchField P ζ plus ω (y + e₁) (y + e₂)) →
       P.minus c ω (y + e₁) (y + e₂) ≤ 0 →
       0 ≤ P.plus c ω (y + e₁) (y + e₂) →
-      Tendsto (normalizedCompetitionInterface ω y) atTop (𝓝 (quadrantInclusion c.1)) ∧
+      Tendsto (normalizedCompetitionInterface ω y) atTop (𝓝 (quadrantInclusion c.val)) ∧
       competitionDirection ω y = c := by
   classical
   have hMoment : HasAbsoluteMomentAbove μ 2 :=
@@ -355,31 +355,31 @@ theorem exists_competition_interface_limit_event
     obtain ⟨left, right, hFaceGeometry, _, _⟩ :=
       Proof.gFace_interval_and_separation μ hμ hneg hpos g hShape
     have hFaceInterval (ξ η : Direction) : η ∈ gFace g ξ ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 := by
       rw [(hFaceGeometry ξ).2.1]
       rfl
     obtain ⟨hLeftEq, hRightEq⟩ := singleton_face_endpoints g c left right hFaceInterval hFace
-    let hL : Direction → SupportTilt g.1 :=
-      fun ξ => GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ false
-    let hR : Direction → SupportTilt g.1 :=
-      fun ξ => GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ true
-    have hExtreme : ∀ ξ : Direction, SupportsAt g.1 ξ (hL ξ).1 ∧ SupportsAt g.1 ξ (hR ξ).1 ∧
-          ∀ h : SupportTilt g.1, SupportsAt g.1 ξ h.1 →
-            (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1 := by
+    let hL : Direction → SupportTilt g.val :=
+      fun ξ => GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ false
+    let hR : Direction → SupportTilt g.val :=
+      fun ξ => GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ true
+    have hExtreme : ∀ ξ : Direction, SupportsAt g.val ξ (hL ξ).val ∧ SupportsAt g.val ξ (hR ξ).val ∧
+          ∀ h : SupportTilt g.val, SupportsAt g.val ξ h.val →
+            (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1 := by
       intro ξ
       simpa only [hL, hR] using GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme
-          μ g.1 hShape ξ
-    have hFaceLeft (ξ : Direction) : 𝒰[g, ξ] = supportFace g.1 (hL ξ) :=
+          μ g.val hShape ξ
+    have hFaceLeft (ξ : Direction) : 𝒰[g, ξ] = supportFace g.val (hL ξ) :=
       Proof.gFace_eq_supportFace μ g hShape ξ (hL ξ) (hExtreme ξ).1
-    have hFaceRight (ξ : Direction) : 𝒰[g, ξ] = supportFace g.1 (hR ξ) :=
+    have hFaceRight (ξ : Direction) : 𝒰[g, ξ] = supportFace g.val (hR ξ) :=
       Proof.gFace_eq_supportFace μ g hShape ξ (hR ξ) (hExtreme ξ).2.1
-    have hSupportInterval (ξ η : Direction) : η ∈ supportFacesUnion g.1 (hL ξ) (hR ξ) ↔
-          (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
+    have hSupportInterval (ξ η : Direction) : η ∈ supportFacesUnion g.val (hL ξ) (hR ξ) ↔
+          (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 := by
       rw [supportFacesUnion, ← hFaceLeft ξ, ← hFaceRight ξ, Set.union_self]
       exact hFaceInterval ξ η
-    have hRate := GeodesicGeometry.expected_rate_shape_of_shape_function μ hMoment g.1 hShape
+    have hRate := GeodesicGeometry.expected_rate_shape_of_shape_function μ hMoment g.val hShape
     obtain ⟨hgcont, hhom, hconc⟩ :=
-      LPPDifferentiability.expected_rate_shape_geometry_of_absolute_moment μ g.1 hMoment hRate
+      LPPDifferentiability.expected_rate_shape_geometry_of_absolute_moment μ g.val hMoment hRate
     have : Nonempty Direction := ⟨⟨(1 / 2, 1 / 2), by norm_num⟩⟩
     obtain ⟨q, hq⟩ := TopologicalSpace.exists_dense_seq Direction
     obtain ⟨iLeft, hLeftSide, hLeftDirections⟩ :=
@@ -389,24 +389,24 @@ theorem exists_competition_interface_limit_event
     let ζ : ℕ → Direction := fun j => q (iLeft j)
     let η : ℕ → Direction := fun j => q (iRight j)
     have hLeftEndpointTendsto := LPP.Busemann.tendsto_leftEndpoint_of_tendsto_from_left
-        g.1 hgcont hconc hhom hL hR left right hExtreme hSupportInterval
+        g.val hgcont hconc hhom hL hR left right hExtreme hSupportInterval
         c ζ hLeftDirections (fun j => (hLeftSide j).le)
     have hRightEndpointTendsto := LPP.Busemann.tendsto_rightEndpoint_of_tendsto_from_right
-        g.1 hgcont hconc hhom hL hR left right hExtreme hSupportInterval
+        g.val hgcont hconc hhom hL hR left right hExtreme hSupportInterval
         c η hRightDirections (fun j => (hRightSide j).le)
-    have hCoord : Continuous fun ξ : Direction => (ξ.1.1 : ℝ) := by fun_prop
-    have hLeftCoordinateTendsto : Tendsto (fun j => ((left (ζ j)).1.1 : ℝ)) atTop
-          (𝓝 (c.1.1 : ℝ)) := by
+    have hCoord : Continuous fun ξ : Direction => (ξ.val.1 : ℝ) := by fun_prop
+    have hLeftCoordinateTendsto : Tendsto (fun j => ((left (ζ j)).val.1 : ℝ)) atTop
+          (𝓝 (c.val.1 : ℝ)) := by
       have h := (hCoord.tendsto (left c)).comp hLeftEndpointTendsto
       simpa only [Function.comp_def, hLeftEq] using h
     have hRightCoordinateTendsto :
-        Tendsto (fun j => ((right (η j)).1.1 : ℝ)) atTop
-          (𝓝 (c.1.1 : ℝ)) := by
+        Tendsto (fun j => ((right (η j)).val.1 : ℝ)) atTop
+          (𝓝 (c.val.1 : ℝ)) := by
       have h := (hCoord.tendsto (right c)).comp hRightEndpointTendsto
       simpa only [Function.comp_def, hRightEq] using h
     -- A low barrier puts a north-first ray to the left of every finite cut.
-    have hLowBarrier (ξ : Direction) (hξ : (ξ.1.1 : ℝ) < (c.1.1 : ℝ))
-        (a : ℝ) (ha : a < (left ξ).1.1) :
+    have hLowBarrier (ξ : Direction) (hξ : (ξ.val.1 : ℝ) < (c.val.1 : ℝ))
+        (a : ℝ) (ha : a < (left ξ).val.1) :
         ∃ r : ℕ → ℕ, (∀ᶠ n : ℕ in atTop, r n ≤ competitionCutIndex ω y n) ∧ ∀ᶠ n : ℕ in atTop,
               a < (r n : ℝ) / ((n + 1 : ℕ) : ℝ) := by
       obtain ⟨⟨hGeo, hDirected⟩, _, _⟩ := hSelectedGeometry ω hωSelected ξ y
@@ -428,7 +428,7 @@ theorem exists_competition_interface_limit_event
         hGeo hUniqueω hFirst hEscape
       have hRatio := face_directed_ray_ratio_eventually_between y π
         hStart hRay g ξ left right hFaceInterval hDirected a
-        ((right ξ).1.1 + 1) ha (by linarith)
+        ((right ξ).val.1 + 1) ha (by linarith)
       let r : ℕ → ℕ := fun n => ((π (n + 1)).1 - y.1 : ℤ).toNat
       have hRatioLower : ∀ᶠ n : ℕ in atTop,
           a < (r n : ℝ) / ((n + 1 : ℕ) : ℝ) := by
@@ -436,8 +436,8 @@ theorem exists_competition_interface_limit_event
         exact hn.1
       exact ⟨r, by simpa only [r] using hCut, hRatioLower⟩
     -- A high barrier puts an east-first ray to the right of every finite cut.
-    have hHighBarrier (ξ : Direction) (hξ : (c.1.1 : ℝ) < (ξ.1.1 : ℝ))
-        (b : ℝ) (hb : (right ξ).1.1 < b) :
+    have hHighBarrier (ξ : Direction) (hξ : (c.val.1 : ℝ) < (ξ.val.1 : ℝ))
+        (b : ℝ) (hb : (right ξ).val.1 < b) :
         ∃ s : ℕ → ℕ, (∀ n, s n ≤ n + 1) ∧ (∀ᶠ n : ℕ in atTop, competitionCutIndex ω y n < s n) ∧
             ∀ᶠ n : ℕ in atTop,
               (s n : ℝ) / ((n + 1 : ℕ) : ℝ) < b := by
@@ -460,7 +460,7 @@ theorem exists_competition_interface_limit_event
         hGeo hUniqueω hFirst hEscape
       have hRatio := face_directed_ray_ratio_eventually_between y π
         hStart hRay g ξ left right hFaceInterval hDirected
-        ((left ξ).1.1 - 1) b (by linarith) hb
+        ((left ξ).val.1 - 1) b (by linarith) hb
       let s : ℕ → ℕ := fun n => ((π (n + 1)).1 - y.1 : ℤ).toNat
       have hsBound (n : ℕ) : s n ≤ n + 1 := by
         have hdisp := ray_horizontal_displacement_bound y π hStart hRay n
@@ -473,37 +473,37 @@ theorem exists_competition_interface_limit_event
         exact hn.2
       exact ⟨s, hsBound, by simpa only [s] using hCut, hRatioUpper⟩
     -- Endpoint continuity lets these fixed barriers approach the singleton face.
-    have hLower : ∀ a < (c.1.1 : ℝ), ∃ r : ℕ → ℕ,
+    have hLower : ∀ a < (c.val.1 : ℝ), ∃ r : ℕ → ℕ,
         (∀ᶠ n : ℕ in atTop, r n ≤ competitionCutIndex ω y n) ∧
           ∀ᶠ n : ℕ in atTop,
             a < (r n : ℝ) / ((n + 1 : ℕ) : ℝ) := by
       intro a ha
-      let a' := (a + (c.1.1 : ℝ)) / 2
+      let a' := (a + (c.val.1 : ℝ)) / 2
       have ha' : a < a' := by dsimp [a']; linarith
-      have ha'c : a' < (c.1.1 : ℝ) := by dsimp [a']; linarith
+      have ha'c : a' < (c.val.1 : ℝ) := by dsimp [a']; linarith
       obtain ⟨j, hj⟩ :=
         (hLeftCoordinateTendsto.eventually (Ioi_mem_nhds ha'c)).exists
-      have hξ : ((ζ j).1.1 : ℝ) < (c.1.1 : ℝ) := by
+      have hξ : ((ζ j).val.1 : ℝ) < (c.val.1 : ℝ) := by
         exact_mod_cast hLeftSide j
       obtain ⟨r, hCut, hRatio⟩ := hLowBarrier (ζ j) hξ a' hj
       exact ⟨r, hCut, hRatio.mono fun n hn => ha'.trans hn⟩
-    have hUpper : ∀ (b : ℝ), (c.1.1 : ℝ) < b → ∃ s : ℕ → ℕ,
+    have hUpper : ∀ (b : ℝ), (c.val.1 : ℝ) < b → ∃ s : ℕ → ℕ,
         (∀ n, s n ≤ n + 1) ∧
         (∀ᶠ n : ℕ in atTop, competitionCutIndex ω y n < s n) ∧
           ∀ᶠ n : ℕ in atTop,
             (s n : ℝ) / ((n + 1 : ℕ) : ℝ) < b := by
       intro b hb
-      let b' := ((c.1.1 : ℝ) + b) / 2
-      have hcb' : (c.1.1 : ℝ) < b' := by dsimp [b']; linarith
+      let b' := ((c.val.1 : ℝ) + b) / 2
+      have hcb' : (c.val.1 : ℝ) < b' := by dsimp [b']; linarith
       have hb'b : b' < b := by dsimp [b']; linarith
       obtain ⟨j, hj⟩ :=
         (hRightCoordinateTendsto.eventually (Iio_mem_nhds hcb')).exists
-      have hξ : (c.1.1 : ℝ) < ((η j).1.1 : ℝ) := by
+      have hξ : (c.val.1 : ℝ) < ((η j).val.1 : ℝ) := by
         exact_mod_cast hRightSide j
       obtain ⟨s, hsBound, hCut, hRatio⟩ := hHighBarrier (η j) hξ b' hj
       exact ⟨s, hsBound, hCut, hRatio.mono fun n hn => hn.trans hb'b⟩
     have hFirst := normalized_interface_first_tendsto_of_cut_squeeze
-      ω y (c.1.1 : ℝ) hLower hUpper
+      ω y (c.val.1 : ℝ) hLower hUpper
     exact interface_limit_and_direction ω y c hFirst
 
 end LPP.NoThreeGeodesics

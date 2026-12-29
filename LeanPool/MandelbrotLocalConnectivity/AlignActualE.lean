@@ -151,7 +151,7 @@ omit [NeZero p] in
 include H in
 /-- a point over the closed thin disk lies in a thin disk -/
 lemma disk_of {z : ℂ} {j : ZMod p} (hz : F^[n] z ∈ Vc K P τ j) :
-    ∃ Y : R.Disk, Y.1.1 = j ∧ InDisk R P τ Y z :=
+    ∃ Y : R.Disk, Y.val.1 = j ∧ InDisk R P τ Y z :=
   by
   have hW : F^[n] z ∈ R.W j :=
     ((H.thin.sub j)
@@ -186,7 +186,8 @@ lemma leaf_avoid {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) (hor : (Z.tgt ℓ (
     obtain ⟨Y, -, hY⟩ := disk_of H (z := lp D.qh (ℓ, y)) (j := j) (Or.inl hj)
     have h2 := Z.pass_last ℓ hℓ _ (by omega) y hy Y hY
     rw [htg] at h2
-    have h3 : lp D.qh (ℓ, y) ∈ (R.prim hn (D.ht ℓ.1)).1.2 := by rw [Option.some.inj h2]; exact hY.1
+    have h3 : lp D.qh (ℓ, y) ∈ (R.prim hn (D.ht ℓ.1)).val.2 := by
+        rw [Option.some.inj h2]; exact hY.1
     have h4 := (hole_sub (Nat.zero_le n) (prim_Ct R hn 0 (D.ht ℓ.1)) ⟨h3, hK⟩).2
     exact (leaf_U (Z.L_sub hℓ) hy1).2 h4
 
@@ -529,11 +530,11 @@ theorem leafHom (hDC : Pseudo.DiskChart) (hRM : Ident.RiemannMapping)
     (hU : CoverFacts.PlaneUnif) (hL : CanonProof.Listed X.E) : X.LeafHom :=
   by
   intro ℓ hℓ
-  obtain ⟨b, b1, b2, b3, b4, b5⟩ := hL (ℓ.1.1, true)
-  have hI : CanonProof.Is X.E b (ℓ.1.1, true) :=
+  obtain ⟨b, b1, b2, b3, b4, b5⟩ := hL (ℓ.val.1, true)
+  have hI : CanonProof.Is X.E b (ℓ.val.1, true) :=
     ⟨b1.symm, b2.symm, by linarith [b4], 0, by simp [b3]⟩
-  have hj := run_joins X.Z X.T X.H hDC ℓ.2 (X.hor_some hℓ) (b' := b) b1 b5
-  exact AlignProj.is_hom hRM hU (AlignProj.holes X) X.T.cov hL hI (X.ess ℓ.1.1).1 hj
+  have hj := run_joins X.Z X.T X.H hDC ℓ.property (X.hor_some hℓ) (b' := b) b1 b5
+  exact AlignProj.is_hom hRM hU (AlignProj.holes X) X.T.cov hL hI (X.ess ℓ.val.1).1 hj
 end Act
 
 end MLC.AlignActual

@@ -23,7 +23,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 open scoped Classical in
 /-- The automorphism `t.σ` as a deck transformation of `L`. -/
-def motor : Deck L := { t.σ with commutes' := fun _ => by simp }
+def motor : Deck L := AlgEquiv.ofCommutes t.σ fun _ => by simp
 open scoped Classical in
 lemma motor_apply (x : L) : motor t x = t.job x := by rfl
 

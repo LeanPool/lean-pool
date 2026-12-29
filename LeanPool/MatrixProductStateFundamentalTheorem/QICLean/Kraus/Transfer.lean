@@ -53,7 +53,6 @@ It is the Kraus map `Kraus.mapLM` of the family. -/
 noncomputable abbrev transferMap (A : ι → Matrix n n ℂ) : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ :=
   mapLM A
 
-omit [DecidableEq n] in
 @[kraus_transfer]
 lemma transferMap_apply (A : ι → Matrix n n ℂ) (X : Matrix n n ℂ) :
     transferMap A X = ∑ i, A i * X * (A i)ᴴ := by
@@ -69,7 +68,6 @@ lemma transferMap_gauge_conj (A : ι → Matrix n n ℂ) (X : GL n ℂ) (Y : Mat
   classical
   simp [Finset.mul_sum, Finset.sum_mul, Matrix.mul_assoc]
 
-omit [DecidableEq n] in
 /-- Positivity of the transfer map: it maps PSD matrices to PSD matrices.
 
 This is a local family-specific auxiliary lemma; later chapters subsume it under the

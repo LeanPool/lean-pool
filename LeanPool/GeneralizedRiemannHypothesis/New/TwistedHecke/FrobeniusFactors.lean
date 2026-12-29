@@ -41,7 +41,7 @@ def frobOperator := kroneckerPi fun s ↦ symPowMatrix n (of fun b c ↦ ite (T.
 
 /-- For h in GL_k(W) and a letter s, the monoid endomorphism A ↦ ι_s(h)·A·ι_s(h⁻¹) of the k × k
 matrices over O, that is, conjugation by ι_s(h). -/
-def letterConj := MonoidHom.mk ⟨(h.val.map (T.ι s) * · * h⁻¹.1.map (T.ι s)), by simp⟩
+def letterConj := MonoidHom.mk ⟨(h.val.map (T.ι s) * · * h⁻¹.val.map (T.ι s)), by simp⟩
   (by simp [mul_assoc, ← (h.val⁻¹.map _).mul_assoc])
 
 /-- For ℓ and indices a,a', the real function of index b equal to (indicator of b=a' minus

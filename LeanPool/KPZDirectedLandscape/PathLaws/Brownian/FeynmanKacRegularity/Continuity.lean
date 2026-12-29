@@ -52,12 +52,12 @@ private theorem feynmanKacWeight_jet_continuity {ι : Type*} [Fintype ι]
         feynmanKacWeight D q x w * (c + c * c) := by
   classical
   let W := fun q x w => feynmanKacWeight D q x w
-  let A := fun q x w => (∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w)
+  let A := fun q x w => (∫ u : Iic q, D.potential (x + brownianVectorEval u.val w)
     ∂occupationTimeMeasure q) + D.terminalLog (x + brownianVectorEval q w)
-  let L := fun q x w => (∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.1 w)
+  let L := fun q x w => (∫ u : Iic q, fderiv ℝ D.potential (x + brownianVectorEval u.val w)
     ∂occupationTimeMeasure q) + fderiv ℝ D.terminalLog (x + brownianVectorEval q w)
   let M := fun q x w => (∫ u : Iic q, fderiv ℝ (fderiv ℝ D.potential)
-    (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure q) +
+    (x + brownianVectorEval u.val w) ∂occupationTimeMeasure q) +
       fderiv ℝ (fderiv ℝ D.terminalLog) (x + brownianVectorEval q w)
   have hV' : ContDiff ℝ 1 (fderiv ℝ D.potential) := D.potential_smooth.fderiv_right (by norm_num)
   have hG' : ContDiff ℝ 1 (fderiv ℝ D.terminalLog) := D.terminalLog_smooth.fderiv_right (by
@@ -99,7 +99,8 @@ private theorem feynmanKacWeight_jet_continuity {ι : Type*} [Fintype ι]
       p.2.1 + brownianVectorEval p.1 p.2.2) :=
     continuous_snd.fst.add (continuous_vector_eval.comp (continuous_fst.prodMk continuous_snd.snd))
   have hr0 : Continuous (fun p : ℝ≥0 × (EuclideanSpace ℝ ι × (ι → C(ℝ≥0, ℝ))) =>
-      ∫ u : Iic p.1, D.potential (p.2.1 + brownianVectorEval u.1 p.2.2) ∂occupationTimeMeasure p.1)
+      ∫ u : Iic p.1, D.potential (p.2.1 + brownianVectorEval u.val p.2.2) ∂occupationTimeMeasure
+          p.1)
         := by
     convert! FeynmanKacRegularityAux.continuous_time_integral D.potential D.potential.continuous X
       hX using 1
@@ -127,13 +128,14 @@ private theorem feynmanKacWeight_jet_continuity {ι : Type*} [Fintype ι]
       fderiv ℝ (fderiv ℝ (fun y => W p.1 y p.2.2)) p.2.1)
     simp only [heq2]
     exact hcW.smul (hcM.add
-      (((ContinuousLinearMap.smulRightL ℝ (EuclideanSpace ℝ ι)
+      (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ ι)
         (EuclideanSpace ℝ ι →L[ℝ] ℝ)).continuous.comp hcL).clm_apply hcL))
   · intro q x w
     dsimp only
     let c : ℝ := (∫ _u : Iic q, (D.derivativeBound : ℝ) ∂occupationTimeMeasure q) +
       D.derivativeBound
-    have hc : 0 ≤ c := add_nonneg (integral_nonneg fun _ => D.derivativeBound.2) D.derivativeBound.2
+    have hc : 0 ≤ c := add_nonneg (integral_nonneg fun _ => D.derivativeBound.val_nonneg)
+        D.derivativeBound.val_nonneg
     have hLb : ‖L q x w‖ ≤ c := (norm_add_le _ _).trans (add_le_add
       (norm_integral_le_of_norm_le (integrable_const (D.derivativeBound : ℝ))
         (Filter.Eventually.of_forall fun _ => D.potential_fderiv_bound _))
@@ -157,7 +159,7 @@ private theorem feynmanKacWeight_local_domination {ι : Type*} [Fintype ι] [Dec
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0} (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (x : EuclideanSpace ℝ ι) :
     ∃ g : (ι → C(ℝ≥0, ℝ)) → ℝ, Integrable g μ ∧
       ∀ q : ℝ≥0, q ≤ T → ∀ y ∈ Metric.ball x 1, ∀ w,
@@ -170,8 +172,8 @@ private theorem feynmanKacWeight_local_domination {ι : Type*} [Fintype ι] [Dec
   let K : ℝ := 1 + 2 * c + c * c
   let A : ℝ := Real.exp (T * b + D.terminalLog x + b)
   let R := fun w : ι → C(ℝ≥0, ℝ) => ‖FeynmanKacRegularityAux.vectorPathOn T w‖
-  have hb : 0 ≤ b := D.derivativeBound.2
-  have hc : 0 ≤ c := add_nonneg (mul_nonneg T.2 hb) hb
+  have hb : 0 ≤ b := D.derivativeBound.val_nonneg
+  have hc : 0 ≤ c := add_nonneg (mul_nonneg T.val_nonneg hb) hb
   have hK : 0 ≤ K := by dsimp only [K]; positivity
   have hconst (q : ℝ≥0) :
       (∫ _u : Iic q, b ∂occupationTimeMeasure q) = q * b := by
@@ -197,7 +199,7 @@ private theorem feynmanKacWeight_local_domination {ι : Type*} [Fintype ι] [Dec
       D.terminalLog x + b * (1 + R w) := by
     have h := (le_abs_self _).trans (hG.trans (mul_le_mul_of_nonneg_left hnorm hb))
     linarith only [h]
-  have hrun : (∫ u : Iic q, D.potential (y + brownianVectorEval u.1 w)
+  have hrun : (∫ u : Iic q, D.potential (y + brownianVectorEval u.val w)
       ∂occupationTimeMeasure q) ≤ T * b := by
     calc
       _ ≤ ∫ _u : Iic q, b ∂occupationTimeMeasure q := integral_mono
@@ -238,67 +240,67 @@ theorem feynmanKac_jet_continuity {ι : Type*} [Fintype ι] [DecidableEq ι]
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0} (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ) :
-    Continuous (fun p : Iic T × EuclideanSpace ℝ ι => (feynmanKac μ D p.1.1 p.2).toReal) ∧
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ) :
+    Continuous (fun p : Iic T × EuclideanSpace ℝ ι => (feynmanKac μ D p.1.val p.2).toReal) ∧
     Continuous (fun p : Iic T × EuclideanSpace ℝ ι =>
-      fderiv ℝ (fun y => (feynmanKac μ D p.1.1 y).toReal) p.2) ∧
+      fderiv ℝ (fun y => (feynmanKac μ D p.1.val y).toReal) p.2) ∧
     Continuous (fun p : Iic T × EuclideanSpace ℝ ι =>
-      fderiv ℝ (fderiv ℝ (fun y => (feynmanKac μ D p.1.1 y).toReal)) p.2) := by
+      fderiv ℝ (fderiv ℝ (fun y => (feynmanKac μ D p.1.val y).toReal)) p.2) := by
   -- Combine pathwise continuity with the local integrable envelope.
   obtain ⟨hc0, hc1, hc2, _⟩ := feynmanKacWeight_jet_continuity D
   have hm (p : Iic T × EuclideanSpace ℝ ι) :
-      Continuous (fun w : ι → C(ℝ≥0, ℝ) => (p.1.1, (p.2, w))) :=
+      Continuous (fun w : ι → C(ℝ≥0, ℝ) => (p.1.val, (p.2, w))) :=
     continuous_const.prodMk (continuous_const.prodMk continuous_id)
   have hp (w : ι → C(ℝ≥0, ℝ)) :
-      Continuous (fun p : Iic T × EuclideanSpace ℝ ι => (p.1.1, (p.2, w))) :=
+      Continuous (fun p : Iic T × EuclideanSpace ℝ ι => (p.1.val, (p.2, w))) :=
     continuous_fst.subtypeVal.prodMk (continuous_snd.prodMk continuous_const)
   have hdom := feynmanKacWeight_local_domination D hB
   have h0 : Continuous (fun p : Iic T × EuclideanSpace ℝ ι =>
-      ∫ w, feynmanKacWeight D p.1.1 p.2 w ∂μ) := by
+      ∫ w, feynmanKacWeight D p.1.val p.2 w ∂μ) := by
     apply FeynmanKacRegularityAux.continuous_integral_of_spatial_local_domination μ _
       (fun p => (hc0.comp (hm p)).aestronglyMeasurable) (fun w => hc0.comp (hp w))
     intro x
     obtain ⟨g, hg, hb⟩ := hdom x
     refine ⟨g, hg, fun a y hy w => ?_⟩
-    have h := hb a.1 a.2 y hy w
-    change ‖feynmanKacWeight D a.1 y w‖ ≤ g w
-    linarith only [h, norm_nonneg (fderiv ℝ (fun z => feynmanKacWeight D a.1 z w) y),
-      norm_nonneg (fderiv ℝ (fderiv ℝ (fun z => feynmanKacWeight D a.1 z w)) y)]
+    have h := hb a.val a.property y hy w
+    change ‖feynmanKacWeight D a.val y w‖ ≤ g w
+    linarith only [h, norm_nonneg (fderiv ℝ (fun z => feynmanKacWeight D a.val z w) y),
+      norm_nonneg (fderiv ℝ (fderiv ℝ (fun z => feynmanKacWeight D a.val z w)) y)]
   have h1 : Continuous (fun p : Iic T × EuclideanSpace ℝ ι =>
-      ∫ w, fderiv ℝ (fun y => feynmanKacWeight D p.1.1 y w) p.2 ∂μ) := by
+      ∫ w, fderiv ℝ (fun y => feynmanKacWeight D p.1.val y w) p.2 ∂μ) := by
     apply FeynmanKacRegularityAux.continuous_integral_of_spatial_local_domination μ _
       (fun p => (hc1.comp (hm p)).aestronglyMeasurable) (fun w => hc1.comp (hp w))
     intro x
     obtain ⟨g, hg, hb⟩ := hdom x
     refine ⟨g, hg, fun a y hy w => ?_⟩
-    have h := hb a.1 a.2 y hy w
-    change ‖fderiv ℝ (fun z => feynmanKacWeight D a.1 z w) y‖ ≤ g w
-    linarith only [h, norm_nonneg (feynmanKacWeight D a.1 y w),
-      norm_nonneg (fderiv ℝ (fderiv ℝ (fun z => feynmanKacWeight D a.1 z w)) y)]
+    have h := hb a.val a.property y hy w
+    change ‖fderiv ℝ (fun z => feynmanKacWeight D a.val z w) y‖ ≤ g w
+    linarith only [h, norm_nonneg (feynmanKacWeight D a.val y w),
+      norm_nonneg (fderiv ℝ (fderiv ℝ (fun z => feynmanKacWeight D a.val z w)) y)]
   have h2 : Continuous (fun p : Iic T × EuclideanSpace ℝ ι =>
-      ∫ w, fderiv ℝ (fderiv ℝ (fun y => feynmanKacWeight D p.1.1 y w)) p.2 ∂μ) := by
+      ∫ w, fderiv ℝ (fderiv ℝ (fun y => feynmanKacWeight D p.1.val y w)) p.2 ∂μ) := by
     apply FeynmanKacRegularityAux.continuous_integral_of_spatial_local_domination μ _
       (fun p => (hc2.comp (hm p)).aestronglyMeasurable) (fun w => hc2.comp (hp w))
     intro x
     obtain ⟨g, hg, hb⟩ := hdom x
     refine ⟨g, hg, fun a y hy w => ?_⟩
-    have h := hb a.1 a.2 y hy w
-    change ‖fderiv ℝ (fderiv ℝ (fun z => feynmanKacWeight D a.1 z w)) y‖ ≤ g w
-    linarith only [h, norm_nonneg (feynmanKacWeight D a.1 y w),
-      norm_nonneg (fderiv ℝ (fun z => feynmanKacWeight D a.1 z w) y)]
+    have h := hb a.val a.property y hy w
+    change ‖fderiv ℝ (fderiv ℝ (fun z => feynmanKacWeight D a.val z w)) y‖ ≤ g w
+    linarith only [h, norm_nonneg (feynmanKacWeight D a.val y w),
+      norm_nonneg (fderiv ℝ (fun z => feynmanKacWeight D a.val z w) y)]
   -- Identify the integrated pathwise jets with the expectation derivatives.
-  have he (q : Iic T) : (fun y => (feynmanKac μ D q.1 y).toReal) =
-      fun y => ∫ w, feynmanKacWeight D q.1 y w ∂μ :=
-    funext fun y => (feynmanKac_integrable_pos_provider μ ℱ T D hB q.1 q.2 y).2.2.2.2
+  have he (q : Iic T) : (fun y => (feynmanKac μ D q.val y).toReal) =
+      fun y => ∫ w, feynmanKacWeight D q.val y w ∂μ :=
+    funext fun y => (feynmanKac_integrable_pos_provider μ ℱ T D hB q.val q.property y).2.2.2.2
   refine ⟨h0.congr (fun p => (congrFun (he p.1) p.2).symm), ?_, ?_⟩
   · apply h1.congr
     intro p
     rw [he p.1]
-    exact ((feynmanKac_integral_derivatives D hB p.1.1 p.1.2).2.2.1 p.2).symm
+    exact ((feynmanKac_integral_derivatives D hB p.1.val p.1.property).2.2.1 p.2).symm
   · apply h2.congr
     intro p
     rw [he p.1]
-    exact ((feynmanKac_integral_derivatives D hB p.1.1 p.1.2).2.2.2.1 p.2).symm
+    exact ((feynmanKac_integral_derivatives D hB p.1.val p.1.property).2.2.2.1 p.2).symm
 
 end FeynmanKacRegularityInternal
 

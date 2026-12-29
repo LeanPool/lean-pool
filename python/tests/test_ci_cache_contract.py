@@ -152,7 +152,7 @@ def test_single_and_sharded_builds_use_validation_cache() -> None:
     jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
     assert jobs["gate"]["name"] == "Build project"
     contracts = []
-    for job in ("build", "finalize"):
+    for job in ("projects", "build", "finalize"):
         steps = jobs[job]["steps"]
         names = [step.get("name") for step in steps]
         assert names.index("Restore project validation") < names.index("Lint")
@@ -171,7 +171,68 @@ def test_single_and_sharded_builds_use_validation_cache() -> None:
         contracts.append(restore["with"])
         assert "validation_cache lint" in steps[names.index("Lint")]["run"]
         assert "lint-style LeanPool" in steps[names.index("Text style lint")]["run"]
-    assert contracts[0] == contracts[1]
+    assert contracts[0] == contracts[1] == contracts[2]
+
+
+def test_changed_projects_run_every_check_without_the_pool_build() -> None:
+    """The fast path narrows each Lean check to its projects and drops none."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    steps = {step.get("name"): step for step in jobs["projects"]["steps"]}
+    assert not any(
+        step.get("with", {}).get("path") == ".lake/build" for step in steps.values()
+    )
+    for name in ("Build the affected projects", "Lint", "Repository quality checks"):
+        assert steps[name]["env"]["PROJECTS"] == "${{ needs.plan.outputs.projects }}"
+        assert "continue-on-error" not in steps[name]
+        assert "if" not in steps[name]
+    quality = steps["Repository quality checks"]["run"]
+    assert "validation_cache quality --repo .. --units $PROJECTS" in quality
+    assert "lean_pool.challenges --repo .. --units $PROJECTS" in quality
+    assert "--static-only" not in quality
+    # What the merge queue reuses from a pull request's successful run.
+    uploads = {
+        step["with"]["name"]
+        for step in steps.values()
+        if step.get("uses", "").startswith("actions/upload-artifact@")
+    }
+    assert uploads == {"lean-validation-receipts", "rebase-project-build"}
+
+
+@pytest.mark.parametrize(
+    ("mode", "jobs"),
+    [
+        ("skip", []),
+        ("projects", ["PROJECTS_RESULT"]),
+        ("single", ["BUILD_RESULT"]),
+        ("rebase", ["REBASE_RESULT"]),
+        ("sharded", ["SHARD_RESULT", "FINALIZE_RESULT"]),
+    ],
+)
+def test_gate_passes_only_when_the_planned_jobs_do(mode: str, jobs: list[str]) -> None:
+    """The protected check fails unless every job of the chosen mode succeeded."""
+    workflow = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())
+    gate = workflow["jobs"]["gate"]
+    (check,) = gate["steps"]
+    results = {name for name in check["env"] if name.endswith("_RESULT")}
+    assert {name.removesuffix("_RESULT").lower() for name in results} == set(
+        gate["needs"]
+    )
+
+    def passes(**changed: str) -> bool:
+        environment = dict.fromkeys(results, "skipped") | {"PLAN_RESULT": "success"}
+        environment |= dict.fromkeys(jobs, "success") | {"MODE": mode} | changed
+        process = subprocess.run(
+            ["bash", "-c", check["run"]],
+            env={**os.environ, **environment},
+            capture_output=True,
+        )
+        return process.returncode == 0
+
+    assert passes()
+    assert not passes(MODE="unknown")
+    for name in ["PLAN_RESULT", *jobs]:
+        for result in ("failure", "cancelled", "skipped"):
+            assert not passes(**{name: result}), (name, result)
 
 
 def test_main_rebuilds_passes_whenever_a_checker_input_changes() -> None:

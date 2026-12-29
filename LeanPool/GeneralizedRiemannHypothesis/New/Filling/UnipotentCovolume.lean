@@ -133,10 +133,12 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
     simp_all [genIndex_natCast, ← sq, le_of_lt]
     grind
   let m a := (b.toBlock (IsFreeEntry ⟨a, ·⟩) (IsFreeEntry ⟨a, ·⟩))ᵀ
-  have d a : (m a).det =
-    b.det := by simp [b.twoBlockTriangular_det (IsFreeEntry ⟨a, ·⟩) (by simp [e]; omega), m,
-    (by simp [← ext_iff, e] :
-      b.toBlock (¬IsFreeEntry ⟨a, ·⟩) (¬IsFreeEntry ⟨a, ·⟩) = 1)]
+  have d a : (m a).det = b.det := by
+    rw [show (m a).det = (b.toBlock (IsFreeEntry ⟨a, ·⟩) (IsFreeEntry ⟨a, ·⟩)).det from
+      det_transpose _]
+    simp [b.twoBlockTriangular_det (IsFreeEntry ⟨a, ·⟩) (by simp [e]; omega),
+      (by simp [← ext_iff, e] :
+        b.toBlock (¬IsFreeEntry ⟨a, ·⟩) (¬IsFreeEntry ⟨a, ·⟩) = 1)]
   have B a l j : (m a *ᵥ l ∘ (↑)) j = (l ᵥ* b) j :=
     sum_of_injective _ Subtype.val_injective _ _ (by revert j; simp [e]; lia) (mul_comm _ <| l ·)
   choose F hF vF uF using fun a ↦ exists_fundamental_domain_classLattice (fun j v ↦
@@ -152,7 +154,7 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
   have o := existsUnique_mul_mem_box (V := unipCoordinateSpaces 𝔰 E)
     (unipRowDegree (𝔰 := 𝔰)) unipRowCoordinates
     (fun _ _ e ↦ funext fun v ↦ injective_freeEntries_besselU
-      congr((($e (inl _) ⟨_, ·.2⟩ v), swap ($e <| inr ·) v)))
+      congr((($e (inl _) ⟨_, ·.property⟩ v), swap ($e <| inr ·) v)))
     φ.range (Sum.rec _ _) (Sum.rec _ _) (Sum.rec uF uF') (by
     rintro (a | a) l ⟨x, hx⟩
     · rw [← extend_comp Subtype.val_injective x 0] at hx

@@ -1649,7 +1649,7 @@ theorem infDist_affineMap {c : ℂ} (_hc : c ≠ 0) (d p : ℂ) (T : Set ℂ) :
     ext w; simp only [Set.mem_smul_set, Set.mem_image, smul_eq_mul]
   have himg : affineMap c d '' T = (fun w => w + d) '' (c • T) := by
     rw [hsmul, ← Set.image_comp]
-    apply Set.image_congr'
+    refine Set.image_congr' rfl ?_
     intro w; simp only [affineMap_apply, Function.comp_apply]
   have hpt : affineMap c d p = (fun w => w + d) (c • p) := by
     simp only [affineMap_apply, smul_eq_mul]

@@ -609,7 +609,7 @@ theorem fluxCorrectedError_ae_eq_representative (M : ABKModel d) (L k : ℤ)
   filter_upwards [ae_forall_normalizedBlockResponseMax_fluxCorrected_eq_representative
     M L k (originCube d k) (isotropicComparatorMatrix (Annealed.sigmaBar M k))]
     with omega hall
-  exact fluxCorrectedError_eq_functional_on_common_event M L k s.2 omega hall
+  exact fluxCorrectedError_eq_functional_on_common_event M L k s.property omega hall
 
 /-! ## The public `sup_{L ≥ m}` observables -/
 
@@ -648,7 +648,7 @@ theorem fluxCorrectedErrorObservableSup_le (M : ABKModel d) (m : ℤ)
     (h : ∀ L : ℤ, m ≤ L →
       ENNReal.ofReal (fluxCorrectedErrorRepresentative M L m s omega) ≤ t) :
     fluxCorrectedErrorObservableSup M m s omega ≤ t :=
-  iSup_le fun L => h L.1 L.2
+  iSup_le fun L => h L.val L.property
 
 /-- A single probability-one event carries the per-`L` identities
 simultaneously, because the index set is countable. -/

@@ -41,7 +41,7 @@ theorem pair_sum {ι : Type*} (s : Finset ι) (f : ι → Wiener) (S : PF) :
 theorem wnorm_algebraMap (c : ℂ) : wnorm (algebraMap ℂ Wiener c) ≤ ‖c‖ := by
   obtain ⟨e, he, he', -⟩ := exists_character 0
   have h1 : algebraMap ℂ Wiener c = c • e := ev_ext fun x => by
-    rw [ev_smul, he' x, fourier_zero, mul_one]; rfl
+    rw [ev_smul, he' x, AddCircle.fourier_zero, mul_one]; rfl
   rw [h1, wnorm_smul, he, mul_one]
 
 /-- One window of (7.1): if `Φ` vanishes off `[x₀ - ρ, x₀ + ρ]`, `‖Φ • S‖ ≤ 2 C₁ B M ρ`, and `χ` is

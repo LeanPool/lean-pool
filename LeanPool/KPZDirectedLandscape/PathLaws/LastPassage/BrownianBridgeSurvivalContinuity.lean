@@ -170,7 +170,7 @@ theorem indepFun_centered_bridge_midpoint_residual (T : ℝ≥0)
     constructor
     intro I
     exact (hasGaussianLaw_brownianBridgePath_eval hT 0 0 W
-      standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.1)).1
+      standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.val)).1
   -- Each residual evaluation is a linear combination of two bridge evaluations.
   have hG : IsGaussianProcess (Sum.elim X Y) W := by
     apply hB.of_isGaussianProcess
@@ -479,13 +479,14 @@ theorem brownianBridge_pair_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T)
     -- A zero at either boundary contradicts the strictly ordered endpoint data.
     have hu0 : (0 : ℝ) < u := by
       by_contra h
-      have he : u = ⟨0, le_rfl, hT.le⟩ := Subtype.ext (le_antisymm (le_of_not_gt h) u.2.1)
+      have he : u = ⟨0, le_rfl, hT.le⟩ := Subtype.ext (le_antisymm (le_of_not_gt h) u.property.1)
       rw [he, brownianBridgePath_start hT x₁ y₁ w.1 hw₁,
         brownianBridgePath_start hT x₂ y₂ w.2 hw₂] at hu
       exact hx.ne hu
     have huT : (u : ℝ) < T := by
       by_contra h
-      have he : u = ⟨T, T.2, le_rfl⟩ := Subtype.ext (le_antisymm u.2.2 (le_of_not_gt h))
+      have he : u = ⟨T, T.val_nonneg,
+          le_rfl⟩ := Subtype.ext (le_antisymm u.property.2 (le_of_not_gt h))
       rw [he, brownianBridgePath_end hT x₁ y₁ w.1,
         brownianBridgePath_end hT x₂ y₂ w.2] at hu
       exact hy.ne hu

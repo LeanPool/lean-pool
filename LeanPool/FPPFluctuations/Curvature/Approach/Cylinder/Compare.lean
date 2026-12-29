@@ -35,7 +35,7 @@ variable {μ : PtNorm 1} {t : ℝ} {L m : ℕ} {κ : ℤ} {h : ℝ} {D : EReal} 
 
 /-- The candidate walk uses no edge of the forbidden set `S`. -/
 def CylinderCandidate.avoids (w : CylinderCandidate μ t L m κ h D φ) (S : Set (Edge 1)) : Prop :=
-  ∀ e ∈ walkEdgeSet w.1.2.2, e ∉ S
+  ∀ e ∈ walkEdgeSet w.val.2.2, e ∉ S
 
 /-- Infimum of the candidate costs over walks avoiding the edge set `S`. -/
 noncomputable def cylinderAvoidingValue (S : Set (Edge 1)) : Config 1 → ℝ :=
@@ -46,9 +46,9 @@ noncomputable def cylinderAvoidingValue (S : Set (Edge 1)) : Config 1 → ℝ :=
 noncomputable def cylinderBandEvent (μ : PtNorm 1) (t : ℝ) (L m : ℕ) (κ : ℤ) (h : ℝ) (D : EReal)
     (φ : ℤ → ℤ → EReal) (a : ℤ) (s : ℕ) (h' R d : ℝ) : Set (Config 1) :=
   compareWitnessEvent
-    (src := fun w : CylinderCandidate μ t L m κ h D φ => cutSite L κ w.1.1)
-    (tgt := fun w => cutSite L (κ + m) w.1.2.1)
-    (fun w => w.1.2.2) (fun _ _ => True) cylinderCandidateCost
+    (src := fun w : CylinderCandidate μ t L m κ h D φ => cutSite L κ w.val.1)
+    (tgt := fun w => cutSite L (κ + m) w.val.2.1)
+    (fun w => w.val.2.2) (fun _ _ => True) cylinderCandidateCost
     (fun ω => (cylinderValue μ t L m κ h D φ ω).toReal)
     (cylinderAvoidingValue (μ := μ) (t := t) (L := L) (m := m) (κ := κ)
       (h := h) (D := D) (φ := φ) (bandBox t h' a s (2 * R * scaleW μ s t))) μ t h' R d a s
@@ -56,10 +56,10 @@ noncomputable def cylinderBandEvent (μ : PtNorm 1) (t : ℝ) (L m : ℕ) (κ : 
 private theorem cylinder_replacement {b c : ℤ} (hL : 1 ≤ L) (hkb : κ ≤ b)
     (hbc : b ≤ c) (hcm : c ≤ κ + m)
     (w : CylinderCandidate μ t L m κ h D φ) {x y : Vertex 1}
-    (p : (latticeGraph 1).Walk (cutSite L κ w.1.1) x)
+    (p : (latticeGraph 1).Walk (cutSite L κ w.val.1) x)
     (q q' : (latticeGraph 1).Walk x y)
-    (r : (latticeGraph 1).Walk y (cutSite L (κ + m) w.1.2.1))
-    (happ : w.1.2.2 = p.append (q.append r))
+    (r : (latticeGraph 1).Walk y (cutSite L (κ + m) w.val.2.1))
+    (happ : w.val.2.2 = p.append (q.append r))
     (hx : x.1 = b * L) (hy : y.1 = c * L)
     (hq' : IsCutCrossing L x y q')
     (hregion : ∀ z ∈ q'.support, z ∈ cylinderRegion μ t L m κ h D) :
@@ -69,10 +69,10 @@ private theorem cylinder_replacement {b c : ℤ} (hL : 1 ≤ L) (hkb : κ ≤ b)
           by
   classical
   have hp := (cylinder_path_split_layers hL hkb (hbc.trans hcm) hx p (q.append r)
-    (happ ▸ w.2.2.1) (happ ▸ w.2.1)).1
+    (happ ▸ w.property.2.1) (happ ▸ w.property.1)).1
   have hr := (cylinder_path_split_layers hL (hkb.trans hbc) hcm hy (p.append q) r
-    (by rw [← Walk.append_assoc, ← happ]; exact w.2.2.1)
-    (by rw [← Walk.append_assoc, ← happ]; exact w.2.1)).2
+    (by rw [← Walk.append_assoc, ← happ]; exact w.property.2.1)
+    (by rw [← Walk.append_assoc, ← happ]; exact w.property.1)).2
   obtain ⟨b', c', hx', hy', hq'⟩ := hq'
   have hLZ : (L : ℤ) ≠ 0 := by omega
   have hb' : b' = b := (mul_left_inj' hLZ).mp (hx'.symm.trans hx)
@@ -82,24 +82,24 @@ private theorem cylinder_replacement {b c : ℤ} (hL : 1 ≤ L) (hkb : κ ≤ b)
   have hQ : IsLayeredWalk L κ (κ + m) Q := hp.append hkb (hbc.trans hcm) (hq'.append hbc hcm hr)
   have hQR (z : Vertex 1) (hz : z ∈ Q.support) : z ∈ cylinderRegion μ t L m κ h D := by
     rcases (Walk.mem_support_append_iff _ _).mp hz with hz | hz
-    · exact w.2.2.2.1 z (happ ▸ (Walk.support_subset_support_append_left _ _ hz))
+    · exact w.property.2.2.1 z (happ ▸ (Walk.support_subset_support_append_left _ _ hz))
     rcases (Walk.mem_support_append_iff _ _).mp hz with hz | hz
     · exact hregion z hz
-    · exact w.2.2.2.1 z (happ ▸ (Walk.support_subset_support_append_right _ _
+    · exact w.property.2.2.1 z (happ ▸ (Walk.support_subset_support_append_right _ _
         (Walk.support_subset_support_append_right q r hz)))
   have hs := Q.darts_bypass_sublist_darts
   let w' : CylinderCandidate μ t L m κ h D φ :=
-    ⟨⟨w.1.1, w.1.2.1, Q.bypass⟩,
+    ⟨⟨w.val.1, w.val.2.1, Q.bypass⟩,
       ⟨fun d hd => hQ.1 d (hs.subset hd), hQ.2.sublist (hs.map _)⟩,
-      Q.bypass_isPath, fun _ hz => hQR _ (Q.support_bypass_subset_support hz), w.2.2.2.2⟩
+      Q.bypass_isPath, fun _ hz => hQR _ (Q.support_bypass_subset_support hz), w.property.2.2.2⟩
   refine ⟨w', fun ω ω' hle => ?_⟩
   have h₁ : reducedCost μ t (deriv (slopeCost μ) t) ω' Q.bypass ≤
       reducedCost μ t (deriv (slopeCost μ) t) ω' Q :=
     sub_le_sub_right (NNReal.coe_le_coe.mpr (walkCost_bypass_le ω' Q)) _
   have h₂ := separate_replacement_le μ t (deriv (slopeCost μ) t) hle p q q' r
   rw [← happ] at h₂
-  change (φ w.1.1 w.1.2.1).toReal + _ ≤ (φ w.1.1 w.1.2.1).toReal +
-    reducedCost μ t (deriv (slopeCost μ) t) ω w.1.2.2 - walkCost ω q + walkCost ω' q'
+  change (φ w.val.1 w.val.2.1).toReal + _ ≤ (φ w.val.1 w.val.2.1).toReal +
+    reducedCost μ t (deriv (slopeCost μ) t) ω w.val.2.2 - walkCost ω q + walkCost ω' q'
   linarith only [h₁, h₂]
 
 private theorem cylinder_compare_floor {q L n j : ℕ} (hqn : n ≤ q) (hL : 1 ≤ L) (hn : 1 ≤ n)
@@ -184,7 +184,7 @@ theorem cylinder_bandEvent_le_of_useful
   have hSZ (ω ω' : Config 1) (hω : ∀ e ∉ S, ω e = ω' e) : Z ω = Z ω' := by
     refine separate_inf_congr (fun _ => Iff.rfl) (fun w hw => ?_)
     unfold cylinderCandidateCost reducedCost
-    rw [walkCost_congr ω w.1.2.2 (fun e he => hω e (hw e he))]
+    rw [walkCost_congr ω w.val.2.2 (fun e he => hω e (hw e he))]
   have hbox' (j : ℕ) (hj : j < n) (h'' : ℝ) :
       ENNReal.ofReal pstar ≤ P (boxEvent μ t h'' (IsCutCrossing L) B L₀ (s / n) (cut j)
         (cut (j + 1) - cut j).toNat) := by
@@ -201,11 +201,11 @@ theorem cylinder_bandEvent_le_of_useful
   have hmono (w : CylinderCandidate μ t L m κ h D φ) (ω ω' : Config 1) (hle : ω ≤ ω') :
       cylinderCandidateCost w ω ≤ cylinderCandidateCost w ω' :=
     add_le_add_right (sub_le_sub_right
-      (NNReal.coe_le_coe.mpr (separate_walkCost_mono hle w.1.2.2)) _) _
+      (NNReal.coe_le_coe.mpr (separate_walkCost_mono hle w.val.2.2)) _) _
   have hsubst (w : CylinderCandidate μ t L m κ h D φ) (x y : Vertex 1)
-      (p : (latticeGraph 1).Walk (cutSite L κ w.1.1) x) (q₁ : (latticeGraph 1).Walk x y)
-      (r : (latticeGraph 1).Walk y (cutSite L (κ + m) w.1.2.1))
-      (hw : w.1.2.2 = p.append (q₁.append r))
+      (p : (latticeGraph 1).Walk (cutSite L κ w.val.1) x) (q₁ : (latticeGraph 1).Walk x y)
+      (r : (latticeGraph 1).Walk y (cutSite L (κ + m) w.val.2.1))
+      (hw : w.val.2.2 = p.append (q₁.append r))
       (hex : ∃ j < n, x.1 = cut j ∧ y.1 = cut (j + 1))
       (q' : (latticeGraph 1).Walk x y) (hq' : IsCutCrossing L x y q')
       (hS : ∀ d ∈ q'.darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ S) :
@@ -254,13 +254,14 @@ theorem cylinder_bandEvent_le_of_useful
   have bound := hcompare t ht (IsCutCrossing L) hL₀ n ((le_max_right _ _).trans hn₀)
     s hC R hR hRn d hd hd' a h' cut hcut₀ hcutn (fun j hj => ⟨(hcuts j hj).1, (hcuts j hj).2.1⟩)
     (fun j hj h'' _ => hbox' j hj h'')
-    (fun w : CylinderCandidate μ t L m κ h D φ => cutSite L κ w.1.1)
-    (fun w => cutSite L (κ + m) w.1.2.1) (fun w => w.1.2.2) (fun _ _ => True)
+    (fun w : CylinderCandidate μ t L m κ h D φ => cutSite L κ w.val.1)
+    (fun w => cutSite L (κ + m) w.val.2.1) (fun w => w.val.2.2) (fun _ _ => True)
     cylinderCandidateCost U Z (fun _ => MeasurableSet.const _) hval hUm hZm
     (fun _ _ _ _ => Iff.rfl) (fun w ω ω' _ => hmono w ω ω') hsubst hmin' hSZ
   have hm : MeasurableSet (cylinderBandEvent μ t L m κ h D φ a s h' R d) :=
     compare_witnessEvent_measurable
-    (fun w : CylinderCandidate μ t L m κ h D φ => w.1.2.2) (fun _ _ => True) cylinderCandidateCost U
+    (fun w : CylinderCandidate μ t L m κ h D φ => w.val.2.2) (fun _ _ => True) cylinderCandidateCost
+        U
     Z
     (fun _ => MeasurableSet.const _) hval hUm hZm μ t h' R d a s
   change ∀ᵐ ω ∂P,

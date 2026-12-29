@@ -109,7 +109,7 @@ theorem expected_floor_limit_of_shape_block (ν : Measure ℝ) [IsProbabilityMea
   refine ⟨hg'.2.2.2.2.1, fun u d => integrable_lastPassage ν hμ u d, ?_⟩
   intro x
   refine le_of_tendsto_of_tendsto' (hg'.2.2.2.2.1 x)
-    (tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.property x.2.property) ?_
+    (tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.val_nonneg x.2.val_nonneg) ?_
   intro n
   exact div_le_div_of_nonneg_right
     (integral_lastPassage_le_length_of_ae_le_one ν hle hμ _) (Nat.cast_nonneg n)

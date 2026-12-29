@@ -125,28 +125,28 @@ private theorem measurable_forwardCorrection_from_face_coordinates
           (fun ω => forwardCorrection D g x (Θ ω) plus ω) := by
   classical
   -- A measurable coordinate chart extends the random closed direction across the axes.
-  have hClosedCoord : Continuous (fun θ : ClosedDirection => (↑(θ.1.1) : ℝ)) := by
+  have hClosedCoord : Continuous (fun θ : ClosedDirection => (↑(θ.val.1) : ℝ)) := by
     fun_prop
   -- The same countable forward-agreement event serves both correction constructions.
   intro x plus Θ hΘ
-  have hSecondCoord : Continuous (fun θ : ClosedDirection => (↑(θ.1.2) : ℝ)) := by
+  have hSecondCoord : Continuous (fun θ : ClosedDirection => (↑(θ.val.2) : ℝ)) := by
     fun_prop
   have hθcoordRaw : @Measurable WeightEnvironment ℝ
       (futureSigma (antidiagonalLevel x + 2)) inferInstance
-      (fun ω : WeightEnvironment => (↑(Θ ω).1.1 : ℝ)) :=
+      (fun ω : WeightEnvironment => (↑(Θ ω).val.1 : ℝ)) :=
     hClosedCoord.measurable.comp hΘ
   have hSecondRaw : @Measurable WeightEnvironment ℝ
       (futureSigma (antidiagonalLevel x + 2)) inferInstance
-      (fun ω : WeightEnvironment => (↑(Θ ω).1.2 : ℝ)) :=
+      (fun ω : WeightEnvironment => (↑(Θ ω).val.2 : ℝ)) :=
     hSecondCoord.measurable.comp hΘ
   let : MeasurableSpace WeightEnvironment :=
     futureSigma (antidiagonalLevel x + 2)
-  have hθcoord : Measurable (fun ω : WeightEnvironment => (↑(Θ ω).1.1 : ℝ)) :=
+  have hθcoord : Measurable (fun ω : WeightEnvironment => (↑(Θ ω).val.1 : ℝ)) :=
     hθcoordRaw
-  have hSecond : Measurable (fun ω : WeightEnvironment => (↑(Θ ω).1.2 : ℝ)) :=
+  have hSecond : Measurable (fun ω : WeightEnvironment => (↑(Θ ω).val.2 : ℝ)) :=
     hSecondRaw
   let tval : WeightEnvironment → ℝ := fun ω =>
-    if h : 0 < (Θ ω).1.1 ∧ (Θ ω).1.1 < 1 then (↑(Θ ω).1.1 : ℝ) else 1 / 2
+    if h : 0 < (Θ ω).val.1 ∧ (Θ ω).val.1 < 1 then (↑(Θ ω).val.1 : ℝ) else 1 / 2
   have htval : Measurable tval := by
     apply Measurable.ite
     · exact measurableSet_lt measurable_const hθcoord |>.inter
@@ -154,7 +154,7 @@ private theorem measurable_forwardCorrection_from_face_coordinates
     · exact hθcoord
     · exact measurable_const
   let tcoord : WeightEnvironment → Set.Ioo (0 : ℝ) 1 := fun ω => ⟨tval ω, by
-      by_cases h : 0 < (Θ ω).1.1 ∧ (Θ ω).1.1 < 1
+      by_cases h : 0 < (Θ ω).val.1 ∧ (Θ ω).val.1 < 1
       · simp [tval, h]
       · norm_num [tval, h]⟩
   have htcoord : Measurable tcoord := htval.subtype_mk
@@ -185,9 +185,9 @@ private theorem measurable_forwardCorrection_from_face_coordinates
     (fun ζ ω => denseCorrection x ζ ω)
     hThresholdLeft hValue
   let hInterior : WeightEnvironment → Prop := fun ω =>
-    0 < (Θ ω).1.1 ∧ 0 < (Θ ω).1.2
+    0 < (Θ ω).val.1 ∧ 0 < (Θ ω).val.2
   have hInteriorMeas : MeasurableSet {ω | hInterior ω} := by
-    have hFirst : Measurable (fun ω : WeightEnvironment => (↑(Θ ω).1.1 : ℝ)) := hθcoord
+    have hFirst : Measurable (fun ω : WeightEnvironment => (↑(Θ ω).val.1 : ℝ)) := hθcoord
     exact (measurableSet_lt measurable_const hFirst).inter
       (measurableSet_lt measurable_const hSecond)
   let hEnv : WeightEnvironment → ℝ := fun ω => if plus then
@@ -208,37 +208,37 @@ private theorem measurable_forwardCorrection_from_face_coordinates
         (fun ω => if hInterior ω then hEnv ω else 0) := by
     funext ω
     by_cases hInt : hInterior ω
-    · have hCoord : 0 < (Θ ω).1.1 ∧ (Θ ω).1.1 < 1 := by
+    · have hCoord : 0 < (Θ ω).val.1 ∧ (Θ ω).val.1 < 1 := by
         constructor
         · exact_mod_cast hInt.1
-        · have hsum := (Θ ω).2
-          have hsecond : 0 < ((Θ ω).1.2 : ℝ) := by exact_mod_cast hInt.2
-          change ((Θ ω).1.1 : ℝ) + ((Θ ω).1.2 : ℝ) = 1 at hsum
+        · have hsum := (Θ ω).property
+          have hsecond : 0 < ((Θ ω).val.2 : ℝ) := by exact_mod_cast hInt.2
+          change ((Θ ω).val.1 : ℝ) + ((Θ ω).val.2 : ℝ) = 1 at hsum
           linarith
-      have hTval : tval ω = (Θ ω).1.1 := by simp [tval, hCoord]
+      have hTval : tval ω = (Θ ω).val.1 := by simp [tval, hCoord]
       have hDir : closedDirection (ξω ω) = Θ ω := by
         apply Subtype.ext
         apply Prod.ext
-        · change Real.toNNReal (tval ω) = (Θ ω).1.1
+        · change Real.toNNReal (tval ω) = (Θ ω).val.1
           rw [hTval]
           exact Real.toNNReal_coe
-        · have hsum := (Θ ω).2
-          have hsecond : 1 - tval ω = (Θ ω).1.2 := by
+        · have hsum := (Θ ω).property
+          have hsecond : 1 - tval ω = (Θ ω).val.2 := by
             rw [hTval]
-            change ((Θ ω).1.1 : ℝ) + ((Θ ω).1.2 : ℝ) = 1 at hsum
+            change ((Θ ω).val.1 : ℝ) + ((Θ ω).val.2 : ℝ) = 1 at hsum
             linarith
-          change Real.toNNReal (1 - tval ω) = (Θ ω).1.2
+          change Real.toNNReal (1 - tval ω) = (Θ ω).val.2
           rw [hsecond]
           exact Real.toNNReal_coe
-      have hUnderlying : (Θ ω).1 = (ξω ω).1 := by
+      have hUnderlying : (Θ ω).val = (ξω ω).val := by
         simpa [closedDirection] using
-          congrArg (fun θ : ClosedDirection => θ.1) hDir.symm
+          congrArg (fun θ : ClosedDirection => θ.val) hDir.symm
       have hReconstruct :
-          (⟨(Θ ω).1, ⟨hInt.1, hInt.2, (Θ ω).2⟩⟩ : Direction) = ξω ω := by
+          (⟨(Θ ω).val, ⟨hInt.1, hInt.2, (Θ ω).property⟩⟩ : Direction) = ξω ω := by
         apply Subtype.ext
         exact hUnderlying
       simp [forwardCorrection, hInt, ξω, hReconstruct, hEnv, hInterior]
-    · have hAxis : ¬(0 < (Θ ω).1.1 ∧ 0 < (Θ ω).1.2) := hInt
+    · have hAxis : ¬(0 < (Θ ω).val.1 ∧ 0 < (Θ ω).val.2) := hInt
       simp [forwardCorrection, hAxis, hInterior]
   rw [hEq]
   exact hPieceMeas
@@ -251,7 +251,7 @@ theorem Proof.forward_correction_spec
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D) :
     (∀ (x : Lattice) (plus : Bool) (Θ : WeightEnvironment → ClosedDirection),
@@ -381,13 +381,13 @@ theorem Proof.forward_correction_spec
   have hRightEnvelope := hEnvelopes.1
   have hLeftEnvelope := hEnvelopes.2
   have hClosedInterior :
-      0 < (closedDirection ξ).1.1 ∧ 0 < (closedDirection ξ).1.2 := by
+      0 < (closedDirection ξ).val.1 ∧ 0 < (closedDirection ξ).val.2 := by
     constructor
-    · exact_mod_cast ξ.2.1
-    · exact_mod_cast ξ.2.2.1
+    · exact_mod_cast ξ.property.1
+    · exact_mod_cast ξ.property.2.1
   have hReconstruct :
-      (⟨(closedDirection ξ).1,
-        ⟨hClosedInterior.1, hClosedInterior.2, (closedDirection ξ).2⟩⟩ : Direction) = ξ := by
+      (⟨(closedDirection ξ).val,
+        ⟨hClosedInterior.1, hClosedInterior.2, (closedDirection ξ).property⟩⟩ : Direction) = ξ := by
     apply Subtype.ext
     rfl
   -- The envelope identity and recovery recursion give both branch formulas.

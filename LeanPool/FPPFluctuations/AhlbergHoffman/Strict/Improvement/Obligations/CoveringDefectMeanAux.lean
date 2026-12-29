@@ -65,7 +65,8 @@ theorem integrable_defect_zero (π : RoadPair P g n) (c : RoadCopy Λ)
     (hqin : MeasurePreserving (copyInput π c) (worldLaw P π.U Λ) (P.prod (Measure.infinitePi
       π.U.law)))
     (htrack : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift)
     (hpot : ∀ y : ℤ × ℤ, ∫⁻ ω, potential f.h n ω y ∂P < ∞) :
     Integrable (fun x : World π.U Λ =>
@@ -89,7 +90,8 @@ theorem integrable_defect {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF : 
     (hqin : MeasurePreserving (copyInput π c) (worldLaw P π.U Λ) (P.prod (Measure.infinitePi
       π.U.law)))
     (htrack : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift)
     (hpot : ∀ y : ℤ × ℤ, ∫⁻ ω, potential f.h n ω y ∂P < ∞) (i : ℤ) :
     Integrable (fun x : World π.U Λ =>
@@ -121,7 +123,8 @@ theorem lintegral_defect_eq {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF 
     (hqin : MeasurePreserving (copyInput π c) (worldLaw P π.U Λ) (P.prod (Measure.infinitePi
     π.U.law)))
     (htrack : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift)
     (hpot : ∀ y : ℤ × ℤ, ∫⁻ ω, potential f.h n ω y ∂P < ∞) (i : ℤ)
     (hnn : ∀ᵐ x ∂(worldLaw P π.U Λ),
@@ -144,7 +147,8 @@ theorem covering_mean_le {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF : I
     (hqin : MeasurePreserving (copyInput π c) (worldLaw P π.U Λ) (P.prod (Measure.infinitePi
     π.U.law)))
     (htrack : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift)
     (hpot : ∀ y : ℤ × ℤ, ∫⁻ ω, potential f.h n ω y ∂P < ∞)
     (hpath : ∀ᵐ ω ∂P, ∀ (q : ParametrizedWalk) (i₀ i₁ : ℤ) (a b : ℝ),

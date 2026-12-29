@@ -124,8 +124,8 @@ private theorem upper_posvanish_symm_connector_cell {θ a τ Cw W n R z e : ℝ}
     (mul_le_mul hbound hze (abs_nonneg _) (by positivity)).trans hRa⟩
 
 private theorem upper_posvanish_symm_part1 (P : Measure (Config (1 : ℕ))) (μ : PtNorm (1 : ℕ))
-    (ρ : ℝ) (hρ : (0 : ℝ) < ρ) (X₀ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ) (σ : ℤ)
-    (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (hx : ∀ (j : ℕ), (1 : ℝ) ≤ x j ∧ x j ≤ X₀) (η : ℝ)
+    (ρ : ℝ) (_hρ : (0 : ℝ) < ρ) (X₀ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ) (σ : ℤ)
+    (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (_hx : ∀ (j : ℕ), (1 : ℝ) ≤ x j ∧ x j ≤ X₀) (η : ℝ)
     (hη : (0 : ℝ) < η) :
     let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
     let Z : ℕ → ℝ := fun (j : ℕ) ↦ A j * x j
@@ -136,10 +136,10 @@ private theorem upper_posvanish_symm_part1 (P : Measure (Config (1 : ℕ))) (μ 
     let W : ℕ → ℝ := fun (j : ℕ) ↦ w j / Λ j
     let r : ℕ → Vertex (1 : ℕ) := fun (j : ℕ) ↦ vtx (↑(n j) : ℤ) (y j)
     let ℓ : ℕ → ℕ := fun (j : ℕ) ↦ max (1 : ℕ) (corColumn σ (r j)).toNat
-    ∀ (aux1 : ℝ) (aux2 : ℝ) (Cw : ℝ) (hnR : ∀ (j : ℕ), (0 : ℝ) < (↑(n j) : ℝ))
+    ∀ (aux1 : ℝ) (aux2 : ℝ) (Cw : ℝ) (_hnR : ∀ (j : ℕ), (0 : ℝ) < (↑(n j) : ℝ))
       (_hy' : ∀ (j : ℕ), t j * (↑(n j) : ℝ) = (↑(y j) : ℝ)) (_hσ₁ : |σ| ≤ (1 : ℤ)) (C : ℝ) (θ : ℝ)
-      (hC : (0 : ℝ) < C) (hθ : (0 : ℝ) < θ) (v₀ : ℝ) (τ : ℝ) (hv : (1 : ℝ) ≤ v₀)
-      (hτ : (0 : ℝ) < τ) (hcost : C * θ * τ + C * τ ^ ρ * v₀ ^ (2 : ℕ) ≤ η / (4 : ℝ)),
+      (_hC : (0 : ℝ) < C) (_hθ : (0 : ℝ) < θ) (v₀ : ℝ) (τ : ℝ) (_hv : (1 : ℝ) ≤ v₀)
+      (_hτ : (0 : ℝ) < τ) (_hcost : C * θ * τ + C * τ ^ ρ * v₀ ^ (2 : ℕ) ≤ η / (4 : ℝ)),
     let s : ℕ → ℕ := fun (j : ℕ) ↦ ⌊τ * (↑(ℓ j) : ℝ)⌋₊
     let N : ℕ → ℕ := fun (j : ℕ) ↦ ℓ j - (2 : ℕ) * s j
     ∀
@@ -161,7 +161,7 @@ private theorem upper_posvanish_symm_part1 (P : Measure (Config (1 : ℕ))) (μ 
           (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ))))
       (_hℓj : (1 : ℝ) ≤ Λ j ∧ (↑(ℓ j) : ℤ) = corColumn σ (r j) ∧ (↑(ℓ j) : ℝ) = Λ j * (↑(n j) :
           ℝ))
-      (hsj : (0 : ℝ) ≤ (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ∧ |upperForm μ ((↑(y j) : ℝ) /
+      (_hsj : (0 : ℝ) ≤ (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ∧ |upperForm μ ((↑(y j) : ℝ) /
           (↑(n j) : ℝ)) (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (point
           (corVtx σ (0 : ℤ) (1 : ℤ)))| ≤ corVertical μ σ - aux1 ∧ (A j * x j) ^ (2 : ℕ) *
           upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ≤ envelopeB μ ρ (A j * x
@@ -169,13 +169,13 @@ private theorem upper_posvanish_symm_part1 (P : Measure (Config (1 : ℕ))) (μ 
           j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ≤ upperWidth μ ρ (A j * x j) (n j) ((↑(y
           j) : ℝ) / (↑(n j) : ℝ)) ∧ upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))
           ≤ Cw * (↑(n j) : ℝ))
-      (hΛ₁ : (1 : ℝ) ≤ (1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (_hΛ₁ : (1 : ℝ) ≤ (1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
       (_hQ : (0 : ℝ) < envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
-      (hW : (0 : ℝ) < upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / ((1 : ℝ) +
+      (_hW : (0 : ℝ) < upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / ((1 : ℝ) +
           (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) (_hNj : (2 : ℕ) ≤ N j)
       (_hwC : w j ≤ Cw * (↑(n j) : ℝ)),
     let a : ℝ := (↑(s j) : ℝ) / (Λ j * (↑(n j) : ℝ))
-    ∀ (ha' : τ / (2 : ℝ) ≤ a ∧ a ≤ τ) (ha₀ : (0 : ℝ) ≤ a) (hΛp : (0 : ℝ) < Λ j)
+    ∀ (_ha' : τ / (2 : ℝ) ≤ a ∧ a ≤ τ) (_ha₀ : (0 : ℝ) ≤ a) (_hΛp : (0 : ℝ) < Λ j)
       (_hw : (0 : ℝ) < w j),
     let K : ℝ := C * θ * a + C * a ^ ρ * max (v₀ / x j) ((v₀ / x j) ^ (2 : ℕ))
     ∀ (_hK : K ≤ η / (4 : ℝ)),
@@ -302,8 +302,8 @@ theorem upper_posvanish_symm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 0))
     (hσ : (σ = 0 ∧ (∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (η : ℝ) (hη : 0 < η) :
@@ -319,8 +319,8 @@ theorem upper_posvanish_symm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let W (j : ℕ) := w j / Λ j
   let r (j : ℕ) := vtx (n j) (y j)
   let ℓ (j : ℕ) := max 1 (corColumn σ (r j)).toNat
-  have hσ' : (σ = 0 ∧ ((0 : ℝ) < 0 ∨ ∀ j, |p j| ≤ 7 / 8 * μ.1 (pt2 0 1))) ∨
-      ((0 : ℝ) = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) < |p j| ∧
+  have hσ' : (σ = 0 ∧ ((0 : ℝ) < 0 ∨ ∀ j, |p j| ≤ 7 / 8 * μ.val (pt2 0 1))) ∨
+      ((0 : ℝ) = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) < |p j| ∧
         (σ : ℝ) = SignType.sign (t j)) :=
     hσ.imp (fun ⟨h, hp⟩ => ⟨h, Or.inr hp⟩) (fun hp => ⟨rfl, hp⟩)
   obtain ⟨_, _, Cw, _, _, hCw, _, hsc⟩ := upper_strict_eventually F hF P hP μ hμ ρ hρ hρ'

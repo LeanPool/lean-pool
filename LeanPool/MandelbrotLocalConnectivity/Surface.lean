@@ -10,6 +10,7 @@ public import LeanPool.MandelbrotLocalConnectivity.FunnelHeight
 public import LeanPool.MandelbrotLocalConnectivity.WalksB
 public import LeanPool.MandelbrotLocalConnectivity.PlanarPairs
 public import LeanPool.MandelbrotLocalConnectivity.PrimitiveSize
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-! # The surfaces of [Jas26a, Sections 2 and 3] for an actual planar pair
 
@@ -1117,7 +1118,7 @@ lemma nullhomotopic_id {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ v ∈ P, v.im < M) :
   have m2 : ∀ q, F2 q ∈ Om P := fun q =>
     hi _
       (by
-        have h1 := q.1.2.1
+        have h1 := q.1.property.1
         have h2 := q.1.2.2
         have h3 := hgi q.2
         rw [e2]

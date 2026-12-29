@@ -181,7 +181,7 @@ theorem realMarkedParameterDirection_coordinate (a : Fin t → ℝ) (j : Fin d) 
       ∑ i, a i * (e.repr (markedQuotientDirection F v w marked t (Pi.single i 1)) j : ℝ) := by
   apply (congrArg (fun z => (e.baseChange ℝ).repr z j)
     (realMarkedParameterDirection_apply F v w marked t a)).trans
-  simp only [map_sum, map_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul,
+  simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul,
     realMarkedDirection, rationalLieInclusion_coordinates]
 
 theorem realMarkedParameterDirection_coordinate_le (a : Fin t → ℝ) {A B : ℝ}

@@ -10,6 +10,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Connected
 public import Mathlib.FieldTheory.IsPerfectClosure
 public import Mathlib.RingTheory.Localization.Pi
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Cohomology.Etale.ConnectedComponents
+public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
 
@@ -132,8 +133,8 @@ variable {f t s} {ξ : Z P} (z : ValuativeLift s ξ)
 
 lemma mem_fractionGraph {c} : (t, c) ∈ fractionGraph f ↔ f (numerator t) = f (denominator t) * c :=
   ⟨fun ⟨_, ⟨⟨_, rfl⟩, u⟩, _, h⟩ ↦ by
-  erw [← u.mul_right_inj, mul_left_comm, ← congr(_ * $h.2), ← map_mul, ← map_mul f.hom]
-  congr 1 with; exact (congr(_ * $h.1 _).trans (mul_rotate' ..)).symm, fun h ↦ ⟨_, ⟨⟨_, rfl⟩,
+  erw [← u.mul_right_inj, mul_left_comm, ← congr(_ * $(h).2), ← map_mul, ← map_mul f.hom]
+  congr 1 with; exact (congr(_ * $(h).1 _).trans (mul_rotate' ..)).symm, fun h ↦ ⟨_, ⟨⟨_, rfl⟩,
   (isCoprime_denominator_numerator ..).isUnit_of_dvd ⟨c, h⟩⟩, _, Prod.ext (.symm (mul_comm ..)) h⟩⟩
 
 /-- The space of places of z ∈ Z(∏O_j): maps f: ∏O_j → C, identified when they give the same point
@@ -141,11 +142,11 @@ f(z) and the same values (f a(t) : f b(t)), t ∈ P. -/
 def placeSpace : PointFunctor := by use fun C ↦ ULift (Quotient ⟨fun f g : _ ⟶ C ↦ Z.map f z.point =
   Z.map g z.point ∧ ∀ t, f (numerator t) * g (denominator t) = g (numerator t) * f (denominator
   t), by constructor <;> intros <;> grind [!isCoprime_denominator_numerator, IsCoprime]⟩), fun k ↦
-  ↾(⟨·.1.map' (· ≫ k) (by simp_all [← map_mul])⟩) <;> (repeat intro) <;> ext ⟨⟨⟩⟩ <;> rfl
+  ↾(⟨·.down.map' (· ≫ k) (by simp_all [← map_mul])⟩) <;> (repeat intro) <;> ext ⟨⟨⟩⟩ <;> rfl
 
 /-- For z ∈ Z(∏O_j), the map from the place space W to Z sending the class of f: ∏O_j → C to
 f(z) ∈ Z(C). -/
-def placeSpaceMap : placeSpace z ⟶ Z := ⟨fun _ ↦ ↾(·.1.lift _ fun _ _ ↦ And.left), by
+def placeSpaceMap : placeSpace z ⟶ Z := ⟨fun _ ↦ ↾(·.down.lift _ fun _ _ ↦ And.left), by
   intros; ext ⟨⟨⟩⟩; apply Z.map_comp_apply⟩
 
 variable {z} {R} [CommRing R] [IsLocalRing R] {q : Ideal P} [M : q.IsMaximal] (x : placeSpace z C)
@@ -177,7 +178,8 @@ def finiteSubring (y : killingPlaces z q C) :=
 /-- For an ideal J of D and a subring B of κ(q), the subfunctor of places vanishing on q that
 are finite on B and whose structure map from D kills J. -/
 def placesFiniteOn := zeroPoints ((killingPlaces ..).ι ≫ placeSpaceMap z ≫ s) J ⊓ ⟨fun _ ↦
-  {y | B ≤ finiteSubring z y}, fun k _ h _ i ↦ (h i).imp' (⟨_, placeGraph_map ·.2⟩) (by simp)⟩
+  {y | B ≤ finiteSubring z y}, fun k _ h _ i ↦ (h i).imp' (⟨_,
+      placeGraph_map ·.property⟩) (by simp)⟩
 
 variable {z J B x}
 
@@ -406,16 +408,21 @@ lemma IsLine.of_acyclic {Y ψ A E} {q : Y ⟶ TimesBNat.fst C ⋙ reprBy A} (e :
     |>.toEquiv.symm.bijective)).trans isBijective_induced)
   let S := mk _ _ (shortExact_induced Y).1
   have E z : S.f ≫ r z = r (F'.map g z - z) :=
-    hom_ext fun D x ↦ by erw [map_sub (r z D).hom', homOfValue_app,
-    homOfValue_app, homOfValue_app, congr($(hg.vert_inv.w) _ x.1), map_sub, F'.map_comp_apply]; rfl
+    hom_ext fun D x ↦ by
+      change (ConcreteCategory.hom ((r z).app D))
+        (FreeAddCommGroup.of _ - FreeAddCommGroup.of _) = _
+      erw [map_sub, homOfValue_app, homOfValue_app, homOfValue_app,
+        congr($(hg.vert_inv.w) _ x.1), map_sub, F'.map_comp_apply]
+      rfl
   have t y : S.g ≫ homOfValue (.restrict _ (_ ⋙ _)) q y = r (F'.map i y) := hom_ext fun D x ↦ by
     erw [homOfValue_app (c := .restrict ..) q y D, q.naturality_apply, homOfValue_app,
       ← F'.map_comp_apply, ← hi, e.inv_hom_id_app_apply]; aesop
   isBijective_reprBy_iff.2 ⟨⟨fun _ _ k ↦ h.1 (b.1 (t _ ▸ k ▸ t _)), (S.g ≫ · |> b.2 |>.elim fun z
     k ↦ (@h.2.1 z (sub_eq_zero.1 (b.1 (by simp [← E, k])))).imp fun _ _ ↦ (shortExact_induced
-    Y).2.3.1 _ _ (by aesop))⟩, (o · |> @Injective.subsingleton _ _ _ ((contravariant
+    Y).2.epi_g.left_cancellation _ _ (by aesop))⟩, (o · |> @Injective.subsingleton _ _ _
+        ((contravariant
     (shortExact_induced Y).2 _).f_injective_of_g_surjective fun m _ ↦ m.casesOn ((((mk₀_bijective
-    ..).2.comp b.2).comp h.2.2).forall.2 (⟨_, E · ▸ mk₀_comp_mk₀ ..⟩)) (⟨0, o · |>.1 _ ·⟩)))⟩
+    ..).2.comp b.2).comp h.2.2).forall.2 (⟨_, E · ▸ mk₀_comp_mk₀ ..⟩)) (⟨0, o · |>.allEq _ ·⟩)))⟩
 
 end
 
@@ -490,7 +497,7 @@ lemma perfectRing_monoidAlgebra G [AddCommMonoid.{0} G] [Module ℚ≥0 G] : Per
   <;> simp [← Nat.cast_smul_eq_nsmul ℚ≥0] <;> rfl)).trans (by aesop)).subst (RingEquiv.bijective _)⟩
 
 lemma isReduced_of_perfectRing : PerfectRing S p → IsReduced S :=
-    ((isReduced_iff_pow_one_lt p out).2 fun _ _ ↦ ·.1.1 (by simpa [NeZero.ne]))
+    ((isReduced_iff_pow_one_lt p out).2 fun _ _ ↦ ·.bijective_frobenius.1 (by simpa [NeZero.ne]))
 
 /-- Every Laurent polynomial over S is a polynomial in T plus a polynomial in T⁻¹ without
 constant term: S[T, T⁻¹] = S[T] + T⁻¹ S[T⁻¹], that is, H¹(ℙ¹, 𝒪) = 0. -/
@@ -509,7 +516,8 @@ lemma PerfectAlg.closed_under_widePushoutShape J : ObjectProperty.IsClosedUnderC
   _ _ _ (⟨fun B ↦ CommRingCat.ofHom (frobPow (natCast_eq_zero_of_algebra h B) 1), by
   aesop (add simp commAlgCatEquivUnder)⟩ : (commAlgCatEquivUnder ⟨S⟩).functor ⋙ Under.forget _ ⟶
       (commAlgCatEquivUnder (.of S)).functor ⋙ Under.forget _ )
-  (isoOfAppBijective _ (c.property · |>.1)).isIso_hom _ c.toColimitPresentation.isColimit _ _⟩⟩
+  (isoOfAppBijective _ (c.prop_diag_obj · |>.bijective_frobenius)).isIso_hom _
+      c.toColimitPresentation.isColimit _ _⟩⟩
 
 /-- The perfection of B/t, for p = 0 in S: a map e from B to a perfect S-algebra with e(t) = 0,
 through which every such map factors; e(r) = e(s) implies t ∣ r^{p^n} − s^{p^n} for some n,
@@ -524,9 +532,12 @@ lemma exists_perfection_quotient t : ∃ (c : PerfectAlg (p := p) S) (e : B →�
   have (B) [CommRing B] [Algebra S B] [Nontrivial B] :=
     of_eq_zero out (natCast_eq_zero_of_algebra h B)
   algebraize [(PerfectClosure.of Q p).comp (algebraMap S Q)]
-  use ⟨.of S (PerfectClosure Q p), inferInstance⟩, ⟨(PerfectClosure.of ..).comp (Ideal.Quotient.mk
-    _), by tauto⟩, @fun d φ _ ↦ by nontriviality d.obj; exists ⟨PerfectClosure.lift _ p _
-    (Ideal.Quotient.lift _ φ (by simp_all [mem_span_singleton'])), φ.commutes'⟩
+  use ⟨.of S (PerfectClosure Q p), inferInstance⟩, {
+      toRingHom := (PerfectClosure.of ..).comp (Ideal.Quotient.mk _)
+      commutes' := by tauto }, @fun d φ _ ↦ by nontriviality d.obj; exists {
+      toRingHom := PerfectClosure.lift _ p _
+        (Ideal.Quotient.lift _ φ.toRingHom (by simp_all [mem_span_singleton']))
+      commutes' := φ.commutes' }
   simpa [Q, PerfectClosure.of_apply, mk_eq_iff, iterate_frobenius, ← eq_zero_iff_dvd,
     (mkₐ_surjective S _).exists] using (isPRadical Q p).pow_mem'
 
@@ -539,7 +550,8 @@ lemma perfectRing_tensor [PerfectRing S p] (B D : PerfectAlg (p := p) S) :
     PerfectRing (B.obj ⊗[S] D.obj) p :=
   (PerfectAlg.closed_under_widePushoutShape h _).colimitsOfShape_le _ ⟨⟨_, _,
       (IsPushout.of_is_coproduct
-  (B.obj.binaryCofanIsColimit _) CommAlgCat.isInitialSelf).isColimit⟩, (·.rec ‹_› (·.rec B.2 D.2))⟩
+  (B.obj.binaryCofanIsColimit _) CommAlgCat.isInitialSelf).isColimit⟩, (·.rec ‹_›
+      (·.rec B.property D.property))⟩
 
 /-- For S perfect with p = 0 and f, g in a perfect S-algebra B, there are perfect S-algebras B₁,
 B₂ under B and B₀ with g ∣ f in B₁, f ∣ g in B₂ and B → B₁ × B₂ → B₀ → 0 exact as S-modules,
@@ -597,7 +609,8 @@ instance : IsScalarTower Ainf OFlat b := .of_compHom ..
 
 /-- For an O^♭-algebra b, the A_inf-linear map W(b) → b sending a Witt vector to its zeroth
 coefficient. -/
-def wittConstCoeff := (⟨constantCoeff, by tauto⟩ : wittFunctor.obj b →ₐ[Ainf] b).toLinearMap
+def wittConstCoeff := ({ toRingHom := constantCoeff, commutes' := by tauto } :
+  wittFunctor.obj b →ₐ[Ainf] b).toLinearMap
 
 lemma isSMulRegular_tensor_witt {𝒜} [AddCommGroup.{0} 𝒜] [Module Ainf 𝒜] (h :
   IsSMulRegular 𝒜 p) {b} : IsPerfectTorsionFree b → IsSMulRegular (𝒜 ⊗[Ainf] wittFunctor.obj b) p
@@ -637,9 +650,10 @@ lemma IsRelAffine.hasCohomDenseImage_of_lifts {X Y p Λ} (hp : @IsRelAffine X Y 
     (.of_horiz_isIso_mono ⟨(U.lift_ι (𝟙 _ ≫ _) fun | _, _, ⟨x, rfl⟩ => ⟨_, congr($(g.w).app _
     x)⟩).symm⟩)) (.of_top_le fun _ ⟨_, _, e⟩ _ ↦ ((isPullback_iff.1 g).2 _ _ _ e).imp (by aesop)))
     (.of_atlas (IsRelAffine.id_mem _) .of_top_le) U.ι (by tauto) (isRelAffine_zeroPoints (𝟙 (reprBy
-    A.obj)) ·.carrier) (ker ·.1.1 |>.1) .rfl (fun _ ↦ ⟨eq_of_zero_eq_one (by aesop)⟩) (fun _ i ↦
+    A.obj)) ·.carrier) (ker ·.down.hom' |>.toAddSubmonoid) .rfl (fun _ ↦ ⟨eq_of_zero_eq_one
+        (by aesop)⟩) (fun _ i ↦
     .of_preimage_le (hasPartitions_locConstCoeff.isCohomDense_partition _ i) (by exact {app _ :=
-    ↾(⟨⟨·.1⟩⟩)}) fun _ _ ↦ by apply Or.imp <;> use (span_singleton_le_iff_mem (ker _)).2) fun J T
+    ↾(⟨⟨·.down⟩⟩)}) fun _ _ ↦ by apply Or.imp <;> use (span_singleton_le_iff_mem (ker _)).2) fun J T
     g ↦ (J.exists_le_maximal T).elim fun q ⟨M, l⟩ ↦
     (A.property.exists_valuationSubring_atPrime q).2.2.elim
     fun _ ⟨_, _, O, _, _⟩ ↦ .of_bijective fun _ ↦ bijective_iff_has_inverse.2 ⟨fun ⟨f, z⟩ ↦
@@ -658,9 +672,10 @@ lemma IsCohomDense.of_affine_cover {Y Λ U J} [Finite.{1} J] {V : J → _} (r : 
   fun A y ↦ let G i := isPullback_iff.1 ((r i).isPullback (pointMap y))
   (IsRelAffine.hasCohomDenseImage_of_lifts (p := reprMap (ofHom (.pi fun i : {i // (V i).whisker _ ≤
     U} ↦ ((r i).snd _).unop.hom'))) (.map uliftCoyoneda _) fun _ f ↦ (h ..).elim fun i ⟨a, b⟩ ↦
-    ((G i).2 _ f ⟨_, b⟩ rfl).imp' (⟨ofHom (evalRingHom _ ⟨i, a⟩) ≫ ·.1⟩) (by tauto)).trans (U :=
+    ((G i).2 _ f ⟨_, b⟩ rfl).imp' (⟨ofHom (evalRingHom _ ⟨i, a⟩) ≫ ·.down⟩) (by tauto)).trans (U :=
     U.preimage (mapOnTests (pointMap y))) (hasPartitions_locConstCoeff.hasZariskiDescent (𝟙 _)
-    (by simp) (·.2.2) fun _ ⟨_, ⟨g⟩, rfl⟩ m M ↦ have ⟨_, ⟨i, rfl⟩, k⟩ := (Set.not_subset.1
+    (by simp) (·.property.isComparableRing) fun _ ⟨_, ⟨g⟩, rfl⟩ m M ↦ have ⟨_, ⟨i, rfl⟩,
+        k⟩ := (Set.not_subset.1
       (comap_ne_top g.hom M.out.1 ∘ (eq_top_mono · (span_single_eq_top _)) ∘ span_le.2))
     ⟨_, k, fun D ⟨l⟩ v ↦ (((evalRingHom _ i).liftOfSurjective (surjective _)).symm.surjective ⟨(g ≫
                                                          l).hom, by simp_all [le_iff_mem_imp_mem,

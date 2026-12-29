@@ -166,7 +166,8 @@ private theorem fold_cutoff {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d + 1) 
       have hA : M / ε ≤ (A : ℝ) :=
         (Real.le_coe_toNNReal _).trans (by
           exact_mod_cast (show (M / ε).toNNReal ≤ A from le_max_right _ _))
-      exact hbound.trans (((div_le_iff₀ hε).1 hA).trans (mul_le_mul_of_nonneg_left hεd A.2))
+      exact hbound.trans (((div_le_iff₀ hε).1 hA).trans
+          (mul_le_mul_of_nonneg_left hεd A.val_nonneg))
     · rw [hzero x hxC, norm_zero]
       positivity
   refine ⟨A, LipschitzWith.of_dist_le_mul fun x y => ?_⟩

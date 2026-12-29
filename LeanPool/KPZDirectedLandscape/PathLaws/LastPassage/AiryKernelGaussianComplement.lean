@@ -33,7 +33,7 @@ noncomputable section
 private def ai (x : ℝ) : ℝ :=
   let contour : {f : ℝ → ℂ // Integrable f} := ⟨airyVertical x 1,
     integrable_airyVertical x zero_lt_one⟩
-  (∫ t : ℝ, contour.1 t).re / (2 * Real.pi)
+  (∫ t : ℝ, contour.val t).re / (2 * Real.pi)
 
 private theorem ai_eq_physical (x : ℝ) : Integrable (airyVertical x 1) ∧
     Integrable (fun t : ℝ => (Complex.exp ((1 + (t : ℂ)*Complex.I)^3/3 -
@@ -72,7 +72,8 @@ private theorem ai_eq_vertical (x : ℝ) {c : ℝ} (hc : 0 < c) :
     Integrable (airyVertical x 1) ∧ Integrable (airyVertical x c) ∧
     ai x = (∫ t : ℝ, airyVertical x c t).re / (2 * Real.pi) := by
   refine ⟨integrable_airyVertical x zero_lt_one, integrable_airyVertical x hc, ?_⟩
-  rw [ai, (integral_airyVertical_eq x zero_lt_one hc).2.2]
+  change (∫ t : ℝ, airyVertical x 1 t).re / (2 * Real.pi) = _
+  rw [(integral_airyVertical_eq x zero_lt_one hc).2.2]
 
 private theorem exists_ai_exp_bound {c : ℝ} (hc : 0 < c) :
     (∀ x : ℝ, Integrable (airyVertical x 1) ∧ Integrable (airyVertical x c)) ∧

@@ -42,11 +42,11 @@ lemma cov_of {P : ℂ → ℂ} {h : ℝ} {Y : Set ℂ} (hY : IsOpen Y)
   obtain ⟨hm, hc⟩ := hc
   refine ⟨isOpen_S h, hd, ?_⟩
   have hO : IsOpen ((S h).domRestrict P ⁻¹' Y) := by
-    rw [show (S h).domRestrict P ⁻¹' Y = univ from eq_univ_of_forall fun z => hm z.2];
+    rw [show (S h).domRestrict P ⁻¹' Y = univ from eq_univ_of_forall fun z => hm z.property];
     exact isOpen_univ
   refine IsCoveringMapOn.of_isCoveringMap_restrictPreimage _ hY hO ?_
   let ψ : ((S h).domRestrict P ⁻¹' Y) ≃ₜ S h :=
-    ⟨⟨fun x => x.1, fun x => ⟨x, hm x.2⟩, fun _ => rfl, fun _ => rfl⟩, by fun_prop, by
+    ⟨⟨fun x => x.val, fun x => ⟨x, hm x.property⟩, fun _ => rfl, fun _ => rfl⟩, by fun_prop, by
       fun_prop⟩
   exact (IsCoveringMap.comp_homeomorph_iff (f := hm.restrict) ψ).2 hc
 
@@ -310,12 +310,12 @@ theorem hom_lift (hC : ∀ e, Cusp.Cov (P e) (S (h e)) Y) (a : Arc P h) {G : ℝ
   have hmem :
     ∀ x : unitInterval × Ioo (0 : ℝ) 1,
       ((x.1 : ℝ), (x.2 : ℝ)) ∈ Icc (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1 :=
-    fun x => ⟨x.1.2, x.2.2⟩
+    fun x => ⟨x.1.property, x.2.property⟩
   obtain ⟨Γ, k1, k2, k3, k4, -⟩ :=
     (hC a.e).homotopy (A := Ioo (0 : ℝ) 1) (H := fun x => G (x.1, x.2))
       (hG.comp_continuous (by fun_prop) hmem) (fun x => hGY (hmem x)) (f₀ := fun t => g₀ t)
-      (g1.comp_continuous continuous_subtypeVal fun t => t.2) (fun t => (g2 t t.2).1)
-      (fun t => by simpa using (g2 t t.2).2.symm)
+      (g1.comp_continuous continuous_subtypeVal fun t => t.property) (fun t => (g2 t t.property).1)
+      (fun t => by simpa using (g2 t t.property).2.symm)
   have k5 : ∀ t : Ioo (0 : ℝ) 1, Γ (0, t) = g₀ t := k4
   have near :
     ∀ t : Ioo (0 : ℝ) 1,
@@ -324,7 +324,7 @@ theorem hom_lift (hC : ∀ e, Cusp.Cov (P e) (S (h e)) Y) (a : Arc P h) {G : ℝ
     by
     have c1 : Continuous fun s : unitInterval => Γ (s, t) := by fun_prop
     have c2 : ∀ s ∈ (univ : Set unitInterval), ∃ i, P a.e (Γ (s, t)) ∈ P i '' S (h i / 2) :=
-      fun s _ => by rw [k3]; exact hs s s.2 t t.2 ht
+      fun s _ => by rw [k3]; exact hs s s.property t t.property ht
     have c3 : Γ (0, t) ∈ S (h a.e / 2) := by rw [k5]; exact h1
     exact
       stay H (e := a.e) (α := fun s : unitInterval => Γ (s, t)) isPreconnected_univ
@@ -340,7 +340,7 @@ theorem hom_lift (hC : ∀ e, Cusp.Cov (P e) (S (h e)) Y) (a : Arc P h) {G : ℝ
       a.L.d.continuousOn.comp c1.continuousOn fun s _ => k2 _
     have c2 :
       ∀ s ∈ (univ : Set unitInterval), ∃ i, P a.f (a.T (Γ (s, t))) ∈ P i '' S (h i / 2) :=
-      fun s _ => by rw [a.L.c _ (k2 _), k3]; exact hs s s.2 t t.2 ht
+      fun s _ => by rw [a.L.c _ (k2 _), k3]; exact hs s s.property t t.property ht
     have c3 : a.T (Γ (0, t)) ∈ S (h a.f / 2) := by rw [k5]; exact h1
     exact
       stay H (e := a.f) (α := fun s : unitInterval => a.T (Γ (s, t))) isPreconnected_univ c4
@@ -352,7 +352,7 @@ theorem hom_lift (hC : ∀ e, Cusp.Cov (P e) (S (h e)) Y) (a : Arc P h) {G : ℝ
   refine
     ⟨g, ?_, fun t ht => ⟨by rw [hg t ht]; exact k2 _, by rw [hg t ht, k3]; simp⟩, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : (Ioo (0 : ℝ) 1).domRestrict g = fun t => Γ (1, t) := by ext t; exact hg t t.2
+    have : (Ioo (0 : ℝ) 1).domRestrict g = fun t => Γ (1, t) := by ext t; exact hg t t.property
     rw [this]; fun_prop
   · filter_upwards [g3.eventually_lt_const
         (show (0 : ℝ) < h a.e / 2 by linarith [H.pos a.e]), Ioo_mem_nhdsGT one_pos,

@@ -112,7 +112,7 @@ theorem percolation_orientedArm_one_eq (p : unitInterval) (v : Vertex 1) :
     simp only [bernoulliMeasure_false, Finset.prod_const, Finset.card_insert_of_notMem
       (show e ∉ ({f} : Finset (Edge 1)) by simpa only [Finset.mem_singleton] using hef),
       Finset.card_singleton]
-    rw [ENNReal.ofReal_pow (sub_nonneg.2 p.2.2)]
+    rw [ENNReal.ofReal_pow (sub_nonneg.2 p.property.2)]
   have heq : orientedArm v 1 = Bᶜ := by
     ext ω
     constructor

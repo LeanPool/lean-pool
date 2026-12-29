@@ -106,7 +106,7 @@ private theorem integrate_limit
   refine Eq.trans ?_ h.symm
   apply integral_congr_ae
   filter_upwards with x
-  have hx : ((Set.inclusion hq x : Q) : Fin n → ℝ) ∈ (Q' : Set (Fin n → ℝ)) := x.2
+  have hx : ((Set.inclusion hq x : Q) : Fin n → ℝ) ∈ (Q' : Set (Fin n → ℝ)) := x.property
   simp only [f, dite_eq_left hx, Set.projIcc_of_mem zero_le_one
     (show (1 / 2 : ℝ) ∈ Set.Icc 0 1 by constructor <;> norm_num)]
 

@@ -410,8 +410,8 @@ theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace
       apply hC
       refine ⟨x, ?_, rfl⟩
       cases P
-      · exact subset_closure x.2
-      · exact x.2
+      · exact subset_closure x.property
+      · exact x.property
     have he (j : ℕ) :
         (∫ᵛ x : X, φ x * truncOpenCutoff k j (ut₀ x) ∂<•(m k)) =
           ∫ᵛ x : X, φ x * truncOpenCutoff k j (ut₀ x) ∂<•(m l) := by
@@ -468,7 +468,7 @@ theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace
       apply Capacity.ae_of_qe_of_diffuse (by linarith : 1 < p) (P.carrier Ω) hS hs
       refine isPolar_mono ?_ hqe
       rintro x ⟨y, hy, rfl⟩
-      refine ⟨y.2, fun he => hy ?_⟩
+      refine ⟨y.property, fun he => hy ?_⟩
       change (|ut₀ (y : Fin n → ℝ)| < k) ↔ (|ut (y : Fin n → ℝ)| < k)
       rw [← DMOP.DP1_abs_trunc_lt_iff hk hk le_rfl (ut₀ y),
         ← DMOP.DP1_abs_trunc_lt_iff hk hk le_rfl (ut y), he]

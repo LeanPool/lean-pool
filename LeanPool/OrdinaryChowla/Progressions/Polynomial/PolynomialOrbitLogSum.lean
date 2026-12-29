@@ -35,7 +35,7 @@ theorem PolynomialOrbit.logSum_normalized (g h : F.PolynomialOrbit w)
     (hg : F.polynomialOrbitEval w 0 g = 1) (hh : F.polynomialOrbitEval w 0 h = 1) :
     F.polynomialOrbitEval w 0 (g.logSum h) = 1 := by
   rw [F.polynomialOrbitEval_zero_iff_coefficient_zero] at hg hh ⊢
-  simp only [logSum_log, map_add, Finsupp.add_apply, hg, hh, add_zero]
+  simp only [logSum_log, map_add, add_apply, hg, hh, add_zero]
 
 end Erdos3.NilpotentLieFiltration
 

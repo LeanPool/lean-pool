@@ -124,13 +124,13 @@ theorem loop_quant_sub (hU : Uniformization) (hJI : JordanIndex) (hO : OuterBoun
         hPo hPb hPc hΓ
     (ι := {i : ℤ // ¬ (G.n : ℤ) ∣ i - 1}) (w := fun i => G.w i) (Δ := fun i => Δ i)
         (fun i => G.W_sub _ ⟨i, rfl⟩)
-    (fun i => (G.windData h i.2).gw) (fun i => hΔ1 i)
+    (fun i => (G.windData h i.property).gw) (fun i => hΔ1 i)
     (fun i => hΔ2 i)
     (fun i z hz b hb hnear => hsepc (G.sep hU hC hP (hΔ3 i hz) hb hnear))
     (fun i Φ ℓ hΦ hΦe hℓ hℓe u v b b' hu hv hb hb' e1 e2 hd =>
-      no_winding hJI (G.windData h i.2) (r := 1 / (4 * C)) (by positivity)
+      no_winding hJI (G.windData h i.property) (r := 1 / (4 * C)) (by positivity)
           (by rw [div_le_one (by positivity)]; linarith)
-        (fun b hb P hP h0 => G.inj_at_arm hC hb hP h0) hP hΦ hΦe hℓ hℓe (hvar G i i.2 ℓ hℓ
+        (fun b hb P hP h0 => G.inj_at_arm hC hb hP h0) hP hΦ hΦe hℓ hℓe (hvar G i i.property ℓ hℓ
             hℓe) (by push_cast; exact hcond) hu hv hb hb' e1 e2 hd)
   refine ⟨J, j1, j2, j3, j4, j5, j6, j7.trans ?_⟩
   rw [show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by norm_num, ← ENNReal.ofReal_mul (by norm_num)]
@@ -937,7 +937,7 @@ theorem transported_sat (F : CenterFacts) (hQ : Annul.RingQc) (hS : Annul.Schoen
   rw [hy, hwp] at hq
   have hn : 0 < X.k * X.nm := by rw [← hwp]; exact T.one_le_wordPeriod _
   have Y := Annul.dyn_of_quadLike hq hn (S.zero_mem _ _ ho)
-  have hG0 : Gr (X.ψ μ) 0 = 0 := by rw [← hy]; exact Gr_eq_zero (T.comp (w' ++ [i]) y).2
+  have hG0 : Gr (X.ψ μ) 0 = 0 := by rw [← hy]; exact Gr_eq_zero (T.comp (w' ++ [i]) y).property
   obtain ⟨K, th, D, Z, R, a, b, J₀, T', hR1, hR2, hR3, hJ, -, hpt⟩ :=
     H p ((le_max_left _ _).trans hp) X hch hk
   obtain ⟨Q, hQ1, h, q, O⟩ :=

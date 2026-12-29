@@ -5,6 +5,7 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import Mathlib.Algebra.Order.Star.Int
@@ -420,7 +421,7 @@ private abbrev ToricSpace.gluingCore : TopCat.GlueData.MkCore
     TopCat.ofHom
       { toFun := fun z =>
           ⟨ToricFan.Triangle.chartChange s t z,
-            (ToricFan.Triangle.chartChange s t).map_source z.2⟩
+            (ToricFan.Triangle.chartChange s t).map_source z.property⟩
         continuous_toFun :=
           (ToricFan.Triangle.chartChange s t).continuousOn.domRestrict.subtype_mk _ }
   V_id
@@ -430,14 +431,14 @@ private abbrev ToricSpace.gluingCore : TopCat.GlueData.MkCore
   t_id
     s := by
     funext z
-    exact Subtype.ext (ToricFan.Triangle.chartChange_self_apply s z.1)
+    exact Subtype.ext (ToricFan.Triangle.chartChange_self_apply s z.val)
   t_inter := by
     intro r s t z hz
-    exact ToricFan.Triangle.chartChange_inter r s t z.2 hz
+    exact ToricFan.Triangle.chartChange_inter r s t z.property hz
   cocycle r s t z
     hz :=
-    (ToricFan.Triangle.chartChange_cocycle r s t z.2
-        (ToricFan.Triangle.chartChange_inter r s t z.2 hz)).2
+    (ToricFan.Triangle.chartChange_cocycle r s t z.property
+        (ToricFan.Triangle.chartChange_inter r s t z.property hz)).2
 
 private abbrev ToricSpace.gluing : TopCat.GlueData :=
   TopCat.GlueData.mk' gluingCore
@@ -1386,7 +1387,7 @@ private def
   ⟨twistedTranslate C v x, by
     change time (twistedTranslate C v x) ∈ D
     rw [time_twistedTranslate]
-    exact x.2⟩
+    exact x.property⟩
 
 @[instance_reducible]
 private def
@@ -1417,7 +1418,8 @@ private theorem ToricSpace.tubeTranslate_holomorphic (C : ℂ → Matrix (Fin 2)
       (fun y : Tube D => twistedTranslate C v (y : Space)) x
   apply (contMDiffAt_subtype_iff (U := tubeOpen D) (f := twistedTranslate C v)).mpr
   exact
-    (twistedTranslate_holomorphic C v D.isOpen hC).contMDiffAt ((tubeOpen D).isOpen.mem_nhds x.2)
+    (twistedTranslate_holomorphic C v D.isOpen hC).contMDiffAt
+      ((tubeOpen D).isOpen.mem_nhds x.property)
 
 private def ToricSpace.torusCoordinates (x : Space) : ToricCharts.CoordinateSpace 3 :=
   ToricCharts.monomial (preferredTriangle x).rays ((parametrization (preferredTriangle x)).symm x)
@@ -1955,7 +1957,7 @@ private theorem CuspQuotient.proper_action (C : ℂ → Matrix (Fin 2) (Fin 2) �
   have hK' : IsCompact K' := (hK.union hL).image continuous_subtypeVal
   have hKt : ∀ x ∈ K', ‖ToricSpace.time x‖ < ε := by
     rintro _ ⟨x, _, rfl⟩
-    have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.2
+    have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.property
     simpa only [Metric.mem_ball, dist_zero_right] using hx
   have hfinite := ToricSpace.compact_translates_finite C hε hε1 hC hR hK' hKt
   have hinj : Function.Injective (fun g : LatticeGroup => g.toAdd) := fun _ _ h =>
@@ -2024,7 +2026,7 @@ private theorem CuspQuotient.projection_quotientMap (C : ℂ → Matrix (Fin 2) 
 private theorem CuspQuotient.projection_mem_disc (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (x : QuotientSpace C ε) : projection C ε x ∈ disc ε := by
   induction x using Quotient.inductionOn with
-  | h x => exact x.2
+  | h x => exact x.property
 
 private def
     CuspQuotient.baseMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (x : QuotientSpace C ε) :
@@ -2415,7 +2417,7 @@ private theorem
     (hxη : ‖ToricSpace.time (x : ToricSpace.Space)‖ ≤ η) :
     quotientMap C ε x ∈ quotientRepresentatives C ε η := by
   have hxt : ‖ToricSpace.time (x : ToricSpace.Space)‖ < ε := by
-    have hxε : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.2
+    have hxε : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.property
     simpa only [Metric.mem_ball, dist_zero_right] using hxε
   have ht : 0 < ‖ToricSpace.time (x : ToricSpace.Space)‖ :=
     norm_pos_iff.mpr ((ToricSpace.mem_openTorus_iff _).mp hx)
@@ -2482,14 +2484,14 @@ private theorem CuspQuotient.closedDisc_preimage_compact (C : ℂ → Matrix (Fi
 private theorem CuspQuotient.baseMap_proper (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε)
     (hε1 : ε < 1) (hC : ∀ i j, ContDiffOn ℂ ω (fun z => C z i j) (Metric.ball 0 ε))
     (hR : ToricSpace.SmallDrift C ε) : IsProperMap (baseMap C ε) := by
-  apply isProperMap_iff_isCompact_preimage.mpr
+  apply (isProperMap_iff_isCompact_preimage).mpr
   refine ⟨baseMap_continuous C ε, ?_⟩
   intro K hK
   rcases K.eq_empty_or_nonempty with rfl | hne
   · simp
   obtain ⟨t, ht, hmax⟩ := hK.exists_isMaxOn hne continuous_subtypeVal.norm.continuousOn
   have htε : ‖(t : ℂ)‖ < ε := by
-    have htball : (t : ℂ) ∈ Metric.ball 0 ε := t.2
+    have htball : (t : ℂ) ∈ Metric.ball 0 ε := t.property
     simpa only [Metric.mem_ball, dist_zero_right] using htball
   obtain ⟨η, htη, hηε⟩ := exists_between htε
   have hη : 0 < η := (norm_nonneg _).trans_lt htη
@@ -2600,7 +2602,7 @@ private theorem CuspQuotient.centralAffine_starConvex : StarConvex ℝ 0 central
 
 private instance CuspQuotient.centralAffine_connected : ConnectedSpace centralAffine :=
   isConnected_iff_connectedSpace.mp
-    ((centralAffine_starConvex.isPathConnected centralOrigin.2).isConnected)
+    ((centralAffine_starConvex.isPathConnected centralOrigin.property).isConnected)
 
 private def
     CuspQuotient.centralLift (ε : ℝ) (hε : 0 < ε) (s : ToricFan.Triangle) (z : centralAffine) :
@@ -2608,7 +2610,7 @@ private def
   ⟨ToricSpace.inclusion s z,
     by
     change ToricSpace.time (ToricSpace.inclusion s z) ∈ Metric.ball 0 ε
-    rw [ToricSpace.time_inclusion, z.2]
+    rw [ToricSpace.time_inclusion, z.property]
     simpa using hε⟩
 
 private theorem CuspQuotient.centralLift_continuous (ε : ℝ) (hε : 0 < ε) (s : ToricFan.Triangle) :
@@ -2633,7 +2635,7 @@ private theorem CuspQuotient.projection_centralChartMap (C : ℂ → Matrix (Fin
     (hε : 0 < ε) (s : ToricFan.Triangle) (z : centralAffine) :
     projection C ε (centralChartMap C ε hε s z) = 0 := by
   change ToricSpace.time (ToricSpace.inclusion s z) = 0
-  rw [ToricSpace.time_inclusion, z.2]
+  rw [ToricSpace.time_inclusion, z.property]
 
 private theorem CuspQuotient.centralChartMap_origin_shift (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (s : ToricFan.Triangle) (v : Fin 2 → ℤ) :

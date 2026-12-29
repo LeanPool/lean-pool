@@ -39,10 +39,10 @@ def directionalEnvironmentFutureVariables
     (ι : InteriorDirection → Bool → CoalescingTilt μ) (ω : Environment) :
     Sum {x : Lattice // x ∈ I}
       ({p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2} × InteriorDirection × Bool) → ℝ
-  | .inl x => ω x.1
+  | .inl x => ω x.val
   | .inr (p, ξ, right) =>
       _root_.LPP.GeodesicGeometry.directionalBusemannField
-        Bm Bp ι ξ right p.1.1 p.1.2 ω
+        Bm Bp ι ξ right p.val.1 p.val.2 ω
 
 /-- Forward measurability of both branches and independent product
 weights give backward independence of the canonical directional future
@@ -57,7 +57,7 @@ theorem directional_environment_future_indep_past_of_isForwardMeasurable
     ∀ I : Set Lattice,
       let F := directionalEnvironmentFutureVariables I Bm Bp ι
       let T := fun ω : Environment =>
-        fun x : {x : Lattice // ∀ z ∈ I, ¬ z ≤ x} => ω x.1
+        fun x : {x : Lattice // ∀ z ∈ I, ¬ z ≤ x} => ω x.val
       Measurable F ∧ Measurable T ∧ IndepFun F T (environmentLaw μ) := by
   classical
   intro I
@@ -66,9 +66,9 @@ theorem directional_environment_future_indep_past_of_isForwardMeasurable
     ({p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2} × InteriorDirection × Bool)
   let FutureVector := FutureIndex → ℝ
   let FutureWeights : Environment → {x : Lattice // x ∈ J} → ℝ :=
-    fun ω x => ω x.1
+    fun ω x => ω x.val
   let PastIndex := {x : Lattice // ∀ z ∈ I, ¬ z ≤ x}
-  let PastWeights : Environment → PastIndex → ℝ := fun ω x => ω x.1
+  let PastWeights : Environment → PastIndex → ℝ := fun ω x => ω x.val
   let F : Environment → FutureVector := directionalEnvironmentFutureVariables I Bm Bp ι
   -- The future weight set is disjoint from the strict past in the statement.
   have hDisjoint : Disjoint J {z : Lattice | ∀ x ∈ I, ¬ x ≤ z} := by
@@ -95,19 +95,19 @@ theorem directional_environment_future_indep_past_of_isForwardMeasurable
   have hConeMeas (u : Lattice) (hu : u ∈ J) :
       @Measurable Environment ({z : Lattice // u ≤ z} → ℝ)
         (MeasurableSpace.comap FutureWeights inferInstance) inferInstance
-        (fun ω z => ω z.1) := by
+        (fun ω z => ω z.val) := by
     let : MeasurableSpace Environment := MeasurableSpace.comap FutureWeights inferInstance
     apply measurable_pi_iff.mpr
     intro z
-    have hzJ : z.1 ∈ J := by
+    have hzJ : z.val ∈ J := by
       rcases hu with ⟨x, hxI, hxu⟩
-      exact ⟨x, hxI, le_trans hxu z.2⟩
-    exact (measurable_pi_apply (⟨z.1, hzJ⟩ : {x : Lattice // x ∈ J})).comp
+      exact ⟨x, hxI, le_trans hxu z.property⟩
+    exact (measurable_pi_apply (⟨z.val, hzJ⟩ : {x : Lattice // x ∈ J})).comp
       hFutureWeightMeas
   have hForwardLe (u : Lattice) (hu : u ∈ J) :
       forwardWeightSigma u ≤ MeasurableSpace.comap FutureWeights inferInstance := by
     change MeasurableSpace.comap
-      (fun ω : Environment => fun z : {x : Lattice // u ≤ x} => ω z.1)
+      (fun ω : Environment => fun z : {x : Lattice // u ≤ x} => ω z.val)
       inferInstance ≤ MeasurableSpace.comap FutureWeights inferInstance
     exact (hConeMeas u hu).comap_le
   -- Both the original root weights and every selected increment are measurable
@@ -119,8 +119,8 @@ theorem directional_environment_future_indep_past_of_isForwardMeasurable
     intro a
     cases a with
     | inl x =>
-        have hxJ : x.1 ∈ J := ⟨x.1, x.2, le_rfl⟩
-        exact (measurable_pi_apply (⟨x.1, hxJ⟩ : {x : Lattice // x ∈ J})).comp
+        have hxJ : x.val ∈ J := ⟨x.val, x.property, le_rfl⟩
+        exact (measurable_pi_apply (⟨x.val, hxJ⟩ : {x : Lattice // x ∈ J})).comp
           hFutureWeightMeas
     | inr q =>
         rcases q with ⟨⟨⟨x, y⟩, hxI, hxy⟩, ξ, right⟩
@@ -148,11 +148,11 @@ theorem directional_environment_future_indep_past_of_isForwardMeasurable
         inferInstance inferInstance FutureWeights := by
     apply measurable_pi_iff.mpr
     intro x
-    exact measurable_environment_eval x.1
+    exact measurable_environment_eval x.val
   have hPastAmbient : Measurable PastWeights := by
     apply measurable_pi_iff.mpr
     intro x
-    exact measurable_environment_eval x.1
+    exact measurable_environment_eval x.val
   have hFambient : Measurable F :=
     hFMeas.mono hFutureAmbient.comap_le le_rfl
   exact ⟨hFambient, hPastAmbient,
@@ -183,7 +183,7 @@ theorem directional_backward_independence_of_environment_marginal
         ({p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2} × InteriorDirection × Bool) → ℝ :=
     directionalEnvironmentFutureVariables I Bm Bp ι
   let T : Environment → {x : Lattice // ∀ z ∈ I, ¬ z ≤ x} → ℝ :=
-    fun ω x => ω x.1
+    fun ω x => ω x.val
   obtain ⟨hFMeas, hTMeas, hEnvInd⟩ :=
     directional_environment_future_indep_past_of_isForwardMeasurable μ Bm Bp ι hForward I
   let f : ProcessSample → _ := F ∘ processEnvironment

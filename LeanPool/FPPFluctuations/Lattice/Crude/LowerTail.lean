@@ -31,7 +31,7 @@ theorem crude_measure_free_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     ∃ B a : ℝ, 0 < B ∧ 0 < a ∧
       ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ p x : Vertex 1,
-        P {ω | (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖} ≤
+        P {ω | (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖} ≤
           ENNReal.ofReal (B * Real.exp (-a * ‖point x - point p‖)) := by
   obtain ⟨K, hK, htail⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -61,7 +61,7 @@ theorem crude_measure_free_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     refine ((measure_mono ?_).trans (htail P hP p x hpx (a * r) hv)).trans ?_
     · intro ω hω
       have hlo := (hmean P hP μ hμ p x hpx).1
-      change (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * r at hω
+      change (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * r at hω
       exact hscale.trans_lt ((by linarith only [hlo, hω] :
         ε * r < -((passageTime ω p x : ℝ) - ∫ w, (passageTime w p x : ℝ) ∂P)).trans_le
           (neg_le_abs _))
@@ -80,7 +80,7 @@ theorem crude_measure_bad_annulus (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (p : Vertex 1) (n : ℕ),
         P {ω | ∃ x : Vertex 1, (n : ℝ) ≤ ‖point x - point p‖ ∧
           ‖point x - point p‖ ≤ n + 1 ∧
-          (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖} ≤
+          (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖} ≤
           ENNReal.ofReal (B * Real.exp (-a * n)) := by
   classical
   obtain ⟨B, a, hB, ha, hp⟩ := crude_measure_free_lower F hW hε
@@ -91,11 +91,11 @@ theorem crude_measure_bad_annulus (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let Bad (x : Vertex 1) :=
     {ω | (n : ℝ) ≤ ‖point x - point p‖ ∧
       ‖point x - point p‖ ≤ n + 1 ∧
-      (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖}
+      (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖}
   have hbad (x : Vertex 1) : P (Bad x) ≤ ENNReal.ofReal (B * Real.exp (-a * n)) := by
     by_cases hx : (n : ℝ) ≤ ‖point x - point p‖
     · have hsubset : Bad x ⊆
-          {ω | (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖} :=
+          {ω | (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖} :=
         fun _ hw => hw.2.2
       refine ((measure_mono hsubset).trans (hp P hP μ hμ p x)).trans ?_
       apply ENNReal.ofReal_le_ofReal

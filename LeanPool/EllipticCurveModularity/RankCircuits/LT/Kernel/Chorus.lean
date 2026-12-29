@@ -46,7 +46,7 @@ private lemma common {B : J → End ℂ E} {S : Set J}
   let N := M ⊓ eigenspace (B i) c
   have candidate : N ∈ candidates := by
     refine ⟨inf_le_left.trans sub,
-      ⟨z, ⟨z.2, mem_eigenspace_iff.mpr
+      ⟨z, ⟨z.property, mem_eigenspace_iff.mpr
         (congrArg Subtype.val (mem_eigenspace_iff.mp hz))⟩, fun e => nz (Subtype.ext e)⟩,
       fun j hj y hy => ⟨st j hj y hy.1, mem_eigenspace_iff.mpr ?_⟩⟩
     rw [comm i hi j hj, mem_eigenspace_iff.mp hy.2, map_smul]
@@ -94,8 +94,9 @@ lemma chorus {L : E →ₗ[ℂ] H} (inj : Function.Injective L)
   let U := {x : E | ‖L x‖ = 1 ∧ P (L x) ≠ 0 ∧ ∀ i ∈ S, ∃ c : ℂ, B i x = c • x}
   obtain ⟨s,u,orth,maximal⟩ := maximal_family U (fun x y => ⟪L x,L y⟫_ℂ = 0)
   refine ⟨s, Subtype.val,
-    ⟨fun x => (u x.2).1, fun x y ne => orth x.2 y.2 (fun e => ne (Subtype.ext e))⟩,
-    fun x => (u x.2).2.2, fun x => (u x.2).2.1, ?_⟩
+    ⟨fun x => (u x.property).1,
+        fun x y ne => orth x.property y.property (fun e => ne (Subtype.ext e))⟩,
+    fun x => (u x.property).2.2, fun x => (u x.property).2.1, ?_⟩
   -- Restrict to the perpendicular. Only need exclude nonzero eigenvalues there.
   let V := ⨅ x : s, (ℂ ∙ L x.val)ᗮ
   have mem y : y ∈ V ↔ ∀ x : s, ⟪L x.val, y⟫_ℂ = 0 := by
@@ -106,7 +107,7 @@ lemma chorus {L : E →ₗ[ℂ] H} (inj : Function.Injective L)
   have := cl.completeSpace_coe
   have stable y (hy : y ∈ V) : P y ∈ V := by
     refine (mem _).mpr fun x => ?_
-    obtain ⟨c,e⟩ := (u x.2).2.2 p pm
+    obtain ⟨c,e⟩ := (u x.property).2.2 p pm
     calc
       _ = ⟪P (L x.val), y⟫_ℂ := (symm _ _).symm
       _ = 0 := by rw [pull, e, map_smul, inner_smul_left, (mem _).mp hy x, mul_zero]
@@ -133,7 +134,7 @@ lemma chorus {L : E →ₗ[ℂ] H} (inj : Function.Injective L)
   have stableW i (hi : i ∈ S) x (hx : x ∈ W) : B i x ∈ W := by
     refine ⟨(mem _).mpr (fun y => ?_), (memR _).mpr ?_⟩
     · obtain ⟨j,hj,a⟩ := adj i hi
-      obtain ⟨c,e⟩ := (u y.2).2.2 j hj
+      obtain ⟨c,e⟩ := (u y.property).2.2 j hj
       rw [a,e,map_smul,inner_smul_left,(mem _).mp hx.1 y,mul_zero]
     · have eigen : B p x = μ • x := inj (by
         rw [← pull,map_smul]
@@ -145,7 +146,7 @@ lemma chorus {L : E →ₗ[ℂ] H} (inj : Function.Injective L)
       congrArg Subtype.val (mem_eigenspace_iff.mp ym)
     obtain ⟨x,hx⟩ := rg y.val
     rw [e] at hx
-    refine ⟨x,⟨hx.symm ▸ V.smul_mem μ y.2, hx.symm ▸ R.smul_mem μ ((memR _).mpr e)⟩, ?_⟩
+    refine ⟨x,⟨hx.symm ▸ V.smul_mem μ y.property, hx.symm ▸ R.smul_mem μ ((memR _).mpr e)⟩, ?_⟩
     intro xe
     rw [xe, map_zero] at hx
     exact yn (Subtype.ext ((smul_eq_zero.mp hx.symm).resolve_left nz))

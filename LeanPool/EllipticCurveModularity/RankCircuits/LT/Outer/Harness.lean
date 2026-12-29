@@ -66,7 +66,7 @@ private lemma artin (top : a.den = o.axle) (ac : AllComplex J) :
       map_mul' := fun g h => o.tone_mul (top.le g.prop) (top.le h.prop) }
   have c : Continuous ψ :=
     ((o.local_rho.comp (fun c : Cube => glow (o.cantor.val c))).continuous).comp
-      continuous_subtype_val
+      continuous_subtypeVal
   have frange : (Set.range ψ).Finite :=
     (Set.finite_range (fun c : Cube => glow (o.cantor.val c))).subset (by
       rintro _ ⟨g,rfl⟩; exact ⟨o.ρ g,rfl⟩)

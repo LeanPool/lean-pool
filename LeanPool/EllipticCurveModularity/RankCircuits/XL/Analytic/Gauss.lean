@@ -258,7 +258,7 @@ lemma val_exp (v : AbsoluteValue ℂ ℝ) (r : ℚ) :
   have e := congrArg (fun y : ℚ => (y : ℂ)) (Rat.den_mul_eq_num r)
   push_cast at e
   apply val_root v r.den_pos.ne'
-  rw [← Complex.exp_nat_mul, mul_left_comm (r.den : ℂ), e, mul_comm,
+  rw [← Complex.exp_natCast_mul, mul_left_comm (r.den : ℂ), e, mul_comm,
     Complex.exp_int_mul_two_pi_mul_I]
 
 lemma gauss_line (hv : IsNonarchimedean v)

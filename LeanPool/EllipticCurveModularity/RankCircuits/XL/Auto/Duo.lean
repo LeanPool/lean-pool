@@ -161,7 +161,7 @@ lemma continuous_diag (h : Continuous χ) : Continuous (diag χ) :=
   continuous_iff.mpr ⟨continuous_ig.comp (KA.continuous_diagA.comp h),continuous_id⟩
 
 lemma continuous_incl : Continuous (incl χ) :=
-  continuous_iff.mpr ⟨continuous_subtype_val,continuous_const⟩
+  continuous_iff.mpr ⟨continuous_subtypeVal,continuous_const⟩
 
 end Duo
 

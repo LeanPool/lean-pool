@@ -283,8 +283,8 @@ lemma rowPhi_moment (X : Setting m) (b : ℝ) {s W θ : ℝ} (hs : 0 < s) (hW : 
       filter_upwards [hae] with ω hω
       rw [rowPhi_of_le h, profileFun_eq_iSup _ hW hW (hVc ω)]
       refine iSup_congr fun u => iSup_congr fun v => ?_
-      rw [hω u (gridPair_first_subset_chainSlab hs.le i j k u.2) v
-        (gridPair_second_subset_chainSlab hs.le i j k v.2), slabTime_gridPair]
+      rw [hω u (gridPair_first_subset_chainSlab hs.le i j k u.property) v
+        (gridPair_second_subset_chainSlab hs.le i j k v.property), slabTime_gridPair]
     calc ∫⁻ ω, ENNReal.ofReal (Real.exp (rowPhi s W i j k (V ω) / θ)) ∂X.P
         = ∫⁻ ω, ENNReal.ofReal (Real.exp ((⨆ (u : (gridPair s W i j k).first)
             (v : (gridPair s W i j k).second),

@@ -245,7 +245,7 @@ theorem W_neg (hn : n < 0) : A.W n = ⊥ := by
   change a = 0
   apply F.repr.injective
   ext i
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   have := F.mem_W_iff.mp ha i
   rwa [L.Bdd_neg (by omega), Submodule.mem_bot] at this
 
@@ -258,7 +258,8 @@ theorem coordPoly_smul_self [DecidableEq ι] (p : k[X]) (i j : ι) :
     F.coordPoly i (p • F j) = if j = i then p else 0 := by
   rw [← IsScalarTower.algebraMap_smul (R := k[X]) L.R]
   change L.poly (F.repr _ i) = _
-  simp only [map_smul, repr_self, Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+  simp only [map_smul, repr_self, smul_apply, smul_eq_mul, Finsupp.single_apply,
+    eq_comm (a := i) (b := j)]
   split <;> simp
 
 namespace BuildBasis
@@ -292,7 +293,6 @@ theorem basis_apply (i : ι) : basis b c hc h i = b i := by
   apply (basis b c hc h).repr.injective
   ext j
   rw [Basis.repr_self, Finsupp.single_apply, basis_repr, h, Pi.single_apply]
-  rw [eq_comm (a := i)]
 
 end
 end BuildBasis
@@ -314,7 +314,8 @@ def regCoord : A.reg →ₗ[k[X]] (ι → k[X]) where
     ext i : 1
     change F.coordPoly i (p • (x:A)) = p * F.coordPoly i x
     apply L.injective
-    rw [map_mul, F.algebraMap_coordPoly x.2, F.algebraMap_coordPoly (A.reg.smul_mem x.2 p)]
+    rw [map_mul, F.algebraMap_coordPoly x.property,
+        F.algebraMap_coordPoly (A.reg.smul_mem x.property p)]
     rw [← IsScalarTower.algebraMap_smul (R := k[X]) L.R p (x:A), map_smul]
     rfl
 
@@ -322,7 +323,7 @@ def regCoord : A.reg →ₗ[k[X]] (ι → k[X]) where
 def regBasis : Basis ι k[X] A.reg :=
   letI := F.finiteIndex
   BuildBasis.basis (fun i => ⟨F i, F.mem_reg i⟩) F.regCoord
-    (fun x y h => Subtype.ext <| F.coordPoly_injective x.2 y.2 (congrFun h))
+    (fun x y h => Subtype.ext <| F.coordPoly_injective x.property y.property (congrFun h))
     (by
       classical
       intro i
@@ -364,7 +365,7 @@ theorem WCoord_injective : Function.Injective (F.WCoord n) := by
   by_cases hj : j < (n - F.wt i + 1).toNat
   · exact congrFun h ⟨i,j,hj⟩
   have hzero (a : A.W n) : (F.coordPoly i a).coeff j = 0 :=
-    coeff_eq_zero_of_degree_lt (lt_of_lt_of_le (mem_degreeLT.mp (F.coordPoly_mem a.2 i))
+    coeff_eq_zero_of_degree_lt (lt_of_lt_of_le (mem_degreeLT.mp (F.coordPoly_mem a.property i))
       (Nat.cast_le.mpr (not_lt.mp hj)))
   rw [hzero, hzero]
 
@@ -444,7 +445,7 @@ theorem mul_mem_W_iff {p : k[X]} (hp : p ≠ 0) (ha : a ∈ A.reg) :
   intro i
   obtain ⟨f,hf⟩ := F.mem_reg_iff.mp ha i
   rw [IsScalarTower.algebraMap_apply k[X] L.R A, ← Algebra.smul_def,
-    map_smul, Finsupp.smul_apply, smul_eq_mul, ← hf, ← map_mul,
+    map_smul, smul_apply, smul_eq_mul, ← hf, ← map_mul,
     L.algebraMap_mem_Bdd, L.algebraMap_mem_Bdd]
   by_cases h : f = 0
   · simp [h]

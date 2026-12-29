@@ -78,8 +78,8 @@ theorem cost_eq_of_le {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} {κ
       omega
     have hv0 := h.vertex k (Finset.mem_Icc.mpr ⟨hk1, by omega⟩)
     have hv1 := h.vertex (k + 1) (Finset.mem_Icc.mpr ⟨by omega, hk2⟩)
-    have he : (⟨s(q.1.1 (k + κ), q.1.1 (k + κ + 1)), q.2.1 (k + κ)⟩ : Edge) =
-        ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ := by
+    have he : (⟨s(q.val.1 (k + κ), q.val.1 (k + κ + 1)), q.property.1 (k + κ)⟩ : Edge) =
+        ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ := by
       apply Subtype.ext
       change s(_, _) = s(_, _)
       rw [hv0, show k + κ + 1 = (k + 1) + κ by omega, hv1]
@@ -117,7 +117,7 @@ theorem copyWalk_tracking_ae
     letI := worldMeasurableSpace π.U BlockLabel
     ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c (completionWorld π L κ x)) u -
-        (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c (completionWorld π L κ x)).1.2 u •
+        (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c (completionWorld π L κ x)).val.2 u •
           copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
   let := worldMeasurableSpace π.U BlockLabel
   let := worldMeasurableSpace π.U (Bool × ℤ)
@@ -127,14 +127,15 @@ theorem copyWalk_tracking_ae
   have hcomp := hshift.comp hlaw
   have htrack : ∀ᵐ q ∂(P.prod (Measure.infinitePi π.U.law)), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint ((cond c.isB π.roadB.rule π.roadA.rule) q) u -
-        ((cond c.isB π.roadB.rule π.roadA.rule) q).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 :=
+        ((cond c.isB π.roadB.rule π.roadA.rule) q).val.2 u • copyDirection g c)‖ ≤
+            (g.s : ℝ) / 1000 :=
         by
     cases hb : c.isB
     · simpa [copyDirection, hb] using π.roadA.tracking
     · simpa [copyDirection, hb] using π.roadB.tracking
   have hgrid : ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift -
-        (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
+        (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
     filter_upwards [hcomp.quasiMeasurePreserving.ae htrack] with x hx u
     have hu := hx u
     rw [← tracking_translateWalk n (copyDirection g c) _ c.shift u] at hu
@@ -150,15 +151,15 @@ theorem mem_retained_primary_of_tracking (g : RoadGeometry f) (n : ℕ+) (L : �
 ParametrizedWalk)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint w u - (1 / (n : ℝ)) • toPlane (0 : ℤ × ℤ)
     -
-      w.1.2 u • directionA g)‖ ≤ (g.s : ℝ) / 1000) (j : ℤ) :
-    (⟨s(w.1.1 j, w.1.1 (j + 1)), w.2.1 j⟩ : Edge) ∈ retainedEdges g n L .primary := by
+      w.val.2 u • directionA g)‖ ≤ (g.s : ℝ) / 1000) (j : ℤ) :
+    (⟨s(w.val.1 j, w.val.1 (j + 1)), w.property.1 j⟩ : Edge) ∈ retainedEdges g n L .primary := by
   have h := htrack ((j : ℝ) + 1 / 2)
   rw [walkPoint_intCast_add_half, toPlane_zero', smul_zero, sub_zero] at h
-  have hmid : edgeMidpoint (⟨s(w.1.1 j, w.1.1 (j + 1)), w.2.1 j⟩ : Edge) =
-      midpoint ℝ (toPlane (w.1.1 j)) (toPlane (w.1.1 (j + 1))) := edgeMidpoint_eq rfl
+  have hmid : edgeMidpoint (⟨s(w.val.1 j, w.val.1 (j + 1)), w.property.1 j⟩ : Edge) =
+      midpoint ℝ (toPlane (w.val.1 j)) (toPlane (w.val.1 (j + 1))) := edgeMidpoint_eq rfl
   have hs0 : 0 < (g.s : ℝ) := Rat.cast_pos.mpr g.s_pos
   have h2 := (abs_abCoord_sub_le g _ _ _ h).2
-  let e : Edge := ⟨s(w.1.1 j, w.1.1 (j + 1)), w.2.1 j⟩
+  let e : Edge := ⟨s(w.val.1 j, w.val.1 (j + 1)), w.property.1 j⟩
   change |abCoord g ((1 / (n : ℝ)) • edgeMidpoint e) 1| ≤ 3 * (g.s : ℝ) / 5
   dsimp only [e]
   rw [hmid]
@@ -173,32 +174,34 @@ theorem long_weights_agree {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) •
       walkPoint (copyWalk π (longRoad g n) (completionWorld π L .primary x)) u -
         (1 / (n : ℝ)) • toPlane (longRoad g n).shift -
-        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u •
+        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u •
           copyDirection g (longRoad g n))‖ ≤ (g.s : ℝ) / 1000) {j : ℤ}
     (hj : j ∈ Finset.Ico
       ⌊cutParameter (copyWalk π (longRoad g n) (completionWorld π L .primary x)) ((e : ℝ) - 2)⌋
       ⌈lastParameter (copyWalk π (longRoad g n) (completionWorld π L .primary x)) ((e : ℝ) + 2)⌉) :
     (completionWorld π L (.offer m c) x).1
-        ⟨s((copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 j,
-            (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 (j + 1)),
-          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).2.1 j⟩ =
+        ⟨s((copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 j,
+            (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 (j + 1)),
+          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).property.1 j⟩ =
       (completionWorld π L .primary x).1
-        ⟨s((copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 j,
-            (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 (j + 1)),
-          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).2.1 j⟩ := by
+        ⟨s((copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 j,
+            (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 (j + 1)),
+          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).property.1 j⟩ := by
   have hAB : (e : ℝ) - 2 < (e : ℝ) + 2 := by linarith
   set w := copyWalk π (longRoad g n) (completionWorld π L .primary x) with hw
   have hmid := walk_midpoint_mem g n hK (longRoad g n) w hAB.le htrack hj
-  have hem : edgeMidpoint (⟨s(w.1.1 j, w.1.1 (j + 1)), w.2.1 j⟩ : Edge) ∈
+  have hem : edgeMidpoint (⟨s(w.val.1 j, w.val.1 (j + 1)), w.property.1 j⟩ : Edge) ∈
       copyTube g n (longRoad g n) ((e : ℝ) - 2) ((e : ℝ) + 2) := by
-    rw [edgeMidpoint_eq (rfl : (⟨s(w.1.1 j, w.1.1 (j + 1)), w.2.1 j⟩ : Edge).1 = _)]
+    rw [edgeMidpoint_eq (rfl : (⟨s(w.val.1 j, w.val.1 (j + 1)), w.property.1 j⟩ : Edge).val = _)]
     exact hmid
-  have h1 : (⟨s(w.1.1 j, w.1.1 (j + 1)), w.2.1 j⟩ : Edge) ∈ retainedEdges g n L .primary := by
+  have h1 : (⟨s(w.val.1 j, w.val.1 (j + 1)),
+      w.property.1 j⟩ : Edge) ∈ retainedEdges g n L .primary := by
     refine mem_retained_primary_of_tracking g n L w ?_ j
     intro u
     have := htrack u
     rwa [longRoad_shift, copyDirection_longRoad] at this
-  have h2 : (⟨s(w.1.1 j, w.1.1 (j + 1)), w.2.1 j⟩ : Edge) ∈ retainedEdges g n L (.offer m c) :=
+  have h2 : (⟨s(w.val.1 j, w.val.1 (j + 1)),
+      w.property.1 j⟩ : Edge) ∈ retainedEdges g n L (.offer m c) :=
     mem_retained_offer_of_mem_tube g n L hL m c he hem
   change mixConfig (retainedEdges g n L (.offer m c)) x.1 (x.2 (.offer m c, none)).2 _ =
     mixConfig (retainedEdges g n L .primary) x.1 (x.2 (.primary, none)).2 _
@@ -216,12 +219,12 @@ theorem excess_agree {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (L : 
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) •
       walkPoint (copyWalk π (longRoad g n) (completionWorld π L .primary x)) u -
         (1 / (n : ℝ)) • toPlane (longRoad g n).shift -
-        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u •
+        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u •
           copyDirection g (longRoad g n))‖ ≤ (g.s : ℝ) / 1000)
     (hKs : 4 * latticeConstant g ≤ (g.s : ℝ) * n) (u : ℝ)
-    (hu1 : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u)
+    (hu1 : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u)
     (u' : ℝ) (huu' : u ≤ u')
-    (hu'2 : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u' ≤ (e : ℝ) + 2) :
+    (hu'2 : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u' ≤ (e : ℝ) + 2) :
     forwardExcess f.h n (completionWorld π L (.offer m c) x).1
         (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x))
         (u + longShift π L (.offer m c) e x) (u' + longShift π L (.offer m c) e x) =

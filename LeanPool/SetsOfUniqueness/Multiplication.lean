@@ -88,12 +88,12 @@ theorem rajchman_tendsto_aux (G : ℤ → ℂ) (hG : Tendsto G cofinite (𝓝 0)
 
 /-- The difference in (6.1) is a series over the frequencies of `φ`. -/
 theorem rajchman_hasSum_aux (φ : Wiener) (S : PF) (x : 𝕋) (N : ℕ) :
-    HasSum (fun k : ℤ => coeff φ k * fourier k x *
-        (∑ n ∈ Finset.Icc (-(N : ℤ)) N, S (n - k) * fourier (n - k) x -
-          ∑ n ∈ Finset.Icc (-(N : ℤ)) N, S n * fourier n x))
+    HasSum (fun k : ℤ => coeff φ k * AddCircle.fourier k x *
+        (∑ n ∈ Finset.Icc (-(N : ℤ)) N, S (n - k) * AddCircle.fourier (n - k) x -
+          ∑ n ∈ Finset.Icc (-(N : ℤ)) N, S n * AddCircle.fourier n x))
       (partialSum (φ • S : PF) N x - ev φ x * partialSum S N x) := by
   have h1 : HasSum (fun k : ℤ => ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-      coeff φ k * S (n - k) * fourier n x) (partialSum (φ • S : PF) N x) := by
+      coeff φ k * S (n - k) * AddCircle.fourier n x) (partialSum (φ • S : PF) N x) := by
     rw [partialSum_apply]
     exact hasSum_sum fun n _ => (hasSum_smul_apply φ S n).mul_right _
   convert h1.sub ((hasSum_ev φ x).mul_right (partialSum S N x)) using 1
@@ -101,8 +101,8 @@ theorem rajchman_hasSum_aux (φ : Wiener) (S : PF) (x : 𝕋) (N : ℕ) :
   rw [partialSum_apply, mul_sub, Finset.mul_sum]
   congr 1
   refine Finset.sum_congr rfl fun n _ => ?_
-  have e : (fourier n x : ℂ) = fourier k x * fourier (n - k) x := by
-    rw [← fourier_add, add_sub_cancel]
+  have e : (AddCircle.fourier n x : ℂ) = AddCircle.fourier k x * AddCircle.fourier (n - k) x := by
+    rw [← AddCircle.fourier_add, add_sub_cancel]
   rw [e]; ring
 
 /-- (6.1) Rajchman's theorem on formal multiplication: if `∑ |n| |φ̂(n)| < ∞`, the partial sums of
@@ -110,23 +110,23 @@ theorem rajchman_hasSum_aux (φ : Wiener) (S : PF) (x : 𝕋) (N : ℕ) :
 theorem rajchman (φ : Wiener) (hφ : Summable fun n : ℤ => |(n : ℝ)| * ‖coeff φ n‖) (S : PF)
     (x : 𝕋) :
     Tendsto (fun N : ℕ => partialSum (φ • S : PF) N x - ev φ x * partialSum S N x) atTop (𝓝 0) := by
-  have hn (m : ℤ) : ‖S m * fourier m x‖ = ‖S m‖ := by
-    rw [norm_mul, fourier_apply, Circle.norm_coe, mul_one]
-  have hS : Tendsto (fun m : ℤ => S m * fourier m x) cofinite (𝓝 0) := by
+  have hn (m : ℤ) : ‖S m * AddCircle.fourier m x‖ = ‖S m‖ := by
+    rw [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, mul_one]
+  have hS : Tendsto (fun m : ℤ => S m * AddCircle.fourier m x) cofinite (𝓝 0) := by
     rw [tendsto_zero_iff_norm_tendsto_zero]
     simpa only [hn, norm_zero] using (tendsto_cofinite S).norm
   have h := tendsto_tsum_of_dominated_convergence (𝓕 := atTop)
-    (f := fun (N : ℕ) (k : ℤ) => coeff φ k * fourier k x *
-      (∑ n ∈ Finset.Icc (-(N : ℤ)) N, S (n - k) * fourier (n - k) x -
-        ∑ n ∈ Finset.Icc (-(N : ℤ)) N, S n * fourier n x)) (g := fun _ => 0)
+    (f := fun (N : ℕ) (k : ℤ) => coeff φ k * AddCircle.fourier k x *
+      (∑ n ∈ Finset.Icc (-(N : ℤ)) N, S (n - k) * AddCircle.fourier (n - k) x -
+        ∑ n ∈ Finset.Icc (-(N : ℤ)) N, S n * AddCircle.fourier n x)) (g := fun _ => 0)
     (hφ.mul_left (2 * ‖S‖)) (fun k => ?_) (Eventually.of_forall fun N k => ?_)
   · rw [tsum_zero] at h
     exact h.congr fun N => (rajchman_hasSum_aux φ S x N).tsum_eq
   · simpa only [mul_zero] using (rajchman_tendsto_aux _ hS k).const_mul
-      (coeff φ k * fourier k x)
-  · rw [norm_mul, norm_mul, fourier_apply, Circle.norm_coe, mul_one]
+      (coeff φ k * AddCircle.fourier k x)
+  · rw [norm_mul, norm_mul, AddCircle.fourier_apply, Circle.norm_coe, mul_one]
     calc _ ≤ ‖coeff φ k‖ * (2 * |(k : ℝ)| * ‖S‖) :=
-          mul_le_mul_of_nonneg_left (rajchman_bound_aux (fun m => S m * fourier m x) ‖S‖
+          mul_le_mul_of_nonneg_left (rajchman_bound_aux (fun m => S m * AddCircle.fourier m x) ‖S‖
             (fun m => (hn m).trans_le (norm_apply_le S m)) N k) (norm_nonneg _)
       _ = _ := by ring
 

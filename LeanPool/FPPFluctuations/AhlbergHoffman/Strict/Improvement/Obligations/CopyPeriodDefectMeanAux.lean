@@ -108,14 +108,16 @@ theorem ae_covariance (π : RoadPair P g n) (c : RoadCopy Λ)
       π.U.law))) :
     ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ (j : ℤ) (z : ℤ × ℤ),
       toPlane z = (n : ℝ) • ((j : ℝ) • copyDirection g c) → ∃ k : ℤ,
-        (∀ m : ℤ, (copyWalk π c x).1.1 (m + k) = (copyWalk π c (worldShift π.U z x)).1.1 m + z) ∧
-        (∀ t : ℝ, (copyWalk π c x).1.2 (t + k) = (copyWalk π c (worldShift π.U z x)).1.2 t + j) :=
+        (∀ m : ℤ, (copyWalk π c x).val.1 (m + k) = (copyWalk π c (worldShift π.U z x)).val.1 m +
+            z) ∧
+        (∀ t : ℝ, (copyWalk π c x).val.2 (t + k) = (copyWalk π c (worldShift π.U z x)).val.2 t +
+            j) :=
           by
   filter_upwards [hqin.quasiMeasurePreserving.ae R.covariance] with x hx j z hz
   obtain ⟨k, hk1, hk2⟩ := hx j z hz
   refine ⟨k, fun m => ?_, fun t => ?_⟩
   · rw [hrule, hrule, copyInput_worldShift π c z j hz x]
-    change (R.rule (copyInput π c x)).1.1 (m + k) + c.shift = _ + c.shift + z
+    change (R.rule (copyInput π c x)).val.1 (m + k) + c.shift = _ + c.shift + z
     rw [hk1 m]
     abel
   · rw [hrule, hrule, copyInput_worldShift π c z j hz x]
@@ -125,8 +127,9 @@ theorem ae_covariance (π : RoadPair P g n) (c : RoadCopy Λ)
 translated world.
 -/
 theorem defect_reindex (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (z : ℤ × ℤ) (j k : ℤ)
-    (hv : ∀ m : ℤ, (copyWalk π c x).1.1 (m + k) = (copyWalk π c (worldShift π.U z x)).1.1 m + z)
-    (hc : ∀ t : ℝ, (copyWalk π c x).1.2 (t + k) = (copyWalk π c (worldShift π.U z x)).1.2 t + j) :
+    (hv : ∀ m : ℤ, (copyWalk π c x).val.1 (m + k) = (copyWalk π c (worldShift π.U z x)).val.1 m + z)
+    (hc : ∀ t : ℝ, (copyWalk π c x).val.2 (t + k) = (copyWalk π c (worldShift π.U z x)).val.2 t +
+        j) :
     occurrenceDefect f.h n x.1 (copyWalk π c x) (copyCut π c x j) (copyCut π c x (j + 1)) =
       occurrenceDefect f.h n (worldShift π.U z x).1 (copyWalk π c (worldShift π.U z x))
         (copyCut π c (worldShift π.U z x) 0) (copyCut π c (worldShift π.U z x) 1) := by
@@ -145,8 +148,8 @@ translated world.
 -/
 theorem potential_cut_reindex (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (z : ℤ × ℤ)
   (j k : ℤ)
-    (hv : ∀ m : ℤ, (copyWalk π c x).1.1 (m + k) = (copyWalk π c (worldShift π.U z x)).1.1 m + z)
-    (hc : ∀ t : ℝ, (copyWalk π c x).1.2 (t + k) = (copyWalk π c (worldShift π.U z x)).1.2 t + j)
+    (hv : ∀ m : ℤ, (copyWalk π c x).val.1 (m + k) = (copyWalk π c (worldShift π.U z x)).val.1 m + z)
+    (hc : ∀ t : ℝ, (copyWalk π c x).val.2 (t + k) = (copyWalk π c (worldShift π.U z x)).val.2 t + j)
     (t : ℝ) :
     occurrencePotential f.h n x.1 (copyWalk π c x) (copyCut π c x (t + j)) =
       occurrencePotential f.h n (worldShift π.U z x).1 (copyWalk π c (worldShift π.U z x))
@@ -160,18 +163,18 @@ finite set containing
 both endpoint vertices. -/
 theorem occurrencePotential_le (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk) (u :
 ℝ)
-    (S : Finset (ℤ × ℤ)) (h0 : p.1.1 ⌊u⌋ ∈ S) (h1 : p.1.1 (⌊u⌋ + 1) ∈ S) :
+    (S : Finset (ℤ × ℤ)) (h0 : p.val.1 ⌊u⌋ ∈ S) (h1 : p.val.1 (⌊u⌋ + 1) ∈ S) :
     occurrencePotential h n ω p u ≤ 2 * ∑ v ∈ S, potential h n ω v := by
   have hθ0 : 0 ≤ u - (⌊u⌋ : ℝ) := Int.self_sub_floor u ▸ Int.fract_nonneg u
   have hθ1 : u - (⌊u⌋ : ℝ) ≤ 1 := (Int.self_sub_floor u ▸ (Int.fract_lt_one u).le)
   have a0 : ENNReal.ofReal (1 - (u - ⌊u⌋)) ≤ 1 := ENNReal.ofReal_le_one.2 (by linarith)
   have a1 : ENNReal.ofReal (u - ⌊u⌋) ≤ 1 := ENNReal.ofReal_le_one.2 hθ1
-  have b0 : potential h n ω (p.1.1 ⌊u⌋) ≤ ∑ v ∈ S, potential h n ω v :=
+  have b0 : potential h n ω (p.val.1 ⌊u⌋) ≤ ∑ v ∈ S, potential h n ω v :=
     Finset.single_le_sum (f := fun v => potential h n ω v) (fun _ _ => zero_le) h0
-  have b1 : potential h n ω (p.1.1 (⌊u⌋ + 1)) ≤ ∑ v ∈ S, potential h n ω v :=
+  have b1 : potential h n ω (p.val.1 (⌊u⌋ + 1)) ≤ ∑ v ∈ S, potential h n ω v :=
     Finset.single_le_sum (f := fun v => potential h n ω v) (fun _ _ => zero_le) h1
   calc occurrencePotential h n ω p u
-      ≤ 1 * potential h n ω (p.1.1 ⌊u⌋) + 1 * potential h n ω (p.1.1 (⌊u⌋ + 1)) :=
+      ≤ 1 * potential h n ω (p.val.1 ⌊u⌋) + 1 * potential h n ω (p.val.1 (⌊u⌋ + 1)) :=
         add_le_add (mul_le_mul_left a0 _) (mul_le_mul_left a1 _)
     _ ≤ ∑ v ∈ S, potential h n ω v + ∑ v ∈ S, potential h n ω v := by
         rw [one_mul, one_mul]

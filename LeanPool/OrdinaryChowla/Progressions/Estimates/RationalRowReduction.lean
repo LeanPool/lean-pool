@@ -344,7 +344,7 @@ theorem rational_sum_cost_le_exp (m H : ℕ) {p : ℝ} (hp : 0 ≤ p) (a c : ℕ
     (hH : (H : ℝ) ≤ Real.exp ((p + 2) ^ a)) (hm : (m : ℝ) ≤ (p + 2) ^ c) :
     (((m + 1) * H ^ m : ℕ) : ℝ) ≤ Real.exp ((p + 2) ^ (a + c + 1)) := by
   have hpower := pow_le_pow_left₀ (Nat.cast_nonneg H) hH m
-  rw [← Real.exp_nat_mul] at hpower
+  rw [← Real.exp_natCast_mul] at hpower
   have hone : 1 + (p + 2) ^ a ≤ (p + 2) ^ (a + 1) := by
     have ha : (1 : ℝ) ≤ (p + 2) ^ a := one_le_pow₀ (by linarith)
     calc
@@ -413,8 +413,7 @@ theorem mulVec_surjective_of_independent_rows [Finite ι] (A : Matrix ι κ ℚ)
   change Function.Surjective A.mulVecLin
   apply LinearMap.range_eq_top.mp
   apply Submodule.eq_top_of_finrank_eq
-  change A.rank = Module.finrank ℚ (ι → ℚ)
-  rw [hA.rank_matrix, Module.finrank_pi]
+  rw [Matrix.finrank_range_mulVecLin, hA.rank_matrix, Module.finrank_pi]
 
 theorem exists_independent_defining_rows (A : Matrix ι κ ℚ) :
     ∃ r : ℕ, r ≤ Fintype.card ι ∧ ∃ rows : Fin r → ι,
@@ -433,7 +432,7 @@ theorem exists_independent_defining_rows (A : Matrix ι κ ℚ) :
     exact hli
   refine ⟨r, ?_, rows, ?_, mulVec_surjective_of_independent_rows _ hind, ?_⟩
   · change Module.finrank ℚ (Submodule.span ℚ (Set.range A.row)) ≤ Fintype.card ι
-    rw [← A.rank_eq_finrank_span_row]
+    rw [A.finrank_span_range_row]
     exact A.rank_le_card_height
   · intro i j hij
     apply hind.injective

@@ -64,7 +64,7 @@ theorem cutoff_qe_signed {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   apply Capacity.ae_of_qe_of_diffuse hp S hS hd
   refine isPolar_mono ?_ h
   rintro x ⟨y, hy, rfl⟩
-  exact ⟨y.2, hy⟩
+  exact ⟨y.property, hy⟩
 
 /-- A bounded Lipschitz composition times a smooth test gives an admissible bounded product jet. -/
 theorem cutoff_product {n : ℕ} (P : Problem)

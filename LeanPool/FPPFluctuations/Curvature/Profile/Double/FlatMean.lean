@@ -46,12 +46,12 @@ theorem flat_mean_nonneg_posPart_le_of_useful_of_inputs
     (h_strictConvex_timeConstant_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-          StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+          StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
           ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-            |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+            |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights
             P F)

@@ -112,7 +112,7 @@ variable {X G : Over S} {e : ∀ z, mk (η z) ⟶ X} (he : IsSeparatingFamily (e
 include he
 
 lemma hom_ext [IsSeparated G.hom] {f g : X ⟶ G} (h : ∀ z, e z ≫ f = e z ≫ g) : f = g := have := he.1
-  have := he.2.surjective _ _ (congr($(lift_ι _ <| h ·).1))
+  have := he.2.surjective _ _ (congr($(lift_ι _ <| h ·).left))
   by ext; exact ext_of_isDominant_of_isSeparated G.hom (by simp) _ congr($(condition f g).left)
 
 /-- Let e_z, p_z be complex points of S-schemes X, G over the same η_z, with X reduced and the e_z

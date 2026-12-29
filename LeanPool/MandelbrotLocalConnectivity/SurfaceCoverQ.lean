@@ -53,7 +53,7 @@ structure Fol {m : ℕ} (X : Fin m → ℝ) (q : Fin m → ℂ → ℂ) (L : Set
   meas_pos : Measurable pos
   Dm_sub : ∀ z ∈ Dm, z.2 ∈ Ioo (0 : ℝ) 1
   Dm_U : ∀ z ∈ Dm, g (vp (pos z)) ∈ U
-  vp_pos : ∀ z ∈ Dm, vp (pos z) = q z.1.1.1.1 (z.1.1.1.2 + z.2 * Complex.I)
+  vp_pos : ∀ z ∈ Dm, vp (pos z) = q z.1.1.val.1 (z.1.1.val.2 + z.2 * Complex.I)
   inj : InjOn pos Dm
 
 /-- `|A v|² ≤ ...` for the composition with a multiplication -/
@@ -79,7 +79,7 @@ variable {m : ℕ} {X : Fin m → ℝ} {q : Fin m → ℂ → ℂ} {L : Set (Fin
 def ν (X : Fin m → ℝ) (L : Set (Fin m × ℝ)) (e : ℕ) : Measure (L × Fin e) :=
   ((lm X).comap (↑)).prod Measure.count
 /-- the point of the rectangle -/
-def pt (z : (L × Fin e) × ℝ) : ℂ := z.1.1.1.2 + z.2 * Complex.I
+def pt (z : (L × Fin e) × ℝ) : ℂ := z.1.1.val.2 + z.2 * Complex.I
 
 variable (L e) in
 lemma sbl (hL : MeasurableSet L) : StandardBorelSpace (L × Fin e) := by
@@ -93,20 +93,20 @@ instance fin_ν : SFinite (ν X L e) := by
 /-- integrals over the leaves -/
 lemma int_ν (hL : MeasurableSet L) {F : Fin m × Fin e → ℝ → ℝ≥0∞}
     (hF : ∀ u, Measurable (F u)) (h0 : ∀ a i x, (a, x) ∉ L → F (a, i) x = 0) :
-    ∫⁻ ℓ, F (ℓ.1.1.1, ℓ.2) ℓ.1.1.2 ∂(ν X L e) = ∑ a, ∑ i, ∫⁻ x in Ioo 0 (X a), F (a, i) x :=
+    ∫⁻ ℓ, F (ℓ.1.val.1, ℓ.2) ℓ.1.val.2 ∂(ν X L e) = ∑ a, ∑ i, ∫⁻ x in Ioo 0 (X a), F (a, i) x :=
   by
   classical
   have m1 : Measurable fun u : (Fin m × Fin e) × ℝ => F u.1 u.2 :=
     measurable_from_prod_countable_right hF
-  have m2 : Measurable fun ℓ : L × Fin e => F (ℓ.1.1.1, ℓ.2) ℓ.1.1.2 :=
-    m1.comp (f := fun ℓ : L × Fin e => (((ℓ.1.1.1, ℓ.2), ℓ.1.1.2) : (Fin m × Fin e) × ℝ))
+  have m2 : Measurable fun ℓ : L × Fin e => F (ℓ.1.val.1, ℓ.2) ℓ.1.val.2 :=
+    m1.comp (f := fun ℓ : L × Fin e => (((ℓ.1.val.1, ℓ.2), ℓ.1.val.2) : (Fin m × Fin e) × ℝ))
       (by fun_prop)
   let G : Fin m × ℝ → ℝ≥0∞ := fun ℓ => ∑ i, F (ℓ.1, i) ℓ.2
   have hG : Measurable G :=
     Finset.measurable_fun_sum _ fun i _ =>
       m1.comp (f := fun ℓ : Fin m × ℝ => (((ℓ.1, i), ℓ.2) : (Fin m × Fin e) × ℝ))
         (by fun_prop)
-  have e1 : ∫⁻ ℓ, F (ℓ.1.1.1, ℓ.2) ℓ.1.1.2 ∂(ν X L e) = ∫⁻ ℓ : L, G ℓ ∂((lm X).comap (↑)) :=
+  have e1 : ∫⁻ ℓ, F (ℓ.1.val.1, ℓ.2) ℓ.1.val.2 ∂(ν X L e) = ∫⁻ ℓ : L, G ℓ ∂((lm X).comap (↑)) :=
     by
     rw [ν, lintegral_prod _ m2.aemeasurable]
     refine lintegral_congr fun ℓ => ?_
@@ -124,10 +124,10 @@ lemma int_ν (hL : MeasurableSet L) {F : Fin m × Fin e → ℝ → ℝ≥0∞}
 /-- integrals over the leaves as integrals over the rectangles -/
 lemma int_eq (hL : MeasurableSet L) {f : (Fin m × Fin e) × ℂ → ℝ≥0∞} (hf : Measurable f)
     (h0 : ∀ a i ζ, (a, ζ.re) ∉ L → f ((a, i), ζ) = 0) :
-    ∫⁻ z, f ((z.1.1.1.1, z.1.2), pt z) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) =
+    ∫⁻ z, f ((z.1.1.val.1, z.1.2), pt z) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) =
       ∑ a, ∑ i, ∫⁻ ζ in Bx (X a), f ((a, i), ζ) :=
   by
-  have hm : Measurable fun z : (L × Fin e) × ℝ => f ((z.1.1.1.1, z.1.2), pt z) :=
+  have hm : Measurable fun z : (L × Fin e) × ℝ => f ((z.1.1.val.1, z.1.2), pt z) :=
     hf.comp (by unfold pt; fun_prop)
   let F : Fin m × Fin e → ℝ → ℝ≥0∞ := fun u x =>
     ∫⁻ y in Ioo (0 : ℝ) 1, f (u, (x : ℂ) + y * Complex.I)
@@ -139,8 +139,8 @@ lemma int_eq (hL : MeasurableSet L) {f : (Fin m × Fin e) × ℂ → ℝ≥0∞}
       by fun_prop
     exact (hf.comp h3).lintegral_prod_right' (ν := volume.restrict (Ioo (0 : ℝ) 1))
   have h1 :
-    ∫⁻ z, f ((z.1.1.1.1, z.1.2), pt z) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) =
-      ∫⁻ ℓ, F (ℓ.1.1.1, ℓ.2) ℓ.1.1.2 ∂(ν X L e) :=
+    ∫⁻ z, f ((z.1.1.val.1, z.1.2), pt z) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) =
+      ∫⁻ ℓ, F (ℓ.1.val.1, ℓ.2) ℓ.1.val.2 ∂(ν X L e) :=
     lintegral_prod _ hm.aemeasurable
   rw [h1, int_ν hL hF fun a i x hx => ?_]
   · exact
@@ -172,8 +172,8 @@ lemma Df_det (a : Fin m) (ζ : ℂ) : (Df X q g a ζ).det = dt X q g a ζ := com
 include Y
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
-lemma pt_mem {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) : pt z ∈ Bx (X z.1.1.1.1) :=
-  ⟨by have h1 : z.1.1.1.2 ∈ Ioo 0 (X z.1.1.1.1) := Y.L_sub z.1.1.2
+lemma pt_mem {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) : pt z ∈ Bx (X z.1.1.val.1) :=
+  ⟨by have h1 : z.1.1.val.2 ∈ Ioo 0 (X z.1.1.val.1) := Y.L_sub z.1.1.property
       simpa [pt] using h1, by simpa [pt] using Y.Dm_sub z hz⟩
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
@@ -223,12 +223,13 @@ lemma sp_meas (a : Fin m) : Measurable (sp X q g a) :=
         ((Y.qq_meas a).prodMk ((measurable_deriv (q a)).mul_const Complex.I))).norm
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
-lemma qq_pos {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) : qq X q z.1.1.1.1 (pt z) = Y.vp (Y.pos z) := by
+lemma qq_pos {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) : qq X q z.1.1.val.1 (pt z) =
+    Y.vp (Y.pos z) := by
   classical
   rw [Y.vp_pos z hz]; exact ite_eq_left (Y.pt_mem hz)
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
-lemma dt_pos {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) : 0 < dt X q g z.1.1.1.1 (pt z) := by
+lemma dt_pos {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) : 0 < dt X q g z.1.1.val.1 (pt z) := by
   rw [dt, Y.qq_pos hz]
   have := (Y.det _ (Y.Dm_U z hz)).1
   have h2 := norm_pos_iff.2 (Y.deriv_ne (Y.pt_mem hz))
@@ -236,23 +237,23 @@ lemma dt_pos {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) : 0 < dt X q g z.1.1.1.
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
 lemma sp_le {z : (L × Fin e) × ℝ} (hz : z ∈ Y.Dm) :
-    sp X q g z.1.1.1.1 (pt z) ^ 2 ≤ κ * dt X q g z.1.1.1.1 (pt z) :=
+    sp X q g z.1.1.val.1 (pt z) ^ 2 ≤ κ * dt X q g z.1.1.val.1 (pt z) :=
   by
   rw [dt, sp, Y.qq_pos hz]
   have h2 := (Y.det _ (Y.Dm_U z hz)).2
   have h3 :=
-    (fderiv ℝ g (Y.vp (Y.pos z))).le_opNorm (deriv (q z.1.1.1.1) (pt z) * Complex.I)
+    (fderiv ℝ g (Y.vp (Y.pos z))).le_opNorm (deriv (q z.1.1.val.1) (pt z) * Complex.I)
   rw [norm_mul, Complex.norm_I, mul_one] at h3
   calc
-    _ ≤ (‖fderiv ℝ g (Y.vp (Y.pos z))‖ * ‖deriv (q z.1.1.1.1) (pt z)‖) ^ 2 := by gcongr
-    _ = ‖fderiv ℝ g (Y.vp (Y.pos z))‖ ^ 2 * ‖deriv (q z.1.1.1.1) (pt z)‖ ^ 2 := by ring
-    _ ≤ (κ * (fderiv ℝ g (Y.vp (Y.pos z))).det) * ‖deriv (q z.1.1.1.1) (pt z)‖ ^ 2 := by
+    _ ≤ (‖fderiv ℝ g (Y.vp (Y.pos z))‖ * ‖deriv (q z.1.1.val.1) (pt z)‖) ^ 2 := by gcongr
+    _ = ‖fderiv ℝ g (Y.vp (Y.pos z))‖ ^ 2 * ‖deriv (q z.1.1.val.1) (pt z)‖ ^ 2 := by ring
+    _ ≤ (κ * (fderiv ℝ g (Y.vp (Y.pos z))).det) * ‖deriv (q z.1.1.val.1) (pt z)‖ ^ 2 := by
       gcongr
     _ = _ := by ring
 
 omit Y in
 /-- the chart of the leaves -/
-def θ (z : (L × Fin e) × ℝ) : (Fin m × Fin e) × ℂ := ((z.1.1.1.1, z.1.2), pt z)
+def θ (z : (L × Fin e) × ℝ) : (Fin m × Fin e) × ℂ := ((z.1.1.val.1, z.1.2), pt z)
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
 lemma θ_emb : MeasurableEmbedding (θ : (L × Fin e) × ℝ → (Fin m × Fin e) × ℂ) := by
@@ -268,7 +269,7 @@ lemma θ_emb : MeasurableEmbedding (θ : (L × Fin e) × ℝ → (Fin m × Fin e
 omit [PolishSpace Sg] [BorelSpace Sg] in
 /-- the area form -/
 lemma dtz_meas :
-    Measurable fun z : (L × Fin e) × ℝ => ENNReal.ofReal (dt X q g z.1.1.1.1 (pt z)) :=
+    Measurable fun z : (L × Fin e) × ℝ => ENNReal.ofReal (dt X q g z.1.1.val.1 (pt z)) :=
   by
   have h1 : Measurable fun u : (Fin m × Fin e) × ℂ => dt X q g u.1.1 u.2 :=
     measurable_from_prod_countable_right fun a => Y.dt_meas a.1
@@ -276,7 +277,7 @@ lemma dtz_meas :
 
 omit [PolishSpace Sg] [BorelSpace Sg] in
 lemma spz_meas :
-    Measurable fun z : (L × Fin e) × ℝ => ENNReal.ofReal (sp X q g z.1.1.1.1 (pt z)) :=
+    Measurable fun z : (L × Fin e) × ℝ => ENNReal.ofReal (sp X q g z.1.1.val.1 (pt z)) :=
   by
   have h1 : Measurable fun u : (Fin m × Fin e) × ℂ => sp X q g u.1.1 u.2 :=
     measurable_from_prod_countable_right fun a => Y.sp_meas a.1
@@ -294,7 +295,7 @@ lemma area₀ {Dom : Set ((L × Fin e) × ℝ)} (hD : MeasurableSet Dom) (hDm : 
     AS (A ∩ Y.pos '' Dom) =
       ∫⁻ z in Dom ∩ Y.pos ⁻¹' A,
         ENNReal.ofReal
-          (dt X q g z.1.1.1.1 (pt z)) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) :=
+          (dt X q g z.1.1.val.1 (pt z)) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) :=
   by
   classical
   set G : Sg → ℂ := fun z => g (Y.vp z) with hG
@@ -337,18 +338,18 @@ lemma area₀ {Dom : Set ((L × Fin e) × ℝ)} (hD : MeasurableSet Dom) (hDm : 
   have hC : MeasurableSet C := Y.θ_emb.measurableSet_image.2 hB
   let T : Fin m → Fin e → Set ℂ := fun a i => {ζ | ((a, i), ζ) ∈ C}
   have hT : ∀ a i, MeasurableSet (T a i) := fun a i => hC.preimage measurable_prodMk_left
-  have hTs : ∀ a i, ∀ ζ ∈ T a i, ∃ z ∈ B, z.1.1.1.1 = a ∧ z.1.2 = i ∧ pt z = ζ :=
+  have hTs : ∀ a i, ∀ ζ ∈ T a i, ∃ z ∈ B, z.1.1.val.1 = a ∧ z.1.2 = i ∧ pt z = ζ :=
     by
     rintro a i ζ ⟨z, hz, e⟩
     simp only [θ, Prod.mk.injEq] at e
     exact ⟨z, hz, e.1.1, e.1.2, e.2⟩
   have hTB : ∀ a i, T a i ⊆ Bx (X a) := fun a i ζ hζ => by
     obtain ⟨z, hz, rfl, rfl, rfl⟩ := hTs a i ζ hζ; exact Y.pt_mem (hBD hz)
-  have hgq : ∀ z ∈ B, g (q z.1.1.1.1 (pt z)) = G (Y.pos z) := fun z hz => by
+  have hgq : ∀ z ∈ B, g (q z.1.1.val.1 (pt z)) = G (Y.pos z) := fun z hz => by
     rw [hG]
     simp only; rw [Y.vp_pos z (hBD hz)]; rfl
   have hinj :
-    ∀ z ∈ B, ∀ z' ∈ B, g (q z.1.1.1.1 (pt z)) = g (q z'.1.1.1.1 (pt z')) → z = z' :=
+    ∀ z ∈ B, ∀ z' ∈ B, g (q z.1.1.val.1 (pt z)) = g (q z'.1.1.val.1 (pt z')) → z = z' :=
     fun z hz z' hz' h2 => by
     rw [hgq z hz, hgq z' hz'] at h2
     exact Y.inj (hBD hz) (hBD hz') (hiB ⟨z, hz, rfl⟩ ⟨z', hz', rfl⟩ h2)
@@ -356,7 +357,7 @@ lemma area₀ {Dom : Set ((L × Fin e) × ℝ)} (hD : MeasurableSet Dom) (hDm : 
     by
     ext y; simp only [mem_iUnion]; constructor
     · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩
-      exact ⟨(z.1.1.1.1, z.1.2), pt z, ⟨z, hz, rfl⟩, hgq z hz⟩
+      exact ⟨(z.1.1.val.1, z.1.2), pt z, ⟨z, hz, rfl⟩, hgq z hz⟩
     · rintro ⟨u, ζ, hζ, rfl⟩
       obtain ⟨z, hz, h2, -, rfl⟩ := hTs _ _ ζ hζ
       exact ⟨_, ⟨z, hz, rfl⟩, by rw [← h2]; exact (hgq z hz).symm⟩
@@ -422,7 +423,7 @@ theorem area {Dom : Set ((L × Fin e) × ℝ)} (hD : MeasurableSet Dom) (hDm : D
     AS (A ∩ Y.pos '' Dom) =
       ∫⁻ z in Dom ∩ Y.pos ⁻¹' A,
         ENNReal.ofReal
-          (dt X q g z.1.1.1.1 (pt z)) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) :=
+          (dt X q g z.1.1.val.1 (pt z)) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) :=
   by
   obtain ⟨C, c1, c2, c3, c4⟩ :=
     Surf.exists_pieces (G := fun z => g (Y.vp z))
@@ -450,12 +451,12 @@ theorem int_img {Dom : Set ((L × Fin e) × ℝ)} (hD : MeasurableSet Dom) (hDm 
       ∫⁻ z in Dom,
         f (Y.pos z) *
           ENNReal.ofReal
-            (dt X q g z.1.1.1.1 (pt z)) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) :=
+            (dt X q g z.1.1.val.1 (pt z)) ∂((ν X L e).prod (volume.restrict (Ioo 0 1))) :=
   by
   have h1 :
     AS.restrict (Y.pos '' Dom) =
       ((((ν X L e).prod (volume.restrict (Ioo 0 1))).restrict Dom).withDensity fun z =>
-            ENNReal.ofReal (dt X q g z.1.1.1.1 (pt z))).map
+            ENNReal.ofReal (dt X q g z.1.1.val.1 (pt z))).map
         Y.pos :=
     by
     refine Measure.ext fun A hA => ?_
@@ -472,7 +473,7 @@ open scoped Classical in
 def flow (hκ : 0 ≤ κ) : Walks.Flow (ν X L e) AS (ENNReal.ofReal κ)
     where
   pos := Y.pos
-  speed := Y.Dm.indicator fun z => ENNReal.ofReal (sp X q g z.1.1.1.1 (pt z))
+  speed := Y.Dm.indicator fun z => ENNReal.ofReal (sp X q g z.1.1.val.1 (pt z))
   pos_meas := Y.meas_pos
   speed_meas := Y.spz_meas.indicator Y.meas_Dm
   area_le A
@@ -482,10 +483,10 @@ def flow (hκ : 0 ≤ κ) : Walks.Flow (ν X L e) AS (ENNReal.ofReal κ)
       ∀ z,
         (Y.pos ⁻¹' A).indicator
             (fun z =>
-              (Y.Dm.indicator (fun z => ENNReal.ofReal (sp X q g z.1.1.1.1 (pt z))) z) ^ 2)
+              (Y.Dm.indicator (fun z => ENNReal.ofReal (sp X q g z.1.1.val.1 (pt z))) z) ^ 2)
             z ≤
           (Y.Dm ∩ Y.pos ⁻¹' A).indicator
-            (fun z => ENNReal.ofReal κ * ENNReal.ofReal (dt X q g z.1.1.1.1 (pt z))) z :=
+            (fun z => ENNReal.ofReal κ * ENNReal.ofReal (dt X q g z.1.1.val.1 (pt z))) z :=
       fun z => by
       by_cases hz : z ∈ Y.Dm
       · by_cases hz' : z ∈ Y.pos ⁻¹' A

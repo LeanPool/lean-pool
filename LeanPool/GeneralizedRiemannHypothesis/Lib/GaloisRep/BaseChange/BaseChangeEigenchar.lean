@@ -193,10 +193,10 @@ private lemma trace_galois_descent [Fintype n] {σ : Gal(E'/E)} [IsStep (E := E)
   intro j ω
   have finite g (h : galoisGf σ g = g) : ∃ k : Gf E n, _ ∧ baseChangeGf k = g :=
     mem_range_map _ (adeleMap_injective _) (by simp) _
-      (ext (adeleMap_galois_descent hσ congr($h.1.1 · ·) |>.choose_spec))
+      (ext (adeleMap_galois_descent hσ congr($(h).val.val · ·) |>.choose_spec))
   have rational g (h : ω g = g) : ∃ k, j k = g :=
     (mem_range_map _ (by simp) (by simp) _
-      (ext (galois_descent_prime hσ congr($h.1.1 · ·) |>.choose_spec))).imp (by tauto)
+      (ext (galois_descent_prime hσ congr($(h).val.val · ·) |>.choose_spec))).imp (by tauto)
   exact ⟨fun g h ↦ (finite g h).imp (fun _ hx ↦ hx.2), rational⟩
 
 attribute [local simp] _root_.GRH.Gf.atPlace RingHom.comp in
@@ -587,7 +587,7 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
   let j (u : FinPlace E') (e : u.below E ∈ X) : X' :=
     ⟨u, ne_of_apply_ne _ ((below_star u).trans_ne e.2.1), e.1.1, kv e.1⟩
   choose Y y oX eZ cover eL using exists_remaining_places (S := Z) (T := X)
-    (fun _ hw ↦ by simpa using hw.1.1) (·.2.1.2)
+    (fun _ hw ↦ by simpa using hw.1.1) (·.property.1.2)
   choose n₀ n₁ n₂ _ using l _ N (by rw [eZ])
   have oL : 𝓛.IsOpen := O.inter n₀
   obtain ⟨oZ, _, _, T, -, hT⟩ := (Gf.supportedOn_le_trivialOn (S :=
@@ -596,13 +596,13 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
     𝓛.comap _) (continuous_baseChangeGf.isOpen_preimage _ oL),
     (stdSpace ..).finite_formTranslation_levelSpace κ.baseChange oL, exists_inf_trivialOn_le oL
   choose e₁ w st cm R r₀ r₁ r₂ r₃ using exists_commuting_hecke_family a r (𝓛.comap _) (fun _ h ↦
-    baseChangeGf_mem_Kf.1 (kK (LK h))) (hF · |>.1) (·.2.2.1) (fun x : X ↦
+    baseChangeGf_mem_Kf.1 (kK (LK h))) (hF · |>.1) (·.property.2.1) (fun x : X ↦
     ⟨x.property.1.1,
         fun _ h ↦ kv x.property.1 .rfl (h.imp baseChangeGf_mem_Kf.2 baseChangeGf_mem_supportedOn)⟩)
     ha congr($hL ⊓ $((congrArg _ eL).trans (Subgroup.comap_inf ..))) (oZ <|
     baseChangeGf_mem_supportedOn <| ha.1 ·) (c · · |>.1)
   choose e₂ _ st' cm' R' u₀ u₁ u₂ u₃ using exists_commuting_hecke_family _ _ 𝓛 (LK.trans kK)
-    (hF · |>.2) (X := X') (·.2.1) (by simp [X']) ha' (eL ▸ rfl) (oZ <| ha'.1 ·) (c · · |>.2)
+    (hF · |>.2) (X := X') (·.property.1) (by simp [X']) ha' (eL ▸ rfl) (oZ <| ha'.1 ·) (c · · |>.2)
   have stableLevel : 𝓛.comap (galoisGf σ) = 𝓛 := by
     ext g
     simp only [𝓛, Subgroup.mem_comap, Subgroup.mem_inf, stableRetraction, n₁]
@@ -760,7 +760,7 @@ private lemma proIwahori_matching_above (hw : (u.below E).IsSplit)
     let ε := Fintype.equivFin n'
     let ρ := (reindexGL ε).toMonoidHom.comp (Gf.atPlace u)
     let r := (reindexGL ε).toMonoidHom.comp (Gf.atPlace (u.below E))
-    ∀ (t : dominantTorus), StrictMono (v <| t.val · |>.1) →
+    ∀ (t : dominantTorus), StrictMono (v <| t.val · |>.val) →
       IsMatchingPairAbove τ μ {u.below E} (proIwahori.comap ρ)
         ((iwahoriDoubleCoset (localNorm E u ∘ t)).indicator 1 ∘ r)
         ((iwahoriDoubleCoset t.val).indicator 1 ∘ ρ) := by
@@ -825,7 +825,7 @@ data (`IsLocalMatching`), paired for t strictly dominant. -/
 lemma isLocalMatching_proIwahori (h : ∀ u', .below E u' = u.below E ↔ u' = u) (hD : ∀ x,
   μ (locIdele (u.below E) x) = 1) : IsLocalMatching (n' := n') μ {u.below E} (embedAtSplit hw)
   (embedAtSplit hu) proIwahori proIwahori {t : dominantTorus | StrictMono (v <| t.val
-  · |>.1)} (fun t ↦ (iwahoriDoubleCoset (localNorm E u ∘ t)).indicator 1) fun t ↦
+  · |>.val)} (fun t ↦ (iwahoriDoubleCoset (localNorm E u ∘ t)).indicator 1) fun t ↦
   (iwahoriDoubleCoset t.val).indicator 1 := by
   let ε := Fintype.equivFin n'
   obtain ⟨Q, τ, hτ⟩ := isLocalRetraction_atSplit n' h hu hw, hμ.exists_gal_ne_one

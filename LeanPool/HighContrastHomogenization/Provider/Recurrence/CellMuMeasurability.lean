@@ -125,7 +125,7 @@ theorem measurable_Mu_carrier_local {U : Set (Vec d)} (hUopen : IsOpen U)
   set f : (i : Option ℕ) → cover i → ℝ := fun i =>
     match i with
     | none => fun _ => 0
-    | some _k => fun b => Mu U P0 (b.val.1 : CoeffField d) with hf
+    | some _k => fun b => Mu U P0 (b.val.val : CoeffField d) with hf
   have hagree : ∀ (i j : Option ℕ) (b : Source.Coarse.Carrier d)
       (hbi : b ∈ cover i) (hbj : b ∈ cover j), f i ⟨b, hbi⟩ = f j ⟨b, hbj⟩ := by
     intro i j b hbi hbj

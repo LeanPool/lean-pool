@@ -50,7 +50,8 @@ lemma exists_twisted_classSum_ge [Field E] [CMType E] (w : κ → _) S (hS : ∀
     (ψ.toMonoidHom.comp (map _ (Γ ⊔ K) ((scalarFin _).comp (Unitary.map ⟨.snd .., by
     simp⟩).toMonoidHom)
     (sup_le (fun _ ⟨_, h⟩ ↦ le_sup_of_le_left hΓ (mem_stdRatPoints_iff.2 fun _ _ ↦ ⟨_,
-    (c ..).substr congr($h.2)⟩)) fun _ h ↦ le_sup_of_le_right hK (mem_levelOf.2 ⟨mem_Kf.2 fun _ _ ↦
+    (c ..).substr congr($(h).2)⟩)) fun _ h ↦ le_sup_of_le_right hK
+      (mem_levelOf.2 ⟨mem_Kf.2 fun _ _ ↦
     (c ..).substr h.1, by
       ext
       simp only [MonoidHom.coe_comp, StarMonoidHom.coe_toMonoidHom, Function.comp_apply,

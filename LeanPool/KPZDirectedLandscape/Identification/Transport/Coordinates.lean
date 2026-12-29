@@ -33,15 +33,15 @@ open KPZDirectedLandscape PathLaws.DL PathLaws.DL.Draft
 
 /-- `r4upToDOV` is `continuumMetricPoint` of the coordinates of the point. -/
 theorem r4upToDOV_apply (p : R4up) :
-    r4upToDOV p = continuumMetricPoint p.1.1 p.1.2.2.1 p.1.2.1 p.1.2.2.2 p.2 :=
+    r4upToDOV p = continuumMetricPoint p.val.1 p.val.2.2.1 p.val.2.1 p.val.2.2.2 p.property :=
   rfl
 
 /-- The inverse coordinate change, from DOV's `![x, y, s, t]` back to `(x, s, y, t)`. -/
 @[expose] def dovToR4up : C(DirectedLandscapeDomain, R4up) where
-  toFun u := ⟨(u.1 0, u.1 2, u.1 1, u.1 3), u.2⟩
+  toFun u := ⟨(u.val 0, u.val 2, u.val 1, u.val 3), u.property⟩
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
-    have h (i : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 i :=
+    have h (i : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.val i :=
       (continuous_apply i).comp continuous_subtypeVal
     exact (h 0).prodMk ((h 2).prodMk ((h 1).prodMk (h 3)))
 
@@ -61,7 +61,7 @@ theorem r4upToDOV_apply (p : R4up) :
 
 /-- Every DOV point is a `continuumMetricPoint`. -/
 theorem eq_continuumMetricPoint (u : DirectedLandscapeDomain) :
-    u = continuumMetricPoint (u.1 0) (u.1 1) (u.1 2) (u.1 3) u.2 :=
+    u = continuumMetricPoint (u.val 0) (u.val 1) (u.val 2) (u.val 3) u.property :=
   (r4upToDOV_dovToR4up u).symm
 
 /-- The frozen coordinate change is a homeomorphism `R4up ≃ₜ DirectedLandscapeDomain`. -/

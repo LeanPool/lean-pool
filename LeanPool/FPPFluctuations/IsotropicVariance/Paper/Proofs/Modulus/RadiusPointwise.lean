@@ -80,36 +80,37 @@ lemma infDist_le_maxSegmentDeviation {σ : Pt m → ℝ} {S J J' : Set (Pt m)} {
     infDist (γ.toFun t) (segment ℝ u v) ≤ maxSegmentDeviation σ S J J' := by
   have hB0 : 0 ≤ max B 0 := le_max_right _ _
   have h4 : ∀ (u : J) (v : J') (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ})
-      (t : Icc (0 : ℝ) 1), infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m)) ≤ max B 0 :=
-    fun u v γ t => (hB u u.2 v v.2 γ.1 γ.2 t t.2).trans (le_max_left _ _)
+      (t : Icc (0 : ℝ) 1), infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m)) ≤ max B 0 :=
+    fun u v γ t => (hB u u.property v v.property γ.val γ.property t t.property).trans
+        (le_max_left _ _)
   have h3 : ∀ (u : J) (v : J') (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ}),
-      ⨆ t : Icc (0 : ℝ) 1, infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m)) ≤ max B 0 :=
+      ⨆ t : Icc (0 : ℝ) 1, infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m)) ≤ max B 0 :=
     fun u v γ => Real.iSup_le (h4 u v γ) hB0
   have h2 : ∀ (u : J) (v : J'),
       ⨆ (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ}) (t : Icc (0 : ℝ) 1),
-        infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m)) ≤ max B 0 :=
+        infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m)) ≤ max B 0 :=
     fun u v => Real.iSup_le (h3 u v) hB0
   have hb1 : BddAbove (range fun u : J => ⨆ (v : J')
       (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ}) (t : Icc (0 : ℝ) 1),
-        infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
+        infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
     refine ⟨max B 0, ?_⟩
     rintro _ ⟨u', rfl⟩
     exact Real.iSup_le (h2 u') hB0
   have hb2 (u : J) : BddAbove (range fun v : J' =>
       ⨆ (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ}) (t : Icc (0 : ℝ) 1),
-        infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
+        infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
     refine ⟨max B 0, ?_⟩
     rintro _ ⟨v', rfl⟩
     exact h2 u v'
   have hb3 (u : J) (v : J') : BddAbove (range fun γ : {γ : RectifiableCurve (Pt m) //
       IsOneOptimal σ S u v γ} => ⨆ t : Icc (0 : ℝ) 1,
-        infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
+        infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
     refine ⟨max B 0, ?_⟩
     rintro _ ⟨γ', rfl⟩
     exact h3 u v γ'
   have hb4 (u : J) (v : J') (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ}) :
       BddAbove (range fun t : Icc (0 : ℝ) 1 =>
-        infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
+        infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m))) := by
     refine ⟨max B 0, ?_⟩
     rintro _ ⟨t', rfl⟩
     exact h4 u v γ t'
@@ -132,9 +133,10 @@ lemma maxDeviation_le_maxSegmentDeviation_add {σ : Pt m → ℝ} {S I I' J J' :
   unfold maxDeviation
   refine Real.iSup_le (fun u => Real.iSup_le (fun v => Real.iSup_le (fun γ =>
     Real.iSup_le (fun t => ?_) hM) hM) hM) hM
-  have h1 := Localization.infDist_segment_le (γ.1.toFun t) p q u v
-  have h2 := infDist_le_maxSegmentDeviation hB (hIJ u.2) (hIJ' v.2) γ.2 t.2
-  linarith [hp u u.2, hq v v.2]
+  have h1 := Localization.infDist_segment_le (γ.val.toFun t) p q u v
+  have h2 := infDist_le_maxSegmentDeviation hB (hIJ u.property) (hIJ' v.property) γ.property
+      t.property
+  linarith [hp u u.property, hq v v.property]
 
 /-! ## The cubes of equation `eq:cubes` -/
 

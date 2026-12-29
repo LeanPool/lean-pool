@@ -32,7 +32,7 @@ theorem liftQuotientArray_neg (f : Basis ι ℚ (L ⧸ V))
   apply Finsupp.ext
   intro α
   funext bi
-  simp only [coefficients_liftQuotientArray, map_neg, Finsupp.neg_apply, Pi.neg_apply]
+  simp only [coefficients_liftQuotientArray, map_neg, neg_apply, Pi.neg_apply]
 
 theorem liftQuotientArray_norm_bound (f : Basis ι ℚ (L ⧸ V))
     (S : κ → VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) (α : σ →₀ ℕ)
@@ -76,8 +76,8 @@ theorem bracket_array_equation_of_current_relation
   simp only [map_sub, Pi.sub_apply, Pi.zero_apply] at hi
   change realQuotientCoordinateMap f ⁅coefficients P α, (1 : ℝ) ⊗ₜ[ℚ] k bi.1⁆ bi.2 = _
   simp only [Pi.add_apply, coefficients_liftQuotientArray, coefficients_map,
-    LinearMap.restrictScalars_apply, map_neg, map_sub, Finsupp.sub_apply,
-    Finsupp.neg_apply, Pi.sub_apply, Pi.neg_apply]
+    LinearMap.restrictScalars_apply, map_neg, map_sub, sub_apply,
+    neg_apply, Pi.sub_apply, Pi.neg_apply]
   linear_combination hi
 
 end Erdos3

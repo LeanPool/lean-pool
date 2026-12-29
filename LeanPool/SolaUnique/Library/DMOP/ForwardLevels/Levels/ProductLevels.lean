@@ -385,7 +385,7 @@ theorem DL1_isLevel_of_isProduct {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨x.2, hx⟩
+        exact ⟨x.property, hx⟩
       · rintro ⟨hy, hne⟩
         exact ⟨⟨y, hy⟩, hne, rfl⟩
     have hq : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |

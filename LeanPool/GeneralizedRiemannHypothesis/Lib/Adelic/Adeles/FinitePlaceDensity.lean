@@ -150,7 +150,7 @@ lemma genIndex_eq_inv_prod_norm (x : LocProd S) : genIndex x = (∏ w, ‖x w‖
   · simp_all [genIndex.map_nonunit, Pi.isUnit_iff, Finset.prod_eq_zero_iff.2]
   simpa [← distribHaarChar_mul, volume_pi_pi, genIndex_eq_inv_distribHaarChar,
     ↓genIndex_eq_inv_norm] using congr($((distribHaarChar_mul _ u⁻¹ _).trans congr(volume
-    $(piMap_image_univ_pi (MulEquiv.piUnits u⁻¹ · • ·) (SetLike.coe <| LocInt ·.1)))).toReal)
+    $(piMap_image_univ_pi (MulEquiv.piUnits u⁻¹ · • ·) (SetLike.coe <| LocInt ·.val)))).toReal)
 
 omit h in
 /-- Product formula inequality: for a nonzero S-integer y, the square root of the generalised

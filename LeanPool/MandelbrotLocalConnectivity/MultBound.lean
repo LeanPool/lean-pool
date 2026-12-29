@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.Complex.OpenMapping
 public import LeanPool.MandelbrotLocalConnectivity.Linearize
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-! # Inequality (1.1) of [Jas26b] and the exponent of the first step
 

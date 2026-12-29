@@ -329,7 +329,7 @@ local notation "Y" => {v : Fin 4 → ℝ // 0 < v 3}
 -- The positive-duration chart lets the chaining theorem read the centered field.
 private theorem exists_centered_chart (B : CompactModulusDyadicBox) (g : Field) :
     ∃ F : (Fin 4 → ℝ) → ℝ, Continuous F ∧
-      ∀ v : Y, B.d₀ ≤ v.1 3 → F v.1 = Center[g,strictTimeDurationHomeomorph.symm v] := by
+      ∀ v : Y, B.d₀ ≤ v.val 3 → F v.val = Center[g,strictTimeDurationHomeomorph.symm v] := by
   have hd₀ : 0 < B.d₀ := (half_pos B.hε₀).trans_le B.hd₀.1
   let w (v : Fin 4 → ℝ) : Y :=
     ⟨![v 0, v 1, v 2, max B.d₀ (v 3)], hd₀.trans_le (le_max_left _ _)⟩
@@ -352,7 +352,7 @@ private theorem exists_centered_chart (B : CompactModulusDyadicBox) (g : Field) 
       hden
       fun v => (hd₀.trans_le (le_max_left _ (v 3))).ne')
   · intro v hv
-    have hfixed : w v.1 = v := by
+    have hfixed : w v.val = v := by
       apply Subtype.ext
       funext i
       fin_cases i <;> simp [w, max_eq_right hv]
@@ -361,8 +361,8 @@ private theorem exists_centered_chart (B : CompactModulusDyadicBox) (g : Field) 
     simp [strictTimeDurationHomeomorph]
 
 private theorem duration_chart_mem (B : CompactModulusDyadicBox) (p : X)
-    (hp : ∀ j, |p.1 j| ≤ B.b) (hd : B.ε ≤ δ[p]) :
-    (strictTimeDurationHomeomorph p).1 ∈ compactModulusBox B := by
+    (hp : ∀ j, |p.val j| ≤ B.b) (hd : B.ε ≤ δ[p]) :
+    (strictTimeDurationHomeomorph p).val ∈ compactModulusBox B := by
   refine compactModulusBox_contains_target B (abs_le.mp (hp 0)).1 (abs_le.mp (hp 0)).2
     (abs_le.mp (hp 1)).1 (abs_le.mp (hp 1)).2
     (abs_le.mp (hp 2)).1 (abs_le.mp (hp 2)).2 hd ?_
@@ -370,17 +370,19 @@ private theorem duration_chart_mem (B : CompactModulusDyadicBox) (p : X)
   linarith [(abs_le.mp (hp 3)).2, (abs_le.mp (hp 2)).1]
 
 private theorem centered_chart_edge_readout (g : Field) (f : DyadicLandscape)
-    (hAgree : ∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 g = f I)
-    (v : Y) (I : DyadicInterval) (hstart : I.1.1.1 = v.1 2)
-    (hend : I.1.2.1 = v.1 2 + v.1 3) :
-    dyadicStationary f I (v.1 0, v.1 1) = Center[g,strictTimeDurationHomeomorph.symm v] := by
-  have hp : continuumMetricPoint (v.1 0) (v.1 1) I.1.1.1 I.1.2.1 I.2 =
+    (hAgree : ∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val I.val.2.val I.property g =
+        f I)
+    (v : Y) (I : DyadicInterval) (hstart : I.val.1.val = v.val 2)
+    (hend : I.val.2.val = v.val 2 + v.val 3) :
+    dyadicStationary f I (v.val 0, v.val 1) = Center[g,strictTimeDurationHomeomorph.symm v] := by
+  have hp : continuumMetricPoint (v.val 0) (v.val 1) I.val.1.val I.val.2.val I.property =
       strictTimeDurationHomeomorph.symm v := by
     apply Subtype.ext
-    change ![v.1 0, v.1 1, I.1.1.1, I.1.2.1] = ![v.1 0, v.1 1, v.1 2, v.1 2 + v.1 3]
+    change ![v.val 0, v.val 1, I.val.1.val, I.val.2.val] = ![v.val 0, v.val 1, v.val 2,
+        v.val 2 + v.val 3]
     rw [hstart, hend]
-  have hv := congrArg (fun S : C(ℝ × ℝ, ℝ) => S (v.1 0, v.1 1)) (hAgree I)
-  change g (continuumMetricPoint (v.1 0) (v.1 1) I.1.1.1 I.1.2.1 I.2) = _ at hv
+  have hv := congrArg (fun S : C(ℝ × ℝ, ℝ) => S (v.val 0, v.val 1)) (hAgree I)
+  change g (continuumMetricPoint (v.val 0) (v.val 1) I.val.1.val I.val.2.val I.property) = _ at hv
   rw [hp] at hv
   rw [dyadicStationary, add_apply, ← hv]
   simp [strictTimeDurationHomeomorph, hstart, hend]
@@ -396,7 +398,7 @@ private theorem compact_edge_chaining (B : CompactModulusDyadicBox) (K : ℤ)
     (A : ℝ) (hA : 0 ≤ A) (F : (Fin 4 → ℝ) → ℝ) (hF : Continuous F)
     (he : ∀ i n (e : compactEdgeFamily B K i n),
       |F (compactEdgeUpperVertex B K i n e) - F (compactEdgeLowerVertex B K i n e)| ≤
-        EdgeWeight[B,K,i,n,e.1.1,A])
+        EdgeWeight[B,K,i,n,e.val.1,A])
     (x y : Fin 4 → ℝ) (hx : x ∈ compactModulusBox B) (hy : y ∈ compactModulusBox B)
     (hnear : ∀ j, |y j - x j| ≤ compactModulusBoxMesh B j) :
     |F x - F y| ≤ LévyC * A * Chained[K,x,y] := by
@@ -473,26 +475,26 @@ theorem continuum_modulus_nearby_of_edges_of_deps
       let p := if upper then compactEdgeUpperVertex B K i n e
         else compactEdgeLowerVertex B K i n e
       let I := compactEdgeSlab B K hK i n e upper
-      I.1.1.1 = p 2 ∧ I.1.2.1 = p 2 + p 3) :
+      I.val.1.val = p 2 ∧ I.val.2.val = p 2 + p 3) :
     ∃ M : ℝ, 0 < M ∧
       ∀ (B : CompactModulusDyadicBox) (K : ℤ)
         (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K),
       (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b →
-      ∀ (f : DyadicLandscape) (g : Field), (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1
-        I.1.2.1 I.2 (g) = (f) I) →
+      ∀ (f : DyadicLandscape) (g : Field), (∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val
+        I.val.2.val I.property (g) = (f) I) →
       ∀ (A : ℝ), 0 ≤ A → (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
     compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+      (A) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
         ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
+          (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
       ∀ (n : ℕ), B.ε = ((2 : ℝ) ^ (n + 1))⁻¹ →
-      ∀ p q : X, (∀ i, |p.1 i| ≤ B.b) → (∀ i, |q.1 i| ≤ B.b) →
+      ∀ p q : X, (∀ i, |p.val i| ≤ B.b) → (∀ i, |q.val i| ≤ B.b) →
         B.ε ≤ δ[p] → B.ε ≤ δ[q] →
-        0 < ‖p.1 - q.1‖ → ‖p.1 - q.1‖ ≤ B.ε ^ 3 / B.b ^ 3 →
+        0 < ‖p.val - q.val‖ → ‖p.val - q.val‖ ≤ B.ε ^ 3 / B.b ^ 3 →
         |Center[g,p] - Center[g,q]| ≤
-          (M * A) * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-            (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) := by
+          (M * A) * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+            (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) := by
   obtain ⟨C, hC, hscalar⟩ := compact_modulus_scalar_to_zeroDecay
   refine ⟨131072 * LévyC * C, by have := levyC_pos; positivity, ?_⟩
   intro B K hK hscale f g hAgree A hA hEdges n hε p q hp hq hpδ hqδ hδ hclose
@@ -501,7 +503,7 @@ theorem continuum_modulus_nearby_of_edges_of_deps
   -- Identify the actual dyadic edge values on the continuous extension.
   have hEdge (i : Fin 4) (m : ℕ) (e : compactEdgeFamily B K i m) :
       |F (compactEdgeUpperVertex B K i m e) - F (compactEdgeLowerVertex B K i m e)| ≤
-        EdgeWeight[B,K,i,m,e.1.1,A] := by
+        EdgeWeight[B,K,i,m,e.val.1,A] := by
     have hread (upper : Bool) :
         let v := if upper then compactEdgeUpperVertex B K i m e
           else compactEdgeLowerVertex B K i m e
@@ -524,43 +526,43 @@ theorem continuum_modulus_nearby_of_edges_of_deps
     exact hEdges i m e
   have hchain := compact_edge_chaining B K hK A hA F hF hEdge
   -- Use the rectangular enlargement in duration coordinates and the endpoint distances.
-  let x := (strictTimeDurationHomeomorph p).1
-  let y := (strictTimeDurationHomeomorph q).1
+  let x := (strictTimeDurationHomeomorph p).val
+  let y := (strictTimeDurationHomeomorph q).val
   have hx : x ∈ compactModulusBox B := duration_chart_mem B p hp hpδ
   have hy : y ∈ compactModulusBox B := duration_chart_mem B q hq hqδ
-  let ξ := max |p.1 0 - q.1 0| |p.1 1 - q.1 1|
+  let ξ := max |p.val 0 - q.val 0| |p.val 1 - q.val 1|
   let τ := compactModulusChartTau x y
-  have hτ_eq : τ = max |p.1 2 - q.1 2| |p.1 3 - q.1 3| := by
+  have hτ_eq : τ = max |p.val 2 - q.val 2| |p.val 3 - q.val 3| := by
     simp [τ, x, y, compactModulusChartTau, strictTimeDurationHomeomorph]
-  have hcoord (i : Fin 4) : |p.1 i - q.1 i| ≤ ‖p.1 - q.1‖ := by
-    simpa only [Real.norm_eq_abs, Pi.sub_apply] using norm_le_pi_norm (p.1 - q.1) i
-  have hξδ : ξ ≤ ‖p.1 - q.1‖ := max_le (hcoord 0) (hcoord 1)
-  have hτδ : τ ≤ ‖p.1 - q.1‖ := by rw [hτ_eq]; exact max_le (hcoord 2) (hcoord 3)
+  have hcoord (i : Fin 4) : |p.val i - q.val i| ≤ ‖p.val - q.val‖ := by
+    simpa only [Real.norm_eq_abs, Pi.sub_apply] using norm_le_pi_norm (p.val - q.val) i
+  have hξδ : ξ ≤ ‖p.val - q.val‖ := max_le (hcoord 0) (hcoord 1)
+  have hτδ : τ ≤ ‖p.val - q.val‖ := by rw [hτ_eq]; exact max_le (hcoord 2) (hcoord 3)
   have hξ₀ : 0 ≤ ξ := (abs_nonneg _).trans (le_max_left _ _)
   have hτ₀ : 0 ≤ τ := (abs_nonneg _).trans (le_max_left _ _)
   have hspace (i : Fin 4) (hi : i.val < 2) : |y i - x i| ≤ ξ := by
     have hj : i = 0 ∨ i = 1 := by omega
     rcases hj with rfl | rfl
-    · rw [show |y 0 - x 0| = |p.1 0 - q.1 0| from abs_sub_comm _ _]
+    · rw [show |y 0 - x 0| = |p.val 0 - q.val 0| from abs_sub_comm _ _]
       exact le_max_left _ _
-    · rw [show |y 1 - x 1| = |p.1 1 - q.1 1| from abs_sub_comm _ _]
+    · rw [show |y 1 - x 1| = |p.val 1 - q.val 1| from abs_sub_comm _ _]
       exact le_max_right _ _
   have htime (i : Fin 4) (hi : 2 ≤ i.val) : |y i - x i| ≤ 2 * τ := by
     have hj : i = 2 ∨ i = 3 := by omega
     rw [hτ_eq]
     rcases hj with rfl | rfl
-    · rw [show |y 2 - x 2| = |p.1 2 - q.1 2| from abs_sub_comm _ _]
-      linarith [le_max_left |p.1 2 - q.1 2| |p.1 3 - q.1 3|, abs_nonneg (p.1 2 - q.1 2)]
-    · rw [show y 3 - x 3 = (p.1 2 - q.1 2) - (p.1 3 - q.1 3) by
-        change (q.1 3 - q.1 2) - (p.1 3 - p.1 2) = _
+    · rw [show |y 2 - x 2| = |p.val 2 - q.val 2| from abs_sub_comm _ _]
+      linarith [le_max_left |p.val 2 - q.val 2| |p.val 3 - q.val 3|, abs_nonneg (p.val 2 - q.val 2)]
+    · rw [show y 3 - x 3 = (p.val 2 - q.val 2) - (p.val 3 - q.val 3) by
+        change (q.val 3 - q.val 2) - (p.val 3 - p.val 2) = _
         ring]
-      have htri := abs_sub_le (p.1 2 - q.1 2) 0 (p.1 3 - q.1 3)
+      have htri := abs_sub_le (p.val 2 - q.val 2) 0 (p.val 3 - q.val 3)
       simp only [sub_zero, zero_sub, abs_neg] at htri
-      linarith [le_max_left |p.1 2 - q.1 2| |p.1 3 - q.1 3|,
-        le_max_right |p.1 2 - q.1 2| |p.1 3 - q.1 3|]
+      linarith [le_max_left |p.val 2 - q.val 2| |p.val 3 - q.val 3|,
+        le_max_right |p.val 2 - q.val 2| |p.val 3 - q.val 3|]
   have hξbox : ξ ≤ 2 * B.b := by
-    have hdist (i : Fin 4) : |p.1 i - q.1 i| ≤ 2 * B.b := by
-      have ht := abs_sub_le (p.1 i) 0 (q.1 i)
+    have hdist (i : Fin 4) : |p.val i - q.val i| ≤ 2 * B.b := by
+      have ht := abs_sub_le (p.val i) 0 (q.val i)
       simp only [sub_zero, zero_sub, abs_neg] at ht
       linarith [hp i, hq i]
     exact max_le (hdist 0) (hdist 1)
@@ -573,7 +575,7 @@ theorem continuum_modulus_nearby_of_edges_of_deps
     congr 1
     push_cast
     ring
-  have hs := hscalar B.b (n + 1) ‖p.1 - q.1‖ ξ τ B.hb (by omega) hδ
+  have hs := hscalar B.b (n + 1) ‖p.val - q.val‖ ξ τ B.hb (by omega) hδ
     (by rwa [hεcube] at hclose) hξ₀ (by linarith) hτ₀ (by linarith)
   have hvp := hcenter (strictTimeDurationHomeomorph p)
     ((compactModulusBox_spatial_duration_bounds B hx).2.2)

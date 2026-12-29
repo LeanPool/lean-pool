@@ -131,8 +131,14 @@ lemma exists_baseChange_level {H} (hH : H.IsOpen) : ∃ K, (∀ u, K u ≤ Kw n 
     ((normKer_near_level A (un · |>.2)).and (compactLevel_near_level hH S₀ hS' A excluded))
   specialize U C (by simp); let m : Ô _ := N * C + ⟨_, idem_mem_Ô A⟩ * (1 - N * C)
   let k := F ((N * C)⁻¹ : E')
-  have hk : m * k = 1 := by dsimp [m]; grind [idem_mul_self, map_natCast,
-    congr(($(@mul_inv_cancel₀ E' _ (N * C) (by positivity)) : 𝔸f E'))]
+  have hk : m * k = 1 := by
+    have cancel : (N * C : 𝔸f E') * ((N * C)⁻¹ : E') = 1 := by
+      simpa only [map_mul, map_natCast, map_one] using
+        congr(($(@mul_inv_cancel₀ E' _ (N * C) (by positivity)) : 𝔸f E'))
+    simp only [m, k, F, AddMemClass.coe_add, MulMemClass.coe_mul, AddSubgroupClass.coe_sub,
+      OneMemClass.coe_one, SubringClass.coe_natCast]
+    linear_combination (1 - idem A) * cancel +
+      (1 - (N * C : 𝔸f E')) * (1 - ((N * C)⁻¹ : E')) * idem_mul_self (S := A)
   have hK {u g} : g ∈ congruenceGL ((v.leSubmodule 1).comap (.mulLeft _ (k u))) id ↔ g ∈ Kw n u ∧
     ∀ i j, _ * _ ∈ LocInt u := .rfl
   refine ⟨_, fun _ _ ↦ (hK.1 · |>.1), fun S L hL ↦ ?_, fun g h ↦ by
@@ -141,7 +147,13 @@ lemma exists_baseChange_level {H} (hH : H.IsOpen) : ∃ K, (∀ u, K u ≤ Kw n 
       mem_ofPred_eq, baseChangeGf_mem_Kf, hK] at h
     exact by_contra (U.2 (k • _, g) ⟨fun _ _ ↦ mem_Ô.2 (h.2 · ..), h.1, ·⟩
       (by erw [smul_smul, hk, one_smul, sub_sub_self]; rfl)), fun w b c u hu ↦ by
-    ext; simp +contextual [↓hK, k, F, mem_intGL, sub_mem, show u ∈ A by grind [placesAbove]]⟩
+    have member : w ∈ {w | IsStepUnramifiedAt E' μ w ∧ w ∉ conjClosure S₀} :=
+      ⟨b, fun h ↦ h.elim (hS w c).1 (hS w c).2⟩
+    have above : u ∈ A := by
+      rcases hu with same | same
+      · exact .inl ((show u.below E = w from same) ▸ member)
+      · exact .inr (show star (u.below E) ∈ _ from (show star (u.below E) = w from same) ▸ member)
+    ext; simp +contextual [↓hK, k, F, mem_intGL, sub_mem, above]⟩
   have hL' g : g ∈ L ↔ ∀ a b, idem (placesAbove _ S) * k * (g.val.val - 1) a b ∈ Ô _ := by
     simp only [*, mem_localLevel, mul_assoc, idem_mul_mem_Ô, finAdele_mul_apply,
       ← atPlace_sub_one_apply, forall_and, mem_intGL]
@@ -157,11 +169,12 @@ lemma exists_baseChange_level {H} (hH : H.IsOpen) : ∃ K, (∀ u, K u ≤ Kw n 
       (((map_sub ..).trans (congrArg _ ?_)).subst (exists_isUnit_sub_star_Ohat.choose_spec.map
       (intAdeleMap (algebraMap E _)))) ?_ (t (_ * m) ?_ fun u c b ↦ by
     simp [m, by simpa using algebraMap_ResField_eq_zero.2 c, un.mt, b]) ?_
-    ⟨(star_mul' ·.1)⟩ (Subring.isIntegrallyClosedIn_iff.2 fun _ h ↦ mem_Ô.2 fun u ↦
+    ⟨(star_mul' ·.val)⟩ (Subring.isIntegrallyClosedIn_iff.2 fun _ h ↦ mem_Ô.2 fun u ↦
     ((Valuation.integer.integers (v.comap (evalAt u))).mem_of_integral (h.map_of_comp_eq
     (Subring.inclusion (iInf_le ..)) 1 rfl) :)) _ rfl ?_ ?_ ((mul_mul_mul_comm ..).trans (by
     simp [*])) ?_ (hL' · |>.trans ⟨fun h ↦ ⟨(⟨_, h · ·⟩), rfl⟩, (congrFun₂ ·.choose_spec · ·
-    |>.subst (prop _))⟩) fun y z _ ↦ by_contra (U.1 (_, _) ⟨y.2, by simp [coe_idelesUnitOff_empty,
+    |>.subst (prop _))⟩) fun y z _ ↦ by_contra (U.1 (_, _)
+        ⟨y.property, by simp [coe_idelesUnitOff_empty,
       mul_mem, add_mem, Submonoid.mem_units_iff], ·⟩ (add_sub_cancel_right ..))⟩
   · simp +zetaDelta [hL', ↓← adeleMap_mem_Ohat σ.toRingHom (x := _ * (g.val.val - 1) _ _)]
     rfl

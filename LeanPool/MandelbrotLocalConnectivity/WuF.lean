@@ -639,7 +639,7 @@ theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W 
         mem
     have GV : G ((1 : ℝ) : ℂ) ∈ V :=
       end_mem_of_collar (g := fun v : ℝ => G v) v2 zero_le_one Gc (fun v hv => G2 (mem v hv))
-        (fun v hv => by simp only; rw [GP v hv]; exact inN v hv)
+        (fun v hv => by rw [GP v hv]; exact inN v hv)
         (by simp only [ofReal_zero]; rw [G4]; exact βV true σ hσ m)
     obtain ⟨m', hm'⟩ := onβ false _ GV (by rw [GP 1 z1]; exact inN 1 z1)
         σ hσ (by rw [GP 1 z1, prs 1 z1, c3]; simp)

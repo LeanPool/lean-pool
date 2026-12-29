@@ -58,8 +58,8 @@ theorem exists_Phi : ∀ (Θ : Wiener) (y₀ d : ℝ) (f : ℝ → ℂ) (Bf : �
       rw [← Complex.exp_add]; congr 1; push_cast; ring
     linear_combination (coeff Θ l * f x) * this
   refine ⟨Φ, val, fun n => ?_⟩
-  have e1 : coeff Φ n = fourierCoeff (fun x : 𝕋 => ev Φ x) n := rfl
-  rw [e1, fourierCoeff_eq_intervalIntegral _ n (y₀ - d / 2), one_div, Complex.real_smul]
+  have e1 : coeff Φ n = AddCircle.fourierCoeff (fun x : 𝕋 => ev Φ x) n := rfl
+  rw [e1, AddCircle.fourierCoeff_eq_intervalIntegral _ n (y₀ - d / 2), one_div, Complex.real_smul]
   congr 1
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero
     (s := Ioc (y₀ - d / 2) (y₀ - d / 2 + 2 * Real.pi)),
@@ -87,7 +87,7 @@ theorem by_cells (Φ : Wiener) (S : PF) (A₀ : ℝ → ℂ) (a' ℓ' : ℝ) (hc
     (d : ℝ) (p q : ℤ → ℤ) (h1 : ∀ j n, cell d n = j ↔ p j ≤ n ∧ n ≤ q j) (n : ℤ) :
     HasSum (fun j : ℤ => (((2 * Real.pi)⁻¹ : ℝ) : ℂ) *
       ∫ x : ℝ, A₀ x * Complex.exp (-(n * x * Complex.I)) *
-      ∑ k ∈ Finset.Icc (p j) (q j), S k * fourier k (x : 𝕋)) ((Φ • S : PF) n) := by
+      ∑ k ∈ Finset.Icc (p j) (q j), S k * AddCircle.fourier k (x : 𝕋)) ((Φ • S : PF) n) := by
   have h2 := hasSum_smul_apply Φ S n
   have h3 : HasSum (fun k : ℤ => coeff Φ (n - k) * S k) ((Φ • S : PF) n) := by
     have := (Equiv.subLeft n).hasSum_iff.mpr h2
@@ -100,7 +100,7 @@ theorem by_cells (Φ : Wiener) (S : PF) (A₀ : ℝ → ℂ) (a' ℓ' : ℝ) (hc
     ext k; simp [h1]
   rw [e1, Finset.tsum_subtype' (Finset.Icc (p j) (q j)) (fun k => coeff Φ (n - k) * S k)]
   have e2 : ∀ x : ℝ, A₀ x * Complex.exp (-(n * x * Complex.I)) *
-      ∑ k ∈ Finset.Icc (p j) (q j), S k * fourier k (x : 𝕋) =
+      ∑ k ∈ Finset.Icc (p j) (q j), S k * AddCircle.fourier k (x : 𝕋) =
       ∑ k ∈ Finset.Icc (p j) (q j),
         (A₀ x * Complex.exp (-(((n - k : ℤ) : ℂ) * x * Complex.I))) * S k := by
     intro x

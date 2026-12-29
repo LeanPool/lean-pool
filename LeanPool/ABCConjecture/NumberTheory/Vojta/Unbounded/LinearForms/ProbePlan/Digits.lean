@@ -53,7 +53,7 @@ lemma to_digits {n : ℕ} (hn : 0 < n) (hh : 0 ≤ h)
     ∃ d : ℕ → 𝓞 K, (∑ i : Fin n, d i * (base h : 𝓞 K) ^ i.val) = y ∧
       ∀ i (v : InfinitePlace K), v (d i : K) ≤ exp (h + fieldLoss K) := by
   let t (i : ℕ) := (y : K) / (base h : K) ^ i
-  have neg (v : InfinitePlace K) (x : K) : v (-x) = v x := v.1.map_neg x
+  have neg (v : InfinitePlace K) (x : K) : v (-x) = v x := v.val.map_neg x
   have hb : exp h ≤ (base h : ℝ) := Nat.le_ceil _
   have hb' := (exp_pos h).trans_le hb
   have round_scaled (i : ℕ) : ∃ q : 𝓞 K, (i = 0 → q = y) ∧ (i = n → q = 0) ∧
@@ -75,7 +75,7 @@ lemma to_digits {n : ℕ} (hn : 0 < n) (hh : 0 ≤ h)
       (by simp [q0 0 rfl, qn n rfl]))
     exact Finset.sum_congr rfl (fun i _ => by ring)
   · push_cast
-    apply le_trans (v.1.sub_le _ (t i) _)
+    apply le_trans (v.val.sub_le _ (t i) _)
     change v _ + v _ ≤ _
     have ht : t i = base h * t (i + 1) := by
       have : (base h : K) ≠ 0 := by exact_mod_cast hb'.ne'

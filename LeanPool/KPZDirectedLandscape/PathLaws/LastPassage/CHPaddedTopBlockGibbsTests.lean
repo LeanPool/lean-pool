@@ -136,25 +136,25 @@ rescaling from DOV `T:airy-line`. -/
 theorem padded_exterior_evaluations_factor
     {n m : ℕ} {A B a b : ℝ}
     (F : Finset (BrownianBridgeGibbs.ExteriorIndex 0 m a b))
-    (hrank : ∀ p ∈ F, p.1.1 < n + 1)
-    (htime : ∀ p ∈ F, p.1.2 ∈ Set.Icc A B) :
+    (hrank : ∀ p ∈ F, p.val.1 < n + 1)
+    (htime : ∀ p ∈ F, p.val.2 ∈ Set.Icc A B) :
     let I : Finset (Fin (n + 1)) := Finset.univ.filter fun i => i.val < m + 1
     ∃ g : RescaledMelonSubwindowObservation I A B a b → F → ℝ,
       Measurable g ∧ ∀ L : ℕ → C(ℝ, ℝ), ∀ p : F,
         g (rescaledMelonSubwindowObserve I A B a b
           (rescaledMelonNormalizedWindow A B (fun i : Fin (n + 1) => L i.val))) p =
-            L p.1.1.1 p.1.1.2 := by
+            L p.val.val.1 p.val.val.2 := by
   classical
   intro I
-  let i : F → Fin (n + 1) := fun p => ⟨p.1.1.1, hrank p.1 p.2⟩
-  let t : F → Set.Icc A B := fun p => ⟨p.1.1.2, htime p.1 p.2⟩
+  let i : F → Fin (n + 1) := fun p => ⟨p.val.val.1, hrank p.val p.property⟩
+  let t : F → Set.Icc A B := fun p => ⟨p.val.val.2, htime p.val p.property⟩
   have hex (p : F) (hp : i p ∈ I) : t p ≤ a ∨ b ≤ t p := by
-    have hi : p.1.1.1 ∈ Set.Icc 0 (0 + m) := by
+    have hi : p.val.val.1 ∈ Set.Icc 0 (0 + m) := by
       have h := (Finset.mem_filter.mp hp).2
-      change p.1.1.1 < m + 1 at h
+      change p.val.val.1 < m + 1 at h
       simp only [Set.mem_Icc, zero_le, true_and, zero_add]
       omega
-    have hn : ¬ p.1.1.2 ∈ Set.Ioo a b := fun ht => p.1.2 ⟨hi, ht⟩
+    have hn : ¬ p.val.val.2 ∈ Set.Ioo a b := fun ht => p.val.property ⟨hi, ht⟩
     simpa only [Set.mem_Ioo, not_and_or, not_lt] using hn
   obtain ⟨g, hg, he⟩ := evaluations_factor_subwindow_observe I A B a b i t hex
   refine ⟨fun o p => Real.sqrt 2 * g o p, ?_, ?_⟩
@@ -162,7 +162,7 @@ theorem padded_exterior_evaluations_factor
   · intro L p
     dsimp only
     erw [he]
-    change Real.sqrt 2 * (L p.1.1.1 p.1.1.2 / Real.sqrt 2) = _
+    change Real.sqrt 2 * (L p.val.val.1 p.val.val.2 / Real.sqrt 2) = _
     field_simp [ne_of_gt (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 2))]
 
 /-- Spatial scaling of a bridge on its physical interval, extending
@@ -178,12 +178,12 @@ theorem map_smul_physical_brownianBridgeLaw_variance_two
       Real.sqrt 2 • brownianBridgePath hab (x / Real.sqrt 2) (y / Real.sqrt 2) w =
         brownianBridgePath hab x y (Real.sqrt 2 • w) := by
     ext u
-    change Real.sqrt 2 * (w ⟨u.1 - a, sub_nonneg.mpr u.2.1⟩ -
-      (u.1 - a) / (b - a) * w ⟨b - a, sub_nonneg.mpr hab.le⟩ +
-      x / Real.sqrt 2 + (u.1 - a) / (b - a) * (y / Real.sqrt 2 - x / Real.sqrt 2)) =
-      (Real.sqrt 2 * w ⟨u.1 - a, sub_nonneg.mpr u.2.1⟩) -
-      (u.1 - a) / (b - a) * (Real.sqrt 2 * w ⟨b - a, sub_nonneg.mpr hab.le⟩) +
-      x + (u.1 - a) / (b - a) * (y - x)
+    change Real.sqrt 2 * (w ⟨u.val - a, sub_nonneg.mpr u.property.1⟩ -
+      (u.val - a) / (b - a) * w ⟨b - a, sub_nonneg.mpr hab.le⟩ +
+      x / Real.sqrt 2 + (u.val - a) / (b - a) * (y / Real.sqrt 2 - x / Real.sqrt 2)) =
+      (Real.sqrt 2 * w ⟨u.val - a, sub_nonneg.mpr u.property.1⟩) -
+      (u.val - a) / (b - a) * (Real.sqrt 2 * w ⟨b - a, sub_nonneg.mpr hab.le⟩) +
+      x + (u.val - a) / (b - a) * (y - x)
     field_simp [hs.ne']
   -- Expand both bridge laws and identify their pathwise transformations.
   change ((W : Measure C(ℝ≥0, ℝ)).map
@@ -299,7 +299,7 @@ private theorem measurableSet_padded_avoidance {m : ℕ} {a b : ℝ} (w : C(Set.
 private def paddedTopRowEquiv {n k : ℕ} (hk : k ≤ n + 1) :
     Fin k ≃ {i // i ∈ rescaledMelonTopBlock n k} where
   toFun i := ⟨⟨i, i.isLt.trans_le hk⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, i.isLt⟩⟩
-  invFun i := ⟨i.1.val, (Finset.mem_filter.mp i.2).2⟩
+  invFun i := ⟨i.val.val, (Finset.mem_filter.mp i.property).2⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -321,12 +321,12 @@ private theorem padded_top_order {n m : ℕ} (hk : m + 1 < n + 1)
   rw [he]
   -- The affine time covers the closed physical interval.
   let t : Set.Icc (0 : ℝ) 1 → Set.Icc a b := fun u =>
-    ⟨a + (b - a) * u.val, by constructor <;> nlinarith [u.2.1, u.2.2]⟩
+    ⟨a + (b - a) * u.val, by constructor <;> nlinarith [u.property.1, u.property.2]⟩
   have ht : Function.Surjective t := by
     intro y
     have hd := sub_pos.mpr hab
-    refine ⟨⟨(y.val - a) / (b - a), div_nonneg (sub_nonneg.mpr y.2.1) hd.le,
-      (div_le_one₀ hd).2 (sub_le_sub_right y.2.2 _)⟩, ?_⟩
+    refine ⟨⟨(y.val - a) / (b - a), div_nonneg (sub_nonneg.mpr y.property.1) hd.le,
+      (div_le_one₀ hd).2 (sub_le_sub_right y.property.2 _)⟩, ?_⟩
     apply Subtype.ext
     change a + (b - a) * ((y.val - a) / (b - a)) = y.val
     field_simp [hd.ne']
@@ -378,7 +378,7 @@ theorem padded_top_block_gibbs_tests
     let E := fun L : ℕ → C(ℝ, ℝ) => {z : Fin (m + 1) → C(Set.Icc a b, ℝ) |
       (∀ t, StrictAnti (fun i => z i t)) ∧ ∀ i t, L (m + 1) t.val < z i t}
     let D := fun L => (V L (E L))⁻¹ • (V L).restrict (E L)
-    let H := fun L : ℕ → C(ℝ, ℝ) => φ (fun p : F => L p.1.1.1 p.1.1.2)
+    let H := fun L : ℕ → C(ℝ, ℝ) => φ (fun p : F => L p.val.val.1 p.val.val.2)
     let Y := BrownianBridgeGibbs.interiorRestriction 0 m a b
     ∀ᶠ n : ℕ in Filter.atTop,
       (∀ᵐ L ∂(Q n).toMeasure, 0 < V L (E L) ∧ Integrable f (D L)) ∧
@@ -389,21 +389,23 @@ theorem padded_top_block_gibbs_tests
   classical
   intro V E D H Y
   -- Enclose all observation times and both endpoints in one deterministic window.
-  let R := |a| + |b| + ∑ p ∈ F, |p.1.2|
+  let R := |a| + |b| + ∑ p ∈ F, |p.val.2|
   let A := -R
   let B := R
   have ha : A ≤ a := by
     dsimp [A, R]
-    linarith [neg_abs_le a, abs_nonneg b, Finset.sum_nonneg (s := F) (fun p _ => abs_nonneg p.1.2)]
+    linarith [neg_abs_le a, abs_nonneg b,
+        Finset.sum_nonneg (s := F) (fun p _ => abs_nonneg p.val.2)]
   have hb : b ≤ B := by
     dsimp [B, R]
-    linarith [le_abs_self b, abs_nonneg a, Finset.sum_nonneg (s := F) (fun p _ => abs_nonneg p.1.2)]
-  have ht (p) (hp : p ∈ F) : p.1.2 ∈ Set.Icc A B := by
+    linarith [le_abs_self b, abs_nonneg a,
+        Finset.sum_nonneg (s := F) (fun p _ => abs_nonneg p.val.2)]
+  have ht (p) (hp : p ∈ F) : p.val.2 ∈ Set.Icc A B := by
     have h := Finset.single_le_sum (f := fun p : BrownianBridgeGibbs.ExteriorIndex 0 m a b =>
-      |p.1.2|) (fun p _ => abs_nonneg p.1.2) hp
+      |p.val.2|) (fun p _ => abs_nonneg p.val.2) hp
     dsimp [A, B, R]
-    exact ⟨by linarith [neg_abs_le p.1.2, abs_nonneg a, abs_nonneg b],
-      by linarith [le_abs_self p.1.2, abs_nonneg a, abs_nonneg b]⟩
+    exact ⟨by linarith [neg_abs_le p.val.2, abs_nonneg a, abs_nonneg b],
+      by linarith [le_abs_self p.val.2, abs_nonneg a, abs_nonneg b]⟩
   filter_upwards [padded_melon_eventual_rows_clock m (F.image Subtype.val) A] with n hn
   obtain ⟨hk, hr, hc⟩ := hn
   let I := rescaledMelonTopBlock n (m + 1)
@@ -455,7 +457,7 @@ theorem padded_top_block_gibbs_tests
       (brownianBridgeLaw hab (L i.val a / Real.sqrt 2) (L i.val b / Real.sqrt 2)
         standardWienerPathLaw : Measure C(Set.Icc a b, ℝ))
     let G := Measure.pi fun i : {i // i ∈ I} =>
-      (brownianBridgeLaw hab (L i.1.val a / Real.sqrt 2) (L i.1.val b / Real.sqrt 2)
+      (brownianBridgeLaw hab (L i.val.val a / Real.sqrt 2) (L i.val.val b / Real.sqrt 2)
         standardWienerPathLaw : Measure C(Set.Icc a b, ℝ))
     let T := {z | rescaledMelonSubwindowBoundaryOrder ha hb (O (X L)) z}
     change 0 < G T ∧ K (O (X L)) = (G T)⁻¹ • G.restrict T at hL

@@ -67,7 +67,7 @@ theorem meanError_nonneg (h : Plane →L[ℝ] ℝ) (N : ℕ)
 
 theorem meanError_le (hPF : IsIIDWeights P F)
     (hmin : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
-    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ u, h u ≤ μ.1 u)
+    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ u, h u ≤ μ.val u)
     (N : ℕ) {x : ℤ × ℤ} (hx : x ∈ vertexBox N) :
     meanError h P N x ≤ ∫ ω, boundaryDeviation μ ω (2 * N) ∂P := by
   calc

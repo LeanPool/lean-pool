@@ -204,7 +204,7 @@ private lemma incidence_bounds
   have hLm : ∀ k ∈ L, k ∈ κ ∧ 2 < (R k).W ∧ (A k).e ≠ none :=
     fun k hk => Finset.mem_filter.1 hk
   have hVm : ∀ a, (kv a : Fin m) ∈ L ∧ (A (kv a)).f = none := fun a => by
-    obtain ⟨ha, hf⟩ := Finset.mem_filter.1 (kv a).2
+    obtain ⟨ha, hf⟩ := Finset.mem_filter.1 (kv a).property
     exact ⟨ha, not_not.1 hf⟩
   -- sums over the listed arcs
   have sumh : ∀ g : Fin m → ℝ, ∑ a, g (kh a) = ∑ k ∈ Hs, g k := fun g => (Equiv.sum_comp kh fun x
@@ -309,9 +309,10 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
   let kh : Fin Hs.card ≃ Hs := Hs.equivFin.symm
   let kv : Fin Vs.card ≃ Vs := Vs.equivFin.symm
   have hLm : ∀ k ∈ L, k ∈ κ ∧ 2 < (R k).W ∧ (A k).e ≠ none := fun k hk => Finset.mem_filter.1 hk
-  have hHm : ∀ a, (kh a : Fin m) ∈ L ∧ (A (kh a)).f ≠ none := fun a => Finset.mem_filter.1 (kh a).2
+  have hHm : ∀ a, (kh a : Fin m) ∈ L ∧ (A (kh a)).f ≠ none :=
+      fun a => Finset.mem_filter.1 (kh a).property
   have hVm : ∀ a, (kv a : Fin m) ∈ L ∧ (A (kv a)).f = none :=
-      fun a => by simpa using Finset.mem_filter.1 (kv a).2
+      fun a => by simpa using Finset.mem_filter.1 (kv a).property
   choose hs hse using fun a => Option.ne_none_iff_exists'.1 (hLm _ (hHm a).1).2.2
   choose ht hte using fun a => Option.ne_none_iff_exists'.1 (hHm a).2
   choose vs vse using fun a => Option.ne_none_iff_exists'.1 (hLm _ (hVm a).1).2.2
@@ -450,9 +451,7 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
         have h2 : α = β := by by_contra h2; exact ori_neq H G.neq _ _ (fun h => h2 (hu h)) h1
         subst h2
         have h3 := H.trans_disj (ori H.pos A (u α)).L (ori H.pos A (u α)).N k1 k2
-        rcases hn with hn | hn
-        · exact hn rfl
-        · exact hn (by omega) }
+        exact hn.elim (fun hn => hn rfl) fun hn => hn (by omega) }
   refine ⟨D, Q, fun a => by have := (hLm _ (hHm a).1).2.1; change 0 < (R (kh a)).W - 2; linarith,
       fun α => ?_, fun b ⟨k, hk, hr⟩ hb => ?_⟩
   · obtain ⟨b, b1, b2, b3⟩ := exists_down (ori H.pos A (u α)) (hsrc α) (htgt α)
@@ -464,8 +463,7 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
     · refine (hM α z hz).trans ?_
       rw [← b3]; rfl
   · obtain ⟨s, hs'⟩ : ∃ s, (up P₀ h₀ b).Eqv (ori H.pos A (k, s)) := by
-      rcases hr with hr | hr
-      exacts [⟨true, hr⟩, ⟨false, hr⟩]
+      exact hr.elim (fun hr => ⟨true, hr⟩) fun hr => ⟨false, hr⟩
     have hW : (R k).W = b.wid := by rw [← (R k).wid, ← hr.wid H hQ]; rfl
     have he : (ori H.pos A (k, s)).e = some b.e := hs'.1.symm
     have hf : (ori H.pos A (k, s)).f = some b.f := hs'.2.1.symm

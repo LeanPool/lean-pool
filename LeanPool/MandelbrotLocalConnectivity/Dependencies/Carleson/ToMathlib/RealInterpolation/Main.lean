@@ -1037,7 +1037,7 @@ lemma exists_hasStrongType_real_interpolation_aux₀ {p₀ p₁ q₀ q₁ p q : 
   have hf₂ : eLpNorm f p₀ μ = 0 :=
     eLpNorm_eq_zero_of_eLpNorm_eq_zero hf.aestronglyMeasurable p_pos.ne' hF
   have hf₁ : MemLp f p₀ μ := by rw [memLp_iff_eLpNorm_of_ne_zero hp₀.1.ne', hf₂]; exact zero_lt_top
-  have := (h₀T f hf₁).2
+  have := (h₀T f hf₁.eLpNorm_lt_top).2
   rw [hf₂, mul_zero] at this
   have wnorm_0 : wnorm (T f) q₀ ν = 0 := nonpos_iff_eq_zero.mp this
   have : (fun y ↦ ‖(T f) y‖ₑ) =ᵐ[ν] 0 := (wnorm_eq_zero_iff q₀pos.ne').mp wnorm_0
@@ -1529,6 +1529,8 @@ theorem exists_hasStrongType_real_interpolation {p₀ p₁ q₀ q₁ p q : ℝ�
     (h₀T : HasWeakType T p₀ q₀ μ ν C₀) (h₁T : HasWeakType T p₁ q₁ μ ν C₁) :
     HasStrongType T p q μ ν (realInterpolationBound p₀ p₁ q₀ q₁ q C₀ C₁ A t) := by
   intro f hf
+  replace hf : MemLp f p μ := (memLp_iff_eLpNorm_of_ne_zero
+    (interpolated_pos' hp₀.1 hp₁.1 (ne_top_of_Ioo ht) hp).ne').2 hf
   refine ⟨hmT f hf, ?_⟩
   have hp' : p⁻¹ = (1 - t) * p₀⁻¹ + t * p₁⁻¹ := by rw [hp]; congr
   have hq' : q⁻¹ = (1 - t) * q₀⁻¹ + t * q₁⁻¹ := by rw [hq]; congr

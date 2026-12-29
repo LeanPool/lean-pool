@@ -116,11 +116,11 @@ theorem step_motion {O : Obj} {Dm : Set ℂ} {N : ℕ} (B : Basic O Dm N) (hS : 
     ∀ p : { p : ι × ℂ // (f (O.ψ (φ 0)))^[l * O.n] p.2 = γ p.1 (φ 0) },
       ∃ G : ℂ → ℂ,
         DifferentiableOn ℂ G (ball 0 1) ∧
-          G 0 = p.1.2 ∧
-            ∀ s ∈ ball (0 : ℂ) 1, (f (O.ψ (φ s)))^[l * O.n] (G s) = γ p.1.1 (φ s) :=
+          G 0 = p.val.2 ∧
+            ∀ s ∈ ball (0 : ℂ) 1, (f (O.ψ (φ s)))^[l * O.n] (G s) = γ p.val.1 (φ s) :=
     fun p =>
-    root_section isOpen_ball hcv hψ (l * O.n) ((Γ.diff p.1.1).comp hφ hφm) (hav p.1.1)
-      zero_D p.2
+    root_section isOpen_ball hcv hψ (l * O.n) ((Γ.diff p.val.1).comp hφ hφm) (hav p.val.1)
+      zero_D p.property
   choose G g1 g2 g3 using hsec
   have hw :
     ∀ i, ∀ s ∈ ball (0 : ℂ) 1, (f (O.ψ (φ s)))^[l * O.n] (O.w i (φ s)) = O.w i (φ s) :=
@@ -137,24 +137,24 @@ theorem step_motion {O : Obj} {Dm : Set ℂ} {N : ℕ} (B : Basic O Dm N) (hS : 
       rw [Function.iterate_add_apply]
       -- collisions
   have cGw : ∀ p i, ∀ s ∈ ball (0 : ℂ) 1, G p s ≠ O.w i (φ s) := fun p i s hs h =>
-    Γ.ne_w p.1.1 _ (hφm s hs) i (by rw [← g3 p s hs, h, hw i s hs])
+    Γ.ne_w p.val.1 _ (hφm s hs) i (by rw [← g3 p s hs, h, hw i s hs])
   have cGz : ∀ p (j : Fin m), ∀ s ∈ ball (0 : ℂ) 1, G p s ≠ O.z (j + 1) (φ s) :=
     fun p j s hs h =>
-    Γ.ne_z p.1.1 _ (hφm s hs) (l * O.n + (j + 1)) (by omega)
-      (by have := j.2; rw [Nat.succ_mul]; omega) (by rw [← g3 p s hs, h, hz])
+    Γ.ne_z p.val.1 _ (hφm s hs) (l * O.n + (j + 1)) (by omega)
+      (by have := j.isLt; rw [Nat.succ_mul]; omega) (by rw [← g3 p s hs, h, hz])
   have cwz : ∀ i (j : Fin m), ∀ s ∈ ball (0 : ℂ) 1, O.z (j + 1) (φ s) ≠ O.w i (φ s) :=
     fun i j s hs => by
     rcases h0 with h0 | h0
-    · exact absurd j.2 (by omega)
+    · exact absurd j.isLt (by omega)
     · refine B.z_ne_w (hDm s hs) (h0 s hs) ?_ i
-      have := j.2; rw [Nat.succ_mul] at hN; omega
+      have := j.isLt; rw [Nat.succ_mul] at hN; omega
   have czz :
     ∀ i j : Fin m, ∀ s ∈ ball (0 : ℂ) 1, O.z (i + 1) (φ s) = O.z (j + 1) (φ s) → i = j :=
     fun i j s hs h => by
     rcases h0 with h0 | h0
-    · exact absurd j.2 (by omega)
+    · exact absurd j.isLt (by omega)
     · have hb : ∀ i : Fin m, (i : ℕ) + 1 ∈ Iic (4 * N * O.n) :=
-      fun i => by have := i.2; rw [Nat.succ_mul] at hN; simp only [mem_Iic]; omega
+      fun i => by have := i.isLt; rw [Nat.succ_mul] at hN; simp only [mem_Iic]; omega
       have := B.orbit_inj _ (hDm s hs) (h0 s hs) (hb i) (hb j) h
       exact Fin.ext (by omega)
   obtain ⟨H, hH⟩ :=
@@ -169,7 +169,7 @@ theorem step_motion {O : Obj} {Dm : Set ℂ} {N : ℕ} (B : Basic O Dm N) (hS : 
       (by
         rintro (p | i | i) (q | j | j) s hs h t ht
         · simp only [Sum.elim_inl] at h ⊢
-          have e : ∀ t ∈ ball (0 : ℂ) 1, γ p.1.1 (φ t) = γ q.1.1 (φ t) := fun t ht =>
+          have e : ∀ t ∈ ball (0 : ℂ) 1, γ p.val.1 (φ t) = γ q.val.1 (φ t) := fun t ht =>
             Γ.inj _ _ _ (hφm s hs) (by rw [← g3 p s hs, ← g3 q s hs, h]) _ (hφm t ht)
           exact
             root_uniq hcv.isPreconnected hψ.continuousOn (l * O.n) (g1 p).continuousOn
@@ -665,30 +665,30 @@ theorem Tails.bdry (B : Basic O Dm N) (K : Boett O Dm N κ Y) {S : Set ℂ} (hS 
   by
   have hGα : ∀ μ ∈ S, Gr (O.ψ μ) (O.α μ) = 0 := fun μ hμ => B.Gr_v 0 (hS hμ)
   have hGT : ∀ σ, ∀ μ ∈ S, ∀ d : Ioi (0 : ℝ), Gr (O.ψ μ) (T σ d μ) = (2 : ℝ) ^ (-(d : ℝ)) :=
-    fun σ μ hμ d => h.Gr_eq B hS σ hμ d.2
+    fun σ μ hμ d => h.Gr_eq B hS σ hμ d.property
   have hlt : ∀ d : Ioi (0 : ℝ), (2 : ℝ) ^ (-(d : ℝ)) < 1 := fun d =>
-    Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (neg_lt_zero.2 d.2)
+    Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (neg_lt_zero.2 d.property)
   have hpos : ∀ d : ℝ, 0 < (2 : ℝ) ^ (-d) := fun d => by positivity
   refine ⟨?_, ?_, ?_, ?_⟩
   · rintro (t | ⟨σ, d⟩ | _)
-    · exact (K.κ_diff t t.2).mono hS
-    · exact h.diff σ d d.2
+    · exact (K.κ_diff t t.property).mono hS
+    · exact h.diff σ d d.property
     · exact (B.v_diff 0).mono hS
   · rintro (t | ⟨σ, d⟩ | _) (t' | ⟨σ', d'⟩ | _) μ hμ e
-    · rw [Subtype.ext (K.κ_inj μ (hS hμ) t.2 t'.2 e)]; exact fun _ _ => rfl
+    · rw [Subtype.ext (K.κ_inj μ (hS hμ) t.property t'.property e)]; exact fun _ _ => rfl
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
-      rw [K.κ_Gr t t.2 μ (hS hμ), hGT σ' μ hμ d'] at this
+      rw [K.κ_Gr t t.property μ (hS hμ), hGT σ' μ hμ d'] at this
       exact absurd this (hlt d').ne'
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
-      rw [K.κ_Gr t t.2 μ (hS hμ), hGα μ hμ] at this
+      rw [K.κ_Gr t t.property μ (hS hμ), hGα μ hμ] at this
       exact absurd this one_ne_zero
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
-      rw [K.κ_Gr t' t'.2 μ (hS hμ), hGT σ μ hμ d] at this
+      rw [K.κ_Gr t' t'.property μ (hS hμ), hGT σ μ hμ d] at this
       exact absurd this (hlt d).ne
-    · obtain ⟨h1, h2⟩ := h.inj B hS hμ d.2 d'.2 e
+    · obtain ⟨h1, h2⟩ := h.inj B hS hμ d.property d'.property e
       rw [h1, Subtype.ext h2]; exact fun _ _ => rfl
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
@@ -696,7 +696,7 @@ theorem Tails.bdry (B : Basic O Dm N) (K : Boett O Dm N κ Y) {S : Set ℂ} (hS 
       exact absurd this (hpos d).ne'
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
-      rw [K.κ_Gr t' t'.2 μ (hS hμ), hGα μ hμ] at this
+      rw [K.κ_Gr t' t'.property μ (hS hμ), hGα μ hμ] at this
       exact absurd this.symm one_ne_zero
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
@@ -706,7 +706,7 @@ theorem Tails.bdry (B : Basic O Dm N) (K : Boett O Dm N κ Y) {S : Set ℂ} (hS 
   · rintro (t | ⟨σ, d⟩ | _) μ hμ i e
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
-      rw [K.κ_Gr t t.2 μ (hS hμ), B.Gr_w i (hS hμ)] at this
+      rw [K.κ_Gr t t.property μ (hS hμ), B.Gr_w i (hS hμ)] at this
       exact one_ne_zero this
     · have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
@@ -717,13 +717,13 @@ theorem Tails.bdry (B : Basic O Dm N) (K : Boett O Dm N κ Y) {S : Set ℂ} (hS 
     · have h3 := B.z_Gr_lt (j := j) (by omega) (d := 0) ⟨le_rfl, by positivity⟩ (hS hμ)
       have := congrArg (Gr (O.ψ μ)) e
       simp only [Lab0.val] at this
-      rw [K.κ_Gr t t.2 μ (hS hμ)] at this
+      rw [K.κ_Gr t t.property μ (hS hμ)] at this
       rw [← this, neg_zero, Real.rpow_zero] at h3
       exact lt_irrefl _ h3
     · simp only [Lab0.val] at e
       rcases le_or_gt (d : ℝ) ((N + 2) * O.n : ℕ) with h3 | h3
-      · rw [h.known σ μ hμ d d.2 h3] at e
-        exact B.y_ne_z ⟨le_of_lt d.2, h3⟩ (hS hμ) (by omega) e
+      · rw [h.known σ μ hμ d d.property h3] at e
+        exact B.y_ne_z ⟨le_of_lt d.property, h3⟩ (hS hμ) (by omega) e
       · exact hT σ μ hμ d h3 j h1 h2 e
     · exact hα μ hμ j h1 h2 e
 
@@ -1523,7 +1523,7 @@ theorem section_12_3 (hSch : MLC.Near.Schottky) (hS : Slodkowski) (hBR : MotionQ
       hρΔ Φ hΦ hΦ0 _ _ Γ Γ' (by
     rintro (t | ⟨σ, d⟩ | _)
     · rfl
-    · exact tail_agree B hN hSD hj hC' hM hU hSo hSc hnM K.y_joint K h00 h01 σ d.2
+    · exact tail_agree B hN hSD hj hC' hM hU hSo hSc hnM K.y_joint K h00 h01 σ d.property
     · rfl)
   refine ⟨m, hm, p, hp, tail O g j, fun s hs => ?_⟩
   have hs' : s ∈ ball (0 : ℂ) (1 / 2) := by rw [mem_ball_zero_iff]; linarith

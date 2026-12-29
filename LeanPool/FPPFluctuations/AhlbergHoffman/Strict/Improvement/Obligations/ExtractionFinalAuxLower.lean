@@ -41,12 +41,13 @@ def AccFact {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : World π.
   : ℕ) (C : ℝ) :
     Prop :=
   ∀ (z : ℤ × ℤ) (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).1.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
-      x).1.1 a')),
+    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).val.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
+      x).val.1 a')),
     (∀ v ∈ γ.support, ∀ i : Fin 2,
       |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (K : ℝ)) →
-    |(copyWalk π (gridRoad g n 0 ℓ) x).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).1.2 a| ≤ 3 →
-    |(copyWalk π (gridRoad g n 0 ℓ') x).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).1.2 a'| ≤ 3 →
+    |(copyWalk π (gridRoad g n 0 ℓ) x).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).val.2 a| ≤ 3 →
+    |(copyWalk π (gridRoad g n 0 ℓ') x).val.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).val.2 a'| ≤
+        3 →
     max (-((correctedCost π (gridRoad g n 0 ℓ) x x₀ (a : ℝ) + walkExcess f.h n x.1 γ +
         gaugeAt π (gridRoad g n 0 ℓ) x (a : ℝ) - gaugeAt π (gridRoad g n 0 ℓ') x (a' : ℝ) +
         correctedCost π (gridRoad g n 0 ℓ') x (a' : ℝ) y₀) / π.value)) 0 ≤
@@ -64,8 +65,8 @@ def JointFact {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : World �
 theorem accounting_expr_eq {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : World π.U (Bool
   × ℤ))
     (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ) {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (i j : ℕ)
-    (γ' : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).1.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
-      x).1.1 a'))
+    (γ' : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).val.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
+      x).val.1 a'))
     (hwe : walkExcess f.h n x.1 γ' = segmentExcess f.h n x.1 γ i j) :
     (correctedCost π (gridRoad g n 0 ℓ) x x₀ (a : ℝ) + walkExcess f.h n x.1 γ' +
         gaugeAt π (gridRoad g n 0 ℓ) x (a : ℝ) - gaugeAt π (gridRoad g n 0 ℓ') x (a' : ℝ) +
@@ -86,8 +87,8 @@ theorem lower_piece {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : W
     (hAcc : AccFact π x S rObs K C) (hJ : JointFact π x S rObs K Hw m)
     {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (c c' tp tp' : ℕ) (ℓ ℓ' : Bool × ℤ) (u u' : ℤ) (x₀ y₀ : ℝ)
     (hcc : c ≤ c') (hc' : c' < γ.support.length)
-    (hu : (copyWalk π (gridRoad g n 0 ℓ) x).1.1 u = γ.support.getD c 0)
-    (hu' : (copyWalk π (gridRoad g n 0 ℓ') x).1.1 u' = γ.support.getD c' 0)
+    (hu : (copyWalk π (gridRoad g n 0 ℓ) x).val.1 u = γ.support.getD c 0)
+    (hu' : (copyWalk π (gridRoad g n 0 ℓ') x).val.1 u' = γ.support.getD c' 0)
     (hdist : ∀ k, c ≤ k → k ≤ c' → abDist g n (γ.support.getD c 0) (γ.support.getD k 0) ≤
       2 * (K : ℝ))
     (htp : abDist g n (γ.support.getD c 0) (γ.support.getD tp 0) < (Hw : ℝ) + 1)
@@ -96,9 +97,11 @@ theorem lower_piece {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : W
       x)
     (hℓ' : ∃ face, ℓ' = selectedWall π (apOf π S rObs K Hw m) (cellOf g n (γ.support.getD tp' 0))
       face x)
-    (hx₀ : |(copyWalk π (gridRoad g n 0 ℓ) x).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).1.2 (u :
+    (hx₀ : |(copyWalk π (gridRoad g n 0 ℓ) x).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).val.2
+        (u :
       ℝ)| ≤ 3)
-    (hy₀ : |(copyWalk π (gridRoad g n 0 ℓ') x).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).1.2 (u'
+    (hy₀ : |(copyWalk π (gridRoad g n 0 ℓ') x).val.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).val.2
+        (u'
       : ℝ)| ≤ 3) :
     ENNReal.ofReal (max (-(pieceCost π γ c c' ℓ ℓ' x (u : ℝ) (u' : ℝ) x₀ y₀)) 0) ≤
       ENNReal.ofReal (accessField π S rObs (cellOf g n (γ.support.getD c 0)) x) + ENNReal.ofReal cS

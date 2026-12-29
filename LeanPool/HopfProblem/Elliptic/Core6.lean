@@ -562,38 +562,38 @@ private theorem Elliptic.LogGauge.fibreTranslationSurfaceLoop_deck {j : Elliptic
 private def Elliptic.LogGauge.fibreTranslationFamilyStar {j : Elliptic.Kind}
     (D : Elliptic.Equivariant.Data j) (z : BaseStar) (x : RealPlane₄) (w : Lattice)
     (t : (unitInterval)) : FamilyStar D.periods :=
-  ⟨fibreTranslationFamily D z.1 x w t, z.2⟩
+  ⟨fibreTranslationFamily D z.val x w t, z.property⟩
 
 private theorem Elliptic.LogGauge.gaugeMap_fibreTranslationFamilyStar_formula {j : Elliptic.Kind}
     (D : Elliptic.Equivariant.Data j) (v : Lattice) (z : BaseStar) (x : RealPlane₄)
-    (w : Lattice) (s : ℂ) (hs : CuspUniformization.exponential s = (z.1 : ℂ))
+    (w : Lattice) (s : ℂ) (hs : CuspUniformization.exponential s = (z.val : ℂ))
     (t : (unitInterval)) :
     (gaugeMap D.periods v (fibreTranslationFamilyStar D z x w t) : D.TotalSpace) =
       D.periods.quotientMap
-        (z.1,
-          D.periods.periodEquiv z.1 x + (t : ℂ) • periodVector D.periods w z.1 +
-            s • periodVector D.periods v z.1) := by
+        (z.val,
+          D.periods.periodEquiv z.val x + (t : ℂ) • periodVector D.periods w z.val +
+            s • periodVector D.periods v z.val) := by
   let a : CoverStar :=
-    ⟨(z.1, D.periods.periodEquiv z.1 x + (t : ℂ) • periodVector D.periods w z.1), z.2⟩
+    ⟨(z.val, D.periods.periodEquiv z.val x + (t : ℂ) • periodVector D.periods w z.val), z.property⟩
   have ha : fibreTranslationFamilyStar D z x w t = project D.periods a :=
-    Subtype.ext (fibreTranslationFamily_complex_formula D z.1 x w t)
+    Subtype.ext (fibreTranslationFamily_complex_formula D z.val x w t)
   rw [ha]
   exact gaugeMap_project_of_exponential D.periods v a s hs
 
 private theorem
     Elliptic.LogGauge.gaugeMap_fibreTranslationFamilyStar_negativeLog {j : Elliptic.Kind}
     (D : Elliptic.Equivariant.Data j) (v : Lattice) (z : BaseStar) (w : Lattice) (s : ℂ)
-    (hs : CuspUniformization.exponential s = (z.1 : ℂ)) (t : (unitInterval)) :
+    (hs : CuspUniformization.exponential s = (z.val : ℂ)) (t : (unitInterval)) :
     gaugeMap D.periods v
         (fibreTranslationFamilyStar D z
-          ((D.periods.periodEquiv z.1).symm (-s • periodVector D.periods v z.1)) w t) =
+          ((D.periods.periodEquiv z.val).symm (-s • periodVector D.periods v z.val)) w t) =
       fibreTranslationFamilyStar D z 0 w t := by
   apply Subtype.ext
   rw [gaugeMap_fibreTranslationFamilyStar_formula D v z _ w s hs]
-  change D.periods.quotientMap _ = fibreTranslationFamily D z.1 0 w t
+  change D.periods.quotientMap _ = fibreTranslationFamily D z.val 0 w t
   rw [fibreTranslationFamily_complex_formula]
   congr 1
-  apply congrArg (fun u : ComplexPlane₂ => (z.1, u))
+  apply congrArg (fun u : ComplexPlane₂ => (z.val, u))
   simp only [LinearEquiv.apply_symm_apply, map_zero, zero_add, neg_smul]
   abel
 
@@ -605,11 +605,11 @@ private def Elliptic.LogGauge.fibreTranslationFillingPoint {j : Elliptic.Kind}
 
 private theorem Elliptic.LogGauge.fillingToTautological_fibreTranslation {j : Elliptic.Kind}
     (D : Elliptic.Equivariant.Data j) (v : Lattice) (hv : Elliptic.AdmissibleTwist j v)
-    (z : BaseStar) (w : Lattice) (s : ℂ) (hs : CuspUniformization.exponential s = (z.1 : ℂ))
+    (z : BaseStar) (w : Lattice) (s : ℂ) (hs : CuspUniformization.exponential s = (z.val : ℂ))
     (t : (unitInterval)) :
     fillingToTautologicalBiholomorph D v hv
         (fibreTranslationFillingPoint D v hv z
-          ((D.periods.periodEquiv z.1).symm (-s • periodVector D.periods v z.1)) w t) =
+          ((D.periods.periodEquiv z.val).symm (-s • periodVector D.periods v z.val)) w t) =
       starProject D 0 (Matrix.mulVec_zero j.matrix) (fibreTranslationFamilyStar D z 0 w t) := by
   rw [fibreTranslationFillingPoint, fillingToTautologicalBiholomorph_project,
     gaugeMap_fibreTranslationFamilyStar_negativeLog D v z w s hs]

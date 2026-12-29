@@ -66,10 +66,10 @@ def Tests.alg (T : Tests P) (p : s → Y) : StarSubalgebra ℂ C(Y,ℂ) where
   carrier := {u | ∃ f, Span P f ∧ ∀ x : s, u (p x) = f x}
   mul_mem' := by
     rintro _ _ ⟨_,h,e⟩ ⟨_,h',e'⟩
-    exact ⟨_,h.mul h' T, fun x => by rw [ContinuousMap.mul_apply,e,e']⟩
+    exact ⟨_,h.mul h' T, fun x => by rw [mul_apply,e,e']⟩
   add_mem' := by
     rintro _ _ ⟨_,h,e⟩ ⟨_,h',e'⟩
-    exact ⟨_,h.add h', fun x => by rw [ContinuousMap.add_apply,e,e']⟩
+    exact ⟨_,h.add h', fun x => by rw [_root_.add_apply,e,e']⟩
   algebraMap_mem' c := ⟨_,Span.left c (.of T.one), fun _ => (mul_one c).symm⟩
   star_mem' := by
     rintro _ ⟨_,h,e⟩
@@ -82,24 +82,24 @@ lemma Tests.approx (T : Tests P) (hs : IsCompact s)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ g, Span P g ∧ ∀ x ∈ s, dist (f x) (g x) ≤ ε := by
   have := isCompact_iff_compactSpace.mp hs
-  let q : s → {g // P g} → ℂ := fun x g => g.1 x
+  let q : s → {g // P g} → ℂ := fun x g => g.val x
   have cq : Continuous q :=
-    continuous_pi (fun g => (T.cont g.2).comp continuous_subtype_val)
+    continuous_pi (fun g => (T.cont g.property).comp continuous_subtypeVal)
   have := isCompact_iff_compactSpace.mp (isCompact_range cq)
   let p : C(s, Set.range q) := ⟨Set.rangeFactorization q,cq.subtype_mk _⟩
   have hp : IsQuotientMap p := p.continuous.isClosedMap.isQuotientMap
     p.continuous Set.rangeFactorization_surjective
   let v : C(s,ℂ) := ⟨_,hf.domRestrict⟩
   have e : Function.FactorsThrough v p := fun x y eq =>
-    hsep x x.2 y y.2 (fun _ h => congrFun (congrArg Subtype.val eq) ⟨_,h⟩)
+    hsep x x.property y y.property (fun _ h => congrFun (congrArg Subtype.val eq) ⟨_,h⟩)
   let w := hp.lift v e
   have ew (x : s) : w (p x) = f x :=
     ContinuousMap.congr_fun (hp.lift_comp v e) x
   have sep : (T.alg p).SeparatesPoints := by
     intro x y h
     obtain ⟨g,hg⟩ := Function.ne_iff.mp (Subtype.coe_injective.ne h)
-    let a : C(Set.range q, ℂ) := ⟨_,(continuous_apply g).comp continuous_subtype_val⟩
-    exact ⟨a, ⟨a, ⟨_,.of g.2,fun _ => rfl⟩,rfl⟩,hg⟩
+    let a : C(Set.range q, ℂ) := ⟨_,(continuous_apply g).comp continuous_subtypeVal⟩
+    exact ⟨a, ⟨a, ⟨_,.of g.property,fun _ => rfl⟩,rfl⟩,hg⟩
   have hw : w ∈ (T.alg p).topologicalClosure := by
     rw [ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints _ sep]
     trivial

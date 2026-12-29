@@ -189,7 +189,7 @@ variable {m : ℕ}
 `k = |L|` (so that it fits the index type a caller already has). -/
 def shE (L : List ℕ) (k : ℕ) (hk : L.length = k) (hL : ∀ v ∈ L, v < m) (hnd : L.Nodup) :
     Fin k ↪ Fin m :=
-  ⟨fun j => ⟨L[j.val]'(hk ▸ j.2), hL _ (List.getElem_mem _)⟩, fun i j h => by
+  ⟨fun j => ⟨L[j.val]'(hk ▸ j.isLt), hL _ (List.getElem_mem _)⟩, fun i j h => by
     have := congrArg Fin.val h
     simp only at this
     exact Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 this)⟩
@@ -578,11 +578,11 @@ theorem indiv_not_two {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseS
     have hfix0 := hpfix ⟨0, by omega⟩ (by simp)
     have e0 := baseHom_apply (hG := fixFirst_base_inv hinv (d - 1)) h ⟨0, by omega⟩
     rw [hfix0] at e0
-    have hmem : h.1 ∈ fixFirst G n d := by
+    have hmem : h.val ∈ fixFirst G n d := by
       have hps := pointStab_fixFirst G n (d - 1) (show n + (d - 1) < N by omega)
       rw [Nat.sub_add_cancel hd1] at hps
       rw [← hps, mem_pointStab]
-      refine ⟨h.2, ?_⟩
+      refine ⟨h.property, ?_⟩
       have : (basePos (n := n + (d - 1)) (N := N) ⟨0, by omega⟩ : Fin N) =
           ⟨n + (d - 1), by omega⟩ := Fin.ext (by simp [basePos])
       rw [this] at e0
@@ -590,7 +590,7 @@ theorem indiv_not_two {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseS
     have eab := baseHom_apply (hG := fixFirst_base_inv hinv (d - 1)) h
       ⟨a - (n + (d - 1)), by omega⟩
     rw [hpab] at eab
-    refine ⟨by omega, by omega, h.1, hmem, ?_⟩
+    refine ⟨by omega, by omega, h.val, hmem, ?_⟩
     have ha' : (basePos (n := n + (d - 1)) (N := N) ⟨a - (n + (d - 1)), by omega⟩ : Fin N) =
         ⟨a, by omega⟩ := Fin.ext (by simp only [basePos]; omega)
     have hb' : (basePos (n := n + (d - 1)) (N := N) ⟨b - (n + (d - 1)), by omega⟩ : Fin N) =

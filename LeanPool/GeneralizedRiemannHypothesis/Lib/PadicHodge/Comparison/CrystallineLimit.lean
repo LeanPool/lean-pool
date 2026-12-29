@@ -463,13 +463,13 @@ lemma Lift.uniform_period_bound {p} [ThePrime p] Γ [Group Γ] [OverGp Γ p] h :
   choose V C hC eV _ using k.radius_lemma (hf _) (by simpa using
     (k.exists_smul_z 1).choose_spec) hZ e' (hG _ (hf _)) (p.le_pow_clog Fact.out _) 0
   exact let s m := (toRingHom _ _ m).mapMatrix
-    let i := RingHom.mapMatrix _
+    let i := RingHom.mapMatrix (algebraMap Amax BPlus)
     let q := (k.E.val ^ h • Q).map α
     have E : i q = s m (U * Z) := Matrix.ext (by
       simp [*, i, s, q, @Algebra.smul_def _ BPlus]
       tauto)
     ⟨q * V.inv, V * _, by simpa [q, mul_assoc, Matrix.map_smul', mul_pow, mul_smul] using
-      congr(_ • ($hL).map α), fun g ↦ Matrix.map_injective injective_Amax_BPlus (by
+      congr(_ • Matrix.map $hL α), fun g ↦ Matrix.map_injective injective_Amax_BPlus (by
       simpa [map_mul, ← (Matrix.ext fun _ _ ↦ smul_algebraMap_eq_algebraMap_smul (toGp g) (_ :
         Amax) : s _ (i _) = i (.map _ (toGp g • ·))), E, mul_assoc, ← map_mul i, show s (1, _) C =
         C from hC _ (hf g).1, s, m, comp_def, smul_smul, show s m Z =
@@ -641,7 +641,7 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
   simp_rw [isAdicComplete_iff, isHausdorff_iff, isPrecomplete_iff, SModEq.sub_mem,
     mem_span_pow_smul_top_iff] at P
   choose z hz using fun s ↦ P.2 (fun k ↦ Q (∑ i, c.coord s (b k i) • y k i)) @fun k m e ↦
-    let v m e := ∑ i, b m i ⊗ₜ[Λ] (⟨_, hP.2 (hP.1 (y m i).2 · |> hker |>.2 k e)⟩ : D _)
+    let v m e := ∑ i, b m i ⊗ₜ[Λ] (⟨_, hP.2 (hP.1 (y m i).property · |> hker |>.2 k e)⟩ : D _)
     Q.map_sub .. ▸ (hker (by simpa [v] using congr((lift (lsmul .. ∘ₗ c.coord s)
       $(@(hΛ _).1 (v _ .refl) (v _ e) (by simpa [v, ← he m] using congr(Q' k $(he k))))).val))).1
   lift z to c.Index → D q using fun s g ↦ (eqLocus_eq_ker_sub _ id).ge (P.1 _ fun k ↦ by
@@ -663,11 +663,11 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
     mem_span_pow_smul_top_iff.1 (smul_mem_smul (by
     simpa [Finsupp.single_apply, mem_sdiff.1 h] using c.coord_sub_mem_pow (f := (W k).sum (.single
       · _)) (by simpa using N k _ (le_partialSups ..) i) s) ⟨⟩))) (hz ..)).rec fun v e ↦ ⟨⟨v, (by
-    simpa [← e, ne, -nsmul_eq_mul] using (z s).2 ·)⟩, Subtype.ext e⟩)))
+    simpa [← e, ne, -nsmul_eq_mul] using (z s).property ·)⟩, Subtype.ext e⟩)))
   refine isAdmissible_of_one_tmul_mem_span fun v ↦
     (smul_mem_iff_of_isUnit _ h₀).1 (span_subset_span A _ _ ?_)
   simpa [Q, periodTensorMap, Algebra.smul_def] using mapsTo_span (f := periodTensorMap A Bcris
-    (applyVec (u ()) v)) (forall_mem_range.2 (fixedPeriods.map (by simp [hu]) ·.2))
+    (applyVec (u ()) v)) (forall_mem_range.2 (fixedPeriods.map (by simp [hu]) ·.property))
     ((range_liftBaseChange A (D _).subtype).le (x := Q (e ⊗ₜ 1)) ⟨ω, sub_eq_zero.1 (P.1 _ fun k ↦ by
     simpa [← he k, sub_smul, sum_smul, smul_sum, smul_sub, univ.sum_comm, smul_comm (c.b _)]
       using sub_mem (sub_mem (sum_mem (t := W k) fun s _ ↦ nsmulRange.map_mem (lsmul _ _ (-c.b s))

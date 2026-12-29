@@ -101,7 +101,7 @@ lemma sum_map_mem_of_valueField (f : _ →ₗ[k.S] k.S) {ι} [Fintype ι] (v r :
     (adjoin_eq_span _
     (.range ((algebraMap ..).toMonoidHom.coprod ((phiInvToBdR a).domRestrict _).toMonoidHom))).le (w
     l).property)
-  obtain ⟨u, E⟩ := isChartOf.dvd_extendToBPlus _ (Sigma.uncurry c · |>.2) ⟨⟨fun x ↦
+  obtain ⟨u, E⟩ := isChartOf.dvd_extendToBPlus _ (Sigma.uncurry c · |>.property) ⟨⟨fun x ↦
     («φ» ^ a)⁻¹ • f («φ» ^ a • x), by simp⟩, fun s
     x ↦ by simpa [smul_def', inv_smul_eq_iff, Subtype.ext_iff] using f.map_smul' ⟨_, by
     simp [phi_pow_smul,

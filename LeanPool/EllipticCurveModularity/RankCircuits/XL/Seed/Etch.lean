@@ -51,7 +51,7 @@ lemma enter_split :
       (d • AddMonoidHom.id _)
   refine ⟨t,d,Nat.card_pos,fun b ↦ Prod.ext (Subtype.ext ?_) rfl⟩
   change d • b.1.val - r (divAdd b.1) = d • b.1.val
-  rw [show divAdd b.1.val = 0 from b.1.2,map_zero,sub_zero]
+  rw [show divAdd b.1.val = 0 from b.1.property,map_zero,sub_zero]
 
 namespace Dance
 
@@ -114,7 +114,7 @@ lemma etches :
     change (n*d) • enter b = _
     change f (enter b) = _ at hm
     rw [← map_nsmul,mul_smul,← e b,← hf, hm,map_zero,map_zero]
-  · exact fun w ↦ ⟨enter (i w),(i w).1.2,inj (by
+  · exact fun w ↦ ⟨enter (i w),(i w).1.property,inj (by
       change i (f _) = _
       rw [hf,e,map_nsmul,mul_smul])⟩
 

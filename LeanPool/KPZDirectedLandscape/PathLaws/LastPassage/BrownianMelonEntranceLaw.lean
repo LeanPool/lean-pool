@@ -216,7 +216,7 @@ private theorem driftedMelon_prefix_test_bound
       ∀ t : ℝ≥0, StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
     let A := ((ProbabilityTheory.cond (brownianRowLaw (n + 1)) S).map
       (fun w i => brownianChamberPath T (x i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩))
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩))
     let M := (driftedMelonLaw (fun i : Fin (n + 1) => (i : ℝ)) r).map
       (reversedMelonPrefix T)
     Integrable f (M : Measure _) ∧ Integrable f A ∧
@@ -311,7 +311,7 @@ private theorem driftedMelon_prefix_test_bound
     rw [Measure.map_apply hWm hs, cond_apply (hS.preimage hWm), cond_apply hS,
       Measure.map_apply hWm hS, Measure.map_apply hWm (hS.inter hs), Set.preimage_inter]
   let G := (fun w i => brownianChamberPath T (x i) (w i) +
-    ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) ∘ W
+    ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩) ∘ W
   have hGm : Measurable G := (measurable_drift_prefix T x ξ).comp hWm
   have hGL : Q.map G = A := by
     rw [show G = _ ∘ W from rfl, ← Measure.map_map (measurable_drift_prefix T x ξ) hWm, hQL]
@@ -361,8 +361,8 @@ private theorem driftedMelon_prefix_test_bound
     refine compactRow_dist_le_of_pointwise ((F ∘ D) ω) (G ω)
       (mul_nonneg (add_nonneg hK zero_le_one) (mul_nonneg hε.le (by positivity))) ?_
     intro i t
-    let u : ℝ≥0 := ⟨t.1, t.2.1⟩
-    have hu : u ≤ T := t.2.2
+    let u : ℝ≥0 := ⟨t.val, t.property.1⟩
+    have hu : u ≤ T := t.property.2
     change |pitmanCanonicalAction (fun j => D ω (Fin.rev j)) (Fin.rev i) u -
       (x i + W ω i u + ξ i * (u : ℝ))| ≤ _
     rw [← hZω i u]
@@ -446,13 +446,13 @@ private theorem reversedMelonPrefix_eq_entrance {n : ℕ} (T : ℝ≥0) (hT : 0 
     let U : {ε : ℝ // 0 < ε} → ProbabilityMeasure (Fin (n + 1) → C(Set.Icc (0 : ℝ) T, ℝ)) := fun ε
       =>
       (⟨brownianChamberDoobPathLaw T
-        ⟨fun i : Fin (n + 1) => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩,
+        ⟨fun i : Fin (n + 1) => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩,
         ⟨brownianChamberDoobPathLaw_mass T _⟩⟩ :
           ProbabilityMeasure (Fin (n + 1) → C(Set.Icc (0 : ℝ) T, ℝ)))
     -- First send positive drift to zero at each fixed positive start.
-    have hfixed (ε : {ε : ℝ // 0 < ε}) : dist (I M) (I (U ε)) ≤ C * ε.1 := by
+    have hfixed (ε : {ε : ℝ // 0 < ε}) : dist (I M) (I (U ε)) ≤ C * ε.val := by
       have hdoob := tendsto_equispaced_drift_conditioned_prefix_test T
-        (⟨fun i : Fin (n + 1) => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩) f
+        (⟨fun i : Fin (n + 1) => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩) f
       have hM := (ProbabilityMeasure.continuous_map
         (continuous_reversedMelonPrefix (n := n + 1) T)).continuousAt.tendsto.comp
           (tendsto_driftedMelonLaw_zero (fun i : Fin (n + 1) => (i : ℝ)))
@@ -461,8 +461,8 @@ private theorem reversedMelonPrefix_eq_entrance {n : ℕ} (T : ℝ≥0) (hT : 0 
         (hM.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ))))
       apply dist_limit_le_of_eventually_le htest hdoob.2.2
       filter_upwards [self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ))] with r hr
-      have h := (driftedMelon_prefix_test_bound T ε.1 r ε.2 hr f L hg).2.2
-      have hc : (L : ℝ) * (K + 1) * (ε.1 * (n + 1)) = C * ε.1 := by
+      have h := (driftedMelon_prefix_test_bound T ε.val r ε.property hr f L hg).2.2
+      have hc : (L : ℝ) * (K + 1) * (ε.val * (n + 1)) = C * ε.val := by
         dsimp only [C]
         ring
       rw [← hc]
@@ -472,7 +472,7 @@ private theorem reversedMelonPrefix_eq_entrance {n : ℕ} (T : ℝ≥0) (hT : 0 
     have hIJ : Tendsto (I ∘ U) l (𝓝 (I J)) :=
       (ProbabilityMeasure.continuous_integral f).continuousAt.tendsto.comp
         hU
-    have hzero : Tendsto (fun ε : {ε : ℝ // 0 < ε} => C * ε.1) l (𝓝 (C * 0)) :=
+    have hzero : Tendsto (fun ε : {ε : ℝ // 0 < ε} => C * ε.val) l (𝓝 (C * 0)) :=
       (hval.mono_right nhdsWithin_le_nhds).const_mul C
     have hle : dist (I M) (I J) ≤ C * 0 :=
       le_of_tendsto_of_tendsto (tendsto_const_nhds.dist hIJ) hzero (Eventually.of_forall hfixed)

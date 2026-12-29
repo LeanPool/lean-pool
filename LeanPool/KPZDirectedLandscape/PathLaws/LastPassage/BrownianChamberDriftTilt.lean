@@ -71,8 +71,8 @@ private theorem brownianSegment_drift_tilt (W : ProbabilityMeasure Paths)
     (hW : IsBrownianReal (fun u w => w u) (W : Measure Paths))
     (T : ℝ≥0) (hT : (0 : ℝ) < T) (x a : ℝ) :
     let shift : Seg[T] → Seg[T] := fun p => p +
-      ⟨fun s => a * s.1, continuous_const.mul continuous_subtypeVal⟩
-    let zT : Set.Icc (0 : ℝ) (T : ℝ) := ⟨T, T.2, le_rfl⟩
+      ⟨fun s => a * s.val, continuous_const.mul continuous_subtypeVal⟩
+    let zT : Set.Icc (0 : ℝ) (T : ℝ) := ⟨T, T.val_nonneg, le_rfl⟩
     ((W : Measure Paths).map (brownianSegment T x)).map shift =
       ((W : Measure Paths).map (brownianSegment T x)).withDensity
         (fun p => ENNReal.ofReal (Real.exp (a * (p zT - x) - a ^ 2 * (T : ℝ) / 2))) := by
@@ -94,7 +94,7 @@ private theorem brownianSegment_drift_tilt (W : ProbabilityMeasure Paths)
   have hshiftB : shift ∘ B = B ∘ Prod.map (fun z => z + a * (T : ℝ)) id := by
     funext p
     ext u
-    change (B p) u + a * u.1 = B (p.1 + a * (T : ℝ), p.2) u
+    change (B p) u + a * u.val = B (p.1 + a * (T : ℝ), p.2) u
     simp only [B, brownianBridgePath, ContinuousMap.coe_mk, sub_zero]
     have ht : (T : ℝ) ≠ 0 := ne_of_gt hT
     field_simp
@@ -121,24 +121,24 @@ private theorem brownianSegment_drift_tilt (W : ProbabilityMeasure Paths)
 theorem brownianChamberPathsKernel_map_drift {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x ξ : Fin n → ℝ) :
     (brownianChamberPathsKernel n T x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩) =
+      (fun p i => p i + ⟨fun s => ξ i * s.val, continuous_const.mul continuous_subtypeVal⟩) =
     (brownianChamberPathsKernel n T x).withDensity
       (fun p => ENNReal.ofReal (Real.exp (∑ i, (ξ i *
-        (p i ⟨T, T.2, le_rfl⟩ - x i) - ξ i ^ 2 * (T : ℝ) / 2)))) := by
+        (p i ⟨T, T.val_nonneg, le_rfl⟩ - x i) - ξ i ^ 2 * (T : ℝ) / 2)))) := by
   classical
   -- The product kernel transforms coordinatewise under the drift shifts.
   rw [brownianChamberPathsKernel_apply]
   have hmap := Measure.pi_map_pi (μ := fun i : Fin n =>
     (DL.standardWienerPathLaw : Measure Paths).map (brownianChamberPath T (x i)))
     (f := fun i (p : Seg[T]) => p +
-      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩)
+      ⟨fun s => ξ i * s.val, continuous_const.mul continuous_subtypeVal⟩)
     (fun i => by fun_prop)
   rw [hmap]
   have hs (i : Fin n) :
       ((DL.standardWienerPathLaw : Measure Paths).map (brownianChamberPath T (x i))).map
-        (fun p => p + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩) =
+        (fun p => p + ⟨fun s => ξ i * s.val, continuous_const.mul continuous_subtypeVal⟩) =
       ((DL.standardWienerPathLaw : Measure Paths).map (brownianChamberPath T (x i))).withDensity
-        (fun p => ENNReal.ofReal (Real.exp (ξ i * (p ⟨T, T.2, le_rfl⟩ - x i) -
+        (fun p => ENNReal.ofReal (Real.exp (ξ i * (p ⟨T, T.val_nonneg, le_rfl⟩ - x i) -
           ξ i ^ 2 * (T : ℝ) / 2))) := by
     -- The chamber coordinate is the standard shifted Brownian segment.
     have heq : brownianChamberPath T (x i) = brownianSegment T (x i) := by
@@ -151,8 +151,9 @@ theorem brownianChamberPathsKernel_map_drift {n : ℕ} (T : ℝ≥0)
   simp_rw [hs]
   -- Independence multiplies the scalar densities; exponentials turn the product into a sum.
   rw [DL.pi_withDensity_coordinates _ _ (fun i => by
-    have he : Measurable (fun p : Seg[T] => p ⟨T, T.2, le_rfl⟩) := ContinuousMap.measurable_eval
-      (⟨T, T.2, le_rfl⟩ : Set.Icc (0 : ℝ) (T : ℝ))
+    have he : Measurable (fun p : Seg[T] => p ⟨T, T.val_nonneg, le_rfl⟩) :=
+        ContinuousMap.measurable_eval
+      (⟨T, T.val_nonneg, le_rfl⟩ : Set.Icc (0 : ℝ) (T : ℝ))
     exact Real.measurable_exp.comp ((measurable_const.mul (he.sub measurable_const)).sub
       measurable_const))]
   congr 1

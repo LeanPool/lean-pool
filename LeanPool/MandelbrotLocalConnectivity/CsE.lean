@@ -42,10 +42,10 @@ the points of the disk of `x` over a point of `B_i` in the slit plane are labell
 `x`
 -/
 lemma fib_orbit (i : ZMod p) (x : R.Sheet) {w : ℂ} (hw : w ∈ Sq (R.a i) R.δ ∩ Om R.P) :
-    (R.dk i x).1.2 ∩ R.G ⁻¹' { w } =
+    (R.dk i x).val.2 ∩ R.G ⁻¹' { w } =
       (fun y => R.slit.s y w) '' MulAction.orbit (Subgroup.closure (R.gens i)) x :=
   by
-  have hs : ∀ y : R.Sheet, R.slit.s y w ∈ (R.dk i y).1.2 := fun y =>
+  have hs : ∀ y : R.Sheet, R.slit.s y w ∈ (R.dk i y).val.2 := fun y =>
     by
     have h1 : IsPreconnected (R.slit.s y '' (Sq (R.a i) R.δ ∩ Om R.P)) :=
       (conn_Sq R.slit.fin R.δ_pos (R.strip_Sq i)).1.image _
@@ -81,7 +81,7 @@ theorem orbit_deg (i : ZMod p) (x : R.Sheet) :
   by
   have hcard :
     ∀ w ∈ Sq (R.a i) R.δ ∩ Om R.P,
-      ((R.dk i x).1.2 ∩ R.G ⁻¹' { w }).ncard =
+      ((R.dk i x).val.2 ∩ R.G ⁻¹' { w }).ncard =
         (MulAction.orbit (Subgroup.closure (R.gens i)) x).ncard :=
     fun w hw => by
     rw [R.fib_orbit i x hw]
@@ -94,7 +94,7 @@ theorem orbit_deg (i : ZMod p) (x : R.Sheet) :
     have := R.fib_le_deg (R.dk i x) (R.Ψ.symm (R.c i))
     rwa [← hG, Homeomorph.apply_symm_apply] at this
   · -- disjoint neighborhoods of the points of the fibre
-    set Y := (R.dk i x).1.2 with hY
+    set Y := (R.dk i x).val.2 with hY
     have oY : IsOpen Y := ((R.dk i x).cell R).isOpen
     have hf := ((R.dk i x).fib R w).1
     set A := Y ∩ ft F 0 n ⁻¹' { w } with hA

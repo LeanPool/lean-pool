@@ -135,16 +135,16 @@ theorem wind_of_diff {f : ℂ → ℂ} (hf : ContinuousOn f (ball 0 1)) (hi : In
       fun_prop
     have c2 :
       Continuous fun x : Ioo (0 : ℝ) 1 × Circle => f (((x.1 : ℝ) : ℂ) * (x.2 : ℂ)) :=
-      hf.comp_continuous c1 fun x => ofReal_circle_mem x.1.2 x.2
+      hf.comp_continuous c1 fun x => ofReal_circle_mem x.1.property x.2
     have c3 :
       Continuous fun x : Ioo (0 : ℝ) 1 × Circle => f (((x.1 : ℝ) : ℂ) * (x.2 : ℂ)) - f 0 :=
       c2.sub continuous_const
     have c4 : ∀ x : Ioo (0 : ℝ) 1 × Circle, f (((x.1 : ℝ) : ℂ) * (x.2 : ℂ)) - f 0 ≠ 0 :=
       fun x h =>
       by
-      have h3 := hi (ofReal_circle_mem x.1.2 x.2) h00 (sub_eq_zero.1 h)
-      have h4 := norm_circle x.1.2.1 x.2
-      rw [h3, norm_zero] at h4; exact x.1.2.1.ne h4
+      have h3 := hi (ofReal_circle_mem x.1.property x.2) h00 (sub_eq_zero.1 h)
+      have h4 := norm_circle x.1.property.1 x.2
+      rw [h3, norm_zero] at h4; exact x.1.property.1.ne h4
     exact W1.family c3 c4 (q := ⟨ρ, hρ⟩) w1 ⟨r, hr⟩
   have hrb : ball (0 : ℂ) r ⊆ ball 0 1 := ball_subset_ball hr.2.le
   have p2 : PreconnectedSpace (ball (0 : ℂ) r) :=
@@ -153,14 +153,14 @@ theorem wind_of_diff {f : ℂ → ℂ} (hf : ContinuousOn f (ball 0 1)) (hi : In
   have c2 : Continuous fun x : ball (0 : ℂ) r × Circle => f ((r : ℂ) * (x.2 : ℂ)) :=
     hf.comp_continuous c1 fun x => ofReal_circle_mem hr x.2
   have c2' : Continuous fun x : ball (0 : ℂ) r × Circle => f (x.1 : ℂ) :=
-    hf.comp_continuous (continuous_subtypeVal.comp continuous_fst) fun x => hrb x.1.2
+    hf.comp_continuous (continuous_subtypeVal.comp continuous_fst) fun x => hrb x.1.property
   have c4 : ∀ x : ball (0 : ℂ) r × Circle, f ((r : ℂ) * (x.2 : ℂ)) - f (x.1 : ℂ) ≠ 0 :=
     fun x h =>
     by
-    have h3 := hi (ofReal_circle_mem hr x.2) (hrb x.1.2) (sub_eq_zero.1 h)
+    have h3 := hi (ofReal_circle_mem hr x.2) (hrb x.1.property) (sub_eq_zero.1 h)
     have h4 := norm_circle hr.1 x.2
     rw [h3] at h4
-    have h5 := mem_ball_zero_iff.1 x.1.2
+    have h5 := mem_ball_zero_iff.1 x.1.property
     linarith
   exact
     W1.family (c2.sub c2') c4 (q := ⟨0, mem_ball_self hr.1⟩) w2 ⟨b, mem_ball_zero_iff.2 hb⟩

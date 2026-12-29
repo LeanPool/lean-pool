@@ -119,7 +119,7 @@ theorem thm_potential.full_representative {n : ℕ} (Q : TopologicalSpace.Opens 
       intro j
       exact exists_open_between_compact_and_open
         ((isCompact_compactCovering Q j).image continuous_subtypeVal)
-        (Set.image_subset_iff.mpr fun x _ => x.2)
+        (Set.image_subset_iff.mpr fun x _ => x.property)
     choose D hcover hcompact hclosure using hpatch
     have heq (j : ℕ) :
         QuasiEverywhereOn p (D j : Set (Fin n → ℝ)) (fun x => u x = z x) := by

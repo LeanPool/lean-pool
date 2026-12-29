@@ -261,6 +261,8 @@ private theorem exactConstantExtensionInfinityAffineLocalizationSquare_coe
           (eAff (Algebra.TensorProduct.includeRight
             (R := C) (A := S) (B := R0) x)) : B) : E) := rfl
 
+-- Find the scalar action of `S[X]` on the tensor product through its algebra structure first.
+attribute [local instance high] Algebra.toSMul in
 omit [FiniteDimensional (RatFunc C) N] [Algebra.IsSeparable (RatFunc C) N] in
 /-- The extended reciprocal affine prime contracts to the reciprocal affine
 prime obtained from the old normalization. -/

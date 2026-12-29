@@ -50,21 +50,21 @@ local notation "𝐍" => mid o T H hRU C
 /-- `uTgt_down` -/
 theorem tgt_sdown (s : USeg 𝐘.arch) : (s.tgt).map (R.down o) = C.sTgt t (𝐍.sdown s) := by
   rcases s.cases with ⟨a, rfl⟩ | ⟨I, rfl⟩
-  · obtain ⟨I, hI⟩ := a.2.2.1; obtain ⟨J, hJ⟩ := a.2.2.2
+  · obtain ⟨I, hI⟩ := a.property.2.1; obtain ⟨J, hJ⟩ := a.property.2.2
     obtain ⟨O, hO⟩ := 𝐍.Dn_all hI
     rw [𝐍.sdown_cl hI hO, tgt_cl hJ]
     obtain ⟨ψ, c1, c2, c3, c4, c5, rfl⟩ := hO
     refine (C.sTgt_orb T H (Y := R.down o I) (Y' := R.down o J) (z := ψ 1) c5 ?_).symm
-    have h1 : C.Q (R.down o I) (ψ 1) = R.vp o (a.1 1) := c4 1
+    have h1 : C.Q (R.down o I) (ψ 1) = R.vp o (a.val 1) := c4 1
     rw [h1]; exact 𝐍.vp_ile J _ hJ.1
   · rfl
 
 /-- `lift_card_up` -/
 theorem lift_card_up (E : D.Quads h P) (I : R.Isl o) (α : Fin D.m × Bool) :
     {s : USeg 𝐘.arch | s.src = I ∧ C.proj E t (𝐍.sdown s) = some α}.encard ≤
-      Nat.card (R.H I.1.1) :=
+      Nat.card (R.H I.val.1) :=
   by
-  by_cases hα : D.src α = I.1.1
+  by_cases hα : D.src α = I.val.1
   swap
   · have : {s : USeg 𝐘.arch | s.src = I ∧ C.proj E t (𝐍.sdown s) = some α} = ∅ :=
       by
@@ -72,11 +72,11 @@ theorem lift_card_up (E : D.Quads h P) (I : R.Isl o) (α : Fin D.m × Bool) :
       rw [C.proj_src hs.2, 𝐍.sdown_fst, hs.1]; rfl
     rw [this]; simp
   refine 𝐍.lift_card I _ (C := CC E t α) ?_ ?_ ?_
-  · change CC E t α ⊆ Pre h (K 0) P t I.1.1; rw [← hα]; exact CC_sub_Pre H E
-  · intro w hw; change Cmp h (K 0) P t I.1.1 w = _; rw [← hα]; exact Cmp_CC T H E hw
+  · change CC E t α ⊆ Pre h (K 0) P t I.val.1; rw [← hα]; exact CC_sub_Pre H E
+  · intro w hw; change Cmp h (K 0) P t I.val.1 w = _; rw [← hα]; exact Cmp_CC T H E hw
   · rintro s ⟨h1, h2⟩
     rcases s.cases with ⟨a, rfl⟩ | ⟨J, rfl⟩
-    · obtain ⟨I', hI⟩ := a.2.2.1
+    · obtain ⟨I', hI⟩ := a.property.2.1
       obtain rfl : I' = I := (src_cl hI).symm.trans h1
       obtain ⟨O, hO⟩ := 𝐍.Dn_all hI
       rw [𝐍.sdown_cl hI hO] at h2
@@ -100,25 +100,25 @@ theorem useg_down {i : ℕ} (hi : i < Z.N ℓ.1) :
   by
   obtain ⟨I, h1, h2⟩ := exists_src T H hRU hpos ℓ hi
   by_cases h3 : i + 1 < Z.N ℓ.1
-  · have hcd := (Z.c_lt_d _ ℓ.1.2 i hi).le
+  · have hcd := (Z.c_lt_d _ ℓ.1.property i hi).le
     have h5 := cd_J ℓ h3
-    have h6 := Z.lift_on _ ℓ.1.2 i hi
+    have h6 := Z.lift_on _ ℓ.1.property i hi
     rw [useg_some T H hRU hV hpos ℓ h3,
       𝐍.sdown_cl (I := I) (O :=
         orbk (Z.k (R.down o I))
-          (connectedComponentIn (𝐘.Pr I.1.1) (Z.lift ℓ.1 i (Z.d ℓ.1 i))))
+          (connectedComponentIn (𝐘.Pr I.val.1) (Z.lift ℓ.1 i (Z.d ℓ.1 i))))
         (by simpa [sp] using h2) ?_]
     · change (R.down o I, _) = _
-      have h7 : I.1.1 = (Z.src ℓ.1 i).1.1 := congrArg (fun W : R.Disk => W.1.1) h1
+      have h7 : I.val.1 = (Z.src ℓ.1 i).val.1 := congrArg (fun W : R.Disk => W.val.1) h1
       rw [EscData.cls, ite_eq_left h3, h1, h7]; rfl
     · refine
         ⟨cut (Z.lift ℓ.1 i) (Z.c ℓ.1 i) (Z.d ℓ.1 i), cut_cont hcd (h6.cont.mono h5),
-          fun y => ?_, by rw [cut_zero]; exact Z.lift_start _ ℓ.1.2 i hi, fun y => ?_, ?_,
+          fun y => ?_, by rw [cut_zero]; exact Z.lift_start _ ℓ.1.property i hi, fun y => ?_, ?_,
           by rw [cut_one]; rfl⟩
       · have := h6.mem _ (h5 (cut_mem hcd y)); rw [← h1] at this; exact this
       · have := h6.eq _ (h5 (cut_mem hcd y)); rw [← h1] at this
         refine this.trans (gmS_vp hpos ℓ (cd_sub ℓ h3 (cut_mem hcd y))).symm
-      · have := Z.end_Pre H ℓ.1.2 h3
+      · have := Z.end_Pre H ℓ.1.property h3
         rw [← h1] at this
         rw [cut_one]; exact this
   · rw [useg_none T H hRU hV hpos ℓ h3, isAt_eq T H hRU ℓ h2]
@@ -164,7 +164,7 @@ lemma hit_U {j : ℕ} (hj : 1 ≤ j)
   fun _ hy => by
   obtain ⟨h1, h2, h3⟩ := hit_seg T H hRU hV hpos ℓ hj hh
   exact
-    ⟨(Z.c_zero _ ℓ.1.2).ge.trans hy.1,
+    ⟨(Z.c_zero _ ℓ.1.property).ge.trans hy.1,
       hy.2.trans_lt (d_mem' ℓ (h3 _ (Nat.sub_lt h1 one_pos))).2⟩
 
 /-- **The lifted leaves form a system of disjoint embedded paths through the islands.** -/
@@ -185,8 +185,8 @@ def sys : Sys 𝐘.arch (Z.L × Fin (R.mdeg o))
     obtain ⟨h1, h2, h3⟩ := hit_seg T H hRU hV hpos ℓ hj hh
     have hs := hit_U T H hRU hV hpos ℓ hj hh
     refine
-      ⟨h1, fun i hi => Z.c_lt_d _ ℓ.1.2 i (by omega), fun i hi =>
-        Z.d_le_c _ ℓ.1.2 i (by omega), fun i hi => ?_, fun i hi => ?_, fun i hi y hy J hJ =>
+      ⟨h1, fun i hi => Z.c_lt_d _ ℓ.1.property i (by omega), fun i hi =>
+        Z.d_le_c _ ℓ.1.property i (by omega), fun i hi => ?_, fun i hi => ?_, fun i hi y hy J hJ =>
         ?_, fun i hi y hy J hJ => ?_, (gmS_cont hpos ℓ).mono hs, fun y hy =>
         gm_U T H hRU hV hpos ℓ (hs hy), fun y hy J hJ h0 => ?_⟩
     · obtain ⟨I, -, hI⟩ := exists_src T H hRU hpos ℓ (i := i) (by omega)
@@ -199,15 +199,16 @@ def sys : Sys 𝐘.arch (Z.L × Fin (R.mdeg o))
       obtain ⟨I, -, hI⟩ := exists_tgt T H hRU hpos ℓ h4
       rw [(pass_up T H hRU hV hpos ℓ h4 hI).1 y hy J hJ]
       exact useg_tgt T H hRU hV hpos ℓ h4 hI
-    · have hN := Z.N_pos _ ℓ.1.2
+    · have hN := Z.N_pos _ ℓ.1.property
       obtain ⟨I, hI', hI⟩ := exists_src T H hRU hpos ℓ hN
       have h4 : vv T H hRU hV hpos ℓ 0 = some I := by
         rw [vv_eq T H hRU hV hpos ℓ hN, useg_src T H hRU hV hpos ℓ hI]
       obtain rfl : I = J := Option.some.inj (h4.symm.trans h0)
       have h5 := disk_of T H hRU hpos ℓ (hs (Ioo_subset_Icc_self hy)) hJ
-      rw [hI', Z.src_zero _ ℓ.1.2] at h5
+      rw [hI', Z.src_zero _ ℓ.1.property] at h5
       exact
-        Z.avoid _ ℓ.1.2 y ⟨(Z.c_zero _ ℓ.1.2) ▸ hy.1, (hs (Ioo_subset_Icc_self hy)).2⟩ _ h5
+        Z.avoid _ ℓ.1.property y ⟨(Z.c_zero _ ℓ.1.property) ▸ hy.1,
+            (hs (Ioo_subset_Icc_self hy)).2⟩ _ h5
 
 /-- **The passages of the lifted leaves** -/
 def pas : Pas (sys T H hRU hV hpos) (USeg 𝐘.arch)

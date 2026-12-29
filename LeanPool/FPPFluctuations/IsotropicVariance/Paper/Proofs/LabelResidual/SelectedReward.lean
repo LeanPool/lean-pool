@@ -97,7 +97,7 @@ theorem exists_small_penalized_rewards (m : ℕ) {C Cr lam : ℝ}
     rw [SmallMean.zNorm_sq]
     simp only [sqNorm, Int.cast_sum, Int.cast_pow]
   rw [hsq]
-  exact H X Λ b A ℓ ε K i L hε hε' hL i.2 hprof hb hn.le hW hQ j k
+  exact H X Λ b A ℓ ε K i L hε hε' hL i.isLt hprof hb hn.le hW hQ j k
     (hloc i j k hadm) (fam i) (heq i) (fun o => hhigh i o j k hadm) (y i j k)
     (hymom i j k)
 

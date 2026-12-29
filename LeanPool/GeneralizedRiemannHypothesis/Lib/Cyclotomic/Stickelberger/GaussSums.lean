@@ -54,7 +54,7 @@ valuation ring and has absolute value one in every complex embedding is a root o
 lemma isOfFinOrder_of_norm_eq_one {x} (h : ∀ A : ClosurePlace, x ∈ A) (N : ∀ τ : Ω →+* ℂ, ‖τ
   x‖ = 1) : IsOfFinOrder x := by simpa [isOfFinOrder_iff_pow_eq_one, Subtype.ext_iff] using (
   pow_eq_one_of_norm_eq_one (fixedFieldOf (id (OpenSubgroup.mk _ (stabilizer_isOpen_of_isIntegral
-  (K := ℚ) x))).toSubgroup) ℂ (x := ⟨x, (·.2)⟩) (IntermediateField.coe_isIntegral_iff.1
+  (K := ℚ) x))).toSubgroup) ℂ (x := ⟨x, (·.property)⟩) (IntermediateField.coe_isIntegral_iff.1
   ((integralClosure ..
   ).toSubring.eq_iInf_of_isIntegrallyClosedIn.ge (by aesop))) (lift_algebraMap_apply Ω · _ ▸ N _))
 
@@ -74,7 +74,7 @@ include hB
 1 modulo the prime ideal that B defines. -/
 lemma residue_eq_one_of_pow_prime_eq_one {x : 𝓞 Ω} (e : x ^ p = 1) : ↑x =
   (1 : _ ⧸ centrePrime Ω B) := by_contra (orderOf_eq_prime (congrArg _ e) · ▸
-  IsPrimitiveRoot.orderOf _ |>.neZero'.1 (Ideal.mk_ker.ge (mem_centrePrime.2 hB)))
+  IsPrimitiveRoot.orderOf _ |>.neZero'.out (Ideal.mk_ker.ge (mem_centrePrime.2 hB)))
 
 /-- Weak form of Stickelberger's theorem: for the Gauss sums g(t) of χ^t over 𝔽_p (χ of order r
 prime to p, ψ non-trivial) and B above p with ord p = 1, 0 ≤ ord g(t) < 1, and t ↦ ord g(t)

@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Iwahori.IwahoriInjective
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
 
@@ -143,7 +144,8 @@ private lemma existsUnique_inv_mul_mem_proIwahori {t : Fin N → (LocField w)ˣ}
     simp only [mul_assoc, _root_.mul_inv_rev, mul_inv_cancel_left]
     rw [← mul_assoc u⁻¹, mem_proIwahori_iff_of_unitriangular h_conj_tri]
     simp [Ψ, UnitriangularClasses, funext_iff, Ideal.Quotient.eq_zero_iff_dvd, diagGL,
-      inv_mul_le_iff₀, le_div_iff₀, pos_iff_ne_zero, (Valuation.integer.integers v).dvd_iff_le,
+      inv_mul_le_iff₀, le_div_iff₀, _root_.pos_iff_ne_zero,
+          (Valuation.integer.integers v).dvd_iff_le,
       Algebra.algebraMap_ofSubring]
   -- `Ψ` is injective: in each column compare the entries from the bottom up.
   have h_inj : Ψ.Injective := by
@@ -384,7 +386,7 @@ lemma IsExponent.apply_partialHecke [IsSmoothRep ρ] {θ l} (hl :
 r + i + j = N. Then T^r_j for the representation g ↦ ρ((gᵀ)⁻¹) sends x to ρ(diag(1_r,
 ϖ⁻¹1_{N−r})) T^r_i x, with T^r_i taken for ρ. -/
 lemma partialHecke_dual i (e : m + (i + j) = N) : partialHecke (ρ.comp invTransposeGL.toMonoidHom) m
-  j x = ρ (diagGL (if ·.1 < m then 1 else ϖ⁻¹)) (partialHecke ρ m i x) :=
+  j x = ρ (diagGL (if ·.val < m then 1 else ϖ⁻¹)) (partialHecke ρ m i x) :=
   (heckeFun_comp _ (by simp [← mul_assoc]) hx hasFiniteCosets_partialCosets
   invTransposeGL.surjective invTransposeGL_mem_intGL (by tauto) fun g ↦ by
   subst e; have := g.det_ne_zero; simp [invTransposeGL, partialCosets, basicDoubleCoset, diagGL,

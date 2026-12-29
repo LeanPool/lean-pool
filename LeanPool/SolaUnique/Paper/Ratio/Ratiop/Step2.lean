@@ -126,13 +126,14 @@ private theorem signed {α : Type*} [MeasurableSpace α] {μ : Measure α}
     rw [mul_left_comm] at hN
     rcases ENNReal.mul_lt_top_iff.mp hN with h | h | h
     · exact h.2
-    · exact ((ENNReal.ofReal_pos.mpr (one_div_pos.mpr (zero_lt_one.trans_le N.2))).ne' h).elim
+    · exact ((ENNReal.ofReal_pos.mpr (one_div_pos.mpr (zero_lt_one.trans_le N.property))).ne'
+          h).elim
     · rw [h]; exact ENNReal.zero_lt_top
   · apply tendsto_zero_iff_eNorm_tendsto_zero.mpr
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hl (fun _ => zero_le)
     intro N
     dsimp only
-    rw [eNorm_mul, Real.eNorm_of_nonneg (one_div_nonneg.mpr (zero_lt_one.trans_le N.2).le),
+    rw [eNorm_mul, Real.eNorm_of_nonneg (one_div_nonneg.mpr (zero_lt_one.trans_le N.property).le),
       mul_left_comm (ENNReal.ofReal M)]
     exact mul_le_mul_right ((eNorm_integral_le_lintegral_eNorm _).trans (hb N)) _
 
@@ -269,7 +270,7 @@ theorem step2
   obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂
     Q' u₁ u₂ cStar hset K hK hKQ
   have hg (N) : g N ≤ ENNReal.ofReal C := by
-    have hn : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+    have hn : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
     have hlk : K ∩ D N ⊆ K ∩ {x | ratioS v₁ v₂ cStar x < 2 * N} :=
       fun _ h => ⟨h.1, h.2.2.2⟩
     apply (mul_le_mul_right ((lintegral_mono_set hlk).trans (hC N N.property))

@@ -38,7 +38,7 @@ theorem obstruction_of_contactBound
       ContactBound P μ a →
       ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
         |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
         |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
         |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
         c * w / (planarMovement movementParameter n : ℝ) ≤ powErrorScale μ n t w ^ 2 := by

@@ -36,7 +36,7 @@ theorem exists_busemann_process
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     let hAbs : HasAbsoluteMomentAbove μ 2 :=
       has_absolute_moment_above_two_of_part_moments μ hneg hpos
     ∃ (P : DirectionIndexedBusemannProcess μ g)
@@ -45,8 +45,8 @@ theorem exists_busemann_process
       -- `eq:face-ends`: the endpoints used in the continuity clauses.
       (∀ ξ : Direction,
         𝒰[g, ξ] =
-          {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1} ∧
-        (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1) ∧
+          {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1} ∧
+        (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1) ∧
       -- Theorem 3.5(a).
       (∀ ω ∈ P.event, ∀ (ξ : Direction) (plus : Bool),
         isAdditive (busemannBranch P ξ plus ω) ∧
@@ -55,13 +55,13 @@ theorem exists_busemann_process
             busemannBranch P ξ plus ω (x + z) (y + z) =
               busemannBranch P ξ plus (shiftEnvironment z ω) x y) ∧
       -- Theorem 3.5(b), `t.mono`.
-      (∀ ω ∈ P.event, ∀ ξ ζ : Direction, ξ.1.1 < ζ.1.1 →
+      (∀ ω ∈ P.event, ∀ ξ ζ : Direction, ξ.val.1 < ζ.val.1 →
         cocycleSoutheastLE (B⁻[P, ξ] ω) (B⁺[P, ξ] ω) ∧
           cocycleSoutheastLE (B⁺[P, ξ] ω) (B⁻[P, ζ] ω) ∧
           cocycleSoutheastLE (B⁻[P, ζ] ω) (B⁺[P, ζ] ω)) ∧
       -- Theorem 3.5(b), `eq:face-const`.
       (∀ ω ∈ P.event, ∀ ξ ζ : Direction,
-        ξ.1.1 < ζ.1.1 → ζ ∈ 𝒰[g, ξ] →
+        ξ.val.1 < ζ.val.1 → ζ ∈ 𝒰[g, ξ] →
         B⁻[P, ξ] ω = B⁺[P, ξ] ω ∧
           B⁺[P, ξ] ω = B⁻[P, ζ] ω ∧
           B⁻[P, ζ] ω = B⁺[P, ζ] ω) ∧
@@ -71,12 +71,12 @@ theorem exists_busemann_process
       (∀ ω ∈ P.event, ∀ (ξ : Direction) (plus : Bool) (x y : Lattice),
         Tendsto (fun ζ : Direction => busemannBranch P ζ plus ω x y)
           (nhdsWithin (right ξ)
-            {ζ : Direction | (right ξ).1.1 < ζ.1.1})
+            {ζ : Direction | (right ξ).val.1 < ζ.val.1})
           (𝓝 (B⁺[P, right ξ] ω x y)) ∧
         B⁺[P, right ξ] ω x y = B⁺[P, ξ] ω x y ∧
         Tendsto (fun ζ : Direction => busemannBranch P ζ plus ω x y)
           (nhdsWithin (left ξ)
-            {ζ : Direction | ζ.1.1 < (left ξ).1.1})
+            {ζ : Direction | ζ.val.1 < (left ξ).val.1})
           (𝓝 (B⁻[P, left ξ] ω x y)) ∧
         B⁻[P, left ξ] ω x y = B⁻[P, ξ] ω x y) ∧
       -- Theorem 3.5(d), `eq:axes`.

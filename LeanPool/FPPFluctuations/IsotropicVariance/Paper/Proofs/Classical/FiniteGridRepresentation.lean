@@ -37,7 +37,7 @@ theorem exists_finite_grid_passTime_representation {m : ℕ} (X : Setting m)
   let I := {z : Coord (Pt m) → ℤ // z ∈ J}
   let e := Fintype.equivFin I
   let n := Fintype.card I
-  let z : Fin n → Coord (Pt m) → ℤ := fun i => (e.symm i).1
+  let z : Fin n → Coord (Pt m) → ℤ := fun i => (e.symm i).val
   have hn : 0 < n := Fintype.card_pos_iff.mpr ⟨⟨gridIndex u, Finset.mem_insert_self _ _⟩⟩
   have hz : Function.Injective z := by
     intro i j hij

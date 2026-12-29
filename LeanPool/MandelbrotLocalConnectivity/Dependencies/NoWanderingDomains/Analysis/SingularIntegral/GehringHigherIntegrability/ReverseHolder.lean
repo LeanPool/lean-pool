@@ -250,8 +250,7 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ} (hμmeas : Measurable �
       have hbar : (1 / 2 : ℂ) * (Gx z + Complex.I * Gy z) = μ z * G z + R z := hrelz
       have hg : G z = (1 / 2 : ℂ) * (Gx z - Complex.I * Gy z) := hGdef z
       -- `I·Gy = ½(Gx + I·Gy) − ½(Gx − I·Gy) = (μ·G + R) − G`.
-      have : (1 / 2 : ℂ) * (Gx z + Complex.I * Gy z) - G z = Complex.I * Gy z := by
-        rw [hg]; ring
+      have : (1 / 2 : ℂ) * (Gx z + Complex.I * Gy z) - G z = Complex.I * Gy z := by rw [hg]; ring
       rw [hbar] at this; rw [← this]; ring
     -- Enorm bounds. `‖1 + μ z‖ₑ ≤ ofReal(1 + M)` and `‖μ z − 1‖ₑ ≤ ofReal(1 + M)`.
     have hofReal1M : (1 : ℝ≥0∞) + ENNReal.ofReal M = ENNReal.ofReal (1 + M) := by
@@ -357,8 +356,7 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ} (hμmeas : Measurable �
   refine le_trans hC ?_
   have hrne : r ≠ 0 := hr.ne'
   -- `A₃/r · (C₁·2r) = 2·A₃·C₁` (the `r⁻¹` cancels the `r`, leaving the N1@2r factor `2`).
-  have hreal : A₃ / r * (C₁ * (2 * r)) = 2 * (A₃ * C₁) := by
-    field_simp
+  have hreal : A₃ / r * (C₁ * (2 * r)) = 2 * (A₃ * C₁) := by field_simp
   have hofRealA'C :
       ENNReal.ofReal (2 * (A₃ * C₁)) * ENNReal.ofReal A' = ENNReal.ofReal (2 * (A₃ * C₁ * A')) := by
     rw [← ENNReal.ofReal_mul (by positivity)]; congr 1; ring

@@ -313,7 +313,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
     (max ((-(2 * lam) : ℝ) : EReal) (min ((2 * lam : ℝ) : EReal) (U (y : Fin n → ℝ)))).toReal =
     (min (w (y : Fin n → ℝ)) ((2 * lam : ℝ) : EReal)).toReal := Capacity.ae_of_qe_of_diffuse hp1
     (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)) (euclidBall x₀ (4 * R)).isOpen.measurableSet hdiff
-    (KB2_isPolar_mono hp1 (by rintro x ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩) hqe)
+    (KB2_isPolar_mono hp1 (by rintro x ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩) hqe)
   -- Where `w > λ`, the potential exceeds `λ/L`.
   have hgt : ∀ y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))), (lam : EReal) < w y →
       ENNReal.ofReal (lam / L) < wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r :=

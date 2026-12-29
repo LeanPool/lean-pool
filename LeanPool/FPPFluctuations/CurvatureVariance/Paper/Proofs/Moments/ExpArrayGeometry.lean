@@ -134,15 +134,15 @@ theorem support_bounds {μ : PtNorm m} {t₀ : EuclideanSpace ℝ (Fin m)} {c₀
     (hsupp : ∀ t h : EuclideanSpace ℝ (Fin m), ‖t - t₀‖ ≤ r₁ → ‖h‖ ≤ r₁ →
       ∀ p : Pt m, IsSubgradient μ (slopeVec t) p →
         c₀ * ‖h‖ ^ 2 - C₀ * ‖t - t₀‖ ^ (2 + δ) ≤
-            μ.1 (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ∧
-          μ.1 (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ≤
+            μ.val (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ∧
+          μ.val (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ≤
             C₀ * ‖h‖ ^ 2 + C₀ * ‖t - t₀‖ ^ (2 + δ))
     {t : EuclideanSpace ℝ (Fin m)} {P : Pt m} (hP : IsSubgradient μ (slopeVec t) P) {σ : ℝ}
     (hσ : 0 < σ) (y : EuclideanSpace ℝ (Fin m)) (ht : ‖t - t₀‖ ≤ r₁)
     (hy : ‖σ⁻¹ • y - t‖ ≤ r₁) :
     c₀ * ‖y - σ • t‖ ^ 2 / σ - C₀ * σ * ‖t - t₀‖ ^ (2 + δ) ≤
-        μ.1 (WithLp.toLp 2 (σ, y)) - inner ℝ P (WithLp.toLp 2 (σ, y)) ∧
-      μ.1 (WithLp.toLp 2 (σ, y)) - inner ℝ P (WithLp.toLp 2 (σ, y)) ≤
+        μ.val (WithLp.toLp 2 (σ, y)) - inner ℝ P (WithLp.toLp 2 (σ, y)) ∧
+      μ.val (WithLp.toLp 2 (σ, y)) - inner ℝ P (WithLp.toLp 2 (σ, y)) ≤
         C₀ * ‖y - σ • t‖ ^ 2 / σ + C₀ * σ * ‖t - t₀‖ ^ (2 + δ) := by
   set h := σ⁻¹ • y - t with hh
   have hth : t + h = σ⁻¹ • y := by rw [hh]; abel
@@ -155,8 +155,8 @@ theorem support_bounds {μ : PtNorm m} {t₀ : EuclideanSpace ℝ (Fin m)} {c₀
       rw [hh, smul_sub, inv_smul_smul₀ hσ.ne']
     rw [this, norm_smul, norm_inv, Real.norm_of_nonneg hσ.le]
     field_simp
-  have hkey : μ.1 (WithLp.toLp 2 (σ, y)) - inner ℝ P (WithLp.toLp 2 (σ, y)) =
-      σ * (μ.1 (slopeVec (t + h)) - inner ℝ P (slopeVec (t + h))) := by
+  have hkey : μ.val (WithLp.toLp 2 (σ, y)) - inner ℝ P (WithLp.toLp 2 (σ, y)) =
+      σ * (μ.val (slopeVec (t + h)) - inner ℝ P (slopeVec (t + h))) := by
     rw [hpt, map_smul_eq_mul, inner_smul_right, Real.norm_of_nonneg hσ.le]
     ring
   obtain ⟨hl, hu⟩ := hsupp t h ht hy P hP

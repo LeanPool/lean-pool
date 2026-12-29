@@ -84,7 +84,7 @@ theorem enum (F : Finset ℝ) (hF : ∀ y ∈ F, y ∈ Ico (0 : ℝ) 1) {N : ℕ
       rw [Finset.range_orderEmbOfFin]; exact hy
     refine ⟨i + ⌊y⌋ * N, ?_⟩
     have h5 : ((i : ℤ) + ⌊y⌋ * N) / N = ⌊y⌋ ∧ ((i : ℤ) + ⌊y⌋ * N) % N = i :=
-      (Int.ediv_emod_unique hN').2 ⟨by ring, by omega, by exact_mod_cast i.2⟩
+      (Int.ediv_emod_unique hN').2 ⟨by ring, by omega, by exact_mod_cast i.isLt⟩
     have h6 : (⟨(((i : ℤ) + ⌊y⌋ * N) % N).toNat, hm _⟩ : Fin N) = i :=
       Fin.ext (by simp only [h5.2]; simp)
     simp only [x, h6, h5.1, hi]; exact Int.fract_add_floor y

@@ -540,7 +540,7 @@ higher-integrability conclusion (`h = beurling R ∈ L³`). -/
 theorem memLp_beurling_of_memLp {p : ℝ≥0∞} (hp : 2 < p) (hp' : p ≠ ⊤) {u : ℂ → ℂ}
     (hu : MemLp u p volume) : MemLp (beurling u) p volume := by
   obtain ⟨C, hC0, hCbound⟩ := beurling_lp_bound (lt_trans (by norm_num : (1 : ℝ≥0∞) < 2) hp) hp'
-  refine ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero (lt_trans two_pos hp).ne').2 ?_
   calc eLpNorm (beurling u) p volume ≤ ENNReal.ofReal C * eLpNorm u p volume :=
         hCbound u hu
     _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hu.eLpNorm_lt_top
@@ -584,6 +584,7 @@ theorem exists_memLp_solution_of_beltrami_fixedPoint {μ h : ℂ → ℂ} {p : �
   -- Beurling sends `Lᵖ` to `Lᵖ`.
   have hbeurLp : ∀ {g : ℂ → ℂ}, MemLp g p volume → MemLp (beurling g) p volume := by
     intro g hg
+    refine (memLp_iff_eLpNorm_of_ne_zero (lt_trans two_pos hp).ne').2 ?_
     calc eLpNorm (beurling g) p volume ≤ ENNReal.ofReal C * eLpNorm g p volume :=
           hCbound g hg
       _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hg.eLpNorm_lt_top

@@ -31,7 +31,7 @@ open NumberField Subgroup Submodule nonZeroDivisors
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {𝔑 : 𝓞 E} (𝔪 : (𝓞 E)⁰)
 
 @[simp] lemma levelGU_inf_one : levelGU n 𝔑 ⊓ levelGU n 1 = levelGU n 𝔑 := inf_of_le_left fun _ h ↦
-  mem_levelGU_of_local h.1 h.2.1 (·.2.one_notMem.elim)
+  mem_levelGU_of_local h.1 h.2.1 (·.isPrime.one_notMem.elim)
 
 /-- For 𝔑 ≠ 0 and a finite set s of pairs (𝔪, g), there is a level m with g⁻¹K(m)g ⊂ K(𝔑) ∩ K(𝔪)
 for all (𝔪, g) in s and for (1, 1) and (m, 1). -/
@@ -75,9 +75,10 @@ variable {E n : Type} [Field E] [NumberField E] [Fintype n]
 /-- The `w`-torsion of `(𝔸_f / Ô)ⁿ` is a copy of `(𝓞 / w)ⁿ`, and an integral matrix kills a
 torsion point exactly when its reduction modulo `w` kills the corresponding vector. -/
 lemma exists_residue_torsion_emb w : ∃ ρ : _ →ₗ[𝓞 E] _, (⇑ρ).Injective ∧ ρ.range = .torsionBySet _ _
-  w.asIdeal ∧ ∀ x, ∃ v, ρ x = torsionClass v ∧ ∀ g : Matrix n n (Ô E), torsionClass (g.map (·.1) *ᵥ
-  v) = 0 ↔ x ∈ residueKer (g.map (·.1 w)) := have L (x : n → Ô E) : torsionClass (singleAdele w
-    (uniformizer w).val⁻¹ • (·.1) ∘ x) = 0 ↔ reduceAt w ∘ x = 0 := by simp_all [funext_iff, mem_Ô,
+  w.asIdeal ∧ ∀ x, ∃ v, ρ x = torsionClass v ∧ ∀ g : Matrix n n (Ô E), torsionClass
+      (g.map (·.val) *ᵥ
+  v) = 0 ↔ x ∈ residueKer (g.map (·.val w)) := have L (x : n → Ô E) : torsionClass (singleAdele w
+    (uniformizer w).val⁻¹ • (·.val) ∘ x) = 0 ↔ reduceAt w ∘ x = 0 := by simp_all [funext_iff, mem_Ô,
     ← and_forall_ne w, ← v_uniformizer_inv_mul_le_one_iff]
   let p := (Algebra.linearMap (𝓞 E) (ResField w)).compLeft n
   have hk : (torsionClass ∘ₗ ((_ : 𝔸f E) • (Algebra.linearMap ..).compLeft n)).ker = p.ker :=
@@ -193,7 +194,7 @@ variable {y Q} (a : ModuliPoint E D.Index ν) (t :
 images of the non-zero 𝔪-torsion classes and of the P_i under the model. -/
 @[mk_iff] inductive ThetaFamily.IsPointOf : Prop | mk {x V} [FinComplexSpace V] {Y :
   PeriodMap D a.x a.reflection V} (m : TorusModel x Y)
-  (h : t = x.pointOf ((m.fullStructure.torsionPoint ·.1) ⊕ᵥ (m.π <| a.P ·)))
+  (h : t = x.pointOf ((m.fullStructure.torsionPoint ·.val) ⊕ᵥ (m.π <| a.P ·)))
 
 @[reassoc (attr := simp)] lemma ThetaObject.pointOf_hom : y.pointOf Q ≫ hom _ =
   y := by simp [pointOf]
@@ -207,7 +208,8 @@ def UniversalFamily.datumPoint := ((exists_ball_family a).elim fun f h ↦ h.2.1
   (f, 0), rfl⟩ : ∃ t : specOver R ℂ ⟶ (Over.map U.base.hom) _, U.family.IsPointOf 𝔪 a t.left).choose
 
 lemma fibrePower_ext_iff {t t' : T ⟶ _} : t = t' ↔ t ≫ (X.fibrePower κ).hom = t' ≫ hom _ ∧ ∀ i, t ≫
-  proj i = t' ≫ proj i := ⟨by lia, (congr($(show homMk (U := .mk _) t ·.1 = homMk t' by aesop).1))⟩
+  proj i = t' ≫ proj i := ⟨by lia,
+      (congr($(show homMk (U := .mk _) t ·.1 = homMk t' by aesop).left))⟩
 
 variable {𝔪} {a} {b : ModuliPoint E D.Index ν} {t} {J : Type} [Finite J]
   (γ : J → (𝓞 E)⁰ × GUPlus E D.Index) {s u : Spec ⟨ℂ⟩ ⟶ _}
@@ -240,7 +242,7 @@ lemma ThetaFamily.IsPointOf.eq_iff (h : X.IsPointOf 𝔪 a s) (k : IsPointOf �
     suffices T : ∀ {𝔞}, _ ∈ levelGU D.Index 𝔞 → ∀ s ∈ torsionBy _ _ 𝔞,
       m.fullStructure.torsionPoint s ≫ ψ = m'.fullStructure.torsionPoint s from ((m.isRigid_pullback
       (.id _) (by simp [specMap])).eq_of_hom (Category.id_comp _) ρ.symm ψ (by simp [← pairing_comp,
-      c]) (by rw [FullStructure.eta_eq, FullStructure.eta_eq, T h _ ·.2])).imp_right
+      c]) (by rw [FullStructure.eta_eq, FullStructure.eta_eq, T h _ ·.property])).imp_right
       (by simp_all [← ·, ← comp_left_assoc, T k])
     rintro 𝔞 k ⟨y⟩ a; choose M m e using (mem_span_singleton_iff_exists_mul.1 <| k.2.2 · ·)
     erw [v, eq_add_of_sub_eq (Matrix.ext e : _ = 𝔞 • M), add_mulVec, smul_mulVec, ← mulVec_smul,
@@ -296,32 +298,48 @@ lemma GraphClosure.exists_level_point_eq : ∃ m : (𝓞 E)⁰, ∀ {a b z}, IsL
   (by simpa using realVecAction_mem_frameLattice (A := 1) (by simpa using (γ j).2.property.2) <|
   r.sub_mem_lattice ·)⟩
 
+private lemma exists_limitCone_smooth (m : ℕ) :
+    ∃ F : LimitCone (Discrete.functor fun _ : Fin m ↦ U.family.A),
+      SmoothOfRelativeDimension (m * abelianDim E D.Index) F.cone.pt.hom := by
+  induction m with
+  | zero =>
+    refine ⟨⟨Fan.mk (𝟙_ _) (Fin.elim0 ·),
+      .mk (toUnit ·.pt) (fun _ j ↦ j.as.elim0) fun _ _ _ ↦ toUnit_unique _ _⟩, ?_⟩
+    simp only [zero_mul, Fan.mk_pt, tensorUnit_left,
+      tensorUnit_hom]
+    infer_instance
+  | succ m inductionHypothesis =>
+    obtain ⟨F, H⟩ := inductionHypothesis
+    refine ⟨⟨_, extendFanIsLimit _ F.isLimit (tensorProductIsBinaryProduct ..)⟩, ?_⟩
+    simp only [add_mul, one_mul, add_comm, extendFan, BinaryFan.mk_pt,
+      BinaryFan.mk_fst, Discrete.functor_obj_eq_as, BinaryFan.mk_snd, Fan.mk_pt, tensorObj_left,
+      tensorObj_hom, pullback.condition]
+    infer_instance
+
+private lemma smooth_fibrePower ν : SmoothOfRelativeDimension (ν * abelianDim E D.Index)
+    (U.family.fibrePower (NonzeroTorsion (1 : (𝓞 E)⁰) D.Index ⊕ Fin ν)).hom := by
+  obtain ⟨F, smooth⟩ := exists_limitCone_smooth (U := U) ν
+  have : IsEmpty (NonzeroTorsion (1 : (𝓞 E)⁰) D.Index) := ⟨by simp⟩
+  exact (smoothOfRelativeDimension_isStableUnderBaseChange _).of_isPullback
+    (.of_horiz_isIso (fst := (Pi.reindex (Equiv.emptySum (NonzeroTorsion (1 : (𝓞 E)⁰) D.Index)
+      (Fin ν)) (fun _ ↦ U.family.A) ≪≫ limit.isoLimitCone F).hom.left)
+      ⟨(Over.w _).trans (Category.comp_id _).symm⟩) smooth
+
 /-- The ν-fold fibre power Z of the universal family is smooth over R of relative dimension |n|
 − 1 + ν|n|[E⁺:ℚ]; its complex points [a] (`UniversalFamily.datumPoint`, 𝔪 = 1) are dense, and
 R-endomorphisms m_α of Z send [a·(g,1)] to [a·(g,α)]. -/
 lemma fibrePower_spec ν : let Z := (Over.map U.base.hom) (fibrePower (_ ⊕ Fin ν))
   let c : _ → (_ ⟶ Z) := datumPoint 1; SmoothOfRelativeDimension (card D.Index - 1 + ν * abelianDim
-    E D.Index) Z.hom ∧ IsDenseFamily (c · |>.1) ∧ ∃ m : _ → _, ∀ g α a, c (.act a g) ≫ m α =
-    c (a.act g α) := suffices _ from ⟨Nat.add_comm .. ▸ smoothOfRelativeDimension_comp (hf := this)
-    (hg := U.smooth) .., U.dense.of_fibres _ (s := this.smooth) fun a y h ↦ ⟨a.1.ballPoint 0 (_,
+    E D.Index) Z.hom ∧ IsDenseFamily (c · |>.left) ∧ ∃ m : _ → _, ∀ g α a, c (.act a g) ≫ m α =
+    c (a.act g α) := have smooth := smooth_fibrePower (U := U) ν
+  ⟨Nat.add_comm .. ▸ smoothOfRelativeDimension_comp (hf := smooth)
+    (hg := U.smooth) .., U.dense.of_fibres _ (s := smooth.smooth) fun a y h ↦ ⟨a.1.ballPoint 0 (_,
     fun i ↦ surjInv (U.model a).uniformisation.surjective ((ThetaObject.isGroupBaseChange
     _).pointEquiv.invFun (homMk (y ≫ U.family.proj (.inr i))))), (IsPt.eq_datumPoint ⟨U.model a,
     fibrePower_ext_iff.2 (by simp_all [π, IsGroupBaseChange.pointEquiv, surjInv_eq])⟩).symm⟩,
     fun α ↦ (Over.map _).map (Limits.Pi.map (·.swap.elim α 1 • 𝟙 _)), fun g α a ↦
     isPointOf_datumPoint.rec fun m h ↦ by ext; exact IsPt.eq_datumPoint ⟨by exact m,
     (h =≫ _).trans (congrArg Hom.left (Pi.hom_ext (_ ≫ _) _ (by simp [π, m.equivariant])))⟩⟩
-  Exists.elim (by
-    refine ν.rec ⟨⟨Fan.mk (𝟙_ _) nofun, .mk (toUnit ·.1)⟩, ?_⟩ fun m ⟨F, H⟩ ↦
-      ⟨⟨_, extendFanIsLimit _ F.isLimit (tensorProductIsBinaryProduct ..)⟩, ?_⟩
-    · simp only [zero_eq, zero_mul, Fan.mk_pt, tensorUnit_left, Functor.id_obj,
-        Functor.const_obj_obj, tensorUnit_hom]
-      infer_instance
-    · simp only [succ_eq_add_one, add_mul, one_mul, add_comm, extendFan, BinaryFan.mk_pt,
-        BinaryFan.mk_fst, Discrete.functor_obj_eq_as, BinaryFan.mk_snd, Fan.mk_pt, tensorObj_left,
-        Functor.id_obj, Functor.const_obj_obj, tensorObj_hom, pullback.condition]
-      infer_instance) fun F ↦
-  (smoothOfRelativeDimension_isStableUnderBaseChange _).of_isPullback (.of_horiz_isIso ⟨(Pi.reindex
-  (@Equiv.emptySum _ _ ⟨by simp⟩) (fun _ ↦ U.family.A) ≪≫ limit.isoLimitCone F).hom.w⟩)
 
 end UniversalFamily
 

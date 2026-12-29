@@ -55,17 +55,19 @@ namespace AhlbergHoffman.Strict.Improvement
 `a`
 (Part V, Lemma 8.1 and Section 8.2). -/
 theorem extreme_modulus (μ : PlaneNorm) (a : Plane)
-    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.1 z ≤ 1})
-    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.1 z = 1}) (haU : a ∈ U)
+    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.val z ≤ 1})
+    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z =
+        1}) (haU : a ∈ U)
     : open scoped Classical in
     letI : MeasurableSpace Plane := borel Plane
     let ω : ℝ → ℝ≥0∞ := fun t =>
-      ⨆ (ν : Measure Plane) (_ : IsProbabilityMeasure ν ∧ ν {z : Plane | μ.1 z = 1}ᶜ = 0 ∧
-        ‖(∫ z, z ∂ν) - a‖ ≤ t), ν ({z : Plane | μ.1 z = 1} \ U)
+      ⨆ (ν : Measure Plane) (_ : IsProbabilityMeasure ν ∧ ν {z : Plane | μ.val z = 1}ᶜ = 0 ∧
+        ‖(∫ z, z ∂ν) - a‖ ≤ t), ν ({z : Plane | μ.val z = 1} \ U)
     Tendsto ω (𝓝[≥] 0) (𝓝 0) ∧
     ∀ (N d₀ : ℝ), 0 < N → 0 ≤ d₀ → d₀ < 1 / 2 → ∀ (m : ℕ) (z : Fin m → Plane),
-      ‖(∑ i, z i) - N • a‖ ≤ d₀ * N → |(∑ i, μ.1 (z i)) - N| ≤ d₀ * N →
-        ENNReal.ofReal (∑ i ∈ Finset.univ.filter (fun i => z i ≠ 0 ∧ (μ.1 (z i))⁻¹ • z i ∉ U), μ.1
+      ‖(∑ i, z i) - N • a‖ ≤ d₀ * N → |(∑ i, μ.val (z i)) - N| ≤ d₀ * N →
+        ENNReal.ofReal (∑ i ∈ Finset.univ.filter (fun i => z i ≠ 0 ∧
+            (μ.val (z i))⁻¹ • z i ∉ U), μ.val
         (z i)) ≤
           ENNReal.ofReal ((1 + d₀) * N) * ω (2 * (1 + ‖a‖) * d₀) := by
   dsimp only

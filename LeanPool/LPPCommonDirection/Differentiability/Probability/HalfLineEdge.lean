@@ -79,7 +79,7 @@ private theorem measurableSet_edgeEvent (S : Set Lattice) (m : ℤ) (hS : S ⊆ 
       exact ⟨v, ⟨u, hu, hr, by omega⟩, hj⟩
   rw [hEq]
   exact MeasurableSet.iUnion fun u => MeasurableSet.iUnion fun v =>
-    MeasurableSet.iUnion fun h => measurableSet_openReach m n u v (hS u.2) h.2
+    MeasurableSet.iUnion fun h => measurableSet_openReach m n u v (hS u.property) h.2
 
 theorem measurable_openEdge_levelsAtMost (S : Set Lattice) (m : ℤ) (hS : S ⊆ levelSet m)
     (n : ℕ) :
@@ -220,8 +220,8 @@ private theorem ae_infinite_vertical (ν : Measure ℝ) [IsProbabilityMeasure ν
   have hfst : ∀ i j, i ≠ j → ((e i : A) : Lattice).1 ≠ ((e j : A) : Lattice).1 := by
     intro i j hij h
     refine hij (e.injective (Subtype.ext (Prod.ext h ?_)))
-    have hi : ((e i : A) : Lattice).1 + ((e i : A) : Lattice).2 = 0 := (hA (e i).2).1
-    have hj : ((e j : A) : Lattice).1 + ((e j : A) : Lattice).2 = 0 := (hA (e j).2).1
+    have hi : ((e i : A) : Lattice).1 + ((e i : A) : Lattice).2 = 0 := (hA (e i).property).1
+    have hj : ((e j : A) : Lattice).1 + ((e j : A) : Lattice).2 = 0 := (hA (e j).property).1
     omega
   have hind : iIndepSet s (environmentLaw ν) :=
     iIndepSet_environment_of_disjoint_supports ν s (fun i => vertSites n (e i : Lattice))
@@ -248,7 +248,7 @@ private theorem ae_infinite_vertical (ν : Measure ℝ) [IsProbabilityMeasure ν
     fun i _ j _ h => e.injective (Subtype.ext h)
   refine (Set.Infinite.image hinj hinfI).mono ?_
   rintro _ ⟨i, hi, rfl⟩
-  exact ⟨(e i).2, hi⟩
+  exact ⟨(e i).property, hi⟩
 
 theorem ae_openReachSet_nonempty_of_infinite (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hp₀ : 0 < ν {1}) (A : Set Lattice) (hA : A ⊆ antidiagHalfLine) (hinf : A.Infinite) :

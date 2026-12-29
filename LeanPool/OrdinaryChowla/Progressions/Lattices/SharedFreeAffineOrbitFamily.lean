@@ -510,7 +510,7 @@ theorem exists_shared_free_affine_orbit_family
     calc
       _ ≤ ∏ _d : Fin s, Real.exp L :=
         Finset.prod_le_prod₀ (fun d _ => Nat.cast_nonneg (l d)) (fun d _ => (hl d).2)
-      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Real.exp_nat_mul]
+      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Real.exp_natCast_mul]
   refine ⟨D₁, hsub, hspaces, J, hJH, hJ, hcard, r₀, R₀, η, h₀, m, α, β,
     hrank, hproper, hm, hmb, hα, hβ, ?_⟩
   intro h hh

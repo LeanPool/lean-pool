@@ -293,7 +293,7 @@ lemma exists_sq :
   · have e := h.injective e
     exact Prod.ext (Subtype.ext (congrArg re e)) (Subtype.ext (congrArg im e))
   · rw [← h2]; ext w; constructor
-    · rintro ⟨z, rfl⟩; exact mem_image_of_mem _ ⟨z.1.2, z.2.2⟩
+    · rintro ⟨z, rfl⟩; exact mem_image_of_mem _ ⟨z.1.property, z.2.property⟩
     · rintro ⟨z, hz, rfl⟩; exact ⟨(⟨z.re, hz.1⟩, ⟨z.im, hz.2⟩), rfl⟩
   · rw [← h1, h.injective.mem_set_image]; rfl
 

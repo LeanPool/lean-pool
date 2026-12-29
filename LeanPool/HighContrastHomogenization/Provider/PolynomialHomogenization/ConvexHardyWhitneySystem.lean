@@ -76,7 +76,7 @@ structure ConvexHardyWhitneySystem (U : Set (Vec d)) (rho Rad : ℝ) where
   chainLength_injective : Function.Injective chainLength
   /-- A Hardy ball chain from each selected cell center to the common inner ball. -/
   chain : ∀ a : {a : ℤ // a ≤ topScale}, ∀ w : ↑(rows a.val),
-    ConvexHardyBallChain U (standardCellCenter a.val w.1) rho Rad
+    ConvexHardyBallChain U (standardCellCenter a.val w.val) rho Rad
       ((3 : ℝ) ^ a.val)
   chain_center : ∀ a w, (chain a w).center = center
   chain_length : ∀ a w, (chain a w).length = chainLength a
@@ -97,13 +97,13 @@ theorem exists_convexHardyWhitneySystem (hd : 1 ≤ d)
   obtain ⟨N, hN, hNinj⟩ :=
     exists_injective_convexHardyRowChainLengths hrho hnlow
   have hchainExists : ∀ a : {a : ℤ // a ≤ n}, ∀ w : ↑(Z a.val),
-      ∃ chain : ConvexHardyBallChain U (standardCellCenter a.val w.1)
+      ∃ chain : ConvexHardyBallChain U (standardCellCenter a.val w.val)
           rho Rad ((3 : ℝ) ^ a.val),
         chain.center = c ∧ chain.length = N a := by
     intro a w
-    have hx : standardCellCenter a.val w.1 ∈ U :=
-      hcell a.val w.1 w.property
-        (Recurrence.standardCellCenter_mem_standardCell a.val w.1)
+    have hx : standardCellCenter a.val w.val ∈ U :=
+      hcell a.val w.val w.property
+        (Recurrence.standardCellCenter_mem_standardCell a.val w.val)
     exact exists_convexHardyBallChain_at_center_of_length hd hU
       hrho hRad hinner houter hx (N a) (hN a).1 (hN a).2
   choose chain hchainCenter hchainLength using hchainExists

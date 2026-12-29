@@ -112,7 +112,7 @@ theorem rescaledBrownianMelon_block_gibbs (N : ℕ) (I : Finset (Fin (N + 1)))
       (measurable_rescaledMelonNormalizedWindow L R).aemeasurable).2
         (rescaledBrownianMelonLaw ⟨N + 1, by omega⟩).prop
     let O := rescaledMelonSpatialObserve I L R
-    let U := fun X : Fin (N + 1) → C(Set.Icc L R, ℝ) => fun i : {i // i ∈ I} => X i.1
+    let U := fun X : Fin (N + 1) → C(Set.Icc L R, ℝ) => fun i : {i // i ∈ I} => X i.val
     let G := fun o : RescaledMelonSpatialObservation I L R => Measure.pi fun i =>
       (brownianBridgeLaw hLR (o.1 i ⟨L, Or.inl le_rfl, le_rfl, hLR.le⟩)
         (o.1 i ⟨R, Or.inr le_rfl, hLR.le, le_rfl⟩) standardWienerPathLaw :
@@ -160,7 +160,7 @@ theorem rescaledBrownianMelon_block_gibbs (N : ℕ) (I : Finset (Fin (N + 1)))
   have hH : Measurable H := Measurable.of_eval fun i =>
     (rescaledMelonWindowEquiv n L R u v).measurable.comp (measurable_pi_apply i)
   have hO : Measurable O := measurable_rescaledMelonSpatialObserve I L R
-  have hU : Measurable U := Measurable.of_eval fun i => measurable_pi_apply i.1
+  have hU : Measurable U := Measurable.of_eval fun i => measurable_pi_apply i.val
   have hO₀ : Measurable O₀ := measurable_chamberBlockObserve I q 0 q
   have hU₀ : Measurable U₀ := measurable_chamberBlockSegment I (le_refl q)
   -- Identify the actual normalized DOV law with the affine image of the melon.

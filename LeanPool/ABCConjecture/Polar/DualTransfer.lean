@@ -9,6 +9,7 @@ module
 
 public import LeanPool.ABCConjecture.Polar.DualPush
 public import LeanPool.ABCConjecture.Polar.RetractionAPI
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # Transposing the retraction

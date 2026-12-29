@@ -50,7 +50,7 @@ abbrev HasColumnsBelow n N [Fintype n] [Fintype N] (kp : Φ → _) := FitsRanks 
 /-- The bilinear product of vectors of weights kp, km: tensor their Schur images under the
 N-columns of g and the m-columns of g⁻ᵀ, then apply an integral left inverse of `mixedCartan`. -/
 noncomputable def cartanProduct (g : Φ → GL n R) :=
-  ((vecMulVecBilin ..).compl₁₂ (schur kp (g · |>.1.submatrix
+  ((vecMulVecBilin ..).compl₁₂ (schur kp (g · |>.val.submatrix
   id (ε ∘ inl))).mulVecLin (schur km fun τ ↦ (g τ)⁻¹.valᵀ.submatrix id (ε ∘ inr)).mulVecLin).compr₂
   (((mixedCartan ..).hasLeftInv.choose.map (↑)).mulVecLin ∘ₗ .pi fun p ↦ entryLinearMap _ _ p.1 p.2)
 

@@ -46,7 +46,7 @@ variable {t f : X}
 
 lemma Bar.yin {b P} (h : x.Bar b P) (p : Needle q t f) (mf : f ∈ x.m)
     (mb : b ∈ x.m) (n : A.n ≠ 0) (c : x.Clear)
-    (std : ∀ g, x.On (whirl g) → P g → line A.n g.1 = line A.n 1) :
+    (std : ∀ g, x.On (whirl g) → P g → line A.n g.val = line A.n 1) :
     A.yin f ∈ x.m ∧ f ∈ x.R * (⌜b⌝ + ⌜(A.yin f) ^ (q.val ^ A.n)⌝) := by
   have z := h.cuts
     (show f - (A.yin f) ^ (q.val ^ A.n) ∈ x.R by silk [p.yin_mem A c,x.ring])

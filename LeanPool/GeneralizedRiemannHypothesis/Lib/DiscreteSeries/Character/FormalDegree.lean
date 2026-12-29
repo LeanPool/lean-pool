@@ -211,9 +211,9 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
     o ↦ ⟨Φ (Vc * (card W : ℝ)⁻¹ • p), by clear * - k z hν; simp_all [Φ, X, e], (dist_lt_iff q).2 (by
     erw [← bv ·, av, hh, dist_comm]; simp_rw [map_sum, ← torusEval_comp_perm,
       AlgHom.map_smul_of_tower]; exact (convex_ball ..).sum_mem (by simp) (by simp) fun w _ ↦
-      apply_comp_perm_of_conj_invariant _ w.2 hh ▸ mem_ball'.2 ((dist_lt_iff q).1 o _))⟩)
+      apply_comp_perm_of_conj_invariant _ w.property hh ▸ mem_ball'.2 ((dist_lt_iff q).1 o _))⟩)
     (by simp [k]))))
-  refine ⟨a.lift _ ℂ _ (alternant ε <| ·.1 + δ), by simp +contextual [IsWeylAntisymm,
+  refine ⟨a.lift _ ℂ _ (alternant ε <| ·.val + δ), by simp +contextual [IsWeylAntisymm,
     isWeylAntisymm_alternant _, mul_left_comm (a _)], fun x ↦ ?_, t, by simp [↓← ha,
     e, *], by simp [t, hg.isKDominant_lowestKType, *],
     fun γ ↦ .intro (ν γ + δ) ∘ by simp +contextual [t, ↓ac, *]⟩; trans torusEval x Vc * h (c 1 x)
@@ -268,7 +268,8 @@ lemma Orbital.orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) : ∃ σ, �
       Measure.measurePreserving_swap).fubini (integrable_of_compactSpace ?_)).2]
   any_goals fun_prop (disch := simp (disch := simp [*]) [maxCompactU.coe_inv])
   focus
-    convert! (integral_skew_product (map_mul_right_eq_self _ ·.1) (integrable_of_compactSpace (ν :=
+    convert! (integral_skew_product (map_mul_right_eq_self _ ·.val) (integrable_of_compactSpace
+        (ν :=
       haarK ε) (f := (ofReal <| ‖weightMinors l.lowestKType ·‖ ^ 2 /
       l.lowestKType.kTypeNormSq)).mul_prod i)).2 with _ g
   focus

@@ -127,7 +127,7 @@ private theorem leftCut_displace_rows {n : ℕ} {T : ℝ} (h : 1 < T)
         leftCutRow h (x i) (y i) (p i) ((z + d) i) t := by
   let w (t : Interval T) := min (t : ℝ) ((T - (t : ℝ)) / (T - 1))
   have hw (t : Interval T) : 0 ≤ w t :=
-    le_min t.2.1 (div_nonneg (sub_nonneg.mpr t.2.2) (sub_pos.mpr h).le)
+    le_min t.property.1 (div_nonneg (sub_nonneg.mpr t.property.2) (sub_pos.mpr h).le)
   have hadd (i : Fin (n + 1)) (t : Interval T) :
       leftCutRow h (x i) (y i) (p i) ((z + d) i) t =
         leftCutRow h (x i) (y i) (p i) (z i) t + w t * d i := by
@@ -205,7 +205,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
         ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ stripTimes T, f t + δ ≤ p 0 t}
     let obs := fun (p : Fin (n + 1) → C(Interval T, ℝ)) i => leftCutPieces h (x i) (y i) (p i.rev)
     let raw := fun q : (Fin (n + 1) → Pieces T h₁.le) × (Fin (n + 1) → ℝ) =>
-      (fun i => (q.1 i).1, q.2)
+      (fun i => (q.1 i).val, q.2)
     let F := fun p => raw (obs p, fun i => p i.rev (leftCut h₁.le))
     let G := raw '' leftCutGraph h₁ x y f
     let G₀ := raw '' leftCutLiteralGraph h₁ x y f
@@ -251,7 +251,8 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
     hgraph.symm ▸ hB.preimage hmR
   -- Forgetting the cut compatibility proofs embeds the graph in the raw split coordinates.
   have he : MeasurableEmbedding raw := by
-    change MeasurableEmbedding (Prod.map (fun p : Fin (n + 1) → Pieces T h₁.le => fun i => (p i).1)
+    change MeasurableEmbedding (Prod.map (fun p : Fin (n + 1) → Pieces T h₁.le => fun i =>
+        (p i).val)
       id)
     refine MeasurableEmbedding.prodMap ?_ MeasurableEmbedding.id
     let S : Set (C(LeftInterval, ℝ) × C(RightInterval T, ℝ)) :=
@@ -273,7 +274,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
       (MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin (n + 1) => C(Interval T, ℝ))
         Fin.revPerm p i.rev)
   let split := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
-    (fun i => (leftCutPieces h (x i) (y i) (p i)).1, fun i => p i (leftCut h₁.le))
+    (fun i => (leftCutPieces h (x i) (y i) (p i)).val, fun i => p i (leftCut h₁.le))
   have hsplit : Measurable split := by
     refine (Measurable.of_eval fun i => ?_).prodMk
       (Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i))

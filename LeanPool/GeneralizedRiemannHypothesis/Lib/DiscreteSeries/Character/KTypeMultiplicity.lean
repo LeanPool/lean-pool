@@ -114,13 +114,13 @@ lemma Orbital.weyl_character_kTypeChar (hl : l.Injective) (hν : IsKDominant ε 
   SetLike.coe_mem,
       Subtype.coe_eta, a, ← (mod_cast d : ν.kTypeNormSq = z), weylRep, Units.smul_def,
       Units.coe_prod,
-      Units.val_zpow_eq_zpow_val, GeneralLinearGroup.val_det_apply, blockHom, toSquareBlock_def,
+      Units.val_zpow_eq_zpow_val, GeneralLinearGroup.val_det_apply, blockHom,
       MonoidHom.coe_comp,
       MonoidHom.coe_mk, OneHom.coe_mk, Function.comp_apply, MonoidHom.pi_apply, MonoidHom.mk'_apply,
       MonoidHom.coe_toHomUnits, trace_smul, smul_eq_mul, ne_eq, ofReal_eq_zero, kTypeNormSq_pos,
       ne_of_gt,
       not_false_eq_true, mul_div_cancel_left₀, ContinuousMap.coe_mk, diagTorus,
-      IsUnit.unit_spec, diagonal_apply,
+      IsUnit.unit_spec, submatrix.eq_1, diagonal_apply,
       Subtype.val_inj, ← diagonal.eq_1, det_diagonal, ← prod_zpow, torusEval, rootProd,
       map_prod, map_sub,
       AddMonoidAlgebra.lift_single, toAdd_ofAdd, Pi.single_apply, pow_ite, zpow_ofNat, pow_one,
@@ -155,7 +155,8 @@ lemma Orbital.exists_conj_diagTorusK : ∃ y x, y * diagTorusK x * y⁻¹ =
   k := have ⟨X, e, _⟩ := exists_expU_eq_maxCompactU k
   have h t : ((-Complex.I • X.val).toSquareBlock ε t).IsHermitian := by
     ext ⟨i⟩ ⟨j⟩; simpa [*, signMatrix, add_eq_zero_iff_eq_neg, field] using congr($(X.property) i j)
-  (exists_maxCompactU_of_blocks _ (h · |>.eigenvectorUnitary.2.1)).imp fun _ m ↦ ⟨.exp ∘ _, by
+  (exists_maxCompactU_of_blocks _ (h · |>.eigenvectorUnitary.property.1)).imp fun _ m ↦ ⟨.exp ∘
+      _, by
     symm
     ext : 3
     simp only [← e, val_expU_coe, Subgroup.coe_mul, diagTorus, Function.comp_apply, Circle.coe_exp,
