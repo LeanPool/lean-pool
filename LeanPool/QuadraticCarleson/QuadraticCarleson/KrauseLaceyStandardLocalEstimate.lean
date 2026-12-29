@@ -180,6 +180,7 @@ theorem energyStandardSourceTailMaximal_le_prefix
     (N : Finset RealInterval) (hN : N ⊆ energyStandardIntervals S f I₀ k₀ s scale) (x : ℝ) :
     energyStandardSourceTailMaximal S f I₀ k₀ s scale N x ≤
       2 * energyStandardGenerationPrefixMaximal S f I₀ k₀ s scale N x :=
+  have : Nonempty {ell : ℤ // k₀ + s ≤ ell} := ⟨⟨k₀ + s, le_rfl⟩⟩
   ciSup_le fun ell ↦ norm_energyStandard_tailAction_le_prefix I₀ k₀ s scale hlam N hN ell.val x
 
 theorem energyStandardSourceTailMaximal_nonneg

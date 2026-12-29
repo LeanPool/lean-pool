@@ -114,6 +114,7 @@ theorem energyStandardPhysicalTailMaximal_le_sum
     energyStandardPhysicalTailMaximal S f I₀ k₀ scale x ≤
       ∑ j ∈ standardHighPhysicalScaleSupport S k₀ scale,
         ‖energyStandardPhysicalLayerAction S f I₀ k₀ scale j x‖ := by
+  have : Nonempty {ell : ℤ // k₀ ≤ ell} := ⟨⟨k₀, le_rfl⟩⟩
   apply ciSup_le
   intro ell
   exact norm_energyStandardPhysicalTailAction_le_sum S f I₀ k₀ scale ell x

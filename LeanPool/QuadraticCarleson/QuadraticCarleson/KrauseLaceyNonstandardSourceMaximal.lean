@@ -79,6 +79,7 @@ theorem nonstandardSourceTailMaximal_eq_badLengthTailMaximal_of_geometry
     refine ⟨2 * badSubcollectionPrefixMaximal S f I₀ k₀ s scale N N.card x, ?_⟩
     rintro _ ⟨ell, rfl⟩
     exact norm_badLengthTailAction_le_prefix_of_geometry f I₀ k₀ s scale hlam N hN ell.val x
+  have : Nonempty {ell : ℤ // k₀ + s ≤ ell} := ⟨⟨k₀ + s, le_rfl⟩⟩
   apply le_antisymm
   · exact ciSup_le fun ell ↦ le_ciSup hb ell.val
   · apply ciSup_le

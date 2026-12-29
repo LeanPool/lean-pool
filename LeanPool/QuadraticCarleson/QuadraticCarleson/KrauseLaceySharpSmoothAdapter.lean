@@ -801,12 +801,12 @@ theorem finiteRadiusSharpMax_enorm_le_smoothHighPassMax_add_maximal
         lam ε.val.property f.measurable_toFun f.integrable x
     _ ≤ (s.sup fun δ ↦
           (↑‖smoothQuadraticHighPass lam
-            (dyadicCeilRadius δ.val.val δ.1.2) f x‖₊ : ℝ≥0∞)) +
+            (dyadicCeilRadius δ.val.val δ.val.property) f x‖₊ : ℝ≥0∞)) +
           16 * centeredHardyLittlewoodMaximal (fun y ↦ ‖f y‖ₑ) x := by
       apply add_le_add
       · simpa [eNorm_eq_nnNorm] using Finset.le_sup (s := s)
           (f := fun δ ↦ (↑‖smoothQuadraticHighPass lam
-            (dyadicCeilRadius δ.1.1 δ.1.2) f x‖₊ : ℝ≥0∞)) hεs
+            (dyadicCeilRadius δ.val.val δ.val.property) f x‖₊ : ℝ≥0∞)) hεs
       · exact le_rfl
     _ = _ := rfl
 
