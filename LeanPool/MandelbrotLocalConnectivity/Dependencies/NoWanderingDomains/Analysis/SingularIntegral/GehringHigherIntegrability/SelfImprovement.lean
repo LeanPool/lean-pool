@@ -810,6 +810,25 @@ private theorem gehring_toReal_conv {q κ κ' ε Cb β : ℝ} {w b : ℂ → ℝ
       ⟨ENNReal.mul_ne_top ENNReal.ofReal_ne_top hYfin,
        ENNReal.mul_ne_top ENNReal.ofReal_ne_top hZbfin⟩⟩
 
+/-- The truncated masses are finite: `∫_{B_r} w^q·(min w N)^ε ≤ N^ε·∫_{B_R} w^q < ⊤`. -/
+private lemma lintegral_mul_truncation_ne_top {q ε R r : ℝ} (hε : 0 < ε) {w : ℂ → ℝ≥0∞} {x₀ : ℂ}
+    (hW : ∫⁻ z in Metric.ball x₀ R, w z ^ q < ⊤) (N : ℕ) (hr : r ≤ R) :
+    ∫⁻ z in Metric.ball x₀ r, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε ≠ ⊤ := by
+  have hbd : ∫⁻ z in Metric.ball x₀ r, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε
+      ≤ (N : ℝ≥0∞) ^ ε * ∫⁻ z in Metric.ball x₀ R, w z ^ q := by
+    calc ∫⁻ z in Metric.ball x₀ r, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε
+        ≤ ∫⁻ z in Metric.ball x₀ r, w z ^ q * (N : ℝ≥0∞) ^ ε := by
+          apply lintegral_mono; intro z
+          exact mul_le_mul_right (ENNReal.rpow_le_rpow (min_le_right _ _) hε.le) _
+      _ = (N : ℝ≥0∞) ^ ε * ∫⁻ z in Metric.ball x₀ r, w z ^ q := by
+          rw [← lintegral_const_mul' _ _ (by
+            exact (ENNReal.rpow_lt_top_of_nonneg hε.le (ENNReal.natCast_ne_top N)).ne)]
+          apply lintegral_congr_ae; filter_upwards with z; rw [mul_comm]
+      _ ≤ (N : ℝ≥0∞) ^ ε * ∫⁻ z in Metric.ball x₀ R, w z ^ q :=
+          mul_le_mul_right (lintegral_mono_set (Metric.ball_subset_ball hr)) _
+  refine (lt_of_le_of_lt hbd ?_).ne
+  exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg hε.le (ENNReal.natCast_ne_top N)) hW
+
 -- The hole-fill lemma: assembles pillars + good-λ + toReal into the ∃ C₁ shape.
 -- Large but elementary threshold/collar bookkeeping; a modest heartbeat bump avoids spurious
 -- `whnf` timeouts on the heavy `(∫⁻…).toReal` master-mass terms.
@@ -866,23 +885,8 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A) (hε
   have hst12 : s - t ≤ 12 * R₀ := by linarith
   -- per-N finiteness of the `Ž_N`-masses (`Ž_N(r) = ∫ w^q·(min w N)^ε ≤ N^ε·∫ w^q < ⊤`).
   have hNfin : ∀ r : ℝ, r ≤ 16 * R₀ →
-      ∫⁻ z in Metric.ball x₀ r, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε ≠ ⊤ := by
-    intro r hr
-    have hbd : ∫⁻ z in Metric.ball x₀ r, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε
-        ≤ (N : ℝ≥0∞) ^ ε * ∫⁻ z in Metric.ball x₀ (16 * R₀), w z ^ q := by
-      calc ∫⁻ z in Metric.ball x₀ r, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε
-          ≤ ∫⁻ z in Metric.ball x₀ r, w z ^ q * (N : ℝ≥0∞) ^ ε := by
-            apply lintegral_mono; intro z
-            exact mul_le_mul_right (ENNReal.rpow_le_rpow (min_le_right _ _) hεpos.le) _
-        _ = (N : ℝ≥0∞) ^ ε * ∫⁻ z in Metric.ball x₀ r, w z ^ q := by
-            rw [← lintegral_const_mul' _ _ (by
-              exact (ENNReal.rpow_lt_top_of_nonneg hεpos.le (ENNReal.natCast_ne_top N)).ne)]
-            apply lintegral_congr_ae; filter_upwards with z; rw [mul_comm]
-        _ ≤ (N : ℝ≥0∞) ^ ε * ∫⁻ z in Metric.ball x₀ (16 * R₀), w z ^ q :=
-            mul_le_mul_right (lintegral_mono_set (Metric.ball_subset_ball hr)) _
-    refine (lt_of_le_of_lt hbd ?_).ne
-    exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg hεpos.le (ENNReal.natCast_ne_top N))
-      hWfin16
+      ∫⁻ z in Metric.ball x₀ r, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε ≠ ⊤ := fun _ hr =>
+    lintegral_mul_truncation_ne_top hεpos hWfin16 N hr
   -- Bmaster bound: Zb(s).toReal ≤ Bmaster.
   have hZbBm : (∫⁻ z in Metric.ball x₀ s, b z ^ (q + ε)).toReal ≤ Bmaster := by
     rw [hBmasterdef]

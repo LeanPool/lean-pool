@@ -284,6 +284,16 @@ private lemma incidence_bounds
   · simp only [T]
     exact herr'
 
+private lemma ends_ne_none_of_ori {ι : Type*} {P' : Option ι → ℂ → ℂ} {h' : Option ι → ℝ}
+    (hp : ∀ e, 0 < h' e) {m : ℕ} (A : Fin m → Arc P' h') {k : Fin m} {s : Bool} {i j : ι}
+    (he : (ori hp A (k, s)).e = some i) (hf : (ori hp A (k, s)).f = some j) :
+    (A k).e ≠ none ∧ (A k).f ≠ none := by
+  constructor <;> cases s
+  · intro h; rw [show (A k).e = some j from hf] at h; cases h
+  · intro h; rw [show (A k).e = some i from he] at h; cases h
+  · intro h; rw [show (A k).f = some i from he] at h; cases h
+  · intro h; rw [show (A k).f = some j from hf] at h; cases h
+
 open scoped Classical in
 /-- **Assembly.** -/
 theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) (allh h h₀)) {m : ℕ}
@@ -457,13 +467,9 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
     have hW : (R k).W = b.wid := by rw [← (R k).wid, ← hr.wid H hQ]; rfl
     have he : (ori H.pos A (k, s)).e = some b.e := hs'.1.symm
     have hf : (ori H.pos A (k, s)).f = some b.f := hs'.2.1.symm
-    have hk' : k ∈ Hs := by
-      refine Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨hk, by rw [hW]; exact hb, ?_⟩, ?_⟩
-          <;> cases s
-      · intro h; rw [show (A k).e = some b.f from hf] at h; cases h
-      · intro h; rw [show (A k).e = some b.e from he] at h; cases h
-      · intro h; rw [show (A k).f = some b.e from he] at h; cases h
-      · intro h; rw [show (A k).f = some b.f from hf] at h; cases h
+    obtain ⟨he', hf'⟩ := ends_ne_none_of_ori H.pos A he hf
+    have hk' : k ∈ Hs :=
+      Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨hk, by rw [hW]; exact hb, he'⟩, hf'⟩
     have hu0 : u (kh.symm ⟨k, hk'⟩, s) = (k, s) := by simp only [u, Equiv.apply_symm_apply]
     obtain ⟨n, hn⟩ := hs'.J
     refine ⟨(kh.symm ⟨k, hk'⟩, s), ⟨?_, ?_, ?_, -n, ?_⟩, ?_⟩

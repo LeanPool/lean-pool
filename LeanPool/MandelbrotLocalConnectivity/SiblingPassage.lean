@@ -4735,6 +4735,19 @@ private lemma direction_limit_div_ceil (U : Ultrafilter ι) {B : ι → ℂ} {j1
   have a4 : (j1 i : ℂ) ≠ 0 := by exact_mod_cast a2.ne'
   simp only [Function.comp]; push_cast; field_simp
 
+/-- The bounds of `g 0` and of its derivative on the disk of radius `R`. -/
+private lemma norm_g_zero_le_and_norm_deriv_le {R Cg : ℝ} (hCg : Cg = Real.exp (2 * π * R) + 1)
+    {y : ℂ} (hy : ‖y‖ ≤ R) : ‖g 0 y‖ ≤ Cg ∧ ‖deriv (g 0) y‖ ≤ Cg := by
+  have hπ := Real.pi_gt_three
+  have hCg1 : 1 ≤ Cg := by have := Real.exp_pos (2 * π * R); linarith
+  have h2 : ‖exp (2 * π * I * y)‖ ≤ Real.exp (2 * π * R) := by
+    refine (norm_exp_le_exp_norm _).trans (Real.exp_le_exp.2 ?_)
+    rw [norm_mul, Passage.norm_tpi]; gcongr
+  rw [(g0_deriv y).deriv, g0_eq, norm_div, norm_neg, Passage.norm_tpi]
+  constructor
+  · rw [div_le_iff₀ (by positivity)]; nlinarith [norm_nonneg (exp (2 * π * I * y))]
+  · linarith
+
 /-- The direction step in the proof of Lemma 20.5, along an ultrafilter. -/
 lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1
     / 1000) (h203 : ∀ᶠ i in U, C203 (S i) ε C) {ρ s : ι → ℝ} {v τ : ι → ℂ} (hOn : ∀ᶠ i in U, On (S
@@ -4850,15 +4863,8 @@ lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
     rintro y ⟨t, ht, hy⟩
     have := norm_le_norm_add_norm_sub' y (Lw (W0 + t))
     linarith [hR0 t ht]
-  have hgb : ∀ y : ℂ, ‖y‖ ≤ R0 + 2 → ‖g 0 y‖ ≤ Cg ∧ ‖deriv (g 0) y‖ ≤ Cg := by
-    intro y hy
-    have h2 : ‖exp (2 * π * I * y)‖ ≤ Real.exp (2 * π * (R0 + 2)) := by
-      refine (norm_exp_le_exp_norm _).trans (Real.exp_le_exp.2 ?_)
-      rw [norm_mul, Passage.norm_tpi]; gcongr
-    rw [(g0_deriv y).deriv, g0_eq, norm_div, norm_neg, Passage.norm_tpi]
-    constructor
-    · rw [div_le_iff₀ (by positivity)]; nlinarith [norm_nonneg (exp (2 * π * I * y))]
-    · linarith
+  have hgb : ∀ y : ℂ, ‖y‖ ≤ R0 + 2 → ‖g 0 y‖ ≤ Cg ∧ ‖deriv (g 0) y‖ ≤ Cg :=
+    fun _ hy => norm_g_zero_le_and_norm_deriv_le hCg hy
   obtain ⟨εg, hεg, hgc⟩ := g_close (R := R0 + 2) (half_pos hηf0)
   obtain ⟨k₃, J₃, -, h165⟩ := Passage.prop_16_5a H.pass (ε := π) Real.pi_pos (by linarith)
       (R0 + 2) (half_pos hηf0)

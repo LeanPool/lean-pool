@@ -154,7 +154,7 @@ theorem mem_closedSubmodule_of_stronglyMeasurable
       exact D.add_mem hf hg
     · exact hD.preimage L.continuous
   have htrim : @MemLp X ℝ m' _ _ F 2 ν := by
-    rw [MemLp, eLpNorm_trim hm hF]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_trim hm hF]
     exact hmem.eLpNorm_lt_top
   have heq : L (htrim.toLp F) = hmem.toLp F := by
     apply Lp.ext

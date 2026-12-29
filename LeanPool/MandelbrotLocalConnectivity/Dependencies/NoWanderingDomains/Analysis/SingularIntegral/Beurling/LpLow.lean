@@ -158,7 +158,8 @@ lemma memLp_beurlingKernel_truncated {r : ℝ} (hr : 0 < r) (x : ℂ)
     apply AEStronglyMeasurable.indicator _ measurableSet_ball.compl
     apply Measurable.aestronglyMeasurable
     unfold beurlingKernel; fun_prop
-  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp'0 hp'_top hmeas]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp'0,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp'0 hp'_top hmeas]
   rw [← hq'_def]
   have hpt : ∀ y, ‖(Metric.ball x r)ᶜ.indicator (fun y => beurlingKernel x y) y‖ₑ ^ q'
       = (Metric.ball x r)ᶜ.indicator (fun y => ‖beurlingKernel x y‖ₑ ^ q') y := by

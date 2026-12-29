@@ -1022,6 +1022,28 @@ private lemma hypDist_triangle_and_comm {D : Set ℂ} {φ : ℂ → ℂ} (hφ : 
   rw [← e1, ← e2, ← e3, hφ.hypDist_eq, hφ.hypDist_eq, hφ.hypDist_eq, hφ.hypDist_eq]
   exact ⟨dist_triangle _ _ _, dist_comm _ _⟩
 
+/-- If `ϕ ∘ φ₀ = a + (m + 1/2) χ` in the chart `φ₀` of `Ω`, then the points of `Ω` with
+`|ϕ - a| ≤ m` come from the hyperbolic ball of radius `log (4m + 1)` about `i`. -/
+private lemma exists_dist_I_le_log {Ω : Set ℂ} {ϕ φ₀ : ℂ → ℂ} (hφ₀ : Conf φ₀ Ω) {a m : ℕ}
+    (hφ₀ϕ : ∀ w ∈ Hp, ϕ (φ₀ w) = a + (m + 1 / 2) * chi w) {z : ℂ} (hzΩ : z ∈ Ω)
+    (hz : ‖ϕ z - a‖ ≤ m) :
+    ∃ w : ℍ, φ₀ w = z ∧ dist w UpperHalfPlane.I ≤ Real.log (4 * m + 1) := by
+  have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+  refine ⟨⟨_, hφ₀.inv_mem hzΩ⟩, hφ₀.map_inv hzΩ, ?_⟩
+  set w : ℍ := ⟨_, hφ₀.inv_mem hzΩ⟩
+  have h1 := hz
+  rw [← hφ₀.map_inv hzΩ, hφ₀ϕ _ (hφ₀.inv_mem hzΩ), add_sub_cancel_left, norm_mul] at h1
+  have e : ‖(m + 1 / 2 : ℂ)‖ = m + 1 / 2 := by
+    have : (m + 1 / 2 : ℂ) = ((m + 1 / 2 : ℝ) : ℂ) := by push_cast; ring
+    rw [this, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
+  rw [e] at h1
+  change (m + 1 / 2) * ‖chi w‖ ≤ m at h1
+  have h2 := norm_nonneg (chi w)
+  have h3 : ‖chi w‖ < 1 := by simpa using chi_mem (coe_mem w)
+  rw [dist_I]
+  refine Real.log_le_log (div_pos (by linarith) (by linarith)) ?_
+  rw [div_le_iff₀ (by linarith)]; nlinarith
+
 /-- **Proposition 18.8**, the geometric statement. `F(z) = Q(z²)` maps `D` into itself, no
 critical point of `F` other
 than `0` is ever mapped into `D`, `Φ` is the Riemann map of `D` with `Φ(i) = 0`, `Φ(2i) = F(0)`,
@@ -1190,25 +1212,8 @@ theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ 
     have l7 : 0 < Real.log 7 := Real.log_pos (by norm_num)
     nlinarith [mul_nonneg hm0 l2.le]
   · -- the diameter of `K_a(m)` in `Ω`
-    have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-    have key : ∀ z ∈ K 0, ∃ w : ℍ, φ₀ w = z ∧ dist w UpperHalfPlane.I ≤ Real.log (4 * m + 1) := by
-      intro z hz
-      have hzΩ : z ∈ Ω := by have := hz.1; rwa [hV0] at this
-      refine ⟨⟨_, hφ₀.inv_mem hzΩ⟩, hφ₀.map_inv hzΩ, ?_⟩
-      set w : ℍ := ⟨_, hφ₀.inv_mem hzΩ⟩
-      have h1 := hz.2
-      rw [Function.iterate_zero, id, ← hφ₀.map_inv hzΩ, hφ₀ϕ _ (hφ₀.inv_mem hzΩ),
-          add_sub_cancel_left, norm_mul] at h1
-      have e : ‖(m + 1 / 2 : ℂ)‖ = m + 1 / 2 := by
-        have : (m + 1 / 2 : ℂ) = ((m + 1 / 2 : ℝ) : ℂ) := by push_cast; ring
-        rw [this, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
-      rw [e] at h1
-      change (m + 1 / 2) * ‖chi w‖ ≤ m at h1
-      have h2 := norm_nonneg (chi w)
-      have h3 : ‖chi w‖ < 1 := by simpa using chi_mem (coe_mem w)
-      rw [dist_I]
-      refine Real.log_le_log (div_pos (by linarith) (by linarith)) ?_
-      rw [div_le_iff₀ (by linarith)]; nlinarith
+    have key : ∀ z ∈ K 0, ∃ w : ℍ, φ₀ w = z ∧ dist w UpperHalfPlane.I ≤ Real.log (4 * m + 1) :=
+      fun z hz => exists_dist_I_le_log hφ₀ hφ₀ϕ (by have := hz.1; rwa [hV0] at this) hz.2
     intro z hz w hw
     obtain ⟨z', rfl, h1⟩ := key z hz
     obtain ⟨w', rfl, h2⟩ := key w hw

@@ -808,7 +808,7 @@ protected lemma BoundedFiniteSupport.czApproximation {α : ℝ≥0∞} (hα : 0 
   by_cases h : Nonempty X; swap
   · have := not_nonempty_iff.mp h; constructor <;> simp
   constructor
-  · rw [MemLp, eLpNorm_exponent_top
+  · rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero, eLpNorm_exponent_top
       (aemeasurable_czApproximation (hf := aemeasurable hf)).aestronglyMeasurable]
     refine lt_of_le_of_lt ?_ hf.memLp_top.eLpNormEssSup_lt_top
     apply essSup_le_of_ae_le _ <| (ENNReal.ae_le_essSup (‖f ·‖ₑ)).mono (fun x h ↦ ?_)

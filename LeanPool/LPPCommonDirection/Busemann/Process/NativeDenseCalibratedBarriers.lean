@@ -147,6 +147,15 @@ private theorem actual_ray_confined
       (left.1.1 : ℝ) ≤ liminf ρ atTop ∧ limsup ρ atTop ≤ (right.1.1 : ℝ) from
         ⟨tendsto_id, hLeft, hRight⟩)
 
+private theorem edge_integral_eq_neg_tiltCoordinate {P : Measure ProcessSample}
+    {B : Lattice → Lattice → ProcessSample → ℝ} {h : ℝ × ℝ}
+    (h₁ : (∫ s, B 0 (0 + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1)
+    (h₂ : (∫ s, B 0 (0 + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.2) (i : Fin 2) :
+    (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h i := by
+  fin_cases i
+  · exact h₁
+  · exact h₂
+
 /-- The original real-law inputs give dense differentiability directions and
 actual calibrated native barriers on one common event. GRS arXiv:1510.00860v1,
 Theorem 2.1(i), Lemma 4.4(a); accepted Strong Existence, g400(a), line 1661.
@@ -217,8 +226,7 @@ theorem exists_native_dense_differentiability_calibrated_barriers (μ : Measure 
         ∃ d : ℕ → ℕ × ℕ, (∀ k : ℕ, (d k).1 + (d k).2 = k ∧ γ k = x + (((d k).1 : ℤ), ((d k).2 :
           ℤ))) ∧ approachesFaceInterval d (leftEndpoint (D n)) (rightEndpoint (D n)) := by
   classical
-  have hMomentSource := hmoment
-  obtain ⟨p, hp, hpm⟩ := hMomentSource
+  have ⟨p, hp, hpm⟩ := hmoment
   have hPos := ProbabilityBasics.negative_moment_and_positive_tail_of_absolute_moment μ hp hpm
   have hNeg := ProbabilityBasics.integrated_sqrt_lower_tail_lt_top_of_absolute_moment μ hp hpm
   obtain ⟨g, hgMartin, _⟩ := LPPDifferentiability.exists_unique_shape_martin μ hNeg hPos.2
@@ -272,10 +280,9 @@ theorem exists_native_dense_differentiability_calibrated_barriers (μ : Measure 
       (hFace n) ha hb hmin hmax
     exact hc
   obtain ⟨P, Bminus, Bplus, C, hNative⟩ := exists_native_full_family μ hμ hmoment g hg
-  have hNativeKeep := hNative
-  rcases hNative with ⟨hProb, hMarginal, hStationary, hMeasM, hMeasP, _hFuture, hInt,
+  have ⟨hProb, hMarginal, hStationary, hMeasM, hMeasP, _hFuture, hInt,
     hMeans, hCMeas, hCProb, _hCInv, hCoc, hRecovery, _hWithin, _hCross,
-    _hBelow, _hAbove, _hAtEqual, hFixed⟩
+    _hBelow, _hAbove, _hAtEqual, hFixed⟩ := hNative
   let : IsProbabilityMeasure P := (isProbabilityMeasure_iff).mpr hProb
   have hShift (z : Lattice) : MeasurePreserving (processShift z) P P :=
     ⟨measurable_processShift z, hStationary z⟩
@@ -291,14 +298,11 @@ theorem exists_native_dense_differentiability_calibrated_barriers (μ : Measure 
       k).2), F b (hL (D n)) ((q k).vertex j.castSucc) ((q k).vertex j.succ) s = processEnvironment
       s ((q k).vertex j.castSucc)) → ∀ ε : ℝ, 0 < ε → ∀ᶠ k : ℕ in atTop, ((left (D n)).1.1 : ℝ) -
       ε < ((d k).1 : ℝ) / (k : ℝ) ∧ ((d k).1 : ℝ) / (k : ℝ) < ((right (D n)).1.1 : ℝ) + ε := by
-    have hc : isShiftCovariantCocycle P processShift (F b (hL (D n))) := by
+    have hcr : isShiftCovariantCocycle P processShift (F b (hL (D n))) ∧
+        recoversWeightMapAE P processEnvironment (F b (hL (D n))) := by
       cases b
-      · exact (hCM (hL (D n))).1
-      · exact (hCP (hL (D n))).1
-    have hr : recoversWeightMapAE P processEnvironment (F b (hL (D n))) := by
-      cases b
-      · exact (hCM (hL (D n))).2
-      · exact (hCP (hL (D n))).2
+      · exact hCM (hL (D n))
+      · exact hCP (hL (D n))
     have hi : ∀ x y, Integrable (F b (hL (D n)) x y) P := by
       cases b
       · exact fun x y => (hInt (hL (D n)) x y).1
@@ -306,16 +310,12 @@ theorem exists_native_dense_differentiability_calibrated_barriers (μ : Measure 
     have hm : ∀ i : Fin 2, (∫ s, F b (hL (D n)) 0 (finiteEdgeStep i) s ∂P) =
         -finiteTiltCoordinate (hL (D n)).1 i := by
       cases b
-      · intro i
-        fin_cases i
-        · exact (hMeans (hL (D n)) 0).1
-        · exact (hMeans (hL (D n)) 0).2.2.1
-      · intro i
-        fin_cases i
-        · exact (hMeans (hL (D n)) 0).2.1
-        · exact (hMeans (hL (D n)) 0).2.2.2
+      · exact edge_integral_eq_neg_tiltCoordinate (hMeans (hL (D n)) 0).1
+          (hMeans (hL (D n)) 0).2.2.1
+      · exact edge_integral_eq_neg_tiltCoordinate (hMeans (hL (D n)) 0).2.1
+          (hMeans (hL (D n)) 0).2.2.2
     obtain ⟨a, z, ha, hz, hmin, hmax, hae⟩ := ae_native_calibrated_endpoints_confined
-      μ hmoment hNonconstant P hMarginal hShift (F b (hL (D n))) hc hi hr
+      μ hmoment hNonconstant P hMarginal hShift (F b (hL (D n))) hcr.1 hi hcr.2
       g hg (D n) (hL (D n)) (hExt (D n)).1 (Or.inl (fun k hk => ((hExt (D n)).2.2 k hk).1)) hm
     obtain ⟨heq, hzEq⟩ := endpoints_of_interval _ (left (D n)) (right (D n)) a z
       (hFace n) ha hz hmin hmax
@@ -356,7 +356,7 @@ theorem exists_native_dense_differentiability_calibrated_barriers (μ : Measure 
   have hAll := hCAE.and (hEqAE.and hRaysAE)
   obtain ⟨E, hEAE, hEMeas, hEGood⟩ := hAll.exists_measurable_mem
   refine ⟨g, hg, D, hL, hR, left, right, hDense, hDiff, hExt, hEndpoints, ?_, hContact, P, Bminus,
-    Bplus, C, E, hNativeKeep, hEMeas, (fun s hs => (hEGood s hs).1), (mem_ae_iff_prob_eq_one
+    Bplus, C, E, hNative, hEMeas, (fun s hs => (hEGood s hs).1), (mem_ae_iff_prob_eq_one
     hEMeas).mp hEAE, (fun s hs => (hEGood s hs).2.1), (fun s hs => (hEGood s hs).2.2)⟩
   intro n
   exact ⟨hEqual n, hGradVal n (hL (D n)) (hExt (D n)).1, hUnique n⟩

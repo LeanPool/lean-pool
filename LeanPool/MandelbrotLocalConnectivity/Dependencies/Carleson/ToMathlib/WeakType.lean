@@ -165,11 +165,11 @@ lemma wnorm_toReal_eq {f : α → ℝ≥0∞} {p : ℝ≥0∞} (hf : ∀ᵐ x �
     wnorm (ENNReal.toReal ∘ f) p μ = wnorm f p μ := by
   simp_rw [wnorm, eLpNormEssSup_toReal_eq hf, wnorm'_toReal_eq hf]
 
-theorem wnorm_eq_iSup_rpow_mul_rearrangement {p : ℝ≥0∞} (p_ne_zero : p ≠ 0) (p_ne_top : p ≠ ⊤)
+theorem wnorm_eq_iSup_rpow_mul_rearrangement {p : ℝ≥0∞} (p_nonzero : p ≠ 0) (p_ne_top : p ≠ ⊤)
   {f : α → ε} {μ : Measure α} :
     wnorm f p μ = ⨆ t : ℝ≥0, t ^ p.toReal⁻¹ * rearrangement f t μ := by
   rw [wnorm_ne_top p_ne_top]
-  apply wnorm'_eq_iSup_rpow_mul_rearrangement (ENNReal.toReal_pos p_ne_zero p_ne_top)
+  apply wnorm'_eq_iSup_rpow_mul_rearrangement (ENNReal.toReal_pos p_nonzero p_ne_top)
 
 lemma wnorm'_mono_enorm_ae {ε' : Type*} [ENorm ε'] {f : α → ε} {g : α → ε'} {p : ℝ} (hp : 0 ≤ p)
   (h : ∀ᵐ (x : α) ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) :

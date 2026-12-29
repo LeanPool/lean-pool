@@ -166,6 +166,44 @@ private theorem corner_gamma_empty_of_one {β : PositiveReal} {n : ℕ+}
   exact ⟨hi, tendsto_nhds_unique ht (tendsto_const_nhds.congr'
     (Eventually.of_forall fun n => (hz n).symm))⟩
 
+private theorem neBot_smoothingLimit : NeBot smoothingLimit := by
+  unfold smoothingLimit
+  apply (inferInstance : NeBot (𝓝[>] (0 : ℝ))).comap_of_range_mem
+  filter_upwards [self_mem_nhdsWithin,
+    mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))] with r hr hr1
+  exact ⟨⟨r, hr, hr1.le⟩, rfl⟩
+
+/-- Integrals of a finite family whose pointwise sum is a combination of `V` and `H`. -/
+private theorem sum_integral_eq_combination {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
+    {ν : Measure Ω} {T : ι → Ω → ℝ} {V H : Ω → ℝ} (hT : ∀ j, Integrable (T j) ν)
+    (hV : Integrable V ν) (hH : Integrable H ν) {c d : ℝ}
+    (h : ∀ M, ∑ j, T j M = c * V M + d * H M) :
+    ∑ j, ∫ M, T j M ∂ν = c * (∫ M, V M ∂ν) + d * ∫ M, H M ∂ν := by
+  rw [← integral_finsetSum _ (fun j _ => hT j), integral_congr_ae (Eventually.of_forall h),
+    integral_add (hV.const_mul _) (hH.const_mul _), integral_const_mul, integral_const_mul]
+
+/-- The two contractions add up to the integrated Gamma Stein identity. -/
+private theorem integral_gamma_combination {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω}
+    {V A r : Ω → ℝ} (hV : Integrable V ν) (hA : Integrable A ν)
+    (hR : Integrable (fun M => r M * A M) ν) {b h : ℝ} (hb : b ≠ 0)
+    (hc : -(b / 2) * (∫ M, V M ∂ν) + (1 / 2) * h + (-(b / 2) * (∫ M, V M ∂ν) - (1 / 2) * h) =
+      ∫ M, (1 - r M / b) * A M ∂ν) :
+    ∫ M, V M + (b⁻¹ * A M - r M * A M / b ^ 2) ∂ν = 0 := by
+  have hvalue : (∫ M, (1 - r M / b) * A M ∂ν) =
+      (∫ M, A M ∂ν) - (∫ M, r M * A M ∂ν) / b := by
+    simp_rw [sub_mul, one_mul, div_mul_eq_mul_div]
+    rw [integral_sub hA (hR.div_const _), integral_div]
+  rw [hvalue] at hc
+  have hcancel : (∫ M, V M ∂ν) +
+      (b⁻¹ * (∫ M, A M ∂ν) - (∫ M, r M * A M ∂ν) / b ^ 2) = 0 := by
+    field_simp at hc ⊢
+    nlinarith only [hc]
+  have hsub : (∫ M, b⁻¹ * A M - r M * A M / b ^ 2 ∂ν) =
+      b⁻¹ * (∫ M, A M ∂ν) - (∫ M, r M * A M ∂ν) / b ^ 2 := by
+    rw [integral_sub (hA.const_mul b⁻¹) (hR.div_const (b ^ 2)), integral_const_mul, integral_div]
+  exact (integral_add hV ((hA.const_mul b⁻¹).sub (hR.div_const (b ^ 2)))).trans
+    ((congrArg (fun u => (∫ M, V M ∂ν) + u) hsub).trans hcancel)
+
 /-- The full corner Gamma identity follows by adding the diagonal and noise
 contractions before removing mollification; Z, `eq:corner-diagonal-identity`
 through `eq:first-jump-derivative`, and the empty-mesh cutoff in
@@ -220,12 +258,7 @@ theorem corner_gamma_stein_of_deps (hidentity : ∀ {β : PositiveReal} {n : ℕ
   obtain ⟨ν, hn, hmap, hBν, hindν⟩ := polynomial_law P hB hind
   let : IsProbabilityMeasure ν := hn
   have : smoothingLimit.IsCountablyGenerated := by unfold smoothingLimit; infer_instance
-  have : NeBot smoothingLimit := by
-    unfold smoothingLimit
-    apply (inferInstance : NeBot (𝓝[>] (0 : ℝ))).comap_of_range_mem
-    filter_upwards [self_mem_nhdsWithin,
-      mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))] with r hr hr1
-    exact ⟨⟨r, hr, hr1.le⟩, rfl⟩
+  have : NeBot smoothingLimit := neBot_smoothingLimit
   obtain ⟨φ, _⟩ := exists_realMollifier_provider 1 (by norm_num)
   have hpos {r : ℕ} (a : Fin (r + 2) → ℝ) (ha : StrictMono a) (ha0 : a 0 = x.val 0) (f :
       FullCornerTest p q (r + 1)) : Integrable (fun M => G M (x.val 0) 0 * verticalPartial f (C M
@@ -281,15 +314,8 @@ theorem corner_gamma_stein_of_deps (hidentity : ∀ {β : PositiveReal} {n : ℕ
       dsimp only [V, H, q₀]
       ring
     have hdvalue : (∑ j, ∫ M, testPartial test j (z₀ M) * κ M.val (level j) (x.val 0) (y j) ∂ν) =
-        -(β.val / 2) * (∫ M, V M ∂ν) + (1 / 2) * ∫ M, H M ∂ν := by
-      calc
-        _ = ∫ M, ∑ j, testPartial test j (z₀ M) * κ M.val (level j) (x.val 0) (y j) ∂ν :=
-          (integral_finsetSum _ (fun j _ => hd.2.1 j)).symm
-        _ = ∫ M, -(β.val / 2) * V M + (1 / 2) * H M ∂ν :=
-          integral_congr_ae (Eventually.of_forall hdpoint)
-        _ = _ := by
-          rw [integral_add (hV.const_mul _) (hH.const_mul _), integral_const_mul,
-            integral_const_mul]
+        -(β.val / 2) * (∫ M, V M ∂ν) + (1 / 2) * ∫ M, H M ∂ν :=
+      sum_integral_eq_combination hd.2.1 hV hH hdpoint
     have hdiag := hd.2.2
     rw [hdvalue] at hdiag
     -- Use the same pullback in the level-zero noise identity.
@@ -358,14 +384,6 @@ theorem corner_gamma_stein_of_deps (hidentity : ∀ {β : PositiveReal} {n : ℕ
       f.property.2.1.mul_left).2.2
     have hcombined := tendsto_nhds_unique
       ((hdiag.add hwhite).congr' (Eventually.of_forall hfactor)) hfactorlim
-    have hfvalue : (∫ M, (1 - (q₀ M).2 / β.val) * f.val (q₀ M) ∂ν) =
-        (∫ M, A M ∂ν) - (∫ M, R M ∂ν) / β.val := by
-      simp_rw [sub_mul, one_mul, div_mul_eq_mul_div]
-      rw [integral_sub hA (hR.div_const _), integral_div]
-    rw [hfvalue] at hcombined
-    have hcancel : (∫ M, V M ∂ν) + (β.val⁻¹ * (∫ M, A M ∂ν) - (∫ M, R M ∂ν) / β.val ^ 2) = 0 := by
-      field_simp [β.property.ne'] at hcombined ⊢
-      nlinarith only [hcombined]
     have hiP := integrable_corner_gamma P x k s t ℓ a f
     have heform M : G M.val (x.val 0) 0 * verticalPartial f (C M.val x k s t ℓ a) +
         (β.val⁻¹ - G M.val (x.val 0) 0 / β.val ^ 2) * f.val (C M.val x k s t ℓ a) =
@@ -375,17 +393,9 @@ theorem corner_gamma_stein_of_deps (hidentity : ∀ {β : PositiveReal} {n : ℕ
       dsimp only [C]
       ring
     have heν : (∫ M, G M.val (x.val 0) 0 * verticalPartial f (C M.val x k s t ℓ a) +
-        (β.val⁻¹ - G M.val (x.val 0) 0 / β.val ^ 2) * f.val (C M.val x k s t ℓ a) ∂ν) = 0 := by
-      have hadd : (∫ M, V M + (β.val⁻¹ * A M - R M / β.val ^ 2) ∂ν) =
-          (∫ M, V M ∂ν) + ∫ M, β.val⁻¹ * A M - R M / β.val ^ 2 ∂ν := by
-        simpa only [Pi.add_apply, Pi.sub_apply] using!
-          integral_add hV ((hA.const_mul β.val⁻¹).sub (hR.div_const (β.val ^ 2)))
-      have hsub : (∫ M, β.val⁻¹ * A M - R M / β.val ^ 2 ∂ν) =
-          β.val⁻¹ * (∫ M, A M ∂ν) - (∫ M, R M ∂ν) / β.val ^ 2 := by
-        rw [integral_sub (hA.const_mul β.val⁻¹) (hR.div_const (β.val ^ 2)),
-          integral_const_mul, integral_div]
-      exact (integral_congr_ae (Eventually.of_forall heform)).trans
-        (hadd.trans ((congrArg (fun u => (∫ M, V M ∂ν) + u) hsub).trans hcancel))
+        (β.val⁻¹ - G M.val (x.val 0) 0 / β.val ^ 2) * f.val (C M.val x k s t ℓ a) ∂ν) = 0 :=
+      (integral_congr_ae (Eventually.of_forall heform)).trans
+        (integral_gamma_combination (r := fun M => (q₀ M).2) hV hA hR β.property.ne' hcombined)
     -- Return to the given model carrier after completing the bounded limit.
     have hiMap := hmap.symm ▸ hiP
     have hemap := integral_map (μ := ν) measurable_subtypeVal.aemeasurable

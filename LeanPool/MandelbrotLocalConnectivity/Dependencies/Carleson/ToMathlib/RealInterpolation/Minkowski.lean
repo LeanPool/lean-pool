@@ -977,7 +977,10 @@ lemma weaktype_aux₀ {f : α → ε₁} {T : (α → ε₁) → (α' → ε₂)
     {C₀ : ℝ≥0} (h₀T : HasWeakType T p₀ q₀ μ ν C₀)
     (hf : AEStronglyMeasurable f μ) (hF : eLpNorm f p μ = 0) : eLpNorm (T f) q ν = 0 := by
   have hf₂ : eLpNorm f p₀ μ = 0 := eLpNorm_eq_zero_of_eLpNorm_eq_zero hf hp.ne' hF
-  have hf₁ : MemLp f p₀ μ := by rw [MemLp, hf₂]; exact zero_lt_top
+  have hf₀ : (fun x ↦ ‖f x‖ₑ) =ᵐ[μ] 0 :=
+    (eLpNorm_eq_zero_iff hp.ne').mp ((eLpNorm_eNorm f hf).trans hF)
+  have hf₁ : MemLp f p₀ μ :=
+    (MemLp.zero (ε := ℝ) (p := p₀)).of_le_eNorm hf (hf₀.mono fun x hx ↦ by simpa using hx)
   have := (h₀T f hf₁).2
   rw [hf₂, mul_zero] at this
   have wnorm_0 : wnorm (T f) q₀ ν = 0 := nonpos_iff_eq_zero.mp this

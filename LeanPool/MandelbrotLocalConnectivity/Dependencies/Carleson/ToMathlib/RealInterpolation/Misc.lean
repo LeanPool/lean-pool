@@ -821,7 +821,7 @@ lemma estimate_eLpNorm_trunc {p q : ℝ≥0∞}
 /-- If `f` is in `Lp`, the truncation is element of `Lq` for `q ≥ p`. -/
 lemma trunc_Lp_Lq_higher (hpq : p ∈ Ioc 0 q) {f : α → ε} (hf : MemLp f p μ) (ht : t ≠ ∞) :
     MemLp (trnc ⊤ f t) q μ := by
-  rw [MemLp]
+  rw [memLp_iff_eLpNorm_of_ne_zero (hpq.1.trans_le hpq.2).ne']
   rcases (eq_or_ne q ⊤) with q_eq_top | q_ne_top
   · rw [q_eq_top, eLpNorm_exponent_top (aestronglyMeasurable_trnc hf.aestronglyMeasurable)]
     simp only [trnc]
@@ -850,7 +850,11 @@ lemma memLp_truncCompl_of_memLp_top (hf : MemLp f ⊤ μ) (h : μ {x | t < ‖f 
   have hf_lt_top := hf.eLpNorm_lt_top
   by_cases hp0 : p = 0
   · rw [hp0, memLp_zero_iff]
-    exact aestronglyMeasurable_trnc hf_m
+    refine ⟨aestronglyMeasurable_trnc hf_m, (measure_mono fun x hx ↦ ?_).trans_lt h⟩
+    -- The complement of the truncation vanishes wherever `‖f x‖ₑ ≤ t`.
+    by_contra hx'
+    have hxt : ‖f x‖ₑ ≤ t := not_lt.mp hx'
+    exact hx (by simp only [bot_eq_false, trnc_false, truncCompl, hxt, if_true, eNorm_zero])
   /- TODO: We currently need this annoying extra step because
     we do not have `MeasurableSet {a | t < ‖f a‖ₑ}` in general
     (since f is only aestronglymeasurable).
@@ -878,7 +882,7 @@ lemma memLp_truncCompl_of_memLp_top (hf : MemLp f ⊤ μ) (h : μ {x | t < ‖f 
   apply MemLp.ae_eq ae_eq_trunc.symm
   have hgm : AEStronglyMeasurable g μ := wg1.aestronglyMeasurable
   simp only [bot_eq_false, trnc_false]
-  rw [MemLp, truncCompl_eq_indicator,
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, truncCompl_eq_indicator,
       eLpNorm_indicator_eq_eLpNorm_restrict
         (by rw [compl_ofPred]; simp only [not_le]; exact (measurableSet_lt measurable_const (by
             fun_prop)).nullMeasurableSet)]
@@ -909,7 +913,7 @@ lemma truncCompl_Lp_Lq_lower
   by_cases ht' : t = ∞
   · simp [trnc, ht']
   have : 0 < q.toReal := toReal_pos hpq.left.ne' q_ne_top
-  refine (rpow_lt_top_iff_of_pos this).mp ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero hpq.1.ne').mpr ((rpow_lt_top_iff_of_pos this).mp ?_)
   refine lt_of_le_of_lt (estimate_eLpNorm_truncCompl hp hpq hf.aestronglyMeasurable ht) ?_
   apply mul_lt_top
   · push Not at ht'
