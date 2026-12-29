@@ -4387,7 +4387,11 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge06Part0005Slice028.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge06Part0005Slice029.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge06Part0005Slice030.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
+  conv =>
+    lhs
+    arg 1
+    simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append]
+  simp only [ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge07Part0002Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge07Part0002Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge07Part0002Slice002.checked,
