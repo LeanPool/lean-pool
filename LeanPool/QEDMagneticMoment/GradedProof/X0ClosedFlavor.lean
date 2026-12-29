@@ -53,7 +53,8 @@ structure ClosedShape (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → P
 
 variable {C : Contraction 1 nA κ} {Z : Wick.FermionVertex κ → Prop} [DecidablePred Z]
 
-theorem isZ_zpow (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) (z : ℤ) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
+theorem isZ_zpow (hZ : ∀ x, isZ Z (C.val.1 x) =
+    isZ Z x) (z : ℤ) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
     isZ Z ((C.val.1 ^ z) x) = isZ Z x := by
   induction z using Int.induction_on generalizing x with
   | zero => rfl

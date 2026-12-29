@@ -447,8 +447,8 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The masses of `Gt'` and `Gw` agree on the weak components. -/
 theorem mass_eq (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP
     CP cHP Cw Ce cker j₀ M) (v : CompIn c.Gw.comps) :
-    c.Gt'.mass c.lawT ⟨v.val, weak_components_subset_terminal c v.property⟩ = c.Gw.mass c.lawW v
-      := by
+    c.Gt'.mass c.lawT ⟨v.val, weak_components_subset_terminal c v.property⟩ =
+        c.Gw.mass c.lawW v := by
   have hb : v.val.births = [] := c.weak.2.2.2.2.1 v
   unfold GenStage.mass compMass
   simp only [hb, List.map_nil, List.prod_nil, mul_one]

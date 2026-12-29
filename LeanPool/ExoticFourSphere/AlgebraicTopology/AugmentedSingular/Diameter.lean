@@ -36,16 +36,16 @@ lemma cone_preserves_support {p : X} {R : Set (Fin (n + 1) → X)} (h : ∀ x �
 variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] {S S' : Set E} (H : Convex ℝ S)
 -- vertices controlled uniformly
 /-- The condition `∀ i, (a i).1 ∈ S'`. -/
-abbrev SupportedOnTuples (S' : Set E) (a : Fin n → S) := ∀ i, (a i).1 ∈ S'
+abbrev SupportedOnTuples (S' : Set E) (a : Fin n → S) := ∀ i, (a i).val ∈ S'
 /-- The condition `∀ i j, dist (a i) (a j) ≤ r`. -/
 abbrev DiameterBound (r : ℝ) (a : Fin n → S) := ∀ i j, dist (a i) (a j) ≤ r
 lemma interpolation_mem (w : Convex ℝ S') {a : Fin n → S} (h : SupportedOnTuples S' a)
     (v : Δ n) : ((ofConvex H).κ a v).val ∈ S' := by
  rw [ofConvex_apply, linearCombination_apply]; exact w.sum_mem (fun i _ =>
-   v.2.1 i) v.2.2 fun i _ => h i
+   v.property.1 i) v.property.2 fun i _ => h i
 lemma dist_interpolation_le {a : Fin n → S} {r : ℝ} (x : S) (h : ∀ i, dist x (a i) ≤ r)
     (v : Δ n) : dist x ((ofConvex H).κ a v) ≤ r := by
- rw [dist_comm]; exact interpolation_mem H (convex_closedBall x.1 r) (fun i =>
+ rw [dist_comm]; exact interpolation_mem H (convex_closedBall x.val r) (fun i =>
    ((dist_comm _ _).le.trans (h i) : dist (a i) x ≤ r)) v
 lemma diameter_interpolation {a : Fin n → S} {r : ℝ} (h : DiameterBound r a) (v w : Δ n) : dist
     ((ofConvex H).κ a v) ((ofConvex H).κ a w) ≤ r := dist_interpolation_le H _
@@ -87,13 +87,13 @@ lemma barycenter_apply (i : Fin (n + 1)) : (center).val i =
     (n + 1 : ℝ)⁻¹ := by simp [center, SimplexGeometry.simplexSet.barycenter]
 lemma dist_barycenter_le {a : Fin (n + 1) → S} {r : ℝ} (h : DiameterBound r a) (i) : dist
     (barycenterImage (ofConvex H) a) (a i) ≤ meshRatio (n + 1)*r := by
- change dist ((barycenterImage _ a).val : E) (a i).1 ≤ _
+ change dist ((barycenterImage _ a).val : E) (a i).val ≤ _
  rw [barycenterImage, ofConvex_apply, linearCombination_apply, dist_eq_norm]
- let g (j : Fin (n + 1)) := center.val j • ((a j).1-(a i).1)
+ let g (j : Fin (n + 1)) := center.val j • ((a j).val-(a i).val)
  have gi : g i = 0 := by simp [g]
- have gc : (a i).1 =∑ j, center.val j • (a i).1 := (by rw [← Finset.sum_smul, center.property.2,
-   one_smul] : _ = ∑ j : Fin (n + 1), center.val j • (a i).1)
- have W : ∑ j : Fin (n + 1), center.val j • (a j).1-(a i).1 =∑ j : Fin (n + 1), g j := by
+ have gc : (a i).val =∑ j, center.val j • (a i).val := (by rw [← Finset.sum_smul, center.property.2,
+   one_smul] : _ = ∑ j : Fin (n + 1), center.val j • (a i).val)
+ have W : ∑ j : Fin (n + 1), center.val j • (a j).val-(a i).val =∑ j : Fin (n + 1), g j := by
    simp_rw [g, smul_sub, Finset.sum_sub_distrib]; rw [← gc]
  rw [W,←Finset.sum_erase_add _ g (Finset.mem_univ i), gi, add_zero]
  let c := (n + 1 : ℝ)
