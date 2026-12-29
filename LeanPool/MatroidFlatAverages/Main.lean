@@ -1010,7 +1010,8 @@ private lemma avgLineLength_sum_le_three (p : ℕ) [Fact p.Prime]
     obtain ⟨F₁, _, rfl⟩ := Finset.mem_image.mp hL1
     obtain ⟨⟨x, y⟩, _, hxy⟩ := Finset.mem_image.mp hL2
     have h2 := (hpack_inj hxy).2
-    exact Finset.singleton_nonempty y h2
+    have hcard := congr_arg Finset.card h2
+    simp at hcard
   have hDisj_20_02 : Disjoint L20 L02 := by
     rw [Finset.disjoint_left]
     intro L hL1 hL2
@@ -1026,7 +1027,8 @@ private lemma avgLineLength_sum_le_three (p : ℕ) [Fact p.Prime]
     obtain ⟨⟨x, y⟩, _, rfl⟩ := Finset.mem_image.mp hL1
     have hxy := Finset.mem_singleton.mp hL2
     have h1 := (hpack_inj hxy).1
-    exact Finset.singleton_nonempty x h1
+    have hcard := congr_arg Finset.card h1
+    simp at hcard
   have hLines_eq : rankFlats M 2 = L20 ∪ L11 ∪ L02 := by
     ext L
     constructor
