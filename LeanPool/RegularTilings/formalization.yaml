@@ -9,7 +9,10 @@ project:
     of 1/p + 1/q - 1/2, using reciprocal zero for an infinite order. The generator reflections
     satisfy the prescribed cosine relations and the closed chamber is a strict fundamental domain
     with locally finite translates. Point stabilisers and freely acting subgroups are classified.
-    In the three cases W is finite, infinite and solvable, or contains a free group on two
+    The open faces and edges are cells. A face has p edges for p nonzero and infinitely many for
+    p = 0. Each vertex lies on q edges, and there are no vertices when q = 0. The Coxeter group W
+    is the full group of isometries preserving the edge set and vertex set, except for p = 2 and
+    q = 0. In the three cases W is finite, infinite and solvable, or contains a free group on two
     generators, respectively. The chamber theorem applies to Coxeter matrices with finitely many
     generators and tame reflection systems on proper metric spaces. These results are classical.
   authors:
@@ -42,10 +45,10 @@ related_formalizations:
 - name: GrothendieckArchivesProofs
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/73a7d440013a82130595f48e7dcef2fef71ee6f0
   relationship: adapts
-  note: Adapted from the Folder88Mirrors, Folder88Geometries, Folder88Geodesic, Folder88PingPong
-    and Folder88Trichotomy modules under Grothendieck/Combinatorics. The port states the
-    reciprocal-sum equivalences directly for arbitrary Mathlib Coxeter systems of the specified
-    rank-three matrix.
+  note: Adapted from the Folder88Mirrors, Folder88Geometries, Folder88Geodesic, Folder88PingPong,
+    Folder88Trichotomy, Folder88Stars, Folder88Cells and Folder88Rigidity modules under
+    Grothendieck/Combinatorics. The port states the reciprocal-sum equivalences directly for
+    arbitrary Mathlib Coxeter systems of the specified rank-three matrix.
 - name: Tau Ceti, Coxeter groups and triangle groups
   id: https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/GroupTheory
   relationship: builds-on
@@ -56,6 +59,8 @@ status:
   sorry_in_definitions: 0
   main_results:
   - declaration: LeanPool.RegularTilings.exists_tiling
+  - declaration: LeanPool.RegularTilings.exists_cellular_tiling
+  - declaration: LeanPool.RegularTilings.exists_isometry_not_act
   - declaration: LeanPool.RegularTilings.MirrorSystem.IsTame.isChamberAction
   - declaration: LeanPool.RegularTilings.MirrorSystem.act_eq_self_iff
   - declaration: LeanPool.RegularTilings.MirrorSystem.IsTame.stabiliser_cases
