@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Modularity of elliptic curves over the rational numbers
+  description: Proves that every elliptic curve over the rational numbers has a weight-two
+    cusp form for some congruence subgroup of level N whose coefficients come from
+    the local polynomials of the curve at every prime, including the primes of bad
+    reduction. The form is an eigenvector of the Fricke involution. The project deduces
+    the entire continuation of the Hasse-Weil L-function and the functional equation
+    of its completion.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11F11
+  - 11G05
+  - 11G40
+sources:
+- title: On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/LT/Coda.lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 25d68c071b4859f800ddbe07a3d51f37830104d2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.NumberTheory.RankCircuits.LT.modularity
+  - declaration: OAI.NumberTheory.RankCircuits.completion_exists
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
