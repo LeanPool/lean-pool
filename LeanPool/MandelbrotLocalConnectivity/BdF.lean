@@ -427,7 +427,8 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
     (fun n => (hWk _).link) (fun n => hzp0 _) (sc β (fn g)) (pre β S₀) (pre β X.Q) (pre β O₁)
     (hql.sc hβ0) (by rw [Kf_sc hβ0]; simpa [pre] using hcls.1)
     (by rw [Kf_sc hβ0, pre_eq hβ0]; exact (Homeomorph.isConnected_preimage _).2 hcls.2.1)
-    (by rw [sc, mul_zero, ← hβ, inv_mul_cancel₀ hβ0]) (o1.preimage (continuous_const_mul β)) (by rw [Kf_sc hβ0]; exact fun z hz => o6 hz)
+    (by rw [sc, mul_zero, ← hβ, inv_mul_cancel₀ hβ0]) (o1.preimage (continuous_const_mul β))
+    (by rw [Kf_sc hβ0]; exact fun z hz => o6 hz)
     (fun n ζ hζ => by
       obtain ⟨e1, e2⟩ := hn₀ (n + n₀) (Nat.le_add_left _ _)
       have e3 := e2 (q7 (e1 _ (o7 hζ)))

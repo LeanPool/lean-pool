@@ -110,12 +110,12 @@ theorem ae_finiteTiltedPotential_div_tendsto_zero
   have hξsum : (ξ.val.1 : ℝ) + (ξ.val.2 : ℝ) = 1 := ξ.property.2.2
   have hkle (n : ℕ) : k n ≤ n := by
     apply Nat.floor_le_of_le
-    have hξ2 : 0 ≤ (ξ.val.2 : ℝ) := ξ.val.2.property
+    have hξ2 : 0 ≤ (ξ.val.2 : ℝ) := ξ.val.2.val_nonneg
     have hξle : (ξ.val.1 : ℝ) ≤ 1 := by linarith only [hξsum, hξ2]
     exact mul_le_of_le_one_right (Nat.cast_nonneg n) hξle
   have hkdiv : Tendsto (fun n : ℕ => (k n : ℝ) / (n : ℝ)) atTop
       (𝓝 (ξ.val.1 : ℝ)) :=
-    tendsto_nat_floor_mul_div_nat _ ξ.val.1.property
+    tendsto_nat_floor_mul_div_nat _ ξ.val.1.val_nonneg
   have hsecond : Tendsto (fun n : ℕ => ((n - k n : ℕ) : ℝ) / (n : ℝ))
       atTop (𝓝 (ξ.val.2 : ℝ)) := by
     have hlim := (tendsto_const_nhds.sub hkdiv : Tendsto

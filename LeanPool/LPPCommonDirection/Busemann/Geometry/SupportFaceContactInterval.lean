@@ -43,7 +43,7 @@ theorem exists_support_face_interval_with_contact_characterization
   obtain ⟨ξ, hξ⟩ := h.property
   have hmajorant : ∀ z : Quadrant,
       g z ≤ (-h.val.1) * (z.1 : ℝ) + (-h.val.2) * (z.2 : ℝ) :=
-    ((supportsAt_iff_through_origin_majorant_and_contact g ξ h.1 hhom).mp hξ).1
+    ((supportsAt_iff_through_origin_majorant_and_contact g ξ h.val hhom).mp hξ).1
   -- Reuse the compact two-face extremum theorem with equal tilts.
   have hfaces := supportFacesUnion_compact_nonempty_extrema_of_strict_axis_gaps
     g hgcont hhom h h hgap₁ hgap₂ hgap₁ hgap₂
