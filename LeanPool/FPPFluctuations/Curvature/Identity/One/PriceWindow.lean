@@ -105,9 +105,9 @@ private theorem cutIndex_offset_le {i a b : ℤ} {L R : ℝ} (hi : 0 ≤ i) (hib
   exact (show (i : ℝ) ≤ (b : ℝ) - a by exact_mod_cast hib).trans
     ((le_mul_of_one_le_right (by exact_mod_cast hab) hL).trans hR)
 
-/-- The probability that any eligible pair in the interval exceeds its allocated repair error. -/
-theorem one_measure_cut_price_window
-    (P : Measure (Config 1)) (μ : PtNorm 1) {C c p : ℝ} (hC : 0 < C) (hc : 0 < c) (hp : 0 < p) :
+/-- The conclusion of `one_measure_cut_price_window`. -/
+private abbrev OneMeasureCutPriceWindowConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (C c p : ℝ) : Prop :=
     ∃ M : ℝ, 0 < M ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
       ∀ a b : ℤ, a < b → ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
       ∀ h u : ℝ, u ≤ 1 / 4 →
@@ -128,7 +128,14 @@ theorem one_measure_cut_price_window
               (profileH μ t h ((j - i) * (k ^ 19) : ℝ) (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j
                 w)))) ^
               p⁻¹ * scaleR μ ((j - i) * (k ^ 19) : ℝ) t)} ≤
-        ENNReal.ofReal (M * Real.exp (-z)) := by
+        ENNReal.ofReal (M * Real.exp (-z))
+
+/-- The proof of `one_measure_cut_price_window`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem one_measure_cut_price_window_core (P : Measure (Config 1)) (μ : PtNorm 1)
+    {C c p : ℝ} (hC : 0 < C) (hc : 0 < c) (hp : 0 < p) :
+    OneMeasureCutPriceWindowConclusion P μ C c p := by
+  unfold OneMeasureCutPriceWindowConclusion
   obtain ⟨W, hW, hWidth⟩ := one_scaleW_le_linear μ
   let B := 32 + 8 * W
   have hB : 0 < B := by dsimp [B]; positivity
@@ -320,5 +327,31 @@ theorem one_measure_cut_price_window
       rw [hEmpty, measure_empty]
       exact zero_le
   · exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (by linarith) (Real.exp_nonneg _))
+
+/-- The probability that any eligible pair in the interval exceeds its allocated repair error. -/
+theorem one_measure_cut_price_window
+    (P : Measure (Config 1)) (μ : PtNorm 1) {C c p : ℝ} (hC : 0 < C) (hc : 0 < c) (hp : 0 < p) :
+    ∃ M : ℝ, 0 < M ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+      ∀ a b : ℤ, a < b → ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
+      ∀ h u : ℝ, u ≤ 1 / 4 →
+      (∀ i j : ℤ, a ≤ i → i < j → j ≤ b → ∀ y w : ℤ,
+        |lineOffset t 0 (cutSite (k ^ 19) j w - cutSite (k ^ 19) i y)| ≤
+          u * ((j - i) * (k ^ 19) : ℝ) →
+        ∀ v : ℝ, 1 ≤ v →
+        P {ω | ENNReal.ofReal ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ) +
+            v * scaleR μ ((j - i) * (k ^ 19) : ℝ) t) < layeredTime (k ^ 19) i j ω y w} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20 + v) ^ p)))) →
+      ∀ z : ℝ, 1 ≤ z →
+      P {ω | ¬ ∀ i j : ℤ, a ≤ i → i < j → j ≤ b → ∀ y w : ℤ,
+        |lineOffset t 0 (cutSite (k ^ 19) j w - cutSite (k ^ 19) i y)| ≤
+          u * ((j - i) * (k ^ 19) : ℝ) →
+        layeredTime (k ^ 19) i j ω y w ≤ ENNReal.ofReal
+          ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ) +
+            (max 1 (16 / c) * (z + Real.log
+              (profileH μ t h ((j - i) * (k ^ 19) : ℝ) (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j
+                w)))) ^
+              p⁻¹ * scaleR μ ((j - i) * (k ^ 19) : ℝ) t)} ≤
+        ENNReal.ofReal (M * Real.exp (-z)) :=
+  one_measure_cut_price_window_core P μ hC hc hp
 
 end FPPCurvature

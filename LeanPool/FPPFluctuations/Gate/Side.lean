@@ -147,43 +147,26 @@ private theorem gate_side_prefix_bound {m M h c γ H ρ : ℝ} (Fr : Frame m M)
     change Fr.d o (Path.segment a o v) ≤ _ at hd
     linarith only [hd, hd', hMh]
 
-private theorem side_at_scales {m M h ℓ H c Λ δ θ K P γ : ℝ}
-    (Fr : Frame m M) (p : ℤ × ℤ)
-    (hK : 0 < K) (hP : 20 ≤ P) (hΛ : P + 3 ≤ Λ)
-    (hℓ : 1 ≤ ℓ) (hΛℓ : Λ ≤ ℓ) (hH : 0 < H) (hHℓ : H ≤ ℓ)
-    (hh : 1 ≤ h) (hcost : (2 * M + 3) * h ≤ γ * H)
-    (hγ : γ ≤ 1) (hγK : γ ≤ K ^ 2 / (1000 * P)) (hδ : δ ≤ γ)
-    (hτ : 2 + 3 * δ * H ≤ K ^ 2 * H / (16 * Λ)) (hδ₀ : 0 ≤ δ)
-    (hwℓ : K * Real.sqrt (ℓ * H) ≤ ℓ)
-    (hface₀ : P * ℓ ≤ Pt.lon (label p)) (hface₁ : P * ℓ ≤ Fr.n - Pt.lon (label p))
-    (hp : Fr.IsContact h c p) (hreg : Regular Fr (label p) Λ ℓ δ H)
-    (hdir : IsTailDir Fr (label p) Λ ℓ θ)
-    (haff : ∀ x : Pt 1, |xi (label p) θ x| ≤ (P + 10) * ℓ →
-      |eta (label p) θ x| ≤ 2 * K * Real.sqrt (ℓ * H) →
-      |Fr.D c x - Fr.D c (label p) - xi (label p) θ x| ≤ γ * H) :
-    ∃ σ ∈ ({-1, 1} : Finset ℝ), ∀ y ∈ offsetSeg (label p) θ σ K P ℓ H, Fr.IsTypeA c y := by
-  classical
-  by_contra! hbad
-  obtain ⟨yl, hyl, hylA⟩ := hbad (-1) (Finset.mem_insert_self _ _)
-  obtain ⟨yr, hyr, hyrA⟩ := hbad 1 (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
-  let o := label p
-  let w := K * Real.sqrt (ℓ * H)
-  let u := (P - 2) * ℓ
-  let E := Λ * ℓ
-  let r := Fr.D c o
-  have hℓ₀ : 0 < ℓ := zero_lt_one.trans_le hℓ
-  have hP₀ : 0 < P := by linarith only [hP]
-  have hΛ₀ : 0 < Λ := by linarith only [hP, hΛ]
-  have hE : 0 < E := mul_pos hΛ₀ hℓ₀
-  have hEgap : u + 5 * ℓ ≤ E := by
-    dsimp [E, u]
-    nlinarith only [mul_le_mul_of_nonneg_right hΛ hℓ₀.le]
-  have hu : 0 < u := mul_pos (by linarith only [hP]) hℓ₀
-  have hw : 0 < w := mul_pos hK (Real.sqrt_pos.2 (mul_pos hℓ₀ hH))
-  have hw2 : w ^ 2 = K ^ 2 * (ℓ * H) := by
-    dsimp [w]
-    rw [mul_pow, Real.sq_sqrt (mul_nonneg hℓ₀.le hH.le)]
-  have hylξ : xi o θ yl = u := hyl.1
+private theorem side_at_scales_part1 {m M h ℓ H c Λ δ θ K P γ : ℝ} (Fr : Frame m M) (p : ℤ × ℤ)
+    (hK : 0 < K) (hP : 20 ≤ P) (hΛ : P + 3 ≤ Λ) (hℓ : 1 ≤ ℓ) (hΛℓ : Λ ≤ ℓ) (hH : 0 < H)
+    (hHℓ : H ≤ ℓ) (hh : 1 ≤ h) (hcost : (2 * M + 3) * h ≤ γ * H) (hγ : γ ≤ 1)
+    (hγK : γ ≤ K ^ 2 / (1000 * P)) (hδ : δ ≤ γ) (hτ : 2 + 3 * δ * H ≤ K ^ 2 * H / (16 * Λ))
+    (hδ₀ : 0 ≤ δ) (hwℓ : K * √(ℓ * H) ≤ ℓ) (hface₀ : P * ℓ ≤ Pt.lon (label p))
+    (hface₁ : P * ℓ ≤ Fr.n - Pt.lon (label p)) (hp : Fr.IsContact h c p)
+    (hreg : Regular Fr (label p) Λ ℓ δ H) (hdir : IsTailDir Fr (label p) Λ ℓ θ)
+    (haff : ∀ (x : Pt 1), |xi (label p) θ x| ≤ (P + 10) * ℓ → |eta (label p) θ x| ≤ 2 * K * √(ℓ *
+        H) → |Fr.D c x - Fr.D c (label p) - xi (label p) θ x| ≤ γ * H) (yl : Pt 1)
+    (hyl : yl ∈ offsetSeg (label p) θ (-1) K P ℓ H) (hylA : ¬Fr.IsTypeA c yl) (yr : Pt 1)
+    (hyr : yr ∈ offsetSeg (label p) θ 1 K P ℓ H) (hyrA : ¬Fr.IsTypeA c yr) :
+    let o : Pt 1 := label p
+    let w : ℝ := K * √(ℓ * H)
+    let u : ℝ := (P - 2) * ℓ
+    let E : ℝ := Λ * ℓ
+    let r : ℝ := Fr.D c o
+    ∀ (hℓ₀ : 0 < ℓ) (hP₀ : 0 < P) (hΛ₀ : 0 < Λ) (hE : 0 < E) (hEgap : u + 5 * ℓ ≤ E) (hu : 0 < u)
+      (hw : 0 < w) (hw2 : w ^ 2 = K ^ 2 * (ℓ * H)) (hylξ : xi o θ yl = u),
+    False := by
+  intro o w u E r hℓ₀ hP₀ hΛ₀ hE hEgap hu hw hw2 hylξ
   have hyrξ : xi o θ yr = u := hyr.1
   have hylη : -(3 * w / 2) ≤ eta o θ yl ∧ eta o θ yl ≤ -(w / 2) := by
     obtain ⟨hl, hr⟩ := abs_le.mp hyl.2
@@ -359,6 +342,46 @@ private theorem side_at_scales {m M h ℓ H c Λ δ θ K P γ : ℝ}
       dsimp [u]
       nlinarith only [mul_le_mul_of_nonneg_right hP hℓ₀.le]
     linarith only [hb, hpreD s, hγH, hHℓ, hu', hℓ]
+
+private theorem side_at_scales {m M h ℓ H c Λ δ θ K P γ : ℝ}
+    (Fr : Frame m M) (p : ℤ × ℤ)
+    (hK : 0 < K) (hP : 20 ≤ P) (hΛ : P + 3 ≤ Λ)
+    (hℓ : 1 ≤ ℓ) (hΛℓ : Λ ≤ ℓ) (hH : 0 < H) (hHℓ : H ≤ ℓ)
+    (hh : 1 ≤ h) (hcost : (2 * M + 3) * h ≤ γ * H)
+    (hγ : γ ≤ 1) (hγK : γ ≤ K ^ 2 / (1000 * P)) (hδ : δ ≤ γ)
+    (hτ : 2 + 3 * δ * H ≤ K ^ 2 * H / (16 * Λ)) (hδ₀ : 0 ≤ δ)
+    (hwℓ : K * Real.sqrt (ℓ * H) ≤ ℓ)
+    (hface₀ : P * ℓ ≤ Pt.lon (label p)) (hface₁ : P * ℓ ≤ Fr.n - Pt.lon (label p))
+    (hp : Fr.IsContact h c p) (hreg : Regular Fr (label p) Λ ℓ δ H)
+    (hdir : IsTailDir Fr (label p) Λ ℓ θ)
+    (haff : ∀ x : Pt 1, |xi (label p) θ x| ≤ (P + 10) * ℓ →
+      |eta (label p) θ x| ≤ 2 * K * Real.sqrt (ℓ * H) →
+      |Fr.D c x - Fr.D c (label p) - xi (label p) θ x| ≤ γ * H) :
+    ∃ σ ∈ ({-1, 1} : Finset ℝ), ∀ y ∈ offsetSeg (label p) θ σ K P ℓ H, Fr.IsTypeA c y := by
+  classical
+  by_contra! hbad
+  obtain ⟨yl, hyl, hylA⟩ := hbad (-1) (Finset.mem_insert_self _ _)
+  obtain ⟨yr, hyr, hyrA⟩ := hbad 1 (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
+  let o := label p
+  let w := K * Real.sqrt (ℓ * H)
+  let u := (P - 2) * ℓ
+  let E := Λ * ℓ
+  let r := Fr.D c o
+  have hℓ₀ : 0 < ℓ := zero_lt_one.trans_le hℓ
+  have hP₀ : 0 < P := by linarith only [hP]
+  have hΛ₀ : 0 < Λ := by linarith only [hP, hΛ]
+  have hE : 0 < E := mul_pos hΛ₀ hℓ₀
+  have hEgap : u + 5 * ℓ ≤ E := by
+    dsimp [E, u]
+    nlinarith only [mul_le_mul_of_nonneg_right hΛ hℓ₀.le]
+  have hu : 0 < u := mul_pos (by linarith only [hP]) hℓ₀
+  have hw : 0 < w := mul_pos hK (Real.sqrt_pos.2 (mul_pos hℓ₀ hH))
+  have hw2 : w ^ 2 = K ^ 2 * (ℓ * H) := by
+    dsimp [w]
+    rw [mul_pow, Real.sq_sqrt (mul_nonneg hℓ₀.le hH.le)]
+  have hylξ : xi o θ yl = u := hyl.1
+  exact side_at_scales_part1 Fr p hK hP hΛ hℓ hΛℓ hH hHℓ hh hcost hγ hγK hδ hτ hδ₀ hwℓ hface₀
+    hface₁ hp hreg hdir haff yl hyl hylA yr hyr hyrA hℓ₀ hP₀ hΛ₀ hE hEgap hu hw hw2 hylξ
 
 /-- l.584–599: in the coordinates of a tail direction, one of the two offset segments is strictly
 of type `A` in the old field. `K, P` are arbitrary (`K > 0`, `P ≥ 20`); `Λ` is large after them,

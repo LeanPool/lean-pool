@@ -29,10 +29,11 @@ namespace AhlbergHoffman.Strict.BK
 open R413.WeightedBK
 
 /-- A uniform variable regarded as a nonnegative real. -/
-def uniformValue (u : I) : ℝ≥0 := ⟨u, u.2.1⟩
+def uniformValue (u : I) : ℝ≥0 := ⟨u, u.property.1⟩
 
-theorem measurable_uniformValue : Measurable uniformValue :=
-  measurable_subtypeVal.subtype_mk
+theorem measurable_uniformValue : Measurable uniformValue := by
+  unfold uniformValue
+  fun_prop
 
 /-- The uniform law on the nonnegative interval `[0,1]`. -/
 def uniformLaw : Measure ℝ≥0 := volume.map uniformValue

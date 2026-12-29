@@ -261,20 +261,19 @@ private theorem window_long_cap {P : Measure (Config 1)} {μ : PtNorm 1}
       scLinear μ t b (vtx (a' + l) j - vtx a' i) at hg
     linarith only [hnorm, herr, hcl', hg]
 
-/-- Uniform windowed caps, conditional on the published free-cost, pair,
-cell deficit and circle regularity estimates. -/
-theorem int_measure_windowed_caps_of_inputs
-    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_strictConvex` in `int_measure_windowed_caps_of_inputs`. -/
+private abbrev StrictConvexInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : Adm F), AssumptionW 1 F)
-    (h_int_free_connect :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+
+/-- The statement assumed as `h_int_free_connect` in `int_measure_windowed_caps_of_inputs`. -/
+private abbrev IntFreeConnectInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -291,9 +290,12 @@ theorem int_measure_windowed_caps_of_inputs
               |(d.2 0 : ℝ) - t * d.1| ≤ θ * a * w ∧
               (C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω x (x + d) ∨
                 C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω (x - d) x)} ≤
-              ENNReal.ofReal (C * Real.exp (-v)))
-    (h_int_pair_tail :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              ENNReal.ofReal (C * Real.exp (-v))
+
+/-- The statement assumed as `h_int_pair_tail` in `int_measure_windowed_caps_of_inputs`. -/
+private abbrev IntPairTailInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -305,9 +307,12 @@ theorem int_measure_windowed_caps_of_inputs
           P {ω | C * q * v ^ 2 * (intTimeFactor ((m : ℝ) / n) +
               Real.sqrt (|(j - t * m) / w|)) <
             |(passageTime ω (vtx a i) (vtx (a + m) (i + j)) : ℝ) -
-              m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
-    (h_int_cell_deficit :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v))
+
+/-- The statement assumed as `h_int_cell_deficit` in `int_measure_windowed_caps_of_inputs`. -/
+private abbrev IntCellDeficitInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -324,19 +329,32 @@ theorem int_measure_windowed_caps_of_inputs
             intSpace t w hw a (x.2 0) ∈ Icc (i : ℝ) (i + 1) ∧
             intFreeCost μ t p q hq ω x y <
               c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
-            ENNReal.ofReal (A * Real.exp (-(b * v ^ θ))))
-    (h_isC1HolderOnCircle_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            ENNReal.ofReal (A * Real.exp (-(b * v ^ θ)))
+
+/-- The statement assumed as `h_isC1HolderOnCircle_of_atom_lt_half` in
+`int_measure_windowed_caps_of_inputs`. -/
+private abbrev IsC1HolderOnCircleOfAtomLtHalfInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
-      (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
+      (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε)
+
+/-- The proof of `int_measure_windowed_caps_of_inputs`, stated with names for its long hypotheses.
+-/
+private theorem int_measure_windowed_caps_of_inputs_core
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : StrictConvexInput Adm)
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F) (h_int_free_connect : IntFreeConnectInput Adm)
+    (h_int_pair_tail : IntPairTailInput Adm) (h_int_cell_deficit : IntCellDeficitInput Adm)
+    (h_isC1HolderOnCircle_of_atom_lt_half : IsC1HolderOnCircleOfAtomLtHalfInput Adm)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : Adm F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (K : ℝ) (hK : 1 ≤ K) :
+    (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F) (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (K : ℝ) (hK : 1 ≤ K) :
     ∃ C : ℝ, 0 < C ∧ ∀ D : ℝ, 12 ≤ D →
       ∃ R p : ℝ, 0 < R ∧ 0 < p ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧
         ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 1 →
@@ -509,6 +527,101 @@ theorem int_measure_windowed_caps_of_inputs
     nlinarith only [hh']
   exact intCaps_assemble F P hP μ hw (zero_le_one.trans hD₁) hε hε₁ hrnd hbudget n m hnm a u v s
     ⟨hshortL, hshortR⟩ hlong
+
+/-- Uniform windowed caps, conditional on the published free-cost, pair,
+cell deficit and circle regularity estimates. -/
+theorem int_measure_windowed_caps_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
+    (h_int_free_connect :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∀ K : ℝ, 1 ≤ K → ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
+        ∀ a : ℝ, 0 < a → a ≤ 1 → ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ 1 →
+          ∀ n : ℕ, n₀ ≤ n → ∀ q w : ℝ, ∀ hq : 0 < q,
+          0 < w → scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t → envelopeB μ (1 / 10) 1 n t
+          ≤ K * q →
+          (n : ℝ) * secondDiff μ t (w / n) = q →
+          ∀ x : Vertex 1, ∀ v : ℝ, 1 ≤ v →
+            let b := symmSecant μ t (w / n)
+            P {ω | ∃ d : Vertex 1, |(d.1 : ℝ) - a * n| ≤ θ * a * n ∧
+              |(d.2 0 : ℝ) - t * d.1| ≤ θ * a * w ∧
+              (C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω x (x + d) ∨
+                C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω (x - d) x)} ≤
+              ENNReal.ofReal (C * Real.exp (-v)))
+    (h_int_pair_tail :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∀ K : ℝ, 1 ≤ K → ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 →
+        ∀ n : ℕ, 1 ≤ n → ∀ q w : ℝ, 0 < q → 0 < w → envelopeB μ (1 / 10) 1 n t ≤ K * q → w ≤ q ^ 2 →
+        ∀ a i : ℤ, ∀ m : ℕ, 1 ≤ m → ∀ j : ℤ, |(j : ℝ) / m| ≤ 2 →
+        ∀ v : ℝ, 1 ≤ v →
+          P {ω | C * q * v ^ 2 * (intTimeFactor ((m : ℝ) / n) +
+              Real.sqrt (|(j - t * m) / w|)) <
+            |(passageTime ω (vtx a i) (vtx (a + m) (i + j)) : ℝ) -
+              m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
+    (h_int_cell_deficit :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
+        ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ n : ℕ, n₀ ≤ n →
+        ∀ q w : ℝ, ∀ hq : 0 < q, ∀ hw : 0 < w,
+        scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t → envelopeB μ (1 / 10) 1 n t ≤ K * q →
+        (n : ℝ) * secondDiff μ t (w / n) = q →
+        ∀ a i : ℤ, ∀ v : ℝ, 1 ≤ v →
+          let p := symmSecant μ t (w / n)
+          P {ω | ∃ x y : Vertex 1,
+            x.1 = a ∧ 0 ≤ (y.1 - a : ℤ) ∧ (y.1 - a : ℝ) ≤ H * n ∧
+            intSpace t w hw a (x.2 0) ∈ Icc (i : ℝ) (i + 1) ∧
+            intFreeCost μ t p q hq ω x y <
+              c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
+            ENNReal.ofReal (A * Real.exp (-(b * v ^ θ))))
+    (h_isC1HolderOnCircle_of_atom_lt_half :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
+      (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
+    (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (K : ℝ) (hK : 1 ≤ K) :
+    ∃ C : ℝ, 0 < C ∧ ∀ D : ℝ, 12 ≤ D →
+      ∃ R p : ℝ, 0 < R ∧ 0 < p ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧
+        ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 1 →
+        envelopeB μ (1 / 10) 1 n t ≤ K * scaleR μ n t →
+        let q := scaleR μ n t
+        let w := q ^ 2
+        let b := symmSecant μ t (w / n)
+        ∃ hw : 0 < w, ∀ (a u v : ℤ) (m : ℕ) (s : ℝ),
+          D * n ≤ (m : ℝ) → (m : ℝ) ≤ 2 * D * n →
+          (|intSpace t w hw (a + m) v - s| ≤ 1 →
+            ENNReal.ofReal p ≤ P (intWindowLinks μ t b w hw a (a + m) s R (C * D * q)
+              {i | |intSpace t w hw a i - s| ≤ D / 4} {v})) ∧
+          (|intSpace t w hw a u - s| ≤ 1 →
+            ENNReal.ofReal p ≤ P (intWindowLinks μ t b w hw a (a + m) s R (C * D * q)
+              {u} {i | |intSpace t w hw (a + m) i - s| ≤ D / 4})) :=
+  int_measure_windowed_caps_of_inputs_core h_strictConvex h_assumptionW h_int_free_connect
+    h_int_pair_tail h_int_cell_deficit h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ
+    K hK
 
 end FPPLattice
 

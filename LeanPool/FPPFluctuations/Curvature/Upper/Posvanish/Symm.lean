@@ -123,6 +123,173 @@ private theorem upper_posvanish_symm_connector_cell {θ a τ Cw W n R z e : ℝ}
       ((mul_le_mul_of_nonneg_left hze (by positivity)).trans hRa),
     (mul_le_mul hbound hze (abs_nonneg _) (by positivity)).trans hRa⟩
 
+private theorem upper_posvanish_symm_part1 (P : Measure (Config (1 : ℕ))) (μ : PtNorm (1 : ℕ))
+    (ρ : ℝ) (hρ : (0 : ℝ) < ρ) (X₀ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ) (σ : ℤ)
+    (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (hx : ∀ (j : ℕ), (1 : ℝ) ≤ x j ∧ x j ≤ X₀) (η : ℝ)
+    (hη : (0 : ℝ) < η) :
+    let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
+    let Z : ℕ → ℝ := fun (j : ℕ) ↦ A j * x j
+    let Q : ℕ → ℝ := fun (j : ℕ) ↦ envelopeB μ ρ (Z j) (↑(n j) : ℝ) (t j)
+    let w : ℕ → ℝ := fun (j : ℕ) ↦ upperWidth μ ρ (Z j) (n j) (t j)
+    let p : ℕ → ℝ := fun (j : ℕ) ↦ upperSecant μ ρ (Z j) (n j) (t j)
+    let Λ : ℕ → ℝ := fun (j : ℕ) ↦ (1 : ℝ) + (↑σ : ℝ) * t j
+    let W : ℕ → ℝ := fun (j : ℕ) ↦ w j / Λ j
+    let r : ℕ → Vertex (1 : ℕ) := fun (j : ℕ) ↦ vtx (↑(n j) : ℤ) (y j)
+    let ℓ : ℕ → ℕ := fun (j : ℕ) ↦ max (1 : ℕ) (corColumn σ (r j)).toNat
+    ∀ (aux1 : ℝ) (aux2 : ℝ) (Cw : ℝ) (hnR : ∀ (j : ℕ), (0 : ℝ) < (↑(n j) : ℝ))
+      (_hy' : ∀ (j : ℕ), t j * (↑(n j) : ℝ) = (↑(y j) : ℝ)) (_hσ₁ : |σ| ≤ (1 : ℤ)) (C : ℝ) (θ : ℝ)
+      (hC : (0 : ℝ) < C) (hθ : (0 : ℝ) < θ) (v₀ : ℝ) (τ : ℝ) (hv : (1 : ℝ) ≤ v₀)
+      (hτ : (0 : ℝ) < τ) (hcost : C * θ * τ + C * τ ^ ρ * v₀ ^ (2 : ℕ) ≤ η / (4 : ℝ)),
+    let s : ℕ → ℕ := fun (j : ℕ) ↦ ⌊τ * (↑(ℓ j) : ℝ)⌋₊
+    let N : ℕ → ℕ := fun (j : ℕ) ↦ ℓ j - (2 : ℕ) * s j
+    ∀
+      (_hsum : ∀ (j : ℕ), (fun (j : ℕ) ↦ ⌊τ * (↑(ℓ j) : ℝ)⌋₊) j + (fun (j : ℕ) ↦ ℓ j - (2 : ℕ) *
+          (fun (j : ℕ) ↦ ⌊τ * (↑(ℓ j) : ℝ)⌋₊) j) j + (fun (j : ℕ) ↦ ⌊τ * (↑(ℓ j) : ℝ)⌋₊) j = ℓ j)
+      (L : ℝ) (J : ℝ),
+    let R : ℝ := θ * τ / ((8 : ℝ) * max (1 : ℝ) Cw)
+    ∀ (_hR : (0 : ℝ) < R) (M : ℝ) (lam : ℝ) (_hM : (1 : ℝ) ≤ M)
+      (_hMZ : L ≤ (M - (1 / 4 : ℝ)) * R / (3 : ℝ)) (_hlamCost : (2 : ℝ) * (M * lam) ≤ η / (8 : ℝ))
+      (_hlamMass : (2 : ℝ) * M * lam ≤ (M - (1 / 4 : ℝ)) * R / (3 : ℝ))
+      (_hMsub : (0 : ℝ) < M - (1 / 4 : ℝ)),
+    let U : ℝ := (2 : ℝ) * (M * lam) + η / (8 : ℝ)
+    let φ : ℝ → ℝ := scPenSym M lam
+    let W₀ : ℝ := max ((1 : ℝ) / R) ((3 : ℝ) * M / ((M - (1 / 4 : ℝ)) * R))
+    ∀ (j : ℕ)
+      (_hja : τ / (2 : ℝ) ≤ (↑⌊τ * (↑(ℓ j) : ℝ)⌋₊ : ℝ) / (↑(ℓ j) : ℝ) ∧ (↑⌊τ * (↑(ℓ j) : ℝ)⌋₊ : ℝ)
+          / (↑(ℓ j) : ℝ) ≤ τ)
+      (_hwide : W₀ ≤ upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / ((1 : ℝ) +
+          (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ))))
+      (_hℓj : (1 : ℝ) ≤ Λ j ∧ (↑(ℓ j) : ℤ) = corColumn σ (r j) ∧ (↑(ℓ j) : ℝ) = Λ j * (↑(n j) :
+          ℝ))
+      (hsj : (0 : ℝ) ≤ (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ∧ |upperForm μ ((↑(y j) : ℝ) /
+          (↑(n j) : ℝ)) (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (point
+          (corVtx σ (0 : ℤ) (1 : ℤ)))| ≤ corVertical μ σ - aux1 ∧ (A j * x j) ^ (2 : ℕ) *
+          upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ≤ envelopeB μ ρ (A j * x
+          j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ^ (2 : ℕ) ∧ aux2 * envelopeB μ ρ (A j * x
+          j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) ≤ upperWidth μ ρ (A j * x j) (n j) ((↑(y
+          j) : ℝ) / (↑(n j) : ℝ)) ∧ upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))
+          ≤ Cw * (↑(n j) : ℝ))
+      (hΛ₁ : (1 : ℝ) ≤ (1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (_hQ : (0 : ℝ) < envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (hW : (0 : ℝ) < upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / ((1 : ℝ) +
+          (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) (_hNj : (2 : ℕ) ≤ N j)
+      (_hwC : w j ≤ Cw * (↑(n j) : ℝ)),
+    let a : ℝ := (↑(s j) : ℝ) / (Λ j * (↑(n j) : ℝ))
+    ∀ (ha' : τ / (2 : ℝ) ≤ a ∧ a ≤ τ) (ha₀ : (0 : ℝ) ≤ a) (hΛp : (0 : ℝ) < Λ j)
+      (_hw : (0 : ℝ) < w j),
+    let K : ℝ := C * θ * a + C * a ^ ρ * max (v₀ / x j) ((v₀ / x j) ^ (2 : ℕ))
+    ∀ (_hK : K ≤ η / (4 : ℝ)),
+    let m : ℤ := ⌊t j * (↑(s j) : ℝ) / Λ j⌋
+    let o : Vertex (1 : ℕ) := corVtx σ (↑(s j) : ℤ) m
+    let T : Config (1 : ℕ) → Config (1 : ℕ) := translate o
+    let X : ℤ → ℝ := fun (i : ℤ) ↦ (↑i : ℝ) / W j
+    let Y : ℤ → ℝ := fun (k : ℤ) ↦ ((↑k : ℝ) - t j * (↑(N j) : ℝ) / Λ j) / W j
+    let pen : ℤ → ℤ → ℝ := fun (i k : ℤ) ↦ φ (X i) + φ (Y k)
+    let cross : Config (1 : ℕ) → EReal := fun (ω : Config (1 : ℕ)) ↦ upperPenalized μ σ (t j) (p
+        j) (Q j) (w j) (0 : Vertex (1 : ℕ)) (N j) φ φ ω (0 : ℝ) (0 : ℝ)
+    let ker : Config (1 : ℕ) → ℤ → ℤ → EReal := fun (ω : Config (1 : ℕ)) (i k : ℤ) ↦
+        upperStripKernel μ σ (t j) (p j) (Q j) (0 : Vertex (1 : ℕ)) (N j) ω i k
+    let E : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | ∃ (i : ℤ) (k : ℤ), ker ω i k + (↑(pen i
+        k) : EReal) = cross ω ∧ (2 : ℝ) * M * lam + M / W j + L < (M - (1 / 4 : ℝ)) * (|X i| + |Y
+        k|)}
+    let G : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | ¬∀ (i k : ℤ), (↑(-J - (|X i| + |Y k|) /
+        (4 : ℝ)) : EReal) ≤ ker ω i k}
+    let E₂ : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | (↑U : EReal) < cross ω}
+    ∀ᵐ (ω : Config (1 : ℕ)) ∂P, ω ∈ {ω : Config (1 : ℕ) | η * envelopeB μ ρ (A j * x j) (↑(n j) :
+        ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) < (↑(passageTime ω (0 : Vertex (1 : ℕ)) (vtx (↑(n j) : ℤ)
+        (y j))) : ℝ) - (↑(n j) : ℝ) * slopeCost μ ((↑(y j) : ℝ) / (↑(n j) : ℝ))} → ω ∈ T ⁻¹' (E ∪
+        G) ∨ ω ∈ T ⁻¹' E₂ ∨ ω ∈ {ω : Config (1 : ℕ) | ∃ (q : Vertex (1 : ℕ)), |(1 : ℝ) * scCoordR
+        (↑(n j) : ℝ) (q - (0 : Vertex (1 : ℕ))) - a| ≤ θ * a ∧ |(1 : ℝ) * scCoordY (t j) (scWidth
+        μ (↑(n j) : ℝ) (t j) (envelopeB μ ρ (Z j) (↑(n j) : ℝ) (t j))) (q - (0 : Vertex (1 : ℕ)))|
+        ≤ θ * a ∧ (C * θ * a + C * a ^ ρ * max (v₀ / x j) ((v₀ / x j) ^ (2 : ℕ))) * envelopeB μ ρ
+        (Z j) (↑(n j) : ℝ) (t j) < (↑(passageTime ω (0 : Vertex (1 : ℕ)) q) : ℝ) - (1 : ℝ) *
+        scLinear μ (t j) (p j) (q - (0 : Vertex (1 : ℕ)))} ∨ ω ∈ {ω : Config (1 : ℕ) | ∃ (q :
+        Vertex (1 : ℕ)), |(-1 : ℝ) * scCoordR (↑(n j) : ℝ) (q - r j) - a| ≤ θ * a ∧ |(-1 : ℝ) *
+        scCoordY (t j) (scWidth μ (↑(n j) : ℝ) (t j) (envelopeB μ ρ (Z j) (↑(n j) : ℝ) (t j))) (q
+        - r j)| ≤ θ * a ∧ (C * θ * a + C * a ^ ρ * max (v₀ / x j) ((v₀ / x j) ^ (2 : ℕ))) *
+        envelopeB μ ρ (Z j) (↑(n j) : ℝ) (t j) < (↑(passageTime ω (r j) q) : ℝ) - (-1 : ℝ) *
+        scLinear μ (t j) (p j) (q - r j)} := by
+  intro t Z Q w p Λ W r ℓ _ _ Cw hnR hy' hσ₁ C θ hC hθ v₀ τ hv hτ hcost s N hsum L J R hR M lam hM
+    hMZ hlamCost hlamMass hMsub U φ W₀ j hja hwide hℓj hsj hΛ₁ hQ hW hNj hwC a ha' ha₀ hΛp hw K hK
+      m o T X Y pen cross ker E G E₂
+  apply Eventually.of_forall
+  intro ω hbad
+  by_contra hb
+  obtain ⟨hEG', hrest⟩ := not_or.mp hb
+  obtain ⟨hwinGood, hG'⟩ := not_or.mp hEG'
+  obtain ⟨hcentGood, hrest⟩ := not_or.mp hrest
+  obtain ⟨hleftGood, hrightGood⟩ := not_or.mp hrest
+  have hφ (s : ℝ) : |s| / 2 ≤ φ s := by
+    have hf := upper_tight_symm_coercive (zero_le_one.trans hM) (lam := lam) s
+    exact (by nlinarith only [hM, abs_nonneg s] : |s| / 2 ≤ M * |s|).trans hf
+  obtain ⟨i, k, hk⟩ := upper_posvanish_attains μ σ hσ₁ (t j) (p j) (Q j) (w j) hW (N j)
+    hNj (T ω) φ φ hφ hφ J (not_not.mp hG')
+  have hmin : ker (T ω) i k + (pen i k : EReal) = cross (T ω) := hk
+  have hWM : M / W j ≤ (M - 1 / 4) * R / 3 := by
+    have ht' := (div_le_iff₀ (mul_pos hMsub hR)).mp ((le_max_right ..).trans hwide)
+    exact (div_le_iff₀ hW).mpr (by linarith only [ht'])
+  have hmass : |X i| + |Y k| ≤ R := by
+    have hf := not_lt.mp (fun h => hwinGood ⟨i, k, hmin, h⟩)
+    apply le_of_mul_le_mul_left ?_ hMsub
+    linarith only [hf, hlamMass, hWM, hMZ]
+  let e := ((m : ℝ) - t j * s j / Λ j) / W j
+  have he : |e| ≤ R := by
+    dsimp only [e]
+    rw [abs_div, abs_of_pos hW]
+    exact (div_le_div_of_nonneg_right (sc_tight_round_dist _) hW.le).trans
+      ((div_le_iff₀ hW).mpr (by
+        have hwr := (div_le_iff₀ hR).mp ((le_max_left ..).trans hwide)
+        linarith only [hwr]))
+  have hWraw : W j ≤ Cw * n j := (div_le_self hw.le hΛ₁).trans hwC
+  have hcell (z : ℝ) (hz : |z| ≤ R) :=
+    upper_posvanish_symm_connector_cell hθ hτ ha'.1 (hnR j) hWraw rfl hz he
+  have hsum' : (s j : ℤ) + N j + s j = corColumn σ (r j) := by
+    rw [← hℓj.2.1, ← Nat.cast_add, ← Nat.cast_add, hsum j]
+  obtain ⟨huy, hvy, hur, hvr⟩ := upper_posvanish_cut_cells σ hσ₁ (n j) (s j) (N j)
+    (y j) m i k (hnR j) hw hΛp (hy' j) hsum'
+  let u := o + corVtx σ 0 i
+  let v := o + corVtx σ (N j) k
+  have huc := hcell (X i) ((le_add_of_nonneg_right (abs_nonneg _)).trans hmass)
+  have hvc := hcell (Y k) ((le_add_of_nonneg_left (abs_nonneg _)).trans hmass)
+  have hl : (passageTime ω 0 u : ℝ) - scLinear μ (t j) (p j) u ≤ K * Q j := by
+    apply le_of_not_gt
+    intro ht'
+    apply hleftGood
+    refine ⟨u, ?_, ?_, ?_⟩
+    · simpa only [sub_zero, one_mul] using hur.trans huc.2
+    · simp only [sub_zero, one_mul]
+      change |scCoordY (t j) (w j) u| ≤ θ * a
+      rw [huy]
+      exact huc.1
+    · simpa only [sub_zero, one_mul] using ht'
+  have hr : (passageTime ω v (r j) : ℝ) - scLinear μ (t j) (p j) (r j - v) ≤ K * Q j := by
+    apply le_of_not_gt
+    intro ht'
+    apply hrightGood
+    refine ⟨v, hvr.trans hvc.2, ?_, ?_⟩
+    · simp only [neg_one_mul, abs_neg]
+      change |scCoordY (t j) (w j) (v - r j)| ≤ θ * a
+      rw [hvy]
+      exact hvc.1
+    · rw [passageTime_symm ω (r j) v, neg_one_mul, scCell_linear_sub, neg_sub,
+        ← scCell_linear_sub]
+      exact ht'
+  have hp : ker (T ω) i k + (pen i k : EReal) ≤ (U : EReal) :=
+    hmin.le.trans (le_of_not_gt hcentGood)
+  have hjoin := upper_posvanish_join μ σ hσ₁ (t j) (p j) (Q j) hQ (N j) hNj ω o (r j)
+    i k K K (pen i k) U hl hr hp
+  have hpen : 0 ≤ pen i k := add_nonneg
+    ((div_nonneg (abs_nonneg _) (by norm_num)).trans (hφ _))
+    ((div_nonneg (abs_nonneg _) (by norm_num)).trans (hφ _))
+  have hfinal : ((passageTime ω 0 (r j) : ℝ) - scLinear μ (t j) (p j) (r j)) / Q j ≤ η := by
+    dsimp only [U] at hjoin
+    linarith only [hjoin, hpen, hK, hlamCost, hη]
+  let b : ScStripFrame := ⟨n j, hn j, t j, Q j, hQ⟩
+  have hlin : scLinear μ (t j) (p j) (r j) = n j * slopeCost μ (t j) :=
+    sc_upper_linear_full b μ (y j) rfl
+  rw [hlin, div_le_iff₀ hQ] at hfinal
+  exact hfinal.not_gt hbad
+
 theorem upper_posvanish_symm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 2)
@@ -264,82 +431,8 @@ theorem upper_posvanish_symm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   refine sc_upper_measure_four P ε hε.le (E₁ := T ⁻¹' (E ∪ G)) (E₂ := T ⁻¹' E₂) ?_
     ((hT.measure_preimage_le _).trans hEG) ((hT.measure_preimage_le _).trans hcent')
     (hleft.trans (ENNReal.ofReal_le_ofReal hve)) (hright.trans (ENNReal.ofReal_le_ofReal hve))
-  apply Eventually.of_forall
-  intro ω hbad
-  by_contra hb
-  obtain ⟨hEG', hrest⟩ := not_or.mp hb
-  obtain ⟨hwinGood, hG'⟩ := not_or.mp hEG'
-  obtain ⟨hcentGood, hrest⟩ := not_or.mp hrest
-  obtain ⟨hleftGood, hrightGood⟩ := not_or.mp hrest
-  have hφ (s : ℝ) : |s| / 2 ≤ φ s := by
-    have hf := upper_tight_symm_coercive (zero_le_one.trans hM) (lam := lam) s
-    exact (by nlinarith only [hM, abs_nonneg s] : |s| / 2 ≤ M * |s|).trans hf
-  obtain ⟨i, k, hk⟩ := upper_posvanish_attains μ σ hσ₁ (t j) (p j) (Q j) (w j) hW (N j)
-    hNj (T ω) φ φ hφ hφ J (not_not.mp hG')
-  have hmin : ker (T ω) i k + (pen i k : EReal) = cross (T ω) := hk
-  have hWM : M / W j ≤ (M - 1 / 4) * R / 3 := by
-    have ht' := (div_le_iff₀ (mul_pos hMsub hR)).mp ((le_max_right ..).trans hwide)
-    exact (div_le_iff₀ hW).mpr (by linarith only [ht'])
-  have hmass : |X i| + |Y k| ≤ R := by
-    have hf := not_lt.mp (fun h => hwinGood ⟨i, k, hmin, h⟩)
-    apply le_of_mul_le_mul_left ?_ hMsub
-    linarith only [hf, hlamMass, hWM, hMZ]
-  let e := ((m : ℝ) - t j * s j / Λ j) / W j
-  have he : |e| ≤ R := by
-    dsimp only [e]
-    rw [abs_div, abs_of_pos hW]
-    exact (div_le_div_of_nonneg_right (sc_tight_round_dist _) hW.le).trans
-      ((div_le_iff₀ hW).mpr (by
-        have hwr := (div_le_iff₀ hR).mp ((le_max_left ..).trans hwide)
-        linarith only [hwr]))
-  have hWraw : W j ≤ Cw * n j := (div_le_self hw.le hΛ₁).trans hwC
-  have hcell (z : ℝ) (hz : |z| ≤ R) :=
-    upper_posvanish_symm_connector_cell hθ hτ ha'.1 (hnR j) hWraw rfl hz he
-  have hsum' : (s j : ℤ) + N j + s j = corColumn σ (r j) := by
-    rw [← hℓj.2.1, ← Nat.cast_add, ← Nat.cast_add, hsum j]
-  obtain ⟨huy, hvy, hur, hvr⟩ := upper_posvanish_cut_cells σ hσ₁ (n j) (s j) (N j)
-    (y j) m i k (hnR j) hw hΛp (hy' j) hsum'
-  let u := o + corVtx σ 0 i
-  let v := o + corVtx σ (N j) k
-  have huc := hcell (X i) ((le_add_of_nonneg_right (abs_nonneg _)).trans hmass)
-  have hvc := hcell (Y k) ((le_add_of_nonneg_left (abs_nonneg _)).trans hmass)
-  have hl : (passageTime ω 0 u : ℝ) - scLinear μ (t j) (p j) u ≤ K * Q j := by
-    apply le_of_not_gt
-    intro ht'
-    apply hleftGood
-    refine ⟨u, ?_, ?_, ?_⟩
-    · simpa only [sub_zero, one_mul] using hur.trans huc.2
-    · simp only [sub_zero, one_mul]
-      change |scCoordY (t j) (w j) u| ≤ θ * a
-      rw [huy]
-      exact huc.1
-    · simpa only [sub_zero, one_mul] using ht'
-  have hr : (passageTime ω v (r j) : ℝ) - scLinear μ (t j) (p j) (r j - v) ≤ K * Q j := by
-    apply le_of_not_gt
-    intro ht'
-    apply hrightGood
-    refine ⟨v, hvr.trans hvc.2, ?_, ?_⟩
-    · simp only [neg_one_mul, abs_neg]
-      change |scCoordY (t j) (w j) (v - r j)| ≤ θ * a
-      rw [hvy]
-      exact hvc.1
-    · rw [passageTime_symm ω (r j) v, neg_one_mul, scCell_linear_sub, neg_sub,
-        ← scCell_linear_sub]
-      exact ht'
-  have hp : ker (T ω) i k + (pen i k : EReal) ≤ (U : EReal) :=
-    hmin.le.trans (le_of_not_gt hcentGood)
-  have hjoin := upper_posvanish_join μ σ hσ₁ (t j) (p j) (Q j) hQ (N j) hNj ω o (r j)
-    i k K K (pen i k) U hl hr hp
-  have hpen : 0 ≤ pen i k := add_nonneg
-    ((div_nonneg (abs_nonneg _) (by norm_num)).trans (hφ _))
-    ((div_nonneg (abs_nonneg _) (by norm_num)).trans (hφ _))
-  have hfinal : ((passageTime ω 0 (r j) : ℝ) - scLinear μ (t j) (p j) (r j)) / Q j ≤ η := by
-    dsimp only [U] at hjoin
-    linarith only [hjoin, hpen, hK, hlamCost, hη]
-  let b : ScStripFrame := ⟨n j, hn j, t j, Q j, hQ⟩
-  have hlin : scLinear μ (t j) (p j) (r j) = n j * slopeCost μ (t j) :=
-    sc_upper_linear_full b μ (y j) rfl
-  rw [hlin, div_le_iff₀ hQ] at hfinal
-  exact hfinal.not_gt hbad
+  exact upper_posvanish_symm_part1 P μ ρ hρ X₀ n A x y σ hn hx η hη _ _ Cw hnR hy' hσ₁ C θ hC hθ
+    v₀ τ hv hτ hcost hsum L J hR M lam hM hMZ hlamCost hlamMass hMsub j hja hwide hℓj hsj hΛ₁ hQ
+    hW hNj hwC ha' ha₀ hΛp hw hK
 
 end FPPCurvature
