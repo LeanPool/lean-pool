@@ -90,6 +90,7 @@ theorem finrank_jAdjoin : Module.finrank 𝕃 𝔽 = ModularCurve.dedekindPsi N 
     · intro hx
       have hx' : x ∈ (ModularCurve.modularFunctionField N).toSubfield := hx
       rw [ModularCurve.modularFunctionField, IntermediateField.adjoin_toSubfield] at hx'
+      rw [← IntermediateField.mem_toSubfield]
       refine (Subfield.closure_le.mpr ?_) hx'
       rintro y (⟨r, rfl⟩ | hy)
       · rw [eq_ratCast]
@@ -104,6 +105,7 @@ theorem finrank_jAdjoin : Module.finrank 𝕃 𝔽 = ModularCurve.dedekindPsi N 
         ℚ))).toSubfield :=
         hx
       rw [IntermediateField.adjoin_toSubfield] at hx'
+      rw [← IntermediateField.mem_toSubfield]
       refine (Subfield.closure_le.mpr ?_) hx'
       rintro y (⟨z, rfl⟩ | rfl)
       · exact ModularCurve.adjoin_jq_le N z.2

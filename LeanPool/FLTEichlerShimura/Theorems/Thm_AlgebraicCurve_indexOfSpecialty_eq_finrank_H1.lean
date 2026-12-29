@@ -145,8 +145,8 @@ theorem mem_adeleSpace_iff_mem_repartitions [HasPrincipalDivisors K F] {α : Pla
 
 noncomputable def adeleSpaceEquivRepartitions [HasPrincipalDivisors K F] :
     ↥(adeleSpace K F) ≃ₗ[K] ↥(repartitions K F) where
-  toFun α := ⟨α, mem_adeleSpace_iff_mem_repartitions.mp α.2⟩
-  invFun α := ⟨α, mem_adeleSpace_iff_mem_repartitions.mpr α.2⟩
+  toFun α := ⟨α, mem_adeleSpace_iff_mem_repartitions.mp α.property⟩
+  invFun α := ⟨α, mem_adeleSpace_iff_mem_repartitions.mpr α.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl

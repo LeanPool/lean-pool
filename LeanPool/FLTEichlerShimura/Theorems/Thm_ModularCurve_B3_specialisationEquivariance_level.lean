@@ -77,6 +77,9 @@ noncomputable section
 
 open ModularCurve WeierstrassCurve Polynomial
 
+-- `H ≃ₐ[Qbar] H` uses the scalar action of the algebra structure, as in `HahnSeries.hahnTwist`.
+attribute [local instance 2000] Algebra.toSMul Algebra.toModule
+
 namespace HahnSeries
 
 namespace ExtChar

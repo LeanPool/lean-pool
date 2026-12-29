@@ -162,7 +162,7 @@ lemma mem_RRSpace_iff {f : W.CoordinateRing} {n : ℕ} :
       p • (1 : W.CoordinateRing) + q • mk W Y = f := by
   constructor
   · rintro ⟨⟨p, q⟩, rfl⟩
-    exact ⟨p, q, mem_degreeLT.mp p.2, mem_degreeLT.mp q.2, rfl⟩
+    exact ⟨p, q, mem_degreeLT.mp p.property, mem_degreeLT.mp q.property, rfl⟩
   · rintro ⟨p, q, hp, hq, rfl⟩
     exact ⟨⟨⟨p, mem_degreeLT.mpr hp⟩, ⟨q, mem_degreeLT.mpr hq⟩⟩, rfl⟩
 
@@ -276,17 +276,17 @@ theorem deg_ofHeightOneSpectrum_eq_one (w : HeightOneSpectrum R)
   obtain ⟨n, d, hd, hnd⟩ : ∃ (n d : R) (_ : d ∈ w.asIdeal.primeCompl),
       (a : F) * algebraMap R F d = algebraMap R F n := by
     obtain ⟨n, d, hcase | hcase⟩ := w.exists_primeCompl_mul_eq_or_mul_eq (K := F) (a : F)
-    · exact ⟨n, d, d.2, hcase⟩
+    · exact ⟨n, d, d.property, hcase⟩
     · refine ⟨(d : R), n, ?_, hcase⟩
       intro hn
-      refine d.2 ?_
+      refine d.property ?_
       replace hn : n ∈ w.asIdeal := hn
       change (d : R) ∈ w.asIdeal
       rw [← w.valuation_lt_one_iff_mem (K := F)] at hn ⊢
       calc w.valuation F (algebraMap R F (d : R))
           = w.valuation F (a : F) * w.valuation F (algebraMap R F n) := by
             rw [← map_mul, hcase]
-        _ ≤ 1 * w.valuation F (algebraMap R F n) := mul_le_mul_left a.2 _
+        _ ≤ 1 * w.valuation F (algebraMap R F n) := mul_le_mul_left a.property _
         _ = w.valuation F (algebraMap R F n) := one_mul _
         _ < 1 := hn
   obtain ⟨cn, hcn⟩ := hw n
@@ -830,7 +830,7 @@ theorem deg_eq_one_of_not_isFinitePlace (hv : ¬ IsFinitePlace v) : v.deg = 1 :=
     intro h
     rw [h, _root_.map_zero, zero_div] at hzab
     exact hg0 hzab.symm
-  have hmem : (g : W.FunctionField) ∈ v.toValuationSubring := g.2
+  have hmem : (g : W.FunctionField) ∈ v.toValuationSubring := g.property
   rw [← hzab] at hmem
   have hab := (mem_iff_natDegree_norm_le v hv ha0 hb0).mp hmem
   obtain ⟨c, hc⟩ := exists_smul_sub_natDegree_norm_lt hb0 hab
@@ -884,7 +884,7 @@ theorem deg_eq_one_of_not_isFinitePlace (hv : ¬ IsFinitePlace v) : v.deg = 1 :=
     · have hzero'' : ((algebraMap F v.toValuationSubring c - g : v.toValuationSubring)
           : W.FunctionField) ≠ 0 := fun h => hzero' (Subtype.ext h)
       exact (v.mem_maximalIdeal_iff_ord_pos hzero''
-        (algebraMap F v.toValuationSubring c - g).2).mpr hordpos
+        (algebraMap F v.toValuationSubring c - g).property).mpr hordpos
 
 theorem exists_equation [IsAlgClosed F] (W : Affine F) (x₀ : F) :
     ∃ y₀ : F, W.Equation x₀ y₀ := by
@@ -997,7 +997,7 @@ theorem count_spanSingleton (w : HeightOneSpectrum R) {f : L} (hf : f ≠ 0) :
   have hn : n ≠ 0 := by
     rintro rfl
     exact hf (IsLocalization.mk'_zero (M := R⁰) (S := L) d)
-  have hd : (d : R) ≠ 0 := nonZeroDivisors.ne_zero d.2
+  have hd : (d : R) ≠ 0 := nonZeroDivisors.ne_zero d.property
   have hI : spanSingleton R⁰ (IsLocalization.mk' L n d) =
       spanSingleton R⁰ ((algebraMap R L) (d : R))⁻¹ * ↑(Ideal.span {n} : Ideal R) := by
     rw [coeIdeal_span_singleton, ← map_mul]

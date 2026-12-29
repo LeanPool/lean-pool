@@ -143,7 +143,7 @@ def heckeBetaBarRingHom :
       laurentBaseChange L (modularFunctionFieldFull (N * ℓ)) where
   toFun x := ⟨qExpand L ℓ (x : LaurentSeries L),
     qExpand_mem_laurentBaseChange' ℓ
-      (fun y hy => full_degeneracy_map_le (N := N) ℓ ⟨y, hy, rfl⟩) x.2⟩
+      (fun y hy => full_degeneracy_map_le (N := N) ℓ ⟨y, hy, rfl⟩) x.property⟩
   map_one' := Subtype.ext (map_one (qExpand L ℓ))
   map_mul' _ _ := Subtype.ext (map_mul (qExpand L ℓ) _ _)
   map_zero' := Subtype.ext (map_zero (qExpand L ℓ))

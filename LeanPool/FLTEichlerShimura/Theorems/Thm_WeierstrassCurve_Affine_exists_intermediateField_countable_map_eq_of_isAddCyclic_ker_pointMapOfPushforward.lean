@@ -545,7 +545,7 @@ theorem kw_iPFA_isAlgebraic_adjoin_transcendental {g : W.FunctionField}
   subst hseq
   rw [hbasis.isAlgebraic_iff]
   intro i
-  have hi : (i : W.FunctionField) = g := i.2
+  have hi : (i : W.FunctionField) = g := i.property
   rw [hi]
   have h1 := isAlgebraic_algebraMap (R := ↥K⟮g⟯) (A := W.FunctionField)
     (IntermediateField.AdjoinSimple.gen K g)

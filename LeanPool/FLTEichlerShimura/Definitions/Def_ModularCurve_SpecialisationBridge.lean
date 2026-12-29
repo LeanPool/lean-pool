@@ -358,6 +358,9 @@ theorem nearCurve_map_of_fixes_C_of_fixes_single_one (j₀ : Qbar) (τ : H →+*
     (nearCurve j₀).map τ = nearCurve j₀ :=
   nearCurve_map_of_fixes_jNear j₀ τ (map_jNear_of_fixes_C_of_fixes_single_one j₀ τ hC h1)
 
+-- `H ≃ₐ[Qbar] H` uses the scalar action of the algebra structure, as in `HahnSeries.hahnTwist`.
+attribute [local instance 2000] Algebra.toSMul Algebra.toModule
+
 theorem nearCurve_map_of_mem_monodromy (j₀ : Qbar) {m : H ≃ₐ[Qbar] H}
     (hm : m ∈ HahnSeries.monodromy Qbar) :
     (nearCurve j₀).map (m : H →+* H) = nearCurve j₀ :=

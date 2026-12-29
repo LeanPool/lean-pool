@@ -83,7 +83,7 @@ section privateSection
 
 instance instAlgebraSubtypeMemValuationSubring_fLT {K L : Type*} [Field K] [Semiring L]
     (O : ValuationSubring K) [Algebra K L] : Algebra O L where
-  smul r x := r.1 • x
+  smul r x := r.val • x
   algebraMap := (algebraMap K L).comp (algebraMap O K)
   commutes' _ _ := by simp [Algebra.commutes]
   smul_def' _ _ := by simp [← Algebra.smul_def]; rfl
@@ -194,7 +194,7 @@ theorem mem_poleWindowKSubmod_iff (πh : u.adicCompletionIntegers) (M : ℕ)
 
 theorem adicIntegersKSubmod_le_poleWindowKSubmod (πh : u.adicCompletionIntegers) (M : ℕ) :
     adicIntegersKSubmod u ≤ poleWindowKSubmod u πh M :=
-  fun _ hx => mul_mem (pow_mem πh.2 M) hx
+  fun _ hx => mul_mem (pow_mem πh.property M) hx
 
 theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducible πh)
     (fh : u.adicCompletion) :
@@ -219,7 +219,7 @@ theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducib
     simp only [map_mul, map_pow] at this
     exact this
   rw [← hπheqK, mul_assoc, hbfh]
-  exact mul_mem (Subtype.coe_prop _) a.2
+  exact mul_mem (Subtype.coe_prop _) a.property
 
 variable (K L) in
 def KwF4gRRTatePoleWindowFinite : Prop :=
@@ -285,7 +285,7 @@ scoped instance kwF4R1V410a_subsingletonHeightOneSpectrumDVR
     Subsingleton (HeightOneSpectrum O) :=
   ⟨fun a b => IsDedekindDomain.HeightOneSpectrum.ext
     (((IsDiscreteValuationRing.iff_pid_with_one_nonzero_prime O).mp
-      inferInstance).2.unique ⟨a.3, a.2⟩ ⟨b.3, b.2⟩)⟩
+      inferInstance).2.unique ⟨a.ne_bot, a.isPrime⟩ ⟨b.ne_bot, b.isPrime⟩)⟩
 
 section Bridge
 
@@ -332,14 +332,14 @@ theorem kwF4R1V410a_exists_sub_mem_completionIdeal_pow (n : ℕ) (y : O_W) :
             Valuation.map_add _ _ _
         _ ≤ (1 : ℤᵐ⁰) := max_le
             (hz.trans (by rw [← WithZero.exp_zero]; exact WithZero.exp_le_exp.mpr (by omega)))
-            y.2
+            y.property
     rwa [valuedAdicCompletion_eq_valuation'] at hzhat
   have hz_mem : z ∈ (O_w : ValuationSubring F) := by
     obtain ⟨r, hr⟩ := mem_integers_of_valuation_le_one F z
       (fun v' => by
         obtain rfl : v' = w.heightOneSpectrum := Subsingleton.elim _ _
         exact hz_val_le)
-    exact hr ▸ r.2
+    exact hr ▸ r.property
   refine ⟨⟨z, hz_mem⟩, ?_⟩
   rw [adicCompletion.mem_completionIdeal_pow, ← WithZero.exp_eq_coe_ofAdd]
   have hsub : (y - algebraMap (O_w) (O_W) ⟨z, hz_mem⟩ : O_W).val
@@ -397,7 +397,7 @@ theorem coe_smul_K (c : K) (x : u.adicCompletionIntegers) :
 
 def poleWindowShift (πh : u.adicCompletionIntegers) (M : ℕ) :
     poleWindowKSubmod u πh M →ₗ[K] u.adicCompletionIntegers where
-  toFun x := ⟨(πh : u.adicCompletion) ^ M * (x : u.adicCompletion), x.2⟩
+  toFun x := ⟨(πh : u.adicCompletion) ^ M * (x : u.adicCompletion), x.property⟩
   map_add' x y := by apply Subtype.ext; push_cast; ring
   map_smul' c x := by
     apply Subtype.ext
@@ -428,7 +428,7 @@ theorem poleWindowShift_surjective (πh : u.adicCompletionIntegers) (hπh : Irre
     refine pow_ne_zero M ?_
     intro hz; exact hπh.ne_zero (Subtype.ext hz)
   refine ⟨⟨(y : u.adicCompletion) / (πh : u.adicCompletion) ^ M, ?_⟩, ?_⟩
-  · rw [mem_poleWindowKSubmod_iff, mul_div_cancel₀ _ hπhM0]; exact y.2
+  · rw [mem_poleWindowKSubmod_iff, mul_div_cancel₀ _ hπhM0]; exact y.property
   · apply Subtype.ext
     change (πh : u.adicCompletion) ^ M * ((y : u.adicCompletion) / (πh : u.adicCompletion) ^ M)
         = (y : u.adicCompletion)
@@ -459,7 +459,7 @@ theorem poleWindowShift_image_integers (πh : u.adicCompletionIntegers) (M : ℕ
     apply Subtype.ext; push_cast; rfl
   · rintro ⟨x, rfl⟩
     refine ⟨⟨(x : u.adicCompletion),
-      adicIntegersKSubmod_le_poleWindowKSubmod u πh M x.2⟩, x.2, ?_⟩
+      adicIntegersKSubmod_le_poleWindowKSubmod u πh M x.property⟩, x.property, ?_⟩
     apply Subtype.ext; push_cast; rfl
 
 variable (K L) in
@@ -963,7 +963,7 @@ theorem finiteDimensional_range_alphaMap (c : u.adicCompletion) :
     · rintro x ⟨y, hy, rfl⟩
       obtain ⟨a, rfl⟩ := hy
       refine ⟨c * (a : u.adicCompletion), ⟨(a : u.adicCompletion), ?_, rfl⟩, ?_⟩
-      · exact (range_tateProj u) ▸ a.2
+      · exact (range_tateProj u) ▸ a.property
       · rfl
     · rintro x ⟨y, ⟨av, hav, rfl⟩, rfl⟩
       refine ⟨alphaMap u c ⟨av, (range_tateProj u).symm ▸ hav⟩, ⟨_, rfl⟩, ?_⟩

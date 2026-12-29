@@ -28,7 +28,7 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.Henselian
-
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import LeanPool.FLTEichlerShimura.Definitions.Defs_IsogenyEndDatum_sharedLibrary
 import LeanPool.FLTEichlerShimura.Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
 import LeanPool.FLTEichlerShimura.Theorems.Thm_AlgebraicCurve_Place_evalAt_congr

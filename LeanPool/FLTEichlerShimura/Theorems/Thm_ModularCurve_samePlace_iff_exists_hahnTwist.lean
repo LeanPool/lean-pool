@@ -528,15 +528,15 @@ theorem exists_forall_hasRamBound (j₀ : AlgebraicClosure ℚ)
   exact (hS _).mp (hle IntermediateField.mem_top)
 
 theorem exists_induces (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) :
-    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.1 w := by
-  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.1 ψ.2
-  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.1 x).order ≠ 0 := by
+    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.val w := by
+  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.val ψ.property
+  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.val x).order ≠ 0 := by
     refine ⟨jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀, ?_⟩
-    rw [map_sub, ψ.2, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
+    rw [map_sub, ψ.property, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
       HahnSeries.order_single (one_ne_zero)]
     exact one_ne_zero
   obtain ⟨w, g, hg, h⟩ :=
-    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.1 he hall hnt
+    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.val he hall hnt
   exact ⟨w, g, hg, h⟩
 
 end InducedPlace
@@ -547,13 +547,14 @@ end
 
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_samePlace_iff_exists_hahnTwist.ModularCurve in
 theorem solution (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ) (ψ ψ' : Emb N j₀) :
-    SamePlace ψ.1 ψ'.1 ↔
-      ∃ χ ∈ HahnSeries.MonoChar (AlgebraicClosure ℚ), ∀ x, ψ'.1 x = HahnSeries.hahnTwist χ (ψ.1 x)
+    SamePlace ψ.val ψ'.val ↔
+      ∃ χ ∈ HahnSeries.MonoChar (AlgebraicClosure ℚ), ∀ x, ψ'.val x =
+          HahnSeries.hahnTwist χ (ψ.val x)
         :=
   ModularCurve.SamePlaceTwist.exists_induces_and_induces_iff
     (fun (w : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N))
       (x : ↥(modularFunctionFieldBar N)) => w.ord x)
-    (jBar N) j₀ ψ.1 ψ'.1 ψ.2 ψ'.2
+    (jBar N) j₀ ψ.val ψ'.val ψ.property ψ'.property
     (fun w => by
       obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
       exact ⟨(π : ↥(modularFunctionFieldBar N)), w.ord_coe_irreducible hπ⟩)
@@ -571,9 +572,9 @@ public section publicSection
 open ModularCurve
 theorem ModularCurve.samePlace_iff_exists_hahnTwist (N : ℕ) [NeZero N]
     (j₀ : AlgebraicClosure ℚ) (ψ ψ' : Emb N j₀) :
-    SamePlace ψ.1 ψ'.1 ↔
+    SamePlace ψ.val ψ'.val ↔
       ∃ χ ∈ HahnSeries.MonoChar (AlgebraicClosure ℚ),
-        ∀ x, ψ'.1 x = HahnSeries.hahnTwist χ (ψ.1 x) :=
+        ∀ x, ψ'.val x = HahnSeries.hahnTwist χ (ψ.val x) :=
   solution N j₀ ψ ψ'
 
 end publicSection
