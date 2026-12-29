@@ -42,7 +42,7 @@ def pcpDirect : DirectSampler 3 PcpTy :=
 
 /-- **The typed answer-reduced sampler.** -/
 def typedSampler : TypedSampler (level ℓ) ArTy :=
-  TypedSampler.prodDirect (oracleSampler S) (pcpDirect PD lam mu sigma) (level ℓ)
+  TypedSampler.prodDirect (oracleSampler S) (pcpDirect PD lam mu sigma) (level ℓ) (by omega)
     (le_max_left _ _) (le_max_right _ _)
 
 /-- The typed CL functions are those of the typed answer-reduced game. -/
