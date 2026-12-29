@@ -140,6 +140,10 @@ def test_unit_history_names_every_pull_request_that_changed_the_unit(
     run_git(tmp_path, "mv", "LeanPool/Sample/More.lean", "LeanPool/Sample/Renamed.lean")
     run_git(tmp_path, "commit", "--quiet", "--message", "Rename a Sample file (#50)")
     assert history(tmp_path, "Sample")[0] == [12, 15, 20, 50]
+    commit_file(tmp_path, "LeanPool/Sample.lean", "Add the Sample umbrella (#60)")
+    commit_file(tmp_path, "LeanPool/Sample.lean", "Tidy the Sample umbrella (#61)")
+    commit_file(tmp_path, "LeanPool/SampleExtended.lean", "Add another unit (#62)")
+    assert history(tmp_path, "Sample")[0] == [12, 15, 20, 50, 60, 61]
 
 
 def test_covered_seconds_takes_the_most_recent_build_and_stops_when_complete() -> None:
@@ -189,6 +193,30 @@ def test_covered_seconds_ignores_other_projects_and_weighs_coverage_by_size() ->
     assert coverage == pytest.approx(600 / 1000)
     assert MEASURER["covered_seconds"]({}, runs) == (0.0, 0.0)
     assert MEASURER["covered_seconds"]({"LeanPool.Sample.Core": 0}, runs) == (10.0, 0.0)
+
+
+def test_sources_that_no_run_shows_are_not_waited_for_but_lower_the_coverage() -> None:
+    """A file a repository-wide merge added may be most of an untimed project."""
+    modules = {"LeanPool.Sample.Core": 10, "LeanPool.Sample.Challenge": 990}
+    unseen = frozenset({"LeanPool.Sample.Challenge"})
+    read: list[int] = []
+
+    def runs(logs: list[list[str]]):
+        for index, texts in enumerate(logs):
+            read.append(index)
+            yield texts
+
+    core = [built("LeanPool.Sample.Core", "10s")]
+    older = [built("LeanPool.Sample.Core", "70s")]
+    measure = MEASURER["covered_seconds"]
+    assert measure(modules, runs([core, older]), unseen) == (10.0, 0.01)
+    assert read == [0]
+    read.clear()
+    assert measure(modules, runs([core, older])) == (10.0, 0.01)
+    assert read == [0, 1]
+    challenge = [built("LeanPool.Sample.Challenge", "5s")]
+    assert measure(modules, runs([challenge, core]), unseen) == (15.0, 1.0)
+    assert MEASURER["filled"]({}, {"Sample": (10.0, 0.01)}) == {}
 
 
 def test_filled_adds_only_covered_units_and_changes_no_entry(
@@ -311,7 +339,7 @@ def test_measure_unit_reads_the_newest_pull_request_first(
     monkeypatch.setitem(measure.__globals__, "unit_history", lambda *_: history)
     monkeypatch.setitem(measure.__globals__, "pull_request_logs", pull_request_logs)
     modules = {**PROJECT, "LeanPool.Sample.Challenge": 4000}
-    assert measure(tmp_path, "Sample", modules, "Owner/name") == (66.0, 1.0)
+    assert measure(tmp_path, "Sample", modules, "Owner/name") == (66.0, 0.2)
     assert asked == [20, 12]
 
 

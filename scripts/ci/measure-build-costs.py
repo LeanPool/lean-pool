@@ -46,8 +46,9 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 BUILD_COSTS_PATH = Path(__file__).with_name("build-costs.json")
 LEAN_WORKFLOW = "lean_action_ci.yml"
 DESCRIPTION = (
-    "CPU seconds per pool project in a cold CI build, summed from Lake's "
-    "`Built` lines; regenerate with scripts/ci/measure-build-costs.py. "
+    "Seconds per pool project in a cold CI build: the elapsed build times of "
+    "its modules, summed from Lake's `Built` lines. Regenerate with "
+    "scripts/ci/measure-build-costs.py. "
     "`source` is the whole-pool run; a project imported after it is measured "
     "from the runs of the pull requests that changed it (`--fill-missing`)."
 )
@@ -218,9 +219,9 @@ def unit_history(root: Path, unit: str) -> tuple[list[int], set[str]]:
     Returns:
         The pull request numbers and the modules added outside them.
     """
-    directory = root / "LeanPool" / unit
-    path = f"LeanPool/{unit}" if directory.is_dir() else f"LeanPool/{unit}.lean"
-    history = git(root, "log", "--reverse", "--format=%H %s", "--", path)
+    # A project directory and its umbrella module, or a bare top-level module.
+    paths = [f"LeanPool/{unit}", f"LeanPool/{unit}.lean"]
+    history = git(root, "log", "--reverse", "--format=%H %s", "--", *paths)
     numbers: list[int] = []
     outside: set[str] = set()
     for line in history.splitlines():
@@ -284,31 +285,39 @@ def job_log(job: str, repository: str) -> str:
 
 
 def covered_seconds(
-    modules: dict[str, int], runs: Iterable[list[str]]
+    modules: dict[str, int],
+    runs: Iterable[list[str]],
+    unseen: frozenset[str] = frozenset(),
 ) -> tuple[float, float]:
     """Sum the most recent build time of each module over a unit's runs.
 
     One run rarely compiles a whole project: a failed build stops early and
     a later push compiles only what it edited. So each module counts once,
-    and reading stops when every module has been seen. The most recent
-    build is the one of the merged source: earlier runs timed versions the
-    pull request went on to change, and on the two costliest projects their
-    longest times summed to half as much again as the final run.
+    and reading stops when every module the runs can show has been seen. The
+    most recent build is the one of the merged source: earlier runs timed
+    versions the pull request went on to change, and on the two costliest
+    projects their longest times summed to half as much again as the final
+    run.
 
     Args:
         modules: The unit's modules and their source bytes.
         runs: The build-job logs of each run, newest first.
+        unseen: Modules that no run is expected to show. Reading does not
+            wait for them, and they count as uncovered unless a run shows
+            them after all.
 
     Returns:
-        The summed seconds and the share of the source bytes they cover.
+        The summed seconds and the share of all the unit's source bytes
+        that the timed modules make up.
     """
     latest: dict[str, float] = {}
+    awaited = set(modules) - unseen
     for texts in runs:
         seen = module_seconds(line for text in texts for line in text.splitlines())
         for module, seconds in seen.items():
             if module in modules:
                 latest.setdefault(module, seconds)
-        if len(latest) == len(modules):
+        if awaited <= latest.keys():
             break
     size = sum(modules.values())
     covered = sum(modules[module] for module in latest)
@@ -320,23 +329,20 @@ def measure_unit(
 ) -> tuple[float, float] | str:
     """Measure one unit from the pull requests that changed it, or say why not.
 
-    Coverage is the share of the sources those pull requests could build: a
-    file that a repository-wide merge put into every project is in none of
-    their runs.
+    A file that a repository-wide merge put into every project is in none
+    of those pull requests' runs. It is not waited for, and it lowers the
+    coverage like any other source that was not timed.
     """
     try:
         numbers, outside = unit_history(root, unit)
         if not numbers:
             return "no pull request of its own in the unit's history"
-        expected = {
-            module: size for module, size in modules.items() if module not in outside
-        }
         runs = (
             texts
             for number in reversed(numbers)
             for texts in pull_request_logs(number, repository)
         )
-        return covered_seconds(expected, runs)
+        return covered_seconds(modules, runs, frozenset(outside))
     except (subprocess.CalledProcessError, json.JSONDecodeError, KeyError) as error:
         return f"lookup failed: {error!r}"
 
