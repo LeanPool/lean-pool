@@ -176,11 +176,12 @@ lemma exists_kummer_chars {n : ℕ} [NeZero n] (e : ∀ g : Γ, cycCharMod Ω n 
     (P _ (artinMap_surjective Γ · |>.elim fun y ↦
     (by simpa [·, neg_add_eq_zero, o, ofZMod_injective.eq_iff] using congr($E <| .ofMul y))))))
     ((card_hom_QZ _).trans_le (le_of_mul_le_mul_left (((divisor_le d).trans
-    (by grw [q.2, p.2, ← le_of_dvd (by lia) (z.dvd_of_pow_eq_one (.card _) (by
-    simpa [o, ← hx.symm] using! congr((o
-    ($(@pow_card_eq_one' (powMonoidHom n).ker _ ⟨_, k⟩)).val).val))), ← pow_succ, rk];
-    simp [← pow_mul,
-    ← InfinitePlace.sum_mult_eq]; lia)).trans_eq (sq _)) p.1.bot_lt))).2.forall.2 (ha ·.out)))
+    (by
+      grw [q.2, p.2, ← le_of_dvd (by lia) (z.dvd_of_pow_eq_one (.card _) (by
+        simpa [o, ← hx.symm] using! congr((o
+          ($(@pow_card_eq_one' (powMonoidHom n).ker _ ⟨_, k⟩)).val).val))), ← pow_succ, rk]
+      simp [← pow_mul, ← InfinitePlace.sum_mult_eq]; lia)).trans_eq
+    (sq _)) p.1.bot_lt))).2.forall.2 (ha ·.out)))
 
 variable (Γ)
 

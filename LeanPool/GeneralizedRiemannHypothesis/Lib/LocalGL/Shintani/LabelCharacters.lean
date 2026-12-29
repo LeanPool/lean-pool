@@ -141,10 +141,10 @@ lemma IsRootChoice.classInner_eq_fibre_mean : (∀ s, π s = σ → ∃ x γ, π
   obtain ⟨n, o⟩ := (R.pow_eq 1).1 ▸ Nat.card_congr (π.fiberEquivKer _), fun x : π.ker ↦
     π.mem_ker.1 x.property
   have b := @Injective.bijective_of_nat_card_le ((_ ⧸ i) × G) (π ⁻¹' {σ}) _ (fun (x, γ) ↦ ⟨x.out *
-    r γ * x.out.val⁻¹, by simp [*, R.pow_eq]⟩) (fun ⟨_, δ⟩ ⟨x, γ⟩ h ↦ by simp_all [
-       x.out_equiv_out.1 (QuotientGroup.leftRel_apply.2 ((R.mem_range_of_conj _ γ _ (o _)
-    (by simpa [mul_assoc] using congr(x.out⁻¹ * $(h).val * x.out))).imp fun _ ↦ Subtype.ext))];
-    grind)
+    r γ * x.out.val⁻¹, by simp [*, R.pow_eq]⟩) (fun ⟨_, δ⟩ ⟨x, γ⟩ h ↦ by
+      simp_all [x.out_equiv_out.1 (QuotientGroup.leftRel_apply.2 ((R.mem_range_of_conj _ γ _ (o _)
+        (by simpa [mul_assoc] using congr(x.out⁻¹ * $(h).val * x.out))).imp fun _ ↦ Subtype.ext))]
+      grind)
     (n ▸ i.index_mul_card ▸ Nat.card_prod _ G ▸ mul_le_mul_right (Finite.card_range_le _) _)
   use (by grind [b.2 ⟨·, ·⟩]); intros
   erw [finMean, finsum_eq_sum_of_fintype, ← sum_filter, sum_subtype _ mem_filter_univ,

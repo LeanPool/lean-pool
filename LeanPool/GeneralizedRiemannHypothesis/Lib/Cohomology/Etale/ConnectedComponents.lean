@@ -158,7 +158,8 @@ noncomputable def PadicTest.thetaIso : tilt ⋙ wittFunctor ⋙ algBaseChange _ 
   fun _ _ f ↦ ext_apply (fontaineTheta_map_tiltMap
   f.toRingHom)⟩) fun c ↦
   ⟨.of_ker _ ((TensorProduct.mk_surjective _ _ _ theta_surjective).forall.2 fun _ ↦
-  (c.ker_theta.trans_le ((ker Algebra.TensorProduct.includeRight).span_singleton_le_iff_mem.2
+  (c.ker_theta.trans_le ((ker
+  (Algebra.TensorProduct.includeRight).toRingHom).span_singleton_le_iff_mem.2
   ((AlgHom.commutes ..).trans (by simp [algebraMap]))) <| (one_smul OC _).symm.trans ·)), by
     exact fontaineTheta_surjective_of_isAIC (R := c.ProdRing).forall.2 (⟨1 ⊗ₜ ·, one_smul OC _⟩)⟩
 

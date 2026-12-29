@@ -77,7 +77,7 @@ abbrev HasCohomDenseImage := IsCohomDense (locConstCoeff Λ) (.range (mapOnTests
 /-- For a morphism s: X → Spec R, the map from the functor of points of X to h_R sending x ∈
 X(A) to the ring map R → A of s∘x. -/
 noncomputable def pointsToBase {X R} (s : X ⟶ Spec R) : Scheme.Spec.rightOp ⋙ uliftYoneda X ⟶ reprBy
-  R := ⟨fun _ ↦ ↾(⟨Spec.preimage <| ·.1 ≫ s⟩), by delta reprBy reprFunctor; aesop⟩
+  R := ⟨fun _ ↦ ↾(⟨Spec.preimage <| ·.down ≫ s⟩), by delta reprBy reprFunctor; aesop⟩
 
 /-- For s: X → h_R and a point x ∈ X(B), the ring homomorphism R → B that is the image of x
 under s. -/

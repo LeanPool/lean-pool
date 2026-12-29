@@ -27,7 +27,7 @@ open Matrix WithZero Valued GeneralLinearGroup DoubleCoset Filter
 attribute [local simp] pos_iff_ne_zero mul_assoc zpow_ne_zero _root_.zpow_add mem_proIwahori
 attribute [local simp ←] map_zpow
 variable {F F' N} [Field F] [Valued F ℤᵐ⁰] [Field F'] [Valued F' ℤᵐ⁰]
-  {g : GL (Fin N) F} {t : Fin N → Fˣ} (ht : StrictMono (v <| t · |>.1))
+  {g : GL (Fin N) F} {t : Fin N → Fˣ} (ht : StrictMono (v <| t · |>.val))
 
 /-- The double coset I₁ diag(t) I₁ in GL_n(F), where I₁ = `proIwahori` is the pro-p Iwahori subgroup
 and t a family of nonzero elements of F. -/

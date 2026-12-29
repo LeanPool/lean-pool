@@ -41,7 +41,7 @@ variable {p} [ThePrime p]
 
 /-- The ideal W(𝔪^♭) of A_inf: the kernel of the map from A_inf to the Witt vectors of the
 residue field of O^♭. -/
-def wittMaxIdeal := ker toWittResidue
+def wittMaxIdeal := ker toWittResidue.toRingHom
 
 lemma mem_wittMaxIdeal {a} : a ∈ wittMaxIdeal ↔ ∀ n,
   ¬IsUnit (a.coeff n) := by simp [wittMaxIdeal, toWittResidue, WittVector.ext_iff]

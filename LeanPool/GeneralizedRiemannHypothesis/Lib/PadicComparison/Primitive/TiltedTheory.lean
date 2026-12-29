@@ -70,9 +70,9 @@ variable {p} (Ω) [CommRing.{0} Ω] [InvertsPrime Ω p] [Algebra Ω ℂ_[p]] (M)
 omit [Algebra Ω ℂ_[p]] in
 /-- If the tilt map kills the ideal of sections vanishing near `I`, the generic map kills `I`. -/
 lemma killsGeneric_of_tiltNearZeros {c d : PadicTest} {f : c ⟶ d}
-    {I : Ideal c.GenericRing} (hf : c.nearZeros I (tilt.map · |>.1 |> ker) ≤
-        ker (tilt.map f).hom') :
-    I ≤ ker (mapGeneric f) := by
+    {I : Ideal c.GenericRing} (hf : c.nearZeros I (tilt.map · |>.hom'.toRingHom |> ker) ≤
+        ker (tilt.map f).hom'.toRingHom) :
+    I ≤ ker (mapGeneric f).toRingHom := by
   intro a ha
   let ι : c.ProdRing →+* c.GenericRing := algebraMap c.ProdRing c.GenericRing
   obtain ⟨r, associated⟩ : ∃ r : c.ProdRing, Associated (ι r) a := exists_associated_localization a
@@ -84,7 +84,7 @@ lemma killsGeneric_of_tiltNearZeros {c d : PadicTest} {f : c ⟶ d}
     (associated.dvd'.trans ((algebraMap_pow_isUnit (p : c.ProdRing) n).dvd_mul_right.mp
       (by simpa only [map_mul, map_pow] using map_dvd ι hdiv))) ha
   let ε : c.TiltRing := ⟨fun _ ↦ e, fun _ ↦ congrArg _ (idempotent.pow_eq (NeZero.ne p))⟩
-  have εMem : ε ∈ c.nearZeros I (tilt.map · |>.1 |> ker) := by
+  have εMem : ε ∈ c.nearZeros I (tilt.map · |>.hom'.toRingHom |> ker) := by
     refine ⟨ι e, eMem, fun d' g hg ↦ ?_⟩
     have value : mapGeneric g (1 - ι e) = 1 :=
       hg.mul_eq_left.mp ((idempotent.map ι).one_sub.map _).eq
@@ -102,7 +102,7 @@ lemma killsGeneric_of_tiltNearZeros {c d : PadicTest} {f : c ⟶ d}
 /-- The theory (ℓ = p) on p-adic tests along R ↦ R[1/p] with coefficient R^♭ ⊗ M over O^♭, assuming
 the coefficient satisfies `IsAcyclicOnPerfect` (acyclicity on every perfect O^♭-algebra). -/
 def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
-  Theory (genericTestOver Ω) := let J c I := nearZeros c I (tilt.map · |>.1 |> ker)
+  Theory (genericTestOver Ω) := let J c I := nearZeros c I (tilt.map · |>.hom'.toRingHom |> ker)
   have B c I := surjective_and_dies_of_quotient_sieve tilt (R := killingMaps (ringOf
     (genericTestOver Ω)) I) (ofHom (mkₐ _ (J c I))) (fun f h ↦ ⟨ofHom (liftₐ _ _ fun _ ⟨_, k, l⟩ ↦ l
     _ f ⟨1, .symm (by simpa using! le_comap_of_map_le h.le k)⟩), rfl, fun _ e ↦ hom_ext (algHom_ext

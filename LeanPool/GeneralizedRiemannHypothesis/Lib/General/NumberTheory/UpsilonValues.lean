@@ -86,7 +86,7 @@ lemma _root_.GRH.exists_reduction_and_idele_generator {E : Type*} [Field E] [Num
   _ˣ, (t.val ∈ Ô E ∧ (∀ w, ¬I ≤ ↑w → t.val w = 1) ∧ ∀ x, ρ x = 0 ↔ t⁻¹.val * x ∈ Ô E) ∧
   (∀ w, v (t.val w)
   = .exp (-multiplicity w.asIdeal I)) ∧ ∀ y, (∀ c ∈ I, c • y ∈ Ô E) ↔ t.val * y ∈ Ô E := by
-  obtain ⟨⟨t, _⟩, a, ha, h⟩ := exists_idele_eq_uniformizer_zpow (-multiplicity ·.1 I)
+  obtain ⟨⟨t, _⟩, a, ha, h⟩ := exists_idele_eq_uniformizer_zpow (-multiplicity ·.asIdeal I)
     ((finite_factors hI).subset fun w hw ↦ by_contra fun h ↦
     hw (by simp [multiplicity_eq_zero_of_not_dvd h])), I.ne_bot_iff.1 hI
   have integral : (t : 𝔸f E) ∈ Ô E := by
@@ -97,7 +97,7 @@ lemma _root_.GRH.exists_reduction_and_idele_generator {E : Type*} [Field E] [Num
   have := k ▸ map_under_Ô h (k.ge ha)
   use (RingEquiv.ofBijective _ (bijective_quot_Ô h k ha)).symm.toRingHom.comp (Ideal.Quotient.mk
     _), ?_, ?_, t, ?_, ?_, fun y ↦ by simpa [map_le_iff_le_comap] using! congr($this ≤
-    (Subalgebra.toSubmodule ⟨_, (·.2)⟩).comap (.toSpanSingleton ..))
+    (Subalgebra.toSubmodule ⟨_, (·.property)⟩).comap (.toSpanSingleton ..))
   all_goals simp +contextual [*, RingEquiv.symm_apply_eq, ← dvd_iff_le,
     multiplicity_eq_zero_of_not_dvd, mem_Ô, Quotient.eq_zero_iff_mem, ← t.inv_mul_eq_iff_eq_mul]
 
@@ -115,9 +115,10 @@ lemma _root_.GRH.upsilon_eq_prod_mul_of_v_eq {x : (𝔸 E)ˣ} y
 
 lemma _root_.GRH.upsilon_eq_atUnif_zpow {x : (𝔸 E)ˣ} (h : ∀ u ≠ w, v (x.val.2 u) = 1) :
     υ.val x = (∏ w, x.val.1 w / ‖x.val.1 w‖) * υ.atUnif w ^
-    (-log (v (x.val.2 w))) := by simpa using! upsilon_eq_prod_mul_of_v_eq (locIdele w (_⁻¹ ^ (v
-  (ideleAt w (x.map (.snd ..))).val).log)) (by simp +contextual [← and_forall_ne w, h, -map_inv];
-  rfl)
+    (-log (v (x.val.2 w))) := by
+  simpa using! upsilon_eq_prod_mul_of_v_eq
+    (locIdele w (_⁻¹ ^ (v (ideleAt w (x.map (.snd ..))).val).log))
+    (by simp +contextual [← and_forall_ne w, h, -map_inv]; rfl)
 
 lemma _root_.GRH.upsilon_atUnif_mul_star : υ.atUnif w * υ.atUnif (star w) = 1 :=
   have := upsilon_eq_atUnif_zpow (star w) (x := star (locFullIdele w (uniformizer w))); by simp_all

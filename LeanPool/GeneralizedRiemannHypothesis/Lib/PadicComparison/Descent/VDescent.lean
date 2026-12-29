@@ -241,13 +241,12 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : _ �
   k.toLinearMap ≠ 0) (T : ∀ x y, ψ x ∣ ψ y ∨ ψ y ∣ ψ x) (T' : ∀ x y, k x ∣ k y ∨ k y ∣ k x) : ∃ (V :
   PerfectAlg (p := p) S) (α : _ →ₗ[S] V.obj),
   ∃ β, (k.comp ψ).toLinearMap = β ∘ₗ α ∧ ∃ _ : IsDomain V.obj, ValuationRing V.obj := by
-  have : IsPrime (ker k) := ⟨(q <| ext fun _ ↦ ·.ge ⟨⟩), @fun x y (_ : _ = 0) ↦ by
+  have : IsPrime (ker k.toRingHom) := ⟨(q <| ext fun _ ↦ ·.ge ⟨⟩), @fun x y (_ : _ = 0) ↦ by
     apply (T' y x).imp <;> exact fun ⟨_, _⟩ ↦ (isReduced_of_perfectRing b.property).eq_zero _ ⟨2, by
         grind⟩⟩
-  have R := perfectRing_of_pow_surjective (S :=
-    _ ⧸ ker k) p_eq_zero_of_algebra_oFlat (Quot.ind (d.property.bijective_frobenius.2.forall.2 (⟨·,
-        rfl⟩)))
-  let f := (mkₐ S (ker k)).comp ψ
+  have R := perfectRing_of_pow_surjective (S := _ ⧸ ker k.toRingHom)
+    p_eq_zero_of_algebra_oFlat (Quot.ind (d.property.bijective_frobenius.2.forall.2 (⟨·, rfl⟩)))
+  let f := (mkₐ S (ker k.toRingHom)).comp ψ
   let V := f.range.saturation (_ ⊓ nonZeroDivisors _) inf_le_left; exact
   ⟨⟨.of _ V, perfectRing_of_pow_surjective p_eq_zero_of_algebra_oFlat (Subtype.rec
     (R.bijective_frobenius.2.forall.2 fun y ⟨v, g, r⟩ ↦ (a.property.bijective_frobenius.2.exists.1

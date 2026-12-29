@@ -221,8 +221,8 @@ lemma hasCrysComparison_of_etale G [AddCommMonoid.{0} G] [Module ℚ≥0 G] (B :
     (reprFunctor.mapIso (isoMk ((a _).symm.trans (E.restrictScalars _))).op ≪≫ isoOfAppBijective _
     (pointMap_algBaseChange_unit_bijective _)).hom)).2 (hasCrysComparison_of_witt (T := .of _ T) ⟨b,
     ‹_›, (Module.Flat.trans _ OFlat[G] _).isTorsionFree.isSMulRegular (.of_ne_zero pFlat_ne_zero)⟩
-    (CommAlg.homOfRingHom κ.toRingHom fun _ ↦ by erw [κ.commutes', liftNC_single, map_one, mul_one];
-    rfl)
+    (CommAlg.homOfRingHom κ.toRingHom fun _ ↦ by
+      erw [κ.commutes', liftNC_single, map_one, mul_one]; rfl)
     (.of_dvd_sub_of_pow_dvd _ (fun y ↦ (mk_surjective W T OFlat[G]
     (map_surjective _ (constantCoeff_surjective p)) (y.coeff 0)).imp fun t u ↦
     mem_span_singleton.1 (z ▸

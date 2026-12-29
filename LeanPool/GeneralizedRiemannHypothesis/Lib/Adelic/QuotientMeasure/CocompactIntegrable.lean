@@ -252,7 +252,7 @@ lemma integral_quotMeasure_eq_zero_of_twist (hi : Γ.FixesLeft F) (hF :
   let v : S := ⟨u, funext₂ (by grind [dist_smul₀])⟩
   integral_quotMeasure_eq_zero_of_mean μ hi hF (fun _ _ ↦ funext₂ (by grind [mul_assoc])) (dirac u)
     (a := c) (fun _ _ ↦ v) _ (fun _ _ ↦ isMulLeftInvariant_eq_smul ..) (fun _ ↦ by
-    simp_all [← hc]) (by simpa [ψ, v, *] using congrFun₂ ·.2 1)
+    simp_all [← hc]) (by simpa [ψ, v, *] using congrFun₂ ·.property 1)
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [TopologicalSpace Λ] {Γ : Subgroup Λ}
 
