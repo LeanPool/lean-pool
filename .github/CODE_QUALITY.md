@@ -173,6 +173,8 @@ Content files are:
 
 A PR may touch only content files or only non-content files. Mixing these categories fails CI, except that a Lean/Mathlib version bump may pair content with the toolchain, manifest, lakefile, their `docbuild/` equivalents, and this workflow. The one-time challenge migration can introduce both pairs and the infrastructure on the migration allowlist. That exception expires once its Lean tooling module is present on the base.
 
+In the merge queue the same check reads each PR's [LLM review](#6-llm-review) from the configured publisher, including the history of edited review comments. A standing significance block rejects the PR. A later significance pass clears the block when it addresses that finding on a different reviewed head.
+
 Branch protection requires the build, separation and documentation gates; the merge queue validates their combined result on current main.
 
 ### 4. Python CI
