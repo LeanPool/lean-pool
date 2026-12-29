@@ -267,7 +267,7 @@ theorem ae_finite_of_reaching {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → 
     have hq0 : 0 < p / (p - 1) := div_pos hp0 hp1
     have hmem : MemLp (fun x => len (F j x)) (ENNReal.ofReal (p / (p - 1)))
         (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-      memLp_iff.2 (lt_trans hj ENNReal.one_lt_top)
+      (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 hq0)).2 (lt_trans hj ENNReal.one_lt_top)
     refine ⟨hmem, ?_⟩
     have he := hmem.eLpNorm_eq_integral_rpow_norm (ENNReal.ofReal_pos.2 hq0).ne'
       ENNReal.ofReal_ne_top

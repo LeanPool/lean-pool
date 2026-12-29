@@ -868,6 +868,44 @@ theorem m5_os_bounds {N n : ℕ} {F : Subgroup (Perm (Fin N))} {os : List (List 
   obtain ⟨o', ho', rfl⟩ := List.mem_map.1 ho
   simpa using Giant.c1_length_orbit hos ho'
 
+/-- An isomorphism carries Case 2 for `x` to Case 2 for `y`, with the same answer of the test that
+separates Case 2a from Case 2b. -/
+theorem m5_case2_agree {D : Ty} {X : Ctx (groupSig D)} {DV : ℕ → GensData → D.denote → Prop}
+    (hO : MeetsContractOn DV m5CaseOps X.O)
+    (hPre : ∀ op x, m5CaseOps op → GroupPre DV op x → X.Pre op x) {N n s : ℕ}
+    {G G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N s G₀) {sm : ℕ → ℕ}
+    (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤) (hC : CertSetting G n)
+    (φ : strGroup hC →* Perm (Fin (N - n))) (k : ℕ) {W : Set (Fin N)}
+    (hwS : ∀ u : Fin N, u.val < n → u ∈ W) (hWG : IsInvariant G W) {x y : Fin N → ℕ}
+    {g : Perm (Fin N)} (hg : g ∈ iso W 1 G x y) {fxs fys : GensData} {ex ey : D.denote}
+    (hFxv : GroupValid DV N fxs ex) (hFyv : GroupValid DV N fys ey) (hFxs : fxs.length ≤ s)
+    (hFys : fys.length ≤ s) (hFxe : GensData.denote N fxs = m5Fmap hC φ k x)
+    (hFye : GensData.denote N fys = m5Fmap hC φ k y) (hFx₀ : GensData.denote N fxs ≤ G₀)
+    (hFy₀ : GensData.denote N fys ≤ G₀) (hFxi : IsInvariant (GensData.denote N fxs) (baseSet n N))
+    (hFyi : IsInvariant (GensData.denote N fys) (baseSet n N))
+    (h2 : (m5Cs X.O n N (N, fxs, ex)).1 = 2) :
+    ((m5Cs X.O n N (N, fys, ey)).1 == 2 &&
+      (m5IsA X.O n N (N, fxs, ex) && m5IsA X.O n N (N, fys, ey) ||
+        !m5IsA X.O n N (N, fxs, ex) && !m5IsA X.O n N (N, fys, ey))) = true := by
+  obtain ⟨hosx, -, -⟩ := m5Case_spec hO hPre B Bm hFxv hFxs hFx₀ hFxi
+  obtain ⟨hosy, -, -⟩ := m5Case_spec hO hPre B Bm hFyv hFys hFy₀ hFyi
+  have hcx := Giant.caseD_spec hFxi hosx
+  have hcy := Giant.caseD_spec hFyi hosy
+  rw [m5Cs_eq] at hcx hcy
+  have h2y : (m5Cs X.O n N (N, fys, ey)).1 = 2 :=
+    hcy.1.2 (m5_large_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi (hcx.1.1 h2))
+  obtain ⟨hΦxn, hΦxl, hΦx2, hΦxo⟩ := hcx.2.1 h2
+  obtain ⟨hΦyn, hΦyl, hΦy2, hΦyo⟩ := hcy.2.1 h2y
+  have hiffx := m5_isA_iff hO hPre B Bm hFxv hFxs hFx₀ hFxi h2
+  have hiffy := m5_isA_iff hO hPre B Bm hFyv hFys hFy₀ hFyi h2y
+  have htt := m5_tupTrans_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl
+    hΦy2 hΦyo
+  have hAeq : m5IsA X.O n N (N, fxs, ex) = m5IsA X.O n N (N, fys, ey) := by
+    rw [Bool.eq_iff_iff, ← hiffx, ← hiffy]
+    exact htt.symm
+  rw [hAeq, h2y]
+  cases m5IsA X.O n N (N, fys, ey) <;> simp
+
 section DispatchSpec
 
 variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
@@ -877,15 +915,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {N : ℕ} {gs : GensData} {d : D.denote} {n₀ n : ℕ} {L : LabelData} {st : ℕ × CJData}
   {sIn Lg Blift Bgen Bo Bk Bcr Bd : ℕ}
 
-/-- **M5's dispatch.** On the restricted hinted instance `I` (the string positions all in the
-window, representative `1`, `G` faithful on the strings with a giant base action), from the full
-groups `Fx = F(x)`, `Fy = F(y)` and their case decisions: the answer is correct for `G` on `W`.
-The cost is the children's (`StepChild |W| m`, factor `m5CF`), `m5CK` sub-calls without a hint
-on windows of at most `n / k` points (Case 3's comparisons), `m5CH` sub-calls without a hint on
-windows of at most `|W| / 2` points (Case 2a's pullback), and the work `m5W` of the case run
-(`m5Sel`). In Case 2, when `y`'s case decision differs from `x`'s, there is no isomorphism
-(`m5_large_iso`, `m5_tupTrans_iso`). -/
-theorem RunsWithin.m5Dispatch (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+section M5Dispatch
+
+variable (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
     GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
     some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
     (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
@@ -977,6 +1009,20 @@ theorem RunsWithin.m5Dispatch (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op
       n N (N, fys, ey)).2.length (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 -
       1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
+
+include hO hPre hI hφ halt hwS h5 hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs hB hLg hst β hFxv
+  hFyv hFxs hFys hFxe hFye hBgP hBmem hBkA hBlA hBg hBgk hBgs hBk3 hBo3 hBcr3 hB3 hBox hBoy hBg1₁
+  hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn hBg1₂ᵦ hBgen₂ᵦ
+
+/-- **M5's dispatch.** On the restricted hinted instance `I` (the string positions all in the
+window, representative `1`, `G` faithful on the strings with a giant base action), from the full
+groups `Fx = F(x)`, `Fy = F(y)` and their case decisions: the answer is correct for `G` on `W`.
+The cost is the children's (`StepChild |W| m`, factor `m5CF`), `m5CK` sub-calls without a hint
+on windows of at most `n / k` points (Case 3's comparisons), `m5CH` sub-calls without a hint on
+windows of at most `|W| / 2` points (Case 2a's pullback), and the work `m5W` of the case run
+(`m5Sel`). In Case 2, when `y`'s case decision differs from `x`'s, there is no isomorphism
+(`m5_large_iso`, `m5_tupTrans_iso`). -/
+theorem RunsWithin.m5Dispatch
     (hD₂ᵦ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → ∀ gs' d'
       O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn
       gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
@@ -1137,19 +1183,9 @@ theorem RunsWithin.m5Dispatch (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op
         rw [m5W, hsel]
         simp
       · change iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) = ∅
-        refine Set.eq_empty_of_forall_notMem fun g hg => hok ?_
-        have hly := m5_large_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi (hcx.1.1 h2)
-        have h2y : (m5Cs X.O n N (N, fys, ey)).1 = 2 := hcy.1.2 hly
-        obtain ⟨hΦyn, hΦyl, hΦy2, hΦyo⟩ := hcy.2.1 h2y
-        have hiffx := m5_isA_iff hOcs hPcs B Bm hFxv hFxs hFx₀ hFxi h2
-        have hiffy := m5_isA_iff hOcs hPcs B Bm hFyv hFys hFy₀ hFyi h2y
-        have htt := m5_tupTrans_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo
-          hΦyn hΦyl hΦy2 hΦyo
-        have hAeq : m5IsA X.O n N (N, fxs, ex) = m5IsA X.O n N (N, fys, ey) := by
-          rw [Bool.eq_iff_iff, ← hiffx, ← hiffy]
-          exact htt.symm
-        rw [hAeq, h2y]
-        cases m5IsA X.O n N (N, fys, ey) <;> simp
+        exact Set.eq_empty_of_forall_notMem fun g hg => hok <|
+          m5_case2_agree hOcs hPcs B Bm hC φ k hwS hWG hg hFxv hFyv hFxs hFys hFxe hFye hFx₀ hFy₀
+            hFxi hFyi h2
   · -- Case 3
     have h3 : (m5Cs X.O n N (N, fxs, ex)).1 = 3 := by
       rcases m5_caseD_tag (N - n) (m5Os X.O n N (N, fxs, ex)) with h | h | h
@@ -1177,6 +1213,8 @@ theorem RunsWithin.m5Dispatch (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op
       simp only [m5Wb]
       omega
     · simpa only [m5CF, hsel] using hch
+
+end M5Dispatch
 
 end DispatchSpec
 

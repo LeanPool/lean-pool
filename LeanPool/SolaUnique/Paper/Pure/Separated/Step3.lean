@@ -231,7 +231,8 @@ private theorem integrable_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
   obtain ⟨_, Λ, hcar, _, _, _, hstr⟩ := hb
   have hnorm := ((EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap.comp_memLp' hG).norm
   have hp₁ : 0 < p - 1 := by linarith
-  have hLp := hnorm.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hLp := hnorm.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [ENNReal.div_self (ENNReal.ofReal_ne_zero_iff.mpr hp₁) ENNReal.ofReal_ne_top,
     ENNReal.toReal_ofReal hp₁.le] at hLp
   have hdom : Integrable (fun x => Λ * len (G x) ^ (p - 1)) (volume.restrict (Ω : Set (Fin n →

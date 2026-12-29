@@ -220,6 +220,24 @@ def c3CJCost (n N s g k mx my Z BgP Bmem Bk Bl Bg1 Bgen Cb : ℕ) : ℕ :=
     alignCost n N g (3 * ((N - n) * (N - n))) (Case3.c3R k my Z) (cjohnGensCost (leafB (N - n)))
       (cjohnIsoCost (leafB (N - n))) BgP Bmem Bk Bl Bg1 Bgen Cb s
 
+/-- An isomorphism carries the fixed points of `x` onto those of `y`. -/
+theorem c3cj_fix_of_iso {N n : ℕ} {G : Subgroup (Perm (Fin N))} (hG : IsInvariant G (baseSet n N))
+    {W : Set (Fin N)} (hWG : IsInvariant G W) {x y : Fin N → ℕ}
+    {Fmap : (Fin N → ℕ) → Subgroup (Perm (Fin N))}
+    (hloc : ∀ x x', (∀ u ∈ W, x u = x' u) → Fmap x = Fmap x')
+    (heq : ∀ g ∈ G, ∀ x, Fmap (relabel g x) = (Fmap x).map (MulAut.conj g).toMonoidHom)
+    {Fx Fy : Subgroup (Perm (Fin N))} (hFxe : Fx = Fmap x) (hFye : Fy = Fmap y)
+    (hFxi : IsInvariant Fx (baseSet n N)) (hFyi : IsInvariant Fy (baseSet n N)) {Vx Vy : List ℕ}
+    (hVxF : ∀ v : Fin (N - n), v.val ∈ Vx ↔ ∀ f ∈ (baseHom Fx n hFxi).range, f v = v)
+    (hVyF : ∀ v : Fin (N - n), v.val ∈ Vy ↔ ∀ f ∈ (baseHom Fy n hFyi).range, f v = v)
+    {g : Perm (Fin N)} (hg : g ∈ iso W 1 G x y) :
+    ∃ hgG : g ∈ G, ∀ v : Fin (N - n), (baseHom G n hG ⟨g, hgG⟩ v).val ∈ Vy ↔ v.val ∈ Vx := by
+  have hgG : g ∈ G := (mem_iso_one.1 hg).1
+  have hy : Fy = Fx.map (MulAut.conj g).toMonoidHom := by
+    rw [hFye, hFxe, ← heq g hgG _]
+    exact (hloc _ _ (Recursion.relabel_eq_on_of_mem_iso hWG hg)).symm
+  exact ⟨hgG, fun v => by rw [hVyF, hVxF]; exact GraphIso.Case3.c3p_fix_iff hG hFxi hFyi hgG hy v⟩
+
 section JohnsonRoute
 
 open GraphIso.Case3
@@ -358,15 +376,8 @@ theorem RunsWithin.c3CJRouteProg_jp (hOa : MeetsContractOn DV alignOps X.O)
   have hYlen : Ys.length ≤ c3R k Vy.length (sojZ (N - n)) :=
     length_cjStructs3D_le (N - n) k Vy cY hZy
   -- an isomorphism carries the fixed points of `x` onto those of `y`
-  have hmove : ∀ g ∈ iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N),
-      ∃ hgG : g ∈ GensData.denote N gs, ∀ v : Fin (N - n),
-        (baseHom _ n hC.base ⟨g, hgG⟩ v).val ∈ Vy ↔ v.val ∈ Vx := by
-    intro g hg
-    have hgG : g ∈ GensData.denote N gs := (mem_iso_one.1 hg).1
-    have hy : Fy = Fx.map (MulAut.conj g).toMonoidHom := by
-      rw [hFye, hFxe, ← heq g hgG _]
-      exact (hloc _ _ (Recursion.relabel_eq_on_of_mem_iso hWG hg)).symm
-    exact ⟨hgG, fun v => by rw [hVyF, hVxF]; exact c3p_fix_iff hC.base hFxi hFyi hgG hy v⟩
+  have hmove g (hg : g ∈ iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N)
+      (xy.2.denote N)) := c3cj_fix_of_iso hC.base hWG hloc heq hFxe hFye hFxi hFyi hVxF hVyF hg
   have halign : ∀ g ∈ iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N),
       ∃ Y ∈ Ys, ∃ h : g ∈ GensData.denote N gs,
         baseHom _ n hC.base ⟨g, h⟩ • (cjohnOps (N - n)).dec X₀c = (cjohnOps (N - n)).dec Y := by
@@ -567,18 +578,9 @@ local macro "run_case3_colours " same:term:max colourings:term:max twins:term:ma
       run_step (RunsWithin.prim _ _);
       run_step $twins))
 
-/-- **Case 3 of M5 with coloured Johnson alignment.** Given the run of 14j-4's `m5Case3Prog`
-(`hold`: cost `Wold`, factor `Fold`; from `RunsWithin.m5Case3Prog` or `_part`), needed only when
-`x`'s first structure is not a Johnson structure, and the hypotheses of the Johnson route
-(`RunsWithin.c3CJRouteProg`) for every characterization of `x`'s colouring: the answer is
-correct for `G` on `W` (no isomorphism when the numbers of fixed points differ). The
-comparisons make at most `2 · c3Count` sub-calls on windows of at most `n / k` points; the work
-is the prefix's (`c3PreWork`) plus both routes'; the children are `StepChild |W| m` with factor
-`c3R · max(m, uB!) + Fold`.
+section Case3CJ
 
-The Johnson route's hypotheses (`hBg1'`, `hD'`, `hu`) carry the premise `CJFacts` of the coloured
-pair (stage 14j-5c, `PLAN-14.md` §14.8 item 4); `RunsWithin.m5Case3CJProg` states them without. -/
-theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O) (hPc : ∀ op x,
+variable (hOc : MeetsContractOn DV Case3.c3Ops X.O) (hPc : ∀ op x,
     Case3.c3Ops op → GroupPre DV op x → X.Pre op x) (hO : MeetsContractOn DV rdOps X.O) (hPre : ∀
     op x, rdOps op → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N,
     N, gs, d), n₀, n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ :
@@ -634,6 +636,23 @@ theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O) (
       DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k Vx
       (colXD cXX k Vx.length) X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N
       - n) k Vx (colXD cXX k Vx.length) X₀) sIn Bd gs' d' O')
+
+include hOc hPc hO hPre hI hφ halt hwS hloc heq hFxe hFye hFxi hFyi hVx hVxn hVy hVyn hVxF hVyF hm
+  hVx2 h5 hk B hgs hGG₀ Bk' hsk hBgk hBl hBgs hBgP hBmem hBker hsub hCmono hB hs hold hBg1' hLY
+  hLg' hm5 hD'
+
+/-- **Case 3 of M5 with coloured Johnson alignment.** Given the run of 14j-4's `m5Case3Prog`
+(`hold`: cost `Wold`, factor `Fold`; from `RunsWithin.m5Case3Prog` or `_part`), needed only when
+`x`'s first structure is not a Johnson structure, and the hypotheses of the Johnson route
+(`RunsWithin.c3CJRouteProg`) for every characterization of `x`'s colouring: the answer is
+correct for `G` on `W` (no isomorphism when the numbers of fixed points differ). The
+comparisons make at most `2 · c3Count` sub-calls on windows of at most `n / k` points; the work
+is the prefix's (`c3PreWork`) plus both routes'; the children are `StepChild |W| m` with factor
+`c3R · max(m, uB!) + Fold`.
+
+The Johnson route's hypotheses (`hBg1'`, `hD'`, `hu`) carry the premise `CJFacts` of the coloured
+pair (stage 14j-5c, `PLAN-14.md` §14.8 item 4); `RunsWithin.m5Case3CJProg` states them without. -/
+theorem RunsWithin.m5Case3CJProg_jp
     (hu : ∀ cXX X₀, ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k
       Vx.length Vx Vx cXX → firstStructD (N - n) k Vx (colXD cXX k Vx.length) = some X₀ → X₀.1 = 2
       → CJFacts (N - n) (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀) → ∀ gs' d' O', RDSet
@@ -666,15 +685,8 @@ theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O) (
     exact List.length_pos_of_mem hi
   have hWG : IsInvariant (GensData.denote N gs) (w.denote N) := hI.valid.invariant
   -- an isomorphism carries the fixed points of `x` onto those of `y`
-  have hmove : ∀ g ∈ iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N),
-      ∃ hgG : g ∈ GensData.denote N gs, ∀ v : Fin (N - n),
-        (baseHom _ n hC.base ⟨g, hgG⟩ v).val ∈ Vy ↔ v.val ∈ Vx := by
-    intro g hg
-    have hgG : g ∈ GensData.denote N gs := (mem_iso_one.1 hg).1
-    have hy : Fy = Fx.map (MulAut.conj g).toMonoidHom := by
-      rw [hFye, hFxe, ← heq g hgG _]
-      exact (hloc _ _ (Recursion.relabel_eq_on_of_mem_iso hWG hg)).symm
-    exact ⟨hgG, fun v => by rw [hVyF, hVxF]; exact c3p_fix_iff hC.base hFxi hFyi hgG hy v⟩
+  have hmove g (hg : g ∈ iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N)
+      (xy.2.denote N)) := c3cj_fix_of_iso hC.base hWG hloc heq hFxe hFye hFxi hFyi hVxF hVyF hg
   set P := c3Count Vx.length k n * C (n / k) none with hP
   have hFold : Fold ≤ c3R k Vy.length (sojZ (N - n)) * max (N - n) uB.factorial + Fold :=
     Nat.le_add_left _ _
@@ -838,6 +850,8 @@ theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O) (
       generalize (chO.map fun x => C x.1 x.2).sum = A
       clear * -
       omega
+
+end Case3CJ
 
 /-- `RunsWithin.m5Case3CJProg_jp` with the Johnson route's hypotheses stated without the pair's
 facts. -/

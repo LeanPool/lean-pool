@@ -140,15 +140,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {xyP : StrData × StrData} {wP : WinData} {σP : PermData} {NP : ℕ} {gsP : GensData}
   {dP : D.denote} {nP : ℕ} {LP : LabelData}
 
-/-- **M5 as a step.** For a valid hinted instance `I = (xyP, wP, σP • GP, LP)` (degree `NP`,
-string positions `[0, nP)`) whose base action contains `Alt(m)`, `m = NP − nP ≥ 12`: the
-restriction to the window and the base gives the instance `I'` with data `xy`, `w`, `N`, `gs`,
-`d`, `n = |wP|`, `L` (their defining equations `hG'`, `hxy`, `hw`, `hn`, `hL`), on which M5
-runs (`RunsWithin.m5CoreProg`). The answer is correct for `(wP, σP • GP, xP, yP)`; the cost is
-`rbCost` around M5's cost on `I'`; the children of the step are `StepChild |wP| m` with factor
-`m5CF`, and M5's sub-calls without a hint are counted (`2 · certCount + m5CK` on windows of at
-most `|wP| / k` points, `m5CH` on windows of at most `|wP| / 2`). -/
-theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
+section M5Step
+
+variable (hO : MeetsContractOn DV m5Ops X.O)
     (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
     -- the parent
     (hIP : HInstValid DV (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
@@ -208,6 +202,19 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
     (hBoy : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
       IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e),
       baseWin n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+
+include hO hPre hIP haltP hsubP hG' hxy hw hn hL h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hCmono hs hB
+  hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 hBox hBoy
+
+/-- **M5 as a step.** For a valid hinted instance `I = (xyP, wP, σP • GP, LP)` (degree `NP`,
+string positions `[0, nP)`) whose base action contains `Alt(m)`, `m = NP − nP ≥ 12`: the
+restriction to the window and the base gives the instance `I'` with data `xy`, `w`, `N`, `gs`,
+`d`, `n = |wP|`, `L` (their defining equations `hG'`, `hxy`, `hw`, `hn`, `hL`), on which M5
+runs (`RunsWithin.m5CoreProg`). The answer is correct for `(wP, σP • GP, xP, yP)`; the cost is
+`rbCost` around M5's cost on `I'`; the children of the step are `StepChild |wP| m` with factor
+`m5CF`, and M5's sub-calls without a hint are counted (`2 · certCount + m5CK` on windows of at
+most `|wP| / k` points, `m5CH` on windows of at most `|wP| / 2`). -/
+theorem RunsWithin.m5StepProg
     (hBg1₁ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
       n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N,
       (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N - n) (Giant.orbitPartModel
@@ -392,6 +399,8 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
   refine ⟨fxs, fys, ex, ey, ans, ch, ⟨hC, φ, hφ, hFx, hFy⟩, hrun, hok, hgen, ?_⟩
   rw [e1, hm] at hch
   exact hch
+
+end M5Step
 
 end StepSpec
 

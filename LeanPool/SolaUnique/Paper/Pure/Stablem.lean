@@ -52,7 +52,7 @@ private theorem pairing_sub_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n →
     apply eLpNormEssSup_le_of_ae_bound
     simpa only [Real.norm_eq_abs] using hz
   have hzTop : MemLp (z : SobolevSpace Ω p).value ⊤ m :=
-    hnorm.trans_lt ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 (hnorm.trans_lt ENNReal.ofReal_lt_top)
   have hamp : (eLpNorm (z : SobolevSpace Ω p).value ⊤ m).toReal ≤ t := by
     simpa only [ENNReal.toReal_ofReal ht.le] using ENNReal.toReal_mono ENNReal.ofReal_ne_top hnorm
   suffices ∃ (φ : ℕ → (Fin n → ℝ) → ℝ) (v : ℕ → P.testSubmodule Ω p),

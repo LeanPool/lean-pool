@@ -269,7 +269,8 @@ theorem sobolev_zero {n : ℕ} (hn : 2 ≤ n) (s : ℝ) [Fact (1 ≤ s)] (hsn : 
     by positivity, fun D w => ?_⟩
   have hb := (E2_bound hn hsn D w).trans (mul_le_mul_of_nonneg_right
     (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right zero_le_one)) (by positivity))
-  exact ⟨memLp_iff.mpr
+  exact ⟨(memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2
+      (div_pos (mul_pos (by positivity) (zero_lt_one.trans_le Fact.out)) (sub_pos.2 hsn)))).2
     (hb.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (Lp.eLpNorm_lt_top _))), hb⟩
 
 end PLaplace

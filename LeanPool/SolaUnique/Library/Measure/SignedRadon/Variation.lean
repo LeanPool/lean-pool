@@ -282,7 +282,7 @@ theorem norm_c0Action (s : SignedMeasure X) (L : StrongDual ℝ C₀(X, ℝ))
     refine ENNReal.toReal_le_of_le_ofReal (norm_nonneg L) ?_
     rw [tv_eq_iSup_cc s]
     refine iSup₂_le fun φ hφ => ENNReal.ofReal_le_ofReal ?_
-    let f : C₀(X, ℝ) := ⟨(φ : C(X, ℝ)), ZeroAtInftyContinuousMapClass.zero_at_infty φ⟩
+    let f : C₀(X, ℝ) := ⟨φ.toContinuousMap, ZeroAtInftyContinuousMapClass.zero_at_infty φ⟩
     have hf : ‖f‖ ≤ 1 := by
       rw [← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm]
       exact (BoundedContinuousFunction.norm_le zero_le_one).2 fun x => by

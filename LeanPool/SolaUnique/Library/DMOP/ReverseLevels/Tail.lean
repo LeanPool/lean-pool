@@ -1028,7 +1028,8 @@ theorem DR1_integrable_flux {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (hp : 
       (volume.restrict (Ω : Set (Fin n → ℝ))) := (Lp.memLp w.grad).norm
   have hv : MemLp (fun x => ‖v.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have := (Lp.memLp v.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have := (Lp.memLp v.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rwa [ENNReal.toReal_ofReal hp0.le, ← ENNReal.ofReal_div_of_pos hp0] at this
   have i1 : Integrable (fun x => k₀ x * ‖w.grad x‖) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     have := hpc.symm.ennrealOfReal

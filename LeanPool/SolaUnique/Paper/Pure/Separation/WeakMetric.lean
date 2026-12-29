@@ -199,7 +199,8 @@ lemma A18_tendsto_of_tendsto_dist (hg : DenseRange g) (M : NNReal)
   have hequi : Equicontinuous fun (b : {s : SignedMeasure X // s.totalVariation Set.univ ≤
       (M : ENNReal)}) (φ : C(X, ℝ)) => ∫ᵛ x, φ x ∂<•b.val :=
     (LipschitzWith.uniformEquicontinuous _ M hlip).equicontinuous
-  have hclosed := hequi.isClosed_setOfPred_tendsto (l := l) (A18_lipschitz_integral a.val).continuous
+  have hclosed :=
+    hequi.isClosed_setOfPred_tendsto (l := l) (A18_lipschitz_integral a.val).continuous
   have hsub : Set.range g ⊆
       {φ : C(X, ℝ) | Tendsto (fun b : {s : SignedMeasure X // s.totalVariation Set.univ ≤
         (M : ENNReal)} => ∫ᵛ x, φ x ∂<•b.val) l (𝓝 (∫ᵛ x, φ x ∂<•a.val))} := by
@@ -233,7 +234,8 @@ lemma A18_tendsto_dist_of_tendsto (M : NNReal)
   have hsum : Tendsto (fun b : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)}
       => ∑' k, a18Term g b.val a.val k) l (𝓝 0) := by
     have hb : ∀ b : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)},
-        (b.val.totalVariation Set.univ).toReal ≤ M := fun b => ENNReal.toReal_le_coe_of_le_coe b.property
+        (b.val.totalVariation Set.univ).toReal ≤ M :=
+      fun b => ENNReal.toReal_le_coe_of_le_coe b.property
     have := tendsto_tsum_of_dominated_convergence (𝓕 := l)
       (f := fun b k => a18Term g b.val a.val k) (g := fun _ => (0 : ℝ))
       (bound := fun k => (1 / 2 : ℝ) ^ k * (M + M))
