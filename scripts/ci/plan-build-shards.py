@@ -57,11 +57,20 @@ import sys
 from pathlib import Path
 
 # Shards also validate their projects, so a whole-pool run is bounded by its
-# slowest shard. Beyond this the costliest project fills a shard alone and
-# more shards stop helping (MovingSofa, about 350 CPU-minutes cold, when this
-# was set; FiniteIntegralRelationAlgebras, about 730, since 2026-11-27).
+# slowest shard. File count alone asks for at most this many shards.
 MAX_SHARDS = 14
 FILES_PER_SHARD = 250
+# Seconds one shard should carry, counted as `build-costs.json` counts them:
+# the elapsed build times of the modules, summed. A job ends after six hours,
+# and a four-core runner gets through about 3.7 such seconds a second
+# (ErdosNesetril alone: 66,286 s in 4 h 59 min, run 50909774185), so this is
+# about 3 h 15 min. The rest is for setup, upload and validation, and for
+# costs that are off. Balancing fourteen shards to the costliest project had
+# put every one of them near the limit: 19.7 such hours each on 2026-12-29.
+SHARD_SECONDS = 12 * 3600
+# Predicted cost may ask for more shards than files do, up to this many: a
+# whole-pool run must leave runners for the other pull requests.
+SHARD_LIMIT = 40
 # Below either threshold a serial build is already fast; sharding would
 # only add scheduling and artifact overhead to the common import PR.
 SHARD_MIN_PROJECTS = 4
@@ -336,6 +345,25 @@ def assign_shards(
     return [(load, names) for load, names in zip(loads, members) if names]
 
 
+def planned_shards(sources: dict[str, list[Path]], targets: set[str]) -> int:
+    """Choose how many shards build `targets`.
+
+    File count decides for ordinary changes. Predicted cost raises the
+    number when the files are expensive, so that each shard's build fits a
+    job with time to spare; a project that costs more than a shard's share
+    still gets a shard to itself. Without measurements the costs are source
+    bytes, not seconds, and only the file count is used.
+    """
+    files = sum(len(sources[name]) for name in targets)
+    by_files = min(MAX_SHARDS, math.ceil(files / FILES_PER_SHARD))
+    by_cost = 0
+    if load_measured_costs():
+        costs = predicted_costs(sources)
+        seconds = math.fsum(costs[name] for name in targets)
+        by_cost = math.ceil(seconds / SHARD_SECONDS)
+    return min(SHARD_LIMIT, max(2, by_files, by_cost))
+
+
 def sharded_plan(
     sources: dict[str, list[Path]], targets: set[str], shard_count: int, reason: str
 ) -> dict:
@@ -414,8 +442,7 @@ def main() -> None:
             "reason": f"single: {reason}",
         }
     else:
-        shard_count = min(MAX_SHARDS, max(2, math.ceil(total / FILES_PER_SHARD)))
-        plan = sharded_plan(sources, targets, shard_count, reason)
+        plan = sharded_plan(sources, targets, planned_shards(sources, targets), reason)
     print(json.dumps(plan))
 
 

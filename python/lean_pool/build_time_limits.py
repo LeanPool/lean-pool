@@ -26,6 +26,14 @@ guarantee.
 Existing files are only checked once a PR changes them. Times are the wall-clock
 times Lake reports for each module on the CI runner.
 
+A job ends after six hours and keeps nothing it has not uploaded. ``watch
+--deadline`` therefore stops a build at a given time with its own exit status
+(75), so the job can still upload what it compiled; ``check --unfinished``
+then judges the files that were compiled and leaves the others to the job
+that finishes the build, whose own ``check`` takes no such option. A compiler
+stopped at the deadline can leave a truncated output, so ``complete-outputs``
+keeps, of the new build files, only those of modules that finished.
+
 ``check`` records each changed module's time in a receipt beside its compiled
 output, bound to the hash of that output. ``prepare`` forces a rebuild of every
 changed module whose output carries no matching receipt, so a file compiled
@@ -47,6 +55,7 @@ import signal
 import subprocess
 import sys
 import time
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -67,11 +76,16 @@ MEMORY_REPORT_BYTES = 2 * 1024**3
 POLL_SECONDS = 1
 # Exit status of ``watch`` when it stopped a process for memory.
 MEMORY_STATUS = 123
+# Exit status of ``watch`` when the build reached its deadline (EX_TEMPFAIL):
+# nothing failed, and the files compiled so far are complete.
+DEADLINE_STATUS = 75
 # ``ps`` reports whole seconds, and the build starts just after the clock is read.
 ELAPSED_ROUNDING_SECONDS = 2
 TERMINATE_GRACE_SECONDS = 30
 RECEIPT_VERSION = 2
 RECEIPT_SUFFIX = ".timing.json"
+# Where Lake puts the outputs of pool modules; a module's trace is in the first.
+MODULE_OUTPUT_ROOTS = (".lake/build/lib/lean/LeanPool", ".lake/build/ir/LeanPool")
 # Every compiled output Lean loads for a module; a rebuild rewrites them all.
 TIMED_OUTPUT_SUFFIXES = (".olean", ".olean.private", ".olean.server")
 _BUILT_LINE = re.compile(
@@ -633,14 +647,25 @@ def watch(
     poll: float = POLL_SECONDS,
     grace: float = TERMINATE_GRACE_SECONDS,
     memory: MemoryLimits | None = None,
+    deadline: float | None = None,
 ) -> int:
     """Run a build with identity-bound descendant monitoring and complete cleanup.
 
+    Args:
+        command: The build command.
+        limit: Seconds one Lean process may run.
+        poll: Seconds between looks at the process table.
+        grace: Seconds a stopped process gets before it is killed.
+        memory: The memory limits to enforce.
+        deadline: Time (seconds since the epoch) at which a build that is
+            still running is stopped, or None for no deadline.
+
     Returns:
         124 if a Lean process exceeded its time limit, 123 if one was stopped
-        for memory, 125 if observation failed, otherwise the command's exit
-        status. SIGINT and SIGTERM are forwarded to the owned build processes
-        while the watchdog retains cleanup duties.
+        for memory, 125 if observation failed, 75 if the build was stopped at
+        the deadline, otherwise the command's exit status. SIGINT and SIGTERM
+        are forwarded to the owned build processes while the watchdog retains
+        cleanup duties.
     """
     if (
         not hasattr(os, "pidfd_open")
@@ -688,6 +713,16 @@ def watch(
                 break
             memory_watch.check(owned)
             if _process_state(child.pid) in {"Z", "X"}:
+                break
+            if deadline is not None and time.time() >= deadline:
+                minutes = (time.monotonic() - started) / 60
+                print(
+                    f"::notice::The build reached its time budget after "
+                    f"{minutes:.0f} minutes and was stopped. The files it "
+                    "compiled are kept; a later job compiles the rest.",
+                    flush=True,
+                )
+                status = DEADLINE_STATUS
                 break
             identity = owned.get(child.pid)
             if identity is not None:
@@ -954,8 +989,20 @@ def check(
     limit: int,
     *,
     modules: list[str] | None = None,
+    unfinished: bool = False,
 ) -> int:
-    """Report changed files over the per-file limit; return the exit status."""
+    """Report changed files over the per-file limit; return the exit status.
+
+    Args:
+        log_path: The Lake build log.
+        base: The commit the change is measured from.
+        root: The repository.
+        limit: Seconds one changed file may take.
+        modules: The modules this job builds, or None for every module.
+        unfinished: The build stopped at its deadline. A changed file without
+            a timing is then left to the job that finishes the build instead
+            of failing this one. Files that were timed are judged as always.
+    """
     built = module_times(log_path.read_text(errors="replace"))
     changed = _selected_changed_modules(base, root, modules)
     times, fresh = changed_times(built, changed, root, added_files(base, root))
@@ -968,6 +1015,13 @@ def check(
         print(f"  {times[module]:8.1f} s  {changed[module]}")
     found = violations(times, changed, limit)
     missing = sorted(set(changed) - times.keys())
+    if unfinished and missing:
+        print(
+            f"{len(missing)} added or modified files were not compiled before "
+            "the time budget ran out; the job that finishes the build "
+            "compiles and times them."
+        )
+        missing = []
     for module in missing:
         print(
             f"::error file={changed[module]}::No successful build timing for "
@@ -984,6 +1038,36 @@ def check(
     return 1 if found or missing else 0
 
 
+def complete_outputs(paths: Iterable[str]) -> list[str]:
+    """Keep the new build files that belong to completely compiled modules.
+
+    Lake writes a module's trace after all its other outputs. A compiler
+    stopped at the deadline leaves outputs without a new trace, the last of
+    them possibly truncated; unpacked over another job's build they could
+    replace a complete output there. Files that are not outputs of a pool
+    module are kept as they are.
+
+    Args:
+        paths: Files written since the build started, relative to the
+            repository, as ``find .lake/build`` prints them.
+    """
+    names = list(paths)
+    traces = {name for name in names if name.endswith(".trace")}
+    kept = []
+    for name in names:
+        path = Path(name)
+        root = next(
+            (root for root in MODULE_OUTPUT_ROOTS if path.is_relative_to(root)), None
+        )
+        if root is None:
+            kept.append(name)
+            continue
+        module = path.parent.relative_to(root) / path.name.split(".", 1)[0]
+        if f"{MODULE_OUTPUT_ROOTS[0]}/{module}.trace" in traces:
+            kept.append(name)
+    return kept
+
+
 def main(arguments: list[str] | None = None) -> int:
     """Command-line entry point."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -994,6 +1078,11 @@ def main(arguments: list[str] | None = None) -> int:
         "--base", help="files added since this commit get the added-file memory limit"
     )
     watch_parser.add_argument("--root", type=Path, default=Path.cwd())
+    watch_parser.add_argument(
+        "--deadline",
+        type=float,
+        help="stop a build still running at this time (seconds since the epoch)",
+    )
     watch_parser.add_argument("build", nargs=argparse.REMAINDER)
     prepare_parser = commands.add_parser(
         "prepare", help="force untimed changed files to rebuild"
@@ -1007,6 +1096,15 @@ def main(arguments: list[str] | None = None) -> int:
     check_parser.add_argument("--limit", type=int, default=FILE_LIMIT_SECONDS)
     check_parser.add_argument("--root", type=Path, default=Path.cwd())
     check_parser.add_argument("--modules", nargs="*")
+    commands.add_parser(
+        "complete-outputs",
+        help="filter new build files on stdin to those of finished modules",
+    )
+    check_parser.add_argument(
+        "--unfinished",
+        action="store_true",
+        help="the build stopped at its deadline: untimed files are left to a later job",
+    )
     options = parser.parse_args(arguments)
     if options.command == "watch":
         build = options.build[1:] if options.build[:1] == ["--"] else options.build
@@ -1014,12 +1112,33 @@ def main(arguments: list[str] | None = None) -> int:
             parser.error("watch needs a command after --")
         added = added_files(options.base, options.root) if options.base else frozenset()
         return watch(
-            build, options.limit, memory=MemoryLimits(added=added, root=options.root)
+            build,
+            options.limit,
+            memory=MemoryLimits(added=added, root=options.root),
+            deadline=options.deadline,
         )
     if options.command == "prepare":
         return prepare(options.base, options.root, options.modules)
+    if options.command == "complete-outputs":
+        names = sys.stdin.read().splitlines()
+        kept = complete_outputs(names)
+        print(
+            f"left out {len(names) - len(kept)} files of modules that did not finish",
+            file=sys.stderr,
+        )
+        sys.stdout.writelines(name + "\n" for name in kept)
+        return 0
+    if options.unfinished and options.modules is None:
+        # Without a scope this is the check of the whole pool, the last one
+        # before the gate: it may leave nothing to a later job.
+        parser.error("--unfinished needs --modules")
     return check(
-        options.log, options.base, options.root, options.limit, modules=options.modules
+        options.log,
+        options.base,
+        options.root,
+        options.limit,
+        modules=options.modules,
+        unfinished=options.unfinished,
     )
 
 

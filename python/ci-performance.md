@@ -76,7 +76,32 @@ Lint and quality steps, which recompute every fingerprint, reuse matching passes
 and run anything a shard did not pass. A shard's validation step can therefore
 neither fail nor pass the run by itself.
 
-`MAX_SHARDS` is 14: beyond that the costliest project fills a shard alone.
+File count asks for at most 14 shards (`MAX_SHARDS`). Predicted cost raises the
+number: one shard for every 12 hours of module build time (`SHARD_SECONDS`), up
+to 40 (`SHARD_LIMIT`). Costs are the elapsed build times of the modules, summed;
+a four-core runner gets through about 3.7 hours of them in an hour. Fourteen
+shards balanced to the costliest project had each come to 19.7 such hours by
+December 29, 2026: about 5 h 15 min of compilation in a job that ends after six
+hours.
+
+### Shards that run out of time
+
+A job that reaches six hours is cancelled and keeps nothing it has not uploaded.
+Three projects each took a job of their own when they were imported
+(SandierSerfaty 5 h 42 min, ErdosNesetril 5 h 56 min, YuHalfStability 4 h 59 min),
+so a cold shard that holds one of them has minutes to spare.
+
+A shard therefore stops its build 310 minutes after the job started
+(`build_time_limits watch --deadline`, exit status 75). That is not a failure.
+The shard checks what it compiled as usual (warnings, the per-file time limit),
+uploads it, and skips its own lint and audit. `finalize` compiles the files that
+are left under its own warning gate, and its `check` covers every changed file,
+so nothing passes untimed. A shard that finishes late bounds its validation at
+345 minutes; passes are saved only when validation ends, so `finalize` redoes
+what was cut off.
+
+`finalize` is one job. It can finish a few shards that ran out of time, not a
+pool that is too slow everywhere: that is what the shard count is for.
 
 ### Changes the Lean jobs never read
 
