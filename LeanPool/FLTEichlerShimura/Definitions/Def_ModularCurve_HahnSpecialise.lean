@@ -130,11 +130,11 @@ theorem addOrderOf_map_of_injOn {g : G} (hg : addOrderOf g = N) : addOrderOf (f 
 /-- Map cyclic subgroups along the homomorphism, using its supplied injectivity on `N`-torsion to
 preserve exact order. -/
 def map : CycSubOf G N → CycSubOf G' N := fun S =>
-  ⟨S.1.map f, by
-    obtain ⟨g, hg, hS⟩ := S.2
+  ⟨S.val.map f, by
+    obtain ⟨g, hg, hS⟩ := S.property
     exact ⟨f g, addOrderOf_map_of_injOn f hf hg, by rw [hS, AddMonoidHom.map_zmultiples]⟩⟩
 
-@[simp] theorem coe_map (S : CycSubOf G N) : (map f hf S).1 = S.1.map f := rfl
+@[simp] theorem coe_map (S : CycSubOf G N) : (map f hf S).val = S.val.map f := rfl
 
 end CycSubOf
 
@@ -171,13 +171,13 @@ theorem mem_valuationSubringH {x : H} : x ∈ valuationSubringH ↔ 0 ≤ x.orde
 def resH : valuationSubringH →+* Qbar where
   toFun x := (x : H).coeff 0
   map_one' := by simp
-  map_mul' x y := coeff_zero_mul_of_integral x.2 y.2
+  map_mul' x y := coeff_zero_mul_of_integral x.property y.property
   map_zero' := by simp
   map_add' x y := by simp
 
 @[simp] theorem resH_apply (x : valuationSubringH) : resH x = (x : H).coeff 0 := rfl
 
-theorem resH_eq_resO (x : valuationSubringH) : resH x = resO ⟨(x : H), x.2⟩ := rfl
+theorem resH_eq_resO (x : valuationSubringH) : resH x = resO ⟨(x : H), x.property⟩ := rfl
 
 theorem resH_surjective : Function.Surjective resH := fun c => by
   refine ⟨⟨HahnSeries.C c, ?_⟩, ?_⟩
@@ -235,11 +235,11 @@ theorem isUnit_iff_orderTop_eq_zero (x : valuationSubringH) :
     have h1 := HahnSeries.order_mul hx0 hy0
     rw [hxy, HahnSeries.order_one] at h1
     have hx' : 0 ≤ (x : H).order := by
-      have h : 0 ≤ (x : H).orderTop := x.2
+      have h : 0 ≤ (x : H).orderTop := x.property
       rw [← HahnSeries.order_eq_orderTop_of_ne_zero hx0] at h
       exact_mod_cast h
     have hy' : 0 ≤ (y : H).order := by
-      have h : 0 ≤ (y : H).orderTop := y.2
+      have h : 0 ≤ (y : H).orderTop := y.property
       rw [← HahnSeries.order_eq_orderTop_of_ne_zero hy0] at h
       exact_mod_cast h
     have h2 : (x : H).order = 0 := by linarith
@@ -404,7 +404,7 @@ def specialiseCycSub (N : ℕ) [NeZero N] : CycSubH E N → CycSub (specialFibre
 
 open scoped Classical in
 @[simp] theorem coe_specialiseCycSub (N : ℕ) [NeZero N] (S : CycSubH E N) :
-    (specialiseCycSub E hE hΔ N S).1 = S.1.map (specialise E hE hΔ) := rfl
+    (specialiseCycSub E hE hΔ N S).val = S.val.map (specialise E hE hΔ) := rfl
 
 end ModularCurve.HahnSpecialise
 

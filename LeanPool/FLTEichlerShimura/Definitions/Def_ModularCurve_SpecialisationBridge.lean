@@ -171,19 +171,20 @@ theorem CycSub_eq_CycOf (E₀ : WeierstrassCurve Qbar) (N : ℕ) :
 /-- Transport cyclic subgroups of the specified order along an additive equivalence. -/
 def cycOfCongr {A B : Type*} [AddCommGroup A] [AddCommGroup B] (e : A ≃+ B) (N : ℕ) :
     CycOf A N ≃ CycOf B N where
-  toFun G := ⟨G.1.map (e : A →+ B), by
-    obtain ⟨g, hg, hG⟩ := G.2
+  toFun G := ⟨G.val.map (e : A →+ B), by
+    obtain ⟨g, hg, hG⟩ := G.property
     exact ⟨(e : A →+ B) g, by rw [AddMonoidHom.coe_ofClass, AddEquiv.addOrderOf_eq, hg],
       by rw [hG, AddMonoidHom.map_zmultiples]⟩⟩
-  invFun G := ⟨G.1.map (e.symm : B →+ A), by
-    obtain ⟨g, hg, hG⟩ := G.2
+  invFun G := ⟨G.val.map (e.symm : B →+ A), by
+    obtain ⟨g, hg, hG⟩ := G.property
     exact ⟨(e.symm : B →+ A) g, by rw [AddMonoidHom.coe_ofClass, AddEquiv.addOrderOf_eq, hg],
       by rw [hG, AddMonoidHom.map_zmultiples]⟩⟩
-  left_inv G := Subtype.ext ((AddSubgroup.map_symm_eq_iff_map_eq (K := G.1)).mpr rfl)
-  right_inv G := Subtype.ext ((AddSubgroup.map_symm_eq_iff_map_eq (K := G.1) (e := e.symm)).mpr rfl)
+  left_inv G := Subtype.ext ((AddSubgroup.map_symm_eq_iff_map_eq (K := G.val)).mpr rfl)
+  right_inv G := Subtype.ext ((AddSubgroup.map_symm_eq_iff_map_eq (K := G.val) (e :=
+      e.symm)).mpr rfl)
 
 @[simp] theorem cycOfCongr_apply_coe {A B : Type*} [AddCommGroup A] [AddCommGroup B] (e : A ≃+ B)
-    (N : ℕ) (G : CycOf A N) : (cycOfCongr e N G).1 = G.1.map (e : A →+ B) := rfl
+    (N : ℕ) (G : CycOf A N) : (cycOfCongr e N G).val = G.val.map (e : A →+ B) := rfl
 
 theorem mem_torsionBy_of_addOrderOf_eq {A : Type*} [AddCommGroup A] {N : ℕ} {g : A}
     (hg : addOrderOf g = N) : g ∈ Submodule.torsionBy ℤ A N := by
@@ -201,21 +202,21 @@ theorem comap_subtype_zmultiples {A : Type*} [AddCommGroup A] (S : Submodule ℤ
 subgroup. -/
 def cycOfTorsionBy (A : Type*) [AddCommGroup A] (N : ℕ) :
     CycOf A N ≃ CycOf (Submodule.torsionBy ℤ A N) N where
-  toFun G := ⟨G.1.comap (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom, by
-    obtain ⟨g, hg, hG⟩ := G.2
+  toFun G := ⟨G.val.comap (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom, by
+    obtain ⟨g, hg, hG⟩ := G.property
     refine ⟨⟨g, mem_torsionBy_of_addOrderOf_eq hg⟩, ?_, by rw [hG, comap_subtype_zmultiples]⟩
     rw [← addOrderOf_injective (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom
       (Submodule.injective_subtype _) ⟨g, mem_torsionBy_of_addOrderOf_eq hg⟩]
     exact hg⟩
-  invFun G := ⟨G.1.map (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom, by
-    obtain ⟨g, hg, hG⟩ := G.2
+  invFun G := ⟨G.val.map (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom, by
+    obtain ⟨g, hg, hG⟩ := G.property
     exact ⟨(Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom g,
       by rw [addOrderOf_injective _ (Submodule.injective_subtype _), hg],
       by rw [hG, AddMonoidHom.map_zmultiples]⟩⟩
   left_inv G := by
     apply Subtype.ext
-    obtain ⟨g, hg, hG⟩ := G.2
-    change (G.1.comap _).map _ = G.1
+    obtain ⟨g, hg, hG⟩ := G.property
+    change (G.val.comap _).map _ = G.val
     apply AddSubgroup.map_comap_eq_self
     rw [hG, AddSubgroup.zmultiples_le]
     exact AddMonoidHom.mem_range.mpr ⟨⟨g, mem_torsionBy_of_addOrderOf_eq hg⟩, rfl⟩
@@ -223,11 +224,13 @@ def cycOfTorsionBy (A : Type*) [AddCommGroup A] (N : ℕ) :
     Subtype.ext (AddSubgroup.comap_map_eq_self_of_injective (Submodule.injective_subtype _) _)
 
 @[simp] theorem cycOfTorsionBy_apply_coe (A : Type*) [AddCommGroup A] (N : ℕ) (G : CycOf A N) :
-    (cycOfTorsionBy A N G).1 = G.1.comap (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom := rfl
+    (cycOfTorsionBy A N G).val = G.val.comap (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom :=
+        rfl
 
 @[simp] theorem cycOfTorsionBy_symm_apply_coe (A : Type*) [AddCommGroup A] (N : ℕ)
     (G : CycOf (Submodule.torsionBy ℤ A N) N) :
-    ((cycOfTorsionBy A N).symm G).1 = G.1.map (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom :=
+    ((cycOfTorsionBy A N).symm G).val = G.val.map (Submodule.torsionBy ℤ A N).subtype.toAddMonoidHom
+        :=
   rfl
 
 /-- The additive equivalence of point groups induced by a Weierstrass change of variables. -/
@@ -359,7 +362,7 @@ theorem nearCurve_map_of_fixes_C_of_fixes_single_one (j₀ : Qbar) (τ : H →+*
   nearCurve_map_of_fixes_jNear j₀ τ (map_jNear_of_fixes_C_of_fixes_single_one j₀ τ hC h1)
 
 -- `H ≃ₐ[Qbar] H` uses the scalar action of the algebra structure, as in `HahnSeries.hahnTwist`.
-attribute [local instance 2000] Algebra.toSMul
+attribute [local instance 2000] Algebra.toSMul Algebra.toModule
 
 theorem nearCurve_map_of_mem_monodromy (j₀ : Qbar) {m : H ≃ₐ[Qbar] H}
     (hm : m ∈ HahnSeries.monodromy Qbar) :
@@ -374,17 +377,17 @@ automorphism fixing its coefficients. -/
 def nearTransport (j₀ : Qbar) (m : HahnSeries.monodromy Qbar) :
     (nearCurve j₀).toAffine.Point ≃+ (nearCurve j₀).toAffine.Point :=
   WeierstrassCurve.Affine.Point.fixedTransport (m : H ≃ₐ[Qbar] H) (nearCurve j₀)
-    (nearCurve_map_of_mem_monodromy j₀ m.2)
+    (nearCurve_map_of_mem_monodromy j₀ m.property)
 
 theorem nearTransport_some (j₀ : Qbar) (m : HahnSeries.monodromy Qbar) (x y : H)
     (h : (nearCurve j₀).toAffine.Nonsingular x y) :
     nearTransport j₀ m (.some x y h) =
       .some ((m : H ≃ₐ[Qbar] H) x) ((m : H ≃ₐ[Qbar] H) y)
         (WeierstrassCurve.Affine.Point.nonsingular_of_fixed _ _
-          (nearCurve_map_of_mem_monodromy j₀ m.2) h) := by
+          (nearCurve_map_of_mem_monodromy j₀ m.property) h) := by
   classical
   exact WeierstrassCurve.Affine.Point.fixedTransport_some
-    (m : H ≃ₐ[Qbar] H) (nearCurve j₀) (nearCurve_map_of_mem_monodromy j₀ m.2) x y h
+    (m : H ≃ₐ[Qbar] H) (nearCurve j₀) (nearCurve_map_of_mem_monodromy j₀ m.property) x y h
 
 open scoped Classical in
 /-- The action on subgroups of the nearby curve's point group induced by monodromy transport. -/

@@ -237,6 +237,9 @@ theorem algebraMap_rat_comm (q : ℚ) :
   RingHom.congr_fun (RingHom.ext_rat (σr.toRingHom.comp (algebraMap ℚ (HahnSeries ℚ K)))
     (algebraMap ℚ (HahnSeries ℚ K))) q
 
+-- `HahnSeries ℚ K ≃ₐ[ℚ] HahnSeries ℚ K` uses the scalar action of the algebra structure.
+attribute [local instance 2000] Algebra.toSMul Algebra.toModule
+
 noncomputable def toRatAlgEquiv : HahnSeries ℚ K ≃ₐ[ℚ] HahnSeries ℚ K :=
   AlgEquiv.ofCommutes (e := σr) (algebraMap_rat_comm σr)
 
@@ -282,7 +285,8 @@ theorem mem_inertiaSubgroup :
     intro q hq
     rw [HahnSeries.coeff_sub, HahnSeries.C_apply, HahnSeries.coeff_single]
     rcases lt_or_eq_of_le hq with hq' | rfl
-    · rw [(nonneg_orderTop_iff.mp (mem_puiseuxVal_iff.mp a.2)) q hq', ite_eq_right (ne_of_lt hq')]
+    · rw [(nonneg_orderTop_iff.mp (mem_puiseuxVal_iff.mp a.property)) q hq',
+          ite_eq_right (ne_of_lt hq')]
       simp
     · simp [ha0]
   have heq : σr (a : HahnSeries ℚ K) - (a : HahnSeries ℚ K) = σr ((a : HahnSeries ℚ K) -

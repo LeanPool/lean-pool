@@ -144,7 +144,7 @@ theorem finrankAlong_eq_finrank_fieldRange (φ : A →ₐ[K] B) :
 theorem finrank_toSubfield_eq {L : Type*} [Field L] [Algebra K L] (E : IntermediateField K L) :
     Module.finrank E.toSubfield L = Module.finrank E L :=
   Algebra.finrank_eq_of_equiv_equiv
-    (⟨⟨fun x => ⟨x.1, x.2⟩, fun x => ⟨x.1, x.2⟩, fun _ => rfl, fun _ => rfl⟩,
+    (⟨⟨fun x => ⟨x.val, x.property⟩, fun x => ⟨x.val, x.property⟩, fun _ => rfl, fun _ => rfl⟩,
       fun _ _ => rfl, fun _ _ => rfl⟩ : E.toSubfield ≃+* E)
     (RingEquiv.refl L) (by ext x; rfl)
 
@@ -329,7 +329,8 @@ theorem mem_fixedPoints_iff (f : V₀.FunctionField) :
   · intro hf T hT
     exact hf (Multiplicative.ofAdd (⟨T, hT⟩ : (φ.pointHom hNφ).ker))
   · intro hf g
-    exact hf ((Multiplicative.toAdd g : (φ.pointHom hNφ).ker) : V₀.Point) (Multiplicative.toAdd g).2
+    exact hf ((Multiplicative.toAdd g : (φ.pointHom hNφ).ker) : V₀.Point)
+        (Multiplicative.toAdd g).property
 
 theorem τ_comp_eq_of_ker {V : WeierstrassCurve.Affine F} [GenusOnePlaceGate V]
     [AbelTheorem V]

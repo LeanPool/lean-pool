@@ -98,18 +98,18 @@ section Gen
 variable (E : WeierstrassCurve H) {p : ℕ}
 
 /-- Choose a generator of the specified cyclic subgroup with exact order equal to its level. -/
-def cycSubGen (G : CycSubH E p) : E.toAffine.Point := Classical.choose G.2
+def cycSubGen (G : CycSubH E p) : E.toAffine.Point := Classical.choose G.property
 
 open scoped Classical in
 theorem addOrderOf_cycSubGen (G : CycSubH E p) : addOrderOf (cycSubGen E G) = p :=
-  (Classical.choose_spec G.2).1
+  (Classical.choose_spec G.property).1
 
 open scoped Classical in
 theorem coe_eq_zmultiples_cycSubGen (G : CycSubH E p) :
-    G.1 = AddSubgroup.zmultiples (cycSubGen E G) :=
-  (Classical.choose_spec G.2).2
+    G.val = AddSubgroup.zmultiples (cycSubGen E G) :=
+  (Classical.choose_spec G.property).2
 
-theorem CycSubH.ext {G G' : CycSubH E p} (h : G.1 = G'.1) : G = G' := Subtype.ext h
+theorem CycSubH.ext {G G' : CycSubH E p} (h : G.val = G'.val) : G = G' := Subtype.ext h
 
 open scoped Classical in
 /-- The coordinate pairs of the first half of the nonzero multiples of the chosen cyclic-subgroup
@@ -156,7 +156,7 @@ def cycSubRoot (hp2 : p ≠ 2) (data : ModularPolynomialData p) (G : CycSubH E p
       (isElliptic_veluQuotient_cycSubSummingSet E hp2 G).isUnit.ne_zero⟩
 
 theorem cycSubRoot_coe (hp2 : p ≠ 2) (data : ModularPolynomialData p) (G : CycSubH E p) :
-    (cycSubRoot E hp2 data G).1 =
+    (cycSubRoot E hp2 data G).val =
       @WeierstrassCurve.j H _ (E.veluQuotient (cycSubSummingSet E G))
         (isElliptic_veluQuotient_cycSubSummingSet E hp2 G) := rfl
 

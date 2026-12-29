@@ -262,7 +262,8 @@ theorem coeff_eq_zero_of_T_zpow_fixed {m : ℤ} (hm : m ≠ 0) (P : Vn n)
     AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) ℂ) d = 0 := by
   classical
   by_contra hne
-  have hPh : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n := (mem_homogeneousSubmodule n _).mp P.2
+  have hPh : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n :=
+      (mem_homogeneousSubmodule n _).mp P.property
   have hdeg : d 0 + d 1 = n := by
     have hw := hPh hne
     have hdeg' : d.degree = n := by rw [Finsupp.degree_eq_weight_one]; exact hw
@@ -306,7 +307,7 @@ theorem eq_of_T_zpow_fixed {m : ℤ} (hm : m ≠ 0) (P : Vn n) (hP : ρ n (Modul
   · by_cases hd1 : d 1 = 0
     · by_contra hne
       have hPh : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n :=
-        (mem_homogeneousSubmodule n _).mp P.2
+        (mem_homogeneousSubmodule n _).mp P.property
       have hw := hPh hne
       have hdeg' : d.degree = n := by rw [Finsupp.degree_eq_weight_one]; exact hw
       rw [Finsupp.degree_eq_sum, Fin.sum_univ_two, hd1, add_zero] at hdeg'

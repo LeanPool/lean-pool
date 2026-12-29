@@ -98,7 +98,7 @@ theorem hahnTwistFun_single (χ : Multiplicative ℚ →* Rˣ) (a : ℚ) (r : R)
 
 -- `AlgEquiv` only asks for a scalar action. Take the one of the `R`-algebra structure, the
 -- structure that algebra homomorphisms into Hahn series use.
-attribute [local instance 2000] Algebra.toSMul
+attribute [local instance 2000] Algebra.toSMul Algebra.toModule
 
 /-- The coefficient-twisting algebra automorphism associated to a character. -/
 def hahnTwist (χ : Multiplicative ℚ →* Rˣ) : HahnSeries ℚ R ≃ₐ[R] HahnSeries ℚ R where

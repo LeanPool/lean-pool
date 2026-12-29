@@ -93,7 +93,7 @@ theorem count_spanSingleton (w : HeightOneSpectrum R) {f : L} (hf : f ≠ 0) :
   have hn : n ≠ 0 := by
     rintro rfl
     exact hf (IsLocalization.mk'_zero (M := R⁰) (S := L) d)
-  have hd : (d : R) ≠ 0 := nonZeroDivisors.ne_zero d.2
+  have hd : (d : R) ≠ 0 := nonZeroDivisors.ne_zero d.property
   have hI : FractionalIdeal.spanSingleton R⁰ (IsLocalization.mk' L n d) =
       FractionalIdeal.spanSingleton R⁰ ((algebraMap R L) (d : R))⁻¹
         * ↑(Ideal.span {n} : Ideal R) := by

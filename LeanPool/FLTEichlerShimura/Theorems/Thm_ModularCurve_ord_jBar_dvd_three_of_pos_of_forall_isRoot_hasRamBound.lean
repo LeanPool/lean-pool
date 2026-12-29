@@ -239,7 +239,7 @@ private theorem engine_generic (N : ℕ) [NeZero N] (data : ModularPolynomialDat
           refine ⟨algebraMap (Polynomial (AlgebraicClosure ℚ))
             (RatFunc (AlgebraicClosure ℚ)) Polynomial.X, ?_⟩
           rw [hlift_alg, Polynomial.aeval_X]
-        exact hrange c.2
+        exact hrange c.property
       obtain ⟨c', hc'⟩ := hc
       have hcc : c • y = c' • y := by
         change (c : ↥(laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))) * y =
