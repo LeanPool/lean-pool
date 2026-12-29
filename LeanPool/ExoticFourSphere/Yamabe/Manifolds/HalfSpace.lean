@@ -269,7 +269,8 @@ lemma exists_cle_functional {K L : E →L[ℝ] ℝ} (hK : K ≠ 0) (hL : L ≠ 0
     convert zero_smul ℝ v using 2
     field_simp
     ring
-  exact ⟨.equivOfInverse (f K L) (f L K) (hi hKv hLv) (hi hLv hKv), hf hLv⟩
+  exact ⟨.ofContinuousLinearMap (f K L) (f L K) (ContinuousLinearMap.ext (hi hLv hKv))
+    (ContinuousLinearMap.ext (hi hKv hLv)), hf hLv⟩
 
 section
 

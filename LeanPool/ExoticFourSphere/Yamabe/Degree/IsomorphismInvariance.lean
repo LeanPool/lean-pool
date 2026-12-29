@@ -129,7 +129,8 @@ private lemma dlie_left : LeftInverse e.inverseHom.dLie e.groupHom.dLie := by
   exact fun z => DFunLike.congr_fun he z
 
 private def groupEquiv : Lie G ≃L[ℝ] Lie G' :=
-  ContinuousLinearEquiv.equivOfInverse _ _ e.dlie_left e.inverse.dlie_left
+  ContinuousLinearEquiv.ofContinuousLinearMap _ _ (ContinuousLinearMap.ext e.inverse.dlie_left)
+    (ContinuousLinearMap.ext e.dlie_left)
 
 omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] in
 private lemma pairIso' {x : X} {x' : X'} (h : e.domainEquiv x = x') :

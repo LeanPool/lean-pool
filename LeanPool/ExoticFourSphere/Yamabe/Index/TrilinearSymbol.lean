@@ -109,9 +109,13 @@ private def cutRep (R : SpinGaugeGroup →G (Spinor ≃L[ℝ] Spinor))
     rw [hi, hi, hi, map_mul]
     rfl
   exact {
-    toFun := fun k => .equivOfInverse (f k) (f k⁻¹)
-      (fun x => by rw [← mul, inv_mul_cancel, one])
-      (fun x => by rw [← mul, mul_inv_cancel, one])
+    toFun := fun k => .ofContinuousLinearMap (f k) (f k⁻¹)
+      (ContinuousLinearMap.ext fun x => by
+        change f k (f k⁻¹ x) = x
+        rw [← mul, mul_inv_cancel, one])
+      (ContinuousLinearMap.ext fun x => by
+        change f k⁻¹ (f k x) = x
+        rw [← mul, inv_mul_cancel, one])
     map_one' := ContinuousLinearEquiv.ext <| funext one
     map_mul' := fun k l => ContinuousLinearEquiv.ext <| funext (mul k l)
     smooth' := smooth_cle_iff.mpr (R.smooth.cle_coe.clm cut) }

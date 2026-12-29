@@ -9,6 +9,7 @@ module
 
 public import LeanPool.FixedSunPlanetaryKAM.Planetary.WeakKAM.Data
 public import LeanPool.FixedSunPlanetaryKAM.Head.DerivativeBounds
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-! # Part 11a, initial remainder (`initial`)
 
@@ -138,7 +139,7 @@ theorem selectionInitial_taylor (d : SelectionData n) {t₀ s₀ : ℝ} (ht' : t
   have hB : ∀ s : ℝ, HasDerivAt (fun s : ℝ => c / 2 * s ^ 2) (c * s) s := by
     intro s
     convert (hasDerivAt_pow 2 s).const_mul (c / 2) using 1
-    simp; ring
+    simp
   have hres := image_norm_le_of_norm_deriv_right_le_deriv_boundary hcont hderiv
     (B := fun s : ℝ => c / 2 * s ^ 2) (B' := fun s => c * s)
     (by simp [φ]) hB (by
