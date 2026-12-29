@@ -169,8 +169,8 @@ lemma Γ2_c_eq_zero (A : Γ 2) (h : A.val 1 0 = 0) : A ∈ Subgroup.closure {α,
       exact property.2.1
     cases ha with
     | inl h_1 =>
-      have h11 : val.val 1 1 = 1 := by have :=
-          val.property; rw [Matrix.det_fin_two] at this; simp_all
+      have h11 : val.val 1 1 = 1 := by
+        have := val.property; rw [Matrix.det_fin_two] at this; simp_all
       have h_alpha_k : val = α ^ k := by
         refine Subtype.ext ?_
         rw [α_zpow_val]

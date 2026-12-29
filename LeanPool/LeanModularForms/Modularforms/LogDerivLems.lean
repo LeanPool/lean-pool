@@ -50,8 +50,8 @@ theorem logDeriv_tprod_eq_tsum2 {s : Set ℂ} (hs : IsOpen s) (x : s) (f : ℕ �
       enter [1]
       ext n
       rw [← logDeriv_fun_prod (by intro i hi; apply hf i)
-        (by intro i hi; apply (hd i x x.property).differentiableAt; exact IsOpen.mem_nhds hs
-            x.property)]
+        (by intro i hi; apply (hd i x x.property).differentiableAt
+            exact IsOpen.mem_nhds hs x.property)]
     exact HT
 
 
@@ -70,8 +70,8 @@ theorem logDeriv_tprod_eq_tsumold {s : Set ℂ} (hs : IsOpen s) (x : s) (f : ℕ
         enter [1]
         ext n
         rw [← logDeriv_prod (by intro i hi; apply hf i)
-          (by intro i hi; apply (hd i x x.property).differentiableAt; exact IsOpen.mem_nhds hs
-              x.property)]
+          (by intro i hi; apply (hd i x x.property).differentiableAt
+              exact IsOpen.mem_nhds hs x.property)]
       apply HT.congr
       intro m
       congr

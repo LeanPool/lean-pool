@@ -147,7 +147,8 @@ lemma aus (a b : ℂ) : a + b ≠ 0 ↔ a ≠ -b :=
   Iff.ne (Iff.symm eq_neg_iff_add_eq_zero)
 
 lemma pnat_inv_sub_squares (z : ℍ) :
-  (fun n : ℕ+ => 1 / ((z : ℂ) - n) + 1 / (z + n)) = fun n : ℕ+ => 2 * z.1 * (1 / (z ^ 2 - n ^ 2)):=
+  (fun n : ℕ+ => 1 / ((z : ℂ) - n) + 1 / (z + n)) = fun n : ℕ+ => 2 * z.coe *
+      (1 / (z ^ 2 - n ^ 2)):=
   by
   funext n
   field_simp
@@ -408,7 +409,7 @@ lemma summable_pain (z : ℍ) (i : ℤ) :
   rw [← Finset.summable_compl_iff (s := {0})]
   have h1 : (fun m : { x // x ∉ ({0} : Finset ℤ) } ↦ 1 / ((m : ℂ) * ↑z + ↑i) - 1 / (↑m * ↑z + ↑i +
     1)) =
-    (fun m : { x // x ∉ ({0} : Finset ℤ) } ↦ 1 / (((m.1 : ℂ) * ↑z + ↑i)*((m : ℂ) * ↑z + ↑i + 1)))
+    (fun m : { x // x ∉ ({0} : Finset ℤ) } ↦ 1 / (((m.val : ℂ) * ↑z + ↑i)*((m : ℂ) * ↑z + ↑i + 1)))
     := by
     funext m
     rw [div_sub_div]
@@ -564,8 +565,8 @@ lemma G_2_alt_summable_δ (z : ℍ) : Summable fun (m : Fin 2 → ℤ) =>
     apply this.congr
     intro b
     simp only [Fin.isValue, left_eq_add] at *
-    have hb1 : b.1 ≠ ![0, 0] := by aesop
-    have hb2 : b.1 ≠ ![0, -1] := by aesop
+    have hb1 : b.val ≠ ![0, 0] := by aesop
+    have hb2 : b.val ≠ ![0, -1] := by aesop
     simp only [δ, Fin.isValue, Int.reduceNeg]
     split_ifs with h1 h2
     · exfalso
@@ -689,7 +690,7 @@ theorem summable_3 (m : ℕ) (y : {z : ℂ | 0 < z.im}) :
   by_cases hm : m = 0
   · simp_rw [hm]
     simp
-    have := lhs_summable (⟨y, y.2⟩ : ℍ)
+    have := lhs_summable (⟨y, y.property⟩ : ℍ)
     simpa using this
   have hm2 : 2 ≤ m + 1 := by
     have : 1 ≤ m := by apply Nat.one_le_iff_ne_zero.mpr hm;
@@ -697,10 +698,10 @@ theorem summable_3 (m : ℕ) (y : {z : ℂ | 0 < z.im}) :
   simp_rw [← mul_add]
   rw [summable_mul_left_iff]
   · apply Summable.add
-    · have h0 := summable_1 m (⟨y, y.2⟩ : ℍ) (by linarith)
+    · have h0 := summable_1 m (⟨y, y.property⟩ : ℍ) (by linarith)
       simp only [Nat.reduceLeDiff, one_div] at *
       apply h0.subtype
-    have h1 := summable_2 m (⟨y, y.2⟩ : ℍ) (by linarith)
+    have h1 := summable_2 m (⟨y, y.property⟩ : ℍ) (by linarith)
     simp only [Nat.reduceLeDiff, one_div] at *
     apply h1.subtype
   simp [Nat.factorial_ne_zero]
@@ -723,7 +724,7 @@ theorem summable_iter_derv' (k : ℕ) (y : ℍ') :
       congr
       ring]
   apply summable_norm_pow_mul_geometric_of_norm_lt_one
-  have := exp_upperHalfPlane_lt_one (⟨y, y.2⟩ : ℍ)
+  have := exp_upperHalfPlane_lt_one (⟨y, y.property⟩ : ℍ)
   simp only [gt_iff_lt] at *
   simp_rw [← mul_assoc] at *
   exact this
@@ -798,7 +799,7 @@ theorem summable_auxil_1 (k : ℕ) (z : ℍ) :
         intro i hi
         simp only [Nat.mem_divisors, ne_eq, PNat.ne_zero, not_false_eq_true, and_true] at hi
         gcongr
-        · apply Nat.le_of_dvd b.2 hi
+        · apply Nat.le_of_dvd b.property hi
         apply le_of_eq
         have hni : (i : ℂ) * (b / i : ℕ) = b := by
           norm_cast
@@ -852,7 +853,7 @@ theorem exp_series_ite_deriv_uexp2 (k : ℕ) (x : {z : ℂ | 0 < z.im}) :
     · exact isOpen_lt (by
       exact continuous_const) (by
       exact Complex.continuous_im)
-    · exact x.2
+    · exact x.property
     · intro y hy
       apply Summable.congr (summable_iter_derv' k ⟨y, hy⟩)
       intro b
@@ -874,7 +875,7 @@ theorem exp_series_ite_deriv_uexp'' (k : ℕ) (x : {z : ℂ | 0 < z.im}) :
   rw [exp_series_ite_deriv_uexp2 k x]
   apply tsum_congr
   intro b
-  apply exp_iter_deriv_within k b x.2
+  apply exp_iter_deriv_within k b x.property
 
 theorem exp_series_ite_deriv_uexp''' (k : ℕ) :
     EqOn (iteratedDerivWithin k (fun z => ∑' n : ℕ, Complex.exp (2 * ↑π * Complex.I * n * z)) ℍ')
@@ -909,7 +910,7 @@ theorem tsum_uexp_contDiffOn (k : ℕ) :
   rw [derivWithin_fun_mul (differentiableWithinAt_const _) hd.cexp,
     derivWithin_cexp hd (upper_half_plane_isOpen.uniqueDiffOn _ <| by aesop),
     derivWithin_const_mul _ differentiableWithinAt_id]
-  simp only [derivWithin_fun_const, Pi.zero_apply, zero_mul, zero_add, Complex.norm_mul, norm_pow,
+  simp only [derivWithin_fun_const, zero_mul, zero_add, Complex.norm_mul, norm_pow,
     norm_ofNat, norm_real, Real.norm_eq_abs, norm_I, mul_one, RCLike.norm_natCast]
   have hr : derivWithin (fun y ↦ y) ℍ' ↑r = 1 := by
     apply derivWithin_id
@@ -928,16 +929,16 @@ theorem iter_der_within_add (k : ℕ+) (x : {z : ℂ | 0 < z.im}) :
   rw [iteratedDerivWithin_const_sub (PNat.pos k)]
   simp only [smul_eq_mul, neg_mul]
   rw [iteratedDerivWithin_fun_neg,
-    iteratedDerivWithin_const_mul x.2 <| IsOpen.uniqueDiffOn upper_half_plane_isOpen]
+    iteratedDerivWithin_const_mul x.property <| IsOpen.uniqueDiffOn upper_half_plane_isOpen]
   · congr
     have := exp_series_ite_deriv_uexp2 k x
     rw [this]
     apply tsum_congr
     intro b
-    have := exp_iter_deriv_within k b x.2
+    have := exp_iter_deriv_within k b x.property
     simpa using this
   apply tsum_uexp_contDiffOn k
-  exact x.2
+  exact x.property
 
 theorem iter_exp_eqOn (k : ℕ+) :
     EqOn
@@ -954,7 +955,7 @@ theorem iter_exp_eqOn (k : ℕ+) :
 theorem summable_iter_aut (k : ℕ) (z : ℍ) :
     Summable fun n : ℕ+ => iteratedDerivWithin k (fun z : ℂ => 1 / (z - n) + 1 / (z + n))
       {z : ℂ | 0 < z.im} z := by
-  have := fun d : ℕ+ => iter_div_aut_add d k z.2
+  have := fun d : ℕ+ => iter_div_aut_add d k z.coe_im_pos
   simp only [Int.cast_natCast, one_div, Pi.add_apply] at *
   have ht := (summable_congr (L := SummationFilter.unconditional _) this).2 ?_
   · norm_cast at *
@@ -993,7 +994,7 @@ lemma sub_bound (s : ℍ) (A B : ℝ) (hB : 0 < B) (hs : s ∈ verticalStrip A B
     simp only [Fin.isValue, Matrix.cons_val_zero, isUnit_one, Int.natAbs_of_isUnit,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Int.natAbs_neg, Int.natAbs_natCast,
       Nat.cast_max, Nat.cast_one]
-    rw [max_eq_right (by exact_mod_cast n.2)]
+    rw [max_eq_right (by exact_mod_cast n.property)]
   have habs : |r (⟨⟨A, B⟩, hB⟩ : ℍ)| = r ⟨⟨A, B⟩, hB⟩ :=
     abs_of_nonneg (EisensteinSeries.r_pos _).le
   rw [hnorm] at this
@@ -1023,7 +1024,7 @@ lemma add_bound (s : ℍ) (A B : ℝ) (hB : 0 < B) (hs : s ∈ verticalStrip A B
     simp only [Fin.isValue, Matrix.cons_val_zero, isUnit_one, Int.natAbs_of_isUnit,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Int.natAbs_natCast,
       Nat.cast_max, Nat.cast_one]
-    rw [max_eq_right (by exact_mod_cast n.2)]
+    rw [max_eq_right (by exact_mod_cast n.property)]
   have habs : |r (⟨⟨A, B⟩, hB⟩ : ℍ)| = r ⟨⟨A, B⟩, hB⟩ :=
     abs_of_nonneg (EisensteinSeries.r_pos _).le
   rw [hnorm] at this
@@ -1064,15 +1065,15 @@ theorem aut_bound_on_comp (K : Set ℍ) (hk2 : IsCompact K) (k : ℕ) :
       apply this.subtype
     intro n s
     rw [← iteratedDerivWithin_succ]
-    have HT := iter_div_aut_add n (k + 1) s.1.2
+    have HT := iter_div_aut_add n (k + 1) s.val.coe_im_pos
     simp only [Int.cast_natCast, one_div, Pi.add_apply] at HT
     rw [HT]
     apply le_trans (norm_add_le _ _)
     simp_rw [mul_assoc]
     rw [two_mul]
     apply add_le_add
-    · simpa using sub_bound s.1 A B hB (hAB s.2) k n
-    · simpa using add_bound s.1 A B hB (hAB s.2) k n
+    · simpa using sub_bound s.val A B hB (hAB s.property) k n
+    · simpa using add_bound s.val A B hB (hAB s.property) k n
   refine ⟨fun _ => 0, summable_zero, ?_⟩
   intro n
   rw [not_nonempty_iff_eq_empty] at h1
@@ -1134,16 +1135,16 @@ theorem aut_series_ite_deriv_uexp2 (k : ℕ) (x : ℍ) :
     · refine isOpen_lt ?_ ?_
       · exact continuous_const
       · exact Complex.continuous_im
-    · simpa using x.2
+    · simpa using x.coe_im_pos
     · intro y hy
       simpa using summable_iter_aut k ⟨y, hy⟩
     · intro K hK hK2
-      let toUpper : K → ℍ := fun z => ⟨z, by simpa using hK z.2⟩
+      let toUpper : K → ℍ := fun z => ⟨z, by simpa using hK z.property⟩
       let K2 : Set ℍ := Set.image toUpper univ
       have htoUpper : Continuous toUpper := by
         simpa [toUpper] using
           (Continuous.upperHalfPlaneMk (f := fun z : K => (z : ℂ)) continuous_subtypeVal
-            (fun z => by simpa using hK z.2))
+            (fun z => by simpa using hK z.property))
       have hKK2 : IsCompact K2 := by
         have hK2' : IsCompact (Set.univ : Set K) := isCompact_iff_isCompact_univ.mp hK2
         simpa [K2, toUpper] using hK2'.image htoUpper
@@ -1163,7 +1164,7 @@ theorem tsum_ider_der_eq (k : ℕ) (x : {z : ℂ | 0 < z.im}) :
   by
   apply tsum_congr
   intro b
-  have h2 := iter_div_aut_add b k x.2
+  have h2 := iter_div_aut_add b k x.property
   simpa using h2
 
 
@@ -1196,12 +1197,12 @@ theorem tsum_aexp_contDiffOn (k : ℕ) :
   · intro y hy
     apply summable_3 m ⟨y, hy⟩
   · intro K hK1 hK2
-    let toUpper : K → ℍ := fun z => ⟨z, by simpa using hK1 z.2⟩
+    let toUpper : K → ℍ := fun z => ⟨z, by simpa using hK1 z.property⟩
     let K2 : Set ℍ := Set.image toUpper univ
     have htoUpper : Continuous toUpper := by
       simpa [toUpper] using
         (Continuous.upperHalfPlaneMk (f := fun z : K => (z : ℂ)) continuous_subtypeVal
-          (fun z => by simpa using hK1 z.2))
+          (fun z => by simpa using hK1 z.property))
     have hKK2 : IsCompact K2 := by
       have hK2' : IsCompact (Set.univ : Set K) := isCompact_iff_isCompact_univ.mp hK2
       simpa [K2, toUpper] using hK2'.image htoUpper
@@ -1220,15 +1221,15 @@ theorem tsum_aexp_contDiffOn (k : ℕ) :
       intro v hv
       have h22 := h21 hv
       simp_all
-    have hss : s.1 ∈ {z : ℂ | 0 < z.im} := by simpa using hK1 s.2
+    have hss : s.val ∈ {z : ℂ | 0 < z.im} := by simpa using hK1 s.property
     have h21 := (iter_div_aut_add n m).symm hss
     simpa using h21
   intro n r
   have:= (diff_on_aux m n)
-  have hN : {z : ℂ | 0 < z.im} ∈ 𝓝 r.1 := by
+  have hN : {z : ℂ | 0 < z.im} ∈ 𝓝 r.val := by
     refine IsOpen.mem_nhds ?_ ?_
     · apply isOpen_lt (by exact continuous_const) (by exact Complex.continuous_im)
-    apply r.2
+    apply r.property
   apply DifferentiableOn.differentiableAt _ hN
   simp only [Nat.cast_le, one_div, mem_ofPred_eq] at *
   apply this
@@ -1240,13 +1241,13 @@ theorem aux_iter_der_tsum (k : ℕ) (hk : 1 ≤ k) (x : ℍ) :
           z.im} x =
       (-1) ^ (k : ℕ) * (k : ℕ)! * ∑' n : ℤ, 1 / ((x : ℂ) + n) ^ (k + 1 : ℕ) := by
   rw [iteratedDerivWithin_add ?_ ?_]
-  · have h1 := aut_iter_deriv 0 k x.2
+  · have h1 := aut_iter_deriv 0 k x.coe_im_pos
     simp only [Int.cast_zero, add_zero, one_div] at *
     rw [h1]
     have := aut_series_ite_deriv_uexp2 k x
     simp only [one_div] at *
     rw [this]
-    have h2 := tsum_ider_der_eq k ⟨x, x.2⟩
+    have h2 := tsum_ider_der_eq k ⟨x, x.coe_im_pos⟩
     simp only [one_div] at h2
     rw [h2, tsum_int_eq_zero_add_tsum_pnat]
     · simp only [Int.cast_zero, add_zero, Int.cast_natCast, Int.cast_neg]
@@ -1280,10 +1281,10 @@ theorem aux_iter_der_tsum (k : ℕ) (hk : 1 ≤ k) (x : ℍ) :
   · have := (aut_contDiffOn 0 k)
     simp only [Int.cast_zero, sub_zero, one_div] at *
     apply this.contDiffWithinAt
-    exact x.2
+    exact x.coe_im_pos
   · apply tsum_aexp_contDiffOn k
-    exact x.2
-  · exact x.2
+    exact x.coe_im_pos
+  · exact x.coe_im_pos
   · refine IsOpen.uniqueDiffOn ?_
     refine isOpen_lt ?_ ?_
     · exact continuous_const
@@ -1372,7 +1373,7 @@ theorem q_exp_iden (k : ℕ) (hk : 2 ≤ k) (z : ℍ) :
     ∑' d : ℤ, 1 / ((z : ℂ) + d) ^ k =
       (-2 * ↑π * Complex.I) ^ k / (k - 1)! * ∑' n : ℕ+, n ^ ((k - 1)) * Complex.exp (2 * ↑π *
         Complex.I * z * n) := by
-  have := q_exp_iden'' k hk z.2
+  have := q_exp_iden'' k hk z.coe_im_pos
   have hkk : 1 ≤ (k: ℤ) := by linarith only [hk]
   simp only [one_div, neg_mul, Nat.one_le_cast] at *
   have hk2 : (-1 : ℂ) ^ ((k - 1)) * (k - 1)! ≠ 0 := by
