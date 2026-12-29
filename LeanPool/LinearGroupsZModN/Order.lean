@@ -126,6 +126,13 @@ section ClosedForm
 
 variable {n N : ℕ}
 
+/-- The order of `GL(n, 𝔽_p)`, from `Matrix.card_GL_field`. -/
+private theorem card_GL_zmod_prime (n p : ℕ) [Fact p.Prime] :
+    Nat.card (GL (Fin n) (ZMod p)) = ∏ i : Fin n, (p ^ n - p ^ (i : ℕ)) := by
+  have h := card_GL_field (𝔽 := ZMod p) n
+  rw [ZMod.card] at h
+  exact h
+
 /-- **`|GL(n, ℤ/N)|` as a product over the primes dividing `N`:**
 `|GL(n, ℤ/N)| = ∏_{p ∣ N} p ^ ((v_p(N) - 1) n²) ∏_{i < n} (pⁿ - pⁱ)` for `N ≥ 1`. -/
 theorem card_GL_zmod_eq_prod (hN : N ≠ 0) :
@@ -138,8 +145,7 @@ theorem card_GL_zmod_eq_prod (hN : N ≠ 0) :
   refine Finset.prod_congr rfl fun p hp ↦ ?_
   have : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
   rw [card_GL_zmod_prime_pow (Finsupp.mem_support_iff.mp
-    (Nat.support_factorization N ▸ hp)),
-    show Nat.card (GL (Fin n) (ZMod p)) = _ from card_GL_field n, ZMod.card, Fintype.card_fin]
+    (Nat.support_factorization N ▸ hp)), card_GL_zmod_prime, Fintype.card_fin]
 
 /-- **`|SL(n, ℤ/N)|` as a product over the primes dividing `N`:**
 `|SL(n, ℤ/N)| = ∏_{p ∣ N} p ^ ((v_p(N) - 1) (n² - 1)) |SL(n, 𝔽_p)|` for `N ≥ 1` and `n ≥ 1`. -/
