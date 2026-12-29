@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.Rigidity.CasimirBound
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.Holomorphic.MinorEquivariance

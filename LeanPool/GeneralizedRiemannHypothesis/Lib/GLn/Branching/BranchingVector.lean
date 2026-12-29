@@ -6,11 +6,13 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Algebra.AffineMonoid.UniqueSums
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Analysis.CStarAlgebra.Exponential
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 public import Mathlib.LinearAlgebra.Matrix.Integer
+public import Mathlib.LinearAlgebra.Matrix.Vec
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.LinearAlgebra.SubmersionZero
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.Witt.FrameAction
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.GLn.SchurModule.Gram

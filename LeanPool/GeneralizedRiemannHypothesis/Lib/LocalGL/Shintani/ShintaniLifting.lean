@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Green.LabelIdempotents
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

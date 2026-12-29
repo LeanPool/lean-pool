@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Data.Fin.Tuple.Sort
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.CuspForms.Petersson
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.MixedModel.AdaptedSplitting
 

@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Star.Orthogonal
 public import Mathlib.Analysis.Convex.Integral
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.CuspForms.RealConvolution
 

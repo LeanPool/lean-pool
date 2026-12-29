@@ -141,7 +141,7 @@ lemma riemannForm_swap : B.riemannForm v u = -B.riemannForm u v := by simp
 @[simp] lemma riemannForm_self : B.riemannForm u u = 0 := by simp
 
 lemma eq_zero_of_exp_eq_one {W} [AddCommGroup W] [Module ℝ W] (φ : W →ₗ[ℝ] ℝ) : (∀ x,
-  (𝐞 (φ x)).1 = 1) → φ = 0 := by grind [(φ.surjective · 2⁻¹).mt, coe_fourierChar_eq_exp,
+  (𝐞 (φ x)).val = 1) → φ = 0 := by grind [(φ.surjective · 2⁻¹).mt, coe_fourierChar_eq_exp,
   exp_pi_mul_I, ofReal_inv, ofReal_ofNat 2]
 
 @[simp] lemma thetaShift_zero : B.thetaShift 0 f = f := by simp
@@ -200,7 +200,8 @@ lemma IsAppellHumbert.ne_zero : l ∈ L → χ l ≠ 0 := by grind [IsAppellHumb
 
 lemma IsAppellHumbert.le_dualLattice : L ≤ B.dualLattice := fun l _ _
   _ ↦ by
-  have := hB.3 l; have := @hB.ne_zero; simp_all [riemannForm_swap l, add_comm l, ← ofReal_intCast]
+  have := hB.semicharacter l; have := @hB.ne_zero; simp_all [riemannForm_swap l, add_comm l,
+      ← ofReal_intCast]
 
 lemma IsAppellHumbert.exp_riemannForm_pow_eq_one {n m b} : n • a ∈ L → m • b ∈ L →
   exp (π * I * B.riemannForm a b) ^ (2 * n * m) = 1 :=
@@ -236,7 +237,7 @@ include ha in lemma IsAppellHumbert.thetaShift_mem_of_dual : B.thetaShift a f �
 /-- For Appell–Humbert data and a in the dual lattice of L, the twisted translation `thetaShift` by
 a, as an endomorphism of the theta functions of type (B, χ). -/
 abbrev IsAppellHumbert.thetaShiftEnd (a : B.dualLattice) := (B.thetaShift a).restrict fun _ ↦
-  hB.thetaShift_mem_of_dual a.2
+  hB.thetaShift_mem_of_dual a.property
 
 omit hB
 
@@ -265,8 +266,8 @@ lemma exists_lie_exponential {G V} [AddCommGroup G] [TopologicalSpace G] [IsTopo
     (g' := .coprod 1 1) (by ext1 <;> simpa using! HasFDerivAt.unique (.comp 0
     (by exact hφ.differentiableAt.hasFDerivAt) (ContinuousLinearMap.hasFDerivAt _)) ((hasFDerivAt_id
     0).congr_of_eventuallyEq (H.mono (by aesop))))
-  let T v x := ∃ b : ℕ → _, Tendsto (fun n ↦ @n.cast ℝ _ • b n) (of atTop).1 (𝓝 v) ∧ Tendsto
-    (fun n ↦ n • ψ (b n)) (of atTop).1 (𝓝 x)
+  let T v x := ∃ b : ℕ → _, Tendsto (fun n ↦ @n.cast ℝ _ • b n) (of atTop).toFilter (𝓝 v) ∧ Tendsto
+    (fun n ↦ n • ψ (b n)) (of atTop).toFilter (𝓝 x)
   have B {v w x y} : T v x → T w y → T ..
     | ⟨_, h, i⟩, ⟨_, k, j⟩ => have := (lim_zero _ u h).prodMk_nhds (lim_zero _ u k)
       ⟨_, by simpa [*] using (hasFDerivWithinAt_univ.2 (E.hasFDerivAt.restrictScalars ℝ)).lim this
@@ -308,9 +309,10 @@ lemma exists_lie_exponential {G V} [AddCommGroup G] [TopologicalSpace G] [IsTopo
     (a.hasStrictFDerivAt.map_nhds_eq_of_surj (by simp [D.fderiv])).ge)
   use e, {toDiscreteTopology := ((Metric.mem_nhdsWithin_iff.1 (D.eventually_ne ⟨1, .id⟩)).elim
     fun _ h ↦ .of_forall_le_norm h.1 fun y k ↦ by_contra (h.2 ⟨by simpa using ·, by simpa⟩ (congrArg
-    φ y.2))), span_top := eq_top_iff'.2 fun v ↦ by_contra (exists_le_ker_of_notMem · |>.rec fun l
+    φ y.property))), span_top := eq_top_iff'.2 fun v ↦
+    by_contra (exists_le_ker_of_notMem · |>.rec fun l
     ⟨_, k⟩ ↦ (mapClusterPt_zero_atTop_nsmul (e v)).frequently (M (image_mem_map
-    (l.toContinuousLinearMap.2.abs.continuousAt (gt_mem_nhds (by simpa : _ < |l v|))))) (.mono
+    (l.toContinuousLinearMap.cont.abs.continuousAt (gt_mem_nhds (by simpa : _ < |l v|))))) (.mono
     (mem_atTop 1) fun n a ⟨b, c, h⟩ ↦ by simp_all [l.sub_mem_ker_iff.1 (k (subset_span (by simp [h]
     : b - n • v ∈ _)))]))}, L, a, D, ⟨(quotient_finite_of_isOpen _ (isOpen_of_mem_nhds _ (M
     range_mem_map))).card_pos.ne'⟩, fun γ h k ↦ ⟨_, fun z ↦ Z hf ▸ Z ⟨_,

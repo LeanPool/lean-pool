@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.RingTheory.Smooth.AdicCompletion
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.ClassField.Places.CyclotomicCharacter
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.PadicHodge.PeriodRings.BdRPlus

@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.Periods.UnfoldingStep
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

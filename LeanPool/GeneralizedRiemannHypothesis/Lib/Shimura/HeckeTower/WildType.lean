@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Finset.Functor
 public import Mathlib.FieldTheory.Finite.Extension
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Shimura.Uniformisation.RiemannFormAdelic
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

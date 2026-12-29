@@ -218,7 +218,8 @@ lemma exists_ker_parameter {b : ℤ} (hb : x.baseHom (D.β - b) = 0) (co : IsCop
   choose S ι _ _ _ h₀ hι using exists_finite_kernel_ring F.2
   obtain ⟨⟨z', rfl⟩, _⟩ := hι z (by simp [mul_smul, *]), @free_of_flat_of_isLocalRing V S
   obtain ⟨γ, W, w⟩ := by simpa [Spec.map_surjective.exists] using homMk_surjective z'
-  let o : S →ₐ[V] k := ⟨.comp π γ.hom, by simp [W, algebraMap_toAlgebra]⟩
+  let o : S →ₐ[V] k :=
+    { toRingHom := .comp π γ.hom, commutes' := by simp [W, algebraMap_toAlgebra] }
   let p := specOver.map ((inlAlgHom V k k).comp o) ≫ ι
   have f T (v : T ⟶ _) := by simpa [-OverMorphism.ext_iff] using v ≫= h₀
   choose v₀ hu using specOver.map_bijective.2.exists.1 (hι (Z 1 + p) (by simp [p, *]))

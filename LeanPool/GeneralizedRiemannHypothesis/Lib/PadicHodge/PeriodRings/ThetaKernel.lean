@@ -45,7 +45,8 @@ lemma Ainf.isUnit_iff_isUnit_constantCoeff : IsUnit a ↔ IsUnit (constantCoeff 
 
 lemma Witt.exists_map_sub_mul_map_eq (F G : k →+* k) s (h : (F - constantCoeff s • ⇑G).Surjective) :
   ∃ b, map F b - s * map G b = a := mem_range_of_approx ((map F).toAddMonoidHom - .comp (.mulLeft s)
-  (map G).toAddMonoidHom) (map_natCast_smul _ (type_of% s) (type_of% s) p) id (·.1 0 |> h |>.imp'
+  (map G).toAddMonoidHom) (map_natCast_smul _ (type_of% s) (type_of% s) p) id
+  (·.coeff 0 |> h |>.imp'
   (teichmuller p) (by simp_all [← sub_eq_iff_eq_add', ← dvd_def, p_dvd_iff, map_sub, map_mul])) a
 
 open Ideal GRH.Witt Function RingHom PadicComplex Pi OFlat NeZero Fact SModEq IsUltrametricDist
@@ -57,7 +58,8 @@ lemma Witt.artin_schreier_witt [Nontrivial k] [h : IsAIC k] s a : ∃ y : WittVe
   frobenius y - s * y = a := frobenius_eq_map_frobenius p (R :=
   k) ▸ exists_map_sub_mul_map_eq _ 1 s (h.exists_pow_sub_mul_eq p _)
 
-lemma Witt.pow_dvd_sub_iff_coeff_eq {m} : p.cast ^ m ∣ a - c ↔ ∀ i < m, a.1 i = c.1 i := by rw [
+lemma Witt.pow_dvd_sub_iff_coeff_eq {m} : p.cast ^ m ∣ a - c ↔ ∀ i < m, a.coeff i = c.coeff i := by
+    rw [
   ← mem_span_singleton, mem_span_p_pow_iff_le_coeff_eq_zero, le_coeff_eq_iff_le_sub_coeff_eq_zero]
 
 lemma Witt.mem_span_pair_iff : a ∈ span {↑p, c} ↔ constantCoeff c ∣ constantCoeff a := by
@@ -165,7 +167,8 @@ variable {t g}
 
 lemma toWittResidue_smul_of_isFrob {m} (h : IsFrob (intQpBar p) (p ^ m) g⁻¹) a :
   toWittResidue ((ofAdd m, g) • a) = toWittResidue a := .symm (ext fun n ↦ sub_mem.2 fun u ↦
-  absurd (@(g • (a.1 n).untilt).1.induction_on _ _ _ (isClosed_imp (isOpen_closedBall 0 (ne 1))
+  absurd (@(g • (a.coeff n).untilt).val.induction_on _ _ _
+      (isClosed_imp (isOpen_closedBall 0 (ne 1))
   ((isClosed_ball 0 1).preimage (.fun_sub (continuous_const_smul g⁻¹) (continuous_pow _))))
   (by simpa [↓smul_coe_Cp, coe_eq, ← map_pow, ← map_sub] using! h.2) (by simp [← mem_OC]))
   (by simpa [untilt_frobGal_smul, OC.dvd_iff_norm_le] using (isUnit_iff_isUnit_constantCoeff.2
@@ -214,7 +217,7 @@ lemma mu_dvd_of_theta_frobEnd (h : ∀ j, theta (frobEnd^[j] a) = 0) : mu ∣ a 
     | simp only [Submodule.mem_iInf, mem_ker, coe_comp, coe_pow, Function.comp_apply,
         ← xi_mul_tau, map_mul]
   by_contra! ⟨a, h, this⟩; choose c e using (ValuationRing.dvd_total ..).resolve_left this
-  refine constantCoeff_mu_ne_zero ((c.isHausdorff_and_shiftDiff_surjective (by aesop)).1.1 _
+  refine constantCoeff_mu_ne_zero ((c.isHausdorff_and_shiftDiff_surjective (by aesop)).1.haus' _
     fun n ↦ ?_)
   grw [smodEq_span_pow_iff_dvd, @n.lt_pow_self p out]; clear this
   induction n generalizing a c with
@@ -254,7 +257,7 @@ lemma dvd_of_approx (ha : ¬IsUnit a) (hc : ¬IsUnit c) (hδ : ¬↑p ∣ δ) (h
 
 lemma Ainf.shiftDiff_surjective (h : ¬IsUnit a) : Surjective (shiftDiff Ainf a) := fun b ↦
   (@exists_map_sub_mul_map_eq p _ _ _ _ ⟨(bijective_frobenius ..).comp_left⟩
-    (WittVector.mk p (swap (b · |>.1))) 1
+    (WittVector.mk p (swap (b · |>.coeff))) 1
   (.pi (evalRingHom _ ·.succ)) (algebraMap _ _ a)
   (isHausdorff_and_shiftDiff_surjective (h ∘ isUnit_iff_isUnit_constantCoeff.2)).2).imp' _
   fun _ e ↦ funext (by simpa using! congr(($e).map <| evalRingHom _ ·))

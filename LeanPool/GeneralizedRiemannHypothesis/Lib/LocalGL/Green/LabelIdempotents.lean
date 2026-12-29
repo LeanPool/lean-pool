@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Shintani.LabelCharacters
 

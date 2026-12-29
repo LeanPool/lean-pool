@@ -5,6 +5,8 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.RingTheory.Extension.Presentation.Core
+public import Mathlib.RingTheory.Smooth.AdicCompletion
 public import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Geometry.ChartedSchemes
 

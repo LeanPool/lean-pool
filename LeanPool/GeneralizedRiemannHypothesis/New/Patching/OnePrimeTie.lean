@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Group.Submonoid.Finite
 public import LeanPool.GeneralizedRiemannHypothesis.New.Patching.OnePrime
 public import LeanPool.GeneralizedRiemannHypothesis.New.Selmer.RibetFirstOrder
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.GaloisRep.LocalGlobal.TypeFrobenius

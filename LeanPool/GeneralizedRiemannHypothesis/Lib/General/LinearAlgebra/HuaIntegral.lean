@@ -141,11 +141,12 @@ def principalMinor p [@DecidablePred n p] : ℂ := (toBlock y p p).det
 
 /-- A principal minor of size k of x has modulus at most ‖x‖^k (operator norm). -/
 lemma norm_principalMinor_le_pow : ‖principalMinor x p‖ ≤ ‖x‖ ^ Fintype.card {i // p i} := by
-  simpa [← sq, pow_right_comm, sq_le_sq, toBlock_diagonal_self] using!
-    norm_det_le_norm_det_of_posSemidef
+  have h := norm_det_le_norm_det_of_posSemidef
     (x.toBlock p p).posSemidef_conjTranspose_mul_self (le_of_add_le_of_nonneg_left
     ((toBlock_mul_eq_add p p p _ x).ge.trans (star_mul_le_algebraMap_norm_sq (a := x).submatrix
     _)) (posSemidef_conjTranspose_mul_self _).nonneg) (Q := toBlock _ p p)
+  rw [det_mul, det_conjTranspose, norm_mul, norm_star] at h
+  simpa [principalMinor, ← sq, pow_right_comm, sq_le_sq, toBlock_diagonal_self] using! h
 
 attribute [local aesop 1%] congr
 

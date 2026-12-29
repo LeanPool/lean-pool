@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 public import LeanPool.GeneralizedRiemannHypothesis.New.Core.ModuleIndex
 public import LeanPool.GeneralizedRiemannHypothesis.New.TwistedHecke.Counting

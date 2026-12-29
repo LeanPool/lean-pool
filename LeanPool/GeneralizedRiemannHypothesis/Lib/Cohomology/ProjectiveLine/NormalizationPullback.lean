@@ -1347,7 +1347,7 @@ lemma CutsOutLocus.IsNoetherNormalization.pullback_injective {p k ι F} [Field k
     have I : IsTest (genericOver c) := c.isTest.localization
     choose _ _ _ _ _ O i _ using I.exists_valuationSubring_atPrime m
     algebraize [(O.subtype.comp i.2).comp (algebraMap k _)]
-    let κ : _ →ₐ[k] _ := ⟨O.subtype.comp i.2, fun _ ↦ rfl⟩
+    let κ : _ →ₐ[k] _ := { toRingHom := O.subtype.comp i.2, commutes' := fun _ ↦ rfl }
     have P {σ} [Finite σ] {r s : σ → _} (h : ∀ i, κ (r i) = κ (s i)) := (IsLocalizedModule.pi
       m.primeCompl fun _ ↦ Algebra.linearMap ..).3 (funext (Subtype.ext <| h ·))
   · obtain ⟨⟨w⟩, hw⟩ := x

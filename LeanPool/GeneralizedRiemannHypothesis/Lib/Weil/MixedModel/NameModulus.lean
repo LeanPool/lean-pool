@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.MixedModel.Names
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Algebra.LatticeComplement
 

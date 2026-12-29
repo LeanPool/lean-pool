@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.Ideal.Finsupp
 public import Mathlib.RingTheory.TotallySplit
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.PadicHodge.PeriodRings.ThetaKernel

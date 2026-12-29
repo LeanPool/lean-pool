@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Analysis.Analytic.Polynomial
+public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.RingTheory.DualNumber
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Shimura.ComplexTheta.CanonicalMultiplier
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Shimura.AbelianScheme.TangentCoords

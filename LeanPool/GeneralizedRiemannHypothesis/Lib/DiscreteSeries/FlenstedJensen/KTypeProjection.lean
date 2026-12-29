@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.FlenstedJensen.PsiBasic
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

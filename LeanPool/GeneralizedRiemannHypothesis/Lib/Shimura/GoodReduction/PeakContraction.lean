@@ -6,6 +6,8 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.Order.Filter.AtTopBot.ModEq
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Shimura.GoodReduction.GaussUnfolding
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

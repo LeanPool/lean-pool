@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Analysis.Complex.HalfPlane
+public import Mathlib.Topology.ExtendFrom
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Analysis.HolomorphicIntegral
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.ClassField.Places.AdeleNorm
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.ClassField.HeckeL.IdelicThetaSum

@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 public import LeanPool.GeneralizedRiemannHypothesis.New.Curve.PeriodDefs
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

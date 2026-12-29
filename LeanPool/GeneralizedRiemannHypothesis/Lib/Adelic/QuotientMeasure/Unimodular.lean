@@ -50,6 +50,7 @@ open Module  ENNReal Matrix MeasureTheory NeZero ProbabilityTheory Set Submodule
 variable {I H X G} [MeasurableSpace I] [MeasurableSpace H] [Countable I] [Group G]
   [MeasurableSingletonClass I] [MeasurableSingletonClass H] [MeasurableSpace X] [TopologicalSpace G]
 
+omit [MeasurableSingletonClass H] in
 lemma measurePreserving_count (e : I ≃ H) : MeasurePreserving e count count :=
     ⟨.of_discrete, .trans (map_sum .of_discrete) (by simp [count, ← Function.comp_def])⟩
 
@@ -107,7 +108,7 @@ instance locallyCompactSpace_of_isClosed [hN : @IsClosed X _ N] :
 @[to_additive addCutoff] instance hasCutoff_count : HasCutoff (@count Γ _) G := inferInstance
 
 lemma quotMeasure_bot : Subgroup.qms ⊥ μ = μ := by
-    simpa using (identDistrib_orbitMeasure ⟨measurable_one, by simp⟩ measurable_id (by simp)).3
+    simpa using (identDistrib_orbitMeasure ⟨measurable_one, by simp⟩ measurable_id (by simp)).map_eq
 
 /-- Unfolding: for a discrete subgroup Γ of a second countable locally compact group G with left
 Haar measure μ and f integrable, g ↦ ∑_{γ∈Γ} f(γg) is integrable on Γ\G, with integral ∫_G f
@@ -148,7 +149,7 @@ lemma minkowski_pow_le_abs_det [NormedAddCommGroup S] [InnerProductSpace ℝ S]
     have positive : 0 < √(m : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hm)
     calc
       ‖y‖ = √(∑ i : Fin m, ‖coordinates y i‖ ^ 2) := by
-        rw [← o.1.norm_map, PiLp.norm_eq_of_L2]
+        rw [← o.repr.norm_map, PiLp.norm_eq_of_L2]
         rfl
       _ ≤ √(∑ _ : Fin m, ‖coordinates y‖ ^ 2) := Real.sqrt_le_sqrt
         (Finset.sum_le_sum fun i _ ↦ pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm _ i) _)
@@ -166,17 +167,17 @@ has no nonzero vector shorter than ρ > 0. Then Λ has a nonzero vector shorter 
 lemma weak_transference (hρ : 0 < ρ) (h : ∀ y ∈ dualSubmodule (innerₗ E) Λ, y ≠ 0 → ρ ≤ ‖y‖)
     (hm : 0 < finrank ℝ E) : ∃ b ∈ Λ, b ≠ 0 ∧ ‖b‖ < 2 * finrank ℝ E / ρ := by
   by_contra! H
-  have : DiscreteTopology Λ := .of_forall_le_norm (by bound) (H _ ·.2 ∘ by simp)
+  have : DiscreteTopology Λ := .of_forall_le_norm (by bound) (H _ ·.property ∘ by simp)
   have : IsZLattice ℝ Λ := ⟨orthogonal_eq_bot_iff.1 (subsingleton_iff_eq_bot.1
     (@PreconnectedSpace.trivial_of_discrete _ _ _ (.of_forall_le_norm hρ fun u ↦
-    h u (by simp [real_inner_comm, u.2 · <| subset_span ·]) ∘ by simp)))⟩
+    h u (by simp [real_inner_comm, u.property · <| subset_span ·]) ∘ by simp)))⟩
   have e := (ZLattice.rank ℝ Λ ▸ finBasis ..).ofZLatticeBasis_span ℝ
   apply (mul_le_mul (minkowski_pow_le_abs_det hρ hm (by rwa [← e,
     dualSubmodule_span_of_basis _ (by simp_all [nondegenerate_iff', isSymm_inner])] at h))
     (minkowski_pow_le_abs_det _ hm (e.symm ▸ H)) ..).not_gt
   · rw [← det_transpose, ← abs_mul, ← det_mul, mul_eq_one_symm]
     · simp [field, one_lt_pow₀, hm.ne', ← mul_pow]
-    · exact Matrix.ext fun _ _ ↦ ((stdOrthonormalBasis ..).1.inner_map_map ..).trans
+    · exact Matrix.ext fun _ _ ↦ ((stdOrthonormalBasis ..).repr.inner_map_map ..).trans
         (apply_dualBasis_left (B := innerₗ E) ..)
   all_goals bound
 
@@ -193,7 +194,8 @@ lemma weak_transference_covering_radius (hρ : 0 < ρ) (h : ∀ y ∈ dualSubmod
   | succ n ih =>
     choose b hb o e using weak_transference Λ hρ h (by lia)
     choose x hx g using by simpa [starProjection_singleton, sub_sub_sub_comm u, ← sub_smul]
-      using (ih (Λ.map (.restrictScalars ℤ (ℝ ∙ b)ᗮ.orthogonalProjectionOnto.1)) (fun y o ↦ h y
+      using (ih (Λ.map (.restrictScalars ℤ (ℝ ∙ b)ᗮ.orthogonalProjectionOnto.toLinearMap))
+                             (fun y o ↦ h y
       (fun z a ↦ by simpa using o _ ⟨z, a, rfl⟩) ∘ by simp)
       (orthogonalProjectionOnto _ u) (finrank_orthogonal_span_singleton (_i := ⟨c⟩) o))
     let projection := inner ℝ b u / ‖b‖ ^ 2 - inner ℝ b x / ‖b‖ ^ 2
@@ -217,7 +219,7 @@ H'-invariant F, F∘T and F are identically distributed for the quotient measure
   {T} (hT : MeasurePreserving T μ μ') (h : ∀ h x, T (h • x) = (σ h : H') • T x) {F : Y → Z}
   (hi : ∀ (h : H') y, F (h • y) = F y) (hF : Measurable F := by fun_prop) : IdentDistrib (F <|
   T ·) F (orbitMeasure ν μ) (orbitMeasure ν' μ') := (identDistrib_orbitMeasure_of_unfold hσ
-  (by simpa [← h] using! hT.comp measurePreserving_orbitMeasure) hF hT.1 hi).symm
+  (by simpa [← h] using! hT.comp measurePreserving_orbitMeasure) hF hT.measurable hi).symm
 
 variable [MulAction H X] [MeasurableInv H] [MeasurableSMul₂ H X] {ν} [@SFinite H _ ν]
   [ν.IsInvInvariant] {μ : MeasureTheory.Measure X} [SFinite μ] [SMulInvariantMeasure H X μ]
@@ -232,7 +234,7 @@ lemma identDistrib_orbitMeasure_mul_right [Group X] [MeasurableMul₂ X] [IsScal
     smul_mul_assoc h x g) hi
 
 @[to_additive ne_addQuot] instance : NeZero (Γ.qms μ) :=
-    ⟨(by simpa [·, ne'] using measurePreserving_orbitMeasure (ν := @count Γ _) (μ := μ).2)⟩
+    ⟨(by simpa [·, ne'] using measurePreserving_orbitMeasure (ν := @count Γ _) (μ := μ).map_eq)⟩
 
 /-- A group with a lattice is unimodular: if Γ is discrete in the locally compact second
 countable Hausdorff group G and Γ\G has finite volume for the left Haar measure μ, then μ is

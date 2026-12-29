@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Data.Fin.Tuple.Sort
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Iwahori.SortedExponents
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Shintani.ShintaniLifting
 
