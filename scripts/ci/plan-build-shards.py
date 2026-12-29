@@ -74,9 +74,11 @@ FILES_PER_SHARD = 250
 SHARD_MIN_PROJECTS = 4
 SHARD_MIN_FILES = 500
 # CPU seconds of unchanged sources that a pull request's job may compile again
-# instead of restoring the pool build: five minutes on a runner's four cores,
-# where the restore takes eleven (2026-12-28). Holds for 84% of the projects.
-RECOMPILE_SECONDS = 1200
+# instead of restoring the pool build: ten minutes on a runner's four cores.
+# The restore takes eleven, and replaying and reading the build several more
+# (2026-12-28). An upper bound, because Lake compiles only the modules that are
+# imported. 88% of the projects stay below it.
+RECOMPILE_SECONDS = 2400
 # Changes to any of these invalidate the whole pool's build.
 GLOBAL_BUILD_INPUTS = {
     "lean-toolchain",

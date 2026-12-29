@@ -286,8 +286,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      # No disk cleanup: without the pool build, the dependencies and a few
-      # projects take about 20 GiB of the 85 GiB that a runner has free.
+      # No disk cleanup: without the pool build, a runner that starts with about
+      # 85 GiB free ends this job with 65.
       - name: Restore Lean dependencies
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
