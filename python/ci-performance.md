@@ -114,7 +114,10 @@ Challenge validation took 6 minutes 46 seconds with 712 of 713 pairs cached.
 Challenge receipts still hash the compiled bytes that Lean can load, so restoring
 different bytes invalidates a cached pass even when a Lake sidecar is unchanged.
 The bytes, the sources and the import inventories behind the receipts are now
-read on every core before the checks start.
+read on every core before the checks start. On the whole pool that takes 23
+seconds instead of 58 for lint and 115 instead of 236 for the challenge pairs,
+with the same fingerprints
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52421423531)).
 
 ### Pull requests that change a few projects
 
@@ -142,10 +145,12 @@ minute of each was disk cleanup, which the job no longer needs.
 
 ### Work beside the restore
 
-Deleting unused runner software took 71 to 134 seconds before each restore. It
+Deleting unused runner software took 45 to 169 seconds before each restore. It
 now runs in the background, because a runner starts with about 85 GiB free and
-the deletions end before the archive is downloaded. In one pair of jobs cleanup
-and restore together took 709 seconds instead of 826.
+the deletions end before the archive is downloaded. Cleanup and restore together
+took 826 and 1103 seconds one after the other, and 709 and 988 seconds side by
+side. The restores alone vary more than that between runners, by 300 seconds in
+these four jobs, so the time of the deletions themselves is the better estimate.
 
 Packing the projects of a pull request or a documentation build walked the whole
 build output, for 80 to 96 seconds. It now visits only those projects.
