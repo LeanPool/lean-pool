@@ -495,7 +495,8 @@ theorem memLp_isonormalSteinWeight_two_of_mem_isonormalWienerChaos
     (hF : F ∈ isonormalWienerChaos W P q) (hF4 : InIsonormalSobolevFour W P F) :
     MemLp (isonormalSteinWeight hW F) 2 P := by
   have hsq : MemLp (fun ω ↦ ‖isonormalDeriv W P F ω‖ ^ 2) 2 P := by
-    have hrpow := (inIsonormalSobolevFour_iff.mp hF4).2.2.norm_rpow_div 2
+    have hrpow := (inIsonormalSobolevFour_iff.mp hF4).2.2.norm_rpow_div (q := 2)
+      (.inr two_ne_zero) ENNReal.ofNat_ne_top
     have hp : ((4 : ℝ≥0∞) / 2) = 2 := by
       rw [show (4 : ℝ≥0∞) = 2 * 2 by norm_num,
         ENNReal.mul_div_cancel_right (by norm_num) (by norm_num)]
