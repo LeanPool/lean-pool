@@ -13,22 +13,55 @@ from pathlib import Path
 from lean_pool.ci_artifacts import github_json
 
 MAINTAINER = "vilin97"
-# The review worker's sticky comment, below its job tag when it has one. The
-# renderer in `review.py` needs packages this check runs without, so a test
-# holds these patterns to what that renderer writes.
-REVIEW_COMMENT = re.compile(r"(?:\[job:[a-z0-9-]+\]\s+)?<!-- lean-pool-llm-review -->")
-SIGNIFICANCE_ROW = re.compile(r"^\| Significance \| [^`|]*`(\w+)` \|", re.MULTILINE)
-REVIEW_PUBLISHERS = {"OWNER", "MEMBER", "COLLABORATOR"}
+# Repository roles are unrelated to ownership of the configured review.
+REVIEW_PUBLISHER_ID = 17322558
+REVIEW_COMMENT = re.compile(
+    r"(?:\[job:llm-review\](?: \[model:[a-z0-9.-]+\])?\n\n)?"
+    r"<!-- lean-pool-llm-review -->\n"
+)
+SIGNIFICANCE_STATE = re.compile(
+    r"^<!-- lean-pool-significance: (pass|block) ([0-9a-f]{40}) -->\n"
+)
+SIGNIFICANCE_CLEAR = re.compile(
+    r"^<!-- lean-pool-significance-clears: ([0-9a-f]{40}) -->\n"
+)
+PROJECT_REPORT = re.compile(
+    r"## 🤖 LLM review \(`[^\n`]+`, \d+ rubrics\)\n\n"
+    r"\*\*Reviewed head:\*\* `([0-9a-f]{40})`\n"
+)
+RUBRIC_TABLE = re.compile(
+    r"^\*\*Verdict:\*\* [^\n]+\n\n"
+    r"\| Rubric \| Verdict \| Bottom line \|\n"
+    r"\|---\|---\|---\|\n"
+    r"((?:\| [^\n]+\|\n)+)",
+    re.MULTILINE,
+)
+SIGNIFICANCE_ROW = re.compile(
+    r"^\| Significance \| [^`|]*`(pass|block)` \|", re.MULTILINE
+)
 COMMENTS_PER_PAGE = 100
 QUEUE_PULL_QUERY = """
 query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
+      id
       author { login }
       baseRepository { nameWithOwner }
       mergeQueueEntry { headCommit { oid } }
       merged
       mergeCommit { oid }
+    }
+  }
+}
+"""
+REVIEW_HISTORY_QUERY = """
+query($id: ID!, $endCursor: String) {
+  node(id: $id) {
+    ... on IssueComment {
+      userContentEdits(first: 100, after: $endCursor) {
+        nodes { editedAt diff deletedAt editor { ... on User { databaseId } } }
+        pageInfo { hasNextPage endCursor }
+      }
     }
   }
 }
@@ -276,28 +309,109 @@ def issue_comments(repository: str, number: int) -> list[dict]:
         page += 1
 
 
-def significance_blocked(comments: list[dict]) -> bool:
-    """Whether the newest configured review blocks the PR on significance.
+def configured_review_body(body: str) -> str | None:
+    """Strip the configured review's producer prefix and marker."""
+    match = REVIEW_COMMENT.match(body)
+    return body[match.end() :] if match else None
 
-    Anyone can paste the review's marker into a comment, so only one from an
-    account with repository access counts. The maintainer is named as well
-    because GitHub can hide an organization membership from this check's token.
-    A review that did not judge significance, such as a refactor review, blocks
-    nothing.
-    """
-    reviews = [
-        comment
-        for comment in comments
-        if (
-            comment["author_association"] in REVIEW_PUBLISHERS
-            or (comment["user"] or {}).get("login", "").casefold() == MAINTAINER
+
+def significance_verdict(body: str) -> tuple[str, str] | None:
+    """Read a carried decision or the significance row of a legacy report."""
+    report = configured_review_body(body)
+    if report is None:
+        return None
+
+    state = SIGNIFICANCE_STATE.match(report)
+    if state:
+        return state[1], state[2]
+
+    project = PROJECT_REPORT.match(SIGNIFICANCE_CLEAR.sub("", report, count=1))
+    if project is None:
+        return None
+    table = RUBRIC_TABLE.search(project.string, project.end())
+    rows = SIGNIFICANCE_ROW.findall(table[1]) if table else []
+    if len(rows) == 1:
+        return rows[0], project[1]
+    return None
+
+
+def significance_clear_target(body: str) -> str | None:
+    """Read the earlier blocking head addressed by the current review."""
+    report = configured_review_body(body)
+    if report is None:
+        return None
+    report = SIGNIFICANCE_STATE.sub("", report, count=1)
+    marker = SIGNIFICANCE_CLEAR.match(report)
+    return marker[1] if marker else None
+
+
+def review_comment_history(node_id: str) -> list[tuple[str, str]]:
+    """Read complete Markdown snapshots of the publisher's sticky review."""
+    pages = json.loads(
+        subprocess.check_output(
+            [
+                "gh",
+                "api",
+                "graphql",
+                "--paginate",
+                "--slurp",
+                "-f",
+                f"query={REVIEW_HISTORY_QUERY}",
+                "-f",
+                f"id={node_id}",
+            ],
+            timeout=60,
         )
-        and REVIEW_COMMENT.match(comment["body"] or "")
+    )
+    revisions = []
+    for page in pages:
+        node = (page.get("data") or {}).get("node")
+        if page.get("errors") or node is None:
+            raise ValueError("GitHub returned incomplete configured review history")
+        revisions.extend(node["userContentEdits"]["nodes"])
+    return [
+        (edit["editedAt"], edit["diff"])
+        for edit in reversed(revisions)
+        if not edit["deletedAt"]
+        and edit["diff"] is not None
+        and (edit.get("editor") or {}).get("databaseId") == REVIEW_PUBLISHER_ID
     ]
-    if not reviews:
-        return False
-    newest = max(reviews, key=lambda comment: comment["updated_at"])
-    return "block" in SIGNIFICANCE_ROW.findall(newest["body"])
+
+
+def standing_significance(comments: list[dict]) -> tuple[str, str] | None:
+    """Replay publisher decisions, retaining a block until a review addresses it."""
+    revisions = []
+    for comment in comments:
+        if (comment.get("user") or {}).get("id") != REVIEW_PUBLISHER_ID:
+            continue
+        body = comment.get("body") or ""
+        if configured_review_body(body) is None:
+            continue
+        comment_id = comment.get("id", 0)
+        if comment.get("created_at", comment["updated_at"]) != comment["updated_at"]:
+            history = review_comment_history(comment["node_id"])
+            revisions.extend((date, comment_id, text) for date, text in history)
+        revisions.append((comment["updated_at"], comment_id, body))
+
+    standing = None
+    for _, _, body in sorted(revisions, key=lambda revision: revision[:2]):
+        decision = significance_verdict(body)
+        if decision is None:
+            continue
+        if standing and standing[0] == "block" and decision[0] == "pass":
+            if (
+                decision[1] == standing[1]
+                or significance_clear_target(body) != standing[1]
+            ):
+                continue
+        standing = decision
+    return standing
+
+
+def significance_blocked(comments: list[dict]) -> bool:
+    """Whether the configured publisher has a standing significance block."""
+    decision = standing_significance(comments)
+    return decision is not None and decision[0] == "block"
 
 
 def check_significance(repository: str, number: int) -> None:

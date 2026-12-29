@@ -297,7 +297,9 @@ def test_queue_attribution_rejects_incomplete_metadata(
         queue_guard.queue_source("owner/repo", "queue-sha")
 
 
-def configured_review(significance: str, **fields: object) -> dict:
+def configured_review(
+    significance: str, *, head: str = "a" * 40, **fields: object
+) -> dict:
     """A configured review comment as the renderer and the worker write it."""
     from lean_pool import review
 
@@ -320,13 +322,13 @@ def configured_review(significance: str, **fields: object) -> dict:
         outcomes,
         verdict=review.aggregate_verdict(outcomes, truncated=False),
         model="model",
-        reviewed_head_sha="abc123",
+        reviewed_head_sha=head,
     )
     return {
         "author_association": "MEMBER",
         "body": f"[job:llm-review]\n\n{body}",
         "updated_at": "2026-12-01T00:00:00Z",
-        "user": {"login": "Vilin97"},
+        "user": {"login": "Vilin97", "id": 17322558},
     } | fields
 
 
@@ -344,13 +346,13 @@ def configured_review(significance: str, **fields: object) -> dict:
             ],
             True,
         ),
-        # The newest verdict decides, whatever order the comments are listed in.
+        # A new pass on the same head does not clear an existing block.
         (
             [
                 configured_review("pass", updated_at="2026-12-02T00:00:00Z"),
                 configured_review("block"),
             ],
-            False,
+            True,
         ),
         (
             [
@@ -365,9 +367,9 @@ def configured_review(significance: str, **fields: object) -> dict:
                 configured_review("block"),
                 configured_review(
                     "pass",
-                    author_association="CONTRIBUTOR",
+                    author_association="MEMBER",
                     updated_at="2026-12-02T00:00:00Z",
-                    user={"login": "someone"},
+                    user={"login": "Vilin97", "id": 1},
                 ),
             ],
             True,
@@ -390,7 +392,7 @@ def configured_review(significance: str, **fields: object) -> dict:
         ),
     ],
 )
-def test_the_newest_configured_review_decides_significance(
+def test_authenticated_significance_decisions(
     comments: list[dict], blocked: bool
 ) -> None:
     """A standing significance block is read from what the renderer writes."""
@@ -404,6 +406,106 @@ def test_a_block_on_another_rubric_does_not_stop_the_queue() -> None:
     assert row in comment["body"]
     comment["body"] = comment["body"].replace(row, "| Novelty | 🛑 `block` |")
     assert not queue_guard.significance_blocked([comment])
+
+
+def test_report_prose_does_not_supply_a_significance_verdict() -> None:
+    """Only the row in the renderer's verdict table supplies a legacy decision."""
+    comment = configured_review("pass")
+    comment["body"] += "\n### Findings\n\n| Significance | 🛑 `block` | quoted |\n"
+    assert not queue_guard.significance_blocked([comment])
+
+
+def test_significance_survives_sticky_edits(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A later refactor report on the sticky comment cannot erase a block."""
+    from lean_pool import review
+
+    blocked = configured_review("block")
+    refactor = review.render_comment(
+        {"assessment": {}, "findings": []},
+        model="model",
+        usage=None,
+        tier="flex",
+        reviewed_head_sha="b" * 40,
+        kind="refactor",
+    )
+    updated = {
+        **blocked,
+        "body": "[job:llm-review]\n\n" + refactor,
+        "created_at": blocked["updated_at"],
+        "updated_at": "2026-12-02T00:00:00Z",
+        "node_id": "configured-comment",
+    }
+    monkeypatch.setattr(
+        queue_guard,
+        "review_comment_history",
+        lambda node_id: (
+            [(blocked["updated_at"], blocked["body"])]
+            if node_id == "configured-comment"
+            else []
+        ),
+    )
+    assert queue_guard.significance_blocked([updated])
+
+
+@pytest.mark.parametrize(
+    ("head", "target", "blocked"),
+    [
+        ("b" * 40, "a" * 40, False),
+        ("a" * 40, "a" * 40, True),
+        ("b" * 40, "c" * 40, True),
+        ("b" * 40, None, True),
+    ],
+)
+def test_clearing_pass_addresses_the_standing_block(
+    head: str, target: str | None, blocked: bool
+) -> None:
+    """Require a linked pass from a distinct reviewed head to clear a block."""
+    earlier = configured_review("block")
+    later = configured_review("pass", head=head, updated_at="2026-12-02T00:00:00Z")
+    if target is not None:
+        marker = "<!-- lean-pool-llm-review -->"
+        later["body"] = later["body"].replace(
+            marker, f"{marker}\n<!-- lean-pool-significance-clears: {target} -->", 1
+        )
+    assert queue_guard.significance_blocked([later, earlier]) is blocked
+
+
+def test_history_reads_only_the_configured_publishers_revisions(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Inspect every edit page and filter by GitHub account ID."""
+    import json
+    import subprocess
+
+    def edit(date: str, body: str, editor: int, deleted_at: str | None = None) -> dict:
+        return {
+            "editedAt": date,
+            "diff": body,
+            "editor": {"databaseId": editor},
+            "deletedAt": deleted_at,
+        }
+
+    def page(*nodes: dict) -> dict:
+        return {"data": {"node": {"userContentEdits": {"nodes": list(nodes)}}}}
+
+    def output(command: list[str], *, timeout: int) -> bytes:
+        assert "--paginate" in command and "--slurp" in command
+        assert "id=configured-comment" in command
+        assert timeout == 60
+        return json.dumps(
+            [
+                page(edit("2026-12-04", "newest", 17322558)),
+                page(edit("2026-12-03", "different editor", 1)),
+                page(edit("2026-12-02", "deleted", 17322558, "2026-12-04")),
+                page(edit("2026-12-01", "oldest", 17322558)),
+            ]
+        ).encode()
+
+    monkeypatch.setattr(subprocess, "check_output", output)
+    assert queue_guard.review_comment_history("configured-comment") == [
+        ("2026-12-01", "oldest"),
+        ("2026-12-04", "newest"),
+    ]
 
 
 def test_every_page_of_comments_is_read(monkeypatch: pytest.MonkeyPatch) -> None:
