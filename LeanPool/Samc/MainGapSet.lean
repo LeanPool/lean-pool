@@ -140,8 +140,8 @@ lemma StandingHypotheses.exists_gapSet {G T : SimpleGraph V} {k : ℕ}
     omega
   have hinj : ∀ i < 2 * k, ∀ j < 2 * k, p.getVert i = p.getVert j → i = j := by
     intro i hi j hj heq
-    exact hp.getVert_injOn' (by simp only [Set.mem_ofPred_eq]; omega)
-      (by simp only [Set.mem_ofPred_eq]; omega) heq
+    exact hp.getVert_injOn' (by grind)
+      (by grind) heq
   let edgeAt := fun i => s(p.getVert (2 * i), p.getVert (2 * i + 1))
   let D := (Finset.range k).image edgeAt
   have hD : (D : Set (Sym2 V)) ⊆ T.edgeSet := by

@@ -56,14 +56,14 @@ structure MarshallHallWitness {F : Type u} [Group F] (H : Subgroup F) where
   /-- The free-product decomposition of the finite-index overgroup, compatible with subgroup
   inclusion. -/
   equiv : H ∗ complement ≃* K
-  inclusion : ∀ h : H, equiv (Monoid.Coprod.inl h) = ⟨h.1, hHK h.2⟩
+  inclusion : ∀ h : H, equiv (Monoid.Coprod.inl h) = ⟨h.val, hHK h.property⟩
 
 /-- Identify a subgroup with its pullback along the inclusion of an overgroup. -/
 def subgroupComapEquiv {F : Type u} [Group F]
     (H K : Subgroup F) (hHK : H ≤ K) :
     H ≃* Subgroup.comap K.subtype H :=
-  { toFun := fun h => ⟨⟨h.1, hHK h.2⟩, h.2⟩
-    invFun := fun k => ⟨k.1, k.2⟩
+  { toFun := fun h => ⟨⟨h.val, hHK h.property⟩, h.property⟩
+    invFun := fun k => ⟨k.val, k.property⟩
     left_inv := by intro h; rfl
     right_inv := by intro k; rfl
     map_mul' := by intro x y; rfl }
@@ -74,7 +74,7 @@ def FreeFactorWitness.pullback
     {K L : Type u} [Group K] [Group L]
     {H : Subgroup K} {H' : Subgroup L}
     (e : K ≃* L) (h : H ≃* H') (w : FreeFactorWitness H')
-    (hcompat : ∀ x : H, e x.1 = (h x).1) :
+    (hcompat : ∀ x : H, e x.val = (h x).val) :
     FreeFactorWitness H :=
   letI : Group w.complement := w.complementGroup
   { complement := w.complement
@@ -83,7 +83,7 @@ def FreeFactorWitness.pullback
       intro x
       apply e.injective
       simp only [MulEquiv.trans_apply, MulEquiv.apply_symm_apply]
-      change w.equiv (Monoid.Coprod.inl (h x)) = e x.1
+      change w.equiv (Monoid.Coprod.inl (h x)) = e x.val
       rw [w.inclusion]
       exact (hcompat x).symm }
 
@@ -101,7 +101,7 @@ def generatedByBasis {X K : Type u} [Group K] (B : FreeGroupBasis X K) (Y : Set 
 generated subgroup. -/
 def subsetBasisHom {X K : Type u} [Group K] (B : FreeGroupBasis X K) (Y : Set X) :
     FreeGroup Y →* generatedByBasis B Y :=
-  FreeGroup.lift (fun y => ⟨B y, Subgroup.subset_closure ⟨y, y.2, rfl⟩⟩)
+  FreeGroup.lift (fun y => ⟨B y, Subgroup.subset_closure ⟨y, y.property, rfl⟩⟩)
 
 /-- The free-group retraction that keeps selected generators and sends all other generators to the
 identity. -/
@@ -126,16 +126,16 @@ theorem basisRetraction_apply_of_not_mem {X : Type u} (Y : Set X) {x : X} (hx : 
 theorem subsetBasisHom_apply_of {X K : Type u} [Group K]
     (B : FreeGroupBasis X K) (Y : Set X) (y : Y) :
     subsetBasisHom B Y (FreeGroup.of y) =
-      ⟨B y, Subgroup.subset_closure ⟨y, y.2, rfl⟩⟩ := by
+      ⟨B y, Subgroup.subset_closure ⟨y, y.property, rfl⟩⟩ := by
   classical
   simp [subsetBasisHom]
 
 theorem subsetBasisHom_retraction_on_closure {X K : Type u} [Group K]
     (B : FreeGroupBasis X K) (Y : Set X) (x : generatedByBasis B Y) :
-    ((subsetBasisHom B Y (basisRetraction Y (B.repr x.1))) : K) = x.1 := by
+    ((subsetBasisHom B Y (basisRetraction Y (B.repr x.val))) : K) = x.val := by
   classical
   refine Subgroup.closure_induction (p := fun y _ =>
-    ((subsetBasisHom B Y (basisRetraction Y (B.repr y))) : K) = y) ?_ ?_ ?_ ?_ x.2
+    ((subsetBasisHom B Y (basisRetraction Y (B.repr y))) : K) = y) ?_ ?_ ?_ ?_ x.property
   · rintro y ⟨z, hz, rfl⟩
     rw [B.repr_apply_coe, basisRetraction_apply_of_mem Y hz,
       subsetBasisHom_apply_of]
@@ -161,7 +161,7 @@ theorem subsetBasisHom_comp_retraction {X K : Type u} [Group K]
     (B : FreeGroupBasis X K) (Y : Set X) :
     (subsetBasisHom B Y).comp (subsetBasisRetraction B Y) = MonoidHom.id _ := by
   ext x
-  change ((subsetBasisHom B Y (subsetBasisRetraction B Y x)) : K) = x.1
+  change ((subsetBasisHom B Y (subsetBasisRetraction B Y x)) : K) = x.val
   exact subsetBasisHom_retraction_on_closure B Y x
 
 theorem subsetBasisRetraction_comp_hom {X K : Type u} [Group K]

@@ -94,9 +94,11 @@ noncomputable def maximalIdealAbove (L : IntermediateField K (SeparableClosure K
   (Ideal.map (algebraMap 𝒪[K] (integers L)) 𝓂[K]).radical
 
 /-- The ramification index of `L` / `K`: the exponent of `maximalIdealAbove L` in the extension of
-`𝓂[K]` to `integers L`, via Mathlib's junk-tolerant `Ideal.ramificationIdx'`. -/
+`𝓂[K]` to `integers L`: the largest `n` with `𝓂[K]` contained in its `n`-th power, and `0` when
+there
+is no largest one. -/
 noncomputable def ramificationIdx (L : IntermediateField K (SeparableClosure K)) : ℕ :=
-  Ideal.ramificationIdx' 𝓂[K] (maximalIdealAbove L)
+  sSup {n | Ideal.map (algebraMap 𝒪[K] (integers L)) 𝓂[K] ≤ maximalIdealAbove L ^ n}
 
 /-- `L` / `K` is *totally ramified* when its ramification index equals its degree
 `Module.finrank K ↥L` ([Serre 1978, p.1031][Serre1978]). -/

@@ -9,6 +9,7 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Tactic
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Polynomial support under a high-order rotation
@@ -60,7 +61,7 @@ lemma coeff_rotate (ζ : ℂ) (P : BPoly) (s : Exponent) :
       rw [rotate_monomial]
       by_cases h : t = s
       · subst t; simp
-      · simp [coeff_monomial, h]
+      · simp [coeff_monomial, Ne.symm h]
   | add P Q hP hQ => simp [map_add, hP, hQ, add_mul]
 
 lemma primitive_half_turn {m : ℕ} (hm : 0 < m) {ζ : ℂ}
@@ -100,7 +101,7 @@ theorem anti_support {m : ℕ} (hm : 0 < m) {ζ : ℂ}
     {s : Exponent} (hs : s ∈ P.support) : s 0 = s 1 + m ∨ s 1 = s 0 + m := by
   have hc : P.coeff s ≠ 0 := mem_support_iff.mp hs
   have heq := congrArg (fun Q : BPoly => Q.coeff s) hanti
-  rw [coeff_rotate, coeff_neg] at heq
+  rw [coeff_rotate, AddMonoidAlgebra.coeff_neg, neg_apply] at heq
   have hchar : ζ ^ s 0 * (ζ⁻¹) ^ s 1 = -1 := by
     apply mul_left_cancel₀ hc
     simpa using heq
@@ -218,7 +219,7 @@ theorem anti_even_order {N : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ N) {P : B
     (hP : P ≠ 0) (hanti : rotate ζ P = -P) : Even N := by
   obtain ⟨s, hs⟩ := exists_coeff_ne_zero hP
   have heq := congrArg (fun Q : BPoly => Q.coeff s) hanti
-  rw [coeff_rotate, coeff_neg] at heq
+  rw [coeff_rotate, AddMonoidAlgebra.coeff_neg, neg_apply] at heq
   have hchar : ζ ^ s 0 * (ζ⁻¹) ^ s 1 = -1 := by
     apply mul_left_cancel₀ hs
     simpa using heq

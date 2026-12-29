@@ -159,13 +159,13 @@ theorem stage_apply_of_le (A : Matrix (Fin n) (Fin n) K) {i j : Fin n} {k : ℕ}
 /-- The final in-place matrix `stage A n` holds the pivots on its diagonal. -/
 theorem pivots_eq_stage_final (A : Matrix (Fin n) (Fin n) K) (k : Fin n) :
     pivots A k = stage A n k k := by
-  rw [pivots_eq_stage, stage_apply_of_le A (k := n) (by have := k.2; omega), min_self]
+  rw [pivots_eq_stage, stage_apply_of_le A (k := n) (by have := k.isLt; omega), min_self]
 
 /-- The final in-place matrix holds `U` in its upper triangle. -/
 theorem upperFactor_eq_stage_final (A : Matrix (Fin n) (Fin n) K) {i j : Fin n} (h : i ≤ j) :
     upperFactor A i j = stage A n i j := by
   have h' : (i : ℕ) ≤ j := h
-  rw [upperFactor_eq_stage A h, stage_apply_of_le A (k := n) (by have := i.2; omega),
+  rw [upperFactor_eq_stage A h, stage_apply_of_le A (k := n) (by have := i.isLt; omega),
     min_eq_left h']
 
 /-- The final in-place matrix holds `L` (times the pivots) in its strict lower triangle. -/
@@ -173,8 +173,8 @@ theorem lowerFactor_eq_stage_final (A : Matrix (Fin n) (Fin n) K) {i j : Fin n} 
     lowerFactor A i j = stage A n i j * (stage A n j j)⁻¹ := by
   have h' : (j : ℕ) ≤ i := le_of_lt h
   rw [lowerFactor_eq_stage A h, stage_apply_of_le A (i := i) (j := j) (k := n)
-    (by have := j.2; omega), stage_apply_of_le A (i := j) (j := j) (k := n)
-    (by have := j.2; omega), min_eq_right h', min_self]
+    (by have := j.isLt; omega), stage_apply_of_le A (i := j) (j := j) (k := n)
+    (by have := j.isLt; omega), min_eq_right h', min_self]
 
 /-- The determinant is the product of the diagonal of the final in-place matrix (all pivots but
 the last nonzero). -/
@@ -303,7 +303,7 @@ def stepCost (m : ℕ) : OpCount :=
 
 theorem sparseStepCounted_cost (k : Fin n) (M : Matrix (Fin n) (Fin n) K) :
     (sparseStepCounted H k M).cost = stepCost H k := by
-  rw [stepCost, dite_eq_left k.2]
+  rw [stepCost, dite_eq_left k.isLt]
   simp only [sparseStepCounted, Counted.cost_bind, Counted.cost_pure, Counted.cost_pi,
     cost_opInv, apply_ite Counted.cost, Op.cost_mul, Op.cost_sub, ite_and]
   ext
@@ -348,7 +348,7 @@ theorem sparseCounted_total_le (A : Matrix (Fin n) (Fin n) K) :
   rw [sparseCounted_cost, ← Fin.sum_univ_eq_sum_range, OpCount.total, OpCount.adds_sum,
     OpCount.muls_sum, ← Finset.sum_add_distrib, Finset.mul_sum]
   refine Finset.sum_le_sum fun v _ => ?_
-  simp only [stepCost, dite_eq_left v.2, Fin.eta]
+  simp only [stepCost, dite_eq_left v.isLt, Fin.eta]
   nlinarith
 
 end Stage

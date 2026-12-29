@@ -142,7 +142,7 @@ private lemma upcrossingsBefore_lt_of_exists_upcrossing' {f : ℕ → Ω → ℝ
     {N₁ N₂ : ℕ} (hN₁ : N ≤ N₁) (hN₁' : f N₁ ω ≤ a) (hN₂ : N₁ ≤ N₂) (hN₂' : b ≤ f N₂ ω) :
     upcrossingsBefore a b f N ω < upcrossingsBefore a b f (N₂ + 1) ω := by
   refine lt_of_lt_of_le (Nat.lt_succ_self _) (le_csSup (upperCrossingTime_lt_bddAbove hab) ?_)
-  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, hittingBtwn_lt_iff _ le_rfl]
+  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff le_rfl]
   refine ⟨N₂, ⟨?_, Nat.lt_succ_self _⟩, hN₂'⟩
   rw [lowerCrossingTime, hittingBtwn_le_iff_of_lt _ (Nat.lt_succ_self _)]
   refine ⟨N₁, ⟨le_trans ?_ hN₁, hN₂⟩, hN₁'⟩
@@ -472,7 +472,7 @@ theorem Submartingale.integrable_limitProcess_of_isRightContinuous (hX : Submart
     Integrable (𝓕.limitProcess X μ) μ := by
   refine memLp_one_iff_integrable.1
     (((hX.comp (Nat.mono_cast (α := ℝ≥0))).memLp_limitProcess
-      (iSup_eLpNorm_natCast_lt_top hbdd)).ae_eq ?_)
+      (iSup_eLpNorm_natCast_lt_top hbdd) one_ne_zero).ae_eq ?_)
   exact (Filtration.limitProcess_ae_eq stronglyMeasurable_limitProcess_natFiltration
     (hX.ae_tendsto_limitProcess_natCast hbdd hrc)).symm
 
