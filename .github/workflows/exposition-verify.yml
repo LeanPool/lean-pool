@@ -384,6 +384,9 @@ jobs:
 
   verify:
     needs: [scope, build-ready, prepare, compile]
+    # A skipped required check counts as passed, so this job runs even after a
+    # cancellation and then fails. No other job may: `always()` keeps a job of an
+    # outdated run going, and the current head's run waits for it.
     if: always() && (needs.scope.result != 'success' || needs.scope.outputs.applicable != 'false')
     runs-on: ubuntu-latest
     name: Verify minimal Lean files

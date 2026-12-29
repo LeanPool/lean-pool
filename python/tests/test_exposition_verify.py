@@ -633,6 +633,24 @@ def test_the_compile_job_runs_exactly_when_there_are_shards() -> None:
     assert not any("continue-on-error" in step for step in job["steps"])
 
 
+def test_a_newer_push_stops_every_job_but_the_short_final_one() -> None:
+    """A job that runs `always()` ignores a cancellation until it is finished.
+
+    An outdated run of this check once kept the current head's run waiting for
+    hours. Only the job that must never be skipped may outlive a cancellation.
+    """
+    assert WORKFLOW["concurrency"]["cancel-in-progress"] is True
+    jobs = WORKFLOW["jobs"]
+    unstoppable = [
+        name for name, job in jobs.items() if "always()" in job.get("if", "")
+    ]
+    assert unstoppable == ["verify"]
+    assert jobs["verify"]["timeout-minutes"] <= 20
+    commands = "\n".join(step.get("run", "") for step in jobs["verify"]["steps"])
+    for heavy in ("lake", "extract-all", "verify prepare", "verify compile"):
+        assert heavy not in commands
+
+
 @pytest.mark.parametrize(
     ("prepare", "count", "compiled", "accepted"),
     [
@@ -650,12 +668,13 @@ def test_the_compile_job_runs_exactly_when_there_are_shards() -> None:
         ("skipped", "", "skipped", False),
         ("failure", "0", "skipped", False),
         ("cancelled", "9", "success", False),
+        ("cancelled", "", "cancelled", False),
     ],
 )
 def test_the_required_check_fails_with_any_earlier_job(
     prepare: str, count: str, compiled: str, accepted: bool
 ) -> None:
-    """Only a finished plan whose every shard finished reaches the reports."""
+    """A cancelled or failed job fails the check, which a skip would pass."""
     guard = WORKFLOW["jobs"]["verify"]["steps"][0]
     assert guard["env"]["PREPARE_RESULT"] == "${{ needs.prepare.result }}"
     assert guard["env"]["COMPILE_RESULT"] == "${{ needs.compile.result }}"
