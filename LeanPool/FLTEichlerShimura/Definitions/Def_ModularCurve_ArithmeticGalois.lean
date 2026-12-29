@@ -83,9 +83,9 @@ constants. -/
 def arithmeticRingAut (σ : L ≃ₐ[ℚ] L) :
     (laurentBaseChange L F₀) ≃+* (laurentBaseChange L F₀) where
   toFun x := ⟨coeffMap (σ : L →+* L) (x : LaurentSeries L),
-    coeffMap_mem_laurentBaseChange σ x.2⟩
+    coeffMap_mem_laurentBaseChange σ x.property⟩
   invFun x := ⟨coeffMap (σ.symm : L →+* L) (x : LaurentSeries L),
-    coeffMap_mem_laurentBaseChange σ.symm x.2⟩
+    coeffMap_mem_laurentBaseChange σ.symm x.property⟩
   left_inv x := Subtype.ext <| by
     change coeffMap (σ.symm : L →+* L) (coeffMap (σ : L →+* L) (x : LaurentSeries L))
       = (x : LaurentSeries L)

@@ -148,7 +148,7 @@ theorem coeff_binarySubst_eq_sum {K : Type*} [CommRing K] (M : Matrix (Fin 2) (F
     AddMonoidAlgebra.coeff (binarySubst K M (v : MvPolynomial (Fin 2) K)) d
       = ∑ e ∈ degExps n, AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e *
         AddMonoidAlgebra.coeff (binarySubst K M (monomial e 1)) d := by
-  conv_lhs => rw [eq_sum_degExps v.2, map_sum, coeff_sum]
+  conv_lhs => rw [eq_sum_degExps v.property, map_sum, coeff_sum]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [show monomial e (AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e) =
     AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e • monomial e (1 : K) by

@@ -2319,7 +2319,7 @@ theorem kwF4R1V386a_ramificationIdx_completion_eq
     intro h0
     rw [h0, ZeroMemClass.coe_zero, map_zero] at hval
     exact WithZero.coe_ne_zero hval.symm
-  rw [Ideal.ramificationIdx_eq_multiplicity
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity
     (maximalIdeal (w'.restrict E).adicCompletionIntegers) _ hne]
   refine multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_) (mt Ideal.dvd_iff_le.mp ?_)
   · rw [hmap, Ideal.span_singleton_le_iff_mem,

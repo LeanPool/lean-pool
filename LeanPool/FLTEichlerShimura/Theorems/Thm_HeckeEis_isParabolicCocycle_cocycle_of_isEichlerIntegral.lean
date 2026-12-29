@@ -122,7 +122,8 @@ theorem solution (N n : ℕ) [NeZero N]
       ((HeckeEis.binaryFormRepSL ℂ n).comp (CongruenceSubgroup.Gamma0 N).subtype) F) :
     HeckeEis.IsParabolicCocycle
       ((HeckeEis.binaryFormRepSL ℂ n).comp (CongruenceSubgroup.Gamma0 N).subtype) hF.cocycle := by
-  have : (Gamma0 N).FiniteIndex := Subgroup.finiteIndex_of_le (Gamma_le_Gamma0 N)
+  have : (Gamma0 N).FiniteIndex :=
+      Subgroup.finiteIndex_of_le (HeckeEis.ParabolicSol.Gamma_le_Gamma0 N)
   set ρ := (binaryFormRepSL ℂ n).comp (Gamma0 N).subtype with hρ
   set R := binaryFormRepSL ℂ n with hR
   have hρapp : ∀ γ : Gamma0 N, ρ γ = R (γ : SL(2, ℤ)) := fun γ => rfl
@@ -150,10 +151,10 @@ theorem solution (N n : ℕ) [NeZero N]
       · intro x τ; rw [neg_one_mul]; exact ModularGroup.SL_neg_smul x τ
     have hσ : δ * ModularGroup.T ^ h * δ⁻¹ ∈ Gamma0 N := by
       rcases hε with rfl | rfl
-      · rw [one_mul] at hγeq; rw [← hγeq]; exact γ.2
+      · rw [one_mul] at hγeq; rw [← hγeq]; exact γ.property
       · have e : δ * ModularGroup.T ^ h * δ⁻¹ = -1 * (γ : SL(2, ℤ)) :=
           by rw [hγeq, ← mul_assoc, neg_one_mul, neg_neg, one_mul]
-        rw [e]; exact Subgroup.mul_mem _ hneg1 γ.2
+        rw [e]; exact Subgroup.mul_mem _ hneg1 γ.property
     set g : ℍ → ℂ := (f : ℍ → ℂ) ∣[((n : ℤ) + 2)] δ with hg
     set G : ℍ → ↥(BinaryForm ℂ n) := fun τ => R δ⁻¹ (F (δ • τ)) with hGdef
     have hGEI : IsEichlerIntegral n g G := hEI.slash δ

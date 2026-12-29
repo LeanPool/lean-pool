@@ -124,7 +124,7 @@ theorem coeff_binaryFormRepSL_eq_sum (g : SL(2, ℤ)) (v : ↥(BinaryForm K n)) 
           * AddMonoidAlgebra.coeff (binarySubst K (g : Matrix (Fin 2) (Fin 2) ℤ) (monomial e 1)) d
             := by
   rw [binaryFormRepSL_apply_coe]
-  conv_lhs => rw [eq_sum_degExps v.2, map_sum, coeff_sum]
+  conv_lhs => rw [eq_sum_degExps v.property, map_sum, coeff_sum]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [show monomial e (AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e) =
     AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e • monomial e (1 : K) by

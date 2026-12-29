@@ -243,7 +243,8 @@ private theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restric
       v.ord_coe_irreducible hπ, mul_one]
   have := (fiberCenter F' v hw).isPrime
   have := fiberCenter_liesOver hw
-  rw [Ideal.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal v.toValuationSubring) _
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity
+    (IsLocalRing.maximalIdeal v.toValuationSubring) _
     (by rwa [hmap, Ne, Ideal.span_singleton_eq_bot])]
   refine (multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_)
     (mt Ideal.dvd_iff_le.mp ?_)).symm

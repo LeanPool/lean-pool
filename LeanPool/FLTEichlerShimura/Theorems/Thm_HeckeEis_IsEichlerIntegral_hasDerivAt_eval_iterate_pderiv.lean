@@ -295,7 +295,7 @@ theorem hasDerivAt_eval_iterate_pderiv {n : ℕ} {g : ℍ → ℂ} {G : ℍ → 
             : ℂ) := by
   have hhom : ∀ σ : ℍ, ((G σ : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ).IsHomogeneous n :=
     fun σ =>
-    (mem_homogeneousSubmodule n _).mp (G σ).2
+    (mem_homogeneousSubmodule n _).mp (G σ).property
   set c : ℕ → ℂ → ℂ := fun m z => AddMonoidAlgebra.coeff ((G (ofComplex z) : ↥(BinaryForm ℂ n)) :
     MvPolynomial (Fin 2) ℂ) (ex n m)
     with hcdef
