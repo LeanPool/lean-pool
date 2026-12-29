@@ -1265,7 +1265,15 @@ noncomputable def conditionallyCompleteLattice :
       (if h : S.Nonempty ∧ BddAbove S then (exists_isLUB h.1 h.2).choose else 0)
     rw [dite_eq_left ⟨hne, hbdd⟩]
     exact (exists_isLUB hne hbdd).choose_spec
-  exact conditionallyCompleteLatticeOfLatticeOfsSup _ hsSup
+  have hsSup_empty : (∃ a : OrderBoundedHom X Y, IsBot a) →
+      IsBot (sSup (∅ : Set (OrderBoundedHom X Y))) := by
+    rintro ⟨a, ha⟩
+    change IsBot (if h : (∅ : Set (OrderBoundedHom X Y)).Nonempty ∧ BddAbove ∅ then
+      (exists_isLUB h.1 h.2).choose else 0)
+    rw [dite_eq_right (fun h => Set.not_nonempty_empty h.1)]
+    have ha_nonneg : 0 ≤ a := (le_add_iff_nonneg_right a).mp (ha (a + a))
+    exact fun g => ha_nonneg.trans (ha g)
+  exact conditionallyCompleteLatticeOfLatticeOfsSup _ hsSup hsSup_empty
 
 end OrderBoundedHom
 
