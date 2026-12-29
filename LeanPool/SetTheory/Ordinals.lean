@@ -41,6 +41,7 @@ namespace SetTheory
   convert (IsOrdinal.toV α).symm using 1
   simp only [IsOrdinal, isOrdinal_iff_forall_mem_isTransitive, toZFSet_simps]
 
+omit hM in
 @[simp] lemma isOrdinal_empty : IsOrdinal (∅ : M) := by
   simp [IsOrdinal, IsTransitive]
 
@@ -63,7 +64,7 @@ abbrev Ordinals := {x : M // IsOrdinal x}
 def rank (x : M) : M := by
   split_vonNeumann hM
   · refine ⟨(⇓x).rank.toZFSet, ?_⟩
-    simpa only [toZFSet_simps, mem_vonNeumann, rank_toZFSet] using x.2
+    simpa only [toZFSet_simps, mem_vonNeumann, rank_toZFSet] using x.property
   · exact ↓(⇓x).rank.toZFSet
 
 @[toZFSet_simps] lemma toZFSet_rank {x : M} : ⇓(rank x) = (⇓x).rank.toZFSet := by
@@ -97,13 +98,13 @@ lemma IsOrdinal.not_le_iff {α β : M} (hα : IsOrdinal α) (hβ : IsOrdinal β)
   simp (config := {contextual := true}) only [← IsOrdinal.mem_iff_lt, toZFSet_simps]
   exact fun hα hβ => hα.not_subset_iff_mem hβ
 
-lemma rank_enoughTransitive {x : M} : rank (enoughTransitive x).1 = rank x := by
+lemma rank_enoughTransitive {x : M} : rank (enoughTransitive x).val = rank x := by
   rw [ToZFSet.eq, toZFSet_rank, toZFSet_rank, toZFSet_enoughTransitive, ZFSet.rank_vonNeumann]
 
 lemma rank_trcl {x : M} : rank (trcl x) = rank x := by
   apply le_antisymm
-  · transitivity rank (enoughTransitive x).1
-    · exact rank_mono (trcl_sub (enoughTransitive x).2.1 (enoughTransitive x).2.2)
+  · transitivity rank (enoughTransitive x).val
+    · exact rank_mono (trcl_sub (enoughTransitive x).property.1 (enoughTransitive x).property.2)
     · exact rank_enoughTransitive.le
   · exact rank_mono sub_trcl
 
@@ -200,11 +201,11 @@ instance : LinearOrder (Ordinals M) where
 
 instance : WellFoundedLT (Ordinals M) := by
   change WellFounded (· < · : Ordinals M → _ → _)
-  have : (· < · : Ordinals M → _ → _) = ((· ∈ ·) on (⇓·.1)) := by
+  have : (· < · : Ordinals M → _ → _) = ((· ∈ ·) on (⇓·.val)) := by
     ext x y
-    rw [onFun, ← ToZFSet.mem, x.2.mem_iff_lt y.2, Subtype.coe_lt_coe]
+    rw [onFun, ← ToZFSet.mem, x.property.mem_iff_lt y.property, Subtype.coe_lt_coe]
   rw [this]
-  refine RelEmbedding.wellFounded ⟨⟨(⇓·.1), ?_⟩, ?_⟩ ZFSet.mem_wf
+  refine RelEmbedding.wellFounded ⟨⟨(⇓·.val), ?_⟩, ?_⟩ ZFSet.mem_wf
   · simp [Injective, toZFSet_simps]
   · rfl
 
@@ -219,11 +220,17 @@ lemma sSup_empty_ordinals : sSup (∅ : Set (Ordinals M)) = ⊥ := by
   simp
 
 @[simp] lemma sInf_empty_ordinals : sInf (∅ : Set (Ordinals M)) = ⊥ := by
-  simp [sInf]
+  have hnot : ¬∃ x : Ordinals M, IsTop x := by
+    rintro ⟨⟨x, hx⟩, htop⟩
+    have hs : IsOrdinal (succ x) := by
+      rw [IsOrdinal.toZFSet, succ.toZFSet]
+      exact isOrdinal_succ ((IsOrdinal.toZFSet x).mp hx)
+    exact (not_lt_of_ge (htop ⟨succ x, hs⟩)) (lt_succ)
+  simp [sInf, hnot]
 
 /-- The `toOrdinal` declaration. -/
 def toOrdinal : Ordinals M ↪o Ordinal.{0} where
-  toFun α := (⇓α.1).rank
+  toFun α := (⇓α.val).rank
   map_rel_iff' := by
     simpa only [Subtype.forall, toZFSet_simps, Subtype.mk_le_mk]
       using fun α hα β hβ => hα.rank_le_iff_subset hβ
@@ -241,10 +248,10 @@ def maxOrdinal : WithTop Ordinal.{0} := by
 lemma maxOrdinal_vonNeumann {μ} [Fact (IsSuccLimit μ)] : maxOrdinal (V_ μ) = μ := rfl
 lemma maxOrdinal_V : maxOrdinal V = ⊤ := rfl
 
-@[toZFSet_simps] lemma toZFSet_toOrdinal {α : Ordinals M} : (toOrdinal α).toZFSet = ⇓α.1 := by
+@[toZFSet_simps] lemma toZFSet_toOrdinal {α : Ordinals M} : (toOrdinal α).toZFSet = ⇓α.val := by
   simp only [toOrdinal, RelEmbedding.coe_mk, Embedding.coeFn_mk]
   rw [IsOrdinal.toZFSet_rank_eq]
-  simpa only [toZFSet_simps] using α.2
+  simpa only [toZFSet_simps] using α.property
 
 lemma exists_toOrdinal_eq {α : Ordinal.{0}} (hα : α < maxOrdinal M) :
     ∃ β : Ordinals M, toOrdinal β = α := by
@@ -261,7 +268,7 @@ lemma exists_toOrdinal_eq {α : Ordinal.{0}} (hα : α < maxOrdinal M) :
 
 lemma toOrdinal_lt {α : Ordinals M} : toOrdinal α < maxOrdinal M := by
   split_vonNeumann hM
-  · simpa [toOrdinal, maxOrdinal, toZFSet_simps] using mem_vonNeumann.mp α.1.2
+  · simpa [toOrdinal, maxOrdinal, toZFSet_simps] using mem_vonNeumann.mp α.val.property
   · simp [maxOrdinal]
 
 instance comOrdinals : ContinuousOrderMapBounded (Subtype.val : Ordinals M → M) where
@@ -269,12 +276,12 @@ instance comOrdinals : ContinuousOrderMapBounded (Subtype.val : Ordinals M → M
   preimage_Ici_closed := fun x S hsub hne hbdd => hsub (csInf_mem hne)
   preimage_Iic_closed := by
     intro x S hsub hne hbdd α hα
-    have ord_α := (sSup S).2.mem hα
-    change α ∈ (sSup S).1 at hα
-    rw [ord_α.mem_iff_lt (sSup S).2, show α = (⟨α, ord_α⟩ : Ordinals M).1 from rfl,
+    have ord_α := (sSup S).property.mem hα
+    change α ∈ (sSup S).val at hα
+    rw [ord_α.mem_iff_lt (sSup S).property, show α = (⟨α, ord_α⟩ : Ordinals M).val from rfl,
       Subtype.coe_lt_coe, lt_csSup_iff hbdd hne] at hα
     rcases hα with ⟨s, hs, lt⟩
-    rw [← Subtype.coe_lt_coe, ← ord_α.mem_iff_lt s.2] at lt
+    rw [← Subtype.coe_lt_coe, ← ord_α.mem_iff_lt s.property] at lt
     exact hsub hs lt
   bounded_preimage_Ici := fun x => by simp
   bounded_preimage_Iic := by
