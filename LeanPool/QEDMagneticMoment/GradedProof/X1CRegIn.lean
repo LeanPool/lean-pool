@@ -71,7 +71,7 @@ theorem flR_joinF (φ₁ : Flavoring F (leftKinds κ e)) (φ₂ : Flavoring F (r
 
 omit [Fintype F] [DecidableEq F] in
 theorem openLine_of_preserves {M nA' : ℕ} {κ' : Fin M → Wick.VertexKind}
-    {C : Contraction 1 nA' κ'} {a : Wick.FermionVertex κ'} (ha : C.1.1 (.inr a) = .inl 0)
+    {C : Contraction 1 nA' κ'} {a : Wick.FermionVertex κ'} (ha : C.val.1 (.inr a) = .inl 0)
     (Φ : Lepton.Flavors F) {φ : Flavoring F κ'} (hφ : Preserves Φ C φ) : φ a = Φ.openLine := by
   have := hφ (.inr a)
   rw [ha] at this
@@ -80,13 +80,13 @@ theorem openLine_of_preserves {M nA' : ℕ} {κ' : Fin M → Wick.VertexKind}
 variable (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
   (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c) (he : IsShuffle e)
 
 open scoped Classical in
 /-- **The regulated amplitude of `glueIn` factorizes** over the bridge indices. -/
 theorem regulatedAmplitude_glueIn {x : Wick.FermionVertex (leftKinds κ e)}
-    {y : Wick.FermionVertex (rightKinds κ e)} (hx : C₁.1.1 (.inl 0) = .inr x)
-    (hy : C₂.1.1 (.inr y) = .inl 0) (g : Grading κ) (pIn : Fin 1 → Fin 4 → ℝ)
+    {y : Wick.FermionVertex (rightKinds κ e)} (hx : C₁.val.1 (.inl 0) = .inr x)
+    (hy : C₂.val.1 (.inr y) = .inl 0) (g : Grading κ) (pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin nA → Fin 4 → ℝ) (k₁ : Line C₁ → Fin 4 → ℝ) (k₂ : Line C₂ → Fin 4 → ℝ)
     (r : Fin 4 → ℝ) (αOut βIn : Fin 1 → Fin 4) (μ : Fin nA → Fin 4) :
     regulatedAmplitude P Φ D (glueIn e C₁ C₂) g pIn kIn

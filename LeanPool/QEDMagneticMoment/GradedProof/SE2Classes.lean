@@ -346,7 +346,7 @@ variable {N : ℕ} {κ : Fin N → Wick.VertexKind}
 /-- The Boolean test: simple (`SimpleB`), and every counterterm vertex with fermion fields
 reaches an external field within six steps (`OpenB`). -/
 def GoodB (C : Contraction 1 0 κ) : Prop :=
-  SimpleB C ∧ ∀ t : Wick.FermionVertex κ, κ t.1 ≠ .gauge → OpenB C t
+  SimpleB C ∧ ∀ t : Wick.FermionVertex κ, κ t.val ≠ .gauge → OpenB C t
 
 instance (C : Contraction 1 0 κ) : Decidable (GoodB C) := by
   unfold GoodB; infer_instance

@@ -49,8 +49,8 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction 1 nA κ}
   {T : Fin N → Prop} [DecidablePred T]
 
 theorem prod_gl_sign (hT : TadSide C T) :
-    ∏ s : {s : Wick.FermionVertex κ // T s.1},
-      (if κ s.1.1 = .gauge ∨ κ s.1.1 = .gaugeCt then (-1 : ℂ) else 1) = -1 := by
+    ∏ s : {s : Wick.FermionVertex κ // T s.val},
+      (if κ s.val.val = .gauge ∨ κ s.val.val = .gaugeCt then (-1 : ℂ) else 1) = -1 := by
   rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one]
   exact hT.odd.neg_one_pow
 
@@ -71,42 +71,44 @@ theorem contractionAmplitude_reflMom (hT : TadSide C T) {k : Line C → Fin 4 �
   refine Finset.sum_congr rfl fun β _ => ?_
   rw [← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun lor _ => ?_
-  conv_lhs => rw [prod_split_loopT (Z := fun s : Wick.FermionVertex κ => T s.1)]
-  conv_rhs => rw [prod_split_loopT (Z := fun s : Wick.FermionVertex κ => T s.1)]
-  refine sign_algebra (W := ∏ s : {s : Wick.FermionVertex κ // T s.1}, sgn (α s.1) * sgn (β s.1))
-    (E := ∏ f : ZLine C (fun s => T s.1), sgn (β f.1.1) * sgn (α f.1.tail)) ?_
+  conv_lhs => rw [prod_split_loopT (Z := fun s : Wick.FermionVertex κ => T s.val)]
+  conv_rhs => rw [prod_split_loopT (Z := fun s : Wick.FermionVertex κ => T s.val)]
+  refine sign_algebra (W := ∏ s : {s : Wick.FermionVertex κ // T s.val}, sgn (α s.val) *
+      sgn (β s.val))
+    (E := ∏ f : ZLine C (fun s => T s.val), sgn (β f.val.val) * sgn (α f.val.tail)) ?_
     (prod_sgn_closed hT.closed α β) ?_ ?_ ?_ ?_
   · rw [← Finset.prod_mul_distrib, neg_eq_neg_one_mul, ← prod_gl_sign hT,
       ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun s _ => ?_
-    by_cases hgl : κ s.1.1 = .gauge ∨ κ s.1.1 = .gaugeCt
+    by_cases hgl : κ s.val.val = .gauge ∨ κ s.val.val = .gaugeCt
     · rw [ite_eq_left_of_eq_true _ _ (eq_true hgl), neg_one_mul]
       exact vertexFactor_gl_mul_sgn _ _ _ _ _ _ α β lor _ _ _ _ hgl
     · rw [ite_eq_right_of_eq_false _ _ (eq_false hgl), one_mul]
-      have hf : κ s.1.1 = .fermionCt := by
-        have h2 := s.1.2
-        rcases hk : κ s.1.1 <;> simp_all
+      have hf : κ s.val.val = .fermionCt := by
+        have h2 := s.val.property
+        rcases hk : κ s.val.val <;> simp_all
       exact vertexFactor_fct_mul_sgn _ _ _ _ _ _ α β lor _ _ _ _ hf
-        (psiMomentum₂_reflMom_of_T hT pIn k s.2)
+        (psiMomentum₂_reflMom_of_T hT pIn k s.property)
   · rw [← Finset.prod_mul_distrib]
     refine Finset.prod_eq_one fun f _ => ?_
-    linear_combination (sgn (α f.1.tail) * sgn (α f.1.tail)) * sgn_sq (β f.1.1) +
-      sgn_sq (α f.1.tail)
-  · rw [← prod_ite_one_eq_subtype (fun f : FermionLine C => T f.1.1)
-      (fun f => sgn (β f.1) * sgn (α f.tail)), ← Finset.prod_mul_distrib]
+    linear_combination (sgn (α f.val.tail) * sgn (α f.val.tail)) * sgn_sq (β f.val.val) +
+      sgn_sq (α f.val.tail)
+  · rw [← prod_ite_one_eq_subtype (fun f : FermionLine C => T f.val.val)
+      (fun f => sgn (β f.val) * sgn (α f.tail)), ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun f _ => ?_
-    by_cases hf : T f.1.1
+    by_cases hf : T f.val.val
     · have hr : reflMom T k (.inl f) = -k (.inl f) := by simp [reflMom, Line.ends, hf]
       simp only [hr, electronPropagator_neg_apply, hf, ↓reduceIte]
       ring
     · have hr : reflMom T k (.inl f) = k (.inl f) := by simp [reflMom, Line.ends, hf]
       simp only [hr, hf, ↓reduceIte, one_mul]
   · refine Finset.prod_congr rfl fun t _ => ?_
-    by_cases h : isLoopT (fun s : Wick.FermionVertex κ => T s.1) t = true
+    by_cases h : isLoopT (fun s : Wick.FermionVertex κ => T s.val) t = true
     · rw [ite_eq_left_of_eq_true _ _ (eq_true h), ite_eq_left_of_eq_true _ _ (eq_true h)]
     · rw [ite_eq_right_of_eq_false _ _ (eq_false h), ite_eq_right_of_eq_false _ _ (eq_false h)]
       refine vertexFactor_congr_mom _ _ _ _ _ _ _ _ _ _ _ _ _ t (fun s hs => ?_) (fun a ha => ?_)
-      · have hsT : ¬ T s.1 := fun hsT => h ((isLoopT_iff t).2 ⟨hs ▸ s.2, by subst hs; exact hsT⟩)
+      · have hsT : ¬ T s.val := fun hsT => h ((isLoopT_iff t).2 ⟨hs ▸ s.property,
+            by subst hs; exact hsT⟩)
         exact psiMomentum₂_reflMom_of_not pIn k hsT
       · rw [photonMomentum₂_reflMom hT kIn k hcross a]
         split_ifs

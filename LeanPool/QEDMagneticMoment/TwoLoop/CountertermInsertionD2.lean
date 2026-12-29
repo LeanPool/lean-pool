@@ -76,9 +76,10 @@ theorem d2i_tails : d2if3.tail = fvK kindsGggf 0 ∧ d2if1.tail = fvK kindsGggf 
   decide +kernel
 
 theorem d2i_ext (v : Fin 4) :
-    ((∃ t : Wick.FermionVertex kindsGggf, t.1 = v ∧ repD2In.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ a : Wick.PhotonSlot kindsGggf, a.1 = v ∧ repD2In.1.2 (.inl 0) = .inr a) ↔ v = 1) ∧
-    ((∃ t : Wick.FermionVertex kindsGggf, t.1 = v ∧ repD2In.1.1 (.inl 0) = .inr t) ↔ v = 2) := by
+    ((∃ t : Wick.FermionVertex kindsGggf, t.val = v ∧ repD2In.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ a : Wick.PhotonSlot kindsGggf, a.1 = v ∧ repD2In.val.2 (.inl 0) = .inr a) ↔ v = 1) ∧
+    ((∃ t : Wick.FermionVertex kindsGggf, t.val = v ∧ repD2In.val.1 (.inl 0) = .inr t) ↔ v =
+        2) := by
   revert v
   decide +kernel
 
@@ -111,14 +112,14 @@ theorem d2i_isConserved {pOut pIn kIn : Fin 1 → Fin 4 → ℝ} (hmom : pOut 0 
 theorem d2i_cond (α β : Wick.FermionVertex kindsGggf → Fin 4) (lor : Wick.PhotonSlot kindsGggf →
   Fin 4)
     (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, repD2In.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repD2In.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repD2In.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repD2In.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repD2In.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repD2In.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       lor (psK kindsGggf 1 0) = μ 0 ∧ (α (fvK kindsGggf 2) = αOut 0 ∧ β (fvK kindsGggf 0) =
         βIn 0) := by
-  have h1 : ∀ t, repD2In.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGggf 2 := by decide +kernel
-  have h2 : ∀ t, repD2In.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggf 0 := by decide +kernel
-  have h3 : ∀ a, repD2In.1.2 (.inl 0) = .inr a ↔ a = psK kindsGggf 1 0 := by decide +kernel
+  have h1 : ∀ t, repD2In.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGggf 2 := by decide +kernel
+  have h2 : ∀ t, repD2In.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggf 0 := by decide +kernel
+  have h3 : ∀ a, repD2In.val.2 (.inl 0) = .inr a ↔ a = psK kindsGggf 1 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, h3, forall_eq]
   tauto
 
@@ -173,8 +174,9 @@ theorem d2i_amplitude (P : Params) (pIn kIn : Fin 1 → Fin 4 → ℝ) (k : Line
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggf 2 = .gauge from rfl),
       vertexFactor_eq_of_fermionCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGggf 3 = .fermionCt from rfl),
       d2i_psiMomentum, t1, t2, t3, t4, ite_and_eq_mul]
-    simp only [show d2if3.1 = fvK kindsGggf 3 from rfl, show d2if1.1 = fvK kindsGggf 1 from rfl,
-      show d2if2.1 = fvK kindsGggf 2 from rfl, show d2ig.1 = psK kindsGggf 0 0 from rfl, psK, fvK,
+    simp only [show d2if3.val = fvK kindsGggf 3 from rfl, show d2if1.val = fvK kindsGggf 1 from rfl,
+      show d2if2.val = fvK kindsGggf 2 from rfl, show d2ig.val =
+          psK kindsGggf 0 0 from rfl, psK, fvK,
       zeroFlavoring, Params.mass, Matrix.cons_val_zero, fermionCtMatrix]
     ring
   · have n10 : psK kindsGggf 1 0 ≠ psK kindsGggf 0 0 := by decide
@@ -252,9 +254,10 @@ theorem d2o_tails : d2of1.tail = fvK kindsGggf 0 ∧ d2of3.tail = fvK kindsGggf 
   decide +kernel
 
 theorem d2o_ext (v : Fin 4) :
-    ((∃ t : Wick.FermionVertex kindsGggf, t.1 = v ∧ repD2Out.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ a : Wick.PhotonSlot kindsGggf, a.1 = v ∧ repD2Out.1.2 (.inl 0) = .inr a) ↔ v = 1) ∧
-    ((∃ t : Wick.FermionVertex kindsGggf, t.1 = v ∧ repD2Out.1.1 (.inl 0) = .inr t) ↔ v = 2) := by
+    ((∃ t : Wick.FermionVertex kindsGggf, t.val = v ∧ repD2Out.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ a : Wick.PhotonSlot kindsGggf, a.1 = v ∧ repD2Out.val.2 (.inl 0) = .inr a) ↔ v = 1) ∧
+    ((∃ t : Wick.FermionVertex kindsGggf, t.val = v ∧ repD2Out.val.1 (.inl 0) = .inr t) ↔ v =
+        2) := by
   revert v
   decide +kernel
 
@@ -287,14 +290,14 @@ theorem d2o_isConserved {pOut pIn kIn : Fin 1 → Fin 4 → ℝ} (hmom : pOut 0 
 theorem d2o_cond (α β : Wick.FermionVertex kindsGggf → Fin 4) (lor : Wick.PhotonSlot kindsGggf →
   Fin 4)
     (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, repD2Out.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repD2Out.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repD2Out.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repD2Out.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repD2Out.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repD2Out.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       lor (psK kindsGggf 1 0) = μ 0 ∧ (α (fvK kindsGggf 2) = αOut 0 ∧ β (fvK kindsGggf 0) =
         βIn 0) := by
-  have h1 : ∀ t, repD2Out.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGggf 2 := by decide +kernel
-  have h2 : ∀ t, repD2Out.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggf 0 := by decide +kernel
-  have h3 : ∀ a, repD2Out.1.2 (.inl 0) = .inr a ↔ a = psK kindsGggf 1 0 := by decide +kernel
+  have h1 : ∀ t, repD2Out.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGggf 2 := by decide +kernel
+  have h2 : ∀ t, repD2Out.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggf 0 := by decide +kernel
+  have h3 : ∀ a, repD2Out.val.2 (.inl 0) = .inr a ↔ a = psK kindsGggf 1 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, h3, forall_eq]
   tauto
 
@@ -349,8 +352,9 @@ theorem d2o_amplitude (P : Params) (pIn kIn : Fin 1 → Fin 4 → ℝ) (k : Line
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggf 2 = .gauge from rfl),
       vertexFactor_eq_of_fermionCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGggf 3 = .fermionCt from rfl),
       d2o_psiMomentum, t1, t2, t3, t4, ite_and_eq_mul]
-    simp only [show d2of1.1 = fvK kindsGggf 1 from rfl, show d2of3.1 = fvK kindsGggf 3 from rfl,
-      show d2of2.1 = fvK kindsGggf 2 from rfl, show d2og.1 = psK kindsGggf 0 0 from rfl, psK, fvK,
+    simp only [show d2of1.val = fvK kindsGggf 1 from rfl, show d2of3.val = fvK kindsGggf 3 from rfl,
+      show d2of2.val = fvK kindsGggf 2 from rfl, show d2og.val =
+          psK kindsGggf 0 0 from rfl, psK, fvK,
       zeroFlavoring, Params.mass, Matrix.cons_val_zero, fermionCtMatrix]
     ring
   · have n10 : psK kindsGggf 1 0 ≠ psK kindsGggf 0 0 := by decide

@@ -46,10 +46,10 @@ structure IsChain3 (C : Contraction 1 1 gauge3) (a b c : Fin 3) : Prop where
   hab : a ≠ b
   hbc : b ≠ c
   hac : a ≠ c
-  out : C.1.1 (.inl 0) = .inr (Wick.fv a)
-  ab : C.1.1 (.inr (Wick.fv a)) = .inr (Wick.fv b)
-  bc : C.1.1 (.inr (Wick.fv b)) = .inr (Wick.fv c)
-  inn : C.1.1 (.inr (Wick.fv c)) = .inl 0
+  out : C.val.1 (.inl 0) = .inr (Wick.fv a)
+  ab : C.val.1 (.inr (Wick.fv a)) = .inr (Wick.fv b)
+  bc : C.val.1 (.inr (Wick.fv b)) = .inr (Wick.fv c)
+  inn : C.val.1 (.inr (Wick.fv c)) = .inl 0
 
 /-- A self-energy loop on the incoming leg: the chain `Ψ_bar(y) → c → b → a → Ψ(x)` with the
 external
@@ -72,10 +72,10 @@ structure IsVP (C : Contraction 1 1 gauge3) (a v w : Fin 3) : Prop where
   hav : a ≠ v
   hvw : v ≠ w
   haw : a ≠ w
-  out : C.1.1 (.inl 0) = .inr (Wick.fv a)
-  inn : C.1.1 (.inr (Wick.fv a)) = .inl 0
-  vw : C.1.1 (.inr (Wick.fv v)) = .inr (Wick.fv w)
-  wv : C.1.1 (.inr (Wick.fv w)) = .inr (Wick.fv v)
+  out : C.val.1 (.inl 0) = .inr (Wick.fv a)
+  inn : C.val.1 (.inr (Wick.fv a)) = .inl 0
+  vw : C.val.1 (.inr (Wick.fv v)) = .inr (Wick.fv w)
+  wv : C.val.1 (.inr (Wick.fv w)) = .inr (Wick.fv v)
   photon : PhotonAt C v
 
 /-- A tadpole: the fermion line `Ψ_bar(y) → b → a → Ψ(x)`, the `Ψ` of `c` contracted with its own
@@ -85,17 +85,17 @@ structure IsTP (C : Contraction 1 1 gauge3) (a b c u : Fin 3) : Prop where
   hab : a ≠ b
   hbc : b ≠ c
   hac : a ≠ c
-  out : C.1.1 (.inl 0) = .inr (Wick.fv a)
-  ab : C.1.1 (.inr (Wick.fv a)) = .inr (Wick.fv b)
-  inn : C.1.1 (.inr (Wick.fv b)) = .inl 0
-  cc : C.1.1 (.inr (Wick.fv c)) = .inr (Wick.fv c)
+  out : C.val.1 (.inl 0) = .inr (Wick.fv a)
+  ab : C.val.1 (.inr (Wick.fv a)) = .inr (Wick.fv b)
+  inn : C.val.1 (.inr (Wick.fv b)) = .inl 0
+  cc : C.val.1 (.inr (Wick.fv c)) = .inr (Wick.fv c)
   photon : PhotonAt C u
   huc : u ≠ c
 
 /-! ### Externals and isolated vertices -/
 
 /-- The externals are attached when `Ψ(x)` is contracted with a vertex field. -/
-theorem externalsAttached_of_out {a : Fin 3} (h : C.1.1 (.inl 0) = .inr (Wick.fv a)) :
+theorem externalsAttached_of_out {a : Fin 3} (h : C.val.1 (.inl 0) = .inr (Wick.fv a)) :
     ExternalsAttached C := by
   refine ⟨fun i j => ?_, photon_attached_of_one⟩
   rw [Subsingleton.elim i 0, h]
@@ -104,7 +104,7 @@ theorem externalsAttached_of_out {a : Fin 3} (h : C.1.1 (.inl 0) = .inr (Wick.fv
 /-- **An isolated vertex.** If the external photon is at `u`, and the `Ψ` and `Ψ_bar` of `u` are
 contracted with external fields or with each other, the vertices are not connected. -/
 theorem not_verticesConnected_of_isolated {u : Fin 3} (hu : PhotonAt C u)
-    (hσ : ∀ t s : Fin 3, C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s) → (t = u ↔ s = u)) :
+    (hσ : ∀ t s : Fin 3, C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s) → (t = u ↔ s = u)) :
     ¬ VerticesConnected C := by
   obtain ⟨w, hw⟩ : ∃ w : Fin 3, u ≠ w := ⟨u + 1, by fin_cases u <;> decide⟩
   refine not_verticesConnected_of_forall_not_crosses hw
@@ -115,28 +115,28 @@ theorem not_verticesConnected_of_isolated {u : Fin 3} (hu : PhotonAt C u)
     exact ⟨fun h' => absurd h' this.1, fun h' => absurd h' this.2⟩
 
 /-- A vertex on a one-vertex open fermion line is isolated from the other fermion fields. -/
-theorem isolated_of_out_inn {a : Fin 3} (hout : C.1.1 (.inl 0) = .inr (Wick.fv a))
-    (hinn : C.1.1 (.inr (Wick.fv a)) = .inl 0) (t s : Fin 3)
-    (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) : t = a ↔ s = a := by
+theorem isolated_of_out_inn {a : Fin 3} (hout : C.val.1 (.inl 0) = .inr (Wick.fv a))
+    (hinn : C.val.1 (.inr (Wick.fv a)) = .inl 0) (t s : Fin 3)
+    (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) : t = a ↔ s = a := by
   constructor
   · rintro rfl
     rw [hinn] at h
     exact absurd h Sum.inl_ne_inr
   · rintro rfl
     rw [← hout] at h
-    exact absurd (C.1.1.injective h) Sum.inr_ne_inl
+    exact absurd (C.val.1.injective h) Sum.inr_ne_inl
 
 /-- A vertex whose `Ψ` is contracted with its own `Ψ_bar` is isolated from the other fermion
 fields. -/
-theorem isolated_of_self {c : Fin 3} (hc : C.1.1 (.inr (Wick.fv c)) = .inr (Wick.fv c))
-    (t s : Fin 3) (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) : t = c ↔ s = c := by
+theorem isolated_of_self {c : Fin 3} (hc : C.val.1 (.inr (Wick.fv c)) = .inr (Wick.fv c))
+    (t s : Fin 3) (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) : t = c ↔ s = c := by
   constructor
   · rintro rfl
     rw [hc] at h
     exact (fv3_injective (Sum.inr_injective h)).symm
   · rintro rfl
     rw [← hc] at h
-    exact fv3_injective (Sum.inr_injective (C.1.1.injective h))
+    exact fv3_injective (Sum.inr_injective (C.val.1.injective h))
 
 /-! ### Chains -/
 
@@ -152,7 +152,7 @@ def lineB (hC : IsChain3 C a b c) : FermionLine C := fline hC.bc
 
 /-- The fermion line `lineA` is indexed by the `Ψ` of `a`. -/
 @[simp]
-theorem lineA_val (hC : IsChain3 C a b c) : hC.lineA.1 = Wick.fv a := rfl
+theorem lineA_val (hC : IsChain3 C a b c) : hC.lineA.val = Wick.fv a := rfl
 
 /-- The fermion line `lineA` starts at `b`. -/
 @[simp]
@@ -160,7 +160,7 @@ theorem tail_lineA (hC : IsChain3 C a b c) : hC.lineA.tail = Wick.fv b := tail_f
 
 /-- The fermion line `lineB` is indexed by the `Ψ` of `b`. -/
 @[simp]
-theorem lineB_val (hC : IsChain3 C a b c) : hC.lineB.1 = Wick.fv b := rfl
+theorem lineB_val (hC : IsChain3 C a b c) : hC.lineB.val = Wick.fv b := rfl
 
 /-- The fermion line `lineB` starts at `c`. -/
 @[simp]
@@ -169,7 +169,7 @@ theorem tail_lineB (hC : IsChain3 C a b c) : hC.lineB.tail = Wick.fv c := tail_f
 /-- The internal fermion lines of a chain. -/
 theorem fermionLine_cases (hC : IsChain3 C a b c) (f : FermionLine C) :
     f = hC.lineA ∨ f = hC.lineB := by
-  rcases fv3_cases hC.hab hC.hbc hC.hac f.1 with h | h | h
+  rcases fv3_cases hC.hab hC.hbc hC.hac f.val with h | h | h
   · exact Or.inl (eq_fline _ f h)
   · exact Or.inr (eq_fline _ f h)
   · exact absurd h (val_ne_of_eq_inl hC.inn f)
@@ -344,7 +344,7 @@ def photonLine (hC : IsVP C a v w) : PhotonLine C :=
 
 /-- The fermion line `lineV` is indexed by the `Ψ` of `v`. -/
 @[simp]
-theorem lineV_val (hC : IsVP C a v w) : hC.lineV.1 = Wick.fv v := rfl
+theorem lineV_val (hC : IsVP C a v w) : hC.lineV.val = Wick.fv v := rfl
 
 /-- The fermion line `lineV` starts at `w`. -/
 @[simp]
@@ -352,7 +352,7 @@ theorem tail_lineV (hC : IsVP C a v w) : hC.lineV.tail = Wick.fv w := tail_fline
 
 /-- The fermion line `lineW` is indexed by the `Ψ` of `w`. -/
 @[simp]
-theorem lineW_val (hC : IsVP C a v w) : hC.lineW.1 = Wick.fv w := rfl
+theorem lineW_val (hC : IsVP C a v w) : hC.lineW.val = Wick.fv w := rfl
 
 /-- The fermion line `lineW` starts at `v`. -/
 @[simp]
@@ -365,7 +365,7 @@ theorem lineV_ne_lineW (hC : IsVP C a v w) : hC.lineV ≠ hC.lineW := fun h =>
 /-- The internal fermion lines of a vacuum polarization loop. -/
 theorem fermionLine_cases (hC : IsVP C a v w) (f : FermionLine C) :
     f = hC.lineV ∨ f = hC.lineW := by
-  rcases fv3_cases hC.hav hC.hvw hC.haw f.1 with h | h | h
+  rcases fv3_cases hC.hav hC.hvw hC.haw f.val with h | h | h
   · exact absurd h (val_ne_of_eq_inl hC.inn f)
   · exact Or.inl (eq_fline _ f h)
   · exact Or.inr (eq_fline _ f h)
@@ -433,7 +433,7 @@ def loopC (hC : IsTP C a b c u) : FermionLine C := fline hC.cc
 /-- The internal fermion lines of a tadpole. -/
 theorem fermionLine_cases (hC : IsTP C a b c u) (f : FermionLine C) :
     f = hC.lineA ∨ f = hC.loopC := by
-  rcases fv3_cases hC.hab hC.hbc hC.hac f.1 with h | h | h
+  rcases fv3_cases hC.hab hC.hbc hC.hac f.val with h | h | h
   · exact Or.inl (eq_fline _ f h)
   · exact absurd h (val_ne_of_eq_inl hC.inn f)
   · exact Or.inr (eq_fline _ f h)
@@ -441,8 +441,8 @@ theorem fermionLine_cases (hC : IsTP C a b c u) (f : FermionLine C) :
 /-- The vertex `w` of the fermion line joined to `c` by the photon line: the one of `a`, `b`
 without the external photon. -/
 theorem exists_photon_partner (hC : IsTP C a b c u) :
-    (u = a ∧ C.1.2 (.inr (Wick.ps b)) = .inr (Wick.ps c)) ∨
-      (u = b ∧ C.1.2 (.inr (Wick.ps a)) = .inr (Wick.ps c)) := by
+    (u = a ∧ C.val.2 (.inr (Wick.ps b)) = .inr (Wick.ps c)) ∨
+      (u = b ∧ C.val.2 (.inr (Wick.ps a)) = .inr (Wick.ps c)) := by
   rcases fin_three_eq_or hC.hab hC.hbc hC.hac u with rfl | rfl | rfl
   · exact Or.inl ⟨rfl, hC.photon.snd_pair hC.hab hC.hbc hC.hac⟩
   · exact Or.inr ⟨rfl, hC.photon.snd_pair hC.hab.symm hC.hac hC.hbc⟩

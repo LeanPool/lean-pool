@@ -113,9 +113,9 @@ fixed-point-free involution needs a carrier of even cardinality. -/
 theorem isEmpty_contraction_of_not_two_dvd
     (h : ¬ 2 ∣ Fintype.card (Fin nA ⊕ Wick.PhotonSlot κ)) : IsEmpty (Contraction nf nA κ) := by
   refine ⟨fun C => ?_⟩
-  have hsq : C.1.2 ^ 2 ^ 1 = 1 := Equiv.ext fun a => by simp [pow_two, (C.2 a).1]
+  have hsq : C.val.2 ^ 2 ^ 1 = 1 := Equiv.ext fun a => by simp [pow_two, (C.property a).1]
   obtain ⟨a, ha⟩ := Equiv.Perm.exists_fixed_point_of_prime h hsq
-  exact (C.2 a).2 ha
+  exact (C.property a).2 ha
 
 /-- A sum over the 1PI contractions vanishes when no contraction is 1PI. -/
 theorem sum_isOnePI_eq_zero {M : Type*} [AddCommMonoid M] [Fintype (Contraction nf nA κ)]
@@ -129,7 +129,7 @@ external `Ψ_bar(y)`, so no contraction is 1PI. -/
 theorem not_isOnePI_of_isEmpty_fermionVertex [IsEmpty (Wick.FermionVertex κ)] {n : ℕ}
     (C : Contraction (n + 1) nA κ) : ¬ IsOnePI C := by
   intro hC
-  rcases h : C.1.1 (.inl 0) with i | t
+  rcases h : C.val.1 (.inl 0) with i | t
   · exact hC.1.1 0 i h
   · exact isEmptyElim t
 
@@ -138,7 +138,7 @@ external photon, so no contraction is 1PI. -/
 theorem not_isOnePI_of_isEmpty_photonSlot [IsEmpty (Wick.PhotonSlot κ)] {n : ℕ}
     (C : Contraction nf (n + 1) κ) : ¬ IsOnePI C := by
   intro hC
-  rcases h : C.1.2 (.inl 0) with i | a
+  rcases h : C.val.2 (.inl 0) with i | a
   · exact hC.1.2 0 i h
   · exact isEmptyElim a
 
@@ -258,7 +258,7 @@ theorem lineMomentum_of_forall_eq_or {C : Contraction nf nA κ} {f l : Line C}
 
 /-- The momentum through a `Ψ` field contracted with an external `Ψ_bar(yᵢ)` is `pIn i`. -/
 theorem psiMomentum_of_eq_inl {C : Contraction nf nA κ} {t : Wick.FermionVertex κ} {i : Fin nf}
-    (h : C.1.1 (.inr t) = .inl i) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
+    (h : C.val.1 (.inr t) = .inl i) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (ℓ : Fin 4 → ℝ) : psiMomentum C pOut pIn kIn ℓ t = pIn i := by
   rw [psiMomentum]
   split
@@ -271,45 +271,45 @@ photon momentum contracted with it. -/
 theorem photonMomentum_of_isEmpty {C : Contraction nf nA κ} [IsEmpty (PhotonLine C)]
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (ℓ : Fin 4 → ℝ)
     (a : Wick.PhotonSlot κ) :
-    photonMomentum C pOut pIn kIn ℓ a = ∑ j, if C.1.2 (.inl j) = .inr a then kIn j else 0 := by
+    photonMomentum C pOut pIn kIn ℓ a = ∑ j, if C.val.2 (.inl j) = .inr a then kIn j else 0 := by
   rw [photonMomentum, Finset.univ_eq_empty (α := PhotonLine C), Finset.sum_empty, add_zero]
 
 /-- The tail of an internal fermion line is the vertex whose `Ψ_bar` is contracted with its `Ψ`. -/
 theorem FermionLine.tail_eq {C : Contraction nf nA κ} {f : FermionLine C}
-    {s : Wick.FermionVertex κ} (h : C.1.1 (.inr f.1) = .inr s) : f.tail = s := by
+    {s : Wick.FermionVertex κ} (h : C.val.1 (.inr f.val) = .inr s) : f.tail = s := by
   apply Sum.inr_injective
   rw [FermionLine.tail, Sum.inr_getRight, h]
 
 /-- The head of an internal photon line is the vertex field contracted with its indexing
 field. -/
 theorem PhotonLine.head_eq {C : Contraction nf nA κ} {g : PhotonLine C}
-    {s : Wick.PhotonSlot κ} (h : C.1.2 (.inr g.1) = .inr s) : g.head = s := by
+    {s : Wick.PhotonSlot κ} (h : C.val.2 (.inr g.val) = .inr s) : g.head = s := by
   apply Sum.inr_injective
   rw [PhotonLine.head, Sum.inr_getRight, h]
 
 /-- With the external `Ψ(x)` contracted with the `Ψ_bar` of `s`, the constraint on the spinor
 indices of the `Ψ_bar` fields fixes that of `s`. -/
 theorem spinor_constraint_out_iff_of_one {C : Contraction 1 nA κ} {s : Wick.FermionVertex κ}
-    (h : C.1.1 (.inl 0) = .inr s) (α : Wick.FermionVertex κ → Fin 4) (αOut : Fin 1 → Fin 4) :
-    (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ↔ α s = αOut 0 := by
+    (h : C.val.1 (.inl 0) = .inr s) (α : Wick.FermionVertex κ → Fin 4) (αOut : Fin 1 → Fin 4) :
+    (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ↔ α s = αOut 0 := by
   simp only [Fin.forall_fin_one, h, Sum.inr.injEq, forall_eq']
 
 /-- With the external `Ψ_bar(y)` contracted with the `Ψ` of `t₀`, the constraint on the spinor
 indices of the `Ψ` fields fixes that of `t₀`. -/
 theorem spinor_constraint_in_iff_of_one {C : Contraction 1 nA κ} {t₀ : Wick.FermionVertex κ}
-    (h : C.1.1 (.inr t₀) = .inl 0) (β : Wick.FermionVertex κ → Fin 4) (βIn : Fin 1 → Fin 4) :
-    (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ↔ β t₀ = βIn 0 := by
+    (h : C.val.1 (.inr t₀) = .inl 0) (β : Wick.FermionVertex κ → Fin 4) (βIn : Fin 1 → Fin 4) :
+    (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ↔ β t₀ = βIn 0 := by
   refine ⟨fun H => H t₀ 0 h, fun H t i ht => ?_⟩
   rw [Subsingleton.elim i 0] at ht ⊢
-  rw [Sum.inr_injective (C.1.1.injective (ht.trans h.symm))]
+  rw [Sum.inr_injective (C.val.1.injective (ht.trans h.symm))]
   exact H
 
 /-- With the external photons `A(z₁)`, `A(z₂)` contracted with the vertex fields `s₀`, `s₁`, the
 constraint on the Lorentz indices of the vertex fields fixes those of `s₀` and `s₁`. -/
 theorem lorentz_constraint_iff_of_two {C : Contraction nf 2 κ} {s₀ s₁ : Wick.PhotonSlot κ}
-    (h₀ : C.1.2 (.inl 0) = .inr s₀) (h₁ : C.1.2 (.inl 1) = .inr s₁)
+    (h₀ : C.val.2 (.inl 0) = .inr s₀) (h₁ : C.val.2 (.inl 1) = .inr s₁)
     (lor : Wick.PhotonSlot κ → Fin 4) (μ : Fin 2 → Fin 4) :
-    (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) ↔ lor s₀ = μ 0 ∧ lor s₁ = μ 1 := by
+    (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) ↔ lor s₀ = μ 0 ∧ lor s₁ = μ 1 := by
   simp [Fin.forall_fin_two, h₀, h₁]
 
 /-! ### Trees -/

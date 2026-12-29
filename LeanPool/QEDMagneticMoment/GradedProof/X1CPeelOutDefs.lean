@@ -39,10 +39,10 @@ open scoped Classical in
 /-- An out-cut with fewest vertices on its head side exists when a cut does. -/
 theorem peelOut_exists_min (C : Contraction nf nA κ) (h : ∃ f, PeelOutCut C f) :
     ∃ f, PeelOutCut C f ∧ ∀ f', PeelOutCut C f' →
-      (peelSide C (.inl f) f.1.1).card ≤ (peelSide C (.inl f') f'.1.1).card := by
+      (peelSide C (.inl f) f.val.val).card ≤ (peelSide C (.inl f') f'.val.val).card := by
   obtain ⟨f₀, hf₀⟩ := h
   obtain ⟨f, hf, hmin⟩ := (univ.filter (PeelOutCut C)).exists_min_image
-    (fun f => (peelSide C (.inl f) f.1.1).card) ⟨f₀, by simp [hf₀]⟩
+    (fun f => (peelSide C (.inl f) f.val.val).card) ⟨f₀, by simp [hf₀]⟩
   exact ⟨f, (mem_filter.1 hf).2, fun f' hf' => hmin f' (by simp [hf'])⟩
 
 /-- The out-cut with fewest vertices on its head side. -/
@@ -54,14 +54,14 @@ open scoped Classical in
 /-- **The peeled vertex set of the out-leg**: the head side of the out-cut with fewest
 vertices. -/
 noncomputable def peelOut (C : Contraction nf nA κ) : Finset (Fin N) :=
-  if h : ∃ f, PeelOutCut C f then peelSide C (.inl (peelOutMin C h)) (peelOutMin C h).1.1
+  if h : ∃ f, PeelOutCut C f then peelSide C (.inl (peelOutMin C h)) (peelOutMin C h).val.val
   else ∅
 
 /-- The peeled set is the head side of a cut with fewest vertices. -/
 theorem peelOut_spec (C : Contraction nf nA κ) (h : ∃ f, PeelOutCut C f) :
     ∃ f, PeelOutCut C f ∧ (∀ f', PeelOutCut C f' →
-      (peelSide C (.inl f) f.1.1).card ≤ (peelSide C (.inl f') f'.1.1).card) ∧
-      peelOut C = peelSide C (.inl f) f.1.1 := by
+      (peelSide C (.inl f) f.val.val).card ≤ (peelSide C (.inl f') f'.val.val).card) ∧
+      peelOut C = peelSide C (.inl f) f.val.val := by
   refine ⟨peelOutMin C h, (peelOut_exists_min C h).choose_spec.1,
     (peelOut_exists_min C h).choose_spec.2, ?_⟩
   simp only [peelOut, h, ↓reduceDIte]
@@ -69,8 +69,9 @@ theorem peelOut_spec (C : Contraction nf nA κ) (h : ∃ f, PeelOutCut C f) :
 /-- **A cut whose head side lies in the head side of every cut is the peeled one.** -/
 theorem peelOut_eq_of_forall {C : Contraction nf nA κ} {f : FermionLine C}
     (hf : PeelOutCut C f)
-    (hall : ∀ f', PeelOutCut C f' → peelSide C (.inl f) f.1.1 ⊆ peelSide C (.inl f') f'.1.1) :
-    peelOut C = peelSide C (.inl f) f.1.1 := by
+    (hall : ∀ f', PeelOutCut C f' → peelSide C (.inl f) f.val.val ⊆ peelSide C
+        (.inl f') f'.val.val) :
+    peelOut C = peelSide C (.inl f) f.val.val := by
   obtain ⟨f₀, hf₀, hmin, heq⟩ := peelOut_spec C ⟨f, hf⟩
   rw [heq]
   exact (eq_of_subset_of_card_le (hall f₀ hf₀) (hmin f hf)).symm

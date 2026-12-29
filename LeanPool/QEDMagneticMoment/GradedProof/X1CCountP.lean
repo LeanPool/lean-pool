@@ -52,7 +52,7 @@ variable {N N₁ N₂ : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ ⊕ 
 /-- **`glueP` of connected pieces is connected.** -/
 theorem countP_verticesConnected (C₁ : Contraction 1 1 (leftKinds κ e))
     (C₂ : Contraction 0 2 (rightKinds κ e)) {w₂ : Wick.PhotonSlot (rightKinds κ e)}
-    (hw : C₂.1.2 (.inl 1) = .inr w₂) (he : IsShuffle e) (hV₁ : VerticesConnected C₁)
+    (hw : C₂.val.2 (.inl 1) = .inr w₂) (he : IsShuffle e) (hV₁ : VerticesConnected C₁)
     (hV₂ : VerticesConnected C₂) : VerticesConnected (glueP e C₁ C₂) := by
   obtain ⟨b, hb⟩ := exists_bridgeP C₁ C₂ hw
   rcases hb with hb' | hb'
@@ -66,8 +66,8 @@ theorem countP_verticesConnected (C₁ : Contraction 1 1 (leftKinds κ e))
       (a₀ := (extSlot C₁).1) (c₀ := w₂.1) (by rw [hb']; rfl) (by rw [hh]; rfl) hV₁ hV₂
 
 theorem count_exists_photon {nf N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction nf 2 κ}
-    (hA : ExternalsAttached C) (i : Fin 2) : ∃ w, C.1.2 (.inl i) = .inr w := by
-  rcases h : C.1.2 (.inl i) with j | w
+    (hA : ExternalsAttached C) (i : Fin 2) : ∃ w, C.val.2 (.inl i) = .inr w := by
+  rcases h : C.val.2 (.inl i) with j | w
   · exact absurd h (hA.2 i j)
   · exact ⟨w, rfl⟩
 
@@ -118,16 +118,16 @@ theorem count_photonModel_ext (C₁ : Contraction 1 1 (leftKinds κ e))
     (C₂ : Contraction 0 2 (rightKinds κ e)) (s' : Wick.PhotonSlot (leftKinds κ e)) :
     photonModel e C₁ C₂ (.inr (.inl (extSlot C₁))) ≠ .inr (.inl s') := by
   simp only [photonModel, ite_true]
-  rcases h : C₂.1.2 (.inl 1) with i | s
+  rcases h : C₂.val.2 (.inl 1) with i | s
   · fin_cases i
     · simp [liftR]
-    · exact absurd h (C₂.2 _).2
+    · exact absurd h (C₂.property _).2
   · simp [liftR]
 
 theorem count_photonModel_left (C₁ : Contraction 1 1 (leftKinds κ e))
     (C₂ : Contraction 0 2 (rightKinds κ e)) {s : Wick.PhotonSlot (leftKinds κ e)}
     (hs : s ≠ extSlot C₁) :
-    ∃ s', C₁.1.2 (.inr s) = .inr s' ∧ photonModel e C₁ C₂ (.inr (.inl s)) = .inr (.inl s') := by
+    ∃ s', C₁.val.2 (.inr s) = .inr s' ∧ photonModel e C₁ C₂ (.inr (.inl s)) = .inr (.inl s') := by
   obtain ⟨s', h, -, -⟩ := photonPair_left e C₁ hs
   exact ⟨s', h, photonModel_left e C₁ C₂ hs h⟩
 
@@ -137,19 +137,19 @@ variable {e}
 theorem countGlueP_pieces_eq {C₁ C₁' : Contraction 1 1 (leftKinds κ e)}
     {C₂ C₂' : Contraction 0 2 (rightKinds κ e)} (h : glueP e C₁ C₂ = glueP e C₁' C₂') :
     C₁ = C₁' ∧ C₂ = C₂' := by
-  have hf : dsum (fL κ e 1) C₁.1.1 C₂.1.1 = dsum (fL κ e 1) C₁'.1.1 C₂'.1.1 :=
-    congrArg (fun C : Contraction 1 1 κ => C.1.1) h
+  have hf : dsum (fL κ e 1) C₁.val.1 C₂.val.1 = dsum (fL κ e 1) C₁'.val.1 C₂'.val.1 :=
+    congrArg (fun C : Contraction 1 1 κ => C.val.1) h
   obtain ⟨hf₁, hf₂⟩ := count_dsum_inj _ hf
   have hm : ∀ x, photonModel e C₁ C₂ x = photonModel e C₁' C₂' x := fun x => by
     have h1 := gluePPhotons_apply e C₁ C₂ x
     rw [show gluePPhotons e C₁ C₂ = gluePPhotons e C₁' C₂' from
-      congrArg (fun C : Contraction 1 1 κ => C.1.2) h, gluePPhotons_apply] at h1
+      congrArg (fun C : Contraction 1 1 κ => C.val.2) h, gluePPhotons_apply] at h1
     exact ((pModelEquiv e).injective h1).symm
   have hext : extSlot C₁ = extSlot C₁' := by
     by_contra hne
     obtain ⟨s', -, hs'⟩ := count_photonModel_left e C₁' C₂' hne
     exact count_photonModel_ext e C₁ C₂ s' ((hm _).trans hs')
-  have hp₁ : C₁.1.2 = C₁'.1.2 := by
+  have hp₁ : C₁.val.2 = C₁'.val.2 := by
     refine Equiv.ext ?_
     rintro (i | s)
     · rw [Subsingleton.elim i 0, extSlot_spec, extSlot_spec, hext]
@@ -160,7 +160,7 @@ theorem countGlueP_pieces_eq {C₁ C₁' : Contraction 1 1 (leftKinds κ e)}
         obtain ⟨s₂, h₂, hm₂⟩ := count_photonModel_left e C₁' C₂' hs₂
         have := (hm₁.symm.trans (hm _)).trans hm₂
         rw [h₁, h₂, Sum.inl_injective (Sum.inr_injective this)]
-  have hp₂ : C₂.1.2 = C₂'.1.2 := by
+  have hp₂ : C₂.val.2 = C₂'.val.2 := by
     refine Equiv.ext fun y => ?_
     have h1 := hm (liftR e (extSlot C₁) y)
     rw [photonModel_liftR, hext, photonModel_liftR] at h1

@@ -36,33 +36,33 @@ open QED.TwoLoop.Enumeration (head_eq)
 
 variable {N N₁ N₂ : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N}
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
-  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.1.2 (.inl 0) = .inr w₁)
-  (hw : C₂.1.2 (.inl 1) = .inr w₂)
+  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.val.2 (.inl 0) = .inr w₁)
+  (hw : C₂.val.2 (.inl 1) = .inr w₂)
 
 theorem glueP_inl_iff (t : Wick.FermionVertex (leftKinds κ e)) (i : Fin 1) :
-    (glueP e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl t))) = .inl i ↔ C₁.1.1 (.inr t) = .inl i := by
+    (glueP e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl t))) = .inl i ↔ C₁.val.1 (.inr t) = .inl i := by
   rw [← fL_inl_inr, glueP_fermion_left]
-  rcases C₁.1.1 (.inr t) with j | s
+  rcases C₁.val.1 (.inr t) with j | s
   · rw [fL_inl_inl]
     simp only [Sum.inl.injEq]
   · rw [fL_inl_inr]
     exact ⟨fun h => absurd h Sum.inr_ne_inl, fun h => absurd h Sum.inr_ne_inl⟩
 
 theorem glueP_ext_fermion (i : Fin 1) :
-    (glueP e C₁ C₂).1.1 (.inl i) = fL κ e 1 (.inl (C₁.1.1 (.inl i))) := by
+    (glueP e C₁ C₂).val.1 (.inl i) = fL κ e 1 (.inl (C₁.val.1 (.inl i))) := by
   rw [← glueP_fermion_left, fL_inl_inl]
 
 include hw₁ in
-theorem glueP_ext_w₁ : (glueP e C₁ C₂).1.2 (.inl 0) = .inr (psSplit κ e (.inr w₁)) := by
+theorem glueP_ext_w₁ : (glueP e C₁ C₂).val.2 (.inl 0) = .inr (psSplit κ e (.inr w₁)) := by
   rw [glueP_photon_ext, hw₁]
   rfl
 
 include hw in
 /-- The bridge correction at the vertices of `C₁`. -/
 theorem corr_left {b : PhotonLine (glueP e C₁ C₂)} {q P : Fin 4 → ℝ}
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ P = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ P = q)) (v : Fin N₁) :
-    ((if b.head.1 = e (.inl v) then P else 0) - (if b.1.1 = e (.inl v) then P else 0)) =
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ P = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ P = q)) (v : Fin N₁) :
+    ((if b.head.1 = e (.inl v) then P else 0) - (if b.val.1 = e (.inl v) then P else 0)) =
       if (extSlot C₁).1 = v then q else 0 := by
   rcases hP with ⟨hb, rfl⟩ | ⟨hb, rfl⟩
   · rw [head_eq b (hb ▸ glueP_ext_w₂ C₁ C₂ hw), hb]
@@ -73,9 +73,9 @@ theorem corr_left {b : PhotonLine (glueP e C₁ C₂)} {q P : Fin 4 → ℝ}
 include hw in
 /-- The bridge correction at the vertices of `C₂`. -/
 theorem corr_right {b : PhotonLine (glueP e C₁ C₂)} {q P : Fin 4 → ℝ}
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ P = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ P = q)) (v : Fin N₂) :
-    ((if b.head.1 = e (.inr v) then P else 0) - (if b.1.1 = e (.inr v) then P else 0)) =
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ P = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ P = q)) (v : Fin N₂) :
+    ((if b.head.1 = e (.inr v) then P else 0) - (if b.val.1 = e (.inr v) then P else 0)) =
       -(if w₂.1 = v then q else 0) := by
   rcases hP with ⟨hb, rfl⟩ | ⟨hb, rfl⟩
   · rw [head_eq b (hb ▸ glueP_ext_w₂ C₁ C₂ hw), hb]
@@ -88,9 +88,9 @@ include hw₁ in
 theorem externalMomentum_glueP_left (r' r q : Fin 4 → ℝ) (v : Fin N₁) :
     externalMomentum (glueP e C₁ C₂) ![r'] ![r] ![q] (e (.inl v)) +
       (if (extSlot C₁).1 = v then q else 0) = externalMomentum C₁ ![r'] ![r] ![q] v := by
-  have I1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inl v) ∧
-      (glueP e C₁ C₂).1.1 (.inr t) = .inl i) ↔ (∃ t : Wick.FermionVertex (leftKinds κ e),
-        t.1 = v ∧ C₁.1.1 (.inr t) = .inl i) := fun i => by
+  have I1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inl v) ∧
+      (glueP e C₁ C₂).val.1 (.inr t) = .inl i) ↔ (∃ t : Wick.FermionVertex (leftKinds κ e),
+        t.val = v ∧ C₁.val.1 (.inr t) = .inl i) := fun i => by
     constructor
     · rintro ⟨t, ht, h⟩
       obtain ⟨y, rfl⟩ := (fvSplit κ e).surjective t
@@ -100,7 +100,7 @@ theorem externalMomentum_glueP_left (r' r q : Fin 4 → ℝ) (v : Fin N₁) :
     · rintro ⟨t, ht, h⟩
       exact ⟨fvSplit κ e (.inl t), by simp [ht], (glueP_inl_iff C₁ C₂ t i).2 h⟩
   have I2 : ∀ j : Fin 1, (∃ s : Wick.PhotonSlot κ, s.1 = e (.inl v) ∧
-      (glueP e C₁ C₂).1.2 (.inl j) = .inr s) ↔ False := fun j => by
+      (glueP e C₁ C₂).val.2 (.inl j) = .inr s) ↔ False := fun j => by
     have hj : j = 0 := Subsingleton.elim _ _
     subst hj
     rw [glueP_ext_w₁ C₁ C₂ hw₁]
@@ -109,7 +109,7 @@ theorem externalMomentum_glueP_left (r' r q : Fin 4 → ℝ) (v : Fin N₁) :
     rw [← Sum.inr_injective h] at hs
     simp at hs
   have I2' : ∀ j : Fin 1, (∃ s : Wick.PhotonSlot (leftKinds κ e), s.1 = v ∧
-      C₁.1.2 (.inl j) = .inr s) ↔ (extSlot C₁).1 = v := fun j => by
+      C₁.val.2 (.inl j) = .inr s) ↔ (extSlot C₁).1 = v := fun j => by
     have hj : j = 0 := Subsingleton.elim _ _
     subst hj
     rw [extSlot_spec]
@@ -117,11 +117,11 @@ theorem externalMomentum_glueP_left (r' r q : Fin 4 → ℝ) (v : Fin N₁) :
     · rintro ⟨s, hs, h⟩
       rwa [Sum.inr_injective h]
     · exact fun h => ⟨_, h, rfl⟩
-  have I3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inl v) ∧
-      (glueP e C₁ C₂).1.1 (.inl i) = .inr t) ↔ (∃ t : Wick.FermionVertex (leftKinds κ e),
-        t.1 = v ∧ C₁.1.1 (.inl i) = .inr t) := fun i => by
+  have I3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inl v) ∧
+      (glueP e C₁ C₂).val.1 (.inl i) = .inr t) ↔ (∃ t : Wick.FermionVertex (leftKinds κ e),
+        t.val = v ∧ C₁.val.1 (.inl i) = .inr t) := fun i => by
     rw [glueP_ext_fermion]
-    rcases C₁.1.1 (.inl i) with j | a
+    rcases C₁.val.1 (.inl i) with j | a
     · rw [fL_inl_inl]
       exact ⟨fun ⟨_, _, h⟩ => absurd h Sum.inl_ne_inr, fun ⟨_, _, h⟩ => absurd h Sum.inl_ne_inr⟩
     · rw [fL_inl_inr]
@@ -140,8 +140,8 @@ include hw₁ hw in
 theorem externalMomentum_glueP_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
     externalMomentum (glueP e C₁ C₂) ![r'] ![r] ![q] (e (.inr v)) +
       -(if w₂.1 = v then q else 0) = externalMomentum C₂ ![] ![] ![q, -q] v := by
-  have J1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inr v) ∧
-      (glueP e C₁ C₂).1.1 (.inr t) = .inl i) ↔ False := fun i => by
+  have J1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inr v) ∧
+      (glueP e C₁ C₂).val.1 (.inr t) = .inl i) ↔ False := fun i => by
     refine iff_false_intro ?_
     rintro ⟨t, ht, h⟩
     obtain ⟨y, rfl⟩ := (fvSplit κ e).surjective t
@@ -151,7 +151,7 @@ theorem externalMomentum_glueP_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
       rw [glueP_right' C₁ C₂ hs] at h
       exact Sum.inr_ne_inl h
   have J2 : ∀ j : Fin 1, (∃ s : Wick.PhotonSlot κ, s.1 = e (.inr v) ∧
-      (glueP e C₁ C₂).1.2 (.inl j) = .inr s) ↔ w₁.1 = v := fun j => by
+      (glueP e C₁ C₂).val.2 (.inl j) = .inr s) ↔ w₁.1 = v := fun j => by
     have hj : j = 0 := Subsingleton.elim _ _
     subst hj
     rw [glueP_ext_w₁ C₁ C₂ hw₁]
@@ -161,16 +161,16 @@ theorem externalMomentum_glueP_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
       exact Sum.inr_injective (e.injective hs)
     · exact fun h => ⟨_, by simp [h], rfl⟩
   have J2' : ∀ j : Fin 2, (∃ s : Wick.PhotonSlot (rightKinds κ e), s.1 = v ∧
-      C₂.1.2 (.inl j) = .inr s) ↔ (if j = 0 then w₁.1 = v else w₂.1 = v) := fun j => by
+      C₂.val.2 (.inl j) = .inr s) ↔ (if j = 0 then w₁.1 = v else w₂.1 = v) := fun j => by
     fin_cases j
     · simp only [Fin.zero_eta, ite_true, hw₁, Sum.inr.injEq, exists_eq_right']
     · simp only [Fin.mk_one, one_ne_zero, ite_false, hw, Sum.inr.injEq, exists_eq_right']
-  have J3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inr v) ∧
-      (glueP e C₁ C₂).1.1 (.inl i) = .inr t) ↔ False := fun i => by
+  have J3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inr v) ∧
+      (glueP e C₁ C₂).val.1 (.inl i) = .inr t) ↔ False := fun i => by
     rw [glueP_ext_fermion]
     refine iff_false_intro ?_
     rintro ⟨t, ht, h⟩
-    rcases h2 : C₁.1.1 (.inl i) with j | a
+    rcases h2 : C₁.val.1 (.inl i) with j | a
     · rw [h2, fL_inl_inl] at h
       exact Sum.inl_ne_inr h
     · rw [h2, fL_inl_inr] at h
@@ -191,9 +191,9 @@ theorem jointEnergyFirstIntegral_glueP (he : IsShuffle e)
     (hV : VerticesConnected (glueP e C₁ C₂)) (hV₁ : VerticesConnected C₁)
     (hV₂ : VerticesConnected C₂) (hA₁ : ExternalsAttached C₁) (hA₂ : ExternalsAttached C₂)
     {r' r q P : Fin 4 → ℝ} (hmom : r' = r + q) {b : PhotonLine (glueP e C₁ C₂)}
-    (hb : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ P = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ P = q))
+    (hb : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ P = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ P = q))
     (F : (Line (glueP e C₁ C₂) → Fin 4 → ℝ) → ℂ) :
     QED.TwoLoop.jointEnergyFirstIntegral (loopCount C₁ + loopCount C₂)
         (fun ℓ => F (lineMomentum₂ (glueP e C₁ C₂) ![r'] ![r] ![q] ℓ)) =

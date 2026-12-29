@@ -59,15 +59,15 @@ noncomputable def ampTerm (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms
     (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ) (αOut βIn : Fin 1 → Fin 4)
     (μ : Fin nA → Fin 4) (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4) :
     ℂ :=
-  (if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-      (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-      (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+  (if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+      (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+      (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
     ((∏ t, vf0 P D (flOf Φ φ t) (Φ.mass (flOf Φ φ t)) α β lor (psiMomentum₂ C pIn k)
         (photonMomentum₂ C kIn k) t) *
       (∏ f : FermionLine C, (1 / I) *
-        QED.OneLoop.electronPropagator (Φ.mass (φ f.1)) P.ε (k (.inl f)) (β f.1) (α f.tail)) *
+        QED.OneLoop.electronPropagator (Φ.mass (φ f.val)) P.ε (k (.inl f)) (β f.val) (α f.tail)) *
       ∏ g' : PhotonLine C, (1 / I) *
-        QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.1) (lor g'.head))
+        QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.val) (lor g'.head))
 
 theorem contractionAmplitude_zero_eq (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
     (C : Contraction 1 nA κ) (φ : Flavoring F κ) (pIn : Fin 1 → Fin 4 → ℝ)
@@ -82,10 +82,10 @@ theorem contractionAmplitude_zero_eq (P : Params) (Φ : Lepton.Flavors F) (D : C
 theorem vertexFactor_pure (e δ₁ δ₂ δm δ₃ M : ℝ) (α β : Wick.FermionVertex κ → Fin 4)
     (lor : Wick.PhotonSlot κ → Fin 4) (kψ : Wick.FermionVertex κ → Fin 4 → ℝ)
     (kA : Wick.PhotonSlot κ → Fin 4 → ℝ) (s : Wick.FermionVertex κ) :
-    Wick.vertexFactor e δ₁ δ₂ δm δ₃ M α β lor kψ kA s.1 =
-      if blk (α s) = blk (β s) then (M : ℂ) * (if κ s.1 = .fermionCt then
+    Wick.vertexFactor e δ₁ δ₂ δm δ₃ M α β lor kψ kA s.val =
+      if blk (α s) = blk (β s) then (M : ℂ) * (if κ s.val = .fermionCt then
           -I * (δm : ℂ) * (1 : Matrix (Fin 4) (Fin 4) ℂ) (α s) (β s) else 0)
-      else Wick.vertexFactor e δ₁ δ₂ 0 δ₃ 0 α β lor kψ kA s.1 := by
+      else Wick.vertexFactor e δ₁ δ₂ 0 δ₃ 0 α β lor kψ kA s.val := by
   unfold Wick.vertexFactor
   split
   next h =>
@@ -107,7 +107,7 @@ theorem vertexFactor_pure (e δ₁ δ₂ δm δ₃ M : ℝ) (α β : Wick.Fermio
     · rw [one_eq_zero_of_blk hb]
       push_cast
       ring
-  next h => exact absurd h s.2
+  next h => exact absurd h s.property
 
 /-! ### The loop vertices and lines -/
 
@@ -125,7 +125,7 @@ theorem isLoopT_iff (t : Fin N) : isLoopT Z t = true ↔ ∃ h : κ t ≠ .photo
 
 /-- The vertex product split into the loop vertices and the others. -/
 theorem prod_split_loopT (G : Fin N → ℂ) :
-    ∏ t, G t = (∏ s : {s : Wick.FermionVertex κ // Z s}, G s.1.1) *
+    ∏ t, G t = (∏ s : {s : Wick.FermionVertex κ // Z s}, G s.val.val) *
       ∏ t, (if isLoopT Z t = true then 1 else G t) := by
   have h1 : ∏ t, G t = (∏ t, if isLoopT Z t = true then G t else 1) *
       ∏ t, (if isLoopT Z t = true then 1 else G t) := by
@@ -135,63 +135,64 @@ theorem prod_split_loopT (G : Fin N → ℂ) :
   rw [h1, prod_ite_one_eq_subtype]
   congr 1
   refine (Fintype.prod_bijective (fun s : {s : Wick.FermionVertex κ // Z s} =>
-    (⟨s.1.1, (isLoopT_iff _).2 ⟨s.1.2, s.2⟩⟩ : {t // isLoopT Z t = true})) ⟨fun s s' h => ?_,
+    (⟨s.val.val, (isLoopT_iff _).2 ⟨s.val.property,
+        s.property⟩⟩ : {t // isLoopT Z t = true})) ⟨fun s s' h => ?_,
       fun t => ?_⟩ _ _ fun s => rfl).symm
   · apply Subtype.ext
     apply Subtype.ext
     simpa using congrArg Subtype.val h
-  · obtain ⟨h, hz⟩ := (isLoopT_iff _).1 t.2
-    exact ⟨⟨⟨t.1, h⟩, hz⟩, rfl⟩
+  · obtain ⟨h, hz⟩ := (isLoopT_iff _).1 t.property
+    exact ⟨⟨⟨t.val, h⟩, hz⟩, rfl⟩
 
 variable {C : Contraction 1 nA κ}
 
 /-- The lines of the closed loop. -/
 abbrev ZLine (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop) : Type :=
-  {f : FermionLine C // Z f.1}
+  {f : FermionLine C // Z f.val}
 
-theorem sigma_tail (f : FermionLine C) : C.1.1 (.inr f.1) = .inr f.tail :=
+theorem sigma_tail (f : FermionLine C) : C.val.1 (.inr f.val) = .inr f.tail :=
   (Sum.inr_getRight _ _).symm
 
-theorem isRight_of_Z (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) {s : Wick.FermionVertex κ}
-    (hs : Z s) : (C.1.1 (.inr s)).isRight := by
+theorem isRight_of_Z (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) {s : Wick.FermionVertex κ}
+    (hs : Z s) : (C.val.1 (.inr s)).isRight := by
   have := hZ (.inr s)
-  rcases h : C.1.1 (.inr s) with i | s'
+  rcases h : C.val.1 (.inr s) with i | s'
   · rw [h] at this
     simp [isZ, hs] at this
   · rfl
 
-theorem Z_tail (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) (f : ZLine C Z) : Z f.1.tail := by
-  have := hZ (.inr f.1.1)
+theorem Z_tail (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) (f : ZLine C Z) : Z f.val.tail := by
+  have := hZ (.inr f.val.val)
   rw [sigma_tail] at this
-  simpa [isZ, f.2] using this
+  simpa [isZ, f.property] using this
 
-theorem head_bijective (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) :
-    Function.Bijective fun f : ZLine C Z => (⟨f.1.1, f.2⟩ : {s // Z s}) :=
-  ⟨fun _ _ h => Subtype.ext (Subtype.ext (congrArg (fun s => s.1) h)),
-    fun s => ⟨⟨⟨s.1, isRight_of_Z hZ s.2⟩, s.2⟩, rfl⟩⟩
+theorem head_bijective (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) :
+    Function.Bijective fun f : ZLine C Z => (⟨f.val.val, f.property⟩ : {s // Z s}) :=
+  ⟨fun _ _ h => Subtype.ext (Subtype.ext (congrArg (fun s => s.val) h)),
+    fun s => ⟨⟨⟨s.val, isRight_of_Z hZ s.property⟩, s.property⟩, rfl⟩⟩
 
-theorem tail_bijective (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) :
-    Function.Bijective fun f : ZLine C Z => (⟨f.1.tail, Z_tail hZ f⟩ : {s // Z s}) := by
+theorem tail_bijective (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) :
+    Function.Bijective fun f : ZLine C Z => (⟨f.val.tail, Z_tail hZ f⟩ : {s // Z s}) := by
   refine ⟨fun f f' h => ?_, fun s => ?_⟩
-  · have h' : C.1.1 (.inr f.1.1) = C.1.1 (.inr f'.1.1) := by
+  · have h' : C.val.1 (.inr f.val.val) = C.val.1 (.inr f'.val.val) := by
       rw [sigma_tail, sigma_tail]
-      exact congrArg (fun s => Sum.inr s.1) h
-    exact Subtype.ext (Subtype.ext (Sum.inr_injective (C.1.1.injective h')))
-  · set y := C.1.1.symm (.inr s.1) with hy
-    have hσy : C.1.1 y = .inr s.1 := by simp [hy]
+      exact congrArg (fun s => Sum.inr s.val) h
+    exact Subtype.ext (Subtype.ext (Sum.inr_injective (C.val.1.injective h')))
+  · set y := C.val.1.symm (.inr s.val) with hy
+    have hσy : C.val.1 y = .inr s.val := by simp [hy]
     have hzy : isZ Z y = true := by
       rw [← hZ y, hσy]
-      simp [isZ, s.2]
+      simp [isZ, s.property]
     rcases y with i | s'
     · simp [isZ] at hzy
     · have hs' : Z s' := by simpa [isZ] using hzy
-      have hr : (C.1.1 (.inr s')).isRight := by rw [hσy]; rfl
+      have hr : (C.val.1 (.inr s')).isRight := by rw [hσy]; rfl
       refine ⟨⟨⟨s', hr⟩, hs'⟩, Subtype.ext ?_⟩
       have := sigma_tail (C := C) ⟨s', hr⟩
       rw [hσy] at this
       exact (Sum.inr_injective this).symm
 
-theorem card_zLine (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) :
+theorem card_zLine (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) :
     Fintype.card (ZLine C Z) = Fintype.card {s : Wick.FermionVertex κ // Z s} :=
   Fintype.card_of_bijective (head_bijective hZ)
 
@@ -199,18 +200,18 @@ theorem sgn_sq (a : Fin 4) : sgn a * sgn a = 1 := by
   fin_cases a <;> norm_num [sgn]
 
 /-- **The sign product around the closed loop is `1`.** -/
-theorem prod_sgn_closed (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x)
+theorem prod_sgn_closed (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x)
     (α β : Wick.FermionVertex κ → Fin 4) :
-    (∏ s : {s // Z s}, sgn (α s.1) * sgn (β s.1)) *
-      ∏ f : ZLine C Z, sgn (β f.1.1) * sgn (α f.1.tail) = 1 := by
-  rw [Finset.prod_mul_distrib (f := fun f : ZLine C Z => sgn (β f.1.1)),
-    Fintype.prod_bijective _ (head_bijective hZ) (fun f : ZLine C Z => sgn (β f.1.1))
-      (fun s => sgn (β s.1)) fun _ => rfl,
-    Fintype.prod_bijective _ (tail_bijective hZ) (fun f : ZLine C Z => sgn (α f.1.tail))
-      (fun s => sgn (α s.1)) fun _ => rfl,
+    (∏ s : {s // Z s}, sgn (α s.val) * sgn (β s.val)) *
+      ∏ f : ZLine C Z, sgn (β f.val.val) * sgn (α f.val.tail) = 1 := by
+  rw [Finset.prod_mul_distrib (f := fun f : ZLine C Z => sgn (β f.val.val)),
+    Fintype.prod_bijective _ (head_bijective hZ) (fun f : ZLine C Z => sgn (β f.val.val))
+      (fun s => sgn (β s.val)) fun _ => rfl,
+    Fintype.prod_bijective _ (tail_bijective hZ) (fun f : ZLine C Z => sgn (α f.val.tail))
+      (fun s => sgn (α s.val)) fun _ => rfl,
     ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
   refine Finset.prod_eq_one fun s _ => ?_
-  linear_combination (sgn (β s.1) * sgn (β s.1)) * sgn_sq (α s.1) + sgn_sq (β s.1)
+  linear_combination (sgn (β s.val) * sgn (β s.val)) * sgn_sq (α s.val) + sgn_sq (β s.val)
 
 end QED.GradedProof.X0
 

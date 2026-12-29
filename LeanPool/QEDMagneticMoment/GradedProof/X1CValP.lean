@@ -41,19 +41,19 @@ open QED.TwoLoop.ClassLimit (jointEnergyFirstIntegral_const_mul
 variable {N N₁ N₂ : ℕ} {F : Type} [Fintype F] [DecidableEq F] {κ : Fin N → Wick.VertexKind}
   {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N} (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
-  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.1.2 (.inl 0) = .inr w₁)
-  (hw : C₂.1.2 (.inl 1) = .inr w₂) (he : IsShuffle e)
+  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.val.2 (.inl 0) = .inr w₁)
+  (hw : C₂.val.2 (.inl 1) = .inr w₂) (he : IsShuffle e)
 
 open scoped Classical in
 include hw₁ in
 /-- **The regulated amplitude of `glueP` factorizes** over the bridge indices. -/
 theorem regulatedAmplitude_glueP {b : PhotonLine (glueP e C₁ C₂)}
-    (hb : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
+    (hb : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
     (k₁ : Line C₁ → Fin 4 → ℝ) (k₂ : Line C₂ → Fin 4 → ℝ) {q Pm : Fin 4 → ℝ}
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ Pm = q))
-    {x y : Wick.FermionVertex (leftKinds κ e)} (hx : C₁.1.1 (.inl 0) = .inr x)
-    (hy : C₁.1.1 (.inr y) = .inl 0) (g : Grading κ) (pIn : Fin 1 → Fin 4 → ℝ)
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ Pm = q))
+    {x y : Wick.FermionVertex (leftKinds κ e)} (hx : C₁.val.1 (.inl 0) = .inr x)
+    (hy : C₁.val.1 (.inr y) = .inl 0) (g : Grading κ) (pIn : Fin 1 → Fin 4 → ℝ)
     (αOut βIn μ : Fin 1 → Fin 4) :
     regulatedAmplitude P Φ D (glueP e C₁ C₂) g pIn ![q]
         ((lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm) αOut βIn μ =
@@ -83,12 +83,12 @@ theorem regulatedAmplitude_glueP {b : PhotonLine (glueP e C₁ C₂)}
 
 include hw₁ hw he in
 theorem contractionValue_glueP_aux {b : PhotonLine (glueP e C₁ C₂)}
-    (hb : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
+    (hb : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
     {r' r q Pm : Fin 4 → ℝ}
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ Pm = q))
-    {x y : Wick.FermionVertex (leftKinds κ e)} (hx : C₁.1.1 (.inl 0) = .inr x)
-    (hy : C₁.1.1 (.inr y) = .inl 0) (hV : VerticesConnected (glueP e C₁ C₂))
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ Pm = q))
+    {x y : Wick.FermionVertex (leftKinds κ e)} (hx : C₁.val.1 (.inl 0) = .inr x)
+    (hy : C₁.val.1 (.inr y) = .inl 0) (hV : VerticesConnected (glueP e C₁ C₂))
     (hV₁ : VerticesConnected C₁) (hV₂ : VerticesConnected C₂) (hA₁ : ExternalsAttached C₁)
     (hA₂ : ExternalsAttached C₂) (hmom : r' = r + q) (g : Grading κ)
     (αOut βIn μ : Fin 1 → Fin 4)
@@ -145,7 +145,7 @@ theorem contractionValue_glueP_aux {b : PhotonLine (glueP e C₁ C₂)}
 include hw₁ hw he in
 /-- **The value of `glueP` factorizes** over the bridge indices. -/
 theorem contractionValue_glueP {r' r q : Fin 4 → ℝ} {x y : Wick.FermionVertex (leftKinds κ e)}
-    (hx : C₁.1.1 (.inl 0) = .inr x) (hy : C₁.1.1 (.inr y) = .inl 0)
+    (hx : C₁.val.1 (.inl 0) = .inr x) (hy : C₁.val.1 (.inr y) = .inl 0)
     (hV : VerticesConnected (glueP e C₁ C₂)) (hV₁ : VerticesConnected C₁)
     (hV₂ : VerticesConnected C₂) (hA₁ : ExternalsAttached C₁) (hA₂ : ExternalsAttached C₂)
     (hmom : r' = r + q) (g : Grading κ) (αOut βIn μ : Fin 1 → Fin 4)

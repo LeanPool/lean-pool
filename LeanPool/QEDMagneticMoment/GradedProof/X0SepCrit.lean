@@ -33,7 +33,7 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 
 /-- `Z` (extended by `false` on the external field) is invariant under the fermion pairing. -/
 def InvOK (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop) [DecidablePred Z] : Prop :=
-  ∀ x, isZ Z (C.1.1 x) = isZ Z x
+  ∀ x, isZ Z (C.val.1 x) = isZ Z x
 
 instance (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop) [DecidablePred Z] :
     Decidable (InvOK C Z) := by
@@ -41,7 +41,7 @@ instance (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop) [Decidab
 
 /-- `Z` is one nonempty cycle of the fermion pairing. -/
 def CycOK (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop) : Prop :=
-  ∃ t₀, Z t₀ ∧ ∀ t, Z t → C.1.1.SameCycle (.inr t) (.inr t₀)
+  ∃ t₀, Z t₀ ∧ ∀ t, Z t → C.val.1.SameCycle (.inr t) (.inr t₀)
 
 instance (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop) [DecidablePred Z] :
     Decidable (CycOK C Z) := by
@@ -49,7 +49,7 @@ instance (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop) [Decidab
 
 /-- Every vertex outside `Z₁` and `Z₂` lies on the cycle of the external field. -/
 def OpenOK (C : Contraction 1 nA κ) (Z₁ Z₂ : Wick.FermionVertex κ → Prop) : Prop :=
-  ∀ t, ¬ Z₁ t → ¬ Z₂ t → C.1.1.SameCycle (.inr t) (.inl 0)
+  ∀ t, ¬ Z₁ t → ¬ Z₂ t → C.val.1.SameCycle (.inr t) (.inl 0)
 
 instance (C : Contraction 1 nA κ) (Z₁ Z₂ : Wick.FermionVertex κ → Prop) [DecidablePred Z₁]
     [DecidablePred Z₂] : Decidable (OpenOK C Z₁ Z₂) := by

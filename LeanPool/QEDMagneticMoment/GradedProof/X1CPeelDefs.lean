@@ -46,26 +46,26 @@ variable {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 
 /-- An external field of `C` is attached to a vertex of `T`. -/
 def PeelExtAt (C : Contraction 1 nA κ) (T : Fin N → Prop) : Prop :=
-  (∃ s, C.1.1 (.inl 0) = .inr s ∧ T s.1) ∨ (∃ s, C.1.1 (.inr s) = .inl 0 ∧ T s.1) ∨
-    ∃ j a, C.1.2 (.inl j) = .inr a ∧ T a.1
+  (∃ s, C.val.1 (.inl 0) = .inr s ∧ T s.val) ∨ (∃ s, C.val.1 (.inr s) = .inl 0 ∧ T s.val) ∨
+    ∃ j a, C.val.2 (.inl j) = .inr a ∧ T a.1
 
 /-- No external photon of `C` is attached to a vertex of `T`. -/
 def PeelNoPhotonAt (C : Contraction nf nA κ) (T : Fin N → Prop) : Prop :=
-  ∀ j a, C.1.2 (.inl j) = .inr a → ¬ T a.1
+  ∀ j a, C.val.2 (.inl j) = .inr a → ¬ T a.1
 
 /-- **Tadpole-free**: both sides of every photon bridge carry an external field. -/
 def PeelTadFree (C : Contraction 1 nA κ) : Prop :=
-  ∀ g : PhotonLine C, IsBridge (.inr g : Line C) → ∀ w, (w = g.1.1 ∨ w = g.head.1) →
+  ∀ g : PhotonLine C, IsBridge (.inr g : Line C) → ∀ w, (w = g.val.1 ∨ w = g.head.1) →
     PeelExtAt C (tadComp C g w)
 
 /-- **An in-leg self-energy cut**: a fermion bridge whose tail side carries no external photon. -/
 def PeelInCut (C : Contraction nf nA κ) (f : FermionLine C) : Prop :=
-  IsBridge (.inl f : Line C) ∧ PeelNoPhotonAt C (ReflTransGen (Joined C {.inl f}) f.tail.1)
+  IsBridge (.inl f : Line C) ∧ PeelNoPhotonAt C (ReflTransGen (Joined C {.inl f}) f.tail.val)
 
 /-- **An out-leg self-energy cut**: a fermion bridge whose head side carries no external
 photon. -/
 def PeelOutCut (C : Contraction nf nA κ) (f : FermionLine C) : Prop :=
-  IsBridge (.inl f : Line C) ∧ PeelNoPhotonAt C (ReflTransGen (Joined C {.inl f}) f.1.1)
+  IsBridge (.inl f : Line C) ∧ PeelNoPhotonAt C (ReflTransGen (Joined C {.inl f}) f.val.val)
 
 open scoped Classical in
 /-- The vertices joined to `w` without the line `l`. -/
@@ -82,10 +82,10 @@ open scoped Classical in
 /-- An in-cut with fewest vertices on its tail side exists when a cut does. -/
 theorem peel_exists_minInCut (C : Contraction nf nA κ) (h : ∃ f, PeelInCut C f) :
     ∃ f, PeelInCut C f ∧ ∀ f', PeelInCut C f' →
-      (peelSide C (.inl f) f.tail.1).card ≤ (peelSide C (.inl f') f'.tail.1).card := by
+      (peelSide C (.inl f) f.tail.val).card ≤ (peelSide C (.inl f') f'.tail.val).card := by
   obtain ⟨f₀, hf₀⟩ := h
   obtain ⟨f, hf, hmin⟩ := (univ.filter (PeelInCut C)).exists_min_image
-    (fun f => (peelSide C (.inl f) f.tail.1).card) ⟨f₀, by simp [hf₀]⟩
+    (fun f => (peelSide C (.inl f) f.tail.val).card) ⟨f₀, by simp [hf₀]⟩
   exact ⟨f, (mem_filter.1 hf).2, fun f' hf' => hmin f' (by simp [hf'])⟩
 
 /-- The in-cut with fewest vertices on its tail side. -/
@@ -96,14 +96,14 @@ noncomputable def peelInMin (C : Contraction nf nA κ) (h : ∃ f, PeelInCut C f
 open scoped Classical in
 /-- **The peeled vertex set of the in-leg**: the tail side of the in-cut with fewest vertices. -/
 noncomputable def peelIn (C : Contraction nf nA κ) : Finset (Fin N) :=
-  if h : ∃ f, PeelInCut C f then peelSide C (.inl (peelInMin C h)) (peelInMin C h).tail.1
+  if h : ∃ f, PeelInCut C f then peelSide C (.inl (peelInMin C h)) (peelInMin C h).tail.val
   else ∅
 
 /-- The peeled set is the tail side of a cut with fewest vertices. -/
 theorem peelIn_spec (C : Contraction nf nA κ) (h : ∃ f, PeelInCut C f) :
     ∃ f, PeelInCut C f ∧ (∀ f', PeelInCut C f' →
-      (peelSide C (.inl f) f.tail.1).card ≤ (peelSide C (.inl f') f'.tail.1).card) ∧
-      peelIn C = peelSide C (.inl f) f.tail.1 := by
+      (peelSide C (.inl f) f.tail.val).card ≤ (peelSide C (.inl f') f'.tail.val).card) ∧
+      peelIn C = peelSide C (.inl f) f.tail.val := by
   refine ⟨peelInMin C h, (peel_exists_minInCut C h).choose_spec.1,
     (peel_exists_minInCut C h).choose_spec.2, ?_⟩
   simp only [peelIn, h, ↓reduceDIte]
@@ -111,8 +111,8 @@ theorem peelIn_spec (C : Contraction nf nA κ) (h : ∃ f, PeelInCut C f) :
 /-- **A cut whose tail side lies in the tail side of every cut is the peeled one.** -/
 theorem peelIn_eq_of_forall {C : Contraction nf nA κ} {f : FermionLine C} (hf : PeelInCut C f)
     (hall : ∀ f', PeelInCut C f' →
-      peelSide C (.inl f) f.tail.1 ⊆ peelSide C (.inl f') f'.tail.1) :
-    peelIn C = peelSide C (.inl f) f.tail.1 := by
+      peelSide C (.inl f) f.tail.val ⊆ peelSide C (.inl f') f'.tail.val) :
+    peelIn C = peelSide C (.inl f) f.tail.val := by
   obtain ⟨f₀, hf₀, hmin, heq⟩ := peelIn_spec C ⟨f, hf⟩
   rw [heq]
   exact (eq_of_subset_of_card_le (hall f₀ hf₀) (hmin f hf)).symm
