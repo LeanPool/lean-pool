@@ -234,7 +234,7 @@ private lemma hasSum_degree_mul_norm_sq {F : Lp ℝ 2 γ^[ι]} {G : ι → Lp �
     fun i ↦ by
       rw [← hasSum_update_succ_iff i (f := fun a : ι → ℕ ↦ (a i : ℝ) * ‖B.repr F a‖ ^ 2)
         (fun a ha ↦ by simp [ha])]
-      refine (B.hasSum_norm_sq_inner (G i)).congr_fun fun b ↦ ?_
+      refine (B.hasSum_norm_inner_sq (G i)).congr_fun fun b ↦ ?_
       rw [← B.repr_apply_apply, hFG.gaussianHermitePiBasis_repr_eq i b, Function.update_self,
         norm_mul, mul_pow, Real.norm_of_nonneg (Real.sqrt_nonneg _),
         Real.sq_sqrt (Nat.cast_nonneg _)]

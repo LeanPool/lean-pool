@@ -610,7 +610,7 @@ theorem wienerChaosSubmodule_fourthMoment_steinWeight_variance_le
       filter_upwards [Lp.coeFn_sub C0 Θ, Lp.coeFn_const 2 γ^[ι] μ2, hθ_lp2.coeFn_toLp]
         with x hsub hc hθx
       rw [hsub, Pi.sub_apply, hc, Function.const_apply, hθx, Real.norm_eq_abs, sq_abs]
-    rw [hnorm, ← (B.hasSum_norm_sq_inner (C0 - Θ)).tsum_eq,
+    rw [hnorm, ← (B.hasSum_norm_inner_sq (C0 - Θ)).tsum_eq,
       tsum_eq_sum (s := S2) fun a ha ↦ ?_]
     · rw [← Finset.add_sum_erase S2 _ h0_mem]
       have h0_term : ‖inner ℝ (B 0) (C0 - Θ)‖ ^ 2 = 0 := by
@@ -673,8 +673,10 @@ private lemma hermite_ode_poly (q : ℕ) :
   cases q with
   | zero => simp [Polynomial.hermite_zero]
   | succ n =>
-    rw [Polynomial.derivative_hermite_succ, map_nsmul, Polynomial.hermite_succ]
-    simp only [nsmul_eq_mul, Nat.cast_succ]; ring
+    rw [Polynomial.derivative_hermite_add_one, Polynomial.derivative_mul, Polynomial.hermite_succ]
+    simp only [Polynomial.derivative_add, Polynomial.derivative_natCast, Polynomial.derivative_one,
+      Nat.cast_succ]
+    ring
 
 private lemma hasPolynomialGrowth_eval_linear {m : ℕ} (v : Fin m → ℝ) (p : ℝ[X]) :
     HasPolynomialGrowth (fun x : Fin m → ℝ ↦ p.eval (∑ i : Fin m, v i * x i)) := by

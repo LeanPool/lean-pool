@@ -100,8 +100,9 @@ theorem integral_log_circle (q : ℂ) :
   linarith
 
 theorem intervalIntegrable_log_circle (q : ℂ) :
-    IntervalIntegrable (fun θ => Real.log ‖circleMap 0 1 θ - q‖) volume 0 (2 * π) :=
-  circleIntegrable_log_norm_sub_const (c := 0) (a := q) 1
+    IntervalIntegrable (fun θ => Real.log ‖circleMap 0 1 θ - q‖) volume 0 (2 * π) := by
+  have h : CircleIntegrable (fun z => Real.log ‖z - q‖) 0 1 := by fun_prop
+  exact h
 
 theorem intervalIntegrable_PK_log_circle {w : ℂ} (hw : ‖w‖ < 1) (q : ℂ) :
     IntervalIntegrable (fun θ => PK w θ * Real.log ‖circleMap 0 1 θ - q‖) volume 0 (2 * π) :=
