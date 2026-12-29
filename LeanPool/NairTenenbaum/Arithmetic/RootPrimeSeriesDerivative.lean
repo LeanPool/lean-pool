@@ -49,10 +49,10 @@ theorem hasDerivAt_rootPrimePowerSum {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
   have hbσ : b < σ := by dsimp [b]; linarith
   have H := hasDerivAt_tsum_of_isPreconnected (summable_rootPrimeLogWeight hQ hb)
     isOpen_Ioi (convex_Ioi b).isPreconnected
-    (fun (p : Nat.Primes) s _ => hasDerivAt_rootPrimePowerTerm Q p.2 s)
+    (fun (p : Nat.Primes) s _ => hasDerivAt_rootPrimePowerTerm Q p.property s)
     (fun p s hs => by
-      rw [norm_neg, Real.norm_eq_abs, abs_of_nonneg (rootPrimeLogWeight_nonneg Q s p.2)]
-      exact rootPrimeLogWeight_antitone Q p.2 hs.le)
+      rw [norm_neg, Real.norm_eq_abs, abs_of_nonneg (rootPrimeLogWeight_nonneg Q s p.property)]
+      exact rootPrimeLogWeight_antitone Q p.property hs.le)
     hbσ (summable_rootPrimePowerWeight hQ hσ) hbσ
   unfold rootPrimePowerSum rootPrimeDirichletSum
   simpa only [tsum_neg] using H
@@ -60,7 +60,7 @@ theorem hasDerivAt_rootPrimePowerSum {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
 theorem antitoneOn_rootPrimeDirichletSum {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q) :
     AntitoneOn (rootPrimeDirichletSum Q) (Set.Ioi 1) := by
   intro s hs t ht hst
-  exact Summable.tsum_le_tsum (fun p : Nat.Primes => rootPrimeLogWeight_antitone Q p.2 hst)
+  exact Summable.tsum_le_tsum (fun p : Nat.Primes => rootPrimeLogWeight_antitone Q p.property hst)
     (summable_rootPrimeLogWeight hQ ht) (summable_rootPrimeLogWeight hQ hs)
 
 end NairTenenbaum

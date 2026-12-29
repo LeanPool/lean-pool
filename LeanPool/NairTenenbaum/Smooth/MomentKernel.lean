@@ -104,17 +104,17 @@ theorem momentKernel_sum_le_product {A B ε β : ℝ} (hA : 0 ≤ A) (hB : 1 ≤
     (∑ n ∈ T, momentKernel A B ε β γ Q n) ≤
       ∏ p ∈ s.filter Nat.Prime, (1 + localMomentError A B ε β γ Q p) := by
   classical
-  let e : {n : ℕ+ // n ∈ T} → Nat.factoredNumbers s := fun n => ⟨n.1, hT n.1 n.2⟩
+  let e : {n : ℕ+ // n ∈ T} → Nat.factoredNumbers s := fun n => ⟨n.val, hT n.val n.property⟩
   have he : Function.Injective e := by
     intro n m h
     apply Subtype.ext
     exact PNat.coe_injective
-      (show (n.1 : ℕ) = (m.1 : ℕ) from congrArg (fun x : Nat.factoredNumbers s => (x : ℕ)) h)
+      (show (n.val : ℕ) = (m.val : ℕ) from congrArg (fun x : Nat.factoredNumbers s => (x : ℕ)) h)
   have H := momentKernel_smooth_hasSum hA hB hε hβ γ hγ Q C hρ s
   have hb := H.summable.sum_le_tsum (T.attach.image e)
     (fun n _ => momentKernel_nonneg hA (zero_le_one.trans hB) hβ γ Q n)
   rw [H.tsum_eq, Finset.sum_image (fun n _ m _ h => he h)] at hb
-  change (∑ n ∈ T.attach, momentKernel A B ε β γ Q (n.1 : ℕ)) ≤ _ at hb
+  change (∑ n ∈ T.attach, momentKernel A B ε β γ Q (n.val : ℕ)) ≤ _ at hb
   rw [Finset.sum_attach T (fun n : ℕ+ => momentKernel A B ε β γ Q (n : ℕ))] at hb
   exact hb
 

@@ -24,19 +24,19 @@ open Finset Real Polynomial
 
 /-- The prime Dirichlet series weighted by polynomial root counts. -/
 noncomputable def rootPrimePowerSum (Q : ℤ[X]) (σ : ℝ) : ℝ :=
-  ∑' p : Nat.Primes, (rootCount Q p.1 : ℝ) * (p.1 : ℝ) ^ (-σ)
+  ∑' p : Nat.Primes, (rootCount Q p.val : ℝ) * (p.val : ℝ) ^ (-σ)
 
 theorem rootPrimePowerSum_nonneg (Q : ℤ[X]) (σ : ℝ) : 0 ≤ rootPrimePowerSum Q σ :=
   tsum_nonneg (fun _p => mul_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _))
 
 theorem summable_rootPrimePowerWeight {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
     {σ : ℝ} (hσ : 1 < σ) :
-    Summable (fun p : Nat.Primes => (rootCount Q p.1 : ℝ) * (p.1 : ℝ) ^ (-σ)) := by
+    Summable (fun p : Nat.Primes => (rootCount Q p.val : ℝ) * (p.val : ℝ) ^ (-σ)) := by
   have H := (summable_hooleyDirichlet hQ (le_refl (0 : ℝ)) (by decide : 0 < 1) hσ).subtype Nat.Prime
   apply H.congr
   intro p
   dsimp only [Function.comp_def]
-  simp [hooleyMomentCoefficient, p.2.squarefree]
+  simp [hooleyMomentCoefficient, p.property.squarefree]
 
 theorem hooleyDivisorDirichletTerm_eq_primeProduct (Q : ℤ[X]) (t σ : ℝ) (n : ℕ) :
     hooleyMomentCoefficient Q t 1 n * (n : ℝ) ^ (-σ) =

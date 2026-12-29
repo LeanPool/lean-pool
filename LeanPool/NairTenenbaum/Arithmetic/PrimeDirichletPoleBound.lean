@@ -93,22 +93,22 @@ theorem rootPrimeDirichletSum_le_pole {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
     {σ : ℝ} (hσ : 1 < σ) (hσ₂ : σ ≤ 2) :
     rootPrimeDirichletSum Q σ ≤
       (2 * (Q.natDegree : ℝ) * (Real.log 4 * Real.exp 2)) / (σ - 1) := by
-  apply Real.tsum_le_of_sum_le (fun p => rootPrimeLogWeight_nonneg Q σ p.2)
+  apply Real.tsum_le_of_sum_le (fun p => rootPrimeLogWeight_nonneg Q σ p.property)
   intro S
-  have hinj : Set.InjOn (fun p : Nat.Primes => p.1) (↑S : Set Nat.Primes) :=
+  have hinj : Set.InjOn (fun p : Nat.Primes => p.val) (↑S : Set Nat.Primes) :=
     fun _ _ _ _ h => Subtype.ext h
-  have H := prime_log_power_sum_le_geometric (S.image (fun p => p.1))
-    (by intro p hp; obtain ⟨r, _, rfl⟩ := mem_image.mp hp; exact r.2) hσ
+  have H := prime_log_power_sum_le_geometric (S.image (fun p => p.val))
+    (by intro p hp; obtain ⟨r, _, rfl⟩ := mem_image.mp hp; exact r.property) hσ
   rw [sum_image hinj] at H
   calc
-    _ ≤ ∑ p ∈ S, (Q.natDegree : ℝ) * (Real.log p.1 / (p.1 : ℝ) ^ σ) := by
+    _ ≤ ∑ p ∈ S, (Q.natDegree : ℝ) * (Real.log p.val / (p.val : ℝ) ^ σ) := by
       apply sum_le_sum
       intro p _
       unfold rootPrimeLogWeight
       rw [mul_div_assoc]
-      exact mul_le_mul_of_nonneg_right (by exact_mod_cast rootCount_le_degree hQ p.2)
-        (div_nonneg (Real.log_natCast_nonneg p.1) (Real.rpow_nonneg (Nat.cast_nonneg _) _))
-    _ = (Q.natDegree : ℝ) * ∑ p ∈ S, Real.log p.1 / (p.1 : ℝ) ^ σ := (mul_sum _ _ _).symm
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast rootCount_le_degree hQ p.property)
+        (div_nonneg (Real.log_natCast_nonneg p.val) (Real.rpow_nonneg (Nat.cast_nonneg _) _))
+    _ = (Q.natDegree : ℝ) * ∑ p ∈ S, Real.log p.val / (p.val : ℝ) ^ σ := (mul_sum _ _ _).symm
     _ ≤ (Q.natDegree : ℝ) * ((Real.log 4 * Real.exp 2) / (1 - Real.exp (-(σ - 1)))) :=
       mul_le_mul_of_nonneg_left H (Nat.cast_nonneg _)
     _ ≤ (Q.natDegree : ℝ) * ((Real.log 4 * Real.exp 2) * (2 / (σ - 1))) := by
