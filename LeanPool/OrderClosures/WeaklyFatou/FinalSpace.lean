@@ -60,7 +60,7 @@ theorem component_large_iterated_adherence (n : ℕ) :
           intro m
           apply ih
           have hlevelchild : TreeNode.level (TreeNode.child t ht_nonterminal m) =
-              TreeNode.level t + 1 := by simp [TreeNode.child, TreeNode.level]
+              TreeNode.level t + 1 := List.length_append ..
           rw [hlevelchild]
           omega
         have hchild := treeFunction_child_properties n t ht_nonterminal
@@ -75,7 +75,7 @@ theorem component_large_iterated_adherence (n : ℕ) :
           · rintro _ ⟨m, rfl⟩
             exact hchild.1 m |>.2
           · intro z hz
-            change treeFunction n t ≤ z.1
+            change treeFunction n t ≤ z.val
             apply hchild.2.2.2
             rintro _ ⟨m, rfl⟩
             exact hz ⟨m, rfl⟩
@@ -89,7 +89,7 @@ theorem component_large_iterated_adherence (n : ℕ) :
       iteratedOrderAdherence (unitBallFor (componentLatticeNorm n)) n := by
     rw [← hroot]
     apply hiter n (TreeNode.root n)
-    simp [TreeNode.root, TreeNode.level]
+    exact Nat.zero_add n
   have hnorm : componentLatticeNorm n ((2 : ℝ) ^ n • componentRoot n) =
       (2 : ℝ) ^ n := by
     rw [(componentLatticeNorm n).smul, abs_of_pos (pow_pos (by norm_num) n),
@@ -186,26 +186,26 @@ noncomputable def finalCoordinateEmbedding (n : ℕ) (z : TreeComponent n) : Fin
     exact (tendsto_congr' heq).2 tendsto_const_nhds⟩
 
 @[simp] private theorem finalCoordinateEmbedding_same (n : ℕ) (z : TreeComponent n) :
-    (finalCoordinateEmbedding n z).1 n = z := by
+    (finalCoordinateEmbedding n z).val n = z := by
   simp [finalCoordinateEmbedding]
 
 /-- Evaluates a single-coordinate embedding away from its chosen coordinate;
 used in the final lattice and convergence calculations. -/
 theorem finalCoordinateEmbedding_ne (n m : ℕ) (h : m ≠ n)
-    (z : TreeComponent n) : (finalCoordinateEmbedding n z).1 m = 0 := by
+    (z : TreeComponent n) : (finalCoordinateEmbedding n z).val m = 0 := by
   simp [finalCoordinateEmbedding, h]
 
 /-- Pointwise lattice operations on the final `c₀`-sum. -/
 noncomputable instance finalSpaceLattice : Lattice FinalSpace where
-  le := fun x y ↦ x.1 ≤ y.1
+  le := fun x y ↦ x.val ≤ y.val
   le_refl := fun _ ↦ le_rfl
   le_trans := fun _ _ _ hxy hyz ↦ hxy.trans hyz
   le_antisymm := fun x y hxy hyx ↦ Subtype.ext (le_antisymm hxy hyx)
-  sup := fun x y ↦ ⟨x.1 ⊔ y.1, componentC0Sublattice.sup_mem x.2 y.2⟩
+  sup := fun x y ↦ ⟨x.val ⊔ y.val, componentC0Sublattice.sup_mem x.property y.property⟩
   le_sup_left := fun _ _ ↦ le_sup_left
   le_sup_right := fun _ _ ↦ le_sup_right
   sup_le := fun _ _ _ hx hz ↦ sup_le hx hz
-  inf := fun x y ↦ ⟨x.1 ⊓ y.1, componentC0Sublattice.inf_mem x.2 y.2⟩
+  inf := fun x y ↦ ⟨x.val ⊓ y.val, componentC0Sublattice.inf_mem x.property y.property⟩
   inf_le_left := fun _ _ ↦ inf_le_left
   inf_le_right := fun _ _ ↦ inf_le_right
   le_inf := fun _ _ _ hx hz ↦ le_inf hx hz
@@ -214,7 +214,7 @@ noncomputable instance finalSpaceLattice : Lattice FinalSpace where
 instance finalSpaceIsOrderedAddMonoid : IsOrderedAddMonoid FinalSpace where
   add_le_add_left a b hab c := by
     intro n
-    simpa [add_comm] using add_le_add_right (hab n) (c.1 n)
+    simpa [add_comm] using add_le_add_right (hab n) (c.val n)
 
 /-- The final `c₀`-sum is a real vector lattice. -/
 noncomputable instance finalSpaceVectorLattice : VectorLattice FinalSpace where
@@ -224,18 +224,18 @@ noncomputable instance finalSpaceVectorLattice : VectorLattice FinalSpace where
 
 /-- The supremum norm on the final `c₀`-sum. -/
 noncomputable def finalNormValue (x : FinalSpace) : ℝ :=
-  sSup (Set.range fun n ↦ componentLatticeNorm n (x.1 n))
+  sSup (Set.range fun n ↦ componentLatticeNorm n (x.val n))
 
 /-- Records boundedness of the component norms of a `c₀` vector; needed to
 justify the supremum defining `finalNormValue`. -/
 theorem finalNormValue_bddAbove (x : FinalSpace) :
-    BddAbove (Set.range fun n ↦ componentLatticeNorm n (x.1 n)) :=
-  x.2.bddAbove_range
+    BddAbove (Set.range fun n ↦ componentLatticeNorm n (x.val n)) :=
+  x.property.bddAbove_range
 
 /-- Bounds each component norm by the final supremum norm; used in all norm
 laws and coordinatewise estimates for the final space. -/
 theorem componentNorm_le_finalNormValue (x : FinalSpace) (n : ℕ) :
-    componentLatticeNorm n (x.1 n) ≤ finalNormValue x := by
+    componentLatticeNorm n (x.val n) ≤ finalNormValue x := by
   exact le_csSup (finalNormValue_bddAbove x) ⟨n, rfl⟩
 
 /-- The final lattice norm, with all its laws exposed as proof obligations. -/
@@ -251,13 +251,13 @@ noncomputable def finalLatticeNorm : PaperLatticeNorm FinalSpace where
     · intro hx
       apply Subtype.ext
       funext n
-      apply (componentLatticeNorm n).eq_zero_iff (x.1 n) |>.1
+      apply (componentLatticeNorm n).eq_zero_iff (x.val n) |>.1
       apply le_antisymm
       · simpa [hx] using componentNorm_le_finalNormValue x n
       · exact (componentLatticeNorm n).nonneg _
     · rintro rfl
       unfold finalNormValue
-      have hzero : (fun n ↦ componentLatticeNorm n ((0 : FinalSpace).1 n)) =
+      have hzero : (fun n ↦ componentLatticeNorm n ((0 : FinalSpace).val n)) =
           fun _ ↦ 0 := by
         funext n
         apply (componentLatticeNorm n).eq_zero_iff _ |>.2
@@ -269,22 +269,22 @@ noncomputable def finalLatticeNorm : PaperLatticeNorm FinalSpace where
     apply csSup_le (Set.range_nonempty _)
     rintro _ ⟨n, rfl⟩
     calc
-      componentLatticeNorm n ((x + y).1 n) ≤
-          componentLatticeNorm n (x.1 n) + componentLatticeNorm n (y.1 n) := by
-        simpa using (componentLatticeNorm n).add_le (x.1 n) (y.1 n)
+      componentLatticeNorm n ((x + y).val n) ≤
+          componentLatticeNorm n (x.val n) + componentLatticeNorm n (y.val n) := by
+        simpa using (componentLatticeNorm n).add_le (x.val n) (y.val n)
       _ ≤ finalNormValue x + finalNormValue y :=
         add_le_add (componentNorm_le_finalNormValue x n)
           (componentNorm_le_finalNormValue y n)
   smul := by
     intro a x
     unfold finalNormValue
-    simp_rw [show ∀ n, componentLatticeNorm n ((a • x).1 n) =
-        |a| * componentLatticeNorm n (x.1 n) by
+    simp_rw [show ∀ n, componentLatticeNorm n ((a • x).val n) =
+        |a| * componentLatticeNorm n (x.val n) by
       intro n
-      simpa using (componentLatticeNorm n).smul a (x.1 n)]
+      simpa using (componentLatticeNorm n).smul a (x.val n)]
     exact
       (Real.smul_iSup_of_nonneg (abs_nonneg a)
-        (fun n ↦ componentLatticeNorm n (x.1 n))).symm
+        (fun n ↦ componentLatticeNorm n (x.val n))).symm
   solid := by
     intro x y hxy
     apply csSup_le (Set.range_nonempty _)
@@ -299,21 +299,21 @@ theorem finalSpace_weakFatou :
     intro f hf
     have hcoordCauchy (k : ℕ) :
         ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ q ≥ N,
-          componentLatticeNorm k ((f m).1 k - (f q).1 k) < ε := by
+          componentLatticeNorm k ((f m).val k - (f q).val k) < ε := by
       intro ε hε
       obtain ⟨N, hN⟩ := hf ε hε
       refine ⟨N, fun m hm q hq ↦ ?_⟩
       exact (componentNorm_le_finalNormValue (f m - f q) k).trans_lt
         (hN m hm q hq)
-    choose x hx using fun k ↦ (component_basic k).2.1 (fun m ↦ (f m).1 k) (hcoordCauchy k)
+    choose x hx using fun k ↦ (component_basic k).2.1 (fun m ↦ (f m).val k) (hcoordCauchy k)
     have hxVanishes : componentVanishes x := by
       change Tendsto (fun k ↦ componentLatticeNorm k (x k)) atTop (nhds 0)
       rw [Metric.tendsto_atTop]
       intro ε hε
       have hthird : 0 < ε / 3 := div_pos hε (by norm_num)
       obtain ⟨N, hN⟩ := hf (ε / 3) hthird
-      have hfN : Tendsto (fun k ↦ componentLatticeNorm k ((f N).1 k))
-          atTop (nhds 0) := (f N).2
+      have hfN : Tendsto (fun k ↦ componentLatticeNorm k ((f N).val k))
+          atTop (nhds 0) := (f N).property
       rw [Metric.tendsto_atTop] at hfN
       obtain ⟨K, hK⟩ := hfN (ε / 3) hthird
       refine ⟨K, fun k hk ↦ ?_⟩
@@ -321,32 +321,32 @@ theorem finalSpace_weakFatou :
       let m := max N L
       have hmN : N ≤ m := le_max_left _ _
       have hmL : L ≤ m := le_max_right _ _
-      have hmx : componentLatticeNorm k ((f m).1 k - x k) < ε / 3 := hL m hmL
-      have hfmN : componentLatticeNorm k ((f m).1 k - (f N).1 k) < ε / 3 := by
+      have hmx : componentLatticeNorm k ((f m).val k - x k) < ε / 3 := hL m hmL
+      have hfmN : componentLatticeNorm k ((f m).val k - (f N).val k) < ε / 3 := by
         exact (componentNorm_le_finalNormValue (f m - f N) k).trans_lt (hN m hmN N le_rfl)
-      have hfNk : componentLatticeNorm k ((f N).1 k) < ε / 3 := by
+      have hfNk : componentLatticeNorm k ((f N).val k) < ε / 3 := by
         have := hK k hk
         rw [Real.dist_eq, sub_zero, abs_of_nonneg ((componentLatticeNorm k).nonneg _)] at this
         exact this
-      have hneg : componentLatticeNorm k (x k - (f m).1 k) =
-          componentLatticeNorm k ((f m).1 k - x k) := by
-        rw [show x k - (f m).1 k = -((f m).1 k - x k) by abel,
-          show -((f m).1 k - x k) = (-1 : ℝ) • ((f m).1 k - x k) by simp,
+      have hneg : componentLatticeNorm k (x k - (f m).val k) =
+          componentLatticeNorm k ((f m).val k - x k) := by
+        rw [show x k - (f m).val k = -((f m).val k - x k) by abel,
+          show -((f m).val k - x k) = (-1 : ℝ) • ((f m).val k - x k) by simp,
           (componentLatticeNorm k).smul]
         norm_num
       have hxbound : componentLatticeNorm k (x k) < ε := by
         calc
           componentLatticeNorm k (x k) =
-              componentLatticeNorm k ((x k - (f m).1 k) +
-                (((f m).1 k - (f N).1 k) + (f N).1 k)) := by
+              componentLatticeNorm k ((x k - (f m).val k) +
+                (((f m).val k - (f N).val k) + (f N).val k)) := by
             congr 1
             abel
-          _ ≤ componentLatticeNorm k (x k - (f m).1 k) +
-              componentLatticeNorm k (((f m).1 k - (f N).1 k) + (f N).1 k) :=
+          _ ≤ componentLatticeNorm k (x k - (f m).val k) +
+              componentLatticeNorm k (((f m).val k - (f N).val k) + (f N).val k) :=
             (componentLatticeNorm k).add_le _ _
-          _ ≤ componentLatticeNorm k (x k - (f m).1 k) +
-              (componentLatticeNorm k ((f m).1 k - (f N).1 k) +
-                componentLatticeNorm k ((f N).1 k)) :=
+          _ ≤ componentLatticeNorm k (x k - (f m).val k) +
+              (componentLatticeNorm k ((f m).val k - (f N).val k) +
+                componentLatticeNorm k ((f N).val k)) :=
             add_le_add le_rfl ((componentLatticeNorm k).add_le _ _)
           _ < ε := by rw [hneg]; linarith
       rw [Real.dist_eq, sub_zero, abs_of_nonneg ((componentLatticeNorm k).nonneg _)]
@@ -358,7 +358,7 @@ theorem finalSpace_weakFatou :
     obtain ⟨N, hN⟩ := hf (ε / 2) hhalf
     refine ⟨N, fun q hq ↦ ?_⟩
     have hcoord (k : ℕ) :
-        componentLatticeNorm k ((f q).1 k - x k) ≤ ε / 2 := by
+        componentLatticeNorm k ((f q).val k - x k) ≤ ε / 2 := by
       apply le_of_forall_pos_le_add
       intro δ hδ
       obtain ⟨L, hL⟩ := hx k δ hδ
@@ -366,13 +366,13 @@ theorem finalSpace_weakFatou :
       have hmN : N ≤ m := le_max_left _ _
       have hmL : L ≤ m := le_max_right _ _
       calc
-        componentLatticeNorm k ((f q).1 k - x k) =
-            componentLatticeNorm k (((f q).1 k - (f m).1 k) +
-              ((f m).1 k - x k)) := by
+        componentLatticeNorm k ((f q).val k - x k) =
+            componentLatticeNorm k (((f q).val k - (f m).val k) +
+              ((f m).val k - x k)) := by
           congr 1
           abel
-        _ ≤ componentLatticeNorm k ((f q).1 k - (f m).1 k) +
-            componentLatticeNorm k ((f m).1 k - x k) :=
+        _ ≤ componentLatticeNorm k ((f q).val k - (f m).val k) +
+            componentLatticeNorm k ((f m).val k - x k) :=
           (componentLatticeNorm k).add_le _ _
         _ ≤ ε / 2 + δ :=
           (add_lt_add (componentNorm_le_finalNormValue (f q - f m) k |>.trans_lt
@@ -387,12 +387,12 @@ theorem finalSpace_weakFatou :
     intro ι _ _ _ f x hfmono hfpos hflub c hfc
     apply csSup_le (Set.range_nonempty _)
     rintro _ ⟨k, rfl⟩
-    have hcoordLUB : IsLUB (Set.range fun i ↦ (f i).1 k) (x.1 k) := by
+    have hcoordLUB : IsLUB (Set.range fun i ↦ (f i).val k) (x.val k) := by
       constructor
       · rintro _ ⟨i, rfl⟩
         exact hflub.1 ⟨i, rfl⟩ k
       · intro z hz
-        let y : FinalSpace := x + finalCoordinateEmbedding k (z - x.1 k)
+        let y : FinalSpace := x + finalCoordinateEmbedding k (z - x.val k)
         have hyupper : y ∈ upperBounds (Set.range f) := by
           rintro _ ⟨i, rfl⟩ m
           by_cases hmk : m = k
@@ -402,7 +402,7 @@ theorem finalSpace_weakFatou :
             simpa [y, finalCoordinateEmbedding_ne k m hmk] using hix
         have hxy := hflub.2 hyupper k
         simpa [y] using hxy
-    exact (component_weakFatou k).2.2 (fun i ↦ (f i).1 k) (x.1 k)
+    exact (component_weakFatou k).2.2 (fun i ↦ (f i).val k) (x.val k)
       (fun _ _ hij ↦ hfmono hij k) (fun i ↦ hfpos i k) hcoordLUB c
       (fun i ↦ (componentNorm_le_finalNormValue (f i) k).trans (hfc i))
   exact ⟨hcomplete, hweak⟩
@@ -417,7 +417,7 @@ theorem finalLatticeNorm_coordinateEmbedding (n : ℕ) (z : TreeComponent n) :
     by_cases hmn : m = n
     · subst m
       simp
-    · change componentLatticeNorm m ((finalCoordinateEmbedding n z).1 m) ≤ _
+    · change componentLatticeNorm m ((finalCoordinateEmbedding n z).val m) ≤ _
       rw [finalCoordinateEmbedding_ne n m hmn]
       rw [(componentLatticeNorm m).eq_zero_iff 0 |>.2 rfl]
       exact (componentLatticeNorm n).nonneg z
@@ -470,13 +470,13 @@ theorem finalCoordinateEmbedding_orderConverges
     intro m
     by_cases hmn : m = n
     · subst m
-      change |(finalCoordinateEmbedding n (f i)).1 n -
-          (finalCoordinateEmbedding n z).1 n| ≤
-        (finalCoordinateEmbedding n (r k)).1 n
+      change |(finalCoordinateEmbedding n (f i)).val n -
+          (finalCoordinateEmbedding n z).val n| ≤
+        (finalCoordinateEmbedding n (r k)).val n
       simpa using hi
-    · change |(finalCoordinateEmbedding n (f i)).1 m -
-          (finalCoordinateEmbedding n z).1 m| ≤
-        (finalCoordinateEmbedding n (r k)).1 m
+    · change |(finalCoordinateEmbedding n (f i)).val m -
+          (finalCoordinateEmbedding n z).val m| ≤
+        (finalCoordinateEmbedding n (r k)).val m
       rw [finalCoordinateEmbedding_ne n m hmn,
         finalCoordinateEmbedding_ne n m hmn,
         finalCoordinateEmbedding_ne n m hmn]

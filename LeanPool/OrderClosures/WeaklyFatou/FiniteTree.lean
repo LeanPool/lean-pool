@@ -30,27 +30,27 @@ abbrev TreeNode (n : ℕ) := {t : List ℕ // t.length ≤ n}
 namespace TreeNode
 
 /-- Level of a node. -/
-abbrev level {n : ℕ} (t : TreeNode n) : ℕ := t.1.length
+abbrev level {n : ℕ} (t : TreeNode n) : ℕ := t.val.length
 
 /-- The root `∅`. -/
 def root (n : ℕ) : TreeNode n := ⟨[], by simp⟩
 
 /-- The child `t⌢m`. -/
 def child {n : ℕ} (t : TreeNode n) (h : level t < n) (m : ℕ) : TreeNode n :=
-  ⟨t.1 ++ [m], by
+  ⟨t.val ++ [m], by
     simpa [level] using h⟩
 
 /-- The parent map, fixing the root. -/
 def parent {n : ℕ} (t : TreeNode n) : TreeNode n :=
-  ⟨t.1.dropLast, by
+  ⟨t.val.dropLast, by
     rw [List.length_dropLast]
-    exact (Nat.sub_le _ _).trans t.2⟩
+    exact (Nat.sub_le _ _).trans t.property⟩
 
 /-- Restriction `t|j`. -/
 def restrict {n : ℕ} (t : TreeNode n) (j : ℕ) : TreeNode n :=
-  ⟨t.1.take j, by
+  ⟨t.val.take j, by
     rw [List.length_take]
-    exact (min_le_right _ _).trans t.2⟩
+    exact (min_le_right _ _).trans t.property⟩
 
 end TreeNode
 
@@ -67,11 +67,11 @@ def strictPrefix {n : ℕ} (t : TreeNode n) (j : Fin (TreeNode.level t)) :
     calc
       (TreeNode.restrict t j).level ≤ j := List.length_take_le _ _
       _ < TreeNode.level t := j.isLt
-      _ ≤ n := t.2⟩
+      _ ≤ n := t.property⟩
 
 /-- The cylinder `E_t`. -/
 def treeCylinder (n : ℕ) (t : TreeNode n) : Set (TreeProduct n) :=
-  {α | ∀ j : Fin (TreeNode.level t), α (strictPrefix t j) ≤ t.1.get j}
+  {α | ∀ j : Fin (TreeNode.level t), α (strictPrefix t j) ≤ t.val.get j}
 
 /-- Characterizes membership in a child cylinder by the parent coordinates
 and one new label; used in the cylinder partition proofs. -/
@@ -92,7 +92,7 @@ theorem mem_treeCylinder_child_iff
         apply Subtype.ext
         apply Subtype.ext
         exact List.take_append_of_le_length j.isLt.le
-      have hget : (TreeNode.child t ht m).1.get j' = t.1.get j := by
+      have hget : (TreeNode.child t ht m).val.get j' = t.val.get j := by
         rw [List.get_eq_getElem, List.get_eq_getElem]
         exact List.getElem_append_left j.isLt
       rw [hpref, hget] at hj
@@ -104,7 +104,7 @@ theorem mem_treeCylinder_child_iff
         apply Subtype.ext
         apply Subtype.ext
         simp [j, strictPrefix, TreeNode.restrict, TreeNode.level, TreeNode.child]
-      have hget : (TreeNode.child t ht m).1.get j = m := by
+      have hget : (TreeNode.child t ht m).val.get j = m := by
         simp [j, TreeNode.level, TreeNode.child]
       rw [hpref, hget] at hj
       exact hj
@@ -116,7 +116,7 @@ theorem mem_treeCylinder_child_iff
         apply Subtype.ext
         apply Subtype.ext
         exact List.take_append_of_le_length hj.le
-      have hget : (TreeNode.child t ht m).1.get j = t.1.get j' := by
+      have hget : (TreeNode.child t ht m).val.get j = t.val.get j' := by
         rw [List.get_eq_getElem, List.get_eq_getElem]
         exact List.getElem_append_left hj
       rw [hpref, hget]
@@ -133,7 +133,7 @@ theorem mem_treeCylinder_child_iff
         apply Subtype.ext
         apply Subtype.ext
         simp [jlast, strictPrefix, TreeNode.restrict, TreeNode.level, TreeNode.child]
-      have hget : (TreeNode.child t ht m).1.get jlast = m := by
+      have hget : (TreeNode.child t ht m).val.get jlast = m := by
         simp [jlast, TreeNode.level, TreeNode.child]
       rw [hpref, hget]
       exact hlast
@@ -143,12 +143,12 @@ theorem treeCylinder_isClopen (n : ℕ) (t : TreeNode n) :
     IsClopen (treeCylinder n t) := by
   rw [show treeCylinder n t =
       ⋂ j : Fin (TreeNode.level t),
-        {α | α (strictPrefix t j) ≤ t.1.get j} by
+        {α | α (strictPrefix t j) ≤ t.val.get j} by
     ext α
     simp [treeCylinder]]
   apply isClopen_iInter_of_finite
   intro j
-  exact (isClopen_discrete {m : ℕ | m ≤ t.1.get j}).preimage
+  exact (isClopen_discrete {m : ℕ | m ≤ t.val.get j}).preimage
     (continuous_apply (strictPrefix t j))
 
 /-- The characteristic function `s_t = χ_{E_t}`. -/
@@ -241,11 +241,11 @@ theorem treeCylinder_finite_cover
   by_contra hconcl
   push Not at hconcl
   let witness : ↥F → TreeProduct n := fun u ↦
-    Classical.choose (Set.not_subset.mp (hconcl u.1 u.2))
+    Classical.choose (Set.not_subset.mp (hconcl u.val u.property))
   have hwitness_mem (u : ↥F) : witness u ∈ treeCylinder n t :=
-    (Classical.choose_spec (Set.not_subset.mp (hconcl u.1 u.2))).1
-  have hwitness_notMem (u : ↥F) : witness u ∉ treeCylinder n u.1 :=
-    (Classical.choose_spec (Set.not_subset.mp (hconcl u.1 u.2))).2
+    (Classical.choose_spec (Set.not_subset.mp (hconcl u.val u.property))).1
+  have hwitness_notMem (u : ↥F) : witness u ∉ treeCylinder n u.val :=
+    (Classical.choose_spec (Set.not_subset.mp (hconcl u.val u.property))).2
   let α : TreeProduct n := fun q ↦ Finset.univ.sup fun u : ↥F ↦ witness u q
   have hαt : α ∈ treeCylinder n t := by
     intro j
@@ -269,7 +269,7 @@ def ParentDisjoint {n : ℕ} (A B : Set (TreeNode n)) : Prop :=
 
 /-- The finite union of the cylinders indexed by `F`. -/
 def finiteCylinderUnion (n : ℕ) (F : Finset (TreeNode n)) : Set (TreeProduct n) :=
-  ⋃ t : F, treeCylinder n t.1
+  ⋃ t : F, treeCylinder n t.val
 
 /-- The finite supremum of the tree functions, represented by the indicator
 of the corresponding finite union. -/
@@ -277,13 +277,13 @@ noncomputable def finiteTreeSup (n : ℕ) (F : Finset (TreeNode n)) :
     BoundedContinuousFunction (TreeProduct n) ℝ :=
   BoundedContinuousFunction.indicator (finiteCylinderUnion n F) (by
     apply isClopen_iUnion_of_finite
-    exact fun t ↦ treeCylinder_isClopen n t.1)
+    exact fun t ↦ treeCylinder_isClopen n t.val)
 
 /-- The last label of a nonroot node, with a harmless root default; used to
 construct coordinates escaping finite cylinder unions. -/
 def treeLastLabel {n : ℕ} (t : TreeNode n) : ℕ :=
   if h : 0 < TreeNode.level t then
-    t.1.get ⟨TreeNode.level t - 1, Nat.sub_lt h (by omega)⟩ else 0
+    t.val.get ⟨TreeNode.level t - 1, Nat.sub_lt h (by omega)⟩ else 0
 
 /-- Identifies the last strict prefix with the parent of a nonroot node; used
 when constructing points outside parent-disjoint cylinder families. -/
@@ -291,7 +291,7 @@ theorem strictPrefix_last_eq_parent {n : ℕ} (t : TreeNode n)
     (ht : 0 < TreeNode.level t) :
     let j : Fin (TreeNode.level t) :=
       ⟨TreeNode.level t - 1, Nat.sub_lt ht (by omega)⟩
-    (strictPrefix t j).1 = TreeNode.parent t ∧ t.1.get j = treeLastLabel t := by
+    (strictPrefix t j).val = TreeNode.parent t ∧ t.val.get j = treeLastLabel t := by
   dsimp
   constructor
   · apply Subtype.ext
@@ -334,34 +334,34 @@ theorem commonLower_le_zero_of_parentDisjoint_subseq
   change z α ≤ 0
   let β : ℕ → TreeProduct n := fun m q ↦
     max (α q) ((F (φ m)).sup fun t ↦
-      if TreeNode.parent t = q.1 then treeLastLabel t + 1 else 0)
+      if TreeNode.parent t = q.val then treeLastLabel t + 1 else 0)
   have hβoutside : ∀ m, β m ∉ finiteCylinderUnion n (F (φ m)) := by
     intro m hmem
     simp only [finiteCylinderUnion, Set.mem_iUnion] at hmem
     obtain ⟨t, ht⟩ := hmem
-    have htF : t.1 ∈ F (φ m) := t.2
-    have htroot : t.1 ≠ TreeNode.root n := fun h ↦ hroot m (h ▸ htF)
-    have htpos : 0 < TreeNode.level t.1 := Nat.pos_of_ne_zero fun hzero ↦ by
+    have htF : t.val ∈ F (φ m) := t.property
+    have htroot : t.val ≠ TreeNode.root n := fun h ↦ hroot m (h ▸ htF)
+    have htpos : 0 < TreeNode.level t.val := Nat.pos_of_ne_zero fun hzero ↦ by
       apply htroot
       apply Subtype.ext
-      have hnil : t.1.1 = [] := List.length_eq_zero_iff.mp (by
+      have hnil : t.val.val = [] := List.length_eq_zero_iff.mp (by
         simpa [TreeNode.level] using hzero)
       simpa [TreeNode.root] using hnil
-    let j : Fin (TreeNode.level t.1) :=
-      ⟨TreeNode.level t.1 - 1, Nat.sub_lt htpos (by omega)⟩
-    have hj := strictPrefix_last_eq_parent t.1 htpos
-    have hsup : treeLastLabel t.1 + 1 ≤
+    let j : Fin (TreeNode.level t.val) :=
+      ⟨TreeNode.level t.val - 1, Nat.sub_lt htpos (by omega)⟩
+    have hj := strictPrefix_last_eq_parent t.val htpos
+    have hsup : treeLastLabel t.val + 1 ≤
         (F (φ m)).sup fun u ↦
-          if TreeNode.parent u = (strictPrefix t.1 j).1 then treeLastLabel u + 1 else 0 := by
+          if TreeNode.parent u = (strictPrefix t.val j).val then treeLastLabel u + 1 else 0 := by
       have hle := Finset.le_sup (s := F (φ m))
-        (f := fun u ↦ if TreeNode.parent u = (strictPrefix t.1 j).1 then
+        (f := fun u ↦ if TreeNode.parent u = (strictPrefix t.val j).val then
           treeLastLabel u + 1 else 0) htF
-      have hjparent : TreeNode.parent t.1 = (strictPrefix t.1 j).1 := hj.1.symm
-      change (if TreeNode.parent t.1 = (strictPrefix t.1 j).1 then
-        treeLastLabel t.1 + 1 else 0) ≤ _ at hle
+      have hjparent : TreeNode.parent t.val = (strictPrefix t.val j).val := hj.1.symm
+      change (if TreeNode.parent t.val = (strictPrefix t.val j).val then
+        treeLastLabel t.val + 1 else 0) ≤ _ at hle
       rw [ite_eq_left hjparent] at hle
       exact hle
-    have hlarge : treeLastLabel t.1 + 1 ≤ β m (strictPrefix t.1 j) :=
+    have hlarge : treeLastLabel t.val + 1 ≤ β m (strictPrefix t.val j) :=
       hsup.trans (le_max_right _ _)
     have hcyl := ht j
     rw [hj.2] at hcyl
@@ -369,7 +369,7 @@ theorem commonLower_le_zero_of_parentDisjoint_subseq
   have hβtendsto : Tendsto β atTop (nhds α) := by
     rw [tendsto_pi_nhds]
     intro q
-    let bad : Set ℕ := {m | ∃ t ∈ F (φ m), TreeNode.parent t = q.1}
+    let bad : Set ℕ := {m | ∃ t ∈ F (φ m), TreeNode.parent t = q.val}
     have hbadsub : bad.Subsingleton := by
       intro i hi j hj
       rcases hi with ⟨ti, hti, hpi⟩
@@ -377,7 +377,7 @@ theorem commonLower_le_zero_of_parentDisjoint_subseq
       by_contra hij
       have hindices : φ i ≠ φ j := fun h ↦ hij (hφ h)
       have hdis := hF hindices
-      have hqmem : q.1 ∈
+      have hqmem : q.val ∈
           TreeNode.parent '' (F (φ i) : Set (TreeNode n)) ∩
             TreeNode.parent '' (F (φ j) : Set (TreeNode n)) := by
         constructor
@@ -391,7 +391,7 @@ theorem commonLower_le_zero_of_parentDisjoint_subseq
     have heq : (fun m ↦ β m q) =ᶠ[atTop] fun _ ↦ α q := by
       filter_upwards [hevent] with m hm
       have hsupzero : (F (φ m)).sup (fun t ↦
-          if TreeNode.parent t = q.1 then treeLastLabel t + 1 else 0) = 0 := by
+          if TreeNode.parent t = q.val then treeLastLabel t + 1 else 0) = 0 := by
         apply le_antisymm
         · apply Finset.sup_le
           intro t ht

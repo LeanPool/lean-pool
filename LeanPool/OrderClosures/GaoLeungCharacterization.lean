@@ -527,7 +527,7 @@ private theorem exists_orderBounded_disjoint_sequence_norm_bounded_away
     have := hN hnS
     omega
   let e : ℕ ↪ S := hSinf.natEmbedding S
-  let φ : ℕ → ℕ := fun n ↦ (e n).1
+  let φ : ℕ → ℕ := fun n ↦ (e n).val
   let x : ℕ → X := fun n ↦ |z (φ n)|
   obtain ⟨b, hb⟩ := hzbdd
   have hxb : ∀ n, x n ≤ b := fun n ↦ hb ⟨φ n, rfl⟩
@@ -541,7 +541,7 @@ private theorem exists_orderBounded_disjoint_sequence_norm_bounded_away
     simpa [x, IsVLDisjoint] using hzdisj hφ
   · intro n
     refine ⟨abs_nonneg _, hxb n, ?_⟩
-    have he : (e n).1 ∈ S := (e n).2
+    have he : (e n).val ∈ S := (e n).property
     change ε ≤ ‖z (φ n)‖ at he
     simpa [x, norm_abs_eq_norm] using he
 
