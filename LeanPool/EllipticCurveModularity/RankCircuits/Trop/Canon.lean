@@ -62,7 +62,7 @@ private def step? (e : Expr) (zeta : Bool) (norm : Expr → M Expr) : M (Option 
 /-- Bounded recursion implementing `norm`; the first argument limits the depth. -/
 private def normAux (recursionLimit : Nat) (zeta : Bool) (e : Expr) : M Expr :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "trop: norm recursion limit exhausted"
   | bound + 1 => do
     if let some t := (← get).normCache[e]? then return t
     let t ← withIncRecDepth do
@@ -76,7 +76,7 @@ private def norm (zeta : Bool) (e : Expr) : M Expr :=
 /-- Bounded recursion implementing `sig`; the first argument limits the depth. -/
 private def sigAux (recursionLimit : Nat) (zeta : Bool) (e : Expr) (depth : Nat) : M UInt64 :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "trop: sig recursion limit exhausted"
   | bound + 1 => do
     if depth == 0 then return 0
     let key := (depth, e)

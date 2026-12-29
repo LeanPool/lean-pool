@@ -332,7 +332,7 @@ deriving Inhabited
 def splitAux (recursionLimit : Nat) (cfg : Plan) (signSplits : Bool) (d fuel : Nat) (s : State) :
     Work (Except Failure (Nat × Cert)) :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "cash: split recursion limit exhausted"
   | bound + 1 => do
     let branch (a : Lit) (x : Expr) (n : Nat) : Work (Except Failure (Nat × Cert)) := do
       let s ← learn s (assumeLit a x d)

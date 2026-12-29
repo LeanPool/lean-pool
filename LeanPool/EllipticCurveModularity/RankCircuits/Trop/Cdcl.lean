@@ -147,9 +147,9 @@ def decide (s : State) (l : Lit) : State :=
   assign { s with level := s.level + 1 } l none
 
 /-- Bounded recursion implementing `backtrack`; the first argument limits the depth. -/
-private def backtrackAux (recursionLimit : Nat) (s : State) (level : Nat) : State :=
+private def backtrackAux (recursionLimit : Nat) (s : State) (level : Nat) : CoreM State :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "trop: backtrack recursion limit exhausted"
   | bound + 1 =>
     if let some l := s.trail.back? then
       if level < (s.assigned l).level then
@@ -158,10 +158,10 @@ private def backtrackAux (recursionLimit : Nat) (s : State) (level : Nat) : Stat
         let pending := (if l.neg then a.posOcc else a.negOcc).foldl Array.push s.pending
         let atoms := s.atoms.set! l.atom { a with asgn := none }
         (backtrackAux bound) { s with atoms, pending, trail := s.trail.pop } level
-      else { s with level }
-    else { s with level }
+      else pure { s with level }
+    else pure { s with level }
 
-private def backtrack (s : State) (level : Nat) : State :=
+private def backtrack (s : State) (level : Nat) : CoreM State :=
   backtrackAux 1000000000 s level
 private inductive Check where
   | ok
@@ -181,18 +181,18 @@ private def check (s : State) (c : Clause) : Check := Id.run do
   return .clash
 
 /-- Bounded recursion implementing `propagate`; the first argument limits the depth. -/
-private def propagateAux (recursionLimit : Nat) (s : State) : Option Nat × State :=
+private def propagateAux (recursionLimit : Nat) (s : State) : CoreM (Option Nat × State) :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "trop: propagation recursion limit exhausted"
   | bound + 1 =>
     if let some i := s.pending.back? then
       match s.check s.clauses[i]! with
       | .ok => propagateAux bound { s with pending := s.pending.pop }
       | .prop l => propagateAux bound (assign { s with pending := s.pending.pop } l i)
-      | .clash => (some i,s)
-    else (none,s)
+      | .clash => pure (some i, s)
+    else pure (none, s)
 
-private def propagate (s : State) : Option Nat × State :=
+private def propagate (s : State) : CoreM (Option Nat × State) :=
   propagateAux 1000000000 s
 private structure Cut where
   seen : Std.HashSet Lit := {}
@@ -233,13 +233,13 @@ private def learn? (s : State) (conflict : Nat) : Option (Nat × Clause) := Id.r
 /-- Bounded recursion implementing `saturate`; the first argument limits the depth. -/
 def saturateAux (recursionLimit : Nat) (s : State) : CoreM (Option Nat × State) :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "trop: saturation recursion limit exhausted"
   | bound + 1 => do
     Lean.Core.checkSystem "trop"
-    let (c?,s) := s.propagate
+    let (c?,s) ← s.propagate
     let some i := c? | return (none,s)
     if let some (level,c) := s.learn? i then
-      saturateAux bound ((s.backtrack level).addClause c)
+      saturateAux bound ((← s.backtrack level).addClause c)
     else
       let id := s.numClauses
       return (some id, s.addClause ⟨#[],false,.rup #[] i⟩)
@@ -292,7 +292,7 @@ private abbrev M := StateT (Std.HashMap Need Expr) Builder
 /-- Bounded recursion implementing `prove`; the first argument limits the depth. -/
 private def proveAux (recursionLimit : Nat) (s : State) (depth : Nat) (what : Need) : M Expr :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "trop: proof recursion limit exhausted"
   | bound + 1 => do
     if let some p := (← get)[what]? then return p
     if depth > 512 then throwError "trop: proof too deep"

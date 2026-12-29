@@ -104,7 +104,7 @@ private def step? (e : Expr) (surface := true) : M (Option Expr) := do
 /-- Bounded recursion implementing `head`; the first argument limits the depth. -/
 private def headAux (recursionLimit : Nat) (e : Expr) (surface : Bool) : M Expr :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "mist: head recursion limit exhausted"
   | bound + 1 => do
     Core.checkSystem "mist"
     if let some u ← step? e surface then headAux bound u surface else pure e
@@ -169,7 +169,7 @@ private def onScalar (e : Expr) (k : Expr → M Var) : M Var := do
 /-- Bounded recursion implementing `scalar`; the first argument limits the depth. -/
 private def scalarAux (recursionLimit : Nat) (e : Expr) : M Var :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "mist: scalar recursion limit exhausted"
   | bound + 1 => do
     let e ← head e
     if let some v := (← get).parseScalar[e]? then return v
@@ -270,7 +270,7 @@ private def onProp (p : Expr) (k : Expr → M Lit) : M Lit := do
 /-- Bounded recursion implementing `proposition`; the first argument limits the depth. -/
 private def propositionAux (recursionLimit : Nat) (p : Expr) : M Lit :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "mist: proposition recursion limit exhausted"
   | bound + 1 => do
     let p ← head p
     if let some l := (← get).parseProp[p]? then return l

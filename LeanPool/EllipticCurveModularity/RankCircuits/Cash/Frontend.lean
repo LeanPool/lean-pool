@@ -125,7 +125,9 @@ def proveMeta (goal : Expr) (cfg : Config := {}) (extras : Array Expr := #[])
     match ← Search.search s.toProblem cfg.toParams with
     | .error e => report b s e
     | .ok cert =>
-      let pf := Build.finish ⟨b.toBase, s.atoms⟩ cert.pf
+      let pf ← match Build.finish ⟨b.toBase, s.atoms⟩ cert.pf with
+        | .ok pf => pure pf
+        | .error error => throwError "cash: {error}"
       let pf := Lean.ShareCommon.shareCommon pf
       let pf := mkApp2 (mkConst ``Classical.byContradiction) goal
         (mkLambda `h .default neg (pf.abstract #[x]))

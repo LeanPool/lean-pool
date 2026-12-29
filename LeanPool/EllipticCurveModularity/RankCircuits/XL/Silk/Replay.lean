@@ -114,7 +114,7 @@ abbrev ReplayM := StateT (Std.HashMap Ref Expr) CoreM
 /-- Bounded recursion implementing `prove`; the first argument limits the depth. -/
 def proveAux (recursionLimit : Nat) (p : Problem) (s : Stage) (goal : Ref) : ReplayM Expr :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "silk: proof replay recursion limit exhausted"
   | bound + 1 => do
     if let some pr := (← get)[goal]? then return pr
     let pr ← Core.withIncRecDepth do
@@ -172,7 +172,7 @@ deriving Inhabited
 /-- Bounded recursion implementing `search`; the first argument limits the depth. -/
 def searchAux (recursionLimit : Nat) (p : Problem) (s : Stage) : CoreM Answer :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "silk: search recursion limit exhausted"
   | bound + 1 =>   withIncRecDepth do
     match ← propagate p s with
     | .conflict s c => return .proved (← (replay p s c).run' {})

@@ -51,7 +51,7 @@ initialize ext : SimpleScopedEnvExtension Entry (NameMap (Array Entry)) ←
 private def telescopeAux (recursionLimit : Nat) (ty : Expr)
     (acc : Array (Expr × BinderInfo)) : MetaM (Array (Expr × BinderInfo) × Expr) :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "mist: telescope recursion limit exhausted"
   | bound + 1 => do
     let .forallE _ d b bi := ty.consumeMData | return (acc,ty)
     if !bi.isInstImplicit && !b.hasLooseBVars && (← isProp d) then return (acc,ty)

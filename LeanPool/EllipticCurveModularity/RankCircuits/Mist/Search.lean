@@ -90,7 +90,7 @@ private def split? (ctx : Context) (p : Problem) (t : Table) (b : Array Box) : O
 private def loopAux (recursionLimit : Nat) (ctx : Context) (p : Problem) (t : Table) (n : Nat) :
     Meta.MetaM (Option Expr) :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "mist: search recursion limit exhausted"
   | bound + 1 => do
     let (bad,sat) ← p.sat.saturate
     let p := {p with sat}

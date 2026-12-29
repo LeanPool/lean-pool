@@ -33,7 +33,7 @@ variable (cfg : Reduce)
 /-- Bounded recursion implementing `Reduce.head`; the first argument limits the depth. -/
 def Reduce.headAux (recursionLimit : Nat) (cfg : Reduce) (e : Expr) : MetaM Expr :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "cash: head recursion limit exhausted"
   | bound + 1 =>
     withIncRecDepth do
       let e := e.consumeMData
@@ -172,7 +172,7 @@ def mulShape (x : Nat) (p : Vec) (y : Nat) (q : Vec) : M Nat := do
 /-- Bounded recursion implementing `align`; the first argument limits the depth. -/
 def alignAux (recursionLimit : Nat) (i j : Nat) : M Unit :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "cash: align recursion limit exhausted"
   | bound + 1 => do
     if i == 0 || j == 0 || i == j then return
     if (← get).aligned.contains (i, j) then return
@@ -295,7 +295,7 @@ def operands (a b : N) : M (N × N) := do
 /-- Bounded recursion implementing `power`; the first argument limits the depth. -/
 def powerAux (recursionLimit : Nat) (x : N) (n : Nat) : M N :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "cash: power recursion limit exhausted"
   | bound + 1 => do
     let b := (← read).toBase
     let term (i : Nat) := b.app ``powTerm #[x.x, mkRawNatLit i]
@@ -399,7 +399,7 @@ def primitive? (recur : Expr → M N) (e : Expr) : M (Option N) := do
 /-- Bounded recursion implementing `parse`; the first argument limits the depth. -/
 def parseAux (recursionLimit : Nat) (e : Expr) : M N :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "cash: parse recursion limit exhausted"
   | bound + 1 =>
     let go (e : Expr) : M N := do
       if let some r ← primitive? (parseAux bound) e then return r
@@ -473,7 +473,7 @@ structure View where
 def viewAux (recursionLimit : Nat) (cfg : Reduce) (type : Expr) (neg : Bool) : MetaM (Option View)
     :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "cash: view recursion limit exhausted"
   | bound + 1 =>
     withIncRecDepth do
       let e ← cfg.head type
@@ -598,7 +598,7 @@ def Claim.add : Claim → M Bool
 def gatherAux (recursionLimit : Nat) (cfg : Reduce) (type pf : Expr) (out : Array Claim) : MetaM
     (Array Claim × Bool) :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "cash: gather recursion limit exhausted"
   | bound + 1 =>
     withIncRecDepth do
       Core.checkSystem "cash gathering"

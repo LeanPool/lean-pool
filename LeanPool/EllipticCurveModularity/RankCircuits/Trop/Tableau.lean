@@ -182,7 +182,7 @@ private def step (t : Table) (b : Array Box) : Action := Id.run do
 /-- Bounded recursion implementing `solve`; the first argument limits the depth. -/
 def solveAux (recursionLimit : Nat) (t : Table) (b : Array Box) : CoreM (Option Row × Table) :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throwError "trop: tableau recursion limit exhausted"
   | bound + 1 => do
     match t.step b with
     | .done => return (none,t)

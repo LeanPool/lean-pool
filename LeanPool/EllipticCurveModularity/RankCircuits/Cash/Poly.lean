@@ -119,107 +119,96 @@ def first : Vec → Rat
 @[inline] def right (d k : Nat) := k &&& d != 0
 
 /-- The fork node on bit `d` with two given nonempty subtries. -/
-@[inline] def node! (d : Nat) (x y : Vec) : Vec :=
+@[inline] private def node! (d : Nat) (x y : Vec) : Vec :=
   .fork (x.size+y.size) x.key d (mixHash x.hashed y.hashed) x y
 
 /-- The fork node on bit `d`, collapsing to the other subtrie when one side is zero. -/
 @[inline] def node (d : Nat) (x y : Vec) : Vec :=
   if x.isZero then y else if y.isZero then x else node! d x y
 
-/-- One step of adding two nonzero vectors; `d` = split bit. -/
-inductive Step where
+/-- One step of adding two nonzero vectors. Recursive cases identify proper subtries. -/
+inductive Step (p q : Vec) where
   | join (d : Nat) (swap : Bool)
   | same (k : Nat) (r s : Rat)
   | left (d : Nat) (x y : Vec) (side : Bool)
+      (smaller : sizeOf x < sizeOf p ∧ sizeOf y < sizeOf p)
   | right (d : Nat) (x y : Vec) (side : Bool)
+      (smaller : sizeOf x < sizeOf q ∧ sizeOf y < sizeOf q)
   | both (d : Nat) (x y z w : Vec)
+      (left : sizeOf x < sizeOf p ∧ sizeOf y < sizeOf p)
+      (right : sizeOf z < sizeOf q ∧ sizeOf w < sizeOf q)
 
-/-- Determine how to recurse when merging the two polynomial tries `p` and `q`. -/
-@[inline] def step (p q : Vec) : Step := Id.run do
+/-- Choose the branch to merge, assuming both input tries are nonempty. -/
+@[inline] def step (p q : Vec) : Step p q :=
   let u := p.split
   let v := q.split
   let d := Key.low (p.key ^^^ q.key)
   if d != 0 && (u == 0 || d < u) && (v == 0 || d < v) then
-    return .join d (right d p.key)
-  match p with
-  | .fork _ _ u _ x y =>
-    if let .fork _ _ v _ z w := q then
-      if v == u then return .both u x y z w
-      if v < u then return .right v z w (right v p.key)
-    return .left u x y (right u q.key)
-  | _ =>
-    if let .fork _ _ v _ z w := q then return .right v z w (right v p.key)
-    return .same p.key p.first q.first
-
-/-- Bounded recursion implementing `add'`; the first argument limits the depth. -/
-def add'Aux (recursionLimit : Nat) (p q : Vec) : Vec :=
-  match recursionLimit with
-  | 0 => default
-  | bound + 1 =>
-    match step p q with
-    | .join d false => node! d p q
-    | .join d true => node! d q p
-    | .same k r s => singleton k (r + s)
-    | .left d x y false => node d (add'Aux bound x q) y
-    | .left d x y true => node d x (add'Aux bound y q)
-    | .right d x y false => node d (add'Aux bound p x) y
-    | .right d x y true => node d x (add'Aux bound p y)
-    | .both d x y z w => node d (add'Aux bound x z) (add'Aux bound y w)
+    .join d (right d p.key)
+  else
+    match p, q with
+    | p@(.fork _ _ u _ x y), q@(.fork _ _ v _ z w) =>
+      if v == u then .both u x y z w (by simp +arith) (by simp +arith)
+      else if v < u then .right v z w (right v p.key) (by simp +arith)
+      else .left u x y (right u q.key) (by simp +arith)
+    | .fork _ _ u _ x y, q => .left u x y (right u q.key) (by simp +arith)
+    | p, .fork _ _ v _ z w => .right v z w (right v p.key) (by simp +arith)
+    | p, q => .same p.key p.first q.first
 
 /-- The sum of two sparse polynomials, by merging their tries. -/
-def add' (p q : Vec) : Vec :=
-  add'Aux 1000000000 p q
-/-- The sum of two sparse polynomials, with shortcuts for zero. -/
-@[inline] def add (p q : Vec) : Vec :=
-  if p.isZero then q else if q.isZero then p else add' p q
+def add (p q : Vec) : Vec :=
+  if p.isZero then q else if q.isZero then p else
+  match step p q with
+  | .join d false => node! d p q
+  | .join d true => node! d q p
+  | .same k r s => singleton k (r + s)
+  | .left d x y false _ => node d (add x q) y
+  | .left d x y true _ => node d x (add y q)
+  | .right d x y false _ => node d (add p x) y
+  | .right d x y true _ => node d x (add p y)
+  | .both d x y z w _ _ => node d (add x z) (add y w)
+termination_by sizeOf p + sizeOf q
+decreasing_by all_goals omega
 
-/-- Multiply every coefficient of the polynomial by `c`. -/
-def scale' (c : Rat) (p : Vec) : Vec :=
+/-- Multiply every coefficient by a nonzero scalar. -/
+private def scaleNonzero (c : Rat) (p : Vec) : Vec :=
   match p with
   | .zero => .zero
-  | .one k r => .one k (c*r)
-  | .fork _ _ d _ x y => node! d (scale' c x) (scale' c y)
+  | .one k r => .one k (c * r)
+  | .fork _ _ d _ x y => node! d (scaleNonzero c x) (scaleNonzero c y)
 
-/-- The scalar multiple `c * p`, with shortcuts for `c = 1` and `c = 0`. -/
+/-- The scalar multiple of a sparse polynomial. -/
 @[inline] def scale (c : Rat) (p : Vec) : Vec :=
-  if c == 1 then p else if c == 0 then .zero else scale' c p
+  if c == 1 then p else if c == 0 then .zero else scaleNonzero c p
 
 instance : Zero Vec := ⟨.zero⟩
 instance : Add Vec := ⟨add⟩
-instance : Neg Vec := ⟨scale' (-1)⟩
+instance : Neg Vec := ⟨scale (-1)⟩
 
-/-- The product of the polynomial `p` with the single term of key `k` and coefficient `c`. -/
-def shift' (k : Nat) (c : Rat) (p : Vec) : Vec :=
+/-- Multiply every term by a monomial whose coefficient is nonzero. -/
+private def shiftNonzero (k : Nat) (c : Rat) (p : Vec) : Vec :=
   match p with
   | .zero => .zero
-  | .one j r => .one (k+j) (c*r)
+  | .one j r => .one (k + j) (c * r)
   | .fork _ i d _ x y =>
-    let x := shift' k c x
-    let y := shift' k c y
-    if right d (k+i) then node! d y x else node! d x y
+    let x := shiftNonzero k c x
+    let y := shiftNonzero k c y
+    if right d (k + i) then node! d y x else node! d x y
 
 /-- Whether a simultaneous recursion on `p` and `q` should split `p` first. -/
 @[inline] def splitLeft (p q : Vec) : Bool :=
   p.split != 0 && (q.split == 0 || p.split ≤ q.split)
 
-/-- Bounded recursion implementing `mul'`; the first argument limits the depth. -/
-def mul'Aux (recursionLimit : Nat) (p q : Vec) : Vec :=
-  match recursionLimit with
-  | 0 => default
-  | bound + 1 =>   Id.run do
-    if let .one k r := p then return shift' k r q
-    if let .one k r := q then return shift' k r p
-    if splitLeft p q then
-      if let .fork _ _ _ _ x y := p then return add' (mul'Aux bound x q) (mul'Aux bound y q)
-    if let .fork _ _ _ _ x y := q then return add' (mul'Aux bound p x) (mul'Aux bound p y)
-    return zero
-
 /-- The product of two sparse polynomials. -/
-def mul' (p q : Vec) : Vec :=
-  mul'Aux 1000000000 p q
-/-- The product of two sparse polynomials, with shortcuts for zero. -/
-@[inline] def mul (p q : Vec) : Vec :=
-  if p.isZero || q.isZero then zero else mul' p q
+def mul (p q : Vec) : Vec :=
+  match p, q with
+  | .zero, _ | _, .zero => .zero
+  | .one k r, q => if r == 0 then .zero else shiftNonzero k r q
+  | p, .one k r => if r == 0 then .zero else shiftNonzero k r p
+  | p@(.fork _ _ _ _ x y), q@(.fork _ _ _ _ z w) =>
+    if splitLeft p q then add (mul x q) (mul y q) else add (mul p z) (mul p w)
+termination_by sizeOf p + sizeOf q
+decreasing_by all_goals subst_vars; simp_wf; omega
 
 instance : Mul Vec := ⟨mul⟩
 

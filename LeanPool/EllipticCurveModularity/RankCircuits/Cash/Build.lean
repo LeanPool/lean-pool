@@ -78,13 +78,14 @@ structure World extends Base where
   atoms : Array Expr
 
 /-- Deferred proof generation with sharing. -/
-abbrev Build := ReaderT World (StateM Cache)
+abbrev Build := ReaderT World (StateT Cache (Except String))
 
 deriving instance Inhabited for Base, World
 
 /-- Run a proof-building computation in the context `w` with an empty cache and return its result.
 -/
-def Build.finish {α : Type} (w : World) (p : Build α) : α := (p w {}).1
+def Build.finish {α : Type} (w : World) (p : Build α) : Except String α :=
+  (p w {}).map Prod.fst
 
 /-- The application of the named lemma to the field, setup instance and `args`, in the current
 context. -/
@@ -104,24 +105,22 @@ def Build.memo (k : Name) (p : Build Expr) : Build Expr := do
   return r
 
 /-- The expression of the `i`-th atom. -/
-def atomVal (i : Nat) : Build Expr := do return (← read).atoms[i]!
-
-/-- Bounded recursion implementing `monVal`; the first argument limits the depth. -/
-def monValAux (recursionLimit : Nat) (k : Nat) : Build Expr :=
-  match recursionLimit with
-  | 0 => default
-  | bound + 1 => do
-    if let some r := (← get).mon[k]? then return r
-    let r ← if k == 0 then ap ``eps else do
-      let (i, n, t) := Key.split k
-      if t ≥ k then return default
-      ap ``pre #[← atomVal i, mkRawNatLit n, ← monValAux bound t]
-    modify fun c => { c with mon := c.mon.insert k r }
-    return r
+def atomVal (i : Nat) : Build Expr := do
+  let some atom := (← read).atoms[i]? | throw s!"unknown atom {i}"
+  return atom
 
 /-- The expression for the value of the monomial with key `k`. -/
-def monVal (k : Nat) : Build Expr :=
-  monValAux 1000000000 k
+def monVal (k : Nat) : Build Expr := do
+  if let some r := (← get).mon[k]? then return r
+  let r ← if k == 0 then ap ``eps else do
+    let (i, n, t) := Key.split k
+    if _ht : t < k then
+      ap ``pre #[← atomVal i, mkRawNatLit n, ← monVal t]
+    else throw "invalid monomial key"
+  modify fun c => { c with mon := c.mon.insert k r }
+  return r
+termination_by k
+
 /-- The cached expression representing the value of the sparse polynomial `p`. -/
 def vl (p : Vec) : Build Expr := do
   if let some r := (← get).val[p]? then return r
@@ -132,69 +131,64 @@ def vl (p : Vec) : Build Expr := do
   modify fun s => { s with val := s.val.insert p r }
   return r
 
-/-- Bounded recursion implementing `monMul`; the first argument limits the depth. -/
-def monMulAux (recursionLimit : Nat) (k l : Nat) : Build Expr :=
-  match recursionLimit with
-  | 0 => default
-  | bound + 1 => do
-    let go : Build Expr := do
-      if k == 0 then return ← ap ``epsL #[← monVal l]
-      if l == 0 then return ← ap ``epsR #[← monVal k]
+/-- The proof-building step for the product of the monomials with keys `k` and `l`. -/
+def monMul (k l : Nat) : Build Expr := do
+  if let some r := (← get).mMul[(k, l)]? then return r
+  let r ← if k == 0 then ap ``epsL #[← monVal l]
+    else if l == 0 then ap ``epsR #[← monVal k]
+    else do
       let (i, n, a) := Key.split k
       let (j, m, b) := Key.split l
-      if a ≥ k || b ≥ l then return default
-      if i < j then
-        ap ``preL #[← atomVal i, ← monVal a, ← monVal l, ← monVal (a+l), mkRawNatLit n,
-            ← monMulAux bound a l]
-      else if i == j then
-        ap ``preB #[← atomVal i, ← monVal a, ← monVal b, ← monVal (a+b),
-          mkRawNatLit n, mkRawNatLit m, ← monMulAux bound a b]
-      else
-        ap ``preR #[← atomVal j, ← monVal k, ← monVal b, ← monVal (k+b), mkRawNatLit m,
-            ← monMulAux bound k b]
-    if let some r := (← get).mMul[(k, l)]? then return r
-    let r ← go
-    modify fun s => { s with mMul := s.mMul.insert (k, l) r }
-    return r
-
-/-- The proof-building step for the product of the monomials with keys `k` and `l`. -/
-def monMul (k l : Nat) : Build Expr :=
-  monMulAux 1000000000 k l
+      if _h : a < k ∧ b < l then
+        if i < j then
+          ap ``preL #[← atomVal i, ← monVal a, ← monVal l, ← monVal (a + l), mkRawNatLit n,
+            ← monMul a l]
+        else if i == j then
+          ap ``preB #[← atomVal i, ← monVal a, ← monVal b, ← monVal (a + b),
+            mkRawNatLit n, mkRawNatLit m, ← monMul a b]
+        else
+          ap ``preR #[← atomVal j, ← monVal k, ← monVal b, ← monVal (k + b), mkRawNatLit m,
+            ← monMul k b]
+      else throw "invalid monomial key"
+  modify fun s => { s with mMul := s.mMul.insert (k, l) r }
+  return r
+termination_by k + l
+decreasing_by all_goals omega
 
 /-- Join two branches at split bit `d`, returning the combined polynomial with a proof of their sum.
 -/
 def join (d : Nat) (x y : Vec) : Build Done := do
   if x.isZero then return ⟨y, ← ap ``azl #[← vl y]⟩
   if y.isZero then return ⟨x, ← ap ``azr #[← vl x]⟩
-  return ⟨.node! d x y, ← ap ``aj #[← vl x, ← vl y]⟩
+  return ⟨.node d x y, ← ap ``aj #[← vl x, ← vl y]⟩
 
 /-- Bounded recursion implementing `add`; the first argument limits the depth. -/
 def addAux (recursionLimit : Nat) (p q : Vec) : Build Done :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throw "polynomial proof recursion limit exhausted"
   | bound + 1 => do
     let go : Build Done := do
       if p.isZero || q.isZero then return ← join 0 p q
       match p.step q with
       | .join d false => join d p q
       | .join d true =>
-        return ⟨.node! d q p, ← ap ``ajs #[← vl p, ← vl q]⟩
+        return ⟨.node d q p, ← ap ``ajs #[← vl p, ← vl q]⟩
       | .same k a b =>
         let args := #[← monVal k, coeffExpr a, coeffExpr b]
         let c := a+b
         if c == 0 then return ⟨.zero, ← ap ``cLeaf (args.push rflTrue)⟩
         return ⟨.one k c, ← ap ``aLeaf ((args.push (coeffExpr c)).push rflTrue)⟩
-      | .both d x y u v =>
+      | .both d x y u v _ _ =>
         let ⟨s, a⟩ ← addAux bound x u
         let ⟨t, b⟩ ← addAux bound y v
         let ⟨r, c⟩ ← join d s t
         return ⟨r, ← ap ``both #[← vl x, ← vl y, ← vl u, ← vl v, ← vl s, ← vl t, ← vl r, a, b, c]⟩
-      | .left d x y side =>
+      | .left d x y side _ =>
         let n := if side then ``left1 else ``left0
         let ⟨t, a⟩ ← addAux bound (if side then y else x) q
         let ⟨r, b⟩ ← if side then join d x t else join d t y
         return ⟨r, ← ap n #[← vl x, ← vl y, ← vl q, ← vl t, ← vl r, a, b]⟩
-      | .right d x y side =>
+      | .right d x y side _ =>
         let n := if side then ``right1 else ``right0
         let ⟨t, a⟩ ← addAux bound p (if side then y else x)
         let ⟨r, b⟩ ← if side then join d x t else join d t y
@@ -211,7 +205,7 @@ def add (p q : Vec) : Build Done :=
 /-- Bounded recursion implementing `mul`; the first argument limits the depth. -/
 def mulAux (recursionLimit : Nat) (p q : Vec) : Build Done :=
   match recursionLimit with
-  | 0 => default
+  | 0 => throw "polynomial proof recursion limit exhausted"
   | bound + 1 => do
     let go : Build Done := do
       if p.isZero then return ⟨0, ← ap ``mzl #[← vl q]⟩
