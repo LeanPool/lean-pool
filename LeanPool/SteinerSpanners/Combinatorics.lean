@@ -470,8 +470,7 @@ theorem thm_2_2b_proof : ∀ (C₁ rStar N ℓ : ℕ), 2 ≤ C₁ → 1 ≤ rSta
   have h_peel := peel_coordinates hrStar F
   let A_fn : Fin ℓ → Finset (Fin N) := fun s => F s.castSucc ∩ F s.succ
   let W_fn : Fin ℓ → Finset (Fin N) := fun s => F s.castSucc ∪ F s.succ
-  have hA_card : ∀ s : Fin ℓ, (A_fn s).card ≤ C₁ * rStar := by
-    intro s
+  have hA_card : ∀ s : Fin ℓ, (A_fn s).card ≤ C₁ * rStar := fun s => by
     exact (Finset.card_le_card Finset.inter_subset_left).trans (hF_card s.castSucc)
   have hAW_sub : ∀ s : Fin ℓ, A_fn s ⊆ W_fn s := by
     intro s
