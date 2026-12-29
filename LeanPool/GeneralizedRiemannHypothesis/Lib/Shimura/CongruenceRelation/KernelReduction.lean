@@ -54,7 +54,7 @@ lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [Faithf
     AlgHom.coe_comp, AlgHom.coe_restrictScalars', Function.comp_apply, includeRight_apply,
     ofId_apply, algebraMap_eq_inl', fstHom_apply, fst_inl, lift_apply_apply, fst_add, fst_mul,
     fst_eps, mul_zero, add_zero, implies_true, sub_eq_zero_of_eq, sub_zero, inlAlgHom_apply,
-    comp_add, algebraMap_self, RingHom.id_apply, snd_inl, map_zero, inl_zero, zero_mul,
+    comp_add, algebraMap_self, RingHom.id_apply, snd_inl, map_zero, zero_mul,
     AlgHom.commutes, zero_add, snd_add, TrivSqZeroExt.snd_mul, snd_eps, smul_eq_mul, mul_one,
     MulOpposite.op_zero, smul_zero, Nat.succ_eq_add_one, t, l, μ] at H G e
   have tangent (x : S) : (v (1 ⊗ₜ x)).snd = c (ρ (1 ⊗ₜ x)).snd := by

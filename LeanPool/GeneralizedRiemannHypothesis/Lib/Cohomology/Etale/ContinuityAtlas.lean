@@ -165,7 +165,7 @@ lemma IsCohomContinuous.of_atlas {q} (r : @IsRelAffine (reprBy T) Y q) (hq : Has
   let a := coneOfPreserves (toArrowFunctor (.mk p)) (reprFunctor.mapCone (cocone _).op) hc
   let corepresentable m : (cech Arrow.leftToRight m).IsCorepresentable := ⟨isTerminalPUnit.from
     (ULift _), ⟨.mk (.mk ((cech ..).map · ⟨.up, by tauto⟩) (fun e ↦
-    ⟨↾(e.hom ·.1), ↾fun _ ↦ _, by ext; apply e.property _ 0⟩) (by
+    ⟨↾(e.val ·.down), ↾fun _ ↦ _, by ext; apply e.property _ 0⟩) (by
         ext; exacts [rfl, congr($(·.w) _)]))⟩⟩
   refine .of_cech (onTests.mapArrow.mapCone a) (K ·.unop (e.app _) |>.isCohomEquiv)
     ((K none ((isLimitOfPreserves _ (isColimit _).op).conePointsIsoOfNatIso (isLimitOfPreserves _

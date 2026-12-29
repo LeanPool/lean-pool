@@ -56,7 +56,8 @@ lemma SplitPlaces.hasFewCocycles_of_central {K R ι} [Field K] [EmbeddedNumberFi
     (z := ⟨z, i⟩) (w ·), f.trans r, coprime_mul_iff_right.1 (relIndex_mul_index r ▸ b)
   have hn Q u m {W} := (card_trivialised_of_isHigmanProjective (R := R) (V := W) (z :=
     ⟨z, i⟩) (S.liftToSubgroup B Q F u m (update out ⟦1⟧ 1)
-    (by clear * -; grind [out_eq'])) · · fun y x o ↦ (d ⟨x.1, fun g ↦ x.2 ⟨⟨g, F g.2⟩, u g.2⟩⟩
+    (by clear * -; grind [out_eq'])) · · fun y x o ↦ (d ⟨x.1, fun g ↦ x.2 ⟨⟨g, F g.property⟩,
+        u g.property⟩⟩
     (by simpa [liftToSubgroup] using! o ⟨·, ⟦1⟧⟩) · (x.2 _)))
   have le := id @devissage_induction l.pow_one (P.toSubgroup.subgroupOf B)
       (U.toOpenSubgroup.toSubgroup.subgroupOf B) (q ·) (fun V

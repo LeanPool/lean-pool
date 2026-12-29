@@ -156,7 +156,7 @@ lemma exists_pairTheta_flip V' (l : G E t') (hl : V'.x.val * l.mat = star (flipI
 
 /-- The ℂ-algebra map on polynomials sending the variable X_(τ,i,j) to −s_i t_j X_(τ,j,i):
 transposition with signs. -/
-noncomputable def flipPoly t s := aeval fun p :
+noncomputable def flipPoly t s := aeval (R := ℂ) fun p :
     InfinitePlace E × n × a ↦ (homSigns (-t) s p.2 : ℂ) • X (R := ℂ) (p.1, p.2.swap)
 
 lemma realMap_flipCoords_polyVector P : (flipCoords (s := s) hc ht).realMap (polyVector _ P) =

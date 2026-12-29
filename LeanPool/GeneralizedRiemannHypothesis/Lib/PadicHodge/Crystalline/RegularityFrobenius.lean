@@ -97,7 +97,7 @@ lemma le_of_fixed_mem_of_saturated {W W' : Submodule Bcris (ι →₀ Bcris)} (h
   ∀ w, b • w ∈ W → w ∈ W) (hW : ∀ v ∈ W, ∀ᶠ g in F, toGp g • v ∈ W) (H : ∀ w ∈ W, (∀ᶠ g in F,
   toGp g • w = w) → w ∈ W') : W ≤ W' := le_of_echelon 1 fun v hv n h ↦ (ne_iff.1 n).rec fun k n ↦
   (fontaine_regularity hF v n ((hW v hv).mono fun _ ↦ (h _ · (by aesop) k))).imp
-  (by simp; grind [_root_.smul_apply, smul_eq_mul, left_eq_mul₀, mul_eq_zero])
+  (by simp; grind [smul_eq_mul, left_eq_mul₀, mul_eq_zero])
 
 /-- Let j have open image and every set of F contain the preimage of a neighbourhood of 1. If
 the elements of B⊗T fixed by F-almost all g span B⊗T over B = `Bcris`, then B⊗T has a
@@ -309,7 +309,8 @@ lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
     y)) := by induction x <;> simp_all [B, baseChangePairing, smul_tmul']
   choose n a d hd using (mem_span_set'.1 <| w.ge (x := 1 ⊗ₜ chooseBasis R T ·) ⟨⟩)
   have v := of_retraction hF (fun _ ↦ A) ((baseChangePairing B).flip <| d _ <| Sigma.snd ·) (d _ ·.2
-    |>.2.mono fun g h x ↦ (congrArg _ h).symm.trans (baseChangePairing_map _ (H g) ..)) (Ψ ∘ₗ pi
+    |>.property.mono fun g h x ↦ (congrArg _ h).symm.trans (baseChangePairing_map _ (H g) ..))
+        (Ψ ∘ₗ pi
     fun l ↦ ∑ k, a l k • proj ⟨l, k⟩) (by simpa [← hd, LinearMap.pi, by simpa using q 1] using! r)
   use v, fun s Q hs ⟨P, K⟩ ↦ (fun v ↦ ⟨v, ext fun x ↦ r.injective (funext ?_)⟩) (v.mono hF)
   obtain _ := linearFrob_pow v hs 0, fun s (h : IsWeilPair (toGp s) 0) ↦

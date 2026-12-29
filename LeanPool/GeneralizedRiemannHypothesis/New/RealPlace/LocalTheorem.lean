@@ -130,8 +130,12 @@ lemma Gauge.pivotModulus_sq_le_of_capped {k d ε l g} (hK : F.IsPairingKernel j 
       by_cases e : volume (F.floorValues l (σ * g) x) ≤
         ε <;> [grw [← e, ← Γ.one_le_Lambda, ← le_self_add (a := F.weightedSquare ..)]; grw
         [hK.enorm_upperPairing_le, ← mul_assoc, ih (fun τ a n ↦ by
-          grind [mul_mem (by grind : τ ∈ _) s,
-            floorValues_mul (mem_unitriGroup_of_mem_floorGroup a)]) (by lia)]] <;>
+          obtain ⟨b, above, small⟩ := hc (τ * σ) (mul_mem (floorGroup_anti (Nat.le_succ _) a) s)
+            (by simpa only [mul_assoc] using n)
+          rw [mul_assoc] at small
+          refine ⟨b, Nat.succ_le_of_lt (lt_of_le_of_ne above fun same ↦ e ?_), small⟩
+          obtain rfl := Fin.ext same
+          rwa [floorValues_mul (mem_unitriGroup_of_mem_floorGroup a)] at small) (by lia)]] <;>
         simp [floorWeight_succ, s, ENNReal.mul_inv, ENNReal.mul_inv_cancel_left] <;>
         ring_nf <;> simp
 

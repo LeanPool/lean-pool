@@ -521,16 +521,18 @@ lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →
   · simp [field, -sub_nonneg]
     ring_nf
     positivity
-  have disc_iff {u u' : S.G E} (a : u ∈ besselU) (b : u' ∈ besselU) (γ : S.G E) :
-      S.termDisc (u⁻¹ * γ * u') = S.termDisc γ := frameDisc_frameGram_besselU_mul a b _
   all_goals first
     | assumption
     | exact fun _ ↦ h₂
     | exact fun ⟨γ, m, r⟩ ↦ h₁ ⟨γ, m.1, r⟩
     | exact fun u a u' b γ ↦ and_congr (hT u a u' b γ)
-        (not_congr (iff_of_eq (congrArg (· = 0) (disc_iff a b γ))))
+        (not_congr (iff_of_eq (congrArg (· = 0)
+          (show S.termDisc (u⁻¹ * γ * u') = S.termDisc γ from
+            frameDisc_frameGram_besselU_mul a b _))))
     | exact fun u a u' b γ ↦ and_congr (hT u a u' b γ)
-        (not_congr (not_congr (iff_of_eq (congrArg (· = 0) (disc_iff a b γ)))))
+        (not_congr (not_congr (iff_of_eq (congrArg (· = 0)
+          (show S.termDisc (u⁻¹ * γ * u') = S.termDisc γ from
+            frameDisc_frameGram_besselU_mul a b _)))))
     | exact fun γ m ↦ hasLevel_last m.2
     | exact fun γ m a ↦ (CharsAgree.exists_hasLevel a (not_not.1 m.2)).imp fun i k ↦
         ⟨lt_of_le_of_ne (Fin.le_last _) fun e ↦

@@ -69,9 +69,10 @@ lemma smul {c} (hc : c ∈ integralAway n) (hc' : p → ∀ σ : ℂ ≃+* ℂ, 
   (fun _ ↦ ⟨.single · c, by simp_all [apply_ite]⟩)
 
 lemma smul_of_eq_zero_or_isOfFinOrder {ζ : ℂ} (o : ζ = 0 ∨ IsOfFinOrder ζ) : IsAdmissibleComb v A n
-  d p B (ζ • z) := have {R} [NormedField R] (f : ℂ →+* R) :=
-      o.elim (by aesop) (f.toMonoidHom.isOfFinOrder ·
-    |>.norm_eq_one.le); h.smul (by tauto) fun _ σ ↦ this σ.toRingHom
+  d p B (ζ • z) :=
+  have {R} [NormedField R] (f : ℂ →+* R) :=
+    o.elim (by aesop) (f.toMonoidHom.isOfFinOrder · |>.norm_eq_one.le)
+  h.smul (by tauto) fun _ σ ↦ this σ.toRingHom
 
 lemma of_eq_isOfFinOrder_smul : (∀ x ∈ A, ∃ ζ : ℂ, IsOfFinOrder ζ ∧ ∃ y ∈ A', v x = ζ • v' y) →
     IsAdmissibleComb v' A' n d p B z :=

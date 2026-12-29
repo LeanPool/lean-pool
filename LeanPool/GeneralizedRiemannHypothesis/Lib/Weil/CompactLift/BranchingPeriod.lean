@@ -175,10 +175,11 @@ def thetaKernel {ψ ψ'} (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ') K :=
   simp [
   weightRep, conjWeylRep, ← dotProduct_eq_iff, @pairWeil_integrated_all E, embFin,
   schurJet_jetSeries_eq_smul hκ c, dotProduct_comm, dotProduct_mulVec, ↓dotProduct_schurJet_mulVec,
-  realPairWeil_schurCoeffPoly hκ, -mulVec_mulVec, ← map_mul,
+  realPairWeil_schurCoeffPoly hκ, aeval_X_left_apply, -mulVec_mulVec, ← map_mul,
   ← by simpa using fun w ↦ pairWeil_of_mem_Gamma _ _ a b ⟨γ, rfl⟩ ⟨γ', rfl⟩ (integrated _ w f) 0],
-  (exists_level_pairWeil a b ·.2 |>.elim fun K ⟨K', _⟩ ↦ isOpen_mono (by simp_all [LE.le, mem_prod,
-  Subtype.ext_iff]) (K.prod K').2)⟩ : Kernel n n' κ e ea K _)
+  (exists_level_pairWeil a b ·.property |>.elim fun K ⟨K', _⟩ ↦ isOpen_mono (by simp_all [LE.le,
+                                                                                  mem_prod,
+  Subtype.ext_iff]) (K.prod K').isOpen')⟩ : Kernel n n' κ e ea K _)
 
 omit hκ
 
