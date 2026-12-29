@@ -44,7 +44,8 @@ def repository(tmp_path: Path) -> Path:
         "with open('calls', 'a') as log: log.write(module + '\\n')\n"
         "if pathlib.Path('fail').exists(): raise SystemExit(1)\n"
         "source = pathlib.Path(module.replace('.', '/') + '.lean').read_text()\n"
-        "data = {'id': module + '.theorem', 'm': module, 'source': source}\n"
+        "data = {'id': module + '.theorem', 'n': 'theorem', 'm': module}\n"
+        "data |= {'k': 'theorem', 'r': [1, 0, 1, 7], 's': [1, 0], 'source': source}\n"
         "pathlib.Path(declarations).write_text(json.dumps(data) + '\\n')\n"
         "commands_data = json.dumps({'m': module, 'c': []})\n"
         "pathlib.Path(commands).write_text(commands_data + '\\n')\n"
@@ -329,17 +330,37 @@ def test_time_limit_alone_fails_the_run_and_names_the_project(
     assert [item["project"] for item in report["failed"]] == ["B"]
 
 
+_NO_COMMANDS = "json.dumps({'m': module, 'c': []}) + '\\n'"
+_NO_POSITION = "json.dumps({'id': 'x', 'n': 'x', 'm': module, 'k': 'def'}) + '\\n'"
+
+
 @pytest.mark.parametrize(
     ("replacement", "reason"),
     [
         ("raise SystemExit(3)", "Lean exited with status 3"),
         ("pathlib.Path(declarations).write_text('')", "Empty extraction output"),
+        ("pass", "Missing extraction output declarations.jsonl"),
+        (
+            "pathlib.Path(declarations).write_text(json.dumps("
+            "{'id': 'x', 'n': 'x', 'm': module, 'k': 'def', "
+            "'r': [1, 0, 1, 1], 's': [1, 0]}) + '\\n')",
+            "Missing extraction output commands.jsonl",
+        ),
+        (
+            f"pathlib.Path(declarations).write_text({_NO_POSITION}); "
+            f"pathlib.Path(commands).write_text({_NO_COMMANDS})",
+            "Invalid extraction record",
+        ),
     ],
 )
 def test_failed_project_is_left_out_within_the_allowance(
     repository: Path, replacement: str, reason: str
 ) -> None:
-    """A crash or unusable output of one project is that project's failure."""
+    """A crash, a missing output or an unusable record is that project's failure.
+
+    The site generator reads a declaration's position without checking, so a
+    record lacking one must never be cached as a successful extraction.
+    """
     executable = repository / "lean"
     executable.write_text(
         executable.read_text().replace(
@@ -354,6 +375,67 @@ def test_failed_project_is_left_out_within_the_allowance(
     assert _modules(repository) == ["LeanPool.B"]
     assert [item.project for item in failed] == ["A"]
     assert reason in failed[0].reason
+    assert not list(
+        (repository / ".lake/exposition-cache/v1/A").glob("*/manifest.json")
+    )
+
+
+@pytest.mark.parametrize(
+    ("record", "usable"),
+    [
+        (
+            {"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1, 1], "s": [1, 0]},
+            True,
+        ),
+        (
+            {"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1], "s": [1, 0]},
+            False,
+        ),
+        (
+            {
+                "id": "x",
+                "n": "x",
+                "m": "M",
+                "k": "def",
+                "r": [1, 0, 1, 1],
+                "s": [True, 0],
+            },
+            False,
+        ),
+        ({"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1, 1]}, False),
+        (
+            {
+                "id": "x",
+                "n": None,
+                "m": "M",
+                "k": "def",
+                "r": [1, 0, 1, 1],
+                "s": [1, 0],
+            },
+            False,
+        ),
+    ],
+)
+def test_declaration_needs_what_the_site_generator_reads(
+    record: dict, usable: bool
+) -> None:
+    """Names, module, kind and both positions are read for every declaration."""
+    assert extraction.usable_declaration(record) is usable
+
+
+@pytest.mark.parametrize(
+    ("record", "usable"),
+    [
+        ({"m": "M", "c": []}, True),
+        ({"m": "M", "c": [{"t": "d", "s": 0, "e": 1, "n": ["x"]}]}, True),
+        ({"m": "M", "c": ["entry"]}, False),
+        ({"m": "M", "c": None}, False),
+        ({"c": []}, False),
+    ],
+)
+def test_command_table_needs_a_module_and_entries(record: dict, usable: bool) -> None:
+    """A module's command table is a list of entries under its module name."""
+    assert extraction.usable_commands(record) is usable
 
 
 def test_one_failure_more_than_the_allowance_fails_the_run(repository: Path) -> None:

@@ -164,13 +164,48 @@ def cache_valid(directory: Path, expected: str) -> bool:
         return False
 
 
-def validate_output(path: Path, required: set[str]) -> None:
-    """Require complete, nonempty JSONL before publishing an extraction to the cache."""
+def positions(value: object, count: int) -> bool:
+    """Whether a value is a source position of ``count`` integers."""
+    return (
+        isinstance(value, list)
+        and len(value) == count
+        and all(type(item) is int for item in value)
+    )
+
+
+def usable_declaration(record: dict) -> bool:
+    """Whether a declaration has every field the site generator always reads."""
+    return (
+        all(isinstance(record.get(key), str) for key in ("id", "n", "m", "k"))
+        and positions(record.get("r"), 4)
+        and positions(record.get("s"), 2)
+    )
+
+
+def usable_commands(record: dict) -> bool:
+    """Whether a module's command table has the shape the site generator reads."""
+    entries = record.get("c")
+    return (
+        isinstance(record.get("m"), str)
+        and isinstance(entries, list)
+        and all(isinstance(entry, dict) for entry in entries)
+    )
+
+
+def validate_output(path: Path, usable: Callable[[dict], bool]) -> None:
+    """Require complete, nonempty, usable JSONL before caching an extraction.
+
+    A record the site generator cannot read would otherwise be cached as a
+    success and fail every later publication.
+    """
+    if not path.is_file():
+        # Lean exited successfully without writing this output.
+        raise ValueError(f"Missing extraction output {path.name}")
     records = 0
     with path.open() as stream:
         for line in stream:
             record = json.loads(line)
-            if not isinstance(record, dict) or not required <= record.keys():
+            if not isinstance(record, dict) or not usable(record):
                 raise ValueError(f"Invalid extraction record in {path}")
             if not line.endswith("\n"):
                 raise ValueError(f"Unterminated extraction record in {path}")
@@ -254,8 +289,8 @@ def extract_project(
                     check=True,
                     timeout=seconds,
                 )
-            validate_output(staging / OUTPUTS[0], {"id", "m"})
-            validate_output(staging / OUTPUTS[1], {"m", "c"})
+            validate_output(staging / OUTPUTS[0], usable_declaration)
+            validate_output(staging / OUTPUTS[1], usable_commands)
         except (*PROJECT_FAILURES, OSError):
             shutil.copyfile(staging / "extract.log", directory.parent / "failed.log")
             LOGGER.exception(
