@@ -133,6 +133,26 @@ what was cut off.
 `finalize` is one job. It can finish a few shards that ran out of time, not a
 pool that is too slow everywhere: that is what the shard count is for.
 
+### Cold runs in the merge queue
+
+The queue drops a group whose checks take more than 360 minutes in all, the
+longest GitHub allows. After a toolchain bump there is no pool build to restore,
+so a queue run repeated the PR's whole build: at least 4 h 34 min for the slowest
+shard on 2026-12-29, before assembly.
+
+The shards of a queue run now restore what the green runs of the queued PRs
+compiled (`queue_build`, as `build` and `finalize` already did). The v4.37.0 bump
+changes 551 of 672 projects, which hold 98% of the predicted compile time.
+Lake checks every restored file against its inputs, and every check still runs.
+This needs the PR's artifact `rebase-project-build`, and no change on main to a
+project of the PR after its last green run.
+
+Tau Ceti is not in Mathlib's cache. Cold jobs compiled it from source: 16 minutes
+a shard on average, 50 at worst, and again in assembly. The `fetch-tau-ceti`
+action lets Lake download it from the cache that Tau Ceti publishes for its tags
+(Lean v4.37.0 and later). The 4,284 modules that the bump imports took 1 min 22 s
+on four cores, and none was compiled. A module whose download fails is compiled.
+
 ### Changes the Lean jobs never read
 
 Until December 28, 2026 only an exact README-only change skipped the Lean jobs.

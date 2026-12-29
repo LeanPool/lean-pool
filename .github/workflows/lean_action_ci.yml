@@ -612,6 +612,9 @@ jobs:
             echo "Mathlib already present from cache"
           fi
 
+      - name: Fetch Tau Ceti's build
+        uses: ./.github/actions/fetch-tau-ceti
+
       - name: Check library indexes use the module system and are up to date
         run: |
           if ! ~/.elan/bin/lake exe mk_all --module --check; then
@@ -978,6 +981,9 @@ jobs:
             echo "Mathlib already present from cache"
           fi
 
+      - name: Fetch Tau Ceti's build
+        uses: ./.github/actions/fetch-tau-ceti
+
       - name: Install uv
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
@@ -1002,6 +1008,21 @@ jobs:
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.ci_pr_build
           --number "$PR_NUMBER" --branch "$PR_BRANCH"
           --head "$PR_HEAD" --base "$PR_BASE" --current-run "$CURRENT_RUN"
+
+      # A queue group has its PRs' content and, right after a toolchain bump, no
+      # pool build to restore. Its shards would compile again what the PR's green
+      # run compiled, and the queue drops a group after 360 minutes, GitHub's
+      # maximum. Lake still checks every restored file against its inputs.
+      - name: Reuse successful queued PR builds
+        if: github.event_name == 'merge_group' && steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA"
 
       - name: Build this shard's projects
         id: shard-build
@@ -1236,6 +1257,9 @@ jobs:
           else
             echo "Mathlib already present from cache"
           fi
+
+      - name: Fetch Tau Ceti's build
+        uses: ./.github/actions/fetch-tau-ceti
 
       # Recover PR outputs once; fresh shard files are layered on afterwards.
       - name: Reuse compiled files from this PR's successful runs

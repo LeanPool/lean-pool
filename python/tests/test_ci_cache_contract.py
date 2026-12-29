@@ -619,9 +619,15 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
     assert shard.index(
         "Reuse compiled files from this PR's successful runs"
     ) < shard.index("Build this shard's projects")
-    assert not any(
-        "lean_pool.queue_build" in step.get("run", "")
-        for step in jobs["shard"]["steps"]
+    # The queue drops a group after 360 minutes, less than a cold pool needs, so
+    # its shards take over what the queued PRs' green runs compiled.
+    queued = jobs["shard"]["steps"][shard.index("Reuse successful queued PR builds")]
+    assert "lean_pool.queue_build" in queued["run"]
+    assert "--receipts" not in queued["run"]
+    assert "github.event_name == 'merge_group'" in queued["if"]
+    assert queued["continue-on-error"] is True
+    assert shard.index("Reuse successful queued PR builds") < shard.index(
+        "Build this shard's projects"
     )
     steps = jobs["finalize"]["steps"]
     names = [step.get("name") for step in steps]
@@ -637,6 +643,58 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
                 key = step["with"]["key"]
                 if key.startswith(("LeanPoolBuild-", "LeanDependencies-")):
                     assert "github.ref == 'refs/heads/main'" in step["if"]
+
+
+@pytest.mark.parametrize(
+    ("job", "build"),
+    [
+        ("build", "Build project"),
+        ("shard", "Build this shard's projects"),
+        ("finalize", "Build project"),
+    ],
+)
+def test_cold_jobs_fetch_tau_ceti_before_they_build(job: str, build: str) -> None:
+    """Mathlib's cache lacks Tau Ceti, which would otherwise be compiled per job."""
+    steps = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"][job][
+        "steps"
+    ]
+    names = [step.get("name") for step in steps]
+    fetch = names.index("Fetch Tau Ceti's build")
+    assert steps[fetch]["uses"] == "./.github/actions/fetch-tau-ceti"
+    assert names.index("Install Mathlib cache") < fetch < names.index(build)
+
+
+@pytest.mark.parametrize("published", [True, False])
+def test_tau_ceti_fetch_configures_lake_only_when_a_build_is_published(
+    tmp_path: Path, published: bool
+) -> None:
+    """A pin without a published build is compiled, and the step still passes."""
+    action = yaml.safe_load((ACTIONS / "fetch-tau-ceti/action.yml").read_text())
+    (step,) = action["runs"]["steps"]
+    lake = tmp_path / ".elan/bin/lake"
+    lake.parent.mkdir(parents=True)
+    status = 0 if published else 1
+    lake.write_text(
+        '#!/bin/sh\necho "$LAKE_CACHE_DIR $*" > "$HOME/call"\n' + f"exit {status}\n"
+    )
+    lake.chmod(0o755)
+    settings = tmp_path / "github-env"
+    settings.touch()
+    subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        env={
+            "PATH": os.environ["PATH"],
+            "HOME": str(tmp_path),
+            "RUNNER_TEMP": "/runner-temp",
+            "GITHUB_ENV": str(settings),
+        },
+        check=True,
+    )
+    cache = "/runner-temp/lake-artifact-cache"
+    call = (tmp_path / "call").read_text().strip()
+    assert call == f"{cache} cache get --package=TauCeti --mappings-only"
+    expected = [f"LAKE_CACHE_DIR={cache}", "LAKE_RESTORE_ARTIFACTS=true"]
+    assert settings.read_text().splitlines() == (expected if published else [])
 
 
 def test_extraction_caches_survive_failure_and_retry_keys_can_advance():
