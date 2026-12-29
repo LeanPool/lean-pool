@@ -7,6 +7,7 @@ Authors: Yuhao Lei
 module
 
 public import LeanPool.SharpSingularity.Pairing.Pattern
+import Mathlib.RingTheory.Polynomial.Pochhammer
 
 /-!
 # Asymptotics of pairing ratios

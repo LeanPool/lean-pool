@@ -132,7 +132,7 @@ theorem card_excessMs (S : Finset Λ) (c : Λ → ℕ) (h1 : ∀ a ∈ S, 1 ≤ 
   have : S.card = ∑ _a : S, 1 := by simp
   rw [this, ← sum_add_distrib]
   refine sum_congr rfl fun a _ => ?_
-  have := h1 a a.2
+  have := h1 a a.property
   omega
 
 /-- Count vectors with support exactly `S`. -/

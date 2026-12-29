@@ -75,19 +75,19 @@ variable {R : Finset (Sym2 α)}
 
 /-- The pair of `R` containing a covered stub. -/
 noncomputable def edgeOf (x : {x // x ∈ matchSupport R}) : Sym2 α :=
-  Classical.choose (mem_matchSupport.mp x.2)
+  Classical.choose (mem_matchSupport.mp x.property)
 
 omit [Fintype α] in
 theorem edgeOf_mem (x : {x // x ∈ matchSupport R}) : edgeOf x ∈ R :=
-  (Classical.choose_spec (mem_matchSupport.mp x.2)).1
+  (Classical.choose_spec (mem_matchSupport.mp x.property)).1
 
 omit [Fintype α] in
-theorem mem_edgeOf (x : {x // x ∈ matchSupport R}) : x.1 ∈ edgeOf x :=
-  (Classical.choose_spec (mem_matchSupport.mp x.2)).2
+theorem mem_edgeOf (x : {x // x ∈ matchSupport R}) : x.val ∈ edgeOf x :=
+  (Classical.choose_spec (mem_matchSupport.mp x.property)).2
 
 omit [Fintype α] in
 theorem edgeOf_eq (hR : IsMatching R) (x : {x // x ∈ matchSupport R}) {e : Sym2 α}
-    (he : e ∈ R) (hx : x.1 ∈ e) : edgeOf x = e :=
+    (he : e ∈ R) (hx : x.val ∈ e) : edgeOf x = e :=
   hR.2 _ (edgeOf_mem x) _ he _ (mem_edgeOf x) hx
 
 /-- The partner of a covered stub in `R`. -/
@@ -101,7 +101,7 @@ theorem partnerFun_involutive (hR : IsMatching R) : Function.Involutive (partner
   apply Subtype.ext
   have he : edgeOf (partnerFun x) = edgeOf x :=
     edgeOf_eq hR _ (edgeOf_mem x) (Sym2.other_mem (mem_edgeOf x))
-  change Sym2.Mem.other (mem_edgeOf (partnerFun x)) = x.1
+  change Sym2.Mem.other (mem_edgeOf (partnerFun x)) = x.val
   exact (other_congr he _ (Sym2.other_mem (mem_edgeOf x))).trans (Sym2.other_invol _ _)
 
 /-- The partner map as a pairing of the covered stubs. -/
@@ -117,7 +117,7 @@ theorem partnerPerm_isFPFInv (hR : IsMatching R) : IsFPFInv (partnerPerm hR) := 
 omit [Fintype α] in
 theorem containsPairs_iff (hR : IsMatching R) (σ : Equiv.Perm α) :
     ContainsPairs σ R ↔
-      ∀ x (hx : x ∈ matchSupport R), σ x = (partnerPerm hR ⟨x, hx⟩).1 := by
+      ∀ x (hx : x ∈ matchSupport R), σ x = (partnerPerm hR ⟨x, hx⟩).val := by
   constructor
   · intro h x hx
     change σ x = Sym2.Mem.other (mem_edgeOf ⟨x, hx⟩)
