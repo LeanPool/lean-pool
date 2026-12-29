@@ -121,6 +121,12 @@ seconds instead of 58 for lint and 115 instead of 236 for the challenge pairs,
 with the same fingerprints
 ([run](https://github.com/LeanPool/lean-pool/actions/runs/52421423531)).
 
+The receipts were stored only in the pool build cache, which main saves when a
+Lean source has changed. #1745 changed the workflow, which voids every receipt, and
+no Lean source: main validated all 716 pairs, could not save the passes, and each
+later run validated them again, for about 15 minutes more. They are now also stored
+beside the lint and quality receipts, which every run saves.
+
 ### Pull requests that change a few projects
 
 Most pull requests add or edit one project. Their job still restored the whole

@@ -13,13 +13,20 @@ from lean_pool.registry import load_document
 from lean_pool.validation_cache import (
     Check,
     ValidationCache,
+    read_receipts,
     run_ordered,
+    unit_name,
     validation_workers,
+    write_receipts,
 )
 
 PAIR_FILES = ("Challenge.lean", "Submission.lean")
 CHECKER = "scripts/ci/CheckChallengePair.lean"
 PAIR_CACHE = Path(".lake/build/challenge-validation/v1")
+# Main saves the pool build only when a Lean source has changed, but the lint and
+# quality passes after every run. A second copy beside those keeps the pairs' passes
+# when only a checker has changed.
+SAVED_PASSES = Path(".lake/validation-cache/v1/challenges")
 
 
 def project_names(cards: list[dict[str, Any]]) -> dict[str, list[str]]:
@@ -69,9 +76,22 @@ def _pair_errors(root: Path, project: str, declarations: list[str]) -> list[str]
     return []
 
 
+def _save_passes(root: Path, cache: ValidationCache, projects: set[str]) -> None:
+    """Save this run's passes twice, keeping saved ones of projects it left out."""
+    cache.save()
+    saved = read_receipts(root / SAVED_PASSES / "passes.json")
+    others = {
+        key: receipt
+        for key, receipt in saved.items()
+        if unit_name(key.split(":")[1]) not in projects
+    }
+    write_receipts(root / SAVED_PASSES, others | cache.used)
+
+
 def check_pairs(root: Path, projects: dict[str, list[str]]) -> tuple[list[str], int]:
     """Recheck pairs whose sources, declarations, or import inputs have changed."""
     cache = ValidationCache(root, root / PAIR_CACHE)
+    cache.receipts |= read_receipts(root / SAVED_PASSES / "passes.json")
     checks = []
     for project, declarations in sorted(projects.items()):
         challenge = root / "LeanPool" / project / "Challenge.lean"
@@ -93,7 +113,7 @@ def check_pairs(root: Path, projects: dict[str, list[str]]) -> tuple[list[str], 
         )
     errors = [error for outcome in cache.check_all(checks) for error in outcome]
     if not errors:
-        cache.save()
+        _save_passes(root, cache, set(projects))
     return errors, cache.hits
 
 

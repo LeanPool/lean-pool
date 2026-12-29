@@ -1602,9 +1602,6 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
-      - name: Validate combined challenge and submission pairs
-        run: cd python && uv run python -m lean_pool.challenges --repo ..
-
       - name: Restore validation cache for the combined checkout
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
@@ -1622,6 +1619,9 @@ jobs:
         run: >-
           PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
           --event pull_request --head "$BUILD_HEAD" --previous-run "$PREVIOUS_RUN"
+
+      - name: Validate combined challenge and submission pairs
+        run: cd python && uv run python -m lean_pool.challenges --repo ..
 
       # The old build can come from project mode on a different main revision.
       # Reuse pass receipts only after checking the current combined inputs.
