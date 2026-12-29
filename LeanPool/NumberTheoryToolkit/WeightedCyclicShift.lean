@@ -87,7 +87,7 @@ theorem weightedCyclicUnshift_mem (hc : ∀ i, c i ≠ 0) (W : Submodule K (Fin 
   have hinj : Function.Injective f := by
     intro a b hab
     have h := congrArg (fun z : W => weightedCyclicUnshift c (z : Fin (m + 1) → K)) hab
-    simp only [f, LinearMap.coe_restrict_apply, Matrix.mulVecLin_apply,
+    simp only [f, LinearMap.coe_restrict_apply, Matrix.toLin'_apply,
       weightedCyclicUnshift_mulVec c hc] at h
     exact Subtype.ext h
   obtain ⟨w', hw'⟩ := (LinearMap.injective_iff_surjective.mp hinj) ⟨w, hw⟩
@@ -253,7 +253,7 @@ theorem exists_eq_aeval_of_commute (hc : ∀ i, c i ≠ 0) {g : Matrix (Fin (m +
   have hker : LinearMap.ker (toLin' (g - aeval (weightedCyclicShift (m + 1) c) p)) = ⊤ := by
     refine eq_top_of_single_zero_mem c hc _ ?_ fun v hv => ?_
     · simp [hp]
-    · simp only [LinearMap.mem_ker, toLin'_apply, sub_mulVec, sub_eq_zero] at hv ⊢
+    · simp only [LinearMap.mem_ker, mulVecLin_apply, sub_mulVec, sub_eq_zero] at hv ⊢
       rw [mulVec_mulVec, hg, ← mulVec_mulVec, hv, mulVec_mulVec, ← hcomm, ← mulVec_mulVec]
   have h0 := LinearMap.ker_eq_top.1 hker
   rw [← map_zero toLin'] at h0

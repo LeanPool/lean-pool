@@ -144,12 +144,12 @@ theorem exists_openConnIn_column {ω : BondConfig (LatticeModels.Site 2)} (hω :
   | nil =>
     intro hu hv
     rename_i u
-    exact ⟨u, le_antisymm hu hv, ⟨u.2, hu⟩, ⟨u.2, hu⟩, SimpleGraph.Reachable.refl _⟩
+    exact ⟨u, le_antisymm hu hv, ⟨u.property, hu⟩, ⟨u.property, hu⟩, SimpleGraph.Reachable.refl _⟩
   | cons hadj p ih =>
     intro hu hv
     rename_i u w v'
     rcases hu.eq_or_lt with hua | hua
-    · exact ⟨u, hua, ⟨u.2, hu⟩, ⟨u.2, hu⟩, SimpleGraph.Reachable.refl _⟩
+    · exact ⟨u, hua, ⟨u.property, hu⟩, ⟨u.property, hu⟩, SimpleGraph.Reachable.refl _⟩
     · have hadj' : (openGraph ω).Adj u w := hadj
       have hw : (w : LatticeModels.Site 2) 0 ≤ a := by
         have hzd : (LatticeModels.zdGraph 2).Adj (u : LatticeModels.Site 2) (w :
@@ -158,7 +158,7 @@ theorem exists_openConnIn_column {ω : BondConfig (LatticeModels.Site 2)} (hω :
         have := (zdGraph_adj_apply_le hzd 0).1
         omega
       obtain ⟨z, hz, huS, hzS, hr⟩ := ih hw hv
-      refine ⟨z, hz, ⟨u.2, hu⟩, hzS, ?_⟩
+      refine ⟨z, hz, ⟨u.property, hu⟩, hzS, ?_⟩
       refine SimpleGraph.Reachable.trans (SimpleGraph.Adj.reachable ?_) hr
       simpa [SimpleGraph.induce_adj] using hadj'
 
@@ -267,7 +267,7 @@ theorem pow_le_crossingProb (p : unitInterval) (m n : ℕ) :
     simpa [bottomRowEdges] using (Finset.card_image_le (s := Finset.range m)
       (f := fun i : ℕ => s(pt i 0, pt (i + 1) 0)))
   calc (p : ℝ) ^ m ≤ (p : ℝ) ^ (bottomRowEdges m).card :=
-        pow_le_pow_of_le_one p.2.1 p.2.2 hcard
+        pow_le_pow_of_le_one p.property.1 p.property.2 hcard
     _ = (bondPercolation (LatticeModels.zdGraph 2) p).real
           {ω | (↑(bottomRowEdges m) : Set (Sym2 (LatticeModels.Site 2))) ⊆ ω} :=
         (AhlbergHoffman.Strict.Percolation.bondPercolation_real_setOf_subset _ p _

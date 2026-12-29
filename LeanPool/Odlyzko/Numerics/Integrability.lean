@@ -48,7 +48,7 @@ theorem NumericalCertificate.exp_tail_at_four_lt :
   have hexp : Real.exp (-4) = Real.exp (-1) ^ 4 := by
     calc
       Real.exp (-4) = Real.exp ((4 : ℕ) * (-1 : ℝ)) := by norm_num
-      _ = Real.exp (-1) ^ 4 := Real.exp_natCast_mul (-1) 4
+      _ = Real.exp (-1) ^ 4 := Real.exp_natCast_mul 4 (-1)
   rw [hexp]
   calc
     (512 / 255 : ℝ) * Real.exp (-1) ^ 4

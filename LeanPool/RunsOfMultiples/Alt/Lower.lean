@@ -362,7 +362,7 @@ lemma add_single_mem_largeExp {y k x c : ℕ} {f : ℕ →₀ ℕ} (hf : f ∈ l
   refine ⟨?_, Finsupp.support_add.trans
     (union_subset hf.2 (Finsupp.support_single_subset.trans (singleton_subset_iff.2 hx)))⟩
   change ∑ i ∈ slack y, (f + Finsupp.single x c) i = k + c
-  simp only [add_apply, sum_add_distrib, Finsupp.single_apply, sum_ite_eq, hx, ↓reduceIte]
+  simp only [add_apply, sum_add_distrib, Finsupp.single_apply, sum_ite_eq', hx, ↓reduceIte]
   rw [← hf.1]
 
 /-- Sanity check of the slack encoding: `largePart y k` is exactly the set of

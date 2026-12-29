@@ -65,7 +65,7 @@ private lemma hessianQuadForm_eq_hessian (f : E d → ℝ) (x ξ : E d) (hf : Co
       hG_eq.fderiv_eq
     simp only [hfG, hessianQuadForm]
     rw [fderiv_inner_apply (𝕜 := ℝ) hgrad_diff_at (differentiableAt_const ξ)]
-    simp only [fderiv_fun_const, Pi.zero_apply,
+    simp only [fderiv_fun_const,
       zero_apply, inner_zero_right, zero_add]
   -- (fderiv ℝ G x) ξ = hessian f x ξ ξ (via chain rule: G = eval_ξ ∘ fderiv ℝ f)
   have hright : (fderiv ℝ G x) ξ = hessian f x ξ ξ := by
@@ -186,7 +186,7 @@ private lemma gradient_hessian_inner (f : E d → ℝ) (x v w : E d) (hf : ContD
       hGw_eq.fderiv_eq
     simp only [hfGw]
     rw [fderiv_inner_apply (𝕜 := ℝ) hgrad_diff_at (differentiableAt_const w)]
-    simp only [fderiv_fun_const, Pi.zero_apply,
+    simp only [fderiv_fun_const,
       zero_apply, inner_zero_right, zero_add]
   have hright : (fderiv ℝ Gw x) v = hessian f x v w := by
     have hcomp : HasFDerivAt Gw ((ContinuousLinearMap.apply ℝ ℝ w).comp (hessian f x)) x :=

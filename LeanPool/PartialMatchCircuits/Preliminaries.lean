@@ -401,7 +401,7 @@ theorem exists_cover_of_log_lt
     linarith
   have hpow : (1 - q) ^ M ≤ Real.exp (-q * (M : ℝ)) := by
     calc (1 - q) ^ M ≤ (Real.exp (-q)) ^ M := pow_le_pow_left₀ h1mq hexp M
-      _ = Real.exp ((M : ℝ) * (-q)) := (Real.exp_natCast_mul (-q) M).symm
+      _ = Real.exp ((M : ℝ) * (-q)) := (Real.exp_natCast_mul M (-q)).symm
       _ = Real.exp (-q * (M : ℝ)) := by ring_nf
   have hα_pos : (0 : ℝ) < Fintype.card α := Nat.cast_pos.mpr hα
   have hlt : (Fintype.card α : ℝ) * (1 - q) ^ M < 1 := by

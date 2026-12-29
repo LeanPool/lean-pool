@@ -148,7 +148,7 @@ theorem hessian_psd_at_minimizer {d : ℕ}
     have hfderiv_eq := hG_eq_ev.fderiv_eq (𝕜 := ℝ)
     simp only [hfderiv_eq, hessianQuadForm]
     rw [fderiv_inner_apply (𝕜 := ℝ) hgrad_diffAt (differentiableAt_const ξ)]
-    simp only [fderiv_fun_const, Pi.zero_apply,
+    simp only [fderiv_fun_const,
       zero_apply, inner_zero_right, zero_add]
   -- Step E: Extract that G(ψ t) < 0 for small t > 0
   rw [hval_eq] at hGψ_da

@@ -1721,7 +1721,7 @@ lemma sieve_normalizer_lower_of_bounds {x : ℝ} (hx : 0 < x)
     calc
       x ^ 6 = Real.exp (6 * Real.log x) := by
         simpa only [Nat.cast_ofNat, Real.exp_log hx] using
-          (Real.exp_natCast_mul (Real.log x) 6).symm
+          (Real.exp_natCast_mul 6 (Real.log x)).symm
       _ ≤ Real.exp (sieveUpperLog x) := Real.exp_le_exp.mpr (by
         nlinarith [mul_le_mul_of_nonneg_right hexp hlxpos.le])
   refine ⟨hZY, ?_⟩
@@ -3982,7 +3982,7 @@ lemma eventually_smooth_count : ∀ᶠ x : ℝ in Filter.atTop,
       _ = Real.exp (6 + 2 * Real.log (Real.log x)) := by
         rw [Real.exp_add, show Real.exp (2 * Real.log (Real.log x)) =
           Real.log x ^ 2 by
-            simpa [Real.exp_log hl0] using Real.exp_natCast_mul (Real.log (Real.log x)) 2]
+            simpa [Real.exp_log hl0] using Real.exp_natCast_mul 2 (Real.log (Real.log x))]
       _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
   have hEuler : eulerProduct (coverZ x) (1 - coverTilt x) ≤
       Real.exp ((smoothScaleConstant - 3) * Real.log (Real.log x)) := by
@@ -4033,7 +4033,7 @@ lemma eventually_smooth_count : ∀ᶠ x : ℝ in Filter.atTop,
           (smoothScaleConstant - 3) * Real.log (Real.log x) =
           -(3 * Real.log (Real.log x)) by ring,
         Real.exp_neg, show Real.exp (3 * Real.log (Real.log x)) = Real.log x ^ 3 by
-          simpa [Real.exp_log hl0] using Real.exp_natCast_mul (Real.log (Real.log x)) 3,
+          simpa [Real.exp_log hl0] using Real.exp_natCast_mul 3 (Real.log (Real.log x)),
         div_eq_mul_inv]
 
 /-- A logarithmic upper bound for the product of greedy survival factors. -/

@@ -937,7 +937,7 @@ theorem E₂_imag_axis_real : ResToImagAxis.Real E₂ := by
     have hpow : r ^ (n : ℕ) = cexp (2 * ↑Real.pi * Complex.I * (↑n : ℂ) * z) := by
       rw [hr]
       simpa [mul_assoc, mul_left_comm, mul_comm] using
-        (Complex.exp_natCast_mul (2 * ↑Real.pi * Complex.I * z) (n : ℕ)).symm
+        (Complex.exp_natCast_mul (n : ℕ) (2 * ↑Real.pi * Complex.I * z)).symm
     simp [hpow]
   -- Step 3: The sum has zero imaginary part
   have hsum_im : (∑' (n : ℕ+), ↑n * cexp (2 * ↑Real.pi * Complex.I * n * z) /

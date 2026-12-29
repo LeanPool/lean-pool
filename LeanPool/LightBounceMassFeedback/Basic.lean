@@ -10,6 +10,7 @@ public import LeanPool.BounceInterface.BoundaryScatter
 import LeanPool.ColdFrontMeasured.Attenuation
 import TauCeti.Algebra.Field.LinearFractional
 import TauCeti.Algebra.Order.Field.Basic
+import Mathlib.Tactic.NormNum
 
 /-! # Light bounce and mass difference feedback on sigma
 

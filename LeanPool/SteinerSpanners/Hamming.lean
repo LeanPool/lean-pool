@@ -702,7 +702,7 @@ private lemma hamming_hsum_choose (r d : ℕ) (hr : 4 ≤ r) :
     calc
       (α + 1) ^ d ≤ (Real.exp α) ^ d :=
         pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp α) d
-      _ = Real.exp ((d : ℝ) * α) := (Real.exp_natCast_mul α d).symm
+      _ = Real.exp ((d : ℝ) * α) := (Real.exp_natCast_mul d α).symm
       _ = (Real.exp 1) ^ (α * (d : ℝ)) := by
         rw [Real.rpow_def_of_pos (Real.exp_pos 1), Real.log_exp, one_mul, mul_comm]
   have hdiv_αk : (∑ j ∈ Finset.Icc 1 k, (d.choose j : ℝ)) ≤

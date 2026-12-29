@@ -138,7 +138,7 @@ theorem measurable_walkCost {u v : ℤ × ℤ} (p : grid.Walk u v) :
     exact (measurable_pi_apply _).add ih
 
 /-- The edges of a walk. -/
-def walkEdgeSet {u v : ℤ × ℤ} (p : grid.Walk u v) : Set Edge := {e | e.1 ∈ p.edges}
+def walkEdgeSet {u v : ℤ × ℤ} (p : grid.Walk u v) : Set Edge := {e | e.val ∈ p.edges}
 
 theorem dependsOn_walkCost {u v : ℤ × ℤ} (p : grid.Walk u v) :
     DependsOn (fun ω : Config ↦ walkCost ω p) (walkEdgeSet p) := by
@@ -224,7 +224,7 @@ theorem DependsOn.comp_shift {β : Type*} {f : Config → β} {S : Set Edge} (hf
 /-! ### Horizontal strips -/
 
 /-- The edges with both endpoints in the rows `j - 1, …, j + 2`. -/
-def rowStrip (j : ℤ) : Set Edge := {e | ∀ u ∈ (e.1 : Sym2 (ℤ × ℤ)), j - 1 ≤ u.2 ∧ u.2 ≤ j + 2}
+def rowStrip (j : ℤ) : Set Edge := {e | ∀ u ∈ (e.val : Sym2 (ℤ × ℤ)), j - 1 ≤ u.2 ∧ u.2 ≤ j + 2}
 
 theorem edgeShift_mem_rowStrip {j : ℤ} {e : Edge} (he : e ∈ rowStrip j) (y : ℤ × ℤ) :
     Bridge.edgeShift y e ∈ rowStrip (j + y.2) := by

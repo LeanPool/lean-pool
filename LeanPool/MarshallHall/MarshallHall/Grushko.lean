@@ -151,31 +151,27 @@ theorem binaryFreeProductEquiv_inl {α β : Type u} (x : FreeGroup α) :
 
 /-- The image of a free-group element in the free abelian group on its generators. -/
 def abelianizedValue {α : Type u} (x : FreeGroup α) : FreeAddCommGroup α :=
-  Additive.ofMul (Group.Abelianization.of x)
+  (FreeGroup.lift (fun a => Multiplicative.ofAdd (FreeAddCommGroup.of a)) x).toAdd
 
 @[simp]
 theorem abelianizedValue_one {α : Type u} :
     abelianizedValue (1 : FreeGroup α) = 0 := by
   simp [abelianizedValue]
-  rfl
 
 @[simp]
 theorem abelianizedValue_mul {α : Type u} (x y : FreeGroup α) :
     abelianizedValue (x * y) = abelianizedValue x + abelianizedValue y := by
-  change Additive.ofMul (Group.Abelianization.of (x * y)) = _
-  rw [map_mul]
-  rfl
+  simp [abelianizedValue]
 
 @[simp]
 theorem abelianizedValue_inv {α : Type u} (x : FreeGroup α) :
     abelianizedValue x⁻¹ = -abelianizedValue x := by
-  change Additive.ofMul (Group.Abelianization.of x⁻¹) = _
-  rw [map_inv]
-  rfl
+  simp [abelianizedValue]
 
 @[simp]
 theorem abelianizedValue_of {α : Type u} (a : α) :
-    abelianizedValue (FreeGroup.of a) = FreeAddCommGroup.of a := rfl
+    abelianizedValue (FreeGroup.of a) = FreeAddCommGroup.of a := by
+  simp [abelianizedValue]
 
 theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
     Group.rank (FreeGroup α) = Fintype.card α := by
