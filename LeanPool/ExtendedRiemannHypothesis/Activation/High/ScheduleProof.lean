@@ -50,7 +50,7 @@ private lemma decay {m : ℝ} (hm : 16 ≤ m) :
     m ^ 3 * exp (-(8 * log m) / 2) ≤ 1 / 16 := by
   have hp : 0 < m := by linarith
   rw [show -(8 * log m) / 2 = -(↑(4 : ℕ) * log m) by push_cast; ring]
-  rw [exp_neg, exp_nat_mul, exp_log hp]
+  rw [exp_neg, exp_natCast_mul, exp_log hp]
   field_simp
   exact hm
 

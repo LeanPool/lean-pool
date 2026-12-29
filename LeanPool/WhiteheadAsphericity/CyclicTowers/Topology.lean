@@ -354,9 +354,9 @@ theorem ker_le_projection_range (a : p ⁻¹' S) :
   let δ : Path (p a.val) (p a.val) := γ.map (incl S).continuous
   have hd : δ.Homotopic (Path.refl (p a.val)) :=
     Path.Homotopic.Quotient.eq.mp (congrArg FundamentalGroup.toPath (MonoidHom.mem_ker.mp hγ))
-  let L := hp.liftPath δ a.val δ.source
-  have hL : p ∘ L = δ := hp.liftPath_lifts δ a.val δ.source
-  have h0 : L 0 = a.val := hp.liftPath_zero δ a.val δ.source
+  let L := hp.liftPath δ.toContinuousMap a.val δ.source
+  have hL : p ∘ L = δ := hp.liftPath_lifts δ.toContinuousMap a.val δ.source
+  have h0 : L 0 = a.val := hp.liftPath_zero δ.toContinuousMap a.val δ.source
   have h1 : L 1 = a.val :=
     (hp.liftPath_apply_one_eq_of_homotopicRel hd a.val δ.source rfl).trans
       (DFunLike.congr_fun (hp.liftPath_const (e := a.val) rfl) 1)

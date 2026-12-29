@@ -258,7 +258,7 @@ private theorem osc_remainder_decomposition_part1 {n m J : ℕ} {D : Set (Fin n 
     {gj : Fin J → CHam (n + m)} {rj rpj rqj Sj Mj : Fin J → ℝ} (hα : 0 < α) (hK : 0 ≤ K)
     (hh : DifferentiableOn ℂ h (actionNbhd D r)) (hdiv : DivisorBound (actionNbhd D r) K {0} h α)
     (hf : oscClass D r rp rq S f) (hδ : oscBound D r rp rq S f δ)
-    (hg : ∀ (j : Fin J),
+    (_hg : ∀ (j : Fin J),
           oscClass D (rj j) (rpj j) (rqj j) (Sj j) (gj j) ∧
             oscBound D (rj j) (rpj j) (rqj j) (Sj j) (gj j) (Mj j) ∧
               r ≤ rj j ∧ rp ≤ rpj j ∧ rq ≤ rqj j ∧ S ≤ Sj j) :
@@ -273,23 +273,23 @@ private theorem osc_remainder_decomposition_part1 {n m J : ℕ} {D : Set (Fin n 
       (S - 3 * σ / 2)
     let V : Set (CPhase (n + m)) := oscDom D (r - 2 * ρ) (rp - 2 * ρp) (rq - 2 * ρq) (S - 2 * σ)
     let v : ℝ → CHam (n + m) := oscRemIntegrand K φ g f
-    ∀ (h1 : 0 < ρ),
-    ∀ (h3 : 0 < ρp),
-    ∀ (h5 : 0 < ρq),
-    ∀ (h7 : 0 < σ),
-    ∀ (h8 : 2 * σ < S),
-    ∀ (hS : 0 < S),
-    ∀ (t1 : oscClass D r rp rq S (oscTruncate K f)),
+    ∀ (_h1 : 0 < ρ),
+    ∀ (_h3 : 0 < ρp),
+    ∀ (_h5 : 0 < ρq),
+    ∀ (_h7 : 0 < σ),
+    ∀ (_h8 : 2 * σ < S),
+    ∀ (_hS : 0 < S),
+    ∀ (_t1 : oscClass D r rp rq S (oscTruncate K f)),
     let Φ : ℝ := δ / (2 * π * α)
-    ∀ (H : OscFlowHyp D r rp rq S ρ ρp ρq σ Φ (oscGen K h f)),
-    ∀ (hgcl : ∀ (j : Fin J), oscClass D r rp rq S (gj j)),
-    ∀ (hgsum : oscClass D r rp rq S g),
-    ∀ (hOr : O ⊆ oscDom D r rp rq S),
-    ∀ (hOopen : IsOpen O),
-    ∀ (hOr' : V ⊆ oscDom D r rp rq S),
-    ∀ (z : CPhase (n + m)),
-    ∀ (hz : z ∈ V),
-    ∀ (hVU : V ⊆ U),
+    ∀ (_H : OscFlowHyp D r rp rq S ρ ρp ρq σ Φ (oscGen K h f)),
+    ∀ (_hgcl : ∀ (j : Fin J), oscClass D r rp rq S (gj j)),
+    ∀ (_hgsum : oscClass D r rp rq S g),
+    ∀ (_hOr : O ⊆ oscDom D r rp rq S),
+    ∀ (_hOopen : IsOpen O),
+    ∀ (_hOr' : V ⊆ oscDom D r rp rq S),
+    ∀ (_z : CPhase (n + m)),
+    ∀ (_hz : z ∈ V),
+    ∀ (_hVU : V ⊆ U),
     fp z =
       (∫ (t : ℝ) in 0..1, v t (flow (hamiltonianVectorFieldℂ φ) O t z)) + f (Ψ z) -
         oscTruncate K f (Ψ z) := by
