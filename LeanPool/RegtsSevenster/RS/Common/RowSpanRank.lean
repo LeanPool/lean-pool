@@ -141,7 +141,7 @@ private theorem rank_submatrixOn
     (S : Finset ι) (T : Finset κ) :
     (submatrixOn M S T).rank
       = Module.finrank K (Submodule.map (restrictTo T) (rowsOn M S)) := by
-  rw [Matrix.finrank_span_range_row, span_rows_submatrixOn]
+  rw [← Matrix.finrank_span_range_row, span_rows_submatrixOn]
 
 private theorem card_le_of_independent_in_span
     [Field K] {ι : Type*} {κ : Type*} (M : ι → κ → K)

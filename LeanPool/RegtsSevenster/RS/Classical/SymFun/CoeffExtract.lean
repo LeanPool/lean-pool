@@ -86,7 +86,7 @@ theorem alternant_coeff (e : Fin k → ℕ)
       exact hinj h1
     rw [show ((Equiv.Perm.sign τ : ℤ) : MvPolynomial (Fin k) ℂ) =
         MvPolynomial.C ((Equiv.Perm.sign τ : ℤ) : ℂ) from by simp,
-      MvPolynomial.coeff_C_mul, coeff_monomial, ite_eq_right hne,
+      MvPolynomial.coeff_C_mul, coeff_monomial, ite_eq_right hne.symm,
       mul_zero]
 
 end RS

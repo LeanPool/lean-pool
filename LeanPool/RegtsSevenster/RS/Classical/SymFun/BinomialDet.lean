@@ -8,6 +8,7 @@ module
 
 public import LeanPool.RegtsSevenster.RS.Classical.SymFun.BinomialH
 public import LeanPool.RegtsSevenster.RS.Classical.SchurTheory.SquareStair
+public import Mathlib.Data.Nat.Choose.Vandermonde
 
 /-!
 # Nonvanishing of square-diagram Schur values at constant sequences

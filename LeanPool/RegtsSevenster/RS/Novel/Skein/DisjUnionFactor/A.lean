@@ -340,14 +340,14 @@ private theorem even_card_cycleType (κ : F.RelTransitionSystem) :
     · intro a ha
       have hb_ne : c⁻¹ (R a) ≠ R a := by
         intro h
-        apply Equiv.Perm.mem_support.mp ha
+        apply Equiv.Perm.mem_supportFinset_iff.mp ha
         calc (R * c⁻¹ * R) a = R (c⁻¹ (R a)) := rfl
           _ = R (R a) := by rw [h]
           _ = a := hRRapp a
-      have hcinv_supp : c⁻¹ (R a) ∈ c.support := by
-        rw [← Equiv.Perm.support_inv]
-        exact Equiv.Perm.apply_mem_support.mpr
-          (Equiv.Perm.mem_support.mpr hb_ne)
+      have hcinv_supp : c⁻¹ (R a) ∈ c.supportFinset := by
+        rw [← Equiv.Perm.supportFinset_inv]
+        exact Equiv.Perm.apply_mem_supportFinset.mpr
+          (Equiv.Perm.mem_supportFinset_iff.mpr hb_ne)
       have h1 := hsupp _ hcinv_supp
       have h2 : P (c⁻¹ (R a)) = R a := by
         rw [← h1]
@@ -426,9 +426,9 @@ private theorem even_card_cycleType (κ : F.RelTransitionSystem) :
               rw [show m = t + (t + 1) from by omega, pow_add,
                 Equiv.Perm.mul_apply]
           _ = (c ^ (t + 1)) y₀ := Equiv.symm_apply_apply (c ^ t) _
-      have husupp : (c ^ t) y₀ ∈ c.support :=
-        Equiv.Perm.pow_apply_mem_support.mpr
-          (Equiv.Perm.mem_support.mpr hy₀)
+      have husupp : (c ^ t) y₀ ∈ c.supportFinset :=
+        Equiv.Perm.pow_apply_mem_supportFinset.mpr
+          (Equiv.Perm.mem_supportFinset_iff.mpr hy₀)
       have hcu : c ((c ^ t) y₀) = P ((c ^ t) y₀) := hsupp _ husupp
       have hRu : R ((c ^ t) y₀) = P ((c ^ t) y₀) := by
         rw [hu, ← hcu, pow_succ', Equiv.Perm.mul_apply]

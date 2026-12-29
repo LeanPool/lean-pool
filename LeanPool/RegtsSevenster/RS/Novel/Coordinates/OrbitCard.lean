@@ -82,7 +82,7 @@ noncomputable def orbitName [Fintype β] [DecidableEq β] (π : Perm β)
     π.cycleFactorsFinset ⊕ (Function.fixedPoints π) :=
   if h : π x = x then Sum.inr ⟨x, h⟩
   else Sum.inl ⟨π.cycleOf x,
-    cycleOf_mem_cycleFactorsFinset_iff.mpr (mem_support.mpr h)⟩
+    cycleOf_mem_cycleFactorsFinset_iff.mpr (mem_supportFinset_iff.mpr h)⟩
 
 /-- Points on the same cycle get the same name, so the naming
 descends to orbits. -/
@@ -99,13 +99,13 @@ theorem orbitName_congr [Fintype β] [DecidableEq β] {π : Perm β} {x y : β}
 /-- A chosen point on one of the permutation's cycles. -/
 noncomputable def cycleRep [Fintype β] [DecidableEq β] {π : Perm β}
     (c : π.cycleFactorsFinset) : β :=
-  ((mem_cycleFactorsFinset_iff.mp c.prop).1.nonempty_support).choose
+  ((mem_cycleFactorsFinset_iff.mp c.prop).1.nonempty_supportFinset).choose
 
 /-- The chosen point of a cycle lies on it. -/
 theorem cycleRep_mem [Fintype β] [DecidableEq β] {π : Perm β}
     (c : π.cycleFactorsFinset) :
-    cycleRep c ∈ c.val.support :=
-  ((mem_cycleFactorsFinset_iff.mp c.prop).1.nonempty_support).choose_spec
+    cycleRep c ∈ c.val.supportFinset :=
+  ((mem_cycleFactorsFinset_iff.mp c.prop).1.nonempty_supportFinset).choose_spec
 
 /-- **The orbits are the cycles together with the fixed points.** -/
 noncomputable def orbitsEquiv [Fintype β] [DecidableEq β] (π : Perm β) :
@@ -128,8 +128,8 @@ noncomputable def orbitsEquiv [Fintype β] [DecidableEq β] (π : Perm β) :
       refine Quotient.sound ?_
       have hmem := cycleRep_mem
         (⟨π.cycleOf x, cycleOf_mem_cycleFactorsFinset_iff.mpr
-          (mem_support.mpr hx)⟩ : π.cycleFactorsFinset)
-      rw [mem_support_cycleOf_iff] at hmem
+          (mem_supportFinset_iff.mpr hx)⟩ : π.cycleFactorsFinset)
+      rw [mem_supportFinset_cycleOf_iff] at hmem
       exact hmem.1.symm
   right_inv := by
     rintro (⟨c, hc⟩ | ⟨x, hx⟩)
@@ -139,10 +139,10 @@ noncomputable def orbitsEquiv [Fintype β] [DecidableEq β] (π : Perm β) :
       have hyc : π.cycleOf y = c :=
         (cycle_is_cycleOf hmem hc).symm
       have hyne : π y ≠ y := by
-        have : y ∈ π.support := by
+        have : y ∈ π.supportFinset := by
           rw [← cycleOf_mem_cycleFactorsFinset_iff, hyc]
           exact hc
-        exact mem_support.mp this
+        exact mem_supportFinset_iff.mp this
       change orbitName π y = Sum.inl ⟨c, hc⟩
       unfold orbitName
       rw [dite_eq_right hyne]
