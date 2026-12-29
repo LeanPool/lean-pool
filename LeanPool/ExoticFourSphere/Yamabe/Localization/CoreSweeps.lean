@@ -246,8 +246,8 @@ lemma representative (u : UnitAddCircle) :
     ∃ x : ℝ, |x| ≤ 1 ∧ (x : UnitAddCircle) = u := by
   let a := AddCircle.equivIco 1 0 u
   refine ⟨a, ?_, AddCircle.coe_equivIco⟩
-  rw [abs_of_nonneg a.2.1]
-  simpa using a.2.2.le
+  rw [abs_of_nonneg a.property.1]
+  simpa using a.property.2.le
 
 namespace Scale
 
