@@ -29,7 +29,7 @@ def ext0 {α : Type*} [DecidableEq α] (J : Finset α) : (J → ℚ) →ₗ[ℚ]
 
 theorem ext0_mem {α : Type*} [DecidableEq α] {J : Finset α} (g : J → ℚ) (a : J) : ext0 J g a = g a
   :=
-  dite_eq_left a.2
+  dite_eq_left a.property
 
 theorem ext0_not {α : Type*} [DecidableEq α] {J : Finset α} (g : J → ℚ) {a : α} (h : a ∉ J) :
     ext0 J g a = 0 := dite_eq_right h
@@ -55,7 +55,7 @@ theorem Sib.rho_iff {r d : V × V} (hr : r ∈ T.D) (hd : d ∈ T.D) :
 
 /-- a value for every triangle, read at its sides -/
 def onTri (T : Tiling O.p (O.W I)) (R : Finset (V × V)) : (R → ℚ) →ₗ[ℚ] (V × V → ℚ) where
-  toFun x d := ∑ r : R, if T.Sib r.1 d then x r else 0
+  toFun x d := ∑ r : R, if T.Sib r.val d then x r else 0
   map_add' x x' := by
     ext d; simp only [Pi.add_apply, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun _ _ => by split_ifs <;> simp
@@ -67,7 +67,7 @@ omit [Fintype V] in
 theorem onTri_rho {R : Finset (V × V)} (hR : R ⊆ T.D) (x : R → ℚ)
     {d : V × V} (hd : d ∈ T.D) :
     T.onTri R x (T.rho d) = T.onTri R x d :=
-  Finset.sum_congr rfl fun r _ => by simp only [Sib.rho_iff (hR r.2) hd]
+  Finset.sum_congr rfl fun r _ => by simp only [Sib.rho_iff (hR r.property) hd]
 
 /-- If values `l` at the corners, `X` on the triangles, and `Y` on the polygons have the same
 differences at every side, these differences are 0. -/
@@ -139,8 +139,8 @@ def Conn (T : Tiling O.p (O.W I)) : Prop := ∀ d ∈ T.D, T.comp d = T.D
 /-- values at the corners, on the triangles, and on the polygons give weights on the sides in `S` -/
 noncomputable def spread (T : Tiling O.p (O.W I)) (S R : Finset (V × V)) (J : Finset V) {ι : Type*}
     [DecidableEq ι] (f : V → ι) (Λ : Finset ι) : ((J → ℚ) × (R → ℚ) × (Λ → ℚ)) →ₗ[ℚ] (S → ℚ) where
-  toFun w e := ext0 J w.1 e.1.1 - ext0 J w.1 e.1.2 + (T.onTri R w.2.1 e.1 -
-    if e.1.swap ∈ T.D then T.onTri R w.2.1 e.1.swap else ext0 Λ w.2.2 (f e.1.1))
+  toFun w e := ext0 J w.1 e.val.1 - ext0 J w.1 e.val.2 + (T.onTri R w.2.1 e.val -
+    if e.val.swap ∈ T.D then T.onTri R w.2.1 e.val.swap else ext0 Λ w.2.2 (f e.val.1))
   map_add' w w' := by
     ext e; simp only [Prod.fst_add, Prod.snd_add, map_add, Pi.add_apply]; split_ifs <;> ring
   map_smul' t w := by
@@ -197,25 +197,25 @@ theorem at_least (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) (
         rw [h3, h.2] at h2; linarith
     rw [hT _ hw0] at k5
     refine Prod.ext (funext fun a => ?_) (Prod.ext (funext fun r => ?_) (funext fun b => ?_))
-    · have h2 := (k5 _ (wall_D T hr (Finset.mem_of_mem_erase a.2))).1
+    · have h2 := (k5 _ (wall_D T hr (Finset.mem_of_mem_erase a.property))).1
       exact (ext0_mem lam a).symm.trans h2
-    · have h2 := (k5 _ (hR r.2)).2
-      have h3 : X r.1 = x r := by
-        change (∑ r' : R, if T.Sib r'.1 r.1 then x r' else 0) = x r
+    · have h2 := (k5 _ (hR r.property)).2
+      have h3 : X r.val = x r := by
+        change (∑ r' : R, if T.Sib r'.val r.val then x r' else 0) = x r
         rw [Finset.sum_eq_single r, ite_eq_left (.inl rfl)]
         · intro r' _ hne
-          exact ite_eq_right fun h => hne (Subtype.ext (hR2 _ r'.2 _ r.2 h))
+          exact ite_eq_right fun h => hne (Subtype.ext (hR2 _ r'.property _ r.property h))
         · exact fun h => (h (Finset.mem_univ _)).elim
       exact h3.symm.trans h2
-    · obtain ⟨v, hv, hvb⟩ := Finset.mem_image.1 (Finset.mem_of_mem_erase b.2)
+    · obtain ⟨v, hv, hvb⟩ := Finset.mem_image.1 (Finset.mem_of_mem_erase b.property)
       have hw := wall_D T hr hv
       have h2 := k2 _ (mem_wall.2 hv)
       have h3 := k3 _ hw
       have h4 := (k5 _ hw).2
       simp only at h2 h3
       rw [h3, h4, hvb] at h2
-      have h5 : Y b.1 = y b := ext0_mem y b
-      have h6 : Y b.1 = 0 := by linarith
+      have h5 : Y b.val = y b := ext0_mem y b
+      have h6 : Y b.val = 0 := by linarith
       exact h5.symm.trans h6
   have h1 := LinearMap.finrank_le_finrank_of_injective inj
   rw [Module.finrank_prod, Module.finrank_prod] at h1
