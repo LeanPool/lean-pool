@@ -132,6 +132,7 @@ private theorem finite_node_pairs {M : Set S} (hfin : M.Finite) :
   rintro p ⟨a, ha, b, hb, -, rfl⟩
   exact ⟨(a, b), ⟨ha, hb⟩, rfl⟩
 
+omit [T2Space S] in
 private theorem isLineWithEnds_of_pair_eq {L : Set S} {A B a b : S} (h : IsLineWithEnds L A B)
     (he : ({a, b} : Set S) = {A, B}) (hne : A ≠ B) : IsLineWithEnds L a b := by
   have hA : A = a ∨ A = b := (Set.ext_iff.1 he _).2 (Or.inl rfl)
