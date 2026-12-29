@@ -231,6 +231,7 @@ theorem exactConstantExtensionFrobeniusTwistOverFixedField_apply
   let : Field T := exactConstantExtensionField C N S hExact
   let : Algebra (RatFunc C) T :=
     exactConstantExtensionBaseAlgebra C (RatFunc C) N S
+  let : SMul (RatFunc C) T := Algebra.toSMul
   change
     (exactConstantExtensionFrobeniusTwist
       C (RatFunc C) N S g).toEquiv x =
