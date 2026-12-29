@@ -506,7 +506,7 @@ theorem lps_slice_pairing_ae_tendsto_slope {t₀ T : ℝ} (hT : t₀ < T)
       (lps_twj_sqrt_slice_integrableOn (hDt.eval i) le_rfl le_rfl)
   -- Lebesgue points
   have hLeb := fun (c : C) (i : Fin 3) =>
-    (hgpI (ψc c).1 (hmem (ψc c)) i).ae_hasDerivAt_integral
+    (hgpI (ψc c).val (hmem (ψc c)) i).ae_hasDerivAt_integral
   have hLebR := fun (i : Fin 3) => (hRI i).ae_hasDerivAt_integral
   have hsl : ∀ i : Fin 3, ∀ᵐ τ ∂volume, τ ∈ Ioc t₀ T →
       MemLp (fun x => Dtu (x, τ) i) 2 volume :=
@@ -539,7 +539,7 @@ theorem lps_slice_pairing_ae_tendsto_slope {t₀ T : ℝ} (hT : t₀ < T)
     field_simp
   let ψT : 𝒯 := ⟨ψ, hψ, hψK⟩
   obtain ⟨c, hcC, hdist⟩ := Metric.mem_closure_iff.1 (hCdense ⟨ψT, rfl⟩) δ hδ
-  set φ : Vec3 → ℝ := (ψc ⟨c, hcC⟩).1 with hφdef
+  set φ : Vec3 → ℝ := (ψc ⟨c, hcC⟩).val with hφdef
   have hφL : MemLp φ 2 volume := hmem (ψc ⟨c, hcC⟩)
   have hD : Real.sqrt (∫ x, (ψ x - φ x) ^ 2) < δ := by
     have hm : MemLp (fun x => ψ x - φ x) 2 volume := hψL.sub hφL

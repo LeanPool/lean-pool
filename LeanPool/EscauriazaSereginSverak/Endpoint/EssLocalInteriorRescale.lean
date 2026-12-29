@@ -116,13 +116,13 @@ private theorem vec3EuclideanNorm_third_axis {c : ℝ} (hc : 0 ≤ c) :
     show ((1 : Fin 3) = 2) = False by decide, ite_false, ite_true]
   rw [show (0 : ℝ) ^ 2 + 0 ^ 2 + c ^ 2 = c ^ 2 by ring, Real.sqrt_sq hc]
 
-/-- A parabolic scaling centred on the time axis is quasi-measure-preserving. -/
-private theorem quasiMeasurePreserving_scalingParabolic_axis {r : ℝ} (hr : 0 < r) (t₀ : ℝ) :
-    QuasiMeasurePreserving (CKN.scalingParabolic r (((0 : Vec3), t₀) : ParabolicPoint))
+/-- A parabolic scaling is quasi-measure-preserving. -/
+private theorem quasiMeasurePreserving_scalingParabolic {r : ℝ} (hr : 0 < r)
+    (z₀ : ParabolicPoint) :
+    QuasiMeasurePreserving (CKN.scalingParabolic r z₀)
       (volume : Measure ParabolicPoint) (volume : Measure ParabolicPoint) := by
-  have hmeas : Measurable
-      (CKN.scalingParabolic r (((0 : Vec3), t₀) : ParabolicPoint)) := by
-    change Measurable (fun z : Vec3 × ℝ => ((0 : Vec3) + r • z.1, t₀ + r ^ 2 * z.2))
+  have hmeas : Measurable (CKN.scalingParabolic r z₀) := by
+    change Measurable (fun z : Vec3 × ℝ => (z₀.1 + r • z.1, z₀.2 + r ^ 2 * z.2))
     exact (measurable_const.add (measurable_fst.const_smul r)).prodMk
       (measurable_const.add (measurable_snd.const_mul _))
   refine ⟨hmeas.aemeasurable, ?_⟩
@@ -176,7 +176,7 @@ theorem essLocal_regularSlab_vorticityZero
     rw [zero_add]
   have hTqmp : QuasiMeasurePreserving T (volume : Measure ParabolicPoint)
       (volume : Measure ParabolicPoint) :=
-    quasiMeasurePreserving_scalingParabolic_axis hr t₀
+    quasiMeasurePreserving_scalingParabolic hr z₀
   let z₁ : ParabolicPoint := ((0 : Vec3), -(r⁻¹ ^ 2 * t₀))
   let Tinv : ParabolicPoint → ParabolicPoint := CKN.scalingParabolic r⁻¹ z₁
   have hTinvapply (w : ParabolicPoint) :
@@ -185,7 +185,7 @@ theorem essLocal_regularSlab_vorticityZero
     rw [zero_add]
   have hTinvqmp : QuasiMeasurePreserving Tinv (volume : Measure ParabolicPoint)
       (volume : Measure ParabolicPoint) :=
-    quasiMeasurePreserving_scalingParabolic_axis (inv_pos.mpr hr) (-(r⁻¹ ^ 2 * t₀))
+    quasiMeasurePreserving_scalingParabolic (inv_pos.mpr hr) z₁
   have hTTinv (w : ParabolicPoint) : T (Tinv w) = w := by
     rw [hTapply, hTinvapply]
     refine Prod.ext ?_ ?_
