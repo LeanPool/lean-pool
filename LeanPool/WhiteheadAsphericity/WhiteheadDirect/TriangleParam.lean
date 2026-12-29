@@ -77,21 +77,22 @@ theorem ab (s t : I) (h : (s : ℝ) * 3 = (t : ℝ)) :
     b (square s 0) = (t : ℝ) ∧ c (square s 0) = 0 := by
   have hr : rad s 0 = t := by
     rw [rad,height,sub_zero,one_mul,
-      min_eq_left (le_min (by linarith [t.2.2]) (by linarith [t.2.2]))]
+      min_eq_left (le_min (by linarith [t.property.2]) (by linarith [t.property.2]))]
     linarith
   have hq : transverse t s = 0 := by
     rw [show (s : ℝ) = t / 3 by linarith]
-    exact at_left t.2.2
+    exact at_left t.property.2
   simp [b,c,radial,ratio_eq,hr,hq]
 
 theorem bc (s t : I) (h : (s : ℝ) * 3 = 1 + (t : ℝ)) :
     b (square s 0) = 1 - (t : ℝ) ∧ c (square s 0) = (t : ℝ) := by
   have hr : rad s 0 = 1 := by
     rw [rad,height,sub_zero,one_mul,
-      min_eq_left (by linarith [t.2.2] : 1 ≤ 3 - 3 * (s : ℝ)),
-      min_eq_right (by linarith [t.2.1])]
+      min_eq_left (by linarith [t.property.2] : 1 ≤ 3 - 3 * (s : ℝ)),
+      min_eq_right (by linarith [t.property.1])]
   have hq : transverse 1 s = t := by
-    rw [transverse,skew,min_eq_left (by linarith [t.2.2]),max_eq_right (by linarith [t.2.1])]
+    rw [transverse,skew,min_eq_left (by linarith [t.property.2]),max_eq_right
+        (by linarith [t.property.1])]
     linarith
   simp [b,c,radial,ratio_eq,hr,hq]
 
@@ -99,24 +100,24 @@ theorem ca (s t : I) (h : (s : ℝ) * 3 = 2 + (t : ℝ)) :
     b (square s 0) = 0 ∧ c (square s 0) = 1 - (t : ℝ) := by
   have hr : rad s 0 = 1 - (t : ℝ) := by
     rw [rad,height,sub_zero,one_mul,
-      min_eq_right (by linarith [t.2.1] : 3 - 3 * (s : ℝ) ≤ 1),
-      min_eq_right (by linarith [t.2.1])]
+      min_eq_right (by linarith [t.property.1] : 3 - 3 * (s : ℝ) ≤ 1),
+      min_eq_right (by linarith [t.property.1])]
     linarith
   have hq : transverse (1 - (t : ℝ)) s = 1 := by
     rw [show (s : ℝ) = 1 - (1 - (t : ℝ)) / 3 by linarith]
-    exact at_right (sub_le_self 1 t.2.1)
+    exact at_right (sub_le_self 1 t.property.1)
   simp [b,c,radial,ratio_eq,hr,hq]
 
 private theorem bottom_boundary (s : I) :
     b (square s 0) = 0 ∨ c (square s 0) = 0 ∨ b (square s 0) + c (square s 0) = 1 := by
   rcases le_total ((s : ℝ) * 3) 1 with h|h
-  · let t : I := ⟨s * (3 : ℝ),by linarith [s.2.1],h⟩
+  · let t : I := ⟨s * (3 : ℝ),by linarith [s.property.1],h⟩
     exact .inr (.inl (ab s t rfl).2)
   rcases le_total ((s : ℝ) * 3) 2 with k|k
   · let t : I := ⟨(s : ℝ) * 3 - 1,by constructor <;> linarith⟩
     obtain ⟨hb,hc⟩ := bc s t (by dsimp [t]; ring)
     exact .inr (.inr (by rw [hb,hc,sub_add_cancel]))
-  · let t : I := ⟨(s : ℝ) * 3 - 2,by constructor <;> linarith [s.2.2]⟩
+  · let t : I := ⟨(s : ℝ) * 3 - 2,by constructor <;> linarith [s.property.2]⟩
     exact .inl (ca s t (by dsimp [t]; ring)).1
 
 theorem interior (z : Disk 2) :

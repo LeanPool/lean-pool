@@ -44,8 +44,8 @@ private theorem segment (a b : K) (s t : I) (y : ↥(D.star a ∩ D.star b))
   have hb : b ∈ D.face l := by_contra fun hn => ne_of_gt y.property.2 (hy.2.2 _ hn)
   have he : line a b s ∈ D.simplex l := by
     simpa only [line, Tile.wt_zero, add_zero] using Tile.mem ha hb ha
-      (sub_nonneg.mpr s.2.2) s.2.1 (le_refl (0 : ℝ)) (by ring)
-  exact D.convex l he hy (sub_nonneg.mpr t.2.2) t.2.1 (sub_add_cancel _ _)
+      (sub_nonneg.mpr s.property.2) s.property.1 (le_refl (0 : ℝ)) (by ring)
+  exact D.convex l he hy (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel _ _)
 
 private def slide (D : Simplices K L) (a b : K) :
     C((I × I) × ↥(D.star a ∩ D.star b), D.Space) := by

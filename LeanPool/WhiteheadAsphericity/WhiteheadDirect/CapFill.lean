@@ -31,9 +31,9 @@ open Tile
 variable (P : CapPlan D F) (j : F) (i : Fin (P.n j))
 
 /-- Rescale the radial coordinate to the inner half of the disk. -/
-def inn (r : I) : I := ⟨(r : ℝ)/2, by constructor <;> linarith [r.2.1, r.2.2]⟩
+def inn (r : I) : I := ⟨(r : ℝ)/2, by constructor <;> linarith [r.property.1, r.property.2]⟩
 /-- Rescale the radial coordinate to the outer half of the disk. -/
-def out (r : I) : I := ⟨(1+(r : ℝ))/2, by constructor <;> linarith [r.2.1, r.2.2]⟩
+def out (r : I) : I := ⟨(1+(r : ℝ))/2, by constructor <;> linarith [r.property.1, r.property.2]⟩
 
 @[simp] theorem inn_zero : inn 0 = 0 := Subtype.ext (by simp [inn])
 @[simp] theorem out_one : out 1 = 1 := Subtype.ext (by norm_num [out])
@@ -41,8 +41,8 @@ theorem join_radius : inn 1 = out 0 := by apply Subtype.ext; simp [inn, out]
 
 theorem halves (r : I) : (∃ t, inn t = r) ∨ ∃ t, out t = r := by
   rcases le_total (2*(r : ℝ)) 1 with h|h
-  · exact .inl ⟨⟨2*(r : ℝ), by linarith [r.2.1], h⟩, Subtype.ext (by simp [inn])⟩
-  · exact .inr ⟨⟨2*(r : ℝ)-1, by constructor <;> linarith [r.2.2]⟩,
+  · exact .inl ⟨⟨2*(r : ℝ), by linarith [r.property.1], h⟩, Subtype.ext (by simp [inn])⟩
+  · exact .inr ⟨⟨2*(r : ℝ)-1, by constructor <;> linarith [r.property.2]⟩,
       Subtype.ext (by simp [out])⟩
 
 private theorem continuous_reparam {Y : Type*} [TopologicalSpace Y]
@@ -55,9 +55,9 @@ private theorem strips :
     ∃ f : C(I × I, P.shape.Space), (∀ r s, f (inn r, s) = P.core j i r s) ∧
       (∀ r s, f (out r, s) = P.band j i r s) := by
   let left (r : I) : I := ⟨min (2*(r : ℝ)) 1,
-    le_min (by linarith [r.2.1]) zero_le_one, min_le_right _ _⟩
+    le_min (by linarith [r.property.1]) zero_le_one, min_le_right _ _⟩
   let right (r : I) : I := ⟨max (2*(r : ℝ)-1) 0,
-    le_max_right _ _, max_le (by linarith [r.2.2]) zero_le_one⟩
+    le_max_right _ _, max_le (by linarith [r.property.2]) zero_le_one⟩
   have cl : Continuous left := by unfold left; fun_prop
   have cr : Continuous right := by unfold right; fun_prop
   let f (z : I × I) := if 2*(z.1 : ℝ) ≤ 1 then P.core j i (left z.1) z.2
@@ -72,18 +72,18 @@ private theorem strips :
       show right z.1 = 0 from Subtype.ext (by simp [right, h]), P.band_zero]
   have first (r s : I) : f (inn r, s) = P.core j i r s := by
     unfold f
-    rw [ite_eq_left (by dsimp [inn]; linarith [r.2.2])]
+    rw [ite_eq_left (by dsimp [inn]; linarith [r.property.2])]
     exact congrArg (fun t => P.core j i t s) (Subtype.ext (by simp [left, inn, show 2*((r :
-      ℝ)/2) = r by ring, min_eq_left r.2.2]))
+      ℝ)/2) = r by ring, min_eq_left r.property.2]))
   refine ⟨⟨f, cf⟩, first, fun r s => ?_⟩
   change f (out r, s) = _
-  rcases r.2.1.eq_or_lt with h|h
+  rcases r.property.1.eq_or_lt with h|h
   · have eq : r = 0 := Subtype.ext h.symm
     rw [eq, ← join_radius, first, P.band_zero]
   unfold f
   rw [ite_eq_right (by dsimp [out]; linarith)]
   exact congrArg (fun t => P.band j i t s) (Subtype.ext (by simp [right, out, show 2*((1+(r :
-    ℝ))/2)-1 = r by ring, max_eq_left r.2.1]))
+    ℝ))/2)-1 = r by ring, max_eq_left r.property.1]))
 
 /-- A disk filling of each rim that agrees with the inner cone and outer band charts. -/
 structure Fill (P : CapPlan D F) where

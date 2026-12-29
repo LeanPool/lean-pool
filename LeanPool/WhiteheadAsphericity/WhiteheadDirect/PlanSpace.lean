@@ -33,8 +33,8 @@ variable {V E L J R K : Type} (W : Plan V E L J R K)
 private theorem portion (j : J) (s : I) :
     ∃ p u v, ∃ t : I, W.w j = u ++ p :: v ∧
       (s : ℝ) * ((W.w j).length : ℝ) = (v.length : ℝ) + (t : ℝ) :=
-  Model.Polygon.divide _ (W.positions_ne j) _ (mul_nonneg s.2.1 (Nat.cast_nonneg _))
-    (mul_le_of_le_one_left (Nat.cast_nonneg _) s.2.2)
+  Model.Polygon.divide _ (W.positions_ne j) _ (mul_nonneg s.property.1 (Nat.cast_nonneg _))
+    (mul_le_of_le_one_left (Nat.cast_nonneg _) s.property.2)
 
 theorem space_based [Finite V] [Finite E] [Finite J] [Finite K] [Finite L]
     [Nonempty V] : ∃ S : Space.{u} W, ∀ i, S.f (S.A.base (S.G.point i)).val = S.B.pt.val := by

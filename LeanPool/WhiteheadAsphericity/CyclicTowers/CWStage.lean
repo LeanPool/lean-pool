@@ -39,7 +39,7 @@ abbrev Skel (C : Set X) {D : Set X} [RelCWComplex C D] (n : ℕ) :=
 
 /-- The inclusion of one skeleton into the next. -/
 def skelIncl (n : ℕ) : C(Skel C n,Skel C (n+1)) :=
-  ⟨fun x => ⟨x,RelCWComplex.skeletonLT_mono (by exact_mod_cast Nat.le_succ n) x.property⟩,
+  ⟨fun x => ⟨x,RelCWComplex.skeletonLT_mono (Nat.cast_le.mpr (Nat.le_succ n)) x.property⟩,
     continuous_subtypeVal.subtype_mk _⟩
 
 /-- The characteristic map of a cell with its image restricted to the next skeleton. -/

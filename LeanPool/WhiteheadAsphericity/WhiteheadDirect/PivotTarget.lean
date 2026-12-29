@@ -93,7 +93,8 @@ theorem expandedMap (S : (P.expand H ess).Space.{u}) (T : (P.expandTarget H ess)
       ∃ x : S.G.space, S.A.disks.chart j (Rose.square s 0) = (S.A.base x).val ∧
         T.A.disks.chart j.1 (Rose.square s 0) = (T.A.base (f x)).val := by
     obtain ⟨p, u, v, t, w, time⟩ := divide _ ((P.expand H ess).positions_ne j.1) _
-      (mul_nonneg s.2.1 (Nat.cast_nonneg _)) (mul_le_of_le_one_left (Nat.cast_nonneg _) s.2.2)
+      (mul_nonneg s.property.1 (Nat.cast_nonneg _)) (mul_le_of_le_one_left
+          (Nat.cast_nonneg _) s.property.2)
     have own := ((P.expand H ess).cycle.mem j.1 p).mp (by simp [w])
     have read : m.expandLabel ((P.expand H ess).ends p j.2.val) =
         (P.expand H ess).start p :=
