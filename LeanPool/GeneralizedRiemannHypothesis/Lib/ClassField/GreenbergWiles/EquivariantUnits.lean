@@ -60,12 +60,15 @@ lemma PlaceAboveS.bijective_orbits {A : _ → _} (hA : ∀ v, IsPlaceOver (A v) 
       ⟨by
   rintro ⟨⟩ ⟨j⟩ e <;> obtain ⟨g, hg⟩ := Quotient.exact e <;> injections
   · grind [((hA j).smul g).unique]
-  · grind [surjInv_eq, mem_orbit_iff.1 ⟨MulSemiringAction.toAlgEquiv K _ g, ‹_›⟩],
+  · rename_i same
+    grind [surjInv_eq,
+      InfinitePlace.mem_orbit_iff.1 ⟨MulSemiringAction.toAlgEquiv K Ω g, same⟩],
   ind (Sum.rec (fun B
     ↦ (exists_isPlaceOver_of_val_ne_one K out B.property.ne).rec fun v h ↦
   ⟨.inl ⟨v, h.valuation_natCast_lt_one_iff.1 B.property⟩, sound ((h.exists_smul
   G (hA _)).imp fun _ ↦ congrArg _ ∘ Subtype.ext)⟩) fun u ↦ ⟨.inr _, sound (((toAlgAut_surjective
-  G).exists.1 (mem_orbit_iff.2 (surjInv_eq comap_surjective _).symm)).imp fun _ ↦ congrArg _)⟩)⟩
+  G).exists.1 (InfinitePlace.mem_orbit_iff.2 (surjInv_eq comap_surjective _).symm)).imp
+    fun _ ↦ congrArg _)⟩)⟩
 
 include K
 
@@ -82,11 +85,11 @@ lemma dirichlet_fixedSUnits (Q :
   let e := Equiv.ofBijective _ (PlaceAboveS.bijective_orbits Q.toOpenSubgroup.toSubgroup N
       FinPlace.isPlaceOver_placeOver)
   let ε : Additive (unit ..) →+ fixedSUnits N Q :=
-    .mk' (⟨_, ofBase_mem_sUnits.2 ·.2, Subtype.prop _⟩) (by tauto)
+    .mk' (⟨_, ofBase_mem_sUnits.2 ·.property, Subtype.prop _⟩) (by tauto)
   have hε : Surjective ε.toIntLinearMap := fun ⟨y, h, k⟩ ↦ by
     obtain ⟨x, ⟨⟩⟩ := (DiscreteUnits.ofBase_bijective _).2 ⟨y, k⟩; exists ⟨x,
       ofBase_mem_sUnits (G := Q.toOpenSubgroup.toSubgroup).1 h⟩
-  let lg y n : PlaceAboveS N → ℝ := Sum.rec (ordRat K ·.1 y) fun w ↦ (w y.toMul.val).log + n
+  let lg y n : PlaceAboveS N → ℝ := Sum.rec (ordRat K ·.val y) fun w ↦ (w y.toMul.val).log + n
   have hl (g : G) y n : ∀ z, lg (unitsRep g⁻¹ y) n z = lg y n (g • z) := by
     rintro (B | w)
     · simp [lg, ← (exists_isPlaceOver_of_val_ne_one K out B.property.ne).choose_spec.ordRat_smul g]

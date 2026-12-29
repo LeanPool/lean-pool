@@ -589,7 +589,7 @@ lemma tsum_le_of_colouring {β} [AddCommGroup β] (f : α → ι → β) {K K'} 
   ∀ a ∈ A, ∀ i, f a i ∈ K') (w : α → ℝ≥0∞) x : (∀ B ⊆ A, ∀ _ ∈ B, (∀ a ∈ B, ∀ b ∈ B, ∀ i, f a
   i - f b i ∈ K) → ∑' a : B, w a ≤ x) → ∑' a : A, w a ≤ .ofReal (K.relIndex K' ^ card ι) * x := by
   have := fintypeOfIndexNeZero k
-  apply tsum_le_of_encard_range_le (QuotientAddGroup.mk' (K.addSubgroupOf _) ⟨_, h _ ·.2 ·⟩)
+  apply tsum_le_of_encard_range_le (QuotientAddGroup.mk' (K.addSubgroupOf _) ⟨_, h _ ·.property ·⟩)
   · grw [encard_le_card]
     simp [relIndex, index]
   · simp [funext_iff, QuotientAddGroup.eq_iff_sub_mem, mem_addSubgroupOf]
@@ -655,7 +655,7 @@ def frameValueIndex (a : (𝔸f E)ˣ) V := submoduleIndex (a • colLattice _
 /-- For j and adelic k, the index of the Ô-span of the conjugated first min(j,ϱ) rows of Z(k) in the
 Ô-span of the conjugated first ϱ rows (0 if infinite). -/
 def xRowsIndex := submoduleIndex (colLattice (Ô E) (((S.latMiddle _).frameGram k).submatrix
-  (·.1.castSucc : IndexBelow j → _) id)ᴴ) (colLattice _ (xRows ((S.latMiddle _).frameGram k))ᴴ)
+  (·.val.castSucc : IndexBelow j → _) id)ᴴ) (colLattice _ (xRows ((S.latMiddle _).frameGram k))ᴴ)
 
 variable (c : S.Classes) (c' : S.Classes) (γ : ↥(S.G E)) (γ₁ : ↥(S.G E)) {S₁ : Filling E 𝔰}
   {j' : Fin (𝔰.ϱ + 2)} {γ₂ : ↥(S₁.G E)}
@@ -1106,7 +1106,7 @@ private lemma frameImage_eq_one_of_close {g : S.G E} {c c' : S.Classes} {s : S.G
         ← pow_add, field] using this
     dsimp only [distance]
     bound [S.one_le_abs_kappa]
-  suffices _ from Matrix.ext (Sum.rec (WellFoundedGT.fix fun a I b ↦ J (f := (·.1 _ _))
+  suffices _ from Matrix.ext (Sum.rec (WellFoundedGT.fix fun a I b ↦ J (f := (·.val _ _))
     (by have := termsOver.isIntMatrix_termPosition · (.inl a) (𝔰.besselFrame b); cases b <;>
     simpa [coe_termPosition]) b fun v ↦ by
     choose w hw r using exists_norm_le_of_besselSize_le (hB v).2

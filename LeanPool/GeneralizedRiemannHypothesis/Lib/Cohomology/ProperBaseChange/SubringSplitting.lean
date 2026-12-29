@@ -99,7 +99,7 @@ lemma aicSubrings.exists_split_mayer_vietoris [PreValuationRing D] (u : IsUnit (
       refine h.down ⟨⟨_, g.trans out, a⟩, ⟨_, g.trans out, a⟩, ⟨_, g.trans out,
         a.of_isLocalization _⟩, ⟨out, mt (· k) ht⟩, ⟨out, mt (· k) hu⟩,
         out, out, rfl, @w,
-        fun _ e f ↦ ext (s.forall.2 (Sum.rec (congr($(e).toFun ·)) (congr($f.toFun ·)))),
+        fun _ e f ↦ ext (s.forall.2 (Sum.rec (congr($(e).toFun ·)) (congr($(f).toFun ·)))),
         .imp_left (fun w x y e ↦ ?_)
         (line_mayer_vietoris (extendedIdeal J γ ⟨B, g, i⟩) ⟨t, _⟩ ⟨t⁻¹, _⟩
         (Subtype.ext (mul_inv_cancel₀ (by bound))) (by exact (let U := integralClosure ..
