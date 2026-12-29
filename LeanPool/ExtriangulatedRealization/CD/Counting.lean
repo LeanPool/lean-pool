@@ -100,7 +100,7 @@ def indClass (l : IndCat D) : IndecomposableClasses (CD D) :=
 
 lemma indClass_bijective : Function.Bijective (indClass D) := by
   refine ⟨fun l l' h => ?_, fun ⟨s, X, hX, hs⟩ => ?_⟩
-  · have hmem : single D l ∈ (indClass D l').1 := by
+  · have hmem : single D l ∈ (indClass D l').val := by
       rw [← h]
       exact ⟨Iso.refl _⟩
     obtain ⟨e⟩ := hmem

@@ -36,7 +36,7 @@ namespace StrongSix.Roy
 theorem mem_range_Qb {z : ℂ} : z ∈ (algebraMap Qb ℂ).range ↔ IsAlgebraic ℚ z := by
   constructor
   · rintro ⟨w, rfl⟩
-    exact (mem_algebraicClosure_iff'.mp w.2).isAlgebraic
+    exact (mem_algebraicClosure_iff'.mp w.property).isAlgebraic
   · intro h
     exact ⟨⟨z, mem_algebraicClosure_iff'.mpr h.isIntegral⟩, rfl⟩
 
@@ -129,7 +129,7 @@ theorem finrank_map_add_inf_ker {K V V' : Type*} [Field K] [AddCommGroup V] [Mod
   have hk : (LinearMap.ker g).map A.subtype = A ⊓ LinearMap.ker σ := by
     ext x
     constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩
     · rintro ⟨h1, h2⟩; exact ⟨⟨x, h1⟩, h2, rfl⟩
   have := LinearMap.finrank_range_add_finrank_ker g
   rw [hr, ← Submodule.finrank_map_subtype_eq A (LinearMap.ker g), hk] at this

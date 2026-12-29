@@ -27,6 +27,7 @@ import Mathlib.Algebra.Module.ZMod
 import Mathlib.Combinatorics.Additive.RuzsaCovering
 import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.GroupTheory.Complement
 
 /-!
 # The rho functional
@@ -555,7 +556,7 @@ private lemma le_rhoMinus_of_subgroup [IsProbabilityMeasure μ] {H : AddSubgroup
     have : (μ.map U).real {i} = 0 := by
       simp only [ne_eq, measure_ne_top, not_false_eq_true, measureReal_eq_zero_iff] at h'i ⊢
       simp [habs i h'i]
-    simp [hunif'.measureReal_preimage_of_mem' hU hi, (ZeroMemClass.coe_nonempty H).ne_empty, H']
+    simp [hunif'.measureReal_preimage_of_mem' hU hi, H']
       at this
   have : (∑ h ∈ H', 1/(H : Set G).ncard : ℝ) = 1 := by
     simp only [Finset.sum_const, nsmul_eq_mul, ← mul_div_assoc, mul_one]

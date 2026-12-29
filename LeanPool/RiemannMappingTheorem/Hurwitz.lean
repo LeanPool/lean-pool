@@ -7,6 +7,7 @@ module
 
 public import LeanPool.RiemannMappingTheorem.Cindex
 import LeanPool.RiemannMappingTheorem.Uniform
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!

@@ -44,7 +44,7 @@ theorem height_isMaximal_fin (K : Type*) [Field K] :
     simpa using h1
   | n + 1, m, hm => by
     let e := (MvPolynomial.finSuccEquiv K n).toRingEquiv
-    let M := m.map e
+    let M := m.map (e : MvPolynomial (Fin (n + 1)) K →+* Polynomial (MvPolynomial (Fin n) K))
     have hM : M.IsMaximal := Ideal.map_isMaximal_of_equiv e
     let p := M.comap (Polynomial.C : MvPolynomial (Fin n) K →+* Polynomial (MvPolynomial (Fin n) K))
     have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing (P := M)
@@ -107,11 +107,11 @@ theorem card_le_hdim_add_height [Finite ι] (hD : ∀ i, 1 ≤ D i) (p : Ideal A
       apply hlt.ne
       ext1
       rw [← hφinj Q.asIdeal, ← hφinj Q'.asIdeal, h]
-    have : (Ideal.comap φ Q.asIdeal).IsPrime := Ideal.comap_isPrime φ Q.asIdeal
-    exact hdim_lt_of_lt β D K hD (Ideal.comap_isPrime φ Q'.asIdeal).ne_top (lt_of_le_of_ne hle hne)
+    have : (Ideal.comap φ Q.asIdeal).IsPrime := Ideal.comap_isPrime Q.asIdeal φ
+    exact hdim_lt_of_lt β D K hD (Ideal.comap_isPrime Q'.asIdeal φ).ne_top (lt_of_le_of_ne hle hne)
   have hgle : ∀ Q, g Q ≤ (hdata β D K p).1 := by
     intro Q
-    rcases hdata_le_of_le β D K (hple Q.asIdeal) (Ideal.comap_isPrime φ Q.asIdeal).ne_top with
+    rcases hdata_le_of_le β D K (hple Q.asIdeal) (Ideal.comap_isPrime Q.asIdeal φ).ne_top with
       h | ⟨h, -⟩ <;> simp only [g] <;> omega
   have hdimle : ringKrullDim (Rm ⧸ P) ≤ ((hdata β D K p).1 : ℕ∞) := by
     unfold ringKrullDim Order.krullDim

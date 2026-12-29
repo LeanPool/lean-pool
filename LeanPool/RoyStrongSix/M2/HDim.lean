@@ -172,7 +172,7 @@ theorem finrank_FLE_le (t : ℕ) :
       (Finset.mem_univ _)
     have : t * D (β s) ≤ N := Nat.mul_le_mul_left _ this
     omega
-  let f : S β (t • D) → (σ → Fin (N + 1)) := fun m s => ⟨m.1 s, hbd m.1 m.2 s⟩
+  let f : S β (t • D) → (σ → Fin (N + 1)) := fun m s => ⟨m.val s, hbd m.val m.property s⟩
   have hf : Function.Injective f := fun m m' h => by
     apply Subtype.ext
     ext s

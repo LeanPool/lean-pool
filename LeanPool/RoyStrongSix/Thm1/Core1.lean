@@ -257,7 +257,7 @@ theorem exists_separated_grid {k0 k1 : ℕ} (η : Fin ℓ → E d0 d1)
     obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hg
     refine Finset.mem_image.mpr ⟨_, Fintype.mem_piFinset.mpr fun i => ?_, rfl⟩
     have := spread_le hinj (a := fun k => (a k : ℕ)) (S := S') (fun k => Nat.lt_succ_iff.mp (a
-      k).2) i
+      k).isLt) i
     simpa [Nat.lt_succ_iff] using this
   have hFin : ∀ g ∈ F, ∀ g' ∈ F, EquivMod h0 U g g' → g = g' := by
     intro g hg g' hg' he

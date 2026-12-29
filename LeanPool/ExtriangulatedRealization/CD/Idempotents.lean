@@ -91,7 +91,7 @@ lemma idempotentsSplit_xObj (ι : Type) [Fintype ι] : IdempotentsSplit (xObj D 
 lemma idempotentsSplit_xPart (M : CD D) : IdempotentsSplit (xPart D M) := by
   classical
   let φ : xPart D M ≅ xObj D (xPart D M).ι :=
-    Mat_.isoOfEntries _ _ (Equiv.refl _) fun i => Option.isNone_iff_eq_none.mp i.2
+    Mat_.isoOfEntries _ _ (Equiv.refl _) fun i => Option.isNone_iff_eq_none.mp i.property
   intro q hq
   refine split_imp_of_iso φ.symm (φ.inv ≫ q ≫ φ.hom) q (by simp) ?_
   exact idempotentsSplit_xObj D _ _ (by simp [reassoc_of% hq])
