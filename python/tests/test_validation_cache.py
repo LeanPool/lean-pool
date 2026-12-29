@@ -670,9 +670,10 @@ def test_scoped_commands_keep_the_passes_of_other_projects(
             patch("lean_pool.quality._run_option_audit", return_value=[]),
         ):
             assert main() == 0
-        return audited
+        # Quality audits run concurrently, so they can finish in any order.
+        return sorted(audited)
 
-    assert run("lint") == run("quality") == ["LeanPool.A", "LeanPool.B", "LeanPool"]
+    assert run("lint") == run("quality") == ["LeanPool", "LeanPool.A", "LeanPool.B"]
     before = read_receipts(directory / "passes.json")
     (repository / "LeanPool/B.lean").write_text("-- edited\n")
     assert run("lint", "B") == run("quality", "B") == ["LeanPool.B"]
