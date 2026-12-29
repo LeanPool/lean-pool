@@ -458,7 +458,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
                 · rw [← h_coeff]
                   norm_num +zetaDelta at *
                   exact Nat.prod_factorial_dvd_factorial_sum univ fun i => c i - ↑(σ i)
-              · intro d hd hd'; rw [AddMonoidAlgebra.coeff_smul]
+              · intro d hd hd'; rw [AddMonoidAlgebra.coeff_smul_apply]
                 simp_all (config := { decide := Bool.true }) only [nsmul_eq_mul, mul_eq_zero,
                   Nat.cast_eq_zero, Nat.div_eq_zero_iff]
                 rw [show (∏ i : Fin (k + 1),
@@ -467,7 +467,8 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
                 · simp +zetaDelta only [coeff_monomial, ite_eq_right_iff,
                       one_ne_zero, imp_false] at *
                   contrapose! hd'
-                  ext i; replace hd' := congr_arg (fun f => f i) hd'.2; aesop
+                  ext i
+                  exact (congr_arg (fun f => f i) hd'.2).symm
                 · simp (config := { decide := Bool.true }) only [monomial_eq, C_1, Finsupp.prod_pow,
                       one_mul]
                   unfold toFinsupp; aesop
