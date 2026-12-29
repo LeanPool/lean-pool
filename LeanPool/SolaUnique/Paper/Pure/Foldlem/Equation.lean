@@ -410,7 +410,7 @@ private theorem folded_measure_test {k : ℕ} {Ω : TopologicalSpace.Opens (Fin 
       _ = ∫ᵛ x, testPull Ψ φ x + testPull Ψ (fun y => φ (reflectLast y)) x ∂<•α := by
         apply VectorMeasure.setIntegral_eq_integral_of_forall_compl_eq_zero hA
         intro x hx
-        rw [h0 x x.2 hx, h0' x x.2 hx, add_zero]
+        rw [h0 x x.property hx, h0' x x.property hx, add_zero]
       _ = _ := VectorMeasure.integral_fun_add hi hi'
 
 private theorem test_energy_pairing {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}

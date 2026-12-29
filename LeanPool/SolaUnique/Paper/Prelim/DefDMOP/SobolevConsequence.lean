@@ -194,7 +194,7 @@ theorem def_DMOP.sobolev_consequence
     exact tendsto_nhds_unique hσx (tendsto_const_nhds.congr' (hσ.tendsto_atTop.eventually hx))
   have hwG : (fun x => WithLp.ofLp ((w : SobolevSpace Ω s).grad x)) =ᵐ[μ[Ω]] G :=
     hwg.mono fun x hx => congrArg (WithLp.ofLp (p := 2)) hx
-  refine ⟨w, hwv, hasWeakGradient_congr_ae (w : SobolevSpace Ω s).2 hwv hwG, ?_, ?_⟩
+  refine ⟨w, hwv, hasWeakGradient_congr_ae (w : SobolevSpace Ω s).property hwv hwG, ?_, ?_⟩
   · intro j hj
     obtain ⟨u, huv, hug⟩ := htrunc j hj
     refine ⟨u, ?_, ?_⟩

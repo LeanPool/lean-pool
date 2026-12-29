@@ -317,7 +317,7 @@ theorem S2_tested_difference_le {m : ℕ} (a b : ℝ) (hab : a < b) (l h : Fin m
       ∫ y, ψ (t.val, y) * U t y ∂volume.restrict (Set.univ.pi fun i => Set.Ioo (l i) (h i)) -
         ∫ y, ψ (t.val, y) * w (t.val, y)
           ∂volume.restrict (Set.univ.pi fun i => Set.Ioo (l i) (h i)) := by
-    simpa [Set.projIcc_val] using hEq t.2
+    simpa [Set.projIcc_val] using hEq t.property
   have hbd := S2_abs_integral_mul_le (fun y => ψ (t.val, y)) (fun y => hC _) (V t)
   rw [heq, abs_sub_comm] at hbd
   refine hbd.trans (mul_le_mul_of_nonneg_left ((hVb t).trans_eq ?_) hC0)

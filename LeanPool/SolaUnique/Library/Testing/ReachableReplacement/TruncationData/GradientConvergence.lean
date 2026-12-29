@@ -193,7 +193,7 @@ theorem RR4_trunc_sub {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [F
       (y : SobolevSpace Ω p).value - (w : SobolevSpace Ω p).value := rfl
   have e' : ((y - w : zeroTraceSubspace Ω p) : SobolevSpace Ω p).grad =
       (y : SobolevSpace Ω p).grad - (w : SobolevSpace Ω p).grad := rfl
-  refine ⟨⟨zt, RR4_truncW_mem_zero h hh (y - w).2 hzt⟩, ?_, ?_⟩
+  refine ⟨⟨zt, RR4_truncW_mem_zero h hh (y - w).property hzt⟩, ?_, ?_⟩
   · filter_upwards [hzt.1, Lp.coeFn_sub (y : SobolevSpace Ω p).value
       (w : SobolevSpace Ω p).value] with x h1 h2
     rw [h1, e, h2, Pi.sub_apply]
@@ -630,7 +630,8 @@ theorem RR4_defect_measure {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hstr.mono fun x hx => ⟨hx.1, fun ξ => (hx.2.2.2.2 ξ).1⟩) u v g F hgi hM hFm hv hlim
     (k + h) hkh
   choose z' hz' using fun j => (exists_truncation (k + h) hkh (v j : SobolevSpace Ω p)).exists
-  let Z' : ℕ → zeroTraceSubspace Ω p := fun j => ⟨z' j, RR4_truncW_mem_zero _ hkh (v j).2 (hz' j)⟩
+  let Z' : ℕ → zeroTraceSubspace Ω p := fun j => ⟨z' j,
+      RR4_truncW_mem_zero _ hkh (v j).property (hz' j)⟩
   have hD1 := RR4_defect_bound hΩ hp ha hc₁ ha₁
     (hstr.mono fun x hx => ⟨hx.2.1, hx.2.2.1, hx.2.2.2.1, fun ξ => (hx.2.2.2.2 ξ).2⟩)
     u v g F hgi hM hFc (fun j => (hFm j).1) hFN hv hlim k h hk hh W hW Z Z' hZ hz'

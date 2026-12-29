@@ -29,7 +29,8 @@ private theorem memLp_centered_majorant {X E : Type*} [MeasurableSpace X] {μ : 
     [NormedAddCommGroup E] {r s : ℝ} (hs : 0 < s) (Λ : ℝ) {G : X → E}
     (hG : MemLp G (ENNReal.ofReal r) μ) :
     MemLp (fun x => Λ * ‖G x‖ ^ s) (ENNReal.ofReal (r / s)) μ := by
-  have hpow := hG.norm_rpow_div (ENNReal.ofReal s)
+  have hpow := hG.norm_rpow_div (q := ENNReal.ofReal s)
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [ENNReal.toReal_ofReal hs.le, ← ENNReal.ofReal_div_of_pos hs] at hpow
   exact hpow.const_mul Λ
 

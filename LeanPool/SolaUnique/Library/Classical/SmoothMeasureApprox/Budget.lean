@@ -285,7 +285,8 @@ theorem iSup_smooth_budget_eq {n : ℕ}
   have hum : Measurable u := (Lp.stronglyMeasurable _).measurable
   have hui : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (Lp.memLp (v : SobolevSpace Ω p).value).integrable (ENNReal.one_le_ofReal.2 hp.le)
-  refine le_antisymm (iSup_le fun f => Y2_integral_mul_le Ω u M hM f.val f.property.1 f.property.2) ?_
+  refine le_antisymm (iSup_le fun f => Y2_integral_mul_le Ω u M hM f.val f.property.1 f.property.2)
+      ?_
   set e := essSup (fun x => ENNReal.ofReal |u x|) (volume.restrict (Ω : Set (Fin n → ℝ)))
     with he_def
   refine le_of_forall_lt fun c hc => ?_

@@ -367,17 +367,32 @@ private theorem DF3_integrable_summand {X : Type*} [MeasurableSpace X]
     change σ * (σ * g x) = g x
     rw [← mul_assoc, hσσ, one_mul])
 
-/-- The band identity at one height `t > 0`, for a smooth `φ` with bounded values and derivative:
-the tail formulation tested with `w = h_t(u) φ` (partners `φ` on the side of `σ`, `0` on the
-other) gives `∫ φ b_t = σ ∫ h_t(T_{2t} U) φ dμd - σ ∫ h_t(u) a(x,G)·Dφ + ∫ φ dm`, where `b_t` is
-the band density; the band density times `φ` is integrable. -/
-theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+/-- An exceptional set in the domain is polar as an image of a subset of the carrier. -/
+private theorem DF3_isPolar_carrier_image {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    {p : ℝ} [Fact (1 ≤ p)] {P : (Fin n → ℝ) → Prop}
+    (h : IsPolar p {y | y ∈ (Ω : Set (Fin n → ℝ)) ∧ ¬ P y}) :
+    IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) | ¬ P x}) := by
+  refine isPolar_mono ?_ h
+  rintro _ ⟨x, hx, rfl⟩
+  exact ⟨x.property, hx⟩
+
+section DF3Identity
+
+variable {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (μ μd : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
     (μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω))
     (hd : IsCapacitaryDecomposition p Problem.dirichlet Ω hΩ μ μd μp μm)
     {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} {U : (Fin n → ℝ) → EReal}
+
+include hn Ω hΩ p hp a μ μd μp μm hd
+
+/-- The band identity at one height `t > 0`, for a smooth `φ` with bounded values and derivative:
+the tail formulation tested with `w = h_t(u) φ` (partners `φ` on the side of `σ`, `0` on the
+other) gives `∫ φ b_t = σ ∫ h_t(T_{2t} U) φ dμd - σ ∫ h_t(u) a(x,G)·Dφ + ∫ φ dm`, where `b_t` is
+the band density; the band density times `φ` is integrable. -/
+theorem DF3_identity
     (hT : IsTail hn Ω hΩ p hp a μd μp μm u G U)
     (σ : ℝ) (m : FiniteMeasure ↥(Problem.dirichlet.carrier Ω))
     (hσm : (σ = 1 ∧ m = μp) ∨ (σ = -1 ∧ m = μm))
@@ -539,7 +554,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   have htopc := fun c' hc' => (DF3_scaled_smooth hΩ hr1 hφ hc' (hbound c' hc') hDφC).2
   have hσp : |(1 + σ) / 2| ≤ 1 := by rcases hσ with rfl | rfl <;> norm_num
   have hσn : |(1 - σ) / 2| ≤ 1 := by rcases hσ with rfl | rfl <;> norm_num
-  obtain ⟨hI, -, -, -, heq⟩ := htest (w : SobolevSpace Ω p) w.2 hw_top (2 * t) ((n : ℝ) + 1)
+  obtain ⟨hI, -, -, -, heq⟩ := htest (w : SobolevSpace Ω p) w.property hw_top (2 * t) ((n : ℝ) + 1)
     (fun x => (1 + σ) / 2 * φ x) (fun x => (1 - σ) / 2 * φ x) ht2 hr
     ⟨_, hpart _ hσp⟩ ⟨_, hpart _ hσn⟩ (htopc _ hσp) (htopc _ hσn)
     (continuous_const.mul hφ.continuous).continuousOn
@@ -572,26 +587,10 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   have hae : (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x) =ᵐ[μd.variation]
       fun x => df3Ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
         (min ((2 * t : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x := by
-    have hvar : μd.variation = μd.totalVariation :=
-      (SignedMeasure.totalVariation_eq_variation μd).symm
-    have hset : Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |
-        ¬ f x = (max ((-(2 * t) : ℝ) : EReal)
-          (min ((2 * t : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal} =
-        {y | y ∈ (Ω : Set (Fin n → ℝ)) ∧
-          ¬ f y = (max ((-(2 * t) : ℝ) : EReal) (min ((2 * t : ℝ) : EReal) (U y))).toReal} := by
-      ext y
-      constructor
-      · rintro ⟨x, hx, rfl⟩
-        exact ⟨x.2, hx⟩
-      · rintro ⟨hy, hne⟩
-        exact ⟨⟨y, hy⟩, hne, rfl⟩
-    have hq : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |
-        ¬ f x = (max ((-(2 * t) : ℝ) : EReal)
-          (min ((2 * t : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal}) := by
-      rw [hset]
-      exact hfU
+    have hq := DF3_isPolar_carrier_image (P := fun y => f y =
+      (max ((-(2 * t) : ℝ) : EReal) (min ((2 * t : ℝ) : EReal) (U y))).toReal) hfU
     have hae0 := ae_of_isPolar_exception (ρ := μd.totalVariation) hd.2.1 hq
-    rw [hvar]
+    rw [← SignedMeasure.totalVariation_eq_variation μd]
     filter_upwards [hae0] with x hx
     change df3Ramp σ t (f x) * φ x = _
     rw [hx]
@@ -600,6 +599,8 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   rcases hσm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · linear_combination heq
   · linear_combination (-1 : ℝ) * heq
+
+end DF3Identity
 
 /-- For a smooth `φ` with bounded values and derivative and integrable `a(x,G)·Dφ`, the band
 integrals `∫_Ω φ b_t` converge to `∫ φ dm` as `t → ∞`: in `DF3_identity` the diffuse term tends to
@@ -652,7 +653,7 @@ theorem DF3_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨x.2, hx⟩
+        exact ⟨x.property, hx⟩
       · rintro ⟨hy, hne⟩
         exact ⟨⟨y, hy⟩, hne, rfl⟩
     have hq : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |

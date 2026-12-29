@@ -100,6 +100,28 @@ private theorem dyadic_geometric (a : ℝ) (ha : a < 0) :
   simp_rw [eq, ENNReal.tsum_mul_left]
   exact ENNReal.mul_lt_top (hr.trans (by simp)) (tsum_geometric_lt_top.mpr hr)
 
+private theorem dyadic_rpow (p : ℝ) (i : ℕ) :
+    ((2 : ℝ) ^ (i + 1)) ^ (1 / (2 * p)) = (2 : ℝ) ^ (((i : ℝ) + 1) / (2 * p)) := by
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2), Nat.cast_add, Nat.cast_one]
+  congr 1
+  ring
+
+private theorem dyadic_remainder_sum {C : ℝ} (hC : 0 ≤ C) {w : ℕ → ℝ} (hw : ∀ i, 0 ≤ w i)
+    (hsum : (∑' i, ENNReal.ofReal (w i)) < ⊤) :
+    (∑' i : ℕ, ENNReal.ofReal (C * (((2 : ℝ) ^ (i + 1)) ^ (-1 / 2 : ℝ) +
+      ((2 : ℝ) ^ (i + 1)) ^ (-1 : ℝ) + w i))) < ⊤ := by
+  have he (i : ℕ) : ENNReal.ofReal
+      (C * (((2 : ℝ) ^ (i + 1)) ^ (-1 / 2 : ℝ) + ((2 : ℝ) ^ (i + 1)) ^ (-1 : ℝ) + w i)) =
+      ENNReal.ofReal C * (ENNReal.ofReal (((2 : ℝ) ^ (i + 1)) ^ (-1 / 2 : ℝ)) +
+        ENNReal.ofReal (((2 : ℝ) ^ (i + 1)) ^ (-1 : ℝ)) + ENNReal.ofReal (w i)) := by
+    have := hw i
+    rw [ENNReal.ofReal_mul hC, ENNReal.ofReal_add (by positivity) (by positivity),
+      ENNReal.ofReal_add (by positivity) (by positivity)]
+  simp_rw [he, ENNReal.tsum_mul_left, tsum_add]
+  exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+    (ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr
+      ⟨dyadic_geometric _ (by norm_num), dyadic_geometric _ (by norm_num)⟩, hsum⟩)
+
 /-- `lem:integr#step1`: the weighted remainder satisfies
 `(eq:dyadic)` on each compact and belongs to `L¹(K)`. The recession modulus is fixed. -/
 theorem lem_integr.step1 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
@@ -269,29 +291,14 @@ theorem lem_integr.step1 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) 
     | zero => norm_num at hj'; linarith [hx.2.2.1]
     | succ i =>
       exact mem_iUnion.mpr ⟨i, hj, by simpa only [H, pow_succ'] using hj'⟩
-  have hωpow (i : ℕ) : H i ^ (1 / (2 * p)) = (2 : ℝ) ^ (((i : ℝ) + 1) / (2 * p)) := by
-    dsimp [H]
-    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2), Nat.cast_add,
-      Nat.cast_one]
-    congr 1
-    ring
+  have hωpow (i : ℕ) : H i ^ (1 / (2 * p)) = (2 : ℝ) ^ (((i : ℝ) + 1) / (2 * p)) := dyadic_rpow p i
   have hωsum : (∑' i : ℕ, ENNReal.ofReal (ω (H i ^ (1 / (2 * p))) ^ q)) < ⊤ := by
     simp_rw [hωpow]
     exact hSeries.1.trans_lt hSeries.2
   have hsum : (∑' i : ℕ, ENNReal.ofReal
-      (C * (H i ^ (-1 / 2 : ℝ) + H i ^ (-1 : ℝ) + ω (H i ^ (1 / (2 * p))) ^ q))) < ⊤ := by
-    have he (i : ℕ) : ENNReal.ofReal
-        (C * (H i ^ (-1 / 2 : ℝ) + H i ^ (-1 : ℝ) + ω (H i ^ (1 / (2 * p))) ^ q)) =
-        ENNReal.ofReal C * (ENNReal.ofReal (H i ^ (-1 / 2 : ℝ)) +
-          ENNReal.ofReal (H i ^ (-1 : ℝ)) + ENNReal.ofReal (ω (H i ^ (1 / (2 * p))) ^ q)) := by
-      have hHi : 0 ≤ H i := zero_le_one.trans (hH i)
-      have hw : 0 ≤ ω (H i ^ (1 / (2 * p))) := hω _ (Real.one_le_rpow (hH i) (by positivity))
-      rw [ENNReal.ofReal_mul hC, ENNReal.ofReal_add (by positivity) (by positivity),
-        ENNReal.ofReal_add (by positivity) (by positivity)]
-    simp_rw [he, ENNReal.tsum_mul_left, tsum_add]
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-      (ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr
-        ⟨dyadic_geometric _ (by norm_num), dyadic_geometric _ (by norm_num)⟩, hωsum⟩)
+      (C * (H i ^ (-1 / 2 : ℝ) + H i ^ (-1 : ℝ) + ω (H i ^ (1 / (2 * p))) ^ q))) < ⊤ :=
+    dyadic_remainder_sum hC
+      (fun i => Real.rpow_nonneg (hω _ (Real.one_le_rpow (hH i) (by positivity))) q) hωsum
   have hpos : ∀ᵐ x ∂volume.restrict K, 0 ≤ R x := by
     filter_upwards [ae_mono hμ' hset.ae_bounds] with x hx
     exact div_nonneg

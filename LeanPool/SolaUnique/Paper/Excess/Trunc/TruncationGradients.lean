@@ -90,7 +90,7 @@ private theorem truncMedian {X : Type*} [MeasurableSpace X] (dx : Measure X) [Is
     exact hH.not_ge (hz ▸ ht)⟩
   let c := sInf A
   refine ⟨c, ?_, ?_⟩
-  · let S := fun r : {r : ℚ // c < (r : ℝ)} => {x | (r.1 : ℝ) < f x}
+  · let S := fun r : {r : ℚ // c < (r : ℝ)} => {x | (r.val : ℝ) < f x}
     have hS : ⋃ r, S r = {x | c < f x} := by
       ext x
       simp only [Set.mem_iUnion, Set.mem_ofPred_eq, S]
@@ -118,7 +118,7 @@ private theorem truncMedian {X : Type*} [MeasurableSpace X] (dx : Measure X) [Is
       exact (ENNReal.add_le_add_iff_left (ne_top_of_le_ne_top (measure_ne_top dx _)
         ENNReal.half_le_self)).1 hsum
     exact (measure_mono (fun _ hx => htr.le.trans_lt hx)).trans ht
-  · let S := fun r : {r : ℚ // (r : ℝ) < c} => {x | f x ≤ (r.1 : ℝ)}
+  · let S := fun r : {r : ℚ // (r : ℝ) < c} => {x | f x ≤ (r.val : ℝ)}
     have hS : ⋃ r, S r = {x | f x < c} := by
       ext x
       simp only [Set.mem_iUnion, Set.mem_ofPred_eq, S]
@@ -350,6 +350,71 @@ private theorem uniform_truncation_gradient_bound {n : ℕ} (P : Problem)
       |>.trans_eq (mul_comm _ _)
   exact heLp
 
+/-- A bound for the smooth tests by their supremum has a nonnegative constant: use a nonzero
+nonnegative test. -/
+private theorem nonneg_of_smoothTest_bound {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (hΩ : (Ω : Set (Fin n → ℝ)).Nonempty) {M₀ : ℝ}
+    {I : ((Fin n → ℝ) → ℝ) → ℝ}
+    (hI : ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
+      |I φ| ≤ M₀ * (⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x|)) : 0 ≤ M₀ := by
+  by_contra! hneg
+  obtain ⟨x₀, hx₀⟩ := hΩ
+  obtain ⟨φ, hφ, hφc, hφs, _, U, _, hU, _, hφx⟩ :=
+    exists_smooth_cutoff_eq_one Ω.isOpen (isCompact_singleton (x := x₀))
+      (Set.singleton_subset_iff.2 hx₀)
+  have htest : P.IsSmoothTest Ω φ := by
+    cases P
+    · exact ⟨hφ, hφc, hφs⟩
+    · exact hφ
+  have hpos : 0 < ⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x| := by
+    have hsub : (Set.range fun x : ↥(Ω : Set (Fin n → ℝ)) => |φ x|) ⊆
+        Set.range (fun x => |φ x|) := by
+      rintro r ⟨x, rfl⟩
+      exact ⟨x.1, rfl⟩
+    have hb : BddAbove (Set.range fun x : ↥(Ω : Set (Fin n → ℝ)) => |φ x|) :=
+      (hφ.continuous.abs.bddAbove_range_of_hasCompactSupport hφc.abs).mono hsub
+    have h1 := le_ciSup hb (⟨x₀, hx₀⟩ : ↥(Ω : Set (Fin n → ℝ)))
+    exact zero_lt_one.trans_le (by simpa [hφx x₀ (hU (Set.mem_singleton _))] using h1)
+  exact (not_le_of_gt (mul_neg_of_neg_of_pos hneg hpos)) ((abs_nonneg _).trans (hI φ htest))
+
+/-- The part of an `Lˢ` function where `|u|` is large tends to zero in norm. -/
+private theorem tendsto_eLpNorm_tail {n : ℕ} {μ : Measure (Fin n → ℝ)} {u : (Fin n → ℝ) → ℝ}
+    (hu : AEMeasurable u μ) {Z : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} {s : ℝ} (hs0 : 0 < s)
+    (hZ : MemLp Z (ENNReal.ofReal s) μ) :
+    Tendsto (fun k : ℝ => eLpNorm
+      (fun x => if |u x| < k then (0 : EuclideanSpace ℝ (Fin n)) else -Z x)
+        (ENNReal.ofReal s) μ) atTop (𝓝 0) := by
+  let F := fun (k : ℝ) (x : Fin n → ℝ) => if |u x| < k then (0 : EuclideanSpace ℝ (Fin n))
+      else -Z x
+  have hFa (k : ℝ) : AEStronglyMeasurable (F k) μ := by
+    have hF : F k = {x | ¬ (|u x| < k)}.indicator (-Z) := by
+      funext x
+      by_cases h : |u x| < k <;> simp [F, Set.indicator, h]
+    rw [hF]
+    exact hZ.aestronglyMeasurable.neg.indicator₀
+      (nullMeasurableSet_lt (continuous_abs.measurable.comp_aemeasurable hu)
+        aemeasurable_const).compl
+  have hF0 : Tendsto (fun k : ℝ => ∫⁻ x, ‖F k x‖ₑ ^ s ∂μ) atTop (𝓝 0) := by
+    have hFin := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
+      (ENNReal.ofReal_pos.2 hs0).ne' ENNReal.ofReal_ne_top hZ.eLpNorm_lt_top
+    rw [ENNReal.toReal_ofReal hs0.le] at hFin
+    have hlim := tendsto_lintegral_filter_of_dominated_convergence' (l := (atTop : Filter ℝ))
+      (fun x => ‖Z x‖ₑ ^ s) (Eventually.of_forall fun k => (hFa k).eNorm.pow_const s)
+      (Eventually.of_forall fun k => Eventually.of_forall fun x => ?_)
+      hFin.ne (f := fun _ => 0) ?_
+    · simpa only [lintegral_zero] using hlim
+    · dsimp [F]
+      split <;> simp [ENNReal.zero_rpow_of_pos hs0]
+    · exact Eventually.of_forall fun x => tendsto_const_nhds.congr'
+        (by filter_upwards [eventually_gt_atTop |u x|] with k hk
+            simp [F, hk, ENNReal.zero_rpow_of_pos hs0])
+  have hnorm := ((ENNReal.continuous_rpow_const (y := 1 / s)).tendsto 0).comp hF0
+  rw [ENNReal.zero_rpow_of_pos (by positivity)] at hnorm
+  refine hnorm.congr fun k => ?_
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.2 hs0).ne'
+    ENNReal.ofReal_ne_top (hFa k), ENNReal.toReal_ofReal hs0.le]
+  rfl
+
 /-- `lem:trunc#truncation-gradients`: linear energy, compatibility, a uniform subcritical gradient
 bound and strong convergence. -/
 theorem lem_trunc.truncation_gradients {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
@@ -453,28 +518,8 @@ theorem lem_trunc.truncation_gradients {n : ℕ} (P : Problem) (Ω : Topological
     filter_upwards [hC] with x hx
     simpa only [norm_ofLp_eq_len] using hx (WithLp.ofLp ((wk k).grad x))
   have hM : 0 ≤ M₀ := by
-    by_contra! hneg
-    -- A nonzero nonnegative smooth test forces the bound to be nonnegative.
-    obtain ⟨x₀, hx₀⟩ := _hΩc.nonempty
-    obtain ⟨φ, hφ, hφc, hφs, _, U, _, hU, _, hφx⟩ :=
-      exists_smooth_cutoff_eq_one Ω.isOpen (isCompact_singleton (x := x₀))
-        (Set.singleton_subset_iff.2 hx₀)
-    have htest : P.IsSmoothTest Ω φ := by
-      cases P
-      · exact ⟨hφ, hφc, hφs⟩
-      · exact hφ
     obtain ⟨w, _, hw⟩ := _hT 1 zero_lt_one
-    have hpos : 0 < ⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x| := by
-      have hsub : (Set.range fun x : ↥(Ω : Set (Fin n → ℝ)) => |φ x|) ⊆
-          Set.range (fun x => |φ x|) := by
-        rintro r ⟨x, rfl⟩
-        exact ⟨x.1, rfl⟩
-      have hb : BddAbove (Set.range fun x : ↥(Ω : Set (Fin n → ℝ)) => |φ x|) :=
-        (hφ.continuous.abs.bddAbove_range_of_hasCompactSupport hφc.abs).mono hsub
-      have h1 := le_ciSup hb (⟨x₀, hx₀⟩ : ↥(Ω : Set (Fin n → ℝ)))
-      exact zero_lt_one.trans_le (by simpa [hφx x₀ (hU (Set.mem_singleton _))] using h1)
-    exact (not_le_of_gt (mul_neg_of_neg_of_pos hneg hpos))
-      ((abs_nonneg _).trans (hw φ htest).2)
+    exact nonneg_of_smoothTest_bound _hΩc.nonempty fun φ hφ => (hw φ hφ).2
   have hpair (k l : ℝ) (hk : 0 < k) (hkl : k < l) :
       (wk k).grad =ᵐ[dx] fun x => if |u x| < k then (wk l).grad x else 0 := by
     have hl := hk.trans hkl
@@ -559,45 +604,16 @@ theorem lem_trunc.truncation_gradients {n : ℕ} (P : Problem) (Ω : Topological
       Lp.eLpNorm_le_of_ae_tendsto (Eventually.of_forall fun j => hC' (levels j) (hlevels j))
         (fun j => Lp.aestronglyMeasurable (wk (levels j)).grad) hMeasE hseq
     have hMemE : MemLp ZE (ENNReal.ofReal s) dx := by
-      exact hEnorm.trans_lt ENNReal.ofReal_lt_top
+      exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (zero_lt_one.trans_le hs))).2
+        (hEnorm.trans_lt ENNReal.ofReal_lt_top)
     refine ⟨hMemE, fun V hV => ?_⟩
-    have hs0 : 0 < s := by linarith
-    let F := fun (k : ℝ) (x : Fin n → ℝ) => if |u x| < k then (0 : EuclideanSpace ℝ (Fin n))
-        else -ZE x
-    have hFa (k : ℝ) : AEStronglyMeasurable (F k) dx := by
-      have hF : F k = {x | ¬ (|u x| < k)}.indicator (-ZE) := by
-        funext x
-        by_cases h : |u x| < k <;> simp [F, Set.indicator, h]
-      rw [hF]
-      exact hMemE.aestronglyMeasurable.neg.indicator₀
-        (nullMeasurableSet_lt (continuous_abs.measurable.comp_aemeasurable _hu.aemeasurable)
-          aemeasurable_const).compl
-    have hF0 : Tendsto (fun k : ℝ => ∫⁻ x, ‖F k x‖ₑ ^ s ∂dx) atTop (𝓝 0) := by
-      have hFin := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-        (ENNReal.ofReal_pos.2 hs0).ne' ENNReal.ofReal_ne_top hMemE.eLpNorm_lt_top
-      rw [ENNReal.toReal_ofReal hs0.le] at hFin
-      have hlim := tendsto_lintegral_filter_of_dominated_convergence' (l := (atTop : Filter ℝ))
-        (fun x => ‖ZE x‖ₑ ^ s) (Eventually.of_forall fun k => (hFa k).eNorm.pow_const s)
-        (Eventually.of_forall fun k => Eventually.of_forall fun x => ?_)
-        hFin.ne (f := fun _ => 0) ?_
-      · simpa only [lintegral_zero] using hlim
-      · dsimp [F]
-        split <;> simp [ENNReal.zero_rpow_of_pos hs0]
-      · exact Eventually.of_forall fun x => tendsto_const_nhds.congr'
-          (by filter_upwards [eventually_gt_atTop |u x|] with k hk
-              simp [F, hk, ENNReal.zero_rpow_of_pos hs0])
-    have hnorm := ((ENNReal.continuous_rpow_const (y := 1 / s)).tendsto 0).comp hF0
-    rw [ENNReal.zero_rpow_of_pos (by positivity)] at hnorm
-    refine hnorm.congr' ?_
+    refine (tendsto_eLpNorm_tail _hu.aemeasurable (by linarith) hMemE).congr' ?_
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with k hk
-    have heq : (fun x => (V k).grad x - ZE x) =ᵐ[dx] F k := by
-      filter_upwards [hZ k hk (V k) (hV k hk)] with x hx
-      rw [hx]
-      by_cases h : |u x| < k <;> simp [F, h]
-    rw [eLpNorm_congr_ae heq,
-      eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.2 hs0).ne'
-        ENNReal.ofReal_ne_top (hFa k), ENNReal.toReal_ofReal hs0.le]
-    rfl
+    refine eLpNorm_congr_ae ?_
+    filter_upwards [hZ k hk (V k) (hV k hk)] with x hx
+    change _ = (V k).grad x - ZE x
+    rw [hx]
+    by_cases h : |u x| < k <;> simp [h]
 
 end PLaplace.Paper
 

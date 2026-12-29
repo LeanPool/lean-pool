@@ -71,7 +71,7 @@ private theorem zero_pairing_of_cutoff
     by_cases h : χ x = 1
     · simp [h]
     · simp [hx' h]
-  let w (j : ℕ) : ↥(zeroTraceSubspace Ω p) := ⟨M (z j), hMzero (z j).2⟩
+  let w (j : ℕ) : ↥(zeroTraceSubspace Ω p) := ⟨M (z j), hMzero (z j).property⟩
   have hwlim : Tendsto w atTop (𝓝 φ) := by
     apply tendsto_subtype_rng.2
     change Tendsto (fun j => M (z j)) atTop (𝓝 (φ : SobolevSpace Ω p))

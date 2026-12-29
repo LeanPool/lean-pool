@@ -227,6 +227,35 @@ private theorem comap_ball_test {n : ℕ} {Q B : TopologicalSpace.Opens (Fin n �
   rw [hm.1, hm.2, comap_ball_parts hBQ, comap_ball_parts hBQ]
   rfl
 
+private theorem jordan_comap_zero {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
+    {a : SignedMeasure (Fin n → ℝ)} {pos neg : Measure Q}
+    (hz : pos = a.toJordanDecomposition.posPart.comap (Subtype.val : Q → (Fin n → ℝ)) ∧
+      neg = a.toJordanDecomposition.negPart.comap (Subtype.val : Q → (Fin n → ℝ)))
+    (ha : a = 0) : pos = 0 ∧ neg = 0 := by
+  subst a
+  simpa only [SignedMeasure.toJordanDecomposition_zero, JordanDecomposition.zero_posPart,
+    JordanDecomposition.zero_negPart, Measure.comap_zero] using hz
+
+/-- If the signed measure `a` is `d` or `-d` for a positive measure `d`, then one of the
+restricted Jordan parts of `a` vanishes and the other one is the restriction of `d`. -/
+private theorem jordan_comap_signed {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
+    {a : SignedMeasure (Fin n → ℝ)} {d : Measure (Fin n → ℝ)} [IsFiniteMeasure d]
+    {s : Prop} [Decidable s] (ha : a = if s then d.toSignedMeasure else -d.toSignedMeasure)
+    {pos neg : Measure Q}
+    (hz : pos = a.toJordanDecomposition.posPart.comap (Subtype.val : Q → (Fin n → ℝ)) ∧
+      neg = a.toJordanDecomposition.negPart.comap (Subtype.val : Q → (Fin n → ℝ))) :
+    (if s then neg else pos) = 0 ∧
+      (if s then pos else neg) = d.comap (Subtype.val : Q → (Fin n → ℝ)) := by
+  have hd := Radon.toJordan_nonnegative d
+  obtain ⟨hpos, hneg⟩ := hz
+  by_cases hs : s
+  · simp [ha, hs, hd.2] at hneg
+    simp [ha, hs, hd.1] at hpos
+    simpa [hs] using And.intro hneg hpos
+  · simp [ha, hs, SignedMeasure.toJordanDecomposition_neg, hd.2] at hpos
+    simp [ha, hs, SignedMeasure.toJordanDecomposition_neg, hd.1] at hneg
+    simpa [hs] using And.intro hpos hneg
+
 private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin (k + 1) → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin (k + 1) → ℝ))) (hΩL : IsLipschitzDomain (Ω : Set (Fin (k +
@@ -294,13 +323,8 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
   have hαR (ι : Fin I) (j : ℕ) :
       (α ι j).restrict A₀ = (μZ.restrict A₀).withDensityᵥ (fun x : Z => f ι j x) :=
     Radon.density_restrict (hfi ι j) hA₀
-  have hZero (a : SignedMeasure X) (z : Radon.LocalSigned Q)
-      (hz : z.pos = a.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
-        z.neg = a.toJordanDecomposition.negPart.comap (Subtype.val : Q → X))
-      (ha : a = 0) : z.pos = 0 ∧ z.neg = 0 := by
-    subst a
-    simpa only [SignedMeasure.toJordanDecomposition_zero, JordanDecomposition.zero_posPart,
-      JordanDecomposition.zero_negPart, Measure.comap_zero] using hz
+  have hEmb : MeasurableEmbedding (Subtype.val : Q → X) :=
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   have hOff (l : Fin 4) (hl : Disjoint O (Subtype.val '' K l)) :
       (lam l : Measure Z).restrict A₀ = 0 := by
     apply Measure.restrict_eq_zero.mpr
@@ -326,7 +350,6 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
       simp
     obtain ⟨m₀, hfin, hm₀⟩ := fold_unsigned hO (lam i : Measure Z)
     let _ : IsFiniteMeasure m₀ := hfin
-    have hposneg := Radon.toJordan_nonnegative m₀
     have hsign (ι : Fin I) (j : ℕ) :
         0 ≤ᵐ[μZ.restrict A₀] (fun x : Z => separationSign i * f ι j (x : X)) := by
       filter_upwards [ae_restrict_of_ae (hLift ((hf ι).sign i j)), ae_restrict_mem hA₀] with x
@@ -370,25 +393,12 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
         rw [hSep, hsignR, negative_unit_smul, VectorMeasure.restrict_neg,
           Measure.toSignedMeasure_restrict_eq_restrict_toSignedMeasure (lam i : Measure Z) A₀ hA₀]
     have hM : (if i = 0 ∨ i = 2 then m.neg else m.pos) = 0 ∧
-        (if i = 0 ∨ i = 2 then m.pos else m.neg) = m₀.comap (Subtype.val : Q → X) := by
-      obtain ⟨hpos, hneg⟩ := hm'
-      change m.pos = ζ₀.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) at hpos
-      change m.neg = ζ₀.toJordanDecomposition.negPart.comap (Subtype.val : Q → X) at hneg
-      by_cases hs : i = 0 ∨ i = 2
-      · simp [hmSign, hs, hposneg.2] at hneg
-        simp [hmSign, hs, hposneg.1] at hpos
-        simpa [hs] using And.intro hneg hpos
-      · simp [hmSign, hs, SignedMeasure.toJordanDecomposition_neg, hposneg.2] at hpos
-        simp [hmSign, hs, SignedMeasure.toJordanDecomposition_neg, hposneg.1] at hneg
-        simpa [hs] using And.intro hpos hneg
+        (if i = 0 ∨ i = 2 then m.pos else m.neg) = m₀.comap (Subtype.val : Q → X) :=
+      jordan_comap_signed hmSign hm'
     refine ⟨fun ι j => ?_, hM.1, ?_, ?_⟩
     · obtain ⟨d, hd, hdeq⟩ := hdata ι j
       let _ : IsFiniteMeasure d := hd
-      have hn := (Radon.toJordan_nonnegative d).2
-      obtain ⟨hpos, hneg⟩ := hSeq' ι j
-      by_cases hs : i = 0 ∨ i = 2
-      · simpa [hdeq, hs, hn] using hneg
-      · simpa [hdeq, hs, hn, SignedMeasure.toJordanDecomposition_neg] using hpos
+      exact (jordan_comap_signed hdeq (hSeq' ι j)).1
     · intro hd F hF hpol
       have hFT : (foldMeasure Ω Ψ O hO (lam i : Measure Z).toSignedMeasure).totalVariation
           (Subtype.val '' F : Set X) = 0 := by
@@ -397,8 +407,6 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
         rw [SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure]
         exact measure_mono_null inter_subset_left (hsep.diffuse i hd S hS hSpos)
       rw [hm₀, SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure] at hFT
-      have hEmb : MeasurableEmbedding (Subtype.val : Q → X) :=
-        MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
       rw [hM.2, hEmb.comap_apply]
       exact hFT
     · intro hp'
@@ -410,8 +418,6 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
       let Y : Set Q := Subtype.val ⁻¹' F
       refine ⟨Y, measurable_subtypeVal hF, isPolar_mono (image_preimage_subset _ _) hFp, ?_⟩
       rw [hm₀, SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure] at hF0
-      have hEmb : MeasurableEmbedding (Subtype.val : Q → X) :=
-        MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
       rw [hM.2, hEmb.comap_apply]
       exact measure_mono_null (by rintro x ⟨y, hy, rfl⟩; exact hy) hF0
   · have hDis (l : Fin 4) : Disjoint O (Subtype.val '' K l) := by
@@ -430,7 +436,7 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
       refine Finset.sum_eq_zero fun l _ => ?_
       rw [Measure.toSignedMeasure_congr (hOff l (hDis l))]
       simp
-    obtain ⟨hpos, hneg⟩ := hZero ζ₀ m hm' (fold_zero hO h0)
+    obtain ⟨hpos, hneg⟩ := jordan_comap_zero hm' (fold_zero hO h0)
     refine ⟨hpos, hneg, Filter.eventually_all.mpr fun ι => ?_⟩
     have hδ : 0 < δ := by
       dsimp only [δ]
@@ -440,7 +446,7 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
         (ne_top_of_le_ne_top ENNReal.one_ne_top (min_le_right _ _))) (by norm_num)
     obtain ⟨J, hJ⟩ := (hf ι).support δ hδ
     filter_upwards [eventually_ge_atTop J] with j hj
-    apply hZero (ζ ι j) (mSeq ι j) (hSeq' ι j)
+    apply jordan_comap_zero (hSeq' ι j)
     apply fold_zero hO
     rw [hαR]
     have hzero : (fun x : Z => f ι j (x : X)) =ᵐ[μZ.restrict A₀] 0 := by

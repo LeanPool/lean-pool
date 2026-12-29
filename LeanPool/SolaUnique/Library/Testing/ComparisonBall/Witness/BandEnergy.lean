@@ -317,7 +317,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
   -- Where `w > λ`, the potential exceeds `λ/L`.
   have hgt : ∀ y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))), (lam : EReal) < w y →
       ENNReal.ofReal (lam / L) < wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r :=
-    fun y hy => KB2_lt_wolff hL₀ (by linarith) hLpos hL₀L hCL hlam (hup y y.2) hy
+    fun y hy => KB2_lt_wolff hL₀ (by linarith) hLpos hL₀L hCL hlam (hup y y.property) hy
   set S := {y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) | ENNReal.ofReal (lam / L) <
     wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r} with hSdef
   set T := toMeasurable (μ.restrict Eᶜ) S with hTdef
@@ -331,7 +331,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
         (subset_toMeasurable (μ.restrict Eᶜ) S (show y ∈ S from hgt y hwy))]
       exact KB2_ramp_le _ _
     · have h0 : 0 ≤ min (w y) ((2 * lam : ℝ) : EReal) :=
-        le_min (hnn y y.2) (EReal.coe_nonneg.2 hk2.le)
+        le_min (hnn y y.property) (EReal.coe_nonneg.2 hk2.le)
       have h1 : min (w y) ((2 * lam : ℝ) : EReal) ≤ (lam : EReal) :=
         (min_le_left _ _).trans (not_lt.1 hwy)
       have h2 : (min (w y) ((2 * lam : ℝ) : EReal)).toReal ≤ lam := by
@@ -368,7 +368,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
       by_contra htop
       have hw : w y = ⊤ := top_le_iff.1 (not_lt.1 htop)
       apply hyS
-      have h := hup y y.2
+      have h := hup y y.property
       rw [hw, top_le_iff, EReal.coe_ennreal_eq_top_iff, ENNReal.add_eq_top] at h
       rcases h with h | h
       · exact absurd h ENNReal.ofReal_ne_top

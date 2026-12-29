@@ -54,7 +54,7 @@ theorem DE1_lintegral_le_of_ae_supp {n : ℕ} {E : Type*} [NormedAddCommGroup E]
 /-- The gradient norm of a Sobolev element is at most its graph norm. -/
 theorem DE1_norm_grad_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : ‖w.grad‖ ≤ ‖w‖ :=
-  WithLp.norm_snd_le (x := w.1)
+  WithLp.norm_snd_le (x := w.val)
 
 /-- The `Lᵖ` seminorm of an `Lᵖ` element bounded in norm by `M`. -/
 theorem DE1_eLpNorm_le {n : ℕ} {E : Type*} [NormedAddCommGroup E] {p : ℝ}

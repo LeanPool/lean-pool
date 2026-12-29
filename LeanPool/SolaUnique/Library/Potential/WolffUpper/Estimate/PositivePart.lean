@@ -152,7 +152,7 @@ theorem WU2_posPart_approx {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
       w.value =ᵐ[volume.restrict (B : Set (Fin n → ℝ))] φ ∧
       (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (B : Set (Fin n → ℝ))]
         fun x i => fderiv ℝ φ x (Pi.single i 1)} : Submodule ℝ (SobolevSpace B p)) :
-        Set (SobolevSpace B p)) := w.2
+        Set (SobolevSpace B p)) := w.property
   obtain ⟨s, hsS, hslim⟩ := mem_closure_iff_seq_limit.1 h0
   choose φ hφ hφc hφB hsv hsg using fun j => PLaplace.span_smoothTests_dense_zeroTrace (hsS j)
   choose z hzv hzn using fun j =>
@@ -291,13 +291,13 @@ theorem WU2_exists_posPart_grad {n : ℕ} {B : TopologicalSpace.Opens (Fin n →
         (Measure.restrict_mono (subset_closure.trans hVB) le_rfl),
       fun V _ hVB => ((PLaplace.memLp_gradField t).sub hDgL).mono_measure
         (Measure.restrict_mono (subset_closure.trans hVB) le_rfl), ?_⟩
-    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.2
+    have h0 : HasWeakGradient B (⇑t.value) (fun x i => t.grad x i) := t.property
     exact PLaplace.hasWeakGradient_sub h0 hgw
   have J1 := PLaplace.posPart_locJet hp hjet 0
   have hθ : HasWeakGradient B (fun x => max (t.value x - g x - 0) 0)
       (fun x i => (z1 : SobolevSpace B p).grad x i) := by
     have h0 : HasWeakGradient B (⇑(z1 : SobolevSpace B p).value)
-        (fun x i => (z1 : SobolevSpace B p).grad x i) := (z1 : SobolevSpace B p).2
+        (fun x i => (z1 : SobolevSpace B p).grad x i) := (z1 : SobolevSpace B p).property
     exact PLaplace.hasWeakGradient_congr_ae_coord h0 hval (ae_of_all _ fun _ _ => rfl)
   have hl1 : LocallyIntegrableOn (fun x i => (z1 : SobolevSpace B p).grad x i)
       (B : Set (Fin n → ℝ)) volume :=
@@ -324,8 +324,8 @@ theorem WU2_grad_ae_eq_of_value {n : ℕ} {B : TopologicalSpace.Opens (Fin n →
   have hp1' : (1 : ENNReal) ≤ ENNReal.ofReal p := by
     simpa using ENNReal.ofReal_le_ofReal (Fact.out : (1 : ℝ) ≤ p)
   have h1 : HasWeakGradient B (⇑u₂.value) (fun x i => u₁.grad x i) :=
-    PLaplace.hasWeakGradient_congr_ae_coord u₁.2 h (ae_of_all _ fun _ _ => rfl)
-  have key := PLaplace.ae_eq_of_hasWeakGradient h1 u₂.2
+    PLaplace.hasWeakGradient_congr_ae_coord u₁.property h (ae_of_all _ fun _ _ => rfl)
+  have key := PLaplace.ae_eq_of_hasWeakGradient h1 u₂.property
     (IntegrableOn.locallyIntegrableOn ((PLaplace.memLp_gradField u₁).integrable hp1'))
     (IntegrableOn.locallyIntegrableOn ((PLaplace.memLp_gradField u₂).integrable hp1'))
   simp only [inf_idem] at key
@@ -410,7 +410,7 @@ theorem WU2_flux_nonpos {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {
     have hgw : HasWeakGradient B (fun x => max (φ j x - 0) 0)
         (fun x i => ((zs j : zeroTraceSubspace B p) : SobolevSpace B p).grad x i) :=
       PLaplace.hasWeakGradient_congr_ae_coord ((zs j : zeroTraceSubspace B p) : SobolevSpace B
-          p).2 hval
+          p).property hval
         (ae_of_all _ fun _ _ => rfl)
     have key := PLaplace.ae_eq_of_hasWeakGradient hgw J.2.2
       (IntegrableOn.locallyIntegrableOn ((PLaplace.memLp_gradField _).integrable hp1'))

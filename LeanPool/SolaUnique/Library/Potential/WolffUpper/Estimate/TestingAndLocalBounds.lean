@@ -251,8 +251,9 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
   have hmolL : ∀ j, MemLp ((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ)
       (ENNReal.ofReal p) volume := by
     intro j
-    exact memLp_iff.2 <| lt_of_le_of_lt (eLpNorm_mollify_le hp1 ENNReal.ofReal_ne_top (ρ j)
-      hΨ.aestronglyMeasurable) hΨ.eLpNorm_lt_top
+    exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+      lt_of_le_of_lt (eLpNorm_mollify_le hp1 ENNReal.ofReal_ne_top (ρ j)
+        hΨ.aestronglyMeasurable) hΨ.eLpNorm_lt_top
   have hILj : ∀ j, Integrable (fun x => dot (b x (Gh x))
       (((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ) x))
       (volume.restrict L) := fun j => PLaplace.integrable_dot hBL ((hmolL j).restrict _)

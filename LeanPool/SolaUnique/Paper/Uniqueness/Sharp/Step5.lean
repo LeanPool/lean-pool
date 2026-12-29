@@ -86,7 +86,8 @@ private theorem flux_lp_at_limit {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
   have hG := (hu r hr hrl).2.1
   let E := (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap
   have hE := E.comp_memLp' hG
-  have hPow := hE.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hPow := hE.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   have hPow' : MemLp (fun x => len (Du x) ^ (p - 1)) (ENNReal.ofReal q) m := by
     rw [ENNReal.toReal_ofReal hp0.le, ← ENNReal.ofReal_div_of_pos hp0] at hPow
     have hre : r / (p - 1) = q := mul_div_cancel_right₀ q hp0.ne'

@@ -125,7 +125,7 @@ theorem DR1_norm_rpow_split (hp : 1 < p) {Ω : TopologicalSpace.Opens (Fin n →
     (w : SobolevSpace Ω p) : ‖w‖ ^ p = ‖w.value‖ ^ p + ‖w.grad‖ ^ p := by
   have hp0 : 0 < p := by linarith
   have hpt : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal hp0.le
-  have h := WithLp.prod_norm_eq_add (p := ENNReal.ofReal p) (by rw [hpt]; exact hp0) w.1
+  have h := WithLp.prod_norm_eq_add (p := ENNReal.ofReal p) (by rw [hpt]; exact hp0) w.val
   rw [hpt] at h
   have h' : ‖w‖ = (‖w.value‖ ^ p + ‖w.grad‖ ^ p) ^ (1 / p) := h
   rw [h', one_div, Real.rpow_inv_rpow (by positivity) hp0.ne']
@@ -159,7 +159,7 @@ theorem DR1_exists_max (hp : 1 < p)
   let e := EuclideanSpace.equiv (Fin n) ℝ
   have hd : MemSobolev (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p Fact.out ⇑d.value
       (fun x => WithLp.ofLp (d.grad x)) :=
-    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp' (Lp.memLp _), d.2⟩
+    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp' (Lp.memLp _), d.property⟩
   set F : ℝ → ℝ := fun t => max t 0 with hFdef
   have hF : LipschitzWith 1 F := LipschitzWith.of_dist_le_mul fun a b => by
     simpa [F, Real.dist_eq] using abs_max_sub_max_le_abs a b 0
@@ -713,7 +713,7 @@ theorem DR1_ae_of_qe (hp : 1 < p) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (P₀ := fun x => P (x : Fin n → ℝ))
     (isPolar_of_subset hq (by
       rintro _ ⟨x, hx, rfl⟩
-      exact ⟨x.2, hx⟩))
+      exact ⟨x.property, hx⟩))
 
 /-- The restriction to `Ω` of a quasi continuous representative of a zero extension. -/
 theorem DR1_rep_restrict {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (w : zeroTraceSubspace Ω p)
@@ -991,7 +991,7 @@ theorem DR1_grad_eq_on {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       (fun x => WithLp.ofLp (w.grad x) - Gq x) :=
     ⟨((Lp.memLp w.value).mono_exponent h1p).sub (hGq.1.mono_exponent h1r),
       (hgw.mono_exponent h1p).sub (hGq.2.1.mono_exponent h1r),
-      DR1_hasWeakGradient_sub w.2 hGq.2.2⟩
+      DR1_hasWeakGradient_sub w.property hGq.2.2⟩
   filter_upwards [DR1_grad_eq_zero hS, hA] with x h0 hx hAx
   exact sub_eq_zero.1 (h0 (sub_eq_zero.2 (hx hAx)))
 
@@ -1028,7 +1028,8 @@ theorem DR1_integrable_flux {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (hp : 
       (volume.restrict (Ω : Set (Fin n → ℝ))) := (Lp.memLp w.grad).norm
   have hv : MemLp (fun x => ‖v.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have := (Lp.memLp v.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have := (Lp.memLp v.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rwa [ENNReal.toReal_ofReal hp0.le, ← ENNReal.ofReal_div_of_pos hp0] at this
   have i1 : Integrable (fun x => k₀ x * ‖w.grad x‖) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     have := hpc.symm.ennrealOfReal
@@ -1155,12 +1156,12 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
     BoundedContinuousFunction.ofNormedAddCommGroup
       (fun x : ↥(Problem.dirichlet.carrier Ω) => wp x) hwpc.domRestrict Cp (fun x => by
         rw [Real.norm_eq_abs]
-        exact hCp x x.2)
+        exact hCp x x.property)
   let φm : BoundedContinuousFunction ↥(Problem.dirichlet.carrier Ω) ℝ :=
     BoundedContinuousFunction.ofNormedAddCommGroup
       (fun x : ↥(Problem.dirichlet.carrier Ω) => wm x) hwmc.domRestrict Cm (fun x => by
         rw [Real.norm_eq_abs]
-        exact hCm x x.2)
+        exact hCm x x.property)
   -- the heights `k + 1 + j`
   set kj : ℕ → ℝ := fun j => k + 1 + j with hkjdef
   have hkjk : ∀ j, k < kj j := fun j => by

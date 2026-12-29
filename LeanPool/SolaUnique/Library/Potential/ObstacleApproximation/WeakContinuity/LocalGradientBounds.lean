@@ -80,9 +80,20 @@ private theorem OA3_truncated_gradient_bound {n : ℕ} {p s a m C0 R : ℝ} {K0 
           _).ennreal_ofReal)
     _ ≤ _ := add_le_add (hA K) le_rfl
 
-/-- A bound on `∫_B |G|^s`, `1 ≤ s < n(p-1)/(n-1)`, uniform over all `g ≥ m` on `W` below a fixed
-`U` whose integer caps are supersolutions with gradients `1_{g < k} G`. -/
-theorem OA3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
+/-- A small increase `a` of the exponent stays below the critical value. -/
+private theorem OA3_exponent_lt {t c a s r : ℝ} (hts : t = s / r) (ht : 0 < t) (htc : t < c)
+    (ha : a ≤ (c - t) / (2 * t)) : (1 + a) * s / r < c := by
+  have e : (1 + a) * s / r = (1 + a) * t := by rw [hts, mul_div_assoc]
+  rw [e]
+  have h2 : a * t ≤ (c - t) / 2 := by
+    have h3 := mul_le_mul_of_nonneg_right ha ht.le
+    calc a * t ≤ (c - t) / (2 * t) * t := h3
+      _ = (c - t) / 2 := by field_simp
+  nlinarith
+
+section OA3Ball
+
+variable {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (hp : 2 < p ∧ p < (n : ℝ)) (hνΛ : 0 < ν ∧ ν ≤ Λ) (hb : StructureOn Q p ν Λ b)
     {W B : TopologicalSpace.Opens (Fin n → ℝ)} (hBW : (B : Set (Fin n → ℝ)) ⊆ W)
@@ -92,8 +103,14 @@ theorem OA3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
     {ψ : (Fin n → ℝ) → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
     (hψW : tsupport ψ ⊆ (W : Set (Fin n → ℝ))) (hψ0 : ∀ x, 0 ≤ ψ x) (hψ1 : ∀ x, ψ x ≤ 1)
     (hψB : ∀ x ∈ (B : Set (Fin n → ℝ)), ψ x = 1) {m : ℝ} {U : (Fin n → ℝ) → ℝ}
-    (hwmem : ∀ t : ℝ, 0 < t → t < (n : ℝ) * (p - 1) / ((n : ℝ) - p) →
-      MemLp (fun x => ‖U x - m‖) (ENNReal.ofReal t) (volume.restrict (W : Set (Fin n → ℝ))))
+
+include hp hνΛ hb hBW hWQ hWfin hBc hBcQ hψ hψc hψW hψ0 hψ1 hψB
+
+/-- A bound on `∫_B |G|^s`, `1 ≤ s < n(p-1)/(n-1)`, uniform over all `g ≥ m` on `W` below a fixed
+`U` whose integer caps are supersolutions with gradients `1_{g < k} G`. -/
+theorem OA3_ball
+    (hwmem : ∀ t : ℝ, 0 < t → t < (n : ℝ) * (p - 1) / ((n : ℝ) - p) → MemLp (fun x => ‖U x - m‖)
+      (ENNReal.ofReal t) (volume.restrict (W : Set (Fin n → ℝ))))
     {s : ℝ} (hs1 : 1 ≤ s) (hs : s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1)) :
     ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ (g : (Fin n → ℝ) → EReal) (G : (Fin n → ℝ) → (Fin n → ℝ)),
       (∀ y ∈ (W : Set (Fin n → ℝ)), (m : EReal) ≤ g y) →
@@ -122,16 +139,8 @@ theorem OA3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
   have hap : a < p - 1 := by
     rw [ha]
     exact (min_le_left _ _).trans_lt (by linarith)
-  have hqc : (1 + a) * s / (p - s) < (n : ℝ) * (p - 1) / ((n : ℝ) - p) := by
-    have e : (1 + a) * s / (p - s) = (1 + a) * (s / (p - s)) := by rw [mul_div_assoc]
-    rw [e]
-    have h2 : a * (s / (p - s)) ≤ ((n : ℝ) * (p - 1) / ((n : ℝ) - p) - s / (p - s)) / 2 := by
-      have h3 := mul_le_mul_of_nonneg_right (ha.trans_le (min_le_right _ _)) hq0pos.le
-      calc a * (s / (p - s)) ≤ ((n : ℝ) * (p - 1) / ((n : ℝ) - p) - s / (p - s)) /
-            (2 * (s / (p - s))) * (s / (p - s)) := h3
-        _ = ((n : ℝ) * (p - 1) / ((n : ℝ) - p) - s / (p - s)) / 2 := by
-            field_simp
-    nlinarith
+  have hqc : (1 + a) * s / (p - s) < (n : ℝ) * (p - 1) / ((n : ℝ) - p) :=
+    OA3_exponent_lt rfl hq0pos hq0 (ha.trans_le (min_le_right _ _))
   have hq : 0 < (1 + a) * s / (p - s) := div_pos (mul_pos (by linarith) hs0) hps
   have he : 0 < p - 1 - a := by linarith
   have hec : p - 1 - a < (n : ℝ) * (p - 1) / ((n : ℝ) - p) := by
@@ -304,6 +313,8 @@ theorem OA3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
     (fun K => (hgB K).aestronglyMeasurable.eNorm.pow_const s)
     (ae_of_all _ fun x => hmonoK x)]
   exact iSup_le hbound
+
+end OA3Ball
 
 end PLaplace
 

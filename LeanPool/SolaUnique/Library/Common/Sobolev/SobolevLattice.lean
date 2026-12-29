@@ -37,7 +37,7 @@ theorem exists_sobolev_lipschitz_comp {Ω : TopologicalSpace.Opens (Fin n → �
   have hr : 1 ≤ r := Fact.out
   let e := EuclideanSpace.equiv (Fin n) ℝ
   have hw : MemSobolev Ω r hr (⇑w.value) (fun x i => w.grad x i) :=
-    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.2⟩
+    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.property⟩
   have hv : MemLp (F ∘ ⇑w.value) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (Lp.memLp w.value).of_le (hF.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable _))
       (Eventually.of_forall fun x => by
@@ -106,7 +106,7 @@ theorem sobolev_energy_eq {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ
   have hr0 : 0 < r := by linarith
   have hpt : (ENNReal.ofReal r).toReal = r := ENNReal.toReal_ofReal hr0.le
   have hn : ‖w‖ = (‖w.value‖ ^ r + ‖w.grad‖ ^ r) ^ (1 / r) := by
-    have := WithLp.prod_norm_eq_add (p := ENNReal.ofReal r) (by rw [hpt]; exact hr0) w.1
+    have := WithLp.prod_norm_eq_add (p := ENNReal.ofReal r) (by rw [hpt]; exact hr0) w.val
     rw [hpt] at this
     exact this
   rw [hn, one_div, Real.rpow_inv_rpow (by positivity) hr0.ne',

@@ -347,7 +347,9 @@ theorem exists_subseq_ae_all_subcritical {n : ℕ} (hn : 2 ≤ n)
       (mul_le_mul_of_nonneg_left (hM j) I.opNorm_nonneg))
   have hmemj : ∀ j, MemLp (⇑(u j).value) (ENNReal.ofReal ((n : ℝ) * s / ((n : ℝ) - s)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    fun j => (hbound j).trans_lt ENNReal.ofReal_lt_top
+    fun j => (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2
+      (div_pos (mul_pos (by linarith) (by linarith)) (sub_pos.2 hsn)))).2
+        ((hbound j).trans_lt ENNReal.ofReal_lt_top)
   have hgae : AEStronglyMeasurable (⇑g) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (Lp.aestronglyMeasurable g).restrict
   have hmemf : MemLp (⇑g) (ENNReal.ofReal ((n : ℝ) * s / ((n : ℝ) - s)))

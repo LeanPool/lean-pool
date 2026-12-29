@@ -31,8 +31,17 @@ namespace PLaplace.Positive
 open Set Filter Topology Metric
 open scoped Convolution ENNReal
 
-private theorem Z3_mean_oscillation_of_log_energy
-    (n : ℕ)
+private theorem Z3_radius_identity {n : ℕ} {p A D ρ : ℝ} (hD : 0 < D) (hρ : 0 < ρ) :
+    ρ ^ (p - 1) * (A * ((D / ρ) ^ p * (2 * (9 / 8 * ρ)) ^ n)) =
+      A * D ^ p * (9 / 4) ^ n * ρ ^ n / ρ := by
+  have hρp : ρ ^ p ≠ 0 := (Real.rpow_pos_of_pos hρ p).ne'
+  rw [Real.div_rpow hD.le hρ.le, Real.rpow_sub_one hρ.ne', show 2 * (9 / 8 * ρ) = 9 / 4 * ρ by
+    ring, mul_pow]
+  field_simp
+
+section Z3MeanOscillationOfLogEnergy
+
+variable (n : ℕ)
     (p : ℝ)
     (κ : ℝ)
     (hp1 : 1 < p)
@@ -92,6 +101,11 @@ private theorem Z3_mean_oscillation_of_log_energy
     (hw_int : Integrable (fun y => Real.log (v y + δ)) (volume.restrict (euclidBall z ρ : Set (Fin
       n → ℝ))))
     (hh_nonneg : ∀ (y : Fin n → ℝ), 0 ≤ v y → 0 ≤ len (G y) / (v y + δ))
+
+include n p κ hp1 hp0 hn1 hn0 A hA hZ1 CE hCE hE3 D hD hcut Ω b ν hν hS v G hsup hv0 δ hδ z ρ hρ
+  hWm hVΩ hWV hv0V hv0W hWw hvW1 hGW1 hw_int hh_nonneg
+
+private theorem Z3_mean_oscillation_of_log_energy
     (hh_int : Integrable (fun y => len (G y) / (v y + δ)) (volume.restrict (euclidBall z ρ : Set
       (Fin n → ℝ))))
     (hhpV : Integrable (fun y => (len (G y) / (v y + δ)) ^ p) (volume.restrict (euclidBall z (5 /
@@ -255,12 +269,7 @@ private theorem Z3_mean_oscillation_of_log_energy
   have hVW_le := PLaplace.real_volume_euclidBall_le z hρ
   have hVW_ge := PLaplace.real_volume_euclidBall_ge hn1 z hρ
   have hV0 : 0 < (2 * (ρ / n)) ^ n := by positivity
-  have hρp : ρ ^ p ≠ 0 := (Real.rpow_pos_of_pos hρ p).ne'
-  have hkey : ρ ^ (p - 1) * (A * ((D / ρ) ^ p * (2 * (9 / 8 * ρ)) ^ n)) =
-      A * D ^ p * (9 / 4) ^ n * ρ ^ n / ρ := by
-    rw [Real.div_rpow hD.le hρ.le, Real.rpow_sub_one hρ.ne', show 2 * (9 / 8 * ρ) = 9 / 4 * ρ by
-      ring, mul_pow]
-    field_simp
+  have hkey := Z3_radius_identity (n := n) (p := p) (A := A) hD hρ
   have hI1 : ∫ y in (euclidBall z ρ : Set (Fin n → ℝ)),
       ‖Real.log (v y + δ) - (volume.real (euclidBall z ρ : Set (Fin n → ℝ)))⁻¹ *
         ∫ y in (euclidBall z ρ : Set (Fin n → ℝ)), Real.log (v y + δ)‖ ≤
@@ -298,6 +307,8 @@ private theorem Z3_mean_oscillation_of_log_energy
               rw [mul_pow (2 * (ρ / n)) ((n : ℝ) / 2) n]
               ring
           _ = _ := by rw [inv_mul_cancel₀ hV0.ne', mul_one]
+
+end Z3MeanOscillationOfLogEnergy
 
 /-- The logarithm `w = log (v + δ)` of a nonnegative supersolution has bounded mean oscillation
 on every Euclidean ball `B(z, ρ)` whose closed `5/4`-enlargement lies in `Ω`: the logarithmic

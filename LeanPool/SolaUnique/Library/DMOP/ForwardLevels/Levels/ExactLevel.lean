@@ -237,7 +237,30 @@ theorem DL1_masses {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n 
   rw [hk1, hk1'] at E2
   constructor <;> linarith
 
-private theorem DL1_level_of_signed_measure {n : ℕ} {hn : 2 ≤ n}
+/-- The decomposition of a signed measure along the band `{-k < U < k}` and its two sides. -/
+private theorem DL1_eq_restrict_band_add {X : Type*} [MeasurableSpace X] (α : SignedMeasure X)
+    {U : X → EReal} {k : ℝ} (hk : 0 < k)
+    (m0 : MeasurableSet {x | ((-k : ℝ) : EReal) < U x ∧ U x < (k : EReal)})
+    (mSup : MeasurableSet {x | (k : EReal) ≤ U x})
+    (mSdn : MeasurableSet {x | U x ≤ ((-k : ℝ) : EReal)}) :
+    α = α.restrict {x | ((-k : ℝ) : EReal) < U x ∧ U x < (k : EReal)} +
+      (α.restrict {x | (k : EReal) ≤ U x} + α.restrict {x | U x ≤ ((-k : ℝ) : EReal)}) := by
+  have hc : {x | ((-k : ℝ) : EReal) < U x ∧ U x < (k : EReal)}ᶜ =
+      {x | (k : EReal) ≤ U x} ∪ {x | U x ≤ ((-k : ℝ) : EReal)} := by
+    ext x
+    simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_ofPred_eq, not_and_or, not_lt]
+    tauto
+  have hdisj : Disjoint {x | (k : EReal) ≤ U x} {x | U x ≤ ((-k : ℝ) : EReal)} :=
+    Set.disjoint_left.2 fun x h1 h2 => by
+      simp only [Set.mem_ofPred_eq] at h1 h2
+      have := EReal.coe_le_coe_iff.1 (h1.trans h2)
+      linarith
+  rw [← VectorMeasure.restrict_union hdisj mSup mSdn, ← hc,
+    VectorMeasure.restrict_add_restrict_compl _ m0]
+
+section LevelOfSignedMeasure
+
+variable {n : ℕ} {hn : 2 ≤ n}
     {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))} {p : ℝ} [Fact (1 ≤ p)] {hp : 1 < p}
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {ν : ℝ} (hν : 0 < ν)
@@ -278,10 +301,13 @@ private theorem DL1_level_of_signed_measure {n : ℕ} {hn : 2 ≤ n}
       U (x : Fin n → ℝ) = (k : EReal)})
     (mEdn : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
       U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)})
-    (hin : α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)} =
-      μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)})
+
+include hν hP hk hcoer hαψ hαd hαw mS0 mSup mSdn mEup mEdn
+
+private theorem DL1_level_of_signed_measure
+    (hin : α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | ((-k : ℝ) : EReal) < U (x : Fin n → ℝ)
+      ∧ U (x : Fin n → ℝ) < (k : EReal)} = μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) | ((-k
+      : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)})
     (hupE : α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)} =
       α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)})
     (hdnE : α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
@@ -374,26 +400,12 @@ private theorem DL1_level_of_signed_measure {n : ℕ} {hn : 2 ≤ n}
         U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :=
     SignedMeasure.toMeasureOfZeroLE_toSignedMeasure _ hm0
   -- the decomposition `α = μd ⌊ {-k < U < k} + βp - βm`
-  have hS0c : {x : ↥(Problem.dirichlet.carrier Ω) |
-      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)}ᶜ =
-      {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)} ∪
-      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} := by
-    ext x
-    simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_ofPred_eq, not_and_or, not_lt]
-    tauto
-  have hdisj : Disjoint {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)}
-      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} :=
-    Set.disjoint_left.2 fun x h1 h2 => by
-      simp only [Set.mem_ofPred_eq] at h1 h2
-      have := EReal.coe_le_coe_iff.1 (h1.trans h2)
-      linarith
   have hdec : α = μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
       ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)} +
       (βp : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
       (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure := by
-    conv_lhs => rw [← VectorMeasure.restrict_add_restrict_compl (v := α) mS0]
-    rw [hS0c, VectorMeasure.restrict_union hdisj mSup mSdn, hupE, hdnE, hin, hβp, hβm]
-    abel
+    conv_lhs => rw [DL1_eq_restrict_band_add (U := fun x => U (x : Fin n → ℝ)) α hk mS0 mSup mSdn]
+    rw [hupE, hdnE, hin, hβp, hβm]
   -- the values of `βp`, `βm` on measurable sets
   have hβpE : ∀ E, MeasurableSet E → (βp : Measure ↥(Problem.dirichlet.carrier Ω)).real E =
       α (E ∩ {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}) :=
@@ -492,6 +504,8 @@ private theorem DL1_level_of_signed_measure {n : ℕ} {hn : 2 ≤ n}
   · rw [hβmE _ MeasurableSet.univ, Set.univ_inter, ← hSdnE, M2]
     ring
 
+
+end LevelOfSignedMeasure
 
 /-- The level measures at one height `k > 0` (route step 4): `βp = α ⌊ {U = k}` and
 `βm = -α ⌊ {U = -k}` are finite positive measures charging no polar set, carried by `{U = ±k}`,

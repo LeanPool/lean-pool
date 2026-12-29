@@ -154,7 +154,7 @@ private theorem weak_first_on_box {m : ℕ} {Ω : TopologicalSpace.Opens (Ambien
   have hEq : ∫ x in D, F x = -∫ x in D, G x := by
     rw [← setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet hbox hF,
       ← setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet hbox hG]
-    exact (v.2 0 θ hθ hθc (hθD.trans hbox)).2.2
+    exact (v.property 0 θ hθ hθc (hθD.trans hbox)).2.2
   calc
     _ = ∫ z, F (join m z) ∂((volume.restrict (Ioo a b)).prod (volume.restrict B)) :=
       integral_congr_ae (by filter_upwards [hu] with z hz; rw [hz]; simp [F, hθ', split_join])
@@ -510,7 +510,7 @@ private theorem ae_zero_of_boxes {m : ℕ} (Ω : TopologicalSpace.Opens (Ambient
       let D := split m ⁻¹' (Ioo a b ×ˢ univ.pi (fun i => Ioo (l i) (h i)))
       D ⊆ Ω → v =ᵐ[volume.restrict D] 0) :
     v =ᵐ[volume.restrict (Ω : Set (Ambient m))] 0 := by
-  choose r hr hrΩ using fun x : Ω => Metric.isOpen_iff.1 Ω.isOpen x.val x.2
+  choose r hr hrΩ using fun x : Ω => Metric.isOpen_iff.1 Ω.isOpen x.val x.property
   obtain ⟨J, hJ, hcover⟩ := TopologicalSpace.isOpen_iUnion_countable
     (fun x : Ω => Metric.ball x.val (r x)) (fun _ => Metric.isOpen_ball)
   have hΩ : (Ω : Set (Ambient m)) = ⋃ x ∈ J, Metric.ball x.val (r x) := by

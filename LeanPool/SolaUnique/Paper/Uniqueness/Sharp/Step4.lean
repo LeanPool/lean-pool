@@ -217,7 +217,7 @@ private theorem gradient_band_bound {n : ℕ} {m : Measure (Fin n → ℝ)}
   have hp0 : 0 < p := zero_lt_one.trans hp
   have hp0' : ENNReal.ofReal p ≠ 0 := (ENNReal.ofReal_pos.2 hp0).ne'
   have hu : MemLp U (ENNReal.ofReal p) (m.restrict A) := by
-    apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0' ENNReal.ofReal_ne_top hm).2
+    apply (memLp_iff_lintegral_rpow_eNorm_lt_top hp0' ENNReal.ofReal_ne_top hm).2
     simpa only [ENNReal.toReal_ofReal hp0.le, hpow] using hD.trans_lt ENNReal.ofReal_lt_top
   have hGl := (Lp.memLp Gℒ).mono_measure (Measure.restrict_le_self (s := A))
   have hProd := hGl.norm.integrable_mul hu.norm

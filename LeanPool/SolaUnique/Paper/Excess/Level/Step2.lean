@@ -325,9 +325,83 @@ private theorem smooth_test_signed_integrable {n : ℕ} {P : Problem}
   exact Integrable.mono' (integrable_const D)
     (hm.comp measurable_subtypeVal).aestronglyMeasurable (ae_of_all _ hD)
 
-/-- `lem:level#step2`: `𝒯 = m_k ⌞ {ū̃ > ℓ} - ς_ℓ` is an energy measure,
-`ς_ℓ` does not charge polar sets, the identity for `w ∈ V ∩ L^∞(Ω)`, and `ς_ℓ({ū̃ < ℓ}) = 0`. -/
-theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+/-- A measure which vanishes on `{f ≤ l - δ}` for all small `δ > 0` vanishes on `{f < l}`. -/
+private theorem measure_lt_eq_zero {X : Type*} [MeasurableSpace X] {ς : Measure X} {f : X → ℝ}
+    {l k : ℝ} (hk₀ : 0 < k) (h : ∀ δ : ℝ, 0 < δ → δ ≤ k → ς {x | f x ≤ l - δ} = 0) :
+    ς {x | f x < l} = 0 := by
+  have hsub : {x | f x < l} ⊆ ⋃ j : ℕ, {x | f x ≤ l - k / (j + 1)} := by
+    intro x hx
+    have hd : 0 < l - f x := sub_pos.2 hx
+    obtain ⟨j, hj⟩ := exists_nat_gt (k / (l - f x))
+    have hj₁ : 0 < (j : ℝ) + 1 := by positivity
+    have hbound : k / ((j : ℝ) + 1) ≤ l - f x := by
+      apply (div_le_iff₀ hj₁).2
+      have hh := (div_lt_iff₀ hd).1 hj
+      nlinarith
+    exact Set.mem_iUnion.2 ⟨j, by change f x ≤ l - k / ((j : ℝ) + 1); linarith⟩
+  refine measure_mono_null hsub (measure_iUnion_null fun j => h _ (by positivity) ?_)
+  exact div_le_self hk₀.le (le_add_of_nonneg_left (Nat.cast_nonneg j))
+
+/-- A compact subset of the carrier has a smooth cutoff which is admissible for the problem. -/
+private theorem exists_carrier_cutoff {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    {K : Set ↥(P.carrier Ω)} (hK : IsCompact K) :
+    ∃ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧
+      (P = .dirichlet → tsupport φ ⊆ (Ω : Set (Fin n → ℝ))) ∧ (∀ x, 0 ≤ φ x ∧ φ x ≤ 1) ∧
+      ∀ x ∈ K, φ x = 1 := by
+  classical
+  let G : Set (Fin n → ℝ) := if P = .dirichlet then Ω else univ
+  have hG : IsOpen G := by
+    cases P <;> simp [G, Ω.isOpen, isOpen_univ]
+  have hKG : Subtype.val '' K ⊆ G := by
+    rintro x ⟨y, _, rfl⟩
+    cases P
+    · have hy : (y : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ)) := y.property
+      rw [show G = (Ω : Set (Fin n → ℝ)) by simp [G]]
+      exact hy
+    · simp [G]
+  obtain ⟨φ, hφ, hφc, hφs, hφr, U, _, hKU, _, hφone⟩ :=
+    exists_smooth_cutoff_eq_one hG (hK.image continuous_subtypeVal) hKG
+  exact ⟨φ, hφ, hφc, fun hP => by simpa [G, hP] using hφs, hφr,
+    fun x hx => hφone _ (hKU ⟨x, hx, rfl⟩)⟩
+
+/-- A Sobolev class with an admissible cutoff as a factor is a test function of the problem. -/
+private theorem mem_testSubmodule_of_cutoff {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)] {Z : SobolevSpace Ω p}
+    {h φ : (Fin n → ℝ) → ℝ} (hφc : HasCompactSupport φ)
+    (hφs : P = .dirichlet → tsupport φ ⊆ (Ω : Set (Fin n → ℝ)))
+    (hZ : Z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x => h x * φ x) :
+    Z ∈ P.testSubmodule Ω p := by
+  cases P with
+  | neumann => exact Submodule.mem_top
+  | dirichlet =>
+    refine mem_zeroTraceSubspace_of_isCompact Z hφc (hφs rfl) ?_
+    filter_upwards [hZ] with x hx hx'
+    rw [hx, image_eq_zero_of_notMem_tsupport hx', mul_zero]
+
+/-- The flux of `(min(u, k) - l)₊` is orthogonal to the gradient of a test which depends on
+`T_k u` through a function vanishing above the level `l`. -/
+private theorem lower_level_pairing_eq_zero {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha0 : ∀ᵐ x ∂μ, a x 0 = 0)
+    {l k : ℝ} (hk₀ : 0 < k) (hk : l < k) {g : ℝ → ℝ} (hg : ∀ {t}, l ≤ t → g t = 0)
+    (hg' : ∀ {t}, l < t → deriv g t = 0) {u y w φ : (Fin n → ℝ) → ℝ}
+    {Gy Gw Gz Gφ : (Fin n → ℝ) → (Fin n → ℝ)} (hy : y =ᵐ[μ] fun x => max (min (u x) k - l) 0)
+    (hGy : ∀ᵐ x ∂μ, y x = 0 → Gy x = 0) (hw : w =ᵐ[μ] fun x => trunc k hk₀ (u x))
+    (hGz : Gz =ᵐ[μ] fun x => g (w x) • Gφ x + φ x • (deriv g (w x) • Gw x)) :
+    ∫ x, dot (a x (Gy x)) (Gz x) ∂μ = 0 := by
+  apply integral_eq_zero_of_ae
+  filter_upwards [hy, hGy, hGz, hw, ha0] with x hx hy hz ht ha0
+  by_cases h : l < u x
+  · have ht' : l < trunc k hk₀ (u x) := by
+      change l < max (-k) (min (u x) k)
+      exact (lt_min h hk).trans_le (le_max_right _ _)
+    simp [hz, ht, hg ht'.le, hg' ht', dot]
+  · have hz' : y x = 0 := by
+      rw [hx, max_eq_right (sub_nonpos.2 ((min_le_left _ _).trans (le_of_not_gt h)))]
+    simp [hy hz', ha0, dot]
+
+section LevelStep2
+
+variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -362,6 +436,12 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
       IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut x)))
+
+include P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm ut _hutm _hut
+
+/-- `lem:level#step2`: `𝒯 = m_k ⌞ {ū̃ > ℓ} - ς_ℓ` is an energy measure,
+`ς_ℓ` does not charge polar sets, the identity for `w ∈ V ∩ L^∞(Ω)`, and `ς_ℓ({ū̃ < ℓ}) = 0`. -/
+theorem lem_level.step2
     -- `m_*` (lem:trunc, (ts2))
     (mstar : SignedMeasure ↥(P.carrier Ω))
     (_hmstar : ∀ k : ℝ, 0 < k →
@@ -498,18 +578,7 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     by_contra hn
     obtain ⟨K, hKS, hK, hKpos⟩ :=
       hS.exists_lt_isCompact_of_ne_top (measure_ne_top ς S) (bot_lt_iff_ne_bot.mpr hn)
-    let G : Set (Fin n → ℝ) := if P = .dirichlet then Ω else univ
-    have hG : IsOpen G := by
-      cases P <;> simp [G, Ω.isOpen, isOpen_univ]
-    have hKG : Subtype.val '' K ⊆ G := by
-      rintro x ⟨y, _, rfl⟩
-      cases P
-      · have hy : (y : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ)) := y.property
-        rw [show G = (Ω : Set (Fin n → ℝ)) by simp [G]]
-        exact hy
-      · simp [G]
-    obtain ⟨φ, hφ, hφc, hφs, hφr, U, _, hKU, _, hφone⟩ :=
-      exists_smooth_cutoff_eq_one hG (hK.image continuous_subtypeVal) hKG
+    obtain ⟨φ, hφ, hφc, hφs, hφr, hφone⟩ := exists_carrier_cutoff P Ω hK
     let g (t : ℝ) := dl1Cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t)
     obtain ⟨hLip, hgNonneg, hgB, hgZero, hgDeriv, hOne⟩ :=
       lower_level_cutoff (ℓ := (ℓ : ℝ)) (by positivity) hδ hδk hk₀
@@ -525,14 +594,7 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       have h := memSobolev_of_sobolevSpace V
       exact ⟨h.1.ae_eq hVv, h.2.1.ae_eq hVg, hasWeakGradient_of_contDiff hφ⟩
     obtain ⟨Z, hZv, hZg⟩ := DE1_comp_mul_jet hΩb hLip hgB hφJet hφB (W : SobolevSpace Ω p)
-    have hZMem : Z ∈ P.testSubmodule Ω p := by
-      cases P with
-      | neumann => exact Submodule.mem_top
-      | dirichlet =>
-        refine mem_zeroTraceSubspace_of_isCompact Z hφc (by simpa [G] using hφs) ?_
-        filter_upwards [hZv] with x hx hx'
-        rw [hx, image_eq_zero_of_notMem_tsupport hx', mul_zero]
-    let w : ↥(P.testSubmodule Ω p) := ⟨Z, hZMem⟩
+    let w : ↥(P.testSubmodule Ω p) := ⟨Z, mem_testSubmodule_of_cutoff hφc hφs hZv⟩
     have hwB : MemLp (w : SobolevSpace Ω p).value ⊤ μ :=
       MemLp.of_bound (Lp.aestronglyMeasurable Z.value) 1 (hZv.mono fun x hx => by
         rw [hx, Real.norm_eq_abs, abs_mul, abs_of_nonneg (hφr x).1]
@@ -566,21 +628,8 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       change g (trunc k hk₀ (ut x)) * φ x = 0
       rw [hgZero (htruncGe _ huℓ.le), zero_mul]
     have he' : (∫ x, dot (a x (WithLp.ofLp (Y.grad x)))
-        (WithLp.ofLp (Z.grad x)) ∂μ) = 0 := by
-      apply integral_eq_zero_of_ae
-      filter_upwards [hY, hYZero, hZg, hW, _ha0] with x hx hy hz ht ha0
-      by_cases h : (ℓ : ℝ) < u x
-      · have ht' : (ℓ : ℝ) < trunc k hk₀ (u x) := by
-          change (ℓ : ℝ) < max (-k) (min (u x) k)
-          exact (lt_min h hk).trans_le (le_max_right _ _)
-        have h0 : dl1Cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-trunc k hk₀ (u x)) = 0 :=
-          hgZero ht'.le
-        have hd : deriv (fun t => dl1Cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t))
-            (trunc k hk₀ (u x)) = 0 := hgDeriv ht'
-        simp [hz, ht, h0, hd, dot]
-      · have hz' : Y.value x = 0 := by
-          rw [hx, max_eq_right (sub_nonpos.2 ((min_le_left _ _).trans (le_of_not_gt h)))]
-        simp [hy hz', ha0, dot]
+        (WithLp.ofLp (Z.grad x)) ∂μ) = 0 :=
+      lower_level_pairing_eq_zero _ha0 hk₀ hk hgZero hgDeriv hY hYZero hW hZg
     obtain ⟨hfi, _, _, hE⟩ := hWT w hwB f hf
     have hE0 : (∫ x : X, f x ∂ς) = 0 := by
       rw [hE, he, he', sub_zero]
@@ -592,22 +641,12 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       refine measure_mono_null (fun x hxK => ?_) (ae_iff.1 hAE)
       have hxS : ut x ≤ (ℓ : ℝ) - δ := hKS hxK
       change g (trunc k hk₀ (ut x)) * φ x ≠ 0
-      rw [hOne hxS, hφone _ (hKU ⟨x, hxK, rfl⟩), mul_one]
+      rw [hOne hxS, hφone x hxK, mul_one]
       exact one_ne_zero
     exact hKpos.ne' hKzero
-  refine ⟨hshell, ?_⟩
-  have hsub : {x : X | ut x < ℓ} ⊆ ⋃ j : ℕ, {x : X | f₀ x ≤ ℓ - k / (j + 1)} := by
-    intro x hx
-    have hd : 0 < (ℓ : ℝ) - ut x := sub_pos.2 hx
-    obtain ⟨j, hj⟩ := exists_nat_gt (k / ((ℓ : ℝ) - ut x))
-    have hj₁ : 0 < (j : ℝ) + 1 := by positivity
-    have hbound : k / ((j : ℝ) + 1) ≤ (ℓ : ℝ) - ut x := by
-      apply (div_le_iff₀ hj₁).2
-      have hh := (div_lt_iff₀ hd).1 hj
-      nlinarith
-    exact Set.mem_iUnion.2 ⟨j, by change ut x ≤ (ℓ : ℝ) - k / ((j : ℝ) + 1); linarith⟩
-  refine measure_mono_null hsub (measure_iUnion_null fun j => hshell _ (by positivity) ?_)
-  exact div_le_self hk₀.le (le_add_of_nonneg_left (Nat.cast_nonneg j))
+  exact ⟨hshell, measure_lt_eq_zero hk₀ hshell⟩
+
+end LevelStep2
 
 end PLaplace.Paper
 

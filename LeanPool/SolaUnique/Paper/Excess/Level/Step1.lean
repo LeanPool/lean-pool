@@ -650,9 +650,119 @@ private theorem level_ramp_identity {n : ℕ} (P : Problem) (Ω : TopologicalSpa
         exact ENNReal.toReal_le_of_le_ofReal hM (hkm k hk₀).1
   exact ⟨hM, fun ε hε => ⟨hnonneg ε hε, (hmass ε hε).1, (hmass ε hε).2⟩, hId⟩
 
-/-- `lem:level#step1`: the ramp identity, its limit and the common upper
-level measure on the Dirichlet or Neumann carrier. -/
-theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+private theorem abs_ramp_dite_le_one (l ε t : ℝ) :
+    |if h : 0 < ε then ramp l ε h t else 0| ≤ 1 := by
+  by_cases h : 0 < ε
+  · simpa only [dite_eq_left h] using ramp_abs_le_one _ _ h t
+  · simp [h]
+
+private theorem continuous_ramp_dite (l ε : ℝ) :
+    Continuous fun t => if h : 0 < ε then ramp l ε h t else 0 := by
+  by_cases h : 0 < ε
+  · simpa only [dite_eq_left h, ramp_eq_cut] using DL1_continuous_cut l (l + ε)
+  · simpa only [dite_eq_right h] using (continuous_const : Continuous (fun _ : ℝ => (0 : ℝ)))
+
+/-- As the width of the ramp tends to zero, its signed integrals tend to the integral over the
+upper level set. -/
+private theorem tendsto_signed_ramp_integral {X : Type*} [MeasurableSpace X] (m : SignedMeasure X)
+    {φ v : X → ℝ} (hφ : Measurable φ) (hv : Measurable v) {C : ℝ} (hC : ∀ x, |φ x| ≤ C) (l : ℝ) :
+    Tendsto (fun ε : ℝ => ∫ᵛ x, φ x * (if h : 0 < ε then ramp l ε h (v x) else 0) ∂<•m) (𝓝[>] 0)
+      (𝓝 (∫ᵛ x, φ x ∂<•(m.restrict {x | l < v x}))) := by
+  have : IsFiniteMeasure m.variation :=
+    m.totalVariation_eq_variation ▸ inferInstanceAs (IsFiniteMeasure m.totalVariation)
+  rw [← VectorMeasure.integral_indicator (measurableSet_lt measurable_const hv)]
+  refine VectorMeasure.tendsto_integral_filter_of_dominated_convergence (fun _ => C)
+    (Eventually.of_forall fun ε =>
+      (hφ.mul ((continuous_ramp_dite l ε).measurable.comp hv)).aestronglyMeasurable)
+    (Eventually.of_forall fun ε => ae_of_all _ fun x => ?_) (integrable_const C)
+    (ae_of_all _ fun x => ?_)
+  · rw [Real.norm_eq_abs, abs_mul]
+    exact (mul_le_mul_of_nonneg_left (abs_ramp_dite_le_one _ _ _) (abs_nonneg _)).trans
+      (by simpa using hC x)
+  · apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ramp l (v x)] with ε he
+    rw [he]
+    by_cases hx : l < v x <;> simp [hx]
+
+/-- As the width of the ramp tends to zero, its volume integrals tend to the integral over the
+upper level set. -/
+private theorem tendsto_volume_ramp_integral {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {v B : (Fin n → ℝ) → ℝ} (hv : AEStronglyMeasurable v μ) (hB : Integrable B μ) (l : ℝ) :
+    Tendsto (fun ε : ℝ => ∫ x, (if h : 0 < ε then ramp l ε h (v x) else 0) * B x ∂μ) (𝓝[>] 0)
+      (𝓝 (∫ x, if l < v x then B x else 0 ∂μ)) := by
+  refine tendsto_integral_filter_of_dominated_convergence (fun x => |B x|)
+    (Eventually.of_forall fun ε => ((continuous_ramp_dite l ε).comp_aestronglyMeasurable hv).mul
+      hB.aestronglyMeasurable)
+    (Eventually.of_forall fun ε => ae_of_all _ fun x => ?_) hB.abs (ae_of_all _ fun x => ?_)
+  · rw [Real.norm_eq_abs, abs_mul]
+    exact (mul_le_mul_of_nonneg_right (abs_ramp_dite_le_one _ _ _) (abs_nonneg _)).trans_eq
+      (one_mul _)
+  · apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ramp l (v x)] with ε he
+    rw [he]
+    split_ifs <;> simp
+
+/-- On the upper level set the flux of `T_k u` is the flux of `(min(u, k) - l)₊`. -/
+private theorem upper_level_flux_eq {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha0 : ∀ᵐ x ∂μ, a x 0 = 0)
+    {u : (Fin n → ℝ) → ℝ} {G Gw Gy V : (Fin n → ℝ) → (Fin n → ℝ)} {l k : ℝ} (hl : 0 ≤ l)
+    (hk₀ : 0 < k) (hk : l < k) (hw : Gw =ᵐ[μ] fun x => if |u x| < k then G x else 0)
+    (hy : Gy =ᵐ[μ] fun x => if l < u x ∧ u x < k then G x else 0) :
+    (fun x => if l < trunc k hk₀ (u x) then dot (a x (Gw x)) (V x) else 0) =ᵐ[μ]
+      fun x => dot (a x (Gy x)) (V x) := by
+  filter_upwards [hw, hy, ha0] with x hw hy ha
+  have ht : l < trunc k hk₀ (u x) ↔ l < u x := by
+    unfold trunc
+    rw [lt_max_iff, lt_min_iff]
+    simp [hk, show ¬ l < -k by linarith]
+  simp only [ht]
+  rw [hw, hy]
+  by_cases h : l < u x
+  · by_cases H : u x < k
+    · have hab : |u x| < k := abs_lt.2 ⟨by linarith, H⟩
+      simp [h, H, hab]
+    · have hab : ¬ |u x| < k := fun h' => H (abs_lt.1 h').2
+      simp [h, H, hab]
+  · simp [h, ha, dot]
+
+private theorem ramp_measure_univ_le {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {u : (Fin n → ℝ) → ℝ}
+    {G : (Fin n → ℝ) → (Fin n → ℝ)} {l ε M₀ : ℝ}
+    (h0 : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G l ε x)
+    (hi : Integrable (levelEnergyDensity a u G l ε) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hM : (∫ x in (Ω : Set (Fin n → ℝ)), levelEnergyDensity a u G l ε x) ≤ M₀) :
+    levelRampMeasure P Ω a u G l ε univ ≤ ENNReal.ofReal M₀ := by
+  have hApply : (levelRampMeasure P Ω a u G l ε).map Subtype.val univ =
+      levelRampMeasure P Ω a u G l ε univ := by
+    rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ, preimage_univ]
+  rw [← hApply, ramp_measure_map, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
+  exact (ofReal_integral_eq_lintegral_ofReal hi h0).symm.le.trans (ENNReal.ofReal_le_ofReal hM)
+
+private theorem integral_ramp_measure {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {u : (Fin n → ℝ) → ℝ}
+    {G : (Fin n → ℝ) → (Fin n → ℝ)} {l ε : ℝ}
+    (h0 : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G l ε x)
+    (hi : Integrable (levelEnergyDensity a u G l ε) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (φ : (Fin n → ℝ) → ℝ) :
+    ∫ x : ↥(P.carrier Ω), φ x ∂levelRampMeasure P Ω a u G l ε =
+      ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G l ε x := by
+  have hc : MeasurableSet (P.carrier Ω) := by
+    cases P
+    · exact Ω.isOpen.measurableSet
+    · exact isClosed_closure.measurableSet
+  rw [← (MeasurableEmbedding.subtypeVal hc).integral_map, ramp_measure_map,
+    integral_withDensity_eq_integral_toReal_smul₀
+      (f := fun x => ENNReal.ofReal (levelEnergyDensity a u G l ε x))
+      (ENNReal.continuous_ofReal.measurable.comp_aemeasurable hi.aemeasurable)
+      (ae_of_all _ fun _ => ENNReal.ofReal_lt_top)]
+  apply integral_congr_ae
+  filter_upwards [h0] with x hx
+  dsimp only [smul_eq_mul]
+  rw [ENNReal.toReal_ofReal hx, mul_comm]
+
+section LevelStep1
+
+variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -682,6 +792,12 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
+
+include P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm
+
+/-- `lem:level#step1`: the ramp identity, its limit and the common upper
+level measure on the Dirichlet or Neumann carrier. -/
+theorem lem_level.step1
     -- `ū̃`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
@@ -794,9 +910,6 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     obtain ⟨C, hC⟩ := hφC
     have hk₀ : 0 < k := hℓ₀.trans_lt hk
     obtain ⟨W, hW, -⟩ := _hT k hk₀
-    let A := {x : X | (ℓ : ℝ) < ut x}
-    have hA : MeasurableSet A := measurableSet_lt measurable_const (_hutm.comp
-        measurable_subtypeVal)
     have hφmeas : Measurable (fun x : X => φ x) := hφ.continuous.measurable.comp
         measurable_subtypeVal
     have : IsFiniteMeasure (m k).variation :=
@@ -806,99 +919,29 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
         rw [Real.norm_eq_abs]; exact hC x)
     refine ⟨dot_lipschitz_integrable hΩb _ha _hgrowth Y hφ,
       hφi.mono_measure (VectorMeasure.variation_restrict_le.trans Measure.restrict_le_self), ?_⟩
-    let g (ε t : ℝ) := if h : 0 < ε then ramp ℓ ε h t else 0
     let B x := dot (a x (WithLp.ofLp ((W : SobolevSpace Ω p).grad x))) (D φ x)
     have hBi : Integrable B μ := dot_lipschitz_integrable hΩb _ha _hgrowth W hφ
-    have hgB (ε t : ℝ) : |g ε t| ≤ 1 := by
-      by_cases h : 0 < ε
-      · simpa only [g, dite_eq_left h] using ramp_abs_le_one _ _ h t
-      · simp [g, h]
-    have hgC (ε : ℝ) : Continuous (g ε) := by
-      by_cases h : 0 < ε
-      · simpa only [g, dite_eq_left h, ramp_eq_cut] using DL1_continuous_cut (ℓ : ℝ) (ℓ + ε)
-      · simpa only [g, dite_eq_right h] using (continuous_const : Continuous (fun _ : ℝ => (0 : ℝ)))
-    have hSigned : Tendsto (fun ε : ℝ => ∫ᵛ x : X, φ x * g ε (ut x) ∂<•(m k)) (𝓝[>] 0)
-        (𝓝 (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict A))) := by
-      rw [← VectorMeasure.integral_indicator hA]
-      refine VectorMeasure.tendsto_integral_filter_of_dominated_convergence (fun _ => C)
-        (Eventually.of_forall fun ε => (hφmeas.mul ((hgC ε).measurable.comp
-          (_hutm.comp measurable_subtypeVal))).aestronglyMeasurable)
-        (Eventually.of_forall fun ε => ae_of_all _ fun x => ?_) (integrable_const C)
-        (ae_of_all _ fun x => ?_)
-      · rw [Real.norm_eq_abs, abs_mul]
-        exact (mul_le_mul_of_nonneg_left (hgB _ _) (abs_nonneg _)).trans (by simpa using hC x)
-      · apply tendsto_const_nhds.congr'
-        filter_upwards [eventually_ramp (ℓ : ℝ) (ut x)] with ε he
-        change g ε (ut x) = _ at he
-        change A.indicator (fun x : X => φ x) x = φ x * g ε (ut x)
-        rw [he]
-        by_cases hx : (ℓ : ℝ) < ut x <;> simp [hx, A]
-    have hYFlux :
-        (fun x => if (ℓ : ℝ) < u x then B x else 0) =ᵐ[μ]
-          (fun x => dot (a x (WithLp.ofLp (Y.grad x))) (D φ x)) := by
-      filter_upwards [_hG k hk₀ W hW, (hY k hk).2 Y hYv, _ha0] with x hw hy ha
-      change (if (ℓ : ℝ) < u x then dot (a x (WithLp.ofLp ((W : SobolevSpace Ω p).grad x))) (D φ x)
-        else 0) = dot (a x (WithLp.ofLp (Y.grad x))) (D φ x)
-      rw [hw, hy]
-      by_cases h : (ℓ : ℝ) < u x
-      · by_cases H : u x < k
-        · have hab : |u x| < k := abs_lt.2 ⟨by linarith, H⟩
-          simp [h, H, hab]
-        · have hab : ¬ |u x| < k := fun h' => H (abs_lt.1 h').2
-          simp [h, H, hab]
-      · simp [h, ha, dot]
-    have hVol : Tendsto (fun ε : ℝ => ∫ x, g ε (trunc k hk₀ (u x)) * B x ∂μ) (𝓝[>] 0)
-        (𝓝 (∫ x, dot (a x (WithLp.ofLp (Y.grad x))) (D φ x) ∂μ)) := by
-      rw [← integral_congr_ae hYFlux]
-      refine tendsto_integral_filter_of_dominated_convergence (fun x => |B x|)
-        (Eventually.of_forall fun ε => ((hgC ε).comp_aestronglyMeasurable
-          ((T4_lipschitzWith_trunc k hk₀).continuous.comp_aestronglyMeasurable
-            _hu.aestronglyMeasurable)).mul hBi.aestronglyMeasurable)
-        (Eventually.of_forall fun ε => ae_of_all _ fun x => ?_) hBi.abs (ae_of_all _ fun x => ?_)
-      · rw [Real.norm_eq_abs, abs_mul]
-        exact (mul_le_mul_of_nonneg_right (hgB _ _) (abs_nonneg _)).trans_eq (one_mul _)
-      · have ht : (ℓ : ℝ) < trunc k hk₀ (u x) ↔ (ℓ : ℝ) < u x := by
-          unfold trunc
-          rw [lt_max_iff, lt_min_iff]
-          simp [hk, show ¬ (ℓ : ℝ) < -k by linarith]
-        apply tendsto_const_nhds.congr'
-        filter_upwards [eventually_ramp (ℓ : ℝ) (trunc k hk₀ (u x))] with ε he
-        change g ε (trunc k hk₀ (u x)) = _ at he
-        simp only [he, ht]
-        split_ifs <;> simp
+    have hSigned := tendsto_signed_ramp_integral (m k) hφmeas
+      (_hutm.comp measurable_subtypeVal) (fun x => hC x) (ℓ : ℝ)
+    have hVol := tendsto_volume_ramp_integral
+      ((T4_lipschitzWith_trunc k hk₀).continuous.comp_aestronglyMeasurable
+        _hu.aestronglyMeasurable) hBi (ℓ : ℝ)
+    rw [integral_congr_ae (upper_level_flux_eq _ha0 hℓ₀ hk₀ hk (_hG k hk₀ W hW)
+      ((hY k hk).2 Y hYv))] at hVol
     refine (hSigned.sub hVol).congr' ?_
     have hsmall : ∀ᶠ ε : ℝ in 𝓝[>] 0, ε < k - ℓ :=
       mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (sub_pos.2 hk))
     filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Ioi 0), hsmall] with ε hε he
     change 0 < ε at hε
-    simpa only [g, B, D, dite_eq_left hε] using
+    simpa only [B, D, dite_eq_left hε, Function.comp_apply] using
       (hId k hk W hW ε hε he φ K hφ ⟨C, hC⟩).2.2.2.symm
   refine ⟨fun ε hε => ⟨hnonneg ε hε, (hmass ε hε).1, (hmass ε hε).2⟩, hId, hLim, ?_⟩
   let ρ := levelRampMeasure P Ω a u G (ℓ : ℝ)
-  let d (ε : ℝ) (x : Fin n → ℝ) := ENNReal.ofReal (e ε x)
-  have hc : MeasurableSet (P.carrier Ω) := by
-    cases P
-    · exact Ω.isOpen.measurableSet
-    · exact isClosed_closure.measurableSet
-  have hMap (ε : ℝ) : (ρ ε).map (Subtype.val : X → Fin n → ℝ) = μ.withDensity (d ε) :=
-    ramp_measure_map P Ω a u G ℓ ε
-  have hρM (ε : ℝ) (hε : 0 < ε) : ρ ε univ ≤ ENNReal.ofReal M₀ := by
-    have hApply : (ρ ε).map (Subtype.val : X → Fin n → ℝ) univ = ρ ε univ := by
-      rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ, preimage_univ]
-    rw [← hApply, hMap,
-      withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
-    exact (ofReal_integral_eq_lintegral_ofReal (hmass ε hε).1 (hnonneg ε hε)).symm.le.trans
-      (ENNReal.ofReal_le_ofReal (hmass ε hε).2)
+  have hρM (ε : ℝ) (hε : 0 < ε) : ρ ε univ ≤ ENNReal.ofReal M₀ :=
+    ramp_measure_univ_le P Ω (hnonneg ε hε) (hmass ε hε).1 (hmass ε hε).2
   have hρφ (φ : (Fin n → ℝ) → ℝ) (ε : ℝ) (hε : 0 < ε) :
-      ∫ x : X, φ x ∂ρ ε = ∫ x, φ x * e ε x ∂μ := by
-    rw [← (MeasurableEmbedding.subtypeVal hc).integral_map, hMap,
-      integral_withDensity_eq_integral_toReal_smul₀ (f := d ε)
-        (ENNReal.continuous_ofReal.measurable.comp_aemeasurable (hmass ε hε).1.aemeasurable)
-        (ae_of_all _ fun _ => ENNReal.ofReal_lt_top)]
-    apply integral_congr_ae
-    filter_upwards [hnonneg ε hε] with x hx
-    dsimp only [d, smul_eq_mul]
-    rw [ENNReal.toReal_ofReal hx, mul_comm]
+      ∫ x : X, φ x ∂ρ ε = ∫ x, φ x * e ε x ∂μ :=
+    integral_ramp_measure P Ω (hnonneg ε hε) (hmass ε hε).1 φ
   have hρTest (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ) :
       ∃ t : ℝ, Tendsto (fun ε : ℝ => ∫ x : X, φ x ∂ρ ε) (𝓝[>] 0) (𝓝 t) := by
     obtain ⟨ψ, K, C, _, hLip, hB, hψφ, _⟩ := compact_smooth_test hΩb hφ
@@ -923,7 +966,6 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   refine ⟨ς, hςM, fun φ => hς (Radon.r3Incl φ), ?_⟩
   intro k hk Y hYv φ hφ
   obtain ⟨ψ, K, C, hψ, hLip, hB, hψφ, hD⟩ := compact_smooth_test hΩb hφ
-  let A := {x : X | (ℓ : ℝ) < ut x}
   have hav := hLim k hk Y hYv ψ K hLip ⟨C, hB⟩
   obtain ⟨f, hf⟩ := c0_of_smooth P Ω hΩb hφ
   have hfψ (x : X) : f x = ψ x := (hf x).trans (hψφ x).symm
@@ -953,6 +995,8 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     VectorMeasure.integral_congr_ae (ae_of_all _ hψφ), hsplit,
     VectorMeasure.integral_add_vectorMeasure (hfi _) (hfi _)] at hF
   linarith
+
+end LevelStep1
 
 end PLaplace.Paper
 

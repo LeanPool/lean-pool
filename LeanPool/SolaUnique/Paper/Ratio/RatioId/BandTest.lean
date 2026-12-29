@@ -312,6 +312,53 @@ private theorem combine_ratio_band_tests {n : ℕ} {Q' : TopologicalSpace.Opens 
   rw [integral_add he₁ he₂, integral_add ha₁ ha₂, integral_add hd₁ hd₂, mul_add]
   linarith only [h₁, h₂]
 
+private theorem continuous_evenCutoffN (N : ℝ) (hN : 0 < N) : Continuous (evenCutoffN N hN) := by
+  unfold evenCutoffN evenCutoff ramp
+  fun_prop
+
+/-- Split a vanishing polar test into its three integrals, and replace the profile `l` by a
+function `l'` which agrees with it almost everywhere. -/
+private theorem split_projected_test {n : ℕ} {μ μB : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)}
+    (hB : NullMeasurableSet B μ) (hBr : μ.restrict B = μB) (N : ℝ)
+    {c η l l' q : (Fin n → ℝ) → ℝ} {F Dη DS Dt : (Fin n → ℝ) → (Fin n → ℝ)} (hproj : l' =ᵐ[μ] l)
+    (ha : Integrable (fun x => c x * l x * dot (F x) (Dη x)) μ)
+    (hd : IntegrableOn (fun x => η x * l x * dot (F x) (DS x)) B μ)
+    (he : Integrable (fun x => η x * c x * q x * dot (F x) (Dt x)) μ)
+    (hz : (∫ x, dot (F x) ((c x * l x) • Dη x -
+      ((1 / N) * B.indicator (fun _ => (1 : ℝ)) x * η x * l x) • DS x +
+        (η x * c x) • (q x • Dt x)) ∂μ) = 0) :
+    Integrable (fun x => c x * l' x * dot (F x) (Dη x)) μ ∧
+      Integrable (fun x => η x * l' x * dot (F x) (DS x)) μB ∧
+      Integrable (fun x => η x * c x * q x * dot (F x) (Dt x)) μ ∧
+      (∫ x, c x * l' x * dot (F x) (Dη x) ∂μ) -
+        (1 / N) * (∫ x, η x * l' x * dot (F x) (DS x) ∂μB) +
+        (∫ x, η x * c x * q x * dot (F x) (Dt x) ∂μ) = 0 := by
+  let a := fun x => c x * l x * dot (F x) (Dη x)
+  let d := fun x => η x * l x * dot (F x) (DS x)
+  let e := fun x => η x * c x * q x * dot (F x) (Dt x)
+  have hzero' : (∫ x, a x - (1 / N) * B.indicator d x + e x ∂μ) = 0 := by
+    rw [← hz]
+    apply integral_congr_ae
+    refine ae_of_all _ fun x => ?_
+    dsimp only [a, d, e]
+    simp only [dot_add_right, ← dot_sub_right, dot_smul]
+    by_cases hx : x ∈ B
+    · simp only [indicator_of_mem hx, mul_one]
+      ring
+    · simp only [indicator_of_notMem hx, mul_zero, zero_mul]
+      ring
+  have hsum := split_test hB (1 / N) ha hd he hzero'
+  have haeq : (fun x => c x * l' x * dot (F x) (Dη x)) =ᵐ[μ] a :=
+    hproj.mono fun x hx => by
+      dsimp only [a]
+      rw [hx]
+  have hdeq : (fun x => η x * l' x * dot (F x) (DS x)) =ᵐ[μ.restrict B] d :=
+    (ae_mono Measure.restrict_le_self hproj).mono fun x hx => by
+      dsimp only [d]
+      rw [hx]
+  rw [← hBr, integral_congr_ae haeq, integral_congr_ae hdeq]
+  exact ⟨ha.congr haeq.symm, hd.congr hdeq.symm, he, hsum⟩
+
 /-- `lem:ratio-id#band-test`: the differentiated tests against
 the two fluxes have integrable terms. Adding their identities gives `(eq:ratio-id)`. -/
 theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
@@ -366,8 +413,7 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
   intro n hpn Q Λ b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar hset hb m hm hmPolar
     N hN t₀ η ⟨L, hη⟩ hcompact hsupp χ S t τ B Dη DS Dt Test
   let μ : Measure (Fin n → ℝ) := volume.restrict (Q' : Set (Fin n → ℝ))
-  let K := tsupport η
-  let W := K ∩ {x | S x < 2 * N}
+  let W := tsupport η ∩ {x | S x < 2 * N}
   let G := ratioGradSum H₁ H₂
   let Z := ratioZ v₁ v₂ cStar H₁ H₂
   let F₁ := fun x => b x (ratioXi H₁ x)
@@ -391,11 +437,8 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
   have hGm : AEMeasurable G μ :=
     (continuous_len.measurable.comp_aemeasurable hξ.aemeasurable).add
       (continuous_len.measurable.comp_aemeasurable hζ.aemeasurable)
-  have hχc : Continuous χ := by
-    change Continuous (evenCutoffN N hNpos)
-    unfold evenCutoffN evenCutoff ramp
-    fun_prop
-  have hχm := hχc.measurable.comp_aemeasurable hSm |>.aestronglyMeasurable
+  have hχm := (continuous_evenCutoffN N hNpos).measurable.comp_aemeasurable hSm
+    |>.aestronglyMeasurable
   have hηm : AEStronglyMeasurable η μ := hη.continuous.aestronglyMeasurable
   have hDηm : AEStronglyMeasurable Dη μ := (gradient_measurable η).aestronglyMeasurable
   -- The Sobolev representatives give null measurability on the restricted measure.
@@ -406,12 +449,12 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
     (hSm.nullMeasurableSet_preimage measurableSet_Ioo)
   have hWsub : W ⊆ (Q' : Set (Fin n → ℝ)) := fun _ hx => hsupp hx.1
   have hBsub : B ⊆ (Q' : Set (Fin n → ℝ)) := fun _ hx => hx.1
-  have hWr : μ.restrict W = volume.restrict W := by
-    exact (Measure.restrict_restrict₀ hW).trans (congrArg _ (inter_eq_left.mpr hWsub))
-  have hBr : μ.restrict B = volume.restrict B := by
-    exact (Measure.restrict_restrict₀ hB).trans (congrArg _ (inter_eq_left.mpr hBsub))
+  have hWr : μ.restrict W = volume.restrict W :=
+    (Measure.restrict_restrict₀ hW).trans (congrArg _ (inter_eq_left.mpr hWsub))
+  have hBr : μ.restrict B = volume.restrict B :=
+    (Measure.restrict_restrict₀ hB).trans (congrArg _ (inter_eq_left.mpr hBsub))
   obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
-    cStar hset K hcompact hsupp
+    cStar hset _ hcompact hsupp
   have hGW : IntegrableOn (fun x => G x ^ p) W μ := by
     change Integrable _ (μ.restrict W)
     refine ⟨(hGm.pow aemeasurable_const).aestronglyMeasurable.mono_ac
@@ -435,27 +478,23 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
   have hzero : ∀ᵐ x ∂μ, x ∉ W →
       (χ (S x) = 0 ∨ (η x = 0 ∧ Dη x = 0)) ∧ (x ∉ B ∨ η x = 0) := by
     refine ae_of_all _ fun x h => ?_
-    by_cases hx : x ∈ K
+    by_cases hx : x ∈ tsupport η
     · have hS : 2 * N ≤ S x := le_of_not_gt fun hlt => h ⟨hx, hlt⟩
       exact ⟨Or.inl (cutoff_zero N hNpos hS), Or.inl (fun hb => (not_lt_of_ge hS) hb.2.2)⟩
     · have hz : η x = 0 := Function.notMem_support.mp (fun h => hx (subset_tsupport η h))
       exact ⟨Or.inr ⟨hz, gradient_off_support hx⟩, Or.inr hz⟩
   have hΛ : 0 ≤ Λ := zero_le_one.trans hb.2.2.2.1
   have hbg := ae_mono hμ hb.2.2.2.2
-  have hf₁ : AEStronglyMeasurable F₁ μ :=
+  have hfm {ξ : (Fin n → ℝ) → (Fin n → ℝ)} (hξ : AEStronglyMeasurable ξ μ) :
+      AEStronglyMeasurable (fun x => b x (ξ x)) μ :=
     aestronglyMeasurable_comp_of_caratheodory (fun z => (hb.1.1 z).mono_measure hμ)
       (ae_mono hμ hb.1.2) hξ
-  have hf₂ : AEStronglyMeasurable F₂ μ :=
-    aestronglyMeasurable_comp_of_caratheodory (fun z => (hb.1.1 z).mono_measure hμ)
-      (ae_mono hμ hb.1.2) hζ
-  have hF₁ : ∀ᵐ x ∂μ, len (F₁ x) ≤ Λ * G x ^ (p - 1) := by
-    filter_upwards [hbg] with x hx
-    exact (hx (ratioXi H₁ x) 0 0).1.trans (mul_le_mul_of_nonneg_left
-      (Real.rpow_le_rpow (len_nonneg _) (le_add_of_nonneg_right (len_nonneg _)) (by linarith)) hΛ)
-  have hF₂ : ∀ᵐ x ∂μ, len (F₂ x) ≤ Λ * G x ^ (p - 1) := by
-    filter_upwards [hbg] with x hx
-    exact (hx (ratioZeta H₂ x) 0 0).1.trans (mul_le_mul_of_nonneg_left
-      (Real.rpow_le_rpow (len_nonneg _) (le_add_of_nonneg_left (len_nonneg _)) (by linarith)) hΛ)
+  have hF (ξ : (Fin n → ℝ) → (Fin n → ℝ)) (hξG : ∀ x, len (ξ x) ≤ G x) :
+      ∀ᵐ x ∂μ, len (b x (ξ x)) ≤ Λ * G x ^ (p - 1) := hbg.mono fun x hx =>
+    (hx (ξ x) 0 0).1.trans (mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow (len_nonneg _) (hξG x) (by linarith)) hΛ)
+  have hF₁ := hF (ratioXi H₁) fun x => le_add_of_nonneg_right (len_nonneg _)
+  have hF₂ := hF (ratioZeta H₂) fun x => le_add_of_nonneg_left (len_nonneg _)
   have pieces (F : (Fin n → ℝ) → (Fin n → ℝ)) (ℓ q : ℝ → ℝ)
       (hFm : AEStronglyMeasurable F μ) (hF : ∀ᵐ x ∂μ, len (F x) ≤ Λ * G x ^ (p - 1))
       (hℓ : Continuous ℓ) (hq : Continuous q)
@@ -500,57 +539,20 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
         (hF : ∀ᵐ x ∂μ, len (F x) ≤ Λ * G x ^ (p - 1))
         (hz : (∫ x, dot (F x) (Dψ x) ∂μ) = 0) :
         Test F (fun x => ℓ ↑(τ x)) (fun x => q (t x)) := by
-      let a := fun x => χ (S x) * ℓ (t x) * dot (F x) (Dη x)
-      let d := fun x => η x * ℓ (t x) * dot (F x) (DS x)
-      let e := fun x => η x * χ (S x) * q (t x) * dot (F x) (Dt x)
       obtain ⟨ha, hd', he⟩ := pieces F ℓ q hFm hF hℓ hq hℓb hqb
-      have hzero' : (∫ x, a x - (1 / N) * B.indicator d x + e x ∂μ) = 0 := calc
-        _ = ∫ x, dot (F x) (Dψ x) ∂μ := by
-          apply integral_congr_ae
-          refine ae_of_all _ fun x => ?_
-          dsimp only [Dψ, a, d, e]
-          simp only [dot_add_right, ← dot_sub_right, dot_smul]
-          by_cases hx : x ∈ B
-          · simp only [indicator_of_mem hx, mul_one]
-            ring
-          · simp only [indicator_of_notMem hx, mul_zero, zero_mul]
-            ring
-        _ = 0 := hz
-      have hsum := split_test hB (1 / N) ha hd' he hzero'
-      have haeq : (fun x => χ (S x) * ℓ ↑(τ x) * dot (F x) (Dη x)) =ᵐ[μ] a :=
-        hproj.mono fun x hx => by
-          change ℓ ↑(τ x) = ℓ (t x) at hx
-          dsimp only [a]
-          rw [hx]
-      have hprojB : (fun x => ℓ ↑(τ x)) =ᵐ[μ.restrict B] fun x => ℓ (t x) :=
-        ae_mono Measure.restrict_le_self hproj
-      have hdeq : (fun x => η x * ℓ ↑(τ x) * dot (F x) (DS x)) =ᵐ[μ.restrict B] d :=
-        hprojB.mono fun x hx => by
-          change ℓ ↑(τ x) = ℓ (t x) at hx
-          dsimp only [d]
-          rw [hx]
-      change Integrable (fun x => χ (S x) * ℓ ↑(τ x) * dot (F x) (Dη x)) μ ∧
-        Integrable (fun x => η x * ℓ ↑(τ x) * dot (F x) (DS x)) (volume.restrict B) ∧
-        Integrable e μ ∧
-        (∫ x, χ (S x) * ℓ ↑(τ x) * dot (F x) (Dη x) ∂μ) -
-          (1 / N) * (∫ x in B, η x * ℓ ↑(τ x) * dot (F x) (DS x)) +
-          (∫ x, e x ∂μ) = 0
-      rw [← hBr, integral_congr_ae haeq, integral_congr_ae hdeq]
-      exact ⟨ha.congr haeq.symm, hd'.congr hdeq.symm, he, hsum⟩
-    exact ⟨of_zero F₁ hf₁ hF₁ hpolar'.1, of_zero F₂ hf₂ hF₂ hpolar'.2⟩
+      exact split_projected_test hB hBr N hproj ha hd' he hz
+    exact ⟨of_zero F₁ (hfm hξ) hF₁ hpolar'.1, of_zero F₂ (hfm hζ) hF₂ hpolar'.2⟩
   let qg : ℝ → ℝ := fun s => (1 - s) ^ (p - 1)
   let qh : ℝ → ℝ := fun s => s ^ (p - 1)
   let g : ℝ → ℝ := fun a => ∫ s in (t₀ : ℝ)..a, qg s
   let h : ℝ → ℝ := fun a => ∫ s in (t₀ : ℝ)..a, qh s
   have hc : Continuous qh := Real.continuous_rpow_const (by linarith)
   have hc' : Continuous qg := hc.comp (continuous_const.sub continuous_id)
-  have hb₁ : ∀ a ∈ Icc (0 : ℝ) 1, |qg a| ≤ 1 := by
-    intro a ha
+  have hb₁ : ∀ a ∈ Icc (0 : ℝ) 1, |qg a| ≤ 1 := fun a ha => by
     have h0 := sub_nonneg.mpr ha.2
     rw [show qg a = (1 - a) ^ (p - 1) from rfl, abs_of_nonneg (Real.rpow_nonneg h0 _)]
     exact Real.rpow_le_one h0 (sub_le_self 1 ha.1) (by linarith)
-  have hb₂ : ∀ a ∈ Icc (0 : ℝ) 1, |qh a| ≤ 1 := by
-    intro a ha
+  have hb₂ : ∀ a ∈ Icc (0 : ℝ) 1, |qh a| ≤ 1 := fun a ha => by
     rw [show qh a = a ^ (p - 1) from rfl, abs_of_nonneg (Real.rpow_nonneg ha.1 _)]
     exact Real.rpow_le_one ha.1 ha.2 (by linarith)
   obtain ⟨hdg, hLg, hbg⟩ := interval_test_coeff t₀ hc' hb₁
@@ -559,8 +561,7 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
   have hh := (test (-h) (-qh) hc.neg (fun a => (hdh a).neg) hLh.neg
     (by simpa only [Pi.neg_apply, abs_neg] using hbh)
     (by simpa only [Pi.neg_apply, abs_neg] using hb₂)).2
-  refine ⟨hg, hh, ?_⟩
-  exact combine_ratio_band_tests hp b v₁ v₂ H₁ H₂ cStar N hN t₀ η hg hh
+  exact ⟨hg, hh, combine_ratio_band_tests hp b v₁ v₂ H₁ H₂ cStar N hN t₀ η hg hh⟩
 
 end PLaplace.Paper
 

@@ -188,7 +188,7 @@ theorem step2
     let q := conjExponent n p hp hpn
     let W := fun x => H₁ x + H₂ x
     let F := fun x => b x (H x) - a x ^ (p - 1) • A x (W x)
-    let D := fun N : Set.Ici (1 : ℝ) => ratioBand Q' v₁ v₂ cStar N N.2
+    let D := fun N : Set.Ici (1 : ℝ) => ratioBand Q' v₁ v₂ cStar N N.property
     let avg := fun (f : (Fin n → ℝ) → ℝ) (N : Set.Ici (1 : ℝ)) =>
       ENNReal.ofReal (1 / (N : ℝ)) * ∫⁻ x in K ∩ D N, ENNReal.ofReal (f x)
     let err := avg (fun x => len (F x) * len (W x))
@@ -272,7 +272,7 @@ theorem step2
     have hn : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
     have hlk : K ∩ D N ⊆ K ∩ {x | ratioS v₁ v₂ cStar x < 2 * N} :=
       fun _ h => ⟨h.1, h.2.2.2⟩
-    apply (mul_le_mul_right ((lintegral_mono_set hlk).trans (hC N N.2))
+    apply (mul_le_mul_right ((lintegral_mono_set hlk).trans (hC N N.property))
       (ENNReal.ofReal (1 / (N : ℝ)))).trans
     rw [← ENNReal.ofReal_mul (by positivity), show 1 / (N : ℝ) * (C * N) = C by field_simp]
   have hz : Tendsto z atTop (𝓝 0) := by

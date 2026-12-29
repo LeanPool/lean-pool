@@ -329,9 +329,10 @@ theorem trace (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     filter_upwards [hgrad] with x hx
     have ht := ((PiLp.continuous_toLp 2 _).tendsto (Gu x)).comp hx
     exact ht.const_smul _
-  have hgLp : MemLp ugrad P μ := (eLpNorm_le_of_tendstoInMeasure
-    (Eventually.of_forall fun j => (hA j).2) (tendstoInMeasure_of_tendsto_ae
-      (fun j => (hA j).1) hga) (fun j => (hA j).1)).trans_lt hAt
+  have hgLp : MemLp ugrad P μ :=
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+      (eLpNorm_le_of_tendstoInMeasure (Eventually.of_forall fun j => (hA j).2)
+        (tendstoInMeasure_of_tendsto_ae (fun j => (hA j).1) hga) (fun j => (hA j).1)).trans_lt hAt
   have hgI : MemLp Gu P (volume.restrict (I : Set (Fin n → ℝ))) := by
     refine (memLp_congr_ae ?_).1 ((EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp'
       (hgLp.mono_measure hμI))

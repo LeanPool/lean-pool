@@ -380,8 +380,8 @@ theorem Q4_smoothCost_le {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} 
               Lp.eNorm_def, Lp.eNorm_def, Real.eNorm_of_nonneg hC0]
         _ ≤ ‖(T w).grad‖ₑ + ‖v - T w‖ₑ + ENNReal.ofReal C * ‖v - T w‖ₑ := by
             gcongr
-            · exact WithLp.eNorm_snd_le (x := (v - T w).1)
-            · exact WithLp.eNorm_fst_le (x := (v - T w).1)
+            · exact WithLp.eNorm_snd_le (x := (v - T w).val)
+            · exact WithLp.eNorm_fst_le (x := (v - T w).val)
         _ = ‖(T w).grad‖ₑ + (1 + ENNReal.ofReal C) * ‖v - T w‖ₑ := by ring
         _ ≤ ‖(T w).grad‖ₑ + (1 + ENNReal.ofReal C) * ENNReal.ofReal δ := by
             gcongr
@@ -584,7 +584,7 @@ theorem Q4_exists_obstacle {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
     have h1 : ‖u i‖ ≤ ‖(v i).value‖ + ‖(v i).grad‖ := Q4_norm_le (v i)
     have h2 := hvb i
     have h3 := hgb i
-    have hC0 : (0 : ℝ) ≤ C := C.2
+    have hC0 : (0 : ℝ) ≤ C := C.val_nonneg
     nlinarith [norm_nonneg (v i).grad]
   -- a weakly convergent subsequence
   obtain ⟨w, k, hk, hlim⟩ := @exists_weakly_convergent_subseq (zeroTraceSubspace D p)
@@ -638,7 +638,7 @@ theorem condenser_eq_zeroTraceCap {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ 
     refine le_trans (iInf_le_of_le G (iInf_le_of_le hG (iInf_le_of_le hEG
       (iInf_le_of_le hGD le_rfl)))) ?_
     exact iSup_le fun K => iSup_le fun hK => iSup_le fun hKG =>
-      Q4_smoothCost_le hG hGD hK hKG (w : SobolevSpace D p) w.2 hw
+      Q4_smoothCost_le hG hGD hK hKG (w : SobolevSpace D p) w.property hw
   · refine le_iInf fun G => le_iInf fun hG => le_iInf fun hEG => le_iInf fun hGD => ?_
     by_cases hS : (⨆ (K : Set (Fin n → ℝ)) (_ : IsCompact K) (_ : K ⊆ G), smoothCost D p K) = ⊤
     · rw [hS]

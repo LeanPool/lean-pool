@@ -251,7 +251,8 @@ theorem KT3_flux_memLp {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p
     PLaplace.continuous_len.comp_aestronglyMeasurable hAm
   have hpow : MemLp (fun x => ‖len (Gv x)‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (D : Set (Fin n → ℝ))) := by
-    have h := (PLaplace.memLp_len hG).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (PLaplace.memLp_len hG).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     exact h
   refine (hpow.const_mul Λ).of_le hlenm ?_

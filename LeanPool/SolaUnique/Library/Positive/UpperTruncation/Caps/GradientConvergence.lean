@@ -286,11 +286,14 @@ theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p) (D : TopologicalSpa
       (mul_le_mul' le_rfl (ENNReal.rpow_le_rpow (hHWn j) (by linarith)))
   have hfluxWm : ∀ j, MemLp (fun x => b x (H j x)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (W : Set (Fin n → ℝ))) := fun j =>
-    (hfluxW j).trans_lt hCbt.lt_top
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2
+      ((hfluxW j).trans_lt hCbt.lt_top)
   have hfluxG : MemLp (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1)))
     (volume.restrict (W : Set (Fin n → ℝ))) :=
-    (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt (ENNReal.mul_lt_top
-    ENNReal.ofReal_lt_top (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2 <|
+      (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+          (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
   -- the cutoff `θ`
   let θ : ContDiffBump x0 := ⟨r, 3 * r / 2, hr, by linarith⟩
   have hθK : IsCompact (tsupport (θ : (Fin n → ℝ) → ℝ)) := θ.hasCompactSupport
@@ -479,12 +482,14 @@ theorem UT2_ball_limit (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
       (mul_le_mul' le_rfl (ENNReal.rpow_le_rpow (hHWn j) (by linarith)))
   have hfluxWm : ∀ j, MemLp (fun x => b x (H j x)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (W : Set (Fin n → ℝ))) := fun j =>
-    (hfluxW j).trans_lt hCbt.lt_top
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2
+      ((hfluxW j).trans_lt hCbt.lt_top)
   have hfluxG : MemLp (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (W : Set (Fin n → ℝ))) :=
-    (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt
-      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-        (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2 <|
+      (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+          (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
   -- Step F: the supersolution inequality passes to the limit on `V`
   have hμVW : volume.restrict (V : Set (Fin n → ℝ)) ≤ volume.restrict (W : Set (Fin n → ℝ)) :=
     Measure.restrict_mono hVW le_rfl

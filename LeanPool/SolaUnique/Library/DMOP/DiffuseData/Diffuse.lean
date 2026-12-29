@@ -340,7 +340,7 @@ theorem DD2_apply_compact_eq_zero {n : ℕ} (hn : 0 < n)
   have hK'c : IsCompact K' := hK.image continuous_subtypeVal
   have hK'Ω : K' ⊆ (Ω : Set (Fin n → ℝ)) := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   have hvol : volume K' = 0 :=
     le_antisymm ((Capacity.volume_le_wholeCap hp K').trans_eq hpol) bot_le
   have hΩfin : volume (Ω : Set (Fin n → ℝ)) ≠ ⊤ := hΩ.measure_lt_top.ne
