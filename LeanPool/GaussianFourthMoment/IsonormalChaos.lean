@@ -194,8 +194,8 @@ private lemma mehler_aeval_hermite_pair (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
       have haff : HasDerivAt (fun y : ℝ ↦ a * x + b * y) b y := by
         simpa using ((hasDerivAt_id y).const_mul b).const_add (a * x)
       refine (((hermite (n + 1)).hasDerivAt_aeval (a * x + b * y)).comp y haff).congr_deriv ?_
-      rw [Polynomial.derivative_hermite_succ]
-      simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_one, map_add, map_mul, map_natCast, map_one]
+      rw [Polynomial.derivative_hermite_add_one]
+      simp only [Nat.cast_add, Nat.cast_one, map_add, map_mul, map_natCast, map_one]
       ring
     have hderiv_eq : deriv q = fun y ↦ ((n + 1 : ℕ) : ℝ) * b * aeval (a * x + b * y) (hermite n) :=
       funext fun y ↦ (hq_deriv y).deriv
@@ -209,7 +209,9 @@ private lemma mehler_aeval_hermite_pair (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
         (a * x) * q y + b * (y * q y) - ((n + 1 : ℕ) : ℝ) * aeval (a * x + b * y) (hermite n) :=
       funext fun y ↦ by
         rw [show n + 1 + 1 = n + 2 from rfl, Polynomial.hermite_add_two]
-        simp only [q, map_sub, map_mul, aeval_X, map_nsmul, Nat.cast_add, Nat.cast_one]; ring
+        simp only [q, map_sub, map_mul, map_add, map_natCast, map_one, aeval_X, Nat.cast_add,
+          Nat.cast_one]
+        ring
     have h12 : Integrable (fun y ↦ (a * x) * q y + b * (y * q y)) (gaussianReal 0 1) :=
       ((hq_int (n + 1)).const_mul (a * x)).add (hyq_int.const_mul b)
     rw [TauCeti.Probability.mehler_def, hrec_fn, integral_sub h12 ((hq_int n).const_mul _),
@@ -229,7 +231,8 @@ private lemma mehler_aeval_hermite_pair (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     have hx_rec : aeval x (hermite (n + 1 + 1)) =
         x * aeval x (hermite (n + 1)) - ((n + 1 : ℕ) : ℝ) * aeval x (hermite n) := by
       rw [show n + 1 + 1 = n + 2 from rfl, Polynomial.hermite_add_two]
-      simp only [map_sub, map_mul, aeval_X, map_nsmul, Nat.cast_add, Nat.cast_one]; ring
+      simp only [map_sub, map_mul, map_add, map_natCast, map_one, aeval_X, Nat.cast_add,
+        Nat.cast_one]
     rw [hx_rec]
     linear_combination
       (x * aeval x (hermite (n + 1))) * hexp1.symm +
@@ -290,7 +293,7 @@ private lemma integrable_hermite_mul_correlated {ρ : ℝ} (hρ : ρ ∈ Set.Icc
     rw [Real.sq_sqrt (sub_nonneg.mpr hρ2)]; ring
   have hpoly : ∀ k : ℕ, MemLp (fun x : ℝ ↦ aeval x (hermite k)) 2 (gaussianReal 0 1) := fun k ↦ by
     simpa only [TauCeti.eval_hermiteℝ] using
-      TauCeti.memLp_two_eval_gaussianReal 0 1 (TauCeti.hermiteℝ k)
+      TauCeti.memLp_eval_gaussianReal 0 1 (TauCeti.hermiteℝ k) ENNReal.ofNat_ne_top
   have hm_lp := (hpoly m).comp_measurePreserving
     (measurePreserving_fst (μ := gaussianReal 0 1) (ν := gaussianReal 0 1))
   have hmp : MeasurePreserving (fun p : ℝ × ℝ ↦ ρ * p.1 + Real.sqrt (1 - ρ ^ 2) * p.2)

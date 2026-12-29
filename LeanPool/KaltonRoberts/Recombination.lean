@@ -410,7 +410,8 @@ lemma recombination_source_target_ineq
             rfl)
           obtain ⟨g, hg⟩ : ∃ g : Fin S.card ≃ S, True := by
             exact ⟨ Fintype.equivOfCardEq ( by simp +decide ), trivial ⟩;
-          convert h_partition ( fun i => edgePiece edge C threshold hexp hfreq ( g i |>.val.1 ) ( g i
+          convert h_partition ( fun i => edgePiece edge C threshold hexp hfreq ( g i |>.val.1 )
+              ( g i
             |>.val.2 ) ) _ using 1;
           · rw [ ← Finset.sum_coe_sort ];
             conv_lhs => rw [ ← Equiv.sum_comp g ];

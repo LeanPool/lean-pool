@@ -101,7 +101,7 @@ theorem hermiteEvenProjection_single (s : Fin 3) (j : ℕ) (z : ℂ) :
       (if hermiteEvenPhysical s j then lp.single 2 j z else (0 : HermiteCoords)) k =
         if hermiteEvenPhysical s j then (lp.single 2 j z : HermiteCoords) k else 0 := by
     by_cases hp : hermiteEvenPhysical s j <;> simp [hp]
-  apply Subtype.ext
+  apply lp.ext
   funext k
   change hermiteEvenProjection s (lp.single 2 j z) k =
     (if hermiteEvenPhysical s j then lp.single 2 j z else (0 : HermiteCoords)) k
@@ -217,7 +217,7 @@ theorem hermiteEvenEmbedding_adjoint_selected (b : HilbertBasis ℕ ℂ E)
     (s : Fin 3) (j : ℕ) (h : hermiteEvenPhysical s j) :
     (hermiteEvenEmbedding b s).adjoint (b (hermiteFullEvenIndex s j)) =
       lp.single 2 j (1 : ℂ) := by
-  apply Subtype.ext
+  apply lp.ext
   funext k
   change (hermiteEvenEmbedding b s).adjoint (b (hermiteFullEvenIndex s j)) k =
     (lp.single 2 j (1 : ℂ) : HermiteCoords) k
@@ -235,7 +235,7 @@ theorem hermiteOddEmbedding_adjoint_selected (b : HilbertBasis ℕ ℂ E)
     (s : Fin 3) (j : ℕ) :
     (hermiteOddEmbedding b s).adjoint (b (hermiteFullOddIndex s j)) =
       lp.single 2 j (1 : ℂ) := by
-  apply Subtype.ext
+  apply lp.ext
   funext k
   change (hermiteOddEmbedding b s).adjoint (b (hermiteFullOddIndex s j)) k =
     (lp.single 2 j (1 : ℂ) : HermiteCoords) k
@@ -251,7 +251,7 @@ theorem hermiteOddEmbedding_adjoint_selected (b : HilbertBasis ℕ ℂ E)
 theorem hermiteEvenEmbedding_adjoint_absent (b : HilbertBasis ℕ ℂ E) (s : Fin 3) (n : ℕ)
     (h : ∀ j, hermiteEvenPhysical s j → hermiteFullEvenIndex s j ≠ n) :
     (hermiteEvenEmbedding b s).adjoint (b n) = 0 := by
-  apply Subtype.ext
+  apply lp.ext
   funext j
   change (hermiteEvenEmbedding b s).adjoint (b n) j = (0 : HermiteCoords) j
   rw [hermiteEvenEmbedding_adjoint_basis, FunLike.coe_zero]
@@ -263,7 +263,7 @@ theorem hermiteEvenEmbedding_adjoint_absent (b : HilbertBasis ℕ ℂ E) (s : Fi
 theorem hermiteOddEmbedding_adjoint_absent (b : HilbertBasis ℕ ℂ E) (s : Fin 3) (n : ℕ)
     (h : ∀ j, hermiteFullOddIndex s j ≠ n) :
     (hermiteOddEmbedding b s).adjoint (b n) = 0 := by
-  apply Subtype.ext
+  apply lp.ext
   funext j
   change (hermiteOddEmbedding b s).adjoint (b n) j = (0 : HermiteCoords) j
   rw [hermiteOddEmbedding_adjoint_basis, FunLike.coe_zero]

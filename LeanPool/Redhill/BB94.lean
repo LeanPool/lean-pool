@@ -132,7 +132,8 @@ lemma tup_second_last : tup n k (Fin.last _).castSucc = -(2 ^ k) ^ (2 * n + 1) :
 
 @[simp]
 lemma tup_except_last_two {i : Fin (n + 1)} :
-    tup n k i.castSucc.castSucc = C n i.val * (2 ^ k - 1) ^ (2 * i.val + 1) * (2 ^ k) ^ (n - i.val) := by
+    tup n k i.castSucc.castSucc = C n i.val * (2 ^ k - 1) ^ (2 * i.val + 1) *
+        (2 ^ k) ^ (n - i.val) := by
   simp [tup]
 
 lemma injective_tup : (tup n).Injective := fun i j e ↦ by

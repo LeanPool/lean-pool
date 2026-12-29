@@ -93,7 +93,7 @@ private theorem commute_lp_operator_iff_blocks
     intro k
     apply ContinuousLinearMap.ext
     intro ξ
-    apply Subtype.ext
+    apply lp.ext
     funext q
     change T (B (lp.single 2 k ξ)) q = B (T (lp.single 2 k ξ)) q
     rw [hsingle, heval]

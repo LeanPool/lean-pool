@@ -702,14 +702,16 @@ lemma rewriteList_cyclicallyReduced {x : S} {r : FreeGroup S}
     have hmid_eq : j + listExpSum x Lmid + listExpSum x X₂ = j := by linarith
     linarith
   have hX₁_red : FreeGroup.reduce X₁ = X₁ := by
-    have hred' : FreeGroup.reduce ([] ++ X₁ ++ ([(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ X₃)) =
+    have hred' : FreeGroup.reduce ([] ++ X₁ ++ ([(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++
+        X₃)) =
         [] ++ X₁ ++ ([(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ X₃) := by
       have heq' : [] ++ X₁ ++ ([(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ X₃) = r.toWord := by
         rw [hL_split]; simp [List.append_assoc]
       rw [heq']; exact hredL
     exact reduced_sublist_mid hred'
   have hX₃_red : FreeGroup.reduce X₃ = X₃ := by
-    have hred' : FreeGroup.reduce ((X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)]) ++ X₃ ++ []) =
+    have hred' : FreeGroup.reduce ((X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)]) ++ X₃ ++
+        []) =
         (X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)]) ++ X₃ ++ [] := by
       have heq' : (X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)]) ++ X₃ ++ [] = r.toWord := by
         rw [hL_split]; simp [List.append_assoc]
@@ -1454,10 +1456,12 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ} (ih : ∀ m < n, FreiheitssatzAt 
     rw [hcomp]
     exact hinj_m.comp (freeGroup_map_injective hincB0_inj)
   let shift : A0 ≃ B0 := { toFun := fun p =>
-        ⟨⟨(p.val.val.1, p.val.val.2 + 1), ⟨by have := p.val.property.1; omega, by have := p.property; omega⟩⟩,
+        ⟨⟨(p.val.val.1, p.val.val.2 + 1), ⟨by have := p.val.property.1; omega,
+            by have := p.property; omega⟩⟩,
          by dsimp only; have := p.val.property.1; omega⟩
       invFun := fun q =>
-        ⟨⟨(q.val.val.1, q.val.val.2 - 1), ⟨by have := q.property; omega, by have := q.val.property.2; omega⟩⟩,
+        ⟨⟨(q.val.val.1, q.val.val.2 - 1), ⟨by have := q.property; omega,
+            by have := q.val.property.2; omega⟩⟩,
          by dsimp only; have := q.val.property.2; omega⟩
       left_inv := fun p => by apply Subtype.ext; apply Subtype.ext; ext <;> simp
       right_inv := fun q => by apply Subtype.ext; apply Subtype.ext; ext <;> simp }
@@ -1493,7 +1497,8 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ} (ih : ∀ m < n, FreiheitssatzAt 
       else τ ^ (-m) * ρ (PresentedGroup.of (toA0_m ⟨s, hst⟩).val) * τ ^ m)
   have hΨ_S0 : ∀ p : S0, Ψ (schreierEmbed t (FreeGroup.of p.val)) = ρ (PresentedGroup.of p) := by
     rintro ⟨⟨s, i⟩, ⟨hmi, hiM⟩⟩
-    simp only [schreierEmbed, FreeGroup.lift_apply_of, map_mul, map_zpow, Ψ, ↓reduceDIte, s.property]
+    simp only [schreierEmbed, FreeGroup.lift_apply_of, map_mul, map_zpow, Ψ, ↓reduceDIte,
+        s.property]
     obtain ⟨k, hk⟩ : ∃ k : ℕ, i = m + (k : ℤ) := ⟨(i - m).toNat, by omega⟩
     have hstep : ∀ (k : ℕ) (hle : m + (k : ℤ) ≤ M),
         τ ^ (m + (k : ℤ)) * (τ ^ (-m) * ρ (PresentedGroup.of (toA0_m s).val) * τ ^ m) *

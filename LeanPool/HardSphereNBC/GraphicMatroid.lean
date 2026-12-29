@@ -51,7 +51,7 @@ lemma component_edge_map_mem {H : SimpleGraph V} {c : H.ConnectedComponent}
     {e : Sym2 c} (he : e ∈ c.toSimpleGraph.edgeSet) :
     sym2SubtypeEmbedding (S := c.supp) e ∈ H.edgeSet := by
   induction e using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     change s((a : V), (b : V)) ∈ H.edgeSet
     rw [SimpleGraph.mem_edgeSet]
     exact (ConnectedComponent.toSimpleGraph_adj c a.property b.property).mp
@@ -74,9 +74,9 @@ lemma component_edge_card_bij (H : SimpleGraph V) [DecidableRel H.Adj] :
     have hex : ex ∈ componentEdgeFinset cx := (Finset.mem_sigma.mp hx).2
     have hey : ey ∈ componentEdgeFinset cy := (Finset.mem_sigma.mp hy).2
     induction ex using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       induction ey using Sym2.ind with
-      | h c d =>
+      | mk c d =>
         simp only [sym2SubtypeEmbedding] at hxy
         have hcomp : cx = cy := by
           rcases (Sym2.eq_iff.mp hxy) with h | h
@@ -91,7 +91,7 @@ lemma component_edge_card_bij (H : SimpleGraph V) [DecidableRel H.Adj] :
         exact (sym2SubtypeEmbedding (S := cx.supp)).injective hxy
   · intro e he
     induction e using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       have hab : H.Adj a b := (H.mem_edgeSet).mp (mem_graphEdgeFinset.mp he)
       let c := H.connectedComponentMk a
       have ha : a ∈ c := ConnectedComponent.connectedComponentMk_mem

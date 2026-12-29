@@ -85,12 +85,12 @@ noncomputable def schwartzDomCongr {D E F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g : D ≃L[ℝ] E) :
     SchwartzMap E F ≃L[ℝ] SchwartzMap D F :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     (compCLMOfContinuousLinearEquiv ℝ g)
     (compCLMOfContinuousLinearEquiv ℝ g.symm)
-    (fun f => SchwartzMap.ext fun x => by
+    (ContinuousLinearMap.ext fun f => SchwartzMap.ext fun x => by
       simp_all)
-    (fun f => SchwartzMap.ext fun x => by
+    (ContinuousLinearMap.ext fun f => SchwartzMap.ext fun x => by
       simp_all)
 
 /-- `EuclideanSpace ℝ (Fin 1)` is continuously linearly equivalent to `ℝ`. -/
@@ -552,17 +552,11 @@ noncomputable def fromRapidDecay1DCLM : RapidDecaySeq →L[ℝ] SchwartzMap ℝ 
 /-- The 1D Hermite isomorphism: `SchwartzMap ℝ ℝ ≃L[ℝ] RapidDecaySeq`. -/
 noncomputable def schwartzRapidDecayEquiv1D :
     SchwartzMap ℝ ℝ ≃L[ℝ] RapidDecaySeq :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     toRapidDecay1DCLM
     fromRapidDecay1DCLM
-    -- Left inverse: fromRapidDecay1DCLM ∘ toRapidDecay1DCLM = id
-    (fun f => by
-      -- fromRapidDecay1DCLM (toRapidDecay1DCLM f) = ∑' n, cₙ(f) • ψₙ = f
-      change ∑' n, hermiteCoeff1D n f • schwartzHermiteBasis1D n = f
-      exact ((schwartz_hermite_hasSum f).unique
-        (schwartz_hermite_hasSum f).summable.hasSum).symm)
     -- Right inverse: toRapidDecay1DCLM ∘ fromRapidDecay1DCLM = id
-    (fun a => by
+    (ContinuousLinearMap.ext fun a => by
       -- Need: hermiteCoeff1D n (∑' m, aₘ ψₘ) = aₙ for all n
       apply RapidDecaySeq.ext; intro n
       -- Apply continuous hermiteCoeff1DCLM to interchange with tsum
@@ -577,6 +571,12 @@ noncomputable def schwartzRapidDecayEquiv1D :
       -- ∑' m, a.val m * if n = m then 1 else 0 = a.val n
       -- Convert `if n = m` to `if m = n` for tsum_ite_eq
       simp_all)
+    -- Left inverse: fromRapidDecay1DCLM ∘ toRapidDecay1DCLM = id
+    (ContinuousLinearMap.ext fun f => by
+      -- fromRapidDecay1DCLM (toRapidDecay1DCLM f) = ∑' n, cₙ(f) • ψₙ = f
+      change ∑' n, hermiteCoeff1D n f • schwartzHermiteBasis1D n = f
+      exact ((schwartz_hermite_hasSum f).unique
+        (schwartz_hermite_hasSum f).summable.hasSum).symm)
 
 /-- The inverse of `schwartzRapidDecayEquiv1D` evaluates pointwise as the 1D Hermite series
 reconstruction: `(equiv.symm a) t = ∑' n, a_n * ψ_n(t)`.
@@ -584,8 +584,8 @@ reconstruction: `(equiv.symm a) t = ∑' n, a_n * ψ_n(t)`.
 theorem schwartzRapidDecayEquiv1D_symm_apply (a : RapidDecaySeq) (t : ℝ) :
     (schwartzRapidDecayEquiv1D.symm a) t =
       ∑' n, a.val n * hermiteFunction n t := by
-  simp only [schwartzRapidDecayEquiv1D, ContinuousLinearEquiv.symm_equivOfInverse,
-    ContinuousLinearEquiv.equivOfInverse_apply]
+  simp only [schwartzRapidDecayEquiv1D, ContinuousLinearEquiv.symm_ofContinuousLinearMap,
+    ContinuousLinearEquiv.coe_ofContinuousLinearMap]
   show fromRapidDecay1DCLM a t = _
   change fromRapidDecay1DLM a t = _
   rw [fromRapidDecay1DLM_eq]
@@ -2385,17 +2385,17 @@ because `Nontrivial D` forces `finrank ℝ D ≥ 1`.
 -/
 noncomputable def schwartzRapidDecayEquivNd (d' : ℕ) :
     SchwartzMap (EuclideanSpace ℝ (Fin (d' + 1))) ℝ ≃L[ℝ] RapidDecaySeq :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     (toRapidDecayNdCLM (d' + 1))
     (fromRapidDecayNdCLM (d' + 1))
-    -- Left inverse: from(to(f)) = f
-    (fun f => by
-      exact (rapidDecay_hermite_hasSumNd d' (toRapidDecayNdLM d' f)).unique
-        (schwartz_hermite_completeness_nd d' f))
     -- Right inverse: to(from(a)) = a
-    (fun a => by
+    (ContinuousLinearMap.ext fun a => by
       apply RapidDecaySeq.ext; intro n
       exact hermiteCoeffNd_rapidDecay_schwartzMapNd d' a n)
+    -- Left inverse: from(to(f)) = f
+    (ContinuousLinearMap.ext fun f => by
+      exact (rapidDecay_hermite_hasSumNd d' (toRapidDecayNdLM d' f)).unique
+        (schwartz_hermite_completeness_nd d' f))
 
 /-- The inverse of `schwartzRapidDecayEquivNd` evaluates pointwise as the Hermite series
 reconstruction: `(equiv.symm a) x = ∑' n, a_n * Ψ_n(x)`.
@@ -2404,7 +2404,7 @@ theorem schwartzRapidDecayEquivNd_symm_apply (d' : ℕ) (a : RapidDecaySeq)
     (x : EuclideanSpace ℝ (Fin (d' + 1))) :
     ((schwartzRapidDecayEquivNd d').symm a) x =
       ∑' n, a.val n * hermiteFunctionNd (d' + 1) ((multiIndexEquiv d').symm n) x := by
-  -- The symm of equivOfInverse f₁ f₂ h₁ h₂ applies f₂
+  -- The symm of ofContinuousLinearMap f₁ f₂ h₁ h₂ applies f₂
   simp only [schwartzRapidDecayEquivNd]
   -- Now the goal is fromRapidDecayNdCLM (d'+1) a x = tsum
   -- fromRapidDecayNdCLM (d'+1) for d'+1 ≥ 1 gives fromRapidDecayNdLM d' a

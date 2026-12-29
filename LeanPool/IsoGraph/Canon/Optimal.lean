@@ -223,8 +223,8 @@ theorem guar_go {n : Nat} {f : Nat → Nat → Bool} {D : List (List UInt64) →
 theorem dfsNode_dom (n : Nat) (f : Nat → Nat → Bool) : ∀ (fuel : Nat) (path : Array Nat) (invPath
     : Array UInt64) (p : Part) (st : St) (D : List (List UInt64) → Prop), Node n f path invPath p
     → n + 1 ≤ numCells n p + fuel → st.abortTo = none → StGood n f st → Pth st path → Jmp n f
-    (DomD D st) path st → Guar n f D path st (dfsNode (Graph.ofOracle n f) fuel path invPath p st)
-    := by
+    (DomD D st) path st → Guar n f D path st (dfsNode (Graph.ofOracle n f) fuel path invPath p
+        st) := by
   refine dfsNode.induct (Graph.ofOracle n f) (motive1 := fun fuel path invPath p st => ∀ D : List
     (List UInt64) → Prop, Node n f path invPath p → n + 1 ≤ numCells n p + fuel → st.abortTo =
     none → StGood n f st → Pth st path → Jmp n f (DomD D st) path st → Guar n f D path st (dfsNode

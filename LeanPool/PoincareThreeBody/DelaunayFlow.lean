@@ -684,7 +684,8 @@ theorem IsFirstIntegralFamily.mass_zero_liftedDelaunayPhasePoint_eq
         (fun candidate : InteriorPositiveAction eccentricity ↦
           liftedDelaunayPhasePoint
             candidate.val.val eccentricity angles.1 angles.2) action :=
-      (continuousAt_liftedDelaunayPhasePoint_firstAction action.val.property.ne').comp_of_eq haction rfl
+      (continuousAt_liftedDelaunayPhasePoint_firstAction action.val.property.ne').comp_of_eq haction
+          rfl
     exact hcandidate.comp hchart
   have hleft : Continuous left := hcontinuous firstAngles
   have hright : Continuous right := hcontinuous secondAngles

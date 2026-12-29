@@ -3206,8 +3206,7 @@ private def l2CurryFiber {ι : Type u} {κ : Type v}
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private theorem l2Curry_mem {ι : Type u} {κ : Type v}
     (ξ : GroupL2 (ι × κ)) :
-    (fun i => l2CurryFiber ξ i) ∈ lp (fun _ : ι => GroupL2 κ) 2 := by
-  change Memℓp (fun i => l2CurryFiber ξ i) 2
+    Memℓp (fun i => l2CurryFiber ξ i) 2 := by
   rw [memℓp_gen_iff (by norm_num : 0 < (2 : ℝ≥0∞).toReal)]
   have hprod : Summable (fun p : ι × κ =>
       ‖ξ p‖ ^ (2 : ℝ≥0∞).toReal) :=
@@ -3220,8 +3219,7 @@ private theorem l2Curry_mem {ι : Type u} {κ : Type v}
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private theorem l2Uncurry_mem {ι : Type u} {κ : Type v}
     (ξ : lp (fun _ : ι => GroupL2 κ) 2) :
-    (fun p : ι × κ => ξ p.1 p.2) ∈ GroupL2 (ι × κ) := by
-  change Memℓp (fun p : ι × κ => ξ p.1 p.2) 2
+    Memℓp (fun p : ι × κ => ξ p.1 p.2) 2 := by
   rw [memℓp_gen_iff (by norm_num : 0 < (2 : ℝ≥0∞).toReal)]
   apply (summable_prod_of_nonneg (fun _ => by positivity)).2
   constructor
@@ -4088,7 +4086,7 @@ private theorem groupFactorUnitary_vacuum
         map_one, SemidirectProduct.left_inr, mul_one, SemidirectProduct.one_left, ofAdd_eq_one,
         SemidirectProduct.mul_right, SemidirectProduct.right_inr, one_mul,
         SemidirectProduct.one_right, hh, and_false, not_false_eq_true, Pi.single_eq_of_ne,
-        ZeroMemClass.coe_zero, PreLp.zero_apply]
+        ZeroMemClass.coe_zero, Pi.zero_apply]
     rw [hcoord, map_zero]
     simp only [crossedVacuum, lp.single_apply, ne_eq, hh, not_false_eq_true, Pi.single_eq_of_ne]
 

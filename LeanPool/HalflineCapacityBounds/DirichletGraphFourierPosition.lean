@@ -55,8 +55,8 @@ theorem graph_weak_derivative_L2_test {g : GraphPoint} (hg : g ∈ dirichletGrap
 lemma schwartz_halfline_L2 (φ : 𝓢(ℝ, ℂ)) :
     MemLp φ 2 HalflineGround.halfline ∧
     MemLp (deriv φ) 2 HalflineGround.halfline := by
-  refine ⟨(φ.memLp 2 volume).restrict _, ?_⟩
-  have h := ((SchwartzMap.derivCLM ℂ ℂ) φ).memLp 2 volume
+  refine ⟨(φ.memLp 2 two_ne_zero volume).restrict _, ?_⟩
+  have h := ((SchwartzMap.derivCLM ℂ ℂ) φ).memLp 2 two_ne_zero volume
   change MemLp (deriv φ) 2 (volume.restrict (Ioi (0 : ℝ)))
   convert h.restrict (Ioi (0 : ℝ)) using 1
   ext x
@@ -217,11 +217,11 @@ lemma L2_fourierInv_reflection (U : Lp ℂ 2 (volume : Measure ℝ)) :
     change (𝓕⁻ (φ.toLp 2) : Lp ℂ 2 (volume : Measure ℝ)) = R (𝓕 (φ.toLp 2))
     rw [SchwartzMap.toLp_fourierInv_eq, SchwartzMap.toLp_fourier_eq]
     apply Lp.ext
-    filter_upwards [(𝓕⁻ φ).coeFn_toLp 2 volume,
+    filter_upwards [(𝓕⁻ φ).coeFn_toLp (p := 2) two_ne_zero volume,
       Lp.coeFn_compMeasurePreserving ((𝓕 φ).toLp 2)
         (Measure.measurePreserving_neg volume),
       (Measure.measurePreserving_neg volume).quasiMeasurePreserving.ae
-        ((𝓕 φ).coeFn_toLp 2 volume)] with ξ hinv href hfor
+        ((𝓕 φ).coeFn_toLp (p := 2) two_ne_zero volume)] with ξ hinv href hfor
     change (𝓕⁻ φ).toLp 2 volume ξ =
       Lp.compMeasurePreserving (fun ξ : ℝ => -ξ)
         (Measure.measurePreserving_neg volume) ((𝓕 φ).toLp 2) ξ

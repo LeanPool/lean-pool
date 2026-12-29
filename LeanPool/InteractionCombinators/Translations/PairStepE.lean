@@ -515,6 +515,26 @@ theorem sum_ite_inj
     simp only [hu.eq_iff, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   · exact Finset.sum_eq_zero fun i _ => ite_eq_right_iff.2 fun e => absurd ⟨i, e⟩ h
 
+/-- A name that occurs once in `Γ + W` does not occur in `W` when `W` consists of wires that are all
+loops, since a loop holds its name twice. -/
+private theorem not_mem_vars_of_count_add_eq_one {S : Signature} {Γ W : Net S Nat}
+    (hWW : Wires W) (hloop : ∀ a b : Nat, s(var a, var b) ∈ W → a = b) {p : Nat}
+    (hK1 : (Γ + W).vars.count p = 1) :
+    p ∉ W.vars := by
+  intro hm
+  obtain ⟨e, he, hpe⟩ := Multiset.mem_bind.1 hm
+  obtain ⟨a, b, rfl⟩ := hWW e he
+  obtain rfl := hloop a b he
+  have h2 := Multiset.count_le_of_le p
+    (show eqVars s(var a, var a) ≤ Net.vars W from Multiset.le_bind W he)
+  simp only [eqVars_mk, Term.vars_var, Multiset.mem_add, Multiset.mem_singleton,
+    or_self] at hpe
+  subst hpe
+  simp only [eqVars_mk, Term.vars_var, Multiset.count_add, Multiset.count_singleton_self]
+    at h2
+  rw [Net.vars_add, Multiset.count_add] at hK1
+  omega
+
 /-- **After one interaction up to wires, a pair of two cells leaves no cut** (Lafont 1997,
 page 81: "if `Φ` is invertible, the reduction must be of length 1", since "`ρ_{i,j}` is supposed
 to be reduced"; page 79: the right member of a rule is a reduced net). Let the rules of `I` be
@@ -636,20 +656,7 @@ theorem stepE_pair_not_hasCut_of
       · have h2 : ¬ ∃ i, v j = u i := fun ⟨i, e⟩ => huv i j e.symm
         simp [h2]
     have hK1 := (hEP.free_iff p).1 hp1
-    have hpW : p ∉ W.vars := by
-      intro hm
-      obtain ⟨e, he, hpe⟩ := Multiset.mem_bind.1 hm
-      obtain ⟨a, b, rfl⟩ := hWW e he
-      obtain rfl := hloop a b he
-      have h2 := Multiset.count_le_of_le p
-        (show eqVars s(var a, var a) ≤ Net.vars W from Multiset.le_bind W he)
-      simp only [eqVars_mk, Term.vars_var, Multiset.mem_add, Multiset.mem_singleton,
-        or_self] at hpe
-      subst hpe
-      simp only [eqVars_mk, Term.vars_var, Multiset.count_add, Multiset.count_singleton_self]
-        at h2
-      rw [Net.vars_add, Multiset.count_add] at hK1
-      omega
+    have hpW : p ∉ W.vars := not_mem_vars_of_count_add_eq_one hWW hloop hK1
     rw [Net.vars_add, Multiset.count_add, Multiset.count_eq_zero.2 hpW, add_zero] at hK1
     have hpΓ := Multiset.one_le_count_iff_mem.1 hK1.ge
     simp only [Net.vars_cons, Net.vars_zero, add_zero, eqVars_mk, Term.vars_app, Term.vars_var,

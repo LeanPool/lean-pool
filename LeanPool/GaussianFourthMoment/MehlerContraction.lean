@@ -812,7 +812,7 @@ private lemma finDim_proj_malliavinDeriv {W : H →ₗ[ℝ] (Ω → ℝ)} {P : M
   have hsum_i : ∀ i : Fin N, Summable (fun a : Fin N → ℕ ↦ (a i : ℝ) * ‖B.repr g a‖ ^ 2) := by
     intro i
     have hu_sum : Summable (fun b : Fin N → ℕ ↦ ‖B.repr (u i) b‖ ^ 2) := by
-      simpa only [B.repr_apply_apply] using (B.hasSum_norm_sq_inner (u i)).summable
+      simpa only [B.repr_apply_apply] using (B.hasSum_norm_inner_sq (u i)).summable
     have hshift : Summable (fun b : Fin N → ℕ ↦
         ((Function.update b i (b i + 1)) i : ℝ) * ‖B.repr g (Function.update b i (b i + 1))‖ ^ 2) :=
       hu_sum.congr fun b ↦ by

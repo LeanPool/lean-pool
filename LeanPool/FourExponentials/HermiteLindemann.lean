@@ -6,6 +6,7 @@ Authors: Carlo Perassi
 module
 
 public import Mathlib.NumberTheory.Transcendental.Lindemann.Basic
+public import TauCeti.NumberTheory.Transcendental.Lindemann.Corollaries
 import Mathlib.RingTheory.Localization.Integral
 
 /-!

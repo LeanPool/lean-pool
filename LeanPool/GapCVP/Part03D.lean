@@ -168,6 +168,7 @@ def canonicalBodyTraceNilPrefix
     (binaryBound : ℕ) (position : Fin 3) (counterLength : ℕ) (binary : List Bool)
     (hbinary : binary.length ≤ binaryBound) :
     CanonicalBodyExecution binaryBound [] false position counterLength [] binary := by
+  delta CanonicalBodyExecution
   cases counterLength with
   | zero =>
       by_cases hposition : position = 0
@@ -223,6 +224,7 @@ def canonicalBodyTraceNilPayload
     (binaryBound : ℕ) (position : Fin 3) (counterLength : ℕ) (field binary : List Bool)
     (hbinary : binary.length ≤ binaryBound) :
     CanonicalBodyExecution binaryBound [] true position counterLength field binary := by
+  delta CanonicalBodyExecution
   cases counterLength with
   | succ counterLength =>
       have hfailure := canonicalFailFromStep
@@ -309,6 +311,7 @@ def canonicalBodyTraceConsPrefix
       binary.length ≤ binaryBound → (payload = false → field = []) →
         CanonicalBodyExecution binaryBound input payload position counterLength field binary) :
     CanonicalBodyExecution binaryBound (bit :: input) false position counterLength [] binary := by
+  delta CanonicalBodyExecution
   cases bit with
   | false =>
       have hfirst := oneStep _ _ (canonical_literal_prefix_delimiter
@@ -362,6 +365,7 @@ def canonicalBodyTraceConsSign
       binary.length ≤ binaryBound → (payload = false → field = []) →
         CanonicalBodyExecution binaryBound input payload position counterLength field binary) :
     CanonicalBodyExecution binaryBound (bit :: input) true position 0 [] binary := by
+  delta CanonicalBodyExecution
   by_cases hposition : position = 2
   · subst position
     have hfirst := oneStep _ _ (canonical_zero_field_completeClause
@@ -442,6 +446,7 @@ def canonicalBodyTraceConsField
         CanonicalBodyExecution binaryBound input payload position counterLength field binary) :
     CanonicalBodyExecution binaryBound (bit :: input) true position 0 (fieldBit :: field)
       binary := by
+  delta CanonicalBodyExecution
   cases fieldBit with
   | false =>
       have hfailure := canonicalFailFromStep

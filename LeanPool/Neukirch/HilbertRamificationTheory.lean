@@ -35,8 +35,8 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 def IntermediateField.subgroupEquivAut (H : Subgroup (L ≃ₐ[K] L)) :
     (L ≃ₐ[fixedField H] L) ≃* H where
   toFun ϕ := ⟨ϕ.restrictScalars _, le_of_eq (fixingSubgroup_fixedField H) ϕ.commutes⟩
-  invFun ϕ := { toRingEquiv (ϕ : L ≃ₐ[K] L) with
-    commutes' := (ge_of_eq (fixingSubgroup_fixedField H)) ϕ.mem }
+  invFun ϕ := .ofCommutes (toRingEquiv (ϕ : L ≃ₐ[K] L))
+    ((ge_of_eq (fixingSubgroup_fixedField H)) ϕ.mem)
   left_inv _ := by ext; rfl
   right_inv _ := by ext; rfl
   map_mul' _ _ := by ext; rfl
@@ -52,7 +52,7 @@ noncomputable def AlgHom.fieldRangeToAlgEquiv {E : IntermediateField K L} (σ : 
   right_inv y := Subtype.val_inj.mp (Classical.choose_spec (mem_fieldRange.mp y.2))
   map_mul' x y := Subtype.val_inj.mp (σ.toRingHom.map_mul x y)
   map_add' x y := Subtype.val_inj.mp (σ.toRingHom.map_add x y)
-  commutes' x := Subtype.val_inj.mp (commutes σ x)
+  map_smul' r x := Subtype.val_inj.mp (_root_.map_smul σ r x)
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {E : IntermediateField K L}
 
@@ -684,12 +684,10 @@ instance GalRingHom_map_lies_over (σ : L ≃ₐ[K] L) : (map (GalRingHom σ) P)
 induced by an algebra equiv `σ : L ≃ₐ[K] L`. -/
 def residueFieldGalAlgEquiv {P : Ideal (𝓞 L)} [P lies_over p] {Q : Ideal (𝓞 L)}
     [Q lies_over p] {σ : L ≃ₐ[K] L} (hs : map (GalRingHom σ) P = Q) :
-    ((𝓞 L) ⧸ P) ≃ₐ[(𝓞 K) ⧸ p] ((𝓞 L) ⧸ Q) := {
-  quotientEquiv P Q (GalAlgEquiv σ) (by rw [← hs]; rfl) with
-  commutes' := by
+    ((𝓞 L) ⧸ P) ≃ₐ[(𝓞 K) ⧸ p] ((𝓞 L) ⧸ Q) :=
+  .ofCommutes (quotientEquiv P Q (GalAlgEquiv σ) (by rw [← hs]; rfl)) (by
     rintro ⟨x⟩
-    exact congrArg (Ideal.Quotient.mk Q) (AlgEquiv.commutes (GalAlgEquiv σ) x)
-}
+    exact congrArg (Ideal.Quotient.mk Q) (AlgEquiv.commutes (GalAlgEquiv σ) x))
 
 omit [p.IsMaximal] in
 /-- In the case of Galois extension, all the `inertiaDeg` are the same. -/

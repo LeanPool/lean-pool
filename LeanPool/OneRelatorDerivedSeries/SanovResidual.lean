@@ -578,7 +578,8 @@ lemma derivedSeries_le (n : ℕ) :
         mul_mem' := fun {a b} ha hb => by
           refine ⟨?_, ?_⟩
           · change xor a.snd b.snd = false; rw [ha.1, hb.1]; rfl
-          · change a.fst * act a.snd b.fst ∈ _; rw [ha.1, act_false]; exact Subgroup.mul_mem _ ha.2 hb.2
+          · change a.fst * act a.snd b.fst ∈ _; rw [ha.1,
+                act_false]; exact Subgroup.mul_mem _ ha.2 hb.2
         inv_mem' := fun {a} ha => by
           refine ⟨ha.1, ?_⟩
           change act a.snd a.fst⁻¹ ∈ _; rw [ha.1, act_false]; exact Subgroup.inv_mem _ ha.2 }

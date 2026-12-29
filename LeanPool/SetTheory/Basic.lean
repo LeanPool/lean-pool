@@ -394,7 +394,8 @@ prefix:max "𝓟 " => powerset
 @[realize] lemma insert.eu (x y : M) : IsSet {z | z = x ∨ z ∈ y} := by
   rw [isSet_iff]
   split_vonNeumann hM
-  · refine ⟨⟨{x.val} ∪ y.val, mem_vonNeumann_union (mem_vonNeumann_singleton hμ x.property) y.property⟩, ?_⟩
+  · refine ⟨⟨{x.val} ∪ y.val,
+        mem_vonNeumann_union (mem_vonNeumann_singleton hμ x.property) y.property⟩, ?_⟩
     simp only [toZFSet_simps]
     simp
   · revert x y

@@ -119,7 +119,8 @@ theorem one_ne_zero : (1 : ZFRat) ≠ 0 := by
 /-- Imported ZFLean declaration. -/
 noncomputable abbrev add (n m : ZFRat) : ZFRat :=
   Quotient.liftOn₂ n m (fun ⟨a, b⟩ ⟨c, d⟩ ↦
-    mk (a * d + b * c, ⟨b.val * d.val, fun c ↦ nomatch d.property (ZFInt.mul_eq_zero_of_ne_zero c b.property)⟩))
+    mk (a * d + b * c, ⟨b.val * d.val,
+        fun c ↦ nomatch d.property (ZFInt.mul_eq_zero_of_ne_zero c b.property)⟩))
     fun ⟨x₁, x₂, hx₂⟩ ⟨y₁, y₂, hy₂⟩ ⟨u₁, u₂, hu₂⟩ ⟨v₁, v₂, hv₂⟩ hxu hyv ↦ sound (by
       have h1 : x₁ * u₂ = x₂ * u₁ := hxu
       have h2 : y₁ * v₂ = y₂ * v₁ := hyv
@@ -141,7 +142,8 @@ noncomputable abbrev add (n m : ZFRat) : ZFRat :=
 protected noncomputable instance : Add ZFRat := ⟨ZFRat.add⟩
 theorem add_eq (n m : ZFInt × ZFInt') :
   mk n + mk m = mk (n.1 * m.2 + n.2 * m.1,
-    ⟨n.2.val * m.2.val, fun c ↦ nomatch m.2.property (ZFInt.mul_eq_zero_of_ne_zero c n.2.property)⟩) := rfl
+    ⟨n.2.val * m.2.val, fun c ↦ nomatch m.2.property (ZFInt.mul_eq_zero_of_ne_zero c n.2.property)⟩)
+        := rfl
 
 theorem add_assoc (n m k : ZFRat) : n + (m + k) = n + m + k := by
   induction n using Quotient.ind

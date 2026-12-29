@@ -275,7 +275,7 @@ theorem exists_diagonal_of_posdet (A : Matrix (Fin n) (Fin n) ℤ) (hdet : 0 < A
     Submodule.exists_smith_normal_form_of_rank_eq (Pi.basisFun ℤ (Fin n)) hrank
   have ha_ne : ∀ i, a i ≠ 0 := fun i hi =>
     ab'.ne_zero i (Subtype.ext (show (ab' i : Fin n → ℤ) = 0 by rw [hsnf i, hi, zero_smul]))
-  choose r hr using fun i => LinearMap.mem_range.mp (ab' i).2
+  choose r hr using fun i => LinearMap.mem_range.mp (ab' i).property
   have hkey : ∀ j, A *ᵥ r j = a j • b' j := fun j => by rw [← hsnf j, ← hr j]; rfl
   set e := Pi.basisFun ℤ (Fin n)
   set P_mat : Matrix (Fin n) (Fin n) ℤ := Matrix.of (fun k j => b' j k) with hP_def
@@ -780,8 +780,8 @@ private lemma double_coset_eq_of_SLnZ_equiv (α : (GLPair n).Δ) (A : Matrix (Fi
 theorem exists_diagonal_representative (α : (GLPair n).Δ) :
     ∃ (a : Fin n → ℕ) (_ha : ∀ i, 0 < a i) (_hdiv : DivChain n a),
       (⟦α⟧ : HeckeCoset (GLPair n)) = TDiag a := by
-  obtain ⟨A, hA⟩ : HasIntEntries n (↑α : GL (Fin n) ℚ) := α.2.1
-  have h_det : (0 : ℚ) < (↑(↑α : GL (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℚ).det := α.2.2
+  obtain ⟨A, hA⟩ : HasIntEntries n (↑α : GL (Fin n) ℚ) := α.property.1
+  have h_det : (0 : ℚ) < (↑(↑α : GL (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℚ).det := α.property.2
   have hdet_pos : 0 < A.det := by
     have h1 : (A.det : ℚ) = (↑(↑α : GL (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℚ).det :=
       by rw [hA]; exact (det_intMat_cast (n := n) A).symm
@@ -906,7 +906,7 @@ theorem diagonal_representative_unique (a b : Fin n → ℕ) (ha : ∀ i, 0 < a 
 /-- The Hecke algebra is spanned by diagonal double coset elements `T(a₁,...,aₙ)`. -/
 theorem T_diag_span (f : HeckeAlgebra n) :
     ∃ (S : Finset { p : Fin n → ℕ // (∀ i, 0 < p i) ∧ DivChain n p }) (c : S → ℤ),
-      f = ∑ s ∈ S.attach, c s • TElem s.1.1 := by
+      f = ∑ s ∈ S.attach, c s • TElem s.val.val := by
   have h_rep : ∀ t : HeckeCoset (GLPair n),
       ∃ (a : Fin n → ℕ) (ha : ∀ i, 0 < a i) (hdiv : DivChain n a), t = TDiag a := fun t => by
     obtain ⟨a, ha, hdiv, hT⟩ := exists_diagonal_representative n (HeckeCoset.rep t)
@@ -920,12 +920,12 @@ theorem T_diag_span (f : HeckeAlgebra n) :
     calc t₁ = TDiag (a_fn t₁) := hrep_fn t₁
       _ = TDiag (a_fn t₂) := by simp only [TDiag, diagMatDelta, ha]
       _ = t₂ := (hrep_fn t₂).symm
-  refine ⟨S, fun s => f.toFun (TDiag s.1.1), ?_⟩
+  refine ⟨S, fun s => f.toFun (TDiag s.val.val), ?_⟩
   have h_smul : ∀ (a : Fin n → ℕ) (c : ℤ), c • TElem a = Finsupp.single (TDiag a) c := by
     intro a c; unfold TElem; rw [Finsupp.smul_single, smul_eq_mul, mul_one]
   simp_rw [h_smul]
   have h_Tdiag : ∀ (s : { p : Fin n → ℕ // (∀ i, 0 < p i) ∧ DivChain n p })
-      (t : HeckeCoset (GLPair n)), toSub t = s → TDiag s.1 = t := by
+      (t : HeckeCoset (GLPair n)), toSub t = s → TDiag s.val = t := by
     intro s t hts; convert (hrep_fn t).symm using 2; exact (congr_arg Subtype.val hts).symm
   apply Finsupp.ext; intro x; rw [_root_.sum_apply]
   by_cases hx : x ∈ f.support
@@ -937,14 +937,14 @@ theorem T_diag_span (f : HeckeAlgebra n) :
     · simp only [show TDiag (a_fn x) = x from (hrep_fn x).symm, Finsupp.single_eq_same]; rfl
     · intro s _ hs; apply Finsupp.single_eq_of_ne
       intro heq; apply hs; apply Subtype.ext
-      obtain ⟨t, _, hts⟩ := Finset.mem_image.mp s.2
-      have h_tx : t = x := (h_Tdiag s.1 t hts).symm.trans heq.symm
+      obtain ⟨t, _, hts⟩ := Finset.mem_image.mp s.property
+      have h_tx : t = x := (h_Tdiag s.val t hts).symm.trans heq.symm
       subst h_tx; exact hts.symm
   · have hfx : Finsupp.toFun f x = 0 := Finsupp.notMem_support_iff.mp hx
     change Finsupp.toFun f x = _; rw [hfx]; symm; apply Finset.sum_eq_zero; intro s _
     exact Finsupp.single_eq_of_ne (fun heq => by
-      obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp s.2
-      have h_tx : t = x := (h_Tdiag s.1 t hts).symm.trans heq.symm
+      obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp s.property
+      have h_tx : t = x := (h_Tdiag s.val t hts).symm.trans heq.symm
       subst h_tx; exact absurd ht hx)
 
 end SmithNormalForm

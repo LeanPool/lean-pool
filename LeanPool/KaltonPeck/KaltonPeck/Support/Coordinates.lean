@@ -609,10 +609,10 @@ abbrev Raw : Type := rawSubmodule
 def secondL2 : Raw →ₗ[ℝ] L2 where
   toFun p := toL2 p.val.2 p.property.1
   map_add' p q := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   map_smul' a p := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
 
 private lemma secondL2_norm (p : Raw) : ‖secondL2 p‖ = l2Norm p.val.2 := by
@@ -856,6 +856,7 @@ private lemma sectionPairing_bound (p : Raw) (y : L2) :
         congr 1
         funext n
         simp only [norm_mul, toL2]
+        rfl
       _ ≤ ‖toL2 r hr‖ * ‖y‖ := lp.tsum_mul_le_mul_norm' hpq _ _
       _ = l2Norm r * ‖y‖ := by rw [l2Norm_eq_norm_toL2 r hr]
   have hcomm := centralizer_commutator_tsum_bound p.val.2 (fun n ↦ y n) p.property.1 hy
@@ -911,13 +912,13 @@ private lemma feature_mem (p : Raw) :
 def featureLinear : Raw →ₗ[ℝ] Features where
   toFun p := ⟨fun y ↦ sectionPairing p y.val, (by exact feature_mem p)⟩
   map_add' p q := by
-    apply Subtype.ext
+    apply lp.ext
     funext y
-    exact sectionPairing_add p q y.1
+    exact sectionPairing_add p q y.val
   map_smul' a p := by
-    apply Subtype.ext
+    apply lp.ext
     funext y
-    exact sectionPairing_smul a p y.1
+    exact sectionPairing_smul a p y.val
 
 private lemma featureLinear_norm_le (p : Raw) :
     ‖featureLinear p‖ ≤
@@ -1066,7 +1067,7 @@ private lemma quasiNorm_le_model_norm (p : Raw) :
   have hcomm := centralizer_commutator_tsum_bound p.val.2
     (fun n ↦ y n) p.property.1 hy
   have hto : toL2 (fun n ↦ y n) hy = y := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   rw [l2Norm_eq_norm_toL2 (fun n ↦ y n) hy, hto, hy_norm, mul_one] at hcomm
   have hdecomp := sectionPairing_decomp p y
@@ -1091,10 +1092,10 @@ private lemma quasiNorm_le_model_norm (p : Raw) :
 def secondLinear : Raw →ₗ[ℝ] L2 where
   toFun p := toL2 p.val.2 p.property.1
   map_add' p q := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   map_smul' a p := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
 
 /-- The bounded second-coordinate map from the admissible-pair model to Hilbert space. -/
@@ -1122,7 +1123,7 @@ private def canonicalSection (x : L2) : Raw := by
   simpa only [sub_self] using squareSummable_zero
 
 private lemma secondCLM_section (x : L2) : secondCLM (canonicalSection x) = x := by
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private lemma canonicalSection_norm_le (x : L2) :
@@ -1152,10 +1153,10 @@ private lemma ker_first_squareSummable (z : secondCLM.ker) :
 private def kernelFirst : secondCLM.ker →ₗ[ℝ] L2 where
   toFun z := toL2 z.val.val.1 (ker_first_squareSummable z)
   map_add' z w := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   map_smul' a z := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
 
 private lemma kernelFirst_injective : Function.Injective kernelFirst := by
@@ -1176,13 +1177,13 @@ private def kernelPair (x : L2) : secondCLM.ker := by
   let p : Raw := ⟨(seq, 0), squareSummable_zero, by
     simpa only [centralizer_zero, sub_zero] using hx⟩
   refine ⟨p, ?_⟩
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private lemma kernelFirst_surjective : Function.Surjective kernelFirst := by
   intro x
   refine ⟨kernelPair x, ?_⟩
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private def kernelEquiv : secondCLM.ker ≃ₗ[ℝ] L2 :=
@@ -1192,7 +1193,7 @@ private lemma kernelEquiv_symm_apply (x : L2) : kernelEquiv.symm x = kernelPair 
   apply kernelEquiv.injective
   rw [kernelEquiv.apply_symm_apply]
   symm
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private lemma kernel_quasiNorm_eq (z : secondCLM.ker) :

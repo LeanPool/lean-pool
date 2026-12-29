@@ -85,7 +85,7 @@ namespace LocalDivisor
 variable {M : Type*} [Monoid M] {c : M}
 
 /-- The underlying element of `M` of a local-divisor element. -/
-def val (x : LocalDivisor M c) : M := x.val
+def val (x : LocalDivisor M c) : M := Subtype.val x
 
 @[ext] theorem ext {x y : LocalDivisor M c} (h : x.val = y.val) : x = y := Subtype.ext h
 

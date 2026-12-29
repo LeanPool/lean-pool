@@ -236,7 +236,8 @@ lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetheria
       simpa [← eq] using mem r' hr'
     have reg' : RingTheory.Sequence.IsRegular M (rs.map (algebraMap R S)) := by
       apply RingTheory.Sequence.IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal M mem'
-      exact (RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff S M rs).mpr reg.toIsWeaklyRegular
+      exact (RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff S M rs).mpr
+          reg.toIsWeaklyRegular
     use rs.map (algebraMap R S), reg', mem'
     simpa
   · rcases List.map_surjective_iff.mpr surj rs with ⟨rs', hrs'⟩

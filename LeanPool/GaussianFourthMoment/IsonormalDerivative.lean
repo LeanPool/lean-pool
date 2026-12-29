@@ -204,7 +204,7 @@ theorem IsIsonormalProcess.integral_hermite_mul_hermite (hW : IsIsonormalProcess
 `L²(P)`. -/
 theorem IsIsonormalProcess.memLp_two_eval (hW : IsIsonormalProcess W P) (p : ℝ[X]) (h : H) :
     MemLp (fun ω ↦ p.eval (W h ω)) 2 P :=
-  (TauCeti.memLp_two_eval_gaussianReal 0 (‖h‖₊ ^ 2) p).comp_measurePreserving
+  (TauCeti.memLp_eval_gaussianReal 0 (‖h‖₊ ^ 2) p ENNReal.ofNat_ne_top).comp_measurePreserving
     ⟨hW.measurable h, (hW.hasLaw h).map_eq⟩
 
 /-- Every probabilists' Hermite observable `ω ↦ aeval (W h ω) (hermite q)` belongs to `L²(P)`. -/

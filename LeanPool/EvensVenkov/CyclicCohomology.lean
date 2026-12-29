@@ -267,14 +267,16 @@ def resolutionHomologyEquivExtSucc (n : ℕ) :
       map_smul' := fun c f => by
         symm
         refine (Abelian.Ext.smul_eq_comp_mk₀ _ c).trans ?_
-        refine (P.extMk_comp_mk₀ (f.val : P.complex.X (n + 1) ⟶ Y) _ rfl f.property (c • 𝟙 Y)).trans ?_
+        refine (P.extMk_comp_mk₀ (f.val : P.complex.X (n + 1) ⟶ Y) _ rfl f.property
+            (c • 𝟙 Y)).trans ?_
         let f' : P.complex.X (n + 1) ⟶ Y := f.val
         have h : (f' ≫ (c • 𝟙 Y)) = c • f' := by simp
         congr 1 }
   have hker : LinearMap.range S.moduleCatToCycles = LinearMap.ker L := by
     ext f
     change (∃ g, S.moduleCatToCycles g = f) ↔ P.extMk f.val (n + 2) rfl f.property = 0
-    refine Iff.trans ?_ (P.extMk_eq_zero_iff (f.val : P.complex.X (n + 1) ⟶ Y) _ rfl f.property n rfl).symm
+    refine Iff.trans ?_ (P.extMk_eq_zero_iff (f.val : P.complex.X (n +
+        1) ⟶ Y) _ rfl f.property n rfl).symm
     constructor
     · rintro ⟨g, rfl⟩
       exact ⟨g, rfl⟩

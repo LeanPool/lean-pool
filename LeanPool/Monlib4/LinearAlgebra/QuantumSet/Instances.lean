@@ -456,9 +456,9 @@ noncomputable def piSig (hψ : ∀ i, (ψ i).IsFaithfulPosMap)
   map_add' x y := by
     funext i
     exact map_add (sig (hψ i) z) (x i) (y i)
-  commutes' r := by
+  map_smul' r x := by
     funext i
-    exact AlgEquiv.commutes (sig (hψ i) z) r
+    exact _root_.map_smul (sig (hψ i) z) r (x i)
 
 omit [Fintype k] [DecidableEq k] in
 @[simp]

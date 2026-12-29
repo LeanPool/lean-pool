@@ -45,7 +45,7 @@ private theorem memlpTwoIff (x : ℕ → ℝ) : Memℓp x 2 ↔ IsSquareSummable
 /-- View a square-summable real sequence as a Hilbert-space vector. -/
 def toL2 (x : ℕ → ℝ) (hx : IsSquareSummable x) :
     lp (fun _ : ℕ ↦ ℝ) 2 :=
-  ⟨(x : PreLp (fun _ : ℕ ↦ ℝ)), (by exact (memlpTwoIff x).2 hx)⟩
+  ⟨x, (by exact (memlpTwoIff x).2 hx)⟩
 
 private theorem l2Norm_toL2 (x : ℕ → ℝ) (hx : IsSquareSummable x) :
     l2Norm x = ‖toL2 x hx‖ := by
@@ -787,7 +787,7 @@ theorem canonicalL2Inclusion_injective :
   intro x y hxy
   have hcoordinates := congrArg canonicalRealKaltonPeckPresentation.coordinates hxy
   rw [canonicalL2Inclusion_coordinates, canonicalL2Inclusion_coordinates] at hcoordinates
-  apply Subtype.ext
+  apply lp.ext
   exact congrArg Prod.fst hcoordinates
 
 /-- The canonical Kalton--Peck space is infinite-dimensional.
@@ -808,7 +808,7 @@ theorem canonicalL2Inclusion_range :
   apply le_antisymm
   · rintro z ⟨x, rfl⟩
     change canonicalL2Quotient (canonicalL2Inclusion x) = 0
-    apply Subtype.ext
+    apply lp.ext
     funext n
     rw [canonicalL2Quotient_apply, canonicalL2Inclusion_coordinates]
     rfl

@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Fourier.ZMod
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Data.Set.Card.Arithmetic
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 # LeanPool.LatticeTriangle.Solution

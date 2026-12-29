@@ -250,7 +250,8 @@ theorem sum_choices_card (p : Φ → Prop) [DecidablePred p] :
         rw [Finset.card_filter]; push_cast; rfl
 
 /-- The of choice given by `C.withRep x.1 (C.mem_choices.mp x.2)`. -/
-noncomputable def ofChoice (x : C.choices) : FlagConfig Φ := C.withRep x.val (C.mem_choices.mp x.property)
+noncomputable def ofChoice (x : C.choices) : FlagConfig Φ :=
+    C.withRep x.val (C.mem_choices.mp x.property)
 
 /--
 The sum over `t ∈ cellSet C.θ (C.ofChoice x).r n k` of `(if (C.ofChoice x).repTree.rare l' n
