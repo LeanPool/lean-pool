@@ -92,7 +92,12 @@ def test_short_page_is_the_same_document() -> None:
     before = DOCUMENT.encode()
     after = compact_page(PAGE, before)
     assert len(after) < 0.9 * len(before)
-    assert Document(PAGE, after).parts == Document(PAGE, before).parts
+    expected = Document(PAGE, before).parts
+    # The search data moves, and the page's script asks for it by itself.
+    links = [part for part in expected if part[0] == "link"]
+    (prefetch,) = [link for link in links if ("rel", "prefetch") in link[1]]
+    expected.remove(prefetch)
+    assert Document(PAGE, after).parts == expected
     # Scripts build addresses from this constant, and the text is not markup.
     assert f'const SITE_ROOT="{ROOT}";'.encode() in after
 
