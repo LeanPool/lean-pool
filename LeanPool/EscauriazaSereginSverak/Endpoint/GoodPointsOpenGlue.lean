@@ -338,7 +338,7 @@ private theorem goodPoint_compact_representative {ε₀ γ₀ C₄ : ℝ} (hγ�
   let wFinal : ParabolicPoint → Vec3 := fun q =>
     if hq : q ∈ N then
       if hqD : q ∈ goodPointDomain then g q
-      else w (Classical.choose (mem_iUnion.mp (show q ∈ ⋃ i : t, Vi i from hq))).1 q
+      else w (Classical.choose (mem_iUnion.mp (show q ∈ ⋃ i : t, Vi i from hq))).val q
     else 0
   have hWlocal : ∀ i : t, EqOn wFinal (w i.val) (Vi i) := by
     intro i q hq

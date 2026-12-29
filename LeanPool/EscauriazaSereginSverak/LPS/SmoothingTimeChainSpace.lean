@@ -157,7 +157,7 @@ theorem lps_isSobolevFamilyOn_slot {M : ℕ} (v : lpsSobolevSpace M) :
       rw [mem_sobolevWords]
       simp only [List.length_append, List.length_singleton]
       omega
-    have hrel := (mem_lpsSobolevSpace.1 v.2) α j h
+    have hrel := (mem_lpsSobolevSpace.1 v.property) α j h
     rw [lpsSlotCLM_of_mem (lps_mem_sobolevWords_of_append h), lpsSlotCLM_of_mem h]
     exact hrel
 
@@ -208,7 +208,7 @@ theorem lps_Lp_eq_of_pairing {f g : Lp ℝ 2 (volume : Measure Vec3)}
         LpsSlots (M + 1) →L[ℝ] Lp ℝ 2 (volume : Measure Vec3))).comp
       (lpsSobolevSpace (M + 1)).subtypeL).codRestrict (lpsSobolevSpace M) fun v =>
     mem_lpsSobolevSpace.2 fun α j h =>
-      (mem_lpsSobolevSpace.1 v.2) α j (lps_mem_sobolevWords_succ h)
+      (mem_lpsSobolevSpace.1 v.property) α j (lps_mem_sobolevWords_succ h)
 
 /-- The inclusion keeps the slots of order at most `M` (`prop:lps-smoothing`). -/
 theorem lpsSlotCLM_incl {M : ℕ} (v : lpsSobolevSpace (M + 1)) {α : List (Fin 3)}
@@ -225,7 +225,7 @@ slot `k :: α` of `v` (`prop:lps-smoothing`). -/
         LpsSlots (M + 1) →L[ℝ] Lp ℝ 2 (volume : Measure Vec3))).comp
       (lpsSobolevSpace (M + 1)).subtypeL).codRestrict (lpsSobolevSpace M) fun v =>
     mem_lpsSobolevSpace.2 fun α j h =>
-      (mem_lpsSobolevSpace.1 v.2) (k :: α) j (lps_cons_mem_sobolevWords k h)
+      (mem_lpsSobolevSpace.1 v.property) (k :: α) j (lps_cons_mem_sobolevWords k h)
 
 /-- The slot `α` of `∂_k v` is the slot `k :: α` of `v` (`prop:lps-smoothing`). -/
 theorem lpsSlotCLM_deriv {M : ℕ} (k : Fin 3) (v : lpsSobolevSpace (M + 1)) {α : List (Fin 3)}
