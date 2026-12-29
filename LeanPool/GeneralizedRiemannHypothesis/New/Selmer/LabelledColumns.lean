@@ -201,9 +201,10 @@ lemma IsLabelledColumn.twist_avatar {J a e ψ b} (h : IsLabelledColumn O k J c S
     (x · (avatarCompatAt_of_stablyUnram _ a).1) (.imp (z · (avatarCompatAt_of_stablyUnram _ a).2.1)
     fun f n ↦ u (f n) ((avatarCompatAt_of_stablyUnram _).sphericalClause_of_unramified (by simp_all
     [hμ.charUnramifiedAt_toAlgebraic, placesAboveG, D.isChosen_iff.not]) a).1)⟩, fun i A s y hy ↦
-    w ((h.labelled hy).of_dvd ?_) (by simpa using isLabelledAt_avatar hμ _ _ (hH _
-    (isChosen_chosenPlace hc.toLevelPlaces_eq i).1.not_star) (O.isConjApart_chosenPlace.star_ne i i)
-    hy)
+    w ((h.labelled hy).of_dvd ?_) (by
+      simpa using isLabelledAt_avatar hμ _ _ (hH _
+        (isChosen_chosenPlace hc.toLevelPlaces_eq i).1.not_star)
+        (O.isConjApart_chosenPlace.star_ne i i) hy)
   by_cases c i = 0 <;> simp_all [aroots, map_scaleRoots, roots_scaleRoots, multiset_prod_comp,
     Multiset.prod_dvd_prod_of_dvd, dvd_iff_isRoot]
 

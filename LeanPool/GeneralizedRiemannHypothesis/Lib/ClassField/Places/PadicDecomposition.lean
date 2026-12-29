@@ -48,7 +48,7 @@ lemma pow_le_norm_aeval {K L} [Field K] [IsAlgClosed K] [NormedField L] [Algebra
     ‖algebraMap K L f.leadingCoeff‖ * r ^ f.natDegree ≤ ‖aeval x f‖ := by
   nth_rw 3 [(splits f).eq_prod_roots]
   simp only [map_mul, aeval_C, ← normHom_apply, map_multiset_prod]
-  grw [← prod_map_le_prod_map₀ fun _ ↦ r] <;> simp_all [card_roots_eq_natDegree]; aesop
+  grw [← prod_map_le_prod_map₀ fun _ ↦ r] <;> simp_all [card_roots_eq_natDegree]
 
 /-- Ax's theorem: for a subgroup J of G_p, every x in C_p fixed by J is within any distance ε > 0 of
 an element of QBar_p fixed by J.

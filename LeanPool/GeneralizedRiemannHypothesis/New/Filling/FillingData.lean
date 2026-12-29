@@ -142,9 +142,10 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     ck.ge.trans' D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound, D.le_of_hasLogBound⟩ d1 ((k _
     le_rfl).elim fun _ j ↦ by simpa [j] using (j.2 []).2.2) ?_).choose_spec⟩, dq, ⟨star B, (star
     B)⁻¹.val, by simp [s.map_H, rep, φ, w, ← mul_assoc, hG ▸ weylGram_mul_schur _, ← star_mul]⟩,
-    fun y i ↦ by simpa [← integral_comp_frameEquiv (p := D.unitarySignFrameY.toSignFrame),
+    fun y i ↦ by
+      simpa [← integral_comp_frameEquiv (p := D.unitarySignFrameY.toSignFrame),
         K.apply_inv] using!
-    (eval_integral_piLp (s.integrable_smul K.integrable.comp_inv y).eval_piLp i).symm.trans
+      (eval_integral_piLp (s.integrable_smul K.integrable.comp_inv y).eval_piLp i).symm.trans
         congr($fx y i)
   rify at hL
   simp only [dq, Shape.bandConst, volU, ck, sphereDensity, add_tsub_cancel_right, one_pow, mul_one,

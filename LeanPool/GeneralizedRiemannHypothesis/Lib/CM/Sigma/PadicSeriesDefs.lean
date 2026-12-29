@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Complex.TaylorSeries
 public import Mathlib.NumberTheory.Padics.Complex
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.CM.Sigma.CurveTheta

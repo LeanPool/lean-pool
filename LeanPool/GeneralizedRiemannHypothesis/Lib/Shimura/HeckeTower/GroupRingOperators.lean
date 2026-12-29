@@ -52,7 +52,7 @@ variable {K} {D D' D'' : Set G} (h : a ∈ spanOn k D)
 def Model.cosetSum (ψ : _ → W) a := (cosetFn K a).linearCombination k ψ
 
 lemma single_one_mem_levelSpace : .single (mk 1) 1 ∈ levelSpace (ofMulAction k G (G ⧸ K)) K :=
-  (by simp [← mk_mul_of_mem 1 ·.2])
+  (by simp [← mk_mul_of_mem 1 ·.property])
 
 include h
 

@@ -71,7 +71,8 @@ noncomputable def skewColumnEquiv :
       lia)).choose.toContinuousLinearEquiv
 
 @[simp] lemma skewColumnEquiv_spec : MeasurePreserving (skewColumnEquiv k₀) ∧ ∀ y, (skewColumnEquiv
-  k₀).symm y = ((y k₀ k₀, (skewOfReal y ·.1 k₀)), y.toBlock _ _) := by simp [skewColumnEquiv]; grind
+  k₀).symm y = ((y k₀ k₀, (skewOfReal y ·.val k₀)), y.toBlock _ _) := by
+  simp [skewColumnEquiv]; grind
 
 @[simp] lemma skewOfReal_skewColumnEquiv : ∀ p, letI S := skewOfReal (skewColumnEquiv k₀ p)
   S k₀ k₀ = p.1.1 * I ∧ ∀ i, S i.val k₀ = p.1.2 i ∧ S k₀ i = -star (p.1.2 i) ∧ ∀ j, S i j.val =

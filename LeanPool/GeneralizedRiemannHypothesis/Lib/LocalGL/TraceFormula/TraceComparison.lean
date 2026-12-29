@@ -38,6 +38,8 @@ This file: Equal Hecke traces on unitary groups differing at real places; Selber
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 open NumberField MeasureTheory Measure Matrix Polynomial Module Subgroup Complex Norms.L2Operator

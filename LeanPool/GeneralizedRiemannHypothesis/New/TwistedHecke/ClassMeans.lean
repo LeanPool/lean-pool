@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Algebra.MvPolynomial.Coeff
+public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Mathlib.RingTheory.Finiteness.Lattice
 public import LeanPool.GeneralizedRiemannHypothesis.New.TwistedHecke.DeepFormCost
 
@@ -61,7 +62,7 @@ takes a unit value, the vectors (ι(b^γ)) over monomials γ of degree n, for b 
 unit, span everything over O. -/
 lemma ClassMean.eq_top_of_eval_monomial n {e d} (hd : d.IsHomogeneous e) (hW : n + e ≤ .card
     (ResidueField W)) {b} (hb : IsUnit (eval b d)) {p : Submodule O (Monomials σ n → O)}
-    (hp : ∀ b, IsUnit (eval b d) → (ι <| eval b <| monomial ·.1 1) ∈ p) : p = ⊤ := by
+    (hp : ∀ b, IsUnit (eval b d) → (ι <| eval b <| monomial ·.val 1) ∈ p) : p = ⊤ := by
   let q := p.comap (σ₁₂ := ι) ⟨⟨(ι ∘ ·), by simp⟩, by simp⟩
   simpa [q, Pi.single, Function.comp_update, eq_top_iff_forall_basis_mem (Pi.basisFun ..)] using
     subsingleton_tensorProduct.1

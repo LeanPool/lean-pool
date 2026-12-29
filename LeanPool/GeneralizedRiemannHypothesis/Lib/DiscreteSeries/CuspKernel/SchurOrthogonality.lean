@@ -23,6 +23,8 @@ unitarity. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 

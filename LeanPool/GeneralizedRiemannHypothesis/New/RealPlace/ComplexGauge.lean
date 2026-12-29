@@ -423,208 +423,121 @@ lemma RealPlaceSizes.ten_le (hF : RealPlaceSizes 𝔰 ρ s b) : 4 ≤ ρ := by
     exact_mod_cast Fintype.card_pos_iff.mpr ⟨𝔰.z⟩
   linarith [hF.eight_mul_r_le_rho]
 
-/-- For L ≥ ρ, the gauge of the level at ℂ with sizes B_j = {x : |x| ≤ L^j} and constant Λ = L². -/
-noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : ρ ≤ L := by rfl) :
-  Gauge hF.complexLevel := by
-  obtain ⟨hk, _, h4⟩ := hF.k_eq, hF.eight_mul_r_le_rho, hF.ten_le.trans hρ
-  let size : Size (𝔰.middleGram (1 : ℂ)) := {
-    ofSize := fun j ↦ {x | ‖x‖ ≤ L ^ j}
-    mul_mem_ofSize := by
-      intro i j x y hx hy
-      change ‖x‖ ≤ L ^ i at hx
-      change ‖y‖ ≤ L ^ j at hy
-      change ‖x * y‖ ≤ L ^ (i + j)
-      rw [pow_add]
-      exact (norm_mul_le x y).trans (mul_le_mul hx hy (norm_nonneg _) (by positivity))
-    sum_mem_ofSize := by
-      intro i n _ f c k
-      have entryBound (a : n) : ‖f a‖ ≤ L ^ i := k a
-      have countBound : (Fintype.card n : ℝ) ≤ L := by
-        have hcard : (Fintype.card n : ℝ) ≤ 𝔰.r + 1 := by exact_mod_cast c
-        have rankBound : 8 * (𝔰.r : ℝ) ≤ L := hF.eight_mul_r_le_rho.trans hρ
-        have positiveRank : 1 ≤ (𝔰.r : ℝ) := by
-          exact_mod_cast Fintype.card_pos_iff.mpr ⟨𝔰.z⟩
-        linarith
-      change ‖∑ a, f a‖ ≤ L ^ (i + 1)
-      calc
-        ‖∑ a, f a‖ ≤ ∑ a, ‖f a‖ := norm_sum_le _ _
-        _ ≤ ∑ _a : n, L ^ i := Finset.sum_le_sum fun a _ ↦ entryBound a
-        _ = (Fintype.card n : ℝ) * L ^ i := by simp only [Finset.sum_const, Finset.card_univ,
-          nsmul_eq_mul]
-        _ ≤ L ^ (i + 1) := by rw [pow_succ']; gcongr
-    neg_star_mem_ofSize := by simp
-    zero_one_mem_ofSize := by
-      intro i
-      have nonneg : 0 ≤ L := by linarith
-      have oneLe : 1 ≤ L := by linarith
-      change ‖(0 : ℂ)‖ ≤ L ^ i ∧ ‖(1 : ℂ)‖ ≤ L ^ i
-      exact ⟨by rw [norm_zero]; exact pow_nonneg nonneg _,
-        by rw [norm_one]; exact one_le_pow₀ oneLe⟩
-    gram_mem_ofSize := by
-      simp [inv_eq_left_inv IsHermInvolution.mul_self,
-        (entry_norm_bound_of_unitary IsHermInvolution.mem_unitary ..).trans, h4.trans'] }
-  have half : ‖(1 + Complex.I) * (2 : ℂ)⁻¹‖ ≤ L := calc
-    _ ≤ (‖(1 : ℂ)‖ + ‖Complex.I‖) * ‖(2 : ℂ)⁻¹‖ :=
-      (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (norm_add_le _ _) (norm_nonneg _))
-    _ = 1 := by norm_num [norm_inv]
-    _ ≤ L := by linarith
-  have halfNorm : ‖(1 : ℂ) + Complex.I‖ * 2⁻¹ ≤ L := by
-    simpa [norm_mul, norm_inv] using half
-  have nonnegativeL : 0 ≤ L := by linarith
-  refine ⟨size, .ofReal L ^ 2, fun _ ↦ by
-      simpa [closedBall] using isCompact_closedBall (0 : ℂ) _,
-    ?_, ?_, by
-      dsimp only [size, HasMatSize]
-      have nonneg : 0 ≤ L := by linarith
-      have oneBound : 1 ≤ L := by linarith
-      simp only [pow_one, ne_eq, complexLevel_g, Units.val_one, mem_ofPred_eq, norm_one,
-        oneBound, complexLevel_toHyperbolicBasis, complexBasis, div_eq_mul_inv,
-        Nat.succ_eq_add_one, Nat.reduceAdd, zero_empty, inclMatrix, of_apply, Sum.forall,
-        elim_inl, Complex.norm_mul, norm_inv, Complex.norm_ofNat, forall_fin_two, isValue,
-        cons_val_zero, cons_val_one, cons_val_fin_one, elim_inr, IsEmpty.forall_iff,
-        submatrix_apply, Matrix.one_apply, id_eq, apply_ite, norm_zero, Subtype.forall,
-        and_true, true_and, Pi.single_apply, mul_one, mul_zero, and_self, inl.injEq,
-        Pi.one_apply, halfNorm, Pi.neg_apply, norm_neg, reduceCtorEq, ↓reduceIte, nonneg,
-        implies_true, complexPlace_toTraceOne_τ, Units.val_inv_eq_inv_val,
-        val_complexPlace_skewUnit, _root_.mul_inv_rev, inv_inv, inv_I, mul_neg,
-        OfNat.ofNat_ne_zero, not_false_eq_true, inv_mul_cancel_left₀, norm_I]
-      intro a
-      constructor
-      · split <;> assumption
-      · intro a' _
-        split <;> assumption,
-    by
-      intro a ha i j
-      change ‖a.val.val i j‖ ≤ L ^ 1
-      rw [pow_one]
-      exact (norm_apply_le_l2_opNorm ..).trans (ha.trans hρ),
-    fun u h i ↦ by
-      change ‖u i‖ ≤ L ^ 1
-      rw [pow_one]
-      exact (PiLp.norm_apply_le (toLp 2 u) i).trans (by
-        have small : ‖toLp 2 u‖ < 4⁻¹ := mem_ball_zero_iff.1 h
-        linarith),
-    ?_, by
-      have nonneg : 0 ≤ L := by linarith
-      intro j
-      change volume {z : ℂ | ‖z‖ ≤ L ^ j} ≤ (.ofReal L ^ 2) ^ (j + 1)
-      rw [show {z : ℂ | ‖z‖ ≤ L ^ j} = closedBall 0 (L ^ j) by ext z; simp [closedBall]]
-      rw [Complex.volume_closedBall, ← ENNReal.ofReal_pow (pow_nonneg nonneg _),
-        ← ofReal_coe_nnreal, NNReal.coe_real_pi,
-        ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_pow nonneg,
-        ← ENNReal.ofReal_pow (sq_nonneg L)]
+/-- For L ≥ 4 and |σ| ≤ ϱ, the measure on the quadric of isotropic vectors gives the set of vectors
+with all entries at most L^j a mass at most L^{198n(j+1)}. -/
+private lemma quadricMeasure_norm_le (h4 : 4 ≤ L) {σ : Type} [Fintype σ] (j : ℕ)
+    (h : card σ ≤ 𝔰.ϱ) :
+    quadricMeasure (hyperbolicGram σ (0 : Matrix Empty Empty ℂ)) 0 {v | ∀ a, ‖v a‖ ≤ L ^ j} ≤
+      (.ofReal L ^ 2) ^ (99 * 𝔰.n * (j + 1)) := by
+  refine .trans_eq ?_ (mul_one _)
+  grw [Measure.map_apply, prod_apply_symm, complexPlace_skewMeasure, lintegral_map_le,
+    ← lintegral_cauchyPDF_eq_one 0 one_ne_zero, ← lintegral_const_mul]
+  · gcongr with r
+    grw [measure_mono (t := closedBall 0 (2 * L ^ j / ‖r + Complex.I‖) ×ˢ
+      closedBall 0 (L ^ j)) fun p h ↦ ?_]
+    · simp (disch := positivity) only [volume_eq_prod, norm_eq_sqrt_sq_add_sq, add_re,
+      ofReal_re, I_re, add_zero, add_im, ofReal_im, I_im, zero_add, one_pow, prod_prod,
+      Complex.volume_closedBall, MeasureTheory.volume_pi_closedBall, Pi.zero_apply,
+      ENNReal.ofReal_pow, Finset.prod_const, Finset.card_univ, card_sum, card_eq_zero,
+      cauchyPDF, cauchyPDFReal, NNReal.coe_one, mul_one, sub_zero, ENNReal.ofReal_mul,
+      ofReal_inv_of_pos]
+      have rPos : 0 < r ^ 2 + 1 := by positivity
+      simp only [← ofReal_coe_nnreal, NNReal.coe_real_pi, ← ENNReal.ofReal_inv_of_pos rPos,
+        ← ENNReal.ofReal_inv_of_pos pi_pos]
+      repeat
+        first
+        | rw [← ENNReal.ofReal_pow (by positivity)]
+        | rw [← ENNReal.ofReal_mul (by positivity)]
       apply ENNReal.ofReal_le_ofReal
-      calc
-        (L ^ j) ^ 2 * π ≤ (L ^ j) ^ 2 * L ^ 2 :=
-          mul_le_mul_of_nonneg_left (by nlinarith [Real.pi_le_four]) (sq_nonneg _)
-        _ = (L ^ 2) ^ (j + 1) := by ring,
-    fun σ _ j _ h ↦ .trans_eq ?_ (mul_one _), ?_⟩
-  · refine ⟨?_, by omega⟩
-    rw [← ENNReal.ofReal_pow nonnegativeL, ← ENNReal.ofReal_ofNat]
-    exact ENNReal.ofReal_le_ofReal (by nlinarith)
-  · exact ⟨by simpa using Real.two_le_pi.trans' (by norm_num : (1 : ℝ) ≤ 2),
-      pow_ne_top ENNReal.ofReal_ne_top⟩
-  · intro j u hu
-    change ‖u.val‖ ≤ L ^ j at hu
-    rw [complexPlace_md_apply, ← ofReal_norm]
-    calc
-      ENNReal.ofReal ‖u.val‖ ^ 2 ≤ ENNReal.ofReal (L ^ j) ^ 2 :=
-        pow_le_pow_left (ENNReal.ofReal_le_ofReal hu) 2
-      _ = (ENNReal.ofReal L ^ 2) ^ j := by
-        rw [ENNReal.ofReal_pow nonnegativeL, ← pow_mul, ← pow_mul, Nat.mul_comm]
-  · grw [Measure.map_apply, prod_apply_symm, complexPlace_skewMeasure, lintegral_map_le,
-      ← lintegral_cauchyPDF_eq_one 0 one_ne_zero, ← lintegral_const_mul]
-    · gcongr with r
-      grw [measure_mono (t := closedBall 0 (2 * L ^ j / ‖r + Complex.I‖) ×ˢ
-        closedBall 0 (L ^ j)) fun p h ↦ ?_]
-      · simp (disch := positivity) only [volume_eq_prod, norm_eq_sqrt_sq_add_sq, add_re,
-        ofReal_re, I_re, add_zero, add_im, ofReal_im, I_im, zero_add, one_pow, prod_prod,
-        Complex.volume_closedBall, MeasureTheory.volume_pi_closedBall, Pi.zero_apply,
-        ENNReal.ofReal_pow, Finset.prod_const, Finset.card_univ, card_sum, card_eq_zero,
-        cauchyPDF, cauchyPDFReal, NNReal.coe_one, mul_one, sub_zero, ENNReal.ofReal_mul,
-        ofReal_inv_of_pos]
-        have rPos : 0 < r ^ 2 + 1 := by positivity
-        simp only [← ofReal_coe_nnreal, NNReal.coe_real_pi, ← ENNReal.ofReal_inv_of_pos rPos,
-          ← ENNReal.ofReal_inv_of_pos pi_pos]
-        repeat
-          first
-          | rw [← ENNReal.ofReal_pow (by positivity)]
-          | rw [← ENNReal.ofReal_mul (by positivity)]
-        apply ENNReal.ofReal_le_ofReal
-        have sqrtSquare := Real.sq_sqrt rPos.le
-        have sizeCount : card σ ≤ 𝔰.ϱ := by omega
-        have powerCount : 4 + j * 2 + (2 + j * 4) * card σ ≤ 2 * (99 * 𝔰.n * (j + 1)) := by
-          have scale := Nat.mul_le_mul_left (2 + j * 4) sizeCount
-          nlinarith only [scale, show 𝔰.n = 𝔰.ϱ + 1 from rfl]
-        have bound :
-            16 * π ^ (card σ * 2 + 2) * L ^ (j * 2 + j * card σ * 4) ≤
-              L ^ (2 * (99 * 𝔰.n * (j + 1))) := by
-          calc
-            _ ≤ L ^ 2 * L ^ (card σ * 2 + 2) * L ^ (j * 2 + j * card σ * 4) := by
-              gcongr <;> nlinarith [pi_le_four]
-            _ = L ^ (2 + (card σ * 2 + 2) + (j * 2 + j * card σ * 4)) := by
-              simp only [pow_add]
-            _ ≤ _ := pow_le_pow_right₀ (by linarith) (by
-              convert powerCount using 1
-              ring)
-        have bound' :
-            L ^ (j * 2) * L ^ (j * card σ * 4) * π ^ 2 * π ^ (card σ * 2) * 4 ≤
-              L ^ 198 * L ^ (j * 198) * L ^ (j * 𝔰.ϱ * 198) * L ^ (𝔰.ϱ * 198) := by
-          ring_nf at bound ⊢
-          have productNonnegative :
-              0 ≤ π ^ 2 * π ^ (card σ * 2) * L ^ (card σ * j * 4) * L ^ (j * 2) := by positivity
-          linarith only [bound, productNonnegative]
-        field_simp
-        ring_nf
-        rw [show 1 + r ^ 2 = r ^ 2 + 1 by ring, sqrtSquare]
-        convert mul_le_mul_of_nonneg_right bound' rPos.le using 1
-        ring
-      · simp (disch := positivity) only [vecsOfSize, Sum.forall, forall_fin_two, isValue,
-        IsEmpty.forall_iff, true_and, preimage_ofPred_eq, Place.flatChart, RCLike.star_def,
-        Ring.inverse_eq_inv', inv_def (starRingEnd ℂ _), RingHomCompTriple.comp_apply,
-        RingHom.id_apply, normSq_conj, ofReal_inv, complexPlace_toTraceOne_τ, mul_assoc,
-        Units.val_inv_eq_inv_val, val_complexPlace_skewUnit, inv_div, div_I,
-        ZeroMemClass.coe_zero, mul_zero, zero_sub, mul_neg, neg_add_eq_sub, ← mul_sub, elim_inl,
-        cons_val_zero, cons_val_one, cons_val_fin_one, elim_inr, mem_ofPred_eq] at h
-        simp only [Set.mem_prod, mem_closedBall_zero_iff]
-        have first : ‖p.1‖ ≤ L ^ j := h.1.2
-        have second : ‖p.1 * ((r : ℂ) * I -
-            (normSq p.1 : ℂ)⁻¹ * (2⁻¹ * (star p.2 ⬝ᵥ hyperbolicGram σ 0 *ᵥ p.2)))‖ ≤ L ^ j :=
-          h.1.1
-        let q : ℂ := star p.2 ⬝ᵥ hyperbolicGram σ (0 : Matrix Empty Empty ℂ) *ᵥ p.2
-        have herm : (hyperbolicGram σ (0 : Matrix Empty Empty ℂ)).IsHermitian := by
-          ext (a | (a | a)) (b | (b | b)) <;>
-            first | cases a | cases b | simp [conjTranspose_apply, Matrix.one_apply, eq_comm]
-        have qReal : q.im = 0 := by
-          have fixed : star q = q := herm.star_dotProduct_mulVec_comm p.2 p.2
-          have im := congrArg Complex.im fixed
-          change -q.im = q.im at im
-          linarith
-        have component : (((r : ℂ) * I - (normSq p.1 : ℂ)⁻¹ * (2⁻¹ * q))).im = r := by
-          simp [Complex.mul_im, Complex.inv_im, qReal]
-        have imagBound : ‖p.1‖ * |r| ≤ L ^ j := by
-          rw [norm_mul] at second
-          have termBound := Complex.abs_im_le_norm ((r : ℂ) * I -
-            (normSq p.1 : ℂ)⁻¹ * (2⁻¹ * q))
-          rw [component] at termBound
-          exact (mul_le_mul_of_nonneg_left termBound (norm_nonneg p.1)).trans second
-        have rNorm : ‖(r : ℂ) + I‖ ≤ |r| + 1 := by
-          simpa [norm_real] using norm_add_le (r : ℂ) I
-        have denom : 0 < ‖(r : ℂ) + I‖ := by
-          apply norm_pos_iff.2
-          intro zero
-          have im := congrArg Complex.im zero
-          norm_num at im
-        refine ⟨(le_div_iff₀ denom).2 ?_, ?_⟩
-        · calc
-            _ ≤ ‖p.1‖ * (|r| + 1) := mul_le_mul_of_nonneg_left rNorm (norm_nonneg _)
-            _ ≤ _ := by rw [mul_add, mul_one, two_mul]; exact add_le_add imagBound first
-        · refine (pi_norm_le_iff_of_nonneg (by positivity)).2 ?_
-          rintro (a | (a | a))
-          · exact h.2.1 a
-          · exact a.elim
-          · exact h.2.2 a
-    all_goals measurability
+      have sqrtSquare := Real.sq_sqrt rPos.le
+      have sizeCount : card σ ≤ 𝔰.ϱ := by omega
+      have powerCount : 4 + j * 2 + (2 + j * 4) * card σ ≤ 2 * (99 * 𝔰.n * (j + 1)) := by
+        have scale := Nat.mul_le_mul_left (2 + j * 4) sizeCount
+        nlinarith only [scale, show 𝔰.n = 𝔰.ϱ + 1 from rfl]
+      have bound :
+          16 * π ^ (card σ * 2 + 2) * L ^ (j * 2 + j * card σ * 4) ≤
+            L ^ (2 * (99 * 𝔰.n * (j + 1))) := by
+        calc
+          _ ≤ L ^ 2 * L ^ (card σ * 2 + 2) * L ^ (j * 2 + j * card σ * 4) := by
+            gcongr <;> nlinarith [pi_le_four]
+          _ = L ^ (2 + (card σ * 2 + 2) + (j * 2 + j * card σ * 4)) := by
+            simp only [pow_add]
+          _ ≤ _ := pow_le_pow_right₀ (by linarith) (by
+            convert powerCount using 1
+            ring)
+      have bound' :
+          L ^ (j * 2) * L ^ (j * card σ * 4) * π ^ 2 * π ^ (card σ * 2) * 4 ≤
+            L ^ 198 * L ^ (j * 198) * L ^ (j * 𝔰.ϱ * 198) * L ^ (𝔰.ϱ * 198) := by
+        ring_nf at bound ⊢
+        have productNonnegative :
+            0 ≤ π ^ 2 * π ^ (card σ * 2) * L ^ (card σ * j * 4) * L ^ (j * 2) := by positivity
+        linarith only [bound, productNonnegative]
+      field_simp
+      ring_nf
+      rw [show 1 + r ^ 2 = r ^ 2 + 1 by ring, sqrtSquare]
+      convert mul_le_mul_of_nonneg_right bound' rPos.le using 1
+      ring
+    · simp (disch := positivity) only [Sum.forall, forall_fin_two, isValue,
+      IsEmpty.forall_iff, true_and, preimage_ofPred_eq, Place.flatChart, RCLike.star_def,
+      Ring.inverse_eq_inv', inv_def (starRingEnd ℂ _), RingHomCompTriple.comp_apply,
+      RingHom.id_apply, normSq_conj, ofReal_inv, complexPlace_toTraceOne_τ, mul_assoc,
+      Units.val_inv_eq_inv_val, val_complexPlace_skewUnit, inv_div, div_I,
+      ZeroMemClass.coe_zero, mul_zero, zero_sub, mul_neg, neg_add_eq_sub, ← mul_sub, elim_inl,
+      cons_val_zero, cons_val_one, cons_val_fin_one, elim_inr, mem_ofPred_eq] at h
+      simp only [Set.mem_prod, mem_closedBall_zero_iff]
+      have first : ‖p.1‖ ≤ L ^ j := h.1.2
+      have second : ‖p.1 * ((r : ℂ) * I -
+          (normSq p.1 : ℂ)⁻¹ * (2⁻¹ * (star p.2 ⬝ᵥ hyperbolicGram σ 0 *ᵥ p.2)))‖ ≤ L ^ j :=
+        h.1.1
+      let q : ℂ := star p.2 ⬝ᵥ hyperbolicGram σ (0 : Matrix Empty Empty ℂ) *ᵥ p.2
+      have herm : (hyperbolicGram σ (0 : Matrix Empty Empty ℂ)).IsHermitian := by
+        ext (a | (a | a)) (b | (b | b)) <;>
+          first | cases a | cases b | simp [conjTranspose_apply, Matrix.one_apply, eq_comm]
+      have qReal : q.im = 0 := by
+        have fixed : star q = q := herm.star_dotProduct_mulVec_comm p.2 p.2
+        have im := congrArg Complex.im fixed
+        change -q.im = q.im at im
+        linarith
+      have component : (((r : ℂ) * I - (normSq p.1 : ℂ)⁻¹ * (2⁻¹ * q))).im = r := by
+        simp [Complex.mul_im, Complex.inv_im, qReal]
+      have imagBound : ‖p.1‖ * |r| ≤ L ^ j := by
+        rw [norm_mul] at second
+        have termBound := Complex.abs_im_le_norm ((r : ℂ) * I -
+          (normSq p.1 : ℂ)⁻¹ * (2⁻¹ * q))
+        rw [component] at termBound
+        exact (mul_le_mul_of_nonneg_left termBound (norm_nonneg p.1)).trans second
+      have rNorm : ‖(r : ℂ) + I‖ ≤ |r| + 1 := by
+        simpa [norm_real] using norm_add_le (r : ℂ) I
+      have denom : 0 < ‖(r : ℂ) + I‖ := by
+        apply norm_pos_iff.2
+        intro zero
+        have im := congrArg Complex.im zero
+        norm_num at im
+      refine ⟨(le_div_iff₀ denom).2 ?_, ?_⟩
+      · calc
+          _ ≤ ‖p.1‖ * (|r| + 1) := mul_le_mul_of_nonneg_left rNorm (norm_nonneg _)
+          _ ≤ _ := by rw [mul_add, mul_one, two_mul]; exact add_le_add imagBound first
+      · refine (pi_norm_le_iff_of_nonneg (by positivity)).2 ?_
+        rintro (a | (a | a))
+        · exact h.2.1 a
+        · exact a.elim
+        · exact h.2.2 a
+  all_goals measurability
+
+/-- The majorant φ of inverse volumes asked for by the field `Gauge.com`, for the level at ℂ and
+the sizes B_j = {x : |x| ≤ L^j}. -/
+private lemma RealPlaceSizes.exists_closePairs_majorant (hF : RealPlaceSizes 𝔰 ρ s b)
+    (hρ : ρ ≤ L) : ∀ x ∈ hF.complexLevel.boxSet, ∀ y ∈ hF.complexLevel.positions,
+    ∀ v : Matrix (Fin 𝔰.ϱ) _ ℂ, let W := {w | v *ᵥ w = 0 ∧
+      (x⁻¹.val.val *ᵥ hF.complexLevel.orthonormalPart *ᵥ w,
+        (x * y)⁻¹.val.val *ᵥ hF.complexLevel.orthonormalPart *ᵥ w) ∈ hF.complexLevel.closePairs}
+    ∃ φ, Measurable φ ∧ (∀ u, (volume ((star u ⬝ᵥ ·) '' W))⁻¹ ≤ φ u ∧
+      volume {c : ℂ | ∀ w ∈ W, ∃ z ∈ hF.complexLevel.closePairs,
+        ∃ z' ∈ hF.complexLevel.closePairs, star (c • u) ⬝ᵥ w = hF.complexLevel.g⁻¹ *
+          (star z.1 ⬝ᵥ 𝔰.J₁ *ᵥ z'.1 - star z.2 ⬝ᵥ 𝔰.J₁ *ᵥ z'.2)} ≤ φ u) ∧
+      ∀ j, ∫⁻ u in {u | ∀ i, ‖u i‖ ≤ L ^ j}, φ u ^ hF.complexLevel.volumeExponent ≤
+        (.ofReal L ^ 2) ^ (99 * 𝔰.n * (j + 1)) := by
+  obtain ⟨hk, _, h4⟩ := hF.k_eq, hF.eight_mul_r_le_rho, hF.ten_le.trans hρ
   let N := (1 - 𝔰.J₁).submatrix (.map id (inl ∘ inr)) id
   set e := hF.complexLevel.orthonormalPart
   intro x _ y _ v W
@@ -770,5 +683,116 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
       rw [div_pow, sq_sqrt rPos.le, inv_div, le_div_iff₀ rPos]
       field_simp
       linarith [pi_le_four]
+
+/-- For L ≥ ρ, the gauge of the level at ℂ with sizes B_j = {x : |x| ≤ L^j} and constant Λ = L². -/
+noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : ρ ≤ L := by rfl) :
+  Gauge hF.complexLevel := by
+  obtain ⟨hk, _, h4⟩ := hF.k_eq, hF.eight_mul_r_le_rho, hF.ten_le.trans hρ
+  let size : Size (𝔰.middleGram (1 : ℂ)) := {
+    ofSize := fun j ↦ {x | ‖x‖ ≤ L ^ j}
+    mul_mem_ofSize := by
+      intro i j x y hx hy
+      change ‖x‖ ≤ L ^ i at hx
+      change ‖y‖ ≤ L ^ j at hy
+      change ‖x * y‖ ≤ L ^ (i + j)
+      rw [pow_add]
+      exact (norm_mul_le x y).trans (mul_le_mul hx hy (norm_nonneg _) (by positivity))
+    sum_mem_ofSize := by
+      intro i n _ f c k
+      have entryBound (a : n) : ‖f a‖ ≤ L ^ i := k a
+      have countBound : (Fintype.card n : ℝ) ≤ L := by
+        have hcard : (Fintype.card n : ℝ) ≤ 𝔰.r + 1 := by exact_mod_cast c
+        have rankBound : 8 * (𝔰.r : ℝ) ≤ L := hF.eight_mul_r_le_rho.trans hρ
+        have positiveRank : 1 ≤ (𝔰.r : ℝ) := by
+          exact_mod_cast Fintype.card_pos_iff.mpr ⟨𝔰.z⟩
+        linarith
+      change ‖∑ a, f a‖ ≤ L ^ (i + 1)
+      calc
+        ‖∑ a, f a‖ ≤ ∑ a, ‖f a‖ := norm_sum_le _ _
+        _ ≤ ∑ _a : n, L ^ i := Finset.sum_le_sum fun a _ ↦ entryBound a
+        _ = (Fintype.card n : ℝ) * L ^ i := by simp only [Finset.sum_const, Finset.card_univ,
+          nsmul_eq_mul]
+        _ ≤ L ^ (i + 1) := by rw [pow_succ']; gcongr
+    neg_star_mem_ofSize := by simp
+    zero_one_mem_ofSize := by
+      intro i
+      have nonneg : 0 ≤ L := by linarith
+      have oneLe : 1 ≤ L := by linarith
+      change ‖(0 : ℂ)‖ ≤ L ^ i ∧ ‖(1 : ℂ)‖ ≤ L ^ i
+      exact ⟨by rw [norm_zero]; exact pow_nonneg nonneg _,
+        by rw [norm_one]; exact one_le_pow₀ oneLe⟩
+    gram_mem_ofSize := by
+      simp [inv_eq_left_inv IsHermInvolution.mul_self,
+        (entry_norm_bound_of_unitary IsHermInvolution.mem_unitary ..).trans, h4.trans'] }
+  have half : ‖(1 + Complex.I) * (2 : ℂ)⁻¹‖ ≤ L := calc
+    _ ≤ (‖(1 : ℂ)‖ + ‖Complex.I‖) * ‖(2 : ℂ)⁻¹‖ :=
+      (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (norm_add_le _ _) (norm_nonneg _))
+    _ = 1 := by norm_num [norm_inv]
+    _ ≤ L := by linarith
+  have halfNorm : ‖(1 : ℂ) + Complex.I‖ * 2⁻¹ ≤ L := by
+    simpa [norm_mul, norm_inv] using half
+  have nonnegativeL : 0 ≤ L := by linarith
+  refine ⟨size, .ofReal L ^ 2, fun _ ↦ by
+      simpa [closedBall] using isCompact_closedBall (0 : ℂ) _,
+    ?_, ?_, by
+      dsimp only [size, HasMatSize]
+      have nonneg : 0 ≤ L := by linarith
+      have oneBound : 1 ≤ L := by linarith
+      simp only [pow_one, ne_eq, complexLevel_g, Units.val_one, mem_ofPred_eq, norm_one,
+        oneBound, complexLevel_toHyperbolicBasis, complexBasis, div_eq_mul_inv,
+        Nat.succ_eq_add_one, Nat.reduceAdd, zero_empty, inclMatrix, of_apply, Sum.forall,
+        elim_inl, Complex.norm_mul, norm_inv, Complex.norm_ofNat, forall_fin_two, isValue,
+        cons_val_zero, cons_val_one, cons_val_fin_one, elim_inr, IsEmpty.forall_iff,
+        submatrix_apply, Matrix.one_apply, id_eq, apply_ite, norm_zero, Subtype.forall,
+        and_true, true_and, Pi.single_apply, mul_one, mul_zero, and_self, inl.injEq,
+        Pi.one_apply, halfNorm, Pi.neg_apply, norm_neg, reduceCtorEq, ↓reduceIte, nonneg,
+        implies_true, complexPlace_toTraceOne_τ, Units.val_inv_eq_inv_val,
+        val_complexPlace_skewUnit, _root_.mul_inv_rev, inv_inv, inv_I, mul_neg,
+        OfNat.ofNat_ne_zero, not_false_eq_true, inv_mul_cancel_left₀, norm_I]
+      intro a
+      constructor
+      · split <;> assumption
+      · intro a' _
+        split <;> assumption,
+    by
+      intro a ha i j
+      change ‖a.val.val i j‖ ≤ L ^ 1
+      rw [pow_one]
+      exact (norm_apply_le_l2_opNorm ..).trans (ha.trans hρ),
+    fun u h i ↦ by
+      change ‖u i‖ ≤ L ^ 1
+      rw [pow_one]
+      exact (PiLp.norm_apply_le (toLp 2 u) i).trans (by
+        have small : ‖toLp 2 u‖ < 4⁻¹ := mem_ball_zero_iff.1 h
+        linarith),
+    ?_, by
+      have nonneg : 0 ≤ L := by linarith
+      intro j
+      change volume {z : ℂ | ‖z‖ ≤ L ^ j} ≤ (.ofReal L ^ 2) ^ (j + 1)
+      rw [show {z : ℂ | ‖z‖ ≤ L ^ j} = closedBall 0 (L ^ j) by ext z; simp [closedBall]]
+      rw [Complex.volume_closedBall, ← ENNReal.ofReal_pow (pow_nonneg nonneg _),
+        ← ofReal_coe_nnreal, NNReal.coe_real_pi,
+        ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_pow nonneg,
+        ← ENNReal.ofReal_pow (sq_nonneg L)]
+      apply ENNReal.ofReal_le_ofReal
+      calc
+        (L ^ j) ^ 2 * π ≤ (L ^ j) ^ 2 * L ^ 2 :=
+          mul_le_mul_of_nonneg_left (by nlinarith [Real.pi_le_four]) (sq_nonneg _)
+        _ = (L ^ 2) ^ (j + 1) := by ring,
+    fun σ _ j _ h ↦ quadricMeasure_norm_le h4 j (by omega),
+    hF.exists_closePairs_majorant hρ⟩
+  · refine ⟨?_, by omega⟩
+    rw [← ENNReal.ofReal_pow nonnegativeL, ← ENNReal.ofReal_ofNat]
+    exact ENNReal.ofReal_le_ofReal (by nlinarith)
+  · exact ⟨by simpa using Real.two_le_pi.trans' (by norm_num : (1 : ℝ) ≤ 2),
+      pow_ne_top ENNReal.ofReal_ne_top⟩
+  · intro j u hu
+    change ‖u.val‖ ≤ L ^ j at hu
+    rw [complexPlace_md_apply, ← ofReal_norm]
+    calc
+      ENNReal.ofReal ‖u.val‖ ^ 2 ≤ ENNReal.ofReal (L ^ j) ^ 2 :=
+        pow_le_pow_left (ENNReal.ofReal_le_ofReal hu) 2
+      _ = (ENNReal.ofReal L ^ 2) ^ j := by
+        rw [ENNReal.ofReal_pow nonnegativeL, ← pow_mul, ← pow_mul, Nat.mul_comm]
 
 end GRH

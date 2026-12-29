@@ -128,7 +128,8 @@ lemma map_residueOrZero_mul {y : Matrix n n (LocField w)} (hz : ∀ i j, v (z i 
       (residueOrZero_coe ⟨z a k, hz a k⟩).symm (residueOrZero_coe ⟨y k b, hy k b⟩).symm
 
 lemma card_sub_rank {k} [Field k] (x : Matrix m n k) : Fintype.card n - x.rank = finrank k
-  x.mulVecLin.ker := by grind [finrank_pi, rank, x.mulVecLin.finrank_range_add_finrank_ker]
+  x.mulVecLin.ker := by
+  grind [finrank_pi, finrank_range_mulVecLin, x.mulVecLin.finrank_range_add_finrank_ker]
 
 /-- Over a field with q elements, the subgroup H of GL_n of matrices whose i-th column vanishes
 off the diagonal (the stabiliser of a line) satisfies qⁿ = [GL_n : H](q − 1) + 1. -/

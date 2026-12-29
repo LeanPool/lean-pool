@@ -90,8 +90,9 @@ lemma exists_placeSpace_cover : ∃ P ξ z, HasCohomDenseImage Λ (@placeSpaceMa
     exact ⟨⟨⟦_⟧⟩,
       (map_comp_apply ..).trans
       (congr(Z.map (ofHom (evalRingHom PlaceField ⟨p, ⊤, by simp⟩) ≫ m) $(?z)).trans
-      (by simp_rw [← r, ← map_comp_apply, ← e]; congr 3 with;
-      exact congr($i _).trans (k.commutes' _)))⟩
+      (by
+        simp_rw [← r, ← map_comp_apply, ← e]; congr 3 with
+        exact congr($i _).trans (k.commutes' _)))⟩
 
 /-- A functor of points Z that is proper over D in the sense of `IsProperOver` has the
 continuity property `IsCohomContinuous` for filtered limits, with coefficients in locally

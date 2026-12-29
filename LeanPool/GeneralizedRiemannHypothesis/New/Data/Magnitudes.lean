@@ -136,7 +136,7 @@ protected lemma lt_of_hasLogBound
       clear_aux_decl
       clear * - D
       repeat clear ‹_›
-      grind (splits := 99) [D.scale]) : F < G := by grind [=_ exp_lt_exp]
+      grind [D.scale]) : F < G := by grind [=_ exp_lt_exp]
 
 /-- If |F| ≤ exp l, exp l' ≤ G and l < l', then F ≤ G. The exponents are found by instance search,
 and l < l' is by default proved from the scale conditions of the data. -/
@@ -145,21 +145,21 @@ protected lemma le_of_hasLogBound
       clear_aux_decl
       clear * - D
       repeat clear ‹_›
-      grind (splits := 99) [D.scale]) : F ≤ G := (D.lt_of_hasLogBound e).le
+      grind [D.scale]) : F ≤ G := (D.lt_of_hasLogBound e).le
 
 lemma nat_lt_of_hasLogBound
     (e : l < l' := by
       clear_aux_decl
       clear * - D
       repeat clear ‹_›
-      grind (splits := 99) [D.scale]) : A < B := cast_lt.1 (D.lt_of_hasLogBound e)
+      grind [D.scale]) : A < B := cast_lt.1 (D.lt_of_hasLogBound e)
 
 lemma nat_le_of_hasLogBound
     (e : l < l' := by
       clear_aux_decl
       clear * - D
       repeat clear ‹_›
-      grind (splits := 99) [D.scale]) : A ≤ B := (D.nat_lt_of_hasLogBound e).le
+      grind [D.scale]) : A ≤ B := (D.nat_lt_of_hasLogBound e).le
 
 end
 

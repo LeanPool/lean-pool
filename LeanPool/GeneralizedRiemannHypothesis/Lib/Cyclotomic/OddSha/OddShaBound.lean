@@ -37,7 +37,7 @@ lemma exists_detecting_points_cocycles {N E} [NeZero N] [Field E] [EmbeddedNumbe
   l E O e) (placesDividing E l) ∅ (QuotSpan (l ^ n : O)), (∀ g ∈ s, z g = 0) → z = 0 := by
   set M := N * l ^ 2 with hM
   let r (g : cycloGalGroup M) :=
-    AlgEquiv.ofCommutes g.val.toRingEquiv (h · ⟨_, cycCharMod_eq_one_of_dvd ⟨_, hM⟩ g.map_mul'⟩)
+    AlgEquiv.ofCommutes g.val.toRingEquiv (h · ⟨_, cycCharMod_eq_one_of_dvd ⟨_, hM⟩ g.property⟩)
   let f := cycCharMod (Γ := Gal(Ω/E)) Ω M
   have : 2 < M := by nlinarith [pos N, (Fact.out : 1 < l)]
   obtain ⟨⟨i, j⟩, _⟩ := index_pow_at_places_le M (placesDividing (cycloField M) l),

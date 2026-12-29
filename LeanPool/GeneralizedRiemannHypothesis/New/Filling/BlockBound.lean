@@ -93,7 +93,7 @@ lemma sum_latticeDisc_inv_le [StablyUnram E]
       coe_units_inv, GeneralLinearGroup.val_map_apply, Matrix.mul_assoc, e,
       isIntMatrix_middleBaseChange_mul, mem_span_singleton_iff_exists_mul] at V
     obtain ⟨w, p, z⟩ := sublatticeDisc_mul_index_sq_le u.val.val_inv _ (r φ)
-    (P.finrank_map_eq T).symm
+      (P.finrank_map_eq T).symm
       (fun | _, ⟨v, rfl⟩ => ⟨_, hx.le ⟨v, rfl⟩, mulVec_mulVec ..⟩) a (by
       simp [e, ← genIndex_det_conj,
       finAdeleMat_conjTranspose, by simpa using U.gram_invariant η x x])

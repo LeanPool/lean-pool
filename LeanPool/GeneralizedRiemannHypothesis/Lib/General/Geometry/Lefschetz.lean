@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.RingTheory.Artinian.Instances
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Shimura.Deformation.DrinfeldLifting
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Geometry.SmoothnessCriterion
@@ -87,7 +88,8 @@ lemma etale_of_simply_transitive {A B G} [CommRing A] [CommRing.{0} B] [Algebra 
   (V : ∀ s, (∀ g, (σ g).unop s = s) → ∃ a, algebraMap A B a = s) : Etale A B := by
   let t := (∑ g, (σ g).unop.toLinearMap).codRestrictOfInjective (Algebra.linearMap ..) (id I)
     fun s ↦ id (V _ fun g ↦ by simpa using Equiv.sum_comp (.mulRight g) (σ · |>.unop s))
-  choose u E using exists_forall_sub_mem_ideal (I := fun g ↦ ker (productMap (σ g).unop (.id ..)))
+  choose u E using exists_forall_sub_mem_ideal
+    (I := fun g ↦ ker (productMap (σ g).unop (.id ..)).toRingHom)
     (fun _ _ ↦ isCoprime_iff_sup_eq.2 ∘ Not.imp_symm (exists_le_maximal _ · |>.elim fun m ⟨_, _⟩ ↦
     by apply (H _ (.comp (mkₐ _ m) includeRight) (.comp (mkₐ ..) includeLeft)).unique <;>
       simp_all [Ideal.Quotient.eq, ↓sup_le_iff, le_iff_mem_imp_mem])) (Pi.single 1 1)

@@ -200,13 +200,14 @@ lemma PadicTest.isLine_rootSystems {M} (ac : IsAcyclicOnPerfect (moduleCoeff (te
               congr($(hu).down j)
       let k {y} :=
         D.tiltPiEquiv.symm_apply_eq.2 (funext (congr($(a · |>.1) y).trans (tiltMap_comp ..)))
-      use ⟨ofHom ⟨D.tiltPiEquiv.symm.toRingHom.comp (.pi ϕ), (k.trans <| (tilt.map f).1.2 ·)⟩⟩,
+      use ⟨ofHom { toRingHom := D.tiltPiEquiv.symm.toRingHom.comp (.pi ϕ)
+                   commutes' := (k.trans <| (tilt.map f).hom'.commutes' ·) }⟩,
         congr(⟨(⟨$(by
         ext n j; exact (untilt_tiltMap ..).symm.trans (congrFun (D.tiltPiEquiv.toEquiv.right_inv
         (ϕ · _)) j ▸ (a j).2 n))⟩, ⟨$(tilt.map_injective (by ext; exact k ▸ U))⟩), _⟩)
       rintro ⟨⟨ψ⟩⟩ ⟨⟩; congr; ext
       exact D.tiltPiEquiv.eq_symm_apply.2
-      (funext (congr($(W · ((tiltMap _).comp ψ.toRingHom) ⟨RingHom.ext
+        (funext (congr($(W · ((tiltMap _).comp ψ.toRingHom) ⟨RingHom.ext
         fun y ↦ .symm ((tiltMap_comp ..).trans (U ▸ rfl)), fun _ ↦ untilt_tiltMap ..⟩) _))))))
       fun f ↦ by ext; exact congr(⟨(⟨$(MonoidHom.ext fun _ ↦ untilt_tiltMap f.toRingHom _)⟩,
       ⟨$(.symm
@@ -223,7 +224,8 @@ attribute [local simp] Algebra.smul_def floor_add_natCast floor_le lt_floor_add_
 ℚ≥0) of a unit y of A/𝔡(A) form a line for B_max ⊗ D: their homotopy quotient by the twist
 of `rootSystems` has the cohomology of h_A. -/
 lemma rootSystemsAreLines_crysTest {p} [ThePrime p] [h : CrysPeriodAlgebra] :
-  RootSystemsAreLines crysPeriodCoeff (pdReduction ocToAmaxModPd) := fun A ⟨y⟩ ↦ y.ind fun t hy ↦
+  RootSystemsAreLines crysPeriodCoeff (pdReduction ocToAmaxModPd) := fun A ⟨y⟩ ↦
+  y.inductionOn fun t hy ↦
   let z : A[ℚ≥0] := single 0 t - single 1 1
   have o := (exists_preEnvelope_basis A (I := Set.Ico 0 1) z (.reindex (basis ..) ⟨fun c ↦
     (⟨c - ⌊c⌋₊, by simp [tsub_lt_iff_left]⟩, ⌊c⌋₊), fun (a, n) ↦ a + n, by aesop_cat, by aesop_cat⟩)

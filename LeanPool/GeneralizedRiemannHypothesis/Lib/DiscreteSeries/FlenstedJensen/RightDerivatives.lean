@@ -47,7 +47,7 @@ open SmoothMat IsHermInvolution ContinuousLinearMap
 
 @[simp] lemma expU_zero : expU 0 = (1 : U J) := by aesop
 
-@[fun_prop] lemma U.continuous_mat : Continuous (·.1.1 : U J → _) := by fun_prop
+@[fun_prop] lemma U.continuous_mat : Continuous (·.val.val : U J → _) := by fun_prop
 
 @[fun_prop] lemma continuous_expU [IsHermInvolution J] : Continuous (expU (J := J)) :=
   continuous_U_iff_matrix.2 ((@exp_continuous _ _ (.restrictScalars ℚ ℂ _) _).comp (by fun_prop))
@@ -59,7 +59,7 @@ variable (ε X E)
 
 -- Smooth functions on `U(p,q)`.
 /-- The space of smooth E-valued functions on U(J) for J=diag(ε), ε a vector of signs. -/
-abbrev SmoothU := (.funLeft ℂ E (·.1.1 : USign ε → _) ∘ₗ (SmoothMat ..).subtype).range
+abbrev SmoothU := (.funLeft ℂ E (·.val.val : USign ε → _) ∘ₗ (SmoothMat ..).subtype).range
 
 attribute [local simp] mul_add add_mul mul_sub sub_mul mul_assoc
 attribute [local instance] LieRing.ofAssociativeRing
@@ -105,7 +105,7 @@ variable {ε X E}
 
 /-- Chain rule along a curve γ in U(J): if γ'(t) = γ(t)X, then for smooth f the derivative of f
 ∘ γ at t is the right derivative of f along X at γ(t). -/
-lemma hasDerivAt_curve f {γ : ℝ → USign ε} {t} (h : HasDerivAt (γ · |>.1.1) ((γ t).val * X) t) :
+lemma hasDerivAt_curve f {γ : ℝ → USign ε} {t} (h : HasDerivAt (γ · |>.val.val) ((γ t).val * X) t) :
     HasDerivAt (f.val <| γ ·) ((rightDeriv ε E X f).val (γ t)) t := have ⟨_, F, rfl⟩ := f
   ((SmoothMat.differentiable ..).hasFDerivAt.comp_hasDerivAt t h).congr_deriv (by
     have cancel (Y : Matrix n n ℂ) : (signMatrix ε)⁻¹ * (signMatrix ε * Y) = Y :=

@@ -23,6 +23,8 @@ resulting Parthasarathy-type inequality on weights. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 section

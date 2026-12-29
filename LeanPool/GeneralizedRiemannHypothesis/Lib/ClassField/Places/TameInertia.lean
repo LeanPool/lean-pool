@@ -60,7 +60,7 @@ variable [TopologicalSpace Γ] [G : IsLocalGalois Γ k A]
 
 lemma IsLocalGalois.exists_valuation_pow_inertia_index (_ : y ≠ 0) : ∃ d : ℤ,
   A y ^ (stabilizer (inertiaGroup Γ A) y).index = valuationVia k A π ^
-  d := have ⟨⟨c, e⟩, h⟩ := exists_val_eq_pow_index (Γ := inertiaGroup Γ A) (·.2.1) y
+  d := have ⟨⟨c, e⟩, h⟩ := exists_val_eq_pow_index (Γ := inertiaGroup Γ A) (·.property.1) y
   h ▸ (G.exists_ordRat_eq_intCast (x :=
     .mk0 c (by simpa [·, valuationVia, *] using h.ge)) (DiscreteUnits.ext <| e ⟨·, ·⟩)).imp fun d ↦
     by simpa using! (hπ.val_pow_eq_iff_mul_ordRat G 1 _).2
@@ -93,7 +93,7 @@ lemma IsLocalGalois.tame_inertia {P} [Monoid P] (f : inertiaGroup Γ A →* P) (
   (hP : ∀ g, f g ^ n = 1) : stabilizer _ y ≤ f.ker ∧ ∀ s, (IsPrimitiveRoot (s • y / y) n → ∀ g, ∃ i,
   f g = f s ^ i) ∧ ∀ q φ, IsFrob A q φ → ∃ h, f ⟨φ * s * φ⁻¹, h⟩ = f s ^ q := by
   obtain ⟨⟨⟩, ⟨M, l⟩⟩ := ne_zero_of_tame_root hn hy, @IsPGroup.exists_card_dvd_pow n _ _
-    (quotient_finite_of_isOpen _ hf) (⟨1, ·.ind (by simp [← mk_pow, *])⟩), Fact.mk hf
+    (quotient_finite_of_isOpen _ hf) (⟨1, ·.inductionOn (by simp [← mk_pow, *])⟩), Fact.mk hf
   use ?K, fun s ↦ have E g i (e : g.val • y / y = (s.val • y / y) ^ i) : f g = f s ^ i :=
       (f.eq_iff.2
     (?K (by simp_all [mul_smul, ← inertia_pow_smul_div _ hn hy,

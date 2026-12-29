@@ -73,7 +73,7 @@ lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl : ofList l ≤ span (
     ((Pi.basisFun B.obj c.Index).ExteriorAlgebra.equivFun.toAddEquiv.trans (.piCongrRight fun _ ↦
     .symm (.trans .ulift (TensorProduct.lid ..).toAddEquiv)))).toAddCommGrpIso.hom,
     fun B D a ↦ by ext; congrm (⟨1 ⊗ₜ $(HodgeTest.repr_withIndex_map a.hom _ ·)⟩)⟩
-  let ψ' := L γ.φ ⟨.of .., .self⟩ ⟨ofHom ⟨.id _, by tauto⟩, .id⟩
+  let ψ' := L γ.φ ⟨.of .., .self⟩ ⟨ofHom { toRingHom := .id _, commutes' := by tauto }, .id⟩
   let η : ψ' ⟶ γ.φ ⋙ ψ := .mk fun B ↦ .mk (ψ' B).hom (𝟙 _)
   refine (by ext; simp [W, Subfunctor.whisker]; rfl : W.whisker ψ = someUnitLocus f) ▸ have :=
       (depth_vanishing (fun n M ↦ .of _ (H (ψ' ⋙ relFreeAb W) (moduleCoeff (asModules P ⋙ tensorWith

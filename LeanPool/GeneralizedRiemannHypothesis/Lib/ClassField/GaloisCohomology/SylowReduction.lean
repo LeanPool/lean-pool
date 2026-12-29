@@ -66,10 +66,19 @@ and s(x)⁻¹ g s(g⁻¹x) ∈ U for all x and g. -/
 lemma exists_coset_section : ∃ s : Γ ⧸ U.toSubgroup → Γ, (∀ g ∈ U.toSubgroup, s g = 1) ∧
     (∀ x, (s x)⁻¹ • x = ⟦1⟧) ∧
   ∀ x g,
-  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.toSubgroup := ⟨(·.out * (@QuotientGroup.mk _ _ U 1).out⁻¹), by
-      simp_all [←
-  eq_inv_smul_iff, ← SetLike.ext_iff.1 (stabilizer_quotient U.toSubgroup), mul_smul,
-  -stabilizer_quotient]⟩
+  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.toSubgroup := by
+  let one : Γ ⧸ U.toSubgroup := QuotientGroup.mk 1
+  have fixed : one.out⁻¹ • one = one := by
+    rw [inv_smul_eq_iff, MulAction.Quotient.smul_mk, smul_eq_mul, mul_one, QuotientGroup.out_eq']
+  have translate (x : Γ ⧸ U.toSubgroup) : (x.out * one.out⁻¹) • one = x := by
+    rw [mul_smul, fixed, MulAction.Quotient.smul_mk, smul_eq_mul, mul_one, QuotientGroup.out_eq']
+  refine ⟨(·.out * one.out⁻¹), fun g hg ↦ ?_, fun x ↦ inv_smul_eq_iff.2 (translate x).symm,
+    fun x g ↦ ?_⟩
+  · rw [show (g : Γ ⧸ U.toSubgroup) = one from QuotientGroup.eq.2 (by simpa using hg)]
+    exact mul_inv_cancel _
+  · refine (SetLike.ext_iff.1 (stabilizer_quotient U.toSubgroup) _).1 (mem_stabilizer_iff.2 ?_)
+    change ((x.out * one.out⁻¹)⁻¹ * g * ((g⁻¹ • x).out * one.out⁻¹)) • one = one
+    rw [mul_smul, mul_smul, translate, smul_inv_smul, inv_smul_eq_iff, translate]
 
 /-- Shapiro's lemma in degree zero: for U open in Γ, every Γ-equivariant function Γ ⧸ U → M has
 the form gU ↦ g·y for some U-invariant y in M. -/
@@ -103,7 +112,7 @@ lemma index_smul_eq_sum_const m : U.index • m = M.sum U fun _ ↦
 image of β in H²(U, M) is the restriction of α, then summing values over Γ/U sends β to
 [Γ:U]·α. -/
 lemma mapH2_sum_eq_index_smul β α : M.resH2 _ α = M.shapiroH2 U β → (M.sum _).mapH2 β =
-  U.index • α := α.ind fun x (h : ⟦_⟧ = _) ↦ shapiroH2_injective U (a₁ :=
+  U.index • α := α.inductionOn fun x (h : ⟦_⟧ = _) ↦ shapiroH2_injective U (a₁ :=
   (const ..).mapH2 ⟦x⟧) h ▸ .symm congr(⟦$(by ext; apply index_smul_eq_sum_const)⟧)
 
 lemma cyclicClass_corestrictH0 χ w {v : M.H0} (e : M.corestrictH0 U w = v) α (a : M.resH2 _ α =
@@ -186,7 +195,7 @@ def HoldsCorestrictions (Y' : AddSubgroup (Z1 (M.restrictTo U).ρ)) (Y : AddSubg
 
 omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
 lemma resH2_swap {U V α} : (M.restrictTo V).resH2 (subgroupOf U V) (M.resH2 _ α) = 0 →
-  (M.restrictTo U).resH2 (V.subgroupOf U) (M.resH2 _ α) = 0 := α.ind fun _ ↦ by
+  (M.restrictTo U).resH2 (V.subgroupOf U) (M.resH2 _ α) = 0 := α.inductionOn fun _ ↦ by
     let swap : V.subgroupOf U →ₜ* U.subgroupOf V :=
       ⟨.mk' (fun g ↦ ⟨⟨_, g.property⟩, g.val.property⟩) (by simp),
         ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _⟩

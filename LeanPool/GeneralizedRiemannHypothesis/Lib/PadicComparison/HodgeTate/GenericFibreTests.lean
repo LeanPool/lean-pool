@@ -104,22 +104,24 @@ variable {c d} (f : c ⟶ d)
 /-- For a morphism of p-adic tests with rings R, R', the induced ℂ_p-algebra map R[1/p] →
 R'[1/p]. -/
 def mapGeneric : c.GenericRing →ₐ[ℂ_[p]] d.GenericRing :=
-    ⟨map _ f.toRingHom (powers_le_comap_powers p _),
-  fun _ ↦ by
-  simp +instances only [AlgHom.toRingHom_eq_coe, toMonoidHom_eq_coe, algebraGenericRing,
-    Classical.choose_eq, algebraMap_toAlgebra, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-    MonoidHom.coe_ofClass, IsLocalization.map_map]
-  congr
-  exact f.comp_algebraMap⟩
+  { toRingHom := map _ f.toRingHom (powers_le_comap_powers p _)
+    commutes' := fun _ ↦ by
+      simp +instances only [AlgHom.toRingHom_eq_coe, toMonoidHom_eq_coe, algebraGenericRing,
+        Classical.choose_eq, algebraMap_toAlgebra, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
+        MonoidHom.coe_ofClass, IsLocalization.map_map]
+      congr
+      exact f.comp_algebraMap }
 
 lemma mapGeneric_algebraMap x : mapGeneric f (algebraMap _ _ x) = algebraMap _ _ (f.toRingHom x) :=
   lift_eq ..
 
 /-- For a morphism of p-adic tests, the induced ring map between the quotients W(R^♭)[1/p]/(ker
 θ)². -/
-def mapThickening : c.Thickening →ₐ[Ainf] d.Thickening := quotientMapₐ _ ⟨map _ (_ :
-  WittVector p c.TiltRing →+* WittVector p d.TiltRing) (powers_le_comap_powers p _),
-  ((map_eq ..).trans <| congrArg _ <| ((tilt ⋙ wittFunctor).map f).1.2 ·)⟩
+def mapThickening : c.Thickening →ₐ[Ainf] d.Thickening := quotientMapₐ _
+  { toRingHom := map _ (_ :
+      WittVector p c.TiltRing →+* WittVector p d.TiltRing) (powers_le_comap_powers p _)
+    commutes' :=
+      ((map_eq ..).trans <| congrArg _ <| ((tilt ⋙ wittFunctor).map f).hom'.commutes' ·) }
   (by simp [thetaGeneric_spec, span_singleton_pow, -AlgHom.coe_mk])
 
 lemma thickeningProj_mapThickening : ∀ x, d.thickeningProj (mapThickening f x) =
@@ -174,10 +176,12 @@ instance : Algebra k c.Thickening :=
 /-- For a field k embedded in QBar_p, the functor sending a p-adic test with ring R to
 W(R^♭)[1/p]/(ker θ)², a k-algebra through the lift of `PadicTest.existsUnique_lift_thickening`. -/
 def thickeningOver : PadicTest ⥤ CommAlg k := by
-  refine ⟨(.of k ·.Thickening), fun {c d} f ↦ ofHom ⟨mapThickening f,
-      fun _ ↦ congr($(d.uniqueLift.uniq
+  refine ⟨(.of k ·.Thickening), fun {c d} f ↦ ofHom
+      { toRingHom := (mapThickening f).toRingHom
+        commutes' := fun _ ↦ congr($(d.uniqueLift.uniq
     ⟨.comp ((mapThickening f).restrictScalars _) _, ((thickeningProj_mapThickening f _).trans <|
-    c.uniqueLift.toInhabited.default.2 · ▸ (mapGeneric f).2 _)⟩).val _)⟩, ?_, ?_⟩ <;> intros <;>
+    c.uniqueLift.toInhabited.default.2 · ▸ (mapGeneric f).commutes' _)⟩).val _) }, ?_, ?_⟩ <;>
+    intros <;>
     ext ⟨⟩ <;>
     congrm ⟦?_⟧
   · simp only [comp_obj, Functor.comp_map, CategoryTheory.Functor.map_id, AlgHom.toRingHom_eq_coe,

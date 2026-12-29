@@ -179,7 +179,7 @@ lemma Space.boxProd_name {Θ} (hS : S.IsConjDisjoint) [hΨ : IsSchwartzBruhat S 
 
 end
 
-attribute [local simp ↓] Finsupp.lift_apply Finsupp.sum Function.comp_def LinearMap.funLeft
+attribute [local simp↓] Finsupp.lift_apply Finsupp.sum Function.comp_def LinearMap.funLeft
   Space.name_projOn idem_apply
 
 variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}

@@ -114,8 +114,9 @@ lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
     index_comap _ p :), comap_map_eq_self (q.trans' (p.ker_le_comap _)), index_comap_of_surjective _
     IsAdmissible.reduction_surjective, vectorFixer, index_comap_of_surjective _ fun g ↦ ⟨mulSingle 0
     (mulSingle w ((S.idOrInvAdjoint (d w).1).symm g)), by simp⟩, index_stabilizer_GL_vector
-    (by simpa using (inclMatrix_mulVecLin_injective ⟨_, besselFrame_injective⟩ _).ne
-    (d w).2.property),
+    (by
+      simpa using (inclMatrix_mulVecLin_injective ⟨_, besselFrame_injective⟩ _).ne
+        (d w).2.property),
     card_resField_eq_levelPrime, Nat.le_succ 9, S.le_levelPrime 0]
   gcongr
   apply reduced_rank_power_le (S.levelPrime_prime 0).1.one_lt

@@ -89,7 +89,7 @@ lemma TwistingData.exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ F} (h
       Finset.sum_apply, Function.comp_apply, Function.eval, map_sum, coe_eval₂Hom,
       eval₂_monomial, RingHom.coe_comp, ite_pow, ← map_pow, pow_zero, map_one, ite_self,
       implies_true, prod_fintype, prod_ite, ← map_prod, MvPolynomial.mem_support_iff,
-      AddMonoidAlgebra.coeff_sum, coe_finsetSum, coeff_C_mul, coeff_prod_X_pow, mul_ite,
+      AddMonoidAlgebra.coeff_sum, FunLike.coe_sum, coeff_C_mul, coeff_prod_X_pow, mul_ite,
       mul_one, mul_zero, ne_eq, ι] at h
     obtain ⟨β, rfl, h, -⟩ := by simpa [x] using exists_ne_zero_of_sum_ne_zero h
     use β, h, H.trans (by simp only [deepIndicator, mul_ite, ite_mul, one_mul, zero_mul,

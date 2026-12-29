@@ -452,7 +452,7 @@ lemma constTermAtT_rat_mul (γ : Y.ratBessel) (δ : Y'.ratBessel) g h : Y.constT
     (Y'.indexEquiv.injective.comp Sum.inl_injective)
   exact (constTerm_mul Y'.gradeOf_stringReversal (.inl ⟨γ.property, δ.property.1,
   (by simpa using hasDegreeGe_zero_of_mem_besselGroup _ δ.property.2 ·)⟩) ..).trans
-  (Y.constTerm_congr_rat
+    (Y.constTerm_congr_rat
   Y'.gradeOf_stringReversal ⟨_, mul_mem_ratMatrices γ.property.1 δ⁻¹.property.1 ⟨_, rfl⟩⟩ ⟨_, _,
   rfl⟩ (eq_iff_sub_mem.2 (Y.hasDegreeGe_zero_mul_stringMap_mul_sub γ.property.2 δ⁻¹.property.2)))
 

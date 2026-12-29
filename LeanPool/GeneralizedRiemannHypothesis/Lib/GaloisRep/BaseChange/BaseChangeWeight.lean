@@ -291,11 +291,12 @@ lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').
     (by simp [reindex_equiv A.symm, ← hi, G, weylRep, @schur_apply_eq_prod (InfinitePlace _),
     prod_smul, ← Fintype.prod_sigma', reindex_equiv e]; tauto))) : ρ δ = (of fun a b ↦ ∏ l,
     G l.val δ
-    (A a l) (A b l)).toLin'), End.mul_eq_comp, ← toLin'_mul, mul_submatrix_one, one_submatrix_mul]
+    (A a l) (A b l)).toLin'), toLin'_apply', End.mul_eq_comp, ← mulVecLin_mul, mul_submatrix_one,
+    one_submatrix_mul]
   use fun δ ↦ congrArg _ (Matrix.ext fun i _ ↦ .trans (.symm (Equiv.prod_comp (finRotate _) _)) (by
     simp [G, val_add, ← hE, ← IsGalois.card_aut_eq_finrank]; rfl)), fun δ γ h ↦ .symm ?_
   simp only [prod_univ_succ, coe_ofNat_eq_mod, Nat.zero_mod, val_succ, ← cycleRange_last,
-    coe_trans, toLin'_apply', trace_mulVecLin_eq, trace, Matrix.diag_apply,
+    coe_trans, trace_mulVecLin_eq, trace, Matrix.diag_apply,
     submatrix_apply, Function.comp_apply, id_eq,
     of_apply, apply_symm_apply, piCongrLeft'_apply, cycleRange_symm_zero,
     cycleRange_symm_succ, succAbove_last, reindex_equiv A.symm]

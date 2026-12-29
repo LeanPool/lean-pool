@@ -136,22 +136,23 @@ lemma decompGroup_spec : IsLocalGalois (decompGroup Γ A) (fixedFieldOf (decompG
   IsUniformiser A (π.map (algebraMap K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val := by
   let ⟨p, _, _, j, ⟨F⟩⟩ := h.exists_isCompletionEmb Γ
   let φ := comp F.ringEquivFixedPoints.symm.toRingHom (j.restrict (fixedFieldOf (decompGroup Γ A)) _
-    fun _ e ↦ (by simp [← F.4, e ·]))
+    fun _ e ↦ (by simp [← F.equivariant, e ·]))
   have c x : φ (Algebra.cast x) = _ := RingHom.injective _ (.trans (by aesop) (F.map_algebraMap x))
-  obtain ⟨O⟩ := (by ext; simpa [← F.comap_eq, φ] using! congr(φ _ ∈ $F.valRingBelow_eq) :
+  obtain ⟨O⟩ := (by ext; simpa [← F.comap_eq, φ] using! congr(φ _ ∈ $(F.valRingBelow_eq)) :
     valRingBelow _ A =
     (Valued.v.comap φ).valuationSubring), (⟨(v.valuation_exists_uniformizer K).imp'
     Algebra.cast (by simp_all [v_algebraMap_eq_valuation])⟩ : (Valued.v.comap φ).IsNontrivial)
   have s : ((residue _).comp (φ.restrict _ _ O.le) ·).Surjective := (algebraMap_ResField_surjective
     v).forall.2 (⟨⟨_, algebraMap_ringOfIntegers_mem _ ·⟩, congr(residue _ ⟨$(c _), _⟩)⟩)
   have q := ker_eq_maximalIdeal _ s ▸ (quotientKerEquivOfSurjective s).toEquiv
-  use ⟨(·.2), O ▸ inferInstance, .of_equiv _ q.symm⟩, card_ResField v ▸ Nat.card_congr
+  use ⟨(·.property), O ▸ inferInstance, .of_equiv _ q.symm⟩, card_ResField v ▸ Nat.card_congr
     q, by simp; grind [isUniformiser_iff_of_isEquiv ((isEquiv_iff_valuationSubring ..).2 O),
     v_algebraMap_eq_valuation, comap_apply, isUniformiser_iff]
 
 lemma exists_uniformiser : ∃ π : Kˣ, v.valuation K π = exp (-1) ∧ IsUniformiser A (π.map (algebraMap
-  K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val := have ⟨π, e⟩ :=
-  v.valuation_exists_uniformizer K
+  K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val :=
+  have ⟨π, e⟩ :=
+    v.valuation_exists_uniformizer K
   ⟨mk0 π (by grind [exp_pos]), e, (h.decompGroup_spec Γ).2.2 (h.isUniformiser_iff.2 e)⟩
 
 lemma ordRat_fixedFieldOf_decompGroup : ordRat (fixedFieldOf (decompGroup Γ A)) A =

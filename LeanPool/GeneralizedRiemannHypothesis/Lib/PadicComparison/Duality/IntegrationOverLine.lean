@@ -64,7 +64,8 @@ protected lemma onElements (h : M.HasLineFormula) {X} : M.onElements (X := X).Ha
 /-- Integration over the projective line: given the projective line formula for M, the map
 sending a class a + ηb over the points of P¹ to b. -/
 def integrate : TotalH (elementsProj (projLineAlong g) ⋙ S) (elementsProj _ ⋙ M.F) →+ TotalH S
-  M.F := (applyAddHom false).comp (LinearEquiv.ofBijective _ (h S)).symm.toAddMonoidHom
+  M.F := (FunLike.evalAddMonoidHom _ false).comp
+    (LinearEquiv.ofBijective _ (h S)).symm.toAddMonoidHom
 
 lemma integrate_naturality (k : M'.HasLineFormula) {T} {f f' : _ →+ _} (e : ∀ w,
   lerayHirsch M'.lineBasis T (w.mapRange f f.map_zero) = f' (lerayHirsch M.lineBasis S w)) : ∀ x,

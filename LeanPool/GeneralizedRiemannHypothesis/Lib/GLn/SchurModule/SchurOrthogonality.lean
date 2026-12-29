@@ -110,7 +110,7 @@ lemma weylRep_coeff_eq_prod_weightMinors {n} [∀ τ, Fintype (n τ)] (p : ∀ �
     RingHom.mapMatrix_apply, ← prod_mul_distrib, diagramWeight, sum_range (n := rankAt ..),
     FunLike.coe_sum, FunLike.coe_smul, nsmul_eq_mul, Finset.sum_apply, Pi.mul_apply,
     Pi.natCast_apply, Nat.cast_id, Finsupp.single_apply, Prod.mk.injEq, ite_and, sum_ite_irrel,
-    Finset.sum_ite_eq', mem_range, sum_const_zero, mul_ite, mul_zero, mem_univ, ↓reduceIte,
+    Finset.sum_ite_eq, mem_range, sum_const_zero, mul_ite, mul_zero, mem_univ, ↓reduceIte,
     val_fin_lt, Nat.cast_sum, Nat.cast_ite, CharP.cast_eq_zero]
   congr!
   induction @univ (Fin _) _ using cons_induction

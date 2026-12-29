@@ -153,11 +153,13 @@ by Fontaine's map θ.
 
 Known result: Tilting and untilting for products of perfectoid valuation rings over O_C. -/
 noncomputable def PadicTest.thetaIso : tilt ⋙ wittFunctor ⋙ algBaseChange _ ≅ algFunctor :=
-  isoOfAppBijective ((baseChangeTranspose (_ ⋙ wittFunctor) _).invFun ⟨(ConcreteCategory.ofHom ⟨_,
-  fontaineTheta_map_tiltMap ·.structureMap⟩), fun _ _ f ↦ ext_apply (fontaineTheta_map_tiltMap
+  isoOfAppBijective ((baseChangeTranspose (_ ⋙ wittFunctor) _).invFun ⟨(ConcreteCategory.ofHom
+  { toRingHom := _, commutes' := fontaineTheta_map_tiltMap ·.structureMap }),
+  fun _ _ f ↦ ext_apply (fontaineTheta_map_tiltMap
   f.toRingHom)⟩) fun c ↦
   ⟨.of_ker _ ((TensorProduct.mk_surjective _ _ _ theta_surjective).forall.2 fun _ ↦
-  (c.ker_theta.trans_le ((ker Algebra.TensorProduct.includeRight).span_singleton_le_iff_mem.2
+  (c.ker_theta.trans_le ((ker
+  (Algebra.TensorProduct.includeRight).toRingHom).span_singleton_le_iff_mem.2
   ((AlgHom.commutes ..).trans (by simp [algebraMap]))) <| (one_smul OC _).symm.trans ·)), by
     exact fontaineTheta_surjective_of_isAIC (R := c.ProdRing).forall.2 (⟨1 ⊗ₜ ·, one_smul OC _⟩)⟩
 

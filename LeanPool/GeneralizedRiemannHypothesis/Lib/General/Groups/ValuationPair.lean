@@ -305,7 +305,7 @@ variable {J} [T2Space R]
 omit [IsTopologicalRing R] [ContinuousStar R] in
 lemma isClosed_of_entries_eq_one {S : Subgroup (U J)} {p : _ → _ → Prop} (h : ∀ {g}, g ∈ S ↔ ∀ i j,
   p i j → g.val.val i j = (1 : Matrix ..) i j) : @IsClosed (U J) _ S := isClosed_of_closure_subset
-  fun _ ↦ (h.2 fun _ _ e ↦ EqOn.closure (fun _ ↦ (h.val · _ _ e)) (by fun_prop) (by fun_prop) ·)
+  fun _ ↦ (h.2 fun _ _ e ↦ EqOn.closure (fun _ ↦ (h.1 · _ _ e)) (by fun_prop) (by fun_prop) ·)
 
 /-- For invertible J over a Hausdorff topological commutative ring with continuous involution,
 the map sending an element of U(J) to its matrix is a closed embedding. -/

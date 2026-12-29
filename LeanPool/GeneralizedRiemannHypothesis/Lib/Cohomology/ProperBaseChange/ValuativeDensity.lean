@@ -436,9 +436,9 @@ def homTiltIso {b : CommAlg _} [PerfectRing b p] : tilt ⋙ reprBy b ≅ algFunc
     ⟨.comp (Ideal.Quotient.mk (.span {↑p})) g, by simp [cast_eq_zero, witt_reduction_spec OFlat]⟩
   have := @of_ringHom_of_ne_zero _ _ _ _ _ φ.domain_nontrivial b.algebra.algebraMap p out _
   let ψ := Perfection.lift p b _ φ
-  use ⟨ofHom ⟨ψ, (ψ.comp _).congr_fun (hom_ext p fun x ↦ by
+  use ⟨ofHom { toRingHom := ψ, commutes' := (ψ.comp _).congr_fun (hom_ext p fun x ↦ by
     erw [← coeff_tiltMap _ (teichmuller p x).mk_fontaineTheta, ← k, map_teichmuller]
-    rfl)⟩⟩, ext_apply (RingHom.congr_fun (witt_hom_ext (g := g) fun _ ↦ by
+    rfl) }⟩, ext_apply (RingHom.congr_fun (witt_hom_ext (g := g) fun _ ↦ by
     erw [c.thetaIso_hom_one_tmul, map_teichmuller, fontaineTheta_teichmuller]
     exact teichmuller_spec fun _ ↦ ⟨_, rfl, by simp [← map_pow]⟩)), fun ⟨_⟩ h ↦ congr(⟨$(ext_apply
     (RingHom.congr_fun (hom_ext p fun x ↦ (@mk_fontaineTheta c.ProdRing ..).symm.trans
@@ -556,8 +556,10 @@ lemma exists_perfect_blowup_charts [PerfectRing S p] (B : PerfectAlg (p := p) S)
     Function.comp_apply, toLaurent_C, toLaurent_X, dvd_def,
     laurent_split.exists, LaurentPolynomial.T_mul, LaurentPolynomial.invert_T, Int.reduceNeg,
     Prod.exists, map_add, exists_and_left] at *
-  obtain ⟨⟨j₁, v₁⟩, j₂, v₂⟩ := l₁ (E₀.comp ⟨toLaurent, by simp⟩) (by simpa), l₂ (E₀.comp ⟨.comp
-    LaurentPolynomial.invert.toRingHom toLaurent, by simp⟩) (by simp [*, ← map_mul])
+  obtain ⟨⟨j₁, v₁⟩, j₂, v₂⟩ := l₁ (E₀.comp { toRingHom := toLaurent, commutes' := by simp })
+      (by simpa), l₂ (E₀.comp
+        { toRingHom := .comp LaurentPolynomial.invert.toRingHom toLaurent, commutes' := by simp })
+      (by simp [*, ← map_mul])
   have b {c : PerfectAlg (p := p) S} n := (c.property.pow _ p n).bijective_frobenius
   refine ⟨_, _, B₀, E₁.comp CAlgHom, ⟨_, t₁⟩, E₂.comp CAlgHom, ⟨_, t₂⟩,
     .coprod j₁ (-j₂), (have ⟨n, P, Q, _⟩ := s₀ ·

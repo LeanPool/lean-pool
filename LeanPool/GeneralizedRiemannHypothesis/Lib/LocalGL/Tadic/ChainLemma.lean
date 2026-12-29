@@ -64,7 +64,7 @@ lemma IsExponent.eq_zero_of_eq_zero_on_spherical {F} [Field F] [Valued F _] [Com
       (hl.apply_monomial_translate hϖ hz (·.1)
       (swap m i) (t := mulSingle i ϖ⁻¹) (by simp +decide [apply_ite, ite_apply, *]; grind))
     have := ih ((θ j ϖ).val • ρ (diagGL (mulSingle m ϖ⁻¹)) z - q ^ N • (1 - q⁻¹) • x)
-    (fun p h e ↦ by
+      (fun p h e ↦ by
       simpa [X p h e] using hz ⟨_, (conj_monomial_mem_blockParahoric (mulSingle m ϖ⁻¹) 1 .univ (d :=
         Function.update (min · m + 1) m 0) (by clear * - e h; grind) (by
       simp [@apply_ite Fˣ, apply_ite v, apply_ite WithZero.log, hϖ]; lia)).1⟩) fun i c ↦ by

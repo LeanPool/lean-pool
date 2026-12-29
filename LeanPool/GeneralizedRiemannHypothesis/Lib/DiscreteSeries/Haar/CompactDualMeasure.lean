@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Topology.Separation.CountableSeparatingOn
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.Haar.LogDerivative
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
@@ -327,7 +328,7 @@ end
 
 instance : (@volume (U J) _).IsHaarMeasure := by
   have : SigmaFinite (haarU J) := by apply_rules [(measurePreserving_subtypeVal
-    _).sigmaFinite, measurableEmbedding_cayleyChart.sigmaFinite_map]; measurability
+    _).sigmaFinite, measurableEmbedding_cayleyChart.sigmaFinite_map]
   have := exists_subset_measure_lt_top .univ (by
     rw [← lintegral_one, @lintegral_eq_cayleyChart _ _ J, setLIntegral_pos_iff, inter_eq_right.2]
     · exact continuous_cayleyDenom.matrix_det.isOpen_support.measure_pos _

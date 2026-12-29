@@ -146,7 +146,7 @@ lemma mem_levelOf {g} : g ∈ levelOf w H ↔ ∃ h, reduceFamily w ⟨g, h⟩ �
 variable (w H) in
 /-- The homomorphism from the level `levelOf` w H to H given by reduction modulo the places w_i. -/
 def levelOf.reduction : levelOf w H →* H :=
-  ((reduceFamily w).comp (inclusion levelOf_le_Kf)).codRestrict _ (mem_levelOf.1 ·.2 |>.2)
+  ((reduceFamily w).comp (inclusion levelOf_le_Kf)).codRestrict _ (mem_levelOf.1 ·.property |>.2)
 
 lemma inf_trivialOn_le_levelOf : Kf .. ⊓ trivialOn n (.range w) ≤ levelOf w H :=
   fun _ k ↦ ⟨⟨_, k.1⟩, H.ker_le_comap _ (funext fun _ ↦ reduceAt_eq_one_of_atPlace (by aesop)), rfl⟩
@@ -249,7 +249,7 @@ variable {P : GL n F → Prop} (ρ : Rep ℂ (GL n F)) [IsSmoothRep ρ.ρ] (ξ :
 /-- The monoid of dominant elements of the torus: families t of units of F with |t_i| ≤ |t_j|
 for i ≤ j. -/
 def dominantTorus : Submonoid (n → Fˣ) :=
-  ⟨⟨{t | Monotone (v <| t · |>.1)}, by simpa using .mul'⟩, by tauto⟩
+  ⟨⟨{t | Monotone (v <| t · |>.val)}, by simpa using .mul'⟩, by tauto⟩
 
 omit [LinearOrder n] in
 lemma isCompact_residuePreimage {H e} : IsCompact (residuePreimage P H e).carrier :=
@@ -442,7 +442,8 @@ lemma exists_iwasawa_bruhat (g : GL n F) :
     intro i j h_lt
     simpa [h_um, h_pivot_diag j] using hp_above j i h_lt
 
-lemma diagGL_conj_mem_proIwahori (k : g ∈ proIwahori) (h : g.val.BlockTriangular (v <| t · |>.1)) :
+lemma diagGL_conj_mem_proIwahori (k : g ∈ proIwahori) (h : g.val.BlockTriangular (v <|
+    t · |>.val)) :
   diagGL t * g * (diagGL t)⁻¹ ∈
   proIwahori := by simp_all [← map_inv, mul_inv_le_iff₀', mul_inv_lt_iff₀']; grind
   [mul_le_of_le_of_le_one, mul_lt_of_lt_one_right, mul_zero, Units.ne_zero]

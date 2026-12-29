@@ -20,6 +20,8 @@ kernel of finite system: local constancy, positivity, packet energy bound, trans
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 open Finset Subgroup ENNReal InnerProductSpace Level Matrix MeasureTheory IntegralPlace Place
@@ -122,8 +124,9 @@ lemma Level.exists_of_inner_besselVector_ne_zero (Z : F.IntermediateGroup) (e : 
   ⟨_, inv_mem p, _,
     inv_mem q, by
     simpa using mul_mem (unitaryLevel_le_unitaryLevel_one g) (Z.property.2 c.out.property),
-    by simpa using unitaryLevel_one_le_normalizer (Z.property.2 c.out⁻¹.property)
-    (mul_mem (inv_mem g) f)⟩
+    by
+      simpa using unitaryLevel_one_le_normalizer (Z.property.2 c.out⁻¹.property)
+        (mul_mem (inv_mem g) f)⟩
 
 lemma Level.IntermediateGroup.isOpen (Z : F.IntermediateGroup) : Z.val.IsOpen :=
   isOpen_mono Z.property.1 unitaryLevel_open_compact.1

@@ -206,6 +206,6 @@ lemma Filling.Fits.isGeneric_poincare ψ [S.IsAdmissible] (hjc : WeilData.j * Y.
       Matrix.one_apply,
     Matrix.fromRows_apply_inl]
     clear * -
-    grind (splits := 20) [map_natCast]
+    grind [map_natCast]
 
 end GRH

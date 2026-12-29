@@ -293,7 +293,7 @@ private lemma lagrange_restriction_coefficients {M : ℕ} (x : Fin (M + 1 + M) �
   intro r d R
   have E a b : R (.castAdd _ b) a = ite (a = b) 1 0 := (c1 (a.castAdd _)).elim (by
     simp_rw [R, r, ← filter_ne', prod_filter]
-    grind (splits := 20) [prod_eq_zero_iff, Fin.prod_univ_add])
+    grind [prod_eq_zero_iff, Fin.prod_univ_add])
   refine ⟨E, fun a b ↦ ?_⟩
   let P := nodal (disjSum (univ.erase a) (univ.erase b))
     (fun k ↦ (x (.castAdd _ (k.elim id id)) : ℝ))

@@ -97,7 +97,8 @@ attribute [local simp] mul_simClassOf sum_filter projection_apply_of_mem_left gr
 
 lemma isSemisimple_of_mu_ne_zero (h : moebius (simClassOf g) ≠ 0) : g.IsSemisimple :=
   isSemisimple_iff'.2
-  (@crapo_complementation _ _ _ ⟨(sup_inf_le_assoc_of_le ·.1)⟩ fintypeStableSubspace _ (fun X n ↦ by
+  (@crapo_complementation _ _ _ ⟨(sup_inf_le_assoc_of_le ·.val)⟩ fintypeStableSubspace _
+      (fun X n ↦ by
   simpa +contextual [n, by simpa using sum_comap (g := endOnSub X) X.val.subtype (by aesop)]
     using! sum_inverse_constOne (g := endOnSub X)) (by rwa [simClassOf_eq_of_equiv topEquiv]))
 

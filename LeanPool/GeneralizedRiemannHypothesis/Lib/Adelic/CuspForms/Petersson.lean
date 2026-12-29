@@ -36,6 +36,8 @@ projector, rank-one action on real translates of forms. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix Submodule U Norms.L2Operator MatMul Space G Prod
 
 /-- Let J be a hermitian involution, A totally isotropic, x∈U(J), c>0. Some y in U(J) has ‖y−1‖

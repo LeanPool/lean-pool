@@ -27,6 +27,8 @@ Casimir grows along the filtration, so the lowest K-type occurs once. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Int Calc Complex ComplexOrder Finset Fintype GlModule InnerProductSpace Module Sgn Submodule
 
 variable {n} [Fintype n] {H I} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype I] (ε : n →

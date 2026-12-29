@@ -153,7 +153,7 @@ lemma mem_uniformClosure_weylRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] 
     Units.ext (ext fun a b ↦ congr($(linearIndependent_iffₛ.1 hv (⟨_, hL δ τ a ·⟩)
     (⟨_, hL γ τ a ·⟩) (h (E (.X (⟨τ, a⟩, 0))) (mapsTo_span (f := .mulLeft ..) ?_) |> (by simpa [E,
     rowSubst] using! ·)) b).val)))⟩) ε o).imp' _ fun _ ↦ .imp (mapsTo_span (f :=
-    coeFnLinearMap _) ?_ ·) (norm_le _ o.le).1 <;> rintro _ ⟨d, F, c, rfl⟩
+    FunLike.coeLinearMap _ _) ?_ ·) (norm_le _ o.le).1 <;> rintro _ ⟨d, F, c, rfl⟩
   · use d + Pi.single τ 1, minor _ ![⟨τ, a⟩] * F, ?_, ext (by simp [E])
     convert SetLike.mul_mem_graded (minor_mem_nabla (Fin.forall_fin_one.2 rfl)) c; ext ⟨⟩
     simp [diagramWeight_apply, κ]; grind [a.isLt]

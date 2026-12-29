@@ -204,12 +204,12 @@ invariants g₂(L) = a and g₃(L) = b. -/
 lemma exists_lattice_of_g₂_g₃ {a b} (h : a ^ 3 - 27 * b ^ 2 ≠ 0) : ∃ L, g₂ L = a ∧ g₃ L = b := by
   let g := ↑(E₄.pow 3) - ((12 * a) ^ 3 /ₚ .mk0 _ h) • modularForm CuspForm.discriminant
   by_contra!
-  refine inv_ne_zero (?n I) (congrFun (levelOne_neg_weight_eq_zero ⟨_⟩ (@ModularForm.mk _ (-12) ⟨_,
+  refine inv_ne_zero (?n .I) (congrFun (levelOne_neg_weight_eq_zero ⟨_⟩ (@ModularForm.mk _ (-12) ⟨_,
     forall_mem_range.2 ?f⟩ (g.holo'.inv ?n) (OnePoint.isBoundedAt_iff_forall_SL2Z · |>.2 fun γ _ ↦
     ?f γ ▸ ((((tendsto_sub_nhds_zero_iff.1 (IsZeroAtImInfty.of_exp_decay (exp_decay_sub_atImInfty'
     E₄))).pow 3).sub (discriminant_isZeroAtImInfty.const_mul _)).inv₀
     (by norm_num [ModularFormClass.analyticAt_cuspFunction_zero, ← @qExpansion_coeff_zero 1,
-    (E_qExpansion_coeff), ↓SlashInvariantFormClass.periodic_comp_ofComplex])).isBigO_one _))) I)
+    (E_qExpansion_coeff), ↓SlashInvariantFormClass.periodic_comp_ofComplex])).isBigO_one _))) .I)
   · simp [slash_def, UpperHalfPlane.σ, SlashInvariantForm.slash_action_eqn'' g]
   intro τ
   obtain ⟨⟨c, _⟩, t⟩ := IsSepClosed.exists_pow_nat_eq (12 * a / E₄ τ) 4,
@@ -301,11 +301,11 @@ lemma CMLattice.exists_latticeModule_eq_scaledIdeal_mul 𝔠 C : ∃ D u, lattic
 /-- If the lattice Λ of C is u𝔞, x = (u, 𝔞), the additive isomorphism 𝔞 ≅ Λ given by
 multiplication by u. -/
 def QuadField.latticeEquiv : x.2 ≃+ C.Λ :=
-  .ofBijective (AddHom.mk (⟨_, id <| h.ge <| mem_scaledIdeal.2 ⟨_, ·.2, rfl⟩⟩)
+  .ofBijective (AddHom.mk (⟨_, id <| h.ge <| mem_scaledIdeal.2 ⟨_, ·.property, rfl⟩⟩)
   (fun _ _ ↦ Subtype.ext (mul_add ..)))
   ⟨fun a b equality ↦ Subtype.ext (Subtype.ext
     (mul_left_cancel₀ x.1.ne_zero (congrArg Subtype.val equality))),
-    (by simpa [mem_scaledIdeal, Subtype.ext_iff] using h.le ·.2)⟩
+    (by simpa [mem_scaledIdeal, Subtype.ext_iff] using h.le ·.property)⟩
 
 /-- Let d be a prime ≡ 7 mod 8. If the lattice of C equals u𝔞, with x = (u, 𝔞), u ∈ ℂ^× and 𝔞 a
 nonzero fractional ideal of K = ℚ(√−d), then its area is |u|²·N(𝔞)·√d/2. -/
@@ -409,10 +409,21 @@ lemma phiThetaCube_spec : ∀ z, z + C.t ∉ C.Λ → C.σ z ^ 2 = C.translatedW
     C.θ_eq_zero_iff.2] using (@C.theta_add_mul_theta_sub _ · · (-C.t))
   have e := by simpa +contextual (disch := (try unfold translatedWp); fun_prop) [EqOn] using
     (EqOn.deriv · C.isClosed_lattice.isOpen_compl.preimage_of_continuous) x
-  simp [phiThetaCube]; grind [exp_ne_zero, by
+  have k := by
     simpa (disch := fun_prop) using
       EqOn.deriv (s := {z : ℂ | z + C.t ∉ C.Λ}) (fun {_} hz ↦ e hz)
-        C.isClosed_lattice.isOpen_compl.preimage_of_continuous (by simp : 0 + C.t ∉ _)]
+        C.isClosed_lattice.isOpen_compl.preimage_of_continuous (by simp : 0 + C.t ∉ _)
+  simp only [show C.translatedWp 0 = 0 by simp [translatedWp]] at k
+  have nonzero : C.σ C.t ^ 4 ≠ 0 := fun h ↦ by simp [h, exp_ne_zero] at k
+  intro z hz
+  have square : C.σ z ^ 2 = C.translatedWp z * C.θ z ^ 2 := mul_left_cancel₀ nonzero
+    (by linear_combination x z hz - C.σ z ^ 2 * k / 2)
+  have derivative : 2 * C.σ z * deriv C.σ z = C.θ z * (2 * deriv C.θ z * C.translatedWp z +
+      C.θ z * (2 * C.translatedWpDeriv z + C.translatedWp z * C.a₁)) := mul_left_cancel₀ nonzero
+    (by linear_combination e hz - C.σ z * deriv C.σ z * k)
+  exact ⟨square, by
+    simp [phiThetaCube]
+    linear_combination C.θ z * derivative - (2 * deriv C.θ z + C.θ z * C.a₁) * square⟩
 
 /-- For a CM datum, G² + a₁σ²θG = σ⁶ + σ²θ⁴ on ℂ, where G is `CMLattice.phiThetaCube`: the cubic φ²
 + a₁ξφ = ξ³ + ξ multiplied by θ⁶, with G in the role of φθ³. -/

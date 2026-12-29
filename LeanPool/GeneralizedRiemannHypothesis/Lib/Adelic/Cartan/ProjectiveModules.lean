@@ -87,7 +87,7 @@ some g^(l^i) acting trivially. -/
   fun ⟨b, o⟩ e ↦ let W := (B.restrictTo P).H0 ⊓ (l • LinearMap.id).ker; k (B.isShortExact_submodule
     W fun g b ↦ .imp (B.ρ.le_comap_invariants _ g ·) (by simp_all [← map_nsmul])) _ ((fun c ↦
     h _ c (c.imp_right (by simp [W, ← SetLike.coe_eq_coe]; tauto))) _) (ih _ (W.length_quotient_lt
-  (F.out.ne_one <| e ▸ by simpa using ·.le ⟨(o ⟨_, _, ·.2, rfl⟩), e ▸ by simp⟩)) _)
+  (F.out.ne_one <| e ▸ by simpa using ·.le ⟨(o ⟨_, _, ·.property, rfl⟩), e ▸ by simp⟩)) _)
 
 variable (R l U) [IsTopologicalGroup G] [CompactSpace G] (w : ∀ g, ⁅z, g⁆ ∈ U) (h : ∀ {A B D ι π}
   (s : IsShortExact ι π) c, φ B c = φ A (c.of_isShortExact s).1 * φ D (c.of_isShortExact s).2) (c :
@@ -190,7 +190,7 @@ lemma eq_one_of_prod_quotient.{u, v} (Δ : Type (max u v)) {X : Type v} [Group �
   y).exists_rep.rec fun g e ↦ (h _).2 (g⁻¹ • y) ▸ mul_mem (r _ (card_subtype_lt (by tauto)) ⟨(p ·),
   by simp⟩) ((eq_or_lt_of_le (b := K) fun _ a ↦ by simpa [← e] using congr(p $a)).elim (· ▸
   mem_powers _) (by simp [ih, ·])) : ∀ Y [Finite Y] [MulAction Δ Y], (Y →[Δ] Δ ⧸ K) → f Y ∈ powers
-  (f (Δ ⧸ K))) (Subtype _) ⟨(·.1.2), by simp⟩).choose_spec]; simp
+  (f (Δ ⧸ K))) (Subtype _) ⟨(·.val.2), by simp⟩).choose_spec]; simp
 
 omit F in
 include h k in
@@ -252,14 +252,14 @@ lemma IsMultiplicative.eq_one_of_isHigmanProjective :
     have power (g : H) (hg : g ∈ P₀) : g ^ l = 1 := by
       change g.val.1 = 1 at hg
       ext <;> simp [hg, congr($(ext (g := .addLeft (g.val.2 0)) (by simpa [hg, Subtype.ext_iff,
-        sub_eq_iff_eq_add'] using (g.2 · 0))) ^ l)]
+        sub_eq_iff_eq_add'] using (g.property · 0))) ^ l)]
     have tw e B a : ∀ b, φ (restrictAlong B (s 0)) a = φ (restrictAlong B (s e)) b :=
       restrictAlong_value_eq (R := R) (l := l) (U := U) φ h k P₀ power
         (fun g ↦ inv_mul_cancel g) B a
     have onProduct (K : Subgroup Δ) : φ _ (P c (Λ.ker × Δ ⧸ K)).1 = 1 := by
       let C e := @P _ (P c (Δ ⧸ K)).1 (↥Λ.ker) _ (act e)
       let e₁ : Δ → ZMod l := Pi.single 1 1
-      have higman : _ := (C e₁).2 (·.1 1 + 1) fun ⟨_, _⟩ ↦ by
+      have higman : _ := (C e₁).2 (·.val 1 + 1) fun ⟨_, _⟩ ↦ by
         repeat erw [sum_add_distrib]
         simpa [Δ, e₁]
       exact (I (b := (C 0).1) (.mk (.curry ..) (by tauto))).trans

@@ -32,12 +32,12 @@ variable {n} [Fintype.{0} n] {J : Matrix n n ℂ} {V W} [NormedAddCommGroup V] [
 
 /-- The condition that a map Φ from a real normed space to U(J), viewed as matrix-valued, is
 real differentiable at the point p. -/
-abbrev DifferentiableAtU := DifferentiableAt ℝ (Φ · |>.1.1) p
+abbrev DifferentiableAtU := DifferentiableAt ℝ (Φ · |>.val.val) p
 
 /-- For Φ: V → U(J), the real linear map v ↦ Φ(p)*J dΦ_p(v), that is the form Jg⁻¹dg pulled back
 by Φ at p. -/
 noncomputable def logDerivU := mulLeft ℝ ((Φ p).val.valᴴ *
-    J) ∘ₗ (fderiv ℝ (Φ · |>.1.1) p).toLinearMap
+    J) ∘ₗ (fderiv ℝ (Φ · |>.val.val) p).toLinearMap
 
 variable {Φ p} [FiniteDimensional ℝ W]
 
@@ -110,6 +110,6 @@ lemma HasGaussianIntegral.exists_measurePreserving_equiv (f : Matrix n n ℝ →
   (hd : finrank ℝ (Matrix n n ℝ) = finrank ℝ V) : ∃ e : V ≃ₗ[ℝ] _, MeasurePreserving e ∧
   ⇑e.symm = f := let e := f.linearEquivOfInjective (.of_ker _ fun _ z ↦ ext (by
     simpa [← z, hf, Finset.sum_eq_zero_iff_of_nonneg, Finset.sum_nonneg, sq_nonneg] using hf 0)) hd
-  ⟨e.symm, measurePreserving _ (hf _ ▸ congr(q $(e.4 ·))), rfl⟩
+  ⟨e.symm, measurePreserving _ (hf _ ▸ congr(q $(e.right_inv ·))), rfl⟩
 
 end GRH

@@ -368,7 +368,7 @@ lemma albert_brauer_hasse_noether α (h : ∀ {A : ClosurePlace} {v : FinPlace K
   have coreVanishing : resH2 _ core α = 0 := by
     let restrictCore : core →ₜ* U := ⟨inclusion U.normalCore_le,
       continuous_subtypeVal.subtype_mk _⟩
-    exact α.ind (fun _ ↦ (pairMapH2 restrictCore LinearMap.id (fun _ _ ↦ rfl)).congr_arg) e
+    exact α.inductionOn (fun _ ↦ (pairMapH2 restrictCore LinearMap.id (fun _ _ ↦ rfl)).congr_arg) e
   apply AddSubgroup.mem_bot.mp
   refine mem_of_prime_step (M := unitsModule Γ) ⊥ (W := core) coreVanishing ?_
   intro U' V normal _ contains prime s memBottom restricted

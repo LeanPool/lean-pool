@@ -107,7 +107,7 @@ omit [NumberField E] [NumberField E'] [NumberField.IsCMField E'] in
 
 omit [NumberField.IsCMField E'] in
 lemma bijective_pow_gal [IsGalois E E'] [h : Fact (Module.finrank E E').Prime] {σ} :
-    σ ≠ 1 → Function.Bijective (σ ^ ·.1 : Fin (Module.finrank E E') → Gal(E'/E)) := by
+    σ ≠ 1 → Function.Bijective (σ ^ ·.val : Fin (Module.finrank E E') → Gal(E'/E)) := by
   grind [Nat.bijective_iff_injective_and_card, IsGalois.card_aut_eq_finrank, Nat.card_fin,
     orderOf_eq_prime, pow_card_eq_one', Function.Injective, pow_inj_mod, Nat.mod_eq_of_lt]
 

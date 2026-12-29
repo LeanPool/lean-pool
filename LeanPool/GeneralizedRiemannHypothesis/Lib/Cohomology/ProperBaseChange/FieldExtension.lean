@@ -82,7 +82,8 @@ lemma IsProperOver.isOpen_zero_set_and_eq_zero (T :
     fun _ _ h c i ↦ isUnit_of_dvd_unit (map_dvd _ (k c i)) (h b rfl)
   have w {I b} k := map_eq_zero_of_factors (x := x) (homOfLe_ι (@v I b k))
   let J : Ideal _ :=
-    ⟨⟨⟨{b | map _ (unitPoints q {b}).ι n x = 0}, @fun b c i j ↦ let ⟨e, o, _⟩ :=
+    ⟨⟨⟨{b | map _ (unitPoints q {b}).ι n x = 0}, @fun b c i j ↦
+      let ⟨e, o, _⟩ :=
         T.property.isComparableRing b c
     have l a {d} := @v {d} ((1 - a) * d) (by simp)
     (map_eq_zero_iff _ ((mayer_vietoris_injective (l e) (l _) (.of_preimage_le

@@ -93,7 +93,7 @@ lemma exists_val_coeff_le_val_eval {K σ n} [Field K] [IsAlgClosed K] (v : Valua
       ValuationSubring.algebraMap_apply, map_add, map_monomial, map_one, map_sum,
       MvPolynomial.ext_iff, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sum,
       FunLike.coe_add, FunLike.coe_sum, Pi.add_apply, MvPolynomial.coeff_monomial,
-      Finset.sum_apply, sum_ite_eq', mem_sdiff, mem_singleton, AddMonoidAlgebra.coeff_zero,
+      Finset.sum_apply, sum_ite_eq, mem_sdiff, mem_singleton, AddMonoidAlgebra.coeff_zero,
       FunLike.coe_zero, Pi.zero_apply, not_forall, MvPolynomial.algebraMap_eq,
       MvPolynomial.coeff_C_mul]
     exact ⟨⟨k, by simp⟩, by grind⟩)

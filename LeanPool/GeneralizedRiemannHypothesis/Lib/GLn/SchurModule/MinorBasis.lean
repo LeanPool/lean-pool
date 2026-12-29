@@ -52,7 +52,7 @@ lemma PolyRep.exists_minorProduct_basis {Φ J m} [Finite m] [Fintype J] c τ h :
       sum, degree_le_iff, not_imp_comm]
     ⟨.of_ker _ fun a _ ↦ by_contra fun H ↦ ?_, wellFounded_lt.onFun (f := columnOrder.toSyn ∘
     columnOrder.degree ∘ rowExpansion y).fix fun f ih hf ↦ ?_⟩, @fun S t ↦
-    rec (nomatch ·.2 y) fun N _ f x ↦ ?_
+    rec (nomatch ·.invFun y) fun N _ f x ↦ ?_
   · have ⟨x, hx⟩ := a.splitSupport.exists_max_image (columnOrder.toSyn ·) (by simpa [splitSupport])
     simp_all [← (HasLeadingTerm.sum (L · _) _ (by grind) (absurd hx.1)).2, ← map_sum, sigma_sum,
       linearIndependent_iff, mem_splitSupport_iff_ne_zero, linearCombination_apply]
@@ -74,8 +74,8 @@ lemma PolyRep.exists_minorProduct_basis {Φ J m} [Finite m] [Fintype J] c τ h :
           .inl (W γ _ _ (.optionSubtype _ ⟨(finSuccEquiv' _).symm.trans f, f.right_inv _⟩) (x ·))
     all_goals
       repeat simp only [Antitone, FunLike.coe_zero, Pi.zero_apply, Std.le_refl, implies_true,
-        columnWeight, curry_apply, coe_finsetSum, Finset.sum_apply, single_apply, Prod.mk.injEq,
-        ite_and, sum_ite_irrel, Finset.sum_ite_eq', mem_range, sum_const_zero]
+        columnWeight, curry_apply, FunLike.coe_sum, Finset.sum_apply, single_apply, Prod.mk.injEq,
+        ite_and, sum_ite_irrel, Finset.sum_ite_eq, mem_range, sum_const_zero]
     bound
 termination_by Nat.card m
 decreasing_by

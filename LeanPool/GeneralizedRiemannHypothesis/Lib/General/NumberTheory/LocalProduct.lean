@@ -31,8 +31,9 @@ open Valued
 
 noncomputable instance :
   SemilocalField (LocProd P) := by refine ⟨.copy (⨅ i, v.integer.comap (Pi.evalRingHom _ i)) _
-  (by aesop), MulEquiv.piUnits.symm (uniformizer ·.1), (Subring.copy_eq ..).ge ?_, isCompact_univ_pi
-  (isCompact_LocInt ·.1), (MeasureTheory.volume_pi_pi _).trans ?_, isOpen_set_pi ?_ fun _ _ ↦
+  (by aesop), MulEquiv.piUnits.symm (uniformizer ·.val), (Subring.copy_eq ..).ge ?_,
+  isCompact_univ_pi
+  (isCompact_LocInt ·.val), (MeasureTheory.volume_pi_pi _).trans ?_, isOpen_set_pi ?_ fun _ _ ↦
   isOpen_integer _, tendsto_pi_nhds.2 fun _ ↦ tendsto_zero_pow_of_v_lt_one ?_, fun _ _ ↦ by
   simpa [funext_iff, Classical.skolem, forall_and] using! fun _ ↦
   isValuationPair_valuationSubring (LocInt _) ..⟩ <;> simp +decide [v.mem_integer_iff]

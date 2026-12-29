@@ -95,8 +95,8 @@ lemma lintegral_gauss_sum_le_idealZeta {E : _} [Field E] [CMType E]
     ((AddMonoidHom.mul.compr₂ (coeHom.compAddChar (ψf E)).toAddMonoidHom).compl₂ (Ô E).subtype)
   setLIntegral_univ _ ▸ lintegral_le_idealZeta_mul hμ (fun I ↦ ⋃ χ :
     AddChar (_ ⧸ I.toAddSubgroup) ℂ, (-(ξ ·.1
-    ·).invFun (χ ·) + ·) ⁻¹' codifferent E 1) (.of_forall fun b _ ↦ let K :=
-    ξ.ker.comap (.mul b.val)
+    ·).invFun (χ ·) + ·) ⁻¹' codifferent E 1) (.of_forall fun b _ ↦
+    let K := ξ.ker.comap (.mul b.val)
     have k := K.isOpen_of_zero_mem_interior ⟨_, ⟨isOpen_Ô.preimage (continuous_const_mul _),
       fun r h ↦ AddMonoidHom.ext (congr($(ψf_of_mem <| mul_mem h ·.2).1))⟩, by simp⟩
     have p := isCompact_Ô.relIndex_ne_zero_add k

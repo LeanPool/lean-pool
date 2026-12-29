@@ -194,7 +194,7 @@ lemma Lift.exists_tameChart {p e} [hp : ThePrime p] [Γ : GroupOverGp p] (hj : F
       fun s i ↦
     ⟨@.mk _ _
     _ ⟨c, .comap toGp U, U.index_comap_of_surjective hj ▸ .of_dvd_left (IsPGroup.exists_card_dvd_pow
-    (⟨1, ·.ind fun g ↦ by simpa [← QuotientGroup.mk_pow, pow_mul] using Pe (K.2 fun
+    (⟨1, ·.inductionOn fun g ↦ by simpa [← QuotientGroup.mk_pow, pow_mul] using Pe (K.2 fun
     _ e ↦ by simp [Function.Commute.iterate_eq_of_map_eq (map_pow g · _) _ (exists_apply_eq_pow n e
     g).choose_spec, pow_right_comm, pow_eq_pow_of_modEq ((Nat.modEq_sub NeZero.one_le).pow _)
     e])⟩)).choose_spec (.pow_left _ (hp.out.coprime_iff_not_dvd.2 (hp.out.not_dvd_mul hf n)).symm),
@@ -275,7 +275,7 @@ private lemma longGap_exponents_le {a t J η V b β βt W G : ℕ} {N u : ℤ} {
       -u ≤ (if 0 < base then o else 0) + ↑(A a) := by
   classical
   dsimp only
-  grind (splits := 15)
+  grind
 
 omit hs hz hy hδ h₈ hX hκ hK in
 private lemma longGap_paired_exponents {a t J η b β V W : ℕ} {u v : ℤ}
@@ -301,7 +301,7 @@ private lemma longGap_paired_exponents {a t J η b β V W : ℕ} {u v : ℤ}
       (shift - o < w₁ ∧ shift - o < if a < t + (J + 1) then 0 else w₂) := by
   classical
   dsimp only
-  grind (splits := 15)
+  grind
 
 include hW hη hU
 
@@ -392,9 +392,9 @@ lemma SidePairing.scaledCupBounds_of_cut_windows (hd : ∀ i, s i + W ≤ p * n)
       | solve
         | have localWindows := hU (f a)
           clear hU
-          grind (splits := 15)
+          grind
       | omega
-      | grind (splits := 15)
+      | grind
   refine h.scaledCupBounds_of_points_at_cuts _ _ l (by grind [IsLeast, lowerBounds]) fun i e ↦
     ⟨pt 1 ?_ e, Int.units_ne_iff_eq_neg.eq ▸ pt (-1) ?_ e, pointsOver_nonempty_of_killsCokernel
     (killsCokernel_at_cut hX hκ hδ h₈ hs hy hK hz ?_ i e) 1, ?_⟩ <;>

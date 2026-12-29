@@ -54,13 +54,13 @@ lemma exists_isCoincidenceSet [IsAlgClosed k] [hX : IsSepFunctor X] (h : ∀ x,
   have : (RingHom.ker φ.hom).IsPrime := RingHom.ker_isPrime φ.hom
   obtain ⟨p, minimal, belowKer⟩ := exists_minimalPrimes_le ((hJ (a i).point K φ).mp coincident)
   have tangent (v : (a i).R →ₐ[k] k[ε]) (_ : ∀ r, (v r).fst = o minimal.isPrime.ne_top' r)
-      (hv : J (a i).point ≤ RingHom.ker v) (r : (a i).R) : (v r).snd = 0 := by
+      (hv : J (a i).point ≤ RingHom.ker v.toRingHom) (r : (a i).R) : (v r).snd = 0 := by
     have constantTangent := (a i).eq_comp_of_map_point_eq _
       (h _ ((hJ (a i).point _ (ofHom v)).mpr hv))
     exact congr(($constantTangent r).2)
   obtain ⟨b, hb, nonzero⟩ := exists_mem_colon_of_tangent (k := k) rfl
     (minimal.le.trans (j minimal.isPrime.ne_top')) tangent
-  have kerLe : RingHom.ker (o minimal.isPrime.ne_top') ≤ p := fun r hr ↦
+  have kerLe : RingHom.ker (o minimal.isPrime.ne_top').toRingHom ≤ p := fun r hr ↦
     (minimal.isPrime.mem_or_mem (minimal.le (Submodule.mem_colon.mp hb r hr))).resolve_left
       fun bMem ↦ nonzero (RingHom.mem_ker.mp (j minimal.isPrime.ne_top' bMem))
   obtain rfl : φ = ofHom (o minimal.isPrime.ne_top') ≫ structureMap :=

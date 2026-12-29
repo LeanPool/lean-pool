@@ -44,8 +44,8 @@ lemma exists_primitive_relation {Y ι} [Fact ℓ.Prime] [AddCommGroup Y] [Fintyp
   by_contra! ⟨_, H⟩
   have := (index_map_eq (.pi ⊤ fun _ ↦ range (ℓ • .id _)) (mk' (fun n ↦ (mk' (p · ⬝ᵥ n) (by simp), n
     ∘ t)) (by aesop)).rangeRestrict_surjective fun n e i _ ↦ ((@isUnit_natCast_iff_not_dvd_pow ℓ _
-    (n i).val Fact.out hr).not_left.1 (by simp [H n (congr($e.1.1 ·))
-    (congr($e.1.2 ·))])).natCast.imp (by aesop)).ge.trans ((index_antitone (by
+    (n i).val Fact.out hr).not_left.1 (by simp [H n (congr($(e).val.1 ·))
+    (congr($(e).val.2 ·))])).natCast.imp (by aesop)).ge.trans ((index_antitone (by
     rintro _ ⟨⟨_, n, ⟨⟩⟩, ⟨⟩⟩; use ℓ • n, by tauto, map_nsmul ..)).trans (index_range (f := ℓ • .id
     _).trans_le (Nat.card_le_card_of_injective (fun x ↦
     ((ofZMod _).comp (QuotientAddGroup.lift (range (ℓ • .id _))
@@ -130,7 +130,7 @@ def IsShortExact (ι : M.Hom N) (π : N.Hom P) := (⇑ι).Injective ∧ (⇑ι).
 
 lemma IsShortExact.restrictAlong {G} [Group G] [TopologicalSpace G] {ι : M.Hom N} {π : N.Hom P} (φ :
   G →ₜ* Γ) : IsShortExact ι π → (M.restrictAlong φ).IsShortExact (N := N.restrictAlong φ) (P :=
-  P.restrictAlong φ) ⟨_, (ι.2 <| φ ·)⟩ ⟨_, (π.2 <| φ ·)⟩ := _root_.id
+  P.restrictAlong φ) ⟨_, (ι.isIntertwining' <| φ ·)⟩ ⟨_, (π.isIntertwining' <| φ ·)⟩ := _root_.id
 
 /-- A Γ-stable R-submodule W of a discrete Γ-module A, as a discrete Γ-module with the
 restricted action. -/

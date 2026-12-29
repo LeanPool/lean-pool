@@ -85,11 +85,12 @@ lemma etale_polyEval_iff [FiniteType k R] : (polyEval x).Etale ↔ ∀ ⦃A B⦄
   (∀ i, π (b i) = ζ (x i)) → ∃! s, s ≫ π = ζ ∧ ∀ i, s (x i) = b i := have E := aeval_X x
   ⟨fun v A B π ⟨l, h⟩ ζ b hb ↦ by
   algebraize [polyEval x, polyEval b, polyEval (π ∘ b)]
-  have e := FormallySmooth.liftOfSurjective_apply ⟨_, (funext hb ▸ comp_aeval_apply _ ζ.hom' :)⟩
-    ⟨_, comp_aeval_apply _ _⟩ l ⟨2, h⟩
+  have e := FormallySmooth.liftOfSurjective_apply
+    { toRingHom := _, commutes' := (funext hb ▸ comp_aeval_apply _ ζ.hom' :) }
+    { toRingHom := _, commutes' := comp_aeval_apply _ _ } l ⟨2, h⟩
   exact ⟨ofHom (.restrictScalars ..), ⟨hom_ext (ext e), (by erw [← E ·, AlgHom.commutes, aeval_X])⟩,
     fun t ⟨p, q⟩ ↦ congr(ofHom ⟨$(ext' _ ⟨2, h⟩ ⟨_, (funext q ▸ comp_aeval_apply _ _ :)⟩ _
-    (e · ▸ congr($p _))), _⟩)⟩, fun h ↦ let := (polyEval x).toAlgebra
+    (e · ▸ congr($p _))), _, _⟩)⟩, fun h ↦ let := (polyEval x).toAlgebra
     ⟨.iff_comp_bijective.2 fun _ _ j I i ↦ .of_existsUnique _ fun ζ ↦ by
   algebraize [j.algebraMap.comp C]
   exact (h (ofHom (mkₐ ..)) ⟨exists_rep, I.mk_ker ▸ i⟩ (ofHom (.restrictScalars ..)) _

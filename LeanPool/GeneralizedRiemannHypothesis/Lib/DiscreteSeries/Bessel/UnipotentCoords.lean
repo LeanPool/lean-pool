@@ -144,7 +144,7 @@ lemma lintegral_bruhat_coords {n f} (hf : Measurable f) : ∫⁻ c : Fin n → �
     apply lintegral_congr_ae ((ae_ne _ 0).mono fun c _ ↦ .symm ?_)
     erw [lintegral_eq_det_mul (c • 1), lintegral_lintegral_swap, lintegral_eq_det_mul
       (c • 1), lintegral_lintegral, ← funext fun u ↦ lintegral_add_left_eq_self _
-      (u.val · • c • u.2), lintegral_lintegral_swap, ← ih]
+      (u.1 · • c • u.2), lintegral_lintegral_swap, ← ih]
     focus
       simp [consEquiv, prod_univ_succ, ← lintegral_const_mul']
       ring_nf

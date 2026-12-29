@@ -107,7 +107,8 @@ lemma IdealFamily.isDetectedAtPoints_of_proper (I : IdealFamily _) [InvertsPrime
       ⟨(⟨$(baseChangeOf.ext f.map_val f.hom.hom.hom'.commutes'), _⟩, _), _⟩) }
   have t c := Comparison.HasUnivPoints.isBijective (u :=
     u c) fun T y ↦ let : Algebra A T.obj := y.val.1.val.val.2.down.hom'.toAlgebra
-    ⟨.mk (obj := ⟨_, T.property⟩) _, ⟨⟨⟨CommAlgCat.ofHom ⟨_, (congr($(y.2).1.1 ·).symm)⟩⟩⟩,
+    ⟨.mk (obj := ⟨_, T.property⟩) _, ⟨⟨⟨CommAlgCat.ofHom
+        { toRingHom := _, commutes' := (congr($(y.2).1.1 ·).symm) }⟩⟩,
         y.val.1.property⟩,
       𝟙 T, .symm
       (Functor.map_id_apply ..), fun _ _ f k ↦

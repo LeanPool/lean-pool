@@ -154,7 +154,7 @@ lemma gridSigns_eq_one (h : D.m ≤ j) : D.gridSigns z 0 i j = 1 :=
 lemma hasGap_gridParam z i j (o := 0) (H : o = 0 ∨ i = 0 := by simp) : (D.gridParam z o i j
   τ).HasGap D.h := by constructor <;> norm_cast <;> push_cast [typevec,
   le_abs, reindex_equiv D.gridBlockEquiv.symm, Sum.forall,
-  Int.even_iff] <;> grind -ring (splits := 60) [D.card_gridIndex_mod_two z i j, D.w_add_gap_le τ 0]
+  Int.even_iff] <;> grind -ring [D.card_gridIndex_mod_two z i j, D.w_add_gap_le τ 0]
 
 /-- At the node (m, m) the negated parameter of one grid and the parameter of the other interlace:
 for each x the numbers of entries above x differ by 0 or 1. -/
@@ -176,7 +176,7 @@ lemma gridParam_interlace x : (#{j | x < -D.gridParam true 0 D.m D.m τ j} - #{i
   rw [(by grind : D.r = D.k - 1 + D.m)]; induction D.m
   · simp +contextual [rowParameter, ↓← Nat.lt_sub_iff_add_lt, ← mem_range, mul_sub, -neg_sub,
       C]; grind
-  grind -ring -funext (splits := 40)
+  grind -ring -funext
 
 lemma abs_gridParam_le : i ≤ D.m → j ≤ D.m → ∀ x, |D.gridParam z 0 i j τ x| ≤ ⌈20 * D.b⌉₊ := by
   have : 10 * D.w (2 * D.m) τ ≤ ⌈20 * D.b⌉₊ := by rify; grind [Nat.le_ceil, w_le_two_mul_b]

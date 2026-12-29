@@ -44,7 +44,7 @@ lemma isotropicFramePair_mulVec_eq_zero_iff {t} :
   rw [LinearMap.mem_ker, mulVecLin_apply, rows, ← U.form_mul_inv_eq γ, ← mulVec_mulVec]
   simp [-mulVec_mulVec, splitGram_mulVec, funext_iff]
 
-attribute [local simp ↓] SetLike.mem_coe
+attribute [local simp↓] SetLike.mem_coe
 
 lemma mem_link {p} : p ∈ link γ ↔ ∃ a, (γ.val.val *ᵥ (a ⊕ᵥ (p ∘ inr ⊕ᵥ 0))) ∘ inr =
     p ∘ inl ⊕ᵥ 0 := by

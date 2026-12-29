@@ -181,7 +181,8 @@ lemma map_mul_volume : volume.map (u.val * ·) = (P.md u)⁻¹ • volume := by
 
 /-- For a unit u with ū = u, the image of the Haar measure ν on the skew elements under
 multiplication by u (written as the skew projection of τuβ) is md(u)^{−1/2} ν. -/
-lemma map_skewMeasure_mul_unit (h : star u.val = u) : skewMeasure.map (skewPart <| P.τ * u * ·.1) =
+lemma map_skewMeasure_mul_unit (h : star u.val = u) : skewMeasure.map (skewPart <| P.τ * u *
+    ·.val) =
   (P.md u ^ (2⁻¹ : ℝ))⁻¹ • skewMeasure := by
   ext
   apply rpow_left_injective two_ne_zero

@@ -306,7 +306,7 @@ abbrev underlyingSet := forget (CommAlg OC) ⋙ uliftFunctor
 applies f, then multiplies by the k-th power of a ↦ (ε^a)^♯. -/
 def rootSystems : TimesBNat (CommAlg OC) ⥤ Type 1 := by refine ⟨(ULift <| _ →* ·.1), fun f ↦
   ↾(⟨((algebraMap ..).1.comp (untilt.comp epsNonneg) * ·)^[f.2.toAdd] <|
-      .comp f.toRingHom.hom ·.1⟩),
+      .comp f.1.hom ·.1⟩),
   ?_, ?_⟩ <;> intros <;> ext <;> simp [id_as_one, comp_as_mul, @toAdd_mul ℕ, pow_add]; ring
 
 /-- The natural map, on O_C-algebras times Bℕ, sending a character ℚ≥0 → A to its value at 1. -/

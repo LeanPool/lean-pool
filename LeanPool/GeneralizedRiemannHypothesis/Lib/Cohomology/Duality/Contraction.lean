@@ -504,7 +504,8 @@ lemma TestOver.exists_quotient (B : TestOver A)
 the constant s(P) along every map c → d making a invertible. -/
 lemma exists_locConst_eq_const {c} (s : locConstAlong g c) P : ∃ a ∉ P.asIdeal, ∀ d f,
   IsUnit ((ringOf g).map (Y := d) f a) →
-  (locConstAlong g).map f s = ⟨.const _ (s.down.toFun P)⟩ := have ⟨_, e⟩ :=
+  (locConstAlong g).map f s = ⟨.const _ (s.down.toFun P)⟩ :=
+    have ⟨_, e⟩ :=
       s.down.isLocallyConstant {_}
   (Set.not_subset.1 (e.le · rfl)).imp fun _ h ↦ ⟨h.2, fun _ _ u ↦
                congr(⟨⟨$(funext (of_not_not <| mt (e.ge · h.1) <| ·.1.notMem_of_isUnit u)), _⟩⟩)⟩

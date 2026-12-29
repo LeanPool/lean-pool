@@ -95,7 +95,8 @@ lemma cokerKerIndex_mul_of_exact (hf : Injective f) (h : Exact f g) (hg : Surjec
   have h_factor : (l : End ℤ B) = β ∘ₗ α := by aesop
   -- Write `l = snd ∘ (f, l)` on `A`: both indices compare `B × 0` with `ker ψ` inside `B × A`.
   have idx_α : cokerKerIndex (l : End ℤ A) = cokerKerIndex α := by
-    rw [← snd_prod f (l : End ℤ A), (cokerKerIndex_comp (f.prod (l : End ℤ A)) (snd ℤ B A)).left,
+    rw [← LinearMap.snd_comp_prod f (l : End ℤ A),
+      (cokerKerIndex_comp (f.prod (l : End ℤ A)) (snd ℤ B A)).left,
       (cokerKerIndex_comp (inl ℤ B A) ψ.rangeRestrict).left]
     simp_all [α, exact_iff, range_inl, ← ker_eq_bot, sup_comm, inf_comm]
   -- Write `l = coprod (-g) l ∘ inr` on `C`: both compare `0 × C` with `range ψ` in `B × C`.

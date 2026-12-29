@@ -173,8 +173,9 @@ ring S. -/
 abbrev ringFunctor := algFunctor ⋙ forget₂ _ CommRingCat
 
 /-- The functor from p-adic tests to commutative O^♭-algebras sending a test S to its tilt S^♭. -/
-def tilt : PadicTest ⥤ CommAlg OFlat := ⟨_, fun f ↦ ofHom ⟨_, (f.comp_algebraMap ▸ tiltMap_comp
-  _ _ · |>.symm)⟩, by intro; ext; apply tiltMap_id, by intros; ext; apply tiltMap_comp⟩
+def tilt : PadicTest ⥤ CommAlg OFlat := ⟨_, fun f ↦ ofHom
+  { toRingHom := _, commutes' := (f.comp_algebraMap ▸ tiltMap_comp _ _ · |>.symm) }, by
+  intro; ext; apply tiltMap_id, by intros; ext; apply tiltMap_comp⟩
 
 end PadicTest
 
@@ -183,7 +184,8 @@ open PadicTest Int PrimeSpectrum Function Module LinearMap Flat Ainf AlgebraTens
 
 /-- The functor sending a commutative S-algebra to its p-adic completion. -/
 def algCompletion : CommAlg S ⥤ CommAlg S := by
-  refine ⟨_, (ofHom ⟨adicMap (I := span {↑p}) ·.hom.1 (by simp), ?_⟩), ?_, ?_⟩ <;> intros <;>
+  refine ⟨_, (ofHom { toRingHom := adicMap (I := span {↑p}) ·.hom.toRingHom (by
+      simp), commutes' := ?_ }), ?_, ?_⟩ <;> intros <;>
     (try ext x : 2; cases x using induction_on) <;> apply ext_evalₐ <;> simp
 
 variable {p S}
@@ -236,7 +238,8 @@ such that, for every prime q, f(x) and x(q) have the same image in the localisat
 lemma exists_ringHom_of_locallyConstant : ∃ f : LocallyConstant (PrimeSpectrum S) M →+* S, ∀ x q,
   algebraMap _
   (Localization.AtPrime q.asIdeal) (f x) = algebraMap _ _ (x q) := let e := globalSectionsIso S
-  ⟨e.inv.hom'.comp (.codRestrict (.pi ((algebraMap M (Localization _)).comp <| evalRingHom ·.1))
+  ⟨e.inv.hom'.comp (.codRestrict
+  (.pi ((algebraMap M (Localization _)).comp <| FunLike.evalRingHom _ ·.1))
   (sectionsSubalgebra ..) fun x ↦ (⟨⟨_, x.2 {x ·.1}⟩, rfl, default, _, 1, (⟨_, congrArg (algebraMap
   ..) ·.2⟩)⟩)), fun _ q ↦ congrArg (·.1 ⟨q, ⟨⟩⟩) (e.inv_hom_id_apply _)⟩
 

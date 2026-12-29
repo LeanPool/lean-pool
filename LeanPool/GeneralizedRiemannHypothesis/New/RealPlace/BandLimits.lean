@@ -18,6 +18,8 @@ This file: Band limits and energy bound for cut Bessel function at a real place.
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix MeasureTheory Measure Fintype Real ENNReal InnerProductSpace Finset IsCutBessel Function
   Norms.L2Operator Level Gauge Filter Topology Place
 variable {𝔰 : Shape} {s I} [Fintype I] {rep ρ b n} {F W : C(𝔰.G₁, EuclideanSpace ℂ I)}

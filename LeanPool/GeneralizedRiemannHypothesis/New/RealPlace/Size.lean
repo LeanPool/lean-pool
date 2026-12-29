@@ -154,7 +154,8 @@ lemma hasMatSize_one_sub_inv [IsHermUnit T.splitGram]
   fun w ⟨e, m, n⟩ ↦ ⟨u *ᵥ w, by grind [unitriGroup_mulVec_dual (unipotentBelow_le_unitriGroup hu)
   .refl], fun k ↦ by
   simpa using (sub_mem_ofSize (mem_ofSize_mono (m k)) (S.mul_mem_ofSize hr.2 (n k))),
-  (mem_ofSize_mono <| by simpa using S.4.1.2 <| n ·)⟩) (fun k e ↦ adjoint_apply_mem_ofSize
+  (mem_ofSize_mono <| by simpa using S.neg_star_mem_ofSize.1.2 <| n ·)⟩) (fun k e ↦
+  adjoint_apply_mem_ofSize
   (by simp [*, ← inverse_star_unit, ← U.form_mul_inv_eq]) i k fun n l ↦
   (row_mem_ofSize_of_dual_frame n h (fun m _ ↦ by simp [mem_unipotentBelow.1 hu n m (by grind
   [splitGram_eq_ite_oppositeIndex, oppositeIndex_spec, -Sum])]) j · (by lia))) j k (by lia))

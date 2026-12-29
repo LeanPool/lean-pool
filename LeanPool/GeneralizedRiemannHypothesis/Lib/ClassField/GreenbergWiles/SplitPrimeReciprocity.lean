@@ -138,7 +138,7 @@ lemma SplitPlaces.power_residue_reciprocity (γ : ι → G) (hγ : ∀ i, IsTame
       have hg : g = 1 :=
         (eq_one_or_isComplexConj stabilizes).resolve_right (·.false_of_isTotallyComplex)
       simp [hg, Z X 1 (by simp)])).choose_spec.1, fun i ↦
-      congr(∑ δ, V.ρ _ ($(.trans (by exact δ.ind (by simp [(eq_one_iff
+      congr(∑ δ, V.ρ _ ($(.trans (by exact δ.inductionOn (by simp [(eq_one_iff
       _).2, d, X])) ((n (i, δ) x).trans (by rw [← valuations _ (S.level_notMem _),
       Finset.prod_eq_single (i, δ)] <;> simp +contextual [v, S.v_injective.ne, eq_comm]))) • a))⟩⟩
   have T y (g : Q) (e : g.val • y = y) := by simpa [*] using p.2.1 g y

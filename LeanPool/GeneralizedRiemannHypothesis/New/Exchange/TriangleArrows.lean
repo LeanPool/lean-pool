@@ -26,6 +26,8 @@ This file: The lifts and descents of the data form a triangle with two laws. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap

@@ -443,8 +443,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
   obtain ⟨rfl, _, ⟨ρ, hρ, hρ'⟩, hl, hv, hpl, hl', ⟨⟩⟩ := hW, T.finite_residueField,
     exists_reps_integralAbove (K := D.columnLevel 0) p, L.star_ne a,
     L.maxCompactAt_le_columnLevel a, L.p_mem a, L.valuation_p a, id big
-  have hP {β} : j l (d⁻¹ * jw β * d) ∈ Kw .. ↔ β ∈ P :=
-    parahoric_conj_local_iff q hl' β
+  have hP {β} : j l (d⁻¹ * jw β * d) ∈ Kw .. ↔ β ∈ P := parahoric_conj_local_iff q hl' β
   choose ψ hψ using fun {τ b} (h : ite (τ ∈ D.tops) D.a 0 = b) ↦ schur_one_row_eq_symPowMatrix (k :=
     D.κ τ) (a := b) q.symm (by simp [↓card_X, n]; omega) (by grind only [card_X, κ, n])
   have hj v γ : ((stdSpace ..).embFin γ).atPlace v =
@@ -483,8 +482,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     rw [← hj v (γ b), H b]
     simp only [map_mul, map_inv, supported, mul_one]
     exact mul_mem (mul_mem (r1 _ v hpv) (inv_mem (hKw (u b) v))) (inv_mem (r1 _ v hpv))
-  have integralOtherWeight b (τ : Subtype (¬Q ·)) (top : ↑τ ∈ D.tops) :
-      (γ b).val ∈
+  have integralOtherWeight b (τ : Subtype (¬Q ·)) (top : ↑τ ∈ D.tops) : (γ b).val ∈
         intGL _ ((placeOfEmb (weightEmbedding ιₚ (τ.val : D.Φ))).valuation
             D.E).valuationSubring.toSubring :=
       by
@@ -518,8 +516,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     exact fun i ↦ (F c i).property
   · simp [finrank_levelSpace_smoothFormRep D.classAut_columnLevel_eq_bot]
   · simp_intro b b' h
-    have coset : transposeGL (g b)⁻¹ * (transposeGL (g b')⁻¹)⁻¹ ∈ P :=
-      QuotientGroup.eq.1 h.2
+    have coset : transposeGL (g b)⁻¹ * (transposeGL (g b')⁻¹)⁻¹ ∈ P := QuotientGroup.eq.1 h.2
     have transpose (u : GL (Fin D.k) _) : invTransposeGL (jw (transposeGL u⁻¹)) = jw u := by
       ext i j
       rfl
@@ -529,8 +526,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
       have inverse := (invTransposeGL_mem_intGL _).2 (hM.1 member)
       apply hM.2
       simpa only [map_mul, map_inv, diagonal, inv_inv, transpose] using inverse
-    have localImage (β : GL (Fin D.k) _) : j l (jw β) ∈ Kw (D.X 0) l :=
-      hw'.2 ⟨β, rfl⟩
+    have localImage (β : GL (Fin D.k) _) : j l (jw β) ∈ Kw (D.X 0) l := hw'.2 ⟨β, rfl⟩
     have marked : j l ((γ b * (γ b')⁻¹).val) ∈ Kw (D.X 0) l := by
       have product : (γ b * (γ b')⁻¹).val =
           jw b.2.out * (d * jw (g b * (g b')⁻¹) * d⁻¹) * jw b'.2.out⁻¹ := by
@@ -558,8 +554,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
       simp only [Subgroup.coe_mul, InvMemClass.coe_inv, map_mul, map_inv, H b, H b',
         trivial, mul_one, h.1]
       group
-    have belonging : product ∈ D.columnLevel 0 :=
-      (mul_mem_cancel_right transition.property).1
+    have belonging : product ∈ D.columnLevel 0 := (mul_mem_cancel_right transition.property).1
         (hv ⟨(mem_Kf_iff_of_supportedOn support).2 (by simpa using integral), support⟩)
     obtain ⟨sameClass, samePart⟩ :=
       eq_and_eq_one_of_doubleCoset_rep hρ (fun η hη ↦ (map_eq_one_iff _ Fact.out).1 <|
@@ -599,8 +594,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
   simp only [support, one_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
     Function.comp_apply, Submodule.coe_sum, mul_sum, map_sum, map_mul]
   refine Finset.sum_congr rfl fun b _ ↦ ?_
-  change (p : ℂ) ^ markExponent l *
-    (f F).val.val (ρ x * atSplit hl (δ x b.out)) i = _
+  change (p : ℂ) ^ markExponent l * (f F).val.val (ρ x * atSplit hl (δ x b.out)) i = _
   have translate : ρ x * atSplit hl (δ x b.out) =
       (stdSpace ..).embFin (γ (x, b)) * ρ (o (x, b)) * u (x, b) := G (x, b)
   rw [translate]

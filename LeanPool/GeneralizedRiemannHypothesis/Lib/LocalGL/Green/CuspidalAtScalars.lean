@@ -49,7 +49,7 @@ lemma moebius_and_greenCuspidal_lsmul η : let N : ℂ[X] := nodal (range (finra
   intro N g; have := @finite_of_finite k V
   let S (W : StableSubspace g) : Submodule F V := ⟨W.val.toAddSubmonoid,
       fun c _ ↦ (z.exists_eq_aeval'
-    c).choose_spec ▸ (aeval_apply_smul_mem_of_le_comap' · _ _ W.2)⟩
+    c).choose_spec ▸ (aeval_apply_smul_mem_of_le_comap' · _ _ W.property)⟩
   rw [← Hall.one_mul moebius, (eq_of_degree_sub_lt_of_eval_index_eq _ (Nat.cast_injective.comp
     (Nat.pow_right_injective Finite.one_lt_card)).injOn ((degree_lt_iff_coeff_zero ..).2
     fun n h ↦ ?_) fun j h ↦ (eval_nodal_at_node h).trans ?_ : N = ∑ W, monomial (finrank F (S W))

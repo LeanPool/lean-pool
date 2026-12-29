@@ -78,7 +78,7 @@ variable {c τ h x} (S) [CommRing S] (I : ColouredTableau c τ h)
 
 /-- For a coloured column filling I, the polynomial over S that is the product over columns j of
 the minor with rows I_j on the first h_j columns. -/
-def minorProduct := ∏ j, minor S (I j · |>.1)
+def minorProduct := ∏ j, minor S (I j · |>.val)
 
 attribute [local simp] columnWeight minor Finsupp.le_def sum_range_succ det_apply'
   prod_pow_eq_pow_sum
@@ -104,8 +104,9 @@ lemma exists_bordering h (H : γ ∈ interlacing ((columnWeight τ h).curry (c x
   K)) γ (minorProduct R I)) ∧ ∀ y : m → ℂ, ∏ j, ∏ s, y (K j s) = y x ^ degree γ * ∏ j, ∏ s,
   y (I j s) := by
   simp only [interlacing, columnWeight, mem_Icc, _root_.zero_le, Finsupp.le_def, coe_tsub,
-    Pi.sub_apply, curry_apply, coe_finsetSum, Finset.sum_apply, Finsupp.single_apply, Prod.mk.injEq,
-    ite_and, sum_ite_irrel, Finset.sum_ite_eq', mem_range, sum_const_zero, sum_ite, sum_const_nat,
+    Pi.sub_apply, curry_apply, FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply,
+    Prod.mk.injEq,
+    ite_and, sum_ite_irrel, Finset.sum_ite_eq, mem_range, sum_const_zero, sum_ite, sum_const_nat,
     mul_one, add_zero, comapDomain_apply, Nat.succ_eq_add_one, true_and] at H
   choose S _ a using (exists_subset_card_eq <| H · |>.trans (le_card_sdiff ..))
   let e j := ite (∀ i, j ∉ S i) 0 1
@@ -121,7 +122,7 @@ lemma exists_bordering h (H : γ ∈ interlacing ((columnWeight τ h).curry (c x
   · erw [map_prod]; refine .prod fun j ↦ ?_; dsimp +instances; rcases h : e j with _ | ⟨⟨⟩⟩ <;>
       [convert HasLeadingTerm.of_monomial; convert HasLeadingTerm.sum (t := univ) (fun s ↦
       @.of_monomial (MatrixPoly _ R) _ (single s.val 1) ((-1) ^ (k j + s.val) * det
-      (of (X ⟨I j · |>.1, s.succAbove ·⟩)))) (last _) (by grind [columnOrder_lt_of_eq_above (k
+      (of (X ⟨I j · |>.val, s.succAbove ·⟩)))) (last _) (by grind [columnOrder_lt_of_eq_above (k
       j)]); lia] <;> simp [rowExpansion, (I ..).val.property, ↓det_succ_row' _ (last _),
       monomial_eq]; ac_rfl
 

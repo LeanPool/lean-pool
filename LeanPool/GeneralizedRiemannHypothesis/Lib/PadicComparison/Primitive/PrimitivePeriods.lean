@@ -50,10 +50,13 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
       fun _ ↦ ModuleCat.hom_ext (tmul_ext fun _ _ ↦ rfl)
   let j : Θ ⋙ _ ⟶ (oFlatLocConst ⋙ wittFunctor ⋙ algBaseChange S) ⋙ 𝟭
     _ := open Algebra.TensorProduct in (baseChangeTranspose ..).invFun
-    (.mk fun _ ↦ ConcreteCategory.ofHom ⟨includeRight.toRingHom.comp (map includeRight.toRingHom),
-        fun z ↦ .trans
-    (congrArg (tmul _ 1) (ext fun _ ↦ (includeRight.commutes' _).trans (congrArg _ (cast_id ..))))
-    ((includeRight.commutes' _).trans congr($(IsScalarTower.algebraMap_eq ..) z ⊗ₜ 1).symm)⟩)
+    (.mk fun _ ↦ ConcreteCategory.ofHom
+      { toRingHom := includeRight.toRingHom.comp (map includeRight.toRingHom)
+        commutes' := fun z ↦ .trans
+          (congrArg (tmul _ 1)
+            (ext fun _ ↦ (includeRight.commutes' _).trans (congrArg _ (cast_id ..))))
+          ((includeRight.commutes' _).trans
+            congr($(IsScalarTower.algebraMap_eq ..) z ⊗ₜ 1).symm) })
   let o : 𝟭 TestRing ⋙ asModules Θ ⋙ tensorWith S S ⟶ asModules (oFlatLocConst ⋙ periodAlg S) :=
     whiskerRight (j ≫ whiskerLeft (oFlatLocConst ⋙ wittFunctor ⋙ algBaseChange S)
       (algCompletion.of S p)) (asModules (𝟭 (CommAlg S)))

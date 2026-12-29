@@ -19,6 +19,8 @@ This file: Theta lift on forms: equivariance, adjoint, matched real data lift ty
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 

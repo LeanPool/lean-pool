@@ -80,7 +80,7 @@ lemma QZChar.sup_le_ker_abelianLift_artinMap n χ (hc : ∀ {c}, IsComplexConj c
   idelesUnitOff S ≤ (abelianLift χ).ker.comap (artinMap Γ) :=
   sup_le (range_subset_iff.2 (char_artinMap_principalIdele_eq_one _ · @hc)) fun _ a ↦
   .trans (abelianLift_artinMap_eq_finprod ..) (finprod_eq_one_of_forall_eq_one fun v ↦ by_cases
-  (mem_iInf.1 a.val ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
+  (mem_iInf.1 a.1 ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
   (((v.isPlaceOver_placeOver.range_abelianLift_artinAt χ).le ⟨_, rfl⟩).elim fun _ ⟨k, e⟩ ↦ e ▸ h _
   ‹_› _ k)) ((v.isPlaceOver_placeOver.artinAt_units_trivial_iff_unramified χ).2 (h' _ ‹_›) _ <|
   mem_idelesUnitOff.1 a.2 _ ·))
@@ -176,11 +176,12 @@ lemma exists_kummer_chars {n : ℕ} [NeZero n] (e : ∀ g : Γ, cycCharMod Ω n 
     (P _ (artinMap_surjective Γ · |>.elim fun y ↦
     (by simpa [·, neg_add_eq_zero, o, ofZMod_injective.eq_iff] using congr($E <| .ofMul y))))))
     ((card_hom_QZ _).trans_le (le_of_mul_le_mul_left (((divisor_le d).trans
-    (by grw [q.2, p.2, ← le_of_dvd (by lia) (z.dvd_of_pow_eq_one (.card _) (by
-    simpa [o, ← hx.symm] using! congr((o
-    ($(@pow_card_eq_one' (powMonoidHom n).ker _ ⟨_, k⟩)).val).val))), ← pow_succ, rk];
-    simp [← pow_mul,
-    ← InfinitePlace.sum_mult_eq]; lia)).trans_eq (sq _)) p.1.bot_lt))).2.forall.2 (ha ·.out)))
+    (by
+      grw [q.2, p.2, ← le_of_dvd (by lia) (z.dvd_of_pow_eq_one (.card _) (by
+        simpa [o, ← hx.symm] using! congr((o
+          ($(@pow_card_eq_one' (powMonoidHom n).ker _ ⟨_, k⟩)).val).val))), ← pow_succ, rk]
+      simp [← pow_mul, ← InfinitePlace.sum_mult_eq]; lia)).trans_eq
+    (sq _)) p.1.bot_lt))).2.forall.2 (ha ·.out)))
 
 variable (Γ)
 

@@ -164,7 +164,7 @@ seal CStarMatrix
 open Matrix Sum Function ENNReal Filter TraceOne Place U Subgroup
 variable {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {l}
 
-attribute [local simp ↓] star_form mconv_dirac dirac_mconv lintegral_prod lintegral_map comp_def
+attribute [local simp↓] star_form mconv_dirac dirac_mconv lintegral_prod lintegral_map comp_def
 
 section
 
@@ -180,7 +180,7 @@ attribute [local simp ←] mulVec_mulVec
 (β − τh(v,v))e_{a+1}, for β skew and v projected to V_{a+1}. -/
 def TraceOne.heisenbergElem := let v := inclMatrix A (↑) *ᵥ p.1; U.of H.isUnit
     (eichlerMap T.splitGram (Pi.single (inl a) 1) (-v) (τ * star v ⬝ᵥ T.splitGram *ᵥ v - p.2))
-    (by apply (exists_unitary_eq_eichlerMap ..).elim fun e ↦ (· ▸ e.2) <;> simp [v]; grind)
+    (by apply (exists_unitary_eq_eichlerMap ..).elim fun e ↦ (· ▸ e.property) <;> simp [v]; grind)
 
 @[local simp↓]
 lemma heisenbergElem_mulVec w : let v := inclMatrix A (↑) *ᵥ p.1; heisenbergElem
@@ -256,13 +256,17 @@ lemma besselS_le_normalizer_besselU0 : T.besselS ≤ .normalizer T.besselU0 :=
     besselS_le_normalizer_besselU a u
   simp_all [mem_besselU0_iff, ← mul_assoc, frameMatrix_mul_besselH, frameMatrix_mul]
 
+omit [TraceOne A] H in
+private lemma mem_unipotentBelow_succ {j} (h : s ∈ unipotentBelow j) :
+    s ∈ unipotentBelow (j + 1) := by grind
+
 /-- Induction on the groups 𝒩_{<j}, for a hermitian invertible Gram matrix: if C 0 1 holds, and
 C j ν implies C (j+1) (γν) for all γ in 𝒩_j, then C j s holds for every s in 𝒩_{<j}. -/
 lemma unipotentBelow_induction {C : ℕ → T.G → Prop} (o : C 0 1) (h : ∀ j, ∀ γ ∈ floorUnipotent j,
   ∀ ν, C j ν → C (j + 1) (γ * ν)) j : ∀ s ∈ unipotentBelow j, C j s :=
   j.rec (fun _ k ↦ by simpa [eq_one_of_mem_floorGroup_inf ⟨floorGroup_zero.ge ⟨⟩, k⟩]) fun j i _ k ↦
-  (exists_floorGroup_mul_unipotentBelow (unipotentBelow_le_unitriGroup k)).elim fun _ ⟨a, _, b, e⟩ ↦
-  e ▸ h j _ ⟨a, (mul_mem_cancel_right (by grind : _ ∈ unipotentBelow _)).1 (e ▸ k)⟩ _ (i _ b)
+  (exists_floorGroup_mul_unipotentBelow (unipotentBelow_le_unitriGroup k)).elim fun _ ⟨a, ν, b, e⟩ ↦
+  e ▸ h j _ ⟨a, (mul_mem_cancel_right (mem_unipotentBelow_succ b)).1 (e ▸ k)⟩ ν (i ν b)
 
 /-- For a < ϱ, every element of 𝒩_a is a Heisenberg element ν(v, β) of floor a. -/
 lemma exists_eq_heisenbergElem_of_mem (h : g ∈ floorUnipotent a) : ∃ p, g = heisenbergElem a p :=
@@ -392,11 +396,11 @@ instance :
   SFinite (heisenbergMeasure l : Measure T.G) := by fun_cases heisenbergMeasure <;> infer_instance
 
 lemma isClosedEmbedding_unitary_coe [H : IsHermUnit T.splitGram] :
-    Topology.IsClosedEmbedding (·.1.1 : T.G → _) :=
+    Topology.IsClosedEmbedding (·.val.val : T.G → _) :=
   isClosedEmbedding_mat H.isUnit
 
 lemma measurable_unitary_of_coe [H : IsHermUnit T.splitGram]
-    {f : Z → T.G} : Measurable (f · |>.1.1) → Measurable f :=
+    {f : Z → T.G} : Measurable (f · |>.val.val) → Measurable f :=
   isClosedEmbedding_unitary_coe.measurableEmbedding.measurable_comp_iff.1
 
 @[fun_prop] lemma continuous_weylElem [H : IsHermUnit T.splitGram] :
@@ -428,8 +432,8 @@ lemma measurePreserving_floor_block_mulVec [H : IsHermUnit T.splitGram] (h : s �
   MeasurePreserving (s.val.val.toBlock (l ≤ floorOf ·) (l ≤ floorOf ·) *ᵥ ·) :=
   measurePreserving_mulVec _
   (by simpa [U.det, twoBlockTriangular_det' s.val.val (l ≤ floorOf ·) (by grind [one_apply_ne]),
-      show
-  toBlock s.val.val (¬l ≤ floorOf ·) (¬l ≤ floorOf ·) = toBlock 1 _ _ by ext; apply h; grind]
+      show toBlock s.val.val (floorOf · < l) (floorOf · < l) = toBlock 1 _ _ by
+        ext; apply h; grind]
   using (det (H.isUnit.map detMonoidHom) s).property.1)
 
 lemma ae_mem_floorUnipotent [H : IsHermUnit T.splitGram] : ∀ᵐ x : T.G ∂heisenbergMeasure l,
@@ -533,7 +537,7 @@ lemma HyperbolicBasis.isDisintegration_floorVolume [H : IsHermUnit T.splitGram]
 lemma exists_factor_orbitPoint [StandardBorelSpace Z] [Nonempty Z] {Φ : T.G → Z} (hF : Measurable Φ)
     (hi : (unitriGroup (b + 1) ⊓ GT b).FixesLeft Φ) : ∃ A, Measurable A ∧ ∀ σ ∈ GT b, Φ σ =
   A (orbitPoint b σ) := have := (measurableSet_floorGroup (l := b)).standardBorel
-  ((factorsThrough_iff (Φ ∘ (·.1) : GT b → _)).1 fun σ τ h ↦ by simpa using
+  ((factorsThrough_iff (Φ ∘ (·.val) : GT b → _)).1 fun σ τ h ↦ by simpa using
     (hi _ (inv_mul_mem_of_orbitPoint_eq σ⁻¹.property
     τ⁻¹.property h) τ)).elim fun _ f ↦ ((Measurable.measurable_comp_iff_restrict (by
     fun_prop)).1 (f ▸
@@ -697,11 +701,11 @@ include hσ
 
 lemma coe_weylElem_mul : (weylElem 𝔰.ϱ p * σ).val.val =
   fromBlocks 0 (fromCols 0 (diagonal fun a ↦ (star (p a.val).val)⁻¹))
-      (fromRows 0 (diagonal (p ·.1)))
+      (fromRows 0 (diagonal (p ·.val)))
   (σ.val.val.toBlocks₂₂.toBlocks₁₁.fromBlocks 0 0 0) := by simp [weylElem, floorGroup_apply hσ]; lia
 
 lemma frameGram_weylElem_mul : T.frameGram (weylElem 𝔰.ϱ p * σ).val = diagonal (n :=
-  Fin (𝔰.ϱ + 1)) (snoc (p · |>.1)
+  Fin (𝔰.ϱ + 1)) (snoc (p · |>.val)
   (T.frameGram σ 𝔰.top 𝔰.top)) := by simp [↓coe_weylElem_mul hσ, ↓forall_fin_succ', eq_comm]
 
 lemma big_cell_unique {v w : besselU × besselU} (e : v.1.val * (weylElem 𝔰.ϱ p * σ) * v.2.val⁻¹ =

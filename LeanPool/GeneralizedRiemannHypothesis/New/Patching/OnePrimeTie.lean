@@ -99,8 +99,8 @@ lemma BaseLevel.charpoly_mem_heckeAlgebra [Finite J] g i :
   conv => simp [-Int.cast_ite]
   exact mul_mem (intCast_mem ..) fun y e ↦ (formsOfLevel_le_of_eigensystem (N :=
     (heckeSplit (V.formTranslation κ) (isSplit_of_q_prime w.prime_q) _).eqLocus (diagOp _))
-    (fun x f m ↦ by simp [diagOp_apply _ x m.1, by simpa [eigenformsAt] using h _ x.property m];
-    rfl)
+    (fun x f m ↦ by
+      simp [diagOp_apply _ x m.1, by simpa [eigenformsAt] using h _ x.property m]; rfl)
     y.property).subst (localGroupAlgebra_le_endPreserving k (heckeFun_mem_localGroupAlgebra _
     (.id _)) _ e)
 

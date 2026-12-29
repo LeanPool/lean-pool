@@ -241,13 +241,12 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : _ �
   k.toLinearMap ≠ 0) (T : ∀ x y, ψ x ∣ ψ y ∨ ψ y ∣ ψ x) (T' : ∀ x y, k x ∣ k y ∨ k y ∣ k x) : ∃ (V :
   PerfectAlg (p := p) S) (α : _ →ₗ[S] V.obj),
   ∃ β, (k.comp ψ).toLinearMap = β ∘ₗ α ∧ ∃ _ : IsDomain V.obj, ValuationRing V.obj := by
-  have : IsPrime (ker k) := ⟨(q <| ext fun _ ↦ ·.ge ⟨⟩), @fun x y (_ : _ = 0) ↦ by
+  have : IsPrime (ker k.toRingHom) := ⟨(q <| ext fun _ ↦ ·.ge ⟨⟩), @fun x y (_ : _ = 0) ↦ by
     apply (T' y x).imp <;> exact fun ⟨_, _⟩ ↦ (isReduced_of_perfectRing b.property).eq_zero _ ⟨2, by
         grind⟩⟩
-  have R := perfectRing_of_pow_surjective (S :=
-    _ ⧸ ker k) p_eq_zero_of_algebra_oFlat (Quot.ind (d.property.bijective_frobenius.2.forall.2 (⟨·,
-        rfl⟩)))
-  let f := (mkₐ S (ker k)).comp ψ
+  have R := perfectRing_of_pow_surjective (S := _ ⧸ ker k.toRingHom)
+    p_eq_zero_of_algebra_oFlat (Quot.ind (d.property.bijective_frobenius.2.forall.2 (⟨·, rfl⟩)))
+  let f := (mkₐ S (ker k.toRingHom)).comp ψ
   let V := f.range.saturation (_ ⊓ nonZeroDivisors _) inf_le_left; exact
   ⟨⟨.of _ V, perfectRing_of_pow_surjective p_eq_zero_of_algebra_oFlat (Subtype.rec
     (R.bijective_frobenius.2.forall.2 fun y ⟨v, g, r⟩ ↦ (a.property.bijective_frobenius.2.exists.1
@@ -309,19 +308,22 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
   IsCover (ι _ ⋙ moduleCoeff (almostCoeff N)) (reprMap y) :=
   let R : PerfectAlg (p := p) b.obj ⥤ PerfectAlg (p := p) OFlat :=
       lift _ (ι _ ⋙ restrictAlg ..) (·.2)
-  let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom ⟨.id _, (φ.hom.hom'.2 · |>.symm)⟩⟩
+  let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom
+    { toRingHom := .id _, commutes' := (φ.hom.hom'.commutes' · |>.symm) }⟩
   let i : perfectAlgAlong (𝟙 b) ⟶ perfectAlgAlong y := ⟨structureMap⟩
   suffices ∀ n (E : PerfectAlg (p := p) b.obj), Subsingleton (H (relFreeAbOfHom i) (moduleCoeff
     (perfectAlmostCoeff N ⋙ tensorWith _ E.obj)) n) from ((show HasUnivPoints (F :=
     ι _ ⋙ moduleCoeff
     (almostCoeff N)) ⟨R, tensorWith.mk b.obj (1 : b.obj) (perfectAlmostCoeff N)⟩ (pointMap (Y
     := _ ⋙ reprBy b) ⟨un (𝟙 b)⟩) from fun A w ↦ ⟨_, ⟨⟨structureMap⟩⟩, un _, rfl, fun B x f k ↦
-    ⟨⟨ofHom ⟨_, (congr($k.1.1.1 ·).symm.trans (x.down.hom.hom'.commutes' _))⟩⟩,
+    ⟨⟨ofHom { toRingHom := _
+               commutes' := (congr($k.1.1.1 ·).symm.trans (x.down.hom.hom'.commutes' _)) }⟩,
         ⟨congr(⟨⟨$(by ext)⟩⟩), rfl⟩, fun _ ↦
     (·.2 ▸ rfl)⟩, map_bijective.2 ((TensorProduct.lid _ (perfectAlmostCoeff N
     _)).symm.bijective.comp (map_bijective bijective_id bijective_id))⟩).isCohomEquiv_incl_iff _
     (by ext B g; use (·.elim (⟨⟨un _ ≫ R.map ·.1⟩, · ▸ rfl⟩)), (·.elim fun _ k ↦
-    ⟨⟨⟨ofHom ⟨_, (congr($k.1.1.1 ·).trans (g.down.hom.hom'.commutes' _))⟩⟩⟩,
+    ⟨⟨⟨ofHom { toRingHom := _
+                commutes' := (congr($k.1.1.1 ·).trans (g.down.hom.hom'.commutes' _)) }⟩⟩,
         congr(⟨⟨$(by ext)⟩⟩)⟩))).2
     ((relFreeAb.isCohomEquiv_iff_subsingleton _).2 (this · (perfectAlgAlong (𝟙 b))))
   Nat.strongRec fun n IH E ↦ subsingleton_of_forall_eq 0 fun z ↦ by_contra fun hz ↦ by
@@ -352,7 +354,8 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
     _).1 (.of_ne_zero (u <| · ▸ zero_isRadical_iff.2 inferInstance))) (u ·.squarefree.isRadical)
   exact (hy c ⟨⟨ofHom (φ.comp (algHom ..))⟩⟩).elim fun ⟨g⟩ e ↦ w _ (.inl o) <|
     faithfullyFlat_descent (a := perfectAlgAlong (y ≫ g)) ⟨φ.kerLift,
-    (congr($e.symm.1.1 ·))⟩ hφ i ⟨ofHom ⟨_, by tauto⟩⟩ _
+    (congr($e.symm.1.1 ·))⟩ hφ i
+    ⟨ofHom { toRingHom := _, commutes' := by tauto }⟩ _
 
 end
 

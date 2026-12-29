@@ -47,11 +47,11 @@ lemma exists_factor_of_automorphy (h0 : ∀ z, f z ≠ 0) (D : ∀ l : L, let g 
   ∃ a : V →L[ℂ] ℂ, ∀ z, HasFDerivAt g (g z • a) z) : ∃ B : RealComplexForm V, (∀ l ∈ L, ∀ z,
     f (z + l) = f z * (B l z).exp * f l / f 0) ∧ ∀ u v, (B u v).re = (B v u).re := by
   choose a D using D
-  obtain ⟨B, rfl⟩ : ∃ B : V →L[ℝ] _, (B ·.1) = a := let F := AddMonoidHom.mk' a (fun l m ↦
+  obtain ⟨B, rfl⟩ : ∃ B : V →L[ℝ] _, (B ·.val) = a := let F := AddMonoidHom.mk' a (fun l m ↦
    (smul_right_inj (by aesop)).1 ((D _ 0).unique (by convert (D m 0).mul ((hasFDerivAt_comp_add_left
       ↑m).2 (D l _)) <;> ext <;> simp <;> grind))); ⟨((finBasis ..).ofZLatticeBasis
     ..).constrL (F ∘ finBasis ..), by simp [Int.cast_smul_eq_zsmul, ← map_sum]; tauto⟩
-  exact (⟨B, ·, fun u v ↦ have t := eq_top_iff'.1 ‹IsFullRankLattice L›.2.1
+  exact (⟨B, ·, fun u v ↦ have t := eq_top_iff'.1 ‹IsFullRankLattice L›.toIsZLattice.span_top
     by induction t u, t v using span_induction₂ <;> simp_all; grind⟩)
     (by simpa [exp_neg,
     add_comm, field, *] using fun l ↦ have k z := (D l z).mul (-B l).hasFDerivAt.cexp
@@ -62,7 +62,7 @@ instance : CompactSpace (V ⧸ L.toAddSubgroup) :=
 
 omit [IsFullRankLattice L] in
 lemma IsPosRiemann.nondegenerate : B.riemannForm.Nondegenerate := .ofSeparatingLeft fun u ↦
-  (by simpa [·] using hp.1 u)
+  (by simpa [·] using hp.riemannForm_pos u)
 
 omit [IsFullRankLattice L] in
 /-- Positivity of the Riemann form is an open condition on B: if `IsPosRiemann` holds for B, it
@@ -81,7 +81,7 @@ scoped instance IsAppellHumbert.isFullRankLattice_dualLattice :
 
 lemma IsPosRiemann.isDualFamily :
   IsDualFamily L.toAddSubgroup fun (a : B.dualLattice) x ↦ 𝐞 (B.riemannForm x a) := by
-  use fun a ↦ ⟨by continuity, (a.2 · · |>.rec ?_)⟩, ?_, ?_, ?_, fun x h ↦ ?_,
+  use fun a ↦ ⟨by continuity, (a.property · · |>.rec ?_)⟩, ?_, ?_, ?_, fun x h ↦ ?_,
     fun a h ↦ a.ext (hp.nondegenerate.flip.ker_eq_bot.le (eq_zero_of_exp_eq_one _ h))
   iterate 4 simp_all [riemannForm_swap (_ : B.dualLattice).val, exp_add, exp_neg]
   rw [← (finBasis ℤ L).ofZLatticeBasis_span ℝ, RealComplexForm.dualLattice, copy_eq] at *
@@ -165,7 +165,7 @@ lemma IsAppellHumbert.poincareSeries_spec (h : ∀ x ≠ 0, 0 < (B x x).re) : (�
         grind [sub_eq_riemannForm])).trans
     (((Equiv.addLeft ⟨m, hm⟩).tsum_eq _).trans tsum_mul_left)⟩, k, by contrapose! k; simp [k,
     hB.ne_zero, eq_comm]⟩) (by delta poincareSeries; convert ((isPosRiemann_of_re_pos
-    h).isDualFamily.tsum_coeff_eq_quotMean (⟨_, hB.le_dualLattice ·.2⟩) (S :=
+    h).isDualFamily.tsum_coeff_eq_quotMean (⟨_, hB.le_dualLattice ·.property⟩) (S :=
     {0}) (by simp) (A 0).1).symm <;> simp [poincareTerm, exp_sub, ← hB.sub_eq_riemannForm, field])
 
 include hp
@@ -189,7 +189,8 @@ private lemma exists_injective_thetaQuotient {n : ℕ} {s : Fin n → B.thetaSpa
     ((isAnalyticFamily_of_differentiable (.of_forall fun _ _ ↦
     ⟨((isQuotientMap_mk _).continuous_lift_prod_right
       (by simp only [Function.uncurry_apply_pair, p.apply_out_mk]; fun_prop)
-    ).continuousAt, by have := (t · |>.2.1); fun_prop⟩)).analyticAt_integral _).differentiableAt
+    ).continuousAt, by have := (t · |>.property.1); fun_prop⟩)).analyticAt_integral
+    _).differentiableAt
   have k s t b : m t s (-b) = conj (m s t b) := (quotMean_translate p b).symm.trans (by
     simp only [quotMean, smul_add, _root_.add_apply, smul_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.lsmul_apply, smul_eq_mul, ← mul_assoc, thetaShift, neg_add_rev,
@@ -244,7 +245,7 @@ private lemma exists_injective_thetaQuotient {n : ℕ} {s : Fin n → B.thetaSpa
       rw [integrand, quotMean_const_mul] at shifted
       exact (mul_eq_zero.1 shifted).resolve_left scalarNe
     ext i y
-    simpa using linearIndependent_iff.1 hs (conj <| t · |>.1 y) (by
+    simpa using linearIndependent_iff.1 hs (conj <| t · |>.val y) (by
       ext x
       simpa [P, thetaShift, mul_mul_mul_comm] using
         hp.isDualFamily.eq_zero_of_coeff (@p t s (x - y))
