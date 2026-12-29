@@ -14,6 +14,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import LeanPool.HyperellipticCurves.ForMathlib.Polynomial
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse
+import TauCeti.Algebra.Polynomial.RingDivision
 
 /-!
 # The curve-to-chart map (`def:phiD`)
@@ -149,10 +150,10 @@ theorem pair_dvd (h : IsUnit (β - α)) (hm : m * (β - α) = yβ - yα)
     linear_combination hβ
 
 /-- A polynomial with unit value at `α` is coprime to `X - α` — the factors of
-`Polynomial.isCoprime_X_sub_C_of_isUnit_eval` in the order the pair datum needs. -/
+`Polynomial.isCoprime_X_sub_C_iff_isUnit_eval` in the order the pair datum needs. -/
 theorem isCoprime_X_sub_C_of_isUnit_eval {p : R[X]} (h : IsUnit (p.eval α)) :
     IsCoprime (X - C α : R[X]) p :=
-  (Polynomial.isCoprime_X_sub_C_of_isUnit_eval h).symm
+  ((Polynomial.isCoprime_X_sub_C_iff_isUnit_eval p).2 h).symm
 
 /-- **Weierstrass avoidance for a pair datum**: the interpolating line is invertible modulo
 `(X-α)(X-β)` as soon as both doubled `y`-values are units — for a divisor on the curve, that
