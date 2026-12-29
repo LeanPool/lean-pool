@@ -245,9 +245,9 @@ include he
 translate F(· x) to conj(e(x))/e(1) · F. -/
 lemma IsForm.realConv_translate x g : ∫ z, e z * F (g * (z, 1) * (x, 1)) = conj (e x) / e 1 * F g :=
   h.realConv_eq he.toIsIdempotentKernel.integrable ▸ by
-      simpa [realConv, ↓he.convolution_eq, he.apply_inv,
-  mul_assoc] using congr($(realConv_realConv h.isBoundedMeasurable
-  he.toIsIdempotentKernel.integrable he.toIsIdempotentKernel.integrable x) g)
+    simpa [realConv, ↓he.convolution_eq, he.apply_inv, mul_assoc] using
+      congr($(realConv_realConv h.isBoundedMeasurable
+        he.toIsIdempotentKernel.integrable he.toIsIdempotentKernel.integrable x) g)
 
 include h'
 

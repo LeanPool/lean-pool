@@ -136,13 +136,13 @@ Known result: Theta correspondence of discrete series for real unitary dual pair
 harmonics. -/
 lemma IsMatch.unique {P Q} (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJointHarmonic l l' Q) :
     ∃ c : ℂ, P = c • Q := by
-  let f (x : ι → ℂ) := aeval (X + (.C <| x ·))
+  let f (x : ι → ℂ) : MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial ι ℂ := aeval (X + (.C <| x ·))
   let M := T.IsMatchedPair l l'; let x i : ℂ := ite (M.uncurry (T.varEquiv.symm i)) 1 0
   have hf P i : f x (pderiv i P) = pderiv i (f x P) := by
     induction P using induction_on <;> simp_all [f, apply_ite]
   have N F : T.IsPreJointHarmonic l l' F → (f x F).coeff 0 ≠ 0 := fun ⟨o, L', D, ⟨W, L⟩, D'⟩ h ↦ by
     have ⟨n, p, z⟩ := (f x F).support.exists_min_image (·.degree) (support_nonempty.2 fun k ↦ by
-      simpa [f, comp_aeval_apply, o] using congr(f (-x) $k))
+      simpa [f, comp_aeval_apply, aeval_X_left_apply, o] using congr(f (-x) $k))
     have ⟨(r, c), k⟩ := (reindex_equiv T.varEquiv).2.1.1 (n.ne_iff.1 (by grind : n ≠ 0))
     obtain ⟨t, rfl⟩ := le_iff_exists_add'.1 (n.single_le_iff.2 k.pos)
     have K {κ S G} {a b : κ → ι} j (E : ∑ k ∈ S, X (a k) * pderiv (b k) F = G)

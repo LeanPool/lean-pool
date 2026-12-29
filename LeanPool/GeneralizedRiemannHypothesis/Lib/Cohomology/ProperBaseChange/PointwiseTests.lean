@@ -112,7 +112,7 @@ lemma IdealFamily.isDetectedAtPoints_of_proper (I : IdealFamily _) [InvertsPrime
         y.val.1.property⟩,
       𝟙 T, .symm
       (Functor.map_id_apply ..), fun _ _ f k ↦
-      ⟨⟨⟨CommAlg.homOfRingHom _ (congr($(k.1.1.1)al.1.val.val.2.1.1
+      ⟨⟨⟨CommAlg.homOfRingHom _ (congr($(k).val.1.val.val.2.down.hom'
       ·).symm)⟩, congr($(k).val.1.val.val.1).symm⟩,
       ⟨congr(⟨⟨⟨CommAlg.homOfRingHom $(k.symm).val.2.down.hom' _⟩⟩, _⟩),
       rfl⟩, fun _ e ↦ e.2 ▸ rfl⟩, .comp (hβ _ y.val.1.property) bijective_id⟩

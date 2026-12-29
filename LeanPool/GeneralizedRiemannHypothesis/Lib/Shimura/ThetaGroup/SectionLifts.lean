@@ -204,9 +204,10 @@ lemma IsSectionLift.comp {X'' μ L'' g Θ} : @IsSectionLift _ R'' _ _ _ X'' _ μ
     inv_transition, pull_transition, PointFn.pull, Subtype.forall] at hv hu
   refine (exists_section_mul (𝟙 _) (u := fun ((i, a), b) ↦ v (i, b) * (u (b, a)).pull g) (.left ?a)
     (by simp : IsSection (mk _ 1 (L'.pull g).cover) 1)).imp fun w H ↦ ⟨H.2.2 ?a (by simp), fun s i
-    a ↦ by simpa using ((Θ _).property.1.1 i).mono (by simp) |>.ext_of_dominant (𝟙 _) ((H.1.1.1 (i,
-    a)).mul ((s.property.1.1 a).pull (g ≫ f))) (L'.pull g) <| by
-    replace H := H.2.1; simp at *; grind⟩
+    a ↦ by
+      simpa using ((Θ _).property.1.1 i).mono (by simp) |>.ext_of_dominant (𝟙 _) ((H.1.1.1 (i,
+        a)).mul ((s.property.1.1 a).pull (g ≫ f))) (L'.pull g) <| by
+        replace H := H.2.1; simp at *; grind⟩
   simp only [IsSection, IsRegularOn, LineBundle.pull_comp, LineBundle.pull_id, mul_opens,
     inv_opens, pull_opens, landsIn_inf, landsIn_preimage, Category.assoc, Pi.mul_apply,
     PointFn.pull, map_mul, and_imp, Prod.forall, mul_transition, inv_transition,

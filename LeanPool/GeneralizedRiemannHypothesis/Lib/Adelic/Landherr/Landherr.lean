@@ -32,11 +32,16 @@ same norm as b = 1 + σa: āa = bBarb. -/
 lemma exists_norm_eq_norm_one_add_mul (σ : Matrix Unit Unit (𝔸 E)) : ∃ a b, 1 + σ * a = b ∧ aᴴ * a =
   bᴴ * b := by
   let x := (σ () ()).2
-  obtain ⟨⟨t, _⟩, e, _, ⟨p, _⟩, _, q, _⟩ := (@isUnit_natCast_finAdele E _
+  obtain ⟨⟨t, half⟩, e, _, ⟨p, _, hp⟩, _, q, _, hq⟩ := (@isUnit_natCast_finAdele E _
     _ 2 nofun).exists_left_inv, by simpa using isValuationPair_Ohat (1 + x) (x * (1 - x))
   let f c d := scalar Unit (update (1 - id)⁻¹ 1 c ∘ (σ () ()).1, t * ((2 - x) * p - q) * d)
   use f (-2⁻¹) (x * e + star e - 1), f 2⁻¹ (x * star e + 1 - e)
-  simp [f, update, ← ext_iff, Prod.ext_iff]; grind [star_mul]
+  have identity : 1 + (σ () ()).2 * (t * ((2 - x) * p - q) * (x * e + star e - 1)) =
+      t * ((2 - x) * p - q) * (x * star e + 1 - e) := by
+    change 1 + x * _ = _
+    linear_combination -half + t * (2 - x) * hp - t * hq
+  have units {q : Unit → Prop} : (∀ i, q i) ↔ q () := ⟨(· ()), fun h _ ↦ h⟩
+  simp [f, update, ← ext_iff, Prod.ext_iff, units]; grind [star_mul]
 
 omit [StablyUnram E] in
 private lemma exists_form_positive_and_unit {K : Matrix n n E} (z : Matrix n Unit (𝔸 E))

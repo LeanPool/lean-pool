@@ -54,7 +54,7 @@ lemma exists_norm_normalizedTrace_le p [ThePrime p] : ∃ C, ∀ z ∈ fixedFiel
     mem_span_image_finset_iff_exists_fun', ↓← taylor_apply] using ((span_range_natDegree_eq_adjoin
     ((cyclotomic.monic ..).comp_X_add_C 1) (by simpa [↓aeval_comp, ← eval_map_algebraMap] using
     (isRoot_cyclotomic_iff.2 h))).ge ((adjoin_toSubalgebra {ζ - 1}).le ((fixedField_fixingSubgroup
-    _).le ((k _).mtr <| by simpa using ·.2 (gen ..)))))
+    _).le ((k _).mtr <| by simpa using ·.property (gen ..)))))
   grw [← sum_filter_ne_zero, map_sum, norm_sum_le_of_forall_le_of_nonneg]
   · bound
   · intros
@@ -94,7 +94,7 @@ lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu :
     ⟨_, k.2.2, (val_eq_one.2
     ∘ pow_natAbs_eq_one.2 ∘ ext ∘ PadicInt.ext).mt (by simp [c]; norm_cast; simp [ne]; lia)⟩
   convert A ((mk0 _ (sub_ne_zero.2 c))⁻¹ • y * w) ?_ (1 - (γ • .id _ - .id _)) fun z hz ↦ ?_
-  · simp +contextual only [ContinuousMap.toFun_eq_coe, ContinuousMap.sub_apply,
+  · simp +contextual only [ContinuousMap.toFun_eq_coe, sub_apply,
       _root_.one_apply, FunLike.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
       id_eq, _root_.smul_eq_mul, Function.comp_apply, Set.mem_Ici, ge_iff_le, Units.smul_def,
       val_inv_eq_inv_val, val_mk0, Algebra.smul_mul_assoc, smul_comm _ _⁻¹, smul_mul',
@@ -104,7 +104,7 @@ lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu :
   · simp +contextual only [MonoidHom.mem_ker, Units.smul_def, val_inv_eq_inv_val, val_mk0,
       Algebra.smul_mul_assoc, smul_comm _ _⁻¹, smul_mul', one_zpow, one_smul, smul_coe_Cp,
       by simpa using hw, implies_true, h]
-  · simp +contextual only [ContinuousMap.toFun_eq_coe, ContinuousMap.sub_apply,
+  · simp +contextual only [ContinuousMap.toFun_eq_coe, sub_apply,
       _root_.one_apply, FunLike.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
       id_eq, ContinuousMap.id_apply, Function.comp_apply, smul_coe_Cp, Set.mem_Ici]
     norm_cast

@@ -71,7 +71,7 @@ lemma zariski_dense_unitary [Finite Φ] x P
   refine .of_forall fun y ↦ ?_
   simpa [smul_smul, realPart_add_I_smul_imaginaryPart] using congrFun
     ((analyticOnNhd_evalMat.comp (fun _ _ ↦ .comp (exp_analytic _)
-      (f := I • (· • (-ℜ y).1 + ℑ y)) (by fun_prop)) (by simp)).eq_of_frequently_eq
+      (f := I • (· • (-ℜ y).val + ℑ y)) (by fun_prop)) (by simp)).eq_of_frequently_eq
       analyticOnNhd_const (((hasDerivAt_id 0).ofReal_comp.tendsto_nhdsNE one_ne_zero).frequently
         (.of_forall fun t ↦ h _ (congrFun (selfAdjoint.expUnitary (t • -ℜ y + ℑ y)).property.1)))) I
 
@@ -193,7 +193,7 @@ lemma rowSubst_branchVector s : rowSubst (blockScalar ι 1 s) (branchVector R ι
   (∏ τ, s τ ^ diagramWeight (rankAt N) γ (τ, 0)) • branchVector R ι γ κ' := by rw [branchVector,
   map_mul, rowSubst_weylKernel_permArray, rowSubst_weylKernel_permArray] <;> simp [newRowOrder,
   blockScalar, rankAt_eq_succ ι, reindex_equiv (ι _),
-  diagramWeight_apply, Nat.Ioo_eq_range', BlockTriangular] <;> grind
+  diagramWeight_apply, Nat.Ioo_eq_range', BlockTriangular]
 
 /-- Let κ₀(h) = κ'(h)+γ(h) for 0<h<|n_τ|, κ'(i) = 0 for i<q, and f number the rows with `rowPos` ≤
 f+1. Some integer c>0, at most L^{3L} whenever L ≥ ∑_τ∑_{q≤h<|n_τ|} hκ₀(h), and integer

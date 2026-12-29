@@ -83,7 +83,8 @@ lemma torusEval_rootProd_ne_zero {x} : Injective x →
   torusEval x (l.rootProd r) ≠ 0 := by simp [prod_eq_zero_iff]; grind [Circle.ext]
 
 lemma alternant_apply γ : (alternant ε ν).coeff γ = ∑ w : Perm n,
-  ite (ε ∘ w = ε ∧ ν ∘ w = γ) ↑w.sign 0 := by simp [alternant, ite_and, Finsupp.single_apply]
+  ite (ε ∘ w = ε ∧ ν ∘ w = γ) ↑w.sign 0 := by
+  simp [alternant, ite_and, Finsupp.single_apply, eq_comm (a := γ)]
 
 /-- At a point x of the torus, the alternant Σ sgn(w) x^{ν∘w} over the permutations w preserving ε
 equals the determinant of the matrix with (a,b) entry x_a^{ν_b} if ε_a = ε_b and 0 otherwise. -/
@@ -109,8 +110,9 @@ lemma torusEval_comp_perm x : torusEval (x ∘ w) P =
       simp [-Finsupp.sum]; grind [w.prod_comp]
 
 lemma torusEval_comp_eq_mul_iff {c} : (∀ x, torusEval (x ∘ w) P = c * torusEval x P) ↔ ∀ ν,
-  P.coeff (ν ∘ w) = c * P.coeff ν := by simpa [↓torusEval_comp_perm, ← coeff_inj,
-  Finsupp.ext_iff] using! Iff.intro (eq_of_torusEval_eq (Q := c • P)) (by lia)
+  P.coeff (ν ∘ w) = c * P.coeff ν := by
+  simpa [↓torusEval_comp_perm, ← coeff_inj, Finsupp.ext_iff] using!
+    Iff.intro (eq_of_torusEval_eq (Q := c • P)) (by lia)
 
 lemma isWeylAntisymm_alternant : IsWeylAntisymm ε (alternant ε ν).coeff := by simp_all
   [↓torusEval_alternant, ← torusEval_comp_eq_mul_iff, ← det_permute, submatrix]

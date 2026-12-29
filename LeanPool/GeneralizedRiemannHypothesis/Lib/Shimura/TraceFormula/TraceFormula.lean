@@ -56,6 +56,7 @@ lemma trace_eq_weighted_sum {A G Γ W M I} [Group G] [Group Γ] {e : Γ →* G} 
   erw [← trace_comp_cycle, show _ ∘ₗ _ = ∑ g ∈ _, a.coeff g • s * (S ..).sum ρ by aesop]
   simp only [mul_sum, Algebra.smul_mul_assoc, sum_sigma', map_sum, map_smul, smul_eq_mul]
   rw [← finsum_sum_filter (·.2)]
-  simp [sum_filter, sum_sigma, mul_assoc, ← QuotientGroup.eq, ↓K.mem_comap, hσ ▸ hS]
+  simp [sum_filter, sum_sigma, mul_assoc, ← QuotientGroup.eq, ↓K.mem_comap, hσ ▸ hS,
+    eq_comm (a := (_ : G ⧸ K))]
 
 end GRH

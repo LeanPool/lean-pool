@@ -82,7 +82,7 @@ lemma hasFDerivAt_of_rays {E} [NormedAddCommGroup E] [NormedSpace ℂ E] f (D : 
 @[simp] lemma isBorelMatrix_diagonal (s : Circle) : IsBorelMatrix o (diagonal (s ^ o ·)) := by simp
 
 lemma exists_analytic_path (hε : ε' = 1 ∨ ε' = ε) g (hg : ↑g ∈ blockDiagAlg ε') : ∃ c : ℝ → USign ε,
-  c 0 = 1 ∧ c 1 = g ∧ (∀ t, AnalyticAt ℝ (c · |>.1.1) t) ∧ ∀ t,
+  c 0 = 1 ∧ c 1 = g ∧ (∀ t, AnalyticAt ℝ (c · |>.val.val) t) ∧ ∀ t,
   ↑(c t) ∈ blockDiagAlg ε' := by
   have := @NormedSpace.exp_analytic
   rcases hε with rfl | rfl
@@ -156,7 +156,7 @@ lemma HCParam.IsKHighest.isHolOfWeight_coeffMap {c : Φ → USign ε → M →�
     have d {c} s := ((hasDerivAt_mul_const c).const_sub c).cexp.comp_ofReal.smul (hd τ h Y (x τ) s)
     have := is_const_of_deriv_eq_zero (d · |>.differentiableAt) (d · |>.deriv.trans (by
       simp [*, Y]; module)) 1 0
-    simp_all [exp_sum, exp_intCast_mul, show expU Y = t by
+    simp_all [exp_sum, Complex.exp_intCast_mul, show expU Y = t by
       ext : 2; simp [*, Y, exp_diagonal, exp_eq_exp_ℂ]]; module
   obtain ⟨V, ψ, ⟨d, z⟩, r⟩ := lowerLiePart_mem_unitaryLie ε ε' o 0,
     exists_borel_chart ε' o (lowerLiePart ε ε' o 0) hasStrictFDerivAt_exp_zero

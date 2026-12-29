@@ -83,10 +83,9 @@ variable {E : Type*} [Field E] [CMType E] {n n' : Type} [Fintype n] [Fintype n']
 /-- The finite multiplier Δ_f of (g, 1), acting on Hom(S,T) by x ↦ x g⁻¹, is Δ_f(g_f⁻¹)^(n'),
 where n' is the rank of the second space. -/
 lemma finMultiplier_onHom_left {g : G E s} : finMultiplier (onHom (s' := s') (g, 1)).2 =
-  finMultiplier g.2⁻¹ ^ card n' := by erw [finMultiplier, Sat.glMultiplier_transpose
-  ((saturatingElem _).property.map_of_le_comap (by
-  use! (1 ⊗ₖ ·) <;> simp [kronecker_add]) fun _ _ _ ↦ _),
-  ← map_pow] <;> congr <;> aesop
+  finMultiplier g.2⁻¹ ^ card n' := by
+  erw [finMultiplier, Sat.glMultiplier_transpose ((saturatingElem _).property.map_of_le_comap
+    (by use! (1 ⊗ₖ ·) <;> simp [kronecker_add]) fun _ _ _ ↦ _), ← map_pow] <;> congr <;> aesop
 
 lemma pairWeil_eq_smul_of_projOn_eq A (hf : projOn _ A f = f) (hg : g ∈ Kf .. ⊓ supportedOn n A)
   (hh : h ∈ Kf .. ⊓ supportedOn _ A) : pairWeil S T a b (g, h) f = (a.val (detFin s' h) *

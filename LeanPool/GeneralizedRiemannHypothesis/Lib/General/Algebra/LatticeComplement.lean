@@ -75,7 +75,7 @@ lemma exists_isPrimitiveMatrix_mul_fromBlocks (m : Matrix π (σ ⊕ τ) A) : Ha
     ∃ (a : GL σ A) (e : GL τ A) (z : Matrix σ τ A),
       IsPrimitiveMatrix R (m * fromBlocks a.val z 0 e.val) :=
   (have ⟨b, _, h⟩ := ad.isValuationPair.exists_isPrimitiveMatrix_mul · (0 ⊕ᵥ 1)
-  have e := (by aesop : toBlocks₂₁ _ = 0) ▸ b.1.fromBlocks_toBlocks
+  have e := (by aesop : toBlocks₂₁ _ = 0) ▸ b.val.fromBlocks_toBlocks
   (isUnit_fromBlocks_zero₂₁'.1 ⟨b, e.symm⟩).elim (⟨·.unit, ·.unit, _, e ▸ h⟩))
 
 /-- For an adelic pair R ⊂ A and a left invertible matrix m over A, there is an invertible a

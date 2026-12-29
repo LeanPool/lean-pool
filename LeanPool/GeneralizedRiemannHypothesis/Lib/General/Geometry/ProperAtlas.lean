@@ -92,7 +92,7 @@ lemma isAffinelyCovered_algPoints {C} [Category C] {ι : C ⥤ CommAlg k} (h : �
     fun c x ↦ (H _ (h c) (lift _ _ (x.down.w.trans (map_comp (CommRingCat.ofHom _) _)))).elim fun u
     e ↦
     ⟨⟨ofHom { toRingHom := u.hom'
-               commutes' := by simpa [← E] using! (e =≫ _).trans (lift_snd ..) }⟩,
+              commutes' := by simpa [← E] using! (e =≫ _).trans (lift_snd ..) }⟩,
     by exact congr(⟨$(OverMorphism.ext ((e =≫ _).trans (lift_fst ..)))⟩)⟩⟩
 
 end GRH

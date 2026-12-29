@@ -108,14 +108,14 @@ variable {C} [Category C] {m n} {V L : C ⥤ _} (R : Subfunctor (V ⊗ L))
 /-- For R ⊂ V × L, the functor of points with m witnesses: tuples (x, l_1, …, l_m) with every
 (x, l_i) in R. -/
 def witnessed (m : ℕ) : C ⥤ Type _ := .mk ({t : _ × (Fin m → _) // ∀ i, (t.1, t.2 i) ∈ R ·})
-  fun f ↦ ↾fun t ↦ ⟨(V.map f t.val.1, _), (R.map f <| t.2 ·)⟩
+  fun f ↦ ↾fun t ↦ ⟨(V.map f t.val.1, _), (R.map f <| t.property ·)⟩
 
 namespace witnessed
 
 /-- For g: Fin m → Fin n, the natural map (x, l) ↦ (x, l∘g) from points with n witnesses to
 points with m witnesses. -/
 def reindexWitness (g : Fin m → Fin n) :
-  witnessed R n ⟶ witnessed R m where app _ := ↾(⟨(_, _ ∘ g), ·.2 ∘' g⟩)
+  witnessed R n ⟶ witnessed R m where app _ := ↾(⟨(_, _ ∘ g), ·.property ∘' g⟩)
 
 /-- The boundary map from the free abelian group on points with m + 1 witnesses to that on
 points with m: the alternating sum of omissions of one witness. -/
@@ -125,7 +125,8 @@ def boundary m := ∑ j, (-1) ^ j.val • freeAb.map (reindexWitness R (@succAbo
 chains with m witnesses. -/
 def cokerBoundary m := desc (α :=
   boundary ..) (boundary R m) (m.casesOn (by simpa [boundary, add_neg_eq_zero] using freeAb.hom_ext)
-  (AlgebraicTopology.AlternatingFaceMapComplex.d_squared (.mk _ (reindexWitness R ·.1) ⋙ freeAb)))
+  (AlgebraicTopology.AlternatingFaceMapComplex.d_squared
+      (.mk _ (reindexWitness R ·.unop) ⋙ freeAb)))
 
 /-- The natural isomorphism from the functor of points with zero witnesses for R to V that
 forgets the empty tuple of witnesses. -/
@@ -221,7 +222,8 @@ variable {U : Subfunctor V} (hU : ∀ A, ∀ x ∈ U A, ∃ l, (x, l) ∈ R _) {
 /-- If every point of U ⊂ V has a witness, the map x ↦ [x] from ℤ[V]/ℤ[U] to chains with no
 witness modulo boundaries. -/
 def fromRel : relFreeAb U ⟶ abCoker (boundary R 0) :=
-  desc (freeAb.map (noWitness R).inv ≫ π _) (hom_ext (proj_boundary_of_eq_zero <| hU · _ ·.2))
+  desc (freeAb.map (noWitness R).inv ≫ π _) (hom_ext (proj_boundary_of_eq_zero <| hU · _
+      ·.property))
 
 /-- The additive map sending a cocycle, a map to F from chains with n witnesses modulo
 boundaries, to its class in Ext^n(ℤ[V]/ℤ[U], F). -/
