@@ -66,11 +66,12 @@ at A. Then `localCocycles` has length at most that of B^n plus that of ker(ρ(γ
 B^n, for any inertial γ. -/
 lemma length_localCocycles_le : length O (localCocycles ρ L A B) ≤ length O (n →
   B) + length O (ker ((ρ γ - 1) • 1 : End O (n → B))) := (hA.exists_isFrob _).rec fun φ hφ ↦ by
-  grw [← relLength_add_length_inf _ (proj ⟨_, hA.tameGenerator.2.1⟩).ker, relLength_ker,
+  grw [← relLength_add_length_inf _ (proj ⟨_, hA.tameGenerator.property.1⟩).ker, relLength_ker,
     length_mono le_top, length_top, ← relLength_bot, relLength_le_of_inj (proj ⟨φ, hφ.1⟩),
     relLength_bot] <;> rintro _ ⟨⟨y, Y, rfl⟩, h⟩ <;> have C := (mem_selmerModule_iff.1
     Y).1 <;> have Z := (tame_affineAction hB hA C hm ho ⟨·, ·⟩ hq Y.2 |>.1 h)
-  exacts [by simpa [*, sub_smul] using (Z _ (.inv_mul (by simpa) (γ.2.mul_iff.2 hφ)) ▸ C φ _ :),
+  exacts [by simpa [*, sub_smul] using (Z _ (.inv_mul (by simpa) (γ.property.mul_iff.2 hφ)) ▸
+      C φ _ :),
     funext ∘ (hA.decompGroup_le hφ (U := cocycleKer _ C) (Y.2 {0}) Z · ·.2)]
 
 omit hm ho hq
@@ -82,7 +83,7 @@ lemma exists_conj_side_detects [NumberField.IsCMField E] {γ} (t : ↑hA.tameGen
   P ∉ placesDividing E ℓ) (u : ∀ g ∈ inertiaAbove {v}, ρ g = 1) (hv : v = P ∨ v = star P) : ∃ b A',
   IsPlaceOver (Ω := Ω) A' v ∧ ∀ {S L}, ∀ c ∈
   selmerModule ρ S L B, c (idOrConjInv b γ) = 0 → (∀ g ∈ inertiaAbove {v}, c g = 0) ∧ ∀ φ,
-  IsFrob A P.q φ → c (idOrConjInv b φ) = 0 → ∀ g : decompGroup _ A', c g.1 = 0 := by
+  IsFrob A P.q φ → c (idOrConjInv b φ) = 0 → ∀ g : decompGroup _ A', c g.val = 0 := by
   have T θ {c} C u j g := (tame_affineAction hB hA (ρ := ρ.comp θ) (c := c) C (m := 1) (by simpa)
     (.of_forall u) g (by simp [hA.valuation_natCast_eq_one_iff.2 l]) j).1
   simp_rw [mem_selmerModule_iff, ← t]

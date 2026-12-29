@@ -39,21 +39,22 @@ lemma Lift.mk_thetaPhiInv_eq_coeff : ∀ a, thetaPhiInv n a = PreTilt.coeff n a.
 @[simp] lemma Lift.thetaPhiInv_smul (g : Gp p) : ∀ a, thetaPhiInv n (g • a) = g • thetaPhiInv n a :=
   n.rec (theta_smul g) fun _ ↦ frobEnd_bijective.2.forall.2 ∘ by simp
 
-lemma Lift.frobE_dvd_iff {c : Lift.Chart} {n a} : (c.frobE n).1 ∣ a ↔
+lemma Lift.frobE_dvd_iff {c : Lift.Chart} {n a} : (c.frobE n).val ∣ a ↔
   thetaPhiInv n a = 0 := by
   let Frobenius : RingAut Ainf := ofBijective _ frobEnd_bijective
-  have image : (c.frobE n).1 = (Frobenius ^ n) c.E := by
+  have image : (c.frobE n).val = (Frobenius ^ n) c.E := by
     rw [Lift.Chart.frobE, c.coe_φ_pow, RingAut.coe_pow]
     rfl
-  change (c.frobE n).1 ∣ a ↔ theta ((Frobenius⁻¹ ^ n) a) = 0
+  change (c.frobE n).val ∣ a ↔ theta ((Frobenius⁻¹ ^ n) a) = 0
   rw [image, theta_eq_zero_iff_xi_dvd, ← c.associated_E_xi.dvd_iff_dvd_left, inv_pow]
-  exact (dvd_map_symm (Frobenius ^ n).toMulEquiv (a := c.E.1)).symm
+  exact (dvd_map_symm (Frobenius ^ n).toMulEquiv (a := c.E.val)).symm
 
 namespace Lift.Chart
 
 /-- Let f: A_inf → S be S-linear, α in S, r in A_inf, and θ_n = θ∘φ^{−n}. If θ_n(α) divides
 θ_n(r) in O_C, then θ_n(f(r)) = θ_n(αx) for some x in S. -/
-lemma exists_frobE_dvd_sub_of_dvd (f : _ →ₗ[c.S] _) α r (h : thetaPhiInv n α.1 ∣ thetaPhiInv n r) :
+lemma exists_frobE_dvd_sub_of_dvd (f : _ →ₗ[c.S] _) α r (h : thetaPhiInv n α.val ∣ thetaPhiInv n
+    r) :
   ∃ x, c.frobE n ∣ f r - α * x :=
   ((theta_surjective.comp (Equiv.surjective _)).exists.1 h).imp' f fun a _ ↦ .imp' f (fun b (k :
   r - α • a = c.frobE n • b) ↦ by simpa using congr(f $k)) (frobE_dvd_iff.2 (by simpa [smul_def]))
@@ -77,9 +78,9 @@ lemma mem_of_fixed_thetaPhiInvS {K : Subalgebra ℚ_[p] _} {y} (h : ∀ g : Gp p
 
 /-- Let y in O^♭ be fixed by every g in G_p fixing S pointwise. For every N and all large n, the
 N-th component of y in O_C/p is the n-th component of the reduction modulo p of some s in S. -/
-lemma eventually_exists_coeff_eq_of_fixed {y : OFlat} (h : ∀ g : Gp p, (∀ s : c.S, g • s.1 = s) →
+lemma eventually_exists_coeff_eq_of_fixed {y : OFlat} (h : ∀ g : Gp p, (∀ s : c.S, g • s.val = s) →
   g • y = y) N : ∀ᶠ n in .atTop,
-  ∃ s : c.S, y.coeff N = PreTilt.coeff n s.1.constantCoeff := let t := teichmuller p y
+  ∃ s : c.S, y.coeff N = PreTilt.coeff n s.val.constantCoeff := let t := teichmuller p y
   have ⟨_, ⟨x, hx, rfl⟩, e⟩ := SeminormedAddCommGroup.mem_closure_iff.1 (@ax_exists_near_fixed p _
     (fixingSubgroup _ c.S) (thetaPhiInv N t) (by erw [← coe_smul, ← thetaPhiInv_smul,
        smul_teichmuller, h · ·])) ‖(p : ℂ_[p])‖ (by simp [ne])
@@ -125,7 +126,7 @@ noncomputable def bicommutant :=
   Subalgebra.comap (lmul c.S _) (.centralizer _ {G | ∀ y ∈ amaxImage, G y ∈ amaxImage})
 
 @[simp] lemma ainfToBPlus_mem_bicommutant {c : Chart} (s : c.S) : ainfToBPlus s ∈ c.bicommutant :=
-  c.bicommutant.2 s
+  c.bicommutant.algebraMap_mem' s
 
 attribute [local simp] mem_span_singleton IsUnit.ne_zero IsUnit.pow map_p_pow_mul ne pow_mem
 
@@ -222,7 +223,8 @@ lemma exists_bicommutant_mul_phi_E_eq_one : ∃ u ∈ c.bicommutant, u * ainfToB
 
 /-- Let ν in S have ξ ∈ (p, ν)A_inf, and let λ₀ be the coordinate that is the identity on S. For
 b in A and M ≥ 0, p^M λ̂₀(b) = s + ν^M w with s in S, w in S_B. -/
-lemma exists_pow_mul_extendedCoord_eq_add (ν : c.S) (h : ∃ b, ν.1 ∣ xi - p * b) (b : Amax) M : ∃ s :
+lemma exists_pow_mul_extendedCoord_eq_add (ν : c.S) (h : ∃ b, ν.val ∣ xi - p *
+    b) (b : Amax) M : ∃ s :
   c.S, ∃ w ∈ c.bicommutant, p ^ M * c.extendedCoord c.oneIndex (algebraMap _ _ b) =
   ainfToBPlus s + ainfToBPlus ν ^ M * w := let ⟨_, _, f⟩ := b.exists_p_pow_mul_eq_add h M
   ⟨_, _, c.extendedCoord_mem_bicommutant _ _, by
@@ -243,11 +245,12 @@ in B^+. -/
 lemma z_dvd_sub {g} (h : FixesLambda c.f g) (hy : y ∈ c.bicommutant) :
   ainfToBPlus c.z ∣ g • y - y := by
   obtain ⟨⟨_, _, _, _, f⟩, _, e⟩ := (c.eventually_exists_pow_mul_eq_add_z_mul
-    hy).exists, show c.z.1 ∣ g • c.z by erw [z_eq_teichmuller, smul_teichmuller]; simp [map_dvd,
+    hy).exists, show c.z.val ∣ g • c.z by erw [z_eq_teichmuller, smul_teichmuller]; simp [map_dvd,
     untilt_dvd_iff.1, OC.dvd_iff_norm_le, untilt_frobGal_smul]
   simpa [← mul_sub, h, e] using congr(ainfToBPlus c.z ∣ g • $f - $f)
 
-lemma eq_zero_of_z_pow_dvd (h : ∀ n, ainfToBPlus c.z ^ n ∣ y) : y = 0 := c.7.rec fun a e ↦
+lemma eq_zero_of_z_pow_dvd (h : ∀ n, ainfToBPlus c.z ^ n ∣ y) : y = 0 :=
+    c.associated_xi.rec fun a e ↦
   BPlus.eq_zero_of_forall_pow_dvd a (by
   simp_all (maxDischargeDepth := 4) [← e, add_mul, ← pow_mul, mul_pow, IsUnit.map, z])
 

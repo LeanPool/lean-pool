@@ -105,7 +105,7 @@ lemma thetaShift_thetaProduct {p} (hp : IsRiemannTuple p D) (ht : ∑ k, star (p
   -- `exp (π i r c) = exp (π i c) ^ r`, and `exp (2 π i m) = 1` drops out.
   have h_pow (c : ℂ) : cexp (Real.pi * I * (D.r * c)) = cexp (Real.pi * I * c) ^
     D.r := by
-    simp [← exp_nat_mul, mul_left_comm]
+    simp [← exp_natCast_mul, mul_left_comm]
   have h_int (c : ℂ) : cexp (2 * Real.pi * I * (c + m)) = cexp (2 * Real.pi * I * c) := by
     simp [mul_add, exp_add, mul_comm _ (m : ℂ)]
   -- By adjunction and `h_chi` the multipliers give `χ(u) ^ r`; by `hm` the phases give
@@ -150,7 +150,7 @@ lemma riemann_relation {p} (hp : IsRiemannTuple p D) (ht : ∑ k, star (p k).1 �
   x.thetaProduct q μ' w 0 * x.thetaProduct p μ w z = (D.rTorsion.relIndex D.T).sqrt * ∑ s,
   x.thetaProduct p (μ - (·.1 • s) ∘ p) w 0 * x.thetaProduct q (μ' + (·.1 • s) ∘ q) w z := by
   obtain ⟨m, r, _⟩ := x.latticeOver_mono (S := D.rTorsion) D.torsion_mem_lagrangian,
-    x.hasGoodReduction_trivial.4.ne_bot, (x.thetaCoord_mem_thetaSpace · |>.1)
+    x.hasGoodReduction_trivial.one_lt.ne_bot, (x.thetaCoord_mem_thetaSpace · |>.1)
   obtain ⟨_, d⟩ := x.discreteTopology_latticeOver_lagrangian.of_subset m,
     ((dualLattice_nsmul_le r fun _ ↦ (x.nsmul_mem_latticeOver r).1).antisymm fun _ h
     _ ↦ by simpa using h _ ∘ (x.nsmul_mem_latticeOver r).2).trans x.dualLattice_periodLattice
@@ -262,24 +262,26 @@ lemma isCutOutAt_reduction [Field k] {φ : v.valuationSubring →+* k} (hφ : Su
   have P j {I} {a p : I → _} k (h : ∀ b, IsIntegralCoords (x.thetaCoord · (a b)) (p b)) :=
     (R j).thetaNorm_lt_iff_coords (T _) (by simp) (p :=
     fun l ↦ (·.1.eval (p l))) (U j) k (h · |>.imp' _ fun s ⟨e, t, h⟩ ↦ ⟨fun f ↦ by simpa
-    [eval_eq, aeval_def, eval₂_eq, e] using (H f.2 (algebraMap ..) s⁻¹ _), ⟨_, Y t _⟩, by simp [h]⟩)
-  have Q j (f : homogeneousSubmodule ..) := P _ (⟨·.1, by simp⟩) hq ⟨_, E j ▸ f.2.mul (Y c _)⟩
+    [eval_eq, aeval_def, eval₂_eq, e] using (H f.property (algebraMap ..) s⁻¹ _), ⟨_, Y t _⟩, by
+    simp [h]⟩)
+  have Q j (f : homogeneousSubmodule ..) := P _ (⟨·.1, by
+      simp⟩) hq ⟨_, E j ▸ f.property.mul (Y c _)⟩
   simp only [thetaNorm, LinearMap.domRestrict_apply, AlgHom.toLinearMap_apply, ↓thetaNorm_pow,
     ↓← v.mem_maximalIdeal_iff, ← IsLocalRing.ker_eq_maximalIdeal φ hφ, RingHom.mem_ker, map_eval,
     eval_map, add_smul, map_mul, map_pow, aeval_X, sizeAt_mul, ne_eq, ne_of_gt, not_false_eq_true,
-    G.hasMultiplicativeNorm (.of_mem_thetaSpace (f := aeval _ (Subtype.val _)) (R _).1
+    G.hasMultiplicativeNorm (.of_mem_thetaSpace (f := aeval _ (Subtype.val _)) (R _).toIsAmpleType
       ((U _).le ⟨_, rfl⟩).1) ⟨G.nsmul _, _⟩, pow_add,
     G.thetaNorm_pos (x.thetaCoord_mem_thetaSpace c) (x.thetaCoord_ne_zero c), pow_pos,
     mul_lt_mul_iff_left₀, eval_X, mul_eq_zero, pow_eq_zero_iff, or_iff_not_imp_right, *] at P Q
-  have L d : Surjective fun f : homogeneousSubmodule D.T _ d ↦ (⟨_, f.2.map φ⟩ :
+  have L d : Surjective fun f : homogeneousSubmodule D.T _ d ↦ (⟨_, f.property.map φ⟩ :
       homogeneousSubmodule ..) | ⟨g, h⟩ => ⟨⟨_, sum_mem fun m a ↦ isHomogeneous_monomial
     (surjInv hφ (g.coeff m)) (h.degree_eq_sum_deg_support a).symm⟩, by simp [surjInv_eq]⟩
   use by simp +contextual, fun j ↦ ?_, fun _ a ↦ Subtype.forall'.2 ((L _).forall.2 fun f ↦ by
-   simpa +contextual [Q, hx .., ((hx ..).1.1 (hl _)).ne_zero, H f.2, mul_comm (φ _)] using! P
+   simpa +contextual [Q, hx .., ((hx ..).1.1 (hl _)).ne_zero, H f.property, mul_comm (φ _)] using! P
     _ (W _ ▸ fun ⟨_, y, h, rfl⟩ ↦ ⟨⟨_, D.degree_spec.2 _ a _ h⟩, by simp⟩) hp f)
   erw [← (imageMod ..).span_eq, map_coe, Set.image_eq_range, ← (L _).range_comp, (R
     _).finrank_reduction_eq (T _) (by simp) (U _) hφ (y := ⟨⟨_, by simp⟩, by
-    simp [Algebra.smul_def]; tauto⟩) fun f ↦ by simp +contextual [Q, H f.2], ← (finrank
+    simp [Algebra.smul_def]; tauto⟩) fun f ↦ by simp +contextual [Q, H f.property], ← (finrank
     ..).sqrt_eq', (R _).finrank_sq_eq_relIndex (hp := (R _).isPosRiemann).2.1, W,
     relIndex_latticeOver]; simp
 

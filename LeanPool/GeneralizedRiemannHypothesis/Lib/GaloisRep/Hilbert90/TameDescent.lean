@@ -130,7 +130,8 @@ lemma exists_algHom_of_finite_quotients (o : IsProfiniteRing R) : let I N := spa
        (Ideal.Quotient.mk (I (N !))) (F (out (x N)) (out (y N)))
      rw [Ideal.Quotient.mk_out, (e (M := N !)).eq, Ideal.Quotient.mk_out, Ideal.Quotient.mk_out])
    have c a := H (fun _ _ _ ↦ mk _ a) (by tauto) 0 0
-   use ⟨.mk' ⟨⟨Λ, c 1⟩, H _ (map_mul _)⟩ (H _ (map_add _)), c⟩, (H (const _ <| q ·) (by tauto) 0 :),
+   use { RingHom.mk' ⟨⟨Λ, c 1⟩, H _ (map_mul _)⟩ (H _ (map_add _)) with commutes' := c },
+     (H (const _ <| q ·) (by tauto) 0 :),
      fun N ↦ ⟨.of_not_infinite fun i ↦ ((Set.toFinite {_}).preimage_embedding _).notMem_hyperfilter
      (by simpa using! (o (out ∘ i.natEmbedding _)).choose_spec.1 N ! (by simp)), t.of_map _
      (by tauto) (by ext x; apply IsPeriodicPt.map congr($(t.2.2.1) x); tauto)⟩
@@ -174,9 +175,10 @@ lemma hilbert90_gl (h : IsArtinianRing R ∨ IsProfiniteRing R) (c : GL n R) {Y}
   · choose Λ H _ T using t.exists_algHom_of_finite_quotients (by lia); choose k W a b using fun N ↦
       this (T N) (by tauto) (.map
       _ c) (by ext; simp [hY]; rfl) (by rw [← map_twistedNorm, hc] <;> bound) inferInstance
-    let L := Λ.mapMatrix.comp (piAlgEquiv (n := n) R).symm.toAlgHom
+    let L := Λ.mapMatrix.comp
+      (piAlgEquiv (n := n) (β := fun N ↦ R ⧸ span {(↑(N !) : R)}) R).symm.toAlgHom
     exact ⟨(piUnits.symm k).map L, _, by convert ← map_mul L .. ▸ congrArg L (funext
-      a) <;> bound [Λ.2], by simpa using! congrArg L (funext b : _ = 1 + m • W)⟩
+      a) <;> bound [Λ.commutes'], by simpa using! congrArg L (funext b : _ = 1 + m • W)⟩
   let τ := .mulLeft R c.val ∘ₛₗ σ.toSemilinearMap.mapMatrix
   have ⟨_, ⟨e, w, trace_eq⟩, hσ, _, _⟩ := t
   choose hτ _ using fun i v ↦
@@ -238,10 +240,10 @@ lemma exists_norm (h : Finite R ∨ IsProfiniteRing R) (hu : IsUnit x) (hf : σ 
   choose z hz using (eq_of_le_of_card_ge (fun | _, ⟨z, rfl⟩ => div_eq_one.2 (by
     ext; simpa using! (isFixedPt_norm t.2.2.1).symm)) (index_ker ((range p).prod s) ▸
     index_range (f := s 0 / s 1).ge.trans (index_antitone fun c hc ↦ (t.hilbert90_unit (by tauto)
-    (by simp) c.property (by simpa using! congr($hc.val.val))).elim fun a e ↦ ⟨⟨a,
+    (by simp) c.property (by simpa using! congr($(hc).val.val))).elim fun a e ↦ ⟨⟨a,
         e.1⟩, div_eq_of_eq_mul''
     (by ext; tauto)⟩))).ge (x := ⟨hu.unit, h₁⟩) (div_eq_one.2 (by ext; tauto))
-  use z, z.property, z⁻¹.property, by simpa using! congr($hz.val.val)
+  use z, z.property, z⁻¹.property, by simpa using! congr($(hz).val.val)
 
 end IsTameAtLevel
 

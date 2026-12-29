@@ -68,7 +68,7 @@ lemma ax_exists_near_fixed (J : Subgroup (Gp p)) {x : ℂ_[p]} (hx : ∀ g ∈ J
       simp only [mem_roots', ne_eq, IsRoot.def, eval_finsetSum, eval_pow, eval_sub, eval_X, eval_C,
         and_congr_right_iff, f]
       introv _ _
-      rw [← map_eq_zero g, map_sum, sum_equiv g.1]
+      rw [← map_eq_zero g, map_sum, sum_equiv g.toEquiv]
       <;> simp; grind [smul_coe_Cp, dist_smul, =_ dist_eq_norm]))).trans (by simp_all [f, T,
       ← coe_eq, norm_sum_le_of_forall_le_of_nonneg])).trans'
     simp_all only [Set.mem_image, SetLike.mem_coe, mem_fixedField_iff, exists_exists_and_eq_and,
@@ -86,7 +86,7 @@ lemma ax_exists_near_fixed (J : Subgroup (Gp p)) {x : ℂ_[p]} (hx : ∀ g ∈ J
 the image of QBar_p in ℂ_p. -/
 lemma exists_algebraic_of_fixed_near_one {x : ℂ_[p]} (hx : ∀ᶠ g : Gp p in nhds 1, g • x = x) :
     ∃ y, x = coe' y := ((krullTopology_mem_nhds_one_iff ..).1 hx).elim fun E ⟨_, h⟩ ↦
-    ((E.toSubmodule.map toComplL.1).isClosed_of_finiteDimensional.closure_subset
+    ((E.toSubmodule.map toComplL.toLinearMap).isClosed_of_finiteDimensional.closure_subset
     (fixedField_fixingSubgroup E ▸ ax_exists_near_fixed _ h)).imp (by tauto)
 
 open Subtype decompGroup MulSemiringAction PadicInt Set Topology
@@ -98,10 +98,10 @@ lemma valuation_comap_intQpBar_lt_one :
 
 lemma residueCard_padic : residueCard ℚ_[p] (intQpBar p) = p :=
   (Nat.card_congr ((IsLocalRing.ResidueField.mapEquiv
-  (.subringCongr (t := subring p) (by aesop))).trans residueField).1).trans (by simp)
+  (.subringCongr (t := subring p) (by aesop))).trans residueField).toEquiv).trans (by simp)
 
 instance isLocalGalois_padic : IsLocalGalois (Gp p) ℚ_[p] (intQpBar p) := ⟨fun g ↦
-  mem_decompGroup_iff.2 (by simp [← nndist_zero_right, ← nndist_smul g ·]), (congrArg (a₁ :=
+  mem_decompGroup_iff.2 (by simp [← nnDist_zero_right, ← nnDist_smul g ·]), (congrArg (a₁ :=
   subring p) (IsDiscreteValuationRing ·) (by aesop)).mp instIsDiscreteValuationRing,
   (Nat.card_ne_zero.1 (residueCard_padic.trans_ne NeZero.out)).2⟩
 
@@ -117,7 +117,7 @@ lemma denseRange_emb_padicAlgCl : DenseRange ι := isDenseInducing_coe.dense_iff
     Subfield.toIntermediateField _ (padic_mem_topologicalClosure (coeRingHom.comp ι).fieldRange)
   range_comp .. ▸ (IsGalois.integral _ · |>.algebraMap.mem_intermediateField_of_minpoly_splits
   ((@IsAlgClosed.of_denseRange Ω L _ _ isClosed_closure.completeSpace_coe _ _ (RingHom.codRestrict _
-  L (subset_closure ⟨·, rfl⟩)).toAlgebra (dense_iff.2 (range_comp .. ▸ .rfl)) _).1 _)))
+  L (subset_closure ⟨·, rfl⟩)).toAlgebra (dense_iff.2 (range_comp .. ▸ .rfl)) _).splits _)))
 
 /-- The homomorphism j : Γ → Gal(QBar_p over ℚ_p) is an open embedding whose image consists of the
 elements fixing e(K) pointwise. -/
@@ -129,16 +129,20 @@ through j, is the absolute Galois group of the fixed field of j(Γ), in the sens
 lemma isLocalGalois_localFieldOf {j : Γ →* Gp p} (hj :
   IsOpenEmbedding j) : let := compHom (PadicAlgCl p) j
   IsLocalGalois Γ (fixedFieldOf j.range) (intQpBar p) := by intro; exact
-  { IsClosedEmbedding.compactSpace ⟨hj.1, j.range.isClosed_of_isOpen hj.2⟩, hj.isTopologicalGroup,
+  { IsClosedEmbedding.compactSpace ⟨hj.toIsEmbedding, j.range.isClosed_of_isOpen hj.isOpen_range⟩,
+      hj.isTopologicalGroup,
   hj.toHomeomorph.symm.totallyDisconnectedSpace, IsGaloisGroup.of_mulEquiv (j.ofInjective
-  hj.1.2) (by tauto), (isLocalGalois_padic.of_finite (id ⟨j.range, hj.2⟩)).1 with
-                                mem_decompGroup g := isLocalGalois_padic.4 _, isOpen_stabilizer x :=
-                                  hj.continuous.1 _ (isLocalGalois_padic.1.6 x) }
+  hj.toIsEmbedding.injective) (by
+  tauto), (isLocalGalois_padic.of_finite (id ⟨j.range, hj.isOpen_range⟩)).1 with
+                                mem_decompGroup g := isLocalGalois_padic.mem_decompGroup _,
+                                isOpen_stabilizer x :=
+                                  hj.continuous.isOpen_preimage _
+                                      (isLocalGalois_padic.toIsProGalois.isOpen_stabilizer x) }
 
 /-- e : Ω → ℚBar_p induces A, and j embeds the decomposition group of A openly in Gal(ℚBar_p over
 ℚ_p), compatibly with e, onto the elements fixing e(K) pointwise. -/
 def InducesPlace [MulSemiringAction Γ Ω] K [Field K] [Algebra K Ω] (A : ClosurePlace) e (j :
-  decompGroup Γ A →* Gp p) := ((intQpBar p).comap e = A ∧ ∀ g x, j g (e x) = e (g.1 • x)) ∧
+  decompGroup Γ A →* Gp p) := ((intQpBar p).comap e = A ∧ ∀ g x, j g (e x) = e (g.val • x)) ∧
   IsCompletionGroup (e.comp (algebraMap K Ω)) j
 
 variable (K Γ) [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
@@ -149,19 +153,20 @@ the automorphisms fixing ι(K) pointwise. -/
 lemma exists_inducesPlace [NumberField K] {ι A} (h : (intQpBar p).comap ι = A) :
     ∃ j, InducesPlace (Γ := Γ) K A ι j := h ▸ let U := id (OpenSubgroup.mk _
          (adjoin ℚ_[p] (Set.range (ι.comp (algebraMap K Ω)))).fixingSubgroup_isOpen)
-  have ⟨⟨f, c⟩, hf⟩ := exists_galois_restrict Γ U.1 ι
+  have ⟨⟨f, c⟩, hf⟩ := exists_galois_restrict Γ U.toSubgroup ι
   let e := (f.ofInjective fun g h e ↦ Subtype.coe_injective (eq_of_smul_eq_smul
     ((denseRange_emb_padicAlgCl ι).eq (hf g · ▸ e ▸ hf ..)))).trans (.subgroupCongr
-    (le_antisymm (fun _ ⟨o, k⟩ ↦ k ▸ decompGroup.map hf <| isLocalGalois_padic.4 o.1) fun σ s ↦
+    (le_antisymm (fun _ ⟨o, k⟩ ↦ k ▸ decompGroup.map hf <|
+    isLocalGalois_padic.mem_decompGroup o.val) fun σ s ↦
     fixingSubgroup_fixedFieldOf _ (h := (isCompact_range c).isClosed).le fun ⟨x, m⟩ ↦ ι.injective
     (dist_le_zero.1 (_root_.dist_self (ι x) ▸ le_on_closure (by simp [dist_eq_norm,
     ← valuation_intQpBar_le_iff, ← map_sub, ← Valuation.comap_apply, ← isEquiv_comap _,
     ← val_smul s (x - _), smul_sub]) (by fun_prop) (by fun_prop) (adjoin_le_subfield _ _ (fun _ ⟨o,
     k⟩ ↦ k ▸ padic_mem_topologicalClosure (RingHom.fieldRange _) o) subset_closure
     ((fixedFieldOf_fixingSubgroup _).le (hf · x ▸ congrArg ι (m ⟨_, _, rfl⟩))))))))
-  ⟨U.1.subtype.comp e.symm, by simpa [↓e.surjective.forall, eq_comm] using! hf,
-    U.2.isOpenEmbedding_subtypeVal.comp ((c.subtype_mk _).homeoOfEquivCompactToT2 (f :=
-    e.1)).symm.isOpenEmbedding, by simp [U, MonoidHom.range_comp, ← AlgEquiv.smul_def,
+  ⟨U.toSubgroup.subtype.comp e.symm, by simpa [↓e.surjective.forall, eq_comm] using! hf,
+    U.isOpen'.isOpenEmbedding_subtypeVal.comp ((c.subtype_mk _).homeoOfEquivCompactToT2 (f :=
+    e.toEquiv)).symm.isOpenEmbedding, by simp [U, MonoidHom.range_comp, ← AlgEquiv.smul_def,
     forall_mem_adjoin_smul_eq_self_iff]⟩
 
 end GRH

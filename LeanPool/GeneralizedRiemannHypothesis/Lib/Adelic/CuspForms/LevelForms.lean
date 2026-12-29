@@ -76,7 +76,7 @@ section
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] (P : LevelPlaces E)
 
 instance isConjApart_chosenPlace : IsConjApart P.chosenPlace :=
-  ⟨P.apart.1.comp Sum.inl_injective, fun _ _ ↦ P.apart.2 (.inl _) (.inl _)⟩
+  ⟨P.apart.injective.comp Sum.inl_injective, fun _ _ ↦ P.apart.star_ne (.inl _) (.inl _)⟩
 
 /-- All places of P: those of `chosenPlace` and of `twistPlace`, indexed by the disjoint union. -/
 abbrev placeAt := P.chosenPlace ⊕ᵥ P.twistPlace
@@ -101,9 +101,10 @@ attribute [local simp] map_classSum mul_classSum mul_sum Rat.smul_def mul_nonneg
 variable {S H χ κ e} (σ : ℂ ≃+* ℂ) (φ φ' : S.LevelForm H χ κ e)
 
 lemma LevelForm.algFormRep_eq_self_of_mem {k} (hk : k ∈ levelOf S.placeAt ⊥) :
-  algFormRep κ e k φ.1 = φ.1 := by simp [levelSpace_levelOf_apply φ.2 _ 1 (mem_levelOf.1 hk).2]
+  algFormRep κ e k φ.val = φ.val := by
+      simp [levelSpace_levelOf_apply φ.property _ 1 (mem_levelOf.1 hk).2]
 
-lemma LevelForm.mem_sphericalAt {w} (hS : w ∉ S.places.conjClosure) : φ.1 ∈ sphericalAt
+lemma LevelForm.mem_sphericalAt {w} (hS : w ∉ S.places.conjClosure) : φ.val ∈ sphericalAt
   (algFormRep ..) w := by simp [↓algFormRep_eq_self_of_mem, maxCompactAt_le_levelOf hS _]
 
 /-- Evaluation at g, as a complex-linear map on the level forms `S.LevelForm H χ κ e`. -/
@@ -130,8 +131,9 @@ lemma LevelForm.innerAt_eq_stdClassSum : innerAt σ φ φ' =
   unfold innerAt; generalize_proofs; dsimp [smoothPairing]
   rw [classIntegral_eq_of_le (pairing_mem_smoothInvariants ‹_› ..).1 (fun k hk g ↦ σ.injective (by
     simp [← mul_assoc, RCLike.mul_conj, ← map_pow, @Complex.norm_eq_one_of_pow_eq_one _
-    (.card H), ne_of_gt, fun φ : LevelForm .. ↦ (congr($(φ.2 ⟨_, hk⟩).1 g) : φ.toSmoothForm.1 _ =
-    χ _ • φ.toSmoothForm.1 g)])) (levelOf_le_Kf (H := H))]; simp [mul_comm]; rfl
+    (.card H), ne_of_gt, fun φ : LevelForm .. ↦
+    (congr($(φ.property ⟨_, hk⟩).val g) : φ.toSmoothForm.val _ =
+    χ _ • φ.toSmoothForm.val g)])) (levelOf_le_Kf (H := H))]; simp [mul_comm]; rfl
 
 lemma LevelForm.conj_innerAt : σ⁻¹ (conj (σ (φ'.innerAt σ φ))) = φ.innerAt σ φ' := by
   simp [innerAt_eq_stdClassSum, starRingEnd_apply, star_form weylGram_posDef.1, -dotProduct]
@@ -161,7 +163,7 @@ lemma isOfFinOrder_level_char k : IsOfFinOrder (χ.comp (levelOf.reduction ..) k
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {S : LevelPlaces E}
   {H : Subgroup (∀ i, GL n (ResField (S.placeAt i)))} {χ : H →* ℂ} in
 instance : Fact (χ.comp (levelOf.reduction _ H) =ᶠ[nhds 1] 1) := ⟨.mono ((isOpen_levelOf (w :=
-  S.placeAt) (H := ⊥)).preimage continuous_subtype_val |>.mem_nhds (by simp)) fun k h ↦ by
+  S.placeAt) (H := ⊥)).preimage continuous_subtypeVal |>.mem_nhds (by simp)) fun k h ↦ by
   simp [show levelOf.reduction _ _ k = 1 from Subtype.ext (mem_levelOf.1 h).2]⟩
 
 /-- Let φ, B be forms, σ ∈ Aut ℂ, p a permutation of the infinite places carrying the weight of φ to
@@ -251,7 +253,7 @@ include hz
 /-- Hadamard's inequality: k forms of squared norm at most e^β at σ have squared covolume at
 most e^(kβ) at σ. -/
 lemma covolumeSq_le : covolumeSq z σ ≤ exp (k * β) := by
-  grw [covolumeSq, hadamard_det_inequality posSemidef_pairingMatrix, exp_nat_mul,
+  grw [covolumeSq, hadamard_det_inequality posSemidef_pairingMatrix, exp_natCast_mul,
     ← Fin.prod_const]; gcongr
   simpa [↓← Complex.re_eq_norm.2 posSemidef_pairingMatrix.diag_nonneg, pairingMatrix, normSqAt,
     weylNormSq, ← Complex.reLm_coe] using hz _

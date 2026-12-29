@@ -43,8 +43,8 @@ lemma Data.card_Y_le {j} (hj : j ≤ D.m) :
 twice the Harish-Chandra parameter of the weight (`Data.columnsY`, `Data.lastEntry` m). -/
 lemma Data.isHCParam_Y : IsHCParam D.columnsY (D.lastEntry D.m)
   (D.paramY D.m) := have ⟨k, _⟩ := Nat.exists_eq_add_one.2 D.k_pos
-  have hL {T} x := ((@finProdFinEquiv D.m T x).natAdd k).2
-  by refine fun τ ↦ ⟨(hasGap_gridParam ..).1,
+  have hL {T} x := ((@finProdFinEquiv D.m T x).natAdd k).isLt
+  by refine fun τ ↦ ⟨(hasGap_gridParam ..).injective,
     (?_ : _ = Fintype.card (D.Y _)) ▸ ((@gridBlockEquiv _ _ D false 0).forall_congr' fun _ ↦
     exists_congr fun _ ↦ and_congr_right (hcParameter_eq_of_steps τ (fun p ↦ 2 * (D.rowParameter
     τ (p ⊓ k) - p.sub k) - (D.h - D.t.succ) * (2 * ((p - k) / D.t.succ) + (p - k) % D.t.succ ⊓ 1 :))
@@ -100,9 +100,10 @@ of two algebraic forms is the index of the level in K₀, times the cardinality 
 lemma LevelPlaces.LevelForm.inner_eq_petersson {s} (V : Space E n s) {κ e l} [i : V.IsStd] (h :
   IsHCParam κ e l) {S : LevelPlaces E} {H χ}
   (φ φ' : S.LevelForm H χ κ e) : inner ℂ φ φ' = (levelOf _ H).relIndex (Kf E n) * Fintype.card
-  (WeylIndex n κ) * V.petersson (ofAlgForm l s φ.1) (ofAlgForm l s φ'.1) := by
+  (WeylIndex n κ) * V.petersson (ofAlgForm l s φ.val) (ofAlgForm l s φ'.val) := by
   erw [petersson,
-    integral_mul_eq_classIntegral h (Kf ..) (isForm_ofAlgForm h _).conj.1 _ (star_ofAlgForm i.1)]
+    integral_mul_eq_classIntegral h (Kf ..) (isForm_ofAlgForm h _).conj.toIsAutomorphic _
+    (star_ofAlgForm i.signs_eq_one)]
   simp only [mul_assoc, gramForm_apply, ← toLinearMap₂'_apply', Subgroup.relIndex_self,
     Nat.cast_one, mul_one]
   have nonzero : (Fintype.card (WeylIndex n κ) : ℂ) ≠ 0 := by
@@ -170,7 +171,8 @@ noncomputable def LValueData.kernelForm (g : Gf E Unit) : X.auxPair.FormV :=
   have t k := by ext1; simpa using! congr(X.kernelValue 1 $(X.auxPair.pairWeil_upsilon 1 ⟨k, _⟩ _
                    (by aesop)) g _);
   ⟨⟨X.kernelValue 1 X.auxPair.auxDatum g, mem_smoothFunctions_of_eigen _ isOpen_levelOf t,
-    fun γ h ↦ by simpa using! X.liftKernel.3 1 γ (X.liftKernel.ω (g, h) X.auxPair.auxDatum) 1⟩,
+    fun γ h ↦ by
+    simpa using! X.liftKernel.equivariant 1 γ (X.liftKernel.ω (g, h) X.auxPair.auxDatum) 1⟩,
     (Subtype.ext <| t ·)⟩
 
 /-- The principal level on the finite adelic U(1) at the chosen places indexed by M: integral
@@ -187,7 +189,8 @@ at the places of M. -/
 lemma LValueData.kernelForm_invariant : stdRatPoints.FixesLeft X.kernelForm ∧ X.chosenLevel ≤
   rightStab X.kernelForm := by
   constructor <;> rintro _ ⟨k, e⟩ g <;> simp only [kernelForm] <;> congr 2 with h : 1
-  · simpa [e, weightRep] using! X.liftKernel.3 k 1 (X.liftKernel.ω (g, h) X.auxPair.auxDatum) 1
+  · simpa [e, weightRep] using! X.liftKernel.equivariant k 1 (X.liftKernel.ω (g,
+      h) X.auxPair.auxDatum) 1
   · have := congr(X.kernelValue 1 $(X.auxPair.pairWeil_upsilon k 1 1 (by simp_all)) g h)
     aesop
 

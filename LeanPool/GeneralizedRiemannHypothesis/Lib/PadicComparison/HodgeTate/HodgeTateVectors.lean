@@ -62,7 +62,8 @@ lemma exists_hasHodgeTateWeight {p h : ℕ} {R :
     (algebraMap A.ProdRing A.GenericRing)) _)))⟩)) ..).symm.trans ((congrArg (B Y)
     (injective_restrictToPairs ?D (hodgeTateMap_galois_twist (by simp [*]) hξ (hk _)))).trans (by
     simp [algebra_compatible_smul (PadicAlgCl p), *])))), fun u ↦ by
-    simp only [HodgeH.baseChange_map, LinearMap.coe_comp, LinearEquiv.coe_coe, LinearMap.coe_mk,
+    simp only [HodgeH.baseChange_map, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+        LinearMap.coe_mk,
       LinearMap.coe_toAddHom, Function.comp_apply]
     erw [hodgeTateMap_map, h₁, hv, hξ, ← restrictToPairs_map, (B W).symm_apply_eq.2]
     erw [← map_comp, ← map_comp]; congr 2; exact hom_ext⟩

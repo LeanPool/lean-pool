@@ -34,7 +34,8 @@ lemma exists_three_term_free {G H} [CommGroup G] [CommGroup H] (φ : G →* H) c
     (hL : 0 < L) (h : (L * M) ^ n ≤ orderOf (φ g)) : ∃ T, (∀ σ ∈ T, ∃ e, σ = c * g ^ e) ∧
     (M ^ n / (n * M ^ 2) : ℝ) ≤ #T ∧ ∀ i j, 0 < i → i < j → j ≤ L → ∀ σ ∈ T, ∀ τ ∈ T, ∀ ρ ∈ T, φ
     (τ / σ) ^ j = φ (ρ / σ) ^ i → φ (τ / σ) = 1 := (exists_large_sphere n M).elim fun k _ ↦ by
-  have := pow_injOn_Iio_orderOf.comp map_injOn fun _ k ↦ h.trans' (finFunctionFinEquiv (⟨_, k ·⟩)).2
+  have := pow_injOn_Iio_orderOf.comp map_injOn fun _ k ↦
+      h.trans' (finFunctionFinEquiv (⟨_, k ·⟩)).isLt
   use image (c * g ^ map (L * M) ·) (sphere n M k)
   rw [card_image_iff.2 fun _ a _ b _ ↦ this.mono (fun v k ↦ show ∀ i, _ from fun i ↦ ?_)
     a b ?_]
@@ -76,8 +77,9 @@ lemma exists_three_term_free {G H} [CommGroup G] [CommGroup H] (φ : G →* H) c
 field of class number h, with every I_i J_i principal, there are i ≠ j with I_i J_j
 principal. -/
 lemma exists_mul_principal {K} [Field K] [NumberField K] {I J : Fin (classNumber K + 1) → FinPlace
-  K} (H : ∀ i, ((I i).1 * (J i).1).IsPrincipal) : ∃ i j, i ≠ j ∧ ((I i).1 * (J j).1).IsPrincipal :=
-  let c (v : FinPlace K) := mk0 ⟨_, mem_nonZeroDivisors_of_ne_zero v.3⟩
+  K} (H : ∀ i, ((I i).asIdeal * (J i).asIdeal).IsPrincipal) : ∃ i j,
+  i ≠ j ∧ ((I i).asIdeal * (J j).asIdeal).IsPrincipal :=
+  let c (v : FinPlace K) := mk0 ⟨_, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩
   have e v w : _ ↔ c v * c w = 1 := by rw [← map_mul, mk0_eq_one_iff]
   by simp_all; grind [Fintype.exists_ne_map_eq_of_card_lt (c ∘ I) (card_fin _).ge]
 

@@ -29,20 +29,21 @@ d(u), and N!·d(u) = N!. -/
 lemma exists_line_stabilizer_log {E} [Field E] [NumberField E] {w : FinPlace E} N [NeZero N] {m}
   (hm : m ∣ w.q - 1) {u h} (hu : ∀ z, z ∈ Subgroup.zpowers ((LocInt w).unitGroupToResidueFieldUnits
   ⟨u, h⟩)) : ∃ (H : Subgroup (GL (Fin N) (ResField w))) (a : H →* Multiplicative (ZMod m)) (lg d :
-  _ → _), ∃ γ, (∀ g : Kw _ w, (reduceGL g ∈ H ↔ g.1 ∈ blockParahoric (min 1)) ∧
-  (∀ h, a ⟨reduceGL g, h⟩ = lg (g.1 0 0)) ∧ a.transfer (reduceGL g) = d g.1.1.det ∧
-  (g.1 ∈ proIwahori → a.transfer (reduceGL g) = 1 ∧ ∀ h, a ⟨reduceGL g, h⟩ = 1)) ∧
+  _ → _), ∃ γ, (∀ g : Kw _ w, (reduceGL g ∈ H ↔ g.val ∈ blockParahoric (min 1)) ∧
+  (∀ h, a ⟨reduceGL g, h⟩ = lg (g.val 0 0)) ∧ a.transfer (reduceGL g) = d g.val.val.det ∧
+  (g.val ∈ proIwahori → a.transfer (reduceGL g) = 1 ∧ ∀ h, a ⟨reduceGL g, h⟩ = 1)) ∧
   lg u = .ofAdd 1 ∧ a.transfer γ = d u ∧ N ! * (a.transfer γ).toAdd = N ! := by
   let H := parabolic (R := ResField w) (min 1 ∘ @Fin.val N)
   choose! Λ L using (@id <| IsUnit <| residueOrZero (w := w) ·)
-  have K {x y z} : residue _ y = x.1 → ↑y = z → x =
+  have K {x y z} : residue _ y = x.val → ↑y = z → x =
     Λ z := by grind [residueOrZero_coe, x.ext, IsUnit]
   have ⟨l, hz⟩ : ∃ l : _ →* Multiplicative (ZMod m), l (Λ u) = .ofAdd 1 :=
     ⟨_, (@K _ _ u rfl rfl).rec (monoidHomOfForallMemZpowers_apply_gen hu
     (by simpa [orderOf_eq_card_of_forall_mem_zpowers hu, card_units, ← card_ResField] using! hm))⟩
   let a := l.comp (⟨⟨(·.1 0 0), by simp⟩, fun _ h ↦ Matrix.mul_apply.trans
     (Fintype.sum_eq_single 0 fun x hx ↦ by
-    simp [@h.2 x 0 (by simpa [Fin.pos_iff_ne_zero] using hx)])⟩ : H →* _).toHomUnits; let d :=
+    simp [@h.property x 0 (by simpa [Fin.pos_iff_ne_zero] using hx)])⟩ : H →* _).toHomUnits;
+        let d :=
       a.transfer.comp (diagGL.comp (.mulSingle _ 0))
   simp only [← card_ResField, ← ZMod.natCast_eq_zero_iff, Nat.card_pos, cast_pred,
     sub_eq_zero] at hm
@@ -52,7 +53,7 @@ lemma exists_line_stabilizer_log {E} [Field E] [NumberField E] {w : FinPlace E} 
     simp) (by simp_all) fun i x ↦ .trans (by simp [mul_assoc, d, mulSingle_comp_equiv,
     eq_mul_inv_of_mul_eq (diagGL_mul_permGL (mulSingle i _) (.swap 0 i))]) congr(d $(x.ext (by
     simp [← Units.coe_prod]))), rfl⟩) (fun t ↦ ⟨t.toSpecialLinearGroup, by simpa [*, ↓map_nsmul]
-    using! (congr(AddMonoidHom.mk' (fun c ↦ (a.transfer (toGL (transvection t.3 c))).toAdd) (by
+    using! (congr(AddMonoidHom.mk' (fun c ↦ (a.transfer (toGL (transvection t.hij c))).toAdd) (by
     simp [transvection_add]) $card_nsmul_eq_zero')), rfl⟩) (by bound))
   refine ⟨_, a, l ∘ Λ, d ∘ Λ, _, fun g ↦ by
     simpa [blockParahoric, proIwahori, residuePreimage, ↓Subgroup.copy_eq] using ⟨by bound, fun _ ↦

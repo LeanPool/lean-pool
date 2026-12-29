@@ -36,7 +36,7 @@ lemma mem_powers_card_of_isLinearMap_pow F {i} [Field F] [Finite F] [Algebra F k
   -- roots of a separable polynomial, and a finite `F`-space has a power of `q` elements.
   let P : F[X] := X ^ (Fintype.card F * i) - X
   have h_sep : P.Separable := galois_poly_separable (ringChar F) _ (dvd_mul_of_dvd_left
-    (ringChar.dvd (FiniteField.cast_card_eq_zero F)) i)
+    (ringChar.dvd (Nat.cast_card_eq_zero F)) i)
   -- `x ↦ x ^ i` sends `0` to `0`, so `i ≠ 0`, and `card F > 1`.
   have h_ne : Fintype.card F * i ≠ 0 ∧ Fintype.card F * i ≠ 1 := by
     simpa [one_lt_card.ne'] using h_lin.map_zero
@@ -98,8 +98,8 @@ private lemma placeTorsion_atPrime {Γ : Type} [CommRing Γ] [Algebra k Γ]
     have onto : Function.Surjective π := fun y ↦ ⟨algebraMap k C y, by simp⟩
     have localMap : IsLocalHom π.toRingHom := IsLocalHom.of_surjective π.toRingHom onto
     have admissible (g : primeCompl (comap o ⊥)) : IsUnit (φ g) := by
-      apply localMap.1
-      have nonzero : o g ≠ 0 := g.2
+      apply localMap.map_nonunit
+      have nonzero : o g ≠ 0 := g.property
       exact ((congrArg (fun f : Γ →ₐ[k] k ↦ f g) mapEq).trans_ne nonzero).isUnit
     let lifted : Localization.AtPrime (comap o ⊥) →ₐ[k] C :=
       IsLocalization.liftAlgHom admissible
@@ -184,9 +184,9 @@ private lemma placeTorsion_evaluation_eq_zero
     (Z : k →+ (specOver k (TrivSqZeroExt k k) ⟶ x.groupScheme))
     (reduce : ∀ a, specOver.map (fstHom k k k) ≫ Z a = 0)
     (hs : ∀ a : k, (placeTorsionMap (TrivSqZeroExt.map (a • (LinearMap.id : k →ₗ[k] k)))
-      (placeTorsionMap s u)).1 = Z a)
+      (placeTorsionMap s u)).val = Z a)
     (action : ∀ c : NumberField.RingOfIntegers E, ∀ a, c • Z a = Z (x.baseHom c * a))
-    (ρ : k → placeTorsion x B) (hρ : ∀ a, (placeTorsionMap s (ρ a)).1 = Z a)
+    (ρ : k → placeTorsion x B) (hρ : ∀ a, (placeTorsionMap s (ρ a)).val = Z a)
     (f : placeTorsion x B →ₛₗ[x.baseHom] B)
     (natural : ∀ φ : B →ₐ[k] B, f (placeTorsionMap φ u) = φ (f u))
     (tangent : (s (f u)).snd = 0)
@@ -200,7 +200,7 @@ private lemma placeTorsion_evaluation_eq_zero
   algebraize [x.baseHom.kerLift]
   refine eq_zero_of_dvd_cofactor hN fun i g hg hi ↦ hdiv g ?_
   by_contra nonzero
-  have key {y a} (hy : (placeTorsionMap s y).1 = Z a) : a ^ i = γ i (f y) / (s g).fst := by
+  have key {y a} (hy : (placeTorsionMap s y).val = Z a) : a ^ i = γ i (f y) / (s g).fst := by
     refine placeTorsion_scaled_coefficient s @inj @fac hdiv hτ₀ hδ (hγ i hi)
       f natural hg nonzero a ?_ ?_
     · exact (placeTorsionMap_comp ..).trans (Subtype.ext (hy ▸ reduce a :))
@@ -224,14 +224,17 @@ private lemma exists_placeTorsion_universal (hw : D.IsGoodAt (ker x.baseHom)) :
   obtain ⟨-, ⟨-, p, i, ⟨hp⟩⟩, _, _⟩ := isGoodAt_ker_spec hw
   obtain ⟨c, hc'⟩ := IsDedekindDomain.exists_eq_span_pair (mem_ker.2 i) hp
   obtain ⟨Γ, ι₀, _, _, _, k₀, hι₀⟩ :=
-    exists_finite_kernel_ring (@IsFinite.of_comp _ _ _ (lift (p • 𝟙 x.groupScheme) (c • 𝟙 _)).1 (fst
-    _ x.groupScheme).1 (by simp [↓← Over.comp_left, (x.finite_flat_surjective_smul hp).2]) _)
+    exists_finite_kernel_ring (@IsFinite.of_comp _ _ _ (lift (p • 𝟙 x.groupScheme) (c • 𝟙 _)).left
+        (fst
+    _ x.groupScheme).left (by
+    simp [↓← Over.comp_left, (x.finite_flat_surjective_smul hp).toIsFinite]) _)
   simp only [comp_lift, ModuleObj.comp_smul, Category.comp_id,
     CartesianMonoidalCategory.hom_ext_iff, lift_fst, AddMonObj.zero_comp, lift_snd, and_imp]
     at k₀ hι₀
   let v : placeTorsion .. := ⟨ι₀, by simp [placeTorsion, *]⟩
   refine ⟨Γ, inferInstance, v, fun C _ _ ↦ ?_⟩
-  refine ⟨fun _ _ h ↦ map_bijective.1 ((Over.mono_of_mono_left ι₀).1 _ _ congr($h)), ?_⟩
+  refine ⟨fun _ _ h ↦
+      map_bijective.1 ((Over.mono_of_mono_left ι₀).right_cancellation _ _ congr($h)), ?_⟩
   simpa [placeTorsionMap, placeTorsion, *, map_bijective.2.exists, Function.Surjective]
     using @hι₀ (specOver k C)
 
@@ -243,7 +246,7 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
   [Module k W] (f : ∀ C [CommRing C] [Algebra k C] [IsLocalRing C], placeTorsion x C →ₛₗ[x.baseHom]
   W →ₗ[k] C) (hf : ∀ {C C'} [CommRing C] [Algebra k C] [CommRing C'] [Algebra k C'] [IsLocalRing C]
   [IsLocalRing C'] φ y l, f C' (placeTorsionMap φ y) l = φ (f C y l)) (hf₂ : ∀ y, specOver.map
-  (fstHom k k k) ≫ y.1 = 0 → f _ y = 0) (H : ∀ l, (∀ C [CommRing C] [Algebra k C] [IsLocalRing C]
+  (fstHom k k k) ≫ y.val = 0 → f _ y = 0) (H : ∀ l, (∀ C [CommRing C] [Algebra k C] [IsLocalRing C]
   [Module.Finite k C] y, f C y l = 0) → l = 0) : finrank k W ≤ card D.Index - 1 := by
   obtain ⟨⟨-, ⟨h0, _, _, _⟩, _, ⟨g⟩⟩, ν, -, hτ⟩ := isGoodAt_ker_spec hw,
     exists_param_pow_card_eq_zero hw e hy
@@ -255,7 +258,7 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
   have N : placeTorsionMap _ ⟨Z 1, by simp +contextual [h₁]⟩ = 0 := Subtype.ext (hX 1)
   obtain ⟨s, hΔ⟩ := fac _ _ N
   change placeTorsionMap s u = _ at hΔ
-  have hs a := congr((placeTorsionMap _ $hΔ).1).trans (h₃ a)
+  have hs a := congr((placeTorsionMap _ $hΔ).val).trans (h₃ a)
   let B := Localization.AtPrime (comap o ⊥)
   let z : B →ₐ[k] k := (fstHom ..).comp s
   have reduced : placeTorsionMap z u = 0 := by
@@ -293,7 +296,7 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
   have scalingRoot (a : k) : aeval (a • τ) (minpoly k pb.gen) = 0 :=
     aeval_eq_zero_of_dvd_aeval_eq_zero hm.dvd' (by simp [_root_.smul_pow, τpow])
   let ρ (a : k) := placeTorsionMap (pb.lift (a • τ) (scalingRoot a)) u
-  have hρ (a : k) : (placeTorsionMap s (ρ a)).1 = Z a := by
+  have hρ (a : k) : (placeTorsionMap s (ρ a)).val = Z a := by
     have scale : s.comp (pb.lift (a • τ) (scalingRoot a)) = (scaling a).comp s := by
       apply pb.algHom_ext
       change s (pb.lift (a • τ) (scalingRoot a) τ) = scaling a (s τ)
@@ -301,7 +304,7 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
       ext
       · simp [scaling, hτ₀]
       · simp [scaling]
-    change (placeTorsionMap s (placeTorsionMap (pb.lift _ _) u)).1 = Z a
+    change (placeTorsionMap s (placeTorsionMap (pb.lift _ _) u)).val = Z a
     rw [← placeTorsionMap_comp, scale, placeTorsionMap_comp]
     exact hs a
   let F := _ ⧸ ker x.baseHom
@@ -319,8 +322,8 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (ker x.baseHom)) {V : Valuatio
       [placeTorsionMap, Nat.card_ne_zero]))] using h ∘ (pow_eq_zero_of_le · hN)
   have positive := @lt 0 (hδ ∘ by simp +contextual)
   let evaluations : W →ₗ[k] _ :=
-    ((⟨_, Quot.ind (f k).2⟩ : _ →ₗ[F] _).flip.prod
-      (.pi fun j : Set.Ioi (Fin.mk 0 positive) ↦ γ (Nat.card F ^ j.1.1) ∘ₗ f _ u))
+    ((⟨_, Quot.ind (f k).map_smul'⟩ : _ →ₗ[F] _).flip.prod
+      (.pi fun j : Set.Ioi (Fin.mk 0 positive) ↦ γ (Nat.card F ^ j.val.val) ∘ₗ f _ u))
   refine (evaluations.finrank_le_finrank_of_injective (.of_ker _ fun l h₀ ↦ H l
     fun C _ _ _ _ x ↦ ?_)).trans ?_
   on_goal 2 =>
@@ -347,7 +350,7 @@ variable {k : _} {l} [Field k] [CharP k l] [Fact l.Prime] (f : ℕ) (X Y : Over 
 
 /-- If Spec B is a scheme over a field k of prime characteristic l, then l = 0 in B. -/
 lemma natCast_eq_zero_of_over_charP {l B} [CharP k l] (s : Spec B ⟶ Spec ⟨k⟩) :
-  (l : B) = 0 := by simp [CharP.cast_eq_zero, ← map_natCast (preimage s).1]
+  (l : B) = 0 := by simp [CharP.cast_eq_zero, ← map_natCast (preimage s).hom']
 
 /-- For a scheme X over a field k of prime characteristic l, the absolute l^f-Frobenius X → X,
 acting on B-valued points through x ↦ x^{l^f} on B. -/
@@ -362,8 +365,8 @@ lemma comp_absFrobenius {B} t : t ≫ absFrobenius f X =
 lemma absFrobenius_comm g : absFrobenius f X ≫ g = g ≫ absFrobenius f Y :=
   hom_ext_of_cover LineBundle.one (by simp [← Category.assoc, comp_absFrobenius])
 
-lemma absFrobenius_apply x : absFrobenius f X x = x := by simpa [X.1.fromSpecResidueField_apply]
-  using (congr($(comp_absFrobenius f X (X.1.fromSpecResidueField x)) default))
+lemma absFrobenius_apply x : absFrobenius f X x = x := by simpa [X.left.fromSpecResidueField_apply]
+  using (congr($(comp_absFrobenius f X (X.left.fromSpecResidueField x)) default))
 
 lemma picClass_pull_absFrobenius {ι L} (h : @IsLinearSystem _ ι L) : l ^ f • L.picClass =
   (L.pull (absFrobenius f X)).picClass := picClass_pow
@@ -397,7 +400,7 @@ lemma AgreeModEps.ringChar_smul_and_smul_eq_zero {T y} (h : AgreeModEps hq hq T 
     (by simpa [IsInfinitesimal, eq_zero_iff_factors_zero_section] using h _ _ (homMk _ w ≫ τ))
     <;> exact congr($((by simp [v.nsmul_injective_and_eq_zero x.smoothOfRelativeDimension
     (mkIdTerminal.from _), mul_smul, v.smul, *, natCast_eq_zero_of_over_charP
-    (s ≫ (specOver k _).hom), (x.exists_tangent_log _).choose_spec (ψ := ψ)] : τ ≫ _ = τ ≫ 0)).1)
+    (s ≫ (specOver k _).hom), (x.exists_tangent_log _).choose_spec (ψ := ψ)] : τ ≫ _ = τ ≫ 0)).left)
 
 /-- Drinfeld's lifting lemma. Let x, x' deform x₀ over k[ε], and let c in O_E kill all
 infinitesimal points of A_x'. Then some homomorphism F: A_x → A_x' reduces to c, and F(y) =
@@ -407,12 +410,14 @@ lemma drinfeld_lift {c : 𝓞 E} (hc : ∀ T y, AgreeModEps hq' hq' T y 0 → c 
   hq.schemeMap ≫ F = c • hq'.schemeMap ∧ ∀ T y' y, AgreeModEps hq' hq T y' y → y ≫ F = c • y' := by
   choose V z ha hV using (exists_isEtaleChart · Y.relative_dim)
   choose C j _ _ hj using
-    (@exists_affine_mem_range_and_range_subset _ · (x.toFamily.1 ⁻¹ᵁ _) (ha _))
+    (@exists_affine_mem_range_and_range_subset _ · (x.toFamily.left ⁻¹ᵁ _) (ha _))
   choose F h K using by simpa using (exists_hom_of_rel (c • 𝟙 _) (AgreeModEps hq' hq _) (fun a h ↦
     (h · · <| · ≫ a)) (by aesop) (by aesop) (.ofArrows _ j) (zariskiPrecoverage_le_fpqcPrecoverage _
     (by aesop)) fun _ _ ⟨a⟩ ↦ (exists_isSqZeroExt_mod_eps (j a ≫ _)).elim fun _ ⟨ψ, _, e, hψ, _,
-    H⟩ ↦ (hV _ (Spec.map ψ ≫ j a ≫ x.toFamily.1) _ (fun _ _ ↦ hj a ⟨_, rfl⟩) (by simp [reassoc_of%
-    e, *]) (hψ.1.1.comp_left _).choose_spec).imp' x'.isGroupBaseChange.pointEquiv.2
+    H⟩ ↦ (hV _ (Spec.map ψ ≫ j a ≫ x.toFamily.left) _ (fun _ _ ↦ hj a ⟨_, rfl⟩) (by
+    simp [reassoc_of%
+    e, *]) (hψ.surjective_and_mul_eq_zero.1.comp_left _).choose_spec).imp'
+    x'.isGroupBaseChange.pointEquiv.invFun
     fun _ w _ _ t ↦ (H t.w).rec fun _ ↦ (by ext; simp [pointEquiv, ← ·, w.1]))
   use F, h, K _ _ _ fun _ _ _ ↦ by ext; simp [pointEquiv, IsPullbackAlong.comp_toFamily], K
 

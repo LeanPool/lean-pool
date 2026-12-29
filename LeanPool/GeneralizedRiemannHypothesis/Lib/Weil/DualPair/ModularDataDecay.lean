@@ -55,7 +55,7 @@ modulo 𝔪. Then wherever the adelic lift of Ψ is nonzero, the matrix so arran
 over O_w at each w dividing 𝔪. -/
 lemma isPrimitiveMatrix_of_liftFn_ne_zero [Finite n] {ι Ψ} (e : Matrix n' n ι) (l : ∀ y, Ψ y ≠ 0 →
   HasLeftInv (e.map y)) ⦃w x⦄ (o : w ∈ 𝔪.places) (h : 𝔪.liftFn Ψ x ≠ 0) :
-  IsPrimitiveMatrix (LocInt w).1 ((e.map x).map (evalAt w)) := by
+  IsPrimitiveMatrix (LocInt w).toSubring ((e.map x).map (evalAt w)) := by
   let := Fintype.ofFinite n
   exact ((dite_ne_right_iff.1 h).imp fun _ ↦ l _).elim fun i ⟨L, l⟩ ↦
     ⟨by solve_by_elim [idem_mul_mem_Ô.1], _, .symm
@@ -83,6 +83,7 @@ lemma pairTheta_modDatum_decay [WeilData E] a b {Ψ} (o : Nonempty 𝔪.places) 
     _ · (one_le_height k) (height_pos g) (H k g) fun l ↦ (T.exists_short_basis_matrix.choose_spec
     k).rec fun Y u ↦ ⟨_, (S.exists_short_isotropic l).imp fun x ⟨h0, i, e⟩ ↦ ⟨_, _, u, e, le_rfl,
     .inr i, by simp [← vecAtPoint_hom], .inl fun y c ↦ (S.mul_coordMatrix_ne_zero h0 (_ * (_ * Y.map
-    _)) ((isPrimitiveMatrix_of_liftFn_ne_zero _ (by tauto) o.some.2 c).2.imp (by tauto)) :)⟩⟩)⟩
+    _)) ((isPrimitiveMatrix_of_liftFn_ne_zero _ (by tauto) o.some.property c).2.imp (by
+    tauto)) :)⟩⟩)⟩
 
 end GRH

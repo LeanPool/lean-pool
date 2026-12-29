@@ -39,9 +39,10 @@ of signs `blockSigns` j, acting on the positive block and trivially on the negat
   ((U.reindex j (by simp [signMatrix])).toMonoidHom.comp (U.inl 1 (-1))).compLeft _
 
 omit [NumberField E] in
-lemma posBlockEmb_spec k : (posBlockEmb j k τ)⁻¹.1.1 = posBlockEmb j k⁻¹ τ ∧ ↑(posBlockEmb j k τ) ∈
+lemma posBlockEmb_spec k : (posBlockEmb j k τ)⁻¹.val.val = posBlockEmb j k⁻¹ τ ∧
+    ↑(posBlockEmb j k τ) ∈
   blockDiagAlg (blockSigns j) ∧ principalMinor (posBlockEmb j k τ) (blockSigns j · = 1) =
-  (k τ).1.1.det ∧ principalMinor (posBlockEmb j k τ) (blockSigns j · = -1) = 1 := by
+  (k τ).val.val.det ∧ principalMinor (posBlockEmb j k τ) (blockSigns j · = -1) = 1 := by
   simp [mem_blockDiagAlg, reindex_equiv j, ← principalMinor_submatrix j, principalMinor_fromBlocks]
 
 omit [Fintype p] in
@@ -63,11 +64,12 @@ include hγ
 attribute [local simp↓] mul_pow prod_ne_zero_iff posBlockEmb_spec diagTorus matchedPoly
   pairedDetProd stackedDetProd fst_prod snd_prod fst_sum C_mul' snd_sum smul_smul diagonal_apply
   AlgHom.map_det realPairWeil_polyVector Nat.card_eq_fintype_card val_posBlockEmb_apply_coe
-  letterMinor injective_id inl_injective bind₁_bind₁ smul_pow prod_smul prod_pair _root_.funext_iff
+  letterMinor injective_id inl_injective comp_aeval_apply smul_pow prod_smul prod_pair
+      _root_.funext_iff
 
 lemma realPairWeil_stackedDetProd k u : realPairWeil γ 0 (posBlockEmb j k,
-  u) (posFockVector j (stackedDetProd e fun τ ↦ (η τ · * (k τ).1.1⁻¹ᵀ))) = (∏ τ,
-  (k τ).1.1.det ^ card (ι τ))⁻¹ • posFockVector j (stackedDetProd e
+  u) (posFockVector j (stackedDetProd e fun τ ↦ (η τ · * (k τ).val.val⁻¹ᵀ))) = (∏ τ,
+  (k τ).val.val.det ^ card (ι τ))⁻¹ • posFockVector j (stackedDetProd e
   η) := have := congr(posFockVector j $(twoSidedSubst_stackedDetProd e η (u ·) (k⁻¹ ·)))
   by simp_all [rename_eq_aeval, reindex_equiv j]
 
@@ -81,15 +83,15 @@ private lemma realMatching_circle_integral
     let t (z : Circle) : GInf E 1 := fun _ ↦ diagTorus _ fun i ↦ z⁻¹ ^ ite (e.symm i).isLeft 2 1
     let Ω (z : Circle) :=
       let o := diagTorus 1 (const a z⁻¹)
-      (∏ τ, o.1.1.det ^ card (ι τ)) • realPairWeil γ 0 (posBlockEmb j (t z), fun _ ↦ o) v
+      (∏ τ, o.val.val.det ^ card (ι τ)) • realPairWeil γ 0 (posBlockEmb j (t z), fun _ ↦ o) v
     (∀ x Q, realPairWeil (s := blockSigns f) γ 0 (1, x) (polyVector _ (matchedPoly f j η)) =
       polyVector _ Q → ℓ x v = ℓ' Q) →
     (2 * π)⁻¹ • (∫ θ in 0..2 * π,
-      ((∏ τ, (k τ).1.1.det ^ card (ι τ)) • ℓ (posBlockEmb j k)) (Ω (.exp θ))) =
-        ℓ' (matchedPoly f j fun τ i ↦ η τ i * (k τ).1.1ᵀ) := by
+      ((∏ τ, (k τ).val.val.det ^ card (ι τ)) • ℓ (posBlockEmb j k)) (Ω (.exp θ))) =
+        ℓ' (matchedPoly f j fun τ i ↦ η τ i * (k τ).val.valᵀ) := by
   intro η t Ω hx
   have transport {z} := hx (posBlockEmb j (k * t z)) ((_ : ℂ) • matchedPoly f j fun τ i ↦
-    z⁻¹.1 ^ 2 • η τ i * (k τ).1.1ᵀ) (by
+    z⁻¹.val ^ 2 • η τ i * (k τ).val.valᵀ) (by
     simp only [Pi.one_apply, OneMemClass.coe_one, Units.val_one, one_classical, one_mem,
       implies_true, ↓posBlockEmb_spec, ↓realPairWeil_polyVector, ne_eq, units_ne_neg_self,
       not_false_eq_true, ↓prod_pair, Pi.mul_apply, Subgroup.coe_mul, Units.val_mul, det_mul,
@@ -98,9 +100,9 @@ private lemma realMatching_circle_integral
       ↓val_posBlockEmb_apply_coe, submatrix_apply, inv_one, Matrix.one_apply, mul_ite, mul_zero,
       Pi.inv_apply, _root_.mul_inv_rev, InvMemClass.coe_inv, coe_units_inv, ite_smul, zero_smul,
       sum_ite_irrel, Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq', reindex_equiv
-      j, Equiv.symm_apply_apply, sum_sum_type, aeval_eq_bind₁, ↓matchedPoly, ↓letterMinor,
+      j, Equiv.symm_apply_apply, sum_sum_type, ↓matchedPoly, ↓letterMinor,
       ↓pairedDetProd, Matrix.map, algebraMap_eq, map_mul, map_prod, map_pow, ↓AlgHom.map_det,
-      AlgHom.mapMatrix_apply, of_apply, bind₁_X_right, elim_inr, Pi.neg_apply,
+      AlgHom.mapMatrix_apply, of_apply, aeval_X, elim_inr, Pi.neg_apply,
       fromBlocks_apply₁₂, Matrix.zero_apply, sum_const_zero, fromBlocks_apply₂₂, one_smul,
       zero_add, Circle.coe_inv, inv_pow, smul_mul, Matrix.smul_apply, smul_eq_mul,
       ↓C_mul', map_smul]; congr!; simp [η, entrywise, t, mul_comm])
@@ -120,19 +122,19 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
   let t z : GInf E 1 := fun _ ↦ diagTorus _ fun i ↦ z⁻¹ ^ ite (e.symm i).isLeft 2 1
   let r := j ∘ inl ∘ e ∘ inr
   let Ω y z := let o := diagTorus 1 (const a z⁻¹)
-    (∏ τ, o.1.1.det ^ card (ι τ)) • realPairWeil γ 0 (posBlockEmb j (t z), fun _ ↦ o) y
+    (∏ τ, o.val.val.det ^ card (ι τ)) • realPairWeil γ 0 (posBlockEmb j (t z), fun _ ↦ o) y
   have : Continuous (posBlockEmb (E :=
     E) j) := by simp only [continuous_pi_iff, continuous_U_iff_matrix,
       ↓val_posBlockEmb_apply_coe]; fun_prop
   use matchedPoly f j η, (.imp (fun κ hκ ℓ ℓ' equivariance hx ↦ ?_) <|
     isClosed_property denseRange_polyVector
     ((isClosedMap_smul_left fun ℓ : {ℓ : _ →L[ℂ] ℂ // ∀ u w, ℓ (realPairWeil γ 0 (1, u) w) = ℓ w} ↦
-    ℓ.1 (posFockVector j (stackedDetProd e η))).isClosed_range.preimage (f :=
-    fun y ℓ ↦ (2 * π)⁻¹ • ∫ θ in 0..2 * π, ℓ.1 (Ω y (.exp θ))) (by fun_prop))
+    ℓ.val (posFockVector j (stackedDetProd e η))).isClosed_range.preimage (f :=
+    fun y ℓ ↦ (2 * π)⁻¹ • ∫ θ in 0..2 * π, ℓ.val (Ω y (.exp θ))) (by fun_prop))
     (fun P ↦ ⟨_, funext fun ⟨ℓ, m⟩ ↦
     (mul_right_comm ..).trans (div_eq_of_eq_mul (fockPairing_star_self_pos (p := ∏ τ,
     letterMinor τ id id ^ card (ι τ)) (by simp [-letterMinor])).ne' (by
-    let T (s : ℂ) := ℓ (P.bind₁ fun x ↦ s ^ extend r 0 1 x.2.2 • X x)
+    let T (s : ℂ) := ℓ (P.aeval fun x ↦ s ^ extend r 0 1 x.2.2 • X x)
     have h z : ℓ (Ω P z) = T z := by
       simp [-diagTorus, Ω, *]; congr
       simp [r, t, extend, reindex_equiv j, reindex_equiv e, inv_diagonal, Ring.inverse,
@@ -140,10 +142,11 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
     have D τ k : stackedDet τ (η τ k) e = _ * det (of _) := (congrArg det (by
       ext ⟨⟩ ⟨⟩ <;> simp [η] <;> rfl)).trans (det_fromBlocks_zero₁₂' 1 ..)
     simpa [map_one, circleAverage, circleMap, *, det_apply, ↓det_one, ← (by
-      simp only [← aeval_eq_bind₁, aeval_def, algebraMap_eq, eval₂_eq, ↓C_mul', ↓smul_pow,
+      simp only [aeval_def, algebraMap_eq, eval₂_eq, ↓C_mul', ↓smul_pow,
         ↓prod_smul, prod_X_pow_eq_monomial, ↓smul_smul, map_sum, map_smul, smul_eq_mul, T]
       fun_prop : Differentiable ℂ T).diffContOnCl.circleAverage (c := 0) (R := 1)] using!
-      fockPairing_polarisation (X ⟨·, ·, r ·⟩) 1 (ℓ.1 ∘ₗ polyVector _) (P.bind₁ fun (τ, i, k) ↦
+      fockPairing_polarisation (X ⟨·, ·, r ·⟩) 1 (ℓ.toLinearMap ∘ₗ polyVector _) (P.aeval fun (τ, i,
+      k) ↦
       extend r (X ⟨τ, i, ·⟩) 0 k) (T 0 • ∏ τ, letterMinor τ id id ^ card (ι τ)) fun u ↦ by
      unfold T; rw [← m u]
      simp [*, field, RingHom.map_det, Matrix.map]; congr; simp [reindex_equiv j, reindex_equiv e, r,
@@ -152,7 +155,8 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
     (of (curry (curry z τ)))ᵀ
   have hc τ z η : (stackedDet τ η e).eval z = _ := .trans (by
    rw [stackedDet, ← det_transpose]; simp [← det_reindex_self e.symm, det_apply]) (hc τ z ηᵀ)
-  let' M := (κ • (ℓ 1).1 ∘ₗ posFockVector j ∘ₗ .leftInverse _ ∘ₗ .fst .. - ℓ' ∘ₗ .snd ..) ∘ₗ
+  let' M := (κ • (ℓ 1).toLinearMap ∘ₗ posFockVector j ∘ₗ .leftInverse _ ∘ₗ .fst .. - ℓ' ∘ₗ .snd ..)
+      ∘ₗ
     .mulLeft ℂ ((∏ τ, c τ · ^ card (ι τ)), _); with_unfolding_all
     have H (y : (τ : InfinitePlace E) → ι τ → Matrix p m ℂ) :
         M (pairedDetProd (fun τ i k ↦ ((Z τ · k i), X (τ, j (inl i), f (inl k)))) y) = 0 ↔
@@ -165,7 +169,8 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
         LinearMap.coe_snd, snd_mul, ↓snd_prod, snd_det, sub_eq_zero, ↓stackedDetProd,
         ↓matchedPoly, ↓letterMinor, algebraMap_eq, M]; congr!
       · funext z
-        simp only [Pi.mul_apply, Finset.prod_apply, evalₗ_apply, map_prod, hc, prod_mul_distrib,
+        simp only [Pi.mul_apply, Finset.prod_apply, FunLike.evalLinearMap_apply, map_prod, hc,
+            prod_mul_distrib,
           prod_const]
         congr 1
         refine prod_congr rfl fun τ _ ↦ prod_congr rfl fun i _ ↦ ?_

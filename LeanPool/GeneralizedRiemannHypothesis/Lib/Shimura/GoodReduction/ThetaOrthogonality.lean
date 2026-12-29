@@ -118,7 +118,8 @@ lemma finite_range_nsmul_torsion {α} {p : torsionPoints L → α} (hn : n ≠ 0
 /-- A lattice L of full rank in V is cocompact. -/
 lemma isCocompact_of_isFullRankLattice : L.toAddSubgroup.Cocpt :=
   ⟨_, isCompact_closedBall 0 _, fun x ↦ ⟨_, ((finBasis
-  ..).ofZLatticeBasis_span ℝ).le (-floor ..).2, by simpa [neg_add_eq_sub] using! norm_fract_le ..⟩⟩
+  ..).ofZLatticeBasis_span ℝ).le (-floor ..).property, by
+  simpa [neg_add_eq_sub] using! norm_fract_le ..⟩⟩
 
 /-- A continuous f on V is zero if there are complex-linear d arbitrarily close to 0, each with
 a left inverse c such that f vanishes on c⁻¹L: lattices of arbitrarily small mesh are dense. -/
@@ -161,7 +162,7 @@ lemma bddAbove_of_mem_sizes : φ ∈ B.sizes v → BddAbove (range φ) :=
     (le_ciSup (finite_range_nsmul_torsion (mul_ne_zero p q) (factorsThrough_mkQ_of_mem_sizes ⟨G,
     T⟩)).bddAbove)
   grw [← H, LatticeForm.sizeAt, map_sum, Finset.sum_apply, v.map_sum_le fun i _ ↦
-    (fun K ↦ ?_) (k _ (ht i.2))]
+    (fun K ↦ ?_) (k _ (ht i.property))]
   grw [← map_smul, ← LatticeForm.sizeAt, Q.sizeAt_thetaShift ⟨_, N, p, K⟩, ← Finite.le_ciSup _ i,
     ← b (2 • (z + ⟨⟨_, N, p, K⟩, by simp [mul_nsmul, nsmul_mem K]⟩))]
   simp [LatticeForm.sizeAt, thetaShift, ↓two_smul, mul_pow, ← map_pow, ← exp_nsmul]; ring_nf; rfl
@@ -172,7 +173,7 @@ lemma size_le_iSup (h : φ ∈ B.sizes v) x : φ x ≤ iSup φ := le_ciSup (bddA
 holds in degree B + B' for y − x − w with constant 1, then φ(x)ψ(y) ≤ sup_z φ(z)ψ(z + w). -/
 lemma mul_le_iSup_of_hasShiftBound (hφ : φ ∈ B.sizes v) (hψ : ψ ∈ B'.sizes v) (h :
   (B + B').HasShiftBound v (y - x - w) 1) : φ x * ψ y ≤ ⨆ z, φ z * ψ (z + w) := let d := y - x - w
-  match mul_shift_mem_sizes hφ hψ, d.2 with
+  match mul_shift_mem_sizes hφ hψ, d.property with
     | m, ⟨n, o, k⟩ => not_lt.1 fun q ↦ (strictMono_nat_of_lt_succ (f := fun k ↦ ⨆ z,
       φ z * ψ (z + (w + k • d))) (Nat.rec (.trans_le (by simpa [d]) (size_le_iSup (m _) x))
       fun k i ↦ lt_of_mul_lt_mul_right' ((mul_lt_mul_of_pos_left i i.pos).trans_le (by
@@ -183,7 +184,8 @@ lemma mul_le_iSup_of_hasShiftBound (hφ : φ ∈ B.sizes v) (hψ : ψ ∈ B'.siz
 
 omit [IsFullRankLattice L] in
 lemma IsAmpleType.nsmul (G : IsAmpleType B χ) (hn : n ≠ 0) : IsAmpleType (n • B) (χ ^ n) :=
-  ⟨G.1.nsmul n, G.2.nsmul hn, G.3.imp (by simp_all [pow_right_comm _ n])⟩
+  ⟨G.isAppellHumbert.nsmul n, G.isPosRiemann.nsmul hn, G.finite_order.imp (by
+      simp_all [pow_right_comm _ n])⟩
 
 lemma IsAmpleType.thetaNorm_pos (G : IsAmpleType B χ) (hf : f ∈ B.thetaSpace χ) (h :
   f ≠ 0) : 0 < B.thetaNorm v f := by simpa [LatticeForm.sizeAt, thetaShift,
@@ -195,13 +197,15 @@ sizes of degree B'. -/
 lemma LatticeForm.HasShiftBound.of_isPosRiemann_sub (G : IsAmpleType B χ) (P : IsPosRiemann
   (B + -B')) (h : ∀ f ∈ B.thetaSpace χ, ∀ y, B.sizeAt v f y ^ 2 ≤ C * ⨆ x, B.sizeAt v f x * B.sizeAt
   v f (x + w)) : B'.HasShiftBound v w C := fun φ hφ@⟨⟨K, _, m, _⟩, T⟩ x ↦ IsAmpleType.mk
-  (G.add K.neg) P (G.3.imp' (· * m) (by simp_all [mul_pow, pow_mul, pow_right_comm])) |> fun H ↦ by
+  (G.add K.neg) P (G.finite_order.imp' (· * m) (by
+      simp_all [mul_pow, pow_mul, pow_right_comm])) |> fun H ↦ by
   obtain ⟨⟨g, hg, g0⟩, N, _, n⟩ := H.exists_theta_ne_zero,
-    G.exists_nsmul_mem_of_mem_dualLattice (hp := G.2)
+    G.exists_nsmul_mem_of_mem_dualLattice (hp := G.isPosRiemann)
   have positive := H.thetaNorm_pos (v := v) hg g0
   grw [← mul_le_mul_iff_left₀ (pow_pos positive 2), iSup_pow, mul_iSup_le fun s ↦ ?_]
   let u : torsionPoints L :=
-    ⟨(B.riemannForm.toDual G.nondegenerate).symm (B'.riemannForm (s - x)), (s - x).2.imp' (N * ·)
+    ⟨(B.riemannForm.toDual G.nondegenerate).symm (B'.riemannForm (s - x)),
+        (s - x).property.imp' (N * ·)
     fun r o ↦ ⟨by aesop, mul_smul N r (_ : V) ▸ n _ (by simpa using K.le_dualLattice o.2 ·)⟩⟩
   grw [← mul_pow, (by simpa [↓sizeAt_mul, ↓K.sizeAt_thetaShift,
     H.sizeAt_thetaShift, ↓Pi.mul_apply] using ((by simp : B' + (B + -B') = B) ▸ h :) _ ((mul
@@ -228,9 +232,9 @@ permutes modulo L, and h = ⌊√[L^∨ : L]⌋. Theta functions f, g satisfy h�
 
 Known result: Schur orthogonality for the theta group of a polarised complex torus. -/
 lemma IsAppellHumbert.sum_shift_mul_shift T [Fintype T] (a : T → B.dualLattice) (ha : ∀ t, ∃ e :
-  T ≃ T, ∀ s, (t + a s - a (e s)).1 ∈ L) (f g : B.thetaSpace χ) z w :
+  T ≃ T, ∀ s, (t + a s - a (e s)).val ∈ L) (f g : B.thetaSpace χ) z w :
   (L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup).sqrt * ∑ s, B.thetaShift
-  (-a s) g z * B.thetaShift (a s) f w = Fintype.card T * f.1 z * g.1 w := by
+  (-a s) g z * B.thetaShift (a s) f w = Fintype.card T * f.val z * g.val w := by
   have i s := by simpa using (hB.thetaShift_thetaShift (-s) s (f := ·))
   obtain ⟨⟨-, r, p⟩, c, E⟩ := hB.finrank_sq_eq_relIndex,
     schur_lemma (Q := ∑ s, (LinearMap.domRestrict (LinearMap.proj z ∘ₗ B.thetaShift (-a s))
@@ -238,7 +242,7 @@ lemma IsAppellHumbert.sum_shift_mul_shift T [Fintype T] (a : T → B.dualLattice
     simpa [Subtype.ext_iff] using Fintype.sum_equiv e _ _ fun s ↦
       i (-a s) x ▸ by simp [hB.thetaShift_thetaShift t, thetaShift_mem_of_dual, smul_smul, mul_comm,
       (by simpa using hB.thetaShift_add_mem (f := ·) · (a (e s)) (j s)), *]
-  rcases finite_of_finrank_pos p, congr(($E g).1 w), congr(LinearMap.trace _ _ $E)
+  rcases finite_of_finrank_pos p, congr(($E g).val w), congr(LinearMap.trace _ _ $E)
   simp_all [← r, -E, field]
 
 /-- Let B be positive, N·L^∨ ⊂ L with N and all c(a)c(−a) units of the valuation ring O. For
@@ -249,15 +253,16 @@ lemma IsAppellHumbert.exists_proportional_orbit_lattice {O} [CommRing O] [IsDoma
   B.thetaSpace χ) (g : κ → B.thetaSpace χ) i k (c : V → ℂ) {N : ℕ} (n : IsUnit (N : O)) (t :
   ∀ a ∈ B.dualLattice, N • a ∈ L) (f0 : f i ≠ 0) (g0 : g k ≠ 0) (hc : ∀ a ∈ B.dualLattice, ∃ e : Oˣ,
   algebraMap O ℂ e = c a * c (-a)) : ∃ γ ≠ (0 : ℂ), ∀ M : Submodule O _, (∀ a ∈ B.dualLattice,
-  ∀ x ∈ M, c a • B.thetaShift a x ∈ M) → ((∀ k, (g k).1 ∈ M) ↔ ∀ i, γ • (f i).1 ∈ M) := by
+  ∀ x ∈ M, c a • B.thetaShift a x ∈ M) → ((∀ k, (g k).val ∈ M) ↔ ∀ i, γ • (f i).val ∈ M) := by
   let H := (L.submoduleOf B.dualLattice).toAddSubgroup
   obtain ⟨⟨z, j⟩⟩ := Function.ne_iff.1 (Subtype.ext.mt f0),
     H.fintypeOfIndexNeZero (by nlinarith! [hB.finrank_sq_eq_relIndex])
   let A (s : _ ⧸ H) := c (-s.out) • hB.thetaShiftEnd (-s.out)
-  have P {ι k} [Finite ι] {g : ι → _} (h : g k ≠ 0) := let u (p : ι × _) := (A p.2 (g p.1)).1 z
+  have P {ι k} [Finite ι] {g : ι → _} (h : g k ≠ 0) := let u (p : ι × _) := (A p.2 (g p.1)).val z
     (@Finite.exists_max _ _ _ ⟨k, 0⟩ _ (ValuationRing.valuation O ℂ <| u ·)).imp fun a v ↦
     have o (M : Submodule O _) (x : thetaSpace ..) (s : ∀ r : _ ⧸ H, _ → c r.out • B.thetaShift
-      r.out (u a • x) ∈ M) j : x.1 z • (g j).1 ∈ M := (M.smul_mem_iff_of_isUnit (isUnit_of_dvd_unit
+      r.out (u a • x) ∈ M) j : x.val z • (g j).val ∈ M :=
+      (M.smul_mem_iff_of_isUnit (isUnit_of_dvd_unit
       (card_dvd_exponent_nsmul_rank' (_ ⧸ H) (Quot.ind ((eq_zero_iff _).2 <| t _ ·.2))).natCast
       (by simp [n.pow]))).1 (Eq.subst (by
       ext
@@ -269,11 +274,11 @@ lemma IsAppellHumbert.exists_proportional_orbit_lattice {O} [CommRing O] [IsDoma
           (⟨.addLeft ·, fun _ ↦ eq_iff_sub_mem (N := H).1 (by simp)⟩), u, A]
       congr!
       grind [algebraMap.coe_eq_zero_iff, Units.ne_zero])
-      (nsmul_mem (M.sum_smul_mem (fun r ↦ (hc _ r.out.2).choose⁻¹ * (v (j, r)).choose) s) _))
+      (nsmul_mem (M.sum_smul_mem (fun r ↦ (hc _ r.out.property).choose⁻¹ * (v (j, r)).choose) s) _))
     And.intro (mt (fun _ : u a = 0 ↦ o ⊥ (f i) (by simp_all) k) (by simp_all)) o
   obtain ⟨⟨a, q, Q⟩, b, p, P⟩ := P f0, P g0
   exact ⟨_, by simpa using ⟨q, p⟩, fun M s ↦ ⟨fun h ↦ Q M _ ((smul_inv_smul₀ q _).substr
     (by bound)), fun h ↦ by simpa [*, inv_mul_eq_div] using P M _ ((smul_inv_smul₀ p (A _
-    ((_ : ℂ) • _))).substr fun r _ ↦ s _ r.out.2 _ (s _ (-a.2.out).2 _ (h a.1)))⟩⟩
+    ((_ : ℂ) • _))).substr fun r _ ↦ s _ r.out.property _ (s _ (-a.2.out).property _ (h a.1)))⟩⟩
 
 end GRH

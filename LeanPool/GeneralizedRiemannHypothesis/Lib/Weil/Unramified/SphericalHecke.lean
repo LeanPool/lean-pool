@@ -79,7 +79,7 @@ lemma heckeSplit_star : heckeSplit π hw.star j v =
   fun _ ↦ (by simp [← ·])) (by simp [basicDoubleCoset, ← map_inv, indicator,
     atPlace_star (star_star _), -coe_units_inv, ← mapMatrix_apply, ← map_det]; aesop)
 
-lemma heckeSplit_dual {ϖ} : Valued.v ϖ.1 = .exp (-1) → Fintype.card n = i + j →
+lemma heckeSplit_dual {ϖ} : Valued.v ϖ.val = .exp (-1) → Fintype.card n = i + j →
   π (atSplit hw (.scalar n ϖ)) (heckeSplit π hw.star i v) = heckeSplit π hw j v :=
   heckeSplit_star hw _ hv ▸ heckeGL_dual ((mem_sphericalAt_iff _).1 hv)
 
@@ -122,9 +122,11 @@ lemma IsUnitary.le_span_hecke_eigenvectors [Module ℂ W] {π B} (hB : IsUnitary
   p w → w.IsSplit ∧ p (star w)) {U : Submodule ℂ W} [Module.Finite ℂ U] (hU : ∀ w : FinPlace E,
   p w → U ≤ levelSpace π (maxCompactAt n w)) (h : ∀ w h j, ∀ x ∈ U,
   heckeSplit π (hp w h).1 j x ∈ U) : U ≤ .span ℂ {x ∈ U | ∃ c : Subtype p × ℕ
-  → ℂ, ∀ i, heckeSplit π (hp _ i.1.2).1 i.2 x = c i • x} := U.comap_subtype_eq_top.1 (Not.imp_symm
-  (exists_eigenvector_of_commute _ (fun i ↦ h _ (hp _ i.1.2).2 i.2) (by grind [heckeSplit_comm,
-  IsConcreteLE.le_iff])) fun ⟨c, H, _⟩ ↦ H fun x a ↦ Submodule.subset_span ⟨x.2, star c,
+  → ℂ, ∀ i, heckeSplit π (hp _ i.1.property).1 i.2 x = c i • x} :=
+  U.comap_subtype_eq_top.1 (Not.imp_symm
+  (exists_eigenvector_of_commute _ (fun i ↦ h _ (hp _ i.1.property).2 i.2) (by
+  grind [heckeSplit_comm,
+  le_iff_mem_imp_mem])) fun ⟨c, H, _⟩ ↦ H fun x a ↦ Submodule.subset_span ⟨x.property, star c,
     fun ⟨⟨w, o⟩, i⟩
   ↦ ((by simpa using a :) _ o i).elim (·.rec (by simp) (fun _ r x s ↦ sub_eq_zero.1 ((hB.1 _ ·
   |>.1.ne).mtr (by simp [heckeSplit_adjoint _ i B _ (hU w o _) hB.2, heckeSplit_comm, ↓hU _ _ _,
@@ -160,8 +162,8 @@ def IsSphericalOff (S : Finset _) f (P : FinPlace E → _) := f ≠ 0 ∧ (∀ k
 /-- At the split place w, GL_n(O_w) translates f through GL_n(k_w), and the element Σ ΞBar(x) x of
 the group algebra does not kill f. -/
 def HasLabel {w} (hw : _ ≠ w) (Ξ : _ → ℂ) :=
-  (∀ k, reduceGL k = 1 → rightRegular ℂ _ _ (atSplit hw k.1) f = f) ∧ ∑ᶠ x,
-  star (Ξ x) • rightRegular ℂ _ _ (atSplit hw (Function.surjInv reduceGL_surjective x).1) f ≠ 0
+  (∀ k, reduceGL k = 1 → rightRegular ℂ _ _ (atSplit hw k.val) f = f) ∧ ∑ᶠ x,
+  star (Ξ x) • rightRegular ℂ _ _ (atSplit hw (Function.surjInv reduceGL_surjective x).val) f ≠ 0
 
 /-- The multiset, over 1 ≤ j ≤ N, of j − 1 − λ_j if σ = Φ_v, else λ_j + N − j; v the place of σ,
 λ_j = κ.2 v + ∑_{j≤h<N} κ.1 v h. -/
@@ -195,7 +197,7 @@ variable {n ι A W E : Type*} [Fintype n] [Field E] [NumberField E] [NumberField
   {H : Subgroup (∀ i, GL n (ResField (w i)))} {χ : H →* A}
 
 lemma levelSpace_levelOf_apply {v} (hv : v ∈ levelSpace π _ (χ.comp (levelOf.reduction ..))) k (x :
-  H) (e : Kf.reduceFamily w k = x.1) : π k v = χ x • v := by cases x; aesop (add simp mem_levelOf)
+  H) (e : Kf.reduceFamily w k = x.val) : π k v = χ x • v := by cases x; aesop (add simp mem_levelOf)
 
 variable [Finite ι] [IsConjApart w] (s : ∀ i, GL n (ResField (w i)))
 
@@ -203,7 +205,7 @@ variable [Finite ι] [IsConjApart w] (s : ∀ i, GL n (ResField (w i)))
 supported above the w_i and their conjugates whose reductions modulo the w_i are s. -/
 @[local grind] noncomputable def liftResidue := (exists_reduceFamily_eq s).choose
 
-lemma liftResidue_mem_supportedOn : (liftResidue s).1 ∈ Gf.supportedOn n (.range w) := by grind
+lemma liftResidue_mem_supportedOn : (liftResidue s).val ∈ Gf.supportedOn n (.range w) := by grind
 
 /-- Let E be a CM field and w_i finitely many distinct finite places with wBar_i ≠ w_j for all i,
 j. For s in ∏_i GL_n(k_{w_i}), the element `liftResidue` of K₀ attached to s has reductions
@@ -211,8 +213,8 @@ modulo the w_i equal to s. -/
 @[local simp] lemma reduceFamily_liftResidue : Kf.reduceFamily w (liftResidue s) = s := by grind
 
 lemma apply_liftResidue_eq (v : levelSpace π _ (χ.comp (levelOf.reduction ..))) k {s} (e :
-  Kf.reduceFamily w k = s) : π (liftResidue s).1 v =
-  π k v := by simpa using congr(π k $(levelSpace_levelOf_apply v.2 (k⁻¹ * _) 1 (by aesop)))
+  Kf.reduceFamily w k = s) : π (liftResidue s).val v =
+  π k v := by simpa using congr(π k $(levelSpace_levelOf_apply v.property (k⁻¹ * _) 1 (by aesop)))
 
 variable (π χ) in
 /-- For φ : S → ∏ GL_n(k_{w_i}) normalising H and fixing χ, the representation s ↦ π(`liftResidue`
@@ -221,7 +223,7 @@ noncomputable def levelRep {S} [Group S] (φ : S →* _) (h : ∀ s (x : H), ∃
     hx⟩ = χ x) : Representation A S (levelSpace π _ (χ.comp (levelOf.reduction ..))) :=
   ⟨⟨fun s ↦ (π (liftResidue (φ s))).restrict fun v hv g ↦ by erw [← map_smul, ← (h ..).2,
   ← levelSpace_levelOf_apply hv ((liftResidue (φ s))⁻¹ * ⟨_,
-  levelOf_le_Kf g.2⟩ * _)] <;> aesop, by ext; simp [apply_liftResidue_eq _ 1]⟩,
+  levelOf_le_Kf g.property⟩ * _)] <;> aesop, by ext; simp [apply_liftResidue_eq _ 1]⟩,
   by intros; ext; simpa using! apply_liftResidue_eq _ (_ * _) (by simp)⟩
 
 open Finset PowerSeries Polynomial  NumberField

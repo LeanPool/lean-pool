@@ -54,22 +54,23 @@ lemma eventually_mem_formSpan_of_mul_pow [CommRing F] [Algebra k F] (x : ι → 
 /-- Serre's theorem: let N be a projective embedding of an integral scheme A over a field, p :
 A' → A a base change to a noetherian ring k. For large m, the degree m monomials in the
 coordinates span H⁰((p^*N)^m) over k. -/
-lemma eventually_span_coordSection [Field F] {A : Over (Spec ⟨F⟩)} [IsIntegral A.1] {N :
+lemma eventually_span_coordSection [Field F] {A : Over (Spec ⟨F⟩)} [IsIntegral A.left] {N :
   LineBundle _ ι}
   (A' : Over (Spec ⟨k⟩)) (hN : N.IsProjEmbedding A.hom) {p b} (Q : IsPullback p A'.hom A.hom b) :
   ∀ᶠ m in atTop, ∀ h : ((N.pull p).pow m).IsLinearSystem, span k (range (coordSection h)) = ⊤ := by
-  let ζ := A.1.fromSpecResidueField (genericPoint _)
+  let ζ := A.left.fromSpecResidueField (genericPoint _)
   obtain ⟨_, ⟨_, _, ξ, E⟩, _ : Flat p, i, I⟩ := (isSchemeTheoreticallyDominant_iff_isDominant ζ).2
     ⟨fun _ ↦ by simp [ζ, range_fromSpecResidueField]⟩, @exists_isPullback_SpecMap _ _ p
     (of_isPullback Q.flip inferInstance) _ ζ, of_isPullback Q.flip inferInstance, N.exists_landsIn ζ
-  algebraize [(Spec.preimage (ξ ≫ A'.hom)).1]
+  algebraize [(Spec.preimage (ξ ≫ A'.hom)).hom']
   let v : PointFn _ →ₐ[k] _ := by use! (· _ ξ) <;> tauto
   have Y j : v ((N.pull p).transition i j) = _ := E.w ▸ (hN.1.1 ..).1 _ _ I
   obtain ⟨hN, hi : LandsIn ξ ((N.pull p).opens i)⟩ := hN.of_isPullback Q, (E.w ▸ I.comp _ :)
   refine (eventually_mem_formSpan_of_mul_pow (v ∘ _) (transition_self _ _ _ _ hi)).mono fun m H h ↦
     top_unique fun ⟨t, ⟨u, w⟩, _⟩ _ ↦ (apply_mem_span_image_iff_mem_span (f :=
     v.toLinearMap ∘ₗ .domRestrict (.proj fun _ ↦ i) _) (.of_ker _ fun ⟨s, ⟨a, d⟩, _⟩ e ↦
-    H0_ext fun {l} ↦ (·.ext_of_dominant (E.isoPullback.1 ≫ fst ..) · .one (by simp +contextual [hi,
+    H0_ext fun {l} ↦ (·.ext_of_dominant (E.isoPullback.hom ≫ fst ..) · .one (by
+        simp +contextual [hi,
     map_surjective.forall, a _ _, d l fun _ ↦ i, landsIn_iInf, hi.comp, pow,
     (id e : s .. = 0)])))).1 (span_mono (by simp [subset_def, mem_pow_iff_prod,
     @Classical.skolem (Fin m), ← funext_iff, ← map_prod]; tauto) ((span_pow ..).le

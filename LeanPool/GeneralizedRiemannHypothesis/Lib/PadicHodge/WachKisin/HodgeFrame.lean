@@ -42,21 +42,22 @@ variable {p} [ThePrime p] {Γ R T ι} [Group Γ] [CommRing R] [AddCommGroup T] [
 C_p to C_p^ι sending f to its values f(b_i). -/
 def evalOnBasis (b : Basis ι R T) : (T →ₛₗ[toRingHom γ] ℂ_[p]) ≃ₗ[ℂ_[p]] ι → ℂ_[p] :=
   .ofBijective (pi (id.flip <| b ·)) ⟨fun _ _ ↦ b.ext ∘ congrFun, let := γ.toAlgebra
-  fun c ↦ ⟨⟨_, (b.constr ℕ c).2⟩, funext (b.constr_basis ℕ c)⟩⟩
+  fun c ↦ ⟨⟨_, (b.constr ℕ c).map_smul'⟩, funext (b.constr_basis ℕ c)⟩⟩
 
 instance : Algebra.IsAlgebraic ℤ_[p] (PadicAlgCl p) :=
   IsFractionRing.comap_isAlgebraic_iff.2 (PadicAlgCl.isAlgebraic _)
 
 variable (γ) in lemma exists_algHom_lift : ∃ δ : R →ₐ[ℤ_[p]] PadicAlgCl p, ∀ r, γ r = δ r :=
   ((AlgEquiv.arrowCongr .refl (.ofInjectiveField (Algebra.algHom _ (PadicAlgCl p) _))).surjective
-  (γ.codRestrict _ fun r ↦ IsAIC.mem_range_of_isIntegralElem (((A.1 r).algHom γ).extendScalars
-  (algebraMap_injective ..)).isIntegral)).imp fun _ h _ ↦ congr(($h _).1).symm
+  (γ.codRestrict _ fun r ↦
+  IsAIC.mem_range_of_isIntegralElem (((A.isAlgebraic r).algHom γ).extendScalars
+  (algebraMap_injective ..)).isIntegral)).imp fun _ h _ ↦ congr(($h _).val).symm
 
 /-- Let R be algebraic over Z_p and let the s_i span T over R. If a γ-semilinear f: T → C_p
 satisfies f(g s_i) = χ(g)^(−u)·g f(s_i) for g near 1, for each i, then f lies in
 `hodgeTateMaps` for u. -/
 lemma mem_hodgeTateMaps_of_span {s : ι → T} (hs : span R (range s) = ⊤) {f u} (h : ∀ i, ∀ᶠ g in
-    nearOne Γ, f (ρ g (s i)) = (χ g ^ (-u)).1 • toGp g • f (s i)) : f ∈ hodgeTateMaps ρ γ u :=
+    nearOne Γ, f (ρ g (s i)) = (χ g ^ (-u)).val • toGp g • f (s i)) : f ∈ hodgeTateMaps ρ γ u :=
   (exists_algHom_lift
   γ).rec fun δ _ x ↦ by refine span_induction ?_ ?_ (fun _ _ _ _ ↦ (·.mp <| ·.mp ?_)) (fun r _ _ ↦
   (·.mp ((eventually_nearOne_apply_eq Γ (δ r)).mp ?_))) (hs.ge ⟨⟩ : x ∈ _) <;> simp_all
@@ -72,7 +73,7 @@ lemma hodgeTateMaps.mem_span_same_weight {k : ι → ℤ} {f} (hf : ∀ i,
   : φ ∈ span ℂ_[p] (range f)) : φ ∈ span (PadicAlgCl p) (f '' {i | k i = u}) := by
   obtain ⟨⟨_, x, hx⟩, _, a, _, e, hi⟩ := F.exists_fin, exists_linearIndependent' ℂ_[p] f
   have := hi.finite; obtain ⟨c, rfl⟩ := (mem_span_range_iff_exists_fun _).1 (e.ge h)
-  have H : ∀ i, ∀ᶠ g in _, (cyclotomicGp g ^ (-u + k (a i))).1 • g • c i = _ := eventually_all.1
+  have H : ∀ i, ∀ᶠ g in _, (cyclotomicGp g ^ (-u + k (a i))).val • g • c i = _ := eventually_all.1
    (nhds_one_le_map_nearOne Γ ((Eventually.all fun l ↦ (hφ (x l)).and (.all (a · |> hf
    <| x l))).mono fun g H ↦ linearIndependent_iffₛ.1 hi _ _ ((cancel_right (ρ.apply_bijective
    g).2).1 (ext_on_range hx (by simpa [H, smul_sum, smul_smul, zpow_add] using (H · |>.1.symm))))))
@@ -92,9 +93,9 @@ instance finite_hodgeTateMaps u : Module.Finite (PadicAlgCl p) (hodgeTateMaps ρ
   fun _ m ↦ hodgeTateMaps.mem_span_same_weight h m (e.ge (subset_span m)))
 
 lemma hasJumps_of_basis [Fintype ι] {u} {b : Basis ι ℂ_[p] _} (h : ∀ i, b i ∈ hodgeTateMaps ρ γ
-  (u i)) : HasJumps ρ γ (univ.1.map u) := fun v ↦ by erw [jump, ← span_eq_of_le _
+  (u i)) : HasJumps ρ γ (univ.val.map u) := fun v ↦ by erw [jump, ← span_eq_of_le _
   (by grind [SetLike.mem_coe]) fun _ ↦ (hodgeTateMaps.mem_span_same_weight h · (by simp)),
-  image_eq_range, univ.1.count_map, finrank_span_eq_card
+  image_eq_range, univ.val.count_map, finrank_span_eq_card
   ((b.linearIndependent.restrict_scalars' _).comp _ (by simp))]; simp [eq_comm, card_def]
 
 end
@@ -118,7 +119,7 @@ def flatFq := (iterateFrobenius OFlat p f).eqLocus (.id _)
   (Nat.subtype_card ⟨_, nodup_roots (galois_poly_separable p _ (by simp))⟩
     (by aesop (add simp h.ne_zero))).trans (((IsAlgClosed.splits _).of_splits_map_of_injective
     (IsFractionRing.injective _ CFlat) fun _ _ ↦ OFlat.isAIC.mem_range_of_isIntegralElem ⟨_,
-    h.2, by aesop⟩).natDegree_eq_card_roots.symm.trans h.1)
+    h.monic, by aesop⟩).natDegree_eq_card_roots.symm.trans h.natDegree_eq)
 
 instance : Finite (flatFq f) := Nat.finite_of_card_ne_zero (by simp)
 
@@ -158,7 +159,8 @@ lemma exists_algHom_X_eq Λ {R} [CommRing Λ] [CommRing R] [Algebra Λ R] {I} [h
      use aeval (isTopologicallyNilpotent_of_mem hz), by simp [coe_aeval]
 
 lemma exists_chart_of_pow_mul_eq_neg f {x : OC} {e} (v : OCˣ) (h : x ^ e * v = -p) : ∃ ev :
-  (WittFq f)⟦X⟧ →ₐ[WittFq f] _, theta (ev X) = x ∧ ∀ A : _ˣ, theta (ev A.1) = v → ∃ c : Chart, c.f =
+  (WittFq f)⟦X⟧ →ₐ[WittFq f] _, theta (ev X) = x ∧ ∀ A : _ˣ, theta (ev A.val) = v → ∃ c : Chart,
+      c.f =
   f ∧ c.seriesMap ≍ ev ∧ c.varpiFlat.untilt = x ∧ c.e = e ∧ c.unitSeries ≍ A := by
   -- Write `x = u^♯` and evaluate power series at `z = [u]`; the generator of `ker θ` is the
   -- value of `E₀ = X ^ e * A + p`.
@@ -202,7 +204,7 @@ instance : Module.Finite ℤ_[p] (WittFq f) := by
   let lifts : (flatFq f →₀ ℤ_[p]) →ₗ[ℤ_[p]] WittFq f :=
     Finsupp.lift _ _ _ (teichmuller p)
   have hausdorff : IsHausdorff (maximalIdeal ℤ_[p]) (WittFq f) := by
-    simp [(isAdicComplete_over_base _).1]
+    simp [(isAdicComplete_over_base _).toIsHausdorff]
   have modPrime :
       Function.Surjective ((maximalIdeal ℤ_[p] • ⊤ : Submodule ℤ_[p] (WittFq f)).mkQ ∘ₗ lifts) := by
     rintro ⟨a⟩
@@ -241,29 +243,30 @@ abbrev FixesThetaZ g := FixesLambda c.f g ∧ g • theta c.z = theta c.z
 in the image of j. -/
 def IsChartOf (j : Γ →* Gp p) := ∀ g, c.FixesThetaZ g → g ∈ j.range
 
-lemma z_eq_teichmuller : c.z = teichmuller p c.varpiFlat := c.8
+lemma z_eq_teichmuller : c.z = teichmuller p c.varpiFlat := c.seriesMap_X
 
-instance : NeZero c.e := ⟨(prime_xi.2.1 <| c.7.isUnit <| by
+instance : NeZero c.e := ⟨(prime_xi.2.1 <| c.associated_xi.isUnit <| by
   simp [·, p_dvd_iff.1, -constantCoeff_apply])⟩
 
 /-- For a chart, ξ lies in the ideal of A_inf generated by p and z. -/
-lemma xi_mem_span_p_z : ∃ b, ↑c.z ∣ xi - p * b := c.7.rec (⟨·, by simp [← ·, add_mul, z]⟩)
+lemma xi_mem_span_p_z : ∃ b, ↑c.z ∣ xi - p * b := c.associated_xi.rec (⟨·, by
+    simp [← ·, add_mul, z]⟩)
 
-lemma not_p_dvd_z : ¬↑p ∣ c.z.1 :=
+lemma not_p_dvd_z : ¬↑p ∣ c.z.val :=
   (·.trans c.xi_mem_span_p_z.choose_spec).mt (by simp [dvd_sub_left])
 
 /-- For a chart, the Λ-algebra isomorphism from Λ[[X]] onto S given by the chart's map, which is
 injective. -/
 def seriesEquiv : (WittFq c.f)⟦X⟧ ≃ₐ[WittFq c.f] c.S := .ofInjective _ (.of_ker _
   fun f h ↦ constantCoeff_divXPowOrder_eq_zero_iff.1 (wittFq_map_residue_injective (by
-  obtain _ := c.4, c.not_p_dvd_z, f.X_pow_order_mul_divXPowOrder ▸ h,
+  obtain _ := c.not_isUnit_z, c.not_p_dvd_z, f.X_pow_order_mul_divXPowOrder ▸ h,
     congr(toWittResidue (c.seriesMap $f.divXPowOrder.eq_X_mul_shift_add_const))
   aesop (add simp [seriesMap_X, toWittResidue, z, C_eq_algebraMap, ((residue_eq_zero_iff _).2)]))))
 
 /-- For a chart, the image E in S of the series X^e A + p; it equals ξ times a unit of A_inf. -/
 @[irreducible, local simp] def E := c.z ^ c.e * c.seriesEquiv c.unitSeries + p
 
-lemma associated_E_xi : Associated ↑c.E xi := by simpa using! c.7
+lemma associated_E_xi : Associated ↑c.E xi := by simpa using! c.associated_xi
 
 lemma theta_E : theta c.E = 0 := theta_eq_zero_iff_xi_dvd.2 c.associated_E_xi.dvd'
 
@@ -292,18 +295,18 @@ instance : IsAdicComplete c.maxIdeal c.S := by
 lemma exists_maxIdeal_pow_le n : ∃ N, c.maxIdeal ^ N • ⊤ ≤ (span {↑p, xi} ^ n).restrictScalars
   c.S := ⟨_, by simpa [← pow_mul] using!
   pow_right_mono (exists_pow_le_of_le_radical_of_fg (span_le.2 (pair_subset ⟨1, by aesop⟩
-  (mem_radical_of_not_isUnit c.4 (by simp)))) ⟨{_, _}, by aesop⟩).choose_spec n⟩
+  (mem_radical_of_not_isUnit c.not_isUnit_z (by simp)))) ⟨{_, _}, by aesop⟩).choose_spec n⟩
 
 instance : IsHausdorff c.maxIdeal Ainf :=
-  ⟨by simpa using! (isAdicComplete_span_pair prime_p.2.1 c.4).1.1⟩
+  ⟨by simpa using! (isAdicComplete_span_pair prime_p.2.1 c.not_isUnit_z).toIsHausdorff.haus'⟩
 
 /-- For a chart, A_inf has a topological basis over S, for the maximal ideal 𝔪 of S, one of
 whose coordinates λ_i: A_inf → S is the identity on S. -/
 lemma exists_adicBasis_coord_eq_self : ∃ d : AdicBasis c.maxIdeal Ainf, ∃ i, ∀ s : c.S,
   d.coord i s = s := (exists_adicBasis rfl
   (prime_p.2.2 _ · ⟨·, ·⟩ |>.resolve_left c.not_p_dvd_z) _ (let := Quotient.field c.maxIdeal
-  by simpa [mem_span_pair_iff, ← isUnit_iff_dvd_one] using! c.4)).imp fun d h ↦
-  (h (mem_singleton 1)).imp fun i e s ↦ by simpa [e, c.S.smul_def] using d.5 i (.single i s)
+  by simpa [mem_span_pair_iff, ← isUnit_iff_dvd_one] using! c.not_isUnit_z)).imp fun d h ↦
+  (h (mem_singleton 1)).imp fun i e s ↦ by simpa [e, c.S.smul_def] using d.dual i (.single i s)
 
 /-- For a chart, a chosen (p, z)-adic topological basis (b_i) of A_inf over S with its S-linear
 coordinates λ_i. -/
@@ -317,28 +320,31 @@ def oneIndex := c.exists_adicBasis_coord_eq_self.choose_spec.choose
 S. -/
 abbrev coord₀ := c.adicBasis.coord c.oneIndex
 
-lemma coord₀_coe : ∀ s, c.coord₀ s.1 = s := c.exists_adicBasis_coord_eq_self.choose_spec.choose_spec
+lemma coord₀_coe : ∀ s, c.coord₀ s.val = s :=
+    c.exists_adicBasis_coord_eq_self.choose_spec.choose_spec
 
-lemma dvd_iff_coe_dvd {a b : c.S} : a ∣ b ↔ a.1 ∣ b :=
+lemma dvd_iff_coe_dvd {a b : c.S} : a ∣ b ↔ a.val ∣ b :=
   ⟨map_dvd c.S.val, (c.coord₀_coe b ▸ ·.choose_spec ▸ ⟨_, map_smul _ a _⟩)⟩
 
 /-- For a chart, the ring endomorphism of S obtained by restricting the Frobenius φ of A_inf. -/
 def φ : c.S →+* c.S :=
-  (frobEnd.comp c.S.val.1).codRestrict _ (let F := c.seriesMap.comp (expand p out)
-  have := isAdicComplete_span_singleton (a := F X) (by simp [F, c.4])
-  (⟨_, mem_range_of_approx F.toAddMonoidHom (F.toSemilinearMap.2 X) _ (c.exists_z_dvd_sub_const ·
+  (frobEnd.comp c.S.val.toRingHom).codRestrict _ (let F := c.seriesMap.comp (expand p out)
+  have := isAdicComplete_span_singleton (a := F X) (by simp [F, c.not_isUnit_z])
+  (⟨_, mem_range_of_approx F.toAddMonoidHom (F.toSemilinearMap.map_smul' X) _
+  (c.exists_z_dvd_sub_const ·
   |>.rec fun a ⟨t, e⟩ ↦ (a.exists_smul_algebraMap_eq _).imp' C fun _ _ ↦ ⟨t, by
   simpa [F, e, C_eq_algebraMap, z, seriesMap_X]⟩) · |>.choose_spec⟩))
 
 /-- The element φ^n(E) of S, the image of E under the n-th power of the Frobenius φ of S. -/
 def frobE n := (c.φ ^ n) c.E
 
-lemma coe_φ_pow n : ∀ r, ((c.φ ^ n) r).1 = frobEnd^[n] ↑r := by induction n <;> aesop
+lemma coe_φ_pow n : ∀ r, ((c.φ ^ n) r).val = frobEnd^[n] ↑r := by induction n <;> aesop
 
 /-- If g in G_p fixes Λ = W(F_{p^𝔣}) pointwise and d in A_inf divides gz − z, then d divides gs
 − s for every s in the ring S of the chart. -/
-lemma dvd_smul_sub_of_fixesLambda {d} (h : d ∣ g • c.z.1 - c.z) (k : FixesLambda c.f g) (s : c.S) :
-  d ∣ g • s - s := have := isAdicComplete_span_singleton c.4
+lemma dvd_smul_sub_of_fixesLambda {d} (h : d ∣ g • c.z.val - c.z) (k : FixesLambda c.f g)
+    (s : c.S) :
+  d ∣ g • s - s := have := isAdicComplete_span_singleton c.not_isUnit_z
   (mem_range_of_approx (.mulLeft d) (mul_smul_comm (c.seriesMap X) _) (g • (↑) - (↑))
   (c.exists_z_dvd_sub_const · |>.rec fun a ⟨t, e⟩ ↦ (h.mul_right (g • t)).imp fun _ ↦ (⟨t, by
   simp [*, ← ·, sub_mul, z]⟩)) s).rec Dvd.intro
@@ -346,26 +352,27 @@ lemma dvd_smul_sub_of_fixesLambda {d} (h : d ∣ g • c.z.1 - c.z) (k : FixesLa
 /-- If g in G_p fixes the image of Λ in A_inf pointwise and fixes θ(z), then g fixes θ(s) for
 every s in S. -/
 lemma smul_theta_of_fixesThetaZ (h : c.FixesThetaZ g) (s : c.S) : g • theta s = theta s := by
-  simpa [← theta_eq_zero_iff_xi_dvd, h] using (c.dvd_smul_sub_of_fixesLambda (d := xi) · h.1 s)
+  simpa [← theta_eq_zero_iff_xi_dvd, h] using (c.dvd_smul_sub_of_fixesLambda (d :=
+      xi) · h.natDegree_eq s)
 
 open Polynomial hiding C X
 
 /-- Weierstrass division by φ^n E: for s in S and N = p^n e there is a unique polynomial r over
 Λ of degree < N with φ^n E dividing s − r(z) in S. -/
 lemma weierstrass_division n {N} (e : p ^ n * c.e = N) s : ∃! r : (WittFq c.f)[X]_N,
-  c.frobE n ∣ s - r.1.aeval c.z := by
+  c.frobE n ∣ s - r.val.aeval c.z := by
   obtain ⟨h, rfl⟩ : let g := (c.seriesEquiv.symm (c.frobE n)).map (residue _)
     g ≠ 0 ∧ g.order.toNat = N := by simp [frobE, order_mul, ← pow_mul, -RingHom.coe_pow, e, by
-    simpa using congrArg C ((residue_eq_zero_iff (p : WittFq c.f)).2 (irreducible p).1),
+    simpa using congrArg C ((residue_eq_zero_iff (p : WittFq c.f)).2 (irreducible p).not_isUnit),
     IsUnit.ne_zero, ((c.φ ^ n) c.z).ext (a2 :=
     c.z ^ p ^ n) (by simp [↓coe_φ_pow, z_eq_teichmuller]), order_zero_of_isUnit]
   simpa [← map_dvd_iff c.seriesEquiv.symm, ← aeval_algHom_apply, dvd_def, sub_eq_iff_eq_add,
     aeval_def X, eval₂_C_X_eq_coe, ExistsUnique, mem_degreeLT] using (@exists_isWeierstrassDivision
     _ _ _ _ _ ((irreducible p).maximalIdeal_eq.substr inferInstance) h).rec fun _ ⟨_, H⟩ ↦
-    ⟨_, ⟨_, H.2⟩, H.1, fun _ a _ b ↦ (H.elim h ⟨a, b⟩).2.symm⟩
+    ⟨_, ⟨_, H.eq_mul_add⟩, H.degree_lt, fun _ a _ b ↦ (H.elim h ⟨a, b⟩).2.symm⟩
 
 lemma exists_dvd_sub_sum_z_pow n {N} (e : p ^ n * c.e = N) s : ∃ w : Fin N → WittFq c.f, c.frobE n ∣
-  s - ∑ i, w i • c.z ^ i.1 := by simpa [(degreeLT.basis ..).equivFun.exists_congr_left] using
+  s - ∑ i, w i • c.z ^ i.val := by simpa [(degreeLT.basis ..).equivFun.exists_congr_left] using
   (c.weierstrass_division n e s).exists
 
 end Chart
@@ -383,7 +390,7 @@ def hodgeMatrix (W : Matrix ι ι BdRPlus) (k : ι → ℤ) := W.map (↑) * dia
 /-- For square matrices N, P over C_p, integers k_i and g in G_p, the relation
 N·gP·diag(χ(g)^k_i) = P. -/
 abbrev IsHodgeTateFrame (N P : Matrix ι ι ℂ_[p]) (k : ι → ℤ) g :=
-  ∀ w, P *ᵥ (fun i ↦ (cyclotomicGp g ^ (-k i)).1 • g • w i) = N *ᵥ g • P *ᵥ w
+  ∀ w, P *ᵥ (fun i ↦ (cyclotomicGp g ^ (-k i)).val • g • w i) = N *ᵥ g • P *ᵥ w
 
 attribute [local simp] hodgeMatrix smul_sum comp_def Matrix.mul_apply diagonal dotProduct mul_sum
   mulVec sum_mul mul_assoc Algebra.smul_def
@@ -401,14 +408,15 @@ N(g)·gU = U for F-almost all g, N(g) over QBar_p. Then UY = W·diag(t^k_i), aga
 with W in GL(B_dR^+) and Y in SL(ZBar_p) fixed for F-almost all g. -/
 lemma exists_hodge_frame Γ [Group Γ] [OverGp Γ p] {F} (hF : nearOne Γ ≤ F) {U} {N : Γ → Matrix ι ι
   A} (hU : IsUnit U) (h : ∀ᶠ g in F, (N g).map ((↑) : A → BdR) * U.map (toGp g • ·) = U) : ∃ Y :
-  SpecialLinearGroup ι _, ∃ W k, IsUnit W ∧ (∀ᶠ g in F, Y.1.map (toGp g) = Y) ∧ U * Y.1.map (↑) =
+  SpecialLinearGroup ι _, ∃ W k, IsUnit W ∧ (∀ᶠ g in F, Y.val.map (toGp g) = Y) ∧ U *
+      Y.val.map (↑) =
   hodgeMatrix W k ∧ (∀ᶠ g in F, (N g).map (↑) * toGp g • hodgeMatrix W k = hodgeMatrix W k) ∧
   ∀ i l, ‖Y i l‖ ≤ 1 := by
   choose b W hW using IsLocalization.exist_integer_multiples_of_finite BdRPlus⁰ U.uncurry
   have t := prime_tPeriod
-  let ⟨d, u, hu⟩ := eq_unit_mul_pow_irreducible (ne_zero b.2) t.irreducible
-  refine ((InvImage.wf det wellFounded_dvdNotUnit).has_min {W | ∃ Y k, Y.1 ∈ (intQpBar p).matrix ∧
-    _ ∧ _} ⟨of (u.2 • W.curry), 1, -↑d, by
+  let ⟨d, u, hu⟩ := eq_unit_mul_pow_irreducible (ne_zero b.property) t.irreducible
+  refine ((InvImage.wf det wellFounded_dvdNotUnit).has_min {W | ∃ Y k, Y.val ∈ (intQpBar p).matrix ∧
+    _ ∧ _} ⟨of (u.inv • W.curry), 1, -↑d, by
     have := t.1; simp [← ext_iff, *, tUnit, uncurry, field]⟩).elim
     fun W ⟨⟨Y, k, hY, hg, e⟩, hm⟩ ↦ ⟨Y, W, k, (fun H ↦ ⟨?_, hg, e, H, hY⟩) (h.mp (hg.mono
     fun g y h ↦ e ▸ .trans (by simp [← ext_iff]) congr($h * $(y).map _)))⟩
@@ -447,8 +455,8 @@ lemma exists_hodge_frame Γ [Group Γ] [OverGp Γ p] {F} (hF : nearOne Γ ≤ F)
     · subst col
       simp only [Matrix.updateCol_self, hodgeMatrix, Matrix.mul_diagonal, Matrix.mulVec,
         dotProduct, Matrix.map_apply, Function.comp_apply, Pi.add_apply, Pi.single_eq_same]
-      have weighted : ∑ j, ((W row j : BdR) * (tUnit ^ k j).1) * (a j : BdR) =
-          (∑ j, (a j : BdR) * (W row j : BdR)) * (tUnit ^ k i).1 := by
+      have weighted : ∑ j, ((W row j : BdR) * (tUnit ^ k j).val) * (a j : BdR) =
+          (∑ j, (a j : BdR) * (W row j : BdR)) * (tUnit ^ k i).val := by
         rw [Finset.sum_mul]
         refine Finset.sum_congr rfl fun j _ ↦ ?_
         rcases sameWeight j with weights | zero

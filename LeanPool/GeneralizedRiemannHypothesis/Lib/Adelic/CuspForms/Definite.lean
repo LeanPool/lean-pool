@@ -112,6 +112,7 @@ lemma Space.isRapid_of_isCocompact : Continuous F → V.Γ.FixesLeft F → V.Γ.
 
 lemma Space.IsAutomorphic.mem_rapidFunctions (h : V.IsAutomorphic F) (d : ∀ i j, s i =
   s j := by simp) :
-  F ∈ V.rapidFunctions := ⟨h, isRapid_of_isCocompact h.1 h.2 (V.exists_isCompact_of_definite d)⟩
+  F ∈ V.rapidFunctions :=
+      ⟨h, isRapid_of_isCocompact h.continuous h.rat_mul (V.exists_isCompact_of_definite d)⟩
 
 end GRH

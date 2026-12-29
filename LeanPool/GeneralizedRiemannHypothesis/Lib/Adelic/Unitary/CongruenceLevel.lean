@@ -62,7 +62,7 @@ lemma isUnit_algebraMap_finAdele (h : a ≠ 0) : IsUnit (a : 𝔸f E) :=
 
 /-- For an integer a of E, a finite adele y lies in aÔ if and only if y lies in Ô and |y|_u ≤
 |a|_u at every finite place u dividing a. -/
-lemma mem_span_iff_valuation_le {y} : y ∈ Ô E ∙ ↑a ↔ y ∈ Ô E ∧ ∀ u, a ∈ u.1 → v (y u) ≤
+lemma mem_span_iff_valuation_le {y} : y ∈ Ô E ∙ ↑a ↔ y ∈ Ô E ∧ ∀ u, a ∈ u.asIdeal → v (y u) ≤
   u.intValuation a := by
   simp only [mem_span_singleton_iff_exists_mul, ↓exists_eq_mul_iff_v_le, mem_Ô, ← forall_and]
   apply forall_congr'
@@ -71,16 +71,16 @@ lemma mem_span_iff_valuation_le {y} : y ∈ Ô E ∙ ↑a ↔ y ∈ Ô E ∧ ∀
 
 variable [IsCMField E] (n a) {f : Ô E →+* S}
 
-@[simp] lemma Kf.map_apply g i j : map n f g i j = f ⟨_, mem_Kf.1 g.2 i j⟩ := rfl
+@[simp] lemma Kf.map_apply g i j : map n f g i j = f ⟨_, mem_Kf.1 g.property i j⟩ := rfl
 
 lemma Kf.map_eq_one {g} : map n f g = 1 ↔
-    ∀ i j, f (⟨_, mem_Kf.1 g.2 i j⟩ - ⟨_, mem_Kf.1 (one_mem _) i j⟩) = 0 := intGL.map_eq_one
+    ∀ i j, f (⟨_, mem_Kf.1 g.property i j⟩ - ⟨_, mem_Kf.1 (one_mem _) i j⟩) = 0 := intGL.map_eq_one
 
 /-- The principal level K(a): the subgroup of g in K₀ = `Kf` with all entries of g − 1 in
 aÔ, for an integer a of E. -/
 def principalLevel : Subgroup (Gf E n) :=
   .copy ((congruenceGL (Ô E ∙ (a : 𝔸f E)) id).subgroupOf _)
-    {g ∈ Kf E n | ∀ i j, ∃ y ∈ Ô E, (g.1.1 - 1) i j = algebraMap _ _ a * y}
+    {g ∈ Kf E n | ∀ i j, ∃ y ∈ Ô E, (g.val.val - 1) i j = algebraMap _ _ a * y}
     (by aesop (add simp congruenceGL))
 
 variable {n a k} (hk : k ∈ principalLevel n a) {k : Kf E n}
@@ -114,10 +114,11 @@ lemma exists_principalLevel_subset {s} (h : s ∈ nhds 1) : ∃ M ≠ 0,
 instance : NonarchimedeanGroup (Gf E n) := ⟨fun _ h ↦ (exists_principalLevel_subset h).rec
     (⟨⟨principalLevel n ·, isOpen_principalLevel (by aesop)⟩, ·.2⟩)⟩
 
-lemma Kf.reduceAt_eq_of_atPlace {t} (h : k.1.atPlace w = .map (LocInt w).subtype t) : reduceAt w k =
+lemma Kf.reduceAt_eq_of_atPlace {t} (h : k.val.atPlace w = .map (LocInt w).subtype t) : reduceAt w k
+    =
   .map (residue _) t := congr(reduceGL ⟨$h, t, by aesop⟩)
 
-lemma Kf.reduceAt_eq_one_of_atPlace : k.1.atPlace w = 1 →
+lemma Kf.reduceAt_eq_one_of_atPlace : k.val.atPlace w = 1 →
   reduceAt w k = 1 := by simpa using reduceAt_eq_of_atPlace (t := 1)
 
 variable (w : ι → FinPlace E) (H : Subgroup (∀ i, GL n (ResField (w i))))
@@ -150,7 +151,7 @@ def levelOf.reduction : levelOf w H →* H :=
 lemma inf_trivialOn_le_levelOf : Kf .. ⊓ trivialOn n (.range w) ≤ levelOf w H :=
   fun _ k ↦ ⟨⟨_, k.1⟩, H.ker_le_comap _ (funext fun _ ↦ reduceAt_eq_one_of_atPlace (by aesop)), rfl⟩
 
-lemma principalLevel_le_levelOf (h : ∀ i, a ∈ (w i).1) : principalLevel n a ≤ levelOf w H :=
+lemma principalLevel_le_levelOf (h : ∀ i, a ∈ (w i).asIdeal) : principalLevel n a ≤ levelOf w H :=
   fun _ k ↦ ⟨_, H.ker_le_comap _ (funext fun _ ↦ map_eq_one_of_principalLevel k (by aesop)), rfl⟩
 
 variable [Finite ι]
@@ -166,16 +167,17 @@ lemma isOpen_levelOf : (levelOf w H).IsOpen := by
 instance : IsLevel (levelOf w H) := ⟨levelOf_le_Kf, isOpen_levelOf⟩
 
 @[simp] lemma relIndex_ne_zero_of_isLevel K [h : IsLevel K] : K.relIndex (Kf E n) ≠ 0 :=
-  isCompact_Kf.relIndex_ne_zero h.2
+  isCompact_Kf.relIndex_ne_zero h.isOpen
 
 variable [h : IsConjApart w]
 
 omit [Finite ι] in
-lemma reduceFamily_atSplit i (k : Kw n _) : reduceFamily w ⟨atSplit (h.2 i i) k, by simp⟩ =
+lemma reduceFamily_atSplit i (k : Kw n _) : reduceFamily w ⟨atSplit (h.star_ne i i) k, by simp⟩ =
     Pi.mulSingle i (reduceGL k) := eq_update_iff.2 ⟨reduceAt_eq_of_atPlace (atPlace_atSplit ..),
-  fun _ e ↦ reduceAt_eq_one_of_atPlace (atPlace_atSplit_of_ne _ _ (h.1.ne e) (h.2 _ _))⟩
+  fun _ e ↦ reduceAt_eq_one_of_atPlace (atPlace_atSplit_of_ne _ _ (h.injective.ne e)
+  (h.star_ne _ _))⟩
 
-lemma exists_reduceFamily_eq s : ∃ k, k.1 ∈ supportedOn n (.range w) ∧ reduceFamily w k = s :=
+lemma exists_reduceFamily_eq s : ∃ k, k.val ∈ supportedOn n (.range w) ∧ reduceFamily w k = s :=
   (((supportedOn ..).subgroupOf _).map _).pi_mem_of_mulSingle_mem s fun i ↦ ⟨_, by simp_all
   [eq_comm, atPlace_atSplit_of_ne], surjInv_eq reduceGL_surjective (s i) ▸ reduceFamily_atSplit ..⟩
 
@@ -202,7 +204,8 @@ lemma permGL_mem_intGL σ {O : Subring R} : permGL σ ∈ intGL n O := ⟨permGL
 lemma diagGL_mul_permGL (t : n → Rˣ) σ : diagGL t * permGL σ = permGL σ * diagGL (t ∘ σ) := by aesop
 
 attribute [local simp] Perm.inv_def BlockTriangular diagonal_apply Matrix.single transvection
-  PEquiv.mul_toMatrix_toPEquiv PEquiv.toMatrix_mul_apply Units.val_inj mem_intGL_iff_det zero_lt_iff
+  PEquiv.mul_toMatrix_toPEquiv PEquiv.toMatrix_mul_apply Units.val_inj mem_intGL_iff_det
+      pos_iff_ne_zero
 
 attribute [simp] Representation.inv_apply_eq_iff
 
@@ -214,12 +217,12 @@ lemma permGL_mul_transvectionGL (a : R) : permGL σ * transvectionGL h a =
 instance : IsLocalRing 𝒪[F] := inferInstance
 
 @[simp high] lemma residue_eq_zero_iff_lt {a} :
-    residue 𝒪[F] a = 0 ↔ v a.1 < 1 := residue_eq_iff_valuation_sub_lt_one.trans (by simp)
+    residue 𝒪[F] a = 0 ↔ v a.val < 1 := residue_eq_iff_valuation_sub_lt_one.trans (by simp)
 
-@[local simp] lemma residue_eq_one_iff_lt {a} : residue 𝒪[F] a = 1 ↔ v (a.1 - 1) < 1 :=
+@[local simp] lemma residue_eq_one_iff_lt {a} : residue 𝒪[F] a = 1 ↔ v (a.val - 1) < 1 :=
   residue_eq_iff_valuation_sub_lt_one
 
-attribute [local grind .] Valuation.zero_iff mul_lt_of_lt_of_le_one one_pos zero_le zero_lt_iff
+attribute [local grind .] Valuation.zero_iff mul_lt_of_lt_of_le_one one_pos zero_le pos_iff_ne_zero
 
 variable {g : GL n F} [CompactSpace 𝒪[F]] (P : GL n F → Prop) [LinearOrder n]
 
@@ -227,7 +230,7 @@ instance : Finite 𝓀[F] := have := @integer.isPrincipalIdealRing_of_compactSpa
 
 /-- The open subgroup of the g in GL_n(𝒪) satisfying P, where on GL_n(𝒪) the property P means
 that the reduction modulo 𝔭 lies in the subgroup H. -/
-def residuePreimage (H : Subgroup _) (e : ∀ k, intGL.map (residue 𝒪[F]) k ∈ H ↔ P k.1) :
+def residuePreimage (H : Subgroup _) (e : ∀ k, intGL.map (residue 𝒪[F]) k ∈ H ↔ P k.val) :
     OpenSubgroup (GL n F) := ⟨((H.comap (intGL.map (residue _))).map (Subgroup.subtype _)).copy {g ∈
   intGL .. | P g} (by aesop), (congruenceGL (v.ltSubmodule 1) id).isOpen_mono (fun g ⟨a, _⟩ ↦ ⟨a, by
   rw [← e ⟨g, a⟩, intGL.map_eq_one.2]
@@ -238,7 +241,7 @@ def residuePreimage (H : Subgroup _) (e : ∀ k, intGL.map (residue 𝒪[F]) k �
 /-- For a level function b on the indices, the parahoric subgroup of the g in GL_N(𝒪) with g_ij
 ∈ 𝔭 whenever b(j) < b(i). -/
 def blockParahoric {N} (b : ℕ → ℕ) := (residuePreimage (fun g : GL (Fin N) F ↦ ∀ i j,
-  b j.1 < b i.1 → v (g i j) < 1) (parabolic (b ·)) (by simp [parabolic])).1
+  b j.val < b i.val → v (g i j) < 1) (parabolic (b ·)) (by simp [parabolic])).toSubgroup
 
 variable {P : GL n F → Prop} (ρ : Rep ℂ (GL n F)) [IsSmoothRep ρ.ρ] (ξ : (n → Fˣ) →* ℂˣ) {t : n →
   Fˣ}
@@ -258,12 +261,12 @@ instance {N b} : CompactSpace (@blockParahoric F _ _ N b) := isCompact_residuePr
 /-- The pro-p Iwahori subgroup I₁ of GL_n(𝒪): matrices that are upper triangular with ones on the
 diagonal modulo the maximal ideal. -/
 def proIwahori := (residuePreimage (fun g : GL n F ↦ (∀ i j, j < i → v (g i j) < 1) ∧ ∀ i,
-  v (g i i - 1) < 1) (unitriangular id _) (by simp [apply_ite]; grind)).1
+  v (g i i - 1) < 1) (unitriangular id _) (by simp [apply_ite]; grind)).toSubgroup
 
 instance : CompactSpace (proIwahori : Subgroup (GL n F)) := isCompact_residuePreimage.compactSpace
 
 omit [CompactSpace 𝒪[F]] in
-lemma isOpen_proIwahori : (proIwahori : Subgroup (GL n F)).IsOpen := (residuePreimage ..).2
+lemma isOpen_proIwahori : (proIwahori : Subgroup (GL n F)).IsOpen := (residuePreimage ..).isOpen'
 
 /-- An exponent: a linear form l invariant under the pro-p Iwahori subgroup I₁, with l(ρ(diag
 t)x) = ξ(t) l(x) for t dominant and x fixed by I₁. -/
@@ -273,32 +276,32 @@ abbrev IsExponent (l : ρ →ₗ[ℂ] ℂ) := ∀ ⦃t⦄, t ∈ dominantTorus �
 /-- x is a nonzero vector fixed by the pro-p Iwahori subgroup I₁ with U_t x = ξ(t) x for all
 dominant t, U_t of level I₁. -/
 def IsIwahoriEigen x := x ≠ 0 ∧ x ∈ levelSpace ρ.ρ proIwahori ∧ ∀ t ∈ dominantTorus,
-  compactMean ρ.ρ proIwahori (ρ (diagGL t) x) = (ξ t).1 • x
+  compactMean ρ.ρ proIwahori (ρ (diagGL t) x) = (ξ t).val • x
 
 /-- The normalised absolute value on F^×, as a character with complex values: x ↦ q^{−ord x}, q
 the order of the residue field. -/
-def normAbsChar : Fˣ →* ℂˣ := .mk' (fun x ↦ .mk0 (Nat.card 𝓀[F]) NeZero.out ^ (v x.1).log)
+def normAbsChar : Fˣ →* ℂˣ := .mk' (fun x ↦ .mk0 (Nat.card 𝓀[F]) NeZero.out ^ (v x.val).log)
     (by simp [_root_.zpow_add])
 
 /-- The bijection sending a family (θ_i), 0 ≤ i < N, of characters of F^× to the character t ↦ ∏
 θ_i(t_i)|t_i|^{N−1−i} of the diagonal torus. -/
-def torusChar {N} := (Equiv.mulRight fun i : Fin N ↦ normAbsChar (F := F) ^ i.rev.1).trans
-    (Pi.monoidHomMulEquiv ..).symm.1
+def torusChar {N} := (Equiv.mulRight fun i : Fin N ↦ normAbsChar (F := F) ^ i.rev.val).trans
+    (Pi.monoidHomMulEquiv ..).symm.toEquiv
 
 @[simp] lemma torusChar_mulSingle {N θ} (i : Fin N) (x : Fˣ) : torusChar θ (Pi.mulSingle i x) =
   θ i x * normAbsChar x ^
-  i.rev.1 := by simp [torusChar, Pi.monoidHomMulEquiv, Pi.mulSingle_apply, apply_ite]
+  i.rev.val := by simp [torusChar, Pi.monoidHomMulEquiv, Pi.mulSingle_apply, apply_ite]
 
 omit [CompactSpace 𝒪[F]] in
 lemma exists_proIwahori_coe_eq (M : Matrix n n F) (a : ∀ i j, v (M i j) ≤ 1) (h :
-  (∀ i j, j < i → v (M i j) < 1) ∧ ∀ i, v (M i i - 1) < 1) : ∃ g ∈ proIwahori, g.1 = M :=
+  (∀ i j, j < i → v (M i j) < 1) ∧ ∀ i, v (M i i - 1) < 1) : ∃ g ∈ proIwahori, g.val = M :=
   ⟨_, ⟨⟨.mk'' (of (⟨_, a · ·⟩)) (.of_map (residue _) _ (by simp_all [RingHom.map_det,
   det_of_isUpperTriangular, residue_eq_one_iff_lt.2])), rfl⟩, h⟩, rfl⟩
 
 omit [CompactSpace 𝒪[F]] in
 @[local simp] lemma mem_proIwahori : g ∈ proIwahori ↔ (∀ i j, v (g i j) ≤ 1) ∧ (∀ i, ∀ j < i,
   v (g i j) < 1) ∧ ∀ i, v (g i i - 1) < 1 :=
-  ⟨.imp_left (mem_intGL.1 · |>.1), by simpa using exists_proIwahori_coe_eq g.1⟩
+  ⟨.imp_left (mem_intGL.1 · |>.1), by simpa using exists_proIwahori_coe_eq g.val⟩
 
 section
 
@@ -311,7 +314,7 @@ lemma transvectionGL_mem_proIwahori {a : F} (H : v a < 1 ∨ v a ≤ 1 ∧ i < j
   transvectionGL h a ∈ proIwahori := by simp; grind
 
 omit [LinearOrder n] in
-lemma diagGL_mem_intGL (h : ∀ i, v (t i).1 = 1) : diagGL t ∈ intGL n 𝒪[F] := by aesop
+lemma diagGL_mem_intGL (h : ∀ i, v (t i).val = 1) : diagGL t ∈ intGL n 𝒪[F] := by aesop
 
 lemma v_diag_eq_one_of_mem_proIwahori (h : g ∈ proIwahori) j :
   v (g j j) = 1 := by simpa using v.map_one_add_of_lt (h.2.2 j)
@@ -439,7 +442,7 @@ lemma exists_iwasawa_bruhat (g : GL n F) :
     intro i j h_lt
     simpa [h_um, h_pivot_diag j] using hp_above j i h_lt
 
-lemma diagGL_conj_mem_proIwahori (k : g ∈ proIwahori) (h : g.1.BlockTriangular (v <| t · |>.1)) :
+lemma diagGL_conj_mem_proIwahori (k : g ∈ proIwahori) (h : g.val.BlockTriangular (v <| t · |>.1)) :
   diagGL t * g * (diagGL t)⁻¹ ∈
   proIwahori := by simp_all [← map_inv, mul_inv_le_iff₀', mul_inv_lt_iff₀']; grind
   [mul_le_of_le_of_le_one, mul_lt_of_lt_one_right, mul_zero, Units.ne_zero]
@@ -483,19 +486,22 @@ attribute [local simp] Subtype.ext_iff map_eq_one mem_span_singleton dvd_def pri
 /-- A continuous character χ : G → S¹ of a nonarchimedean topological group G is trivial on a
 neighbourhood of 1. -/
 lemma char_eventually_eq_one {G} [Group G] [TopologicalSpace G] [N : NonarchimedeanGroup G] (χ :
-  G →* Circle) (h : Continuous χ) : ∀ᶠ k in nhds 1, χ k = 1 := (N.2 _ (h.tendsto' _ _ χ.map_one
+  G →* Circle) (h : Continuous χ) : ∀ᶠ k in nhds 1,
+  χ k = 1 := (N.is_nonarchimedean _ (h.tendsto' _ _ χ.map_one
   (hasBasis_centeredArc_div_two_pow.mem_of_mem (i := 0) ⟨⟩))).rec fun K a ↦ .mono K.mem_nhds_one
   fun _ b ↦ eq_one_of_forall_pow_mem_centeredArc_pi_div_two (by grind [a <| pow_mem b ·])
 
 lemma card_GL_le R [CommRing R] [Finite R] : Nat.card (GL n R) ≤ .card R ^ Fintype.card n ^ 2 :=
   (card_le_card_of_injective _ Units.val_injective).trans (by simp [Matrix, card_pi, sq, pow_mul])
 
-lemma dvd_iff_reduceAt_eq_zero (H : ∀ {v : FinPlace E}, a ∈ v.1 → v.intValuation a = .exp (-1)) y :
-    ↑a ∣ y ↔ ∀ w, a ∈ w.1 → _root_.GRH.reduceAt w y = 0 := by
+lemma dvd_iff_reduceAt_eq_zero (H : ∀ {v : FinPlace E}, a ∈ v.asIdeal → v.intValuation a =
+    .exp (-1)) y :
+    ↑a ∣ y ↔ ∀ w, a ∈ w.asIdeal → _root_.GRH.reduceAt w y = 0 := by
   simpa +contextual [H, ← WithZero.lt_mul_exp_iff_le,
-    ← WithZero.exp_add] using! @mem_span_iff_valuation_le _ _ _ a y.1
+    ← WithZero.exp_add] using! @mem_span_iff_valuation_le _ _ _ a y.val
 
-lemma mem_prod_finPlace_iff (hw : w.Injective) {x} : x ∈ ∏ i, (w i).1 ↔ ∀ i, x ∈ (w i).1 := by
+lemma mem_prod_finPlace_iff (hw : w.Injective) {x} : x ∈ ∏ i, (w i).asIdeal ↔ ∀ i,
+    x ∈ (w i).asIdeal := by
   rw [prod_eq_iInf_of_pairwise_isCoprime] <;> simp_all [Set.Pairwise, (w _).isCoprime_of_ne, hw.ne]
 
 include h

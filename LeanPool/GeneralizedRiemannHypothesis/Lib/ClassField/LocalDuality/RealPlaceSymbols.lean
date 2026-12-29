@@ -42,7 +42,8 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x} (b : (unitsModule Γ).re
     n • β = 0 → V.index ∣ n) (a : resH2 _ V x = 0) : x ∈ AddSubgroup.zmultiples β := by
   wlog h : Fact V.index.Prime
   · exact mem_of_prime_step _ a fun U W _ hU v hl s m e ↦
-     let V' := (V.comap _ (subgroupIncl U).2).comap _ (subgroupIncl W).2
+     let V' := (V.comap _ (subgroupIncl U).continuous_toFun).comap _
+         (subgroupIncl W).continuous_toFun
      (this W (L := (of_finite _).1) ((map_nsmul ..).trans (index_smul_eq_zero_of_resH2 V'
        (resH2_swap congr(resH2 _ _ $(resH2_swap (congrArg _ b)))))) (fun n h ↦ by
      erw [← mul_dvd_mul_iff_left (a := V'.index * U.index) (by simp), mul_right_comm,
@@ -57,14 +58,14 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x} (b : (unitsModule Γ).re
   let f := lift (map _ ⊤) ((cyclicClass _ ψ).comp (ofBase Γ Ω)).toMultiplicativeRight fun _ ⟨_, _,
     e⟩ ↦ (cyclicClass_eq_zero_iff_norm _).2 ⟨_, e⟩
   exact (f.map_zpowers y).le ⟨x, mem_zpowers_of_prime_card (hp := h) (pow_left_injective
-    h.1.pred_pos.ne' (by qify; erw [← mul_left_inj' e.1, ← index, ← relIndex_top_right,
+    h.out.pred_pos.ne' (by qify; erw [← mul_left_inj' e.1, ← index, ← relIndex_top_right,
     tate_index_formula_norm (index _)] <;> simp [*, finrank_fixedFieldOf,
     Ne, ↓cokerKerIndex_local_units L _ topEquiv.toAdditive, mul_pow, ← mul_assoc,
-    pow_sub_one_mul NeZero.out])) (h.1.not_dvd_one <| H 1 <| by simpa using! congrArg f ·), rfl⟩
+    pow_sub_one_mul NeZero.out])) (h.out.not_dvd_one <| H 1 <| by simpa using! congrArg f ·), rfl⟩
 
 private lemma index_dvd_ordRat_of_cyclicClass_eq_zero {χ : QZChar Γ}
     (unramified : inertiaGroup Γ A ≤ QZChar.ker χ) (w : (unitsModule Γ).H0) (n : ℤ)
-    (order : ordRat k A w.1 = n) (zero : cyclicClass _ χ w = 0) : ↑(ker χ).index ∣ n := by
+    (order : ordRat k A w.val = n) (zero : cyclicClass _ χ w = 0) : ↑(ker χ).index ∣ n := by
   obtain ⟨y, norm⟩ := ((cyclicClass_spec χ).2 w).1 zero
   obtain ⟨j, hj⟩ := exists_ordRat_eq_intCast (y.2 ⟨·, unramified ·⟩)
   refine ⟨j, ?_⟩
@@ -72,11 +73,11 @@ private lemma index_dvd_ordRat_of_cyclicClass_eq_zero {χ : QZChar Γ}
   erw [← order, ← norm, corestrictH0, LinearMap.sum_apply, map_sum,
     Finset.sum_eq_card_nsmul (b := ↑j)] <;>
     simp [index, Fintype.card_eq_nat_card, ← hj, eq_iff, ↓L.ordRat_eq_zero,
-      decompGroup.val_smul, L.4]
+      decompGroup.val_smul, L.mem_decompGroup]
 
 private lemma cyclicClass_eq_zsmul_of_ordRat {χ : QZChar Γ}
     (u : inertiaGroup Γ A ≤ QZChar.ker χ) (p w : (unitsModule Γ).H0) (n : ℤ)
-    (hp : ordRat k A p.1 = 1) (hn : ordRat k A w.1 = n) :
+    (hp : ordRat k A p.val = 1) (hn : ordRat k A w.val = n) :
     cyclicClass _ χ w = n • cyclicClass _ χ p := by
   have splits (w : (unitsModule Γ).H0) :
       (unitsModule Γ).resH2 (ker χ) (cyclicClass _ χ w) = 0 := by
@@ -88,7 +89,7 @@ private lemma cyclicClass_eq_zsmul_of_ordRat {χ : QZChar Γ}
   let K : OpenSubgroup Γ := ⟨ker χ, isOpen_ker χ⟩
   obtain ⟨j, hj⟩ : ∃ j : ℤ, j • cyclicClass _ χ p = cyclicClass _ χ w :=
     mem_zmultiples_of_resH2_eq_zero K (splits p) indexDivides (splits w)
-  have degree : ordRat k A (j • p - w).1 = (j - n : ℤ) := by simp [hp, hn]
+  have degree : ordRat k A (j • p - w).val = (j - n : ℤ) := by simp [hp, hn]
   have zero : cyclicClass _ χ (j • p - w) = 0 := by simp [← hj]
   have divides := index_dvd_ordRat_of_cyclicClass_eq_zero u (j • p - w) _ degree zero
   have order := index_smul_eq_zero_of_resH2 K (splits p)
@@ -100,7 +101,7 @@ private lemma cyclicClass_eq_zsmul_of_ordRat {χ : QZChar Γ}
 private lemma exists_classOfInv :
     ∃ C : QZ →+ H2 (@unitsRep Γ Ω _ _ _), IsClassOfInv Γ k A C := by
   let p : (unitsModule Γ).H0 := ofBase (K := k) Γ Ω L.exists_isUniformiser.choose
-  have hp : ordRat k A p.1 = 1 := L.exists_isUniformiser.choose_spec.ordRat_eq_one L
+  have hp : ordRat k A p.val = 1 := L.exists_isUniformiser.choose_spec.ordRat_eq_one L
   obtain ⟨φ₀, frobenius⟩ := L.frobenius_spec.1
   choose c hc hu using existsUnique_unramified_char frobenius
   have additive (r t : QZ) : c (r + t) = c r + c t :=
@@ -113,7 +114,7 @@ private lemma exists_classOfInv :
     have member : φ₀ ∈ ker (c r) :=
       (index_eq_one.1 (Nat.dvd_one.1 divides)).ge (mem_top φ₀)
     exact (hc r).2.symm.trans member
-  · have character : χ = c (χ.1 φ) :=
+  · have character : χ = c (χ.val φ) :=
       hu _ _ ⟨u, (toHom χ).eq_iff.2 (u _ (f.inv_mul frobenius))⟩
     simpa [C, ← character] using cyclicClass_eq_zsmul_of_ordRat u p w n hp hn
 
@@ -138,20 +139,20 @@ lemma pairMapH2_classOfInv {Γ' k' Ω' : Type} [Group Γ'] [TopologicalSpace Γ'
     [Algebra k' Ω'] [MulSemiringAction Γ' Ω'] {A'} [L' : IsLocalGalois Γ' k' A']
     (φ : Γ' →ₜ* Γ) (j : Ω →+* Ω') (hA : A'.comap j = A)
     (H : ∀ g x, j (φ g • x) = g • j x) {e f : ℕ} {w : (unitsModule Γ).H0}
-    (he : ordRat k A w = 1 ∧ ordRat k' A' ((Units.map (j : Ω →* Ω')).toAdditive w.1) = e)
+    (he : ordRat k A w = 1 ∧ ordRat k' A' ((Units.map (j : Ω →* Ω')).toAdditive w.val) = e)
     (hf : residueCard k' A' = residueCard k A ^ f) r :
     pairMapH2 φ (Units.map (j : Ω →* Ω')).toAdditive.toIntLinearMap (unitsMapEquivariant φ j H)
       (classOfInv Γ k A r) = classOfInv Γ' k' A' ((e * f) • r) := by
   obtain ⟨rfl, ⟨σ, frobenius⟩, τ, frobenius'⟩ := hA, L.frobenius_spec.1, L'.frobenius_spec.1
   obtain ⟨χ, unramified, rfl⟩ := (existsUnique_unramified_char frobenius r).exists
   let χ' : QZChar Γ' := comap φ χ
-  let w' : (unitsModule Γ').H0 := ⟨(Units.map (j : Ω →* Ω')).toAdditive w.1, fun g ↦
-    (unitsMapEquivariant φ j H g w.1).symm.trans (congrArg _ (w.2 (φ g)))⟩
-  have unramified' : ∀ g ∈ inertiaGroup Γ' A', χ'.1 g = 0 :=
+  let w' : (unitsModule Γ').H0 := ⟨(Units.map (j : Ω →* Ω')).toAdditive w.val, fun g ↦
+    (unitsMapEquivariant φ j H g w.val).symm.trans (congrArg _ (w.property (φ g)))⟩
+  have unramified' : ∀ g ∈ inertiaGroup Γ' A', χ'.val g = 0 :=
     fun g hg ↦ unramified _ (IsFrob.map H hg)
   have inertia : (σ ^ f)⁻¹ * φ τ ∈ inertiaGroup Γ (A'.comap j) :=
     (frobenius.pow f).inv_mul (by simpa only [hf] using IsFrob.map H frobenius')
-  have value : χ'.1 τ = f • χ.1 σ :=
+  have value : χ'.val τ = f • χ.val σ :=
     ((toHom χ).eq_iff.2 (unramified _ inertia)).trans (map_pow (toHom χ) σ f)
   have source := isClassOfInv_classOfInv.2 χ unramified σ frobenius w 1 he.1
   have target := isClassOfInv_classOfInv.2 χ' unramified' τ frobenius' w' e he.2
@@ -165,7 +166,7 @@ lemma pairMapH2_classOfInv {Γ' k' Ω' : Type} [Group Γ'] [TopologicalSpace Γ'
 field k'', the Brauer class `classOfInv` of r ∈ ℚ/ℤ for k restricts to the class of
 [Γ:V]·r for k''. -/
 lemma _root_.GRH.resH2_classOfInv {r} : (unitsModule Γ).resH2 V (classOfInv Γ k A r) = classOfInv _
-  (fixedFieldOf V.1) A (V.index • r) := have p :=
+  (fixedFieldOf V.toSubgroup) A (V.index • r) := have p :=
     L.exists_isUniformiser.choose_spec.ordRat_eq_one L; (of_finite V).rec fun _ ⟨⟨_, _,
   ⟨h, q, _⟩, _⟩, _⟩ ↦ h ▸ pairMapH2_classOfInv _ (.id _) rfl (by tauto) ⟨p, by simp [*]⟩ q _
 
@@ -183,13 +184,13 @@ lemma classOfInv_bijective : Bijective (classOfInv Γ k A) := ⟨isClassOfInv_cl
   exact (range _).zmultiples_le_of_mem ⟨ofZMod W.index 1, rfl⟩ (mem_zmultiples_of_resH2_eq_zero
   _ (resH2_classOfInv_eq_zero _ (by simp [← map_nsmul])) (by simp [← map_nsmul, map_eq_zero_iff,
   isClassOfInv_classOfInv.1, ZMod.natCast_eq_zero_iff]) ((Submodule.ker_mkQ
-  _).ge ⟨_, continuous_const, fun g k ↦ (w k k.2 g).trans (by simpa using! q g 1 1)⟩))⟩
+  _).ge ⟨_, continuous_const, fun g k ↦ (w k k.property g).trans (by simpa using! q g 1 1)⟩))⟩
 
 /-- For a local field k and an open subgroup V of its Galois group Γ, every class in H²(V, Ω^×)
 is the restriction of the class in H²(Γ, Ω^×) with invariant r, for some r in ℚ/ℤ. -/
 lemma exists_resH2_classOfInv_eq y : ∃ r, (unitsModule Γ).resH2 V (classOfInv Γ k A r) = y :=
   ((of_finite V).1.classOfInv_bijective.2.comp
-  (DivisibleBy.surjective_smul _ ℤ (by simp)) y).imp fun _ ↦ (resH2_classOfInv V).trans
+  (IsDivisibleBy.surjective_smul _ ℤ (by simp)) y).imp fun _ ↦ (resH2_classOfInv V).trans
 
 open Nat HasEnoughRootsOfUnity NeZero LinearMap CommGroup Ideal
 variable {A : ValuationSubring Ω} [h : IsLocalGalois Γ k A]
@@ -216,8 +217,9 @@ is finite. -/
 lemma finite_Z1_local ⦃R⦄ [CommRing R] (M : DiscreteModule R Γ) [Finite M] : Finite (Z1 M.ρ) := by
   have ⟨⟨U, _⟩, w⟩ := exists_openNormalSubgroup_apply_eq M.cartierDual.continuous
   have e := equivFinOfCardPos ((of_finite U).1.card_kummer_cocycles (.card M)).1.ne'
-  refine .of_injective (fun ⟨z, _, d⟩ ↦ ((z ·.out : _ ⧸ U.1 → _), fun f : _ →+ _ ↦ e ⟨⟨(f <| z ·),
-    by fun_prop, fun g h ↦ by simpa [d] using! congr($(w _ g.2 f) (M.ρ g _)).symm⟩,
+  refine .of_injective (fun ⟨z, _, d⟩ ↦ ((z ·.out : _ ⧸ U.toSubgroup → _), fun f : _ →+ _ ↦
+      e ⟨⟨(f <| z ·),
+    by fun_prop, fun g h ↦ by simpa [d] using! congr($(w _ g.property f) (M.ρ g _)).symm⟩,
     by ext; simp [← map_nsmul]⟩)) ?_
   rintro ⟨_, _, a⟩ ⟨_, _, b⟩ h; ext g; have ⟨u, v⟩ := QuotientGroup.mk_out_eq_mul U g
   simpa [a, b, v, Equiv.injective _ ((forall_apply_eq_apply_iff (Multiplicative M)).1
@@ -229,7 +231,8 @@ open QuotientGroup Units QZChar Complex NeZero NumberField DiscreteUnits
 
 lemma IsLocalArtin.exists_frob_of_isUniformiser {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ]
   [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L :
-  IsLocalGalois Γ k A] {π : kˣ} {F} (hF : IsLocalArtin Γ k A F) (h : IsUniformiser A π.1) : ∃ φ : Γ,
+  IsLocalGalois Γ k A] {π : kˣ} {F} (hF : IsLocalArtin Γ k A F) (h : IsUniformiser A π.val) : ∃ φ :
+  Γ,
   IsFrob A (residueCard k A) φ ∧ F π = φ⁻¹ := L.frobenius_spec.1.elim fun φ f ↦
   (QZChar.mem_of_forall_abelianLift (continuous_mk.isClosedMap _ isClosed_inertiaGroup) (H := .map
   (mk' _) (inertiaGroup Γ A)) (φ⁻¹ / F π) fun _ _ ↦ Multiplicative.ext (L.isClassOfInv_classOfInv.1
@@ -246,7 +249,7 @@ variable {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] 
   [Fact l.Prime] {R S} [CommRing R] [CommRing S] {M : DiscreteModule R Γ} {N : DiscreteModule S Γ}
 
 lemma char_eq_zero_of_cyclicClass_eq_zero {χ} (h : ∀ w : Additive kˣ,
-  cyclicClass _ χ (ofBase Γ Ω w) = 0) g : χ.1 g = 0 :=
+  cyclicClass _ χ (ofBase Γ Ω w) = 0) g : χ.val g = 0 :=
   isClassOfInv_classOfInv.1 ((((cyclicClass_spec χ).1 _).1 (resH2_classOfInv_eq_zero _ (by
     simpa using! (ker χ).pow_index_mem g))).choose_spec.trans (by simp [h]))
 
@@ -320,8 +323,8 @@ lemma card_mul_card_le_of_orthogonal {d} Q (hd : .card (_ ⧸ span {(l : valRing
         (fun z j ↦ ⟨pairMapZ1 (.id _) ⟨⟨(· (e j)), by simp⟩, by simp⟩ (by simp [t]) z,
           by ext; simp [← map_nsmul, c]⟩) fun x y h ↦ by
         ext g : 3
-        exact (((((x.1 g).eqLocus _).toZModSubmodule l).eq_top_iff_forall_basis_mem e).2
-          fun j ↦ congr(($h j).1.1 g)).ge ⟨⟩
+        exact (((((x.val g).eqLocus _).toZModSubmodule l).eq_top_iff_forall_basis_mem e).2
+          fun j ↦ congr(($h j).val.val g)).ge ⟨⟩
     · exact (eq_zero_of_forall_hom_eq_zero <| (bijective_ofZMod_comp c).2.forall.2 fun j ↦
         char_eq_zero_of_cyclicClass_eq_zero (χ := ofZModCocycle l ⟨j ∘ y.1,
         y.2.imp (by fun_prop) (by simp_all)⟩)
@@ -404,7 +407,8 @@ lemma IsComplexConj.mul_self (h : IsComplexConj c) :
 
 /-- For x ∈ K^× totally positive and a character χ, the symbol (χ, x) ∈ H²(Γ, Ω^×) restricts to
 zero on some open subgroup containing all complex conjugations. -/
-lemma IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ} {x : Kˣ} (p : IsTotallyPositive x.1) :
+lemma IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ} {x : Kˣ} (p : IsTotallyPositive
+    x.val) :
   ∃ U : OpenSubgroup Γ, (∀ c, IsComplexConj c → c ∈ U) ∧ (unitsModule Γ).resH2 U
   (cyclicClass _ χ (ofBase Γ Ω (.ofMul x))) = 0 := (exists_nsmul _ out).elim (⟨⟨_, G.6 ·.toMul.1⟩ ⊓
   ⟨_, isOpen_ker (χ + χ)⟩, fun c h@⟨j, hj⟩ ↦ ⟨j.injective (by simpa [*, conj_eq_iff_im, ←

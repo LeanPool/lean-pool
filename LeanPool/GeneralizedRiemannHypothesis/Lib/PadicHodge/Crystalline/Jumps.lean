@@ -91,7 +91,7 @@ variable {p : ℕ} [ThePrime p] {Γ R T T' R' ι κ : Type _} [Group Γ] [CommRi
 spaces `hodgeTateMaps` for u, of T at γ and T' at γ' = γ∘φ. -/
 def hodgeTateMaps.pull [RingHomCompTriple φ (toRingHom γ) γ'] (i : _ →ₛₗ[φ] T) (hi : ∀ᶠ g in nearOne
   Γ, ∀ x, i (σ g x) = ρ g (i x)) : hodgeTateMaps ρ γ u →ₗ[PadicAlgCl p] hodgeTateMaps σ γ' u :=
-  ⟨⟨fun f ↦ ⟨f.1 ∘ₛₗ i, (i · |> f.2 |>.mp (hi.mp (by simp_all)))⟩, by tauto⟩, by tauto⟩
+  ⟨⟨fun f ↦ ⟨f.val ∘ₛₗ i, (i · |> f.2 |>.mp (hi.mp (by simp_all)))⟩, by tauto⟩, by tauto⟩
 
 /-- Extension of scalars: if f: T → T' is semilinear along φ: R → R', maps a basis to a basis
 and is equivariant near 1, R' algebraic over Z_p, then the jump u has the same multiplicity
@@ -109,7 +109,8 @@ lemma jump_baseChange {φ} (f : T →ₛₗ[toRingHom φ] _) (b : Basis ι R T) 
 χ(g)^(−v)·g y near 1, then the multiplicity of the jump u+v of ρ' at γ equals that of u for
 ρ. -/
 lemma jump_twist_of_period (a : Γ → R) {v y} (hy : y ≠ 0) (h : ∀ᶠ g in nearOne Γ, γ (a g) * y =
-  (χ g ^ (-v)).1 • toGp g • y) (e : ∀ g x, ρ' g x = a g • ρ g x) : jump ρ' γ (u + v) = jump ρ γ u :=
+  (χ g ^ (-v)).val • toGp g • y) (e : ∀ g x, ρ' g x = a g • ρ g x) : jump ρ' γ (u + v) =
+  jump ρ γ u :=
   finrank_eq ((((smulOfNeZero _ _ _ hy).restrictScalars _).ofSubmodule' _).symm ≪≫ₗ
   ofEq _ _ (ext fun _ ↦ forall_congr' fun _ ↦ eventually_congr (h.mp (by simp_all
     [← mul_assoc, mul_smul, ← Algebra.mul_smul_comm, smul_eq_zero_iff_eq]))))
@@ -142,15 +143,16 @@ variable [Algebra.IsAlgebraic ℤ_[p] R] [Module ℤ_[p] T] [IsScalarTower ℤ_[
 T' → Hom_R(T,R) bijective with b(gx,gy) = χ(g)^c b(x,y), the jump −u−c of T' at γ has the
 multiplicity of the jump u of T. -/
 lemma jump_eq_of_pairing [Module R T'] {σ} (h : IsPotCrys ρ) (b : T' ≃ₗ[R] T →ₗ[R] R) c (e :
-  ∀ g x y, b (σ g x) (ρ g y) = (χ g ^ c).1 • b x y) : jump σ γ u = jump ρ γ (-u - c) := by
+  ∀ g x y, b (σ g x) (ρ g y) = (χ g ^ c).val • b x y) : jump σ γ u = jump ρ γ (-u - c) := by
   let v := Free.chooseBasis R T; let w := v.dualBasis.map b.symm; choose P k H J using
     h.exists_isHodgeTateFrame v γ
   simp [Multiset.count_map, sub_eq_iff_eq_add, neg_eq_iff_eq_neg,
     (hasJumps_of_rows w (unitOfInvertible
-    P.1ᵀ) (-c + -k) (H.mono fun g H i l ↦ by simpa [↓mulVec_mulVec, ← Matrix.map_mul, e, w, ←
+    P.valᵀ) (-c + -k) (H.mono fun g H i l ↦ by simpa [↓mulVec_mulVec, ← Matrix.map_mul, e, w, ←
     toMatrix₂_compl₂, Matrix.mul_apply, mul_comm, mulVec_apply_eq_sum, smul_smul, apply_ite]
     using congr((χ g
-    ^ k i).1 • ((toMatrix₂ w v (b.1 ∘ₗ σ g)).map γ *ᵥ $(H (Pi.single i 1))) l))).1 _, J.1 _]
+    ^ k i).val • ((toMatrix₂ w v (b.toLinearMap ∘ₗ σ g)).map γ *ᵥ $(H (Pi.single i 1))) l))).1 _,
+    J.1 _]
 
 /-- For R algebraic over Z_p, j with open image and T finite free over R: if Γ acts on T through
 χ^c, the jumps at γ are −c, repeated rank T times. -/
@@ -172,7 +174,7 @@ lemma hasJumps_of_cyclotomicGp_zpow (c : ℤ) (h : ∀ (g : Γ) (x : T), ρ g x 
 omit [Module.Finite R T] [Algebra.IsAlgebraic ℤ_[p] R] [Free R T] in
 /-- If ρ' is the twist of ρ by χ^c on T, then the multiplicity of the jump u−c of ρ' at γ equals
 that of the jump u of ρ. -/
-lemma jump_twist_cyclotomicGp c (e : ∀ g x, ρ' g x = (χ g ^ c).1 • ρ g x) : jump ρ' γ (u - c)
+lemma jump_twist_cyclotomicGp c (e : ∀ g x, ρ' g x = (χ g ^ c).val • ρ g x) : jump ρ' γ (u - c)
     = jump ρ γ u := jump_twist_of_period _ one_ne_zero (by simp) (e · · ▸ (smul_one_smul ..).symm)
 
 variable [IsDomain R] [Finite κ] {S : ι → _} [∀ i, AddCommGroup (S i)] [∀ i, Module R (S i)] [∀ i,
@@ -187,7 +189,7 @@ omit [Algebra.IsAlgebraic ℤ_[p] R] [∀ i, Module ℤ_[p] (S i)] [∀ i, IsSca
 lemma top_le_span_pullback {m} (b : ∀ i, Basis _ ℂ_[p] (_ →ₛₗ[toRingHom (δ i)] ℂ_[p])) : ⊤ ≤
   span ℂ_[p] (.range fun y : Sigma m ↦ b _ y.2 ∘ₛₗ f _) := by
   let := Fintype.ofFinite κ
-  exact (orderIsoMapComap (evalOnBasis e)).2.1
+  exact (orderIsoMapComap (evalOnBasis e)).map_rel_iff'.1
     (le_top.trans (span_flip_eq_top_iff_linearIndependent.2 hi ▸ span_le.2 fun _ ⟨_, h⟩ ↦ ⟨_,
       mapsTo_span (f := id.compl₂ _) (by aesop) ((b _).mem_span ((δ _).toSemilinearMap ∘ₛₗ _)), h⟩))
 
@@ -213,7 +215,8 @@ lemma exists_jump_of_jointly_injective [Finite ι] (f : ∀ _, T →ₗ[R] _) (h
   let := Fintype.ofFinite ι
   let := γ.toAlgebra; let := faithfulSMul_tower_top ℤ_[p] R ℂ_[p]
     exists_jump_of_linearIndependent h _ f (by simp [hf]) (linearIndependent_algebraMap_comp_iff.2
-  ((finBasis R T).linearIndependent.map' ((Pi.basis fun _ ↦ finBasis ..).equivFun.1 ∘ₗ pi f)
+  ((finBasis R T).linearIndependent.map' ((Pi.basis fun _ ↦ finBasis ..).equivFun.toLinearMap ∘ₗ pi
+  f)
   (by simpa [ker_eq_bot'])))
 
 variable [Module ℤ_[p] T'] [FaithfulSMul ℤ_[p] R] (f : ∀ i, T' →ₗ[ℤ_[p]] S i) (e : Basis κ ℤ_[p] T')
@@ -233,7 +236,7 @@ lemma linearIndependent_emb_coords (hi : ∀ x, (∀ i, f i x = 0) → x = 0) :
   intro n _ _ t
   choose b e' using ((InfiniteGalois.mem_bot_iff_fixed _).2 <| t ·); cases funext e'
   let c a : ℤ_[p] := ⟨_, by simpa using n a⟩
-  let γ : R →ₐ[ℤ_[p]] ℂ_[p] := IsAlgClosed.lift; algebraize [γ.1]
+  let γ : R →ₐ[ℤ_[p]] ℂ_[p] := IsAlgClosed.lift; algebraize [γ.toRingHom]
   simpa [c] using (congr($(linearIndependent_iff.1 e.linearIndependent c (hi _ fun _ ↦ (finBasis
     ..).forall_coord_eq_zero_iff.1 fun _ ↦ (faithfulSMul_tower_top ℤ_[p] ..).algebraMap_injective _
     _ (by simpa [smul_def'] using! congrFun g ⟨(_, _), _⟩ : γ _ = γ _)) ·).1))
@@ -271,7 +274,7 @@ lemma IsPotCrys.sum_jump_eq_jump_overZp (h : IsPotCrys ρ) : (∀ u, ∑ γ, jum
   use ?_, fun ζ w u _ H ↦ ((finrank_span_le_card (B '' {y | _ ∧ _})).trans' (finrank_mono (span_le.2
     fun f m ↦ B.mem_span_image.2 fun y hy ↦ ⟨by simpa [mul_comm w, by simpa using hy] using
     (B.ext_elem_iff.1 (ext fun t ↦ by simpa [B, asSemilinear, *] using congr($(B.sum_repr f) (ζ •
-    t)) : ∑ z, B.1 f z • z.1.2 ζ • B z = w • f) y), B.mem_span_image.1 ((span_subset_span ..)
+    t)) : ∑ z, B.repr f z • z.1.2 ζ • B z = w • f) y), B.mem_span_image.1 ((span_subset_span ..)
     (mem_span_same_weight M (H f m).1 (by simp))) hy⟩))).trans ?_ <;> simp [J _ _, B.injective,
     card_image_of_injective, ↓Multiset.count_map, ← filter_val, eq_comm, hasJumps_of_basis M _,
     card_filter, sum_prod_type, Fintype.sum_sigma, sum_filter, ite_and, -sum_boole]

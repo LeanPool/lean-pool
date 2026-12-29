@@ -35,13 +35,15 @@ characters of Γ to those of H, χ ↦ χ∘φ. -/
 noncomputable def QZChar.comap : QZChar Γ →+ QZChar H :=
   pairMapZ1 φ .id (fun _ _ ↦ rfl)
 
-lemma QZChar.exists_ker_eq_of_isCyclic [U.Normal] (h : IsCyclic (Γ ⧸ U.1)) : ∃ χ, ker χ = U.1 :=
+lemma QZChar.exists_ker_eq_of_isCyclic [U.Normal] (h : IsCyclic (Γ ⧸ U.toSubgroup)) : ∃ χ,
+    ker χ = U.toSubgroup :=
   ⟨ofZModCocycle _ ⟨((zmodCyclicMulEquiv h).symm · |>.toAdd), by fun_prop, by simp⟩, by
   ext; exact (map_eq_zero_iff _ ofZMod_injective).trans (by simp)⟩
 
 namespace DiscreteModule
 
-lemma funModule_apply_one (u : U.1) F : (M.funModule U).ρ u F ⟦1⟧ = (M.restrictTo U).ρ u (F ⟦1⟧) :=
+lemma funModule_apply_one (u : U.toSubgroup) F : (M.funModule U).ρ u F ⟦1⟧ =
+    (M.restrictTo U).ρ u (F ⟦1⟧) :=
   congrArg (_ ∘ F) (by simp [QuotientGroup.eq])
 
 /-- The Shapiro map on continuous 1-cocycles, Z¹(Γ, Fun(Γ/U, M)) → Z¹(U, M): restrict to U and
@@ -61,21 +63,24 @@ noncomputable abbrev corestrictH0 (y : (M.restrictTo U).H0) := M.sum U (M.ρ ·.
 omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
 /-- For U open in Γ there is s : Γ/U → Γ with s = 1 at the trivial coset, s(x) in the coset x,
 and s(x)⁻¹ g s(g⁻¹x) ∈ U for all x and g. -/
-lemma exists_coset_section : ∃ s : Γ ⧸ U.1 → Γ, (∀ g ∈ U.1, s g = 1) ∧ (∀ x, (s x)⁻¹ • x = ⟦1⟧) ∧
+lemma exists_coset_section : ∃ s : Γ ⧸ U.toSubgroup → Γ, (∀ g ∈ U.toSubgroup, s g = 1) ∧
+    (∀ x, (s x)⁻¹ • x = ⟦1⟧) ∧
   ∀ x g,
-  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.1 := ⟨(·.out * (@QuotientGroup.mk _ _ U 1).out⁻¹), by simp_all [←
-  eq_inv_smul_iff, ← SetLike.ext_iff.1 (stabilizer_quotient U.1), mul_smul, -stabilizer_quotient]⟩
+  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.toSubgroup := ⟨(·.out * (@QuotientGroup.mk _ _ U 1).out⁻¹), by
+      simp_all [←
+  eq_inv_smul_iff, ← SetLike.ext_iff.1 (stabilizer_quotient U.toSubgroup), mul_smul,
+  -stabilizer_quotient]⟩
 
 /-- Shapiro's lemma in degree zero: for U open in Γ, every Γ-equivariant function Γ ⧸ U → M has
 the form gU ↦ g·y for some U-invariant y in M. -/
-lemma shapiro_H0 (F : (M.funModule U).H0) : ∃ y : (M.restrictTo U).H0, (M.ρ ·.out y) = F.1 :=
+lemma shapiro_H0 (F : (M.funModule U).H0) : ∃ y : (M.restrictTo U).H0, (M.ρ ·.out y) = F.val :=
   ⟨⟨_, (by rw [← funModule_apply_one,
-  F.2 ·])⟩, by ext x; simpa [← Quotient.mk_smul_out] using congrFun (F.2 x.out) x⟩
+  F.property ·])⟩, by ext x; simpa [← Quotient.mk_smul_out] using congrFun (F.property x.out) x⟩
 
-lemma shapiro_H1 (F : Z1 (M.funModule U).ρ) m (h : ∀ u : U.1, F.1 u ⟦1⟧ = M.ρ u m - m) :
-    ∃ n, ∀ g, F.1 g = ρ _ g n - n := ⟨Quotient.lift (fun g ↦ M.ρ g m - F.1 g g) (by
-  rintro _ g ⟨⟨u, e⟩, ⟨⟩⟩; simp [F.2.2, mk_mul_of_mem g e, h ⟨_, e⟩]; abel),
-  (funext <| forall_mk.2 <| mul_left_surjective · |>.forall.2 (by simp [F.2.2]))⟩
+lemma shapiro_H1 (F : Z1 (M.funModule U).ρ) m (h : ∀ u : U.toSubgroup, F.val u ⟦1⟧ = M.ρ u m - m) :
+    ∃ n, ∀ g, F.val g = ρ _ g n - n := ⟨Quotient.lift (fun g ↦ M.ρ g m - F.val g g) (by
+  rintro _ g ⟨⟨u, e⟩, ⟨⟩⟩; simp [F.property.2, mk_mul_of_mem g e, h ⟨_, e⟩]; abel),
+  (funext <| forall_mk.2 <| mul_left_surjective · |>.forall.2 (by simp [F.property.2]))⟩
 
 /-- Shapiro's lemma in degree two, injectivity: for U open in the compact group Γ, the map H²(Γ,
 Fun(Γ/U, M)) → H²(U, M), restriction followed by evaluation at the trivial coset, is
@@ -98,7 +103,7 @@ lemma index_smul_eq_sum_const m : U.index • m = M.sum U fun _ ↦
 image of β in H²(U, M) is the restriction of α, then summing values over Γ/U sends β to
 [Γ:U]·α. -/
 lemma mapH2_sum_eq_index_smul β α : M.resH2 _ α = M.shapiroH2 U β → (M.sum _).mapH2 β =
-  U.index • α := α.ind' fun x (h : ⟦_⟧ = _) ↦ shapiroH2_injective U (a₁ :=
+  U.index • α := α.ind fun x (h : ⟦_⟧ = _) ↦ shapiroH2_injective U (a₁ :=
   (const ..).mapH2 ⟦x⟧) h ▸ .symm congr(⟦$(by ext; apply index_smul_eq_sum_const)⟧)
 
 lemma cyclicClass_corestrictH0 χ w {v : M.H0} (e : M.corestrictH0 U w = v) α (a : M.resH2 _ α =
@@ -107,7 +112,7 @@ lemma cyclicClass_corestrictH0 χ w {v : M.H0} (e : M.corestrictH0 U w = v) α (
   have h g : M.ρ (@QuotientGroup.mk _ _ U g).out w = M.ρ g w := by
     obtain ⟨u, representative⟩ := mk_out_eq_mul U g
     rw [representative, map_mul, mul_apply_eq_comp]
-    erw [w.2 u]
+    erw [w.property u]
   exact mapH2_sum_eq_index_smul U (cyclicClass _ χ ⟨(M.ρ ·.out w), by
     simp [funext_iff, forall_mk, h]⟩) _
     (a.trans congr(⟦$(by ext; simpa using! congrArg _ (h 1).symm)⟧)) ▸ congr(⟦$(by aesop)⟧)
@@ -119,7 +124,7 @@ omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
 /-- Let w = k·r be a Γ-invariant element of M. The class δχ ∪ w in H²(Γ,M) restricts to zero on
 every subgroup U that fixes r and on which kχ vanishes. -/
 lemma resH2_cyclicClass_eq_zero {χ k r} : ∀ {w : M.H0}, (k : ℕ) • r = ↑w → (∀ g : U', M.ρ g r = r ∧
-  k • χ.1 g = 0) → M.resH2 U' (cyclicClass _ χ w) = 0 | ⟨_, _⟩, rfl, h => (by erw [map_nsmul
+  k • χ.val g = 0) → M.resH2 U' (cyclicClass _ χ w) = 0 | ⟨_, _⟩, rfl, h => (by erw [map_nsmul
   (cyclicClass _ (QZChar.comap _ χ)) k ⟨r, (h · |>.1)⟩, ← AddMonoidHom.flip_apply, ← map_nsmul,
   bot_le (a := AddMonoidHom.ker _) (by ext; exact (h _).2)])
 
@@ -131,13 +136,14 @@ instance _root_.GRH.isGalois_fixedFieldOf (U : Subgroup Γ') [U.Normal] : IsGalo
 (g,h) ↦ (ga/a)^{ξ(h)} has class −δ(ξ/n) ∪ w. -/
 lemma _root_.GRH.kummer_cup_eq_neg_cyclicClass {n} [NeZero n] {w a} (ha : n • a = ↑w) ξ z
     (hz : ∀ g h,
-  z.1 (g, h) = (ξ.1 h).val • (unitsRep g a - a)) :
+  z.val (g, h) = (ξ.val h).val • (unitsRep g a - a)) :
   ⟦z⟧ = -cyclicClass (@unitsRep Γ' Ω _ _ _)
   (QZChar.ofZModCocycle n ξ) w :=
-  (Submodule.Quotient.eq _).2 ⟨(·.val • a) ∘ _, continuous_bot.comp ξ.2.1, by
+  (Submodule.Quotient.eq _).2 ⟨(·.val • a) ∘ _, continuous_bot.comp ξ.property.1, by
   simp_all only [← ha, AddMonoidHom.coe_mk, AddMonoidHom.coe_toIntLinearMap,
     ContinuousMonoidHom.coe_id, CompTriple.comp_eq, ZeroHom.coe_mk, comp_apply, sub_neg_eq_add,
-    Submodule.subtype_apply, Submodule.coe_add, Pi.add_apply, LinearMap.map_smul_of_tower, ξ.2.2,
+    Submodule.subtype_apply, Submodule.coe_add, Pi.add_apply, LinearMap.map_smul_of_tower,
+    ξ.property.2,
     Representation.trivial_apply]
   intros
   match_scalars <;> qify [← map_add]; grind [ofZMod_apply, QZ.fracRep_mk,
@@ -147,11 +153,13 @@ include K in
 /-- Hilbert's Theorem 90: for Γ = Gal(Ω/K), every continuous 1-cocycle f of Γ with values in Ω^×
 is a coboundary, f(g) = gm/m for some m. -/
 lemma _root_.GRH.hilbert90_unitsRep (f : SubmoduleElem (M := Γ' → DiscreteUnits Ω) (Z1 unitsRep))
-    : ∃ m, ∀ g, f.1 g = unitsRep g m - m := have := f.2.2 1
-  (exists_openNormalSubgroup_apply_eq (Y := Γ') f.2.1.fst').rec fun U H ↦ (not_subset.1 (one_ne_zero
-    ∘ Submodule.mem_span.1 (mem_span_fixed (.id _) ⟨⟨fun g ↦ (f.1 g).toMul.1 • toLinearMap ℤ Ω g, by
-       aesop⟩, by simp [ext_iff, f.2.2, mul_smul]⟩ (by simp [field]) (by aesop)
-    (fixingSubgroup_fixedFieldOf U.1.1).le) ⊥)).rec fun x ⟨h, e⟩ ↦
+    : ∃ m, ∀ g, f.val g = unitsRep g m - m := have := f.property.2 1
+  (exists_openNormalSubgroup_apply_eq (Y := Γ') f.property.1.fst').rec fun U H ↦
+      (not_subset.1 (one_ne_zero
+    ∘ Submodule.mem_span.1 (mem_span_fixed (.id _) ⟨⟨fun g ↦
+    (f.val g).toMul.val • toLinearMap ℤ Ω g, by
+       aesop⟩, by simp [ext_iff, f.property.2, mul_smul]⟩ (by simp [field]) (by aesop)
+    (fixingSubgroup_fixedFieldOf U.toOpenSubgroup.toSubgroup).le) ⊥)).rec fun x ⟨h, e⟩ ↦
     ⟨-DiscreteUnits.ofNeZero x e, by simpa [DiscreteUnits.ext_iff, field, -val_unitsRep] using! h⟩
 
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] [MulSemiringAction Γ₁ Ω]
@@ -161,12 +169,14 @@ variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] [MulSemiringAction Γ
 roots of unity, ζ a primitive one and x in Ω^× fixed by Γ, there are a with a^n = x and a
 continuous homomorphism f : Γ → ℤ/n with ga/a = ζ^{f(g)}. -/
 lemma _root_.GRH.exists_kummer_cocycle [IsAlgClosed Ω] [CharZero Ω] {n} [NeZero n] (e : ∀ g : Γ₁,
-  cycCharMod Ω n g = 1) (x : (unitsModule Γ₁).H0) : ∃ a, ∃ (f : Z1 (.trivial ℤ Γ₁ _)), n • a = x.1 ∧
-  ∀ b, n • b = x.1 → ∀ g,
-  (rootPowHom Ω n).1 (f.1 g) = unitsRep g b - b := have := (rootPowHom Ω n).2
-  (exists_nsmul x out).imp fun a h ↦ by use ⟨invFun (rootPowHom Ω n).1 ∘ _,
-    continuous_bot.comp (coboundary _ a).2.1, ?_⟩,
-    h <;> simp_all [← this.1.eq_iff, invFun_eq, smul_sub, ← map_nsmul, x.2 _, -Additive.forall,
+  cycCharMod Ω n g = 1) (x : (unitsModule Γ₁).H0) : ∃ a, ∃ (f : Z1 (.trivial ℤ Γ₁ _)),
+  n • a = x.val ∧
+  ∀ b, n • b = x.val → ∀ g,
+  (rootPowHom Ω n).val (f.val g) = unitsRep g b - b := have := (rootPowHom Ω n).property
+  (exists_nsmul x out).imp fun a h ↦ by use ⟨invFun (rootPowHom Ω n).val ∘ _,
+    continuous_bot.comp (coboundary _ a).property.1, ?_⟩,
+    h <;> simp_all [← this.1.eq_iff, invFun_eq, smul_sub, ← map_nsmul, x.property _,
+        -Additive.forall,
     ← sub_eq_iff_eq_add, cycCharMod_eq_one_iff, sub_eq_sub_iff_sub_eq_sub, ← map_sub]
 
 /-- Y contains the coboundaries of Γ in M and, for each cocycle y ∈ Y' of U, a corestriction of
@@ -176,22 +186,24 @@ def HoldsCorestrictions (Y' : AddSubgroup (Z1 (M.restrictTo U).ρ)) (Y : AddSubg
 
 omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
 lemma resH2_swap {U V α} : (M.restrictTo V).resH2 (subgroupOf U V) (M.resH2 _ α) = 0 →
-  (M.restrictTo U).resH2 (V.subgroupOf U) (M.resH2 _ α) = 0 := α.ind' fun _ ↦ by
+  (M.restrictTo U).resH2 (V.subgroupOf U) (M.resH2 _ α) = 0 := α.ind fun _ ↦ by
     let swap : V.subgroupOf U →ₜ* U.subgroupOf V :=
-      ⟨.mk' (fun g ↦ ⟨⟨_, g.2⟩, g.1.2⟩) (by simp),
-        ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _⟩
+      ⟨.mk' (fun g ↦ ⟨⟨_, g.property⟩, g.val.property⟩) (by simp),
+        ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _⟩
     exact (pairMapH2 swap LinearMap.id (fun _ _ ↦ rfl)).congr_arg
 
 /-- Let α in H²(Γ, M) die on open normal W. Suppose that for open U ⊇ W and open normal V ⊇ W of
 prime index in U, if α − s (s in S) dies on V, some α − s' dies on U. Then α ∈ S. -/
 lemma mem_of_prime_step (S : AddSubgroup _) {α} {W : OpenSubgroup Γ} [W.Normal] (w :
-  M.resH2 W α = 0) (h : ∀ U (V : OpenSubgroup U.1) [V.Normal], W ≤ U → W.1.subgroupOf U ≤ V →
+  M.resH2 W α = 0) (h : ∀ U (V : OpenSubgroup U.toSubgroup) [V.Normal],
+  W ≤ U → W.toSubgroup.subgroupOf U ≤ V →
   V.index.Prime → ∀ s ∈ S, (M.restrictTo U).resH2 V (M.resH2 _ (α - s)) = 0 → ∃ s ∈ S,
   M.resH2 U (α - s) = 0) : α ∈ S := by simpa using
   ((addOrderOf (QuotientAddGroup.mk' S α)).eq_one_iff_not_exists_prime_dvd.2 fun l p d ↦ by
-  obtain ⟨i, K, ⟨n, ⟨s, t, q⟩, k⟩, m⟩ := le_comap_mk' W.1, {L | ∃ n, comap (mk' W.1) L ∈ {U | ∃
+  obtain ⟨i, K, ⟨n, ⟨s, t, q⟩, k⟩, m⟩ := le_comap_mk' W.toSubgroup,
+      {L | ∃ n, comap (mk' W.toSubgroup) L ∈ {U | ∃
     s ∈ S, M.resH2 U (α - s) = 0} ∧ .card L = l ^ n}.toFinite.exists_maximal ⟨⊥, 0, by aesop⟩
-  have o {L} := isOpen_mono (i L) W.2
+  have o {L} := isOpen_mono (i L) W.isOpen'
   let ⟨L, c, e⟩ := Sylow.exists_subgroup_card_pow_succ (hp := ⟨p⟩) (by
     grw [pow_succ, ← k, d, addOrderOf_dvd_of_nsmul_eq_zero, card_mul_index]
     simpa [(QuotientAddGroup.eq_zero_iff _).2 t,

@@ -43,7 +43,7 @@ omit [IsFaithfulMulChar K T] in
 number e with θ_x = T^e (θ_x taken for Q) and T(x) = exp(2πi/(Q−1))^e. -/
 lemma thetaChar_spec : ∃ e, thetaChar T Q x = T ^ e ∧ T x = exp (2 * Real.pi * I / (Q - 1 :)) ^ e :=
   have : NeZero (Q - 1) := ⟨by lia⟩; ⟨_, rfl, @Classical.epsilon_spec _ (_ = _ ^ ·) (by
-    grind [(isPrimitiveRoot_exp _ this.1).eq_pow_of_pow_eq_one, congr(T $hx)])⟩
+    grind [(isPrimitiveRoot_exp _ this.out).eq_pow_of_pow_eq_one, congr(T $hx)])⟩
 
 omit [IsFaithfulMulChar K T] in
 /-- Let Q ≥ 2, N ≠ 0 with N = (Q − 1)m, and x^{Q−1} = 1. If T(z) = exp(2πi/N)^a, then
@@ -81,10 +81,10 @@ omit hQ hx
 /-- For T injective, every multiplicative character χ of k is the restriction to k of θ_{x_χ},
 formed with Q = |k|: θ_{x_χ}(y) = χ(y) for all y ∈ k. -/
 lemma thetaChar_charName χ y : thetaChar T (.card k) (algebraMap k K (charName T χ))
-  (algebraMap k K y) = χ y := congr($((charName T).1.3 χ) y)
+  (algebraMap k K y) = χ y := congr($((charName T).toEquiv.left_inv χ) y)
 
 lemma charName_pow_eq_one {T} [IsFaithfulMulChar K T] {χ M} (h : χ ^ M = 1) :
-    (charName T χ).1 ^ M = (1 : k) := mod_cast by simp [← map_pow, h]
+    (charName T χ).val ^ M = (1 : k) := mod_cast by simp [← map_pow, h]
 
 open Fint
 
@@ -95,7 +95,7 @@ Known result: The Brauer lift is a virtual character; cuspidal times Steinberg i
 torus. -/
 lemma rankInner_greenCuspidal_mulMu {L} [Field L] [Finite L] [Algebra k L] (φ : L →ₐ[k] K) (B :
   Hall k) : rankInner (finrank k L) (greenCuspidal k η) B.mulMu = finMean fun z :
-  Lˣ ↦ conj (η (φ z)) * B (simClassOf (LinearMap.mulLeft k z.1)) :=
+  Lˣ ↦ conj (η (φ z)) * B (simClassOf (LinearMap.mulLeft k z.val)) :=
   let ρ (e : L ≃ₗ[k] L) := (e.conjAlgEquiv k).toAlgHom.comp (Algebra.lmul ..); let := φ.toAlgebra
     have H e z : simClassOf (ρ e z) = simClassOf (LinearMap.mulLeft k z) :=
       simClassOf_eq_of_equiv e⁻¹
@@ -125,11 +125,11 @@ lemma rankInner_greenCuspidal_mulMu {L} [Field L] [Finite L] [Algebra k L] (φ :
               minpoly.ne_zero_of_finite]))]
         · obtain ⟨c, rfl⟩ := minpoly.exists_algEquiv_of_root (.of_finite ..) (mem_aroots.1 h).2
           exact congr(_ * $(Nat.card_congr (((Equiv.mulLeft a * .mulRight c).trans
-            (generalLinearEquiv ..).1.symm).subtypeEquiv fun e ↦ ((a * e).forall_congr
+            (generalLinearEquiv ..).toEquiv.symm).subtypeEquiv fun e ↦ ((a * e).forall_congr
             (by simp [ρ, Algebra.smul_def, mul_eq_trans])).trans LinearMap.ext_iff.symm)))
     star_injective (by simp [*, rankInner_eq_classInner_simClassOf, classInner, finMean,
       Fintype.sum_eq_add_sum_subtype_ne _ (0 : L),
-      mul_left_comm, fun e (z : Lˣ) g ↦ (.symm Units.ext_iff : ρ e z = g.1 ↔ z.map (ρ e) = g),
+      mul_left_comm, fun e (z : Lˣ) g ↦ (.symm Units.ext_iff : ρ e z = g.val ↔ z.map (ρ e) = g),
       Ne.symm, mul_div, reindex_equiv unitsEquivNeZero, Fintype.card_subtype, ← sum_boole,
       ← sum_comm_cycle, ← sum_div, mul_sum, field, mul_comm _ (η _)])
 

@@ -30,25 +30,25 @@ variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Field E] [CMType E] {w} [Fin
 
 include H
 
-lemma IsIwahoriEigen.apply_eq_one_of_principal_unit {y} (h : v (y.1 - 1) < 1) :
+lemma IsIwahoriEigen.apply_eq_one_of_principal_unit {y} (h : v (y.val - 1) < 1) :
   normAbsChar.prod (.pi ξ) y = 1 := by
   simpa [-Units.ext_iff, normAbsChar, dominantTorus, Monotone, apply_ite, H.2, (smul_left_injective
     ℂ H.1).eq_iff' (one_smul ..), by simpa using v.map_one_add_of_lt h] using fun i a ↦ (H.2.2
     (Pi.mulSingle i y) a).symm.trans (compactMean_apply (diagGL_mem_proIwahori.2 (by aesop)) _)
 
-lemma IsIwahoriEigen.char_pow_q_sub_one_eq_one y (h : v y.1 = 1) : normAbsChar.prod (.pi ξ)
+lemma IsIwahoriEigen.char_pow_q_sub_one_eq_one y (h : v y.val = 1) : normAbsChar.prod (.pi ξ)
   (y ^ (w.q - 1)) = 1 := H.apply_eq_one_of_principal_unit (card_ResField w ▸
   residue_eq_iff_valuation_sub_lt_one.1 (algebraMap_pow_card_pred_eq_one (K := ResField w) (k :=
   ResField w) (.mk0 ⟦⟨_, h.le⟩⟧ (residue_eq_iff_valuation_sub_lt_one.1.mt (by simp [h])))))
 
 private lemma local_global_at_norm_generator [Nonempty n] [WeilData E] [EmbeddedNumberField E]
-    {r : GalRep ℓ E n} {A : ClosurePlace} (he : IsEigenform f.1 P) (hr : Attached P r)
+    {r : GalRep ℓ E n} {A : ClosurePlace} (he : IsEigenform f.val P) (hr : Attached P r)
     {x : (LocField w)ˣ} (hs : Antitone (‖ξ · x |>.1‖)) (hA : IsPlaceOver A w)
-    (s : decompGroup Gal(Ω/E) A) (hQ : IsFrob A (w.q ^ 1) s.1⁻¹) (hv : v x.1 = .exp (-1))
-    (G : ∀ y : (LocField w)ˣ, ∃ k : ℤ, -k = (v y.1).log ∧
-      ∀ i : Fin (card n), (ξ i x).1 ^ k = (ξ i y).1) :
+    (s : decompGroup Gal(Ω/E) A) (hQ : IsFrob A (w.q ^ 1) s.val⁻¹) (hv : v x.val = .exp (-1))
+    (G : ∀ y : (LocField w)ˣ, ∃ k : ℤ, -k = (v y.val).log ∧
+      ∀ i : Fin (card n), (ξ i x).val ^ k = (ξ i y).val) :
     IsFiniteTypeAt r A ∧ HasJumpsAt r A (jumps κ (card n)) ∧
-      PolyKillsAt r A s.1 (∏ i : Fin (card n), (X - C (ιℓ (ξ i x)))) := by
+      PolyKillsAt r A s.val (∏ i : Fin (card n), (X - C (ιℓ (ξ i x)))) := by
   have qNe : (w.q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 w.one_lt_q.pos.ne'
   exact isUnitary_localFormRep |> fun b ↦ (H.exists_isExponent b self_mem_cyclicSpan).elim fun u
     ⟨h, o, l⟩ ↦ hasHeckePolyAt_iff_localFormRep.2 ⟨compactMean_mem_levelSpace u, fun
@@ -80,10 +80,11 @@ k.
 Known result: Local-global compatibility at tame level, away from and at l. -/
 lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
     [EmbeddedNumberField E] {r : GalRep ℓ E n} {A :
-  ClosurePlace} (he : IsEigenform f.1 P) (hr : Attached P r) (hs : Antitone (‖ξ · (uniformizer
-  w) |>.1‖)) (hA : IsPlaceOver A w) (s : decompGroup _ A) x (k : ℕ) (hQ : IsFrob A (w.q ^ k) s.1⁻¹)
-  (hx : localArtin Gal(Ω/E) A w x = s) (hv : v x.1 = .exp (-k)) : IsFiniteTypeAt r A ∧
-  HasJumpsAt r A (jumps κ (card n)) ∧ PolyKillsAt r A s.1 (∏ i, (X - C (ιℓ (ξ i x)))) := by
+  ClosurePlace} (he : IsEigenform f.val P) (hr : Attached P r) (hs : Antitone (‖ξ · (uniformizer
+  w) |>.1‖)) (hA : IsPlaceOver A w) (s : decompGroup _ A) x (k : ℕ) (hQ : IsFrob A (w.q ^ k)
+  s.val⁻¹)
+  (hx : localArtin Gal(Ω/E) A w x = s) (hv : v x.val = .exp (-k)) : IsFiniteTypeAt r A ∧
+  HasJumpsAt r A (jumps κ (card n)) ∧ PolyKillsAt r A s.val (∏ i, (X - C (ιℓ (ξ i x)))) := by
   wlog k₀ : 0 < k generalizing s x k
   · obtain ⟨⟨⟩, φ, hφ, e⟩ := not_lt.1 k₀,
       hA.exists_frob_inv_eq_localArtin (Γ := Gal(Ω/E)) (v_uniformizer w)
@@ -107,13 +108,13 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
   induction m : D.index using Nat.strongRec generalizing E k with
   | ind index ih =>
     have := @finiteIndex_of_le _ _ _ D ⟨(@index_pow_local_le _ _ _ _ ⟨(mul_pos k₀
-      w.q_bounds.1).ne'⟩ w).1⟩ fun _ ⟨y, t⟩ ↦ t ▸ ⟨-(v y.1).log * (w.q - 1), by simpa
+      w.q_bounds.1).ne'⟩ w).1⟩ fun _ ⟨y, t⟩ ↦ t ▸ ⟨-(v y.val).log * (w.q - 1), by simpa
       [mul_zpow, zpow_mul, ← zpow_natCast, inv_eq_iff_mul_eq_one, (Nat.cast_sub w.one_lt_q.le)]
-      using (H.char_pow_q_sub_one_eq_one (x ^ (v y.1).log * y ^ k) (by
+      using (H.char_pow_q_sub_one_eq_one (x ^ (v y.val).log * y ^ k) (by
         rw [← exp_log (x := v _)] <;> simp [*, mul_comm]))⟩
     obtain G | ⟨p, hp, h⟩ := not_or_of_imp D.index.exists_prime_and_dvd
-    · have generators : ∀ (y : (LocField w)ˣ), ∃ j : ℤ, -(k * j) = (v y.1).log ∧
-          ∀ i : Fin (card n), (ξ i x).1 ^ j = (ξ i y).1 := by
+    · have generators : ∀ (y : (LocField w)ˣ), ∃ j : ℤ, -(k * j) = (v y.val).log ∧
+          ∀ i : Fin (card n), (ξ i x).val ^ j = (ξ i y).val := by
         simpa [D, hv, -zpow_neg,
           (zpow_right_strictMono₀ (by simp : (1 : ℂ) < w.q)).injective.eq_iff, eq_top_iff',
           mem_zpowers_iff, ← zpow_mul] using G
@@ -130,10 +131,10 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
     cases (hb u).2 rfl
     obtain ⟨Y, X, f', _, he', hS, hξ'⟩ := hD x, (hk x).trans (χ.map_zero ▸ congrArg χ
       ((eq_one_iff x).2 (mem_zpowers _))), exists_baseChange_isIwahoriEigen hu hb (by simp [*]) H
-    obtain ⟨⟨_, hr'⟩, n, rfl⟩ := (sphericalCompat_std u f'.2 he').1,
+    obtain ⟨⟨_, hr'⟩, n, rfl⟩ := (sphericalCompat_std u f'.property he').1,
       Int.ofNat_dvd.1 (dvd_neg.1 ⟨_, by
         simpa [v_localNorm (absNorm_pow_inertiaDeg ..), *] using
-          congr(log (v $((exists_localNorm_of_abelianLift_artinAt X).choose_spec).1)).symm⟩)
+          congr(log (v $((exists_localNorm_of_abelianLift_artinAt X).choose_spec).val)).symm⟩)
     rw [pow_mul, absNorm_pow_inertiaDeg] at hQ
     simp only [hA.artinAt_eq_of_localArtin_eq hx] at X Y
     obtain ⟨⟨y, o, d⟩, a, b, c⟩ := B.exists_localArtin_eq (g := (stepField μ).fixingSubgroupEquiv
@@ -148,8 +149,8 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
       (hA.localArtin_tame_symbol (x := 1) (hA.isUniformiser_iff.2 (hA.exists_uniformiser
       Gal(Ω/E)).choose_spec.1) (by simp [v_localNorm (absNorm_pow_inertiaDeg ..), *])
       ((div_mem_ker_iff _).2 (hx ▸ normArtin))
-      congr($(((DiscreteUnits.ofBase Gal(Ω/E) Ω _).1.exists_nsmul
-      (FinPlace.q_bounds _).1.ne').choose_spec).1))))
+      congr($(((DiscreteUnits.ofBase Gal(Ω/E) Ω _).val.exists_nsmul
+      (FinPlace.q_bounds _).1.ne').choose_spec).val))))
     have characterEq i : ξ i (localNorm E u y) = ξ i x := congrFun congr($e.2) i
     simp_rw [← characterEq] at hs ⊢
     exact (ih _ (m ▸ Finite.card_subtype_lt fun ⟨y, e⟩ ↦ h (congr(χ $e) ▸ hk _ ▸

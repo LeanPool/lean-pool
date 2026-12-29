@@ -30,11 +30,11 @@ omit [S.IsAdmissible] in
 /-- If every place of T is a chosen place above g or the conjugate of one, then b⁹ ≥ 2 and the
 non-units of the integers R at T have volume at most b⁻⁹. -/
 lemma volume_nonunits_le (k : T ⊆ univ.biUnion fun p : Σ i, S.chosenPlaces i ↦
-  {p.2.1, star p.2.1}) : 2 ≤ ENNReal.ofReal (S.b ^ 9) ∧
+  {p.2.val, star p.2.val}) : 2 ≤ ENNReal.ofReal (S.b ^ 9) ∧
   volume (P.R \ P.intUnits) ≤ (.ofReal (S.b ^ 9))⁻¹ := by
   have b := S.thousand_le_b
   refine ⟨by grw [← b]; bound, .trans' ?_ (measure_mono_ae (t := ⋃ w, {x | (MulEquiv.piUnits.symm
-    (mulSingle w (uniformizer _)) : (LocProd T)ˣ)⁻¹.1 * x ∈ R}) (P.ae_isUnit.mono fun x ⟨y, u⟩ ⟨a,
+    (mulSingle w (uniformizer _)) : (LocProd T)ˣ)⁻¹.val * x ∈ R}) (P.ae_isUnit.mono fun x ⟨y, u⟩ ⟨a,
     n⟩ ↦ by_contra (n ⟨a, y, mem_O_locProd.2 fun j ↦ by_contra fun _ ↦ · ⟨_, ⟨j, rfl⟩,
     mem_O_locProd.2 fun i ↦ by obtain rfl | _ := (eq_or_ne i j) <;> simp_all [mem_O_locProd,
     v_uniformizer_inv_mul_le_one_iff, -map_mul, one_lt_inv_iff₀]⟩, u⟩)))⟩
@@ -51,7 +51,7 @@ lemma volume_nonunits_le (k : T ⊆ univ.biUnion fun p : Σ i, S.chosenPlaces i 
         Units.inv_eq_val_inv, Units.val_inv_eq_inv_val, norm_inv, ne_eq, Units.ne_zero,
         not_false_eq_true, norm_locField_eq_q_zpow, v_uniformizer, Int.reduceNeg, WithZero.log_exp,
         _root_.zpow_neg, zpow_ofNat, pow_one, inv_inv]
-      obtain ⟨p, _⟩ := mem_biUnion.1 (k w.2)
+      obtain ⟨p, _⟩ := mem_biUnion.1 (k w.property)
       grw [S.le_levelPrime p.1]
       grind [chosenPlaces_q, q_star]
     · intro x hx
@@ -76,7 +76,7 @@ M = `Level.groupMeasure`. -/
 lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
   ↑S.gIdele⁻¹ ∈ integralOff T₀) (f : ∀ w ∈ o, ∀ j, j ∈ T ↔ j ∈ T₀ ∧ (j = w
   ∨ star j = w)) : ∃ Z : F.IntermediateGroup,
-  (∀ k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.1) ∧ let K := unitaryLevel R 1 _
+  (∀ k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.val) ∧ let K := unitaryLevel R 1 _
   F.floorZeroForm Z * F.groupMeasure K * o.elim 1 (fun _ ↦ .ofReal (S.b ^ (6 * 𝔰.k))) ≤
     F.floorZeroForm K * F.groupMeasure Z := by
   let p := (S.toPlaces T).comp S.latStabilizer.subtype
@@ -88,7 +88,7 @@ lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
   obtain ⟨c, o, B⟩ := S.pow_chain, S.one_le_b, S.volume_nonunits_le (by aesop_cat : T ⊆ _)
   let H := (vectorFixer w (d w)).comap S.reduction
   have z r := by simpa [-reduceAt_eq_zero, ← mul_smul_comm, idem_mul_mem_Ô, reduceAboveG] using
-    ((S.inv_gIdele_smul_mem_iff (⟨_, idem_mem_Ô {w.1}⟩ * r)).1 · (⟨0, w⟩, false))
+    ((S.inv_gIdele_smul_mem_iff (⟨_, idem_mem_Ô {w.val}⟩ * r)).1 · (⟨0, w⟩, false))
   have q : F.congGroup.comap p ≤ H :=
     fun k e ↦ by simp [H, vectorFixer, show S.reduction k .. = 1 from intGL.map_eq_one.2 fun i j ↦
     z _ (by simpa [h.g_eq, apply_ite, ite_apply] using! e.2 i j ⟨w, by_contra
@@ -109,11 +109,13 @@ lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
   grw [← ENNReal.mul_le_mul_iff_left two_ne_zero (by simp), mul_two (F.groupMeasure K), B.1,
     mul_assoc, ← pow_succ, add_mul, mul_comm, (?_ : _ * _ ≤ F.groupMeasure K), mul_right_comm,
     ← mul_pow, ENNReal.inv_mul_le_one, one_pow, one_mul]
-  grw [← relIndex_mul_measure_inf unitaryLevel_open_compact.2 Z.isOpen, inf_of_le_left Z.2.2, ← (r ▸
+  grw [← relIndex_mul_measure_inf unitaryLevel_open_compact.2 Z.isOpen, inf_of_le_left Z.property.2,
+      ← (r ▸
     index_comap _ p :), comap_map_eq_self (q.trans' (p.ker_le_comap _)), index_comap_of_surjective _
     IsAdmissible.reduction_surjective, vectorFixer, index_comap_of_surjective _ fun g ↦ ⟨mulSingle 0
     (mulSingle w ((S.idOrInvAdjoint (d w).1).symm g)), by simp⟩, index_stabilizer_GL_vector
-    (by simpa using (inclMatrix_mulVecLin_injective ⟨_, besselFrame_injective⟩ _).ne (d w).2.2),
+    (by simpa using (inclMatrix_mulVecLin_injective ⟨_, besselFrame_injective⟩ _).ne
+    (d w).2.property),
     card_resField_eq_levelPrime, Nat.le_succ 9, S.le_levelPrime 0]
   gcongr
   apply reduced_rank_power_le (S.levelPrime_prime 0).1.one_lt
@@ -133,12 +135,12 @@ private abbrev placeFibre (i : ι) := T.filter (fun w ↦ blockOf w = i)
 
 private noncomputable def evalFibre (i : ι) :
     LocProd T →+* LocProd (placeFibre (T := T) blockOf i) :=
-  .pi fun w ↦ evalRingHom _ (⟨w, (mem_filter.1 w.2).1⟩ : T)
+  .pi fun w ↦ evalRingHom _ (⟨w, (mem_filter.1 w.property).1⟩ : T)
 
 omit [CMType E] [T.StarStable] in
 private lemma forall_fibre {p : T → Prop} : (∀ w, p w) ↔
-    ∀ i (w : placeFibre (T := T) blockOf i), p ⟨w, (mem_filter.1 w.2).1⟩ :=
-  ⟨fun h _ _ ↦ h _, fun h w ↦ h (blockOf w) ⟨w, mem_filter.2 ⟨w.2, rfl⟩⟩⟩
+    ∀ i (w : placeFibre (T := T) blockOf i), p ⟨w, (mem_filter.1 w.property).1⟩ :=
+  ⟨fun h _ _ ↦ h _, fun h w ↦ h (blockOf w) ⟨w, mem_filter.2 ⟨w.property, rfl⟩⟩⟩
 
 omit [T.StarStable] in
 private lemma character_fibres [Fintype ι] (x : LocProd T) :
@@ -178,8 +180,8 @@ private theorem toFibreGroups_surjective (S : Filling E 𝔰) (T : Finset (FinPl
     Function.Surjective (toFibreGroups S T blockOf (fibreStable := fibreStable)) :=
   fun y ↦ by
     let M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (LocProd T) := of fun a b (w : T) ↦
-      (y (blockOf w)).1.1 a b ⟨w, mem_filter.2 ⟨w.2, rfl⟩⟩
-    have component i : M.map (evalFibre blockOf i) = (y i).1.1 := by
+      (y (blockOf w)).val.val a b ⟨w, mem_filter.2 ⟨w.property, rfl⟩⟩
+    have component i : M.map (evalFibre blockOf i) = (y i).val.val := by
       ext a b ⟨w, hw⟩
       cases (mem_filter.1 hw).2
       rfl
@@ -188,7 +190,7 @@ private theorem toFibreGroups_surjective (S : Filling E 𝔰) (T : Finset (FinPl
           (S.latMiddle (LocProd T)).splitGram.map (evalFibre blockOf i) := by
       let := fibreStable i
       rw [map_conjTranspose_mul_mul _ (fun _ ↦ rfl), component, S.map_splitGram_latMiddle]
-      exact mem_U.1 (y i).2
+      exact mem_U.1 (y i).property
     have equation : Mᴴ * (S.latMiddle (LocProd T)).splitGram * M =
         (S.latMiddle (LocProd T)).splitGram := by
       apply Matrix.ext
@@ -218,25 +220,25 @@ private theorem toFibreGroups_measurableEmbedding [Finite ι]
       (h := fun _ ↦ rfl) (h' := S.map_splitGram_latMiddle (evalFibre blockOf i))
   continuous.measurableEmbedding fun x y equality ↦ by
     ext : 3
-    exact funext ((forall_fibre (T := T) blockOf).2 fun i w ↦ congr(($equality i).1.1 _ _ w))
+    exact funext ((forall_fibre (T := T) blockOf).2 fun i w ↦ congr(($equality i).val.val _ _ w))
 
 end Fibres
 
 omit [S.IsAdmissible] in
 private lemma exists_place_partition :
     ∃ f : FinPlace E → Option Sg,
-      ∀ w s, f w = some s ↔ w = s.1.1 ∨ star w = s := by
-  choose f hf using show ∀ w, ∃ o, ∀ s : Sg, o = some s ↔ w = s.1.1 ∨ star w = s by
+      ∀ w s, f w = some s ↔ w = s.val.val ∨ star w = s := by
+  choose f hf using show ∀ w, ∃ o, ∀ s : Sg, o = some s ↔ w = s.val.val ∨ star w = s by
     simp [Option.exists]
     grind [star_notMem_chosenPlaces]
   exact ⟨f, hf⟩
 
 omit [S.IsAdmissible] P in
 private lemma placePartition_stable {f : FinPlace E → Option Sg}
-    (hf : ∀ w s, f w = some s ↔ w = s.1.1 ∨ star w = s) (i : Option Sg) :
+    (hf : ∀ w s, f w = some s ↔ w = s.val.val ∨ star w = s) (i : Option Sg) :
     (placeFibre (T := T) f i).StarStable := by
   refine ⟨?_⟩
-  simp +contextual [placeFibre, fT.1, hf, or_comm, @Option.ext_iff _ _ i]
+  simp +contextual [placeFibre, fT.out, hf, or_comm, @Option.ext_iff _ _ i]
 
 private lemma exists_mem_comap_of_fibres {G : Type} [Group G] {ι : Type}
     {H : ι → Type} [∀ i, Group (H i)] (map : G →* ∀ i, H i)
@@ -262,7 +264,7 @@ private lemma phase_product {ι : Type} [Fintype ι] (T' : ι → Finset (FinPla
     (e : ∀ i, LocProd T →+* LocProd (T' i))
     (φ : (S.latMiddle (LocProd T)).G →* ∀ i, (S.latMiddle (LocProd (T' i))).G)
     (onto : Function.Surjective φ)
-    (entries : ∀ u i a b, (φ u i).1.1 a b = e i (u.1.1 a b))
+    (entries : ∀ u i a b, (φ u i).val.val a b = e i (u.val.val a b))
     (K : ∀ a : (LocProd T)ˣ, unitaryLevel R a (S.latMiddle (LocProd T)).splitGram =
       (Subgroup.pi Set.univ fun i ↦ unitaryLevel R (a.map (e i))
         (S.latMiddle (LocProd (T' i))).splitGram).comap φ)
@@ -277,7 +279,7 @@ private lemma phase_product {ι : Type} [Fintype ι] (T' : ι → Finset (FinPla
   by_cases hx : ∃ u ∈ besselU, u⁻¹ * x ∈ unitaryLevel R a _
   · obtain ⟨u, hu, hux⟩ := hx
     have part (i : ι) : phase (a.map (e i)) (φ x i) =
-        (places i).ψ (e i (a⁻¹.1 * simpleRootSum u)) := by
+        (places i).ψ (e i (a⁻¹.val * simpleRootSum u)) := by
       have localLevel : (φ u i)⁻¹ * φ x i ∈ unitaryLevel R (a.map (e i)) _ :=
         mapInvMul u x i ▸ (K a).le hux i ⟨⟩
       rw [phase_eq ((B u).1 hu i) localLevel]
@@ -312,8 +314,9 @@ private lemma floorZeroForm_fibres {ι : Type} [Fintype ι] (T' : ι → Finset 
         F.groupMeasure Q = t * ∏ i, (F' i).groupMeasure (Z i) := by
   have _ i := (h' i).isHaarMeasure_groupMeasure.sigmaFinite
   obtain ⟨t, ht⟩ := exists_eq_smul_haar (.pi (F' · |>.groupMeasure)) ⟨surj.forall.2 fun g ↦
-    ((em.2.measurePreserving
-    F.groupMeasure).of_semiconj (measurePreserving_mul_right _ g) (map_mul _ · g) (by fun_prop)).2⟩
+    ((em.measurable.measurePreserving
+    F.groupMeasure).of_semiconj (measurePreserving_mul_right _ g) (map_mul _ · g) (by
+    fun_prop)).map_eq⟩
   refine ⟨t, fun Z ↦ ⟨?_, ?_⟩⟩
   · have phaseAt (y : (S.latMiddle (LocProd T)).G) :
         phase F.g y = ∏ i, phase (F' i).g (φ y i) := by
@@ -471,13 +474,13 @@ private lemma assemble_fibre_groups d (f : FinPlace E → Option Sg)
     (h' : ∀ i, S.IsFillingLevel (placeFibre (T := T) f i) (F' i))
     (Z : ∀ i, (F' i).IntermediateGroup)
     (b : ∀ i (k : S.latStabilizer), S.reduction k ∈ S.fixingSet Sg d →
-      S.toPlaces (placeFibre (T := T) f i) k ∈ (Z i).1)
+      S.toPlaces (placeFibre (T := T) f i) k ∈ (Z i).val)
     (c : ∀ i, let K := unitaryLevel R 1 (S.latMiddle (LocProd (placeFibre (T := T) f i))).splitGram
       (F' i).floorZeroForm (Z i) * (F' i).groupMeasure K *
         i.elim 1 (fun _ ↦ ENNReal.ofReal (S.b ^ (6 * 𝔰.k))) ≤
         (F' i).floorZeroForm K * (F' i).groupMeasure (Z i)) :
     ∃ Z : F.IntermediateGroup,
-      (∀ k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.1) ∧ let K := unitaryLevel R 1 _
+      (∀ k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.val) ∧ let K := unitaryLevel R 1 _
       F.floorZeroForm Z * F.groupMeasure K * .ofReal (S.b ^ (6 * 𝔰.k)) ^ #Sg ≤
         F.floorZeroForm K * F.groupMeasure Z := by
   let T' i := placeFibre (T := T) f i
@@ -490,7 +493,7 @@ private lemma assemble_fibre_groups d (f : FinPlace E → Option Sg)
     (fibreStable := fibreStable) (P' := P') F' h'
   have bounds : F.congGroup ≤ Q (Z ·) ∧ Q (Z ·) ≤ unitaryLevel R 1 _ := by
     rw [Kcong, Kone]
-    exact ⟨fun _ hx i hi ↦ (Z i).2.1 (hx i hi), fun _ hx i hi ↦ (Z i).2.2 (hx i hi)⟩
+    exact ⟨fun _ hx i hi ↦ (Z i).property.1 (hx i hi), fun _ hx i hi ↦ (Z i).property.2 (hx i hi)⟩
   refine ⟨⟨Q (Z ·), bounds⟩, fun k property i _ ↦ b i k property, ?_⟩
   let scale (i : Option Sg) := i.elim (1 : ℝ≥0∞) fun _ ↦ ENNReal.ofReal (S.b ^ (6 * 𝔰.k))
   have scaleProd : (∏ i, scale i) = ENNReal.ofReal (S.b ^ (6 * 𝔰.k)) ^ #Sg := by
@@ -512,7 +515,7 @@ kk(K)·M(Z), kk = `Level.floorZeroForm`, M = `Level.groupMeasure`. -/
 lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
     d [hT : Fact (↑S.gIdele⁻¹ ∈ integralOff T)] :
   ∃ Z : F.IntermediateGroup,
-  (∀ k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.1) ∧ let K := unitaryLevel R 1 _
+  (∀ k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.val) ∧ let K := unitaryLevel R 1 _
   F.floorZeroForm Z * F.groupMeasure K * .ofReal (S.b ^ (6 * 𝔰.k)) ^ #Sg ≤
     F.floorZeroForm K * F.groupMeasure Z := by
   obtain ⟨f, hf⟩ := exists_place_partition Sg
@@ -526,7 +529,7 @@ lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
     have e : i = some w := by simpa [eq_comm] using hw
     rw [e]
     simp only [T', placeFibre, mem_filter, hf]
-  choose Z b c using fun i ↦ (h' i).exists_intermediateGroup_one_prime Sg i d hT.1 (fibreEq i)
+  choose Z b c using fun i ↦ (h' i).exists_intermediateGroup_one_prime Sg i d hT.out (fibreEq i)
   exact assemble_fibre_groups Sg d f (fibreStable := fibreStable) (P' := P') F' h' Z b c
 
 end Filling

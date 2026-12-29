@@ -13,6 +13,7 @@ public import Mathlib.NumberTheory.NumberField.DedekindZeta
 public import Mathlib.RingTheory.DedekindDomain.SInteger
 public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.Topology.Algebra.Group.Units
+public import Mathlib.Topology.ExtendFrom
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.ClassField.GaloisCohomology.CyclicClass
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.PadicHodge.Crystalline.NonUnitalUnits
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.Adeles.AdeleIdempotent
@@ -41,7 +42,7 @@ open IsDedekindDomain Set Units FiniteAdeleRing
 variable {K} [Field K] [NumberField K]
 
 /-- The diagonal homomorphism from K^× to the finite ideles of K. -/
-abbrev principalIdele := map (algebraMap K (𝔸f K)).1
+abbrev principalIdele := map (algebraMap K (𝔸f K)).toMonoidHom
 
 variable (S : Set (FinPlace K)) (a : (𝔸f K)ˣ) (v : FinPlace K)
 
@@ -58,18 +59,18 @@ abbrev finIdeleIncl : (𝔸f K)ˣ →* (𝔸 K)ˣ := map (.inr ..)
 def locFullIdele := finIdeleIncl.comp (unitsMapNonUnital (singleAdele v))
 
 /-- The homomorphism sending a finite idele to its component in K_v^×. -/
-def ideleAt := map (evalAt v).1
+def ideleAt := map (evalAt v).toMonoidHom
 
 /-- The group of finite ideles of K whose components at all places outside S are units. -/
 def idelesUnitOff := ⨅ v ∉ S, ((map Valued.v.toMonoidHom).comp (ideleAt v)).ker
 
-@[simp] lemma locIdele_same x : (locIdele v x).1 v = x := by simp [locIdele]
+@[simp] lemma locIdele_same x : (locIdele v x).val v = x := by simp [locIdele]
 
 @[simp] lemma ideleAt_locIdele x : ideleAt v (locIdele v x) = x := ext (locIdele_same ..)
 
 @[fun_prop] lemma continuous_ideleAt : Continuous (ideleAt v) := (continuous_evalAt v).units_map
 
-lemma finite_idele_val_ne_one : {v | Valued.v (a.1 v) ≠ 1}.Finite :=
+lemma finite_idele_val_ne_one : {v | Valued.v (a.val v) ≠ 1}.Finite :=
   unitsEquiv_finite_valued_eq_one _
 
 lemma coe_idelesUnitOff_empty : idelesUnitOff ∅ = (Ô K).units := by ext; simp [idelesUnitOff, mem_Ô,
@@ -80,12 +81,12 @@ lemma isOpen_idelesUnitOff : (idelesUnitOff S).IsOpen := Subgroup.isOpen_mono
 
 variable {S a v w}
 
-@[simp] lemma locIdele_of_ne (h : w ≠ v) x : (locIdele v x).1 w = 1 := by simp_all [locIdele]
+@[simp] lemma locIdele_of_ne (h : w ≠ v) x : (locIdele v x).val w = 1 := by simp_all [locIdele]
 
 @[simp] lemma ideleAt_locIdele_of_ne (h : w ≠ v) x : ideleAt w (locIdele v x) = 1 :=
   ext (locIdele_of_ne h x)
 
-@[simp] lemma mem_idelesUnitOff : a ∈ idelesUnitOff S ↔ ∀ v ∉ S, Valued.v (a.1 v) = 1 := by
+@[simp] lemma mem_idelesUnitOff : a ∈ idelesUnitOff S ↔ ∀ v ∉ S, Valued.v (a.val v) = 1 := by
   simp [idelesUnitOff, ← val_inj, ideleAt]
 
 lemma idelesUnitOff_mono {T} : S ⊆ T → idelesUnitOff S ≤ idelesUnitOff T := biInf_mono ∘ by tauto
@@ -106,12 +107,13 @@ lemma exists_finset_cover_mulSupport_ideleAt {U} (h : IsOpen U) (e : 1 ∈ U) : 
 v, the idele with component a_v at v and 1 elsewhere. -/
 lemma mem_of_locIdele_mem {H : Subgroup _} (h : IsClosed H.carrier) (ha : ∀ v,
   locIdele v (ideleAt v a) ∈ H) : a ∈ H := by_contra fun _ ↦
-  (exists_finset_cover_mulSupport_ideleAt (isOpenMap_mul_left a⁻¹ _ h.1) (by simpa)).rec fun T ↦
+  (exists_finset_cover_mulSupport_ideleAt (isOpenMap_mul_left a⁻¹ _ h.isOpen_compl) (by
+      simpa)).rec fun T ↦
   not_subset.2 ⟨a⁻¹ * ∏ v ∈ T ∪ (finite_idele_val_ne_one a).toFinset, locIdele v (ideleAt v a), by
   aesop (add simp [idelesUnitOff, prod_mem,
     (Finset.prod_eq_ite _ fun _ _ ↦ (ideleAt_locIdele_of_ne ·.symm _))])⟩
 
-lemma locIdele_mem_idelesUnitOff {x} (h : Valued.v x.1 = 1) {S} :
+lemma locIdele_mem_idelesUnitOff {x} (h : Valued.v x.val = 1) {S} :
   locIdele v x ∈ idelesUnitOff S := by simp_all [← and_forall_ne v]
 
 /-- Property of an element x of a field K: φ(x) > 0 for every ring homomorphism φ: K → ℝ. -/
@@ -120,7 +122,7 @@ def IsTotallyPositive x := ∀ φ : K →+* ℝ, 0 < φ x
 /-- A homomorphism ψ with open kernel from the finite ideles of K to a commutative group is
 trivial on the local units at all but finitely many finite places. -/
 lemma eventually_unramified {C} [CommGroup C] (ψ : (𝔸f K)ˣ →* C) (h : ψ.ker.IsOpen) :
-    ∀ᶠ v in .cofinite, ∀ x, Valued.v x.1 = 1 → ψ (locIdele v x) = 1 :=
+    ∀ᶠ v in .cofinite, ∀ x, Valued.v x.val = 1 → ψ (locIdele v x) = 1 :=
   (exists_finset_cover_mulSupport_ideleAt h ψ.map_one).rec (·.finite_toSet.subset ∘ by
   simp [subset_def, -mem_idelesUnitOff]; grind [locIdele_mem_idelesUnitOff, ideleAt_locIdele_of_ne])
 
@@ -132,15 +134,15 @@ variable {K : _} [Field K] [NumberField K] (ψ : (𝔸f K)ˣ →* ℂˣ) (n : _ 
 /-- The character ψ of the finite ideles is the finite part of a Hecke character of type n: its
 kernel is open and ψ(x) ∏_w (Φ_w(x)/|Φ_w(x)|)^{n_w} = 1 on K^×. -/
 def IsHeckeOfType [PlaceEmbedding K] := ψ.ker.IsOpen ∧ ∀ x, ψ (principalIdele x) * ∏ w,
-  (Φ w x.1 / ‖Φ w x‖) ^ n w = 1
+  (Φ w x.val / ‖Φ w x‖) ^ n w = 1
 
 /-- The condition that the finite idele character ψ is trivial on the local units at the finite
 place v. -/
-def CharUnramifiedAt v := ∀ u, Valued.v u.1 = 1 → ψ (locIdele v u) = 1
+def CharUnramifiedAt v := ∀ u, Valued.v u.val = 1 → ψ (locIdele v u) = 1
 
 /-- The function on finite places sending v outside S to the value of ψ at the local idele of
 the chosen uniformiser at v, and v in S to 0. -/
-def heckeCoeff S := indicator Sᶜ fun v ↦ (ψ (locIdele v (uniformizer v))).1
+def heckeCoeff S := indicator Sᶜ fun v ↦ (ψ (locIdele v (uniformizer v))).val
 
 /-- The Euler product exp(−∑_v log(1 − a_v q_v^{−s})) over the primes of K, a function of real s
 > 1, extended to s = 1 by the limit from the right. -/
@@ -166,9 +168,10 @@ lemma sum_inv_minFac_sq_le_finrank (u : Finset (FinPlace K)) : ∑ v ∈ u, (v.q
     exact sum_le_sum fun q _ ↦ mul_pos (ramificationIdx_pos ..) (inertiaDeg_pos ..)
   grw [sum_comp fun n ↦ (_ ^ 2)⁻¹, sum_le_sum fun n h ↦ nsmul_le_nsmul_left _ ((mem_image.1 h).rec
     fun v e ↦ by grw [card_le_card_of_injOn _ (fun w _ ↦ (IsDedekindDomain.coe_primesOverFinset
-    (v.under ℤ).3 _).ge ⟨w.2, ⟨Ideal.ext (by
-    simp_all [Int.cast_mem_ideal_iff, ← fun v : FinPlace K ↦ (v.1.under
-    ℤ).absNorm_pow_inertiaDeg v.1, (Nat.absNorm_under_prime _).pow_minFac (inertiaDeg_pos ..).ne'])
+    (v.under ℤ).ne_bot _).ge ⟨w.isPrime, ⟨Ideal.ext (by
+    simp_all [Int.cast_mem_ideal_iff, ← fun v : FinPlace K ↦ (v.asIdeal.under
+    ℤ).absNorm_pow_inertiaDeg v.asIdeal,
+                   (Nat.absNorm_under_prime _).pow_minFac (inertiaDeg_pos ..).ne'])
     ⟩⟩) asIdeal_injective.injOn, c (ne_bot _)]), ← smul_sum,
     image_subset_iff.2 fun v h ↦ mem_Ioo.2 ⟨(Nat.minFac_prime v.one_lt_q.ne').one_lt,
     le_sup (f := (·.q.minFac + 1)) h⟩, sum_Ioo_inv_sq_le] <;> bound
@@ -181,7 +184,7 @@ lemma summable_absNorm_rpow (hs : 1 < s) : Summable (absNorm · ^ (-s) : Ideal (
     (by simp)).2 ⟨(Ring.HasFiniteQuotients.finite_absNorm_eq · |>.summable _),
     (@LSeriesSummable.of_re_le_re _ t s
     k ((right_ne_zero_of_mul h).imp_symm tsum_eq_zero_of_not_summable)).norm.congr fun _ ↦ by
-    rw [tsum_congr (by rw [·.2])]; aesop⟩ : _)
+    rw [tsum_congr (by rw [·.property])]; aesop⟩ : _)
 
 include ha
 
@@ -374,16 +377,17 @@ omit ha
 /-- Euler product: for χ multiplicative on the ideals of 𝓞_K with |χ| ≤ 1 and real s > 1, the
 series ∑ χ(I) N(I)^{−s} converges to the Euler product with coefficients χ(v). -/
 lemma hasSum_eulerProd (χ : Ideal (𝓞 K) →* ℂ) (hχ : ∀ I, ‖χ I‖ ≤ 1) (hs : 1 < s) :
-    HasSum (fun I ↦ χ I * I.absNorm ^ (-s : ℂ)) (eulerProd (χ ·.1) s) := by
+    HasSum (fun I ↦ χ I * I.absNorm ^ (-s : ℂ)) (eulerProd (χ ·.asIdeal) s) := by
   use (Summable.hasSum_iff ?S).2 (eq_of_mul_inv_eq_one ((tendsto_nhds_unique (((hasProd_eulerProd
-    (hχ ·.1) hs).inv₀ (by simp [*])).const_mul _) (.congr (HasSum.tsum_eq <| ·.cons_induction
+    (hχ ·.asIdeal) hs).inv₀ (by simp [*])).const_mul _) (.congr (HasSum.tsum_eq <| ·.cons_induction
     (by simpa using (?S).hasSum) fun v T n H ↦ ?_) (tendsto_tsum_of_dominated_convergence (f := fun
-    T I ↦ ite (∀ v ∈ T, ¬v.1 ∣ I) (χ I * I.absNorm ^ (-s : ℂ)) 0) (?S).norm (fun I ↦ ?_) (.of_forall
+    T I ↦ ite (∀ v ∈ T, ¬v.asIdeal ∣ I) (χ I * I.absNorm ^ (-s : ℂ)) 0) (?S).norm (fun I ↦
+    ?_) (.of_forall
     (by grind [norm_zero]))))).trans (tsum_ite_eq ⊤ 1)))
   · exact (summable_absNorm_rpow hs).of_norm_bounded (by grw [norm_mul_le, hχ]; simp)
   · rw [prod_cons, inv_inv, mul_left_comm, one_sub_mul]
-    use (H.sub (((mul_right_injective₀ v.3).hasSum_iff (by grind [dvd_def])).1 ((H.mul_left
-      _).congr_fun (by simp [Prime.dvd_mul, prime, natCast_mul_natCast_cpow,
+    use (H.sub (((mul_right_injective₀ v.ne_bot).hasSum_iff (by grind [dvd_def])).1 ((H.mul_left
+      _).congr_fun (by simp [Prime.dvd_mul, prime, natCast_mul_cpow,
       prime_dvd_prime_iff_eq]; grind [asIdeal_inj])))).congr_fun fun _ ↦ (sub_sub_self ..).symm
   · split
     · simp_all [← one_eq_top, (prime _).not_dvd_one]
@@ -420,7 +424,8 @@ lemma hasPrimeDensity_const c : HasPrimeDensity (fun _ : FinPlace K ↦ c) c := 
   (HasPrimeDensity.sum ![c] fun _ ↦
   hasPrimeDensity_of_tendsto (by simp) (by simp) (tendsto_sub_one_mul_dedekindZeta_nhdsGT K |>
   tendsto_nhdsWithin_congr fun s h ↦ congrArg₂ _ (cpow_one _).symm (((hasSum_eulerProd 1 (by simp)
-  h).tsum_fiberwise absNorm).congr_fun fun _ ↦ by rw [tsum_congr (by rw [·.2])]; aesop).tsum_eq))
+  h).tsum_fiberwise absNorm).congr_fun fun _ ↦ by rw [tsum_congr (by rw [·.property])]; aesop
+    ).tsum_eq))
 
 /-- A number field K has infinitely many primes of degree one, that is, finite places w whose
 absolute norm q_w is a prime number. -/

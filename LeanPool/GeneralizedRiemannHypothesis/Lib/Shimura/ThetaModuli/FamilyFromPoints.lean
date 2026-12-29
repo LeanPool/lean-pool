@@ -43,7 +43,7 @@ reduced fibres over dense points. If addition, zero and an O-action on V extend 
 of A, then A is an abelian scheme with O-action. -/
 lemma exists_isAbelianScheme {O A} [CommRing O] {e : ∀ i, V → (Over.mk (η i) ⟶ A)} (he : ∀ i,
   IsSeparatingFamily fun v ↦
-  (lift (e i v) (𝟙 _)).1) (s : IsSeparatingFamily fun s : κ × V ↦ (e s.1 s.2).left) [Flat A.hom]
+  (lift (e i v) (𝟙 _)).left) (s : IsSeparatingFamily fun s : κ × V ↦ (e s.1 s.2).left) [Flat A.hom]
   [IsProper A.hom] (red : AllSpecializeTo S fun t ↦ IsReduced (pullback A.hom t)) {f : O → _} {F :
   κ → O →+* V →L[ℂ] V} (q : ∀ d i z, e i z ≫ f d = e i (F i d z)) m o (hm : ∀ i y z, e i (y + z) =
   lift (e i y) (e i z) ≫ m) (ho : ∀ i, toUnit _ ≫ o = e i 0) : ∃ (_ : IsAbelianScheme A) (_ :
@@ -62,23 +62,23 @@ lemma exists_isAbelianScheme {O A} [CommRing O] {e : ∀ i, V → (Over.mk (η i
       have ⟨⟨x, b, a⟩, U', u, n⟩ :=
         And.intro ((isClosedMap _).specializingMap a) (exists_isAffineOpen_landsIn t)
       let ⟨W, v, m, e⟩ := exists_isAffineOpen_mem_and_subset ((mem_preimage _).2 (a ▸ n ⟨⟩))
-      let := (appLE _ U' W e).1.toAlgebra
-      b.mem_open (smoothLocus _).2 ((formallySmooth_stalkMap_iff U' u W v e m).2
+      let := (appLE _ U' W e).hom'.toAlgebra
+      b.mem_open (smoothLocus _).is_open' ((formallySmooth_stalkMap_iff U' u W v e m).2
         (@.of_formallySmooth_fiber _ _ _ _ _ (flat_appLE _ u v _) (finitePresentation_appLE _ u v _)
         _ _ _ _ ⟨rfl⟩ (smooth_algebraMap.1 (Spec_iff.1 (of_isPullback (.paste_horiz (.of_horiz_isIso
-        ⟨(fiberToSpecResidueFieldIso ..).2.w⟩) (isPullback_fiberToSpecResidueField_of_isPullback
+        ⟨(fiberToSpecResidueFieldIso ..).inv.w⟩) (isPullback_fiberToSpecResidueField_of_isPullback
         (.of_horiz_isIso_mono ⟨id_comp _⟩) (Spec.map _ _))) (by
       erw [← Hom.comp_apply, u.SpecMap_appLE_fromSpec _ v, Hom.comp_apply, v.fromSpec_primeIdealOf,
         a]
-      exact instDescendsAlongSchemeSmoothMinMorphismPropertySurjectiveFlatQuasiCompact.1
+      exact instDescendsAlongSchemeSmoothMinMorphismPropertySurjectiveFlatQuasiCompact.of_isPullback
         (isPullback_fiberToSpecResidueField_of_isPullback (.paste_vert (.of_hasPullback ..)
         (.of_hasPullback _ t)) (id (closedPoint k))).flip (by and_intros <;> infer_instance)
         (of_isPullback (.of_hasPullback ..) (comp_mem _ _ _ inferInstance ((pullbackAddObj
         t).of_chart _ (Opens.ι _) ((pullback.snd _ t).dense_smoothLocus_of_perfectField
         |>.nonempty_iff.2 (exists_preimage_pullback x _ a).nonempty).to_subtype (by
-        simp [← smoothLocus_eq_top_iff, ← preimage_smoothLocus_eq])))))))).1))))
+        simp [← smoothLocus_eq_top_iff, ← preimage_smoothLocus_eq])))))))).formallySmooth))))
     fun m hm ↦ m.cast_smul_eq_nsmul O (𝟙 A) ▸ s.2.surjective _ _ fun z ↦ congr($(q m _ ((m⁻¹
-    : ℂ) • z.2)).1).trans (by simp [← smul_assoc, hm]), ‹_›, (.mk' _ <| hm ·), rfl, q⟩
+    : ℂ) • z.2)).left).trans (by simp [← smul_assoc, hm]), ‹_›, (.mk' _ <| hm ·), rfl, q⟩
   all_goals apply IsSeparatingFamily.hom_ext ‹_›
   all_goals simp +zetaDelta [← hm, q, ← assoc, Hom.add_def, AddMonObj.add]
   all_goals grind
@@ -161,7 +161,7 @@ private lemma riemann_maps {E : Type} [Field E] [CMBase E] {D : PEL E}
       obtain ⟨o, ho⟩ := charts ((A ⊗ A).hom t) y
       let ν := Sum.elim (cond · (y - o) o) (μ ∘ .inl ∘ .inr)
       let U : (A ⊗ A).left.Opens := (A ⊗ A).hom ⁻¹ᵁ ((L.mul L).opens (o, y - o) ⊓ ⊤)
-      let τ : Γ(S, ⊤) := (hT.map (toSpecΓ R ≫ π.appTop).hom).unit⁻¹.1 *
+      let τ : Γ(S, ⊤) := (hT.map (toSpecΓ R ≫ π.appTop).hom).unit⁻¹.val *
         ↑(D.rTorsion.relIndex D.T).sqrt
       have regular := ((hL.mul hL).1 (o, y - o) (μ (.inl (.inl true)),
         μ (.inl (.inl false)))).1.mul (isRegularOn_ofSection τ)
@@ -256,7 +256,7 @@ omit hη [Finite ι] [IsReduced S] [IsLocallyNoetherian S] in
 private noncomputable def complexFibrePointMap {E : Type} [Field E]
     (A : Over S) [AddObj A] [ModuleObj (𝓞 E) A] (z : Spec ⟨ℂ⟩ ⟶ S) :
     (Over.mk z ⟶ A) →ₗ[𝓞 E] ComplexPoint ((Over.pullback z).obj A) :=
-  ((isGroupBaseChange_counit (A := A) z).pointEquiv (T := 𝟙_ _)).symm.1
+  ((isGroupBaseChange_counit (A := A) z).pointEquiv (T := 𝟙_ _)).symm.toLinearMap
 
 omit hη [Finite ι] [IsReduced S] [IsLocallyNoetherian S] in
 private lemma uniformisation_fibre_of_theta_coords {E : Type} [Field E] [CMBase E]
@@ -276,10 +276,10 @@ private lemma uniformisation_fibre_of_theta_coords {E : Type} [Field E] [CMBase 
       d = abelianDim E D.Index := by
   have hp := isGroupBaseChange_counit (A := A) (O := 𝓞 E) z
   have H (u : Over.mk z ⟶ A) :
-      (complexFibrePointMap (E := E) A z u).1 = (lift u (𝟙 (Over.mk z))).1 :=
-    pullback.hom_ext (by simpa using! hp.1.lift_fst ..)
+      (complexFibrePointMap (E := E) A z u).left = (lift u (𝟙 (Over.mk z))).left :=
+    pullback.hom_ext (by simpa using! hp.isPullback.lift_fst ..)
       (by simpa using! (complexFibrePointMap (E := E) A z u).w)
-  refine x.exists_uniformisation_of_dense d smooth (hN.of_isPullback hp.1)
+  refine x.exists_uniformisation_of_dense d smooth (hN.of_isPullback hp.isPullback)
     ?_ (.comp (complexFibrePointMap (E := E) A z) e) ?_ ?_ ?_
   · simp [Pic.ParallelogramLaw, ↓hp.atPoint_picClass_pull, w _]
   · simpa [H] using separates
@@ -318,8 +318,8 @@ private lemma theta_law_of_dense_coords {E : Type} [Field E] [CMBase E] {D : PEL
     {c : D.levelTorsion → LineBundle S D.T} (hc : ∀ ω, (c ω).IsLinearSystem)
     (hx : ∀ i ω, (c ω).IsHomogCoords (η i) ((x i).thetaCoord · ((x i).torsionLift ω)))
     (cv : ∀ t s, ∃ o, ∀ (l : D.T) k, l + k ∈ [o, -o, s - o] →
-      t ∈ (c ⟨l, D.T_le_levelTorsion l.2⟩).opens k)
-    (s₀ : IsSeparatingFamily fun i ↦ (toUnit (Over.mk (η i))).1)
+      t ∈ (c ⟨l, D.T_le_levelTorsion l.property⟩).opens k)
+    (s₀ : IsSeparatingFamily fun i ↦ (toUnit (Over.mk (η i))).left)
     {A : Over S} [AddObj A] [ModuleObj (𝓞 E) A] {N : LineBundle A.left D.T}
     (hN : N.IsProjEmbedding A.hom) {e : ∀ i, V →+ (Over.mk (η i) ⟶ A)}
     (hl : ∀ i v, N.IsHomogCoords (e i v).left ((x i).thetaCoord · v))
@@ -345,7 +345,8 @@ private lemma theta_law_of_dense_coords {E : Type} [Field E] [CMBase E] {D : PEL
     IsRegularOn g (iInf W.uncurry) :=
     by simp +contextual [IsRegularOn, hr _ _ _]) := a.elim s₀.pointFn_ext h _ t (by simp [hW])
   refine ⟨fun s ↦ ⟨(r s · _ t), F _ 1, fun _ _ ↦ F _ (_ * _)⟩, fun s u ↦ F .., fun u s ↦
-    exists_isSectionLift_coordSection _ _ fun l m B y a b ↦ ⟨⟨u.1 • l - s, by simp [N.5,
+    exists_isSectionLift_coordSection _ _ fun l m B y a b ↦ ⟨⟨u.val • l - s, by
+        simp [N.transition_self,
     landsIn_preimage.1 a, ↓H0_smul, smul_smul, AddChar.val_isUnit, IsUnit.map,
     -AddChar.coe_mk]⟩, fun j ↦ ?_⟩, fun s h ↦ H0_ext fun _ _ _ _ a ↦ s₁.pointFn_ext
     (hn.1 ..).1 (hn.1 ..).1 (by simp +contextual [hl .., thetaCoord_eq_of_mem_lagrangian _ s
@@ -356,14 +357,14 @@ private lemma theta_law_of_dense_coords {E : Type} [Field E] [CMBase E] {D : PEL
     exact fun i _ ↦ (((x i).bicharacter _ ^ 2).compAddMonoidHom
     (AddSubgroup.subtype _)).sum_eq_zero_iff_ne_zero.2
       (h ∘ (x i).mem_lagrangian_of_bicharacter_sq s ∘ DFunLike.congr_fun))⟩
-  let f := translation (σ ⟨s, D.T_le_levelTorsion s.2⟩)
-  have w := by simpa [f, ← h.translation_comp] using h.smul_id_comp u.1 =≫ f.1
-  have R m := ((hr s m).pull A.hom).mul (hn.1 l (u.1 • (s + m))).1
+  let f := translation (σ ⟨s, D.T_le_levelTorsion s.property⟩)
+  have w := by simpa [f, ← h.translation_comp] using h.smul_id_comp u.val =≫ f.left
+  have R m := ((hr s m).pull A.hom).mul (hn.1 l (u.val • (s + m))).1
   choose _ H using (x · |>.exists_thetaCoord_sign_smul u)
   simpa [↓H0_smul, ← hr _ _ _, hW, f, ← w, -comp_add] using! s₁.pointFn_ext ((R j).mono
-    inf_le_left) (((R m).mul ((hn.1 ..).1.pull ((u.1 • 𝟙 A) ≫ f).1)).mono inf_le_right) (by
+    inf_le_left) (((R m).mul ((hn.1 ..).1.pull ((u.val • 𝟙 A) ≫ f).left)).mono inf_le_right) (by
     simp +contextual [v, hl .., L, H, ← comp_left, field, f, hσ, ← map_zsmul, ← map_add])
-    _ (y ≫ q.1) (by simp [f, ← w, LandsIn.comp, hW, -comp_add]; tauto)
+    _ (y ≫ q.left) (by simp [f, ← w, LandsIn.comp, hW, -comp_add]; tauto)
 
 omit [IsLocallyNoetherian S] in
 private lemma signature_of_complex_uniformisations {E : Type} [Field E] [CMBase E] {D : PEL E}
@@ -383,14 +384,15 @@ private lemma signature_of_complex_uniformisations {E : Type} [Field E] [CMBase 
   Spec_stalkClosedPointTo_fromSpecStalk s ▸ by
     have hp i := isGroupBaseChange_counit (A := A) (O := 𝓞 E) (η i)
     simpa using (exists_isLieChart dim _).imp fun W ⟨z, m, J⟩ ↦ ⟨z, _,
-      J rfl, .of_points (stalk_eq_zero_of_dense hη) (fun ⟨i, _, chart⟩ ↦ (x (j i)).4.elim fun ε he ↦
+      J rfl, .of_points (stalk_eq_zero_of_dense hη) (fun ⟨i, _, chart⟩ ↦
+      (x (j i)).exists_std_equiv.elim fun ε he ↦
       ((u _).hasSignature_iff (F := (x (j i)).intAction) (by
         intro a w
         simpa only [t, AddMonoidHom.comp_apply, LinearMap.toAddMonoidHom_coe, ← hA] using!
           (complexFibrePointMap (E := E) A (η (j i))).map_smul a (e (j i) w)) (J chart) (hp _)
         (x (j i)).isPeriodMap.finrank_eq_abelianDim).2 (by
       use ε.symm ((1, 0), 0), ?_, ?_,
-        Φ v₀ (star D.β.val - D.β) • .fst .. ∘ₗ .fst .. ∘ₗ ε.1 <;>
+        Φ v₀ (star D.β.val - D.β) • .fst .. ∘ₗ .fst .. ∘ₗ ε.toLinearMap <;>
         simp +contextual [by simpa [← chart] using ho (j i),
           ← ε.injective.eq_iff, D.emb_beta_eq_of_ne,
           fun a z ↦ by simpa using congr($(he a) (ε z)), Prod.ext_iff, sub_mul, map_smul])) _
@@ -452,7 +454,8 @@ theorem exists_thetaFamily_of_points {E} [Field E] [CMBase E] {D : PEL E} {R} {�
   ∀ i ω, (c ω).IsHomogCoords (η i) ((x i).thetaCoord · ((x i).torsionLift ω))) (hβ :
   IsUnit (φ (star D.β - D.β))) (hT : IsUnit (Nat.card D.T : R)) (cl : AllSpecializeTo S fun t ↦ ∃ 𝔭,
   IsCutOutAt D.r D.i (thetaRanks D.T D.r) c t 𝔭) (cv : ∀ t s, ∃ o, ∀ (l : D.T) k, l + k ∈ [o, -o,
-  s - o] → t ∈ (c ⟨l, D.T_le_levelTorsion l.2⟩).opens k) : ∃ X : ThetaFamily D S (π ≫ specMap φ),
+  s - o] → t ∈ (c ⟨l, D.T_le_levelTorsion l.property⟩).opens k) : ∃ X : ThetaFamily D S
+  (π ≫ specMap φ),
   ∀ i, ∃ m : TorusModel (X := X) (η i) (x i).toPeriodMap, m.θ = fun μ v ↦ (x i).thetaCoord v μ := by
   have u := @Valuation.one_apply_le_one ℂ NNReal
   have ⟨A, N, e, hN@⟨hn, _, _⟩, _, hl, he, red, s₁⟩ := exists_flat_closure j hη hc
@@ -461,7 +464,7 @@ theorem exists_thetaFamily_of_points {E} [Field E] [CMBase E] {D : PEL E} {R} {�
                                 simpa using (x i).thetaCoord_vector_ne_zero z⟩
     (x i).isCutOutAt_reduction (φ :=
       algebraMap ..) (by tauto) (x i).hasGoodReduction_trivial k (fun _ ↦ k _) (hx i)) cl
-  have s₀ : IsSeparatingFamily fun i ↦ (toUnit (Over.mk (η i))).1 := ⟨‹_›, hη.of_comp⟩
+  have s₀ : IsSeparatingFamily fun i ↦ (toUnit (Over.mk (η i))).left := ⟨‹_›, hη.of_comp⟩
   obtain ⟨s₂, ⟨a, hA, h₁⟩, b, -, h₂⟩ := s₁.prod hη s₁.1 (he ·.1), D.exists_padding
   choose σ hσ hσ' using (s₀.exists_map_of_coords (hW := hc ·) hN (hx · _) (hl · _))
   -- Riemann's relation has regular coefficients where suitable theta constants are units
@@ -531,7 +534,8 @@ theorem exists_thetaFamily_of_points {E} [Field E] [CMBase E] {D : PEL E} {R} {�
       theta_law_of_dense_coords π hT hc hx cv s₀ hN hl s₁ ς hσ t h
     signature b _ s _ :=
       signature_of_complex_uniformisations j hη ho hβ dim hA (fun i ↦ (t i).2.1) b s
-    eq_of_list_eq _ _ h b := hπ.ext (by simpa [← hσ'] using! congr(pi $(funext b))) (hd.1 _ _ h) }
+    eq_of_list_eq _ _ h b := hπ.ext (by
+    simpa [← hσ'] using! congr(pi $(funext b))) (hd.right_cancellation _ _ h) }
   exact ⟨X, fun i ↦ exists_torusModel_of_fibre_uniformisation (X := X) (x i) (ho i)
     (fun d v ↦ hA d i v) (fun l ↦ hσ l i) (u i) (t i).1 (t i).2.1 (t i).2.2.1⟩
 

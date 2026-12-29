@@ -41,7 +41,7 @@ Known result: Kronecker's first limit formula. -/
 lemma kronecker_limit L k (hk : 0 < k) :
     ∃ F, F 1 = π * k ∧ HasDerivWithinAt F (F 1 * (2 * eulerMascheroniConstant -
     (PeriodPair.area L / k / π ^ 2).log - ‖L.g₂ ^ 3 - 27 * L.g₃ ^ 2‖.log / 6)) (Ioi 1) 1 ∧ ∀ s ∈ Ioo
-    1 2, HasSum (fun l : L.lattice ↦ (s - 1) * (‖l.1‖ ^ 2 / k / L.area) ^ (-s)) (F s) := by
+    1 2, HasSum (fun l : L.lattice ↦ (s - 1) * (‖l.val‖ ^ 2 / k / L.area) ^ (-s)) (F s) := by
   obtain ⟨⟨a, ⟨z, y⟩, e, H, ⟨⟩⟩, hT, hZ⟩ := exists_lattice_eq_mul_tau L,
     ZLattice.summable_norm_rpow L.lattice, fun
     s ↦ hasSum_re ∘ hasSum_pnat_iff.2 ∘ (sub_add_cancel ..).substr ∘ @LSeriesHasSum_one (ofReal s)
@@ -123,7 +123,7 @@ variable {p : ℕ} [hp :
   Fact p.Prime] [PadicPlace p] (d) [PrimeSevenModEight d] {p' : ℕ} [Fact p'.Prime]
 
 instance : CharP (ResidueField (valRingCp p)) p :=
-  .of_eq_zero hp.1 (residue_eq_iff_valuation_sub_lt_one.2 (by simpa using! norm_p_lt_one))
+  .of_eq_zero hp.out (residue_eq_iff_valuation_sub_lt_one.2 (by simpa using! norm_p_lt_one))
 
 omit [PrimeSevenModEight d] in
 lemma map_sqrt_neg_sq : ιₚ (I * √d) ^ 2 = -d := by simpa using congr(ιₚ $(sqrtNegD_sq d))
@@ -142,19 +142,19 @@ lemma QuadField.exists_map_eq_and_map_star_eq_pow {k} [Field k] [CharP k p]
      refine (E ((z - z ^ p) / φ (sqrtNegDInt d)) ?_).elim fun n _ ↦ (E (z - n * φ (c₀ d)) ?_).imp'
        (↑· + n * c₀ d) ?_ <;> simp_all [Subfield.mem_bot_iff_pow_eq_self _ p, map_ofNat, sq,
        pow_mul, ← frobenius_def] <;> split at h <;> simp_all <;>
-       grind [hp.1.one_lt, zero_pow, chiK_two]
+       grind [hp.out.one_lt, zero_pow, chiK_two]
 
 lemma mem_normPairClosure_of_pow_eq {ζ} (N : ‖ζ‖ = 1) (h : ζ ^ primeNorm d p = ζ) :
   (ζ, ζ ^ (p + 1)) ∈ normPairClosure d := by
   have ⟨a, e, f⟩ := exists_map_eq_and_map_star_eq_pow d ((residue _).comp (.codRestrict (.comp _ _)
     (valRingCp p) (norm_ringOfIntegers_le (ιₚ.domRestrict _)))) ⟦⟨ζ, N.le⟩⟧ congr(⟦⟨$h, _⟩⟧)
   set q := primeNorm d p
-  have T {x y} (e : residue (valRingCp p) x = ⟦y⟧) (N : ‖y.1‖ = 1) :=
+  have T {x y} (e : residue (valRingCp p) x = ⟦y⟧) (N : ‖y.val‖ = 1) :=
     (((@continuousAddCharEquiv_of_norm_mul p _ ℂ_[p] _ (.compHom _ Coe.ringHom)
-    ⟨(dist_smul_pair ·.1), (dist_pair_smul ·.1 ·.1)⟩).2 ⟨(x - y) / y, by
-    simpa [N] using! residue_eq_iff_valuation_sub_lt_one.1 e⟩).2.seqContinuous
+    ⟨(dist_smul_pair ·.1), (dist_pair_smul ·.1 ·.1)⟩).invFun ⟨(x - y) / y, by
+    simpa [N] using! residue_eq_iff_valuation_sub_lt_one.1 e⟩).property.seqContinuous
     (@tendsto_pow_atTop_nhds_zero_of_norm_lt_one _ _
-    ↑q (by simp [q, apply_ite, ↓norm_natCast_lt_one_iff]))).mul_const y.1
+    ↑q (by simp [q, apply_ite, ↓norm_natCast_lt_one_iff]))).mul_const y.val
   use mem_closure_iff_seq_limit.2 ⟨_, (⟨_, ⟨a ^ q ^ ·, rfl⟩,
     rfl⟩), by simpa [pow_right_comm _ p, *,
     (by simpa using @iterate_fixed _ (· ^ q) _ h), AddChar.map_nsmul_eq_pow, smul_pow, add_div',
@@ -202,7 +202,7 @@ lemma CMLattice.exists_log_theta {p : ℕ} {d} [Fact p.Prime] [PrimeSevenModEigh
             expSubst (q.2 • L) * rescale q.1 θ ∈ C.phiSeriesRing} :=
         closure_minimal (by
           rintro _ ⟨a, k, ⟨⟩⟩
-          obtain ⟨exponent, isogeny⟩ := exists_isIsogeny_of_mul_mem_lattice (C.5 k)
+          obtain ⟨exponent, isogeny⟩ := exists_isIsogeny_of_mul_mem_lattice (C.mul_mem_of_quadInt k)
           apply (C.rescale_translatedWpDeriv_mem ‹_›).imp_right (·.elim _)
           simp_all only [neg_mul, ne_eq, Order.lt_two_iff, zero_le, ne_of_gt, not_false_eq_true,
             zero_pow, mul_zero, zero_mul, zero_add, map_neg, Derivation.leibniz, derivative_inv',

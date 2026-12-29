@@ -33,8 +33,8 @@ variable {k} [Field k] {d V} (f : V ⟶ sqZeroExt ⋙ affineSpace k d)
 /-- For f from V to d-tuples in A ⊕ M, the subfunctor of pairs (v, l), l ∈ A^d, with l · fBar(v) =
 1, where fBar is the A-component of f. -/
 def jouanolouRel : Subfunctor (V ⊗ .mk (·.baseAlg) (·.1) ⋙ affineSpace k d) :=
-  ⟨fun c ↦ {(v, l) | l.1 ⬝ᵥ fst ∘ (f.app c v).1 = 1}, fun φ _ h ↦ congr(_ ⬝ᵥ
-  _ ∘ $(f.naturality_apply ..).1).trans (by simpa [dotProduct] using! congr(φ.1 $h))⟩
+  ⟨fun c ↦ {(v, l) | l.down ⬝ᵥ fst ∘ (f.app c v).down = 1}, fun φ _ h ↦ congr(_ ⬝ᵥ
+  _ ∘ $(f.naturality_apply ..).down).trans (by simpa [dotProduct] using! congr(φ.1 $h))⟩
 
 lemma exists_jouanolouRel_of_unimodular c v (h : v ∈ ((@unimodular k _ d).whisker _).obj c) : ∃ l,
   (v, l) ∈ (jouanolouRel (𝟙 _)).obj c :=
@@ -46,16 +46,16 @@ instance : Module c.baseAlg (hodgeCoeff.obj c) := module' (M := ExteriorAlgebra 
 
 /-- The map (v, l_1, …, l_d) ↦ det(l_1, …, l_d)·ω(v) from the free abelian group on points v
 with d witnesses l_i ∈ A^d to ⋀_A M. -/
-@[simp] def detCochain := desc (Y := witnessed R d) (fun c t ↦ det (t.1.2 · |>.1) • ω.app c
-  (.of t.1.1)) fun _ _ _ _ ↦ congrArg ULift.up (.symm ((exteriorMap_smul ..).trans
-  (congrArg₂ _ (map_det ..) congr($(ω.naturality_apply ..).1).symm)))
+@[simp] def detCochain := desc (Y := witnessed R d) (fun c t ↦ det (t.val.2 · |>.1) • ω.app c
+  (.of t.val.1)) fun _ _ _ _ ↦ congrArg ULift.up (.symm ((exteriorMap_smul ..).trans
+  (congrArg₂ _ (map_det ..) congr($(ω.naturality_apply ..).down).symm)))
 
 private lemma detCochain_apply_generator (c : HodgeTest k) (t : (witnessed R d).obj c) :
-    (detCochain ω).app c (.of t) = det (t.1.2 · |>.1) • ω.app c (.of t.1.1) :=
+    (detCochain ω).app c (.of t) = det (t.val.2 · |>.1) • ω.app c (.of t.val.1) :=
   freeAb.desc_of ..
 
 lemma sum_minor_eq_mul_det (t : Matrix _ _ c.baseAlg) f i (h : ∀ j, t j ⬝ᵥ f = 1) :
-    ∑ j : Fin d.succ, (-1) ^ (j.1 + i.1) • (t.submatrix j.succAbove i.succAbove).det =
+    ∑ j : Fin d.succ, (-1) ^ (j.val + i.val) • (t.submatrix j.succAbove i.succAbove).det =
     f i * t.det := by simpa [det_succ_column' _ i, ← dotProduct.eq_1, dotProduct_comm f, h]
     using (open Calc in t.det_updateCol_sum i f)
 
@@ -83,11 +83,11 @@ def detCocycle : abCoker (boundary (jouanolouRel f) d) ⟶ hodgeCoeff :=
       change (detCochain ω).app c ((boundary (jouanolouRel f) d).app c (.of t)) = 0
       erw [boundary, sum_app_apply, map_sum]
       calc
-        _ = ∑ j : Fin (d + 1), ((-1 : c.baseAlg) ^ j.1 *
+        _ = ∑ j : Fin (d + 1), ((-1 : c.baseAlg) ^ j.val *
             (det fun i ↦ (l (j.succAbove i)).down)) • ω.app c (.of v) := by
           refine Finset.sum_congr rfl fun j _ ↦ ?_
           rw [NatTrans.app_zsmul]
-          change (detCochain ω).app c (((-1 : ℤ) ^ j.1) •
+          change (detCochain ω).app c (((-1 : ℤ) ^ j.val) •
             (freeAb.map (reindexWitness (jouanolouRel f) j.succAbove)).app c (.of t)) = _
           rw [map_zsmul, freeAb.map_of, detCochain_apply_generator]
           simp [reindexWitness, t, mul_smul, ← Int.cast_smul_eq_zsmul c.baseAlg]
@@ -102,7 +102,7 @@ lemma pi_comp_detCocycle :
 private lemma detCocycle_apply_generator (A : HodgeTest k)
     (t : (witnessed (jouanolouRel f) d).obj A) :
     (abCoker.π (boundary (jouanolouRel f) d) ≫ detCocycle f ω).app A (.of t) =
-      det (fun i ↦ (t.1.2 i).1) • ω.app A (.of t.1.1) :=
+      det (fun i ↦ (t.val.2 i).down) • ω.app A (.of t.val.1) :=
   detCochain_apply_generator ω A t
 
 private lemma detCochain_add (ω₁ ω₂ : freeAb.obj V ⟶ hodgeCoeff) :
@@ -124,7 +124,7 @@ private lemma detCocycle_add (ω₁ ω₂ : freeAb.obj V ⟶ hodgeCoeff) :
 /-- The natural map from the free abelian group on (A⊕M)^d to ⋀_A M sending a tuple (a_i,m_i) to
 m_1∧…∧m_d. -/
 def volumeForm : freeAb.obj (sqZeroExt ⋙ affineSpace k d) ⟶ hodgeCoeff := desc (fun _ v ↦
-  ⟨(ιMulti _ d (snd ∘ v.1)).1⟩) fun _ _ _ _ ↦ congrArg _ (exteriorMap_iotaMulti ..).symm
+  ⟨(ιMulti _ d (snd ∘ v.down)).val⟩) fun _ _ _ _ ↦ congrArg _ (exteriorMap_iotaMulti ..).symm
 
 /-- The class [dT/T] ∈ Hdg^d(𝔸^d, 𝔸^d ∖ 0) of the cocycle det(l_1, …, l_d)·dT_1 ∧ … ∧ dT_d on
 tuples of linear forms with l_j(T) = 1. -/
@@ -137,7 +137,7 @@ attribute [-simp] map_smul zsmul_eq_mul
 σ(f) modulo 𝔸^d∖0. -/
 abbrev IsInducedByCoords (v : Fin d → c.baseAlg) (f : Fin d → TrivSqZeroExt c.baseAlg _) (α :
   _root_.GRH.relFreeAb (someUnitLocus v) ⟶ _) := ∀ C σ,
-  α.app C (relFreeAb.mk _ σ) = relFreeAb.mk (unimodular.whisker _) ⟨sqZeroExt.map σ.1 ∘ f⟩
+  α.app C (relFreeAb.mk _ σ) = relFreeAb.mk (unimodular.whisker _) ⟨sqZeroExt.map σ.down ∘ f⟩
 
 private lemma map_zero_ext_class {A B F : AbFunctor (HodgeTest k)} {n : ℕ}
     (x : H B F n) : H.map F (0 : A ⟶ B) n x = 0 :=
@@ -145,8 +145,8 @@ private lemma map_zero_ext_class {A B F : AbFunctor (HodgeTest k)} {n : ℕ}
 
 private lemma exteriorMap_iotaMulti_coe {a b : HodgeTest k} (ψ : a ⟶ b)
     (v : Fin d → a.Index → a.baseAlg) :
-    exteriorMap (a := ψ.1.hom) ψ.2 (ιMulti a.baseAlg d v).1 =
-      (ιMulti b.baseAlg d (ψ.2 ∘ v)).1 :=
+    exteriorMap (a := ψ.1.hom) ψ.2 (ιMulti a.baseAlg d v).val =
+      (ιMulti b.baseAlg d (ψ.2 ∘ v)).val :=
   exteriorMap_iotaMulti ψ.2 v
 
 seal Finset.univ Finset.sum Finset.prod in
@@ -179,8 +179,9 @@ lemma symbolClass_transformation {v : Fin d → c.baseAlg}
     a • H.map _ α d symbolClass = S ((algebraMap k _ a * M.det) • ιMulti _ d (snd ∘ g)) := by
     erw [smul_eq_push, ← pull_id_eq_push, ← map_pull_eq_pull_map rfl, H.map_id]
     refine pull_cocycleClass (R' := jouanolouRel (pointMap ⟨f⟩)) exists_jouanolouRel_of_unimodular _
-      _ (pointMap _) ⟨fun C ↦ ↾fun x ↦ ⟨x.2.1 ᵥ* M.map x.1.1.1⟩, by intros; ext; congrm ⟨fun _ ↦
-      $(.symm (map_vecMul ..))⟩⟩ (fun _ x ↦ (dotProduct_mulVec x.2.1 ..).symm.trans ∘ congr(_ ⬝ᵥ
+      _ (pointMap _) ⟨fun C ↦ ↾fun x ↦ ⟨x.2.down ᵥ* M.map x.1.down.1⟩, by
+          intros; ext; congrm ⟨fun _ ↦
+      $(.symm (map_vecMul ..))⟩⟩ (fun _ x ↦ (dotProduct_mulVec x.2.down ..).symm.trans ∘ congr(_ ⬝ᵥ
       $(congr(_ ∘ $(hf.trans e)).trans (funext (map_mulVec _ _ _)))).symm.trans) ?_ h
     intro A t
     change (CoeffAction.act a).asHom.app A
@@ -191,24 +192,24 @@ lemma symbolClass_transformation {v : Fin d → c.baseAlg}
     rw [detCocycle_apply_generator]
     erw [detCocycle_apply_generator]
     have volume_eval (x : (sqZeroExt ⋙ affineSpace k d).obj A) :
-        volumeForm.app A (.of x) = ⟨(ιMulti _ d (snd ∘ x.1)).1⟩ := freeAb.desc_of ..
+        volumeForm.app A (.of x) = ⟨(ιMulti _ d (snd ∘ x.down)).val⟩ := freeAb.desc_of ..
     erw [volume_eval]
     simp only [form, points]
-    let rows : Matrix (Fin d) (Fin d) A.baseAlg := fun i ↦ (t.1.2 i).1
-    have rows_eq : (fun i ↦ rows i ᵥ* M.map t.1.1.1.1) = rows * M.map t.1.1.1.1 := rfl
+    let rows : Matrix (Fin d) (Fin d) A.baseAlg := fun i ↦ (t.val.2 i).down
+    have rows_eq : (fun i ↦ rows i ᵥ* M.map t.val.1.down.1) = rows * M.map t.val.1.down.1 := rfl
     erw [rows_eq, det_mul, ← map_det]
     refine congrArg ULift.up (.trans ?_
       congr(_ • $((add_zero _).trans (exteriorMap_smul ..))).symm)
     let point := pointMap (Y := sqZeroExt ⋙ affineSpace k d) ⟨g⟩
-    change a • ((rows.det * t.1.1.1.1 M.det) •
-      (ιMulti A.baseAlg d (snd ∘ (point.app A t.1.1).1)).1) = _
-    let ψ : c ⟶ A := t.1.1.1
-    have image : snd ∘ ((pointMap (Y := sqZeroExt ⋙ affineSpace k d) ⟨g⟩).app A t.1.1).1 =
-        ψ.2.1 ∘ snd ∘ g := rfl
+    change a • ((rows.det * t.val.1.down.1 M.det) •
+      (ιMulti A.baseAlg d (snd ∘ (point.app A t.val.1).down)).val) = _
+    let ψ : c ⟶ A := t.val.1.down
+    have image : snd ∘ ((pointMap (Y := sqZeroExt ⋙ affineSpace k d) ⟨g⟩).app A t.val.1).down =
+        ψ.2.toAddHom ∘ snd ∘ g := rfl
     have wedge := exteriorMap_iotaMulti_coe ψ (snd ∘ g)
-    have scalar : ψ.1.1 (algebraMap k c.baseAlg a * M.det) =
-        algebraMap k A.baseAlg a * ψ.1.1 M.det := by simp
-    change a • ((rows.det * ψ.1.1 M.det) • _) = rows.det • ψ.1.1 _ • _
+    have scalar : ψ.1.hom' (algebraMap k c.baseAlg a * M.det) =
+        algebraMap k A.baseAlg a * ψ.1.hom' M.det := by simp
+    change a • ((rows.det * ψ.1.hom' M.det) • _) = rows.det • ψ.1.hom' _ • _
     rw [image, scalar, wedge, ← IsScalarTower.algebraMap_smul A.baseAlg a]
     simp only [mul_smul]
     exact smul_comm _ _ _
@@ -222,9 +223,9 @@ lemma symbolClass_transformation {v : Fin d → c.baseAlg}
       change v j = ∑ l, updateCol 1 i v j l * (if l = i then 1 else 0)
       simp [Matrix.updateCol_apply, Finset.sum_ite_eq']
     have unitPoint (A : HodgeTest k) (φ : (reprBy c).obj A) :
-        IsUnit (sqZeroExt.map φ.1 (unitTuple i r m i)) := by
+        IsUnit (sqZeroExt.map φ.down (unitTuple i r m i)) := by
       apply TrivSqZeroExt.isUnit_iff_isUnit_fst.2
-      change IsUnit (φ.1.1.1 (if i = i then 1 else 0))
+      change IsUnit (φ.down.1.hom' (if i = i then 1 else 0))
       rw [ite_eq_left rfl, map_one]
       exact isUnit_one
     have vanishes : IsInducedByCoords v (unitTuple i r m) 0 := fun A φ ↦ by
@@ -254,19 +255,19 @@ variable (k d)
 
 private lemma exterior_one_scalar (c : HodgeTest k) (a : c.baseAlg)
     (v : Fin 1 → c.Index → c.baseAlg) :
-    a • (ιMulti c.baseAlg 1 v).1 = ExteriorAlgebra.ι _ (a • v 0) := by
+    a • (ιMulti c.baseAlg 1 v).val = ExteriorAlgebra.ι _ (a • v 0) := by
   change a • ExteriorAlgebra.ιMulti _ 1 v = _
   rw [ExteriorAlgebra.ιMulti_succ_apply, ExteriorAlgebra.ιMulti_zero_apply, mul_one, map_smul]
 
 private lemma symbolClass_one_witness (c : HodgeTest k)
     (t : (witnessed (jouanolouRel (𝟙 (sqZeroExt ⋙ affineSpace k 1))) 1).obj c) :
     (abCoker.π _ ≫ detCocycle (𝟙 (sqZeroExt ⋙ affineSpace k 1)) volumeForm).app c (.of t) =
-      ⟨ExteriorAlgebra.ι _ ((t.1.2 0).down 0 • snd (t.1.1.1 0))⟩ := by
-  let row : Matrix (Fin 1) (Fin 1) c.baseAlg := fun i ↦ (t.1.2 i).down
-  let coordinates : Fin 1 → c.Index → c.baseAlg := snd ∘ t.1.1.1
+      ⟨ExteriorAlgebra.ι _ ((t.val.2 0).down 0 • snd (t.val.1.down 0))⟩ := by
+  let row : Matrix (Fin 1) (Fin 1) c.baseAlg := fun i ↦ (t.val.2 i).down
+  let coordinates : Fin 1 → c.Index → c.baseAlg := snd ∘ t.val.1.down
   have det_one : row.det = row 0 0 := by convert! Matrix.det_fin_one row
-  let vol : hodgeCoeff.obj c := ⟨(ιMulti c.baseAlg 1 coordinates).1⟩
-  have volume_eval : volumeForm.app c (.of t.1.1) = vol := freeAb.desc_of ..
+  let vol : hodgeCoeff.obj c := ⟨(ιMulti c.baseAlg 1 coordinates).val⟩
+  have volume_eval : volumeForm.app c (.of t.val.1) = vol := freeAb.desc_of ..
   refine (detCocycle_apply_generator (𝟙 _) volumeForm c t).trans ?_
   have first := congrArg (fun x : (hodgeCoeff.obj c) ↦ row.det • x) volume_eval
   have second := congrArg (fun x : c.baseAlg ↦ x • vol) det_one
@@ -274,7 +275,7 @@ private lemma symbolClass_one_witness (c : HodgeTest k)
   exact first.trans (second.trans third)
 
 lemma symbolClass_one : ∃ ω : _ ⋙ freeAb.obj unimodular.toFunctor ⟶ hodgeCoeff, (∀ c v, ∃ w,
-  (v.1.1 0).fst • w = (v.1.1 0).snd ∧ ω.app c (.of v) = ⟨.ι _ w⟩) ∧ @symbolClass k _ 1 =
+  (v.val.down 0).fst • w = (v.val.down 0).snd ∧ ω.app c (.of v) = ⟨.ι _ w⟩) ∧ @symbolClass k _ 1 =
   (relFreeAb.shortExact (unimodular.whisker _)).2.extClass.comp (.mk₀ ω) rfl := by
   obtain ⟨ω, hω, differentials⟩ := exists_map_extClass_comp (relFreeAb.shortExact _).2
     shortExact_cokerBoundary.2 (detCocycle (𝟙 (sqZeroExt ⋙ affineSpace k 1)) volumeForm)
@@ -282,11 +283,11 @@ lemma symbolClass_one : ∃ ω : _ ⋙ freeAb.obj unimodular.toFunctor ⟶ hodge
   refine ⟨ω, fun c v ↦ ?_, by
     change cocycleClass _ _ = _
     simpa [cocycleClass, push] using differentials⟩
-  obtain ⟨l, hl⟩ := exists_jouanolouRel_of_unimodular c v.1 v.2
-  have hl_one : l.down 0 * (v.1.down 0).fst = 1 := (Fin.sum_univ_one _).symm.trans hl
+  obtain ⟨l, hl⟩ := exists_jouanolouRel_of_unimodular c v.val v.property
+  have hl_one : l.down 0 * (v.val.down 0).fst = 1 := (Fin.sum_univ_one _).symm.trans hl
   let t : (witnessed (jouanolouRel (𝟙 (sqZeroExt ⋙ affineSpace k 1))) 1).obj c :=
-    ⟨(v.1, fun _ ↦ l), fun _ ↦ hl⟩
-  refine ⟨l.down 0 • (v.1.down 0).snd, ?_,
+    ⟨(v.val, fun _ ↦ l), fun _ ↦ hl⟩
+  refine ⟨l.down 0 • (v.val.down 0).snd, ?_,
     .symm (hω c _ _ ⟨⟦.of t⟧, ?_, ?_⟩)⟩
   · rw [smul_smul, mul_comm, hl_one, one_smul]
   · with_unfolding_all congrm .of ⟨⟨_, $(funext nofun)⟩, _⟩
@@ -294,7 +295,8 @@ lemma symbolClass_one : ∃ ω : _ ⋙ freeAb.obj unimodular.toFunctor ⟶ hodge
 
 /-- The natural map 𝔸^d × 𝔸^1 → 𝔸^{d+1} appending a last coordinate. -/
 @[simp] def affineSpace.snoc : affineSpace k d ⊗ affineSpace k 1 ⟶ affineSpace k d.succ :=
-  ⟨fun _ ↦ ↾fun v ↦ ⟨Fin.snoc v.1.1 (v.2.1 0)⟩, by aesop_cat (add simp [affineSpace, comp_snoc])⟩
+  ⟨fun _ ↦ ↾fun v ↦ ⟨Fin.snoc v.1.down (v.2.down 0)⟩, by
+      aesop_cat (add simp [affineSpace, comp_snoc])⟩
 
 section
 
@@ -391,14 +393,14 @@ private def snocRel.dropLast {m : ℕ} (t : (witnessed (snocRel k d) m).obj c)
   ⟨(firstPoint t, fun i ↦ ⟨init (t.val.snd i).down⟩), fun i ↦ by
     have h_last : (t.val.snd i).down (last d) = 0 := (t.property i).right.resolve_left hx
     let tuple := snoc
-      (α := fun _ ↦ TrivSqZeroExt c.baseAlg (c.Index → c.baseAlg)) t.1.1.1.down (t.1.1.2.down 0)
-    have value : ∑ j, (t.1.2 i).down j * (tuple j).fst = 1 := (t.property i).1
-    have entry (j : Fin d) : tuple j.castSucc = t.1.1.1.down j :=
+      (α := fun _ ↦ TrivSqZeroExt c.baseAlg (c.Index → c.baseAlg)) t.val.1.1.down (t.val.1.2.down 0)
+    have value : ∑ j, (t.val.2 i).down j * (tuple j).fst = 1 := (t.property i).1
+    have entry (j : Fin d) : tuple j.castSucc = t.val.1.1.down j :=
       @Fin.snoc_castSucc d (fun _ ↦ TrivSqZeroExt c.baseAlg (c.Index → c.baseAlg))
-        (t.1.1.2.down 0) t.1.1.1.down j
+        (t.val.1.2.down 0) t.val.1.1.down j
     rw [sum_univ_castSucc] at value
     simp only [entry, h_last, zero_mul, add_zero] at value
-    change (∑ j, (t.1.2 i).down j.castSucc * (t.1.1.1.down j).fst) = 1
+    change (∑ j, (t.val.2 i).down j.castSucc * (t.val.1.1.down j).fst) = 1
     exact value⟩
 
 end
@@ -447,20 +449,20 @@ private def snocRel.detTensor : freeAb.obj (witnessed (snocRel k d) d) ⟶
 private lemma snocRel.detTensor_apply (c : HodgeTest k)
     (t : (witnessed (snocRel k d) d).obj c) :
     (snocRel.detTensor k d).app c (.of t) =
-      ((-1 : ℤ) ^ d • det (fun i ↦ init (t.1.2 i).down) •
-        volumeForm.app c (.of t.1.1.1)) ⊗ₜ[ℤ] .of t.1.1.2 := by
+      ((-1 : ℤ) ^ d • det (fun i ↦ init (t.val.2 i).down) •
+        volumeForm.app c (.of t.val.1.1)) ⊗ₜ[ℤ] .of t.val.1.2 := by
   let reduced : (witnessed (⊤ : Subfunctor
       ((sqZeroExt ⋙ affineSpace k d) ⊗ ((.mk (·.baseAlg) (·.fst) : HodgeTest k ⥤ CommAlg k) ⋙
         affineSpace k d))) d).obj c :=
-    ⟨(t.1.1.1, fun i ↦ ⟨init (t.1.2 i).down⟩), fun _ ↦ Set.mem_univ _⟩
+    ⟨(t.val.1.1, fun i ↦ ⟨init (t.val.2 i).down⟩), fun _ ↦ Set.mem_univ _⟩
   have evaluation : (snocRel.detTensor k d).app c (.of t) =
       ((-1 : ℤ) ^ d • (detCochain (R := ⊤) volumeForm).app c (.of reduced)) ⊗ₜ[ℤ]
-        .of t.1.1.2 := by
+        .of t.val.1.2 := by
     rcases t with ⟨⟨⟨_, _⟩, _⟩, _⟩
     exact freeAb.desc_of ..
   exact evaluation.trans <| congrArg
     (fun value : hodgeCoeff.obj c ↦
-      ((-1 : ℤ) ^ d • value) ⊗ₜ[ℤ] FreeAbelianGroup.of t.1.1.2)
+      ((-1 : ℤ) ^ d • value) ⊗ₜ[ℤ] FreeAddCommGroup.of t.val.1.2)
     (detCochain_apply_generator volumeForm c reduced)
 
 end
@@ -500,8 +502,8 @@ private lemma snocRel.exists_detTensor_boundary_eq
   -- Expand the boundary as an alternating sum and apply `detTensor` term by term.
   have h_boundary :
       (detTensor k d).app c ((boundary (snocRel k d) d).app c (.of ⟨((v, x), l), hl⟩)) =
-        ((a * A.det) • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAbelianGroup.of x := by
-    have h_sum := congrArg (fun r ↦ (r • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAbelianGroup.of x)
+        ((a * A.det) • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAddCommGroup.of x := by
+    have h_sum := congrArg (fun r ↦ (r • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAddCommGroup.of x)
       h_laplace
     erw [sum_app_apply, map_sum, sum_congr rfl fun _ _ ↦ map_zsmul ..]
     let original : (witnessed (snocRel k d) (d + 1)).obj c := ⟨((v, x), l), hl⟩
@@ -531,11 +533,11 @@ private lemma snocRel.exists_detTensor_boundary_eq
         (x.down 0) v.down
     have scalar : a = (x.down 0).fst := congrArg TrivSqZeroExt.fst lastEntry
     have evaluateV : volumeForm.app c (.of v) =
-        ⟨(ιMulti c.baseAlg d (snd ∘ v.down)).1⟩ := freeAb.desc_of ..
+        ⟨(ιMulti c.baseAlg d (snd ∘ v.down)).val⟩ := freeAb.desc_of ..
     have evaluateExtended : volumeForm.app c (.of extended) =
-        ⟨(ιMulti c.baseAlg (d + 1) (snd ∘ extended.down)).1⟩ := freeAb.desc_of ..
-    have wedge : (ιMulti c.baseAlg (d + 1) (snd ∘ extended.down)).1 =
-        (ιMulti c.baseAlg d (snd ∘ v.down)).1 * ExteriorAlgebra.ι _ (x.down 0).snd := by
+        ⟨(ιMulti c.baseAlg (d + 1) (snd ∘ extended.down)).val⟩ := freeAb.desc_of ..
+    have wedge : (ιMulti c.baseAlg (d + 1) (snd ∘ extended.down)).val =
+        (ιMulti c.baseAlg d (snd ∘ v.down)).val * ExteriorAlgebra.ι _ (x.down 0).snd := by
       change ExteriorAlgebra.ιMulti _ (d + 1) (snd ∘ extended.down) =
         ExteriorAlgebra.ιMulti _ d (snd ∘ v.down) * ExteriorAlgebra.ι _ (x.down 0).snd
       rw [ExteriorAlgebra.ιMulti_apply, ExteriorAlgebra.ιMulti_apply, List.ofFn_succ',

@@ -55,7 +55,8 @@ A ×_S T_w, the (e_w(v), y_w) separate A ×_S B (`IsSeparatingFamily`). -/
 lemma IsSeparatingFamily.prod [IsLocallyNoetherian S] [Flat A.hom] [Flat B.hom] {y : ∀ w,
   .mk (η w) ⟶ B} {e : ∀ _, V → (_ ⟶ A)} (k : IsSeparatingFamily (y · |>.1)) (hξ :
   IsDenseFamily ξ) (r : IsReduced A.left) (h : ∀ w, IsSeparatingFamily fun
-  v ↦ lift _ (𝟙 _) (e w v).w) : IsSeparatingFamily fun z : W × V ↦ (lift (e _ z.2) (y z.1)).1 := by
+  v ↦ lift _ (𝟙 _) (e w v).w) : IsSeparatingFamily fun z : W × V ↦
+  (lift (e _ z.2) (y z.1)).left := by
   let j := A.hom.smoothLocus.ι
   have := k.1
   have := isLocallyNoetherian A.hom
@@ -65,7 +66,7 @@ lemma IsSeparatingFamily.prod [IsLocallyNoetherian S] [Flat A.hom] [Flat B.hom] 
     let := isField.toField
     let := (IsLocalHom.isField (stalkMap_injective_of_flat A.hom x) isField).toField
     let : CharZero (S.presheaf.stalk (A.hom x)) :=
-      (not_forall.1 (one_ne_zero ∘ stalk_eq_zero_of_dense hξ 1)).choose.2.1.1.charZero
+      (not_forall.1 (one_ne_zero ∘ stalk_eq_zero_of_dense hξ 1)).choose.2.1.hom'.charZero
     let : PerfectField (S.presheaf.stalk (A.hom x)) := PerfectField.ofCharZero
     rw [Scheme.Hom.mem_smoothLocus]
     have := LocallyOfFiniteType.stalkMap A.hom x
@@ -75,11 +76,11 @@ lemma IsSeparatingFamily.prod [IsLocallyNoetherian S] [Flat A.hom] [Flat B.hom] 
     (dense_iff_closure_eq.2 genericPoints.closure).mono fun x hx ↦
       smoothGeneric x (isField_stalk_of_closure_mem_irreducibleComponents A.left x hx)
   obtain _ := (j ≫ A.hom).smoothLocus_eq_top_iff.1 (by simp [j, ← j.preimage_smoothLocus_eq]),
-    @of_isDominant _ _ j ⟨denseSmooth.denseRange_val⟩ _
+    @of_isDominant _ _ j ⟨denseSmooth.denseRange_subtypeVal⟩ _
   use isReduced ((pullbackRightPullbackFstIso _ _ j).inv ≫ snd ..), (k.2.preimage (Hom.isOpenMap
     _)).induction (fun t ⟨w, a⟩ ↦ (by simpa [range_map, whiskerLeft_left] using ⟨_, a⟩ : t ∈ range
-    (A ◁ y w).1).choose_spec ▸ map_mem_closure (by fun_prop) ((h w).2 _) fun _ ⟨q, o⟩ ↦ o ▸
-    ⟨⟨w, q⟩, congr($(lift_whiskerLeft (e ..) (𝟙 _) _).1 _).symm⟩) (by simp)
+    (A ◁ y w).left).choose_spec ▸ map_mem_closure (by fun_prop) ((h w).2 _) fun _ ⟨q, o⟩ ↦ o ▸
+    ⟨⟨w, q⟩, congr($(lift_whiskerLeft (e ..) (𝟙 _) _).left _).symm⟩) (by simp)
 
 end
 
@@ -164,7 +165,7 @@ lemma exists_flat_closure {J W ι I κ S r i σ} [Finite J] [Finite ι] [IsReduc
       ((ker_isRadical_iff_reduced_of_surjective Q).1 (e c ▸ fun _ h ↦ h.elim (by simp_all)))
   choose x q using fun n v ↦ ((L.1 ((k (h n) _).ge.trans (iInf₂_le _ ⟨⟨v, rfl⟩, ν n v⟩))).elim
     fun y ⟨b, e, E⟩ ↦ ⟨homMk y (by simp [e, MvPolynomial.eval]), by grind [M.1.2 b, IsHomogCoords,
-    eval_X, homMk_left]⟩ : ∃ x : mk (η n) ⟶ mk z, N.IsHomogCoords x.1 (θ n v))
+    eval_X, homMk_left]⟩ : ∃ x : mk (η n) ⟶ mk z, N.IsHomogCoords x.left (θ n v))
   refine ⟨_, N, x, M, ?_, q, ?_, ?_, b, ?_⟩
   · refine .of_stalkMap _ fun x ↦ (cl (z x)).elim fun _ ⟨_, _, _, s, _, h⟩ ↦ ?_
     exact ((Pullback.range_fst ..).ge (range_fromSpecStalk.ge s)).choose_spec ▸ G h _
@@ -173,7 +174,7 @@ lemma exists_flat_closure {J W ι I κ S r i σ} [Finite J] [Finite ι] [IsReduc
     by_contra H
     obtain ⟨c, a⟩ := TopologicalSpace.IsOpenCover.exists_mem (cover _) y
     obtain ⟨f, F, Y⟩ :=
-      Q.exists.1 (T.exists_basicOpen_le (V := ⟨_, isClosed_closure.1⟩) ⟨y, H⟩ a)
+      Q.exists.1 (T.exists_basicOpen_le (V := ⟨_, isClosed_closure.isOpen_compl⟩) ⟨y, H⟩ a)
     have vanishes (v : W) (hne : θ n v c ≠ 0) :
         MvPolynomial.eval (fun j ↦ θ n v j / θ n v c) f = 0 := by
       by_contra he

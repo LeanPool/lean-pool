@@ -34,7 +34,7 @@ variable {ℓ} [ThePrime ℓ] {E : Type} [Field E] [UnramCMField E] (r : ℕ) (w
 
 /-- A triple (w, A, σ): w a place of prime norm not above ℓ, A a place of Ω over w, σ a
 geometric Frobenius at A fixing μ_{ℓ^r}. -/
-def IsSplitPlace (x : FrobeniusDatum E) := ↑ℓ ∉ x.w.1 ∧ cycCharMod Ω (ℓ ^ r) x.frob = 1
+def IsSplitPlace (x : FrobeniusDatum E) := ↑ℓ ∉ x.w.asIdeal ∧ cycCharMod Ω (ℓ ^ r) x.frob = 1
 
 /-- The prime of the maximal real subfield E⁺ below w. -/
 noncomputable abbrev primeBelowPlus := w.below (maximalRealSubfield E)
@@ -53,7 +53,8 @@ structure IsLaw e (Φ : Set _) (T : Finset _) (z : Gal(Ω/E) → ZMod (ℓ ^ r))
     (∀ g ∈ Φ, c g = 0) → ∀ n : ℕ, 2 * z (x j).frob ∣ n → n • c (x j).isPlaceOver.tameGenerator = 0
 
 lemma primeBelowPlus_star : primeBelowPlus (star w) = primeBelowPlus w := by
-  ext x; exact congr($(Subtype.ext (mem_maximalRealSubfield_iff_star_eq.1 x.1.2)) ∈ w.1)
+  ext x; exact congr($(Subtype.ext (mem_maximalRealSubfield_iff_star_eq.1 x.val.property)) ∈
+      w.asIdeal)
 
 private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
     [Fintype I] [fintypePlaces : Fintype ι]
@@ -80,12 +81,12 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
     (L : ∀ (B : DiscreteModule (ZMod (ℓ ^ r)) Gal(Ω/maximalRealSubfield E)),
       (∀ {g}, A.ρ g = 1 → B.ρ g = 1) → ∀ u ∈ S,
       (d0 (B.restrictTo (decompGroup _ (P u))).ρ).range ≤
-        .pi {g | ↑ℓ ∈ u.1 → κ g = 1} ⊥)
+        .pi {g | ↑ℓ ∈ u.asIdeal → κ g = 1} ⊥)
     (hu' : ∀ g ∈ inertiaAbove (↑S)ᶜ, A.ρ g = 1)
     (C : ∀ c, IsComplexConj c → A.ρ c = 1)
     {I₁ : Set Gal(Ω/maximalRealSubfield E)} (s : SplitPlaces (ℓ ^ r) q I₁ V ι)
-    (hT : ∀ v ∈ S, ↑q ∈ v.1) (d : s.FrobeniiDetectRoots) :
-    let Y := selmerZ1 A (↑S) P fun u ↦ .pi {g | ↑ℓ ∈ u.1 → κ g = 1} ⊥
+    (hT : ∀ v ∈ S, ↑q ∈ v.asIdeal) (d : s.FrobeniiDetectRoots) :
+    let Y := selmerZ1 A (↑S) P fun u ↦ .pi {g | ↑ℓ ∈ u.asIdeal → κ g = 1} ⊥
     let Z := (smulAddHom ℕ (Y (.range s.v)) ℓ).ker
     Nat.card Z * ℓ ^ (k + 1) ≤ ℓ ^ Fintype.card ι := by
   intro Y Z
@@ -100,21 +101,22 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
   have u : V ≤ ψ.ker
     | _, h => Prod.ext (by ext; exact congr($(r (trivial _ h)) _))
       (cycCharMod_eq_one_of_dvd hm (cyclic _ h))
-  let O := OpenNormalSubgroup.mk ⟨_, isOpen_mono u V.1.2⟩
+  let O := OpenNormalSubgroup.mk ⟨_, isOpen_mono u V.toOpenSubgroup.isOpen'⟩
   have G {D : Subgroup _} [IsClosed (SetLike.coe D)] := exists_procyclic_generator (κ.domRestrict
-    D) (continuous_κ.comp continuous_subtype_val)
+    D) (continuous_κ.comp continuous_subtypeVal)
     (fun g ↦ κ_eq g ▸ four_dvd_cycChar_sub_one (p g))
   obtain ⟨γ, hγ⟩ := @G _ O.isClosed
-  choose v n _ B R φ Q X _ using fun g : O × _ ↦ chebotarev (V.1.2.preimage (continuous_const_mul
-    g.1.1)) ⟨g.1⁻¹, by simp⟩ (((finite_natCast_mem q).union (Set.finite_range s.v)).insert g.2)
+  choose v n _ B R φ Q X _ using fun g : O × _ ↦
+      chebotarev (V.toOpenSubgroup.isOpen'.preimage (continuous_const_mul
+    g.1.val)) ⟨g.1⁻¹, by simp⟩ (((finite_natCast_mem q).union (Set.finite_range s.v)).insert g.2)
   let t := (cond · (γ, Classical.ofNonempty)
     (dite _ (⟨c₀, ·⟩) fun _ ↦ 1, v (γ, Classical.ofNonempty)))
   simp only [Set.mem_insert_iff, Set.mem_union, Set.mem_ofPred_eq, Set.mem_range, not_or,
     not_exists] at n
   let places := Sum.elim s.v (v ∘ t)
-  let inertia := inertiaAbove {w | ↑q ∉ w.1 ∧ w ∉ Set.range places}
+  let inertia := inertiaAbove {w | ↑q ∉ w.asIdeal ∧ w ∉ Set.range places}
   let s' : SplitPlaces ℓ q inertia O _ := ⟨fun _ h ↦ congr($h.2), hm.trans s.dvd_level, places,
-    s.4.sumElim (Bool.injective_iff.2 (n (t _)).1) (by simp [n]),
+    s.v_injective.sumElim (Bool.injective_iff.2 (n (t _)).1) (by simp [n]),
     (Sum.rec s.level_notMem fun b ↦ (n (t b)).2.1),
     Sum.rec s.valRing (B ∘ t),
     Sum.rec s.isPlaceOver (R ∘' t), Sum.rec s.φ (φ ∘ t), Sum.rec (s.isFrob · |>.imp id (u ·))
@@ -129,23 +131,24 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
   have c : W.FiniteKilledFixedInj ℓ O 1 0 := ⟨‹_›, by simp [← hM], fun _ h ↦ (congr($h.1 ·)),
     fun _ _ ↦ by simp⟩
   let target := selmerZ1 W S P (fun u ↦
-    .pi {g : decompGroup Gal(Ω/K) (P u) | ↑ℓ ∈ u.1 → κ g = 1} ⊥) (Set.range places)
+    .pi {g : decompGroup Gal(Ω/K) (P u) | ↑ℓ ∈ u.asIdeal → κ g = 1} ⊥) (Set.range places)
   have finite_target : Finite target :=
     (finite_unramified_cocycles W (S := ↑S ∪ Set.range places)
       (S.finite_toSet.union (Set.finite_range places))).subset
       (fun _ (h : _ ∈ target) ↦ h.1)
-  let into : Z → target := fun x ↦ ⟨fun g ↦ ⟨_, congr($(x.2).1 g)⟩,
-    x.1.2.imp (.imp (.imp (·.subtype_mk _) (Subtype.ext <| · · ·)) fun b ↦
+  let into : Z → target := fun x ↦ ⟨fun g ↦ ⟨_, congr($(x.property).val g)⟩,
+    x.val.property.imp (.imp (.imp (·.subtype_mk _) (Subtype.ext <| · · ·)) fun b ↦
       (Subtype.ext <| b · <| ·.imp (by simp +contextual [places]))) (.imp
       (Subtype.ext <| · · · · ·) (Subtype.ext <| · · ·))⟩
   have injective_into : Injective into := by
     intro x y eq
-    exact Subtype.ext (Subtype.ext (funext fun g ↦ congrArg (fun z : target ↦ (z.1 g).1) eq))
+    exact Subtype.ext (Subtype.ext (funext fun g ↦ congrArg (fun z : target ↦ (z.val g).val) eq))
   have card_le : Nat.card Z ≤ Nat.card target := Nat.card_le_card_of_injective into injective_into
   have B := (card_mul_pow_le (r <| hu' · ·) hP _ (L W r) (r <| C _ ·) s'
     (s'.card_trivialised_of_isHigmanProjective c (c.isHigmanProjective_of_coprime (.of_dvd_right
     (index_ker ψ ▸ card_subgroup_dvd_card _) (by simp [← sq, l, ← Nat.card_congr
-    (MulAutMultiplicative W).1, Nat.totient_prime Fact.out, (hM ▸ (isCyclic_of_prime_card (α :=
+    (MulAutMultiplicative W).toEquiv, Nat.totient_prime Fact.out,
+    (hM ▸ (isCyclic_of_prime_card (α :=
     Multiplicative W) hM).card_mulAut :)]))) fun y m f ↦ by
     let F := MulAction.stabilizer Gal(Ω/K) y.toMul
     have H : V ≤ F := d y (hm.choose_spec ▸ mul_nsmul y .. ▸ nsmul_mem (m.imp id (· <|
@@ -155,13 +158,13 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
       have trivial_char : cycChar Ω ℓ (p g) = 1 := (κ_eq g).symm.trans a
       have b := o g ▸ U (p g)⁻¹ (by simp [trivial_char, cycCharMod_prime_pow_eq])
       split at b; exacts [H b, (F.mul_mem_cancel_right (by
-        simpa [t, (mul_mem_cancel_left g.2).1 (u b)] using e false)).1 (H b)]) (isOpen_mono H
-      V.1.2).preimage_val (e true)).1 hT).trans' (mul_le_mul_left card_le _)
-  grw [S.prod_le_prod (g := fun v ↦ ite (↑ℓ ∉ v.1) 1 (.card W)) fun v _ ↦ ?_, hM,
+        simpa [t, (mul_mem_cancel_left g.property).1 (u b)] using e false)).1 (H b)]) (isOpen_mono H
+      V.toOpenSubgroup.isOpen').preimage_val (e true)).1 hT).trans' (mul_le_mul_left card_le _)
+  grw [S.prod_le_prod (g := fun v ↦ ite (↑ℓ ∉ v.asIdeal) 1 (.card W)) fun v _ ↦ ?_, hM,
     card_infinitePlace_eq_card_infinitePlace, ← hf, ← S.card_filter_add_card_filter_not (↑ℓ ∉
     ·.1), ← hI.trans (card_le_card_of_injOn _ ?_ i.injOn)] at B
   · have positive : 0 < ℓ := NeZero.pos _
-    let count := (S.filter fun w ↦ ¬ ↑ℓ ∉ w.1).card
+    let count := (S.filter fun w ↦ ¬ ↑ℓ ∉ w.asIdeal).card
     rw [prod_ite, prod_const, prod_const, one_pow, one_mul, Fintype.card_sum,
       Fintype.card_bool] at B
     have upper_form : ℓ ^ (Fintype.card ι + 2 + 1) * ℓ ^ count =
@@ -183,7 +186,8 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
     · simp [Pi.bot_def, *]
     exact G.elim fun γ hγ ↦ Nat.card_le_card_of_injective _ (.of_ker
       ((LinearMap.proj γ).domRestrict _) fun ⟨_, x⟩ ↦ Subtype.ext ∘ funext ∘
-      hγ (cocycleKer (W.restrictTo _).ρ x.2.2) (x.1 · ∘ const _) (x.2.1.1 {0} (by simp)))
+      hγ (cocycleKer (W.restrictTo _).ρ x.2.2) (x.val · ∘ const _) (x.2.1.isOpen_preimage {0} (by
+      simp)))
 
 private lemma section_mul_or_conj {H G : Type*} [Group H] [Group G]
     (res : H →* G) (p : G → H) (c : G) (conj : H → H)
@@ -205,7 +209,7 @@ private lemma pull_cyclotomic_cocycle {r e : ℕ}
     (f : Gal(Ω/E) → ZMod (ℓ ^ r))
     (hf : f ∈ Z1 (charRep _ (cycCharMod Ω (ℓ ^ r) ^ e)⁻¹))
     (even : ∀ g, f (conjGal g) = f g) :
-    let ρ := (Units.map (PadicInt.toZModPow r).1).comp κ
+    let ρ := (Units.map (PadicInt.toZModPow r).toMonoidHom).comp κ
     f ∘ p ∈ Z1 (charRep _ (ρ ^ e)⁻¹) := by
   intro ρ
   obtain ⟨continuous_f, cocycle⟩ := hf
@@ -220,8 +224,8 @@ private lemma pull_cyclotomic_cocycle {r e : ℕ}
 private lemma retraction_mem_inertiaAbove
     (p : Gal(Ω/maximalRealSubfield E) → Gal(Ω/E)) :
     let res : Gal(Ω/E) →* _ := AlgEquiv.restrictScalarsHom (maximalRealSubfield E)
-    let c₀ : Gal(Ω/maximalRealSubfield E) := {cmConj with commutes' x :=
-      (mem_maximalRealSubfield_iff_star_eq.1 x.2 ▸ cmConj_algebraMap x.1 :)}
+    let c₀ : Gal(Ω/maximalRealSubfield E) := .ofCommutes cmConj.toRingEquiv fun x ↦
+      (mem_maximalRealSubfield_iff_star_eq.1 x.property ▸ cmConj_algebraMap x.val :)
     (∀ g, res (p g) = if g ∈ res.range then g else g * c₀) →
       ∀ W g, g ∈ inertiaAbove W → p g ∈ inertiaAbove (primeBelowPlus ⁻¹' W) := by
   intro res c₀ o W g
@@ -229,7 +233,7 @@ private lemma retraction_mem_inertiaAbove
   obtain ⟨⟨w, hw, rfl⟩, e⟩ := hA.exists_above (L := E), o g
   split at e
   · exact ⟨w, a, A, hw, (e ▸ h :)⟩
-  cases StablyUnram.exists_isUnit_sub_star.elim fun y u ↦ w.1.notMem_of_isUnit u ((hw _).1 (by
+  cases StablyUnram.exists_isUnit_sub_star.elim fun y u ↦ w.asIdeal.notMem_of_isUnit u ((hw _).1 (by
     simpa [← (by simpa [res, c₀] using congr($e (algebraMap E Ω y)) :)] using
       h.2 _ (A.valuation_le_one ⟨_, algebraMap_ringOfIntegers_mem A (star y)⟩)))
 
@@ -262,9 +266,10 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
   (x · |>.frob)) T z ∧ (∀ i, z (y i) = 0) ∧ ∃ g, IsUnit (z g) ∧ cycCharMod Ω (ℓ ^ r) g = 1 := by
   let K := maximalRealSubfield E
   let res : Gal(Ω/E) →* _ := AlgEquiv.restrictScalarsHom (maximalRealSubfield E)
-  let c₀ : Gal(Ω/maximalRealSubfield E) := {cmConj with commutes' x :=
-    (mem_maximalRealSubfield_iff_star_eq.1 x.2 ▸ cmConj_algebraMap x.1 :)}
-  obtain ⟨⟨⟨⟨ce, ij⟩, cl⟩, -, ix⟩, cs : IsComplexConj c₀, -, op⟩ := (@is_quadratic E _ _ _).2 ▸
+  let c₀ : Gal(Ω/maximalRealSubfield E) := .ofCommutes cmConj.toRingEquiv fun x ↦
+    (mem_maximalRealSubfield_iff_star_eq.1 x.property ▸ cmConj_algebraMap x.val :)
+  obtain ⟨⟨⟨⟨ce, ij⟩, cl⟩, -, ix⟩, cs : IsComplexConj c₀, -, op⟩ :=
+      (@is_quadratic E _ _ _).finrank_eq_two' ▸
     isClosedEmbedding_galois_restrict res, isComplexConj_cmConj,
     isOpenEmbedding_galois_restrict res (by tauto)
   have N c (h : IsComplexConj c) :
@@ -281,15 +286,17 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
   have κ_apply g : κ g = cycChar Ω ℓ (p g) := rfl
   have hu g h : κ g = 1 :=
     cycChar_eq_one_of_mem_inertiaAbove (by simpa using! u (placesDividing _ ℓ)ᶜ g h)
-  let ρ := (Units.map (PadicInt.toZModPow r).1).comp κ
+  let ρ := (Units.map (PadicInt.toZModPow r).toMonoidHom).comp κ
   let V := OpenNormalSubgroup.mk ⟨res.range ⊓ (cycCharMod Ω (ℓ ^ r)).ker,
-    op.inter isOpen_ker_cycCharMod.1⟩
+    op.inter isOpen_ker_cycCharMod.out⟩
   have U s (h : cycCharMod Ω (ℓ ^ r) s = 1) : res s⁻¹ ∈ V := ⟨⟨_, rfl⟩, by simpa⟩
   have v : V ≤ ρ.ker | _, ⟨⟨s, rfl⟩, h⟩ => by simpa [ρ, κ, *, cycCharMod_prime_pow_eq] using! h
   have D (x : FrobeniusDatum E) : IsFrob x.valRing (primeBelowPlus x.w).q (res x.frob⁻¹) :=
-    ((x.prime_q.pow_eq_iff.1 ((primeBelowPlus x.w).1.absNorm_pow_inertiaDeg _)).1 ▸ x.isFrob :)
+    ((x.prime_q.pow_eq_iff.1 ((primeBelowPlus x.w).asIdeal.absNorm_pow_inertiaDeg _)).1 ▸
+        x.isFrob :)
   obtain ⟨⟨S, hS⟩, hm, l, w⟩ := (placesDividing _ ℓ ∪ .range (primeBelowPlus <| x
-    · |>.w)).toFinite.exists_finset, dvd_pow_self ℓ hr.ne', @NeZero.one_le ℓ _, isOpen_mono v V.1.2
+    · |>.w)).toFinite.exists_finset, dvd_pow_self ℓ hr.ne', @NeZero.one_le ℓ _,
+    isOpen_mono v V.toOpenSubgroup.isOpen'
   choose P hP η Φ using fun u : FinPlace _ ↦ show ∃ A, IsPlaceOver A u ∧ (u ∈ S → u ∉ placesDividing
     _ ℓ → ∃ i, IsFrob A u.q (res (x i).frob⁻¹)) from if h : ∃ i, primeBelowPlus (x i).w =
     u then h.rec fun i e ↦ e ▸ ⟨_, (x i).isPlaceOver.isPlaceOver_below, by tauto⟩ else ⟨_,
@@ -300,9 +307,9 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
   have t {g} (h : ρ g = 1) : A.ρ g = 1 := m ▸ by ext; simp [M, charRep, h]
   have t' {g} (h : κ g = 1) := @t g (by simp [ρ, h])
   have L (B := A) (r : ∀ {g}, A.ρ g = 1 → B.ρ g = 1) u (h : u ∈ S) : (d0 (B.restrictTo (decompGroup
-    _ (P u))).ρ).range ≤ .pi {g | ↑ℓ ∈ u.1 → κ g = 1} ⊥ := fun _ ⟨m, J⟩ ↦ J ▸ fun g a ↦
+    _ (P u))).ρ).range ≤ .pi {g | ↑ℓ ∈ u.asIdeal → κ g = 1} ⊥ := fun _ ⟨m, J⟩ ↦ J ▸ fun g a ↦
     sub_eq_zero.2 congr($(r (if b : _ then t' (a b) else t ((hP _).decompGroup_le (Φ u h b) w
-    (by simp [ρ, hu · ⟨u, b, _, hP u, ·⟩]) (v (U _ (hx _).2)) g.2))) m)
+    (by simp [ρ, hu · ⟨u, b, _, hP u, ·⟩]) (v (U _ (hx _).2)) g.property))) m)
   have hu' g (h : g ∈ inertiaAbove Sᶜ) := t' (hu g (h.imp (by simp +contextual [hS, K])))
   have C c (h : IsComplexConj c) := t' (by simp [IsComplexConj.cycChar_eq_neg_one, *] :
     cycChar Ω ℓ (res (p c)) = 1)
@@ -339,21 +346,24 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
     choose δ hδ using exists_isTameGeneratorFor Gal(Ω/K) (ℓ ^ r) ∘' F
     let X : Z1 M.ρ := ⟨_, pull_cyclotomic_cocycle p cp κ κ_apply μ (f <| c ·)
       ⟨l, fs⟩ (fun g ↦ congrArg f (h3 g))⟩
-    have x4 g a : (X + X).1 g = 0 := h2 _ ((u (placesDividing _ ℓ ∪ .range (primeBelowPlus <|
+    have x4 g a : (X + X).val g = 0 := h2 _ ((u (placesDividing _ ℓ ∪ .range (primeBelowPlus <|
       w · |>.w))ᶜ g a).imp fun _ ↦ .imp (mt (by
       clear * -; simp [placesDividing]; grind only [primeBelowPlus_star])) id) |> (by simp [X, ·])
-    choose m hm using (hδ j).exists_apply_eq_nsmul (F j) (by simp [(w j).w.2.pow_mem_iff_mem, *,
-               (h j).1.1]) (τ := res _) (w j).isPlaceOver.tameGenerator.2 X.1 (X.2.1.1 · ⟨⟩)
-      (by simp [X.2.2, t' <| hu · ⟨_, by simp [placesDividing, (h j).1.1], _, F j, ·⟩])
-    have := (law _ _ _ δ i (⟨(h _).2, F _, hδ ·, D _, U _ (h _).1.2⟩) _ ⟨⟨(X + X).2, (x4 · <|
+    choose m hm using (hδ j).exists_apply_eq_nsmul (F j) (by
+    simp [(w j).w.isPrime.pow_mem_iff_mem, *,
+               (h j).1.1]) (τ := res _) (w j).isPlaceOver.tameGenerator.property X.val
+               (X.property.1.1 · ⟨⟩)
+      (by simp [X.property.2, t' <| hu · ⟨_, by simp [placesDividing, (h j).1.1], _, F j, ·⟩])
+    have := (law _ _ _ δ i (⟨(h _).2, F _, hδ ·, D _, U _ (h _).1.2⟩) _ ⟨⟨(X + X).property, (x4 · <|
       ·.imp (by simp +contextual [hS, K]))⟩, fun u a ⟨g, d⟩ b ↦ if c : _ then by
       simpa [X, t' (b c), h4 (p (g * g)) ⟨_, (hP u).valuation_natCast_lt_one_iff.2 c,
         ((o _).trans (ite_eq_left (mul_self_mem_of_index_two ix g)) ▸ mul_mem d d :),
           κ.ker.mul_mem (b c)
-        (b c)⟩] using (X.2.2 g g).symm else DiscreteModule.Z1.eq_zero_on_decompGroup _ (hP u) (Φ u a
+        (b c)⟩] using (X.property.2 g g).symm else DiscreteModule.Z1.eq_zero_on_decompGroup _ (hP u)
+        (Φ u a
       c) (x4 · ⟨u, (·.elim c fun ⟨j, e⟩ ↦ (h j).2 (e ▸ hST a :)), _, hP u, ·⟩) (by simp [X, *,
       cocycle_apply_inv h1, -map_inv]) g d, fun g h ↦ by
-      simpa [C g h, h.mul_self ▸ X.2.2 g g] using X.2.2 1 1⟩).symm.trans
+      simpa [C g h, h.mul_self ▸ X.property.2 g g] using X.property.2 1 1⟩).symm.trans
       (Fintype.sum_eq_single j (by simp [z · ·, -map_inv]))
     simp [X, p1] at this hm; simp [↓map_nsmul, b, hm]
     linear_combination -m * y * this⟩, n2, (s.isFrob j).2.elim fun ⟨g, e⟩ a ↦

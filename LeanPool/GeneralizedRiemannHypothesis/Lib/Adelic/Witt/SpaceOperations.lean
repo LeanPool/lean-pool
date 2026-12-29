@@ -40,7 +40,7 @@ lemma IsPrimitiveMatrix.exists_map_subtype_eq : IsPrimitiveMatrix O X → ∃ Y,
   .map Y O.subtype = X | ⟨a, _, b, e⟩ => ⟨(⟨_, a · ·⟩),
   ⟨(⟨_, b · ·⟩), map_injective O.subtype_injective (Matrix.map_mul.trans (by simpa))⟩, rfl⟩
 
-lemma isPrimitiveMatrix_iff {g} : IsPrimitiveMatrix O g ↔ ∃ x ∈ intGL n O, x.1 = g :=
+lemma isPrimitiveMatrix_iff {g} : IsPrimitiveMatrix O g ↔ ∃ x ∈ intGL n O, x.val = g :=
   ⟨fun ⟨a, _, b, e⟩ ↦ ⟨(.mkOfMulEqOne _ _
   e)⁻¹, mem_intGL.2 ⟨a, b⟩, rfl⟩, fun ⟨x, h, e⟩ ↦ e ▸ (mem_intGL.1 h).imp_right (⟨_, ·, x.4⟩)⟩
 
@@ -56,7 +56,7 @@ inverses over Ô and XᴴX = YᴴY satisfy g X = Y for some g in GL_n(Ô) with g
 Known result: Witt's extension theorem for hermitian forms; unimodular lattices; Iwasawa
 decomposition. -/
 lemma witt_Ô [Finite k] (hX : IsPrimitiveMatrix (Ô E) X) (hY : IsPrimitiveMatrix (Ô E) Y)
-    (h : Xᴴ * X = Yᴴ * Y) : ∃ g ∈ Kf E n, g.1.1 * X = Y := by
+    (h : Xᴴ * X = Yᴴ * Y) : ∃ g ∈ Kf E n, g.val.val * X = Y := by
   let _ := Fintype.ofFinite k
   have A a x y : ∃ c : Matrix n n (Ô E), IsUnit (a + (1 - a * x) * c * (1 - y * a)) := by
     obtain ⟨p, _, q, _, d, rfl⟩ := isValuationPair_Ohat.top.smith_normal_form a
@@ -79,19 +79,21 @@ lemma witt_Ô [Finite k] (hX : IsPrimitiveMatrix (Ô E) X) (hY : IsPrimitiveMatr
   have ⟨c, a, e⟩ := A (Y * L + Mᴴ * Xᴴ * (1 - X * L)) (Lᴴ * Yᴴ) (X * M)
   refine (exists_fixed_orthonormal_frame isProfiniteRing_intAdeles isTameAtLevel_one rfl
     exists_isUnit_sub_star_Ohat.choose_spec ?_ (star a * a).isUnit (by
-    simp [star]) rfl).elim fun T ⟨_, _, _, t⟩ ↦ ⟨U.map _ ?_ ?_ (U.of isUnit_one (a.1 * T) (by simpa
+    simp [star]) rfl).elim fun T ⟨_, _, _, t⟩ ↦ ⟨U.map _ ?_ ?_ (U.of isUnit_one (a.val * T) (by
+        simpa
     [star] using t)), ⟨_, rfl⟩, Matrix.map_mul.symm.trans ?_⟩ <;> simp [*, star, -Matrix.mul_sub]
 
 omit [Fintype k] in
 lemma witt_Ohat_of_orthonormal [Finite k] (h : Xᴴ * (1 : Matrix n n (𝔸f E)) * X = 1) (h' : Yᴴ * (1 :
   Matrix n n (𝔸f E)) * Y = 1) (hX : IsIntMatrix (Ô E) X) (hY : IsIntMatrix (Ô E) Y) : ∃ g ∈ Kf E n,
-  g.1.1 * X = Y := by apply witt_Ô ⟨_, _, _, h⟩ ⟨_, _, _, h'⟩ <;> simp_all [star_mem_Ô, IsIntMatrix]
+  g.val.val * X = Y := by apply witt_Ô ⟨_, _, _, h⟩ ⟨_, _, _, h'⟩ <;> simp_all [star_mem_Ô,
+      IsIntMatrix]
 
 /-- Gram–Schmidt: for a complex n × k matrix X with a left inverse there is an invertible b,
 block upper triangular for wt, such that X b has orthonormal columns. -/
 lemma exists_orthonormal_mul {n k α} [Fintype n] [Fintype k] [LinearOrder α]
-    (wt : k → α) {X : Matrix n k ℂ} : HasLeftInv X → ∃ b : GL k ℂ, b.1.BlockTriangular wt ∧
-      (X * b.1)ᴴ * (X * b.1) = 1 | ⟨L, _⟩ => let B := PiLp.basisFun 2 ℂ k
+    (wt : k → α) {X : Matrix n k ℂ} : HasLeftInv X → ∃ b : GL k ℂ, b.val.BlockTriangular wt ∧
+      (X * b.val)ᴴ * (X * b.val) = 1 | ⟨L, _⟩ => let B := PiLp.basisFun 2 ℂ k
   let := LinearOrder.lift' (toLex ∘ Function.prod wt embeddingToCardinal) (by aesop_cat)
   let := (monoEquivOfFin k rfl).symm.locallyFiniteOrderBot
   let := NormedAddCommGroup.induced _ _ X.toEuclideanLin (.of_comp (f := (L *ᵥ ·.1)) (by aesop_cat))
@@ -105,7 +107,7 @@ variable {E n : Type _} [Field E] [NumberField E] [Fintype n] [IsCMField E] [Sta
 
 /-- For stably unramified CM E, a hermitian square matrix b with entries in Ô and a left inverse
 over Ô satisfies kᴴ b k = 1 for some k in GL_n(Ô). -/
-lemma exists_orthonormal_Ô {b} : IsUnimodular (Ô E) b → ∃ k ∈ intGL n (Ô E), k.1ᴴ * b * k.1 = 1
+lemma exists_orthonormal_Ô {b} : IsUnimodular (Ô E) b → ∃ k ∈ intGL n (Ô E), k.valᴴ * b * k.val = 1
   | ⟨h, _, ⟨x, rfl⟩, c⟩ => c ▸ (exists_fixed_orthonormal_frame isProfiniteRing_intAdeles
     isTameAtLevel_one rfl exists_isUnit_sub_star_Ohat.choose_spec (by
     simp) x.isUnit (by ext; simp_all [← ext_iff]) rfl).elim fun _ ⟨_, _, _, e⟩ ↦ ⟨_, ⟨
@@ -114,7 +116,7 @@ lemma exists_orthonormal_Ô {b} : IsUnimodular (Ô E) b → ∃ k ∈ intGL n (�
 /-- For stably unramified CM E, every conjugation-invariant finite adele u that is a local unit
 at every finite place is the norm xBar x of a unit x of Ô. -/
 lemma exists_norm_eq_Ô {u} (hu : star u = u) (h : ∀ w, Valued.v (u w) = 1) : ∃ x : (Ô E)ˣ,
-  star x.1.1 * x = u := by simpa [Finset.range, Subtype.ext_iff] using! ((IsTameAtLevel.of_skew
+  star x.val.val * x = u := by simpa [Finset.range, Subtype.ext_iff] using! ((IsTameAtLevel.of_skew
   (by bound) exists_isUnit_sub_star_Ohat.choose_spec (starRingEnd _).map_one).exists_norm
   (.inr isProfiniteRing_intAdeles) (isUnit_Ô (x := ⟨u, by grind [mem_Ô]⟩).2 h) (Subtype.ext hu))
 
@@ -166,7 +168,7 @@ matrices, along a bijection of the disjoint union of m and l with n. -/
 def U.block := (reindex (J' := 1) e).toMonoidHom.comp (blockSumOne (R := R))
 
 @[simp] lemma U.block_val h :
-    (block (R := R) e h).1.1 = (fromBlocks h.1 0 0 h.2).submatrix e.symm e.symm := rfl
+    (block (R := R) e h).val.val = (fromBlocks h.1 0 0 h.2).submatrix e.symm e.symm := rfl
 
 variable {m n : Type*} [Fintype m] [Fintype n] {s : n → _} {t : m → ℤˣ} (e : n ≃ m)
   (h : s ∘ e.symm = t) (g : G E s)
@@ -188,9 +190,10 @@ omit [NumberField.IsCMField E] [Fintype m] [Fintype n] in
 lemma stdForm_sum : fromBlocks (stdForm E s) 0 0 (stdForm E t) = stdForm E (s ⊕ᵥ t) := by simp
 
 lemma gram_mkAdelicGL {E : Type*} [Field E] [CMType E]
-    {J a b} (ha : ∀ w, (a w).1ᴴ * map J (Φ w) * (a w).1 = signMatrix s)
-    (hb : b.1ᴴ * J.map (↑) * b.1 = 1) : (mkAdelicGL (a, b)).1ᴴ * J.map toAdele * (mkAdelicGL (a,
-  b)).1 = stdForm E s := by apply matrix_ext_𝔸 <;> simpa [↓Matrix.map_mul]
+    {J a b} (ha : ∀ w, (a w).valᴴ * map J (Φ w) * (a w).val = signMatrix s)
+    (hb : b.valᴴ * J.map (↑) * b.val = 1) : (mkAdelicGL (a, b)).valᴴ * J.map toAdele *
+        (mkAdelicGL (a,
+  b)).val = stdForm E s := by apply matrix_ext_𝔸 <;> simpa [↓Matrix.map_mul]
 
 @[simp] lemma G.mat_neg : (neg g).mat = g.mat := by ext <;> rfl
 
@@ -204,18 +207,19 @@ def G.reindex : G E s ≃* G E t := toUnitary.trans ((U.reindex e (h ▸ by simp
 minus its conjugate. -/
 def Weil.normNegOne [StablyUnram E] :
   (Ô E)ˣ := have e := exists_norm_eq_Ô (u := -1) (by simp) (by simp)
-  .mkOfMulEqOne e.choose (-star e.choose.1) (by ext1; simp; grind)
+  .mkOfMulEqOne e.choose (-star e.choose.val) (by ext1; simp; grind)
 
 /-- For stably unramified E, the chosen unit ε = `Weil.normNegOne` of Ô satisfies εBarε = −1 in the
 finite adeles of E. -/
 @[simp] lemma star_normNegOne_mul_self [StablyUnram E] :
-    star Weil.normNegOne.1.1 * Weil.normNegOne.1.1 = (-1 : 𝔸f E) := by simp [Weil.normNegOne]; grind
+    star Weil.normNegOne.val.val * Weil.normNegOne.val.val = (-1 : 𝔸f E) := by
+        simp [Weil.normNegOne]; grind
 
 variable (E) [StablyUnram E]
 
 /-- For stably unramified E, a chosen idele that is 1 at the infinite places and whose finite
 part is an integral ε with εBarε = −1. -/
-def normNegOneIdele : (𝔸 E)ˣ := Weil.normNegOne.map (.prod 1 (Ô E).subtype.1)
+def normNegOneIdele : (𝔸 E)ˣ := Weil.normNegOne.map (.prod 1 (Ô E).subtype.toMonoidHom)
 
 end
 
@@ -247,7 +251,7 @@ def neg : Space E n (-s) := ⟨-V.J, normNegOneIdele E • V.x, by
     ← diagonal_smul]; grind [star_normNegOne_mul_self]⟩
 
 /-- For a space (J, x) and g in G, the space (J, xg): the same matrix with the point moved by g. -/
-def move (g : G E s) : Space E n s := ⟨_, _, gram_mul_of_gram_eq V.3 g.toUnitary.2⟩
+def move (g : G E s) : Space E n s := ⟨_, _, gram_mul_of_gram_eq V.gram_point g.toUnitary.property⟩
 
 attribute [simps J] signedSpace sum reindex neg move
 

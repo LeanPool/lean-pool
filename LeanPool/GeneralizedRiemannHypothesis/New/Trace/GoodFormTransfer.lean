@@ -41,7 +41,7 @@ attribute [local instance high] Finite.linearMap Finite.map
 lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z y,
   HasSum (a * D.rallisTerm ϑ j V z y ·) (B z y))
   (h' : ∀ z y, HasSum (a' * D.rallisTerm ϑ j _ z y ·) (B' z y)) : ∃ p : D.heckeAlgebra,
-  (∀ z y, B z y = a * inner ℂ z (p.1 V y)) ∧ ∀ z y, B' z y = a' * inner ℂ z (p.1 V' y) := by
+  (∀ z y, B z y = a * inner ℂ z (p.val V y)) ∧ ∀ z y, B' z y = a' * inner ℂ z (p.val V' y) := by
   let Φ {s} V : End ℂ (@D.principalForms _ s V) →ₗ[ℂ] _ := .pi fun z ↦ .pi (innerₛₗ ℂ z ∘ₗ applyₗ ·)
   simp_rw [← Pi.hasSum] at *
   refine ((h.prodMk h').tsum_eq ▸ tsum_mem (((proj V ∘ₗ proj s).prod (proj V' ∘ₗ proj s') ∘ₗ
@@ -49,13 +49,13 @@ lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z
     (a' • Φ V'))).isClosed_of_finiteDimensional fun i ↦ ?_).elim (by rintro _ ⟨⟨p, ⟨⟩⟩, ⟨⟩⟩; tauto)
   have f {s V} (y : @D.principalForms _ s V) := by simpa using (y.2 ·)
   let r := cosetRep i
-  let H := (D.chosenLevel.comap (MulAut.conj r.1⁻¹).toMonoidHom).subgroupOf D.chosenLevel
+  let H := (D.chosenLevel.comap (MulAut.conj r.val⁻¹).toMonoidHom).subgroupOf D.chosenLevel
   have := H.fintypeOfIndexNeZero (IsLevel.isCompact.relIndex_ne_zero
-    ((IsTopologicalGroup.continuous_conj _).1 _ isOpen_levelOf))
+    ((IsTopologicalGroup.continuous_conj _).isOpen_preimage _ isOpen_levelOf))
   exact ⟨_, ⟨(_ / _ / this.card : ℂ) • ⟨fun V ↦ .restrict _ fun y hy ↦ by
     simpa [f ⟨y, hy⟩] using sum_out_mul H (fun k ↦ V.formRep _ (k * r) y) (fun k _ h ↦ by
     simpa using congr(V.formRep _ (k * r) $(f ⟨y, hy⟩ _ h))), ∑ q : _ ⧸ H, .single ⟨q.out * r *
-    q.out⁻¹, mem_trivialOn.2 fun _ ⟨x, e⟩ ↦ by simp [mem_supportedOn.1 r.2,
+    q.out⁻¹, mem_trivialOn.2 fun _ ⟨x, e⟩ ↦ by simp [mem_supportedOn.1 r.property,
     places_levelModulus (S := D.levelPlaces ϑ).ge ⟨.inl x, e⟩]⟩ 1, fun _ _ _ ↦ rfl⟩,
     rfl⟩, by
       ext
@@ -81,7 +81,7 @@ lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.
   have E {s} W [Module.Finite ℂ (@D.principalForms _ s W)] (m : D.occurringLabels W ≤
     D.occurringLabels V ⊔ D.occurringLabels V' ∧ ∀ d ∉ F,
     D.eigenPart W d = ⊥ := by simp +contextual [F, top_inf_eq]) : trace ℂ _ (D.heckeOnGood W p) =
-    trace ℂ _ (∑ q ∈ F, (p * π q).1 W * (D.principalRep W).asAlgebraHom
+    trace ℂ _ (∑ q ∈ F, (p * π q).val W * (D.principalRep W).asAlgebraHom
     (D.e₀ - ∑ c ∈ D.goodTupleFamilies, tupleIdem D.RowIndex fun w ↦ Q q w (c w))) :=
     ((trace_comp_comm' (rangeRestrict _) ((goodForms ..).subtype ∘ₗ _)).trans (congrArg
     _ (ext fun _ ↦ (D.isCentralProj_e₀.1.map _).isProj_range.codRestrict_apply_cod _))).symm.trans
@@ -98,18 +98,20 @@ lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.
       asAlgebraHom_eq_sum_support,
       inner_sum, inner_smul_right, univ.sum_comm, ← mul_sum, -MulMemClass.coe_mul]
   congr! 5 with q _ g h k
-  let ⟨i, hi⟩ : ∃ i, Irreducible (g i).1.charpoly := by contrapose! h; simp [e₀, tupleIdem, ← c, h]
-  refine (Space.exists_trace_eq (h := k.1 * _) (B := D.h₂) (by cases D.m_pow; simp [towerDeg,
+  let ⟨i, hi⟩ : ∃ i, Irreducible (g i).val.charpoly := by
+      contrapose! h; simp [e₀, tupleIdem, ← c, h]
+  refine (Space.exists_trace_eq (h := k.val * _) (B := D.h₂) (by cases D.m_pow; simp [towerDeg,
     P.card_infinitePlace_E, parity_simps, *]) (finrank_eq_two_mul_card_infinitePlace D.E ▸
     D.nat_le_of_hasLogBound) ?_ _ D.h D.le_of_hasLogBound).elim fun _ Z ↦ by
     conv at Z => simp
     erw [Z, Z] <;> apply_rules [isCuspKernel_paramW]
   rintro _ ⟨_, ⟨b, hb, ⟨⟩⟩, ⟨⟩⟩
-  obtain ⟨t : GL _ (LocInt _), ht⟩ := mem_Kf_iff.1 (liftResidue g * b).2 (D.chosen i)
+  obtain ⟨t : GL _ (LocInt _), ht⟩ := mem_Kf_iff.1 (liftResidue g * b).property (D.chosen i)
   erw [← mul_one g, ← hb, ← reduceFamily_liftResidue g, ← map_mul, show reduceFamily _ _ i =
     _ from reduceAt_eq_of_atPlace ht.symm, charpoly_map] at hi
-  constructor; erw [← ht.trans (c := Gf.atPlace _ _) (by simp [mem_trivialOn.1 k.2]), charpoly_map]
-  exact t.1.charpoly_monic |> fun m ↦
+  constructor; erw [← ht.trans (c := Gf.atPlace _ _) (by simp [mem_trivialOn.1 k.property]),
+      charpoly_map]
+  exact t.val.charpoly_monic |> fun m ↦
     m.irreducible_iff_irreducible_map_fraction_map.1 (m.irreducible_of_irreducible_map _ _ hi)
 
 /-- For spaces V, V' satisfying `Data.HasRigidLabels`, with finite-dimensional spaces of forms of
@@ -129,10 +131,11 @@ lemma goodForms_inf_eigenPart_eq_bot {q} (e : D.goodForms V' ⊓ D.eigenPart _ q
   D.goodForms V ⊓ D.eigenPart V q = ⊥ := (D.exists_hecke_proj_eigenPart q
   (D.finite_eigenPart V' ⊤).toFinset).elim fun π h ↦ bot_unique fun y a ↦ congr($(ker_eq_bot'.1
   (equivOfDetNeZero _ (((D.det_heckeOnGood_eq o o' (1 - π)).trans (congrArg _ (a₂ := 1) (ext fun z ↦
-  Subtype.ext (sub_eq_self.2 (e.le ⟨(D.heckeOnGood _ π z).2, mem_comap.1 (((iSup_ne_bot_subtype
+  Subtype.ext (sub_eq_self.2 (e.le ⟨(D.heckeOnGood _ π z).property,
+      mem_comap.1 (((iSup_ne_bot_subtype
   _).trans (iSup_eigenPart ..)).ge.trans (iSup_le fun d v a ↦ by
   simpa [h d, a, top_inf_eq, ite_mem] using (· ▸ a)) ⟨⟩)⟩))))).trans_ne (by simp))).ker ⟨y, a.1⟩
-  (Subtype.ext (sub_eq_zero.2 (by simp [h q _ y a.2])))).1)
+  (Subtype.ext (sub_eq_zero.2 (by simp [h q _ y a.2])))).val)
 
 omit o o'
 

@@ -30,7 +30,7 @@ variable {n} [Fintype n] (ε : n → _) {E} [NormedAddCommGroup E] [NormedSpace 
 
 /-- The complex subspace of smooth complex functions on U(diag ε) that have compact support. -/
 abbrev Bumps : Submodule ℂ (SmoothU ε ℂ) :=
-  ⟨⟨⟨{β | HasCompactSupport β.1}, .add⟩, .zero⟩, fun _ ↦ .smul_left⟩
+  ⟨⟨⟨{β | HasCompactSupport β.val}, .add⟩, .zero⟩, fun _ ↦ .smul_left⟩
 
 variable {ε} (F : USign ε → E) (α : Bumps ε) (hF : Continuous F)
 
@@ -41,19 +41,19 @@ def bumpDeriv := (rightDeriv ..).restrictTo (Bumps ε) fun _ f ↦ (.intro · fu
 
 include hF
 
-lemma integrable_bump_inv_smul : Integrable fun y ↦ α.1.1 y⁻¹ • F y := by
-  have support : HasCompactSupport (fun y : USign ε ↦ α.1.1 y⁻¹ • F y) :=
-    (α.2.comp_homeomorph (.inv _)).smul_right
-  have testContinuous : Continuous (fun y : USign ε ↦ α.1.1 y⁻¹) :=
-    (SmoothU.continuous α.1).comp continuous_inv
-  have continuous : Continuous (fun y : USign ε ↦ α.1.1 y⁻¹ • F y) :=
+lemma integrable_bump_inv_smul : Integrable fun y ↦ α.val.val y⁻¹ • F y := by
+  have support : HasCompactSupport (fun y : USign ε ↦ α.val.val y⁻¹ • F y) :=
+    (α.property.comp_homeomorph (.inv _)).smul_right
+  have testContinuous : Continuous (fun y : USign ε ↦ α.val.val y⁻¹) :=
+    (SmoothU.continuous α.val).comp continuous_inv
+  have continuous : Continuous (fun y : USign ε ↦ α.val.val y⁻¹ • F y) :=
     testContinuous.smul hF
   exact continuous.integrable_of_hasCompactSupport support
 
 /-- For continuous F : U(diag ε) → E, the linear map sending a compactly supported smooth α to
 the function g ↦ ∫ α(y⁻¹)F(gy) dy. -/
 @[simps] def smear : Bumps ε →ₗ[ℂ] USign ε → E where
-  toFun α g := ∫ y, α.1.1 y⁻¹ • F (g * y)
+  toFun α g := ∫ y, α.val.val y⁻¹ • F (g * y)
   map_add' := by
     intro α β
     funext g
@@ -69,11 +69,12 @@ the function g ↦ ∫ α(y⁻¹)F(gy) dy. -/
 /-- Derivatives of a convolution fall on the test function: if a curve γ in U(diag ε) has γ'(t)
 = γ(t)X, then `smear` α along γ has derivative at t the value at γ(t) of
 `smear` (Xα), Xα the right derivative. -/
-lemma hasDerivAt_smear {γ : ℝ → USign ε} {t X} (h : HasDerivAt (γ · |>.1.1) ((γ t).1 * X) t) :
+lemma hasDerivAt_smear {γ : ℝ → USign ε} {t X} (h : HasDerivAt (γ · |>.1.1) ((γ t).val * X) t) :
     HasDerivAt (smear F hF α <| γ ·) (smear F hF (bumpDeriv X α) (γ t)) t := by
-  obtain ⟨⟨A, a⟩, ⟨C, c⟩, N, k, m⟩ := α.1.2, h.isBigO_sub.bound, exists_compact_mem_nhds (γ t)
-  obtain ⟨K, n⟩ := α.2.mul k.inv, mem_of_mem_nhds m
-  obtain ⟨L, l⟩ := (contDiff_infty.1 A.2 1).locallyLipschitz.locallyLipschitzOn
+  obtain ⟨⟨A, a⟩, ⟨C, c⟩, N, k, m⟩ := α.val.property, h.isBigO_sub.bound,
+      exists_compact_mem_nhds (γ t)
+  obtain ⟨K, n⟩ := α.property.mul k.inv, mem_of_mem_nhds m
+  obtain ⟨L, l⟩ := (contDiff_infty.1 A.property 1).locallyLipschitz.locallyLipschitzOn
     |>.exists_lipschitzOnWith_of_compact ((K.mul k).image_auto (·.1.1))
   have ⟨i, j⟩ := hasFDerivAt_integral_of_dominated_loc_of_lip' (c.and
     (isClosedEmbedding_U.continuousAt_iff.2 h.continuousAt m)) (by fun_prop) (.congr
@@ -87,11 +88,11 @@ lemma hasDerivAt_smear {γ : ℝ → USign ε} {t X} (h : HasDerivAt (γ · |>.1
         InvMemClass.coe_inv, Units.val_mul, ← sub_smul, norm_smul, mul_assoc] at *
       grw [l.norm_sub_le, ← mul_sub, norm_mul_le, p, mul_comm] <;> exact ⟨_, mul_mem_mul b ‹_›, rfl⟩
     simp [fun x o ↦ image_eq_zero_of_notMem_tsupport (b ⟨y⁻¹ * x, ·, x⁻¹, o, by simp⟩), *])
-    ((K.inv.integrableOn fun y ↦ ‖F y‖ * L * ‖y⁻¹.1.1‖ * C).integrable_indicator
-    K.inv.measurableSet) (.of_forall fun y ↦ (hasDerivAt_curve α.1 (γ := (y⁻¹ * γ ·)) (X := X)
+    ((K.inv.integrableOn fun y ↦ ‖F y‖ * L * ‖y⁻¹.val.val‖ * C).integrable_indicator
+    K.inv.measurableSet) (.of_forall fun y ↦ (hasDerivAt_curve α.val (γ := (y⁻¹ * γ ·)) (X := X)
     (by simp [mul_assoc, h.const_mul])).smul_const (F y))
   have translated (β : Bumps ε) (g : USign ε) :
-      (∫ y, β.1.1 (y⁻¹ * g) • F y) = smear F hF β g := by
+      (∫ y, β.val.val (y⁻¹ * g) • F y) = smear F hF β g := by
     rw [smear_apply, ← integral_mul_left_eq_self _ g]
     congr 1
     funext y
@@ -105,18 +106,18 @@ lemma hasDerivAt_smear {γ : ℝ → USign ε} {t X} (h : HasDerivAt (γ · |>.1
     rw [← translated (bumpDeriv X α) (γ t)]
     apply integral_congr_ae
     exact Filter.Eventually.of_forall fun y ↦ by
-      change (bumpDeriv X α).1.1 (y⁻¹ * γ t) • F y =
-        toSpanSingletonCLE (𝕜 := ℝ) ((rightDeriv ε ℂ X α.1).1 (y⁻¹ * γ t) • F y) 1
+      change (bumpDeriv X α).val.val (y⁻¹ * γ t) • F y =
+        toSpanSingletonCLE (𝕜 := ℝ) ((rightDeriv ε ℂ X α.val).val (y⁻¹ * γ t) • F y) 1
       rw [evaluate]
       rfl
 
-lemma rightDeriv_smear {α : Bumps ε} {f : SmoothU ε E} (e : smear F hF α = f.1) X :
-    smear F hF (bumpDeriv X α) = (rightDeriv ε E X f).1 := by
+lemma rightDeriv_smear {α : Bumps ε} {f : SmoothU ε E} (e : smear F hF α = f.val) X :
+    smear F hF (bumpDeriv X α) = (rightDeriv ε E X f).val := by
   have realDirection (Y : unitaryLie (signMatrix ε)) :
-      smear F hF (bumpDeriv Y α) = (rightDeriv ε E Y f).1 := by
+      smear F hF (bumpDeriv Y α) = (rightDeriv ε E Y f).val := by
     funext g
     have derivative : HasDerivAt (fun s : ℝ ↦ smear F hF α (g * expU (s • Y)))
-        ((rightDeriv ε E Y f).1 g) 0 := by
+        ((rightDeriv ε E Y f).val g) 0 := by
       simpa [e, -smear_apply] using hasDerivAt_rightDeriv_expU f g Y 0
     simpa [-smear_apply] using (hasDerivAt_smear F α hF (hasDerivAt_expU Y g 0)).unique derivative
   rw [eq_unitaryLiePart_add_I_smul ε X]

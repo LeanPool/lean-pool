@@ -120,7 +120,7 @@ lemma flenstedJensen_shift_eq_conj (hg : l.HasGap h) {u} (hu : ∀ i j, ¬(l i <
   have k : 1 - u ∈ _ := mem_blockDiagAlg.2 (by aesop)
   have := flenstedJensen_eq_of_accretive hg (one_mem _) (by simpa) k (by aesop)
   by simp_all [flenstedJensen, conj_weightMinors, mul_comm, mul_assoc,
-    hg.isKDominant_lowestKType.weightMinors_oppBorel_mul hg.neg.1 _ k (by
+    hg.isKDominant_lowestKType.weightMinors_oppBorel_mul hg.neg.injective _ k (by
     simp_all [IsBorelMatrix, BlockTriangular]; grind), diagChar, ← integral_conj]
 
 open Polynomial Lagrange Real Calc MeasureTheory
@@ -130,8 +130,8 @@ open Polynomial Lagrange Real Calc MeasureTheory
 |∏_{j≠k}(x_k−x_j)| such that every real polynomial P of degree < M has X^{M−1}-coefficient
 Σ_k (−1)^k P(x_k)/c_k². -/
 lemma exists_lagrange_weights {M} {x : Fin M → ℤ} (hx : StrictAnti x) : ∃ c : _ → ℝ, (∀ k, 1 ≤ c k ∧
-    c k ^ 2 = (-1) ^ k.1 * ∏ j ∈ univ.erase k, (x k - x j : ℝ)) ∧ ∀ P : ℝ[X], P.degree < M →
-    P.coeff (M - 1) = ∑ k, (-1) ^ k.1 * (P.eval (x k : ℝ) / c k ^ 2) := ⟨_, (⟨·, by
+    c k ^ 2 = (-1) ^ k.val * ∏ j ∈ univ.erase k, (x k - x j : ℝ)) ∧ ∀ P : ℝ[X], P.degree < M →
+    P.coeff (M - 1) = ∑ k, (-1) ^ k.val * (P.eval (x k : ℝ) / c k ^ 2) := ⟨_, (⟨·, by
   simpa [*, mul_div_mul_left, mul_div] using fun P ↦ coeff_eq_sum (s := univ)
     (Int.cast_injective.comp hx.injective).injOn⟩) fun k ↦ (⟨one_le_sqrt.2 ·, sq_sqrt (by grind)⟩)
     (mod_cast by erw [← compl_singleton, ← Ioi_disjUnion_Iio, prod_disjUnion, ← Fin.card_Iio,
@@ -143,14 +143,14 @@ variable {n : _} [Fintype n]
 class SignFrame (J ε : outParam _) where
   /-- The invertible matrix that carries the Hermitian form to signed diagonal form. -/
   p : GL n ℂ
-  gram_eq : p.1ᴴ * J * p.1 = signMatrix ε
+  gram_eq : p.valᴴ * J * p.val = signMatrix ε
 
 variable {ε : _} {A J} {l : @HCParam n ε} [p : SignFrame J ε] [IsHermInvolution J]
 
 /-- The isomorphism of topological groups U(J) → U(diag ε), g ↦ p⁻¹gp, for an invertible p with
 p*Jp = diag(ε). -/
 def frameEquiv : U J ≃ₜ* USign ε :=
-  .mk (U.conj _ p.2).symm
+  .mk (U.conj _ p.gram_eq).symm
     (by
       apply Continuous.subtype_mk
       change Continuous fun g : U J ↦ SignFrame.p⁻¹ * g.val * SignFrame.p
@@ -168,7 +168,7 @@ omit [IsHermInvolution J] in
   Continuous l.psiInFrame := by fun_prop [HCParam.psiInFrame]
 
 lemma measurePreserving_frameEquiv : MeasurePreserving (frameEquiv (p := p)) :=
-  measurePreserving_haarU _ p.1 1 _ (by simp [p.2]) (by tauto)
+  measurePreserving_haarU _ p.p 1 _ (by simp [p.gram_eq]) (by tauto)
 
 lemma integral_comp_frameEquiv {E} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : USign ε → E) :
     ∫ g, f (frameEquiv g) = ∫ g, f g :=
@@ -181,8 +181,9 @@ lemma isIdempotentKernel_psiInFrame [Nonempty n]
     (hg : l.HasLargeGap A) : IsIdempotentKernel (l.formalDegree *
   l.psiInFrame ·) := have h := HCParam.HasLargeGap.isIdempotentKernel_dsKernel hg.neg
   by simpa [dsKernel, formalDegree] using! show IsIdempotentKernel ((-l).dsKernel <| frameEquiv
-    ·) by use by fun_prop, measurePreserving_frameEquiv.integrable_comp_of_integrable h.2 <;>
-    simp [h.4, ← h.3, ← h.5, ← integral_comp_frameEquiv]
+    ·) by use by
+    fun_prop, measurePreserving_frameEquiv.integrable_comp_of_integrable h.integrable <;>
+    simp [h.apply_one_ne_zero, ← h.apply_inv, ← h.convolution_eq, ← integral_comp_frameEquiv]
 
 end
 

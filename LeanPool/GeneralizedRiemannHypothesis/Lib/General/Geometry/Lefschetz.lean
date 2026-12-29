@@ -62,12 +62,13 @@ instance : Nonempty (ReducedClosure F) := (exists_reduced_closure _).elim fun _ 
   ⟨.mk (i ≫ _), homMk i, fun a ↦ homMk _ (by simp [reassoc_of% h]), (ext <| h ·), c, r⟩
 
 lemma ReducedClosure.hom_ext {T} {f g : T ⟶ _} (h : ∀ j, f ≫ C.proj j = g ≫ C.proj j) : f = g :=
-  (mono_of_mono_left _).1 _ _ (Pi.hom_ext _ _ h)
+  (mono_of_mono_left _).right_cancellation _ _ (Pi.hom_ext _ _ h)
 
 lemma ReducedClosure.exists_lift (σ : A → _) (f : ∀ _, _ ⟶ _) (h : ∀ a j, C'.point a ≫ f j =
   F j (σ a)) : ∃ g, (∀ j, g ≫ C.proj j = f j) ∧ ∀ a, C'.point a ≫ g = C.point (σ a) :=
-  have ⟨g, e⟩ := exists_lift_of_dense_preimage _ (lift f).1 (C'.isSeparatingFamily.2.mono
-    (forall_mem_range.2 fun a ↦ ⟨_, congr($((C.4 (σ a)).trans (by aesop : _ = _ ≫ _)).1 _)⟩))
+  have ⟨g, e⟩ := exists_lift_of_dense_preimage _ (lift f).left (C'.isSeparatingFamily.2.mono
+    (forall_mem_range.2 fun a ↦ ⟨_, congr($((C.point_incl (σ a)).trans (by
+    aesop : _ = _ ≫ _)).left _)⟩))
   have G j : homMk g (by simpa using e =≫ hom _) ≫ _ = _ := lift_comp_π f _ ▸ ext (e =≫ _)
   ⟨_, G, fun _ ↦ C.hom_ext (by simp [*])⟩
 
@@ -89,7 +90,7 @@ lemma etale_of_simply_transitive {A B G} [CommRing A] [CommRing.{0} B] [Algebra 
   choose u E using exists_forall_sub_mem_ideal (I := fun g ↦ ker (productMap (σ g).unop (.id ..)))
     (fun _ _ ↦ isCoprime_iff_sup_eq.2 ∘ Not.imp_symm (exists_le_maximal _ · |>.elim fun m ⟨_, _⟩ ↦
     by apply (H _ (.comp (mkₐ _ m) includeRight) (.comp (mkₐ ..) includeLeft)).unique <;>
-      simp_all [Ideal.Quotient.eq, ↓sup_le_iff, IsConcreteLE.le_iff])) (Pi.single 1 1)
+      simp_all [Ideal.Quotient.eq, ↓sup_le_iff, le_iff_mem_imp_mem])) (Pi.single 1 1)
   obtain ⟨_, y, x, ⟨⟩⟩ := exists_sum_tmul_eq u
   have K z : ∑ i, t (z * y i) • x i = z := by simp_all [Algebra.smul_def, t, sum_mul, sum_comm,
     ← linearMap_apply, mul_assoc, ← mul_sum]
@@ -130,25 +131,27 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
     fromSpecStalk_eq ..).trans (map_comp .. ▸ congr(specMap $(lift_comp _)))⟩ : ∃ ψ, specMap ψ ≫ ι =
     specMap (algebraMap R k)), G
   let π := fst Z.hom ι
-  let q := snd c.1 π
-  have C {k} [Field k] y := (charZero_iff (@preimage _ ⟨k⟩ (y ≫ snd Z.hom ι)).1.injective).1
+  let q := snd c.left π
+  have C {k} [Field k] y := (charZero_iff (@preimage _ ⟨k⟩ (y ≫ snd Z.hom ι)).hom'.injective).1
     ψ.charZero
-  have O {X p} (q : X ⟶ _) (h : p ≫ c.1 = q ≫ π) w v (e : q v = q w) : ∃ g,
-    (s g).asHom.1 (p w) = p v :=
+  have O {X p} (q : X ⟶ _) (h : p ≫ c.left = q ≫ π) w v (e : q v = q w) : ∃ g,
+    (s g).asHom.left (p w) = p v :=
     by obtain ⟨t, ⟨⟩, ⟨⟩⟩ := Pullback.exists_preimage_pullback _ _ e
        exact fromSpecResidueField_apply t _ ▸ (@o _ _ (C (fromSpecResidueField _ t ≫ fst .. ≫ q))
     (_ ≫ _ ≫ p) (_ ≫ _ ≫ p) (by grind [condition])).exists.imp fun _ ↦ (congrArg (· default) ·)
   have et {P} [CommRing P] [IsDomain P] [IsIntegrallyClosed P] {A B : CommRingCat} {_ : Algebra P A}
     (_ : Etale P A) {_ : Algebra A B} (_ : Module.Finite A B) [IsReduced B] {p u} [Mono p]
-    (hp : IsPullback p (specOver A B).hom c.1 (u ≫ π)) : Etale A B := ?_
-  · rcases @isReduced_of_isReduced_stalk _ (⟨(fst c.1 π).stalkMap_surjective · |>.forall.2 (by simp
+    (hp : IsPullback p (specOver A B).hom c.left (u ≫ π)) : Etale A B := ?_
+  · rcases @isReduced_of_isReduced_stalk _ (⟨(fst c.left π).stalkMap_surjective · |>.forall.2 (by
+      simp
       [IsNilpotent.map_iff, stalkMap_injective_of_flat])⟩),
       of_finite_preimage_singleton q (q.surjective.forall.2
       (((finite_range _).preimage (fst _ π).injective.injOn).subset <| O _ condition ·))
-    refine e ▸ c.w ▸ (smoothOfRelativeDimension_isStableUnderBaseChange d).1
+    refine e ▸ c.w ▸ (smoothOfRelativeDimension_isStableUnderBaseChange d).of_isPullback
       (.of_right' (.of_hasPullback ..) (.paste_vert (.of_hasPullback ..) (.of_hasPullback ..)))
       (d.zero_add ▸ smoothOfRelativeDimension_comp (hf := ⟨fun x ↦ ?_⟩) ..)
-    choose U _ V h hx e hs using (inferInstance : SmoothOfRelativeDimension d (snd _ ι)).1 (q x)
+    choose U _ V h hx e hs using (inferInstance : SmoothOfRelativeDimension d
+        (snd _ ι)).exists_isStandardSmoothOfRelativeDimension (q x)
     obtain ⟨⟨⟩, r⟩ := U.eq_bot_or_top.resolve_left (·.le (e hx)), h.preimage q
     refine ⟨V, h, q ⁻¹ᵁ V, r, hx, le_rfl,
       etale_iff_isStandardSmoothOfRelativeDimension_zero.1 ?_⟩
@@ -167,8 +170,8 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
       (affine.flip.paste_horiz (.of_hasPullback ..))
   · have L k [CommRing k] [Algebra A k] y hy : ∃ χ : B →ₐ[A] k, specMap χ ≫ p = y :=
       (specOver.map_bijective.2
-      (homMk _ (hp.lift_snd y _ hy))).imp fun _ e ↦ by simpa using! congr($e.1 ≫ p)
-    choose a h0 using fun g ↦ L B (p ≫ (s g).asHom.1) (by simp [← comp_left, b, hp.w])
+      (homMk _ (hp.lift_snd y _ hy))).imp fun _ e ↦ by simpa using! congr($(e).left ≫ p)
+    choose a h0 using fun g ↦ L B (p ≫ (s g).asHom.left) (by simp [← comp_left, b, hp.w])
     let F := FractionRing P
     let N := A ⊗[P] F
     obtain ⟨h1, hm⟩ := h0 1, (h0 <| · * ·), fun {k} [Field k] [Algebra A k] ↦
@@ -183,9 +186,9 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
       cancel_mono, Spec.map_inj, CommRingCat.hom_comp, coe_comp, Function.comp_apply,
       Category.assoc]
       at h1 hm H
-    let Ω (m : MaximalSpectrum N) := AlgebraicClosure (_ ⧸ m.1)
+    let Ω (m : MaximalSpectrum N) := AlgebraicClosure (_ ⧸ m.asIdeal)
     have inj := ((equivPi _).injective_comp _).2 (.piMap (Ω · |> algebraMap _ |>.injective))
-    let χ := AlgHom.pi fun m ↦ (L (Ω m) _ (exists_point_over _ (hc.1 _)).choose_spec).choose
+    let χ := AlgHom.pi fun m ↦ (L (Ω m) _ (exists_point_over _ (hc.surj _)).choose_spec).choose
     have hA := χ.comp_algebraMap ▸ @id (Injective (algebraMap ..)) (inj.comp
       (includeLeft_injective (S := P) (IsFractionRing.injective ..)))
     refine etale_of_simply_transitive (.of_comp (f := χ) hA) ⟨⟨(⟨a ·⟩), congr(⟨$(AlgHom.ext h1)⟩)⟩,
@@ -200,7 +203,7 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
     use x, sub_eq_zero.1 (nilpotent_iff_mem_prime.2 fun q i ↦ (exists_ideal_over_prime_of_isIntegral
       (q.under A) (ker χ) (comap_bot_le_of_injective _ hA)).elim fun Q ⟨hQ, j, e⟩ ↦ (O (_ ≫ u) hp.w
       ⟨Q, j⟩ ⟨q, i⟩ congr(u ⟨$e.symm, _⟩)).elim fun g e ↦ congr($(p.injective (congr($(h0 g) _
-      ).trans e)).1).le (hQ (by erw [map_sub, hb]; simpa))).eq_zero
+      ).trans e)).asIdeal).le (hQ (by erw [map_sub, hb]; simpa))).eq_zero
 
 open NumberField Matrix Polynomial LinearMap Nat ModuliPoint QuotientAddGroup
 variable {E} [Field E] [CMBase E] {d₀ n} [Fintype n] [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν} {R :
@@ -227,9 +230,9 @@ for all α, then `IsNullHecke` holds for b in weight h. -/
 lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _ ℂ 𝔑} {h}
   (hF : ∀ᶠ i in .atTop, ∀ α, IsNullFamily (X.leg i ⟦·.out⟧ ≫ X.m α) (heckeCosetFn b) X.d h) :
   IsNullHecke ν h b := fun hr α ↦ let f := heckeCosetFn b
-  have o (c : f.support) := heckeAlgebra.mem_GUPlus_of_ne_zero (by aesop : f c.1.out ≠ 0)
+  have o (c : f.support) := heckeAlgebra.mem_GUPlus_of_ne_zero (by aesop : f c.val.out ≠ 0)
   (hF.and (.all (X.eventually_translate ∅ <| o ·))).exists.elim fun i ⟨hF, ok⟩ ↦ by
-  let B (z : GL n E) j := 1 - (2 * α j).val • z.1
+  let B (z : GL n E) j := 1 - (2 * α j).val • z.val
   let L x z j := (frameLattice x).comap (realVecAction (B z j)).toAddMonoidHom
   let Q x z j := _ ⧸ (frameLattice x).addSubgroupOf (L x z j)
   have hd {x z} (h : f (γ z x) ≠ 0) j : frameLattice x ≤ L x z j ∧ (B z j).det ≠ 0 ∧
@@ -239,17 +242,18 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
     choose q hq using X.point_surjective i
     obtain ⟨hF, g⟩ := hF _ _, X.covering i
     extract_lets S at hF
-    have ra c {p} z : (act p ⟨_, o c⟩ (2 * α)).IsLevelIso (levelGU _ 𝔑) z p ↔ γ z p.x = c.1 ∧
+    have ra c {p} z : (act p ⟨_, o c⟩ (2 * α)).IsLevelIso (levelGU _ 𝔑) z p ↔ γ z p.x = c.val ∧
       ratConj
       z p.reflection = p.reflection ∧ ∀ j, p.P j ∈ L p.x z j := by simp +zetaDelta [act,
                         sub_mem_comm_iff, Quotient.mk_eq_iff_out.trans QuotientGroup.leftRel_apply]
     have e c y := by simpa only [*, ← point_leg] using
       (X.point_eq_iff i _ (q y)).trans (exists_congr (ra c))
     choose! r hs un using fun s (h : s ∈ S) ↦ (((e ..).1 h.symm).elim fun z ⟨e, H⟩ ↦
-      ((isReflection_eigenReflection (hr (e ▸ (f.3 _).1 s.1.2))).2 _ (ModuliPoint.isReflection _)
+      ((isReflection_eigenReflection (hr (e ▸ (f.mem_support_toFun _).1 s.1.property))).2 _
+          (ModuliPoint.isReflection _)
       H.1).elim fun μ U ↦ ⟨(z, μ), by grind, fun t a ↦ by grind
       [mul_inv_eq_one.1 (hN.2 (isSignedFrame _) (by simpa [← a.2, QuotientGroup.eq] using e)
-      (by simpa [a.1.2] using H.1))]⟩ : ∃! t, Fx (q s.2.1) t ∧ γ t.1 (q s.2.1).x = s.1.1)
+      (by simpa [a.1.2] using H.1))]⟩ : ∃! t, Fx (q s.2.down) t ∧ γ t.1 (q s.2.down).x = s.1.val)
     let cl := Quotient.mk (MulAction.orbitRel (GL n E) (MarkedTriple (levelGU n 𝔑) n))
     have fix {p q z t} (hz : p.IsLevelIso _ z q) (h : Fx p t) : Fx q (z * t.1 * z⁻¹, t.2) :=
       have k := heckeAlgebra.heckeCosetFn_conj hz.mem_level ▸ by simpa using h.1
@@ -260,16 +264,16 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
       q.IsLevelIso (levelGU _ 𝔑) w {p with P j := realVecAction w (q.P j)} ∧ (w * s.1 * w⁻¹, s.2) =
       t := Quotient.eq.trans (exists_congr fun w ↦ Prod.ext_iff.trans (.symm (and_congr_left fun e ↦
       .trans (by simp [hs.2, h.2, ← e]) (QuotientGroup.eq.symm.trans comm))))
-    have hc {p z δ} (e : X.point i p ≫ _ = z) := g.1 δ ▸ (reassoc_of% e) _
-    have bij p {t} (h : Fx p t) : {s ∈ S | cl ((q s.2.1).x, r s) = cl (p.x, t)}.BijOn (·.2.1)
+    have hc {p z δ} (e : X.point i p ≫ _ = z) := g.comp_eq δ ▸ (reassoc_of% e) _
+    have bij p {t} (h : Fx p t) : {s ∈ S | cl ((q s.2.down).x, r s) = cl (p.x, t)}.BijOn (·.2.1)
       (.range
       fun u : (∀ j, Q p.x t.1 j) × _ ↦
         X.point i {p with P j := (u.1 j).out} ≫ (X.deck i u.2).asHom) :=
       ⟨fun s ⟨m, a⟩ ↦ ((H h (hs s m).1).1 a.symm).elim fun w ⟨R, e⟩ ↦ let u j : Q .. := ⟦⟨_, (e
       ▸ fix
-      R (hs s m).1).2.2 j⟩⟧; (g.3 ℂ _ _ congr($((hq _ ▸ (X.point_eq_iff i _ {p with P j :=
+      R (hs s m).1).2.2 j⟩⟧; (g.torsor ℂ _ _ congr($((hq _ ▸ (X.point_eq_iff i _ {p with P j :=
         (u j).out}).2 ⟨w, R.mem_level, R.reflection_eq, (eq_iff_sub_mem.1 <| u
-        · |>.out_eq.symm :)⟩ :).symm).1)).exists.imp' (u, ·) fun _ _ ↦ by ext; tauto,
+        · |>.out_eq.symm :)⟩ :).symm).left)).exists.imp' (u, ·) fun _ _ ↦ by ext; tauto,
             fun ⟨c, ⟨y⟩⟩ a ⟨c', ⟨_⟩⟩ b E ↦ by
       cases E
       obtain ⟨w, R, e⟩ := (H (hs _ b.1).1 (hs _ a.1).1).1 (b.2.trans a.2.symm)
@@ -278,19 +282,19 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
       exact Subtype.ext ((hs _ a.1).2.symm.trans (.trans (by simp [← e]) (hs _ b.1).2)),
         fun y ⟨P, E⟩ ↦
       ((point_eq_iff ..).1 (hc (hq y ▸ E :))).elim fun w R ↦ have a := fix R ⟨h.1, by simp [h.2]⟩
-      have m := ((e ⟨_, (f.3 _).2 a.1⟩ y).2 ⟨_, rfl, by simp [a.2], a.2.2⟩).symm
+      have m := ((e ⟨_, (f.mem_support_toFun _).2 a.1⟩ y).2 ⟨_, rfl, by simp [a.2], a.2.2⟩).symm
       ⟨⟨_, ⟨y⟩⟩, ⟨m,
         un ⟨_, ⟨y⟩⟩ m _ ⟨a, rfl⟩ ▸ (H a h).2 ⟨w, ⟨R.mem_level, R.reflection_eq, by simp⟩,
       rfl⟩⟩, rfl⟩⟩
     have hP {p t} (h : Fx p t) :
-        (localTerm (2 * α) t.1.1.charpoly t.2).eval 1 = Nat.card (∀ j, Q p.x t.1 j) := by simp
+        (localTerm (2 * α) t.1.val.charpoly t.2).eval 1 = Nat.card (∀ j, Q p.x t.1 j) := by simp
       [hd h.1, B, lieRoots, apply_ite, RingHom.map_det, localTerm,
       (numberedRoots ..).injective]
     obtain ⟨fS, sum⟩ := hF _ (hs · · |>.elim fun h k ↦ ⟨hq _ ▸ X.tangent i _ _ _ _ _ (ok _).1
       (hr h.1)
       h.2.1 ((ra ..).2 ⟨k, by simp [h.2]⟩), by simp [hP h, hd h.1]⟩)
     have sup {w : E[X] → n → ℂ} :
-        (countTerm True b w).support ⊆ (fun s ↦ cl ((q s.2.1).x, r s)) '' S := by
+        (countTerm True b w).support ⊆ (fun s ↦ cl ((q s.2.down).x, r s)) '' S := by
       intro c hc
       obtain ⟨h₂, h₃⟩ := (ite_ne_right_iff.1 hc).imp_right left_ne_zero_of_mul
       obtain ⟨pt, hp, _⟩ :=
@@ -308,17 +312,18 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
         funext (Quotient.out_equiv_out
         |>.1 <| by simpa [leftRel_apply, neg_add_eq_sub, hN.2 (isSignedFrame _) R.mem_level
                      R.reflection_eq] using! R.sub_mem_lattice ·) : v = u)
-      simpa using (g.3 ℂ _ _ congr($(hc e).1)).unique congr($e.1) rfl))
+      simpa using (g.torsor ℂ _ _ congr($(hc e).left)).unique congr($(e).left) rfl))
   · let F := (realVecAction (B z j)).restrictScalars ℂ
-    let G := 1 + -2 • ((realVecAction ((α j).1 • z.1)).restrictScalars ℤ).restrict fun _ ↦
+    let G := 1 + -2 • ((realVecAction ((α j).val • z.val)).restrictScalars ℤ).restrict fun _ ↦
       realVecAction_mem_frameLattice (by
       simpa using! mul_mem (coe_mem_Ô _) <| (heckeAlgebra.mem_GUPlus_of_ne_zero h).2 · ·)
-    have hG y : F y.1 = G y := by simp +zetaDelta [mul_smul, map_ofNat]; rfl
+    have hG y : F y.val = G y := by simp +zetaDelta [mul_smul, map_ofNat]; rfl
     have hf := let c := Module.finBasis ..; show (F.restrictScalars ℝ).det = (G.toMatrix c c).det by
       simp [det_apply', hG, ← det_toMatrix (c.ofZLatticeBasis ℝ), toMatrix_apply].trans_ne (by
       rw [Int.cast_ne_zero, map_add, toMatrix_one, map_smul, det_one_add_smul]; omega)
-    obtain ⟨le, dL⟩ := (hG ⟨·, ·⟩ ▸ (G _).2), show F.det = _ by erw [det_restrictScalars,
-      det_toLin', ← cmEmbedding.map_det, det_pi (LinearMap.mul ℂ ℂ <| Φ · _)]
+    obtain ⟨le, dL⟩ := (hG ⟨·, ·⟩ ▸ (G _).2), show F.det = _ by
+      erw [det_restrictScalars, det_mulVecLin, ← cmEmbedding.map_det,
+        det_pi (LinearMap.mul ℂ ℂ <| Φ · _)]
     exact ⟨le, (hf <| by simp [det_restrictScalars, dL, ·]), (relIndex_comap_lattice le
       (equivOfDetNeZero _ hf).injective).trans (by simp [dL, prod_embeddings_eq_prod_pairs])⟩
 

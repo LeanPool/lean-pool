@@ -46,8 +46,8 @@ lemma ThetaTorus.hasGoodReduction_and_val_card_eq_one {E} [Field E] [CMBase E] {
     coe_star_ringOfIntegers, map_star_complex, RCLike.star_def] at hr hT tn n
   let H := (2⁻¹ : ℂ) • (x.B + x.B.pullForm (Complex.I • 1))
   have : riemannForm H = x.B.riemannForm := by ext; simp [riemannForm, H, re_symm]; ring
-  use ⟨x.hasGoodReduction_trivial.1, by grind [dualLattice_periodLattice,
-    card_nsmul_mem_periodLattice], hr, x.hasGoodReduction_trivial.4,
+  use ⟨x.hasGoodReduction_trivial.toIsAmpleType, by grind [dualLattice_periodLattice,
+    card_nsmul_mem_periodLattice], hr, x.hasGoodReduction_trivial.one_lt,
     hasMultiplicativeNorm_of_expanding (B := H) ⟨x.intAction_mem_periodLattice, fun y z ↦ by
     simpa [H, Complex.ext_iff, re_symm, add_comm] using x.re_symm (Complex.I • y) (Complex.I • _),
     (by simpa [H, riemannForm, field] using x.isPosRiemann.1 · ·), by simp [H, ← adjoint],
@@ -58,16 +58,17 @@ lemma ThetaTorus.hasGoodReduction_and_val_card_eq_one {E} [Field E] [CMBase E] {
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
         MonoidHom.coe_ofClass, continuous_clm_apply, IsPeriodMap.complexMul_apply_apply]
       fun_prop) _ _
-    x.isPeriodMap.complexMul.2).frequently (Metric.nhds_basis_ball.frequently_iff.2 fun r r0 ↦
+    x.isPeriodMap.complexMul.map_zero').frequently (Metric.nhds_basis_ball.frequently_iff.2 fun r
+    r0 ↦
     have ⟨a, ⟨k, ha⟩, nu, A⟩ := exists_pow_eq_span_inv_lt w.one_lt_q r0
     have K {y} h := mem_span_singleton.1 (ha.le (pow_mem_pow (x := y) h k))
     have h σ {y} h (e : v (σ y.val) = 1) := (@K y h).elim fun c k ↦
-      have I c := (integers (v.comap σ)).mem_of_integral c.2.tower_top
+      have I c := (integers (v.comap σ)).mem_of_integral c.property.tower_top
       eq_one_of_one_le_mul_left (a := v (σ a)) (I a) (I c) (by simp [← map_mul, ← k, e])
     ⟨(Φ · (star a))⁻¹, by simp [pi_norm_lt_iff, *], star a,
       k, by simp [intAction, ← x.Q.eq_symm_apply,
       funext_iff, (by aesop : a ≠ 0)], by simpa, by grw [star_star, ← starRingAut_apply, K q]; simp
-      [cb.symm.pow], by simpa using map_dvd starRingAut (K pw'), x.4.rec fun ε _ ↦ by
+      [cb.symm.pow], by simpa using map_dvd starRingAut (K pw'), x.exists_std_equiv.rec fun ε _ ↦ by
     simpa [← det_conj _ ε, det_prodMap, piMap, det_pi, h _ q, *, h _ tw, Subtype.forall'.1
       D.emb_beta_eq_of_ne] using .inl (h (star _) q (by simpa))⟩))⟩
 

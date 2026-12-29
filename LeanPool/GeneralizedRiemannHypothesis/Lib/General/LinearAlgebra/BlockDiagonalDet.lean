@@ -26,13 +26,13 @@ variable {n} [Fintype.{0} n] {ε} (σ) (g : @USign n _ ε)
 lemma norm_det_blockDiagPart : ‖(blockDiagPart ε g).det‖ = ‖principalMinor g (ε · =
   σ)‖ ^ 2 := by rw [twoBlockTriangular_det₀ _ (ε · =
   σ), (_ : _ * _ = principalMinor g (ε · = σ) * principalMinor g (ε · ≠ σ)),
-  principalMinor_compl] <;> congr 2 <;> aesop (add simp [blockDiagPart, toSquareBlockProp, sq])
+  principalMinor_compl] <;> congr 2 <;> aesop (add simp [blockDiagPart, sq])
 
 @[simp] lemma U.principalMinor_sign_ne_zero : principalMinor g (ε · = σ) ≠ 0 :=
   (by simpa [·] using norm_det_blockDiagPart σ g)
 
 lemma sq_le_norm_det_blockDiagPart [Nonempty n] :
-  (‖g.1.1‖ / 2) ^ 2 ≤ ‖(blockDiagPart ε g).det‖ := by
+  (‖g.val.val‖ / 2) ^ 2 ≤ ‖(blockDiagPart ε g).det‖ := by
   have ⟨k, z, hz, _⟩ := exists_polar g
   have := (cosh_log <| hz.eigenvalues_pos ·)
   have block : blockDiagPart ε z = hz.1.cfc fun x ↦ 2⁻¹ * (x + x⁻¹) := by
@@ -46,7 +46,7 @@ lemma sq_le_norm_det_blockDiagPart [Nonempty n] :
     U.norm_det, norm_prod, norm_real, norm_mul, _root_.norm_inv, Real.norm_ofNat,
     norm_eq_abs, one_mul, ge_iff_le]
   have ⟨⟨i, _⟩, j, _⟩ := hz.1.spectrum_real_eq_range_eigenvalues ▸ And.intro
-    (norm_mem_spectrum_of_nonneg z.1.1) (spectrum.inv₀_mem (norm_inv z ▸
+    (norm_mem_spectrum_of_nonneg z.val.val) (spectrum.inv₀_mem (norm_inv z ▸
     norm_mem_spectrum_of_nonneg _ (CFC.inv_nonneg_of_nonneg _)))
   grw [← subset_univ {i, j}, (by simp : ∀ a, ‖a‖ ≤ ‖a‖ + ‖a‖⁻¹)] <;> grind [one_le_cosh, sq]
 

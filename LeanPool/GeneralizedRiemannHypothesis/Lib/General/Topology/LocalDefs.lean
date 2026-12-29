@@ -43,7 +43,8 @@ lemma schwartzBruhat.isLocallyConstant_curry (h : φ ∈ schwartzBruhat s) (f : 
   simp) (hf : Continuous ↿f := by fun_prop) (hg : Continuous ↿g := by fun_prop) : IsLocallyConstant
   fun γ y ↦ φ (f γ y) := (IsLocallyConstant.iff_exists_open _).2 fun k ↦ let : UniformSpace ℂ := ⊥
   (exists_nhds_square (ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.1
-  ((ContinuousMap.comp ⟨_, h.1.continuous⟩ (.mk fun ((a, b), x) ↦ f a (g b x))).curry.2.tendsto (k,
+  ((ContinuousMap.comp ⟨_, h.1.continuous⟩ (.mk fun ((a, b), x) ↦
+  f a (g b x))).curry.continuous_toFun.tendsto (k,
   k)) _ h.2.1 _ .rfl)).imp (by simp [Set.subset_def]; grind [subset_tsupport φ, Function.support])
 
 open MeasureTheory
@@ -69,7 +70,7 @@ class SemilocalField F extends CommRing F, TopologicalSpace F, MeasureSpace F, I
   isCompact_O : @IsCompact F _ O
   volume_O : volume O = 1
   isOpen_O : _root_.IsOpen O.carrier
-  unif_nilpotent : IsTopologicallyNilpotent ϖ.1
+  unif_nilpotent : IsTopologicallyNilpotent ϖ.val
   valPair : IsValuationPair O
 
 variable [V : SemilocalField F] (χ : MulChar F ℂ)
@@ -92,13 +93,13 @@ class TameLocalChar where
   /-- The primitive character of the residue ring that induces the inverse character on O. -/
   resChar : MulChar ResidueRing ℂ
   reduction_spec : (⇑reduction).Surjective ∧ ∀ x, reduction x = 0 ↔
-    SemilocalField.ϖ⁻¹.1 * x.1 ∈ SemilocalField.O
-  resChar_spec : IsPrimitiveMulChar resChar ∧ ∀ x, invOnUnits χ x.1 = resChar (reduction x)
+    SemilocalField.ϖ⁻¹.val * x.val ∈ SemilocalField.O
+  resChar_spec : IsPrimitiveMulChar resChar ∧ ∀ x, invOnUnits χ x.val = resChar (reduction x)
 
 attribute [instance_reducible, instance] TameLocalChar.commRing
 attribute [instance] TameLocalChar.finite
 
-lemma isIntegralUnit_iff_isUnit {u : V.O} : IsIntegralUnit u.1 ↔
+lemma isIntegralUnit_iff_isUnit {u : V.O} : IsIntegralUnit u.val ↔
   IsUnit u := by simp [isUnit_iff_exists_inv', Subtype.ext_iff]
 
 /-- The additive character ψ has conductor O: ψ is trivial on tO exactly when t lies in O. -/

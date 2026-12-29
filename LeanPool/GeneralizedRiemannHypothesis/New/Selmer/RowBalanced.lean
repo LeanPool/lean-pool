@@ -54,17 +54,18 @@ lemma IsColumn.eq_one_of_mem_inertiaAbove {t S R} (h : IsColumn (n := n) D t τ 
 crystalline, crystalline unless w ∣ g; if w ∣ g, inertial s is killed by each Q vanishing,
 for every R' ∈ 𝓡, at the roots of some polynomial killing s on R'. -/
 lemma inClass_of_isLatticeIn {R t S} w {𝓡 : _ → Prop} (h : IsColumn D t τ S R) (m : 𝓡 R) :
-  let v := matrixLattice (u.comp (decompGroup _ (placeOver w.1)).subtype)
+  let v := matrixLattice (u.comp (decompGroup _ (placeOver w.val)).subtype)
   let J g := τ (complexEmbOf ((localChart ℓ _ w).e.comp (algebraMap ..)) g)
   IsLatticeIn R u → (∀ g, HasJumps v.ρ (coeffEmb O g) (J g)) ∧ InClass (⨅ _ : ↑w ∈ placesAboveG
-    D, ⊥) (fun s Q ↦ w.1 ∈ placesAboveG D ∧ ∀ R, 𝓡 R → ∃ P, PolyKillsAt R (placeOver w.1) s.1 P ∧
+    D, ⊥) (fun s Q ↦ w.val ∈ placesAboveG D ∧ ∀ R, 𝓡 R → ∃ P,
+    PolyKillsAt R (placeOver w.val) s.val P ∧
     ∀ y, P.IsRoot y → Q.aeval y = 0) (toFinset ∘ J ∘ surjInv coeffEmb_surjective) v := by
-  let ⟨⟨_, c⟩, d, z⟩ := h.local_conditions _ (by simp) w.1.isPlaceOver_placeOver
+  let ⟨⟨_, c⟩, d, z⟩ := h.local_conditions _ (by simp) w.val.isPlaceOver_placeOver
   intro v J ⟨P, hP⟩
   let L := P.toLin.toLinearEquiv
-  let F := L.1.restrictScalars _ ∘ₗ O.1.val.toLinearMap.compLeft n
+  let F := L.toLinearMap.restrictScalars _ ∘ₗ O.val.val.toLinearMap.compLeft n
   have hf g x : F (v.ρ g x) = decompRep R _ g (F x) := congr(L $(funext
-    (O.1.val.1.map_mulVec _ x))).trans (hP g ▸ by simp [L, F, mul_assoc]; rfl)
+    (O.val.val.toRingHom.map_mulVec _ x))).trans (hP g ▸ by simp [L, F, mul_assoc]; rfl)
   suffices _ from ⟨this,
     .of_jointly_injective le_sup_left (by by_cases ↑w ∈ placesAboveG D <;> simp [*, (z _).2]) _
     (fun _ ↦ .of_forall hf) ?I, by simp [← count_ne_zero, ← this .., surjInv_eq], fun s Q k hs ↦
@@ -73,7 +74,7 @@ lemma inClass_of_isLatticeIn {R t S} w {𝓡 : _ → Prop} (h : IsColumn D t τ 
     ((((mapClusterPt_one_atTop_pow _).frequently (mem_comap'.1 c.eventually_linearFrob_eq_one)).mono
     (by simpa [← linearFrob_pow c hs ·] using · (map_pow ..) (hs.pow _))).forall_exists_of_atTop 1)
     (a.2 hs).2 (by simpa [eval_map])⟩) rfl fun () _ _ ↦ L.map_smul ..⟩
-  on_goal 2 => intro g _; rw [coeffEmb, ← jump_baseChange ⟨F.1, fun _ _ ↦ L.map_smul
+  on_goal 2 => intro g _; rw [coeffEmb, ← jump_baseChange ⟨F.toAddHom, fun _ _ ↦ L.map_smul
     ..⟩ (basisFun ..) ((basisFun ..).map L) (fun _ ↦ congr(L $(by ext; simp [apply_ite])))
     (.of_forall hf), ← @d _ _ g]
   all_goals simp [F, v, J, funext_iff]; tauto
@@ -143,8 +144,9 @@ lemma IsRow.eventually_isBalanced {t J R w} (r : IsRow D t J R) (hG : D.IsChosen
   ≤ 10 * D.f * Fintype.card n * crudeUnit ℓ D ∧ IsBalanced ℓ h.toFinset u (crysRels u) γ β M := by
   filter_upwards [r.span_and_scalar, eventually_exists_isLatticeIn r.continuous] with O hs ⟨u, hu⟩
   obtain ⟨⟨hs, g, l, α, c, hg⟩, ⟨Φ, I, f, d⟩, ⟨i⟩, S, ⟨⟨a, b⟩⟩, h2, g₀, o, y, q, hy⟩ := hs u hu,
-    hu.exists_algHom, card_pos_iff.1 r.2.1.1, Set.union_sdiff_left ▸ h.sdiff, r.2,
-    sum_mono r.card_neg_le, r.5
+    hu.exists_algHom, card_pos_iff.1 r.toIsRowType.rank_mem.1, Set.union_sdiff_left ▸ h.sdiff,
+        r.toIsRowType,
+    sum_mono r.card_neg_le, r.exists_scalar_inertia
   cases by simpa [q] using congr($(hu.choose_spec g₀) i i)
   replace q : u _ = u _ .. • 1 := I (by simpa [f])
   have Y j h := (O.isUnit_iff_norm_eq_one (_ ^ j - 1)).2 (by simpa using hy 0 j h)

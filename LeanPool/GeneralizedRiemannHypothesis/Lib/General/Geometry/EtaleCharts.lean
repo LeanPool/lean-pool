@@ -35,7 +35,7 @@ instance [IsSepFunctor X] [IsSepFunctor Y] : IsSepFunctor (X ⊗ Y) := ⟨fun _ 
 abbrev CommAlg.toAway (g : A) := ofHom (IsScalarTower.toAlgHom k A (Localization.Away g))
 
 lemma CommAlg.exists_toAway_comp_iff g (φ : A ⟶ B) : (∃ χ, toAway g ≫ χ = φ) ↔ IsUnit (φ g) :=
-  ⟨fun ⟨χ, e⟩ ↦ e ▸ (algebraMap_isUnit g).map χ.1, (⟨ofHom <| liftAlgHom _ ·, by aesop⟩)⟩
+  ⟨fun ⟨χ, e⟩ ↦ e ▸ (algebraMap_isUnit g).map χ.hom', (⟨ofHom <| liftAlgHom _ ·, by aesop⟩)⟩
 
 lemma EtaleChart.point_mem_locus : a.point ∈ a.locus _ := ⟨_, X.map_id_apply ..⟩
 
@@ -65,7 +65,7 @@ lemma EtaleChart.isOpenSub_of_le_locus {V} (h : V ≤ a.locus) (o : IsOpenSub (V
       by aesop⟩
 
 /-- The ring homomorphism k[X_i] → R sending X_i to x_i. -/
-abbrev polyEval := (aeval (R := k) x).1
+abbrev polyEval := (aeval (R := k) x).toRingHom
 
 /-- The ring of a chart a as an algebra over the polynomial ring k[X_1, …, X_d], with X_i sent
 to the i-th coordinate of a. -/
@@ -85,17 +85,18 @@ lemma etale_polyEval_iff [FiniteType k R] : (polyEval x).Etale ↔ ∀ ⦃A B⦄
   (∀ i, π (b i) = ζ (x i)) → ∃! s, s ≫ π = ζ ∧ ∀ i, s (x i) = b i := have E := aeval_X x
   ⟨fun v A B π ⟨l, h⟩ ζ b hb ↦ by
   algebraize [polyEval x, polyEval b, polyEval (π ∘ b)]
-  have e := FormallySmooth.liftOfSurjective_apply ⟨_, (funext hb ▸ comp_aeval_apply _ ζ.1 :)⟩
+  have e := FormallySmooth.liftOfSurjective_apply ⟨_, (funext hb ▸ comp_aeval_apply _ ζ.hom' :)⟩
     ⟨_, comp_aeval_apply _ _⟩ l ⟨2, h⟩
   exact ⟨ofHom (.restrictScalars ..), ⟨hom_ext (ext e), (by erw [← E ·, AlgHom.commutes, aeval_X])⟩,
     fun t ⟨p, q⟩ ↦ congr(ofHom ⟨$(ext' _ ⟨2, h⟩ ⟨_, (funext q ▸ comp_aeval_apply _ _ :)⟩ _
     (e · ▸ congr($p _))), _⟩)⟩, fun h ↦ let := (polyEval x).toAlgebra
     ⟨.iff_comp_bijective.2 fun _ _ j I i ↦ .of_existsUnique _ fun ζ ↦ by
-  algebraize [j.2.comp C]
+  algebraize [j.algebraMap.comp C]
   exact (h (ofHom (mkₐ ..)) ⟨exists_rep, I.mk_ker ▸ i⟩ (ofHom (.restrictScalars ..)) _
-    (E · ▸ (ζ.2 _).symm)).elim fun s ⟨c, _⟩ H ↦ ⟨⟨_, AlgHom.congr_fun (by aesop : s.1.comp (aeval x)
-    = algHom ..)⟩, congr(⟨$c.1, _⟩), fun t _ ↦ congr(⟨$(H (ofHom (.restrictScalars ..)) ⟨by
-    bound, (E · ▸ t.2 _)⟩).1, _⟩)⟩, .of_finiteType.1 (.of_restrictScalars_finiteType k ..)⟩⟩
+    (E · ▸ (ζ.commutes' _).symm)).elim fun s ⟨c, _⟩ H ↦ ⟨⟨_, AlgHom.congr_fun (by
+    aesop : s.hom'.comp (aeval x)
+    = algHom ..)⟩, congr(⟨$(c).hom', _⟩), fun t _ ↦ congr(⟨$(H (ofHom (.restrictScalars ..)) ⟨by
+    bound, (E · ▸ t.2 _)⟩).hom', _⟩)⟩, .of_finiteType.1 (.of_restrictScalars_finiteType k ..)⟩⟩
 
 lemma EtaleChart.lift_unique {π : B ⟶ A} (h : IsSquareZero π) {s t} (e : s ≫ π = t ≫ π) (H : ∀ i,
   s (a.coordinate i) = t (a.coordinate i)) :
@@ -117,7 +118,7 @@ the point and coordinates of a. -/
   a.restrict (φ := CommAlg.toAway g) rfl (fun _ _ _ e ↦ by
     ext
     congrm $(a.eq_comp_of_map_point_eq _ ((map_comp_apply ..).trans e)) _) (a.isOpenSub_of_le_locus
-  (fun | _, _, ⟨_, rfl⟩ => a.locus.2 _ ⟨_, rfl⟩) fun
+  (fun | _, _, ⟨_, rfl⟩ => a.locus.map _ ⟨_, rfl⟩) fun
     | B, ⟨_, ⟨aPoint⟩, rfl⟩ =>
       let α : a.R ⟶ B := aPoint
       ⟨span {α g}, fun _ φ ↦ ULift.exists.trans (by
@@ -138,7 +139,8 @@ fields, and x ∈ U(A) with A a field, then x lies in a chart of dimension d con
 lemma IsOpenSub.exists_chart_le {U x} (o : IsOpenSub U) (l : IsField A) [IsChartCovered d X] (m :
   x ∈ U A) : ∃ a : EtaleChart d X, x ∈ a.locus A ∧ a.point ∈ U _ := (IsChartCovered.exists_chart _ l
   x).rec fun _ ⟨_, e⟩ ↦ (o.exists_basicOpen _ _ l (e ▸ m)).imp' _ fun f ⟨h, H⟩ ↦ ⟨e ▸
-  (mem_locus_away ..).2 ((l.3 h).rec .of_mul_eq_one), H _ (CommAlg.toAway f) (algebraMap_isUnit f)⟩
+  (mem_locus_away ..).2 ((l.mul_inv_cancel h).rec .of_mul_eq_one),
+  H _ (CommAlg.toAway f) (algebraMap_isUnit f)⟩
 
 /-- For commutative k-algebras A and B, the k-algebra map A → A ⊗_k B, a ↦ a ⊗ 1, as a morphism
 in `CommAlg` k. -/
@@ -150,12 +152,12 @@ abbrev tensorInr : B ⟶ of k (A ⊗[k] B) := ofHom includeRight
 
 omit [IsNoetherianRing k] in
 lemma existsUnique_tensor_desc (φ : A ⟶ R) (ψ : B ⟶ R) : ∃! χ, tensorInl ≫ χ = φ ∧ tensorInr ≫ χ =
-  ψ := ⟨ofHom (productMap φ.1 ψ.1), by aesop⟩
+  ψ := ⟨ofHom (productMap φ.hom' ψ.hom'), by aesop⟩
 
 omit [IsNoetherianRing k] in
 lemma range_pointMap_prod : .range (pointMap (X.map tensorInl a.point, Y.map tensorInr b.point)) =
   a.locus.preimage (fst ..) ⊓ b.locus.preimage (snd ..) :=
-  le_antisymm (fun | _, _, ⟨_, rfl⟩ => ⟨a.locus.2 _ ⟨_, rfl⟩, b.locus.2 _ ⟨_, rfl⟩⟩)
+  le_antisymm (fun | _, _, ⟨_, rfl⟩ => ⟨a.locus.map _ ⟨_, rfl⟩, b.locus.map _ ⟨_, rfl⟩⟩)
   (by rintro _ ⟨⟩ ⟨⟨⟨⟩, ⟨⟩⟩, ⟨⟩, ⟨⟩⟩; exact (existsUnique_tensor_desc ‹_› ‹_›).imp' .up (by aesop))
 
 /-- For charts a of X and b of Y, the chart of X×Y on the tensor product of their rings, with
@@ -172,7 +174,7 @@ def EtaleChart.prod := mk _ _
   ⟨rfl, rfl⟩) (range_pointMap_prod a _ ▸ (a.isOpenSub.preimage _).inf (b.isOpenSub.preimage _))
 
 instance HasAtlas.isChartCovered [h : HasAtlas d X] : IsChartCovered d X :=
-  ⟨by choose _ _ _ _ using h.2; tauto⟩
+  ⟨by choose _ _ _ _ using h.exists_finite_charts; tauto⟩
 
 instance IsChartCovered.prod [IsChartCovered d X] [IsChartCovered n Y] :
   IsChartCovered (d + n) (X ⊗ Y) := ⟨fun _ k _ ↦ ⟨.prod .., (range_pointMap_prod ..).ge _
@@ -183,15 +185,15 @@ lemma EtaleChart.exists_locus_eq_inf [IsSepFunctor X] (b : EtaleChart n X) : ∃
   h ↦ have e {B} χ := ((X ⊗ X).map_comp_apply ..).trans (congr(
     (X ⊗ X).map (Y := B) χ ($((h _ (ofHom (mkₐ k J))).2 mk_ker.ge), _)))
   suffices _ = _ from ⟨b.restrict (map_comp_apply ..) (fun _ _ _ H ↦ hom_ext
-    (algHom_ext _ congr($(injective _ _ ((e _).trans ((Prod.ext H H).trans (e _).symm))).1)))
+    (algHom_ext _ congr($(injective _ _ ((e _).trans ((Prod.ext H H).trans (e _).symm))).hom')))
     (this.symm.subst (a.isOpenSub.inf b.isOpenSub)), this⟩
   by ext B x; exact .trans ⟨(·.choose_spec ▸ ⟨_, e _⟩), fun ⟨_, H⟩ ↦ ⟨⟨ofHom (liftₐ J _ ((h ..).1 (H
     ▸ mem_diagonal x)))⟩, X.map_comp_apply .. ▸ congr($H.2)⟩⟩ congr((x,
-    x) ∈ $(range_pointMap_prod ..).1 _)
+    x) ∈ $(range_pointMap_prod ..).obj _)
 
 omit [IsNoetherianRing k] in
 lemma EtaleChart.nonempty_basis_kaehler :
-  Nonempty (Module.Basis (Fin d) a.R Ω[a.R⁄k]) := have := a.etale.1
+  Nonempty (Module.Basis (Fin d) a.R Ω[a.R⁄k]) := have := a.etale.formallyEtale
   ⟨(isBaseChange_of_formallyEtale ..).basis (mvPolynomialBasis ..)⟩
 
 /-- For a chart a with ring R there are finitely many pairs (s_j, t_j) in R such that points p,

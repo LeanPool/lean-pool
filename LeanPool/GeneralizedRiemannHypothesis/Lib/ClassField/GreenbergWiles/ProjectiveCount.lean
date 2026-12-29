@@ -27,12 +27,12 @@ private lemma coordinate_sum_eq_zero {ι J V : Type} [Fintype ι] [AddCommGroup 
     (weights : ι → ZMod l) (vectors : ι → V) (h : ∑ i, weights i • vectors i = 0) (k : J) :
     ∑ i, weights i * c.repr (τ (vectors i)) k = 0 := by
   let coordinate : V →+ ZMod l :=
-    (Finsupp.lapply (R := ZMod l) (M := ZMod l) k).toAddMonoidHom.comp
+    (FunLike.evalLinearMap (ZMod l) (J →₀ ZMod l) k).toAddMonoidHom.comp
       (c.repr.toLinearMap.toAddMonoidHom.comp τ)
   have mapCoordinate (w : V) (a : ZMod l) :
       coordinate (a • w) = a * c.repr (τ w) k := by
     change c.repr (τ (a • w)) k = _
-    rw [ZMod.map_smul, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [ZMod.map_smul, map_smul, _root_.smul_apply, smul_eq_mul]
   simp only [← mapCoordinate, ← map_sum, h, map_zero]
 
 private lemma card_along_cocycles {T J D : Type} [AddCommGroup T] [AddCommGroup J]
@@ -51,7 +51,7 @@ private lemma recover_symbol_factor {l : ℕ} [Fact l.Prime] {A B V : Type}
     (β : A →+ B) (f : A →+ V) (vanishes : ∀ y : A, β y = 0 → f y = 0) :
     ∃ v : B →ₗ[ZMod l] V, ∀ y : A, v (β y) = f y := by
   have descent : β.rangeRestrict.ker ≤ f.ker := by
-    simpa [ker_rangeRestrict, IsConcreteLE.le_iff] using vanishes
+    simpa [ker_rangeRestrict, le_iff_mem_imp_mem] using vanishes
   let v₀ : β.range →+ V := liftOfSurjective _ β.rangeRestrict_surjective ⟨f, descent⟩
   obtain ⟨v, hv⟩ := LinearMap.exists_extend (p := β.range.toZModSubmodule l) (v₀.toZModLinearMap l)
   refine ⟨v, fun y ↦ ?_⟩
@@ -85,9 +85,12 @@ fix zr/rⁿ whenever r^l is an N-unit and all φ_i fix r. Trivialised cocycles n
 lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [TopologicalSpace G]
   [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R] {l N :
   ℕ} [Fact l.Prime] [NeZero N] {V : DiscreteModule R G} {I U} (s : SplitPlaces l N I U ι) [Fintype
-  ι] {z n} (x : V.FiniteKilledFixedInj l U z n) (h : V.IsHigmanProjective U.1.1) (m : ∀ r, l • r ∈
-  fixedSUnits N U → (∀ i, unitsRep (s.φ i) r = r) → unitsRep z r - n • r ∈ (unitsModule U.1.1).H0) :
-  V.HasFewCocycles (PlaceAboveS N) I (card ι + 1) ∧ ((cycCharMod Ω l z).1 = n → IsTotallyComplex K →
+  ι] {z n} (x : V.FiniteKilledFixedInj l U z n) (h : V.IsHigmanProjective
+  U.toOpenSubgroup.toSubgroup) (m : ∀ r, l • r ∈
+  fixedSUnits N U → (∀ i, unitsRep (s.φ i) r = r) →
+  unitsRep z r - n • r ∈ (unitsModule U.toOpenSubgroup.toSubgroup).H0) :
+  V.HasFewCocycles (PlaceAboveS N) I (card ι + 1) ∧ ((cycCharMod Ω l z).val = n →
+      IsTotallyComplex K →
   Nat.card (V.trivialisedCocycles (PlaceAboveS N) I) = .card V ^ (card ι + 1)) := by
   obtain ⟨⟨_, Λ, u, v, w⟩, ⟨_, hV, t, i⟩, ⟨τ, hτ⟩, ⟨γ, hγ⟩⟩ := dirichlet_fixedSUnits G N U, x, h,
     Classical.skolem.1 (exists_isTameGeneratorFor G l <| s.isPlaceOver ·),
@@ -109,15 +112,20 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
         add_zero, map_sum, ZMod.map_smul, β, map_zero,
         one_smul, zero_add]
       · exact sum_equiv (.prodCongr 1 (.mulRight g)) _ _ (by simp)
-      · exact g.ind' (sub_eq_zero.1 congr($(v.2) ·) |>.symm)⟩) fun _ _ ↦ by ext <;> simp
+      · exact g.ind (sub_eq_zero.1 congr($(v.2) ·) |>.symm)⟩) fun _ _ ↦ by ext <;> simp
   let r : V.trivialisedCocycles (PlaceAboveS N) I →+ j.ker := mk' (fun P ↦
-    ⟨(P.1.2 ∘ γ, 0), by ext <;> simp [j, β, (R _ _ P.2).2]⟩) (by simp [Subtype.ext_iff])
-  let f (P : r.ker) := @Quotient.lift _ _ (MulAction.orbitRel U.1.1 _) P.1.1.1 fun _ x ⟨g, e⟩ ↦ by
-    simpa [← e, t, (R _ _ P.1.2).1 (congr($(P.2).1.1 ·))] using! (P.1.2.2.1 g x).symm
-  have H P (g : G) y : W g (f P y) = f P ((g : _ ⧸ U.1.1) • y) + P.1.1.2 g := y.ind' (P.1.2.2.1 g)
+    ⟨(P.val.2 ∘ γ, 0), by ext <;> simp [j, β, (R _ _ P.property).2]⟩) (by simp [Subtype.ext_iff])
+  let f (P : r.ker) := @Quotient.lift _ _ (MulAction.orbitRel U.toOpenSubgroup.toSubgroup _)
+      P.val.val.1 fun _ x ⟨g, e⟩ ↦ by
+    simpa [← e, t, (R _ _ P.val.property).1 (congr($(P.property).1.1 ·))] using!
+        (P.val.property.2.1 g
+        x).symm
+  have H P (g : G) y : W g (f P y) = f P ((g : _ ⧸ U.toOpenSubgroup.toSubgroup) • y) +
+      P.val.val.2 g := y.ind (P.val.property.2.1 g)
   let p : r.ker →+ d.range := mk' (fun P ↦
-    ⟨P.1.1.2, ∑ x, W x (τ (W x⁻¹ (f P (x • ⟦Classical.ofNonempty⟧)))),
-    funext fun g ↦ sub_eq_of_eq_add' ((map_sum ..).trans (hτ (P.1.1.2 g) ▸ (sum_equiv (.mulLeft ↑g)
+    ⟨P.val.val.2, ∑ x, W x (τ (W x⁻¹ (f P (x • ⟦Classical.ofNonempty⟧)))),
+    funext fun g ↦ sub_eq_of_eq_add' ((map_sum ..).trans (hτ (P.val.val.2 g) ▸
+    (sum_equiv (.mulLeft ↑g)
     _ _ (by simp [o, ← map_add, ← H, mul_smul])).trans sum_add_distrib))⟩) (by tauto)
   have hj x : x ∈ j.range := by
     have vanishes y (k : β y = 0) : x (y, 0) = 0 := by
@@ -126,7 +134,7 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
       obtain ⟨w, rfl⟩ := y.exists_nsmul (ne l)
       erw [← x.isIntertwining, ← map_nsmul, ← sub_eq_zero, ← map_sub,
         ← show l • inl (fixedSUnits N U) _ ⟨_, mem_sUnits_of_nsmul_mem ?e,
-        m _ a fun i ↦ by simpa [β, B _ w] using congr((rootPowHom Ω l).1 ($k
+        m _ a fun i ↦ by simpa [β, B _ w] using congr((rootPowHom Ω l).val ($k
         (i, 1)))⟩ = _ - _ from Prod.ext (Subtype.ext ?e) rfl, map_nsmul, hV]
       rw [smul_sub, ← map_nsmul, smul_comm]
       rfl
@@ -135,7 +143,7 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
     use ⟨fun i ↦ ∑ g, W g (τ (v (Pi.single (i, g) 1))), x (0, 1), by
       simp [d, o, ← x.isIntertwining]⟩
     ext <;> simp [j]
-    have commute (g : G ⧸ U.1.1) (y : fixedSUnits N U) :
+    have commute (g : G ⧸ U.toOpenSubgroup.toSubgroup) (y : fixedSUnits N U) :
         x (fixedSUnitsRep N U g y, 0) = W g (x (y, 0)) := by
       have h := Representation.IntertwiningMap.isIntertwining
         ((fixedSUnitsRep N U).prod (.trivial _ _ ℤ)) W x g (y, (0 : ℤ))
@@ -144,11 +152,11 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
       sum_symbol_trace W τ hτ (fixedSUnitsRep N U) β₀ v (fun y ↦ x (y, 0)) hv commute _
   have := ofSurjective j hj
   have cardinality := (card_hom_lattice_eq_card_equivariant l hτ u v w).trans
-    (@card_congr _ p.ker ⟨fun F ↦ ⟨⟨⟨⟨(F.1 ⟦·⟧), 0⟩, by fun_prop, by simp [o, ← F.2]; tauto⟩,
-      rfl⟩, rfl⟩, fun P ↦ ⟨f P, (·.ind' (by simp [H, Subtype.mk.inj P.2]))⟩,
+    (@card_congr _ p.ker ⟨fun F ↦ ⟨⟨⟨⟨(F.1 ⟦·⟧), 0⟩, by fun_prop, by simp [o, ← F.property]; tauto⟩,
+      rfl⟩, rfl⟩, fun P ↦ ⟨f P, (·.ind (by simp [H, Subtype.mk.inj P.property]))⟩,
       fun _ ↦ by ext ⟨⟩; rfl, by rintro ⟨⟨⟨⟨⟩⟩⟩, ⟨⟩⟩; rfl⟩)
   have onto : p.range = ⊤ := p.range_eq_top.2 fun ⟨_, m, rfl⟩ ↦
-    ⟨⟨⟨⟨fun _ ↦ m, _⟩, (V.coboundary m).2.1,
+    ⟨⟨⟨⟨fun _ ↦ m, _⟩, (V.coboundary m).property.1,
       by simp +contextual [t _ (s.mem_and_conj_mem ..).1]⟩,
       by ext <;> simp [r, t, s.decompGroup_le (s.isPlaceOver _) (hγ _).1.1]⟩, rfl⟩
   rw [DiscreteModule.HasFewCocycles, card_along_cocycles r p onto, ← cardinality,
@@ -162,22 +170,22 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
       zmod_eq_natCast_val, cast_smul_eq_nsmul, ← map_nsmul]
     apply congrArg
     ext
-    · exact cycCharMod_spec z (by simpa [pow_mul'] using congr($e.1.1.toMul.1 ^ l))
+    · exact cycCharMod_spec z (by simpa [pow_mul'] using congr($e.1.val.toMul.val ^ l))
     · simp [by simpa [ne] using congr($e.2)]
   · intro ⟨⟨a, v⟩, e⟩
     obtain ⟨⟨⟩, c⟩ := by simpa [j] using congr($e (0, 1)), Module.finBasis (ZMod l) V
     have symbols (y : fixedSUnits N U) :
-        ∑ θ : ι × G ⧸ U.1.1, β y θ • W θ.2⁻¹ (a θ.1) = 0 := by
+        ∑ θ : ι × G ⧸ U.toOpenSubgroup.toSubgroup, β y θ • W θ.2⁻¹ (a θ.1) = 0 := by
       have point := DFunLike.congr_fun e (y, (0 : ℤ))
       change LinearMap.coprod
-        (∑ θ : ι × G ⧸ U.1.1, LinearMap.smulRight
+        (∑ θ : ι × G ⧸ U.toOpenSubgroup.toSubgroup, LinearMap.smulRight
           (LinearMap.proj θ ∘ₗ β.toIntLinearMap) (W θ.2⁻¹ (a θ.1)))
         (LinearMap.smulRight LinearMap.id (0 : V)) (y, (0 : ℤ)) = 0 at point
       simpa only [LinearMap.coprod_apply, Prod.fst, Prod.snd, LinearMap.sum_apply,
         LinearMap.smulRight_apply, LinearMap.comp_apply, LinearMap.proj_apply,
         AddMonoidHom.coe_toIntLinearMap, LinearMap.id_apply, zero_smul, add_zero] using point
     have coordinates k (y : fixedSUnits N U) :
-        ∑ θ : ι × G ⧸ U.1.1, β y θ * c.repr (τ (W θ.2⁻¹ (a θ.1))) k = 0 := by
+        ∑ θ : ι × G ⧸ U.toOpenSubgroup.toSubgroup, β y θ * c.repr (τ (W θ.2⁻¹ (a θ.1))) k = 0 := by
       exact coordinate_sum_eq_zero c τ (β y) (fun θ ↦ W θ.2⁻¹ (a θ.1)) (symbols y) k
     choose P Q hP m using fun k ↦ T (isTotallyComplex_of_algebra K _) _
       (coordinates k) (c k)

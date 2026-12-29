@@ -42,7 +42,7 @@ lemma mul_apply_string_of_blockTriangular {e : X ⊕ Fin s ≃ ι} {R} [CommRing
 /-- The conditions that b is block triangular for `flagOrder`, spans the same Ô-lattice as x, and
 has diagonal entry β_i at the i-th string vector. -/
 structure Grading.IsAdaptedBasis (x b : GL ι (𝔸f E)) (β : _ → (𝔸f E)ˣ) where
-  triangular : b.1.BlockTriangular (flagOrder Y.indexEquiv)
+  triangular : b.val.BlockTriangular (flagOrder Y.indexEquiv)
   integral : b⁻¹ * x ∈ intGL ι (Ô E)
   diag_eq i : b (Y.indexEquiv (.inr i)) (Y.indexEquiv (.inr i)) = β i
 
@@ -65,25 +65,30 @@ variable {w} {Y : Grading V N X s} {y : Gf E ι} {b β g g' b' β'} (h : Y.IsAda
   Y.IsAdaptedBasis g' b' β')
 
 lemma Grading.IsAdaptedAt.gram_string_entry [Finite X] (h : Y.IsAdaptedAt y b β) i j (hj : j ≤
-  i.rev) : letI k := (b⁻¹ * (V.xFin * y))⁻¹.1
-  letI f := Y.indexEquiv ∘ .inr; (kᴴ * k) (f i) (f j) = V.J (f i) (f j) • (star (β i) * β j).1 := by
+  i.rev) : letI k := (b⁻¹ * (V.xFin * y))⁻¹.val
+  letI f := Y.indexEquiv ∘ .inr; (kᴴ * k) (f i) (f j) = V.J (f i) (f j) • (star (β i) *
+      β j).val := by
   let _ := Fintype.ofFinite X
-  erw [← mul_one _ᴴ, gram_mul_of_gram_eq (gram_inv_of_gram_eq (gram_mul_of_gram_eq V.gram_xFin y.2))
-    (mul_assoc ..), Y.2, Matrix.mul_apply, sum_eq_single (Y.indexEquiv (.inr i))] <;>
+  erw [← mul_one _ᴴ,
+      gram_mul_of_gram_eq (gram_inv_of_gram_eq (gram_mul_of_gram_eq V.gram_xFin y.property))
+    (mul_assoc ..), Y.gram_eq, Matrix.mul_apply, sum_eq_single (Y.indexEquiv (.inr i))] <;>
     simp [↓map_gradedGram_mul_apply, gradedGram, stringReversal, reindex_equiv Y.indexEquiv]
     <;> grind [IsAdaptedBasis, flagOrder, BlockTriangular, star_zero, Algebra.smul_def]
 
 lemma Grading.IsAdaptedBasis.inv (h : Y.IsAdaptedBasis g b β) : Y.IsAdaptedBasis b⁻¹ b⁻¹ β⁻¹ :=
-  ⟨by simp [h.1], by simp, (Units.eq_inv_of_mul_eq_one_right <| by simp [← h.3 ·,
-  ← mul_apply_string_of_blockTriangular, h.1])⟩
+  ⟨by simp [h.triangular], by simp, (Units.eq_inv_of_mul_eq_one_right <| by simp [← h.3 ·,
+  ← mul_apply_string_of_blockTriangular, h.triangular])⟩
 
 include h h'
 
 lemma Grading.IsAdaptedBasis.ideleLogVal_le (e : IsIntMatrix v.integer
-  ((g⁻¹ * g').map (evalAt w)).1) i : ideleLogVal (β' i) w ≤ ideleLogVal (β i) w := by
-  simpa [mul_apply_string_of_blockTriangular h.inv.1 h'.1, h.inv.3, h'.3, field,
-    zero_lt_iff, -coe_units_inv] using (v.valuationSubring.1.comap (evalAt w)).matrix.mul_mem
-    (mul_mem (mem_intGL_Ô.1 h.2 w).isIntMatrix e) (mem_intGL_Ô.1 h'.2 w).isIntMatrix_inv
+  ((g⁻¹ * g').map (evalAt w)).val) i : ideleLogVal (β' i) w ≤ ideleLogVal (β i) w := by
+  simpa [mul_apply_string_of_blockTriangular h.inv.triangular h'.triangular, h.inv.diag_eq,
+      h'.diag_eq, field,
+    pos_iff_ne_zero,
+    -coe_units_inv] using (v.valuationSubring.toSubring.comap (evalAt w)).matrix.mul_mem
+    (mul_mem (mem_intGL_Ô.1 h.integral w).isIntMatrix e) (mem_intGL_Ô.1 h'.integral
+        w).isIntMatrix_inv
     (Y.indexEquiv (.inr i)) (Y.indexEquiv (.inr i))
 
 lemma Grading.IsAdaptedBasis.ideleLogVal_eq (e : g.map (evalAt w) = g'.map (evalAt w)) i :
@@ -102,19 +107,21 @@ lemma Grading.IsAdaptedAt.exists_mem_besselFin {E X ι} [Field E] [CMType E] [Fi
   let _ := Fintype.ofFinite X
   let γ a := ite (a ≤ a.rev) β β' a
   have ⟨b', h'⟩ : ∃ b', Y.IsAdaptedAt x' b' γ :=
-    ⟨b' * diagGL ((1 ⊕ᵥ β'⁻¹ * γ) ∘ Y.indexEquiv.symm), by constructor <;> simp_all [h'.1 _,
-    BlockTriangular, ← map_inv, diagonal_apply, h'.3, mul_assoc, mul_mem, h'.2, γ, mem_intGL,
+    ⟨b' * diagGL ((1 ⊕ᵥ β'⁻¹ * γ) ∘ Y.indexEquiv.symm), by
+        constructor <;> simp_all [h'.triangular _,
+    BlockTriangular, ← map_inv, diagonal_apply, h'.diag_eq, mul_assoc, mul_mem, h'.integral, γ,
+    mem_intGL,
     reindex_equiv Y.indexEquiv, mem_Ô, ← log_le_log, v_inv, ideleLogVal, apply_ite, ite_apply]⟩
-  let f (a : {a // a ≤ a.rev}) := Y.indexEquiv (.inr a.1)
+  let f (a : {a // a ≤ a.rev}) := Y.indexEquiv (.inr a.val)
   let P {g} (h : g ∈ intGL ι (Ô E)) : IsPrimitiveMatrix (Ô E) (submatrix (Units.inv g) id f) :=
-    (mem_intGL.1 h).symm.imp (by tauto) fun H ↦ ⟨g.1.submatrix f id, fun i ↦ H (f i),
-      (g.3 ▸ submatrix_one f (by aesop_cat) : (g.1 * g.inv).submatrix f f = 1)⟩
-  obtain ⟨g, n, e⟩ := witt_Ô (P h.2) (P h'.2) (by
+    (mem_intGL.1 h).symm.imp (by tauto) fun H ↦ ⟨g.val.submatrix f id, fun i ↦ H (f i),
+      (g.val_inv ▸ submatrix_one f (by aesop_cat) : (g.val * g.inv).submatrix f f = 1)⟩
+  obtain ⟨g, n, e⟩ := witt_Ô (P h.integral) (P h'.integral) (by
     ext; erw [h.gram_string_entry, h'.gram_string_entry] <;> grind)
   refine ⟨g, n, ?_⟩
   refine Y.mem_besselGroup_iff_sub_one.2 (Y.indexEquiv.surjective.forall₂.2 fun _ _ _ _ ↦ ?_)
   have q {i} c : (V.ratCoordMatrixFin (x' * g * x⁻¹) * b) i (f c) = b' i (f c) := by
-    simpa [submatrix_mul (e₂ := id), ratCoordMatrixFin] using! congr(((V.xFin * x').1 * $e) i _)
+    simpa [submatrix_mul (e₂ := id), ratCoordMatrixFin] using! congr(((V.xFin * x').val * $e) i _)
   erw [sub_eq_zero, ratCoordMatrix_inr, ← b.mul_inv_cancel_right (V.ratCoordMatrixFin _),
     Matrix.mul_apply, Finset.sum_congr rfl ((reindex_equiv Y.indexEquiv).1.2 _),
     ← Matrix.mul_apply, b.mul_inv]

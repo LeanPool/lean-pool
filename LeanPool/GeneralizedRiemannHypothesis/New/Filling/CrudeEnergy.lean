@@ -80,7 +80,7 @@ private lemma Filling.integral_bessel_cutoff_eq_zero
       ((stabilizer (S.classUnip c) (γ : S.G E ⧸ S.classUnip c')).map
         (S.ratToInf.domRestrict (S.classUnip c)))
       (NumberField.InfinitePlace E → 𝔰.G₁) :=
-    ⟨(measurable_subtype_coe.comp measurable_fst).mul measurable_snd⟩
+    ⟨(measurable_subtypeVal.comp measurable_fst).mul measurable_snd⟩
   have fiberHaar : (@volume (U 𝔰.J₁) (measureSpaceU 𝔰.J₁)).IsHaarMeasure := inferInstance
   have fiberSigmaFinite : SigmaFinite (@volume (U 𝔰.J₁) (measureSpaceU 𝔰.J₁)) :=
     Measure.IsHaarMeasure.sigmaFinite _
@@ -97,7 +97,7 @@ private lemma Filling.integral_bessel_cutoff_eq_zero
       ((stabilizer (S.classUnip c) (γ : S.G E ⧸ S.classUnip c')).map
         (S.ratToInf.domRestrict (S.classUnip c)))
       (NumberField.InfinitePlace E → 𝔰.G₁) μ :=
-    ⟨fun g _ hs ↦ (measurePreserving_mul_left μ g.1).measure_preimage hs.nullMeasurableSet⟩
+    ⟨fun g _ hs ↦ (measurePreserving_mul_left μ g.val).measure_preimage hs.nullMeasurableSet⟩
   refine (cutoff.integral_orbitMeasure (μ := μ) invariant continuousKernel.measurable).symm.trans ?_
   have normOne : ‖(S.unipotentChar (S.ratToFin u))⁻¹ * S.unipotentChar (S.ratToFin v)‖ = 1 :=
     by simp [unipotentChar]
@@ -118,7 +118,7 @@ lemma Filling.amplitudeSum_eq_zero_of_not_charsAgree [StablyUnram E]
   refine (hasSum_amplitudeSum_change_of_weight (side := side) hT c s _
     (fun γ ↦ (S.classCutoff c' (S.ratToInf γ)⁻¹ * indicator {x | x = a x • x} 1 γ) • φ γ)
     (fun γ _ y ↦ ?_) (fun γ ↦ measurable_const.mul (measurableCutoff γ))).1.unique
-    (hasSum_zero.congr_fun fun γ ↦ (h _ γ.2.1).imp_symm fun n _ a _ b e ↦
+    (hasSum_zero.congr_fun fun γ ↦ (h _ γ.property.1).imp_symm fun n _ a _ b e ↦
       eq_of_inv_mul_eq_one (n.imp_symm fun z ↦ ?_))
   · simp only [InvMemClass.coe_inv, map_mul, map_inv, _root_.mul_inv_rev, inv_inv, inv_mem_iff,
       SetLike.coe_mem, QuotientGroup.mk_mul_of_mem, Pi.smul_apply, smul_eq_mul, tsum_prod',
@@ -184,13 +184,13 @@ lemma Filling.hasCommonFlagVector_of_le {γ} (hr : S.CharsAgree γ) a c c' (h : 
         l ᵥ* 1) (by grind) h, exists_mem_besselU_eq_eichlerMap _ y r Z (by grind) k
       have invariance := hr u a w b (by
         ext : 2
-        simp [*, ext_iff_mulVec, U.form_mulVec_mulVec, ← mulVec_mulVec, frameImage_mulVec γ.1.1,
+        simp [*, ext_iff_mulVec, U.form_mulVec_mulVec, ← mulVec_mulVec, frameImage_mulVec γ.val.val,
           eichlerMap_mulVec, mulVec_sub])
       simpa [*, r, unipotentChar, gIdele, selfDualChar, ratToFin, simpleRootSum_adelicToFin,
         ← map_mul, mul_assoc, Circle.ext_iff, -vecMul_one] using! invariance
 
 private lemma det_eq_zero_of_no_shared_frame {γ : S.G E} (zeroDisc : S.termDisc γ = 0)
-    (vanishing : ∀ x y, frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y → y = 0) :
+    (vanishing : ∀ x y, frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y → y = 0) :
     (S.frameProducts γ).det = 0 := by
   obtain ⟨y, hy, lastY⟩ := exists_mulVec_eq_single_det (S.frameProducts γ)
   let v : NumberField.InfinitePlace E := Classical.ofNonempty
@@ -212,7 +212,8 @@ then γ has level j, in the sense of `Filling.HasLevel`, for some j ≤ ϱ.
 Agreeing characters force shared vectors up the flag. -/
 lemma Filling.CharsAgree.exists_hasLevel {γ} (hr : S.CharsAgree γ) (h : S.termDisc γ = 0) : ∃ j,
   S.HasLevel j γ := (exists_minimal_of_wellFoundedLT (IsNormalForm ·.1 γ) ⟨⊤, 1, by simp; lia⟩).imp
-  fun j m ↦ have M x y (e : frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y) (z : ∀ i, j ≤ i.castSucc →
+  fun j m ↦ have M x y (e : frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y) (z : ∀ i,
+      j ≤ i.castSucc →
     y i = 0) : ∀ a, x a = 0 ∧ y a = 0 :=
     WellFoundedGT.fix fun a _ ↦ by grind [IsNormalForm, Minimal, star_one, star_eq_zero,
     fun s ↦ hasCommonFlagVector_of_le hr a (s⁻¹ * x a) (s⁻¹ * y a) ⟨s⁻¹ • x, s⁻¹ • y, by aesop⟩]
@@ -430,7 +431,7 @@ lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) 
   (∃ Λ, Λ ∉ R) → S.tailScale ^ 12 / X ^
   𝔰.k * S.mainEnergy ≤ C)
     (h : linkEnergy (σ := .cut) T Ω R ≤ .ofReal (w * S.unipCovolume ^ 2)) :
-    energy (S.amplitudeSum (σ := .cut) T) Ω ≤ w + C / S.b ^ 30 / 4 ^ j.rev.1 :=
+    energy (S.amplitudeSum (σ := .cut) T) Ω ≤ w + C / S.b ^ 30 / 4 ^ j.rev.val :=
   S.of_size_bounds fun g t u z v y ↦ by
   intros; simp_rw [energy, ← Finset.sum_div]; grw [div_le_iff₀, ← ofReal_le_ofReal_iff, add_mul,
     ofReal_add, ← h, ← pairWeight_total_le (S := S) hC j, linkEnergy] <;> try positivity
@@ -441,7 +442,7 @@ lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) 
   have B Λ := enorm_amplitudeSum_le_classSize (T :=
     T ∩ link ⁻¹' {Λ}) (by grind [IsStable, link_besselU_mul]) (hc · ·.1)
   simp_rw [amplitudeSum, ← ((summable_amplitude T ..).hasSum.tsum_fiberwise (link ∘ (·.1))).tsum_eq]
-  grw [eNorm_tsum_le_tsum_eNorm]; simp_rw [← tsum_image _ injOn_subtype_val, tsum_subtype
+  grw [eNorm_tsum_le_tsum_eNorm]; simp_rw [← tsum_image _ injOn_subtypeVal, tsum_subtype
     (_ '' _), preimage_comp, Subtype.image_preimage_coe, T.inter_right_comm _ (_ ⁻¹' _),
     ← tsum_subtype, sq, m]
   have split {L : Type} (f : L × L → ℝ≥0∞) (D : Set (L × L)) :
@@ -459,16 +460,16 @@ lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) 
       rfl
     · dsimp
       have pairOut : (link γ, link γ') ∉ Function.diag '' R := by
-        rw [show link γ = π.1.1 from e, show link γ' = π.1.2 from e']
-        exact π.2
-      exact level_pair_product_le (S := S) h₁ hx hq hz j hc h₂ s.2 m m' a a' n n' pairOut
+        rw [show link γ = π.val.1 from e, show link γ' = π.val.2 from e']
+        exact π.property
+      exact level_pair_product_le (S := S) h₁ hx hq hz j hc h₂ s.property m m' a a' n n' pairOut
 
 omit hw in
 /-- Letters as in `Filling.energy_le_of_level_pairs`.
 T stable, all s ∈ Ω fixing X ≥ 1; C ≥ 𝐝₁, and ≥ τ²⁰𝐝₁ if a term has `IsNormalForm` 0. If each γ
 ∈ T with `Filling.CharsAgree` has a level below n ≤ ϱ+1, the cut energy is ≤ C/(b³⁰4^(ϱ+1−n)). -/
 lemma Filling.energy_le_of_level_lt n (h : ∀ γ ∈ T, S.CharsAgree γ → ∃ j < n, S.HasLevel j γ) :
-    energy (S.amplitudeSum (σ := .cut) T) Ω ≤ C / S.b ^ 30 / 4 ^ n.rev.1 := by
+    energy (S.amplitudeSum (σ := .cut) T) Ω ≤ C / S.b ^ 30 / 4 ^ n.rev.val := by
   induction n using Fin.induction generalizing T with
   | zero =>
     have vanishing : S.amplitudeSum (σ := .cut) T = 0 :=

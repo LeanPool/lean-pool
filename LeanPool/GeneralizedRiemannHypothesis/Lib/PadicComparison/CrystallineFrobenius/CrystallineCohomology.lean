@@ -29,7 +29,7 @@ private lemma relation_at_testThickening {p : ℕ} [ThePrime p] [CrysPeriodAlgeb
     relation _ (CrysTest.p_eq_zero_mod_pdIdeal (crysThickening.obj B))
       (((testToThickening B).hom.comp f).toRingHom) :=
   h _ _ _ (unit.map (testToThickening B).hom)
-    ((((testToThickening B).hom.comp f).2 _).trans
+    ((((testToThickening B).hom.comp f).commutes' _).trans
       ((congrArg (pdQuotientMap _) zero).trans (map_zero _)))
 
 private lemma crystalline_points_locally_cancel {p : ℕ} [ThePrime p]
@@ -100,7 +100,7 @@ lemma ellAdicCohom.isCrystalline_and_linearFrob_rel {p} [ThePrime p] {R :
   obtain ⟨⟨M, hM⟩, y, hy⟩ := exists_cancels_frobPow_locally m a u 𝔭 (by simp [𝔭,
     out]) (by simpa [← hk,
     val_comap_lt_one] using h), IsBezout.isPrincipal_of_FG _ (𝔭.fg_of_isNoetherianRing.map σ)
-  obtain ⟨⟨V, hV⟩, x, rfl⟩ := sm.1, IsAIC.exists_pow_eq (M + 1) y
+  obtain ⟨⟨V, hV⟩, x, rfl⟩ := sm.exists_isCharting, IsAIC.exists_pow_eq (M + 1) y
   obtain ⟨⟨N, hN⟩, hy⟩ := OC.exists_dvd_pow (mt (.pow _) (map_comap_le (hy.ge (subset_span rfl))))
     (NeZero.ne ↑p), (mem_span_singleton.1 <| hy ▸ mem_map_of_mem σ (x := ·) ·)
   obtain ⟨hP, _, hA, h0⟩ := exists_crysPeriodAlgebra hN

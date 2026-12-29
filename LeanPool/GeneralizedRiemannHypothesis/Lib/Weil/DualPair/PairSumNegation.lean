@@ -38,14 +38,14 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n n' : Type} [Fint
   {Ψ : (n' × n → 𝔸f E) → ℂ} [hΨ : IsSchwartzBruhat (E := E) (n := n' × n) A Ψ]
   {p : G (n := n) E s × G (n := n') E s'} {w : FinPlace E} (g : Gf E n)
 
-lemma detOn_star : detOn (star ⁻¹' A) g.1 = star (detOn A g.1)⁻¹ := by
-  ext <;> simp [detOn, cutGL, star_idem, ← det_conjTranspose, inv_eq_left_inv g.2]
+lemma detOn_star : detOn (star ⁻¹' A) g.val = star (detOn A g.val)⁻¹ := by
+  ext <;> simp [detOn, cutGL, star_idem, ← det_conjTranspose, inv_eq_left_inv g.property]
 
-@[simp↓] lemma onHom_snd_inv_mulVec x : (onHom p).2⁻¹.1.1 *ᵥ x =
-  matToVec (p.2.2⁻¹.1.1 * vecToMat x * p.1.2.1.1) := kronecker_mulVec_eq_matToVec ..
+@[simp↓] lemma onHom_snd_inv_mulVec x : (onHom p).2⁻¹.val.val *ᵥ x =
+  matToVec (p.2.2⁻¹.val.val * vecToMat x * p.1.2.val.val) := kronecker_mulVec_eq_matToVec ..
 
-@[simp] lemma G.onHom_atPlace : ((onHom p).2.atPlace w).1 =
-  (p.2.2.atPlace w).1 ⊗ₖ (p.1.2⁻¹.atPlace w).1ᵀ := rfl
+@[simp] lemma G.onHom_atPlace : ((onHom p).2.atPlace w).val =
+  (p.2.2.atPlace w).val ⊗ₖ (p.1.2⁻¹.atPlace w).valᵀ := rfl
 
 @[simp↓] lemma G.onHom_mem_supportedOn : p.1.2 ∈ supportedOn n A → p.2.2 ∈ supportedOn _ A →
   (onHom p).2 ∈ supportedOn _ A := by aesop
@@ -62,12 +62,12 @@ lemma commute_scalarFin {ν} : Commute (scalarFin n ν) g :=
   Subtype.ext (GeneralLinearGroup.scalar_commute ..)
 
 lemma G.det_of_supportedOn (hA : A.IsConjDisjoint) {g} (hg : g ∈ supportedOn n A) : detFin s g =
-  divStar (detOn A g.1) := by
-  ext1; convert! congr(_ * $(detOn_star _).1); ext <;> simp_all
+  divStar (detOn A g.val) := by
+  ext1; convert! congr(_ * $(detOn_star _).val); ext <;> simp_all
   split_ifs <;> simp_all; grind
 
 lemma G.mat_scalarFin ν : mat (s := s) (1, scalarFin n ν) =
-  ((1, ν.1) : 𝔸 E) • 1 := by simp [scalarFin]; aesop
+  ((1, ν.val) : 𝔸 E) • 1 := by simp [scalarFin]; aesop
 
 lemma G.onHom_scalarFin ν ν' : (onHom ((1, scalarFin n ν), 1, scalarFin _ ν') : G E (homSigns s
   s')) = (1, scalarFin _ (ν' / ν)) := ext_mat (by simp [← map_inv, ↓mat_scalarFin]; aesop)
@@ -84,12 +84,13 @@ variable {E : Type*} [Field E] [CMType E] {n n' : Type} [Fintype n] [Fintype n']
 where n' is the rank of the second space. -/
 lemma finMultiplier_onHom_left {g : G E s} : finMultiplier (onHom (s' := s') (g, 1)).2 =
   finMultiplier g.2⁻¹ ^ card n' := by erw [finMultiplier, Sat.glMultiplier_transpose
-  ((saturatingElem _).2.map_of_le_comap (by use! (1 ⊗ₖ ·) <;> simp [kronecker_add]) fun _ _ _ ↦ _),
+  ((saturatingElem _).property.map_of_le_comap (by
+  use! (1 ⊗ₖ ·) <;> simp [kronecker_add]) fun _ _ _ ↦ _),
   ← map_pow] <;> congr <;> aesop
 
 lemma pairWeil_eq_smul_of_projOn_eq A (hf : projOn _ A f = f) (hg : g ∈ Kf .. ⊓ supportedOn n A)
-  (hh : h ∈ Kf .. ⊓ supportedOn _ A) : pairWeil S T a b (g, h) f = (a.1 (detFin s' h) *
-  (b.1 (detFin s g))⁻¹).1 • f := by
+  (hh : h ∈ Kf .. ⊓ supportedOn _ A) : pairWeil S T a b (g, h) f = (a.val (detFin s' h) *
+  (b.val (detFin s g))⁻¹).val • f := by
   simp only [pairWeil, pairChar_apply, MonoidHom.coe_mk, OneHom.coe_mk, _root_.smul_apply,
     detFin, Circle.coe_mul, Circle.coe_inv, ne_eq, mul_eq_zero, Circle.coe_ne_zero, inv_eq_zero,
     or_self, not_false_eq_true, smul_right_inj]
@@ -104,11 +105,12 @@ include hA
 ω_{a,b}(g,h)(Ψ⊗f) = χ_S(det h_A) χ_T(det g_A)⁻¹ |det g_A|^{n′/2} |det h_A|^{−n/2} ·
 Ψ(h⁻¹·g)⊗f, with n = rk S, n′ = rk T, and χ_S, χ_T given by `AutChar.spaceChar`. -/
 lemma pairWeil_name_on (hg : g ∈ supportedOn n A) (hh : h ∈ supportedOn n' A) f : pairWeil S T a b
-  (g, h) (name _ A Ψ f) = ((a.spaceChar (card n)).1 (detOn A h.1) / (b.spaceChar (card n')).1
-  (detOn A g.1) * √(ideleAbs (detOn A g.1)) ^ card n' / √(ideleAbs (detOn A h.1)) ^ card n : ℂ) •
-  name _ A (Ψ <| matToVec <| h⁻¹.1.1 * vecToMat · * g.1.1) f := by
+  (g, h) (name _ A Ψ f) = ((a.spaceChar (card n)).val (detOn A h.val) / (b.spaceChar (card n')).val
+  (detOn A g.val) * √(ideleAbs (detOn A g.val)) ^ card n' / √(ideleAbs (detOn A h.val)) ^ card n :
+  ℂ) •
+  name _ A (Ψ <| matToVec <| h⁻¹.1.1 * vecToMat · * g.val.1) f := by
   rw [pairWeil_apply, onHom_fin, ω_name_on, smul_smul, eq_div_of_mul_eq'
-    (by aesop : detOn A _ * detOn A g.1 ^ card n' = detOn A h.1 ^ card n)] <;>
+    (by aesop : detOn A _ * detOn A g.val ^ card n' = detOn A h.val ^ card n)] <;>
     simp [det_of_supportedOn hA, AutChar.spaceChar, AutChar.baseChange_apply_coe_toFun, *]
   congr 1; simp [chiAdelic, mul_pow, field, ← Complex.inv_eq_conj]
 
@@ -169,7 +171,7 @@ lemma Space.vacElem_apply_eq_prod_lineTheta (h : ∀ y, V.vecAtPoint y =
 /-- Suppose the coordinates of V split into two parts with signs s₁, s₂ and the point of V is
 block diagonal with blocks the points of V₁, V₂. Then θ of the product of f₁ and f₂ is
 θ(f₁)θ(f₂). -/
-lemma Space.theta_boxProd {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e = s₁ ⊕ᵥ s₂) {V₁ V₂} (h : V.x.1.submatrix e
+lemma Space.theta_boxProd {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e = s₁ ⊕ᵥ s₂) {V₁ V₂} (h : V.x.val.submatrix e
   e = fromBlocks V₁.x 0 0 V₂.x) f₁ f₂ : V.θ (V.boxProd hs f₁ f₂) = θ V₁ f₁ * θ V₂ f₂ := by
   obtain ⟨⟨g, a⟩, ⟨k, b⟩, _⟩ := V₁.exists_mapsTo_ratVectors, V₂.exists_mapsTo_ratVectors, id hs
   congrm($((V₁.ext_of_vacElem g fun _ ↦ V₂.ext_of_vacElem k fun _ ↦ ?_ :
@@ -193,7 +195,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E]
 
 omit [WeilData E] in
 lemma Space.mem_ratVectors_hom {x} : x ∈ (S.hom T).ratVectors ↔
-  T.x.1 * vecToMat x * S.x⁻¹.1 ∈ ratMatrices .. := by simp [mem_ratVectors_iff, hom,
+  T.x.val * vecToMat x * S.x⁻¹.val ∈ ratMatrices .. := by simp [mem_ratVectors_iff, hom,
   kronecker_mulVec_eq_matToVec, mem_ratVectors, mem_ratMatrices, matToVec]
 
 omit [Fintype n] [Fintype n'] [Fintype n₁] [Fintype n₂] in
@@ -210,7 +212,7 @@ omit [Fintype n'] [Fintype n₁] [Fintype n₂] in
 lemma homSigns_sum_source : homSigns (s₁ ⊕ᵥ s₂) s' ∘ (prodSumDistrib ..).symm =
   homSigns s₁ s' ⊕ᵥ homSigns s₂ s' := by simp [funext_iff, homSigns, pairSign]
 
-lemma normNegOne_inv : normNegOne⁻¹.1.1 = -star (normNegOne.1.1 : 𝔸f E) := rfl
+lemma normNegOne_inv : normNegOne⁻¹.val.val = -star (normNegOne.val.val : 𝔸f E) := rfl
 
 /-- The negation change of coordinates from Hom(S⁻,T) to Hom(S,T): x ↦ (1, c⁻¹)x, c the chosen
 element of Ô of norm −1; it conjugates β. -/
@@ -222,7 +224,7 @@ noncomputable def negSource : Std E conj (homSigns s s') (homSigns (-s) s') := b
     | simp [funext_iff, ← Complex.inv_eq_conj, ← AddChar.map_neg_eq_inv,
         ContinuousAddEquiv.mk', adelicSum, dotProduct, ↓Heisenberg.conj_β, Units.smul_def,
         intVectors, mem_Ô, isUnit_Ô.1, Subring.smul_def, normNegOneIdele, mul_left_comm, realHeis,
-        stdLattice, signMatrix, normNegOne_inv, mul_comm normNegOne.1.1, mul_assoc]
+        stdLattice, signMatrix, normNegOne_inv, mul_comm normNegOne.val.val, mul_assoc]
   | simp only [ContinuousAddEquiv.refl_apply, realHeis, dotProduct, signMatrix,
       mulVec_diagonal, realSigns, homSigns, pairSign, one_mul, Units.val_mul, cast_mul,
       Pi.neg_apply, mul_neg, Units.val_neg, cast_neg, neg_mul, ← Complex.exp_conj, map_div₀,
@@ -242,7 +244,7 @@ attribute [local simp] funext_iff pairSign pairWeil mat_inv stdForm mem_ratVecto
 attribute [local simp ←] ext_iff Complex.inv_eq_conj AddChar.map_neg_eq_inv
 
 lemma weilMultiplier_neg {t} {g₁ : G E t} : s = -t → g.mat = g₁.mat → conj (weilMultiplier g₁) =
-  upsilonU1.1 g₁.det * weilMultiplier g := by rintro ⟨⟩ h; erw [ext_mat (h.trans g₁.mat_neg.symm),
+  upsilonU1.val g₁.det * weilMultiplier g := by rintro ⟨⟩ h; erw [ext_mat (h.trans g₁.mat_neg.symm),
   upsilon_eq_prod_mul_of_v_eq, G.neg] <;> simp -implicitDefEqProofs
  [MulEquiv.prodCongr, field, -coe_det, ← units_ne_iff_eq_neg, ← upsilon_mul_finMultiplier]
 
@@ -255,7 +257,7 @@ lemma pairWeil_negSource h f : pairWeil S.neg T (a⁻¹ * upsilonU1 ^ card n) (b
   n') (g.neg, h) (negSource.map f) = negSource.map (pairWeil S T a b (g, h) f) := by
   simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, InvMemClass.coe_inv,
     SubmonoidClass.coe_pow,
-    ContinuousMonoidHom.mul_apply, circleChar_inv_apply, ContinuousMonoidHom.pow_apply,
+    _root_.mul_apply, circleChar_inv_apply, _root_.pow_apply,
     Circle.coe_mul, Circle.coe_inv, Circle.coe_pow, _root_.mul_inv_rev, inv_inv, MonoidHom.coe_mk,
     OneHom.coe_mk, G.det_neg, _root_.smul_apply, ContinuousLinearMap.map_smulₛₗ, Complex.norm_mul,
     Circle.norm_coe, norm_inv, inv_one, mul_one, ← Complex.inv_eq_conj]
@@ -270,12 +272,12 @@ variable (S T)
 Hom(S⁻,T) of c times the negation of f is the complex conjugate of θ(f). -/
 lemma exists_theta_negSource : ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ f, (S.neg.hom T).θ (c • negSource.map f) =
     conj ((S.hom T).θ f) := .imp' _ (by aesop) (negSource.exists_theta_omega_map (S.hom T) _ 1 (by
-  simp_intro .. [Space.neg]; rwa [← smul_mul, ← T.x.1.mul_smul]))
+  simp_intro .. [Space.neg]; rwa [← smul_mul, ← T.x.val.mul_smul]))
 
 /-- If the point of V is, along the splitting e of coordinates, the block diagonal sum of those
 of V₁ and V₂, then θ(f ⊠ f') on Hom(T,V) equals θ(f)θ(f') for data f, f' on Hom(T,V₁),
 Hom(T,V₂). -/
-lemma theta_boxProd_target (h : V.x.1.submatrix e e = fromBlocks V₁.x 0 0 V₂.x) f f' :
+lemma theta_boxProd_target (h : V.x.val.submatrix e e = fromBlocks V₁.x 0 0 V₂.x) f f' :
   (T.hom V).θ (boxProd (homSigns_sum_target hs)
   f f') = (T.hom V₁).θ f * (T.hom V₂).θ f' := theta_boxProd _ (by simp_all [Space.hom]) ..
 
@@ -290,7 +292,7 @@ Hom(V₁,T) and f' on Hom(V₂,T). -/
 lemma pairWeil_boxProd_source h f f' : pairWeil (V₁.sum V₂) T (b * b') a (.sum (g₁, g₂),
   h) (boxProd homSigns_sum_source f f') = boxProd homSigns_sum_source (pairWeil V₁ T
   b a (g₁, h) f) (pairWeil V₂ T b' a (g₂, h) f') := by
-  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, ContinuousMonoidHom.mul_apply,
+  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, _root_.mul_apply,
     Circle.coe_mul, MonoidHom.coe_mk, OneHom.coe_mk,
     show (G.sum (g₁, g₂)).det = g₁.det * g₂.det by simp, map_mul, _root_.mul_inv_rev,
     _root_.smul_apply, map_smul]
@@ -304,7 +306,7 @@ Hom(T,V₁), Hom(T,V₂). -/
 lemma pairWeil_boxProd_target (H : g.mat.submatrix e e = fromBlocks g₁.mat 0 0 g₂.mat) h f f' :
   pairWeil T V a (b * b') (h, g) (boxProd (homSigns_sum_target hs) f f') = boxProd
   (homSigns_sum_target hs) (pairWeil T V₁ a b (h, g₁) f) (pairWeil T V₂ a b' (h, g₂) f') := by
-  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, ContinuousMonoidHom.mul_apply,
+  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, _root_.mul_apply,
     Circle.coe_mul, _root_.mul_inv_rev, MonoidHom.coe_mk, OneHom.coe_mk,
     show g.det = g₁.det * g₂.det by simpa using congr(det $H), map_mul, _root_.smul_apply,
     map_smul]

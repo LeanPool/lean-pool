@@ -53,7 +53,7 @@ U_{xΩa_S}θ_{C^σ} as Taylor series for x ∈ S.
 Known result: Main theorem of complex multiplication for elliptic curves, soft form. -/
 lemma CMLattice.complex_multiplication_theta {d} [PrimeSevenModEight d] (C :
   CMLattice d) σ {Ω₀} (h₀ : C.latticeModule = scaledIdeal d (Ω₀, 1)) : let D := C.galConjugate σ
-  ∃ Ω : ℂˣ, D.area = ‖Ω.1‖ ^ 2 * √d / 2 ∧ ∃ e : ℕ+, Ω.1 * e ∈ D.latticeModule ∧ ∃ β a,
+  ∃ Ω : ℂˣ, D.area = ‖Ω.val‖ ^ 2 * √d / 2 ∧ ∃ e : ℕ+, Ω.val * e ∈ D.latticeModule ∧ ∃ β a,
     MapClusterPt β .atTop (algebraMap (QuadField d) (𝔸f (QuadField d)) ∘ a) ∧ ∀ S :
     Finset (QuadField d), ∀ x ∈ S, taylorVia σ (C.twistedTranslate 1 (x * Ω₀) C.θ) =
     taylorAtZero (D.twistedTranslate 1 (x * Ω * a S) D.θ) := by
@@ -65,8 +65,9 @@ lemma CMLattice.complex_multiplication_theta {d} [PrimeSevenModEight d] (C :
   have E := by simpa [↓mem_scaledIdeal, ← coeIdeal_pow] using (congr(· ∈ $e))
   choose a _ H using by simpa [E] using C.exists_taylorVia_twistedTranslate_theta (C.galConjugate σ)
                           σ (by grind [galConjugate]) Ω₀ (by simp [*, mem_scaledIdeal, quadInt])
-  refine ⟨u * v * .mk0 𝔠.1.absNorm ?_, ?_, ⟨_, p⟩, (E _).2 ⟨_, Ideal.pow_mem_pow 𝔠.1.absNorm_mem 2,
-    ?_⟩, ((isCompact_Ô.smul (𝔠.1.absNorm⁻¹ : QuadField d)).exists_mapClusterPt_of_frequently
+  refine ⟨u * v * .mk0 𝔠.val.absNorm ?_, ?_, ⟨_, p⟩,
+      (E _).2 ⟨_, Ideal.pow_mem_pow 𝔠.val.absNorm_mem 2,
+    ?_⟩, ((isCompact_Ô.smul (𝔠.val.absNorm⁻¹ : QuadField d)).exists_mapClusterPt_of_frequently
     (.of_forall (⟨_, coe_mem_Ô <| a ·, (map_mul ..).symm⟩))).imp fun β b ↦ ⟨_, b.2, ?_⟩⟩
   · simp only [mul_assoc, area_eq_of_eq_scaledIdeal e, Units.val_mul, Complex.norm_mul,
       div_mul_cancel, Units.val_pow_eq_pow_val, coe_mk0, map_pow, coeIdeal_absNorm, Rat.cast_pow,
@@ -87,13 +88,14 @@ f(0) = 0, and ∑_{y ∈ 𝔟_c} f(|Ny|/N𝔟_c) = S_c. Then ∑ w·f(NI) over i
 S_c, w the number of units (0 if infinite). -/
 lemma hasSum_ideal_classes {K ι} [Field K] [NumberField K] [Fintype ι] {𝔟 : ι → _} (f : ℚ → ℝ)
     (h : ∀ C, ∃! c, ClassGroup.mk K (R := 𝓞 K) (𝔟 c) = C) (f0 : f 0 = 0) {S : ι → ℝ}
-    (hS : ∀ c, HasSum (fun y : (𝔟 c).1.1 ↦ f (|Algebra.norm ℚ y.1| / absNorm (𝔟 c).1)) (S c)) :
+    (hS : ∀ c, HasSum (fun y : (𝔟 c).val.val ↦ f (|Algebra.norm ℚ y.val| / absNorm (𝔟 c).val))
+        (S c)) :
     HasSum (Nat.card (𝓞 K)ˣ * f ·.absNorm : Ideal (𝓞 K) → ℝ) (∑ c, S c) := by
-  choose Φ m using fun {c} {y : (𝔟 c).1} ↦ (le_one_iff_exists_coeIdeal.1
-    (div_le_one_of_le₀ (spanSingleton_le_iff_mem.2 y.2) bot_le)).imp fun J e {I} ↦
+  choose Φ m using fun {c} {y : (𝔟 c).val} ↦ (le_one_iff_exists_coeIdeal.1
+    (div_le_one_of_le₀ (spanSingleton_le_iff_mem.2 y.property) bot_le)).imp fun J e {I} ↦
     coeIdeal_inj (J := I).symm.trans (e ▸ div_eq_iff_mul_eq (by simp))
   convert! hasSum_sum fun c _ ↦ (hS c).tsum_fiberwise (@Φ c) with I
-  simp only [val_eq_coe, ← absNorm_span_singleton (𝓞 K), ← m.1 (_ : _ ⁻¹' {I}).2, map_mul,
+  simp only [val_eq_coe, ← absNorm_span_singleton (𝓞 K), ← m.1 (_ : _ ⁻¹' {I}).property, map_mul,
     coeIdeal_absNorm, isUnit_iff_ne_zero, ne_eq, _root_.map_eq_zero, Units.ne_zero,
     not_false_eq_true,
     IsUnit.mul_div_cancel_right, tsum_const, card_coe_set_eq, nsmul_eq_mul, ← sum_mul, ← cast_sum,
@@ -145,7 +147,8 @@ lemma CMLattice.chowla_selberg {d} [PrimeSevenModEight d] (C : CMLattice d) : �
         simpa [*, by simpa using σ.commutes] using! (conj_isogeny_mem_lattice σ
           G G (exists_isIsogeny_of_mul_mem_lattice (h _ y m b rfl)).choose_spec).1
     have R {c} := by simpa [e, ← map_mul] using (A (q c).ge).antisymm' ((i _).1 (A r :))
-    choose F _ hF S using fun c ↦ kronecker_limit ((D c).galConjugate σ).1 (2 / √d) (by simpa)
+    choose F _ hF S using fun c ↦ kronecker_limit ((D c).galConjugate σ).periodPair (2 / √d) (by
+        simpa)
     obtain ⟨b, a⟩ := (HasDerivWithinAt.fun_sum (u := univ) fun c _ ↦ hF c).ofReal_comp,
       ((differentiable_riemannZeta₁ _).hasDerivAt.mul ((analyticAt_entireL (@quadTwist 1 1 d _)
       1).differentiableAt.hasDerivAt.const_mul _)).comp_ofReal.hasDerivWithinAt
@@ -212,8 +215,10 @@ lemma CMLattice.one_le_norm_coeff_translatedWp_nonsplit {d p} [PrimeSevenModEigh
   Fact p.Prime] [PadicPlace p] (C : CMLattice d) (h : ∀ f ∈ C.phiSeriesRing, ‖coeff
   (p - 1) (d⁄dX f)‖ < 1) : 1 ≤ ‖coeff (p - 1) (taylorVia ιₚ C.translatedWp)‖ ∧ chiK d p ≠ 1 := by
   obtain ⟨⟨L, _, -, -, -, e, -, H⟩, s, j : p - 1 ≠ 0, ⟨u, _⟩ : X ^ 2 ∣ taylorVia ιₚ C.translatedWp,
-    m, hm⟩ := C.exists_log_theta, sqrt_neg_mem_quadInt d, pp.1.pred_pos.ne', by simp [X_pow_dvd_iff,
-    ↓forall_lt_succ_right, translatedWp], pp.1.odd_of_ne_two fun e ↦ (norm_lt_one_of_eq_mul_add_mul
+    m, hm⟩ := C.exists_log_theta, sqrt_neg_mem_quadInt d, pp.out.pred_pos.ne', by
+    simp [X_pow_dvd_iff,
+    ↓forall_lt_succ_right, translatedWp], pp.out.odd_of_ne_two fun e ↦
+    (norm_lt_one_of_eq_mul_add_mul
     ((valRingCp p).pow_mem C.norm_a₁_le_one 3) (intCast_mem (valRingCp p) (-32))
     (by simp [e, coeff_one_mul, sq, translatedWp]; ring) (h _ (neg_mem
     C.isSeriesGenerator_translatedWpDeriv.generator_mem)) norm_p_lt_one).ne (norm_disc_eq_one ..)
@@ -226,13 +231,13 @@ lemma CMLattice.one_le_norm_coeff_translatedWp_nonsplit {d p} [PrimeSevenModEigh
     suffices ∀ n ≤ m, ‖(x ^ n).coeff (p - 1)‖ < 1 by simpa [*, mul_pow, ← pow_mul, coeff_X_pow_mul',
       (by simpa [*, add_neg_eq_zero, map_ofNat] using congr(coeff 0 $(e 0)))] using this m
     apply twoStepInduction <;> intros <;> try simp [j, this]
-    grw [← one_mul ‖_‖, ((pp.1.coprime_iff_not_dvd.2 _).norm_natCast_eq_one ℂ_[p]).ge, ← norm_mul,
+    grw [← one_mul ‖_‖, ((pp.out.coprime_iff_not_dvd.2 _).norm_natCast_eq_one ℂ_[p]).ge, ← norm_mul,
       ← coeff_C_mul, ← e, map_add, IsUltrametricDist.norm_add_le_max]
     · apply_rules [max_lt, pow_mem, mul_mem, deriv_mem_phiSeriesRing,
         taylorVia_translatedWp_mem_phiSeriesRing, norm_a₁_le_one, norm_lt_one_of_eq_mul_add_mul (_ :
         _ ∈ valRingCp p) (_ : _ ∈ valRingCp p) rfl] <;> bound
     · rintro ⟨_ | _ | _⟩ <;> lia
-  · let y : valRingCp p := ⟨_, C.norm_le_one_of_isogeny (C.5 s)⟩
+  · let y : valRingCp p := ⟨_, C.norm_le_one_of_isogeny (C.mul_mem_of_quadInt s)⟩
     grw [t, ← sub_eq_of_eq_add' e, ← one_mul ‖_‖,
       ← isUnit_integer_iff_norm_eq_one.1 (.of_map (residue _) (y * y * (-1 - y ^ (p - 1))) _)]
     · simp [coeff_derivative, coeff_C, ← norm_mul]
@@ -253,7 +258,8 @@ Known result: Height of the formal group of a CM curve. -/
 lemma CMLattice.exists_unit_coeff_degree_le {d} [PrimeSevenModEight d] (E :
   CMLattice d) {p} [Fact p.Prime] [PadicPlace p] {Z g : ℂ_[p]⟦X⟧} (Z0 : constantCoeff Z = 0) (Z1 :
   coeff 1 Z = 1) (hZ : ∀ {f}, f ∈ E.phiSeriesRing → f.subst Z ∈ seriesToCp.range)
-  {a q} (m : E.IsIsogeny E.1 a q) (o : Odd q) (hg : g ∈ seriesToCp.range) (g0 : constantCoeff g = 0)
+  {a q} (m : E.IsIsogeny E.periodPair a q) (o : Odd q) (hg : g ∈ seriesToCp.range)
+      (g0 : constantCoeff g = 0)
   (h : subst g Z = ιₚ a • Z) : ¬∀ n ≤ q, ‖coeff n g‖ ≠ 1 := fun H ↦ by
   have D f j (h : ‖coeff j (seriesToCp f)‖ = 1) : f.map (residue (valRingCp p)) ∣ X ^ j :=
     (ValuationRing.dvd_total ..).elim id fun ⟨u, e⟩ ↦ by

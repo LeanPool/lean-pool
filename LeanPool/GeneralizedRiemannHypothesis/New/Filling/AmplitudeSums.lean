@@ -54,7 +54,7 @@ noncomputable instance : Fintype S.GRes := .ofFinite _
 
 lemma besselFn_mul_of_mem_classUnip {c} (u : S.classUnip c) y : S.besselFn (σ := side)
   (S.ratToInf u * y) =
-  S.besselFn (σ := side) y := have := u.2
+  S.besselFn (σ := side) y := have := u.property
   by simp_all [classUnip, besselFn_ratToInf_mul,
     unipotentChar_eq_of_mem_principalLevel (one_mem _) _ c.out]
 
@@ -124,7 +124,7 @@ lemma amplitudeAbs_lt_top_and_cut_le : let X d := T ∩ S.termsOver c s d; (∀ 
     exists_classUnip_mul_mem_boxedPoints d (Set.mem_of_indicator_ne_zero h · ⟨⟩)
   have n y := lintegral_mono (μ := .pi m) fun g ↦ tsum_classCutoff_box_le (V := ⊤) (y' :=
     y) Sigma.subtype_ext (fun (p : Σ d, X d) h ↦
-    ⟨termsOver.mul p.2.2.2 (termsOver.inv (a h).2), by simp [a h], by
+    ⟨termsOver.mul p.2.property.2 (termsOver.inv (a h).2), by simp [a h], by
       simpa using! b h, Set.indicator_le_self _ _ g⟩) (by simp)
   simp (disch := fun_prop (disch := tauto)) only [Q, pi_pi, mul_one, lintegral_const,
     lintegral_indicator_const R, lintegral_tsum, tsum_sigma'] at n
@@ -250,8 +250,8 @@ lemma hasSum_amplitudeSum_change_of_weight c s c' (φ : _ → _ → _) (h : ∀ 
   let : MulAction Δ X := by
     refine { smul := ?_, one_smul := ?_, mul_smul := ?_ }
     · intro u γ
-      refine ⟨_, (hT _ u.1⁻¹.2.1 _ u.2⁻¹.2.1 _).2 γ.2.1, ?_⟩
-      simpa using termsOver.mul (termsOver.mul u.1.2.2 γ.2.2) u.2⁻¹.2.2
+      refine ⟨_, (hT _ u.1⁻¹.property.1 _ u.2⁻¹.property.1 _).2 γ.property.1, ?_⟩
+      simpa using termsOver.mul (termsOver.mul u.1.property.2 γ.property.2) u.2⁻¹.property.2
     · simp [HSMul.hSMul, Δ]
     · simp [HSMul.hSMul, Δ]
   let Y := InfinitePlace E → 𝔰.G₁
@@ -316,8 +316,8 @@ lemma amplitudeSum_move {c t c₁ σ c' t' c₁' σ'} (h : σ ∈ besselS) (o : 
     (integral_mul_left_eq_self _ (S.ratToInf σ)).symm.trans ?_)).tsum_eq
   simp [↓← L.integral_comp_comm (f.1 γ), ← hL]
 
-lemma amplitudeSum_besselU_mul {u u' : S.latStabilizer} (hu : u.1 ∈ besselU) (hu' :
-  u'.1 ∈ besselU) c s c' : S.amplitudeSum (σ := side) T c (S.reduction u * s * (S.reduction
+lemma amplitudeSum_besselU_mul {u u' : S.latStabilizer} (hu : u.val ∈ besselU) (hu' :
+  u'.val ∈ besselU) c s c' : S.amplitudeSum (σ := side) T c (S.reduction u * s * (S.reduction
     u')⁻¹) c' =
   ((S.unipotentChar u)⁻¹ * S.unipotentChar u') • S.amplitudeSum (σ := side) T c s c' := by
   obtain ⟨⟨x, _, ⟨k, _⟩, _⟩, _, a', ⟨k', _⟩, _⟩ := exists_rat_approx_unipotentChar_eq c hu,
@@ -341,7 +341,8 @@ c = c' and i = j, and 0 otherwise. -/
 lemma amplitudeSum_besselS_one i j : S.amplitudeSum (σ := .full) (S.ratMiddle E).besselS c 1 c' (i,
   j) = ite (c = c' ∧ i = j) S.unipCovolume 0 := by
   obtain h | rfl := ne_or_eq c c'
-  · rw [amplitudeSum, tsum_congr fun γ ↦ (h (γ.2.elim eq_and_mem_classUnip_of_besselS).1).elim,
+  · rw [amplitudeSum, tsum_congr fun γ ↦
+      (h (γ.property.elim eq_and_mem_classUnip_of_besselS).1).elim,
     tsum_zero]
     simp [h]
   obtain ⟨k, f, -⟩ := hasSum_amplitudeSum_change_of_weight (side := .full) isStable_besselS c 1 c
@@ -353,7 +354,8 @@ lemma amplitudeSum_besselS_one i j : S.amplitudeSum (σ := .full) (S.ratMiddle E
     eval_integral_piLp (f _).eval_piLp,
     ← ((measurePreserving_pi_orbitMeasure 𝔰.besselHaar).fubini ((f _).eval_piLp _)).2]
   simp [besselKernel, besselFn, ← prod_mul_distrib, Pi.mul_def,
-    ((besselSys ..).tail.isBesselFunction _).2, mul_conj', integral_complex_ofReal, mul_mul_mul_comm
+    ((besselSys ..).tail.isBesselFunction _).map_U, mul_conj', integral_complex_ofReal,
+    mul_mul_mul_comm
     _ _ (starRingEnd _ _), apply_ite ofReal, integral_toReal (Measurable.aemeasurable (by fun_prop))
     (ae_lt_top (by fun_prop) (S.lintegral_classCutoff_eq_unipCovolume c _ ▸ ofReal_ne_top)),
     lintegral_classCutoff_eq_unipCovolume, Fintype.prod_boole, (integral_fintype_prod_eq_prod

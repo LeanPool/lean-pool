@@ -34,8 +34,9 @@ attribute [local grind] monomialSection sigmaSign
 σ(a)Λ_{C′} ⊂ Λ_{D′}; σ(a)t_{C′} ∈ Λ_{D′} implies at_C ∈ Λ_D; if `PrimeSevenModEight` d′, a ≠ 0 and
 σ(a): C′ → D′ has degree N, then (θ_{D′}/σθ_D)(σ(a)z) = (θ_{C′}/σθ_C)(z)^N as series. -/
 lemma conj_isogeny_mem_lattice {C' D' : CMLattice d'} {N} (h : C'.a₁ = σ C.a₁) (k : D'.a₁ = σ D.a₁)
-  (ha : C.IsIsogeny D.1 a N) : (∀ l ∈ C'.Λ, σ a * l ∈ D'.Λ) ∧ (σ a * C'.t ∈ D'.Λ → a * C.t ∈ D.Λ) ∧
-    ∀ [PrimeSevenModEight d'], a ≠ 0 → C'.IsIsogeny D'.1 (σ a) N →
+  (ha : C.IsIsogeny D.periodPair a N) : (∀ l ∈ C'.Λ, σ a * l ∈ D'.Λ) ∧ (σ a * C'.t ∈ D'.Λ → a *
+      C.t ∈ D.Λ) ∧
+    ∀ [PrimeSevenModEight d'], a ≠ 0 → C'.IsIsogeny D'.periodPair (σ a) N →
   rescale (σ a) (thetaQuotient D σ D') = thetaQuotient C σ C' ^ N := by
   choose y μ _ _ T using exists_conjugate_section σ h C'.t
   choose A p e v using (T <| C.comp_mul_mem_sections ha <| D.monomialSection_mem ·)
@@ -62,9 +63,10 @@ namespace CMLattice
 θ_D/σθ_C = 1: the Taylor series of θ_D is the σ-conjugate of that of θ_C. -/
 lemma thetaQuotient_eq_one (h : D.a₁ = σ C.a₁) : thetaQuotient C σ D = 1 := by_contra fun H ↦ by
   let ⟨n, W, e⟩ := WfDvdMonoid.max_power_factor (sub_ne_zero.2 H) PowerSeries.irreducible_X
-  have K {a} m a0 : a ^ n = a * star a := have ⟨N, k⟩ := exists_isIsogeny_of_mul_mem_lattice (C.5 m)
+  have K {a} m a0 : a ^ n = a * star a := have ⟨N, k⟩ :=
+      exists_isIsogeny_of_mul_mem_lattice (C.mul_mem_of_quadInt m)
     have := congr(coeff n $((conj_isogeny_mem_lattice σ h h k).2.2 a0
-      (by simp_all [D.5]) ▸ map_sub (rescale (σ a)) _ 1))
+      (by simp_all [D.mul_mem_of_quadInt]) ▸ map_sub (rescale (σ a)) _ 1))
     by simp_all [← mul_geom_sum, mul_assoc, ↓coeff_rescale, coeff_X_pow_mul', thetaQuotient,
       X_dvd_iff, field]
   simpa [by simpa [← sq] using congrArg norm ∘ @K 2 (by simp), quadGen, sq, NeZero.ne, field,
@@ -76,13 +78,13 @@ variable (C D)
 CM datum C' for the same d with a₁(C') = σ(a₁(C)). -/
 lemma exists_galConjugate : ∃ C', @a₁ d C' = σ C.a₁ := by
   obtain ⟨L, invariants⟩ := exists_lattice_of_g₂_g₃
-    (by simpa using σ.injective.ne (weierstrass_disc_ne_zero C.1))
+    (by simpa using σ.injective.ne (weierstrass_disc_ne_zero C.periodPair))
   obtain ⟨t, equation⟩ := GRH.PeriodPair.exists_weierstrassP_eq_of_cubic L
     (σ (C.weierstrassP C.t)) 0 (by grind [g₃_eq])
   let D :
     CMLattice 0 := by use L, t, σ C.a₁ <;> simp_all [← map_pow, ← derivWeierstrassP_eq_zero_iff]
   have I {a} m := @conj_isogeny_mem_lattice _ _ _ _ a _ σ D D _ rfl rfl
-    (exists_isIsogeny_of_mul_mem_lattice (C.5 m)).choose_spec
+    (exists_isIsogeny_of_mul_mem_lattice (C.mul_mem_of_quadInt m)).choose_spec
   refine ⟨{D with mul_mem_of_quadInt := ?_, quadGen_mul_t_notMem := ?_}, rfl⟩ <;>
     grind [CMLattice, → conj_mem_quadInt, I quadGen_mem_quadInt]
 
@@ -105,7 +107,8 @@ lemma exists_taylorVia_twistedTranslate_theta (e : D.a₁ = σ C.a₁) Ω (H : �
   simp only [thetaQuotient_eq_one _ e, one_pow, one_mul] at M T
   have Z {m f g a} k (c : taylorAtZero g = taylorVia σ.symm f) s (_ :
     Differentiable ℂ g := by fun_prop) := (T (@comp_mul_mem_sections d D _ D a _
-    (exists_isIsogeny_of_mul_mem_lattice (D.5 s)).choose_spec m f k)).elim fun _ ⟨h, _, e⟩ ↦
+    (exists_isIsogeny_of_mul_mem_lattice (D.mul_mem_of_quadInt s)).choose_spec m f k)).elim fun _
+    ⟨h, _, e⟩ ↦
     eq_of_taylorAtZero_eq (g := (g <| a * ·)) h.1 (by fun_prop) (by aesop) ▸ e
   let v : ℂ := 2 * (n : ℂ) ^ 2 * w'
   have hv : v ∈ D.Λ := by
@@ -123,7 +126,7 @@ lemma exists_taylorVia_twistedTranslate_theta (e : D.a₁ = σ C.a₁) Ω (H : �
     have lattice : (n : ℂ) * ((x : ℂ) * y) ∈ E.Λ := by
       rw [← mul_assoc]
       exact E.mul_mem_of_quadInt h hy
-    simpa using (@twistedTranslate_comp_mem d E _ (n : ℂ) _ _ (by simp_all [E.5])
+    simpa using (@twistedTranslate_comp_mem d E _ (n : ℂ) _ _ (by simp_all [E.mul_mem_of_quadInt])
       (Int.cast_ne_zero.mpr o) lattice)
   obtain ⟨g, p, q, _⟩ := T (P hv)
   ext j

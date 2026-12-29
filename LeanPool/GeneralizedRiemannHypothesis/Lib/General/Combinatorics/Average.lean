@@ -53,11 +53,14 @@ omit [Fintype ι] in
 lemma algebraicIndependent_emb {E} [Field E] [NumberField E] : AlgebraicIndependent ℂ
     fun (p : ι × (E →+* ℂ)) (α : ι → _) ↦ p.2 (2 * α p.1 : 𝓞 E) :=
   algebraicIndependent_iff.2 fun P h ↦ funext fun v ↦ let b := canonicalEmbedding.latticeBasis E
-  by simpa [aeval_bind₁, two_mul, by simpa [↓funext_iff] using b.sum_repr] using congr(aeval
-      (fun p ↦ b.repr (v ⟨p.1, ·⟩ / 2) p.2) $((funext_set _ (fun _ ↦ infinite_range_of_injective
-      Nat.cast_injective) (by simpa [← range_piMap, ← aeval_eq_eval, aeval_bind₁, b, two_mul,
+  by simpa [comp_aeval_apply, two_mul,
+    by simpa [↓_root_.funext_iff] using b.sum_repr] using congr(MvPolynomial.aeval
+      (fun (p : ι × _) ↦ b.repr (v ⟨p.1, ·⟩ / 2) p.2)
+      $((funext_set _ (fun _ ↦ infinite_range_of_injective
+      Nat.cast_injective) (by simpa [← range_piMap, ← aeval_eq_eval, comp_aeval_apply, b, two_mul,
       comp_aeval_apply] using fun z : _ × _ → ℕ ↦ (congr(Pi.evalAlgHom ℂ _ (∑ k, z ⟨·, k⟩ *
-      basis E k) $h))) : P.bind₁ (fun (i, σ) ↦ 2 • ∑ k, .X (i, k) * .C (b k σ)) = 0)))
+      basis E k) $h))) : P.aeval (fun (i, σ) ↦
+      2 • ∑ k, .X (i, k) * .C (b k σ)) = (0 : MvPolynomial (ι × _) ℂ))))
 
 /-- Let the functions c(i, σ) be algebraically independent, |ι| ≥ total degree of q σ, and each
 multiset x j σ have a elements. A linear form killing the families j ↦ ∏_{i,σ} ∏_{t ∈ x j σ}

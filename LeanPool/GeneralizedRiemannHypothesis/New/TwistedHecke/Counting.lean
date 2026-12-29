@@ -10,6 +10,7 @@ public import Mathlib.Algebra.MvPolynomial.Expand
 public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.GroupTheory.Complement
 public import LeanPool.GeneralizedRiemannHypothesis.New.TwistedHecke.InterlacingCone
 public import LeanPool.GeneralizedRiemannHypothesis.New.TwistedHecke.FrobeniusFactors
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Green.CuspidalAtScalars
@@ -47,7 +48,7 @@ instance [Finite (IsLocalRing.ResidueField W)] (τ) :
 /-- For a finite field K with q elements, the index of the lower triangular subgroup in GL_k(K),
 the number of full flags, is at most ∏_{l=1}^{k} (q^l − 1)/(q − 1). -/
 lemma index_borel_le [Finite K] : (parabolic (R := K) (OrderDual.toDual ∘ @Fin.val k)).index ≤ ∏ l :
-    Fin k, ((Nat.card K : ℝ) ^ (l.1 + 1) - 1) / (Nat.card K - 1) := by
+    Fin k, ((Nat.card K : ℝ) ^ (l.val + 1) - 1) / (Nat.card K - 1) := by
   set A := @parabolic ..
   simpa [card_GL_eq_prod, Nat.card_pi, Nat.card_units, prod_range, Finite.one_lt_card,
     prod_pow_eq_pow_sum,
@@ -55,13 +56,14 @@ lemma index_borel_le [Finite K] : (parabolic (R := K) (OrderDual.toDual ∘ @Fin
     (card_le_card_of_injective (fun x : ∀ i, Kˣ × (Set.Iio i → K) ↦ ⟨.mkOfDetNeZero (of fun i j ↦
     ite _ 0 (dite _ ((x i).2 ⟨j, ·⟩) fun _ ↦ (x i).1)) (by simp +contextual [BlockTriangular,
     det_of_isLowerTriangular, univ.prod_eq_zero_iff]), fun _ _ ↦ (ite_eq_left ·)⟩) fun x y h ↦ by
-    ext i j <;> [simpa using congr($h.1 i i); simpa [lt_asymm, j.2.out] using congr($h.1 i j)])))
+    ext i j <;> [simpa using congr($(h).val i i); simpa [lt_asymm,
+        j.property.out] using congr($(h).val i j)])))
 
 variable (a) in
 /-- The real vectors β whose excess `TwistingData.excessWeight` i b (b+1) is, for all letters i, at
 most h if b + 1 = a and at most 0 otherwise. -/
 def TwistingData.excessCone (h : ℝ) :=
-  {β | ∀ i (b b' : Fin k), b.1 + 1 = b' → T.excessWeight i b b' ⬝ᵥ β ≤ ite (b' = a) h 0}
+  {β | ∀ i (b b' : Fin k), b.val + 1 = b' → T.excessWeight i b b' ⬝ᵥ β ≤ ite (b' = a) h 0}
 
 private lemma TwistingData.convex_excessCone_inter_slab (h : ℝ) (u : ZMod N → ℝ) :
     Convex ℝ (T.excessCone a' h ∩ slab k u) := by
@@ -81,7 +83,7 @@ private lemma TwistingData.weight_nonpos_of_least_representative [CharP K T.p]
     (hα : α ∈ (T.polyAction x f).support)
     (minimum : let w (z : Fin k × ZMod N) : ℝ := if T.isEven z.2 then z.1 else -z.1
       ∀ (y : R) β, β ∈ (T.polyAction y f).support → weight w α ≤ weight w β)
-    (i : ZMod N) (b b' : Fin k) (adjacent : b.1 + 1 = b')
+    (i : ZMod N) (b b' : Fin k) (adjacent : b.val + 1 = b')
     (sameBlock : twoBlock k a' b = twoBlock k a' b') :
     weight (T.excessWeight i b b') α ≤ 0 := by
   let w (z : Fin k × ZMod N) : ℝ := if T.isEven z.2 then z.1 else -z.1
@@ -90,7 +92,7 @@ private lemma TwistingData.weight_nonpos_of_least_representative [CharP K T.p]
   · intro g hg
     obtain ⟨⟨y, z⟩, hz⟩ := representatives.2 (⟨g, hg⟩⁻¹ * x)
     have effect : T.polyAction g⁻¹ (T.polyAction x f) = T.polyAction y (T.polyAction z f) := by
-      simpa using congr(T.polyAction ($hz.symm).1 f)
+      simpa using congr(T.polyAction ($hz.symm).val f)
     rw [effect]
     have least : T.polyAction z f ∈ gaussFiltration (adicFiltration T.w) w (0 + weight w α) := by
       intro β
@@ -105,7 +107,7 @@ private lemma TwistingData.weight_nonpos_of_least_representative [CharP K T.p]
       refine sum_mem fun row _ ↦ monomial_mem_gaussFiltration (mem_adicFiltration_of_nonpos ?_)
       intro nonzero
       have coefficient := (T.p_dvd_letterMatrix_of_mem_parahoric j.2
-        (Subgroup.mem_subgroupOf.1 y.2) row j.1).mt (by simpa [pZero] using nonzero)
+        (Subgroup.mem_subgroupOf.1 y.property) row j.1).mt (by simpa [pZero] using nonzero)
       by_cases parity : T.isEven j.2
       · simp only [parity, ↓reduceIte] at coefficient
         simp only [w, parity, ↓reduceIte, weight_single, one_smul, sub_nonpos]
@@ -139,7 +141,7 @@ private lemma TwistingData.weight_nonpos_of_least_representative [CharP K T.p]
 /-- For K of characteristic p, a' = a + 1: dim `TwistingData.excessCond` n a a' 0 h ≤ [L : ℐ ∩
 L]·vol(`TwistingData.excessCone` a' (h + N(k+1)) ∩ Σ), L the block diagonal group (blocks a', k −
 a'), ℐ the lower Iwahori subgroup, Σ = `slab` of degrees in [n+k, n+k+1]. -/
-lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a') n h :
+lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.val + 1 = a') n h :
     finrank K (T.excessCond n a a' ⊥ h) ≤ (parahoric W (↑)).relIndex (levi W (twoBlock k a')) *
   volume.real (T.excessCone a' (h + N * (k + 1)) ∩ slab k fun _ ↦ n + k + 1) := by
   -- the set is convex, so its points over `m ^ (k N)` tend to its volume; take `m = q ^ t`
@@ -166,7 +168,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a'
     norm_cast
     -- `p F = ∑ F_u (x ^ m) x ^ γ u`, `γ u ≡ u` modulo `m` of degree in `[k m, (k + 1) m)`
     let γ (u : Fin k × ZMod N → Fin m) := equivFunOnFinite.symm fun x ↦
-      u x + m * ite (x.1 = a) (k - (∑ b, (u (b, x.2)).1) / m) 0
+      u x + m * ite (x.1 = a) (k - (∑ b, (u (b, x.2)).val) / m) 0
     let p := ∑ u, .mulRight K (monomial (γ u) 1) ∘ₗ (expand m).toLinearMap ∘ₗ polyOfCoeffs ∘ₗ
       (T.excessCond n a a' ⊥ h).subtype ∘ₗ .proj u
     -- `p F` is determined by its coefficients at these exponents, one translate per flag
@@ -183,7 +185,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a'
         Function.eval,
         _root_.map_sum, expand_monomial, LinearMap.mulRight_apply, monomial_mul_monomial, mul_one,
         mem_sigma, mem_univ, OneMemClass.coe_one, map_one, AlgHom.one_apply,
-        MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sum, Finsupp.coe_finsetSum,
+        MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sum, FunLike.coe_sum,
         coeff_monomial, ne_eq, true_and, p]
       rw [Fintype.sum_eq_single u fun v n ↦ Finset.sum_eq_zero fun _ _ ↦ ite_eq_right fun e ↦ n (by
       ext x; simpa [γ, mod_eq_of_lt, -mul_ite] using congr($e x % m))]; simpa [m1.ne']⟩
@@ -204,8 +206,9 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a'
           (T.letterMatrix _ x b _))
         _ at hv
       simp [γ, weight_eq_sum, sum_prod_type, Nat.mul_sub] at hv
-      grind [(by grw [Fin.is_le']; simp : ∑ b, (u (b, s)).1 ≤ k * m), mul_div_self_eq_mod_sub_self,
-        mod_lt (∑ b, (u (b, s)).1) m1]
+      grind [(by grw [Fin.is_le']; simp : ∑ b, (u (b, s)).val ≤ k * m),
+          mul_div_self_eq_mod_sub_self,
+        mod_lt (∑ b, (u (b, s)).val) m1]
     refine ⟨fun i b b' e ↦ ?_, fun _ ↦ by positivity, fun s ↦ by simp [← univ.mul_sum, exponentOf,
       field, ← cast_sum, ← degree_eq_sum, Monomials.degree_eq, ← sum_div]; norm_cast; grind [he s]⟩
     simp_rw [dotProduct, mul_div, ← sum_div, ← nsmul_eq_mul', ← weight_eq_sum, field, mul_ite_zero]
@@ -233,14 +236,14 @@ lemma TwistingData.excessWeight_dotProduct_permStep i ν :
 
 /-- For a' = a + 1 there is a vector σ in `TwistingData.excessCone` a' (−1) with all coordinates in
 [0, P^{3a'}]. -/
-lemma TwistingData.exists_mem_excessCone_mem_Icc (ha : a.1 + 1 = a') :
-    ∃ σ ∈ T.excessCone a' (-1), σ ∈ Set.Icc 0 fun _ ↦ (T.P ^ (3 * a'.1) : ℝ) := by
+lemma TwistingData.exists_mem_excessCone_mem_Icc (ha : a.val + 1 = a') :
+    ∃ σ ∈ T.excessCone a' (-1), σ ∈ Set.Icc 0 fun _ ↦ (T.P ^ (3 * a'.val) : ℝ) := by
   obtain ⟨h5, hq, e⟩ := T.five_le_P, le_self_pow (NeZero.ne N) T.P,
     @T.excessWeight_dotProduct_permStep _ k
   rify at h5 hq e ⊢
   generalize (_ ^ T.o₀ : ℝ) = P at *
-  let u b := ite (b ≤ a) (P ^ (2 * (a.1 - b)) * 2) 0
-  have s b : (P ^ 2 - 1) * u b ∈ Set.Icc 0 (P ^ (3 * a'.1)) := by
+  let u b := ite (b ≤ a) (P ^ (2 * (a.val - b)) * 2) 0
+  have s b : (P ^ 2 - 1) * u b ∈ Set.Icc 0 (P ^ (3 * a'.val)) := by
     simp only [Set.mem_Icc, u]
     split
     · constructor
@@ -285,7 +288,7 @@ def HeckeSizes (P d N k n r ℓ : ℕ) (κ y z : ℝ) := 0 < r ∧ 2 * r ≤ k �
 `twoBlock` a' and m counts degree-n monomials in k variables.
 
 Dimension bounds mod p from flags and a cone volume. -/
-lemma TwistingData.index_mul_finrank_excessCond_le [CharP K T.p] (ha : a.1 + 1 = a') {n ℓ h κ z}
+lemma TwistingData.index_mul_finrank_excessCond_le [CharP K T.p] (ha : a.val + 1 = a') {n ℓ h κ z}
   (big : HeckeSizes T.P T.o₀ N k n a' ℓ κ h z) : (parahoric W (twoBlock k a')).index * finrank K
   (T.excessCond n a a' ⊥ h) ≤ (1 + κ) * Fintype.card (Monomials (Fin k) n) ^ N := by
   obtain ⟨_ | k, ⟨σ, σ1, _, σ2⟩, _, -, -, _, _, _⟩ := k, T.exists_mem_excessCone_mem_Icc ha,
@@ -310,7 +313,7 @@ lemma TwistingData.index_mul_finrank_excessCond_le [CharP K T.p] (ha : a.1 + 1 =
         simp only [Pi.smul_apply, smul_eq_mul, τ]
         grw [σ2 _, ← add_one_le_exp]
         simp
-        grind))))] <;> try simp only [mul_pow, ← exp_nat_mul, mul_div_assoc, Finset.card_univ,
+        grind))))] <;> try simp only [mul_pow, ← exp_natCast_mul, mul_div_assoc, Finset.card_univ,
           ZMod.card, ENNReal.toReal_pow, toReal_eNorm, norm_mul, norm_eq_abs, abs_exp, norm_div,
           norm_pow, RCLike.norm_natCast, card_coe, card_finsuppAntidiag_nat_eq_choose,
           Fintype.card_fin, succ_add_sub_one, ne_eq, ENNReal.pow_eq_top_iff, eNorm_ne_top,
@@ -370,7 +373,8 @@ lemma TwistingData.sum_finrank_deepForms_le [CharP K T.p] {n r ℓ κ h z} (big 
   -- a form in `V_d` is determined by its coefficients at the monomials of cost at least `d`
   grw [((LinearMap.funLeft K K Subtype.val).domRestrict _).finrank_le_finrank_of_injective
     (.of_ker _ fun F e ↦ F.ext (Not.imp_symm (T.exists_le_weight_of_mem_deepForms hk
-    (by norm_cast at *; lia) F.2) fun ⟨β, h, H⟩ ↦ h congr($e ⟨β, lt_succ_of_le (le_floor H)⟩)))]
+    (by norm_cast at *; lia) F.property) fun ⟨β, h, H⟩ ↦
+    h congr($e ⟨β, lt_succ_of_le (le_floor H)⟩)))]
   -- count each monomial for the `d` up to its cost
   simp only [succ_eq_add_one, finrank_fintype_fun_eq_card, ↓← mem_range, cast_pow, pow_ite,
     pow_one, weight_eq_sum, nsmul_eq_mul, Fintype.card_subtype, ← sum_boole, (range M).sum_comm,

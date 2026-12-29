@@ -48,14 +48,14 @@ variable {E : Type*} [Field E] [CMType E] {n p : Type _} [Fintype n] {s : n → 
 seal dotProduct in
 lemma Space.theta_omega_ratEmbed_of_mul_k [WeilData E] (γ : U V.J) (D :
   V.Splitting (stdSpace E Empty) p) (a : GL p E)
-  (h : γ.1.1 * D.k = D.k * a.1) f : V.θ (V.ω (V.ratEmbed γ) f) = V.θ f := ((splittingOfGram _
+  (h : γ.val.val * D.k = D.k * a.val) f : V.θ (V.ω (V.ratEmbed γ) f) = V.θ f := ((splittingOfGram _
   (D.gram_eq_hypSum ▸ U.gram_invariant γ ..) D.card_eq).hasSum_theta_mixedTerm _).unique (by
   convert D.hasSum_theta_mixedTerm f using 3
   simp only [mixedTerm, mul_fromCols, ContinuousLinearMap.comp_apply]
-  have moved : D.ActsOnFrame (V.ratEmbed γ) (a.1.map toAdele) := by
-    change (V.ratEmbed γ).mat * D.kAdelic = D.kAdelic * a.1.map toAdele
+  have moved : D.ActsOnFrame (V.ratEmbed γ) (a.val.map toAdele) := by
+    change (V.ratEmbed γ).mat * D.kAdelic = D.kAdelic * a.val.map toAdele
     simpa [mat_ratEmbed, kAdelic, Space.ratMap, Matrix.map_mul, h, Matrix.mul_assoc] using
-      ratMap_mul_toAdele V V γ.1.1 D.k
+      ratMap_mul_toAdele V V γ.val.val D.k
   erw [D.zeroTerm_congr, lAdelic, ← ratMap_mul_toAdele, ← mulVec_mulVec, ← V.ω_ϱ (V.ratEmbed γ),
     D.zeroTerm_omega 1 _ moved
     _ congr($(a.map_det toAdele))]
@@ -79,8 +79,8 @@ lemma Space.theta_omega_ratEmbed [WeilData E] (γ : U V.J) f
     ext; choose z a _ using ((unitary E).subtype_injective.tendsto_cofinite.eventually (.all
       (![1, γ] ·|>.1.1ᴴ.finite_spectrum))).exists.imp fun _ h ↦ (h ·|>.mul V.isUnit_J)
     let D i : W.Splitting (stdSpace E Empty) n := by
-      use -fromRows (a i).2 (z.1 • (a i).2), fromRows (![1, γ] i) 1, 0, ?_, ?_,
-        .trans ?_ (a i).3 <;> simp [*, W, sub_mul, two_mul, smul_smul, ← Algebra.smul_def,
+      use -fromRows (a i).inv (z.val • (a i).inv), fromRows (![1, γ] i) 1, 0, ?_, ?_,
+        .trans ?_ (a i).val_inv <;> simp [*, W, sub_mul, two_mul, smul_smul, ← Algebra.smul_def,
         neg_add_eq_sub, mem_U.1, ← ext_iff]
     have ⟨u, hu⟩ := W.witt (.of_isUnit_gram ((D 1).gram_eq_hypSum ▸ isUnit_J _)) (.of_isUnit_gram
       ((D 0).gram_eq_hypSum ▸ isUnit_J _)) (by simp)
@@ -107,8 +107,8 @@ lemma Space.theta_omega_ratEmbed [WeilData E] (γ : U V.J) f
     simp_all [θ, DFunLike.ext_iff]
 
 lemma Space.hom_point_inv_mul_kronecker {m m'} (A : Matrix n' m' E) (B : Matrix m n₁ E) :
-  (V'.hom T).x⁻¹.1 * (A ⊗ₖ Bᵀ).map toAdele =
-  (T.x⁻¹.1 * A.map toAdele) ⊗ₖ (B.map toAdele * V'.x.1)ᵀ := by simp [hom, map_kronecker]
+  (V'.hom T).x⁻¹.val * (A ⊗ₖ Bᵀ).map toAdele =
+  (T.x⁻¹.val * A.map toAdele) ⊗ₖ (B.map toAdele * V'.x.val)ᵀ := by simp [hom, map_kronecker]
 
 noncomputable instance Space.instInvertibleMatrixJ : Invertible V.J := V.isUnit_J.invertible
 
@@ -150,14 +150,14 @@ lemma G.onHom_mulVec x : (onHom p).mat *ᵥ x = matToVec (p.2.mat * vecToMat x *
 lemma G.onHom_eq : onHom p =
     (fun w ↦ pairHom _ s₁ (p.1.1 w, p.2.1 w), U.kron (one_mul 1) (by simp) (p.1.2, p.2.2)) := rfl
 
-lemma G.onHom_snd : (onHom p).2.1.1 = p.2.2 ⊗ₖ p.1.2⁻¹.1.1ᵀ := rfl
+lemma G.onHom_snd : (onHom p).2.val.val = p.2.2 ⊗ₖ p.1.2⁻¹.val.valᵀ := rfl
 
-@[simp] lemma G.coe_det : g.det.1 = g.mat.det := rfl
+@[simp] lemma G.coe_det : g.det.val = g.mat.det := rfl
 
 lemma G.onHom_fin g h : let k : G E (homSigns s₁ s') := onHom ((1, g), 1, h); k = (1, k.2) := by
   simp [onHom_eq]; rfl
 
-@[simp↓] lemma G.det_snd : g.det.1.2 = g.2.1.1.det := map_det (.snd ..) g.mat
+@[simp↓] lemma G.det_snd : g.det.val.2 = g.2.val.val.det := map_det (.snd ..) g.mat
 
 @[fun_prop] lemma G.continuous_det :
     Continuous (det : G E s' → _) := continuous_mat.matrix_det.subtype_mk _
@@ -165,9 +165,10 @@ lemma G.onHom_fin g h : let k : G E (homSigns s₁ s') := onHom ((1, g), 1, h); 
 lemma G.det_onHom : (onHom p).det =
   p.2.det ^ card n₁ * p.1.det⁻¹ ^ card n' := by ext1; simp [← map_inv]
 
-@[simp↓] lemma det_fst : g.det.1.1 = fun w ↦ (g.1 w).1.1.det := funext (evalInf · |>.map_det _)
+@[simp↓] lemma det_fst : g.det.val.1 = fun w ↦ (g.1 w).val.val.det :=
+    funext (evalInf · |>.map_det _)
 
-@[simp↓] lemma det_atPlace w : g.det.1.2 w = (g.2.atPlace w).1.det :=
+@[simp↓] lemma det_atPlace w : g.det.val.2 w = (g.2.atPlace w).val.det :=
   g.det_snd ▸ (_root_.GRH.evalAt w).map_det _
 
 end
@@ -191,10 +192,10 @@ lemma G.onHom_mem_Gamma {h} : g ∈ S.Γ → h ∈ T.Γ → onHom (g, h) ∈ (S.
   rw [← inv_mem_iff]
   simp_all [↓mem_Γ_iff_range, Space.hom, mul_assoc, mul_mem]
 
-@[simp] lemma pairChar_apply : pairChar a b p = a.1 p.2.det * (b.1 p.1.det : ℂ)⁻¹ := mul_comm ..
+@[simp] lemma pairChar_apply : pairChar a b p = a.val p.2.det * (b.val p.1.det : ℂ)⁻¹ := mul_comm ..
 
 @[simp] lemma AutChar.apply_det_ratEmbed γ :
-    a.1 (S.ratEmbed γ).det = 1 := a.2 _ ⟨_, (map_det ..).trans (det_units_conj ..).symm⟩
+    a.val (S.ratEmbed γ).det = 1 := a.property _ ⟨_, (map_det ..).trans (det_units_conj ..).symm⟩
 
 variable (p : G E s × G E s') [WeilData E]
 
@@ -235,7 +236,7 @@ attribute [local simp] AutChar.baseChange_apply_coe_toFun AutChar.spaceChar Spac
 /-- For a space T with adelic frame x, the invertible adelic matrix (x⁻¹)* ε, with inverse ε x*,
 where ε is the standard form of its signs. -/
 noncomputable def Space.dualFrame : GL n (𝔸 E) := by
-  use S.x⁻¹.1ᴴ * stdForm E s, stdForm E s * S.xᴴ <;> simp [conjTranspose_nonsing_inv]
+  use S.x⁻¹.valᴴ * stdForm E s, stdForm E s * S.xᴴ <;> simp [conjTranspose_nonsing_inv]
 
 seal CStarMatrix
 
@@ -303,7 +304,7 @@ end
 variable {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} {n₀ p : Type}
   [Fintype n₀] [Fintype p] {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀}
   (D : V.Splitting V₀ p) (T : Space E n' s') (a b : AutChar E) (g : G E s) (g₀ : G E s₀)
-  (m : GL p _) (hk : D.ActsOnFrame g m.1) (hi : D.iCoord * (g.mat * D.iAdelic) = mat (s := s₀) g₀)
+  (m : GL p _) (hk : D.ActsOnFrame g m.val) (hi : D.iCoord * (g.mat * D.iAdelic) = mat (s := s₀) g₀)
 
 /-- For an adelic n′×p matrix x, the map f ↦ f[x]: the zero term, along maps killing k^⊥, of
 ϱ(xTilde)f, where xTilde ∈ Hom(V,T) has xTildek = x and kills l, ι. -/
@@ -315,24 +316,24 @@ attribute [local simp] homSource_iAdelic homSource_kAdelic homSource_lAdelic hom
 /-- For an adelic n′×p matrix x and x_T the point of T, the map `Space.Splitting.sourceTerm` at
 x_T⁻¹x equals the mixed model of the induced splitting `Space.Splitting.homSource` of Hom(V,T) at x,
 read as a vector indexed by pairs. -/
-lemma sourceTerm_eq_mixedTerm x : D.sourceTerm T (T.x⁻¹.1 * x) =
+lemma sourceTerm_eq_mixedTerm x : D.sourceTerm T (T.x⁻¹.val * x) =
   (D.homSource T).mixedTerm (matToVec x) := by simp
 
 /-- For split V and any datum f on Hom(V,T), θ(f) is the convergent sum of the θ(f[x]) over
 rational n'×p matrices x, read in the adelic coordinates of T, f[x] being the term of x in
 the mixed model. -/
 lemma hasSum_theta_sourceTerm f :
-  HasSum (fun x ↦ θ _ (D.sourceTerm T (T.x⁻¹.1 * .map x toAdele) f)) (θ _ f) :=
+  HasSum (fun x ↦ θ _ (D.sourceTerm T (T.x⁻¹.val * .map x toAdele) f)) (θ _ f) :=
   (Equiv.curry ..).hasSum_iff.1 (by simp_rw [sourceTerm_eq_mixedTerm]; apply hasSum_theta_mixedTerm)
 
 lemma sourceTerm_varrho x y f : D.sourceTerm T x (ϱ _ (matToVec y) f) =
   (stdAddChar E (toAdele (j / 2) * ((y * D.lAdelic)ᴴ * stdForm E
-  s' * (x + x + y * D.kAdelic)).trace)).1 • ϱ _ (matToVec (y * D.iAdelic))
+  s' * (x + x + y * D.kAdelic)).trace)).val • ϱ _ (matToVec (y * D.iAdelic))
   (D.sourceTerm T (x + y * D.kAdelic) f) := by simpa [adelicHeis, add_assoc, kCoord, lCoord, iCoord,
-  dualFrame] using ((D.homSource T).isMixedLaw_mixedTerm (matToVec (T.x.1 * x)) (matToVec y) f)
+  dualFrame] using ((D.homSource T).isMixedLaw_mixedTerm (matToVec (T.x.val * x)) (matToVec y) f)
 
 @[simp↓] lemma chiAdelic_unitary (u : unitary (𝔸 E)) : chiAdelic (Unitary.toUnits u) =
-  upsilonU1.1 u := by simp [ideleAbs_eq_one_of_mem_unitary]; rfl
+  upsilonU1.val u := by simp [ideleAbs_eq_one_of_mem_unitary]; rfl
 
 include hk hi
 
@@ -346,7 +347,8 @@ lemma det_eq_divStar_mul : g.det = divStar m.det * g₀.det := Subtype.ext (.tra
 m)⁻¹ |det m|^(n′/2) ω_{a,b}(g₀,h) ev f, with n′ the rank of T and χ_T(x) =
 b(x/xBar)υ(x)^(−n′). -/
 lemma homSource_zeroTerm_pairWeil h f : (D.homSource T).zeroTerm (pairWeil V T (a * upsilonU1 ^ card
-  p) b (g, h) f) = (((b.spaceChar (card n')).1 m.det).1⁻¹ * √(ideleAbs m.det) ^ card n') • pairWeil
+  p) b (g, h) f) = (((b.spaceChar (card n')).val m.det).val⁻¹ * √(ideleAbs m.det) ^ card n') •
+  pairWeil
   _ T a b (g₀, h) ((D.homSource T).zeroTerm
   f) := by simp [pairWeil, D.det_eq_divStar_mul _ _ _ hk hi, iCoord, lCoord, ↓map_mul, ↓map_pow,
   ← hi, mat_inv, -coord_mul_frame_mul, by simpa using congr($hkᴴ * stdForm E s),
@@ -356,7 +358,8 @@ lemma homSource_zeroTerm_pairWeil h f : (D.homSource T).zeroTerm (pairWeil V T (
 /-- Suppose gk = km, m ∈ GL_p(𝔸), and gι = ιg₀ + kc. On Hom(T,V), ev ω_{a,bυ^p}(h,g)f = χ(det m)
 |det m|^(n′/2) ω_{a,b}(h,g₀) ev f, with n′ the rank of T and χ(x) = a(x/xBar)υ(x)^(−n′). -/
 lemma homTarget_zeroTerm_pairWeil h f : (D.homTarget T).zeroTerm (pairWeil T V a (b * upsilonU1 ^
-  card p) (h, g) f) = (((a.spaceChar (card n')).1 m.det).1 * √(ideleAbs m.det) ^ card n') • pairWeil
+  card p) (h, g) f) = (((a.spaceChar (card n')).val m.det).val * √(ideleAbs m.det) ^ card n') •
+  pairWeil
   T _ a b (h, g₀) ((D.homTarget T).zeroTerm f) := by simp [pairWeil, ↓map_mul, ↓map_pow,
   D.det_eq_divStar_mul _ _ _ hk hi, iCoord, -coord_mul_frame_mul, ← hi, *,
   (D.homTarget T).zeroTerm_omega (.onHom (h, g₀)) _ _ (m.det ^ _ * Unitary.toUnits h⁻¹.det ^ _) (by
@@ -368,13 +371,14 @@ omit hk hi
 m|^(n′/2) ω_{a,b}(g₀,h) f[h⁻¹xm], with n′ the rank of T and χ_T(y) = b(y/yBar)υ(y)^(−n′). -/
 lemma sourceTerm_levi g₀ h x f :
   D.sourceTerm T x (pairWeil V T (a * upsilonU1 ^ card p) b (D.levi (m, g₀), h) f) =
-  (((b.spaceChar (card n')).1 m.det).1⁻¹ * √(ideleAbs m.det) ^ card n') • pairWeil _ T a b (g₀, h)
-  (D.sourceTerm T (h⁻¹.mat * x * m.1) f) := by simp [D.homSource_zeroTerm_pairWeil _ _ _ _ g₀ m]
+  (((b.spaceChar (card n')).val m.det).val⁻¹ * √(ideleAbs m.det) ^ card n') • pairWeil _ T a b (g₀,
+      h)
+  (D.sourceTerm T (h⁻¹.mat * x * m.val) f) := by simp [D.homSource_zeroTerm_pairWeil _ _ _ _ g₀ m]
 
 /-- For the unipotent element u = `Space.Splitting.radicalElt` c z, z hermitian, (ω_{a,b}(u,1)f)[x]
 = ψ(½ tr(z x*ε′x)) ϱ(x c* ε₀) f[x], where ε′, ε₀ are the standard forms of T and V₀. -/
 lemma sourceTerm_radicalElt c z x f : D.sourceTerm T x (pairWeil V T a b (D.radicalElt c z, 1) f) =
-  (stdAddChar E (toAdele (2⁻¹) * (z * (xᴴ * stdForm E s' * x)).trace)).1 • ϱ _
+  (stdAddChar E (toAdele (2⁻¹) * (z * (xᴴ * stdForm E s' * x)).trace)).val • ϱ _
   (matToVec (x * cᴴ * stdForm E s₀)) (D.sourceTerm T x f) := by
   erw [zeroTerm.comp_apply, varrho_pairWeil, ← div_mul_cancel a, homSource_zeroTerm_pairWeil _ _ _ _
     _ 1 1, (by simpa [-conjTranspose_mul] using D.sourceTerm_varrho T 0 :)]

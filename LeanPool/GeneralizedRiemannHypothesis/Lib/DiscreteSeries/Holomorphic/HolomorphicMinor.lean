@@ -26,7 +26,7 @@ attribute [local simp] holMinorsPi holMinors sum_nonneg zpow_add₀ weightMinors
   ite_eq_iff prod_ne_zero_iff fieldEq diagTorus Measure.real
 
 lemma holMinors_ite_sign {a b} (h : a ≤ b) (g : USign ε) : holMinors ε (if ε · = 1 then a else b)
-  g = g.1.1.det ^ b / principalMinor g (ε · = 1) ^ (b - a) := by rw [holMinors,
+  g = g.val.val.det ^ b / principalMinor g (ε · = 1) ^ (b - a) := by rw [holMinors,
   weightMinors_ite_eq_zpow, div_eq_div_iff, ← weightMinors_add_ite, ← weightMinors_const,
   ← weightMinors_add_ite] <;> simp <;> grind
   [neg_sum_abs_le_and_le_sum_abs (if ε · = 1 then a else b)]
@@ -62,7 +62,7 @@ lemma IsHolOfWeight.circle_mean_holMinorsPi h : ∫ θ : UnitAddCircle, F ((fun 
         (∏ τ, ∏ i, ((θ.toCircle : ℂ) ^ o i) ^ u τ i)⁻¹ *
         ∏ τ, principalMinor (h τ) (ε · = 1) ^ (2 * ∑ j, |u τ j|)) =
       (∏ τ, weightMinors (fun i ↦ u τ i + if ε i = 1 then 2 * ∑ j, |u τ j| else 0)
-        (h τ).1.1) * F 1 by
+        (h τ).val.val) * F 1 by
     simpa [← integral_mul_const] using this
   convert! (hF.mul ho.1 (isHolOfWeight_weightMinors ho.1 1
     (ho.isKDominant_shift hu false))).circle_mean_weightMinors ho.1 (by

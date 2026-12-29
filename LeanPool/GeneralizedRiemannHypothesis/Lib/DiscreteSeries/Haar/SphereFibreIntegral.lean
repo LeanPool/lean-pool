@@ -47,7 +47,7 @@ lemma lintegral_cayleyDensity_skewColumnEquiv {n} [Fintype n] (k₀ : n) η {a} 
     convert det_updateCol_sum _ k₀ (val.extend w 1) ▸ twoBlockTriangular_det₀ _ (· = k₀)
       (Subtype.forall'.2 _)
     focus aesop
-  repeat (simp [*, toSquareBlockProp, entrywise, mk_eq_add_mul_I,
+  repeat (simp [*, entrywise, mk_eq_add_mul_I,
     sum_eq_add_sum_subtype_ne _ k₀, ← Finset.mul_sum, conj_mul', mul_assoc, mul_comm (w _),
     default, cayleyDenom, sub_mul, val_inj]; try grind [I_sq])
   simp (disch := positivity) [← ENNReal.ofReal_mul, doublingGamma, ← add_sub, rpow_add,

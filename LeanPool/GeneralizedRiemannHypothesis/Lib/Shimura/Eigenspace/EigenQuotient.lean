@@ -50,7 +50,8 @@ lemma exists_isEigenQuotient [Finite ι] [TopologicalSpace Γ] [IsTopologicalGro
   let G i := mk ℚ_[ℓ] (PadicAlgCl ℓ) (Π₀ i, V i) 1 ∘ₗ lsingle i
   let S := span (PadicAlgCl ℓ) {G i (T i s x) - θ s • G i x | (i) (s) (x)}
   let e := (finBasis (PadicAlgCl ℓ) (_ ⧸ S)).equivFun; have ⟨F, _, H⟩ : ∃ F, IsEigenQuotient (Γ :=
-    Γ) 1 T θ 1 F := ⟨(↑(e.1 ∘ₗ S.mkQ) ∘ₗ G ·), by simp, (ker_mkQ _).symm.trans (ker_eq_top.2
+    Γ) 1 T θ 1 F := ⟨(↑(e.toLinearMap ∘ₗ S.mkQ) ∘ₗ G ·), by
+        simp, (ker_mkQ _).symm.trans (ker_eq_top.2
     ((cancel_right e.surjective).1 (by ext; exact (ker_mkQ _).ge (subset_span (by tauto))))), by
     simp [← map_smul, ← Quotient.mk_smul, Submodule.Quotient.eq]; aesop, by intros; exact ⟨S.liftQ
     (liftBaseChange _ (lsum ℕ ‹_›)) (span_le.2 (by aesop_cat)) ∘ₗ e.symm, by simp [G]⟩⟩
@@ -111,27 +112,27 @@ lemma IsEigenQuotient.exists_word_kill_of_jump_eq_zero [Finite ι] {γ : _ →�
     (by intros; ext; exact congrArg _ congr($(hc' ..) _)) fun f
     hf ↦ let := γ.toModule; (@h.2.2.2 _ _ _ _ (of_algHom (γ.extendScalarsOfIsLocalization _ _⁰))
     (⟨f · |>.1.1, by simp [Algebra.smul_def]⟩) fun _ s _ ↦ by
-    simpa [ha, RingHom.toModule_smul, Algebra.smul_def] using! congr(($(hf s) _).1 _)).elim fun φ
+    simpa [ha, RingHom.toModule_smul, Algebra.smul_def] using! congr(($(hf s) _).val _)).elim fun φ
     hφ ↦ by
       ext
       simp only [Pi.zero_apply, ZeroMemClass.coe_zero, LinearMap.zero_apply]
-      exact hφ .. ▸ congr($(jump_eq_zero_iff.1 e ⟨_, φ.2⟩
+      exact hφ .. ▸ congr($(jump_eq_zero_iff.1 e ⟨_, φ.map_smul'⟩
         (mem_hodgeTateMaps_of_span h.2.1 (by
           intro z
-          filter_upwards [(f z.1).2 z.2] with g hg
+          filter_upwards [(f z.1).property z.2] with g hg
           change φ (matrixRep r g (F z.1 z.2)) =
             ↑(χ g ^ (-u)) • toGp g • φ (F z.1 z.2)
           simp only [h.1, hφ]
-          change (f z.1).1 (ρ z.1 g z.2) =
-            (χ g ^ (-u)).1 • toGp g • (f z.1).1 z.2
+          change (f z.1).val (ρ z.1 g z.2) =
+            (χ g ^ (-u)).val • toGp g • (f z.1).val z.2
           exact hg))) _)).imp
     fun c ↦ .imp_right fun _ i y hy ↦ ?_
   have ⟨_, w, _, _, b, hb, _⟩ :=
     (hρ i).isPotCrys.exists_isHodgeTateFrame (finBasis ..) (toAlgHom ..)
   let Λ := liftBaseChange ℂ_[ℓ] (.restrictScalars ℤ_[ℓ] (S := ℚ_[ℓ])
-    ⟨(b.constr ℕ b).flip.1, by simp⟩)
+    ⟨(b.constr ℕ b).flip.toAddHom, by simp⟩)
   refine (forall_dual_apply_eq_zero_iff ℂ_[ℓ] _).1 fun φ ↦ (show φ = Λ.flip ⟨(((liftBaseChangeEquiv
-    _).symm φ).extendScalarsOfIsLocalization _⁰ ℚ_[ℓ]).1, by simp [Algebra.smul_def]⟩ by
+    _).symm φ).extendScalarsOfIsLocalization _⁰ ℚ_[ℓ]).toAddHom, by simp [Algebra.smul_def]⟩ by
     ext; simp [Λ]) ▸ congr($(b.ext (f₂ := 0) fun l ↦ ?_) _)
   let z := c.sum (fun L ↦ (· • Φ _ L)) (Pi.single i ⟨_, hb l⟩) i
   exact congr($(show Λ.flip _ ∘ₗ _ = Λ.flip z by ext; simp +zetaDelta [hodgeTateMaps.pull,

@@ -85,7 +85,8 @@ structure IsFamily (S : Finset (FinPlace E)) {ℓ : ℕ} {T} [ThePrime ℓ] (ν 
     (∀ a, ‖c a‖ ≤ 1) ∧ ∀ χ, val I χ = ∑ a, c a * χ (g a)
   val_insert_le I : ∀ P ∉ I, IsAuxiliary S (insert P I) → ∀ χ, IsFromU1 (placesDividing E ℓ) I χ →
     ∀ (A : ClosurePlace) φ, IsPlaceOver A P → IsFrob A P.q φ → ∀ c : NNReal, (∀ i (t : ℤˣ),
-    ellVal (1 - (ν i φ).1 * χ φ ^ t.1) ≤ c) → ellVal (val (insert P I) χ) ≤ ellVal (val I χ) + 8 * c
+    ellVal (1 - (ν i φ).val * χ φ ^ t.val) ≤ c) → ellVal (val (insert P I) χ) ≤ ellVal (val I χ) +
+    8 * c
   val_empty_ne_zero : val ∅ 1 ≠ 0
 
 variable {E₁ : Type} [Field E₁] [UnramCMField E₁] {ℓ' : ℕ} [ThePrime ℓ] {E Λ J : Type} [Field E]
@@ -101,25 +102,25 @@ lemma exists_isAnticyclotomicAt [ThePrime ℓ'] N (S : Finset (FinPlace E₁)) {
   l.h l.φ = 1 ∧ ∀ T ⊆ ↑S ∪ placesDividing E₁ ℓ', IsAnticyclotomicAt T P l := by
   choose T hS _ B _ using
     exists_sup_idelesUnitOff_eq_top (star '' S ∪ S ∪ placesDividing E₁ ℓ').toFinite _ h₀
-  choose s hs using (SUnit.dirichlet_unit_theorem hS).1.1
+  choose s hs using (SUnit.dirichlet_unit_theorem hS).1.fg_top
   choose y hy using (IsAIC.exists_pow_eq (ℓ' ^ N) <| algebraMap E₁ Ω ·)
-  choose P hP hp A hA σ H F G using chebotarev ((isOpen_ker_cycCharMod.1.inter (by simp
+  choose P hP hp A hA σ H F G using chebotarev ((isOpen_ker_cycCharMod.out.inter (by simp
     [isOpen_iInter_of_finite, stabilizer_isOpen_of_isIntegral])).inter
     isOpen_setOfPred_eventually_nhds) ⟨z, ((cycCharMod Ω (ℓ' ^ N)).ker ⊓ ⨅ u : s,
-    MulAction.stabilizer _ (y u.1.1)).normalCore.normalClosure_le_normal (by
+    MulAction.stabilizer _ (y u.val.val)).normalCore.normalClosure_le_normal (by
     rintro g ⟨v, r, A, a, hg⟩ b; refine
     ⟨cycCharMod_of_mem_inertiaGroup (hg.conj b) ?z, Subgroup.mem_iInf.2 fun u ↦
     inertia_fixes_root_of_unit (hg.conj b)
-    ?z (hy _) ((a.smul b).valuationVia_eq_one_iff.2 (u.1.2 _ ?_)) ?_⟩ <;> simp_all [(a.smul
+    ?z (hy _) ((a.smul b).valuationVia_eq_one_iff.2 (u.val.property _ ?_)) ?_⟩ <;> simp_all [(a.smul
     b).valuation_natCast_eq_one_iff, placesDividing, (B v _).mt]) h 1, hW⟩ (hS.union h₀.cj)
   choose k hk using (Nat.modEq_iff_exists_eq_add hp.pos).1 ((F.mem_ker_cycCharMod_iff
     (by simp [hA.valuation_natCast_eq_one_iff]; grind [placesDividing])).1 H.1.1).symm
   choose u hu e o huVal using hA.exists_localArtin_eq_tameGenerator
   let r := (LocInt P).unitGroupToResidueFieldUnits.comp (.mk' (fun t ↦
-    ⟨t * uniformizer P ^ (Valued.v t.1).log,
+    ⟨t * uniformizer P ^ (Valued.v t.val).log,
     (Valued.v.mem_unitGroup_iff ..).2 (by simp [WithZero.exp_neg, -WithZero.inv_exp])⟩)
       (by simp [Subtype.ext_iff, zpow_add]; grind))
-  have R t (h : Valued.v (t.1 - 1) < 1) : r t = 1 := Units.ext
+  have R t (h : Valued.v (t.val - 1) < 1) : r t = 1 := Units.ext
     (residue_eq_iff_valuation_sub_lt_one.2 (by simpa [by simpa using Valued.v.map_one_add_of_lt h]))
   have n := (orderOf_eq_card_of_forall_mem_zpowers o).trans (card_ResField P ▸ Nat.card_units _)
   let f := (monoidHomOfForallMemZpowers o (g' := ofAdd (1 : ZMod (ℓ' ^ N))) (by simp [*])).comp r
@@ -135,12 +136,12 @@ lemma exists_isAnticyclotomicAt [ThePrime ℓ'] N (S : Finset (FinPlace E₁)) {
       ((f.comp (ideleAt P)).comp
     (principalIdele.domRestrict _)).ker.toAddSubgroup.toIntSubmodule fun u hu ↦ L _ (R _ (by
     have v := by simpa [NeZero.ne, ← hy, valuationVia] using
-      hA.valuationVia_eq_one_iff.2 (u.2 P (by grind))
-    simpa using! (v_algebraMap_eq_valuation (u.1.1 ^ k - 1)).trans_lt
+      hA.valuationVia_eq_one_iff.2 (u.property P (by grind))
+    simpa using! (v_algebraMap_eq_valuation (u.val.val ^ k - 1)).trans_lt
       (hA.isEquiv.lt_one_iff_lt_one.1 (by simpa [← (Subgroup.mem_iInf.1 H.1.2 ⟨_, hu⟩).symm,
       pow_add, pow_mul, *, ← mul_one_sub, Valuation.map_sub_swap] using F.2 _ v.le))))⟩
   let θ := η.comp (mk' _)
-  have V a h : θ a = f (ideleAt P a) := congr($hθ.1 ⟨a, h⟩)
+  have V a h : θ a = f (ideleAt P a) := congr($(hθ).val ⟨a, h⟩)
   choose h hh d using exists_comp_artinMap Gal(Ω/E₁) (θ.comp (.id _ / starMulAut.toMonoidHom))
     ((continuous_of_continuousAt_one _ ((((Continuous.of_isOpen_ker f (isOpen_of_forall_pow_mem
     (by simp) (pow_index_mem _))).comp_continuousOn (by fun_prop)).congr
@@ -154,10 +155,11 @@ lemma exists_isAnticyclotomicAt [ThePrime ℓ'] N (S : Finset (FinPlace E₁)) {
     not_false_eq_true, ideleAt_locIdele_of_ne, one_pow, Units.val_one, sub_self, map_zero,
     zero_lt_one, div_one, *] at g
   have onGenerator : h ↑hA.tameGenerator = ofAdd 1 := g.trans (by simp [f, r, huVal])
-  have F := by simpa using F.mul_iff.2 (hA.tameGenerator ^ (h σ⁻¹).toAdd.val).2
+  have F := by simpa using F.mul_iff.2 (hA.tameGenerator ^ (h σ⁻¹).toAdd.val).property
   exact ⟨P, hP ∘ .inr, hp, ⟨A, _, _, h⟩, (G _ F).2.self_of_nhds, by ext; simp [onGenerator], fun _ t
     ↦ ⟨⟨(hh.1 · ⟨⟩), θ, (le_comap_mk' _ η.ker ⟨·, rfl⟩), by grind [mem_idelesUnitOff, star_star,
-    MonoidHom.comp_apply], d⟩, by simp [*], hA, F, by grind, hA.tameGenerator.2, onGenerator, rfl⟩⟩
+    MonoidHom.comp_apply], d⟩, by simp [*], hA, F, by grind, hA.tameGenerator.property, onGenerator,
+    rfl⟩⟩
 
 /-- The even classes: locally constant cocycles c in (O/ℓ^ν)(−e), unramified off ℓ, S and SBar,
 with c(g^c) = c(g), vanishing on the elements of decomposition groups above ℓ in ker cyc. -/
@@ -178,15 +180,16 @@ noncomputable abbrev withConjInv (k : J × _) := idOrConjInv k.2 (τ k.1)
 after another up to ℓ^h; a separates the characters cyc^{−e} up to ℓ^h; c bounds the total
 cost. -/
 structure IsPrimeTriangle (w : J → FinPlace E) (τ φ : J → Gal(Ω/E)) (a : Gal(Ω/E)) [LinearOrder J]
-  [Fintype J] (t) (ty : J →o {e : Fin t // 0 < e.1}) (h c) where
+  [Fintype J] (t) (ty : J →o {e : Fin t // 0 < e.val}) (h c) where
   isNewPlaces : IsNewPlaces ν w τ φ
   detect : ∃ s : Finset _, (card J + s.card) * h ≤ c ∧ ∀ (O : CoeffRing ℓ) e, ∀ z ∈ selmerModule
     (tateTwist ℓ E O e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : ↑O)), (∀ g ∈ s, z g = 0) → z = 0
-  prod_dvd (e : Fin t) : ∏ k ∈ {e}ᶜ, ((cycChar Ω ℓ a⁻¹ ^ e.1).1 - (cycChar Ω ℓ a⁻¹ ^ k.1).1) ∣ ℓ ^ h
-  step O j : ∀ z ∈ evenClasses O (.range w) ν (ty j).1, (∀ i < j,
-    z (τ i) = 0 ∧ ((ty i).1 = (ty j).1 → z (φ i) = 0)) → ℓ ^ h • z (τ j) = 0
-  coboundary (O : CoeffRing ℓ) e : let d g := cycInv ℓ E O g ^ e.1.1 - 1
-    2 ^ 2 * d a ^ 2 ∣ (ℓ ^ h : ↑O) ∧ ∀ z ∈ evenClasses O ∅ ν e.1, (∀ j, ty j = e → z (φ j) = 0) →
+  prod_dvd (e : Fin t) : ∏ k ∈ {e}ᶜ, ((cycChar Ω ℓ a⁻¹ ^ e.val).val - (cycChar Ω ℓ a⁻¹ ^ k.val).val)
+      ∣ ℓ ^ h
+  step O j : ∀ z ∈ evenClasses O (.range w) ν (ty j).val, (∀ i < j,
+    z (τ i) = 0 ∧ ((ty i).val = (ty j).val → z (φ i) = 0)) → ℓ ^ h • z (τ j) = 0
+  coboundary (O : CoeffRing ℓ) e : let d g := cycInv ℓ E O g ^ e.val.val - 1
+    2 ^ 2 * d a ^ 2 ∣ (ℓ ^ h : ↑O) ∧ ∀ z ∈ evenClasses O ∅ ν e.val, (∀ j, ty j = e → z (φ j) = 0) →
                ∀ g, d a • (z + z) g = d g • (z + z) a
 
 /-- Q is auxiliary for S and prime to ℓ, ψ is anticyclotomic of modulus Q, and ∑_{P∈Q} v(ψ(σ_P)
@@ -194,7 +197,7 @@ structure IsPrimeTriangle (w : J → FinPlace E) (τ φ : J → Gal(Ω/E)) (a : 
 def IsAuxTwist (ψ : Gal(Ω/E) →* PadicAlgCl ℓ) c := IsAuxiliary S Q ∧ IsFromU1 (placesDividing E ℓ) Q
   ψ ∧ ∃ σ, IsNewPlaces 0 ((↑) : Q → _) σ 1 ∧ ∑ k, ellVal (ψ (σ k) - 1) ≤ c
 
-lemma four_dvd_cycChar_sub_one (a : Gal(Ω/E₁)) : 2 ^ 2 ∣ (cycChar Ω ℓ a).1 - 1 := by
+lemma four_dvd_cycChar_sub_one (a : Gal(Ω/E₁)) : 2 ^ 2 ∣ (cycChar Ω ℓ a).val - 1 := by
   obtain rfl | n := ‹ThePrime ℓ›.out.eq_two_or_odd'; exacts [(pow_dvd_cycChar_sub_iff 2).2
     (cycCharMod_eq_of_dvd (by lia) (cycCharMod_eq_of_isPrimitiveRoot
     (StablyUnram.exists_primitive_root.choose_spec.map_of_injective (algebraMap E₁ _).injective) (by
@@ -245,7 +248,7 @@ def twistAtPoint (e : O' →+* O) (ρ : G → Matrix n n _) g :=
 
 /-- The reduction modulo l^M of a matrix representation ρ over O. -/
 noncomputable def reduceModPow (ρ : G →* Matrix n n O) :=
-  (algebraMap O (QuotSpan (l ^ M : O))).mapMatrix.1.comp ρ
+  (algebraMap O (QuotSpan (l ^ M : O))).mapMatrix.toMonoidHom.comp ρ
 
 /-- ρ is balanced up to β: continuous modulo ℓ^M, unramified off S, spanning all matrices, more
 than 4n + 2 residues, coboundaries obeying L; γ, inertial at S off ℓ, and γ^{−c} act by one
@@ -262,7 +265,7 @@ structure IsBalanced [PadicIntegerRing O ℓ] (ρ : Gal(Ω/E) →* Matrix n n O)
   coboundary_mem (a : O) (b : n → QuotSpan a) : (ρ · • b - b) ∈ obeying (O := O) L _
   local_length_le : ∃ g α α', (ρ g = α • 1 ∧ ρ (conjGal g)⁻¹ = α' • 1) ∧ ∀ a : O, a ∣ ℓ ^ M →
     ∑ v ∈ S, (⨅ A : {A // IsPlaceOver A v},
-    length O (localCocycles ρ L A.1 (QuotSpan a))) + card n * addVal O (α - cycCharIn O Ω
+    length O (localCocycles ρ L A.val (QuotSpan a))) + card n * addVal O (α - cycCharIn O Ω
     ℓ (conjGal g) * α') ≤ (S.card + numInfPlaces E) • length O (n → QuotSpan a) + β
 
 /-- An auxiliary set J with anticyclotomic characters h_w modulo ℓ^N, Frobenii φ_v and slopes,
@@ -300,8 +303,9 @@ lemma exists_corepresenting_coords {E n Λ : Type} [Field E] [EmbeddedNumberFiel
   ρ g • b = b) → BijOn (↿· ∘ γ) (selmerModule ρ S L B).carrier
   {w | R ≤ (Fintype.linearCombination Λ w).ker} := (is_nonarchimedean _ hW).rec fun U hU ↦ by
   choose V hV using is_nonarchimedean _ ((selmerZ1.finite_unramified_cocycles (.funModule (.of
-    (.trivial ℤ _ (ZMod m))) U) hS).eventually_all.2 fun z h ↦ (h.1.1.1 {_} (by simp)).mem_nhds rfl)
-  use (_ ⧸ V.1) × n, .ofFinite _, .map (·.out) id, .span Λ (image2 (relEval _ · (Pi.single
+    (.trivial ℤ _ (ZMod m))) U) hS).eventually_all.2 fun z h ↦ (h.1.1.isOpen_preimage {_} (by
+    simp)).mem_nhds rfl)
+  use (_ ⧸ V.toSubgroup) × n, .ofFinite _, .map (·.out) id, .span Λ (image2 (relEval _ · (Pi.single
     ⟨QuotientGroup.mk ·, ·⟩ 1)) (cocycleRels ρ ∪ (.single · 1) '' inertiaAbove Sᶜ ∪ L) univ ∪ range
     (m • ·)), (subset_span <| .inr ⟨·, rfl⟩), fun _ _ _ hm hρ ↦ ?_
   simp only [carrier_eq_coe, span_union, sup_le_iff, span_le, image2_subset_iff, mem_univ,
@@ -314,7 +318,8 @@ lemma exists_corepresenting_coords {E n Λ : Type} [Field E] [EmbeddedNumberFiel
     ((bijective_ofZMod_comp hm).2.forall.2 fun χ ↦ by simpa using! congr(ofZMod m ($(hV
     (QuotientGroup.eq.1 (out_eq' ⟦x⟧).symm) (fun g ↦ Quotient.lift (fun a ↦ χ ((_ - c a⁻¹) i))
     (by rintro _ _ ⟨u, rfl⟩; simp [Subgroup.smul_def, mem_selmerModule_iff.1 H, hρ _ (hU
-    (inv_mem u.2))])) ⟨⟨continuous_pi (Quotient.ind ((H.2.comp (χ <| · i - _)).continuous.comp <|
+    (inv_mem u.property))]))
+    ⟨⟨continuous_pi (Quotient.ind ((H.2.comp (χ <| · i - _)).continuous.comp <|
     continuous_const_mul ·⁻¹)), by simp⟩, by simp_all [mem_selmerModule_iff.1 H]⟩) ⟦x⁻¹⟧))))
 
 end GRH

@@ -65,7 +65,7 @@ include hz
 −℘′(z)·σ(z)⁴. -/
 lemma sigma_two_mul : L.σ (2 * z) = -℘'[L] z * L.σ z ^ 4 := by grind [by simpa (disch := fun_prop)
   [deriv_comp_const_sub] using
-  (EqOn.deriv (@sigma_add_mul_sigma_sub L z · hz) L.isClosed_lattice.1 hz)]
+  (EqOn.deriv (@sigma_add_mul_sigma_sub L z · hz) L.isClosed_lattice.isOpen_compl hz)]
 
 lemma derivWeierstrassP_eq_zero_iff : ℘'[L] z = 0 ↔ z + z ∈ L.lattice := by
   grind [sigma_eq_zero_iff, → sigma_two_mul]
@@ -145,7 +145,7 @@ abbrev CMLattice.twistedTranslate y f := (m • C.hermitianForm).thetaShift y f
 
 /-- The multiplier l ↦ ±exp(2πi E(l,t)), with sign + exactly when l/2 ∈ Λ, and E the Riemann
 form of H. -/
-def CMLattice.multiplier l := sigmaSign C.1 l * C.hermitianForm.riemannPhase l C.t
+def CMLattice.multiplier l := sigmaSign C.periodPair l * C.hermitianForm.riemannPhase l C.t
 
 /-- The sections of degree m: theta functions for the lattice Λ with hermitian form mH and
 multiplier χ^m, with H = `PeriodPair.hermitianForm` and χ = `CMLattice.multiplier`. -/
@@ -156,10 +156,10 @@ abbrev CMLattice.sections := (m • C.hermitianForm).thetaSpace (C.multiplier ^ 
 def CMLattice.θ := C.twistedTranslate 1 C.t C.σ z / C.twistedTranslate 1 C.t C.σ 0
 
 /-- The function z ↦ ℘(z+t)−℘(t) for the lattice Λ and its 2-torsion point t. -/
-def CMLattice.translatedWp := ℘[C.1] (z + C.t) - ℘[C.1] C.t
+def CMLattice.translatedWp := ℘[C.periodPair] (z + C.t) - ℘[C.periodPair] C.t
 
 /-- The function φ(z)=½(℘′(z+t)−a₁ξ(z)), where ξ(z)=℘(z+t)−℘(t). -/
-def CMLattice.translatedWpDeriv := (℘'[C.1] (z + C.t) - C.a₁ * C.translatedWp z) / 2
+def CMLattice.translatedWpDeriv := (℘'[C.periodPair] (z + C.t) - C.a₁ * C.translatedWp z) / 2
 
 /-- The entire function G = σ·(σ′θ − σθ′ − ½a₁σθ), which equals φθ³ off t + Λ. -/
 def CMLattice.phiThetaCube := C.σ * (deriv C.σ * C.θ - C.σ * (deriv C.θ + (C.a₁ / 2) • C.θ))
@@ -178,14 +178,15 @@ lemma conj_mem_quadInt [PrimeSevenModEight d] {x} : x ∈ quadInt d → starRing
   .imp' star (by aesop)
 
 lemma exists_lattice_eq_mul_tau : ∃ a, ∃ (τ : ℍ), ∃ (e : ℤ × ℤ ≃ PeriodPair.lattice L),
-  (∀ p, (e p).1 = a * (p.1 * τ + p.2)) ∧ a ≠ 0 ∧ area L = ‖a‖ ^ 2 * τ.im := have := ↑(L.3.ne_zero 1)
-  have ⟨k, _, e⟩ : ∃ k ∈ [1, -1], L.area = _ * ((k : ℤˣ) * L.1 * L.2⁻¹).im := by
+  (∀ p, (e p).val = a * (p.1 * τ + p.2)) ∧ a ≠ 0 ∧ area L = ‖a‖ ^ 2 * τ.im := have :=
+      ↑(L.indep.ne_zero 1)
+  have ⟨k, _, e⟩ : ∃ k ∈ [1, -1], L.area = _ * ((k : ℤˣ) * L.ω₁ * L.ω₂⁻¹).im := by
     simp [← Complex.sq_norm, field, area]
     grind
-  ⟨L.2, ⟨_, by nlinarith [area_pos L]⟩, (k.mulLeft.prodCongr 1).trans
+  ⟨L.ω₂, ⟨_, by nlinarith [area_pos L]⟩, (k.mulLeft.prodCongr 1).trans
     L.latticeEquivProd.symm.toEquiv, by simp [latticeEquiv_symm_apply, field], this, e⟩
 
-lemma g₂_g₃_eq_eisenstein {L a} {τ : ℍ} {e : ℤ × ℤ ≃ PeriodPair.lattice L} (h : ∀ p, (e p).1 = a *
+lemma g₂_g₃_eq_eisenstein {L a} {τ : ℍ} {e : ℤ × ℤ ≃ PeriodPair.lattice L} (h : ∀ p, (e p).val = a *
     (p.1 * τ + p.2)) : L.g₂ = (2 * π / a) ^ 4 * E₄ τ / 12 ∧ L.g₃ = (2 * π / a) ^ 6 * E₆ τ / 216 ∧
     L.g₂ ^ 3 - 27 * L.g₃ ^ 2 = (2 * π / a) ^ 12 * discriminant τ := by
   rcases @tsum_eisSummand_eq_tsum_sigma_mul_cexp_pow, @riemannZeta_two_mul_nat 3, riemannZeta_four
@@ -204,7 +205,7 @@ lemma exists_lattice_of_g₂_g₃ {a b} (h : a ^ 3 - 27 * b ^ 2 ≠ 0) : ∃ L, 
   let g := ↑(E₄.pow 3) - ((12 * a) ^ 3 /ₚ .mk0 _ h) • modularForm CuspForm.discriminant
   by_contra!
   refine inv_ne_zero (?n I) (congrFun (levelOne_neg_weight_eq_zero ⟨_⟩ (@ModularForm.mk _ (-12) ⟨_,
-    forall_mem_range.2 ?f⟩ (g.2.inv ?n) (OnePoint.isBoundedAt_iff_forall_SL2Z · |>.2 fun γ _ ↦
+    forall_mem_range.2 ?f⟩ (g.holo'.inv ?n) (OnePoint.isBoundedAt_iff_forall_SL2Z · |>.2 fun γ _ ↦
     ?f γ ▸ ((((tendsto_sub_nhds_zero_iff.1 (IsZeroAtImInfty.of_exp_decay (exp_decay_sub_atImInfty'
     E₄))).pow 3).sub (discriminant_isZeroAtImInfty.const_mul _)).inv₀
     (by norm_num [ModularFormClass.analyticAt_cuspFunction_zero, ← @qExpansion_coeff_zero 1,
@@ -214,25 +215,26 @@ lemma exists_lattice_of_g₂_g₃ {a b} (h : a ^ 3 - 27 * b ^ 2 ≠ 0) : ∃ L, 
   obtain ⟨⟨c, _⟩, t⟩ := IsSepClosed.exists_pow_nat_eq (12 * a / E₄ τ) 4,
     ((fun w ↦ (this ⟨τ * w, w, ·⟩)) <| 2 * π / ·)
   simp [field, imp_iff_not_or, g, (ModularForm.coe_pow), linearIndependent_fin2,
-    latticeEquiv_symm_apply, fun L ↦ @g₂_g₃_eq_eisenstein L L.2 τ L.latticeEquivProd.symm] at *
+    latticeEquiv_symm_apply, fun L ↦ @g₂_g₃_eq_eisenstein L L.ω₂ τ L.latticeEquivProd.symm] at *
   grind (ringSteps := 999999) [t (c * .I), I_sq, ne_ofReal, cpow_ofNat_inv_pow (216 * b / E₆ τ) 6,
     discriminant_ne_zero, discriminant_eq_E₄_cube_sub_E₆_sq]
 
 /-- The lattice Λ of a CM datum regarded as an 𝒪_K-submodule of ℂ. -/
 def CMLattice.latticeModule [PrimeSevenModEight d] (C : CMLattice d) :
-  Submodule (𝓞 (QuadField d)) ℂ := ⟨C.Λ.1, (@C.5 _ _ ⟨·, rfl⟩)⟩
+  Submodule (𝓞 (QuadField d)) ℂ := ⟨C.Λ.toAddSubmonoid, (@C.mul_mem_of_quadInt _ _ ⟨·, rfl⟩)⟩
 
 /-- The monoid homomorphism (u, 𝔞) ↦ u𝔞 from pairs of a nonzero complex number and a nonzero
 fractional ideal of K to 𝓞_K-submodules of ℂ. -/
 def QuadField.scaledIdeal : ℂˣ × (FractionalIdeal (𝓞 (QuadField m))⁰ (QuadField m))ˣ →* Submodule
   (𝓞 (QuadField m)) ℂ := .coprod (.comp (Submodule.spanSingleton _).toMonoidHom (Units.coeHom _))
-  (.comp ((mapHom (IsScalarTower.toAlgHom ..)).comp (coeSubmoduleHom ..)).1 (Units.coeHom _))
+  (.comp ((mapHom (IsScalarTower.toAlgHom ..)).comp (coeSubmoduleHom ..)).toMonoidHom
+      (Units.coeHom _))
 
 variable [PrimeSevenModEight d] {C : CMLattice d} {x} (h : CMLattice.latticeModule C =
   scaledIdeal d x) {d'} (C' : CMLattice d') {z : ℂ}
 
 omit [PrimeSevenModEight d] in
-lemma QuadField.mem_scaledIdeal {z} : z ∈ scaledIdeal d x ↔ ∃ y ∈ x.2.1, ↑x.1 * y =
+lemma QuadField.mem_scaledIdeal {z} : z ∈ scaledIdeal d x ↔ ∃ y ∈ x.2.val, ↑x.1 * y =
   z := by simp [scaledIdeal, mem_span_singleton_mul]
 
 attribute [-simp] map_zero
@@ -276,7 +278,7 @@ lemma QuadField.exists_latticeModule_eq_scaledIdeal 𝔠 : ∃ C u, CMLattice.la
   refine ⟨⟨L c, c * (l / 2), _, ?_, (·.choose_spec ▸ k c _), ?_, ?_, ?_, cpow_ofNat_inv_pow ..⟩, _,
     Submodule.ext (m c)⟩ <;> simp [↓m, mem_scaledIdeal, weierstrassP, g₂, L, G,
     latticeEquiv_symm_apply, ← (latticeEquivProd _).symm.tsum_eq, ← mul_add,
-    mul_left_comm _ c.1, ← mul_sub, mul_pow, ← sub_mul, tsum_mul_right] at * <;> grind [c.ne_zero]
+    mul_left_comm _ c.val, ← mul_sub, mul_pow, ← sub_mul, tsum_mul_right] at * <;> grind [c.ne_zero]
 
 omit [PrimeSevenModEight d] in
 lemma QuadField.exists_eq_scaledIdeal_mul_of_mk_eq_one {𝔠} (h : ClassGroup.mk _ 𝔠 = 1) N : ∃ u, N =
@@ -285,8 +287,9 @@ lemma QuadField.exists_eq_scaledIdeal_mul_of_mk_eq_one {𝔠} (h : ClassGroup.mk
   use γ⁻¹.map (QuadField d).val, by simp [scaledIdeal, ← g, map_span, span_mul_span, ← one_eq_span]
 
 lemma CMLattice.exists_latticeModule_eq_scaledIdeal C : ∃ x, latticeModule C = scaledIdeal d x :=
-  have ⟨m, n, h⟩ := mem_lattice.1 (C.5 quadGen_mem_quadInt C.ω₂_mem_lattice)
-  ⟨(.mk0 _ (C.indep.ne_zero 0), .mk0 (spanFinset _ {1, ↑m / (⟨quadGen _, (c₀ d).1.2⟩ - ↑n)} id) (by
+  have ⟨m, n, h⟩ := mem_lattice.1 (C.mul_mem_of_quadInt quadGen_mem_quadInt C.ω₂_mem_lattice)
+  ⟨(.mk0 _ (C.indep.ne_zero 0),
+      .mk0 (spanFinset _ {1, ↑m / (⟨quadGen _, (c₀ d).val.property⟩ - ↑n)} id) (by
   simp)), by erw [← C.latticeModule.span_eq, span_span_of_tower]; simp [scaledIdeal, map_span,
     span_mul_span]; grind [show quadGen d ≠ n by simp [quadGen, Complex.ext_iff, ne]]⟩
 
@@ -307,14 +310,14 @@ def QuadField.latticeEquiv : x.2 ≃+ C.Λ :=
 /-- Let d be a prime ≡ 7 mod 8. If the lattice of C equals u𝔞, with x = (u, 𝔞), u ∈ ℂ^× and 𝔞 a
 nonzero fractional ideal of K = ℚ(√−d), then its area is |u|²·N(𝔞)·√d/2. -/
 lemma QuadField.area_eq_of_eq_scaledIdeal (h : C.latticeModule = scaledIdeal d x) :
-  C.area = ‖x.1.1‖ ^ 2 * absNorm x.2.1 * √d / 2 := by
-  obtain ⟨⟨_, _, B⟩, rfl, ⟨⟩⟩ : ∃ P : PowerBasis .., P.1 = c₀ d ∧ P.2 = 2 := ⟨.ofAdjoinEqTop'
+  C.area = ‖x.1.val‖ ^ 2 * absNorm x.2.val * √d / 2 := by
+  obtain ⟨⟨_, _, B⟩, rfl, ⟨⟩⟩ : ∃ P : PowerBasis .., P.gen = c₀ d ∧ P.dim = 2 := ⟨.ofAdjoinEqTop'
     (.of_finite ..) (different_eq_span_and_adjoin_c₀ d).2, by simp [← PowerBasis.finrank,
     RingOfIntegers.rank, finrank_K]⟩
   let f := (latticeEquiv h).symm; rw [area, ← latticeBasis_zero, ← abs_det_basis_change B _ (.map
     C.latticeBasis f.toIntLinearEquiv), ← latticeBasis_one, ← sq_eq_sq₀] <;> try bound
   simp [fun z ↦ (B.localizationLocalization ℚ ℤ⁰ (QuadField d)).sum_repr (f z) ▸ (congr($(f.left_inv
-    z)) : _ * _ = z.1).symm, det, det_succ_row_zero', toMatrix, div_eq_mul_inv, field, *,
+    z)) : _ * _ = z.val).symm, det, det_succ_row_zero', toMatrix, div_eq_mul_inv, field, *,
     normSq, ← one_add_one_eq_two, Rat.smul_def, Complex.sq_norm, -Real.sq_sqrt]; ring
 
 namespace CMLattice
@@ -341,8 +344,9 @@ variable {d : ℕ} (C : CMLattice d) {z : ℂ} (z' : ℂ)
 
 /-- For z in the lattice Λ of a CM datum, the multiplier `CMLattice.multiplier` of sections of
 degree one is −1 at z if (2t + z)/2 ∈ Λ, and 1 otherwise. -/
-lemma multiplier_eq_neg_sigmaSign : z ∈ C.Λ → C.multiplier z = -sigmaSign C.1 (C.t + C.t + z) := by
-  simp_all [↓isAppellHumbert_hermitianForm.3, multiplier, -fieldEq]; grind
+lemma multiplier_eq_neg_sigmaSign : z ∈ C.Λ → C.multiplier z = -sigmaSign C.periodPair (C.t + C.t +
+    z) := by
+  simp_all [↓isAppellHumbert_hermitianForm.semicharacter, multiplier, -fieldEq]; grind
 
 /-- The theta function θ of a CM lattice is even: θ(−z) = θ(z) for all complex z. -/
 @[simp] lemma θ_neg : C.θ (-z') = C.θ z' := by simp [-hermitianForm_apply, ← sigma_neg,
@@ -350,10 +354,10 @@ lemma multiplier_eq_neg_sigmaSign : z ∈ C.Λ → C.multiplier z = -sigmaSign C
 
 /-- For z outside the lattice Λ, θ(z)² = (℘(z) − ℘(t))·σ(z)², with t the point of order two of
 C. -/
-lemma θ_sq : z ∉ C.Λ → C.θ z ^ 2 = (℘[C.1] z - ℘[C.1] C.t) * C.σ z ^ 2 := by
+lemma θ_sq : z ∉ C.Λ → C.θ z ^ 2 = (℘[C.periodPair] z - ℘[C.periodPair] C.t) * C.σ z ^ 2 := by
   nth_rw 1 [sq, ← θ_neg]; simp; grind [→ sigma_add_mul_sigma_sub, CMLattice]
 
-lemma g₃_eq : C.g₃ = 4 * ℘[C.1] C.t ^ 3 - C.g₂ * ℘[C.1] C.t := by
+lemma g₃_eq : C.g₃ = 4 * ℘[C.periodPair] C.t ^ 3 - C.g₂ * ℘[C.periodPair] C.t := by
   grind [→ derivWeierstrassP_sq, CMLattice, derivWeierstrassP_eq_zero_iff]
 
 attribute [local grind! .] CMLattice.a₁_sq CMLattice.g₃_eq CMLattice.quadGen_mul_t_notMem
@@ -404,11 +408,11 @@ lemma phiThetaCube_spec : ∀ z, z + C.t ∉ C.Λ → C.σ z ^ 2 = C.translatedW
   have x := by simpa [θ.eq_1 _ (_ + _), add_assoc, sigma_mem_thetaSpace.2,
     C.θ_eq_zero_iff.2] using (@C.theta_add_mul_theta_sub _ · · (-C.t))
   have e := by simpa +contextual (disch := (try unfold translatedWp); fun_prop) [EqOn] using
-    (EqOn.deriv · C.isClosed_lattice.1.preimage_of_continuous) x
+    (EqOn.deriv · C.isClosed_lattice.isOpen_compl.preimage_of_continuous) x
   simp [phiThetaCube]; grind [exp_ne_zero, by
     simpa (disch := fun_prop) using
       EqOn.deriv (s := {z : ℂ | z + C.t ∉ C.Λ}) (fun {_} hz ↦ e hz)
-        C.isClosed_lattice.1.preimage_of_continuous (by simp : 0 + C.t ∉ _)]
+        C.isClosed_lattice.isOpen_compl.preimage_of_continuous (by simp : 0 + C.t ∉ _)]
 
 /-- For a CM datum, G² + a₁σ²θG = σ⁶ + σ²θ⁴ on ℂ, where G is `CMLattice.phiThetaCube`: the cubic φ²
 + a₁ξφ = ξ³ + ξ multiplied by θ⁶, with G in the role of φθ³. -/
@@ -422,7 +426,8 @@ complex z. -/
   grind [phiThetaCube_spec, theta_add_mul_theta_sub, θ_zero, two_mul])
 
 lemma multiplier_quadGen_mul [PrimeSevenModEight d] {a} (h : a = quadGen d ∨ a = conj (quadGen d))
-  (hl : z ∈ C.Λ) : C.multiplier (a * z) = 1 := @C.5 _ a (by grind [quadGen_mem_quadInt,
+  (hl : z ∈ C.Λ) : C.multiplier (a * z) = 1 := @C.mul_mem_of_quadInt _ a (by
+      grind [quadGen_mem_quadInt,
   conj_mem_quadInt]) |> fun e ↦ by grind [multiplier_eq_neg_sigmaSign, sigmaSign, conj_quadGen,
   mul_conj, → fun k ↦ sub_mem (sub_mem k (e k)) (nsmul_mem hl (d / 8).succ), show (quadGen d).normSq
   = (2 * (d / 8).succ : ℂ) by simp [quadGen, normSq]; norm_cast; grind [PrimeSevenModEight]]
@@ -438,8 +443,8 @@ lemma mul_mem_or_mul_sub_t_mem [PrimeSevenModEight d] (hc : z = quadGen d ∨
 lemma multiplier_eq_canonicalMultiplier [PrimeSevenModEight d] (hl : z ∈ C.Λ) : C.multiplier z =
   canonicalMultiplier C.hermitianForm (conj (quadGen d) • 1) z := by
   simpa [↓multiplier_quadGen_mul, *, conj_quadGen, sub_mul, ↓riemannForm_def] using
-    C.isAppellHumbert_multiplier.3 _ (C.5 quadGen_mem_quadInt hl) _
-    (C.5 (conj_mem_quadInt quadGen_mem_quadInt) hl)
+    C.isAppellHumbert_multiplier.semicharacter _ (C.mul_mem_of_quadInt quadGen_mem_quadInt hl) _
+    (C.mul_mem_of_quadInt (conj_mem_quadInt quadGen_mem_quadInt) hl)
 
 /-- Let C, C′ be CM data for a prime d ≡ 7 mod 8, with aΛ ⊂ Λ′ and a·ā·area(Λ) = N·area(Λ′), N
 natural. If g is a section of degree k for C′, then z ↦ g(az) is a section of degree kN for

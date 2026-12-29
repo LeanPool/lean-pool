@@ -133,7 +133,7 @@ lemma floorOf_besselFrame : floorOf (𝔰.besselFrame b) = b := b.lastCases (by 
 attribute [grind .] mem_floorGroup mem_unipotentBelow mem_unitriGroup floorOf_besselFrame
   level_besselFrame floorGroup_apply
 
-attribute [local grind .] mem_besselU one_apply_ne mem_inf oppositeIndex_spec IsConcreteLE.le_iff
+attribute [local grind .] mem_besselU one_apply_ne mem_inf oppositeIndex_spec le_iff_mem_imp_mem
   floorUnipotent Antitone
 
 lemma orbitPoint_eq_iff : orbitPoint b g = e ↔ g *ᵥ e = Pi.single (𝔰.besselFrame b) 1 :=
@@ -232,7 +232,8 @@ lemma inclMatrix_val_mulVec u (i : 𝔰.BesselIndex) : (inclMatrix A Subtype.val
 end
 
 lemma inclMatrix_mulVec_floor_block (hl : l ≤ 𝔰.ϱ) (h : s ∈ GT l) u : inclMatrix A (↑) *ᵥ
-  s.val.val.toSquareBlockProp (l ≤ floorOf ·) *ᵥ u = s.val.val *ᵥ inclMatrix A (↑) *ᵥ u := by
+  s.val.val.toBlock (l ≤ floorOf ·) (l ≤ floorOf ·) *ᵥ u =
+    s.val.val *ᵥ inclMatrix A (↑) *ᵥ u := by
   rw [mulVec_mulVec, mulVec_mulVec, mul_inclMatrix]
   congr 1
   ext i j

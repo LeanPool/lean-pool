@@ -24,8 +24,9 @@ variable {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n
 
 lemma AuxPair.exists_atPlace_eq {m} [Fintype m] g : g ∈ (supportedOn m O.places).map (.pi fun i ↦
   atPlace (O.placeAt i)) := Subgroup.pi_mem_of_mulSingle_mem g fun i ↦
-  ⟨atSplit (O.apart.2 i i) (g i), by simp; grind [atPlace_atSplit_of_ne],
-  Function.eq_update_iff.2 (by simp_all [atPlace_atSplit_of_ne, O.apart.1.ne, O.apart.2])⟩
+  ⟨atSplit (O.apart.star_ne i i) (g i), by simp; grind [atPlace_atSplit_of_ne],
+  Function.eq_update_iff.2 (by
+  simp_all [atPlace_atSplit_of_ne, O.apart.injective.ne, O.apart.star_ne])⟩
 
 attribute [local simp] prod_eq_zero_iff vecMulVec_apply MulChar.star_apply' AuxPair.resDetDatum
   AuxPair.auxLevelChar add_mul residueDatum inclMatrix mul_assoc starRingEnd_apply matToVec v_inv
@@ -33,7 +34,7 @@ attribute [local simp] prod_eq_zero_iff vecMulVec_apply MulChar.star_apply' AuxP
 lemma AuxPair.exists_annihilator_or_congr_inclMatrix {ι : r ↪ n} {w : FinPlace E} (x :
   Matrix n r (LocField w)) (h : HasLeftInv x) : ∃ l :
   Matrix n n _, l.map (LocInt w).subtype * x = 0 ∧ ((∀ c, residue _ ∘ l c ∘ ι = 0) → ∃ a : GL r
-  (LocField w), ∀ i j, v ((x * a.1) i j - inclMatrix (LocInt w) ι i j) < 1) := by
+  (LocField w), ∀ i j, v ((x * a.val) i j - inclMatrix (LocInt w) ι i j) < 1) := by
   obtain ⟨b, -, h⟩ := (isValuationPair_valuationSubring (LocInt w)).exists_isPrimitiveMatrix_mul h
   obtain ⟨P, ⟨L, e⟩, rfl⟩ := by simpa [← mul_inv_eq_iff_eq_mul_of_invertible] using
     h.exists_map_subtype_eq
@@ -61,8 +62,8 @@ lemma AuxPair.exists_annihilator_or_congr_inclMatrix {ι : r ↪ n} {w : FinPlac
     rfl
   refine ⟨b * mapped, ?_⟩
   have converted : (P.map ((↑) : LocInt w → LocField w) * (↑b⁻¹ : Matrix r r (LocField w))) *
-      (b * mapped).1 = ((P * L).submatrix id ι).map ((↑) : LocInt w → LocField w) := by
-    have eqT : mapped.1 = B.map ((↑) : LocInt w → LocField w) := congrArg
+      (b * mapped).val = ((P * L).submatrix id ι).map ((↑) : LocInt w → LocField w) := by
+    have eqT : mapped.val = B.map ((↑) : LocInt w → LocField w) := congrArg
       (fun M : Matrix r r (LocInt w) ↦ M.map ((↑) : LocInt w → LocField w)) e
     rw [Units.val_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (↑b⁻¹ : Matrix r r (LocField w)),
       ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mul, eqT]
@@ -70,7 +71,7 @@ lemma AuxPair.exists_annihilator_or_congr_inclMatrix {ι : r ↪ n} {w : FinPlac
   intro i j
   rw [← coe_units_inv]
   change v (((P.map ((↑) : LocInt w → LocField w) * (↑b⁻¹ : Matrix r r (LocField w))) *
-    (b * mapped).1) i j - ↑(inclMatrix (LocInt w) ι i j)) < 1
+    (b * mapped).val) i j - ↑(inclMatrix (LocInt w) ι i j)) < 1
   rw [converted]
   have zero := congrFun (vanishes i) j
   simpa [Function.comp_apply, submatrix, Matrix.one_apply] using
@@ -82,34 +83,35 @@ outside that block. On y of the pair's level and character, π(k)y is ∏_j ψ_j
 times `AuxPair.chosenGLRep` of (s_j)_{j∈M} applied to y. -/
 lemma AuxPair.smul_chosenGLRep_eq {V} [AddCommGroup V] [Module ℂ V] {π :
   Representation ℂ _ V} y {k τ} (s : ∀ _, GL r _) (e : reduceFamily O.placeAt k = τ) (H : ∀ j,
-  cond j.isLeft (τ j).1 (τ j).1ᵀ * inclMatrix _ O.incl = inclMatrix _ O.incl * cond
-  j.isLeft (s j).1 (s j).1ᵀ) : (∏ j, (O.ψ _)⁻¹ (s j).1.det) • (O.chosenGLRep π (s <| .inl ·) y).1 =
+  cond j.isLeft (τ j).val (τ j).valᵀ * inclMatrix _ O.incl = inclMatrix _ O.incl * cond
+  j.isLeft (s j).val (s j).valᵀ) : (∏ j, (O.ψ _)⁻¹ (s j).val.det) • (O.chosenGLRep π (s <|
+  .inl ·) y).val =
   π k y := by
   let S := firstBlockHom _ O.incl (s <| .inl ·)
-  let α := ∏ i : O.ChosenIndex, O.ψ (O.chosenPlace i) (s (.inl i)).1.det
-  let β := ∏ i : O.TwistIndex, (O.ψ (O.twistPlace i))⁻¹ (s (.inr i)).1.det
+  let α := ∏ i : O.ChosenIndex, O.ψ (O.chosenPlace i) (s (.inl i)).val.det
+  let β := ∏ i : O.TwistIndex, (O.ψ (O.twistPlace i))⁻¹ (s (.inr i)).val.det
   have chosenValue :
-      (O.chosenGLRep π (s <| .inl ·) y).1 = α • (π (liftResidue S) y) := rfl
+      (O.chosenGLRep π (s <| .inl ·) y).val = α • (π (liftResidue S) y) := rfl
   have αne : α ≠ 0 := by
     apply Finset.prod_ne_zero_iff.2
     intro i _
     exact MulChar.apply_ne_zero_iff.2
       (Matrix.isUnit_det_of_right_inverse (Units.mul_inv (s (.inl i))))
   have product :
-      (∏ j, (O.ψ (O.placeAt j))⁻¹ (s j).1.det) * α = β := by
+      (∏ j, (O.ψ (O.placeAt j))⁻¹ (s j).val.det) * α = β := by
     rw [Fintype.prod_sum_type]
-    have splitLeft : ∏ i : O.ChosenIndex, (O.ψ (O.chosenPlace i))⁻¹ (s (.inl i)).1.det =
+    have splitLeft : ∏ i : O.ChosenIndex, (O.ψ (O.chosenPlace i))⁻¹ (s (.inl i)).val.det =
         α⁻¹ := by simp [α, MulChar.inv_apply_eq_inv']
-    rw [show (∏ x : O.ChosenIndex, (O.ψ (O.placeAt (.inl x)))⁻¹ (s (.inl x)).1.det) = α⁻¹
+    rw [show (∏ x : O.ChosenIndex, (O.ψ (O.placeAt (.inl x)))⁻¹ (s (.inl x)).val.det) = α⁻¹
       from splitLeft]
     change α⁻¹ * β * α = β
     field_simp
   rw [chosenValue, smul_smul, product]
   have T j : S (.inr j) = 1 := rfl
   have twistBlock (i : O.TwistIndex) :
-      ((τ (.inr i)).1.submatrix O.incl O.incl) = (s (.inr i)).1 := by
-    have blocks : (τ (.inr i)).1ᵀ * inclMatrix _ O.incl =
-        inclMatrix _ O.incl * (s (.inr i)).1ᵀ := H (.inr i)
+      ((τ (.inr i)).val.submatrix O.incl O.incl) = (s (.inr i)).val := by
+    have blocks : (τ (.inr i)).valᵀ * inclMatrix _ O.incl =
+        inclMatrix _ O.incl * (s (.inr i)).valᵀ := H (.inr i)
     have picked := congrArg (fun M ↦ (inclMatrix _ O.incl)ᵀ * M) blocks
     rw [← (inclMatrix _ O.incl)ᵀ.mul_assoc (inclMatrix _ O.incl), inclMatrix_transpose_mul_self,
       Matrix.one_mul, mul_inclMatrix, inclMatrix_transpose_mul] at picked
@@ -121,42 +123,43 @@ lemma AuxPair.smul_chosenGLRep_eq {V} [AddCommGroup V] [Module ℂ V] {π :
       change ((S (.inl i))⁻¹ * τ (.inl i)) ∈
         MulAction.stabilizer (GL n (ResField (O.placeAt (.inl i)))) columns.col
       rw [mem_stabilizer_col_iff, Units.val_mul, Matrix.mul_assoc]
-      have upper : (τ (.inl i)).1 * inclMatrix _ O.incl =
-          (S (.inl i)).1 * inclMatrix _ O.incl := by
+      have upper : (τ (.inl i)).val * inclMatrix _ O.incl =
+          (S (.inl i)).val * inclMatrix _ O.incl := by
         exact (H (.inl i)).trans (extendGL_mul_inclMatrix O.incl (s (.inl i))).symm
-      rw [show (τ (.inl i)).1 * columns = (S (.inl i)).1 * columns from upper,
+      rw [show (τ (.inl i)).val * columns = (S (.inl i)).val * columns from upper,
         ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul]) (by
       intro i _
       change (S (.inr i))⁻¹ * τ (.inr i) ∈ rangeParabolic O.incl
       rw [T, inv_one, one_mul, mem_rangeParabolic_iff]
       intro a b hb
-      have blocks : (τ (.inr i)).1ᵀ * inclMatrix _ O.incl =
-          inclMatrix _ O.incl * (s (.inr i)).1ᵀ := H (.inr i)
+      have blocks : (τ (.inr i)).valᵀ * inclMatrix _ O.incl =
+          inclMatrix _ O.incl * (s (.inr i)).valᵀ := H (.inr i)
       rw [mul_inclMatrix] at blocks
       let columns : Matrix n r (ResField (O.placeAt (.inr i))) := inclMatrix _ O.incl
       have vanish (j : r) : columns b j = 0 := by
         change (1 : Matrix n n (ResField (O.placeAt (.inr i)))) b (O.incl j) = 0
         rw [Matrix.one_apply, ite_eq_right (fun eq ↦ hb ⟨j, eq.symm⟩)]
       calc
-        _ = (columns * (s (.inr i)).1ᵀ) b a := congrFun₂ blocks b a
+        _ = (columns * (s (.inr i)).valᵀ) b a := congrFun₂ blocks b a
         _ = 0 := by simp only [Matrix.mul_apply, vanish, zero_mul, Finset.sum_const_zero])⟩
   have quotientChar : O.auxLevelChar quotient = β := by
     change (∏ i : O.TwistIndex, (O.ψ (O.twistPlace i))⁻¹
-      (((S⁻¹ * τ) (.inr i)).1.submatrix O.incl O.incl).det) = _
+      (((S⁻¹ * τ) (.inr i)).val.submatrix O.incl O.incl).det) = _
     apply Finset.prod_congr rfl
     intro i _
     change (O.ψ (O.twistPlace i))⁻¹
-      (((S (.inr i))⁻¹ * τ (.inr i)).1.submatrix O.incl O.incl).det =
-        (O.ψ (O.twistPlace i))⁻¹ (s (.inr i)).1.det
+      (((S (.inr i))⁻¹ * τ (.inr i)).val.submatrix O.incl O.incl).det =
+        (O.ψ (O.twistPlace i))⁻¹ (s (.inr i)).val.det
     rw [T, inv_one, one_mul, twistBlock]
-  have reduction : reduceFamily O.placeAt ((liftResidue S)⁻¹ * k) = quotient.1 := by
+  have reduction : reduceFamily O.placeAt ((liftResidue S)⁻¹ * k) = quotient.val := by
     simp [quotient, reduceFamily_liftResidue, e]
-  have acts := levelSpace_levelOf_apply y.2 _ quotient reduction
+  have acts := levelSpace_levelOf_apply y.property _ quotient reduction
   rw [quotientChar] at acts
   simpa using (congrArg (π (liftResidue S)) acts).symm
 
 lemma AuxPair.isAutomorphic_star_algFormCoeff u (y : O.FormV) :
-  (stdSpace ..).IsAutomorphic (star (algFormCoeff 1 u y.1)) := (isAutomorphic_algFormCoeff y.1).conj
+  (stdSpace ..).IsAutomorphic (star (algFormCoeff 1 u y.val)) :=
+      (isAutomorphic_algFormCoeff y.val).conj
 
 attribute [-simp] Sum.elim_inl Sum.elim_inr map_sub submatrix_id_mul
 
@@ -175,32 +178,32 @@ private lemma add_mem_integralBox_iff {m : Type} {S : Set (FinPlace E)}
 
 omit [Fintype r] in
 private lemma inverse_mul_Kf (k : Kf E n) :
-    k.1⁻¹.1.1 * k.1.1.1 = (1 : Matrix n n (𝔸f E)) := by
-  change k.1.1⁻¹.1 * k.1.1.1 = _
-  exact Units.inv_mul k.1.1
+    k.val⁻¹.val.val * k.val.val.val = (1 : Matrix n n (𝔸f E)) := by
+  change k.val.val⁻¹.val * k.val.val.val = _
+  exact Units.inv_mul k.val.val
 
 omit [Fintype r] in
 private lemma matrix_mul_mem_integralBox {S : Set (FinPlace E)} (k : Kf E n)
     (x : n × r → 𝔸f E) :
-    matToVec (k.1.1.1 * vecToMat x) ∈ integralBox (n × r) S ↔
+    matToVec (k.val.val.val * vecToMat x) ∈ integralBox (n × r) S ↔
       x ∈ integralBox (n × r) S := by
   have forward (k : Kf E n) (x : n × r → 𝔸f E) (hx : x ∈ integralBox (n × r) S) :
-      matToVec (k.1.1.1 * vecToMat x) ∈ integralBox (n × r) S := by
+      matToVec (k.val.val.val * vecToMat x) ∈ integralBox (n × r) S := by
     apply mem_integralBox.2
     rintro ⟨a, b⟩
     apply idem_mul_mem_Ô.2
     intro w hw
     have entries (i : n) : x (i, b) w ∈ LocInt w :=
       (idem_mul_mem_Ô.1 (mem_integralBox.1 hx (i, b))) w hw
-    have matrixEntries : IsIntMatrix (LocInt w).toSubring (Gf.atPlace w k.1).1 :=
-      (mem_Kf_iff.1 k.2 w).isIntMatrix
-    change ((k.1.1.1 * vecToMat x).map (evalAt w)) a b ∈ LocInt w
+    have matrixEntries : IsIntMatrix (LocInt w).toSubring (Gf.atPlace w k.val).val :=
+      (mem_Kf_iff.1 k.property w).isIntMatrix
+    change ((k.val.val.val * vecToMat x).map (evalAt w)) a b ∈ LocInt w
     rw [Matrix.map_mul, Matrix.mul_apply]
     exact (LocInt w).toSubring.sum_mem fun i _ ↦
       (LocInt w).toSubring.mul_mem (matrixEntries a i) (entries i)
   refine ⟨fun hx ↦ ?_, forward k x⟩
   have reverse := forward k⁻¹ _ hx
-  change matToVec (k.1⁻¹.1.1 * vecToMat (matToVec (k.1.1.1 * vecToMat x))) ∈
+  change matToVec (k.val⁻¹.val.val * vecToMat (matToVec (k.val.val.val * vecToMat x))) ∈
     integralBox (n × r) S at reverse
   rw [vecToMat_matToVec, ← Matrix.mul_assoc, inverse_mul_Kf k,
     Matrix.one_mul, matToVec_vecToMat] at reverse
@@ -209,20 +212,21 @@ private lemma matrix_mul_mem_integralBox {S : Set (FinPlace E)} (k : Kf E n)
 omit [Fintype r] in
 private lemma coset_matrix_mem_integralBox {S : Set (FinPlace E)} (k : Kf E n)
     (t : (𝔸f E)ˣ) (x q z : n × r → 𝔸f E)
-    (h : t⁻¹.1 • (q - matToVec (k.1.1.1 * vecToMat z)) ∈ integralBox (n × r) S) :
-    t⁻¹.1 • (x - q) ∈ integralBox (n × r) S ↔
-      t⁻¹.1 • (matToVec (k.1⁻¹.1.1 * vecToMat x) - z) ∈ integralBox (n × r) S := by
-  have combined : t⁻¹.1 • (x - q) + t⁻¹.1 • (q - matToVec (k.1.1.1 * vecToMat z)) =
-      t⁻¹.1 • (x - matToVec (k.1.1.1 * vecToMat z)) := by
+    (h : t⁻¹.val • (q - matToVec (k.val.val.val * vecToMat z)) ∈ integralBox (n × r) S) :
+    t⁻¹.val • (x - q) ∈ integralBox (n × r) S ↔
+      t⁻¹.val • (matToVec (k.val⁻¹.val.val * vecToMat x) - z) ∈ integralBox (n × r) S := by
+  have combined : t⁻¹.val • (x - q) + t⁻¹.val • (q - matToVec (k.val.val.val * vecToMat z)) =
+      t⁻¹.val • (x - matToVec (k.val.val.val * vecToMat z)) := by
     rw [← smul_add, sub_add_sub_cancel]
-  have shifted := add_mem_integralBox_iff (x := t⁻¹.1 • (x - q)) h
+  have shifted := add_mem_integralBox_iff (x := t⁻¹.val • (x - q)) h
   rw [combined] at shifted
   have moved := matrix_mul_mem_integralBox (S := S) k⁻¹
-    (t⁻¹.1 • (x - matToVec (k.1.1.1 * vecToMat z)))
+    (t⁻¹.val • (x - matToVec (k.val.val.val * vecToMat z)))
   have mulMove :
-      matToVec (k.1⁻¹.1.1 * vecToMat (t⁻¹.1 • (x - matToVec (k.1.1.1 * vecToMat z)))) =
-        t⁻¹.1 • (matToVec (k.1⁻¹.1.1 * vecToMat x) - z) := by
-    change matToVec (k.1⁻¹.1.1 * (t⁻¹.1 • (vecToMat x - k.1.1.1 * vecToMat z))) = _
+      matToVec (k.val⁻¹.val.val * vecToMat (t⁻¹.val • (x - matToVec (k.val.val.val * vecToMat z))))
+          =
+        t⁻¹.val • (matToVec (k.val⁻¹.val.val * vecToMat x) - z) := by
+    change matToVec (k.val⁻¹.val.val * (t⁻¹.val • (vecToMat x - k.val.val.val * vecToMat z))) = _
     rw [Matrix.mul_smul, Matrix.mul_sub, ← Matrix.mul_assoc, inverse_mul_Kf k,
       Matrix.one_mul, matToVec_smul]
     rfl
@@ -235,9 +239,9 @@ private noncomputable def auxDescentPairing [WeilData E]
     (g : G E O.signs) :
     ((n × r → 𝔸f E) → ℂ) →ₗ[ℂ] O.FormV →ₗ⋆[ℂ] ℂ :=
   let K := (pairThetaKer O.W (stdSpace E n) O.a 1).swap
-  ((K.liftBilin ∘ₗ (integrated _ P ∘L .apply ℂ _ (vacElem _)).1 ∘ₗ
+  ((K.liftBilin ∘ₗ (integrated _ P ∘L .apply ℂ _ (vacElem _)).toLinearMap ∘ₗ
     name _ O.places).compr₂ (.proj g)).compl₂
-    (.codRestrict _ ((starLinearEquiv ℂ).1 ∘ₛₗ (algFormCoeff 1 u).domRestrict _)
+    (.codRestrict _ ((starLinearEquiv ℂ).toLinearMap ∘ₛₗ (algFormCoeff 1 u).domRestrict _)
       (O.isAutomorphic_star_algFormCoeff u · |>.mem_rapidFunctions))
 
 private lemma auxDescentPairing_coset_transform [WeilData E] {y : O.FormV}
@@ -245,81 +249,81 @@ private lemma auxDescentPairing_coset_transform [WeilData E] {y : O.FormV}
     (P : MvPolynomial (NumberField.InfinitePlace E × n × r) ℂ)
     (g : G E O.signs) (t : (𝔸f E)ˣ)
     (A B : ∀ j, Matrix n r (LocInt (O.placeAt j))) (s : ∀ j, GL r (ResField (O.placeAt j))) z
-    q (X : ∀ j, let τ := (1 + A j * (B j)ᵀ).map (residue _); (s j).1 =
-      (1 + (B j)ᵀ * A j).map (residue _) ∧ τ.submatrix O.incl O.incl = (s j).1 ∧
-      ∀ b ∉ Set.range O.incl, ∀ a, cond j.isLeft τ τᵀ b (O.incl a) = 0) (H : ∀ j a b, t⁻¹.1 _ * (q
+    q (X : ∀ j, let τ := (1 + A j * (B j)ᵀ).map (residue _); (s j).val =
+      (1 + (B j)ᵀ * A j).map (residue _) ∧ τ.submatrix O.incl O.incl = (s j).val ∧
+      ∀ b ∉ Set.range O.incl, ∀ a, cond j.isLeft τ τᵀ b (O.incl a) = 0) (H : ∀ j a b, t⁻¹.val _ * (q
     (a, b) _ - ((1 + A j * (B j)ᵀ).map Subtype.val * (vecToMat z).map (evalAt (O.placeAt j))) a b) ∈
     LocInt _) :
     auxDescentPairing u P g (cosetIndicator O.places t q)
-      ((∏ j, (O.ψ _)⁻¹ (s j).1.det) • O.formAction (s <| .inl ·) y) =
+      ((∏ j, (O.ψ _)⁻¹ (s j).val.det) • O.formAction (s <| .inl ·) y) =
       auxDescentPairing u P g (cosetIndicator O.places t z) y := by
   have hy := O.isAutomorphic_star_algFormCoeff u y
-  have hS : O.places.IsConjDisjoint := by clear * -; grind [O.apart.2]
+  have hS : O.places.IsConjDisjoint := by clear * -; grind [O.apart.star_ne]
   let K := (pairThetaKer O.W (stdSpace E n) O.a 1).swap
   unfold auxDescentPairing
   obtain ⟨k, hk, e⟩ := O.exists_atPlace_eq fun j ↦
     .map (LocInt _).subtype (.mk'' _ ((det_one_add_mul_comm
     ..).substr ((isUnit_of_mapMatrix (residue _) ⟨_, (X j).1⟩).map detMonoidHom)))
   lift k to Kf E n using (mem_Kf_iff_of_supportedOn hk).2 fun _ ⟨j, h⟩ ↦ h ▸ ⟨_, congr($e.symm j)⟩
-  have vacValue : pairWeil O.W (stdSpace E n) O.a 1 ((1, 1), 1, k.1)
+  have vacValue : pairWeil O.W (stdSpace E n) O.a 1 ((1, 1), 1, k.val)
       (vacElem _) = vacElem _ := by
     rw [pairWeil_eq_smul_of_projOn_eq ⊤ (by simp) (one_mem _) (by simp)]
     simp
   refine .trans ?_ (mul_one g ▸ K.lift_equivariant hy _ k ..).symm
-  erw [pairWeil_integrated_fin _ _ _ _ 1 k.1, pairWeil_name_of_mem hS (one_mem _) k.2]
+  erw [pairWeil_integrated_fin _ _ _ _ 1 k.val, pairWeil_name_of_mem hS (one_mem _) k.property]
   refine congr(lift _ (integrated _ _ (name _ _ $(funext fun x ↦ if_congr ?_ rfl rfl)
     $(vacValue.symm))) (star $((congrArg _
     (O.smul_chosenGLRep_eq y _ (funext (reduceAt_eq_of_atPlace congr($e ·))) fun j ↦
     (mul_inclMatrix ..).trans <| ((eq_inclMatrix_mul_iff _).2 (X j).2.2).trans ((X j).2.1 ▸ by
     cases j <;> rfl))).trans (funext (algFormCoeff_algFormRep u k)))) _)
   have placeMatrix (j : O.ChosenIndex ⊕ O.TwistIndex) :
-      (k.1.1.1 * vecToMat z).map (evalAt (O.placeAt j)) =
+      (k.val.val.val * vecToMat z).map (evalAt (O.placeAt j)) =
         (1 + A j * (B j)ᵀ).map Subtype.val * (vecToMat z).map (evalAt (O.placeAt j)) :=
     Matrix.map_mul.trans (congrArg (fun M ↦ M * (vecToMat z).map (evalAt (O.placeAt j)))
       (congrArg Units.val (congrFun e j)))
-  let shifted := matToVec (k.1.1.1 * vecToMat z)
-  have translation : t⁻¹.1 • (q - shifted) ∈ integralBox (n × r) O.places := by
+  let shifted := matToVec (k.val.val.val * vecToMat z)
+  have translation : t⁻¹.val • (q - shifted) ∈ integralBox (n × r) O.places := by
     apply mem_integralBox_of_entries (places := O.placeAt)
     intro place j
-    change t⁻¹.1 (O.placeAt j) * (q place (O.placeAt j) - shifted place (O.placeAt j)) ∈
+    change t⁻¹.val (O.placeAt j) * (q place (O.placeAt j) - shifted place (O.placeAt j)) ∈
       LocInt (O.placeAt j)
     rw [show shifted place (O.placeAt j) = _ from
       congrFun₂ (placeMatrix j) place.1 place.2]
     exact H j place.1 place.2
-  change t⁻¹.1 • (x - q) ∈ integralBox (n × r) O.places ↔
-    t⁻¹.1 • (matToVec (k.1⁻¹.1.1 * vecToMat x * (1 : GL r (𝔸f E)).1) - z) ∈
+  change t⁻¹.val • (x - q) ∈ integralBox (n × r) O.places ↔
+    t⁻¹.val • (matToVec (k.val⁻¹.val.val * vecToMat x * (1 : GL r (𝔸f E)).val) - z) ∈
       integralBox (n × r) O.places
-  rw [show (1 : GL r (𝔸f E)).1 = (1 : Matrix r r (𝔸f E)) from rfl, Matrix.mul_one]
+  rw [show (1 : GL r (𝔸f E)).val = (1 : Matrix r r (𝔸f E)) from rfl, Matrix.mul_one]
   exact coset_matrix_mem_integralBox k t x q z translation
 
 private lemma auxDescentPairing_translated_eq_zero [WeilData E] {y : O.FormV}
     (u : (WeylIndex n O.κ → ℂ) →ₗ[ℂ] ℂ)
     (P : MvPolynomial (NumberField.InfinitePlace E × n × r) ℂ)
     (g : G E O.signs) (A : Gf E r) (hA : A ∈ supportedOn r O.places)
-    (h0 : lift (pairThetaKer _ _ O.a 1).swap (integrated _ (polyVector _ P) O.auxDatum.1)
-      (star (algFormCoeff 1 u y.1)) = 0) :
+    (h0 : lift (pairThetaKer _ _ O.a 1).swap (integrated _ (polyVector _ P) O.auxDatum.val)
+      (star (algFormCoeff 1 u y.val)) = 0) :
     auxDescentPairing u P g (fun x ↦ residueDatum O.placeAt O.resDetDatum
-      (matToVec (vecToMat x * A.1.1))) y = 0 := by
+      (matToVec (vecToMat x * A.val.val))) y = 0 := by
   let S := O.W.hom (stdSpace E n)
   let K := (pairThetaKer O.W (stdSpace E n) O.a 1).swap
-  let Y := star (algFormCoeff 1 u y.1)
+  let Y := star (algFormCoeff 1 u y.val)
   let source := residueDatum O.placeAt O.resDetDatum
   let V := polyVector (realSigns E (homSigns O.signs 1)) P
-  let datum : 𝒮 S := integrated _ V O.auxDatum.1
+  let datum : 𝒮 S := integrated _ V O.auxDatum.val
   let target : 𝒮 S := integrated _ V (name _ O.places
-    (fun x ↦ source (matToVec (vecToMat x * A.1.1))) (vacElem _))
-  let c : ℂ := ((O.a.spaceChar (Fintype.card r)).1 (detOn O.places (1 : Gf E n).1) /
-    ((1 : AutChar E).spaceChar (Fintype.card n)).1 (detOn O.places A.1) *
-      Real.sqrt (ideleAbs (detOn O.places A.1)) ^ Fintype.card n /
-        Real.sqrt (ideleAbs (detOn O.places (1 : Gf E n).1)) ^ Fintype.card r)
+    (fun x ↦ source (matToVec (vecToMat x * A.val.val))) (vacElem _))
+  let c : ℂ := ((O.a.spaceChar (Fintype.card r)).val (detOn O.places (1 : Gf E n).val) /
+    ((1 : AutChar E).spaceChar (Fintype.card n)).val (detOn O.places A.val) *
+      Real.sqrt (ideleAbs (detOn O.places A.val)) ^ Fintype.card n /
+        Real.sqrt (ideleAbs (detOn O.places (1 : Gf E n).val)) ^ Fintype.card r)
   have hc : c ≠ 0 := by
     simp [c, ne_of_gt (Real.sqrt_pos.2 ideleAbs_pos), ← Complex.ofReal_pow]
-  have hs : O.places.IsConjDisjoint := by clear * -; grind [O.apart.2]
+  have hs : O.places.IsConjDisjoint := by clear * -; grind [O.apart.star_ne]
   have : IsSchwartzBruhat O.places source :=
-    isSchwartzBruhat_residueDatum O.resDetDatum O.apart.2
+    isSchwartzBruhat_residueDatum O.resDetDatum O.apart.star_ne
   have act : K.ω (1, (1, A)) datum = c • target := by
     change pairWeil O.W (stdSpace E n) O.a 1 ((1, A), 1, 1) datum = _
-    have vacuum : O.auxDatum.1 = name S O.places source (vacElem _) := by
+    have vacuum : O.auxDatum.val = name S O.places source (vacElem _) := by
       erw [AuxPair.auxDatum, Subtype.coe_mk, liftFn_eq_residueDatum places_levelModulus,
         places_levelModulus]
     dsimp only [datum, target]
@@ -397,8 +401,8 @@ private lemma value_eq_zero_of_finite_coset_sum {X : Type*} (F : Finset X)
 private lemma twist_character_product_mulSingle (i : O.TwistIndex)
     (s : GL r (ResField (O.placeAt (.inr i)))) :
     let extension : ∀ j, GL r (ResField (O.placeAt j)) := Pi.mulSingle (.inr i) s
-    (∏ j : O.TwistIndex, O.ψ (O.placeAt (.inr j)) ((extension (.inr j)).1.det)) =
-      O.ψ (O.placeAt (.inr i)) s.1.det := by
+    (∏ j : O.TwistIndex, O.ψ (O.placeAt (.inr j)) ((extension (.inr j)).val.det)) =
+      O.ψ (O.placeAt (.inr i)) s.val.det := by
   dsimp only
   rw [prod_eq_single i]
   · rw [Pi.mulSingle_eq_same]
@@ -412,9 +416,9 @@ private lemma descentsVanish_of_auxDescentPairing [WeilData E] {y : O.FormV}
     (vanishes : ∀ P g (Ψ : (n × r → 𝔸f E) → ℂ), IsSchwartzBruhat O.places Ψ →
       auxDescentPairing u P g Ψ y = 0) :
     DescentsVanish O.W (stdSpace E n) O.a O.places.conjClosureᶜ
-      (star (algFormCoeff 1 u y.1)) := fun f hf ↦ funext fun g ↦ by
+      (star (algFormCoeff 1 u y.val)) := fun f hf ↦ funext fun g ↦ by
   obtain ⟨hy, hS⟩ := O.isAutomorphic_star_algFormCoeff u y,
-    (by clear * -; grind [O.apart.2] : O.places.IsConjDisjoint)
+    (by clear * -; grind [O.apart.star_ne] : O.places.IsConjDisjoint)
   let K := (pairThetaKer O.W (stdSpace _ n) O.a 1).swap
   refine (K.exists_clm_lift hy.mem_rapidFunctions).elim fun L hL ↦
     hL .. ▸ ext_integrated _ hf fun P q h ↦ ?_
@@ -426,12 +430,12 @@ private lemma descentsVanish_of_auxDescentPairing [WeilData E] {y : O.FormV}
 /-- Suppose ψ ≠ 1 at each place of Q, the reflection sums of all nonzero rows at M kill y, and
 the conjugate u-coordinate of y has zero descent to W for all data P ⊗ Υ. Then its descents
 vanish for all data vacuum off M, Q and conjugates. -/
-lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
-    {y} u (hQ : ∀ i, O.ψ (O.twistPlace i) ≠ 1)
-    (hM : ∀ i (v : ∀ _, _), v i ≠ 0 → O.formAction.asAlgebraHom (piTensorElem fun i ↦
+lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E] {y} u (hQ : ∀ i, O.ψ (O.twistPlace i) ≠
+  1) (hM : ∀ i (v : ∀ _, _), v i ≠ 0 → O.formAction.asAlgebraHom (piTensorElem fun i ↦
   reflectionSum (O.ψ _) (v i)) y = 0) (h0 : ∀ P, lift (pairThetaKer _ _ O.a 1).swap (integrated _
-  (polyVector _ P) O.auxDatum.1) (star (algFormCoeff 1 u y.1)) = 0) : DescentsVanish O.W (stdSpace E
-  n) O.a O.places.conjClosureᶜ (star (algFormCoeff 1 u y.1)) := by
+  (polyVector _ P) O.auxDatum.val) (star (algFormCoeff 1 u y.val)) =
+  0) : DescentsVanish O.W (stdSpace
+  E n) O.a O.places.conjClosureᶜ (star (algFormCoeff 1 u y.val)) := by
   refine descentsVanish_of_auxDescentPairing u fun P g Ψ hΨ ↦ ?_
   let D := auxDescentPairing u P g
   refine IsSchwartzBruhat.mem_of_cosets (S := O.places) (D.flip y).ker fun _ _ ↦
@@ -443,25 +447,24 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
   let Z j : Matrix n r (LocField (O.placeAt j)) := (vecToMat z).map (evalAt (O.placeAt j))
   choose! l hl a ha using fun j ↦ exists_annihilator_or_congr_inclMatrix (ι :=
     O.incl.trans .inl) ((diagonal (d j · |>.1) * Z j).fromRows
-    (scalar r (t.1 _))) ⟨fromCols 0 (scalar r (t⁻¹.1 _)), by simp⟩
+    (scalar r (t.val _))) ⟨fromCols 0 (scalar r (t⁻¹.val _)), by simp⟩
   let m c j := residue _ ∘ l j c ∘ .inl ∘ O.incl
   by_cases! N : ∀ j c, m c j = 0
   · obtain ⟨⟨A, hA', rfl⟩, _⟩ := exists_atPlace_eq a,
-      isSchwartzBruhat_residueDatum O.resDetDatum O.apart.2
+      isSchwartzBruhat_residueDatum O.resDetDatum O.apart.star_ne
     let Ψ x := residueDatum O.placeAt O.resDetDatum
-      ((G.onHom ((g.1, A), (1 : G E (1 : n → ℤˣ)))).2⁻¹.1.1 *ᵥ x)
-    have translation (x : n × r → 𝔸f E) :
-        (G.onHom ((g.1, A), (1 : G E (1 : n → ℤˣ)))).2⁻¹.1.1 *ᵥ x =
-          matToVec (vecToMat x * A.1.1) := by
+      ((G.onHom ((g.1, A), (1 : G E (1 : n → ℤˣ)))).2⁻¹.val.val *ᵥ x)
+    have translation (x : n × r → 𝔸f E) : (G.onHom ((g.1, A), (1 : G E (1 : n → ℤˣ)))).2⁻¹.val.val
+        *ᵥ
+        x = matToVec (vecToMat x * A.val.val) := by
       rw [onHom_snd_inv_mulVec]
-      change matToVec ((1 : Matrix n n (𝔸f E)) * vecToMat x * A.1.1) = _
+      change matToVec ((1 : Matrix n n (𝔸f E)) * vecToMat x * A.val.val) = _
       rw [Matrix.one_mul]
-    have H q (hq : Ψ q ≠ 0) : Ψ q * C q y = C (matToVec (inclMatrix _ O.incl * A⁻¹.1.1)) y := by
+    have H q (hq : Ψ q ≠ 0) : Ψ q * C q y = C (matToVec (inclMatrix _ O.incl * A⁻¹.val.val)) y := by
       obtain ⟨hx, m, p⟩ := by simpa [Ψ, -Sum.forall] using hq
       let Z i : Matrix n r (LocInt _) := (⟨_, hx i · ·⟩)
       have form_one : O.formAction 1 y = y := by simp
-      refine .trans ?_ (lv (Z · - inclMatrix _ O.incl) (fun _ ↦
-        inclMatrix _ O.incl)
+      refine .trans ?_ (lv (Z · - inclMatrix _ O.incl) (fun _ ↦ inclMatrix _ O.incl)
         (Sum.rec 1 (.mk'' _ <| MulChar.apply_ne_zero_iff.1 <| p ·)) _ q ?_ fun j a b ↦ ?_)
       · simp only [residueDatum, ↓onHom_snd_inv_mulVec, matToVec, Prod.snd_one, inv_one,
           OneMemClass.coe_one, Units.val_one, one_classical, Matrix.one_mul, Prod.forall,
@@ -473,7 +476,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
           Ψ, hx, m, C, p]
         exact congrArg (auxDescentPairing u P g _) form_one.symm
       · rintro (j | j) <;> simp +contextual [entrywise, ↓m, @eq_comm n, show _ = (vecToMat q *
-          A.1.1).map (residueOrZero ∘ evalAt _) _ _ from (residueOrZero_coe (Z ..)).symm]
+          A.val.val).map (residueOrZero ∘ evalAt _) _ _ from (residueOrZero_coe (Z ..)).symm]
       let B := inclMatrix (LocInt (O.placeAt j)) O.incl
       let M := 1 + (Z j - B) * Bᵀ
       let ev := evalAt (O.placeAt j)
@@ -486,47 +489,44 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
         by_cases h : a = O.incl b <;> simp [B, inclMatrix, ev, h, Matrix.one_apply]
       have matrixMap : (M * B).map Subtype.val = M.map Subtype.val * B.map Subtype.val :=
         Matrix.map_mul (f := (LocInt (O.placeAt j)).subtype)
-      have position : (Z j).map Subtype.val = (vecToMat q * A.1.1).map ev := rfl
-      have equality :
-          M.map Subtype.val * (inclMatrix (𝔸f E) O.incl * A⁻¹.1.1).map ev =
+      have position : (Z j).map Subtype.val = (vecToMat q * A.val.val).map ev := rfl
+      have equality : M.map Subtype.val * (inclMatrix (𝔸f E) O.incl * A⁻¹.val.val).map ev =
             (vecToMat q).map ev := by
         calc
-          _ = (M * B).map Subtype.val * (A⁻¹.1.1).map ev := by
+          _ = (M * B).map Subtype.val * (A⁻¹.val.val).map ev := by
             rw [Matrix.map_mul (f := ev), mappedIncl, ← Matrix.mul_assoc, matrixMap]
-          _ = (vecToMat q * A.1.1 * A⁻¹.1.1).map ev := by
+          _ = (vecToMat q * A.val.val * A⁻¹.val.val).map ev := by
             rw [mulIncl, position]
             exact (Matrix.map_mul (f := ev)).symm
           _ = _ := by
-            have inverse : A.1.1 * A⁻¹.1.1 = (1 : Matrix r r (𝔸f E)) := Units.mul_inv A.1
+            have inverse : A.val.val * A⁻¹.val.val = (1 : Matrix r r (𝔸f E)) := Units.mul_inv A.val
             rw [Matrix.mul_assoc, inverse, Matrix.mul_one]
-      change t⁻¹.1 (O.placeAt j) * (q (a, b) (O.placeAt j) -
-        (M.map Subtype.val * (inclMatrix (𝔸f E) O.incl * A⁻¹.1.1).map ev) a b) ∈
-        LocInt (O.placeAt j)
+      change t⁻¹.val (O.placeAt j) * (q (a, b) (O.placeAt j) - (M.map Subtype.val * (inclMatrix (𝔸f
+        E) O.incl * A⁻¹.val.val).map ev) a b) ∈ LocInt (O.placeAt j)
       rw [equality]
-      change t⁻¹.1 (O.placeAt j) * (q (a, b) (O.placeAt j) - q (a, b) (O.placeAt j)) ∈ _
+      change t⁻¹.val (O.placeAt j) * (q (a, b) (O.placeAt j) - q (a, b) (O.placeAt j)) ∈ _
       simp
     have h i a := by simpa [Z, atPlace, ← Matrix.map_mul] using ha i (N i) (.inl a)
-    have I i a b : (vecToMat z * A.1.1) a b _ ∈ LocInt _ := if c : d i a = 1 then by
-      simpa [c] using! v.map_add_le (h i a b).le (inclMatrix (LocInt _) O.incl a b).2 else by
+    have I i a b : (vecToMat z * A.val.val) a b _ ∈ LocInt _ := if c : d i a = 1 then by
+      simpa [c] using! v.map_add_le (h i a b).le (inclMatrix (LocInt _) O.incl a b).property else by
       simpa [d, (ite_ne_right_iff.1 c).1] using! v_uniformizer_inv_mul_le_one_iff.2 (h i a b)
     have J i a b (c : d i a = 1) := (residueOrZero_coe ⟨_, I ..⟩).trans
       (residue_eq_iff_valuation_sub_lt_one.2 (by simpa [c] using h i a b))
     have reduced i a b (hd : d i a = 1) :
-        residueOrZero (((vecToMat z * A.1.1) a b) (O.placeAt i)) =
+        residueOrZero (((vecToMat z * A.val.val) a b) (O.placeAt i)) =
           if a = O.incl b then 1 else 0 := by
       rw [J i a b hd]
       change residue (LocInt (O.placeAt i)) (if a = O.incl b then 1 else 0) = _
       by_cases h : a = O.incl b <;> simp [h]
-    have chosenReduced i : (vecToMat z * A.1.1).map
+    have chosenReduced i : (vecToMat z * A.val.val).map
         (residueOrZero ∘ evalAt (O.placeAt (.inl i))) = inclMatrix _ O.incl := by
       ext a b
       rw [Matrix.map_apply]
       exact (reduced (.inl i) a b (by simp [d])).trans (by simp [Matrix.one_apply])
-    have twistReduced i : ((vecToMat z * A.1.1).map
+    have twistReduced i : ((vecToMat z * A.val.val).map
         (residueOrZero ∘ evalAt (O.placeAt (.inr i)))).submatrix O.incl id = 1 := by
       ext a b
-      exact (reduced (.inr i) (O.incl a) b (by simp [d])).trans
-        (by simp [Matrix.one_apply])
+      exact (reduced (.inr i) (O.incl a) b (by simp [d])).trans (by simp [Matrix.one_apply])
     have hz : Ψ z ≠ 0 := by
       dsimp only [Ψ]
       rw [translation]
@@ -534,33 +534,32 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
     obtain ⟨F, hF, h⟩ := IsSchwartzBruhat.eq_sum_cosetIndicator (S := O.places) (Ψ :=
       Ψ) t fun x _ z h ↦ residueDatum_congr _ fun i p ↦ by
       rw [← Matrix.mulVec_sub, translation]
-      change v (evalAt (O.placeAt i) ((vecToMat (z - x) * A.1.1) p.1 p.2)) < 1
+      change v (evalAt (O.placeAt i) ((vecToMat (z - x) * A.val.val) p.1 p.2)) < 1
       rw [Matrix.mul_apply, map_sum]
       refine v.map_sum_lt one_ne_zero fun c _ ↦ ?_
       rw [map_mul]
       simpa [field, vecToMat] using!
         mul_lt_of_le_one_of_lt (idem_mul_mem_Ô.1 (h (p.1, c)) _ ⟨i, rfl⟩) (ha i (N i) (.inr c) p.2)
-    let center := matToVec (inclMatrix (𝔸f E) O.incl * A⁻¹.1.1)
+    let center := matToVec (inclMatrix (𝔸f E) O.incl * A⁻¹.val.val)
     let pairing := D.flip y
     have translated : pairing Ψ = 0 := by
       change auxDescentPairing u P g Ψ y = 0
       have exactTranslation : Ψ = fun x ↦ residueDatum O.placeAt O.resDetDatum
-          (matToVec (vecToMat x * A.1.1)) :=
+          (matToVec (vecToMat x * A.val.val)) :=
         funext fun x ↦ congrArg (residueDatum O.placeAt O.resDetDatum) (translation x)
       rw [exactTranslation]
       exact auxDescentPairing_translated_eq_zero u P g A hA' (h0 P)
-    have center_zero : C center y = 0 :=
-      value_eq_zero_of_finite_coset_sum F Ψ (cosetIndicator O.places t) pairing hz h translated
-        (fun q hq ↦ H q (hF q hq))
+    have center_zero : C center y = 0 := value_eq_zero_of_finite_coset_sum F Ψ (cosetIndicator
+      O.places t) pairing hz h translated (fun q hq ↦ H q (hF q hq))
     exact (mul_eq_zero_iff_left hz).1 ((H z hz).trans center_zero)
   have zeroUniformizer (j : O.ChosenIndex ⊕ O.TwistIndex) :
-      residue (LocInt (O.placeAt j)) ⟨(uniformizer _).1, (v_uniformizer _).trans_le (by tauto)⟩ =
+      residue (LocInt (O.placeAt j)) ⟨(uniformizer _).val, (v_uniformizer _).trans_le (by tauto)⟩ =
         0 := by
     rw [← residueOrZero_coe]
     exact residueOrZero_eq_zero.2 (by rw [v_uniformizer]; norm_num)
   have H (c : n ⊕ r) (s : ∀ j, GL r (ResField (O.placeAt j)))
-      (h : ∀ j, ∃ x, (s j).1 = 1 + vecMulVec x (m c j)) :
-      C z ((∏ j, (O.ψ (O.placeAt j))⁻¹ (s j).1.det) •
+      (h : ∀ j, ∃ x, (s j).val = 1 + vecMulVec x (m c j)) :
+      C z ((∏ j, (O.ψ (O.placeAt j))⁻¹ (s j).val.det) •
         O.formAction (fun j ↦ s (.inl j)) y) = C z y := by
     obtain ⟨x, hx⟩ := Classical.skolem.1 (residue_surjective.comp_left.exists.1 <| h ·)
     let row j := l j c ∘ Sum.inl * d j
@@ -570,7 +569,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
     let Oⱼ := LocInt (O.placeAt j)
     let Z : Matrix n r (LocField (O.placeAt j)) := (vecToMat z).map (evalAt (O.placeAt j))
     let U : Matrix n r Oⱼ := inclMatrix _ O.incl
-    let c₀ := t.1 (O.placeAt j)
+    let c₀ := t.val (O.placeAt j)
     let res : Oⱼ →+* LocField (O.placeAt j) := Oⱼ.subtype
     have annihilate : (res ∘ row j) ᵥ* Z = fun b ↦ -(c₀ * res (l j c (.inr b))) := by
       funext b
@@ -585,16 +584,16 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
         simp [Matrix.diagonal_apply, mul_comm]
       rw [bottom] at vanishes
       calc
-        _ = ∑ i, res (l j c (.inl i)) * ((d j i).1 * Z i b) := by
+        _ = ∑ i, res (l j c (.inl i)) * ((d j i).val * Z i b) := by
           simp only [Matrix.vecMul, dotProduct, Function.comp_apply, row, Pi.mul_apply,
             map_mul, mul_assoc]
           rfl
         _ = _ := add_eq_zero_iff_eq_neg.1 vanishes
-    have unitInverse : t⁻¹.1 (O.placeAt j) * c₀ = 1 := by
+    have unitInverse : t⁻¹.val (O.placeAt j) * c₀ = 1 := by
       exact congrArg (evalAt (O.placeAt j)) (Units.inv_mul t)
     have equality := rankOneShift res U (row j) (x j) (l j c ∘ Sum.inr) Z c₀
-      (t⁻¹.1 (O.placeAt j)) unitInverse annihilate a b
-    exact equality.symm ▸ ((U *ᵥ x j) a * l j c (.inr b)).2
+      (t⁻¹.val (O.placeAt j)) unitInverse annihilate a b
+    exact equality.symm ▸ ((U *ᵥ x j) a * l j c (.inr b)).property
   obtain ⟨i | i, c, hv⟩ := N
   · have identity : ∀ j : O.ChosenIndex,
       ∃ u : r → ResField (O.placeAt (.inl j)), vecMulVec u (m c (.inl j)) = 0 :=
@@ -610,12 +609,13 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
       congr(C z $(hM i (m c <| .inl ·) hv)) :))
   obtain ⟨⟨shift, ht⟩, b, hb⟩ :=
     (O.ψ (O.placeAt (.inr i))).ne_one_iff.1 (hQ i), Function.ne_iff.1 hv
-  have e : (1 + vecMulVec (Pi.single b ((shift.1 - 1) / m c _ b)) (m c (.inr i))).det = shift := by
+  have e : (1 + vecMulVec (Pi.single b ((shift.val - 1) / m c _ b)) (m c (.inr i))).det =
+      shift := by
     calc
-      _ = 1 + m c (.inr i) b * ((shift.1 - 1) / m c (.inr i) b) := by
+      _ = 1 + m c (.inr i) b * ((shift.val - 1) / m c (.inr i) b) := by
         simp [vecMulVec_eq Unit, det_one_add_mul_comm]
       _ = _ := by
-        have cancel := mul_div_cancel₀ (shift.1 - 1) hb
+        have cancel := mul_div_cancel₀ (shift.val - 1) hb
         erw [cancel, add_comm (1 : ResField (O.placeAt (.inr i))), sub_add_cancel]
   refine eq_zero_of_mul_eq_self_left ht
     (.trans ?_ (H c (Pi.mulSingle _ (.mk'' _ (e ▸ shift.isUnit)))
@@ -626,7 +626,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
     map_one, prod_const_one, one_mul, LinearMap.map_smulₛₗ, map_prod, starRingEnd_apply,
     MulChar.star_apply', inv_inv, smul_eq_mul, ← Pi.one_def, C]
   erw [twist_character_product_mulSingle i, GeneralLinearGroup.val_mk'', e]
-  exact congrArg ((O.ψ (O.placeAt (.inr i)) shift.1) * ·)
+  exact congrArg ((O.ψ (O.placeAt (.inr i)) shift.val) * ·)
     (congrArg (D (cosetIndicator (Set.range O.chosenPlace ∪ Set.range O.twistPlace) t z))
       form_one.symm)
 

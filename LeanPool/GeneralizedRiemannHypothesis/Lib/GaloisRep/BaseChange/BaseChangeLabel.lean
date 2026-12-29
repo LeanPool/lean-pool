@@ -44,16 +44,18 @@ private lemma inflateConj_isBiInvariant (χ : GL n (ResField w) → ℂ) :
 
 lemma exists_rep_inflateConj hw {κ} : let π := ((stdSpace E n).formTranslation κ).comp (atSplit hw)
   let K := levelSpace π (localCongruence n w 0)
-  ∀ W : Subrepresentation π, ∃ ρ : Representation ℂ _ ↥(K ⊓ W.1), ∀ χ v,
+  ∀ W : Subrepresentation π, ∃ ρ : Representation ℂ _ ↥(K ⊓ W.toSubmodule), ∀ χ v,
   let x := ρ.asAlgebraHom (groupAlgElem (conj <| χ ·)) v
-  heckeFun π (localCongruence n w 0) (inflateConj χ) v = x ∧ (HasLabel v.1.1 hw χ ↔ x ≠ 0) := by
+  heckeFun π (localCongruence n w 0) (inflateConj χ) v = x ∧ (HasLabel v.val.val hw χ ↔ x ≠ 0) := by
   intro π K W
   have H : K = invariants ((π.comp (Kw ..).subtype).comp reduceGL.ker.subtype) := by aesop
   refine ⟨(Units.coeHom _).comp
     (reduceGL.liftOfSurjective reduceGL_surjective ⟨(subrepresentation (π.comp
     (Kw ..).subtype) _ fun k v ↦ H ▸ .imp (le_comap_invariants _ _ _ ·) (W.2 _ ·)).asGroupHom, fun k
-    h ↦ by ext v : 3; exact H.le v.2.1 ⟨k, h⟩⟩), fun X v ↦ ⟨(heckeFun_eq_sum (r := (·.1) ∘ surjInv
-    reduceGL_surjective) (s := ⊤) ?_ v.2.1 ?_ ?_).2.trans ?_, (and_iff_right (congr($(H.le v.2.1
+    h ↦ by ext v : 3; exact H.le v.property.1 ⟨k, h⟩⟩),
+    fun X v ↦ ⟨(heckeFun_eq_sum (r := (·.1) ∘ surjInv
+    reduceGL_surjective) (s := ⊤) ?_ v.property.1 ?_ ?_).2.trans ?_,
+    (and_iff_right (congr($(H.le v.property.1
     ⟨·, ·⟩).1))).trans ?_⟩⟩ <;> simp +contextual [surjInv_eq, asAlgebraHom_eq_sum, Subtype.ext_iff,
     Set.InjOn, inv_mul_eq_one, QuotientGroup.eq, ← InvMemClass.coe_inv, -Subgroup.coe_inv] <;> rfl
 
@@ -82,7 +84,7 @@ lemma isLocalMatching_shintani {S : GalSemidirect (ResField w) _ n → ℂ} (c :
   (localCongruence n u 0) {()} (fun _ ↦ inflateConj Ξ.evalGL) fun _ ↦ inflateConj (S ⟨·, φ⟩) := by
   let φ := frobeniusAlgEquivOfAlgebraic (ResField w) (ResField u)
   obtain ⟨o : orderOf φ = _, ⟨⟩, σ, hσ⟩ := hq ▸ orderOf_frobeniusAlgEquivOfAlgebraic ..,
-    (h u).2 rfl, IsArithFrobAt.exists_of_isInvariant (𝓞 E) Gal(E'/E) u.1
+    (h u).2 rfl, IsArithFrobAt.exists_of_isInvariant (𝓞 E) Gal(E'/E) u.asIdeal
   have hφ := (o ▸ hμ.out).ne_one ∘ orderOf_eq_one_iff.2
   have normCard : Nat.card (𝓞 E ⧸ Ideal.under (𝓞 E) u.asIdeal) = (u.below E).q := by
     rw [← Ideal.absNorm_eq_natCard]
@@ -139,14 +141,15 @@ lemma exists_baseChange_hasLabel [StablyUnram E'] {κ f} (hf : f ∈ (stdSpace E
   let Vfixed := levelSpace π (localCongruence n w 0)
   let T := heckeFun π (localCongruence n w 0) (inflateConj Ξ.evalGL)
   have sourceTrace (V : Subrepresentation π) (hV : (⟨f, hf⟩ : (stdSpace E n).forms κ) ∈ V)
-      (_ : Module.Finite ℂ ↥(Vfixed ⊓ V.1)) (maps : ∀ x ∈ Vfixed ⊓ V.1, T x ∈ Vfixed ⊓ V.1) :
-      (T.restrict maps).trace ℂ ↥(Vfixed ⊓ V.1) ≠ 0 := by
+      (_ : Module.Finite ℂ ↥(Vfixed ⊓ V.toSubmodule)) (maps : ∀ x ∈ Vfixed ⊓ V.toSubmodule,
+          T x ∈ Vfixed ⊓ V.toSubmodule) :
+      (T.restrict maps).trace ℂ ↥(Vfixed ⊓ V.toSubmodule) ≠ 0 := by
     intro zero
     obtain ⟨ρ, hρ⟩ := exists_rep_inflateConj hw V
     have fixed : (⟨f, hf⟩ : (stdSpace E n).forms κ) ∈ Vfixed := by
       intro g
-      have hg := mem_localCongruence_zero.mp g.2
-      have equality := hl.1 ⟨g.1, hg.1⟩ hg.2
+      have hg := mem_localCongruence_zero.mp g.property
+      have equality := hl.1 ⟨g.val, hg.1⟩ hg.2
       apply Subtype.ext
       simpa only [MonoidHom.one_apply, one_smul, π, MonoidHom.comp_apply,
         Space.formTranslation_apply_apply_coe] using equality

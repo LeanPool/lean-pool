@@ -41,15 +41,16 @@ lemma Data.exists_isTidy_integral_eq_gridPeriod : ∃ Φ, (∀ ϑ, IsTidy (4 * D
   choose C Λ q K using D.exists_isTidy_diagonalPeriodForm_eq
   choose r H using D.exists_restrict_bordered g
   use Λ, q, g, C, r ∘ₗ (iotaPlus ..).restrict (ι.ge ⟨·, ·, rfl⟩), orthogonal_eq_bot_iff.1
-    (bot_unique fun y hy ↦ Subtype.ext (Subtype.ext (S _ y.2 (ι ▸ Set.forall_mem_image.2 fun φ
+    (bot_unique fun y hy ↦
+        Subtype.ext (Subtype.ext (S _ y.property (ι ▸ Set.forall_mem_image.2 fun φ
     m ↦ by simpa [periodPairing] using! (H _ 1 _ (levelSpace_anti (levelY_le_chosenLevel ..)
-    y.2)).symm.trans (inner_eq_zero_symm.1 (hy _ ⟨⟨φ, m⟩, rfl⟩)))))), fun ϑ Ξ φ ↦ K .. ▸ ?_
+    y.property)).symm.trans (inner_eq_zero_symm.1 (hy _ ⟨⟨φ, m⟩, rfl⟩)))))), fun ϑ Ξ φ ↦ K .. ▸ ?_
   obtain ⟨Z, Y⟩ := (H · ϑ (conjForm (isConjKernelPair_gridKernel (by simp) true).2 (iotaPlus ϑ _ 0
     Ξ)) (mem_levelSpace_formRep_iff.2 fun k a g ↦ congr(star ($(((D.iotaPlus_adjoint_weightedChain
     false ϑ D.nat_le_of_hasLogBound 0).1 one_ne_zero).1 _ _ ((LevelPlaces.ker_reductionK₀_eq _).ge
     (mem_levelOf.1 a).2)) g)))), (D.iotaPlus_adjoint_weightedChain _ ϑ .refl · |>.2 Ξ)
   simp +unfoldPartialApp only [mem_levelSpace, MonoidHom.one_comp, MonoidHom.one_apply, one_smul,
-    petersson, Pi.one_apply, diagonalPeriodForm, periodPairing, ContinuousMap.one_apply, one_mul,
+    petersson, Pi.one_apply, diagonalPeriodForm, periodPairing, _root_.one_apply, one_mul,
     pow_zero, Prod.mk_one_one, ContinuousMap.coe_mk, LinearMap.mk₂_apply, gridPeriod, map_smul,
     LinearMap.smul_apply, smul_eq_mul, coe_conjForm, RingHomCompTriple.comp_apply,
     RingHom.id_apply,
@@ -211,7 +212,7 @@ private lemma routeToGridKernel {j : ℕ} (h : j < D.m) (t : ℕ) (o : D.t = 2 *
       modKernel (signedSpace D.E fun _ ↦ (-1) ^ j) (D.gridSpace 0 false (j + 1) j) 1
         (gridChar twist false j (D.GridIndex false (j + 1) j)) (gridModulus twist) input poly
         (1, (gridModulus twist).flipScalar ^ j) x =
-      c.1 * modKernel (D.gridSpace 0 false (j + 1) j) (signedSpace D.E fun _ ↦ (-1) ^ (j + 1))
+      c.val * modKernel (D.gridSpace 0 false (j + 1) j) (signedSpace D.E fun _ ↦ (-1) ^ (j + 1))
         (gridChar twist true j (D.GridIndex false (j + 1) j)) WeilData.upsilonU1 (gridModulus twist)
         (matrixFourier ψ input) (τ poly) x
         (1, (gridModulus twist).flipScalar ^ j * (gridModulus twist).flipScalar))
@@ -224,7 +225,7 @@ private lemma routeToGridKernel {j : ℕ} (h : j < D.m) (t : ℕ) (o : D.t = 2 *
     let block := (edge (verticalEdge true j j)).submatrix ι.symm (u j)
     let input := ((edge (verticalEdge false j j)).fromRows block.toCols₁).toRows₂
     let weight := D.routeWeight ι ν s (τ B) (gridModulus twist) (gridChar twist true j N)
-      c.1 (matrixFourier ψ (Pi.single block.toCols₂ 1))
+      c.val (matrixFourier ψ (Pi.single block.toCols₂ 1))
     1 * modKernel (D.gridSpace 0 true j j) (D.gridSpace 0 true j (j + 1))
       (gridChar twist false j (D.GridIndex true j j))
       (gridChar twist false j (D.GridIndex true j (j + 1))) (gridModulus twist)
@@ -321,7 +322,7 @@ lemma Data.hasRoute_succ {j} (h : j < D.m) : D.HasRoute (j := j + 1) h.le h (4 *
       let matrix := ((S ((false, j, j), false, j, j + 1)).fromRows (upperBlock o S).toCols₁).toRows₂
       (Pi.single matrix 1 : (type_of% matrix) → ℂ)
     let liftWeight (o : D.MFoldTwist) (S : EdgeTuple o) :=
-      K (gridModulus o) (gridChar o true j N) (c o).1
+      K (gridModulus o) (gridChar o true j N) (c o).val
         (matrixFourier (ψ o) (Pi.single (upperBlock o S).toCols₂ 1))
     let lowerBlock (o : D.MFoldTwist) (S : EdgeTuple o) :=
       (S ((true, j, j + 1), true, j + 1, j + 1)).submatrix (u (j + 1)) ι.symm
@@ -379,7 +380,7 @@ lemma Data.hasRoute_succ {j} (h : j < D.m) : D.HasRoute (j := j + 1) h.le h (4 *
       case translate =>
         intro β b o
         refine (congrArg _ (funext fun S ↦ Z ..)).trans ?_
-        refine (map_smul _ (c o.1).1 _).trans ?_
+        refine (map_smul _ (c o.1).val _).trans ?_
         exact (congr(_ * $((e₀ _ (fun S k ↦ (gridPathMap S _ j _ (levelIndex .. • o.2.1),
           periodPairing _ (K _ (gridChar o.1 true j N) 1 (Pi.single k 1)) r
             (gridPathMap S _ j _ o.2.2))) (by simp +contextual [gridPathMap_congr · ·])).trans
@@ -417,12 +418,13 @@ private lemma endPairing_integral (L : D.Φ → ℤ)
         (v' : WeylIndex (D.EndIndex false D.m) (D.endWeightData false).1 → R)
         (v : WeylIndex (D.EndIndex true D.m) (D.endWeightData true).1 → R),
       (weylRep (D.endWeightData false).1 (D.endDetExp false D.m)
-        (fun τ ↦ GeneralLinearGroup.map (f τ) g.1) *ᵥ v') ⬝ᵥ
-        D.endBranching.1.map Int.cast *ᵥ
+        (fun τ ↦ GeneralLinearGroup.map (f τ) g.val) *ᵥ v') ⬝ᵥ
+        D.endBranching.val.map Int.cast *ᵥ
           (weylRep (D.endWeightData true).1 (D.endDetExp true D.m)
-            (fun τ ↦ GeneralLinearGroup.map (f τ) (U.block (D.gridDiagEquiv D.m) (g, u)).1) *ᵥ v) =
-      ↑(∏ τ, GeneralLinearGroup.det (GeneralLinearGroup.map (f τ) u.1) ^ L τ) *
-        (v' ⬝ᵥ D.endBranching.1.map Int.cast *ᵥ v))
+            (fun τ ↦ GeneralLinearGroup.map (f τ) (U.block (D.gridDiagEquiv D.m) (g, u)).val) *ᵥ v)
+            =
+      ↑(∏ τ, GeneralLinearGroup.det (GeneralLinearGroup.map (f τ) u.val) ^ L τ) *
+        (v' ⬝ᵥ D.endBranching.val.map Int.cast *ᵥ v))
     {ϑ : D.MFoldTwist} {p : ℕ} [Fact p.Prime] [PadicPlace p] (q : p.Coprime ϑ.levelNorm)
     (ν : ℕ) {g : Gf D.E (D.EndIndex false D.m)}
     {v' : WeylIndex (D.EndIndex false D.m) (D.endWeightData false).1 → ℂ}
@@ -458,8 +460,8 @@ tidy Λ on `Data.path` m and p-integral forms y as in `Data.FixedByEndLevels`. -
 lemma Data.exists_mul_endPeriod_mem_embValRing : ∃ N ≠ (0 : ℕ), N ≤ exp (D.x ^ 99 * D.b ^ 2) ∧
   ∀ {ϑ n} {Λ : GridDatum ϑ} {y p} [Fact p.Prime] [PadicPlace p], IsTidy n (D.path D.m) Λ →
   FixedByEndLevels ϑ y → p.Coprime ϑ.levelNorm → (∀ z g, weylGauge _
-  (endDetExp z 0) g ((D.endToAlgForm z (y z)).1 g) ≤ 1) → N * endPeriod Λ y ∈ embValRing :=
-  D.endBranching.2.1.elim fun L ⟨B, C, _⟩ ↦ by
+  (endDetExp z 0) g ((D.endToAlgForm z (y z)).val g) ≤ 1) → N * endPeriod Λ y ∈ embValRing :=
+  D.endBranching.property.1.elim fun L ⟨B, C, _⟩ ↦ by
   choose a b c using boxes_endWeightData_le
   use (∏ τ, (D.gProd ^ D.b₁ * D.N₁) ^ (D.m * (L τ).natAbs)) * (?ν ^ D.m) ^ 2, ?_, le_exp_of_log_le
     ?_, fun h hy q k ↦ (embValRing.toAddSubgroup.comap (.mulLeft _)).nsmul_subset .rfl
@@ -487,7 +489,7 @@ forms as in `Data.FixedByEndLevels`, σ an automorphism of ℂ. If the σ-conjug
 norms at most B, B′, then |σ(`Data.endPeriod`(Λ, y))| ≤ exp(x²⁰⁰b²)√B√B′. -/
 lemma Data.endPeriod_le {Λ : GridDatum 1} {y} (h :
   IsTidy (4 * D.m + 2 * D.m * D.m) (D.path D.m) Λ) (hy : FixedByEndLevels 1 y)
-  (σ : ℂ ≃+* ℂ) {B : _ → ℝ} (k : ∀ z g, weylNormSq (σ ∘ (D.endToAlgForm z (y z)).1 g) ≤ B z) :
+  (σ : ℂ ≃+* ℂ) {B : _ → ℝ} (k : ∀ z g, weylNormSq (σ ∘ (D.endToAlgForm z (y z)).val g) ≤ B z) :
   ‖σ (endPeriod Λ y)‖ ≤ exp (D.x ^ 200 * D.b ^ 2) * √(B false) * √(B true) := by
   choose a b _ using boxes_endWeightData_le
   let G := (D.x ^ 99 * D.b ^ 2).exp
@@ -505,7 +507,7 @@ lemma Data.endPeriod_le {Λ : GridDatum 1} {y} (h :
       (Finset.single_le_sum (by simp) (by simp)).trans
       (k.1.sum_diagramWeight_eq_boxes.trans_le (b z o))]
     gcongr; simpa [G, card_𝔪, prod_q_chosenPlace, twist_one_spec] using D.le_of_hasLogBound))
-    (by simp [sqrt_le_sqrt, k]) fun u v ↦ ((D.endBranching.2.1.choose_spec.2.2 _
+    (by simp [sqrt_le_sqrt, k]) fun u v ↦ ((D.endBranching.property.1.choose_spec.2.2 _
     (b _ le_rfl) ..).trans (by grw [u, v])).trans_eq' (by simp [entrywise])
   let ⟨v, u, s⟩ := Set.mem_nsmul_iff_sum.1 r
   grw [← s, map_sum, norm_sum_le_of_le _ (by simpa [-univ_bool] using u), Fin.sum_const]
@@ -543,7 +545,7 @@ private lemma rowPairing (α β₁ : ℂ)
         (v : AlgForm (D.Y D.m) (D.endWeightData false).fst (D.endDetExp false 0))
         (x : GInf D.E signs) (g : Gf D.E (D.Y D.m)),
       ofAlgForm (-D.paramY D.m) signs v (x, g) =
-        ((dotProductBilin ℂ ℂ).compl₂ (A.map Int.cast).mulVecLin) (v.1 g)
+        ((dotProductBilin ℂ ℂ).compl₂ (A.map Int.cast).mulVecLin) (v.val g)
           (conjWeylRep D.columnsY (D.lastEntry D.m) x (highestVector D.columnsY (D.paramY D.m))))
     (J : ∀ (ϑ : D.MFoldTwist) (Ξ : D.GridForm false 0 D.m) (φ : D.gridLevelForms D.m),
       stdLevelIndex (D.levelY ϑ D.m) * ∫ x, Ξ x * D.liftChainY ϑ _ (r φ)
@@ -554,23 +556,23 @@ private lemma rowPairing (α β₁ : ℂ)
     (v : WeylIndex (D.Y D.m) (D.endWeightData false).fst → ℂ) (φ : D.gridLevelForms D.m) :
     let ξ : levelSpace (algFormRep (D.endWeightData false).1 (D.endDetExp false 0))
       (D.levelY ϑ D.m) := deltaForm _ _ 1 x v
-    let Ξ := (D.endToAlgForm false).symm ξ.1
-    v ⬝ᵥ A.map (↑) *ᵥ (((c ϑ).1 / c 1) • D.ι ϑ ((t.1 * c 1 * η * N / card
-      (WeylIndex (D.Y D.m) D.columnsY)) • r φ)).1 x =
+    let Ξ := (D.endToAlgForm false).symm ξ.val
+    v ⬝ᵥ A.map (↑) *ᵥ (((c ϑ).val / c 1) • D.ι ϑ ((t.val * c 1 * η * N / card
+      (WeylIndex (D.Y D.m) D.columnsY)) • r φ)).val x =
       η * ((α * β₁) / (α * β₁) * (N * D.endPeriod (Φ ϑ) (·.rec Ξ φ.1))) := by
   let ξ ϑ x v : levelSpace (algFormRep (D.endWeightData false).1 (endDetExp false 0))
     (levelY ϑ D.m) := deltaForm _ _ 1 x v
-  let Ξ ϑ x v := (D.endToAlgForm false).symm (ξ ϑ x v).1
+  let Ξ ϑ x v := (D.endToAlgForm false).symm (ξ ϑ x v).val
   obtain ⟨p, q⟩ := J ϑ (Ξ ϑ x v) φ, ((D.iotaAtLevel ϑ (r φ)).algFormRep_eq_self_of_mem (k := ·))
   erw [← ofAlgForm_toAlgForm D.isHCParam_Y (liftChainY _ _ _),
     integral_mul_eq_classIntegral D.isHCParam_Y (D.levelY ϑ _) (isAutomorphic_algFormCoeff _) _
     (l _ _), classIntegral_eq_classSum, classSum_deltaForm fun _ ↦ .mk' (· ⬝ᵥ _) (by simp)] at p
-  · simpa [← f, n, field, -card_pi, mul_comm (c ϑ).1, mul_assoc] using! congr(η * N * $p)
+  · simpa [← f, n, field, -card_pi, mul_comm (c ϑ).val, mul_assoc] using! congr(η * N * $p)
   · intros
     rw [levelSpace_smoothFormRep_apply (χ := 1) (by simpa)]
     simpa using! L ..
   · intro _ h g
-    simpa using! congr($((ξ ..).2 ⟨_, h⟩).1 g ⬝ᵥ _ *ᵥ $(q _ h).1 g)
+    simpa using! congr($((ξ ..).property ⟨_, h⟩).val g ⬝ᵥ _ *ᵥ $(q _ h).val g)
 
 end Data
 
@@ -592,7 +594,7 @@ Crude rows: integral twisted lifts and bounded conjugates. -/
 lemma Data.crude_rows : ∃ c : _ → ℂˣ, D.CostsSquares (2 * D.m * D.m) (c ·) ∧ span ℂ {y |
     (∀ ϑ l [Fact l.Prime] ι, l.Coprime ϑ.levelNorm →
   (c ϑ / c 1 : ℂ) • D.iotaAtLevel ϑ y ∈ LevelPlaces.LevelForm.integralForms (l := l) ι) ∧
-  ∀ (σ : ℂ ≃+* ℂ) g, weylNormSq (σ ∘ (D.ι .one y).1 g) ≤ exp (D.x₁ ^ 2 * D.b ^ 2)} = ⊤ := by
+  ∀ (σ : ℂ ≃+* ℂ) g, weylNormSq (σ ∘ (D.ι .one y).val g) ≤ exp (D.x₁ ^ 2 * D.b ^ 2)} = ⊤ := by
   choose Λ q g α r R J using D.exists_isTidy_integral_eq_gridPeriod; choose N n C B using
     D.exists_mul_endPeriod_mem_embValRing
   choose c hc H using D.gridPeriod_climb le_rfl; choose Φ hΦ H using H _ Λ q
@@ -606,18 +608,18 @@ lemma Data.crude_rows : ∃ c : _ → ℂˣ, D.CostsSquares (2 * D.m * D.m) (c �
     (principalLevel _ D.gridLevelGen)
   let ξ ϑ x v : levelSpace (algFormRep (D.endWeightData false).1 (endDetExp false 0))
     (levelY ϑ D.m) := deltaForm _ _ 1 x v
-  let Ξ ϑ x v := (D.endToAlgForm false).symm (ξ ϑ x v).1
-  have h' ϑ x v : D.endToAlgForm _ (Ξ ϑ x v) = _ := (endToAlgForm ..).4 _
+  let Ξ ϑ x v := (D.endToAlgForm false).symm (ξ ϑ x v).val
+  have h' ϑ x v : D.endToAlgForm _ (Ξ ϑ x v) = _ := (endToAlgForm ..).right_inv _
   refine range_le_of_span_preimage r e (span_isShort_eq_top (B :=
     (D.x ^ 99 * D.b ^ 2).exp) (classAut_eq_bot_of_le_chosenLevel (principalLevel_le_chosenLevel
     piGBar_dvd_gridLevelGen) (a _ zero_le)) P.cycloConductor_mem_different (by grw [b, a] <;> simp)
     (by grw [shortBasisConst, a _ zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound)) ?_
   have E ϑ x v (φ : D.gridLevelForms _) : FixedByEndLevels ϑ (·.rec (Ξ ϑ x v) φ.1) := Bool.rec
     (h' .. ▸ levelSpace_anti (Subgroup.map_mono fun k b ↦ funext fun i ↦ by simpa using! (congrArg
-    (·.1.map (modulusResidue _ (places_levelModulus.ge ⟨i, rfl⟩))) b)) (ξ ..).2)
-    (levelSpace_anti (endLevel_le_principalLevel ..) (e.symm φ).2)
-  have δ (η : ℤ) ϑ x v φ : v ⬝ᵥ A.map (↑) *ᵥ (((c ϑ).1 / c 1) • D.ι ϑ ((t.1 * c 1 * η * N / card
-    (WeylIndex (D.Y D.m) D.columnsY)) • r φ)).1 x =
+    (·.1.map (modulusResidue _ (places_levelModulus.ge ⟨i, rfl⟩))) b)) (ξ ..).property)
+    (levelSpace_anti (endLevel_le_principalLevel ..) (e.symm φ).property)
+  have δ (η : ℤ) ϑ x v φ : v ⬝ᵥ A.map (↑) *ᵥ (((c ϑ).val / c 1) • D.ι ϑ ((t.val * c 1 * η * N / card
+    (WeylIndex (D.Y D.m) D.columnsY)) • r φ)).val x =
     η * (β / β * (N * endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.1))) := by
     exact rowPairing D α _ r N n c Φ A L l J t f η ϑ x v φ
   refine fun φ k ↦ (smul_mem_iff _ ?_).1 (subset_span ⟨fun ϑ p _ _ q ↦

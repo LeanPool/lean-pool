@@ -35,8 +35,8 @@ namespace Heisenberg
 
 @[simp] lemma β_zero_left : H.β 0 y = 1 := by simpa using H.add_left 0 0 y
 
-@[simp] lemma β_mul_β : H.β x y * H.β y x = 1 := by simpa [↓H.add_left,
-    H.add_right] using H.self_eq_one (x + y)
+@[simp] lemma β_mul_β : H.β x y * H.β y x = 1 := by
+  simpa [↓H.add_left, H.add_right] using H.self_eq_one (x + y)
 
 @[simp] lemma β_zero_right : H.β y 0 = 1 := by simpa using H.add_right y 0 0
 
@@ -52,9 +52,9 @@ lemma IsVacuum.integral_norm_sq_eq_one (he :
   H.IsVacuum μ e) : ∫ x, ‖e x‖ ^ 2 ∂μ = 1 := by simpa [he.apply_zero, he.apply_neg, he.conj_apply,
   ← Complex.ofReal_inj, ← integral_complex_ofReal, ← Complex.mul_conj'] using he.twisted_conv 0 0
 
-lemma IsVacuum.norm_le_one (he : H.IsVacuum μ e) : ‖e x‖ ≤ 1 := by simpa [he.apply_neg, ← sq,
-  he.integral_norm_sq_eq_one] using (he.twisted_conv x x ▸
-      MeasureTheory.norm_integral_le_integral_norm _ :)
+lemma IsVacuum.norm_le_one (he : H.IsVacuum μ e) : ‖e x‖ ≤ 1 := by
+  simpa [he.apply_neg, ← sq, he.integral_norm_sq_eq_one] using (he.twisted_conv x x ▸
+    MeasureTheory.norm_integral_le_integral_norm _ :)
 
 end Heisenberg
 

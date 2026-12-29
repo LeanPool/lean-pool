@@ -31,7 +31,7 @@ include h
 
 lemma isRelAffine_pointMap y : @IsRelAffine (reprBy T) Z (pointMap y) :=
   .of_diag (F := uliftCoyoneda) ((isRelAffine_of_zero_unit_locus fun _ ↦
-  (h.1 ..).imp' _ fun _ H ↦ ⟨∅, fun _ _ ↦ (Set.ext_iff.1 Set.range_diag _).trans (by
+  (h.diagonal_closed ..).imp' _ fun _ H ↦ ⟨∅, fun _ _ ↦ (Set.ext_iff.1 Set.range_diag _).trans (by
     simpa using! H ..)⟩).baseChange (v := Subfunctor.toRange (lift (𝟙 _) (𝟙 _))) (u :=
   (tensorLeftIsoProd Z).inv Z) (.of_horiz_isIso ⟨(Iso.eq_comp_inv _).2 (prod.comp_lift ..)⟩)) _
 
@@ -54,14 +54,15 @@ lemma of_isPullback {V W b v q p u} (hb : @IsProperOver W T b) (H : @IsPullback 
 a ring homomorphism, then Z ×_{h_D} h_T is proper over T via its second projection to h_T. -/
 lemma baseChange φ : IsProperOver (fibreProd.snd s (@reprMap _ _ D T φ)) := (fun p : ∀ {D},
   IsProperOver (𝟙 (reprBy D)) ↦ p.of_isPullback p isPullback_fibreProd h φ rfl) ⟨fun _ x y ↦
-  ⟨⨆ d, .span {x.1.hom d - y.1.hom d}, fun _ _ ↦ ULift.up_inj.trans (by
+  ⟨⨆ d, .span {x.down.hom d - y.down.hom d}, fun _ _ ↦ ULift.up_inj.trans (by
   simp [ConcreteCategory.hom_ext_iff])⟩, _, ⟨𝟙 _⟩, fun O ↦ (⟨ofHom <| ·.1.1.codRestrict O ·, rfl⟩)⟩
 
 /-- Let c: Y → Z be a map over D with Y and Z both proper in the sense of `IsProperOver`. If c
 is onto on points in every algebraically closed field, its image is dense for coefficients
 in locally constant Λ-valued functions. -/
 lemma hasCohomDenseImage_of_surjective (h' : @IsProperOver Y D (c ≫ s)) (H : ∀ k [Field k]
-  [IsAlgClosed k], (⇑(c ⟨k⟩)).Surjective) : HasCohomDenseImage Λ c := h'.2.elim fun _ ⟨a, ha⟩ ↦
+  [IsAlgClosed k], (⇑(c ⟨k⟩)).Surjective) : HasCohomDenseImage Λ c :=
+  h'.valuative_cover.elim fun _ ⟨a, ha⟩ ↦
   .mono ((h.isRelAffine_pointMap _).hasCohomDenseImage_of_lifts fun O y ↦ (H ..).elim fun x e ↦
   (ha O x (congr(baseRingMap s $e ·) ▸ by simp)).imp' _ fun _ _ ↦ h.injective_map_valuationSubring O
   (.trans (by aesop) e)) fun _ _ ⟨u, e⟩ ↦ e ▸ ⟨_, c.naturality_apply _ a⟩
@@ -70,8 +71,8 @@ lemma hasCohomDenseImage_of_surjective (h' : @IsProperOver Y D (c ≫ s)) (H : �
 fields, ξ ∈ Z(P), and z ∈ Z(T), T = `ResiduePlace.prodValRing`, agreeing with ξ over ∏ κ(q), whose
 space of places `ResiduePlace.placeSpace` has dense image in Z for Λ. -/
 lemma exists_placeSpace_cover : ∃ P ξ z, HasCohomDenseImage Λ (@placeSpaceMap Z D P s ξ z) := by
-  obtain ⟨T, a, ha⟩ := h.2
-  let K (j : PrimeSpectrum T) := AlgebraicClosure j.1.ResidueField
+  obtain ⟨T, a, ha⟩ := h.valuative_cover
+  let K (j : PrimeSpectrum T) := AlgebraicClosure j.asIdeal.ResidueField
   have (q) i := (@IsTest.exists_valuationSubring_atPrime (∀ j, K j) _ .pi q i).1
   refine (Classical.skolem.1 fun j ↦ ha (valSubring j) (Z.map (ofHom (algebraMap ..)) a)
     (by simpa using! j.base_mem)).elim fun u e ↦ ⟨⟨∀ j, K j⟩, Z.map (ofHom (algebraMap ..)) a,
@@ -81,20 +82,21 @@ lemma exists_placeSpace_cover : ∃ P ξ z, HasCohomDenseImage Λ (@placeSpaceMa
       evalRingHom _ ·) (by bound) (by simpa only [← map_comp_apply])
   · choose u r using ha ⊤ y (by simp)
     choose q l e using exists_factor_residueField (u ≫ ofHom (ValuationSubring.subtype _))
-    algebraize [l.1]
-    let k : K q →ₐ[_] L := IsAlgClosed.lift (R := q.1.ResidueField)
-    refine (exists_factor_residueField (ofHom (k.1.comp (evalRingHom ..)))).elim ?_
+    algebraize [l.hom']
+    let k : K q →ₐ[_] L := IsAlgClosed.lift (R := q.asIdeal.ResidueField)
+    refine (exists_factor_residueField (ofHom (k.toRingHom.comp (evalRingHom ..)))).elim ?_
     intro p hp
     obtain ⟨m, i⟩ := hp
     exact ⟨⟨⟦_⟧⟩,
       (map_comp_apply ..).trans
       (congr(Z.map (ofHom (evalRingHom PlaceField ⟨p, ⊤, by simp⟩) ≫ m) $(?z)).trans
-      (by simp_rw [← r, ← map_comp_apply, ← e]; congr 3 with; exact congr($i _).trans (k.2 _)))⟩
+      (by simp_rw [← r, ← map_comp_apply, ← e]; congr 3 with;
+      exact congr($i _).trans (k.commutes' _)))⟩
 
 /-- A functor of points Z that is proper over D in the sense of `IsProperOver` has the
 continuity property `IsCohomContinuous` for filtered limits, with coefficients in locally
 constant Λ-valued functions. -/
-lemma isCohomContinuous : IsCohomContinuous Λ Z := h.2.elim fun _ ⟨a, ha⟩ ↦ .of_atlas
+lemma isCohomContinuous : IsCohomContinuous Λ Z := h.valuative_cover.elim fun _ ⟨a, ha⟩ ↦ .of_atlas
   (h.isRelAffine_pointMap a) ((h.isRelAffine_pointMap _).hasCohomDenseImage_of_lifts fun O _ ↦
   (ha O _ (by simp)).imp' _ fun _ ↦ (h.injective_map_valuationSubring O <| .trans (by aesop) ·))
 

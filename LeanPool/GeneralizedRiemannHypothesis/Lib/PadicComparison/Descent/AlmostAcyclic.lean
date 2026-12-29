@@ -36,7 +36,8 @@ F(B) → F'(B') a bijection such that x and γx give the same section of G at ea
 If c is bijective along u, then c' is along v. -/
 lemma Comparison.IsBijective.transfer {Y B B'} {c : Comparison F G} {c' : Comparison F' G} {u :
   Y ⟶ _ ⋙ reprBy B} {v : Y ⟶ _ ⋙ reprBy B'} (k : c.IsBijective (freeAbMap u)) {γ} (hγ :
-  Bijective γ) (h : ∀ A f x, c.coeffHom A (F.map (u A f).1 x) = c'.coeffHom A (F'.map (v A f).1
+  Bijective γ) (h : ∀ A f x, c.coeffHom A (F.map (u A f).down x) =
+  c'.coeffHom A (F'.map (v A f).down
   (γ x)) := by aesop) : c'.IsBijective (freeAbMap v) := by
   rw [isBijective_reprBy_iff,
     ← bijective_iff_of_comm_sq (fun _ ↦ hom_ext ?_) hγ bijective_id] at *
@@ -55,16 +56,16 @@ N ⊗ 𝔪, in degree 0; 𝔪 is the maximal ideal. -/
 lemma isAcyclicAt_perfectTilt b : IsAcyclicAt perfectTilt (ι _ ⋙ moduleCoeff (almostCoeff N)) b :=
   forall_bijective_iff_bijectiveUpTo.2 (·.rec (by tauto) (fun _ ih b ↦
   (show ∃ b' y, _ ∧ IsAcyclicAt _ _ b' by
-  obtain h | ⟨@⟨c, f⟩⟩ := isEmpty_or_nonempty (tilt ⋙ reprBy b.1).Elements
+  obtain h | ⟨@⟨c, f⟩⟩ := isEmpty_or_nonempty (tilt ⋙ reprBy b.obj).Elements
   focus
     use ⟨.of _ Unit, ⟨by simp⟩⟩, (by use! default),
       (h.elim <| Functor.elementsMk _ · ⟨·.1.1⟩), isBijective_reprBy_iff.2
       ⟨⟨@injective_of_subsingleton (ULift (Unit ⊗ _)) _ _ _, fun _ ↦ ⟨0, ?_⟩⟩, fun _ ↦
       GRH.H.subsingleton_of_id_eq_zero ?_ ..⟩
       <;> exact hom_ext (h.elim <| Functor.elementsMk _ · ⟨(by use! default) ≫ ·.1.1⟩)
-  let ⟨_, _, hy⟩ := HasCoveringPoints.exists_surjective_point _ (homTiltIso.1.1 c f)
-  exact ⟨_, ⟨_⟩, fun d f ↦ ((surjective_of_epi (homTiltIso.2.1 _)).comp (hy d) ⟨_⟩).elim
-    (⟨⟨perfectTilt.map ·.1⟩, congr(⟨⟨$((homTiltIso.2.naturality_apply ..).symm.trans ·).1⟩⟩)⟩),
+  let ⟨_, _, hy⟩ := HasCoveringPoints.exists_surjective_point _ (homTiltIso.hom.app c f)
+  exact ⟨_, ⟨_⟩, fun d f ↦ ((surjective_of_epi (homTiltIso.inv.app _)).comp (hy d) ⟨_⟩).elim
+    (⟨⟨perfectTilt.map ·.1⟩, congr(⟨⟨$((homTiltIso.inv.naturality_apply ..).symm.trans ·).1⟩⟩)⟩),
     isBijective_of_repr _ (pointMap_id_bijective_of_fullyFaithful
     (lift ..) _) (ConcreteCategory.bijective_of_isIso ((moduleCoeff _).map (𝟙 _)))⟩).elim fun _ ⟨y,
   h, H⟩ ↦ bijectiveUpTo_of_cech_pred rfl (isCover_of_points hN _ h) h.isCover H

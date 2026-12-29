@@ -29,26 +29,26 @@ variable {F} [Field F] [NumberField F] {d p : ℕ} [hp : Fact p.Prime] {R} [Comm
   [PrimeSevenModEight d] (h2 : p ≠ 2) (φ : 𝓞 (QuadField d) →+* R) (w : FinPlace F)
 
 variable (F p) in
-lemma FinPlace.exists_natCast_mem : ∃ w : FinPlace F, ↑p ∈ w.1 :=
+lemma FinPlace.exists_natCast_mem : ∃ w : FinPlace F, ↑p ∈ w.asIdeal :=
   (span {(p : ℤ)}).nonempty_primesOver (S := 𝓞 F).elim
   fun ⟨P, i, ⟨e⟩⟩ ↦ ⟨⟨P, i, (by simp [·, NeZero.ne] at e)⟩, by simpa using e.le⟩
 
 attribute [local instance] Quotient.field
 
-lemma FinPlace.charP_quotient (h : ↑p ∈ w.1) : CharP (_ ⧸ w.1) p :=
-  .of_eq_zero hp.1 (eq_zero_iff_mem.2 h)
+lemma FinPlace.charP_quotient (h : ↑p ∈ w.asIdeal) : CharP (_ ⧸ w.asIdeal) p :=
+  .of_eq_zero hp.out (eq_zero_iff_mem.2 h)
 
-protected lemma FinPlace.natCast_mem_iff_dvd (h : ↑p ∈ w.1) {n} :
-    ↑n ∈ w.1 ↔ p ∣ n := by erw [← (w.charP_quotient h).1, eq_zero_iff_mem]
+protected lemma FinPlace.natCast_mem_iff_dvd (h : ↑p ∈ w.asIdeal) {n} :
+    ↑n ∈ w.asIdeal ↔ p ∣ n := by erw [← (w.charP_quotient h).cast_eq_zero_iff, eq_zero_iff_mem]
 
 attribute [local instance] ZMod.algebra
 
 /-- For a finite place w of a number field F above the prime p there is f with Nw = p^f, such
 that x^{pⁿ} ≡ x mod w holds for all integers x of F if and only if f divides n. -/
-lemma FinPlace.exists_q_eq_pow (h : ↑p ∈ w.1) : ∃ f, w.q = p ^ f ∧ ∀ n, f ∣ n ↔ ∀ x,
-  Ideal.Quotient.mk w.1 x ^ p ^ n = Ideal.Quotient.mk _ x := have := w.charP_quotient h
+lemma FinPlace.exists_q_eq_pow (h : ↑p ∈ w.asIdeal) : ∃ f, w.q = p ^ f ∧ ∀ n, f ∣ n ↔ ∀ x,
+  Ideal.Quotient.mk w.asIdeal x ^ p ^ n = Ideal.Quotient.mk _ x := have := w.charP_quotient h
   ⟨_, by simpa only [FinPlace.q, Ideal.absNorm_eq_natCard] using
-    (pow_finrank_eq_natCard p (_ ⧸ w.1)).symm, by
+    (pow_finrank_eq_natCard p (_ ⧸ w.asIdeal)).symm, by
     simp [AlgHom.ext_iff, mk_surjective.forall, ← orderOf_frobeniusAlgHom, coe_frobeniusAlgHom,
       orderOf_dvd_iff_pow_eq_one]⟩
 
@@ -64,7 +64,7 @@ lemma QuadField.chiK_two : p = 2 →
 lemma QuadField.legendreSym_eq_pow_of_sq_eq_neg (h2 : p ≠ 2) {x : R} (e : x ^ 2 = -d) : chiK d p =
   x ^ (p - 1) := by simpa [*, chiK_eq_legendreSym, neg_one_pow_eq_ite,
   quadratic_reciprocity' h2, neg_pow (d : R), pow_mul, ← p.two_mul_odd_div_two,
-  hp.1.mod_two_eq_one_iff_ne_two, (by grind [PrimeSevenModEight] : d ≠ 2 ∧ Odd (d / 2))
+  hp.out.mod_two_eq_one_iff_ne_two, (by grind [PrimeSevenModEight] : d ≠ 2 ∧ Odd (d / 2))
   ] using congr((-1) ^ (p / 2) * (cast $(eq_pow p d) : R))
 
 include h2 in
@@ -73,7 +73,7 @@ include h2 in
 lemma QuadField.eq_map_c₀_pow_iff n x : x = φ (c₀ d) ^ p ^ n ↔ 2 * x - 1 =
   chiK d p ^ n * φ (sqrtNegDInt d) := by
   rw [show _ * φ _ = φ (sqrtNegDInt d) ^ p ^ n by induction n <;> simp_all [pow_succ', pow_mul,
-    mul_assoc, ← iterateFrobenius_def, ← pow_sub_one_mul hp.1.ne_zero,
+    mul_assoc, ← iterateFrobenius_def, ← pow_sub_one_mul hp.out.ne_zero,
     ← legendreSym_eq_pow_of_sq_eq_neg h2 (map_sqrtNegDInt_sq φ), -map_sub]]
   simp [← iterateFrobenius_def, IsUnit.mul_right_inj, map_ofNat, *, CharP.isUnit_ofNat_iff,
     p.prime_dvd_prime_iff_eq, Fact.out]
@@ -108,33 +108,38 @@ lemma two_pow_le_of_pow_eq_one (h1 : 1 < q.natAbs) {o s} (ho : 0 < o) (h : (q : 
 
 /-- Let d be a prime ≡ 7 mod 8 and w a prime of K = ℚ(√−d) above the rational prime p. Then w
 has absolute norm p if and only if the Legendre symbol (p/d) is not −1. -/
-lemma QuadField.q_eq_iff_legendreSym_ne_neg_one (hw : ↑p ∈ w.1) [PrimeSevenModEight d] : w.q = p ↔
+lemma QuadField.q_eq_iff_legendreSym_ne_neg_one (hw : ↑p ∈ w.asIdeal) [PrimeSevenModEight d] : w.q =
+    p ↔
   chiK d p ≠ -1 := by
   let c := w.charP_quotient hw
   obtain ⟨degree, degree_eq, fixed_iff⟩ := w.exists_q_eq_pow hw
   have chi := chiK_cases d p
   have power : p ^ degree = p ↔ degree = 1 := by
-    simpa only [eq_self, true_and] using (@Nat.Prime.pow_eq_iff p p degree hp.1)
+    simpa only [eq_self, true_and] using (@Nat.Prime.pow_eq_iff p p degree hp.out)
   rw [degree_eq, power, ← Nat.dvd_one, fixed_iff]
   simp only [reduceNeg, ne_eq]
   apply Iff.trans ⟨(· (c₀ d)), fun _ ↦
     (by induction (different_eq_span_and_adjoin_c₀ d).2.ge (x := ·) ⟨⟩ using
     Algebra.adjoin_induction <;> simp_all [← frobenius_def])⟩
   obtain rfl | h := eq_or_ne p 2
-  · grind [chiK_two rfl, PrimeSevenModEight, c.1, congr(Ideal.Quotient.mk w $(c₀_mul_one_sub d)),
+  · grind [chiK_two rfl, PrimeSevenModEight, c.cast_eq_zero_iff,
+      congr(Ideal.Quotient.mk w $(c₀_mul_one_sub d)),
       map_natCast]
   · erw [eq_comm, eq_map_c₀_pow_iff h, eq_comm, mul_left_eq_self₀, ← sq_eq_zero_iff,
       map_sqrtNegDInt_sq]
-    aesop (add simp [_root_.neg_one_eq_one_iff, ringChar.eq, (c.1), Nat.dvd_prime, Fact.out])
+    aesop (add simp [_root_.neg_one_eq_one_iff, ringChar.eq, (c.cast_eq_zero_iff), Nat.dvd_prime,
+        Fact.out])
 
 /-- Let d ≡ 3 mod 4 and let w lie above the prime p in K = ℚ(√−d). For some J the primes above p
 are w and J, and either J = w, Nw = p², or Nw = NJ = p, (p) = wJ. -/
-lemma QuadField.prime_inert_or_eq_mul (hw : ↑p ∈ w.1) : ∃ J, (∀ u, ↑p ∈ u.1 ↔ u = w ∨ u = J) ∧
-    (w = J ∧ w.q = p ^ 2 ∨ w.q = p ∧ J.q = p ∧ span {↑p} = w.1 * J.1) :=
+lemma QuadField.prime_inert_or_eq_mul (hw : ↑p ∈ w.asIdeal) : ∃ J,
+    (∀ u, ↑p ∈ u.asIdeal ↔ u = w ∨ u = J) ∧
+    (w = J ∧ w.q = p ^ 2 ∨ w.q = p ∧ J.q = p ∧ span {↑p} = w.asIdeal * J.asIdeal) :=
     (dvd_span_singleton.2 hw).elim fun J _ ↦ by by_cases J = ⊤
-  <;> (have := by simpa [*, ← Nat.cast_mul, sq p ▸ hp.1.mul_eq_prime_sq_iff, w.2.1]
+  <;> (have := by simpa [*, ← Nat.cast_mul, sq p ▸ hp.out.mul_eq_prime_sq_iff, w.isPrime.ne_top']
     using absNorm_span_eq_mul_star d p) <;> [use w; use (ofPrime (irreducible_of_irreducible_absNorm
-  (this.2 ▸ hp.1)).prime)] <;> generalize_proofs <;> simp_all [← dvd_span_singleton, prime, ofPrime,
+  (this.2 ▸ hp.out)).prime)] <;> generalize_proofs <;> simp_all [← dvd_span_singleton, prime,
+  ofPrime,
   sq, Prime.dvd_mul, prime_dvd_prime_iff_eq, IsDedekindDomain.HeightOneSpectrum.ext_iff]
 
 end GRH

@@ -74,13 +74,13 @@ def frameVector : EuclideanSpace ℂ 𝔰.BesselIndex := .toLp 2 (y⁻¹.1 · (�
 
 /-- For y∈G₁, the (ϱ+1)×(ϱ+1) complex matrix Z(y) of products h(f_j, y f_l) of the frame with
 its translate. -/
-abbrev realFrameGram := (𝔰.middleGram 1).frameGram y.1.1
+abbrev realFrameGram := (𝔰.middleGram 1).frameGram y.val.val
 
 /-- The continuous ℝ-linear map sending a matrix M to its entries M(e_a, i) at the positions (a,
 i) satisfying p, together with the imaginary parts of the entries M(e_a, e*_a). -/
 @[simps apply_fst apply_snd] def freeEntries (p : Fin 𝔰.ϱ × 𝔰.BesselIndex → _) :
     Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ →L[ℝ] (Subtype p → ℂ) × (Fin 𝔰.ϱ → ℝ) where
-  toFun M := (fun x ↦ M (.inl x.1.1) x.1.2, fun a ↦ (M (.inl a) (eStar a)).im)
+  toFun M := (fun x ↦ M (.inl x.val.1) x.val.2, fun a ↦ (M (.inl a) (eStar a)).im)
   map_add' := by simp [funext_iff]
   map_smul' := by simp [funext_iff]
 
@@ -131,7 +131,7 @@ attribute [local instance] sigmaFinite_map
 on n×n complex matrices, ∫ f dZ = ∫ ∏_a |c_a|^{4(n−1−a)} ∫ f(x⁻ diag(c) x⁺) dx⁻dx⁺ dc, with
 a numbered from 0. -/
 lemma lintegral_bruhat_coords {n f} (hf : Measurable f) : ∫⁻ c : Fin n → ℂ,
-  (∏ a : Fin n, ‖c a‖ₑ ^ (4 * a.rev.1))
+  (∏ a : Fin n, ‖c a‖ₑ ^ (4 * a.rev.val))
   * ∫⁻ q : _ × _, f ((unitriMatrix q.1)ᴴ * diagonal c * unitriMatrix q.2).row = ∫⁻ Z, f Z := by
   have A := volume_measurePreserving_arrowProdEquivProdArrow ℂ ℂ
   induction n with
@@ -139,12 +139,12 @@ lemma lintegral_bruhat_coords {n f} (hf : Measurable f) : ∫⁻ c : Fin n → �
     simp [volume, empty_eq, ← Set.univ_prod_univ, Measure.prod_prod]
   | succ n ih =>
     simp (disch := with_unfolding_all fun_prop [row]) only [volume, lintegral_map,
-      lintegral_prod, ← (measurePreserving_piFinSuccAbove _ 0).symm.2, ← pi_map_pi,
-      ← (measurePreserving_arrowProdEquivProdArrow ..).symm.2]
+      lintegral_prod, ← (measurePreserving_piFinSuccAbove _ 0).symm.map_eq, ← pi_map_pi,
+      ← (measurePreserving_arrowProdEquivProdArrow ..).symm.map_eq]
     apply lintegral_congr_ae ((ae_ne _ 0).mono fun c _ ↦ .symm ?_)
     erw [lintegral_eq_det_mul (c • 1), lintegral_lintegral_swap, lintegral_eq_det_mul
       (c • 1), lintegral_lintegral, ← funext fun u ↦ lintegral_add_left_eq_self _
-      (u.1 · • c • u.2), lintegral_lintegral_swap, ← ih]
+      (u.val · • c • u.2), lintegral_lintegral_swap, ← ih]
     focus
       simp [consEquiv, prod_univ_succ, ← lintegral_const_mul']
       ring_nf
@@ -206,7 +206,7 @@ def unipotentOf : 𝔰.G₁ := U.of IsHermUnit.isUnit (1 + 𝔰.isotropicCols * 
 the other basis vectors. -/
 abbrev embedH h := (toBesselH 𝔰 1 h : 𝔰.G₁)
 
-lemma norm_embedH_mul h : ‖(embedH h * u).1.1‖ = ‖u.1.1‖ := CStarRing.norm_mem_unitary_mul _
+lemma norm_embedH_mul h : ‖(embedH h * u).val.val‖ = ‖u.val.val‖ := CStarRing.norm_mem_unitary_mul _
     (by simp [unitary, star, ← U.inv_val_eq_conjTranspose])
 
 /-- The lift to G₁ of the upper unitriangular matrix `unitriMatrix` x of size ϱ+1: an explicit
@@ -224,7 +224,7 @@ attribute [local simp ←] ext_iff
 attribute [simps (attr := local simp) (rhsMd := .default) -isSimp coe_val,
   irreducible] liftUnitri unipotentOf
 
-lemma coe_embedH h : (embedH h).1.1 = actOnCols 𝔰.definiteCols h := by simp [actOnCols]
+lemma coe_embedH h : (embedH h).val.val = actOnCols 𝔰.definiteCols h := by simp [actOnCols]
 
 lemma unipotentOf_mem_besselU0 : unipotentOf q ∈ besselU0 := by simp; lia
 
@@ -239,13 +239,14 @@ lemma liftUnitri_mem_besselU : liftUnitri x ∈ besselU := by simp; grind [by si
 
 /-- If B has ϱ columns that span an isotropic space and are dual to the frame sf (h(sf_a, B_b) =
 δ_ab, with h(sz, B_b) = 0), then B = su(e*₁, …, e*_ϱ) for some u = `unipotentOf` q in 𝐔⁰. -/
-lemma exists_mul_unipotentOf_dualCols_eq {B} (a : (s.1.1 * 𝔰.frameCols)ᴴ * 𝔰.J₁ * B = inclMatrix ℂ
-  castSucc) (b : Bᴴ * 𝔰.J₁ * B = 0) : ∃ q, (s * unipotentOf q).1.1 * 𝔰.dualCols = B := by
-  obtain ⟨B, rfl⟩ : ∃ C, B = s.1.1 * C := ⟨s⁻¹.1.1 * B, by simp⟩
+lemma exists_mul_unipotentOf_dualCols_eq {B} (a : (s.val.val * 𝔰.frameCols)ᴴ * 𝔰.J₁ * B =
+    inclMatrix ℂ
+  castSucc) (b : Bᴴ * 𝔰.J₁ * B = 0) : ∃ q, (s * unipotentOf q).val.val * 𝔰.dualCols = B := by
+  obtain ⟨B, rfl⟩ : ∃ C, B = s.val.val * C := ⟨s⁻¹.val.val * B, by simp⟩
   use (-Bᴴ * 𝔰.definiteCols, skewCoords (skewAdjointPart ℝ B.toRows₁)); convert! Matrix.mul_assoc ..
   simp_all [↓U.gram_invariant, -map_sub]; grind
 
-lemma exists_embedH_eq_of_fix_frameCols (H : s.1.1 * 𝔰.frameCols = 𝔰.frameCols) : ∃ q h,
+lemma exists_embedH_eq_of_fix_frameCols (H : s.val.val * 𝔰.frameCols = 𝔰.frameCols) : ∃ q h,
   s * unipotentOf q = embedH h := (@exists_mul_unipotentOf_dualCols_eq _ s 𝔰.dualCols
   (by simp [↓H]) (by simp)).imp fun q _ ↦ have := (unipotentOf_mem_besselU0 q).2
   exists_toBesselH_eq (by simp_all [mem_floorGroup, -val_unipotentOf_coe])
@@ -262,7 +263,7 @@ def Shape.besselHaar₀ := volume.map (β := besselU0) (⟨_, @unipotentOf_mem_b
 /-- The measure on 𝐔 that is the image of dx du under (x, u) ↦ u·xTilde, with x unitriangular,
 xTilde its lift, dx Lebesgue measure and du = `Shape.besselHaar₀`. -/
 def Shape.besselHaar := (volume.prod 𝔰.besselHaar₀).map (β := besselU) fun q ↦
-  ⟨_, mul_mem q.2.2.1 (liftUnitri_mem_besselU q.1)⟩
+  ⟨_, mul_mem q.2.property.1 (liftUnitri_mem_besselU q.1)⟩
 
 /-- The measure on G₁ that computes integrals over 𝐔\G₁: Haar measure weighted by a chosen
 cutoff for the measure `Shape.besselHaar` on 𝐔. -/

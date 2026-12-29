@@ -27,7 +27,8 @@ namespace GRH
 seal Finset.univ Finset.sum Finset.prod
 
 lemma x_inv_mulVec_matToVec {E ι ι'} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {ε ε'} {V :
-  Space E ι ε} {V' : Space E ι' ε'} w : (V.hom V').x⁻¹.1.mulVec (matToVec w) = V.homAtPoint V' w :=
+  Space E ι ε} {V' : Space E ι' ε'} w : (V.hom V').x⁻¹.val.mulVec (matToVec w) =
+  V.homAtPoint V' w :=
   kronecker_mulVec_eq_matToVec ..
 
 section
@@ -38,7 +39,6 @@ variable {E n n₀ : Type} [Field E] [CMType E] [Fintype n] [Fintype n₀]
   (D : U.Splitting V₀ {i // 0 < wt i}) (hD : D.k = inclMatrix E val)
 
 attribute [local simp] ratCoordMatrix_eq map_inclMatrix kAdelic iAdelic HasDegreeGe
-  toSquareBlockProp_def
 
 @[simp] lemma ratCoordMatrix_onHom : (U.hom V₀).ratCoordMatrix (.onHom (g, g₀)) =
   V₀.ratCoordMatrix g₀ ⊗ₖ (U.ratCoordMatrix g⁻¹)ᵀ := by simp [hom]
@@ -59,7 +59,7 @@ lemma det_inclX (Y : Grading U N n₀ s) : (Y.inclX g).det =
 include hD
 
 lemma kAdelic_mul_submatrix (B : Matrix n m (𝔸 E)) (h : HasDegreeGe wt 0 1 B) : D.kAdelic *
-  B.submatrix val id = U.x⁻¹.1 * B := by
+  B.submatrix val id = U.x⁻¹.val * B := by
   erw [Matrix.mul_assoc, hD, map_inclMatrix, ← (eq_inclMatrix_mul_iff (.subtype _)).2]
   simp_all only [HasDegreeGe, Pi.zero_apply, zero_add, Function.Embedding.coe_subtype,
     range_coe_subtype, Set.mem_ofPred_eq, not_lt]
@@ -76,9 +76,9 @@ lemma actsOnFrame_submatrix_ratCoordMatrix (h : ∀ i l, wt i < 1 → 0 < wt l �
 
 lemma zeroTerm_omega_of_inclMatrix [WeilData E]
     {C} (h : HasDegreeGe 0 wt 0 (U.ratCoordMatrix g - C)) (h' :
-  HasDegreeGe wt (0 ⊓ wt) 1 (C - 1)) (hu : C.det = u.1) (e : HasDegreeGe wt 0 1
+  HasDegreeGe wt (0 ⊓ wt) 1 (C - 1)) (hu : C.det = u.val) (e : HasDegreeGe wt 0 1
   (U.ratCoordMatrix g * D.i.map toAdele - D.i.map toAdele * V₀.ratCoordMatrix g₀)) f :
-  D.zeroTerm (U.ω g f) = (upsilonU1.1 u).1⁻¹ • V₀.ω g₀ (D.zeroTerm f) := by
+  D.zeroTerm (U.ω g f) = (upsilonU1.val u).val⁻¹ • V₀.ω g₀ (D.zeroTerm f) := by
   rw [twoBlockTriangular_det₀ _ (0 < wt ·), mul_comm,
     det_eq_one_of_unitriangular (lev := (-wt ·.1))] at hu
   · rcases kAdelic_mul_submatrix D hD _ e ▸ D.coord_mul_frame_mul.1 _,
@@ -151,7 +151,8 @@ lemma homHeisOp_arrowProduct w w' : homHeisOp (fromRows (V.formAdjoint V' w) w')
 
 lemma finHeisOp_arrowProduct y : finHeisOp _ y (arrowProduct f f') =
   stdLattice.semichar (fun q ↦ y (.inl q.2, Prod.fst q)) ^ 2 • arrowProduct (finHeisOp _ (fun q ↦
-  normNegOne.1.1 * star (y (.inl q.2, q.1))) f) (finHeisOp _ (fun q ↦ y (.inr q.1, q.2)) f') := by
+  normNegOne.val.val * star (y (.inl q.2, q.1))) f) (finHeisOp _ (fun q ↦ y (.inr q.1,
+      q.2)) f') := by
   simp only [finHeisOp, arrowProduct, Equiv.prodCongr_refl_refl, Equiv.trans_refl,
     ContinuousLinearMap.comp_apply, _root_.smul_apply, rho_boxProd, ← Std.map_ϱ, map_smul,
     ← mul_smul]; erw [Std.apply_finVec]; congr
@@ -167,7 +168,7 @@ lemma arrowProduct_twistedPairWeil g g' g'' : arrowProduct (twistedPairWeil (ran
   simp only [arrowProduct, Equiv.prodCongr_refl_refl, Equiv.trans_refl, pairWeil,
     pairChar_apply, MonoidHom.coe_mk, OneHom.coe_mk, _root_.smul_apply, map_smul,
     ContinuousLinearMap.comp_apply, flipCoords_map_omega, SubmonoidClass.coe_pow,
-    ContinuousMonoidHom.pow_apply, Circle.coe_pow, ← mul_smul, tripleWeil]
+    _root_.pow_apply, Circle.coe_pow, ← mul_smul, tripleWeil]
   rw [omega_boxProd]
   all_goals first | solve | module | aesop
 
@@ -186,7 +187,8 @@ lemma range_arrowTensor : arrowTensor.range = (V'.hom (flipSum V V'')).finitePar
     Set.mem_range, SetLike.mem_coe, forall_exists_index, forall_apply_eq_imp_iff,
     Set.range_subset_iff, Set.mem_image2, exists_exists_eq_and, exists_apply_eq_apply2,
     mem_span_of_mem, smul_mem, implies_true, and_true]
-  exact (starMulAut.1.trans (normNegOne.map (Ô E).subtype.1).mulLeft).surjective.comp_left.forall.2
+  exact (starMulAut.toEquiv.trans
+      (normNegOne.map (Ô E).subtype.toMonoidHom).mulLeft).surjective.comp_left.forall.2
     ((smul_mem_iff _ (by simp)).1 <| subset_span ⟨matToVec <| flip ·.curry ⊕ᵥ vecToMat ·, rfl⟩)
 
 lemma arrowTensor_map_liftWeilFin p q r : arrowTensor
@@ -195,7 +197,8 @@ lemma arrowTensor_map_liftWeilFin p q r : arrowTensor
 
 lemma theta_tripleWeil_rat_mul f : let F x := (V'.hom (flipSum V V'')).θ (tripleWeil a b x f); ∀ γ ∈
     V.Γ, ∀ δ ∈ V'.Γ, ∀ g g' k, F (γ * g, δ * g', k) = F (g, g', k) := fun γ h@⟨_, e⟩ δ k@⟨_, d⟩ g g'
-  l ↦ by simpa [pairWeil, ← e, ← d, ← G.sum.map_mul] using (pairThetaKer _ _ 1 1).4 (γ' := .sum
+  l ↦ by simpa [pairWeil, ← e, ← d, ← G.sum.map_mul] using (pairThetaKer _ _ 1 1).rat_mul (γ' :=
+      .sum
   (γ.neg, 1)) k (by simpa [↓sum_mem_Γ, mem_Gamma_iff_ratCoordMatrix] using h) g' (.sum (g.neg, l)) f
 
 end GRH

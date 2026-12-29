@@ -34,7 +34,7 @@ lemma Data.finrank_rows_le_mass : D.rowDim ≤
   erw [← (Space.algFormEquiv _ h _).finrank_eq, finrank_levelSpace_smoothFormRep A, Nat.cast_mul,
     card_classes_eq_classSum A, classSum_one_of_le levelOf_le_Kf, relIndex_levelOf,
     classSum_stdRatPoints_eq_mass, Module.finrank_pi, ← h.prod_formalDegree]
-  simpa [Filling.besselDegree, (D.filling_fits.1 _).1, ↓card_rowIndex,
+  simpa [Filling.besselDegree, (D.filling_fits.isBessel _).deg_eq, ↓card_rowIndex,
     Orbital.harish_chandra_degree_and_orbital, h.hasGap] using by linarith
 
 end GRH

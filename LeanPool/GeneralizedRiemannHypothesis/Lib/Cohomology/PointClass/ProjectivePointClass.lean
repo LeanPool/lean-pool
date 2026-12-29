@@ -37,7 +37,7 @@ lemma projSpace.hodgeTateMap_pointClass_ne_zero {p k} [Field k] [EmbeddedInQpBar
     Quot.ind fun ⟨⟨u⟩, h⟩ ↦ pointClass_eq_of_functions_eq fun g ↦
     have n {B C z} (ψ : B ⟶ C) x (e : z =
       _ := by erw [mk_eq_mk_iff_cross_mul]; simp [forall_fin_succ] at * <;>
-     grind) := congr($((congrArg _ e).trans (g.naturality_apply ψ x)).1 0)
+     grind) := congr($((congrArg _ e).trans (g.naturality_apply ψ x)).down 0)
     if hj : _ then (eq_C_of_toLaurent_eq _ _ ((n (ofHom toLaurentAlg) (mk (cons X (C ∘ u ∘ succ))
     (Exists.rec span_eq_top_of_isUnit hj))).symm.trans
       (n (ofHom (LaurentPolynomial.invert.toAlgHom.comp toLaurentAlg)) (affinePoint 0
@@ -56,7 +56,7 @@ lemma projSpace.hodgeTateMap_pointClass_ne_zero {p k} [Field k] [EmbeddedInQpBar
         simp only [structureMap, Matrix.scalar_apply, Matrix.diagonal_const_mulVec]
         repeat erw [sub_zero]⟩).2)
     have w l (n : hodgeTateMap l (pointClass d z) ≠ 0) :=
-      Nat.pow_right_injective .refl (EmbeddedInQpBar.toCharZero.1
+      Nat.pow_right_injective .refl (EmbeddedInQpBar.toCharZero.cast_injective
       (by simpa [smul_left_inj n, hodgeTateMap_scale] using
       congr((2 : k) ^ l • hodgeTateMap l $(S 1) = hodgeTateMap l $(S 2))))
     let W : CommAlg k ⥤ Type 1 := MonoidalCategoryStruct.tensorObj (projSpace k d) (projSpace k 1)
@@ -139,6 +139,6 @@ lemma projSpace.hodgeTateMap_pointClass_ne_zero {p k} [Field k] [EmbeddedInQpBar
     _ by ext _ ⟨⟩; erw [mk_eq_mk_iff_cross_mul]; simp, freeAb.map_id, H.map_id, hη, map_zero,
     map_eq_zero_iff _ IsChartCovered.pairRestrictBijective.injective_restrictToPairs] at e
   simpa using PadicTest.eq_zero_of_algebraMap_genericRing ⟨Unit, _, Pi.constRingHom ..⟩ 1
-    congr(($(show 𝟙 genericCoeff = 0 by simpa [cup, e] using P (.mk₀ _)).1 _ ⟨_⟩).1)
+    congr(($(show 𝟙 genericCoeff = 0 by simpa [cup, e] using P (.mk₀ _)).app _ ⟨_⟩).down)
 
 end GRH

@@ -52,7 +52,8 @@ variable (k k') [CommRing.{0} k'] [Algebra k k'] (R : CommRingCat.{0}) [Algebra 
 /-- Restriction of scalars along k → k': the functor regarding a commutative k'-algebra as a
 k-algebra. -/
 def restrictAlg : CommAlg k' ⥤ CommAlg k := .mk (id (@.of _ _ · _ {Algebra.restrictScalars .. with
-  smul := (algebraMap k k' · • ·)})) (@id _ fun f ↦ CommAlg.homOfRingHom _ fun _ ↦ f.1.2 _)
+  smul := (algebraMap k k' · • ·)})) (@id _ fun f ↦ CommAlg.homOfRingHom _ fun _ ↦
+  f.hom'.commutes' _)
 
 /-- For an R-algebra k, the contravariant functor from commutative k-algebras to schemes over
 Spec R sending A to Spec A, with structure map given by R → k → A. -/
@@ -105,7 +106,8 @@ def IsTangentPoly {W Z : CommAlg k ⥤ Type 1} d (c u : W ⟶ Z) y P :=
 has d-dimensional tangent polynomial P (`IsTangentPoly`), P(1) ≠ 0, they are finitely
 many and ∑ a_i[z^h]P/P(1) = 0. -/
 def IsNullFamily {k I : Type} [Field k] [Algebra R k] (u : I → (W ⟶ Z)) (a : I →₀ k) d h := ∀ c,
-  let S := {y : Σ _ : a.support, PointsIn .. | y.2.1 ≫ c = y.2.1 ≫ u y.1}; ∀ P : _ → _, (∀ y ∈ S,
+  let S := {y : Σ _ : a.support, PointsIn .. | y.2.down ≫ c = y.2.down ≫ u y.1}; ∀ P : _ → _,
+      (∀ y ∈ S,
     IsTangentPoly d ((algPoints k R).map c) ((algPoints ..).map (u y.1)) y.2 (P y) ∧
     (P y).eval 1 ≠ 0) → S.Finite ∧ ∑ᶠ y ∈ S, a y.1 * (P y).coeff h / (P y).eval 1 = 0
 
@@ -121,7 +123,7 @@ in a field of characteristic 0 with the same image under c differ by exactly one
 structure IsGaloisCovering {Δ : FiniteGrp.{0}} (a : Δ →* End W) where
   comp_eq δ : (a δ).asHom ≫ c = c
   onto_geometric : Surjective c.left
-  torsor k [Field k] [CharZero k] (x y : Spec ⟨k⟩ ⟶ _) : x ≫ c.1 = y ≫ c.1 → ∃! g,
-    x ≫ (a g).asHom.1 = y
+  torsor k [Field k] [CharZero k] (x y : Spec ⟨k⟩ ⟶ _) : x ≫ c.left = y ≫ c.left → ∃! g,
+    x ≫ (a g).asHom.left = y
 
 end GRH

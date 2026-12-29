@@ -41,7 +41,7 @@ structure Fits (l kw : _ → _) (Y : Grading V S.N _ _) (η : Gf E 𝔰.κ) wher
   index_eq : Y.indexEquiv = 𝔰.besselIndexEquiv
   isIdempotentKernel : IsIdempotentKernel (typeKernel l ε)
   point_eq : ∃ k, (∀ i (w : S.chosenPlaces i), intGL.map (reduceAt w) k = 1) ∧
-    ∃ u : (𝔸f E)ˣ, V.xFin = u • (toBesselH _ ↑S.N η).1 * S.latBasis * k.1
+    ∃ u : (𝔸f E)ˣ, V.xFin = u • (toBesselH _ ↑S.N η).val * S.latBasis * k.val
   central a : Commute η a
 
 /-- The principal level at the chosen places above g, as an open subgroup of the finite adelic
@@ -55,7 +55,7 @@ variable {S V l kw Y η} (X : S.Fits V l kw Y η) (a a' : S.Classes × S.BesselC
   (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : _root_.GRH.G E ε)
 attribute [local simp] mul_assoc termPosition Set.subset_def map_splitGram_ratMiddle
 
-include X in lemma J_eq_ratGram : V.J = S.ratGram := by simp [Y.2, X.index_eq, ← ext_iff,
+include X in lemma J_eq_ratGram : V.J = S.ratGram := by simp [Y.gram_eq, X.index_eq, ← ext_iff,
   gradedGram, Shape.besselIndexEquiv, splitGram, middleGram, Fin.rev]; lia
 
 /-- The isomorphism from the rational points of the unitary group of S onto the discrete
@@ -102,7 +102,7 @@ lemma finiteEquiv_eq_adelicToFin : X.finiteEquiv g.2 =
 private lemma exists_finiteEquiv_conjugation :
     ∃ l : intGL 𝔰.BesselIndex (Ô E),
       (∀ i (w : S.chosenPlaces i), intGL.map (reduceAt w) l = 1) ∧
-      ∀ k : Gf E 𝔰.BesselIndex, (X.finiteEquiv k).1 = l * k * l⁻¹ := by
+      ∀ k : Gf E 𝔰.BesselIndex, (X.finiteEquiv k).val = l * k * l⁻¹ := by
   obtain ⟨l, a, u, e⟩ := X.point_eq
   refine ⟨l, a, fun k ↦ ?_⟩
   simp [finiteEquiv, inclHFin, Filling.toLatBasis, U.conj, e, Units.ext_iff]
@@ -113,7 +113,7 @@ lemma reduction_finiteEquiv_iff (k : Gf E 𝔰.BesselIndex) (s : S.GRes) :
   obtain ⟨l, a, conjugation⟩ := X.exists_finiteEquiv_conjugation
   have conjugate := conjugation k
   have integral : X.finiteEquiv k ∈ S.latStabilizer ↔ k ∈ Kf E 𝔰.BesselIndex :=
-    (conjugate ▸ le_normalizer l.2 _).symm
+    (conjugate ▸ le_normalizer l.property _).symm
   have reduction (h : X.finiteEquiv k ∈ S.latStabilizer) (h' : k ∈ Kf E 𝔰.BesselIndex)
       (i : Fin 2) (w : S.chosenPlaces i) :
       S.reduction ⟨X.finiteEquiv k, h⟩ i w =
@@ -147,7 +147,7 @@ lemma cutBessel_ratEquiv_mul γ : X.cutBessel a
 variable {X} [S.IsAdmissible]
 
 @[fun_prop] lemma measurable_cutBessel [StablyUnram E] : Measurable (X.cutBessel a) :=
-  .indicator (by fun_prop) S.stdPrincipalLevel.2.preimage_of_continuous.measurableSet
+  .indicator (by fun_prop) S.stdPrincipalLevel.isOpen'.preimage_of_continuous.measurableSet
 
 /-- For a = (c, i) and adelic y, the sum over u ∈ 𝐔_c(g) of the cut-off function of a at uy
 equals W_i(y_∞) if h_c⁻¹ η f(y_f) ∈ K(g), and 0 otherwise; f = `Filling.Fits.finiteEquiv`. -/
@@ -156,7 +156,7 @@ lemma tsum_cutBessel_classUnip [StablyUnram E] : ∑' u : S.classUnip a.1,
   ∈ S.principalLevel then S.besselFn (σ := .full) (X.realHomeo g.1) a.2 else 0 := by
   convert tsum_toReal_smul_of_tsum_eq_one (S.tsum_classCutoff_eq_one _ (X.realHomeo g.1)) _ with u
   simp [cutBessel_ratEquiv_mul, besselFn_mul_of_mem_classUnip,
-    ← S.principalLevel.mul_mem_cancel_left u.2.2 (y := _ * (_ * X.finiteEquiv _))]
+    ← S.principalLevel.mul_mem_cancel_left u.property.2 (y := _ * (_ * X.finiteEquiv _))]
 
 omit [S.IsAdmissible] in
 private lemma enorm_cutBessel_ratEquiv_mul_le (γ : S.G E) :
@@ -196,13 +196,13 @@ lemma tsum_cutBessel_le [StablyUnram E] :
     calc
       _ = ∑' γ : S.G E, ‖X.cutBessel a (X.ratEquiv (γ⁻¹ * δ) * g)‖ₑ :=
         ((Equiv.divLeft δ).symm.tsum_eq _).symm
-      _ = ∑' γ : terms, ‖X.cutBessel a (X.ratEquiv (γ.1⁻¹ * δ) * g)‖ₑ := by
+      _ = ∑' γ : terms, ‖X.cutBessel a (X.ratEquiv (γ.val⁻¹ * δ) * g)‖ₑ := by
         refine (tsum_subtype_eq_of_support_subset fun γ hγ ↦ support γ (by_contra fun h ↦ ?_)).symm
         exact hγ (by simp only [zero _ h, eNorm_zero])
       _ ≤ M := by
         refine le_trans (tsum_le_tsum fun γ ↦ ?_) (hM (S.ratToInf δ * X.realHomeo g.1))
         simpa only [map_mul S.ratToInf, map_inv, mul_assoc] using
-          (X.enorm_cutBessel_ratEquiv_mul_le a g (γ.1⁻¹ * δ))
+          (X.enorm_cutBessel_ratEquiv_mul_le a g (γ.val⁻¹ * δ))
   · simp [zero _ (fun h ↦ ex ⟨_, h⟩)]
 
 /-- Unfolding, under `Filling.IsAdmissible`: for a form y on V and a subgroup Δ ≤ Γ, y times the
@@ -244,12 +244,12 @@ private lemma realConv_tsum_cutBessel [StablyUnram E] (δ : GRH.G E ε) :
 `typeKernel` l fixed by the level `Filling.stdPrincipalLevel`. -/
 def poincareMap [StablyUnram E] :
     {Q : _ →ₗ[ℂ] levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel // ∀ φ,
-  (Q φ).1.1 = X.poincare φ} := by
+  (Q φ).val.val = X.poincare φ} := by
   choose _ h using X.tsum_cutBessel_le
-  choose y e using fun a ↦ let o := (cosetProdEquiv (S.classUnip a.1)).trans X.ratEquiv.1
+  choose y e using fun a ↦ let o := (cosetProdEquiv (S.classUnip a.1)).trans X.ratEquiv.toEquiv
     have e g := (o.tsum_eq (X.cutBessel a <| · * g)).symm.trans
       (o.summable_iff.2 (.of_eNorm ((h a g).trans_lt (by simp)).ne)).tsum_prod
-    (V.exists_form_eq_tsum (ι := Quotient _) X.3 S.stdPrincipalLevel (by fun_prop)
+    (V.exists_form_eq_tsum (ι := Quotient _) X.isIdempotentKernel S.stdPrincipalLevel (by fun_prop)
       (by simp_all [cutBessel, ← mul_assoc, mul_mem_cancel_right]) e (by simp) (h a · |>.trans' (by
       grw [← o.tsum_eq, tsum_prod', eNorm_tsum_le_tsum_eNorm]; rfl))).imp fun _ h g ↦
       (e g).trans (.symm (congr($h g).trans (tsum_congr fun q ↦ by
@@ -267,17 +267,18 @@ in K₀ with reduction s, the Petersson product ⟨k𝒫a', 𝒫a⟩ is the volu
 `Filling.stdPrincipalLevel` times entry (i, i') of the amplitude sum over all rational terms over
 (c, s, c'). -/
 lemma petersson_poincare [StablyUnram E] {k s} (hs : Kf.reduceFamily _ k = Sigma.uncurry s) :
-  inner ℂ (V.formRep _ k (X.poincareMap.1 (.single a' 1)).1) (X.poincareMap.1 (.single a 1)) =
+  inner ℂ (V.formRep _ k (X.poincareMap.val (.single a' 1)).val) (X.poincareMap.val (.single a 1)) =
   volume.real S.stdPrincipalLevel.carrier * S.amplitudeSum (σ := .full) .univ a.1 s a'.1 (a.2,
     a'.2) :=
-  ((X.poincareMap.2 _).symm ▸
-  (integral_poincare _ le_rfl ((X.poincareMap.1 _).1.2.comp_mul_right k).conj).2 :).trans (by
+  ((X.poincareMap.property _).symm ▸
+  (integral_poincare _ le_rfl ((X.poincareMap.val _).val.property.comp_mul_right k).conj).2 :).trans
+  (by
   erw [tsum_integral_apply (by fun_prop)
     (by grw [enorm_toReal_smul_le]; use ((amplitudeAbs_lt_top_and_cut_le ..).1 _).2)]
   conv_lhs =>
-    simp [X.poincareMap.2, ← ((Equiv.inv _).trans X.ratEquiv.1).tsum_eq, conj_tsum,
+    simp [X.poincareMap.property, ← ((Equiv.inv _).trans X.ratEquiv.toEquiv).tsum_eq, conj_tsum,
       cutBessel_ratEquiv_mul, -map_inv]
-  rw [mul_comm, ← integral_indicator_one S.stdPrincipalLevel.2.measurableSet,
+  rw [mul_comm, ← integral_indicator_one S.stdPrincipalLevel.isOpen'.measurableSet,
     ← integral_complex_ofReal, ← integral_mul_left_eq_self _
     (X.finiteEquiv.symm ((S.h a.1)⁻¹ * S.inclHFin η)), ← ((volume_preserving_pi
     fun _ ↦ measurePreserving_frameEquiv.comp (measurePreserving_mul_left ..)).symm
@@ -291,7 +292,7 @@ lemma petersson_poincare [StablyUnram E] {k s} (hs : Kf.reduceFamily _ k = Sigma
   obtain ⟨⟨m, _⟩, n, _⟩ := ‹_›, (X.reduction_finiteEquiv_iff ..).2 ⟨_, hs⟩
   rw [← tsum_subtype_eq_of_support_subset]
   · congr with γ
-    rw [ite_eq_left (.imp' (·⁻¹ * m * ⟨_, n⟩) (by simp_all) γ.2.2)]
+    rw [ite_eq_left (.imp' (·⁻¹ * m * ⟨_, n⟩) (by simp_all) γ.property.2)]
     simp [besselKernel]
     ring
   simp only [Function.support_mul, Set.subset_def, Set.mem_inter_iff, Function.mem_support,

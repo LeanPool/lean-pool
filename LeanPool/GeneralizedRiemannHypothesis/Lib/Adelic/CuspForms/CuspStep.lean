@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Data.Fin.Tuple.Sort
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.CuspForms.Petersson
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.MixedModel.AdaptedSplitting
 
@@ -43,7 +44,7 @@ lemma radicalElem_spec {u : U J} (hu : (u, 1) ∈ dilationGroup a) (hJ : Jᴴ = 
   ∃ h, (U.of hJ' x h, 1) ∈ dilationGroup a ∧ x * u =
     radicalElem J ((y * (c - r c) - a * (d - r d)) * s * aᴴ) :=
   have R {w} (g : aᴴ * (J * w) = 0) (z : Matrix n n R) := by simpa [← eq_sub_iff_add_eq, hJ, hu.1]
-    using congr(($h, $g, $gᴴ, $(u.2), $(u.2) * a, ($(u.2) * a)ᴴ, $hᴴ) <• z)
+    using congr(($h, $g, $gᴴ, $(u.property), $(u.property) * a, ($(u.property) * a)ᴴ, $hᴴ) <• z)
   let c := e * (u - 1 - a * (b * s)ᴴ * J * u) * b
   have : u = radicalElem J (y * c * s * aᴴ) := hJ'.mul_left_cancel (hJ'.mul_right_cancel (by
     linear_combination (norm := (simp [c, R ha]; grind))
@@ -119,15 +120,15 @@ private lemma rank_truncated_rows (σ : Fin (card n + 1) ≃ Option n) (Z : Opti
     (independent : LinearIndependent E (f.mapMatrix Y).row) (k : Fin (card n + 1)) :
     k ≤ ((of fun a ↦ Z (σ (k ⊓ σ.symm (some a))) : Matrix n n E).map f).rank := by
   let rows := (σ.finsetCongr (Iic k)).eraseNone
-  have selected (a : rows) : σ.symm (some a.1) ≤ k := by
+  have selected (a : rows) : σ.symm (some a.val) ≤ k := by
     simpa only [rows, Finset.mem_eraseNone, Equiv.finsetCongr_apply, Finset.mem_map_equiv, mem_Iic]
-      using a.2
+      using a.property
   grw [← rank_submatrix_le _ ((↑) : rows → n) id, LinearIndependent.rank_matrix]
   · simp only [rows, card_coe, card_eraseNone_eq_card_erase, card_erase_eq_ite]
     bound
   · convert independent.comp Subtype.val Subtype.val_injective using 1
     funext a b
-    change f (Z (σ (k ⊓ σ.symm (some a.1))) b) = f (Y a.1 b)
+    change f (Z (σ (k ⊓ σ.symm (some a.val))) b) = f (Y a.val b)
     rw [min_eq_right (selected a), σ.apply_symm_apply, hZ]
     rfl
 
@@ -153,7 +154,7 @@ lemma _root_.GRH.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he
   have I (f : E ≃+* E) := linearIndependent_rows_of_det_ne_zero (mt (f.map_det Y).trans (by simpa))
   let Z : _ → {y ∈ W.baseLattice | y ≠ 0} := Option.elim' ⟨ξ, hξ, h₀⟩ fun j ↦
     ⟨_, (hy j).1, (I 1).ne_zero j⟩
-  let l o := ‖W.archCoords (Z o).1‖
+  let l o := ‖W.archCoords (Z o).val‖
   have ⟨σ, μ⟩ : ∃ σ : _ ≃ _, Monotone (l <| σ ·) :=
     ⟨.trans _ (Fintype.equivFinOfCardEq card_option).symm, Tuple.monotone_sort (l ∘ _)⟩
   set m := (l <| σ ·)
@@ -165,23 +166,24 @@ lemma _root_.GRH.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he
           le_of_pow_le_pow_left₀ _ _ hx, @id (l none < _) h, ← mul_pow, ← pow_mul,
           pow_le_pow_of_le_one u v] <;> first | positivity | grind [card_pos_iff])
     exact (le_total ..).elim (⟨i, ·, hi⟩) fun h ↦ ⟨i.rev, by simpa, by simpa [mul_comm] using hi⟩
-  let X k := (of fun a ↦ (Z (σ (k ⊓ σ.symm (some a)))).1)ᵀ
+  let X k := (of fun a ↦ (Z (σ (k ⊓ σ.symm (some a)))).val)ᵀ
   have L k (o : m k ≤ m i.rev) : (X i)ᴴ * (W.J * X k) = 0 := funext₂ fun _ _ ↦
-    Space.form_eq_zero_of_norm_mul_lt_one (Z _).2.1 (Z _).2.1 (by grw [← v, ← r, ← o]; bound)
+    Space.form_eq_zero_of_norm_mul_lt_one (Z _).property.1 (Z _).property.1 (by
+        grw [← v, ← r, ← o]; bound)
   have R (f : E ≃+* E) k : k ≤ ((X k)ᵀ.map f).rank := by
     simpa only [X, transpose_transpose] using
-      rank_truncated_rows σ (fun o ↦ (Z o).1) Y (fun _ ↦ rfl) f (I f) k
+      rank_truncated_rows σ (fun o ↦ (Z o).val) Y (fun _ ↦ rfl) f (I f) k
   have ⟨e, b, hb⟩ := exists_mul_add_mul_eq (x := (X i)ᴴ * W.J) (y :=
-    X i.rev) (eq_of_le_of_finrank_le (by simp [L, IsConcreteLE.le_iff]) (by
+    X i.rev) (eq_of_le_of_finrank_le (by simp [L, le_iff_mem_imp_mem]) (by
     simpa [Nat.sub_add_cancel i.is_le, ↓← isUnit_iff_isUnit_det,
       ↓← card_sub_rank] using! add_le_add (R 1 i.rev) (R starRingAut i))).ge
-  let A k := W.x⁻¹.1 * (X k).map toAdele
+  let A k := W.x⁻¹.val * (X k).map toAdele
   have S k o := (by simpa [A] using congr($(L k o).map toAdele) : (A i)ᴴ * (stdForm E s * A k) = 0)
-  have T k : IsIntBounded _ (A k) := ⟨fun _ _ ↦ (Z _).2.1 _, fun w ↦
+  have T k : IsIntBounded _ (A k) := ⟨fun _ _ ↦ (Z _).property.1 _, fun w ↦
     l2_opNorm_le_of_apply fun b a ↦ (PiLp.norm_apply_le _ (w, b)).trans (μ inf_le_left)⟩
   -- Reduction in the radical of the cusp.
   obtain ⟨b, rfl⟩ := ((by simpa : IsUnit (2 * M : E)).map (algebraMap ..)).dvd (a := b)
-  refine hF.norm_le_of_dist_le he (S i o) (fun _ e ↦ (Z _).2.2
+  refine hF.norm_le_of_dist_le he (S i o) (fun _ e ↦ (Z _).property.2
     (W.eq_zero_of_vecAtPoint_fst congr($eᵀ P.some))) (.prod (isCompact_closedBall 1 δ) (IsLevel.mk
     principalLevel_le_Kf (isOpen_principalLevel (a := M) (by simpa))).isCompact) (fun _ ⟨b,
     d⟩ ↦ by simpa [dist_eq_norm, ← hK _ d (g * (_, 1))] using c _ b) fun u ↦ ?_
@@ -189,12 +191,12 @@ lemma _root_.GRH.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he
   have k c : IsIntBounded (n := n) _ (c - c.map (toAdele ∘ f)) :=
     ⟨(ha <| c · ·), fun _ ↦ l2_opNorm_le_of_apply fun _ _ ↦ by simpa using hf ..⟩
   have ⟨c, d, h₁, h₂, h₃⟩ :=
-    radicalElem_spec u.2 (by simp) (by simp) (W.x⁻¹ * b.map toAdele) M (·.map (toAdele ∘ f))
+    radicalElem_spec u.property (by simp) (by simp) (W.x⁻¹ * b.map toAdele) M (·.map (toAdele ∘ f))
     (S i o) (S _ le_rfl) (by simpa [A, M.cast_comm] using congr(W.x⁻¹ * ($hb).map toAdele * W.x))
   have hs : IsIntBounded 1 (stdForm E s) := by simp [stdForm, pi_norm_le_iff_of_nonneg]
   refine ⟨⟨ofMat _ h₁, h₂⟩, W.mem_Γ_iff_range.2 (mem_ratMatrices.1 ⟨radicalElem W.J ((X i * d.map f
     - X i.rev * c.map f) * M * (X i)ᴴ), by simp [A, ↓Subgroup.coe_subtype, ← Matrix.map_map]⟩), ?_⟩
-  set x := _ * u.1
+  set x := _ * u.val
   let displacement : Matrix n n (𝔸 E) :=
     (A i.rev * (c - c.map (toAdele ∘ f)) - A i * (d - d.map (toAdele ∘ f))) * (A i)ᴴ
   have h : IsIntBounded (δ / 6 / M) displacement := ((((T i.rev).mul_and_sub (k c)).1.mul_and_sub

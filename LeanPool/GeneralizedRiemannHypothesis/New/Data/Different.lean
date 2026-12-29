@@ -54,7 +54,7 @@ variable (P : Parameters) (s) {p : ℕ}
 instance : NeZero P.N₀ := ⟨by grind [zero_dvd_iff]⟩
 
 @[local grind! .] instance instHeegD : PrimeSevenModEight P.d :=
-  @.mk _ ⟨P.4⟩ (by grind [→ dvd_trans])
+  @.mk _ ⟨P.d_prime⟩ (by grind [→ dvd_trans])
 
 /-- The natural number 3^c 2^s with c = ⌊log₃ s⌋ + 5, so that 81s < 3^c ≤ 243s for s ≥ 1; c = 5
 for s = 0. -/
@@ -65,7 +65,8 @@ abbrev N₁ := P.N₀ * towerDeg s
 
 /-- Every prime p dividing N₁ divides (d + 1)/4, the norm of (1 + √−d)/2. -/
 lemma dvd_norm_c₀ {s} (hp : p.Prime) (h : p ∣ P.N₁ s) : p ∣ (P.d + 1) / 4 := (hp.dvd_or_dvd
-  (m := 2 ^ 3) (.trans (by grind [hp.dvd_mul, hp.dvd_of_dvd_pow, dvd_trans, towerDeg]) (P.5.1.trans
+  (m := 2 ^ 3) (.trans (by
+  grind [hp.dvd_mul, hp.dvd_of_dvd_pow, dvd_trans, towerDeg]) (P.d_congr.1.trans
   ⟨1, by grind [PrimeSevenModEight]⟩))).elim (by grind [hp.dvd_of_dvd_pow ·, dvd_trans,
   PrimeSevenModEight]) id
 
@@ -78,7 +79,8 @@ lemma chiK_eq_one_of_dvd {s} (hp : p.Prime) (h : p ∣ P.N₁ s) : chiK P.d p = 
     grind [hp.pos, Nat.mul_dvd_of_dvd_div, dvd_norm_c₀, =_ div_four_left, PrimeSevenModEight]
 
 lemma thirteen_le_of_chiK_ne_one (hp : p.Prime) : chiK P.d p ≠ 1 → 13 ≤ p := Not.imp_symm fun _ ↦
-  P.chiK_eq_one_of_dvd hp (.trans (by interval_cases p <;> trivial) (P.3.mul_right (towerDeg 0)))
+  P.chiK_eq_one_of_dvd hp (.trans (by
+      interval_cases p <;> trivial) (P.dvd_N₀.mul_right (towerDeg 0)))
 
 /-- The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. -/
 abbrev K := QuadField P.d
@@ -92,7 +94,7 @@ lemma N₁_mul_d_dvd_M_omega {P s} : N₁ P s * P.d ∣ P.Mω s := by grw [mul_r
   Nat.log_le_self, Mω, s.le_add_right, ← mul_pow, (by grind : 3 * 2 ∣ P.N₀ * _), ← pow_succ']
 
 lemma coprime_N₁_d : (P.N₁ s).Coprime P.d :=
-  (P.4.coprime_iff_not_dvd.2 ((P.chiK_eq_one_of_dvd P.4).mt (by simp [chiK]))).symm
+  (P.d_prime.coprime_iff_not_dvd.2 ((P.chiK_eq_one_of_dvd P.d_prime).mt (by simp [chiK]))).symm
 
 /-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order N₁ =
 3^c 2^s N₀. -/
@@ -112,7 +114,7 @@ instance : IsCyclotomicExtension {P.N₁ s} P.K (P.E s) := CyclotomicField.isCyc
 lemma irreducible_cyclotomic : Irreducible (cyclotomic (P.N₁ s) P.K) := let M := cycloField P.d
   have hζ := zeta_spec (P.N₁ s) M (CyclotomicField (P.N₁ s) M)
   (monic ..).irreducible_of_irreducible_map
-    (QuadField.algHomOfIsPrimitiveRoot _ (zeta_spec _ ℚ M)).1 _ (by simpa using ((
+    (QuadField.algHomOfIsPrimitiveRoot _ (zeta_spec _ ℚ M)).toRingHom _ (by simpa using ((
     associated_of_dvd_of_natDegree_le (minpoly.dvd _ _ (aeval_zeta ..)) (monic ..).ne_zero (by
     simpa [← Module.finrank_mul_finrank ℚ M, (hζ.powerBasis _).finrank, ↓Rat.finrank P.d, pos,
     natDegree_cyclotomic] using
@@ -133,13 +135,15 @@ instance : IsAbelianGalois P.K (P.E s) := .tower_top ℚ ..
 
 instance : IsTotallyComplex (P.E s) := isTotallyComplex_of_algebra P.K _
 
-lemma algHom_eq_of_mk_eq {φ ψ : P.E s →ₐ[P.K] ℂ} (h : InfinitePlace.mk φ.1 = .mk ψ.1) : φ = ψ :=
+lemma algHom_eq_of_mk_eq {φ ψ : P.E s →ₐ[P.K] ℂ} (h : InfinitePlace.mk φ.toRingHom =
+    .mk ψ.toRingHom) : φ = ψ :=
   (mk_eq_iff.1 h).elim (by grind [AlgHom]) (by simpa using congr($(·).comp (algebraMap P.K _)))
 
 /-- `Gal(E/K)` acts simply transitively on the infinite places. -/
 instance : CommGroup (P.Φ s) := (Equiv.ofBijective (fun g : Gal(P.E s/P.K) ↦
-  InfinitePlace.mk (lift.comp g.toAlgHom).1) ⟨fun _ _ h ↦ AlgEquiv.ext (lift.injective
-  congr($(P.algHom_eq_of_mk_eq s h) ·)), fun _ ↦ (exists_smul_eq_of_comap_eq (w := .mk lift.1)
+  InfinitePlace.mk (lift.comp g.toAlgHom).toRingHom) ⟨fun _ _ h ↦ AlgEquiv.ext (lift.injective
+  congr($(P.algHom_eq_of_mk_eq s h) ·)),
+  fun _ ↦ (exists_smul_eq_of_comap_eq (w := .mk lift.toRingHom)
   (by subsingleton)).elim (⟨·⁻¹, ·⟩)⟩).symm.commGroup
 
 /-- The isomorphism v ↦ σ_v from the group of infinite places of E to Gal(E/K): the place named
@@ -163,7 +167,7 @@ def ζ := zeta (P.N₁ s) P.K (P.E s)
 
 /-- The embeddings over `K`. -/
 instance : CMType (P.E s) :=
-  {Φ v := (lift.comp (P.galOfPlace s v).toAlgHom).1, mk_Φ := (galOfPlace ..).left_inv}
+  {Φ v := (lift.comp (P.galOfPlace s v).toAlgHom).toRingHom, mk_Φ := (galOfPlace ..).left_inv}
 
 @[simp] lemma phi_algebraMap v x : Φ v (algebraMap P.K (P.E s) x) = x := by simp [Φ]
 
@@ -186,7 +190,7 @@ lemma Parameters.expand_towerDeg_cyclotomic : expand ℂ (towerDeg s) (cyclotomi
 /-- The number of infinite places of E is 3^c 2^s φ(N₀), where 3^c 2^s = `towerDeg` s and φ is
 Euler's totient function. -/
 lemma Parameters.card_infinitePlace_E s : numInfPlaces (P.E s) =
-  towerDeg s * P.N₀.totient := by simp [mul_comm, card_congr (placeMulEquiv ..).1,
+  towerDeg s * P.N₀.totient := by simp [mul_comm, card_congr (placeMulEquiv ..).toEquiv,
   ← natDegree_cyclotomic _ ℂ, ← expand_towerDeg_cyclotomic, natDegree_expand]
 
 /-- Exactly N₁/N₀ = 3^c 2^s = `towerDeg` s infinite places of E, read as elements of (ℤ/N₁)^×,
@@ -207,7 +211,7 @@ lemma Parameters.phi_mul v v' x : Φ (v * v') x = Φ v (P.galOfPlace s v' x) := 
     ne])
 
 lemma Parameters.galOfPlace_zeta v : P.galOfPlace s v (P.ζ s) =
-  P.ζ s ^ (P.placeClass dvd_rfl v).1.val := by
+  P.ζ s ^ (P.placeClass dvd_rfl v).val.val := by
   simpa [placeClass, placeMulEquiv, ζ] using
     autEquivPow_spec (P.E s) (P.irreducible_cyclotomic s) (P.galOfPlace s v)
 
@@ -219,7 +223,7 @@ lemma Parameters.placeOfInt_pow i : P.placeOfInt s ν ^ i =
   P.placeOfInt s (ν ^ i) := by cases i <;> simp [placeOfInt, ← map_pow]; rfl
 
 lemma Parameters.placeClass_placeOfInt (h : IsCoprime ν P.N₀) {m d} :
-  (@placeClass P s m d (P.placeOfInt s ν)).1 = ν := by
+  (@placeClass P s m d (P.placeOfInt s ν)).val = ν := by
   simp (disch := grind [Parameters, h.symm.of_isCoprime_of_dvd_left]) [placeClass, placeOfInt,
     unitsMap_val, towerDeg, isUnit_intCast_iff_isCoprime, mul_left_iff, IsCoprime.pow_left, h.symm]
 
@@ -232,7 +236,7 @@ lemma Parameters.galOfPlace_placeOfInt_zeta (h : IsCoprime ν P.N₀) :
 
 /-- No power dⁿ, n ≥ 0, is congruent to −1 modulo N₀. -/
 lemma Parameters.pow_d_ne_neg_one n : (P.d : ZMod P.N₀) ^ n ≠ -1 := by
-  obtain ⟨⟨⟩⟩ := P.4.odd_iff.2 (by grind [lt_d]), P.5
+  obtain ⟨⟨⟩⟩ := P.d_prime.odd_iff.2 (by grind [lt_d]), P.d_congr
   simp_all [← natCast_eq_zero_iff]
   induction n using Nat.twoStepInduction <;> grind
 
@@ -260,7 +264,8 @@ variable {P s} {y : Parameters.E P s}
 unity ζ. -/
 lemma Parameters.exists_zeta_pow_eq (h : IsOfFinOrder y) : ∃ k < P.N₁ s, ζ P s ^ k = y :=
   isPrimitiveRoot_zeta.eq_pow_of_pow_eq_one (by_contra (by grind [lt_d, by
-  simpa [finrank_eq_two_mul_card_infinitePlace, Fintype.card_congr (placeMulEquiv ..).1, NeZero.pos,
+  simpa [finrank_eq_two_mul_card_infinitePlace, Fintype.card_congr (placeMulEquiv ..).toEquiv,
+      NeZero.pos,
     d_prime, Nat.totient_prime] using totient_mul_totient_le_finrank _ _ (coprime_N₁_d ..)
     isPrimitiveRoot_zeta <| .iff_orderOf.2 <| orderOf_eq_prime (pow_mul y .. ▸
     orderOf_dvd_iff_pow_eq_one.1 ((IsCyclotomicExtension.Rat.torsionOrder_eq.trans
@@ -314,7 +319,8 @@ lemma star_c₀InE P s :
   star (c₀InE P s) = 1 - P.c₀InE s := by grind [by simpa using @star_sqrtNegDInE P s]
 
 instance : StablyUnram (P.E s) := ⟨_,
-  isPrimitiveRoot_zeta.pow one_le (Nat.div_mul_cancel (by grw [N₁, ← P.3, towerDeg]; grind)).symm⟩
+  isPrimitiveRoot_zeta.pow one_le (Nat.div_mul_cancel (by
+  grw [N₁, ← P.dvd_N₀, towerDeg]; grind)).symm⟩
 
 /-- Let z ∈ 𝓞_E be a primitive N₁-th root of unity and y the derivative of the N₁-th cyclotomic
 polynomial at z. Then y divides N₁, y generates the different of E/K, and 𝓞_E = 𝓞_K[z]. -/
@@ -335,7 +341,8 @@ lemma relDifferent_spec (hz :
       top_mul, ← eval_map_algebraMap, algebraMap_int_eq, ← derivative_map, map_cyclotomic,
       derivative_pow, Nat.cast_mul, map_mul, map_natCast, mul_assoc, derivative_X,
       mul_one, derivative_one, sub_zero, eval_mul, eval_natCast, eval_pow, eval_X, ne_eq, ne,
-      not_false_eq_true, pow_sub_one_mul, hz.1, derivative_mul, eval_add, zero_mul, add_zero,
+      not_false_eq_true, pow_sub_one_mul, hz.pow_eq_one, derivative_mul, eval_add, zero_mul,
+      add_zero,
       dvd_mul_right, sqrtNegDInE, map_sub, map_ofNat, map_one, different_eq_span_and_adjoin_c₀,
       map_span, Set.image_singleton, ← eval_map_apply, isCoprime_span_singleton_iff,
       dvd_span_singleton, mem_span_singleton] <;> trivial

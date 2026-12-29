@@ -24,7 +24,7 @@ open Fintype (card)
 variable {R C ι} [Fintype R] [Fintype C] [Fintype ι] {ε ε' l l'} {T : @FockDualPair R C ε ε' ι}
   (hm : IsMatch T l l')
 
-@[local grind .] lemma int_unit_val_eq_one_or_neg_one (x : ℤˣ) : x.1 = 1 ∨ x.1 = -1 :=
+@[local grind .] lemma int_unit_val_eq_one_or_neg_one (x : ℤˣ) : x.val = 1 ∨ x.val = -1 :=
   Int.isUnit_iff.1 x.isUnit
 
 open MvPolynomial Finset InnerProductSpace ComplexOrder Fischer Int Units FockDualPair
@@ -88,7 +88,7 @@ omit [Fintype ι] in
 
 include hm
 
-lemma IsMatch.hasLargeGap {A} (h : A ≤ card ι := by simp) : l.HasLargeGap A := hm.1.mono (by
+lemma IsMatch.hasLargeGap {A} (h : A ≤ card ι := by simp) : l.HasLargeGap A := hm.gap.mono (by
   grw [gapThreshold, h, ← Fintype.card_congr T.varEquiv]; norm_cast; simp; cases card C <;> lia)
 
 section
@@ -100,7 +100,7 @@ lemma IsMatch.sum_cols_le_sum_rows (F : R → ℤ) (G : C → ℤ) (e : (∀ r c
   ∀ c, |T.swap.centredParam l' c| < card C - card R → G c ≤ 0) : ∑ c, G c ≤ ∑ r, F r := by
   trans ∑ r, ∑ c, ite (T.IsMatchedPair l l' r c) (F r) 0
   focus rw [sum_comm]
-  all_goals gcongr; obtain ⟨⟨⟩⟩ := (by first | apply hm.3 ‹_› | apply hm.4 ‹_›) <;>
+  all_goals gcongr; obtain ⟨⟨⟩⟩ := (by first | apply hm.left ‹_› | apply hm.right ‹_›) <;>
     (try rw [sum_eq_single ‹_›]) <;> grind [IsMatch, HasGap, sum_eq_zero]
 
 /-- Let λ, λ' match, for groups of ranks n, n'. If ξ_r = −ξ'_c, where ξ_r = λ_r − γ + n'/2 and
@@ -110,12 +110,12 @@ lemma IsMatch.lowestKType_sub_vacuumWeight_eq_neg {r c} (e : T.IsMatchedPair l l
   c := by have k s := (by simpa [← mul_sum, -pairSign] using hm.sum_cols_le_sum_rows (fun j ↦
   s * (T.swap.varSign (c, j) - ε r * ε j * (l j - l r).sign)) (fun d ↦ s * (ε' c * ε' d * (l' d - l'
   c).sign - T.varSign (r, d))) (by refine ⟨?_, ?_, ?_⟩ <;> grind [pairSign, val_mul,
-  Units.val_neg])); grind [k 1, k (-1), IsMatch, hm.2.two_mul_lowestKType_sub_vacuumWeight (T :=
+  Units.val_neg])); grind [k 1, k (-1), IsMatch, hm.gap'.two_mul_lowestKType_sub_vacuumWeight (T :=
     T.swap)]
 
 lemma IsMatch.sign_mul_lowestKType_sub_nonneg r (s : ℤˣ) (e :
   card C - card R < ↑s * T.centredParam l r) : 0 ≤ s * T.relWeight l r := by
-  have ⟨i, p, g⟩ := hm.1.mono (h' := card R) (mod_cast by cases card R <;> lia); norm_cast at g
+  have ⟨i, p, g⟩ := hm.gap.mono (h' := card R) (mod_cast by cases card R <;> lia); norm_cast at g
   let v j := (s * T.centredParam l j + card R - card C) / 2
   let S := Icc 0 (v r)
   have : #{j | v j ∈ S} ≤ #S := by apply card_le_card_of_injOn v <;> intro <;> grind
@@ -134,13 +134,13 @@ Known result: Theta correspondence of discrete series for real unitary dual pair
 harmonics. -/
 lemma IsMatch.unique {P Q} (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJointHarmonic l l' Q) :
     ∃ c : ℂ, P = c • Q := by
-  let f (x : ι → ℂ) := bind₁ (X + (.C <| x ·))
+  let f (x : ι → ℂ) := aeval (X + (.C <| x ·))
   let M := T.IsMatchedPair l l'; let x i : ℂ := ite (M.uncurry (T.varEquiv.symm i)) 1 0
   have hf P i : f x (pderiv i P) = pderiv i (f x P) := by
     induction P using induction_on <;> simp_all [f, apply_ite]
   have N F : T.IsPreJointHarmonic l l' F → (f x F).coeff 0 ≠ 0 := fun ⟨o, L', D, ⟨W, L⟩, D'⟩ h ↦ by
     have ⟨n, p, z⟩ := (f x F).support.exists_min_image (·.degree) (support_nonempty.2 fun k ↦ by
-      simpa [f, bind₁_bind₁, o] using congr(f (-x) $k))
+      simpa [f, comp_aeval_apply, o] using congr(f (-x) $k))
     have ⟨(r, c), k⟩ := (reindex_equiv T.varEquiv).2.1.1 (n.ne_iff.1 (by grind : n ≠ 0))
     obtain ⟨t, rfl⟩ := le_iff_exists_add'.1 (n.single_le_iff.2 k.pos)
     have K {κ S G} {a b : κ → ι} j (E : ∑ k ∈ S, X (a k) * pderiv (b k) F = G)
@@ -155,27 +155,30 @@ lemma IsMatch.unique {P Q} (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJoint
         mul_one, mul_zero, neg_add_rev, neg_inj, Equiv.symm_trans, Equiv.prodComm_symm,
         Equiv.coe_trans, Equiv.coe_prodComm, Equiv.trans_apply, Equiv.prodComm_apply,
         Prod.swap_prod_mk, true_and, Nat.succ_eq_add_one, zero_add, mem_support_iff, map_add,
-        Finsupp.degree_single, Order.add_one_le_iff, Finsupp.coe_add, Pi.add_apply,
-        Finsupp.single_eq_same, Finsupp.coe_zero, Pi.zero_apply, Nat.add_eq_zero_iff,
-        one_ne_zero, and_false, not_false_eq_true, ← E, map_sum, map_mul, bind₁_X_right, add_mul,
-        AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_add, Finsupp.coe_finsetSum,
+        Finsupp.degree_single, Order.add_one_le_iff, FunLike.coe_add, Pi.add_apply,
+        Finsupp.single_eq_same, FunLike.coe_zero, Pi.zero_apply, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false, not_false_eq_true, ← E, map_sum, map_mul, aeval_X, add_mul,
+        AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_add, FunLike.coe_sum,
         coeff_X_mul', Finsupp.mem_support_iff, ite_not, coeff_C_mul, f] at *
       rw [sum_eq_single j] at k' <;> grind
         [coeff_pderiv, Finsupp.degree_single, t.sub_add_single_one_cancel, Nat.cast_add_one_ne_zero]
-    let s := T.varSign (r, c); have V s := (polarisation_eq_of_isCompactPrimitive hm.1.1 L D' r s).2
+    let s := T.varSign (r, c); have V s :=
+        (polarisation_eq_of_isCompactPrimitive hm.gap.injective L D' r s).2
       (W r) ∘ hm.sign_mul_lowestKType_sub_nonneg r s
     have : _ ∧ _ ∧ _ ∧ _ := ⟨fun d ↦
-      (K r <| (polarisation_eq_of_isCompactPrimitive hm.2.1 L' (by rwa [swap_swap]) d
-      (-s)).1 c · ·), fun a ↦ (K c <| (polarisation_eq_of_isCompactPrimitive hm.1.1 L D' a s).1
+      (K r <| (polarisation_eq_of_isCompactPrimitive hm.gap'.injective L' (by rwa [swap_swap]) d
+      (-s)).1 c · ·),
+      fun a ↦ (K c <| (polarisation_eq_of_isCompactPrimitive hm.gap.injective L D' a s).1
       r · ·), (K c <| V s · |>.1), fun g ↦ congr((f x $((V (-s) g).2 c (by simp [s]))).coeff t)⟩
     simp only [Units.val_neg, neg_mul, neg_lt_neg_iff, pairSign.eq_1, neg_inj, mem_filter,
       mem_univ, true_and, Equiv.trans_apply, Equiv.prodComm_apply, Prod.swap_prod_mk,
       Equiv.symm_apply_apply, Function.uncurry_apply_pair, ne_eq, ite_eq_right_iff, one_ne_zero,
       imp_false, Decidable.not_not, not_true_eq_false, not_and, not_forall, centredParam, hf,
-      coeff_pderiv, map_zero, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply,
+      coeff_pderiv, map_zero, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply,
       mul_eq_zero, mem_support_iff.1 p, false_or, x] at this
     clear * - this hm
-    cases hm.3 r <;> grind [pairSign, hm.4 c, val_mul, Units.ext, hm.1.1, hm.2.1]
+    cases hm.left r <;> grind [pairSign, hm.right c, val_mul, Units.ext, hm.gap.injective,
+        hm.gap'.injective]
   use (f x P).coeff 0 / (f x Q).coeff 0, by_contra (N _ ⟨sub_ne_zero.2 ·, by
     simp_all [IsPreJointHarmonic, smul_sub, smul_comm (_ / _), -fockLaplacian]⟩ (by simp [*]))
 

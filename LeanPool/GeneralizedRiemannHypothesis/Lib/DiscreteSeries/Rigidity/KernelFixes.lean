@@ -41,7 +41,7 @@ noncomputable def integratedRep := strongIntegral volume fun g ↦ f g • π g
 variable {π f} [Nonempty n] {M Y W} [AddCommGroup M] [Module ℂ M] {B ι v c} {ρ : GlModule n M}
   (hg : l.HasLargeGap A) (hu : IsUnitaryRep A π B) (hd : IsDerivedAction π ι ρ) [MeasurableSpace W]
   {ν : Measure W} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [CompleteSpace Y] (hf :
-  Integrable fun g ↦ f g * ‖g.1.1‖ ^ A) (hv : l.IsKHighest ρ l.lowestKType v) (hc :
+  Integrable fun g ↦ f g * ‖g.val.val‖ ^ A) (hv : l.IsKHighest ρ l.lowestKType v) (hc :
   ι (ρ.casimirK 1 v) = ofReal c • ι v) (hl : l.casimirValue ≤ c)
 attribute [local fun_prop] IsUnitaryRep.continuous
 
@@ -57,13 +57,13 @@ every continuous linear functional φ. -/
 lemma HCParam.IsKHighest.integral_conj_weightMinors_smul {h} {ν : HCParam ε} (hx :
   l.IsKHighest ρ ν v) [hg : l.HasGap h] (hν : IsKDominant ε (-l) ν) (φ :
   _ →L[ℂ] ℂ) : ∫ k, conj (weightMinors ν k) * φ (π k (ι v)) ∂haarK ε = ν.kTypeNormSq * φ (ι v) := by
-  simpa [mul_comm] using (isHolOfWeight_coeffMap hg.neg.1 (fun _ ↦ by simpa) (fun _ ↦
-    hd.isCoeffMap φ) (.mkPiAlgebra ..)).integral_mul_conj_weightMinors hg.neg.1 hν
+  simpa [mul_comm] using (isHolOfWeight_coeffMap hg.neg.injective (fun _ ↦ by simpa) (fun _ ↦
+    hd.isCoeffMap φ) (.mkPiAlgebra ..)).integral_mul_conj_weightMinors hg.neg.injective hν
 
 include hu hf in
 lemma integrable_smul_rep x : Integrable fun g ↦ f g • π g x := by simpa [Pi.smul_def', smul_smul]
-  using (hf.smul_bdd (_ * ‖x‖) (f := fun g ↦ (‖g.1.1‖ ^ A : ℂ)⁻¹ • π g x) (by fun_prop)
-  (.of_forall fun g ↦ by grw [norm_smul, (π g).le_opNorm, hu.5.choose_spec]; simp [field]))
+  using (hf.smul_bdd (_ * ‖x‖) (f := fun g ↦ (‖g.val.val‖ ^ A : ℂ)⁻¹ • π g x) (by fun_prop)
+  (.of_forall fun g ↦ by grw [norm_smul, (π g).le_opNorm, hu.growth.choose_spec]; simp [field]))
 
 variable [CompleteSpace X]
 
@@ -90,7 +90,7 @@ lemma HCParam.HasLargeGap.isIdempotentKernel_dsKernel : IsIdempotentKernel l.dsK
 /-- For n ≥ 1 and l = 2λ of gap 500n³ + A, some smooth compactly supported α on U(diag ε) has ∫
 α(x⁻¹) e_λ(x⁻¹g) dx = e_λ(g) for all g. -/
 lemma HCParam.HasLargeGap.exists_bump_conv_dsKernel : ∃ α : Bumps ε, ∀ g, ∫ x,
-  α.1.1 x⁻¹ * l.dsKernel (x⁻¹ * g) = l.dsKernel g := (exists_smear_dsCoeffSmooth_eq hg
+  α.val.val x⁻¹ * l.dsKernel (x⁻¹ * g) = l.dsKernel g := (exists_smear_dsCoeffSmooth_eq hg
   l.dsGenerator).imp fun _ e ↦ (by simpa [↓← dsCoeff_inv, mul_left_comm] using congr($e ·⁻¹))
 
 include hu hd
@@ -104,7 +104,7 @@ lemma exists_integration_by_parts : ∃ P : _ →ₗ[ℂ] _, integratedRep π l.
   let P : (-l).DsModule →ₗ[ℂ] _ := by use! (integratedRep π ·.1) <;> simp [DFunLike.ext_iff,
     integratedRep, i, add_smul, mul_smul, Integrable.fun_smul]
   have k Y (f : (-l).DsModule) v := by simpa [i, add_eq_zero_iff_eq_neg, -map_mul, integral_sub,
-    (i ..).comp_mul_right, integral_mul_right_eq_self fun g ↦ f.1.1 g • π g (ι v)] using
+    (i ..).comp_mul_right, integral_mul_right_eq_self fun g ↦ f.val.val g • π g (ι v)] using
     ((integral_skew_product (map_mul_right_eq_self _ <|
     expU <| · • Y) (((i ..).add (i ((-l).dsAction Y f) _)).comp_snd _)).2.symm
     |>.trans (congrArg _ (funext fun g ↦ (intervalIntegral.integral_of_le zero_le_one).symm.trans
@@ -134,8 +134,8 @@ lemma integratedRep_eq_zero_of_notMem_rootCone {ν} (hv : l.IsKHighest ρ ν v) 
   by_contra p; choose _ _ _ _ e u using hu.exists_innerProductSpace
   have hν : IsKDominant ε (-l) ν :=
     fun a b _ _ ↦ have := hd.form_E_eq_sign_mul hu b a v _ ▸ e .. ▸ inner_self_nonneg
-    by simp_all [ρ.apply_apply_eq_swap_add_bracket, IsKHighest, hu.4 (ι v) (by grind)]
-  absurd hu.4 _ p; rw [map_integratedRep hu hg.integrable_norm_pow_smul_dsKernel,
+    by simp_all [ρ.apply_apply_eq_swap_add_bracket, IsKHighest, hu.pos (ι v) (by grind)]
+  absurd hu.pos _ p; rw [map_integratedRep hu hg.integrable_norm_pow_smul_dsKernel,
     ← integral_inv_eq_self]
   rcases (hv.integral_conj_weightMinors_smul hu hd hν <| B ·),
     (integral_conj_weightMinors_mul_dsCoeff hg y · hν (.inr q) |>.trans
@@ -146,15 +146,16 @@ lemma integratedRep_eq_zero_of_notMem_rootCone {ν} (hv : l.IsKHighest ρ ν v) 
     (.of ⟨_, fun g ↦ by grw [← e, norm_inner_le_norm, u]⟩)).elim (·.symm.trans)
   simp_all [↓dsCoeff_inv, hu.form_apply_eq_form_inv_apply, ← real_smul]
 
-include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.1.1.PosDef →
+include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.val.val.PosDef →
     0 < B (ι v) (π z (ι v))) : 0 < (B (ι v) (integratedRep π l.dsKernel (ι v))).re := by
   have hR w g := hv.integral_conj_weightMinors_smul hu hd hg.isKDominant_lowestKType (B w ∘L π g)
   have hL w := congr(conj $(by simpa [hu.form_apply_eq_form_inv_apply] using hR w 1))
   have hL' := hL
   simp only [← integral_conj, RingHom.map_mul, conj_weightMinors,
-    conjTranspose_conjTranspose, hu.3, conj_ofReal] at hL'
+    conjTranspose_conjTranspose, hu.conj_symm, conj_ofReal] at hL'
   clear hL
-  refine (integral_skew_product (fun q ↦ ((measurePreserving_mul_right _ q.2).mul_left _ q.1⁻¹).2)
+  refine (integral_skew_product (fun q ↦
+      ((measurePreserving_mul_right _ q.2).mul_left _ q.1⁻¹).map_eq)
     (((B (ι v)).integrable_comp (integrable_smul_rep hu hg.integrable_norm_pow_smul_dsKernel
     (ι v))).comp_snd ((haarK ε).prod (haarK ε)))).elim (re_integral_pos · (fun g ↦
     ?_) |>.trans_eq <| by simp [↓·, map_integratedRep hu hg.integrable_norm_pow_smul_dsKernel])
@@ -169,8 +170,8 @@ include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.1.1.PosDef →
   on_goal 1 => refine re_integral_pos (.integral_prod_right ?j) fun u ↦ (pos_iff.1 ?_).1
   · rw [← integral_mul_left_eq_self _ (κ * u, u), integral_prod_symm _ ?integrable]
     · suffices normalized : 0 < (weightMinors (-paramAddRho l)
-          (u.1.1.1⁻¹ * (z.1.1 * u.1.1.1)))⁻¹ *
-          ∫ k : maxCompactU ε, weightMinors l.lowestKType k.1.1.1⁻¹ *
+          (u.val.val.val⁻¹ * (z.val.val * u.val.val.val)))⁻¹ *
+          ∫ k : maxCompactU ε, weightMinors l.lowestKType k.val.val.val⁻¹ *
             B (ι v) (π (u : USign ε)⁻¹ (π z (π u (π k (ι v))))) ∂haarK ε by
         simpa [← maxCompactU.coe_inv, mul_left_comm (weightMinors _ (Units.val _)),
           mul_left_comm _ (ofReal _), hL'] using normalized
@@ -195,7 +196,8 @@ private lemma unitaryCasimir_product {H₁ H₂ : Type*} [NormedAddCommGroup H�
       (∀ (Y : Matrix n n ℂ) (w : WithLp 2 (H₁ × H₂)),
         P Y w = toLp 2 (ρ₁ Y w.fst, ρ₂ Y w.snd)) ∧ IsUnitaryCasimirGe l P := by
   let P : GlModule n (WithLp 2 (H₁ × H₂)) :=
-    GlModule.mk ((WithLp.linearEquiv 2 ..).symm.conj.1 ∘ₗ .prodMapLinear .. ∘ₗ ρ₁.ρ.prod ρ₂.ρ)
+    GlModule.mk ((WithLp.linearEquiv 2 ..).symm.conj.toLinearMap ∘ₗ .prodMapLinear .. ∘ₗ ρ₁.ρ.prod
+        ρ₂.ρ)
       (by simp [DFunLike.ext_iff, map_bracket, WithLp.ext_iff])
   have p (Y : Matrix n n ℂ) (w : WithLp 2 (H₁ × H₂)) :
       P Y w = toLp 2 (ρ₁ Y w.fst, ρ₂ Y w.snd) := rfl
@@ -255,13 +257,14 @@ Known result: Lowest K-type and Casimir value determine a discrete series coeffi
 vectors. -/
 lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v) * l.dsCoeff g := by
   obtain ⟨⟨H, _, _, j, f, U⟩⟩ := hu.exists_innerProductSpace, hd.form_E_eq_sign_mul hu; let x :=
-    (j.1 ∘ₗ ι).rangeRestrict v
-  have ⟨σ, q⟩ := ρ.onRange (j.1 ∘ₗ ι) fun X v h ↦
+    (j.toLinearMap ∘ₗ ι).rangeRestrict v
+  have ⟨σ, q⟩ := ρ.onRange (j.toLinearMap ∘ₗ ι) fun X v h ↦
     inner_self_eq_zero (𝕜 := ℂ).1 (by nth_rw 1 [apply_eq_sum]; simp_all)
   have generatedApply X y : σ.generatedBy x X y = ⟨_, _⟩ := rfl
   obtain ⟨⟨_, normGenerator, b⟩⟩ := hg.isUnitaryCasimirGe_dsAction, isKHighest_dsGenerator hg,
     (⟨fun a b ⟨⟨_, v, rfl⟩, _⟩ ⟨⟨_, w, rfl⟩, _⟩ ↦ by
-        simp only [generatedApply, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+        simp only [generatedApply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+            Function.comp_apply,
           ClosedSubmodule.coe_inner, Units.val_mul, Int.cast_mul, mul_assoc]
         erw [q, q]
         simp [*], by
@@ -270,19 +273,19 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
   obtain ⟨P, p, I⟩ := unitaryCasimir_product
     ‹IsUnitaryCasimirGe l (σ.generatedBy x)› ‹IsUnitaryCasimirGe l l.dsAction›
   let generator : σ.filtration 1 x 0 := ⟨x, self_mem_filtration⟩
-  let image := (j.1 ∘ₗ ι).rangeRestrict
-  have act (Y : Matrix n n ℂ) : ((σ.generatedBy x) Y generator).1 = image (ρ Y v) := q _ _
+  let image := (j.toLinearMap ∘ₗ ι).rangeRestrict
+  have act (Y : Matrix n n ℂ) : ((σ.generatedBy x) Y generator).val = image (ρ Y v) := q _ _
   have highest : l.IsKHighest (σ.generatedBy x) l.lowestKType generator := by
     constructor
     · intro i
       apply Subtype.ext
-      change ((σ.generatedBy x) (Matrix.single i i 1) generator).1 =
+      change ((σ.generatedBy x) (Matrix.single i i 1) generator).val =
         (l.lowestKType i : ℂ) • image v
       rw [act, hv.1 i]
       exact map_smul image _ _
     · intro i j hsign horder
       apply Subtype.ext
-      change ((σ.generatedBy x) (Matrix.single i j 1) generator).1 = (0 : _)
+      change ((σ.generatedBy x) (Matrix.single i j 1) generator).val = (0 : _)
       rw [act, hv.2 i j hsign horder, map_zero]
   let vector (t : ℂ) : WithLp 2 (σ.filtration 1 x 0 × l.DsModule) :=
     toLp 2 (generator, t • l.dsGenerator)
@@ -302,7 +305,7 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
     rintro g Y ⟨⟨⟨_, u, rfl⟩, membership⟩, w⟩ t
     simp only [value, p, WithLp.toLp_fst, WithLp.toLp_snd, generatedApply]
     refine .sub ?_ (.const_mul _ (hasDerivAt_rightDeriv_expU w.val g Y t))
-    have projected : j.symm (σ Y (image u)).1 = ι (ρ Y u) := by
+    have projected : j.symm (σ Y (image u)).val = ι (ρ Y u) := by
       rw [show σ Y (image u) = image (ρ Y u) from q Y u]
       exact j.symm_apply_apply _
     erw [projected]
@@ -343,9 +346,9 @@ vectors. -/
 lemma integratedRep_fix_of_isKHighest (hr : ∀ g, ∫ y, f y * l.dsKernel (y⁻¹ * g) = l.dsKernel g) :
   integratedRep π f (ι v) = ι v := by
   by_contra k; rcases coeff_eq_dsCoeff_of_isKHighest hg hu hd hv hc hl, hr 1,
-    hu.4 _ (sub_ne_zero.2 k)
+    hu.pos _ (sub_ne_zero.2 k)
   simp_all [by simpa using dsCoeff_inv hg, map_integratedRep hu, hu.form_apply_eq_form_inv_apply _
-    (π _ _), rep_apply_apply, -map_mul, ← hu.3 _ ((_ : X →L[ℂ] X) _), mul_left_comm (f _)]
+    (π _ _), rep_apply_apply, -map_mul, ← hu.conj_symm _ ((_ : X →L[ℂ] X) _), mul_left_comm (f _)]
 
 /-- Rigidity: let ρ differentiate π (`IsUnitaryRep`) along ι, l = 2λ have gap 500n³ + A, v be
 K-highest of weight Λ, and ι(Ωv) = c·ιv for the full Casimir Ω. If c ≥ c(λ) and ιv ≠ 0, then

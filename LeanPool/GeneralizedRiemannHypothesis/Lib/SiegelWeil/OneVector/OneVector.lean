@@ -98,7 +98,7 @@ private lemma oneVector_normalize_scalar {a : ℝ} (ha : 0 < a) {b : ℂ} (hb : 
 private noncomputable def oneVector_shearSplitting {E : Type} [Field E] [CMType E] [WeilData E]
     (a : maximalRealSubfield E) : (hypSpace E Unit).Splitting (stdSpace E Empty) Unit := by
   let D := hyperbolicSplitting E Unit
-  use D.l + (j⁻¹ * a.1) • D.k, D.k, 0 <;>
+  use D.l + (j⁻¹ * a.val) • D.k, D.k, 0 <;>
     simp [D, ← ext_iff, mem_maximalRealSubfield_iff_star_eq.1]
 
 private lemma oneVector_lagrangian_of_notMem_shear {E : Type} [Field E] [CMType E] [WeilData E]
@@ -113,9 +113,10 @@ private lemma oneVector_lagrangian_of_notMem_shear {E : Type} [Field E] [CMType 
   apply hL
   have realSlope : j * y (.inr ()) / y (.inl ()) ∈ maximalRealSubfield E :=
     mem_maximalRealSubfield_iff_star_eq.2 (by
-      simpa [mulVec, nonzero, dotProduct, field, add_eq_zero_iff_neg_eq] using (L.2 y).1 hy y hy)
+      simpa [mulVec, nonzero, dotProduct, field, add_eq_zero_iff_neg_eq] using (L.property y).1 hy y
+          hy)
   refine ⟨⟨_, realSlope⟩, eq_of_le fun _ ↦ forall_exists_index.2 fun t e ↦ ?_⟩
-  convert L.1.smul_mem (t () / y (.inl ())) hy
+  convert L.val.smul_mem (t () / y (.inl ())) hy
   simp [← e, oneVector_shearSplitting, hyperbolicSplitting, field]
 
 private lemma oneVector_coset_mem {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype κ]
@@ -125,9 +126,9 @@ private lemma oneVector_coset_mem {E κ : Type} [Field E] [CMType E] [WeilData E
     cosetIndicator Set.univ u z ∈
       Submodule.comap
         (LinearMap.pi fun x ↦ γ (xᵀ ()) • LinearMap.proj fun i ↦ (x i ()).2)
-        (LinearMap.pi fun x ↦ (mixedValue (stdSpace E κ) D x).1).range := by
+        (LinearMap.pi fun x ↦ (mixedValue (stdSpace E κ) D x).toLinearMap).range := by
   intro γ D
-  have ⟨t, _⟩ : IsUnit ((fun w ↦ √(2 * π * (Φ w j).im)⁻¹, (WeilData.α * u⁻¹).1) : 𝔸 E) := by
+  have ⟨t, _⟩ : IsUnit ((fun w ↦ √(2 * π * (Φ w j).im)⁻¹, (WeilData.α * u⁻¹).val) : 𝔸 E) := by
     simp [Prod.isUnit_iff, Pi.isUnit_iff, ne_of_gt]
   let D := D.homSource (stdSpace E κ)
   choose g c h using (D.exists_isAdapted_and_frame_eq (star t • 1)).imp fun _ ↦
@@ -135,7 +136,8 @@ private lemma oneVector_coset_mem {E κ : Type} [Field E] [CMType E] [WeilData E
   use c⁻¹ • ϱ _ (D.lAdelic *ᵥ (0, -z ·.1)) (ω _ g (vacElem _)); ext x
   simp [x.one_mul ▸ sourceTerm_eq_mixedTerm _ (stdSpace ..) x, D, *,
     vacElem_apply_eq_prod_lineTheta, γ, vacuumFn, GRH.mem_integralBox, matToVec,
-    apply_ite norm, mul_assoc, sub_eq_add_neg, mul_pow, ne_of_gt, ← ofReal_pow, ← Real.exp_nat_mul,
+    apply_ite norm, mul_assoc, sub_eq_add_neg, mul_pow, ne_of_gt, ← ofReal_pow, ←
+        Real.exp_natCast_mul,
     dotProduct, @sum_comm _ _ κ, sum_prod_type, Unique.forall_iff]
   split <;> simp
 
@@ -147,8 +149,8 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
   (hk : 3 ≤ card κ) (K : Subgroup (Gf E κ)) [ho : IsLevel K] (Φ₀ : LocallyConstant _ NNReal)
   (hi : ∀ k ∈ K, ∀ x, Φ₀ (↑k *ᵥ x) = Φ₀ x) (b : HasCompactSupport Φ₀) {α : E} (hα : star α = α)
   (hα' : ∀ v, 0 < (Φ v α).re) : let F (z : selfAdjoint _) := ∫ x,
-    (ψf E ((2⁻¹ : E) * (z.1 * (star x ⬝ᵥ x - α))) : ℂ) ∂volume.withDensity (Φ₀ ·)
-  let σ (h : Gf E κ) x := if star x ⬝ᵥ x = α then Φ₀ (h⁻¹.1.1 *ᵥ (x ·)) else 0
+    (ψf E ((2⁻¹ : E) * (z.val * (star x ⬝ᵥ x - α))) : ℂ) ∂volume.withDensity (Φ₀ ·)
+  let σ (h : Gf E κ) x := if star x ⬝ᵥ x = α then Φ₀ (h⁻¹.val.val *ᵥ (x ·)) else 0
   (∀ h, Summable (σ h)) ∧ ((classSum stdRatPoints K fun h ↦ ↑(tsum (σ h)) : ℝ) : ℂ) =
   (classSum stdRatPoints K 1 * √√|NumberField.discr E| *
   ∏ v, π ^ card κ / (card κ - 1)! * (Φ v α).re ^ (card κ - 1) : ℝ) * ∫ z, F z := by
@@ -156,7 +158,8 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
     hyperbolicSplitting E Unit
   have schwartz : IsSchwartzBruhat (Set.univ : Set (FinPlace E))
       (fun x : κ → 𝔸f E ↦ (Φ₀ x : ℂ)) :=
-    ⟨by simp, Φ₀.2.comp (fun t : NNReal ↦ (t : ℂ)), closure (Function.support Φ₀), b,
+    ⟨by simp, Φ₀.isLocallyConstant.comp (fun t : NNReal ↦ (t : ℂ)), closure (Function.support Φ₀),
+        b,
       fun x hx ↦ by simpa using (subset_closure (show x ∈ Function.support Φ₀ by simpa using hx))⟩
   have ⟨f, hf⟩ := schwartz.mem_of_cosets
     (.comap (.pi fun x ↦ γ (xᵀ ()) • .proj (x · () |>.2))
@@ -165,27 +168,29 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
   swap
   · exact oneVector_coset_mem u z
   let R := maximalRealSubfield E
-  let p (x : (_ → ℝ) × selfAdjoint _) : 𝔸 E := ((x.1 ·), x.2.1)
-  let r (x : selfAdjoint (𝔸 E)) : _ × selfAdjoint _ := ((x.1.1 · |>.re), ⟨_, congr($(x.2).2)⟩)
-  have Z x z : p (r x + z) = x + p z := by ext <;> simp [p, r, conj_eq_iff_re.1 congr($(x.2).1 _)]
+  let p (x : (_ → ℝ) × selfAdjoint _) : 𝔸 E := ((x.1 ·), x.2.val)
+  let r (x : selfAdjoint (𝔸 E)) : _ × selfAdjoint _ := ((x.1.1 · |>.re),
+      ⟨_, congr($(x.property).2)⟩)
+  have Z x z : p (r x + z) = x + p z := by
+      ext <;> simp [p, r, conj_eq_iff_re.1 congr($(x.property).1 _)]
   let ι : R →+ _ := .mk' (r ⟨toAdele ·, (star_toAdele _).trans (by simp [star])⟩) (by simp [r])
   choose Ω hΩ b v u using exists_fundDomain_prod ι (codifferent E 1) (.mk0 (differentIdeal ℤ
     (𝓞 R))⁻¹ (by simp)) (fun a ↦ by
     suffices (∀ d ∈ Ideal.map (algebraMap (𝓞 R) (𝓞 E)) (differentIdeal ℤ (𝓞 R)),
-        ((d : E) : 𝔸f E) * (ι a).2.1 ∈ Ô E) ↔
+        ((d : E) : 𝔸f E) * (ι a).2.val ∈ Ô E) ↔
         ∀ d ∈ differentIdeal ℤ (𝓞 R),
           ((algebraMap R E (algebraMap (𝓞 R) R d) : E) : 𝔸f E) *
             ((algebraMap R E a : E) : 𝔸f E) ∈ Ô E by
       simpa [mem_inv_iff, ← algebraMap_mem_Ô, forall_ψf_mul_eq_one, mul_comm a,
         ← @IsIntegralClosure.isIntegral_iff _ ℤ, ← isIntegral_algebraMap_iff (A := R) (B := E), R,
-        mul_comm (ι a).2.1, codifferent,
+        mul_comm (ι a).2.val, codifferent,
         differentIdeal_eq_differentIdeal_mul_differentIdeal ℤ (𝓞 R) (𝓞 E)] using this
     exact Ideal.map_le_iff_le_comap (K := (Subalgebra.toSubmodule ⟨_, @coe_mem_Ô E _ _⟩).comap
-      (.toSpanSingleton ..))) (fun z ↦ (exists_sub_mem_Ô (stdLattice.traceOneAdele * z.1)).imp' _
+      (.toSpanSingleton ..))) (fun z ↦ (exists_sub_mem_Ô (stdLattice.traceOneAdele * z.val)).imp' _
     fun _ h _ ↦ ψf_of_mem ∘ mul_mem (by simpa [← add_mul, ← map_add, sub_add_sub_comm,
     ← trace_maximalReal_eq_add_star] using! add_mem h (star_mem_Ô h))) exists_mixedEquiv_maximalReal
   let s := ι.ofInjective (by simp [Injective, ι, r])
-  let D' (a : R) : type_of% D := by use D.l + (j⁻¹ * a.1) • D.k, D.k, 0 <;> simp [D,
+  let D' (a : R) : type_of% D := by use D.l + (j⁻¹ * a.val) • D.k, D.k, 0 <;> simp [D,
     ← ext_iff, mem_maximalRealSubfield_iff_star_eq.1]
   have i : Injective (lagrangian ∘ D') := fun _ _ h ↦ (h.ge ⟨1, rfl⟩).elim (by simp +contextual [D',
     D])
@@ -205,7 +210,7 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
           (∫ x : InfinitePlace E → ℂ, ∏ v, cexp
             (-(2 * π * Complex.I * q.1 v * ‖x v‖ ^ 2) + -‖x v‖ ^ 2)) ^ card κ *
           (∫ x : κ → 𝔸f E, Φ₀ x •
-            (ψf E ((2⁻¹ : E) * (q.2.1 * (star x ⬝ᵥ x - α))) : ℂ)) =
+            (ψf E ((2⁻¹ : E) * (q.2.val * (star x ⬝ᵥ x - α))) : ℂ)) =
         (lagrangian (D' β)).zeroTerm _ (o z) by
       simpa [q, P, G, F, ← integral_fintype_prod_volume_eq_prod,
         integral_withDensity_eq_integral_smul Φ₀.continuous.measurable] using this
@@ -217,10 +222,10 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
     congr with x
     convert N (s β +ᵥ z) x using 1
     · rw [N]
-      exact oneVector_integrand_factor α (s β +ᵥ z).1 (s β +ᵥ z).2.1 Φ₀ x
+      exact oneVector_integrand_factor α (s β +ᵥ z).1 (s β +ᵥ z).2.val Φ₀ x
     erw [← sourceTerm_eq_mixedTerm _ _ (replicateCol _ x), Matrix.one_mul, sourceTerm,
       ← zeroTerm_homSource_congr _ _ D.gram_kk rfl, ← sourceTerm_zero, sourceTerm_varrho,
-      Z, show kCoord (D' β).symm = D.kCoord + star (toAdele (j⁻¹ * β.1)) • D.lCoord by
+      Z, show kCoord (D' β).symm = D.kCoord + star (toAdele (j⁻¹ * β.val)) • D.lCoord by
       simp [kCoord, lCoord, lAdelic, kAdelic, D', D.l.map_add, D.k.map_smulₛₗ _ toAdele]]
     simp only [trace, univ_unique, PUnit.default_eq_unit, map_mul, star_mul', star_toAdele,
       star_inv₀, star_j, inv_neg, map_neg, neg_mul, neg_smul, Matrix.mul_add, Matrix.mul_neg,
@@ -272,7 +277,8 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
         fieldEq]
       apply oneVector_normalize_scalar _ (Complex.exp_ne_zero _)
       exact_mod_cast abs_pos.mpr (discr_ne_zero R)
-    contrapose q; refine sub_eq_zero.1 (isDualFamily_ratAdeles.6 _ fun t ↦ (right_eq_mul₀ q).1 ?_)
+    contrapose q; refine sub_eq_zero.1 (isDualFamily_ratAdeles.eq_zero_of_forall_eq_one _ fun t ↦
+        (right_eq_mul₀ q).1 ?_)
     erw [mul_smul_comm, ← integral_const_mul, e.setIntegral_eq (e.vadd_of_comm (r ⟨_, .add_star_self
       t⟩)), (measurePreserving_vadd ..).setIntegral_image_emb (measurableEmbedding_addLeft _),
       ← stdAddChar_half] <;> simp [hα, ι, Z, -map_sub, -map_mul, ← star_dotProduct, mul_comm _ t,
@@ -283,7 +289,8 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
   use (mod_cast X ⟨1, ·⟩ |>.summable)
   have Q (f : _ → ℝ) hΓ hf := (eq_inv_mul_iff_mul_eq₀ (by simp)).1
     ((stdSpace ..).integral_quotMeasure_eq_classSum (f := f) hΓ (by simp) K (hf ·)
-    (isLocallyConstant_of_eventually_mul ((ho.2.eventually_mem K.one_mem).mono hf)).continuous.snd')
+    (isLocallyConstant_of_eventually_mul ((ho.isOpen.eventually_mem K.one_mem).mono
+    hf)).continuous.snd')
   rw [← Q _ (fun _ ↦ by simpa only [← ofReal_inj, Y] using! (pairThetaKer ..).swap.theta_rat_mul _)
     (by simp +contextual [← mulVec_mulVec, σ, by simpa using (hi ·⁻¹)]), ← Q]
   · simp only [ofReal_mul, ofReal_natCast, ← integral_complex_ofReal, Y, Pi.one_apply,
@@ -293,7 +300,7 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
     rw [H, ← i.tsum_eq]
     · simp [g, ← hP, tsum_mul_left, ↓integral_prod_mul (∏ v, dcomp @G · v), G, mul_pow, P, *,
         ↓integral_fintype_prod_volume_eq_prod, ↓integral_cexp_neg_mul_sq_norm, division_def,
-        integral_fourierChar_mul_inv_pow, mul_left_comm (𝐞 _).1, ← Complex.exp_sum]
+        integral_fourierChar_mul_inv_pow, mul_left_comm (𝐞 _).val, ← Complex.exp_sum]
       field_simp (disch := simp)
     · refine support_subset_iff'.2 fun L outside ↦ ?_
       have equal : L = lagrangian D := oneVector_lagrangian_of_notMem_shear (E := E) outside

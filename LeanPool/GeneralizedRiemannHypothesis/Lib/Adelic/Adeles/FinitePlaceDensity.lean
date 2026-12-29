@@ -38,7 +38,7 @@ section
 variable {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) (μ : ℕ)
 
 /-- The ring of finite adeles of E that are integral at every place outside S. -/
-noncomputable def integralOff := ⨅ w ∉ S, (LocInt w).1.comap (evalAt w)
+noncomputable def integralOff := ⨅ w ∉ S, (LocInt w).toSubring.comap (evalAt w)
 
 /-- The diagonal ring homomorphism from E to the product of the completions E_w, w in S. -/
 noncomputable abbrev ratToPlaces := (evalPlaces S).comp (algebraMap E _)
@@ -117,7 +117,8 @@ variable {E : Type} [Field E] [CMType E] (S : Finset (FinPlace E)) (μ : ℕ)
 variable {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) [NumberField.IsCMField E]
   [h : S.StarStable] in
 noncomputable instance : StarRing (LocProd S) := starRingOfInvolution (.pi fun w ↦
-  (conjLoc (star_star _)).comp (evalRingHom _ (⟨_, h.1 _ w.2⟩ : S))) (evalPlaces_adeleOfLocal
+  (conjLoc (star_star _)).comp (evalRingHom _ (⟨_, h.out _ w.property⟩ : S)))
+      (evalPlaces_adeleOfLocal
   S · ▸ by simp [funext_iff, ← finAdele_star_apply, -evalPlaces_adeleOfLocal])
 
 @[simp] lemma star_evalPlaces x : star (evalPlaces S x) = evalPlaces S (star x) := rfl
@@ -168,7 +169,7 @@ lemma sqrt_genIndex_le_prod_norm {y} (h : y ≠ 0 ∧
 and compatible with τ, δ, ν, and with c = 1. -/
 class IntegralPlace (A) [SemilocalField A] [StarRing A] extends Place A, isAdelic :
   IsAdelic (A := A) O where
-  data_mem : τ ∈ O ∧ skewUnit.1 ∈ O ∧ skewUnit⁻¹.1 ∈ O ∧ c = 1 ∧ skewMeasure {b | b.1 ∈ O} = 1
+  data_mem : τ ∈ O ∧ skewUnit.val ∈ O ∧ skewUnit⁻¹.val ∈ O ∧ c = 1 ∧ skewMeasure {b | b.val ∈ O} = 1
   self_dual a : (∀ r ∈ O, ψ (r * a) = 1) ↔ a ∈ O
   md_eq_inv_genIndex x : md x = (.ofReal (genIndex x))⁻¹
 
@@ -181,17 +182,19 @@ variable {A : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace A] (u : A
   [Fintype ι] {p : ι → A} {i : ι} {κ : Type} [Fintype κ] {s μ : ℕ} {𝔰 : Shape} {T : 𝔰.Form A}
   {g : Aˣ} {c : T.G}
 
-@[simp] lemma IntegralPlace.volume_setOf_mul_mem : volume {x | u.1 * x ∈ R} = (P.md u)⁻¹ :=
+@[simp] lemma IntegralPlace.volume_setOf_mul_mem : volume {x | u.val * x ∈ R} = (P.md u)⁻¹ :=
     (Measure.map_apply (by fun_prop) isCompact_O.measurableSet).symm.trans
   (by simp [P.map_mul_volume])
 
 lemma IntegralPlace.exists_ideal_cardQuot_eq (h : ↑u ∈ P.R) : ∃ I : Ideal P.R, I.cardQuot ≠ 0 ∧
   R.subtype '' I =
-  {x | u⁻¹.1 * x ∈ R} ∧ I.cardQuot = (P.md u)⁻¹ := have := (genIndex_pos u).ne'; ⟨.span {⟨_, h⟩}, by
+  {x | u⁻¹.val * x ∈ R} ∧ I.cardQuot = (P.md u)⁻¹ := have := (genIndex_pos u).ne';
+      ⟨.span {⟨_, h⟩}, by
   simp_all [md_eq_inv_genIndex, genIndex_eq_card isOpen_O, Submodule.cardQuot_apply, Set.ext_iff,
     ← range_comp, Submodule.span_singleton_eq_range, ← u.eq_mul_inv_iff_mul_eq, mul_comm]⟩
 
-lemma IntegralPlace.skewMeasure_setOf_mul_mem (h : star u.1 = u) : P.skewMeasure {b | u * b.1 ∈ R} =
+lemma IntegralPlace.skewMeasure_setOf_mul_mem (h : star u.val = u) : P.skewMeasure {b | u *
+    b.val ∈ R} =
   (P.md u ^ (2⁻¹ : ℝ))⁻¹ := by simpa [preimage, data_mem, h, ← add_mul] using (Measure.map_apply (by
   fun_prop) isOpen_O.preimage_val.measurableSet).symm.trans congr($(map_skewMeasure_mul_unit u h) _)
 
@@ -202,7 +205,7 @@ lemma IntegralPlace.intVectors_open_compact_vol : let L := SetLike.coe (intVecto
 lemma IntegralPlace.md_le_volume {u : Aˣ} {S} (h : ∀ r ∈ P.R, u * r ∈ S) : P.md u ≤ volume S :=
   (md_inv u⁻¹).trans_le (volume_setOf_mul_mem u⁻¹ ▸ measure_mono (u.mul_inv_cancel_left · ▸ h _ ·))
 
-lemma IntegralPlace.md_le_one (h : u.1 ∈ R) :
+lemma IntegralPlace.md_le_one (h : u.val ∈ R) :
   P.md u ≤ 1 := by simp [md_eq_inv_genIndex, one_le_genIndex h]
 
 lemma IntegralPlace.unitaryLevel_open_compact {J : Matrix ι ι A} :
@@ -211,7 +214,7 @@ lemma IntegralPlace.unitaryLevel_open_compact {J : Matrix ι ι A} :
   unitaryLevel_one.substr ((isCompact_intGL isCompact_O).preimage_val (isClosed_U J))⟩
 
 /-- At a finite place with integers R, the determinant of a matrix in GL(R) has modulus 1. -/
-lemma IntegralPlace.md_det_eq_one {V} (h : V ∈ intGL ι P.R) : md V.1.det = 1 := by
+lemma IntegralPlace.md_det_eq_one {V} (h : V ∈ intGL ι P.R) : md V.val.det = 1 := by
   simp [md_eq_inv_genIndex, genIndex_det_eq_one isOpen_O, h]
 
 /-- Content: if some entry of p is a unit of A, there are a unit t of A and a row r over R with
@@ -247,14 +250,14 @@ integral of `IntegralPlace.contentIndex`^s of these coordinates over the w with 
 most ζ_R(μ)·md(β)^(−(|ι|−s)). -/
 lemma IntegralPlace.lintegral_contentIndex_pow_le (hμ : idealZeta P.R μ ≤ 2) {n k d} [Fintype n]
   (σ : n ⊕ κ ≃ ι) i {V} (β : Aˣ) (hV : V ∈ intGL ι R) (hd : card n + k = d ∧ card κ = s + k ∧ μ ≤
-  k) : ∫⁻ w in {w | ∀ i, β.1 * w i ∈ R}, contentIndex i (fun j ↦ (V.1ᴴ *ᵥ w) (σ (inr j))) ^ s ≤
-  idealZeta P.R μ * (P.md β)⁻¹ ^ d := have M : MeasurePreserving V.1ᴴ.mulVec :=
+  k) : ∫⁻ w in {w | ∀ i, β.val * w i ∈ R}, contentIndex i (fun j ↦ (V.valᴴ *ᵥ w) (σ (inr j))) ^ s ≤
+  idealZeta P.R μ * (P.md β)⁻¹ ^ d := have M : MeasurePreserving V.valᴴ.mulVec :=
     ⟨by fun_prop, by simp [P.map_mulVec_volume, md_det_eq_one, *]⟩
   lintegral_le_idealZeta_mul hμ (fun I ↦ Vᴴ.mulVec ⁻¹' univ.pi fun i ↦
     (β * ·) ⁻¹' ite (σ.symm i).isLeft P.R
     (R.subtype '' I)) ((M.quasiMeasurePreserving.ae (tendsto_eval_ae_ae ae_isUnit)).mono fun w c a ↦
     (exists_content (p := (mulVec _ w <| σ <| inr ·)) (i := i) c).elim fun t ⟨_, _, _, e⟩ ↦ by
-  have := by simpa [intVectors] using hV.isIntMatrix.isInt_conjTranspose.mulVec (v := β.1 • w) a
+  have := by simpa [intVectors] using hV.isIntMatrix.isInt_conjTranspose.mulVec (v := β.val • w) a
   let ⟨I, m, j, l⟩ := exists_ideal_cardQuot_eq (t * β) (by simp [← e, *])
   use I, m, j ▸ by simp [reindex_equiv σ, mul_mul_mul_comm, *]
   grw [hd.2.2, ← hd.1, j, l, ← md_inv, M.measure_preimage_le, volume_pi_pi, ← σ.prod_comp]
@@ -267,17 +270,17 @@ lemma IntegralPlace.lintegral_contentIndex_pow_le (hμ : idealZeta P.R μ ≤ 2)
         isLeft_inl, ↓reduceIte, SetLike.mem_coe, Finset.prod_const, Finset.card_univ,
         isLeft_inr, Bool.false_eq_true, mem_ofPred_eq, mul_mul_mul_comm, Units.inv_mul,
         one_mul, inv_inv, hd.2]
-  exact (mul_le_of_le_one_right' (pow_le_one' (P.md t).mul_inv_le_one (s + k))).trans_eq' (by ring))
+  exact (mul_le_of_le_one_right' (pow_le_one (P.md t).mul_inv_le_one (s + k))).trans_eq' (by ring))
 
 private lemma IntegralPlace.flatChart_contentIndex_shift_le (i : Empty ⊕ ι)
     (β : Aˣ) (v r : Empty ⊕ ι → A) (t : Aˣ) (a : skewAdjoint A) (h : A) (w : ι → A)
     (x : skewAdjoint A) (hr : r ∈ intVectors P.R (Empty ⊕ ι)) (dot : r ⬝ᵥ v = t)
     (content : ∀ c, (∀ j, c * v j ∈ P.R) ↔ t * c ∈ P.R)
-    (hx : (t * star t)⁻¹ * x.1 ∈ P.R) :
-    let B := (fun y ↦ β.1 • y) ⁻¹' ↑(intVectors P.R (Fin 2 ⊕ ι ⊕ Empty ⊕ ι))
+    (hx : (t * star t)⁻¹ * x.val ∈ P.R) :
+    let B := (fun y ↦ β.val • y) ⁻¹' ↑(intVectors P.R (Fin 2 ⊕ ι ⊕ Empty ⊕ ι))
     let base := flatChart (hyperbolicGram ι (0 : Matrix Empty Empty A)) 0 ((h, w ⊕ᵥ v), a)
     let shifted := flatChart (hyperbolicGram ι (0 : Matrix Empty Empty A)) x
-      ((h, (w + (P.τ * skewUnit⁻¹.1 * x.1 * star t⁻¹) • star r ∘ inr) ⊕ᵥ v), a)
+      ((h, (w + (P.τ * skewUnit⁻¹.val * x.val * star t⁻¹) • star r ∘ inr) ⊕ᵥ v), a)
     B.indicator (fun _ ↦ (1 : ℝ≥0∞)) base * contentIndex i v ≤
       B.indicator (fun q ↦ contentIndex i (q ∘ inr ∘ inr)) shifted := by
   dsimp only
@@ -302,21 +305,21 @@ private lemma IntegralPlace.flatChart_contentIndex_shift_le (i : Empty ⊕ ι)
       simpa [dotProduct, Fintype.sum_sum_type] using dot
     have sumStar : ∑ j : ι, star (r (inr j)) * star (v (inr j)) = star (t : A) := by
       simpa [star_sum, star_mul', mul_comm] using congrArg star sumDot
-    have starInverse : star (t⁻¹.1 : A) * star (t : A) = 1 := by
+    have starInverse : star (t⁻¹.val : A) * star (t : A) = 1 := by
       rw [← star_mul', t.inv_mul, star_one]
-    have shiftTerm : star P.τ * (skewUnit⁻¹.1 * (x.1 * (t⁻¹.1 * (t : A)))) +
-        P.τ * (skewUnit⁻¹.1 * (x.1 * (star (t⁻¹.1 : A) * star (t : A)))) =
-          skewUnit⁻¹.1 * x.1 := by
+    have shiftTerm : star P.τ * (skewUnit⁻¹.val * (x.val * (t⁻¹.val * (t : A)))) +
+        P.τ * (skewUnit⁻¹.val * (x.val * (star (t⁻¹.val : A) * star (t : A)))) =
+          skewUnit⁻¹.val * x.val := by
       rw [t.inv_mul, starInverse, mul_one, ← add_mul, add_comm (star P.τ),
         TraceOne.tau_add_star, one_mul]
-    have wholeVector (j : Empty ⊕ ι) : β.1 * v j ∈ P.R := by
+    have wholeVector (j : Empty ⊕ ι) : β.val * v j ∈ P.R := by
       cases j with
       | inl j => exact j.elim
       | inr j => exact hbase.2.2 j
     have scale :
-        β.1 * (P.τ * (skewUnit⁻¹.1 * (x.1 * star (t⁻¹.1 : A)))) ∈ P.R := by
+        β.val * (P.τ * (skewUnit⁻¹.val * (x.val * star (t⁻¹.val : A)))) ∈ P.R := by
       have inverseNorm :
-          t.1 * (↑((t * star t)⁻¹) : A) = star (t⁻¹.1 : A) := by
+          t.val * (↑((t * star t)⁻¹) : A) = star (t⁻¹.val : A) := by
         have inverseAtUnit : t * (t * star t)⁻¹ = star t⁻¹ := by
           rw [mul_comm t (star t), _root_.mul_inv_rev, ← mul_assoc, mul_inv_cancel, one_mul,
             star_inv]
@@ -331,7 +334,7 @@ private lemma IntegralPlace.flatChart_contentIndex_shift_le (i : Empty ⊕ ι)
       linear_combination -(star h)⁻¹ʳ * P.τ * shiftTerm
     · rw [mul_add]
       exact add_mem (hbase.2.1 j) (by
-        simpa only [mul_assoc] using mul_mem scale (isAdelic.1.1 (hr (inr j))))
+        simpa only [mul_assoc] using mul_mem scale (isAdelic.toIsStarStable.star_mem (hr (inr j))))
   all_goals simp
 
 /-- If ζ_R(μ) ≤ 2 and |ι| ≥ μ + 1, then on |ι| + 1 hyperbolic planes the measure δ(h(v,v))dv
@@ -352,18 +355,18 @@ lemma IntegralPlace.quadricMeasure_cone_le (hμ : idealZeta P.R μ ≤ 2) (hd : 
     · grw [← mul_one (lintegral ..), ← (by
         simp [↓skewMeasure_setOf_mul_mem, contentIndex, ↓e, ← sq,
         c.out, ← rpow_natCast_mul, ENNReal.inv_mul_cancel, star_mul] :
-        contentIndex i v * P.skewMeasure {b | (t * star t)⁻¹ * b.1 ∈ R} = 1),
+        contentIndex i v * P.skewMeasure {b | (t * star t)⁻¹ * b.val ∈ R} = 1),
         ← mul_assoc, ← setLIntegral_const, setLIntegral_mono ?_ fun x k ↦ ?_,
         setLIntegral_le_lintegral]
       · fun_prop
       · nth_rw 2 [← lintegral_add_right_eq_self _
-          ((P.τ * skewUnit⁻¹.1 * x * star t⁻¹) • star r ∘ inr)]
+          ((P.τ * skewUnit⁻¹.val * x * star t⁻¹) • star r ∘ inr)]
         repeat grw [lintegral_mul_const_le]; gcongr
         exact flatChart_contentIndex_shift_le i β v r t _ _ _ x hr dot e k
     · fun_prop
   · fun_prop) ((lintegral_indicator o _).trans_le
   (lintegral_contentIndex_pow_le hμ (s := 1) (.sumAssoc ..) i β (k := card ι - 1) (one_mem _)
-  (by simp; lia))))) (measurable_const_smul β.1 intVectors_open_compact_vol.1.measurableSet)
+  (by simp; lia))))) (measurable_const_smul β.val intVectors_open_compact_vol.1.measurableSet)
 
 private noncomputable abbrev eichlerOrbitMatrix {T : 𝔰.Form A} (u e : 𝔰.BesselIndex → A) :
     Matrix 𝔰.BesselIndex 𝔰.BesselIndex A :=
@@ -429,7 +432,7 @@ lemma IntegralPlace.exists_eichler_orbitPoint_eq {T :
     abel
 
 /-- The group of units of R, as a subset of A. -/
-def IntegralPlace.intUnits := {u ∈ P.R | ∃ v : Aˣ, v⁻¹.1 ∈ R ∧ v = u}
+def IntegralPlace.intUnits := {u ∈ P.R | ∃ v : Aˣ, v⁻¹.val ∈ R ∧ v = u}
 
 lemma IntegralPlace.measurableSet_unitaryLevel : MeasurableSet (unitaryLevel R g T.splitGram :
   Set T.G) := unitaryLevel_open_compact.1.measurableSet
@@ -464,7 +467,7 @@ lemma enorm_integral_codifferent {M : ℕ} {E} [Field E] [CMType E] [WeilData E]
   (ψf E ((2⁻¹ : E) * (z * (star x ⬝ᵥ x - β))) : ℂ) ∂μ‖ₑ =
   volume (SetLike.coe (codifferent E M)) * μ {x | m * (star x ⬝ᵥ x - β) ∈ Ô E} := by
   have := by simpa using congr(star $u)
-  rw [integral_integral_swap (.of_bound (Continuous.subtype_val
+  rw [integral_integral_swap (.of_bound (Continuous.subtypeVal
     (by fun_prop)).aestronglyMeasurable 1 (by simp [uncurry, Circle.norm_coe]))]
   simp (disch := simp [isOpen_codifferent, hβ, star_mul, add_mul, mul_add, AddChar.map_add_eq_mul])
     only [dotProduct, Pi.star_apply, setIntegral_char,
@@ -475,11 +478,11 @@ lemma enorm_integral_codifferent {M : ℕ} {E} [Field E] [CMType E] [WeilData E]
     congrArg _ (.trans (by simp; grind) ((ψf_half _).trans (k _ (mul_mem traceOneAdele_mem h))))⟩ :
     (∀ z ∈ codifferent E M, (ψf E ((2⁻¹ : E) * (z * y)) : ℂ) = 1) ↔ m * y ∈ Ô E)]
   erw [integral_indicator_const _ isOpen_Ô.preimage_of_continuous.measurableSet]
-  simp [← ofReal_norm, n.1.ne, preimage, real_def, mul_comm]
+  simp [← ofReal_norm, n.out.ne, preimage, real_def, mul_comm]
 
 private lemma integralOff_add_section {E : Type} [Field E] [CMType E] {T : Finset (FinPlace E)}
     [Finset.StarStable T] (m β : 𝔸f E) (h : κ → LocProd T) (x : κ → 𝔸f E) :
-    let G := {v ∈ (intVectors (integralOff T) κ).1 |
+    let G := {v ∈ (intVectors (integralOff T) κ).toAddSubmonoid |
       m * (star v ⬝ᵥ v - β) ∈ integralOff T}
     ((adeleOfLocal T ∘ h) + x ∈ G ↔ x ∈ G) ∧
       (x + (adeleOfLocal T ∘ h) ∈ G ↔ x ∈ G) := by
@@ -488,7 +491,8 @@ private lemma integralOff_add_section {E : Type} [Field E] [CMType E] {T : Finse
 private lemma integralOff_inter_quadric {E : Type} [Field E] [CMType E]
     {T : Finset (FinPlace E)} [Finset.StarStable T] (m β : 𝔸f E) (a : LocProd T) :
     let π : (κ → 𝔸f E) →+ (κ → LocProd T) := .compLeft (evalPlaces T) κ
-    let G := {v ∈ (intVectors (integralOff T) κ).1 | m * (star v ⬝ᵥ v - β) ∈ integralOff T}
+    let G := {v ∈ (intVectors (integralOff T) κ).toAddSubmonoid | m *
+        (star v ⬝ᵥ v - β) ∈ integralOff T}
     let slab := {y : κ → LocProd T | evalPlaces T m *
       (star y ⬝ᵥ y - (evalPlaces T β + a)) ∈ O}
     (intVectors (integralOff T) κ).carrier ∩
@@ -503,12 +507,13 @@ lemma IntegralPlace.mass_near_quadric_off_places_le {E} [Field E] [CMType E] [We
   𝔸f E} [n : Fact (volume (SetLike.coe (codifferent E s)) < ∞)] (u : s * m = 1) (hβ : star β =
   β) {T} [Finset.StarStable T] [P : IntegralPlace (LocProd T)] (hμ : idealZeta (Ô E) μ ≤ 2)
   (hd : 2 * (μ + 1) ≤ card κ) : ∃ v ≠ ∞, volume (SetLike.coe (codifferent E s)) *
-  (P.skewMeasure {Γ | evalPlaces T m * (skewUnit⁻¹.1 * Γ) ∈ R} * v) ≤ idealZeta (Ô E) μ * volÔ E ^
+  (P.skewMeasure {Γ | evalPlaces T m * (skewUnit⁻¹.val * Γ) ∈ R} * v) ≤ idealZeta (Ô E) μ * volÔ E ^
   card κ ∧ ∀ a f, Measurable f → ∫⁻ x in {x | m * (star x ⬝ᵥ x - (β + adeleOfLocal T a)) ∈ Ô E},
   (intVectors (integralOff T) κ).carrier.indicator (f <| evalPlaces T ∘ ·) x =
   v * ∫⁻ y in {y | evalPlaces T m * (star y ⬝ᵥ y - (evalPlaces T β + a)) ∈ R}, f y := by
-  let G := {x ∈ (intVectors (integralOff T) κ).1 | m * (star x ⬝ᵥ x - β) ∈ integralOff T}
-  let α (Γ : skewAdjoint _) := β - adeleOfLocal T (P.skewUnit⁻¹ * Γ.1 + evalPlaces T β)
+  let G := {x ∈ (intVectors (integralOff T) κ).toAddSubmonoid | m *
+      (star x ⬝ᵥ x - β) ∈ integralOff T}
+  let α (Γ : skewAdjoint _) := β - adeleOfLocal T (P.skewUnit⁻¹ * Γ.val + evalPlaces T β)
   have o := isOpen_integralOff T
   have O : (evalPlaces T ∘ ·) ⁻¹' intVectors P.R κ ∩ G ⊆ stdLattice E κ := by
     intro x hx j
@@ -555,7 +560,7 @@ lemma IntegralPlace.mass_near_quadric_off_places_le {E} [Field E] [CMType E] [We
       (isFiniteMeasure_restrict.2 isCompact_stdLattice.measure_ne_top)).ge.trans
       ((eNorm_integral_le_lintegral_eNorm _).trans
         ((setLIntegral_le_lintegral ..).trans (lintegral_gauss_sum_le_idealZeta hμ hd (α Γ))))
-  let integralSkew : Set (skewAdjoint (LocProd T)) := {b | b.1 ∈ SemilocalField.O}
+  let integralSkew : Set (skewAdjoint (LocProd T)) := {b | b.val ∈ SemilocalField.O}
   grw [← setLIntegral_const, setLIntegral_mono (measurable_measure_prodMk_left mZ) fun x h ↦
     (measure_preimage_add _ (P.skewUnitMul _ (star_dotProduct (evalPlaces T ∘ x) _).symm)
     _).ge.trans ((measure_mono fun Γ k ↦ (fun l ↦ ⟨l, ?_⟩) ?_).trans (le_restrict_apply ..)),
@@ -569,7 +574,7 @@ lemma IntegralPlace.mass_near_quadric_off_places_le {E} [Field E] [CMType E] [We
   · have adelic : (s • (m * (star x ⬝ᵥ x - α Γ))) - star x ⬝ᵥ x ∈ Ô E :=
       sub_mem (nsmul_mem l s) (dot_mem (O h) (O h))
     have localIntegral := (mem_Ô_iff T).1 adelic
-    change Γ.1 ∈ SemilocalField.O
+    change Γ.val ∈ SemilocalField.O
     simpa [α, ← mul_assoc, u] using mul_mem data_mem.2.1 localIntegral.1
   · simpa +contextual [mem_Ô_iff T, α, mul_add] using And.intro k h.2.2
 

@@ -81,7 +81,7 @@ theorem exists_isRootChoice {k k' S} [Field k] [Field k'] [Algebra k k'] [Ring S
   [Algebra k' S] {β : Gal(k'/k) →* MulAut Sˣ} {σ} (τ : S →+* S) (hβ : ∀ u, β σ u = τ u) (hτ :
   Semiconj (algebraMap k' S) σ τ) {j : G →* _} (i : Injective j) (f : ∀ u, u ∈ j.range ↔ β σ u =
   u) : ∃ r : _ → _ ⋊[β] _, IsRootChoice rightHom σ (inl.comp j) r ∧ ∀ (B : Subalgebra k' S) γ,
-  ↑(j γ) ∈ B → (r γ).1.1 ∈ B := by
+  ↑(j γ) ∈ B → (r γ).left.val ∈ B := by
   let C := ZMod (.card G); let s := (mapAlgAut k C σ).toRingHom
   let L γ := lift k' S C ⟨⟨(j <| γ ^ ·.toAdd.val), by simp⟩, by simp [C, val_add, pow_add]⟩
   have e γ z : τ (L γ z) = L γ (s z) := by induction z using induction_linear <;>
@@ -89,7 +89,8 @@ theorem exists_isRootChoice {k k' S} [Field k] [Field k'] [Algebra k k'] [Ring S
   have ⟨z, _⟩ := ((isTameAtLevel_gal σ).of_map (θ := s) (algebraMap ..) (by simp [s])
     (by ext <;> simp [s, ← AlgEquiv.coe_pow, ← map_pow, -mapAlgAut_apply])).exists_norm (.inl
     (Module.finite_of_finite k')) ((of ..).toHomUnits (.ofAdd 1)).isUnit (by aesop) (one_dvd _)
-  have W γ m : (⟨z.map (L γ), σ⟩ : _ ⋊[β] _) ^ m = ⟨.map (L γ) (∏ i ∈ range m, z.map (s ^ i).1),
+  have W γ m : (⟨z.map (L γ), σ⟩ : _ ⋊[β] _) ^ m =
+      ⟨.map (L γ) (∏ i ∈ range m, z.map (s ^ i).toMonoidHom),
     σ ^ m⟩ := by induction m <;> ext <;> simp [pow_succ', prod_range_succ', mul_comm, *]
   have P γ : _ = inl (j γ) := (W γ (orderOf σ)).trans (by
     ext <;> simp_all [L, val_one_eq_one_mod, -map_pow])
@@ -97,12 +98,12 @@ theorem exists_isRootChoice {k k' S} [Field k] [Field k'] [Algebra k k'] [Ring S
     Units.ext (by simp [L, lift_apply, Finsupp.sum, h, u.conj_pow])
   exact ⟨_, ⟨inl_injective.comp i, (⟨rfl, P ·⟩), fun v γ ↦ by ext <;> simp [(f _).1, N γ (j v)],
     fun | ⟨u, .(1)⟩, γ, δ, rfl, h => ((f u).2
-    (by simpa [N _ u (by simpa [P] using congr(($h.symm ^ orderOf σ).1))]
-    using congr($h.1))).imp (by bound)⟩, fun _ _ _ ↦ sum_mem (by aesop)⟩
+    (by simpa [N _ u (by simpa [P] using congr(($h.symm ^ orderOf σ).left))]
+    using congr($(h).left))).imp (by bound)⟩, fun _ _ _ ↦ sum_mem (by aesop)⟩
 
 instance : Finite (G ⋊[α] Γ) := .of_equiv _ equivProd.symm
 
-@[simp] lemma finMean_ite (u w : G ⋊[α] Γ → ℂ) : finMean (fun x ↦ ite (x.2 = 1) (u x) (w x)) =
+@[simp] lemma finMean_ite (u w : G ⋊[α] Γ → ℂ) : finMean (fun x ↦ ite (x.right = 1) (u x) (w x)) =
   finMean w + (finMean (u <| inl ·) - finMean (w <| inl ·)) / Nat.card Γ := by simp [↓finMean_equiv
   equivProd.symm, finMean, ite_sub, ← sub_eq_iff_eq_add', ← sum_sub_distrib, field]; rfl
 
@@ -112,9 +113,10 @@ and Φ off G is an irreducible character of G⋊Γ. -/
 lemma IsIrrChar.extend_semidirect (hY : IsIrrChar Y) (hs : ∀ σ g, Y (α σ g) = Y g) {Φ} (v :
   Φ ∈ virtualChars ℤ _) (h1 : Nat.card Γ * classInner Φ Φ =
   classInner (Φ ∘ inl) (Φ ∘ inl) + (Nat.card Γ - 1)) (m : ℤ) (ha : classInner Y (Φ ∘
-  inl) = 1 + Nat.card Γ * m) : IsIrrChar fun x : G ⋊[α] Γ ↦ ite (x.2 = 1) (Y x.1) (Φ x) := by
+  inl) = 1 + Nat.card Γ * m) : IsIrrChar fun x : G ⋊[α] Γ ↦ ite (x.right = 1) (Y x.left) (Φ x) := by
   have ⟨A, n, B⟩ := hY
-  apply (irreducible_criteria_of_isClassFunction ℤ _).1 (fun x ↦ ite (x.2 = 1) (Y x.1) 0) _ _ _
+  apply (irreducible_criteria_of_isClassFunction ℤ _).1 (fun x ↦ ite (x.right = 1) (Y x.left) 0) _ _
+      _
     (A.rec (by aesop)) fun χ a z r ↦ ((a.comp inl).exists_classInner_eq A.mem_virtualChars).elim
     fun N b ↦ (a.exists_classInner_eq v).imp' (· - N * m) fun M d ↦ ?_
   iterate 4 simp +contextual [A.isClassFunction, isClassFunction_of_mem_virtualChars v,
@@ -137,11 +139,12 @@ lemma IsRootChoice.classInner_eq_fibre_mean : (∀ s, π s = σ → ∃ x γ, π
   π.ker.index * finMean (fun s ↦ ite (π s = σ) (conj (h s) * g s) 0) = classInner f f' := by
   let i := (j.codRestrict π.ker R.apply_emb_eq_one).range
   obtain ⟨n, o⟩ := (R.pow_eq 1).1 ▸ Nat.card_congr (π.fiberEquivKer _), fun x : π.ker ↦
-    π.mem_ker.1 x.2
+    π.mem_ker.1 x.property
   have b := @Injective.bijective_of_nat_card_le ((_ ⧸ i) × G) (π ⁻¹' {σ}) _ (fun (x, γ) ↦ ⟨x.out *
-    r γ * x.out.1⁻¹, by simp [*, R.pow_eq]⟩) (fun ⟨_, δ⟩ ⟨x, γ⟩ h ↦ by simp_all [
+    r γ * x.out.val⁻¹, by simp [*, R.pow_eq]⟩) (fun ⟨_, δ⟩ ⟨x, γ⟩ h ↦ by simp_all [
        x.out_equiv_out.1 (QuotientGroup.leftRel_apply.2 ((R.mem_range_of_conj _ γ _ (o _)
-    (by simpa [mul_assoc] using congr(x.out⁻¹ * $h.1 * x.out))).imp fun _ ↦ Subtype.ext))]; grind)
+    (by simpa [mul_assoc] using congr(x.out⁻¹ * $(h).val * x.out))).imp fun _ ↦ Subtype.ext))];
+    grind)
     (n ▸ i.index_mul_card ▸ Nat.card_prod _ G ▸ mul_le_mul_right (Finite.card_range_le _) _)
   use (by grind [b.2 ⟨·, ·⟩]); intros
   erw [finMean, finsum_eq_sum_of_fintype, ← sum_filter, sum_subtype _ mem_filter_univ,
@@ -158,7 +161,7 @@ lemma IsRootChoice.descendsOnCoset_comp (c : ∀ s x, π x = 1 → g (x * s * x�
   by obtain ⟨x, δ, u, ⟨⟩⟩ := (R.restrict_subgroup (centralizer {j γ}) rfl (by simp_all [← map_mul,
        R.injective.eq_iff, ← R.map_conj, ← mul_inv_eq_iff_eq_mul])).classInner_eq_fibre_mean.1
        ⟨s, by simp [← e, pow_mul_comm']⟩ q
-     simp_all [R.pow_eq, mul_inv_eq_iff_eq_mul, x.2 _, R.injective.eq_iff]
+     simp_all [R.pow_eq, mul_inv_eq_iff_eq_mul, x.property _, R.injective.eq_iff]
 
 lemma DescendsOnCoset.induce (c : IsClassFunction h) ρ₀ {j' : G' →* E'} (e : ∀ γ, ρ (j' γ) =
   j (ρ₀ γ)) {f r'} (S : IsRootChoice (π.comp ρ) σ j' r') (l : DescendsOnCoset (π.comp ρ) σ j' h f)
@@ -202,8 +205,8 @@ lemma classInner_evalGL_prod [Finite k] {s} (hs : ∀ i, b i ∈ s) Y : IsClassF
   | empty => simp_all [← isEmpty_iff, classInner, Hall.evalGL, simClassOf_eq_of_dim_zero]
   | insert m s hm ih =>
     let e := sumCompl (b · = m)
-    have h (g : parabolic (R := k) b) := (Matrix.ext fun _ _ ↦ g.2 (by simp [e]; grind) :
-      toBlocks₁₂ (g.1.1.submatrix e e) = 0) ▸ fromBlocks_toBlocks _
+    have h (g : parabolic (R := k) b) := (Matrix.ext fun _ _ ↦ g.property (by simp [e]; grind) :
+      toBlocks₁₂ (g.val.val.submatrix e e) = 0) ▸ fromBlocks_toBlocks _
     have u g := isUnit_fromBlocks_zero₁₂'.1 ((h g).substr (by simp))
     rw [classInner_evalGL, prod_insert, ← card_congr e, card_sum, rankInner_mul_eq_rankInner_skew,
       ← classInner_evalGL, s.prod_congr rfl fun a h ↦ by rw [← card_congr
@@ -211,10 +214,10 @@ lemma classInner_evalGL_prod [Finite k] {s} (hs : ∀ i, b i ∈ s) Y : IsClassF
     simp only [classInner, ne_eq, Finset.prod_apply, Function.comp_apply, evalGL, map_prod, skew,
       ← classInner_evalGL, rankPart, dim_simClassOf, Module.finrank_fintype_fun_eq_card, ↓reduceIte,
       blockAverage_simClassOf, ← finMean_const_mul, ← finMean_prod (Prod.rec _)]
-    apply finMean_equiv ⟨fun g ↦ (⟨(u g).2.unit, g.2.submatrix⟩, (u g).1.unit,
-      (submatrix g.1 e e).toBlocks₂₁.toLin'), fun t ↦ ⟨(by simp : IsUnit (reindex e e (fromBlocks
-      t.2.1 0 t.2.2.toMatrix' t.1.1))).unit, blockTriangular_reindex_iff.2 (by
-      simp [e, BlockTriangular]; grind [t.1.2 _])⟩, by aesop_cat, by aesop_cat⟩
+    apply finMean_equiv ⟨fun g ↦ (⟨(u g).2.unit, g.property.submatrix⟩, (u g).1.unit,
+      (submatrix g.val e e).toBlocks₂₁.toLin'), fun t ↦ ⟨(by simp : IsUnit (reindex e e (fromBlocks
+      t.2.1 0 t.2.2.toMatrix' t.1.val))).unit, blockTriangular_reindex_iff.2 (by
+      simp [e, BlockTriangular]; grind [t.1.property _])⟩, by aesop_cat, by aesop_cat⟩
     intro g
     have outside : m ∉ s := fun hmem ↦ (lt_irrefl _ (hm _ hmem)).elim
     simp only [Finset.prod_insert outside, Equiv.coe_fn_mk, IsUnit.unit_spec, ← _root_.mul_assoc]
@@ -277,7 +280,8 @@ lemma exists_isRootChoice_GL [Finite k']
     (s : HasFixedField k₀ σ) : ∃ r : GL n k₀ → GalSemidirect ..,
   IsRootChoice rightHom σ (inl.comp (GeneralLinearGroup.map (algebraMap ..))) r ∧
   ∀ (B : Subalgebra k' _) γ,
-  (γ.map (algebraMap ..)).1 ∈ B → (r γ).1.1 ∈ B := exists_isRootChoice (.mapMatrix σ) (by tauto)
+  (γ.map (algebraMap ..)).val ∈ B → (r γ).left.val ∈ B := exists_isRootChoice (.mapMatrix σ) (by
+      tauto)
   (by simp [algebraMap, Semiconj]) (by simp [Injective, GeneralLinearGroup.ext_iff]) fun _ ↦ ⟨(·.rec
   (by bound [s.le])), exists_gl_map_eq_of_fixed (σ := σ.toRingHom) (RingHom.injective _) s.ge⟩
 
@@ -326,9 +330,11 @@ lemma Lift.mul [Finite k]
   choose Φ v e f using fun i n (_ : Fintype n) ↦
     (i.rec h' h : Lift Z (cond i F G) (cond i F' G')).exists_descendsTo n
   refine ⟨∑ a ≤ m, induceClassFn rightHom (Subgroup.subtype ⟨⟨⟨left ⁻¹' (parabolic (decide <| ·.1 <
-  a)).carrier, @fun x ↦ (·.mul <| ·.map x.2)⟩, by simp⟩, @fun x ↦ .map x.2⁻¹ ∘ (parabolic _).2⟩)
-  (∏ i, _ ∘ MonoidHom.mk' (fun ⟨s, h⟩ ↦ ⟨blockHom _ i ⟨_, h⟩, s.2⟩) fun x y ↦ congrArg₂ _ ((blockHom
-  ..).2 ⟨_, _⟩ ⟨_, y.2.map x.1.2⟩) rfl), sum_mem fun a _ ↦
+  a)).carrier, @fun x ↦ (·.mul <| ·.map x.right)⟩, by
+  simp⟩, @fun x ↦ .map x.right⁻¹ ∘ (parabolic _).inv_mem'⟩)
+  (∏ i, _ ∘ MonoidHom.mk' (fun ⟨s, h⟩ ↦ ⟨blockHom _ i ⟨_, h⟩, s.right⟩) fun x y ↦
+  congrArg₂ _ ((blockHom
+  ..).map_mul' ⟨_, _⟩ ⟨_, y.property.map x.val.right⟩) rfl), sum_mem fun a _ ↦
     induceClassFn_mem_virtualChars (⟨⟨inr ·, (parabolic _).1.2⟩,
   rfl⟩) (prod_mem fun i _ ↦ comp_mem_virtualChars (v i _ _) _), ?_, ?_⟩ <;> intro σ s t γ p w <;>
   rw [Finset.sum_apply, funext fun a ↦ have ⟨_, R, B⟩ := exists_isRootChoice_GL s
@@ -357,12 +363,13 @@ lemma Lift.rankPart_mulMu_mul_constOne [Finite k]
 seal Finset.univ Finset.sum Finset.prod in
 lemma exists_norm_char_semidirect {S} [Monoid S] α (ν : S →* ℂ) : ∃ ϑ, IsChar ϑ ∧
   (∀ s : Sˣ ⋊[α] Gal(k'/k), ϑ s
-  = ∏ τ, ν (α τ s.1)) ∧ ∀ σ, HasFixedField k σ → DescendsOnCoset rightHom σ inl ϑ (ν ·.1) :=
-  ⟨_, isChar_monoidHom ⟨⟨_, by simp⟩, fun a b ↦ by simp [← Equiv.prod_comp (.mulRight a.2) (ν <| α ·
+  = ∏ τ, ν (α τ s.left)) ∧ ∀ σ, HasFixedField k σ → DescendsOnCoset rightHom σ inl ϑ (ν ·.1) :=
+  ⟨_, isChar_monoidHom ⟨⟨_, by simp⟩, fun a b ↦ by
+      simp [← Equiv.prod_comp (.mulRight a.right) (ν <| α ·
   b.1)]⟩, fun _ ↦ rfl, fun σ s t _ e p ↦ .trans (by
   simp [pow_injOn_Iio_orderOf, ← IsCyclic.image_range_orderOf fun τ ↦
     (IntermediateField.fixingSubgroup_fixedField _).le fun x ↦
-    (s.ge (x.2 ⟨σ, 1, rfl⟩)).rec (by bound)]; induction orderOf σ <;> cases e <;>
+    (s.ge (x.property ⟨σ, 1, rfl⟩)).rec (by bound)]; induction orderOf σ <;> cases e <;>
   simp_all [pow_add, prod_range_succ, ↓← map_pow]) (congrArg (ν ·.1) p)⟩
 
 open Module Algebra TensorProduct LinearMap FiniteField
@@ -385,16 +392,18 @@ over units t of conj θ(φ(∏_τ τt))·B(t), for all B. -/
 lemma exists_torus_induced_descendsTo (r : finrank k L = m) (φ : k' ⊗[k] L →ₐ[k'] K) : ∃ Φ :
   GalSemidirect k k' (Fin m) → ℂ, IsChar Φ ∧ DescendsTo Φ (greenCuspidal k θ).mulMu ∧ ∀ X, (∀ B,
   rankInner m X B = finMean fun t : _ˣ ↦ conj (θ (φ (∏ τ : Gal(k'/k), Algebra.TensorProduct.map
-  τ.toAlgHom (.id k L) t.1))) * B (simClassOf (mulLeft k' t.1))) → DescendsTo Φ X := by
+  τ.toAlgHom (.id k L) t.val))) * B (simClassOf (mulLeft k' t.val))) → DescendsTo Φ X := by
   let b := finBasisOfFinrankEq k L r; let B := TensorProduct.basis k' b; have := fintypeOfFintype B
   let g (σ : Gal(k'/k)) := congr σ (1 : Gal(L/k))
   have q σ x j : B.repr (g σ x) j = σ (B.repr x j) := by induction x <;> aesop
   let β := MonoidHom.mk' (Units.mapEquiv <| g · |>.toMulEquiv) (by aesop (add simp B.ext_elem_iff))
   let ⟨ϑ, a, u, w⟩ := exists_norm_char_semidirect β (θ.comp φ)
-  refine ⟨induceClassFn _ (SemidirectProduct.map (Units.map (leftMulMatrix B).1.1) (.id _)
+  refine ⟨induceClassFn _ (SemidirectProduct.map (Units.map (leftMulMatrix B).toRingHom.toMonoidHom)
+      (.id _)
     fun σ ↦ by ext; simp [galActionGL, β, ← q, B, g, Units.mapEquiv]) ϑ, isChar_of_mem_virtualChars
     (induceClassFn_mem_virtualChars rightHom_surjective a.mem_virtualChars), fun σ s ↦ .induce
-    (exists_isRootChoice_GL s).choose_spec.1 a.isClassFunction (Units.map (leftMulMatrix b).1.1)
+    (exists_isRootChoice_GL s).choose_spec.1 a.isClassFunction
+    (Units.map (leftMulMatrix b).toRingHom.toMonoidHom)
     (fun _ ↦ by ext <;> simp [B]) (exists_isRootChoice (g σ) (by tauto) (by tauto)
     (Units.map_injective includeRight.injective) fun x ↦ ⟨by rintro ⟨_, rfl⟩; ext; simp [β, g],
     fun h ↦ ?_⟩).choose_spec.1 (w σ s · <| ·.map _) evalGL_conj fun _ c ↦ (exists_eq_evalGL
@@ -403,7 +412,7 @@ lemma exists_torus_induced_descendsTo (r : finrank k L = m) (φ : k' ⊗[k] L �
     inl) ⟨inl_injective, ?_, ?_, ?_⟩ ?_ evalGL_conj fun _ c ↦
     (exists_eq_evalGL c).choose_spec ▸ classInner_evalGL.trans (by aesop)⟩
   · choose c hc using (s.ge <| q σ x · ▸ congr(B.repr $h _))
-    have : 1 ⊗ₜ ∑ i, c i • b i = x.1 := B.ext_elem (by simpa [B, Finsupp.single_apply])
+    have : 1 ⊗ₜ ∑ i, c i • b i = x.val := B.ext_elem (by simpa [B, Finsupp.single_apply])
     exact ⟨.mk0 _ (x.ne_zero <| by simp [← this, ·]), Units.ext this⟩
   all_goals
     try
@@ -417,7 +426,7 @@ lemma exists_torus_induced_descendsTo (r : finrank k L = m) (φ : k' ⊗[k] L �
         simp only [← map_inv, ← map_mul, _root_.mul_comm v γ,
           mul_inv_cancel_right]
   simpa [← r, rankInner.eq_1, mul_right_comm, _root_.mul_assoc] using
-    rankInner_greenCuspidal_mulMu θ ((AlgHom.liftEquiv ..).2 φ) _
+    rankInner_greenCuspidal_mulMu θ ((AlgHom.liftEquiv ..).invFun φ) _
 
 /-- Known result: The Brauer lift is a virtual character; cuspidal times Steinberg is induced from a
 torus. -/
@@ -426,7 +435,7 @@ lemma exists_lift_brauerLift [IsAlgClosed K] : ∃ B : Hall k', Lift ℤ (brauer
   ⟨_, _, .lift_constOne, nofun⟩ fun _ ⟨_, _, h, e⟩ ↦ ⟨_, _, .mul ((Lift.exists_lift_of_descendsTo
   (·.casesOn ⟨0, by simp [greenCuspidal_eq_zero_of_dim_lt_one]⟩ fun _ ↦
   (exists_torus_induced_descendsTo _ _ θ (finrank_extension ..)
-  ((AlgHom.liftEquiv ..).1 IsAlgClosed.lift)).imp fun _ ↦ .imp (·.mem_virtualChars)
+  ((AlgHom.liftEquiv ..).toFun IsAlgClosed.lift)).imp fun _ ↦ .imp (·.mem_virtualChars)
   (·.1))).choose_spec.sub ((h.mul .lift_constOne).sub h).mulMu) .lift_constOne,
   add_mul (brauerLift k θ).mulMu .. ▸ mul_apply_eq_zero_of_dim_lt (n := 0) (by
   intro c low
@@ -447,7 +456,7 @@ attribute [local simp] skew_mul skew_of_isCuspidal isCuspidal_greenTau rankInner
 
 /-- For T injective and χ a multiplicative character of k, the class function attached to the
 label X − x_χ equals χ∘det in dimension 1 and zero in other dimensions. -/
-lemma labelChar_X_sub_C χ : labelChar T (Polynomial.X - C (charName T χ).1 : k[X]) =
+lemma labelChar_X_sub_C χ : labelChar T (Polynomial.X - C (charName T χ).val : k[X]) =
   (detChar χ).rankPart 1 := by
   ext _ g
   have (η : K → ℂ) := mul_apply_eq_zero_of_dim_lt (greenCuspidal_eq_zero_of_dim_lt_one η)
@@ -461,7 +470,7 @@ include hc
 /-- For T injective, a label c of degree r that splits over k is the product of X − x_{χ_i} for
 some r multiplicative characters χ_i of k, where x_χ is the element naming χ. -/
 lemma IsLabel.exists_eq_prod_of_splits (h : ∀ x : K, aeval x c = 0 → x ^ .card k = x) : ∃ χ :
-  Fin r → _, c = ∏ i, (Polynomial.X - C (charName T (χ i)).1) :=
+  Fin r → _, c = ∏ i, (Polynomial.X - C (charName T (χ i)).val) :=
   h |> hc.induction_irreducible_mul K (by bound) fun _ _ _ _ m i z e h _ ↦ (h (by aesop)).imp'
   (Fin.append fun _ ↦ (charName T).symm (-.mk0 _ z)) (by simp +contextual [Fin.prod_univ_add,
   ← m.eq_X_add_C, Nat.dvd_one.1 ((root_pow_card_pow_eq_self_iff i e).1 (by aesop))])
@@ -472,7 +481,7 @@ lemma rankPart_labelChar : (labelChar T c).rankPart r = labelChar T c := funext
   simp_all only [IsLabel, Monic.def, ne_eq, rankPart, ite_eq_left_iff, map_mul,
     Monic.leadingCoeff, labelChar_eq_greenTau]
   exact fun _ ↦ .symm (finsum_eq_zero_of_forall_eq_zero
-  fun U ↦ by grind [U.1.finrank_quotient_add_finrank, dim_simClassOf, greenTau_eq_zero_of_dim_ne,
+  fun U ↦ by grind [U.val.finrank_quotient_add_finrank, dim_simClassOf, greenTau_eq_zero_of_dim_ne,
   simClassOf_out x])))
 
 lemma skew_greenTau_labelChar_eq_zero {d e} (i : Irreducible P) : IsLabel e P → e = d → ¬P ∣ c →
@@ -519,7 +528,7 @@ lemma lift_labelChar_self : Lift ℕ (labelChar T c) (labelChar T c) :=
   rankPart_labelChar T hc ▸ .rankPart_of_descendsTo (exists_descendsTo_of_gal_trivial
   (by subsingleton) (IsLabel.isIrrChar_labelChar _ (by simpa)).1.mem_virtualChars (by simp))
 
-lemma skew_detChar_labelChar_eq_zero {χ} : c.eval (charName T χ).1 ≠ 0 →
+lemma skew_detChar_labelChar_eq_zero {χ} : c.eval (charName T χ).val ≠ 0 →
   skew 1 ((detChar χ).rankPart 1) (labelChar T c) = 0 :=
   by simp_all [← labelChar_X_sub_C T, dvd_iff_isRoot, skew_greenTau_labelChar_eq_zero]
 

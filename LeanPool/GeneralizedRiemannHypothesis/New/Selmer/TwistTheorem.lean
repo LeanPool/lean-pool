@@ -56,7 +56,8 @@ lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _
   obtain _ := NeZero.mk z, NeZero.mk hϖ.ne_zero, dvd_of_mul_left_dvd ha
   have F i J R : Finite (selmerModule ..) := let := IsTorsionBy.module (smul_quot_eq_zero_of_dvd ha)
     have ⟨_, _, _, _, _, H⟩ :=
-      exists_corepresenting_coords _ (ρ i) ((h i).1.eventually_eq 1) (finite_toSet J) R
+      exists_corepresenting_coords _ (ρ i) ((h i).isLocallyConstant.eventually_eq 1)
+          (finite_toSet J) R
     .of_injective _ (H _ (nsmul_quot_eq_zero ha) fun g e b ↦ congr($e • b).trans
       (by simp)).2.1.injective
   have finite_length i (J : Finset (FinPlace E)) R :
@@ -76,8 +77,9 @@ lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _
     (unionWithConj S J) R (QuotSpan k) ⊓ ker (pi fun v : ↥(J \ T) ↦ evalConjPair (x v).1.γ) ≤
     selmerModule _ (unionWithConj S T) K _ := fun c ⟨a, z'⟩ ↦ selmerModule_mono
     a l fun v o ↦ have ⟨w, j, e⟩ : ∃ w ∈ J \ T, v = w ∨ v = star w := by clear * - o; grind
-    (hp.3 w (sdiff_subset j) |> fun p ↦ exists_conj_side_detects (nsmul_quot_eq_zero hk) _ p.6.2.2
-      p.5 (by clear * - o h; grind [inertiaAbove, IsBalanced]) e).elim fun b ⟨_, _, H⟩ ↦
+    (hp.anticyclotomic w (sdiff_subset j) |> fun p ↦
+        exists_conj_side_detects (nsmul_quot_eq_zero hk) _ p.tame_gen.2.2
+      p.notMem (by clear * - o h; grind [inertiaAbove, IsBalanced]) e).elim fun b ⟨_, _, H⟩ ↦
     (H c a congr(($z' ⟨w, j⟩ ⟨b, ·⟩))).1
   let g (s : _ × _) k i := length O (X s.1 s.1 s.2 i k)
   obtain ⟨⟨J, x⟩, ⟨h₀, B, d⟩, W⟩ := (InvImage.wf (univ.sum <| g · (ϖ * a)) wellFounded_lt).has_min
@@ -95,25 +97,28 @@ lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _
   refine ⟨_, _, _, h₀, Nat.cast_le.1 (le_of_add_le_left d), fun i ↦
     by_cases (h₀.length_le_of_unseen_class (h i) rfl hS ha · fun P q Z r ↦
     relLength_eq_zero.1 (not_bot_lt_iff.1 fun y ↦ ?_)) fun u ↦ (B i).trans' (length_le_of_le_map
-    ((f.1.compLeft _).compLeft _) _ (mk_surjective.comp_left.comp_left.forall.2 fun s v ↦ by
+    ((f.val.compLeft _).compLeft _) _ (mk_surjective.comp_left.comp_left.forall.2 fun s v ↦ by
     choose a e using (mem_span_singleton.1 <| hϖ.maximalIdeal_eq.le fun h ↦ u ⟨_, v, ·, ·, h.map _⟩)
     cases funext₂ e
-    exact ⟨(a · ·), v.imp (fun h ↦ (comp_mem_obeying_iff .id).2 (f.2.le <|
-      (comp_mem_obeying_iff _).1 h · · ·)) (.desc _ _ · (ker_eq_bot.1 f.2).comp_left), rfl⟩))⟩
+    exact ⟨(a · ·), v.imp (fun h ↦ (comp_mem_obeying_iff .id).2 (f.property.le <|
+      (comp_mem_obeying_iff _).1 h · · ·)) (.desc _ _ · (ker_eq_bot.1 f.property).comp_left),
+      rfl⟩))⟩
   have K := by simpa [q, ker_pi, iInf_subtype] using I (r 0) J
   choose b c H using fun k [NeZero k] ↦
     tilting (evalConjPair Z.γ) (evalConjPair Z.φ) (X (insert P J) J x i k)
   obtain ⟨t, v, ht, hu⟩ := by simpa [residue_surjective.exists] using
     Cardinal.exists_notMem_of_length_lt (0 :: b (ϖ * a) ++ b a) (.trans_le (mod_cast
-    (h i).5.trans_le' (by clear * - c; grind [card_prod, card_bool])) (Cardinal.natCast_toNat_le _))
+    (h i).lt_card_residue.trans_le' (by
+    clear * - c; grind [card_prod, card_bool])) (Cardinal.natCast_toNat_le _))
   let u := (insert P J, update x P (Z, Pi.single i v.unit.inv))
   have A j k : X u.1 u.1 u.2 j k ≤ X u.1 J x .. ⊓ ker (evalConjPair Z.γ - (u.2 P).2 j • evalConjPair
     Z.φ) := by
     intro c member
     have subset : tieRelations (n := n j) J x j ⊆ tieRelations (insert P J) u.2 j := by
       rintro _ ⟨⟨v, side⟩, rfl⟩
-      have ne : v.1 ≠ P := ne_of_mem_of_not_mem v.2 q
-      exact ⟨(⟨v.1, mem_insert_of_mem v.2⟩, side), by simp only [u, Function.update_of_ne ne]⟩
+      have ne : v.val ≠ P := ne_of_mem_of_not_mem v.property q
+      exact ⟨(⟨v.val, mem_insert_of_mem v.property⟩, side), by
+          simp only [u, Function.update_of_ne ne]⟩
     refine ⟨selmerModule_mono member ?_, ?_⟩
     · exact Set.union_subset_union (Set.union_subset_union (fun _ h ↦ h) subset) (fun _ h ↦ h)
     have tie (b : Bool) := mem_obeying.1 (mem_selmerModule_iff.1 member).2.2.1
@@ -129,7 +134,7 @@ lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _
     grw [length_mono, H k t h, length_mono, relLength_add_length_inf]
     all_goals try grw [K hk .rfl]
     grw [A]
-    simp +contextual [u, smul_smul, IsConcreteLE.le_iff],
+    simp +contextual [u, smul_smul, le_iff_mem_imp_mem],
     fun j e ↦ by simpa [bot_eq_zero'] using length_mono ((A ..).trans (by simp [u, X, *]))⟩
   have L := lt_of_le_of_lt' (by simpa [bot_eq_zero', sum_update_of_mem, X] using sum_mono (U ha
     ht)) (ENat.lt_add_left (by simp [g, X, finite_length]) y)
@@ -215,13 +220,13 @@ private lemma addVal_eval_one_le_of_drop_tie {O : CoeffRing ℓ} {N : ℕ} {I In
     ext relation
     constructor
     · rintro (⟨⟨v, b⟩, rfl⟩ | ⟨⟨v, b⟩, rfl⟩)
-      · exact ⟨(⟨v.1, mem_of_mem_erase v.2⟩, b), rfl⟩
-      · have same : v.1 = P₀ := mem_singleton.1 v.2
-        exact ⟨(⟨v.1, show v.1 ∈ J from same.symm ▸ o⟩, b), rfl⟩
+      · exact ⟨(⟨v.val, mem_of_mem_erase v.property⟩, b), rfl⟩
+      · have same : v.val = P₀ := mem_singleton.1 v.property
+        exact ⟨(⟨v.val, show v.val ∈ J from same.symm ▸ o⟩, b), rfl⟩
     · rintro ⟨⟨v, b⟩, rfl⟩
-      by_cases same : v.1 = P₀
-      · exact Or.inr ⟨(⟨v.1, mem_singleton.2 same⟩, b), rfl⟩
-      · exact Or.inl ⟨(⟨v.1, mem_erase.2 ⟨same, v.2⟩⟩, b), rfl⟩
+      by_cases same : v.val = P₀
+      · exact Or.inr ⟨(⟨v.val, mem_singleton.2 same⟩, b), rfl⟩
+      · exact Or.inl ⟨(⟨v.val, mem_erase.2 ⟨same, v.property⟩⟩, b), rfl⟩
   have relations :
       (L ∪ {.single galoisElement 1} ∪ tieRelations (J.erase P₀) x i) ∪ tieRelations {P₀} x i =
         L ∪ tieRelations J x i ∪ {.single galoisElement 1} := by
@@ -256,29 +261,30 @@ private lemma addVal_eval_one_le_of_drop_tie {O : CoeffRing ℓ} {N : ℕ} {I In
 omit hS hz in
 private lemma normLength_eval₂_le {O R : CoeffRing ℓ} {J : Type}
     (h : O ≤ R) (y : J → ↑O) (P : MvPolynomial J ↑O) {bound : ℝ≥0∞}
-    (estimate : ellVal (eval y P).1 ≤ bound) :
-    R.normLength (addVal ↑R (eval₂Hom (inclusion h).1 ((inclusion h).1 ∘ y) P)) ≤ bound := by
-  have evaluation : eval₂Hom (inclusion h).1 ((inclusion h).1 ∘ y) P =
-      (inclusion h).1 (eval y P) := by
+    (estimate : ellVal (eval y P).val ≤ bound) :
+    R.normLength (addVal ↑R (eval₂Hom (inclusion h).toRingHom ((inclusion h).toRingHom ∘ y) P)) ≤
+        bound := by
+  have evaluation : eval₂Hom (inclusion h).toRingHom ((inclusion h).toRingHom ∘ y) P =
+      (inclusion h).toRingHom (eval y P) := by
     symm
     simpa only [RingHom.comp_id, eval₂_id, coe_eval₂Hom] using
-      eval₂_comp_left (inclusion h).1 (RingHom.id _) y P
+      eval₂_comp_left (inclusion h).toRingHom (RingHom.id _) y P
   rw [normLength_addVal, evaluation]
   exact estimate
 
 omit hS hz in
 private lemma aux_pointChar_isFromU1 {J : Finset (FinPlace E)} {q : ℕ} [NeZero q]
     (data : J → AuxPrimeData E q)
-    (auxiliary : ∀ j : J, IsAnticyclotomicAt (placesDividing E ℓ) j.1 (data j))
+    (auxiliary : ∀ j : J, IsAnticyclotomicAt (placesDividing E ℓ) j.val (data j))
     {I : Set (FinPlace E)} {y : J → PadicAlgCl ℓ} (hy : ∀ j, y j ^ q = 1)
-    (outside : ∀ j : J, j.1 ∉ I → y j = 1) :
+    (outside : ∀ j : J, j.val ∉ I → y j = 1) :
     IsFromU1 (placesDividing E ℓ) I (pointChar (fun j ↦ (data j).h) y hy) := by
   let θ (j : J) := (data j).h
   choose φ hφ hfinite hchar using fun j : J ↦ (auxiliary j).exists_ideleChar
-  use (LocallyConstant.unflip (⟨θ ·, (auxiliary _).isLocallyConstant⟩)).2.comp
+  use (LocallyConstant.unflip (⟨θ ·, (auxiliary _).isLocallyConstant⟩)).isLocallyConstant.comp
       (pointChar (Pi.evalMonoidHom _) y hy), pointChar φ y hy, by simp [hφ],
     fun u hu k ↦ prod_eq_one _ fun j ↦ by
-      by_cases member : j.1 ∈ I <;> simp +contextual [*],
+      by_cases member : j.val ∈ I <;> simp +contextual [*],
     (by simp [hchar _ · · ·])
 
 /-- Let ρ_i be balanced up to β_i, val_k families, z inertial at S₀ off ℓ, v(μ(z) − 1) ≤ c, β_i + v
@@ -290,15 +296,19 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
   _ →* Matrix _ (n i) O} {μ : κ → T → _} {L : ∀ _, _} {B : ι → _} (hρ : ∀ i, IsBalanced ℓ S (ρ i)
   (L i) (γ i) (β i) M) {val : κ → _} (hf : ∀ k, IsFamily S₀ (μ k) (val k)) (hB : ∀ i, B i ≠ ⊤) (hβ :
   ∀ i, O.normLength (β i + ∑ b, addVal _ (ρ i (idOrConjInv b z) - 1).det) ≤ B i) {c η : ℝ≥0} (hc :
-  ∀ k t, ellVal ((μ k t z).1 - 1) ≤ c) (hη : 0 < η) m : ∃ I ψ, ∀ d ∈ Set.Icc 1 m,
+  ∀ k t, ellVal ((μ k t z).val - 1) ≤ c) (hη : 0 < η) m : ∃ I ψ, ∀ d ∈ Set.Icc 1 m,
   (∀ k, ellVal (val k I (ψ ^ d)) ≤ ellVal (val k ∅ 1) + 8 * c + η) ∧ IsAuxTwist S₀ I (ψ ^ d) η ∧
-  ∀ i, ∀ᶠ O' in atTop, ∃ hO : O ≤ O', ∃ ψ', (∀ g, (ψ' g).1 = (ψ ^ d) g) ∧
-  O'.normLength (length O' (selmerModule (twistRep (inclusion hO).1 ψ' (ρ i)) (unionWithConj S I)
-  (mapRel (inclusion hO).1 '' (L i ∪ {.single (γ i) 1})) (QuotSpan (ℓ ^ M : ↑O')))) ≤ B i + η := by
+  ∀ i, ∀ᶠ O' in atTop, ∃ hO : O ≤ O', ∃ ψ', (∀ g, (ψ' g).val = (ψ ^ d) g) ∧
+  O'.normLength (length O' (selmerModule (twistRep (inclusion hO).toRingHom ψ' (ρ i))
+      (unionWithConj S I)
+  (mapRel (inclusion hO).toRingHom '' (L i ∪ {.single (γ i) 1})) (QuotSpan (ℓ ^ M : ↑O')))) ≤ B i +
+  η := by
   choose J₀ hJ using exists_isPencil hS hz hρ ((Eventually.all fun k ↦ .all fun t ↦
-    ((IsUltrametricDist.isClosed_ball ..).preimage (Units.continuous_val.comp ((hf _).1
+    ((IsUltrametricDist.isClosed_ball ..).preimage (Units.continuous_val.comp
+        ((hf _).continuous_unitary
     _))).compl_mem_nhds (ellVal_le_iff.1 (hc k t)).not_gt).and (.all fun i ↦ (((hρ
-    i).1.comp_continuous continuous_conjGal.inv).prodMk (hρ i).1).eventually_eq z)) dvd_rfl
+    i).isLocallyConstant.comp_continuous continuous_conjGal.inv).prodMk
+    (hρ i).isLocallyConstant).eventually_eq z)) dvd_rfl
   choose δ hδ small_delta using exists_pos_mul_lt hη (J₀ * 8 + 2)
   let B' : ι ⊕ κ → ℝ≥0∞ := B ⊕ᵥ fun k ↦ ellVal (val k ∅ 1) + 8 * c
   have finite_bound : ∀ s, B' s ≠ ⊤ := by
@@ -306,7 +316,7 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
     cases s with
     | inl i => exact hB i
     | inr k =>
-      have finite_val : ellVal (val k ∅ 1) ≠ ⊤ := by simp [ellVal, (hf k).4]
+      have finite_val : ellVal (val k ∅ 1) ≠ ⊤ := by simp [ellVal, (hf k).val_empty_ne_zero]
       exact ENNReal.add_ne_top.2 ⟨finite_val, ENNReal.mul_ne_top (by norm_num) (by simp)⟩
   let b (s : ι ⊕ κ) : ℝ≥0 := (B' s).toNNReal
   have W : (fun s ↦ (b s : ℝ≥0∞)) = B' := funext fun s ↦ ENNReal.coe_toNNReal (finite_bound s)
@@ -315,7 +325,8 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
     (Ici_mem_atTop _)).exists
   choose P₀ J x hp hJ hl using hJ N
   let θ (j : J) := (x j).1.h
-  obtain ⟨A, o, q, a⟩ := hp.1, hp.2, J.erase_subset P₀, fun j : J ↦ hp.3 _ j.2
+  obtain ⟨A, o, q, a⟩ := hp.auxiliary, hp.helper_mem, J.erase_subset P₀,
+      fun j : J ↦ hp.anticyclotomic _ j.property
   have Q {y hy I} (outside : ∀ j, ↑j ∉ I → y j = (1 : PadicAlgCl ℓ) :=
       by simp +contextual [t]) :
       IsFromU1 (placesDividing E ℓ) I (pointChar θ y hy) :=
@@ -323,17 +334,20 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
   have U {I} : I ⊆ J → IsAuxiliary S₀ I := by clear * - A; grind
   have K {k} I (v : J) s := ((hf k).3 I v · (U s) · · _ _ (a v).3 (a v).4)
   choose O' hN hk hO hm V hV using (hN.and (hk.and (.and (Ici_mem_atTop O) (.and (.all fun p :
-    (κ × T) × J × ℤˣ ↦ eventually_mem (norm_eq_one_of_continuous ((hf p.1.1).1 p.1.2) ((x
-    p.2.1).1.φ ^ p.2.2.1)).le) (.all fun p : κ × Set.Iic J ↦ (
-    let ⟨_, _, g, c, a, b⟩ := (hf p.1).2 _ (U p.2.2); .mono (.all (eventually_mem <| a ·)) fun O H ↦
+    (κ × T) × J × ℤˣ ↦
+    eventually_mem (norm_eq_one_of_continuous ((hf p.1.1).continuous_unitary p.1.2) ((x
+    p.2.1).1.φ ^ p.2.2.val)).le) (.all fun p : κ × Set.Iic J ↦ (
+    let ⟨_, _, g, c, a, b⟩ := (hf p.1).exists_interp _ (U p.2.property);
+    .mono (.all (eventually_mem <| a ·)) fun O H ↦
     ⟨∑ i, C ⟨_, H i⟩ * ∏ j, X j ^ (θ j (g i)).toAdd.val, by simp [b]⟩ : ∀ᶠ O : CoeffRing ℓ in _,
-    ∃ F, ∀ {y} hy, (eval y F : O.1).1 = val p.1 p.2 (pointChar θ (y ·) hy))))))).exists
-  let e := (inclusion hO).1
+    ∃ F, ∀ {y} hy, (eval y F : O.val).val = val p.1 p.2 (pointChar θ (y ·) hy))))))).exists
+  let e := (inclusion hO).toRingHom
   have r i := hp.length_le_of_drop_ties i (by simp [reduceModPow,
     (hρ i).2 · <| ·.imp fun _ ↦ by gcongr]) k l fun _ ↦ id
   let t (s : ι ⊕ κ) (j : J) := ite (↑j = P₀) 1 (s.elim (e ∘ (x j).2) 0)
   choose G g g' using fun i ↦ exists_sharp_fitting_poly (.id _) (unionWithConj S J)
-    (a · |>.isLocallyConstant) (hρ i).1 (L i ∪ {.single (γ i) 1} ∪ tieRelations (J.erase P₀) x i) 1
+    (a · |>.isLocallyConstant) (hρ i).isLocallyConstant (L i ∪ {.single (γ i) 1} ∪ tieRelations
+        (J.erase P₀) x i) 1
   -- First along a line.
   let probes : (J × ι × Bool) ⊕ ((κ × T) × J × ℤˣ) → Polynomial ↑O' :=
     (fun (v, i, side) ↦ ((ρ i (idOrConjInv side (x v).1.φ)⁻¹).map e).charpoly) ⊕ᵥ
@@ -354,13 +368,13 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
     rw [sum_eq]
     exact Nat.mul_le_mul_right _ hJ
   have line_bound (s : (ι ⊕ κ) × Set.Icc (1 : ℕ) 1) :
-      ellVal ((line s).eval 1).1 ≤ b s.1 := by
+      ellVal ((line s).eval 1).val ≤ b s.1 := by
     have evaluated : (line s).eval 1 =
         eval 1 (s.1.elim (.map e ∘ G) (V ⟨·, {P₀}, by simpa⟩)) :=
       eval_line_at_one (t s.1) _
     rw [evaluated]
     obtain ⟨i | k', _⟩ := s
-    · change ellVal (eval 1 (MvPolynomial.map e (G i))).1 ≤ b (.inl i)
+    · change ellVal (eval 1 (MvPolynomial.map e (G i))).val ≤ b (.inl i)
       rw [← eval₂_eq_eval_map]
       have evaluation : eval₂ e (1 : J → ↑O') (G i) = e (eval 1 (G i)) := by
         rw [← MvPolynomial.eval₂_id, MvPolynomial.eval₂_comp_left]
@@ -370,43 +384,43 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
         simp
       rw [evaluation]
       simp only [congrFun W, B', Sum.elim_inl]
-      have fixed : ellVal (e (eval 1 (G i))).1 = O.normLength (addVal ↑O (eval 1 (G i))) :=
+      have fixed : ellVal (e (eval 1 (G i))).val = O.normLength (addVal ↑O (eval 1 (G i))) :=
         calc
-          _ = ellVal (eval 1 (G i)).1 := rfl
+          _ = ellVal (eval 1 (G i)).val := rfl
           _ = _ := (normLength_addVal (O := O) (eval 1 (G i))).symm
       rw [fixed]
       have reduction := r i (↑O) (RingHom.id _) (u := 1) (one_pow _) {P₀}
-        (idOrConjInv ·.2 z) (by simpa) (by simp) (by simpa using! hp.5.2 i)
+        (idOrConjInv ·.2 z) (by simpa) (by simp) (by simpa using! hp.helper_near.2 i)
         (S := unionWithConj S J)
         (L := L i ∪ {.single (γ i) 1} ∪ tieRelations (J.erase P₀) x i)
       have combined := addVal_eval_one_le_of_drop_tie o i x (ρ i) (γ i) (L i)
         (G i) (g i) reduction
       exact (normLength_mono (O := O) (combined.trans (add_le_add (hl i) le_rfl))).trans (hβ i)
-    · change ellVal (eval 1 (V ⟨k', {P₀}, by simpa⟩)).1 ≤ b (.inr k')
-      have values : ∀ j : J, ((1 : J → ↑O') j).1 ^ ℓ ^ N = 1 := fun _ ↦ one_pow _
+    · change ellVal (eval 1 (V ⟨k', {P₀}, by simpa⟩)).val ≤ b (.inr k')
+      have values : ∀ j : J, ((1 : J → ↑O') j).val ^ ℓ ^ N = 1 := fun _ ↦ one_pow _
       rw [hV _ values]
       simp only [congrFun W, B', Sum.elim_inr]
       convert! K ∅ ⟨_, o⟩ (by simpa) nofun 1 ⟨.const _, 1, by simp⟩ c (by
-        simpa [ellVal_le_iff, dist_eq_norm'] using hp.5.1 k')
+        simpa [ellVal_le_iff, dist_eq_norm'] using hp.helper_near.1 k')
       ext
       simp
   obtain ⟨u, f₃, root_bounds⟩ := hk (Fin 1) _ le_rfl probes line 1 monic degree (by simp) line_bound
   have p j := (root_bounds j).1
   have s j := (root_bounds j).2
   choose F f ϕ using fun i ↦ exists_sharp_fitting_poly e (unionWithConj S J)
-    (a · |>.isLocallyConstant) (hρ i).1 (L i ∪ {.single (γ i) 1})
+    (a · |>.isLocallyConstant) (hρ i).isLocallyConstant (L i ∪ {.single (γ i) 1})
       (fun j ↦ 1 + t (.inl i) j * (u 0 - 1))
   have line_value (v : ι ⊕ κ) :
       ellVal (eval (fun j ↦ 1 + t v j * (u 0 - 1))
-        (v.elim (.map e ∘ G) (V ⟨·, {P₀}, by simpa⟩))).1 ≤ ↑δ + ↑(b v) := by
+        (v.elim (.map e ∘ G) (V ⟨·, {P₀}, by simpa⟩))).val ≤ ↑δ + ↑(b v) := by
     simpa only [line, pow_one, eval_line, ENNReal.coe_add] using f₃ ⟨v, 1, by simp⟩
   have left_value i :
-      ellVal (eval₂Hom e (fun j ↦ 1 + t (.inl i) j * (u 0 - 1)) (G i)).1 ≤
+      ellVal (eval₂Hom e (fun j ↦ 1 + t (.inl i) j * (u 0 - 1)) (G i)).val ≤
         ↑δ + ↑(b (.inl i)) := by
     simpa only [Sum.elim_inl, Function.comp_apply, ← eval₂_eq_eval_map, coe_eval₂Hom] using
       line_value (.inl i)
   have right_value k' :
-      ellVal (eval (fun j ↦ 1 + t (.inr k') j * (u 0 - 1)) (V ⟨k', {P₀}, by simpa⟩)).1 ≤
+      ellVal (eval (fun j ↦ 1 + t (.inr k') j * (u 0 - 1)) (V ⟨k', {P₀}, by simpa⟩)).val ≤
         ↑δ + ↑(b (.inr k')) := by
     simpa only [Sum.elim_inr] using line_value (.inr k')
   -- Then to common roots of unity.
@@ -421,7 +435,7 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
         normLength_addVal _ ▸ (ellVal_le_ellVal ((dvd_iff_norm_le ..).1 ⟨det _, by
           erw [eval_charpoly, ← det_mul, sub_one_mul]; congr
           simp [← Matrix.map_mul, ← map_mul, smul_one_eq_diagonal]⟩)).trans
-        (s 0 (.inl (⟨_, q z.1.2⟩, i, z.2))), ← hJ]
+        (s 0 (.inl (⟨_, q z.1.property⟩, i, z.2))), ← hJ]
       simp only [sum_const, card_univ, mem_erase, ne_eq, card_prod, card_coe, card_bool,
         nsmul_eq_mul,
         Nat.cast_mul, Nat.cast_ofNat, add_eq_top, coe_ne_top, or_self, not_false_eq_true,
@@ -429,7 +443,7 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
       gcongr
       norm_num
     simp only [Sum.elim_inr, ENNReal.coe_add, ENNReal.coe_mul, coe_natCast, coe_ofNat]
-    have y j : (1 + t (.inr k') j * (u 0 - 1)).1 ^ ℓ ^ N = 1 := mod_cast l.dest.choose_spec ▸ by
+    have y j : (1 + t (.inr k') j * (u 0 - 1)).val ^ ℓ ^ N = 1 := mod_cast l.dest.choose_spec ▸ by
       simp [pow_add, pow_mul, t, add_ite, *]
     grw [← right_value k', hV _ y, hV _ y, ← hJ, ← q,
       ← @Finset.induction_on' _ (fun I ↦ ellVal (val k' (insert
@@ -439,15 +453,16 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
     grw [I.insert_comm, K _ v (by grw [b]; simp [*]) (by simp [*]) _ Q δ fun z t ↦ (ellVal_le_ellVal
       ((hp.pointChar_idOrConjInv y v true).2 different ▸ by fin_cases t <;> simp [t, probes,
       (isUnit_iff_norm_eq_one _).1 (.of_pow_eq_one (p 0) out),
-      norm_eq_one_of_continuous, (hf _).1, sub_div', inv_eq_one_div, norm_pos_iff.1, norm_sub_rev,
-      mul_comm (u 0).1, mul_one_div, -one_div])).trans (s 0 (.inr ((k', z), v, -t))), i]
+      norm_eq_one_of_continuous, (hf _).continuous_unitary, sub_div', inv_eq_one_div,
+      norm_pos_iff.1, norm_sub_rev,
+      mul_comm (u 0).val, mul_one_div, -one_div])).trans (s 0 (.inr ((k', z), v, -t))), i]
     simp [w, add_mul, add_assoc])
   replace f s := (f s).trans (.trans_eq (coe_le_coe.2 (by linarith)) congr($W _ + η))
-  have hd d j : (ζ j ^ d).1 ^ ℓ ^ N = 1 := mod_cast by simp [pow_right_comm _ d, hζ]
+  have hd d j : (ζ j ^ d).val ^ ℓ ^ N = 1 := mod_cast by simp [pow_right_comm _ d, hζ]
   use J, pointChar θ _ (hd 1), fun d e ↦ ?_
   rw [show _ ^ d = pointChar θ _ (hd d) by ext; simp [← prod_pow, pow_right_comm]]
   refine ⟨(hV .. ▸ f ⟨.inr ·, d, e⟩ :), ⟨A, Q, _, fun v ↦
-    ⟨(a v).5, map_one _, _, _, (a v).6.2.2⟩, ?_⟩, ?_⟩
+    ⟨(a v).notMem, map_one _, _, _, (a v).tame_gen.2.2⟩, ?_⟩, ?_⟩
   · refine (sum_le_card_nsmul _ _ ↑δ fun v _ ↦
       (hp.pointChar_idOrConjInv (hd d) v true).1 ▸ by simpa using w v ⟨d, e⟩).trans ?_
     have aux : (J₀ : ℝ≥0) ≤ J₀ * 8 + 2 := by
@@ -465,8 +480,8 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
   · intro i
     refine mem_atTop_sets.2 ⟨O', fun R h ↦ ⟨hO.trans h,
       pointChar θ (inclusion h ∘ ζ ^ d) (Subtype.ext <| hd d ·), by simp, ?_⟩⟩
-    let point : J → ↑R := (inclusion h).1 ∘ ζ ^ d
-    have length_bound := ϕ i (↑R) (inclusion h).1 point
+    let point : J → ↑R := (inclusion h).toRingHom ∘ ζ ^ d
+    have length_bound := ϕ i (↑R) (inclusion h).toRingHom point
     have eval_bound := normLength_eval₂_le h (ζ ^ d) (F i) (f ⟨.inl i, d, e⟩)
     exact (normLength_mono (O := R) length_bound).trans eval_bound
 

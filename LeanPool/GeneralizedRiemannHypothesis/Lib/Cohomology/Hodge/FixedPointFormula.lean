@@ -69,7 +69,7 @@ omit [CharZero k] in
 private lemma offPoints_whisker_le_preimage_scaledGraph [IsSepFunctor X] {E : Type} [Field E]
     [Algebra k E] {W : CommAlg E ⥤ Type 1} (u c : W ⟶ restrictAlg k E ⋙ X)
     (s : Finset (W.obj (of E E))) (t : E)
-    (h_field : ∀ K : CommAlg E, IsField K.1 → ∀ x : W.obj K, c.app K x = u.app K x →
+    (h_field : ∀ K : CommAlg E, IsField K.carrier → ∀ x : W.obj K, c.app K x = u.app K x →
       ∃ w ∈ s, x = W.map structureMap w) :
     (offPoints (s : Set (W.obj (of E E)))).whisker sqZeroExt ≤
       (((offDiagonal X).whisker (restrictAlg k E)).whisker sqZeroExt).preimage
@@ -275,7 +275,7 @@ private lemma diagonal_point_sum [IsSepFunctor X] {E : Type} {dimension : ℕ}
     (s : Finset (W.obj (of E E))) (t : E) (n : W.obj (of E E) → E)
     (hs' : IsCoincidenceSet u c s) (hJ : ∀ w ∈ s, HasJacobianRatio u c dimension t (n w) w)
     (δ : HodgeH (relFreeAb (offDiagonal X)) dimension)
-    (hδ : ∀ K (z : X.obj K), IsField K.1 →
+    (hδ : ∀ K (z : X.obj K), IsField K.carrier →
       ∃ (a : EtaleChart dimension X) (O : Subfunctor (X ⊗ X)), IsOpenSub O ∧
       (z, z) ∈ O K ∧ ∀ B, ∀ p ∈ O B, ∃ φ ψ, X.map φ a.point = p.1 ∧
       X.map ψ a.point = p.2 ∧ IsLocalSymbol δ p (fun _ x ↦ x.1 = x.2)
@@ -388,8 +388,8 @@ lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : HodgeH (_root_.GRH.r
 
 /-- If X has an atlas of dimension d and the k-points z, z' take the same value under every map
 from X to the affine line, then cl(z) = cl(z') in Hdg^d(X). -/
-lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (g _ z).1 0 =
-  (g _ z').1 0) : pointClass d z = pointClass d z' := by
+lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (g _ z).down 0 =
+  (g _ z').down 0) : pointClass d z = pointClass d z' := by
   repeat rw [← (exists_diagonal_pointClass.choose_spec _).2.1]
   apply AddMonoidHom.eqOn_closureM _ (kunneth _)
   rintro _ ⟨a, n, h, x, y, rfl⟩

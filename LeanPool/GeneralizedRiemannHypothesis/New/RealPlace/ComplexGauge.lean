@@ -49,8 +49,8 @@ lemma complex_embedH_mconv_dirac {g : 𝔰.G₁} (h : g ∈ besselH) :
   let _ : SFinite μ := inferInstanceAs
     (SFinite (volume : Measure (GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ))))
   let _ : μ.IsMulRightInvariant := ⟨fun u ↦
-    (measurePreserving_haarU 1 u.1 1 (.mulRight u)
-      (by simpa using mem_U.1 u.2) (by simp)).2⟩
+    (measurePreserving_haarU 1 u.val 1 (.mulRight u)
+      (by simpa using mem_U.1 u.property) (by simp)).map_eq⟩
   have commute : μ ∗ₘ Measure.dirac k = μ := by
     rw [mconv_dirac, map_mul_right_eq_self]
   have measurableMap : Measurable (toBesselH 𝔰 (1 : ℂ)) := continuous_embedH.measurable
@@ -66,7 +66,7 @@ lemma complex_embedH_mconv_dirac {g : 𝔰.G₁} (h : g ∈ besselH) :
   positions] noncomputable def RealPlaceSizes.complexLevel :
   Level {i // i ≠ 𝔰.k₀} (𝔰.middleGram (1 : ℂ)) 0 := by
   refine ⟨complexBasis 𝔰, cellLaw 𝔰.ϱ ∗ₘ volume.map embedH, volume.map embedH, 1, toLp 2 ⁻¹'
-    Metric.ball 0 4⁻¹, {x | ‖x.1.1‖ ≤ ρ}, .univ, ⟨ae_mem_mconv ?_ ?_, map_orbitPoint_cellLaw_top
+    Metric.ball 0 4⁻¹, {x | ‖x.val.val‖ ≤ ρ}, .univ, ⟨ae_mem_mconv ?_ ?_, map_orbitPoint_cellLaw_top
     ?_⟩, ⟨?_, fun _ hs ↦ complex_embedH_mconv_dirac hs, ?_⟩, ?_,
     ⟨isOpen_ball.preimage (by fun_prop), ?_, ((PiLp.antilipschitzWith_toLp 2
     _).isBounded_preimage isBounded_ball).isCompact_closure⟩, isCompact_U_norm_le _, .univ⟩ <;>
@@ -94,10 +94,10 @@ private lemma lintegral_gram_representative (f : 𝔰.G₁ → ℝ≥0∞) (meas
     (M : 𝔰.FrameMat) (openM : M ∈ openCell)
     (gram : realFrameGram ((liftUnitri x)⁻¹ * (embedH w⁻¹ * g * embedH t⁻¹) * liftUnitri y) = M) :
     (∫⁻ v : (𝔰.middleGram 1).besselU0, ∫⁻ u : (𝔰.middleGram 1).besselU0,
-      f ((liftUnitri y)⁻¹ * v.1⁻¹ * embedH t * g⁻¹ * (embedH w * (u.1 * liftUnitri x)))
+      f ((liftUnitri y)⁻¹ * v.val⁻¹ * embedH t * g⁻¹ * (embedH w * (u.val * liftUnitri x)))
         ∂𝔰.besselHaar₀ ∂𝔰.besselHaar₀) ≤
       ∫⁻ a : (𝔰.middleGram 1).besselU0, ∫⁻ u : (𝔰.middleGram 1).besselU0,
-        f (u.1 * embedH k * gramSection M * (embedH w)⁻¹ * a.1⁻¹)
+        f (u.val * embedH k * gramSection M * (embedH w)⁻¹ * a.val⁻¹)
           ∂𝔰.besselHaar₀ ∂𝔰.besselHaar₀ := by
   have D x h b := @(((measurePreserving_conj_bessel mem_besselU0_iff_apply
     besselS_le_normalizer_besselU0 (mem_besselS.2 ⟨_, liftUnitri_mem_besselU x, _, toBesselH_mem h,
@@ -113,7 +113,7 @@ private lemma lintegral_gram_representative (f : 𝔰.G₁ → ℝ≥0∞) (meas
       refine .of_forall fun u ↦ ?_
       simp only [Function.comp_apply, Subgroup.coe_mul, Subgroup.coe_inv]
       let gramRepresentative := gramSection M
-      let right : 𝔰.G₁ := u.1 * embedH k * gramRepresentative * (embedH w)⁻¹ * (a.1)⁻¹
+      let right : 𝔰.G₁ := u.val * embedH k * gramRepresentative * (embedH w)⁻¹ * (a.val)⁻¹
       change f _ = f right
       rw [← j (r * w⁻¹) (p * k⁻¹) right]
       congr 1
@@ -128,8 +128,8 @@ private lemma lintegral_gram_representative (f : 𝔰.G₁ → ℝ≥0∞) (meas
             group
           _ = _ := congrArg Inv.inv e
       calc
-        _ = leftRotation * a.1 * leftRotation⁻¹ * (unipotentOf b)⁻¹ *
-            middle * unipotentOf q * rightRotation * (u.1)⁻¹ * rightRotation⁻¹ := by
+        _ = leftRotation * a.val * leftRotation⁻¹ * (unipotentOf b)⁻¹ *
+            middle * unipotentOf q * rightRotation * (u.val)⁻¹ * rightRotation⁻¹ := by
           dsimp only [leftRotation, rightRotation, middle]
           group
         _ = _ := by
@@ -170,25 +170,25 @@ private lemma lintegral_cell_density_compare (f : 𝔰.G₁ → ℝ≥0∞)
     (z : ∀ i, c i ≠ 0) (hk : 1 < 𝔰.k)
     (chart : γ = weylElem 𝔰.ϱ (fun i ↦ Units.mk0 (c (Fin.ofNat 𝔰.n i)) (z _)) *
       cellChart 𝔰 𝔰.ϱ (c (last 𝔰.ϱ))) :
-    (∏ a : Fin 𝔰.n, cellDensity 𝔰 a.1 (c a)) *
+    (∏ a : Fin 𝔰.n, cellDensity 𝔰 a.val (c a)) *
       (∫⁻ y : 𝔰.G₁, ∫⁻ a : UpperEntries 𝔰.n × (𝔰.middleGram 1).besselU0,
         .ofReal (volU 𝔰.k / volU (𝔰.ϱ + (card 𝔰.κ + 1 + 𝔰.ϱ))) *
-          f ((a.2.1 * liftUnitri a.1)⁻¹ * (embedH t * (γ⁻¹ * y)))
+          f ((a.2.val * liftUnitri a.1)⁻¹ * (embedH t * (γ⁻¹ * y)))
         ∂volume.prod 𝔰.besselHaar₀
       ∂(Measure.map embedH volume ∗ₘ Measure.map Subtype.val 𝔰.besselHaar))
-    ≤ (∏ x : Fin 𝔰.n, ‖c x‖ₑ ^ (4 * (𝔰.ϱ - x.1))) *
+    ≤ (∏ x : Fin 𝔰.n, ‖c x‖ₑ ^ (4 * (𝔰.ϱ - x.val))) *
       ∫⁻ q : UpperEntries 𝔰.n × UpperEntries 𝔰.n,
         openCell.indicator (fun Z ↦ ∫⁻ (a : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)),
           ∫⁻ v : (𝔰.middleGram 1).besselU0, ∫⁻ u : (𝔰.middleGram 1).besselU0,
             .ofReal (𝔰.openCellConst * gramDiscReal Z ^ (𝔰.k - 1)) *
-              f (u.1 * (embedH k * (gramSection Z * ((embedH a)⁻¹ * v.1⁻¹))))
+              f (u.val * (embedH k * (gramSection Z * ((embedH a)⁻¹ * v.val⁻¹))))
             ∂𝔰.besselHaar₀ ∂𝔰.besselHaar₀)
           ((unitriMatrix q.1)ᴴ * Matrix.diagonal c * unitriMatrix q.2).row := by
   by_cases hsmall : ‖c (last 𝔰.ϱ)‖ ≤ 1
   · have powerPositive : 𝔰.k - 1 ≠ 0 := by omega
     have cellZero : cellDensity 𝔰 𝔰.ϱ (c (last 𝔰.ϱ)) = 0 := by
       simp [cellDensity, hsmall, powerPositive]
-    have productZero : (∏ a : Fin 𝔰.n, cellDensity 𝔰 a.1 (c a)) = 0 :=
+    have productZero : (∏ a : Fin 𝔰.n, cellDensity 𝔰 a.val (c a)) = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ (last 𝔰.ϱ)) cellZero
     rw [productZero, zero_mul]
     exact bot_le
@@ -248,9 +248,9 @@ private lemma haarRatio_volume_bound :
   have n := by simpa [stackMeasure_zero_eq, ascConv, ascConv_heisenbergMeasure_eq_besselHaar] using
     e
   -- one test function is enough: the indicator f of a ball
-  have positive : (volume : Measure 𝔰.G₁) {g | ‖g.1.1‖ ≤ 2} ≠ 0 :=
+  have positive : (volume : Measure 𝔰.G₁) {g | ‖g.val.val‖ ≤ 2} ≠ 0 :=
     measure_sublevel_ne_zero volume
-  let ball : Set 𝔰.G₁ := {g | ‖g.1.1‖ ≤ 2}
+  let ball : Set 𝔰.G₁ := {g | ‖g.val.val‖ ≤ 2}
   have mass_lt : (volume : Measure 𝔰.G₁) ball ≠ ∞ := s.measure_ne_top
   apply (ENNReal.mul_le_mul_iff_left (c := (volume : Measure 𝔰.G₁) ball) positive mass_lt).mp
   have ballIntegral : (volume : Measure 𝔰.G₁) ball =
@@ -263,10 +263,10 @@ private lemma haarRatio_volume_bound :
     measurable_const.indicator s.measurableSet
   have j (h k : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (g : 𝔰.G₁) :
       f (embedH h * (embedH k * g)⁻¹) = f g := by
-    have norm_eq : ‖(embedH h * (embedH k * g)⁻¹).1.1‖ = ‖g.1.1‖ :=
+    have norm_eq : ‖(embedH h * (embedH k * g)⁻¹).val.val‖ = ‖g.val.val‖ :=
       (norm_embedH_mul h).trans ((U.norm_inv _).trans (norm_embedH_mul k))
-    change (if ‖(embedH h * (embedH k * g)⁻¹).1.1‖ ≤ 2 then (1 : ENNReal) else 0) =
-      (if ‖g.1.1‖ ≤ 2 then 1 else 0)
+    change (if ‖(embedH h * (embedH k * g)⁻¹).val.val‖ ≤ 2 then (1 : ENNReal) else 0) =
+      (if ‖g.val.val‖ ≤ 2 then 1 else 0)
     rw [norm_eq]
   let _ : ∀ l, SFinite (cellLaw (𝔰 := 𝔰) l) := fun l ↦ inferInstance
   let _ : ∀ l, SFinite (hF.complexLevel.floorMeasure l) := fun l ↦ inferInstance
@@ -366,12 +366,13 @@ lemma exists_orthonormal_ker_lintegral_le {m ι : Type} [Finite m] [Fintype ι] 
   have H := C.isHermitian_conjTranspose_mul_self; let Q := H.eigenvectorUnitary
   let ⟨D, hD, d⟩ := @Finset.exists_subset_card_eq _ {i | H.eigenvalues i = 0} s.succ (by grind
     [card_subtype_compl, card_subtype, H.rank_eq_card_non_zero_eigs, rank_conjTranspose_mul_self])
-  use D, Q.1.submatrix id (↑), (conjTranspose_mul_self_mul_eq_zero ..).1 (ext fun a i ↦
-    congr($(H.mulVec_eigenvectorBasis i) a).trans (by simp; grind)), ext (congr($(Q.2.1) · ·).trans
+  use D, Q.val.submatrix id (↑), (conjTranspose_mul_self_mul_eq_zero ..).1 (ext fun a i ↦
+    congr($(H.mulVec_eigenvectorBasis i) a).trans (by simp; grind)),
+        ext (congr($(Q.property.1) · ·).trans
     (by simp)), fun j ↦ .trans' ?_ ((lintegral_mono_set fun u h ↦ ?_).trans_eq
     (((((@measurePreserving_normSq_sphereDensity _ _ (D.card_pos.1 ?_).coe_sort).prod (.id _)).comp
-    (volume_preserving_piEquivPiSubtypeProd ..)).comp (complexPlace.measurePreserving_mulVec Q.1ᴴ
-    (det_of_mem_unitary (star Q).2).1)).setLIntegral_comp_preimage (f := fun p ↦
+    (volume_preserving_piEquivPiSubtypeProd ..)).comp (complexPlace.measurePreserving_mulVec Q.valᴴ
+    (det_of_mem_unitary (star Q).property).1)).setLIntegral_comp_preimage (f := fun p ↦
     (.ofReal (p.1 / 36))⁻¹ ^ s) (s := Iic (L * (L * L ^ j) ^ 2) ×ˢ closedBall 0 (L * L ^ j)) ?_ ?_))
   · erw [setLIntegral_prod_symm _
       ((Measurable.pow_const
@@ -403,9 +404,9 @@ lemma exists_orthonormal_ker_lintegral_le {m ι : Type} [Finite m] [Fintype ι] 
     · exact fun _ _ ↦ innerBound
     · exact measurableSet_closedBall
   any_goals measurability
-  have k i : ‖(Q.1ᴴ *ᵥ u) i‖ ≤ L * L ^ j := (norm_sum_le ..).trans (by
+  have k i : ‖(Q.valᴴ *ᵥ u) i‖ ≤ L * L ^ j := (norm_sum_le ..).trans (by
     simp only [conjTranspose_apply, RCLike.star_def, Complex.norm_mul, RCLike.norm_conj]
-    grw [entry_norm_bound_of_unitary Q.2, h _, ← c]
+    grw [entry_norm_bound_of_unitary Q.property, h _, ← c]
     simp)
   simp (disch := positivity) only [↓star_dot_self_eq_norm_sq, norm_pow, norm_real, norm_norm,
     norm_sq_eq, MeasurableEquiv.piEquivPiSubtypeProd_apply, mem_preimage, Function.comp_apply,
@@ -494,7 +495,7 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
         split <;> assumption,
     by
       intro a ha i j
-      change ‖a.1.1 i j‖ ≤ L ^ 1
+      change ‖a.val.val i j‖ ≤ L ^ 1
       rw [pow_one]
       exact (norm_apply_le_l2_opNorm ..).trans (ha.trans hρ),
     fun u h i ↦ by
@@ -524,11 +525,11 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
   · exact ⟨by simpa using Real.two_le_pi.trans' (by norm_num : (1 : ℝ) ≤ 2),
       pow_ne_top ENNReal.ofReal_ne_top⟩
   · intro j u hu
-    change ‖u.1‖ ≤ L ^ j at hu
+    change ‖u.val‖ ≤ L ^ j at hu
     rw [complexPlace_md_apply, ← ofReal_norm]
     calc
-      ENNReal.ofReal ‖u.1‖ ^ 2 ≤ ENNReal.ofReal (L ^ j) ^ 2 :=
-        pow_le_pow_left' (ENNReal.ofReal_le_ofReal hu) 2
+      ENNReal.ofReal ‖u.val‖ ^ 2 ≤ ENNReal.ofReal (L ^ j) ^ 2 :=
+        pow_le_pow_left (ENNReal.ofReal_le_ofReal hu) 2
       _ = (ENNReal.ofReal L ^ 2) ^ j := by
         rw [ENNReal.ofReal_pow nonnegativeL, ← pow_mul, ← pow_mul, Nat.mul_comm]
   · grw [Measure.map_apply, prod_apply_symm, complexPlace_skewMeasure, lintegral_map_le,
@@ -627,7 +628,7 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
   let N := (1 - 𝔰.J₁).submatrix (.map id (inl ∘ inr)) id
   set e := hF.complexLevel.orthonormalPart
   intro x _ y _ v W
-  let M := fromRows v (fromRows (N * x⁻¹.1.1 * e) (N * (x * y)⁻¹.1.1 * e))
+  let M := fromRows v (fromRows (N * x⁻¹.val.val * e) (N * (x * y)⁻¹.val.val * e))
   have count : card {i // i ≠ 𝔰.k₀} = hF.complexLevel.volumeExponent + 1 + 3 * 𝔰.n := by
     have cardBound : card {i // i ≠ 𝔰.k₀} = 𝔰.k - 1 := by simp [Shape.k]
     change card {i // i ≠ 𝔰.k₀} = (card {i // i ≠ 𝔰.k₀} - (3 * 𝔰.n + 1 + 0)) + 1 + 3 * 𝔰.n
@@ -690,15 +691,15 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
           ring
         _ ≤ (√‖r‖ / 9) ^ 2 / ‖r‖ := by gcongr
         _ = _ := by rw [div_pow, sq_sqrt rPos.le]; field
-    have bound {g : 𝔰.G₁} (a : N * g.1.1 * e * O = 0) :
-        ‖toLp 2 (g.1.1 *ᵥ e *ᵥ w)‖ ≤ 9⁻¹ := by
-      have ker : N *ᵥ g.1.1 *ᵥ e *ᵥ w = 0 := by
-        change N *ᵥ g.1.1 *ᵥ e *ᵥ O *ᵥ ((t / r) • (Oᴴ *ᵥ u)) = 0
+    have bound {g : 𝔰.G₁} (a : N * g.val.val * e * O = 0) :
+        ‖toLp 2 (g.val.val *ᵥ e *ᵥ w)‖ ≤ 9⁻¹ := by
+      have ker : N *ᵥ g.val.val *ᵥ e *ᵥ w = 0 := by
+        change N *ᵥ g.val.val *ᵥ e *ᵥ O *ᵥ ((t / r) • (Oᴴ *ᵥ u)) = 0
         simp only [mulVec_mulVec, ← Matrix.mul_assoc, a, zero_mulVec]
       have square :
-          ‖toLp 2 (g.1.1 *ᵥ e *ᵥ w)‖ ^ 2 = ‖star w ⬝ᵥ w‖ := by
+          ‖toLp 2 (g.val.val *ᵥ e *ᵥ w)‖ ^ 2 = ‖star w ⬝ᵥ w‖ := by
         calc
-          _ = ‖star (g.1.1 *ᵥ e *ᵥ w) ⬝ᵥ 𝔰.J₁ *ᵥ g.1.1 *ᵥ e *ᵥ w‖ := by
+          _ = ‖star (g.val.val *ᵥ e *ᵥ w) ⬝ᵥ 𝔰.J₁ *ᵥ g.val.val *ᵥ e *ᵥ w‖ := by
             rw [fixed _ ker, star_dot_self_eq_norm_sq, norm_pow, norm_real, norm_norm]
           _ = ‖star (e *ᵥ w) ⬝ᵥ 𝔰.J₁ *ᵥ e *ᵥ w‖ := by rw [U.form_mulVec_mulVec]
           _ = _ := by
@@ -714,8 +715,8 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
     · simp only [Level.closePairs, Set.mem_ofPred_eq, RealPlaceSizes.complexLevel_g, inv_one,
         Units.val_one, one_smul]
       refine ⟨mem_ball_zero_iff.2 (firstBound.trans_lt (by norm_num)), mem_ball_zero_iff.2 ?_⟩
-      rw [show toLp 2 (x⁻¹.1.1 *ᵥ e *ᵥ w - (x * y)⁻¹.1.1 *ᵥ e *ᵥ w) =
-        toLp 2 (x⁻¹.1.1 *ᵥ e *ᵥ w) - toLp 2 ((x * y)⁻¹.1.1 *ᵥ e *ᵥ w) from rfl]
+      rw [show toLp 2 (x⁻¹.val.val *ᵥ e *ᵥ w - (x * y)⁻¹.val.val *ᵥ e *ᵥ w) =
+        toLp 2 (x⁻¹.val.val *ᵥ e *ᵥ w) - toLp 2 ((x * y)⁻¹.val.val *ᵥ e *ᵥ w) from rfl]
       exact (norm_sub_le _ _).trans_lt (by linarith)
   have discVolume (R : ℝ) (nonneg : 0 ≤ R) :
       volume (closedBall (0 : ℂ) R) = ENNReal.ofReal (π * R ^ 2) := by

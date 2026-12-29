@@ -38,11 +38,12 @@ lemma exists_cell_over {B} [CommRing.{0} B] {m} (_ : IsPrime m) (h : IsSMulRegul
     (hp : ↑p ∈ m) : ∃ W, ∃ (_ : CommRing W) (_ : IsCell p W) (y : B →+* W),
   ∀ z ∈ m, ¬IsUnit (y z) := let L := Localization.AtPrime m
   have ⟨U, g, l⟩ := IsLocalRing.exists_factor_valuationRing (algebraMap L (AlgebraicClosure
-    (Classical.arbitrary (PrimeSpectrum (FractionRing L))).1.ResidueField))
+    (Classical.arbitrary (PrimeSpectrum (FractionRing L))).asIdeal.ResidueField))
   let G := (hyperfilter ℕ).Germ U
   let γ : _ →+* G := Germ.coeRingHom _
   have Q : Surjective γ := exists_rep
-  have N z hz (u : γ _ ∣ 1) := (AtPrime.isUnit_to_map_iff L m z).1 (l.1 _ (isUnit_of_dvd_one
+  have N z hz (u : γ _ ∣ 1) :=
+      (AtPrime.isUnit_to_map_iff L m z).1 (l.map_nonunit _ (isUnit_of_dvd_one
     ⟨_, (Germ.coe_eq.1 (Q.exists.1 u).choose_spec).exists.choose_spec⟩)) hz
   have : PreValuationRing G := ⟨Q.forall₂.2 fun _ _ ↦ (skolem.1 (.of_forall fun _ ↦
     cond _ _)).imp' γ fun _ ↦ .imp sound sound ∘ Ultrafilter.eventually_or.1⟩
@@ -54,7 +55,7 @@ lemma exists_cell_over {B} [CommRing.{0} B] {m} (_ : IsPrime m) (h : IsSMulRegul
   have r := @isSMulRegular_completion G _ G _ _ p (Q.forall₂.2 fun _ _ e ↦
     sound ((Germ.coe_eq.1 e).mono fun _ e ↦ Subtype.ext (((map_units (FractionRing L) ⟨_,
     map_nonZeroDivisors_le m.primeCompl L ⟨_, by simpa [mem_nonZeroDivisors_iff_left] using
-    (@h · 0), rfl⟩⟩).map (algebraMap ..)).mul_left_cancel (by simpa using congr($e.1)))))
+    (@h · 0), rfl⟩⟩).map (algebraMap ..)).mul_left_cancel (by simpa using congr($(e).val)))))
   have := S.preValuationRing π.toMulHom
   have := (isDomain_iff_noZeroDivisors_and_nontrivial _).2 ⟨⟨or_iff_not_imp_right.2 ∘ fun e h ↦
     eq_zero_of_forall_pow_dvd fun n ↦ (dvd_total ..).resolve_right fun ⟨_, d⟩ ↦ h (r.pow n
@@ -73,11 +74,13 @@ instance exists_padicTest_cover : HasCoveringPoints algFunctor := .mk fun B c z 
       by refine @.mk _ _ _ h.1.isDomain ((@iff_dvd_total _ _ (_)).2 ⟨?_⟩) {
         haus' := ?_, prec' f e := by simpa [IsSolution, ← h.map_dvd_iff] using h.2 1 (·.casesOn p f)
                                        (by simpa [IsSolution] using hV.prec' _ (by simp_all
-          [← h.map_dvd_iff]))} (h.isTest isTest_of_preValuationRing).1 ?_ <;>
-        simp_all [← h.1.eq_iff, ← h.map_dvd_iff, dvd_total, hV.haus, hV.5]⟩
-  exact ⟨_, (@cellPoint _ _ _ _ ⟨i c z.1.1.1 c.nonempty.some⟩ _ _ (·.2) fun _ ↦ algebraMap ..).2,
+          [← h.map_dvd_iff]))} (h.isTest isTest_of_preValuationRing).toIsAIC ?_ <;>
+        simp_all [← h.1.eq_iff, ← h.map_dvd_iff, dvd_total, hV.haus, hV.p_ne_zero]⟩
+  exact ⟨_, (@cellPoint _ _ _ _ ⟨i c z.down.hom'.toRingHom c.nonempty.some⟩ _ _ (·.2) fun _ ↦
+      algebraMap ..).2,
     fun d
-    ⟨z⟩ ↦ have e x := funext (congr($(hφ d z.1.1 ·) x)); ⟨⟨.pi fun j ↦ (φ d z.1.1 j).kerLift.comp
+    ⟨z⟩ ↦ have e x := funext (congr($(hφ d z.1.1 ·) x));
+    ⟨⟨.pi fun j ↦ (φ d z.hom'.toRingHom j).kerLift.comp
     (evalRingHom (_ ⧸ ·.1) (i ..)), (z.1.2 · ▸ e _)⟩, congr(⟨$(ConcreteCategory.ext_apply e)⟩)⟩⟩
 
 instance : algFunctor.Full := ⟨by tauto⟩
@@ -91,7 +94,7 @@ omit [ι.Full] in
 /-- For a functor ι from C to commutative A-algebras and any A-algebra B, the functor
 Hom(B, −) is affinely covered along ι (`IsAffinelyCovered`). -/
 lemma isAffinelyCovered_reprBy B : IsAffinelyCovered ι (reprBy B) :=
-  ⟨⟨fun _ x y ↦ ⟨⨆ a, Ideal.span {x.1.hom a - y.1.hom a}, fun _ _ ↦
+  ⟨⟨fun _ x y ↦ ⟨⨆ a, Ideal.span {x.down.hom a - y.down.hom a}, fun _ _ ↦
   ULift.up_inj.trans (by simp [ConcreteCategory.hom_ext_iff])⟩⟩, B, ⟨𝟙 _⟩, by tauto⟩
 
 variable [ι.Faithful] [HasCoveringPoints ι] {Y}
@@ -109,15 +112,17 @@ lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (
   have := (range (ι.whiskerLeft q)).eq_top_iff_isIso.1
     (top_unique fun d x _ ↦ ((hp d).comp (u d) x).imp' _ (by tauto))
   by apply n.elim ∘ h.step ⟨exact_kernel
-    (freeAb.map (range (ι.whiskerLeft q)).ι)⟩ (cech_descent_step _ h.1 _ fun m ↦ i (cech q m)
-    ⟨⟨fun _ x y ↦ ⟨⨆ (i) (a), span {(x.1 i).1.hom a - (y.1 i).1.hom a}, by simp +instances [cech,
+    (freeAb.map (range (ι.whiskerLeft q)).ι)⟩ (cech_descent_step _ h.toStepwiseFourLemma _ fun m ↦
+    i (cech q m)
+    ⟨⟨fun _ x y ↦ ⟨⨆ (i) (a), span {(x.val i).down.hom a - (y.val i).down.hom a}, by
+    simp +instances [cech,
     funext_iff, reprFunctor, ConcreteCategory.hom_ext_iff]⟩⟩, let e := Sigma.ι fun _ ↦ ι c; by
   choose J h using fun i j ↦ s _ (X.map (η ≫ e i) y) (X.map (η ≫ e j) y)
   simp only [← X.map_comp_apply, Category.assoc, e] at h
   exact ⟨_, ⟨(⟨e · ≫ ofHom (mkₐ ..)⟩), fun _ _ ↦ (h ..).2 ((le_iSup J.uncurry
     (_, _)).trans mk_ker.ge)⟩, fun d x ↦ ⟨⟨ofHom (liftₐ _ _ (iSup_le fun _ ↦ (h ..).1 (by
-    simpa [-Functor.map_comp] using! x.2 ..)))⟩,
-    congr(⟨(⟨$(Sigma.ι_comp_desc (x.1 · |>.1) ·)⟩), _⟩)⟩⟩⟩)
+    simpa [-Functor.map_comp] using! x.property ..)))⟩,
+    congr(⟨(⟨$(Sigma.ι_comp_desc (x.val · |>.1) ·)⟩), _⟩)⟩⟩⟩)
     <;> solve_by_elim [forall_bijective_iff_bijectiveUpTo.1, h.isClosedClass.1,
     (isZero_kernel_of_mono _).eq_of_src, h.isClosedClass.of_bijective,
     pointMap_id_bijective_of_fullyFaithful])) _)) Y k)
@@ -129,6 +134,7 @@ lemma IsAffinelyCovered.hasFlatBaseChange (k : IsAffinelyCovered ι Y) :
   FP (freeAb (ι ⋙ Y)) := by simp_all [FP, devissage_bijective devissage freeAb_reprBy]
 
 lemma hasFlatBaseChange_of_iso_reprBy {B Y} (e : algFunctor ⋙ reprBy B ≅ Y) : FP (freeAb Y) :=
-  (FP.isClosedClass.iff_of_isIso (freeAb.map e.1)).1 (isAffinelyCovered_reprBy B).hasFlatBaseChange
+  (FP.isClosedClass.iff_of_isIso (freeAb.map e.hom)).1 (isAffinelyCovered_reprBy
+      B).hasFlatBaseChange
 
 end GRH

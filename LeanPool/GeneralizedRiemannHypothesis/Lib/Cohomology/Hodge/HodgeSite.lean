@@ -41,18 +41,18 @@ lemma TotalH.extClass_sign_comm {Ψ Ξ Φ : _ ⥤ AbFunctor C} [IsExactFunctor �
   (-1) ^ a • comp (h F).extClass.toTotalH (map Ψ x.toTotalH) := by
   induction x with
   | h₀ G f =>
-    simp [comp_of, (h _).extClass_naturality (h _) ⟨_, _, _, i.2 f, p.2 f⟩]
+    simp [comp_of, (h _).extClass_naturality (h _) ⟨_, _, _, i.naturality f, p.naturality f⟩]
   | h T t n x ih =>
     convert comp_assoc_of_eq ih (-map Ψ t.extClass.toTotalH) using 1 <;> simp [← comp_of, map_comp,
       pow_add, comp_assoc]
-    rcases (h · |>.2), (h · |>.3), t.2, t.3
-    have N {S A B} (h : ShortExact S) α [@Mono (AbFunctor C) _ A B α] a {b} w := have := h.3
-      (h.1.desc' _ (by simp [← reassoc_of% w])).imp fun c e ↦
+    rcases (h · |>.2), (h · |>.3), t.mono_f, t.epi_g
+    have N {S A B} (h : ShortExact S) α [@Mono (AbFunctor C) _ A B α] a {b} w := have := h.epi_g
+      (h.exact.desc' _ (by simp [← reassoc_of% w])).imp fun c e ↦
               Exists.intro e (h.extClass_naturality ⟨exact_cokernel α⟩ ⟨a, b, c, w, e.symm⟩)
-    obtain ⟨⟨u, hu, _⟩, v, hv, _⟩ := N (h _) (_ ≫ _) (𝟙 _) (i.2 T.f), N (t.map Ψ)
+    obtain ⟨⟨u, hu, _⟩, v, hv, _⟩ := N (h _) (_ ≫ _) (𝟙 _) (i.naturality T.f), N (t.map Ψ)
       (Ψ.map _ ≫ i _) (𝟙 _) rfl
     obtain ⟨⟨c, _, _⟩, b, hb⟩ := N (h _) (pushout.inl ..) v pushout.condition,
-      (h _).1.desc' (cokernel.π _ ≫ pushout.inl v _ -
+      (h _).exact.desc' (cokernel.π _ ≫ pushout.inl v _ -
       Ξ.map T.g ≫ pushout.inr _ (i _)) (by simp [← reassoc_of% hv, pushout.condition])
     simp_all [comp_of, ← Abelian.Ext.comp_assoc_of_second_deg_zero, (t.map Φ).extClass_naturality
       ⟨exact_cokernel _⟩ (by use u, b, -c <;> simp [← cancel_epi (p _), ← p.naturality_assoc,
@@ -66,14 +66,14 @@ lemma abTensor_shortExact {G' : AbFunctor C} [HasFlatValues G] {E f g w} (hS :
   by apply (shortExact_of_app ..).2 <;> intro c <;> have r := hS.map_of_exact ((evaluation ..)
     c) <;> apply_rules [lTensor_exact, r.ab_surjective_g, lTensor_surjective, r.ab_injective_f,
                   (g c).hom.toIntLinearMap.lTensor_injective_of_exact_of_flat,
-    LongExactSeq.exact_of_shortComplex_exact r.1]
+    LongExactSeq.exact_of_shortComplex_exact r.exact]
 
 /-- The multiplicative group: the functor sending a commutative ring R to its unit group R^×,
 written additively. -/
 def Gm : AbFunctor CommRingCat :=
   liftCoeff (forget₂ .. ⋙ CommMonCat.units ⋙ CommGrpCat.toAddCommGrp)
 
-lemma Gm.ext {A} {u v : Gm A} : u = v ↔ u.1.1 = v.1.1 := ULift.ext_iff.trans Units.ext_iff
+lemma Gm.ext {A} {u v : Gm A} : u = v ↔ u.down.val = v.down.val := ULift.ext_iff.trans Units.ext_iff
 
 /-- A 1-cocycle from F to G: homomorphisms D(f): F(c) → G(d) for f: c → d, with D(gf) = G(g)D(f)
 + D(g)F(f). -/
@@ -157,7 +157,7 @@ lemma Cocycle.map_cohomClass_restrict {φ : C ⥤ C} : D.cohomClass.map (restric
 /-- For a ring map a: T → T' and an a-semilinear map m: M → M', the ring homomorphism ⋀_T M →
 ⋀_{T'} M' extending a and m. -/
 def exteriorMap := letI := Algebra.compHom (ExteriorAlgebra T' M') a
-       (ExteriorAlgebra.lift T ⟨⟨_, (ι _ ∘ₛₗ m).2⟩, by simp⟩).1
+       (ExteriorAlgebra.lift T ⟨⟨_, (ι _ ∘ₛₗ m).map_smul'⟩, by simp⟩).toRingHom
 
 @[simp] lemma exteriorMap_iota x : exteriorMap m (ι T x) = ι _ (m x) := @lift_ι_apply ..
 
@@ -174,7 +174,7 @@ instance : Category (HodgeTest k) where
   Hom X Y := Σ a : X.baseAlg ⟶ _,
     (_ → X.baseAlg) →ₛₗ[(a.hom : X.baseAlg →+* Y.baseAlg)] Y.Index → Y.baseAlg
   id _ := ⟨𝟙 _, .id⟩
-  comp f g := ⟨f.1 ≫ g.1, g.2.1.comp f.2.1, by simp⟩
+  comp f g := ⟨f.1 ≫ g.1, g.2.toAddHom.comp f.2.toAddHom, by simp⟩
 
 variable (ι : Type) [Fintype ι] {k' : Type} [CommRing k']
 
@@ -248,7 +248,7 @@ abbrev hodgeCoeff := moduleCoeff (@exteriorAlg k _ ⋙ forget₂ _ (ModuleCat k)
 def _root_.CategoryTheory.Functor.mulPairing (Φ : C ⥤ AlgCat k) :
     let F := moduleCoeff (Φ ⋙ forget₂ _ (ModuleCat k)); abTensor F F ⟶ F :=
   ⟨fun c ↦ ofHom (mul' ℤ (ULift (Φ c))).toAddMonoidHom,
-  fun _ _ f ↦ addCommGrp_tensor_hom_ext fun _ _ ↦ congrArg _ (map_mul (Φ.map f).1 ..).symm⟩
+  fun _ _ f ↦ addCommGrp_tensor_hom_ext fun _ _ ↦ congrArg _ (map_mul (Φ.map f).hom' ..).symm⟩
 
 /-- For a test (A, A^ι), the basis of the exterior algebra ⋀_A A^ι over A formed by the wedge
 products of standard basis vectors. -/
@@ -259,7 +259,7 @@ variable [LinearOrder ι] {P Q : HodgeTest k} {N : AbFunctor (CommAlg k)} {q : �
   AbFunctor (CommAlg k)} {q : ℕ} (α : N' ⟶ N) (t : k) {E : Type}
 
 lemma exteriorMap_formBasis (f : P ⟶ Q) (j : _ ↪o _) (h : ∀ i, f.2 (Pi.single i 1) = Pi.single (j i)
-  1) s : exteriorMap f.2 (P.formBasis s) = Q.formBasis (s.map j.1) := by
+  1) s : exteriorMap f.2 (P.formBasis s) = Q.formBasis (s.map j.toEmbedding) := by
   have increasing : (s.orderEmbOfFin rfl).trans j =
       (s.map j.toEmbedding).orderEmbOfFin (by simp) :=
     Finset.orderEmbOfFin_unique' _ (fun i ↦ Finset.mem_map.2
@@ -291,7 +291,7 @@ noncomputable abbrev HodgeH.map : HodgeH N q →ₗ[k] HodgeH N' q :=
 identity of A and multiplication by t on M. -/
 def HodgeTest.scaleModule {C} [Category C] (F : HodgeTest k ⥤ C) : F ⟶ F :=
   Functor.whiskerRight (⟨fun _ ↦ ⟨𝟙 _, t • .id⟩, fun _ _ f ↦ hom_ext rfl fun _ ↦ by simpa using!
-  (f.2.2 (t • 1) _).symm⟩ : 𝟭 (HodgeTest k) ⟶ 𝟭 (HodgeTest k)) F
+  (f.2.map_smul' (t • 1) _).symm⟩ : 𝟭 (HodgeTest k) ⟶ 𝟭 (HodgeTest k)) F
 
 /-- For t ∈ k, the endomorphism s_t of the degree-q Hodge cohomology of N induced by (a, m) ↦
 (a, tm) on A ⊕ M. -/
@@ -301,9 +301,9 @@ noncomputable abbrev HodgeH.scale : HodgeH N q →+ HodgeH N q :=
 lemma HodgeTest.existsUnique_lift_away g (h : (Submonoid.powers g).IsLocalizationMap f) Z φ (u :
   IsUnit (φ.1 g)) :
   ∃! y : _ ⟶ Z, (withIndex ι).map f ≫ y = φ := have s i : f ∘ _ = Pi.single i 1 := by bound
-  let := f.1.toAlgebra; have : Away g B := ⟨h⟩
+  let := f.hom'.toAlgebra; have : Away g B := ⟨h⟩
     Injective.existsUnique_of_mem_range (fun _ _ e ↦ hom_ext (CommAlgCat.Hom.ext
-      (algHom_ext (.powers g) (by congrm $e.1.1))) (s · ▸ congr($e.2 _))) ⟨⟨CommAlgCat.ofHom
+      (algHom_ext (.powers g) (by congrm $e.1.hom'))) (s · ▸ congr($e.2 _))) ⟨⟨CommAlgCat.ofHom
       (Away.liftAlgHom _ u), semilinearOfBasis ..⟩,
       hom_ext (by ext; apply lift_eq) (s · ▸ semilinearOfBasis_single ..)⟩
 

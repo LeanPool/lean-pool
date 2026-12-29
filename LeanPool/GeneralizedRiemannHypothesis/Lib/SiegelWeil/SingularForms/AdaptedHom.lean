@@ -67,26 +67,29 @@ omit [WeilData E] in
 lemma iwasawa_of_witt {wt : p → ℕ} {S} [CommRing S] [StarRing S] {A : Matrix n n S}
   {P : Matrix n p S → Prop} {C : Set (U A)} (f : _ →+* S) u
   (hP : ∀ {X : Matrix n p S}, HasLeftInv X → ∃ b ∈ parabolic (R := S) wt,
-    P (X * b.1))
-  (hW : ∀ {X Y}, P X → P Y → Xᴴ * A * X = 0 → Yᴴ * A * Y = 0 → ∃ κ ∈ C, κ.1.1 * X = Y)
+    P (X * b.val))
+  (hW : ∀ {X Y}, P X → P Y → Xᴴ * A * X = 0 → Yᴴ * A * Y = 0 → ∃ κ ∈ C, κ.val.val * X = Y)
   (hA : H.lCoord.map f = (H.kAdelic.map f)ᴴ * A := by simp [← ext_iff, lCoord, stdForm,
-  signMatrix]) : ∃ κ ∈ C, ∃ b ∈ parabolic wt, (u * κ).1.1 * H.kAdelic.map f =
-  H.kAdelic.map f * b.1 := by choose b _ p using (fun g : U A ↦ @hP (g⁻¹.1.1 * H.kAdelic.map f)
-  ⟨H.kCoord.map f * g.1.1, by simp [← Matrix.map_mul]⟩); refine ((hW (p 1) (p
-  u) ?_ ?_).imp fun κ ⟨c, e⟩ ↦ ⟨c, b u * (b 1)⁻¹, by bound, by simpa using! congr(u.1.1 * $e * (b
-  1).2)⟩) <;> rw [gram_mul, U.gram_invariant, ← hA, ← Matrix.map_mul] <;> simp
+  signMatrix]) : ∃ κ ∈ C, ∃ b ∈ parabolic wt, (u * κ).val.val * H.kAdelic.map f =
+  H.kAdelic.map f * b.val := by
+      choose b _ p using (fun g : U A ↦ @hP (g⁻¹.val.val * H.kAdelic.map f)
+  ⟨H.kCoord.map f * g.val.val, by simp [← Matrix.map_mul]⟩); refine ((hW (p 1) (p
+  u) ?_ ?_).imp fun κ ⟨c, e⟩ ↦ ⟨c, b u * (b 1)⁻¹, by bound, by
+  simpa using! congr(u.val.val * $e * (b
+  1).inv)⟩) <;> rw [gram_mul, U.gram_invariant, ← hA, ← Matrix.map_mul] <;> simp
 
 /-- Iwasawa decomposition: for g in G(W) there are κ in K_∞K₀ and b in GL_p(𝔸), block upper
 triangular for the ordering wt, with gκk = kb for the isotropic frame k, and gκ a unipotent
 element times the Levi element of (b, u) for some u. -/
-lemma iwasawa g (wt : p → ℕ := 0) : ∃ κ ∈ maxCompact E s, ∃ b, b.1.BlockTriangular wt ∧
-    H.ActsOnFrame (g * κ) b.1 ∧ ∃ c z u, g * κ = H.radicalElt c z * H.levi (b, u) := by
+lemma iwasawa g (wt : p → ℕ := 0) : ∃ κ ∈ maxCompact E s, ∃ b, b.val.BlockTriangular wt ∧
+    H.ActsOnFrame (g * κ) b.val ∧ ∃ c z u, g * κ = H.radicalElt c z * H.levi (b, u) := by
   choose a _ b _ _ using fun w ↦ H.iwasawa_of_witt (evalInf w) (g.1 w) (exists_orthonormal_mul wt)
     fun {A B} (_ : Aᴴ * A = 1) _ _
     _ ↦ let F (x : Matrix n p ℂ) := x.fromCols (signMatrix s * x); by refine ((witt ⟨.I, ?_⟩ ?_
       IsHermInvolution.isUnit ⟨(F A)ᴴ, ?_⟩ ⟨(F B)ᴴ, ?_⟩ ?_).elim fun (g : USign s) (e : _ * F A =
       F B) ↦ (exists_polar g).elim fun κ ⟨z, p@⟨(_ : _ = _), _⟩, _⟩ ↦ have := congr($g.prop * F A)
-      ⟨κ, κ.2, mul_right_injective_of_inv _ _ ((p.add .one).isUnit.unit * κ⁻¹).4 ?_⟩) <;> simp_all
+      ⟨κ, κ.property, mul_right_injective_of_inv _ _ ((p.add .one).isUnit.unit * κ⁻¹).inv_val ?_⟩)
+      <;> simp_all
              [F, fromCols_ext_iff, ← (signMatrix s).mul_assoc (signMatrix s), @eq_comm _ _ B,
       ← maxCompactU.coe_inv, add_comm]
   refine (H.iwasawa_of_witt (.snd ..) g.2 (isValuationPair_Ohat.exists_isPrimitiveMatrix_mul · wt)
@@ -176,7 +179,7 @@ lemma exists_isCompact_rat_mul_radicalElt_mem : ∃ K, IsCompact K ∧ ∀ c b, 
   obtain ⟨⟨_, c, H⟩, _, d, K⟩ := IsCovolOneLattice.exists_compact_cover (ratMatrices E n Unit),
     IsCovolOneLattice.exists_compact_cover (ratMatrices E Unit Unit)
   simpa [D.radicalElt_mul, add_assoc] using ⟨_, (c.prod d).image_auto ↿(D.radicalElt <|
-    V.x⁻¹.1 * ·), fun x _ ↦ let ⟨_, ⟨y, rfl⟩, h⟩ := H (V.x.1 * x); ⟨_, (K _).imp fun _ ↦ .imp
+    V.x⁻¹.1 * ·), fun x _ ↦ let ⟨_, ⟨y, rfl⟩, h⟩ := H (V.x.val * x); ⟨_, (K _).imp fun _ ↦ .imp
     (D.radicalElt_mem_Gamma y) (⟨(_, _), ⟨h, ·⟩, congr(D.radicalElt $(by simp) _)⟩)⟩⟩
 
 variable {E : _} [Field E] [CMType E] {n : _} {n' r} (p) [Fintype n] [Fintype n']
@@ -199,7 +202,7 @@ lemma frameAt_homSource : (A.homSource T).frameAt 1 (adaptedHomBasis p T) =
   (1 ⊗ₖ A.iCoordᵀ) := by simp [Splitting.frameAt, homSource_iAdelic, mul_assoc, dualFrame]
 
 lemma sourceTerm_eq_adapted_mixedTerm [WeilData E] x : A.sourceTerm T x =
-  (A.homSource T).mixedTerm ((adaptedHomBasis p T)⁻¹.1ᴴ *ᵥ matToVec x) := by
+  (A.homSource T).mixedTerm ((adaptedHomBasis p T)⁻¹.valᴴ *ᵥ matToVec x) := by
   simp [mixedTerm, sourceTerm, kronecker_mulVec_eq_matToVec]
 
 omit [Fintype n] [Fintype p] in
@@ -208,8 +211,10 @@ lemma IsOrthoIntegral.kronecker {B : Matrix r p _} : IsOrthoIntegral M → IsOrt
   simp_all [mul_mem, map_kronecker, B.conjTranspose_map (evalInf _) (by tauto), star_mem_Ô]
 
 lemma isAdapted_homSource [h : IsBaseAdapted A] : (A.homSource T).IsAdapted 1
-  (adaptedHomBasis p T) := .of_eq_submatrix_mul (.mul (.of_stdForm (s' ·.2)) (.kronecker .one h.1))
-  ((prodSumDistrib ..).2 ∘ .map (prodSumDistrib ..).2 id) (.of_stdForm (1 ⊕ᵥ (t ·.1) ⊕ᵥ (s ·.2)))
+  (adaptedHomBasis p T) :=
+      .of_eq_submatrix_mul (.mul (.of_stdForm (s' ·.2)) (.kronecker .one h.isOrthoIntegral))
+  ((prodSumDistrib ..).invFun ∘ .map (prodSumDistrib ..).invFun id)
+      (.of_stdForm (1 ⊕ᵥ (t ·.1) ⊕ᵥ (s ·.2)))
   (Matrix.ext (by simp [↓frameAt_homSource, kCoord, lCoord, iCoord, ← Pi.one_def]; grind))
 
 end

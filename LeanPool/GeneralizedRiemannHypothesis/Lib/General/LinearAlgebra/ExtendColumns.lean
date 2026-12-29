@@ -164,7 +164,7 @@ lemma conj_mem_unitriangular {u d} (t : d.val.BlockTriangular lev) (a : u ∈ un
 
 lemma det_eq_one_of_unitriangular (h : ∀ a b, lev b ≤ lev a → Z a b = (1 : Matrix ..) a b) :
   Z.det = 1 := by simp [show Z.BlockTriangular lev by grind [BlockTriangular, one_apply_ne].det,
-  show Z.toSquareBlock lev = 1 by aesop (add simp toSquareBlock_def)]
+  show Z.toSquareBlock lev = 1 by aesop (add simp [toSquareBlock_def, toBlock, submatrix])]
 
 /-- The leading principal minor D_l of Z: the determinant of its upper-left l × l submatrix. -/
 def leadingMinor {i} Z l := ((submatrix Z (castLE (@is_le i l)) (castLE l.is_le)).det : R)

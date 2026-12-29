@@ -28,13 +28,13 @@ variable {E n M K ρ : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n]
 with block 0 equal to x, sends f to ∏χ_l(det k_{l+1})·ψ(det x)·F(x), k_j its block j mod w. -/
 def HasParahoricType f hw (e : ρ ↪ n) b (ψ : MulChar (ResField w) ℂ) (χ : Fin s →
   MulChar (ResField w) ℂ) (F : GL ρ (ResField w) → _) := (∀ i, b i = 0 ↔ i ∈ range e) ∧ ∀ k x h,
-  submatrix (reduceGL k) e e = x.1 → rightRegular ℂ _ (M → ℂ)
-  (atSplit hw k.1) f = (∏ l, χ l (blockHom b l.succ ⟨reduceGL k, h⟩).det.1) • ψ x.det • F x
+  submatrix (reduceGL k) e e = x.val → rightRegular ℂ _ (M → ℂ)
+  (atSplit hw k.val) f = (∏ l, χ l (blockHom b l.succ ⟨reduceGL k, h⟩).det.val) • ψ x.det • F x
 
 /-- c is monic squarefree of degree d, c(0) ≠ 0, c∏(X − x_{χ_l}) is separable, d + Σt_l = n, and
 f has label Ξ_c * ∏(χ_l∘det on GL_{t_l}) at w. -/
 def HasProductLabel (f : Gf E n → M → ℂ) hw T [IsFaithfulMulChar K T] d (c : (ResField w)[X])
-  (χ : _ → _) (t : Fin s → ℕ) := IsLabel d c ∧ Separable (c * ∏ l, (X - C (charName T (χ l)).1)) ∧
+  (χ : _ → _) (t : Fin s → ℕ) := IsLabel d c ∧ Separable (c * ∏ l, (X - C (charName T (χ l)).val)) ∧
   d + ∑ l, t l = card n ∧ HasLabel f hw (labelChar T c * ∏ l, (detChar (χ l)).rankPart (t l)).evalGL
 
 /-- Type implies label (Frobenius reciprocity): let c be a label of degree |ρ|, c' its roots
@@ -44,7 +44,7 @@ lemma HasParahoricType.hasProductLabel {f hw e y b c ψ} {χ : Fin s → _} (L :
   M → ℂ) (hL : Injective L) (h₂ : σ.asAlgebraHom (labelIdem ρ c) y ≠ 0) (h :
   HasParahoricType f hw e b ψ χ (L <| σ · y)) (hχ : Injective χ) : let T := faithfulChar (ResField
     w); let a := c.scaleRoots (charName T ψ); (∀ l, ¬a.IsRoot
-      (charName T (χ l)).1) → HasProductLabel f hw T (card ρ) a χ (card {i // b i = ·.succ}) := by
+      (charName T (χ l)).val) → HasProductLabel f hw T (card ρ) a χ (card {i // b i = ·.succ}) := by
   intro T a hψ
   let Ξ := (labelChar (faithfulChar (ResField w)) c).evalGL (n := ρ)
   have nonzero : IsLabel (card ρ) c ∧

@@ -228,7 +228,7 @@ def linSubst : MvPolynomial σ R →ₐ[R] MvPolynomial m R := aeval (∑ t, z t
 lemma fockPairing_linSubst f : ∀ g, fockPairing R f (linSubst z g) = fockPairing R (linSubst zᵀ f)
   g := by have ⦃f i⦄ : (linSubst z f).pderiv i = ∑ a, z i a • linSubst z (f.pderiv a) <;> apply
   f.induction_on <;> simp_all [linSubst, fockPairing_C, fockPairing_mul_X,
-  @Finset.mul_sum σ, -fockPairing, apply_ite]
+  @Finset.mul_sum σ, -fockPairing, map_aeval, apply_ite]
 
 variable {n} (a : ℕ) (ψ : R →+* R') (A B : Matrix σ σ R)
 
@@ -241,17 +241,19 @@ variable (σ) in
 abbrev Monomials := ↥((@univ σ _).finsuppAntidiag a)
 
 lemma linSubst_eq_bind₁ : linSubst A =
-  bind₁ Aᵀ.toMvPolynomial := by simp [linSubst, X, smul_monomial]; rfl
+  aeval Aᵀ.toMvPolynomial := by simp [linSubst, X, smul_monomial]; rfl
 
 attribute [local simp ←] ext_iff toMvPolynomial_mul C_mul' degree_eq_sum
 
-@[simp] lemma linSubst_one : linSubst 1 f = f := by simp [linSubst_eq_bind₁]
+@[simp] lemma linSubst_one : linSubst 1 f = f := by
+  simp [linSubst_eq_bind₁, aeval_X_left_apply]
 
 lemma linSubst_mul : linSubst (A * B) f =
-  linSubst A (linSubst B f) := by simp [linSubst_eq_bind₁, bind₁_bind₁]
+  linSubst A (linSubst B f) := by simp [linSubst_eq_bind₁, comp_aeval_apply]
 
 lemma map_linSubst : MvPolynomial.map ψ (linSubst A f) =
-  linSubst (A.map ψ) (MvPolynomial.map ψ f) := by simp [linSubst]
+  linSubst (A.map ψ) (MvPolynomial.map ψ f) := by
+  simp [linSubst, map_aeval_eq_aeval_map_map]
 
 variable {a f} {S} [Fintype S] (α : Monomials σ a)
 
@@ -297,14 +299,15 @@ lemma exists_le_cost_of_vanishing {K ι S : Type} [Field K] [Fintype ι] [Fintyp
   choose g hg h0 using hz
   have ⟨Γ, hΓ⟩ := (@finite_of_degree_lt ι _ d).exists_finset_coe
   -- the jets of order below `d` at the points
-  let T (w : ι → K) := bind₁ (X + C ∘ w)
+  let T (w : ι → K) : MvPolynomial ι K →ₐ[K] _ := aeval (X + C ∘ w)
   let J := LinearMap.pi fun y : S × Γ ↦ lcoeff K y.2 ∘ₗ (T (z y.1)).toLinearMap
-  have hJ {p} y h : J p y = 0 := (mem_pow_idealOfVars_iff' ..).1 (le_comap_pow (T _) d
-    (pow_right_mono (fun p ↦ by simpa [T, degree_eq_zero_iff, hom_bind₁, ← constantCoeff_eq] using
-    (mem_pow_idealOfVars_iff' 1 (T _ p)).2) (I := vanishingIdeal K {z y.1}) d h)) _
+  have hJ {p} y h : J p y = 0 := (mem_pow_idealOfVars_iff' ..).1 (le_comap_pow
+    (T (z y.1)).toRingHom d (pow_right_mono (fun p ↦ by
+    simpa [T, degree_eq_zero_iff, map_aeval, ← constantCoeff_eq] using
+      (mem_pow_idealOfVars_iff' 1 (T (z y.1) p)).2) (I := vanishingIdeal K {z y.1}) d h)) _
         (hΓ.le y.2.property)
   -- the products `b α γ` = x^α ∏_u (x_u^κ_u − g_u)^γ_u
-  let b α γ := monomial α 1 * bind₁ (fun u ↦ X u ^ κ u - g u) (monomial γ 1)
+  let b α γ := monomial α 1 * aeval (fun u ↦ X u ^ κ u - g u) (monomial γ 1)
   let v (x : univ.finsupp (range ∘ κ) × Γ) := b x.1 x.2
   have lin {N p} h : p ∈ N := span_le.2 (Set.forall_mem_image.2 h)
     ((basisMonomials ι K).mem_span_image.2 (le_refl ↑p.support))
@@ -327,7 +330,7 @@ lemma exists_le_cost_of_vanishing {K ι S : Type} [Field K] [Fintype ι] [Fintyp
         LinearMap.toAddMonoidHom_coe, Prod.forall, Subtype.forall, SetLike.mem_coe,
         coe_basisMonomials,
         Order.Preimage, map_add, linearCombination_single, Pi.inv_apply, nsmul_eq_mul, cast_pos,
-        ne_of_gt, not_false_eq_true, mul_inv_cancel₀, not_le, and_imp, Finsupp.coe_add,
+        ne_of_gt, not_false_eq_true, mul_inv_cancel₀, not_le, and_imp, FunLike.coe_add,
         Pi.add_apply] at *
       convert add_mem (ih β ?_ ?_ (Finsupp.single u 1 + γ) ?_)
         (@lin (.comap (.mulRight K (b β γ)) (_ ⊔ M))
@@ -346,9 +349,9 @@ lemma exists_le_cost_of_vanishing {K ι S : Type} [Field K] [Fintype ι] [Fintyp
   -- Chinese remainders: the jets at the points are arbitrary
   have ⟨p, h⟩ := exists_forall_sub_mem_ideal (I := (vanishingIdeal K {z ·} ^ d)) (fun t t' ↦
     .pow ∘ isCoprime_of_isMaximal ∘ mt fun h ↦ inj (by ext u; simpa using h.ge (by simp :
-    X u - C (z t' u) ∈ _))) fun t ↦ T (-z t) (∑ γ, monomial γ.1 (y (t, γ)))
+    X u - C (z t' u) ∈ _))) fun t ↦ T (-z t) (∑ γ, monomial γ.val (y (t, γ)))
   rw [Set.range_comp, span_image, ← show J p = y by
-    ext x; simpa [J, T, bind₁_bind₁, coeff_sum] using hJ x (h _)]
+    ext x; simpa [J, T, comp_aeval_apply, aeval_X_left_apply, coeff_sum] using hJ x (h _)]
   exact (comap_map_eq ..).ge (lin fun α _ ↦ by simpa [b] using div J.ker α 0)
 
 end

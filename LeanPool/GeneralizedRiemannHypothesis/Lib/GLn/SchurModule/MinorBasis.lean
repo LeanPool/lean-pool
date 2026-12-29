@@ -25,7 +25,7 @@ This file: Products of minors form a basis over every ring, with character ident
 namespace GRH
 
 open MvPolynomial Finset MonomialOrder Submodule Finsupp Nat
-attribute [local simp] zero_lt_iff single_apply sub_mem sum_smul_mem
+attribute [local simp] pos_iff_ne_zero single_apply sub_mem sum_smul_mem
 
 /-- For finitely many coloured rows and finitely many columns of colours τ and heights h, there
 is one family of minor products that, over every commutative ring R, is linearly independent
@@ -66,14 +66,14 @@ lemma PolyRep.exists_minorProduct_basis {Φ J m} [Finite m] [Fintype J] c τ h :
       have : (rowExpansion y (f - g)).coeff (columnOrder.degree (rowExpansion y f)) = 0 := by
         simp [H.2, leadingCoeff]
       grind [degree_sub_le, coeff_degree_eq_zero_iff, zero_mem, EmbeddingLike.map_eq_zero_iff]))
-  · erw [S.1 t, alternant_succ (.curry _ _) _ (f.2 y), ← (interlacing _).sum_coe_sort,
+  · erw [S.allEq t, alternant_succ (.curry _ _) _ (f.invFun y), ← (interlacing _).sum_coe_sort,
       alternant_succ 0, mul_left_comm, Fintype.sum_sigma, univ.sum_mul]
     · congr with γ
       · simpa [K γ, Pi.sub_def, V, interlacing, ← univ.mul_sum, mul_assoc,
           Prod.mk_right_injective] using
-          .inl (W γ _ _ (.optionSubtype _ ⟨(finSuccEquiv' _).symm.trans f, f.4 _⟩) (x ·))
+          .inl (W γ _ _ (.optionSubtype _ ⟨(finSuccEquiv' _).symm.trans f, f.right_inv _⟩) (x ·))
     all_goals
-      repeat simp only [Antitone, Finsupp.coe_zero, Pi.zero_apply, Std.le_refl, implies_true,
+      repeat simp only [Antitone, FunLike.coe_zero, Pi.zero_apply, Std.le_refl, implies_true,
         columnWeight, curry_apply, coe_finsetSum, Finset.sum_apply, single_apply, Prod.mk.injEq,
         ite_and, sum_ite_irrel, Finset.sum_ite_eq', mem_range, sum_const_zero]
     bound

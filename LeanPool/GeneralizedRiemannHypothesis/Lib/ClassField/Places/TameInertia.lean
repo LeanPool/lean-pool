@@ -20,7 +20,7 @@ namespace GRH
 
 open Polynomial IsSepClosed MulAction Subgroup Set QuotientGroup Finset
 variable {Γ k Ω} [Group Γ] [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] {A :
-  ValuationSubring Ω} {π : kˣ} (hπ : IsUniformiser A π.1) {s} (hs : s ∈ inertiaGroup Γ A) {n : ℕ}
+  ValuationSubring Ω} {π : kˣ} (hπ : IsUniformiser A π.val) {s} (hs : s ∈ inertiaGroup Γ A) {n : ℕ}
   (hn : A.valuation n = 1) {y} (hy : y ^ n = algebraMap k Ω π)
 
 section
@@ -68,11 +68,12 @@ lemma IsLocalGalois.exists_valuation_pow_inertia_index (_ : y ≠ 0) : ∃ d : �
 /-- Over a local field with uniformiser π, let x^n have the valuation of π and let the inertia
 orbit of x lie in a set T of at most n elements. Then every y in T is in that orbit. -/
 lemma exists_inertia_smul_eq_of_orbit_subset {x y T n} (hn : #T ≤ n) (hx : valuationVia k A π =
-  A x ^ n) (h : ∀ g : inertiaGroup Γ A, g.1 • x ∈ T) (hy : y ∈ T) : ∃ g ∈ inertiaGroup Γ A, g • x =
+  A x ^ n) (h : ∀ g : inertiaGroup Γ A, g.val • x ∈ T) (hy : y ∈ T) : ∃ g ∈ inertiaGroup Γ A,
+  g • x =
   y := have : x ≠ 0 ∧ A x ≠ 1 := hπ.val_lt_one.rec (by cases n <;> aesop)
   by simpa using (eq_of_subset_of_ncard_le (forall_mem_range.2 h) (mod_cast hn.trans (n.le_of_dvd
     ((nonempty_orbit x).ncard_pos (isLocallyConstant_smul x).range_finite) (by
-      simpa [*, ← zpow_natCast, ← zpow_mul, zero_lt_iff, ← Int.ofNat_dvd, index_stabilizer]
+      simpa [*, ← zpow_natCast, ← zpow_mul, pos_iff_ne_zero, ← Int.ofNat_dvd, index_stabilizer]
       using! G.exists_valuation_pow_inertia_index hπ this.1)))).ge hy
 
 lemma IsLocalGalois.exists_inertia_smul_eq_of_pow_eq {x y n} (hn : 0 < n) (hx : x ^ n =
@@ -92,12 +93,14 @@ lemma IsLocalGalois.tame_inertia {P} [Monoid P] (f : inertiaGroup Γ A →* P) (
   (hP : ∀ g, f g ^ n = 1) : stabilizer _ y ≤ f.ker ∧ ∀ s, (IsPrimitiveRoot (s • y / y) n → ∀ g, ∃ i,
   f g = f s ^ i) ∧ ∀ q φ, IsFrob A q φ → ∃ h, f ⟨φ * s * φ⁻¹, h⟩ = f s ^ q := by
   obtain ⟨⟨⟩, ⟨M, l⟩⟩ := ne_zero_of_tame_root hn hy, @IsPGroup.exists_card_dvd_pow n _ _
-    (quotient_finite_of_isOpen _ hf) (⟨1, ·.ind' (by simp [← mk_pow, *])⟩), Fact.mk hf
-  use ?K, fun s ↦ have E g i (e : g.1 • y / y = (s.1 • y / y) ^ i) : f g = f s ^ i := (f.eq_iff.2
+    (quotient_finite_of_isOpen _ hf) (⟨1, ·.ind (by simp [← mk_pow, *])⟩), Fact.mk hf
+  use ?K, fun s ↦ have E g i (e : g.val • y / y = (s.val • y / y) ^ i) : f g = f s ^ i :=
+      (f.eq_iff.2
     (?K (by simp_all [mul_smul, ← inertia_pow_smul_div _ hn hy,
       Subgroup.smul_def]))).trans (map_pow ..)
     ⟨fun h g ↦ (h.eq_pow_of_pow_eq_one (by simp [div_pow, ← smul_pow', *])).imp (E g · ·.2.symm),
-    fun q φ h ↦ ⟨(h.1 ▸ s.2.conj φ :), E _ _ (by simp [smul_root_eq_ratio_mul (b := _ • y) _ hn hy,
+    fun q φ h ↦ ⟨(h.1 ▸ s.property.conj φ :), E _ _ (by
+    simp [smul_root_eq_ratio_mul (b := _ • y) _ hn hy,
       ← smul_pow', *, mul_smul, div_pow, ← cycCharMod_eq_iff.1 (h.cycCharMod_eq hn)])⟩⟩
   obtain ⟨y, rfl⟩ := exists_pow_nat_eq y (n ^ M)
   intro r h
@@ -109,7 +112,8 @@ lemma IsLocalGalois.tame_inertia {P} [Monoid P] (f : inertiaGroup Γ A →* P) (
     .trans (f.eq_iff.2 ((fun r h ↦ (fixingSubgroup_fixedFieldOf _).le fun ⟨x, hx⟩ ↦ by_contra
     (((index_dvd_of_le (K := stabilizer ..) (sub_mem (smul_mem_fixedPoints_of_normal r hx) hx ⟨·,
     ·⟩)).trans (l.mul_right n)).rec (fun m _ ⟨d, _⟩ ↦ (A.valuation.map_sum_lt' (s := range n)
-    one_pos fun i _ ↦ valuation_smul_div_sub_one_lt_one (r ^ i).2 (w := (r • x - x) / y ^ (m * d))
+    one_pos fun i _ ↦ valuation_smul_div_sub_one_lt_one (r ^ i).property (w :=
+    (r • x - x) / y ^ (m * d))
     (by simp_all [← hy, zpow_mul, zpow_comm, zpow_left_inj₀, zpow_ne_zero, valuationVia,
     ← zpow_natCast])).ne (by simp_all [smul_eq_self_of_mem_zpowers _ h, smul_div₀', ← pow_succ,
     ← sum_div, smul_sub, smul_smul, ↓← Subgroup.smul_def, sum_range_sub (r ^ · • x),

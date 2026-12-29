@@ -131,23 +131,23 @@ lemma Grading.exists_agreesWithT : ∀ w ∈ ratMatrices .., Y.Survives Y' 0 w �
       (by rw [e]; simp [reindex_equiv Y.indexEquiv]; grind)
     simp [formAdjoint_stringMap_mul_stringMap, ← mulVec_mulVec, e, shift]
     simp [mulVec_apply_eq_sum, reindex_equiv Y.indexEquiv, -mul_dite, ← map_mul,
-      ← map_sum]; grind [Y.3]))
+      ← map_sum]; grind [Y.N_spec]))
   refine (V'.witt (L H) (L fun _ _ _ ↦ rfl) (ext fun k i ↦ toAdele.injective ?_)).elim fun g e ↦
     ⟨_, ⟨g, rfl⟩, fun b a ha _ ↦ by
-      have mapped : V'.ratCoordMatrix (V'.ratEmbed g) = g.1.1.map toAdele := by
+      have mapped : V'.ratCoordMatrix (V'.ratEmbed g) = g.val.val.map toAdele := by
         simp [Space.ratCoordMatrix, Space.ratEmbed]
         rfl
       rw [mapped]
-      change (g.1.1.map toAdele * w.map toAdele) b a = _
+      change (g.val.val.map toAdele * w.map toAdele) b a = _
       rw [← Matrix.map_mul, Matrix.map_apply]
       have entry := congrFun₂ e b ⟨a, by simpa using ha⟩
       simpa only [Matrix.mul_apply, Matrix.submatrix_apply, Matrix.map_apply, id_eq, stringMap]
         using congrArg toAdele entry⟩
-  have G {M} := Y.2 ▸ Y.map_gradedGram_mul_apply toAdele (replicateCol _ M) k ()
+  have G {M} := Y.gram_eq ▸ Y.map_gradedGram_mul_apply toAdele (replicateCol _ M) k ()
   have comparison := G.trans (G.trans congr(_ * $(Y.eq_of_survives _ H (Pi.single i 1) _))).symm
   have submatrixProduct (M : Matrix ι' ι E) :
       (Mᴴ.submatrix Subtype.val id * V'.J * M.submatrix id Subtype.val) k i =
-        (Mᴴ * V'.J * M) k.1 i.1 := by
+        (Mᴴ * V'.J * M) k.val i.val := by
     simp only [Matrix.mul_apply, Matrix.submatrix_apply, id_eq]
   simpa [↓← replicateCol_mulVec, formAdjoint, ← Matrix.mul_assoc,
     mul_eq_one_symm V.map_J_inv_mul_map_J, ← Matrix.map_mul, Matrix.map_apply,
@@ -209,7 +209,8 @@ lemma exists_splitting_constTerm : ∃ m s₀ U D, (D :
   (V.hom V').J⁻¹ * (D.k * (D.kᴴ * (V.hom V').J)) = diagonal (if Y.mapDegree d · < 0
   then 1 else 0) ∧ ∀ f w, Y.constTerm d f w = U.θ (D.zeroTerm (homHeisOp w f)) := by
   have degreePair : ∀ a b, (V.hom V').J a b ≠ 0 → Y.mapDegree d a = -Y.mapDegree d b := by
-    simp [hom, Y.J_inv_eq_gradedGram, Y'.2, gradedGram, stringReversal, reindex_equiv Y.indexEquiv,
+    simp [hom, Y.J_inv_eq_gradedGram, Y'.gram_eq, gradedGram, stringReversal,
+        reindex_equiv Y.indexEquiv,
       reindex_equiv Y'.indexEquiv, mapDegree] at *; grind
   obtain ⟨m, s₀, U, D, H⟩ := (V.hom V').exists_splitting
     ⟨_, inclMatrix_transpose_mul_self (.subtype (0 < Y.mapDegree d ·))⟩
@@ -224,18 +225,18 @@ lemma exists_splitting_constTerm : ∃ m s₀ U D, (D :
         J a b * (if Y.mapDegree d b < 0 then 1 else 0) := Matrix.mul_diagonal ..
     have row (a : {r // 0 < Y.mapDegree d r}) (b : ι' × ι) :
         ((inclMatrix E pos)ᴴ * J) a b = (J * Q) (pos a) b := by
-      have entry : ((inclMatrix E pos)ᴴ * J) a b = J a.1 b := by
+      have entry : ((inclMatrix E pos)ᴴ * J) a b = J a.val b := by
         simp [Matrix.mul_apply, inclMatrix, ite_mul]
         rfl
       rw [entry]
-      change J a.1 b = (J * Q) a.1 b
+      change J a.val b = (J * Q) a.val b
       rw [product]
       by_cases sign : Y.mapDegree d b < 0
       · simp [sign]
-      · have vanish : J a.1 b = 0 := by
+      · have vanish : J a.val b = 0 := by
           by_contra nonzero
-          have eq := degreePair a.1 b nonzero
-          have positive := a.2
+          have eq := degreePair a.val b nonzero
+          have positive := a.property
           omega
         simp [sign, vanish]
     have substitute : (inclMatrix E pos)ᴴ * J = (J * Q).submatrix pos id :=
@@ -259,7 +260,7 @@ lemma exists_splitting_constTerm : ∃ m s₀ U D, (D :
         V.homAtPoint V' (vecToMat ({r | 0 < Y.mapDegree d r}.indicator v)) := by
       rw [← x_inv_mulVec_matToVec, ← kAdelic_mulVec D H]
       · refine congrArg _ (funext fun r ↦ ?_)
-        have positive : r.1 ∈ {z : ι' × ι | 0 < Y.mapDegree d z} := r.2
+        have positive : r.val ∈ {z : ι' × ι | 0 < Y.mapDegree d z} := r.property
         simpa [restriction, matToVec, vecToMat] using (Set.indicator_of_mem positive v).symm
       · intro r hr
         have outside : r ∉ {z : ι' × ι | 0 < Y.mapDegree d z} := hr
@@ -286,11 +287,11 @@ lemma constTerm_congr_rat (w w' : ratMatrices E ι' ι) (e : (w : _ ⧸ Y.nonneg
         f (V.homAtPoint V' u) := by
     rw [← θ_ϱ, ϱ_swap, map_smul, thetaRat, θ_ϱ, smul_eq_mul]
   have phase : V.homBicharacter V' u w = V.homBicharacter V' u w' := by
-    have negEq (b : ι') (a : ι) (negative : d b < Y.gradeOf a) : w.1 b a = w'.1 b a := by
+    have negEq (b : ι') (a : ι) (negative : d b < Y.gradeOf a) : w.val b a = w'.val b a := by
       exact sub_eq_zero.1 ((eq_iff_sub_mem.1 e) b a (by simpa using negative))
     have reverseEq (b : ι') (a : ι) (positive : Y.gradeOf a < d b) :
-        w.1 (Y'.stringReversal b) (Y.stringReversal a) =
-          w'.1 (Y'.stringReversal b) (Y.stringReversal a) :=
+        w.val (Y'.stringReversal b) (Y.stringReversal a) =
+          w'.val (Y'.stringReversal b) (Y.stringReversal a) :=
       negEq _ _ (by simpa [hd, gradeOf_stringReversal] using positive)
     simp +contextual [homBicharacter_eq, trace, Matrix.mul_apply, Y.formAdjoint_apply Y',
       u, vecToMat, indicator, reverseEq]
@@ -324,18 +325,18 @@ lemma hasSum_constTerm : HasSum (fun x : _ ⧸ Y.nonnegMaps d ↦ Y.constTerm d 
 
 omit [Fintype X] [Fintype X'] in
 lemma tsum_constTerm_agreesWithT (hS : d ≤ Y'.gradeOf ⊔ 0) : ∑' x : {x : _ ⧸ Y.nonnegMaps d
-  | Y.AgreesWithT Y' x.out}, Y.constTerm d f x.1.out = quotMean (ratMatrices ..) fun v ↦ (fun y ↦
+  | Y.AgreesWithT Y' x.out}, Y.constTerm d f x.val.out = quotMean (ratMatrices ..) fun v ↦ (fun y ↦
   homHeisOp (V'.formAdjoint V y) f 0 / stdAddChar E (toAdele j * (y * Y.stringMap Y').trace))
   (of fun a b ↦ ite (0 ⊔ Y'.gradeOf b < Y.gradeOf a) (v a b) 0) := by
   choose r o using
     (· - (⟨Y.stringMap Y', _, rfl⟩ : ratMatrices ..) |>.2)
   simp only [← ext_iff, AddSubgroup.coe_sub] at o
   have entry (w : ratMatrices E ι' ι) (b : ι') (a : ι) :
-      toAdele (r w b a) = w.1 b a - Y.stringMap Y' b a := o w b a
+      toAdele (r w b a) = w.val b a - Y.stringMap Y' b a := o w b a
   replace hS (b : ι') : d b ≤ Y'.gradeOf b ∨ d b ≤ 0 :=
     le_max_iff.1 (show d b ≤ max (Y'.gradeOf b) 0 from hS b)
   have traceEq (x : Matrix ι ι' (𝔸 E)) (w : ratMatrices E ι' ι) :
-      toAdele j * ((w.1 - Y.stringMap Y') * of fun a b ↦
+      toAdele j * ((w.val - Y.stringMap Y') * of fun a b ↦
         ite (0 ⊔ Y'.gradeOf b < Y.gradeOf a) (x a b) 0).trace =
       ((of fun b a ↦ j * ite (0 ⊔ Y'.gradeOf b < Y.gradeOf a) (r w b a) 0).map toAdele *
         x).trace := by
@@ -436,7 +437,7 @@ lemma IsGeneric.unipotent_mul_constTerm (hP : Y.IsGeneric P) {u w} (hu : u ∈ Y
     (Y.indexEquiv.injective.comp Sum.inl_injective)
   let _ : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
     (Y'.indexEquiv.injective.comp Sum.inl_injective)
-  simp [hP.3, one_mul h ▸ constTerm_mul hd (.inr ⟨hu, by simp [HasDegreeGe]⟩) g h,
+  simp [hP.unipotent_mul, one_mul h ▸ constTerm_mul hd (.inr ⟨hu, by simp [HasDegreeGe]⟩) g h,
   Y.constTerm_eq_homBicharacter_mul hd _ w (by simpa using h₂), homBicharacter_eq,
   formAdjoint_stringMap_mul_stringMap, ← Matrix.mul_assoc, *, field]
 
@@ -449,10 +450,11 @@ lemma constTermAtT_rat_mul (γ : Y.ratBessel) (δ : Y'.ratBessel) g h : Y.constT
     (Y.indexEquiv.injective.comp Sum.inl_injective)
   let _ : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
     (Y'.indexEquiv.injective.comp Sum.inl_injective)
-  exact (constTerm_mul Y'.gradeOf_stringReversal (.inl ⟨γ.2, δ.2.1,
-  (by simpa using hasDegreeGe_zero_of_mem_besselGroup _ δ.2.2 ·)⟩) ..).trans (Y.constTerm_congr_rat
-  Y'.gradeOf_stringReversal ⟨_, mul_mem_ratMatrices γ.2.1 δ⁻¹.2.1 ⟨_, rfl⟩⟩ ⟨_, _,
-  rfl⟩ (eq_iff_sub_mem.2 (Y.hasDegreeGe_zero_mul_stringMap_mul_sub γ.2.2 δ⁻¹.2.2)))
+  exact (constTerm_mul Y'.gradeOf_stringReversal (.inl ⟨γ.property, δ.property.1,
+  (by simpa using hasDegreeGe_zero_of_mem_besselGroup _ δ.property.2 ·)⟩) ..).trans
+  (Y.constTerm_congr_rat
+  Y'.gradeOf_stringReversal ⟨_, mul_mem_ratMatrices γ.property.1 δ⁻¹.property.1 ⟨_, rfl⟩⟩ ⟨_, _,
+  rfl⟩ (eq_iff_sub_mem.2 (Y.hasDegreeGe_zero_mul_stringMap_mul_sub γ.property.2 δ⁻¹.property.2)))
 
 omit [Fintype X] [Fintype X'] in
 /-- Let s' = s − 1 and let Y, Y' have the same constant c. If P is continuous, invariant under
@@ -467,13 +469,14 @@ lemma isGeneric_unfoldStep (hP : Y.IsGeneric P) (hc : Y'.c = Y.c) :
     (Y.indexEquiv.injective.comp Sum.inl_injective)
   let _ : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
     (Y'.indexEquiv.injective.comp Sum.inl_injective)
-  obtain ⟨_, _, _, U, D, _, _, L⟩ := hP.1, Y.exists_splitting_constTerm Y'.gradeOf_stringReversal
+  obtain ⟨_, _, _, U, D, _, _, L⟩ := hP.continuous,
+      Y.exists_splitting_constTerm Y'.gradeOf_stringReversal
   use .congr (by fun_prop) fun h ↦ (strongIntegral_apply Y.besselMeasure (fun r ↦
     P (r * x) • θ _ ∘L D.zeroTerm ∘L homHeisOp (Y.stringMap Y') ∘L twistedPairWeil α (r * x, 1))
     (fun f ↦ integrable_of_cocompact Y.isCocompact_ratBessel (by
       simp only [_root_.smul_apply, ContinuousLinearMap.comp_apply, θ_apply, smul_eq_mul]
       fun_prop) fun
-    γ o r ↦ by simp [← L, mul_assoc, hP.2 γ o, ← constTermAtT_rat_mul ⟨_, o⟩ 1 (r * x)])
+    γ o r ↦ by simp [← L, mul_assoc, hP.rat_mul γ o, ← constTermAtT_rat_mul ⟨_, o⟩ 1 (r * x)])
     (twistedPairWeil α (1, h) f)).trans (by simp [unfoldStep, L, rep_apply_apply]), fun _ o ↦
     (by simp [unfoldStep, ← constTermAtT_rat_mul 1 ⟨_, o⟩ _ ·]), fun _ _ _ hb ↦ ?_
   erw [← integral_const_mul, unfoldStep]; congr! 2
@@ -493,14 +496,14 @@ attribute [local simp] compHom_smul_def mul_assoc
 instance : MulAction (Y.ratBessel × V'.ratParabolic d) (_ ⧸ Y.nonnegMaps d) := by
   let transport (γ : Y.ratBessel × V'.ratParabolic d) :
       ratMatrices E ι' ι →+ ratMatrices E ι' ι :=
-    AddMonoidHom.mk' (fun w ↦ ⟨V'.ratCoordMatrix γ.2 * (w.1 * V.ratCoordMatrix γ⁻¹.1),
-      mul_mem_ratMatrices γ⁻¹.1.2.1 γ.2.2.1 w.2⟩) (by
+    AddMonoidHom.mk' (fun w ↦ ⟨V'.ratCoordMatrix γ.2 * (w.val * V.ratCoordMatrix γ⁻¹.1),
+      mul_mem_ratMatrices γ⁻¹.1.property.1 γ.2.property.1 w.property⟩) (by
       intro a b
       apply Subtype.ext
       simp [Matrix.add_mul, Matrix.mul_add])
   refine { smul γ := QuotientAddGroup.map _ _ (transport γ) fun _ h ↦
     (by apply HasDegreeGe.mul (d := 0) (fun _ _ _ ↦
-    γ.2.2.2 (by lia)) (h.mul (Y.hasDegreeGe_zero_of_mem_besselGroup γ⁻¹.1.2.2)
+    γ.2.property.2 (by lia)) (h.mul (Y.hasDegreeGe_zero_of_mem_besselGroup γ⁻¹.1.property.2)
     le_rfl) le_rfl), one_smul := ?_, mul_smul := ?_ } <;>
     simp [forall_mk, HSMul.hSMul, transport]
 
@@ -514,25 +517,27 @@ k_w dr if A ⊆ B, with B∖A stable under `Grading.ratBessel` and satisfying th
 `Grading.Survives` at d. -/
 lemma tsum_integral_eq_of_not_survives (hd : ∀ b, d (Y'.stringReversal b) = -d b) (hS : d ≤
   Y'.gradeOf ⊔ 0) {k} (hk : k = fun (w : _ ⧸ Y.nonnegMaps d) h (r : Y.besselGroup) ↦ P (r * x) *
-  Y.constTerm d (twistedPairWeil α (r.1 * x, h) Φ) w.out * y h) : (∀ h (A B : Set _), A ⊆ B
+  Y.constTerm d (twistedPairWeil α (r.val * x, h) Φ) w.out * y h) : (∀ h (A B : Set _), A ⊆ B
   → (∀ w ∈ B \ A, ¬Y.Survives Y' d w.out ∧ ∀ γ, ((γ, 1) : Y.ratBessel × V'.ratParabolic d) • w ∈ B \
-  A) → ∑' w : A, Y.besselMeasure[k w h] = ∫ r, ∑' w : B, k w.1 h r ∂Y.besselMeasure) ∧
-  (∀ (γ : Y.ratBessel × V'.ratParabolic d) w, (∀ h r, k (γ • w) (γ.2 * h) (⟨_, γ.1.2.2⟩ * r) =
-  k w h r) ∧ (Y.AgreesWithT Y' (γ • w).out ↔ Y.AgreesWithT Y' (V'.ratCoordMatrix γ.2 * (w.out.1 *
+  A) → ∑' w : A, Y.besselMeasure[k w h] = ∫ r, ∑' w : B, k w.val h r ∂Y.besselMeasure) ∧
+  (∀ (γ : Y.ratBessel × V'.ratParabolic d) w,
+      (∀ h r, k (γ • w) (γ.2 * h) (⟨_, γ.1.property.2⟩ * r) =
+  k w h r) ∧ (Y.AgreesWithT Y' (γ • w).out ↔ Y.AgreesWithT Y' (V'.ratCoordMatrix γ.2 * (w.out.val *
   V.ratCoordMatrix γ⁻¹.1)))) ∧ (∀ w, Continuous ↿(k w)) ∧ ∃ a : NNReal, ∀ h (δ : V'.ratParabolic d)
-  (S : Set _) r, ∑' w : S, ‖k w.1 h r‖ₑ ≤ ‖y h • pairWeil V V' (α ι) (α ι') (1, δ * h)‖ₑ * a := by
+  (S : Set _) r, ∑' w : S, ‖k w.val h r‖ₑ ≤ ‖y h • pairWeil V V' (α ι) (α ι') (1, δ * h)‖ₑ * a := by
   let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
     (Y.indexEquiv.injective.comp Sum.inl_injective)
   let _ : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
     (Y'.indexEquiv.injective.comp Sum.inl_injective)
-  choose _ K hK γ n i using And.intro hP.1 Y.isCocompact_ratBessel
+  choose _ K hK γ n i using And.intro hP.continuous Y.isCocompact_ratBessel
   obtain ⟨_, _, U, D, _, _, constantTerm⟩ := Y.exists_splitting_constTerm hd
   obtain ⟨⟨_, b, s⟩, ⟨a, ha⟩, hyContinuous⟩ := Y.hasSum_constTerm hd (f := Φ),
-    hK.bddAbove_image (f := fun r ↦ ‖P (r.1 * x) • twistedPairWeil α (r.1 * x, 1) Φ‖₊)
-    (by with_reducible fun_prop), hy.1
+    hK.bddAbove_image (f := fun r ↦ ‖P (r.val * x) • twistedPairWeil α (r.val * x, 1) Φ‖₊)
+    (by with_reducible fun_prop), hy.continuous
   refine (fun e m ↦ (fun hb ↦ ⟨fun h A B hA hZ ↦ ?_, e, m, b * a, hb⟩) fun h δ S r ↦ ?_)
     (fun γ w ↦ have o := (γ • w).out_eq'.trans (congrArg _ w.out_eq'.symm)
-    ⟨by simp [hk, hy.2 _ γ.2.2.1, hP.2, constTerm_congr_rat hd _ _ o, constTerm_mul hd, ← map_mul,
+    ⟨by simp [hk, hy.rat_mul _ γ.2.property.1, hP.rat_mul, constTerm_congr_rat hd _ _ o,
+    constTerm_mul hd, ← map_mul,
       ← (V'.ratCoordMatrix _⁻¹).mul_assoc], forall₄_congr fun b a _ _ ↦ sub_eq_zero.1
       (eq_iff_sub_mem.1 o b a ((hS b).trans_lt (by simp [*]))) ▸ .rfl⟩) (by
         simp only [hk, constantTerm]
@@ -541,7 +546,8 @@ lemma tsum_integral_eq_of_not_survives (hd : ∀ b, d (Y'.stringReversal b) = -d
     apply (tsum_comp_le_tsum_of_injective (MulAction.injective _).injOn.injective (‖k · ..‖ₑ)).trans
     grw [mul_left_comm, ← ha ⟨_, i r, rfl⟩, ← eNorm_eq_nnNorm, ← le_opENorm, ← s]
     simp only [
-      θ_apply, mul_assoc, subtype_apply, coe_eta, Subgroup.coe_mul, hy.2 _ δ.2.1, eNorm_mul,
+      θ_apply, mul_assoc, subtype_apply, coe_eta, Subgroup.coe_mul, hy.rat_mul _ δ.property.1,
+      eNorm_mul,
       ENNReal.tsum_mul_left, ENNReal.tsum_mul_right, map_smul, _root_.smul_apply, rep_apply_apply,
       Prod.mk_mul_mk, one_mul, mul_one, smul_eq_mul, hk, constantTerm]
     ac_nf
@@ -553,7 +559,7 @@ lemma tsum_integral_eq_of_not_survives (hd : ∀ b, d (Y'.stringReversal b) = -d
     disjoint_sdiff_right (s Z)), (s _).tsum_eq, left_eq_add, ← ((s _).tsum_fiberwise (Quot.mk
     (orbitRel Y.ratBessel _))).tsum_eq]
   convert tsum_zero with ⟨o⟩
-  choose u v t c using by simpa only [not_forall] using (hZ _ o.2).1
+  choose u v t c using by simpa only [not_forall] using (hZ _ o.property).1
   exact (integral_tsum_orbit (inclusion_injective _) (by simp) (by fun_prop) (fun γ (w : Z) ↦
     one_mul h ▸ (e (γ, 1) w).1 h :) (right_eq_inf.2 ((map_le_range ..).trans (inclusion_range
     inf_le_right).le)) fun _ ↦ Quotient.eq.trans comm).elim fun f O ↦ (O (.inl (l Z))).2.2.trans
@@ -583,10 +589,11 @@ lemma integral_besselGroup_unfold : let F := Y.unfoldStep Y' α Φ P x * y; Inte
     L 0 (by simp) (by simp) hk
   have B h := (B h ⟨_, R h, nofun⟩ · · |>.trans (by grw [← ofReal_norm, norm_smul, Q,
     mul_left_comm, (hy' _).choose_spec]))
-  have t γ w h := (n γ w).2.trans (Y.agreesWithT_mul_iff _ γ⁻¹.1.2.2 h _)
+  have t γ w h := (n γ w).2.trans (Y.agreesWithT_mul_iff _ γ⁻¹.1.property.2 h _)
   let := compHom (ratMatrices E ι' ι ⧸ Y.nonnegMaps 0) (.inr Y.ratBessel (V'.ratParabolic 0))
   have I := (integral_tsum_block (μ := ℙ) val_injective ((V'.ratParabolic 0).range_subtype.trans
-    (inf_of_le_left nofun)) inf_le_left (fun δ ↦ (t _ · ·.out |>.trans (and_iff_right δ.2.1).symm))
+    (inf_of_le_left nofun)) inf_le_left (fun δ ↦
+    (t _ · ·.out |>.trans (and_iff_right δ.property.1).symm))
     (@mem_ofPred _ · _) (m · |>.stronglyMeasurable.integral_prod_right (ν := Y.besselMeasure)
     |>.measurable) (by simp [← n ⟨1, ·⟩ · |>.1 ·, (mk_eq_one _).2]) (.inl (by
     grw [eNorm_integral_le_lintegral_eNorm, (lintegral_tsum (by fun_prop)).ge, B]
@@ -594,8 +601,10 @@ lemma integral_besselGroup_unfold : let F := Y.unfoldStep Y' α Φ P x * y; Inte
   have e := (e · {.mk'' ⟨_, _, rfl⟩} _ (by exact fun w e b a _ l ↦ sub_eq_zero.1 (eq_iff_sub_mem.1
     (w.out_eq'.trans e) b a (by omega))) fun w ⟨h, l⟩ ↦ ⟨(l <| out_eq' w ▸ eq_iff_sub_mem.2 ·) ∘
     Y.hasDegreeGe_of_survives _ h.out, fun γ ↦
-    ⟨(o ..).2.2 ((Y.agreesWithT_mul_iff _ γ⁻¹.2.2 h _).2 (by simp)), ((MulAction.injective _).ne
-    l).trans_eq (eq_iff_sub_mem.2 (Y.hasDegreeGe_zero_mul_stringMap_mul_sub γ⁻¹.2.2 (by simp)))⟩⟩)
+    ⟨(o ..).2.2 ((Y.agreesWithT_mul_iff _ γ⁻¹.property.2 h _).2 (by simp)),
+        ((MulAction.injective _).ne
+    l).trans_eq (eq_iff_sub_mem.2 (Y.hasDegreeGe_zero_mul_stringMap_mul_sub γ⁻¹.property.2 (by
+    simp)))⟩⟩)
   rw [funext (K · _ _ .rfl nofun), funext (K · _ univ le_top ?_), integral_integral_swap] at I
   · simp (disch := simp) only [hk, (hasSum_unique _).tsum_eq, tsum_mul_left, tsum_mul_right,
     default_coe_singleton, integral_mul_const,

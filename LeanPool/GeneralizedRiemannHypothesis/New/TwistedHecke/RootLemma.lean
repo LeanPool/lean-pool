@@ -238,7 +238,7 @@ lemma TwistingData.root_lemma i (ha : a ≠ a') τ c {f α} (l : ℕ) (h : ∀ g
         Finsupp.smul_single, smul_eq_mul, mul_one, one_pow, ← monomial_sum_prod, ←
         single_finsetSum, Finset.prod_const_one, coeff_C_mul, mul_ite, mul_zero, apply_ite
         AddMonoidAlgebra.coeff, AddMonoidAlgebra.coeff_zero, PUnit.default_eq_unit,
-        DFunLike.ite_apply, unique_single_eq_iff, Finsupp.coe_zero, Pi.zero_apply, ← ite_and, χ,
+        DFunLike.ite_apply, unique_single_eq_iff, FunLike.coe_zero, Pi.zero_apply, ← ite_and, χ,
         u]
       congr!
       use by bound, fun _ : mapDomain .. = _ ∧ weight m β = _ ↦ by

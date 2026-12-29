@@ -36,7 +36,8 @@ abbrev DifferentiableAtU := DifferentiableAt ℝ (Φ · |>.1.1) p
 
 /-- For Φ: V → U(J), the real linear map v ↦ Φ(p)*J dΦ_p(v), that is the form Jg⁻¹dg pulled back
 by Φ at p. -/
-noncomputable def logDerivU := mulLeft ℝ ((Φ p).1.1ᴴ * J) ∘ₗ (fderiv ℝ (Φ · |>.1.1) p).1
+noncomputable def logDerivU := mulLeft ℝ ((Φ p).val.valᴴ *
+    J) ∘ₗ (fderiv ℝ (Φ · |>.1.1) p).toLinearMap
 
 variable {Φ p} [FiniteDimensional ℝ W]
 
@@ -46,13 +47,15 @@ lemma conjTranspose_logDerivU [IsHermInvolution J] (h : DifferentiableAtU Φ p) 
   simp_all [logDerivU, isHermitian.eq, star, mem_U.1]; grind
 
 lemma logDerivU_mul {Ψ} (h : DifferentiableAtU Φ p) (h' : DifferentiableAtU Ψ p) v :
-  logDerivU (fun p ↦ Φ p * Ψ p) p v = (Ψ p).1.1ᴴ * logDerivU Φ p v * (Ψ p).1.1 + logDerivU Ψ p
+  logDerivU (fun p ↦ Φ p * Ψ p) p v = (Ψ p).val.valᴴ * logDerivU Φ p v * (Ψ p).val.val +
+      logDerivU Ψ p
   v := by simp_all [logDerivU, fderiv_fun_mul']; grind [mem_U]
 
 /-- For a complex n×n matrix C, the congruence S ↦ CᴴSC on skew-hermitian matrices, written in
 the real coordinates of `skewOfReal` and `skewCoords`, has determinant of absolute value |det
 C|^{2n}. -/
-lemma abs_det_skew_congruence (e : _ ≃ₗ[ℝ] V) C L : |(e.1 ∘ₗ skewCoords ∘ₗ mulLeftRight ℝ (Cᴴ, C) ∘ₗ
+lemma abs_det_skew_congruence (e : _ ≃ₗ[ℝ] V) C L : |(e.toLinearMap ∘ₗ skewCoords ∘ₗ mulLeftRight ℝ
+    (Cᴴ, C) ∘ₗ
     @skewOfReal n ∘ₗ L).det| = ‖C.det‖ ^ (2 * card n) * |(e ∘ₗ L).det| := by rw [(?_ : _ ∘ₗ
             _ = _ * e ∘ₗ L), map_mul, abs_mul,
   (skewCoords ∘ₗ mulLeftRight ℝ (Cᴴ, C) ∘ₗ skewOfReal).det_conj e, ← sqrt_mul_self_eq_abs,
@@ -88,7 +91,8 @@ include h
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V]
   [(@volume V _).IsAddHaarMeasure] in
 lemma lintegral_gaussian_eq_one : ∫⁻ x, ‖rexp (-π * q x)‖ₑ = 1 := by
-  simp [-neg_mul, h.1 pi_pos, ← ofReal_integral_norm_eq_lintegral_eNorm (.of_integral_ne_zero _)]
+  simp [-neg_mul, h.integral_exp_eq pi_pos,
+      ← ofReal_integral_norm_eq_lintegral_eNorm (.of_integral_ne_zero _)]
 
 /-- If the Haar volumes on finite-dimensional real spaces V, W satisfy the Gaussian
 normalisation `HasGaussianIntegral` for q, q', then a linear isomorphism e: V → W with q'(e x) =

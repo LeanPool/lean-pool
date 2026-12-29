@@ -33,7 +33,7 @@ private lemma invariant_fock_functional_eq_zero {E a b n : Type} [Field E] [CMTy
     (weight : μ τ < negCount (-t)) (ht' : s i = 1)
     (ht : card b + negCount t = negCount s) (frame : Matrix n b ℂ) {v : b → ℂ}
     (frameBasis : frame *ᵥ v = Pi.single i 1) (l : PairFock E t s →L[ℂ] ℂ)
-    (k : ∀ c ∈ maxCompactU s, c.1.1 * frame = frame →
+    (k : ∀ c ∈ maxCompactU s, c.val.val * frame = frame →
       ∀ v, l (realPairWeil μ 0 (1, mulSingle τ c) v) = l v) : l = 0 := by
   obtain ⟨M, hM⟩ := weight.dest
   apply hom_ext
@@ -139,7 +139,7 @@ private lemma invariant_fock_functional_eq_zero {E a b n : Type} [Field E] [CMTy
     | simp only [Pi.one_apply, inv_one, OneMemClass.coe_one, Units.val_one, Matrix.one_apply,
         mul_ite, mul_one, mul_zero, InvMemClass.coe_inv, coe_units_inv, ite_smul, zero_smul,
         sum_ite_irrel, Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq',
-        MvPolynomial.aeval_eq_bind₁, map_one, polyVector_one]
+        map_one, polyVector_one]
     | solve
       | simp only [mem_blockDiagAlg_iff_commute, commute_iff_eq]
         intro w
@@ -153,7 +153,7 @@ private lemma compact_stabilizer_theta_mean {E a b n : Type} [Field E] [CMType E
     (κ : Measure ((ConjAct.toConjAct ((mulSingle τ u⁻¹, 1) : G E s) • maxCompact E s).subgroupOf
       (stabilizer (G E s) x'))) [κ.IsMulRightInvariant] [IsFiniteMeasureOnCompacts κ]
     (noInvariant : ∀ l : PairFock E t s →L[ℂ] ℂ, (∀ c ∈ maxCompactU s,
-      c.1.1 * (u.1.1 * atRealPlace x' τ) = u.1.1 * atRealPlace x' τ →
+      c.val.val * (u.val.val * atRealPlace x' τ) = u.val.val * atRealPlace x' τ →
         ∀ v, l (realPairWeil μ 0 (1, mulSingle τ c) v) = l v) → l = 0)
     (k : stabilizer (G E s) x') (φ : 𝒮 (Z.hom Y)) :
     ∫ c, θ (Z.hom Y) (pairWeil Z Y ν δ (1, (k : G E s) *
@@ -190,7 +190,7 @@ private lemma compact_stabilizer_theta_mean {E a b n : Type} [Field E] [CMType E
       rfl
     have pH : p ∈ H :=
       matrix_ext_𝔸 (fun place ↦ Matrix.map_mul.trans (show
-        (p.1 place).1.1 * atRealPlace x' place = atRealPlace x' place by
+        (p.1 place).val.val * atRealPlace x' place = atRealPlace x' place by
         by_cases place = τ <;> simp [p, U, *]))
         (Matrix.map_mul.trans (by
           change p.mat.map (RingHom.snd ..) * x'.map (RingHom.snd ..) = _
@@ -213,7 +213,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   obtain ⟨⟨τ, hβ⟩, e | ⟨x, rfl⟩⟩ := not_forall.1 hR,
     isEmpty_or_nonempty {x : Matrix n b E | xᴴ * Y.J * x = T}
   · simpa [tsum_empty] using! D.centreCoeff_integral_eq_tsum hi T
-  let x' := Y.x⁻¹.1 * x.map toAdele
+  let x' := Y.x⁻¹.val * x.map toAdele
   rw [← gram_at_point_eq_map, ← gram_map_real] at hβ
   set w := atRealPlace x' τ with ← e
   have h := isHermitian_conjTranspose_mul_mul w (posProj_mul_self (ε := s)).2.2
@@ -222,9 +222,9 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   have ⟨u, hu⟩ := witt ⟨.I, by simp⟩ (posProj_mul_self (ε := s)).2.2 IsHermInvolution.isUnit
     (.of_ne_zero (x := w *ᵥ v) (by simp [← mulVec_mulVec, ·] at hv))
     (.of_ne_zero ((basisFun ℂ _).ne_zero i)) (by ext; simp_all [← replicateRow_vecMul, signMatrix])
-  have normalized : (u.1.1 * w) *ᵥ v = Pi.single i 1 := by
+  have normalized : (u.val.val * w) *ᵥ v = Pi.single i 1 := by
     simpa [← mulVec_mulVec] using hu
-  have K := invariant_fock_functional_eq_zero (hγ τ) ht' ht (u.1.1 * w) normalized
+  have K := invariant_fock_functional_eq_zero (hγ τ) ht' ht (u.val.val * w) normalized
   let H := stabilizer (G E s) x'
   obtain ⟨h : IsClosed H.carrier, I, -, J⟩ := isClosed_singleton.preimage (f := (G.mat · * x'))
     (by fun_prop), D.centreCoeff_eq_integral_stabilizer hi h₀ fun _ ↦ (stabilizer ..).mem_map
@@ -239,7 +239,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
         pairWeil Z Y ν δ (1, (k : G E s)) (D.sourceTerm Y x' (pairWeil X Y δ δ (g, h) f)) := by
     rw [show (g, (k : G E s) * h) = (1, (k : G E s)) * (g, h) from by simp,
       ← rep_apply_apply]
-    simpa [← d, -coe_units_inv, (id k⁻¹.2 : k.1⁻¹.mat * x' = _)] using
+    simpa [← d, -coe_units_inv, (id k⁻¹.property : k.val⁻¹.mat * x' = _)] using
       D.sourceTerm_levi _ ν δ 1 1 k x' (pairWeil _ _ δ δ (g, h) f)
   let κ := (haar (@.univ C))⁻¹ • haar (G := C)
   have : MeasurableConstSMul Cᵐᵒᵖ C := ⟨fun c ↦ measurable_mul_const c.unop⟩
@@ -251,7 +251,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   have : IsFiniteMeasureOnCompacts κ := ⟨fun {_} _ ↦ (measure_ne_top κ _).lt_top⟩
   have preserves (d : C) : (haar (G := H)).map (· * (d : H)) = (1 : NNReal) • haar := by
     let block : TopologicalSpace.PositiveCompacts H := ⟨⟨V * C, A.mul c⟩, (d : H) * d,
-      subset_interior_mul_left ⟨_, B d.2, d, d.2, rfl⟩⟩
+      subset_interior_mul_left ⟨_, B d.property, d, d.property, rfl⟩⟩
     have eq : (haar (G := H)).map (· * (d : H)) block = haar (block : Set H) := by
       simp [block, Set.preimage, (measurableEmbedding_mulRight _).map_apply,
         ← QuotientGroup.preimage_image_mk_eq_mul]
@@ -270,11 +270,11 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   have fixedLeft : Γ.FixesLeft term := by simpa only [term, mul_one] using I
   have subgroup : Γ ≤ H := by
     rintro _ ⟨γ, fixes, rfl⟩
-    change γ.1.1 * x = x at fixes
-    change Y.ratMap Y γ.1.1 * x' = x'
-    have equality := Y.ratMap_mul_toAdele Y γ.1.1 x
+    change γ.val.val * x = x at fixes
+    change Y.ratMap Y γ.val.val * x' = x'
+    have equality := Y.ratMap_mul_toAdele Y γ.val.val x
     rw [← coe_units_inv] at equality
-    exact equality.trans (congrArg (fun M : Matrix n b E ↦ Y.x⁻¹.1 * M.map toAdele) fixes)
+    exact equality.trans (congrArg (fun M : Matrix n b E ↦ Y.x⁻¹.val * M.map toAdele) fixes)
   have continuousTerm : Continuous term := by
     dsimp only [term]
     fun_prop [Splitting.thetaTerm]
@@ -282,7 +282,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     integral_quotMeasure_eq_zero_of_mean volume fixedLeft continuousTerm subgroup
       κ (fun _ (d : C) ↦ (d : H)) 1 (fun _ ↦ preserves) (a := 0) zero_ne_one
       (fun k a ↦ by simpa only [zero_smul] using meanZero k a)
-      (fun _ ↦ measurable_subtype_coe)
+      (fun _ ↦ measurable_subtypeVal)
   simp only [mul_one] at J
   exact J.trans averageZero
 

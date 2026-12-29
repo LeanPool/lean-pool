@@ -59,7 +59,7 @@ lemma mem_withExponents_of_deep {lo hi} (hx : x ∈ withExponents i lo) (H :
   (hx.2 a u v μ e))).1 (hodgeFil_anti inf_le_right E)) ∘ by lia))).1 (hodgeFil_anti inf_le_left E)⟩
 
 lemma galMonoid_smul_localFieldOf (c : localFieldOf k.Γ') : ∀ g : k.galMonoid, g • (c : BdR) = c :=
-  fun ⟨_, g, rfl⟩ ↦ by erw [BdR.smul_algebraMap_qpBar, mem_localFieldOf.1 c.2]; rfl
+  fun ⟨_, g, rfl⟩ ↦ by erw [BdR.smul_algebraMap_qpBar, mem_localFieldOf.1 c.property]; rfl
 
 /-- For all a, n there are t_1, …, t_m in Γ' and υ in A_inf such that, for x in 𝒩 and forms μ,
 if μ(φ^{−a}x) is in K' modulo t^n, then μφ^{−a} of p^c x + υΣ(t_l − 1)x/(zτ) is in K' modulo
@@ -117,29 +117,30 @@ lemma mem_hodgeFil_of_hodge_basis (hx : x ∈ fracSpan) (H : ∀ κ, ∀ ν ∈ 
   (∀ μ μ' (g : k.Γ'), (∀ t, μ' (.mk 1 (L.ρ g t))
   = toGp g • μ (.mk 1 t)) → D μ' = toGp g • D μ) → D μ * ν x ∈ hodgeFil n) : μ x ∈ hodgeFil n := by
   obtain ⟨κ, -, -, -, -, P, G⟩ := L.inClass.isPotCrys.exists_hodge_basis (finBasis ..)
-  let A := P.map (algebraMap ..).mapMatrix.1 *
-    (MulEquiv.piUnits.symm (tUnit ^ κ ·)).map (diagonalRingHom ..).1
-  choose ν e using (exists_functional_extend <| (finBasis ..).constr ℕ <| A.2 ·)
-  have hν m : basisValues (ν m) = A.2 m := funext (by simp [basisValues, e])
+  let A := P.map (algebraMap ..).mapMatrix.toMonoidHom *
+    (MulEquiv.piUnits.symm (tUnit ^ κ ·)).map (diagonalRingHom ..).toMonoidHom
+  choose ν e using (exists_functional_extend <| (finBasis ..).constr ℕ <| A.inv ·)
+  have hν m : basisValues (ν m) = A.inv m := funext (by simp [basisValues, e])
   simpa [apply_eq_of_mem_fracSpan μ (∑ m, (basisValues μ ᵥ* A) m • ν m) (by simp [hν,
     ← vecMul_eq_sum]) hx] using sum_mem fun m _ ↦ H (κ m) _ ⟨forall_comm.1 fun g ↦
     (equivariant_iff_basisValues A.isUnit (G g)).2 (by simp [funext_iff, hν,
     ← mul_apply_eq_vecMul]), fun t ↦ mem_span.1 (ainfLattice_eq_span_basis.le
     (letterProj_mk_mem_ainfLattice t)) (comap _ ((hodgeFil ..).restrictScalars
     _)) (by simp [e, A, mem_hodgeFil, mul_comm])⟩ (.proj m ∘ₗ vecMulLinear A ∘ₗ
-    basisValues) (fun _ _ h ↦ sum_mem fun l _ ↦ mul_mem_hodgeFil (h _) (mem_hodgeFil.2 ⟨P.1 l m, by
+    basisValues) (fun _ _ h ↦ sum_mem fun l _ ↦
+    mul_mem_hodgeFil (h _) (mem_hodgeFil.2 ⟨P.val l m, by
     simp [A]⟩)) fun _ _ g h ↦ congrFun ((equivariant_iff_basisValues A.isUnit (G g)).1 h) m
 
 lemma valueAt_coordRetract_sub_mem_hodgeFil (hμ : μ ∈ forms) (y : L.kisinLocAinf) {v} (hv :
   v ∈ valueField l) : valueAt l μ y - v ∈ hodgeFil n → valueAt l μ (coordRetract y) - v ∈ hodgeFil
-  n := have ⟨_, r, w, e⟩ := mem_span_set'.1 (span_kisinLoc.ge y.2)
+  n := have ⟨_, r, w, e⟩ := mem_span_set'.1 (span_kisinLoc.ge y.property)
   by simpa [coordRetract_sum _ e, ← e, S_smul, sub_eq_neg_add] using
                       sum_map_mem_of_valueField k.coord₀ (Option.rec _ _) (·.elim 1 r) (·.rec
     (neg_mem hv) (valueAt_mem_valueField hμ <| w · |>.2))
 
-lemma coordRetract_mem_withExponents y (e : y.1 ∈ L.withExponents i c) :
-  (coordRetract y).1 ∈ L.withExponents i c :=
-  ⟨⟨(coordRetract y).2.1, by simpa [mem_letterPart_iff_mulZeta]
+lemma coordRetract_mem_withExponents y (e : y.val ∈ L.withExponents i c) :
+  (coordRetract y).val ∈ L.withExponents i c :=
+  ⟨⟨(coordRetract y).property.1, by simpa [mem_letterPart_iff_mulZeta]
   using mulZeta.map_coordRetract y (k.letterTeich i • y) (mem_letterPart_iff_mulZeta.1 e.1.2)⟩,
   fun a u v μ m ↦ by simpa using
   valueAt_coordRetract_sub_mem_hodgeFil m.1 y (zero_mem _) (by simp_all [withExponents])⟩

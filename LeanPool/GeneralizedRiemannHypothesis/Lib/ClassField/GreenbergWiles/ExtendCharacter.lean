@@ -224,7 +224,7 @@ lemma card_hom_lattice_eq_card_equivariant (l : ℕ) [NeZero l] [Module.Finite �
   B] [MulAction Δ Z] [Fact l.Prime] {σ : Representation ℤ Δ B} {τ : B →+ B} (hτ : ∀ a, ∑ g, σ g (τ
   (σ g⁻¹ a)) = a) [Module (ZMod l) B] {ρ} {Λ : Z → C →ₗ[ℤ] ℝ} (h : ∀ g z y, Λ z (ρ g⁻¹ y) = Λ (g •
   z) y) (hi : LinearIndependent ℝ Λ) (hr : finrank ℤ C ≤ .card Z) : Nat.card {f : IntertwiningMap
-  ρ σ // torsion ℤ C ≤ ker f.1} = .card {F : Z → B // ∀ g z, F (g • z) = σ g (F z)} := by
+  ρ σ // torsion ℤ C ≤ ker f.toLinearMap} = .card {F : Z → B // ∀ g z, F (g • z) = σ g (F z)} := by
   classical
   -- Both sides count invariants of `Hom(L, B)`, for `L = C / torsion` and for `L = ℤ[Z]`. The two
   -- integral matrices of `card_invariants_linHom` become conjugate over `ℝ`.
@@ -296,7 +296,7 @@ lemma Tate.index_formula {B C} [AddCommGroup B] [AddCommGroup C] (s : B →ₗ[�
     cyclotomic_eq_minpoly z Fin.pos', hσ] using congr($(geom_sum_mul σ l) x)))
   simp only [← IsPrimitiveRoot.integralPowerBasis_gen, map_pow, map_sub, PowerBasis.lift_gen,
     map_one, map_natCast] at hu
-  have H m : cokerKerIndex (t ^ m * (LinearMap.GeneralLinearGroup.toLinearEquiv u).1) =
+  have H m : cokerKerIndex (t ^ m * (LinearMap.GeneralLinearGroup.toLinearEquiv u).toLinearMap) =
     cokerKerIndex t ^ m := by
     induction m with
     | zero => simp [cokerKerIndex]
@@ -307,7 +307,7 @@ lemma Tate.index_formula {B C} [AddCommGroup B] [AddCommGroup C] (s : B →ₗ[�
 
 /-- Let f : A → G and θ : A → C be homomorphisms of abelian groups, C divisible, H a subgroup of
 G. If θ is trivial on f⁻¹(H), some homomorphism χ : G → C kills H and has χ∘f = θ. -/
-lemma exists_monoidHom_extend {A G C} [CommGroup A] [CommGroup G] [CommGroup C] [d : DivisibleBy
+lemma exists_monoidHom_extend {A G C} [CommGroup A] [CommGroup G] [CommGroup C] [d : IsDivisibleBy
   (Additive C) ℤ] (f : A →* G) (θ : A →* C) H (h : ∀ a, f a ∈ H → θ a = 1) : ∃ χ : G →* C, H ≤
   χ.ker ∧ ∀ a, χ (f a) = θ a := (QZ.exists_extend ((mk' H).comp f).toAdditive θ.toAdditive
   (h · ∘ (eq_one_iff _).1)).elim (⟨_, ·.toMultiplicative.comap_ker _ |>.subst (le_comap_mk' ..), ·⟩)

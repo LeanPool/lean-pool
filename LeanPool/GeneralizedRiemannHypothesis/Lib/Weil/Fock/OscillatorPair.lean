@@ -105,23 +105,24 @@ attribute [local simp] pairHom pairSign smul_smul kroneckerBilinear canonical_co
 
 /-- For g in U(ε′) and h in U(ε), the ℓ² operator norm of the matrix of x ↦ hxg⁻¹ is at most
 ‖g‖·‖h‖. -/
-lemma norm_pairHom_le g h : ‖(pairHom ε ε' (g, h)).1.1‖ ≤ ‖g.1.1‖ * ‖h.1.1‖ := by
+lemma norm_pairHom_le g h : ‖(pairHom ε ε' (g, h)).val.val‖ ≤ ‖g.val.val‖ * ‖h.val.val‖ := by
   let k := (kroneckerStarAlgEquiv R C ℂ).toStarAlgHom
   let left : Matrix R R ℂ →⋆ₐ[ℂ] Matrix (R × C) (R × C) ℂ := k.comp ⟨includeLeft, by simp⟩
   let right : (Matrix C C ℂ)ᵐᵒᵖ →⋆ₐ[ℂ] Matrix (R × C) (R × C) ℂ :=
     k.comp ⟨includeRight.comp (transposeAlgEquiv C ℂ ℂ).symm.toAlgHom, fun x ↦ by
       simp [star_eq_conjTranspose, conjTranspose, transpose_map]⟩
-  have factor : (pairHom ε ε' (g, h)).1.1 = right (.op (g⁻¹ : USign ε').1.1) * left h.1.1 := by
-    change _ = (1 ⊗ₖ (g⁻¹ : USign ε').1.1ᵀ) * (h.1.1 ⊗ₖ 1)
+  have factor : (pairHom ε ε' (g, h)).val.val = right (.op (g⁻¹ : USign ε').val.val) *
+      left h.val.val := by
+    change _ = (1 ⊗ₖ (g⁻¹ : USign ε').val.valᵀ) * (h.val.val ⊗ₖ 1)
     simp [← mul_kronecker_mul]
   calc
-    _ ≤ ‖right (.op (g⁻¹ : USign ε').1.1)‖ * ‖left h.1.1‖ := by grw [factor, norm_mul_le]
-    _ ≤ ‖g.1.1‖ * ‖h.1.1‖ := by
+    _ ≤ ‖right (.op (g⁻¹ : USign ε').val.val)‖ * ‖left h.val.val‖ := by grw [factor, norm_mul_le]
+    _ ≤ ‖g.val.val‖ * ‖h.val.val‖ := by
       grw [norm_apply_le right, norm_apply_le left, MulOpposite.norm_op, U.norm_inv]
 
 private lemma continuous_pairHom : Continuous (pairHom ε ε') := by
   rw [continuous_U_iff_matrix]
-  change Continuous (fun p : USign ε' × USign ε ↦ p.2.1.1 ⊗ₖ (p.1⁻¹).1.1ᵀ)
+  change Continuous (fun p : USign ε' × USign ε ↦ p.2.val.val ⊗ₖ (p.1⁻¹).val.valᵀ)
   fun_prop [kroneckerMap]
 
 variable {ε ε'} (f : USign ε →* USign ε') (γ : ℤ)
@@ -129,14 +130,15 @@ variable {ε ε'} (f : USign ε →* USign ε') (γ : ℤ)
 /-- For a homomorphism f: U(ε) → U(ε′) and an integer γ, the representation g ↦ det(g)^γ
 ω₀(f(g)) of U(ε) on the Fock space of ε′. -/
 @[simps] noncomputable def detTwist := MonoidHom.mk ⟨fun g ↦
-  g.1.1.det ^ γ • realWeil (f g), by simp⟩ (by simp [mul_zpow, mul_comm])
+  g.val.val.det ^ γ • realWeil (f g), by simp⟩ (by simp [mul_zpow, mul_comm])
 
 variable {f γ}
 
 /-- For a continuous homomorphism f: U(ε) → U(ε′) with ‖f(g)‖ ≤ a‖g‖, ε′ indexed by C, the Fock
 representation g ↦ det(g)^γ ω(f(g)) is strongly continuous, of norm O(‖g‖^{|C|}), and
 preserves the positive definite hermitian form ∫ cBarc′. -/
-lemma isUnitaryRep_detTwist {a} (hn : ∀ {g}, ‖(f g).1.1‖ ≤ a * ‖g.1.1‖) (hf : Continuous f := by
+lemma isUnitaryRep_detTwist {a} (hn : ∀ {g}, ‖(f g).val.val‖ ≤ a *
+    ‖g.val.val‖) (hf : Continuous f := by
   rw [continuous_U_iff_matrix]; fun_prop [kroneckerMap]) : IsUnitaryRep (Fintype.card C) (detTwist f
   γ) realInner := ⟨by simp only [detTwist_apply, _root_.smul_apply]; fun_prop (disch := simp),
   by simp [field, ← mul_zpow, RCLike.mul_conj],
@@ -149,27 +151,28 @@ lemma isUnitaryRep_detTwist {a} (hn : ∀ {g}, ‖(f g).1.1‖ ≤ a * ‖g.1.1�
 
 lemma isDerivedAction_detTwist {ρ} F (c : ℤˣ) (hρ : ρ.ρ =
   weilDeriv ε' ∘ₗ F + (γ : ℂ) • (traceLinearMap ..).smulRight 1) (h : ∀ Y, f (expU Y) =
-  c • F (NormedSpace.exp (c • Y.1))) : IsDerivedAction (detTwist f γ) (polyVector ε') ρ :=
+  c • F (NormedSpace.exp (c • Y.val))) : IsDerivedAction (detTwist f γ) (polyVector ε') ρ :=
   by
     intro Y P
-    have derivative : HasDerivAt (fun t : ℝ ↦ (f (expU (t • Y))).1.1) (F Y.1) 0 := by
+    have derivative : HasDerivAt (fun t : ℝ ↦ (f (expU (t • Y))).val.val) (F Y.val) 0 := by
       have curve :
-          HasDerivAt (fun t : ℝ ↦ c • F (NormedSpace.exp (t • c • Y.1))) (F Y.1) 0 := by
-        refine (HasDerivAt.map_clm (hasDerivAt_exp_smul_const (c • Y.1) (0 : ℝ))
+          HasDerivAt (fun t : ℝ ↦ c • F (NormedSpace.exp (t • c • Y.val))) (F Y.val) 0 := by
+        refine (HasDerivAt.map_clm (hasDerivAt_exp_smul_const (c • Y.val) (0 : ℝ))
           ⟨c • F, (c • F).continuous_of_finiteDimensional⟩).congr_deriv ?_
         simp [smul_smul]
       simpa [h, smul_comm c] using curve
     have exponential : expU ((0 : ℝ) • Y) = 1 := Subtype.ext (Units.ext (by simp))
     have weil := hasDerivAt_realWeil (by rw [exponential, map_one]) derivative P
-    have determinant := hasDerivAt_det (by simp) (hasDerivAt_exp_smul_const Y.1 (0 : ℝ))
+    have determinant := hasDerivAt_det (by simp) (hasDerivAt_exp_smul_const Y.val (0 : ℝ))
     exact (((hasDerivAt_zpow γ _ (by simp)).comp 0 determinant).smul weil).congr_deriv
       (by simp [hρ, smul_smul])
 
 /-- Suppose z and f(z) are positive definite, diag(d) commutes with f(z), and P ≠ 0 is killed by
 ∂_i∂_j whenever d_i = d_j and ε′_i ≠ ε′_j. Then ⟨v_P, π(z)v_P⟩ is a positive real, π being
 the twisted action `detTwist` f γ. -/
-lemma realInner_detTwist_pos {κ} (d : C → κ) {P z} : P ≠ 0 ∧ z.1.1.PosDef ∧ (f z).1.1.PosDef ∧ (∀ i
-  j, d i ≠ d j → (f z).1 i j = 0) ∧ (∀ i j, d i = d j ∧ ε' i ≠ ε' j → pderiv i (pderiv j P) = 0) →
+lemma realInner_detTwist_pos {κ} (d : C → κ) {P z} : P ≠ 0 ∧ z.val.val.PosDef ∧
+    (f z).val.val.PosDef ∧ (∀ i
+  j, d i ≠ d j → (f z).val i j = 0) ∧ (∀ i j, d i = d j ∧ ε' i ≠ ε' j → pderiv i (pderiv j P) = 0) →
   0 < realInner (polyVector _ P) (detTwist f γ z P) := fun ⟨_, hz, hu, hd, hP⟩ ↦ by
   simp only [detTwist_apply, _root_.smul_apply, map_smul, smul_eq_mul]
   apply mul_pos (zpow_pos hz.det_pos _)
@@ -190,7 +193,7 @@ with derivative `oscRows` on polynomials, and ⟨v_P, π(z)v_P⟩ > 0 for z posi
 structure OscillatorRep where
   unitary_rep : IsUnitaryRep (Fintype.card ι) π realInner
   derives : IsDerivedAction π (polyVector η) T.oscRows
-  inner_pos P z : P ≠ 0 → T.IsHarmonic P → z.1.1.PosDef → 0 < realInner P (π z P)
+  inner_pos P z : P ≠ 0 → T.IsHarmonic P → z.val.val.PosDef → 0 < realInner P (π z P)
 
 /-- Commuting representations π of U(ε) and π′ of U(ε′) on one Fock space, each a `OscillatorRep`:
 π for the rows of T, π′ for the columns (`FockDualPair.swap`). -/
@@ -210,7 +213,8 @@ lemma oscillatorPair_detTwist {γ'} : OscillatorPair (.std ε ε' γ γ') (detTw
   ..).trans_eq (by ring))
     ((continuous_pairHom ε ε').comp (continuous_id.prodMk continuous_const)),
   isDerivedAction_detTwist (-kroneckerBilinear 1 ∘ₗ (transposeLinearEquiv
-  ..).1) (-1) (ext_linearMap _ ?_) ?_, fun _ _ _ _ _ ↦ realInner_detTwist_pos (·.1) ?_⟩ <;> simp_all
+  ..).toLinearMap) (-1) (ext_linearMap _ ?_) ?_, fun _ _ _ _ _ ↦ realInner_detTwist_pos (·.1) ?_⟩
+  <;> simp_all
   [swap_oscRows_E, weilDeriv, LinearMap.ext_ring_iff, commute_iff_eq, mul_comm, ← map_mul, exp_neg,
   PosDef.kronecker, PosDef.one, sum_prod_type, single_apply, ite_and] <;> aesop (add simp [oscRows,
   add_comm, DFunLike.ext_iff, smul_eq_C_mul])

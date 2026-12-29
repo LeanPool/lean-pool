@@ -42,11 +42,12 @@ variable {T} {c d i j} {s g x u : T.G} {v w : 𝔰.BesselIndex → A} {a :
 length j. -/
 noncomputable def weylRatio j p q := (weylElem j q)⁻¹ * (weylElem j p : T.G)
 
-lemma coe_weylRatio : (weylRatio j p q : T.G).1.1 = diagonal fun i ↦ ite (floorOf i < j ⊓ 𝔰.ϱ) (ite
-    (level i < 𝔰.ϱ) (p (floorOf i) / q (floorOf i)).1 (star (q (floorOf i) / p (floorOf i)).1))
+lemma coe_weylRatio : (weylRatio j p q : T.G).val.val = diagonal fun i ↦
+    ite (floorOf i < j ⊓ 𝔰.ϱ) (ite
+    (level i < 𝔰.ϱ) (p (floorOf i) / q (floorOf i)).val (star (q (floorOf i) / p (floorOf i)).val))
   1 := by
   ext i k
-  change (((weylElem j q : T.G)⁻¹).1.1 * (weylElem j p : T.G).1.1) i k = _
+  change (((weylElem j q : T.G)⁻¹).val.val * (weylElem j p : T.G).val.val) i k = _
   rw [Matrix.mul_apply]
   obtain ⟨involution, sameFloor, levelSum⟩ := oppositeIndex_spec k
   by_cases active : floorOf k < j ∧ floorOf k < 𝔰.ϱ
@@ -83,7 +84,7 @@ def HasMatSize i (X : Matrix l n A) := ∀ a b, X a b ∈ S.ofSize i
 
 /-- The units p form a head of length j for the size S: the inverse of every product D_l =
 p₁⋯p_l, l ≤ j, has size 1. -/
-def IsHead j (p : ℕ → Aˣ) := ∀ l ≤ j, (∏ a ∈ .range l, p a)⁻¹.1 ∈ S.ofSize 1
+def IsHead j (p : ℕ → Aˣ) := ∀ l ≤ j, (∏ a ∈ .range l, p a)⁻¹.val ∈ S.ofSize 1
 
 attribute [local simp] mul_sub zero_one_mem_ofSize neg_star_mem_ofSize level ite_mem ne_of_gt weylOn
   weylElem HasMatSize val_lt_of_le
@@ -124,15 +125,15 @@ the entry X_{ab} has size i + 4. -/
 lemma adjoint_apply_mem_ofSize [IsHermUnit T.splitGram]
     {X Y} (e : T.splitGram * X = Yᴴ * T.splitGram) a b (h : ∀ n,
   T.splitGram n b ≠ 0 → Y n ∈ S.vecsOfSize i) : X a b ∈ S.ofSize (i + 4) :=
-  nonsing_inv_mul_cancel_left _ X (‹IsHermUnit _›.2.map detMonoidHom) ▸ e ▸ mem_ofSize_mono
+  nonsing_inv_mul_cancel_left _ X (‹IsHermUnit _›.isUnit.map detMonoidHom) ▸ e ▸ mem_ofSize_mono
   (HasMatSize.mulVec S.gram_mem_ofSize.2 (fun m ↦
   dotProduct_mem_ofSize (by simpa using h · · m) (S.gram_mem_ofSize.1 · b)) a)
 
 lemma HasMatSize.inv [IsHermUnit T.splitGram]
-    (h : S.HasMatSize i x.1.1) : S.HasMatSize (i + 4) x⁻¹.1.1 :=
+    (h : S.HasMatSize i x.val.val) : S.HasMatSize (i + 4) x⁻¹.val.val :=
   (adjoint_apply_mem_ofSize (U.form_mul_inv_eq _) · · (by tauto))
 
-lemma row_mem_ofSize_of_dual_frame m (h : ∀ a, a.1 < j → ∃ w,
+lemma row_mem_ofSize_of_dual_frame m (h : ∀ a, a.val < j → ∃ w,
   (∀ b ≤ a, w (eStar b) = ite (b = a) 1 0) ∧ w ∈ S.vecsOfSize c ∧ X *ᵥ w ∈ S.vecsOfSize d) (z : ∀ k,
   j ≤ floorOf k ∨ level k ≤ 𝔰.ϱ → X m k ∈ S.ofSize d) i : ∀ k, j ≤ floorOf k + i ∨ level k ≤ 𝔰.ϱ →
   X m k ∈ S.ofSize (d + (c + 3) * i) := i.rec z fun i ih k l ↦ by_cases (mem_ofSize_mono <|
@@ -145,25 +146,27 @@ lemma row_mem_ofSize_of_dual_frame m (h : ∀ a, a.1 < j → ∃ w,
 some w ∈ e*_a + ⟨e₁, …, e_a⟩^⊥ has w and (w − uw)/r of size c, then (1 − u⁻¹)/r has size c +
 4 + (2c + 8)j. -/
 lemma hasMatSize_one_sub_inv [IsHermUnit T.splitGram]
-    (hu : u ∈ unipotentBelow j) (hr : star r.1 = r ∧ ↑r ∈ S.ofSize 1) (h :
-  ∀ a : Fin 𝔰.ϱ, a.1 < j → ∃ w, (∀ b ≤ a, w (eStar b) = ite (b = a) 1 0) ∧ w ∈ S.vecsOfSize c ∧
-  (r⁻¹.1 • (1 - u.1.1)) *ᵥ w ∈ S.vecsOfSize c) : S.HasMatSize (c + 4 + (2 * c + 8) * j) (r⁻¹.1 •
-  (1 - u⁻¹.1.1)) := fun i k ↦ mem_ofSize_mono (row_mem_ofSize_of_dual_frame i (h · · |>.elim
+    (hu : u ∈ unipotentBelow j) (hr : star r.val = r ∧ ↑r ∈ S.ofSize 1) (h :
+  ∀ a : Fin 𝔰.ϱ, a.val < j → ∃ w, (∀ b ≤ a, w (eStar b) = ite (b = a) 1 0) ∧ w ∈ S.vecsOfSize c ∧
+  (r⁻¹.val • (1 - u.val.val)) *ᵥ w ∈ S.vecsOfSize c) : S.HasMatSize (c + 4 + (2 * c + 8) *
+  j) (r⁻¹.val •
+  (1 - u⁻¹.val.val)) := fun i k ↦ mem_ofSize_mono (row_mem_ofSize_of_dual_frame i (h · · |>.elim
   fun w ⟨e, m, n⟩ ↦ ⟨u *ᵥ w, by grind [unitriGroup_mulVec_dual (unipotentBelow_le_unitriGroup hu)
-  .refl], fun k ↦ by simpa using (sub_mem_ofSize (mem_ofSize_mono (m k)) (S.2 hr.2 (n k))),
+  .refl], fun k ↦ by
+  simpa using (sub_mem_ofSize (mem_ofSize_mono (m k)) (S.mul_mem_ofSize hr.2 (n k))),
   (mem_ofSize_mono <| by simpa using S.4.1.2 <| n ·)⟩) (fun k e ↦ adjoint_apply_mem_ofSize
   (by simp [*, ← inverse_star_unit, ← U.form_mul_inv_eq]) i k fun n l ↦
   (row_mem_ofSize_of_dual_frame n h (fun m _ ↦ by simp [mem_unipotentBelow.1 hu n m (by grind
   [splitGram_eq_ite_oppositeIndex, oppositeIndex_spec, -Sum])]) j · (by lia))) j k (by lia))
 
-variable {K : Set (U _)} (o : ∀ ⦃x⦄, x ∈ K → S.HasMatSize 1 x.1.1) (hj : j ≤ 𝔰.ϱ)
+variable {K : Set (U _)} (o : ∀ ⦃x⦄, x ∈ K → S.HasMatSize 1 x.val.val) (hj : j ≤ 𝔰.ϱ)
   (h' : ∃ η ∈ unitriGroup j, η * ((weylElem j p)⁻¹ * g) ∈ K) (h : s ∈ unitriGroup j ∧ s * g ∈ K)
 include o hj h' h
 
 /-- Let K consist of elements of size 1, j ≤ ϱ, s ∈ Q_j, sg ∈ K, and let Q_j w_p⁻¹g meet K. For
 a ≤ j, every entry of the column D_a·s e*_a, D_a = p₁⋯p_a, has size 9(ϱ+1). -/
 lemma minor_mul_dual_mem_ofSize [IsHermUnit T.splitGram]
-    (ha : a < j) i : (∏ b ∈ .range (a + 1), p b).1 * s.1.1 i (eStar a) ∈
+    (ha : a < j) i : (∏ b ∈ .range (a + 1), p b).val * s.val.val i (eStar a) ∈
     S.ofSize (9 * 𝔰.n) := by
   obtain ⟨η, hη, hηK⟩ := h'
   let c : Fin (a + 1) → Fin 𝔰.ϱ := Fin.castLE a.is_lt
@@ -227,7 +230,7 @@ lemma minor_mul_dual_mem_ofSize [IsHermUnit T.splitGram]
 /-- Let K consist of elements of size 1 and j ≤ ϱ. If sg ∈ K for an s in Q_j and Q_j w_p⁻¹g
 meets K, then every product D_l = p₁⋯p_l, l ≤ j, has size 9(ϱ+1). -/
 lemma minors_mem_ofSize [IsHermUnit T.splitGram] :
-    ∀ l ≤ j, (∏ a ∈ .range l, p a).1 ∈ S.ofSize (9 * 𝔰.n) := by
+    ∀ l ≤ j, (∏ a ∈ .range l, p a).val ∈ S.ofSize (9 * 𝔰.n) := by
   rintro (_ | l) e
   · simp
   lift l to Fin 𝔰.ϱ using by lia
@@ -238,15 +241,16 @@ lemma minors_mem_ofSize [IsHermUnit T.splitGram] :
 is a head, then p_a, p_a⁻¹ and the column s e*_a, a ≤ j, have size 10(ϱ+1). -/
 lemma head_entries_mem_ofSize [IsHermUnit T.splitGram]
     (hp : S.IsHead j p) (ha : a < j) : let N := S.ofSize (10 * 𝔰.n)
-  (p a).1 ∈ N ∧ (p a)⁻¹.1 ∈ N ∧ ∀ i, s.1.1 i (eStar a) ∈ N := by
+  (p a).val ∈ N ∧ (p a)⁻¹.val ∈ N ∧ ∀ i, s.val.val i (eStar a) ∈ N := by
   let P (l : ℕ) : Aˣ := ∏ b ∈ range l, p b
-  have quotient {l m : ℕ} (hl : l ≤ j) (hm : m ≤ j) : ((P l)⁻¹ * P m).1 ∈ S.ofSize (10 * 𝔰.n) :=
+  have quotient {l m : ℕ} (hl : l ≤ j) (hm : m ≤ j) : ((P l)⁻¹ * P m).val ∈ S.ofSize (10 * 𝔰.n) :=
     mem_ofSize_mono (S.mul_mem_ofSize (hp l hl) (minors_mem_ofSize o hj h' h m hm))
   have successor : P (a + 1) = P a * p a := prod_range_succ p a
   refine ⟨?_, ?_, fun i ↦ ?_⟩
   · simpa only [successor, inv_mul_cancel_left] using quotient ha.le ha
   · simpa only [successor, _root_.mul_inv_rev, inv_mul_cancel_right] using quotient ha ha.le
-  · have entry : s.1.1 i (eStar a) = (P (a + 1))⁻¹.1 * ((P (a + 1)).1 * s.1.1 i (eStar a)) := by
+  · have entry : s.val.val i (eStar a) = (P (a + 1))⁻¹.val *
+      ((P (a + 1)).val * s.val.val i (eStar a)) := by
       simp [← mul_assoc]
     rw [entry]
     exact mem_ofSize_mono (S.mul_mem_ofSize (hp _ ha) (minor_mul_dual_mem_ofSize o hj h' h ha i))
@@ -255,12 +259,13 @@ lemma head_entries_mem_ofSize [IsHermUnit T.splitGram]
 If p is a head, then g has size 60(ϱ+1)² and w_p⁻¹g has size 99(ϱ+1)². -/
 lemma hasMatSize_of_isHead [IsHermUnit T.splitGram]
     (hp : S.IsHead j p) (hν : s ∈ unipotentBelow j) :
-  S.HasMatSize (60 * 𝔰.n ^ 2) g.1.1 ∧ S.HasMatSize (99 * 𝔰.n ^ 2) ((weylElem j p)⁻¹ * g).1.1 := by
+  S.HasMatSize (60 * 𝔰.n ^ 2) g.val.val ∧ S.HasMatSize (99 * 𝔰.n ^ 2) ((weylElem j p)⁻¹ *
+      g).val.val := by
   let c := 10 * 𝔰.n + 1
   have column (a : Fin 𝔰.ϱ) (ha : a < j) (i : 𝔰.BesselIndex) :
-      s.1.1 i (eStar a) ∈ S.ofSize (10 * 𝔰.n) :=
+      s.val.val i (eStar a) ∈ S.ofSize (10 * 𝔰.n) :=
     (head_entries_mem_ofSize o hj h' h hp ha).2.2 i
-  have back : S.HasMatSize (c + 4 + (2 * c + 8) * j) (1 - s⁻¹.1.1) := by
+  have back : S.HasMatSize (c + 4 + (2 * c + 8) * j) (1 - s⁻¹.val.val) := by
     have step := hasMatSize_one_sub_inv (S := S) (r := 1) (c := c) hν (by simp) ?_
     · simpa only [inv_one, Units.val_one, one_smul] using step
     intro a ha
@@ -271,7 +276,7 @@ lemma hasMatSize_of_isHead [IsHermUnit T.splitGram]
     · intro i
       simp only [inv_one, Units.val_one, one_smul, Matrix.mulVec_single_one]
       exact sub_mem_ofSize (by simp) (column a ha i)
-  have invSize : S.HasMatSize (c + 4 + (2 * c + 8) * j + 1) s⁻¹.1.1 := by
+  have invSize : S.HasMatSize (c + 4 + (2 * c + 8) * j + 1) s⁻¹.val.val := by
     simpa only [sub_sub_cancel] using HasMatSize.one.sub back
   have numeric : c + 4 + (2 * c + 8) * j + 1 + 1 + 1 ≤ 60 * 𝔰.n ^ 2 := by
     have product := Nat.mul_le_mul_left (2 * c + 8) hj
@@ -281,10 +286,10 @@ lemma hasMatSize_of_isHead [IsHermUnit T.splitGram]
     change (2 * (10 * (𝔰.ϱ + 1) + 1) + 8) * j ≤
       (2 * (10 * (𝔰.ϱ + 1) + 1) + 8) * 𝔰.ϱ at product
     nlinarith
-  have gSize : S.HasMatSize (60 * 𝔰.n ^ 2) g.1.1 := by
+  have gSize : S.HasMatSize (60 * 𝔰.n ^ 2) g.val.val := by
     refine HasMatSize.mono (e := numeric) ?_
     simpa [Matrix.mul_assoc] using invSize.mul (o h.2)
-  have weylSize : S.HasMatSize (10 * 𝔰.n) ((weylElem j p : T.G)⁻¹).1.1 := by
+  have weylSize : S.HasMatSize (10 * 𝔰.n) ((weylElem j p : T.G)⁻¹).val.val := by
     intro i k
     by_cases active : floorOf k < j ∧ floorOf k < 𝔰.ϱ
     · have entries := head_entries_mem_ofSize o hj h' h hp (a := ⟨floorOf k, active.2⟩) active.1

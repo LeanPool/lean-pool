@@ -62,8 +62,9 @@ lemma exists_conjugate_section (h : C'.a₁ = σ C.a₁) z : ∃ y, ∃ μ ≠ 0
   (C.sections_le_span_monomialSection _ k)))) (if k : z + C'.t ∈ C'.Λ then ⟨C.t, C'.phiThetaCube z /
   σ (C.phiThetaCube C.t) / (C'.σ z / σ (C.σ C.t)) ^ 2, by grind [two_t_mem, phiThetaCube_sq_add,
   t_notMem, (sub_mem k).mt, congr(σ $(C.phiThetaCube_sq_add C.t)), θ_eq_zero_iff, sigma_eq_zero_iff,
-  map_ne_zero]⟩ else (GRH.PeriodPair.exists_weierstrassP_eq_of_cubic C.1
-  (σ.symm (C'.translatedWp z) + C.1.weierstrassP C.t) (σ.symm (C'.1.derivWeierstrassP (z + C'.t)))
+  map_ne_zero]⟩ else (GRH.PeriodPair.exists_weierstrassP_eq_of_cubic C.periodPair
+  (σ.symm (C'.translatedWp z) + C.periodPair.weierstrassP C.t)
+  (σ.symm (C'.periodPair.derivWeierstrassP (z + C'.t)))
   (by grind [CMLattice, g₂_eq, g₃_eq, by
   simpa [translatedWpDeriv, h, map_ofNat] using congr(σ.symm $(C'.weierstrass_equation k))])).elim
   fun w _ ↦ ⟨w - C.t, C'.θ z / σ (C.θ _), by simp_all [phiThetaCube_spec, translatedWpDeriv,
@@ -91,9 +92,9 @@ lemma exists_val_coeff_le_val_eval {K σ n} [Field K] [IsAlgClosed K] (v : Valua
     simp_all only [SetLike.mem_coe, mem_support_iff, ne_eq, Algebra.smul_def,
       ValuationSubring.algebraMap_apply, map_add, map_monomial, map_one, map_sum,
       MvPolynomial.ext_iff, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sum,
-      Finsupp.coe_add, Finsupp.coe_finsetSum, Pi.add_apply, MvPolynomial.coeff_monomial,
+      FunLike.coe_add, FunLike.coe_sum, Pi.add_apply, MvPolynomial.coeff_monomial,
       Finset.sum_apply, sum_ite_eq', mem_sdiff, mem_singleton, AddMonoidAlgebra.coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply, not_forall, MvPolynomial.algebraMap_eq,
+      FunLike.coe_zero, Pi.zero_apply, not_forall, MvPolynomial.algebraMap_eq,
       MvPolynomial.coeff_C_mul]
     exact ⟨⟨k, by simp⟩, by grind⟩)
   have := ((of_isIntegrallyClosedIn K).of_surjective
@@ -130,7 +131,7 @@ lemma CMLattice.exists_eq_theta_pow_mul_of_norm_le {f m} (hf : f ∈ C.sections 
   obtain ⟨z, notLattice, value, valueNeg, derivativeNeg⟩ : ∃ z, z + C.t ∉ C.Λ ∧
       x = C.translatedWp z ∧ C.translatedWp (-z) = x ∧
       C.translatedWpDeriv (-z) = C.translatedWpDeriv z + -y :=
-    (GRH.PeriodPair.exists_weierstrassP_eq_of_cubic C.1
+    (GRH.PeriodPair.exists_weierstrassP_eq_of_cubic C.periodPair
     (x + C.weierstrassP C.t) y (by simp_all [F, Cubic.toPoly]; grind [g₃_eq,
     CMLattice])).imp' (-C.t + ·) (by simp [translatedWpDeriv, translatedWp, add_assoc, ← e]; grind)
   have hd h := have k := (H 2 · |>.trans_lt h)
@@ -171,8 +172,8 @@ noncomputable def congruencePart m r (f : ℂ_[p]⟦X⟧) := PowerSeries.mk fun 
 lemma congruencePart_eq_sum {m} [M : NeZero m] {ζ : ℂ_[d']} (hζ : IsPrimitiveRoot ζ m) r f :
     congruencePart m r f = (m : ℂ_[d'])⁻¹ • ∑ i ∈ range m, (ζ ^ i)⁻¹ ^ r • rescale (ζ ^ i) f := by
   ext; simp [congruencePart, ← mul_assoc, ← sum_mul, ← inv_pow, pow_right_comm, ← mul_pow,
-    ← hζ.eq_orderOf ▸ (hζ.isOfFinOrder M.1).pow_eq_pow_iff_modEq]
-  split <;> simp [*, ↓geom_sum_eq, hζ.1, mul_pow, pow_right_comm, field, hζ.ne_zero M.1]
+    ← hζ.eq_orderOf ▸ (hζ.isOfFinOrder M.out).pow_eq_pow_iff_modEq]
+  split <;> simp [*, ↓geom_sum_eq, hζ.pow_eq_one, mul_pow, pow_right_comm, field, hζ.ne_zero M.out]
 
 lemma eq_sum_pow_of_sub_pow_eq {R} [CommRing R] [CharP R d'] {x s : R} {e} (h : s - s ^ d' ^ e =
   x) B : s = ∑ l ∈ range B, x ^ d' ^ (e * l) + s ^ d' ^ (e * B) := by simp [← h, sub_pow_char_pow,
@@ -183,7 +184,8 @@ lemma eq_sum_pow_of_sub_pow_eq {R} [CommRing R] [CharP R d'] {x s : R} {e} (h : 
 
 Known result: Local heights and Tate's trick; integrality of CM theta functions and torsion
 translates. -/
-lemma CMLattice.rescale_translate_eq_theta_pow_mul {δ y N} (h : C.IsIsogeny C.1 (conj δ) N) (h0 :
+lemma CMLattice.rescale_translate_eq_theta_pow_mul {δ y N} (h : C.IsIsogeny C.periodPair (conj δ) N)
+    (h0 :
   δ ≠ 0) (hy : δ * y ∈ C.Λ) : ∃ u ∈ C.phiSeriesRing, (taylorVia ιₚ (C.twistedTranslate 1 y
   C.θ)).rescale (ιₚ (conj δ)) = taylorVia ιₚ C.θ ^ N * u := have := by simpa [ne_of_gt] using h.2
   (C.exists_eq_theta_pow_mul_of_norm_le (C.twistedTranslate_comp_mem h h0 hy)

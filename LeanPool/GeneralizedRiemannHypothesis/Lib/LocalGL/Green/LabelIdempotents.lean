@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Shintani.LabelCharacters
 
@@ -44,7 +45,8 @@ Then ξ^{l^a} has r distinct conjugates: its q^i-th powers, 0 ≤ i < r, are dis
 lemma frobenius_conj_pow_injOn {ξ : K} {e l} a (h3 : 9 ∣ .card k - 1) (h :
   IsPrimitiveRoot ξ (.card k ^ 3 ^ (e +
   1) - 1)) (hl : Nat.Prime l) : (Set.Iio (3 ^ (e + 1))).InjOn ((ξ ^ l ^ a) ^ .card k ^ ·) := by
-  obtain ⟨o, u, s, hy⟩ := @one_lt_card k _ _, h.1, h3.trans (sub_one_dvd_pow_sub_one _ (3 ^ e))
+  obtain ⟨o, u, s, hy⟩ := @one_lt_card k _ _, h.pow_eq_one,
+      h3.trans (sub_one_dvd_pow_sub_one _ (3 ^ e))
   convert @minimalPeriod_eq_prime_pow _ (· ^ Nat.card k) (ξ ^ l ^ a) 3 e _ ?_ ?_ ▸
     iterate_injOn_Iio_minimalPeriod <;>
     simp_all only [pow_succ, succ_le_iff, ne_eq, _root_.mul_eq_zero,
@@ -53,7 +55,7 @@ lemma frobenius_conj_pow_injOn {ξ : K} {e l} a (h3 : 9 ∣ .card k - 1) (h :
       IsFixedPt, pow_iterate, pow_right_comm ξ (l ^ a), mul_pow, pow_eq_zero_iff',
       not_and, Decidable.not_not, mul_eq_right₀]
   exact ((dvd_prime_pow hl).1 ∘ (h.pow (b := s * (81 * s + 27) + 3) (by simpa)
-    (by rw [pow_mul, hy]; lia)).2 _).mt (by rintro ⟨_ | _ | _, _, D⟩ <;>
+    (by rw [pow_mul, hy]; lia)).dvd_of_pow_eq_one _).mt (by rintro ⟨_ | _ | _, _, D⟩ <;>
     grind [one_lt_pow, dvd_prime, prime_three.dvd_of_dvd_pow (.trans (by lia) D.dvd)])
 
 private lemma thetaChar_scale [Algebra k K] {T} {P : k[X]} {y z : K}
@@ -84,7 +86,8 @@ private lemma thetaChar_scale [Algebra k K] {T} {P : k[X]} {y z : K}
 k, Ξ_c(g)·χ(det g) = Ξ_{c'}(g) on GL_n(k), where the roots of c' are x_χ times those of c. -/
 lemma labelChar_mul_det [Algebra k K] {n} [Fintype n] {T} [IsFaithfulMulChar K T] (hc :
   IsLabel r c) χ (g : GL n k) :
-  (labelChar T c).evalGL g * χ g.1.det = (labelChar T (c.scaleRoots (charName T χ))).evalGL g := by
+  (labelChar T c).evalGL g * χ g.val.det = (labelChar T (c.scaleRoots (charName T χ))).evalGL
+      g := by
   -- `θ` extends `χ` to `K` (`thetaChar_charName`), so `χ (det g)` is the value `w` of `θ` at the
   -- product of the eigenvalues of `g` in `K`. It is multiplicative in stable subspace and quotient,
   -- so by induction on `c` it is enough to twist each factor `labelChar T P`.
@@ -93,7 +96,8 @@ lemma labelChar_mul_det [Algebra k K] {n} [Fintype n] {T} [IsFaithfulMulChar K T
   let w (x : SimClass k) : ℂ := θ (x.charpoly.aroots K).prod
   have h_det_eq : χ g.val.det = w (simClassOf g.val.toLin') := by
     rw [← thetaChar_charName T, RingHom.map_det, det_eq_prod_roots_charpoly,
-      RingHom.mapMatrix_apply, charpoly_map, ← charpoly_toLin', ← charpoly_simClassOf]
+      RingHom.mapMatrix_apply, charpoly_map, ← charpoly_mulVecLin, ← toLin'_apply',
+      ← charpoly_simClassOf]
   have h_w_mul {m : ℕ} {f : Module.End k (Fin m → k)} (W : StableSubspace f) :
       w (simClassOf f) = w (simClassOf W.endOnSub) * w (simClassOf W.endOnQuot) := by
     simp [w, ← charpoly_endOnSub_mul_endOnQuot _ W, aroots_mul,
@@ -246,8 +250,8 @@ private lemma reflectionOrthogonality {c : Polynomial k} {χ : MulChar k ℂ}
   simpa only [finMean_const_mul] using h_skew_at
 
 private lemma reflection_sum_eq {l : n → k} {f : GL n k → ℂ} :
-    (∑ g : {g : GL n k // ∃ u : n → k, (g : Matrix n n k) = 1 + vecMulVec u l}, f g.1) =
-      ∑ g : reflectionSubmonoid l, f g.1 := by
+    (∑ g : {g : GL n k // ∃ u : n → k, (g : Matrix n n k) = 1 + vecMulVec u l}, f g.val) =
+      ∑ g : reflectionSubmonoid l, f g.val := by
   refine Finset.sum_congr ?_ fun _ _ ↦ rfl
   let source : Fintype {g : GL n k // ∃ u : n → k, g.val = 1 + vecMulVec u l} := inferInstance
   let target : Fintype (reflectionSubmonoid l) := inferInstance
@@ -294,7 +298,7 @@ lemma isCentralProj_tupleIdem : IsCentralProj (tupleIdem n c) :=
 of polynomials, are idempotents, and those of distinct tuples have product zero. -/
 lemma tupleIdem_orthogonal : OrthogonalIdempotents (tupleIdem (k := k) n) :=
   ⟨(isCentralProj_tupleIdem · |>.1),
-  fun _ _ e ↦ piTensorElem_mul_eq_zero _ (labelIdem_orthogonal.2 (ne_iff.1 e).choose_spec)⟩
+  fun _ _ e ↦ piTensorElem_mul_eq_zero _ (labelIdem_orthogonal.ortho (ne_iff.1 e).choose_spec)⟩
 
 /-- For every finite set s of tuples (c_w) of polynomials over the finite fields k_w, the sum
 over s of the idempotents ⨂_w e_{c_w} is a central idempotent of the complex group algebra

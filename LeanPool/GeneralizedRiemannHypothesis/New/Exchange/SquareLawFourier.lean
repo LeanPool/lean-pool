@@ -50,7 +50,7 @@ lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, G.neg g 
     kTypeNormSq lowestKType haarK maxCompactU G.neg USign G GInf measureSpaceU at *
   simp_rw [Pi.neg_apply, neg_inj]; generalize_proofs at *
   generalize U (signMatrix s) = H, haarU (signMatrix s) = quotMeasure at *
-  subst_vars; cases Subgroup.ext Γ; cases Measure.map_id ▸ (m (by simp)).2; bound
+  subst_vars; cases Subgroup.ext Γ; cases Measure.map_id ▸ (m (by simp)).map_eq; bound
 
 /-- If the points of W and W₁ differ by a rational matrix and k in G, and V, V₁ have the same
 signs, the theta integral for (W, V) at g is that for (W₁, V₁) at kg times a constant of
@@ -59,7 +59,7 @@ lemma thetaLarge_move [WeilData E] (c : GL n E) (k : G E s) (hk : W.x =
   (c.map toAdele)⁻¹ * W₁.x * k.toUnitary) {μ} (𝔠 : SplitTameChar E μ) : ∃ u : Circle, ∀ v Φ g,
   thetaLarge W V 𝔠 v Φ g = u * thetaLarge W₁ V₁ 𝔠 v Φ (k * g) := by
   obtain ⟨⟨c', k', w, _⟩, a, q⟩ := V₁.exists_eq_move V, (W.hom V).exists_mapsTo_ratVectors
-  use (rankTwist 𝔠.ν⁻¹ n).1 (k.det / k'.det), fun f Φ g ↦
+  use (rankTwist 𝔠.ν⁻¹ n).val (k.det / k'.det), fun f Φ g ↦
     .symm ?_; delta thetaLarge thetaIntegral localDatum name
   rw [← (identDistrib_orbitMeasure_comp (H := V.Γ) (measurePreserving_count
     ((MulAut.conj k').subtypeEquiv (by simp [Γ, reindex_equiv (U.conj _ w), *])))
@@ -74,17 +74,18 @@ lemma thetaLarge_move [WeilData E] (c : GL n E) (k : G E s) (hk : W.x =
         (theta_vacElem_eq_prod_lineTheta q z).symm)
     rw [G.mat_mul, ← mulVec_mulVec, onHom_mulVec, mem_ratVectors_hom]
     exact (mem_ratVectors_hom.1 (q y h)).imp' (c'.1 * · * c⁻¹.1) (by
-      simp_all [mat, ← (c'.map _).1.mul_assoc, ← GeneralLinearGroup.val_map_apply, -coe_units_inv])
+      simp_all [mat, ← (c'.map _).val.mul_assoc, ← GeneralLinearGroup.val_map_apply,
+          -coe_units_inv])
   apply integral_congr_ae
   refine .of_forall fun h ↦ ?_
   simp only [map_div, Circle.coe_div, pairTheta, pairWeil, pairChar_apply, ← Prod.mk_mul_mk,
     MonoidHom.coe_mk, OneHom.coe_mk, map_mul,
     _root_.smul_apply, mul_apply_eq_comp, map_smul, smul_eq_mul, ← transport,
     fieldEq]
-  let movingLeft : Circle := (rankTwist 𝔠.ν⁻¹ n).1 k.det
-  let movingRight : Circle := (rankTwist 𝔠.ν⁻¹ n).1 k'.det
-  let leftScalar : Circle := (rankTwist 𝔠.ν⁻¹ n).1 h.det
-  let rightScalar : Circle := (rankTwist 𝔠.ν⁻¹ n).1 g.det
+  let movingLeft : Circle := (rankTwist 𝔠.ν⁻¹ n).val k.det
+  let movingRight : Circle := (rankTwist 𝔠.ν⁻¹ n).val k'.det
+  let leftScalar : Circle := (rankTwist 𝔠.ν⁻¹ n).val h.det
+  let rightScalar : Circle := (rankTwist 𝔠.ν⁻¹ n).val g.det
   let evaluate : 𝒮 (W₁.hom V₁) →L[ℂ] ℂ :=
     (W₁.hom V₁).θ ∘L (W₁.hom V₁).ω (onHom (k, k'))
   let vector : 𝒮 (W₁.hom V₁) := (W₁.hom V₁).ω (onHom (g, h))
@@ -105,8 +106,8 @@ variable {R : Type} [CommRing R] [Fintype R] {a b N n : Type} [Fintype a] [Finty
 /-- L and L′ transform by χ∘det under left, respectively right, multiplication by invertible
 matrices, and ΣΨL′ = c·ΣΦL for all partners Φ, Ψ (`IsPartner`). -/
 structure SquareLaw σ c (L : Matrix a n R → ℂ) (L' : Matrix n b R → ℂ) where
-  left_mul (k : GL a R) x : L (k.1 * x) = χ k.1.det * L x
-  right_mul (k : GL b R) y : L' (y * k.1) = χ k.1.det * L' y
+  left_mul (k : GL a R) x : L (k.val * x) = χ k.val.det * L x
+  right_mul (k : GL b R) y : L' (y * k.val) = χ k.val.det * L' y
   partners Φ Ψ : IsPartner ⊤ σ χ Φ Ψ → ∑ y, Ψ y * L' y = c * ∑ x, Φ x * L x
 
 /-- The point datum: the indicator function of the block matrix (1; 0) among (a⊕b)×a matrices over
@@ -132,7 +133,8 @@ lemma sum_eq_sum_fromCols (f : Matrix a (N ⊕ n) R → ℂ) : ∑ w, f w = ∑ 
   Bijective.sum_comp ⟨fromCols_inj.uncurry, (⟨(_, _), ·.fromCols_toCols⟩)⟩ f ▸ sum_prod_type_right _
 
 omit [Fintype R] in
-lemma injective_gl_inv_mul_mul (f : GL a R) (g : GL b R) : Injective (f⁻¹.1 * · * g.1 : Matrix a b
+lemma injective_gl_inv_mul_mul (f : GL a R) (g : GL b R) : Injective (f⁻¹.val * · *
+    g.val : Matrix a b
   R → _) := (mul_left_injective_of_invertible _).comp (mul_right_injective_of_invertible _)
 
 attribute [local simp] inv_mul_eq_iff_eq_mul_of_invertible Matrix.mul_apply
@@ -185,7 +187,7 @@ def graphKernel x y :=
 
 omit [Fintype a] in
 @[local simp] lemma graphKernel_invLastRows_firstCols k : graphKernel χ e (invLastRows e k)
-  (firstCols e k) = χ k.1.det / card (GL b R) := FactorsThrough.extend_apply (fun k ↦ by grind
+  (firstCols e k) = χ k.val.det / card (GL b R) := FactorsThrough.extend_apply (fun k ↦ by grind
   [congr(Matrix.det $(invFirstRows_mul_firstCols e k))]) ..
 
 omit [Fintype a] in
@@ -195,24 +197,26 @@ lemma exists_eq_of_graphKernel_ne_zero x y : graphKernel χ e x y ≠ 0 → ∃ 
 /-- Equivariance of the kernel δ = `graphKernel`: δ(x, y) = χ(det g · (det f)⁻¹ · (det q)⁻¹)
 δ(f⁻¹xg, g⁻¹yq) for g in GL_n(R), f in GL_a(R), q in GL_b(R). -/
 lemma graphKernel_equivariant (g : GL n R) (f : GL a R) (q : GL b R) x y : graphKernel χ e x y =
-  χ g.1.det / χ f.1.det / χ q.1.det * graphKernel χ e (f⁻¹.1 * x * g.1) (g⁻¹.1 * y * q.1) := by
+  χ g.val.det / χ f.val.det / χ q.val.det * graphKernel χ e (f⁻¹.val * x * g.val) (g⁻¹.val * y *
+      q.val) := by
   wlog! n : graphKernel χ e x y ≠ 0
-  · simpa [n] using this χ e g⁻¹ f⁻¹ q⁻¹ (f⁻¹.1 * x * g.1) (g⁻¹.1 * y * q.1)
+  · simpa [n] using this χ e g⁻¹ f⁻¹ q⁻¹ (f⁻¹.val * x * g.val) (g⁻¹.val * y * q.val)
   obtain ⟨k, ⟨⟩⟩ := exists_eq_of_graphKernel_ne_zero χ e _ _ n
   nth_rw 2 [(congrArg₂ _ ?_ ?_).trans (graphKernel_invLastRows_firstCols χ e (g⁻¹ * k * reindexGL e
     (blockGL (q, f))))] <;> simp [← ext_iff, reindex_equiv e, ← χ.inv_apply, field, ← map_inv]
 
 omit [Fintype a] in
-@[local simp] lemma graphKernel_mul_right x y (g : GL b R) : graphKernel χ e x (y * g.1) =
-  χ g.1.det * graphKernel χ e x y := by
+@[local simp] lemma graphKernel_mul_right x y (g : GL b R) : graphKernel χ e x (y * g.val) =
+  χ g.val.det * graphKernel χ e x y := by
   let : Fintype a := Fintype.ofInjective (e ∘ Sum.inr) (e.injective.comp Sum.inr_injective)
   simp [graphKernel_equivariant χ e 1 1 g x y]
 
 omit [Fintype a] in
 /-- If Ψ(yg) = χ⁻¹(det g)Ψ(y) for all y and all g in GL_b(R), then ∑_y δ(x_k, y)Ψ(y) = χ(det
 k)Ψ(y_k) for every k in GL_n(R), with δ = `graphKernel`. -/
-lemma sum_graphKernel_mul (Ψ : _ → ℂ) (h : ∀ y (g : GL b R), Ψ (y * g.1) = χ⁻¹ g.1.det * Ψ y) k :
-    ∑ y, graphKernel χ e (invLastRows e k) y * Ψ y = χ k.1.det * Ψ (firstCols e k) := by
+lemma sum_graphKernel_mul (Ψ : _ → ℂ) (h : ∀ y (g : GL b R), Ψ (y * g.val) = χ⁻¹ g.val.det *
+    Ψ y) k :
+    ∑ y, graphKernel χ e (invLastRows e k) y * Ψ y = χ k.val.det * Ψ (firstCols e k) := by
   refine (sum_of_injective _ ((mul_right_injective_of_inv _ _ (invFirstRows_mul_firstCols e k)).comp
     Units.val_injective) _ _ (fun y ↦
     Not.imp_symm ((fun ⟨l, _⟩ ↦ ⟨⟨invFirstRows e k * y, invFirstRows e l *
@@ -225,7 +229,7 @@ averages to δ; `SquareLaw` gives L'(y) = c∑δ(x,y)L(x) when y has a left inve
 lemma exists_partner_kernel (e : b ⊕ a ≃ N ⊕ n) (val : @IsValuationPair R _ ⊤) : ∃ d : _ → ℂ,
   (∀ x y, (d y * graphKernel χ e x y ≠ 0 → IsOfFinOrder (d y * graphKernel χ e x y) ∧ (HasLeftInv
   y.toRows₁ → HasLeftInv x.toCols₂) ∧ (HasLeftInv y.toRows₂ → HasLeftInv x.toCols₁)) ∧ 𝔼 k : GL b R,
-  d (y * k.1) * graphKernel χ e x y = graphKernel χ e x y) ∧ ∀ c L L', SquareLaw χ e c L L' → ∀ y,
+  d (y * k.val) * graphKernel χ e x y = graphKernel χ e x y) ∧ ∀ c L L', SquareLaw χ e c L L' → ∀ y,
   HasLeftInv y.toRows₁ ∨ HasLeftInv y.toRows₂ → L' y = c * ∑ x, graphKernel χ e x y * L x := by
   use fun y ↦ ite (y = (@Set.range_nonempty _ (GL b R) _ (y * ·.1)).some) (card (GL b R)) 0,
     fun x y ↦ ?_, fun c L L' h y i ↦ ?_
@@ -236,7 +240,7 @@ lemma exists_partner_kernel (e : b ⊕ a ≃ N ⊕ n) (val : @IsValuationPair R 
     · simp [h]
     have Y s h : HasLeftInv _ := ⟨_, (submatrix_id_mul_right ..).trans (nonsing_inv_mul _
       (.of_mul_eq_one _ (det_fromRows_invLastRows e k s ▸ congr(Matrix.det $h).trans det_one)))⟩
-    refine ⟨fun _ ↦ ⟨cast ?_ (χ.1.isOfFinOrder k.det.isUnit.isOfFinOrder),
+    refine ⟨fun _ ↦ ⟨cast ?_ (χ.toMonoidHom.isOfFinOrder k.det.isUnit.isOfFinOrder),
       fun ⟨L, h⟩ ↦ (Y (L.fromCols 0) ?_).imp' toBlocks₂₂ ?_, fun ⟨L, h⟩ ↦ (Y
       (fromCols 0 L) ?_).imp' toBlocks₁₂ ?_⟩, by simp [← p, F, (mul_right_injective_of_inv _ _
       (invFirstRows_mul_firstCols ..)).eq_iff]⟩ <;> simp_all [← ext_iff, toBlocks₁₂, toBlocks₂₂]

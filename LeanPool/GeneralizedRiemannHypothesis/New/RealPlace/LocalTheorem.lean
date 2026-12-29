@@ -104,10 +104,10 @@ omit [TopologicalSpace A] [MeasureSpace A] [Place A] [IsHermUnit T.splitGram] in
 /-- For b ≤ ϱ, the diagonal entry h(f_{b+1}, x f_{b+1}) of Z(x) is unchanged when x is
 multiplied on the left or on the right by an element t of Q_{b+1} ∩ H_b. -/
 lemma frameGram_diag_mul {b : Fin 𝔰.n} (h : x ∈ unitriGroup (b + 1) ⊓ GT b) y :
-    T.frameGram (x * y).1.1 b b = T.frameGram y b b ∧ T.frameGram (y * x).1.1 b b =
+    T.frameGram (x * y).val.val b b = T.frameGram y b b ∧ T.frameGram (y * x).val.val b b =
   T.frameGram y b b := have e := orbitPoint_eq_iff.1 ((mem_unitriGroup_succ_iff h.2).1
     h.1); by simpa [↓mulVec_mulVec] using! (And.intro (e ▸ U.form_mulVec_mulVec x _
-    (y.1.1 *ᵥ Pi.single _ 1) :) congr((T.splitGram *ᵥ y *ᵥ $e) (𝔰.besselFrame b)))
+    (y.val.val *ᵥ Pi.single _ 1) :) congr((T.splitGram *ᵥ y *ᵥ $e) (𝔰.besselFrame b)))
 
 /-- Let k satisfy `Level.IsPairingKernel`, x be a position. If every σ in H_l with k(σg, σgx) ≠ 0
 has vol 𝔤_a(σg, σgx) ≤ ε for some l < a ≤ ϱ, then (∫|k_{l+1}(σg, σgx)| dθ_l)² ≤ ε^s
@@ -152,7 +152,8 @@ private lemma Gauge.lintegral_positional_parseval {k d l} (hK : F.IsPairingKerne
     (S := {n : T.G | n ∈ floorUnipotent l ∧
       (∃ ν ∈ unipotentBelow l, g⁻¹ * (ν * (n * y)) ∈ Γ.positionsOfSize) ∧
       F.IsNear (l + 1) g}) ⟨l, hlt⟩ F.g⁻¹ F.g 0 1 (hK.mono hjl.step) g y
-    (fun s c ↦ by simp [hK.3 _ (floorGroup_anti ‹_› c.1), simpleRootSum_eq_zero_of_mem_besselH])
+    (fun s c ↦ by
+    simp [hK.conj_eq_self _ (floorGroup_anti ‹_› c.1), simpleRootSum_eq_zero_of_mem_besselH])
     (fun n a H ↦ ⟨And.intro a (by
       simp only [ne_eq, min_eq_zero, mul_eq_zero, top_ne_zero, false_or,
         OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff, eNorm_eq_zero, not_or] at H
@@ -233,12 +234,13 @@ lemma Level.enorm_floorForm_le ω : ‖F.floorForm j p q W ω‖ₑ ≤ F.headDe
 lemma Level.stackMeasure_top : F.stackMeasure 𝔰.ϱ 2 =
   F.measureH ∗ₘ F.floorMeasure 𝔰.ϱ := by simp [descConv]
 
-lemma Gauge.isCompact_hasMatSize : IsCompact {y : T.G | Γ.HasMatSize j y.1.1} :=
+lemma Gauge.isCompact_hasMatSize : IsCompact {y : T.G | Γ.HasMatSize j y.val.val} :=
   isClosedEmbedding_unitary_coe.isCompact_preimage (Γ.isCompact_ofSize _).matrix
 
 include hk
 
-lemma Level.IsCut.isNear_of_ne_zero (h : W x ≠ 0) : F.IsNear j x := (hk.2 h).imp fun _ ↦
+lemma Level.IsCut.isNear_of_ne_zero (h : W x ≠ 0) : F.IsNear j x :=
+    (hk.exists_mul_mem_box h).imp fun _ ↦
   .imp_left mem_unitriGroup_of_mem_besselU
 
 /-- For a cut Bessel function W and a weight ω of modulus at most 1, at every x the quantity
@@ -249,7 +251,7 @@ lemma Level.IsCut.formModulus_le_formMajorant {ω} (h : ∀ x, ‖ω x‖ ≤ 1)
   delta formIntegrand pivotModulus
   repeat grw [eNorm_integral_le_lintegral_eNorm]
   grw [(ofReal_norm _).ge, norm_mul_le, h,
-    ← lintegral_mul_const _ (hk.1.1.rec (by fun_prop [upperPairing]))]
+    ← lintegral_mul_const _ (hk.toIsBessel.toIsBoundedMeasurable.rec (by fun_prop [upperPairing]))]
   simp [lintegral_const_mul']
 
 include Γ
@@ -257,8 +259,8 @@ include Γ
 /-- Let W be a cut Bessel function, p a head of length ϱ for the gauge, and x in H_ϱ. If W(y) ≠
 0 and W((w_p x)⁻¹y) ≠ 0, then the entries of y have size 60(ϱ+1)². -/
 lemma Gauge.hasMatSize_of_ne_zero {y} (hp : Γ.IsHead 𝔰.ϱ p) (t : x ∈ GT 𝔰.ϱ) (h : W y ≠ 0) (n :
-  W ((weylElem 𝔰.ϱ p * x)⁻¹ * y) ≠ 0) : Γ.HasMatSize (60 * 𝔰.n ^ 2) y.1.1 :=
-  (hk.2 h).elim fun u ⟨hu, v⟩ ↦ (Size.hasMatSize_of_isHead Γ.hasMatSize_box .refl
+  W ((weylElem 𝔰.ϱ p * x)⁻¹ * y) ≠ 0) : Γ.HasMatSize (60 * 𝔰.n ^ 2) y.val.val :=
+  (hk.exists_mul_mem_box h).elim fun u ⟨hu, v⟩ ↦ (Size.hasMatSize_of_isHead Γ.hasMatSize_box .refl
   (IsNear.of_floorGroup_mul (by simpa using hk.isNear_of_ne_zero n) (inv_mem t))
   ⟨mem_unitriGroup_of_mem_besselU hu, v⟩ hp ((unipotentBelow_eq_besselU .refl).ge hu)).1
 
@@ -280,7 +282,7 @@ lemma Gauge.inner_besselCorrelation {μ} [IsHaarMeasure μ] (hW : Continuous W) 
 satisfies `Level.IsPairingKernel` at floor j, with twisting element 𝐭. -/
 lemma Gauge.isPairingKernel_translatePairing (hk' : P.IsBessel W' F.g⁻¹) j p q :
   F.IsPairingKernel j (translatePairing W W' (weylRatio j p q)) (weylRatio j p q) := by
-  obtain ⟨⟨_, C, b⟩, _, _, b'⟩ := hk.1.1, hk'.1
+  obtain ⟨⟨_, C, b⟩, _, _, b'⟩ := hk.toIsBessel.toIsBoundedMeasurable, hk'.toIsBoundedMeasurable
   refine ⟨by fun_prop, @fun l u v a b g y ↦ .trans (integral_congr_ae
     ((ae_descConv_mem ae_floorMeasure_mem).mono fun σ c ↦ ?_)) (integral_const_mul ..),
     fun s a ↦ by simp [weylRatio, weylElem_mul_left_comm a], fun l ↦ ⟨_, ?_, fun g y ↦ by
@@ -304,7 +306,7 @@ lemma Gauge.isPairingKernel_translatePairing (hk' : P.IsBessel W' F.g⁻¹) j p 
 /-- For a level F with a gauge and a cut Bessel function W, the function (x, y) ↦ ⟨W(x), W(y)⟩
 is a kernel in the sense of `Level.IsPairingKernel` at floor j, with twisting element w = 1. -/
 lemma Gauge.isPairingKernel_self j : F.IsPairingKernel j (translatePairing W
-  W 1) 1 := by simpa [weylRatio] using Γ.isPairingKernel_translatePairing hk hk.1 j 1 1
+  W 1) 1 := by simpa [weylRatio] using Γ.isPairingKernel_translatePairing hk hk.toIsBessel j 1 1
 
 /-- For a level with a gauge and W cut, k_j(g, gx)·conj(k'_j(w_p⁻¹g, w_p⁻¹gx)) equals, for every
 g, the double integral `Level.formIntegrand` with weight 1; k_j, k'_j are the averages of ⟨Wy,
@@ -312,7 +314,8 @@ Wy'⟩ and ⟨Wy, W(w_q⁻¹w_p y')⟩. -/
 lemma Level.formIntegrandOne_eq : F.formIntegrandOne j W x (weylRatio j p q) (weylElem j p) =
   F.formIntegrand j p q W x 1 := funext (by simp [← (Γ.isPairingKernel_self
   hk j).upperPairing_eq_integral_succ.2,
-  ← (Γ.isPairingKernel_translatePairing hk hk.1 ..).upperPairing_eq_integral_succ.2, integral_conj])
+  ← (Γ.isPairingKernel_translatePairing hk hk.toIsBessel ..).upperPairing_eq_integral_succ.2,
+  integral_conj])
 
 /-- Descent, for a gauge, W cut, b ≤ ϱ, ∫𝓘_b⁺ d𝐌 finite, θ_b the law of v(c)⁻¹n under ρ(c)dc ×
 ζ, ζ carried by Q_{b+1} ∩ H_b. If a.e. Ψ(c) = tκ_bρ(c) ψ(ηZ_{b+1,b+1}(v(c)))
@@ -322,13 +325,14 @@ lemma Level.integral_succ_floor_eq (b : Fin 𝔰.n) {ζ} [SFinite ζ] {v : A →
   A) (hm : ∫⁻ x, F.formMajorant b p q W W x ∂F.groupMeasure ≠ ∞) (z : ∀ᵐ n ∂ζ,
   n ∈ unitriGroup (b + 1) ⊓ GT b) (hρ : ∀ᵐ c, ρ c < ∞) (hc : F.floorMeasure b =
   (volume.withDensity ρ).map (fun c ↦ (v c)⁻¹) ∗ₘ ζ) (hΨ : ∀ᵐ c, Ψ c = t * (F.headDensity b p q * ρ
-  c).toReal • (ψ (η * T.frameGram (v c).1.1 b b) * ∫ z, F.formIntegrandOne (b + 1) W z.1
+  c).toReal • (ψ (η * T.frameGram (v c).val.val b b) * ∫ z, F.formIntegrandOne (b + 1) W z.1
   (weylRatio b p q) (weylElem b p * v c) z.2 ∂F.groupMeasure.prod ((ζ ∗ₘ F.floorMeasure b) ∗ₘ
   F.stackMeasure 0 b))) (mv : Measurable v := by fun_prop) (mρ : Measurable ρ := by fun_prop) :
   Integrable Ψ ∧ ∫ c, Ψ c = t * F.floorForm b p q W fun x ↦ P.ψ (η * T.frameGram x b b) := by
   let ψ (x : T.G) := P.ψ (η * T.frameGram x b b)
   obtain ⟨k, k', _⟩ := Γ.isPairingKernel_self hk b,
-    Γ.isPairingKernel_translatePairing hk hk.1 b p q, (by fun_prop [frameGram] : Measurable ψ)
+    Γ.isPairingKernel_translatePairing hk hk.toIsBessel b p q, (by
+        fun_prop [frameGram] : Measurable ψ)
   have E : ProbabilityTheory.IdentDistrib (fun (z, c) ↦ ψ (v c) * F.formIntegrandOne (b + 1) W z.1
     (weylRatio b p q) (weylElem b p * v c) z.2) (fun (((x, g), σ), τ) ↦
     ψ (σ * τ⁻¹) * F.formIntegrandOne (b + 1) W x (weylRatio b p q) (σ * weylElem b p *
@@ -345,7 +349,7 @@ lemma Level.integral_succ_floor_eq (b : Fin 𝔰.n) {ζ} [SFinite ζ] {v : A →
       lintegral_congr_of_ae_imp z fun _ ↦ ?_] <;> try rw [lintegral_map]
     any_goals fun_prop
     simp_all [weylElem_mul_left_comm, k.upperPairing_invariant, ψ, ↓frameGram_diag_mul]⟩
-  have K : Integrable _ _ := ⟨E.2.aestronglyMeasurable, hm.lt_top.trans_le' (by
+  have K : Integrable _ _ := ⟨E.aemeasurable_snd.aestronglyMeasurable, hm.lt_top.trans_le' (by
     grw [(eNorm_mul ..).le, (ofReal_norm _).ge, (P.norm_psi _).le]
     simp (disch := with_unfolding_all fun_prop) [formMajorant, pivotModulus, lintegral_mul_const])⟩
   have J := E.integrable_iff.2 K
@@ -365,7 +369,7 @@ lemma Gauge.integral_floorForm_succ (a : Fin _) t η (hm : ∫⁻ x,
   Integrable f ∧ ∫ c, f c = t * F.floorForm a p q W (ψ <| η * T.frameGram ·.1.1 a.castSucc
     a.castSucc) := integral_succ_floor_eq Γ hk a.castSucc η hm (ae_mem_floorUnipotent.mono fun _ h ↦
   ⟨unipotentBelow_le_unitriGroup h.2, h.1⟩) (ae_isUnit.mono fun
-    | _, ⟨c, rfl⟩ => by simp [Ne.lt_top]) (ite_eq_left a.2) (ae_isUnit.mono fun _ ⟨c,
+    | _, ⟨c, rfl⟩ => by simp [Ne.lt_top]) (ite_eq_left a.isLt) (ae_isUnit.mono fun _ ⟨c,
   h⟩ ↦ by simp [← h, ↓← formIntegrandOne_eq Γ hk, weylRatio, weylElem_succ, (commute_weylElem _).eq,
   descConv_succ, frameGram_floorWeyl, headDensity, ← sq, LT.lt.ne, ← rpow_two, -rpow_ofNat, field])
 
@@ -457,13 +461,13 @@ Tower method: pairings of kernels bounded floor by floor. -/
 lemma Gauge.formModulus_sq_le_of_char {η} (hφ : ∀ z ∈ Γ.ofSize (200 * 𝔰.n ^ 2), ψ (η * z) =
   ψ (ξ * z)) : F.formModulus j p q W x (fun x ↦ ψ (η * (T.frameGram x).diag ⟨j, by lia⟩)) ^ 2 ≤
   (P.c / P.md ξ) ^ card ι * Γ.selfNormProduct j p q W W x :=
-  Γ.sq_lintegral_le_selfNormProduct hk hk.1 hj hp hx fun g H ↦ by
+  Γ.sq_lintegral_le_selfNormProduct hk hk.toIsBessel hj hp hx fun g H ↦ by
   lift j to Fin 𝔰.n using (by lia); repeat grw [← lintegral_upperPairing_sq_le hj]
   simp only [formIntegrand, Matrix.diag, ↓frameGram_eq_form_orbitPoint, Fin.eta, formIntegrandOne,
     mul_assoc, _root_.mul_inv_rev, inv_inv, inv_mul_cancel_left, ne_eq, eNorm_eq_zero,
     div_eq_mul_inv] at H ⊢
   obtain ⟨hf, K, σ, a, τ, b, -, h⟩ := Γ.isPairingKernel_self hk _,
-    Γ.isPairingKernel_translatePairing hk hk.1 .., by
+    Γ.isPairingKernel_translatePairing hk hk.toIsBessel .., by
     simpa using H ∘ integral_eq_zero_of_ae ∘ ae_floorMeasure_mem.mono ∘ forall₂_imp fun _ _ ↦
       integral_eq_zero_of_ae ∘ ae_floorMeasure_mem.mono
   obtain ⟨t, ht, k, k'⟩ := exists_hasMatSize_of_isNear hj hp ((hf.isNear_of_upperPairing_ne_zero
@@ -473,7 +477,7 @@ lemma Gauge.formModulus_sq_le_of_char {η} (hφ : ∀ z ∈ Γ.ofSize (200 * �
   grw [integral_congr_ae (e.mono fun σ s ↦ (integral_congr_ae (v.mono fun τ s' ↦ ?_)).trans
     ((integral_const_mul ..).trans (congrArg _ integral_conj))),
     ← setIntegral_eq_integral_of_ae_compl_eq_zero (s := {σ |
-      t.1.1 *ᵥ orbitPoint j σ ∈ Size.vecsOfSize (60 * 𝔰.n ^ 2 + 6)})
+      t.val.val *ᵥ orbitPoint j σ ∈ Size.vecsOfSize (60 * 𝔰.n ^ 2 + 6)})
       (e.mono fun σ support outside ↦ by
       by_contra nonzero
       exact outside (support (left_ne_zero_of_mul nonzero))), eNorm_integral_le_lintegral_eNorm,
@@ -514,7 +518,7 @@ private lemma Level.unequal_heads_pointwise {i : ℕ}
           F.invWeight (i + 1) x (weylElem (i + 1) (star p) * g)) := by
   let u := F.cappedHeadPairing i p q W x
   let v : T.G := (weylElem (i + 1) p)⁻¹ * g
-  let w : T.G := floorWeyl i (p i).1
+  let w : T.G := floorWeyl i (p i).val
   let f := F.upperPairing (i + 1) (translatePairing W W 1) g (g * x)
   let h := F.upperPairing (i + 1) (translatePairing W W (weylRatio (i + 1) p q)) v (v * x)
   have evaluate : ‖F.formIntegrandOne (i + 1) W x (weylRatio (i + 1) p q)
@@ -568,7 +572,7 @@ private lemma Level.unequal_heads_pointwise {i : ℕ}
 
 omit hk hj hp hx [F.groupMeasure.IsHaarMeasure] in
 private lemma Gauge.lintegral_unequal_heads {i : ℕ} (hj : i + 1 ≤ 𝔰.ϱ)
-    (hp : Γ.IsHead (i + 1) p) (h : ξ = F.g⁻¹ * ((p i)⁻¹.1 - (q i)⁻¹.1))
+    (hp : Γ.IsHead (i + 1) p) (h : ξ = F.g⁻¹ * ((p i)⁻¹.val - (q i)⁻¹.val))
     (k' : F.IsPairingKernel (i + 1) (translatePairing W W (weylRatio (i + 1) p q))
       (weylRatio (i + 1) p q)) (g : T.G) :
     (∫⁻ n, F.cappedHeadPairing i p q W x (n * g) ∂heisenbergMeasure i) ≤
@@ -582,9 +586,9 @@ private lemma Gauge.lintegral_unequal_heads {i : ℕ} (hj : i + 1 ≤ 𝔰.ϱ)
   grw [Γ.parseval_heisenbergMeasure_of_box (i := 99 * 𝔰.n ^ 2)
   (j := 10 * 𝔰.n + (99 * 𝔰.n ^ 2 + (99 * 𝔰.n ^ 2 + 4) + 1 + 1))
   (S := {n : T.G | (∃ σ ∈ GT (i + 1),
-    Γ.HasMatSize (60 * 𝔰.n ^ 2) (σ * (weylElem (i + 1) p * (n * g))).1.1 ∧
+    Γ.HasMatSize (60 * 𝔰.n ^ 2) (σ * (weylElem (i + 1) p * (n * g))).val.val ∧
     Γ.HasMatSize (99 * 𝔰.n ^ 2) (σ * ((weylElem (i + 1) p)⁻¹ *
-      (weylElem (i + 1) p * (n * g)))).1.1) ∧
+      (weylElem (i + 1) p * (n * g)))).val.val) ∧
     n ∈ floorUnipotent i ∧ ↑(p i) ∈ Γ.ofSize (10 * 𝔰.n)})
   ⟨i, hj⟩ (-ξ * p i) (p i)⁻¹ 1 (r g) k' g (g * x) (fun s c ↦ by
   simp_rw [simpleRootSum, ← sum_sub_distrib, mul_sum]; congr with b
@@ -604,19 +608,20 @@ private lemma Gauge.lintegral_unequal_heads {i : ℕ} (hj : i + 1 ≤ 𝔰.ϱ)
   refine ⟨τ, by simp; grind, _, a.2, by simpa using h, ?_⟩
   rintro n ⟨⟨σ, s, _, e⟩, _⟩
   refine ⟨1, one_mem _, fun c ↦ Γ.mul_mem_ofSize L ?_⟩
-  have col (b : 𝔰.BesselIndex) : (τ⁻¹).1.1 b (eStar ⟨i, hj⟩) = (σ⁻¹).1.1 b (eStar ⟨i, hj⟩) :=
+  have col (b : 𝔰.BesselIndex) : (τ⁻¹).val.val b (eStar ⟨i, hj⟩) =
+  (σ⁻¹).val.val b (eStar ⟨i, hj⟩) :=
     (mem_floorGroup.1 (inv_mem t) b _ (by simp)).trans
     (mem_floorGroup.1 (inv_mem s) b _ (by simp)).symm
-  have same : (τ * m * (τ * n)⁻¹).1.1 c (eStar ⟨i, hj⟩) =
-      (τ * (m * g) * (σ * (n * g))⁻¹).1.1 c (eStar ⟨i, hj⟩) := by
+  have same : (τ * m * (τ * n)⁻¹).val.val c (eStar ⟨i, hj⟩) =
+      (τ * (m * g) * (σ * (n * g))⁻¹).val.val c (eStar ⟨i, hj⟩) := by
     rw [show τ * m * (τ * n)⁻¹ = (τ * m * n⁻¹) * τ⁻¹ by group,
       show τ * (m * g) * (σ * (n * g))⁻¹ = (τ * m * n⁻¹) * σ⁻¹ by group]
-    change ((τ * m * n⁻¹).1.1 * (τ⁻¹).1.1) c (eStar ⟨i, hj⟩) =
-      ((τ * m * n⁻¹).1.1 * (σ⁻¹).1.1) c (eStar ⟨i, hj⟩)
+    change ((τ * m * n⁻¹).val.val * (τ⁻¹).val.val) c (eStar ⟨i, hj⟩) =
+      ((τ * m * n⁻¹).val.val * (σ⁻¹).val.val) c (eStar ⟨i, hj⟩)
     rw [Matrix.mul_apply, Matrix.mul_apply]
     exact Finset.sum_congr rfl fun b _ ↦ congrArg (_ * ·) (col b)
   rw [one_mul]
-  change ((τ * m * (τ * n)⁻¹).1.1 c (eStar ⟨i, hj⟩) -
+  change ((τ * m * (τ * n)⁻¹).val.val c (eStar ⟨i, hj⟩) -
     (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) c (eStar ⟨i, hj⟩)) ∈
       Γ.ofSize (99 * 𝔰.n ^ 2 + (99 * 𝔰.n ^ 2 + 4) + 1 + 1)
   rw [same]
@@ -660,12 +665,12 @@ private lemma Gauge.lintegral_unequal_heads {i : ℕ} (hj : i + 1 ≤ 𝔰.ϱ)
 position. If the unit ξ equals (1/p_j − 1/q_j)/g for the last entries, then 𝐅_j(x; 1)² ≤
 (c/md ξ)^{|ι|} 𝖣_j(x). -/
 lemma Gauge.formModulus_sq_le_of_heads {i} (hi : j = i + 1) (h : ξ =
-  F.g⁻¹ * ((p i)⁻¹.1 - (q i)⁻¹.1)) :
+  F.g⁻¹ * ((p i)⁻¹.val - (q i)⁻¹.val)) :
   F.formModulus j p q W x 1 ^ 2 ≤ (P.c / P.md ξ) ^ card ι * Γ.selfNormProduct j p q W W x := by
   subst hi
   let u := F.cappedHeadPairing i p q W x
   have k := Γ.isPairingKernel_self hk i
-  have k' := Γ.isPairingKernel_translatePairing hk hk.1 (i + 1) p q
+  have k' := Γ.isPairingKernel_translatePairing hk hk.toIsBessel (i + 1) p q
   have pointwise g := Level.unequal_heads_pointwise (p := p) (q := q) (x := x) k k' g
   let factor := (P.c / P.md ξ) ^ card ι * F.floorModulus i (p i)⁻¹ * Γ.globalConst
   have transform g := Γ.lintegral_unequal_heads hj hp h k' (x := x) g

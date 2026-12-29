@@ -72,13 +72,13 @@ abbrev LineChoice := StdClasses (principalLevel D.FlatIndex (D.piGBar ^ 2)) × (
 /-- A chosen invertible matrix over E whose rows lie in the lattice at the class of i and whose
 entries are small at every complex embedding (`Space.exists_short_basis_stdSpace`). -/
 def shortRows (i : D.LineChoice) :=
-  (Space.exists_short_basis_stdSpace P.cycloConductor_mem_different i.1.out).choose.1ᵀ
+  (Space.exists_short_basis_stdSpace P.cycloConductor_mem_different i.1.out).choose.valᵀ
 
 variable {D}
 
 /-- The character χ^j·ϑ of [U(1)], for the fixed weight-zero character χ of tame part ω and a
 tame character ϑ. -/
-def twistedChi := D.χ ^ j.1 * ϑ.toAutChar
+def twistedChi := D.χ ^ j.val * ϑ.toAutChar
 
 lemma twistedChi_hasWeight : (twistedChi ϑ j).HasWeight 0 (D.liftTamePart ϑ j) :=
   (D.chi_hasWeight.zpow j).mul ϑ.hasWeight
@@ -103,7 +103,8 @@ def negIndex (i : Fin D.m) := if h :
 /-- Sends i < 2m to the basis vector number h + i of W_j if h + i < k + j − 1, and otherwise to
 index i of the positive padding block. -/
 def posRowIndex i :=
-  ite (h + i.1 < D.posRank j) (@inl _ (PadIndex j) (D.basisVec (h + ↑i))) (inr (inr (.castAdd _ i)))
+  ite (h + i.val < D.posRank j) (@inl _ (PadIndex j) (D.basisVec (h + ↑i)))
+      (inr (inr (.castAdd _ i)))
 
 /-- The j-th auxiliary pair `Data.auxPair` at the trivial twist. -/
 abbrev untwistedAuxPair := D.auxPair .one j
@@ -188,13 +189,14 @@ abbrev forgetTwist : (D.𝔪 ϑ 2).ResRing →+* (D.untwistedModulus 2).ResRing 
 columns, if the other columns are the standard inclusion; else 0. -/
 def lPlusDatum u (z : Matrix (BigIndex j) (LPlusIndex j) _) :=
   ite (z.submatrix id (.map id inl) = inclMatrix _
-  (.map (inr ∘ inr) id)) (∑ g : GL _ _, traceChar u (z.toCols₂.toCols₂.map (forgetTwist ϑ) * g.1)) 0
+  (.map (inr ∘ inr) id)) (∑ g : GL _ _, traceChar u (z.toCols₂.toCols₂.map (forgetTwist ϑ) *
+  g.val)) 0
 
 /-- Coordinate l at h: the theta constant of (I_j⁻, V′′) times the class sum over c in U(I_{3m}) of
 Ξ°(c)·θ^{L⁺,V′′}[Φ_L, Q_l]((1, h♭, c), h), h♭ the class in i;
 Ξ° = `carrierXi`, Φ_L = `lPlusDatum`, Q_l = coordinate l of `linePolyCoords`. -/
 def lineMultiplier (i : MemberIndex j) h l :=
-  modKernelI (stdSpace ..).neg (upsilonU1 ^ j.1) (bigChar ϑ j) (D.𝔪 ϑ 2)
+  modKernelI (stdSpace ..).neg (upsilonU1 ^ j.val) (bigChar ϑ j) (D.𝔪 ϑ 2)
   (Pi.single (inclMatrix _ (inl ∘ inr ∘ inl)) 1) 1 1 h * stdClassSum (Kf ..) fun c ↦ carrierXi D.m
   (twistedChi ϑ j) c * modKernelI (stdSpace ..) (bigChar ϑ j) (bigChar ϑ j) _ (lPlusDatum ϑ j i.1)
   ((linePolyCoords j i.2) l) (1, U.blockSumOne (1, U.blockSumOne (i.2.1.out, c))) h
@@ -208,7 +210,7 @@ lemma card_detIndex τ : card (DetIndex j τ) = (range (card (BigIndex j))).sum
   ⟨by
     simp only [card_sum, Fintype.card_sigma, Fintype.card_fin, ← sum_range, ↓card_rowIndex]
     rw [eq_comm, eventually_constant_sum (N := D.posRank j + 1), sum_range_succ] <;> grind,
-    by grind [card_detIndex_add_bigCharExp j τ, mul_le_mul_left j.2.2 D.h]⟩
+    by grind [card_detIndex_add_bigCharExp j τ, mul_le_mul_left j.property.2 D.h]⟩
 
 open Norms.L2Operator
 
@@ -314,9 +316,9 @@ lemma weylNormSq_linePolyCoords_le z : let y := φ ∘ eval z ∘ linePolyCoords
             (by cases l <;> simp [Z, E, apply_ite, q, NeZero.one_le, one_le_pow₀])]; norm_cast
           simp only [card_sum, Fintype.card_fin, ↓card_rowIndex, mul_one]
           exact pow_le_pow (by
-            grw [A, Nat.sub_le, j.2.2]
+            grw [A, Nat.sub_le, j.property.2]
             exact D.nat_le_of_hasLogBound)
-            D.nat_le_of_hasLogBound (by grw [A, Nat.sub_le, j.2.2]; grind)))
+            D.nat_le_of_hasLogBound (by grw [A, Nat.sub_le, j.property.2]; grind)))
         grw [weylNormSq_smul, weylNormSq, re_le_norm,
           ← norm_det_le_norm_det_of_posSemidef (posSemidef_self_mul_conjTranspose
           Y.toCols₂) (by convert Y.toCols₁.posSemidef_self_mul_conjTranspose; ext; simp)]
@@ -348,7 +350,8 @@ lemma exists_denom_linePolyCoords : ∃ d ≤ 31 * D.m * ∑ τ, card (DetIndex 
     (untwistedAuxPair j).colsPlus τ h, ?_, _, hookNumber_pos, hookNumber_le (sum_mono fun _ ↦ ?_),
     fun i Y l ↦ ⟨fun c h ↦ ?_, fun A hA ↦ (_root_.prod_mem fun τ _ ↦ _root_.prod_mem fun k _ ↦
     IsIntMatrix.det_mem fun a b ↦ ?_ : _ ∈ (MvPolynomial.map (MvPolynomial.map
-    A.subtype)).range.comap inFirstCols.1).elim fun F e ↦ congr($(b ..) l ∈ _).mp (_root_.sum_mem
+    A.subtype)).range.comap inFirstCols.toRingHom).elim fun F e ↦
+    congr($(b ..) l ∈ _).mp (_root_.sum_mem
     fun k _ ↦ zsmul_mem (coord_mem_of_coeff_mem (MvPolynomial.map A.subtype).range.toAddSubgroup 0
     (by simpa using e ▸ toPoly_linePolyCoords ..) (by simp [coeff_map]) _) _)⟩⟩
   · simp only [card_sum, ↓card_rowIndex, Fintype.card_fin, ↓card_detIndex, mul_sum]

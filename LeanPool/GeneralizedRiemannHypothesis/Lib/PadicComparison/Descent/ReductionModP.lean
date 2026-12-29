@@ -223,9 +223,9 @@ def testPoints {R : CommRingCat} [Algebra R OC] :=
 /-- If S is absolutely integrally closed, then for every unit x of S there is a homomorphism χ from
 ℚ to Sˣ with χ(1) = x, that is, a compatible system of roots of x. -/
 lemma exists_compatible_roots [h : IsAIC S] x : ∃ χ : ℚ →+ Additive Sˣ, χ 1 = x :=
-  have := @AddGroup.divisibleByIntOfDivisibleByNat _ _ (divisibleByOfSMulRightSurj (Additive _) _
-    fun k y ↦ (@h.exists_pow_eq _ _ _ ⟨k⟩ _).rec (⟨.ofPow _ · k ·, Units.ext ‹_›⟩))
-  ((Module.Baer.of_divisible _).extension_property_addMonoidHom (castAddHom ℚ)
+  have : IsDivisibleBy (Additive Sˣ) ℕ := (isDivisibleBy_iff_smul_surjective _ _).2
+    fun k y ↦ (@h.exists_pow_eq _ _ _ ⟨k⟩ _).rec (⟨.ofPow _ · k ·, Units.ext ‹_›⟩)
+  ((Module.Baer.of_isDivisibleBy _).extension_property_addMonoidHom (castAddHom ℚ)
     Int.cast_injective (zmultiplesHom _ x)).imp (by simp [AddMonoidHom.ext_int_iff])
 
 variable (M S : _) {S' Λ} [CommRing M] [CommRing S] [CommRing S'] [Algebra M S] [AddCommGroup Λ] {f
@@ -235,8 +235,8 @@ variable (M S : _) {S' Λ} [CommRing M] [CommRing S] [CommRing S'] [Algebra M S]
 such that, for every prime q, f(x) and x(q) have the same image in the localisation S_q. -/
 lemma exists_ringHom_of_locallyConstant : ∃ f : LocallyConstant (PrimeSpectrum S) M →+* S, ∀ x q,
   algebraMap _
-  (Localization.AtPrime q.1) (f x) = algebraMap _ _ (x q) := let e := globalSectionsIso S
-  ⟨e.2.1.comp (.codRestrict (.pi ((algebraMap M (Localization _)).comp <| evalRingHom ·.1))
+  (Localization.AtPrime q.asIdeal) (f x) = algebraMap _ _ (x q) := let e := globalSectionsIso S
+  ⟨e.inv.hom'.comp (.codRestrict (.pi ((algebraMap M (Localization _)).comp <| evalRingHom ·.1))
   (sectionsSubalgebra ..) fun x ↦ (⟨⟨_, x.2 {x ·.1}⟩, rfl, default, _, 1, (⟨_, congrArg (algebraMap
   ..) ·.2⟩)⟩)), fun _ q ↦ congrArg (·.1 ⟨q, ⟨⟩⟩) (e.inv_hom_id_apply _)⟩
 

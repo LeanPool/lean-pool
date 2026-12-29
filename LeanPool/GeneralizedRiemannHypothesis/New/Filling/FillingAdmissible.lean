@@ -29,7 +29,7 @@ index (N^k − 1)^f. -/
 lemma relIndex_latStabilizer : (comap D.filling.inclHFin D.filling.latStabilizer).relIndex (Kf ..) =
   (D.N ^ D.k - 1 : ℝ) ^ D.f := by
   rw [(?_ : comap .. = levelOf (↑) (pi ⊤ fun w : D.piPlaces ↦
-    (stabilizer _ (Pi.single D.shape.k₀ 1 : _ → ResField w.1)).comap invTransposeGL.toMonoidHom)),
+    (stabilizer _ (Pi.single D.shape.k₀ 1 : _ → ResField w.val)).comap invTransposeGL.toMonoidHom)),
     relIndex_levelOf (h := ⟨by simp, by simp [D.isSplitLevel_piPlaces.star_notMem]⟩)]
   · simp [index_pi_univ, index_comap, index_stabilizer_GL_vector, card_ResField,
       D.isSplitLevel_piPlaces.q_eq, ↓card_X₀, card_piPlaces, Fin.pos']

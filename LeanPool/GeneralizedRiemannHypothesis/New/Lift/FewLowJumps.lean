@@ -73,7 +73,8 @@ private lemma relLength_deepConstants_raiseExponent_le {i'} {a : ℕ} {u : ℤ}
     refine ⟨b, j, hb, ?_⟩
     obtain ⟨w, m, z, o, s⟩ := mem_sup.1 t
     have t := sum_smul_mem (t := univ) _ b fun l _ ↦ (hx l).1
-    have m : ⟨_, S.inclKer.wittMap_mem_kisinLoc w.2⟩ ∈ locKisinPart (S.kerWithExponents i _) :=
+    have m : ⟨_, S.inclKer.wittMap_mem_kisinLoc w.property⟩ ∈ locKisinPart (S.kerWithExponents i
+        _) :=
       ⟨S.inclKer.map_mem_withExponents le_rfl m, by simp⟩
     have e : _ ∈ S.deepElements i (raiseExponent c a u) :=
       ⟨sub_mem (smul_mem _ ↑p t.2.1) (kerWithExponents_le_deepElements m).1, by
@@ -117,7 +118,7 @@ private lemma relLength_deepConstants_raiseExponent_le {i'} {a : ℕ} {u : ℤ}
       simpa [k.dvd_iff_coe_dvd, frobE_eq, hk.1,
         phi_pow_smul_z, ← sub_sub, dvd_sub_left] using sub_dvd_pow_sub_pow (k.z + p) k.z _
     have n := (locKisinPart (S.kerWithExponents i c)).sub_mem (x :=
-      r • ⟨_, frobEUnit_zpow_smul_mem_kisinLoc.2 (A _).2⟩) ⟨smul_mem _ r.1 m₂, by
+      r • ⟨_, frobEUnit_zpow_smul_mem_kisinLoc.2 (A _).property⟩) ⟨smul_mem _ r.val m₂, by
       simp [by simpa using z]⟩ (R t.2)
     refine mem_sup.2 ⟨_, ⟨sub_mem t.1 (M n), (sub_mem t.2 (kerWithExponents_le_deepElements
       n)).imp_right fun m g ↦ mem_withExponents_of_smul not_frobE_dvd_p (m g).1.1 ?_⟩,
@@ -196,8 +197,8 @@ private lemma relLength_deepConstants_low_jumps (i : Letter) :
     (pointsOver_nonempty_of_killsCokernel (killsCokernel_of_isUnramified
     s (a - s) (by grw [← le_add_tsub]; grind) hk hp) d) (hs i) _ (by grind)).rec fun x ⟨a, b, c,
     d⟩ ↦ ⟨⟨x, a⟩, ⟨mem_withExponents_of_le c H, by simp [b, nsmul_mem], d⟩, by simp [b, hk.2]⟩
-  refine Int.leInduction (fun _ ↦ by simpa [IsConcreteLE.le_iff]
-    using (X 0 · _ (by grind))) fun t ht ih h₀ ↦ ?_
+  refine Int.leInduction (fun _ ↦ by
+    simpa [le_iff_mem_imp_mem] using (X 0 · _ (by grind))) fun t ht ih h₀ ↦ ?_
   rw [← sum_Ico_add_eq_sum_Ico_add_one ht, mul_add]
   refine relLength_trans (ih (by lia))
     ((relLength_comap ..).ge.trans (relLength_le_of_relations _ (fun x ⟨_, ⟨d, e⟩, _⟩ ↦
@@ -324,7 +325,7 @@ private lemma scaledCupBounds_of_deep_low_jumps (hη : 1 ≤ η) (T : PairingSid
   refine P.scaledCupBounds_of_points_at_cuts (e' := 0) ⊤ (ε · = 1) 1 (by simp; tauto) (fun i _ ↦
     (deep i).rec fun x ⟨⟨s, _, t⟩, e⟩ ↦ ⟨⟨_, 0, pointsOver_nonempty_of_noMultipleNear
     (pointsOver_nonempty_of_killsCokernel (killsCokernel_of_isUnramified 0 a ?_ hk hp) c) (hs i)
-    (raisedAtE (2 * a + η)) ?_, ⟨⟩, ?x⟩, ⟨_, 1, ⟨_, x.2, by simpa, mem_withExponents_of_deep
+    (raisedAtE (2 * a + η)) ?_, ⟨⟩, ?x⟩, ⟨_, 1, ⟨_, x.property, by simpa, mem_withExponents_of_deep
     s t, t⟩, ⟨⟩, ?y⟩, pointsOver_nonempty_of_noMultipleNear (pointsOver_nonempty_of_killsCokernel
     (killsCokernel_of_isUnramified 0 a ?_ hk hp) 1) (hs i) (raisedAtE a) ?_, ?_⟩) (by simp [hk.2])
   case x | y => rintro (_ | _ | _) u _ v _ <;> obtain ⟨w, x, _, _, e | e⟩ := V _ _ ‹_›, hU _ _

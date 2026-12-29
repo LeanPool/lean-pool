@@ -48,7 +48,7 @@ open NumberField MeasureTheory Measure Matrix Polynomial Module Subgroup Complex
 variable {E n : Type} [Field E] [CMType E] [Fintype n] {s} (V : Space E n s) {B}
   (hE : Even (numInfPlaces E)) (hB : 16 * finrank ℚ E * (card n + 1) ^ 3 ≤ B) {Ω :
   Set
-  (Gf E n)} (hΩ : IsCompact Ω) (hi : ∀ g ∈ Ω, ∃ w, Irreducible (g.atPlace w).1.charpoly) {k : _
+  (Gf E n)} (hΩ : IsCompact Ω) (hi : ∀ g ∈ Ω, ∃ w, Irreducible (g.atPlace w).val.charpoly) {k : _
     → ℂ}
 attribute [-simp] inv_mul_cancel₀ isConj_iff inv_mul_cancel_left₀ IsUnit.inv_mul_cancel_left
   mul_inv_cancel_left₀ IsUnit.mul_inv_cancel_left mul_inv_cancel_comm_assoc
@@ -60,8 +60,9 @@ theorem eq_of_pow_mulVec_eq {F n} [Field F] [Fintype n] {A B : Matrix n n F} {y}
     A = B := toLin'.injective (LinearMap.ext_on_range (((degreeLT.basis F _).linearIndependent.map'
   (((aeval A).toLinearMap.smulRight y).domRestrict _) (bot_unique fun q l ↦ q.ext
   (eq_zero_of_dvd_of_degree_lt (hA.dvd_iff_not_isCoprime.2 (hy <| isUnit_aeval_iff_isCoprime.2
-  · |>.smul_eq_zero.1 l)) (by simpa using mem_degreeLT.1 q.2)))).span_eq_top_of_card_eq_finrank'
-  (by simp)) fun j ↦ by simpa [pow_succ', ← mulVec_mulVec, ← h j j.2.le] using! h _ j.2)
+  · |>.smul_eq_zero.1 l)) (by
+  simpa using mem_degreeLT.1 q.property)))).span_eq_top_of_card_eq_finrank'
+  (by simp)) fun j ↦ by simpa [pow_succ', ← mulVec_mulVec, ← h j j.isLt.le] using! h _ j.isLt)
 
 /-- For x in GL_n(𝔸_f) and y in GL_n(E), the GL_n(E)-orbit of (xG_f, y), with z acting by
 (zxG_f, zyz⁻¹); formally the orbit of the triple (xG_f, y, 0). -/
@@ -83,10 +84,10 @@ def geometricTerm (k : _ → ℂ) (Ω : Set _) γ x :=
 /-- The orbital integral of a class c: the sum, over the γ in U(J)(E) with `frameClass` (x_f, γ) =
 c, of the integral over Γ\G of the term `Space.geometricTerm` of γ. -/
 def orbitalIntegral k Ω c := ∑' γ : (frameClass ⟨V.xFin, ·.1⟩) ⁻¹' {c}, ∫ x,
-  V.geometricTerm k Ω γ.1 x ∂V.quotMeasure
+  V.geometricTerm k Ω γ.val x ∂V.quotMeasure
 
-lemma mem_U_one_iff_gram_eq {y z β} (k : y.1ᴴ * .map β (algebraMap ..) * y.1 = 1) :
-  V.xFin⁻¹ * toFinGL z * y ∈ U 1 ↔ z.1ᴴ * V.J * z.1 = β := by erw [mem_U, gram_mul_of_gram_eq
+lemma mem_U_one_iff_gram_eq {y z β} (k : y.valᴴ * .map β (algebraMap ..) * y.val = 1) :
+  V.xFin⁻¹ * toFinGL z * y ∈ U 1 ↔ z.valᴴ * V.J * z.val = β := by erw [mem_U, gram_mul_of_gram_eq
   (gram_mul_of_gram_eq (gram_inv_of_gram_eq gram_xFin) rfl) rfl, ← k, y.mul_left_inj,
   (star y).mul_right_inj, ← map_conjTranspose_mul_mul] <;> simp [← ext_iff, -Matrix.map_mul]
 
@@ -96,7 +97,7 @@ lemma mem_U_one_iff_gram_eq {y z β} (k : y.1ᴴ * .map β (algebraMap ..) * y.1
 include hi
 
 lemma irreducible_charpoly_of_local {γ x} : x⁻¹ * V.embFin γ * x ∈ Ω → Irreducible
-  γ.1.1.charpoly :=
+  γ.val.val.charpoly :=
   (hi _ · |>.elim fun w h ↦ (charpoly_monic _).irreducible_of_irreducible_map (algebraMap ..) _
   (by simpa [coe_embFin, ← charpoly_map] using! (charpoly_map ..).subst h))
 
@@ -106,7 +107,8 @@ include hB hΩ
 at some finite place, k measurable, |k(g)|(∏‖g_w‖)^B bounded. Then `Space.geometricTerm` of γ is
 integrable over Γ_γ\G (Γ_γ the centraliser) with integral `Space.orbitalIntegral` of γ's class;
 these sum to ∫_{Γ\G} ∑_γ `Space.geometricTerm` of γ. -/
-lemma orbitalIntegral_unfold [Nonempty n] (j : ∃ C, ∀ g, ‖k g‖ * (∏ w, ‖(g w).1.1‖) ^ B ≤ C) (hm :
+lemma orbitalIntegral_unfold [Nonempty n] (j : ∃ C, ∀ g, ‖k g‖ * (∏ w, ‖(g w).val.val‖) ^ B ≤
+    C) (hm :
   Measurable k := by fun_prop) :
   (∀ γ, let S := (centralizer {γ}).map V.ratEmbed; let F := V.geometricTerm k Ω γ; S.FixesLeft F ∧
       Integrable F S.qms ∧ V.orbitalIntegral k Ω (frameClass (V.xFin, γ)) = S.qms[F]) ∧
@@ -135,13 +137,14 @@ lemma orbitalIntegral_unfold [Nonempty n] (j : ∃ C, ∀ g, ‖k g‖ * (∏ w,
     let g γ := x⁻¹ * V.ratEmbed γ * x
     let Z := {γ | (g γ).2 ∈ Ω}
     have o (γ : Z) := le_prod_opNorm (g γ).1
-    have p (a : Z) j : (c : E) ^ j • a.1.1.1 ^ j *ᵥ y ∈ latticeBall _ ((c * _) ^ j * _) := j.rec
+    have p (a : Z) j : (c : E) ^ j • a.val.val.val ^ j *ᵥ y ∈ latticeBall _ ((c * _) ^ j * _) :=
+        j.rec
       (by simpa using ⟨hy, e.le⟩) fun j i ↦ by simpa [pow_succ', mul_smul]
-      using (@H _ x x _ a.2 (o a).2 _ i.1).imp_right (·.trans (by grw [i.2, ← mul_assoc]))
+      using (@H _ x x _ a.property (o a).2 _ i.1).imp_right (·.trans (by grw [i.2, ← mul_assoc]))
     have b := tsum_le_of_separated l (R := c ^ _ * (2 * _)) (by positivity)
       (fun a b ↦ Not.imp_symm fun close ↦ by
         ext : 3
-        refine eq_of_pow_mulVec_eq (V.irreducible_charpoly_of_local hi a.2) y0 fun j i ↦ ?_
+        refine eq_of_pow_mulVec_eq (V.irreducible_charpoly_of_local hi a.property) y0 fun j i ↦ ?_
         by_contra h
         exact close (csInf_le_of_le bdd
           ⟨_, ⟨sub_mem (p a j).1 (p b j).1, by simpa [hc]⟩, by simp⟩
@@ -160,7 +163,7 @@ lemma orbitalIntegral_unfold [Nonempty n] (j : ∃ C, ∀ g, ‖k g‖ * (∏ w,
     · exact ofReal_le_ofReal (by simp only [div_self l.ne', mul_one, bound, le_refl])
     · rename_i γ
       change ‖k (g γ).1 * Ω.indicator 1 (g γ).2‖ ≤ _
-      rw [Ω.indicator_of_mem γ.2, Pi.one_apply, mul_one, rpow_neg_eq_inv_rpow]
+      rw [Ω.indicator_of_mem γ.property, Pi.one_apply, mul_one, rpow_neg_eq_inv_rpow]
       norm_cast; grw [inv_pow, le_mul_inv_iff₀, ← pow_mul, (by lia : _ * _ ≤ B), hC] <;> bound
         [o γ]
   · exact lintegral_const_lt_top ENNReal.ofReal_ne_top
@@ -181,18 +184,19 @@ lemma elliptic_of_integral_ne_zero [Nonempty n]
     Multiset.mem_map, mem_val, mem_univ, true_and, RCLike.star_def, mul_conj', sq_eq_one_iff,
     Complex.ofReal_eq_one, forall_exists_index, forall_apply_eq_imp_iff]
   intro w i
-  rcases he.4, he.2, he.1.1.measurable, (isConj_diagonal_of_isRoot_charpoly (g := ((V.ratEmbed γ).1
-    w).1.1) (by erw [charpoly_map]; simpa [← charpoly_map] using!
+  rcases he.decay, he.integrable_moment, he.toIsIdempotentKernel.continuous.measurable,
+      (isConj_diagonal_of_isRoot_charpoly (g := ((V.ratEmbed γ).1
+    w).val.val) (by erw [charpoly_map]; simpa [← charpoly_map] using!
     isRoot_numberedRoots I.separable _)).symm with ⟨⟨C, dec⟩, J, _, k, d⟩
-  let N (y : GInf E s) := ∏ w, ‖(y w).1.1‖
-  let Q := diagonal (Pi.single i 1) * k.1
+  let N (y : GInf E s) := ∏ w, ‖(y w).val.val‖
+  let Q := diagonal (Pi.single i 1) * k.val
   have L0 : Q ≠ 0 ∧ (∀ y, 0 < N y) ∧ ∀ y, 1 ≤ N y := by simp [Q, N, prod_pos, le_prod_opNorm]
-  let H (y : GInf E s) := ‖Q * (y w).1‖.log
+  let H (y : GInf E s) := ‖Q * (y w).val‖.log
   have hHMeasurable : Measurable H := Real.measurable_log.comp
-    (show Continuous (fun y : GInf E s ↦ ‖Q * (y w).1‖) by fun_prop).measurable
-  have hH {t} {m : ℂ} (e : Q * (t w).1.1 = m • Q) : m ≠ 0 ∧ ∀ y, H (t * y) = ‖m‖.log + H y := by
+    (show Continuous (fun y : GInf E s ↦ ‖Q * (y w).val‖) by fun_prop).measurable
+  have hH {t} {m : ℂ} (e : Q * (t w).val.val = m • Q) : m ≠ 0 ∧ ∀ y, H (t * y) = ‖m‖.log + H y := by
     by_cases m = 0 <;> simp_all [H, ← mul_assoc, norm_smul, Real.log_mul]
-  have hQ {t} (e : Commute t _) : Q * t = (k * t * k⁻¹.1) i i • Q := k⁻¹.mul_left_inj.1 (by
+  have hQ {t} (e : Commute t _) : Q * t = (k * t * k⁻¹.val) i i • Q := k⁻¹.mul_left_inj.1 (by
     ext a b; have := congr($((d.mul_left e).mul_left d.units_inv_symm_left) i b)
     simp_all [Q, mul_assoc, diagonal_apply]; grind)
   have g := by simpa [d.eq] using hH (hQ rfl)
@@ -222,12 +226,12 @@ lemma elliptic_of_integral_ne_zero [Nonempty n]
     | exact pow_pos (mul_pos (L0.2.1 _) (L0.2.1 _)) _
     | apply le_of_eq
       simp only [N]
-      have yPos : 0 < ∏ w, ‖(y w).1.1‖ := L0.2.1 y
-      have uPos : 0 < ∏ w, ‖(u w).1.1‖ := L0.2.1 u
-      have zPos : 0 < ∏ w, ‖(z w).1.1‖ := L0.2.1 z
-      generalize ∏ w, ‖(y w).1.1‖ = Y at yPos ⊢
-      generalize ∏ w, ‖(u w).1.1‖ = U at uPos ⊢
-      generalize ∏ w, ‖(z w).1.1‖ = Z at zPos ⊢
+      have yPos : 0 < ∏ w, ‖(y w).val.val‖ := L0.2.1 y
+      have uPos : 0 < ∏ w, ‖(u w).val.val‖ := L0.2.1 u
+      have zPos : 0 < ∏ w, ‖(z w).val.val‖ := L0.2.1 z
+      generalize ∏ w, ‖(y w).val.val‖ = Y at yPos ⊢
+      generalize ∏ w, ‖(u w).val.val‖ = U at uPos ⊢
+      generalize ∏ w, ‖(z w).val.val‖ = Z at zPos ⊢
       field_simp [yPos.ne', uPos.ne', zPos.ne']
       ring)
   obtain ⟨h₁, h₂, O, S⟩ := I fun p ↦ (lip p.1.1 p.2.1).trans (by simp [*]), I (lip ·.1.1 _
@@ -243,7 +247,8 @@ lemma elliptic_of_integral_ne_zero [Nonempty n]
   have measurableTransform : Measurable transform.uncurry := by
     dsimp only [Function.uncurry, transform, c]
     fun_prop
-  have D := (integral_prod_symm _ ((((O.const_mul ‖numberedRoots (Φ w) γ.1.1.charpoly i‖.log).add
+  have D := (integral_prod_symm _
+      ((((O.const_mul ‖numberedRoots (Φ w) γ.val.val.charpoly i‖.log).add
     h₁).sub h₂).sub h₂)).trans (.trans (congrArg _ (funext fun p ↦ .trans (by
     simp only [Pi.one_apply, Complex.ofReal_one, mul_assoc, Prod.fst_mul, Prod.fst_inv,
       geometricTerm, Prod.snd_mul, Prod.snd_inv, one_mul, Complex.ofReal_sub, Pi.sub_apply,
@@ -252,7 +257,7 @@ lemma elliptic_of_integral_ne_zero [Nonempty n]
         grind) (identDistrib_orbitMeasure_mul_right
     (p.1, 1) (fun ⟨_, _, h, rfl⟩ y ↦ have h := Commute.map (h _ rfl) V.ratEmbed; by simp [c,
       ↓Pi.sub_apply, geometricTerm, Subgroup.smul_def, mul_assoc, h.left_comm, transform,
-      hH (hQ congr(($h.symm.1 w).1.1))]) (hF := by
+      hH (hQ congr(($h.symm.1 w).val.val))]) (hF := by
       dsimp only [transform]
       fun_prop)).integral_eq))
     (integral_skew_product mapTransform ((h₂.sub h₁).sub h₁) measurableTransform).2)
@@ -268,7 +273,7 @@ lemma elliptic_of_integral_ne_zero [Nonempty n]
 
 omit hΩ hi
 variable {K : Subgroup (Gf E n)} [hK : IsLevel K] {h : Gf E n}
-  (hh : ∀ g ∈ h • SetLike.coe K, ∃ w, Irreducible (g.atPlace w).1.charpoly)
+  (hh : ∀ g ∈ h • SetLike.coe K, ∃ w, Irreducible (g.atPlace w).val.charpoly)
 include hE hh
 
 /-- Let E contain μ_5040, with evenly many infinite places; K a level; each point of hK have
@@ -282,9 +287,9 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
     l H (j : gapThreshold n (10 * card n ^ 5) ≤ H) : ∃ t, ∀ {s} (V : Space E n
   s) {ι} [Fintype ι] (b : OrthonormalBasis ι ℂ (levelSpace (V.formRep (typeKernel l s)) K)),
   IsCuspKernel B (typeKernel l s) →
-  (∀ w, (toHCParam s (l w)).HasGap H) → ∑ i, ⟪(b i).1, V.formRep _ h (b i)⟫_ℂ = t := by
+  (∀ w, (toHCParam s (l w)).HasGap H) → ∑ i, ⟪(b i).val, V.formRep _ h (b i)⟫_ℂ = t := by
   choose u y o r using fun a :
-    {c | ∃ u, ∃ y : GL n E, HasSignType 1 1 y {1} u ∧ frameClass (u, y) = c} ↦ a.2
+    {c | ∃ u, ∃ y : GL n E, HasSignType 1 1 y {1} u ∧ frameClass (u, y) = c} ↦ a.property
   let z a w : n ↪ Circle := (numberedRoots ..).codRestrict _ (have ⟨_, ⟨I, _, _, h⟩, _⟩ := o a; by
               simp [roots_eq_map_numberedRoots I.separable] at h; simpa using congr(√‖$(h w ·)‖))
   have F a s (σ : _ → Perm n) {x} : HasSignType (s ∘ σ⁻¹ ·) 1 (y a) {1} x → ∃ W, xFin W = x ∧
@@ -295,13 +300,13 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
     ext : 2; erw [coe_mk]; simpa using! a w
   choose X e q _ using (F · 1 1 (o _))
   choose β _ hβ using fun a ↦
-    (hasCutoff_count ((X a).Γf ⊓ (centralizer {⟨_, q a⟩}).map (embFin _))).1
+    (hasCutoff_count ((X a).Γf ⊓ (centralizer {⟨_, q a⟩}).map (embFin _))).out
   refine ⟨?_, ?_⟩
   swap
   · intro s V ι _ b he g
     have ω := hK.isCompact.smul h
     obtain ⟨v, p, T, hO⟩ := (measureReal_pos_of_isLevel K).ne', integral_indicator_const (μ :=
-      volume) (1 : ℂ) hK.2.measurableSet, V.orbitalIntegral_unfold hB ω hh he.4
+      volume) (1 : ℂ) hK.isOpen.measurableSet, V.orbitalIntegral_unfold hB ω hh he.decay
     choose _ P using hO.summable.subtype
     choose f W hU hc hf using fun σ : _ → Perm n ↦ exists_hasSignType_mul_iff (E := E) (fun _ : ℂ ↦
       (s ∘ σ⁻¹ ·)⁻¹) (by cases hE; simp [pow_add, Equiv.prod_comp, *]) _
@@ -311,26 +316,28 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
       ?_).unique (hO.mul_left _) ▸ hasSum_sum fun σ _ ↦ ((f σ).image _).hasSum_iff.2 (P _)) fun a ↦
       ((congrArg _ (funext fun σ ↦ ?_)).trans (by simpa [← pow_mul, Fintype.prod_sum, sum_mul,
       HCParam.compactForm, hE, mul_assoc, toHCParam] using congr((∏ w,
-      $((Orbital.harish_chandra_degree_and_orbital ((g w).mono j)).2 _ (z a w).2)) * ∫ v, (β a
+      $((Orbital.harish_chandra_degree_and_orbital ((g w).mono j)).2 _ (z a w).inj')) * ∫ v, (β a
       v).toReal • ((h • K.carrier).indicator 1 (v⁻¹ * embFin _ ⟨_, q a⟩ *
         v))))).symm)).tsum_eq.symm)
     · choose k hk using (V.exists_kernel_form he ·⁻¹ K)
       have H x v : ⟪k x, v⟫_ℂ = _ := .trans (by
-        simp [inner_eq_petersson, petersson, hk, mul_assoc, v.1.2.rat_mul, ← tsum_mul_right]; rfl)
+        simp [inner_eq_petersson, petersson, hk, mul_assoc, v.val.property.rat_mul,
+            ← tsum_mul_right]; rfl)
         ((integral_quotMeasure_tsum V.Γ
-        (v.1.2.isBoundedMeasurable.integrable_mul_comp (.comp_mul_left (μ := volume)
-          (he.1.2.mul_prod
+        (v.val.property.isBoundedMeasurable.integrable_mul_comp (.comp_mul_left (μ := volume)
+          (he.toIsIdempotentKernel.integrable.mul_prod
         (.of_integral_ne_zero (p.trans_ne (by simpa)))) x⁻¹) id)).2.trans
           ((integral_mul_left_eq_self _
         x).symm.trans ((congrArg _ (funext fun y : G E s ↦ by simp +contextual [Set.indicator,
-        ← mem_levelSpace_formRep_iff.1 v.2 y.2 _ (_, x.2), Prod.mul_def])).trans
-        ((integral_prod_mul ..).trans (congr($(v.1.2.3 he.1.2) x * $p).trans (mul_comm ..))))))
-      erw [← integral_finsetSum _ fun i _ ↦ (b i).1.2.memLp.star.integrable_mul
-        (V.formRep _ h _).2.memLp, ← integral_const_mul]
+        ← mem_levelSpace_formRep_iff.1 v.property y.2 _ (_, x.2), Prod.mul_def])).trans
+        ((integral_prod_mul ..).trans (congr($(v.val.property.realConv_eq
+        he.toIsIdempotentKernel.integrable) x * $p).trans (mul_comm ..))))))
+      erw [← integral_finsetSum _ fun i _ ↦ (b i).val.property.memLp.star.integrable_mul
+        (V.formRep _ h _).property.memLp, ← integral_const_mul]
       congr with x
       refine .mp ?_ congr(star $(b.sum_inner_mul_inner (k x) (k (x * (1, h)))))
       simp [*, geometricTerm, mul_assoc, mul_left_comm, ← mul_sum, Set.indicator,
-        show ∀ x (v : levelSpace (V.formRep _) K), ⟪(k x).1, v.1⟫_ℂ = _ from H,
+        show ∀ x (v : levelSpace (V.formRep _) K), ⟪(k x).val, v.val⟫_ℂ = _ from H,
         ← Set.preimage_smul_inv, (hk ..).trans ((ofInjective _ V.ratEmbed_injective).tsum_eq
           _).symm]
     · simpa using ⟨1, rfl⟩
@@ -353,7 +360,7 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
       erw [← hβ a (l⁻¹ * g).2, lintegral_count, lintegral_count, tsum_image (fun t ↦ β a (_ * (t *
         g)).2) V.ratEmbed_injective.injOn, (?_ : _ ⊓ _ = .map (Y.embFin.comp j.symm)
           (centralizer {j ⟨_,
-        hy⟩})), tsum_image (β a <| · * _) (Y.fact_embFin_injective.1.comp j.symm.injective).injOn]
+        hy⟩})), tsum_image (β a <| · * _) (Y.fact_embFin_injective.out.comp j.symm.injective).injOn]
       · simp [embFin, mul_assoc, (by simpa using hγ <| j.symm ·)]
       · ext; simp [mem_centralizer_iff, ← map_mul, reindex_equiv j, coe_embFin, Gf.val_ext_iff]
         grind [mem_U_one_iff_gram_eq, gram_xFin, mem_U]
@@ -363,7 +370,7 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
       have m := V.elliptic_of_integral_ne_zero hB ω hh he ((T _).2.2 ▸ a)
       choose _ d b J H using (exists_eigenbasis_diag_form m · 1)
       have X w := gram_inv_of_gram_eq (x :=
-        V.x.map (evalInf w)) (by simpa [stdForm] using! congr($(V.3).map (evalInf w)))
+        V.x.map (evalInf w)) (by simpa [stdForm] using! congr($(V.gram_point).map (evalInf w)))
       have y w i u : 0 < d w i * (u : ℤˣ) ↔ ite (0 < d w i) 1 (-1) = u := by
         have b := congrArg (fun M ↦ IsUnit M ∧ Mᴴ = M) (gram_mul_of_gram_eq (X w) (b w))
         fin_cases u <;> simp [Complex.lt_def, Complex.ext_iff, Pi.isUnit_iff, Pi.star_def,
@@ -379,7 +386,7 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
         (by simp [↓eval_interpolate_univ_node, funext_iff, *])))).trans subtypePiEquivPi))
       obtain ⟨⟨β, _, f, H⟩, z, e⟩ := (hU σ ..).1 o, frameClass_eq_iff.1 (e.symm.trans (hf ..))
       rw [← (z.map (Φ w)).isUnit.posDef_star_left_conjugate_iff, mul_assoc, mul_assoc,
-        ← aeval_semiconj (x := a.1.map (Φ w))] <;> simp [← e.2, ← Matrix.map_mul]
+        ← aeval_semiconj (x := a.val.map (Φ w))] <;> simp [← e.2, ← Matrix.map_mul]
       simpa [↓map_conjTranspose_mul_mul, mul_assoc] using! ((V.mem_U_one_iff_gram_eq f).1 e.1 ▸
         H w :)
 

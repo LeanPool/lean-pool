@@ -42,8 +42,9 @@ variable {X Y W : PointFunctor} (u : W ⟶ X) (s : X ⟶ Y)
 
 lemma HV.map_comp {Λ n} x : map Λ (u ≫ s) n x = map Λ u n (map Λ s n x) := by simp [H.map]
 
-lemma baseChangeOf.ext {A R s φ B} {x y : @baseChangeOf X R s A φ B} (h : x.1.1 = y.1.1) (e : ∀ a,
-  x.1.2.1.hom a = y.1.2.1.hom a) : x = y := by
+lemma baseChangeOf.ext {A R s φ B} {x y : @baseChangeOf X R s A φ B} (h : x.val.1 =
+    y.val.1) (e : ∀ a,
+  x.val.2.down.hom a = y.val.2.down.hom a) : x = y := by
   apply Subtype.ext
   apply Prod.ext h
   apply ULift.ext
@@ -53,12 +54,12 @@ lemma baseChangeOf.ext {A R s φ B} {x y : @baseChangeOf X R s A φ B} (h : x.1.
 /-- For s: X → Y, the base change functor from functors over Y to functors over X, sending E → Y
 to X ×_Y E → X. -/
 @[implicit_reducible] def pullbackOver : Over Y ⥤ Over X := .mk (.mk <| fibreProd.fst s ·.3) fun f ↦
-  homMk (.mk (fun _ ↦ ↾(⟨(_, f.1 _ _), congr(($f.w) _ _) ▸ ·.2⟩)) (by
+  homMk (.mk (fun _ ↦ ↾(⟨(_, f.left _ _), congr(($f.w) _ _) ▸ ·.2⟩)) (by
     intro A B g
     apply ConcreteCategory.hom_ext
     intro z
     apply Subtype.ext
-    exact Prod.ext rfl (congr($(f.left.naturality g) z.1.2)))) (by
+    exact Prod.ext rfl (congr($(f.left.naturality g) z.val.2)))) (by
       ext A z
       rfl)
 
@@ -107,15 +108,16 @@ noncomputable abbrev HV.antitoneFamily Λ n :=
 
 lemma IsCohomContinuous.isFilteredColimit_antitoneFamily {J} [SmallCategory J] [IsFiltered J] {D :
   J ⥤ α} (h : IsCohomContinuous Λ Y) (ht : ∀ j, IsRelAffine (V j).ι) {m : Cocone D} (e : ∀ {A x},
-  (∀ j, x ∈ V (D j) A) → x ∈ V m.1 A) {n} : IsFilteredColimit ((HV.antitoneFamily hV Λ n).mapCocone
+  (∀ j, x ∈ V (D j) A) → x ∈ V m.pt A) {n} : IsFilteredColimit ((HV.antitoneFamily hV Λ n).mapCocone
   m) := isFilteredColimit_iff_bijective.2 (forall_bijective_iff_bijectiveUpTo.2
-  (h (isLimitOfPreserves _ (isLimitOfPreserves ((equivalenceMonoOver _).1 ⋙ MonoOver.forget _)
-  (isLimitOfIsGLB _ (mapCone ((orderDualEquivalence _).2 ⋙ hV.dual_left.functor) m.op)
+  (h (isLimitOfPreserves _ (isLimitOfPreserves ((equivalenceMonoOver _).functor ⋙ MonoOver.forget _)
+  (isLimitOfIsGLB _ (mapCone ((orderDualEquivalence _).inverse ⋙ hV.dual_left.functor) m.op)
   ⟨conePt_mem_lowerBounds .., fun _ _ _ _ ↦ by aesop⟩))) (by tauto)) n)
 
 /-- For s: X → h_R, the contravariant functor sending an R-algebra S to the functor X ×_{h_R}
 h_S, forgetting its projection to X. -/
-def baseChangeFunctor := ((opEquivOpUnder R).2 ⋙ post uliftCoyoneda ⋙ pullbackOver s) ⋙ forget X
+def baseChangeFunctor := ((opEquivOpUnder R).inverse ⋙ post uliftCoyoneda ⋙ pullbackOver s) ⋙ forget
+    X
 
 /-- For X over h_R and a homomorphism f: S → T of R-algebras, the induced map of base changes
 X_T → X_S. -/
@@ -134,7 +136,8 @@ lemma IsCohomContinuous.isFilteredColimit_adjoin (h : IsCohomContinuous Λ X) T 
   (A := T) ·) (adjoin_mono ·.le |> inclusion |>.toUnder)) ⟨_, .mk fun _ ↦ (val _).toUnder⟩)) :=
   isFilteredColimit_iff_bijective.2 (forall_bijective_iff_bijectiveUpTo.2
   (h (isLimitOfPreserves _ (isLimitOfPreserves (_ ⋙ _ ⋙ pullbackOver s)
-  ((reflectsColimit_of_reflectsIsomorphisms _ (Under.forget R ⋙ forget _)).1 (isColimitOf' _ _
+  ((reflectsColimit_of_reflectsIsomorphisms _ (Under.forget R ⋙ forget _)).reflects
+  (isColimitOf' _ _
   (by exact (⟨{·}, ⟨_, by simp⟩, rfl⟩)) fun _ _ _ ↦ (⟨_, 𝟙 _, SetCoe.ext ·⟩))).some.op)) fun _ ↦
   .baseChange (.map uliftCoyoneda _) (isPullback_fibreProd (u := s))) n)
 
@@ -154,14 +157,15 @@ lemma IsCohomContinuous.of_atlas {q} (r : @IsRelAffine (reprBy T) Y q) (hq : Has
         (p := (D.obj j).hom) (u := q))⟩⟩⟩
   let ⟨E, θ, _, s⟩ := Envelope.exists_functorial_test (Option.rec (colimit B) B)
   let ε : pullbackOver q ⋙ forget _ ⟶ forget Y := .mk (fibreProd.snd _ ·.3)
-  let p := whiskerRight (NatTrans.op (B.whiskerLeft θ)) _ ≫ e.1 ≫ D.whiskerLeft ε
+  let p := whiskerRight (NatTrans.op (B.whiskerLeft θ)) _ ≫ e.hom ≫ D.whiskerLeft ε
   let K {D} o e : HasCohomDenseImage Λ (reprMap _ ≫ Iso.hom e ≫ ε D) :=
     hq.of_preimage_le (mapOnTests _) fun A _ ⟨_, k⟩ ↦ ((e.app _).toEquiv.surjective.comp
     (ULift.map_surjective.2 (s o A)) ⟨(_, _), k⟩).imp fun _ ↦ (congrArg (·.1.2) ·)
   let a := coneOfPreserves (toArrowFunctor (.mk p)) (reprFunctor.mapCone (cocone _).op) hc
   let corepresentable m : (cech Arrow.leftToRight m).IsCorepresentable := ⟨isTerminalPUnit.from
     (ULift _), ⟨.mk (.mk ((cech ..).map · ⟨.up, by tauto⟩) (fun e ↦
-    ⟨↾(e.1 ·.1), ↾fun _ ↦ _, by ext; apply e.2 _ 0⟩) (by ext; exacts [rfl, congr($(·.w) _)]))⟩⟩
+    ⟨↾(e.hom ·.1), ↾fun _ ↦ _, by ext; apply e.property _ 0⟩) (by
+        ext; exacts [rfl, congr($(·.w) _)]))⟩⟩
   refine .of_cech (onTests.mapArrow.mapCone a) (K ·.1 (e.app _) |>.isCohomEquiv)
     ((K none ((isLimitOfPreserves _ (isColimit _).op).conePointsIsoOfNatIso (isLimitOfPreserves _
     (isLimitOfReflects _ hc)) e)).mono ?_).isCohomEquiv (continuousUpTo_locConstCoeff (by tauto) _)
@@ -184,7 +188,7 @@ lemma IsCohomContinuous.of_atlas {q} (r : @IsRelAffine (reprBy T) Y q) (hq : Has
     focus
       simp only [comp_obj, Over.forget_obj, mapCone_pt, id_obj, conePointsIsoOfNatIso_hom,
         mapCone_π_app, forget_map, Category.assoc]
-      erw [← ε.2, map_π_assoc, ← map_comp_assoc, ← op_comp, θ.2, ← ι_post]
+      erw [← ε.naturality, map_π_assoc, ← map_comp_assoc, ← op_comp, θ.naturality, ← ι_post]
   · rename_i j
     have square := (a.π.app j).w
     erw [Category.assoc, ← square, ← Category.assoc]

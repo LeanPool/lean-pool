@@ -62,9 +62,9 @@ noncomputable abbrev powMinor m a := (of (flip (uncurry <| y ^ @Fin.val m ·) �
 `powMinor` of order m of diag(T^{e∘c})x vanish in k[T,T⁻¹], then |n| < m and x⁻¹ is
 scalar on each fibre block of c. -/
 lemma FreeInts.inv_scalar_on_blocks {c} (he : FreeInts e) (hc : Surjective c) {x : GL N k} (hm : m ≤
-  n + 1) (h : ∀ a, powMinor (diagonal (T ∘ e ∘ c) * x.1.map .C) m a = 0) : n < m ∧
+  n + 1) (h : ∀ a, powMinor (diagonal (T ∘ e ∘ c) * x.val.map .C) m a = 0) : n < m ∧
   ∀ {a b}, c a = c b → a ≠ b → x⁻¹ a b = 0 ∧ x⁻¹ a a = x⁻¹ b b := by
-  let y := diagonal (X ∘ c) * x.1.map .C
+  let y := diagonal (X ∘ c) * x.val.map .C
   have linearEntries (a b : N) : (y a b).IsHomogeneous 1 := by
     simp [y, mul_comm (X _)]
   have hy (j : ℕ) : ∀ a b, ((y ^ j) a b).IsHomogeneous j := by
@@ -87,7 +87,8 @@ lemma FreeInts.inv_scalar_on_blocks {c} (he : FreeInts e) (hc : Surjective c) {x
       )).coeff.support).symm.trans (Finsupp.mapDomain_support_of_injOn _ (.mono
       ((homogeneousSubmodule_eq_finsupp_supported ..).le (by simpa [det_apply'] using (.sum _ _ _
       fun _ _ ↦ .C_mul (.prod _ _ _ (by tauto)) _))) (he _ (by grw [isLt, ← hm]; simp))))))
-    (((linearIndependent_pow z).comp _ (castLEEmb o).2).of_comp (LinearEquiv.curry ..).1)
+    (((linearIndependent_pow z).comp _ (castLEEmb o).inj').of_comp
+        (LinearEquiv.curry ..).toLinearMap)
   obtain ⟨M, D⟩ := minpoly.monic z.isIntegral, z.minpoly_dvd_charpoly.trans (charpoly_map ..).dvd
   choose s hq _ U using lifts_and_natDegree_eq_and_monic (by
     simpa [M] using! IsIntegrallyClosed.eq_map_mul_C_of_dvd _ y.charpoly_monic D) M
@@ -107,7 +108,7 @@ lemma FreeInts.inv_scalar_on_blocks {c} (he : FreeInts e) (hc : Surjective c) {x
   have hr := s.X_mul_divX_add ▸ (ext (by
     simpa [z, ↓aeval_algHom_apply,
       ↓Polynomial.aeval_map_algebraMap] using congrFun₂ congr(aeval z $hq)) : s.aeval y = 0)
-  have h2 a b := congr((($((s.divX.divX_mul_X_add ▸ hr :)) * x.1⁻¹.map .C :) a b).coeff α)
+  have h2 a b := congr((($((s.divX.divX_mul_X_add ▸ hr :)) * x.val⁻¹.map .C :) a b).coeff α)
   simp [y, add_mul, mul_add, algebraMap, α.sum_fintype, ↓map_add] at *
   simp [← mul_assoc, coeff_mul_X', mul_comm (s.coeff _), ← @eq_of_le_of_not_lt _ _ 1 ⇑α (hc.forall.2
     fun a ↦ Nat.pos_of_ne_zero fun z ↦ by simpa [*] using congr(($hr a a).coeff α))
@@ -115,17 +116,17 @@ lemma FreeInts.inv_scalar_on_blocks {c} (he : FreeInts e) (hc : Surjective c) {x
   grind [diagonal_apply, AddMonoidAlgebra.coeff_zero]
 
 private lemma indices_eq_of_conjugate_diagonal (Q : GL N k) (a b : N)
-    (h : ∀ t, Q.1 a t * Q.1⁻¹ t b = 0 ∧ Q.1 a t * Q.1⁻¹ t a = Q.1 b t * Q.1⁻¹ t b) :
+    (h : ∀ t, Q.val a t * Q.val⁻¹ t b = 0 ∧ Q.val a t * Q.val⁻¹ t a = Q.val b t * Q.val⁻¹ t b) :
     a = b := by
-  have zero (t : N) : Q.1 a t * Q.1⁻¹ t a = 0 := by
+  have zero (t : N) : Q.val a t * Q.val⁻¹ t a = 0 := by
     obtain ⟨offDiagonal, diagonalEq⟩ := h t
     by_contra nonzero
     exact (mul_ne_zero (left_ne_zero_of_mul nonzero)
       (right_ne_zero_of_mul (diagonalEq ▸ nonzero))) offDiagonal
-  have one : (Q.1 * Q.1⁻¹) a a = 1 := by
-    rw [Matrix.mul_nonsing_inv Q.1 ((Matrix.isUnit_iff_isUnit_det _).1 Q.isUnit)]
+  have one : (Q.val * Q.val⁻¹) a a = 1 := by
+    rw [Matrix.mul_nonsing_inv Q.val ((Matrix.isUnit_iff_isUnit_det _).1 Q.isUnit)]
     simp
-  have zeroSum : (Q.1 * Q.1⁻¹) a a = 0 := by
+  have zeroSum : (Q.val * Q.val⁻¹) a a = 0 := by
     rw [Matrix.mul_apply]
     exact sum_eq_zero fun t _ ↦ zero t
   exact (one_ne_zero (one.symm.trans zeroSum)).elim
@@ -135,19 +136,20 @@ kill r at most Frobenii y. If polynomials vanishing at Q·r(g) near 1 vanish at 
 k[T,T⁻¹], with n free integers among the κ_a, then N = n and P_y = charpoly at most Frobenii. -/
 lemma rank_eq_and_charpoly_eq [NeZero n] {E} [Field E] [NumberField E] [Algebra E Ω]
   (r : Gal(Ω/E) →* GL N K) (c : Continuous r) (d : ∀ v, diagonal v ∈ span K (.range (r · |>.1)))
-  {P : _ → K[X]} (h₁ : ∀ᶠ y in mostFrobenii E, (P y).aeval (r y.frob).1 = 0 ∧
+  {P : _ → K[X]} (h₁ : ∀ᶠ y in mostFrobenii E, (P y).aeval (r y.frob).val = 0 ∧
   (P y).IsMonicOfDegree n) (Q : GL N k) κ (he : FreeInts e) (l : ∀ i, e i ∈ Set.range κ) (t : ∀ h :
-  MvPolynomial _ k, (∀ᶠ g in nhds 1, h.aeval (Q.1 * (r g).1.map (algebraMap ..)).uncurry = 0) →
-  h.aeval (diagonal (T ∘ κ) * Q.1.map LaurentPolynomial.C).uncurry = 0) : card N =
-  n ∧ ∀ᶠ y in mostFrobenii E, (r y.frob).1.charpoly = P y := by
+  MvPolynomial _ k, (∀ᶠ g in nhds 1, h.aeval (Q.val * (r g).val.map (algebraMap ..)).uncurry = 0) →
+  h.aeval (diagonal (T ∘ κ) * Q.val.map LaurentPolynomial.C).uncurry = 0) : card N =
+  n ∧ ∀ᶠ y in mostFrobenii E, (r y.frob).val.charpoly = P y := by
   delta uncurry at t
   let φ := (MulSemiringAction.toAlgHom K (Matrix N ..) (toConjAct Q)).comp (ofId K k).mapMatrix
-  have W {m g} {p : K[X]} (o : p ≠ 0) (e : p.aeval (r g).1 = 0) (h : p.natDegree < m) :
+  have W {m g} {p : K[X]} (o : p ≠ 0) (e : p.aeval (r g).val = 0) (h : p.natDegree < m) :
     powMinor (φ _) m = 0 := funext (minors_eq_zero_iff.2 ((·.restrict_scalars' K).mt (by
     exact not_linearIndependent_iff.2 ⟨_, funext (by simpa [aeval_eq_sum_range' h, sum_range]
       using! (congr(φ $e · ·))), ⟨_, h⟩, by simpa⟩)))
   have : e.Injective := fun i j h ↦ Finsupp.basisSingleOne.injective (by apply he 1 <;> simp [*])
-  have Zraw {m} x h a := t (powMinor (mvPolynomialX N N k * (Q⁻¹ * Units.map φ (r x)).1.map C) m a)
+  have Zraw {m} x h a := t (powMinor (mvPolynomialX N N k * (Q⁻¹ * Units.map φ (r x)).val.map C) m
+      a)
     (.mono ((map_mul_right_nhds_one x).le ((isClosed_eq (f := fun g ↦ powMinor (φ (r g)) m) (by
     simp only [ofId, AlgHom.coe_comp, comp_def, AlgHom.mapMatrix_apply, AlgHom.coe_mk,
       MulSemiringAction.toAlgHom_apply, units_smul_def, ofConjAct_toConjAct, coe_units_inv,
@@ -157,42 +159,42 @@ lemma rank_eq_and_charpoly_eq [NeZero n] {E} [Field E] [NumberField E] [Algebra 
   have Z {m} (x : Gal(Ω/E)) (h : closure {g | powMinor (φ (r g)) m = 0} ∈ nhds x)
       (a : Fin m → N × N) :
       powMinor (diagonal (T ∘ κ) *
-        (Units.map φ.toRingHom.toMonoidHom (r x)).1.map LaurentPolynomial.C) m a = 0 := by
-    let M : Matrix N N (LaurentPolynomial k) := diagonal (T ∘ κ) * Q.1.map LaurentPolynomial.C
+        (Units.map φ.toRingHom.toMonoidHom (r x)).val.map LaurentPolynomial.C) m a = 0 := by
+    let M : Matrix N N (LaurentPolynomial k) := diagonal (T ∘ κ) * Q.val.map LaurentPolynomial.C
     let evaluate : MvPolynomial (N × N) k →ₐ[k] LaurentPolynomial k :=
       MvPolynomial.aeval (fun p : N × N ↦ M p.1 p.2)
     let U : GL N k := Units.map φ.toRingHom.toMonoidHom (r x)
     have genericMatrix : evaluate.mapMatrix (mvPolynomialX N N k) = M :=
       mvPolynomialX_mapMatrix_aeval k M
-    have coefficients : evaluate.mapMatrix ((Q⁻¹ * U).1.map MvPolynomial.C) =
-        (Q⁻¹ * U).1.map LaurentPolynomial.C := by
+    have coefficients : evaluate.mapMatrix ((Q⁻¹ * U).val.map MvPolynomial.C) =
+        (Q⁻¹ * U).val.map LaurentPolynomial.C := by
       ext i j
       simp [evaluate]
-    have cancel : Q.1.map LaurentPolynomial.C * (Q⁻¹ * U).1.map LaurentPolynomial.C =
-        U.1.map LaurentPolynomial.C := by
+    have cancel : Q.val.map LaurentPolynomial.C * (Q⁻¹ * U).val.map LaurentPolynomial.C =
+        U.val.map LaurentPolynomial.C := by
       rw [← Matrix.map_mul (f := LaurentPolynomial.C), ← Units.val_mul, mul_inv_cancel_left]
     have evaluated := Zraw x h a
     change evaluate (powMinor (mvPolynomialX N N k *
-      (Q⁻¹ * U).1.map MvPolynomial.C) m a) = 0 at evaluated
+      (Q⁻¹ * U).val.map MvPolynomial.C) m a) = 0 at evaluated
     rw [map_powMinor, map_mul, genericMatrix, coefficients, show M = _ from rfl,
       Matrix.mul_assoc, cancel] at evaluated
     exact evaluated
   have H x := Z x (univ_mem' (dense_of_mostFrobenii (h₁.mono fun g h ↦
-    W h.2.ne_zero h.1 congr($(h.2.1) + 1).le)))
+    W h.2.ne_zero h.1 congr($(h.2.natDegree_eq) + 1).le)))
   choose l L using l
   choose c hc using fun j ↦ ((det_vandermonde_eq_zero_iff.1 (by simpa [det_classical, diagonal_pow,
     flip_def, uncurry] using! (H 1 (Function.diag ∘ cons j l)))).elim (by
     simp [T, forall_fin_succ, AddMonoidAlgebra.single_inj]; grind) : ∃ i, e i = κ j)
   obtain ⟨rfl, hs⟩ := funext hc, (⟨l ·, by grind⟩ : Surjective c)
   have entry (t i j : N) :
-      φ (diagonal (Pi.single t (1 : K))) i j = Q.1 i t * Q.1⁻¹ t j := by
+      φ (diagonal (Pi.single t (1 : K))) i j = Q.val i t * Q.val⁻¹ t j := by
     have mapped : (diagonal (Pi.single t (1 : K))).map (algebraMap K k) =
         diagonal (Pi.single t (1 : k)) := by
       ext u v
       by_cases same : u = v <;> by_cases chosen : u = t <;>
         simp [diagonal_apply, Pi.single_apply, same, chosen]
     have conjugation : φ (diagonal (Pi.single t (1 : K))) =
-        Q.1 * (diagonal (Pi.single t (1 : K))).map (algebraMap K k) * Q⁻¹.1 := rfl
+        Q.val * (diagonal (Pi.single t (1 : K))).map (algebraMap K k) * Q⁻¹.val := rfl
     rw [conjugation, mapped, coe_units_inv, Matrix.mul_apply]
     simp [Matrix.mul_diagonal, Pi.single_apply, mul_ite, ite_mul]
   have injective : Injective c := by
@@ -221,9 +223,9 @@ open Polynomial Units Fintype Matrix Metric Filter Submodule
 /-- Base change ω ∘ N to E of an algebraic Hecke character ω of K₀; its exponent at an embedding
 σ of E is that of ω at σ|K₀. -/
 noncomputable def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) : AlgHeckeChar E :=
-  ⟨(ω.1.1.comp (Units.map (adeleNorm ..)), .ofAdd (ω.1.2.toAdd <| ·.comp (algebraMap ..))),
-  ω.2.1.preimage_of_continuous, fun x ↦ by
-  simp only [MonoidHom.coe_comp, Function.comp_apply, map_adeleNorm_principalIdele, ω.2.2,
+  ⟨(ω.val.1.comp (Units.map (adeleNorm ..)), .ofAdd (ω.val.2.toAdd <| ·.comp (algebraMap ..))),
+  ω.property.1.preimage_of_continuous, fun x ↦ by
+  simp only [MonoidHom.coe_comp, Function.comp_apply, map_adeleNorm_principalIdele, ω.property.2,
     coe_map, _root_.zpow_neg, Finset.prod_inv_distrib, toAdd_ofAdd, _root_.inv_inj]
   convert ← prod_fiberwise (RingHom.comp · (algebraMap ..)) _ with s
   · let := s.toAlgebra
@@ -238,20 +240,20 @@ noncomputable def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K�
 inducing w; jumps shift by −n, eigenvalues t_j c^(−j) become t_j, c = ω(ϖ_w). -/
 lemma exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHeckeChar E) (d : ℕ) {ρ :
   PadicRep _ ℓ} (hρ : Continuous ρ.rep) : ∃ ρ' : PadicRep _ ℓ, Continuous ρ'.rep ∧ ∀ w,
-  (∀ σ, inducedPrime σ = w → ω.1.2.toAdd σ = d) → CharUnramifiedAt ω.1.1 w → let c :=
-    (ω.1.1 (locIdele w (uniformizer w))).1; ∀ {R J q a t}, SphericalClause ρ.rep R J w
+  (∀ σ, inducedPrime σ = w → ω.val.2.toAdd σ = d) → CharUnramifiedAt ω.val.1 w → let c :=
+    (ω.val.1 (locIdele w (uniformizer w))).val; ∀ {R J q a t}, SphericalClause ρ.rep R J w
     (heckePoly q a fun j ↦ ιℓ (t j * c⁻¹ ^ j)) → SphericalClause ρ'.rep R (fun τ ↦
-    (J τ).map (· + -ω.1.2.toAdd τ)) w ((heckePoly q a t).map ιℓ) := by
+    (J τ).map (· + -ω.val.2.toAdd τ)) w ((heckePoly q a t).map ιℓ) := by
   let θ := ω / show IsHeckeOfType 1 _ by simp [IsHeckeOfType, isOpen_iff_nhds].toAlgebraic (m :=
     d) (by tauto)
   let ν := cycCharIn _ Ω ℓ ^ d * θ.avatar
   use ⟨twistByChar ν ρ.rep⟩, .of_coeHom_comp (.smul (by fun_prop) (by fun_prop))
   intro w hd hω c R J q a t h A hA
-  have ⟨x, b, p⟩ := show heckeCoeff θ.1.1 ∅ w = w.q ^ d * c by simp [heckeCoeff, θ, ← two_mul,
+  have ⟨x, b, p⟩ := show heckeCoeff θ.val.1 ∅ w = w.q ^ d * c by simp [heckeCoeff, θ, ← two_mul,
     _root_.zpow_mul, ← Complex.ofReal_pow, field] ▸ (avatarCompatAt_of_type_eq_zero θ
     (by aesop)).sphericalClause_of_unramified (fun _ ↦ by aesop) hA
   refine (local_clauses_twist A (μ := ν) (by tauto)).2.elim fun T ⟨U, V⟩ ↦ (h hA).imp (T · ⟨by
-    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.1, x.2.tate_twist d ?_⟩)
+    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.val, x.2.tate_twist d ?_⟩)
     (.imp (U · fun l γ τ t u ↦ (jump_twist_cyclotomicGp (-d) ?_).subst
     (.trans (by simp [Multiset.count_singleton, θ, IsHeckeOfType.toAlgebraic, ← eq_sub_iff_add_eq])
     (b t _))) fun h s hs ↦ V (c := ιℓ c) ((h s hs).of_dvd ⟨C _,
@@ -282,10 +284,11 @@ lemma exists_rep_span_diagonal {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E]
   (F : Filter (FinPlace E)) J (P : FinPlace E → (PadicAlgCl ℓ)[X]) (h : ∀ τ, ∃ ρ : PadicRep Gal(Ω/E)
   ℓ, Continuous ρ.rep ∧ ∀ᶠ w in F, SphericalClause ρ.rep OccursIn (Set.indicator {τ} J) w (P w)) :
   ∃ b, ∃ r : GalRep ℓ E (Fin b), Continuous r ∧ (∀ v, diagonal v ∈ span (PadicAlgCl ℓ)
-  (.range fun g ↦ (r g).1)) ∧ ∀ᶠ w in F, SphericalClause r OccursIn J w (P w) := by
+  (.range fun g ↦ (r g).val)) ∧ ∀ᶠ w in F, SphericalClause r OccursIn J w (P w) := by
   choose ρ hρ H using h
   choose σ n t using exists_rep_of_pseudo fun _ ↦
-    (· (.toHomUnits (.comp blockDiagonalAlgHom.1.1 (.pi ((Units.coeHom _).comp <| ρ · |>.rep)))))
+    (· (.toHomUnits (.comp blockDiagonalAlgHom.toRingHom.toMonoidHom (.pi ((Units.coeHom _).comp <|
+        ρ · |>.rep)))))
   choose b d _ s f j u a using exists_wedderburn _ (.id _) n.hasSemiprimeSpan
   let f' :=
     (reindexAlgEquiv _ (PadicAlgCl ℓ) (@finSigmaFinEquiv _ d)).toAlgHom.comp blockDiagonalAlgHom
@@ -316,6 +319,6 @@ lemma exists_rep_span_diagonal {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E]
       vecMulVec_mulVec, ← map_mul, ht, ← Finset.sum_mul, ← Pi.single_mul, ← sum_mulVec, ← map_sum,
       sum_piMatrixUnit, hodgeTateMaps.pull] using congr(∑ i, ∑ c, ∑ x, $(h _ (hodgeTateMaps.pull
       (intertwiner f f' fun _ ↦ vecMulVec (f (piMatrixUnit i 0 c) *ᵥ w) (Pi.single x 1)).toLin'
-      (by simp [← a, mul_intertwiner]) ⟨g, hg⟩).2) (f' (piMatrixUnit i c) *ᵥ Pi.single x 1))
+      (by simp [← a, mul_intertwiner]) ⟨g, hg⟩).property) (f' (piMatrixUnit i c) *ᵥ Pi.single x 1))
 
 end GRH

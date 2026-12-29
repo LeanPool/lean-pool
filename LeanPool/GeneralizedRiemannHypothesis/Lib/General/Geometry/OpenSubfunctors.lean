@@ -47,14 +47,14 @@ variable {k} {X Y : CommAlg k ⥤ Type 1} (V : Subfunctor X) {A B : CommAlg k} (
 /-- The subfunctor of affine d-space of vectors whose entries generate the unit ideal: the
 complement of the origin. -/
 def unimodular {d} : Subfunctor (affineSpace k d) :=
-  ⟨fun _ ↦ {v | span (range v.1) = ⊤}, by delta affineSpace; simp_all⟩
+  ⟨fun _ ↦ {v | span (range v.down) = ⊤}, by delta affineSpace; simp_all⟩
 
 /-- The structure map k → A of a k-algebra A. -/
 @[simp] abbrev structureMap : of k k ⟶ A := ofHom (Algebra.ofId ..)
 
 /-- The subfunctor of points x in X(A) whose image in X(K) satisfies P for every map from A to a
 field K. -/
-def fieldLocus : Subfunctor X := ⟨fun _ ↦ {x | ∀ K φ, IsField K.1 → P K (X.map φ x)},
+def fieldLocus : Subfunctor X := ⟨fun _ ↦ {x | ∀ K φ, IsField K.carrier → P K (X.map φ x)},
   by grind [=_ X.map_comp_apply]⟩
 
 /-- For a set s of k-points of X and a k-algebra K, the point x of X(K) is the image of some
@@ -99,7 +99,7 @@ structure EtaleChart where
   point : X R
   /-- The elements defining the étale map from the polynomial ring. -/
   coordinate : Fin d → R
-  etale : (MvPolynomial.aeval (R := k) coordinate).1.Etale
+  etale : (MvPolynomial.aeval (R := k) coordinate).toRingHom.Etale
   injective A : Injective (@X.map R A · point)
   isOpenSub : IsOpenSub (.range (pointMap point))
 
@@ -137,13 +137,13 @@ lemma IsOpenSub.exists_basicOpen (h : IsOpenSub V) x (k : IsField B) (e : X.map 
   φ f ≠ 0 ∧ ∀ B ψ, IsUnit (ψ f) → X.map ψ x ∈ V B := (h A x).elim fun I _ ↦ (not_subset.1
   (by aesop : ¬I ≤ ker φ.hom)).imp (by aesop (add safe [eq_top_of_isUnit_mem, mem_map_of_mem]))
 
-lemma isOpenSub_fieldLocus (h : ∀ A x, ∃ J, ∀ K φ, IsField K.1 →
+lemma isOpenSub_fieldLocus (h : ∀ A x, ∃ J, ∀ K φ, IsField K.carrier →
   (P K (@X.map A K φ x) ↔ ¬J ≤ ker φ.hom)) :
   IsOpenSub (fieldLocus P) := by
   intro A x
   obtain ⟨J, hJ⟩ := h A x
   refine ⟨J, fun B φ ↦ ?_⟩
-  change (∀ K ψ, IsField K.1 → P K (X.map ψ (X.map φ x))) ↔ _
+  change (∀ K ψ, IsField K.carrier → P K (X.map ψ (X.map φ x))) ↔ _
   rw [map_eq_top_iff_fields]
   refine forall_congr' fun K ↦ forall_congr' fun ψ ↦ imp_congr_right fun hK ↦ ?_
   rw [← X.map_comp_apply]
@@ -186,7 +186,7 @@ lemma mem_offDiagonal_of_ne [IsSepFunctor X] (k : IsField A) {x y} (e : x ≠ y)
 /-- Let Θ: C → k-algebras and T ⊂ X∘Θ be such that each field point of X lies in an open O with
 O∘Θ ⊂ T. Then for y in X(Θc) and m maximal in Θc, some f ∉ m has y in T wherever f becomes a
 unit. -/
-lemma isLocallyEverything_of_open_cover {Θ : C ⥤ _} {T} (H : ∀ K, IsField K.1 → ∀ x, ∃ O,
+lemma isLocallyEverything_of_open_cover {Θ : C ⥤ _} {T} (H : ∀ K, IsField K.carrier → ∀ x, ∃ O,
   @IsOpenSub _ _ X O ∧ x ∈ O K ∧ O.whisker Θ ≤ T) : IsLocallyEverything (Θ ⋙ forget₂ ..) T :=
   fun _ y m _ ↦ have := (Quotient.field m).toIsField
   (H _ this _).elim fun _ ⟨o, p, _⟩ ↦ (o.exists_basicOpen (ofHom (mkₐ ..)) y this p).imp (by aesop)
@@ -195,12 +195,13 @@ variable (d X)
 
 /-- X is covered by charts with d étale coordinates: every point of X with values in a k-algebra
 that is a field lies in such a chart. -/
-class IsChartCovered where exists_chart K : IsField K.1 → ∀ x, ∃ a : EtaleChart d X, x ∈ a.locus K
+class IsChartCovered where exists_chart K : IsField K.carrier → ∀ x, ∃ a : EtaleChart d X,
+    x ∈ a.locus K
 
 /-- X is separated and has finitely many charts, each with exactly d étale coordinates, that
 contain every field-valued point. -/
 class HasAtlas extends IsSepFunctor X where
-  exists_finite_charts : ∃ n, ∃ (a : Fin n → EtaleChart d X), ∀ K, IsField K.1 → ∀ x, ∃ i,
+  exists_finite_charts : ∃ n, ∃ (a : Fin n → EtaleChart d X), ∀ K, IsField K.carrier → ∀ x, ∃ i,
     x ∈ (a i).locus K
 
 end GRH

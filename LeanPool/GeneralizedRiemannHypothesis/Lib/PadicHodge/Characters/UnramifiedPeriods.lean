@@ -34,7 +34,7 @@ open Polynomial Finset Ideal Quotient PiTensorProduct Matrix Topology Multiset
 ∏(T − a_i) = 0 and ∏(ST^k − α_i a_i^k) = 0 for all k ≥ 1, then ∏(S − α_i) = 0. -/
 lemma eval₂_eq_zero_of_pos_pow {K A n} [Field K] [Ring A] {g : K →+* A} {α a : Fin n → K}
     (S T : Subring.centralizer (.range g)) (u : (∏ i, (X - C (a i))).eval₂ g T = 0) (o : ∀ i,
-    a i ≠ 0) (h : ∀ k > 0, (∏ i, (X - C (α i * a i ^ k))).eval₂ g (S.1 * T ^ k) = 0) :
+    a i ≠ 0) (h : ∀ k > 0, (∏ i, (X - C (α i * a i ^ k))).eval₂ g (S.val * T ^ k) = 0) :
     (∏ i, (X - C (α i))).eval₂ g S = 0 := by
   let Z := Subring.centralizer (.range g)
   let := (g.codRestrict Z ?_).toAlgebra' ?_
@@ -53,7 +53,7 @@ lemma eval₂_eq_zero_of_pos_pow {K A n} [Field K] [Ring A] {g : K →+* A} {α 
     simp_rw [aeval_eq_sum_range, ← map_pow] at z
     apply_fun lift (.mkPiAlgebraFin ..) ∘ₗ PiTensorProduct.map fun i ↦
       .coprod .id (Algebra.linearMap K Z) ∘ₗ .mulLeft K (S, -α i) ∘ₗ AlgHom.toLinearMap
-      ⟨lift _ (aeval (T, a i)).1 (by
+      ⟨lift _ (aeval (T, a i)).toRingHom (by
         simp [*, q, mem_span_singleton', aeval_prod_apply, eval_prod,
           Finset.prod_eq_zero (mem_univ i)]),
         aeval_C _⟩ at z
@@ -68,7 +68,8 @@ lemma local_clauses_of_retract {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E E' m m'} [
   [Field E'] [EmbeddedNumberField E'] {r : GalRep ℓ E m} {r' : _ →* GL m' _} {A} (c :
   Ω ≃+* Ω) i (hi : ∀ x, c (algebraMap E' Ω (i x)) = algebraMap E Ω x) {φ : _ →* Gal(Ω/E)} (hφ :
   ∀ g x, φ g (c x) = c (g x)) (he : IsOpenEmbedding φ) {S} (hS : S ∈ 𝓝 1) (h : ∀ g ∈ S,
-  (r' g).1 * P = P * (r (φ g)).1) (q : P' * P = 1) : let A' := A.comap c; (IsFiniteTypeAt r' A' →
+  (r' g).val * P = P * (r (φ g)).val) (q : P' * P = 1) : let A' := A.comap c;
+  (IsFiniteTypeAt r' A' →
     IsFiniteTypeAt r A) ∧ (P * P' = 1 → ∀ {R J}, JumpsRelAt r' A' R (J <| ·.comp i) →
     JumpsRelAt r A R J) ∧ ∀ s ∈ S, ∀ {Q}, PolyKillsAt r' A' s Q → PolyKillsAt r A (φ s) Q := by
   have hD {g} : φ g ∈ decompGroup _ A ↔ g ∈ decompGroup _ (A.comap c : ClosurePlace) := by
@@ -87,17 +88,18 @@ lemma local_clauses_of_retract {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E E' m m'} [
     have l : InducesPlace E' _ (e.comp c) (a.toGp.comp (φ.restrict fun _ ↦ hD.2)) :=
       (exists_inducesPlace _ _ (by rfl)).rec fun J l ↦ (J.ext fun g ↦ eq_of_smul_eq_smul
       ((denseRange_emb_padicAlgCl (e.comp c)).eq (by simpa [k, ← hφ] using! l.1.2 g))).subst l
-    let J := OverGp.mk _ ⟨l.2.1.2⟩
-    obtain ⟨H, n, o⟩ := @H ⟨_, l⟩, map_nearOne _ u.1.1.2 J.2,
-      (nearOne_eq_nhds_one l.2.1 ▸ continuousAt_subtype_val.eventually_mem hS).mono (M ·))
-  · simp only [IsPotCrys, ← n, ← isAdmissible_comp_iff _ J.2]
+    let J := OverGp.mk _ ⟨l.2.1.isOpen_range⟩
+    obtain ⟨H, n, o⟩ := @H ⟨_, l⟩, map_nearOne _ u.1.toIsEmbedding.injective J.isOpen_range,
+      (nearOne_eq_nhds_one l.2.1 ▸ continuousAt_subtypeVal.eventually_mem hS).mono (M ·))
+  · simp only [IsPotCrys, ← n, ← isAdmissible_comp_iff _ J.isOpen_range]
     exact .of_jointly_injective le_rfl (by tauto) _ (by tauto) I
   · convert H t
     · aesop
     · rw! [jump, hodgeTateMaps, ← n]
       exact (jump_baseChange (φ := 1) (ρ := decompRep (r.comp φ) _) _ _ _
         (symm ∘' (Pi.basisFun ..).map_apply (toLin'OfInv q p)) o).symm
-  · simp only [IsKilledBy, IsPotCrys, ← n, ← isAdmissible_comp_iff _ J.2, linearFrob, Dpcris,
+  · simp only [IsKilledBy, IsPotCrys, ← n, ← isAdmissible_comp_iff _ J.isOpen_range, linearFrob,
+      Dpcris,
       MonoidHom.coe_comp, Subgroup.coe_subtype, Function.comp_apply, Units.coeHom_apply,
       DistribMulAction.toModuleEnd_apply]
     exact IsKilledBy.of_jointly_injective ‹_› _ (by tauto) I le_rfl (fun _ ↦ @H (hD.1 b) _ d)
@@ -111,9 +113,9 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E m : Type} [Field E] [Algeb
   {r r' : GalRep ℓ E m} {A : ClosurePlace} {μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ}
 
 omit [PadicIso ℓ] in
-private lemma twist_value_one (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1) {g : Gal(Ω/E)}
+private lemma twist_value_one (h : ∀ g, (r' g).val = (μ g).val • (r g).val) {g : Gal(Ω/E)}
     (rOne : r g = 1) (charOne : ((GeneralLinearGroup.scalar (Fin 1)).comp μ) g = 1) : r' g = 1 := by
-  have scalarOne : (μ g).1 = 1 := by simpa [GeneralLinearGroup.ext_iff] using charOne
+  have scalarOne : (μ g).val = 1 := by simpa [GeneralLinearGroup.ext_iff] using charOne
   exact Units.ext (by rw [h, rOne, scalarOne, one_smul])
 
 private noncomputable def characterPairing (ℓ : ℕ) [ThePrime ℓ] (m : Type*) :
@@ -121,7 +123,7 @@ private noncomputable def characterPairing (ℓ : ℕ) [ThePrime ℓ] (m : Type*
   (Algebra.lsmul ℤ_[ℓ] ℤ_[ℓ] (m → PadicAlgCl ℓ)).toLinearMap ∘ₗ LinearMap.proj 0
 
 omit [PadicIso ℓ] in
-private lemma characterPairing_equivariant (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1)
+private lemma characterPairing_equivariant (h : ∀ g, (r' g).val = (μ g).val • (r g).val)
     (g : decompGroup Gal(Ω/E) A) (u : Fin 1 → PadicAlgCl ℓ) (x : m → PadicAlgCl ℓ) :
     characterPairing ℓ m
         (decompRep ((GeneralLinearGroup.scalar (Fin 1)).comp μ) A g u) (decompRep r A g x) =
@@ -131,13 +133,13 @@ private lemma characterPairing_equivariant (h : ∀ g, (r' g).1 = (μ g).1 • (
 omit [PadicIso ℓ] in
 private lemma admissible_character_twist [OverGp (decompGroup Gal(Ω/E) A) ℓ]
     {F : Filter (decompGroup Gal(Ω/E) A)}
-    (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1) (a : IsAdmissible (decompRep r A) F)
+    (h : ∀ g, (r' g).val = (μ g).val • (r g).val) (a : IsAdmissible (decompRep r A) F)
     (b : IsAdmissible (decompRep ((GeneralLinearGroup.scalar (Fin 1)).comp μ) A) F) :
     IsAdmissible (decompRep r' A) F :=
   b.of_bilinear (characterPairing ℓ m) (characterPairing_equivariant h) a
     (fun x ↦ ⟨1 ⊗ₜ x, by simp [characterPairing]⟩)
 
-private lemma jumps_character_twist (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1)
+private lemma jumps_character_twist (h : ∀ g, (r' g).val = (μ g).val • (r g).val)
     {R J} {u : (E →+* ℂ) → ℤ} (a : JumpsRelAt r A R J)
     (b : HasJumpsAt ((GeneralLinearGroup.scalar (Fin 1)).comp μ) A ({u ·})) :
     JumpsRelAt r' A R (fun τ ↦ (J τ).map (· + u τ)) := by
@@ -148,13 +150,13 @@ private lemma jumps_character_twist (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1)
     jump_twist_of_period _ hx ((hf x).mp _)] <;> aesop
 
 omit [PadicIso ℓ] in
-private lemma kills_character_twist (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1)
+private lemma kills_character_twist (h : ∀ g, (r' g).val = (μ g).val • (r g).val)
     {s : Gal(Ω/E)} {Q : (PadicAlgCl ℓ)[X]} {c : PadicAlgCl ℓ}
     (a : PolyKillsAt r A s (Q.comp (C c * X)))
     (b : PolyKillsAt ((GeneralLinearGroup.scalar (Fin 1)).comp μ) A s (X - C c)) :
     PolyKillsAt r' A s Q := by
   refine ⟨fun w ↦ ?_, fun {L} hs k w ↦ ?_⟩
-  · have scalarValue : (μ s).1 = c := by simpa [funext_iff, algebraMap, sub_eq_zero] using b.1 w
+  · have scalarValue : (μ s).val = c := by simpa [funext_iff, algebraMap, sub_eq_zero] using b.1 w
     simpa [h, scalarValue, aeval_comp, Algebra.smul_def] using a.1 w
   · obtain ⟨ar, p⟩ := a.2 w
     obtain ⟨ac, q⟩ := b.2 w
@@ -174,7 +176,7 @@ private lemma kills_character_twist (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1)
 r', and the jump of μ shifts the jumps. If X − c kills s on μ and Q(cX) on r, then Q kills s
 on r'. -/
 lemma local_clauses_twist {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m} [Field E] [Algebra E Ω] [Fintype m]
-  {r r' : GalRep ℓ E m} A {μ} (h : ∀ g, (r' g).1 = (μ g).1 • (r g).1) : let ν :=
+  {r r' : GalRep ℓ E m} A {μ} (h : ∀ g, (r' g).val = (μ g).val • (r g).val) : let ν :=
     ((GeneralLinearGroup.scalar (Fin 1)).comp μ); (IsFiniteTypeAt r A → IsFiniteTypeAt ν A →
     IsFiniteTypeAt r' A) ∧ (IsGoodAt r A → IsGoodAt ν A → IsGoodAt r' A) ∧ (∀ {R J} {u : _ → ℤ},
     JumpsRelAt r A R J → HasJumpsAt ν A ({u ·}) → JumpsRelAt r' A R fun τ ↦ (J τ).map (· + u τ)) ∧
@@ -316,32 +318,34 @@ the jumps of the trivial action, and X − ν(s) kills (s, k) for Weil pairs (j(
 Known result: Characters with finite image on inertia are potentially crystalline of weight 0. -/
 lemma isPotCrys_of_unramified_char [Algebra (PadicAlgCl p) T] [IsScalarTower ℤ_[p] (PadicAlgCl p) T]
   (hj : IsOpenEmbedding 𝒥.toGp) (c : Continuous ν) (hI : ∀ᶠ g in 𝓝 1, IsWeilPair (toGp g) 0 →
-  ν g = 1) {ρ : Γ →* End _ T} (e : ∀ g x, ρ g x = (ν g).1 • x) : IsPotCrys ρ ∧ jump ρ = jump
-  (1 : Γ →* End _ T) ∧ ∀ s k, IsWeilPair (toGp s) k → IsKilledBy ρ s k (X - C (ν s).1) := by
+  ν g = 1) {ρ : Γ →* End _ T} (e : ∀ g x, ρ g x = (ν g).val • x) : IsPotCrys ρ ∧ jump ρ = jump
+  (1 : Γ →* End _ T) ∧ ∀ s k, IsWeilPair (toGp s) k → IsKilledBy ρ s k (X - C (ν s).val) := by
   have ⟨U, hU⟩ := NonarchimedeanGroup.is_nonarchimedean _ (mem_comap'.1 (nearOne_eq_nhds_one hj ▸
     hI.and (Metric.continuous_iff'.1 (Units.continuous_val.comp c) 1 1 one_pos)))
-  have ⟨L, ⟨_, f, n, _⟩, _⟩ := IsLocalGalois.of_finite (U ⊓ ⟨_, 𝒥.2.1⟩)
+  have ⟨L, ⟨_, f, n, _⟩, _⟩ := IsLocalGalois.of_finite (U ⊓ ⟨_, 𝒥.isOpen_range.out⟩)
   obtain ⟨⟨⟨_, u, φ, rfl⟩, hφ⟩, F, -⟩ := L.frobenius_spec
   -- `φ` is a Frobenius of `U`, of degree `f`, and `a ≡ 1` is an `f`-th root of `ν φ`
-  have ⟨a, b, h⟩ : ∃ a, a ^ f = (ν φ).1 ∧ ‖1 - a‖ < 1 := by_contra fun _ ↦ (hU u rfl).2.not_ge (by
+  have ⟨a, b, h⟩ : ∃ a, a ^ f = (ν φ).val ∧ ‖1 - a‖ < 1 := by_contra fun _ ↦ (hU u rfl).2.not_ge (by
     simpa [dist_eq_norm', (right_ne_zero_of_mul (n.1 ▸ index_ne_zero_of_finite)).pos] using
-   pow_le_norm_aeval (X ^ f - C (ν φ).1 :) (ν 1).1 zero_le_one (by simp_all))
+   pow_le_norm_aeval (X ^ f - C (ν φ).val :) (ν 1).val zero_le_one (by simp_all))
   have ⟨O, hO⟩ := (CoeffRing.eventually_mem h.le).exists
   obtain ⟨y, hy, E, W⟩ := exists_unramified_period (1 - ⟨_, hO⟩ : ↑O) (by simpa [O.dvd_iff_norm_le]
     using (exists_pow_lt_of_lt_one (norm_pos_iff.2 (NeZero.ne (p : ↑O))) h).imp (by bound))
-  let Θ γ := productMap ((thetaBPlus.restrictScalars _).comp (toAlgHom _ Ainf _)) (.comp γ O.1.val)
+  let Θ γ := productMap ((thetaBPlus.restrictScalars _).comp (toAlgHom _ Ainf _))
+      (.comp γ O.val.val)
   -- `g⁻¹ • y = ν g * y` on `U`: after `θ` this is a closed condition, true on `φ ^ k` times inertia
-  have K : ∀ᶠ g in nearOne Γ, ∃ o, toGp g • y = 1 ⊗ₜ o * y ∧ o.1 = (ν g⁻¹).1 := ⟨_, U.mem_nhds_one,
+  have K : ∀ᶠ g in nearOne Γ, ∃ o, toGp g • y = 1 ⊗ₜ o * y ∧ o.val = (ν g⁻¹).val :=
+      ⟨_, U.mem_nhds_one,
     fun g _ ↦ (E _).imp fun o h ↦ ⟨h, by simpa [h, Θ, (hy.map _).ne_zero, ← map_inv₀, coe_eq] using
     (hj.isClosed_iff'.1 (isClosed_eq (y.exists_finset.rec (by simp_intro .. [Θ]; fun_prop))
     (by fun_prop) : IsClosed {g | Θ (toAlgHom ..) (toGp g⁻¹ • y) = ν g * Θ (toAlgHom ..) y}) _
     (Set.MapsTo.closure (by rintro _ ⟨⟨k, ⟨_, u, i, rfl⟩, hi⟩, rfl⟩; exact ⟨φ ^ k * i, by simp [↓W
     (toGp (φ ^ k * i))⁻¹ (f * k)
     (by simpa [IsWeilPair, residueCard_padic, ↓n] using! (hφ.pow k).mul_iff.2 hi), Θ,
-    b, (hU u _).1 (inv_mem hi), coe_eq]⟩) continuous_subtype_val (F hφ ⟨toGp g⁻¹, by simpa⟩)))⟩⟩
-  let Φ := Algebra.TensorProduct.map (toAlgHom ℤ_[p] Ainf Bcris) ((toAlgHom _ _ T).comp O.1.val)
+    b, (hU u _).1 (inv_mem hi), coe_eq]⟩) continuous_subtypeVal (F hφ ⟨toGp g⁻¹, by simpa⟩)))⟩⟩
+  let Φ := Algebra.TensorProduct.map (toAlgHom ℤ_[p] Ainf Bcris) ((toAlgHom _ _ T).comp O.val.val)
   have P (m : FrobGal) h g x y : tensorAction _ m (ρ g) (1 ⊗ₜ x * Φ y) =
-    coefEnd _ _ (ν h).1 (1 ⊗ₜ ρ (h⁻¹ *
+    coefEnd _ _ (ν h).val (1 ⊗ₜ ρ (h⁻¹ *
     g) x * Φ (m • y)) := y.exists_finset.rec (by simp_intro .. [Φ, tensorAction, e, Finset.mul_sum])
   have D x : 1 ⊗ₜ x * Φ y ∈ Dpcris ρ := K.mono fun g ⟨o, h, k⟩ ↦ by
     erw [P _ 1, h]; simp [Φ, *, algebraMap_eq_smul_one]

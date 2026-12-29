@@ -71,8 +71,9 @@ lemma diagramWeight_le_by_index {j} (hj : j < D.m) τ i :
   simp [tsub_mul]
   grind [(D.nat_le_of_hasLogBound : (D.n D.m + 2) * D.h ≤ D.h₂ ^ 2)]
 
-lemma norm_map_star_piG_sq : ‖σ (star (D.piG : P.K).1)‖ ^ 2 = D.gProd := by
-  simpa [-RingHom.coe_comp, gProd, sq] using! congr(‖σ.toRingHom.comp (star P.K.val.1) $D.norm_piG‖)
+lemma norm_map_star_piG_sq : ‖σ (star (D.piG : P.K).val)‖ ^ 2 = D.gProd := by
+  simpa [-RingHom.coe_comp, gProd,
+      sq] using! congr(‖σ.toRingHom.comp (star P.K.val.toRingHom) $D.norm_piG‖)
 
 /-- For natural numbers l ≤ r + e, the Stirling term st = `Data.jetSize` satisfies st(l) ≤ st(r)
 + e·(log(r + e + 1) − log(Ω/g)), with Ω = `Parameters.bigOmega` and g = g₀g₁. -/

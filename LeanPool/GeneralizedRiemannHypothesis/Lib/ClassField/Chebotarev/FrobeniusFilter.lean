@@ -37,17 +37,17 @@ lemma chebotarev {K : Type} [Field K] [NumberField K] [Algebra K Ω] {W : Set Ga
   ∃ A : ClosurePlace, IsPlaceOver A v ∧ ∃ σ ∈ W, IsFrob A v.q σ ∧ ∀ τ, IsFrob A v.q τ → τ ∈ W := by
   have ⟨⟨U, _⟩, hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
     (hW.preimage_of_continuous (f := (h.some * ·))) h.some_mem
-  let H := (id ⟨zpowers h.some ⊔ U, isOpen_mono le_sup_right U.2⟩ : OpenSubgroup _).1
-  obtain ⟨⟨χ, c⟩, a, ha⟩ := exists_ker_eq_of_isCyclic ⟨_, H.subgroupOf_isOpen _ U.2⟩
+  let H := (id ⟨zpowers h.some ⊔ U, isOpen_mono le_sup_right U.isOpen'⟩ : OpenSubgroup _).toSubgroup
+  obtain ⟨⟨χ, c⟩, a, ha⟩ := exists_ker_eq_of_isCyclic ⟨_, H.subgroupOf_isOpen _ U.isOpen'⟩
     ((quotientInfEquivProdNormalQuotient ..).isCyclic.1 (isCyclic_of_surjective _ (mk'_surjective
     _))), artinMap_surjective H ⟦⟨_, mem_sup_left (mem_zpowers _)⟩⟧
   have ⟨w, ⟨p, e⟩, r, s⟩ := (((second_inequality _ (continuous_iff_isOpen_ker.1 continuous_artinMap
     χ) (by simp_all [artinMap_principalIdele]) abelianLift_artinMap_adeleNorm).2.2
     a⁻¹).and_eventually (tendsto_place_comap_cofinite (algebraMap K _)
-    ((finite_ramified U.2).and hS.compl_mem_cofinite))).exists
+    ((finite_ramified U.isOpen').and hS.compl_mem_cofinite))).exists
   have ⟨σ, hσ, F⟩ := w.isPlaceOver_placeOver.exists_frob_inv_eq_localArtin (Γ :=
     H) (v_uniformizer w)
-  simp_all only [← (w.below K).1.absNorm_pow_inertiaDeg, Nat.prime_iff, prime_pow_iff,
+  simp_all only [← (w.below K).asIdeal.absNorm_pow_inertiaDeg, Nat.prime_iff, prime_pow_iff,
     div_inv_eq_mul, MonoidHom.mem_ker, MonoidHom.coe_comp, Function.comp_apply, map_mul,
     artinMap_locIdele, w.isPlaceOver_placeOver.artinAt_eq_of_localArtin_eq F, InvMemClass.coe_inv,
     mk_inv, map_inv, abelianLift_mk, inv_mul_eq_one, EmbeddingLike.apply_eq_iff_eq, pow_one]
@@ -101,8 +101,10 @@ attribute [local simp] Set.Nonempty
 lemma mostFrobenii_push {F} [Field F] [EmbeddedNumberField F] {φ} (hφ : IsOpenEmbedding φ) (π :
   FinPlace E → _) {X} (h : X ∈ mostFrobenii E) : ∀ᶠ y in mostFrobenii F, ∀ x, π x.w = y.w →
   φ x.frob = y.frob → x ∈ X := fun V o n ↦
-  by_cases (let ⟨_, _, b, _, d⟩ := h _ (hφ.continuous.1 _ o) ·; ⟨_, by simpa, hφ.isOpenMap _
-    b, by simpa, (d.image π).subset (by grind [hφ.1.2, FrobeniusDatum])⟩) (by simp_all; grind)
+  by_cases (let ⟨_, _, b, _, d⟩ := h _ (hφ.continuous.isOpen_preimage _ o) ·; ⟨_, by
+      simpa, hφ.isOpenMap _
+    b, by simpa, (d.image π).subset (by grind [hφ.toIsEmbedding.injective, FrobeniusDatum])⟩) (by
+    simp_all; grind)
 
 lemma dense_of_mostFrobenii {p} (h : ∀ᶠ x in mostFrobenii E, p x.frob) : Dense (Set.ofPred p) :=
   dense_iff_inter_open.2

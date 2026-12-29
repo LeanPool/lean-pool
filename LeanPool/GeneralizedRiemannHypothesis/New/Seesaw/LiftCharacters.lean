@@ -32,10 +32,12 @@ attribute [-simp] WithZero.inv_exp
 variable {P} (D : Data P) {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
 lemma Data.GaugeLe.restrictToY_of_diag {d : Gf _ _} (hs : ∀ τ, .map (adeleExtension (weightEmbedding
-  ιₚ τ)) d.1 = diagGL (ite ·.isLeft 1 (ite (star (inducedPlace τ) ∈ D.piPlaces) (.mk0 ↑D.N out) 1)))
+  ιₚ τ)) d.val =
+  diagGL (ite ·.isLeft 1 (ite (star (inducedPlace τ) ∈ D.piPlaces) (.mk0 ↑D.N out) 1)))
   {c φ} (h : GaugeLe d c φ) : GaugeLe 1 c (D.restrictToY φ) := fun g ↦
   ((one_mul _).trans_le (h (D.borderU g))).trans' (Eq.trans_le (by
-  erw [mulVec_mulVec, D.branching.2.1 _ _ fun τ ↦ (d.1.map (adeleExtension (weightEmbedding ιₚ
+  erw [mulVec_mulVec, D.branching.property.1 _ _ fun τ ↦
+      (d.val.map (adeleExtension (weightEmbedding ιₚ
     τ))).det⁻¹, smul_mulVec, ← mulVec_mulVec, Units.smul_def, norm_smul, weylGauge_smul]
   on_goal 1 => use congr($(?_) * ‖_ *ᵥ $(funext (by simp [mulVec_eq_sum]))‖)
   on_goal 1 =>
@@ -44,7 +46,7 @@ lemma Data.GaugeLe.restrictToY_of_diag {d : Gf _ _} (hs : ∀ τ, .map (adeleExt
       (weightEmbedding ιₚ τ)).eq_iff (s := ite _ D.N 1) |>.2 (by split <;> simp_all
       [inducedPlace, placeOfEmb_comp_star, ← v_algebraMap_eq_valuation,
       v_algebraMap_eq_intValuation,
-      intValuation_pi, D.isSplitLevel_piPlaces.3, piPlaces])).1⁻¹ ^ D.branchExp τ)
+      intValuation_pi, D.isSplitLevel_piPlaces.v_natCast, piPlaces])).val⁻¹ ^ D.branchExp τ)
   simp [← map_inv, ← ext_iff, borderU, PolyRep.blockScalar, hs _ ▸ map_inv ..])
     (norm_mulVec_le (by simp [IsUltrametricDist.norm_intCast_le_one]) _))
 
@@ -54,8 +56,8 @@ lemma Data.GaugeLe.restrictToY (hp : p ≠ D.N) {c φ} :
     GaugeLe 1 c φ → GaugeLe 1 c (D.restrictToY φ) :=
   restrictToY_of_diag D (by simp [D.notMem_piPlaces_of_ne hp, p_mem_inducedPlace, Units.ext_iff])
 
-lemma Data.weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) φ h : weylNormSq (σ ∘ (D.restrictToY φ).1 h) ≤
-  .exp (D.x ^ 70 - (∑ τ, D.branchExp τ : ℝ) * .log D.N) * weylNormSq (σ ∘ φ.1 (D.borderU h)) := by
+lemma Data.weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) φ h : weylNormSq (σ ∘ (D.restrictToY φ).val h) ≤
+  .exp (D.x ^ 70 - (∑ τ, D.branchExp τ : ℝ) * .log D.N) * weylNormSq (σ ∘ φ.val (D.borderU h)) := by
   have k (τ : D.Φ) := congr(‖weightEmbedding σ τ $D.π_mul_star‖.log)
   erw [weylNormSq_comp_smul]
   simp only [map_mul, coe_star_ringOfIntegers, map_star_complex, RCLike.star_def,
@@ -64,7 +66,7 @@ lemma Data.weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) φ h : weylNormSq (σ 
     norm_inv, norm_prod, norm_zpow, inv_pow, LinearMap.coe_restrict_apply, LinearMap.coe_comp,
     Function.comp_apply, LinearMap.compLeft_apply, LinearMap.funLeft_apply, mulVecBilin_apply,
     Function.comp_def, σ.map_mulVec, Matrix.map_map, map_intCast, ge_iff_le] at *
-  grw [D.branching.2.2.1 _ (sum_mono fun _ ↦ (sum_le_card_nsmul _ _ (D.n D.m * D.h) ?_).trans
+  grw [D.branching.property.2.1 _ (sum_mono fun _ ↦ (sum_le_card_nsmul _ _ (D.n D.m * D.h) ?_).trans
     (mul_le_mul_left (c := D.n D.m) ?_ _)), ← mul_assoc, ← Real.le_exp_of_log_le]
   · simp_all only [RingHom.coe_comp, Function.comp_apply, @starRingEnd_apply D.E,
       map_star_complex, RCLike.star_def, weylNormSq_nonneg]
@@ -114,15 +116,16 @@ noncomputable abbrev Data.nonInducedRep j :=
   Rep.of (X := D.Stage j) ((smoothFormRep ..).comp (D.conjEmbedGL j))
 
 lemma Data.adeleExtension_map_diagN j S τ : .map (adeleExtension (weightEmbedding ιₚ τ))
-  (l.embedGL (diagN (D.InitIndex j) S)).1 = diagGL (ite ·.isLeft 1
+  (l.embedGL (diagN (D.InitIndex j) S)).val = diagGL (ite ·.isLeft 1
   (ite (star (inducedPlace τ) ∈ S) (.mk0 ↑D.N out) 1)) := congr($(atPlace_atSplits star_notMem _
   ⟨_, by simp [nonInducedPlaces, inducedPlace, placeOfEmb_comp_star]⟩).map _).trans
   (by simp [diagN, inducedPlace, placeOfEmb_comp_star, Units.ext_iff]; aesop)
 
 lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum lastBasisVector
-  (atPlaces _ ((D.diagPointN j)⁻¹ * k * D.diagPointN j)).1 ≠ 0 ↔ ∀ w ∈ D.nonInducedPlaces, (∀ b c,
-  v (k.atPlace w b c) ≤ 1) ∧ (star w ∈ D.piPlaces → ∀ b, v (((k⁻¹.atPlace (star w)).1 - 1) (.inr ())
-  b) ≤ exp (-1)) ∧ (w ∈ D.piPlaces → ∀ b, v (((k.atPlace w).1 - 1) (.inr ()) b) ≤ exp (-1)) := by
+  (atPlaces _ ((D.diagPointN j)⁻¹ * k * D.diagPointN j)).val ≠ 0 ↔ ∀ w ∈ D.nonInducedPlaces, (∀ b c,
+  v (k.atPlace w b c) ≤ 1) ∧ (star w ∈ D.piPlaces → ∀ b,
+  v (((k⁻¹.atPlace (star w)).val - 1) (.inr ())
+  b) ≤ exp (-1)) ∧ (w ∈ D.piPlaces → ∀ b, v (((k.atPlace w).val - 1) (.inr ()) b) ≤ exp (-1)) := by
   simp only [lastColDatum, @funext_iff (_ ⊕ _), transpose_apply, Pi.single_apply, Sum.forall,
     reduceCtorEq, ↓reduceIte, ← map_inv, diagN, map_mul, atPlaces_embedGL, Units.val_mul,
     coe_diagGL, Pi.inv_apply, Units.val_inv_eq_inv_val, liftFn_apply, mul_diagonal,
@@ -130,26 +133,31 @@ lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum
     = k.atPlace w b c by tauto, map_inv₀, @forall_comm _ D.nonInducedPlaces, Sum.isLeft_inl,
     Units.val_one, Pi.one_apply, map_one, mul_one, Sum.isLeft_inr, Bool.false_eq_true,
     MulEquiv.val_piUnits_symm_apply, inv_one, one_mul, of_apply, reduction_eq_iff,
-    Pi.zero_apply, ZMod.val_zero, CharP.cast_eq_zero, sub_zero, map_div₀, SetLike.coe_mem, l.3,
+    Pi.zero_apply, ZMod.val_zero, CharP.cast_eq_zero, sub_zero, map_div₀, SetLike.coe_mem,
+    l.v_natCast,
     Int.reduceNeg, exp_pos, div_le_one₀, ZMod.val_one, Nat.cast_one, ← forall_and, dite_eq_ite,
     ne_eq, ite_eq_right_iff, one_ne_zero, imp_false, not_forall, not_and, not_le,
     Subtype.exists, not_exists, not_lt, Subtype.forall', k⁻¹.atPlace_star rfl, inv_inv,
     Matrix.sub_apply, map_apply, Matrix.one_apply, v_conjLoc]
   simp only [exists_prop, ← forall_and]
-  congr! 1; split <;> simp [inv_mul_cancel_of_invertible, *, l.3, inv_mul_le_one₀, mul_right_comm,
-    D.isSplitLevel_piPlaces.1, ((D.isSplitLevel_piPlaces.4 _).1 (l.natCast_mem ..)).resolve_left]
-  · grind [mul_le_one', show exp (-1) ≤ 1 by tauto]
+  congr! 1; split <;> simp [inv_mul_cancel_of_invertible, *, l.v_natCast, inv_mul_le_one₀,
+      mul_right_comm,
+    D.isSplitLevel_piPlaces.star_notMem,
+    ((D.isSplitLevel_piPlaces.natCast_mem_iff _).1 (l.natCast_mem ..)).resolve_left]
+  · grind [mul_le_one, show exp (-1) ≤ 1 by tauto]
   · simp [← v_conjLoc rfl (k.atPlace _ _ _ - 1)]
 
 lemma Data.atPlaces_conj_mem_mirabolic {j} (k : D.columnLevel j) :
-  atPlaces _ ((D.diagPointN j)⁻¹ * k.1 * D.diagPointN j) ∈ l.mirabolic :=
-  have B (k) := (D.lastColDatum_conj_ne_zero_iff _).2 fun w _ ↦ ⟨(mem_Kf_iff.1 (levelOf_le_Kf k.2.1)
-    w).isIntMatrix, (D.mem_columnLevel.1 k⁻¹.2).2 _, (D.mem_columnLevel.1 k.2).2 w⟩
+  atPlaces _ ((D.diagPointN j)⁻¹ * k.val * D.diagPointN j) ∈ l.mirabolic :=
+  have B (k) := (D.lastColDatum_conj_ne_zero_iff _).2 fun w _ ↦
+      ⟨(mem_Kf_iff.1 (levelOf_le_Kf k.property.1)
+    w).isIntMatrix, (D.mem_columnLevel.1 k⁻¹.property).2 _, (D.mem_columnLevel.1 k.property).2 w⟩
   (exists_inclGL_eq (B k) (by simpa [mul_assoc] using! B k⁻¹)).imp (by simp [Units.smul_def, col])
 
 lemma Data.mem_ramified_of_mem_ramifiedColumns {φ} (r : φ ∈ D.ramifiedColumns) :
-  φ.1 ∈ l.ramified (D.nonInducedRep 0) := fun w ↦ by
-  obtain a | a := (D.isSplitLevel_piPlaces.4 _).1 (IsSplitLevel.natCast_mem _ w.2)
+  φ.val ∈ l.ramified (D.nonInducedRep 0) := fun w ↦ by
+  obtain a | a := (D.isSplitLevel_piPlaces.natCast_mem_iff _).1 (IsSplitLevel.natCast_mem _
+      w.property)
   all_goals
     obtain ⟨x, hx, he⟩ := exists_embedGL_scalar_eq_scalarFin (n := D.X 0) w
       ((D.exists_centralGen ⟨_, a⟩).choose_spec.1.imp_right (by aesop))
@@ -163,10 +171,11 @@ lemma Data.fourierOp_mem_column {φ} (r : φ ∈ D.Column) :
   fourierOp (D.nonInducedRep 0) φ ∈ D.Column := fun k ↦ have G := D.atPlaces_conj_mem_mirabolic k
   by refine (mirabolic_fix_fourierOp (π :=
     D.nonInducedRep 0) (smoothFormRep _ _ k) G fun a b e ↦ have := mul_mem e (inv_mem G)
-    Iff.mpr ?_ ((fun B C o ↦ r (⟨D.conjEmbedGL 0 a * k * D.conjEmbedGL 0 b * k.1⁻¹,
+    Iff.mpr ?_ ((fun B C o ↦ r (⟨D.conjEmbedGL 0 a * k * D.conjEmbedGL 0 b * k.val⁻¹,
       D.mem_columnLevel.2 ⟨D.mem_chosenLevel_of_supportedOn l.natCast_mem
       ⟨(mem_Kf_iff_of_supportedOn o).2 fun w h ↦ mem_intGL.2 ⟨(B w h).1, (C w h).1⟩, o⟩, fun w x ↦
-      ((l.4 w).1 (D.isSplitLevel_piPlaces.natCast_mem _ x)).rec (B w · |>.2.2 x) fun y ↦
+      ((l.natCast_mem_iff w).1 (D.isSplitLevel_piPlaces.natCast_mem _ x)).rec (B w · |>.2.2 x)
+          fun y ↦
       star_star w ▸ (C _ y).2.1 (by simpa)⟩⟩ * k)) ((D.lastColDatum_conj_ne_zero_iff _).1
       (lastColDatum_ne_zero ?_)) ((D.lastColDatum_conj_ne_zero_iff (_ * _)⁻¹).1
       (lastColDatum_ne_zero (inv_mem_iff.1 ?_))) ?_)).trans ?_ <;> simp_all [conjEmbedGL,
@@ -186,13 +195,13 @@ lemma Data.exists_indexDvd_fourierOp_pow {P} {D : Data P} [PadicPlace _] (l :=
     choose γ h h' using fun c ↦ exists_mul_mem_integralAbove D.N (c * (D.diagPointN 0 * d b)) (d b)
     use ((IndexDvd.of_det_dvd (det_diagonal.trans (prod_pow_eq_pow_sum ..)).dvd le_rfl).map
       ((Algebra.linearMap
-      ..).compLeft _) le_sup_left le_rfl).comap ⟨⟨fun φ x ↦ φ.1 (stdEmbFin (γ x.1.out) * x.1.out)
+      ..).compLeft _) le_sup_left le_rfl).comap ⟨⟨fun φ x ↦ φ.val (stdEmbFin (γ x.1.out) * x.1.out)
       x.2, by tauto⟩, by tauto⟩ (fun _ H ↦ ⟨(⟨_,
         (weylGauge_le_one_iff _ (by simp_all [mul_assoc])).1 (H.2 _) ·.2⟩), ⟨⟩, rfl⟩)
       fun φ ⟨H, _⟩ ⟨_, ⟨y, _, rfl⟩, e⟩ ↦ ⟨H, fun g ↦ ?_⟩
     obtain ⟨c, _, k, rfl⟩ := exists_eq_map_mul_rep_mul stdEmbFin (D.columnLevel 0) Quotient.out_eq g
     erw [levelSpace_smoothFormRep_apply H, one_smul, mul_assoc, mul_assoc, weylGauge_embFin,
-      ← weylGauge_embFin, ← φ.2.2 (γ c.out), ← weylGauge_mul _ (inv_mem (mul_mem (h' c.out)
+      ← weylGauge_embFin, ← φ.property.2 (γ c.out), ← weylGauge_mul _ (inv_mem (mul_mem (h' c.out)
       (mem_integralAbove_of_inclGL_eq (D.atPlaces_conj_mem_mirabolic k).choose_spec.2))), weylGauge,
       show ιₚ ∘ _ = schur _ (fun _ ↦ diagonal (1 ⊕ᵥ D.N)) *ᵥ (ιₚ <| y ⟨c, ·⟩) by
       ext; simpa [schur_diagonal, prod_pow_eq_pow_sum] using congr(ιₚ ($e (c, _))).symm]
@@ -236,8 +245,9 @@ lemma Data.exists_indexDvd_fourierOp_pow {P} {D : Data P} [PadicPlace _] (l :=
     grw [a]; field_simp; use D.le_of_hasLogBound
 
 lemma Data.charUnramifiedAt_rankTwist_of_N_mem {P} (D : Data P) ϑ j n [Fintype n] w (h :
-  ↑D.N ∈ w.1) : CharUnramifiedAt (rankTwist (D.chainChar ϑ j) n).baseChange.finPart w := by apply
-  AutChar.HasWeight.charUnramifiedAt <;> simp [liftTamePart, not_isChosen_of_N_mem, ϑ.5,
+  ↑D.N ∈ w.asIdeal) : CharUnramifiedAt (rankTwist (D.chainChar ϑ j) n).baseChange.finPart w := by
+  apply
+  AutChar.HasWeight.charUnramifiedAt <;> simp [liftTamePart, not_isChosen_of_N_mem, ϑ.ψ_eq_one,
   (D.levelNorm_mem_and_notMem_of_mem_Q ϑ ∘ .inl).mt, *, TameChar.pow]
 
 /-- For the character ν of lift i and twist ϑ, applying `rankTwist` for X_j and then

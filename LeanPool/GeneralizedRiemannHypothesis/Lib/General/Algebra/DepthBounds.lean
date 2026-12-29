@@ -50,7 +50,7 @@ constant term, s a series, α an exponent.
 Some exponent e with |e| ≤ |α| satisfies |coeff_α(g(f)·s)| ≤ |coeff_α(∏f_i^{e_i}·s)| for
 every series g with integral coefficients. -/
 lemma exists_monomial_max_norm_coeff [Finite X] [Finite I] {f} {h : @HasSubst I X ℂ_[p] _ f} S
-    (e : S = ((substAlgHom h).1.comp (@seriesToCp p ..)).range) s α : ∃ e :
+    (e : S = ((substAlgHom h).toRingHom.comp (@seriesToCp p ..)).range) s α : ∃ e :
     _ →₀ _, e.degree ≤ α.degree ∧ ∀ g ∈ S,
       ‖coeff α (g * s)‖ ≤ ‖coeff α (e.prod (f · ^ ·) * s)‖ := by
   let := Fintype.ofFinite X
@@ -69,7 +69,7 @@ lemma exists_monomial_max_norm_coeff [Finite X] [Finite I] {f} {h : @HasSubst I 
     ← Algebra.smul_def] using! norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun j hj ↦ by
     have upper := maximum j (by
       simpa [truncFinset] using hj)
-    have integral : ‖(g.coeff j).1‖ ≤ (1 : ℝ) := (g.coeff j).2
+    have integral : ‖(g.coeff j).val‖ ≤ (1 : ℝ) := (g.coeff j).property
     have bound := mul_le_mul integral upper (norm_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
     simpa [score, prod_fintype, norm_mul] using bound
 
@@ -92,7 +92,7 @@ z^D in g(∑ c_x z_x) is (∏ c_x^{D_x}) · |D|! · g_{|D|} / ∏ D_x!, with |D|
 and g_n the n-th coefficient of g. -/
 @[simp] lemma coeff_subst_linearSeries : (g.subst (linearSeries c)).coeff D = (∏ x, c x ^ D x) *
     (D.degree ! * g.coeff D.degree) / ∏ x, ↑(D x)! := by
-  simpa [aeval_monomial, prod_fintype, smul_pow, prod_smul, -aeval_eq_bind₁, X_pow_eq_monomial,
+  simpa [aeval_monomial, prod_fintype, smul_pow, prod_smul, X_pow_eq_monomial,
     linSubst, ← monomial_sum_one, ← single_finsetSum, field, Finset.prod_eq_zero_iff,
     degree_eq_sum, mul_comm] using! jet_subst_linearSeries _ (monomial D 1) g
 

@@ -32,11 +32,12 @@ lemma AutChar.HasWeight.of_weight_eq (h : μ.HasWeight e ψ) {e'} : e = e' → �
 /-- Let μ have tame part ψ with ψ trivial at wBar; let x ∈ E_w^×, a local unit if wBar ≠ w, be
 viewed as an idele at w. Then x/xBar has integral finite part, and μ(x/xBar) = ψ_w(x/xBar mod w). -/
 lemma AutChar.HasWeight.exists_baseChange_finPart_locIdele (h : μ.HasWeight e ψ) (h' :
-  ψ (star w) = 1) x (hx : w.IsSplit → v x.1 = 1) : ∃ k, μ.baseChange.finPart (locIdele w x) =
-  ψ w (reduceAt w ⟨(divStar (locFullIdele w x)).1.2, k⟩) := by
-  have f y u : v ((locFullIdele w y).1.2 u) =
-    ite (u = w) (v y.1) 1 := by aesop (add simp locFullIdele)
-  suffices _ from ⟨this, (h.2 _ this).trans (by rw [finprod_eq_single _ w ((and_forall_ne (star
+  ψ (star w) = 1) x (hx : w.IsSplit → v x.val = 1) : ∃ k, μ.baseChange.finPart (locIdele w x) =
+  ψ w (reduceAt w ⟨(divStar (locFullIdele w x)).val.2, k⟩) := by
+  have f y u : v ((locFullIdele w y).val.2 u) =
+    ite (u = w) (v y.val) 1 := by aesop (add simp locFullIdele)
+  suffices _ from ⟨this, (h.apply_eq _ this).trans (by
+      rw [finprod_eq_single _ w ((and_forall_ne (star
     w)).1 ⟨by simp [*, -coe_divStar], ?_⟩)] <;> simp +contextual [reduceAt, locFullIdele, ← map_inv,
       ← one_def])⟩
   simp [mem_Ô, *, ← map_inv]; aesop
@@ -45,7 +46,7 @@ lemma AutChar.HasWeight.exists_baseChange_finPart_locIdele (h : μ.HasWeight e �
 trivial. Then the base change y ↦ μ(y/yBar), at a local unit x placed at w, equals ψ_w(x mod
 w). -/
 lemma AutChar.HasWeight.baseChange_finPart_locIdele (h : μ.HasWeight e ψ) (hw : w.IsSplit) (h' :
-  ψ (star w) = 1) {x} (hx : v x.1 = 1) :
+  ψ (star w) = 1) {x} (hx : v x.val = 1) :
   μ.baseChange.finPart (locIdele w x) = ψ w (IsLocalRing.residue _ ⟨x, hx.le⟩) := by
   simp [↓(h.exists_baseChange_finPart_locIdele ..).2, reduceAt, locFullIdele, ← map_inv, *, symm]
 
@@ -74,7 +75,7 @@ instance _root_.GRH.AutChar.HasWeight.hasWeight_rankTwist [h : μ.HasWeight e ψ
 /-- The base change x ↦ υ(x/xBar) of the restriction of the splitting character υ to U(1)(𝔸)
 equals the Hecke character υ². -/
 @[simp] lemma baseChange_upsilonU1 : upsilonU1.baseChange = υ (E := E) ^ 2 := by
-  ext x : 2; simpa [sq, υ_star] using! congrArg υ.1 (by bound : _ = x / star x)
+  ext x : 2; simpa [sq, υ_star] using! congrArg υ.val (by bound : _ = x / star x)
 
 variable {p} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (x : (𝔸f E)ˣ)
 
@@ -82,12 +83,12 @@ variable {p} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (x : (𝔸f E)ˣ)
 the same valuation at every finite place and (υ(x)|x|^(−1/2))ⁿ = ∏_v Φ_v(yBar), over the
 embeddings Φ_v of the CM type. -/
 lemma exists_chiFin_pow_eq_prod : ∃ n > 0, ∃ y,
-    (∀ w, v ((x ^ n).1 w) = v ((principalIdele y).1 w)) ∧
+    (∀ w, v ((x ^ n).val w) = v ((principalIdele y).val w)) ∧
       chiFin x ^ n = ∏ v, Φ v (starRingEnd E y) := by
   obtain ⟨y, h⟩ := exists_valuation_eq_of_mem_sup (pow_classNumber_mem_principal_sup x)
   refine ⟨classNumber E, classNumber_pos E, y, ?_⟩
   rw [← map_pow, chiFin_congr, ← mul_one (∏ _, _), ← show chiAdelic
-    (y.map toAdele.1) = 1 by simp [upsilon_toAdele, ideleAbs_toAdele]] <;>
+    (y.map toAdele.toMonoidHom) = 1 by simp [upsilon_toAdele, ideleAbs_toAdele]] <;>
       simp only [Units.val_pow_eq_pow_val, finAdele_pow_apply, map_pow, Units.coe_map,
         RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
         IsDedekindDomain.FiniteAdeleRing.algebraMap_apply,
@@ -111,7 +112,7 @@ lemma exists_chiFin_pow_eq_prod : ∃ n > 0, ∃ y,
       Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 ((map_ne_zero (Φ w)).2 (Units.ne_zero y)))
 
 lemma norm_map_chiFin : ‖ι (chiFin x)‖ = ∏ v, ‖adeleExtension (weightEmbedding ι v)
-  x.1‖ := have ⟨_, n, _, h, e⟩ := exists_chiFin_pow_eq_prod x
+  x.val‖ := have ⟨_, n, _, h, e⟩ := exists_chiFin_pow_eq_prod x
   (pow_left_inj₀ (by simp) (by positivity) n.ne').1 (by simp [*, ← prod_pow, ← norm_pow,
     ← map_pow, ← Units.val_pow_eq_pow_val, (norm_adeleExtension_eq_iff ..).2 (h _)])
 
