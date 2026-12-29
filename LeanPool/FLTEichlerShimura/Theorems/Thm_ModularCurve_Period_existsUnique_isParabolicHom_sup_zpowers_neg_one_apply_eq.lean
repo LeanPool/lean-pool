@@ -192,7 +192,8 @@ theorem isParabolicHom_ext : IsParabolicHom (pm Γ) (ext ψ hψ) := by
     rw [← this]; exact hg
 
 theorem unique_ext (φ : Additive (pm Γ) →+ A) (hφ : IsParabolicHom (pm Γ) φ)
-    (hφψ : ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), mem_pm_of_mem Γ γ.property⟩) = ψ (Additive.ofMul γ))
+    (hφψ : ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)),
+        mem_pm_of_mem Γ γ.property⟩) = ψ (Additive.ofMul γ))
       :
     φ = ext ψ hψ := by
   ext x
@@ -225,7 +226,8 @@ theorem solution
     (ψ : Additive Γ →+ A) (hψ : ModularCurve.Period.IsParabolicHom Γ ψ) :
     ∃! φ : Additive ↥(Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) →+ A,
       ModularCurve.Period.IsParabolicHom (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) φ ∧
-        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩) = ψ (Additive.ofMul
+        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩) =
+            ψ (Additive.ofMul
           γ) := by
   refine ⟨ParabolicPlusMinus.ext ψ hψ, ⟨ParabolicPlusMinus.isParabolicHom_ext ψ hψ,
     ParabolicPlusMinus.ext_apply_of_mem ψ hψ⟩, ?_⟩
@@ -248,7 +250,8 @@ theorem ModularCurve.Period.existsUnique_isParabolicHom_sup_zpowers_neg_one_appl
     (ψ : Additive Γ →+ A) (hψ : ModularCurve.Period.IsParabolicHom Γ ψ) :
     ∃! φ : Additive ↥(Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) →+ A,
       ModularCurve.Period.IsParabolicHom (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) φ ∧
-        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩) = ψ (Additive.ofMul
+        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩) =
+            ψ (Additive.ofMul
           γ) :=
   solution Γ A ψ hψ
 

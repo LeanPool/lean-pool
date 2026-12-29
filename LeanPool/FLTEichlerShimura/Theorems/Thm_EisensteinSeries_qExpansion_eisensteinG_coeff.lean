@@ -367,7 +367,8 @@ lemma tsum_cls_neg_eq (b : ZMod N) (c : ℕ) (τ : ℍ) :
   rw [← (clsNegEquiv b).symm.tsum_eq, ← tsum_mul_left]
   refine tsum_congr fun d => ?_
   simp only [clsNegEquiv, Equiv.coe_fn_symm_mk, Int.cast_neg, Int.cast_natCast]
-  rw [show (-(c : ℂ)) * τ + -((d.val : ℤ) : ℂ) = (-1) * ((c : ℂ) * τ + d.val) by ring, mul_pow, mul_inv,
+  rw [show (-(c : ℂ)) * τ + -((d.val : ℤ) : ℂ) = (-1) * ((c : ℂ) * τ + d.val) by ring, mul_pow,
+      mul_inv,
     ← inv_pow, inv_neg, inv_one]
 
 omit [NeZero N] in

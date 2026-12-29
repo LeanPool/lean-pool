@@ -195,8 +195,10 @@ variable [Fact (a₁ < N)]
 
 def fibreMap (n : ℕ) :
     {i : Idx // expo N a₁ i = n} → (Fin (n + 1) × Fin (n + 1)) × Fin 3 := fun i =>
-  ((⟨(i.val.1.1 : ℕ), Nat.lt_succ_of_le (le_trans (fst_le_expo (Fact.out : a₁ < N) i.val) i.property.le)⟩,
-    ⟨(i.val.1.2 : ℕ), Nat.lt_succ_of_le (le_trans (snd_le_expo (Fact.out : a₁ < N) i.val) i.property.le)⟩),
+  ((⟨(i.val.1.1 : ℕ), Nat.lt_succ_of_le (le_trans (fst_le_expo (Fact.out : a₁ <
+      N) i.val) i.property.le)⟩,
+    ⟨(i.val.1.2 : ℕ), Nat.lt_succ_of_le (le_trans (snd_le_expo (Fact.out : a₁ <
+        N) i.val) i.property.le)⟩),
       i.val.2)
 
 theorem fibreMap_injective (n : ℕ) : Function.Injective (fibreMap N a₁ n) := by
@@ -441,7 +443,8 @@ theorem hasSum_cT (τ : ℍ) : HasSum (fun n => cT N a₁ a₂ n * qq N τ ^ n) 
     simp only [comp_apply, Equiv.sigmaFiberEquiv, Equiv.coe_fn_mk, Gt]
     rw [c.property]
   rw [h2]
-  have h3 : cT N a₁ a₂ n * qq N τ ^ n = ∑ c : {i : Idx // expo N a₁ i = n}, coef N a₂ c.val * qq N τ ^
+  have h3 : cT N a₁ a₂ n * qq N τ ^ n = ∑ c : {i : Idx // expo N a₁ i = n}, coef N a₂ c.val *
+      qq N τ ^
     n :=
     by
     rw [cT, Finset.sum_mul]

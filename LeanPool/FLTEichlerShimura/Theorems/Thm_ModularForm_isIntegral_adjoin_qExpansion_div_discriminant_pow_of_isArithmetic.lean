@@ -509,7 +509,8 @@ theorem solution {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic]
     intro q τ
     induction q using Quotient.inductionOn with
     | h r =>
-      rw [quotientFunc_mk, hD'def, PenA.ALG.coe_restrict, slash_action_eqn Dsl _ (inv_mem r.property)]
+      rw [quotientFunc_mk, hD'def, PenA.ALG.coe_restrict,
+          slash_action_eqn Dsl _ (inv_mem r.property)]
   have hnormD : ModularForm.norm 𝒮ℒ D' = ModularForm.mcast (by ring)
       (Dsl.pow (Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ))) := by
     ext τ

@@ -265,7 +265,8 @@ theorem solution
     fun T T' => Iff.rfl
   let f : Quot (fun (T T' : {T : W.toAffine.Point // addOrderOf T = N}) =>
           ∃ γ : VariableChange L, ∃ _ : γ • W = W, ∃ k : ℕ, k.Coprime N ∧
-            HEq T'.val (k • Point.vcInvFun γ W.toAffine T.val)) → {x : ModuliPoint N L // ModuliPoint.j
+            HEq T'.val (k • Point.vcInvFun γ W.toAffine T.val)) → {x : ModuliPoint N L //
+                ModuliPoint.j
               x = W.j} :=
     Quot.lift (fun T => ⟨Quot.mk _ (mkP T), rfl⟩)
       (fun T T' h => Subtype.ext (Quot.sound ((hR T T').mp h)))

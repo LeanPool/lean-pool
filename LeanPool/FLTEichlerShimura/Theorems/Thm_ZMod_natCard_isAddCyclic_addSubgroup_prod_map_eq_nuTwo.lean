@@ -182,7 +182,8 @@ theorem card_pTorsion_le {p : ℕ} (hp : p.Prime) :
   have e : {v : (ZMod n × ZMod n) // p • v = 0} ≃ {x : ZMod n // p • x = 0} × {y : ZMod n // p • y =
     0} :=
     by
-    refine ⟨fun v => (⟨v.val.1, (Prod.mk_inj.mp v.property).1⟩, ⟨v.val.2, (Prod.mk_inj.mp v.property).2⟩),
+    refine ⟨fun v => (⟨v.val.1, (Prod.mk_inj.mp v.property).1⟩, ⟨v.val.2,
+        (Prod.mk_inj.mp v.property).2⟩),
       fun z => ⟨(z.1.val, z.2.val), Prod.ext z.1.property z.2.property⟩, ?_, ?_⟩
     · grind
     · grind
@@ -263,7 +264,8 @@ theorem card_eig_pTorsion_le (τ : (ZMod n × ZMod n) →+ (ZMod n × ZMod n)) (
         simp only [Set.mem_ofPred_eq] at ha ⊢
         rw [map_neg, ha.1, smul_neg, smul_neg, ha.2, neg_zero]; exact ⟨rfl, rfl⟩ }
   have hKp : Nat.card {g : eig τ k // p • g = 0} = Nat.card Kp := by
-    refine Nat.card_congr ⟨fun g => ⟨g.val.val, g.val.property, ?_⟩, fun v => ⟨⟨v.val, v.property.1⟩, ?_⟩, ?_, ?_⟩
+    refine Nat.card_congr ⟨fun g => ⟨g.val.val, g.val.property, ?_⟩, fun v => ⟨⟨v.val,
+        v.property.1⟩, ?_⟩, ?_, ?_⟩
     · exact congrArg Subtype.val g.property
     · exact Subtype.ext v.property.2
     · intro g; rfl
@@ -365,8 +367,10 @@ theorem card_stable_eq_card_roots :
   symm
   refine Nat.card_eq_of_bijective
     (fun k : {k : ZMod n // k * k = s * k - 1} =>
-      (⟨eig τ k.val, (eig_cyclic_card_eq τ s hτ hns k.property).1, (eig_cyclic_card_eq τ s hτ hns k.property).2,
-        map_eig_eq τ s hτ k.val⟩ : {H : AddSubgroup (ZMod n × ZMod n) // IsAddCyclic H ∧ Nat.card H =
+      (⟨eig τ k.val, (eig_cyclic_card_eq τ s hτ hns k.property).1,
+          (eig_cyclic_card_eq τ s hτ hns k.property).2,
+        map_eig_eq τ s hτ k.val⟩ : {H : AddSubgroup (ZMod n × ZMod n) // IsAddCyclic H ∧
+            Nat.card H =
           n ∧ H.map τ = H}))
     ⟨?_, ?_⟩
   · intro k k' h

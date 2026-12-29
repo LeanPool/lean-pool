@@ -214,7 +214,8 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     have hq0 : qExpansion N (∑ w : ↥(↑s : Set (ℍ → ℂ)), g w • P (w : ℍ → ℂ)) = 0 := by
       rw [hsum0, qExpansion_zero_fn]
     rw [qExpansion_finsetSum Finset.univ g (fun w => P (w : ℍ → ℂ))
-      (fun w _ => hPhol _ w.property) (fun w _ => hPper _ w.property) (fun w _ => hPbd _ w.property)] at hq0
+      (fun w _ => hPhol _ w.property) (fun w _ => hPper _ w.property)
+          (fun w _ => hPbd _ w.property)] at hq0
     have h2 := congrArg (fun S => PowerSeries.coeff n S) hq0
     simpa [PowerSeries.coeff_smul, smul_eq_mul] using h2
   have hlift : ∀ (a : ↥(↑s : Set (ℍ → ℂ)) → ↥K),
@@ -222,7 +223,8 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     intro a ha
     have hq0 : qExpansion N (∑ w : ↥(↑s : Set (ℍ → ℂ)), ((a w : ℂ)) • P (w : ℍ → ℂ)) = 0 := by
       rw [qExpansion_finsetSum Finset.univ (fun w => ((a w : ℂ))) (fun w => P (w : ℍ → ℂ))
-        (fun w _ => hPhol _ w.property) (fun w _ => hPper _ w.property) (fun w _ => hPbd _ w.property)]
+        (fun w _ => hPhol _ w.property) (fun w _ => hPper _ w.property)
+            (fun w _ => hPbd _ w.property)]
       ext n
       simp only [map_sum, PowerSeries.coeff_smul, smul_eq_mul, map_zero]
       have h1 := congrArg (fun x : ↥K => (x : ℂ)) (ha n)
