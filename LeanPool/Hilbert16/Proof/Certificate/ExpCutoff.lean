@@ -40,7 +40,7 @@ Let e = Real.exp 1. The Mathlib theorem `Real.exp_one_gt_two` gives 2 < e.
 For every positive natural n, 2^n < e^n: the n = 1 case is this inequality;
 the induction step is 2^(n+1) = 2^n*2 < e^n*2 < e^n*e = e^(n+1),
 using positivity of 2 and e^n. At n = 960 this gives s < e^960.
-Mathlib's `Real.exp_nat_mul`, at real argument 1 and natural multiplier 960,
+Mathlib's `Real.exp_natCast_mul`, at real argument 1 and natural multiplier 960,
 identifies e^960 with exp(960). Hence 0 < s < exp(960).
 
 Write B = exp(960). Since s and B are positive, 1/B < 1/s: multiply this

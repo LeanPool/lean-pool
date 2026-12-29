@@ -25,6 +25,45 @@ open scoped Topology ContDiff
 namespace Hilbert16.SeparatrixGap
 open Hilbert16Target (Plane)
 
+private theorem signed_opposite_eigenvector {F : Plane → Plane} {a : Plane} {ε lam : ℝ}
+    (hε : ε * ε = 1) (hF : DifferentiableAt ℝ F a) (hpositive : 0 < ε * lam)
+    (h : ∃ (r : ℝ) (w : Plane), lam * r < 0 ∧ w ≠ 0 ∧ fderiv ℝ F a w = r • w) :
+    ∃ (r : ℝ) (w : Plane), r < 0 ∧ w ≠ 0 ∧ fderiv ℝ (fun z ↦ ε • F z) a w = r • w := by
+  obtain ⟨r, w, hr, hw, heig⟩ := h
+  have hprod : (ε * lam) * (ε * r) < 0 := by
+    calc
+      (ε * lam) * (ε * r) = (ε * ε) * (lam * r) := by ring
+      _ < 0 := by simpa only [hε, one_mul] using hr
+  refine ⟨ε * r, w, (by nlinarith), hw, ?_⟩
+  rw [fderiv_fun_const_smul hF]
+  simp only [smul_apply, heig, smul_smul]
+
+private theorem exists_separating_radii (S : SignedSection) {a : Plane} {R : ℝ} (hR : 0 < R)
+    (hSa : S.parametrization 0 ≠ a) :
+    ∃ r δ : ℝ, 0 < r ∧ r ≤ R ∧ 0 < δ ∧ δ < S.radius ∧
+      Disjoint (Metric.ball a r) (S.parametrization '' Icc (-δ) δ) := by
+  have hS0 : (0 : ℝ) ∈ Ioo (-S.radius) S.radius :=
+    ⟨neg_neg_of_pos S.radius_pos, S.radius_pos⟩
+  let r := min R (dist (S.parametrization 0) a / 2)
+  have hr : 0 < r := lt_min hR (half_pos (dist_pos.mpr hSa))
+  have hrSa : r < dist (S.parametrization 0) a :=
+    lt_of_le_of_lt (min_le_right _ _) (half_lt_self (dist_pos.mpr hSa))
+  have hSc : ContinuousAt S.parametrization 0 :=
+    S.parametrization_smooth.continuousOn.continuousAt (isOpen_Ioo.mem_nhds hS0)
+  obtain ⟨D, hD, hDavoid⟩ := Metric.eventually_nhds_iff.mp
+    ((hSc.dist (continuousAt_const (y := a))).eventually (Ioi_mem_nhds hrSa))
+  let δ := min D S.radius / 2
+  have hδ : 0 < δ := half_pos (lt_min hD S.radius_pos)
+  have hδD : δ < D := (half_lt_self (lt_min hD S.radius_pos)).trans_le (min_le_left _ _)
+  have hδS : δ < S.radius :=
+    (half_lt_self (lt_min hD S.radius_pos)).trans_le (min_le_right _ _)
+  refine ⟨r, δ, hr, min_le_left _ _, hδ, hδS, Set.disjoint_left.mpr ?_⟩
+  rintro z hz ⟨s, hs, rfl⟩
+  have hsD : dist s 0 < D := by
+    rw [Real.dist_eq, sub_zero]
+    exact (abs_le.mpr hs).trans_lt hδD
+  exact (not_lt_of_ge (hDavoid hsD).le) hz
+
 /-- Smooth local seeds on one signed saddle half-branch, before finite transport.
 Source: literature/source/Hilbert16_PowerLowerBound_Proof.tex, §2.2 lines 205–213,
 §2.3 lines 232–250, §2.4 lines 265–267; PROOF_ROUTE Section 2 items 3–4.
@@ -107,15 +146,8 @@ theorem signedSaddleLocalSeeds
     rw [show X q = fun z ↦ ε • V q z from rfl, fderiv_fun_const_smul (hdV q hq)]
     simp only [smul_apply, heigenvector q hq, smul_smul]
   have hXopposite (q : Q) (hq : q ∈ U) : ∃ (r : ℝ) (w : Plane),
-      r < 0 ∧ w ≠ 0 ∧ fderiv ℝ (X q) a w = r • w := by
-    obtain ⟨r, w, hr, hw, heig⟩ := hopposite q hq
-    have hprod : (ε * rate q) * (ε * r) < 0 := by
-      calc
-        (ε * rate q) * (ε * r) = (ε * ε) * (rate q * r) := by ring
-        _ < 0 := by simpa only [hεsq, one_mul] using hr
-    refine ⟨ε * r, w, (by nlinarith [hpositive q hq]), hw, ?_⟩
-    rw [show X q = fun z ↦ ε • V q z from rfl, fderiv_fun_const_smul (hdV q hq)]
-    simp only [smul_apply, heig, smul_smul]
+      r < 0 ∧ w ≠ 0 ∧ fderiv ℝ (X q) a w = r • w :=
+    signed_opposite_eigenvector hεsq (hdV q hq) (hpositive q hq) (hopposite q hq)
   obtain ⟨W₀, d, c, k, H, hchart⟩ := parameterOrientedSaddleChart U hU hzero Ω hΩ
     X hX a hend hXe ray hunit (fun q ↦ ε * rate q)
     (continuousOn_const.mul hrate) hpositive hXeigen hXopposite
@@ -123,8 +155,6 @@ theorem signedSaddleLocalSeeds
   obtain ⟨hW₀, h0W₀, hW₀U, hd, hc, hsource, hH, hder, hpaths, hbackward⟩ := hchart
   let B := Ioo (-d) d ×ˢ Ioo (-d) d
   have hB0 : (0 : ℝ × ℝ) ∈ B := ⟨⟨by simpa using hd, hd⟩, ⟨by simpa using hd, hd⟩⟩
-  have hS0 : (0 : ℝ) ∈ Ioo (-S.radius) S.radius :=
-    ⟨neg_neg_of_pos S.radius_pos, S.radius_pos⟩
   have hSa : S.parametrization 0 ≠ a := by
     rw [hcenter]
     intro heq
@@ -132,27 +162,7 @@ theorem signedSaddleLocalSeeds
   -- Openness supplies a common ball in the physical domain. Continuity of the
   -- section separates an entire closed central patch from a smaller ball.
   obtain ⟨R, hR, hRΩ⟩ := Metric.mem_nhds_iff.mp (hΩ.mem_nhds (hend 0 hzero))
-  let r := min R (dist (S.parametrization 0) a / 2)
-  have hr : 0 < r := lt_min hR (half_pos (dist_pos.mpr hSa))
-  have hrR : r ≤ R := min_le_left _ _
-  have hrSa : r < dist (S.parametrization 0) a :=
-    lt_of_le_of_lt (min_le_right _ _) (half_lt_self (dist_pos.mpr hSa))
-  have hSc : ContinuousAt S.parametrization 0 :=
-    S.parametrization_smooth.continuousOn.continuousAt (isOpen_Ioo.mem_nhds hS0)
-  obtain ⟨D, hD, hDavoid⟩ := Metric.eventually_nhds_iff.mp
-    ((hSc.dist (continuousAt_const (y := a))).eventually (Ioi_mem_nhds hrSa))
-  let δ := min D S.radius / 2
-  have hδ : 0 < δ := half_pos (lt_min hD S.radius_pos)
-  have hδD : δ < D := (half_lt_self (lt_min hD S.radius_pos)).trans_le (min_le_left _ _)
-  have hδS : δ < S.radius :=
-    (half_lt_self (lt_min hD S.radius_pos)).trans_le (min_le_right _ _)
-  have hdisjoint : Disjoint (Metric.ball a r) (S.parametrization '' Icc (-δ) δ) := by
-    apply Set.disjoint_left.mpr
-    rintro z hz ⟨s, hs, rfl⟩
-    have hsD : dist s 0 < D := by
-      rw [Real.dist_eq, sub_zero]
-      exact (abs_le.mpr hs).trans_lt hδD
-    exact (not_lt_of_ge (hDavoid hsD).le) hz
+  obtain ⟨r, δ, hr, hrR, hδ, hδS, hdisjoint⟩ := exists_separating_radii S hR hSa
   -- A product neighborhood of (0,0) makes a common short axis segment fit in
   -- the physical ball. No uniform bound over an infinite-time parameter path is used.
   have hHcont : ContinuousAt (fun p : Q × (ℝ × ℝ) ↦ H p.1 p.2) (0, 0) :=
@@ -254,8 +264,7 @@ theorem signedSaddleLocalSeeds
   have hseed := hA' (-T) htA'
   let x := v (-T)
   have hx : 0 < x := hseed.2.1
-  have hxd : x < d := (lt_min_iff.mp hseed.2.2).1
-  have hxρ : x < ρ := (lt_min_iff.mp hseed.2.2).2
+  obtain ⟨hxd, hxρ⟩ : x < d ∧ x < ρ := lt_min_iff.mp hseed.2.2
   let b : Q → Plane := fun q ↦ H q (0, x)
   have hb : ContDiffOn ℝ ∞ b W := hH.comp
     (contDiff_id.prodMk contDiff_const).contDiffOn (fun q hq ↦

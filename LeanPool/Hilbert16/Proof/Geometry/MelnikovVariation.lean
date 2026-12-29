@@ -50,6 +50,14 @@ namespace Hilbert16.Melnikov
 open Hilbert16Target (Plane fieldValue)
 open HostSourceFamily
 
+private theorem hasDerivAt_along_line {I : Type*} [Fintype I] {g : (I → ℝ) → ℝ}
+    (hg : DifferentiableAt ℝ g 0) (w : I → ℝ) :
+    HasDerivAt (fun u : ℝ ↦ g (u • w)) (fderiv ℝ g 0 w) 0 := by
+  have hf : HasFDerivAt g (fderiv ℝ g 0) ((0 : ℝ) • w) := by
+    simpa only [zero_smul] using hg.hasFDerivAt
+  simpa only [Function.comp_def, one_smul] using! hf.comp_hasDerivAt 0
+    ((hasDerivAt_id (0 : ℝ)).smul_const w)
+
 /-- The source separatrix-gap derivative is the signed Melnikov integral, with a finite
 positive edge measure and the source endpoint powers, for every fixed finite `T ≥ 0`.
 
@@ -309,12 +317,7 @@ theorem melnikovVariation {s : ℕ} (d : HostSourceFamily.Data s)
       have hdiff := (hg.contDiffAt ((C e).parameters_open.mem_nhds
         (C e).zero_mem)).differentiableAt (by simp)
       have hdir : HasDerivAt (fun u : ℝ ↦ (C e).gap (u • Pi.single b (1 : ℝ)))
-          (fderiv ℝ (C e).gap 0 (Pi.single b 1)) 0 := by
-        have hf : HasFDerivAt (C e).gap (fderiv ℝ (C e).gap 0)
-            ((0 : ℝ) • (Pi.single b 1 : Edge s → ℝ)) := by
-          simpa only [zero_smul] using hdiff.hasFDerivAt
-        simpa only [Function.comp_def, one_smul] using! hf.comp_hasDerivAt 0
-          ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single b (1 : ℝ) : Edge s → ℝ))
+          (fderiv ℝ (C e).gap 0 (Pi.single b 1)) 0 := hasDerivAt_along_line hdiff _
       refine ⟨hBi, hPi, ?_, hderiv b, ?_⟩
       · simpa only [hderiv b] using hdir
       · rw [hderiv b]

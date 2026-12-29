@@ -149,7 +149,8 @@ theorem worstDisk_eq_linear_image : AffineRigidity := by
   let L : (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ) :=
     Matrix.toLinearEquiv' M (M.invertibleOfIsUnitDet hdetM)
   have hL : ∀ x, L x = M *ᵥ x := fun x ↦ by
-    rw [← LinearEquiv.coe_coe, Matrix.toLinearEquiv'_apply, Matrix.toLin'_apply]
+    rw [← LinearEquiv.coe_toLinearMap, Matrix.toLinearEquiv'_apply, Matrix.toLin'_apply',
+      Matrix.mulVecLin_apply]
   let Lc : (Fin 2 → ℝ) ≃L[ℝ] (Fin 2 → ℝ) := L.toContinuousLinearEquiv
   have hLc : ∀ x, Lc x = M *ᵥ x := hL
   /- The frontiers agree. -/

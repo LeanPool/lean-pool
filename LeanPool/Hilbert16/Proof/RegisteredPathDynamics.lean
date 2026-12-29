@@ -95,6 +95,88 @@ private theorem group_velocity_coefficients
     congr 1
     simp [ite_mul, Finset.sum_ite_eq]
 
+private theorem conjugate_flow_derivative (m : ℕ) (hm : 1 ≤ m) (B : OpenPartialHomeomorph ℝ ℝ)
+    (d a : ℝ) (y : ℝ → ℝ) (hy : y 0 ∈ B.source) (hpositive : 0 < B (y 0))
+    (hder : 0 < deriv (fun z ↦ B z) (y 0))
+    (hb : HasDerivAt (fun z ↦ B z) (deriv (fun z ↦ B z) (y 0)) (y 0)) (hd : HasDerivAt y a 0) :
+    HasDerivAt (fun η ↦ B.symm ((ExactPowerFlows.word m (-d) η).eval (B (y η))))
+      (a - d * (Real.rpow (B (y 0)) (-(m : ℝ)) / deriv (fun z ↦ B z) (y 0))) 0 := by
+  obtain ⟨_, hscalar, _, _⟩ := ExactPowerFlows.exact_power_flows m hm
+  have hi := B.hasDerivAt_symm (B.map_source hy) (ne_of_gt hder)
+    (by simpa only [B.left_inv hy] using hb)
+  have hp := (hscalar (-d)).2.2.2 (fun η ↦ B (y η))
+    (deriv (fun z ↦ B z) (y 0) * a) hpositive (hb.comp 0 hd)
+  have hpzero : (ExactPowerFlows.word m (-d) 0).eval (B (y 0)) = B (y 0) :=
+    ((hscalar (-d)).2.2.1 _ hpositive).1
+  have hi' : HasDerivAt (fun z ↦ B.symm z) (deriv (fun z ↦ B z) (y 0))⁻¹
+      ((ExactPowerFlows.word m (-d) 0).eval (B (y 0))) := by
+    rw [hpzero]; exact hi
+  have h := hi'.comp 0 hp
+  convert h using 1 <;> try rfl
+  field_simp [ne_of_gt hder]
+  ring
+
+private theorem conjugate_flow_zero_coefficient (m : ℕ) (hm : 1 ≤ m)
+    (B : OpenPartialHomeomorph ℝ ℝ) (η : ℝ) {x : ℝ} (hx : x ∈ B.source) (hpositive : 0 < B x) :
+    B.symm ((ExactPowerFlows.word m 0 η).eval (B x)) = x := by
+  obtain ⟨hformula, hscalar, _, _⟩ := ExactPowerFlows.exact_power_flows m hm
+  have he₁ := (hformula 0 η).2.2.1 (B x)
+  have he₂ := (hformula 0 0).2.2.1 (B x)
+  have he : (ExactPowerFlows.word m 0 η).eval (B x) = B x :=
+    (he₁.trans (by simpa using he₂.symm)).trans ((hscalar 0).2.2.1 _ hpositive).1
+  rw [he, B.left_inv hx]
+
+private theorem conjugate_flow_zero_time (m : ℕ) (hm : 1 ≤ m)
+    (B : OpenPartialHomeomorph ℝ ℝ) (d : ℝ) {x : ℝ} (hx : x ∈ B.source) (hpositive : 0 < B x) :
+    B.symm ((ExactPowerFlows.word m d 0).eval (B x)) = x := by
+  obtain ⟨_, hscalar, _, _⟩ := ExactPowerFlows.exact_power_flows m hm
+  have h : (ExactPowerFlows.word m d 0).eval (B x) = B x := ((hscalar d).2.2.1 _ hpositive).1
+  rw [h, B.left_inv hx]
+
+private theorem conjugate_flow_compose (m : ℕ) (hm : 1 ≤ m) (B : OpenPartialHomeomorph ℝ ℝ)
+    {d₁ d₂ η x : ℝ} (h₁ : B x ∈ ExactPowerFlows.domain m (-d₁) η)
+    (htarget : (ExactPowerFlows.word m (-d₁) η).eval (B x) ∈ B.target)
+    (h₂ : B x ∈ ExactPowerFlows.domain m (-(d₁ + d₂)) η) :
+    B.symm ((ExactPowerFlows.word m (-d₂) η).eval
+        (B (B.symm ((ExactPowerFlows.word m (-d₁) η).eval (B x))))) =
+      B.symm ((ExactPowerFlows.word m (-(d₁ + d₂)) η).eval (B x)) := by
+  obtain ⟨_, _, hgroupLaw, _⟩ := ExactPowerFlows.exact_power_flows m hm
+  have hsum : -d₁ + -d₂ = -(d₁ + d₂) := by ring
+  have hh := (hgroupLaw (-d₁) (-d₂) η (B x) h₁ (by simpa only [hsum] using h₂)).2
+  rw [B.right_inv htarget]
+  exact congrArg (fun z ↦ B.symm z) (by simpa only [hsum] using hh)
+
+private theorem fold_tendsto_at_zero {ι : Type*} (F : ι → ℝ → ℝ → ℝ → ℝ) (x : ℝ)
+    (hzero : ∀ r d, F r d 0 x = x)
+    (hcontinuous : ∀ r d, ContinuousAt (fun q : ℝ × ℝ ↦ F r d q.1 q.2) (0, x))
+    (a : List (ι × ℝ)) :
+    a.foldl (fun y step ↦ F step.1 step.2 0 y) x = x ∧
+    ContinuousAt
+      (fun q : ℝ × ℝ ↦ a.foldl (fun y step ↦ F step.1 step.2 q.1 y) q.2) (0, x) := by
+  induction a using List.reverseRecOn with
+  | nil => exact ⟨rfl, continuousAt_snd⟩
+  | append_singleton a t ih =>
+    refine ⟨by simp [List.foldl_append, ih.1, hzero], ?_⟩
+    have he := (hcontinuous t.1 t.2).comp_of_eq
+      (f := fun q : ℝ × ℝ ↦ (q.1, a.foldl (fun y step ↦ F step.1 step.2 q.1 y) q.2))
+      (continuousAt_fst.prodMk ih.2) (by rw [ih.1])
+    simpa only [List.foldl_append, List.foldl_cons, List.foldl_nil, Function.comp_def] using he
+
+private theorem take_two_block_path {α : Type*} (N : ℕ) (f g : ℕ → α) (u w : α) :
+    let s := (List.range N).map f ++ [u, w] ++ (List.range N).map g
+    (∀ j ≤ N, s.take j = (List.range j).map f) ∧
+    s.take (N + 1) = (List.range N).map f ++ [u] ∧
+    ∀ k ≤ N, s.take (N + 2 + k) =
+      (List.range N).map f ++ [u, w] ++ (List.range k).map g := by
+  intro s
+  refine ⟨fun j hj ↦ ?_, ?_, fun k hk ↦ ?_⟩
+  · simp [s, List.take_append, ← List.map_take, List.take_range,
+      Nat.min_eq_left hj, Nat.sub_eq_zero_of_le hj]
+  · simp [s, List.take_append, ← List.map_take, List.take_range]
+  · dsimp [s]
+    rw [List.take_append, List.take_of_length_le (by simp)]
+    simp [← List.map_take, List.take_range, Nat.min_eq_left hk]
+
 /-- Dynamics of the source's finite three-block path, including local folding.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §3.3, lines 330–348
@@ -196,32 +278,13 @@ theorem path_dynamics (N : ℕ) (hN : 1 ≤ N) (b c : ℕ → ℝ) (δ : ℝ) :
       ((hB r).2.2.1.contDiffAt (hUopen.mem_nhds hx)).differentiableAt_one.hasDerivAt
     have hχd {x : ℝ} (hx : x ∈ U) : HasDerivAt (fun y ↦ χ y) (deriv (fun y ↦ χ y) x) x :=
       (hχdiff.contDiffAt (hUopen.mem_nhds hx)).differentiableAt_one.hasDerivAt
-    obtain ⟨hformula, hscalar, hgroupLaw, _⟩ := ExactPowerFlows.exact_power_flows m hm
-    have hzero (r : Fin 3) (d : ℝ) {x : ℝ} (hx : x ∈ U) : F r d 0 x = x := by
-      change (B r).symm (Ψ (-d) 0 (B r x)) = x
-      have hz : Ψ (-d) 0 (B r x) = B r x :=
-        ((hscalar (-d)).2.2.1 _ (hBpos r hx)).1
-      rw [hz]
-      exact (B r).left_inv (hsource r hx)
+    have hzero (r : Fin 3) (d : ℝ) {x : ℝ} (hx : x ∈ U) : F r d 0 x = x :=
+      conjugate_flow_zero_time m hm (B r) (-d) (hsource r hx) (hBpos r hx)
     have hmove (r : Fin 3) (d : ℝ) (y : ℝ → ℝ) (a : ℝ)
         (hy : y 0 ∈ U) (hd : HasDerivAt y a 0) :
-        HasDerivAt (fun η ↦ F r d η (y η)) (a - d * v r (y 0)) 0 := by
-      have hb := hBder r hy
-      have hi := (B r).hasDerivAt_symm ((B r).map_source (hsource r hy))
-        (ne_of_gt ((hB r).2.2.2.2 _ hy))
-        (by simpa only [(B r).left_inv (hsource r hy)] using hb)
-      have hp := (hscalar (-d)).2.2.2 (fun η ↦ B r (y η))
-        (deriv (fun z ↦ B r z) (y 0) * a) (hBpos r hy) (hb.comp 0 hd)
-      have hpzero : Ψ (-d) 0 (B r (y 0)) = B r (y 0) :=
-        ((hscalar (-d)).2.2.1 _ (hBpos r hy)).1
-      have hi' : HasDerivAt (fun z ↦ (B r).symm z)
-          (deriv (fun z ↦ B r z) (y 0))⁻¹ (Ψ (-d) 0 (B r (y 0))) := by
-        rw [hpzero]; exact hi
-      have h := hi'.comp 0 hp
-      convert h using 1 <;> try rfl
-      dsimp [v]
-      field_simp [ne_of_gt ((hB r).2.2.2.2 _ hy)]
-      ring
+        HasDerivAt (fun η ↦ F r d η (y η)) (a - d * v r (y 0)) 0 :=
+      conjugate_flow_derivative m hm (B r) d a y (hsource r hy) (hBpos r hy)
+        ((hB r).2.2.2.2 _ hy) (hBder r hy) hd
     have hrun (a : List (Fin 3 × ℝ)) {x : ℝ} (hx : x ∈ U) :
         run 0 a x = x ∧ HasDerivAt (fun η ↦ run η a x)
           (-((a.map (fun t ↦ t.2 * v t.1 x)).sum)) 0 := by
@@ -238,39 +301,20 @@ theorem path_dynamics (N : ℕ) (hN : 1 ≤ N) (b c : ℕ → ℝ) (δ : ℝ) :
         simpa [run, List.foldl_append, ih.1, sub_eq_add_neg, neg_add, add_comm] using hd
     have hχleft {x : ℝ} (hx : x ∈ U) : χ.symm (χ x) = x :=
       χ.left_inv (hχU.symm ▸ hx)
-    have hscalarzero (κ : ℝ) {x : ℝ} (hx : 0 < x) : Ψ κ 0 x = x :=
-      ((hscalar κ).2.2.1 x hx).1
     have hcoefzero (r : Fin 3) (η : ℝ) {x : ℝ} (hx : x ∈ U) : F r 0 η x = x := by
-      have he : Ψ 0 η (B r x) = Ψ 0 0 (B r x) := by
-        have he₁ := (hformula 0 η).2.2.1 (B r x)
-        have he₂ := (hformula 0 0).2.2.1 (B r x)
-        exact he₁.trans (by simpa using he₂.symm)
-      simpa only [F, neg_zero, he, hscalarzero 0 (hBpos r hx)] using
-        (B r).left_inv (hsource r hx)
+      simpa only [F, neg_zero] using
+        conjugate_flow_zero_coefficient m hm (B r) η (hsource r hx) (hBpos r hx)
     have hcompose (r : Fin 3) (d₁ d₂ η x : ℝ)
         (h₁ : Allowed r d₁ η x) (h₂ : Allowed r (d₁ + d₂) η x) :
-        F r d₂ η (F r d₁ η x) = F r (d₁ + d₂) η x := by
-      have hsum : -d₁ + -d₂ = -(d₁ + d₂) := by ring
-      have hh := (hgroupLaw (-d₁) (-d₂) η (B r x) h₁.2.1
-        (by simpa only [hsum] using h₂.2.1)).2
-      change (B r).symm (Ψ (-d₂) η (B r ((B r).symm (Ψ (-d₁) η (B r x))))) = _
-      rw [(B r).right_inv h₁.2.2]
-      exact congrArg (fun z ↦ (B r).symm z) (by simpa only [hsum] using hh)
+        F r d₂ η (F r d₁ η x) = F r (d₁ + d₂) η x :=
+      conjugate_flow_compose m hm (B r) h₁.2.1 h₁.2.2 h₂.2.1
     have hlocal (r : Fin 3) (d : ℝ) {x : ℝ} (hx : x ∈ U) :
         ContinuousAt (fun q : ℝ × ℝ ↦ F r d q.1 q.2) (0, x) ∧
         ∀ᶠ q : ℝ × ℝ in nhds (0, x), Allowed r d q.1 q.2 :=
       local_flow_admissibility m hm (B r) d x (hsource r hx) (hBpos r hx)
     have hruncont (a : List (Fin 3 × ℝ)) {x : ℝ} (hx : x ∈ U) :
-        ContinuousAt (fun q : ℝ × ℝ ↦ run q.1 a q.2) (0, x) := by
-      induction a using List.reverseRecOn with
-      | nil => exact continuousAt_snd
-      | append_singleton a t ih =>
-        have hc := (hlocal t.1 t.2 hx).1
-        have hv : ((0 : ℝ), run 0 a x) = (0, x) := by rw [(hrun a hx).1]
-        have he := hc.comp_of_eq (f := fun q : ℝ × ℝ ↦ (q.1, run q.1 a q.2))
-          (continuousAt_fst.prodMk ih) hv
-        simpa only [run, List.foldl_append, List.foldl_cons, List.foldl_nil,
-          Function.comp_def] using he
+        ContinuousAt (fun q : ℝ × ℝ ↦ run q.1 a q.2) (0, x) :=
+      (fold_tendsto_at_zero F x (fun r d ↦ hzero r d hx) (fun r d ↦ (hlocal r d hx).1) a).2
     have hfold (r : Fin 3) (f : ℕ → ℝ) (j : ℕ) {x : ℝ} (hx : x ∈ U) :
         let f₀ := fun i : ℕ ↦ if i = 0 then (0 : ℝ) else f i
         ∀ᶠ q : ℝ × ℝ in nhds (0, x),
@@ -298,21 +342,10 @@ theorem path_dynamics (N : ℕ) (hN : 1 ≤ N) (b c : ℕ → ℝ) (δ : ℝ) :
         have hd := houter.comp 0 h.2
         simpa only [E, D, Gt, G, mul_neg, Function.comp_def] using hd
     · intro x hx
-      have hfirst (j : ℕ) (hj : j ≤ N) : s.take j =
-          (List.range j).map (fun k ↦ ((0 : Fin 3), b (k + 1) - b₀ k)) := by
-        simp [s, List.take_append, ← List.map_take, List.take_range,
-          Nat.min_eq_left hj, Nat.sub_eq_zero_of_le hj]
-      have hreturn : s.take (N + 1) =
-          (List.range N).map (fun k ↦ ((0 : Fin 3), b (k + 1) - b₀ k)) ++
-            [(0, -b N)] := by
-        simp [s, List.take_append, ← List.map_take, List.take_range]
-      have hlast (k : ℕ) (hk : k ≤ N) : s.take (N + 2 + k) =
-          (List.range N).map (fun i ↦ ((0 : Fin 3), b (i + 1) - b₀ i)) ++
-          [(0, -b N), (1, δ)] ++
-          (List.range k).map (fun i ↦ ((2 : Fin 3), c (i + 1) - c₀ i)) := by
-        dsimp [s]
-        rw [List.take_append, List.take_of_length_le (by simp)]
-        simp [← List.map_take, List.take_range, Nat.min_eq_left hk]
+      obtain ⟨hfirst, hreturn, hlast⟩ : (∀ j ≤ N, s.take j = _) ∧ s.take (N + 1) = _ ∧
+          ∀ k ≤ N, s.take (N + 2 + k) = _ :=
+        take_two_block_path N (fun k ↦ ((0 : Fin 3), b (k + 1) - b₀ k))
+          (fun k ↦ (2, c (k + 1) - c₀ k)) (0, -b N) (1, δ)
       have hL : ∀ᶠ q : ℝ × ℝ in nhds (0, x), Legal q.1 s q.2 := by
         apply Filter.eventually_all.mpr
         intro k

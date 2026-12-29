@@ -316,8 +316,9 @@ theorem ofReal_abs_det_le_volume {C : Set (Fin 2 → ℝ)} (hC : Convex ℝ C)
     simp
     norm_num
   calc ENNReal.ofReal |x 0 * y 1 - x 1 * y 0| = volume (f '' S) := by
-        rw [MeasureTheory.Measure.addHaar_image_linearMap, Matrix.det_mulVecLin, hvolS,
-          mul_one, Matrix.det_fin_two_of]
+        rw [MeasureTheory.Measure.addHaar_image_linearMap,
+          show f = Matrix.mulVecLin _ from Matrix.toLin'_apply' _,
+          Matrix.det_mulVecLin, hvolS, mul_one, Matrix.det_fin_two_of]
         congr 2; ring
     _ ≤ volume C := measure_mono hSC
 

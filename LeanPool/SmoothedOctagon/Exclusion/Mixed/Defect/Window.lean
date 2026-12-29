@@ -310,6 +310,12 @@ private theorem df_window_frame_of_le {k : ℤ} (hk0 : 0 ≤ k) (hkN : k < P.N)
   funext j
   rw [P.df_m_eq' (by omega) hcase, costateCycle_lab]
 
+private theorem frame_cancel {g : Mat2} (hg : g.det = 1) (h Y : Mat2) :
+    h * g * (g⁻¹ * Y) = h * Y := by
+  have hinv : g * g⁻¹ = 1 := Matrix.mul_nonsing_inv _ (by rw [hg]; exact isUnit_one)
+  simp only [Matrix.mul_assoc]
+  rw [← Matrix.mul_assoc g, hinv, Matrix.one_mul]
+
 /-- **The window defect of the two pieces `k`, `k + 1`**, `0 ≤ k < N`. -/
 theorem df_window0 (hc : P.IsCompetitive) (hdet : 0 < (P.Λ₁ 0).det) (h10 : (P.Λ₁ 0) 1 0 < 0)
     (hN : 3 ≤ P.N) {k : ℤ} (hk0 : 0 ≤ k) (hkN : k < P.N) (hf : P.costateCycle.m2Fwd k) :
@@ -392,11 +398,7 @@ theorem df_window0 (hc : P.IsCompetitive) (hdet : 0 < (P.Λ₁ 0).det) (h10 : (P
         linarith
     all_goals
       have hM := P.df_window_frame_of_le hk0 hkN hcase hf hXs
-      have hBt : B s * ((P.g s)⁻¹ * P.g t) = B t := by
-        have hinv : P.g s * (P.g s)⁻¹ = 1 :=
-          Matrix.mul_nonsing_inv _ (by rw [hdg s hsk]; exact isUnit_one)
-        simp only [hB, Matrix.mul_assoc]
-        rw [← Matrix.mul_assoc (P.g s), hinv, Matrix.one_mul]
+      have hBt : B s * ((P.g s)⁻¹ * P.g t) = B t := frame_cancel (hdg s hsk) _ _
       obtain ⟨hre, him⟩ := hend s hsk ((P.g s)⁻¹ * P.g t)
       obtain ⟨tr1, tr2⟩ := htr _ hM
       have hzt := hz t htT
@@ -487,10 +489,7 @@ theorem df_window0 (hc : P.IsCompetitive) (hdet : 0 < (P.Λ₁ 0).det) (h10 : (P
         rw [margin_Rinv_conj, show k + 2 = 1 + (P.N : ℤ) by omega, C.m_add,
           P.df_m_eq (by norm_num) (by omega), hC, costateCycle_lab]
       have hBt : B s * ((P.g s)⁻¹ * P.g t * R) = B t * R := by
-        have hinv : P.g s * (P.g s)⁻¹ = 1 :=
-          Matrix.mul_nonsing_inv _ (by rw [hdg s hsk]; exact isUnit_one)
-        simp only [hB, Matrix.mul_assoc]
-        rw [← Matrix.mul_assoc (P.g s), hinv, Matrix.one_mul]
+        simp only [hB, Matrix.mul_assoc _ _ R, frame_cancel (hdg s hsk)]
       obtain ⟨hre, him⟩ := hend s hsk ((P.g s)⁻¹ * P.g t * R)
       obtain ⟨tr1, tr2⟩ := htr _ hM
       have hzt := hz t htT

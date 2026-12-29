@@ -38,6 +38,42 @@ namespace Hilbert16.SeparatrixGap
 
 open Hilbert16Target (Plane)
 
+private theorem perpendicular_ne_zero {v : ℝ × ℝ} (hv : v ≠ 0) : (-v.2, v.1) ≠ (0 : ℝ × ℝ) := by
+  intro h
+  apply hv
+  have h1 := congrArg Prod.fst h
+  have h2 := congrArg Prod.snd h
+  ext <;> simp_all
+
+private theorem perpendicular_det_ne_zero {v : ℝ × ℝ} (hv : v ≠ 0) :
+    -v.2 * v.2 - v.1 * v.1 ≠ 0 := by
+  intro h
+  apply hv
+  have h1 : v.1 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
+  have h2 : v.2 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
+  exact Prod.ext h1 h2
+
+private theorem deriv_section_coordinates (S : SignedSection) :
+    deriv (fun y ↦ ContinuousLinearEquiv.finTwoArrow ℝ ℝ (S.parametrization y)) 0 =
+      ContinuousLinearEquiv.finTwoArrow ℝ ℝ (deriv S.parametrization 0) := by
+  apply ((ContinuousLinearEquiv.finTwoArrow ℝ ℝ).hasFDerivAt.comp_hasDerivAt 0 _).deriv
+  have hSd : ContDiffAt ℝ ∞ S.parametrization 0 :=
+    S.parametrization_smooth.contDiffAt (isOpen_Ioo.mem_nhds
+      (show 0 ∈ Ioo (-S.radius) S.radius from
+        ⟨by linarith [S.radius_pos], S.radius_pos⟩))
+  exact (hSd.differentiableAt (by simp)).hasDerivAt
+
+private theorem compact_arc_avoidance {Q : Type*} [NormedAddCommGroup Q]
+    {c : Q × ℝ → Plane} {W : Set Q} {J : Set ℝ} {F : Set Plane} {L : ℝ}
+    (hc : ContinuousOn c (W ×ˢ J)) (hW : IsOpen W) (hJ : IsOpen J) (h0 : (0 : Q) ∈ W)
+    (htime : Icc 0 L ⊆ J) (hF : IsClosed F) (hbase : ∀ t ∈ Icc 0 L, c (0, t) ∈ Fᶜ) :
+    {p | c p ∈ Fᶜ} ∈ (nhds (0 : Q)) ×ˢ (nhdsSet (Icc 0 L)) := by
+  apply isCompact_Icc.mem_prod_nhdsSet_of_forall
+  intro t ht
+  rw [← nhds_prod_eq]
+  exact (hc.continuousAt ((hW.prod hJ).mem_nhds ⟨h0, htime ht⟩)).preimage_mem_nhds
+    (hF.isOpen_compl.mem_nhds (hbase t ht))
+
 /-- A smooth moving seed near a regular reference orbit has a smooth positive first
 hit on the entire original open signed section, provided the reference arc is
 separated from the closure of every far part of that section.
@@ -141,12 +177,7 @@ theorem openSectionFinitePassage
   have hv : v ≠ 0 := by
     simpa [v] using hγregular 0 ⟨le_rfl, hL.le⟩
   let n : ℝ × ℝ := (-v.2, v.1)
-  have hn : n ≠ 0 := by
-    intro h
-    apply hv
-    have h1 := congrArg Prod.fst h
-    have h2 := congrArg Prod.snd h
-    ext <;> simp_all [n]
+  have hn : n ≠ 0 := perpendicular_ne_zero hv
   let i : Q → ℝ → ℝ × ℝ := fun q x ↦ E (b q) + x • n
   let o : Q → ℝ → ℝ × ℝ := fun _ y ↦ E (S.parametrization y)
   let r₀ : ℝ := S.radius / 2
@@ -181,21 +212,10 @@ theorem openSectionFinitePassage
       simpa [i] using (((hasDerivAt_id (0 : ℝ)).smul_const n).const_add (E (b 0))).deriv
     rw [hd]
     simp only [X', γ', E.symm_apply_apply]
-    change -v.2 * v.2 - v.1 * v.1 ≠ 0
-    intro h
-    apply hv
-    have h1 : v.1 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
-    have h2 : v.2 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
-    exact Prod.ext h1 h2
+    exact perpendicular_det_ne_zero hv
   have ho_trans : (deriv (o 0) 0).1 * (X' 0 (γ' L)).2 -
       (deriv (o 0) 0).2 * (X' 0 (γ' L)).1 ≠ 0 := by
-    have hd : deriv (o 0) 0 = E (deriv S.parametrization 0) := by
-      apply (E.hasFDerivAt.comp_hasDerivAt 0 _).deriv
-      have hSd : ContDiffAt ℝ ∞ S.parametrization 0 :=
-        S.parametrization_smooth.contDiffAt (isOpen_Ioo.mem_nhds
-          (show 0 ∈ Ioo (-S.radius) S.radius from
-            ⟨by linarith [S.radius_pos], S.radius_pos⟩))
-      exact (hSd.differentiableAt (by simp)).hasDerivAt
+    have hd : deriv (o 0) 0 = E (deriv S.parametrization 0) := deriv_section_coordinates S
     rw [hd]
     have hE (z : Plane) : E z = (z 0, z 1) := rfl
     simp only [X', γ', E.symm_apply_apply]
@@ -247,14 +267,8 @@ theorem openSectionFinitePassage
     rw [hc₀γ t ht]
     exact Set.disjoint_left.mp (hfar a ha haS) ⟨t, ht, rfl⟩
   let Good : Set (Q × ℝ) := {p | c₀ p.1 p.2 ∈ Fᶜ}
-  have hGood : Good ∈ (nhds (0 : Q)) ×ˢ (nhdsSet (Icc 0 L)) := by
-    apply isCompact_Icc.mem_prod_nhdsSet_of_forall
-    intro t ht
-    rw [← nhds_prod_eq]
-    have hcont : ContinuousAt (fun p : Q × ℝ ↦ c₀ p.1 p.2) (0, t) :=
-      hc₀.continuousOn.continuousAt
-      ((hW₀.prod isOpen_Ioo).mem_nhds ⟨h0W₀, htime ht⟩)
-    exact hcont.preimage_mem_nhds (hF.isOpen_compl.mem_nhds (hbase t ht))
+  have hGood : Good ∈ (nhds (0 : Q)) ×ˢ (nhdsSet (Icc 0 L)) :=
+    compact_arc_avoidance hc₀.continuousOn hW₀ isOpen_Ioo h0W₀ htime hF hbase
   obtain ⟨A, hA, B, hB, hAB⟩ := Filter.mem_prod_iff.mp hGood
   obtain ⟨A₀, hA₀A, hA₀, h0A₀⟩ := mem_nhds_iff.mp hA
   have hBL : B ∈ nhds L := mem_nhdsSet_iff_forall.mp hB L ⟨hL.le, le_rfl⟩

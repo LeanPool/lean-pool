@@ -45,6 +45,34 @@ private theorem constant_nonzero_sign_on_left_ray (v : ℝ → ℝ) (T : ℝ)
       exact hvne s hs hvs
     simpa only [one_mul] using htpos
 
+private theorem planar_eigenvector_basis (D : Plane →L[ℝ] Plane)
+    (mu lambda : ℝ) (hmu : mu < 0) (hlambda : 0 < lambda) (w ray : Plane)
+    (hw : w ≠ 0) (hray : ray ≠ 0)
+    (hwEigen : D w = mu • w) (hrayEigen : D ray = lambda • ray) :
+    ∃ L : (ℝ × ℝ) ≃L[ℝ] Plane,
+      (∀ z : ℝ × ℝ, L z = z.1 • w + z.2 • ray) ∧
+      ∀ z : ℝ × ℝ, D (L z) = L (mu * z.1, lambda * z.2) := by
+  classical
+  let rates : Fin 2 → ℝ := ![mu, lambda]
+  let vectors : Fin 2 → Plane := ![w, ray]
+  have hind : LinearIndependent ℝ vectors := by
+    apply Module.End.eigenvectors_linearIndependent' D.toLinearMap rates
+    · intro i j hij
+      fin_cases i <;> fin_cases j <;> simp_all [rates] <;> linarith [hlambda]
+    · intro i
+      fin_cases i
+      · exact ⟨Module.End.mem_eigenspace_iff.mpr hwEigen, hw⟩
+      · exact ⟨Module.End.mem_eigenspace_iff.mpr hrayEigen, hray⟩
+  let basis := basisOfPiSpaceOfLinearIndependent hind
+  let L : (ℝ × ℝ) ≃L[ℝ] Plane := (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.trans
+    basis.equivFun.symm.toContinuousLinearEquiv
+  have hL (z : ℝ × ℝ) : L z = z.1 • w + z.2 • ray := by
+    simp [L, Module.Basis.equivFun_symm_apply, Fin.sum_univ_two, basis, vectors]
+  refine ⟨L, hL, fun z ↦ ?_⟩
+  rw [hL, map_add, map_smul, map_smul, hwEigen, hrayEigen, hL]
+  simp only [smul_smul]
+  congr 1 <;> congr 1 <;> ring
+
 /-- A regular orbit tending backward to a planar saddle has a unit asymptotic ray
 in its positive eigenspace.
 
@@ -85,21 +113,8 @@ theorem saddleUnstableEigenray
   have hrayEigen : fderiv ℝ V e ray = lam • ray := hray.apply_eq_smul
   have hw := hw.2
   have hray := hray.2
-  let rates : Fin 2 → ℝ := ![mu, lam]
-  let vectors : Fin 2 → Plane := ![w, ray]
-  have hind : LinearIndependent ℝ vectors := by
-    apply Module.End.eigenvectors_linearIndependent' (fderiv ℝ V e).toLinearMap rates
-    · intro i j hij
-      fin_cases i <;> fin_cases j <;> simp_all [rates] <;> linarith
-    · intro i
-      fin_cases i
-      · exact ⟨Module.End.mem_eigenspace_iff.mpr hwEigen, hw⟩
-      · exact ⟨Module.End.mem_eigenspace_iff.mpr hrayEigen, hray⟩
-  let basis := basisOfPiSpaceOfLinearIndependent hind
-  let L : (ℝ × ℝ) ≃L[ℝ] Plane := (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.trans
-    basis.equivFun.symm.toContinuousLinearEquiv
-  have hL (z : ℝ × ℝ) : L z = z.1 • w + z.2 • ray := by
-    simp [L, Module.Basis.equivFun_symm_apply, Fin.sum_univ_two, basis, vectors]
+  obtain ⟨L, hL, hLdiag⟩ := planar_eigenvector_basis (fderiv ℝ V e) mu lam hmu hlam
+    w ray hw hray hwEigen hrayEigen
   let Y : (ℝ × ℝ) → ℝ × ℝ := fun z ↦ L.symm (V (L z + e))
   let Ω : Set ((Fin 0 → ℝ) × (ℝ × ℝ)) := {q | L q.2 + e ∈ D}
   have hΩ : IsOpen Ω := hD.preimage (L.continuous.comp continuous_snd |>.add continuous_const)
@@ -118,11 +133,8 @@ theorem saddleUnstableEigenray
   have hdiag (z : ℝ × ℝ) : fderiv ℝ Y 0 z = (mu * z.1, lam * z.2) := by
     rw [hdY.fderiv]
     apply L.injective
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-      ContinuousLinearEquiv.apply_symm_apply]
-    rw [hL, map_add, map_smul, map_smul, hwEigen, hrayEigen, hL]
-    simp only [smul_smul]
-    congr 1 <;> congr 1 <;> ring
+    simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+      ContinuousLinearEquiv.apply_symm_apply] using hLdiag z
   obtain ⟨W, r, radius, c, μ, ν, H, f, g, hchart⟩ := parameter_saddle_charts
     (m := 0) univ isOpen_univ 0 (mem_univ _) Ω hΩ (fun _ ↦ Y) hY
     (fun _ ↦ 0) contDiffOn_const (by intro p hp; simpa [Ω] using he)
