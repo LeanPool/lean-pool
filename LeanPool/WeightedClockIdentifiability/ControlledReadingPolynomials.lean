@@ -32,14 +32,15 @@ def rateAssignment (f r : E → ℝ) : E × Bool → ℝ :=
 
 /-- A fixed symmetric multiplier scales both directional variables of an edge. -/
 def controlSubstitution (b : E → ℝ) : RatePolynomial E →ₐ[ℝ] RatePolynomial E :=
-  MvPolynomial.bind₁ (fun p => MvPolynomial.C (b p.1) * MvPolynomial.X p)
+  MvPolynomial.aeval (fun p => MvPolynomial.C (b p.1) * MvPolynomial.X p)
 
 omit [Fintype E] [DecidableEq E] in
 theorem eval_controlSubstitution (f r b : E → ℝ) (P : RatePolynomial E) :
     evaluation f r (controlSubstitution b P) =
       evaluation (fun e => b e * f e) (fun e => b e * r e) P := by
   simp only [evaluation, controlSubstitution, MvPolynomial.eval,
-    MvPolynomial.eval₂Hom_bind₁, map_mul, MvPolynomial.eval₂Hom_C,
+    MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C, map_mul,
+    MvPolynomial.eval₂Hom_C,
     MvPolynomial.eval₂Hom_X', RingHom.id_apply]
   apply MvPolynomial.eval₂Hom_congr rfl _ rfl
   funext p

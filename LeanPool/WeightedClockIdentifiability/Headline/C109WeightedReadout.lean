@@ -98,7 +98,7 @@ theorem weight_pos (src dst : E → Fin (N + 1)) (W : Fin (N + 1) → ℝ)
 /-- Substitute the exact source-row normalization into a rate polynomial. -/
 def scaledPolynomial (src dst : E → Fin (N + 1)) (W : Fin (N + 1) → ℝ) :
     Polynomial (E × Bool) →ₐ[ℝ] Polynomial (E × Bool) :=
-  MvPolynomial.bind₁ fun q ↦ MvPolynomial.C (weights src dst W q)⁻¹ * MvPolynomial.X q
+  MvPolynomial.aeval fun q ↦ MvPolynomial.C (weights src dst W q)⁻¹ * MvPolynomial.X q
 
 omit [Fintype E] [DecidableEq E] in
 theorem scaledPolynomial_eval (src dst : E → Fin (N + 1)) (W : Fin (N + 1) → ℝ)
@@ -107,7 +107,7 @@ theorem scaledPolynomial_eval (src dst : E → Fin (N + 1)) (W : Fin (N + 1) →
       MvPolynomial.eval (fun q ↦ z q / weights src dst W q) P := by
   unfold scaledPolynomial
   unfold MvPolynomial.eval
-  rw [MvPolynomial.eval₂Hom_bind₁]
+  rw [MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C]
   have he : (fun q ↦ MvPolynomial.eval₂Hom (RingHom.id ℝ) z
       (MvPolynomial.C (weights src dst W q)⁻¹ * MvPolynomial.X q)) =
         fun q ↦ z q / weights src dst W q := by
