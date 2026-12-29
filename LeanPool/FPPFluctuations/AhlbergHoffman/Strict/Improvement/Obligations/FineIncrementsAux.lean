@@ -157,7 +157,7 @@ theorem abCoord_displacement (g : RoadGeometry f) (n : ℕ+) (u v : ℤ × ℤ) 
 
 /-- A seminorm of a positive multiple. -/
 theorem mu_smul_inv (μ : PlaneNorm) (n : ℕ+) (x : Plane) :
-    (n : ℝ) * μ.1 ((1 / (n : ℝ)) • x) = μ.1 x := by
+    (n : ℝ) * μ.val ((1 / (n : ℝ)) • x) = μ.val x := by
   have hn : (0 : ℝ) < n := by exact_mod_cast n.pos
   rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (by positivity)]
   field_simp
@@ -168,11 +168,11 @@ starting vertex, in terms of the
 `μ`-length of its displacement. -/
 theorem piece_bound (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f) (n : ℕ+) (CK : ℕ) (ω :
 Config)
-    {Cμ : ℝ} (hCμ0 : 0 ≤ Cμ) (hCμ : ∀ x : Plane, μ.1 x ≤ Cμ * ‖abCoord g x‖) {y : ℤ × ℤ} (γ :
+    {Cμ : ℝ} (hCμ0 : 0 ≤ Cμ) (hCμ : ∀ x : Plane, μ.val x ≤ Cμ * ‖abCoord g x‖) {y : ℤ × ℤ} (γ :
     grid.Walk 0 y)
     {t s : ℕ} (hts : t ≤ s) (hs : s < γ.support.length)
     (hwin : ∀ k, t ≤ k → k ≤ s → abDist g n (γ.support.getD t 0) (γ.support.getD k 0) ≤ (CK : ℝ)) :
-    μ.1 (toPlane (γ.support.getD s 0) - toPlane (γ.support.getD t 0)) ≤
+    μ.val (toPlane (γ.support.getD s 0) - toPlane (γ.support.getD t 0)) ≤
       segmentCost ω γ t s + (n : ℝ) ^ (9 / 10 : ℝ) +
         (if IsMarkedCell g n CK (cellOf g n (γ.support.getD t 0)) ω then (n : ℝ) * (Cμ * (CK : ℝ))
         else 0) := by
@@ -181,7 +181,8 @@ Config)
   have hpow : 0 ≤ (n : ℝ) ^ (9 / 10 : ℝ) := Real.rpow_nonneg hn.le _
   by_cases hmk : IsMarkedCell g n CK (cellOf g n (γ.support.getD t 0)) ω
   · simp only [hmk, ↓reduceIte]
-    have h1 : μ.1 ((1 / (n : ℝ)) • (toPlane (γ.support.getD s 0) - toPlane (γ.support.getD t 0))) ≤
+    have h1 : μ.val ((1 / (n : ℝ)) • (toPlane (γ.support.getD s 0) - toPlane (γ.support.getD t 0)))
+        ≤
         Cμ * (CK : ℝ) := by
       refine (hCμ _).trans ?_
       rw [abCoord_displacement]

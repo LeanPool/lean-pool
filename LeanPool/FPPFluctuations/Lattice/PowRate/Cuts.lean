@@ -111,13 +111,13 @@ piece is covered by the tube of its two endpoints. -/
 theorem powRate_walk_cuts (μ : PtNorm 1) (S : Finset (Vertex 1)) (s : ℕ) (r : ℝ)
     (hs : 2 ≤ s) (hr : 0 < r) (ω : Config 1)
     (hfit : ∀ x ∈ S, ∀ y ∈ S, ‖point y - point x‖ ≤ 4 * (s : ℝ) →
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ))
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ))
     (htube : ∀ (u v : Vertex 1) (γ : (latticeGraph 1).Walk u v),
       walkCost ω γ = passageTime ω u v →
       (s : ℝ) ≤ ‖point v - point u‖ → ‖point v - point u‖ ≤ (s : ℝ) + 1 →
       (∀ i : ℕ, i < γ.length → ‖point (γ.getVert i) - point u‖ ≤ s) →
       (∀ x ∈ γ.support, ∀ y ∈ γ.support,
-        |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
+        |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
       ∀ x ∈ γ.support, ∃ d ∈ segment ℝ (point u) (point v), ‖point x - d‖ ≤ r)
     {u v : Vertex 1} (γ : (latticeGraph 1).Walk u v)
     (hγ : walkCost ω γ = passageTime ω u v)

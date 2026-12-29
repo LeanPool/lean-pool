@@ -21,9 +21,9 @@ namespace FPPLattice
 open CurvatureVariance
 
 private theorem pow_direct_defect_nonneg (μ : PtNorm 1) (u v : Pt 1) :
-    0 ≤ μ.1 u + μ.1 (v - u) - μ.1 v := by
+    0 ≤ μ.val u + μ.val (v - u) - μ.val v := by
   rw [sub_nonneg]
-  simpa only [add_sub_cancel] using map_add_le_add μ.1 u (v - u)
+  simpa only [add_sub_cancel] using map_add_le_add μ.val u (v - u)
 
 /-- In a nested pair, the larger subpath supplies the reference support.
 Either displacement can be listed first, provided both are bounded below by the comparison radius.
@@ -31,9 +31,9 @@ Across an interior vertex, the reference support is taken at the sum. -/
 theorem exists_pow_direct_support_compare (μ : PtNorm 1)
     (hC1 : IsC1HolderOnCircle μ (1 / 4)) :
     ∃ B : ℝ, 0 < B ∧ ∀ (u v : Pt 1) (r E : ℝ), 0 < r → r ≤ ‖u‖ → r ≤ ‖v‖ →
-      (μ.1 u + μ.1 (v - u) - μ.1 v ≤ E ∨
-       μ.1 v + μ.1 (u - v) - μ.1 u ≤ E ∨ μ.1 u + μ.1 v - μ.1 (u + v) ≤ E) →
-      ‖fderiv ℝ (fun z => μ.1 z) u - fderiv ℝ (fun z => μ.1 z) v‖ ≤
+      (μ.val u + μ.val (v - u) - μ.val v ≤ E ∨
+       μ.val v + μ.val (u - v) - μ.val u ≤ E ∨ μ.val u + μ.val v - μ.val (u + v) ≤ E) →
+      ‖fderiv ℝ (fun z => μ.val z) u - fderiv ℝ (fun z => μ.val z) v‖ ≤
         B * (E / r) ^ (1 / 5 : ℝ) := by
   obtain ⟨C, hC, hdual⟩ :=
     exists_norm_fderiv_sub_le_triangle μ (by norm_num) (by norm_num) hC1
@@ -41,9 +41,9 @@ theorem exists_pow_direct_support_compare (μ : PtNorm 1)
   refine ⟨2 * C, by positivity, fun u v r E hr hu hv hgap => ?_⟩
   have hu₀ := norm_pos_iff.mp (hr.trans_le hu)
   have hv₀ := norm_pos_iff.mp (hr.trans_le hv)
-  let D := fderiv ℝ (fun z => μ.1 z)
+  let D := fderiv ℝ (fun z => μ.val z)
   have hcmp (x y : Pt 1) (hx : r ≤ ‖x‖) (hy : y ≠ 0)
-      (hg : μ.1 x + μ.1 (y - x) - μ.1 y ≤ E) :
+      (hg : μ.val x + μ.val (y - x) - μ.val y ≤ E) :
       ‖D x - D y‖ ≤ C * (E / r) ^ (1 / 5 : ℝ) := by
     have hg₀ := pow_direct_defect_nonneg μ x y
     have hdiv := div_le_div_of_nonneg_right hg (norm_nonneg x)
@@ -61,18 +61,18 @@ theorem exists_pow_direct_support_compare (μ : PtNorm 1)
   · rw [norm_sub_rev]
     exact (hcmp v u hv hu₀ h).trans (hpay ((pow_direct_defect_nonneg μ v u).trans h))
   · by_cases hs : u + v = 0
-    · have hgu : μ.1 u + μ.1 v - μ.1 (u + v) = μ.1 u + μ.1 v := by
+    · have hgu : μ.val u + μ.val v - μ.val (u + v) = μ.val u + μ.val v := by
         rw [hs, map_zero, sub_zero]
-      have h' : μ.1 u + μ.1 (v - u) - μ.1 v ≤ E := by
+      have h' : μ.val u + μ.val (v - u) - μ.val v ≤ E := by
         rw [hgu] at h
         have huv : u = -v := eq_neg_of_add_eq_zero_left hs
-        have hμ : μ.1 u = μ.1 v := by rw [huv, map_neg_eq_map]
-        have hl : μ.1 (v - u) ≤ μ.1 v + μ.1 u := by
-          simpa only [sub_eq_add_neg, map_neg_eq_map] using map_add_le_add μ.1 v (-u)
+        have hμ : μ.val u = μ.val v := by rw [huv, map_neg_eq_map]
+        have hl : μ.val (v - u) ≤ μ.val v + μ.val u := by
+          simpa only [sub_eq_add_neg, map_neg_eq_map] using map_add_le_add μ.val v (-u)
         linarith only [h, hl, hμ]
       exact (hcmp u v hu hv₀ h').trans (hpay ((pow_direct_defect_nonneg μ u v).trans h'))
     · have h₁ := hcmp u (u + v) hu hs (by rwa [add_sub_cancel_left])
-      have h₂ := hcmp v (u + v) hv hs (by rwa [add_sub_cancel_right, add_comm (μ.1 v)])
+      have h₂ := hcmp v (u + v) hv hs (by rwa [add_sub_cancel_right, add_comm (μ.val v)])
       rw [norm_sub_rev] at h₂
       calc
         ‖D u - D v‖ ≤ ‖D u - D (u + v)‖ + ‖D (u + v) - D v‖ :=
@@ -84,8 +84,8 @@ after division by the length of the displacement being tested. -/
 theorem exists_pow_direct_support_le_of_gap (μ : PtNorm 1)
     (hC1 : IsC1HolderOnCircle μ (1 / 4)) :
     ∃ B : ℝ, 0 < B ∧ ∀ u v : Pt 1, u ≠ 0 → v ≠ 0 →
-      ‖fderiv ℝ (fun z => μ.1 z) u - fderiv ℝ (fun z => μ.1 z) v‖ ≤
-        B * ((μ.1 u - fderiv ℝ (fun z => μ.1 z) v u) / ‖u‖) ^ (1 / 5 : ℝ) := by
+      ‖fderiv ℝ (fun z => μ.val z) u - fderiv ℝ (fun z => μ.val z) v‖ ≤
+        B * ((μ.val u - fderiv ℝ (fun z => μ.val z) v u) / ‖u‖) ^ (1 / 5 : ℝ) := by
   obtain ⟨B, hB, hdual⟩ :=
     exists_norm_fderiv_sub_le_rpow μ (by norm_num) (by norm_num) hC1
   norm_num at hdual
@@ -103,10 +103,10 @@ theorem exists_pow_direct_support_le_of_gap (μ : PtNorm 1)
 /-- A single tolerance on supporting vectors implies the required forward component uniformly
 throughout the slope chart. -/
 theorem exists_pow_direct_fst_ge_of_support_close (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 4)) :
     ∃ θ : ℝ, 0 < θ ∧ ∀ (t : ℝ) (u : Pt 1), |t| ≤ 3 / 2 → u ≠ 0 →
-      ‖fderiv ℝ (fun z => μ.1 z) u - fderiv ℝ (fun z => μ.1 z) (pt2 1 t)‖ ≤ θ →
+      ‖fderiv ℝ (fun z => μ.val z) u - fderiv ℝ (fun z => μ.val z) (pt2 1 t)‖ ≤ θ →
       ‖u‖ / 3 ≤ u.fst := by
   obtain ⟨θ, hθ, hinv⟩ :=
     exists_norm_sub_le_of_norm_fderiv_sub_le μ hS hC1.1 (by norm_num : 0 < (1 / 6 : ℝ))

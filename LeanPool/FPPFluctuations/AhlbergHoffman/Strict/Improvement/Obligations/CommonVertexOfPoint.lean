@@ -48,14 +48,14 @@ theorem commonVertex_of_commonPoint {μ : PlaneNorm} (f : FlatFace μ) (g : Road
     (hoA : o = (1 / (n : ℝ)) • toPlane zA + tA • directionA g)
     (hoB : o = (1 / (n : ℝ)) • toPlane zB + tB • directionB g)
     (hp : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) • toPlane zA -
-      p.1.2 u • directionA g)‖ ≤ (g.s : ℝ) / 1000)
+      p.val.2 u • directionA g)‖ ≤ (g.s : ℝ) / 1000)
     (hp' : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p' u - (1 / (n : ℝ)) • toPlane zB -
-      p'.1.2 u • directionB g)‖ ≤ (g.s : ℝ) / 1000)
+      p'.val.2 u • directionB g)‖ ≤ (g.s : ℝ) / 1000)
     (u u' : ℝ) (hu : walkPoint p u = walkPoint p' u')
     (hclose : ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • walkPoint p u - o) i| ≤ 2 * ((g.s : ℝ) /
       1000)) :
-    ∃ kA kB : ℤ, p'.1.1 kB = p.1.1 kA ∧ |p.1.2 kA - tA| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |p'.1.2 kB - tB| ≤ 6 * ((g.s : ℝ) / 1000) := by
+    ∃ kA kB : ℤ, p'.val.1 kB = p.val.1 kA ∧ |p.val.2 kA - tA| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |p'.val.2 kB - tB| ≤ 6 * ((g.s : ℝ) / 1000) := by
   exact commonVertex_aux g n hn p p' zA zB tA tB o hoA hoB hp hp' u u' hu hclose
 
 end AhlbergHoffman.Strict.Improvement
