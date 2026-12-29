@@ -1050,12 +1050,12 @@ theorem aut_bound_on_comp (K : Set ℍ) (hk2 : IsCompact K) (k : ℕ) :
     let zAB : ℍ := ⟨⟨A, B⟩, by simp [hB]⟩
     refine ⟨fun a : ℕ+ => 2 * ‖((k + 1)! / r (zAB) ^ (k + 2)) * ((a : ℝ) ^ ((k : ℤ) +2))⁻¹‖,
       ?_, ?_⟩
-    conv =>
-      enter [1]
-      ext a
-      rw [norm_mul]
-      rw [← mul_assoc]
-    · apply Summable.mul_left
+    · conv =>
+        enter [1]
+        ext a
+        rw [norm_mul]
+        rw [← mul_assoc]
+      apply Summable.mul_left
       simp only [norm_inv, norm_zpow, RCLike.norm_natCast]
       have : Summable fun (i : ℕ) ↦ ((i : ℝ) ^ ((k : ℤ) + 2))⁻¹ := by
         have := (Real.summable_nat_rpow_inv (p := k + 2)).mpr (by linarith only [])
