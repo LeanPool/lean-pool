@@ -403,6 +403,8 @@ private lemma exists_exists_strictMono_and_memLp_and_ae_nonneg_and
           fun_prop
         aestronglyMeasurable_of_tendsto_ae _ g_in_Lp₃ g_in_Lp₂
       exact g_in_Lp.aemeasurable.pow_const (1/p) |>.aestronglyMeasurable
+    apply (memLp_iff_eLpNorm_of_ne_zero
+      (ENNReal.ofReal_pos.mpr (zero_lt_one.trans_le hp)).ne').mpr
     apply memLp_iff_measurable_and_finite.mpr
     refine ⟨hmeas, ?_⟩
     · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal _ _ hmeas]
