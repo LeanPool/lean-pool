@@ -551,6 +551,9 @@ jobs:
     - name: Upload Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
+        # A re-run keeps the artifacts of earlier attempts, and Deploy Pages
+        # refuses a name that two artifacts share.
+        name: github-pages-${{ github.run_attempt }}
         path: site
     - name: Recheck deployment freshness
       id: final-freshness
@@ -561,6 +564,8 @@ jobs:
       id: deployment
       if: steps.final-freshness.outputs.deploy == 'true'
       uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128
+      with:
+        artifact_name: github-pages-${{ github.run_attempt }}
     - name: Verify deployed site
       if: steps.final-freshness.outputs.deploy == 'true'
       env:

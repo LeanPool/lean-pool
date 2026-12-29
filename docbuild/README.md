@@ -125,3 +125,13 @@ large the site is. The `Check site size` step measures the tar file before the u
 It fails above 10 GiB (10.74 GB) and warns from 90% of that, naming the largest
 projects each time. GitHub does not document whether it counts in GB or GiB. If it
 refuses a site between 10.00 and 10.74 GB, lower `LIMIT_BYTES` in `pages_site.py`.
+
+## Re-running a deployment
+
+Re-running the failed jobs of a run is safe, and
+[Documentation retry](../.github/workflows/docs-retry.yml) does it once by itself. The
+deployment job assembles and uploads the site again from the artifacts that the earlier
+attempt's jobs saved. Those are kept for three days. Each attempt uploads under its own
+name (`github-pages-<attempt>`), because Pages refuses to choose between two artifacts
+of one name. A re-run uses the workflow and sources of the original commit, so a site
+that is too large needs a new run after the fix.

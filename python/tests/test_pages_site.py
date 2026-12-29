@@ -243,3 +243,14 @@ def test_site_is_prepared_and_measured_before_the_upload() -> None:
         "Deploy Pages",
     ]
     assert [name for name in names if name in order] == order
+
+
+def test_each_attempt_deploys_its_own_artifact() -> None:
+    """A re-run finds the artifacts of earlier attempts beside its own.
+
+    Attempt 2 of run 52518393203 stopped because two were named `github-pages`.
+    """
+    steps = {step["name"]: step for step in deployment_steps()}
+    name = steps["Upload Pages artifact"]["with"]["name"]
+    assert name == "github-pages-${{ github.run_attempt }}"
+    assert steps["Deploy Pages"]["with"]["artifact_name"] == name
