@@ -412,6 +412,26 @@ private theorem helper_peSupport_740.{u_1, u_2} :
         ⟨choice.vertex, choice.otherEndpoint, choice.edge, vertex, edges,
           choice.vertexDefective.1, choice.otherOutside, choice.edgeEnds⟩)
 
+/-- If two colorings agree on all edges meeting `B`, and `C` extends `B` by one edge, then they
+agree on all edges of `C`. -/
+private theorem coloring_eq_of_adjoined_prefix {V E : Type*}
+    {G : LooplessMultigraph V E} {k : ℕ} {e0 : E} {phi mu : PartialEdgeColoring E k}
+    {B C : TreeSequence G e0} (hfixed : ∀ e, TreeIncidentEdge B e → mu e = phi e)
+    (hBC : TreeSequenceInitialSegment B C) (hlength : C.length = B.length + 1)
+    (j : Fin C.length) : mu (C.edge j) = phi (C.edge j) := by
+  obtain ⟨i, hi⟩ := C.attaches j
+  let ib : Fin (B.length + 1) := ⟨i.val, by have := i.isLt; have := j.isLt; omega⟩
+  have hv : C.vertex (Fin.castLT i
+      (Nat.lt_trans i.isLt (Nat.succ_lt_succ j.isLt))) = B.vertex ib := by
+    exact hBC.2.1 ib
+  apply hfixed
+  refine ⟨B.vertex ib, ?_, ?_⟩
+  · simp only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ, true_and]
+    exact ⟨ib, rfl⟩
+  · change B.vertex ib ∈ G.ends (C.edge j)
+    rw [hi, hv]
+    exact Sym2.mem_mk_right _ _
+
 lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
     [DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E
     k) (T : TreeSequence G e0) (phi : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k e0
@@ -456,16 +476,14 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*} [Fintype V] [Fintype E] [
     ⟨le_rfl, fun _ => rfl, fun _ => rfl⟩
   have segTrans {S U W : TreeSequence G e0} (hSU : TreeSequenceInitialSegment S U)
       (hUW : TreeSequenceInitialSegment U W) :
-      TreeSequenceInitialSegment S W := by
-    exact hSU.trans hUW
+      TreeSequenceInitialSegment S W := hSU.trans hUW
   let A := HierarchyStarredStage H (Fin.last H.dividerCount)
   let Tn := ett.series.data.tree (Fin.last ett.rounds).castSucc
   have lastZero (h : H.dividerCount = 0) : A = base.core := by
     simp [A, HierarchyStarredStage, h, Fin.last]
-  have coreToA : TreeSequenceInitialSegment base.core A := by
-    exact H.coreInitialSegmentOfStarredStage (Fin.last H.dividerCount)
-  have TnToCore : TreeSequenceInitialSegment Tn base.core := by
-    exact base.lastRoundInitialSegmentCore
+  have coreToA : TreeSequenceInitialSegment base.core A :=
+    H.coreInitialSegmentOfStarredStage (Fin.last H.dividerCount)
+  have TnToCore : TreeSequenceInitialSegment Tn base.core := base.lastRoundInitialSegmentCore
   have coreToB := segTrans coreToA hAB
   have TnToB := segTrans TnToCore coreToB
   obtain ⟨g, hattach⟩ := hBC
@@ -479,21 +497,8 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*} [Fintype V] [Fintype E] [
   have starredToB (j : Fin (H.dividerCount + 1)) :
       TreeSequenceInitialSegment (HierarchyStarredStage H j) Bminus := by
     exact (H.starredStageInitialSegmentOfLE j (Fin.last H.dividerCount) (Fin.le_last _)).trans hAB
-  have vertexMem (S : TreeSequence G e0) (i : Fin (S.length + 1)) :
-      S.vertex i ∈ TreeSequenceVertexSet S := by
-    simp only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ, true_and]
-    exact ⟨i, rfl⟩
-  have fixedC (j : Fin C.length) : mu (C.edge j) = phi (C.edge j) := by
-    obtain ⟨i, hi⟩ := C.attaches j
-    let ib : Fin (Bminus.length + 1) := ⟨i.val, by have := i.isLt; have := j.isLt; omega⟩
-    have hv : C.vertex (Fin.castLT i
-        (Nat.lt_trans i.isLt (Nat.succ_lt_succ j.isLt))) = Bminus.vertex ib := by
-      exact hBtoC.2.1 ib
-    apply hfixed
-    refine ⟨Bminus.vertex ib, vertexMem _ _, ?_⟩
-    change Bminus.vertex ib ∈ G.ends (C.edge j)
-    rw [hi, hv]
-    exact Sym2.mem_mk_right _ _
+  have fixedC (j : Fin C.length) : mu (C.edge j) = phi (C.edge j) :=
+    coloring_eq_of_adjoined_prefix hfixed hBtoC hlenC j
   have missingEq (S : TreeSequence G e0) (hS : TreeSequenceVertexSet S ⊆ TreeSequenceVertexSet
       Bminus) : TreeMissingColors mu S = TreeMissingColors phi S := by
     unfold TreeMissingColors

@@ -221,9 +221,8 @@ private theorem helper_advance_428.{u_1, u_2} :
   let X := TreeSequencePrefix T (A.length + (m + 1)) (by have := A.positive; omega) (by omega)
   let Y := TreeSequencePrefix T (A.length + m) (by have := A.positive; omega) (by omega)
   have hXT : TreeSequenceInitialSegment X T := ⟨by exact le_of_lt hmT, fun _ => rfl, fun _ => rfl⟩
-  have hAX : TreeSequenceInitialSegment A X := common hAT hXT (by
-      dsimp [X, TreeSequencePrefix]
-      omega)
+  have hAX : TreeSequenceInitialSegment A X := common hAT hXT
+    (by dsimp [X, TreeSequencePrefix]; omega)
   have hXB : TreeSequenceInitialSegment X B :=
     common hXT hBT (by dsimp [X, B, TreeSequencePrefix]; omega)
   have hAXlt : A.length < X.length := by dsimp [X, TreeSequencePrefix]; omega
@@ -245,8 +244,7 @@ private theorem helper_advance_428.{u_1, u_2} :
   have hYvertex : Y.vertex (Fin.last Y.length) = B.vertex jm := rfl
   have hXvertex : X.vertex (Fin.last X.length) = B.vertex jnext := rfl
   have haM : alpha ∈ MissingColors G P.coloring (B.vertex jm) := by
-    rw [hfullY, hYvertex] at ha
-    exact ha
+    rwa [hfullY, hYvertex] at ha
   obtain ⟨theta, htheta⟩ := hvertexMissing P.coloring P.minimumContext.proper
     P.minimumContext.oneEdgeUncolored (B.vertex jnext)
   have nextMember (S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
@@ -254,8 +252,7 @@ private theorem helper_advance_428.{u_1, u_2} :
       (hcLast : c ∈ MissingColors G S.coloring (T.vertex (Fin.last T.length))) :
       m + 1 ∈ HierarchyEligibleCommonMissingIndices G k e0 input T phi ett base C ctx := by
     refine Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, S, c, ?_, hcLast⟩
-    rw [hfullX, hXvertex]
-    exact hc
+    rwa [hfullX, hXvertex]
   have excNext (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (b : Fin
       k) (hb : b ∈ MissingColors G R.coloring (B.vertex jnext)) (t : Fin T.length) (hlo : A.length
       ≤ t.val) (hhi : t.val < X.length) (hcol : R.coloring (T.edge t) = some b) : TreeIncidentEdge

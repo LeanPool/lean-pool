@@ -34,18 +34,18 @@ theorem ScheideReplacementExitNotDefective {V E : Type*}
     (hlast : L.lastInside ∉ TreeSequenceVertexSet T)
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (hpair : L.lastInside ∈ ({(R d).u1, (R d).u2} : Finset V))
-    (hgraph : TwoColorIncidenceGraph G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+    (hgraph : TwoColorIncidenceGraph G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d))) D.alpha0 alpha =
       TwoColorIncidenceGraph G phi D.alpha0 alpha) :
-    (∃ beta, beta ∈ MissingColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+    (∃ beta, beta ∈ MissingColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d))) L.lastInside ∧
-      beta ∈ TreeFreeColors (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+      beta ∈ TreeFreeColors (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d))) (R d).replacementTree) ∧
-    alpha ∉ DefectiveColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+    alpha ∉ DefectiveColors G (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
         (Sum.inl (D.v0 d)))
       (TreeSequenceVertexSet (R d).replacementTree) := by
   classical
-  let phiD := TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   let Td := (R d).replacementTree
   let VT := TreeSequenceVertexSet Td
   let Z := TreeSequenceVertexSet T \
@@ -111,14 +111,14 @@ theorem ScheideReplacementExitNotDefective {V E : Type*}
     by_cases heq : y0 = D.v0 d
     · rw [heq]
       change D.alpha0 ∈ MissingColors G
-        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))) (D.v0 d)
+        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))) (D.v0 d)
       rw [heffect.2.2.2.1]
       apply Finset.mem_insert_of_mem
       apply Finset.mem_erase.mpr
       exact ⟨D.alpha0_not_block (D.gammaIndex d), by
         simpa [y0, heq] using D.alpha0_missing_at_y0⟩
     · change D.alpha0 ∈ MissingColors G
-        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))) y0
+        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))) y0
       rw [heffect.2.2.2.2.2.1 y0 hy0T heq]
       simpa [y0] using D.alpha0_missing_at_y0
   have hmissingNonempty : (MissingColors G phiD L.lastInside).Nonempty := by
@@ -134,7 +134,7 @@ theorem ScheideReplacementExitNotDefective {V E : Type*}
   have hbetaUnused : beta ∉ TreeUsedColors phiD Td := by
     intro hused
     have hused' : beta ∈ TreeUsedColors
-        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d))) (R d).replacementTree := by
       simpa [phiD, Td] using hused
     obtain ⟨z, hzZ, hzMissing⟩ :=

@@ -62,8 +62,8 @@ abbrev helperFinish4308Conditions.{u_1, u_2} : Prop :=
       let A : TreeSequence G e0 := HierarchyStarredStage H (Fin.last H.dividerCount);
       let ell : ℕ := T.length - A.length;
       let Ty : TreeSequence G e0 := TreeSequencePrefix T (min (A.length + (ell - (1 : ℕ)))
-        T.length) (by omega) (by omega); alpha ∈ TreeMissingColors phi Ty ∧ beta ∈
-        TreeMissingColors phi Ty) →
+        T.length) (by have := A.positive; have := T.positive; omega) (by omega);
+      alpha ∈ TreeMissingColors phi Ty ∧ beta ∈ TreeMissingColors phi Ty) →
   (let H : TashkinovHierarchy ett base := C.hierarchy;
     let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
     let A : TreeSequence G e0 := HierarchyStarredStage H q;
@@ -90,7 +90,8 @@ abbrev helperFinish4308Conditions.{u_1, u_2} : Prop :=
   let vb : V := T.vertex ib;
   let ell : ℕ := T.length - A.length;
   let yLength : ℕ := min (A.length + (ell - (1 : ℕ))) T.length;
-  let Y : TreeSequence G e0 := TreeSequencePrefix T yLength (by omega) (by omega);
+  let Y : TreeSequence G e0 := TreeSequencePrefix T yLength
+    (by have := A.positive; have := T.positive; omega) (by omega);
   (∀ (S : TreeSequence G e0), TreeSequenceInitialSegment S S) →
   (∀ {S U W : TreeSequence G e0}, TreeSequenceInitialSegment S U → TreeSequenceInitialSegment U W
     → TreeSequenceInitialSegment S W) →
@@ -129,28 +130,34 @@ abbrev helperFinish4308Conditions.{u_1, u_2} : Prop :=
   A.length < B.length →
   TreeSequenceInitialSegment B Y →
   B.length < T.length →
-  ∀ (rpB : (1 : ℕ) ≤ ett.1)
-    (aboveB : TreeSequenceInitialSegment (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 +
-      (2 : ℕ)))) B)
-    (strictB : (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+  ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
+    (aboveB : TreeSequenceInitialSegment (ett.series.data.tree (⟨ett.rounds, by omega⟩ :
+      Fin (ett.rounds + (2 : ℕ)))) B)
+    (strictB : (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
       B.length)
-    (belowB : TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-    (genB : phi = ett.series.data.coloring (Fin.last ett.1)),
-  MaximumProperty { rounds := ett.1, roundsPositive := rpB, series := ett.series, abovePenultimate
-    := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB
-    : ExtendedTashkinovTree G k e0 input B phi } →
-  { rounds := ett.1, roundsPositive := rpB, series := ett.series, abovePenultimate := aboveB,
+    (belowB : TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+    (genB : phi = ett.series.data.coloring (Fin.last ett.rounds)),
+  MaximumProperty
+      { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+        abovePenultimate := aboveB,
+        strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
+          ExtendedTashkinovTree G k e0 input B phi } →
+  { rounds := ett.rounds, roundsPositive := rpB, series := ett.series, abovePenultimate := aboveB,
     strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
-    ExtendedTashkinovTree G k e0 input B phi }.series ≍ ett.series →
-  ∀ (baseB : HierarchyBase { rounds := ett.1, roundsPositive := rpB, series := ett.series,
-      abovePenultimate := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB,
-      generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi } phi),
+      ExtendedTashkinovTree G k e0 input B phi }.series ≍ ett.series →
+  ∀ (baseB : HierarchyBase
+      { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+        abovePenultimate := aboveB,
+        strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
+          ExtendedTashkinovTree G k e0 input B phi } phi),
   baseB.core = base.core →
   baseB.closure = base.closure →
   (↑baseB.supportPosition : ℕ) = (↑base.supportPosition : ℕ) →
-  ∀ (HB : TashkinovHierarchy { rounds := ett.1, roundsPositive := rpB, series := ett.series,
-      abovePenultimate := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB,
-      generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi } baseB)
+  ∀ (HB : TashkinovHierarchy
+      { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+        abovePenultimate := aboveB,
+        strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
+          ExtendedTashkinovTree G k e0 input B phi } baseB)
     (hcountB : HB.dividerCount = H.dividerCount),
   (∀ (j : Fin (HB.dividerCount + (1 : ℕ))),
     have jo : Fin (H.dividerCount + (1 : ℕ)) := Fin.cast (by omega) j; HB.stage j.castSucc =
@@ -163,9 +170,10 @@ abbrev helperFinish4308Conditions.{u_1, u_2} : Prop :=
       j = HierarchyStoredColorsAt H jo ∧ HierarchyStageMissingColors HB j =
       HierarchyStageMissingColors H jo ∧ ∀ (eta : Fin k), goodB.gamma j eta = C.good.gamma jo eta
       ∧ HierarchySegmentColors HB j eta ⊆ HierarchySegmentColors H jo eta) →
-  let ettB : ExtendedTashkinovTree G k e0 input B phi := { rounds := ett.rounds, roundsPositive :=
-    rpB, series := ett.series, abovePenultimate := aboveB, strictAbovePenultimate := strictB,
-    belowFinal := belowB, generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi };
+  let ettB : ExtendedTashkinovTree G k e0 input B phi :=
+      { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
+        abovePenultimate := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB,
+        generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi };
   (∀ {S U : TreeSequence G e0}, TreeSequenceInitialSegment S U → TreeMissingColors phi S ⊆
     TreeMissingColors phi U) →
   ((0 : ℕ) < H.dividerCount ∧ (alpha ∈ TreeMissingColors phi (H.stage (⟨H.dividerCount, by omega⟩
@@ -550,26 +558,26 @@ theorem helper_terminalRoute_532.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
           phi)
       (_ :
         TashkinovHierarchy
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -650,26 +658,26 @@ theorem helper_augmentationControlled_640.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (_ : TreeSequenceInitialSegment B T) (_ : B.length < T.length) (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (_ : TreeSequenceInitialSegment B T) (_ : B.length < T.length) (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
           phi)
       (_ :
         TashkinovHierarchy
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -757,25 +765,25 @@ theorem helper_replacement_742.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (_ :
         MaximumProperty
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi })
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -783,7 +791,7 @@ theorem helper_replacement_742.{u_1, u_2} :
       (_ : baseB.core = base.core)
       (HB :
         TashkinovHierarchy
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -936,26 +944,26 @@ theorem helper_outsideStored_1149.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
           phi)
       (_ :
         TashkinovHierarchy
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -1140,26 +1148,26 @@ theorem helper_storedOrMissing_1276.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
           phi)
       (_ :
         TashkinovHierarchy
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -1202,26 +1210,26 @@ theorem helper_treeControlled_1302.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
           phi)
       (_ :
         TashkinovHierarchy
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -1274,26 +1282,26 @@ theorem helper_allControlled_1331.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
           phi)
       (_ :
         TashkinovHierarchy
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }
@@ -1358,19 +1366,19 @@ theorem helper_closureBToA_1398.{u_1, u_2} :
         (have this : (1 : ℕ) ≤ A.length := A.positive;
         Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦ by omega)
         (by omega);
-    ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    ∀ (rpB : (1 : ℕ) ≤ ett.rounds)
       (aboveB :
         TreeSequenceInitialSegment
-          (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))) B)
+          (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) B)
       (strictB :
-        (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+        (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ)))).length <
           B.length)
       (belowB :
-        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-      (genB : phi = ett.series.data.coloring (Fin.last ett.1))
+        TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
+      (genB : phi = ett.series.data.coloring (Fin.last ett.rounds))
       (baseB :
         HierarchyBase
-          { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+          { rounds := ett.rounds, roundsPositive := rpB, series := ett.series,
             abovePenultimate := aboveB, strictAbovePenultimate := strictB,
             belowFinal := belowB, generatingColoring := genB :
             ExtendedTashkinovTree G k e0 input B phi }

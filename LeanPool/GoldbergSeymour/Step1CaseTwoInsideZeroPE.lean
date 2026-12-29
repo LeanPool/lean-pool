@@ -390,45 +390,8 @@ lemma Step1CaseTwoInsideZeroPE {V E : Type*} [Fintype V] [Fintype E] [DecidableE
       exact (missingIff phi u beta).mp hm f huf ((betaFixed f).mp hf)
   have pathEdgeOutside : ∀ (u v : V) (P : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl
       u) (Sum.inl v)), TreeExitPath T phi alpha beta u v P → ∀ f : E, Sum.inr f ∈ P.support → ∃ w
-      : V, w ∉ TreeSequenceVertexSet T ∧ Incident G w f := by
-    intro u v P hExit f hf
-    obtain ⟨m, hm, hmle⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hf
-    have hmpos : 0 < m := by
-      by_contra h
-      have hmzero : m = 0 := by omega
-      rw [hmzero] at hm
-      simp at hm
-    have hmlt : m < P.length := by
-      by_contra h
-      have hmlast : m = P.length := by omega
-      rw [hmlast] at hm
-      simp at hm
-    have hprev := P.adj_getVert_succ (i := m - 1) (by omega)
-    rw [show m - 1 + 1 = m by omega, hm] at hprev
-    obtain ⟨w, hwPrev⟩ : ∃ w : V, P.getVert (m - 1) = Sum.inl w := by
-      cases hnode : P.getVert (m - 1) with
-      | inl w => exact ⟨w, rfl⟩
-      | inr e => rw [hnode] at hprev; exact False.elim hprev
-    have hnext := P.adj_getVert_succ (i := m) hmlt
-    rw [hm] at hnext
-    obtain ⟨z, hzNext⟩ : ∃ z : V, P.getVert (m + 1) = Sum.inl z := by
-      cases hnode : P.getVert (m + 1) with
-      | inl z => exact ⟨z, rfl⟩
-      | inr e => rw [hnode] at hnext; exact False.elim hnext
-    rw [hwPrev] at hprev
-    rw [hzNext] at hnext
-    by_cases hwT : w ∈ TreeSequenceVertexSet T
-    · by_cases hzT : z ∈ TreeSequenceVertexSet T
-      · have hwv : w = v := (hExit.2.2.2.2.2 w hwT).mp (by
-          rw [← hwPrev]; exact P.getVert_mem_support _)
-        have hzv : z = v := (hExit.2.2.2.2.2 z hzT).mp (by
-          rw [← hzNext]; exact P.getVert_mem_support _)
-        have heq : P.getVert (m - 1) = P.getVert (m + 1) := by rw [hwPrev, hzNext, hwv, hzv]
-        have hindices := hExit.1.getVert_injOn
-          (show m - 1 ≤ P.length by omega) (show m + 1 ≤ P.length by omega) heq
-        omega
-      · exact ⟨z, hzT, hnext.1⟩
-    · exact ⟨w, hwT, hprev.1⟩
+      : V, w ∉ TreeSequenceVertexSet T ∧ Incident G w f :=
+    fun _ _ _ hExit _ hf => hExit.exists_outside_incident hf
   exact @helper_continuation_382 (@V) (@E) inferInstance inferInstance inferInstance
       inferInstance (@G) (@k) (@e0) (@input) (@T) (@phi) (@ett) (@hMP) (@hpositive) (@hproper)
       (@hone) (@hlower) (@base) (@H) (@good) (@alpha) (@beta) (@a₁) (@b₁) (@a₂) (@b₂) (@a₃) (@b₃)

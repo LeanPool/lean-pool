@@ -207,6 +207,63 @@ private theorem helper_continuation_355.{u_1, u_2} :
     a₁ b₁ a₂ b₂ Q₁ Q₂ hQ₁Prefix hQ₂Prefix
     (by simpa [hsQ₁, hsQ₂] using hpaths₁₂) ha₁₂
 
+/-- If a two-color path passes through an edge, then it passes through both of its endpoints. -/
+private theorem incident_mem_support_of_isPath {V E : Type*}
+    {G : LooplessMultigraph V E} {k : ℕ} {phi : PartialEdgeColoring E k} {alpha beta : Fin k}
+    {u v : V} {p : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl u) (Sum.inl v)} {f : E}
+    {x : V} (hp : p.IsPath) (hf : Sum.inr f ∈ p.support) (hxf : Incident G x f) :
+    Sum.inl x ∈ p.support := by
+  obtain ⟨n, hn, hnle⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hf
+  have hnpos : 0 < n := by
+    by_contra h
+    have hnzero : n = 0 := by omega
+    rw [hnzero] at hn
+    simp at hn
+  have hnlt : n < p.length := by
+    by_contra h
+    have hneq : n = p.length := by omega
+    rw [hneq] at hn
+    simp at hn
+  have hprev := p.adj_getVert_succ (i := n - 1) (by omega)
+  have hnext := p.adj_getVert_succ (i := n) hnlt
+  rw [show n - 1 + 1 = n by omega, hn] at hprev
+  rw [hn] at hnext
+  cases hpreveq : p.getVert (n - 1) with
+  | inr g => rw [hpreveq] at hprev; exact False.elim hprev
+  | inl y =>
+    rw [hpreveq] at hprev
+    cases hnexteq : p.getVert (n + 1) with
+    | inr g => rw [hnexteq] at hnext; exact False.elim hnext
+    | inl z =>
+      rw [hnexteq] at hnext
+      have hyz : y ≠ z := by
+        intro hyz
+        have hverts : p.getVert (n - 1) = p.getVert (n + 1) := by rw [hpreveq, hnexteq, hyz]
+        have hidx := hp.getVert_injOn (show n - 1 ≤ p.length by omega)
+          (show n + 1 ≤ p.length by omega) hverts
+        omega
+      have hends : G.ends f = s(y, z) := (Sym2.mem_and_mem_iff hyz).mp ⟨hprev.1, hnext.1⟩
+      have hx : x = y ∨ x = z := by simpa [Incident, hends] using hxf
+      rcases hx with rfl | rfl
+      · rw [← hpreveq]; exact p.getVert_mem_support _
+      · rw [← hnexteq]; exact p.getVert_mem_support _
+
+/-- With a positive number of dividers the last starred stage is an ordinary stage. -/
+private theorem starredStage_last_of_dividerCount_pos {V E : Type*} [Fintype V] [Fintype E]
+    [DecidableEq V] [DecidableEq E] {G : LooplessMultigraph V E} {k : ℕ} {e0 : E}
+    {input : PartialEdgeColoring E k} {T : TreeSequence G e0} {phi : PartialEdgeColoring E k}
+    {ett : ExtendedTashkinovTree G k e0 input T phi} {base : HierarchyBase ett phi}
+    (H : TashkinovHierarchy ett base) (hpositive : 0 < H.dividerCount) :
+    HierarchyStarredStage H (Fin.last H.dividerCount) =
+      H.stage (Fin.last H.dividerCount).castSucc := by
+  let i : Fin H.dividerCount := ⟨H.dividerCount - 1, by omega⟩
+  have hi : i.succ = Fin.last H.dividerCount := by
+    apply Fin.ext
+    simp [i]
+    omega
+  rw [← hi]
+  simp [HierarchyStarredStage]
+
 private theorem helper_continuation_361.{u_1, u_2} :
     open scoped Classical in
     ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] (G :
@@ -269,50 +326,13 @@ private theorem helper_continuation_361.{u_1, u_2} :
       hthetaBeta hthetaMissing hthetaClosedStar hnoSmaller hdividerPositive A hAstage hAT
       segmentSubset hsub i₁ i₂ j₃ t₃ hb₁A hb₂A boundaryOfCrossing noBoundary nu hrecolor
       hnuProper hnuOne hnuStable hfixed remoteMissing
-  have incidentVertexSupport {u v : V} {p : (TwoColorIncidenceGraph G phi alpha beta).Walk
-      (Sum.inl u) (Sum.inl v)} {f : E} {x : V} (hp : p.IsPath) (hf : Sum.inr f ∈ p.support) (hxf :
-      Incident G x f) : Sum.inl x ∈ p.support := by
-    obtain ⟨n, hn, hnle⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hf
-    have hnpos : 0 < n := by
-      by_contra h
-      have hnzero : n = 0 := by omega
-      rw [hnzero] at hn
-      simp at hn
-    have hnlt : n < p.length := by
-      by_contra h
-      have hneq : n = p.length := by omega
-      rw [hneq] at hn
-      simp at hn
-    have hprev := p.adj_getVert_succ (i := n - 1) (by omega)
-    have hnext := p.adj_getVert_succ (i := n) hnlt
-    rw [show n - 1 + 1 = n by omega, hn] at hprev
-    rw [hn] at hnext
-    cases hpreveq : p.getVert (n - 1) with
-    | inr g => rw [hpreveq] at hprev; exact False.elim hprev
-    | inl y =>
-      rw [hpreveq] at hprev
-      cases hnexteq : p.getVert (n + 1) with
-      | inr g => rw [hnexteq] at hnext; exact False.elim hnext
-      | inl z =>
-        rw [hnexteq] at hnext
-        have hyz : y ≠ z := by
-          intro hyz
-          have hverts : p.getVert (n - 1) = p.getVert (n + 1) := by rw [hpreveq, hnexteq, hyz]
-          have hidx := hp.getVert_injOn (show n - 1 ≤ p.length by omega)
-            (show n + 1 ≤ p.length by omega) hverts
-          omega
-        have hends : G.ends f = s(y, z) := (Sym2.mem_and_mem_iff hyz).mp ⟨hprev.1, hnext.1⟩
-        have hx : x = y ∨ x = z := by simpa [Incident, hends] using hxf
-        rcases hx with rfl | rfl
-        · rw [← hpreveq]; exact p.getVert_mem_support _
-        · rw [← hnexteq]; exact p.getVert_mem_support _
   have pathBoundary {u v : V} (p : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl u)
       (Sum.inl v)) (hp : TreeExitPath T phi alpha beta u v p) {f : E} (hf : Sum.inr f ∈ p.support)
       (ht : TreeIncidentEdge T f) : f ∈ BoundaryEdges G (TreeSequenceVertexSet T) := by
     obtain ⟨x, hx, hxf⟩ := ht
     have unique : ∀ y, Incident G y f → y ∈ TreeSequenceVertexSet T → y = v := by
       intro y hyf hy
-      exact (hp.2.2.2.2.2 y hy).mp (incidentVertexSupport hp.1 hf hyf)
+      exact (hp.2.2.2.2.2 y hy).mp (incident_mem_support_of_isPath hp.1 hf hyf)
     obtain ⟨y, z, he⟩ : ∃ y z, G.ends f = s(y, z) := by
       generalize G.ends f = s
       induction s using Sym2.inductionOn with
@@ -459,15 +479,8 @@ lemma Step1CaseTwoInsidePositiveDivider {V E : Type*} [Fintype V] [Fintype E] [D
     H.dividerCount) : False := by
   classical
   let A := HierarchyStarredStage H (Fin.last H.dividerCount)
-  have hAstage : A = H.stage (Fin.last H.dividerCount).castSucc := by
-    let i : Fin H.dividerCount := ⟨H.dividerCount - 1, by omega⟩
-    have hi : i.succ = Fin.last H.dividerCount := by
-      apply Fin.ext
-      simp [i]
-      omega
-    dsimp [A]
-    rw [← hi]
-    simp [HierarchyStarredStage]
+  have hAstage : A = H.stage (Fin.last H.dividerCount).castSucc :=
+    starredStage_last_of_dividerCount_pos H hdividerPositive
   have hAT : TreeSequenceInitialSegment A T := by exact H.lastStarredInitialSegment
   have segmentSubset {B C : TreeSequence G e0} (hs : TreeSequenceInitialSegment B C) :
       TreeSequenceVertexSet B ⊆ TreeSequenceVertexSet C := by
