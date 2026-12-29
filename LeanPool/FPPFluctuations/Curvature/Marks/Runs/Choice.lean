@@ -119,7 +119,7 @@ theorem runs_choice_valid (hfit : ∀ l, (T.tube l).Fits)
       have hll : l ≠ l' := fun hl => hne (congrArg (fun x => T.candidate x j) hl)
       have hex : ∃ z, z ∈ (e : Sym2 (Vertex 1)) := by
         cases (e : Sym2 (Vertex 1)) using Sym2.ind with
-        | h x y => exact ⟨x, Sym2.mem_mk_left _ _⟩
+        | mk x y => exact ⟨x, Sym2.mem_mk_left _ _⟩
       obtain ⟨z, hz⟩ := hex
       have h₁ := he.2 z hz
       have h₂ := he'.2 z hz

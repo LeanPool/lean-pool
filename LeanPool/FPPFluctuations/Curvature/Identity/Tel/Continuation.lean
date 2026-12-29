@@ -103,7 +103,7 @@ private theorem tel_vertical_shift_layer (L : ℕ) (s : ℤ) (e : Edge 1) :
     layerOf L (edgeShift (vtx 0 s) e) = layerOf L e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change min (x + vtx 0 s).1 (y + vtx 0 s).1 / (L : ℤ) = min x.1 y.1 / (L : ℤ)
     simp only [Prod.fst_add, vtx, add_zero]
 

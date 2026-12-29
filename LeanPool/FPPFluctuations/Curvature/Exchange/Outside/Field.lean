@@ -45,7 +45,7 @@ theorem outside_layer_midpoint_bounds {L : ℕ} (hL : 1 ≤ L) (i : ℤ)
   have hs := (inLayer_iff_mem_stripEdgeSet hL i x).mp hx
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := hs.1 u (Sym2.mem_mk_left _ _)
     have hv := hs.1 v (Sym2.mem_mk_right _ _)
     change _ ≤ (↑(u.1 + v.1 : ℤ) : ℝ) / 2 ∧
@@ -85,7 +85,7 @@ private theorem outside_shift_midpoint_time (a b : ℤ) (x : Edge 1) :
     (edgeMidpoint (edgeShift (vtx a b) x)).1 = (edgeMidpoint x).1 + (a : ℝ) := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     change ((↑(u.1 + a + (v.1 + a) : ℤ) : ℝ) / 2) =
       (↑(u.1 + v.1 : ℤ) : ℝ) / 2 + a
     push_cast

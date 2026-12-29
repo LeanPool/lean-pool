@@ -240,7 +240,7 @@ theorem cond_infinitePi_pi (J : Finset I) {B : (i : I) → Set (X i)}
       · exact hB i h
       · exact MeasurableSet.univ
     · split_ifs with h
-      · exact ht i
+      · exact ht i h
       · exact MeasurableSet.univ
   rw [hset, Measure.infinitePi_pi μ hmt']
   have hfac : ∀ i ∈ s ∪ J, μ i (t' i) =

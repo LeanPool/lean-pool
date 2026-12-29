@@ -55,7 +55,7 @@ private theorem repair_layerOf_verticalShift (L : ℕ) (s : ℤ) (e : Edge 1) :
     layerOf L ((latticeShift (vtx 0 s)).mapEdgeSet e) = layerOf L e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change min (x + vtx 0 s).1 (y + vtx 0 s).1 / (L : ℤ) = min x.1 y.1 / (L : ℤ)
     simp only [Prod.fst_add, vtx, add_zero]
 
@@ -130,7 +130,7 @@ private theorem repair_joiningVertical_verticalShift (L : ℕ) (s : ℤ) (e : Ed
     IsJoiningVertical L ((latticeShift (vtx 0 s)).mapEdgeSet e) ↔ IsJoiningVertical L e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change ((x + vtx 0 s).1 = (y + vtx 0 s).1 ∧
         (L : ℤ) ∣ min (x + vtx 0 s).1 (y + vtx 0 s).1) ↔
       (x.1 = y.1 ∧ (L : ℤ) ∣ min x.1 y.1)

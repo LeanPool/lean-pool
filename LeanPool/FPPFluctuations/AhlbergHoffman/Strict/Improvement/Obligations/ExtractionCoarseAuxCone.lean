@@ -265,11 +265,11 @@ of the face
 endpoints `e, e'` (in either order). -/
 theorem contact_cone (e e' : Plane) (hee : (e = f.a ∧ e' = f.b) ∨ (e = f.b ∧ e' = f.a)) (z : Plane)
 (hz : z ≠ 0)
-    (hμ : μ.1 z = f.h z) : ∃ α β : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ 0 < α + β ∧ z = α • e + β • e' := by
-  have hne : μ.1 z ≠ 0 := fun h => hz (μ.2 z h)
-  have hpos : 0 < μ.1 z := lt_of_le_of_ne (apply_nonneg μ.1 z) (Ne.symm hne)
-  set c := μ.1 z with hc
-  have hx : (c⁻¹ • z) ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+    (hμ : μ.val z = f.h z) : ∃ α β : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ 0 < α + β ∧ z = α • e + β • e' := by
+  have hne : μ.val z ≠ 0 := fun h => hz (μ.property z h)
+  have hpos : 0 < μ.val z := lt_of_le_of_ne (apply_nonneg μ.val z) (Ne.symm hne)
+  set c := μ.val z with hc
+  have hx : (c⁻¹ • z) ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
     refine ⟨?_, ?_⟩
     · rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hpos), inv_mul_cancel₀ hne]
     · rw [map_smul, smul_eq_mul, ← hμ, inv_mul_cancel₀ hne]
@@ -292,7 +292,7 @@ theorem contact_interior (g : RoadGeometry f) (e e' : Plane)
     4)
     (hε : ε ≤ θ' / 4)
     (h1 : |g.frame e 0 - 1| ≤ ε ∧ |g.frame e 1| ≤ ε ∧ |g.frame e' 0| ≤ ε ∧ |g.frame e' 1 - 1| ≤ ε) :
-    ∀ z : Plane, z ≠ 0 → μ.1 z = f.h z →
+    ∀ z : Plane, z ≠ 0 → μ.val z = f.h z →
       z ∈ interior {z : Plane | abCoord g z ∈ coneAB (g.s : ℝ) θ'} := by
   intro z hz hμ
   have hcont : Continuous (abCoord g) := by

@@ -132,6 +132,131 @@ private theorem dirs_angle_bound {c E D P β s : ℝ} {x v : Pt 1}
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left hneg (by positivity))
 
+private theorem dirs_exists_terminal_bounds_part1 (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
+    (b₀ α L : ℝ) (hL : 0 < L) (v : ℝ≥0) (θ aS C c₁ Cs a β : ℝ) (haS : 1 / 2 < aS)
+    (haS₁ : aS < (0.6 : ℝ)) (ha : aS < a) (hβ : 0 < β) (hβa : a ≤ 1 - 2 * β) (hβα : 2 * β ≤ α)
+    (A T₁ : ℝ) (hA : 1 ≤ A) (hT₁ : 1 ≤ T₁) (H T₂ : ℝ) (hH : 1 ≤ H)
+    (hchord : ∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1) (l : ℝ), T₂ ≤ l → ∀ (ω : Config 1), RegAbove μ v
+        θ aS C c₁ Cs N p l ω → ∀ (R : ℝ), l ≤ R → ∀ (x y : Vertex 1), ‖point x - point p‖ ≤ R →
+        ‖point y - point p‖ ≤ R → InStrip 0 N x → InStrip 0 N y → |(↑(y.2 0 - x.2 0) : ℝ)| ≤ 2 *
+        |(↑(y.1 - x.1) : ℝ)| → (stripTime 0 N ω x y).toReal ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 →
+        ℝ) (point y - point x) + H * R ^ a) (T₃ Dμ : ℝ) (hDμ : 1 ≤ Dμ)
+    (hμ : ∀ (w : Pt 1), ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) w ≤ Dμ * ‖w‖) (c : ℝ) (hc : 0 < c)
+    (hangle : ∀ (a b : ℝ), c * ‖pt2 a b‖ * angle (pt2 a b) (pt2 1 t₀) ^ 2 ≤ ((↑μ : Seminorm ℝ (Pt
+        1)) : Pt 1 → ℝ) (pt2 a b) - ((slopeCost μ t₀ - b₀ * t₀) * a + b₀ * b)) (κ ρ : ℝ)
+    (hκ : 0 < κ) (hρ : 0 < ρ)
+    (hvertical : ∀ (t : ℝ), |t - t₀| ≤ ρ → ∀ (p : ℝ), (∀ (s : ℝ), slopeCost μ t + p * (s - t) ≤
+        slopeCost μ s) → |p| ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ)
+    (hq : ∀ (u : ℝ), slopeCost μ t₀ + b₀ * (u - t₀) ≤ slopeCost μ u)
+    (hgap : |b₀| ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ) (T₄ T₅ : ℝ) :
+    let P : ℝ := 1 + 4 * (2 * A + ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 1 0) + κ / 2) / κ
+    ∀ (hP : 1 ≤ P),
+    let J : ℝ := 2 * A + (|b₀| + κ / 2) * P
+    let E : ℝ := Dμ + |b₀| + H * 3 ^ a + A * P ^ aS + L * (P + 2)
+    ∀ (hE : 0 < E),
+    let B : ℝ := √(E / c) * P ^ β
+    let T : ℝ := max T₁ (max T₂ (max T₃ (max T₄ T₅)))
+    ∀ (hT : 1 ≤ T) (hTT₂ : T₂ ≤ T) (N : ℤ) (hN : 2 ≤ N) (p : Vertex 1) (hp : InStrip 0 N p)
+      (l : ℝ) (hl : T ≤ l) (hD : 4 * l ≤ (↑(N - p.1) : ℝ)) (ω : Config 1)
+      (hreg : RegAbove μ v θ aS C c₁ Cs N p l ω) (f : ℤ → ℝ)
+      (hf : ∀ (i j : ℤ), |f i + b₀ * (↑i : ℝ) - (f j + b₀ * (↑j : ℝ))| ≤ L * (↑N : ℝ) ^ (-α) *
+          |(↑i : ℝ) - (↑j : ℝ)|) (j : ℤ) (γ : (latticeGraph 1).Walk p (vtx N j))
+      (hmin : (↑((↑(walkCost ω γ) : ℝ) + f j) : EReal) = termCost N ω f p),
+    let i : ℤ := p.2 0
+    let D : ℝ := (↑(N - p.1) : ℝ)
+    let y : Vertex 1 := vtx N j
+    let s : ℝ := ‖point y - point p‖
+    let b : ℝ := (↑j : ℝ) - (↑i : ℝ)
+    ∀ (hD₀' : 1 ≤ D) (hDl : l ≤ D) (hDN : D ≤ (↑N : ℝ)) (hy : point y - point p = pt2 D b)
+      (hDs : D ≤ s) (hsb : s ≤ D + |b|) (habs : |b| ≤ s)
+      (hfreelower : -(A * s ^ aS) ≤ (↑(passageTime ω p y) : ℝ) - ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1
+          → ℝ) (pt2 D b)) (hfreecost : (↑(passageTime ω p (vtx N j)) : ℝ) ≤ (↑(walkCost ω γ) : ℝ))
+      (hhorizontal : ‖point (vtx N i) - point p‖ = D)
+      (htest : (stripTime 0 N ω p (vtx N i)).toReal ≤ A * (‖point (vtx N i) - point p‖ + D ^ aS) ∧
+          ((A * D) ^ (0.9 : ℝ) ≤ (↑N : ℝ) → |(stripTime 0 N ω p (vtx N i)).toReal - ((↑μ :
+          Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (point (vtx N i) - point p)| ≤ A * D ^ (0.85 : ℝ)))
+      (hcost₀ : (↑(walkCost ω γ) : ℝ) + f j ≤ contactDist N ω p (vtx N i) + f i)
+      (hpowD : D ^ aS ≤ D) (hcost₁ : (↑(walkCost ω γ) : ℝ) + f j ≤ 2 * A * D + f i)
+      (hpen : -(L * (↑N : ℝ) ^ (-α) * |(↑j : ℝ) - (↑i : ℝ)|) ≤ f j + b₀ * (↑j : ℝ) - (f i + b₀ *
+          (↑i : ℝ))) (hsep : f i - f j ≤ b₀ * b + κ / 2 * |b|) (hpw : A * s ^ aS ≤ κ / 4 * s)
+      (hvis : ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) * |b| - ((↑μ : Seminorm ℝ (Pt 1)) :
+          Pt 1 → ℝ) (pt2 1 0) * D ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 D b))
+      (hbilin : b₀ * b ≤ |b₀| * |b|)
+      (hgapb : |b₀| * |b| ≤ (((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - κ) * |b|)
+      (hsP : s ≤ P * D) (hcost : (↑(walkCost ω γ) : ℝ) ≤ J * D),
+    angle (point (vtx N j) - point p) (pt2 1 t₀) ≤ B * ‖point (vtx N j) - point p‖ ^ (-β) := by
+  intro P hP J E hE B T hT hTT₂ N hN p hp l hl hD ω hreg f hf j γ hmin i D y s b hD₀' hDl hDN hy
+    hDs hsb habs hfreelower hfreecost hhorizontal htest hcost₀ hpowD hcost₁ hpen hsep hpw hvis
+      hbilin hgapb hsP hcost
+  let k : ℤ := i + ⌊D * t₀⌋
+  let b' : ℝ := (k : ℝ) - i
+  have hround : |b' - D * t₀| ≤ 1 := by
+    dsimp [b', k]
+    push_cast
+    exact abs_le.mpr ⟨by linarith [Int.lt_floor_add_one (D * t₀)],
+      by linarith [Int.floor_le (D * t₀)]⟩
+  have hb' : |b'| ≤ 2 * D := by
+    have hh := (abs_sub_abs_le_abs_sub b' (D * t₀)).trans hround
+    rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ D)] at hh
+    linarith only [hh, mul_le_mul_of_nonneg_left ht₀ (show 0 ≤ D by linarith), hD₀']
+  have hy' : point (vtx N k) - point p = pt2 D b' := by rw [dirs_point_sub_pt2]; simp [D, b', i,
+    vtx]
+  have hy'R : ‖point (vtx N k) - point p‖ ≤ 3 * D := by
+    rw [hy']
+    exact (dirs_norm_pt2_le D b').trans (by rw [abs_of_nonneg (by linarith : 0 ≤ D)]; linarith)
+  have hupper := hchord N hN p l (hTT₂.trans hl) ω hreg (3 * D) (by linarith only [hDl, hD₀'])
+    p (vtx N k) (by simpa using (show 0 ≤ 3 * D by positivity)) hy'R hp
+    (crude_inStrip_vtx_right (by omega) k) (by
+      change |((k - p.2 0 : ℤ) : ℝ)| ≤ 2 * |D|
+      rw [Int.cast_sub, abs_of_nonneg (by linarith : 0 ≤ D)]
+      exact hb')
+  have hroundcost :=
+    dirs_rounded_chord_cost μ (by linarith : 0 ≤ D) (zero_le_one.trans hDμ) (hμ _) hround
+  have hpen' := (abs_le.mp (hf k j)).2
+  have hkdiff : |(k : ℝ) - j| ≤ (P + 2) * D := by
+    rw [show (k : ℝ) - j = b' - b by dsimp [b', b]; ring]
+    exact (abs_sub _ _).trans (by linarith only [hb', habs.trans hsP])
+  have hnα : (N : ℝ) ^ (-α) ≤ D ^ (-α) :=
+    Real.rpow_le_rpow_of_nonpos (by linarith) hDN (by linarith)
+  have hε := mul_le_mul (mul_le_mul_of_nonneg_left hnα hL.le) hkdiff (abs_nonneg _)
+    (by positivity : 0 ≤ L * D ^ (-α))
+  have hpen'' : f k - f j ≤ b₀ * (b - b') + L * (P + 2) * D ^ (1 - 2 * β) := by
+    have hpow := Real.rpow_le_rpow_of_exponent_le hD₀'
+      (show -α + 1 ≤ 1 - 2 * β by linarith)
+    have hh : L * D ^ (-α) * ((P + 2) * D) ≤ L * (P + 2) * D ^ (1 - 2 * β) := by
+      rw [show L * D ^ (-α) * ((P + 2) * D) = L * (P + 2) * (D ^ (-α) * D ^ (1 : ℝ)) by
+        rw [Real.rpow_one]; ring, ← Real.rpow_add (by linarith : 0 < D)]
+      exact mul_le_mul_of_nonneg_left hpow (by positivity)
+    dsimp [b, b']
+    linarith only [hpen', hε, hh]
+  have hc' := dirs_term_compare hN ω f hp γ hmin k
+  change (walkCost ω γ : ℝ) + f j ≤ (stripTime 0 N ω p (vtx N k)).toReal + f k at hc'
+  rw [hy'] at hupper
+  have hbround : b₀ * (D * t₀ - b') ≤ |b₀| := by
+    have hh := mul_le_mul_of_nonneg_left hround (abs_nonneg b₀)
+    rw [abs_sub_comm, ← abs_mul, mul_one] at hh
+    exact (le_abs_self _).trans hh
+  have hpow₁ : (3 * D) ^ a ≤ (3 : ℝ) ^ a * D ^ (1 - 2 * β) := by
+    rw [Real.mul_rpow (by norm_num) (by linarith : 0 ≤ D)]
+    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hD₀' hβa) (by positivity)
+  have hpow₂ : s ^ aS ≤ P ^ aS * D ^ (1 - 2 * β) := by
+    refine (Real.rpow_le_rpow (norm_nonneg _) hsP (by linarith)).trans ?_
+    rw [Real.mul_rpow (by positivity : 0 ≤ P) (by linarith : 0 ≤ D)]
+    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hD₀' (by linarith)) (by
+      positivity)
+  have hpow₃ := Real.one_le_rpow hD₀' (show 0 ≤ 1 - 2 * β by linarith)
+  have hfinal := hangle D b
+  rw [← hy] at hfinal hfreelower
+  change c * s * _ ≤ _ at hfinal
+  change (passageTime ω p y : ℝ) ≤ _ at hfreecost
+  have hquad : c * s * angle (point y - point p) (pt2 1 t₀) ^ 2 ≤ E * D ^ (1 - 2 * β) := by
+    dsimp [E]
+    nlinarith only [hfinal, hfreelower, hfreecost, hc', hupper, hroundcost, hpen'', hbround,
+      mul_le_mul_of_nonneg_left hpow₁ (show 0 ≤ H by positivity),
+      mul_le_mul_of_nonneg_left hpow₂ (show 0 ≤ A by positivity),
+      mul_le_mul_of_nonneg_left hpow₃ (show 0 ≤ Dμ + |b₀| by positivity)]
+  exact dirs_angle_bound hc hE.le (by linarith) hP hβ.le hDs hsP hquad
+
 theorem dirs_exists_terminal_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -280,73 +405,10 @@ theorem dirs_exists_terminal_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀|
       linarith only [hh, hm', hcost, mul_nonneg hc₁.le (show 0 ≤ D by linarith)]
     exact dirs_length_to_radius hD₀' hDs hJ.le hc₁
       (locTest_norm_support_le_length γ hz) (by exact_mod_cast hmlen.le)
-  · let k : ℤ := i + ⌊D * t₀⌋
-    let b' : ℝ := (k : ℝ) - i
-    have hround : |b' - D * t₀| ≤ 1 := by
-      dsimp [b', k]
-      push_cast
-      exact abs_le.mpr ⟨by linarith [Int.lt_floor_add_one (D * t₀)],
-        by linarith [Int.floor_le (D * t₀)]⟩
-    have hb' : |b'| ≤ 2 * D := by
-      have hh := (abs_sub_abs_le_abs_sub b' (D * t₀)).trans hround
-      rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ D)] at hh
-      linarith only [hh, mul_le_mul_of_nonneg_left ht₀ (show 0 ≤ D by linarith), hD₀']
-    have hy' : point (vtx N k) - point p = pt2 D b' := by rw [dirs_point_sub_pt2]; simp [D, b', i,
-      vtx]
-    have hy'R : ‖point (vtx N k) - point p‖ ≤ 3 * D := by
-      rw [hy']
-      exact (dirs_norm_pt2_le D b').trans (by rw [abs_of_nonneg (by linarith : 0 ≤ D)]; linarith)
-    have hupper := hchord N hN p l (hTT₂.trans hl) ω hreg (3 * D) (by linarith only [hDl, hD₀'])
-      p (vtx N k) (by simpa using (show 0 ≤ 3 * D by positivity)) hy'R hp
-      (crude_inStrip_vtx_right (by omega) k) (by
-        change |((k - p.2 0 : ℤ) : ℝ)| ≤ 2 * |D|
-        rw [Int.cast_sub, abs_of_nonneg (by linarith : 0 ≤ D)]
-        exact hb')
-    have hroundcost :=
-      dirs_rounded_chord_cost μ (by linarith : 0 ≤ D) (zero_le_one.trans hDμ) (hμ _) hround
-    have hpen' := (abs_le.mp (hf k j)).2
-    have hkdiff : |(k : ℝ) - j| ≤ (P + 2) * D := by
-      rw [show (k : ℝ) - j = b' - b by dsimp [b', b]; ring]
-      exact (abs_sub _ _).trans (by linarith only [hb', habs.trans hsP])
-    have hnα : (N : ℝ) ^ (-α) ≤ D ^ (-α) :=
-      Real.rpow_le_rpow_of_nonpos (by linarith) hDN (by linarith)
-    have hε := mul_le_mul (mul_le_mul_of_nonneg_left hnα hL.le) hkdiff (abs_nonneg _)
-      (by positivity : 0 ≤ L * D ^ (-α))
-    have hpen'' : f k - f j ≤ b₀ * (b - b') + L * (P + 2) * D ^ (1 - 2 * β) := by
-      have hpow := Real.rpow_le_rpow_of_exponent_le hD₀'
-        (show -α + 1 ≤ 1 - 2 * β by linarith)
-      have hh : L * D ^ (-α) * ((P + 2) * D) ≤ L * (P + 2) * D ^ (1 - 2 * β) := by
-        rw [show L * D ^ (-α) * ((P + 2) * D) = L * (P + 2) * (D ^ (-α) * D ^ (1 : ℝ)) by
-          rw [Real.rpow_one]; ring, ← Real.rpow_add (by linarith : 0 < D)]
-        exact mul_le_mul_of_nonneg_left hpow (by positivity)
-      dsimp [b, b']
-      linarith only [hpen', hε, hh]
-    have hc' := dirs_term_compare hN ω f hp γ hmin k
-    change (walkCost ω γ : ℝ) + f j ≤ (stripTime 0 N ω p (vtx N k)).toReal + f k at hc'
-    rw [hy'] at hupper
-    have hbround : b₀ * (D * t₀ - b') ≤ |b₀| := by
-      have hh := mul_le_mul_of_nonneg_left hround (abs_nonneg b₀)
-      rw [abs_sub_comm, ← abs_mul, mul_one] at hh
-      exact (le_abs_self _).trans hh
-    have hpow₁ : (3 * D) ^ a ≤ (3 : ℝ) ^ a * D ^ (1 - 2 * β) := by
-      rw [Real.mul_rpow (by norm_num) (by linarith : 0 ≤ D)]
-      exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hD₀' hβa) (by positivity)
-    have hpow₂ : s ^ aS ≤ P ^ aS * D ^ (1 - 2 * β) := by
-      refine (Real.rpow_le_rpow (norm_nonneg _) hsP (by linarith)).trans ?_
-      rw [Real.mul_rpow (by positivity : 0 ≤ P) (by linarith : 0 ≤ D)]
-      exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hD₀' (by linarith)) (by
-        positivity)
-    have hpow₃ := Real.one_le_rpow hD₀' (show 0 ≤ 1 - 2 * β by linarith)
-    have hfinal := hangle D b
-    rw [← hy] at hfinal hfreelower
-    change c * s * _ ≤ _ at hfinal
-    change (passageTime ω p y : ℝ) ≤ _ at hfreecost
-    have hquad : c * s * angle (point y - point p) (pt2 1 t₀) ^ 2 ≤ E * D ^ (1 - 2 * β) := by
-      dsimp [E]
-      nlinarith only [hfinal, hfreelower, hfreecost, hc', hupper, hroundcost, hpen'', hbround,
-        mul_le_mul_of_nonneg_left hpow₁ (show 0 ≤ H by positivity),
-        mul_le_mul_of_nonneg_left hpow₂ (show 0 ≤ A by positivity),
-        mul_le_mul_of_nonneg_left hpow₃ (show 0 ≤ Dμ + |b₀| by positivity)]
-    exact dirs_angle_bound hc hE.le (by linarith) hP hβ.le hDs hsP hquad
+  · exact dirs_exists_terminal_bounds_part1 μ t₀ ht₀ b₀ α L hL v θ aS C c₁ Cs a β haS haS₁ ha hβ
+      hβa hβα A T₁ hA hT₁ H T₂ hH hchord T₃ Dμ hDμ hμ c hc hangle κ ρ hκ hρ hvertical hq hgap T₄
+      T₅ hP hE hT hTT₂ N hN p hp l hl hD ω hreg f hf j γ hmin hD₀' hDl hDN hy hDs hsb habs
+      hfreelower hfreecost hhorizontal htest hcost₀ hpowD hcost₁ hpen hsep hpw hvis hbilin hgapb
+      hsP hcost
 
 end FPPLattice

@@ -194,7 +194,7 @@ theorem percolation_animalEvent_le {L : ℕ} (hL : 1 ≤ L) (p : I) {θ : ℝ≥
       refine (measure_mono hsub).trans ?_
       refine (percolation_badHalf_le hL0 p hθ2 hbad _).trans ?_
       rw [← pow_add]
-      refine pow_le_pow_right_of_le_one' hθ1 ?_
+      refine pow_le_pow_right_of_le_one hθ1 ?_
       have hK : K * L ^ (m + 1) ≤ n := Nat.div_mul_le_self n _
       have hKZ : K ≤ Γ.support.toFinset.card := by
         by_contra hcon
@@ -295,7 +295,7 @@ theorem measure_cheapPath_le_of_large {F : Measure ℝ≥0} [IsProbabilityMeasur
 /-- The edges at the origin. -/
 noncomputable def originEdges (m : ℕ) : Finset (Edge m) :=
   ((latticeGraph m).neighborFinset 0).attach.image fun y =>
-    ⟨s((0 : Vertex m), y.1), (SimpleGraph.mem_neighborFinset _ _ _).1 y.2⟩
+    ⟨s((0 : Vertex m), y.val), (SimpleGraph.mem_neighborFinset _ _ _).1 y.property⟩
 
 /-- With probability at most `1 - (1-p)^{2d}`, some edge at the origin is open. -/
 theorem percolation_exists_open_origin_le (p : I) :
@@ -319,7 +319,7 @@ theorem percolation_exists_open_origin_le (p : I) :
       ENNReal.ofReal ((1 - p) ^ (originEdges m).card) := by
     rw [percolation, bernoulliProduct, Measure.infinitePi_pi _ fun _ _ => measurableSet_singleton _]
     simp only [bernoulliMeasure_false, Finset.prod_const]
-    rw [ENNReal.ofReal_pow (by have := p.2.2; linarith)]
+    rw [ENNReal.ofReal_pow (by have := p.property.2; linarith)]
   refine (measure_mono hsub).trans ?_
   rw [prob_compl_eq_one_sub hA, hpi]
 
@@ -438,7 +438,7 @@ theorem measure_exists_isPath_walkCost_lt_le {m : ℕ} (hm : 1 ≤ m) (F : Measu
       omega
     have hθexp : θ₀ = Real.exp (-lam) := by
       rw [Real.exp_neg, Real.exp_log (by positivity)]
-    rw [← ENNReal.ofReal_pow hθ₀.le, hθexp, ← Real.exp_nat_mul]
+    rw [← ENNReal.ofReal_pow hθ₀.le, hθexp, ← Real.exp_natCast_mul]
     refine ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 ?_)
     have hnK' : (n : ℝ) ≤ 2 * L ^ (m + 1) * K := by exact_mod_cast hnK
     have hC : min Cl Cs * n ≤ Cl * n :=

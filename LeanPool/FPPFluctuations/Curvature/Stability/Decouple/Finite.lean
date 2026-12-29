@@ -60,8 +60,8 @@ private theorem decouple_measurePreserving_update (F : Measure ℝ≥0) [IsProba
         simpa only [ite_eq_left his, Function.update_self] using he
       · rw [Function.update_of_ne hi]
         exact hout i (Finset.mem_erase.mpr ⟨hi, his⟩)
-  rw [Measure.map_apply hm (.pi s.countable_toSet fun i _ => ht i), hpre,
-    Measure.prod_prod, Measure.infinitePi_pi _ (fun i _ => ht i)]
+  rw [Measure.map_apply hm (.pi s.countable_toSet ht), hpre,
+    Measure.prod_prod, Measure.infinitePi_pi _ (fun i hi => ht i (Finset.mem_of_mem_erase hi))]
   by_cases he : e ∈ s
   · rw [ite_eq_left he, Finset.prod_erase_mul _ _ he]
   · rw [ite_eq_right he, measure_univ, mul_one, Finset.erase_eq_of_notMem he]

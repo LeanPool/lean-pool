@@ -86,7 +86,7 @@ private theorem restore_midpoint_height_bound (t : ℝ) (o : Vertex 1) (x : Edge
     |relHeight t o (edgeMidpoint x)| ≤ M := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := h u (Sym2.mem_mk_left _ _)
     have hv := h v (Sym2.mem_mk_right _ _)
     have he : relHeight t o (edgeMidpoint ⟨s(u, v), hx⟩) =

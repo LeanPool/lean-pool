@@ -25,7 +25,7 @@ private theorem strict_shift_midpoint (s : ℤ) (e : Edge 1) :
     edgeMidpoint (edgeShift (vtx 0 s) e) = ((edgeMidpoint e).1, (edgeMidpoint e).2 + s) := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     change (((u.1 + 0 + (v.1 + 0) : ℤ) : ℝ) / 2,
       ((u.2 0 + s + (v.2 0 + s) : ℤ) : ℝ) / 2) =
       (((u.1 + v.1 : ℤ) : ℝ) / 2, ((u.2 0 + v.2 0 : ℤ) : ℝ) / 2 + s)
@@ -48,7 +48,7 @@ private theorem strict_inLayer_shift (L : ℕ) (i s : ℤ) (e : Edge 1) :
     InLayer L i (edgeShift (vtx 0 s) e) ↔ InLayer L i e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     change (¬ ((u.1 + 0 = v.1 + 0) ∧ (L : ℤ) ∣ min (u.1 + 0) (v.1 + 0)) ∧
       min (u.1 + 0) (v.1 + 0) / (L : ℤ) = i) ↔
       (¬ (u.1 = v.1 ∧ (L : ℤ) ∣ min u.1 v.1) ∧ min u.1 v.1 / (L : ℤ) = i)
@@ -58,7 +58,7 @@ private theorem strict_unshift_edge (s : ℤ) (e : Edge 1) :
     edgeShift (vtx 0 s) (edgeShift (vtx 0 (-s)) e) = e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     apply Subtype.ext
     change s((u + vtx 0 (-s)) + vtx 0 s, (v + vtx 0 (-s)) + vtx 0 s) = s(u, v)
     have hzero : vtx 0 (-s) + vtx 0 s = 0 := by

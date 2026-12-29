@@ -350,8 +350,8 @@ theorem planar_side_crossing_false {ξ y₁ y₂ : ℝ} (hy : y₁ < y₂)
   have hce (a : ParityPlane) (l : ℝ) : IsCompact (Ext a l) := isCompact_Icc.image (hcExt a)
   have hpe (a : ParityPlane) (l : ℝ) : IsPreconnected (Ext a l) :=
     isPreconnected_Icc.image _ (hcExt a).continuousOn
-  have hlo : (0 : unitInterval) ≤ s₀ := s₀.2.1
-  have hhi : s₁ ≤ (1 : unitInterval) := s₁.2.2
+  have hlo : (0 : unitInterval) ≤ s₀ := s₀.property.1
+  have hhi : s₁ ≤ (1 : unitInterval) := s₁.property.2
   have hLcon : IsPreconnected L :=
     (isPreconnected_Icc.image f hf.continuousOn).union (f 0)
       (mem_image_of_mem f ⟨le_rfl, hlo⟩) hstart₀ (hpe _ _)
