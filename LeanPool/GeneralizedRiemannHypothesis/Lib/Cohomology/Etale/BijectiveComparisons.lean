@@ -191,7 +191,7 @@ lemma isBijective_of_fibres t (s : IsPullback v p' (whiskerLeft _ t) u) (h : ∀
     (fun n ↦ (bijective_iff_of_comm_sq (fun _ ↦ funext fun _ ↦ (map_pull_eq_pull_map ..).symm)
     (sigma_bijective ..) (sigma_bijective ..)).2 (.piMap (k _ ·.val n))) (v := desc fun x ↦
     snd .. ≫ whiskerLeft _ (ι _ x)) fun _ ↦ ih (p' := proj .. ≫ q) (proj .. ≫
-    p) (isPullback_iff.2 ⟨fun _ ↦ (·.val 0 |>.property.property.symm),
+    p) (isPullback_iff.2 ⟨fun _ ↦ (·.val 0 |>.2.property.symm),
         fun _ _ g e ↦ ⟨⟨(⟨_, ⟨_, _⟩, e ▸ g.property 0 ·⟩),
     by tauto⟩, by tauto, by rintro z ⟨⟨⟩, ⟨⟩⟩; congrm ⟨(⟨_, ⟨$(z.property · 0), _⟩,
                               _⟩), _⟩⟩⟩) (k · ∘' _))

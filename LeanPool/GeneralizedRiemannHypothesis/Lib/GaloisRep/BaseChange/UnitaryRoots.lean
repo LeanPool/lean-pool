@@ -59,16 +59,18 @@ lemma IsStep.exists_selfAdjoint_of_norm [NumberField E] [IsCMField E] [Algebra E
     (card_aut_eq_finrank E E')), exists_char_of_isCyclic ‹_›
   obtain ⟨c, s, -, ⟨⟩⟩ := (char_artinMap_eq_one_iff ψ w).1 ((artinMap _ w).exists_rep.elim
     fun f r ↦ r ▸ eq_fixingSubgroup_of_isProGalois (J := j).1.ge fun ⟨_, _, rfl⟩ ↦ hL.ge.trans
-    (AlgHom.adjoin_le_equalizer ⟨f.toRingHom.comp _, (eq_fixingSubgroup_of_isProGalois (J := i).1.le
+    (AlgHom.adjoin_le_equalizer { toRingHom := f.toRingHom.comp _, commutes' :=
+    (eq_fixingSubgroup_of_isProGalois (J := i).1.le
     (artinMap_adeleNorm (g := f.restrictScalars E) r.symm 1 (by tauto) ▸ (char_artinMap_eq_one_iff
     ..).2 (by simpa [← (((adeleNorm E K).comp (adeleNorm K L)).ext adeleNorm_adeleNorm),
     isTotallyPositive_of_isTotallyComplex, ← hμ.apply_norm_eq_one_iff, hμ.apply_principal,
     map_adeleNorm_principalIdele, units_map_adeleNorm_star, eq_inv_mul_of_mul_eq e] using
-    hu)) ⟨_, ·, rfl⟩)⟩ (algHom ..) (forall_eq.2 (f.commutes x))) ⟨⟩)
+    hu)) ⟨_, ·, rfl⟩) } (algHom ..) (forall_eq.2 (f.commutes x))) ⟨⟩)
   have ⟨k, H⟩ : (s * star s / u).map (adeleNorm ..) ∈ principalIdele.range :=
     ⟨y / (a * c * star c), by simp [div_eq_div_iff_mul_eq_mul, e, Units.ext_iff]; ring⟩
   obtain ⟨z, rfl⟩ :=
-    hasse_norm k (congr($H.val ·) ▸ adeleNorm_mem_closure) (isTotallyPositive_of_isTotallyComplex _)
+    hasse_norm k (congr($(H).val ·) ▸ adeleNorm_mem_closure) (isTotallyPositive_of_isTotallyComplex
+        _)
   exact ⟨z, (hilbert90_finite_idele (u := ↑(principalIdele z / _)) (by
     erw [prod_range, ← nm, ← Units.coe_map, map_div, ← H, map_adeleNorm_principalIdele]; simp)).imp
     fun _ ↦ .imp_right (by nth_rw 1 [← ·]; simp [IsSelfAdjoint, division_def]; ring)⟩
@@ -158,19 +160,36 @@ lemma U.existsUnique_isRootQuotient (h : IsUnit (aeval γ.val.val z)) : ∃! a :
 lemma IsRootQuotient.mul : IsRootQuotient γ z x → IsRootQuotient γ w y → IsRootQuotient γ (z * w)
   (x * y) := by grind [(commute_conjTranspose_aeval γ.val.val).eq, conjTranspose_mul]
 
-lemma IsMatchingPair.mul {A j K L f f' φ φ'} (h : IsMatchingPair (A := A) (n := n) hσ p u D j K f φ)
-  (h' : IsMatchingPair hσ p v D j L f' φ') : u * v = 0 → u * u = u → v * v = v → star u = u →
-  star v = v → IsMatchingPair hσ p (u + v) D j (K ⊓ L) (f * f') (φ *
-  φ') := by intros; refine ⟨by simp +contextual [h.1, h'.1, -mul_assoc], fun P H e ↦ match h.2 P ?_
-  e, h'.2 P ?_ e with | ⟨z, ⟨a, A⟩, a'⟩, ⟨w, ⟨b, B⟩, b'⟩ => ⟨z * w, ⟨by grind [congr($a * $b),
-  smul_mul_smul], fun γ c ↦ ⟨by grind [mul_mem, det_mul], by
+/-- Norm roots for orthogonal idempotents u and v multiply to a norm root for u + v. -/
+private lemma IsNormRoot.mul {P : Polynomial R} (orthogonal : u * v = 0)
+    (h : IsNormRoot n σ p u D P z) (h' : IsNormRoot n σ p v D P w) :
+    IsNormRoot n σ p (u + v) D P (z * w) := by
+  obtain ⟨a, A⟩ := h
+  obtain ⟨b, B⟩ := h'
+  have complement : 1 - (u + v) = (1 - u) * (1 - v) := by linear_combination -orthogonal
+  refine ⟨by rw [complement, ← smul_mul_smul_comm, a, b, smul_mul_smul_comm, mul_one],
+    fun γ c ↦ ⟨fun m X hX ↦ ?_, ?_⟩⟩
+  · rw [map_mul, det_mul]
+    exact mul_mem ((A γ c).1 m X hX) ((B γ c).1 m X hX)
   convert (A γ c).2.mul (B γ c).2
   · simp only [twistedNorm_map_eq_prod, Polynomial.map_mul, prod_mul_distrib]
   · simp only [one_classical, mul_add, mul_one, Algebra.mul_smul_comm, add_mul, one_mul,
       Algebra.smul_mul_assoc, smul_add]
-    match_scalars <;> grind⟩⟩, fun γ r
-  _ hr ↦ by simp +contextual [a' γ r, b' γ r, *, by simpa [↓smul_smul, mul_sub, mul_comm, *] using
-  congr((u • $hr, v • $hr, z * u • $b.symm, v • $a.symm * w))]⟩⟩ <;> revert H <;> gcongr <;> simp
+    match_scalars <;> grind
+
+lemma IsMatchingPair.mul {A j K L f f' φ φ'} (h : IsMatchingPair (A := A) (n := n) hσ p u D j K f φ)
+  (h' : IsMatchingPair hσ p v D j L f' φ') : u * v = 0 → u * u = u → v * v = v → star u = u →
+  star v = v → IsMatchingPair hσ p (u + v) D j (K ⊓ L) (f * f') (φ *
+  φ') := by
+  intro orthogonal _ _ _ _
+  refine ⟨by simp +contextual [h.1, h'.1, -mul_assoc], fun P H e ↦
+    match h.2 P ?_ e, h'.2 P ?_ e with
+    | ⟨z, ⟨a, A⟩, a'⟩, ⟨w, ⟨b, B⟩, b'⟩ =>
+      ⟨z * w, .mul orthogonal ⟨a, A⟩ ⟨b, B⟩, fun γ r _ hr ↦ by
+        simp +contextual [a' γ r, b' γ r, *, by
+          simpa [↓smul_smul, mul_sub, mul_comm, *] using
+            congr((u • $hr, v • $hr, z * u • $b.symm, v • $a.symm * w))]⟩⟩ <;>
+    revert H <;> gcongr <;> simp
 
 lemma IsRootQuotient.twistedNorm_eq_mul (h : IsRootQuotient γ (twistedNorm (.map σ) p z) γ) (hc :
   γ * c = c * mapEnd hσ γ) (ha : IsRootQuotient γ z a) (hu : IsUnit (aeval γ.val.val z)) :
