@@ -112,6 +112,18 @@ lemma evaluatedDatum_out : evaluatedDatum ϑ (fun k ↦ (y k : _ ⧸ levelY ϑ k
   congr! <;> simp [thetaKernelY_omega_upsilonY ϑ _ (mem_levelOf.1 (u _).property).2
     (mem_levelOf.1 (u _).property).2 fun _ ↦ (@Matrix.mul_one _ _ _ _ _ (_) _).symm]
 
+private lemma multiplicity_prod_Q (ϑ : D.TameChar)
+    (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers D.E)) :
+    multiplicity w.asIdeal (∏ i ∈ ϑ.Q, i.asIdeal) =
+      Multiset.count w.asIdeal (ϑ.Q.val.map fun i ↦ i.asIdeal) := by
+  rw [← Ideal.count_normalizedFactors_eq_multiplicity]
+  simp only [ϑ.Q.prod_coe_sort, Finset.prod]
+  rw [normalizedFactors_prod_of_prime]
+  · intro p hp
+    rw [Multiset.mem_map] at hp
+    obtain ⟨i, -, rfl⟩ := hp
+    exact i.prime
+
 /-- Let φ be a ramified column and y₀ of principal level above g. If the stage-k function is
 non-zero at a point of U(Y_k), the lines of its lattice move at most k steps above Q and not
 elsewhere (`Grading.HasNearLines`). -/
@@ -133,16 +145,31 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
         multiplicity_mul w.prime (.of_prime_left w.prime 𝔪.ne_bot), ← span_piGBar,
         ← Ideal.count_normalizedFactors_eq_multiplicity,
         ϑ.Q.prod_coe_sort,
-        Finset.prod, normalizedFactors_prod_of_prime] <;>
-        simp [ideleA, chosenIdele, valued_generator, prime, count_map_eq_count', asIdeal_injective,
-          count_eq_of_nodup ϑ.Q.nodup]
+        Finset.prod]
+      simp [ideleA, chosenIdele, valued_generator, prime, normalizedFactors_prod_of_prime,
+        count_map_eq_count', asIdeal_injective, count_eq_of_nodup ϑ.Q.nodup]
+      rw [multiplicity_prod_Q ϑ w]
+      have hnodup : (ϑ.Q.val.map fun i ↦ i.asIdeal).Nodup :=
+        ϑ.Q.nodup.map (fun _ _ h ↦ asIdeal_injective h)
+      rw [Multiset.count_eq_of_nodup hnodup]
+      by_cases hw : w ∈ ϑ.Q
+      · have hmem : w.asIdeal ∈ ϑ.Q.val.map (fun i ↦ i.asIdeal) :=
+          Multiset.mem_map.mpr ⟨w, hw, rfl⟩
+        simp [hmem, hw]
+      · have hnot : w.asIdeal ∉ ϑ.Q.val.map (fun i ↦ i.asIdeal) := by
+          intro hmem
+          obtain ⟨x, hx, hEq⟩ := Multiset.mem_map.mp hmem
+          apply hw
+          exact asIdeal_injective hEq ▸ hx
+        simp [hnot, hw]
     · obtain ⟨z, a, d⟩ : IsAdmissibleComb _ _ 1 _ _ 0 (upsilonY ϑ k).val :=
         isAdmissibleComb_name _ _ (g := 0) (by simp) (by simp
         [ite_mem]) id (projOn_vacElem _) ⟨⟨_, 𝔪.generator_spec.1⟩, by simp [𝔪, generator_spec]⟩
       rw [d, map_finsuppSum, Finsupp.sum_congr fun t e ↦ ?_]
       simp [finHeisOp_comm, finHeisOp_vacElem
         (smul_mem_stdLattice 𝔪.generator_spec.1 o), by simpa using (mem_stdLattice_iff_psi₀.1
-        o (star 𝔪.generator.val • t) fun i ↦ mem_Ô.2 (a.1 t e i · (mod_cast Ideal.one_notMem _)))]
+        o (star 𝔪.generator.val • t) fun i ↦ mem_Ô.2 (a.support_subset t e i ·
+            (mod_cast Ideal.one_notMem _)))]
     obtain ⟨⟨j, rfl⟩ : Odd k, ⟨u, hu, a, d⟩, ψ, f⟩ := ⟨k / 2, o.elim (by omega)⟩,
       exists_unipotent_mul_inclX _ (inv_mem (x := (1, n)) m),
           D.exists_eq_sub_centralGen w φ.property
