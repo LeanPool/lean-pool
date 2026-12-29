@@ -22,8 +22,20 @@ open IntegerSmoothing FastSmoothing SlowParity FastDefect
 summable integer mass, with no finite-support assumption. -/
 theorem norm_massFourier_le_one {z : ℂ} (hz : ‖z‖ = 1) :
     ‖massFourier z hz‖ ≤ 1 := by
-  unfold massFourier
-  apply LinearMap.mkContinuous_norm_le _ zero_le_one
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro f
+  change ‖∑' k : ℤ, (f k : ℂ) * z ^ k‖ ≤ 1 * ‖f‖
+  rw [one_mul]
+  have hs : HasSum (fun k : ℤ ↦ ‖f k‖) ‖f‖ := by
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using
+      (lp.hasSum_norm (by simp : 0 < (1 : ENNReal).toReal) f)
+  rw [← hs.tsum_eq]
+  refine (norm_tsum_le_tsum_norm ?_).trans_eq ?_
+  · apply hs.summable.congr
+    intro k
+    rw [norm_mul, norm_zpow, hz, one_zpow, mul_one, Complex.norm_real]
+  · exact tsum_congr (fun k ↦ by
+      rw [norm_mul, norm_zpow, hz, one_zpow, mul_one, Complex.norm_real])
 
 theorem fourier_witness_le_twice_tv {z : ℂ} (hz : ‖z‖ = 1) (f g : Mass) :
     ‖massFourier z hz f - massFourier z hz g‖ ≤ 2 * tv f g := by
