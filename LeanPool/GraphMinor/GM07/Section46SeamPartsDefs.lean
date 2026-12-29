@@ -28,13 +28,13 @@ open Set GraphMinor.Surface
 parameter segments of long edges. -/
 def centralEdges {S : Type*} [TopologicalSpace S] (G J : Drawing S) (μ w : ℕ)
     (γ : Set S → unitInterval → S) (s t : longSeamEdges G J μ w → unitInterval) : Set (Set S) :=
-  range fun e => γ e.1 '' Ioo (s e) (t e)
+  range fun e => γ e.val '' Ioo (s e) (t e)
 
 /-- The linking edges in VII (4.6), page 225, are the two outer open
 parameter segments of long edges. -/
 def linkingEdges {S : Type*} [TopologicalSpace S] (G J : Drawing S) (μ w : ℕ)
     (γ : Set S → unitInterval → S) (s t : longSeamEdges G J μ w → unitInterval) : Set (Set S) :=
-  (range fun e => γ e.1 '' Ioo 0 (s e)) ∪ (range fun e => γ e.1 '' Ioo (t e) 1)
+  (range fun e => γ e.val '' Ioo 0 (s e)) ∪ (range fun e => γ e.val '' Ioo (t e) 1)
 
 /-- The edge set of `L` in VII (4.6), page 226, obtained by deleting the
 central edges and the edges contained in the cuffs. -/

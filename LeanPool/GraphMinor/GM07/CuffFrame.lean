@@ -289,13 +289,13 @@ theorem IsCuffNest.exists_grid {G : Drawing S} {j : S → T} {C : Set S} {D E : 
   have hii : ∀ L u v, IsLineWithEnds L u v → u ∈ discBd D₁ → v ∈ discBd Δ₂ → L ⊆ Δ₂ → Disjoint L
     (discInt D₁) → G.IsNormal (j ⁻¹' L) → β ≤ (G.V ∩ j ⁻¹' L).ncard := fun L u v h1 h2 h3 h4 _ h6
       => by
-    have hex : ∀ t : Fin β, ∃ y, y ∈ G.V ∩ j ⁻¹' L ∧ y ∈ (B (t.1 + 2)).U := fun t => by
-      have ht1 : t.1 + 2 ≤ β + 1 := by omega
-      have ht2 : t.1 + 2 < β + 3 := by omega
-      have hne : ¬ Disjoint L (discBd (Ds (t.1 + 2))) := fun hdis => by
+    have hex : ∀ t : Fin β, ∃ y, y ∈ G.V ∩ j ⁻¹' L ∧ y ∈ (B (t.val + 2)).U := fun t => by
+      have ht1 : t.val + 2 ≤ β + 1 := by omega
+      have ht2 : t.val + 2 < β + 3 := by omega
+      have hne : ¬ Disjoint L (discBd (Ds (t.val + 2))) := fun hdis => by
         rcases inside_or_off (isPreconnected_of_isLine h1) (h.disc _ ht2).isClosed (hdis.mono_right
           (frontier_disc_subset hman (h.disc _ ht2))) with h7 | h7
-        · have h8 : v ∈ discInt (Ds (t.1 + 2)) := ⟨interior_subset (h7 h1.right_mem),
+        · have h8 : v ∈ discInt (Ds (t.val + 2)) := ⟨interior_subset (h7 h1.right_mem),
             disjoint_left.mp hdis h1.right_mem⟩
           exact (discInt_mono hman (h.disc _ ht2) (hsub2 _ ht1) h8).2 h3
         · exact h7 h1.left_mem (h.mono (by omega) ht2 (p3 (Surface.discBd_subset _ h2)).1)
@@ -306,11 +306,11 @@ theorem IsCuffNest.exists_grid {G : Drawing S} {j : S → T} {C : Set S} {D E : 
     choose f hf1 hf2 using hex
     have hinj : Injective f := fun t t' he => by
       by_contra hne
-      have hne' : t.1 ≠ t'.1 := fun h7 => hne (Fin.ext h7)
+      have hne' : t.val ≠ t'.val := fun h7 => hne (Fin.ext h7)
       rcases lt_or_gt_of_ne hne' with h7 | h7
-      · exact disjoint_left.mp (h.disj (t.1 + 2) (t'.1 + 2) (by omega) (by omega)) (hf2 t)
+      · exact disjoint_left.mp (h.disj (t.val + 2) (t'.val + 2) (by omega) (by omega)) (hf2 t)
           (he ▸ hf2 t')
-      · exact disjoint_left.mp (h.disj (t'.1 + 2) (t.1 + 2) (by omega) (by omega)) (hf2 t')
+      · exact disjoint_left.mp (h.disj (t'.val + 2) (t.val + 2) (by omega) (by omega)) (hf2 t')
           (he ▸ hf2 t)
     have h8 := ncard_image_of_injective (univ : Set (Fin β)) hinj
     rw [ncard_univ, Nat.card_fin] at h8

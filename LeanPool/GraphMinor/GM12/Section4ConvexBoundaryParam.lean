@@ -56,7 +56,7 @@ theorem exists_convex_boundary_param_fixing_circle {K : Set ℂ}
     e.continuous.continuousOn (fun z _ => e.apply_symm_apply z)
   rw [heunit, isClosedDisc_closedBall.2] at hD
   let p : Circle → ℂ := fun w => e.symm w
-  refine ⟨hD.1, p, e.symm.continuous.comp continuous_subtype_val,
+  refine ⟨hD.1, p, e.symm.continuous.comp continuous_subtypeVal,
     (fun a b h => Subtype.ext (e.symm.injective h)), ?_, ?_⟩
   · ext z
     constructor

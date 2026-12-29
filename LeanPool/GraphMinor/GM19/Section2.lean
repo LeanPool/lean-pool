@@ -97,7 +97,7 @@ end QuasiOrder
 /-! ### Order on a cuff -/
 
 theorem continuous_cuffPoint {Θ : Set S} (f : Circle ≃ₜ Θ) : Continuous (cuffPoint f) :=
-  continuous_subtype_val.comp (f.continuous.comp Circle.exp.continuous)
+  continuous_subtypeVal.comp (f.continuous.comp Circle.exp.continuous)
 
 /-- The other orientation of `Θ`. -/
 noncomputable def revParam {Θ : Set S} (f : Circle ≃ₜ Θ) : Circle ≃ₜ Θ :=
@@ -165,7 +165,7 @@ theorem null_mem {α : S ≃ₜ S} (hα : HasNullSignature α) {Θ : Set S} (hΘ
   have := hg (f.symm ⟨a, ha⟩)
   simp only [Homeomorph.apply_symm_apply] at this
   rw [this]
-  exact (f _).2
+  exact (f _).property
 
 /-! ### Paintings -/
 
@@ -647,7 +647,7 @@ theorem exists_pull (hS : IsSurface S) (hc : ConnectedSpace S)
       vertex_connected := fun v hv ↦ by
         have hpre := hinf.vertex_connected _ (hV₁ hv)
         let ψ : (Γ₂'.skAdj.induce (σv' (h₁ v))) →g (Γ₂.skAdj.induce (σv v)) :=
-          { toFun := fun a ↦ ⟨h₂.symm a.1, mem_image_of_mem _ a.2⟩
+          { toFun := fun a ↦ ⟨h₂.symm a.val, mem_image_of_mem _ a.property⟩
             map_rel' := fun {a b} hab ↦ T₂.skAdj_symm hab }
         have hsurj : Surjective ψ := by
           rintro ⟨_, a, ha, rfl⟩

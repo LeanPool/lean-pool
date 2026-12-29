@@ -413,7 +413,7 @@ theorem exists_forest_discs [Finite V] [Finite ι] (hS : IsClosedSurface S) {c�
   have := Fintype.ofFinite ι
   have hne : ∀ v, (c₀ v).Nonempty := fun v => by
     obtain ⟨e⟩ := hd v
-    exact ⟨_, (e ⟨0, by simp [ClosedUnitDisc]⟩).2⟩
+    exact ⟨_, (e ⟨0, by simp [ClosedUnitDisc]⟩).property⟩
   suffices H : ∀ E : Finset ι, ∃ c : V → Set S, (∀ v, IsClosedDisc (c v)) ∧ (∀ u v, c u = c v
     → Reach a b (E : Set ι) u v) ∧
       (∀ u v, c u ≠ c v → Disjoint (c u) (c v)) ∧ (∀ i, i ∉ E → p i ∈ discBd (c (a i))

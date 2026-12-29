@@ -62,14 +62,14 @@ theorem circle_patch_halfEdges
     (hE : H.E = Γ.E ∪ {L₀ \ {v, a}, L₁ \ {v, b}})
     {γ : Set S → I → S} (hγ : EdgePar H γ) :
     ∃ j₀ j₁ : halfEdges H γ v, j₀ ≠ j₁ ∧
-      j₀.1.1 = L₀ \ {v, a} ∧ j₁.1.1 = L₁ \ {v, b} ∧
-      j₀.1.1 ∉ Γ.E ∧ j₁.1.1 ∉ Γ.E ∧
-      ∀ k : halfEdges H γ v, k.1.1 ∉ Γ.E → k = j₀ ∨ k = j₁ := by
+      j₀.val.1 = L₀ \ {v, a} ∧ j₁.val.1 = L₁ \ {v, b} ∧
+      j₀.val.1 ∉ Γ.E ∧ j₁.val.1 ∉ Γ.E ∧
+      ∀ k : halfEdges H γ v, k.val.1 ∉ Γ.E → k = j₀ ∨ k = j₁ := by
   have hvH : v ∈ H.V := hV.symm ▸ Or.inl hv
-  have hvL₀ : v ∈ L₀ := by obtain ⟨e, h0, _⟩ := h₀; exact h0 ▸ (e 0).2
-  have haL : a ∈ L₀ := by obtain ⟨e, _, h1⟩ := h₀; exact h1 ▸ (e 1).2
-  have hvL₁ : v ∈ L₁ := by obtain ⟨e, h0, _⟩ := h₁; exact h0 ▸ (e 0).2
-  have hbL : b ∈ L₁ := by obtain ⟨e, _, h1⟩ := h₁; exact h1 ▸ (e 1).2
+  have hvL₀ : v ∈ L₀ := by obtain ⟨e, h0, _⟩ := h₀; exact h0 ▸ (e 0).property
+  have haL : a ∈ L₀ := by obtain ⟨e, _, h1⟩ := h₀; exact h1 ▸ (e 1).property
+  have hvL₁ : v ∈ L₁ := by obtain ⟨e, h0, _⟩ := h₁; exact h0 ▸ (e 0).property
+  have hbL : b ∈ L₁ := by obtain ⟨e, _, h1⟩ := h₁; exact h1 ▸ (e 1).property
   have hpair₀ : closure (L₀ \ {v, a}) ∩ H.V = {v, a} := by
     rw [closure_sdiff_pair h₀, hV]
     ext x
@@ -120,17 +120,17 @@ theorem circle_patch_halfEdges
   obtain ⟨c₁, hc₁⟩ := exists_end_eq hγ he₁ hvH hvcl₁
   let j₀ : halfEdges H γ v := ⟨(L₀ \ {v, a}, c₀), he₀, hc₀⟩
   let j₁ : halfEdges H γ v := ⟨(L₁ \ {v, b}, c₁), he₁, hc₁⟩
-  refine ⟨j₀, j₁, fun h => hne (congrArg (fun j : halfEdges H γ v => j.1.1) h),
+  refine ⟨j₀, j₁, fun h => hne (congrArg (fun j : halfEdges H γ v => j.val.1) h),
     rfl, rfl, hn₀, hn₁, ?_⟩
   intro k hkn
-  have hke : k.1.1 ∈ Γ.E ∪ {L₀ \ {v, a}, L₁ \ {v, b}} := hE ▸ k.2.1
+  have hke : k.val.1 ∈ Γ.E ∪ {L₀ \ {v, a}, L₁ \ {v, b}} := hE ▸ k.property.1
   rcases hke with hko | hk₀ | hk₁
   · exact (hkn hko).elim
   · refine Or.inl (Subtype.ext (Prod.ext hk₀ ?_))
-    have hkbool : γ (L₀ \ {v, a}) (endOf k.1.2) = v := hk₀ ▸ k.2.2
+    have hkbool : γ (L₀ \ {v, a}) (endOf k.val.2) = v := hk₀ ▸ k.property.2
     exact half_index_eq_of_pair hγ he₀ hpair₀ ha hkbool hc₀
   · refine Or.inr (Subtype.ext (Prod.ext hk₁ ?_))
-    have hkbool : γ (L₁ \ {v, b}) (endOf k.1.2) = v := hk₁ ▸ k.2.2
+    have hkbool : γ (L₁ \ {v, b}) (endOf k.val.2) = v := hk₁ ▸ k.property.2
     exact half_index_eq_of_pair hγ he₁ hpair₁ hb hkbool hc₁
 
 end GraphMinor.GM12

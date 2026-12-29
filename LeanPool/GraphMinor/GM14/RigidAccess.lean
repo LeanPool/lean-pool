@@ -68,7 +68,7 @@ theorem locPath (hS : IsClosedSurface T) : LocallyPathConnectedSpace T := by
   have : LocallyPathConnectedSpace OpenUnitDisc := hball.locallyPathConnectedSpace
   have : LocallyPathConnectedSpace V := h.isOpenEmbedding.locallyPathConnectedSpace
   let x' : V := ⟨x, hxV⟩
-  have hu' : IsOpen (Subtype.val ⁻¹' u : Set V) := hu.preimage continuous_subtype_val
+  have hu' : IsOpen (Subtype.val ⁻¹' u : Set V) := hu.preimage continuous_subtypeVal
   have hm := (locallyPathConnectedSpace_iff_pathComponentIn_mem_nhds.mp ‹_›) x' _ hu' hx
   have hm₂ : Subtype.val '' pathComponentIn (Subtype.val ⁻¹' u : Set V) x' ∈ 𝓝 x := by
     have := hV.isOpenEmbedding_subtypeVal.map_nhds_eq x'
@@ -77,7 +77,7 @@ theorem locPath (hS : IsClosedSurface T) : LocallyPathConnectedSpace T := by
   refine Filter.mem_of_superset hm₂ ?_
   rintro _ ⟨y, hy, rfl⟩
   have hj : JoinedIn (Subtype.val ⁻¹' u : Set V) x' y := hy
-  have h₂ := hj.map continuous_subtype_val.continuousOn
+  have h₂ := hj.map continuous_subtypeVal.continuousOn
   exact h₂.mono (image_preimage_subset _ _)
 
 /-- A line to `x` from a point of a path connected set `C` that holds the rest of a line at `x`. -/
@@ -85,9 +85,9 @@ theorem exists_line_to [T2Space T] {C L : Set T} {a x y : T} (hC : IsPathConnect
     (hL : IsLineWithEnds L x y) (hsub : L \ {x, y} ⊆ C) (hax : a ≠ x) :
     ∃ ℓ, IsLineWithEnds ℓ a x ∧ ℓ ⊆ insert x C := by
   obtain ⟨f, h0, h1⟩ := id hL
-  let m : unitInterval → unitInterval := fun t => ⟨(1 - t.1) / 2, by
-    have := t.2.1
-    have := t.2.2
+  let m : unitInterval → unitInterval := fun t => ⟨(1 - t.val) / 2, by
+    have := t.property.1
+    have := t.property.2
     constructor <;> linarith⟩
   have hm : Continuous m := by
     refine Continuous.subtype_mk ?_ _
@@ -95,25 +95,25 @@ theorem exists_line_to [T2Space T] {C L : Set T} {a x y : T} (hC : IsPathConnect
   let q : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
   have hq : m 0 = q := Subtype.ext (by simp [m, q])
   have h₀ : m 1 = 0 := Subtype.ext (by simp [m])
-  have hinn : ∀ t : unitInterval, t ≠ 1 → ((f (m t)).1 : T) ∈ L \ {x, y} := by
+  have hinn : ∀ t : unitInterval, t ≠ 1 → ((f (m t)).val : T) ∈ L \ {x, y} := by
     intro t ht
-    refine ⟨(f (m t)).2, ?_⟩
+    refine ⟨(f (m t)).property, ?_⟩
     have hne0 : m t ≠ 0 := fun h => ht (by
-      have h₁ : (1 - t.1) / 2 = 0 := congrArg Subtype.val h
+      have h₁ : (1 - t.val) / 2 = 0 := congrArg Subtype.val h
       exact Subtype.ext (by simp only [Set.Icc.coe_one]; linarith))
     have hne1 : m t ≠ 1 := fun h => by
-      have h₁ : (1 - t.1) / 2 = 1 := congrArg Subtype.val h
-      have := t.2.1
+      have h₁ : (1 - t.val) / 2 = 1 := congrArg Subtype.val h
+      have := t.property.1
       linarith
     rintro (h | h)
     · exact hne0 (f.injective (Subtype.ext (h.trans h0.symm)))
     · exact hne1 (f.injective (Subtype.ext (h.trans h1.symm)))
-  let γ : Path ((f q).1 : T) x :=
-    { toFun := fun t => (f (m t)).1
-      continuous_toFun := continuous_subtype_val.comp (f.continuous.comp hm)
+  let γ : Path ((f q).val : T) x :=
+    { toFun := fun t => (f (m t)).val
+      continuous_toFun := continuous_subtypeVal.comp (f.continuous.comp hm)
       source' := by simp [hq]
       target' := by simp only [h₀]; exact h0 }
-  have hqC : ((f q).1 : T) ∈ C := by
+  have hqC : ((f q).val : T) ∈ C := by
     have := hinn 0 zero_ne_one
     rw [hq] at this
     exact hsub this

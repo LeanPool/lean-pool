@@ -65,11 +65,11 @@ theorem model_homeo {X : Type u} [TopologicalSpace X] [T2Space X] (a b c : ℕ) 
   have ex1 : ∀ x : X, ∃ y ∈ Dsk (modelW a b n), f y = x := fun x => by
     have h1 : x ∈ f '' Dsk (modelW a b n) := hs ▸ mem_univ x
     exact h1
-  have ex2 : ∀ p : modelBase n, ∃ y ∈ Dsk (modelW a b n), Fv n Φ y = p.1 := fun p =>
-    Fv_surj (a := a) (b := b) hΦ p.2
+  have ex2 : ∀ p : modelBase n, ∃ y ∈ Dsk (modelW a b n), Fv n Φ y = p.val := fun p =>
+    Fv_surj (a := a) (b := b) hΦ p.property
   choose s1 hs1 hs1' using ex1
   choose s2 hs2 hs2' using ex2
-  have hret : ∀ p : modelBase n, retB n p.1 = p := fun p => Subtype.ext (retB_val p.2)
+  have hret : ∀ p : modelBase n, retB n p.val = p := fun p => Subtype.ext (retB_val p.property)
   have hgs2 : ∀ p : modelBase n, toModel a b n Φ (s2 p) = Quot.mk _ p := fun p => by
     simp only [toModel, hs2', hret]
   let lift : Quot (ModelGlue a b n) → X := Quot.lift (fun p => f (s2 p)) (by

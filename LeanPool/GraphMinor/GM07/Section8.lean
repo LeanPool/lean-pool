@@ -98,15 +98,15 @@ theorem not_ssubset_of_isOArc [T2Space S] {F F' : Set S}
 theorem IsLineWithEnds.isSolid [T2Space S] {L : Set S} {u v : S}
     (hL : IsLineWithEnds L u v) : IsSolid L := by
   obtain ⟨f, _, _⟩ := hL
-  let g : I → S := fun t => (f t).1
-  have hg : Continuous g := continuous_subtype_val.comp f.continuous
+  let g : I → S := fun t => (f t).val
+  have hg : Continuous g := continuous_subtypeVal.comp f.continuous
   have hrange : L = range g := by
     ext x
     constructor
     · intro hx
       exact ⟨f.symm ⟨x, hx⟩, by simp [g]⟩
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
   rw [hrange]
   exact ⟨isLocallyArcConnected_of_locJoin fun x hx => locJoin_range hg hx,
     (isCompact_range hg).isClosed⟩
@@ -115,15 +115,15 @@ theorem IsLineWithEnds.isSolid [T2Space S] {L : Set S} {u v : S}
 theorem IsLineWithEnds.isConnected {L : Set S} {u v : S}
     (hL : IsLineWithEnds L u v) : IsConnected L := by
   obtain ⟨f, _, _⟩ := hL
-  let g : I → S := fun t => (f t).1
-  have hg : Continuous g := continuous_subtype_val.comp f.continuous
+  let g : I → S := fun t => (f t).val
+  have hg : Continuous g := continuous_subtypeVal.comp f.continuous
   have hrange : L = range g := by
     ext x
     constructor
     · intro hx
       exact ⟨f.symm ⟨x, hx⟩, by simp [g]⟩
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
   rw [hrange]
   exact isConnected_range hg
 
@@ -291,13 +291,13 @@ theorem isPlanarInCappedCuff_iff_forall_isOArc
       have hF'_range : F' ⊆ range j := hF'jX.trans (image_subset_range j X)
       have hj_pre_oarc : IsOArc (j ⁻¹' F') := by
         obtain ⟨φ⟩ := id hF'
-        have hex : ∀ z : Circle, ∃ x : S, j x = (φ z).1 := fun z => hF'_range (φ z).2
+        have hex : ∀ z : Circle, ∃ x : S, j x = (φ z).val := fun z => hF'_range (φ z).property
         choose g hg using hex
         have hg_cont : Continuous g := by
           rw [hj.continuous_iff]
           have : j ∘ g = Subtype.val ∘ φ := funext hg
           rw [this]
-          exact continuous_subtype_val.comp φ.continuous
+          exact continuous_subtypeVal.comp φ.continuous
         have hg_inj : Function.Injective g := fun z₁ z₂ heq =>
           φ.injective (Subtype.ext (by rw [← hg z₁, ← hg z₂, heq]))
         have : CompactSpace S := hS.1
@@ -308,7 +308,7 @@ theorem isPlanarInCappedCuff_iff_forall_isOArc
           · rintro ⟨z, rfl⟩
             change j (g z) ∈ F'
             rw [hg z]
-            exact (φ z).2
+            exact (φ z).property
           · intro hx
             exact ⟨φ.symm ⟨j x, hx⟩, hj.injective (by rw [hg]; simp)⟩
         rw [← hrange_g]
@@ -342,10 +342,10 @@ theorem exists_connecting_line_between_disjoint_closed [T2Space S] {X A₁ A₂ 
   obtain ⟨x₂, hx₂⟩ := hA₂_ne
   have hx₁₂ : x₁ ≠ x₂ := fun h => disjoint_left.mp hdisj hx₁ (h ▸ hx₂)
   obtain ⟨L, hLX, e, he0, he1⟩ := hX_arc x₁ (hA₁X hx₁) x₂ (hA₂X hx₂) hx₁₂
-  let γ : I → S := fun t => (e t).1
-  have hγc : Continuous γ := continuous_subtype_val.comp e.continuous
+  let γ : I → S := fun t => (e t).val
+  have hγc : Continuous γ := continuous_subtypeVal.comp e.continuous
   have hγ_inj : Function.Injective γ := Subtype.val_injective.comp e.injective
-  have hγ_mem : ∀ t : I, γ t ∈ X := fun t => hLX (e t).2
+  have hγ_mem : ∀ t : I, γ t ∈ X := fun t => hLX (e t).property
   have hγ0 : γ 0 = x₁ := he0
   have hγ1 : γ 1 = x₂ := he1
   let K₁ : Set I := γ ⁻¹' A₂
@@ -545,12 +545,12 @@ private noncomputable def replaceOnIcc {T : Type u} [TopologicalSpace T]
     (hβ1 : β 1 = q ⟨b, hab.1.trans hab.2.1.le, hab.2.2⟩) : C(I, T) := by
   let scale (t : I) : I := projIcc 0 1 zero_le_one (((t : ℝ) - a) / (b - a))
   have hscale_cont : Continuous scale :=
-    continuous_projIcc.comp ((continuous_subtype_val.sub continuous_const).div_const _)
+    continuous_projIcc.comp ((continuous_subtypeVal.sub continuous_const).div_const _)
   let f_mid : I → T := fun t => β (scale t)
   have hf_mid_cont : Continuous f_mid := β.continuous.comp hscale_cont
   let f_left : I → T := fun t => if (t : ℝ) ≤ a then q t else f_mid t
   have hf_left_cont : Continuous f_left := by
-    refine Continuous.if_le q.continuous hf_mid_cont continuous_subtype_val continuous_const ?_
+    refine Continuous.if_le q.continuous hf_mid_cont continuous_subtypeVal continuous_const ?_
     intro t ht
     have h0 : scale t = 0 := by
       ext
@@ -562,7 +562,7 @@ private noncomputable def replaceOnIcc {T : Type u} [TopologicalSpace T]
     exact Subtype.ext ht
   let f : I → T := fun t => if (t : ℝ) ≤ b then f_left t else q t
   have hf_cont : Continuous f := by
-    refine Continuous.if_le hf_left_cont q.continuous continuous_subtype_val continuous_const ?_
+    refine Continuous.if_le hf_left_cont q.continuous continuous_subtypeVal continuous_const ?_
     intro t ht
     have hnot_le : ¬ ((t : ℝ) ≤ a) := by linarith [hab.2.1]
     have h1 : scale t = 1 := by
@@ -638,10 +638,10 @@ private lemma pathsHomotopicRelIn_trans {T : Type u} [TopologicalSpace T]
     fun p => (p.1, projIcc 0 1 zero_le_one (2 * (p.2 : ℝ) - 1))
   have ht₁_cont : Continuous t₁ :=
     continuous_fst.prodMk (continuous_projIcc.comp (continuous_const.mul
-      (continuous_subtype_val.comp continuous_snd)))
+      (continuous_subtypeVal.comp continuous_snd)))
   have ht₂_cont : Continuous t₂ :=
     continuous_fst.prodMk (continuous_projIcc.comp
-      ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).sub continuous_const))
+      ((continuous_const.mul (continuous_subtypeVal.comp continuous_snd)).sub continuous_const))
   let f₁ : I × I → T := H₁ ∘ t₁
   let f₂ : I × I → T := H₂ ∘ t₂
   have hf₁_cont : Continuous f₁ := H₁.continuous.comp ht₁_cont
@@ -650,7 +650,7 @@ private lemma pathsHomotopicRelIn_trans {T : Type u} [TopologicalSpace T]
     fun p => if (p.2 : ℝ) ≤ 1 / 2 then f₁ p else f₂ p
   have hH_cont : Continuous H_fun := by
     refine Continuous.if_le hf₁_cont hf₂_cont
-      (continuous_subtype_val.comp continuous_snd) continuous_const ?_
+      (continuous_subtypeVal.comp continuous_snd) continuous_const ?_
     intro p hp
     have hp1 : projIcc 0 1 zero_le_one (2 * (p.2 : ℝ)) = 1 := by
       rw [hp]; ext; simp
@@ -702,9 +702,9 @@ private lemma pathsHomotopicRelIn_replaceOnIcc {T : Type u} [TopologicalSpace T]
   let K_mid : Set (I × I) := {p : I × I | (p.1 : ℝ) ∈ Icc a b}
   let K_out : Set (I × I) := {p : I × I | (p.1 : ℝ) ≤ a ∨ b ≤ (p.1 : ℝ)}
   have hK_mid_closed : IsClosed K_mid :=
-    isClosed_Icc.preimage (continuous_subtype_val.comp continuous_fst)
+    isClosed_Icc.preimage (continuous_subtypeVal.comp continuous_fst)
   have hK_out_closed : IsClosed K_out :=
-    (isClosed_Iic.union isClosed_Ici).preimage (continuous_subtype_val.comp continuous_fst)
+    (isClosed_Iic.union isClosed_Ici).preimage (continuous_subtypeVal.comp continuous_fst)
   have hK_union : K_mid ∪ K_out = univ := by
     ext p
     simp only [K_mid, K_out, mem_union, mem_Icc, mem_univ, iff_true]
@@ -742,14 +742,14 @@ private lemma pathsHomotopicRelIn_replaceOnIcc {T : Type u} [TopologicalSpace T]
       have hhq' : ContinuousOn (fun p : I × I => hE_map (q' p.1)) K_mid :=
         cE.hc.comp (q'.continuous.comp continuous_fst).continuousOn (fun p hp => hq'_E p.1 hp)
       have hs : ContinuousOn (fun p : I × I => (p.2 : ℝ)) K_mid :=
-        (continuous_subtype_val.comp continuous_snd).continuousOn
+        (continuous_subtypeVal.comp continuous_snd).continuousOn
       have hL : ContinuousOn
           (fun p : I × I => (1 - (p.2 : ℝ)) • hE_map (q p.1) + (p.2 : ℝ) • hE_map (q' p.1)) K_mid :=
         ((continuousOn_const.sub hs).smul hhq).add (hs.smul hhq')
       refine cE.gc.comp hL fun p hp => ?_
       exact convex_closedBall (0 : ℂ) 1
         (cE.hm (hq_E p.1 hp)) (cE.hm (hq'_E p.1 hp))
-        (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+        (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
     refine hcont_g.congr fun p hp => ?_
     have hp_in : (p.1 : ℝ) ∈ Icc a b := hp
     dsimp [H_fun]
@@ -781,13 +781,13 @@ private theorem closed_parameter_interval_covers_circle
     (φ₂ : Circle ≃ₜ ↑F₂)
     (z₀ : Circle)
     :
-    let γ_R : ℝ → S := fun t => (φ₂ (z₀ * Circle.exp (2 * Real.pi * t))).1
+    let γ_R : ℝ → S := fun t => (φ₂ (z₀ * Circle.exp (2 * Real.pi * t))).val
     γ_R '' Icc 0 1 = F₂ := by
   intro γ_R
   ext x
   constructor
   · rintro ⟨t, _, rfl⟩
-    exact (φ₂ (z₀ * Circle.exp (2 * Real.pi * t))).2
+    exact (φ₂ (z₀ * Circle.exp (2 * Real.pi * t))).property
   · intro hxF₂
     have h2pi : (0 : ℝ) < 2 * Real.pi := by positivity
     let w : Circle := z₀⁻¹ * φ₂.symm ⟨x, hxF₂⟩
@@ -806,7 +806,7 @@ private theorem closed_parameter_interval_covers_circle
         exact Circle.exp_eq_exp.mpr ⟨-toIcoDiv h2pi 0 (Complex.arg w), by push_cast; ring⟩
       exact h3.trans (Circle.exp_arg w)
     refine ⟨r, hr_mem, ?_⟩
-    change (φ₂ (z₀ * Circle.exp (2 * Real.pi * r))).1 = x
+    change (φ₂ (z₀ * Circle.exp (2 * Real.pi * r))).val = x
     rw [hexp_r]
     dsimp [w]
     rw [mul_inv_cancel_left, φ₂.apply_symm_apply]
@@ -819,7 +819,7 @@ private theorem circle_parameter_repeats_only_endpoints
     (z₀ : Circle)
     :
     let E_param : ℝ → Circle := fun t => z₀ * Circle.exp (2 * Real.pi * t)
-    let γ_R : ℝ → S := fun t => (φ₂ (E_param t)).1
+    let γ_R : ℝ → S := fun t => (φ₂ (E_param t)).val
     ∀ (s t : ℝ), s ∈ Icc 0 1 → t ∈ Icc 0 1 →
       γ_R s = γ_R t → s = t ∨ s = 0 ∧ t = 1 ∨ s = 1 ∧ t = 0 := by
   intro E_param γ_R s t hs ht heq
@@ -896,15 +896,15 @@ private theorem component_of_arc_complement_is_chord
     let a_I : I := ⟨leftEnd8 U t, ha_Icc⟩
     let b_I : I := ⟨rightEnd8 U t, hb_Icc⟩
     have hab_I : a_I < b_I := hab
-    let γ_I : I → S := fun s => γ_R s.1
-    have hγ_I_cont : Continuous γ_I := hγ_R_cont.comp continuous_subtype_val
+    let γ_I : I → S := fun s => γ_R s.val
+    have hγ_I_cont : Continuous γ_I := hγ_R_cont.comp continuous_subtypeVal
     have hγ_I_inj : InjOn γ_I (Icc a_I b_I) :=
       fun s₁ hs₁ s₂ hs₂ heq => Subtype.ext (h_inj hs₁ hs₂ heq)
     have himg_eq : γ_I '' Icc a_I b_I = γ_R '' Icc (leftEnd8 U t) (rightEnd8 U t) := by
       ext x
       constructor
       · rintro ⟨s, hs, rfl⟩
-        exact ⟨s.1, hs, rfl⟩
+        exact ⟨s.val, hs, rfl⟩
       · rintro ⟨s, hs, rfl⟩
         exact ⟨⟨s, ha0.trans hs.1, hs.2.trans hb1⟩, hs, rfl⟩
     rw [← himg_eq]
@@ -957,7 +957,7 @@ private theorem replace_finitely_many_chords_by_boundary_paths
     (hjF₁_oarc : IsOArc (j '' F₁))
     (W : Set S')
     (hjF₁_W : j '' F₁ ⊆ W)
-    (q₀ : C(I, S')) (hq₀ : ∀ s : I, q₀ s = j (γ_R s.1)) :
+    (q₀ : C(I, S')) (hq₀ : ∀ s : I, q₀ s = j (γ_R s.val)) :
     ∀ (G : Finset ℝ), (∀ t ∈ G, t ∈ U) → ∃ q, PathsHomotopicRelIn univ q₀ q ∧ (∀ (s : ↑I), (∀ t ∈
       G, ↑s ∉ Ioo (leftEnd8 U t) (rightEnd8 U t)) → q s = q₀ s) ∧ ∀ (s : ↑I), (∃ t ∈ G, ↑s ∈ Ioo
       (leftEnd8 U t) (rightEnd8 U t)) → q s ∈ W := by
@@ -1017,7 +1017,7 @@ private theorem replace_finitely_many_chords_by_boundary_paths
       have hq₁_E : ∀ s : I, (s : ℝ) ∈ Icc a b → q₁ s ∈ E_disc := by
         intro s hs
         rw [hq₁_eq_on_ab s hs, hq₀]
-        exact hjF₁P_sub_E (mem_image_of_mem j (Or.inr ⟨s.1, hs, rfl⟩))
+        exact hjF₁P_sub_E (mem_image_of_mem j (Or.inr ⟨s.val, hs, rfl⟩))
       have hβ_E : range β ⊆ E_disc :=
         hβ_range.trans ((image_mono subset_union_left).trans hjF₁P_sub_E)
       let q₂ := replaceOnIcc q₁ a b ⟨ha0, hab, hb1⟩ β hβ0 hβ1
@@ -1053,7 +1053,7 @@ private theorem range_of_rotated_circle_embedding
   ext y
   constructor
   · rintro ⟨w, rfl⟩
-    exact mem_image_of_mem j (φ₂ (z₀ * w)).2
+    exact mem_image_of_mem j (φ₂ (z₀ * w)).property
   · rintro ⟨x, hxF₂, rfl⟩
     refine ⟨z₀⁻¹ * φ₂.symm ⟨x, hxF₂⟩, ?_⟩
     dsimp [f_emb]
@@ -1078,20 +1078,20 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
   obtain ⟨u₀, hu₀F₁, hu₀F₂⟩ := hinter_ne
   obtain ⟨φ₂⟩ := id hF₂
   let z₀ : Circle := φ₂.symm ⟨u₀, hu₀F₂⟩
-  have hφ₂_z₀ : (φ₂ z₀).1 = u₀ := by simp [z₀]
+  have hφ₂_z₀ : (φ₂ z₀).val = u₀ := by simp [z₀]
   let E_param : ℝ → Circle := fun t => z₀ * Circle.exp (2 * Real.pi * t)
   have hE_cont : Continuous E_param :=
     continuous_const.mul (Circle.exp.continuous.comp (continuous_const.mul continuous_id))
-  let γ_R : ℝ → S := fun t => (φ₂ (E_param t)).1
+  let γ_R : ℝ → S := fun t => (φ₂ (E_param t)).val
   have hγ_R_cont : Continuous γ_R :=
-    continuous_subtype_val.comp (φ₂.continuous.comp hE_cont)
+    continuous_subtypeVal.comp (φ₂.continuous.comp hE_cont)
   have hγ_R_0 : γ_R 0 = u₀ := by
-    change (φ₂ (z₀ * Circle.exp (2 * Real.pi * 0))).1 = u₀
+    change (φ₂ (z₀ * Circle.exp (2 * Real.pi * 0))).val = u₀
     simp [hφ₂_z₀]
   have hγ_R_1 : γ_R 1 = u₀ := by
-    change (φ₂ (z₀ * Circle.exp (2 * Real.pi * 1))).1 = u₀
+    change (φ₂ (z₀ * Circle.exp (2 * Real.pi * 1))).val = u₀
     rw [mul_one, Circle.exp_two_pi, mul_one, hφ₂_z₀]
-  have hγ_R_mem : ∀ t : ℝ, γ_R t ∈ F₂ := fun t => (φ₂ (E_param t)).2
+  have hγ_R_mem : ∀ t : ℝ, γ_R t ∈ F₂ := fun t => (φ₂ (E_param t)).property
   have hγ_R_surj : γ_R '' Icc 0 1 = F₂ := by
     exact closed_parameter_interval_covers_circle (S := S) (F₂ := F₂) φ₂ z₀
   have hγ_R_inj_diff : ∀ s t : ℝ, s ∈ Icc (0 : ℝ) 1 → t ∈ Icc (0 : ℝ) 1 →
@@ -1162,8 +1162,8 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
         (hF'.trans hjF₁_sub_Δ₁)
     obtain ⟨W, hjF₁_W, hW_open, hW_flat, _, _⟩ :=
       theorem_11_5_proof hS' hjF₁_flat (IsOArc.isSolid hjF₁_oarc).1
-    let q₀ : C(I, S') := ⟨fun t => j (γ_R t.1), hj.continuous.comp (hγ_R_cont.comp
-      continuous_subtype_val)⟩
+    let q₀ : C(I, S') := ⟨fun t => j (γ_R t.val), hj.continuous.comp (hγ_R_cont.comp
+      continuous_subtypeVal)⟩
     have hq₀_01 : q₀ 1 = q₀ 0 := by
       change j (γ_R 1) = j (γ_R 0)
       rw [hγ_R_1, hγ_R_0]
@@ -1207,9 +1207,9 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
         · exact hq_final_in s hs_in
         · push Not at hs_in
           rw [hq_final_out s hs_in]
-          change j (γ_R s.1) ∈ W
+          change j (γ_R s.val) ∈ W
           by_contra hs_notW
-          exact hsK ⟨s.2, hs_notW⟩
+          exact hsK ⟨s.property, hs_notW⟩
     have hq_final_01 : q_final 1 = q_final 0 := by
       rw [← hH1 1, hHs1 1, hq₀_01, ← hHs0 1, hH1 0]
     let ψ₀ : C(Circle, S') := concatLoop one_pos (fun _ => q₀) (fun _ => hq₀_01)
@@ -1226,9 +1226,9 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
     have hψ₁_null : ClosedCurveIsNullHomotopicIn univ ψ₁ := hW_flat ψ₁ hψ₁_W
     have hψ₀_null : ClosedCurveIsNullHomotopicIn univ ψ₀ :=
       null_of_homotopic subset_rfl hhom hψ₁_null
-    let f_emb : Circle → S' := fun w => j (φ₂ (z₀ * w)).1
+    let f_emb : Circle → S' := fun w => j (φ₂ (z₀ * w)).val
     have hf_emb_cont : Continuous f_emb :=
-      hj.continuous.comp (continuous_subtype_val.comp (φ₂.continuous.comp
+      hj.continuous.comp (continuous_subtypeVal.comp (φ₂.continuous.comp
         (continuous_const.mul continuous_id)))
     have hf_emb_inj : Function.Injective f_emb := fun w₁ w₂ heq =>
       mul_left_cancel (φ₂.injective (Subtype.ext (hj.injective heq)))
@@ -1242,15 +1242,16 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
         have h_ico := toIcoMod_mem_Ico h2pi 0 (Complex.arg w)
         refine ⟨div_nonneg h_ico.1 h2pi.le, (div_le_one h2pi).mpr (by linarith [h_ico.2])⟩
       let t : I := ⟨r, hr_mem⟩
-      let w_t : Circle := Circle.exp (2 * Real.pi * (((0 : Fin 1).1 : ℝ) + (t : ℝ)) / ((1 : ℕ) : ℝ))
+      let w_t : Circle := Circle.exp (2 * Real.pi * (((0 : Fin 1).val : ℝ) +
+          (t : ℝ)) / ((1 : ℕ) : ℝ))
       have hexp_t : w_t = w := by
-        have h1 : 2 * Real.pi * (((0 : Fin 1).1 : ℝ) + (t : ℝ)) / ((1 : ℕ) : ℝ) =
+        have h1 : 2 * Real.pi * (((0 : Fin 1).val : ℝ) + (t : ℝ)) / ((1 : ℕ) : ℝ) =
             toIcoMod h2pi 0 (Complex.arg w) := by
           have ht_eq : (t : ℝ) = r := rfl
           rw [ht_eq]
           dsimp [r]
           simp [mul_div_cancel₀ _ h2pi.ne']
-        change Circle.exp (2 * Real.pi * (((0 : Fin 1).1 : ℝ) + (t : ℝ)) / ((1 : ℕ) : ℝ)) = w
+        change Circle.exp (2 * Real.pi * (((0 : Fin 1).val : ℝ) + (t : ℝ)) / ((1 : ℕ) : ℝ)) = w
         rw [h1]
         have h2 : toIcoMod h2pi 0 (Complex.arg w) =
             Complex.arg w - toIcoDiv h2pi 0 (Complex.arg w) • (2 * Real.pi) := rfl
@@ -1262,7 +1263,7 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
         concatLoop_exp_piece one_pos (fun _ => q₀) (fun _ => hq₀_01) 0 t
       change ψ₀ w = f_emb w
       rw [← hexp_t, hpiece]
-      change j (φ₂ (z₀ * Circle.exp (2 * Real.pi * (t : ℝ)))).1 = f_emb w_t
+      change j (φ₂ (z₀ * Circle.exp (2 * Real.pi * (t : ℝ)))).val = f_emb w_t
       dsimp [f_emb, w_t]
       congr 3
       congr 1

@@ -392,12 +392,12 @@ theorem exists_closedCurve_of_isOArc {Γ : Drawing S} {F : Set S}
     ∃ φ : C(Circle, S),
       range φ = F ∧ IsNormalCurve Γ φ ∧ curveLength Γ φ = (F ∩ Γ.V).ncard := by
   obtain ⟨e⟩ := hF
-  let φ : C(Circle, S) := ⟨fun z => (e z).1, continuous_subtype_val.comp e.continuous⟩
+  let φ : C(Circle, S) := ⟨fun z => (e z).val, continuous_subtypeVal.comp e.continuous⟩
   have hrange : range φ = F := by
     ext x
     constructor
     · rintro ⟨z, rfl⟩
-      exact (e z).2
+      exact (e z).property
     · intro hx
       exact ⟨e.symm ⟨x, hx⟩, by simp [φ]⟩
   have hinj : Function.Injective φ := fun x y hxy => e.injective (Subtype.ext hxy)
@@ -405,7 +405,7 @@ theorem exists_closedCurve_of_isOArc {Γ : Drawing S} {F : Set S}
     ext x
     constructor
     · rintro ⟨z, hz, rfl⟩
-      have hxF : φ z ∈ F := (e z).2
+      have hxF : φ z ∈ F := (e z).property
       exact ⟨hxF, hnorm ⟨hxF, hz⟩⟩
     · rintro ⟨hxF, hxV⟩
       refine ⟨e.symm ⟨x, hxF⟩, ?_, by simp [φ]⟩
@@ -433,8 +433,8 @@ private theorem exists_path_of_radial_link {Γ K : Drawing S}
     (u ∈ Γ.V ↔ w ∉ Γ.V) ∧
       ∃ p : Path u w,
         range p = closure e ∧
-        {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}.Finite ∧
-        {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}.ncard ≤ (open Classical in if u ∈ Γ.V then 1 else
+        {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}.Finite ∧
+        {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}.ncard ≤ (open Classical in if u ∈ Γ.V then 1 else
           0) := by
   classical
   have heK : e ∈ K.E := hlink.1
@@ -483,7 +483,7 @@ private theorem exists_path_of_radial_link {Γ K : Drawing S}
       exact huw_ne (hu₁.trans hw₁.symm)
   obtain ⟨a, ha, hran, ha0, ha1⟩ := hline.exists_arc
   let p : Path u w := ⟨⟨a, ha.1⟩, ha0, ha1⟩
-  have hsub : {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V} ⊆ if u ∈ Γ.V then {0} else ∅ := by
+  have hsub : {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V} ⊆ if u ∈ Γ.V then {0} else ∅ := by
     intro t ⟨ht1, htV⟩
     have htKV : a t ∈ closure e ∩ K.V := ⟨hran ▸ mem_range_self t, hrad.2.1 htV⟩
     rw [hcap] at htKV
@@ -511,8 +511,8 @@ theorem exists_path_of_radial_walk {Γ K : Drawing S}
     {u v : S} (W : GraphWalk K.toGraph u v) (hpos : 0 < W.length) :
     ∃ p : Path u v,
       range p = (walkDrawing K W).U ∧
-      {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}.Finite ∧
-      {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}.ncard ≤
+      {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}.Finite ∧
+      {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}.ncard ≤
         (open Classical in if u ∈ Γ.V then (W.length + 1) / 2 else W.length / 2) := by
   classical
   induction W with
@@ -572,15 +572,16 @@ theorem exists_path_of_radial_walk {Γ K : Drawing S}
           · exact Or.inl hxf
           · exact Or.inr (Or.inr ⟨f, hf, hxf⟩)
       let halfLeft : unitInterval → unitInterval :=
-        fun s => ⟨s.1 / 2, by have := s.2.1; linarith, by have := s.2.2; linarith⟩
+        fun s => ⟨s.val / 2, by have := s.property.1; linarith, by have := s.property.2; linarith⟩
       let halfRight : unitInterval → unitInterval :=
-        fun s => ⟨(s.1 + 1) / 2, by have := s.2.1; linarith, by have := s.2.2; linarith⟩
-      let S₁ : Set unitInterval := {t : unitInterval | t.1 < 1 ∧ p₁ t ∈ Γ.V}
-      let S₂ : Set unitInterval := {t : unitInterval | t.1 < 1 ∧ p₂ t ∈ Γ.V}
-      have hhit_sub : {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V} ⊆
+        fun s => ⟨(s.val + 1) / 2, by have := s.property.1; linarith,
+            by have := s.property.2; linarith⟩
+      let S₁ : Set unitInterval := {t : unitInterval | t.val < 1 ∧ p₁ t ∈ Γ.V}
+      let S₂ : Set unitInterval := {t : unitInterval | t.val < 1 ∧ p₂ t ∈ Γ.V}
+      have hhit_sub : {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V} ⊆
           halfLeft '' S₁ ∪ halfRight '' S₂ := by
         intro t ⟨ht1, hpt⟩
-        rcases le_or_gt t.1 (1 / 2 : ℝ) with hle | hgt
+        rcases le_or_gt t.val (1 / 2 : ℝ) with hle | hgt
         · rcases eq_or_lt_of_le hle with heq | hlt
           · have ht_half : t = ⟨1 / 2, by norm_num, by norm_num⟩ := Subtype.ext heq
             rw [ht_half] at hpt ⊢
@@ -594,7 +595,7 @@ theorem exists_path_of_radial_walk {Γ K : Drawing S}
             refine Or.inr ⟨0, ⟨by norm_num, hpt⟩, ?_⟩
             ext
             simp [halfRight]
-          · let s : unitInterval := ⟨2 * t.1, by have := t.2.1; linarith, by linarith⟩
+          · let s : unitInterval := ⟨2 * t.val, by have := t.property.1; linarith, by linarith⟩
             have hpt_eq : p t = p₁ s := by
               change Path.trans p₁ p₂ t = p₁ s
               rw [Path.trans_apply]
@@ -602,10 +603,10 @@ theorem exists_path_of_radial_walk {Γ K : Drawing S}
               · rfl
               · exact (h hle).elim
             rw [hpt_eq] at hpt
-            refine Or.inl ⟨s, ⟨by change 2 * t.1 < 1; linarith, hpt⟩, ?_⟩
+            refine Or.inl ⟨s, ⟨by change 2 * t.val < 1; linarith, hpt⟩, ?_⟩
             ext
             simp [halfLeft, s]
-        · let s : unitInterval := ⟨2 * t.1 - 1, by linarith, by linarith [t.2.2]⟩
+        · let s : unitInterval := ⟨2 * t.val - 1, by linarith, by linarith [t.property.2]⟩
           have hpt_eq : p t = p₂ s := by
             change Path.trans p₁ p₂ t = p₂ s
             rw [Path.trans_apply]
@@ -613,15 +614,15 @@ theorem exists_path_of_radial_walk {Γ K : Drawing S}
             · exact (not_le_of_gt hgt h).elim
             · rfl
           rw [hpt_eq] at hpt
-          refine Or.inr ⟨s, ⟨by change 2 * t.1 - 1 < 1; linarith, hpt⟩, ?_⟩
+          refine Or.inr ⟨s, ⟨by change 2 * t.val - 1 < 1; linarith, hpt⟩, ?_⟩
           ext
           simp [halfRight, s]
       have hfin_union : (halfLeft '' S₁ ∪ halfRight '' S₂).Finite :=
         (hfin₁.image halfLeft).union (hfin₂.image halfRight)
-      have hfin : {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}.Finite :=
+      have hfin : {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}.Finite :=
         hfin_union.subset hhit_sub
-      have hcard : {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}.ncard ≤ S₁.ncard + S₂.ncard := by
-        calc {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}.ncard
+      have hcard : {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}.ncard ≤ S₁.ncard + S₂.ncard := by
+        calc {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}.ncard
           _ ≤ (halfLeft '' S₁ ∪ halfRight '' S₂).ncard := ncard_le_ncard hhit_sub hfin_union
           _ ≤ (halfLeft '' S₁).ncard + (halfRight '' S₂).ncard :=
             ncard_union_le (halfLeft '' S₁) (halfRight '' S₂)
@@ -646,11 +647,11 @@ omit [T2Space S] in
 interval gives the original path values, and both maps have the same range. -/
 theorem exists_closedCurve_of_loop_with_parameter {u : S} (p : Path u u) :
     ∃ φ : C(Circle, S), range φ = range p ∧
-      ∀ t : unitInterval, t.1 < 1 → φ (Circle.exp (2 * Real.pi * t.1)) = p t := by
+      ∀ t : unitInterval, t.val < 1 → φ (Circle.exp (2 * Real.pi * t.val)) = p t := by
   have : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
   let f : ℝ → S := extI p
   have hf_per : f 0 = f 1 := by
-    change extI p (0 : unitInterval).1 = extI p (1 : unitInterval).1
+    change extI p (0 : unitInterval).val = extI p (1 : unitInterval).val
     rw [extI_coe, extI_coe, p.source, p.target]
   have hf_cont : Continuous f := continuous_extI p.continuous
   let g : AddCircle (1 : ℝ) → S := AddCircle.liftIco (1 : ℝ) 0 f
@@ -658,20 +659,20 @@ theorem exists_closedCurve_of_loop_with_parameter {u : S} (p : Path u u) :
     AddCircle.liftIco_zero_continuous hf_per hf_cont.continuousOn
   let e : Circle ≃ₜ AddCircle (1 : ℝ) := (AddCircle.homeomorphCircle one_ne_zero).symm
   let φ : C(Circle, S) := ⟨g ∘ e, hg_cont.comp e.continuous⟩
-  let q : unitInterval → Circle := fun t => Circle.exp (2 * Real.pi * t.1)
-  have hφ_q : ∀ t : unitInterval, t.1 < 1 → φ (q t) = p t := by
+  let q : unitInterval → Circle := fun t => Circle.exp (2 * Real.pi * t.val)
+  have hφ_q : ∀ t : unitInterval, t.val < 1 → φ (q t) = p t := by
     intro t ht1
-    have ht_Ico : t.1 ∈ Ico (0 : ℝ) 1 := ⟨t.2.1, ht1⟩
-    have he_qt : e (q t) = (t.1 : AddCircle (1 : ℝ)) := by
+    have ht_Ico : t.val ∈ Ico (0 : ℝ) 1 := ⟨t.property.1, ht1⟩
+    have he_qt : e (q t) = (t.val : AddCircle (1 : ℝ)) := by
       refine (Homeomorph.symm_apply_eq (AddCircle.homeomorphCircle one_ne_zero)).mpr ?_
       symm
       rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
-      change Circle.exp (2 * Real.pi / 1 * t.1) = Circle.exp (2 * Real.pi * t.1)
+      change Circle.exp (2 * Real.pi / 1 * t.val) = Circle.exp (2 * Real.pi * t.val)
       congr 1
       ring
     change g (e (q t)) = p t
     rw [he_qt]
-    change AddCircle.liftIco (1 : ℝ) 0 f (t.1 : AddCircle (1 : ℝ)) = p t
+    change AddCircle.liftIco (1 : ℝ) 0 f (t.val : AddCircle (1 : ℝ)) = p t
     rw [AddCircle.liftIco_zero_coe_apply ht_Ico]
     exact extI_coe p t
   have hrange : range φ = range p := by
@@ -685,7 +686,7 @@ theorem exists_closedCurve_of_loop_with_parameter {u : S} (p : Path u u) :
       rw [← hqt, hφ_q t hs.2]
       exact mem_range_self t
     · rintro ⟨t, rfl⟩
-      rcases eq_or_lt_of_le t.2.2 with ht1 | ht1
+      rcases eq_or_lt_of_le t.property.2 with ht1 | ht1
       · have ht_eq : t = 1 := Subtype.ext ht1
         rw [ht_eq, p.target, ← p.source, ← hφ_q 0 zero_lt_one]
         exact mem_range_self (q 0)
@@ -707,14 +708,14 @@ private theorem exists_closedCurve_of_radial_walk {Γ K : Drawing S}
   classical
   obtain ⟨p, hran, hfin_p, hcard_p⟩ := exists_path_of_radial_walk hrad W hpos
   obtain ⟨φ, hrange, hφ_q⟩ := exists_closedCurve_of_loop_with_parameter p
-  let q : unitInterval → Circle := fun t => Circle.exp (2 * Real.pi * t.1)
+  let q : unitInterval → Circle := fun t => Circle.exp (2 * Real.pi * t.val)
   have hrange_W : range φ = (walkDrawing K W).U := hrange.trans hran
   have hnorm_W : Γ.IsNormal (range φ) := by
     unfold Drawing.IsNormal
     rw [hrange_W, Set.inter_comm]
     exact subset_trans (inter_subset_inter_right _ (walkDrawing_isSubdrawing K W).U_subset)
       (subset_of_eq hrad.1)
-  let Sp : Set unitInterval := {t : unitInterval | t.1 < 1 ∧ p t ∈ Γ.V}
+  let Sp : Set unitInterval := {t : unitInterval | t.val < 1 ∧ p t ∈ Γ.V}
   have hhit_sub : {z : Circle | φ z ∈ Γ.U} ⊆ q '' Sp := by
     intro z hz
     obtain ⟨s, hs, hsz⟩ := (circle_parameter_bijOn 0).surjOn (mem_univ z)

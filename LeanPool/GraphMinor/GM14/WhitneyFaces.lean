@@ -597,7 +597,7 @@ theorem IsFaceSys.eq_of_free (hS : IsClosedSurface S) {𝓕 : Set (Set S)} (hF :
     rw [IsClosedDisc.frontier_eq_discBd hS hD₀, Set.not_nonempty_iff_eq_empty.mp hemp,
       closure_empty] at hsub
     obtain ⟨f⟩ := hD₀
-    exact hsub (f ⟨0, by simp [ClosedUnitDisc]⟩).2
+    exact hsub (f ⟨0, by simp [ClosedUnitDisc]⟩).property
   obtain ⟨p, hpD, hpb⟩ := hnonempty
   have hpc : p ∈ ⋃₀ 𝓕 := by rw [hF.cover]; exact mem_univ p
   obtain ⟨D, hD, hpD'⟩ := hpc

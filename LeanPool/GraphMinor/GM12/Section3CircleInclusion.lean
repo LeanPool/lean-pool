@@ -53,7 +53,7 @@ theorem circle_surjective_of_continuous_injective
     simpa only [Circle.coe_neg, Circle.coe_one, Complex.arg_neg_one] using he
   let k : Circle → ℝ := fun z => Complex.arg ((ρ * f z : Circle) : ℂ)
   have hmul : Continuous (fun z => ((ρ * f z : Circle) : ℂ)) :=
-    continuous_subtype_val.comp (continuous_const.mul hf)
+    continuous_subtypeVal.comp (continuous_const.mul hf)
   have hargc : ContinuousOn Complex.arg Complex.slitPlane :=
     fun z hz => (Complex.continuousAt_arg hz).continuousWithinAt
   have hk : Continuous k := continuousOn_univ.mp
@@ -71,7 +71,7 @@ theorem oArc_eq_of_subset
   obtain ⟨φF⟩ := hF
   let k : Circle → Circle := fun z => φF.symm ⟨(φZ z).val, hZF (φZ z).property⟩
   have hk : Continuous k := φF.symm.continuous.comp
-    ((continuous_subtype_val.comp φZ.continuous).subtype_mk _)
+    ((continuous_subtypeVal.comp φZ.continuous).subtype_mk _)
   have hki : Function.Injective k := by
     intro z w he
     have hv := congrArg φF he

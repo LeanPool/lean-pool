@@ -45,7 +45,7 @@ instance {Ω : Type*} [Preorder Ω] (k : ℕ) : Preorder (Bag Ω k) where
 /-- Bags are well-quasi-ordered, by Higman's lemma for each of the finitely many codes. -/
 theorem wqo_bag {Ω : Type*} [Preorder Ω] (hΩ : WellQuasiOrderedLE Ω) (k : ℕ) :
     WellQuasiOrderedLE (Bag Ω k) := by
-  have hU : (univ : Set Ω).PartiallyWellOrderedOn (· ≤ ·) := fun f ↦ hΩ.wqo fun i ↦ (f i).1
+  have hU : (univ : Set Ω).PartiallyWellOrderedOn (· ≤ ·) := fun f ↦ hΩ.wqo fun i ↦ (f i).val
   have hL := hU.partiallyWellOrderedOn_sublistForall₂
   have hp : IsPreorder (List Ω) (List.SublistForall₂ (· ≤ ·)) := ⟨⟩
   have hl : WellQuasiOrdered (List.SublistForall₂ (· ≤ ·) : List Ω → List Ω → Prop) := by

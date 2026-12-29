@@ -462,7 +462,7 @@ theorem sphereGridMinorReduction_aux {S : Type u} [TopologicalSpace S]
   · -- Condition (i): every G-normal line F meeting F₁ and F₂ has ≥ 2r vertices of G
     intro F hF_norm hF_line hFF₁ hFF₂
     obtain ⟨fF⟩ := hF_line
-    have hF_ends : IsLineWithEnds F (fF 0).1 (fF 1).1 := ⟨fF, rfl, rfl⟩
+    have hF_ends : IsLineWithEnds F (fF 0).val (fF 1).val := ⟨fF, rfl, rfl⟩
     have hF_pc : IsPreconnected F := (IsLineWithEnds.isConnected hF_ends).2
     let x₁ : Fin (2 * r) → ℕ := fun m => 2 * r - m.val
     let x₂ : Fin (2 * r) → ℕ := fun m => 3 * r + 4 + m.val

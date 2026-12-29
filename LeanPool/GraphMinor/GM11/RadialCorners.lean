@@ -50,14 +50,14 @@ theorem exists_pos_le {g : I → S} (hg : Continuous g) {N : Set S} (hN : IsOpen
     (h0 : g 0 ∈ N) {a : I} (ha : 0 < a) : ∃ u, 0 < u ∧ u ≤ a ∧ ∀ s, s ≤ u → g s ∈ N := by
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp (hN.preimage hg) 0 h0
   have ha' : (0 : ℝ) < a := ha
-  let u : I := ⟨min (δ / 2) a, le_min (by positivity) ha'.le, (min_le_right _ _).trans a.2.2⟩
+  let u : I := ⟨min (δ / 2) a, le_min (by positivity) ha'.le, (min_le_right _ _).trans a.property.2⟩
   have hu : (0 : ℝ) < u := lt_min (half_pos hδ) ha'
   refine ⟨u, hu, Subtype.coe_le_coe.mp (min_le_right _ _), fun s hs => hball ?_⟩
   rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
   show |(s : ℝ) - ((0 : I) : ℝ)| < δ
   have hs' : (s : ℝ) ≤ u := hs
   have hu' : (u : ℝ) ≤ δ / 2 := min_le_left _ _
-  rw [Icc.coe_zero, sub_zero, abs_of_nonneg s.2.1]
+  rw [Icc.coe_zero, sub_zero, abs_of_nonneg s.property.1]
   linarith
 
 /-- A piece of an injective path is a line. -/
@@ -65,15 +65,15 @@ theorem isLine_piece [T2Space S] {g : I → S} (hg : Continuous g) (hi : Functio
     {a b : I} (hab : a < b) : IsLineWithEnds (g '' Icc a b) (g a) (g b) := by
   have hab' : (a : ℝ) < b := hab
   let m : I → I := fun t => ⟨(1 - (t : ℝ)) * a + t * b, by
-    have := t.2.1
-    have := t.2.2
-    have := a.2.1
-    have := b.2.1
+    have := t.property.1
+    have := t.property.2
+    have := a.property.1
+    have := b.property.1
     nlinarith, by
-    have := t.2.1
-    have := t.2.2
-    have := a.2.2
-    have := b.2.2
+    have := t.property.1
+    have := t.property.2
+    have := a.property.2
+    have := b.property.2
     nlinarith⟩
   have hm : Continuous m := Continuous.subtype_mk (by fun_prop) _
   have hmi : Function.Injective m := by
@@ -102,9 +102,9 @@ theorem isLine_piece [T2Space S] {g : I → S} (hg : Continuous g) (hi : Functio
     · rintro ⟨t, rfl⟩
       refine ⟨m t, ⟨?_, ?_⟩, rfl⟩
       · change (a : ℝ) ≤ (1 - (t : ℝ)) * a + t * b
-        nlinarith [t.2.1]
+        nlinarith [t.property.1]
       · change (1 - (t : ℝ)) * a + t * b ≤ b
-        nlinarith [t.2.2]
+        nlinarith [t.property.2]
   rw [hr]
   have := isLine_range (hg.comp hm) (hi.comp hmi)
   simpa [hm0, hm1] using this
@@ -362,7 +362,7 @@ theorem exists_disc_of_corner [T2Space S] (hS : IsClosedSurface S) {Q W r ρ' : 
   have hJ : IsOArc ((R₁ ∪ R₂) ∪ C) := isOArc_union hL hC hLC
   have hend : G₁ u₁ ∈ C ∧ G₂ u₂ ∈ C := by
     obtain ⟨g, h0, h1⟩ := hC
-    exact ⟨h0 ▸ (g 0).2, h1 ▸ (g 1).2⟩
+    exact ⟨h0 ▸ (g 0).property, h1 ▸ (g 1).property⟩
   have hu₁r : G₁ u₁ ∈ r := hr₁ _ hu₁.ne'
   have hu₂r : G₂ u₂ ∈ r := hr₂ _ hu₂.ne'
   have hJr : (R₁ ∪ R₂) ∪ C ⊆ r := by
@@ -553,7 +553,7 @@ theorem corner_has_spoke (hmax : RadMax (PaintingOrDrawing.drawing Γ) Γ')
     {τ : halfEdges (radialUnion hrad) γ x → I}
     (hsec : IsSectors (radialUnion hrad) γ x next ρ P W Q τ) (k : halfEdges
       (radialUnion hrad) γ x) :
-    k.1.1 ∈ Γ'.E ∨ (next k).1.1 ∈ Γ'.E := by
+    k.val.1 ∈ Γ'.E ∨ (next k).val.1 ∈ Γ'.E := by
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   have hpR : ρ k ∈ (radialUnion hrad).R := IsCorners.region (IsSectors.corners hsec) k
   obtain ⟨r, hr, hpr⟩ := exists_region_of_sub hrad hpR
@@ -641,14 +641,14 @@ theorem corner_has_spoke (hmax : RadMax (PaintingOrDrawing.drawing Γ) Γ')
     · obtain ⟨y, hyI, hyA⟩ := mem_closure_iff.mp hzcl _ isOpen_interior hzint
       exact (disjoint_left.mp h' hyA (interior_subset hyI)).elim
   have hclQ : closure A ⊆ Q k := closure_minimal hAQ hQd.isClosed
-  obtain ⟨s', hs', hsW⟩ := exists_pos_mem (continuous_spoke hγ i.2.1)
+  obtain ⟨s', hs', hsW⟩ := exists_pos_mem (continuous_spoke hγ i.property.1)
     (hW₀.inter (IsSectors.isOpen hsec)) (by
-      have e₀ : spoke γ i.1 0 = x := by
+      have e₀ : spoke γ i.val 0 = x := by
         rw [spoke_zero]
         exact hbx
       rw [e₀]
       exact ⟨hxW₀, IsSectors.mem hsec⟩)
-  have hmem : spoke γ i.1 s' ∈ closure h := subset_closure (spoke_mem_edge hγ i.2.1 hs')
+  have hmem : spoke γ i.val s' ∈ closure h := subset_closure (spoke_mem_edge hγ i.property.1 hs')
   exact IsSectors.off hsec k i hik hin s' hs' hsW.2
     (hclQ (hclA ⟨hsW.1, hb ▸ Or.inl hmem⟩))
 

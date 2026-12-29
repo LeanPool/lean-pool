@@ -33,32 +33,33 @@ variable {S Shat : Type} [TopologicalSpace S] [TopologicalSpace Shat] [T2Space S
 
 /-- One step inside `σ'(x)`, in the cut painting: an edge of `sk(Γ_j)`, or an edge of the rim of a
 wheel. -/
-def OutStep (fb : ∀ W : ↥𝒲b, WheelFrame Db W.1) (Out : Shat → Shat → Prop) (x u w : Shat) : Prop :=
+def OutStep (fb : ∀ W : ↥𝒲b, WheelFrame Db W.val) (Out : Shat → Shat →
+    Prop) (x u w : Shat) : Prop :=
   Out u x ∧ Out w x ∧ ((∃ a b, cap.emb a = u ∧ cap.emb b = w ∧ Db.P.Γ.skAdj.Adj a b) ∨
     ∃ (W : ↥𝒲b) (q : ℕ), q < (fb W).R.k ∧ ((u = (fb W).R.vert q ∧ w = (fb W).R.vert (q + 1)) ∨ (u =
       (fb W).R.vert (q + 1) ∧ w = (fb W).R.vert q)))
 
 /-- **The staircases of all the wheels**, with the relation `Out` that holds the inflation outside
 the wheels. -/
-structure StairSystem (fa : ∀ W : ↥𝒲a, WheelFrame Da W.1) (fb : ∀ W : ↥𝒲b, WheelFrame Db W.1)
+structure StairSystem (fa : ∀ W : ↥𝒲a, WheelFrame Da W.val) (fb : ∀ W : ↥𝒲b, WheelFrame Db W.val)
   (p : ↥𝒲a → ↥𝒲b) (θ : ↥𝒲a → ℕ → ℕ) (Rt : ↥𝒲a → Shat → Shat → Prop)
     (Out : Shat → Shat → Prop) : Prop where
   p_bij : Function.Bijective p
   stair : ∀ W, Stair (fa W) (fb (p W)) (θ W) (Rt W)
   out_fun : ∀ {y x x'}, Out y x → Out y x' → x = x'
   out_hat : ∀ {y x}, Out y x → y ∈ Db.P.Γ.hatV cap ∧ x ∈ Da.P.Γ.hatV cap
-  out_off_b : ∀ {y x}, Out y x → ∀ W : ↥𝒲b, y ∉ discInt W.1
-  out_off_a : ∀ {y x}, Out y x → ∀ W : ↥𝒲a, x ∉ discInt W.1
+  out_off_b : ∀ {y x}, Out y x → ∀ W : ↥𝒲b, y ∉ discInt W.val
+  out_off_a : ∀ {y x}, Out y x → ∀ W : ↥𝒲a, x ∉ discInt W.val
   out_rim : ∀ W q, q < (fb (p W)).R.k → Out ((fb (p W)).R.vert q) ((fa W).R.vert (θ W q))
-  out_ne : ∀ x ∈ Da.P.Γ.hatV cap, (∀ W : ↥𝒲a, x ∉ discInt W.1) → ∃ y, Out y x
+  out_ne : ∀ x ∈ Da.P.Γ.hatV cap, (∀ W : ↥𝒲a, x ∉ discInt W.val) → ∃ y, Out y x
   out_conn : ∀ {y y' x}, Out y x → Out y' x → Relation.ReflTransGen (OutStep fb Out x) y y'
 
-variable {fa : ∀ W : ↥𝒲a, WheelFrame Da W.1} {fb : ∀ W : ↥𝒲b, WheelFrame Db W.1} {p : ↥𝒲a
+variable {fa : ∀ W : ↥𝒲a, WheelFrame Da W.val} {fb : ∀ W : ↥𝒲b, WheelFrame Db W.val} {p : ↥𝒲a
   → ↥𝒲b} {θ : ↥𝒲a → ℕ → ℕ} {Rt : ↥𝒲a → Shat → Shat → Prop}
   {Out : Shat → Shat → Prop}
 
 /-- The set `σ(x)`: `y` is sent back to `x`. -/
-def StairSystem.GBack (fa : ∀ W : ↥𝒲a, WheelFrame Da W.1) (fb : ∀ W : ↥𝒲b, WheelFrame Db W.1)
+def StairSystem.GBack (fa : ∀ W : ↥𝒲a, WheelFrame Da W.val) (fb : ∀ W : ↥𝒲b, WheelFrame Db W.val)
   (p : ↥𝒲a → ↥𝒲b) (θ : ↥𝒲a → ℕ → ℕ) (Rt : ↥𝒲a → Shat → Shat → Prop)
     (Out : Shat → Shat → Prop) (y x : Shat) : Prop :=
   Out y x ∨ ∃ W, Stair.Back (fa W) (fb (p W)) (θ W) (Rt W) y x
@@ -99,7 +100,7 @@ theorem back_out {W : ↥𝒲a} {y x x' : Shat} (h₁ : Out y x) (h₂ : Stair.B
   have hlev : ∀ {x₂ : Shat}, Stair.Lev (fa W) (fb (p W)) (θ W) y x₂ → x = x₂ := by
     rintro _ ⟨q, hq, t, ht, rfl, rfl⟩
     have hmem := (fb (p W)).spoke_mem_W q ((fb (p W)).levV_support ht)
-    have hbd : (fb (p W)).levV q t ∈ discBd (p W).1 := by
+    have hbd : (fb (p W)).levV q t ∈ discBd (p W).val := by
       by_contra hn
       exact hoff ⟨hmem, hn⟩
     have hv := (fb (p W)).spoke_bd q ((fb (p W)).levV_support ht) hbd
@@ -124,8 +125,8 @@ theorem gback_fun (hdb : 𝒲b.PairwiseDisjoint id) {y x x' : Shat} (h₁ : GBac
     have m₂ := ((h.stair W').back_mem h₂).1.1
     obtain rfl : W = W' := by
       by_contra hne
-      have hne' : (p W).1 ≠ (p W').1 := fun e ↦ hne (h.p_bij.1 (Subtype.ext e))
-      exact disjoint_left.mp (hdb (p W).2 (p W').2 hne') m₁ m₂
+      have hne' : (p W).val ≠ (p W').val := fun e ↦ hne (h.p_bij.1 (Subtype.ext e))
+      exact disjoint_left.mp (hdb (p W).property (p W').property hne') m₁ m₂
     exact (h.stair W).back_fun h₁ h₂
 
 /-- A step of the cut painting inside `σ'(x)` stays inside `σ(x)`. -/
@@ -187,7 +188,7 @@ theorem gjoin (hda : 𝒲a.PairwiseDisjoint id) {x y y' : Shat} (h₁ : GBack fa
     intro W y y' ho hb
     have hst := h.stair W
     obtain ⟨-, hxW, hxV⟩ := hst.back_mem hb
-    have hbd : x ∈ discBd W.1 := by
+    have hbd : x ∈ discBd W.val := by
       by_contra hn
       exact h.out_off_a ho W ⟨hxW, hn⟩
     obtain ⟨i, hi, rfl⟩ := (fa W).R.exists_vert x ⟨hxV, hbd⟩
@@ -206,8 +207,8 @@ theorem gjoin (hda : 𝒲a.PairwiseDisjoint id) {x y y' : Shat} (h₁ : GBack fa
   · exact (hmixed h₂ h₁).symm
   · obtain rfl : W = W' := by
       by_contra hne
-      have hne' : W.1 ≠ W'.1 := fun e ↦ hne (Subtype.ext e)
-      exact disjoint_left.mp (hda W.2 W'.2 hne') ((h.stair W).back_mem h₁).2.1
+      have hne' : W.val ≠ W'.val := fun e ↦ hne (Subtype.ext e)
+      exact disjoint_left.mp (hda W.property W'.property hne') ((h.stair W).back_mem h₁).2.1
         ((h.stair W').back_mem h₂).2.1
     have hsubset : {y | Stair.Back (fa W) (fb (p W)) (θ W) (Rt W) y x} ⊆
         {y | GBack fa fb p θ Rt Out y x} := fun _ hy ↦ .inr ⟨W, hy⟩
@@ -248,7 +249,7 @@ theorem onSec {W : ↥𝒲a} {q : ℕ} (hq : q < (fb (p W)).R.k) (hmove : q + 1 
   have hG : y ∈ Db.rad.G.V := Db.rad.isPreRadial.2.1 hV
   have hst := h.stair W
   set b := fb (p W) with hbdef
-  have hmemW : y ∈ (p W).1 := by
+  have hmemW : y ∈ (p W).val := by
     rcases hy with hy | hy
     · exact b.sec_Δ_sub q hy
     · exact b.spoke_mem_W q (support_of_mem_U _ hy.1.2 hG)
@@ -267,8 +268,9 @@ theorem onSec {W : ↥𝒲a} {q : ℕ} (hq : q < (fb (p W)).R.k) (hmove : q + 1 
   have hsec : ∀ {W' : ↥𝒲a}, Stair.Back (fa W') (fb (p W')) (θ W') (Rt W') y x → W' = W := by
     intro W' hB
     by_contra hne
-    have hne' : (p W').1 ≠ (p W).1 := fun e ↦ hne (h.p_bij.1 (Subtype.ext e))
-    exact disjoint_left.mp (hdb (p W').2 (p W).2 hne') ((h.stair W').back_mem hB).1.1 hmemW
+    have hne' : (p W').val ≠ (p W).val := fun e ↦ hne (h.p_bij.1 (Subtype.ext e))
+    exact disjoint_left.mp (hdb (p W').property (p W).property hne') ((h.stair W').back_mem hB).1.1
+        hmemW
   rcases hb with ho | ⟨W', hB⟩
   · have hoffb := h.out_off_b ho (p W)
     have hi : y ∉ discInt (b.sec q).Δ := fun hi ↦ hoffb (b.discInt_sec_off_bd q hi)
@@ -310,12 +312,13 @@ theorem onHub {W : ↥𝒲a} (hc : (fb (p W)).H.V.ncard ≠ 1) {x y : Shat} (hV 
     · exact hz
   obtain ⟨-, hsub, hdis, -⟩ := b.hW.hubSet_facts
   rw [hhub] at hsub hdis
-  have hint : y ∈ discInt (p W).1 := ⟨hsub hy, fun hb' ↦ disjoint_left.mp hdis hy hb'⟩
+  have hint : y ∈ discInt (p W).val := ⟨hsub hy, fun hb' ↦ disjoint_left.mp hdis hy hb'⟩
   have hsec : ∀ {W' : ↥𝒲a}, Stair.Back (fa W') (fb (p W')) (θ W') (Rt W') y x → W' = W := by
     intro W' hB
     by_contra hne
-    have hne' : (p W').1 ≠ (p W).1 := fun e ↦ hne (h.p_bij.1 (Subtype.ext e))
-    exact disjoint_left.mp (hdb (p W').2 (p W).2 hne') ((h.stair W').back_mem hB).1.1 hint.1
+    have hne' : (p W').val ≠ (p W).val := fun e ↦ hne (h.p_bij.1 (Subtype.ext e))
+    exact disjoint_left.mp (hdb (p W').property (p W).property hne') ((h.stair W').back_mem hB).1.1
+        hint.1
   have hlev : Stair.Lev (fa W) b (θ W) y x → y ∈ b.H.U := by
     rintro ⟨q, -, t, ht, rfl, -⟩
     have hK : b.levV q t ∈ hubSet Db b.H ∩ (walkDrawing Db.rad.G (b.R.spoke b.sp q)).U
@@ -335,11 +338,11 @@ theorem onHub {W : ↥𝒲a} (hc : (fb (p W)).H.V.ncard ≠ 1) {x y : Shat} (hV 
 
 end StairSystem
 
-theorem arm_wheel {fb : ∀ W : ↥𝒲b, WheelFrame Db W.1} (hdb : 𝒲b.PairwiseDisjoint id) {W₁ W₂ : ↥𝒲b}
+theorem arm_wheel {fb : ∀ W : ↥𝒲b, WheelFrame Db W.val} (hdb : 𝒲b.PairwiseDisjoint id) {W₁ W₂ : ↥𝒲b}
   {A : Arm Db.Γ} (h₁ : A ∈ (fb W₁).arms) (h₂ : A ∈ (fb W₂).arms) : W₁ = W₂ := by
   obtain ⟨Δ₁, X₁, hc₁⟩ := (fb W₁).exists_disc h₁
   obtain ⟨Δ₂, X₂, hc₂⟩ := (fb W₂).exists_disc h₂
-  have hex : ∃ v ∈ A.minus.vertexSet, cap.emb v ∈ W₁.1 := by
+  have hex : ∃ v ∈ A.minus.vertexSet, cap.emb v ∈ W₁.val := by
     rcases h₁ with ⟨i, -, rfl⟩ | ⟨hc, rfl⟩
     · exact ⟨_, ((fb W₁).vert_mem_arm i).1, by
         rw [((fb W₁).vert_V i).2]
@@ -348,7 +351,8 @@ theorem arm_wheel {fb : ∀ W : ↥𝒲b, WheelFrame Db W.1} (hdb : 𝒲b.Pairwi
   obtain ⟨v, hv, hvW⟩ := hex
   rw [hc₂.minus] at hv
   by_contra hne
-  exact disjoint_left.mp (hdb W₁.2 W₂.2 fun e ↦ hne (Subtype.ext e)) hvW (hc₂.sub hv.2)
+  exact disjoint_left.mp (hdb W₁.property W₂.property fun e ↦ hne (Subtype.ext e)) hvW
+      (hc₂.sub hv.2)
 
 theorem sec_ne_hub {W : Set Shat} (fr : WheelFrame Db W) (hc : fr.H.V.ncard ≠ 1)
   (i : ℕ) : fr.secArm i ≠ fr.hubArm hc := by
@@ -443,7 +447,7 @@ theorem StairSystem.isOutline (h : StairSystem fa fb p θ Rt Out) (hd : χ.IsDis
   · -- `σ(v)` is not empty.
     rintro v ⟨hvV, hvA⟩
     have hV : cap.emb v ∈ Da.P.Γ.hatV cap := ⟨v, hvV, rfl⟩
-    by_cases hin : ∃ W : ↥𝒲a, cap.emb v ∈ discInt W.1
+    by_cases hin : ∃ W : ↥𝒲a, cap.emb v ∈ discInt W.val
     · obtain ⟨W, hW⟩ := hin
       have hst := h.stair W
       have hoff : ∀ A ∈ (fa W).arms, ∀ Δ X, IsDiscArm (fa W) A Δ X → cap.emb v ∉ discInt Δ

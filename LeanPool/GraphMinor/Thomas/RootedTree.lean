@@ -692,9 +692,9 @@ theorem toSimpleGraph_rootedTreeOfIsTree_adj_iff (hK : K.IsTree)
   have hu : u.val < m := Finset.mem_range.1 u.property
   have hv : v.val < m := Finset.mem_range.1 v.property
   change ((u.val ≠ 0 ∧ (if hn : u.val < m then (parentFin hK ⟨u.val, hn⟩).val else 0) = v.val) ∨
-      (v.val ≠ 0 ∧ (if hn : v.val < m then (parentFin hK ⟨v.1, hn⟩).val else 0) = u.1)) ↔
-    ((⟨u.1, hu⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨u.1, hu⟩ = ⟨v.1, hv⟩) ∨
-      ((⟨v.1, hv⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨v.1, hv⟩ = ⟨u.1, hu⟩)
+      (v.val ≠ 0 ∧ (if hn : v.val < m then (parentFin hK ⟨v.val, hn⟩).val else 0) = u.val)) ↔
+    ((⟨u.val, hu⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨u.val, hu⟩ = ⟨v.val, hv⟩) ∨
+      ((⟨v.val, hv⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨v.val, hv⟩ = ⟨u.val, hu⟩)
   rw [dite_eq_left hu, dite_eq_left hv]
   simp only [Fin.ext_iff, ne_eq]
 
@@ -724,7 +724,7 @@ theorem onTreePath_of_isTree_iff (hK : K.IsTree) (u v w : (rootedTreeOfIsTree hK
     exact ⟨w, hw, rfl⟩
 
 theorem onPath_rootedTreeOfIsTree_iff (hK : K.IsTree) (u v w : (rootedTreeOfIsTree hK).verts) :
-    (rootedTreeOfIsTree hK).OnPath u.1 v.1 w.1 ↔
+    (rootedTreeOfIsTree hK).OnPath u.val v.val w.val ↔
       OnTreePath K (equivFinOfIsTree hK u) (equivFinOfIsTree hK v) (equivFinOfIsTree hK w) := by
   rw [← onTreePath_toSimpleGraph_iff (rootedTreeOfIsTree hK), onTreePath_of_isTree_iff]
 

@@ -455,7 +455,7 @@ theorem thin_of_edge_tangle [ConnectedSpace S] {J Γ' : Drawing S} {θ : ℕ}
     exact hg₂
   · obtain ⟨x, y, P, hxy, hbd, hPs, hpath, hPE, hin⟩ :=
       exists_thread_tangle r hrig hS hns h2cell hT hresp hd' hT_eq hθ
-        hl₂.edgeSet_mono hbc hmem (nonempty_iff_ne_empty.mpr hA)
+        hl₂.edgeSet_mono hbc hmem (ne_empty_iff_nonempty.mp hA)
     have hxX : x ∈ X := hbX (hbd ▸ Or.inl rfl)
     have hyX : y ∈ X := hbX (hbd ▸ Or.inr rfl)
     have hXeq : X = {x, y} := by

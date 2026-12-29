@@ -138,7 +138,7 @@ namespace Society
 theorem IsDisjointOmegaPathSet.finite (S : Society α β)
     {P_set : Set (Graph α β)} (h : S.IsDisjointOmegaPathSet P_set) :
     P_set.Finite := by
-  have hex : ∀ P : P_set, ∃ a : S.Ω.bar, (a : α) ∈ V(P.1) := by
+  have hex : ∀ P : P_set, ∃ a : S.Ω.bar, (a : α) ∈ V(P.val) := by
     intro ⟨P, hP⟩
     obtain ⟨a, _, hP_ends⟩ := h.1 P hP
     exact ⟨⟨a, hP_ends.2.2.1⟩, hP_ends.1.left_mem⟩

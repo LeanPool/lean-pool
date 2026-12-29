@@ -333,14 +333,14 @@ theorem capH_eq_zero {x : ℝ} (h : 1 ≤ |x|) : capH x = 0 := by
   exact Real.sqrt_eq_zero'.mpr (by linarith)
 
 /-- The lower half of the unit circle, from `-1` to `1`. -/
-noncomputable def lowArc (t : 𝕀) : ℂ := ⟨2 * t.1 - 1, - capH (2 * t.1 - 1)⟩
+noncomputable def lowArc (t : 𝕀) : ℂ := ⟨2 * t.val - 1, - capH (2 * t.val - 1)⟩
 
 /-- The upper half of the unit circle, from `-1` to `1`. -/
-noncomputable def highArc (t : 𝕀) : ℂ := ⟨2 * t.1 - 1, capH (2 * t.1 - 1)⟩
+noncomputable def highArc (t : 𝕀) : ℂ := ⟨2 * t.val - 1, capH (2 * t.val - 1)⟩
 
-theorem abs_two_sub_one_le (t : 𝕀) : |2 * t.1 - 1| ≤ 1 := by
+theorem abs_two_sub_one_le (t : 𝕀) : |2 * t.val - 1| ≤ 1 := by
   rw [abs_le]
-  constructor <;> linarith [t.2.1, t.2.2]
+  constructor <;> linarith [t.property.1, t.property.2]
 
 theorem norm_of_capH {x y : ℝ} (hx : |x| ≤ 1) (hy : y ^ 2 = capH x ^ 2) : ‖(⟨x, y⟩ : ℂ)‖ = 1 := by
   rw [Complex.norm_def, Complex.normSq_mk]
@@ -348,18 +348,18 @@ theorem norm_of_capH {x y : ℝ} (hx : |x| ≤ 1) (hy : y ^ 2 = capH x ^ 2) : �
   simp
 
 theorem isTwoArcs_low_high : IsTwoArcs lowArc highArc := by
-  have hre : ∀ (f : 𝕀 → ℂ), (∀ t, (f t).re = 2 * t.1 - 1) → Function.Injective f := fun f hf s t h
+  have hre : ∀ (f : 𝕀 → ℂ), (∀ t, (f t).re = 2 * t.val - 1) → Function.Injective f := fun f hf s t h
     => by
     have := congrArg Complex.re h
     rw [hf, hf] at this
     exact Subtype.ext (by linarith)
-  have hc : Continuous fun t : 𝕀 => capH (2 * t.1 - 1) :=
+  have hc : Continuous fun t : 𝕀 => capH (2 * t.val - 1) :=
     continuous_capH.comp (by fun_prop)
   refine ⟨⟨?_, hre _ fun _ => rfl⟩, ⟨?_, hre _ fun _ => rfl⟩, ?_, ?_, ?_⟩
   · exact Complex.equivRealProdCLM.symm.continuous.comp ((by fun_prop : Continuous fun t : 𝕀
-    => 2 * t.1 - 1).prodMk hc.neg)
+    => 2 * t.val - 1).prodMk hc.neg)
   · exact Complex.equivRealProdCLM.symm.continuous.comp ((by fun_prop : Continuous fun t : 𝕀
-    => 2 * t.1 - 1).prodMk hc)
+    => 2 * t.val - 1).prodMk hc)
   · simp [lowArc, highArc, capH]
   · simp [lowArc, highArc, capH]
     norm_num
@@ -371,15 +371,15 @@ theorem isTwoArcs_low_high : IsTwoArcs lowArc highArc := by
     subst h1
     have h2 := congrArg Complex.im h
     simp only [lowArc, highArc] at h2
-    have h3 : capH (2 * s.1 - 1) = 0 := by linarith
-    have h4 : |2 * s.1 - 1| = 1 := by
+    have h3 : capH (2 * s.val - 1) = 0 := by linarith
+    have h4 : |2 * s.val - 1| = 1 := by
       by_contra hne
       have := capH_pos (lt_of_le_of_ne (abs_two_sub_one_le s) hne)
       linarith
     rcases abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.mp h4 with h5 | h5
-    · have h6 : s = 1 := Subtype.ext (show s.1 = 1 by linarith)
+    · have h6 : s = 1 := Subtype.ext (show s.val = 1 by linarith)
       exact Or.inr ⟨h6, h6⟩
-    · have h6 : s = 0 := Subtype.ext (show s.1 = 0 by linarith)
+    · have h6 : s = 0 := Subtype.ext (show s.val = 0 by linarith)
       exact Or.inl ⟨h6, h6⟩
 
 theorem range_low_union_high : range lowArc ∪ range highArc = sphere 0 1 := by
@@ -435,9 +435,9 @@ theorem exists_chart_two_arcs (hman : ∀ x : T, IsManifoldPoint x) {D : Set T} 
   obtain ⟨hl₁, hh₁, h01, h11, hm₁⟩ := id isTwoArcs_low_high
   have hinjh := cD.gh.injOn
   obtain ⟨b, k, m, hb1, hb2⟩ := exists_bdMatch_of_arcs (c := lowArc) (d := highArc)
-    (c' := fun t => h₀ (u t)) (d' := fun t => h₀ (v t)) hl₁ hh₁ (harc huv.1 hu)
-      (harc huv.2 hv) h01 h11
-    (by simp only [huv.3]) (by simp only [huv.4]) hm₁ (fun s t hst => huv.5 s t
+    (c' := fun t => h₀ (u t)) (d' := fun t => h₀ (v t)) hl₁ hh₁ (harc huv.arc_left hu)
+      (harc huv.arc_right hv) h01 h11
+    (by simp only [huv.zero]) (by simp only [huv.one]) hm₁ (fun s t hst => huv.meet s t
       (hinjh (hu s) (hv t) hst))
   have hsr : range (fun t => h₀ (u t)) ∪ range (fun t => h₀ (v t)) = sphere 0 1 := by
     rw [← cD.bd, ← hbd, image_union, ← range_comp, ← range_comp]
@@ -573,7 +573,7 @@ theorem push_side (hman : ∀ x : T, IsManifoldPoint x) {D Y C : Set T} {u v : �
     ring
   have hle1 (z : ℂ) (hz : ‖z‖ ≤ 1) : z.re ^ 2 + z.im ^ 2 ≤ 1 :=
     (hnsq z).trans_le (pow_le_one₀ (norm_nonneg z) hz)
-  have hpt : ∀ x : ℝ, |x| < 1 → ∃ t : 𝕀, t ≠ 0 ∧ t ≠ 1 ∧ 2 * t.1 - 1 = x := fun x hx => by
+  have hpt : ∀ x : ℝ, |x| < 1 → ∃ t : 𝕀, t ≠ 0 ∧ t ≠ 1 ∧ 2 * t.val - 1 = x := fun x hx => by
     obtain ⟨h3, h4⟩ := abs_lt.mp hx
     refine ⟨⟨(x + 1) / 2, by linarith, by linarith⟩, fun he => ?_, fun he => ?_, by simp; ring⟩
     · have := congrArg Subtype.val he
@@ -607,7 +607,7 @@ theorem push_side (hman : ∀ x : T, IsManifoldPoint x) {D Y C : Set T} {u v : �
       have := hmem.2
       rwa [mem_preimage, ← he, ch] at this
     obtain ⟨s, hs⟩ := hYD ⟨h3, hbdD (hbd ▸ Or.inr ⟨t, rfl⟩)⟩
-    rcases huv.5 s t hs with h4 | h4
+    rcases huv.meet s t hs with h4 | h4
     · exact ht0 h4.2
     · exact ht1 h4.2
   have hd₂pos : ∀ x, |x| < 1 → 0 < d₂ x := fun x hx => by
@@ -619,8 +619,8 @@ theorem push_side (hman : ∀ x : T, IsManifoldPoint x) {D Y C : Set T} {u v : �
         have := hmem.2
         rwa [mem_preimage, ← he, cl] at this
       rcases hCu ⟨h3, t, rfl⟩ with h4 | h4
-      · exact ht0 (huv.1.2 h4)
-      · exact ht1 (huv.1.2 h4)
+      · exact ht0 (huv.arc_left.2 h4)
+      · exact ht1 (huv.arc_left.2 h4)
     · obtain ⟨h3, h4⟩ := abs_lt.mp hx
       rcases hmem with h5 | h5
       · have := congrArg Complex.re h5
@@ -759,14 +759,14 @@ theorem exists_arcs_of_line {X : Type u} [TopologicalSpace X] [T2Space X] {F L :
     (hF : IsOArc F) (hL : IsLineWithEnds L a b) (hLF : L ⊆ F) :
     ∃ u v : 𝕀 → X, IsTwoArcs u v ∧ range u = L ∧ u 0 = a ∧ u 1 = b ∧ range u ∪ range v = F := by
   obtain ⟨f, hf0, hf1⟩ := hL
-  let u : 𝕀 → X := fun t => (f t).1
-  have hu : IsArcMap u := ⟨continuous_subtype_val.comp f.continuous,
+  let u : 𝕀 → X := fun t => (f t).val
+  have hu : IsArcMap u := ⟨continuous_subtypeVal.comp f.continuous,
     fun s t h => f.injective (Subtype.ext h)⟩
   have hru : range u = L := by
     ext x
     constructor
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
     · intro hx
       exact ⟨f.symm ⟨x, hx⟩, by simp [u]⟩
   have hab : a ≠ b := fun he => by
@@ -790,8 +790,8 @@ theorem exists_arcs_of_line {X : Type u} [TopologicalSpace X] [T2Space X] {F L :
     have h2 : range p ⊆ range u := by
       rintro _ ⟨r, rfl⟩
       by_contra hcon
-      have hA : IsClosed (p '' Iic r) := (isClosed_Iic.isCompact.image hpq.1.1).isClosed
-      have hB : IsClosed (p '' Ici r) := (isClosed_Ici.isCompact.image hpq.1.1).isClosed
+      have hA : IsClosed (p '' Iic r) := (isClosed_Iic.isCompact.image hpq.arc_left.1).isClosed
+      have hB : IsClosed (p '' Ici r) := (isClosed_Ici.isCompact.image hpq.arc_left.1).isClosed
       have hcov : range u ⊆ p '' Iic r ∪ p '' Ici r := fun x hx => by
         obtain ⟨y, rfl⟩ := h1 hx
         rcases le_total y r with h | h
@@ -802,20 +802,20 @@ theorem exists_arcs_of_line {X : Type u} [TopologicalSpace X] [T2Space X] {F L :
         ⟨a, ⟨0, hf0⟩, 0, unitInterval.nonneg', hp0⟩ ⟨b, ⟨1, hf1⟩, 1, unitInterval.le_one', hp1⟩
       obtain ⟨y, hy, rfl⟩ := hxA
       obtain ⟨y', hy', he⟩ := hxB
-      have h3 : y' = y := hpq.1.2 he
+      have h3 : y' = y := hpq.arc_left.2 he
       subst h3
       have h4 : y' = r := le_antisymm hy hy'
       subst h4
       exact hcon hx
     have hre : range u = range p := Subset.antisymm h1 h2
-    refine ⟨u, q, ⟨hu, hpq.2, ?_, ?_, ?_⟩, hru, hf0, hf1, by rw [hre]; exact hun⟩
-    · rw [hpq.3, hp0]
+    refine ⟨u, q, ⟨hu, hpq.arc_right, ?_, ?_, ?_⟩, hru, hf0, hf1, by rw [hre]; exact hun⟩
+    · rw [hpq.zero, hp0]
       exact hf0.symm
-    · rw [hpq.4, hp1]
+    · rw [hpq.one, hp1]
       exact hf1.symm
     · intro s t hst
       obtain ⟨r, hr⟩ := h1 ⟨s, rfl⟩
-      have h3 := hpq.5 r t (hr.trans hst)
+      have h3 := hpq.meet r t (hr.trans hst)
       rcases h3 with ⟨h3, h4⟩ | ⟨h3, h4⟩
       · subst h3
         refine .inl ⟨hu.2 (?_ : u s = u 0), h4⟩
@@ -825,13 +825,13 @@ theorem exists_arcs_of_line {X : Type u} [TopologicalSpace X] [T2Space X] {F L :
         refine .inr ⟨hu.2 (?_ : u s = u 1), h4⟩
         rw [← hr, hp1]
         exact hf1.symm
-  have hswap : IsTwoArcs q p := ⟨hpq.2, hpq.1, hpq.3.symm, hpq.4.symm,
-    fun s t h => (hpq.5 t s h.symm).imp And.symm And.symm⟩
-  have hq0 : q 0 = a := hpq.3.trans hp0
-  have hq1 : q 1 = b := hpq.4.trans hp1
+  have hswap : IsTwoArcs q p := ⟨hpq.arc_right, hpq.arc_left, hpq.zero.symm, hpq.one.symm,
+    fun s t h => (hpq.meet t s h.symm).imp And.symm And.symm⟩
+  have hq0 : q 0 = a := hpq.zero.trans hp0
+  have hq1 : q 1 = b := hpq.one.trans hp1
   have hconn : IsPreconnected (u '' Ioo 0 1) := isPreconnected_Ioo.image _ hu.1.continuousOn
-  have hAc : IsClosed (range p) := (isCompact_range hpq.1.1).isClosed
-  have hBc : IsClosed (range q) := (isCompact_range hpq.2.1).isClosed
+  have hAc : IsClosed (range p) := (isCompact_range hpq.arc_left.1).isClosed
+  have hBc : IsClosed (range q) := (isCompact_range hpq.arc_right.1).isClosed
   have hcov : u '' Ioo 0 1 ⊆ range p ∪ range q := by
     rintro _ ⟨t, -, rfl⟩
     rw [hun]
@@ -846,7 +846,7 @@ theorem exists_arcs_of_line {X : Type u} [TopologicalSpace X] [T2Space X] {F L :
   obtain ⟨z, ⟨t, ht, rfl⟩, ⟨r, hr⟩, ⟨r', hr'⟩⟩ := isPreconnected_closed_iff.mp hconn _ _ hAc hBc
     hcov
     ⟨y, hy, (hcov hy).resolve_right hyq⟩ ⟨x, hx, (hcov hx).resolve_left hxp⟩
-  rcases hpq.5 r r' (hr.trans hr'.symm) with ⟨h1, -⟩ | ⟨h1, -⟩
+  rcases hpq.meet r r' (hr.trans hr'.symm) with ⟨h1, -⟩ | ⟨h1, -⟩
   · subst h1
     have : t = 0 := hu.2 (hr.symm.trans (hp0.trans hf0.symm))
     exact ht.1.ne' this
@@ -884,10 +884,10 @@ theorem push_disc (hT : ∀ x : T, IsInteriorPoint x) {D L Y C : Set T} {a b : T
       exact zero_ne_one (f.injective (Subtype.ext he))
     have haL : a ∈ L := by
       obtain ⟨f, h0, -⟩ := hL
-      exact h0 ▸ (f 0).2
+      exact h0 ▸ (f 0).property
     have hbL : b ∈ L := by
       obtain ⟨f, -, h1⟩ := hL
-      exact h1 ▸ (f 1).2
+      exact h1 ▸ (f 1).property
     have hmeet : L ∩ discBd D = {a, b} := by
       ext x
       constructor
@@ -1075,17 +1075,17 @@ theorem exists_capAll_aux (n : ℕ) : ∀ (S : Type u) [TopologicalSpace S] (l :
       have h1 : IsPreconnected (range ι) := isPreconnected_range hι.continuous
       have h2 : IsPreconnected Δ := by
         obtain ⟨φ⟩ := id hΔ
-        have : Δ = range fun t => (φ t).1 := by
+        have : Δ = range fun t => (φ t).val := by
           ext z
           constructor
           · intro hz
             exact ⟨φ.symm ⟨z, hz⟩, by simp⟩
           · rintro ⟨t, rfl⟩
-            exact (φ t).2
+            exact (φ t).property
         rw [this]
         have : PreconnectedSpace ClosedUnitDisc := Subtype.preconnectedSpace
           (convex_closedBall _ _).isPreconnected
-        exact isPreconnected_range (continuous_subtype_val.comp φ.continuous)
+        exact isPreconnected_range (continuous_subtypeVal.comp φ.continuous)
       have h3 := h1.union' ⟨y, hy'.1, hy'.2⟩ h2
       rw [hcov'] at h3
       exact { toPreconnectedSpace := ⟨h3⟩, toNonempty := ⟨y⟩ }
@@ -1167,7 +1167,7 @@ theorem push_off_discs {S : Type u} [TopologicalSpace S] (hS : IsSurface S)
   obtain ⟨T, _, j, K, hT, hj, hK, hu, hi, -⟩ := exists_capAll S hS
   obtain ⟨hTc, hTt, hTi⟩ := id hT
   obtain ⟨φ⟩ := id hF
-  have : Nonempty S := ⟨(φ 1).1⟩
+  have : Nonempty S := ⟨(φ 1).val⟩
   have := Fintype.ofFinite ι
   have hji := hj.injective
   obtain ⟨j', hjc, hjl⟩ := exists_inv_of_compactOn isCompact_univ hj.continuous.continuousOn
@@ -1191,10 +1191,10 @@ theorem push_off_discs {S : Type u} [TopologicalSpace S] (hS : IsSurface S)
       obtain ⟨a, b, hLi, hDN, ha, hb, hLD, hcase⟩ := hL i
       have haL : a ∈ L i := by
         obtain ⟨f, h4, -⟩ := hLi
-        exact h4 ▸ (f 0).2
+        exact h4 ▸ (f 0).property
       have hbL : b ∈ L i := by
         obtain ⟨f, -, h4⟩ := hLi
-        exact h4 ▸ (f 1).2
+        exact h4 ▸ (f 1).property
       have haN : a ∈ D i ∩ N := hDN ▸ Or.inl rfl
       have hbN : b ∈ D i ∩ N := hDN ▸ Or.inr rfl
       let Y : Set T := Z' ∪ ⋃ k ∈ {k | k ≠ i}, j '' D k
@@ -1348,8 +1348,8 @@ theorem push_off : PushOffStatement := by
     have hyEnds : y ∈ ({a, b} : Set S) := hDN ▸ ⟨hy.1, hDZ i hy⟩
     rcases hyEnds with rfl | rfl
     · obtain ⟨f, h0, _⟩ := hLi
-      exact h0 ▸ (f 0).2
+      exact h0 ▸ (f 0).property
     · obtain ⟨f, _, h1⟩ := hLi
-      exact h1 ▸ (f 1).2
+      exact h1 ▸ (f 1).property
 
 end GraphMinor.Surface

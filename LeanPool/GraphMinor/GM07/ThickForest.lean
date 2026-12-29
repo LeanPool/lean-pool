@@ -51,14 +51,14 @@ theorem cap_frontier {j : S → T} {K : Set T} (hT : IsClosedSurface T) (hj : Is
     exact this.resolve_right hx
   have hon : ∀ z, z ∈ bd S → j z ∉ interior (range j) := fun z hz hin => by
     have hO : IsOpen (j ⁻¹' interior (range j)) := isOpen_interior.preimage hj.continuous
-    let k : (j ⁻¹' interior (range j)) → T := fun x => j x.1
+    let k : (j ⁻¹' interior (range j)) → T := fun x => j x.val
     have hk : IsOpenEmbedding k := by
       refine ⟨hj.isEmbedding.comp IsEmbedding.subtypeVal, ?_⟩
       have : range k = interior (range j) := by
         ext x
         constructor
         · rintro ⟨y, rfl⟩
-          exact y.2
+          exact y.property
         · intro hx
           obtain ⟨y, rfl⟩ := interior_subset hx
           exact ⟨⟨y, hx⟩, rfl⟩
@@ -318,19 +318,20 @@ theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsCl
     by_contra hn
     exact disjoint_left.mp hoff (hRW h) ⟨x, ⟨hx, hn⟩, rfl⟩
   -- The two halves of the cuff, as arcs that end at `y`.
-  have hmap₁ : ∀ u : I, (1 - u.1) * Real.pi ∈ Ioc (-Real.pi) Real.pi ∧ 0 ≤ (1 - u.1) * Real.pi
+  have hmap₁ : ∀ u : I, (1 - u.val) * Real.pi ∈ Ioc (-Real.pi) Real.pi ∧ 0 ≤ (1 - u.val) * Real.pi
     := fun u => by
-    have h0 := u.2.1
-    have h1 := u.2.2
-    have h2 : 0 ≤ (1 - u.1) * Real.pi := mul_nonneg (by linarith) (by linarith)
+    have h0 := u.property.1
+    have h1 := u.property.2
+    have h2 : 0 ≤ (1 - u.val) * Real.pi := mul_nonneg (by linarith) (by linarith)
     exact ⟨⟨by linarith, by nlinarith⟩, h2⟩
-  let g₁ : I → T := fun u => j (f ((1 - u.1) * Real.pi))
-  let g₂ : I → T := fun u => j (f (-((1 - u.1) * Real.pi)))
+  let g₁ : I → T := fun u => j (f ((1 - u.val) * Real.pi))
+  let g₂ : I → T := fun u => j (f (-((1 - u.val) * Real.pi)))
   have hc₁ : Continuous g₁ := hj.continuous.comp (m.cont.comp (by fun_prop))
   have hc₂ : Continuous g₂ := hj.continuous.comp (m.cont.comp (by fun_prop))
   have hinjR : ∀ {s t : ℝ}, s = t → (1 - s) * Real.pi = (1 - t) * Real.pi := fun h => by rw [h]
-  have hval : ∀ {s t : I}, (1 - s.1) * Real.pi = (1 - t.1) * Real.pi → s = t := fun {s t} h => by
-    have : 1 - s.1 = 1 - t.1 := mul_right_cancel₀ (by linarith) h
+  have hval : ∀ {s t : I}, (1 - s.val) * Real.pi = (1 - t.val) * Real.pi → s = t :=
+      fun {s t} h => by
+    have : 1 - s.val = 1 - t.val := mul_right_cancel₀ (by linarith) h
     exact Subtype.ext (by linarith)
   have hi₁ : Function.Injective g₁ := fun s t h => hval (m.inj (hmap₁ s).1 (hmap₁ t).1
     (hj.injective h))
@@ -338,9 +339,9 @@ theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsCl
   have hg1₁ : g₁ 1 = j y := by simp [g₁, m.zero]
   have hg0₂ : g₂ 0 = j (f Real.pi) := by simp [g₂, m.per]
   have hg1₂ : g₂ 1 = j y := by simp [g₂, m.zero]
-  have hmap₂ : ∀ u : I, u ≠ 0 → -((1 - u.1) * Real.pi) ∈ Ioc (-Real.pi) Real.pi := fun u hu0 => by
-    have h0 : 0 < u.1 := unitInterval.pos_iff_ne_zero.mpr hu0
-    have h1 := u.2.2
+  have hmap₂ : ∀ u : I, u ≠ 0 → -((1 - u.val) * Real.pi) ∈ Ioc (-Real.pi) Real.pi := fun u hu0 => by
+    have h0 : 0 < u.val := unitInterval.pos_iff_ne_zero.mpr hu0
+    have h1 := u.property.2
     have h2 := (hmap₁ u).2
     exact ⟨by nlinarith, by linarith⟩
   have hi₂ : Function.Injective g₂ := fun s t h => by
@@ -366,7 +367,7 @@ theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsCl
   have hl₂ : IsLineWithEnds (range g₂) (j (f Real.pi)) (j y) := by
     have := ha₂.isLineWithEnds
     rwa [hg0₂, hg1₂] at this
-  have hform₁ : ∀ θ ∈ Icc (0 : ℝ) Real.pi, ∃ u : I, (1 - u.1) * Real.pi = θ := fun θ hθ => by
+  have hform₁ : ∀ θ ∈ Icc (0 : ℝ) Real.pi, ∃ u : I, (1 - u.val) * Real.pi = θ := fun θ hθ => by
     refine ⟨⟨1 - θ / Real.pi, ?_, ?_⟩, ?_⟩
     · have : θ / Real.pi ≤ 1 := (div_le_one (by linarith)).mpr hθ.2
       linarith
@@ -385,9 +386,9 @@ theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsCl
     · have h4 := m.inj (hmap₁ s).1 (hmap₂ t ht) (hj.injective h)
       have h5 := (hmap₁ s).2
       have h6 := (hmap₁ t).2
-      have h7 : (1 - s.1) * Real.pi = 0 := by linarith
-      have h8 : (1 - t.1) * Real.pi = 0 := by linarith
-      have h9 : ∀ u : I, (1 - u.1) * Real.pi = 0 → u = 1 := fun u hu => by
+      have h7 : (1 - s.val) * Real.pi = 0 := by linarith
+      have h8 : (1 - t.val) * Real.pi = 0 := by linarith
+      have h9 : ∀ u : I, (1 - u.val) * Real.pi = 0 → u = 1 := fun u hu => by
         have := (mul_eq_zero.mp hu).resolve_right Real.pi_ne_zero
         exact Subtype.ext (show (u : ℝ) = 1 by linarith)
       exact .inr ⟨h9 s h7, h9 t h8⟩
@@ -422,13 +423,13 @@ theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsCl
   obtain ⟨s, t, ℓ, P, E, c, c', hl, hst, eℓ, dP, dE, hU, hI, lc, lc', huc, hic, bP, bE, hbd, hyℓ,
     hPB, hEB, -, -⟩ :=
     exists_half hT hR hl₁ hl₂ hC hm hwR hCc hCn hj.isClosed_range hf hin hout
-  set σ₁ : ℝ := (1 - τ₁.1) * Real.pi with hσ₁
-  set σ₂ : ℝ := (1 - τ₂.1) * Real.pi with hσ₂
+  set σ₁ : ℝ := (1 - τ₁.val) * Real.pi with hσ₁
+  set σ₂ : ℝ := (1 - τ₂.val) * Real.pi with hσ₂
   have hlt₁ : (τ₁ : ℝ) < 1 := h1₁
   have hlt₂ : (τ₂ : ℝ) < 1 := h1₂
   have hσp₁ : 0 < σ₁ := mul_pos (by linarith) (by linarith)
   have hσp₂ : 0 < σ₂ := mul_pos (by linarith) (by linarith)
-  have hle : ∀ {a b : I}, (1 - a.1) * Real.pi ≤ (1 - b.1) * Real.pi ↔ b ≤ a := fun {a b} => by
+  have hle : ∀ {a b : I}, (1 - a.val) * Real.pi ≤ (1 - b.val) * Real.pi ↔ b ≤ a := fun {a b} => by
     constructor
     · intro h
       have := le_of_mul_le_mul_right h (by linarith : (0 : ℝ) < Real.pi)
@@ -436,7 +437,7 @@ theorem exists_vertex_bd {j : S → T} {K : Set T} (hS : IsSurface S) (hT : IsCl
     · intro h
       have h' : (b : ℝ) ≤ a := h
       exact mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-  have hlts : ∀ {a b : I}, (1 - a.1) * Real.pi < (1 - b.1) * Real.pi ↔ b < a := fun {a b} => by
+  have hlts : ∀ {a b : I}, (1 - a.val) * Real.pi < (1 - b.val) * Real.pi ↔ b < a := fun {a b} => by
     rw [← not_le, ← not_le, hle]
   have hin₁ : ∀ θ ∈ Icc (0 : ℝ) Real.pi, j (f θ) ∈ R ↔ θ ≤ σ₁ := fun θ hθ => by
     obtain ⟨u, rfl⟩ := hform₁ θ hθ
@@ -572,16 +573,17 @@ theorem forest_edge_line {H : Drawing S} (hf : IsGraphForest H.toGraph) {e : Set
     simp [GraphWalk.length, GraphWalk.edges] at this
 
 /-- A walk along edges in `E` gives a walk of the drawing. -/
-theorem exists_walk_of_reach {H : Drawing S} {a b : H.E → H.V} (hl : ∀ i, H.toGraph.IsLink i.1
-  (a i).1 (b i).1) {E : Set H.E}
-    {x y : H.V} (h : Reach a b E x y) : ∃ W : GraphWalk H.toGraph x.1 y.1, ∀ e ∈ W.edges, ∃ k ∈ E,
-      k.1 = e := by
+theorem exists_walk_of_reach {H : Drawing S} {a b : H.E → H.V} (hl : ∀ i, H.toGraph.IsLink i.val
+  (a i).val (b i).val) {E : Set H.E}
+    {x y : H.V} (h : Reach a b E x y) : ∃ W : GraphWalk H.toGraph x.val y.val, ∀ e ∈ W.edges, ∃ k ∈
+        E,
+      k.val = e := by
   induction h using Relation.ReflTransGen.head_induction_on with
-  | refl => exact ⟨.nil y.2, by simp [GraphWalk.edges]⟩
+  | refl => exact ⟨.nil y.property, by simp [GraphWalk.edges]⟩
   | @head x z hs _ ih =>
     obtain ⟨W, hW⟩ := ih
     obtain ⟨k, hk, h1⟩ := hs
-    have hlink : H.toGraph.IsLink k.1 x.1 z.1 := by
+    have hlink : H.toGraph.IsLink k.val x.val z.val := by
       rcases h1 with ⟨e1, e2⟩ | ⟨e1, e2⟩
       · rw [← e1, ← e2]
         exact hl k
@@ -595,14 +597,15 @@ theorem exists_walk_of_reach {H : Drawing S} {a b : H.E → H.V} (hl : ∀ i, H.
 
 /-- In a forest, the ends of an edge are not joined by the other edges. -/
 theorem forest_no_reach {H : Drawing S} (hf : IsGraphForest H.toGraph) {a b : H.E → H.V}
-    (hl : ∀ i, H.toGraph.IsLink i.1 (a i).1 (b i).1) (hne : ∀ i, (a i).1 ≠ (b i).1) (E : Set H.E)
+    (hl : ∀ i, H.toGraph.IsLink i.val (a i).val (b i).val) (hne : ∀ i, (a i).val ≠ (b i).val)
+        (E : Set H.E)
       (i : H.E) (hi : i ∉ E) :
     ¬ Reach a b E (a i) (b i) := by
   classical
   intro hr
   obtain ⟨W, hW⟩ := exists_walk_of_reach hl hr
   obtain ⟨W', hs, -, hed⟩ := GraphWalk.exists_isSimple W
-  let W₂ : GraphWalk H.toGraph (b i).1 (a i).1 := .cons (hl i).symm (.nil (a i).2)
+  let W₂ : GraphWalk H.toGraph (b i).val (a i).val := .cons (hl i).symm (.nil (a i).property)
   have hs₂ : W₂.IsSimple := by
     simp [W₂, GraphWalk.IsSimple, GraphWalk.support, (hne i).symm]
   have hc := GraphWalk.isSimpleClosed_append hs hs₂ (fun x _ hx => by
@@ -641,14 +644,14 @@ private theorem exists_thick_vertex_discs
     (hWm : ∀ v ∈ H.V, j v ∈ W v)
     (hWboundary : ∀ v ∈ bd S, Disjoint (W v) (j '' (bd S \ f v '' Ioo (-ε v) (ε v))))
     (hWinterior : ∀ v ∉ bd S, Disjoint (W v) K) :
-    ∀ v : H.V, ∃ R P s₁ s₂, IsStarDisc Γ (j v.1) R ∧ R ⊆ W v.1 ∧ IsClosedDisc P ∧ P ⊆ R ∧
+    ∀ v : H.V, ∃ R P s₁ s₂, IsStarDisc Γ (j v.val) R ∧ R ⊆ W v.val ∧ IsClosedDisc P ∧ P ⊆ R ∧
       P ⊆ range j ∧ (∀ z ∈ R, z ∈ range j → z ∈ P) ∧
       (∀ z ∈ discBd R, z ∈ range j → z ∉ K → z ∈ discBd P) ∧
       (∀ z ∈ discInt R, z ∈ range j → z ∉ K → z ∈ discInt P) ∧
-      (v.1 ∈ bd S → 0 < s₁ ∧ s₁ < ε v.1 ∧ 0 < s₂ ∧ s₂ < ε v.1 ∧
-        P ∩ K = j '' f v.1 '' Icc (-s₂) s₁ ∧
-        j '' f v.1 '' Icc (-s₂) s₁ ⊆ discBd P ∧ j '' f v.1 '' Ioo (-s₂) s₁ ⊆ discInt R) ∧
-      (v.1 ∉ bd S → P ∩ K = ∅) := by
+      (v.val ∈ bd S → 0 < s₁ ∧ s₁ < ε v.val ∧ 0 < s₂ ∧ s₂ < ε v.val ∧
+        P ∩ K = j '' f v.val '' Icc (-s₂) s₁ ∧
+        j '' f v.val '' Icc (-s₂) s₁ ⊆ discBd P ∧ j '' f v.val '' Ioo (-s₂) s₁ ⊆ discInt R) ∧
+      (v.val ∉ bd S → P ∩ K = ∅) := by
   classical
   rintro ⟨v, hv⟩
   by_cases hb : v ∈ bd S
@@ -681,7 +684,7 @@ private theorem edge_middle_meets_vertex_discs_only_at_ends
     (hPR : ∀ (v : ↑H.V), P v ⊆ R v)
     (a : ↑H.E → ↑H.V)
     (b : ↑H.E → ↑H.V)
-    (hcap : ∀ i : H.E, closure i.1 ∩ H.V = {(a i).1, (b i).1})
+    (hcap : ∀ i : H.E, closure i.val ∩ H.V = {(a i).val, (b i).val})
     (p : ↑H.E → T)
     (q : ↑H.E → T)
     (M : ↑H.E → Set T)
@@ -698,13 +701,14 @@ private theorem edge_middle_meets_vertex_discs_only_at_ends
   · have : z ∈ M i ∩ R (b i) := ⟨hz.1, hPR _ (h2 ▸ hz.2)⟩
     rw [hMb i] at this
     exact .inr this
-  · have hv : v.1 ∉ closure i.1 := fun h => by
-      have : v.1 ∈ closure i.1 ∩ H.V := ⟨h, v.2⟩
+  · have hv : v.val ∉ closure i.val := fun h => by
+      have : v.val ∈ closure i.val ∩ H.V := ⟨h, v.property⟩
       rw [hcap i] at this
       rcases this with e | e
       · exact h1 (Subtype.ext e)
       · exact h2 (Subtype.ext e)
-    exact (disjoint_left.mp (hWe v.1 v.2 i.1 i.2 hv) (hRW v (hPR v hz.2)) (hML i hz.1)).elim
+    exact (disjoint_left.mp (hWe v.val v.property i.val i.property hv) (hRW v (hPR v hz.2))
+        (hML i hz.1)).elim
 
 private theorem forest_edge_closure_is_nice_in_capped_drawing
     {S : Type}
@@ -810,7 +814,7 @@ private theorem thick_forest_disc_contains_incident_edge
     (hRP : ∀ (v : ↑H.V), ∀ z ∈ R v, z ∈ range j → z ∈ P v)
     (a : ↑H.E → ↑H.V)
     (b : ↑H.E → ↑H.V)
-    (hcap : ∀ i : H.E, closure i.1 ∩ H.V = {(a i).1, (b i).1})
+    (hcap : ∀ i : H.E, closure i.val ∩ H.V = {(a i).val, (b i).val})
     (M : ↑H.E → Set T)
     (ρa : ↑H.E → Set T)
     (ρb : ↑H.E → Set T)
@@ -820,7 +824,7 @@ private theorem thick_forest_disc_contains_incident_edge
     (C : ↑H.V → Set T)
     (hC4 : ∀ (i : ↑H.E), M i ⊆ discInt (C (a i)) ∧ C (a i) = C (b i))
     (hC5 : ∀ (v : ↑H.V), P v ⊆ C v ∧ discInt (P v) ⊆ discInt (C v)) :
-    ∀ (i : H.E) (u : H.V), u.1 ∈ closure i.1 → j '' closure i.1 ⊆ C u := by
+    ∀ (i : H.E) (u : H.V), u.val ∈ closure i.val → j '' closure i.val ⊆ C u := by
   intro i u hu z hz
   have hzr : z ∈ range j := ⟨_, hz.choose_spec.2⟩
   have hab2 := (hC4 i).2
@@ -834,7 +838,7 @@ private theorem thick_forest_disc_contains_incident_edge
     · rw [hρb i] at h
       rw [hab2]
       exact (hC5 _).1 (hRP _ _ h.2 hzr)
-  have : u.1 ∈ closure i.1 ∩ H.V := ⟨hu, u.2⟩
+  have : u.val ∈ closure i.val ∩ H.V := ⟨hu, u.property⟩
   rw [hcap i] at this
   rcases this with e | e
   · rwa [show u = a i from Subtype.ext e]
@@ -878,7 +882,7 @@ private theorem thick_forest_contains_interior_points_in_open_discs
   · exact ⟨⟨z, hzV⟩, hmemP _ (hR ⟨z, hzV⟩).mem⟩
   · obtain ⟨e, he, hze⟩ := H.exists_edge_of_mem hz hzV
     let i : H.E := ⟨e, he⟩
-    have h1 : j z ∈ j '' closure i.1 := ⟨z, subset_closure hze, rfl⟩
+    have h1 : j z ∈ j '' closure i.val := ⟨z, subset_closure hze, rfl⟩
     rw [hLeq i] at h1
     rcases h1 with (h | h) | h
     · by_cases hp : j z = p i
@@ -930,7 +934,7 @@ private theorem forest_thickening_pulls_back_from_capped_surface
     (hCr : ∀ (v : ↑H.V), C v ⊆ range j)
     (hpre : ∀ (v : ↑H.V), IsClosedDisc (j ⁻¹' C v) ∧ discBd (j ⁻¹' C v) = j ⁻¹' discBd (C v))
     (hmeet : ∀ {u v : ↑H.V} {z : T}, z ∈ C u → z ∈ C v → C u = C v)
-    (hline : ∀ (i : H.E) (u : H.V), u.1 ∈ closure i.1 → j '' closure i.1 ⊆ C u)
+    (hline : ∀ (i : H.E) (u : H.V), u.val ∈ closure i.val → j '' closure i.val ⊆ C u)
     (hint : ∀ z ∈ H.U, z ∉ bd S → ∃ w, j z ∈ discInt (C w)) :
     ∃ (c : S → Set S) (σ₁ σ₂ : S → ℝ), (∀ v ∈ H.V, IsClosedDisc (c v)) ∧
       (∀ u ∈ H.V, ∀ v ∈ H.V, c u = c v → Nonempty (GraphWalk H.toGraph u v)) ∧
@@ -944,11 +948,11 @@ private theorem forest_thickening_pulls_back_from_capped_surface
       ∀ v ∈ H.V, c v ∩ bd S ⊆ ⋃ y ∈ H.V ∩ bd S, f y '' Icc (-σ₂ y) (σ₁ y) := by
   classical
   let c : S → Set S := fun v => if h : v ∈ H.V then j ⁻¹' C ⟨v, h⟩ else ∅
-  have hc : ∀ v : H.V, c v.1 = j ⁻¹' C v := fun v => by simp [c, v.2]
+  have hc : ∀ v : H.V, c v.val = j ⁻¹' C v := fun v => by simp [c, v.property]
   let σ₁ : S → ℝ := fun v => if h : v ∈ H.V then s₁ ⟨v, h⟩ else 0
   let σ₂ : S → ℝ := fun v => if h : v ∈ H.V then s₂ ⟨v, h⟩ else 0
-  have hs1 : ∀ v : H.V, σ₁ v.1 = s₁ v := fun v => by simp [σ₁, v.2]
-  have hs2 : ∀ v : H.V, σ₂ v.1 = s₂ v := fun v => by simp [σ₂, v.2]
+  have hs1 : ∀ v : H.V, σ₁ v.val = s₁ v := fun v => by simp [σ₁, v.property]
+  have hs2 : ∀ v : H.V, σ₂ v.val = s₂ v := fun v => by simp [σ₂, v.property]
   have himg : ∀ {A B : Set T}, A ⊆ range j → B ⊆ range j → j ⁻¹' A = j ⁻¹' B → A = B
     := fun {A B} hA hB h => by
     rw [← image_preimage_eq_of_subset hA, ← image_preimage_eq_of_subset hB, h]
@@ -1012,12 +1016,12 @@ private theorem forest_thickening_pulls_back_from_capped_surface
   · intro v hv x hx
     rw [hc ⟨v, hv⟩] at hx
     obtain ⟨w, hw⟩ := mem_iUnion.mp (hC6 _ ⟨hx.1, hbK x hx.2⟩)
-    by_cases hwb : w.1 ∈ bd S
+    by_cases hwb : w.val ∈ bd S
     · obtain ⟨a1, a2, a3, a4, a5, a6, a7⟩ := hPb w hwb
       have h1 : j x ∈ P w ∩ K := ⟨hw, hbK x hx.2⟩
       rw [a5] at h1
       obtain ⟨x', hx', e⟩ := h1
-      refine mem_iUnion₂.mpr ⟨w.1, ⟨w.2, hwb⟩, ?_⟩
+      refine mem_iUnion₂.mpr ⟨w.val, ⟨w.property, hwb⟩, ?_⟩
       rw [hs1 w, hs2 w, ← hj.injective e]
       exact hx'
     · have h1 : j x ∈ P w ∩ K := ⟨hw, hbK x hx.2⟩
@@ -1132,14 +1136,14 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
   have hWe : ∀ v ∈ H.V, ∀ e ∈ H.E, v ∉ closure e → Disjoint (W v) (j '' closure e)
     := fun v _ e he hve =>
     disjoint_left.mpr fun x hx hxe => hx.2 (.inl (.inr (mem_iUnion₂.mpr ⟨e, ⟨he, hve⟩, hxe⟩)))
-  have hvd : ∀ v : H.V, ∃ R P s₁ s₂, IsStarDisc Γ (j v.1) R ∧ R ⊆ W v.1 ∧ IsClosedDisc P ∧ P ⊆ R
+  have hvd : ∀ v : H.V, ∃ R P s₁ s₂, IsStarDisc Γ (j v.val) R ∧ R ⊆ W v.val ∧ IsClosedDisc P ∧ P ⊆ R
     ∧ P ⊆ range j ∧
       (∀ z ∈ R, z ∈ range j → z ∈ P) ∧ (∀ z ∈ discBd R, z ∈ range j → z ∉ K → z ∈ discBd P) ∧
       (∀ z ∈ discInt R, z ∈ range j → z ∉ K → z ∈ discInt P) ∧
-      (v.1 ∈ bd S → 0 < s₁ ∧ s₁ < ε v.1 ∧ 0 < s₂ ∧ s₂ < ε v.1 ∧ P ∩ K = j '' (f v.1 '' Icc
+      (v.val ∈ bd S → 0 < s₁ ∧ s₁ < ε v.val ∧ 0 < s₂ ∧ s₂ < ε v.val ∧ P ∩ K = j '' (f v.val '' Icc
         (-s₂) s₁) ∧
-        j '' (f v.1 '' Icc (-s₂) s₁) ⊆ discBd P ∧ j '' (f v.1 '' Ioo (-s₂) s₁) ⊆ discInt R) ∧
-          (v.1 ∉ bd S → P ∩ K = ∅) := by
+        j '' (f v.val '' Icc (-s₂) s₁) ⊆ discBd P ∧ j '' (f v.val '' Ioo (-s₂) s₁) ⊆ discInt R) ∧
+          (v.val ∉ bd S → P ∩ K = ∅) := by
     exact exists_thick_vertex_discs (S := S) hS (H := H) (f := f) (ε := ε) hm T j K hT hj hK hu hi
       Γ hHV hoffK hCnice W hWo hWm
         (fun v hb => disjoint_left.mpr fun z hz hz' => hz.2 (.inr (by
@@ -1150,39 +1154,40 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
           exact hz')))
   choose R P s₁ s₂ hR hRW hPd hPR hPr hRP hPbd hPint hPb hPi using hvd
   have hRdis : ∀ u v : H.V, u ≠ v → Disjoint (R u) (R v) := fun u v huv =>
-    Disjoint.mono (hRW u) (hRW v) (hWO _ u.2 _ v.2 fun e => huv (Subtype.ext e))
+    Disjoint.mono (hRW u) (hRW v) (hWO _ u.property _ v.property fun e => huv (Subtype.ext e))
   -- The edges between the discs.
-  choose a' b' hne hau hbu hcap hl using fun i : H.E => forest_edge_line hfor i.2
+  choose a' b' hne hau hbu hcap hl using fun i : H.E => forest_edge_line hfor i.property
   let a : H.E → H.V := fun i => ⟨a' i, hau i⟩
   let b : H.E → H.V := fun i => ⟨b' i, hbu i⟩
   have hab : ∀ i, a i ≠ b i := fun i e => hne i (congrArg Subtype.val e)
-  have hlink : ∀ i, H.toGraph.IsLink i.1 (a i).1 (b i).1 := fun i => ⟨i.2, hau i, hbu i, hcap i⟩
-  have hlT : ∀ i : H.E, IsLineWithEnds (j '' closure i.1) (j (a i).1) (j (b i).1) := fun i =>
+  have hlink : ∀ i, H.toGraph.IsLink i.val (a i).val (b i).val := fun i => ⟨i.property, hau i,
+      hbu i, hcap i⟩
+  have hlT : ∀ i : H.E, IsLineWithEnds (j '' closure i.val) (j (a i).val) (j (b i).val) := fun i =>
     (hl i).map_of_embedding hj.isEmbedding
   choose p q M ρa ρb hlM hLeq hρa hρb hMa hMb hpb hqb hρai hρbi hum hvm using fun i : H.E =>
-    exists_edge_piece hT (hR (a i)) (hR (b i)) (hRdis _ _ (hab i)) (hlT i) (hclc _ i.2)
-      (hnice _ i.2)
-  have hML : ∀ i, M i ⊆ j '' closure i.1 := fun i z hz => by
+    exists_edge_piece hT (hR (a i)) (hR (b i)) (hRdis _ _ (hab i)) (hlT i) (hclc _ i.property)
+      (hnice _ i.property)
+  have hML : ∀ i, M i ⊆ j '' closure i.val := fun i z hz => by
     rw [hLeq i]
     exact .inl (.inr hz)
-  have hMe : ∀ i, M i ⊆ j '' i.1 := fun i z hz => by
+  have hMe : ∀ i, M i ⊆ j '' i.val := fun i z hz => by
     obtain ⟨x, hx, rfl⟩ := hML i hz
-    rcases hcle i.1 i.2 hx with h | h
+    rcases hcle i.val i.property hx with h | h
     · exact ⟨x, h, rfl⟩
-    · have : x ∈ closure i.1 ∩ H.V := ⟨hx, h⟩
+    · have : x ∈ closure i.val ∩ H.V := ⟨hx, h⟩
       rw [hcap i] at this
       rcases this with e | e
-      · have ha : j (a i).1 ∈ M i := by
-          rw [show (a i).1 = a' i from rfl, ← e]
+      · have ha : j (a i).val ∈ M i := by
+          rw [show (a i).val = a' i from rfl, ← e]
           exact hz
         exact (hum i ha).elim
-      · have hb : j (b i).1 ∈ M i := by
-          rw [show (b i).1 = b' i from rfl, ← e]
+      · have hb : j (b i).val ∈ M i := by
+          rw [show (b i).val = b' i from rfl, ← e]
           exact hz
         exact (hvm i hb).elim
   have hMK : ∀ i, ∀ z ∈ M i, z ∉ K := fun i z hz hzK => by
     obtain ⟨x, hx, rfl⟩ := hMe i hz
-    have h1 := i.2.2.1 hx
+    have h1 := i.property.2.1 hx
     exact h1.2 (hprop' x h1.1 (hKb x hzK))
   have hMr : ∀ i, ∀ z ∈ M i, z ∈ range j := fun i z hz => hoffK z (hMK i z hz)
   have hpM : ∀ i, p i ∈ M i := fun i => (hlM i).left_mem
@@ -1201,7 +1206,7 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
       obtain ⟨x', hx', e⟩ := hMe k h2
       have hxx : x' = x := hj.injective e
       subst hxx
-      exact hik (Subtype.ext (H.edge_eq_of_mem i.2 k.2 hx hx')))
+      exact hik (Subtype.ext (H.edge_eq_of_mem i.property k.property hx hx')))
     hK (fun i => disjoint_left.mpr fun z hz h => hMK i z hz h)
     (fun E i hi => forest_no_reach hfor hlink hne E i hi)
   have hCr : ∀ v, C v ⊆ range j := fun v z hz => by
@@ -1209,14 +1214,14 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
     · obtain ⟨w, hw⟩ := mem_iUnion.mp (hC6 v ⟨hz, hzK⟩)
       exact hPr w hw
     · exact hoffK z hzK
-  have hne' : ∀ v : H.V, Nonempty S := fun v => ⟨v.1⟩
+  have hne' : ∀ v : H.V, Nonempty S := fun v => ⟨v.val⟩
   have hpre : ∀ v, IsClosedDisc (j ⁻¹' C v) ∧ discBd (j ⁻¹' C v) = j ⁻¹' discBd (C v) := fun v =>
     haveI := hne' v
     isClosedDisc_preimage hj (hC1 v) (hCr v)
   have hmeet : ∀ {u v z}, z ∈ C u → z ∈ C v → C u = C v := fun {u v z} h1 h2 => by
     by_contra hn
     exact disjoint_left.mp (hC3 u v hn) h1 h2
-  have hline : ∀ i : H.E, ∀ u : H.V, u.1 ∈ closure i.1 → j '' closure i.1 ⊆ C u := by
+  have hline : ∀ i : H.E, ∀ u : H.V, u.val ∈ closure i.val → j '' closure i.val ⊆ C u := by
     exact thick_forest_disc_contains_incident_edge (S := S) (H := H) T j R P hRP a b hcap M
       ρa ρb hLeq hρa hρb C hC4 hC5
   have hint : ∀ z ∈ H.U, z ∉ bd S → ∃ w, j z ∈ discInt (C w) := by

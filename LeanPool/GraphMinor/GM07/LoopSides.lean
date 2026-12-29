@@ -146,8 +146,8 @@ theorem null_of_loop_homotopy {W : Type u} [TopologicalSpace W] [T2Space W] {A :
   obtain ⟨K, hK, hKe⟩ := exists_circle_descent hA he
   let c : Circle → W := fun w => K (w, 0)
   have hc : Continuous c := hK.comp (continuous_id.prodMk continuous_const)
-  have hval : ∀ t : 𝕀, c (ee t.1) = A (t, 0) := fun t => hKe t 0
-  have hrep : ∀ w : Circle, ∃ t : 𝕀, (t = 0 ∨ t ∈ Ioo (0 : 𝕀) 1) ∧ ee t.1 = w := by
+  have hval : ∀ t : 𝕀, c (ee t.val) = A (t, 0) := fun t => hKe t 0
+  have hrep : ∀ w : Circle, ∃ t : 𝕀, (t = 0 ∨ t ∈ Ioo (0 : 𝕀) 1) ∧ ee t.val = w := by
     intro w
     obtain ⟨x, rfl⟩ := ee_surjective w
     have h2 : ee (Int.fract x) = ee x := ee_eq_iff.mpr ⟨-⌊x⌋, by
@@ -176,7 +176,7 @@ theorem null_of_loop_homotopy {W : Type u} [TopologicalSpace W] [T2Space W] {A :
       obtain ⟨t, -, rfl⟩ := hrep w
       exact ⟨t, (hval t).symm⟩
     · rintro ⟨t, rfl⟩
-      exact ⟨ee t.1, hval t⟩
+      exact ⟨ee t.val, hval t⟩
   rw [← hrange]
   have hemb : IsEmbedding c := (hc.isClosedEmbedding hci).isEmbedding
   refine ⟨hemb.toHomeomorph, ?_⟩
@@ -184,13 +184,13 @@ theorem null_of_loop_homotopy {W : Type u} [TopologicalSpace W] [T2Space W] {A :
   have hd : ClosedCurveIsNullHomotopicIn Δ d := hΔ.isSimplyConnectedSet.2 d (by
     rintro _ ⟨w, rfl⟩
     obtain ⟨t, -, rfl⟩ := hrep w
-    change K (ee t.1, 1) ∈ Δ
+    change K (ee t.val, 1) ∈ Δ
     rw [hKe]
     exact h1 t)
   refine null_of_homotopic hΔZ ⟨⟨K, hK⟩, fun q => ?_, fun w => rfl, fun w => rfl⟩ hd
   obtain ⟨w, s⟩ := q
   obtain ⟨t, -, rfl⟩ := hrep w
-  change K (ee t.1, s) ∈ Z
+  change K (ee t.val, s) ∈ Z
   rw [hKe]
   exact hz _
 
@@ -259,7 +259,7 @@ theorem closure_loop_not_null (hS : IsSurface S) [ConnectedSpace S] {a₀ b₀ c
   let Y := ↥(discInt Δ)ᶜ
   let ψ : Y → S := Subtype.val
   have hψe : IsEmbedding ψ := IsEmbedding.subtypeVal
-  have hψc : Continuous ψ := continuous_subtype_val
+  have hψc : Continuous ψ := continuous_subtypeVal
   have hFsub : F ⊆ range ψ := by
     rw [Subtype.range_val_subtype]
     exact fun x hx hi => hi.2 (hbd ▸ hx)
@@ -274,7 +274,7 @@ theorem closure_loop_not_null (hS : IsSurface S) [ConnectedSpace S] {a₀ b₀ c
   let ξ : 𝕀 → Y := fun t => ⟨a t, by
     obtain ⟨y, hy⟩ := hFsub (haF t)
     rw [← hy]
-    exact y.2⟩
+    exact y.property⟩
   have hξ : Continuous ξ := hac.subtype_mk _
   have hW : IsClosed (G.U \ f) := isClosed_U_sdiff_edge G hf
   have hv : v ∈ closure f ∩ G.V := by rw [hcap]; rfl
@@ -367,7 +367,7 @@ theorem closure_loop_not_null (hS : IsSurface S) [ConnectedSpace S] {a₀ b₀ c
   · have hIoff : Disjoint (discInt Δ) (discBd Δ₃) := by
       rw [hbd₃, disjoint_left]
       rintro x hx ⟨t, rfl⟩
-      exact (H (1, ξ t)).2 hx
+      exact (H (1, ξ t)).property hx
     rcases hΔ₃.side hman hΔ.isPreconnected_discInt hIoff with hin | hdj'
     · obtain ⟨x, hx⟩ := hfne
       have h6 : x ∈ Δ := by
@@ -394,7 +394,7 @@ theorem closure_loop_not_null (hS : IsSurface S) [ConnectedSpace S] {a₀ b₀ c
           · rintro ⟨t, rfl⟩
             exact haF t
           · intro hy
-            have hy' : y.1 ∈ range a := by
+            have hy' : y.val ∈ range a := by
               rw [har]
               exact hy
             obtain ⟨t, ht⟩ := hy'
@@ -432,7 +432,7 @@ theorem closure_loop_not_null (hS : IsSurface S) [ConnectedSpace S] {a₀ b₀ c
         simp at h2'
       have hpi : p ∈ ψ '' Δ_Y := hEq ▸ hp.1
       obtain ⟨y, -, rfl⟩ := hpi
-      exact y.2 hp
+      exact y.property hp
 
 /-- The facts on a push off a cuff `C`, from `exists_side_push`. -/
 def IsSidePush {Y S : Type u} [TopologicalSpace Y] [TopologicalSpace S] (ψ : Y → S) (F W : Set S)

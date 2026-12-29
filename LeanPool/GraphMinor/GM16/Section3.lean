@@ -393,11 +393,11 @@ theorem controlsMinor_of_controlsCliqueMinor {G : Graph α β} {p : ℕ}
 private lemma toFun_t_eq_of_isClockwiseSeq {S : Society α β} {n : ℕ} {t : Fin n → α}
     (hn : 1 ≤ n) (ht_range : range t = S.Ω.bar) (ht_cw : S.Ω.IsClockwiseSeq (List.ofFn t))
     (i : Fin n) :
-    S.Ω.toFun (t i) = t ⟨(i.1 + 1) % n, Nat.mod_lt _ (by omega)⟩ := by
+    S.Ω.toFun (t i) = t ⟨(i.val + 1) % n, Nat.mod_lt _ (by omega)⟩ := by
   have hbar : {v | v ∈ List.ofFn t} = S.Ω.bar := by
     ext v
     simp [List.mem_ofFn, ← ht_range]
-  have hhit := ht_cw.2.2 i.1 (by simp)
+  have hhit := ht_cw.2.2 i.val (by simp)
   simp only [List.length_ofFn, List.getElem_ofFn, hbar] at hhit
   rcases hhit with ⟨k, hk1, hk_eq, _, hk_min⟩
   have hti_bar : t i ∈ S.Ω.bar := ht_range ▸ mem_range_self i
@@ -412,13 +412,13 @@ private lemma toFun_t_eq_of_isClockwiseSeq {S : Society α β} {n : ℕ} {t : Fi
 private lemma iterate_toFun_t_eq_of_isClockwiseSeq {S : Society α β} {n : ℕ} {t : Fin n → α}
     (hn : 1 ≤ n) (ht_range : range t = S.Ω.bar) (ht_cw : S.Ω.IsClockwiseSeq (List.ofFn t))
     (i : Fin n) (m : ℕ) :
-    (S.Ω.toFun^[m]) (t i) = t ⟨(i.1 + m) % n, Nat.mod_lt _ (by omega)⟩ := by
+    (S.Ω.toFun^[m]) (t i) = t ⟨(i.val + m) % n, Nat.mod_lt _ (by omega)⟩ := by
   induction m with
   | zero =>
     simp only [Function.iterate_zero, id_eq, Nat.add_zero]
     congr 1
     ext
-    exact (Nat.mod_eq_of_lt i.2).symm
+    exact (Nat.mod_eq_of_lt i.isLt).symm
   | succ m ih =>
     rw [Function.iterate_succ_apply', ih, toFun_t_eq_of_isClockwiseSeq hn ht_range ht_cw]
     congr 1
@@ -429,17 +429,17 @@ private lemma iterate_toFun_t_eq_of_isClockwiseSeq {S : Society α β} {n : ℕ}
 private lemma firstHitIn_three_of_lt {S : Society α β} {n : ℕ} {t : Fin n → α}
     (hn : 1 ≤ n) (ht_inj : Injective t) (ht_range : range t = S.Ω.bar)
     (ht_cw : S.Ω.IsClockwiseSeq (List.ofFn t))
-    {a b c : Fin n} (hab : a.1 < b.1) (hbc : b.1 < c.1)
+    {a b c : Fin n} (hab : a.val < b.val) (hbc : b.val < c.val)
     {X : Set α} (hX : ∀ x, x ∈ X ↔ x = t a ∨ x = t b ∨ x = t c) :
     S.Ω.FirstHitIn X (t a) (t b) ∧
     S.Ω.FirstHitIn X (t b) (t c) ∧
     S.Ω.FirstHitIn X (t c) (t a) := by
   have hiter := iterate_toFun_t_eq_of_isClockwiseSeq hn ht_range ht_cw
   refine ⟨?_, ?_, ?_⟩
-  · refine ⟨b.1 - a.1, by omega, ?_, (hX (t b)).mpr (Or.inr (Or.inl rfl)), ?_⟩
+  · refine ⟨b.val - a.val, by omega, ?_, (hX (t b)).mpr (Or.inr (Or.inl rfl)), ?_⟩
     · rw [hiter]
       congr 1; ext; dsimp only
-      rw [Nat.add_sub_of_le (le_of_lt hab), Nat.mod_eq_of_lt b.2]
+      rw [Nat.add_sub_of_le (le_of_lt hab), Nat.mod_eq_of_lt b.isLt]
     · intro m hm1 hmk hmem
       rw [hiter, hX] at hmem
       rcases hmem with h | h | h <;>
@@ -447,10 +447,10 @@ private lemma firstHitIn_three_of_lt {S : Society α β} {n : ℕ} {t : Fin n �
         dsimp only at hval <;>
         rw [Nat.mod_eq_of_lt (by omega)] at hval <;>
         omega
-  · refine ⟨c.1 - b.1, by omega, ?_, (hX (t c)).mpr (Or.inr (Or.inr rfl)), ?_⟩
+  · refine ⟨c.val - b.val, by omega, ?_, (hX (t c)).mpr (Or.inr (Or.inr rfl)), ?_⟩
     · rw [hiter]
       congr 1; ext; dsimp only
-      rw [Nat.add_sub_of_le (le_of_lt hbc), Nat.mod_eq_of_lt c.2]
+      rw [Nat.add_sub_of_le (le_of_lt hbc), Nat.mod_eq_of_lt c.isLt]
     · intro m hm1 hmk hmem
       rw [hiter, hX] at hmem
       rcases hmem with h | h | h <;>
@@ -458,22 +458,22 @@ private lemma firstHitIn_three_of_lt {S : Society α β} {n : ℕ} {t : Fin n �
         dsimp only at hval <;>
         rw [Nat.mod_eq_of_lt (by omega)] at hval <;>
         omega
-  · refine ⟨n - c.1 + a.1, by omega, ?_, (hX (t a)).mpr (Or.inl rfl), ?_⟩
+  · refine ⟨n - c.val + a.val, by omega, ?_, (hX (t a)).mpr (Or.inl rfl), ?_⟩
     · rw [hiter]
       congr 1; ext; dsimp only
-      have hsum : c.1 + (n - c.1 + a.1) = n + a.1 := by omega
-      rw [hsum, Nat.add_mod_left, Nat.mod_eq_of_lt a.2]
+      have hsum : c.val + (n - c.val + a.val) = n + a.val := by omega
+      rw [hsum, Nat.add_mod_left, Nat.mod_eq_of_lt a.isLt]
     · intro m hm1 hmk hmem
       rw [hiter, hX] at hmem
-      by_cases hlt : c.1 + m < n
+      by_cases hlt : c.val + m < n
       · rcases hmem with h | h | h <;>
           have hval := congrArg Fin.val (ht_inj h) <;>
           dsimp only at hval <;>
           rw [Nat.mod_eq_of_lt hlt] at hval <;>
           omega
-      · have hmod : (c.1 + m) % n = c.1 + m - n := by
-          have hge : n ≤ c.1 + m := Nat.le_of_not_lt hlt
-          have eq_add : c.1 + m = (c.1 + m - n) + n := (Nat.sub_add_cancel hge).symm
+      · have hmod : (c.val + m) % n = c.val + m - n := by
+          have hge : n ≤ c.val + m := Nat.le_of_not_lt hlt
+          have eq_add : c.val + m = (c.val + m - n) + n := (Nat.sub_add_cancel hge).symm
           conv_lhs => rw [eq_add]
           rw [Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
         rcases hmem with h | h | h <;>
@@ -485,7 +485,7 @@ private lemma firstHitIn_three_of_lt {S : Society α β} {n : ℕ} {t : Fin n �
 private lemma isClockwise3_of_lt {S : Society α β} {n : ℕ} {t : Fin n → α}
     (hn : 1 ≤ n) (ht_inj : Injective t) (ht_range : range t = S.Ω.bar)
     (ht_cw : S.Ω.IsClockwiseSeq (List.ofFn t))
-    {a b c : Fin n} (hab : a.1 < b.1) (hbc : b.1 < c.1) :
+    {a b c : Fin n} (hab : a.val < b.val) (hbc : b.val < c.val) :
     S.Ω.IsClockwise3 (t a) (t b) (t c) ∧ S.Ω.IsClockwise3 (t b) (t c) (t a) := by
   have hne_ab : t a ≠ t b := fun h => by have := congrArg Fin.val (ht_inj h); omega
   have hne_bc : t b ≠ t c := fun h => by have := congrArg Fin.val (ht_inj h); omega
@@ -524,8 +524,8 @@ private lemma exists_separation_le_rho_of_isRhoVortex {S : Society α β} {ρ n 
     (ht_range : range t = S.Ω.bar) (ht_cw : S.Ω.IsClockwiseSeq (List.ofFn t))
     {j : ℕ} (hj1 : 1 ≤ j) (hjn : j < n) :
     let G_H := Hypergraph.ofGraph S.G S.finite_V S.finite_E
-    let A_set := {x : α | ∃ i : Fin n, i.1 < j ∧ t i = x}
-    let B_set := {x : α | ∃ i : Fin n, j ≤ i.1 ∧ t i = x}
+    let A_set := {x : α | ∃ i : Fin n, i.val < j ∧ t i = x}
+    let B_set := {x : α | ∃ i : Fin n, j ≤ i.val ∧ t i = x}
     ∃ Y Z : Hypergraph α β,
       G_H.IsSeparation Y Z ∧ A_set ⊆ Y.vertexSet ∧ B_set ⊆ Z.vertexSet ∧
         separationOrder Y Z ≤ ρ := by
@@ -541,24 +541,24 @@ private lemma exists_separation_le_rho_of_isRhoVortex {S : Society α β} {ρ n 
   let ij : Fin n := ⟨j, hjn⟩
   have hA_int : A_set ⊆ S.Ω.interval (t i₀) (t ij) ∪ {t i₀} := by
     rintro _ ⟨i, hi, rfl⟩
-    by_cases hi0 : i.1 = 0
+    by_cases hi0 : i.val = 0
     · right
       exact congrArg t (Fin.ext hi0)
     · left
-      have h0i : i₀.1 < i.1 := Nat.pos_of_ne_zero hi0
-      have hij : i.1 < ij.1 := hi
+      have h0i : i₀.val < i.val := Nat.pos_of_ne_zero hi0
+      have hij : i.val < ij.val := hi
       refine ⟨⟨hbar i, ?_⟩, (isClockwise3_of_lt hn ht_inj ht_range ht_cw h0i hij).1⟩
       simp only [mem_insert_iff, mem_singleton_iff, not_or]
       exact ⟨fun h => by have := congrArg Fin.val (ht_inj h); omega,
         fun h => by have := congrArg Fin.val (ht_inj h); omega⟩
   have hB_int : B_set ⊆ S.Ω.interval (t ij) (t i₀) ∪ {t ij} := by
     rintro _ ⟨i, hi, rfl⟩
-    by_cases hij_eq : i.1 = j
+    by_cases hij_eq : i.val = j
     · right
       exact congrArg t (Fin.ext hij_eq)
     · left
-      have h0j : i₀.1 < ij.1 := hj1
-      have hji : ij.1 < i.1 := by dsimp [ij]; omega
+      have h0j : i₀.val < ij.val := hj1
+      have hji : ij.val < i.val := by dsimp [ij]; omega
       refine ⟨⟨hbar i, ?_⟩, (isClockwise3_of_lt hn ht_inj ht_range ht_cw h0j hji).2⟩
       simp only [mem_insert_iff, mem_singleton_iff, not_or]
       exact ⟨fun h => by have := congrArg Fin.val (ht_inj h); dsimp [ij] at this; omega,
@@ -746,8 +746,8 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
       ∀ i i' : Fin n, i < i' → (V(X i) ∩ V(X i')).ncard ≤ ρ := by
   classical
   let G_H := Hypergraph.ofGraph S.G S.finite_V S.finite_E
-  let A_set (j : ℕ) : Set α := {x : α | ∃ i : Fin n, i.1 < j ∧ t i = x}
-  let B_set (j : ℕ) : Set α := {x : α | ∃ i : Fin n, j ≤ i.1 ∧ t i = x}
+  let A_set (j : ℕ) : Set α := {x : α | ∃ i : Fin n, i.val < j ∧ t i = x}
+  let B_set (j : ℕ) : Set α := {x : α | ∃ i : Fin n, j ≤ i.val ∧ t i = x}
   let ValidSep (j : ℕ) (Y Z : Hypergraph α β) : Prop :=
     G_H.IsSeparation Y Z ∧ A_set j ⊆ Y.vertexSet ∧ B_set j ⊆ Z.vertexSet
   have hA_mono : ∀ {i j : ℕ}, i ≤ j → A_set i ⊆ A_set j := by
@@ -771,7 +771,7 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
         exact ⟨Y₀, Z₀, ⟨hsep₀, hA₀, hB₀⟩, hord₀⟩
       · refine ⟨G_H, ⊥, ⟨(isSeparation_bot_self G_H).symm, ?_, ?_⟩, ?_⟩
         · rintro _ ⟨i, _, rfl⟩; exact S.bar_subset (ht_range ▸ mem_range_self i)
-        · rintro _ ⟨i, hi, rfl⟩; exact absurd i.2 (not_lt_of_ge (le_trans (by omega) hi))
+        · rintro _ ⟨i, hi, rfl⟩; exact absurd i.isLt (not_lt_of_ge (le_trans (by omega) hi))
         · simp [separationOrder, GM10.bot_vertexSet]
   choose Y_min Z_min k_min hval_min hk_eq hk_le hk_min hsize_min using (fun j
     => exists_minimum_separation (hex_valid_sep j))
@@ -809,7 +809,7 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
         rw [hYn, hZn]
         refine ⟨⟨(isSeparation_bot_self G_H).symm, ?_, ?_⟩, ?_⟩
         · rintro _ ⟨i, _, rfl⟩; exact S.bar_subset (ht_range ▸ mem_range_self i)
-        · rintro _ ⟨i, hi, rfl⟩; exact absurd i.2 (not_lt_of_ge hi)
+        · rintro _ ⟨i, hi, rfl⟩; exact absurd i.isLt (not_lt_of_ge hi)
         · simp [separationOrder, GM10.bot_vertexSet]
   have hChain : ∀ {i j : ℕ}, i ≤ j → j ≤ n → Y i ≤ Y j ∧ Z j ≤ Z i := by
     intro i j hij hjn
@@ -832,10 +832,10 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
         · simpa only [hk_eq i] using hk_min i
         · simpa only [hk_eq j] using hk_min j
         · simpa only [hk_eq i] using hsize_min i
-  let X_H (i : Fin n) : Hypergraph α β := Y (i.1 + 1) ∩ Z i.1
+  let X_H (i : Fin n) : Hypergraph α β := Y (i.val + 1) ∩ Z i.val
   have hXH_le : ∀ i : Fin n, X_H i ≤ G_H := fun i =>
-    GM10.inter_le (hValid (i.1 + 1) (by omega)).1.1.left_le
-      (hValid i.1 (le_of_lt i.2)).1.1.right_le
+    GM10.inter_le (hValid (i.val + 1) (by omega)).1.1.left_le
+      (hValid i.val (le_of_lt i.isLt)).1.1.right_le
   let X (i : Fin n) : Graph α β := subgraphOfSubhypergraph S.G (X_H i)
   have hX_le : ∀ i : Fin n, X i ≤ S.G := fun i => subgraphOfSubhypergraph_le (hXH_le i)
   refine ⟨X, ⟨ht_inj, ht_range, ht_cw, hX_le, ?_, ?_, ?_, ?_⟩, ?_⟩
@@ -910,17 +910,17 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
     rw [edgeSet_subgraphOfSubhypergraph (hXH_le i),
       edgeSet_subgraphOfSubhypergraph (hXH_le i'), Set.disjoint_left]
     rintro e ⟨heY, _⟩ ⟨_, heZ⟩
-    have hZ_le : Z i'.1 ≤ Z (i.1 + 1) := (hChain (by omega) (le_of_lt i'.2)).2
-    have heZ' : e ∈ (Z (i.1 + 1)).edgeSet := hZ_le.edgeSet_subset heZ
-    exact (hValid (i.1 + 1) (by omega)).1.1.notMem_edgeSet_right heY heZ'
+    have hZ_le : Z i'.val ≤ Z (i.val + 1) := (hChain (by omega) (le_of_lt i'.isLt)).2
+    have heZ' : e ∈ (Z (i.val + 1)).edgeSet := hZ_le.edgeSet_subset heZ
+    exact (hValid (i.val + 1) (by omega)).1.1.notMem_edgeSet_right heY heZ'
   · intro i
-    exact ⟨(hValid (i.1 + 1) (by omega)).1.2.1 ⟨i, Nat.lt_succ_self i.1, rfl⟩,
-      (hValid i.1 (le_of_lt i.2)).1.2.2 ⟨i, le_rfl, rfl⟩⟩
+    exact ⟨(hValid (i.val + 1) (by omega)).1.2.1 ⟨i, Nat.lt_succ_self i.val, rfl⟩,
+      (hValid i.val (le_of_lt i.isLt)).1.2.2 ⟨i, le_rfl, rfl⟩⟩
   · intro i i' i'' hii' hi'i''
-    have hY_le : Y (i.1 + 1) ≤ Y (i'.1 + 1) :=
+    have hY_le : Y (i.val + 1) ≤ Y (i'.val + 1) :=
       (hChain (Nat.add_le_add_right hii' 1) (by omega)).1
-    have hZ_le : Z i''.1 ≤ Z i'.1 :=
-      (hChain hi'i'' (le_of_lt i''.2)).2
+    have hZ_le : Z i''.val ≤ Z i'.val :=
+      (hChain hi'i'' (le_of_lt i''.isLt)).2
     have hV_sub : V(X i) ∩ V(X i'') ⊆ V(X i') := by
       rintro v ⟨⟨hvY, _⟩, ⟨_, hvZ⟩⟩
       exact ⟨hY_le.vertexSet_subset hvY, hZ_le.vertexSet_subset hvZ⟩
@@ -936,20 +936,20 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
     refine ⟨hV_sub, ?_⟩
     exact (edgeSet_restrict _ _).trans_subset (inter_subset_right.trans hE_sub)
   · intro i i' hii'
-    have hZ_le : Z i'.1 ≤ Z (i.1 + 1) := (hChain (by omega) (le_of_lt i'.2)).2
-    have hsub : V(X i) ∩ V(X i') ⊆ (Y (i.1 + 1) ∩ Z (i.1 + 1)).vertexSet := by
+    have hZ_le : Z i'.val ≤ Z (i.val + 1) := (hChain (by omega) (le_of_lt i'.isLt)).2
+    have hsub : V(X i) ∩ V(X i') ⊆ (Y (i.val + 1) ∩ Z (i.val + 1)).vertexSet := by
       rintro v ⟨⟨hvY, _⟩, ⟨_, hvZ⟩⟩
       exact ⟨hvY, hZ_le.vertexSet_subset hvZ⟩
-    exact (Set.ncard_le_ncard hsub (Y (i.1 + 1) ∩ Z (i.1 + 1)).vertexSet_finite).trans
-      (hValid (i.1 + 1) (by omega)).2
+    exact (Set.ncard_le_ncard hsub (Y (i.val + 1) ∩ Z (i.val + 1)).vertexSet_finite).trans
+      (hValid (i.val + 1) (by omega)).2
 
 /-- `V(A_{i-1} ∩ A_i)` in the proof of Graph Minors XVI, (3.2) (page 50), with `A_0` null. -/
 def vortexPrevInter {n : ℕ} (A : Fin n → Graph α β) (i : Fin n) : Set α :=
-  if h : 0 < i.1 then V(A ⟨i.1 - 1, by omega⟩) ∩ V(A i) else ∅
+  if h : 0 < i.val then V(A ⟨i.val - 1, by omega⟩) ∩ V(A i) else ∅
 
 /-- `V(A_i ∩ A_{i+1})` in the proof of Graph Minors XVI, (3.2) (page 50), with `A_{n+1}` null. -/
 def vortexNextInter {n : ℕ} (A : Fin n → Graph α β) (i : Fin n) : Set α :=
-  if h : i.1 + 1 < n then V(A i) ∩ V(A ⟨i.1 + 1, h⟩) else ∅
+  if h : i.val + 1 < n then V(A i) ∩ V(A ⟨i.val + 1, h⟩) else ∅
 
 /-- The separator `V(A_{i-1} ∩ A_i) ∪ V(A_i ∩ A_{i+1}) ∪ {t_i}` in the proof of Graph Minors XVI,
 (3.2) (page 50). -/
@@ -981,21 +981,21 @@ private lemma inter_subset_vortexSepSet {S : Society α β} {n : ℕ} {t : Fin n
   rcases lt_or_gt_of_ne hij with hlt | hgt
   · left; right
     unfold vortexNextInter
-    have hnext : i.1 + 1 < n := by omega
+    have hnext : i.val + 1 < n := by omega
     rw [dite_eq_left hnext]
-    have hle1 : i ≤ ⟨i.1 + 1, hnext⟩ := Fin.mk_le_mk.mpr (by omega)
-    have hle2 : (⟨i.1 + 1, hnext⟩ : Fin n) ≤ j := Fin.mk_le_mk.mpr (by omega)
-    have hv_mid : v ∈ V(A ⟨i.1 + 1, hnext⟩) :=
-      (hLD.inter_le i ⟨i.1 + 1, hnext⟩ j hle1 hle2).vertexSet_mono ⟨hvi, hvj⟩
+    have hle1 : i ≤ ⟨i.val + 1, hnext⟩ := Fin.mk_le_mk.mpr (by omega)
+    have hle2 : (⟨i.val + 1, hnext⟩ : Fin n) ≤ j := Fin.mk_le_mk.mpr (by omega)
+    have hv_mid : v ∈ V(A ⟨i.val + 1, hnext⟩) :=
+      (hLD.inter_le i ⟨i.val + 1, hnext⟩ j hle1 hle2).vertexSet_mono ⟨hvi, hvj⟩
     exact ⟨hvi, hv_mid⟩
   · left; left
     unfold vortexPrevInter
-    have hprev : 0 < i.1 := by omega
+    have hprev : 0 < i.val := by omega
     rw [dite_eq_left hprev]
-    have hle1 : j ≤ ⟨i.1 - 1, by omega⟩ := Fin.mk_le_mk.mpr (by omega)
-    have hle2 : (⟨i.1 - 1, by omega⟩ : Fin n) ≤ i := Fin.mk_le_mk.mpr (by omega)
-    have hv_mid : v ∈ V(A ⟨i.1 - 1, by omega⟩) :=
-      (hLD.inter_le j ⟨i.1 - 1, by omega⟩ i hle1 hle2).vertexSet_mono ⟨hvj, hvi⟩
+    have hle1 : j ≤ ⟨i.val - 1, by omega⟩ := Fin.mk_le_mk.mpr (by omega)
+    have hle2 : (⟨i.val - 1, by omega⟩ : Fin n) ≤ i := Fin.mk_le_mk.mpr (by omega)
+    have hv_mid : v ∈ V(A ⟨i.val - 1, by omega⟩) :=
+      (hLD.inter_le j ⟨i.val - 1, by omega⟩ i hle1 hle2).vertexSet_mono ⟨hvj, hvi⟩
     exact ⟨hv_mid, hvi⟩
 
 private lemma isGraphSeparation_vortexRightSubgraph {S : Society α β} {n : ℕ} {t : Fin n → α}
@@ -1155,12 +1155,12 @@ theorem theorem_3_2_with_edge_cover :
     have hprev_le : (vortexPrevInter A i).ncard ≤ ρ := by
       unfold vortexPrevInter
       split_ifs with h
-      · exact hdepth ⟨i.1 - 1, by omega⟩ i (Fin.mk_lt_mk.mpr (by omega))
+      · exact hdepth ⟨i.val - 1, by omega⟩ i (Fin.mk_lt_mk.mpr (by omega))
       · simp
     have hnext_le : (vortexNextInter A i).ncard ≤ ρ := by
       unfold vortexNextInter
       split_ifs with h
-      · exact hdepth i ⟨i.1 + 1, h⟩ (Fin.mk_lt_mk.mpr (by omega))
+      · exact hdepth i ⟨i.val + 1, h⟩ (Fin.mk_lt_mk.mpr (by omega))
       · simp
     have h1 := Set.ncard_union_le (vortexPrevInter A i ∪ vortexNextInter A i) {t i}
     have h2 := Set.ncard_union_le (vortexPrevInter A i) (vortexNextInter A i)

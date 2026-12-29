@@ -73,10 +73,10 @@ theorem joinedIn_iff_eq_or_exists_isLineWithEnds [T2Space S] {Z : Set S} {a b : 
   · rintro (rfl | ⟨L, hLZ, f, hf0, hf1⟩)
     · exact JoinedIn.refl ha
     · let p : Path a b :=
-        { toContinuousMap := ⟨fun t => (f t).1, continuous_subtype_val.comp f.continuous⟩
+        { toContinuousMap := ⟨fun t => (f t).val, continuous_subtypeVal.comp f.continuous⟩
           source' := hf0
           target' := hf1 }
-      exact ⟨p, fun t => hLZ (f t).2⟩
+      exact ⟨p, fun t => hLZ (f t).property⟩
 
 /-- In a Hausdorff space, `IsArcConnected Z` is equivalent to `∀ a ∈ Z, ∀ b ∈ Z, JoinedIn Z a b`. -/
 theorem isArcConnected_iff_joinedIn [T2Space S] {Z : Set S} :
@@ -106,9 +106,9 @@ theorem exists_path_of_isArcConnected {Z : Set S} (hZ : IsArcConnected Z)
     rintro _ ⟨_, rfl⟩
     exact ha
   · obtain ⟨L, hLZ, f, hf0, hf1⟩ := hZ a ha b hb hne
-    refine ⟨⟨fun t => (f t).1, continuous_subtype_val.comp f.continuous⟩, ?_, hf0, hf1⟩
+    refine ⟨⟨fun t => (f t).val, continuous_subtypeVal.comp f.continuous⟩, ?_, hf0, hf1⟩
     rintro _ ⟨t, rfl⟩
-    exact hLZ (f t).2
+    exact hLZ (f t).property
 
 /-- Two paths `γ₀, γ₁ : C(unitInterval, S)` are homotopic in `W` relative to `{0, 1}`. -/
 def PathsHomotopicRelIn (W : Set S) (γ₀ γ₁ : C(unitInterval, S)) : Prop :=
@@ -196,12 +196,12 @@ theorem exists_chart_ball_interp (hS : IsSurface S) (x : S) {A : Set S}
       have hjφ : Continuous (j ∘ φ) :=
         hjW_cont.comp_continuous φ.continuous fun z => hφW (mem_range_self z)
       refine Continuous.add ?_ ?_
-      · exact (continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
+      · exact (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).smul
           (hjφ.comp continuous_fst)
-      · exact (continuous_subtype_val.comp continuous_snd).smul continuous_const
+      · exact (continuous_subtypeVal.comp continuous_snd).smul continuous_const
     have hL_mem : ∀ p, L p ∈ B := fun p =>
       hB_conv (hjW (hφW (mem_range_self p.1))) (hjW hxW)
-        (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+        (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
     have hΨ_cont : Continuous (k ∘ L) := hkB_cont.comp_continuous hL_cont hL_mem
     refine ⟨x, mem_univ x, ⟨k ∘ L, hΨ_cont⟩, fun _ => mem_univ _, fun z => ?_, fun z => ?_⟩
     · change k ((1 - (0 : ℝ)) • j (φ z) + (0 : ℝ) • j x) = φ z
@@ -214,7 +214,8 @@ theorem exists_chart_ball_interp (hS : IsSurface S) (x : S) {A : Set S}
     fun y₁ y₂ s => k ((1 - (s : ℝ)) • j y₁ + (s : ℝ) • j y₂)
   refine ⟨W, pt, hWA, hxW, hW_open, hW_arc, hW_flat, ?_, ?_, ?_, ?_, ?_⟩
   · intro y₁ hy₁ y₂ hy₂ s
-    exact hkB (hB_conv (hjW hy₁) (hjW hy₂) (sub_nonneg.mpr s.2.2) s.2.1 (sub_add_cancel 1 (s : ℝ)))
+    exact hkB (hB_conv (hjW hy₁) (hjW hy₂) (sub_nonneg.mpr s.property.2) s.property.1
+        (sub_add_cancel 1 (s : ℝ)))
   · intro y₁ hy₁ _ _
     change k ((1 - (0 : ℝ)) • j y₁ + (0 : ℝ) • j _) = y₁
     rw [sub_zero, one_smul, zero_smul, add_zero]
@@ -236,12 +237,12 @@ theorem exists_chart_ball_interp (hS : IsSurface S) (x : S) {A : Set S}
       hjW_cont.comp_continuous γ₁.continuous fun t => hγ₁ (mem_range_self t)
     have hL_cont : Continuous L := by
       refine Continuous.add ?_ ?_
-      · exact (continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
+      · exact (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).smul
           (hjγ₀.comp continuous_fst)
-      · exact (continuous_subtype_val.comp continuous_snd).smul (hjγ₁.comp continuous_fst)
+      · exact (continuous_subtypeVal.comp continuous_snd).smul (hjγ₁.comp continuous_fst)
     have hL_mem : ∀ p, L p ∈ B := fun p =>
       hB_conv (hjW (hγ₀ (mem_range_self p.1))) (hjW (hγ₁ (mem_range_self p.1)))
-        (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+        (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
     exact hkB_cont.comp_continuous hL_cont hL_mem
 
 /-- Every point `x` in an open subset `A` of a surface `S` has an open, arc-connected, flat
@@ -275,25 +276,25 @@ theorem exists_chart_ball_subset (hS : IsSurface S) (x : S) {A : Set S}
 
 /-- Cyclic successor on `Fin n` for `0 < n`. -/
 def finNext {n : ℕ} (hn : 0 < n) (i : Fin n) : Fin n :=
-  ⟨(i.1 + 1) % n, Nat.mod_lt _ hn⟩
+  ⟨(i.val + 1) % n, Nat.mod_lt _ hn⟩
 
 /-- Cyclic predecessor on `Fin n` for `0 < n`. -/
 def finPrev {n : ℕ} (hn : 0 < n) (i : Fin n) : Fin n :=
-  ⟨(i.1 + (n - 1)) % n, Nat.mod_lt _ hn⟩
+  ⟨(i.val + (n - 1)) % n, Nat.mod_lt _ hn⟩
 
 theorem finNext_finPrev {n : ℕ} (hn : 0 < n) (i : Fin n) :
     finNext hn (finPrev hn i) = i := by
   ext
   simp only [finNext, finPrev]
-  rw [Nat.mod_add_mod, show i.1 + (n - 1) + 1 = i.1 + n by omega,
-    Nat.add_mod_right, Nat.mod_eq_of_lt i.2]
+  rw [Nat.mod_add_mod, show i.val + (n - 1) + 1 = i.val + n by omega,
+    Nat.add_mod_right, Nat.mod_eq_of_lt i.isLt]
 
 theorem finPrev_finNext {n : ℕ} (hn : 0 < n) (i : Fin n) :
     finPrev hn (finNext hn i) = i := by
   ext
   simp only [finNext, finPrev]
-  rw [Nat.mod_add_mod, show i.1 + 1 + (n - 1) = i.1 + n by omega,
-    Nat.add_mod_right, Nat.mod_eq_of_lt i.2]
+  rw [Nat.mod_add_mod, show i.val + 1 + (n - 1) = i.val + n by omega,
+    Nat.add_mod_right, Nat.mod_eq_of_lt i.isLt]
 
 /-- Reduction of an integer `k : ℤ` modulo `n` (`0 < n`) as an element of `Fin n`. -/
 def intModFin {n : ℕ} (hn : 0 < n) (k : ℤ) : Fin n :=
@@ -304,10 +305,11 @@ def intModFin {n : ℕ} (hn : 0 < n) (k : ℤ) : Fin n :=
     omega⟩
 
 theorem intModFin_nat {n : ℕ} (hn : 0 < n) (i : Fin n) :
-    intModFin hn (i.1 : ℤ) = i := by
+    intModFin hn (i.val : ℤ) = i := by
   ext
   simp only [intModFin]
-  have hi : (i.1 : ℤ) % (n : ℤ) = i.1 := Int.emod_eq_of_lt (by positivity) (by exact_mod_cast i.2)
+  have hi : (i.val : ℤ) % (n : ℤ) = i.val :=
+      Int.emod_eq_of_lt (by positivity) (by exact_mod_cast i.isLt)
   rw [hi, Int.toNat_natCast]
 
 theorem intModFin_add_nat {n : ℕ} (hn : 0 < n) (k : ℤ) :
@@ -376,10 +378,11 @@ theorem chainFun_int_add {P : Type*} [TopologicalSpace P] {n : ℕ} (hn : 0 < n)
       ring
     dsimp [chainFun]
     rw [hsum, Int.floor_intCast, unitFract_intCast, intModFin_add_one hn k, ht_eq, hmatch]
-  · have ht_lt : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 ht1
+  · have ht_lt : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 ht1
     dsimp [chainFun]
     have hfl : ⌊(k : ℝ) + (t : ℝ)⌋ = k := by
-      rw [add_comm, Int.floor_add_intCast, Int.floor_eq_zero_iff.mpr ⟨t.2.1, ht_lt⟩, zero_add]
+      rw [add_comm, Int.floor_add_intCast, Int.floor_eq_zero_iff.mpr ⟨t.property.1, ht_lt⟩,
+          zero_add]
     have hfr : unitFract ((k : ℝ) + (t : ℝ)) = t := by
       ext
       change Int.fract ((k : ℝ) + (t : ℝ)) = (t : ℝ)
@@ -432,7 +435,7 @@ theorem continuous_chainFun {P : Type*} [TopologicalSpace P] {n : ℕ} (hn : 0 <
       push_cast
       ring
     have hp_eq : projIcc 0 1 zero_le_one (q.1 - ((k : ℝ) - 1)) = t :=
-      projIcc_of_mem zero_le_one t.2
+      projIcc_of_mem zero_le_one t.property
     have hc := chainFun_int_add hn γ hmatch (k - 1) t q.2
     rw [← hq_eq] at hc
     exact hc.trans (by dsimp [f₁]; rw [hp_eq])
@@ -442,7 +445,7 @@ theorem continuous_chainFun {P : Type*} [TopologicalSpace P] {n : ℕ} (hn : 0 <
       simp only [t]
       ring
     have hp_eq : projIcc 0 1 zero_le_one (q.1 - (k : ℝ)) = t :=
-      projIcc_of_mem zero_le_one t.2
+      projIcc_of_mem zero_le_one t.property
     have hc := chainFun_int_add hn γ hmatch k t q.2
     rw [← hq_eq] at hc
     exact hc.trans (by dsimp [f₂]; rw [hp_eq])
@@ -517,14 +520,14 @@ noncomputable def concatLoop {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterv
 
 theorem concatLoop_exp_piece {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval, S))
     (hmatch : ∀ i : Fin n, γ i 1 = γ (finNext hn i) 0) (i : Fin n) (t : unitInterval) :
-    concatLoop hn γ hmatch (Circle.exp (2 * Real.pi * ((i.1 : ℝ) + (t : ℝ)) / (n : ℝ))) =
+    concatLoop hn γ hmatch (Circle.exp (2 * Real.pi * ((i.val : ℝ) + (t : ℝ)) / (n : ℝ))) =
       γ i t := by
   dsimp [concatLoop]
   have h := concatLoopParam_exp (P := Unit) hn (fun j => (γ j).comp ⟨Prod.fst, continuous_fst⟩)
-    (fun j _ => hmatch j) ((i.1 : ℝ) + (t : ℝ)) ()
+    (fun j _ => hmatch j) ((i.val : ℝ) + (t : ℝ)) ()
   rw [h]
   have h2 := chainFun_int_add (P := Unit) hn (fun j => (γ j).comp ⟨Prod.fst, continuous_fst⟩)
-    (fun j _ => hmatch j) (i.1 : ℤ) t ()
+    (fun j _ => hmatch j) (i.val : ℤ) t ()
   simp only [Int.cast_natCast, intModFin_nat hn i] at h2
   exact h2
 
@@ -554,7 +557,7 @@ theorem range_concatLoop {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval, 
     dsimp [chainFun]
     exact mem_iUnion.mpr ⟨intModFin hn ⌊x⌋, unitFract x, rfl⟩
   · rintro ⟨_, ⟨i, rfl⟩, t, rfl⟩
-    exact ⟨Circle.exp (2 * Real.pi * ((i.1 : ℝ) + (t : ℝ)) / (n : ℝ)),
+    exact ⟨Circle.exp (2 * Real.pi * ((i.val : ℝ) + (t : ℝ)) / (n : ℝ)),
       concatLoop_exp_piece hn γ hmatch i t⟩
 
 /-- If two cyclic chains of paths `γ₀, γ₁ : Fin n → C(unitInterval, S)` are connected by a family
@@ -615,19 +618,19 @@ theorem concatLoop_homotopic {Z : Set S} {n : ℕ} (hn : 0 < n)
 restrictions to the `n` equal arcs of `Circle`. -/
 noncomputable def curvePiece {n : ℕ} (_hn : 0 < n) (φ : C(Circle, S)) (i : Fin n) :
     C(unitInterval, S) :=
-  ⟨fun t => φ (Circle.exp (2 * Real.pi * ((i.1 : ℝ) + (t : ℝ)) / (n : ℝ))), by fun_prop⟩
+  ⟨fun t => φ (Circle.exp (2 * Real.pi * ((i.val : ℝ) + (t : ℝ)) / (n : ℝ))), by fun_prop⟩
 
 theorem curvePiece_match {n : ℕ} (hn : 0 < n) (φ : C(Circle, S)) (i : Fin n) :
     curvePiece hn φ i 1 = curvePiece hn φ (finNext hn i) 0 := by
   dsimp [curvePiece, finNext]
-  by_cases hlast : i.1 + 1 = n
-  · have hmod : (i.1 + 1) % n = 0 := by rw [hlast, Nat.mod_self]
+  by_cases hlast : i.val + 1 = n
+  · have hmod : (i.val + 1) % n = 0 := by rw [hlast, Nat.mod_self]
     rw [hmod]
     simp only [add_zero, Nat.cast_zero, mul_zero, zero_div, Circle.exp_zero]
-    have h1 : (i.1 : ℝ) + 1 = (n : ℝ) := by exact_mod_cast hlast
+    have h1 : (i.val : ℝ) + 1 = (n : ℝ) := by exact_mod_cast hlast
     have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
     rw [h1, mul_div_cancel_right₀ _ hn', Circle.exp_two_pi]
-  · have hlt : i.1 + 1 < n := lt_of_le_of_ne (Nat.succ_le_of_lt i.2) hlast
+  · have hlt : i.val + 1 < n := lt_of_le_of_ne (Nat.succ_le_of_lt i.isLt) hlast
     rw [Nat.mod_eq_of_lt hlt]
     simp only [add_zero, Nat.cast_add, Nat.cast_one]
 
@@ -646,7 +649,7 @@ theorem concatLoop_curvePiece {n : ℕ} (hn : 0 < n) (φ : C(Circle, S)) :
   rw [concatLoopParam_exp]
   dsimp [chainFun, curvePiece, unitFract]
   congr 1
-  have hk : ((intModFin hn ⌊x⌋).1 : ℝ) = ((⌊x⌋ % (n : ℤ) : ℤ) : ℝ) := by
+  have hk : ((intModFin hn ⌊x⌋).val : ℝ) = ((⌊x⌋ % (n : ℤ) : ℤ) : ℝ) := by
     dsimp [intModFin]
     have hnZ : (0 : ℤ) < n := by exact_mod_cast hn
     have hnn : 0 ≤ ⌊x⌋ % (n : ℤ) := Int.emod_nonneg ⌊x⌋ hnZ.ne'
@@ -679,8 +682,8 @@ theorem exists_subdivision_in_open_cover {ι : Type*} {J : Set ι} {U : ι → S
       (∀ k : Fin n, z k ∈ J) ∧ ∀ k : Fin n, range (curvePiece hn φ k) ⊆ U (z k) := by
   let g : ℝ → S := fun θ => φ (Circle.exp θ)
   have hg : Continuous g := φ.continuous.comp Circle.exp.continuous
-  let V : J → Set ℝ := fun j => g ⁻¹' U j.1
-  have hV_open : ∀ j : J, IsOpen (V j) := fun j => (hU_open j.1 j.2).preimage hg
+  let V : J → Set ℝ := fun j => g ⁻¹' U j.val
+  have hV_open : ∀ j : J, IsOpen (V j) := fun j => (hU_open j.val j.property).preimage hg
   have hIcc_cov : Icc (0 : ℝ) (2 * Real.pi) ⊆ ⋃ j : J, V j := fun θ _ => by
     obtain ⟨i, hi, hmem⟩ := mem_iUnion₂.mp (hcov (mem_range_self (Circle.exp θ)))
     exact mem_iUnion.mpr ⟨⟨i, hi⟩, hmem⟩
@@ -693,24 +696,24 @@ theorem exists_subdivision_in_open_cover {ι : Type*} {J : Set ι} {U : ι → S
     (div_lt_iff₀ hn_pos).mpr (by linarith [(div_lt_iff₀ hδ).mp hn_gt])
   have hex : ∀ k : Fin n, ∃ i ∈ J, range (curvePiece hn φ k) ⊆ U i := by
     intro k
-    let a : ℝ := 2 * Real.pi * (k.1 : ℝ) / (n : ℝ)
+    let a : ℝ := 2 * Real.pi * (k.val : ℝ) / (n : ℝ)
     have ha_mem : a ∈ Icc (0 : ℝ) (2 * Real.pi) := by
       refine ⟨by positivity, ?_⟩
       rw [div_le_iff₀ hn_pos]
-      have : (k.1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast k.2.le
+      have : (k.val : ℝ) ≤ (n : ℝ) := by exact_mod_cast k.isLt.le
       nlinarith
     obtain ⟨j, hball⟩ := hleb a ha_mem
-    refine ⟨j.1, j.2, ?_⟩
+    refine ⟨j.val, j.property, ?_⟩
     rintro _ ⟨t, rfl⟩
-    let θ : ℝ := 2 * Real.pi * ((k.1 : ℝ) + (t : ℝ)) / (n : ℝ)
+    let θ : ℝ := 2 * Real.pi * ((k.val : ℝ) + (t : ℝ)) / (n : ℝ)
     have hθ_ball : θ ∈ ball a δ := by
       rw [mem_ball, Real.dist_eq]
       have hdiff : θ - a = (2 * Real.pi / (n : ℝ)) * (t : ℝ) := by
         dsimp [θ, a]
         ring
-      have ht_nn : 0 ≤ (t : ℝ) := t.2.1
+      have ht_nn : 0 ≤ (t : ℝ) := t.property.1
       rw [hdiff, abs_of_nonneg (by positivity)]
-      have ht_le : (t : ℝ) ≤ 1 := t.2.2
+      have ht_le : (t : ℝ) ≤ 1 := t.property.2
       have hle : (2 * Real.pi / (n : ℝ)) * (t : ℝ) ≤ 2 * Real.pi / (n : ℝ) :=
         mul_le_of_le_one_right (by positivity) ht_le
       exact lt_of_le_of_lt hle hstep
@@ -744,7 +747,7 @@ noncomputable def whiskerHomotopy (α₀ γ α₁ : C(unitInterval, S))
   let f₁₂ : unitInterval × unitInterval → S :=
     fun p => if (p.1 : ℝ) ≤ 1 / 3 then f₁ p else f₂ p
   have hf₁₂ : Continuous f₁₂ := by
-    refine Continuous.if_le hf₁ hf₂ (continuous_subtype_val.comp continuous_fst) continuous_const ?_
+    refine Continuous.if_le hf₁ hf₂ (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
     intro p hp
     have hp1 : projIcc 0 1 zero_le_one (1 - (p.2 : ℝ) + (p.2 : ℝ) * (3 * (p.1 : ℝ))) = 1 := by
       rw [hp]; ext; change max (0 : ℝ) (min 1 (1 - (p.2 : ℝ) + (p.2 : ℝ) * (3 * (1 / 3)))) = 1
@@ -757,7 +760,7 @@ noncomputable def whiskerHomotopy (α₀ γ α₁ : C(unitInterval, S))
   let F : unitInterval × unitInterval → S :=
     fun p => if (p.1 : ℝ) ≤ 2 / 3 then f₁₂ p else f₃ p
   have hF : Continuous F := by
-    refine Continuous.if_le hf₁₂ hf₃ (continuous_subtype_val.comp continuous_fst) continuous_const
+    refine Continuous.if_le hf₁₂ hf₃ (continuous_subtypeVal.comp continuous_fst) continuous_const
       ?_
     intro p hp
     have hnot : ¬ ((p.1 : ℝ) ≤ 1 / 3) := by linarith
@@ -792,7 +795,7 @@ theorem whiskerHomotopy_left (α₀ γ α₁ : C(unitInterval, S))
   · congr 1
     have h_eq : 1 - (s : ℝ) + (s : ℝ) * (3 * (0 : ℝ)) = 1 - (s : ℝ) := by ring
     rw [h_eq]
-    exact projIcc_of_mem zero_le_one (symm s).2
+    exact projIcc_of_mem zero_le_one (symm s).property
   · norm_num at h2
   · norm_num at h1
 
@@ -806,7 +809,7 @@ theorem whiskerHomotopy_right (α₀ γ α₁ : C(unitInterval, S))
   · congr 1
     have h_eq : 1 - (s : ℝ) * (3 * (1 : ℝ) - 2) = 1 - (s : ℝ) := by ring
     rw [h_eq]
-    exact projIcc_of_mem zero_le_one (symm s).2
+    exact projIcc_of_mem zero_le_one (symm s).property
 
 /-- Linear reparameterization homotopy from `γ` to `whiskerHomotopy α₀ γ α₁ h0 h1 (·, 0)`. -/
 noncomputable def reparamHomotopy (α₀ γ α₁ : C(unitInterval, S))
@@ -828,7 +831,7 @@ theorem reparamHomotopy_zero (α₀ γ α₁ : C(unitInterval, S))
   congr 1
   have h_eq : (1 - (0 : ℝ)) * (t : ℝ) + (0 : ℝ) * (3 * (t : ℝ) - 1) = (t : ℝ) := by ring
   rw [h_eq]
-  exact projIcc_of_mem zero_le_one t.2
+  exact projIcc_of_mem zero_le_one t.property
 
 theorem reparamHomotopy_one (α₀ γ α₁ : C(unitInterval, S))
     (h0 : α₀ 1 = γ 0) (h1 : α₁ 1 = γ 1) (t : unitInterval) :
@@ -860,7 +863,7 @@ theorem reparamHomotopy_left (α₀ γ α₁ : C(unitInterval, S))
   dsimp [reparamHomotopy]
   congr 1
   have hle : (1 - (s : ℝ)) * (0 : ℝ) + (s : ℝ) * (3 * (0 : ℝ) - 1) ≤ 0 := by
-    linarith [s.2.1]
+    linarith [s.property.1]
   exact projIcc_of_le_left zero_le_one hle
 
 theorem reparamHomotopy_right (α₀ γ α₁ : C(unitInterval, S))
@@ -869,7 +872,7 @@ theorem reparamHomotopy_right (α₀ γ α₁ : C(unitInterval, S))
   dsimp [reparamHomotopy]
   congr 1
   have hge : 1 ≤ (1 - (s : ℝ)) * (1 : ℝ) + (s : ℝ) * (3 * (1 : ℝ) - 1) := by
-    linarith [s.2.1]
+    linarith [s.property.1]
   exact projIcc_of_right_le zero_le_one hge
 
 /-- Graph Minors VII, (11.5) (pages 251–252):

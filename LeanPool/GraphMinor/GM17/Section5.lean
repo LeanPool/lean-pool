@@ -106,8 +106,8 @@ private theorem exists_shrunken_disc_complex {z₀ : ℂ} (hz₀ : z₀ ∈ sphe
   have hgap : 0 < 2 * Real.pi - 2 * η := by linarith
   let P : ℝ → ℂ := fun θ => ((t₀ * Circle.exp θ : Circle) : ℂ)
   have hP_cont : Continuous P :=
-    continuous_subtype_val.comp (continuous_const.mul Circle.exp.continuous)
-  have hP_sphere : ∀ θ, P θ ∈ sphere (0 : ℂ) 1 := fun θ => (t₀ * Circle.exp θ).2
+    continuous_subtypeVal.comp (continuous_const.mul Circle.exp.continuous)
+  have hP_sphere : ∀ θ, P θ ∈ sphere (0 : ℂ) 1 := fun θ => (t₀ * Circle.exp θ).property
   have hP_zero : P 0 = z₀ := by
     change ((t₀ * Circle.exp 0 : Circle) : ℂ) = z₀
     rw [Circle.exp_zero, mul_one]
@@ -142,9 +142,9 @@ private theorem exists_shrunken_disc_complex {z₀ : ℂ} (hz₀ : z₀ ∈ sphe
   let c₀ : 𝕀 → ℂ := fun s => P (η + (2 * Real.pi - 2 * η) * (s : ℝ))
   have hc₀_angle : ∀ s : 𝕀, η ≤ η + (2 * Real.pi - 2 * η) * (s : ℝ) ∧
       η + (2 * Real.pi - 2 * η) * (s : ℝ) ≤ 2 * Real.pi - η := fun s => by
-    constructor <;> nlinarith [s.2.1, s.2.2]
+    constructor <;> nlinarith [s.property.1, s.property.2]
   have hc₀ : IsArcMap c₀ := by
-    refine ⟨hP_cont.comp (continuous_const.add (continuous_const.mul continuous_subtype_val)),
+    refine ⟨hP_cont.comp (continuous_const.add (continuous_const.mul continuous_subtypeVal)),
       fun s₁ s₂ hEq => ?_⟩
     have ha₁ := hc₀_angle s₁
     have ha₂ := hc₀_angle s₂
@@ -152,24 +152,24 @@ private theorem exists_shrunken_disc_complex {z₀ : ℂ} (hz₀ : z₀ ∈ sphe
     exact Subtype.ext (mul_left_cancel₀ hgap.ne' (by linarith))
   let r : 𝕀 → ℝ := fun s => 1 - (s : ℝ) * (1 - (s : ℝ))
   have hr_pos : ∀ s : 𝕀, 0 < r s := fun s => by
-    have hs0 := s.2.1
-    have hs1 := s.2.2
+    have hs0 := s.property.1
+    have hs1 := s.property.2
     have hsq : 0 ≤ ((s : ℝ) - 1 / 2) ^ 2 := sq_nonneg _
     dsimp [r]
     nlinarith
   have hr_le : ∀ s : 𝕀, r s ≤ 1 := fun s => by
     dsimp [r]
-    nlinarith [mul_nonneg s.2.1 (sub_nonneg.mpr s.2.2)]
+    nlinarith [mul_nonneg s.property.1 (sub_nonneg.mpr s.property.2)]
   let e : 𝕀 → ℂ := fun s => (r s : ℂ) * P (η - 2 * η * (s : ℝ))
   have he_norm : ∀ s : 𝕀, ‖e s‖ = r s := fun s => by
     simp only [e, norm_mul, Complex.norm_real, Real.norm_of_nonneg (hr_pos s).le,
       mem_sphere_zero_iff_norm.mp (hP_sphere _), mul_one]
   have he_angle : ∀ s : 𝕀, -η ≤ η - 2 * η * (s : ℝ) ∧ η - 2 * η * (s : ℝ) ≤ η := fun s => by
-    constructor <;> nlinarith [s.2.1, s.2.2]
+    constructor <;> nlinarith [s.property.1, s.property.2]
   have he : IsArcMap e := by
     refine ⟨(Complex.continuous_ofReal.comp (continuous_const.sub
-        (continuous_subtype_val.mul (continuous_const.sub continuous_subtype_val)))).mul
-        (hP_cont.comp (continuous_const.sub (continuous_const.mul continuous_subtype_val))),
+        (continuous_subtypeVal.mul (continuous_const.sub continuous_subtypeVal)))).mul
+        (hP_cont.comp (continuous_const.sub (continuous_const.mul continuous_subtypeVal))),
       fun s₁ s₂ hEq => ?_⟩
     have hn : r s₁ = r s₂ := by rw [← he_norm s₁, ← he_norm s₂, hEq]
     have hcr : (r s₁ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hr_pos s₁).ne'
@@ -728,12 +728,12 @@ theorem Portrayal.shrinkCell_isTruer {α : Type u} {β : Type v} {G : Hypergraph
   have hncard_c' : (tilde c').ncard = q - 1 := by
     rw [htilde_c', ncard_sdiff_singleton_of_mem hn_tilde]
   let k : Fin 6 := ⟨3 - q, by omega⟩
-  have hk_val : k.1 = 3 - q := rfl
+  have hk_val : k.val = 3 - q := rfl
   dsimp only [Portrayal.IsTruer, Portrayal.truth, Portrayal.shrinkCell]
   refine ⟨k, fun i hik => ?_, ?_⟩
-  · have hik_val : i.1 < 3 - q := hik
-    have hi4 : i.1 < 4 := by omega
-    have hqi : q < 3 - i.1 := by omega
+  · have hik_val : i.val < 3 - q := hik
+    have hi4 : i.val < 4 := by omega
+    have hqi : q < 3 - i.val := by omega
     rw [ite_eq_left hi4, ite_eq_left hi4]
     congr 1
     ext d
@@ -748,8 +748,8 @@ theorem Portrayal.shrinkCell_isTruer {α : Type u} {β : Type v} {G : Hypergraph
         rw [← hq_def] at hdq
         omega
       exact ⟨Or.inl ⟨hdC, hdc₀⟩, hdbd, hdq⟩
-  · have hk4 : k.1 < 4 := by omega
-    have hqk : 3 - k.1 = q := by omega
+  · have hk4 : k.val < 4 := by omega
+    have hqk : 3 - k.val = q := by omega
     rw [ite_eq_left hk4, ite_eq_left hk4, hqk]
     set S_old := {d ∈ π.Γ.C | ¬ (d ∩ bd π.S).Nonempty ∧ (tilde d).ncard = q}
     set S_new := {d ∈ Γ'.C | ¬ (d ∩ bd π.S).Nonempty ∧ (tilde d).ncard = q}
@@ -1979,7 +1979,7 @@ private theorem warp_le_of_cellWarp_le {α : Type u} {β : Type v} {G : Hypergra
       · refine csSup_le hset_ne ?_
         rintro p ⟨d, hd, hdΦ, rfl⟩
         exact hcell d hd (hdΦ.mono (inter_subset_inter_right d hΦ_bd))
-      · rw [not_nonempty_iff_eq_empty.mp hset_ne, csSup_empty]
+      · rw [not_nonempty_iff_eq_empty.mp hset_ne, sSup_empty]
         exact Nat.zero_le _
     unfold Portrayal.warp
     rw [ite_eq_left hne']

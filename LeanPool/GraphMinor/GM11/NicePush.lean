@@ -44,7 +44,7 @@ universe u
 variable {S : Type u} [TopologicalSpace S] {X Y : Set S}
 
 private theorem trans_mem {A : Set S} {Z : Set S} {a b c : Z} {p : Path a b} {q : Path b c}
-    (hp : ∀ u, (p u).1 ∈ A) (hq : ∀ u, (q u).1 ∈ A) (u : I) : ((p.trans q) u).1 ∈ A := by
+    (hp : ∀ u, (p u).val ∈ A) (hq : ∀ u, (q u).val ∈ A) (u : I) : ((p.trans q) u).val ∈ A := by
   have : (p.trans q) u ∈ range p ∪ range q := by
     rw [← Path.trans_range]
     exact mem_range_self u
@@ -58,9 +58,9 @@ private theorem trans_mem {A : Set S} {Z : Set S} {a b c : Z} {p : Path a b} {q 
 to a path
 in `Y` followed by a path in `X`. -/
 private def IsPushed (X Y : Set S) {a c : (X ∪ Y : Set S)} (ω : Path a c) : Prop :=
-  (∃ q : Path a c, ω.Homotopic q ∧ ∀ u, (q u).1 ∈ Y) ∨
+  (∃ q : Path a c, ω.Homotopic q ∧ ∀ u, (q u).val ∈ Y) ∨
     ∃ (e : (X ∪ Y : Set S)) (q : Path a e) (r : Path e c), ω.Homotopic (q.trans r) ∧
-      (∀ u, (q u).1 ∈ Y) ∧ ∀ u, (r u).1 ∈ X
+      (∀ u, (q u).val ∈ Y) ∧ ∀ u, (r u).val ∈ X
 
 private theorem IsPushed.congr {a c : (X ∪ Y : Set S)} {ω ω' : Path a c} (h : IsPushed X Y ω)
     (hh : ω'.Homotopic ω) : IsPushed X Y ω' := by
@@ -72,17 +72,18 @@ private theorem IsPushed.congr {a c : (X ∪ Y : Set S)} {ω ω' : Path a c} (h 
 step of the
 paper's proof of (3.1). -/
 private theorem flatten (hsc : IsSimplyConnectedSet X) (hL : IsPathConnected (X ∩ Y))
-    {e c : (X ∪ Y : Set S)} (r : Path e c) (hr : ∀ u, (r u).1 ∈ X) (he : e.1 ∈ Y) (hc : c.1 ∈ Y) :
-    ∃ r' : Path e c, r.Homotopic r' ∧ ∀ u, (r' u).1 ∈ Y := by
-  have heX : e.1 ∈ X := by simpa using hr 0
-  have hcX : c.1 ∈ X := by simpa using hr 1
+    {e c : (X ∪ Y : Set S)} (r : Path e c) (hr : ∀ u, (r u).val ∈ X) (he : e.val ∈ Y)
+        (hc : c.val ∈ Y) :
+    ∃ r' : Path e c, r.Homotopic r' ∧ ∀ u, (r' u).val ∈ Y := by
+  have heX : e.val ∈ X := by simpa using hr 0
+  have hcX : c.val ∈ X := by simpa using hr 1
   obtain ⟨c', hc'⟩ := hL.joinedIn _ ⟨heX, he⟩ _ ⟨hcX, hc⟩
-  refine ⟨pathCod c' e.2 c.2 fun u => Or.inl (hc' u).1, ?_, fun u => (hc' u).2⟩
+  refine ⟨pathCod c' e.property c.property fun u => Or.inl (hc' u).1, ?_, fun u => (hc' u).2⟩
   exact homotopic_of_mem hsc subset_union_left _ _ heX hcX hr fun u => (hc' u).1
 
 private theorem IsPushed.step (hsc : IsSimplyConnectedSet X) (hL : IsPathConnected (X ∩ Y))
     {a c d : (X ∪ Y : Set S)} {ω : Path a c} (h : IsPushed X Y ω) (s : Path c d)
-    (hs : (∀ u, (s u).1 ∈ X) ∨ ∀ u, (s u).1 ∈ Y) : IsPushed X Y (ω.trans s) := by
+    (hs : (∀ u, (s u).val ∈ X) ∨ ∀ u, (s u).val ∈ Y) : IsPushed X Y (ω.trans s) := by
   rcases h with ⟨q, h₁, h₂⟩ | ⟨e, q, r, h₁, h₂, h₃⟩
   · rcases hs with hs | hs
     · exact Or.inr ⟨c, q, s, h₁.hcomp (Path.Homotopic.refl s), h₂, hs⟩
@@ -91,8 +92,8 @@ private theorem IsPushed.step (hsc : IsSimplyConnectedSet X) (hL : IsPathConnect
       (h₁.hcomp (Path.Homotopic.refl s)).trans (Path.Homotopic.trans_assoc q r s)
     rcases hs with hs | hs
     · exact Or.inr ⟨e, q, r.trans s, hassoc, h₂, trans_mem h₃ hs⟩
-    · have heY : e.1 ∈ Y := by simpa using h₂ 1
-      have hcY : c.1 ∈ Y := by simpa using hs 0
+    · have heY : e.val ∈ Y := by simpa using h₂ 1
+      have hcY : c.val ∈ Y := by simpa using hs 0
       obtain ⟨r', hr', hr'Y⟩ := flatten hsc hL r h₃ heY hcY
       refine Or.inl ⟨q.trans (r'.trans s), hassoc.trans ?_, trans_mem h₂ (trans_mem hr'Y hs)⟩
       exact (Path.Homotopic.refl q).hcomp (hr'.hcomp (Path.Homotopic.refl s))
@@ -101,19 +102,20 @@ private theorem IsPushed.step (hsc : IsSimplyConnectedSet X) (hL : IsPathConnect
 at each
 point of `X ∪ Y`. -/
 theorem exists_homotopic_path_of_cones (hsc : IsSimplyConnectedSet X) (hL : IsPathConnected (X ∩ Y))
-    (hcone : ∀ z ∈ X ∪ Y, IsLocalCone X Y z) {a b : (X ∪ Y : Set S)} (p : Path a b) (ha : a.1 ∈ Y)
-    (hb : b.1 ∈ Y) : ∃ q : Path a b, p.Homotopic q ∧ ∀ u, (q u).1 ∈ Y := by
+    (hcone : ∀ z ∈ X ∪ Y, IsLocalCone X Y z) {a b : (X ∪ Y : Set S)} (p : Path a b) (ha : a.val ∈ Y)
+    (hb : b.val ∈ Y) : ∃ q : Path a b, p.Homotopic q ∧ ∀ u, (q u).val ∈ Y := by
   let good : Set I → Prop := fun O => IsOpen O ∧ ∃ K : Set S, IsSimplyConnectedSet K ∧ K ⊆ X ∪ Y ∧
-    (∀ u ∈ O, (p u).1 ∈ K) ∧ ∃ z ∈ K, ∀ c ∈ K, JoinedIn (K ∩ X) c z ∨ JoinedIn (K ∩ Y) c z
-  have hcont : Continuous fun u : I => (p u).1 := by fun_prop
-  have hcover : (univ : Set I) ⊆ ⋃ O : {O : Set I // good O}, O.1 := by
+    (∀ u ∈ O, (p u).val ∈ K) ∧ ∃ z ∈ K, ∀ c ∈ K, JoinedIn (K ∩ X) c z ∨ JoinedIn (K ∩ Y) c z
+  have hcont : Continuous fun u : I => (p u).val := by fun_prop
+  have hcover : (univ : Set I) ⊆ ⋃ O : {O : Set I // good O}, O.val := by
     intro u _
-    obtain ⟨O, K, hO, hzO, hsub, hK, hsc', hzK, hj⟩ := hcone _ (p u).2
-    exact mem_iUnion.mpr ⟨⟨_, hO.preimage hcont, K, hsc', hK, fun w hw => hsub ⟨(p w).2, hw⟩, _,
+    obtain ⟨O, K, hO, hzO, hsub, hK, hsc', hzK, hj⟩ := hcone _ (p u).property
+    exact mem_iUnion.mpr ⟨⟨_, hO.preimage hcont, K, hsc', hK, fun w hw => hsub ⟨(p w).property, hw⟩,
+        _,
       hzK, hj⟩, hzO⟩
   obtain ⟨t, ht0, htmono, ⟨n₀, hn₀⟩, htO⟩ := exists_monotone_Icc_subset_open_cover_unitInterval
-    (fun O : {O : Set I // good O} => O.2.1) hcover
-  have h0Y : (p 0).1 ∈ Y := by simpa using ha
+    (fun O : {O : Set I // good O} => O.property.1) hcover
+  have h0Y : (p 0).val ∈ Y := by simpa using ha
   have key : ∀ n, IsPushed X Y (p.subpath 0 (t n)) := by
     intro n
     induction n with
@@ -124,18 +126,18 @@ theorem exists_homotopic_path_of_cones (hsc : IsSimplyConnectedSet X) (hL : IsPa
       obtain ⟨⟨O, _, K, hK, hKZ, hKO, z, hzK, hj⟩, hsub⟩ := htO n
       have hle : t n ≤ t (n + 1) := htmono (Nat.le_succ n)
       let zT : (X ∪ Y : Set S) := ⟨z, hKZ hzK⟩
-      have harm : ∀ x : (X ∪ Y : Set S), x.1 ∈ K → ∃ α : Path x zT, (∀ u, (α u).1 ∈ K) ∧
-          ((∀ u, (α u).1 ∈ X) ∨ ∀ u, (α u).1 ∈ Y) := by
+      have harm : ∀ x : (X ∪ Y : Set S), x.val ∈ K → ∃ α : Path x zT, (∀ u, (α u).val ∈ K) ∧
+          ((∀ u, (α u).val ∈ X) ∨ ∀ u, (α u).val ∈ Y) := by
         intro x hx
-        rcases hj x.1 hx with ⟨c, hc⟩ | ⟨c, hc⟩
-        · exact ⟨pathCod c x.2 zT.2 fun u => hKZ (hc u).1, fun u => (hc u).1,
+        rcases hj x.val hx with ⟨c, hc⟩ | ⟨c, hc⟩
+        · exact ⟨pathCod c x.property zT.property fun u => hKZ (hc u).1, fun u => (hc u).1,
             Or.inl fun u => (hc u).2⟩
-        · exact ⟨pathCod c x.2 zT.2 fun u => hKZ (hc u).1, fun u => (hc u).1,
+        · exact ⟨pathCod c x.property zT.property fun u => hKZ (hc u).1, fun u => (hc u).1,
             Or.inr fun u => (hc u).2⟩
-      have hpK : ∀ w ∈ Icc (t n) (t (n + 1)), (p w).1 ∈ K := fun w hw => hKO w (hsub hw)
+      have hpK : ∀ w ∈ Icc (t n) (t (n + 1)), (p w).val ∈ K := fun w hw => hKO w (hsub hw)
       obtain ⟨α, hαK, hα⟩ := harm (p (t n)) (hpK _ ⟨le_rfl, hle⟩)
       obtain ⟨β, hβK, hβ⟩ := harm (p (t (n + 1))) (hpK _ ⟨hle, le_rfl⟩)
-      have hpiece : ∀ u, ((p.subpath (t n) (t (n + 1))) u).1 ∈ K := by
+      have hpiece : ∀ u, ((p.subpath (t n) (t (n + 1))) u).val ∈ K := by
         intro u
         have : (p.subpath (t n) (t (n + 1))) u ∈ p '' uIcc (t n) (t (n + 1)) := by
           rw [← Path.range_subpath]
@@ -144,7 +146,7 @@ theorem exists_homotopic_path_of_cones (hsc : IsSimplyConnectedSet X) (hL : IsPa
         rw [uIcc_of_le hle] at hv
         rw [← hv']
         exact hpK v hv
-      have hβs : ∀ {A : Set S}, (∀ u, (β u).1 ∈ A) → ∀ u, (β.symm u).1 ∈ A := fun hA u => by
+      have hβs : ∀ {A : Set S}, (∀ u, (β u).val ∈ A) → ∀ u, (β.symm u).val ∈ A := fun hA u => by
         rw [Path.symm_apply]
         exact hA _
       have hh : (p.subpath (t n) (t (n + 1))).Homotopic (α.trans β.symm) :=
@@ -156,11 +158,11 @@ theorem exists_homotopic_path_of_cones (hsc : IsSimplyConnectedSet X) (hL : IsPa
       exact ((Path.Homotopic.refl _).hcomp hh).trans (Path.Homotopic.trans_assoc _ _ _).symm
   have hfin := key n₀
   rw [hn₀ n₀ le_rfl] at hfin
-  have h1Y : (p 1).1 ∈ Y := by simpa using hb
-  have hdone : ∃ q : Path (p 0) (p 1), (p.subpath 0 1).Homotopic q ∧ ∀ u, (q u).1 ∈ Y := by
+  have h1Y : (p 1).val ∈ Y := by simpa using hb
+  have hdone : ∃ q : Path (p 0) (p 1), (p.subpath 0 1).Homotopic q ∧ ∀ u, (q u).val ∈ Y := by
     rcases hfin with h | ⟨e, q, r, h₁, h₂, h₃⟩
     · exact h
-    · have heY : e.1 ∈ Y := by simpa using h₂ 1
+    · have heY : e.val ∈ Y := by simpa using h₂ 1
       obtain ⟨r', hr', hr'Y⟩ := flatten hsc hL r h₃ heY h1Y
       exact ⟨q.trans r', h₁.trans ((Path.Homotopic.refl q).hcomp hr'), trans_mem h₂ hr'Y⟩
   obtain ⟨q, hq, hqY⟩ := hdone

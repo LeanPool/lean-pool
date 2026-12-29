@@ -105,10 +105,10 @@ $\mathbb{R}^3$. -/
 theorem exists_homeomorph_onePoint (x : OnePoint EuclideanPlane) :
     ∃ h : OnePoint EuclideanPlane ≃ₜ OnePoint EuclideanPlane, h x = OnePoint.infty := by
   let T := onePointEquivSphereOfFinrankEq (ι := Fin 3) (V := EuclideanPlane) (by simp)
-  let v : EuclideanSpace ℝ (Fin 3) := (T x).1
-  let w : EuclideanSpace ℝ (Fin 3) := (T OnePoint.infty).1
-  have hv : ‖v‖ = 1 := mem_sphere_zero_iff_norm.mp (T x).2
-  have hw : ‖w‖ = 1 := mem_sphere_zero_iff_norm.mp (T OnePoint.infty).2
+  let v : EuclideanSpace ℝ (Fin 3) := (T x).val
+  let w : EuclideanSpace ℝ (Fin 3) := (T OnePoint.infty).val
+  have hv : ‖v‖ = 1 := mem_sphere_zero_iff_norm.mp (T x).property
+  have hw : ‖w‖ = 1 := mem_sphere_zero_iff_norm.mp (T OnePoint.infty).property
   let R := Submodule.reflection (ℝ ∙ (v - w))ᗮ
   let r : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
     R.toHomeomorph.subtype (fun y => by simp [R])

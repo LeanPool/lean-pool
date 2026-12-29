@@ -42,7 +42,7 @@ theorem oArc_subset_of_whisker [T2Space S] {X L F : Set S} {x y : S} (hX : IsClo
   by_contra hzX
   have hLc : IsClosed L := by
     obtain ⟨f, -, -⟩ := id hL
-    have h3 := isCompact_range (continuous_subtype_val.comp f.continuous)
+    have h3 := isCompact_range (continuous_subtypeVal.comp f.continuous)
     rw [range_comp, f.surjective.range_eq, image_univ, Subtype.range_coe] at h3
     exact h3.isClosed
   have hzL : z ∈ L := (hs hz).resolve_left hzX
@@ -58,14 +58,14 @@ theorem oArc_subset_of_whisker [T2Space S] {X L F : Set S} {x y : S} (hX : IsClo
     intro A e₁ e₂ hA h1 h2 hAF
     obtain ⟨f, h0, h1'⟩ := id hA
     have hp : IsPreconnected A := by
-      have h3 := isPreconnected_range (continuous_subtype_val.comp f.continuous)
+      have h3 := isPreconnected_range (continuous_subtypeVal.comp f.continuous)
       rwa [range_comp, f.surjective.range_eq, image_univ, Subtype.range_coe] at h3
     have hz' : z ∈ A := by
       rw [← h1, ← h0]
-      exact (f 0).2
+      exact (f 0).property
     have hw' : w ∈ A := by
       rw [← h2, ← h1']
-      exact (f 1).2
+      exact (f 1).property
     obtain ⟨p, hpA, hpX, hpL⟩ := isPreconnected_closed_iff.mp hp X L hX hLc
       (hAF.trans hs) ⟨w, hw', hwX⟩ ⟨z, hz', hzL⟩
     have : p = x := hLX ⟨hpL, hpX⟩
@@ -77,7 +77,7 @@ theorem oArc_subset_of_whisker [T2Space S] {X L F : Set S} {x y : S} (hX : IsClo
   have hxL : x ∈ L := by
     obtain ⟨f, h0, -⟩ := id hL
     rw [← h0]
-    exact (f 0).2
+    exact (f 0).property
   rcases h3 with rfl | rfl
   · exact hzX hxX
   · exact hwL hxL
@@ -125,12 +125,12 @@ theorem IsScriptASet.whisker (hS : IsSurface S) [ConnectedSpace S] {G : Drawing 
   obtain ⟨h1, h2, h3, h4, -⟩ := hX
   have hLc : IsPreconnected L := by
     obtain ⟨f, -, -⟩ := id hL
-    have h3 := isPreconnected_range (continuous_subtype_val.comp f.continuous)
+    have h3 := isPreconnected_range (continuous_subtypeVal.comp f.continuous)
     rwa [range_comp, f.surjective.range_eq, image_univ, Subtype.range_coe] at h3
   have hxL : x ∈ L := by
     obtain ⟨f, h0, -⟩ := id hL
     rw [← h0]
-    exact (f 0).2
+    exact (f 0).property
   refine ⟨theorem_11_6_proof hS h1 (isSolid_of_isLineWithEnds hS hL),
     ⟨h2.1.mono subset_union_left, h2.2.union x hxX hxL hLc⟩, ?_,
     surroundsCuff_whisker hS h1 hxX hL hLX h4, hc⟩
@@ -157,7 +157,7 @@ theorem exists_whisker_line [T2Space S] {X Z : Set S} {x₀ y : S} (hX : IsClose
   have hσ0 : σ 0 = γ t := by simp [σ]
   have hσ1 : σ 1 = y := by simp [σ]
   have hmem : ∀ u ∈ Icc (0 : ℝ) 1, (1 - u) * t + u ∈ Icc (0 : ℝ) 1 := fun u hu => by
-    have h1 := t.2
+    have h1 := t.property
     constructor <;> nlinarith [hu.1, hu.2, h1.1, h1.2]
   have hjoin : JoinedIn (Z ∩ (Xᶜ ∪ {γ t})) (γ t) y := by
     refine JoinedIn.ofLine (f := σ) (by
@@ -170,7 +170,7 @@ theorem exists_whisker_line [T2Space S] {X Z : Set S} {x₀ y : S} (hX : IsClose
       have h2 : ((1 - u) * t + u) ≤ t := by
         have : ((Set.projIcc 0 1 zero_le_one ((1 - u) * t + u) : 𝕀) : ℝ) ≤ t := h1
         rwa [Set.projIcc_of_mem zero_le_one (hmem u hu)] at this
-      have h3 : (t : ℝ) ≤ (1 - u) * t + u := by nlinarith [hu.1, t.2.2]
+      have h3 : (t : ℝ) ≤ (1 - u) * t + u := by nlinarith [hu.1, t.property.2]
       have h4 : Set.projIcc 0 1 zero_le_one ((1 - u) * t + u) = t := by
         apply Subtype.ext
         rw [Set.projIcc_of_mem zero_le_one (hmem u hu)]
@@ -220,7 +220,7 @@ theorem region_subset_scriptA (hS : IsSurface S) [ConnectedSpace S] {G : Drawing
   have hyL : y ∈ L := by
     obtain ⟨f, -, h1⟩ := id hl
     rw [← h1]
-    exact (f 1).2
+    exact (f 1).property
   exact ⟨X ∪ L, hs, .inr hyL⟩
 
 end GraphMinor.GM07

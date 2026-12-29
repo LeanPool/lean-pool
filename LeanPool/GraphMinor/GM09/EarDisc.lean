@@ -120,8 +120,8 @@ private theorem exists_plane_disc {D₀ : Set SHat} (hD₀ : IsClosedDisc D₀)
     rw [hrc]
   have hrcont : ContinuousOn r (range c) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous fun y : range c => r y.1
-    have : (fun y : range c => r y.1) = hc.isEmbedding.toHomeomorph.symm := by
+    change Continuous fun y : range c => r y.val
+    have : (fun y : range c => r y.val) = hc.isEmbedding.toHomeomorph.symm := by
       funext y
       obtain ⟨_, x, rfl⟩ := y
       apply hc.isEmbedding.toHomeomorph.injective
@@ -156,9 +156,9 @@ private theorem sphere_disc_image {D : Set EuclideanPlane} (hD : IsClosedDisc D)
   have hrcont : ContinuousOn r (c '' D) := by
     have h : ContinuousOn c D := hc.continuous.continuousOn
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous fun y : c '' D => r y.1
-    have hmap : (fun y : c '' D => r y.1) = fun y => (hc.isEmbedding.toHomeomorph.symm
-        ⟨y.1, image_subset_range c D y.2⟩ : EuclideanPlane) := by
+    change Continuous fun y : c '' D => r y.val
+    have hmap : (fun y : c '' D => r y.val) = fun y => (hc.isEmbedding.toHomeomorph.symm
+        ⟨y.val, image_subset_range c D y.property⟩ : EuclideanPlane) := by
       funext y
       obtain ⟨_, x, -, rfl⟩ := y
       rw [hrc]

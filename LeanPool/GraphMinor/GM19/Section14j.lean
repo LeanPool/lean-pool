@@ -32,19 +32,19 @@ theorem local_congr_of_open {A B O : Set R} (hO : IsOpen O) (h : A ∩ O = B ∩
   (hxA : x ∈ A) (hxB : x ∈ B) (hxO : x ∈ O) :
     (IsInteriorPoint (⟨x, hxA⟩ : ↥A) ↔ IsInteriorPoint (⟨x, hxB⟩ : ↥B)) ∧ (IsManifoldPoint
       (⟨x, hxA⟩ : ↥A) ↔ IsManifoldPoint (⟨x, hxB⟩ : ↥B)) := by
-  have hOA : IsOpen (Subtype.val ⁻¹' O : Set ↥A) := hO.preimage continuous_subtype_val
-  have hOB : IsOpen (Subtype.val ⁻¹' O : Set ↥B) := hO.preimage continuous_subtype_val
-  have hab : ∀ z : (Subtype.val ⁻¹' O : Set ↥A), z.1.1 ∈ B := fun z ↦ by
-    have : z.1.1 ∈ A ∩ O := ⟨z.1.2, z.2⟩
+  have hOA : IsOpen (Subtype.val ⁻¹' O : Set ↥A) := hO.preimage continuous_subtypeVal
+  have hOB : IsOpen (Subtype.val ⁻¹' O : Set ↥B) := hO.preimage continuous_subtypeVal
+  have hab : ∀ z : (Subtype.val ⁻¹' O : Set ↥A), z.val.val ∈ B := fun z ↦ by
+    have : z.val.val ∈ A ∩ O := ⟨z.val.property, z.property⟩
     rw [h] at this
     exact this.1
-  have hba : ∀ z : (Subtype.val ⁻¹' O : Set ↥B), z.1.1 ∈ A := fun z ↦ by
-    have : z.1.1 ∈ B ∩ O := ⟨z.1.2, z.2⟩
+  have hba : ∀ z : (Subtype.val ⁻¹' O : Set ↥B), z.val.val ∈ A := fun z ↦ by
+    have : z.val.val ∈ B ∩ O := ⟨z.val.property, z.property⟩
     rw [← h] at this
     exact this.1
   let φ : (Subtype.val ⁻¹' O : Set ↥A) ≃ₜ (Subtype.val ⁻¹' O : Set ↥B) :=
-    { toFun := fun z ↦ ⟨⟨z.1.1, hab z⟩, z.2⟩
-      invFun := fun z ↦ ⟨⟨z.1.1, hba z⟩, z.2⟩
+    { toFun := fun z ↦ ⟨⟨z.val.val, hab z⟩, z.property⟩
+      invFun := fun z ↦ ⟨⟨z.val.val, hba z⟩, z.property⟩
       left_inv := fun z ↦ rfl
       right_inv := fun z ↦ rfl
       continuous_toFun := by fun_prop
@@ -54,13 +54,13 @@ theorem local_congr_of_open {A B O : Set R} (hO : IsOpen O) (h : A ∩ O = B ∩
   have hφ : φ a = b := rfl
   have hφ' : φ.symm b = a := rfl
   constructor
-  · rw [show (⟨x, hxA⟩ : ↥A) = a.1 from rfl, show (⟨x, hxB⟩ : ↥B) = b.1 from rfl,
+  · rw [show (⟨x, hxA⟩ : ↥A) = a.val from rfl, show (⟨x, hxB⟩ : ↥B) = b.val from rfl,
       ← isInteriorPoint_sub hOA, ← isInteriorPoint_sub hOB]
     refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩
     · exact hφ ▸ isInteriorPoint_of_isOpenEmbedding φ.isOpenEmbedding h'
     · exact hφ' ▸ isInteriorPoint_of_isOpenEmbedding φ.symm.isOpenEmbedding h'
-  · rw [show (⟨x, hxA⟩ : ↥A) = a.1 from rfl, show (⟨x, hxB⟩ : ↥B) = b.1 from rfl]
-    rw [show a.1 = Subtype.val a from rfl, show b.1 = Subtype.val b from rfl,
+  · rw [show (⟨x, hxA⟩ : ↥A) = a.val from rfl, show (⟨x, hxB⟩ : ↥B) = b.val from rfl]
+    rw [show a.val = Subtype.val a from rfl, show b.val = Subtype.val b from rfl,
       isManifoldPoint_iff_of_isOpenEmbedding hOA.isOpenEmbedding_subtypeVal,
       isManifoldPoint_iff_of_isOpenEmbedding hOB.isOpenEmbedding_subtypeVal]
     refine ⟨fun h' ↦ ?_, fun h' ↦ ?_⟩
@@ -97,25 +97,25 @@ theorem remove_discs [ConnectedSpace R] (hR : IsSurface R) {ℱ : Set (Set R)} (
       by_cases he : E' = E
       · exact h₁ (he ▸ hy)
       · exact h₂ (mem_biUnion (show E' ∈ ℱ \ {E} from ⟨hE', he⟩) hy.1)
-  have hbdcase : ∀ {E : Set R} (hE : E ∈ ℱ) (x : ↥X), x.1 ∈ discBd E → IsManifoldPoint x
+  have hbdcase : ∀ {E : Set R} (hE : E ∈ ℱ) (x : ↥X), x.val ∈ discBd E → IsManifoldPoint x
     ∧ x ∈ bd ↥X := by
     intro E hE x hxb
     obtain ⟨-, hsurf, hbd⟩ := remove_disc hR (hd E hE) (hint E hE)
-    have hxE : x.1 ∈ (discInt E)ᶜ := fun h' ↦ h'.2 hxb
-    have hxO : x.1 ∈ (⋃ E' ∈ ℱ \ {E}, E')ᶜ := by
+    have hxE : x.val ∈ (discInt E)ᶜ := fun h' ↦ h'.2 hxb
+    have hxO : x.val ∈ (⋃ E' ∈ ℱ \ {E}, E')ᶜ := by
       intro h'
       obtain ⟨E', hE', hy⟩ := mem_iUnion₂.mp h'
       exact disjoint_left.mp (hdis hE'.1 hE hE'.2) hy (Surface.discBd_subset _ hxb)
-    obtain ⟨h₁, h₂⟩ := local_congr_of_open (hrest hE) (hagree hE) x.2 hxE hxO
+    obtain ⟨h₁, h₂⟩ := local_congr_of_open (hrest hE) (hagree hE) x.property hxE hxO
     refine ⟨h₂.mpr (hsurf.2.2 _), fun h' ↦ ?_⟩
-    have hm : (⟨x.1, hxE⟩ : ↥(discInt E)ᶜ) ∈ bd ↥(discInt E)ᶜ := by
+    have hm : (⟨x.val, hxE⟩ : ↥(discInt E)ᶜ) ∈ bd ↥(discInt E)ᶜ := by
       rw [hbd]
       exact .inr hxb
     exact hm (h₁.mp h')
-  have hoff : ∀ x : ↥X, (∀ E ∈ ℱ, x.1 ∉ discBd E) → x.1 ∈ (⋃ E ∈ ℱ, E)ᶜ := by
+  have hoff : ∀ x : ↥X, (∀ E ∈ ℱ, x.val ∉ discBd E) → x.val ∈ (⋃ E ∈ ℱ, E)ᶜ := by
     intro x hx h'
     obtain ⟨E, hE, hy⟩ := mem_iUnion₂.mp h'
-    exact x.2 (mem_biUnion hE ⟨hy, hx E hE⟩)
+    exact x.property (mem_biUnion hE ⟨hy, hx E hE⟩)
   have hsubO : (⋃ E ∈ ℱ, E)ᶜ ⊆ X := by
     intro y hy h'
     obtain ⟨E, hE, hz⟩ := mem_iUnion₂.mp h'
@@ -124,14 +124,14 @@ theorem remove_discs [ConnectedSpace R] (hR : IsSurface R) {ℱ : Set (Set R)} (
     hE).isClosed).isOpen_compl
   have hsurf : IsSurface ↥X := by
     refine ⟨hcS, inferInstance, fun x ↦ ?_⟩
-    by_cases hx : ∃ E ∈ ℱ, x.1 ∈ discBd E
+    by_cases hx : ∃ E ∈ ℱ, x.val ∈ discBd E
     · obtain ⟨E, hE, hb⟩ := hx
       exact (hbdcase hE x hb).1
     · push Not at hx
       exact (sub_open_iff hOo hsubO (hoff x hx)).2 (hman _)
   refine ⟨hcl, hsurf, ?_, ?_⟩
   · ext x
-    by_cases hx : ∃ E ∈ ℱ, x.1 ∈ discBd E
+    by_cases hx : ∃ E ∈ ℱ, x.val ∈ discBd E
     · obtain ⟨E, hE, hb⟩ := hx
       exact ⟨fun _ ↦ .inr (mem_biUnion hE hb), fun _ ↦ (hbdcase hE x hb).2⟩
     · push Not at hx
@@ -215,6 +215,6 @@ theorem remove_discs [ConnectedSpace R] (hR : IsSurface R) {ℱ : Set (Set R)} (
         obtain ⟨y⟩ := (inferInstance : Nonempty R)
         exact ⟨⟨y, by simp [hX]⟩⟩
     obtain ⟨y⟩ := hne
-    exact Subtype.connectedSpace ⟨⟨y.1, y.2⟩, hprec⟩
+    exact Subtype.connectedSpace ⟨⟨y.val, y.property⟩, hprec⟩
 
 end GraphMinor.GM19

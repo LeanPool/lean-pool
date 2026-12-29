@@ -1041,7 +1041,7 @@ private lemma isTruer_of_le_of_lt {α : Type u} {β : Type v} {G : Hypergraph α
   refine ⟨⟨m, hm6⟩, fun i hi => ?_, hm_lt⟩
   apply le_antisymm (hle i)
   by_contra hlt
-  exact Nat.find_min hex_nat hi ⟨i.2, lt_of_not_ge hlt⟩
+  exact Nat.find_min hex_nat hi ⟨i.isLt, lt_of_not_ge hlt⟩
 
 open Classical in
 private noncomputable abbrev replaced_cuff_disc_portrayal
@@ -1399,12 +1399,12 @@ private theorem disc_has_no_internal_cells_or_new_nodes_of_count_eq
     (hc'_bd : ((Δ \ {n₁, n₂}) ∩ bd S).Nonempty)
     (hN'_eq : Γ'.N = Γ.N \ Δ ∪ {n₁, n₂})
     (hdisj_I : Disjoint {c ∈ Γ.C | c ⊆ Δ} {c ∈ Γ.C | c ⊆ Δᶜ})
-    (hsub : ∀ i : Fin 6, i.1 < 4 →
-      {c ∈ Γ'.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.1} ⊆
-        {c ∈ Γ.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.1})
-    (hcells : ∀ i : Fin 6, i.1 < 4 →
-      {c ∈ Γ'.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.1}.ncard =
-        {c ∈ Γ.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.1}.ncard)
+    (hsub : ∀ i : Fin 6, i.val < 4 →
+      {c ∈ Γ'.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.val} ⊆
+        {c ∈ Γ.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.val})
+    (hcells : ∀ i : Fin 6, i.val < 4 →
+      {c ∈ Γ'.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.val}.ncard =
+        {c ∈ Γ.C | ¬(c ∩ bd S).Nonempty ∧ (tilde c).ncard = 3 - i.val}.ncard)
     (hint_nodes : (Γ'.N \ bd S).ncard = (Γ.N \ bd S).ncard)
     (hbd_nodes : (Γ'.N ∩ bd S).ncard = (Γ.N ∩ bd S).ncard)
     (hN'_sub : Γ'.N ⊆ Γ.N) :
@@ -1414,10 +1414,10 @@ private theorem disc_has_no_internal_cells_or_new_nodes_of_count_eq
     by_contra hint
     have hcard_le := Γ.ncard_tilde_cell_le hc
     let i : Fin 6 := ⟨3 - (tilde c).ncard, by omega⟩
-    have hi : i.1 < 4 := by dsimp [i]; omega
+    have hi : i.val < 4 := by dsimp [i]; omega
     have hEq := eq_of_subset_of_ncard_le (hsub i hi) (hcells i hi).ge
       (Γ.finite_cells.subset fun _ h => h.1)
-    have hc_rhs : c ∈ {d ∈ Γ.C | ¬(d ∩ bd S).Nonempty ∧ (tilde d).ncard = 3 - i.1} :=
+    have hc_rhs : c ∈ {d ∈ Γ.C | ¬(d ∩ bd S).Nonempty ∧ (tilde d).ncard = 3 - i.val} :=
       ⟨hc, hint, by dsimp [i]; omega⟩
     have hc' := hEq.symm ▸ hc_rhs
     have hne : c ≠ Δ \ {n₁, n₂} := fun h => hint (h ▸ hc'_bd)
@@ -1702,9 +1702,9 @@ theorem theorem_7_4_proof
     exact hwarpAt_eq Θ' hΘ'
   refine ⟨π', hπ'_central, hπ'_resembles, ?_⟩
   -- Compare `π'.truth` and `π.truth`.
-  have htruth_sub_lt4 : ∀ i : Fin 6, i.1 < 4 →
-      {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1} ⊆
-      {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1} := by
+  have htruth_sub_lt4 : ∀ i : Fin 6, i.val < 4 →
+      {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} ⊆
+      {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} := by
     intro i _ c ⟨hc_mem, hint, hcard_c⟩
     have hne_c : c ≠ c' := fun h => hint (h ▸ hc'_bd)
     exact ⟨((hC' ▸ hc_mem).resolve_left hne_c).1, hint, hcard_c⟩

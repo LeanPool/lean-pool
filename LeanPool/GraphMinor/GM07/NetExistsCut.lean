@@ -61,7 +61,7 @@ abbrev NetArc {κ : Type*} (inner : κ → Prop) := {x : κ × Bool // x.2 = tru
 
 /-- The lift with index `x`. -/
 def netL {κ Y : Type*} {inner : κ → Prop} (ξ η : κ → ℝ → Y) (x : NetArc inner) (u : ℝ) : Y
-  := if x.1.2 then ξ x.1.1 u else η x.1.1 u
+  := if x.val.2 then ξ x.val.1 u else η x.val.1 u
 
 section cut
 
@@ -69,7 +69,7 @@ variable {S Y κ : Type*} [TopologicalSpace S] [TopologicalSpace Y] {a : κ → 
   → Prop} {ψ : Y → S} {ξ η : κ → ℝ → Y}
 
 theorem IsNetCut.ψ_netL (h : IsNetCut a inner ψ ξ η) (x : NetArc inner) {u : ℝ} (hu : u ∈ Icc
-  (0 : ℝ) 1) : ψ (netL ξ η x u) = a x.1.1 u := by
+  (0 : ℝ) 1) : ψ (netL ξ η x u) = a x.val.1 u := by
   obtain ⟨⟨k, _ | _⟩, hx⟩ := x
   · exact h.hη k u hu
   · exact h.hξ k u hu
@@ -83,13 +83,13 @@ theorem IsNetCut.isArcFamily (h : IsNetCut a inner ψ ξ η) : IsArcFamily (netL
     · exact h.cη k
     · exact h.cξ k
   · intro x u hu v hv he
-    refine h.inj x.1.1 hu hv ?_
+    refine h.inj x.val.1 hu hv ?_
     rw [← h.ψ_netL x ⟨hu.1.le, hu.2.le⟩, ← h.ψ_netL x ⟨hv.1.le, hv.2.le⟩, he]
   · rintro ⟨⟨k, _ | _⟩, hx⟩ u hu
     · exact h.bdη k u hu
     · exact h.bdξ k u hu
   · intro x y hne u hu v hv he
-    have h2 : a x.1.1 u = a y.1.1 v := by
+    have h2 : a x.val.1 u = a y.val.1 v := by
       rw [← h.ψ_netL x ⟨hu.1.le, hu.2.le⟩, ← h.ψ_netL y ⟨hv.1.le, hv.2.le⟩, he]
     obtain ⟨⟨k, b⟩, hx⟩ := x
     obtain ⟨⟨k', b'⟩, hy⟩ := y
@@ -110,9 +110,9 @@ theorem IsNetCut.isArcFamily (h : IsNetCut a inner ψ ξ η) : IsArcFamily (netL
         rcases hv with rfl | rfl
         · exact h0
         · exact h1
-      have h2 : a x.1.1 u = a y.1.1 v := by
+      have h2 : a x.val.1 u = a y.val.1 v := by
         rw [← h.ψ_netL x ⟨hu.1.le, hu.2.le⟩, ← h.ψ_netL y hv', he]
-      by_cases hk : x.1.1 = y.1.1
+      by_cases hk : x.val.1 = y.val.1
       · rw [← hk] at h2
         rcases hv with rfl | rfl
         · exact (h.self _ u hu).1 h2
@@ -184,7 +184,7 @@ theorem exists_comp_reps {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) (y
   have hfin : Finite (ConnectedComponents Y) := by
     obtain ⟨T, hT⟩ := isCompact_univ.elim_finite_subcover (fun x : Y ↦ connectedComponent x)
       (fun x ↦ isOpen_connectedComponent) (fun x _ ↦ mem_iUnion.mpr ⟨x, mem_connectedComponent⟩)
-    refine Finite.of_surjective (fun t : T ↦ (ConnectedComponents.mk t.1 : ConnectedComponents Y))
+    refine Finite.of_surjective (fun t : T ↦ (ConnectedComponents.mk t.val : ConnectedComponents Y))
       fun c ↦ ?_
     obtain ⟨z, rfl⟩ := ConnectedComponents.surjective_coe c
     obtain ⟨t, ht, hzt⟩ := mem_iUnion₂.mp (hT (mem_univ z))
@@ -196,12 +196,12 @@ theorem exists_comp_reps {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) (y
   have hmk : ∀ j (h : j < r), ConnectedComponents.mk (rep j) = e.symm ⟨j, h⟩ := fun j h => by
     simp only [hrep, dite_eq_left h]
     exact Function.surjInv_eq hsurj _
-  refine ⟨r, rep, (e (ConnectedComponents.mk y₀)).2.pos, fun i j hi hj hij => ?_, fun y => ?_⟩
+  refine ⟨r, rep, (e (ConnectedComponents.mk y₀)).isLt.pos, fun i j hi hj hij => ?_, fun y => ?_⟩
   · refine connectedComponent_disjoint fun he => hij ?_
     have h1 := ConnectedComponents.coe_eq_coe.mpr he
     rw [hmk i hi, hmk j hj] at h1
     simpa using e.symm.injective h1
-  · have hj := (e (ConnectedComponents.mk y)).2
+  · have hj := (e (ConnectedComponents.mk y)).isLt
     refine ⟨_, hj, ?_⟩
     have h1 := hmk _ hj
     rw [Equiv.symm_apply_apply] at h1
@@ -238,12 +238,13 @@ theorem exists_comp_word (hY : IsSurface Y) (hfam : IsArcFamily ℓ) {C : Set Y}
       g '' Dsk (sW w) = C ∧ (∀ a ∈ Dsk (sW w), ∀ b ∈ Dsk (sW w), g a = g b ↔ PRel (sW w) a b) ∧
       ∀ α, ℓ α 0 ∈ C → ∃ k σ, cnt w k = 1 ∧ SideVal (sW w) g k (fun u => ℓ α (ofs σ u)) := by
   classical
-  have hsub : ∀ α : {α // ℓ α 0 ∈ C}, ∀ u ∈ Icc (0 : ℝ) 1, ℓ α.1 u ∈ C := fun α u hu => by
-    have h1 : IsPreconnected (ℓ α.1 '' Icc 0 1) := isPreconnected_Icc.image _ (hfam.cont α.1)
-    exact h1.subset_isClopen hC ⟨_, ⟨0, by simp, rfl⟩, α.2⟩ ⟨u, hu, rfl⟩
-  set ℓ' : {α // ℓ α 0 ∈ C} → ℝ → C := fun α u => if h : ℓ α.1 u ∈ C then ⟨_, h⟩ else ⟨_, α.2⟩ with
+  have hsub : ∀ α : {α // ℓ α 0 ∈ C}, ∀ u ∈ Icc (0 : ℝ) 1, ℓ α.val u ∈ C := fun α u hu => by
+    have h1 : IsPreconnected (ℓ α.val '' Icc 0 1) := isPreconnected_Icc.image _ (hfam.cont α.val)
+    exact h1.subset_isClopen hC ⟨_, ⟨0, by simp, rfl⟩, α.property⟩ ⟨u, hu, rfl⟩
+  set ℓ' : {α // ℓ α 0 ∈ C} → ℝ → C := fun α u => if h : ℓ α.val u ∈ C then ⟨_, h⟩ else ⟨_,
+      α.property⟩ with
     hℓ'
-  have hval : ∀ α, ∀ u ∈ Icc (0 : ℝ) 1, (ℓ' α u).1 = ℓ α.1 u := fun α u hu => by
+  have hval : ∀ α, ∀ u ∈ Icc (0 : ℝ) 1, (ℓ' α u).val = ℓ α.val u := fun α u hu => by
     simp only [hℓ', dite_eq_left (hsub α u hu)]
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
@@ -252,21 +253,21 @@ theorem exists_comp_word (hY : IsSurface Y) (hfam : IsArcFamily ℓ) {C : Set Y}
     refine ⟨fun α => ?_, fun α u hu v hv he => ?_, fun α u hu => ?_, fun α β hne u hu v hv he
       => ?_, fun α β u hu => ⟨fun he => ?_, fun he => ?_⟩, fun x hx => ?_⟩
     · rw [IsEmbedding.subtypeVal.isInducing.continuousOn_iff]
-      exact (hfam.cont α.1).congr fun u hu => hval α u hu
-    · refine hfam.inj α.1 hu hv ?_
+      exact (hfam.cont α.val).congr fun u hu => hval α u hu
+    · refine hfam.inj α.val hu hv ?_
       rw [← hval α u (hIoo hu), ← hval α v (hIoo hv), he]
     · rw [mem_bd_sub hC.isOpen, hval α u hu]
       exact hfam.mem _ _ hu
-    · refine hfam.disj α.1 β.1 (fun h => hne (Subtype.ext h)) u hu v hv ?_
+    · refine hfam.disj α.val β.val (fun h => hne (Subtype.ext h)) u hu v hv ?_
       rw [← hval α u (hIoo hu), ← hval β v (hIoo hv), he]
-    · refine (hfam.off α.1 β.1 u hu).1 ?_
+    · refine (hfam.off α.val β.val u hu).1 ?_
       rw [← hval α u (hIoo hu), ← hval β 0 h0, he]
-    · refine (hfam.off α.1 β.1 u hu).2 ?_
+    · refine (hfam.off α.val β.val u hu).2 ?_
       rw [← hval α u (hIoo hu), ← hval β 1 h1, he]
-    · obtain ⟨α, u, hu, he⟩ := hfam.cover x.1 ((mem_bd_sub hC.isOpen).mp hx)
+    · obtain ⟨α, u, hu, he⟩ := hfam.cover x.val ((mem_bd_sub hC.isOpen).mp hx)
       have hm : ℓ α 0 ∈ C := by
         have h2 : IsPreconnected (ℓ α '' Icc 0 1) := isPreconnected_Icc.image _ (hfam.cont α)
-        exact h2.subset_isClopen hC ⟨x.1, ⟨u, hu, he.symm⟩, x.2⟩ ⟨0, h0, rfl⟩
+        exact h2.subset_isClopen hC ⟨x.val, ⟨u, hu, he.symm⟩, x.property⟩ ⟨0, h0, rfl⟩
       exact ⟨⟨α, hm⟩, u, hu, Subtype.ext (by rw [hval ⟨α, hm⟩ u hu, he])⟩
   have : ConnectedSpace C := isConnected_iff_connectedSpace.mp hconn
   obtain ⟨w', g', h2, h3, h4, h5⟩ := exists_hole_word (isSurface_sub hY hC) hfam'
@@ -281,7 +282,7 @@ theorem exists_comp_word (hY : IsSurface Y) (hfam : IsArcFamily ℓ) {C : Set Y}
     rfl
   have hlen : w.length = w'.length := by simp [hw]
   refine ⟨w, Subtype.val ∘ g', by omega, fun c => ?_, fun l hl => ?_,
-    continuous_subtype_val.comp_continuousOn h4'.1, ?_, fun a ha b hb => ?_, fun α hα => ?_⟩
+    continuous_subtypeVal.comp_continuousOn h4'.1, ?_, fun a ha b hb => ?_, fun α hα => ?_⟩
   · by_cases hc : ∃ k, Nat.pair M k = c
     · obtain ⟨k, rfl⟩ := hc
       rw [hw, cnt_map_inj hr]
@@ -350,7 +351,7 @@ private theorem matching_word_side_labels
     (idx : κ → ℕ)
     (idxinj : ∀ (k k' : κ), idx k = idx k' → k = k')
     (K : NetArc inner → ℕ)
-    (hK : K = fun α => 2 * idx α.1.1)
+    (hK : K = fun α => 2 * idx α.val.1)
     (R : ℕ → ℕ × Bool)
     (hRlb : ∀ (α : NetArc inner), R (lb α) = (K α, σ α))
     (hRo : ∀ (k : ℕ), (∀ (α : NetArc inner), lb α ≠ k) → R k = (2 * k + 1, true))
@@ -367,7 +368,7 @@ private theorem matching_word_side_labels
     rw [hRlb, hRlb] at h4 ⊢
     simp only [netFl_true]
     rw [hGval α t ht, hGval β t ht, h.ψ_netL α ht, h.ψ_netL β ht]
-    have h7 : α.1.1 = β.1.1 := idxinj _ _ (by simpa [hK] using h4)
+    have h7 : α.val.1 = β.val.1 := idxinj _ _ (by simpa [hK] using h4)
     rw [h7]
   · rw [hRlb, hRo _ h6] at h4
     simp only [hK] at h4
@@ -401,7 +402,7 @@ private theorem cut_lift_fiber_equivalence
     (lbinj : ∀ (α β : NetArc inner), lb α = lb β → α = β)
     (idx : κ → ℕ)
     (R : ℕ → ℕ × Bool)
-    (hnet : ∀ (α : NetArc inner), (netW R W (s α))[pos α]? = some (2 * idx α.1.1, σ α))
+    (hnet : ∀ (α : NetArc inner), (netW R W (s α))[pos α]? = some (2 * idx α.val.1, σ α))
     (hGval : ∀ (α : NetArc inner), ∀ u ∈ Icc 0 1, G (s α, sdPt (W (s α)).length (pos α) (σ α) u) =
       netL ξ η α u) :
     ∀ (y y' : Y), ψ y = ψ y' → Relation.EqvGen (fun u v => u = v ∨ ∃ a b, G a = u ∧ G b = v ∧ Stp
@@ -443,7 +444,7 @@ private theorem relabeled_word_count_bound
     (idx : κ → ℕ)
     (idxinj : ∀ (k k' : κ), idx k = idx k' → k = k')
     (K : NetArc inner → ℕ)
-    (hK : K = fun α => 2 * idx α.1.1)
+    (hK : K = fun α => 2 * idx α.val.1)
     (R : ℕ → ℕ × Bool)
     (W₁ : ℕ → List Letter)
     (L : ℕ → ℕ)
@@ -530,7 +531,7 @@ private theorem relabeled_word_boundary_arcs
     (hWs : ∀ (α : NetArc inner), (W (s α))[pos α]? = some (lb α, true))
     (idx : κ → ℕ)
     (K : NetArc inner → ℕ)
-    (hK : K = fun α => 2 * idx α.1.1)
+    (hK : K = fun α => 2 * idx α.val.1)
     (R : ℕ → ℕ × Bool)
     (W₁ : ℕ → List Letter)
     (hW₁ : W₁ = netW R W)
@@ -542,7 +543,7 @@ private theorem relabeled_word_boundary_arcs
   intro b hb hbB
   rw [hW₁, dsk_netW] at hb
   obtain ⟨k, hi, u, hu, he⟩ := hB _ hbB
-  obtain ⟨α, h1, h2⟩ : ∃ α : NetArc inner, α.1.1 = k ∧ G b = netL ξ η α u := by
+  obtain ⟨α, h1, h2⟩ : ∃ α : NetArc inner, α.val.1 = k ∧ G b = netL ξ η α u := by
     rcases h.over_interior hu (y := G b) he with h3 | h3
     · exact ⟨⟨(k, true), .inl rfl⟩, rfl, h3⟩
     · exact ⟨⟨(k, false), .inr hi⟩, rfl, h3⟩
@@ -658,9 +659,9 @@ theorem exists_off_word_of_cut {S Y : Type u} {κ : Type*} [TopologicalSpace S] 
     rw [h1, h2] at h4
     exact hfam.disj α β hne' _ (ofs_mem_Ioo _ hhalf) _ (ofs_mem_Ioo _ hhalf) (h3.symm.trans h4)
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin κ
-  set idx : κ → ℕ := fun k => (e k).1 with hidx
+  set idx : κ → ℕ := fun k => (e k).val with hidx
   have idxinj : ∀ k k', idx k = idx k' → k = k' := fun k k' he => e.injective (Fin.ext he)
-  set K : NetArc inner → ℕ := fun α => 2 * idx α.1.1 with hK
+  set K : NetArc inner → ℕ := fun α => 2 * idx α.val.1 with hK
   set R : ℕ → ℕ × Bool := fun k => if h : ∃ α, lb α = k then (K h.choose, σ h.choose) else
     (2 * k + 1, true) with hR
   have hRlb : ∀ α, R (lb α) = (K α, σ α) := fun α => by

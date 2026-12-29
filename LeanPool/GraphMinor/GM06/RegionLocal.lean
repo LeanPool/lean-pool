@@ -97,15 +97,15 @@ theorem closure_sdiff_bd_eq {S : Type u} [TopologicalSpace S]
   have hopen_sub : IsOpen (e ⁻¹' (V ∩ r)) := (hV.inter hr).preimage e.continuous
   rw [isOpen_induced_iff] at hopen_sub
   rcases hopen_sub with ⟨W, hW, hWeq⟩
-  have hqW : (e.symm q).1 ∈ W := by
+  have hqW : (e.symm q).val ∈ W := by
     have hmem : e.symm q ∈ Subtype.val ⁻¹' W := by
       rw [hWeq]
       simp [hqV, hqr]
     exact hmem
-  have hcl : (e.symm q).1 ∈ closure (OpenUnitDisc : Set EuclideanPlane) := by
+  have hcl : (e.symm q).val ∈ closure (OpenUnitDisc : Set EuclideanPlane) := by
     rw [show closure (OpenUnitDisc : Set EuclideanPlane) = ClosedUnitDisc from
       closure_ball (0 : EuclideanPlane) one_ne_zero]
-    exact (e.symm q).2
+    exact (e.symm q).property
   obtain ⟨y, hyW, hyO⟩ := _root_.mem_closure_iff.mp hcl W hW hqW
   let y_disc : ClosedUnitDisc := ⟨y, Metric.ball_subset_closedBall hyO⟩
   have hy_pre : y_disc ∈ e ⁻¹' (V ∩ r) := by
@@ -135,8 +135,8 @@ theorem exists_curve_of_half_nbhd {S : Type u} [TopologicalSpace S]
   have hbd := disc_boundary Δ φ
   rw [hbd] at hp
   rcases hp with ⟨c, hc, rfl⟩
-  let f : ClosedUnitDisc → S := fun x => (φ x).1
-  have hf : Continuous f := continuous_subtype_val.comp φ.continuous
+  let f : ClosedUnitDisc → S := fun x => (φ x).val
+  have hf : Continuous f := continuous_subtypeVal.comp φ.continuous
   have hfinj : Function.Injective f := fun x y h => φ.injective (Subtype.ext h)
   have hopen : IsOpen {x : ClosedUnitDisc | f x ∈ W} := hW.preimage hf
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hopen c hpW
@@ -147,8 +147,8 @@ theorem exists_curve_of_half_nbhd {S : Type u} [TopologicalSpace S]
   have hc_norm : ‖(c : EuclideanPlane)‖ = 1 := by simpa [UnitCircle] using hc
   have hg_mem : ∀ t : I, (1 - ε * (t : ℝ)) • (c : EuclideanPlane) ∈ ClosedUnitDisc := by
     intro t
-    have ht0 : 0 ≤ (t : ℝ) := t.2.1
-    have ht1 : (t : ℝ) ≤ 1 := t.2.2
+    have ht0 : 0 ≤ (t : ℝ) := t.property.1
+    have ht1 : (t : ℝ) ≤ 1 := t.property.2
     have h1 : 0 ≤ 1 - ε * (t : ℝ) := by nlinarith
     have h2 : 1 - ε * (t : ℝ) ≤ 1 := by nlinarith
     simp only [ClosedUnitDisc, Metric.mem_closedBall, dist_zero_right, norm_smul,
@@ -164,15 +164,15 @@ theorem exists_curve_of_half_nbhd {S : Type u} [TopologicalSpace S]
     ext
     simp [g]
   · intro t ht
-    refine hsub ⟨⟨?_, (φ (g t)).2⟩, ?_⟩
+    refine hsub ⟨⟨?_, (φ (g t)).property⟩, ?_⟩
     · apply hball
       change dist ((1 - ε * (t : ℝ)) • (c : EuclideanPlane)) (c : EuclideanPlane) < δ
       have hdiff : (1 - ε * (t : ℝ)) • (c : EuclideanPlane) - (c : EuclideanPlane) =
           (- (ε * (t : ℝ))) • (c : EuclideanPlane) := by
         rw [sub_smul, one_smul, sub_sub_cancel_left, neg_smul]
       rw [dist_eq_norm, hdiff, norm_smul, Real.norm_eq_abs, hc_norm, mul_one]
-      have ht0 : 0 ≤ (t : ℝ) := t.2.1
-      have ht1 : (t : ℝ) ≤ 1 := t.2.2
+      have ht0 : 0 ≤ (t : ℝ) := t.property.1
+      have ht1 : (t : ℝ) ≤ 1 := t.property.2
       have hnonneg : 0 ≤ ε * (t : ℝ) := mul_nonneg hε_pos.le ht0
       rw [abs_neg, abs_of_nonneg hnonneg]
       nlinarith
@@ -181,7 +181,7 @@ theorem exists_curve_of_half_nbhd {S : Type u} [TopologicalSpace S]
       have heq : y = g t := hfinj hy_eq
       have hy_norm : ‖(y : EuclideanPlane)‖ = 1 := by simpa [UnitCircle] using hy
       rw [heq] at hy_norm
-      have ht1 : (t : ℝ) ≤ 1 := t.2.2
+      have ht1 : (t : ℝ) ≤ 1 := t.property.2
       have hpos : 0 ≤ 1 - ε * (t : ℝ) := by nlinarith
       have h_gt_norm : ‖(g t : EuclideanPlane)‖ = 1 - ε * (t : ℝ) := by
         simp [g, norm_smul, Real.norm_eq_abs, abs_of_nonneg hpos, hc_norm]
@@ -215,8 +215,8 @@ private theorem exists_round_closedDisc {c : EuclideanPlane} {O : Set EuclideanP
   have hginj : Function.Injective g := by
     intro x y hxy
     exact smul_right_injective _ hρ.ne' (add_left_cancel hxy)
-  let k : ClosedUnitDisc → D := fun x => ⟨g x.1, (hgin x.1).mpr x.2⟩
-  have hk : Continuous k := Continuous.subtype_mk (hg.comp continuous_subtype_val) _
+  let k : ClosedUnitDisc → D := fun x => ⟨g x.val, (hgin x.val).mpr x.property⟩
+  have hk : Continuous k := Continuous.subtype_mk (hg.comp continuous_subtypeVal) _
   have hkinj : Function.Injective k := fun x y hxy =>
     Subtype.ext (hginj (congrArg Subtype.val hxy))
   have hksurj : Function.Surjective k := by
@@ -238,17 +238,17 @@ private theorem exists_round_closedDisc {c : EuclideanPlane} {O : Set EuclideanP
   constructor
   · rintro ⟨hqD, hqD'⟩
     obtain ⟨x, hx⟩ := E.surjective ⟨q, hqD⟩
-    have hkx : g x.1 = q := congrArg Subtype.val hx
+    have hkx : g x.val = q := congrArg Subtype.val hx
     refine ⟨x, ?_, hkx⟩
-    have hle : ‖x.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.2
-    have hne : ¬ ‖x.1‖ < 1 := fun hlt =>
-      hqD' (hkx ▸ (hgball x.1).mpr (by simpa [OpenUnitDisc] using hlt))
-    have : ‖x.1‖ = 1 := le_antisymm hle (not_lt.mp hne)
+    have hle : ‖x.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.property
+    have hne : ¬ ‖x.val‖ < 1 := fun hlt =>
+      hqD' (hkx ▸ (hgball x.val).mpr (by simpa [OpenUnitDisc] using hlt))
+    have : ‖x.val‖ = 1 := le_antisymm hle (not_lt.mp hne)
     simpa [UnitCircle] using this
   · rintro ⟨x, hx, rfl⟩
-    refine ⟨(E x).2, fun hin => ?_⟩
-    have h1 : ‖x.1‖ < 1 := by simpa [OpenUnitDisc] using (hgball x.1).mp hin
-    have h2 : ‖x.1‖ = 1 := by simpa [UnitCircle] using hx
+    refine ⟨(E x).property, fun hin => ?_⟩
+    have h1 : ‖x.val‖ < 1 := by simpa [OpenUnitDisc] using (hgball x.val).mp hin
+    have h2 : ‖x.val‖ = 1 := by simpa [UnitCircle] using hx
     linarith
 
 /-! ## 4. Truncation of Spokes in the Plane -/
@@ -286,7 +286,7 @@ private theorem isLineWithEnds_spoke_piece {sp : I → EuclideanPlane}
   have hfinj : Function.Injective f := by
     intro s t h
     have h1 := hinj h
-    have h2 : s.1 * τ.1 = t.1 * τ.1 := congrArg Subtype.val h1
+    have h2 : s.val * τ.val = t.val * τ.val := congrArg Subtype.val h1
     have hτ' : (τ : ℝ) ≠ 0 := ne_of_gt hτ
     exact Subtype.ext (mul_right_cancel₀ hτ' h2)
   have hr : range f = sp '' Icc 0 τ := by
@@ -296,12 +296,12 @@ private theorem isLineWithEnds_spoke_piece {sp : I → EuclideanPlane}
       exact ⟨t * τ, ⟨bot_le, unitInterval.mul_le_right⟩, rfl⟩
     · rintro ⟨t, ⟨-, ht⟩, rfl⟩
       have hτ' : (0 : ℝ) < τ := hτ
-      have ht' : t.1 ≤ τ.1 := ht
-      refine ⟨⟨t.1 / τ.1, div_nonneg t.2.1 hτ'.le, (div_le_one hτ').mpr ht'⟩, ?_⟩
+      have ht' : t.val ≤ τ.val := ht
+      refine ⟨⟨t.val / τ.val, div_nonneg t.property.1 hτ'.le, (div_le_one hτ').mpr ht'⟩, ?_⟩
       change sp _ = _
       congr 1
       apply Subtype.ext
-      change t.1 / τ.1 * τ.1 = t.1
+      change t.val / τ.val * τ.val = t.val
       field_simp
   have hline := GM11.isLineWithEnds_range f hfinj
   rw [hr] at hline
@@ -513,7 +513,7 @@ private theorem exists_one_spoke_connector
   have hfinj : Function.Injective f := by
     intro s t h
     have h1 := hsp_inj h
-    have h2 : s.1 * a.1 = t.1 * a.1 := congrArg Subtype.val h1
+    have h2 : s.val * a.val = t.val * a.val := congrArg Subtype.val h1
     have ha' : (a : ℝ) ≠ 0 := ne_of_gt ha0
     exact Subtype.ext (mul_right_cancel₀ ha' h2)
   have hJline : IsLine (range f) :=
@@ -526,12 +526,12 @@ private theorem exists_one_spoke_connector
       exact ⟨s * a, ⟨bot_le, unitInterval.mul_le_right⟩, rfl⟩
     · rintro ⟨t, ⟨-, ht⟩, rfl⟩
       have ha' : (0 : ℝ) < a := ha0
-      have ht' : t.1 ≤ a.1 := ht
-      refine ⟨⟨t.1 / a.1, div_nonneg t.2.1 ha'.le, (div_le_one ha').mpr ht'⟩, ?_⟩
+      have ht' : t.val ≤ a.val := ht
+      refine ⟨⟨t.val / a.val, div_nonneg t.property.1 ha'.le, (div_le_one ha').mpr ht'⟩, ?_⟩
       change sp₀ _ = _
       congr 1
       apply Subtype.ext
-      change t.1 / a.1 * a.1 = t.1
+      change t.val / a.val * a.val = t.val
       field_simp
   let M : Set EuclideanPlane := D ∩ (sp₀ '' Ici a)
   have hMcpt : IsCompact M :=
@@ -760,7 +760,7 @@ theorem exists_entry_path_of_zero_spokes
       · exact hzc (sub_eq_zero.mp h0)
     have h_in_ball : α t ∈ Metric.ball c δ := by
       have hconv := convex_ball c δ (Metric.mem_ball_self hδ) hz_ball
-        (sub_nonneg.mpr t.2.2) t.2.1 (sub_add_cancel 1 (t : ℝ))
+        (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel 1 (t : ℝ))
       exact hconv
     exact hball h_in_ball (hU_cover ⟨hxU, h_ne_c⟩)
   · intro t ht

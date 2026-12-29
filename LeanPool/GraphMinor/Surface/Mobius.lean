@@ -137,8 +137,8 @@ theorem mobG_surj (y : MobiusBand) : ∃ z : ℂ, ‖z‖ ≤ 1 ∧ mobG z = y :
   obtain ⟨⟨u, v⟩, rfl⟩ := Quotient.exists_rep y
   set s : ℝ := 1 - 2 * u with hs
   set d : ℝ := 2 * v - 1 with hd
-  have hs1 : s ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [u.2.2], by linarith [u.2.1]⟩
-  have hd1 : d ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [v.2.1], by linarith [v.2.2]⟩
+  have hs1 : s ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [u.property.2], by linarith [u.property.1]⟩
+  have hd1 : d ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [v.property.1], by linarith [v.property.2]⟩
   let w : ℂ := ⟨(s + d) / 2, (s - d) / 2⟩
   have hw : nn w ≤ 1 := by
     simp only [nn, w]

@@ -57,14 +57,14 @@ theorem IsHorn.mono {G : Graph α β} {H : Drawing S} {η : SpanEmbedding H G}
     {d : Set S → Set S → ℕ} {v : α} {θ₁ σ₁ θ₂ σ₂ : ℕ}
     {P : Fin σ₁ → Graph α β} {u : Fin σ₁ → S}
     (h : IsHorn G H η d v θ₁ σ₁ P u) (hθ : θ₂ ≤ θ₁) (hσ : σ₂ ≤ σ₁) :
-    IsHorn G H η d v θ₂ σ₂ (fun i => P ⟨i.1, by omega⟩) (fun i => u ⟨i.1, by omega⟩) := by
+    IsHorn G H η d v θ₂ σ₂ (fun i => P ⟨i.val, by omega⟩) (fun i => u ⟨i.val, by omega⟩) := by
   rcases h with ⟨hv, hu, hP, hinter_H, hinter_P, hdist⟩
-  refine ⟨hv, fun i => hu ⟨i.1, by omega⟩, fun i => hP ⟨i.1, by omega⟩,
-    fun i => hinter_H ⟨i.1, by omega⟩, ?_, ?_⟩
+  refine ⟨hv, fun i => hu ⟨i.val, by omega⟩, fun i => hP ⟨i.val, by omega⟩,
+    fun i => hinter_H ⟨i.val, by omega⟩, ?_, ?_⟩
   · intro i j hij
-    exact hinter_P ⟨i.1, by omega⟩ ⟨j.1, by omega⟩ (fun h_eq => hij (Fin.ext (Fin.mk.inj h_eq)))
+    exact hinter_P ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ (fun h_eq => hij (Fin.ext (Fin.mk.inj h_eq)))
   · intro i j hij
-    exact hθ.trans (hdist ⟨i.1, by omega⟩ ⟨j.1, by omega⟩
+    exact hθ.trans (hdist ⟨i.val, by omega⟩ ⟨j.val, by omega⟩
       (fun h_eq => hij (Fin.ext (Fin.mk.inj h_eq))))
 
 /-- Monotonicity of `IsAnimal` in strength `(θ, σ)`: an animal of strength `≥ (θ₁, σ₁)` has

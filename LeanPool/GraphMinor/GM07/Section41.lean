@@ -50,7 +50,7 @@ private theorem exists_isDualPointSet_u (C V : Set S) : ∃ U, IsDualPointSet C 
   have hne : ∀ s ∈ segmentsOf C V, s.Nonempty := fun s hs ↦ by
     obtain ⟨x, hx, rfl⟩ := hs.1
     exact ⟨x, mem_connectedComponentIn hx⟩
-  have : Nonempty S := ⟨(nonempty_iff_ne_empty.mpr hV).some⟩
+  have : Nonempty S := ⟨(ne_empty_iff_nonempty.mp hV).some⟩
   choose! pt hpt using hne
   have hsub : ∀ s ∈ segmentsOf C V, s ⊆ C \ V := fun s hs ↦ by
     obtain ⟨x, hx, rfl⟩ := hs.1
@@ -76,20 +76,20 @@ private theorem exists_isDualPointSet_u (C V : Set S) : ∃ U, IsDualPointSet C 
 theorem curvesHomotopic_of_disc (hDS : IsClosedDiscSpace S) {φ₀ φ₁ : Curve S} (h0 : φ₀ 0 = φ₁ 0)
   (h1 : φ₀ 1 = φ₁ 1) : CurvesHomotopic φ₀ φ₁ := by
   obtain ⟨e⟩ := hDS
-  let a : unitInterval → EuclideanPlane := fun x => (e.symm (φ₀ x)).1
-  let b : unitInterval → EuclideanPlane := fun x => (e.symm (φ₁ x)).1
-  have ha : Continuous a := continuous_subtype_val.comp (e.symm.continuous.comp φ₀.continuous)
-  have hb : Continuous b := continuous_subtype_val.comp (e.symm.continuous.comp φ₁.continuous)
+  let a : unitInterval → EuclideanPlane := fun x => (e.symm (φ₀ x)).val
+  let b : unitInterval → EuclideanPlane := fun x => (e.symm (φ₁ x)).val
+  have ha : Continuous a := continuous_subtypeVal.comp (e.symm.continuous.comp φ₀.continuous)
+  have hb : Continuous b := continuous_subtypeVal.comp (e.symm.continuous.comp φ₁.continuous)
   let f : unitInterval × unitInterval → EuclideanPlane := fun p => (1 - (p.2 : ℝ)) • a p.1 +
     (p.2 : ℝ) • b p.1
   have hf : Continuous f := by
     have h2 : Continuous fun p : unitInterval × unitInterval => (p.2 : ℝ)
-      := continuous_subtype_val.comp continuous_snd
+      := continuous_subtypeVal.comp continuous_snd
     exact ((continuous_const.sub h2).smul (ha.comp continuous_fst)).add (h2.smul
       (hb.comp continuous_fst))
   have hmem : ∀ p, f p ∈ ClosedUnitDisc := fun p =>
-    (convex_closedBall (0 : EuclideanPlane) 1) (e.symm (φ₀ p.1)).2 (e.symm (φ₁ p.1)).2
-      (by linarith [p.2.2.2]) p.2.2.1 (by ring)
+    (convex_closedBall (0 : EuclideanPlane) 1) (e.symm (φ₀ p.1)).property (e.symm (φ₁ p.1)).property
+      (by linarith [p.2.property.2]) p.2.property.1 (by ring)
   let g : unitInterval × unitInterval → ClosedUnitDisc := fun p => ⟨f p, hmem p⟩
   have hg : Continuous g := Continuous.subtype_mk hf _
   have hval : ∀ x (y : unitInterval), a x = b x → f (x, y) = a x := fun x y h => by
@@ -111,12 +111,12 @@ theorem curvesHomotopic_of_disc (hDS : IsClosedDiscSpace S) {φ₀ φ₁ : Curve
 
 theorem isConnected_line {F : Set S} {s t : S} (h : IsLineWithEnds F s t) : IsConnected F := by
   obtain ⟨f, -, -⟩ := h
-  have hF : F = (fun x => (f x).1) '' univ := by
+  have hF : F = (fun x => (f x).val) '' univ := by
     ext z
     simp only [image_univ, mem_range]
-    exact ⟨fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩, fun ⟨x, hx⟩ => hx ▸ (f x).2⟩
+    exact ⟨fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩, fun ⟨x, hx⟩ => hx ▸ (f x).property⟩
   rw [hF]
-  exact isConnected_univ.image _ (continuous_subtype_val.comp f.continuous).continuousOn
+  exact isConnected_univ.image _ (continuous_subtypeVal.comp f.continuous).continuousOn
 
 /-- The ends of a line do not depend on the choice of the parametrization, because only its ends
 leave it connected. -/
@@ -128,7 +128,7 @@ theorem line_end_mem {F : Set S} {s t u v : S} (h1 : IsLineWithEnds F s t)
   have hsF : s ∈ F := h1.left_mem
   have hc := GM11.IsLineWithEnds.isPreconnected_sdiff h1
   obtain ⟨g, hg0, hg1⟩ := h2
-  let B : Set F := {z | z.1 ≠ s}
+  let B : Set F := {z | z.val ≠ s}
   have hBim : Subtype.val '' B = F \ {s} := by
     ext z
     simp only [mem_image, B, mem_ofPred_eq, Subtype.exists, exists_and_right, exists_eq_right,
@@ -465,7 +465,7 @@ theorem isGFeasible_of_arcs (hS : IsSurface S) (hD : IsClosedDisc (univ : Set S)
     · by_cases h : divisionUnion Δ = ∅
       · rw [hU.1 h] at hz
         exact hz.elim
-      · exact (hU.2 (nonempty_iff_ne_empty.mpr h)).1 hz |>.1
+      · exact (hU.2 (ne_empty_iff_nonempty.mp h)).1 hz |>.1
     · exact (hUnion ▸ hz : z ∈ G.V ∩ bd S).2
   have hcross : IsCrossFree (bd S) Δ := by
     rintro ⟨_, ⟨y, hy, rfl⟩, _, ⟨y', hy', rfl⟩, hne, a, ha, c, hc, b, hb, d, hd, hcr⟩

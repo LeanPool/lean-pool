@@ -62,12 +62,12 @@ theorem isPairing_verts_finite (hfin : (h.border n₁).Finite) (hfin' : (h.borde
 
 /-- In a pairing, the component of `x` is `x` and its neighbour. -/
 theorem mem_component_iff (hfin : M.verts.Finite) (hp : IsPairing M.verts M) (x : M.verts) (y : α) :
-    y ∈ (component M x).verts ↔ y ∈ M.verts ∧ Linked M x.1 y := by
+    y ∈ (component M x).verts ↔ y ∈ M.verts ∧ Linked M x.val y := by
   have huniq := ((isPairing_iff hfin).mp hp).2
   constructor
   · rintro ⟨hy, hr⟩
     refine ⟨hy, ?_⟩
-    have key : ∀ b : M.verts, M.coe.Reachable x b → Linked M x.1 b.1 := by
+    have key : ∀ b : M.verts, M.coe.Reachable x b → Linked M x.val b.val := by
       intro b hb
       rw [SimpleGraph.reachable_iff_reflTransGen] at hb
       induction hb with
@@ -78,7 +78,7 @@ theorem mem_component_iff (hfin : M.verts.Finite) (hp : IsPairing M.verts M) (x 
           rw [hzx]
           exact hzw
         · left
-          exact huniq z.1 x.1 w.1 hxz.symm hzw
+          exact huniq z.val x.val w.val hxz.symm hzw
     exact key ⟨y, hy⟩ hr
   · rintro ⟨hy, hl⟩
     refine ⟨hy, ?_⟩

@@ -233,49 +233,49 @@ theorem lemma_5_1_claim_1 {P₁ P₂ : GM04.Patchwork Ω α β}
   -- if `u ∈ V(G₀)`, then `ConnectedIn (H₀ ⊔ H₂') u y`; if `u ∈ V(G₁')`, and `z ∈ V(G₀) ∩ V(G₁')`
   -- is connected to `u` in `H₁'`, then `ConnectedIn (H₀ ⊔ H₂') z y`.
   suffices hwalk : ∀ (u v : (H₀ ⊔ H₁').verts) (p : (H₀ ⊔ H₁').coe.Walk u v),
-      v.1 ∈ G₀.vertexSet →
-      (u.1 ∈ G₀.vertexSet → ConnectedIn (H₀ ⊔ H₂') u.1 v.1) ∧
-      (∀ z ∈ G₁'.rootSet, ConnectedIn H₁' z u.1 → ConnectedIn (H₀ ⊔ H₂') z v.1) from
+      v.val ∈ G₀.vertexSet →
+      (u.val ∈ G₀.vertexSet → ConnectedIn (H₀ ⊔ H₂') u.val v.val) ∧
+      (∀ z ∈ G₁'.rootSet, ConnectedIn H₁' z u.val → ConnectedIn (H₀ ⊔ H₂') z v.val) from
     (hwalk ⟨x, hx₁⟩ ⟨y, hy₁⟩ w hy).1 hx
   intro u v p
   induction p with
   | @nil a =>
     intro ha₀
-    have ha_H₂ : a.1 ∈ (H₀ ⊔ H₂').verts := hH₂_verts.symm ▸ Or.inl ha₀
+    have ha_H₂ : a.val ∈ (H₀ ⊔ H₂').verts := hH₂_verts.symm ▸ Or.inl ha₀
     refine ⟨fun _ ↦ ConnectedIn.refl ha_H₂, fun z hz hzu ↦ ?_⟩
-    have ha₁' : a.1 ∈ G₁'.vertexSet := hV₁' ▸ hzu.verts_right
-    have ha_root : a.1 ∈ G₁'.rootSet := by
+    have ha₁' : a.val ∈ G₁'.vertexSet := hV₁' ▸ hzu.verts_right
+    have ha_root : a.val ∈ G₁'.rootSet := by
       rw [hsep₁.rootSet_left]
       exact ⟨ha₁', ha₀⟩
-    exact ((hconn' z hz a.1 ha_root).1 hzu).mono le_sup_right
+    exact ((hconn' z hz a.val ha_root).1 hzu).mono le_sup_right
   | @cons a b c hab q ih =>
     intro hc₀
     have ⟨ih_G₀, ih_root⟩ := ih hc₀
-    have hab' : H₀.Adj a.1 b.1 ∨ H₁'.Adj a.1 b.1 := Subgraph.sup_adj.1 hab
+    have hab' : H₀.Adj a.val b.val ∨ H₁'.Adj a.val b.val := Subgraph.sup_adj.1 hab
     rcases hab' with hab₀ | hab₁'
     · -- The step from `a` to `b` is an edge of `H₀`, so both `a` and `b` lie in `V(G₀)`.
-      have ha₀ : a.1 ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀
-      have hb₀ : b.1 ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀.symm
-      have hab_H₂ : ConnectedIn (H₀ ⊔ H₂') a.1 b.1 :=
+      have ha₀ : a.val ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀
+      have hb₀ : b.val ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀.symm
+      have hab_H₂ : ConnectedIn (H₀ ⊔ H₂') a.val b.val :=
         (connectedIn_of_adj hab₀).mono le_sup_left
-      have hbc_H₂ : ConnectedIn (H₀ ⊔ H₂') b.1 c.1 := ih_G₀ hb₀
-      have hac_H₂ : ConnectedIn (H₀ ⊔ H₂') a.1 c.1 := hab_H₂.trans hbc_H₂
+      have hbc_H₂ : ConnectedIn (H₀ ⊔ H₂') b.val c.val := ih_G₀ hb₀
+      have hac_H₂ : ConnectedIn (H₀ ⊔ H₂') a.val c.val := hab_H₂.trans hbc_H₂
       refine ⟨fun _ ↦ hac_H₂, fun z hz hza ↦ ?_⟩
-      have ha₁' : a.1 ∈ G₁'.vertexSet := hV₁' ▸ hza.verts_right
-      have ha_root : a.1 ∈ G₁'.rootSet := by
+      have ha₁' : a.val ∈ G₁'.vertexSet := hV₁' ▸ hza.verts_right
+      have ha_root : a.val ∈ G₁'.rootSet := by
         rw [hsep₁.rootSet_left]
         exact ⟨ha₁', ha₀⟩
-      have hza_H₂ : ConnectedIn (H₀ ⊔ H₂') z a.1 :=
-        ((hconn' z hz a.1 ha_root).1 hza).mono le_sup_right
+      have hza_H₂ : ConnectedIn (H₀ ⊔ H₂') z a.val :=
+        ((hconn' z hz a.val ha_root).1 hza).mono le_sup_right
       exact hza_H₂.trans hac_H₂
     · -- The step from `a` to `b` is an edge of `H₁'`.
-      have ha₁' : a.1 ∈ G₁'.vertexSet := hV₁' ▸ H₁'.edge_vert hab₁'
-      have hab_conn : ConnectedIn H₁' a.1 b.1 := connectedIn_of_adj hab₁'
+      have ha₁' : a.val ∈ G₁'.vertexSet := hV₁' ▸ H₁'.edge_vert hab₁'
+      have hab_conn : ConnectedIn H₁' a.val b.val := connectedIn_of_adj hab₁'
       refine ⟨fun ha₀ ↦ ?_, fun z hz hza ↦ ih_root z hz (hza.trans hab_conn)⟩
-      have ha_root : a.1 ∈ G₁'.rootSet := by
+      have ha_root : a.val ∈ G₁'.rootSet := by
         rw [hsep₁.rootSet_left]
         exact ⟨ha₁', ha₀⟩
-      exact ih_root a.1 ha_root hab_conn
+      exact ih_root a.val ha_root hab_conn
 
 /-- **Graph Minors XVIII, (5.1)** (page 91):
 "For $i = 1, 2$ let $P_i = (G_i, \mu_i, \Delta_i)$ be a patchwork, and let $(G_i', G_0)$ be a
@@ -743,14 +743,14 @@ theorem IsRootedLocation.finite {G : RootedHypergraph α β}
         l.length ≤ Fintype.card G.vertexSet := by
       intro l hnodup hsub
       let emb : Fin l.length ↪ G.vertexSet :=
-        ⟨fun i ↦ ⟨l[i.1], hsub (List.getElem_mem i.2)⟩,
+        ⟨fun i ↦ ⟨l[i.val], hsub (List.getElem_mem i.isLt)⟩,
           fun i j hij ↦ Fin.ext ((hnodup.getElem_inj_iff).1 (congrArg Subtype.val hij))⟩
       have hle := Fintype.card_le_of_embedding emb
       rwa [Fintype.card_fin] at hle
     let g : {l : List α // l.Nodup ∧ {x | x ∈ l} ⊆ G.vertexSet} →
         Fin (Fintype.card G.vertexSet) → Option G.vertexSet :=
       fun ⟨l, _, hsub⟩ i ↦
-        if hi : i.1 < l.length then some ⟨l[i.1], hsub (List.getElem_mem hi)⟩ else none
+        if hi : i.val < l.length then some ⟨l[i.val], hsub (List.getElem_mem hi)⟩ else none
     have hg_inj : Function.Injective g := by
       rintro ⟨l₁, hnodup₁, hsub₁⟩ ⟨l₂, hnodup₂, hsub₂⟩ hEq
       have hlen₁ := hlen_le l₁ hnodup₁ hsub₁

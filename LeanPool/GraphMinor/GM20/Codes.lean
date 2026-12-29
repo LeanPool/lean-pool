@@ -35,16 +35,16 @@ variable {α : Type u}
 
 /-- The positions in `r`, below `k`, of members of `X`. -/
 def indexSet (k : ℕ) (r : List α) (X : Set α) : Set (Fin k) :=
-  {i | ∃ x ∈ X, r[i.1]? = some x}
+  {i | ∃ x ∈ X, r[i.val]? = some x}
 
 /-- The pairs `(p, i)` such that the `p`th term of `m` is the `i`th term of `r`. -/
 def marchCode (k : ℕ) (r m : List α) : Set (Fin k × Fin k) :=
-  {c | ∃ x, m[c.1.1]? = some x ∧ r[c.2.1]? = some x}
+  {c | ∃ x, m[c.1.val]? = some x ∧ r[c.2.val]? = some x}
 
 /-- The code of a grouping: its vertices and adjacent pairs, as positions in `r`. -/
 def groupingCode (k : ℕ) (r : List α) (δ : (⊤ : SimpleGraph α).Subgraph) :
     Set (Fin k) × Set (Fin k × Fin k) :=
-  (indexSet k r δ.verts, {c | ∃ x y, r[c.1.1]? = some x ∧ r[c.2.1]? = some y ∧ δ.Adj x y})
+  (indexSet k r δ.verts, {c | ∃ x y, r[c.1.val]? = some x ∧ r[c.2.val]? = some y ∧ δ.Adj x y})
 
 /-- The code of a patch: the codes of its groupings. -/
 def patchCode (k : ℕ) (r : List α) (Δ : Patch α) : Set (Set (Fin k) × Set (Fin k × Fin k)) :=
@@ -63,7 +63,7 @@ def edgeCode {Ω β : Type*} (k : ℕ) (r : List α) (P : Patchwork Ω α β) (e
   (e ∈ P.dom, indexSet k r (P.G.ends e), marchCode k r (P.μ e), patchCode k r (P.Δ e))
 
 theorem exists_index {r : List α} {k : ℕ} (hk : r.length ≤ k) {x : α} (hx : x ∈ r) :
-    ∃ i : Fin k, r[i.1]? = some x := by
+    ∃ i : Fin k, r[i.val]? = some x := by
   obtain ⟨i, hi, h⟩ := List.getElem_of_mem hx
   exact ⟨⟨i, hi.trans_le hk⟩, List.getElem?_eq_some_iff.mpr ⟨hi, h⟩⟩
 
@@ -82,7 +82,7 @@ theorem getElem?_of_marchCorresponds {m m' : List α} {x y : α} (h : MarchCorre
 term of `m'` at `p` and `r'` at `i`. -/
 theorem marchCode_forward {k : ℕ} {r r' m m' : List α} (hc : marchCode k r m = marchCode k r' m')
     {x : α} {i : Fin k} {p : ℕ} (hk : m.length ≤ k) (hm : m[p]? = some x)
-    (hi : r[i.1]? = some x) : ∃ y, m'[p]? = some y ∧ r'[i.1]? = some y := by
+    (hi : r[i.val]? = some x) : ∃ y, m'[p]? = some y ∧ r'[i.val]? = some y := by
   have hp : p < k := (List.getElem?_eq_some_iff.mp hm).1.trans_le hk
   have : ((⟨p, hp⟩, i) : Fin k × Fin k) ∈ marchCode k r m := ⟨x, hm, hi⟩
   rw [hc] at this
@@ -133,12 +133,13 @@ theorem mapsTo_of_code {k : ℕ} {r r' m m' : List α} {Δ Δ' : Patch α} (hr :
     rw [hvδ'] at hx
     exact hx
   have hI : indexSet k r' δ'.verts = indexSet k r δ.verts := congrArg Prod.fst hcode
-  have hA : ∀ c : Fin k × Fin k, (∃ x y, r'[c.1.1]? = some x ∧ r'[c.2.1]? = some y ∧ δ'.Adj x y) ↔
-      ∃ x y, r[c.1.1]? = some x ∧ r[c.2.1]? = some y ∧ δ.Adj x y := fun c ↦
+  have hA : ∀ c : Fin k × Fin k, (∃ x y, r'[c.1.val]? = some x ∧ r'[c.2.val]? = some y ∧
+      δ'.Adj x y) ↔
+      ∃ x y, r[c.1.val]? = some x ∧ r[c.2.val]? = some y ∧ δ.Adj x y := fun c ↦
     Set.ext_iff.mp (congrArg Prod.snd hcode) c
   -- A corresponding pair `x, y` sits at a common position of `r` and `r'`.
   have fwd : ∀ {x y}, x ∈ δ.verts → MarchCorresponds m m' x y →
-      ∃ i : Fin k, r[i.1]? = some x ∧ r'[i.1]? = some y := by
+      ∃ i : Fin k, r[i.val]? = some x ∧ r'[i.val]? = some y := by
     intro x y hx hxy
     obtain ⟨p, h₁, h₂⟩ := getElem?_of_marchCorresponds hxy
     obtain ⟨i, hi⟩ := exists_index hr (hs x (hvm hx))
@@ -146,7 +147,7 @@ theorem mapsTo_of_code {k : ℕ} {r r' m m' : List α} {Δ Δ' : Patch α} (hr :
     have : y' = y := by rw [h₂] at h₃; exact (Option.some.inj h₃).symm
     exact ⟨i, hi, this ▸ h₄⟩
   have bwd : ∀ {y}, y ∈ δ'.verts → ∃ x ∈ δ.verts, MarchCorresponds m m' x y ∧
-      ∃ i : Fin k, r[i.1]? = some x ∧ r'[i.1]? = some y := by
+      ∃ i : Fin k, r[i.val]? = some x ∧ r'[i.val]? = some y := by
     intro y hy
     obtain ⟨i, hi⟩ := exists_index hr' (hs' y (hvm' hy))
     have hmem : i ∈ indexSet k r δ.verts := hI ▸ (⟨y, hy, hi⟩ : i ∈ indexSet k r' δ'.verts)

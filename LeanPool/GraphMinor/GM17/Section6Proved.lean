@@ -226,7 +226,7 @@ theorem Portrayal.restrictQuotient_walk_lift {α : Type u} {β : Type v} {G : Hy
     ∃ W' : (π.cellGraph c ∩ B).skeleton.Walk u v,
       W'.support = W.support ∧ {z | z ∈ W'.support} ⊆ (π.cellGraph c).vertexSet \ A.vertexSet := by
   classical
-  have huG : u ∈ G.vertexSet := (π.cellGraph_le c hc).1 hu.1
+  have huG : u ∈ G.vertexSet := (π.cellGraph_le c hc).vertexSet_subset hu.1
   have huAB : u ∈ A.vertexSet ∪ B.vertexSet := hsep.vertexSet_union ▸ huG
   have huB : u ∈ B.vertexSet := huAB.resolve_left hu.2
   have huZ : u ∉ A.vertexSet ∩ B.vertexSet := fun hZ => hu.2 hZ.1
@@ -368,26 +368,26 @@ private theorem disjoint_paths_with_one_extra {α : Type*} {g : SimpleGraph α}
     (hQ_sub : ∀ i, {z | z ∈ (Q i).walk.support} ⊆ Aᶜ)
     (hQ_extra : {z | z ∈ Q_extra.walk.support} ⊆ A) :
     let Q_all : Fin (p + 1) → PathFromTo g U V :=
-      fun i => if h : i.1 < p then Q ⟨i.1, h⟩ else Q_extra
+      fun i => if h : i.val < p then Q ⟨i.val, h⟩ else Q_extra
     Pairwise fun i j => Disjoint {z | z ∈ (Q_all i).walk.support}
       {z | z ∈ (Q_all j).walk.support} := by
   dsimp only
   intro i j hij
   refine Set.disjoint_left.mpr fun z hzi hzj => ?_
-  change z ∈ (if h : i.1 < p then Q ⟨i.1, h⟩ else Q_extra).walk.support at hzi
-  change z ∈ (if h : j.1 < p then Q ⟨j.1, h⟩ else Q_extra).walk.support at hzj
-  by_cases hi : i.1 < p <;> by_cases hj : j.1 < p
+  change z ∈ (if h : i.val < p then Q ⟨i.val, h⟩ else Q_extra).walk.support at hzi
+  change z ∈ (if h : j.val < p then Q ⟨j.val, h⟩ else Q_extra).walk.support at hzj
+  by_cases hi : i.val < p <;> by_cases hj : j.val < p
   · rw [dite_eq_left hi] at hzi
     rw [dite_eq_left hj] at hzj
-    have hij' : (⟨i.1, hi⟩ : Fin p) ≠ ⟨j.1, hj⟩ :=
+    have hij' : (⟨i.val, hi⟩ : Fin p) ≠ ⟨j.val, hj⟩ :=
       fun h => hij (Fin.ext (Fin.mk.inj_iff.mp h))
     exact Set.disjoint_left.mp (hQ_disj hij') hzi hzj
   · rw [dite_eq_left hi] at hzi
     rw [dite_eq_right hj] at hzj
-    exact hQ_sub ⟨i.1, hi⟩ hzi (hQ_extra hzj)
+    exact hQ_sub ⟨i.val, hi⟩ hzi (hQ_extra hzj)
   · rw [dite_eq_right hi] at hzi
     rw [dite_eq_left hj] at hzj
-    exact hQ_sub ⟨j.1, hj⟩ hzj (hQ_extra hzi)
+    exact hQ_sub ⟨j.val, hj⟩ hzj (hQ_extra hzi)
   · exact hij (Fin.ext (by omega))
 
 private theorem ncard_endsets_ge_of_disjoint_paths {α : Type*} {g : SimpleGraph α}
@@ -461,7 +461,7 @@ theorem theorem_6_5_walk_subset
   obtain ⟨c', hc', hc'Θ, hc'warp⟩ := π.exists_cell_cellWarp_eq_warpAt hΘ hΘ_arc
   set Z := A.vertexSet ∩ B.vertexSet
   have hsep := h𝒯.isSeparation hAB
-  have hZ_sub : Z ⊆ G.vertexSet := inter_subset_left.trans hsep.left_le.1
+  have hZ_sub : Z ⊆ G.vertexSet := inter_subset_left.trans hsep.left_le.vertexSet_subset
   have hZ_le : (A.vertexSet ∩ B.vertexSet).ncard ≤ z := by
     change (A ∩ B).vertexSet.ncard ≤ z
     exact hord
@@ -588,8 +588,8 @@ theorem theorem_6_5_walk_subset
     refine ⟨c, hc, hcΘ, m₁, m₂, hm_ne, htilde_m, hm₁_dom'.1, hm₂_dom'.1, hm₁_dom'.2, hm₂_dom'.2,
       ?_, hm₁_card, hm₂_card, hp_ge2⟩
     intro u₀ hu₀ v₀ hv₀ W_c hW_sub
-    let W_cp := W_c.toPath.1
-    have hW_cp_path : W_cp.IsPath := W_c.toPath.2
+    let W_cp := W_c.toPath.val
+    have hW_cp_path : W_cp.IsPath := W_c.toPath.property
     have hW_cp_supp_A : {z | z ∈ W_cp.support} ⊆ A.vertexSet :=
       fun z hz => hW_sub (SimpleGraph.Walk.support_toPath_subset_support W_c hz)
     let Q_extra : PathFromTo (π.cellGraph c).skeleton (π.borderPlus m₁) (π.borderPlus m₂) :=
@@ -606,7 +606,7 @@ theorem theorem_6_5_walk_subset
     choose Q hQ_first hQ_last hQ_supp hQ_sub using hlift_linkage
     let Q_all : Fin (p + 1) →
         PathFromTo (π.cellGraph c).skeleton (π.borderPlus m₁) (π.borderPlus m₂) :=
-      fun i => if h : i.1 < p then Q ⟨i.1, h⟩ else Q_extra
+      fun i => if h : i.val < p then Q ⟨i.val, h⟩ else Q_extra
     have hQ_all_disj : Pairwise fun i j =>
         Disjoint {z | z ∈ (Q_all i).walk.support} {z | z ∈ (Q_all j).walk.support} := by
       apply disjoint_paths_with_one_extra Q Q_extra _ _ hW_cp_supp_A
@@ -626,9 +626,9 @@ theorem theorem_6_5_walk_subset
       hspec_c.2.2 (by omega) (by omega) Q_all hQ_all_disj
     dsimp only [Q_all] at hfirst_i hlast_i
     split_ifs at hfirst_i hlast_i with hi
-    · exact hP_not_pair ⟨i.1, hi⟩
-        ((hQ_first ⟨i.1, hi⟩).symm.trans hfirst_i)
-        ((hQ_last ⟨i.1, hi⟩).symm.trans hlast_i)
+    · exact hP_not_pair ⟨i.val, hi⟩
+        ((hQ_first ⟨i.val, hi⟩).symm.trans hfirst_i)
+        ((hQ_last ⟨i.val, hi⟩).symm.trans hlast_i)
     · have hu₀_A : u₀ ∈ A.vertexSet := hW_cp_supp_A W_cp.start_mem_support
       exact hm₁_dom'.2 (hfirst_i ▸ hu₀_A)
 
@@ -853,7 +853,7 @@ theorem theorem_6_7_proof
       have hc₂_I₂ : c₂ ∈ I₂ :=
         ⟨hc₂, fun hc₂_I₁ => he_not₁ (mem_biUnion ⟨hc₂_I₁, hc₂⟩ hec₂)⟩
       have hwc₂ : w ∈ (π.cellGraph c₂).vertexSet := by
-        have hends := (π.cellGraph_le c₂ hc₂).3 e hec₂
+        have hends := (π.cellGraph_le c₂ hc₂).ends_eq e hec₂
         exact (π.cellGraph c₂).vertex_mem_of_inc
           (by change w ∈ (π.cellGraph c₂).ends e; rw [← hends]; exact hew)
       exact ⟨hw₁, mem_biUnion ⟨hc₂_I₂, hc₂⟩ hwc₂⟩
@@ -898,7 +898,7 @@ theorem theorem_6_7_proof
     have hvc₁ : v ∈ (π.cellGraph c₁).vertexSet :=
       π.borderPlus_subset_cellGraph hc₁ hc₁bd hn₁_c₁ hv₁
     exact mem_biUnion ⟨⟨hc₁, hc₁Δ⟩, hc₁⟩ hvc₁
-  have hvG : v ∈ G.vertexSet := (π.cellsUnion_le I₁).1 hv_in_Δ
+  have hvG : v ∈ G.vertexSet := (π.cellsUnion_le I₁).vertexSet_subset hv_in_Δ
   let u : α :=
     if h : ∃ n ∈ π.Γ.N ∩ Θ ∩ π.domγ, π.nodeVertex n = v ∧ (π.borderSet n).Nonempty then
       Classical.choose (Classical.choose_spec h).2.2

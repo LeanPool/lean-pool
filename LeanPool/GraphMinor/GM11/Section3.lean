@@ -92,10 +92,10 @@ theorem arcParam_eq_iff (z : Circle) {s t : I} (h : arcParam z s = arcParam z t)
     have : 2 * Real.pi * ((s : ℝ) - t - m) = 0 := by linarith
     have := (mul_eq_zero.mp this).resolve_left (by positivity)
     linarith
-  have hs0 := s.2.1
-  have hs1 := s.2.2
-  have ht0 := t.2.1
-  have ht1 := t.2.2
+  have hs0 := s.property.1
+  have hs1 := s.property.2
+  have ht0 := t.property.1
+  have ht1 := t.property.2
   have hmle : (m : ℝ) ≤ 1 := by linarith
   have hmge : (-1 : ℝ) ≤ m := by linarith
   have h1 : m ≤ 1 := by exact_mod_cast hmle
@@ -232,13 +232,13 @@ theorem _root_.GraphMinor.Surface.IsSimplyConnectedSet.pathsHomotopic {X : Set S
   (hX : IsSimplyConnectedSet X) {a b : X}
     (p q : Path a b) : p.Homotopic q := by
   refine paths_homotopic_of_loops (fun a γ => ?_) p q
-  let f : C(I, S) := ⟨fun t => (γ t).1, by fun_prop⟩
+  let f : C(I, S) := ⟨fun t => (γ t).val, by fun_prop⟩
   have hf : f 0 = f 1 := by simp [f]
   have hr : range (loopLift 1 f hf) ⊆ X := by
     rintro _ ⟨w, rfl⟩
     obtain ⟨t, rfl⟩ := arcParam_surjective 1 w
     rw [loopLift_apply]
-    exact (γ t).2
+    exact (γ t).property
   obtain ⟨c, hc, ψ, hψ, h0, h1⟩ := hX.2 _ hr
   let F : C(I × I, X) :=
     ⟨fun p => ⟨ψ (arcParam 1 p.1, p.2), hψ _⟩, by
@@ -257,9 +257,9 @@ theorem _root_.GraphMinor.Surface.IsSimplyConnectedSet.pathsHomotopic {X : Set S
     rfl
 
 /-- A path in a set `Z` that stays in a subset of `Z`, seen as a path in the subset. -/
-private def pathRestrict {Z W : Set S} {a b : Z} (p : Path a b) (ha : a.1 ∈ W) (hb : b.1 ∈ W)
-    (h : ∀ u, (p u).1 ∈ W) : Path (⟨a.1, ha⟩ : W) ⟨b.1, hb⟩ where
-  toFun u := ⟨(p u).1, h u⟩
+private def pathRestrict {Z W : Set S} {a b : Z} (p : Path a b) (ha : a.val ∈ W) (hb : b.val ∈ W)
+    (h : ∀ u, (p u).val ∈ W) : Path (⟨a.val, ha⟩ : W) ⟨b.val, hb⟩ where
+  toFun u := ⟨(p u).val, h u⟩
   continuous_toFun := by fun_prop
   source' := by simp
   target' := by simp
@@ -274,8 +274,8 @@ private def pathRestrict {Z W : Set S} {a b : Z} (p : Path a b) (ha : a.1 ∈ W)
 
 /-- Two paths of `Z` that stay in the simply-connected set `X ⊆ Z` are homotopic in `Z`. -/
 theorem homotopic_of_mem {X Z : Set S} (hX : IsSimplyConnectedSet X) (hXZ : X ⊆ Z)
-    {a b : Z} (p q : Path a b) (ha : a.1 ∈ X) (hb : b.1 ∈ X) (hp : ∀ u, (p u).1 ∈ X)
-    (hq : ∀ u, (q u).1 ∈ X) : p.Homotopic q := by
+    {a b : Z} (p q : Path a b) (ha : a.val ∈ X) (hb : b.val ∈ X) (hp : ∀ u, (p u).val ∈ X)
+    (hq : ∀ u, (q u).val ∈ X) : p.Homotopic q := by
   have h := (hX.pathsHomotopic (pathRestrict p ha hb hp) (pathRestrict q ha hb hq)).map
     (f := (⟨inclusion hXZ, continuous_inclusion hXZ⟩ : C(X, Z)))
   have e₁ : (pathRestrict p ha hb hp).map
@@ -303,8 +303,8 @@ like cones with one apex near each point of `L`, so for finite unions of points,
 discs that are drawn in a tame way. -/
 def IsLocalDeformationRetract (X L : Set S) : Prop :=
   ∀ y ∈ L, ∃ A : Set S, IsOpen A ∧ y ∈ A ∧ ∃ h : C((X ∩ A : Set S) × I, S),
-    (∀ p, h p ∈ X) ∧ (∀ x, h (x, 0) = x.1) ∧ (∀ x, h (x, 1) ∈ L) ∧
-      ∀ x t, x.1 ∈ L → h (x, t) = x.1
+    (∀ p, h p ∈ X) ∧ (∀ x, h (x, 0) = x.val) ∧ (∀ x, h (x, 1) ∈ L) ∧
+      ∀ x t, x.val ∈ L → h (x, t) = x.val
 
 section Push
 
@@ -312,7 +312,7 @@ variable {X Y : Set S}
 
 /-- The subpath of `p` from time `s` to time `t` is homotopic to a path in `Y`. -/
 private def Pushes {a b : (X ∪ Y : Set S)} (p : Path a b) (s t : I) : Prop :=
-  ∃ q : Path (p s) (p t), (p.subpath s t).Homotopic q ∧ ∀ u, (q u).1 ∈ Y
+  ∃ q : Path (p s) (p t), (p.subpath s t).Homotopic q ∧ ∀ u, (q u).val ∈ Y
 
 private theorem Pushes.trans {a b : (X ∪ Y : Set S)} {p : Path a b} {s t r : I}
     (h₁ : Pushes p s t) (h₂ : Pushes p t r) : Pushes p s r := by
@@ -330,14 +330,14 @@ private theorem Pushes.trans {a b : (X ∪ Y : Set S)} {p : Path a b} {s t r : I
   · rw [hv]; exact hq₁ v
   · rw [hv]; exact hq₂ v
 
-private theorem pushes_refl {a b : (X ∪ Y : Set S)} (p : Path a b) (s : I) (hs : (p s).1 ∈ Y) :
+private theorem pushes_refl {a b : (X ∪ Y : Set S)} (p : Path a b) (s : I) (hs : (p s).val ∈ Y) :
     Pushes p s s := by
   refine ⟨Path.refl _, ?_, fun _ => hs⟩
   rw [Path.subpath_self]
 
 /-- A piece of `p` that stays in `Y` already. -/
 private theorem pushes_of_mem {a b : (X ∪ Y : Set S)} (p : Path a b) {s t : I} (hst : s ≤ t)
-    (h : ∀ u ∈ Icc s t, (p u).1 ∈ Y) : Pushes p s t := by
+    (h : ∀ u ∈ Icc s t, (p u).val ∈ Y) : Pushes p s t := by
   refine ⟨p.subpath s t, Path.Homotopic.refl _, fun u => ?_⟩
   have : (p.subpath s t) u ∈ p '' uIcc s t := by
     rw [← Path.range_subpath]
@@ -352,21 +352,22 @@ homotopic in `X` to a path in `X ∩ Y` with the same ends, since `X` is simply-
 is arc-wise connected. -/
 private theorem pushes_of_excursion (hX : IsClosed X) (hsc : IsSimplyConnectedSet X)
     (hL : IsPathConnected (X ∩ Y)) {a b : (X ∪ Y : Set S)} (p : Path a b) {s t : I} (hst : s ≤ t)
-    (hs : (p s).1 ∈ Y) (ht : (p t).1 ∈ Y) (hout : ∀ u ∈ Ioo s t, (p u).1 ∉ Y) : Pushes p s t := by
+    (hs : (p s).val ∈ Y) (ht : (p t).val ∈ Y) (hout : ∀ u ∈ Ioo s t, (p u).val ∉ Y) : Pushes p s t
+        := by
   rcases hst.eq_or_lt with rfl | hlt
   · exact pushes_refl p s hs
-  have hclosed : IsClosed {u : I | (p u).1 ∈ X} :=
-    hX.preimage (continuous_subtype_val.comp p.continuous)
-  have hin : ∀ u ∈ Ioo s t, (p u).1 ∈ X := fun u hu =>
-    ((p u).2).resolve_right (hout u hu)
-  have hcl : Icc s t ⊆ {u : I | (p u).1 ∈ X} := by
+  have hclosed : IsClosed {u : I | (p u).val ∈ X} :=
+    hX.preimage (continuous_subtypeVal.comp p.continuous)
+  have hin : ∀ u ∈ Ioo s t, (p u).val ∈ X := fun u hu =>
+    ((p u).property).resolve_right (hout u hu)
+  have hcl : Icc s t ⊆ {u : I | (p u).val ∈ X} := by
     rw [← closure_Ioo hlt.ne]
     exact closure_minimal hin hclosed
-  have hsX : (p s).1 ∈ X := hcl ⟨le_rfl, hst⟩
-  have htX : (p t).1 ∈ X := hcl ⟨hst, le_rfl⟩
+  have hsX : (p s).val ∈ X := hcl ⟨le_rfl, hst⟩
+  have htX : (p t).val ∈ X := hcl ⟨hst, le_rfl⟩
   obtain ⟨c, hc⟩ := hL.joinedIn _ ⟨hsX, hs⟩ _ ⟨htX, ht⟩
   let Z : Set S := X ∪ Y
-  let r : Path (p s) (p t) := pathCod c (p s).2 (p t).2 fun u => Or.inl (hc u).1
+  let r : Path (p s) (p t) := pathCod c (p s).property (p t).property fun u => Or.inl (hc u).1
   refine ⟨r, ?_, fun u => (hc u).2⟩
   refine homotopic_of_mem hsc subset_union_left _ _ hsX htX (fun u => ?_) (fun u => (hc u).1)
   have : (p.subpath s t) u ∈ p '' uIcc s t := by
@@ -380,13 +381,13 @@ private theorem pushes_of_excursion (hX : IsClosed X) (hsc : IsSimplyConnectedSe
 /-- A piece of `p` near one point of `X ∩ Y`, with ends in `Y`. The local deformation is applied to
 the points of the piece in `X`, and the points in `Y` stay fixed. -/
 private theorem pushes_of_local (hX : IsClosed X) (hY : IsClosed Y) {a b : (X ∪ Y : Set S)}
-    (p : Path a b) {s t : I} (hst : s ≤ t) (hs : (p s).1 ∈ Y) (ht : (p t).1 ∈ Y) {A : Set S}
-    (hA : ∀ u ∈ Icc s t, (p u).1 ∈ A) (h : C((X ∩ A : Set S) × I, S))
-    (h₁ : ∀ p, h p ∈ X) (h₂ : ∀ x, h (x, 0) = x.1) (h₃ : ∀ x, h (x, 1) ∈ X ∩ Y)
-    (h₄ : ∀ x t, x.1 ∈ X ∩ Y → h (x, t) = x.1) : Pushes p s t := by
+    (p : Path a b) {s t : I} (hst : s ≤ t) (hs : (p s).val ∈ Y) (ht : (p t).val ∈ Y) {A : Set S}
+    (hA : ∀ u ∈ Icc s t, (p u).val ∈ A) (h : C((X ∩ A : Set S) × I, S))
+    (h₁ : ∀ p, h p ∈ X) (h₂ : ∀ x, h (x, 0) = x.val) (h₃ : ∀ x, h (x, 1) ∈ X ∩ Y)
+    (h₄ : ∀ x t, x.val ∈ X ∩ Y → h (x, t) = x.val) : Pushes p s t := by
   classical
   let r := p.subpath s t
-  have hrA : ∀ u, (r u).1 ∈ A := by
+  have hrA : ∀ u, (r u).val ∈ A := by
     intro u
     have : r u ∈ p '' uIcc s t := by
       rw [← Path.range_subpath]
@@ -396,53 +397,53 @@ private theorem pushes_of_local (hX : IsClosed X) (hY : IsClosed Y) {a b : (X �
     rw [← hv']
     exact hA v hv
   let G : I × I → S := fun q =>
-    if hq : (r q.2).1 ∈ X then h (⟨(r q.2).1, hq, hrA _⟩, q.1) else (r q.2).1
-  have hGX : ∀ q, (r q.2).1 ∈ X → G q ∈ X := by
+    if hq : (r q.2).val ∈ X then h (⟨(r q.2).val, hq, hrA _⟩, q.1) else (r q.2).val
+  have hGX : ∀ q, (r q.2).val ∈ X → G q ∈ X := by
     intro q hq
     simp only [G, dite_eq_left hq]
     exact h₁ _
   have hcont : Continuous G := by
-    have hc₁ : IsClosed {q : I × I | (r q.2).1 ∈ X} :=
+    have hc₁ : IsClosed {q : I × I | (r q.2).val ∈ X} :=
       hX.preimage (by fun_prop)
-    have hc₂ : IsClosed {q : I × I | (r q.2).1 ∈ Y} :=
+    have hc₂ : IsClosed {q : I × I | (r q.2).val ∈ Y} :=
       hY.preimage (by fun_prop)
-    have hun : {q : I × I | (r q.2).1 ∈ X} ∪ {q : I × I | (r q.2).1 ∈ Y} = univ :=
-      eq_univ_of_forall fun q => (r q.2).2
+    have hun : {q : I × I | (r q.2).val ∈ X} ∪ {q : I × I | (r q.2).val ∈ Y} = univ :=
+      eq_univ_of_forall fun q => (r q.2).property
     rw [← continuousOn_univ, ← hun]
     refine ContinuousOn.union_of_isClosed ?_ ?_ hc₁ hc₂
     · rw [continuousOn_iff_continuous_domRestrict]
-      have : ({q : I × I | (r q.2).1 ∈ X}.domRestrict G) = fun q =>
-          h (⟨(r q.1.2).1, q.2, hrA _⟩, q.1.1) :=
-        funext fun q => dite_eq_left q.2
+      have : ({q : I × I | (r q.2).val ∈ X}.domRestrict G) = fun q =>
+          h (⟨(r q.val.2).val, q.property, hrA _⟩, q.val.1) :=
+        funext fun q => dite_eq_left q.property
       rw [this]
       exact h.continuous.comp (Continuous.prodMk (by fun_prop) (by fun_prop))
-    · have heq : EqOn G (fun q => (r q.2).1) {q : I × I | (r q.2).1 ∈ Y} := by
+    · have heq : EqOn G (fun q => (r q.2).val) {q : I × I | (r q.2).val ∈ Y} := by
         intro q hq
-        by_cases hqX : (r q.2).1 ∈ X
+        by_cases hqX : (r q.2).val ∈ X
         · simp only [G, dite_eq_left hqX]
           exact h₄ _ _ ⟨hqX, hq⟩
         · simp only [G, dite_eq_right hqX]
       exact (Continuous.continuousOn (by fun_prop)).congr heq
   have hZ : ∀ q, G q ∈ X ∪ Y := by
     intro q
-    by_cases hq : (r q.2).1 ∈ X
+    by_cases hq : (r q.2).val ∈ X
     · exact Or.inl (hGX q hq)
     · right
       simp only [G, dite_eq_right hq]
-      exact (r q.2).2.resolve_left hq
-  have hend : ∀ (v : I) (u : I), (r u).1 ∈ Y → G (v, u) = (r u).1 := by
+      exact (r q.2).property.resolve_left hq
+  have hend : ∀ (v : I) (u : I), (r u).val ∈ Y → G (v, u) = (r u).val := by
     intro v u hu
-    by_cases hq : (r u).1 ∈ X
+    by_cases hq : (r u).val ∈ X
     · simp only [G, dite_eq_left hq]
       exact h₄ _ _ ⟨hq, hu⟩
     · simp only [G, dite_eq_right hq]
-  have hr0 : (r 0).1 ∈ Y := by simpa [r] using hs
-  have hr1 : (r 1).1 ∈ Y := by simpa [r] using ht
+  have hr0 : (r 0).val ∈ Y := by simpa [r] using hs
+  have hr1 : (r 1).val ∈ Y := by simpa [r] using ht
   let F : C(I × I, (X ∪ Y : Set S)) := ⟨fun q => ⟨G q, hZ q⟩, hcont.subtype_mk _⟩
   have F0 : ∀ u, F (0, u) = r u := by
     intro u
     apply Subtype.ext
-    by_cases hq : (r u).1 ∈ X
+    by_cases hq : (r u).val ∈ X
     · simp only [F, G, ContinuousMap.coe_mk, dite_eq_left hq]
       exact h₂ _
     · simp only [F, G, ContinuousMap.coe_mk, dite_eq_right hq]
@@ -451,50 +452,51 @@ private theorem pushes_of_local (hX : IsClosed X) (hY : IsClosed Y) {a b : (X �
       continuous_toFun := by fun_prop
       source' := by
         apply Subtype.ext
-        have : (r 0).1 = (p s).1 := by simp [r]
+        have : (r 0).val = (p s).val := by simp [r]
         simp only [F, ContinuousMap.coe_mk]
         rw [hend 1 0 hr0, this]
       target' := by
         apply Subtype.ext
-        have : (r 1).1 = (p t).1 := by simp [r]
+        have : (r 1).val = (p t).val := by simp [r]
         simp only [F, ContinuousMap.coe_mk]
         rw [hend 1 1 hr1, this] }
   have hH : r.Homotopic q := by
     refine ⟨⟨⟨F, F0, fun u => rfl⟩, ?_⟩⟩
     rintro v u (rfl | hu)
     · apply Subtype.ext
-      change G (v, 0) = (r 0).1
+      change G (v, 0) = (r 0).val
       exact hend v 0 hr0
     · obtain rfl : u = 1 := hu
       apply Subtype.ext
-      change G (v, 1) = (r 1).1
+      change G (v, 1) = (r 1).val
       exact hend v 1 hr1
   refine ⟨q, hH, fun u => ?_⟩
-  by_cases hq : (r u).1 ∈ X
+  by_cases hq : (r u).val ∈ X
   · change G (1, u) ∈ Y
     simp only [G, dite_eq_left hq]
     exact (h₃ _).2
   · change G (1, u) ∈ Y
     simp only [G, dite_eq_right hq]
-    exact (r u).2.resolve_left hq
+    exact (r u).property.resolve_left hq
 
 /-- Each path of `X ∪ Y` with ends in `Y` is homotopic in `X ∪ Y`, with its ends fixed, to a path in
 `Y`. See the module docstring for the structure of the proof. -/
 theorem exists_homotopic_path (hX : IsClosed X) (hY : IsClosed Y) (hsc : IsSimplyConnectedSet X)
     (hL : IsPathConnected (X ∩ Y)) (hloc : IsLocalDeformationRetract X (X ∩ Y))
-    {a b : (X ∪ Y : Set S)} (p : Path a b) (ha : a.1 ∈ Y) (hb : b.1 ∈ Y) :
-    ∃ q : Path a b, p.Homotopic q ∧ ∀ u, (q u).1 ∈ Y := by
+    {a b : (X ∪ Y : Set S)} (p : Path a b) (ha : a.val ∈ Y) (hb : b.val ∈ Y) :
+    ∃ q : Path a b, p.Homotopic q ∧ ∀ u, (q u).val ∈ Y := by
   -- The good open subsets of `[0, 1]`: their points stay out of `Y`, or out of `X`, or near one
   -- point of `X ∩ Y` where the local hypothesis applies.
-  let good : Set I → Prop := fun O => IsOpen O ∧ ((∀ u ∈ O, (p u).1 ∉ Y) ∨ (∀ u ∈ O, (p u).1 ∉ X) ∨
-    ∃ A : Set S, (∀ u ∈ O, (p u).1 ∈ A) ∧ ∃ h : C((X ∩ A : Set S) × I, S),
-      (∀ p, h p ∈ X) ∧ (∀ x, h (x, 0) = x.1) ∧ (∀ x, h (x, 1) ∈ X ∩ Y) ∧
-        ∀ x t, x.1 ∈ X ∩ Y → h (x, t) = x.1)
-  have hcont : Continuous fun u : I => (p u).1 := by fun_prop
-  have hcover : (univ : Set I) ⊆ ⋃ O : {O : Set I // good O}, O.1 := by
+  let good : Set I → Prop := fun O => IsOpen O ∧ ((∀ u ∈ O, (p u).val ∉ Y) ∨
+      (∀ u ∈ O, (p u).val ∉ X) ∨
+    ∃ A : Set S, (∀ u ∈ O, (p u).val ∈ A) ∧ ∃ h : C((X ∩ A : Set S) × I, S),
+      (∀ p, h p ∈ X) ∧ (∀ x, h (x, 0) = x.val) ∧ (∀ x, h (x, 1) ∈ X ∩ Y) ∧
+        ∀ x t, x.val ∈ X ∩ Y → h (x, t) = x.val)
+  have hcont : Continuous fun u : I => (p u).val := by fun_prop
+  have hcover : (univ : Set I) ⊆ ⋃ O : {O : Set I // good O}, O.val := by
     intro u _
-    by_cases huY : (p u).1 ∈ Y
-    · by_cases huX : (p u).1 ∈ X
+    by_cases huY : (p u).val ∈ Y
+    · by_cases huX : (p u).val ∈ X
       · obtain ⟨A, hAo, huA, h, h₁, h₂, h₃, h₄⟩ := hloc _ ⟨huX, huY⟩
         exact mem_iUnion.mpr ⟨⟨_, hAo.preimage hcont, Or.inr (Or.inr ⟨A, fun _ h
           => h, h, h₁, h₂, h₃,
@@ -503,11 +505,11 @@ theorem exists_homotopic_path (hX : IsClosed X) (hY : IsClosed Y) (hsc : IsSimpl
           Or.inr (Or.inl fun _ h => h)⟩, huX⟩
     · exact mem_iUnion.mpr ⟨⟨_, hY.isOpen_compl.preimage hcont, Or.inl fun _ h => h⟩, huY⟩
   obtain ⟨t, ht0, htmono, ⟨n₀, hn₀⟩, htO⟩ := exists_monotone_Icc_subset_open_cover_unitInterval
-    (fun O : {O : Set I // good O} => O.2.1) hcover
-  have hclosedY : IsClosed {u : I | (p u).1 ∈ Y} := hY.preimage hcont
-  have h0Y : (p 0).1 ∈ Y := by simpa using ha
-  have h1Y : (p 1).1 ∈ Y := by simpa using hb
-  have key : ∀ n, ∃ u, u ≤ t n ∧ (p u).1 ∈ Y ∧ (∀ w, u < w → w ≤ t n → (p w).1 ∉ Y) ∧
+    (fun O : {O : Set I // good O} => O.property.1) hcover
+  have hclosedY : IsClosed {u : I | (p u).val ∈ Y} := hY.preimage hcont
+  have h0Y : (p 0).val ∈ Y := by simpa using ha
+  have h1Y : (p 1).val ∈ Y := by simpa using hb
+  have key : ∀ n, ∃ u, u ≤ t n ∧ (p u).val ∈ Y ∧ (∀ w, u < w → w ≤ t n → (p w).val ∉ Y) ∧
       Pushes p 0 u := by
     intro n
     induction n with
@@ -518,8 +520,8 @@ theorem exists_homotopic_path (hX : IsClosed X) (hY : IsClosed Y) (hsc : IsSimpl
     | succ n ih =>
       obtain ⟨u, hu, huY, hout, hpu⟩ := ih
       have hle : t n ≤ t (n + 1) := htmono (Nat.le_succ n)
-      by_cases hne : ({u : I | (p u).1 ∈ Y} ∩ Icc (t n) (t (n + 1))).Nonempty
-      · have hC : IsCompact ({u : I | (p u).1 ∈ Y} ∩ Icc (t n) (t (n + 1))) :=
+      by_cases hne : ({u : I | (p u).val ∈ Y} ∩ Icc (t n) (t (n + 1))).Nonempty
+      · have hC : IsCompact ({u : I | (p u).val ∈ Y} ∩ Icc (t n) (t (n + 1))) :=
           isCompact_Icc.inter_left hclosedY
         obtain ⟨c, hc, hcle⟩ := hC.exists_isLeast hne
         obtain ⟨d, hd, hdle⟩ := hC.exists_isGreatest hne
@@ -537,7 +539,7 @@ theorem exists_homotopic_path (hX : IsClosed X) (hY : IsClosed Y) (hsc : IsSimpl
           rcases hO with hO | hO | ⟨A, hA, h, h₁, h₂, h₃, h₄⟩
           · exact absurd hc.1 (hO c (hsub hc.2))
           · refine pushes_of_mem p hcd fun w hw => ?_
-            exact (p w).2.resolve_left (hO w (hsub ⟨hc.2.1.trans hw.1, hw.2.trans hd.2.2⟩))
+            exact (p w).property.resolve_left (hO w (hsub ⟨hc.2.1.trans hw.1, hw.2.trans hd.2.2⟩))
           · refine pushes_of_local hX hY p hcd hc.1 hd.1 (fun w hw => ?_) h h₁ h₂ h₃ h₄
             exact hA w (hsub ⟨hc.2.1.trans hw.1, hw.2.trans hd.2.2⟩)
         refine ⟨d, hd.2.2, hd.1, fun w hw hw' hwY => ?_, (hpu.trans hstep₁).trans hstep₂⟩
@@ -568,10 +570,11 @@ end Push
 /-- A homotopy in `Z` from `φ` to `φ'`, read on `[0, 1] × [0, 1]`, gives closed curves homotopic in
 `Z`. -/
 theorem closedCurvesHomotopicIn_of_path {Z : Set S} {a : Z} (z : Circle) (φ φ' : C(Circle, S))
-    (p q : Path a a) (hp : ∀ t, (p t).1 = φ (arcParam z t)) (hq : ∀ t, (q t).1 = φ' (arcParam z t))
+    (p q : Path a a) (hp : ∀ t, (p t).val = φ (arcParam z t)) (hq : ∀ t, (q t).val =
+        φ' (arcParam z t))
     (h : p.Homotopic q) : ClosedCurvesHomotopicIn Z φ φ' := by
   obtain ⟨H⟩ := h
-  let F : C(I × I, S) := ⟨fun w => (H (w.2, w.1)).1, by fun_prop⟩
+  let F : C(I × I, S) := ⟨fun w => (H (w.2, w.1)).val, by fun_prop⟩
   have hlr : ∀ v, F (0, v) = F (1, v) := by
     intro v
     have h0 : H (v, 0) = p 0 := H.eq_fst v (by simp)
@@ -581,7 +584,7 @@ theorem closedCurvesHomotopicIn_of_path {Z : Set S} {a : Z} (z : Circle) (φ φ'
   · rintro ⟨w, v⟩
     obtain ⟨t, rfl⟩ := arcParam_surjective z w
     rw [cylinderLift_apply]
-    exact (H (v, t)).2
+    exact (H (v, t)).property
   · intro w
     obtain ⟨t, rfl⟩ := arcParam_surjective z w
     rw [cylinderLift_apply, ← hp]
@@ -603,8 +606,8 @@ fixed, to a
 path in `Y`, then each closed curve in `X ∪ Y` is homotopic in `X ∪ Y` to a closed curve in `Y`. -/
 theorem exists_push_of_paths {X Y : Set S} (hsc : IsSimplyConnectedSet X) (hL : IsPathConnected
   (X ∩ Y))
-    (hpath : ∀ {a b : (X ∪ Y : Set S)} (p : Path a b), a.1 ∈ Y → b.1 ∈ Y →
-      ∃ q : Path a b, p.Homotopic q ∧ ∀ u, (q u).1 ∈ Y)
+    (hpath : ∀ {a b : (X ∪ Y : Set S)} (p : Path a b), a.val ∈ Y → b.val ∈ Y →
+      ∃ q : Path a b, p.Homotopic q ∧ ∀ u, (q u).val ∈ Y)
     (φ : C(Circle, S)) (hφ : range φ ⊆ X ∪ Y) :
     ∃ φ' : C(Circle, S), range φ' ⊆ Y ∧ ClosedCurvesHomotopicIn (X ∪ Y) φ φ' := by
   by_cases hin : ∃ z, φ z ∈ Y
@@ -616,7 +619,7 @@ theorem exists_push_of_paths {X Y : Set S} (hsc : IsSimplyConnectedSet X) (hL : 
         source' := by simp [a]
         target' := by simp [a] }
     obtain ⟨q, hpq, hqY⟩ := hpath p hz hz
-    let f : C(I, S) := ⟨fun t => (q t).1, by fun_prop⟩
+    let f : C(I, S) := ⟨fun t => (q t).val, by fun_prop⟩
     have hf : f 0 = f 1 := by simp [f]
     refine ⟨loopLift z f hf, ?_, ?_⟩
     · rintro _ ⟨w, rfl⟩
@@ -659,43 +662,43 @@ theorem theorem_3_1_proof {X Y : Set S} (hX : IsClosed X) (hY : IsClosed Y)
 removed. So a closed disc and its boundary satisfy the local hypothesis of (3.1). -/
 theorem IsClosedDisc.isLocalDeformationRetract_of_homeomorph [T1Space S] {Δ : Set S}
     (e : ClosedUnitDisc ≃ₜ Δ) :
-    IsLocalDeformationRetract Δ ((fun x => (e x).1) '' {x | x.1 ∈ UnitCircle}) := by
+    IsLocalDeformationRetract Δ ((fun x => (e x).val) '' {x | x.val ∈ UnitCircle}) := by
   rintro y ⟨w, hw, rfl⟩
-  have hnorm : ∀ x : ClosedUnitDisc, ‖x.1‖ ≤ 1 := fun x => mem_closedBall_zero_iff.mp x.2
+  have hnorm : ∀ x : ClosedUnitDisc, ‖x.val‖ ≤ 1 := fun x => mem_closedBall_zero_iff.mp x.property
   let c : ClosedUnitDisc := ⟨0, by simp [ClosedUnitDisc]⟩
-  refine ⟨{(e c).1}ᶜ, isOpen_compl_singleton, ?_, ?_⟩
+  refine ⟨{(e c).val}ᶜ, isOpen_compl_singleton, ?_, ?_⟩
   · rintro hy
     have heq : e w = e c := Subtype.ext hy
     have hwc : w = c := e.injective heq
-    have : ‖w.1‖ = 1 := mem_sphere_zero_iff_norm.mp hw
+    have : ‖w.val‖ = 1 := mem_sphere_zero_iff_norm.mp hw
     simp [hwc, c] at this
-  let u : (Δ ∩ {(e c).1}ᶜ : Set S) → EuclideanPlane := fun x => (e.symm ⟨x.1, x.2.1⟩).1
+  let u : (Δ ∩ {(e c).val}ᶜ : Set S) → EuclideanPlane := fun x => (e.symm ⟨x.val, x.property.1⟩).val
   have hu : Continuous u := by fun_prop
   have hu0 : ∀ x, ‖u x‖ ≠ 0 := by
     intro x h0
     have h1 : u x = 0 := norm_eq_zero.mp h0
-    have h2 : e.symm ⟨x.1, x.2.1⟩ = c := Subtype.ext h1
-    have h3 := e.apply_symm_apply ⟨x.1, x.2.1⟩
+    have h2 : e.symm ⟨x.val, x.property.1⟩ = c := Subtype.ext h1
+    have h3 := e.apply_symm_apply ⟨x.val, x.property.1⟩
     rw [h2] at h3
-    exact x.2.2 (congrArg Subtype.val h3).symm
+    exact x.property.2 (congrArg Subtype.val h3).symm
   have hu1 : ∀ x, ‖u x‖ ≤ 1 := fun x => hnorm _
-  let g : (Δ ∩ {(e c).1}ᶜ : Set S) × I → EuclideanPlane := fun p =>
+  let g : (Δ ∩ {(e c).val}ᶜ : Set S) × I → EuclideanPlane := fun p =>
     ((1 - (p.2 : ℝ)) + (p.2 : ℝ) / ‖u p.1‖) • u p.1
   have hgcont : Continuous g := by
-    have h0 : Continuous fun p : (Δ ∩ {(e c).1}ᶜ : Set S) × I => u p.1 :=
+    have h0 : Continuous fun p : (Δ ∩ {(e c).val}ᶜ : Set S) × I => u p.1 :=
       hu.comp continuous_fst
-    have h1 : Continuous fun p : (Δ ∩ {(e c).1}ᶜ : Set S) × I => (p.2 : ℝ) :=
-      continuous_subtype_val.comp continuous_snd
-    have h2 : Continuous fun p : (Δ ∩ {(e c).1}ᶜ : Set S) × I => ‖u p.1‖ := h0.norm
-    have h3 : Continuous fun p : (Δ ∩ {(e c).1}ᶜ : Set S) × I =>
+    have h1 : Continuous fun p : (Δ ∩ {(e c).val}ᶜ : Set S) × I => (p.2 : ℝ) :=
+      continuous_subtypeVal.comp continuous_snd
+    have h2 : Continuous fun p : (Δ ∩ {(e c).val}ᶜ : Set S) × I => ‖u p.1‖ := h0.norm
+    have h3 : Continuous fun p : (Δ ∩ {(e c).val}ᶜ : Set S) × I =>
         (1 - (p.2 : ℝ)) + (p.2 : ℝ) / ‖u p.1‖ :=
       (continuous_const.sub h1).add (h1.div h2 fun p => hu0 _)
     exact h3.smul h0
   have hgnorm : ∀ p, ‖g p‖ = (1 - (p.2 : ℝ)) * ‖u p.1‖ + p.2 := by
     intro p
     have h0 := hu0 p.1
-    have ht0 := p.2.2.1
-    have ht1 := p.2.2.2
+    have ht0 := p.2.property.1
+    have ht1 := p.2.property.2
     have hc : 0 ≤ (1 - (p.2 : ℝ)) + (p.2 : ℝ) / ‖u p.1‖ :=
       add_nonneg (by linarith) (div_nonneg ht0 (norm_nonneg _))
     simp only [g, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
@@ -703,31 +706,34 @@ theorem IsClosedDisc.isLocalDeformationRetract_of_homeomorph [T1Space S] {Δ : S
   have hgmem : ∀ p, g p ∈ ClosedUnitDisc := by
     intro p
     rw [ClosedUnitDisc, mem_closedBall_zero_iff, hgnorm]
-    have ht0 := p.2.2.1
-    have ht1 := p.2.2.2
+    have ht0 := p.2.property.1
+    have ht1 := p.2.property.2
     nlinarith [hu1 p.1]
-  refine ⟨⟨fun p => (e ⟨g p, hgmem p⟩).1, by fun_prop⟩, fun p => (e _).2, fun x => ?_, fun x => ?_,
+  refine ⟨⟨fun p => (e ⟨g p, hgmem p⟩).val, by fun_prop⟩, fun p => (e _).property, fun x => ?_,
+      fun x => ?_,
     fun x t hx => ?_⟩
   · have : g (x, 0) = u x := by simp [g]
     simp only [ContinuousMap.coe_mk]
-    have h2 : (⟨g (x, 0), hgmem _⟩ : ClosedUnitDisc) = e.symm ⟨x.1, x.2.1⟩ := Subtype.ext this
+    have h2 : (⟨g (x, 0), hgmem _⟩ : ClosedUnitDisc) = e.symm ⟨x.val,
+        x.property.1⟩ := Subtype.ext this
     rw [h2, e.apply_symm_apply]
   · refine ⟨⟨g (x, 1), hgmem _⟩, ?_, rfl⟩
     change g (x, 1) ∈ UnitCircle
     rw [UnitCircle, mem_sphere_zero_iff_norm, hgnorm]
     simp
   · obtain ⟨w', hw', hxw⟩ := hx
-    have hx' : e.symm ⟨x.1, x.2.1⟩ = w' := by
+    have hx' : e.symm ⟨x.val, x.property.1⟩ = w' := by
       rw [e.symm_apply_eq]
       exact Subtype.ext hxw.symm
     have hn : ‖u x‖ = 1 := by
-      have : u x = w'.1 := by simp only [u, hx']
+      have : u x = w'.val := by simp only [u, hx']
       rw [this]
       exact mem_sphere_zero_iff_norm.mp hw'
     have : g (x, t) = u x := by
       simp [g, hn]
     simp only [ContinuousMap.coe_mk]
-    have h2 : (⟨g (x, t), hgmem _⟩ : ClosedUnitDisc) = e.symm ⟨x.1, x.2.1⟩ := Subtype.ext this
+    have h2 : (⟨g (x, t), hgmem _⟩ : ClosedUnitDisc) = e.symm ⟨x.val,
+        x.property.1⟩ := Subtype.ext this
     rw [h2, e.apply_symm_apply]
 
 /-- A closed disc and its boundary satisfy the local hypothesis of (3.1). -/

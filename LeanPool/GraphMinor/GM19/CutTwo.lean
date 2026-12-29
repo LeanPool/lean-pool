@@ -79,19 +79,19 @@ theorem two_of_sheets {S₁ : Type} [TopologicalSpace S₁] [T2Space S₁] {ψ :
     (hmaps : ψ '' bd S₁ ⊆ bd S ∪ K.U) (hsheet : HasSheets ψ K)
     (hlines : ∀ e ∈ arcComponentsIn (K.U \ K.V), ∃ u v, IsLineWithEnds (closure e) u v)
       (hKbd : K.U ∩ bd S ⊆ K.V) (hKA : K.V ⊆ A)
-    (hA : ∀ C : cuffs S, ∃ p ∈ A ∩ C.1, ∃ q ∈ A ∩ C.1, p ≠ q) (C : cuffs S₁) :
-    ∃ p ∈ ψ ⁻¹' A ∩ C.1, ∃ q ∈ ψ ⁻¹' A ∩ C.1, p ≠ q := by
+    (hA : ∀ C : cuffs S, ∃ p ∈ A ∩ C.val, ∃ q ∈ A ∩ C.val, p ≠ q) (C : cuffs S₁) :
+    ∃ p ∈ ψ ⁻¹' A ∩ C.val, ∃ q ∈ ψ ⁻¹' A ∩ C.val, p ≠ q := by
   classical
   by_contra hnc
-  have hno : ∀ p, ψ p ∈ A → p ∈ C.1 → ∀ q, ψ q ∈ A → q ∈ C.1 → p ≠ q → False :=
+  have hno : ∀ p, ψ p ∈ A → p ∈ C.val → ∀ q, ψ q ∈ A → q ∈ C.val → p ≠ q → False :=
     fun p hp hpC q hq hqC hne ↦ hnc ⟨p, ⟨hp, hpC⟩, q, ⟨hq, hqC⟩, hne⟩
-  have hOC : IsOArc C.1 := (cuff_statement S₁ hS₁).2.2 C.1 C.2
+  have hOC : IsOArc C.val := (cuff_statement S₁ hS₁).2.2 C.val C.property
   have : Nonempty S₁ := by
     obtain ⟨a, -, -, -, -, -, -, -, -⟩ := hOC.exists_three
     exact ⟨a⟩
-  have hCb : C.1 ⊆ bd S₁ := cuff_subset_bd C
+  have hCb : C.val ⊆ bd S₁ := cuff_subset_bd C
   have hbd : IsClosed (bd S) := (cuff_statement S hS).1
-  let O : Set S₁ := C.1 \ ψ ⁻¹' A
+  let O : Set S₁ := C.val \ ψ ⁻¹' A
   have hO : ∀ x ∈ O, ψ x ∈ (bd S ∪ K.U) \ A := fun x hx ↦ ⟨hmaps (mem_image_of_mem ψ
     (hCb hx.1)), hx.2⟩
   -- any two points of `O` lie on a path in `O`
@@ -102,12 +102,12 @@ theorem two_of_sheets {S₁ : Type} [TopologicalSpace S₁] [T2Space S₁] {ψ :
       exact ⟨{x}, singleton_subset_iff.mpr hx, rfl, rfl, isCompact_singleton,
         isPathConnected_singleton x⟩
     obtain ⟨L₁, L₂, h₁, h₂, hun, hin⟩ := hOC.lines hx.1 hy.1 hxy
-    have hsubC₁ : L₁ ⊆ C.1 := hun ▸ subset_union_left
-    have hsubC₂ : L₂ ⊆ C.1 := hun ▸ subset_union_right
+    have hsubC₁ : L₁ ⊆ C.val := hun ▸ subset_union_left
+    have hsubC₂ : L₂ ⊆ C.val := hun ▸ subset_union_right
     by_cases hL : L₁ ⊆ O
     · exact ⟨L₁, hL, h₁.left_mem, h₁.right_mem, h₁.isCompact, isPathConnected_of_line h₁⟩
     obtain ⟨p, hp₁, hpO⟩ := not_subset.mp hL
-    have hpA : p ∈ ψ ⁻¹' A ∩ C.1 := by
+    have hpA : p ∈ ψ ⁻¹' A ∩ C.val := by
       by_contra hn
       exact hpO ⟨hsubC₁ hp₁, fun hpa ↦ hn ⟨hpa, hsubC₁ hp₁⟩⟩
     refine ⟨L₂, ?_, h₂.left_mem, h₂.right_mem, h₂.isCompact, isPathConnected_of_line h₂⟩
@@ -156,24 +156,24 @@ theorem two_of_sheets {S₁ : Type} [TopologicalSpace S₁] [T2Space S₁] {ψ :
         (hO z (hJO hz)).2 (hKA (hKbd ⟨hk, hb (mem_image_of_mem ψ hz)⟩))
       exact hinj (hoff hxJ) (hoff hyJ) he
     · exact hsheet e he' J hJc hJp.isConnected.isPreconnected hsub hxJ hyJ he
-  have hinjC : InjOn ψ C.1 := by
+  have hinjC : InjOn ψ C.val := by
     intro x hx y hy he
     by_cases hxA : ψ x ∈ A
     · by_contra hne
       exact hno x hxA hx y (he ▸ hxA) hy hne
     · exact hinjO ⟨hx, hxA⟩ ⟨hy, fun h ↦ hxA (he ▸ h)⟩ he
   obtain ⟨ρ, hρ, hl⟩ := exists_inv_of_compactOn hOC.isCompact hc.continuousOn hinjC
-  have hZ : IsOArc (ψ '' C.1) := hOC.image hc.continuousOn hρ fun x hx ↦ hl hx
+  have hZ : IsOArc (ψ '' C.val) := hOC.image hc.continuousOn hρ fun x hx ↦ hl hx
   -- the part of `C` off `A` misses at most one point
   obtain ⟨x₀, hx₀⟩ : O.Nonempty := by
     obtain ⟨a, b, d, ha, hb, hd, hab, had, hbd'⟩ := hOC.exists_three
     by_contra hemp
-    have hall : ∀ {z}, z ∈ C.1 → ψ z ∈ A := fun {z} hz ↦ by
+    have hall : ∀ {z}, z ∈ C.val → ψ z ∈ A := fun {z} hz ↦ by
       by_contra hn
       exact hemp ⟨z, hz, hn⟩
     exact hno a (hall ha) ha b (hall hb) hb hab
-  have hmiss : ∃ w, ψ '' C.1 \ {w} ⊆ ψ '' O := by
-    by_cases hP : ∃ p ∈ C.1, ψ p ∈ A
+  have hmiss : ∃ w, ψ '' C.val \ {w} ⊆ ψ '' O := by
+    by_cases hP : ∃ p ∈ C.val, ψ p ∈ A
     · obtain ⟨p, hp, hpA⟩ := hP
       refine ⟨ψ p, ?_⟩
       rintro _ ⟨⟨x, hx, rfl⟩, hne⟩
@@ -210,28 +210,29 @@ theorem two_of_sheets {S₁ : Type} [TopologicalSpace S₁] [T2Space S₁] {ψ :
       · obtain rfl : e = e' := arcComp_eq_of_mem he he' hxe (hsub (mem_image_of_mem ψ hxJ))
         exact hsub (mem_image_of_mem ψ hyJ)
   rcases hallside with hb | ⟨e, he, hsub⟩
-  · have hZb : ψ '' C.1 ⊆ bd S := subset_of_sdiff_singleton hZ hbd (hw.trans hb)
-    have hZc : IsPreconnected (ψ '' C.1) := hZ.isPreconnected
-    obtain ⟨z, hz⟩ : (ψ '' C.1).Nonempty := ⟨ψ x₀, mem_image_of_mem ψ hx₀.1⟩
+  · have hZb : ψ '' C.val ⊆ bd S := subset_of_sdiff_singleton hZ hbd (hw.trans hb)
+    have hZc : IsPreconnected (ψ '' C.val) := hZ.isPreconnected
+    obtain ⟨z, hz⟩ : (ψ '' C.val).Nonempty := ⟨ψ x₀, mem_image_of_mem ψ hx₀.1⟩
     let Θ : cuffs S := ⟨connectedComponentIn (bd S) z, z, hZb hz, rfl⟩
-    have hsubΘ : ψ '' C.1 ⊆ Θ.1 := hZc.subset_connectedComponentIn hz hZb
-    have hΘ : ψ '' C.1 = Θ.1 := GM11.eq_of_oArc_subset hZ ((cuff_statement S hS).2.2 Θ.1 Θ.2) hsubΘ
+    have hsubΘ : ψ '' C.val ⊆ Θ.val := hZc.subset_connectedComponentIn hz hZb
+    have hΘ : ψ '' C.val = Θ.val :=
+        GM11.eq_of_oArc_subset hZ ((cuff_statement S hS).2.2 Θ.val Θ.property) hsubΘ
     obtain ⟨p, hp, q, hq, hpq⟩ := hA Θ
-    obtain ⟨p', hp', rfl⟩ : p ∈ ψ '' C.1 := hΘ ▸ hp.2
-    obtain ⟨q', hq', rfl⟩ : q ∈ ψ '' C.1 := hΘ ▸ hq.2
+    obtain ⟨p', hp', rfl⟩ : p ∈ ψ '' C.val := hΘ ▸ hp.2
+    obtain ⟨q', hq', rfl⟩ : q ∈ ψ '' C.val := hΘ ▸ hq.2
     exact hno p' hp.1 hp' q' hq.1 hq' fun h ↦ hpq (h ▸ rfl)
   · obtain ⟨u, v, hL⟩ := hlines e he
-    have hZL : ψ '' C.1 ⊆ closure e :=
+    have hZL : ψ '' C.val ⊆ closure e :=
       subset_of_sdiff_singleton hZ isClosed_closure (hw.trans (hsub.trans subset_closure))
     exact GM11.not_isOArc_of_subset_line ⟨hL.choose⟩ hZ hZL
 
 /-- Each cuff of `Σ` has two vertices of a frame: a side lies on the cuff, and it has two ends. -/
 theorem Frame.two_on_cuff (hS : IsSurface S) (Φ : Frame S) (C : cuffs S) :
-    ∃ p ∈ Φ.V ∩ C.1, ∃ q ∈ Φ.V ∩ C.1, p ≠ q := by
+    ∃ p ∈ Φ.V ∩ C.val, ∃ q ∈ Φ.V ∩ C.val, p ≠ q := by
   have hbd : IsClosed (bd S) := (cuff_statement S hS).1
   obtain ⟨e, he, heC⟩ := exists_side_on_cuff hbd Φ C (cuffPar hS C)
   have htV : tilde e ⊆ Φ.V := (Φ.toPainting hbd).tilde_subset_V he
-  have htC : tilde e ⊆ C.1 := fun x hx ↦ closure_minimal heC (isClosed_cuff hS C) hx.1
+  have htC : tilde e ⊆ C.val := fun x hx ↦ closure_minimal heC (isClosed_cuff hS C) hx.1
   obtain ⟨p, q, hpq, heq⟩ := Set.ncard_eq_two.mp (Φ.side_shape e he).1
   have hp : p ∈ tilde e := heq ▸ mem_insert _ _
   have hq : q ∈ tilde e := heq ▸ mem_insert_of_mem _ rfl
@@ -328,18 +329,19 @@ theorem two_of_cut (hS : IsSurface S) {Y : Type} [TopologicalSpace Y] [T2Space Y
     {A : Set S} (hY : IsSurface Y) (hψ : IsCutMap ψ K.U) (hsheet : HasSheets ψ K)
     (hlines : ∀ e ∈ arcComponentsIn (K.U \ K.V), ∃ u v, u ≠ v ∧ closure e ∩ K.V = {u, v} ∧
       IsLineWithEnds (closure e) u v)
-    (hKbd : K.U ∩ bd S ⊆ K.V) (hKA : K.V ⊆ A) (hA : ∀ C : cuffs S, ∃ p ∈ A ∩ C.1, ∃ q ∈ A ∩ C.1, p
+    (hKbd : K.U ∩ bd S ⊆ K.V) (hKA : K.V ⊆ A) (hA : ∀ C : cuffs S, ∃ p ∈ A ∩ C.val, ∃ q ∈ A ∩ C.val,
+        p
       ≠ q) (y : Y)
     (C : cuffs (connectedComponent y)) :
-    ∃ p ∈ (fun x : connectedComponent y ↦ ψ x.1) ⁻¹' A ∩ C.1,
-      ∃ q ∈ (fun x : connectedComponent y ↦ ψ x.1) ⁻¹' A ∩ C.1, p ≠ q := by
+    ∃ p ∈ (fun x : connectedComponent y ↦ ψ x.val) ⁻¹' A ∩ C.val,
+      ∃ q ∈ (fun x : connectedComponent y ↦ ψ x.val) ⁻¹' A ∩ C.val, p ≠ q := by
   have hfrag := isCuttingFragment_of_cut hS hY hψ (K := K) rfl y
   refine two_of_sheets hS hfrag.isSurface hfrag.continuous_ψ ?_ hfrag.maps_bd ?_ ?_ hKbd hKA hA C
   · intro a ha b hb hab
     exact Subtype.ext (hψ.2.2.1 ha hb hab)
   · intro e he J hJc hJp hsub a ha b hb hab
-    refine Subtype.ext (hsheet e he (Subtype.val '' J) (hJc.image continuous_subtype_val)
-      (hJp.image _ continuous_subtype_val.continuousOn) ?_ (mem_image_of_mem _ ha)
+    refine Subtype.ext (hsheet e he (Subtype.val '' J) (hJc.image continuous_subtypeVal)
+      (hJp.image _ continuous_subtypeVal.continuousOn) ?_ (mem_image_of_mem _ ha)
         (mem_image_of_mem _ hb) hab)
     rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     exact hsub (mem_image_of_mem _ hx)
@@ -361,7 +363,7 @@ theorem exists_pullData (hS : IsSurface S) [ConnectedSpace S] {Φ : Frame S} {Γ
     (hc : bd S ∪ K.U = ⋃₀ 𝓐 ∪ ⋃₀ 𝓛) :
     ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : T2Space Y) (ψ : Y → S), IsSurface Y ∧ IsCutMap ψ K.U
       ∧
-      HasSheets ψ K ∧ ∀ y : Y, PullData Γ K (fun x : connectedComponent y ↦ ψ x.1) := by
+      HasSheets ψ K ∧ ∀ y : Y, PullData Γ K (fun x : connectedComponent y ↦ ψ x.val) := by
   have hKbd : K.U ∩ bd S ⊆ K.V := fun x hx ↦ (hinter ⟨Γ.bd_subset hx.2, hx.1⟩).2
   obtain ⟨Y, tY, t2, ψ, hY, hψ, hsheet⟩ := exists_cut_drawing hS hlines hKbd hKne hF hc
   refine ⟨Y, tY, t2, ψ, hY, hψ, hsheet, fun y ↦ ?_⟩
@@ -403,7 +405,7 @@ theorem exists_pullData_of_shape (hS : IsSurface S) [ConnectedSpace S] {Φ : Fra
     (hU : K.U = ⋃₀ 𝓞 ∪ ⋃₀ 𝓛) :
     ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : T2Space Y) (ψ : Y → S), IsSurface Y ∧ IsCutMap ψ K.U
       ∧
-      HasSheets ψ K ∧ ∀ y : Y, PullData Γ K (fun x : connectedComponent y ↦ ψ x.1) :=
+      HasSheets ψ K ∧ ∀ y : Y, PullData Γ K (fun x : connectedComponent y ↦ ψ x.val) :=
   exists_pullData hS hfit hinter hlines hKne (isCutFrame_of hS h𝓞 h𝓛 hO hL) (by
     rw [hU, sUnion_union, sUnion_cuffs, union_assoc])
 

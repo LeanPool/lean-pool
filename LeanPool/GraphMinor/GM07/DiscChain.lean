@@ -66,7 +66,7 @@ theorem exists_entry (hD : IsClosedDisc (univ : Set S)) {G : Drawing S}
   · exact exists_region_entry_path_of_mem_U G hDS hG r hr p hp hpU
   obtain ⟨β, hβ0, hβ⟩ := exists_region_entry_path G hDS hG r hr p hp
   have hdis : Disjoint (range β) G.U := disjoint_left.mpr fun z ⟨t, ht⟩ hz => by
-    rcases eq_or_lt_of_le (t.2.1 : (0 : ℝ) ≤ t) with h0 | h0
+    rcases eq_or_lt_of_le (t.property.1 : (0 : ℝ) ≤ t) with h0 | h0
     · have : t = 0 := Subtype.ext h0.symm
       rw [this, hβ0] at ht
       exact hpU (ht ▸ hz)
@@ -97,7 +97,7 @@ theorem isPathConnected_insert_region (hD : IsClosedDisc (univ : Set S)) {G : Dr
       · exact .inl ⟨0, h0⟩
       · exact .inr hz
     · rintro z (⟨t, rfl⟩ | hz)
-      · rcases eq_or_lt_of_le (t.2.1 : (0 : ℝ) ≤ t) with h2 | h2
+      · rcases eq_or_lt_of_le (t.property.1 : (0 : ℝ) ≤ t) with h2 | h2
         · have : t = 0 := Subtype.ext h2.symm
           rw [this, h0]
           exact .inl rfl
@@ -170,7 +170,7 @@ theorem exists_end_joined (hD : IsClosedDisc (univ : Set S)) {G : Drawing S}
     exact ⟨v, hmem v rfl, JoinedIn.refl (.inl rfl)⟩
   · obtain ⟨α, h0, h1⟩ := exists_entry hD hG hv (subset_closure hx)
     refine ⟨α 1, hmem _ (h1 1 (by simp)), ⟨⟨α, h0, rfl⟩, fun t => ?_⟩⟩
-    rcases eq_or_lt_of_le (t.2.1 : (0 : ℝ) ≤ t) with h2 | h2
+    rcases eq_or_lt_of_le (t.property.1 : (0 : ℝ) ≤ t) with h2 | h2
     · have : t = 0 := Subtype.ext h2.symm
       change α t ∈ _
       rw [this, h0]

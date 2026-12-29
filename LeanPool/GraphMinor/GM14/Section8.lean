@@ -113,7 +113,7 @@ theorem exists_natural_order_spanEmbedding_subBd {α : Type u} {β : Type v}
       IsNaturalOrderFrom inv_v Ω F := by
   classical
   obtain ⟨φ_F⟩ := hF
-  let p₀ : S := (φ_F 1).1
+  let p₀ : S := (φ_F 1).val
   have hp₀ : IsOArc F := ⟨φ_F⟩
   let V_bd : Set S := H_Λ.V ∩ F
   let Y : Set α := clearedEmbedding.vMap '' V_bd
@@ -478,7 +478,7 @@ private theorem crooked_transaction_paths_restrict_to_first_disc
     (hcomp : S_G.IsComposition S₂ N)
     (Y : GraphDrawing N.G S)
     {ν : α → S}
-    (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).1 = ν v.1)
+    (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).val = ν v.val)
     (hη : ∀ v ∈ H.V, ν (η.vMap v) = v)
     (hηe : ∀ e ∈ H.E, graphDrawingEdgeSet Y (η.eMap e) = e)
     (hbarE₂ : ∀ v ∈ N.Ω₀.bar, ν v ∈ E₂)
@@ -662,7 +662,7 @@ theorem drawn_8_4 [T2Space S] [ConnectedSpace S] {α : Type u} {β : Type v}
     (hPd : Pairwise fun i j => Disjoint V(P i) V(P j))
     {S_G S₂ S_G0 : Society α β} {N : Neighborhood α β} (η : SpanEmbedding H N.G)
     (hcomp : S_G.IsComposition S₂ N) (Y : GraphDrawing N.G S) {ν : α → S}
-    (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).1 = ν v.1) (hYU : Y.drawing.U ⊆ D)
+    (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).val = ν v.val) (hYU : Y.drawing.U ⊆ D)
     (hη : ∀ v ∈ H.V, ν (η.vMap v) = v)
     (hηe : ∀ e ∈ H.E, graphDrawingEdgeSet Y (η.eMap e) = e)
     (hbarD : ∀ v ∈ V(N.G), ν v ∈ discBd D ↔ v ∈ N.Ω.bar)

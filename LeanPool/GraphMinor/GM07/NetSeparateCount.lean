@@ -80,30 +80,30 @@ private theorem Net.separated_boundary_contacts
       have hxV : N.φ x.val ∈ V := hφA x ▸ hwV
       rw [hAd] at hx
       rcases hx with hx | hx
-      · exact Or.inl ⟨⟨x.2, hx.2, hxV⟩, hxf⟩
+      · exact Or.inl ⟨⟨x.property, hx.2, hxV⟩, hxf⟩
       · by_cases he : x.val ∈ ({s, t} : Set N.D)
         · have hb : x.val ∈ bd N.D := by
             rcases he with h | h
             · exact h ▸ hsbd
             · exact (mem_singleton_iff.mp h) ▸ htbd
-          exact Or.inl ⟨⟨x.2, hb, hxV⟩, hxf⟩
+          exact Or.inl ⟨⟨x.property, hb, hxV⟩, hxf⟩
         · exact Or.inr ⟨⟨hx, he⟩, hxV⟩
     · refine Or.inr ⟨y, ?_, rfl⟩
       obtain ⟨hy, hyg⟩ := (hβbd y).mp hw
       have hyV : N.φ y.val ∈ V := hφB y ▸ hwV
       rw [hBd] at hy
       rcases hy with hy | hy
-      · exact Or.inl ⟨⟨y.2, hy.2, hyV⟩, hyg⟩
+      · exact Or.inl ⟨⟨y.property, hy.2, hyV⟩, hyg⟩
       · by_cases he : y.val ∈ ({s, t} : Set N.D)
         · have hb : y.val ∈ bd N.D := by
             rcases he with h | h
             · exact h ▸ hsbd
             · exact (mem_singleton_iff.mp h) ▸ htbd
-          exact Or.inl ⟨⟨y.2, hb, hyV⟩, hyg⟩
+          exact Or.inl ⟨⟨y.property, hb, hyV⟩, hyg⟩
         · exact Or.inr ⟨⟨hy, he⟩, hyV⟩
   · rintro (⟨x, hx, rfl⟩ | ⟨y, hy, rfl⟩)
     · rcases hx with hx | hx
-      · refine ⟨(hαbd x).mpr ⟨hAd ▸ Or.inl ⟨x.2, hx.1.2.1⟩, hx.2⟩, ?_⟩
+      · refine ⟨(hαbd x).mpr ⟨hAd ▸ Or.inl ⟨x.property, hx.1.2.1⟩, hx.2⟩, ?_⟩
         change M.φ (α x) ∈ V
         rw [hφA]
         exact hx.1.2.2
@@ -112,7 +112,7 @@ private theorem Net.separated_boundary_contacts
         rw [hφA]
         exact hx.2
     · rcases hy with hy | hy
-      · refine ⟨(hβbd y).mpr ⟨hBd ▸ Or.inl ⟨y.2, hy.1.2.1⟩, hy.2⟩, ?_⟩
+      · refine ⟨(hβbd y).mpr ⟨hBd ▸ Or.inl ⟨y.property, hy.1.2.1⟩, hy.2⟩, ?_⟩
         change M.φ (β y) ∈ V
         rw [hφB]
         exact hy.1.2.2

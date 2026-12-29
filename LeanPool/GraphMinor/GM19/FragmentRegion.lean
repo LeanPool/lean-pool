@@ -90,8 +90,8 @@ theorem dense_interior' (hS : IsSurface S) : Dense (bd S)ᶜ := by
   have hx := hd ⟨x, mem_connectedComponent⟩
   rw [_root_.mem_closure_iff] at hx ⊢
   intro O hO hxO
-  obtain ⟨y, hyO, hy⟩ := hx (Subtype.val ⁻¹' O) (hO.preimage continuous_subtype_val) hxO
-  exact ⟨y.1, hyO, fun h ↦ hy ((mem_bd_sub hWo).2 h)⟩
+  obtain ⟨y, hyO, hy⟩ := hx (Subtype.val ⁻¹' O) (hO.preimage continuous_subtypeVal) hxO
+  exact ⟨y.val, hyO, fun h ↦ hy ((mem_bd_sub hWo).2 h)⟩
 
 end Dense
 
@@ -188,10 +188,10 @@ theorem exists_fragment (hS : IsSurface S) (hY : IsSurface Y) (hψ : IsCutMap ψ
   have hyb : y ∉ bd Y := fun h ↦ haD'.1 (bd_of_bd_cutMap hψ hF h haD'.2)
   refine ⟨y, ?_⟩
   have hWo : IsOpen (connectedComponent y) := isOpen_connectedComponent
-  have hbdW : ∀ {x : connectedComponent y}, x ∈ bd (connectedComponent y) ↔ x.1 ∈ bd Y
+  have hbdW : ∀ {x : connectedComponent y}, x ∈ bd (connectedComponent y) ↔ x.val ∈ bd Y
     := mem_bd_sub hWo
   have hfrag := isCuttingFragment_of_cut hS hY hψ (K := K) rfl y
-  set R := (fun x : connectedComponent y ↦ ψ x.1) '' (bd (connectedComponent y))ᶜ with hR
+  set R := (fun x : connectedComponent y ↦ ψ x.val) '' (bd (connectedComponent y))ᶜ with hR
   have hRcomp : R = connectedComponentIn (bd S ∪ K.U)ᶜ (ψ y) := by
     obtain ⟨r, hr, hRe⟩ := hfrag.interior_component
     refine hRe.symm.trans (connectedComponentIn_eq ?_)
@@ -200,22 +200,22 @@ theorem exists_fragment (hS : IsSurface S) (hY : IsSurface Y) (hψ : IsCutMap ψ
   rw [← hRcomp]
   have hRW : R ⊆ ψ '' connectedComponent y := by
     rintro _ ⟨x, -, rfl⟩
-    exact mem_image_of_mem ψ x.2
-  have hoff : ∀ {x : connectedComponent y}, x ∉ bd (connectedComponent y) → ψ x.1 ∉ K.U
+    exact mem_image_of_mem ψ x.property
+  have hoff : ∀ {x : connectedComponent y}, x ∉ bd (connectedComponent y) → ψ x.val ∉ K.U
     := fun hx hn ↦
     hx (hbdW.2 (hψ.2.2.2.2 hn))
   have : Nonempty (connectedComponent y) := ⟨⟨y, mem_connectedComponent⟩⟩
   have hopen : ∀ u ⊆ (bd (connectedComponent y))ᶜ, IsOpen u → IsOpen ((fun x : connectedComponent y
-    ↦ ψ x.1) '' u) := by
+    ↦ ψ x.val) '' u) := by
     intro u hu huo
-    have : (fun x : connectedComponent y ↦ ψ x.1) '' u = ψ '' (Subtype.val '' u) := by
+    have : (fun x : connectedComponent y ↦ ψ x.val) '' u = ψ '' (Subtype.val '' u) := by
       rw [image_image]
     rw [this]
     refine isOpen_image_of_isCutMap hψ ?_ (hWo.isOpenMap_subtype_val _ huo)
     rintro _ ⟨x, hx, rfl⟩
     exact hoff (hu hx)
   obtain ⟨e, hs, ht, -⟩ := GM19.exists_oph (cuff_statement _ hfrag.isSurface).1.isOpen_compl
-    (hψ.1.comp continuous_subtype_val).continuousOn hfrag.injOn_interior hopen rfl
+    (hψ.1.comp continuous_subtypeVal).continuousOn hfrag.injOn_interior hopen rfl
   refine ⟨Subset.antisymm ?_ ?_, e, hs, ht⟩
   · rintro _ ⟨x, hx, rfl⟩
     have hd := dense_interior' hY x

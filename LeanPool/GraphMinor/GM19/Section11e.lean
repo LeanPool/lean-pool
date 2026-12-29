@@ -315,7 +315,7 @@ theorem keep_of_meets (hS : IsSurface S) {ℱ : Finset (Drawing Shat)} {s : Set 
     obtain ⟨w, hw₁, hw₂⟩ := hm F (Finset.mem_insert_self _ _)
     set P := s \ ⋃ G ∈ ℱ, cap.emb ⁻¹' D.biteArc r G with hP
     have hQsub : cap.emb ⁻¹' A' ⊆ Θ := fun x hx ↦ by
-      obtain ⟨z, hz⟩ : Θ.Nonempty := ⟨_, (cuffPar hS ⟨Θ, X.cuff⟩ 1).2⟩
+      obtain ⟨z, hz⟩ : Θ.Nonempty := ⟨_, (cuffPar hS ⟨Θ, X.cuff⟩ 1).property⟩
       exact (hA' z hz).2 hx
     have hset : s \ (⋃ G ∈ insert F ℱ, cap.emb ⁻¹' D.biteArc r G) = P ∩ cap.emb ⁻¹' A' := by
       ext x

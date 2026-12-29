@@ -84,10 +84,11 @@ theorem coe_toCircle {z : ℂ} (hz : ‖z‖ = 1) : (toCircle z : ℂ) = z := by
 
 theorem continuousOn_toCircle : ContinuousOn toCircle {z | z ≠ 0} := by
   rw [continuousOn_iff_continuous_domRestrict]
-  have : ({z : ℂ | z ≠ 0}).domRestrict toCircle = fun z : {z : ℂ // z ≠ 0} => unitOf z.1 z.2 := by
+  have : ({z : ℂ | z ≠ 0}).domRestrict toCircle =
+      fun z : {z : ℂ // z ≠ 0} => unitOf z.val z.property := by
     funext z
-    change toCircle z.1 = _
-    rw [toCircle, dite_eq_right z.2]
+    change toCircle z.val = _
+    rw [toCircle, dite_eq_right z.property]
   rw [this]
   exact continuous_unitOf
 
@@ -99,11 +100,11 @@ theorem Frame.exists_vertex_of_side (hS : IsSurface S) {Φ : Frame S} {s Θ : Se
   have hcl : IsClosed Θ := hO.isCompact.isClosed
   have hpc : IsPathConnected Θ := by
     obtain ⟨f⟩ := hO
-    have : Θ = range fun w : Circle => (f w).1 := by
+    have : Θ = range fun w : Circle => (f w).val := by
       ext x
-      exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩, fun ⟨w, hw⟩ => hw ▸ (f w).2⟩
+      exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩, fun ⟨w, hw⟩ => hw ▸ (f w).property⟩
     rw [this]
-    exact isPathConnected_range (continuous_subtype_val.comp f.continuous)
+    exact isPathConnected_range (continuous_subtypeVal.comp f.continuous)
   have hsub : Θ ⊆ bd S \ Φ.V := fun x hx => ⟨cuff_subset_bd ⟨Θ, hΘ⟩ hx, fun hv => hno x hv hx⟩
   have he : Θ = s := hs.2.2.2 Θ hsub hpc hsΘ
   have ht : tilde s = ∅ := by
@@ -116,7 +117,7 @@ theorem Frame.exists_vertex_of_side (hS : IsSurface S) {Φ : Frame S} {s Θ : Se
 theorem Frame.exists_side_pos (Φ : Frame S) {s Θ : Set S} (hs : s ∈ Φ.sides)
   (hsΘ : closure s ⊆ Θ) {κ : S → Circle} (hκc : ContinuousOn κ Θ) (hκi : InjOn κ Θ)
     (hκ1 : ∀ x ∈ s, κ x ≠ 1) :
-    ∃ (u w : S) (σ : 𝕀 ≃ₜ closure s) (l : ℝ → ℝ), Φ.γ s = [u, w] ∧ (σ 0).1 = u ∧ (σ 1).1 = w
+    ∃ (u w : S) (σ : 𝕀 ≃ₜ closure s) (l : ℝ → ℝ), Φ.γ s = [u, w] ∧ (σ 0).val = u ∧ (σ 1).val = w
       ∧ ContinuousOn l (Icc 0 1) ∧ (StrictMonoOn l (Icc 0 1) ∨ StrictAntiOn l (Icc 0 1)) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, l t ∈ Icc (0 : ℝ) 1 ∧ ee (l t) = κ (linePoint σ t)) ∧ ∀ t ∈ Ioo
         (0 : ℝ) 1, linePoint σ t ∈ s := by
@@ -220,44 +221,47 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
     rw [← hu, inv_mul_cancel₀ (Circle.coe_ne_zero u)]
     rfl
   let Sd := {s : Set S // s ∈ χ.Φ.sides ∧ s ⊆ Θ}
-  have hsd : ∀ s : Sd, _ := fun s : Sd => χ.Φ.exists_side_pos s.2.1 (closure_minimal s.2.2 hcl) hκc
-    hκi fun x hx he => (s.2.1.2.1 hx).2 ((hκi (s.2.2 hx) hn₀Θ (he.trans hκn.symm)) ▸ hn₀)
+  have hsd : ∀ s : Sd, _ :=
+      fun s : Sd => χ.Φ.exists_side_pos s.property.1 (closure_minimal s.property.2 hcl) hκc
+    hκi fun x hx he => (s.property.1.2.1 hx).2 ((hκi (s.property.2 hx) hn₀Θ (he.trans hκn.symm)) ▸
+        hn₀)
   choose uu ww σ l hγ h0 h1 hlc hlm hl hint using hsd
   let pos : Sd → S → ℝ := fun s x => l s (lineCoord (σ s) x)
-  have hpos : ∀ (s : Sd), ∀ x ∈ closure s.1, pos s x ∈ Icc (0 : ℝ) 1 ∧ ee (pos s x) = κ x
+  have hpos : ∀ (s : Sd), ∀ x ∈ closure s.val, pos s x ∈ Icc (0 : ℝ) 1 ∧ ee (pos s x) = κ x
     := fun s x hx => by
     have := hl s _ (lineCoord_mem (σ s) x)
     rwa [linePoint_coord (σ s) hx] at this
-  have hend : ∀ y : {y // y ∈ Y}, ∃ s : Sd, ∃ e ∈ P₀.Γ.E, e ⊆ s.1 ∧ b e ⊆ s.1 ∧
-    (s.1 ∉ χ.Φ.longSides → b e = s.1) ∧ y.1 ∈ tilde (b e) := fun y => by
-    obtain ⟨e, he, heΘ, hy⟩ := y.2
+  have hend : ∀ y : {y // y ∈ Y}, ∃ s : Sd, ∃ e ∈ P₀.Γ.E, e ⊆ s.val ∧ b e ⊆ s.val ∧
+    (s.val ∉ χ.Φ.longSides → b e = s.val) ∧ y.val ∈ tilde (b e) := fun y => by
+    obtain ⟨e, he, heΘ, hy⟩ := y.property
     obtain ⟨s, hs, hsΘ, h1, h2, h3⟩ := exists_side_of_cuffEnds hS hM.edge hΘ he heΘ
     exact ⟨⟨s, hs, hsΘ⟩, e, he, h1, h2, h3, hy⟩
   choose sd ed hed hes hbs hsh hyt using hend
-  have hyc : ∀ y : {y // y ∈ Y}, y.1 ∈ closure (sd y).1 := fun y => closure_mono (hbs y) (hyt y).1
-  have hvc : ∀ y : {y // y ∈ Y}, endVertex P₀ D.P b y.1 ∈ closure (sd y).1 := fun y => by
+  have hyc : ∀ y : {y // y ∈ Y}, y.val ∈ closure (sd y).val :=
+      fun y => closure_mono (hbs y) (hyt y).1
+  have hvc : ∀ y : {y // y ∈ Y}, endVertex P₀ D.P b y.val ∈ closure (sd y).val := fun y => by
     obtain ⟨v, hv, hv'⟩ := exists_isEndOf hM.edge (hed y) (hyt y)
     rw [hM.endVertex_eq hS hv']
     exact closure_mono (hes y) hv.1
   let A₀ : S → ℝ := fun y => if h : y ∈ Y then pos (sd ⟨y, h⟩) y else 0
   let U₀ : S → ℝ := fun y => if h : y ∈ Y then pos (sd ⟨y, h⟩) (endVertex P₀ D.P b y) else 0
-  have hA₀ : ∀ y : {y // y ∈ Y}, A₀ y.1 = pos (sd y) y.1 := fun y => dite_eq_left y.2
-  have hU₀ : ∀ y : {y // y ∈ Y}, U₀ y.1 = pos (sd y) (endVertex P₀ D.P b y.1) := fun y
-    => dite_eq_left y.2
-  have hee : ∀ y : {y // y ∈ Y}, ee (A₀ y.1) = κ y.1 := by
+  have hA₀ : ∀ y : {y // y ∈ Y}, A₀ y.val = pos (sd y) y.val := fun y => dite_eq_left y.property
+  have hU₀ : ∀ y : {y // y ∈ Y}, U₀ y.val = pos (sd y) (endVertex P₀ D.P b y.val) := fun y
+    => dite_eq_left y.property
+  have hee : ∀ y : {y // y ∈ Y}, ee (A₀ y.val) = κ y.val := by
     intro y
     rw [hA₀]
     exact (hpos _ _ (hyc y)).2
   have hYΘ : ∀ y ∈ Y, y ∈ Θ := fun y hy => (hM.cuffEnds_subset hS hΘ hy).1
-  have hinj : ∀ y y' : {y // y ∈ Y}, A₀ y.1 = A₀ y'.1 → y.1 = y'.1 := fun y y' he => hκi
-    (hYΘ _ y.2) (hYΘ _ y'.2) (by rw [← hee, ← hee, he])
-  have hwin : ∀ y y' : {y // y ∈ Y}, y.1 ≠ y'.1 → A₀ y.1 < A₀ y'.1 + 1 := fun y y' hne => by
+  have hinj : ∀ y y' : {y // y ∈ Y}, A₀ y.val = A₀ y'.val → y.val = y'.val := fun y y' he => hκi
+    (hYΘ _ y.property) (hYΘ _ y'.property) (by rw [← hee, ← hee, he])
+  have hwin : ∀ y y' : {y // y ∈ Y}, y.val ≠ y'.val → A₀ y.val < A₀ y'.val + 1 := fun y y' hne => by
     by_contra hn
-    have h1' : A₀ y.1 ∈ Icc (0 : ℝ) 1 := by rw [hA₀]; exact (hpos _ _ (hyc y)).1
-    have h2' : A₀ y'.1 ∈ Icc (0 : ℝ) 1 := by rw [hA₀]; exact (hpos _ _ (hyc y')).1
-    have e1 : A₀ y.1 = 1 := le_antisymm h1'.2 (by linarith [h2'.1])
-    have e2 : A₀ y'.1 = 0 := le_antisymm (by linarith [h1'.2]) h2'.1
-    refine hne (hκi (hYΘ _ y.2) (hYΘ _ y'.2) ?_)
+    have h1' : A₀ y.val ∈ Icc (0 : ℝ) 1 := by rw [hA₀]; exact (hpos _ _ (hyc y)).1
+    have h2' : A₀ y'.val ∈ Icc (0 : ℝ) 1 := by rw [hA₀]; exact (hpos _ _ (hyc y')).1
+    have e1 : A₀ y.val = 1 := le_antisymm h1'.2 (by linarith [h2'.1])
+    have e2 : A₀ y'.val = 0 := le_antisymm (by linarith [h1'.2]) h2'.1
+    refine hne (hκi (hYΘ _ y.property) (hYΘ _ y'.property) ?_)
     rw [← hee, ← hee, e1, e2]
     simp [ee]
   have hback : ∀ {y}, capBack cap (cap.emb y) = y := fun {y} => capBack_emb cap y
@@ -276,7 +280,7 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
       (cap.emb y)))
     rw [hback, hU₀ ⟨y, hy⟩, (hpos _ _ (hvc ⟨y, hy⟩)).2]
     have hv := hvc ⟨y, hy⟩
-    have hvΘ : endVertex P₀ D.P b y ∈ Θ := closure_minimal (sd ⟨y, hy⟩).2.2 hcl hv
+    have hvΘ : endVertex P₀ D.P b y ∈ Θ := closure_minimal (sd ⟨y, hy⟩).property.2 hcl hv
     rw [hκe _ hvΘ]
     exact hch''.gh (hΘS _ hvΘ)
   · rintro _ ⟨y, hy, rfl⟩ _ ⟨y', hy', rfl⟩ hlt
@@ -303,12 +307,15 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
       have hc3 := lineCoord_mem (σ s) (endVertex P₀ D.P b y)
       have hc4 := lineCoord_mem (σ s) (endVertex P₀ D.P b y')
       have key : ∀ {x x' : {y // y ∈ Y}}, (x = Y₁ ∧ x' = Y₂ ∨ x = Y₂ ∧ x' = Y₁) → lineCoord
-        (σ s) x.1 < lineCoord (σ s) x'.1 → lineCoord (σ s) (endVertex P₀ D.P b x.1) ≤ lineCoord
-          (σ s) (endVertex P₀ D.P b x'.1) := by
+        (σ s) x.val < lineCoord (σ s) x'.val → lineCoord (σ s) (endVertex P₀ D.P b x.val) ≤
+            lineCoord
+          (σ s) (endVertex P₀ D.P b x'.val) := by
         rintro x x' (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) h
-        · exact hM.lineCoord_endVertex_le hS s.2.1 (hγ s) (σ s) (h0 s) (h1 s) hΘ s.2.2 (hed _)
+        · exact hM.lineCoord_endVertex_le hS s.property.1 (hγ s) (σ s) (h0 s) (h1 s) hΘ s.property.2
+              (hed _)
             (hed _) (hes _) e₂ (hbs _) b₂ (hsh _) s₂ (hyt _) (hyt _) h
-        · exact hM.lineCoord_endVertex_le hS s.2.1 (hγ s) (σ s) (h0 s) (h1 s) hΘ s.2.2 (hed _)
+        · exact hM.lineCoord_endVertex_le hS s.property.1 (hγ s) (σ s) (h0 s) (h1 s) hΘ s.property.2
+              (hed _)
             (hed _) e₂ (hes _) b₂ (hbs _) s₂ (hsh _) (hyt _) (hyt _) h
       rcases hlm s with hm | hm
       · have h3 : lineCoord (σ s) y < lineCoord (σ s) y' := (hm.lt_iff_lt hc1 hc2).mp hlt
@@ -322,9 +329,9 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
         (lineCoord_mem _ _) (lineCoord_mem _ _) hlt (not_le.mp hn)
       have h1' := hint (sd Y₁) t ht
       have h2' := hint (sd Y₂) t' ht'
-      have heq := hκi ((sd Y₁).2.2 h1') ((sd Y₂).2.2 h2') he
+      have heq := hκi ((sd Y₁).property.2 h1') ((sd Y₂).property.2 h2') he
       rw [heq] at h1'
-      exact hss (Subtype.ext (arcComponent_eq (sd Y₁).2.1 (sd Y₂).2.1 h1' h2'))
+      exact hss (Subtype.ext (arcComponent_eq (sd Y₁).property.1 (sd Y₂).property.1 h1' h2'))
   · rintro _ ⟨y, hy, rfl⟩ _ ⟨y', hy', rfl⟩ he
     have he' : A₀ y = A₀ y' := by
       have : A₀ (capBack cap (cap.emb y)) = A₀ (capBack cap (cap.emb y')) := he

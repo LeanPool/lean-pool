@@ -65,21 +65,21 @@ theorem subset_of_subsingleton (h : IsCappedSplit C P₁ P₂ ι D) {F : Set S} 
   intro x hx
   by_contra hn
   have hx₂ : x ∈ P₂ := (show x ∈ P₁ ∪ P₂ from h.union ▸ mem_univ x).resolve_left hn
-  let U : Set Circle := {w | (e w).1 ∉ P₁}
+  let U : Set Circle := {w | (e w).val ∉ P₁}
   have hU : IsOpen U := by
-    have hc : Continuous fun w => (e w).1 := continuous_subtype_val.comp e.continuous
+    have hc : Continuous fun w => (e w).val := continuous_subtypeVal.comp e.continuous
     exact (h.isClosed₁.preimage hc).isOpen_compl
   let w₀ := e.symm ⟨x, hx⟩
-  have hw₀ : (e w₀).1 = x := by simp [w₀]
+  have hw₀ : (e w₀).val = x := by simp [w₀]
   have hUs : U = {w₀} := by
     apply Subset.antisymm
     · intro w hw
-      have hw₂ : (e w).1 ∈ P₂ :=
-        (show (e w).1 ∈ P₁ ∪ P₂ from h.union ▸ mem_univ _).resolve_left hw
-      have := hF ⟨(e w).2, hw₂⟩ ⟨hx, hx₂⟩
+      have hw₂ : (e w).val ∈ P₂ :=
+        (show (e w).val ∈ P₁ ∪ P₂ from h.union ▸ mem_univ _).resolve_left hw
+      have := hF ⟨(e w).property, hw₂⟩ ⟨hx, hx₂⟩
       exact e.injective (Subtype.ext (this.trans hw₀.symm))
     · rintro w rfl
-      change (e w₀).1 ∉ P₁
+      change (e w₀).val ∉ P₁
       rwa [hw₀]
   have huniv : U = univ := by
     apply IsClopen.eq_univ ⟨?_, hU⟩ ⟨w₀, ?_⟩
@@ -143,7 +143,7 @@ theorem respect_of_inside [ConnectedSpace T] (h : IsCappedSplit C P₁ P₂ ι D
     rw [subBd_eq_frontier, IsClosedDisc.frontier_eq_discBd hSS hΔd, hbF]
   have hfrS : frontier (capDown ι Δ₁) = F := by rw [← subBd_eq_frontier, hsub]
   have hcl := hΔd.isClosed
-  have hiff : ∀ p : P₁, ι p ∈ Δ₁ ↔ p.1 ∈ capDown ι Δ₁ := by
+  have hiff : ∀ p : P₁, ι p ∈ Δ₁ ↔ p.val ∈ capDown ι Δ₁ := by
     intro p
     constructor
     · intro hp
@@ -357,7 +357,7 @@ theorem exists_disc_of_pieces [NeZero n] (h : IsCappedSplit C P₁ P₂ ι D) (h
   have hnO : IsNullHomotopicOArcIn Z (range φ) := by
     let e : Circle ≃ₜ range φ := (φ.continuous.isClosedEmbedding hφ).isEmbedding.toHomeomorph
     refine ⟨e, z, hZ₁ (.inl hz), ?_⟩
-    have he : (⟨fun x => (e x).1, continuous_subtype_val.comp e.continuous⟩ : C(Circle, S)) = φ :=
+    have he : (⟨fun x => (e x).val, continuous_subtypeVal.comp e.continuous⟩ : C(Circle, S)) = φ :=
       ContinuousMap.ext fun x => rfl
     rw [he]
     exact hhom
@@ -375,7 +375,7 @@ theorem mem_of_sides (h : IsCappedSplit C P₁ P₂ ι D) (hΓ : IsCappedDrawing
     (hmem : ∀ G ∈ J, ((PaintingOrDrawing.drawing Γ₁).inter (Δ₁ G),
       (PaintingOrDrawing.drawing Γ₁).interOutside (Δ₁ G)) ∈ 𝒯)
     (hLF : ∀ G ∈ J, ∀ x ∈ frontier (Δ₁ G), x ∈ range ι → x ∈ capUp ι F)
-    (hcV : ∀ p : P₁, p.1 ∈ Γ.V → p.1 ∈ Δ → p.1 ∈ F ∧ p.1 ∈ P₂ ∨ ∃ G ∈ J, ι p ∈ Δ₁ G)
+    (hcV : ∀ p : P₁, p.val ∈ Γ.V → p.val ∈ Δ → p.val ∈ F ∧ p.val ∈ P₂ ∨ ∃ G ∈ J, ι p ∈ Δ₁ G)
     (hcE : ∀ e ∈ Γ₁.E, e ⊆ capUp ι Δ → ∃ G ∈ J, e ⊆ Δ₁ G) :
     ((PaintingOrDrawing.drawing Γ).inter Δ, (PaintingOrDrawing.drawing Γ).interOutside Δ) ∈
       inducedAcross ι Γ Γ₁ θ 𝒯 := by
@@ -384,26 +384,26 @@ theorem mem_of_sides (h : IsCappedSplit C P₁ P₂ ι D) (hΓ : IsCappedDrawing
   have hιi := hι.injective
   have hcP : CompactSpace P₁ := h.manifold₁.1
   have hclUp : ∀ {X : Set S}, IsClosed X → IsClosed (capUp ι X) := fun hX =>
-    ((hX.preimage continuous_subtype_val).isCompact.image hι.continuous).isClosed
+    ((hX.preimage continuous_subtypeVal).isCompact.image hι.continuous).isClosed
   set Q₁ := capUp ι Δ with hQ₁
   set Q₂ := capUp ι (closure (univ \ Δ)) with hQ₂
-  have hmid : ∀ p : P₁, ι p ∈ Q₁ → ι p ∈ Q₂ → p.1 ∈ F := by
+  have hmid : ∀ p : P₁, ι p ∈ Q₁ → ι p ∈ Q₂ → p.val ∈ F := by
     intro p h₁ h₂
     have h₁' := (mem_capUp_val hιi).mp h₁
     have h₂' := (mem_capUp_val hιi).mp h₂
     rw [← hfr, frontier_eq_closure_inter_closure, compl_eq_univ_sdiff]
     exact ⟨subset_closure h₁', h₂'⟩
-  have hF2 : ∀ p : P₁, p.1 ∈ F → ι p ∈ Q₁ ∩ Q₂ := by
+  have hF2 : ∀ p : P₁, p.val ∈ F → ι p ∈ Q₁ ∩ Q₂ := by
     intro p hp
-    have hp' : p.1 ∈ frontier Δ := hfr ▸ hp
-    have hp2 := (mem_closure_diff_iff hΔ p.1).mpr (.inr hp')
+    have hp' : p.val ∈ frontier Δ := hfr ▸ hp
+    have hp2 := (mem_closure_diff_iff hΔ p.val).mpr (.inr hp')
     exact ⟨(mem_capUp_val hιi).mpr (frontier_subset_closure hp' |> hΔ.closure_subset),
       (mem_capUp_val hιi).mpr hp2⟩
   have hcov : ∀ p : P₁, ι p ∈ Q₁ ∪ Q₂ := by
     intro p
-    by_cases hp : p.1 ∈ Δ
+    by_cases hp : p.val ∈ Δ
     · exact .inl ⟨p, hp, rfl⟩
-    · exact .inr ⟨p, (mem_closure_diff_iff hΔ p.1).mpr (.inl hp), rfl⟩
+    · exact .inr ⟨p, (mem_closure_diff_iff hΔ p.val).mpr (.inl hp), rfl⟩
   have hF₁ : F ∩ Γ.V ∩ P₁ ⊆ P₁ := inter_subset_right
   set Y₀ := capUp ι (F ∩ Γ.V ∩ P₁) with hY₀
   have hY₀V : Y₀ ⊆ Γ₁.V := by
@@ -416,7 +416,7 @@ theorem mem_of_sides (h : IsCappedSplit C P₁ P₂ ι D) (hΓ : IsCappedDrawing
   have hsub : Γ₁.V ∩ (Q₁ ∩ Q₂) ⊆ Y₀ := by
     rintro y ⟨hy, ⟨p, hp, rfl⟩, h₂⟩
     rw [hΓ.2] at hy
-    exact ⟨p, ⟨⟨hmid p ⟨p, hp, rfl⟩ h₂, (mem_capUp_val hιi).mp hy⟩, p.2⟩, rfl⟩
+    exact ⟨p, ⟨⟨hmid p ⟨p, hp, rfl⟩ h₂, (mem_capUp_val hιi).mp hy⟩, p.property⟩, rfl⟩
   let side : Set Circle → Hypergraph T (Set T) × Hypergraph T (Set T) := fun G =>
     ((PaintingOrDrawing.drawing Γ₁).inter (Δ₁ G), (PaintingOrDrawing.drawing Γ₁).interOutside
       (Δ₁ G))
@@ -460,11 +460,11 @@ theorem mem_of_sides (h : IsCappedSplit C P₁ P₂ ι D) (hΓ : IsCappedDrawing
         obtain ⟨q, hq, rfl⟩ := hLF G (Finset.mem_toList.mp hG) y hyF hyr
         exact ⟨hyV', hF2 q hq⟩
     · rintro y ⟨hyV, ⟨p, hp, rfl⟩⟩
-      have hpV : p.1 ∈ Γ.V := by
+      have hpV : p.val ∈ Γ.V := by
         rw [hΓ.2] at hyV
         exact (mem_capUp_val hιi).mp hyV
       rcases hcV p hpV hp with ⟨hF, -⟩ | ⟨G, hG, hpG⟩
-      · exact ⟨_, List.mem_cons_self, ⟨hyV, ⟨p, ⟨⟨hF, hpV⟩, p.2⟩, rfl⟩⟩⟩
+      · exact ⟨_, List.mem_cons_self, ⟨hyV, ⟨p, ⟨⟨hF, hpV⟩, p.property⟩, rfl⟩⟩⟩
       · refine ⟨side G, List.mem_cons_of_mem _ (List.mem_map.mpr ⟨G, Finset.mem_toList.mpr hG,
           rfl⟩), ?_⟩
         exact ⟨hyV, hpG⟩
@@ -621,34 +621,34 @@ theorem respect_of_cross [NeZero n] [ConnectedSpace T] (h : IsCappedSplit C P₁
     := fun G hG x hx hr =>
     capUp_mono (image_subset_range _ _) ((hab G hG).2.frontier₁ x hx hr)
   have hlift : ∀ G ∈ J, ∀ A' : Set T, IsPreconnected A' → A' ⊆ range ι →
-      (∀ q : P₁, ι q ∈ A' → q.1 ∉ range φ) → (A' ∩ Δ₁ G).Nonempty → A' ⊆ Δ₁ G := by
+      (∀ q : P₁, ι q ∈ A' → q.val ∉ range φ) → (A' ∩ Δ₁ G).Nonempty → A' ⊆ Δ₁ G := by
     intro G hG A' hc hr hmiss hne
     refine subset_of_frontier hc (hab G hG).2.disc₁.isClosed hne fun y hy hf => ?_
     obtain ⟨q, hq, rfl⟩ := hLF G hG y hf (hr hy)
     exact hmiss q hy hq
   refine mem_of_sides h hΓ hN hT hFN hsmall hcl hfr J Δ₁ (fun G hG => (hab G hG).2.mem) hLF ?_ ?_
   · intro p hpV hpΔ
-    by_cases hp2 : p.1 ∈ P₂
-    · by_cases hpF : p.1 ∈ range φ
+    by_cases hp2 : p.val ∈ P₂
+    · by_cases hpF : p.val ∈ range φ
       · exact .inl ⟨hpF, hp2⟩
       · right
-        have hpm : p.1 ∈ P₁ ∩ P₂ := ⟨p.2, hp2⟩
+        have hpm : p.val ∈ P₁ ∩ P₂ := ⟨p.property, hp2⟩
         rw [h.inter] at hpm
-        have hpW : p.1 ∈ W₀ := ⟨⟨hpV, hpm⟩, hpF⟩
+        have hpW : p.val ∈ W₀ := ⟨⟨hpV, hpm⟩, hpF⟩
         have hy0 := hyv _ hpW
-        set y := yv p.1 with hy
+        set y := yv p.val with hy
         have hmissF : ∀ s ≤ ε₀, β (y, s) ∉ range φ := fun s hs =>
           hfib₀ y s (hy0.symm ▸ hpW) hs
         have hτ : Continuous fun s : 𝕀 => β (y, s) := hβ.cont.comp (Continuous.prodMk_right y)
         have hA₁ : (fun s : 𝕀 => β (y, s)) '' Iic ε₀ ⊆ Δ := by
           refine subset_of_frontier (isPreconnected_Iic.image _ hτ.continuousOn) hcl
-            ⟨p.1, ⟨0, show (⊥ : 𝕀) ≤ ε₀ from bot_le, hy0⟩, hpΔ⟩ ?_
+            ⟨p.val, ⟨0, show (⊥ : 𝕀) ≤ ε₀ from bot_le, hy0⟩, hpΔ⟩ ?_
           rintro _ ⟨s, hs, rfl⟩
           rw [hfr]
           exact hmissF s hs
         have hpv : β (y, ε₀) ∈ Δ := hA₁ ⟨ε₀, le_rfl, rfl⟩
         have hpv2 : β (y, ε₀) ∉ P₂ := hβ.pos _ _ hε₀
-        have hpvQ : β (y, ε₀) ∈ Q := .inl (.inl ⟨p.1, hpW, rfl⟩)
+        have hpvQ : β (y, ε₀) ∈ Q := .inl (.inl ⟨p.val, hpW, rfl⟩)
         obtain ⟨G, hG, hpG⟩ := hoff _ hpv hpv2 hpvQ
         refine ⟨G, hG, ?_⟩
         have hτ' : Continuous fun s : 𝕀 => ι ⟨β (y, s), hβP _⟩ :=
@@ -664,7 +664,7 @@ theorem respect_of_cross [NeZero n] [ConnectedSpace T] (h : IsCappedSplit C P₁
         · exact ⟨_, ⟨ε₀, le_rfl, rfl⟩, (hab G hG).2.sub₁ ⟨⟨_, hβP _⟩, hpG, rfl⟩⟩
         · exact congrArg ι (Subtype.ext hy0)
     · right
-      obtain ⟨G, hG, hpG⟩ := hoff p.1 hpΔ hp2 (.inr ⟨hpV, hp2⟩)
+      obtain ⟨G, hG, hpG⟩ := hoff p.val hpΔ hp2 (.inr ⟨hpV, hp2⟩)
       exact ⟨G, hG, (hab G hG).2.sub₁ ⟨p, hpG, rfl⟩⟩
   · intro e he heQ
     obtain ⟨f, hf, hfP, rfl⟩ := exists_edge_capUp h hΓ hN he
@@ -728,13 +728,13 @@ theorem theorem_5_3_proof [NeZero n] [ConnectedSpace T] (h : IsCappedSplit C P�
   · exact respect_of_inside h hΓ hN H hO hFN hsmall (subset_of_subsingleton h hO hs)
   · obtain ⟨u, hu, v, hv, huv⟩ := not_subsingleton_iff.mp hs
     obtain ⟨e⟩ := hO
-    let φ : C(Circle, S) := ⟨fun x => (e x).1, continuous_subtype_val.comp e.continuous⟩
+    let φ : C(Circle, S) := ⟨fun x => (e x).val, continuous_subtypeVal.comp e.continuous⟩
     have hφ : Function.Injective φ := fun x y hxy => e.injective (Subtype.ext hxy)
     have hr : range φ = F := by
       ext x
       constructor
       · rintro ⟨w, rfl⟩
-        exact (e w).2
+        exact (e w).property
       · intro hx
         exact ⟨e.symm ⟨x, hx⟩, by simp [φ]⟩
     have hu' : φ (e.symm ⟨u, hu.1⟩) = u := by simp [φ]

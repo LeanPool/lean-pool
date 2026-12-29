@@ -222,16 +222,16 @@ theorem exists_alphaCandidate (hS : IsSurface S) [ConnectedSpace S] (habc : 3
   have hsolP : IsSolid P := isSolid_of_isLineWithEnds hS hP
   have hcP : IsPreconnected P := by
     obtain ⟨f, -, -⟩ := id hP
-    have h3 := isPreconnected_range (continuous_subtype_val.comp f.continuous)
+    have h3 := isPreconnected_range (continuous_subtypeVal.comp f.continuous)
     rwa [range_comp, f.surjective.range_eq, image_univ, Subtype.range_coe] at h3
   have hxP : x ∈ P := by
     obtain ⟨f, h0, -⟩ := id hP
     rw [← h0]
-    exact (f 0).2
+    exact (f 0).property
   have hyP : y ∈ P := by
     obtain ⟨f, -, h0⟩ := id hP
     rw [← h0]
-    exact (f 1).2
+    exact (f 1).property
   have hsol : IsSolid (C₁ ∪ P ∪ C₂) := theorem_11_6_proof hS (theorem_11_6_proof hS hA₁.1 hsolP)
     hA₂.1
   have hconn : IsConnected (C₁ ∪ P ∪ C₂) := by

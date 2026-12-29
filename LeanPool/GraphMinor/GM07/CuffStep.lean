@@ -169,8 +169,9 @@ theorem exists_pendant_walk [T1Space S] (hS : IsSurface S) [ConnectedSpace S] (h
               exact ⟨hxe, hxV⟩
             exact hed₀ e ((hedg e).mp he) (mem_image_of_mem j this)
       obtain ⟨f, hf0, hf1⟩ := id hL
-      let Q : Path c₀ a₁ := ⟨⟨fun t => (f t).1, continuous_subtype_val.comp f.continuous⟩, hf0, hf1⟩
-      have hQL : ∀ t, Q t ∈ (walkDrawing G W).U := fun t => (f t).2
+      let Q : Path c₀ a₁ := ⟨⟨fun t => (f t).val, continuous_subtypeVal.comp f.continuous⟩, hf0,
+          hf1⟩
+      have hQL : ∀ t, Q t ∈ (walkDrawing G W).U := fun t => (f t).property
       refine ⟨a₁, a₂, c₀, c₀, W, Q, hne₂, hset₂, hc₀.2, fun t => ?_, hLint, fun X hX hs
         => not_isOArc_of_subset_line (IsLineWithEnds.isLine hL) hX hs, fun s hs
           => ⟨hsC s hs, rfl⟩, fun _ => hQL⟩

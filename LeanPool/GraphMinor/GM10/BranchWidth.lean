@@ -514,7 +514,7 @@ theorem exists_branchDecomposition_of_exactTreeLabelling_of_isEfficient [Fintype
           exact Set.mem_singleton_iff.1 (hx_u.resolve_left hx_not)
         · rintro rfl
           exact ⟨hf, hnot_mem⟩
-    obtain ⟨e_def, _⟩ : G.edgeSet.Nonempty := Set.nonempty_iff_ne_empty.2 hE_ne_empty
+    obtain ⟨e_def, _⟩ : G.edgeSet.Nonempty := Set.ne_empty_iff_nonempty.1 hE_ne_empty
     let τ (v : ι') : β :=
       if hv : v ∈ leafSet T' then (hleaf_singleton v hv).choose else e_def
     have hτ_mem : ∀ v ∈ leafSet T', τ v ∈ G.edgeSet := by
@@ -1478,46 +1478,46 @@ private theorem tangleNumber_completeGraph_le {n : ℕ} (hn : 2 ≤ n) :
       omega
     exact (h𝒯.axiom1 hsep hord).resolve_right fun hR_mem ↦ h𝒯.axiom3 hR_mem rfl
   let a := n / 3
-  let W₁ : Set (Fin n) := {i : Fin n | a ≤ i.1}
-  let W₂ : Set (Fin n) := {i : Fin n | i.1 < a ∨ 2 * a ≤ i.1}
-  let W₃ : Set (Fin n) := {i : Fin n | i.1 < 2 * a}
+  let W₁ : Set (Fin n) := {i : Fin n | a ≤ i.val}
+  let W₂ : Set (Fin n) := {i : Fin n | i.val < a ∨ 2 * a ≤ i.val}
+  let W₃ : Set (Fin n) := {i : Fin n | i.val < 2 * a}
   have hW₁ : W₁.ncard ≤ θ := by
     let f₁ (i : Fin n) : Fin θ :=
-      ⟨if i.1 - a < θ then i.1 - a else 0, by split_ifs with h <;> omega⟩
+      ⟨if i.val - a < θ then i.val - a else 0, by split_ifs with h <;> omega⟩
     refine ncard_le_of_injOn_fin (f := f₁) ?_
     intro i hi j hj heq
-    have hi' : i.1 - a < θ := by have := hi; have := i.2; omega
-    have hj' : j.1 - a < θ := by have := hj; have := j.2; omega
-    have hval : (f₁ i).1 = (f₁ j).1 := congrArg Fin.val heq
+    have hi' : i.val - a < θ := by have := hi; have := i.isLt; omega
+    have hj' : j.val - a < θ := by have := hj; have := j.isLt; omega
+    have hval : (f₁ i).val = (f₁ j).val := congrArg Fin.val heq
     simp only [f₁, hi', hj', ↓reduceIte] at hval
-    have : a ≤ i.1 := hi
-    have : a ≤ j.1 := hj
+    have : a ≤ i.val := hi
+    have : a ≤ j.val := hj
     exact Fin.ext (by omega)
   have hW₂ : W₂.ncard ≤ θ := by
-    let g₂ (i : Fin n) : ℕ := if i.1 < a then i.1 else i.1 - a
+    let g₂ (i : Fin n) : ℕ := if i.val < a then i.val else i.val - a
     let f₂ (i : Fin n) : Fin θ :=
       ⟨if g₂ i < θ then g₂ i else 0, by split_ifs with h <;> omega⟩
     refine ncard_le_of_injOn_fin (f := f₂) ?_
     intro i hi j hj heq
     have hi' : g₂ i < θ := by
       dsimp [g₂]
-      rcases hi with h | h <;> have := i.2 <;> split_ifs <;> omega
+      rcases hi with h | h <;> have := i.isLt <;> split_ifs <;> omega
     have hj' : g₂ j < θ := by
       dsimp [g₂]
-      rcases hj with h | h <;> have := j.2 <;> split_ifs <;> omega
-    have hval : (f₂ i).1 = (f₂ j).1 := congrArg Fin.val heq
+      rcases hj with h | h <;> have := j.isLt <;> split_ifs <;> omega
+    have hval : (f₂ i).val = (f₂ j).val := congrArg Fin.val heq
     simp only [f₂, hi', hj', ↓reduceIte] at hval
     dsimp [g₂] at hval
     rcases hi with hi1 | hi2 <;> rcases hj with hj1 | hj2 <;>
       split_ifs at hval <;> exact Fin.ext (by omega)
   have hW₃ : W₃.ncard ≤ θ := by
     let f₃ (i : Fin n) : Fin θ :=
-      ⟨if i.1 < θ then i.1 else 0, by split_ifs with h <;> omega⟩
+      ⟨if i.val < θ then i.val else 0, by split_ifs with h <;> omega⟩
     refine ncard_le_of_injOn_fin (f := f₃) ?_
     intro i hi j hj heq
-    have hi' : i.1 < θ := by have : i.1 < 2 * a := hi; omega
-    have hj' : j.1 < θ := by have : j.1 < 2 * a := hj; omega
-    have hval : (f₃ i).1 = (f₃ j).1 := congrArg Fin.val heq
+    have hi' : i.val < θ := by have : i.val < 2 * a := hi; omega
+    have hj' : j.val < θ := by have : j.val < 2 * a := hj; omega
+    have hval : (f₃ i).val = (f₃ j).val := congrArg Fin.val heq
     simp only [f₃, hi', hj', ↓reduceIte] at hval
     exact Fin.ext hval
   have hm₁ := hmem_of_ncard_le W₁ hW₁

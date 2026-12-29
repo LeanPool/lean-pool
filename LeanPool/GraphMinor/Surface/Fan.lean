@@ -62,23 +62,24 @@ theorem exists_chord {Y : Type*} [TopologicalSpace Y] [T2Space Y]
   set p := h a with hp
   set q := h b with hq
   have hpq : p ≠ q := fun he => hab (by rw [← c.gh (hbdΔ ha), ← c.gh (hbdΔ hb), ← hp, ← hq, he])
-  let z : 𝕀 → ℂ := fun t => ((1 - t.1 : ℝ) : ℂ) * p + ((t.1 : ℝ) : ℂ) * q
+  let z : 𝕀 → ℂ := fun t => ((1 - t.val : ℝ) : ℂ) * p + ((t.val : ℝ) : ℂ) * q
   have hzc : Continuous z := by
-    have h1 : Continuous fun t : 𝕀 => ((t.1 : ℝ) : ℂ) := by fun_prop
-    have h2 : Continuous fun t : 𝕀 => ((1 - t.1 : ℝ) : ℂ) := by fun_prop
+    have h1 : Continuous fun t : 𝕀 => ((t.val : ℝ) : ℂ) := by fun_prop
+    have h2 : Continuous fun t : 𝕀 => ((1 - t.val : ℝ) : ℂ) := by fun_prop
     exact (h2.mul continuous_const).add (h1.mul continuous_const)
   have hzb : ∀ t, z t ∈ closedBall (0 : ℂ) 1 := fun t => by
     have h1 := (convex_closedBall (0 : ℂ) 1) (sphere_subset_closedBall (hsph a ha))
-      (sphere_subset_closedBall (hsph b hb)) (a := 1 - t.1) (b := t.1) (by linarith [t.2.2]) t.2.1
+      (sphere_subset_closedBall (hsph b hb)) (a := 1 - t.val) (b :=
+          t.val) (by linarith [t.property.2]) t.property.1
         (by ring)
     simpa [z, Complex.real_smul] using h1
   have hzi : Function.Injective z := fun s t he => by
-    have h1 : ((t.1 - s.1 : ℝ) : ℂ) * (q - p) = 0 := by
+    have h1 : ((t.val - s.val : ℝ) : ℂ) * (q - p) = 0 := by
       simp only [z] at he
       push_cast at he ⊢
       linear_combination -he
     rcases mul_eq_zero.mp h1 with h2 | h2
-    · have h3 : t.1 - s.1 = 0 := by exact_mod_cast h2
+    · have h3 : t.val - s.val = 0 := by exact_mod_cast h2
       exact Subtype.ext (by linarith)
     · exact absurd (sub_eq_zero.mp h2).symm hpq
   have hz0 : z 0 = p := by simp [z]
@@ -103,10 +104,11 @@ theorem exists_chord {Y : Type*} [TopologicalSpace Y] [T2Space Y]
       by_cases ht1 : t = 1
       · exact .inr (by subst ht1; exact hg1)
       exfalso
-      have ht : t.1 ∈ Ioo (0 : ℝ) 1 := ⟨lt_of_le_of_ne t.2.1 (fun he => ht0 (Subtype.ext he.symm)),
-        lt_of_le_of_ne t.2.2 (fun he => ht1 (Subtype.ext he))⟩
+      have ht : t.val ∈ Ioo (0 : ℝ) 1 :=
+          ⟨lt_of_le_of_ne t.property.1 (fun he => ht0 (Subtype.ext he.symm)),
+        lt_of_le_of_ne t.property.2 (fun he => ht1 (Subtype.ext he))⟩
       have h2 := (strictConvex_closedBall ℝ (0 : ℂ) 1) (sphere_subset_closedBall (hsph a ha))
-        (sphere_subset_closedBall (hsph b hb)) hpq (a := 1 - t.1) (b := t.1)
+        (sphere_subset_closedBall (hsph b hb)) hpq (a := 1 - t.val) (b := t.val)
           (by linarith [ht.2]) ht.1 (by ring)
       rw [interior_closedBall _ one_ne_zero, mem_ball_zero_iff] at h2
       have h3 : ‖z t‖ = 1 := by simpa using h1
@@ -186,7 +188,7 @@ private theorem attach_chord_to_fan {Δ Δ₁ Δ₂ F X₁ : Set X} {r : 𝕀 �
   have hcq : c ≠ q := fun h => h1 (hr.2 h ▸ hs₁S)
   have hcu : c ≠ u := fun h => h1 (hr.2 h ▸ hs₀)
   have huq : u ≠ q := fun h => hs₁n (hr.2 h).symm
-  have hcbd : c ∈ discBd Δ := hmemr s₀.2.2
+  have hcbd : c ∈ discBd Δ := hmemr s₀.property.2
   have hcF : c ∈ F := hF.left_mem
   have hqF : q ∈ F := hF.right_mem
   have hFb₁ : F ⊆ discBd Δ₁ := hb₁ ▸ subset_union_right
@@ -263,7 +265,7 @@ private theorem attach_chord_to_fan {Δ Δ₁ Δ₂ F X₁ : Set X} {r : 𝕀 �
               by_cases hs2 : s = s₁
               · exact .inr (.inr (congrArg r hs2))
               · exfalso
-                have h6 : r s ∈ X₂ := ⟨⟨s, ⟨h5, s.2.2⟩, rfl⟩, by
+                have h6 : r s ∈ X₂ := ⟨⟨s, ⟨h5, s.property.2⟩, rfl⟩, by
                   rintro (h7 | h7)
                   · exact hs2 (hr.2 h7)
                   · exact h1 ((hr.2 h7) ▸ Finset.mem_coe.mp hs)⟩
@@ -550,10 +552,10 @@ theorem exists_disc_fan (n : ℕ) : ∀ {Δ B : Set X} {r : 𝕀 → X} (S : Fin
     have hQ : (r '' (S : Set 𝕀)) ⊆ discBd Δ := by
       rintro _ ⟨x, hx, rfl⟩
       rw [hbd]
-      exact .inl ⟨x, ⟨hmin x hx, x.2.2⟩, rfl⟩
+      exact .inl ⟨x, ⟨hmin x hx, x.property.2⟩, rfl⟩
     have hc : r 1 ∈ discBd Δ := by
       rw [hbd]
-      exact .inl ⟨1, ⟨s₀.2.2, le_rfl⟩, rfl⟩
+      exact .inl ⟨1, ⟨s₀.property.2, le_rfl⟩, rfl⟩
     refine ⟨∅, {Δ}, ⟨finite_empty, finite_singleton _, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
       by simp, by simp, by simp, by simp⟩
     · rintro _ rfl
@@ -599,7 +601,7 @@ theorem exists_disc_fan (n : ℕ) : ∀ {Δ B : Set X} {r : 𝕀 → X} (S : Fin
     have h01 : s₀ < s₁ := lt_of_le_of_ne (hmin _ hs₁S) hs₁n.symm
     have hmin' : ∀ s ∈ S.erase s₀, s₁ ≤ s := fun s hs => Finset.min'_le _ _ hs
     have hs₁1 : s₁ ≠ 1 := fun h => h1 (h ▸ hs₁S)
-    have hs₁lt : s₁ < 1 := lt_of_le_of_ne s₁.2.2 hs₁1
+    have hs₁lt : s₁ < 1 := lt_of_le_of_ne s₁.property.2 hs₁1
     have hs₀lt : s₀ < 1 := h01.trans hs₁lt
     set c := r 1 with hc
     set u := r s₀ with hu
@@ -609,8 +611,8 @@ theorem exists_disc_fan (n : ℕ) : ∀ {Δ B : Set X} {r : 𝕀 → X} (S : Fin
     have hcu : c ≠ u := fun h => hs₀lt.ne (hr.2 h).symm
     have hmemr : ∀ {x}, s₀ ≤ x → r x ∈ discBd Δ := fun {x} hx => by
       rw [hbd]
-      exact .inl ⟨x, ⟨hx, x.2.2⟩, rfl⟩
-    have hcbd : c ∈ discBd Δ := hmemr s₀.2.2
+      exact .inl ⟨x, ⟨hx, x.property.2⟩, rfl⟩
+    have hcbd : c ∈ discBd Δ := hmemr s₀.property.2
     have hqbd : q ∈ discBd Δ := hmemr h01.le
     obtain ⟨F, hF, hFΔ, hFbd⟩ := exists_chord hΔ hcbd hqbd hcq
     obtain ⟨A₁, A₂, Δ₁, Δ₂, hA, hcomp, hΔ₁, hΔ₂, hun, hint, hb₁, hb₂, -⟩
@@ -658,7 +660,7 @@ theorem exists_disc_fan (n : ℕ) : ∀ {Δ B : Set X} {r : 𝕀 → X} (S : Fin
       · refine ⟨hBsub h2, ?_⟩
         rintro (rfl | rfl)
         · exact h3 rfl
-        · have h4 : q ∈ r '' Icc s₀ 1 ∩ B := ⟨⟨s₁, ⟨h01.le, s₁.2.2⟩, rfl⟩, h2⟩
+        · have h4 : q ∈ r '' Icc s₀ 1 ∩ B := ⟨⟨s₁, ⟨h01.le, s₁.property.2⟩, rfl⟩, h2⟩
           rw [hmeet] at h4
           rcases h4 with h4 | h4
           · exact huq h4.symm
@@ -683,7 +685,7 @@ theorem exists_disc_fan (n : ℕ) : ∀ {Δ B : Set X} {r : 𝕀 → X} (S : Fin
         subst hab
         have : b = s₁ := le_antisymm ha.2 hb.1
         exact h3 (by rw [this]; rfl)
-      · have h5 : r b ∈ r '' Icc s₀ 1 ∩ B := ⟨⟨b, ⟨h01.le.trans hb.1, b.2.2⟩, rfl⟩, he ▸ h2⟩
+      · have h5 : r b ∈ r '' Icc s₀ 1 ∩ B := ⟨⟨b, ⟨h01.le.trans hb.1, b.property.2⟩, rfl⟩, he ▸ h2⟩
         rw [hmeet] at h5
         rcases h5 with h5 | h5
         · have h6 : b = s₀ := hr.2 h5
@@ -758,13 +760,14 @@ theorem fan_side {Δ L F₁ F₂ P : Set X} {a b c : X} (hΔ : IsClosedDisc Δ) 
   have hI : (Icc (0 : 𝕀) 1) = univ := by
     ext x
     simp only [mem_Icc, mem_univ, iff_true]
-    exact ⟨x.2.1, x.2.2⟩
+    exact ⟨x.property.1, x.property.2⟩
   have hBd : discBd Δ = r '' Icc 0 1 ∪ F₁ := by
     rw [hI, image_univ, hrr, hbd, union_right_comm]
   have hmt : r '' Icc 0 1 ∩ F₁ = {r 0, r 1} := by
     rw [hI, image_univ, hrr, hr0, hr1, union_inter_distrib_right, hm₁, inter_comm F₂, hm]
     rfl
-  obtain ⟨𝓛, 𝓒, hf, h3, h4, h5, h6⟩ := exists_disc_fan n S 0 hn hΔ hr h0S (fun s _ => s.2.1) h1S
+  obtain ⟨𝓛, 𝓒, hf, h3, h4, h5,
+      h6⟩ := exists_disc_fan n S 0 hn hΔ hr h0S (fun s _ => s.property.1) h1S
     (by rwa [hr0, hr1]) hBd hmt
   rw [hrS, hr1] at hf
   rw [hr1] at h6
@@ -795,7 +798,7 @@ theorem fan_side {Δ L F₁ F₂ P : Set X} {a b c : X} (hΔ : IsClosedDisc Δ) 
       change r 1 ∈ F₂
       rw [hr1]
       exact h₂.left_mem
-    have htF : t ∈ r ⁻¹' F₂ := hpre.Icc_subset htbF h1F ⟨hst.le, t.2.2⟩
+    have htF : t ∈ r ⁻¹' F₂ := hpre.Icc_subset htbF h1F ⟨hst.le, t.property.2⟩
     have h9 : r t ∈ L ∩ F₂ := ⟨hPL (hSm.mp ht), htF⟩
     rw [hm₂] at h9
     exact hst.ne (hr.2 (htb.trans h9.symm))
@@ -1361,7 +1364,7 @@ theorem exists_cone {Δ P : Set X} (hΔ : IsClosedDisc Δ) (hP : P.Finite)
     rw [← image_union, Icc_union_Icc_eq_Icc hm0.le hm1.le, ← hfr]
     ext x
     simp only [mem_range, mem_image, mem_Icc]
-    exact ⟨fun ⟨t, ht⟩ => ⟨t, ⟨t.2.1, t.2.2⟩, ht⟩, fun ⟨t, _, ht⟩ => ⟨t, ht⟩⟩
+    exact ⟨fun ⟨t, ht⟩ => ⟨t, ⟨t.property.1, t.property.2⟩, ht⟩, fun ⟨t, _, ht⟩ => ⟨t, ht⟩⟩
   have hF₁F₂ : F₁ ∩ F₂ = {c} := by
     ext x
     constructor

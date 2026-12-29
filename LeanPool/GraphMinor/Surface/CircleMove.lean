@@ -112,7 +112,7 @@ theorem fract_of_mem_Ico {u : ℝ} (hu : u ∈ Ico (0 : ℝ) 1) : Int.fract u = 
 theorem exists_circle_param {T : Type*} [TopologicalSpace T] [T2Space T] {ρ : ℝ → T}
   (hc : ContinuousOn ρ (Icc 0 1))
     (hi : InjOn ρ (Ico 0 1)) (h01 : ρ 0 = ρ 1) :
-    ∃ φ : Circle ≃ₜ (ρ '' Icc 0 1 : Set T), ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee u)).1 = ρ u := by
+    ∃ φ : Circle ≃ₜ (ρ '' Icc 0 1 : Set T), ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee u)).val = ρ u := by
   classical
   have hg : Continuous (ρ ∘ Int.fract) := ContinuousOn.comp_fract'' hc h01
   obtain ⟨G, hG, hval⟩ := exists_circle_descend hg fun x => by simp
@@ -252,7 +252,8 @@ theorem exists_move_loop {S : Type u} [TopologicalSpace S] (hS : IsSurface S) {C
     (hCU : C ⊆ U) (φ : Circle ≃ₜ C) {τ : ℝ → ℝ} (hc : ContinuousOn τ (Icc 0 1))
       (hm : StrictMonoOn τ (Icc 0 1))
     (h1 : τ 1 = τ 0 + 1) :
-    ∃ α : S ≃ₜ S, (∀ u ∈ Icc (0 : ℝ) 1, α (φ (ee u)).1 = (φ (ee (τ u))).1) ∧ ∀ x ∉ U, α x = x := by
+    ∃ α : S ≃ₜ S, (∀ u ∈ Icc (0 : ℝ) 1, α (φ (ee u)).val = (φ (ee (τ u))).val) ∧ ∀ x ∉ U, α x = x :=
+        by
   obtain ⟨h, h2, h3⟩ := exists_circle_homeo hc hm h1
   obtain ⟨α, h4, h5⟩ := move_cuff S C U φ h hS hC hU hCU h2
   exact ⟨α, fun u hu => by rw [h4, h3 u hu], h5⟩
@@ -260,11 +261,11 @@ theorem exists_move_loop {S : Type u} [TopologicalSpace S] (hS : IsSurface S) {C
 /-- A path in a circle lifts to the real line. -/
 theorem exists_lift {T : Type*} [TopologicalSpace T] {C : Set T} (φ : Circle ≃ₜ C) {η : ℝ → T}
     (hc : ContinuousOn η (Icc 0 1)) (hη : ∀ u ∈ Icc (0 : ℝ) 1, η u ∈ C) :
-    ∃ m : ℝ → ℝ, ContinuousOn m (Icc 0 1) ∧ ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m u))).1 = η u := by
+    ∃ m : ℝ → ℝ, ContinuousOn m (Icc 0 1) ∧ ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m u))).val = η u := by
   have hpi := Real.pi_pos
-  let γ : C(unitInterval, Circle) := ⟨fun u => φ.symm ⟨η u.1, hη u.1 u.2⟩, by
+  let γ : C(unitInterval, Circle) := ⟨fun u => φ.symm ⟨η u.val, hη u.val u.property⟩, by
     refine φ.symm.continuous.comp (Continuous.subtype_mk ?_ _)
-    exact hc.comp_continuous continuous_subtype_val fun u => u.2⟩
+    exact hc.comp_continuous continuous_subtypeVal fun u => u.property⟩
   obtain ⟨Γ, h1, -⟩ := Circle.isCoveringMap_exp.exists_path_lifts γ (Complex.arg (γ 0))
     (Circle.exp_arg _).symm
   let P : ℝ → unitInterval := projIcc 0 1 zero_le_one
@@ -275,8 +276,8 @@ theorem exists_lift {T : Type*} [TopologicalSpace T] {C : Set T} (φ : Circle �
     unfold ee
     rw [mul_div_cancel₀ _ (by positivity)]
     exact congrFun h1 (P u)
-  have hPu : (P u).1 = u := by simp [P, projIcc_of_mem zero_le_one hu]
-  change (φ (ee (Γ (P u) / (2 * Real.pi)))).1 = η u
+  have hPu : (P u).val = u := by simp [P, projIcc_of_mem zero_le_one hu]
+  change (φ (ee (Γ (P u) / (2 * Real.pi)))).val = η u
   rw [h2]
   simp only [γ, ContinuousMap.coe_mk, Homeomorph.apply_symm_apply, hPu]
 

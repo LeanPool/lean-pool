@@ -60,9 +60,9 @@ theorem IsBigonDisc.vertex_mem {i : Bool} {p : ℕ} (hp : p ≤ (B false).length
   exact mem_iUnion.mpr ⟨i, (mem_walkDrawing_U _ _).mpr (.inl (GraphWalk.vertexAt_mem _ hpi))⟩
 
 theorem IsBigonDisc.exists_place {x : Δ} (hx : x ∈ bd Δ) :
-    ∃ q a i, D.IsPlaced (B i) x.1 q ∧ D.IsCenteredOn x.1 (GraphWalk.vertexAt (B i) q) a ∧ (a
+    ∃ q a i, D.IsPlaced (B i) x.val q ∧ D.IsCenteredOn x.val (GraphWalk.vertexAt (B i) q) a ∧ (a
       = 0 ↔ Odd q) := by
-  have hx' : x.1 ∈ discBd Δ := ⟨x, hx, rfl⟩
+  have hx' : x.val ∈ discBd Δ := ⟨x, hx, rfl⟩
   rw [h.bd_eq] at hx'
   obtain ⟨i, hi⟩ := mem_iUnion.mp hx'
   obtain ⟨q, a, h₁, h₂, h₃⟩ := h.bigon.exists_place i hi
@@ -72,8 +72,8 @@ omit [T2Space S] in
 /-- Points on one side of a block are not separated by the block. -/
 theorem IsBigonDisc.not_crosses {j : ℕ} (hj : 2 * j + 1 ≤ (B false).length) {s t b d : Δ}
   (hs : s ∈ block B Δ j) (ht : t ∈ block B Δ j) {i i' : Bool} {q q' : ℕ} (hb : D.IsPlaced
-    (B i) b.1 q)
-    (hd : D.IsPlaced (B i') d.1 q') (hside : (q < 2 * j + 1 ∧ q' < 2 * j + 1) ∨ (2 * j + 1 < q
+    (B i) b.val q)
+    (hd : D.IsPlaced (B i') d.val q') (hside : (q < 2 * j + 1 ∧ q' < 2 * j + 1) ∨ (2 * j + 1 < q
       ∧ 2 * j + 1 < q')) : ¬ CrossesOn (bd Δ) s t b d := by
   obtain ⟨X, Y, hX, hY, hoff, hsub, hpl⟩ := h.bigon.exists_parts (p := 2 * j + 1) (by omega) hj
   have hsub' : ∀ Z : Set Shat, Z ⊆ X ∪ Y → Z ⊆ Subtype.val '' bd Δ := fun Z hZ ↦ by
@@ -91,7 +91,7 @@ theorem IsBigonDisc.not_crosses {j : ℕ} (hj : 2 * j + 1 ≤ (B false).length) 
 
 omit [T2Space S] in
 theorem IsBigonDisc.notMem_block {j : ℕ} (hj : 2 * j + 1 ≤ (B false).length) {b : Δ} {i : Bool} {q
-  : ℕ} (hb : D.IsPlaced (B i) b.1 q) (hq : q ≠ 2 * j + 1) : b ∉ block B Δ j := by
+  : ℕ} (hb : D.IsPlaced (B i) b.val q) (hq : q ≠ 2 * j + 1) : b ∉ block B Δ j := by
   obtain ⟨X, Y, -, -, hoff, -, hpl⟩ := h.bigon.exists_parts (p := 2 * j + 1) (by omega) hj
   rintro ⟨i', hi'⟩
   simp only at hi'
@@ -131,10 +131,10 @@ theorem IsBigonDisc.union_eq : divisionUnion (blocks B Δ) = G.V ∩ bd Δ := by
     exact this ▸ hz
   · rintro ⟨hxV, hxb⟩
     have hx := (h.sk.mem_V x).mp hxV
-    have hx' : x.1 ∈ discBd Δ := ⟨x, hxb, rfl⟩
+    have hx' : x.val ∈ discBd Δ := ⟨x, hxb, rfl⟩
     rw [h.bd_eq] at hx'
     obtain ⟨i, hi⟩ := mem_iUnion.mp hx'
-    have hG : x.1 ∈ D.rad.G.V := D.rad.isPreRadial.2.1 hx
+    have hG : x.val ∈ D.rad.G.V := D.rad.isPreRadial.2.1 hx
     obtain ⟨q, hq, e⟩ := GraphWalk.exists_vertexAt _ (support_of_mem_U _ hi hG)
     obtain ⟨j, rfl⟩ := (h.bigon.hatV_iff i hq).mp (e ▸ hx)
     refine ⟨_, ⟨j, ?_, rfl⟩, i, e.symm⟩
@@ -148,14 +148,14 @@ theorem IsBigonDisc.isCrossFree : IsCrossFree (bd Δ) (blocks B Δ) := by
   simp only at hi hi'
   have hk' : ∀ i, 2 * k + 1 ≤ (B i).length := fun i ↦ by rw [h.bigon.len i false]; exact hk
   have hjk : j ≠ k := fun e ↦ hne (by rw [e])
-  have p₁ : D.IsPlaced (B i) s'.1 (2 * k + 1) := hi ▸ isPlaced_vertexAt D _ (hk' i)
-  have p₂ : D.IsPlaced (B i') t'.1 (2 * k + 1) := hi' ▸ isPlaced_vertexAt D _ (hk' i')
+  have p₁ : D.IsPlaced (B i) s'.val (2 * k + 1) := hi ▸ isPlaced_vertexAt D _ (hk' i)
+  have p₂ : D.IsPlaced (B i') t'.val (2 * k + 1) := hi' ▸ isPlaced_vertexAt D _ (hk' i')
   exact h.not_crosses hj hs ht p₁ p₂ (by omega) hc
 
 omit [T2Space S] in
 /-- The blocks that count for `x, y` lie between their places. -/
-theorem IsBigonDisc.count_le {x y : Δ} {i i' : Bool} {q q' : ℕ} (hx : D.IsPlaced (B i) x.1 q)
-  (hy : D.IsPlaced (B i') y.1 q') :
+theorem IsBigonDisc.count_le {x y : Δ} {i i' : Bool} {q q' : ℕ} (hx : D.IsPlaced (B i) x.val q)
+  (hy : D.IsPlaced (B i') y.val q') :
     divisionCount (bd Δ) (blocks B Δ) x y + min q q' / 2 ≤ (max q q' + 1) / 2 := by
   classical
   set m := min q q' with hm

@@ -278,7 +278,7 @@ theorem exists_inside_cover (D : TangleDatum cap χ) {A B : Hypergraph S (Set S)
         rcases edge_cases hAB heE with ⟨-, h'⟩ | ⟨h', -⟩
         · exact h' he
         · exact h' ((hcol hf hs hfs).mp h)
-      exact hno s₀ hcase s ⟨hs, hsZ⟩ hm₀ (nonempty_iff_ne_empty.mpr hne)
+      exact hno s₀ hcase s ⟨hs, hsZ⟩ hm₀ (ne_empty_iff_nonempty.mp hne)
     have : Nonempty (Drawing Shat) := ⟨N⟩
     choose! C hC₁ hC₂ hC₃ using hBc
     have hspec : ∀ e ∈ B.edgeSet, IsInsOf D.rad D.ord D.𝒯 (C e) (D.ins (C e)) := fun e he ↦
@@ -337,7 +337,7 @@ theorem exists_inside_cover (D : TangleDatum cap χ) {A B : Hypergraph S (Set S)
     have heE : e ∈ Γ.E := hAB.left_le.edgeSet_subset he
     refine hcov e heE fun f hf s hs hfs ↦ disjoint_iff_inter_eq_empty.mpr ?_
     by_contra hne
-    exact hno s ((hcol hf hs hfs).mpr he) s₀ ⟨hs₀, hcase⟩ (nonempty_iff_ne_empty.mpr hne) hm₀
+    exact hno s ((hcol hf hs hfs).mpr he) s₀ ⟨hs₀, hcase⟩ (ne_empty_iff_nonempty.mp hne) hm₀
 
 end TangleDatum
 

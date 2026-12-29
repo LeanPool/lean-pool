@@ -197,8 +197,9 @@ theorem exists_feature {b : ℕ} (hb : ∀ W, (s.fr W).ρ ≤ b) : ∃ K : Drawi
     (fun x hx ↦ by
     obtain ⟨W, hx⟩ := mem_iUnion.mp hx
     obtain ⟨i, hi, rfl⟩ := mem_iUnion₂.mp hx
-    exact s.cf_sub_bd W.2 (s.arc_cf W i (s.zx_arc W i)))
-  have h2 : ∀ C : cuffs ↥Tᶜ, ∃ p ∈ (s.markN ∪ s.markZ) ∩ C.1, ∃ q ∈ (s.markN ∪ s.markZ) ∩ C.1, p ≠
+    exact s.cf_sub_bd W.property (s.arc_cf W i (s.zx_arc W i)))
+  have h2 : ∀ C : cuffs ↥Tᶜ, ∃ p ∈ (s.markN ∪ s.markZ) ∩ C.val, ∃ q ∈ (s.markN ∪ s.markZ) ∩ C.val, p
+      ≠
     q := fun C ↦ by
     obtain ⟨p, hp, q, hq, hne⟩ := s.two_marks C
     exact ⟨p, ⟨.inl hp.1, hp.2⟩, q, ⟨.inl hq.1, hq.2⟩, hne⟩
@@ -208,7 +209,7 @@ theorem exists_feature {b : ℕ} (hb : ∀ W, (s.fr W).ρ ≤ b) : ∃ K : Drawi
     refine disjoint_left.mpr fun x hx hxb ↦ ?_
     rw [hU, ← s.image_bd] at hx
     obtain ⟨y, -, rfl⟩ := hx
-    exact y.2 (s.bd_sub_T hxb)
+    exact y.property (s.bd_sub_T hxb)
   have hEsub : ∀ e ∈ K.E, e ⊆ K.U := fun e he ↦ he.2.1.trans sdiff_subset
   refine ⟨K, ⟨fun e he ↦ hoff.mono_left (hEsub e he), fun v hv ↦ ?_,
     fun c hc ↦ hoff.mono_right ?_⟩, hU, hV, ?_⟩
@@ -219,7 +220,7 @@ theorem exists_feature {b : ℕ} (hb : ∀ W, (s.fr W).ρ ≤ b) : ∃ K : Drawi
       change _ ∈ arcComponentsIn (K.U \ K.V)
       rw [hE]
       exact mem_image_of_mem _ hR
-    refine ⟨_, hEm, image_closure_subset_closure_image continuous_subtype_val
+    refine ⟨_, hEm, image_closure_subset_closure_image continuous_subtypeVal
       (mem_image_of_mem _ hxR.1), ?_⟩
     rintro ⟨y, hy, e⟩
     exact hxR.2 (Subtype.ext e ▸ hy)
@@ -246,8 +247,8 @@ theorem theorem_14_1_proof : Theorem141Statement.{w} := by
   obtain ⟨𝓕, hf, h𝓕⟩ := GraphMinor.GM19.theorem_5_2_proof S hS χ.connected χ.Φ (2 * (3 *
     (4 * b + 5) * (m + numCuffs S)))
   have : Finite 𝓕 := hf
-  refine ⟨⋃ K₀ : 𝓕, rowPlaces cap hd 𝒮 ω₀ K₀.1 b, IsWellBehavedPlaces.iUnion fun K₀ ↦
-    rowPlaces_wellBehaved hd hcl hS2 hk K₀.1 b, ?_⟩
+  refine ⟨⋃ K₀ : 𝓕, rowPlaces cap hd 𝒮 ω₀ K₀.val b, IsWellBehavedPlaces.iUnion fun K₀ ↦
+    rowPlaces_wellBehaved hd hcl hS2 hk K₀.val b, ?_⟩
   intro D hm hfl
   obtain ⟨𝒲, hc, hnum, hrad⟩ := theorem_12_4_proof D hd hk hn hfl
   have ha : 4 ≤ 5 ^ (2 * m) * n := by
@@ -258,12 +259,12 @@ theorem theorem_14_1_proof : Theorem141Statement.{w} := by
     have h₁ := hfl.1
     have h25 : 5 ^ (2 * m + 2) * n = 25 * (5 ^ (2 * m) * n) := by rw [pow_add]; ring
     omega
-  have hex : ∀ W : ↥𝒲, ∃ fr : WheelFrame D W.1, fr.ρ = D.wheelRadius W.1 := fun W ↦ by
-    have := hrad W.1 W.2
-    exact exists_wheelFrame (hc.all_wheels W.1 W.2) (hc.bd_in_interior W.1 W.2)
-      (hc.interior_vertex W.1 W.2) (by omega)
+  have hex : ∀ W : ↥𝒲, ∃ fr : WheelFrame D W.val, fr.ρ = D.wheelRadius W.val := fun W ↦ by
+    have := hrad W.val W.property
+    exact exists_wheelFrame (hc.all_wheels W.val W.property) (hc.bd_in_interior W.val W.property)
+      (hc.interior_vertex W.val W.property) (by omega)
   choose fr hρ using hex
-  have hb : ∀ W, (fr W).ρ ≤ b := fun W ↦ (hρ W).trans_le (hrad W.1 W.2)
+  have hb : ∀ W, (fr W).ρ ≤ b := fun W ↦ (hρ W).trans_le (hrad W.val W.property)
   have hord : D.rep ≤ D.ord := (tangleRep_spec D.rad D.ord D.𝒯).1
   have hθ : 4 * n * 5 ^ (2 * m) + 3 = 2 * b + 3 := by simp only [b]; ring
   let s₀ : Slice (cutT (cap.emb ∘ Homeomorph.refl S) 𝒲) D := ⟨𝒲, fr, Homeomorph.refl S,

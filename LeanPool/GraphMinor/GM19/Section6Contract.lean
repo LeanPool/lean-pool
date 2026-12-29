@@ -521,13 +521,13 @@ theorem exists_contract (hT : IsClosedSurface S) {D : Drawing S} (hD : LoopFree 
           · exact ⟨hy, hx⟩
           · exact absurd rfl hne
       obtain ⟨ξ⟩ := hFo
-      let γ : C(Circle, S) := ⟨fun z => (ξ z).1, by fun_prop⟩
+      let γ : C(Circle, S) := ⟨fun z => (ξ z).val, by fun_prop⟩
       let γ' : C(Circle, S) := ⟨fun z => c (1, γ z), by fun_prop⟩
       have hγr : range γ = F := by
         ext x
         constructor
         · rintro ⟨z, rfl⟩
-          exact (ξ z).2
+          exact (ξ z).property
         · intro hx
           exact ⟨ξ.symm ⟨x, hx⟩, by simp [γ]⟩
       have hγ'r : range γ' = φ '' F := by
@@ -535,7 +535,7 @@ theorem exists_contract (hT : IsClosedSurface S) {D : Drawing S} (hD : LoopFree 
         rfl
       have hγ'i : Function.Injective γ' := by
         intro z z' h
-        exact ξ.injective (Subtype.ext (hinjF (ξ z).2 (ξ z').2 h))
+        exact ξ.injective (Subtype.ext (hinjF (ξ z).property (ξ z').property h))
       refine finish F Subset.rfl ?_ fun hn => ?_
       · rw [← hγ'r]
         exact isOArc_range hγ'i

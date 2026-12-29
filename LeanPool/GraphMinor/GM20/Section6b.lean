@@ -210,16 +210,16 @@ theorem exists_isIndependentWeight (G : Hypergraph α β) : ∃ v, IsIndependent
     rw [← not_finite_iff_infinite]
     intro hfin
     have h₁ : Module.rank ℚ ℝ = Cardinal.mk ι := b.mk_eq_rank''.symm
-    have h₂ : Cardinal.mk ι < Cardinal.aleph0 := Cardinal.lt_aleph0_iff_finite.mpr hfin
+    have h₂ : Cardinal.mk ι < Cardinal.aleph0 := Cardinal.mk_lt_aleph0_iff.mpr hfin
     rw [← h₁, Real.rank_rat_real] at h₂
     exact absurd h₂ (not_lt.mpr Cardinal.aleph0_le_continuum)
   obtain ⟨g, hg⟩ := exists_injOn_of_finite (δ := ι) (finite_zSet G)
   let v : α ⊕ β → ℝ := fun x ↦ |b (g x)|
   have hpos : ∀ x, 0 < v x := fun x ↦ abs_pos.mpr (b.ne_zero _)
   refine ⟨v, fun x _ ↦ hpos x, ?_⟩
-  have hli : LinearIndependent ℚ (fun x : zSet G ↦ b (g x.1)) :=
-    b.linearIndependent.comp _ fun x y h ↦ Subtype.ext (hg x.2 y.2 h)
-  let s : zSet G → ℚˣ := fun x ↦ if 0 ≤ b (g x.1) then 1 else -1
+  have hli : LinearIndependent ℚ (fun x : zSet G ↦ b (g x.val)) :=
+    b.linearIndependent.comp _ fun x y h ↦ Subtype.ext (hg x.property y.property h)
+  let s : zSet G → ℚˣ := fun x ↦ if 0 ≤ b (g x.val) then 1 else -1
   have := hli.units_smul s
   convert this using 1
   ext x

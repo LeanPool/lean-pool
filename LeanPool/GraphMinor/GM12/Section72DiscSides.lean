@@ -129,9 +129,9 @@ theorem theorem_7_2_disc_side (hS : IsClosedSurface S)
       · rintro ⟨x, hx, rfl⟩
         exact ⟨⟨x, hx.2⟩, hx, (collapse_of_mem hx.2).symm⟩
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨x.1, hx, collapse_of_mem x.2⟩
+        exact ⟨x.val, hx, collapse_of_mem x.property⟩
     rw [heq]
-    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (hop.preimage continuous_subtype_val)
+    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (hop.preimage continuous_subtypeVal)
   have hdis : Disjoint T O := by
     refine disjoint_left.mpr ?_
     rintro z ⟨x, hx, rfl⟩ hzO

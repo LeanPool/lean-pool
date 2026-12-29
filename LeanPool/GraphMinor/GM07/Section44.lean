@@ -164,12 +164,12 @@ private theorem split_forest_edge_near_boundary_vertex
       · obtain rfl : z = v := h
         exact ⟨u, hline.symm⟩
     obtain ⟨f, hf0, -⟩ := hline'
-    let a : unitInterval → S := fun t => (f t).1
+    let a : unitInterval → S := fun t => (f t).val
     have hac : Continuous a := by fun_prop
     have hai : Function.Injective a := fun s t h => f.injective (Subtype.ext h)
     have hr : range a = closure e := by
       ext q
-      exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hq => ⟨f.symm ⟨q, hq⟩, by simp [a]⟩⟩
+      exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hq => ⟨f.symm ⟨q, hq⟩, by simp [a]⟩⟩
     have ha0 : a 0 = z := hf0
     obtain ⟨t, ht0, -, htN⟩ := exists_initial hac (hF z hz).2.2.1
       (show a 0 ∈ F z by rw [ha0]; exact (hF z hz).2.1)
@@ -181,7 +181,7 @@ private theorem split_forest_edge_near_boundary_vertex
     · rintro ⟨s, hs, he'⟩
       have h1 : s = 0 := hai (he'.trans ha0.symm)
       rw [h1] at hs
-      exact absurd (show t.1 ≤ 0 from hs) (not_le.mpr ht0)
+      exact absurd (show t.val ≤ 0 from hs) (not_le.mpr ht0)
   · exact ⟨closure e, ∅, isClosed_closure, by simp, empty_subset _, isPreconnected_empty,
       by simp, hze⟩
 

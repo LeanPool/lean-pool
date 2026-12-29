@@ -245,7 +245,7 @@ theorem IsGrowth.lift [CompactSpace S₁] [T2Space S₁] [T2Space S] {B₀ B : S
   | nil B => exact ⟨[], rfl, .nil _, by simp⟩
   | @free B A l k hA hd _ ih =>
     obtain ⟨f⟩ := hA
-    have hA' : IsLineWithEnds A (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
+    have hA' : IsLineWithEnds A (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
     obtain ⟨A', p', q', hl, -, him, -, heq⟩ := key hsub hA' (by rw [hd]; exact empty_subset _)
     obtain ⟨l', hlen, hg, hpre⟩ := ih (hsub.trans subset_union_left)
     have hlin : IsLine A' := by
@@ -310,7 +310,7 @@ theorem exists_cut_growth {a b : ℕ} (n : ℕ) : ∀ {S : Type u} [TopologicalS
     | nil _ => simp at hl
     | free hA hd h =>
       obtain ⟨f⟩ := hA
-      have hA' : IsLineWithEnds _ (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
+      have hA' : IsLineWithEnds _ (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
       obtain ⟨Y, tY, θ, hcut, -, hmY, -⟩ := exists_cut_free_line hS hm hA' hd
       have := step (by simpa using hl) h hcut hmY hA'.isCompact.isClosed
       rw [listUnion_cons, ← Nat.add_assoc, Nat.add_right_comm]

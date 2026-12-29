@@ -326,7 +326,7 @@ private lemma suffixUnion_le {G : Hypergraph α β} {n : ℕ} {X : Fin n → Hyp
   suffixUnionAux_le hX _
 
 private lemma mem_prefixUnion_vertexSet {n : ℕ} (X : Fin n → Hypergraph α β) (i : ℕ) (v : α) :
-    v ∈ (prefixUnion X i).vertexSet ↔ ∃ j : Fin n, j.1 < i ∧ v ∈ (X j).vertexSet := by
+    v ∈ (prefixUnion X i).vertexSet ↔ ∃ j : Fin n, j.val < i ∧ v ∈ (X j).vertexSet := by
   induction i with
   | zero => simp [prefixUnion]
   | succ i ih =>
@@ -352,7 +352,7 @@ private lemma mem_prefixUnion_vertexSet {n : ℕ} (X : Fin n → Hypergraph α �
         rwa [hj_eq]
 
 private lemma mem_prefixUnion_edgeSet {n : ℕ} (X : Fin n → Hypergraph α β) (i : ℕ) (e : β) :
-    e ∈ (prefixUnion X i).edgeSet ↔ ∃ j : Fin n, j.1 < i ∧ e ∈ (X j).edgeSet := by
+    e ∈ (prefixUnion X i).edgeSet ↔ ∃ j : Fin n, j.val < i ∧ e ∈ (X j).edgeSet := by
   induction i with
   | zero => simp [prefixUnion]
   | succ i ih =>
@@ -379,13 +379,13 @@ private lemma mem_prefixUnion_edgeSet {n : ℕ} (X : Fin n → Hypergraph α β)
 
 private lemma mem_suffixUnionAux_vertexSet {n : ℕ} (X : Fin n → Hypergraph α β) (d : ℕ)
     (hd : d ≤ n) (v : α) :
-    v ∈ (suffixUnionAux X d).vertexSet ↔ ∃ j : Fin n, n - d ≤ j.1 ∧ v ∈ (X j).vertexSet := by
+    v ∈ (suffixUnionAux X d).vertexSet ↔ ∃ j : Fin n, n - d ≤ j.val ∧ v ∈ (X j).vertexSet := by
   induction d with
   | zero =>
     simp only [suffixUnionAux, bot_vertexSet, mem_empty_iff_false, Nat.sub_zero, false_iff,
       not_exists, not_and]
     intro j hj
-    exact absurd hj (not_le_of_gt j.2)
+    exact absurd hj (not_le_of_gt j.isLt)
   | succ d ih =>
     have hd_lt : d < n := Nat.lt_of_succ_le hd
     simp only [suffixUnionAux, union_vertexSet, mem_union, ih (le_of_lt hd_lt)]
@@ -396,7 +396,7 @@ private lemma mem_suffixUnionAux_vertexSet {n : ℕ} (X : Fin n → Hypergraph �
         exact ⟨⟨n + 1 - (d + 1) - 1, by omega⟩, by dsimp; omega, hv⟩
       · exact ⟨j, by omega, hv⟩
     · rintro ⟨j, hj, hv⟩
-      by_cases heq : j.1 = n - (d + 1)
+      by_cases heq : j.val = n - (d + 1)
       · left
         simp only [decompPiece, hcond, and_self, ↓reduceDIte]
         have hj_eq : (⟨n + 1 - (d + 1) - 1, by omega⟩ : Fin n) = j := Fin.ext (by dsimp; omega)
@@ -406,13 +406,13 @@ private lemma mem_suffixUnionAux_vertexSet {n : ℕ} (X : Fin n → Hypergraph �
 
 private lemma mem_suffixUnionAux_edgeSet {n : ℕ} (X : Fin n → Hypergraph α β) (d : ℕ)
     (hd : d ≤ n) (e : β) :
-    e ∈ (suffixUnionAux X d).edgeSet ↔ ∃ j : Fin n, n - d ≤ j.1 ∧ e ∈ (X j).edgeSet := by
+    e ∈ (suffixUnionAux X d).edgeSet ↔ ∃ j : Fin n, n - d ≤ j.val ∧ e ∈ (X j).edgeSet := by
   induction d with
   | zero =>
     simp only [suffixUnionAux, bot_edgeSet, mem_empty_iff_false, Nat.sub_zero, false_iff,
       not_exists, not_and]
     intro j hj
-    exact absurd hj (not_le_of_gt j.2)
+    exact absurd hj (not_le_of_gt j.isLt)
   | succ d ih =>
     have hd_lt : d < n := Nat.lt_of_succ_le hd
     simp only [suffixUnionAux, union_edgeSet, mem_union, ih (le_of_lt hd_lt)]
@@ -423,7 +423,7 @@ private lemma mem_suffixUnionAux_edgeSet {n : ℕ} (X : Fin n → Hypergraph α 
         exact ⟨⟨n + 1 - (d + 1) - 1, by omega⟩, by dsimp; omega, he⟩
       · exact ⟨j, by omega, he⟩
     · rintro ⟨j, hj, he⟩
-      by_cases heq : j.1 = n - (d + 1)
+      by_cases heq : j.val = n - (d + 1)
       · left
         simp only [decompPiece, hcond, and_self, ↓reduceDIte]
         have hj_eq : (⟨n + 1 - (d + 1) - 1, by omega⟩ : Fin n) = j := Fin.ext (by dsimp; omega)
@@ -433,7 +433,7 @@ private lemma mem_suffixUnionAux_edgeSet {n : ℕ} (X : Fin n → Hypergraph α 
 
 private lemma mem_suffixUnion_vertexSet {n : ℕ} (X : Fin n → Hypergraph α β) {k : ℕ}
     (hk1 : 1 ≤ k) (hkn : k ≤ n + 1) (v : α) :
-    v ∈ (suffixUnion X k).vertexSet ↔ ∃ j : Fin n, k - 1 ≤ j.1 ∧ v ∈ (X j).vertexSet := by
+    v ∈ (suffixUnion X k).vertexSet ↔ ∃ j : Fin n, k - 1 ≤ j.val ∧ v ∈ (X j).vertexSet := by
   unfold suffixUnion
   rw [mem_suffixUnionAux_vertexSet X (n + 1 - k) (by omega)]
   have hsub : n - (n + 1 - k) = k - 1 := by omega
@@ -441,7 +441,7 @@ private lemma mem_suffixUnion_vertexSet {n : ℕ} (X : Fin n → Hypergraph α �
 
 private lemma mem_suffixUnion_edgeSet {n : ℕ} (X : Fin n → Hypergraph α β) {k : ℕ}
     (hk1 : 1 ≤ k) (hkn : k ≤ n + 1) (e : β) :
-    e ∈ (suffixUnion X k).edgeSet ↔ ∃ j : Fin n, k - 1 ≤ j.1 ∧ e ∈ (X j).edgeSet := by
+    e ∈ (suffixUnion X k).edgeSet ↔ ∃ j : Fin n, k - 1 ≤ j.val ∧ e ∈ (X j).edgeSet := by
   unfold suffixUnion
   rw [mem_suffixUnionAux_edgeSet X (n + 1 - k) (by omega)]
   have hsub : n - (n + 1 - k) = k - 1 := by omega
@@ -463,30 +463,30 @@ private lemma lemma_2_1_claim_5 {G C : Hypergraph α β} {n p : ℕ}
     (hX_t : ∀ i : Fin n, t i ∈ (X i).vertexSet)
     (i : Fin n) :
     boundaryVertices G (X i) ⊆
-      ((X i).vertexSet ∩ (decompPiece X i.1).vertexSet) ∪
-      ((X i).vertexSet ∩ (decompPiece X (i.1 + 2)).vertexSet) ∪
+      ((X i).vertexSet ∩ (decompPiece X i.val).vertexSet) ∪
+      ((X i).vertexSet ∩ (decompPiece X (i.val + 2)).vertexSet) ∪
       {t i} ∧
     (boundaryVertices G (X i)).ncard ≤ 2 * p + 1 := by
   have hsub : boundaryVertices G (X i) ⊆
-      ((X i).vertexSet ∩ (decompPiece X i.1).vertexSet) ∪
-      ((X i).vertexSet ∩ (decompPiece X (i.1 + 2)).vertexSet) ∪
+      ((X i).vertexSet ∩ (decompPiece X i.val).vertexSet) ∪
+      ((X i).vertexSet ∩ (decompPiece X (i.val + 2)).vertexSet) ∪
       {t i} := by
     rintro v ⟨hvXi, e, ⟨heG, heXi⟩, hinc⟩
     by_cases hlt : ∃ j : Fin n, j < i ∧ v ∈ (X j).vertexSet
     · rcases hlt with ⟨j, hj, hvXj⟩
       left; left
       refine ⟨hvXi, ?_⟩
-      have hi1 : 1 ≤ i.1 ∧ i.1 ≤ n := ⟨by omega, le_of_lt i.2⟩
+      have hi1 : 1 ≤ i.val ∧ i.val ≤ n := ⟨by omega, le_of_lt i.isLt⟩
       simp only [decompPiece, hi1, and_self, ↓reduceDIte]
-      exact hX_betw j ⟨i.1 - 1, by omega⟩ i (Fin.le_iff_val_le_val.mpr (by dsimp; omega))
+      exact hX_betw j ⟨i.val - 1, by omega⟩ i (Fin.le_iff_val_le_val.mpr (by dsimp; omega))
         (Fin.le_iff_val_le_val.mpr (by dsimp; omega)) ⟨hvXj, hvXi⟩
     · by_cases hgt : ∃ j : Fin n, i < j ∧ v ∈ (X j).vertexSet
       · rcases hgt with ⟨j, hj, hvXj⟩
         left; right
         refine ⟨hvXi, ?_⟩
-        have hi2 : 1 ≤ i.1 + 2 ∧ i.1 + 2 ≤ n := ⟨by omega, by omega⟩
+        have hi2 : 1 ≤ i.val + 2 ∧ i.val + 2 ≤ n := ⟨by omega, by omega⟩
         simp only [decompPiece, hi2, and_self, ↓reduceDIte]
-        exact hX_betw i ⟨i.1 + 2 - 1, by omega⟩ j (Fin.le_iff_val_le_val.mpr (by dsimp; omega))
+        exact hX_betw i ⟨i.val + 2 - 1, by omega⟩ j (Fin.le_iff_val_le_val.mpr (by dsimp; omega))
           (Fin.le_iff_val_le_val.mpr (by dsimp; omega)) ⟨hvXi, hvXj⟩
       · right
         push Not at hlt hgt
@@ -513,33 +513,33 @@ private lemma lemma_2_1_claim_5 {G C : Hypergraph α β} {n p : ℕ}
         subst hji
         exact mem_singleton_iff.mpr hj_eq.symm
   refine ⟨hsub, ?_⟩
-  have h1 : ((X i).vertexSet ∩ (decompPiece X i.1).vertexSet).ncard ≤ p := by
-    by_cases hi : 1 ≤ i.1 ∧ i.1 ≤ n
+  have h1 : ((X i).vertexSet ∩ (decompPiece X i.val).vertexSet).ncard ≤ p := by
+    by_cases hi : 1 ≤ i.val ∧ i.val ≤ n
     · simp only [decompPiece, hi, and_self, ↓reduceDIte]
       rw [Set.inter_comm]
-      exact (hX_disj ⟨i.1 - 1, by omega⟩ i (Fin.lt_def.mpr (by dsimp; omega))).2
-    · have hbot : decompPiece X i.1 = ⊥ := dite_eq_right_iff.mpr fun h => (hi h).elim
+      exact (hX_disj ⟨i.val - 1, by omega⟩ i (Fin.lt_def.mpr (by dsimp; omega))).2
+    · have hbot : decompPiece X i.val = ⊥ := dite_eq_right_iff.mpr fun h => (hi h).elim
       rw [hbot]
       simp
-  have h2 : ((X i).vertexSet ∩ (decompPiece X (i.1 + 2)).vertexSet).ncard ≤ p := by
-    by_cases hi : 1 ≤ i.1 + 2 ∧ i.1 + 2 ≤ n
+  have h2 : ((X i).vertexSet ∩ (decompPiece X (i.val + 2)).vertexSet).ncard ≤ p := by
+    by_cases hi : 1 ≤ i.val + 2 ∧ i.val + 2 ≤ n
     · simp only [decompPiece, hi, and_self, ↓reduceDIte]
-      exact (hX_disj i ⟨i.1 + 2 - 1, by omega⟩ (Fin.lt_def.mpr (by dsimp; omega))).2
-    · have hbot : decompPiece X (i.1 + 2) = ⊥ := dite_eq_right_iff.mpr fun h => (hi h).elim
+      exact (hX_disj i ⟨i.val + 2 - 1, by omega⟩ (Fin.lt_def.mpr (by dsimp; omega))).2
+    · have hbot : decompPiece X (i.val + 2) = ⊥ := dite_eq_right_iff.mpr fun h => (hi h).elim
       rw [hbot]
       simp
-  have hfin1 : ((X i).vertexSet ∩ (decompPiece X i.1).vertexSet).Finite :=
+  have hfin1 : ((X i).vertexSet ∩ (decompPiece X i.val).vertexSet).Finite :=
     (X i).vertexSet_finite.inter_of_left _
-  have hfin2 : ((X i).vertexSet ∩ (decompPiece X (i.1 + 2)).vertexSet).Finite :=
+  have hfin2 : ((X i).vertexSet ∩ (decompPiece X (i.val + 2)).vertexSet).Finite :=
     (X i).vertexSet_finite.inter_of_left _
   have hfin_union := (hfin1.union hfin2).union (Set.finite_singleton (t i))
   have hle1 := Set.ncard_le_ncard hsub hfin_union
   have hle2 := Set.ncard_union_le
-    (((X i).vertexSet ∩ (decompPiece X i.1).vertexSet) ∪
-      ((X i).vertexSet ∩ (decompPiece X (i.1 + 2)).vertexSet)) {t i}
+    (((X i).vertexSet ∩ (decompPiece X i.val).vertexSet) ∪
+      ((X i).vertexSet ∩ (decompPiece X (i.val + 2)).vertexSet)) {t i}
   have hle3 := Set.ncard_union_le
-    ((X i).vertexSet ∩ (decompPiece X i.1).vertexSet)
-    ((X i).vertexSet ∩ (decompPiece X (i.1 + 2)).vertexSet)
+    ((X i).vertexSet ∩ (decompPiece X i.val).vertexSet)
+    ((X i).vertexSet ∩ (decompPiece X (i.val + 2)).vertexSet)
   rw [Set.ncard_singleton] at hle2
   omega
 
@@ -632,7 +632,7 @@ private lemma boundaryVertices_prefixUnion_inter_subset {G C A B : Hypergraph α
     have he_not_Pi : e ∉ (prefixUnion X i).edgeSet := fun h => hePiB h heB
     have heC : e ∈ C.edgeSet := hB_le_C.edgeSet_subset heB
     obtain ⟨j, hjE⟩ := hX_E e heC
-    have hij : i ≤ j.1 := by
+    have hij : i ≤ j.val := by
       by_contra! hlt
       exact he_not_Pi ((mem_prefixUnion_edgeSet X i e).mpr ⟨j, hlt, hjE⟩)
     obtain ⟨j₀, hj₀_lt, hvXj₀⟩ := (mem_prefixUnion_vertexSet X i v).mp hvPi
@@ -760,7 +760,7 @@ private lemma boundaryVertices_suffixUnion_inter_subset {G C A B : Hypergraph α
     have he_not_Qk : e ∉ (suffixUnion X k).edgeSet := fun h => heQkB h heB
     have heC : e ∈ C.edgeSet := hB_le_C.edgeSet_subset heB
     obtain ⟨j, hjE⟩ := hX_E e heC
-    have hjk : j.1 < k - 1 := by
+    have hjk : j.val < k - 1 := by
       by_contra! hge
       exact he_not_Qk ((mem_suffixUnion_edgeSet X hk1 (by omega) e).mpr ⟨j, hge, hjE⟩)
     obtain ⟨j₀, hj₀_ge, hvXj₀⟩ := (mem_suffixUnion_vertexSet X hk1 (by omega) v).mp hvQk
@@ -936,12 +936,12 @@ private lemma lemma_2_1_claim_9 {G C A B : Hypergraph α β} {n θ p : ℕ}
         simp only [inter_vertexSet, mem_inter_iff]
         refine ⟨fun h => h.2, fun hvB => ⟨?_, hvB⟩⟩
         obtain ⟨i, hi⟩ := hX_V v (hB_le_C.vertexSet_subset hvB)
-        exact (mem_prefixUnion_vertexSet X j v).mpr ⟨i, i.2, hi⟩
+        exact (mem_prefixUnion_vertexSet X j v).mpr ⟨i, i.isLt, hi⟩
       · ext e
         simp only [inter_edgeSet, mem_inter_iff]
         refine ⟨fun h => h.2, fun heB => ⟨?_, heB⟩⟩
         obtain ⟨i, hi⟩ := hX_E e (hB_le_C.edgeSet_subset heB)
-        exact (mem_prefixUnion_edgeSet X j e).mpr ⟨i, i.2, hi⟩
+        exact (mem_prefixUnion_edgeSet X j e).mpr ⟨i, i.isLt, hi⟩
     rw [hPn_B] at hsmall_PjB
     exact not_isSmallSubgraph_of_mem_tangle h𝒯 hAB hsmall_PjB
   have hge_next : θ ≤ ((prefixUnion X (j + 1)).vertexSet ∩ (A ∩ B).vertexSet).ncard + 2 * p + 1
@@ -1213,15 +1213,15 @@ private theorem le_union_of_close_decomp {G B : Hypergraph α β} {n j k : ℕ}
         ((suffixUnion X k ∩ B) ∪ decompPiece X (k - 1))).vertexSet := by
     intro v hvB
     obtain ⟨i, hvi⟩ := hX_V v hvB
-    by_cases hi1 : i.1 < j
+    by_cases hi1 : i.val < j
     · exact Or.inl (Or.inl ⟨(mem_prefixUnion_vertexSet X j v).mpr ⟨i, hi1, hvi⟩, hvB⟩)
-    · by_cases hi2 : i.1 = j
+    · by_cases hi2 : i.val = j
       · left; right
         have hcond : 1 ≤ j + 1 ∧ j + 1 ≤ n := ⟨by omega, hj_lt_n⟩
         simp only [decompPiece, hcond, and_self, ↓reduceDIte, Nat.add_sub_cancel]
         have hi_eq : (⟨j, hj_lt_n⟩ : Fin n) = i := Fin.ext hi2.symm
         rwa [hi_eq]
-      · by_cases hi3 : k - 1 ≤ i.1
+      · by_cases hi3 : k - 1 ≤ i.val
         · exact Or.inr (Or.inl ⟨(mem_suffixUnion_vertexSet X hk1 hkn v).mpr ⟨i, hi3, hvi⟩, hvB⟩)
         · right; right
           have hcond : 1 ≤ k - 1 ∧ k - 1 ≤ n := ⟨by omega, by omega⟩
@@ -1233,15 +1233,15 @@ private theorem le_union_of_close_decomp {G B : Hypergraph α β} {n j k : ℕ}
         ((suffixUnion X k ∩ B) ∪ decompPiece X (k - 1))).edgeSet := by
     intro e heB
     obtain ⟨i, hei⟩ := hX_E e heB
-    by_cases hi1 : i.1 < j
+    by_cases hi1 : i.val < j
     · exact Or.inl (Or.inl ⟨(mem_prefixUnion_edgeSet X j e).mpr ⟨i, hi1, hei⟩, heB⟩)
-    · by_cases hi2 : i.1 = j
+    · by_cases hi2 : i.val = j
       · left; right
         have hcond : 1 ≤ j + 1 ∧ j + 1 ≤ n := ⟨by omega, hj_lt_n⟩
         simp only [decompPiece, hcond, and_self, ↓reduceDIte, Nat.add_sub_cancel]
         have hi_eq : (⟨j, hj_lt_n⟩ : Fin n) = i := Fin.ext hi2.symm
         rwa [hi_eq]
-      · by_cases hi3 : k - 1 ≤ i.1
+      · by_cases hi3 : k - 1 ≤ i.val
         · exact Or.inr (Or.inl ⟨(mem_suffixUnion_edgeSet X hk1 hkn e).mpr ⟨i, hi3, hei⟩, heB⟩)
         · right; right
           have hcond : 1 ≤ k - 1 ∧ k - 1 ≤ n := ⟨by omega, by omega⟩

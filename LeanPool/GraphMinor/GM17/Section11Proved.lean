@@ -521,7 +521,7 @@ theorem theorem_11_2_proof
   have hXY_fin : (X ∩ Y).Finite := hX_fin.inter_of_left Y
   have hc₀_sub_X : tilde c₀ ⊆ X := by
     intro n hn
-    refine ⟨π.Γ.tilde_subset_N hc₀ hn, hc₀A.1 ?_⟩
+    refine ⟨π.Γ.tilde_subset_N hc₀ hn, hc₀A.vertexSet_subset ?_⟩
     exact π.p2 c₀ hc₀ n ⟨hn, hdom ▸ π.Γ.tilde_subset_N hc₀ hn⟩
   have hI_sub : I ⊆ π.Γ.C := hcov ▸ subset_union_left
   have hJ_sub : J ⊆ π.Γ.C := hcov ▸ subset_union_right
@@ -551,7 +551,7 @@ theorem theorem_11_2_proof
   have hA_small : IsSmallWrt 𝒯 A := ⟨B, hAB⟩
   have hatt_A : (attachments G A).ncard ≤ separationOrder A B :=
     ncard_le_ncard (attachments_subset_inter_of_isSeparation hsep)
-      (G.vertexSet_finite.subset (inter_subset_left.trans hsep.1.1))
+      (G.vertexSet_finite.subset (inter_subset_left.trans hsep.left_le.vertexSet_subset))
   have hX_ne_N : X ≠ π.Γ.N := by
     intro hXN
     apply theorem_4_3_proof h𝒯 π htrue.1 hwarp
@@ -1124,7 +1124,7 @@ private theorem replacement_preserves_truth_profile
     refine ⟨⟨m, hm6⟩, fun j hj => ?_, hm_lt⟩
     apply le_antisymm (htruth_le j)
     by_contra hlt_j
-    exact Nat.find_min hex_nat hj ⟨j.2, lt_of_not_ge hlt_j⟩
+    exact Nat.find_min hex_nat hj ⟨j.isLt, lt_of_not_ge hlt_j⟩
   exact htrue.2.2 π' hπ'_central htruer hπ'_resembles
 
 private theorem replacement_portrayal_keeps_all_disc_nodes
@@ -1329,9 +1329,9 @@ private theorem replacement_portrayal_keeps_all_disc_nodes
   -- Compare `π'.truth` and `π.truth`.
   have hc₁_card : (tilde c₁).ncard = 3 := by
     rw [← hFN_card, hFN, htilde_c₁]
-  have htruth_sub_pos : ∀ i : Fin 6, 0 < i.1 → i.1 < 4 →
-      {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1} ⊆
-      {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1} := by
+  have htruth_sub_pos : ∀ i : Fin 6, 0 < i.val → i.val < 4 →
+      {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} ⊆
+      {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val} := by
     intro i hi_pos _ c ⟨hc_mem, hint, hcard_c⟩
     have hne₁ : c ≠ c₁ := by
       rintro rfl
@@ -1351,7 +1351,7 @@ private theorem replacement_portrayal_keeps_all_disc_nodes
     intro i
     by_cases hi0 : i = 0
     · exact hi0 ▸ htruth_le_0
-    · have hi_pos : 0 < i.1 := Nat.pos_of_ne_zero (fun h => hi0 (Fin.ext h))
+    · have hi_pos : 0 < i.val := Nat.pos_of_ne_zero (fun h => hi0 (Fin.ext h))
       simp only [Portrayal.truth]
       split_ifs with h4 h5
       · exact ncard_le_ncard (htruth_sub_pos i hi_pos h4)
@@ -2098,8 +2098,8 @@ theorem theorem_11_5_proof
   · obtain ⟨d₀, hd₀⟩ := hD_ne
     have hex : ∀ d : π.crossingCells A B,
         ∃ v : α, v ∈ (A ∩ B).vertexSet ∧
-          v ∈ (π.cellGraph d.1).vertexSet \ (sys.S ∪ π.otherVertices d.1) :=
-      fun d => theorem_11_4_proof h𝒯 π htrue hred hwarp hθ sys hsep d.2
+          v ∈ (π.cellGraph d.val).vertexSet \ (sys.S ∪ π.otherVertices d.val) :=
+      fun d => theorem_11_4_proof h𝒯 π htrue hred hwarp hθ sys hsep d.property
     choose v_fn hv_spec using hex
     let f : Set π.S → α := fun d =>
       if hd : d ∈ π.crossingCells A B then v_fn ⟨d, hd⟩ else v_fn ⟨d₀, hd₀⟩
@@ -2250,25 +2250,25 @@ private theorem circumnavigation_walk_crosses_separation
       hΘ).traceVertex i₀ (↑u) (π.Γ.N ∩ Θ).ncard ∈ L₂ := by
   let n₁ := (sys.E Θ hΘ).node i₀
   intro u
-  have hu_A : u.1 ∈ A.vertexSet := hbs₁_sub_A u.2
-  have hv_bs₁ : (sys.SL Θ hΘ).traceVertex i₀ u.1 (π.Γ.N ∩ Θ).ncard ∈ π.borderSet n₁ := by
-    have hmem := (sys.SL Θ hΘ).traceVertex_mem_borderSet hcard i₀ u.2 (π.Γ.N ∩ Θ).ncard
+  have hu_A : u.val ∈ A.vertexSet := hbs₁_sub_A u.property
+  have hv_bs₁ : (sys.SL Θ hΘ).traceVertex i₀ u.val (π.Γ.N ∩ Θ).ncard ∈ π.borderSet n₁ := by
+    have hmem := (sys.SL Θ hΘ).traceVertex_mem_borderSet hcard i₀ u.property (π.Γ.N ∩ Θ).ncard
     rwa [stepIdx_self] at hmem
-  have hv_A : (sys.SL Θ hΘ).traceVertex i₀ u.1 (π.Γ.N ∩ Θ).ncard ∈ A.vertexSet :=
+  have hv_A : (sys.SL Θ hΘ).traceVertex i₀ u.val (π.Γ.N ∩ Θ).ncard ∈ A.vertexSet :=
     hbs₁_sub_A hv_bs₁
-  have hnot_sub : ¬ ((sys.SL Θ hΘ).circumnavigationVertices i₀ u.1 ⊆ A.vertexSet) :=
-    theorem_10_2_proof (sys.SL Θ hΘ) h𝒯 htrue.1 hwarp hred le_rfl (by omega) rfl hcard i₀ u.2
+  have hnot_sub : ¬ ((sys.SL Θ hΘ).circumnavigationVertices i₀ u.val ⊆ A.vertexSet) :=
+    theorem_10_2_proof (sys.SL Θ hΘ) h𝒯 htrue.1 hwarp hred le_rfl (by omega) rfl hcard i₀ u.property
       hAB hord_le
-  rw [← (sys.SL Θ hΘ).support_circWalk_eq_circumnavigationVertices i₀ u.1,
+  rw [← (sys.SL Θ hΘ).support_circWalk_eq_circumnavigationVertices i₀ u.val,
     Set.not_subset] at hnot_sub
   rcases hnot_sub with ⟨z, hz_sup, hz_notA⟩
-  change z ∈ ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard).support at hz_sup
-  rw [← ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard).cons_tail_support,
+  change z ∈ ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support at hz_sup
+  rw [← ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).cons_tail_support,
     List.mem_cons] at hz_sup
-  have hz_tail : z ∈ ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard).support.tail :=
+  have hz_tail : z ∈ ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail :=
     hz_sup.resolve_left fun hEq => hz_notA (hEq ▸ hu_A)
   exact walk_first_last_out_of_isSeparation hsep
-    ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard) hu_A hv_A ⟨z, hz_tail, hz_notA⟩
+    ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard) hu_A hv_A ⟨z, hz_tail, hz_notA⟩
 
 private theorem empty_prefix_starts_on_both_borders
     {α : Type u}
@@ -2302,29 +2302,29 @@ private theorem empty_prefix_starts_on_both_borders
   let n₁ := (sys.E Θ hΘ).node i₀
   intro u hnil
   obtain ⟨hEq, _, hm_notA, _, ha_cases, _, _, _⟩ := hwalk_spec u
-  have ha_eq : a_fn u = u.1 := by
+  have ha_eq : a_fn u = u.val := by
     rcases ha_cases with ⟨_, hEq_u⟩ | ha_L₁
     · exact hEq_u
     · rw [hnil] at ha_L₁; exact (List.not_mem_nil ha_L₁).elim
-  refine ⟨ha_eq, u.2, ?_⟩
-  obtain ⟨rest, hrest⟩ := sys.exists_support_tail_circWalk_eq_append hΘ i₀ u.1
+  refine ⟨ha_eq, u.property, ?_⟩
+  obtain ⟨rest, hrest⟩ := sys.exists_support_tail_circWalk_eq_append hΘ i₀ u.val
   rw [hnil, List.nil_append] at hEq
-  have hstep_nil : ((sys.SL Θ hΘ).stepWalk i₀ u.1).support.tail = [] := by
-    rcases hstep_eq : ((sys.SL Θ hΘ).stepWalk i₀ u.1).support.tail with _ | ⟨hd, tl⟩
+  have hstep_nil : ((sys.SL Θ hΘ).stepWalk i₀ u.val).support.tail = [] := by
+    rcases hstep_eq : ((sys.SL Θ hΘ).stepWalk i₀ u.val).support.tail with _ | ⟨hd, tl⟩
     · rfl
     · exfalso
       rw [hstep_eq, List.cons_append] at hrest
       have hhd_eq : hd = m_fn u := List.cons.inj (hrest.symm.trans hEq) |>.1
-      have hhd_tail : hd ∈ ((sys.SL Θ hΘ).stepWalk i₀ u.1).support.tail :=
+      have hhd_tail : hd ∈ ((sys.SL Θ hΘ).stepWalk i₀ u.val).support.tail :=
         hstep_eq ▸ List.mem_cons_self
       have hhd_c₀ : hd ∈ (π.cellGraph c₀).vertexSet := by
         rw [← hi₀_eq]
-        exact (sys.SL Θ hΘ).mem_support_tail_subset_cellGraph hcard i₀ u.2 hhd_tail
+        exact (sys.SL Θ hΘ).mem_support_tail_subset_cellGraph hcard i₀ u.property hhd_tail
       exact hm_notA (hhd_eq ▸ hc₀A.vertexSet_subset hhd_c₀)
-  have hu_eq_step : u.1 = (sys.SL Θ hΘ).stepVertex i₀ u.1 :=
+  have hu_eq_step : u.val = (sys.SL Θ hΘ).stepVertex i₀ u.val :=
     start_eq_end_of_support_tail_eq_nil _ hstep_nil
   rw [hu_eq_step]
-  exact ((sys.SL Θ hΘ).step_spec_of_mem hcard i₀ u.2).choose_spec.2.2.2.2.2
+  exact ((sys.SL Θ hΘ).step_spec_of_mem hcard i₀ u.property).choose_spec.2.2.2.2.2
 
 private theorem nonempty_prefix_has_distinct_interior_start
     {α : Type u}
@@ -2361,20 +2361,20 @@ private theorem nonempty_prefix_has_distinct_interior_start
   have ha_L₁ : a_fn u ∈ L₁_fn u :=
     ha_cases.resolve_left fun h => hne h.1
   have hnodup : (L₁_fn u ++ m_fn u :: L₂_fn u).Nodup :=
-    hEq ▸ (sys.SL Θ hΘ).nodup_support_tail_circWalk hcard i₀ u.2 le_rfl
+    hEq ▸ (sys.SL Θ hΘ).nodup_support_tail_circWalk hcard i₀ u.property le_rfl
   have hdisj_L₁_L₂ : List.Disjoint (L₁_fn u) (m_fn u :: L₂_fn u) :=
     fun x hx₁ hx₂ => (List.nodup_append.mp hnodup).2.2 x hx₁ x hx₂ rfl
-  have ha_tail : a_fn u ∈ ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard).support.tail :=
+  have ha_tail : a_fn u ∈ ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail :=
     hEq ▸ List.mem_append_left _ ha_L₁
   have ha_ne_b : a_fn u ≠ b_fn u := fun hEq_ab =>
     hdisj_L₁_L₂ ha_L₁ (hEq_ab ▸ List.mem_cons_of_mem _ hb_L₂)
-  have ha_ne_v : a_fn u ≠ (sys.SL Θ hΘ).traceVertex i₀ u.1 (π.Γ.N ∩ Θ).ncard := fun hEq_av
+  have ha_ne_v : a_fn u ≠ (sys.SL Θ hΘ).traceVertex i₀ u.val (π.Γ.N ∩ Θ).ncard := fun hEq_av
     =>
     hdisj_L₁_L₂ ha_L₁ (hEq_av ▸ List.mem_cons_of_mem _ hv_L₂)
   have ha_not_bs₁ : a_fn u ∉ π.borderSet n₁ := by
     intro ha_bs₁
     have hEq_av := ((sys.SL Θ hΘ).mem_support_tail_circWalk_inter_borderSet_iff
-      hcard i₀ hne_nil u.2 ha_bs₁).mp ha_tail
+      hcard i₀ hne_nil u.property ha_bs₁).mp ha_tail
     exact ha_ne_v hEq_av
   exact ⟨ha_tail, ha_ne_b, ha_not_bs₁⟩
 
@@ -2582,11 +2582,11 @@ theorem theorem_11_6_proof
           h𝒯 htrue.1 hwarp hred (by omega) (by omega) hcard i₀ hw
       have hex_walk : ∀ u : π.borderSet n₁,
           ∃ (L₁ L₂ : List α) (m a b : α),
-            ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard).support.tail = L₁ ++ m :: L₂ ∧
+            ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail = L₁ ++ m :: L₂ ∧
             (∀ x ∈ L₁, x ∈ A.vertexSet) ∧
             m ∉ A.vertexSet ∧
-            a ∈ X ∧ ((L₁ = [] ∧ a = u.1) ∨ a ∈ L₁) ∧
-            b ∈ X ∧ b ∈ L₂ ∧ (sys.SL Θ hΘ).traceVertex i₀ u.1 (π.Γ.N ∩ Θ).ncard ∈ L₂ := by
+            a ∈ X ∧ ((L₁ = [] ∧ a = u.val) ∨ a ∈ L₁) ∧
+            b ∈ X ∧ b ∈ L₂ ∧ (sys.SL Θ hΘ).traceVertex i₀ u.val (π.Γ.N ∩ Θ).ncard ∈ L₂ := by
         exact circumnavigation_walk_crosses_separation (α := α) (β := β) (G := G) (𝒯 := 𝒯) (θ :=
           θ) (p := p) h𝒯 π htrue hred hwarp hθ sys (A := A) (B := B) hAB hsep   Θ hΘ
           i₀  hcard hbs₁_sub_A hord_le
@@ -2618,16 +2618,16 @@ theorem theorem_11_6_proof
           rw [← ((sys.SL Θ hΘ).circWalk i₀ u (π.Γ.N ∩ Θ).ncard).cons_tail_support, List.mem_cons]
           exact Or.inr (hEq ▸ List.mem_append_right _ (List.mem_cons_of_mem _ hb_L₂))
         have hb_in_tail : ∀ u : π.borderSet n₁,
-            b_fn u ∈ ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard).support.tail := by
+            b_fn u ∈ ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail := by
           intro u
           obtain ⟨hEq, _, _, _, _, _, hb_L₂, _⟩ := hwalk_spec u
           exact hEq ▸ List.mem_append_right _ (List.mem_cons_of_mem _ hb_L₂)
         have ha_nil_case : ∀ u : π.borderSet n₁, L₁_fn u = [] →
-            a_fn u = u.1 ∧ u.1 ∈ π.borderSet n₁ ∩ π.borderSet n₂ := by
+            a_fn u = u.val ∧ u.val ∈ π.borderSet n₁ ∩ π.borderSet n₂ := by
           exact empty_prefix_starts_on_both_borders (α := α) (β := β) (G := G) π sys (c₀ := c₀) (A
             := A) hc₀A X Θ hΘ i₀ hi₀_eq   hcard L₁_fn L₂_fn m_fn a_fn b_fn hwalk_spec
         have ha_nonnil_case : ∀ u : π.borderSet n₁, L₁_fn u ≠ [] →
-            a_fn u ∈ ((sys.SL Θ hΘ).circWalk i₀ u.1 (π.Γ.N ∩ Θ).ncard).support.tail ∧
+            a_fn u ∈ ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail ∧
             a_fn u ≠ b_fn u ∧
             a_fn u ∉ π.borderSet n₁ := by
           exact nonempty_prefix_has_distinct_interior_start (α := α) (β := β) (G := G) π sys (A :=
@@ -2878,16 +2878,16 @@ theorem theorem_11_7_proof
   set D := π.crossingCells A B
   have hD_fin : D.Finite := π.Γ.finite_cells.subset fun _ hd => hd.1.1
   have hex_nd : ∀ d : D, ∃ n : π.S,
-      n ∈ tilde d.1 ∧
+      n ∈ tilde d.val ∧
       π.nodeVertex n ∉ (A ∩ B).vertexSet ∧
-      (π.gammaImage (tilde d.1) ⊆ insert (π.nodeVertex n) A.vertexSet ∨
-       π.gammaImage (tilde d.1) ⊆ insert (π.nodeVertex n) B.vertexSet) := by
+      (π.gammaImage (tilde d.val) ⊆ insert (π.nodeVertex n) A.vertexSet ∨
+       π.gammaImage (tilde d.val) ⊆ insert (π.nodeVertex n) B.vertexSet) := by
     exact distinct_nodes_for_dual_vertices π hdom hsep
   choose n_fn hn_spec using hex_nd
   let N_D : Set π.S := {n : π.S | ∃ d : D, n_fn d = n}
   have hND_sub_N : N_D ⊆ π.Γ.N := by
     rintro _ ⟨d, rfl⟩
-    exact π.Γ.tilde_subset_N d.2.1.1 (hn_spec d).1
+    exact π.Γ.tilde_subset_N d.property.1.1 (hn_spec d).1
   have hND_card_le : N_D.ncard ≤ D.ncard := by
     have : Finite D := hD_fin.to_subtype
     let f : D → N_D := fun d => ⟨n_fn d, ⟨d, rfl⟩⟩

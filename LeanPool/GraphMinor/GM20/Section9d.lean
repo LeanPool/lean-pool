@@ -180,10 +180,10 @@ structure Aligned (K : ℕ) (c c' : Set X.S) (a b a' b' : X.S) : Prop where
   length_eq : (Q.μ (A.h.cell c)).length = (Q'.μ (A'.h.cell c')).length
   code₁ : marchCode K (Q.μ (A.h.cell c)) (A.π a) = marchCode K (Q'.μ (A'.h.cell c')) (A'.π a')
   code₂ : marchCode K (Q.μ (A.h.cell c)) (A.π b) = marchCode K (Q'.μ (A'.h.cell c')) (A'.π b')
-  node₁ : ∀ q : Fin K, (Q.μ (A.h.cell c))[q.1]? = some (A.h.node a) →
-    (Q'.μ (A'.h.cell c'))[q.1]? = some (A'.h.node a')
-  node₂ : ∀ q : Fin K, (Q.μ (A.h.cell c))[q.1]? = some (A.h.node b) →
-    (Q'.μ (A'.h.cell c'))[q.1]? = some (A'.h.node b')
+  node₁ : ∀ q : Fin K, (Q.μ (A.h.cell c))[q.val]? = some (A.h.node a) →
+    (Q'.μ (A'.h.cell c'))[q.val]? = some (A'.h.node a')
+  node₂ : ∀ q : Fin K, (Q.μ (A.h.cell c))[q.val]? = some (A.h.node b) →
+    (Q'.μ (A'.h.cell c'))[q.val]? = some (A'.h.node b')
 
 variable {A A'}
 

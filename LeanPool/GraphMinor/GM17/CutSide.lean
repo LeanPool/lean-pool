@@ -45,7 +45,7 @@ theorem mk_le_continuum (hS : IsSurface S) : #S ≤ 𝔠 := by
   let f : S → t × ℂ := fun z => (⟨i z, hi z⟩, j (i z) z)
   have hf : Function.Injective f := by
     intro z z' he
-    have h1 : i z = i z' := congrArg (fun p => (p.1 : S)) (congrArg Prod.fst he)
+    have h1 : i z = i z' := congrArg (fun p => (p.val : S)) (congrArg Prod.fst he)
     have h2 : j (i z) z = j (i z') z' := congrArg Prod.snd he
     rw [← h1] at h2
     have h3 := hl (i z) (hi' z)
@@ -65,12 +65,12 @@ theorem exists_inj_line (hS : IsSurface S) {K : Set Y} {u v : Y}
     rw [mk_Ioo_real zero_lt_one]
     exact mk_le_continuum hS
   obtain ⟨e⟩ := Cardinal.le_def _ _ |>.mp h1
-  have hmem : ∀ x, (e x : ℝ) ∈ Icc (0 : ℝ) 1 := fun x => ⟨(e x).2.1.le, (e x).2.2.le⟩
+  have hmem : ∀ x, (e x : ℝ) ∈ Icc (0 : ℝ) 1 := fun x => ⟨(e x).property.1.le, (e x).property.2.le⟩
   refine ⟨fun x => a ⟨e x, hmem x⟩, fun x x' h => ?_, fun x => ⟨mem_range_self _, fun h => ?_,
     fun h => ?_⟩⟩
   · exact e.injective (Subtype.ext (congrArg (fun t : unitInterval => (t : ℝ)) (ha.2 h)))
-  · exact (e x).2.1.ne (congrArg Subtype.val (ha.2 h)).symm
-  · exact (e x).2.2.ne (congrArg Subtype.val (ha.2 h))
+  · exact (e x).property.1.ne (congrArg Subtype.val (ha.2 h)).symm
+  · exact (e x).property.2.ne (congrArg Subtype.val (ha.2 h))
 
 theorem isPreconnected_line {L : Set S} {u v : S} (hL : IsLineWithEnds L u v) : IsPreconnected L
   := by
@@ -94,8 +94,8 @@ theorem exists_cell_node [T2Space S] (hS : IsSurface S) {Γ : Painting S} {n : S
   have h1 : ∃ m ∈ connectedComponentIn (bd S) n, m ≠ n := by
     by_contra hcon
     push Not at hcon
-    have h2 := hcon _ (φ 1).2
-    have h3 := hcon _ (φ (Circle.exp Real.pi)).2
+    have h2 := hcon _ (φ 1).property
+    have h3 := hcon _ (φ (Circle.exp Real.pi)).property
     have h4 : φ 1 = φ (Circle.exp Real.pi) := Subtype.ext (h2.trans h3.symm)
     have h5 := congrArg (fun z : Circle => (z : ℂ)) (φ.injective h4)
     norm_num at h5

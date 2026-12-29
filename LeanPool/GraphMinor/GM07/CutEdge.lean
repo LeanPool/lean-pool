@@ -150,13 +150,13 @@ theorem isSolid_image_of_injOn [CompactSpace Y] [T2Space S] {f : Y → S}
   obtain ⟨L, hLs, g, h0, h1⟩ := harc a ⟨ha, hin ha haW⟩ b ⟨hb, hin hb hbW⟩ fun h => hab
     (congrArg f h)
   have hLZ : InjOn f L := hi.mono fun x hx => (hLs hx).1
-  let k : 𝕀 → f '' L := fun t => ⟨f (g t).1, _, (g t).2, rfl⟩
-  have hkc : Continuous k := Continuous.subtype_mk (hf.comp (continuous_subtype_val.comp
+  let k : 𝕀 → f '' L := fun t => ⟨f (g t).val, _, (g t).property, rfl⟩
+  have hkc : Continuous k := Continuous.subtype_mk (hf.comp (continuous_subtypeVal.comp
     g.continuous)) _
   have hkb : Function.Bijective k := by
     constructor
     · intro t t' he
-      exact g.injective (Subtype.ext (hLZ (g t).2 (g t').2 (congrArg Subtype.val he)))
+      exact g.injective (Subtype.ext (hLZ (g t).property (g t').property (congrArg Subtype.val he)))
     · rintro ⟨_, x, hx, rfl⟩
       exact ⟨g.symm ⟨x, hx⟩, Subtype.ext (by simp [k])⟩
   refine ⟨f '' L, ?_, Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective k hkb) hkc, ?_, ?_⟩
@@ -165,9 +165,9 @@ theorem isSolid_image_of_injOn [CompactSpace Y] [T2Space S] {f : Y → S}
       intro hc
       obtain ⟨x', ⟨_, hx'⟩, he⟩ := hc
       exact hx' (hi ‹_› (hLs hx).1 he ▸ (hLs hx).2), hVs (hLs hx).2⟩
-  · change f (g 0).1 = _
+  · change f (g 0).val = _
     rw [h0]
-  · change f (g 1).1 = _
+  · change f (g 1).val = _
     rw [h1]
 
 namespace IsCutAlongEdge

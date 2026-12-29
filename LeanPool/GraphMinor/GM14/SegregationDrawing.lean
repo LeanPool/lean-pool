@@ -36,11 +36,11 @@ union is a drawing of `G`. -/
 theorem exists_glued_drawing {G : Graph α β} {S_seg : Set (Society α β)}
     (hseg : IsGraphSegregation G S_seg) {ν : α → S} (hinj : InjOn ν V(G))
     (Γs : ∀ S₀ ∈ S_seg, GraphDrawing S₀.G S)
-    (hν : ∀ S₀ (h : S₀ ∈ S_seg), ∀ v : V(S₀.G), ((Γs S₀ h).iso.vertexEquiv v).1 = ν v.1)
+    (hν : ∀ S₀ (h : S₀ ∈ S_seg), ∀ v : V(S₀.G), ((Γs S₀ h).iso.vertexEquiv v).val = ν v.val)
     (hmeet : ∀ S₁ (h₁ : S₁ ∈ S_seg), ∀ S₂ (h₂ : S₂ ∈ S_seg), S₁ ≠ S₂ →
       (Γs S₁ h₁).drawing.U ∩ (Γs S₂ h₂).drawing.U ⊆ ν '' (V(S₁.G) ∩ V(S₂.G))) :
     ∃ Γ : GraphDrawing G S, Γ.drawing.U = ⋃ (S₀) (h : S₀ ∈ S_seg), (Γs S₀ h).drawing.U ∧
-      (∀ v : V(G), (Γ.iso.vertexEquiv v).1 = ν v.1) ∧
+      (∀ v : V(G), (Γ.iso.vertexEquiv v).val = ν v.val) ∧
       ∀ S₀ (h : S₀ ∈ S_seg), ∀ e ∈ E(S₀.G),
         graphDrawingEdgeSet Γ e = graphDrawingEdgeSet (Γs S₀ h) e := by
   classical
@@ -62,7 +62,7 @@ theorem exists_glued_drawing {G : Graph α β} {S_seg : Set (Society α β)}
     simp
   have key : ∀ T : Set (Society α β), T.Finite → T ⊆ S_seg → ∃ Γ : GraphDrawing (part T) S,
       Γ.drawing.U = (⋃ S₀ ∈ T, Us S₀) ∧
-      (∀ v : V(part T), (Γ.iso.vertexEquiv v).1 = ν v.1) ∧
+      (∀ v : V(part T), (Γ.iso.vertexEquiv v).val = ν v.val) ∧
       ∀ S₀ ∈ T, ∀ e ∈ E(S₀.G), graphDrawingEdgeSet Γ e = Es S₀ e := by
     intro T hT
     induction T, hT using Set.Finite.induction_on with
@@ -136,10 +136,10 @@ theorem exists_glued_drawing {G : Graph α β} {S_seg : Set (Society α β)}
     iUnion₂_congr hUs
   have : ∀ G' : Graph α β, G' = G → ∀ Γ : GraphDrawing G' S,
       Γ.drawing.U = (⋃ S₀ ∈ S_seg, Us S₀) →
-      (∀ v : V(G'), (Γ.iso.vertexEquiv v).1 = ν v.1) →
+      (∀ v : V(G'), (Γ.iso.vertexEquiv v).val = ν v.val) →
       (∀ S₀ ∈ S_seg, ∀ e ∈ E(S₀.G), graphDrawingEdgeSet Γ e = Es S₀ e) →
       ∃ Γ : GraphDrawing G S, Γ.drawing.U = (⋃ (S₀) (h : S₀ ∈ S_seg), (Γs S₀ h).drawing.U) ∧
-        (∀ v : V(G), (Γ.iso.vertexEquiv v).1 = ν v.1) ∧
+        (∀ v : V(G), (Γ.iso.vertexEquiv v).val = ν v.val) ∧
         ∀ S₀ (h : S₀ ∈ S_seg), ∀ e ∈ E(S₀.G),
           graphDrawingEdgeSet Γ e = graphDrawingEdgeSet (Γs S₀ h) e := by
     rintro _ rfl Γ h₁ h₂ h₃
@@ -157,24 +157,24 @@ theorem exists_drawing_of_compatible_members {H : Drawing S} {G : Graph α β}
     (h₁ : ∀ S₀ (h : S₀ ∈ S_seg), (Γs S₀ h).drawing.U ⊆ α_disc S₀)
     (h₂ : ∀ S₀ (h : S₀ ∈ S_seg), (Γs S₀ h).drawing.U ∩ subBd (α_disc S₀) = α_pt '' S₀.Ω.bar)
     (h₃ : ∀ S₀ (h : S₀ ∈ S_seg) (v : V(S₀.G)),
-      v.1 ∈ S₀.Ω.bar → ((Γs S₀ h).iso.vertexEquiv v).1 = α_pt v.1)
+      v.val ∈ S₀.Ω.bar → ((Γs S₀ h).iso.vertexEquiv v).val = α_pt v.val)
     (h₄ : ∀ S₀ (h : S₀ ∈ S_seg), ∀ v ∈ H.V,
       v ∈ α_disc S₀ → graphDrawingVertexSet (Γs S₀ h) (η.vMap v) = {v})
     (h₅ : ∀ S₀ (h : S₀ ∈ S_seg), ∀ e ∈ H.E,
       e ⊆ α_disc S₀ → graphDrawingEdgeSet (Γs S₀ h) (η.eMap e) = e) :
     ∃ (Γ : GraphDrawing G S) (ν : α → S), Γ.drawing.U ⊆ ⋃ S₀ ∈ S_seg, α_disc S₀ ∧
-      (∀ v : V(G), (Γ.iso.vertexEquiv v).1 = ν v.1) ∧
+      (∀ v : V(G), (Γ.iso.vertexEquiv v).val = ν v.val) ∧
       (∀ v ∈ segregationVertices S_seg, ν v = α_pt v) ∧
       (∀ v ∈ H.V, ν (η.vMap v) = v) ∧
       (∀ e ∈ H.E, graphDrawingEdgeSet Γ (η.eMap e) = e) ∧
       ∀ v ∈ V(G), ∃ S₀ ∈ S_seg, ν v ∈ α_disc S₀ ∧ (ν v ∈ subBd (α_disc S₀) → v ∈ S₀.Ω.bar) := by
   classical
   have hpick : ∀ v : α, ∃ p : S, ∀ S₀ (h : S₀ ∈ S_seg) (hv : v ∈ V(S₀.G)),
-      ((Γs S₀ h).iso.vertexEquiv ⟨v, hv⟩).1 = p := by
+      ((Γs S₀ h).iso.vertexEquiv ⟨v, hv⟩).val = p := by
     intro v
     by_cases hv : ∃ S₀ ∈ S_seg, v ∈ V(S₀.G)
     · obtain ⟨S₀, h, hv₀⟩ := hv
-      refine ⟨((Γs S₀ h).iso.vertexEquiv ⟨v, hv₀⟩).1, fun S₁ h' hv₁ => ?_⟩
+      refine ⟨((Γs S₀ h).iso.vertexEquiv ⟨v, hv₀⟩).val, fun S₁ h' hv₁ => ?_⟩
       by_cases he : S₁ = S₀
       · subst he
         rfl
@@ -194,7 +194,7 @@ theorem exists_drawing_of_compatible_members {H : Drawing S} {G : Graph α β}
   have hνU : ∀ S₀ (h : S₀ ∈ S_seg) (v : α), v ∈ V(S₀.G) → ν v ∈ (Γs S₀ h).drawing.U := by
     intro S₀ h v hv
     rw [← hν v S₀ h hv]
-    exact (Γs S₀ h).drawing.V_subset_U ((Γs S₀ h).iso.vertexEquiv ⟨v, hv⟩).2
+    exact (Γs S₀ h).drawing.V_subset_U ((Γs S₀ h).iso.vertexEquiv ⟨v, hv⟩).property
   have hinj₀ : ∀ S₀ (h : S₀ ∈ S_seg), InjOn ν V(S₀.G) := by
     intro S₀ h a ha b hb hab
     rw [← hν a S₀ h ha, ← hν b S₀ h hb] at hab
@@ -216,7 +216,7 @@ theorem exists_drawing_of_compatible_members {H : Drawing S} {G : Graph α β}
         (by rw [← hab, ← hc, hbarν S₂ h₂' c hc₂])
       rw [e₁, e₂]
   obtain ⟨Γ, hU, hv, he⟩ := exists_glued_drawing hs hinj Γs
-    (fun S₀ h v => hν v.1 S₀ h v.2)
+    (fun S₀ h v => hν v.val S₀ h v.property)
     (fun S₁ h₁' S₂ h₂' hne x hx => by
       have hp : x ∈ α_disc S₁ ∩ α_disc S₂ := ⟨h₁ S₁ h₁' hx.1, h₁ S₂ h₂' hx.2⟩
       obtain ⟨c, ⟨hc₁, hc₂⟩, rfl⟩ := harr.inter_discs S₁ h₁' S₂ h₂' hne hp

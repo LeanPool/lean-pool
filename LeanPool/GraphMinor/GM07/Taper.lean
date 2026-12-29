@@ -51,7 +51,7 @@ theorem exists_gap {A : Set (Circle × 𝕀)} (hA : IsClosed A) :
     fun w => min_le_left _ _, fun w t h => ?_, fun w h => ?_⟩
   · refine (min_le_right _ _).trans ((infDist_le_dist_of_mem h).trans ?_)
     rw [Prod.dist_eq, dist_self, max_eq_right dist_nonneg, Subtype.dist_eq]
-    simp [Real.dist_eq, abs_of_nonneg t.2.1]
+    simp [Real.dist_eq, abs_of_nonneg t.property.1]
   · have h1 : infDist (w, (0 : 𝕀)) A = 0 := by
       rcases min_choice 1 (infDist (w, (0 : 𝕀)) A) with h2 | h2
       · have h3 : min 1 (infDist (w, (0 : 𝕀)) A) = 0 := h
@@ -201,21 +201,21 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
   have ht2 : T2Space Y := hY.2.1
   obtain ⟨b, hbc, hbi, -, hb0, hopen⟩ := exists_collar hY hC φ isOpen_univ (subset_univ _)
   obtain ⟨d, hdc, hd0, hd1, hdZ, hd⟩ := exists_gap (hZ.preimage hbc)
-  let g : Circle × 𝕀 → ℝ := fun x => max x.2.1 ((d x.1 + x.2.1) / 2)
+  let g : Circle × 𝕀 → ℝ := fun x => max x.2.val ((d x.1 + x.2.val) / 2)
   have hgc : Continuous g := by fun_prop
   have hg01 : ∀ x, g x ∈ Icc (0 : ℝ) 1 := fun x => by
-    have h2 := x.2.2
+    have h2 := x.2.property
     refine ⟨le_max_of_le_left h2.1, max_le h2.2 ?_⟩
     have h3 := hd1 x.1
-    have h4 : (x.2.1 : ℝ) ≤ 1 := h2.2
+    have h4 : (x.2.val : ℝ) ≤ 1 := h2.2
     linarith
-  have hglow : ∀ x, x.2.1 ≤ g x ∧ (d x.1 + x.2.1) / 2 ≤ g x := fun x => ⟨le_max_left _ _,
+  have hglow : ∀ x, x.2.val ≤ g x ∧ (d x.1 + x.2.val) / 2 ≤ g x := fun x => ⟨le_max_left _ _,
     le_max_right _ _⟩
-  let M : 𝕀 × Circle × 𝕀 → 𝕀 := fun q => ⟨(1 - q.1.1) * q.2.2.1 + q.1.1 * g q.2, by
-    have h1 := q.1.2
-    have h2 := q.2.2.2
+  let M : 𝕀 × Circle × 𝕀 → 𝕀 := fun q => ⟨(1 - q.1.val) * q.2.2.val + q.1.val * g q.2, by
+    have h1 := q.1.property
+    have h2 := q.2.2.property
     have h3 := hg01 q.2
-    exact (convex_Icc (0 : ℝ) 1) h2 h3 (a := 1 - q.1.1) (b := q.1.1) (by linarith [h1.2]) h1.1
+    exact (convex_Icc (0 : ℝ) 1) h2 h3 (a := 1 - q.1.val) (b := q.1.val) (by linarith [h1.2]) h1.1
       (by ring)⟩
   have hMc : Continuous M := by
     refine Continuous.subtype_mk ?_ _
@@ -227,7 +227,7 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
       have := hd1 w
       change (d w + 1) / 2 ≤ 1
       linarith)
-    change (1 - p.1) * 1 + p.1 * g (w, 1) = 1
+    change (1 - p.val) * 1 + p.val * g (w, 1) = 1
     rw [h1]
     ring
   obtain ⟨H, hH, h1, h2⟩ := exists_collar_glue hbc hbi hopen hMc htop
@@ -235,9 +235,9 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
     rw [h1]
     congr 2
     apply Subtype.ext
-    change (1 - (1 : ℝ)) * t.1 + 1 * g (w, t) = g (w, t)
+    change (1 - (1 : ℝ)) * t.val + 1 * g (w, t) = g (w, t)
     ring
-  have hfix : ∀ w t, b (w, t) ∈ Z → g (w, t) = t.1 := fun w t hz => by
+  have hfix : ∀ w t, b (w, t) ∈ Z → g (w, t) = t.val := fun w t hz => by
     have h3 : d w ≤ t := hdZ w t hz
     exact max_eq_left (by linarith [(show d (w, t).1 ≤ t from h3)])
   have hgmono : ∀ w (t t' : 𝕀), g (w, t) = g (w, t') → t = t' := fun w t t' he => by
@@ -273,7 +273,7 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
       rw [h1]
       congr 2
       apply Subtype.ext
-      change (1 - (0 : ℝ)) * t.1 + 0 * g (w, t) = t.1
+      change (1 - (0 : ℝ)) * t.val + 0 * g (w, t) = t.val
       ring
     · exact h2 _ _ hy
   · intro y y' he
@@ -304,7 +304,7 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
     · obtain ⟨⟨w, t⟩, rfl⟩ := hyr
       rw [hH1] at hy
       have h3 : d w ≤ g (w, t) := hdZ w _ hy
-      have h4 : t.1 ≥ d w := by
+      have h4 : t.val ≥ d w := by
         by_contra hlt
         have h5 : g (w, t) = (d w + t) / 2 := max_eq_right (by
           change (t : ℝ) ≤ (d w + t) / 2
@@ -327,7 +327,7 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
       have h7 := (hglow (w, t)).2
       rw [h6] at h7
       have h8 := hd0 w
-      have h9 : (0 : ℝ) ≤ t := t.2.1
+      have h9 : (0 : ℝ) ≤ t := t.property.1
       change (d w + t) / 2 ≤ 0 at h7
       have h10 : d w = 0 := by linarith
       have h11 : (t : ℝ) = 0 := by linarith
@@ -344,7 +344,7 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
       rw [h1]
       congr 2
       apply Subtype.ext
-      change (1 - p.1) * t.1 + p.1 * g (w, t) = t.1
+      change (1 - p.val) * t.val + p.val * g (w, t) = t.val
       rw [hfix w t hz]
       ring
     · exact h2 _ _ hyr
@@ -355,7 +355,7 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
       have := hd w₀ h.symm
       rwa [mem_preimage, hw₀] at this
     have hemb : IsClosedEmbedding b := hbc.isClosedEmbedding hbi
-    let A : Set (Circle × 𝕀) := {x | x.2.1 < d x.1}
+    let A : Set (Circle × 𝕀) := {x | x.2.val < d x.1}
     have hAo : IsOpen A := isOpen_lt (by fun_prop) (by fun_prop)
     have hAt : A ∩ {x | x.2 ≠ 1} = A := by
       refine inter_eq_left.mpr fun x hx h1' => ?_
@@ -383,11 +383,11 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
       obtain ⟨⟨w, t⟩, htA, rfl⟩ := hsub hy'
       have htd : (t : ℝ) < d w := htA
       have ht0 : 0 < (t : ℝ) := by
-        refine lt_of_le_of_ne t.2.1 fun h => hyC' ?_
+        refine lt_of_le_of_ne t.property.1 fun h => hyC' ?_
         have ht : t = 0 := Subtype.ext h.symm
         rw [ht, hb0]
-        exact (φ w).2
-      refine ⟨b (w, 0), by rw [hb0]; exact (φ w).2, ?_⟩
+        exact (φ w).property
+      refine ⟨b (w, 0), by rw [hb0]; exact (φ w).property, ?_⟩
       have hdw : 0 < d w := ht0.trans htd
       have hg0 : g (w, 0) = d w / 2 := by
         have : max ((0 : 𝕀) : ℝ) ((d w + ((0 : 𝕀) : ℝ)) / 2) = d w / 2 := by

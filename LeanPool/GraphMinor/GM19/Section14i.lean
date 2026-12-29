@@ -332,7 +332,7 @@ theorem WheelFrame.minus_le (fr : WheelFrame D W) {A A' : Arm D.Γ} (hA : A ∈ 
 
 /-- The rooted location of a wheel cover. -/
 noncomputable def coverLoc (𝒲 : Set (Set Shat)) (hf : 𝒲.Finite) (hd : 𝒲.PairwiseDisjoint id)
-  (fr : ∀ W : ↥𝒲, WheelFrame D W.1) : RootedLocation D.Γ where
+  (fr : ∀ W : ↥𝒲, WheelFrame D W.val) : RootedLocation D.Γ where
   arms := ⋃ W, (fr W).arms
   finite_arms := by
     have := hf.to_subtype
@@ -347,12 +347,12 @@ noncomputable def coverLoc (𝒲 : Set (Set Shat)) (hf : 𝒲.Finite) (hd : 𝒲
     · obtain ⟨Δ, X, hc⟩ := (fr W₁).exists_disc h₁
       obtain ⟨Δ', X', hc'⟩ := (fr W₂).exists_disc h₂
       refine hc.minus_le hc' (disjoint_left.mpr fun y hy hy' ↦ ?_)
-      have hdis := hd W₁.2 W₂.2 (fun e ↦ he (Subtype.ext e))
+      have hdis := hd W₁.property W₂.property (fun e ↦ he (Subtype.ext e))
       exact disjoint_left.mp hdis (hc.sub hy) (hc'.sub (.inl hy'.1))
 
 /-- **The claim (2) of the proof of (14.1).** -/
 theorem coverLoc_isolates (𝒲 : Set (Set Shat)) (hf : 𝒲.Finite) (hd : 𝒲.PairwiseDisjoint id)
-  (fr : ∀ W : ↥𝒲, WheelFrame D W.1) {θ : ℕ} (hθ : 0 < θ)
+  (fr : ∀ W : ↥𝒲, WheelFrame D W.val) {θ : ℕ} (hθ : 0 < θ)
     (hord : ∀ W, 2 * (fr W).ρ + 2 < θ) (hle : θ ≤ D.ord)  : (coverLoc 𝒲 hf hd fr).Isolates D.tb θ
       D.ord D.𝒯 := by
   have : ConnectedSpace Shat := cap.connected

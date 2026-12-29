@@ -32,10 +32,10 @@ variable {S Shat : Type} [TopologicalSpace S] [T2Space S] [TopologicalSpace Shat
 theorem GraphWalk.exists_lift {α' β : Type*} {C G : Graph α' β} (hle : C ≤ G) {a b : α'}
   (K : GraphWalk C a b) : ∃ K' : GraphWalk G a b, K'.support = K.support := by
   induction K with
-  | nil h => exact ⟨.nil (hle.1 h), rfl⟩
+  | nil h => exact ⟨.nil (hle.vertexSet_mono h), rfl⟩
   | cons hl t ih =>
     obtain ⟨K', hK'⟩ := ih
-    exact ⟨.cons (hle.2 hl) K', by simp [GraphWalk.support_cons, hK']⟩
+    exact ⟨.cons (hle.isLink_mono hl) K', by simp [GraphWalk.support_cons, hK']⟩
 
 namespace TangleDatum
 

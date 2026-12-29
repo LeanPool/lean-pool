@@ -528,15 +528,15 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
   have hf𝓔 : Finite 𝓔 := hmc.finite
   have hcard : Nat.card Hd.G.E = Nat.card 𝓔 := by rw [Nat.card_coe_set_eq, Nat.card_coe_set_eq, hnc]
   obtain ⟨eqv⟩ : Nonempty (Hd.G.E ≃ 𝓔) := Finite.card_eq.mp hcard
-  let ε : Set S → Set S := fun f => if hf : f ∈ Hd.G.E then (eqv ⟨f, hf⟩).1 else ∅
-  have hεv : ∀ i : Hd.G.E, ε i = (eqv i).1 := fun i => by
-    change (if hf : i.1 ∈ Hd.G.E then (eqv ⟨i.1, hf⟩).1 else ∅) = _
-    rw [dite_eq_left i.2]
+  let ε : Set S → Set S := fun f => if hf : f ∈ Hd.G.E then (eqv ⟨f, hf⟩).val else ∅
+  have hεv : ∀ i : Hd.G.E, ε i = (eqv i).val := fun i => by
+    change (if hf : i.val ∈ Hd.G.E then (eqv ⟨i.val, hf⟩).val else ∅) = _
+    rw [dite_eq_left i.property]
   have hε : ∀ f ∈ Hd.G.E, ε f ∈ 𝓔 := fun f hf => by
     have := hεv ⟨f, hf⟩
     simp only at this
     rw [this]
-    exact (eqv _).2
+    exact (eqv _).property
   have hεi : ∀ f ∈ Hd.G.E, ∀ f' ∈ Hd.G.E, f ≠ f' → ε f ≠ ε f' := fun f hf f' hf' hne he => by
     have h1 := hεv ⟨f, hf⟩
     have h2 := hεv ⟨f', hf'⟩
@@ -545,7 +545,7 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
     exact hne (congrArg Subtype.val (eqv.injective (Subtype.ext he)))
   have hεs : ∀ e' ∈ 𝓔, ∃ f ∈ Hd.G.E, ε f = e' := fun e' he' => by
     obtain ⟨i, hi⟩ := eqv.surjective ⟨e', he'⟩
-    refine ⟨i.1, i.2, ?_⟩
+    refine ⟨i.val, i.property, ?_⟩
     rw [hεv, hi]
   -- The middle thirds of the edges of `H`, and the closures of the edges we cut along, are disjoint
   -- lines off the boundary.
@@ -558,8 +558,9 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
     (hγ f hf).1.middle_line third₁_pos third_lt third₂_lt
   have hmidD : Pairwise fun i j : Hd.G.E => Disjoint (γ i '' Icc third₁ third₂)
     (γ j '' Icc third₁ third₂) := fun i j hij =>
-    (GraphMinor.GM06.disjoint_edges_of_ne Hd.G i.2 j.2 fun he => hij (Subtype.ext he)).mono
-      (hγ i i.2).1.middle_subset (hγ j j.2).1.middle_subset
+    (GraphMinor.GM06.disjoint_edges_of_ne Hd.G i.property j.property fun he => hij
+        (Subtype.ext he)).mono
+      (hγ i i.property).1.middle_subset (hγ j j.property).1.middle_subset
   have hmidb : ∀ f ∈ Hd.G.E, Disjoint (γ f '' Icc third₁ third₂) (bd S) := fun f hf => by
     rw [disjoint_left]
     intro x hx hb
@@ -573,11 +574,12 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
   obtain ⟨e, hebd, heA⟩ := exists_line_family_placement hS hM hh (fun i : Hd.G.E
     => γ i '' Icc third₁ third₂) (fun i => closure (ε i))
     (fun i => γ i third₁) (fun i => γ i third₂) (fun i => Gd.plus (ε i)) (fun i => Gd.minus (ε i))
-      (fun i => hmidL i i.2)
-    (fun i => hclL _ (hε i i.2)) hmidD (fun i j hij => hmc.disj _ (hε i i.2) _ (hε j j.2)
-      (hεi i i.2 j j.2 fun he => hij (Subtype.ext he)))
-    (fun i => hmidb i i.2) (fun i => disjoint_iff_inter_eq_empty.mpr
-      (disjoint_iff_inter_eq_empty.mp (hmc.off_bd _ (hε i i.2))))
+      (fun i => hmidL i i.property)
+    (fun i => hclL _ (hε i i.property)) hmidD (fun i j hij => hmc.disj _ (hε i i.property) _
+        (hε j j.property)
+      (hεi i i.property j j.property fun he => hij (Subtype.ext he)))
+    (fun i => hmidb i i.property) (fun i => disjoint_iff_inter_eq_empty.mpr
+      (disjoint_iff_inter_eq_empty.mp (hmc.off_bd _ (hε i i.property))))
   set mk₁ : Set S → S := fun f => β (f, false) (τ (f, false)) with hmk₁
   set mk₂ : Set S → S := fun f => β (f, true) (τ (f, true)) with hmk₂
   have hplace : ∀ f ∈ Hd.G.E, e '' (γ f '' Icc third₁ third₂) = closure (ε f) ∧ e (mk₁ f) = Gd.plus

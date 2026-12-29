@@ -171,8 +171,8 @@ theorem clearedSubdrawing_props_of_circuit [T2Space S] {H C : Drawing S} {Λ : S
   have hΛ_R : Λ ∈ (clearedSubdrawing H Λ).R := by
     obtain ⟨φ⟩ := hΛ_open.2
     have h0 : (0 : EuclideanPlane) ∈ OpenUnitDisc := by simp [OpenUnitDisc]
-    let x₀ : S := (φ ⟨0, h0⟩).1
-    have hx₀Λ : x₀ ∈ Λ := (φ ⟨0, h0⟩).2
+    let x₀ : S := (φ ⟨0, h0⟩).val
+    have hx₀Λ : x₀ ∈ Λ := (φ ⟨0, h0⟩).property
     have hx₀_mem : x₀ ∈ univ \ (clearedSubdrawing H Λ).U := hcompl ▸ Or.inl hx₀Λ
     refine (mem_R_iff (clearedSubdrawing H Λ)).mpr ⟨x₀, hx₀_mem.2, subset_antisymm ?_ ?_⟩
     · refine hΛ_open.isPathConnected.isConnected.isPreconnected.subset_connectedComponentIn
@@ -324,14 +324,14 @@ theorem path_subset_of_isPreconnected_inter_circuit [T2Space S] {C P₁ P₂ : D
     rw [U_inter_of_disjoint hP₁s hP₂s hE_disj, hV_inter]
   let t₁ : I := f₁.symm ⟨p, hp₁⟩
   let t₂ : I := f₂.symm ⟨q, hq₂⟩
-  have ht₁_val : (f₁ t₁).1 = p := by simp [t₁]
-  have ht₂_val : (f₂ t₂).1 = q := by simp [t₂]
+  have ht₁_val : (f₁ t₁).val = p := by simp [t₁]
+  have ht₂_val : (f₂ t₂).val = q := by simp [t₂]
   have ht₁_0 : t₁ ≠ 0 := fun h => hpK (by rw [← ht₁_val, h, hf₁0]; exact hv₁K)
   have ht₁_1 : t₁ ≠ 1 := fun h => hpK (by rw [← ht₁_val, h, hf₁1]; exact hv₂K)
   have ht₂_0 : t₂ ≠ 0 := fun h => hqK (by rw [← ht₂_val, h, hf₂0]; exact hv₁K)
   have ht₂_1 : t₂ ≠ 1 := fun h => hqK (by rw [← ht₂_val, h, hf₂1]; exact hv₂K)
-  let A : Set S := (fun s : I => (f₁ s).1) '' Iic t₁ ∪ (fun s : I => (f₂ s).1) '' Iic t₂
-  let B : Set S := (fun s : I => (f₁ s).1) '' Ici t₁ ∪ (fun s : I => (f₂ s).1) '' Ici t₂
+  let A : Set S := (fun s : I => (f₁ s).val) '' Iic t₁ ∪ (fun s : I => (f₂ s).val) '' Iic t₂
+  let B : Set S := (fun s : I => (f₁ s).val) '' Ici t₁ ∪ (fun s : I => (f₂ s).val) '' Ici t₂
   have hA_cl : IsClosed A :=
     ((isClosed_Iic.isCompact.image (by fun_prop)).union
       (isClosed_Iic.isCompact.image (by fun_prop))).isClosed
@@ -342,12 +342,12 @@ theorem path_subset_of_isPreconnected_inter_circuit [T2Space S] {C P₁ P₂ : D
     rw [← hU_union]
     rintro x (hx₁ | hx₂)
     · obtain ⟨s, hs⟩ := f₁.surjective ⟨x, hx₁⟩
-      have hxs : (f₁ s).1 = x := congrArg Subtype.val hs
+      have hxs : (f₁ s).val = x := congrArg Subtype.val hs
       rcases le_total s t₁ with h | h
       · exact Or.inl (Or.inl ⟨s, h, hxs⟩)
       · exact Or.inr (Or.inl ⟨s, h, hxs⟩)
     · obtain ⟨s, hs⟩ := f₂.surjective ⟨x, hx₂⟩
-      have hxs : (f₂ s).1 = x := congrArg Subtype.val hs
+      have hxs : (f₂ s).val = x := congrArg Subtype.val hs
       rcases le_total s t₂ with h | h
       · exact Or.inl (Or.inr ⟨s, h, hxs⟩)
       · exact Or.inr (Or.inr ⟨s, h, hxs⟩)
@@ -364,8 +364,8 @@ theorem path_subset_of_isPreconnected_inter_circuit [T2Space S] {C P₁ P₂ : D
       subst hst
       exact Or.inl ht₁_val
     · exfalso
-      have heq' : (f₂ s₂').1 = (f₁ s₁).1 := heq
-      have hmem : (f₁ s₁).1 ∈ P₁.U ∩ P₂.U := ⟨(f₁ s₁).2, heq' ▸ (f₂ s₂').2⟩
+      have heq' : (f₂ s₂').val = (f₁ s₁).val := heq
+      have hmem : (f₁ s₁).val ∈ P₁.U ∩ P₂.U := ⟨(f₁ s₁).property, heq' ▸ (f₂ s₂').property⟩
       rw [hU_inter] at hmem
       rcases hmem with h1 | h2
       · have hs0' : s₂' = 0 := f₂.injective (Subtype.ext ((heq'.trans h1).trans hf₂0.symm))
@@ -373,8 +373,8 @@ theorem path_subset_of_isPreconnected_inter_circuit [T2Space S] {C P₁ P₂ : D
       · have hs1 : s₁ = 1 := f₁.injective (Subtype.ext (h2.trans hf₁1.symm))
         exact ht₁_1 (le_antisymm unitInterval.le_one' (hs1 ▸ hs₁))
     · exfalso
-      have heq' : (f₁ s₁').1 = (f₂ s₂).1 := heq
-      have hmem : (f₂ s₂).1 ∈ P₁.U ∩ P₂.U := ⟨heq' ▸ (f₁ s₁').2, (f₂ s₂).2⟩
+      have heq' : (f₁ s₁').val = (f₂ s₂).val := heq
+      have hmem : (f₂ s₂).val ∈ P₁.U ∩ P₂.U := ⟨heq' ▸ (f₁ s₁').property, (f₂ s₂).property⟩
       rw [hU_inter] at hmem
       rcases hmem with h1 | h2
       · have hs0' : s₁' = 0 := f₁.injective (Subtype.ext ((heq'.trans h1).trans hf₁0.symm))
@@ -503,16 +503,16 @@ theorem internal_vertex_edges_and_regions [T2Space S] (hS : IsClosedSurface S)
   obtain ⟨j, hj_ρ⟩ := hcor.all Λ hΛ_R hw_clΛ
   have hj_ρ' : ρ j = Λ := hj_ρ.symm
   obtain ⟨j_prev, hj_prev⟩ := hsurj j
-  have hw_cl_edge : ∀ k : halfEdges H' γ w, w ∈ closure k.1.1 := by
+  have hw_cl_edge : ∀ k : halfEdges H' γ w, w ∈ closure k.val.1 := by
     intro k
-    have h := end_mem_closure hγ k.2.1 k.1.2
-    rwa [k.2.2] at h
-  have hnext_j_P : (next j).1.1 ∈ P.E := by
-    refine hΛ_to_P (next j).1.1 (next j).2.1 (hw_cl_edge (next j)) ?_
+    have h := end_mem_closure hγ k.property.1 k.val.2
+    rwa [k.property.2] at h
+  have hnext_j_P : (next j).val.1 ∈ P.E := by
+    refine hΛ_to_P (next j).val.1 (next j).property.1 (hw_cl_edge (next j)) ?_
     rw [← hj_ρ']
     exact hcor.left j
-  have hj_P : j.1.1 ∈ P.E := by
-    refine hΛ_to_P j.1.1 j.2.1 (hw_cl_edge j) ?_
+  have hj_P : j.val.1 ∈ P.E := by
+    refine hΛ_to_P j.val.1 j.property.1 (hw_cl_edge j) ?_
     have h := hcor.right j_prev
     rwa [hj_prev, hj_ρ'] at h
   have hr_ne_Λ : r ≠ Λ := by
@@ -520,13 +520,13 @@ theorem internal_vertex_edges_and_regions [T2Space S] (hS : IsClosedSurface S)
     obtain ⟨p, hp⟩ := region_nonempty hr_R'
     exact (hr_sub hp).2 (hrΛ ▸ hp)
   have hρ_next : ρ (next j) = r := by
-    have hsub_r : (next j).1.1 ⊆ closure r :=
+    have hsub_r : (next j).val.1 ⊆ closure r :=
       (subset_closure.trans (P.closure_subset_U hnext_j_P)).trans hPU_r
     rcases hcor.sides j r hr_R' hsub_r with h | h
     · exact absurd (h.trans hj_ρ') hr_ne_Λ
     · exact h.symm
   have hρ_prev : ρ j_prev = r := by
-    have hsub_r : (next j_prev).1.1 ⊆ closure r := by
+    have hsub_r : (next j_prev).val.1 ⊆ closure r := by
       rw [hj_prev]
       exact (subset_closure.trans (P.closure_subset_U hj_P)).trans hPU_r
     rcases hcor.sides j_prev r hr_R' hsub_r with h | h
@@ -555,9 +555,9 @@ theorem internal_vertex_edges_and_regions [T2Space S] (hS : IsClosedSurface S)
   · obtain ⟨b, hb⟩ := exists_end_eq hγ heH' hwH' hwe
     let k : halfEdges H' γ w := ⟨(e, b), heH', hb⟩
     rcases hall_two k with hk | hk
-    · have : e = j.1.1 := congrArg (fun x : halfEdges H' γ w => x.1.1) hk
+    · have : e = j.val.1 := congrArg (fun x : halfEdges H' γ w => x.val.1) hk
       exact this ▸ hj_P
-    · have : e = (next j).1.1 := congrArg (fun x : halfEdges H' γ w => x.1.1) hk
+    · have : e = (next j).val.1 := congrArg (fun x : halfEdges H' γ w => x.val.1) hk
       exact this ▸ hnext_j_P
   · obtain ⟨k, rfl⟩ := hcor.all s hsR' hws
     rcases hall_two k with rfl | rfl
@@ -665,7 +665,7 @@ theorem dial_inter_sub_of_pushed [T2Space S] (hS : IsClosedSurface S) {H' C : Dr
     have hsurj : Function.Surjective next := Finite.injective_iff_surjective.mp hcor.inj
     obtain ⟨b, hb⟩ := exists_end_eq hγ heH' hxH' hxe
     obtain ⟨k', hk'⟩ := hsurj ⟨(e, b), heH', hb⟩
-    have hk'_edge : (next k').1.1 = e := congrArg (fun k : halfEdges H' γ x => k.1.1) hk'
+    have hk'_edge : (next k').val.1 = e := congrArg (fun k : halfEdges H' γ x => k.val.1) hk'
     let U_open : Set S := Δ' \ subBd Δ'
     have hU_open : IsOpen U_open := ((IsClosedDisc.isOpenDisc_diff_subBd hS hDial'.1).1).1
     obtain ⟨p₀, hp₀⟩ := heH'.1
@@ -693,11 +693,11 @@ theorem dial_inter_sub_of_pushed [T2Space S] (hS : IsClosedSurface S) {H' C : Dr
 private theorem isClosed_of_isLineWithEnds [T2Space S] {L : Set S} {a b : S}
     (hL : IsLineWithEnds L a b) : IsClosed L := by
   obtain ⟨f, _, _⟩ := hL
-  have h : L = range (fun t : I => (f t).1) := by
+  have h : L = range (fun t : I => (f t).val) := by
     ext x
-    exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩, fun ⟨t, ht⟩ => ht ▸ (f t).2⟩
+    exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩, fun ⟨t, ht⟩ => ht ▸ (f t).property⟩
   rw [h]
-  exact (isCompact_range (continuous_subtype_val.comp f.continuous)).isClosed
+  exact (isCompact_range (continuous_subtypeVal.comp f.continuous)).isClosed
 
 private theorem push_path_into_adjacent_region [T2Space S] [ConnectedSpace S]
   (hS : IsClosedSurface S)
@@ -999,9 +999,9 @@ theorem exists_pushed_disc_of_arc [T2Space S] [ConnectedSpace S] (hS : IsClosedS
     exact hΔ'U_sub ⟨hxU_open.1, hxU'⟩
   obtain ⟨f₂, hf₂0, hf₂1⟩ := hF₂_line
   let mid : I := ⟨1 / 2, by norm_num, by norm_num⟩
-  let p₂ : S := (f₂ mid).1
+  let p₂ : S := (f₂ mid).val
   have hp₂_F₂ : p₂ ∈ F₂ \ {v₁, v₂} := by
-    refine ⟨(f₂ mid).2, ?_⟩
+    refine ⟨(f₂ mid).property, ?_⟩
     rintro (h1 | h2)
     · have : mid = 0 := f₂.injective (Subtype.ext (h1.trans hf₂0.symm))
       exact absurd (congrArg Subtype.val this) (by norm_num [mid])

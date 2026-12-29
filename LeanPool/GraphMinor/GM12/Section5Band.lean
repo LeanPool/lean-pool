@@ -133,13 +133,13 @@ theorem null_of_cut {S Y : Type u} [TopologicalSpace S] [T2Space S] [Topological
     exact (hK.isCompact.image hψ.1).isClosed.preimage c.continuous
   have hcv : Convex ℝ ClosedUnitDisc := convex_closedBall 0 1
   have h0 : (0 : EuclideanPlane) ∈ ClosedUnitDisc := by simp [ClosedUnitDisc]
-  let H : Circle × 𝕀 → ClosedUnitDisc := fun p => ⟨(1 - p.2.1) • (e (l p.1)).1, by
-    have := hcv h0 (e (l p.1)).2 p.2.2.1 (sub_nonneg.mpr p.2.2.2) (by ring)
+  let H : Circle × 𝕀 → ClosedUnitDisc := fun p => ⟨(1 - p.2.val) • (e (l p.1)).val, by
+    have := hcv h0 (e (l p.1)).property p.2.property.1 (sub_nonneg.mpr p.2.property.2) (by ring)
     simpa using this⟩
   have hH : Continuous H := by
     refine Continuous.subtype_mk ?_ _
-    have : Continuous fun p : Circle × 𝕀 => (e (l p.1)).1 :=
-      continuous_subtype_val.comp (e.continuous.comp (hlc.comp continuous_fst))
+    have : Continuous fun p : Circle × 𝕀 => (e (l p.1)).val :=
+      continuous_subtypeVal.comp (e.continuous.comp (hlc.comp continuous_fst))
     fun_prop
   let z₀ : Y := e.symm ⟨0, h0⟩
   refine ⟨ψ z₀, mem_univ _, ⟨⟨fun p => ψ (e.symm (H p)), hψ.1.comp (e.symm.continuous.comp hH)⟩,
@@ -170,10 +170,10 @@ theorem no_split {S Y : Type u} [TopologicalSpace S] [T2Space S] [TopologicalSpa
       Disjoint W W' → W ∪ W' = univ → G ⊆ ψ '' W → False := by
     intro Z Z' W W' hL hZ' hZ hun hcl hdj hcov hGW
     obtain ⟨f⟩ := id hL
-    have hy₀ := (f 0).2
+    have hy₀ := (f 0).property
     have hbdZ : Z' ⊆ bd Y := fun z hz => hψ.2.2.2.2 (hun ▸ Or.inr hz)
-    have hC : connectedComponentIn (bd Y) (f 0).1 ∈ cuffs Y := ⟨_, hbdZ hy₀, rfl⟩
-    have hsub : connectedComponentIn (bd Y) (f 0).1 ⊆ W' :=
+    have hC : connectedComponentIn (bd Y) (f 0).val ∈ cuffs Y := ⟨_, hbdZ hy₀, rfl⟩
+    have hsub : connectedComponentIn (bd Y) (f 0).val ⊆ W' :=
       isPreconnected_connectedComponentIn.subset_isClopen hcl
         ⟨_, mem_connectedComponentIn (hbdZ hy₀), hZ' hy₀⟩
     refine GM11.not_isOArc_of_subset_line hL (hcuff.2.2 _ hC) fun y hy => ?_

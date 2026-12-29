@@ -36,17 +36,17 @@ theorem J_plus_edges {S : Type*} [TopologicalSpace S] [T2Space S]
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e) :
     J'.E = shortSeamEdges G J μ w ∪ ⋃ e : longSeamEdges G J μ w,
-      {γ e.1 '' Ioo 0 (s e), γ e.1 '' Ioo (s e) (t e), γ e.1 '' Ioo (t e) 1} := by
-  have hW : ∀ e : longSeamEdges G J μ w, W e ⊆ e.1 := by
+      {γ e.val '' Ioo 0 (s e), γ e.val '' Ioo (s e) (t e), γ e.val '' Ioo (t e) 1} := by
+  have hW : ∀ e : longSeamEdges G J μ w, W e ⊆ e.val := by
     intro e x hx
     rw [(hcuts e).2.2.2] at hx
     rcases hx with rfl | rfl
-    · exact (congrArg (fun A => γ e.1 (s e) ∈ A) (hγ.image e.1 e.2.1)).mp
+    · exact (congrArg (fun A => γ e.val (s e) ∈ A) (hγ.image e.val e.property.1)).mp
         ⟨s e, (hcuts e).1, rfl⟩
-    · exact (congrArg (fun A => γ e.1 (t e) ∈ A) (hγ.image e.1 e.2.1)).mp
+    · exact (congrArg (fun A => γ e.val (t e) ∈ A) (hγ.image e.val e.property.1)).mp
         ⟨t e, (hcuts e).2.1, rfl⟩
   apply Subset.antisymm
   · intro f hf
@@ -57,7 +57,7 @@ theorem J_plus_edges {S : Type*} [TopologicalSpace S] [T2Space S]
       have hc := hcuts e'
       obtain ⟨P, hPU, hPV, hPE⟩ := exists_marked_long_edge_drawing hγ W hW e'
         hc.1 hc.2.1 hc.2.2.1 hc.2.2.2
-      have hxcl : x ∈ closure e'.1 := subset_closure (hfe hxf)
+      have hxcl : x ∈ closure e'.val := subset_closure (hfe hxf)
       have hxP : x ∈ P.U := by rw [hPU]; exact hxcl
       have hxPV : x ∉ P.V := by
         intro hxV

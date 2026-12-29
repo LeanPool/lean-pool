@@ -2064,14 +2064,14 @@ private theorem mem_interval_r_of_clockwise {S₀ : Society α β} {m : ℕ}
   -- Also `a 0 ∈ S.Ω.interval (a j) (b 0)`.
   have ha0_ajb0 : a 0 ∈ S.Ω.interval (a j) (b 0) := by
     let L := (List.ofFn a).reverse ++ List.ofFn b
-    have hj_lt : j.1 < m + 1 := j.2
-    have h1 : m - j.1 < m := by omega
+    have hj_lt : j.val < m + 1 := j.isLt
+    have h1 : m - j.val < m := by omega
     have h2 : m < m + 1 := by omega
     have hlen_rev : (List.ofFn a).reverse.length = m + 1 := by simp
     have hlen_L : L.length = (m + 1) + (m + 1) := by simp [L]; omega
     have h3 : m + 1 < L.length := by omega
     have h := S.Ω.mem_interval_of_lt hcw h1 h2 h3
-    have hL1 : L[m - j.1]'(by omega) = a j := by
+    have hL1 : L[m - j.val]'(by omega) = a j := by
       dsimp [L]
       rw [List.getElem_append_left (by omega), List.getElem_reverse]
       simp only [List.length_ofFn, List.getElem_ofFn]

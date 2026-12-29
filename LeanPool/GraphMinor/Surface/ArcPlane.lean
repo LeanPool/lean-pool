@@ -56,21 +56,21 @@ theorem exists_sqrt_of_ends {d : 𝕀 → ℂ} (hd : Continuous d) (h0 : d 0 = 0
     refine Continuous.div_const (Continuous.add (Continuous.div continuous_id (by fun_prop) fun x
       => ?_) continuous_const) _
     positivity
-  let ν : 𝕀 → ℝ := fun t => (2 * t.1 - 1) / (1 - |2 * t.1 - 1|)
+  let ν : 𝕀 → ℝ := fun t => (2 * t.val - 1) / (1 - |2 * t.val - 1|)
   have hτν : ∀ t : 𝕀, t ≠ 0 → t ≠ 1 → τ (ν t) = t ∧ ContinuousAt ν t := by
     intro t h0' h1'
-    have ht0 : 0 < t.1 := lt_of_le_of_ne t.2.1 fun h => h0' (Subtype.ext h.symm)
-    have ht1 : t.1 < 1 := lt_of_le_of_ne t.2.2 fun h => h1' (Subtype.ext h)
-    have hab : |2 * t.1 - 1| < 1 := abs_lt.mpr ⟨by linarith, by linarith⟩
-    have hp : 0 < 1 - |2 * t.1 - 1| := by linarith
+    have ht0 : 0 < t.val := lt_of_le_of_ne t.property.1 fun h => h0' (Subtype.ext h.symm)
+    have ht1 : t.val < 1 := lt_of_le_of_ne t.property.2 fun h => h1' (Subtype.ext h)
+    have hab : |2 * t.val - 1| < 1 := abs_lt.mpr ⟨by linarith, by linarith⟩
+    have hp : 0 < 1 - |2 * t.val - 1| := by linarith
     constructor
     · apply Subtype.ext
-      change (ν t / (1 + |ν t|) + 1) / 2 = t.1
-      have h2 : |ν t| = |2 * t.1 - 1| / (1 - |2 * t.1 - 1|) := by
+      change (ν t / (1 + |ν t|) + 1) / 2 = t.val
+      have h2 : |ν t| = |2 * t.val - 1| / (1 - |2 * t.val - 1|) := by
         simp only [ν]
         rw [abs_div, abs_of_pos hp]
       rw [h2]
-      have h3 : 1 + |2 * t.1 - 1| / (1 - |2 * t.1 - 1|) = 1 / (1 - |2 * t.1 - 1|) := by
+      have h3 : 1 + |2 * t.val - 1| / (1 - |2 * t.val - 1|) = 1 / (1 - |2 * t.val - 1|) := by
         field_simp
         ring
       rw [h3]
@@ -97,7 +97,7 @@ theorem exists_sqrt_of_ends {d : 𝕀 → ℂ} (hd : Continuous d) (h0 : d 0 = 0
       · simp [r, h1]
     · push Not at h
       simp only [r, ite_eq_right (not_or.mpr h)]
-      rw [← exp_nat_mul, Nat.cast_ofNat, mul_div_cancel₀ _ (two_ne_zero)]
+      rw [← exp_natCast_mul, Nat.cast_ofNat, mul_div_cancel₀ _ (two_ne_zero)]
       have h5 : d (τ (ν t)) = exp (g (ν t)) := hfg (ν t) (mem_univ _)
       rw [← h5, (hτν t h.1 h.2).1]
   refine ⟨r, ?_, hr2⟩
@@ -139,18 +139,18 @@ theorem exists_plane_circle {F : Set ℂ} (hF : Nonempty (Circle ≃ₜ F)) :
   ext z
   constructor
   · rintro ⟨x, hx, rfl⟩
-    have h1 : G (t.symm ⟨x, hx⟩).1 = x := by
-      rw [hG (t.symm ⟨x, hx⟩).2, hv]
+    have h1 : G (t.symm ⟨x, hx⟩).val = x := by
+      rw [hG (t.symm ⟨x, hx⟩).property, hv]
       simp
-    have h2 : G.symm x = (t.symm ⟨x, hx⟩).1 := by
+    have h2 : G.symm x = (t.symm ⟨x, hx⟩).val := by
       apply G.injective
       rw [G.apply_symm_apply, h1]
     rw [h2]
-    exact (t.symm ⟨x, hx⟩).2
+    exact (t.symm ⟨x, hx⟩).property
   · intro hz
     refine ⟨G z, ?_, G.symm_apply_apply z⟩
     rw [hG hz, hv ⟨z, hz⟩]
-    exact (t ⟨z, hz⟩).2
+    exact (t ⟨z, hz⟩).property
 
 /-- A path between two points of the unit circle, off the circle between its ends, and off a given
 point that is not on the circle. -/
@@ -167,49 +167,49 @@ theorem exists_side_path {p q z₀ : ℂ} (hp : ‖p‖ = 1) (hq : ‖q‖ = 1) 
       simp only [ofReal_one, one_mul] at h2
       rw [h2]
       field_simp
-    refine ⟨fun t => ((1 + t.1 * (1 - t.1) : ℝ) : ℂ) * (p * exp ((t.1 * θ : ℝ) * I)), by
-      have : Continuous fun t : 𝕀 => t.1 := continuous_subtype_val
+    refine ⟨fun t => ((1 + t.val * (1 - t.val) : ℝ) : ℂ) * (p * exp ((t.val * θ : ℝ) * I)), by
+      have : Continuous fun t : 𝕀 => t.val := continuous_subtypeVal
       fun_prop, by simp, by simp [hθ], ?_, ?_⟩
     · intro t h0 h1
-      have ht0 : 0 < t.1 := lt_of_le_of_ne t.2.1 fun h => h0 (Subtype.ext h.symm)
-      have ht1 : t.1 < 1 := lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)
-      have hpos : 0 < t.1 * (1 - t.1) := mul_pos ht0 (by linarith)
+      have ht0 : 0 < t.val := lt_of_le_of_ne t.property.1 fun h => h0 (Subtype.ext h.symm)
+      have ht1 : t.val < 1 := lt_of_le_of_ne t.property.2 fun h => h1 (Subtype.ext h)
+      have hpos : 0 < t.val * (1 - t.val) := mul_pos ht0 (by linarith)
       rw [norm_mul, norm_mul, hp, norm_exp_ofReal_mul_I, Complex.norm_real, Real.norm_of_nonneg
         (by positivity)]
       simp only [mul_one]
       linarith
     · intro t he
-      have hpos : 0 ≤ t.1 * (1 - t.1) := mul_nonneg t.2.1 (by linarith [t.2.2])
-      have : ‖z₀‖ = 1 + t.1 * (1 - t.1) := by
+      have hpos : 0 ≤ t.val * (1 - t.val) := mul_nonneg t.property.1 (by linarith [t.property.2])
+      have : ‖z₀‖ = 1 + t.val * (1 - t.val) := by
         rw [← he, norm_mul, norm_mul, hp, norm_exp_ofReal_mul_I, Complex.norm_real,
           Real.norm_of_nonneg (by positivity)]
         simp
       linarith
-  · have key : ∀ t : 𝕀, ‖(1 - t.1 : ℂ) * p + t.1 * q‖ ≤ 1 := fun t => by
+  · have key : ∀ t : 𝕀, ‖(1 - t.val : ℂ) * p + t.val * q‖ ≤ 1 := fun t => by
       refine (norm_add_le _ _).trans ?_
-      have h1 : ‖(1 - (t.1 : ℂ))‖ = 1 - t.1 := by
+      have h1 : ‖(1 - (t.val : ℂ))‖ = 1 - t.val := by
         rw [← ofReal_one, ← ofReal_sub, Complex.norm_real, Real.norm_of_nonneg
-          (by linarith [t.2.2])]
-      rw [norm_mul, norm_mul, h1, hp, hq, Complex.norm_real, Real.norm_of_nonneg t.2.1]
+          (by linarith [t.property.2])]
+      rw [norm_mul, norm_mul, h1, hp, hq, Complex.norm_real, Real.norm_of_nonneg t.property.1]
       linarith
-    refine ⟨fun t => (1 - t.1 : ℂ) * p + t.1 * q, by
-      have : Continuous fun t : 𝕀 => (t.1 : ℂ) := continuous_ofReal.comp continuous_subtype_val
+    refine ⟨fun t => (1 - t.val : ℂ) * p + t.val * q, by
+      have : Continuous fun t : 𝕀 => (t.val : ℂ) := continuous_ofReal.comp continuous_subtypeVal
       fun_prop, by simp, by simp, ?_, ?_⟩
     · intro t h0 h1 he
-      have ht0 : 0 < t.1 := lt_of_le_of_ne t.2.1 fun h => h0 (Subtype.ext h.symm)
-      have ht1 : t.1 < 1 := lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)
-      have hs : ‖(1 - t.1) • p + t.1 • q‖ < 1 := by
+      have ht0 : 0 < t.val := lt_of_le_of_ne t.property.1 fun h => h0 (Subtype.ext h.symm)
+      have ht1 : t.val < 1 := lt_of_le_of_ne t.property.2 fun h => h1 (Subtype.ext h)
+      have hs : ‖(1 - t.val) • p + t.val • q‖ < 1 := by
         have h4 := (strictConvex_closedBall ℝ (0 : ℂ) 1) (x := p) (y := q) (by simpa using hp.le)
-          (by simpa using hq.le) hpq (a := 1 - t.1) (b := t.1) (by linarith) ht0 (by ring)
+          (by simpa using hq.le) hpq (a := 1 - t.val) (b := t.val) (by linarith) ht0 (by ring)
         rw [interior_closedBall _ one_ne_zero] at h4
         simpa using h4
-      have h3 : (1 - t.1) • p + t.1 • q = (1 - (t.1 : ℂ)) * p + t.1 * q := by
+      have h3 : (1 - t.val) • p + t.val • q = (1 - (t.val : ℂ)) * p + t.val * q := by
         simp [Complex.real_smul]
       rw [h3] at hs
       exact hs.ne he
     · intro t he
       have := key t
-      rw [show (1 - (t.1 : ℂ)) * p + t.1 * q = z₀ from he] at this
+      rw [show (1 - (t.val : ℂ)) * p + t.val * q = z₀ from he] at this
       linarith
 
 theorem jou_eq {w n r : ℂ} (h1 : w = n + r) (h2 : (n + r) * (n - r) = 1) : jou w = n := by

@@ -74,8 +74,9 @@ omit [ConnectedSpace S] in
 /-- An edge of `Γ'` has just one end in `V(Γ)`, and just one half-edge there. -/
 theorem spoke_half_unique {s : Set S} (hs : s ∈ Γ'.E) {γ : Set S → I → S}
     (hγ : EdgePar (radialUnion hrad) γ) :
-    ∃ x : Γ.V, ∃ φ : halfEdges (radialUnion hrad) γ x.1, φ.1.1 = s ∧
-      ∀ (x' : Γ.V) (φ' : halfEdges (radialUnion hrad) γ x'.1), φ'.1.1 = s → x' = x ∧ φ'.1 = φ.1
+    ∃ x : Γ.V, ∃ φ : halfEdges (radialUnion hrad) γ x.val, φ.val.1 = s ∧
+      ∀ (x' : Γ.V) (φ' : halfEdges (radialUnion hrad) γ x'.val), φ'.val.1 = s → x' = x ∧ φ'.val =
+          φ.val
         := by
   obtain ⟨v, hv, r, hr, w, hwr, hwV, hcap, -⟩ := spoke_ends hrad hS hs
   have hvcl : v ∈ closure s ∩ Γ'.V := by rw [hcap]; simp
@@ -122,20 +123,21 @@ theorem face_edge (hE : Γ.E.Nonempty) {p : Set S} (hp : p ∈ (radialUnion hrad
   obtain ⟨r, hr, hpr⟩ := exists_region_of_sub hrad hp
   obtain ⟨γ, hγ⟩ := exists_edgePar (radialUnion hrad)
   obtain ⟨f, g, hf, hg, hfp, hgp, hall, hsides⟩ := hub_sides hrad hS hmax hE hr hp hpr
-  have hsec : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.1 next ρ P W Q τ :=
+  have hsec : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.val next ρ P W Q τ :=
     fun x => exists_sectors hS _ hγ
-      (by rw [radialUnion_V]; exact radial_V hrad x.2) (two_half_edges hrad hS hmax hE hγ x.2)
+      (by rw [radialUnion_V]; exact radial_V hrad x.property)
+          (two_half_edges hrad hS hmax hE hγ x.property)
   choose next ρ P W Q τ hs using hsec
-  have hcor : ∀ x, IsCorners (radialUnion hrad) γ x.1 (next x) (ρ x) := fun x =>
+  have hcor : ∀ x, IsCorners (radialUnion hrad) γ x.val (next x) (ρ x) := fun x =>
     IsSectors.corners (hs x)
   have hsurj : ∀ x, Function.Surjective (next x) := fun x => next_surjective (hcor x)
-  have hsidecl : ∀ x i, i.1.1 ⊆ closure (ρ x i) := fun x i => by
+  have hsidecl : ∀ x i, i.val.1 ⊆ closure (ρ x i) := fun x i => by
     obtain ⟨l, hl⟩ := hsurj x i
     have := IsCorners.right (hcor x) l
     rwa [hl] at this
   -- The half-edges of `Γ` next to the edge `s` of `Γ'`, with the corner in `p`.
   let Cand : Set S → Set S × Bool → Prop := fun s a =>
-    ∃ (x : Γ.V) (φ i : halfEdges (radialUnion hrad) γ x.1), φ.1.1 = s ∧ i.1 = a ∧
+    ∃ (x : Γ.V) (φ i : halfEdges (radialUnion hrad) γ x.val), φ.val.1 = s ∧ i.val = a ∧
       IsAdj (next x) (ρ x) p φ i
   have hcand : ∀ e ∈ Γ.E, e ⊆ closure p → ∀ b, Cand f (e, b) ∨ Cand g (e, b) := by
     intro e he hep b
@@ -149,7 +151,7 @@ theorem face_edge (hE : Γ.E.Nonempty) {p : Set S} (hp : p ∈ (radialUnion hrad
     have hxV : γ e (endOf b) ∈ Γ.V :=
       radial_inter hrad ▸ ⟨hxU, Γ'.V_subset_U hxV'⟩
     let x : Γ.V := ⟨_, hxV⟩
-    let i : halfEdges (radialUnion hrad) γ x.1 := ⟨(e, b), heH, rfl⟩
+    let i : halfEdges (radialUnion hrad) γ x.val := ⟨(e, b), heH, rfl⟩
     obtain ⟨φ, hφ, hφp, hadj⟩ := exists_adj hrad hS hmax hE hγ hxV (hs x) i he hp hep
     rcases hall _ hφ hφp with h | h
     · exact Or.inl ⟨x, φ, i, h, rfl, hadj⟩
@@ -175,7 +177,7 @@ theorem face_edge (hE : Γ.E.Nonempty) {p : Set S} (hp : p ∈ (radialUnion hrad
   have htwo : ∀ s ∈ Γ'.E, ∃ b₁ b₂, ∀ a, Cand s a → a = b₁ ∨ a = b₂ := by
     intro s hs'
     obtain ⟨x, φ, hφ, huniq⟩ := spoke_half_unique hrad hS hs' hγ
-    refine ⟨(next x φ).1, (Function.surjInv (hsurj x) φ).1, ?_⟩
+    refine ⟨(next x φ).val, (Function.surjInv (hsurj x) φ).val, ?_⟩
     rintro a ⟨x', φ', i, hφ', hia, hadj⟩
     obtain ⟨e₁, e₂⟩ := huniq x' φ' hφ'
     subst e₁
@@ -208,15 +210,15 @@ theorem face_edge (hE : Γ.E.Nonempty) {p : Set S} (hp : p ∈ (radialUnion hrad
       | exact congrArg Prod.fst (h₃.trans h₂.symm)
   -- The edge next to `f` at its end in `V(Γ)`.
   obtain ⟨x, φ, hφ, -⟩ := spoke_half_unique hrad hS hf hγ
-  have hφΓ' : φ.1.1 ∈ Γ'.E := hφ ▸ hf
+  have hφΓ' : φ.val.1 ∈ Γ'.E := hφ ▸ hf
   obtain ⟨j, hj⟩ := hsurj x φ
   have hexists : ∃ e ∈ Γ.E, e ⊆ closure p := by
     rcases IsCorners.sides (hcor x) j p hp (by rw [hj, hφ]; exact hfp) with h | h
-    · rcases corner_alternates hrad hS hmax hE hγ x.2 (hs x) j with ⟨-, h₂⟩ | ⟨h₁, -⟩
+    · rcases corner_alternates hrad hS hmax hE hγ x.property (hs x) j with ⟨-, h₂⟩ | ⟨h₁, -⟩
       · exact (edge_not_both hrad (hj ▸ h₂) hφΓ').elim
       · exact ⟨_, h₁, h ▸ hsidecl x j⟩
     · rw [hj] at h
-      rcases corner_alternates hrad hS hmax hE hγ x.2 (hs x) φ with ⟨-, h₂⟩ | ⟨h₁, -⟩
+      rcases corner_alternates hrad hS hmax hE hγ x.property (hs x) φ with ⟨-, h₂⟩ | ⟨h₁, -⟩
       · exact ⟨_, h₂, h ▸ IsCorners.left (hcor x) φ⟩
       · exact (edge_not_both hrad h₁ hφΓ').elim
   obtain ⟨e, he, hep⟩ := hexists
@@ -224,9 +226,9 @@ theorem face_edge (hE : Γ.E.Nonempty) {p : Set S} (hp : p ∈ (radialUnion hrad
   intro v hv hvp
   let z : Γ.V := ⟨v, hv⟩
   obtain ⟨k, rfl⟩ := IsCorners.all (hcor z) p hp hvp
-  have hkcl : ∀ i : halfEdges (radialUnion hrad) γ z.1, v ∈ closure i.1.1 := fun i => by
-    have := end_mem_closure hγ i.2.1 i.1.2
-    rwa [i.2.2] at this
+  have hkcl : ∀ i : halfEdges (radialUnion hrad) γ z.val, v ∈ closure i.val.1 := fun i => by
+    have := end_mem_closure hγ i.property.1 i.val.2
+    rwa [i.property.2] at this
   rcases corner_alternates hrad hS hmax hE hγ hv (hs z) k with ⟨-, h₂⟩ | ⟨h₁, -⟩
   · have := huniq e he hep _ h₂ (IsCorners.left (hcor z) k)
     exact this ▸ hkcl (next z k)

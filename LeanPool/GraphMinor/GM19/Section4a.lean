@@ -124,11 +124,11 @@ end QuasiOrder
 def WQOKey (α : Type w) : Type w := {Ω : QuasiOrder α // Ω.IsWQO}
 
 instance : Preorder (WQOKey α) where
-  le a b := a.1.IsSubIdeal b.1
-  le_refl a := QuasiOrder.IsSubIdeal.refl a.1
+  le a b := a.val.IsSubIdeal b.val
+  le_refl a := QuasiOrder.IsSubIdeal.refl a.val
   le_trans _ _ _ h₁ h₂ := QuasiOrder.IsSubIdeal.trans h₁ h₂
 
-theorem WQOKey.lt_iff {a b : WQOKey α} : a < b ↔ a.1.IsStrictSubIdeal b.1 := by
+theorem WQOKey.lt_iff {a b : WQOKey α} : a < b ↔ a.val.IsStrictSubIdeal b.val := by
   constructor
   · rintro ⟨h₁, h₂⟩
     refine ⟨h₁, fun hE ↦ h₂ ⟨hE.ge, fun _ _ x hx _ ↦ hE ▸ hx, fun x hx y hy ↦ ?_⟩⟩
@@ -140,7 +140,7 @@ instance : WellFoundedLT (WQOKey α) := by
   suffices h : WellFounded ((· < ·) : WQOKey α → WQOKey α → Prop) from ⟨h.apply⟩
   rw [RelEmbedding.wellFounded_iff_isEmpty]
   refine ⟨fun g ↦ ?_⟩
-  exact QuasiOrder.theorem_4_3_proof (fun i ↦ (g i).1) (g 0).2 fun i ↦
+  exact QuasiOrder.theorem_4_3_proof (fun i ↦ (g i).val) (g 0).property fun i ↦
     WQOKey.lt_iff.1 (g.map_rel_iff.2 (Nat.lt_succ_self i))
 
 section Refinement
@@ -161,7 +161,7 @@ noncomputable def ColourScheme.key (χ : ColourScheme S₁ α) (s : Set S₁) : 
 
 open Classical in
 theorem ColourScheme.key_of_mem (χ : ColourScheme S₁ α) {s : Set S₁} (h : s ∈ χ.Φ.sides) :
-    (χ.key s).1 = (χ.ΩS s).norm := by
+    (χ.key s).val = (χ.ΩS s).norm := by
   simp [ColourScheme.key, h]
 
 open Classical in
@@ -232,7 +232,7 @@ theorem ColourScheme.IsRefinement.step {χ' : ColourScheme S₁ α} {χ : Colour
     obtain ⟨R, hR, hRf, -, hE⟩ := hall s (memL.2 hs)
     exact ⟨R, memL'.1 hR, hRf, hE⟩
   · refine Prod.Lex.left _ _ ⟨_, _, _, ?_, hM', hM, ?_⟩
-    · obtain ⟨s, hs⟩ := Finset.nonempty_iff_ne_empty.2 hB
+    · obtain ⟨s, hs⟩ := Finset.ne_empty_iff_nonempty.1 hB
       intro h0
       have hmem : χ.key s ∈ ∑ s ∈ L.filter (fun s ↦ ¬ good s), ({χ.key s} : Multiset _) :=
         Multiset.mem_sum.2 ⟨s, hs, by simp⟩

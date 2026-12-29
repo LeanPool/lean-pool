@@ -49,7 +49,7 @@ def Slab (a b c n : ℕ) (x₁ x₂ : ℝ) (s : Equiv.Perm (Fin n)) : Prop :=
 theorem mem_of_line {S : Type*} [TopologicalSpace S] {L : Set S} {u v : S}
     (h : IsLineWithEnds L u v) : u ∈ L ∧ v ∈ L := by
   obtain ⟨f, rfl, rfl⟩ := h
-  exact ⟨(f 0).2, (f 1).2⟩
+  exact ⟨(f 0).property, (f 1).property⟩
 
 /-- Two slabs side by side form a slab. -/
 theorem Slab.comp [T2Space (SurfaceModel a b c)] {n : ℕ} {x₁ x₂ x₃ : ℝ}
@@ -111,26 +111,26 @@ theorem isLine_gr [T2Space (SurfaceModel a b c)] {f : ℝ → ℝ} {l r e : ℝ}
     (hf : ContinuousOn f (Icc l r)) (hok : ∀ x ∈ Icc l r, Ok a b c (x, f x))
     (hc : ∀ x ∈ Icc l r, x ≠ e → Clear a b c (x, f x)) :
     IsLineWithEnds (qq a b c '' gr f l r) (qq a b c (l, f l)) (qq a b c (r, f r)) := by
-  have hmem : ∀ t : I, l + t.1 * (r - l) ∈ Icc l r := fun t ↦ by
-    have h₁ := t.2.1
-    have h₂ := t.2.2
+  have hmem : ∀ t : I, l + t.val * (r - l) ∈ Icc l r := fun t ↦ by
+    have h₁ := t.property.1
+    have h₂ := t.property.2
     constructor <;> nlinarith
-  let g : I → SurfaceModel a b c := fun t ↦ qq a b c (l + t.1 * (r - l), f (l + t.1 * (r - l)))
-  have hline : Continuous fun t : I ↦ l + t.1 * (r - l) := by fun_prop
+  let g : I → SurfaceModel a b c := fun t ↦ qq a b c (l + t.val * (r - l), f (l + t.val * (r - l)))
+  have hline : Continuous fun t : I ↦ l + t.val * (r - l) := by fun_prop
   have hg : Continuous g := by
-    have h₁ : Continuous fun t : I ↦ ((l + t.1 * (r - l), f (l + t.1 * (r - l))) : ℝ × ℝ) := by
+    have h₁ : Continuous fun t : I ↦ ((l + t.val * (r - l), f (l + t.val * (r - l))) : ℝ × ℝ) := by
       refine hline.prodMk ?_
       exact hf.comp_continuous hline hmem
     exact continuousOn_qq.comp_continuous h₁ fun t ↦ hok _ (hmem t)
   have hinj : Function.Injective g := by
     intro s t hst
-    have hpar : ∀ {s t : I}, l + s.1 * (r - l) = l + t.1 * (r - l) → s = t := by
+    have hpar : ∀ {s t : I}, l + s.val * (r - l) = l + t.val * (r - l) → s = t := by
       intro s t h
       apply Subtype.ext
       have h₁ : r - l ≠ 0 := by linarith
       exact mul_right_cancel₀ h₁ (by linarith)
-    by_cases h₁ : l + s.1 * (r - l) = e
-    · by_cases h₂ : l + t.1 * (r - l) = e
+    by_cases h₁ : l + s.val * (r - l) = e
+    · by_cases h₂ : l + t.val * (r - l) = e
       · exact hpar (h₁.trans h₂.symm)
       · have := eq_of_qq_eq (hc _ (hmem t) h₂) (hok _ (hmem s)) hst.symm
         exact hpar (congrArg Prod.fst this).symm

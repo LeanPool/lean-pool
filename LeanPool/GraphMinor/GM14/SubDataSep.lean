@@ -102,17 +102,17 @@ theorem finite_V (h : SubData G G₀ P) : V(G).Finite := by
   have hfinV₀ : V(G₀).Finite := h.finite_V₀
   have : Finite V(G₀) := hfinV₀.to_subtype
   have hfinE₀ : E(G₀).Finite := by
-    have hex : ∀ e : E(G₀), ∃ u v : V(G₀), G₀.IsLink e.1 u.1 v.1 := by
+    have hex : ∀ e : E(G₀), ∃ u v : V(G₀), G₀.IsLink e.val u.val v.val := by
       intro e
-      obtain ⟨u, v, hl, -⟩ := h.path e.1 e.2
+      obtain ⟨u, v, hl, -⟩ := h.path e.val e.property
       exact ⟨⟨u, hl.left_mem⟩, ⟨v, hl.right_mem⟩, hl⟩
     choose u v hlink using hex
     have hinj : Function.Injective (fun e : E(G₀) => (u e, v e)) := by
       intro e₁ e₂ heq
-      have h1 : (u e₁).1 = (u e₂).1 := congrArg (fun p => p.1.1) heq
-      have h2 : (v e₁).1 = (v e₂).1 := congrArg (fun p => p.2.1) heq
+      have h1 : (u e₁).val = (u e₂).val := congrArg (fun p => p.1.val) heq
+      have h2 : (v e₁).val = (v e₂).val := congrArg (fun p => p.2.val) heq
       apply Subtype.ext
-      exact h.simple.1.2 e₁.1 e₁.2 e₂.1 e₂.2 (u e₁).1 (v e₁).1 (hlink e₁)
+      exact h.simple.1.2 e₁.val e₁.property e₂.val e₂.property (u e₁).val (v e₁).val (hlink e₁)
         (h1 ▸ h2 ▸ hlink e₂)
     exact Finite.of_injective _ hinj
   rw [h.vunion]

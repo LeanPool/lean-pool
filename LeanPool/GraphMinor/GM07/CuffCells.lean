@@ -188,16 +188,17 @@ theorem isLineWithEnds_image {X : Type*} [TopologicalSpace X] {Z : Set X} {a b :
   (hl : IsLineWithEnds Z a b) {g : X → T} (hc : ContinuousOn g Z) (hi : InjOn g Z) : IsLineWithEnds
     (g '' Z) (g a) (g b) := by
   obtain ⟨f, h0, h1⟩ := hl
-  let e : unitInterval → T := fun t => g (f t).1
-  have hec : Continuous e := hc.comp_continuous (continuous_subtype_val.comp f.continuous) fun t =>
-    (f t).2
-  have hei : Injective e := fun s t he => f.injective (Subtype.ext (hi (f s).2 (f t).2 he))
+  let e : unitInterval → T := fun t => g (f t).val
+  have hec : Continuous e := hc.comp_continuous (continuous_subtypeVal.comp f.continuous) fun t =>
+    (f t).property
+  have hei : Injective e :=
+      fun s t he => f.injective (Subtype.ext (hi (f s).property (f t).property he))
   have hemb := hec.isClosedEmbedding hei
   have hr : range e = g '' Z := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      exact mem_image_of_mem g (f t).2
+      exact mem_image_of_mem g (f t).property
     · rintro ⟨z, hz, rfl⟩
       exact ⟨f.symm ⟨z, hz⟩, by simp [e]⟩
   refine ⟨hemb.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hr), ?_, ?_⟩

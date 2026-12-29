@@ -63,7 +63,7 @@ theorem IsArcMap.exists_inv {e : 𝕀 → ℂ} (he : IsArcMap e) :
     have : (range e).domRestrict (fun z => if hz : z ∈ range e then E.symm ⟨z, hz⟩ else 0) =
         fun z : range e => E.symm z := by
       ext z
-      simp [Set.domRestrict, z.2]
+      simp [Set.domRestrict, z.property]
     rw [this]
     exact E.symm.continuous
 

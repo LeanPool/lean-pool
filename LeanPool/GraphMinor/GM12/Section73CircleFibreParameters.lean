@@ -44,7 +44,7 @@ theorem exists_circle_parameters_of_fibre_shape
       ClosedCurvesHomotopicIn Z (f.comp φ) ψ := by
   rcases hshape with hsingle | ⟨p, q, hline⟩
   · obtain ⟨e⟩ := hF
-    let φ : C(Circle, S) := ⟨fun z => (e z).val, continuous_subtype_val.comp e.continuous⟩
+    let φ : C(Circle, S) := ⟨fun z => (e z).val, continuous_subtypeVal.comp e.continuous⟩
     have hφ : IsEmbedding φ := IsEmbedding.subtypeVal.comp e.isEmbedding
     have hrange : range φ = F := by
       ext x

@@ -123,8 +123,8 @@ theorem exists_perm (H : Hypergraph α' β') (hH : H.IsGraph) :
   classical
   have hEf : Finite H.edgeSet := H.edgeSet_finite.to_subtype
   obtain ⟨m, ⟨Eq⟩⟩ := Finite.exists_equiv_fin H.edgeSet
-  let e : Fin m → β' := fun j ↦ (Eq.symm j).1
-  have hem : ∀ j, e j ∈ H.edgeSet := fun j ↦ (Eq.symm j).2
+  let e : Fin m → β' := fun j ↦ (Eq.symm j).val
+  have hem : ∀ j, e j ∈ H.edgeSet := fun j ↦ (Eq.symm j).property
   choose s t hst using fun j ↦ exists_ends H hH (hem j)
   have hsm : ∀ j, s j ∈ H.ends (e j) := fun j ↦ by rw [hst]; exact Or.inl rfl
   have htm : ∀ j, t j ∈ H.ends (e j) := fun j ↦ by rw [hst]; exact Or.inr rfl

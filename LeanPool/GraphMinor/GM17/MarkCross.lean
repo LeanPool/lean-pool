@@ -99,16 +99,17 @@ variable {S : Type} [TopologicalSpace S]
 theorem isLine_piece [T2Space S] {a : unitInterval → S} (ha : IsArcMap a) {s r : unitInterval}
   (h : s < r) :
     IsLineWithEnds (a '' Icc s r) (a s) (a r) := by
-  have h1 := (isArcMap_pieceA ha s.2.1 (Subtype.coe_lt_coe.mpr h) r.2.2).isLineWithEnds
-  rw [pieceA_zero, pieceA_one, extI_coe, extI_coe, range_pieceA a s.2.1
-    (Subtype.coe_lt_coe.mpr h).le r.2.2] at h1
+  have h1 := (isArcMap_pieceA ha s.property.1 (Subtype.coe_lt_coe.mpr h)
+      r.property.2).isLineWithEnds
+  rw [pieceA_zero, pieceA_one, extI_coe, extI_coe, range_pieceA a s.property.1
+    (Subtype.coe_lt_coe.mpr h).le r.property.2] at h1
   convert h1 using 1
   ext y
   constructor
   · rintro ⟨t, ht, rfl⟩
     exact ⟨t, ⟨ht.1, ht.2⟩, extI_coe a t⟩
   · rintro ⟨t, ht, rfl⟩
-    have ht0 : t ∈ Icc (0 : ℝ) 1 := ⟨s.2.1.trans ht.1, ht.2.trans r.2.2⟩
+    have ht0 : t ∈ Icc (0 : ℝ) 1 := ⟨s.property.1.trans ht.1, ht.2.trans r.property.2⟩
     exact ⟨⟨t, ht0⟩, ⟨ht.1, ht.2⟩, (extI_of_mem a ht0).symm⟩
 
 /-- Points along an arc of an `O`-arc are in circular order. -/
@@ -316,7 +317,7 @@ theorem normalIArcDiscRegion_of_boundary
   have hIΘ : I ⊆ Θ' := fun z hz => hu' ▸ .inl hz
   have hbdΔ : discBd Δ ⊆ Δ := by
     rintro _ ⟨z, -, rfl⟩
-    exact z.2
+    exact z.property
   have hIbd : I ⊆ discBd Δ := fun z hz => hu ▸ .inr hz
   have hIΔ : I ⊆ Δ := hIbd.trans hbdΔ
   have hside : ∀ c ∈ Γ.C, c ⊆ Δ ∨ c ⊆ Δᶜ := fun c hc => cell_side hc hnorm hΔ hnb
