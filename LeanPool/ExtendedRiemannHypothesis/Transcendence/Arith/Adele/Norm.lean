@@ -134,7 +134,7 @@ open scoped Classical in
 /-- The idèle norm given by products of local norms over each place. -/
 def normMap : Idele L →* Idele K where
   toFun y := ⟨fun v => ∏ z : Place.Above i v, Place.normMap z.property (y z.val),
-    (Place.eventually_above i y.2).mono fun v hv =>
+    (Place.eventually_above i y.property).mono fun v hv =>
       v.subgroup.prod_mem (fun z _ => (Place.normMap_mem _ _).mpr (hv z))⟩
   map_one' := ext fun _ => Finset.prod_eq_one (fun _ _ => map_one _)
   map_mul' y z := ext fun v => by

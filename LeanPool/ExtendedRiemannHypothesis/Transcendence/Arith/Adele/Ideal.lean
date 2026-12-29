@@ -52,7 +52,8 @@ def idealFn (x : Idele K) : (FracIdeal K)ˣ :=
 open scoped Classical in
 lemma count_idealFn (x : Idele K) (v : FinPlace K) :
     count K v (idealFn x).val = v.ord (x (.fin v)) :=
-  count_finprod K v _ ((Place.eventually_iff_fin.mp x.2).mono fun _ hv => mem_subgroup_ord.mpr hv)
+  count_finprod K v _ ((Place.eventually_iff_fin.mp x.property).mono fun _ hv =>
+      mem_subgroup_ord.mpr hv)
 
 open scoped Classical in
 /-- Ideal from valuations. -/
