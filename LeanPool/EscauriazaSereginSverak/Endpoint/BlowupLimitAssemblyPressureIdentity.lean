@@ -68,20 +68,33 @@ theorem blowupLimitAssemblyPressure_ae_eq_of_slices
     rw [← hxs, hx]
   exact hAm.trans hmB
 
-/-- An L^p function composed with a positive spatial dilation and
-translation stays in L^p. -/
+/-- A positive spatial dilation and translation preserve a.e. strong measurability
+and finiteness of the homogeneous `Lᵖ` seminorm. -/
 theorem blowupLimitAssemblyPressure_memLp_comp_affine
-    {g : Vec3 → ℝ} {p : ℝ≥0∞} (hg : MemLp g p volume) (x₀ : Vec3) {r : ℝ}
-    (hr : 0 < r) :
-    MemLp (fun x : Vec3 => g (x₀ + r • x)) p volume := by
+    {g : Vec3 → ℝ} {p : ℝ≥0∞}
+    (hg : AEStronglyMeasurable g volume ∧ eLpNorm g p volume < ∞)
+    (x₀ : Vec3) {r : ℝ} (hr : 0 < r) :
+    AEStronglyMeasurable (fun x : Vec3 => g (x₀ + r • x)) volume ∧
+      eLpNorm (fun x : Vec3 => g (x₀ + r • x)) p volume < ∞ := by
   have hmap := map_scalingSpace r hr x₀
   have hmeas : Measurable (scalingSpace r x₀) := by
     change Measurable (fun y : Vec3 => x₀ + r • y)
     fun_prop
-  have hgmap : MemLp g p (Measure.map (scalingSpace r x₀) volume) := by
-    rw [hmap]
-    exact hg.smul_measure ENNReal.ofReal_ne_top
-  exact hgmap.comp_of_map hmeas.aemeasurable
+  by_cases hp : p = 0
+  · subst p
+    have hgmap : AEStronglyMeasurable g (Measure.map (scalingSpace r x₀) volume) := by
+      rw [hmap]
+      exact hg.1.smul_measure _
+    have hcomp : AEStronglyMeasurable (fun x : Vec3 => g (x₀ + r • x)) volume :=
+      hgmap.comp_aemeasurable hmeas.aemeasurable
+    exact ⟨hcomp, by simp [eLpNorm_exponent_zero hcomp]⟩
+  · have hgLp : MemLp g p volume := (memLp_iff_eLpNorm_of_ne_zero hp).2 hg.2
+    have hgmap : MemLp g p (Measure.map (scalingSpace r x₀) volume) := by
+      rw [hmap]
+      exact hgLp.smul_measure ENNReal.ofReal_ne_top
+    have hcomp : MemLp (fun x : Vec3 => g (x₀ + r • x)) p volume :=
+      hgmap.comp_of_map hmeas.aemeasurable
+    exact ⟨hcomp.aestronglyMeasurable, hcomp.eLpNorm_lt_top⟩
 
 /-- A scalar field in L^(3/2) of space pairs integrably with the Laplacian
 of a compactly supported smooth test. -/
@@ -232,6 +245,8 @@ theorem blowupLimitAssemblyPressure_riesz_rescale
     simp only [blowupRieszPressure, parabolicRescalePressure, blowupTimeExtendedPressure,
       parabolicTranslate, parabolicScale]
     rw [indicator_of_notMem hτ, mul_zero]
+  have hpₚ : ENNReal.ofReal (3 / 2 : ℝ) ≠ 0 :=
+    (ENNReal.ofReal_pos.mpr (by norm_num)).ne'
   let Q : ℝ → Prop := fun τ =>
     (τ ∈ Ioo (-1 : ℝ) 0 → MemLp (fun x : Vec3 => P0 (x,τ)) (ENNReal.ofReal (3 / 2 : ℝ))
       volume) ∧
@@ -274,9 +289,12 @@ theorem blowupLimitAssemblyPressure_riesz_rescale
       exact hAin x t hτ
     rw [hAt]
     have hPmem : MemLp (fun x : Vec3 => P0 (x₀ + r • x, t₀ + r ^ 2 * t))
-        (ENNReal.ofReal (3 / 2 : ℝ)) volume :=
-      blowupLimitAssemblyPressure_memLp_comp_affine (g := fun y => P0 (y, t₀ + r ^ 2 * t))
-        (hQ'.1 hτ) x₀ hr
+        (ENNReal.ofReal (3 / 2 : ℝ)) volume := by
+      have hSlice := hQ'.1 hτ
+      have hAffine :=
+        blowupLimitAssemblyPressure_memLp_comp_affine (g := fun y => P0 (y, t₀ + r ^ 2 * t))
+          ⟨hSlice.aestronglyMeasurable, hSlice.eLpNorm_lt_top⟩ x₀ hr
+      exact (memLp_iff_eLpNorm_of_ne_zero hpₚ).2 hAffine.2
     apply blowupLimitAssemblyPressure_poisson_unique (F := fun i j x => Fr i j (x,t))
       (hPmem.const_mul (r ^ 2)) hBmem
     · intro ψ hψ hψc

@@ -231,9 +231,9 @@ theorem pvStokes_of_strongContinuity
     forcedHeat_rough_memLp_two hτ hG52 hG2 hGsupp
   have hdiv := forcedHeat_divFree hτ hG2 hGsupp (pvStokesForce_doubleDiv hF2')
   obtain ⟨hq2, -⟩ := pvStokesPressureSlab_memLp (τ := τ) (F := F) (by norm_num : (1 : ℝ) < 2)
-    (pvStokes_ext_memLp hF2') (pvStokes_ext_memLp hF2')
+    (pvStokes_ext_memLp_of_memLp hF2') (pvStokes_ext_memLp_of_memLp hF2')
   obtain ⟨hq52, -⟩ := pvStokesPressureSlab_memLp (τ := τ) (F := F) (by norm_num : (1 : ℝ) < 5 / 2)
-    (pvStokes_ext_memLp hF2') (pvStokes_ext_memLp hF52)
+    (pvStokes_ext_memLp_of_memLp hF2') (pvStokes_ext_memLp_of_memLp hF52)
   have hGpos : ∀ i j (p : ParabolicPoint), G i j p ≠ 0 → 0 < p.2 := fun i j p hp => by
     by_contra hneg
     exact hp (hGsupp i j p fun h => hneg h.2.1)

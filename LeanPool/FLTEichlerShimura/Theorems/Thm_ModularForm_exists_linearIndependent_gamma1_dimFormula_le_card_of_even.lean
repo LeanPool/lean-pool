@@ -269,13 +269,13 @@ theorem solution
   have hshape : ∀ i : Fin d, _ := fun i =>
     ModularCurve.isIntegral_and_isIntegral_of_mem_riemannRochSpace_weightFloor ℂ
       (laurentBaseChange ℂ (qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M))) y hy m D hD ((b i :
-        ↥(riemannRochSpace D)) : _) (b i).2
+        ↥(riemannRochSpace D)) : _) (b i).property
   choose f hf using fun i : Fin d =>
     ModularCurve.exists_modularForm_gamma1_qExpansion_eq_mul_thetaL_pow_of_isIntegral M m hm1
       (((b i : ↥(riemannRochSpace D)) : ↥(laurentBaseChange ℂ (qExpFunctionFieldC ℚ
         (CongruenceSubgroup.Gamma1 M)))) : LaurentSeries ℂ)
       ((b i : ↥(riemannRochSpace D)) : ↥(laurentBaseChange ℂ (qExpFunctionFieldC ℚ
-        (CongruenceSubgroup.Gamma1 M)))).2
+        (CongruenceSubgroup.Gamma1 M)))).property
       (hshape i).1 (hshape i).2
   have hw : ((m + m : ℕ) : ℤ) = 2 * (m : ℤ) := by push_cast; ring
   rw [hw]

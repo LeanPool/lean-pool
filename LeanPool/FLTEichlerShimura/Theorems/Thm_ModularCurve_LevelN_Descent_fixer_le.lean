@@ -146,7 +146,7 @@ theorem map_adjoin_range_eq (Φ : ↥FF →+* K) (E' : K →ₐ[ℂ] LaurentSeri
     rintro _ ⟨_, ⟨u, rfl⟩, rfl⟩
     change E' (Φ u) ∈ (FC).map (qExpC M)
     rw [hE'Φ, ← qExpC_apply]
-    exact ⟨coeffMap ι u, coeffMap_mem_laurentBaseChange ι _ u.2, rfl⟩
+    exact ⟨coeffMap ι u, coeffMap_mem_laurentBaseChange ι _ u.property, rfl⟩
   · unfold laurentBaseChange
     rw [IntermediateField.adjoin_map, IntermediateField.adjoin_le_iff, IntermediateField.adjoin_map]
     rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
@@ -164,7 +164,8 @@ theorem finrank_adjoin_eq_index (Φ : ↥FF →+* K) (E' : K →ₐ[ℂ] Laurent
     Module.finrank ↥ℂ⟮(⟨t, hΦy ▸ IntermediateField.subset_adjoin ℂ _ ⟨y₀, rfl⟩⟩ :
         ↥(IntermediateField.adjoin ℂ (Set.range Φ)))⟯ ↥(IntermediateField.adjoin ℂ (Set.range Φ)) =
       (CongruenceSubgroup.Gamma1 M ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).index := by
-  let yC : ↥FC := ⟨coeffMap ι (y₀ : LaurentSeries ℚ̄), coeffMap_mem_laurentBaseChange ι _ y₀.2⟩
+  let yC : ↥FC := ⟨coeffMap ι (y₀ : LaurentSeries ℚ̄),
+      coeffMap_mem_laurentBaseChange ι _ y₀.property⟩
   have hyC : (yC : LaurentSeries ℂ) = jqModC ℂ := by
     change coeffMap ι (y₀ : LaurentSeries ℚ̄) = jqModC ℂ
     rw [hy₀]; exact map_jqModC ι
@@ -290,9 +291,9 @@ theorem fixer_le (t : K)
   have hle : ℂ⟮t⟯ ≤ EE := IntermediateField.adjoin_simple_le_iff.mpr htmem
   let E₂ : IntermediateField ↥ℂ⟮t⟯ K := IntermediateField.extendScalars hle
   have hfixt : ∀ d : S₁, ∀ z ∈ ℂ⟮t⟯, σ d z = z := fun d z hz =>
-    apply_eq_self_of_mem_adjoin K t (σ d : K →ₐ[ℂ] K) (by rw [← hΦy]; exact d.2 y₀) z hz
+    apply_eq_self_of_mem_adjoin K t (σ d : K →ₐ[ℂ] K) (by rw [← hΦy]; exact d.property y₀) z hz
   let θ : S₁ →* (K ≃ₐ[ℂ⟮t⟯] K) :=
-    { toFun := fun d => .ofCommutes (σ d).toRingEquiv fun z => hfixt d z z.2
+    { toFun := fun d => .ofCommutes (σ d).toRingEquiv fun z => hfixt d z z.property
       map_one' := AlgEquiv.ext fun z => by
         change σ (1 : S₁) z = z
         rw [OneMemClass.coe_one, map_one, AlgEquiv.one_apply]
@@ -305,7 +306,7 @@ theorem fixer_le (t : K)
     rw [IntermediateField.mem_fixingSubgroup_iff]
     intro z hz
     rw [hθapply]
-    exact apply_eq_self_of_mem_adjoin_range K Φ (σ d : K →ₐ[ℂ] K) d.2 z hz
+    exact apply_eq_self_of_mem_adjoin_range K Φ (σ d : K →ₐ[ℂ] K) d.property z hz
   have hθker : θ.ker = σ.ker.subgroupOf S₁ := by
     ext d
     rw [MonoidHom.mem_ker, Subgroup.mem_subgroupOf, MonoidHom.mem_ker]

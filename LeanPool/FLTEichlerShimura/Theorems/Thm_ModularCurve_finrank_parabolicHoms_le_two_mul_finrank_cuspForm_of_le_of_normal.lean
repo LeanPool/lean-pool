@@ -206,18 +206,18 @@ def lower (hle : Γ' ≤ Γ) (f : CuspForm Γ 2) : CuspForm Γ' 2 where
   zero_at_cusps' hc := CuspFormClass.zero_at_cusps f (hc.mono (map_mono_GL hle))
 
 theorem periodOf_lower (hle : Γ' ≤ Γ) (f : CuspForm Γ 2) (γ : Γ') :
-    ModularCurve.periodOf Γ' γ (lower hle f) = ModularCurve.periodOf Γ ⟨γ, hle γ.2⟩ f := rfl
+    ModularCurve.periodOf Γ' γ (lower hle f) = ModularCurve.periodOf Γ ⟨γ, hle γ.property⟩ f := rfl
 
 def res (hle : Γ' ≤ Γ) :
     ModularCurve.Period.parabolicHoms ℝ Γ ℝ →ₗ[ℝ] ModularCurve.Period.parabolicHoms ℝ Γ' ℝ where
   toFun x := ⟨(x : Additive Γ →+ ℝ).comp (MonoidHom.toAdditive (Subgroup.inclusion hle)),
-    fun γ hγ => x.2 (Subgroup.inclusion hle γ) hγ⟩
+    fun γ hγ => x.property (Subgroup.inclusion hle γ) hγ⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 theorem res_apply (hle : Γ' ≤ Γ) (x : ModularCurve.Period.parabolicHoms ℝ Γ ℝ) (γ : Γ') :
     (res hle x : Additive Γ' →+ ℝ) (Additive.ofMul γ) =
-      (x : Additive Γ →+ ℝ) (Additive.ofMul ⟨(γ : SL(2, ℤ)), hle γ.2⟩) := rfl
+      (x : Additive Γ →+ ℝ) (Additive.ofMul ⟨(γ : SL(2, ℤ)), hle γ.property⟩) := rfl
 
 theorem res_injective [Γ'.FiniteIndex] (hle : Γ' ≤ Γ) : Function.Injective (res hle) := by
   intro x y hxy
@@ -260,7 +260,7 @@ variable {Γ' Γ : Subgroup SL(2, ℤ)} (hle : Γ' ≤ Γ) (hn : (Γ'.subgroupOf
 include hle hn in
 theorem conj_mem {γ : SL(2, ℤ)} (hγ : γ ∈ Γ') (δ : Γ) :
     (δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹ ∈ Γ' :=
-  (Subgroup.normal_subgroupOf_iff hle).mp hn γ δ hγ δ.2
+  (Subgroup.normal_subgroupOf_iff hle).mp hn γ δ hγ δ.property
 
 include hle hn in
 theorem conj_mem' {γ : SL(2, ℤ)} (hγ : γ ∈ Γ') (δ : Γ) :
@@ -343,7 +343,8 @@ theorem hasEquivariantPrimitiveOf_act (δ : Γ) (g : CuspForm Γ' 2) {G : ℍ �
       hL.sub_const L
     rwa [sub_self] at this
   · intro γ
-    refine ⟨hequiv.period ⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, conj_mem hle hn γ.2 δ⟩, fun z =>
+    refine ⟨hequiv.period ⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, conj_mem hle hn γ.property δ⟩,
+        fun z =>
       ?_⟩
     have hz : (δ : SL(2, ℤ)) • ((γ : SL(2, ℤ)) • z) =
         ((δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹) • ((δ : SL(2, ℤ)) • z) := by
@@ -352,7 +353,7 @@ theorem hasEquivariantPrimitiveOf_act (δ : Γ) (g : CuspForm Γ' 2) {G : ℍ �
       group
     change G ((δ : SL(2, ℤ)) • ((γ : SL(2, ℤ)) • z)) - L - (G ((δ : SL(2, ℤ)) • z) - L) = _
     rw [hz, sub_sub_sub_cancel_right]
-    exact hequiv.sub_eq_period ⟨_, conj_mem hle hn γ.2 δ⟩ ((δ : SL(2, ℤ)) • z)
+    exact hequiv.sub_eq_period ⟨_, conj_mem hle hn γ.property δ⟩ ((δ : SL(2, ℤ)) • z)
   · intro δ₁
     obtain ⟨L₁, hL₁⟩ := hlim ((δ : SL(2, ℤ)) * δ₁)
     refine ⟨L₁ - L, ?_⟩
@@ -364,14 +365,15 @@ theorem hasEquivariantPrimitiveOf_act (δ : Γ) (g : CuspForm Γ' 2) {G : ℍ �
 
 theorem periodOf_act [Γ'.FiniteIndex] (δ : Γ) (g : CuspForm Γ' 2) (γ : Γ') :
     ModularCurve.periodOf Γ' γ (act hle hn δ g) =
-      ModularCurve.periodOf Γ' ⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, conj_mem hle hn γ.2 δ⟩ g
+      ModularCurve.periodOf Γ' ⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹,
+          conj_mem hle hn γ.property δ⟩ g
         := by
   obtain ⟨G, hG⟩ := ModularCurve.exists_hasEquivariantPrimitiveOf Γ' g
   obtain ⟨L, hG'⟩ := hasEquivariantPrimitiveOf_act hle hn δ g hG
   rw [ModularCurve.periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf Γ' _ hG' γ,
     ModularCurve.periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf Γ' _ hG _]
   have hequiv : ModularCurve.Period.IsEquivariantPrimitive Γ' G := hG.2.2.1
-  set ε : Γ' := ⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, conj_mem hle hn γ.2 δ⟩ with hε
+  set ε : Γ' := ⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, conj_mem hle hn γ.property δ⟩ with hε
   have hz : (δ : SL(2, ℤ)) • ((γ : SL(2, ℤ)) • UpperHalfPlane.I) =
       (ε : SL(2, ℤ)) • ((δ : SL(2, ℤ)) • UpperHalfPlane.I) := by
     rw [← mul_smul, ← mul_smul, hε]
@@ -427,13 +429,13 @@ theorem realPeriodMap_surjective [Γ.FiniteIndex] (hle : Γ' ≤ Γ) (hn : (Γ'.
     set γ : Γ' := Additive.toMul a
     have h1 := congrArg (fun φ : ModularCurve.Period.parabolicHoms ℝ Γ' ℝ =>
       (φ : Additive Γ' →+ ℝ) (Additive.ofMul
-        (⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, conj_mem hle hn γ.2 δ⟩ : Γ'))) hg
+        (⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, conj_mem hle hn γ.property δ⟩ : Γ'))) hg
     have h2 := congrArg (fun φ : ModularCurve.Period.parabolicHoms ℝ Γ' ℝ =>
       (φ : Additive Γ' →+ ℝ) (Additive.ofMul γ)) hg
     simp only [realPeriodMap_apply, res_apply] at h1 h2
     rw [h1, h2]
-    have hconj : (⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, hle (conj_mem hle hn γ.2 δ)⟩ : Γ) =
-        δ * ⟨(γ : SL(2, ℤ)), hle γ.2⟩ * δ⁻¹ := rfl
+    have hconj : (⟨(δ : SL(2, ℤ)) * γ * (δ : SL(2, ℤ))⁻¹, hle (conj_mem hle hn γ.property δ)⟩ : Γ) =
+        δ * ⟨(γ : SL(2, ℤ)), hle γ.property⟩ * δ⁻¹ := rfl
     rw [hconj, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg]
     ring
   have hinv' : ∀ δ : Γ, ((g : ℍ → ℂ) ∣[(2 : ℤ)] (δ : SL(2, ℤ))) = g := fun δ => by

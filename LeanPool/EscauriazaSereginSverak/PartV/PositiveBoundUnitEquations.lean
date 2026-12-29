@@ -51,7 +51,7 @@ theorem pv_unit_pressure_memLp {T t₀ R : ℝ} (x₀ : Vec3) (hR : 0 < R)
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T)))) :
     MemLp (CKN.rescalePressure R (x₀, t₀) p) (ENNReal.ofReal (3 / 2 : ℝ))
       (volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))) := by
-  have hcomp := ((pv_memLp_comp_scalingParabolic R hR (x₀, t₀) hp).mono_measure
+  have hcomp := ((pv_memLp_comp_scalingParabolic_of_memLp R hR (x₀, t₀) hp).mono_measure
     (Measure.restrict_mono (pv_unit_subset_rescaled_slab x₀ hR hlow hup) le_rfl))
   exact hcomp.const_smul (R ^ 2)
 
