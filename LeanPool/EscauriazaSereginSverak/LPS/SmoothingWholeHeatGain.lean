@@ -71,7 +71,7 @@ private lemma lps_l2_curve_representative_continuity
   have hFc : ContinuousOn F (Icc a b) := by
     rw [continuousOn_iff_continuous_domRestrict]
     refine hZc.congr fun t' => ?_
-    simp only [F, Set.domRestrict_apply, t'.2, ↓reduceDIte]
+    simp only [F, Set.domRestrict_apply, t'.property, ↓reduceDIte]
   have hFt : Tendsto (fun t' => ‖F t' - F t‖) (𝓝[Icc s b] t) (𝓝 0) := by
     have h := ((hFc t (hIccsub ht)).mono hIccsub).sub
       (continuousWithinAt_const (b := F t))
