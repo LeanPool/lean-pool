@@ -156,7 +156,7 @@ theorem pauliRawCoord_eq_card_mul_repr {n : ℕ} (p : PauliLabel n)
     intro q
     simp only [pauliBasis_apply n q, pauliRawCoord_word, LinearMap.smul_apply, smul_eq_mul]
     rw [← pauliBasis_apply, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
-    split_ifs <;> simp_all [eq_comm]
+    split_ifs <;> simp_all
   rw [h]
   rfl
 
