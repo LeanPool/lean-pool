@@ -946,7 +946,8 @@ lemma meas_cls_some (i : ℕ) (Y : R.Disk) (z : ℂ) :
                 (meas_Near T H q.property.1
                   (q.property.2.2.1.trans (q.property.2.2.2.1.trans q.property.2.2.2.2)))).inter
             (meas_Near T H (q.property.2.1.trans q.property.2.2.1) q.property.2.2.2.2)).inter
-        (meas_Lift T Z.toCovers q.property.2.1 q.2.2.2.1.le (q.2.2.2.2.1.trans q.2.2.2.2.2) Y
+        (meas_Lift T Z.toCovers q.property.2.1 q.property.2.2.1.le
+            (q.property.2.2.2.1.trans q.property.2.2.2.2) Y
           (isOpen_orb T H _ _ _))
 
 omit Z in
@@ -971,11 +972,11 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
   by
   classical
   have := countable_disk (R := R)
-  have hc := fun Y : R.Disk => (countable_comps T H Y.1.1).to_subtype
+  have hc := fun Y : R.Disk => (countable_comps T H Y.val.1).to_subtype
   let G :
     (Y : R.Disk) →
-      {C : Set ℂ | ∃ z ∈ Pre h K P t Y.1.1, C = Cmp h K P t Y.1.1 z} → Set (Fin D.m × ℝ) :=
-    fun Y C => {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) C.1))}
+      {C : Set ℂ | ∃ z ∈ Pre h K P t Y.val.1, C = Cmp h K P t Y.val.1 z} → Set (Fin D.m × ℝ) :=
+    fun Y C => {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) C.val))}
   have hG : ∀ Y C, MeasurableSet (G Y C) := by
     rintro Y ⟨_, z, hz, rfl⟩; exact Z.meas_cls_some T H i Y z
   have hval :
@@ -983,8 +984,8 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
       i < Z.N ℓ →
         (∃ C :
             {C : Set ℂ |
-              ∃ z ∈ Pre h K P t (Z.src ℓ i).1.1, C = Cmp h K P t (Z.src ℓ i).1.1 z},
-            Z.cls ℓ i = (Z.src ℓ i, some (orb (Z.k (Z.src ℓ i)) C.1))) ∨
+              ∃ z ∈ Pre h K P t (Z.src ℓ i).val.1, C = Cmp h K P t (Z.src ℓ i).val.1 z},
+            Z.cls ℓ i = (Z.src ℓ i, some (orb (Z.k (Z.src ℓ i)) C.val))) ∨
           Z.cls ℓ i = (Z.src ℓ i, none) :=
     by
     intro ℓ h1 h2
@@ -997,16 +998,16 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
           (Z.src ℓ i,
             some
               (orb (Z.k (Z.src ℓ i))
-                (Cmp h K P t (Z.src ℓ i).1.1 (Z.lift ℓ i (Z.d ℓ i))))) :=
+                (Cmp h K P t (Z.src ℓ i).val.1 (Z.lift ℓ i (Z.d ℓ i))))) :=
         by rw [cls, h3]; rfl
       exact ⟨⟨_, _, Z.end_Pre H h1 h2 h4, rfl⟩, h5⟩
   have key :
     {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i ∈ A} =
       ⋃ Y : R.Disk,
         ((⋃ C :
-            { C : {C : Set ℂ | ∃ z ∈ Pre h K P t Y.1.1, C = Cmp h K P t Y.1.1 z} //
-              (Y, some (orb (Z.k Y) C.1)) ∈ A },
-            G Y C.1) ∪
+            { C : {C : Set ℂ | ∃ z ∈ Pre h K P t Y.val.1, C = Cmp h K P t Y.val.1 z} //
+              (Y, some (orb (Z.k Y) C.val)) ∈ A },
+            G Y C.val) ∪
           if (Y, none) ∈ A then {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.src ℓ i = Y} \ ⋃ C, G Y C
           else ∅) :=
     by

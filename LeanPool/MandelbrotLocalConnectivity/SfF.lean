@@ -139,7 +139,8 @@ lemma exists_loops (z : E) :
     refine ⟨.fromPath (.mk γ), deck_ext hP (z := z) ?_⟩
     rw [hm]
     exact
-      hP.monodromy_eq_apply_one (γ := γ) (e := z₀) (Γ := c.toContinuousMap) rfl c.source |>.trans c.target
+      hP.monodromy_eq_apply_one (γ := γ) (e := z₀) (Γ :=
+          c.toContinuousMap) rfl c.source |>.trans c.target
   · change _ = (m h : E ≃ₜ E) ((m g : E ≃ₜ E) z)
     rw [hm, hm, key (m h) g z₀ (h • z₀) (hm h), mul_smul]
 
