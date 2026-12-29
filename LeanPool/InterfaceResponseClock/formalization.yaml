@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Interface response clock: phase readout identifies tau, width and carrier stay degenerate, light carrier is a test"
+  description: >-
+    Exact rational formalization of a declared first-order
+    Laplace interface response read by phase: sweet spot,
+    sensitivity, identification, two-frequency consistency,
+    branch ratio one, width-carrier degeneracy, conditional
+    light carrier, common-mode chaos cancellation, and kill
+    criteria.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "InterfaceResponseClock original Lean formalization"
+    authors: ["Joseph Bolle", "Kai"]
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original formalization. Joseph Bolle directed the
+      research, designed and selected the model, and reviewed
+      the result; Kai, an AI, wrote most of the Lean proofs.
+      Greg D. Partin's C19 spinor and helicity sector is
+      credited distinctly, not a coauthor; no C19 result used.
+
+classification:
+  msc2020: ["81Q05", "93B07"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. The
+    Laplace response, clock relation sigma = c * tau, shared
+    branch clock, and declared light speed are declared
+    inputs, not derived. No measured bounce, phase, width, or
+    carrier is claimed, and the light carrier appears only as
+    a conditional equivalence. Phase is carried by its exact
+    tangent proxy; no arctangent value is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.InterfaceResponseClock.magSq_eq_one_iff"
+      file: "LeanPool/InterfaceResponseClock/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.sweet_spot_iff"
+      file: "LeanPool/InterfaceResponseClock/Clock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.sensitivity_eq_iff"
+      file: "LeanPool/InterfaceResponseClock/Clock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.phase_proxy_injective"
+      file: "LeanPool/InterfaceResponseClock/Clock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.readout_determines_x"
+      file: "LeanPool/InterfaceResponseClock/Clock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.two_frequency_single_clock"
+      file: "LeanPool/InterfaceResponseClock/Clock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.phase_interval_exact"
+      file: "LeanPool/InterfaceResponseClock/Clock.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.width_carrier_not_identifiable"
+      file: "LeanPool/InterfaceResponseClock/Degeneracy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.carrier_eq_light_iff"
+      file: "LeanPool/InterfaceResponseClock/Degeneracy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.coordinates_agree_of_carrier"
+      file: "LeanPool/InterfaceResponseClock/Degeneracy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.magnitude_blind_to_sign"
+      file: "LeanPool/InterfaceResponseClock/Degeneracy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.common_mode_cancel"
+      file: "LeanPool/InterfaceResponseClock/Branches.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.equal_phase_forces_equal_clocks"
+      file: "LeanPool/InterfaceResponseClock/Branches.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.clock_sign_decision"
+      file: "LeanPool/InterfaceResponseClock/Branches.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.InterfaceResponseClock.clock_measurement_capstone"
+      file: "LeanPool/InterfaceResponseClock/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research, designed and
+        selected the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai, an AI, wrote most of the Lean proofs and handled
+        the formalization and port.
+  notes: >-
+    AI provenance. Joseph Bolle is responsible for the
+    submission. Kai is credited in source authors and
+    provenance only, not in the leaderboard author field.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational algebra over the declared
+    scaled response. The phase tangent proxy replaces
+    arctangent values, which rational arithmetic cannot state;
+    sign, quadrant, sweet spot, and monotonicity are exact.
+    Sensitivity is the logarithmic derivative bound stated
+    cross-multiplied, not a derivative computation.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Candidate built and compiled locally with Lean core only;
+    not submitted. Challenge statements restate the main
+    declarations with explicit forall telescopes; Submission
+    differs in proof terms. Pool CI, linters, and significance
+    review remain for submission time.

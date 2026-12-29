@@ -1,0 +1,132 @@
+slug: interface-response-clock
+
+title: "Interface response clock: phase readout identifies tau, width and carrier stay degenerate, light carrier is a test"
+
+summary: >-
+  Exact rational formalization of a declared first-order Laplace
+  interface response H = 1 / (1 + i * w * tau), read by phase in
+  scaled cross-multiplied form with no added numbers. The sweet
+  spot w * tau = 1 is unique and uniquely maximally sensitive,
+  readouts determine the probe coordinate and clock uniquely,
+  two frequencies obey one falsifiable proportionality relation,
+  interval readout is exact, and equal branch phase at positive
+  frequency forces equal branch clocks, the ratio-one
+  prediction. Width and carrier enter only through
+  sigma = c * tau and are constructively non-identifiable from
+  the response alone: distinct positive widths and carriers
+  give identical readouts at every frequency. The light carrier
+  is formalized only as a conditional equivalence, carrier
+  equals a declared light speed iff width equals that speed
+  times clock, to be tested with independent width and clock;
+  no derivation that the carrier is light and no numeric speed
+  is used. Magnitude is proved blind to probe sign while phase
+  is not, the magnitude-only ansatz kernel is separated from
+  the Laplace kernel, common-mode chaos cancels in reference
+  ratio, and phase sign decides clock sign. Candidate model
+  only: tau, width, and carrier are not derived, no bounce or
+  phase is measured, and no claim that nature realizes the
+  declared response is proved. Distinct from
+  LocalClockInterface, a gravitational clock-rate softening.
+  Greg D. Partin's C19 spinor and helicity sector is credited
+  distinctly, not a coauthor; no C19 result is used.
+
+branch: mathematical physics
+
+entry_module: LeanPool.InterfaceResponseClock
+
+license: Apache-2.0
+
+authors:
+  - Joseph Bolle
+source:
+  title: InterfaceResponseClock original Lean formalization
+  authors:
+    - Joseph Bolle
+    - Kai
+  github_repo: malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/interface-response-clock/LeanPool/InterfaceResponseClock
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joseph Bolle directed the research, designed
+  and selected the model, and reviewed the result; Kai, an AI,
+  wrote most of the Lean proofs and handled the formalization
+  and port. Joseph Bolle is responsible for the submission.
+  Kai is credited in source authors and provenance only, not
+  in the leaderboard author field, at Joseph Bolle's direction.
+
+main_declarations:
+  - LeanPool.InterfaceResponseClock.magSq_eq_one_iff
+  - LeanPool.InterfaceResponseClock.sweet_spot_iff
+  - LeanPool.InterfaceResponseClock.sensitivity_eq_iff
+  - LeanPool.InterfaceResponseClock.phase_proxy_injective
+  - LeanPool.InterfaceResponseClock.readout_determines_x
+  - LeanPool.InterfaceResponseClock.two_frequency_single_clock
+  - LeanPool.InterfaceResponseClock.phase_interval_exact
+  - LeanPool.InterfaceResponseClock.width_carrier_not_identifiable
+  - LeanPool.InterfaceResponseClock.carrier_eq_light_iff
+  - LeanPool.InterfaceResponseClock.coordinates_agree_of_carrier
+  - LeanPool.InterfaceResponseClock.magnitude_blind_to_sign
+  - LeanPool.InterfaceResponseClock.common_mode_cancel
+  - LeanPool.InterfaceResponseClock.equal_phase_forces_equal_clocks
+  - LeanPool.InterfaceResponseClock.clock_sign_decision
+  - LeanPool.InterfaceResponseClock.clock_measurement_capstone
+
+main_results:
+  - declaration: LeanPool.InterfaceResponseClock.magSq_eq_one_iff
+    informal: >-
+      Unit squared magnitude exactly at zero probe coordinate: travel-versus-interface discriminator.
+  - declaration: LeanPool.InterfaceResponseClock.sweet_spot_iff
+    informal: >-
+      Equal real and imaginary magnitudes at positive probe coordinate exactly at x = 1.
+  - declaration: LeanPool.InterfaceResponseClock.sensitivity_eq_iff
+    informal: >-
+      Logarithmic phase sensitivity bound 2x <= 1 + x^2 with equality only at the sweet spot.
+  - declaration: LeanPool.InterfaceResponseClock.phase_proxy_injective
+    informal: >-
+      Equal phase proxies force equal probe coordinates.
+  - declaration: LeanPool.InterfaceResponseClock.readout_determines_x
+    informal: >-
+      A readout pair satisfying the defining identities determines the probe coordinate uniquely.
+  - declaration: LeanPool.InterfaceResponseClock.two_frequency_single_clock
+    informal: >-
+      Two-frequency proportionality forces a single clock; violation falsifies the declared response.
+  - declaration: LeanPool.InterfaceResponseClock.phase_interval_exact
+    informal: >-
+      Interval readout through the phase proxy is exact, no widening.
+  - declaration: LeanPool.InterfaceResponseClock.width_carrier_not_identifiable
+    informal: >-
+      Constructive non-identifiability: distinct positive width and carrier, same clock, identical readouts.
+  - declaration: LeanPool.InterfaceResponseClock.carrier_eq_light_iff
+    informal: >-
+      Carrier equals declared light speed iff width equals light speed times clock: a test, not an assumption.
+  - declaration: LeanPool.InterfaceResponseClock.coordinates_agree_of_carrier
+    informal: >-
+      Under k * c = w, spatial and temporal coordinates agree: k * sigma = w * tau.
+  - declaration: LeanPool.InterfaceResponseClock.magnitude_blind_to_sign
+    informal: >-
+      Magnitude is blind to probe sign while phase flips: magnitude-only identification is incomplete.
+  - declaration: LeanPool.InterfaceResponseClock.common_mode_cancel
+    informal: >-
+      Common-mode chaos factor cancels in reference ratio up to a common squared-magnitude scale.
+  - declaration: LeanPool.InterfaceResponseClock.equal_phase_forces_equal_clocks
+    informal: >-
+      Equal branch phase at positive frequency forces equal branch clocks: ratio one is sharp.
+  - declaration: LeanPool.InterfaceResponseClock.clock_sign_decision
+    informal: >-
+      Phase sign at positive frequency decides clock sign: order, sharp, or anti-order.
+  - declaration: LeanPool.InterfaceResponseClock.clock_measurement_capstone
+    informal: >-
+      Capstone conjunction: sweet spot, sensitivity, consistency, ratio one, degeneracy, light-carrier equivalence.
+
+tags:
+  - mathematical-physics
+  - identifiability
+  - response-clock
+
+msc:
+  - 81Q05
+  - 93B07
