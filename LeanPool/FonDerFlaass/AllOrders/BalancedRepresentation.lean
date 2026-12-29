@@ -1478,14 +1478,11 @@ open scoped Classical in
 /-- Every clean extremizer on a balanced complete tripartite shadow `K_{n,n,n}`
 is `n`-out - regular and arc - isomorphic to `ferrersTri lam lam lam` for a single
 self - conjugate Ferrers diagram `lam` inside an `n × n` square. -/
-theorem balanced_mul3_self_conjugate_ferrers {n : ℕ}
-    (G : Fin (3 * n) → Fin (3 * n) → Prop) (p : Fin (3 * n) → Fin 3)
-    (ho : oriented G) (hc : clean G) (hp : Balanced p) (ht : Tripartite G p)
-    (he : 2 * (FDF (3 * n) G).card = fdfExactBound2 (3 * n)) :
-    (∀ v : Fin (3 * n), deg G univ v = n) ∧
-    ∃ (lam : Fin n → ℕ) (e : Fin (3 * n) ≃ Fin n ⊕ (Fin n ⊕ Fin n)),
-      IsSelfConjFerrers n lam ∧
-      ∀ u v : Fin (3 * n), G u v ↔ ferrersTri lam lam lam (e u) (e v) := by
+theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin (3 * n) → Prop) (p :
+    Fin (3 * n) → Fin 3) (ho : oriented G) (hc : clean G) (hp : Balanced p) (ht : Tripartite G p)
+    (he : 2 * (FDF (3 * n) G).card = fdfExactBound2 (3 * n)) : (∀ v : Fin (3 * n), deg G univ v =
+    n) ∧ ∃ (lam : Fin n → ℕ) (e : Fin (3 * n) ≃ Fin n ⊕ (Fin n ⊕ Fin n)), IsSelfConjFerrers n lam
+    ∧ ∀ u v : Fin (3 * n), G u v ↔ ferrersTri lam lam lam (e u) (e v) := by
   have hreg := balanced_mul3_out_regular G p ho hc hp ht he
   obtain ⟨hnest, _⟩ := (balanced_structure_iff ho hp ht).mp ⟨hc, he⟩
   refine ⟨hreg, ?_⟩

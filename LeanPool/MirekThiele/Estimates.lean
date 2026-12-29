@@ -3985,20 +3985,16 @@ theorem marcConst_nonneg {A₁ A₂ p : ℝ} (hA₁ : 0 ≤ A₁) (hA₂ : 0 ≤
 `(1,1)` with constant `A₁` and of strong type `(∞,∞)` with constant `A₂` with respect to a
 monotone subadditive size `S`, satisfies `‖Op f‖_{L^p(X,κ,S)} ≤ C ‖f‖_p` for `1 < p < ∞`.
 [PROVED] -/
-theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → DyadicCube d → ℝ)
-    (hS_mono : ∀ F G : DyadicCube d → ℝ, ∀ T, (∀ Q, ‖F Q‖ₑ ≤ ‖G Q‖ₑ) → S F T ≤ S G T)
-    (hS_add : ∀ F G : DyadicCube d → ℝ, ∀ T, S (F + G) T ≤ S F T + S G T)
-    (hOp : ∀ f g : (Fin d → ℝ) → ℝ, Integrable f volume → MemLp g ⊤ volume →
-      ∀ Q, |Op (f + g) Q| ≤ |Op f Q| + |Op g Q|)
-    {A₁ A₂ : ℝ} (hA₁ : 0 ≤ A₁) (hA₂ : 0 ≤ A₂)
-    (hweak : ∀ f : (Fin d → ℝ) → ℝ, Integrable f volume → ∀ lam : ℝ, 0 < lam →
-      superlevel S (Op f) lam ≤ ENNReal.ofReal (A₁ * (∫ x, ‖f x‖) / lam))
-    (hstrong : ∀ f : (Fin d → ℝ) → ℝ, MemLp f ⊤ volume → ∀ T,
-      S (Op f) T ≤ ENNReal.ofReal A₂ * eLpNorm f ⊤ volume)
-    {p : ℝ} (hp : 1 < p) (f : (Fin d → ℝ) → ℝ) (hfm : Measurable f)
-    (hf : MemLp f (ENNReal.ofReal p) volume) :
-    outerLpNorm S p (Op f) ≤
-      ENNReal.ofReal (marcConst A₁ A₂ p) * eLpNorm f (ENNReal.ofReal p) volume := by
+theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → DyadicCube d → ℝ) (hS_mono : ∀ F
+    G : DyadicCube d → ℝ, ∀ T, (∀ Q, ‖F Q‖ₑ ≤ ‖G Q‖ₑ) → S F T ≤ S G T) (hS_add : ∀ F G :
+    DyadicCube d → ℝ, ∀ T, S (F + G) T ≤ S F T + S G T) (hOp : ∀ f g : (Fin d → ℝ) → ℝ, Integrable
+    f volume → MemLp g ⊤ volume → ∀ Q, |Op (f + g) Q| ≤ |Op f Q| + |Op g Q|) {A₁ A₂ : ℝ} (hA₁ : 0
+    ≤ A₁) (hA₂ : 0 ≤ A₂) (hweak : ∀ f : (Fin d → ℝ) → ℝ, Integrable f volume → ∀ lam : ℝ, 0 < lam
+    → superlevel S (Op f) lam ≤ ENNReal.ofReal (A₁ * (∫ x, ‖f x‖) / lam)) (hstrong : ∀ f : (Fin d
+    → ℝ) → ℝ, MemLp f ⊤ volume → ∀ T, S (Op f) T ≤ ENNReal.ofReal A₂ * eLpNorm f ⊤ volume) {p : ℝ}
+    (hp : 1 < p) (f : (Fin d → ℝ) → ℝ) (hfm : Measurable f) (hf : MemLp f (ENNReal.ofReal p)
+    volume) : outerLpNorm S p (Op f) ≤ ENNReal.ofReal (marcConst A₁ A₂ p) * eLpNorm f
+    (ENNReal.ofReal p) volume := by
   set c : ℝ := 1 / (2 * (A₂ + 1)) with hc_def
   have hc : 0 < c := by positivity
   have hA₂c : A₂ * c ≤ 1 / 2 := by
@@ -4011,8 +4007,7 @@ theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → Dyad
     rw [Ne, ENNReal.ofReal_eq_zero]
     linarith only [hp]
   -- Step 1: the pointwise bound on the superlevel measure
-  have key : ∀ lam : ℝ, 0 < lam →
-      superlevel S (Op f) lam ≤ ENNReal.ofReal (2 * A₁ / lam) *
+  have key : ∀ lam : ℝ, 0 < lam → superlevel S (Op f) lam ≤ ENNReal.ofReal (2 * A₁ / lam) *
         ∫⁻ x, {x | c * lam < ‖f x‖}.indicator (fun x => ‖f x‖ₑ) x := by
     intro lam hlam
     set s : Set (Fin d → ℝ) := {x | c * lam < ‖f x‖} with hs_def
@@ -4026,9 +4021,8 @@ theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → Dyad
         exact not_lt.mp hx'
       · rw [Set.indicator_of_notMem hx, norm_zero]
         positivity
-    have hsmall : MemLp (sᶜ.indicator f) ⊤ volume :=
-      memLp_top_of_bound (hfm.indicator hs.compl).aestronglyMeasurable _
-        (Filter.Eventually.of_forall hsmall_bound)
+    have hsmall : MemLp (sᶜ.indicator f) ⊤ volume := memLp_top_of_bound (hfm.indicator
+      hs.compl).aestronglyMeasurable _ (Filter.Eventually.of_forall hsmall_bound)
     have hsmall_size : ∀ T, S (Op (sᶜ.indicator f)) T ≤ ENNReal.ofReal (lam / 2) := by
       intro T
       refine (hstrong _ hsmall T).trans ?_
@@ -4184,18 +4178,15 @@ theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → Dyad
       ENNReal.rpow_one]
   have hcm : marcConst A₁ A₂ p = (p * (2 * A₁ * c ^ (1 - p) / (p - 1))) ^ (1 / p) := by
     rw [marcConst, hc_def]
-  calc outerLpNorm S p (Op f)
-      = (ENNReal.ofReal p * ∫⁻ lam in Set.Ioi (0 : ℝ),
+  calc outerLpNorm S p (Op f) = (ENNReal.ofReal p * ∫⁻ lam in Set.Ioi (0 : ℝ),
           ENNReal.ofReal (lam ^ (p - 1)) * superlevel S (Op f) lam) ^ (1 / p) := rfl
     _ ≤ (ENNReal.ofReal p * (ENNReal.ofReal (2 * A₁ * c ^ (1 - p) / (p - 1)) *
           ∫⁻ x, ‖f x‖ₑ ^ p)) ^ (1 / p) := by gcongr
     _ = ENNReal.ofReal (marcConst A₁ A₂ p) * eLpNorm f (ENNReal.ofReal p) volume := by
-        rw [← hE, ← mul_assoc, ← ENNReal.ofReal_mul hp0.le,
-          ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul,
-          mul_one_div_cancel hp0.ne', ENNReal.rpow_one, hcm,
-          ENNReal.ofReal_rpow_of_nonneg (mul_nonneg hp0.le (div_nonneg
-            (mul_nonneg (mul_nonneg (by norm_num) hA₁) (Real.rpow_nonneg hc.le _)) hp1.le))
-            (by positivity)]
+        rw [← hE, ← mul_assoc, ← ENNReal.ofReal_mul hp0.le, ENNReal.mul_rpow_of_nonneg _ _ (by
+          positivity), ← ENNReal.rpow_mul, mul_one_div_cancel hp0.ne', ENNReal.rpow_one, hcm,
+          ENNReal.ofReal_rpow_of_nonneg (mul_nonneg hp0.le (div_nonneg (mul_nonneg (mul_nonneg (by
+          norm_num) hA₁) (Real.rpow_nonneg hc.le _)) hp1.le)) (by positivity)]
 
 /-- **Marcinkiewicz interpolation for outer measure spaces.** The same as
 `marcinkiewicz_core` for arbitrary `f ∈ L^p`, provided `Op` only depends on the a.e. class

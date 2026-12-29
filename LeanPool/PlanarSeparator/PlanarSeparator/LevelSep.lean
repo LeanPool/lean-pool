@@ -135,35 +135,25 @@ lemma sum_wMid_le (w : V → ℕ) : ∑ x, wMid (R := R) L l₁ j j' w x ≤ ∑
   exact sum_le_sum fun v _ => by split_ifs <;> simp
 
 /-- **The separator of Lipton and Tarjan from explicit choices.** -/
-theorem levelSep (hR : R.IsPlane) (T₀ : GTree G)
-    (hpar : ∀ v, v ≠ T₀.root → L (T₀.parent v) + 1 = L v)
-    (hadj : ∀ u v, G.Adj u v → L v ≤ L u + 1)
-    (rep : (Map.ofRotation R).Face → G.Dart) (hrep : ∀ f, (Map.ofRotation R).face (rep f) = f)
-    (w : V → ℕ) (hlow : 2 * ∑ v with L v < l₁, w v ≤ ∑ v, w v)
-    (hhigh : 2 * ∑ v with l₁ < L v, w v ≤ ∑ v, w v)
-    (a : StDart G.Dart) (X : Finset (V ⊕ (Map.ofRotation R).Face)) (hX : #X ≤ 3)
-    (hin : 3 * ∑ x ∈ (liftTreeWith R T₀ rep hrep).inV a \ X, wMid L l₁ j j' w x ≤
-      2 * ∑ x, wMid (R := R) L l₁ j j' w x)
-    (hout : 3 * ∑ x ∈ (liftTreeWith R T₀ rep hrep).outV a \ X, wMid L l₁ j j' w x ≤
-      2 * ∑ x, wMid (R := R) L l₁ j j' w x)
-    (ins : V → Bool) (hins : ∀ v, (Sum.inl v : V ⊕ _) ∉ (liftTreeWith R T₀ rep hrep).sep a →
-      (ins v = true ↔ (Sum.inl v : V ⊕ _) ∈ (liftTreeWith R T₀ rep hrep).inV a)) :
-    IsSeparation G univ
-      {v | InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v}
-      {v | ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v ∧
-        gpart (∑ v, w v) (pw L l₁ j j' (liftTreeWith R T₀ rep hrep) a X ins w)
-          (piece L l₁ j j' ins v) = 1}
-      {v | ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v ∧
-        gpart (∑ v, w v) (pw L l₁ j j' (liftTreeWith R T₀ rep hrep) a X ins w)
-          (piece L l₁ j j' ins v) = 2} ∧
-    3 * ∑ v with ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v ∧
-        gpart (∑ v, w v) (pw L l₁ j j' (liftTreeWith R T₀ rep hrep) a X ins w)
-          (piece L l₁ j j' ins v) = 1, w v ≤ 2 * ∑ v, w v ∧
-    3 * ∑ v with ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v ∧
-        gpart (∑ v, w v) (pw L l₁ j j' (liftTreeWith R T₀ rep hrep) a X ins w)
-          (piece L l₁ j j' ins v) = 2, w v ≤ 2 * ∑ v, w v ∧
-    #{v | InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v} ≤
-      #{v | L v + j = l₁} + #{v | L v = l₁ + 1 + j'} + 2 * (j + j') + 3 := by
+theorem levelSep (hR : R.IsPlane) (T₀ : GTree G) (hpar : ∀ v, v ≠ T₀.root → L (T₀.parent v) + 1 =
+    L v) (hadj : ∀ u v, G.Adj u v → L v ≤ L u + 1) (rep : (Map.ofRotation R).Face → G.Dart) (hrep
+    : ∀ f, (Map.ofRotation R).face (rep f) = f) (w : V → ℕ) (hlow : 2 * ∑ v with L v < l₁, w v ≤ ∑
+    v, w v) (hhigh : 2 * ∑ v with l₁ < L v, w v ≤ ∑ v, w v) (a : StDart G.Dart) (X : Finset (V ⊕
+    (Map.ofRotation R).Face)) (hX : #X ≤ 3) (hin : 3 * ∑ x ∈ (liftTreeWith R T₀ rep hrep).inV a \
+    X, wMid L l₁ j j' w x ≤ 2 * ∑ x, wMid (R := R) L l₁ j j' w x) (hout : 3 * ∑ x ∈ (liftTreeWith
+    R T₀ rep hrep).outV a \ X, wMid L l₁ j j' w x ≤ 2 * ∑ x, wMid (R := R) L l₁ j j' w x) (ins : V
+    → Bool) (hins : ∀ v, (Sum.inl v : V ⊕ _) ∉ (liftTreeWith R T₀ rep hrep).sep a → (ins v = true
+    ↔ (Sum.inl v : V ⊕ _) ∈ (liftTreeWith R T₀ rep hrep).inV a)) : IsSeparation G univ {v | InS L
+    l₁ j j' (liftTreeWith R T₀ rep hrep) a X v} {v | ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep)
+    a X v ∧ gpart (∑ v, w v) (pw L l₁ j j' (liftTreeWith R T₀ rep hrep) a X ins w) (piece L l₁ j
+    j' ins v) = 1} {v | ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v ∧ gpart (∑ v, w v) (pw
+    L l₁ j j' (liftTreeWith R T₀ rep hrep) a X ins w) (piece L l₁ j j' ins v) = 2} ∧ 3 * ∑ v with
+    ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v ∧ gpart (∑ v, w v) (pw L l₁ j j'
+    (liftTreeWith R T₀ rep hrep) a X ins w) (piece L l₁ j j' ins v) = 1, w v ≤ 2 * ∑ v, w v ∧ 3 *
+    ∑ v with ¬ InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v ∧ gpart (∑ v, w v) (pw L l₁ j j'
+    (liftTreeWith R T₀ rep hrep) a X ins w) (piece L l₁ j j' ins v) = 2, w v ≤ 2 * ∑ v, w v ∧ #{v
+    | InS L l₁ j j' (liftTreeWith R T₀ rep hrep) a X v} ≤ #{v | L v + j = l₁} + #{v | L v = l₁ + 1
+    + j'} + 2 * (j + j') + 3 := by
   classical
   set M₁ := (Map.ofRotation R).stellar
   have hM₁ : M₁.IsPlane := Map.isPlane_stellar (Map.isPlane_ofRotation hR)
@@ -239,8 +229,7 @@ theorem levelSep (hR : R.IsPlane) (T₀ : GTree G)
       by_cases c2 : l₁ + 1 + j' < L v
       · simp [piece, c1, c2] at hv2
       obtain ⟨hM, hX'⟩ := hmid v hvS c1 c2
-      have hi : ins v = true := by
-        by_contra hi; simp [piece, c1, c2, hi] at hv2
+      have hi : ins v = true := by by_contra hi; simp [piece, c1, c2, hi] at hv2
       refine ⟨hM, mem_sdiff.2 ⟨(hins v fun h => hX' (mem_union_left _ h)).1 hi,
         fun h => hX' (mem_union_right _ h)⟩⟩
     omega
@@ -254,8 +243,7 @@ theorem levelSep (hR : R.IsPlane) (T₀ : GTree G)
       by_cases c2 : l₁ + 1 + j' < L v
       · simp [piece, c1, c2] at hv2
       obtain ⟨hM, hX'⟩ := hmid v hvS c1 c2
-      have hi : ins v = false := by
-        by_contra hi; simp [piece, c1, c2, hi] at hv2
+      have hi : ins v = false := by by_contra hi; simp [piece, c1, c2, hi] at hv2
       have hs : (Sum.inl v : V ⊕ _) ∉ T.sep a := fun h => hX' (mem_union_left _ h)
       refine ⟨hM, mem_sdiff.2 ⟨mem_filter.2 ⟨mem_univ _, hs, fun h => ?_⟩,
         fun h => hX' (mem_union_right _ h)⟩⟩
@@ -292,8 +280,7 @@ theorem levelSep (hR : R.IsPlane) (T₀ : GTree G)
       rw [e']
       exact sum_le_sum_of_subset (subset_univ _)
     simpa [sum_range_succ] using this
-  obtain ⟨hA, hB⟩ := greedy4 Wt p (fun i hi => by
-    interval_cases i <;> assumption) htot
+  obtain ⟨hA, hB⟩ := greedy4 Wt p (fun i hi => by interval_cases i <;> assumption) htot
   rw [← hfib 1] at hA
   rw [← hfib 2] at hB
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, hA, hB, ?_⟩
@@ -320,9 +307,8 @@ theorem levelSep (hR : R.IsPlane) (T₀ : GTree G)
       refine (card_le_card this).trans ?_
       rw [Nat.card_Ico]
       omega
-    have hTC : ∀ v ∈ (univ : Finset V), v ≠ T₀.root →
-        T₀.parent v ∈ (univ : Finset V) ∧ L (T₀.parent v) + 1 = L v :=
-      fun v _ hvr => ⟨mem_univ _, hpar v hvr⟩
+    have hTC : ∀ v ∈ (univ : Finset V), v ≠ T₀.root → T₀.parent v ∈ (univ : Finset V) ∧ L
+      (T₀.parent v) + 1 = L v := fun v _ hvr => ⟨mem_univ _, hpar v hvr⟩
     have hMidI : ∀ v ∈ Mid, L v ∈ I := fun v hv => by
       obtain ⟨-, h1, h2⟩ := mem_filter.1 hv
       exact mem_filter.2 ⟨mem_range.2 h2, h1⟩
@@ -334,11 +320,10 @@ theorem levelSep (hR : R.IsPlane) (T₀ : GTree G)
       exact card_le_card fun x hx => by
         obtain ⟨v, hv, rfl⟩ := mem_map.1 hx
         exact (mem_filter.1 hv).2
-    have hsub : ((univ : Finset V).filter fun v => S v) ⊆
-        ((univ.filter fun v => L v + j = l₁) ∪ (univ.filter fun v => L v = l₁ + 1 + j')) ∪
-          ((Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert a)) ∪
-            (Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert (M₁.α a)))) ∪
-          ((univ : Finset V).filter fun v => (Sum.inl v : V ⊕ _) ∈ X) := by
+    have hsub : ((univ : Finset V).filter fun v => S v) ⊆ ((univ.filter fun v => L v + j = l₁) ∪
+        (univ.filter fun v => L v = l₁ + 1 + j')) ∪ ((Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈
+        T.anc (M₁.vert a)) ∪ (Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert (M₁.α a))))
+        ∪ ((univ : Finset V).filter fun v => (Sum.inl v : V ⊕ _) ∈ X) := by
       intro v hv
       simp only [mem_filter, mem_univ, true_and, S, InS] at hv
       simp only [mem_union, mem_filter, mem_univ, true_and, Mid]
@@ -349,15 +334,13 @@ theorem levelSep (hR : R.IsPlane) (T₀ : GTree G)
         · rcases mem_union.1 h with h | h <;> tauto
         · tauto
     refine (card_le_card hsub).trans ?_
-    have e1 := card_union_le (((univ.filter fun v => L v + j = l₁) ∪
-      (univ.filter fun v => L v = l₁ + 1 + j')) ∪
-          ((Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert a)) ∪
-            (Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert (M₁.α a)))))
-      ((univ : Finset V).filter fun v => (Sum.inl v : V ⊕ _) ∈ X)
-    have e2 := card_union_le ((univ.filter fun v => L v + j = l₁) ∪
-      (univ.filter fun v => L v = l₁ + 1 + j'))
-          ((Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert a)) ∪
-            (Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert (M₁.α a))))
+    have e1 := card_union_le (((univ.filter fun v => L v + j = l₁) ∪ (univ.filter fun v => L v =
+      l₁ + 1 + j')) ∪ ((Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert a)) ∪ (Mid.filter
+      fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert (M₁.α a))))) ((univ : Finset V).filter fun v
+      => (Sum.inl v : V ⊕ _) ∈ X)
+    have e2 := card_union_le ((univ.filter fun v => L v + j = l₁) ∪ (univ.filter fun v => L v = l₁
+      + 1 + j')) ((Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert a)) ∪ (Mid.filter fun
+      v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert (M₁.α a))))
     have e3 := card_union_le (univ.filter fun v => L v + j = l₁)
       (univ.filter fun v => L v = l₁ + 1 + j')
     have e4 := card_union_le (Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert a))

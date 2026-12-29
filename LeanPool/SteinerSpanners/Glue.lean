@@ -349,85 +349,54 @@ private lemma spanner_exponent_bound (M_L : ℝ) (C₁ L : ℕ) (hC₁ : 3 ≤ C
 /-- Zero-`sorry` derivation of Theorem 1.3
 (`thm_1_3_non_metric_steiner_spanner_lower_bound`) from Modules 1–3 (`thm_2_1b`,
 `thm_2_2a`, `thm_2_3`). -/
-theorem thm_1_3_from_modules
-    (h21b : ∀ (N q L rStar C₁ : ℕ), 2 ≤ N → 2 ≤ q → 1 ≤ rStar → N = 2 ^ L * rStar →
-      ∀ (p C : ℝ), 1 ≤ p → 1 ≤ C → ⌈C ^ p⌉₊ ≤ C₁ →
-        (∀ x y : Fin N → Fin q,
-          lpDist p (oneHotEmbed x) (oneHotEmbed y) = (2 * (hammingDist x y : ℝ)) ^ (1 / p)) ∧
-        (∀ (X : Finset (Fin N → Fin q)),
-          2 ≤ X.card →
-          (∀ x ∈ X, ∀ y ∈ X, x ≠ y → (rStar : ℝ) / 2 ≤ (hammingDist x y : ℝ)) →
-          ∀ (e : Fin X.card ≃ ↥X),
+theorem thm_1_3_from_modules (h21b : ∀ (N q L rStar C₁ : ℕ), 2 ≤ N → 2 ≤ q → 1 ≤ rStar → N = 2 ^ L
+    * rStar → ∀ (p C : ℝ), 1 ≤ p → 1 ≤ C → ⌈C ^ p⌉₊ ≤ C₁ → (∀ x y : Fin N → Fin q, lpDist p
+    (oneHotEmbed x) (oneHotEmbed y) = (2 * (hammingDist x y : ℝ)) ^ (1 / p)) ∧ (∀ (X : Finset (Fin
+    N → Fin q)), 2 ≤ X.card → (∀ x ∈ X, ∀ y ∈ X, x ≠ y → (rStar : ℝ) / 2 ≤ (hammingDist x y : ℝ))
+    → ∀ (e : Fin X.card ≃ ↥X),
             let P : Fin X.card → (Fin (N * q) → ℝ) := fun i => oneHotEmbed (e i).val
             (∀ i : Fin X.card, ∀ k : Fin (N * q), P i k = 0 ∨ P i k = 1) ∧
             Function.Injective P ∧
             aspectRatio p P ≤ (2 : ℝ) ^ (L + 1) ∧
-            ∀ (S : Type) [Fintype S]
-              (H : SimpleGraph (Fin X.card ⊕ S))
-              (w : Sym2 (Fin X.card ⊕ S) → ℝ),
-              IsNonMetricSteinerSpanner p P C H w →
-              ∃ G_hat : SimpleGraph ↥X,
-                Nat.card G_hat.edgeSet ≤ Nat.card H.edgeSet ∧
-                (∀ a b : ↥X, G_hat.Adj a b →
-                  0 < hammingDist a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) ∧
-                (∀ x y : ↥X, hammingDist x.val y.val = rStar →
-                  ∃ q_walk : G_hat.Walk x y,
-                    q_walk.IsPath ∧
-                    ∀ z ∈ q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar)))
-    (h22a : ∀ (C₁ rStar N q K : ℕ), 2 ≤ C₁ → 1 ≤ rStar → 2 ≤ N → 2 ≤ q → 1 ≤ K →
-      ∀ (X : Finset (Fin N → Fin q)) (G_hat : SimpleGraph ↥X)
-        (L : ↥X → ↥X → Finset ↥X),
-        (∀ a b : ↥X, G_hat.Adj a b →
-          0 < hammingDist a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) →
-        (∀ x y : ↥X, hammingDist x.val y.val = rStar →
-          ∃ q_walk : G_hat.Walk x y,
-            q_walk.IsPath ∧ ∀ z ∈ q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar) →
-        ListSizeCond C₁ rStar K X L →
-        OverlapCond C₁ rStar K X →
-        ListHitCond C₁ rStar X L →
-        (exactDistPairs X rStar).card ≤ 2 * K ^ 2 * Nat.card G_hat.edgeSet)
-    (h23 : ∃ M_L : ℝ, 0 < M_L ∧
-      ∀ C₁ : ℕ, 3 ≤ C₁ →
-        ∃ (L q K R₀ : ℕ) (μ₀ : ℝ),
+            ∀ (S : Type) [Fintype S] (H : SimpleGraph (Fin X.card ⊕ S)) (w : Sym2 (Fin X.card ⊕ S)
+              → ℝ), IsNonMetricSteinerSpanner p P C H w → ∃ G_hat : SimpleGraph ↥X, Nat.card
+              G_hat.edgeSet ≤ Nat.card H.edgeSet ∧ (∀ a b : ↥X, G_hat.Adj a b → 0 < hammingDist
+              a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) ∧ (∀ x y : ↥X, hammingDist x.val
+              y.val = rStar → ∃ q_walk : G_hat.Walk x y, q_walk.IsPath ∧ ∀ z ∈ q_walk.support,
+              hammingDist x.val z.val ≤ C₁ * rStar)))
+    (h22a : ∀ (C₁ rStar N q K : ℕ), 2 ≤ C₁ → 1 ≤ rStar → 2 ≤ N → 2 ≤ q → 1 ≤ K → ∀ (X : Finset
+      (Fin N → Fin q)) (G_hat : SimpleGraph ↥X) (L : ↥X → ↥X → Finset ↥X), (∀ a b : ↥X, G_hat.Adj
+      a b → 0 < hammingDist a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) → (∀ x y : ↥X,
+      hammingDist x.val y.val = rStar → ∃ q_walk : G_hat.Walk x y, q_walk.IsPath ∧ ∀ z ∈
+      q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar) → ListSizeCond C₁ rStar K X L →
+      OverlapCond C₁ rStar K X → ListHitCond C₁ rStar X L → (exactDistPairs X rStar).card ≤ 2 * K
+      ^ 2 * Nat.card G_hat.edgeSet)
+    (h23 : ∃ M_L : ℝ, 0 < M_L ∧ ∀ C₁ : ℕ, 3 ≤ C₁ → ∃ (L q K R₀ : ℕ) (μ₀ : ℝ),
           2 ≤ L ∧ (L : ℝ) ≤ M_L * (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ) ∧
           2 ≤ q ∧ K = 20 * C₁ ^ 2 ∧ 160 * C₁ < R₀ ∧ 0 < μ₀ ∧
           let c : ℝ := (2 : ℝ) ^ (-((2 * L + 5 : ℕ) : ℝ))
           ∀ rStar : ℕ, R₀ ≤ rStar →
             let N : ℕ := 2 ^ L * rStar
-            ∃ (X : Finset (Fin N → Fin q)) (L_X : ↥X → ↥X → Finset ↥X),
-              2 ≤ X.card ∧
-              (2 : ℝ) / 5 * μ₀ * (rStar : ℝ) ≤ Real.logb 2 (X.card : ℝ) ∧
-              Real.logb 2 (X.card : ℝ) ≤ (3 : ℝ) / 2 * μ₀ * (rStar : ℝ) ∧
-              (1 : ℝ) / 192 * (X.card : ℝ) ^ (1 + c) ≤ ((exactDistPairs X rStar).card : ℝ) ∧
-              (∀ x ∈ X, ∀ y ∈ X, x ≠ y → (rStar : ℝ) / 2 ≤ (hammingDist x y : ℝ)) ∧
-              ListSizeCond C₁ rStar K X L_X ∧
-              OverlapCond C₁ rStar K X ∧
-              ListHitCond C₁ rStar X L_X) :
-    ∃ (M : ℝ) (c c₀ β₁ β₂ A : ℕ → ℝ),
-      0 < M ∧
-      (∀ C₁ : ℕ, 3 ≤ C₁ →
-        (2 : ℝ) ^ (-M * (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ)) ≤ c C₁ ∧
-        0 < c₀ C₁ ∧ 0 < β₁ C₁ ∧ β₁ C₁ ≤ β₂ C₁ ∧ 0 < A C₁) ∧
-      ∀ (p : ℝ), 1 ≤ p →
-        ∀ (C : ℝ), 1 ≤ C →
+            ∃ (X : Finset (Fin N → Fin q)) (L_X : ↥X → ↥X → Finset ↥X), 2 ≤ X.card ∧ (2 : ℝ) / 5 *
+              μ₀ * (rStar : ℝ) ≤ Real.logb 2 (X.card : ℝ) ∧ Real.logb 2 (X.card : ℝ) ≤ (3 : ℝ) / 2
+              * μ₀ * (rStar : ℝ) ∧ (1 : ℝ) / 192 * (X.card : ℝ) ^ (1 + c) ≤ ((exactDistPairs X
+              rStar).card : ℝ) ∧ (∀ x ∈ X, ∀ y ∈ X, x ≠ y → (rStar : ℝ) / 2 ≤ (hammingDist x y :
+              ℝ)) ∧ ListSizeCond C₁ rStar K X L_X ∧ OverlapCond C₁ rStar K X ∧ ListHitCond C₁
+              rStar X L_X) :
+    ∃ (M : ℝ) (c c₀ β₁ β₂ A : ℕ → ℝ), 0 < M ∧ (∀ C₁ : ℕ, 3 ≤ C₁ → (2 : ℝ) ^ (-M * (C₁ : ℝ) ^ 3 *
+      Real.logb 2 (C₁ : ℝ)) ≤ c C₁ ∧ 0 < c₀ C₁ ∧ 0 < β₁ C₁ ∧ β₁ C₁ ≤ β₂ C₁ ∧ 0 < A C₁) ∧ ∀ (p :
+      ℝ), 1 ≤ p → ∀ (C : ℝ), 1 ≤ C →
           let C₁ : ℕ := max 3 ⌈C ^ p⌉₊
           (2 : ℝ) ^ (-(81 * M) * C ^ (4 * p)) ≤
             (2 : ℝ) ^ (-(81 * M) * C ^ (3 * p) * Real.logb 2 (C ^ p + 1)) ∧
           (2 : ℝ) ^ (-(81 * M) * C ^ (3 * p) * Real.logb 2 (C ^ p + 1)) ≤ c C₁ ∧
-          ∃ nSeq : ℕ → ℕ, StrictMono nSeq ∧ (∀ j : ℕ, 2 ≤ nSeq j) ∧
-            ∀ j : ℕ,
-              ∃ (d : ℕ) (P : Fin (nSeq j) → (Fin d → ℝ)),
-                1 ≤ d ∧
-                β₁ C₁ * Real.logb 2 (nSeq j : ℝ) ≤ (d : ℝ) ∧
-                (d : ℝ) ≤ β₂ C₁ * Real.logb 2 (nSeq j : ℝ) ∧
-                (∀ i : Fin (nSeq j), ∀ k : Fin d, P i k = 0 ∨ P i k = 1) ∧
-                Function.Injective P ∧
-                aspectRatio p P ≤ A C₁ ∧
-                ∀ (S : Type) [Fintype S]
-                  (H : SimpleGraph (Fin (nSeq j) ⊕ S))
-                  (w : Sym2 (Fin (nSeq j) ⊕ S) → ℝ),
-                  IsNonMetricSteinerSpanner p P C H w →
-                  c₀ C₁ * (nSeq j : ℝ) ^ (1 + c C₁) ≤ (Nat.card H.edgeSet : ℝ) := by
+          ∃ nSeq : ℕ → ℕ, StrictMono nSeq ∧ (∀ j : ℕ, 2 ≤ nSeq j) ∧ ∀ j : ℕ, ∃ (d : ℕ) (P : Fin
+              (nSeq j) → (Fin d → ℝ)), 1 ≤ d ∧ β₁ C₁ * Real.logb 2 (nSeq j : ℝ) ≤ (d : ℝ) ∧ (d :
+              ℝ) ≤ β₂ C₁ * Real.logb 2 (nSeq j : ℝ) ∧ (∀ i : Fin (nSeq j), ∀ k : Fin d, P i k = 0
+              ∨ P i k = 1) ∧ Function.Injective P ∧ aspectRatio p P ≤ A C₁ ∧ ∀ (S : Type) [Fintype
+              S] (H : SimpleGraph (Fin (nSeq j) ⊕ S)) (w : Sym2 (Fin (nSeq j) ⊕ S) → ℝ),
+              IsNonMetricSteinerSpanner p P C H w → c₀ C₁ * (nSeq j : ℝ) ^ (1 + c C₁) ≤ (Nat.card
+              H.edgeSet : ℝ) := by
   obtain ⟨M_L, hML_pos, h23_C1⟩ := h23
   choose L_f q_f K_f R0_f mu_f h_spec using fun (C₁ : {x : ℕ // 3 ≤ x}) => h23_C1 C₁.val C₁.property
   let M : ℝ := 2 * M_L + 5
@@ -449,13 +418,11 @@ theorem thm_1_3_from_modules
   · intro C₁ hC₁
     simp only [c_fn, c0_fn, beta1_fn, beta2_fn, A_fn, dite_eq_left hC₁]
     obtain ⟨hL2, _, hq2, hK_eq, hR0, hmu_pos, _⟩ := h_spec ⟨C₁, hC₁⟩
-    have hc_le :
-        (2 : ℝ) ^ (-M * (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ)) ≤
+    have hc_le : (2 : ℝ) ^ (-M * (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ)) ≤
           (2 : ℝ) ^ (-((2 * L_f ⟨C₁, hC₁⟩ + 5 : ℕ) : ℝ)) := by
       apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
       linarith [hc_C1 C₁ hC₁]
-    have hK_pos : (0 : ℝ) < (K_f ⟨C₁, hC₁⟩ : ℝ) := by
-      rw [hK_eq]; push_cast; positivity
+    have hK_pos : (0 : ℝ) < (K_f ⟨C₁, hC₁⟩ : ℝ) := by rw [hK_eq]; push_cast; positivity
     refine ⟨hc_le, by positivity, by positivity, ?_, by positivity⟩
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     have : (0 : ℝ) ≤ (2 : ℝ) ^ L_f ⟨C₁, hC₁⟩ * (q_f ⟨C₁, hC₁⟩ : ℝ) := by positivity
@@ -473,8 +440,7 @@ theorem thm_1_3_from_modules
     have hC1_le : (C₁ : ℝ) ≤ 3 * C ^ p := by
       dsimp [C₁]; push_cast; exact max_le (by linarith) hceil
     have hC1_cubed : (C₁ : ℝ) ^ 3 ≤ 27 * C ^ (3 * p) := by
-      calc (C₁ : ℝ) ^ 3
-          ≤ (3 * C ^ p) ^ 3 := pow_le_pow_left₀ (by positivity) hC1_le 3
+      calc (C₁ : ℝ) ^ 3 ≤ (3 * C ^ p) ^ 3 := pow_le_pow_left₀ (by positivity) hC1_le 3
         _ = 27 * (C ^ p) ^ (3 : ℕ) := by ring
         _ = 27 * C ^ (p * 3) := by
             rw [← Real.rpow_natCast (C ^ p) 3, ← Real.rpow_mul (by linarith)]
@@ -496,15 +462,12 @@ theorem thm_1_3_from_modules
       apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
       have hlog_C1_nn : 0 ≤ Real.logb 2 (C₁ : ℝ) :=
         Real.logb_nonneg (by norm_num) (by exact_mod_cast (by omega : 1 ≤ C₁))
-      have hprod :
-          (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ) ≤
-            (27 * C ^ (3 * p)) * (3 * Real.logb 2 (C ^ p + 1)) :=
-        mul_le_mul hC1_cubed hC1_log hlog_C1_nn (by positivity)
+      have hprod : (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ) ≤ (27 * C ^ (3 * p)) * (3 * Real.logb 2 (C
+        ^ p + 1)) := mul_le_mul hC1_cubed hC1_log hlog_C1_nn (by positivity)
       have hM_nn : 0 ≤ M := by dsimp [M]; positivity
       have hMprod := mul_le_mul_of_nonneg_left hprod hM_nn
       linarith [hc_C1 C₁ hC₁]
-    have hc_bound_4p :=
-      @glue_hc_bound_4p M_L hML_pos p C hC hCp1
+    have hc_bound_4p := @glue_hc_bound_4p M_L hML_pos p C hC hCp1
     refine ⟨hc_bound_4p, hc_bound_3p, ?_⟩
     let r_seq (j : ℕ) : ℕ := 4 ^ (j + 1) * R0_f ⟨C₁, hC₁⟩
     have hr_ge : ∀ j : ℕ, R0_f ⟨C₁, hC₁⟩ ≤ r_seq j := by
@@ -522,8 +485,7 @@ theorem thm_1_3_from_modules
         exact_mod_cast this
       have h_strict_log : Real.logb 2 ((X_seq j).card : ℝ) < Real.logb 2 ((X_seq (j + 1)).card :
           ℝ) := by
-        have h_r : (r_seq (j + 1) : ℝ) = 4 * (r_seq j : ℝ) := by
-          dsimp [r_seq]; push_cast; ring
+        have h_r : (r_seq (j + 1) : ℝ) = 4 * (r_seq j : ℝ) := by dsimp [r_seq]; push_cast; ring
         have hrj_pos : (0 : ℝ) < (r_seq j : ℝ) := by
           have : 0 < r_seq j := by
             have := hr_ge j
@@ -544,9 +506,8 @@ theorem thm_1_3_from_modules
       let rStar := r_seq j
       let N := 2 ^ L * rStar
       let d := N * q
-      let e : Fin (X_seq j).card ≃ ↥(X_seq j) :=
-        (Fin.castOrderIso (Fintype.card_coe (X_seq j)).symm).toEquiv.trans (Fintype.equivFin
-            ↥(X_seq j)).symm
+      let e : Fin (X_seq j).card ≃ ↥(X_seq j) := (Fin.castOrderIso (Fintype.card_coe (X_seq
+        j)).symm).toEquiv.trans (Fintype.equivFin ↥(X_seq j)).symm
       let P : Fin (X_seq j).card → (Fin d → ℝ) := fun i => oneHotEmbed (e i).val
       have hrStar1 : 1 ≤ rStar := by
         have := hr_ge j

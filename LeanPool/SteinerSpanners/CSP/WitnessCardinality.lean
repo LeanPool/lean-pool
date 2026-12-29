@@ -208,8 +208,7 @@ lemma candMWit_card_le {N q : ℕ} (C₁ r_star m : ℕ)
 lemma candMWit_quad {N q : ℕ} (C₁ r_star m : ℕ)
     (a b : Fin N → Fin q) (z_prev : Fin m → (Fin N → Fin q)) (x : Fin N → Fin q) :
     let M := candMFresh a b m z_prev x
-    ∀ w ∈ candMWit C₁ r_star a b m z_prev x,
-      (∀ uv ∈ candA2 C₁ a b x M w, uv.1 ≠ uv.2) ∧
+    ∀ w ∈ candMWit C₁ r_star a b m z_prev x, (∀ uv ∈ candA2 C₁ a b x M w, uv.1 ≠ uv.2) ∧
       40 * ((M.card : ℤ) ^ 2 - 2 * ((candA2 C₁ a b x M w).card : ℤ)) ≤
         23 * (r_star : ℤ) * (M.card : ℤ) := by
   intro M
@@ -281,11 +280,9 @@ lemma candMWit_quad {N q : ℕ} (C₁ r_star m : ℕ)
     -- Backward induction on suffix j = k.1 - d
     let Suf := fun j : ℕ => M.filter (fun u => τ u = 0 ∨ j < (τ u).1)
     let A2_suf := fun j : ℕ =>
-      ∑ r ∈ R_lt.filter (fun r => j ≤ r.1),
-        (M_piece r).card * ((B_fut r).card + (B_out r).card)
-    have h_ind : ∀ d : ℕ, d ≤ k.1 →
-        40 * (((Suf (k.1 - d)).card : ℤ) ^ 2 - 2 * (A2_suf (k.1 - d) : ℤ)) ≤
-          23 * (r_star : ℤ) * ((Suf (k.1 - d)).card : ℤ) := by
+      ∑ r ∈ R_lt.filter (fun r => j ≤ r.1), (M_piece r).card * ((B_fut r).card + (B_out r).card)
+    have h_ind : ∀ d : ℕ, d ≤ k.1 → 40 * (((Suf (k.1 - d)).card : ℤ) ^ 2 - 2 * (A2_suf (k.1 - d) :
+        ℤ)) ≤ 23 * (r_star : ℤ) * ((Suf (k.1 - d)).card : ℤ) := by
       intro d
       induction d with
       | zero =>

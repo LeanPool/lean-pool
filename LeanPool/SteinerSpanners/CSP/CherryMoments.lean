@@ -420,48 +420,23 @@ private lemma cherryMoments_h_edge_split :
         rw [← pow_add, Nat.sub_add_cancel hc_le]
 
 open Classical in
-private lemma cherryMoments_h_large_d3 :
-    ∀ (C₁ : ℕ),
-      (3 : ℕ) ≤ C₁ →
-        ∀ (r_star : ℕ),
-          (1000 : ℕ) * C₁ < r_star →
-            (0 : ℝ) < cspSigmaEdge C₁ r_star →
-              (0 : ℝ) < cspPEdge C₁ r_star →
-                (4 : ℝ) * (2 : ℝ) ^ cspL C₁ * (↑(cspQ C₁ - (1 : ℕ)) : ℝ) *
-                      cspPEdge C₁ r_star ^ ((2 : ℕ) ^ cspL C₁ * r_star - (1 : ℕ)) =
-                    (2 : ℝ) ^ (-(↑(cspGamma0 C₁) : ℝ)) →
-                  cspSigmaEdge C₁ r_star * (↑r_star : ℝ) / (2 : ℝ) ≤ (10001 / 10000 : ℝ) *
-                      (↑(cspBeta0 C₁) : ℝ) →
-                    (∀ (s : ℕ),
-                        (↑(((2 : ℕ) ^ cspL C₁ * r_star).choose s) : ℝ) * (↑(cspQ C₁ - (1 : ℕ)) :
-                            ℝ) ^ s *
-                            cspPEdge C₁ r_star ^ (s * ((2 : ℕ) ^ cspL C₁ * r_star - (1 : ℕ))) ≤
-                          (2 : ℝ) ^ ((2 : ℝ) * (↑r_star : ℝ) - (↑(cspGamma0 C₁) : ℝ) * (↑s : ℝ))) →
-                      (1000 : ℕ) * C₁ ≤ cspLam0 C₁ →
-                        (3000 : ℕ) ≤ cspLam0 C₁ →
-                          (↑(cspBeta0 C₁) : ℝ) = (6 : ℝ) * (↑(cspLam0 C₁) : ℝ) →
-                            C₁ * r_star ≤ (2 : ℕ) ^ cspL C₁ * r_star →
-                              (∀ t ≤ (2 : ℕ) ^ cspL C₁ * r_star,
-                                  cspPEdge C₁ r_star ^ (t * ((2 : ℕ) ^ cspL C₁ * r_star - (1 :
-                                      ℕ)) - t.choose (2 : ℕ)) =
-                                    cspPEdge C₁ r_star ^ (t * ((2 : ℕ) ^ cspL C₁ * r_star - (1 :
-                                        ℕ))) *
-                                      (2 : ℝ) ^ (cspSigmaEdge C₁ r_star * (↑(t.choose (2 : ℕ)) :
-                                          ℝ))) →
-                                ∀ (d₃ w : ℕ),
-                                  d₃ + w ≤ C₁ * r_star →
-                                    r_star < cspInvEta0 C₁ * d₃ →
-                                      (↑((C₁ * r_star + (1 : ℕ)) ^ (2 : ℕ)) : ℝ) *
-                                          ((↑((2 : ℕ) ^ ((2 : ℕ) * (C₁ * r_star))) : ℝ) *
-                                              (↑(cspQ C₁ - (1 : ℕ)) : ℝ) ^ d₃ *
-                                              ((↑(((2 : ℕ) ^ cspL C₁ * r_star).choose w) : ℝ) *
-                                                (↑(cspQ C₁ - (1 : ℕ)) : ℝ) ^ w) *
-                                            cspPEdge C₁ r_star ^
-                                              ((d₃ + w) * ((2 : ℕ) ^ cspL C₁ * r_star - (1 : ℕ)) -
-                                                (d₃ + w).choose (2 : ℕ))) ≤
-                                        (2 : ℝ) ^
-                                          (-((12 : ℝ) * (↑(C₁ ^ (2 : ℕ)) : ℝ)) * (↑(cspLam0 C₁)
-                                              : ℝ) * (↑r_star : ℝ)) := by
+private lemma cherryMoments_h_large_d3 : ∀ (C₁ : ℕ), (3 : ℕ) ≤ C₁ → ∀ (r_star : ℕ), (1000 : ℕ) *
+    C₁ < r_star → (0 : ℝ) < cspSigmaEdge C₁ r_star → (0 : ℝ) < cspPEdge C₁ r_star → (4 : ℝ) * (2 :
+    ℝ) ^ cspL C₁ * (↑(cspQ C₁ - (1 : ℕ)) : ℝ) * cspPEdge C₁ r_star ^ ((2 : ℕ) ^ cspL C₁ * r_star -
+    (1 : ℕ)) = (2 : ℝ) ^ (-(↑(cspGamma0 C₁) : ℝ)) → cspSigmaEdge C₁ r_star * (↑r_star : ℝ) / (2 :
+    ℝ) ≤ (10001 / 10000 : ℝ) * (↑(cspBeta0 C₁) : ℝ) → (∀ (s : ℕ), (↑(((2 : ℕ) ^ cspL C₁ *
+    r_star).choose s) : ℝ) * (↑(cspQ C₁ - (1 : ℕ)) : ℝ) ^ s * cspPEdge C₁ r_star ^ (s * ((2 : ℕ) ^
+    cspL C₁ * r_star - (1 : ℕ))) ≤ (2 : ℝ) ^ ((2 : ℝ) * (↑r_star : ℝ) - (↑(cspGamma0 C₁) : ℝ) *
+    (↑s : ℝ))) → (1000 : ℕ) * C₁ ≤ cspLam0 C₁ → (3000 : ℕ) ≤ cspLam0 C₁ → (↑(cspBeta0 C₁) : ℝ) =
+    (6 : ℝ) * (↑(cspLam0 C₁) : ℝ) → C₁ * r_star ≤ (2 : ℕ) ^ cspL C₁ * r_star → (∀ t ≤ (2 : ℕ) ^
+    cspL C₁ * r_star, cspPEdge C₁ r_star ^ (t * ((2 : ℕ) ^ cspL C₁ * r_star - (1 : ℕ)) - t.choose
+    (2 : ℕ)) = cspPEdge C₁ r_star ^ (t * ((2 : ℕ) ^ cspL C₁ * r_star - (1 : ℕ))) * (2 : ℝ) ^
+    (cspSigmaEdge C₁ r_star * (↑(t.choose (2 : ℕ)) : ℝ))) → ∀ (d₃ w : ℕ), d₃ + w ≤ C₁ * r_star →
+    r_star < cspInvEta0 C₁ * d₃ → (↑((C₁ * r_star + (1 : ℕ)) ^ (2 : ℕ)) : ℝ) * ((↑((2 : ℕ) ^ ((2 :
+    ℕ) * (C₁ * r_star))) : ℝ) * (↑(cspQ C₁ - (1 : ℕ)) : ℝ) ^ d₃ * ((↑(((2 : ℕ) ^ cspL C₁ *
+    r_star).choose w) : ℝ) * (↑(cspQ C₁ - (1 : ℕ)) : ℝ) ^ w) * cspPEdge C₁ r_star ^ ((d₃ + w) *
+    ((2 : ℕ) ^ cspL C₁ * r_star - (1 : ℕ)) - (d₃ + w).choose (2 : ℕ))) ≤ (2 : ℝ) ^ (-((12 : ℝ) *
+    (↑(C₁ ^ (2 : ℕ)) : ℝ)) * (↑(cspLam0 C₁) : ℝ) * (↑r_star : ℝ)) := by
   classical
   intro C₁ hC₁ r_star hr hσ_pos hp_edge_pos h_cal hσ_up h_binom_edge hlam_1000C1 hlam_ge
       hbeta_eq hCr_le_N h_edge_split d₃ w hdw hr_d3
@@ -522,9 +497,8 @@ private lemma cherryMoments_h_large_d3 :
     have h2L_u : (2 : ℝ) ^ (cspL C₁ : ℝ) * u_cal ≤ 1 := by
       rw [Real.rpow_natCast]
       have hcal' : 4 * ((2 : ℝ) ^ cspL C₁ * u_cal) = (2 : ℝ) ^ (-(cspGamma0 C₁ : ℝ)) := by
-        have heq : 4 * ((2 : ℝ) ^ cspL C₁ * u_cal) =
-            (4 : ℝ) * (2 : ℝ) ^ cspL C₁ * ((cspQ C₁ - 1 : ℕ) : ℝ) *
-              (cspPEdge C₁ r_star) ^ (2 ^ cspL C₁ * r_star - 1) := by
+        have heq : 4 * ((2 : ℝ) ^ cspL C₁ * u_cal) = (4 : ℝ) * (2 : ℝ) ^ cspL C₁ * ((cspQ C₁ - 1 :
+            ℕ) : ℝ) * (cspPEdge C₁ r_star) ^ (2 ^ cspL C₁ * r_star - 1) := by
           dsimp only [u_cal]
           ring
         rw [heq, h_cal]
@@ -533,8 +507,7 @@ private lemma cherryMoments_h_large_d3 :
         apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
         have hg_nn : 0 ≤ (cspGamma0 C₁ : ℝ) := Nat.cast_nonneg _
         linarith only [hg_nn]
-      have hnn : 0 ≤ (2 : ℝ) ^ cspL C₁ * u_cal :=
-        mul_nonneg (pow_nonneg (by norm_num) _) hu_nn
+      have hnn : 0 ≤ (2 : ℝ) ^ cspL C₁ * u_cal := mul_nonneg (pow_nonneg (by norm_num) _) hu_nn
       linarith only [hcal', hgam_le1, hnn]
     have hu_le : u_cal ≤ (2 : ℝ) ^ (- (cspL C₁ : ℝ)) := by
       have hprod1 : (2 : ℝ) ^ (- (cspL C₁ : ℝ)) * (2 : ℝ) ^ (cspL C₁ : ℝ) = 1 := by
@@ -551,8 +524,7 @@ private lemma cherryMoments_h_large_d3 :
       _ = (2 : ℝ) ^ (- (cspL C₁ : ℝ) * (d₃ : ℝ)) := by
         rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
   have hF4 : ((2 ^ cspL C₁ * r_star).choose w : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ w *
-      (cspPEdge C₁ r_star) ^ (w * (2 ^ cspL C₁ * r_star - 1)) ≤
-      (2 : ℝ) ^ (2 * (r_star : ℝ)) := by
+      (cspPEdge C₁ r_star) ^ (w * (2 ^ cspL C₁ * r_star - 1)) ≤ (2 : ℝ) ^ (2 * (r_star : ℝ)) := by
     refine le_trans (h_binom_edge w) (Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_)
     have hgw_nn : 0 ≤ (cspGamma0 C₁ : ℝ) * (w : ℝ) :=
       mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
@@ -566,8 +538,7 @@ private lemma cherryMoments_h_large_d3 :
         exact Nat.mul_div_cancel' (Even.two_dvd (Nat.even_mul_pred_self (d₃ + w)))
       have hle1 : (d₃ + w) * (d₃ + w - 1) ≤ (d₃ + w) * (d₃ + w) :=
         Nat.mul_le_mul_left _ (Nat.sub_le _ 1)
-      have hle2 : (d₃ + w) * (d₃ + w) ≤ (C₁ * r_star) * (C₁ * r_star) :=
-        Nat.mul_le_mul hdw hdw
+      have hle2 : (d₃ + w) * (d₃ + w) ≤ (C₁ * r_star) * (C₁ * r_star) := Nat.mul_le_mul hdw hdw
       have hle3 : (C₁ * r_star) * (C₁ * r_star) = (C₁ ^ 2) * (r_star * r_star) := by ring
       rw [heq]
       exact le_trans hle1 (hle3 ▸ hle2)
@@ -594,28 +565,22 @@ private lemma cherryMoments_h_large_d3 :
         (((C₁ ^ 2 : ℕ) : ℝ) * (r_star : ℝ)) =
         (60006 / 10000 : ℝ) * ((C₁ ^ 2 : ℕ) : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) := by ring
     linarith only [h1, h2, eq3]
-  have hrearr :
-      (((C₁ * r_star + 1) ^ 2 : ℕ) : ℝ) *
-        (((2 ^ (2 * (C₁ * r_star)) : ℕ) : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ d₃ *
-          (((2 ^ cspL C₁ * r_star).choose w : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ w) *
-          ((cspPEdge C₁ r_star) ^ (d₃ * (2 ^ cspL C₁ * r_star - 1)) *
-            (cspPEdge C₁ r_star) ^ (w * (2 ^ cspL C₁ * r_star - 1)) *
-            (2 : ℝ) ^ (cspSigmaEdge C₁ r_star * ((d₃ + w).choose 2 : ℝ)))) =
-      (((C₁ * r_star + 1) ^ 2 : ℕ) : ℝ) *
-        ((2 ^ (2 * (C₁ * r_star)) : ℕ) : ℝ) *
-        (u_cal ^ d₃) *
-        (((2 ^ cspL C₁ * r_star).choose w : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ w *
-          (cspPEdge C₁ r_star) ^ (w * (2 ^ cspL C₁ * r_star - 1))) *
-        (2 : ℝ) ^ (cspSigmaEdge C₁ r_star * ((d₃ + w).choose 2 : ℝ)) := by
+  have hrearr : (((C₁ * r_star + 1) ^ 2 : ℕ) : ℝ) * (((2 ^ (2 * (C₁ * r_star)) : ℕ) : ℝ) * ((cspQ
+      C₁ - 1 : ℕ) : ℝ) ^ d₃ * (((2 ^ cspL C₁ * r_star).choose w : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^
+      w) * ((cspPEdge C₁ r_star) ^ (d₃ * (2 ^ cspL C₁ * r_star - 1)) * (cspPEdge C₁ r_star) ^ (w *
+      (2 ^ cspL C₁ * r_star - 1)) * (2 : ℝ) ^ (cspSigmaEdge C₁ r_star * ((d₃ + w).choose 2 : ℝ))))
+      = (((C₁ * r_star + 1) ^ 2 : ℕ) : ℝ) * ((2 ^ (2 * (C₁ * r_star)) : ℕ) : ℝ) * (u_cal ^ d₃) *
+      (((2 ^ cspL C₁ * r_star).choose w : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ w * (cspPEdge C₁ r_star)
+      ^ (w * (2 ^ cspL C₁ * r_star - 1))) * (2 : ℝ) ^ (cspSigmaEdge C₁ r_star * ((d₃ + w).choose 2
+      : ℝ)) := by
     dsimp only [u_cal]
     rw [mul_pow, ← pow_mul]
     ring
   rw [hrearr, hF2]
   have hnn_2r : ∀ e : ℝ, (0 : ℝ) ≤ (2 : ℝ) ^ e := fun _ => Real.rpow_nonneg (by norm_num) _
   have hnn_F4 : 0 ≤ ((2 ^ cspL C₁ * r_star).choose w : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ w *
-      (cspPEdge C₁ r_star) ^ (w * (2 ^ cspL C₁ * r_star - 1)) :=
-    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (Nat.cast_nonneg _) _))
-      (pow_nonneg (le_of_lt hp_edge_pos) _)
+    (cspPEdge C₁ r_star) ^ (w * (2 ^ cspL C₁ * r_star - 1)) := mul_nonneg (mul_nonneg
+    (Nat.cast_nonneg _) (pow_nonneg (Nat.cast_nonneg _) _)) (pow_nonneg (le_of_lt hp_edge_pos) _)
   have hm12 : (((C₁ * r_star + 1) ^ 2 : ℕ) : ℝ) * (2 : ℝ) ^ (2 * (C₁ : ℝ) * (r_star : ℝ)) ≤
       (2 : ℝ) ^ (4 * (r_star : ℝ)) * (2 : ℝ) ^ (2 * (C₁ : ℝ) * (r_star : ℝ)) :=
     mul_le_mul_of_nonneg_right hF1 (hnn_2r _)
@@ -625,10 +590,8 @@ private lemma cherryMoments_h_large_d3 :
   have hm12346 := mul_le_mul hm1234 hF6 (hnn_2r _)
     (mul_nonneg (mul_nonneg (mul_nonneg (hnn_2r _) (hnn_2r _)) (hnn_2r _)) (hnn_2r _))
   refine le_trans hm12346 ?_
-  rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
-    ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
-    ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
-    ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
+  rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2), ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
+    ← Real.rpow_add (by norm_num : (0 : ℝ) < 2), ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
   apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
   have hLd3_real : 20 * ((C₁ ^ 2 : ℕ) : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) ≤
       (cspL C₁ : ℝ) * (d₃ : ℝ) := by

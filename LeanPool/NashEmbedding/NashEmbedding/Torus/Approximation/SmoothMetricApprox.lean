@@ -308,9 +308,7 @@ theorem convex_combination_approx (hn : 0 < n)
       (∀ i j : Fin n, MemSobolevDistrib n s
           (integrationEmbed n
             (fun x => (((∑ k : Fin n → Fin M, f k x * B k i j) - g x i j : ℝ) : ℂ)))) ∧
-      ∑ i : Fin n, ∑ j : Fin n,
-        sobolevNormSqDistrib n s
-          (integrationEmbed n
+      ∑ i : Fin n, ∑ j : Fin n, sobolevNormSqDistrib n s (integrationEmbed n
             (fun x => (((∑ k : Fin n → Fin M, f k x * B k i j) - g x i j : ℝ) : ℂ)))
         < η ^ 2 := by
   -- ──── Step 1: extract a mollifier ψ : ℝⁿ → ℝ via `mollifier_exists`. ────
@@ -496,10 +494,7 @@ theorem convex_combination_approx (hn : 0 < n)
       linarith
     have h_univ_nonempty : (Finset.univ : Finset (Fin n)).Nonempty :=
       ⟨⟨0, hn⟩, Finset.mem_univ _⟩
-    have h_sum_strict :
-        ∑ i : Fin n, ∑ j : Fin n,
-          sobolevNormSqDistrib n s
-            (integrationEmbed n
+    have h_sum_strict : ∑ i : Fin n, ∑ j : Fin n, sobolevNormSqDistrib n s (integrationEmbed n
               (fun x => (((∑ k : Fin n → Fin M, f k x * B k i j) - g x i j : ℝ) : ℂ)))
           < ∑ i : Fin n, ∑ j : Fin n, (4 * ηSq) := by
       apply Finset.sum_lt_sum_of_nonempty h_univ_nonempty

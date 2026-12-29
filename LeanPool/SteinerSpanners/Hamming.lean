@@ -843,29 +843,21 @@ private lemma blockCode_closePair_cardinality_bound (r d k : ℕ)
     _ ≤ 2 * (P.card : ℝ) := mul_le_mul_of_nonneg_left hP_rate (by norm_num)
 
 /-- **Lemma 3.3 (Single-Scale Blockwise Hamming-Code Hubs)** -/
-lemma lem_3_3_proof :
-    ∀ (r d : ℕ), 4 ≤ r → 1 ≤ d →
-      ∀ (p : ℝ), 1 ≤ p →
+lemma lem_3_3_proof : ∀ (r d : ℕ), 4 ≤ r → 1 ≤ d → ∀ (p : ℝ), 1 ≤ p →
         let b_r : ℝ := (2 : ℝ) ^ r - 1
         let ρ_r : ℝ := 1 / (64 * b_r)
-        ∀ (P : Finset (Fin d → Bool)),
-          2 ≤ P.card →
+        ∀ (P : Finset (Fin d → Bool)), 2 ≤ P.card →
           (2 : ℝ) ^ ((1 - (r : ℝ) / (2 * b_r)) * (d : ℝ)) ≤ (P.card : ℝ) →
-          ∃ (S_r : Finset (Fin d → Bool)),
-            Disjoint P S_r ∧
-            ∃ (H_r : SimpleGraph ↥(P ∪ S_r)),
+          ∃ (S_r : Finset (Fin d → Bool)), Disjoint P S_r ∧ ∃ (H_r : SimpleGraph ↥(P ∪ S_r)),
               let w := cubeSubgraphWeight p (P ∪ S_r)
               Nat.card H_r.edgeSet ≤ 2 * P.card ∧
-              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P),
-                ENNReal.ofReal (cubeLpDist p x y) ≤
-                  graphDist H_r w ⟨x, Finset.mem_union_left S_r hx⟩
-                    ⟨y, Finset.mem_union_left S_r hy⟩) ∧
-              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P),
-                (1 : ℝ) / 3 * ρ_r * (d : ℝ) ≤ (hammingDist x y : ℝ) →
-                (hammingDist x y : ℝ) ≤ (9 : ℝ) / 4 * ρ_r * (d : ℝ) →
-                ∃ q : H_r.Walk ⟨x, Finset.mem_union_left S_r hx⟩
-                    ⟨y, Finset.mem_union_left S_r hy⟩,
-                  q.IsPath ∧ q.length ≤ 3 ∧ walkWeight w q ≤ 387 * cubeLpDist p x y) := by
+              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P), ENNReal.ofReal (cubeLpDist p x y)
+                ≤ graphDist H_r w ⟨x, Finset.mem_union_left S_r hx⟩ ⟨y, Finset.mem_union_left S_r
+                hy⟩) ∧
+              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P), (1 : ℝ) / 3 * ρ_r * (d : ℝ) ≤
+                (hammingDist x y : ℝ) → (hammingDist x y : ℝ) ≤ (9 : ℝ) / 4 * ρ_r * (d : ℝ) → ∃ q
+                : H_r.Walk ⟨x, Finset.mem_union_left S_r hx⟩ ⟨y, Finset.mem_union_left S_r hy⟩,
+                q.IsPath ∧ q.length ≤ 3 ∧ walkWeight w q ≤ 387 * cubeLpDist p x y) := by
   intro r d hr hd p hp b_r ρ_r P _hP2 hP_rate
   let bNat : ℕ := 2 ^ r - 1
   have hbNat_ge15 : 15 ≤ bNat := by
@@ -916,11 +908,9 @@ lemma lem_3_3_proof :
     have hP_sub : P ⊆ P ∪ S_r := Finset.subset_union_left
     have hC_sub : C_r ⊆ P ∪ S_r := h_union_eq ▸ Finset.subset_union_right
     let k : ℕ := ⌊(27 : ℝ) / 4 * ρ_r * (d : ℝ)⌋₊
-    let H_r : SimpleGraph ↥(P ∪ S_r) :=
-      { Adj := fun u v =>
+    let H_r : SimpleGraph ↥(P ∪ S_r) := { Adj := fun u v =>
           u ≠ v ∧
-          ((u.val ∈ P ∧ v.val = ψ_r u.val) ∨
-           (v.val ∈ P ∧ u.val = ψ_r v.val) ∨
+          ((u.val ∈ P ∧ v.val = ψ_r u.val) ∨ (v.val ∈ P ∧ u.val = ψ_r v.val) ∨
            (u.val ∈ C_r ∧ v.val ∈ C_r ∧ hammingDist u.val v.val ≤ k))
         symm := ⟨fun u v h => by
           refine ⟨h.1.symm, ?_⟩
@@ -973,8 +963,7 @@ lemma lem_3_3_proof :
         calc
           E₁.card ≤ P.attach.card := Finset.card_image_le
           _ = P.card := Finset.card_attach
-      have h2E₂ : 2 * E₂.card ≤ pairs_C.card :=
-        two_mul_sym2_image_le (P ∪ S_r) C_r hC_sub k
+      have h2E₂ : 2 * E₂.card ≤ pairs_C.card := two_mul_sym2_image_le (P ∪ S_r) C_r hC_sub k
       -- Binomial sum and codebook cardinality bound
       let α : ℝ := 7 * ρ_r
       have hα_pos : 0 < α := by dsimp [α]; positivity
@@ -990,9 +979,7 @@ lemma lem_3_3_proof :
         have hlt_real : (k : ℝ) < (d : ℝ) := by
           nlinarith only [hk_le_αd, mul_lt_mul_of_pos_right hα_lt1 hd_pos]
         exact_mod_cast hlt_real
-      have hsum_choose :=
-        @hamming_hsum_choose r d hr hbr_ge15 hα_pos hα_lt1
-            hk_le_αd hk_lt_d
+      have hsum_choose := @hamming_hsum_choose r d hr hbr_ge15 hα_pos hα_lt1 hk_le_αd hk_lt_d
       have hpairs_real : (pairs_C.card : ℝ) ≤ 2 * (P.card : ℝ) :=
         blockCode_closePair_cardinality_bound r d k P (by omega) hbr_pos hd_gt_28b
           hP_rate hsum_choose
@@ -1034,8 +1021,7 @@ lemma lem_3_3_proof :
         exists_path_le_three H_r w hw_nn ux cx cy uy hux_ne_uy hadj_x hadj_c hadj_y
       have h_d_div_b : ((d / bNat : ℕ) : ℝ) ≤ 192 * (hammingDist x y : ℝ) := by
         calc
-          ((d / bNat : ℕ) : ℝ)
-              ≤ (d : ℝ) / (bNat : ℝ) := Nat.cast_div_le
+          ((d / bNat : ℕ) : ℝ) ≤ (d : ℝ) / (bNat : ℝ) := Nat.cast_div_le
           _ = 64 * ρ_r * (d : ℝ) := by
                 rw [hbNat_cast]; dsimp [ρ_r]; field_simp
           _ ≤ 192 * (hammingDist x y : ℝ) := by linarith
@@ -1395,44 +1381,27 @@ private lemma layer_rate_le {r r₀ d : ℕ} (hr : 4 ≤ r) (hrr₀ : r ≤ r₀
   apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
   exact mul_le_mul_of_nonneg_right (by linarith [rate_step_antitone hr hrr₀]) (Nat.cast_nonneg d)
 
-private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
-    ∃ ε : ℝ, 0 < ε ∧
-      ∀ d : ℕ, 1 ≤ d →
-        ∀ P : Finset (Fin d → Bool),
-          2 ≤ P.card →
-          (2 : ℝ) ^ ((1 - ε) * (d : ℝ)) ≤ (P.card : ℝ) →
-          (∃ (S : Finset (Fin d → Bool)),
-            Disjoint P S ∧
-            ∃ H : SimpleGraph ↥(P ∪ S),
+private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ → ρ < 1 → ∃ ε : ℝ, 0 < ε ∧ ∀
+    d : ℕ, 1 ≤ d → ∀ P : Finset (Fin d → Bool), 2 ≤ P.card → (2 : ℝ) ^ ((1 - ε) * (d : ℝ)) ≤
+    (P.card : ℝ) → (∃ (S : Finset (Fin d → Bool)), Disjoint P S ∧ ∃ H : SimpleGraph ↥(P ∪ S),
               let w := cubeSubgraphWeight p (P ∪ S)
               Nat.card H.edgeSet ≤ 2 * P.card ∧
-              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P),
-                ENNReal.ofReal (cubeLpDist p x y) ≤
-                  graphDist H w ⟨x, Finset.mem_union_left S hx⟩
-                    ⟨y, Finset.mem_union_left S hy⟩) ∧
-              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P),
-                (1 : ℝ) / 3 * ρ * (d : ℝ) ≤ (hammingDist x y : ℝ) →
-                (hammingDist x y : ℝ) ≤ ρ * (d : ℝ) →
-                ∃ q : H.Walk ⟨x, Finset.mem_union_left S hx⟩
-                    ⟨y, Finset.mem_union_left S hy⟩,
-                  q.IsPath ∧ q.length ≤ 3 ∧
-                  walkWeight w q ≤ 5760 * cubeLpDist p x y)) ∧
-          ((∀ x ∈ P, ∀ y ∈ P, x ≠ y →
-              (1 : ℝ) / 3 * ρ * (d : ℝ) ≤ (hammingDist x y : ℝ)) →
-            ∃ (S : Finset (Fin d → Bool)),
-              Disjoint P S ∧
-              ∃ H : SimpleGraph ↥(P ∪ S),
+              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P), ENNReal.ofReal (cubeLpDist p x y)
+                ≤ graphDist H w ⟨x, Finset.mem_union_left S hx⟩ ⟨y, Finset.mem_union_left S hy⟩) ∧
+              (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P), (1 : ℝ) / 3 * ρ * (d : ℝ) ≤
+                (hammingDist x y : ℝ) → (hammingDist x y : ℝ) ≤ ρ * (d : ℝ) → ∃ q : H.Walk ⟨x,
+                Finset.mem_union_left S hx⟩ ⟨y, Finset.mem_union_left S hy⟩, q.IsPath ∧ q.length ≤
+                3 ∧ walkWeight w q ≤ 5760 * cubeLpDist p x y)) ∧
+          ((∀ x ∈ P, ∀ y ∈ P, x ≠ y → (1 : ℝ) / 3 * ρ * (d : ℝ) ≤ (hammingDist x y : ℝ)) →
+            ∃ (S : Finset (Fin d → Bool)), Disjoint P S ∧ ∃ H : SimpleGraph ↥(P ∪ S),
                 let w := cubeSubgraphWeight p (P ∪ S)
                 (Nat.card H.edgeSet : ℝ) ≤ 2 * (P.card : ℝ) * Real.logb 2 (2 / ρ) ∧
-                (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P),
-                  ENNReal.ofReal (cubeLpDist p x y) ≤
-                    graphDist H w ⟨x, Finset.mem_union_left S hx⟩
-                      ⟨y, Finset.mem_union_left S hy⟩) ∧
+                (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P), ENNReal.ofReal (cubeLpDist p x
+                  y) ≤ graphDist H w ⟨x, Finset.mem_union_left S hx⟩ ⟨y, Finset.mem_union_left S
+                  hy⟩) ∧
                 (∀ (x y : Fin d → Bool) (hx : x ∈ P) (hy : y ∈ P), x ≠ y →
-                  ∃ q : H.Walk ⟨x, Finset.mem_union_left S hx⟩
-                      ⟨y, Finset.mem_union_left S hy⟩,
-                    q.IsPath ∧ q.length ≤ 3 ∧
-                    walkWeight w q ≤ 5760 * cubeLpDist p x y)) := by
+                  ∃ q : H.Walk ⟨x, Finset.mem_union_left S hx⟩ ⟨y, Finset.mem_union_left S hy⟩,
+                    q.IsPath ∧ q.length ≤ 3 ∧ walkWeight w q ≤ 5760 * cubeLpDist p x y)) := by
   intro ρ hρ_pos hρ_lt1
   by_cases hρ_big : (1 : ℝ) / 960 < ρ
   · -- High target density `ρ > 1 / 960`: single star hub at `0^d`
@@ -1446,20 +1415,17 @@ private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ �
       refine ⟨by omega, hnc, ?_⟩
       intro x y hx hy hlo _hhi
       have hd_le : (d : ℝ) / 2880 < (hammingDist x y : ℝ) := by nlinarith
-      have hne : x ≠ y := by
-        intro heq; subst heq; simp at hd_le; linarith
+      have hne : x ≠ y := by intro heq; subst heq; simp at hd_le; linarith
       exact hpath x y hx hy hne hd_le.le
     · intro hmin_dist
       refine ⟨S, hdisj, H, ?_⟩
       dsimp only
       refine ⟨?_, hnc, ?_⟩
-      · have h2_le : (2 : ℝ) ≤ 2 / ρ := by
-          rw [le_div_iff₀ hρ_pos]; linarith
+      · have h2_le : (2 : ℝ) ≤ 2 / ρ := by rw [le_div_iff₀ hρ_pos]; linarith
         have hlog_ge1 : (1 : ℝ) ≤ Real.logb 2 (2 / ρ) := by
           calc
             (1 : ℝ) = Real.logb 2 2 := (Real.logb_self_eq_one (by norm_num)).symm
-            _ ≤ Real.logb 2 (2 / ρ) :=
-              Real.logb_le_logb_of_le (by norm_num) (by norm_num) h2_le
+            _ ≤ Real.logb 2 (2 / ρ) := Real.logb_le_logb_of_le (by norm_num) (by norm_num) h2_le
         have hcard_r : (Nat.card H.edgeSet : ℝ) ≤ (P.card : ℝ) := by exact_mod_cast hcard
         have hP_nn : (0 : ℝ) ≤ (P.card : ℝ) := by positivity
         nlinarith
@@ -1471,8 +1437,7 @@ private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ �
     push Not at hρ_big
     obtain ⟨r₀, hr₀_ge4, hr₀_le, hlt_prev, hlog_r₀⟩ := exists_scale_r0 hρ_pos hρ_big
     let ε : ℝ := (r₀ : ℝ) / (2 * bReal r₀)
-    have hε_pos : 0 < ε := by
-      dsimp [ε]; have := bReal_pos (by omega : 1 ≤ r₀); positivity
+    have hε_pos : 0 < ε := by dsimp [ε]; have := bReal_pos (by omega : 1 ≤ r₀); positivity
     refine ⟨ε, hε_pos, ?_⟩
     intro d hd P hP2 hP_rate
     have hd_nn : (0 : ℝ) ≤ (d : ℝ) := by positivity
@@ -1513,8 +1478,7 @@ private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ �
         let hsp := Classical.choose_spec (Classical.choose_spec (h_layer_ex r)).2
         And.intro hsp.1 hsp.2.2
       let z₀ := zeroCube d
-      let S_all_raw : Finset (Fin d → Bool) :=
-        {z₀} ∪ (Finset.univ : Finset ↥I).biUnion S_fn
+      let S_all_raw : Finset (Fin d → Bool) := {z₀} ∪ (Finset.univ : Finset ↥I).biUnion S_fn
       let S : Finset (Fin d → Bool) := S_all_raw \ P
       have h_union : P ∪ S = P ∪ S_all_raw := Finset.union_sdiff_self_eq_union
       have hP_sub : P ⊆ P ∪ S := Finset.subset_union_left
@@ -1550,15 +1514,13 @@ private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ �
             exact_mod_cast hcard_nat
           push_cast at hc
           linarith
-        exact le_trans hcard_real
-          (mul_le_mul_of_nonneg_left hlog_r₀ (by positivity))
+        exact le_trans hcard_real (mul_le_mul_of_nonneg_left hlog_r₀ (by positivity))
       · -- Non-contraction
         intro x y hx hy
         exact cubeSubgraph_noncontracting hp P S H x y hx hy
       · -- 3-hop paths for all distinct pairs `x ≠ y` in `P`
         intro x y hx hy hne
-        have hlo_ρ : (1 : ℝ) / 3 * ρ * (d : ℝ) ≤ (hammingDist x y : ℝ) :=
-          hmin_dist x hx y hy hne
+        have hlo_ρ : (1 : ℝ) / 3 * ρ * (d : ℝ) ≤ (hammingDist x y : ℝ) := hmin_dist x hx y hy hne
         by_cases h_top : (9 : ℝ) / 4 * rhoReal 4 * (d : ℝ) < (hammingDist x y : ℝ)
         · -- Handled by top star at `0^d`
           rw [rhoReal_four] at h_top
@@ -1596,31 +1558,26 @@ private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ �
               have hnot_mem : r_star - 1 ∉ S_cov :=
                 fun hm => absurd (Finset.min'_le S_cov (r_star - 1) hm) (by omega)
               rw [Finset.mem_filter, not_and] at hnot_mem
-              have hlt_prev_r : (hammingDist x y : ℝ) <
-                  (1 : ℝ) / 3 * rhoReal (r_star - 1) * (d : ℝ) :=
-                lt_of_not_ge (hnot_mem hprev_I)
+              have hlt_prev_r : (hammingDist x y : ℝ) < (1 : ℝ) / 3 * rhoReal (r_star - 1) * (d :
+                ℝ) := lt_of_not_ge (hnot_mem hprev_I)
               have hstep := rhoReal_step_ratio hr_star_ge4
               have h1 : (1 : ℝ) / 3 * rhoReal (r_star - 1) ≤ (9 : ℝ) / 4 * rhoReal r_star := by
                 have hpos := rhoReal_pos (by omega : 1 ≤ r_star)
                 linarith
-              have h2 : (1 : ℝ) / 3 * rhoReal (r_star - 1) * (d : ℝ) ≤
-                  (9 : ℝ) / 4 * rhoReal r_star * (d : ℝ) :=
-                mul_le_mul_of_nonneg_right h1 hd_nn
+              have h2 : (1 : ℝ) / 3 * rhoReal (r_star - 1) * (d : ℝ) ≤ (9 : ℝ) / 4 * rhoReal
+                r_star * (d : ℝ) := mul_le_mul_of_nonneg_right h1 hd_nn
               linarith
           let r_idx : ↥I := ⟨r_star, hr_star_I⟩
-          obtain ⟨q_r, hqp_r, hql_r, hqw_r⟩ :=
-            (hH_spec r_idx).2 x y hx hy hr_star_lo hr_star_hi
+          obtain ⟨q_r, hqp_r, hql_r, hqw_r⟩ := (hH_spec r_idx).2 x y hx hy hr_star_lo hr_star_hi
           have hemb_inj : Function.Injective (emb_r r_idx) :=
             fun a b hab => Subtype.ext (Subtype.mk.inj hab)
-          have hw_eq : ∀ a b : ↥(P ∪ S_fn r_idx),
-              w s(emb_r r_idx a, emb_r r_idx b) =
+          have hw_eq : ∀ a b : ↥(P ∪ S_fn r_idx), w s(emb_r r_idx a, emb_r r_idx b) =
               cubeSubgraphWeight p (P ∪ S_fn r_idx) s(a, b) := by
             intro a b
             simp only [w, cubeSubgraphWeight_mk, emb_r]
             rfl
-          obtain ⟨hmap_path, hmap_len, hmap_w⟩ :=
-            map_walk_weight_eq (cubeSubgraphWeight p (P ∪ S_fn r_idx)) w
-              (emb_r r_idx) hemb_inj hw_eq q_r
+          obtain ⟨hmap_path, hmap_len, hmap_w⟩ := map_walk_weight_eq (cubeSubgraphWeight p (P ∪
+            S_fn r_idx)) w (emb_r r_idx) hemb_inj hw_eq q_r
           have hdist_nn : 0 ≤ cubeLpDist p x y := cubeLpDist_nonneg hp x y
           refine ⟨q_r.map (emb_r r_idx), hmap_path hqp_r, hmap_len ▸ hql_r, ?_⟩
           linarith

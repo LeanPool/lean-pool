@@ -220,18 +220,16 @@ theorem guar_go {n : Nat} {f : Nat → Nat → Bool} {D : List (List UInt64) →
   exact (ancReach_child hnode v k).2 hk
 
 /-- **The search misses nothing.** -/
-theorem dfsNode_dom (n : Nat) (f : Nat → Nat → Bool) :
-    ∀ (fuel : Nat) (path : Array Nat) (invPath : Array UInt64) (p : Part) (st : St)
-      (D : List (List UInt64) → Prop),
-      Node n f path invPath p → n + 1 ≤ numCells n p + fuel → st.abortTo = none →
-      StGood n f st → Pth st path → Jmp n f (DomD D st) path st →
-        Guar n f D path st (dfsNode (Graph.ofOracle n f) fuel path invPath p st) := by
-  refine dfsNode.induct (Graph.ofOracle n f)
-    (motive1 := fun fuel path invPath p st => ∀ D : List (List UInt64) → Prop,
-      Node n f path invPath p → n + 1 ≤ numCells n p + fuel → st.abortTo = none →
-      StGood n f st → Pth st path → Jmp n f (DomD D st) path st →
-        Guar n f D path st (dfsNode (Graph.ofOracle n f) fuel path invPath p st))
-    (motive2 := fun fuel path invPath p verts processed orb st =>
+theorem dfsNode_dom (n : Nat) (f : Nat → Nat → Bool) : ∀ (fuel : Nat) (path : Array Nat) (invPath
+    : Array UInt64) (p : Part) (st : St) (D : List (List UInt64) → Prop), Node n f path invPath p
+    → n + 1 ≤ numCells n p + fuel → st.abortTo = none → StGood n f st → Pth st path → Jmp n f
+    (DomD D st) path st → Guar n f D path st (dfsNode (Graph.ofOracle n f) fuel path invPath p st)
+    := by
+  refine dfsNode.induct (Graph.ofOracle n f) (motive1 := fun fuel path invPath p st => ∀ D : List
+    (List UInt64) → Prop, Node n f path invPath p → n + 1 ≤ numCells n p + fuel → st.abortTo =
+    none → StGood n f st → Pth st path → Jmp n f (DomD D st) path st → Guar n f D path st (dfsNode
+    (Graph.ofOracle n f) fuel path invPath p st)) (motive2 := fun fuel path invPath p verts
+    processed orb st =>
       ∀ D : List (List UInt64) → Prop,
       Node n f path invPath p → (∃ c, p.targetCell n = some c) → (∀ v ∈ verts, Chld n p v) →
       verts.Nodup → n ≤ numCells n p + fuel → st.abortTo = none → StGood n f st →
@@ -240,9 +238,8 @@ theorem dfsNode_dom (n : Nat) (f : Nat → Nat → Bool) :
       (∀ w, Chld n p w → w ∉ verts → Dchild n f D invPath p st w) →
       (∀ w ∈ processed, Dchild n f D invPath p st w) →
       MarkP (Dchild n f D invPath p st) orb.mark →
-      (∀ g ∈ orb.gens, IsAutoArr n f g ∧ ∀ i, i < path.size → g[path[i]!]! = path[i]!) →
-        Guar n f D path st
-          (dfsChildren (Graph.ofOracle n f) fuel path invPath p verts processed orb st))
+      (∀ g ∈ orb.gens, IsAutoArr n f g ∧ ∀ i, i < path.size → g[path[i]!]! = path[i]!) → Guar n f
+        D path st (dfsChildren (Graph.ofOracle n f) fuel path invPath p verts processed orb st))
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   case refine_1 =>
     intro path invPath p st D hnode hfuel _ _ _ _
@@ -294,16 +291,13 @@ theorem dfsNode_dom (n : Nat) (f : Nat → Nat → Bool) :
       rw [(Option.some.inj (htc.symm.trans hc)).symm] at hcell
       exact absurd (mem_extract_cell' hp (targetCell_lt n p s htc) (targetCell_cst hp htc)
         hwn hcell) hnw
-    have hF : ∀ g ∈ orb.gens,
-        IsAutoArr n f g ∧ ∀ i, i < path.size → g[path[i]!]! = path[i]! := by
+    have hF : ∀ g ∈ orb.gens, IsAutoArr n f g ∧ ∀ i, i < path.size → g[path[i]!]! = path[i]! := by
       intro g hg; obtain ⟨hg1, hg2⟩ := mem_usableAutos hg
       exact ⟨hgood2.2.2 g hg1, hg2⟩
-    obtain ⟨h1, h2, h3⟩ := ih (DomD D st) hnode ⟨s, htc⟩
-      (fun w hw => ⟨s, htc, mem_extract_lt hp hw,
-        mem_extract_cell hp (targetCell_lt n p s htc) (targetCell_cst hp htc) hw⟩)
-      (extract_nodup hp s p.cen[s]!) (by omega)
-      (by rw [pruneNode_abortTo hprune]; exact hnone) hgood2
-      (fun l hl w _ hw => hpth2 l hl hw.of_push) (JmpC.of_jmp hjmp2 hpth2) hC (by simp)
+    obtain ⟨h1, h2, h3⟩ := ih (DomD D st) hnode ⟨s, htc⟩ (fun w hw => ⟨s, htc, mem_extract_lt hp
+      hw, mem_extract_cell hp (targetCell_lt n p s htc) (targetCell_cst hp htc) hw⟩)
+      (extract_nodup hp s p.cen[s]!) (by omega) (by rw [pruneNode_abortTo hprune]; exact hnone)
+      hgood2 (fun l hl w _ hw => hpth2 l hl hw.of_push) (JmpC.of_jmp hjmp2 hpth2) hC (by simp)
       markP_replicate hF
     exact ⟨h1, fun k hk => (h2 k hk).shift hmono, hmono⟩
   case refine_6 =>
@@ -320,9 +314,8 @@ theorem dfsNode_dom (n : Nat) (f : Nat → Nat → Bool) :
     intro fuel path invPath p processed orb st v vs habort orb1 hmark ih D hnode htcex hverts
       hnodup hfuel hnone hgood hpthc hjmpc hloop hproc hmarkP hgens
     rw [dfsChildren_marked (by simpa using habort) hmark]
-    have hgens1 : ∀ g ∈ orb1.gens,
-        IsAutoArr n f g ∧ ∀ i, i < path.size → g[path[i]!]! = path[i]! :=
-      orbRefresh_gens hgens hgood
+    have hgens1 : ∀ g ∈ orb1.gens, IsAutoArr n f g ∧ ∀ i, i < path.size → g[path[i]!]! = path[i]!
+      := orbRefresh_gens hgens hgood
     have hmarkP1 : MarkP (Dchild n f D invPath p st) orb1.mark :=
       orbRefresh_markP (fun g hg w hw =>
         dchild_gen hnode (hgood.2.2 g (mem_usableAutos hg).1) (mem_usableAutos hg).2 w hw)

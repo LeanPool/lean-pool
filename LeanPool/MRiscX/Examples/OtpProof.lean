@@ -39,61 +39,33 @@ def iPre (p k c l : UInt64) :=
 
 /-- The loop-body Hoare proof (one iteration of the OTP loop), extracted from
 `proof_otp_loop` to keep each proof body within the size gate. -/
-theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState),
-  s.code =
-      mriscx
-      main:
-          la x 0, p
+theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState), s.code = mriscx main: la x 0, p
           la x 1, k
           la x 2, c
           li x 3, l
-      .loop:
-          beqz x 3, finish
-          lw x 5, x 0
-          lw x 6, x 1
-          xor x 7, x 5, x 6
-          sw x 7, x 2
-          inc x 0
+      .loop: beqz x 3, finish lw x 5, x 0 lw x 6, x 1 xor x 7, x 5, x 6 sw x 7, x 2 inc x 0
           inc x 1
           inc x 2
           dec x 3
           j .loop
       finish: end →
-    s.pc = 4 →
-      (s.getRegisterAt 0 = p ∧ s.getRegisterAt 1 = k ∧ s.getRegisterAt 2 = c
+    s.pc = 4 → (s.getRegisterAt 0 = p ∧ s.getRegisterAt 1 = k ∧ s.getRegisterAt 2 = c
           ∧ s.getRegisterAt 3 = l ∧ iPre p k c l) ∧
           ¬s.terminated = true →
-        ∀ (x : UInt64),
-          mriscx
-            main:
-                la x 0, p
-                la x 1, k
-                la x 2, c
-                li x 3, l
-            .loop:
-                beqz x 3, finish
-                lw x 5, x 0
-                lw x 6, x 1
-                xor x 7, x 5, x 6
-                sw x 7, x 2
-                inc x 0
+        ∀ (x : UInt64), mriscx main: la x 0, p la x 1, k la x 2, c li x 3, l .loop:
+                beqz x 3, finish lw x 5, x 0 lw x 6, x 1 xor x 7, x 5, x 6 sw x 7, x 2 inc x 0
                 inc x 1
                 inc x 2
                 dec x 3
                 j .loop
             finish: end
-          ⦃x[3] > 0 ∧
-              (((∀ i < l - x[3], mem[c + i] = mem[p + i] ^^^ mem[k + i]) ∧
+          ⦃x[3] > 0 ∧ (((∀ i < l - x[3], mem[c + i] = mem[p + i] ^^^ mem[k + i]) ∧
                     x[0] = p + (l - x[3]) ∧ x[1] = k + (l - x[3]) ∧ x[2] = c + (l - x[3])
                       ∧ x[3] ≤ l ∧ iPre p k c l) ∧
                   ¬⸨terminated⸩ = true) ∧
                 x[3] = x⦄
             4 ↦ ⟨{4} ∪ {14} |
-            {n | n ≠ 14} \
-              ({n | n ≥ 4} ∩
-                {n |
-                  n <
-                    14})⟩⦃x[3] < x ∧
+            {n | n ≠ 14} \ ({n | n ≥ 4} ∩ {n | n < 14})⟩⦃x[3] < x ∧
               (((∀ i < l - x[3], mem[c + i] = mem[p + i] ^^^ mem[k + i]) ∧
                     x[0] = p + (l - x[3]) ∧ x[1] = k + (l - x[3]) ∧ x[2] = c + (l - x[3])
                       ∧ x[3] ≤ l ∧ iPre p k c l) ∧
@@ -112,16 +84,11 @@ theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState),
                     ∧ x[3] ≤ l
                     ∧ x[3] = x
                     ∧ iPre p k c l) ∧ ¬⸨terminated⸩ = true⦄)
-    (R := ⦃
-      ((∀ (i : UInt64), i < l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
+    (R := ⦃ ((∀ (i : UInt64), i < l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
         ∧ x[0] = (p + (l - (x[3])))
         ∧ x[1] = (k + (l - (x[3])))
         ∧ x[2] = (c + (l - (x[3])))
-        ∧ x[3] ≤ l
-        ∧ x[5] = mem[x[0] - 1]
-        ∧ x[6] = mem[x[1] - 1]
-        ∧ x[7] = x[5] ^^^ x[6]
-        ∧ x[3] < x
+        ∧ x[3] ≤ l ∧ x[5] = mem[x[0] - 1] ∧ x[6] = mem[x[1] - 1] ∧ x[7] = x[5] ^^^ x[6] ∧ x[3] < x
         ∧ iPre p k c l) ∧ ¬⸨terminated⸩ = true ⦄)
     (L_w := {13})
     (L_w' := {4} ∪ {14})
@@ -164,24 +131,18 @@ theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState),
       · -- cut after inc x0
         -- rw [←s_code]
         sapplySSeq''
-        ⦃(x[3] > 0
-          ∧ (∀ (i : UInt64), i ≤ l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
+        ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i ≤ l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
           ∧ x[0] = (p + (l - (x[3] - 1)))
           ∧ x[1] = (k + (l - (x[3])))
           ∧ x[2] = (c + (l - (x[3])))
-          ∧ x[3] ≤ l
-          ∧ x[5] = mem[x[0] - 1]
-          ∧ x[6] = mem[x[1]]
-          ∧ x[7] = x[5] ^^^ x[6]
-          ∧ x[3] = x
+          ∧ x[3] ≤ l ∧ x[5] = mem[x[0] - 1] ∧ x[6] = mem[x[1]] ∧ x[7] = x[5] ^^^ x[6] ∧ x[3] = x
           ∧ iPre p k c l
           ) ∧ ¬⸨terminated⸩ = true ⦄, {10} , {11},
           ({n:UInt64 | n ≤ 4} ∪ {n:UInt64 | n > 10}),
           ({n:UInt64 | n ≠ 11})
         · -- cut after sw
           sapplySSeq''
-          ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i ≤ l - x[3] →
-              mem[c + i] = mem[p + i] ^^^ mem[k + i])
+          ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i ≤ l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
               ∧ x[0] = (p + (l - (x[3])))
               ∧ x[1] = (k + (l - (x[3])))
               ∧ x[2] = (c + (l - x[3]))
@@ -194,10 +155,8 @@ theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState),
               ({n:UInt64 | n ≠ 10})
           · -- cut after xor
             sapplySSeq''
-            ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i < l - x[3] →
-                mem[c + i] = mem[p + i] ^^^ mem[k + i])
-                ∧ x[0] = (p + (l - (x[3]))) ∧ x[1] = (k + (l - (x[3]))) ∧
-                  x[2] = (c + (l - x[3]))
+            ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i < l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
+                ∧ x[0] = (p + (l - (x[3]))) ∧ x[1] = (k + (l - (x[3]))) ∧ x[2] = (c + (l - x[3]))
                 ∧ x[3] ≤ l
                 ∧ x[5] = mem[x[0]] ∧ x[6] = mem[x[1]] ∧ x[7] = x[5] ^^^ x[6]
                 ∧ x[3] = x
@@ -207,10 +166,8 @@ theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState),
                 ({n:UInt64 | n ≠ 9})
             · -- cut after lw6
               sapplySSeq''
-              ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i < l - x[3] →
-                mem[c + i] = mem[p + i] ^^^ mem[k + i])
-                ∧ x[0] = (p + (l - (x[3]))) ∧ x[1] = (k + (l - (x[3]))) ∧
-                  x[2] = (c + (l - x[3]))
+              ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i < l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
+                ∧ x[0] = (p + (l - (x[3]))) ∧ x[1] = (k + (l - (x[3]))) ∧ x[2] = (c + (l - x[3]))
                 ∧ x[3] ≤ l
                 ∧ x[5] = mem[x[0]] ∧ x[6] = mem[x[1]]
                 ∧ x[3] = x

@@ -1107,19 +1107,15 @@ theorem measurable_sup' {Y : Type*} [MeasurableSpace Y] {ι : Type*} [Fintype ι
 `g(θ) = ∑ᵢ pᵢ ⟨θᵢ, tᵢ⟩ - ∫ log ∑ⱼ pⱼ exp ⟨θⱼ, T y⟩ dγ(y)` attains its maximum, provided it is
 coercive on the gauge-fixed subspace `∑ᵢ pᵢ θᵢ = 0` (hypothesis `hc`) and the first moments match
 (hypothesis `hm`, which makes `g` invariant under the gauge `θᵢ ↦ θᵢ + c`). -/
-theorem softmax_max {Y : Type*} [MeasurableSpace Y] (γ : Measure Y) [IsProbabilityMeasure γ]
-    {d : ℕ} (T : Y → Fin d → ℝ) (hTm : Measurable T) (hTi : ∀ k, Integrable (fun y => T y k) γ)
-    {ι : Type*} [Fintype ι] [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i) (hp1 : ∑ i, p i = 1)
-    (t : ι → Fin d → ℝ)
-    (hm : ∀ k, ∫ y, T y k ∂γ = ∑ i, p i * t i k)
-    (hc : ∃ c : ℝ, 0 < c ∧ ∀ θ : ι → Fin d → ℝ, (∀ k, ∑ i, p i * θ i k = 0) →
-      c * ‖θ‖ ≤ ∫ y, (Finset.univ.sup' Finset.univ_nonempty fun i => ∑ k, θ i k * T y k) ∂γ
-        - ∑ i, p i * ∑ k, θ i k * t i k) :
-    ∃ θs : ι → Fin d → ℝ, ∀ θ : ι → Fin d → ℝ,
-      (∑ i, p i * ∑ k, θ i k * t i k)
-          - ∫ y, Real.log (∑ j, p j * Real.exp (∑ k, θ j k * T y k)) ∂γ
-        ≤ (∑ i, p i * ∑ k, θs i k * t i k)
-          - ∫ y, Real.log (∑ j, p j * Real.exp (∑ k, θs j k * T y k)) ∂γ := by
+theorem softmax_max {Y : Type*} [MeasurableSpace Y] (γ : Measure Y) [IsProbabilityMeasure γ] {d :
+    ℕ} (T : Y → Fin d → ℝ) (hTm : Measurable T) (hTi : ∀ k, Integrable (fun y => T y k) γ) {ι :
+    Type*} [Fintype ι] [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i) (hp1 : ∑ i, p i = 1) (t : ι →
+    Fin d → ℝ) (hm : ∀ k, ∫ y, T y k ∂γ = ∑ i, p i * t i k) (hc : ∃ c : ℝ, 0 < c ∧ ∀ θ : ι → Fin d
+    → ℝ, (∀ k, ∑ i, p i * θ i k = 0) → c * ‖θ‖ ≤ ∫ y, (Finset.univ.sup' Finset.univ_nonempty fun i
+    => ∑ k, θ i k * T y k) ∂γ - ∑ i, p i * ∑ k, θ i k * t i k) : ∃ θs : ι → Fin d → ℝ, ∀ θ : ι →
+    Fin d → ℝ, (∑ i, p i * ∑ k, θ i k * t i k) - ∫ y, Real.log (∑ j, p j * Real.exp (∑ k, θ j k *
+    T y k)) ∂γ ≤ (∑ i, p i * ∑ k, θs i k * t i k) - ∫ y, Real.log (∑ j, p j * Real.exp (∑ k, θs j
+    k * T y k)) ∂γ := by
   classical
   obtain ⟨c, hc0, hcS⟩ := hc
   set N : Y → ℝ := fun y => ∑ k, |T y k| with hN
@@ -1135,8 +1131,7 @@ theorem softmax_max {Y : Type*} [MeasurableSpace Y] (γ : Measure Y) [IsProbabil
     simp only [hA, Pi.sub_apply, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
-  set Ψ : (ι → Fin d → ℝ) → Y → ℝ := fun θ y => Real.log (∑ j, p j * Real.exp (A θ y j))
-    with hΨ
+  set Ψ : (ι → Fin d → ℝ) → Y → ℝ := fun θ y => Real.log (∑ j, p j * Real.exp (A θ y j)) with hΨ
   have hΨm : ∀ θ, Measurable (Ψ θ) := fun θ =>
     Real.measurable_log.comp (Finset.measurable_sum _ fun j _ =>
       (Real.measurable_exp.comp (hAm θ j)).const_mul _)
@@ -1165,8 +1160,7 @@ theorem softmax_max {Y : Type*} [MeasurableSpace Y] (γ : Measure Y) [IsProbabil
     rw [hΨ0, sub_zero, sub_zero] at h1
     exact h1
   have hΨi : ∀ θ, Integrable (Ψ θ) γ := fun θ =>
-    (hNi.const_mul ‖θ‖).mono' (hΨm θ).aestronglyMeasurable
-      (Eventually.of_forall fun y => by
+    (hNi.const_mul ‖θ‖).mono' (hΨm θ).aestronglyMeasurable (Eventually.of_forall fun y => by
         rw [Real.norm_eq_abs]
         exact hΨbd θ y)
   set lin : (ι → Fin d → ℝ) → ℝ := fun θ => ∑ i, p i * ∑ k, θ i k * t i k with hlin
@@ -1247,9 +1241,8 @@ theorem softmax_max {Y : Type*} [MeasurableSpace Y] (γ : Measure Y) [IsProbabil
     obtain ⟨i₀, -, hi₀⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty (A θ y)
     rw [hi₀]
     exact hAbd θ y i₀
-  have hsupi : ∀ θ, Integrable (fun y => Finset.univ.sup' Finset.univ_nonempty (A θ y)) γ :=
-    fun θ => (hNi.const_mul ‖θ‖).mono' (hsupm θ).aestronglyMeasurable
-      (Eventually.of_forall fun y => by
+  have hsupi : ∀ θ, Integrable (fun y => Finset.univ.sup' Finset.univ_nonempty (A θ y)) γ := fun θ
+    => (hNi.const_mul ‖θ‖).mono' (hsupm θ).aestronglyMeasurable (Eventually.of_forall fun y => by
         rw [Real.norm_eq_abs]
         exact hsupbd θ y)
   have hΨlow : ∀ θ y, Finset.univ.sup' Finset.univ_nonempty (A θ y) + Real.log pmin ≤ Ψ θ y := by
@@ -1265,9 +1258,8 @@ theorem softmax_max {Y : Type*} [MeasurableSpace Y] (γ : Measure Y) [IsProbabil
       g θ ≤ -(c * ‖θ‖) - Real.log pmin := by
     intro θ hθ
     have h1 := hcS θ hθ
-    have h2 : ∫ y, (Finset.univ.sup' Finset.univ_nonempty (A θ y) + Real.log pmin) ∂γ
-        ≤ ∫ y, Ψ θ y ∂γ :=
-      integral_mono ((hsupi θ).add (integrable_const _)) (hΨi θ) (fun y => hΨlow θ y)
+    have h2 : ∫ y, (Finset.univ.sup' Finset.univ_nonempty (A θ y) + Real.log pmin) ∂γ ≤ ∫ y, Ψ θ y
+      ∂γ := integral_mono ((hsupi θ).add (integrable_const _)) (hΨi θ) (fun y => hΨlow θ y)
     rw [integral_add (hsupi θ) (integrable_const _)] at h2
     simp only [integral_const, probReal_univ, one_smul] at h2
     simp only [hg, hlin]

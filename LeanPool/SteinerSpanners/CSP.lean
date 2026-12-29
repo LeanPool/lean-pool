@@ -28,43 +28,33 @@ namespace HighDimSteinerSpanners.Proofs.CSP
 
 /-- **Theorem 2.3 (Existence of Locally List-Bounded `2`-CSP Codes, Module 3)** Takes Lemma
 6.3 (`h_6_3`) as an explicit hypothesis so this module compiles independently. -/
-theorem thm_2_3_from_6_3
-    (h_6_3 : ∀ (N q C₁ rStar : ℕ), 2 ≤ N → 2 ≤ q → 3 ≤ C₁ → 1 ≤ rStar →
-      ∀ (R : Fin N → Fin N → Fin q → Fin q → Prop),
-        Symmetric2CSP R →
-        ∀ (X : Finset (Fin N → Fin q)),
-          X ⊆ satisfyingSet R →
+theorem thm_2_3_from_6_3 (h_6_3 : ∀ (N q C₁ rStar : ℕ), 2 ≤ N → 2 ≤ q → 3 ≤ C₁ → 1 ≤ rStar →
+      ∀ (R : Fin N → Fin N → Fin q → Fin q → Prop), Symmetric2CSP R →
+        ∀ (X : Finset (Fin N → Fin q)), X ⊆ satisfyingSet R →
           let η₀ : ℝ := 1 / 80
-          (∀ x ∈ X, ∀ u ∈ X, ∀ z ∈ satisfyingSet R,
-            hammingDist x u ≤ C₁ * rStar →
-            hammingDist x z ≤ C₁ * rStar →
-            ((threeWayDisagree x u z).card : ℝ) ≤ η₀ * (rStar : ℝ)) →
+          (∀ x ∈ X, ∀ u ∈ X, ∀ z ∈ satisfyingSet R, hammingDist x u ≤ C₁ * rStar → hammingDist x z
+            ≤ C₁ * rStar → ((threeWayDisagree x u z).card : ℝ) ≤ η₀ * (rStar : ℝ)) →
           let L_X : ↥X → ↥X → Finset ↥X := fun a b =>
             if 0 < hammingDist a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar then
               Finset.univ.filter (fun x : ↥X => x.val ∈ bicliqueWitnessList R C₁ rStar a.val b.val)
             else ∅
           ListHitCond C₁ rStar X L_X) :
-    ∃ M_L : ℝ, 0 < M_L ∧
-      ∀ C₁ : ℕ, 3 ≤ C₁ →
-        ∃ (L q K R₀ : ℕ) (μ₀ : ℝ),
+    ∃ M_L : ℝ, 0 < M_L ∧ ∀ C₁ : ℕ, 3 ≤ C₁ → ∃ (L q K R₀ : ℕ) (μ₀ : ℝ),
           2 ≤ L ∧ (L : ℝ) ≤ M_L * (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ) ∧
           2 ≤ q ∧ K = 20 * C₁ ^ 2 ∧ 160 * C₁ < R₀ ∧ 0 < μ₀ ∧
           let c : ℝ := (2 : ℝ) ^ (-((2 * L + 5 : ℕ) : ℝ))
           ∀ rStar : ℕ, R₀ ≤ rStar →
             let N : ℕ := 2 ^ L * rStar
-            ∃ (X : Finset (Fin N → Fin q)) (L_X : ↥X → ↥X → Finset ↥X),
-              2 ≤ X.card ∧
+            ∃ (X : Finset (Fin N → Fin q)) (L_X : ↥X → ↥X → Finset ↥X), 2 ≤ X.card ∧
               (2 : ℝ) / 5 * μ₀ * (rStar : ℝ) ≤ Real.logb 2 (X.card : ℝ) ∧
               Real.logb 2 (X.card : ℝ) ≤ (3 : ℝ) / 2 * μ₀ * (rStar : ℝ) ∧
               (1 : ℝ) / 192 * (X.card : ℝ) ^ (1 + c) ≤ ((exactDistPairs X rStar).card : ℝ) ∧
               (∀ x ∈ X, ∀ y ∈ X, x ≠ y → (rStar : ℝ) / 2 ≤ (hammingDist x y : ℝ)) ∧
-              ListSizeCond C₁ rStar K X L_X ∧
-              OverlapCond C₁ rStar K X ∧
+              ListSizeCond C₁ rStar K X L_X ∧ OverlapCond C₁ rStar K X ∧
               ListHitCond C₁ rStar X L_X := by
   refine ⟨(2000000 : ℝ), by norm_num, ?_⟩
   intro C₁ hC₁
-  have hL_ge2 : 2 ≤ cspL C₁ :=
-    Nat.le_trans (by decide : 2 ≤ 20) (Nat.le_add_right 20 _)
+  have hL_ge2 : 2 ≤ cspL C₁ := Nat.le_trans (by decide : 2 ≤ 20) (Nat.le_add_right 20 _)
   have hlam_info := lam0_ge_1000_C1 C₁ hC₁
   have hL_le : (cspL C₁ : ℝ) ≤ (2000000 : ℝ) * (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ) :=
     hlam_info.2.2
@@ -83,8 +73,7 @@ theorem thm_2_3_from_6_3
   have hexact_eq : ∀ {M p : ℕ} (S : Finset (Fin M → Fin p)) (r : ℕ),
       (S ×ˢ S).filter (fun xy => dHam xy.1 xy.2 = r) = exactDistPairs S r := fun _ _ => rfl
   refine ⟨cspL C₁, cspQ C₁, cspKMom C₁, 1000 * C₁ + 1,
-    (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁),
-    hL_ge2, hL_le, hq_ge2, rfl, hR0, hμ₀_pos, ?_⟩
+    (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁), hL_ge2, hL_le, hq_ge2, rfl, hR0, hμ₀_pos, ?_⟩
   intro c rStar hrStar
   have hr : 1000 * C₁ < rStar := Nat.lt_of_lt_of_le (Nat.lt_succ_self (1000 * C₁)) hrStar
   have hr_ge1 : 1 ≤ rStar := Nat.le_trans (Nat.le_add_left 1 (1000 * C₁)) hrStar
@@ -117,8 +106,7 @@ theorem thm_2_3_from_6_3
       calc
         (2 : ℝ) = (2 : ℝ) ^ (1 : ℝ) := by norm_num
         _ ≤ (2 : ℝ) ^ ((98 / 100 : ℝ) * (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) * (rStar :
-          ℝ)) :=
-          Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
+          ℝ)) := Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
         _ ≤ (X.card : ℝ) := hCard_low
     exact_mod_cast h2
   have hX_pos : (0 : ℝ) < (X.card : ℝ) := by
@@ -145,10 +133,8 @@ theorem thm_2_3_from_6_3
     linarith
   · have hc_nn : 0 ≤ c := Real.rpow_nonneg (by norm_num) _
     have hpow_c : (X.card : ℝ) ^ c ≤ (2 : ℝ) ^ ((1 / 5 : ℝ) * (cspLam0 C₁ : ℝ) * (rStar : ℝ)) := by
-      have h1 : (X.card : ℝ) ^ c ≤
-          ((2 : ℝ) ^ ((102 / 100 : ℝ) * (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) * (rStar :
-            ℝ))) ^ c :=
-        Real.rpow_le_rpow (le_of_lt hX_pos) hCard_up hc_nn
+      have h1 : (X.card : ℝ) ^ c ≤ ((2 : ℝ) ^ ((102 / 100 : ℝ) * (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2
+        * cspL C₁) * (rStar : ℝ))) ^ c := Real.rpow_le_rpow (le_of_lt hX_pos) hCard_up hc_nn
       rw [← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)] at h1
       have h2Lc : (2 : ℝ) ^ (2 * cspL C₁) * c = 1 / 32 := by
         dsimp [c]
@@ -161,8 +147,7 @@ theorem thm_2_3_from_6_3
       have hbeta_eq : (cspBeta0 C₁ : ℝ) = 6 * (cspLam0 C₁ : ℝ) := by
         unfold cspBeta0; push_cast; ring
       have hexp_le : ((102 / 100 : ℝ) * (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) * (rStar :
-        ℝ)) * c ≤
-          (1 / 5 : ℝ) * (cspLam0 C₁ : ℝ) * (rStar : ℝ) := by
+        ℝ)) * c ≤ (1 / 5 : ℝ) * (cspLam0 C₁ : ℝ) * (rStar : ℝ) := by
         have hrew : ((102 / 100 : ℝ) * (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) * (rStar :
           ℝ)) * c =
             (102 / 100 : ℝ) * 6 * ((2 : ℝ) ^ (2 * cspL C₁) * c) * ((cspLam0 C₁ : ℝ) * (rStar :

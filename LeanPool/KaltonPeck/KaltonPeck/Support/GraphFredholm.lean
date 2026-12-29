@@ -1656,10 +1656,7 @@ private theorem exists_bounded_kernel_approximants
         ‖M.starProjection (b n)‖ = ‖P (b n)‖ := by
       rfl
     have hhalf : (1 / 2 : ℝ) < ‖b n - M.starProjection (b n)‖ := by
-      have htri :
-          ‖b n‖ ≤
-            ‖b n - M.starProjection (b n)‖ +
-              ‖M.starProjection (b n)‖ := by
+      have htri : ‖b n‖ ≤ ‖b n - M.starProjection (b n)‖ + ‖M.starProjection (b n)‖ := by
         simpa only [sub_add_cancel] using
           norm_add_le (b n - M.starProjection (b n))
             (M.starProjection (b n))
@@ -1713,10 +1710,7 @@ private theorem exists_bounded_kernel_approximants
   let N₀ : ℕ := max N Nd
   have hN₀N : N ≤ N₀ := Nat.le_max_left _ _
   have hN₀d : Nd ≤ N₀ := Nat.le_max_right _ _
-  have hiClosed :
-      IsClosed
-        (canonicalL2Inclusion.range :
-          Set CanonicalRealKaltonPeck) := by
+  have hiClosed : IsClosed (canonicalL2Inclusion.range : Set CanonicalRealKaltonPeck) := by
     rw [canonicalL2Inclusion_range]
     exact canonicalL2Quotient.isClosed_ker
   obtain ⟨Ki, hKi⟩ :=
@@ -1734,10 +1728,7 @@ private theorem exists_bounded_kernel_approximants
     have hzLower : c / 2 ≤ ‖z n‖ := by
       simpa only [z] using hAlower n hnN
     have hiLower : c / 4 ≤ ‖canonicalL2Inclusion (a n)‖ := by
-      have htri :
-          ‖z n‖ ≤
-            ‖z n - canonicalL2Inclusion (a n)‖ +
-              ‖canonicalL2Inclusion (a n)‖ := by
+      have htri : ‖z n‖ ≤ ‖z n - canonicalL2Inclusion (a n)‖ + ‖canonicalL2Inclusion (a n)‖ := by
         simpa only [sub_add_cancel] using
           norm_add_le
             (z n - canonicalL2Inclusion (a n))
@@ -1765,10 +1756,7 @@ private theorem exists_bounded_kernel_approximants
         _ = ‖A‖ := by rw [hbNorm n, mul_one]
     have hiUpper :
         ‖canonicalL2Inclusion (a n)‖ ≤ ‖A‖ + 1 := by
-      have htri :
-          ‖canonicalL2Inclusion (a n)‖ ≤
-            ‖z n‖ +
-              ‖z n - canonicalL2Inclusion (a n)‖ := by
+      have htri : ‖canonicalL2Inclusion (a n)‖ ≤ ‖z n‖ + ‖z n - canonicalL2Inclusion (a n)‖ := by
         calc
           ‖canonicalL2Inclusion (a n)‖ =
               ‖z n - (z n - canonicalL2Inclusion (a n))‖ := by

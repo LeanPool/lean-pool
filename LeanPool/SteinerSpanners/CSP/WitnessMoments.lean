@@ -137,19 +137,15 @@ theorem incidentQueryCardinality : ∀ {N : ℕ} (S : Finset (Fin N)),
   linarith
 
 theorem candidateQueriesFreshAndSupported : ∀ {N q : ℕ} (C₁ r_star m : ℕ), 3 ≤ C₁ → 1000 * C₁ <
-    r_star →
-    ∀ (a b : Fin N → Fin q) (z_prev : Fin m → (Fin N → Fin q)) (x : Fin N → Fin q),
-    x ∈ cspPoolCand C₁ r_star a b \ Finset.univ.image z_prev →
-    candMFresh a b m z_prev x ⊆ disagreeSet x a ∩ disagreeSet x b ∧
-    (∀ w ∈ candMWit C₁ r_star a b m z_prev x, candQCand C₁ a b m z_prev x w ⊆
-      cspUCand a b (m + 1) (Fin.snoc z_prev x) \ cspUCand a b m z_prev) ∧
-    (∀ ω : cspIota N q → Bool, ω (Sum.inr x) = true →
-      x ∈ bicliqueWitnessList (symROf ω) C₁ r_star a b →
-      ∃ w ∈ candMWit C₁ r_star a b m z_prev x, ∀ i ∈ candQCand C₁ a b m z_prev x w, ω i = true) ∧
-    (∀ w, ∀ (p_edge p_keep : ℝ),
-      ∏ i ∈ candQCand C₁ a b m z_prev x w, Sum.elim (fun _ => p_edge) (fun _ => p_keep) i =
-        p_keep * p_edge ^ ((candA1 (candMFresh a b m z_prev x)).card +
-          (candA2 C₁ a b x (candMFresh a b m z_prev x) w).card)) := by
+    r_star → ∀ (a b : Fin N → Fin q) (z_prev : Fin m → (Fin N → Fin q)) (x : Fin N → Fin q), x ∈
+    cspPoolCand C₁ r_star a b \ Finset.univ.image z_prev → candMFresh a b m z_prev x ⊆ disagreeSet
+    x a ∩ disagreeSet x b ∧ (∀ w ∈ candMWit C₁ r_star a b m z_prev x, candQCand C₁ a b m z_prev x
+    w ⊆ cspUCand a b (m + 1) (Fin.snoc z_prev x) \ cspUCand a b m z_prev) ∧ (∀ ω : cspIota N q →
+    Bool, ω (Sum.inr x) = true → x ∈ bicliqueWitnessList (symROf ω) C₁ r_star a b → ∃ w ∈ candMWit
+    C₁ r_star a b m z_prev x, ∀ i ∈ candQCand C₁ a b m z_prev x w, ω i = true) ∧ (∀ w, ∀ (p_edge
+    p_keep : ℝ), ∏ i ∈ candQCand C₁ a b m z_prev x w, Sum.elim (fun _ => p_edge) (fun _ => p_keep)
+    i = p_keep * p_edge ^ ((candA1 (candMFresh a b m z_prev x)).card + (candA2 C₁ a b x
+    (candMFresh a b m z_prev x) w).card)) := by
   intro N q C₁ r_star m hC₁_loc hr_loc a b z_prev x hx
   have hx_sdiff := Finset.mem_sdiff.mp hx
   have hx_pool := hx_sdiff.1
@@ -285,9 +281,8 @@ theorem candidateQueriesFreshAndSupported : ∀ {N q : ℕ} (C₁ r_star m : ℕ
           · have hv_not : (v, x v) ∉ R_old := by simpa [candMFresh, R_old] using hvS
             exact hv_not ht₀.2.2
     · rcases ht with ⟨⟨u, v⟩, huv, rfl⟩
-      have hne_uv : u ≠ v :=
-        ((candMWit_card_and_quad C₁ r_star m hC₁_loc hr_loc a b z_prev x hd_xa hd_xb).2 w hw).1
-          (u, v) huv
+      have hne_uv : u ≠ v := ((candMWit_card_and_quad C₁ r_star m hC₁_loc hr_loc a b z_prev x
+        hd_xa hd_xb).2 w hw).1 (u, v) huv
       have hu_not : (u, x u) ∉ R_old := by
         have huS := (Finset.mem_product.mp (Finset.mem_filter.mp huv).1).1
         simpa [candMFresh, R_old] using huS
@@ -325,8 +320,7 @@ theorem candidateQueriesFreshAndSupported : ∀ {N q : ℕ} (C₁ r_star m : ℕ
   · intro ω hω_keep hx_wit
     exact candMWit_proj C₁ r_star m a b z_prev x ω hω_keep hx_wit
   · intro w p_edge p_keep
-    have hdisj_sum : Disjoint
-        (({x} : Finset (Fin N → Fin q)).image (Sum.inr : _ → cspIota N q))
+    have hdisj_sum : Disjoint (({x} : Finset (Fin N → Fin q)).image (Sum.inr : _ → cspIota N q))
         (((candA1 S).image (candPhi1 x) ∪
           (candA2 C₁ a b x S w).image (candPhi2 a b x)).image (Sum.inl : _ → cspIota N q)) := by
       rw [Finset.disjoint_left]
@@ -335,12 +329,9 @@ theorem candidateQueriesFreshAndSupported : ∀ {N q : ℕ} (C₁ r_star m : ℕ
       rcases Finset.mem_image.mp hi₂ with ⟨_, _, h⟩
       cases h
     dsimp [candQCand]
-    rw [Finset.prod_union hdisj_sum,
-      Finset.prod_image (fun _ _ _ _ h => Sum.inr.inj h),
-      Finset.prod_singleton,
-      Finset.prod_image (fun _ _ _ _ h => Sum.inl.inj h),
-      Finset.prod_union (hPhi_disj w),
-      Finset.prod_image (fun _ _ _ _ h => hPhi1_inj h),
+    rw [Finset.prod_union hdisj_sum, Finset.prod_image (fun _ _ _ _ h => Sum.inr.inj h),
+      Finset.prod_singleton, Finset.prod_image (fun _ _ _ _ h => Sum.inl.inj h),
+      Finset.prod_union (hPhi_disj w), Finset.prod_image (fun _ _ _ _ h => hPhi1_inj h),
       Finset.prod_image (hPhi2_injOn w)]
     simp [S, pow_add]
 
@@ -762,59 +753,39 @@ private lemma witnessMoments_h_s_term :
           (mul_le_mul_of_nonneg_left hs_bin (by positivity)) hC_nn
 
 theorem witness_list_step_query_sum_bound (C₁ : ℕ) (hC₁ : 3 ≤ C₁) (r_star : ℕ) (hr : 1000 * C₁ <
-    r_star)
-    (hσ_pos : 0 < cspSigmaEdge C₁ r_star)
-    (hσ_up : cspSigmaEdge C₁ r_star * (r_star : ℝ) / 2 ≤
-      (10001 / 10000 : ℝ) * (cspBeta0 C₁ : ℝ))
-    (h_binom_edge : ∀ s : ℕ,
-      ((2 ^ cspL C₁ * r_star).choose s : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ s *
-        (cspPEdge C₁ r_star) ^ (s * (2 ^ cspL C₁ * r_star - 1)) ≤
-        (2 : ℝ) ^ (2 * (r_star : ℝ) - (cspGamma0 C₁ : ℝ) * (s : ℝ)))
-    (hp_keep_pos : 0 < cspPKeep C₁ r_star)
-    (hp_keep_up : cspPKeep C₁ r_star ≤
-      (2 : ℝ) ^ (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)))
-    (a b : Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁))
-    (hd_ab : dHam a b ≤ C₁ * r_star) :
-    ∃ (M_wit : (m : ℕ) → (Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁))) →
-        (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) →
-        Finset (candWitType (2 ^ cspL C₁ * r_star) C₁))
-      (Q_cand : (m : ℕ) → (Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁))) →
-        (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) →
-        candWitType (2 ^ cspL C₁ * r_star) C₁ →
-        Finset (cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁))),
-      (∀ m < cspKMom C₁, ∀ z_prev : Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)),
-        (∀ t : Fin m, z_prev t ∈ cspPoolCand C₁ r_star a b) →
-        ∀ x ∈ cspPoolCand C₁ r_star a b \ Finset.univ.image z_prev,
-        ∀ w ∈ M_wit m z_prev x,
-          Q_cand m z_prev x w ⊆
-            cspUCand a b (m + 1) (Fin.snoc z_prev x) \ cspUCand a b m z_prev) ∧
-      (∀ (ω : cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁) → Bool) (m : ℕ), m < cspKMom C₁ →
-        ∀ z_prev : Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)),
-        (∀ t : Fin m, z_prev t ∈ cspPoolCand C₁ r_star a b) →
-        ∀ x ∈ cspPoolCand C₁ r_star a b \ Finset.univ.image z_prev,
-          ω (Sum.inr x) = true →
-          x ∈ bicliqueWitnessList (symROf ω) C₁ r_star a b →
-          ∃ w ∈ M_wit m z_prev x, ∀ i ∈ Q_cand m z_prev x w, ω i = true) ∧
-      (∀ m < cspKMom C₁, ∀ z_prev : Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)),
-        (∀ t : Fin m, z_prev t ∈ cspPoolCand C₁ r_star a b) →
-        ∑ x ∈ cspPoolCand C₁ r_star a b \ Finset.univ.image z_prev,
-          ∑ w ∈ M_wit m z_prev x, (∏ i ∈ Q_cand m z_prev x w, cspPIota C₁ r_star i) ≤
-            (2 : ℝ) ^ (- (72 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ))) :=
+    r_star) (hσ_pos : 0 < cspSigmaEdge C₁ r_star) (hσ_up : cspSigmaEdge C₁ r_star * (r_star : ℝ) /
+    2 ≤ (10001 / 10000 : ℝ) * (cspBeta0 C₁ : ℝ)) (h_binom_edge : ∀ s : ℕ, ((2 ^ cspL C₁ *
+    r_star).choose s : ℝ) * ((cspQ C₁ - 1 : ℕ) : ℝ) ^ s * (cspPEdge C₁ r_star) ^ (s * (2 ^ cspL C₁
+    * r_star - 1)) ≤ (2 : ℝ) ^ (2 * (r_star : ℝ) - (cspGamma0 C₁ : ℝ) * (s : ℝ))) (hp_keep_pos : 0
+    < cspPKeep C₁ r_star) (hp_keep_up : cspPKeep C₁ r_star ≤ (2 : ℝ) ^ (- (747 / 1000 : ℝ) *
+    (cspLam0 C₁ : ℝ) * (r_star : ℝ))) (a b : Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) (hd_ab :
+    dHam a b ≤ C₁ * r_star) : ∃ (M_wit : (m : ℕ) → (Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin
+    (cspQ C₁))) → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) → Finset (candWitType (2 ^ cspL C₁
+    * r_star) C₁)) (Q_cand : (m : ℕ) → (Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁))) →
+    (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) → candWitType (2 ^ cspL C₁ * r_star) C₁ → Finset
+    (cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁))), (∀ m < cspKMom C₁, ∀ z_prev : Fin m → (Fin (2 ^
+    cspL C₁ * r_star) → Fin (cspQ C₁)), (∀ t : Fin m, z_prev t ∈ cspPoolCand C₁ r_star a b) → ∀ x
+    ∈ cspPoolCand C₁ r_star a b \ Finset.univ.image z_prev, ∀ w ∈ M_wit m z_prev x, Q_cand m
+    z_prev x w ⊆ cspUCand a b (m + 1) (Fin.snoc z_prev x) \ cspUCand a b m z_prev) ∧ (∀ (ω :
+    cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁) → Bool) (m : ℕ), m < cspKMom C₁ → ∀ z_prev : Fin m →
+    (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)), (∀ t : Fin m, z_prev t ∈ cspPoolCand C₁ r_star a
+    b) → ∀ x ∈ cspPoolCand C₁ r_star a b \ Finset.univ.image z_prev, ω (Sum.inr x) = true → x ∈
+    bicliqueWitnessList (symROf ω) C₁ r_star a b → ∃ w ∈ M_wit m z_prev x, ∀ i ∈ Q_cand m z_prev x
+    w, ω i = true) ∧ (∀ m < cspKMom C₁, ∀ z_prev : Fin m → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ
+    C₁)), (∀ t : Fin m, z_prev t ∈ cspPoolCand C₁ r_star a b) → ∑ x ∈ cspPoolCand C₁ r_star a b \
+    Finset.univ.image z_prev, ∑ w ∈ M_wit m z_prev x, (∏ i ∈ Q_cand m z_prev x w, cspPIota C₁
+    r_star i) ≤ (2 : ℝ) ^ (- (72 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ))) :=
 by
-  have h_s5_poly : ∀ (N q : ℕ) (σ p_keep : ℝ),
-      0 < σ →
+  have h_s5_poly : ∀ (N q : ℕ) (σ p_keep : ℝ), 0 < σ →
       σ * (r_star : ℝ) / 2 ≤ (10001 / 10000 : ℝ) * (cspBeta0 C₁ : ℝ) →
-      (∀ s : ℕ,
-        (N.choose s : ℝ) * ((q - 1 : ℕ) : ℝ) ^ s * ((2 : ℝ) ^ (- σ)) ^ (s * (N - 1)) ≤
+      (∀ s : ℕ, (N.choose s : ℝ) * ((q - 1 : ℕ) : ℝ) ^ s * ((2 : ℝ) ^ (- σ)) ^ (s * (N - 1)) ≤
           (2 : ℝ) ^ (2 * (r_star : ℝ) - (cspGamma0 C₁ : ℝ) * (s : ℝ))) →
-      0 < p_keep →
-      p_keep ≤ (2 : ℝ) ^ (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) →
+      0 < p_keep → p_keep ≤ (2 : ℝ) ^ (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) →
       ∀ (a₀ b₀ : Fin N → Fin q), dHam a₀ b₀ ≤ C₁ * r_star →
       ∀ m < cspKMom C₁, ∀ z_prev : Fin m → (Fin N → Fin q),
         (∀ t : Fin m, z_prev t ∈ cspPoolCand C₁ r_star a₀ b₀) →
         ∑ x ∈ cspPoolCand C₁ r_star a₀ b₀ \ Finset.univ.image z_prev,
-          ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x,
-            (∏ i ∈ candQCand C₁ a₀ b₀ m z_prev x w,
+          ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x, (∏ i ∈ candQCand C₁ a₀ b₀ m z_prev x w,
               Sum.elim (fun _ => (2 : ℝ) ^ (- σ)) (fun _ => p_keep) i) ≤
           (2 : ℝ) ^ (- (72 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) := by
     clear hσ_pos hσ_up h_binom_edge hp_keep_pos hp_keep_up hd_ab a b
@@ -834,8 +805,7 @@ by
           hp_keep_pos_loc a₀ b₀ m z_prev hlam_ge hbeta_eq
     let C_fixed : ℝ := (2 : ℝ) ^ (3 * (r_star : ℝ)) * p_keep
     have hC_nn : 0 ≤ C_fixed := by positivity
-    have h_x_bound : ∀ x ∈ P_rem,
-        ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x,
+    have h_x_bound : ∀ x ∈ P_rem, ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x,
           (∏ i ∈ candQCand C₁ a₀ b₀ m z_prev x w,
             Sum.elim (fun _ => p_edge) (fun _ => p_keep) i) ≤
         (p_edge ^ ((candMFresh a₀ b₀ m z_prev x).card * (N - 1)) *
@@ -848,21 +818,18 @@ by
         (candMWit_card_and_quad C₁ r_star m hC₁ hr a₀ b₀ z_prev x hx_pool.2.2.1 hx_pool.2.2.2).1
       let s := (candMFresh a₀ b₀ m z_prev x).card
       calc
-        ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x, _
-          ≤ ∑ _w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x,
+        ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x, _ ≤ ∑ _w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x,
               (p_keep * p_edge ^ (s * (N - 1)) *
                 (2 : ℝ) ^ ((346 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (s : ℝ))) :=
             Finset.sum_le_sum (fun w hw => h_xw_bound x hx w hw)
-        _ = ((candMWit C₁ r_star a₀ b₀ m z_prev x).card : ℝ) *
-              (p_keep * p_edge ^ (s * (N - 1)) *
+        _ = ((candMWit C₁ r_star a₀ b₀ m z_prev x).card : ℝ) * (p_keep * p_edge ^ (s * (N - 1)) *
                 (2 : ℝ) ^ ((346 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (s : ℝ))) := by
             rw [Finset.sum_const, nsmul_eq_mul]
         _ ≤ (2 : ℝ) ^ (3 * (r_star : ℝ) + (1 / 10 : ℝ) * (cspLam0 C₁ : ℝ) * (s : ℝ)) *
               (p_keep * p_edge ^ (s * (N - 1)) *
                 (2 : ℝ) ^ ((346 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (s : ℝ))) :=
             mul_le_mul_of_nonneg_right h_wcard_r (by positivity)
-        _ = (p_edge ^ (s * (N - 1)) *
-              ((2 : ℝ) ^ ((1 / 10 : ℝ) * (cspLam0 C₁ : ℝ) * (s : ℝ)) *
+        _ = (p_edge ^ (s * (N - 1)) * ((2 : ℝ) ^ ((1 / 10 : ℝ) * (cspLam0 C₁ : ℝ) * (s : ℝ)) *
                 (2 : ℝ) ^ ((346 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (s : ℝ)))) * C_fixed := by
             rw [Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
             dsimp [C_fixed]
@@ -905,15 +872,12 @@ by
     have hRs_card : (R_s.card : ℝ) ≤ (2 : ℝ) ^ (2 * (r_star : ℝ)) := by
       simpa [R_s] using h_range_r
     have h_tot_1 : ∑ x ∈ P_rem, ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x,
-        (∏ i ∈ candQCand C₁ a₀ b₀ m z_prev x w,
-          Sum.elim (fun _ => p_edge) (fun _ => p_keep) i) ≤
-        (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-          ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
+        (∏ i ∈ candQCand C₁ a₀ b₀ m z_prev x w, Sum.elim (fun _ => p_edge) (fun _ => p_keep) i) ≤
+        (2 : ℝ) ^ (2 * (r_star : ℝ)) * ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
             (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
             (2 : ℝ) ^ (2 * (r_star : ℝ)) * C_fixed) := by
       calc
-        ∑ x ∈ P_rem, ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x, _
-          ≤ ∑ x ∈ P_rem,
+        ∑ x ∈ P_rem, ∑ w ∈ candMWit C₁ r_star a₀ b₀ m z_prev x, _ ≤ ∑ x ∈ P_rem,
               ((p_edge ^ ((candMFresh a₀ b₀ m z_prev x).card * (N - 1)) *
                 (2 : ℝ) ^ ((356 / 100 : ℝ) * (cspLam0 C₁ : ℝ) *
                   ((candMFresh a₀ b₀ m z_prev x).card : ℝ))) * C_fixed) :=
@@ -924,58 +888,46 @@ by
                   ((candMFresh a₀ b₀ m z_prev x).card : ℝ))) * C_fixed) := by
             conv_lhs => rw [hP_bi]
             exact Finset.sum_biUnion hP_disj
-        _ ≤ ∑ _s ∈ R_s,
-              ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
+        _ ≤ ∑ _s ∈ R_s, ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
                 (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
                 (2 : ℝ) ^ (2 * (r_star : ℝ)) * C_fixed) :=
             Finset.sum_le_sum h_s_term
-        _ = (R_s.card : ℝ) *
-              ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
+        _ = (R_s.card : ℝ) * ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
                 (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
                 (2 : ℝ) ^ (2 * (r_star : ℝ)) * C_fixed) := by
             rw [Finset.sum_const, nsmul_eq_mul]
-        _ ≤ (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-              ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
+        _ ≤ (2 : ℝ) ^ (2 * (r_star : ℝ)) * ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
                 (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
                 (2 : ℝ) ^ (2 * (r_star : ℝ)) * C_fixed) :=
             mul_le_mul_of_nonneg_right hRs_card (by positivity)
-    have hC_up : C_fixed ≤
-        (2 : ℝ) ^ (3 * (r_star : ℝ)) *
+    have hC_up : C_fixed ≤ (2 : ℝ) ^ (3 * (r_star : ℝ)) *
           (2 : ℝ) ^ (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) := by
       dsimp [C_fixed]
       exact mul_le_mul_of_nonneg_left hp_keep_up_loc (by positivity)
-    have h_tot_2 : (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-          ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
+    have h_tot_2 : (2 : ℝ) ^ (2 * (r_star : ℝ)) * ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
             (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
             (2 : ℝ) ^ (2 * (r_star : ℝ)) * C_fixed) ≤
         (2 : ℝ) ^ (2 * (r_star : ℝ) + 2 * (r_star : ℝ) +
-          (1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) + 2 * (r_star : ℝ) +
-          3 * (r_star : ℝ) +
+          (1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) + 2 * (r_star : ℝ) + 3 * (r_star : ℝ) +
           (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ))) := by
       calc
-        (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-            ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
+        (2 : ℝ) ^ (2 * (r_star : ℝ)) * ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
               (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
               (2 : ℝ) ^ (2 * (r_star : ℝ)) * C_fixed)
-          ≤ (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-              ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
+          ≤ (2 : ℝ) ^ (2 * (r_star : ℝ)) * ((2 : ℝ) ^ (2 * (r_star : ℝ)) *
                 (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
-                (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-                ((2 : ℝ) ^ (3 * (r_star : ℝ)) *
+                (2 : ℝ) ^ (2 * (r_star : ℝ)) * ((2 : ℝ) ^ (3 * (r_star : ℝ)) *
                   (2 : ℝ) ^ (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)))) :=
             mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_left hC_up (by positivity)) (by positivity)
-        _ = (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-              (2 : ℝ) ^ (2 * (r_star : ℝ)) *
+        _ = (2 : ℝ) ^ (2 * (r_star : ℝ)) * (2 : ℝ) ^ (2 * (r_star : ℝ)) *
               (2 : ℝ) ^ ((1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
-              (2 : ℝ) ^ (2 * (r_star : ℝ)) *
-              (2 : ℝ) ^ (3 * (r_star : ℝ)) *
+              (2 : ℝ) ^ (2 * (r_star : ℝ)) * (2 : ℝ) ^ (3 * (r_star : ℝ)) *
               (2 : ℝ) ^ (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) := by ring
         _ = _ := by
             repeat rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
     have h_exp_le : 2 * (r_star : ℝ) + 2 * (r_star : ℝ) +
-        (1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) + 2 * (r_star : ℝ) +
-        3 * (r_star : ℝ) +
+        (1 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) + 2 * (r_star : ℝ) + 3 * (r_star : ℝ) +
         (- (747 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) ≤
         - (72 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) := by
       have hlam_r : (3000 : ℝ) ≤ (cspLam0 C₁ : ℝ) := by exact_mod_cast hlam_ge
@@ -991,8 +943,7 @@ by
     exact (candidateQueriesFreshAndSupported C₁ r_star m hC₁ hr a b z_prev x hx).2.2.1 ω hω hClean
   · unfold cspPEdge at h_binom_edge
     unfold cspPIota cspPEdge
-    exact h_s5_poly (2 ^ cspL C₁ * r_star) (cspQ C₁)
-      (cspSigmaEdge C₁ r_star) (cspPKeep C₁ r_star)
+    exact h_s5_poly (2 ^ cspL C₁ * r_star) (cspQ C₁) (cspSigmaEdge C₁ r_star) (cspPKeep C₁ r_star)
       hσ_pos hσ_up h_binom_edge hp_keep_pos hp_keep_up a b hd_ab
 
 end Helpers
