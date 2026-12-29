@@ -63,6 +63,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    from yaml import YAMLError
+
+    from lean_pool.registry import combine
+except ImportError:  # The Lake cache workflow plans without the Python tooling.
+    combine = None
+
 # Shards also validate their projects, so a whole-pool run is bounded by its
 # slowest shard. Beyond this the costliest project fills a shard alone and
 # more shards stop helping (MovingSofa, about 350 CPU-minutes cold, when this
@@ -101,7 +108,6 @@ NON_INPUTS = re.compile(
 )
 PROJECT_CONTENT = re.compile(r"LeanPool/(?!projects/)([A-Za-z]\w*)(?:\.lean|/.+)")
 PROJECT_CARD = re.compile(r"LeanPool/projects/[^/]+\.yaml")
-CARD_PROJECT = re.compile(r"^entry_module: LeanPool\.(\w+)", re.MULTILINE)
 # The keywords are optional because a long module name may follow them on a line
 # of its own. A line of prose that starts with a module only adds that project.
 POOL_IMPORT = (
@@ -363,13 +369,28 @@ def project_imports() -> dict[str, set[str]]:
     return imports
 
 
+def card_project(card: Path) -> str | None:
+    """The project that a card registers, as the challenge check reads it.
+
+    None when the card cannot be read, so that the whole pool is checked. Its
+    text alone does not tell: a quoted description may contain any line.
+    """
+    if combine is None:
+        return None
+    try:
+        (project,) = combine({card.name: card.read_text()})["projects"]
+        return project["entry_module"].split(".")[1]
+    except (YAMLError, ValueError, KeyError, AttributeError, IndexError) as error:
+        print(f"warning: ignoring card {card}: {error!r}", file=sys.stderr)
+        return None
+
+
 def touched_project(path: str) -> str | None:
     """The project that a changed source, metadata file or card belongs to."""
     if match := PROJECT_CONTENT.fullmatch(path):
         return match[1]
     if PROJECT_CARD.fullmatch(path) and Path(path).is_file():
-        match = CARD_PROJECT.search(Path(path).read_text())
-        return match[1] if match else None
+        return card_project(Path(path))
     return None
 
 

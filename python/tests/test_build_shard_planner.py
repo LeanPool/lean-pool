@@ -341,6 +341,55 @@ def test_affected_projects_are_the_changed_ones_and_their_importers(
 
 
 @pytest.mark.parametrize(
+    ("card", "affected"),
+    [
+        # The line inside the description is text, and the checks ignore it.
+        (
+            'slug: other\ndescription: "Text\nentry_module: LeanPool.Base\n"\n'
+            "entry_module: LeanPool.Other\n",
+            {"Other"},
+        ),
+        (
+            'slug: other\ndescription: "Text\nentry_module: LeanPool.Base\n"\n'
+            '"entry\\x5fmodule": LeanPool.Other.Imports\n',
+            {"Other"},
+        ),
+        # Without one clear owner, the whole pool is checked.
+        ("slug: other\n", set()),
+        ("slug: other\nentry_module: LeanPool\n", set()),
+        ("slug: other\nentry_module: [LeanPool.Other]\n", set()),
+        ("slug: base\nentry_module: LeanPool.Other\n", set()),
+        (
+            "slug: other\nentry_module: LeanPool.Other\nentry_module: LeanPool.Base\n",
+            set(),
+        ),
+        ('slug: other\nentry_module: "LeanPool.Other\n', set()),
+        ("- entry_module: LeanPool.Other\n", set()),
+        ("", set()),
+    ],
+)
+def test_card_belongs_to_the_project_its_parsed_fields_name(
+    small_pool: Path, card: str, affected: set[str]
+) -> None:
+    """The planner and the scoped checks agree on which project a card is for."""
+    path = "LeanPool/projects/other.yaml"
+    (small_pool / path).write_text(card)
+    sources = PLANNER["unit_sources"]()
+    assert PLANNER["affected_projects"]([path], sources) == affected
+
+
+def test_card_change_checks_the_whole_pool_without_a_yaml_parser(
+    small_pool: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Plain Python can still plan; it only cannot narrow a card change."""
+    monkeypatch.setitem(PLANNER["card_project"].__globals__, "combine", None)
+    sources = PLANNER["unit_sources"]()
+    affected = PLANNER["affected_projects"]
+    assert affected(["LeanPool/projects/other.yaml"], sources) == set()
+    assert affected(["LeanPool/Other/Main.lean"], sources) == {"Other"}
+
+
+@pytest.mark.parametrize(
     ("environment", "mode"),
     [
         ({"EVENT_NAME": "pull_request"}, "projects"),
@@ -565,11 +614,12 @@ def test_every_module_the_lean_workflow_runs_is_an_input() -> None:
     python = PLANNER["lean_job_python"]()
     workflow = (ROOT / PLANNER["LEAN_WORKFLOW"]).read_text()
     commands = set(re.findall(r"-m lean_pool\.(\w+)", workflow))
-    assert {"quality", "challenges", "ci_cache"} <= commands
+    assert {"validation_cache", "challenges", "ci_cache"} <= commands
     for name in commands:
         assert f"python/lean_pool/{name}.py" in python
     # Reached only through imports, at the top of a file and inside a function.
     assert "python/lean_pool/registry.py" in python
+    assert "python/lean_pool/quality.py" in python
     assert "python/lean_pool/exposition/source_text.py" in python
 
 

@@ -240,7 +240,8 @@ jobs:
           if [ -z "$CACHE_MATCHED" ]; then cold=true; fi
           plan=$(CHANGED_FILES_PATH="$changed_files" DIFF_AVAILABLE="$diff_available" \
                  COLD="$cold" FORCE_FULL="$FORCE_FULL" MINIMAL_BUILD="$minimal_build" \
-                 python3 scripts/ci/plan-build-shards.py)
+                 PYTHONPATH=python uv run --project python --locked \
+                 python scripts/ci/plan-build-shards.py)
           planned_mode=$(echo "$plan" | python3 -c 'import json,sys; print(json.load(sys.stdin)["mode"])')
           # Main cannot read merge-queue caches, so after a toolchain bump it
           # would rebuild the whole pool again; restore the queue's build instead.
