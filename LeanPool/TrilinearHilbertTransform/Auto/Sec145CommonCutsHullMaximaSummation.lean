@@ -1137,7 +1137,8 @@ theorem update_fin_fin {μ : Measure ℝ} {f : Fin 4 → ℝ → ℂ} (hf : ∀ 
 theorem sum_eLpNorm_ne_top {μ : Measure ℝ} {α : Type*} (s : Finset α) (c : α → ℂ)
     (g : α → ℝ → ℂ) (hg : ∀ i, eLpNorm (g i) 2 μ ≠ ⊤) :
     eLpNorm (fun z => ∑ i ∈ s, c i * g i z) 2 μ ≠ ⊤ :=
-  (memLp_finsetSum s fun i _ => MemLp.const_mul (Ne.lt_top (hg i)) _).eLpNorm_ne_top
+  (memLp_finsetSum s fun i _ => MemLp.const_mul
+    ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (Ne.lt_top (hg i))) _).eLpNorm_ne_top
 
 omit [DecidableEq ι] [DecidableEq κ] [DecidableEq ν] in
 /-- Interchanging three outer sums with four inner sums. -/
@@ -1196,7 +1197,7 @@ theorem form_sign_avg3 {κ' : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w�
     have! hXbm : Measurable Xb := Finset.measurable_sum _ fun j _ => measurable_const.mul (hwm j)
     have! hXaf : eLpNorm Xa 2 μ ≠ ⊤ := by
       have : MemLp Xa 2 μ := memLp_finsetSum s fun i _ => memLp_finsetSum u fun p _ =>
-        MemLp.const_mul (Ne.lt_top (hxf i p)) _
+        MemLp.const_mul ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (Ne.lt_top (hxf i p))) _
       exact this.eLpNorm_ne_top
     have! hXbf : eLpNorm Xb 2 μ ≠ ⊤ := sum_eLpNorm_ne_top t _ w hwf
     -- slot `c`

@@ -1724,7 +1724,7 @@ theorem ae_memLp (P : Measure Ω) [IsProbabilityMeasure P] {C4 : ℝ}
     exact (((D.z_meas j).eNorm.pow_const _).lintegral_prod_right').pow_const _
   have hm := hm0.pow_const (4 : ℝ)
   filter_upwards [ae_lt_top hm hlt.ne] with σ hσ
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
   change eLpNorm (D.z j σ) 2 volume < ⊤
   by_contra hc
   rw [not_lt, top_le_iff] at hc
@@ -1904,7 +1904,7 @@ theorem fast_bessel_enorm {F : FastCircle → ℂ} (hF : Measurable F) (s : Fins
       ∫⁻ t, ‖F t‖ₑ ^ (2 : ℝ) ∂fastHaar := by
   by_cases hfin : ∫⁻ t, ‖F t‖ₑ ^ (2 : ℝ) ∂fastHaar < ⊤
   · have hL : MemLp F 2 fastHaar := by
-      rw [memLp_iff, eLpNorm_two_eq hF.aestronglyMeasurable]
+      rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_two_eq hF.aestronglyMeasurable]
       exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin.ne
     exact fast_bessel_fn hL s
   · rw [not_lt, top_le_iff] at hfin
@@ -4782,7 +4782,7 @@ theorem ae_memLp_root (hL : T.LeafBound z) (P : Measure Ω) [IsProbabilityMeasur
     rw [this]
     exact (((hzσ j).eNorm.pow_const _).lintegral_prod_right').pow_const _
   filter_upwards [ae_lt_top (hm0.pow_const (4 : ℝ)) hlt.ne] with σ hσ
-  rw [memLp_iff, eLpNorm_indicator_eq_eLpNorm_restrict
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_indicator_eq_eLpNorm_restrict
     (dyadicGridCell_measurable G _ _).nullMeasurableSet]
   by_contra hc
   rw [not_lt, top_le_iff] at hc

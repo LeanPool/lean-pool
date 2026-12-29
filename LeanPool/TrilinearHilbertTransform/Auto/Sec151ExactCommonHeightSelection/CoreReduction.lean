@@ -122,6 +122,35 @@ private theorem core_reduction_hrv : CoreReductionHrvStatement := by
     hb y (norm_nonneg _) (by nlinarith only [sq_nonneg x, hxy])⟩
 -- the retained sizes
 
+open Classical in
+/-- A cap on the overlap sums of the squared normalized side sizes bounds every single side on the
+capped cells. -/
+private theorem core_reduction_hsv (T : fp.SideLeafM) {S₁ : Finset (ℤ × ℤ)}
+    {gs : ℤ × ℤ → Finset bf.Grp} {Tc : ℝ}
+    (hcap : ∀ x, ∑ I ∈ S₁.filter (fun I => x ∈ dyadicGridCell A.G I.1 I.2),
+      ∑ G ∈ gs I, T.s2 G I ≤ Tc) :
+    ∀ I ∈ S₁, ∀ G ∈ gs I, ∀ l,
+      ‖T.sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) := by
+  intro I hI G hG l
+  have hr := dyadicGridLength_pos A.G I.1
+  have hIx := dyadicGridCell_left_mem A.G I.1 I.2
+  have h1 : T.ns l G I ^ 2 ≤ Tc := by
+    refine le_trans ?_ (hcap (dyadicGridLeft A.G I.1 I.2))
+    refine le_trans ?_ (Finset.single_le_sum (f := fun I => ∑ G ∈ gs I, T.s2 G I)
+      (fun J _ => Finset.sum_nonneg fun G _ => T.s2_nonneg G J)
+      (Finset.mem_filter.mpr ⟨hI, hIx⟩))
+    refine le_trans ?_ (Finset.single_le_sum (f := fun G => T.s2 G I)
+      (fun G _ => T.s2_nonneg G I) hG)
+    exact Finset.single_le_sum (f := fun l => T.ns l G I ^ 2) (fun l _ => sq_nonneg _)
+      (Finset.mem_univ l)
+  have h2 : T.ns l G I ≤ Real.sqrt Tc := by
+    rw [← Real.sqrt_sq (T.ns_nonneg l G I)]
+    exact Real.sqrt_le_sqrt h1
+  have h3 : ‖T.sv l G I‖ = T.ns l G I * Real.sqrt (dyadicGridLength A.G I.1) := by
+    unfold SideLeafM.ns
+    rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr hr).ne']
+  rw [h3]
+  exact mul_le_mul_of_nonneg_right h2 (Real.sqrt_nonneg _)
 
 open Classical in
 /-- Blueprint line 2461, the reduction of the core terms on the side states. Take the cut family
@@ -243,28 +272,8 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
   have hS₁ : S₁ ⊆ S := Finset.filter_subset _ _
   -- the sides on retained cells (the side cap)
   have hsv : ∀ I ∈ S₁, ∀ G ∈ gs I, ∀ l,
-      ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) := by
-    intro I hI G hG l
-    have hr := dyadicGridLength_pos A.G I.1
-    have hIx := dyadicGridCell_left_mem A.G I.1 I.2
-    have h1 : (D.toLeafQ qG).ns l G I ^ 2 ≤ Tc := by
-      refine le_trans ?_ (hcap (dyadicGridLeft A.G I.1 I.2))
-      refine le_trans ?_ (Finset.single_le_sum (f := fun I => ∑ G ∈ gs I, (D.toLeafQ qG).s2 G I)
-        (fun J _ => Finset.sum_nonneg fun G _ => (D.toLeafQ qG).s2_nonneg G J)
-        (Finset.mem_filter.mpr ⟨hI, hIx⟩))
-      refine le_trans ?_ (Finset.single_le_sum (f := fun G => (D.toLeafQ qG).s2 G I)
-        (fun G _ => (D.toLeafQ qG).s2_nonneg G I) hG)
-      exact Finset.single_le_sum (f := fun l => (D.toLeafQ qG).ns l G I ^ 2) (fun l _ => sq_nonneg
-        _) (Finset.mem_univ l)
-    have h2 : (D.toLeafQ qG).ns l G I ≤ Real.sqrt Tc := by
-      rw [← Real.sqrt_sq ((D.toLeafQ qG).ns_nonneg l G I)]
-      exact Real.sqrt_le_sqrt h1
-    have h3 : ‖(D.toLeafQ qG).sv l G I‖ = (D.toLeafQ qG).ns l G I * Real.sqrt (dyadicGridLength A.G
-        I.1) := by
-      unfold SideLeafM.ns
-      rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr hr).ne']
-    rw [h3]
-    exact mul_le_mul_of_nonneg_right h2 (Real.sqrt_nonneg _)
+      ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) :=
+    core_reduction_hsv (D.toLeafQ qG) hcap
   -- the rolling and linear sides on retained cells (the second cut)
   have hrv : ∀ I ∈ S₂, ∀ G ∈ gs I, ∀ l, D.u ≠ some l →
       ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)

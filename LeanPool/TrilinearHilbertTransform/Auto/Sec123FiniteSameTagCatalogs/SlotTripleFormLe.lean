@@ -2080,7 +2080,8 @@ theorem normalized_sq_le_one {a₀ r : ℝ} (hr : 0 < r) {g : ℝ → ℂ}
     (hg : eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≤ 1) :
     MemLp g 2 (normalizedIntervalMeasure a₀ r) ∧
       r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖g x‖ ^ 2 ≤ 1 := by
-  have hm : MemLp g 2 (normalizedIntervalMeasure a₀ r) := lt_of_le_of_lt hg ENNReal.one_lt_top
+  have hm : MemLp g 2 (normalizedIntervalMeasure a₀ r) :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_of_le_of_lt hg ENNReal.one_lt_top)
   refine ⟨hm, ?_⟩
   have h := eLpNorm_normalized_toReal_sq hr hm
   rw [setIntegral_congr_set Ico_ae_eq_Icc] at h

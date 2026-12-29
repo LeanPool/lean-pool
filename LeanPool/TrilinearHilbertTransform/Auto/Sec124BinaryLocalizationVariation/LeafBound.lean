@@ -92,8 +92,44 @@ private theorem leaf_bound_hball : LeafBoundHballStatement := by
       rw [hr] at hp
       exact hp)
   exact h
--- the leaf error
 
+/-- The old-source residual on one slot: after the layers `ls'`, the average over the cumulative
+masks of level `kk - 1` leaves a residual which passes the tests of the rank of that level. -/
+private theorem leaf_bound_old_resid (cat : Fin 4 → List (CatCol bf.Vtx)) {I : ℤ × ℤ}
+    (hI : I ∈ A.cells) (x : Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {τ : ℕ → ℝ}
+    (hpass : ∀ l (w : fp.TestName I Unit), (fp.testOf l I (fun _ => x l) w).Pass A.G
+      (bf.origCols l) I A.csrc A.Hsrc bf.vtag (A.w I) (τ (fp.testOf l I (fun _ => x l) w).r)
+      fp.mH (cat l))
+    (g : Fin 4) (ls' : List (ℕ × Bool)) (hls' : ∀ e ∈ ls', e.1 ≤ fp.Lc)
+    (hlen' : ls'.length ≤ fp.mH) {kk : ℕ} (hk1 : 1 ≤ kk) (hkL : kk ≤ fp.Lc) :
+    ResidOK A.G I A.csrc A.Hsrc bf.vtag (A.w I) g
+      (fun y => ∀ p : Fin fp.P, fp.cmask I (kk - 1) (p + 1) y)
+      (layerOp (fun m => fp.cumFilt g (cat g) I m) ls' (x g) -
+        opAvg (fun p : Fin fp.P => mainProj A.G fp.Mc (bf.origCols g) (cat g) I
+          (fp.crank (kk - 1)) (fp.cmask I (kk - 1) (p + 1)))
+          (layerOp (fun m => fp.cumFilt g (cat g) I m) ls' (x g)))
+      (τ (fp.crank (kk - 1)) * cellNorm A.G I (x g)) := by
+  have hcr : 1 ≤ fp.crank (kk - 1) := by unfold crank; omega
+  have hcrL : fp.crank (kk - 1) - 1 < fp.Lc + 5 := by unfold crank; omega
+  exact fp.layer_residOK' (A.adm I hI) g (cat g) (x g) ls' hls' hlen'
+    ⟨fp.crank (kk - 1) - 1, hcrL⟩ (rk := fp.crank (kk - 1)) (by simp only; omega)
+    (fun p => Sum.inl (⟨kk - 1, by omega⟩, ⟨fp.cbase (kk - 1) + p + 1, by
+      have := fp.cbase_le (m := kk - 1) (p := p) p.isLt.le; omega⟩))
+    (fun p y => fp.cmask I (kk - 1) (p + 1) y) (fun p => rfl)
+    (τ := τ (fp.crank (kk - 1))) (fun pc => by
+      have hp := hpass g (fp.layerName I ⟨fp.crank (kk - 1) - 1, hcrL⟩
+        (Sum.inl (⟨kk - 1, by omega⟩, ⟨fp.cbase (kk - 1) + pc.1 + 1, by
+          have := fp.cbase_le (m := kk - 1) (p := pc.1) pc.1.isLt.le; omega⟩))
+        ls' hls' hlen' pc.2)
+      have hr : (fp.testOf g I (fun _ => x g) (fp.layerName I ⟨fp.crank (kk - 1) - 1,
+          hcrL⟩ (Sum.inl (⟨kk - 1, by omega⟩, ⟨fp.cbase (kk - 1) + pc.1 + 1, by
+            have := fp.cbase_le (m := kk - 1) (p := pc.1) pc.1.isLt.le; omega⟩))
+          ls' hls' hlen' pc.2)).r = fp.crank (kk - 1) := by
+        change fp.crank (kk - 1) - 1 + 1 = _; omega
+      rw [hr] at hp
+      exact hp)
+
+-- the leaf error
 
 open Classical in
 /-- Blueprint prop:localize at one active cell and one leaf (lines 1848-1853) on the main columns:
@@ -242,25 +278,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
             hle g e (by rw [hlg]; exact List.mem_append_left _ he)
           have hlen' : ls'.length ≤ fp.mH := by
             have := hlen g; rw [hlg, List.length_append] at this; omega
-          have hcr : 1 ≤ fp.crank (Lf.k - 1) := by unfold crank; omega
-          have hcrL : fp.crank (Lf.k - 1) - 1 < fp.Lc + 5 := by unfold crank; omega
-          have hR := fp.layer_residOK' (A.adm I hI) g (cat g) (x g) ls' hls' hlen'
-            ⟨fp.crank (Lf.k - 1) - 1, hcrL⟩ (rk := fp.crank (Lf.k - 1)) (by simp only; omega)
-            (fun p => Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + p + 1, by
-              have := fp.cbase_le (m := Lf.k - 1) (p := p) p.isLt.le; omega⟩))
-            (fun p y => fp.cmask I (Lf.k - 1) (p + 1) y) (fun p => rfl)
-            (τ := τ (fp.crank (Lf.k - 1))) (fun pc => by
-              have hp := hpass g (fp.layerName I ⟨fp.crank (Lf.k - 1) - 1, hcrL⟩
-                (Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + pc.1 + 1, by
-                  have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.isLt.le; omega⟩))
-                ls' hls' hlen' pc.2)
-              have hr : (fp.testOf g I (fun _ => x g) (fp.layerName I ⟨fp.crank (Lf.k - 1) - 1,
-                  hcrL⟩ (Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + pc.1 + 1, by
-                    have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.isLt.le; omega⟩))
-                  ls' hls' hlen' pc.2)).r = fp.crank (Lf.k - 1) := by
-                change fp.crank (Lf.k - 1) - 1 + 1 = _; omega
-              rw [hr] at hp
-              exact hp)
+          have hR := fp.leaf_bound_old_resid cat hI x hpass g ls' hls' hlen' hk1 hkL
           have hxg : xs g = layerOp (fun m => fp.cumFilt g (cat g) I m) ls' (x g) -
               opAvg (fun p : Fin fp.P => mainProj A.G fp.Mc (bf.origCols g) (cat g) I
                 (fp.crank (Lf.k - 1)) (fp.cmask I (Lf.k - 1) (p + 1)))

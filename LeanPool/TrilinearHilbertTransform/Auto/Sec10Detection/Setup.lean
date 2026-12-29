@@ -2262,7 +2262,7 @@ theorem localProgressionForm_update_sum {κ : LocalKernelClass} {a₀ r : ℝ} (
       have hm : MemLp (fun x => ∑ j ∈ s, c j * φ j x) 2 (normalizedIntervalMeasure a₀ r) :=
         memLp_finsetSum s fun j _ =>
           (MemLp.const_mul (show MemLp (φ j) 2 (normalizedIntervalMeasure a₀ r) from
-            (hφf j).lt_top) (c j))
+            (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hφf j).lt_top) (c j))
       exact hm.eLpNorm_ne_top
     have hci : Measurable (c i • φ i) := (hφ i).const_smul _
     have hcif : eLpNorm (c i • φ i) 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤ := by
@@ -2311,7 +2311,8 @@ theorem fin4_eq_of_distinct : ∀ jR ig kb lc j : Fin 4, jR ≠ ig → jR ≠ kb
 theorem memLp_Ico_of_normalized {a₀ r : ℝ} (hr : 0 < r) {g : ℝ → ℂ}
     (hg : eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤) :
     MemLp g 2 (volume.restrict (Set.Ico a₀ (a₀ + r))) := by
-  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) := hg.lt_top
+  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr hg.lt_top
   refine h.of_measure_le_smul (c := ENNReal.ofReal r) ENNReal.ofReal_ne_top ?_
   rw [normalizedIntervalMeasure, smul_smul, ← ENNReal.ofReal_mul hr.le, mul_inv_cancel₀ hr.ne',
     ENNReal.ofReal_one, one_smul]
@@ -2321,7 +2322,7 @@ theorem sqrt_normalized_le_of_eLpNorm {a₀ r : ℝ} (hr : 0 < r) {g : ℝ → �
     (hC : 0 ≤ C) (hg : eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal C) :
     Real.sqrt (r⁻¹ * ∫ y in Set.Ico a₀ (a₀ + r), ‖g y‖ ^ 2) ≤ C := by
   have hm : MemLp g 2 (normalizedIntervalMeasure a₀ r) :=
-    lt_of_le_of_lt hg ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_of_le_of_lt hg ENNReal.ofReal_lt_top)
   rw [hm.eLpNorm_eq_integral_rpow_norm (by norm_num) (by norm_num)] at hg
   have hX : 0 ≤ ∫ a, ‖g a‖ ^ (2 : ENNReal).toReal ∂normalizedIntervalMeasure a₀ r :=
     integral_nonneg fun _ => by positivity
@@ -2483,7 +2484,8 @@ theorem detection_structured_slot (κ : LocalKernelClass) :
   set! G : ℝ → ℂ := fun x => ∑ i ∈ s, cc i * φ i x with hGdef
   have hGm : Measurable G := Finset.measurable_sum _ fun i _ => measurable_const.mul (hφm i)
   have hGL : MemLp G 2 ν := memLp_finsetSum s fun i _ =>
-    (show MemLp (φ i) 2 ν from (hφf i).lt_top).const_mul (cc i)
+    (show MemLp (φ i) 2 ν from
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hφf i).lt_top).const_mul (cc i)
   -- the almost everywhere decomposition of `g'`
   have hae : g' =ᵐ[ν] G + U + V := by
     rw [hνμ]
@@ -2989,7 +2991,8 @@ theorem exists_large_retained_term {τ : Type*} (cf X : τ → ℂ) (size : τ �
 theorem memLp_Icc_of_normalized {a₀ r : ℝ} (hr : 0 < r) {g : ℝ → ℂ}
     (hg : eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤) :
     MemLp g 2 (volume.restrict (Set.Icc a₀ (a₀ + r))) := by
-  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) := hg.lt_top
+  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr hg.lt_top
   refine h.of_measure_le_smul (c := ENNReal.ofReal r) ENNReal.ofReal_ne_top ?_
   rw [normalizedIntervalMeasure, smul_smul, ← ENNReal.ofReal_mul hr.le, mul_inv_cancel₀ hr.ne',
     ENNReal.ofReal_one, one_smul]
@@ -3017,7 +3020,8 @@ theorem integral_indicator_norm_le_of_eLpNorm {a₀ r : ℝ} (hr : 0 < r) {g : �
   refine ⟨hint.integrable_indicator measurableSet_Icc, ?_⟩
   have hνi : Integrable g ν := by
     refine ⟨hgm.aestronglyMeasurable, ?_⟩
-    have : MemLp g 2 ν := lt_of_le_of_lt hg ENNReal.ofReal_lt_top
+    have : MemLp g 2 ν :=
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_of_le_of_lt hg ENNReal.ofReal_lt_top)
     exact (this.integrable (by norm_num)).2
   have h1 : ∫ y, ‖g y‖ ∂ν ≤ C := by
     have hl : ENNReal.ofReal (∫ y, ‖g y‖ ∂ν) ≤ ENNReal.ofReal C := by

@@ -517,13 +517,13 @@ theorem replaceTuple (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
   have hfaJ : MemLp (f a) 2 (volume.restrict (dyadicGridCell G J.1 J.2)) := by
     have hN : eLpNorm (f a) 2 (normalizedIntervalMeasure (dyadicGridLeft G J.1 J.2)
         (dyadicGridLength G J.1)) ≤ 1 := hSa.f_norm_root
-    exact memLp_restrict_of_normalized hrJ
-      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN))
+    exact memLp_restrict_of_normalized hrJ ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN)))
   have hfbJ : MemLp (f b) 2 (volume.restrict (dyadicGridCell G J.1 J.2)) := by
     have hN : eLpNorm (f b) 2 (normalizedIntervalMeasure (dyadicGridLeft G J.1 J.2)
         (dyadicGridLength G J.1)) ≤ 1 := hSb.f_norm_root
-    exact memLp_restrict_of_normalized hrJ
-      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN))
+    exact memLp_restrict_of_normalized hrJ ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN)))
   have hFaL : MemLp Fa 2 volume :=
     (memLp_indicator_iff_restrict (dyadicGridCell_measurable _ _ _).nullMeasurableSet).mpr hfaJ
   have hFbL : MemLp Fb 2 volume :=

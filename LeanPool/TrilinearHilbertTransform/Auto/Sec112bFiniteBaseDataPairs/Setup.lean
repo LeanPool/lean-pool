@@ -392,6 +392,13 @@ namespace TrilinearHT.Auto
 open MeasureTheory Metric
 open scoped FourierTransform ComplexConjugate ENNReal
 
+/-- The one-column compression constant of lem:compression is nonnegative. -/
+theorem compressionOneConst_nonneg {V : Type*} [Fintype V] (D : ColumnTreeData V) :
+    0 ≤ compressionOneConst D := by
+  unfold compressionOneConst
+  exact pow_nonneg (mul_nonneg (by positivity)
+    (Real.log_nonneg (by linarith [D.two_le_budget]))) _
+
 /-- Blueprint prop:base, proof lines 1626-1632, for one low pair: apply the predictor
 approximation on both sides of the delayed replacement of the input in slot `a` (with the
 high system rooted at the pair's joint birth cell `J'`), and lem:delay to each predictor.
@@ -428,10 +435,7 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
   have hEb : 0 ≤ Eb := Real.sqrt_nonneg _
   have hsub : ∀ I ∈ S', dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 :=
     fun I hI => ((PathColumnSystem.below_mem_iff hJ' I).mp (hS' I hI)).2
-  have hcc : 0 ≤ compressionOneConst (P.rooted J') := by
-    unfold compressionOneConst
-    exact pow_nonneg (mul_nonneg (by positivity)
-      (Real.log_nonneg (by linarith [(P.rooted J').two_le_budget]))) _
+  have hcc : 0 ≤ compressionOneConst (P.rooted J') := compressionOneConst_nonneg _
   set Kd := 2 * (compressionOneConst (P.rooted J') + K₀) + 1 with hKd
   have hK₀0 : (0 : ℝ) ≤ K₀ := Nat.cast_nonneg _
   have hKd0 : 0 ≤ Kd := by rw [hKd]; positivity
@@ -768,7 +772,8 @@ theorem localProgressionForm_slots4_expand {κ : LocalKernelClass} {a₀ r : ℝ
     refine ⟨Finset.measurable_sum _ fun l _ => measurable_const.mul (hψ l).1, ?_⟩
     have hm : MemLp (fun y => ∑ l, d l * ψ l y) 2 (normalizedIntervalMeasure a₀ r) :=
       memLp_finsetSum _ fun l _ => (MemLp.const_mul (show MemLp (ψ l) 2
-        (normalizedIntervalMeasure a₀ r) from (hψ l).2.lt_top) (d l))
+        (normalizedIntervalMeasure a₀ r) from
+          (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hψ l).2.lt_top) (d l))
     exact hm.eLpNorm_ne_top
   have hslots : ∀ (u v : ℝ → ℂ), FinL2 a₀ r u → FinL2 a₀ r v →
       ∀ l, FinL2 a₀ r (slots4 a i k za u v zb l) := by

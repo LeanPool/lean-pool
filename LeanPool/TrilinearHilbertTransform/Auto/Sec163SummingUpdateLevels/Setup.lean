@@ -3831,11 +3831,12 @@ theorem tht_main_of_uniform
   have! hfin : ∀ f₁ f₂ f₃ : SchwartzMap ℝ ℂ,
       ENNReal.ofReal C * (eLpNorm f₁ 3 volume * eLpNorm f₂ 3 volume * eLpNorm f₃ 3 volume) ≠ ∞ :=
     fun f₁ f₂ f₃ => ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.mul_ne_top
-      (ENNReal.mul_ne_top (f₁.memLp 3 volume).eLpNorm_ne_top (f₂.memLp 3 volume).eLpNorm_ne_top)
-      (f₃.memLp 3 volume).eLpNorm_ne_top)
+      (ENNReal.mul_ne_top (f₁.memLp 3 three_ne_zero volume).eLpNorm_ne_top
+        (f₂.memLp 3 three_ne_zero volume).eLpNorm_ne_top)
+      (f₃.memLp 3 three_ne_zero volume).eLpNorm_ne_top)
   have! hmem : ∀ f₁ f₂ f₃ : SchwartzMap ℝ ℂ, MemLp (TrilinearHT.T ![⇑f₁, ⇑f₂, ⇑f₃]) 1 volume := by
     intro f₁ f₂ f₃
-    rw [memLp_iff, eLpNorm_one_eq_lintegral_eNorm
+    rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero, eLpNorm_one_eq_lintegral_eNorm
       (T_measurable f₁ f₂ f₃).aestronglyMeasurable]
     exact (hbound f₁ f₂ f₃).trans_lt (lt_top_iff_ne_top.mpr (hfin f₁ f₂ f₃))
   -- the trilinear operator into `L¹`

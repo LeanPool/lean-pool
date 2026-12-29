@@ -1811,7 +1811,8 @@ end BlockData
 theorem memLp_slotLift {δ : ℝ} (hδ : 0 < δ) {f : Fin 4 → ℝ → ℂ} (hf : ∀ j, Measurable (f j))
     (hL : ∀ j, MemLp (f j) 2 volume) (j : Fin 4) (m : ℤ) :
     MemLp (slotLift δ f j m) 2 fastHaar := by
-  rw [memLp_iff, eLpNorm_two_eq (measurable_slotLift hf j m).aestronglyMeasurable,
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_two_eq (measurable_slotLift hf j m).aestronglyMeasurable,
     lintegral_slotLift δ hδ f hf j m 2 (by norm_num)]
   refine ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ENNReal.mul_ne_top (by simp [hδ]) ?_)
   refine ((setLIntegral_le_lintegral _ _).trans_lt ?_).ne

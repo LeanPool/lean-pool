@@ -3667,6 +3667,15 @@ namespace ActiveSetup.BasicFamilies.FamParams
 variable {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
   (fp : bf.FamParams)
 
+/-- The curvature budget `Ξ = D_*^1000` dominates `8 D_*` as soon as `2 ≤ D_*`. -/
+theorem eight_mul_le_pow_thousand {x : ℝ} (hx : 2 ≤ x) : 8 * x ≤ x ^ 1000 := by
+  have! h4 : x ^ 4 ≤ x ^ 1000 := pow_le_pow_right₀ (by linarith) (by norm_num)
+  have! h3 : 8 * x ≤ x ^ 4 := by
+    have : x ^ 4 = x * x ^ 3 := by ring
+    have! h8 : (8 : ℝ) ≤ x ^ 3 := le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hx 3)
+    nlinarith only [hx, h8]
+  linarith
+
 open Classical in
 /-- Blueprint prop:linear-side (`eq:linear-energy`, lines 2080-2118) for one basic role `l` of a
 search leaf, one color `k` with ball level `j ≤ 4` and shared history `ls`: let the mode systems
@@ -3762,16 +3771,8 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx)) (hT : ∀ e ∈ s, 
   have! hΞ : 0 < S.Ξ := pow_pos hDp 1000
   have! hΛ8 : ∀ G, 8 * (Ms G).Λ ≤ S.Ξ := by
     intro G
-    have! h1 : 8 * S.Dstar ≤ S.Dstar ^ 1000 := by
-      have! h4 : S.Dstar ^ 4 ≤ S.Dstar ^ 1000 := pow_le_pow_right₀ hD1 (by norm_num)
-      have! h3 : 8 * S.Dstar ≤ S.Dstar ^ 4 := by
-        have : S.Dstar ^ 4 = S.Dstar * S.Dstar ^ 3 := by ring
-        have! h8 : (8 : ℝ) ≤ S.Dstar ^ 3 :=
-          le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hD 3)
-        nlinarith only [hD, h8]
-      linarith
     have : 8 * (Ms G).Λ ≤ 8 * S.Dstar := by linarith [hΛ G]
-    exact this.trans h1
+    exact this.trans (eight_mul_le_pow_thousand hD)
   have! hQ0 : 0 < S.Q0 := by omega
   have! hbox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Eh 0 := by
     have! hBA : S.Bstar ≤ S.A0 := by

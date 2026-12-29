@@ -1325,6 +1325,18 @@ theorem sqrt_mul_sqrt_le_of_le {x y r : ℝ} (hx : x ≤ r) (hy : y ≤ r) (hr :
 
 section BaseSegments
 
+/-- The replacement error of one side in prop:base is nonnegative. -/
+theorem base_error_nonneg (κ : LocalKernelClass) (Bp D ε : ℝ) (K₀ : ℕ) {c : ℝ} (hc : 0 ≤ c)
+    (hD : 0 ≤ 1 + D) :
+    0 ≤ 2 * Real.exp (-Bp) * (2 * (c + K₀) + 1) +
+      D ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + D) ^ 4) := by
+  have hdel := delayConst_nonneg κ
+  have hK : (0 : ℝ) ≤ K₀ := Nat.cast_nonneg _
+  have hε : 0 ≤ (2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε :=
+    add_nonneg (pow_nonneg (by norm_num) _) (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
+  exact add_nonneg (mul_nonneg (mul_nonneg zero_le_two (Real.exp_pos _).le) (by linarith))
+    (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hdel hε) (pow_nonneg hD _)))
+
 theorem arith_two_terms {c Ea Eb X Y s1 s2 s3 s4 r : ℝ} (hc : 0 ≤ c) (hEa : 0 ≤ Ea)
     (hEb : 0 ≤ Eb) (hX : 0 ≤ X) (hY : 0 ≤ Y) (h1 : s1 * s2 ≤ r) (h2 : s3 * s4 ≤ r) :
     c * (Ea * X) * s1 * s2 + c * (Eb * Y) * s3 * s4 ≤ c * (Ea * X + Eb * Y) * r := by
@@ -1426,14 +1438,12 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
   have hthB := hSb.treeHyp
   have hspecA : ∀ I ∈ Tc, Sa.tree.seg I ∈ Sa.tree.roots ∧ dyadicGridCell G I.1 I.2 ⊆
       dyadicGridCell G (Sa.tree.seg I).1 (Sa.tree.seg I).2 ∧ ∀ L ∈ Sa.tree.roots, dyadicGridCell G
-      I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 → L.1 ≤ (Sa.tree.seg I).1 := fun I hI => by
-    obtain ⟨h1, h2, -, h4⟩ := hthA.seg_spec (hTc I hI).1
-    exact ⟨h1, h2, h4⟩
+      I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 → L.1 ≤ (Sa.tree.seg I).1 := fun I hI =>
+    (hthA.seg_spec (hTc I hI).1).imp_right fun h => ⟨h.1, h.2.2⟩
   have hspecB : ∀ I ∈ Tc, Sb.tree.seg I ∈ Sb.tree.roots ∧ dyadicGridCell G I.1 I.2 ⊆
       dyadicGridCell G (Sb.tree.seg I).1 (Sb.tree.seg I).2 ∧ ∀ L ∈ Sb.tree.roots, dyadicGridCell G
-      I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 → L.1 ≤ (Sb.tree.seg I).1 := fun I hI => by
-    obtain ⟨h1, h2, -, h4⟩ := hthB.seg_spec (hTc I hI).1
-    exact ⟨h1, h2, h4⟩
+      I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 → L.1 ≤ (Sb.tree.seg I).1 := fun I hI =>
+    (hthB.seg_spec (hTc I hI).1).imp_right fun h => ⟨h.1, h.2.2⟩
   set! P := Tc.image (fun I => (Sa.tree.seg I, Sb.tree.seg I)) with hP_def
   have hPmem : ∀ p ∈ P, ∃ I ∈ Tc, (Sa.tree.seg I, Sb.tree.seg I) = p := fun p hp => by
     simpa [hP_def] using hp
@@ -1454,13 +1464,8 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
     · exact AccSetup.coarse_tree hSb (hthB.roots_mem (hroot p).2)
   have hRH : ∀ p : P, kernelHull G J N w (deeperRoot p.val.1 p.val.2) := fun p => by
     obtain ⟨I, hI, he⟩ := hPmem p.val p.property
-    have h1 := (hspecA I hI).2.1
-    have h2 := (hspecB I hI).2.1
-    have hIa : Sa.tree.seg I = p.val.1 := by rw [← he]
-    have hIb : Sb.tree.seg I = p.val.2 := by rw [← he]
-    rw [hIa] at h1
-    rw [hIb] at h2
-    exact (hTcH I hI).mono (cell_subset_deeperRoot G h1 h2)
+    rw [← he]
+    exact (hTcH I hI).mono (cell_subset_deeperRoot G (hspecA I hI).2.1 (hspecB I hI).2.1)
   have hex := fun p : P => baseRoot κ Xi Xk Bp D pkga pkgb hε0 hε1 hai hak hab hik hib hkb hD1
     K₀ Ma Mb f w q ka kb c₂ Ba Bb hSa hSb hw (hroot p).1 (hroot p).2 (hRtree p) Xga Xgb zga zgb
     hCga hCgb ⟨hzga.1, fun J' hJ' _ => hzga.2 J' hJ'⟩ ⟨hzgb.1, fun J' hJ' _ => hzgb.2 J' hJ'⟩
@@ -1478,12 +1483,10 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
     (fun I hI => hLgb I (hTmem p I hI).1) hη₀ hδa hδb
     (fun I hI => hpairs I (hTmem p I hI).1) (fun I hI => hsa I (hTmem p I hI).1)
     (fun I hI => hsb I (hTmem p I hI).1) hc₀ hc₁ hc₂ hHH hDH hBa hBb hdef₀
-    (by
-      obtain ⟨z₁, z₂, h₁, h₂, h₃⟩ := hri
-      exact ⟨z₁, z₂, h₁, h₂, fun I hI => h₃ I (hTmem p I hI).1⟩)
-    (by
-      obtain ⟨z₁, z₂, h₁, h₂, h₃⟩ := hrk
-      exact ⟨z₁, z₂, h₁, h₂, fun I hI => h₃ I (hTmem p I hI).1⟩)
+    (hri.imp fun _ h => h.imp fun _ h' =>
+      ⟨h'.1, h'.2.1, fun I hI => h'.2.2 I (hTmem p I hI).1⟩)
+    (hrk.imp fun _ h => h.imp fun _ h' =>
+      ⟨h'.1, h'.2.1, fun I hI => h'.2.2 I (hTmem p I hI).1⟩)
     hrga hrgb hBd hcB hHB
   dsimp only at hex
   choose A hA using hex
@@ -1535,40 +1538,21 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
     refine hrep.trans ?_
     have hRR := hRtree p
     have hRRH := hRH p
-    have hRa : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2, ‖(Sa.input : ℝ → ℂ) y‖ ^ 2 ≤
-        dyadicGridLength G (A p).R.1 := by rw [hR]; exact hSa.input_sq_le hRR hRRH
-    have hRb : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2, ‖(Sb.input : ℝ → ℂ) y‖ ^ 2 ≤
-        dyadicGridLength G (A p).R.1 := by rw [hR]; exact hSb.input_sq_le hRR hRRH
-    have hFa : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2,
-        ‖(dyadicGridCell G J.1 J.2).indicator (f a) y‖ ^ 2 ≤ dyadicGridLength G (A p).R.1 := by
-      rw [hR]; exact hSa.indicator_sq_le hRR hRRH
-    have hFb : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2,
-        ‖(dyadicGridCell G J.1 J.2).indicator (f b) y‖ ^ 2 ≤ dyadicGridLength G (A p).R.1 := by
-      rw [hR]; exact hSb.indicator_sq_le hRR hRRH
+    rw [← hR] at hRR hRRH
     have hr0 := (dyadicGridLength_pos G (A p).R.1).le
-    have h1 := sqrt_mul_sqrt_le_of_le hRa hFb hr0
-    have h2 := sqrt_mul_sqrt_le_of_le hRb hFa hr0
+    have h1 := sqrt_mul_sqrt_le_of_le (hSa.input_sq_le hRR hRRH) (hSb.indicator_sq_le hRR hRRH) hr0
+    have h2 := sqrt_mul_sqrt_le_of_le (hSb.input_sq_le hRR hRRH) (hSa.indicator_sq_le hRR hRRH) hr0
     have hca : compressionOneConst ((Sa.system p.val.1).rooted (A p).R) =
         compressionOneConst ((Sa.system J).rooted J) := rfl
     have hcb : compressionOneConst ((Sb.system p.val.2).rooted (A p).R) =
         compressionOneConst ((Sb.system J).rooted J) := rfl
     rw [hca, hcb] at hrep ⊢
-    have hcomp : ∀ (V : Type) [Fintype V] (D' : ColumnTreeData V), 0 ≤ compressionOneConst D' := by
-      intro V _ D'
-      unfold compressionOneConst
-      exact pow_nonneg (mul_nonneg (by positivity)
-        (Real.log_nonneg (by linarith only [D'.two_le_budget]))) _
-    have hxa := hcomp _ ((Sa.system J).rooted J)
-    have hxb := hcomp _ ((Sb.system J).rooted J)
-    have hdel := delayConst_nonneg κ
+    have hxa := compressionOneConst_nonneg ((Sa.system J).rooted J)
+    have hxb := compressionOneConst_nonneg ((Sb.system J).rooted J)
     have hD0 : (0 : ℝ) ≤ 1 + D := by linarith
-    have hε' : 0 ≤ (2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε :=
-      add_nonneg (pow_nonneg (by norm_num) _) (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
     have hK : (0 : ℝ) ≤ K₀ := Nat.cast_nonneg _
-    have hEa : 0 ≤ Ea := add_nonneg (mul_nonneg (mul_nonneg zero_le_two (Real.exp_pos _).le) (by
-      linarith)) (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hdel hε') (pow_nonneg hD0 _)))
-    have hEb : 0 ≤ Eb := add_nonneg (mul_nonneg (mul_nonneg zero_le_two (Real.exp_pos _).le) (by
-      linarith)) (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hdel hε') (pow_nonneg hD0 _)))
+    have hEa : 0 ≤ Ea := base_error_nonneg κ Bp D ε K₀ hxa hD0
+    have hEb : 0 ≤ Eb := base_error_nonneg κ Bp D ε K₀ hxb hD0
     have hX : 0 ≤ 2 * (1 + Cgb) + 4 := by linarith
     have hY : 0 ≤ 2 * (2 * (compressionOneConst ((Sa.system J).rooted J) + K₀) + Cga) + 4 := by
       linarith
