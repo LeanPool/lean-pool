@@ -1,8 +1,15 @@
 slug: crossing-inequalities
 title: Four-planar graphs and the crossing lemma
-summary: Planarization by finite permutations proves the four-planar edge bound and the linear crossing inequality
-  of Pach, Radoičić, Tardos and Tóth. Greedy deletion and vertex sampling give four further inequalities, including
-  Ackerman’s dense crossing lemma. The drawing model counts distinct interior meetings, including tangencies.
+summary: >-
+  Planarization by finite permutations proves the four-planar edge bound and the linear crossing
+  inequality of Pach, Radoičić, Tardos and Tóth. Greedy deletion and vertex sampling give four further
+  inequalities, including Ackerman's dense crossing lemma. The drawing model places vertices at
+  distinct points of the plane and represents each edge by an injective continuous arc whose reverse
+  has the same image. Arc interiors avoid vertices. Incident edges have disjoint interiors. Pairs of
+  distinct edges have finitely many interior meetings, and no point belongs to three edge interiors.
+  The crossing number is the minimum, over all such drawings, of the total count of unordered pairs
+  of distinct edges together with a point common to their interiors. Tangencies and repeated meetings
+  of a pair at different points count.
 branch: topological graph theory
 entry_module: LeanPool.CrossingInequalities
 authors:
@@ -29,8 +36,10 @@ main_declarations:
 - PaperLib.SimpleGraph.ackerman_div_le_topologicalCrossingNumber
 main_results:
 - declaration: PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le
-  informal: If a finite simple graph on at least four vertices admits a drawing with at most four interior
-    meetings per edge, its edge count is at most six times the vertex count minus twelve.
+  informal: >-
+    If a finite simple graph on at least four vertices has a drawing satisfying all the conditions
+    above with at most four pairwise interior meetings along each edge, its edge count is at most six
+    times the vertex count minus twelve.
   source_ref: Ackerman, arXiv:1509.01932v2, Theorem 4 and the following paragraph.
 - declaration: PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le
   informal: For at least three vertices, the crossing number is at least four times the edge count minus 103/6
