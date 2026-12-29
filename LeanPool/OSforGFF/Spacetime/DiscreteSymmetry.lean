@@ -148,6 +148,12 @@ noncomputable def compTimeReflectionReal : OSforGFF.TestFunction →L[ℝ] OSfor
     (hg := timeReflectionCLM.hasTemperateGrowth)
     (hg_upper := by exact timeReflection_hg_upper)
 
+lemma compTimeReflection_apply (f : TestFunctionℂ) (x : SpaceTime) :
+    compTimeReflection f x = f (timeReflection x) := rfl
+
+lemma compTimeReflectionReal_apply (f : OSforGFF.TestFunction) (x : SpaceTime) :
+    compTimeReflectionReal f x = f (timeReflection x) := rfl
+
 /-- Time reflection is linear on real test functions. -/
 lemma compTimeReflectionReal_linear_combination {n : ℕ}
     (f : Fin n → OSforGFF.TestFunction) (c : Fin n → ℝ) :

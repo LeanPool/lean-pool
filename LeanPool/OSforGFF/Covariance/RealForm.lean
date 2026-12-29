@@ -591,15 +591,13 @@ lemma freeCovarianceFormR_reflection_invariant
   have h_comp_invol (h : TestFunctionℂ) :
       QFT.compTimeReflection (QFT.compTimeReflection h) = h := by
     ext x
-    simp only [QFT.compTimeReflection, SchwartzMap.compCLM_apply, Function.comp_apply]
-    congr 1
-    exact QFT.timeReflectionLE.right_inv x
+    simp only [QFT.compTimeReflection_apply]
+    exact congrArg h (QFT.timeReflectionLE.right_inv x)
   have h_toComplex_comp (h : OSforGFF.TestFunction) :
       toComplex (QFT.compTimeReflectionReal h)
         = QFT.compTimeReflection (toComplex h) := by
     ext x
-    simp [toComplex_apply, QFT.compTimeReflectionReal, QFT.compTimeReflection,
-      QFT.timeReflectionCLM]
+    simp only [toComplex_apply, QFT.compTimeReflectionReal_apply, QFT.compTimeReflection_apply]
   have h_integrable :
       Integrable
         (fun p : SpaceTime × SpaceTime =>
@@ -652,26 +650,16 @@ lemma freeCovarianceFormR_reflection_cross
     change
         (QFT.compTimeReflectionReal
             (QFT.compTimeReflectionReal f) : OSforGFF.TestFunction) x = f x
-    have h_time_aux := QFT.timeReflectionLE.right_inv x
-    have h_time :
-        QFT.timeReflectionLinear (QFT.timeReflectionLinear x) = x := by
-      convert h_time_aux using 1
-      rfl
-    simp [QFT.compTimeReflectionReal, QFT.timeReflectionCLM,
-      QFT.timeReflectionLinear, QFT.timeReflection]
+    simp only [QFT.compTimeReflectionReal_apply]
+    exact congrArg f (QFT.timeReflectionLE.right_inv x)
   have h_invol_g :
       QFT.compTimeReflectionReal (QFT.compTimeReflectionReal g) = g := by
     ext x
     change
         (QFT.compTimeReflectionReal
             (QFT.compTimeReflectionReal g) : OSforGFF.TestFunction) x = g x
-    have h_time_aux := QFT.timeReflectionLE.right_inv x
-    have h_time :
-        QFT.timeReflectionLinear (QFT.timeReflectionLinear x) = x := by
-      convert h_time_aux using 1
-      rfl
-    simp [QFT.compTimeReflectionReal, QFT.timeReflectionCLM,
-      QFT.timeReflectionLinear, QFT.timeReflection]
+    simp only [QFT.compTimeReflectionReal_apply]
+    exact congrArg g (QFT.timeReflectionLE.right_inv x)
   have h_step :
       freeCovarianceFormR m (QFT.compTimeReflectionReal f) g
         = freeCovarianceFormR m f (QFT.compTimeReflectionReal g) := by
