@@ -117,8 +117,9 @@ private theorem density_holder_sobolev {n : ℕ} (Ω : TopologicalSpace.Opens (F
   let w : SobolevSpace Ω p := φ
   have hgrad := Lp.memLp w.grad
   have hwq : MemLp (⇑w.value) (ENNReal.ofReal q) m :=
-    (hSob w φ.property).trans_lt
-      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hgrad.eLpNorm_lt_top)
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+      (hSob w φ.property).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hgrad.eLpNorm_lt_top)
   let : ENNReal.HolderConjugate (ENNReal.ofReal (q / (q - 1))) (ENNReal.ofReal q) :=
     (Real.HolderConjugate.conjExponent hq).symm.ennrealOfReal
   have hprod : Integrable (fun x => f x * w.value x) m := hf.integrable_mul hwq

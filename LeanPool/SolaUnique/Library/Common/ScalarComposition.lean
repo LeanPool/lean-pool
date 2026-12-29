@@ -397,12 +397,12 @@ theorem deriv_eq_zero_of_constOutside {h : ℝ → ℝ} {M : ℝ} (hhM : ∀ t :
       have heq : Set.EqOn h (fun _ => h (-M)) (Set.Iic t) := fun s hs =>
         hhm s ((Set.mem_Iic.1 hs).trans ht')
       rw [derivWithin_congr heq (heq (Set.mem_Iic.2 le_rfl))]
-      rw [derivWithin_fun_const, Pi.zero_apply]
+      rw [derivWithin_fun_const]
     · rw [← hd.derivWithin (uniqueDiffWithinAt_Ici t)]
       have heq : Set.EqOn h (fun _ => h M) (Set.Ici t) := fun s hs =>
         hhM s (ht'.trans (Set.mem_Ici.1 hs))
       rw [derivWithin_congr heq (heq (Set.mem_Ici.2 le_rfl))]
-      rw [derivWithin_fun_const, Pi.zero_apply]
+      rw [derivWithin_fun_const]
   · exact deriv_zero_of_not_differentiableAt hd
 
 end

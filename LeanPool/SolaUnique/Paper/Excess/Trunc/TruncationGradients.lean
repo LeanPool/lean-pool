@@ -559,7 +559,8 @@ theorem lem_trunc.truncation_gradients {n : ℕ} (P : Problem) (Ω : Topological
       Lp.eLpNorm_le_of_ae_tendsto (Eventually.of_forall fun j => hC' (levels j) (hlevels j))
         (fun j => Lp.aestronglyMeasurable (wk (levels j)).grad) hMeasE hseq
     have hMemE : MemLp ZE (ENNReal.ofReal s) dx := by
-      exact hEnorm.trans_lt ENNReal.ofReal_lt_top
+      exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (zero_lt_one.trans_le hs))).2
+        (hEnorm.trans_lt ENNReal.ofReal_lt_top)
     refine ⟨hMemE, fun V hV => ?_⟩
     have hs0 : 0 < s := by linarith
     let F := fun (k : ℝ) (x : Fin n → ℝ) => if |u x| < k then (0 : EuclideanSpace ℝ (Fin n))

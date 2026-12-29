@@ -57,7 +57,7 @@ theorem W6_exists_dual_ne_zero_of_mem_closure {X : Type*} [NormedAddCommGroup X]
 theorem W6_continuous_eval {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (f : StrongDual ℝ X) :
     Continuous fun w : WeakSpace ℝ X => f ((toWeakSpace ℝ X).symm w) :=
-  LinearMap.IsWeak.continuous_eval (topDualPairing ℝ X).flip f
+  LinearMap.IsWeak.continuous_eval (WeakSpace.pairing ℝ X) f
 
 /-- A norm-bounded sequence in a reflexive real Banach space has a weakly convergent subsequence. -/
 theorem exists_weakly_convergent_subseq {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

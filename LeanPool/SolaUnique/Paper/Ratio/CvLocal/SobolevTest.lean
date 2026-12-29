@@ -431,7 +431,8 @@ theorem lem_cv_local.sobolev_test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
         hSQ).aestronglyMeasurable
     have hM0 : 0 ≤ M := (norm_nonneg (f 0)).trans (hM 0)
     have hΛ0 : 0 ≤ Λ := zero_le_one.trans hb.2.2.2.1
-    have hpw := (memLp_len (hHkp hS hSQ)).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have hpw := (memLp_len (hHkp hS hSQ)).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal (show 0 ≤ p - 1 by linarith),
       ← ENNReal.ofReal_div_of_pos (show 0 < p - 1 by linarith)] at hpw
     refine (hpw.const_mul (M * Λ)).of_le (hmf.smul hmeas) ?_

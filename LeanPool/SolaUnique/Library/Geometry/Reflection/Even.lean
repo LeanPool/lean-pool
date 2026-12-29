@@ -323,8 +323,10 @@ theorem X4_memLp_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hf : MemLp f (ENNReal.ofReal r) (volume.restrict ((H ⊓ upperHalfSpace k :
       TopologicalSpace.Opens _) : Set (Fin (k + 1) → ℝ)))) :
     MemLp (x4Ext g f) (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))) := by
-  rw [memLp_iff, X4_eLpNorm_ext H hH hgc hg hfs hr]
-  exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by positivity) (by simp)) hf
+  rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith)),
+    X4_eLpNorm_ext H hH hgc hg hfs hr]
+  exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by positivity) (by simp))
+    hf.eLpNorm_lt_top
 
 /-- The reflection of a gradient vector: its normal component reversed. -/
 noncomputable def x4ReflE (k : ℕ) (v : EuclideanSpace ℝ (Fin (k + 1))) :

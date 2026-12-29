@@ -85,7 +85,7 @@ theorem thm3.density_reduction {n : ℕ}
     obtain ⟨M, hM⟩ := hf.2.1
     refine ⟨M, fun j => ?_⟩
     have hfj : MemLp (f j) 1 (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-      (hM j).trans_lt ENNReal.coe_lt_top
+      (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ((hM j).trans_lt ENNReal.coe_lt_top)
     exact (density_totalVariation_univ Ω (f j) hfj).le.trans (hM j)
   obtain ⟨uμ, huμ, huniq, hselect⟩ := selects_of_vague_dirichlet Ω hΩb hΩc hΩL p hp hpn
     ν Λ hν hνΛ a A ha hgrowth hA hhom hrate μ 0 0 measures henergy

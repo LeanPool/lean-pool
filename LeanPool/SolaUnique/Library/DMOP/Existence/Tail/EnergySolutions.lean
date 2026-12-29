@@ -209,7 +209,8 @@ theorem DE1_memLp_grad_pow {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n �
     linarith
   have hpow : MemLp (fun x => ‖w.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have h := (Lp.memLp w.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (Lp.memLp w.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     exact h
   have hqp : q ≤ p / (p - 1) := by

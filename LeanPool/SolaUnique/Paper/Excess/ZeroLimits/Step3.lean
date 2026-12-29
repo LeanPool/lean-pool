@@ -194,7 +194,8 @@ private theorem comparison_limsup (P : Problem)
   have hΛ : 0 < Λ := hν.trans hνΛ
   have hb₀ (x : Fin n → ℝ) : 0 ≤ b x := by dsimp [b]; positivity
   have hb : MemLp b (ENNReal.ofReal r) μ := by
-    have h := (Lp.memLp Z.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (Lp.memLp Z.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal (by linarith : 0 ≤ p - 1),
       ← ENNReal.ofReal_div_of_pos (by linarith : 0 < p - 1)] at h
     exact ((memLp_const (1 : ℝ)).add h).const_mul Λ

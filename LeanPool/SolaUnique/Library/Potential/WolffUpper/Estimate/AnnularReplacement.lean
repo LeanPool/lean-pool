@@ -48,7 +48,8 @@ theorem WU2_memLp_flux_of_memLp {n : ℕ} {Q : TopologicalSpace.Opens (Fin n →
     PLaplace.aestronglyMeasurable_flux_of_aeContinuous (fun z => (hbm z).mono_measure hμ)
         (ae_mono hμ hbc)
       hGL.aestronglyMeasurable
-  have hg := hGL.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hg := hGL.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [hq, ENNReal.toReal_ofReal (by linarith)] at hg
   refine (hg.const_mul (Λ * Real.sqrt n ^ (p - 1))).mono' hBm ?_
   filter_upwards [ae_mono hμ hbs] with x hx

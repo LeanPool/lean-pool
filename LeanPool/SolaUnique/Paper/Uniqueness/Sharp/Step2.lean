@@ -82,7 +82,7 @@ private theorem memLp_restrict_of_energy_bound {n : ℕ} {μ : Measure (Fin n �
       (μ.restrict A) := by
   have hm := (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)).comp_aestronglyMeasurable
     (hDu.mono_measure (Measure.restrict_le_self (s := A)))
-  apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+  apply (memLp_iff_lintegral_rpow_eNorm_lt_top
     (ENNReal.ofReal_pos.2 hp).ne' ENNReal.ofReal_ne_top hm).2
   rw [ENNReal.toReal_ofReal hp.le]
   simpa only [← ofReal_norm, norm_ofLp_eq_len, WithLp.ofLp_toLp,

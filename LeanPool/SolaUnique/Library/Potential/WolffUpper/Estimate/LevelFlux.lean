@@ -665,7 +665,8 @@ private theorem WU2_shell_holder {n : ℕ} {p Ac Mc ρ L a' S : ℝ}
     PLaplace.memLp_of_vanish _ hK3m hG1K fun y hy => by simp only [hG1def, hηK y hy, zero_mul]
   have hf : MemLp (fun y => G1 y ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (B4 : Set (Fin n → ℝ))) := by
-    have h := hG1.norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := hG1.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [(ENNReal.ofReal_div_of_pos (by linarith)).symm, ENNReal.toReal_ofReal (by linarith)] at h
     exact h.ae_eq (Eventually.of_forall fun y => by simp only [Real.norm_of_nonneg (hG10 y)])
   have hgm : Measurable fun y => (if a' < v y then (1 : ℝ) else 0) :=

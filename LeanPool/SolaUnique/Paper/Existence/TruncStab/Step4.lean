@@ -126,7 +126,8 @@ private theorem fatou_grad {f : X → E₂} (hf : AEStronglyMeasurable f mΩ)
     · refine liminf_le_of_frequently_le' (Frequently.of_forall fun i => ?_)
       rw [← ofReal_Lp_norm_rpow Fact.out]
       exact ENNReal.ofReal_le_ofReal (hb i)
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
+  rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp0),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
     ENNReal.ofReal_ne_top hf, ENNReal.toReal_ofReal hp0.le]
   exact (ENNReal.rpow_le_rpow h (by positivity)).trans_lt
     (lt_top_iff_ne_top.mpr (ENNReal.rpow_ne_top_of_nonneg (by positivity) ENNReal.ofReal_ne_top))

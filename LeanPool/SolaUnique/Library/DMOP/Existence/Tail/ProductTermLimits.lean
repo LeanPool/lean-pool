@@ -52,7 +52,8 @@ theorem DE1_memLp_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
       (Lp.aestronglyMeasurable T.grad))
   have hpow : MemLp (fun x => ‖T.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have h := (Lp.memLp T.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (Lp.memLp T.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     exact h
   have hbd : MemLp (fun x => Λ * (k₀ x + ‖T.grad x‖ ^ (p - 1))) (ENNReal.ofReal (p / (p - 1)))

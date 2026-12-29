@@ -211,8 +211,7 @@ private theorem truncation_of_finite_energy {n : ℕ} {Ω : TopologicalSpace.Ope
   have hHe : AEStronglyMeasurable E[H] m[Ω] := e.symm.continuous.comp_aestronglyMeasurable hH
   have hpp := zero_lt_one.trans_le hp
   have hHLp : MemLp E[H] (ENNReal.ofReal p) m[Ω] := by
-    rw [memLp_iff]
-    apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    apply (memLp_iff_lintegral_rpow_eNorm_lt_top
       (ne_of_gt (ENNReal.ofReal_pos.mpr hpp)) ENNReal.ofReal_ne_top hHe).2
     rw [ENNReal.toReal_ofReal hpp.le]
     calc
