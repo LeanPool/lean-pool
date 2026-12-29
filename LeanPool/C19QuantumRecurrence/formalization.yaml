@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quantum recurrence and dephasing on a cubic lattice
+  description: >-
+    On the free positive-frequency transverse sector of a centered reciprocal two-field
+    cubic-lattice update, finite periodic packets return arbitrarily late. An explicit bound
+    groups distinct occupied relative phases. One two-mode packet is orthogonal at tick four
+    and revives at tick eight. In infinite volume, continuous spectra dephase at stable
+    steps. At any fixed tick, periodic samples of the same spectrum converge to the infinite
+    spatial overlap.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: LeanQuantumRecurrenceDerivation
+  id: https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+- title: Quantum Recurrence Theorem
+  id: https://doi.org/10.1103/PhysRev.107.337
+  relationship: other
+  note: The classical finite quantum recurrence theorem of Bocchieri and Loinger.
+related_formalizations:
+- name: gpartin/LeanQuantumRecurrenceDerivation
+  id: https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369
+  relationship: adapts
+  note: 'Source revision recorded on import: 7694e1138e22cc9a1cb4679e0617f6d92a237369.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Recurrence.periodic_quantitative_revival
+  - declaration: C19Recurrence.orthogonal_four_revives_eight
+  - declaration: C19Recurrence.infinite_overlap_dephases
+  - declaration: C19Recurrence.sampled_overlap_tendsto
+  - declaration: C19Recurrence.sampled_revival_escapes
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
