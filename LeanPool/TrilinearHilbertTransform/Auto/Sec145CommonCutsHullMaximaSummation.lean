@@ -13,6 +13,7 @@ meta import LeanPool.TrilinearHilbertTransform.Auto.ProofTools -- shake: keep
 
 public import LeanPool.TrilinearHilbertTransform.Auto.Sec145CommonCutsHullMaximaSummation.SparsePatternBounds
 public import LeanPool.TrilinearHilbertTransform.Auto.Sec145CommonCutsHullMaximaSummation.NearBandOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-!
 # Section 14.5: Common cuts, hull maxima, and summation
