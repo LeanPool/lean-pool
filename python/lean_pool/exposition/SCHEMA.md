@@ -40,7 +40,7 @@ exposition/
   p/<Project>/index.html  # per-project graph page (one per project)
   assets/…                # shared JS/CSS (copied verbatim from static/)
   data/index.json
-  data/decls.json
+  data/decls-<part>.json.gz   # parts 0 to 7
   data/projects/<Project>.json.gz
 ```
 
@@ -190,12 +190,16 @@ is the sum. The last four fields are schema 1.1 additions (null / 0 for
 pseudo-projects); the landing table shows branch and license columns and an
 authors line under the title. `loc` (schema 1.2) is the project's line count.
 
-## `data/decls.json` (all-declarations viewer index)
+## `data/decls-<part>.json.gz` (all-declarations viewer index)
 
-Compact arrays to keep the file small (~55K rows):
+Eight gzip files (`DECLARATION_PARTS` in `generate.py`, `PART_COUNT` in `viewer.js`),
+because Chrome and Node allow no string over 2^29 − 24 characters, which one file would
+reach at about 6.6 million declarations. Each is a complete index of its share of the rows, in order. Their `commit`
+must agree: rows refer to `projects`, `kinds` and declarations by number, and another
+deployment numbers them differently. The rows are compact arrays:
 
 ```json
-{"schema": 1,
+{"schema": 1, "commit": "abc123",
  "kinds": ["lemma", "theorem", …],
  "projects": ["ABCExceptions", …],       // slugs, same order as index.json
  "decls": [["Foo.aux", 0, 0, 12, 1, 3, 7, 5, 41], …]}

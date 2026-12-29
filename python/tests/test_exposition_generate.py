@@ -425,19 +425,21 @@ def test_index_json(site: tuple[Path, SiteSummary]) -> None:
     assert beta_row["mainResults"] == 0
 
 
-def test_decls_json(site: tuple[Path, SiteSummary]) -> None:
-    """decls.json rows carry the viewer columns and per-node graph metrics.
+def test_declaration_index(site: tuple[Path, SiteSummary]) -> None:
+    """Index rows carry the viewer columns and per-node graph metrics.
 
     Row layout: [name, kindIdx, projectIdx, declId, main, deps, dependents,
     depCone, dependentCone]. In Alpha the chain is a4 -> a2 -> a1, so a1 has
     two transitive dependents and a4 a two-node dependency cone.
     """
     out, _ = site
-    declarations = _load(out, "data/decls.json")
-    assert declarations["schema"] == 1
-    assert declarations["kinds"] == ["theorem", "def", "lemma"]
-    assert declarations["projects"] == ["Alpha", "Beta"]
-    assert declarations["decls"] == [
+    parts = [_load(out, f"data/decls-{part}.json.gz") for part in range(8)]
+    for part in parts:
+        assert part["schema"] == 1
+        assert part["commit"] == _load(out, "data/index.json")["commit"]
+        assert part["kinds"] == ["theorem", "def", "lemma"]
+        assert part["projects"] == ["Alpha", "Beta"]
+    assert [row for part in parts for row in part["decls"]] == [
         ["a1", 2, 0, 0, 0, 0, 1, 0, 2],
         ["a2", 0, 0, 1, 1, 1, 1, 1, 1],
         ["a3", 1, 0, 2, 1, 0, 0, 0, 0],

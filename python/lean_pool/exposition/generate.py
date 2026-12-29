@@ -4,7 +4,7 @@ Reads the extractor JSONL dump, the project registry
 (``LeanPool/projects/``) and the Lean sources under the repository root,
 computes per-project layered layouts and statistics, and writes the site
 described in ``SCHEMA.md``: ``data/projects/<Project>.json.gz`` shards,
-``data/index.json``, ``data/decls.json``, static assets copied verbatim from
+``data/index.json``, ``data/decls-<part>.json.gz``, static assets copied verbatim from
 ``static/``, and one instantiated ``p/<Project>/index.html`` per project.
 """
 
@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from lean_pool.documentation_search import MAXIMUM_PART_CHARACTERS
 from lean_pool.exposition.cones import compute_cone_metrics
 from lean_pool.exposition.layout import compute_layout
 from lean_pool.exposition.source_reader import read_source
@@ -39,6 +40,8 @@ PACKAGE_DIRECTORY = Path(__file__).resolve().parent
 DEFAULT_STATIC_DIRECTORY = PACKAGE_DIRECTORY / "static"
 DEFAULT_TEMPLATES_DIRECTORY = PACKAGE_DIRECTORY / "templates"
 GZIP_LEVEL = 6
+# The viewer asks for as many (`PART_COUNT` in `viewer.js`).
+DECLARATION_PARTS = 8
 
 
 CARD_SOURCE_FIELDS = ("title", "authors", "doi", "arxiv", "url", "github_repo")
@@ -585,7 +588,7 @@ def build_index(shards: dict[str, dict], commit: str) -> dict:
 
 
 def declaration_rows(nodes: list[dict]) -> list[list]:
-    """Build one project's ``data/decls.json`` rows, before pool-wide indices.
+    """Build one project's rows for the viewer, before pool-wide indices.
 
     Each row is ``[name, kind, declId, main, deps, dependents, depCone,
     dependentCone]``: the main-result flag (0/1), direct dependency and
@@ -609,7 +612,7 @@ def declaration_rows(nodes: list[dict]) -> list[list]:
 
 
 def build_declaration_index(project_rows: dict[str, list[list]], index: dict) -> dict:
-    """Build the compact ``data/decls.json`` payload for the viewer.
+    """Build the compact index of all declarations for the viewer.
 
     Each row is ``[name, kindIdx, projectIdx, declId, main, deps,
     dependents, depCone, dependentCone]`` (schema 1.2). ``project_rows``
@@ -623,14 +626,43 @@ def build_declaration_index(project_rows: dict[str, list[list]], index: dict) ->
         for row in project_rows.pop(slug):
             row[1:2] = [kind_indices[row[1]], project_position]
             rows.append(row)
-    return {"schema": 1, "kinds": kinds, "projects": slugs, "decls": rows}
+    return {
+        "schema": 1,
+        "commit": index["commit"],
+        "kinds": kinds,
+        "projects": slugs,
+        "decls": rows,
+    }
 
 
-def _write_json(path: Path, payload: dict) -> None:
+def write_declaration_index(out_directory: Path, payload: dict) -> None:
+    """Write the index as ``data/decls-<part>.json.gz``, each with a run of its rows.
+
+    The viewer reads each file as one string, and Chrome's limit for a string is
+    too short for the rows of the whole pool.
+    """
+    rows = payload["decls"]
+    for part in range(DECLARATION_PARTS):
+        start = len(rows) * part // DECLARATION_PARTS
+        end = len(rows) * (part + 1) // DECLARATION_PARTS
+        path = out_directory / "data" / f"decls-{part}.json.gz"
+        characters = _write_json(path, payload | {"decls": rows[start:end]})
+        if characters > MAXIMUM_PART_CHARACTERS:
+            raise ValueError(
+                f"{path.name} has {characters} characters, over "
+                f"{MAXIMUM_PART_CHARACTERS}: raise DECLARATION_PARTS in generate.py "
+                "and PART_COUNT in viewer.js"
+            )
+
+
+def _write_json(path: Path, payload: dict) -> int:
     """Write compact JSON (preserving insertion key order) to ``path``.
 
     A path ending in ``.gz`` gets it compressed, with neither the time nor a
     file name recorded, so that equal payloads give equal files.
+
+    Returns:
+        The number of characters that a reader of the JSON gets.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
@@ -638,6 +670,7 @@ def _write_json(path: Path, payload: dict) -> None:
     if path.suffix == ".gz":
         content = gzip.compress(content, compresslevel=GZIP_LEVEL, mtime=0)
     path.write_bytes(content)
+    return len(text)
 
 
 def _write_project_pages(
@@ -705,10 +738,7 @@ def generate_site(
         write_project(slug, offsets)
     index = build_index(summaries, commit)
     _write_json(out_directory / "data" / "index.json", index)
-    _write_json(
-        out_directory / "data" / "decls.json",
-        build_declaration_index(project_rows, index),
-    )
+    write_declaration_index(out_directory, build_declaration_index(project_rows, index))
     _write_project_pages(out_directory, summaries, template_path)
     return SiteSummary(
         projects=index["totals"]["projects"],

@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import json
+import os
+import shutil
+import subprocess
 import sys
 import tarfile
 from pathlib import Path
@@ -10,6 +14,7 @@ import pytest
 import yaml
 
 from lean_pool import pages_site
+from lean_pool.exposition import generate
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 
@@ -117,3 +122,49 @@ def test_each_attempt_deploys_its_own_artifact() -> None:
     name = steps["Upload Pages artifact"]["with"]["name"]
     assert name == "github-pages-${{ github.run_attempt }}"
     assert steps["Deploy Pages"]["with"]["artifact_name"] == name
+
+
+@pytest.mark.skipif(shutil.which("jq") is None, reason="the step needs jq")
+def test_every_part_of_the_declaration_index_must_arrive(tmp_path: Path) -> None:
+    """The publish job stops at a missing part, and at one cut short."""
+    steps = {step["name"]: step for step in deployment_steps()}
+    commit = "a" * 40
+    index = {
+        "commit": commit,
+        "projects": [{"slug": "Demo"}],
+        "totals": {"projects": 1, "decls": 1, "kinds": {"theorem": 1}},
+    }
+    files = {
+        "SOURCE_SHA": commit,
+        "index.html": "x",
+        "exposition/index.html": "x",
+        "exposition/decls/index.html": "x",
+        "exposition/assets/landing.js": "x",
+        "exposition/p/Demo/index.html": "x",
+        "exposition/data/index.json": json.dumps(index),
+    }
+    for name, content in files.items():
+        path = tmp_path / "site" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
+    rows = {"Demo": [["Demo.a", "theorem", 0, 0, 0, 0, 0, 0]]}
+    payload = generate.build_declaration_index(rows, index)
+    generate.write_declaration_index(tmp_path / "site/exposition", payload)
+
+    def validates() -> bool:
+        """Run the step of the publish job on the site."""
+        command = ["bash", "-c", steps["Validate assembled Pages tree"]["run"]]
+        environment = os.environ | {"GITHUB_SHA": commit}
+        run = subprocess.run(command, cwd=tmp_path, env=environment, check=False)
+        return run.returncode == 0
+
+    assert validates()
+    for part in range(generate.DECLARATION_PARTS):
+        path = tmp_path / f"site/exposition/data/decls-{part}.json.gz"
+        content = path.read_bytes()
+        path.write_bytes(content[:-9])
+        assert not validates()
+        path.unlink()
+        assert not validates()
+        path.write_bytes(content)
+    assert validates()

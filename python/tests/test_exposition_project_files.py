@@ -1,4 +1,4 @@
-"""Read what the generator writes for a project with the exposition's scripts."""
+"""Read what the generator writes with the exposition's own scripts."""
 
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ import pytest
 
 from lean_pool.exposition import generate
 
-SCRIPT = generate.DEFAULT_STATIC_DIRECTORY / "assets" / "graph.js"
-# Runs the page's script without a browser. Any property of the stand-in document
+ASSETS = generate.DEFAULT_STATIC_DIRECTORY / "assets"
+# Runs a page's script without a browser. Any property of the stand-in document
 # is another stand-in, except what the script assigns; `fetch` resolves addresses
-# against the page as a browser does. Prints the title and message it leaves.
+# against the page as a browser does. Prints what `outcome` returns once it does.
 PAGE = """
 const fs = require("fs");
 const [script, page, slug] = process.argv.slice(1);
@@ -34,7 +34,9 @@ const standIn = (own = {}) => new Proxy(function () {}, {
   apply: () => standIn(),
 });
 const elements = {};
+const created = [];
 globalThis.document = standIn({
+  createElement: () => { created.push(standIn()); return created.at(-1); },
   getElementById: (id) => (elements[id] ??= standIn({ textContent: "" })),
   body: { dataset: { slug } },
 });
@@ -46,17 +48,36 @@ for (const name of ["addEventListener", "requestAnimationFrame", "matchMedia",
 const download = globalThis.fetch;
 globalThis.fetch = (address) => download(new URL(address, page));
 (0, eval)(fs.readFileSync(script, "utf8"));
-const message = elements["graph-message"];
 const wait = setInterval(() => {
-  if (message.hidden === false && message.textContent === "Loading…") return;
+  const result = outcome();
+  if (result === undefined) return;
   clearInterval(wait);
-  const result = JSON.stringify({
+  // A page's redraw timer would keep the process alive.
+  process.stdout.write(JSON.stringify(result), () => process.exit());
+}, 5);
+"""
+GRAPH = """
+const outcome = () => {
+  const message = elements["graph-message"];
+  if (message.hidden === false && message.textContent === "Loading…") return;
+  return {
     title: elements["project-title"].textContent,
     message: message.hidden ? null : message.textContent,
-  });
-  // The page's redraw timer would keep the process alive.
-  process.stdout.write(result, () => process.exit());
-}, 5);
+  };
+};
+"""
+# A row's cells are created before the next row's.
+VIEWER = """
+const outcome = () => {
+  const { declCount: count, loadError: error } = elements;
+  if (error.hidden === false) return { error: error.textContent };
+  if (count.textContent === "") return;
+  const links = created.filter((element) => element.className === "vcell-name");
+  return {
+    count: count.textContent,
+    rows: links.map((link) => [link.textContent, link.href]),
+  };
+};
 """
 PROJECT = {
     "project": "Demo",
@@ -94,10 +115,10 @@ def address(tmp_path: Path) -> Iterator[str]:
         server.shutdown()
 
 
-def load(address: str) -> dict:
-    """Run the page's script at an address; return its title and message."""
+def load(address: str, script: str = "graph.js", outcome: str = GRAPH) -> dict:
+    """Run a page's script at an address; return what `outcome` reports."""
     result = subprocess.run(
-        ["node", "-e", PAGE, str(SCRIPT), address, "Demo"],
+        ["node", "-e", outcome + PAGE, str(ASSETS / script), address, "Demo"],
         capture_output=True,
         text=True,
         check=True,
@@ -152,7 +173,7 @@ def dependency_cones(nodes: list[dict], commands: list[dict]) -> list[dict]:
     module = {"imports": [], "uses": [], "commands": commands}
     project = {"modules": ["LeanPool.Demo"], "moduleData": [module], "decls": nodes}
     result = subprocess.run(
-        ["node", "-e", CONES, str(SCRIPT.with_name("minimal.js"))],
+        ["node", "-e", CONES, str(ASSETS / "minimal.js")],
         input=json.dumps(project),
         capture_output=True,
         text=True,
@@ -252,7 +273,7 @@ def test_binder_pulls_in_what_an_open_namespace_names() -> None:
         ],
     }
     result = subprocess.run(
-        ["node", "-e", BUILD, str(SCRIPT.with_name("minimal.js"))],
+        ["node", "-e", BUILD, str(ASSETS / "minimal.js")],
         input=json.dumps({"project": project, "source": source}),
         capture_output=True,
         text=True,
@@ -262,3 +283,71 @@ def test_binder_pulls_in_what_an_open_namespace_names() -> None:
     assert count == 3
     assert "def Point" in text and "def Line" in text
     assert "Other.Point" not in text
+
+
+def write_declarations(site: Path, count: int) -> list[list[str]]:
+    """Write an index as the generator does; return the rows a reader should see."""
+    names = {"Alpha": [], "Beta": []}
+    for number in range(count):
+        names["Alpha" if number % 3 else "Beta"].append(f"ℝ.d{number:02d}")
+    rows = {
+        slug: [
+            [name, "theorem", index, 0, 0, 0, 0, 0] for index, name in enumerate(own)
+        ]
+        for slug, own in names.items()
+    }
+    index = {
+        "commit": "a" * 40,
+        "totals": {"kinds": {"theorem": count}},
+        "projects": [{"slug": slug} for slug in names],
+    }
+    payload = generate.build_declaration_index(rows, index)
+    generate.write_declaration_index(site, payload)
+    links = [
+        [name, f"../p/{slug}/index.html#d{index}"]
+        for slug, own in names.items()
+        for index, name in enumerate(own)
+    ]
+    return sorted(links)
+
+
+@needs_node
+@pytest.mark.parametrize("count", [3, 20])
+def test_viewer_joins_the_parts_of_the_index(
+    tmp_path: Path, address: str, count: int
+) -> None:
+    """Every row is listed once, linked to its project, even if parts are empty."""
+    rows = write_declarations(tmp_path, count)
+    parts = sorted((tmp_path / "data").iterdir())
+    assert len(parts) == generate.DECLARATION_PARTS
+    shares = [len(json.loads(gzip.decompress(p.read_bytes()))["decls"]) for p in parts]
+    assert sum(shares) == count
+    assert max(shares) - min(shares) <= 1
+    page = load(address.replace("p/Demo", "decls"), "viewer.js", VIEWER)
+    assert page["count"] == f"{count} of {count} declarations"
+    assert sorted(page["rows"]) == rows
+
+
+@needs_node
+def test_viewer_never_shows_a_part_of_the_index_as_all_of_it(
+    tmp_path: Path, address: str
+) -> None:
+    """A missing part, and one of another deployment, leave a message."""
+    write_declarations(tmp_path, 20)
+    address = address.replace("p/Demo", "decls")
+    path = tmp_path / "data/decls-5.json.gz"
+    part = json.loads(gzip.decompress(path.read_bytes()))
+    generate._write_json(path, part | {"commit": "b" * 40})
+    assert "the site is being updated" in load(address, "viewer.js", VIEWER)["error"]
+    path.unlink()
+    error = load(address, "viewer.js", VIEWER)["error"]
+    assert "HTTP 404 for data/decls-5.json.gz" in error
+
+
+def test_index_part_too_long_for_a_browser_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The error says what to raise before Chrome fails to read the page."""
+    monkeypatch.setattr(generate, "MAXIMUM_PART_CHARACTERS", 150)
+    with pytest.raises(ValueError, match="raise DECLARATION_PARTS"):
+        write_declarations(tmp_path, 20)
