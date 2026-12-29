@@ -2150,13 +2150,11 @@ noncomputable def gEluniab (ph : Wff) (x : Var) (A : Class) (dv_A_x : x ∉ A.fv
       (synWex x (synWa (.classMem A (.cv x)) ph)) p0000 p0010
   exact p0011
 
-/-- Checked nominal proof certificate identified upstream as `g_unipr`. -/
+/-- Stage 1 of the certificate `gUnipr`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
 @[expose]
-noncomputable def gUnipr (A : Class) (B : Class)
-    (hyp_unipr_1 : Nominal.NPrf (.classMem A (synCvv)))
-    (hyp_unipr_2 : Nominal.NPrf (.classMem B (synCvv))) :
-    Nominal.NPrf (.classEq (synCuni (synCpr A B)) (synCun A B)) :=
-  by
+noncomputable def gUniprStage1 (A B : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -2164,16 +2162,16 @@ noncomputable def gUnipr (A : Class) (B : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
   have fresh_x_not_B : x ∉ B.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact fresh_y (Finset.mem_union_left _ (h))
@@ -2184,6 +2182,15 @@ noncomputable def gUnipr (A : Class) (B : Class)
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_y_not_A fresh_y_not_B fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gUnipr`, deriving `fresh_y_ne_x` through `p0017`. -/
+@[expose]
+noncomputable def gUniprStage2 (A B : Class) (hyp_unipr_1 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_unipr_2 : Nominal.NPrf (.classMem B (synCvv))) (x y : Var) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → _ → _ → Result) :=
+  show Result from by
   have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have p0000 := @gVex y
   have p0001 := @gElpr (.cv y) A B p0000
@@ -2220,14 +2227,16 @@ noncomputable def gUnipr (A : Class) (B : Class)
                 failIfUnchanged :=
                   false }) only [NFChoice.Compiler.CoreFVSimp.fv_class_cv,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_y_not_A fresh_y_not_B fresh_x_ne_y fresh_y_ne_x;
+            grind))
       (by
         (simp (config :=
               {
                 failIfUnchanged :=
                   false }) only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpr,
               Finset.mem_union] at ⊢;
-            aesop))
+            clear * - fresh_y_not_A fresh_y_not_B fresh_x_ne_y fresh_y_ne_x;
+            grind))
   have p0009 := @gElun (.cv x) A B
   have p0010 :=
     @gClel3 y (.cv x) A
@@ -2237,9 +2246,11 @@ noncomputable def gUnipr (A : Class) (B : Class)
                 failIfUnchanged :=
                   false }) only [NFChoice.Compiler.CoreFVSimp.fv_class_cv,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_y_not_A fresh_x_ne_y fresh_y_ne_x;
+            grind))
       (by
-        aesop)
+        clear * - fresh_y_not_A fresh_x_ne_y fresh_y_ne_x
+        grind)
       hyp_unipr_1
   have p0011 := @gExancom (.classEq (.cv y) A) (.objMem x y) y
   have p0012_e00_recanon :
@@ -2283,9 +2294,11 @@ noncomputable def gUnipr (A : Class) (B : Class)
                 failIfUnchanged :=
                   false }) only [NFChoice.Compiler.CoreFVSimp.fv_class_cv,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_y_not_B fresh_x_ne_y fresh_y_ne_x;
+            grind))
       (by
-        aesop)
+        clear * - fresh_y_not_B fresh_x_ne_y fresh_y_ne_x
+        grind)
       hyp_unipr_2
   have p0014 := @gExancom (.classEq (.cv y) B) (.objMem x y) y
   have p0015_e00_recanon :
@@ -2331,6 +2344,15 @@ noncomputable def gUnipr (A : Class) (B : Class)
       (synWo (synWex y (synWa (.objMem x y) (.classEq (.cv y) A)))
         (synWex y (synWa (.objMem x y) (.classEq (.cv y) B))))
       p0009 p0016
+  exact continuation p0007 p0008 p0017
+
+/-- Stage 3 of the certificate `gUnipr`, deriving `p0018_e01_recanon` through `p0019`. -/
+@[expose]
+noncomputable def gUniprStage3 (A B : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (p0007 : _) (p0008 : Nominal.NPrf (synWb (.classMem (.cv x) (synCuni
+    (synCpr A B))) (synWex y (synWa (.classMem (.cv x) (.cv y)) (.classMem (.cv y) (synCpr A B))))))
+    (p0017 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0018_e01_recanon :
     Nominal.NPrf
       (synWb (.classMem (.cv x) (synCuni (synCpr A B)))
@@ -2377,15 +2399,34 @@ noncomputable def gUnipr (A : Class) (B : Class)
                   false }) only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cuni,
               NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpr,
               Finset.mem_union] at ⊢;
-            aesop))
+            clear * - fresh_x_not_A fresh_x_not_B;
+            grind))
       (by
         (simp (config :=
               {
                 failIfUnchanged :=
                   false }) only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cun,
               Finset.mem_union] at ⊢;
-            aesop))
+            clear * - fresh_x_not_A fresh_x_not_B;
+            grind))
       p0018
+  exact continuation p0019
+
+/-- Checked nominal proof certificate identified upstream as `g_unipr`. -/
+@[expose]
+noncomputable def gUnipr (A : Class) (B : Class)
+    (hyp_unipr_1 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_unipr_2 : Nominal.NPrf (.classMem B (synCvv))) :
+    Nominal.NPrf (.classEq (synCuni (synCpr A B)) (synCun A B)) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gUniprStage1 A B fun fresh_x_not_A fresh_x_not_B fresh_y_not_A fresh_y_not_B
+      fresh_x_ne_y ↦ ?_
+  refine gUniprStage2 A B hyp_unipr_1 hyp_unipr_2 x y fresh_y_not_A fresh_y_not_B fresh_x_ne_y fun
+      p0007 p0008 p0017 ↦ ?_
+  refine gUniprStage3 A B x y fresh_x_not_A fresh_x_not_B p0007 p0008 p0017 fun p0019 ↦ ?_
   exact p0019
 
 /-- Checked nominal proof certificate identified upstream as `g_unisn`. -/

@@ -26,16 +26,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_wppstrictcomplement`. -/
+/-- Stage 1 of the certificate `gWppstrictcomplement`, deriving `p0000` through `p0040`. -/
 @[expose]
-noncomputable def gWppstrictcomplement (A : Class) (R : Class) (e : Var) (c : Var)
-    (_dv_A_R : Disjoint A.fv R.fv) (_dv_A_c : c ∉ A.fv) (_dv_A_e : e ∉ A.fv)
-    (_dv_R_c : c ∉ R.fv) (_dv_R_e : e ∉ R.fv) (_dv_c_e : c ≠ e) :
-    Nominal.NPrf
-      (.imp (synWa (synWa (synWbr R (synCwe) A) (.classMem (.cv e) A))
-          (.classMem (.cv c) A)) (synWb (.neg (synWbr (.cv c) (synCdif R (synCid)) (.cv e)))
-          (synWbr (.cv e) R (.cv c)))) :=
-  by
+noncomputable def gWppstrictcomplementStage1 (A R : Class) (e c : Var) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0000 :=
     @gSimpl
       (synWa (synWa (synWbr R (synCwe) A) (.classMem (.cv e) A)) (.classMem (.cv c) A))
@@ -209,6 +204,14 @@ noncomputable def gWppstrictcomplement (A : Class) (R : Class) (e : Var) (c : Va
     @gSimpl
       (synWa (synWa (synWbr R (synCwe) A) (.classMem (.cv e) A)) (.classMem (.cv c) A))
       (synWbr (.cv e) R (.cv c))
+  exact continuation p0001 p0004 p0005 p0025 p0038 p0039 p0040
+
+/-- Stage 2 of the certificate `gWppstrictcomplement`, deriving `p0041` through `p0075`. -/
+@[expose]
+noncomputable def gWppstrictcomplementStage2 (A R : Class) (e c : Var) (p0001 : _) (p0004 : _)
+    (p0005 : _) (p0025 : _) (p0038 : _) (p0039 : _) (p0040 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0041 :=
     @gSyl
       (synWa (synWa (synWa (synWa (synWbr R (synCwe) A) (.classMem (.cv e) A))
@@ -315,6 +318,20 @@ noncomputable def gWppstrictcomplement (A : Class) (R : Class) (e : Var) (c : Va
       (synWa (synWa (synWbr R (synCwe) A) (.classMem (.cv e) A)) (.classMem (.cv c) A))
       (.neg (synWbr (.cv c) (synCdif R (synCid)) (.cv e))) (synWbr (.cv e) R (.cv c))
       p0038 p0074
+  exact continuation p0075
+
+/-- Checked nominal proof certificate identified upstream as `g_wppstrictcomplement`. -/
+@[expose]
+noncomputable def gWppstrictcomplement (A : Class) (R : Class) (e : Var) (c : Var)
+    (_dv_A_R : Disjoint A.fv R.fv) (_dv_A_c : c ∉ A.fv) (_dv_A_e : e ∉ A.fv)
+    (_dv_R_c : c ∉ R.fv) (_dv_R_e : e ∉ R.fv) (_dv_c_e : c ≠ e) :
+    Nominal.NPrf
+      (.imp (synWa (synWa (synWbr R (synCwe) A) (.classMem (.cv e) A))
+          (.classMem (.cv c) A)) (synWb (.neg (synWbr (.cv c) (synCdif R (synCid)) (.cv e)))
+          (synWbr (.cv e) R (.cv c)))) :=
+  by
+  refine gWppstrictcomplementStage1 A R e c fun p0001 p0004 p0005 p0025 p0038 p0039 p0040 ↦ ?_
+  refine gWppstrictcomplementStage2 A R e c p0001 p0004 p0005 p0025 p0038 p0039 p0040 fun p0075 ↦ ?_
   exact p0075
 
 /-- Checked nominal proof certificate identified upstream as `g_wppstrictleastbridge`. -/
@@ -414,20 +431,12 @@ noncomputable def gWppstrictleastbridge (ph : Wff) (A : Class) (R : Class) (e : 
       (.imp ph (synWbr (.cv e) R (.cv c))) c A dv_cache_0007 p0004
   exact p0005
 
-/-- Checked nominal proof certificate identified upstream as `g_fdminsepfpivred`. -/
+/-- Stage 1 of the certificate `gFdminsepfpivred`, deriving `fresh_c_not_A` through `fresh_c_ne_e`.
+-/
 @[expose]
-noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Class)
-    (R : Class) (e : Var) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
-    (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv) (dv_A_e : e ∉ A.fv)
-    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv)
-    (dv_B_R : Disjoint B.fv R.fv) (dv_B_e : e ∉ B.fv) (dv_C_D : Disjoint C.fv D.fv)
-    (dv_C_R : Disjoint C.fv R.fv) (dv_C_e : e ∉ C.fv) (dv_D_R : Disjoint D.fv R.fv)
-    (dv_D_e : e ∉ D.fv) (dv_R_e : e ∉ R.fv) :
-    Nominal.NPrf
-      (.imp (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B))) (synWb
-          (.classMem (synCopk (synCsn (.cv e)) (synCopk C D)) (synCfdminsep R A B))
-          (.classMem (.cv e) (synCfpiv R A C D)))) :=
-  by
+noncomputable def gFdminsepfpivredStage1 (A B C D R : Class) (e : Var) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv ∪ ({ e } : Finset Var)
   let c : Var := freshVar proofSupport 0
   have fresh_c : c ∉ proofSupport :=
@@ -463,27 +472,38 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
   have fresh_c_ne_e : c ≠ e := by
     intro h
     exact fresh_c (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
+  exact continuation fresh_c_not_A fresh_c_not_B fresh_c_not_C fresh_c_not_D fresh_c_not_R
+      fresh_c_ne_e
+
+/-- Stage 2 of the certificate `gFdminsepfpivred`, deriving `dv_cache_0001` through `p0006`. -/
+@[expose]
+noncomputable def gFdminsepfpivredStage2 (A B C D R : Class) (e : Var) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_C : Disjoint A.fv C.fv) (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (dv_A_e : e ∉ A.fv) (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_B_e : e ∉ B.fv) (dv_C_D : Disjoint C.fv D.fv)
+    (dv_C_R : Disjoint C.fv R.fv) (dv_C_e : e ∉ C.fv) (dv_D_R : Disjoint D.fv R.fv)
+    (dv_D_e : e ∉ D.fv) (dv_R_e : e ∉ R.fv) (c : Var) (fresh_c_not_A : c ∉ A.fv)
+    (fresh_c_not_B : c ∉ B.fv) (fresh_c_not_C : c ∉ C.fv) (fresh_c_not_D : c ∉ D.fv)
+    (fresh_c_not_R : c ∉ R.fv) (fresh_c_ne_e : c ≠ e) {Result : Type} (continuation : _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0001 : Disjoint (A).fv (B).fv := by
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0002 : Disjoint (A).fv (C).fv :=
     by
-    clear dv_cache_0001
     exact
       (show Disjoint (A).fv (C).fv from (show Disjoint (A).fv (C).fv from (by exact dv_A_C)))
   have dv_cache_0003 : Disjoint (A).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (show Disjoint (A).fv (D).fv from (show Disjoint (A).fv (D).fv from (by exact dv_A_D)))
   have dv_cache_0004 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0005 : c ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -493,7 +513,6 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [fresh_c_not_A, not_false_eq_true])
   have dv_cache_0006 : e ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : e ∉ (∅ : Finset Var) :=
@@ -503,26 +522,18 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [dv_A_e, not_false_eq_true])
   have dv_cache_0007 : Disjoint (B).fv (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (show Disjoint (B).fv (C).fv from (show Disjoint (B).fv (C).fv from (by exact dv_B_C)))
   have dv_cache_0008 : Disjoint (B).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (show Disjoint (B).fv (D).fv from (show Disjoint (B).fv (D).fv from (by exact dv_B_D)))
   have dv_cache_0009 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0010 : c ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -532,8 +543,6 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [fresh_c_not_B, not_false_eq_true])
   have dv_cache_0011 : e ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : e ∉ (∅ : Finset Var) :=
@@ -543,22 +552,14 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [dv_B_e, not_false_eq_true])
   have dv_cache_0012 : Disjoint (C).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (show Disjoint (C).fv (D).fv from (show Disjoint (C).fv (D).fv from (by exact dv_C_D)))
   have dv_cache_0013 : Disjoint (C).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (show Disjoint (C).fv (R).fv from (show Disjoint (C).fv (R).fv from (by exact dv_C_R)))
   have dv_cache_0014 : c ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -568,9 +569,6 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [fresh_c_not_C, not_false_eq_true])
   have dv_cache_0015 : e ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : e ∉ (∅ : Finset Var) :=
@@ -580,16 +578,10 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [dv_C_e, not_false_eq_true])
   have dv_cache_0016 : Disjoint (D).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (show Disjoint (D).fv (R).fv from (show Disjoint (D).fv (R).fv from (by exact dv_D_R)))
   have dv_cache_0017 : c ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -599,9 +591,6 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [fresh_c_not_D, not_false_eq_true])
   have dv_cache_0018 : e ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (by
         have compact_fv_not_mem_empty : e ∉ (∅ : Finset Var) :=
@@ -611,10 +600,6 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [dv_D_e, not_false_eq_true])
   have dv_cache_0019 : c ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -624,10 +609,6 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [fresh_c_not_R, not_false_eq_true])
   have dv_cache_0020 : e ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (by
         have compact_fv_not_mem_empty : e ∉ (∅ : Finset Var) :=
@@ -637,10 +618,6 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
         simp only [dv_R_e, not_false_eq_true])
   have dv_cache_0021 : c ≠ e :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact (show c ≠ e from (by exact fresh_c_ne_e))
   have p0000 := @gSimpr (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B))
   have p0001 :=
@@ -672,6 +649,22 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
       (synWa (synWbr (.cv c) (synCdif R (synCid)) (.cv e))
         (.classMem (.cv c) (synCsep2 C D)))
       c A
+  exact continuation dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006
+      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
+      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 p0002 p0003 p0005 p0006
+
+/-- Stage 3 of the certificate `gFdminsepfpivred`, deriving `p0007` through `p0024`. -/
+@[expose]
+noncomputable def gFdminsepfpivredStage3 (A B C D R : Class) (e c : Var)
+    (dv_cache_0002 : Disjoint (A).fv (C).fv) (dv_cache_0003 : Disjoint (A).fv (D).fv)
+    (dv_cache_0004 : Disjoint (A).fv (R).fv) (dv_cache_0005 : c ∉ (A).fv)
+    (dv_cache_0006 : e ∉ (A).fv) (dv_cache_0012 : Disjoint (C).fv (D).fv)
+    (dv_cache_0013 : Disjoint (C).fv (R).fv) (dv_cache_0014 : c ∉ (C).fv)
+    (dv_cache_0015 : e ∉ (C).fv) (dv_cache_0016 : Disjoint (D).fv (R).fv)
+    (dv_cache_0017 : c ∉ (D).fv) (dv_cache_0018 : e ∉ (D).fv) (dv_cache_0019 : c ∉ (R).fv)
+    (dv_cache_0020 : e ∉ (R).fv) (dv_cache_0021 : c ≠ e) (p0002 : _) (p0003 : _) (p0005 : _)
+    (p0006 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0007 :=
     @gBitri
       (synWral c A (.imp (synWbr (.cv c) (synCdif R (synCid)) (.cv e))
@@ -783,6 +776,36 @@ noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Clas
       (synWa (synWa (.classMem (.cv e) A) (.classMem (.cv e) (synCsep2 C D))) (synWral c A
           (.imp (.classMem (.cv c) (synCsep2 C D)) (synWbr (.cv e) R (.cv c)))))
       (.classMem (.cv e) (synCfpiv R A C D)) p0020 p0023
+  exact continuation p0024
+
+/-- Checked nominal proof certificate identified upstream as `g_fdminsepfpivred`. -/
+@[expose]
+noncomputable def gFdminsepfpivred (A : Class) (B : Class) (C : Class) (D : Class)
+    (R : Class) (e : Var) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
+    (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv) (dv_A_e : e ∉ A.fv)
+    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_B_e : e ∉ B.fv) (dv_C_D : Disjoint C.fv D.fv)
+    (dv_C_R : Disjoint C.fv R.fv) (dv_C_e : e ∉ C.fv) (dv_D_R : Disjoint D.fv R.fv)
+    (dv_D_e : e ∉ D.fv) (dv_R_e : e ∉ R.fv) :
+    Nominal.NPrf
+      (.imp (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B))) (synWb
+          (.classMem (synCopk (synCsn (.cv e)) (synCopk C D)) (synCfdminsep R A B))
+          (.classMem (.cv e) (synCfpiv R A C D)))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv ∪ ({ e } : Finset Var)
+  let c : Var := freshVar proofSupport 0
+  refine gFdminsepfpivredStage1 A B C D R e fun fresh_c_not_A fresh_c_not_B fresh_c_not_C
+      fresh_c_not_D fresh_c_not_R fresh_c_ne_e ↦ ?_
+  refine gFdminsepfpivredStage2 A B C D R e dv_A_B dv_A_C dv_A_D dv_A_R dv_A_e dv_B_C dv_B_D dv_B_R
+      dv_B_e dv_C_D dv_C_R dv_C_e dv_D_R dv_D_e dv_R_e c fresh_c_not_A fresh_c_not_B fresh_c_not_C
+      fresh_c_not_D fresh_c_not_R fresh_c_ne_e fun dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
+      dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 p0002
+      p0003 p0005 p0006 ↦ ?_
+  refine gFdminsepfpivredStage3 A B C D R e c dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
+      dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 p0002
+      p0003 p0005 p0006 fun p0024 ↦ ?_
   exact p0024
 
 /-- Checked nominal proof certificate identified upstream as `g_elfdminvalp`. -/
@@ -920,18 +943,12 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_fdminvalpfpivred`. -/
+/-- Stage 1 of the certificate `gFdminvalpfpivred`, deriving `fresh_d_not_A` through `fresh_d_ne_c`.
+-/
 @[expose]
-noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Class)
-    (R : Class) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
-    (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv)
-    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv)
-    (dv_B_R : Disjoint B.fv R.fv) (dv_C_D : Disjoint C.fv D.fv)
-    (dv_C_R : Disjoint C.fv R.fv) (dv_D_R : Disjoint D.fv R.fv) :
-    Nominal.NPrf
-      (.imp (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B)))
-        (.classEq (synCfdminvalp R A B (synCopk C D)) (synCfpiv R A C D))) :=
-  by
+noncomputable def gFdminvalpfpivredStage1 (A B C D R : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv
   let d : Var := freshVar proofSupport 0
   let c : Var := freshVar proofSupport 1
@@ -939,6 +956,10 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_c : c ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_d_not_A : d ∉ A.fv := by
     intro h
     exact
@@ -962,10 +983,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
   have fresh_d_not_R : d ∉ R.fv := by
     intro h
     exact fresh_d (Finset.mem_union_right _ (h))
-  have fresh_c : c ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_c_not_A : c ∉ A.fv := by
     intro h
     exact
@@ -987,13 +1004,28 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_d_not_A fresh_d_not_B fresh_d_not_C fresh_d_not_D fresh_d_not_R
+      fresh_c_not_A fresh_c_not_C fresh_c_not_D fresh_c_not_R fresh_d_ne_c
+
+/-- Stage 2 of the certificate `gFdminvalpfpivred`, deriving `fresh_c_ne_d` through `dv_cache_0024`.
+-/
+@[expose]
+noncomputable def gFdminvalpfpivredStage2 (A B C D R : Class) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_C : Disjoint A.fv C.fv) (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv) (dv_B_R : Disjoint B.fv R.fv)
+    (dv_C_D : Disjoint C.fv D.fv) (dv_C_R : Disjoint C.fv R.fv) (dv_D_R : Disjoint D.fv R.fv)
+    (d c : Var) (fresh_d_not_A : d ∉ A.fv) (fresh_d_not_B : d ∉ B.fv) (fresh_d_not_C : d ∉ C.fv)
+    (fresh_d_not_D : d ∉ D.fv) (fresh_d_not_R : d ∉ R.fv) (fresh_c_not_A : c ∉ A.fv)
+    (fresh_c_not_C : c ∉ C.fv) (fresh_c_not_D : c ∉ D.fv) (fresh_c_not_R : c ∉ R.fv)
+    (fresh_d_ne_c : d ≠ c) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have fresh_c_ne_d : c ≠ d := Ne.symm fresh_d_ne_c
   have dv_cache_0001 : Disjoint (A).fv (B).fv := by
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0002 : Disjoint (A).fv ((synCopk C D)).fv :=
     by
-    clear dv_cache_0001
     exact
       (show Disjoint (A).fv ((synCopk C D)).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -1004,12 +1036,10 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
                   (show Disjoint (A).fv (D).fv from (by exact dv_A_D))⟩))))
   have dv_cache_0003 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0004 : d ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1019,7 +1049,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_d_not_A, not_false_eq_true])
   have dv_cache_0005 : Disjoint (B).fv ((synCopk C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (show Disjoint (B).fv ((synCopk C D)).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -1030,13 +1059,10 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
                   (show Disjoint (B).fv (D).fv from (by exact dv_B_D))⟩))))
   have dv_cache_0006 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0007 : d ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1046,8 +1072,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_d_not_B, not_false_eq_true])
   have dv_cache_0008 : Disjoint ((synCopk C D)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (show Disjoint ((synCopk C D)).fv (R).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -1058,8 +1082,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
                   (show Disjoint (D).fv (R).fv from (by exact dv_D_R))⟩))))
   have dv_cache_0009 : d ∉ ((synCopk C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1070,8 +1092,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
           Finset.mem_union, fresh_d_not_C, fresh_d_not_D, or_false, not_false_eq_true])
   have dv_cache_0010 : d ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1081,49 +1101,30 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_d_not_R, not_false_eq_true])
   have dv_cache_0011 : Disjoint (A).fv (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (show Disjoint (A).fv (C).fv from (show Disjoint (A).fv (C).fv from (by exact dv_A_C)))
   have dv_cache_0012 : Disjoint (A).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (show Disjoint (A).fv (D).fv from (show Disjoint (A).fv (D).fv from (by exact dv_A_D)))
   have dv_cache_0013 : Disjoint (B).fv (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (show Disjoint (B).fv (C).fv from (show Disjoint (B).fv (C).fv from (by exact dv_B_C)))
   have dv_cache_0014 : Disjoint (B).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (show Disjoint (B).fv (D).fv from (show Disjoint (B).fv (D).fv from (by exact dv_B_D)))
   have dv_cache_0015 : Disjoint (C).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (show Disjoint (C).fv (D).fv from (show Disjoint (C).fv (D).fv from (by exact dv_C_D)))
   have dv_cache_0016 : Disjoint (C).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (show Disjoint (C).fv (R).fv from (show Disjoint (C).fv (R).fv from (by exact dv_C_R)))
   have dv_cache_0017 : d ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1133,17 +1134,10 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_d_not_C, not_false_eq_true])
   have dv_cache_0018 : Disjoint (D).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (show Disjoint (D).fv (R).fv from (show Disjoint (D).fv (R).fv from (by exact dv_D_R)))
   have dv_cache_0019 : d ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1153,10 +1147,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_d_not_D, not_false_eq_true])
   have dv_cache_0020 : c ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -1166,10 +1156,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_c_not_A, not_false_eq_true])
   have dv_cache_0021 : c ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -1179,10 +1165,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_c_not_C, not_false_eq_true])
   have dv_cache_0022 : c ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -1192,10 +1174,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_c_not_D, not_false_eq_true])
   have dv_cache_0023 : c ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -1205,18 +1183,33 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
         simp only [fresh_c_not_R, not_false_eq_true])
   have dv_cache_0024 : c ≠ d :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact (show c ≠ d from (by exact fresh_c_ne_d))
-  have dv_cache_0025 : d ∉ ((synCfdminvalp R A B (synCopk C D))).fv :=
-    by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+  exact continuation dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
       dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
       dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
       dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
       dv_cache_0024
+
+/-- Stage 3 of the certificate `gFdminvalpfpivred`, deriving `dv_cache_0025` through `p0016`. -/
+@[expose]
+noncomputable def gFdminvalpfpivredStage3 (A B C D R : Class) (d c : Var) (fresh_d_not_A : d ∉ A.fv)
+    (fresh_d_not_B : d ∉ B.fv) (fresh_d_not_C : d ∉ C.fv) (fresh_d_not_D : d ∉ D.fv)
+    (fresh_d_not_R : d ∉ R.fv) (dv_cache_0001 : Disjoint (A).fv (B).fv)
+    (dv_cache_0002 : Disjoint (A).fv ((synCopk C D)).fv) (dv_cache_0003 : Disjoint (A).fv (R).fv)
+    (dv_cache_0004 : d ∉ (A).fv) (dv_cache_0005 : Disjoint (B).fv ((synCopk C D)).fv)
+    (dv_cache_0006 : Disjoint (B).fv (R).fv) (dv_cache_0007 : d ∉ (B).fv)
+    (dv_cache_0008 : Disjoint ((synCopk C D)).fv (R).fv) (dv_cache_0009 : d ∉ ((synCopk C D)).fv)
+    (dv_cache_0010 : d ∉ (R).fv) (dv_cache_0011 : Disjoint (A).fv (C).fv)
+    (dv_cache_0012 : Disjoint (A).fv (D).fv) (dv_cache_0013 : Disjoint (B).fv (C).fv)
+    (dv_cache_0014 : Disjoint (B).fv (D).fv) (dv_cache_0015 : Disjoint (C).fv (D).fv)
+    (dv_cache_0016 : Disjoint (C).fv (R).fv) (dv_cache_0017 : d ∉ (C).fv)
+    (dv_cache_0018 : Disjoint (D).fv (R).fv) (dv_cache_0019 : d ∉ (D).fv)
+    (dv_cache_0020 : c ∉ (A).fv) (dv_cache_0021 : c ∉ (C).fv) (dv_cache_0022 : c ∉ (D).fv)
+    (dv_cache_0023 : c ∉ (R).fv) (dv_cache_0024 : c ≠ d) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  have dv_cache_0025 : d ∉ ((synCfdminvalp R A B (synCopk C D))).fv :=
+    by
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1229,11 +1222,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
           or_false, not_false_eq_true])
   have dv_cache_0026 : d ∉ ((synCfpiv R A C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1246,11 +1234,6 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
   have dv_cache_0027 :
     d ∉ ((synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1327,6 +1310,39 @@ noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Cla
     @gEqrdv (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B))) d
       (synCfdminvalp R A B (synCopk C D)) (synCfpiv R A C D) dv_cache_0025
       dv_cache_0026 dv_cache_0027 p0015
+  exact continuation p0016
+
+/-- Checked nominal proof certificate identified upstream as `g_fdminvalpfpivred`. -/
+@[expose]
+noncomputable def gFdminvalpfpivred (A : Class) (B : Class) (C : Class) (D : Class)
+    (R : Class) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
+    (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_C_D : Disjoint C.fv D.fv)
+    (dv_C_R : Disjoint C.fv R.fv) (dv_D_R : Disjoint D.fv R.fv) :
+    Nominal.NPrf
+      (.imp (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B)))
+        (.classEq (synCfdminvalp R A B (synCopk C D)) (synCfpiv R A C D))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv
+  let d : Var := freshVar proofSupport 0
+  let c : Var := freshVar proofSupport 1
+  refine gFdminvalpfpivredStage1 A B C D R fun fresh_d_not_A fresh_d_not_B fresh_d_not_C
+      fresh_d_not_D fresh_d_not_R fresh_c_not_A fresh_c_not_C fresh_c_not_D fresh_c_not_R
+      fresh_d_ne_c ↦ ?_
+  refine gFdminvalpfpivredStage2 A B C D R dv_A_B dv_A_C dv_A_D dv_A_R dv_B_C dv_B_D dv_B_R dv_C_D
+      dv_C_R dv_D_R d c fresh_d_not_A fresh_d_not_B fresh_d_not_C fresh_d_not_D fresh_d_not_R
+      fresh_c_not_A fresh_c_not_C fresh_c_not_D fresh_c_not_R fresh_d_ne_c fun dv_cache_0001
+      dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007
+      dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013
+      dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019
+      dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 ↦ ?_
+  refine gFdminvalpfpivredStage3 A B C D R d c fresh_d_not_A fresh_d_not_B fresh_d_not_C
+      fresh_d_not_D fresh_d_not_R dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
+      dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
+      dv_cache_0023 dv_cache_0024 fun p0016 ↦ ?_
   exact p0016
 
 /-- Checked nominal proof certificate identified upstream as `g_fdminvalpeq4`. -/
@@ -1398,21 +1414,11 @@ noncomputable def gFdminvalpeq4 (A : Class) (B : Class) (C : Class) (D : Class)
       (synCfdminvalp R A B D) p0012 p0014
   exact p0015
 
-/-- Checked nominal proof certificate identified upstream as `g_fdpivinrange`. -/
+/-- Stage 1 of the certificate `gFdpivinrange`, deriving `fresh_d_not_A` through `fresh_d_ne_p`. -/
 @[expose]
-noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
-    (R : Class) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
-    (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv)
-    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv)
-    (dv_B_R : Disjoint B.fv R.fv) (dv_C_D : Disjoint C.fv D.fv)
-    (dv_C_R : Disjoint C.fv R.fv) (dv_D_R : Disjoint D.fv R.fv)
-    (hyp_fdpivinrange_1 : Nominal.NPrf (.classMem R (synCvv)))
-    (hyp_fdpivinrange_2 : Nominal.NPrf (.classMem A (synCvv)))
-    (hyp_fdpivinrange_3 : Nominal.NPrf (.classMem B (synCvv))) :
-    Nominal.NPrf
-      (.imp (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B)))
-        (.classMem (synCfpiv R A C D) (synCfdpivrange2 R A B))) :=
-  by
+noncomputable def gFdpivinrangeStage1 (A B C D R : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv
   let d : Var := freshVar proofSupport 0
   let p : Var := freshVar proofSupport 1
@@ -1420,6 +1426,10 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_p : p ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_d_not_A : d ∉ A.fv := by
     intro h
     exact
@@ -1443,10 +1453,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
   have fresh_d_not_R : d ∉ R.fv := by
     intro h
     exact fresh_d (Finset.mem_union_right _ (h))
-  have fresh_p : p ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_p_not_A : p ∉ A.fv := by
     intro h
     exact
@@ -1474,63 +1480,62 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_d_not_A fresh_d_not_B fresh_d_not_C fresh_d_not_D fresh_d_not_R
+      fresh_p_not_A fresh_p_not_B fresh_p_not_C fresh_p_not_D fresh_p_not_R fresh_d_ne_p
+
+/-- Stage 2 of the certificate `gFdpivinrange`, deriving `fresh_p_ne_d` through `dv_cache_0022`. -/
+@[expose]
+noncomputable def gFdpivinrangeStage2 (A B C D R : Class) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_C : Disjoint A.fv C.fv) (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv) (dv_B_R : Disjoint B.fv R.fv)
+    (dv_C_D : Disjoint C.fv D.fv) (dv_C_R : Disjoint C.fv R.fv) (dv_D_R : Disjoint D.fv R.fv)
+    (d p : Var) (fresh_d_not_A : d ∉ A.fv) (fresh_p_not_A : p ∉ A.fv) (fresh_p_not_B : p ∉ B.fv)
+    (fresh_p_not_C : p ∉ C.fv) (fresh_p_not_D : p ∉ D.fv) (fresh_p_not_R : p ∉ R.fv)
+    (fresh_d_ne_p : d ≠ p) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have fresh_p_ne_d : p ≠ d := Ne.symm fresh_d_ne_p
   have dv_cache_0001 : Disjoint (A).fv (B).fv := by
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0002 : Disjoint (A).fv (C).fv :=
     by
-    clear dv_cache_0001
     exact
       (show Disjoint (A).fv (C).fv from (show Disjoint (A).fv (C).fv from (by exact dv_A_C)))
   have dv_cache_0003 : Disjoint (A).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (show Disjoint (A).fv (D).fv from (show Disjoint (A).fv (D).fv from (by exact dv_A_D)))
   have dv_cache_0004 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0005 : Disjoint (B).fv (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (show Disjoint (B).fv (C).fv from (show Disjoint (B).fv (C).fv from (by exact dv_B_C)))
   have dv_cache_0006 : Disjoint (B).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (show Disjoint (B).fv (D).fv from (show Disjoint (B).fv (D).fv from (by exact dv_B_D)))
   have dv_cache_0007 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0008 : Disjoint (C).fv (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (show Disjoint (C).fv (D).fv from (show Disjoint (C).fv (D).fv from (by exact dv_C_D)))
   have dv_cache_0009 : Disjoint (C).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (show Disjoint (C).fv (R).fv from (show Disjoint (C).fv (R).fv from (by exact dv_C_R)))
   have dv_cache_0010 : Disjoint (D).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (show Disjoint (D).fv (R).fv from (show Disjoint (D).fv (R).fv from (by exact dv_D_R)))
   have dv_cache_0011 : Disjoint (A).fv ((synCopk C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (show Disjoint (A).fv ((synCopk C D)).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -1541,8 +1546,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                   (show Disjoint (A).fv (D).fv from (by exact dv_A_D))⟩))))
   have dv_cache_0012 : Disjoint (B).fv ((synCopk C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (show Disjoint (B).fv ((synCopk C D)).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -1553,9 +1556,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                   (show Disjoint (B).fv (D).fv from (by exact dv_B_D))⟩))))
   have dv_cache_0013 : Disjoint ((synCopk C D)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (show Disjoint ((synCopk C D)).fv (R).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -1566,9 +1566,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                   (show Disjoint (D).fv (R).fv from (by exact dv_D_R))⟩))))
   have dv_cache_0014 : Disjoint (A).fv ((Class.cv p)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (show Disjoint (A).fv ((Class.cv p)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -1578,9 +1575,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                 (show p ∉ (A).fv from (by exact fresh_p_not_A))))))
   have dv_cache_0015 : Disjoint (B).fv ((Class.cv p)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (show Disjoint (B).fv ((Class.cv p)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -1590,9 +1584,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                 (show p ∉ (B).fv from (by exact fresh_p_not_B))))))
   have dv_cache_0016 : Disjoint ((Class.cv p)).fv ((synCopk C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (show Disjoint ((Class.cv p)).fv ((synCopk C D)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv,
@@ -1608,9 +1599,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                       (show p ∉ (D).fv from (by exact fresh_p_not_D))))⟩))))
   have dv_cache_0017 : Disjoint ((Class.cv p)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (show Disjoint ((Class.cv p)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -1620,9 +1608,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                 (show p ∉ (R).fv from (by exact fresh_p_not_R))))))
   have dv_cache_0018 : p ∉ ((synCopk C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -1633,10 +1618,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
           Finset.mem_union, fresh_p_not_C, fresh_p_not_D, or_false, not_false_eq_true])
   have dv_cache_0019 : p ∉ ((synCxpk B B)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -1648,10 +1629,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
   have dv_cache_0020 :
     p ∉ ((Wff.classEq (synCfdminvalp R A B (synCopk C D)) (.cv d))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -1666,10 +1643,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
           fresh_p_not_D, fresh_p_not_R, fresh_p_ne_d, or_false, not_false_eq_true])
   have dv_cache_0021 : Disjoint (A).fv ((Class.cv d)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact
       (show Disjoint (A).fv ((Class.cv d)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -1679,10 +1652,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                 (show d ∉ (A).fv from (by exact fresh_d_not_A))))))
   have dv_cache_0022 : p ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -1690,12 +1659,35 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
           intro hmem
           cases hmem
         simp only [fresh_p_not_A, not_false_eq_true])
+  exact continuation fresh_p_ne_d dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
+      dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
+
+/-- Stage 3 of the certificate `gFdpivinrange`, deriving `dv_cache_0023` through `p0027`. -/
+@[expose]
+noncomputable def gFdpivinrangeStage3 (A B C D R : Class)
+    (hyp_fdpivinrange_1 : Nominal.NPrf (.classMem R (synCvv)))
+    (hyp_fdpivinrange_2 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_fdpivinrange_3 : Nominal.NPrf (.classMem B (synCvv))) (d p : Var)
+    (fresh_d_not_A : d ∉ A.fv) (fresh_d_not_B : d ∉ B.fv) (fresh_d_not_C : d ∉ C.fv)
+    (fresh_d_not_D : d ∉ D.fv) (fresh_d_not_R : d ∉ R.fv) (fresh_p_not_B : p ∉ B.fv)
+    (fresh_p_not_R : p ∉ R.fv) (fresh_p_ne_d : p ≠ d) (dv_cache_0001 : Disjoint (A).fv (B).fv)
+    (dv_cache_0002 : Disjoint (A).fv (C).fv) (dv_cache_0003 : Disjoint (A).fv (D).fv)
+    (dv_cache_0004 : Disjoint (A).fv (R).fv) (dv_cache_0005 : Disjoint (B).fv (C).fv)
+    (dv_cache_0006 : Disjoint (B).fv (D).fv) (dv_cache_0007 : Disjoint (B).fv (R).fv)
+    (dv_cache_0008 : Disjoint (C).fv (D).fv) (dv_cache_0009 : Disjoint (C).fv (R).fv)
+    (dv_cache_0010 : Disjoint (D).fv (R).fv) (dv_cache_0011 : Disjoint (A).fv ((synCopk C D)).fv)
+    (dv_cache_0012 : Disjoint (B).fv ((synCopk C D)).fv)
+    (dv_cache_0013 : Disjoint ((synCopk C D)).fv (R).fv)
+    (dv_cache_0014 : Disjoint (A).fv ((Class.cv p)).fv)
+    (dv_cache_0015 : Disjoint (B).fv ((Class.cv p)).fv)
+    (dv_cache_0016 : Disjoint ((Class.cv p)).fv ((synCopk C D)).fv)
+    (dv_cache_0017 : Disjoint ((Class.cv p)).fv (R).fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0023 : Disjoint (B).fv ((Class.cv d)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact
       (show Disjoint (B).fv ((Class.cv d)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -1705,10 +1697,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                 (show d ∉ (B).fv from (by exact fresh_d_not_B))))))
   have dv_cache_0024 : p ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -1718,11 +1706,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
         simp only [fresh_p_not_B, not_false_eq_true])
   have dv_cache_0025 : Disjoint ((Class.cv d)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024
     exact
       (show Disjoint ((Class.cv d)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -1732,11 +1715,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
                 (show d ∉ (R).fv from (by exact fresh_d_not_R))))))
   have dv_cache_0026 : p ∉ ((Class.cv d)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -1747,11 +1725,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
           fresh_p_ne_d, not_false_eq_true])
   have dv_cache_0027 : p ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -1761,11 +1734,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
         simp only [fresh_p_not_R, not_false_eq_true])
   have dv_cache_0028 : d ∉ ((synCfpiv R A C D)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1780,11 +1748,6 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
       ((Wff.imp (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B)))
           (.classMem (synCfpiv R A C D) (synCfdpivrange2 R A B)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -1884,6 +1847,25 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
   have p0027 :=
     @gEqeq1d (.classEq (.cv p) (synCopk C D)) (synCfdminvalp R A B (.cv p))
       (synCfdminvalp R A B (synCopk C D)) (.cv d) p0026
+  exact continuation dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
+      dv_cache_0028 dv_cache_0029 p0003 p0022 p0025 p0027
+
+/-- Stage 4 of the certificate `gFdpivinrange`, deriving `p0028` through `p0038`. -/
+@[expose]
+noncomputable def gFdpivinrangeStage4 (A B C D R : Class)
+    (hyp_fdpivinrange_1 : Nominal.NPrf (.classMem R (synCvv)))
+    (hyp_fdpivinrange_2 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_fdpivinrange_3 : Nominal.NPrf (.classMem B (synCvv))) (d p : Var)
+    (dv_cache_0001 : Disjoint (A).fv (B).fv) (dv_cache_0004 : Disjoint (A).fv (R).fv)
+    (dv_cache_0007 : Disjoint (B).fv (R).fv) (dv_cache_0018 : p ∉ ((synCopk C D)).fv)
+    (dv_cache_0019 : p ∉ ((synCxpk B B)).fv)
+    (dv_cache_0020 : p ∉ ((Wff.classEq (synCfdminvalp R A B (synCopk C D)) (.cv d))).fv)
+    (dv_cache_0021 : Disjoint (A).fv ((Class.cv d)).fv) (dv_cache_0022 : p ∉ (A).fv)
+    (dv_cache_0023 : Disjoint (B).fv ((Class.cv d)).fv) (dv_cache_0024 : p ∉ (B).fv)
+    (dv_cache_0025 : Disjoint ((Class.cv d)).fv (R).fv) (dv_cache_0026 : p ∉ ((Class.cv d)).fv)
+    (dv_cache_0027 : p ∉ (R).fv) (dv_cache_0028 : d ∉ ((synCfpiv R A C D)).fv) (dv_cache_0029 : _)
+    (p0003 : _) (p0022 : _) (p0025 : _) (p0027 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0028 :=
     @gRspcev (.classEq (synCfdminvalp R A B (.cv p)) (.cv d))
       (.classEq (synCfdminvalp R A B (synCopk C D)) (.cv d)) p (synCopk C D)
@@ -1935,6 +1917,47 @@ noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
   have p0038 :=
     @gPm243i (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B)))
       (.classMem (synCfpiv R A C D) (synCfdpivrange2 R A B)) p0037
+  exact continuation p0038
+
+/-- Checked nominal proof certificate identified upstream as `g_fdpivinrange`. -/
+@[expose]
+noncomputable def gFdpivinrange (A : Class) (B : Class) (C : Class) (D : Class)
+    (R : Class) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
+    (dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (dv_B_C : Disjoint B.fv C.fv) (dv_B_D : Disjoint B.fv D.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_C_D : Disjoint C.fv D.fv)
+    (dv_C_R : Disjoint C.fv R.fv) (dv_D_R : Disjoint D.fv R.fv)
+    (hyp_fdpivinrange_1 : Nominal.NPrf (.classMem R (synCvv)))
+    (hyp_fdpivinrange_2 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_fdpivinrange_3 : Nominal.NPrf (.classMem B (synCvv))) :
+    Nominal.NPrf
+      (.imp (synWa (synWbr R (synCwe) A) (synWa (.classMem C B) (.classMem D B)))
+        (.classMem (synCfpiv R A C D) (synCfdpivrange2 R A B))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv
+  let d : Var := freshVar proofSupport 0
+  let p : Var := freshVar proofSupport 1
+  refine gFdpivinrangeStage1 A B C D R fun fresh_d_not_A fresh_d_not_B fresh_d_not_C fresh_d_not_D
+      fresh_d_not_R fresh_p_not_A fresh_p_not_B fresh_p_not_C fresh_p_not_D fresh_p_not_R
+      fresh_d_ne_p ↦ ?_
+  refine gFdpivinrangeStage2 A B C D R dv_A_B dv_A_C dv_A_D dv_A_R dv_B_C dv_B_D dv_B_R dv_C_D
+      dv_C_R dv_D_R d p fresh_d_not_A fresh_p_not_A fresh_p_not_B fresh_p_not_C fresh_p_not_D
+      fresh_p_not_R fresh_d_ne_p fun fresh_p_ne_d dv_cache_0001 dv_cache_0002 dv_cache_0003
+      dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
+      dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
+      dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
+      dv_cache_0022 ↦ ?_
+  refine gFdpivinrangeStage3 A B C D R hyp_fdpivinrange_1 hyp_fdpivinrange_2 hyp_fdpivinrange_3 d p
+      fresh_d_not_A fresh_d_not_B fresh_d_not_C fresh_d_not_D fresh_d_not_R fresh_p_not_B
+      fresh_p_not_R fresh_p_ne_d dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
+      dv_cache_0017 fun dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
+      dv_cache_0028 dv_cache_0029 p0003 p0022 p0025 p0027 ↦ ?_
+  refine gFdpivinrangeStage4 A B C D R hyp_fdpivinrange_1 hyp_fdpivinrange_2 hyp_fdpivinrange_3 d p
+      dv_cache_0001 dv_cache_0004 dv_cache_0007 dv_cache_0018 dv_cache_0019 dv_cache_0020
+      dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026
+      dv_cache_0027 dv_cache_0028 dv_cache_0029 p0003 p0022 p0025 p0027 fun p0038 ↦ ?_
   exact p0038
 
 
@@ -1955,18 +1978,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_elfdif`. -/
+/-- Stage 1 of the certificate `gElfdif`, deriving `fresh_d_ne_x` through `fresh_d_ne_e`. -/
 @[expose]
-noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class)
-    (e : Var) (dv_A_B : Disjoint A.fv B.fv) (dv_A_R : Disjoint A.fv R.fv)
-    (_dv_A_e : e ∉ A.fv) (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv)
-    (dv_B_R : Disjoint B.fv R.fv) (_dv_B_e : e ∉ B.fv) (dv_B_x : x ∉ B.fv)
-    (dv_B_y : y ∉ B.fv) (_dv_R_e : e ∉ R.fv) (dv_R_x : x ∉ R.fv) (dv_R_y : y ∉ R.fv)
-    (dv_e_x : e ≠ x) (dv_e_y : e ≠ y) (dv_x_y : x ≠ y) :
-    Nominal.NPrf
-      (synWb (.classMem (.cv e) (synCfdif R A B)) (synWa (.classMem (.cv e) A) (synWrex x B
-            (synWrex y B (.classMem (.cv e) (synCfpiv R A (.cv x) (.cv y))))))) :=
-  by
+noncomputable def gElfdifStage1 (x y : Var) (A B R : Class) (e : Var) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var :=
     ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ A.fv ∪ B.fv ∪ R.fv ∪
       ({ e } : Finset Var)
@@ -1982,7 +1998,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_left _
                 (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))))
-  have fresh_x_ne_d : x ≠ d := Ne.symm fresh_d_ne_x
   have fresh_d_ne_y : d ≠ y := by
     intro h
     exact
@@ -1990,7 +2005,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_left _
                 (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))))
-  have fresh_y_ne_d : y ≠ d := Ne.symm fresh_d_ne_y
   have fresh_d_not_A : d ∉ A.fv := by
     intro h
     exact
@@ -2008,17 +2022,30 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
   have fresh_d_ne_e : d ≠ e := by
     intro h
     exact fresh_d (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
+  exact continuation fresh_d_ne_x fresh_d_ne_y fresh_d_not_A fresh_d_not_B fresh_d_not_R
+      fresh_d_ne_e
+
+/-- Stage 2 of the certificate `gElfdif`, deriving `fresh_x_ne_d` through `p0003`. -/
+@[expose]
+noncomputable def gElfdifStage2 (x y : Var) (A B R : Class) (e : Var) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_R : Disjoint A.fv R.fv) (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_B_x : x ∉ B.fv) (dv_B_y : y ∉ B.fv) (dv_R_x : x ∉ R.fv)
+    (dv_R_y : y ∉ R.fv) (dv_e_x : e ≠ x) (dv_e_y : e ≠ y) (dv_x_y : x ≠ y) (d : Var)
+    (fresh_d_ne_x : d ≠ x) (fresh_d_ne_y : d ≠ y) (fresh_d_not_A : d ∉ A.fv)
+    (fresh_d_not_B : d ∉ B.fv) (fresh_d_not_R : d ∉ R.fv) (fresh_d_ne_e : d ≠ e) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_x_ne_d : x ≠ d := Ne.symm fresh_d_ne_x
+  have fresh_y_ne_d : y ≠ d := Ne.symm fresh_d_ne_y
   have dv_cache_0001 : Disjoint (A).fv (B).fv := by
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0002 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0003 : d ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2028,7 +2055,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [fresh_d_not_A, not_false_eq_true])
   have dv_cache_0004 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2038,7 +2064,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [dv_A_x, not_false_eq_true])
   have dv_cache_0005 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2048,13 +2073,10 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [dv_A_y, not_false_eq_true])
   have dv_cache_0006 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0007 : d ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2064,8 +2086,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [fresh_d_not_B, not_false_eq_true])
   have dv_cache_0008 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2075,8 +2095,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [dv_B_x, not_false_eq_true])
   have dv_cache_0009 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2086,8 +2104,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [dv_B_y, not_false_eq_true])
   have dv_cache_0010 : d ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2097,8 +2113,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [fresh_d_not_R, not_false_eq_true])
   have dv_cache_0011 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2108,8 +2122,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [dv_R_x, not_false_eq_true])
   have dv_cache_0012 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2119,27 +2131,15 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
         simp only [dv_R_y, not_false_eq_true])
   have dv_cache_0013 : d ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact (show d ≠ x from (by exact fresh_d_ne_x))
   have dv_cache_0014 : d ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact (show d ≠ y from (by exact fresh_d_ne_y))
   have dv_cache_0015 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact (show x ≠ y from (by exact dv_x_y))
   have dv_cache_0016 : y ∉ ((Wff.classEq (.cv d) (.cv e))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2152,9 +2152,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
           not_false_eq_true])
   have dv_cache_0017 : x ∉ ((Wff.classEq (.cv d) (.cv e))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2167,9 +2164,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
           not_false_eq_true])
   have dv_cache_0018 : d ∉ ((Class.cv e)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2182,10 +2176,6 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
     d ∉
       ((synWrex x B (synWrex y B (.classMem (.cv e) (synCfpiv R A (.cv x) (.cv y)))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2214,6 +2204,15 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
     @gRexbidv (.classEq (.cv d) (.cv e))
       (.classMem (.cv d) (synCfpiv R A (.cv x) (.cv y)))
       (.classMem (.cv e) (synCfpiv R A (.cv x) (.cv y))) y B dv_cache_0016 p0002
+  exact continuation dv_cache_0003 dv_cache_0017 dv_cache_0018 dv_cache_0019 p0001 p0003
+
+/-- Stage 3 of the certificate `gElfdif`, deriving `p0004` through `p0006`. -/
+@[expose]
+noncomputable def gElfdifStage3 (x y : Var) (A B R : Class) (e d : Var) (dv_cache_0003 : d ∉ (A).fv)
+    (dv_cache_0017 : x ∉ ((Wff.classEq (.cv d) (.cv e))).fv) (dv_cache_0018 : d ∉ ((Class.cv e)).fv)
+    (dv_cache_0019 : d ∉ ((synWrex x B (synWrex y B (.classMem (.cv e) (synCfpiv R A (.cv x) (.cv
+    y)))))).fv) (p0001 : _) (p0003 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0004 :=
     @gRexbidv (.classEq (.cv d) (.cv e))
       (synWrex y B (.classMem (.cv d) (synCfpiv R A (.cv x) (.cv y))))
@@ -2231,20 +2230,39 @@ noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class
       (synWa (.classMem (.cv e) A)
         (synWrex x B (synWrex y B (.classMem (.cv e) (synCfpiv R A (.cv x) (.cv y))))))
       p0001 p0005
+  exact continuation p0006
+
+/-- Checked nominal proof certificate identified upstream as `g_elfdif`. -/
+@[expose]
+noncomputable def gElfdif (x : Var) (y : Var) (A : Class) (B : Class) (R : Class)
+    (e : Var) (dv_A_B : Disjoint A.fv B.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (_dv_A_e : e ∉ A.fv) (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (_dv_B_e : e ∉ B.fv) (dv_B_x : x ∉ B.fv)
+    (dv_B_y : y ∉ B.fv) (_dv_R_e : e ∉ R.fv) (dv_R_x : x ∉ R.fv) (dv_R_y : y ∉ R.fv)
+    (dv_e_x : e ≠ x) (dv_e_y : e ≠ y) (dv_x_y : x ≠ y) :
+    Nominal.NPrf
+      (synWb (.classMem (.cv e) (synCfdif R A B)) (synWa (.classMem (.cv e) A) (synWrex x B
+            (synWrex y B (.classMem (.cv e) (synCfpiv R A (.cv x) (.cv y))))))) :=
+  by
+  let proofSupport : Finset Var :=
+    ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ A.fv ∪ B.fv ∪ R.fv ∪
+      ({ e } : Finset Var)
+  let d : Var := freshVar proofSupport 0
+  refine gElfdifStage1 x y A B R e fun fresh_d_ne_x fresh_d_ne_y fresh_d_not_A fresh_d_not_B
+      fresh_d_not_R fresh_d_ne_e ↦ ?_
+  refine gElfdifStage2 x y A B R e dv_A_B dv_A_R dv_A_x dv_A_y dv_B_R dv_B_x dv_B_y dv_R_x dv_R_y
+      dv_e_x dv_e_y dv_x_y d fresh_d_ne_x fresh_d_ne_y fresh_d_not_A fresh_d_not_B fresh_d_not_R
+      fresh_d_ne_e fun dv_cache_0003 dv_cache_0017 dv_cache_0018 dv_cache_0019 p0001 p0003 ↦ ?_
+  refine gElfdifStage3 x y A B R e d dv_cache_0003 dv_cache_0017 dv_cache_0018 dv_cache_0019 p0001
+      p0003 fun p0006 ↦ ?_
   exact p0006
 
-/-- Checked nominal proof certificate identified upstream as `g_fdifssunirange2x`. -/
+/-- Stage 1 of the certificate `gFdifssunirange2x`, deriving `fresh_d_not_A` through `fresh_x_ne_y`.
+-/
 @[expose]
-noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
-    (dv_A_B : Disjoint A.fv B.fv) (dv_A_R : Disjoint A.fv R.fv)
-    (dv_B_R : Disjoint B.fv R.fv)
-    (hyp_fdifssunirange2x_1 : Nominal.NPrf (.classMem R (synCvv)))
-    (hyp_fdifssunirange2x_2 : Nominal.NPrf (.classMem A (synCvv)))
-    (hyp_fdifssunirange2x_3 : Nominal.NPrf (.classMem B (synCvv))) :
-    Nominal.NPrf
-      (.imp (synWbr R (synCwe) A)
-        (synWss (synCfdif R A B) (synCuni (synCfdpivrange2 R A B)))) :=
-  by
+noncomputable def gFdifssunirange2xStage1 (A B R : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv
   let d : Var := freshVar proofSupport 0
   let x : Var := freshVar proofSupport 1
@@ -2253,6 +2271,14 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
   have fresh_d_not_A : d ∉ A.fv := by
     intro h
     exact fresh_d (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2262,10 +2288,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
   have fresh_d_not_R : d ∉ R.fv := by
     intro h
     exact fresh_d (Finset.mem_union_right _ (h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2275,10 +2297,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
   have fresh_x_not_R : x ∉ R.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact fresh_y (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2292,27 +2310,40 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_x_ne_d : x ≠ d := Ne.symm fresh_d_ne_x
   have fresh_d_ne_y : d ≠ y :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_y_ne_d : y ≠ d := Ne.symm fresh_d_ne_y
   have fresh_x_ne_y : x ≠ y :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_d_not_A fresh_d_not_B fresh_d_not_R fresh_x_not_A fresh_x_not_B
+      fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_d_ne_x fresh_d_ne_y fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gFdifssunirange2x`, deriving `fresh_x_ne_d` through `dv_cache_0021`.
+-/
+@[expose]
+noncomputable def gFdifssunirange2xStage2 (A B R : Class) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_R : Disjoint A.fv R.fv) (dv_B_R : Disjoint B.fv R.fv) (d x y : Var)
+    (fresh_d_not_A : d ∉ A.fv) (fresh_d_not_B : d ∉ B.fv) (fresh_d_not_R : d ∉ R.fv)
+    (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_R : y ∉ R.fv)
+    (fresh_d_ne_x : d ≠ x) (fresh_d_ne_y : d ≠ y) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_x_ne_d : x ≠ d := Ne.symm fresh_d_ne_x
+  have fresh_y_ne_d : y ≠ d := Ne.symm fresh_d_ne_y
   have dv_cache_0001 : Disjoint (A).fv (B).fv := by
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0002 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0003 : d ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2322,7 +2353,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_d_not_A, not_false_eq_true])
   have dv_cache_0004 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2332,7 +2362,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0005 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2342,13 +2371,10 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0006 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0007 : d ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2358,8 +2384,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_d_not_B, not_false_eq_true])
   have dv_cache_0008 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2369,8 +2393,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0009 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2380,8 +2402,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0010 : d ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2391,8 +2411,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_d_not_R, not_false_eq_true])
   have dv_cache_0011 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2402,8 +2420,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0012 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2413,27 +2429,15 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0013 : d ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact (show d ≠ x from (by exact fresh_d_ne_x))
   have dv_cache_0014 : d ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact (show d ≠ y from (by exact fresh_d_ne_y))
   have dv_cache_0015 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0016 : Disjoint (A).fv ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (show Disjoint (A).fv ((Class.cv x)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2443,9 +2447,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
                 (show x ∉ (A).fv from (by exact fresh_x_not_A))))))
   have dv_cache_0017 : Disjoint (A).fv ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (show Disjoint (A).fv ((Class.cv y)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2455,9 +2456,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
                 (show y ∉ (A).fv from (by exact fresh_y_not_A))))))
   have dv_cache_0018 : Disjoint (B).fv ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (show Disjoint (B).fv ((Class.cv x)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2467,10 +2465,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
                 (show x ∉ (B).fv from (by exact fresh_x_not_B))))))
   have dv_cache_0019 : Disjoint (B).fv ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (show Disjoint (B).fv ((Class.cv y)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2480,10 +2474,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
                 (show y ∉ (B).fv from (by exact fresh_y_not_B))))))
   have dv_cache_0020 : Disjoint ((Class.cv x)).fv ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (show Disjoint ((Class.cv x)).fv ((Class.cv y)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv (x),
@@ -2497,10 +2487,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
                       (show x ≠ y from (by exact fresh_x_ne_y))))))))
   have dv_cache_0021 : Disjoint ((Class.cv x)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact
       (show Disjoint ((Class.cv x)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2508,12 +2494,37 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
             (show Disjoint (({ x } : Finset Var)) ((R).fv) from
               (Finset.disjoint_singleton_left.mpr
                 (show x ∉ (R).fv from (by exact fresh_x_not_R))))))
+  exact continuation fresh_x_ne_d fresh_y_ne_d dv_cache_0001 dv_cache_0002 dv_cache_0003
+      dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
+      dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
+      dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
+
+/-- Stage 3 of the certificate `gFdifssunirange2x`, deriving `dv_cache_0022` through `p0012`. -/
+@[expose]
+noncomputable def gFdifssunirange2xStage3 (A B R : Class)
+    (hyp_fdifssunirange2x_1 : Nominal.NPrf (.classMem R (synCvv)))
+    (hyp_fdifssunirange2x_2 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_fdifssunirange2x_3 : Nominal.NPrf (.classMem B (synCvv))) (d x y : Var)
+    (fresh_d_not_A : d ∉ A.fv) (fresh_d_not_B : d ∉ B.fv) (fresh_d_not_R : d ∉ R.fv)
+    (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_R : y ∉ R.fv)
+    (fresh_x_ne_d : x ≠ d) (fresh_y_ne_d : y ≠ d) (dv_cache_0001 : Disjoint (A).fv (B).fv)
+    (dv_cache_0002 : Disjoint (A).fv (R).fv) (dv_cache_0003 : d ∉ (A).fv)
+    (dv_cache_0004 : x ∉ (A).fv) (dv_cache_0005 : y ∉ (A).fv)
+    (dv_cache_0006 : Disjoint (B).fv (R).fv) (dv_cache_0007 : d ∉ (B).fv)
+    (dv_cache_0008 : x ∉ (B).fv) (dv_cache_0009 : y ∉ (B).fv) (dv_cache_0010 : d ∉ (R).fv)
+    (dv_cache_0011 : x ∉ (R).fv) (dv_cache_0012 : y ∉ (R).fv) (dv_cache_0013 : d ≠ x)
+    (dv_cache_0014 : d ≠ y) (dv_cache_0015 : x ≠ y)
+    (dv_cache_0016 : Disjoint (A).fv ((Class.cv x)).fv)
+    (dv_cache_0017 : Disjoint (A).fv ((Class.cv y)).fv)
+    (dv_cache_0018 : Disjoint (B).fv ((Class.cv x)).fv)
+    (dv_cache_0019 : Disjoint (B).fv ((Class.cv y)).fv)
+    (dv_cache_0020 : Disjoint ((Class.cv x)).fv ((Class.cv y)).fv)
+    (dv_cache_0021 : Disjoint ((Class.cv x)).fv (R).fv) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have dv_cache_0022 : Disjoint ((Class.cv y)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact
       (show Disjoint ((Class.cv y)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2524,10 +2535,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
   have dv_cache_0023 :
     x ∉ ((Wff.classMem (.cv d) (synCuni (synCfdpivrange2 R A B)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2543,10 +2550,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
   have dv_cache_0024 :
     y ∉ ((Wff.classMem (.cv d) (synCuni (synCfdpivrange2 R A B)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2561,11 +2564,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
           fresh_y_not_B, fresh_y_not_R, or_false, not_false_eq_true])
   have dv_cache_0025 : x ∉ ((synWbr R (synCwe) A)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2578,11 +2576,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0026 : y ∉ ((synWbr R (synCwe) A)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2595,11 +2588,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0027 : d ∉ ((synCfdif R A B)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2611,11 +2599,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0028 : d ∉ ((synCuni (synCfdpivrange2 R A B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2628,11 +2611,6 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0029 : d ∉ ((synWbr R (synCwe) A)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -2697,6 +2675,41 @@ noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
   have p0012 :=
     @gSsrdv (synWbr R (synCwe) A) d (synCfdif R A B)
       (synCuni (synCfdpivrange2 R A B)) dv_cache_0027 dv_cache_0028 dv_cache_0029 p0011
+  exact continuation p0012
+
+/-- Checked nominal proof certificate identified upstream as `g_fdifssunirange2x`. -/
+@[expose]
+noncomputable def gFdifssunirange2x (A : Class) (B : Class) (R : Class)
+    (dv_A_B : Disjoint A.fv B.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (dv_B_R : Disjoint B.fv R.fv)
+    (hyp_fdifssunirange2x_1 : Nominal.NPrf (.classMem R (synCvv)))
+    (hyp_fdifssunirange2x_2 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_fdifssunirange2x_3 : Nominal.NPrf (.classMem B (synCvv))) :
+    Nominal.NPrf
+      (.imp (synWbr R (synCwe) A)
+        (synWss (synCfdif R A B) (synCuni (synCfdpivrange2 R A B)))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv
+  let d : Var := freshVar proofSupport 0
+  let x : Var := freshVar proofSupport 1
+  let y : Var := freshVar proofSupport 2
+  refine gFdifssunirange2xStage1 A B R fun fresh_d_not_A fresh_d_not_B fresh_d_not_R fresh_x_not_A
+      fresh_x_not_B fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_d_ne_x
+      fresh_d_ne_y fresh_x_ne_y ↦ ?_
+  refine gFdifssunirange2xStage2 A B R dv_A_B dv_A_R dv_B_R d x y fresh_d_not_A fresh_d_not_B
+      fresh_d_not_R fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_y_not_A fresh_y_not_B
+      fresh_y_not_R fresh_d_ne_x fresh_d_ne_y fresh_x_ne_y fun fresh_x_ne_d fresh_y_ne_d
+      dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006
+      dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012
+      dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018
+      dv_cache_0019 dv_cache_0020 dv_cache_0021 ↦ ?_
+  refine gFdifssunirange2xStage3 A B R hyp_fdifssunirange2x_1 hyp_fdifssunirange2x_2
+      hyp_fdifssunirange2x_3 d x y fresh_d_not_A fresh_d_not_B fresh_d_not_R fresh_x_not_A
+      fresh_x_not_B fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_x_ne_d
+      fresh_y_ne_d dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
+      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
+      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 fun p0012 ↦ ?_
   exact p0012
 
 
@@ -2717,18 +2730,13 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_unirange2ssfdifx`. -/
+/-- Stage 1 of the certificate `gUnirange2ssfdifx`, deriving `fresh_d_not_A` through `fresh_y_ne_c`.
+-/
 @[expose]
-noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
-    (dv_A_B : Disjoint A.fv B.fv) (dv_A_R : Disjoint A.fv R.fv)
-    (dv_B_R : Disjoint B.fv R.fv)
-    (hyp_unirange2ssfdifx_1 : Nominal.NPrf (.classMem R (synCvv)))
-    (hyp_unirange2ssfdifx_2 : Nominal.NPrf (.classMem A (synCvv)))
-    (hyp_unirange2ssfdifx_3 : Nominal.NPrf (.classMem B (synCvv))) :
-    Nominal.NPrf
-      (.imp (synWbr R (synCwe) A)
-        (synWss (synCuni (synCfdpivrange2 R A B)) (synCfdif R A B))) :=
-  by
+noncomputable def gUnirange2ssfdifxStage1 (A B R : Class) {Result : Type} (continuation : _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _
+    → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv
   let d : Var := freshVar proofSupport 0
   let q : Var := freshVar proofSupport 1
@@ -2740,6 +2748,26 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_q : q ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_p : p ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 3 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 3
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 4 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 4
+  have fresh_c : c ∉ proofSupport :=
+    by
+    change freshVar proofSupport 5 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 5
   have fresh_d_not_A : d ∉ A.fv := by
     intro h
     exact fresh_d (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2749,10 +2777,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have fresh_d_not_R : d ∉ R.fv := by
     intro h
     exact fresh_d (Finset.mem_union_right _ (h))
-  have fresh_q : q ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_q_not_A : q ∉ A.fv := by
     intro h
     exact fresh_q (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2762,10 +2786,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have fresh_q_not_R : q ∉ R.fv := by
     intro h
     exact fresh_q (Finset.mem_union_right _ (h))
-  have fresh_p : p ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_p_not_A : p ∉ A.fv := by
     intro h
     exact fresh_p (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2775,10 +2795,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have fresh_p_not_R : p ∉ R.fv := by
     intro h
     exact fresh_p (Finset.mem_union_right _ (h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 3 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 3
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2788,10 +2804,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have fresh_x_not_R : x ∉ R.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 4 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 4
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact fresh_y (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2801,10 +2813,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have fresh_y_not_R : y ∉ R.fv := by
     intro h
     exact fresh_y (Finset.mem_union_right _ (h))
-  have fresh_c : c ∉ proofSupport :=
-    by
-    change freshVar proofSupport 5 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 5
   have fresh_c_not_A : c ∉ A.fv := by
     intro h
     exact fresh_c (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2815,66 +2823,86 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_q_ne_d : q ≠ d := Ne.symm fresh_d_ne_q
   have fresh_d_ne_p : d ≠ p :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_p_ne_d : p ≠ d := Ne.symm fresh_d_ne_p
   have fresh_d_ne_x : d ≠ x :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
-  have fresh_x_ne_d : x ≠ d := Ne.symm fresh_d_ne_x
   have fresh_d_ne_y : d ≠ y :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 0) (j := 4) (by decide)
-  have fresh_y_ne_d : y ≠ d := Ne.symm fresh_d_ne_y
   have fresh_d_ne_c : d ≠ c :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 0) (j := 5) (by decide)
-  have fresh_c_ne_d : c ≠ d := Ne.symm fresh_d_ne_c
   have fresh_q_ne_p : q ≠ p :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
-  have fresh_p_ne_q : p ≠ q := Ne.symm fresh_q_ne_p
   have fresh_q_ne_x : q ≠ x :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 1) (j := 3) (by decide)
-  have fresh_x_ne_q : x ≠ q := Ne.symm fresh_q_ne_x
   have fresh_q_ne_y : q ≠ y :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 1) (j := 4) (by decide)
-  have fresh_y_ne_q : y ≠ q := Ne.symm fresh_q_ne_y
   have fresh_p_ne_x : p ≠ x :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 2) (j := 3) (by decide)
-  have fresh_x_ne_p : x ≠ p := Ne.symm fresh_p_ne_x
   have fresh_p_ne_y : p ≠ y :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 2) (j := 4) (by decide)
-  have fresh_y_ne_p : y ≠ p := Ne.symm fresh_p_ne_y
   have fresh_x_ne_y : x ≠ y :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 3) (j := 4) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_x_ne_c : x ≠ c :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 3) (j := 5) (by decide)
-  have fresh_c_ne_x : c ≠ x := Ne.symm fresh_x_ne_c
   have fresh_y_ne_c : y ≠ c :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 4) (j := 5) (by decide)
+  exact continuation fresh_d_not_A fresh_d_not_B fresh_d_not_R fresh_q_not_A fresh_q_not_B
+      fresh_q_not_R fresh_p_not_A fresh_p_not_B fresh_p_not_R fresh_x_not_A fresh_x_not_B
+      fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_c_not_A fresh_c_not_R
+      fresh_d_ne_q fresh_d_ne_p fresh_d_ne_x fresh_d_ne_y fresh_d_ne_c fresh_q_ne_p fresh_q_ne_x
+      fresh_q_ne_y fresh_p_ne_x fresh_p_ne_y fresh_x_ne_y fresh_x_ne_c fresh_y_ne_c
+
+/-- Stage 2 of the certificate `gUnirange2ssfdifx`, deriving `fresh_q_ne_d` through `dv_cache_0018`.
+-/
+@[expose]
+noncomputable def gUnirange2ssfdifxStage2 (A B R : Class) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_R : Disjoint A.fv R.fv) (dv_B_R : Disjoint B.fv R.fv) (d q p x y c : Var)
+    (fresh_q_not_A : q ∉ A.fv) (fresh_q_not_B : q ∉ B.fv) (fresh_q_not_R : q ∉ R.fv)
+    (fresh_p_not_A : p ∉ A.fv) (fresh_p_not_B : p ∉ B.fv) (fresh_p_not_R : p ∉ R.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_y_not_B : y ∉ B.fv) (fresh_d_ne_q : d ≠ q)
+    (fresh_d_ne_p : d ≠ p) (fresh_d_ne_x : d ≠ x) (fresh_d_ne_y : d ≠ y) (fresh_d_ne_c : d ≠ c)
+    (fresh_q_ne_p : q ≠ p) (fresh_q_ne_x : q ≠ x) (fresh_q_ne_y : q ≠ y) (fresh_p_ne_x : p ≠ x)
+    (fresh_p_ne_y : p ≠ y) (fresh_x_ne_y : x ≠ y) (fresh_x_ne_c : x ≠ c) (fresh_y_ne_c : y ≠ c)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_q_ne_d : q ≠ d := Ne.symm fresh_d_ne_q
+  have fresh_p_ne_d : p ≠ d := Ne.symm fresh_d_ne_p
+  have fresh_x_ne_d : x ≠ d := Ne.symm fresh_d_ne_x
+  have fresh_y_ne_d : y ≠ d := Ne.symm fresh_d_ne_y
+  have fresh_c_ne_d : c ≠ d := Ne.symm fresh_d_ne_c
+  have fresh_p_ne_q : p ≠ q := Ne.symm fresh_q_ne_p
+  have fresh_x_ne_q : x ≠ q := Ne.symm fresh_q_ne_x
+  have fresh_y_ne_q : y ≠ q := Ne.symm fresh_q_ne_y
+  have fresh_x_ne_p : x ≠ p := Ne.symm fresh_p_ne_x
+  have fresh_y_ne_p : y ≠ p := Ne.symm fresh_p_ne_y
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_c_ne_x : c ≠ x := Ne.symm fresh_x_ne_c
   have fresh_c_ne_y : c ≠ y := Ne.symm fresh_y_ne_c
   have dv_cache_0001 : q ∉ ((Class.cv d)).fv := by
     exact
@@ -2887,7 +2915,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_q_ne_d, not_false_eq_true])
   have dv_cache_0002 : q ∉ ((synCfdpivrange2 R A B)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -2899,12 +2926,10 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0003 : Disjoint (A).fv (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0004 : Disjoint (A).fv ((Class.cv q)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (show Disjoint (A).fv ((Class.cv q)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2914,12 +2939,10 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show q ∉ (A).fv from (by exact fresh_q_not_A))))))
   have dv_cache_0005 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0006 : p ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -2929,8 +2952,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_p_not_A, not_false_eq_true])
   have dv_cache_0007 : Disjoint (B).fv ((Class.cv q)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (show Disjoint (B).fv ((Class.cv q)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2940,14 +2961,10 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show q ∉ (B).fv from (by exact fresh_q_not_B))))))
   have dv_cache_0008 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0009 : p ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -2957,8 +2974,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_p_not_B, not_false_eq_true])
   have dv_cache_0010 : Disjoint ((Class.cv q)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (show Disjoint ((Class.cv q)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -2968,8 +2983,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show q ∉ (R).fv from (by exact fresh_q_not_R))))))
   have dv_cache_0011 : p ∉ ((Class.cv q)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -2980,8 +2993,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_p_ne_q, not_false_eq_true])
   have dv_cache_0012 : p ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -2991,9 +3002,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_p_not_R, not_false_eq_true])
   have dv_cache_0013 : x ∉ ((Class.cv p)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3004,9 +3012,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_x_ne_p, not_false_eq_true])
   have dv_cache_0014 : y ∉ ((Class.cv p)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3017,9 +3022,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_y_ne_p, not_false_eq_true])
   have dv_cache_0015 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3029,9 +3031,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0016 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3041,15 +3040,9 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0017 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0018 : Disjoint (A).fv ((Class.cv p)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (show Disjoint (A).fv ((Class.cv p)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3057,12 +3050,23 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
             (show Disjoint ((A).fv) (({ p } : Finset Var)) from
               (Finset.disjoint_singleton_right.mpr
                 (show p ∉ (A).fv from (by exact fresh_p_not_A))))))
+  exact continuation fresh_q_ne_d fresh_p_ne_d fresh_x_ne_d fresh_y_ne_d fresh_c_ne_d fresh_p_ne_q
+      fresh_x_ne_q fresh_y_ne_q fresh_x_ne_p fresh_y_ne_p fresh_y_ne_x fresh_c_ne_x fresh_c_ne_y
+      dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006
+      dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012
+      dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018
+
+/-- Stage 3 of the certificate `gUnirange2ssfdifx`, deriving `dv_cache_0019` through
+`dv_cache_0029`. -/
+@[expose]
+noncomputable def gUnirange2ssfdifxStage3 (A B R : Class) (p x y : Var) (fresh_p_not_B : p ∉ B.fv)
+    (fresh_p_not_R : p ∉ R.fv) (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_B : x ∉ B.fv)
+    (fresh_x_not_R : x ∉ R.fv) (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_B : y ∉ B.fv)
+    (fresh_y_not_R : y ∉ R.fv) (fresh_p_ne_x : p ≠ x) (fresh_p_ne_y : p ≠ y) (fresh_x_ne_y : x ≠ y)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0019 : Disjoint (A).fv ((synCopk (.cv x) (.cv y))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (show Disjoint (A).fv ((synCopk (.cv x) (.cv y))).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -3085,10 +3089,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                             (show y ∉ (A).fv from (by exact fresh_y_not_A))))))⟩))))
   have dv_cache_0020 : Disjoint (B).fv ((Class.cv p)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (show Disjoint (B).fv ((Class.cv p)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3098,10 +3098,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show p ∉ (B).fv from (by exact fresh_p_not_B))))))
   have dv_cache_0021 : Disjoint (B).fv ((synCopk (.cv x) (.cv y))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact
       (show Disjoint (B).fv ((synCopk (.cv x) (.cv y))).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -3124,10 +3120,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                             (show y ∉ (B).fv from (by exact fresh_y_not_B))))))⟩))))
   have dv_cache_0022 : Disjoint ((Class.cv p)).fv ((synCopk (.cv x) (.cv y))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact
       (show Disjoint ((Class.cv p)).fv ((synCopk (.cv x) (.cv y))).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv,
@@ -3159,10 +3151,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                                   (show p ≠ y from (by exact fresh_p_ne_y))))))))⟩))))
   have dv_cache_0023 : Disjoint ((Class.cv p)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact
       (show Disjoint ((Class.cv p)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3172,10 +3160,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show p ∉ (R).fv from (by exact fresh_p_not_R))))))
   have dv_cache_0024 : Disjoint ((synCopk (.cv x) (.cv y))).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact
       (show Disjoint ((synCopk (.cv x) (.cv y))).fv (R).fv from (by
           rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -3198,11 +3182,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                             (show y ∉ (R).fv from (by exact fresh_y_not_R))))))⟩))))
   have dv_cache_0025 : Disjoint (A).fv ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024
     exact
       (show Disjoint (A).fv ((Class.cv x)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3212,11 +3191,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show x ∉ (A).fv from (by exact fresh_x_not_A))))))
   have dv_cache_0026 : Disjoint (A).fv ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (show Disjoint (A).fv ((Class.cv y)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3226,11 +3200,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show y ∉ (A).fv from (by exact fresh_y_not_A))))))
   have dv_cache_0027 : Disjoint (B).fv ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (show Disjoint (B).fv ((Class.cv x)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3240,11 +3209,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show x ∉ (B).fv from (by exact fresh_x_not_B))))))
   have dv_cache_0028 : Disjoint (B).fv ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
     exact
       (show Disjoint (B).fv ((Class.cv y)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3254,11 +3218,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show y ∉ (B).fv from (by exact fresh_y_not_B))))))
   have dv_cache_0029 : Disjoint ((Class.cv x)).fv ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
     exact
       (show Disjoint ((Class.cv x)).fv ((Class.cv y)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv (x),
@@ -3270,13 +3229,24 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                   (by
                     simpa only [Finset.mem_singleton] using
                       (show x ≠ y from (by exact fresh_x_ne_y))))))))
+  exact continuation dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
+      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
+
+/-- Stage 4 of the certificate `gUnirange2ssfdifx`, deriving `dv_cache_0030` through
+`dv_cache_0044`. -/
+@[expose]
+noncomputable def gUnirange2ssfdifxStage4 (A B R : Class) (d q p x y c : Var)
+    (fresh_d_not_A : d ∉ A.fv) (fresh_d_not_R : d ∉ R.fv) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_c_not_A : c ∉ A.fv)
+    (fresh_c_not_R : c ∉ R.fv) (fresh_d_ne_x : d ≠ x) (fresh_x_ne_d : x ≠ d) (fresh_d_ne_y : d ≠ y)
+    (fresh_y_ne_d : y ≠ d) (fresh_c_ne_d : c ≠ d) (fresh_x_ne_q : x ≠ q) (fresh_y_ne_q : y ≠ q)
+    (fresh_x_ne_p : x ≠ p) (fresh_y_ne_p : y ≠ p) (fresh_y_ne_x : y ≠ x) (fresh_c_ne_x : c ≠ x)
+    (fresh_c_ne_y : c ≠ y) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0030 : Disjoint ((Class.cv x)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
     exact
       (show Disjoint ((Class.cv x)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3286,12 +3256,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
                 (show x ∉ (R).fv from (by exact fresh_x_not_R))))))
   have dv_cache_0031 : Disjoint ((Class.cv y)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030
     exact
       (show Disjoint ((Class.cv y)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3305,12 +3269,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
               (.classMem (.cv p) (synCxpk B B)))
             (.classEq (synCfdminvalp R A B (.cv p)) (.cv q))) (.classMem (.cv x) B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3334,12 +3292,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
             (.classMem (.cv p) (synCxpk B B)))
           (.classEq (synCfdminvalp R A B (.cv p)) (.cv q)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3359,12 +3311,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           compact_fv_not_mem_empty, or_false, not_false_eq_true])
   have dv_cache_0034 : c ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -3374,12 +3320,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_c_not_A, not_false_eq_true])
   have dv_cache_0035 : d ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3389,12 +3329,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_d_not_A, not_false_eq_true])
   have dv_cache_0036 : c ∉ ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -3405,13 +3339,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_c_ne_x, not_false_eq_true])
   have dv_cache_0037 : d ∉ ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3422,13 +3349,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_d_ne_x, not_false_eq_true])
   have dv_cache_0038 : c ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -3439,13 +3359,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_c_ne_y, not_false_eq_true])
   have dv_cache_0039 : d ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3456,13 +3369,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           fresh_d_ne_y, not_false_eq_true])
   have dv_cache_0040 : c ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039
     exact
       (by
         have compact_fv_not_mem_empty : c ∉ (∅ : Finset Var) :=
@@ -3472,13 +3378,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_c_not_R, not_false_eq_true])
   have dv_cache_0041 : d ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3488,24 +3387,9 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_d_not_R, not_false_eq_true])
   have dv_cache_0042 : c ≠ d :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
     exact (show c ≠ d from (by exact fresh_c_ne_d))
   have dv_cache_0043 : x ∉ ((Wff.classMem (.cv d) A)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3517,14 +3401,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           Finset.mem_singleton, fresh_x_ne_d, fresh_x_not_A, or_false, not_false_eq_true])
   have dv_cache_0044 : y ∉ ((Wff.classMem (.cv d) A)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3534,20 +3410,30 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem,
           NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
           Finset.mem_singleton, fresh_y_ne_d, fresh_y_not_A, or_false, not_false_eq_true])
+  exact continuation dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034
+      dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040
+      dv_cache_0041 dv_cache_0042 dv_cache_0043 dv_cache_0044
+
+/-- Stage 5 of the certificate `gUnirange2ssfdifx`, deriving `dv_cache_0045` through `p0001`. -/
+@[expose]
+noncomputable def gUnirange2ssfdifxStage5 (A B R : Class) (d q p x y : Var)
+    (fresh_d_not_A : d ∉ A.fv) (fresh_d_not_B : d ∉ B.fv) (fresh_d_not_R : d ∉ R.fv)
+    (fresh_q_not_A : q ∉ A.fv) (fresh_q_not_B : q ∉ B.fv) (fresh_q_not_R : q ∉ R.fv)
+    (fresh_p_not_A : p ∉ A.fv) (fresh_p_not_B : p ∉ B.fv) (fresh_p_not_R : p ∉ R.fv)
+    (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_q_ne_d : q ≠ d)
+    (fresh_p_ne_d : p ≠ d) (fresh_d_ne_x : d ≠ x) (fresh_d_ne_y : d ≠ y) (fresh_y_ne_d : y ≠ d)
+    (fresh_p_ne_q : p ≠ q) (fresh_y_ne_q : y ≠ q) (fresh_y_ne_p : y ≠ p)
+    (dv_cache_0001 : q ∉ ((Class.cv d)).fv) (dv_cache_0002 : q ∉ ((synCfdpivrange2 R A B)).fv)
+    {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0045 :
     y ∉
       ((synWa (synWa (synWa (synWbr R (synCwe) A) (.classMem (.cv d) (.cv q)))
             (.classMem (.cv p) (synCxpk B B)))
           (.classEq (synCfdminvalp R A B (.cv p)) (.cv q)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3567,14 +3453,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           compact_fv_not_mem_empty, or_false, not_false_eq_true])
   have dv_cache_0046 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3584,14 +3462,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0047 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3601,14 +3471,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0048 : d ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3618,15 +3480,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_d_not_B, not_false_eq_true])
   have dv_cache_0049 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3636,15 +3489,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0050 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3654,39 +3498,12 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0051 : d ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050
     exact (show d ≠ x from (by exact fresh_d_ne_x))
   have dv_cache_0052 : d ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051
     exact (show d ≠ y from (by exact fresh_d_ne_y))
   have dv_cache_0053 : p ∉ ((Wff.classMem (.cv d) (synCfdif R A B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -3701,15 +3518,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have dv_cache_0054 :
     p ∉ ((synWa (synWbr R (synCwe) A) (.classMem (.cv d) (.cv q)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
     exact
       (by
         have compact_fv_not_mem_empty : p ∉ (∅ : Finset Var) :=
@@ -3725,16 +3533,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           compact_fv_not_mem_empty, or_false, not_false_eq_true])
   have dv_cache_0055 : q ∉ ((Wff.classMem (.cv d) (synCfdif R A B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -3748,16 +3546,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           or_false, not_false_eq_true])
   have dv_cache_0056 : q ∉ ((synWbr R (synCwe) A)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -3770,16 +3558,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0057 : d ∉ ((synCuni (synCfdpivrange2 R A B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055 dv_cache_0056
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3792,16 +3570,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0058 : d ∉ ((synCfdif R A B)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3813,16 +3581,6 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
           not_false_eq_true])
   have dv_cache_0059 : d ∉ ((synWbr R (synCwe) A)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057 dv_cache_0058
     exact
       (by
         have compact_fv_not_mem_empty : d ∉ (∅ : Finset Var) :=
@@ -3837,6 +3595,25 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have p0001 :=
     @gBiimpi (.classMem (.cv d) (synCuni (synCfdpivrange2 R A B)))
       (synWrex q (synCfdpivrange2 R A B) (.classMem (.cv d) (.cv q))) p0000
+  exact continuation dv_cache_0045 dv_cache_0046 dv_cache_0047 dv_cache_0048 dv_cache_0049
+      dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053 dv_cache_0054 dv_cache_0055
+      dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059 p0001
+
+/-- Stage 6 of the certificate `gUnirange2ssfdifx`, deriving `p0002` through `p0031`. -/
+@[expose]
+noncomputable def gUnirange2ssfdifxStage6 (A B R : Class)
+    (hyp_unirange2ssfdifx_1 : Nominal.NPrf (.classMem R (synCvv)))
+    (hyp_unirange2ssfdifx_2 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_unirange2ssfdifx_3 : Nominal.NPrf (.classMem B (synCvv))) (d q p x y : Var)
+    (dv_cache_0003 : Disjoint (A).fv (B).fv) (dv_cache_0004 : Disjoint (A).fv ((Class.cv q)).fv)
+    (dv_cache_0005 : Disjoint (A).fv (R).fv) (dv_cache_0006 : p ∉ (A).fv)
+    (dv_cache_0007 : Disjoint (B).fv ((Class.cv q)).fv) (dv_cache_0008 : Disjoint (B).fv (R).fv)
+    (dv_cache_0009 : p ∉ (B).fv) (dv_cache_0010 : Disjoint ((Class.cv q)).fv (R).fv)
+    (dv_cache_0011 : p ∉ ((Class.cv q)).fv) (dv_cache_0012 : p ∉ (R).fv)
+    (dv_cache_0013 : x ∉ ((Class.cv p)).fv) (dv_cache_0014 : y ∉ ((Class.cv p)).fv)
+    (dv_cache_0015 : x ∉ (B).fv) (dv_cache_0016 : y ∉ (B).fv) (dv_cache_0017 : x ≠ y) (p0001 : _)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0002 :=
     @gA1i
       (.imp (.classMem (.cv d) (synCuni (synCfdpivrange2 R A B)))
@@ -3998,6 +3775,33 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
             (.classEq (synCfdminvalp R A B (.cv p)) (.cv q))) (.classMem (.cv x) B))
         (.classMem (.cv y) B))
       (.classEq (.cv p) (synCopk (.cv x) (.cv y)))
+  exact continuation p0002 p0005 p0011 p0012 p0013 p0015 p0018 p0022 p0030 p0031
+
+/-- Stage 7 of the certificate `gUnirange2ssfdifx`, deriving `p0032` through `p0060`. -/
+@[expose]
+noncomputable def gUnirange2ssfdifxStage7 (A B R : Class) (d q p x y c : Var)
+    (dv_cache_0003 : Disjoint (A).fv (B).fv) (dv_cache_0005 : Disjoint (A).fv (R).fv)
+    (dv_cache_0008 : Disjoint (B).fv (R).fv) (dv_cache_0018 : Disjoint (A).fv ((Class.cv p)).fv)
+    (dv_cache_0019 : Disjoint (A).fv ((synCopk (.cv x) (.cv y))).fv)
+    (dv_cache_0020 : Disjoint (B).fv ((Class.cv p)).fv)
+    (dv_cache_0021 : Disjoint (B).fv ((synCopk (.cv x) (.cv y))).fv)
+    (dv_cache_0022 : Disjoint ((Class.cv p)).fv ((synCopk (.cv x) (.cv y))).fv)
+    (dv_cache_0023 : Disjoint ((Class.cv p)).fv (R).fv)
+    (dv_cache_0024 : Disjoint ((synCopk (.cv x) (.cv y))).fv (R).fv)
+    (dv_cache_0025 : Disjoint (A).fv ((Class.cv x)).fv)
+    (dv_cache_0026 : Disjoint (A).fv ((Class.cv y)).fv)
+    (dv_cache_0027 : Disjoint (B).fv ((Class.cv x)).fv)
+    (dv_cache_0028 : Disjoint (B).fv ((Class.cv y)).fv)
+    (dv_cache_0029 : Disjoint ((Class.cv x)).fv ((Class.cv y)).fv)
+    (dv_cache_0030 : Disjoint ((Class.cv x)).fv (R).fv)
+    (dv_cache_0031 : Disjoint ((Class.cv y)).fv (R).fv) (dv_cache_0032 : _) (dv_cache_0033 : _)
+    (dv_cache_0034 : c ∉ (A).fv) (dv_cache_0035 : d ∉ (A).fv)
+    (dv_cache_0036 : c ∉ ((Class.cv x)).fv) (dv_cache_0037 : d ∉ ((Class.cv x)).fv)
+    (dv_cache_0038 : c ∉ ((Class.cv y)).fv) (dv_cache_0039 : d ∉ ((Class.cv y)).fv)
+    (dv_cache_0040 : c ∉ (R).fv) (dv_cache_0041 : d ∉ (R).fv) (dv_cache_0042 : c ≠ d) (p0012 : _)
+    (p0013 : _) (p0015 : _) (p0018 : _) (p0022 : _) (p0030 : _) (p0031 : _) {Result : Type}
+    (continuation : _ → _ → Result) :=
+  show Result from by
   have p0032 :=
     @gFdminvalpeq4 A B (.cv p) (synCopk (.cv x) (.cv y)) R dv_cache_0003 dv_cache_0018
       dv_cache_0019 dv_cache_0005 dv_cache_0020 dv_cache_0021 dv_cache_0008 dv_cache_0022
@@ -4158,6 +3962,28 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
         (synWral c A (.imp (.classMem (.cv c) (synCsep2 (.cv x) (.cv y)))
             (synWbr (.cv d) R (.cv c)))))
       p0059
+  exact continuation p0058 p0060
+
+/-- Stage 8 of the certificate `gUnirange2ssfdifx`, deriving `p0061` through `p0125`. -/
+@[expose]
+noncomputable def gUnirange2ssfdifxStage8 (A B R : Class) (d q p x y c : Var)
+    (dv_cache_0003 : Disjoint (A).fv (B).fv) (dv_cache_0005 : Disjoint (A).fv (R).fv)
+    (dv_cache_0008 : Disjoint (B).fv (R).fv) (dv_cache_0015 : x ∉ (B).fv)
+    (dv_cache_0016 : y ∉ (B).fv) (dv_cache_0017 : x ≠ y) (dv_cache_0033 : _)
+    (dv_cache_0035 : d ∉ (A).fv) (dv_cache_0041 : d ∉ (R).fv)
+    (dv_cache_0043 : x ∉ ((Wff.classMem (.cv d) A)).fv)
+    (dv_cache_0044 : y ∉ ((Wff.classMem (.cv d) A)).fv) (dv_cache_0045 : _)
+    (dv_cache_0046 : x ∉ (A).fv) (dv_cache_0047 : y ∉ (A).fv) (dv_cache_0048 : d ∉ (B).fv)
+    (dv_cache_0049 : x ∉ (R).fv) (dv_cache_0050 : y ∉ (R).fv) (dv_cache_0051 : d ≠ x)
+    (dv_cache_0052 : d ≠ y) (dv_cache_0053 : p ∉ ((Wff.classMem (.cv d) (synCfdif R A B))).fv)
+    (dv_cache_0054 : p ∉ ((synWa (synWbr R (synCwe) A) (.classMem (.cv d) (.cv q)))).fv)
+    (dv_cache_0055 : q ∉ ((Wff.classMem (.cv d) (synCfdif R A B))).fv)
+    (dv_cache_0056 : q ∉ ((synWbr R (synCwe) A)).fv)
+    (dv_cache_0057 : d ∉ ((synCuni (synCfdpivrange2 R A B))).fv)
+    (dv_cache_0058 : d ∉ ((synCfdif R A B)).fv) (dv_cache_0059 : d ∉ ((synWbr R (synCwe) A)).fv)
+    (p0002 : _) (p0005 : _) (p0011 : _) (p0058 : _) (p0060 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0061 :=
     @gSimpll (.classMem (.cv d) A) (.classMem (.cv d) (synCsep2 (.cv x) (.cv y)))
       (synWral c A (.imp (.classMem (.cv c) (synCsep2 (.cv x) (.cv y)))
@@ -4257,6 +4083,77 @@ noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
   have p0125 :=
     @gSsrdv (synWbr R (synCwe) A) d (synCuni (synCfdpivrange2 R A B))
       (synCfdif R A B) dv_cache_0057 dv_cache_0058 dv_cache_0059 p0124
+  exact continuation p0125
+
+/-- Checked nominal proof certificate identified upstream as `g_unirange2ssfdifx`. -/
+@[expose]
+noncomputable def gUnirange2ssfdifx (A : Class) (B : Class) (R : Class)
+    (dv_A_B : Disjoint A.fv B.fv) (dv_A_R : Disjoint A.fv R.fv)
+    (dv_B_R : Disjoint B.fv R.fv)
+    (hyp_unirange2ssfdifx_1 : Nominal.NPrf (.classMem R (synCvv)))
+    (hyp_unirange2ssfdifx_2 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_unirange2ssfdifx_3 : Nominal.NPrf (.classMem B (synCvv))) :
+    Nominal.NPrf
+      (.imp (synWbr R (synCwe) A)
+        (synWss (synCuni (synCfdpivrange2 R A B)) (synCfdif R A B))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv
+  let d : Var := freshVar proofSupport 0
+  let q : Var := freshVar proofSupport 1
+  let p : Var := freshVar proofSupport 2
+  let x : Var := freshVar proofSupport 3
+  let y : Var := freshVar proofSupport 4
+  let c : Var := freshVar proofSupport 5
+  refine gUnirange2ssfdifxStage1 A B R fun fresh_d_not_A fresh_d_not_B fresh_d_not_R fresh_q_not_A
+      fresh_q_not_B fresh_q_not_R fresh_p_not_A fresh_p_not_B fresh_p_not_R fresh_x_not_A
+      fresh_x_not_B fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_c_not_A
+      fresh_c_not_R fresh_d_ne_q fresh_d_ne_p fresh_d_ne_x fresh_d_ne_y fresh_d_ne_c fresh_q_ne_p
+      fresh_q_ne_x fresh_q_ne_y fresh_p_ne_x fresh_p_ne_y fresh_x_ne_y fresh_x_ne_c
+      fresh_y_ne_c ↦ ?_
+  refine gUnirange2ssfdifxStage2 A B R dv_A_B dv_A_R dv_B_R d q p x y c fresh_q_not_A fresh_q_not_B
+      fresh_q_not_R fresh_p_not_A fresh_p_not_B fresh_p_not_R fresh_x_not_B fresh_y_not_B
+      fresh_d_ne_q fresh_d_ne_p fresh_d_ne_x fresh_d_ne_y fresh_d_ne_c fresh_q_ne_p fresh_q_ne_x
+      fresh_q_ne_y fresh_p_ne_x fresh_p_ne_y fresh_x_ne_y fresh_x_ne_c fresh_y_ne_c fun fresh_q_ne_d
+      fresh_p_ne_d fresh_x_ne_d fresh_y_ne_d fresh_c_ne_d fresh_p_ne_q fresh_x_ne_q fresh_y_ne_q
+      fresh_x_ne_p fresh_y_ne_p fresh_y_ne_x fresh_c_ne_x fresh_c_ne_y dv_cache_0001 dv_cache_0002
+      dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008
+      dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014
+      dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 ↦ ?_
+  refine gUnirange2ssfdifxStage3 A B R p x y fresh_p_not_B fresh_p_not_R fresh_x_not_A fresh_x_not_B
+      fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_p_ne_x fresh_p_ne_y fresh_x_ne_y
+      fun dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024
+      dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029 ↦ ?_
+  refine gUnirange2ssfdifxStage4 A B R d q p x y c fresh_d_not_A fresh_d_not_R fresh_x_not_A
+      fresh_x_not_B fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_c_not_A
+      fresh_c_not_R fresh_d_ne_x fresh_x_ne_d fresh_d_ne_y fresh_y_ne_d fresh_c_ne_d fresh_x_ne_q
+      fresh_y_ne_q fresh_x_ne_p fresh_y_ne_p fresh_y_ne_x fresh_c_ne_x fresh_c_ne_y fun
+      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
+      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
+      dv_cache_0042 dv_cache_0043 dv_cache_0044 ↦ ?_
+  refine gUnirange2ssfdifxStage5 A B R d q p x y fresh_d_not_A fresh_d_not_B fresh_d_not_R
+      fresh_q_not_A fresh_q_not_B fresh_q_not_R fresh_p_not_A fresh_p_not_B fresh_p_not_R
+      fresh_x_not_A fresh_x_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_q_ne_d
+      fresh_p_ne_d fresh_d_ne_x fresh_d_ne_y fresh_y_ne_d fresh_p_ne_q fresh_y_ne_q fresh_y_ne_p
+      dv_cache_0001 dv_cache_0002 fun dv_cache_0045 dv_cache_0046 dv_cache_0047 dv_cache_0048
+      dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053 dv_cache_0054
+      dv_cache_0055 dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059 p0001 ↦ ?_
+  refine gUnirange2ssfdifxStage6 A B R hyp_unirange2ssfdifx_1 hyp_unirange2ssfdifx_2
+      hyp_unirange2ssfdifx_3 d q p x y dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006
+      dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012
+      dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 p0001 fun p0002 p0005
+      p0011 p0012 p0013 p0015 p0018 p0022 p0030 p0031 ↦ ?_
+  refine gUnirange2ssfdifxStage7 A B R d q p x y c dv_cache_0003 dv_cache_0005 dv_cache_0008
+      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
+      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
+      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
+      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
+      dv_cache_0042 p0012 p0013 p0015 p0018 p0022 p0030 p0031 fun p0058 p0060 ↦ ?_
+  refine gUnirange2ssfdifxStage8 A B R d q p x y c dv_cache_0003 dv_cache_0005 dv_cache_0008
+      dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0033 dv_cache_0035 dv_cache_0041
+      dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047 dv_cache_0048
+      dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053 dv_cache_0054
+      dv_cache_0055 dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059 p0002 p0005 p0011 p0058
+      p0060 fun p0125 ↦ ?_
   exact p0125
 
 
@@ -4815,19 +4712,11 @@ noncomputable def gFdrowex2 (A : Class) (B : Class) (C : Class) (R : Class)
       (synCin (synCfdif R A B) (.cab d (.classMem C (.cv d)))) (synCvv) p0009 p0015
   exact p0016
 
-/-- Checked nominal proof certificate identified upstream as `g_elfdcodeg`. -/
+/-- Stage 1 of the certificate `gElfdcodeg`, deriving `fresh_q_ne_x` through `fresh_q_not_R`. -/
 @[expose]
-noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : Class)
-    (R : Class) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
-    (_dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv) (dv_A_x : x ∉ A.fv)
-    (dv_B_C : Disjoint B.fv C.fv) (_dv_B_D : Disjoint B.fv D.fv)
-    (dv_B_R : Disjoint B.fv R.fv) (dv_B_x : x ∉ B.fv) (_dv_C_D : Disjoint C.fv D.fv)
-    (dv_C_R : Disjoint C.fv R.fv) (dv_C_x : x ∉ C.fv) (_dv_D_R : Disjoint D.fv R.fv)
-    (dv_D_x : x ∉ D.fv) (dv_R_x : x ∉ R.fv) :
-    Nominal.NPrf
-      (.imp (.classMem D (synCvv)) (synWb (.classMem D (synCfdcode R A B C))
-          (synWrex x C (.classEq D (synCfdrow R A B (.cv x)))))) :=
-  by
+noncomputable def gElfdcodegStage1 (x : Var) (A B C D R : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := ({ x } : Finset Var) ∪ A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv
   let q : Var := freshVar proofSupport 0
   have fresh_q : q ∉ proofSupport :=
@@ -4841,7 +4730,6 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_left _
                 (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))))
-  have fresh_x_ne_q : x ≠ q := Ne.symm fresh_q_ne_x
   have fresh_q_not_A : q ∉ A.fv := by
     intro h
     exact
@@ -4865,6 +4753,20 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
   have fresh_q_not_R : q ∉ R.fv := by
     intro h
     exact fresh_q (Finset.mem_union_right _ (h))
+  exact continuation fresh_q_ne_x fresh_q_not_A fresh_q_not_B fresh_q_not_C fresh_q_not_D
+      fresh_q_not_R
+
+/-- Stage 2 of the certificate `gElfdcodeg`, deriving `fresh_x_ne_q` through `p0004`. -/
+@[expose]
+noncomputable def gElfdcodegStage2 (x : Var) (A B C D R : Class) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_C : Disjoint A.fv C.fv) (dv_A_R : Disjoint A.fv R.fv) (dv_A_x : x ∉ A.fv)
+    (dv_B_C : Disjoint B.fv C.fv) (dv_B_R : Disjoint B.fv R.fv) (dv_B_x : x ∉ B.fv)
+    (dv_C_R : Disjoint C.fv R.fv) (dv_C_x : x ∉ C.fv) (dv_D_x : x ∉ D.fv) (dv_R_x : x ∉ R.fv)
+    (q : Var) (fresh_q_ne_x : q ≠ x) (fresh_q_not_A : q ∉ A.fv) (fresh_q_not_B : q ∉ B.fv)
+    (fresh_q_not_C : q ∉ C.fv) (fresh_q_not_D : q ∉ D.fv) (fresh_q_not_R : q ∉ R.fv) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  have fresh_x_ne_q : x ≠ q := Ne.symm fresh_q_ne_x
   have dv_cache_0001 : x ∉ ((Wff.classEq (.cv q) D)).fv := by
     exact
       (by
@@ -4877,22 +4779,18 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
           Finset.mem_singleton, fresh_x_ne_q, dv_D_x, or_false, not_false_eq_true])
   have dv_cache_0002 : Disjoint (A).fv (B).fv :=
     by
-    clear dv_cache_0001
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0003 : Disjoint (A).fv (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (show Disjoint (A).fv (C).fv from (show Disjoint (A).fv (C).fv from (by exact dv_A_C)))
   have dv_cache_0004 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0005 : q ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4902,7 +4800,6 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [fresh_q_not_A, not_false_eq_true])
   have dv_cache_0006 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4912,20 +4809,14 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [dv_A_x, not_false_eq_true])
   have dv_cache_0007 : Disjoint (B).fv (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (show Disjoint (B).fv (C).fv from (show Disjoint (B).fv (C).fv from (by exact dv_B_C)))
   have dv_cache_0008 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0009 : q ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4935,8 +4826,6 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [fresh_q_not_B, not_false_eq_true])
   have dv_cache_0010 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4946,14 +4835,10 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [dv_B_x, not_false_eq_true])
   have dv_cache_0011 : Disjoint (C).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (show Disjoint (C).fv (R).fv from (show Disjoint (C).fv (R).fv from (by exact dv_C_R)))
   have dv_cache_0012 : q ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4963,9 +4848,6 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [fresh_q_not_C, not_false_eq_true])
   have dv_cache_0013 : x ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4975,9 +4857,6 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [dv_C_x, not_false_eq_true])
   have dv_cache_0014 : q ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4987,9 +4866,6 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [fresh_q_not_R, not_false_eq_true])
   have dv_cache_0015 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4999,15 +4875,9 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [dv_R_x, not_false_eq_true])
   have dv_cache_0016 : q ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact (show q ≠ x from (by exact fresh_q_ne_x))
   have dv_cache_0017 : q ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -5017,9 +4887,6 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
         simp only [fresh_q_not_D, not_false_eq_true])
   have dv_cache_0018 : q ∉ ((synWrex x C (.classEq D (synCfdrow R A B (.cv x))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -5047,16 +4914,35 @@ noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : 
     @gElab2g (synWrex x C (.classEq (.cv q) (synCfdrow R A B (.cv x))))
       (synWrex x C (.classEq D (synCfdrow R A B (.cv x)))) q D (synCfdcode R A B C)
       (synCvv) dv_cache_0017 dv_cache_0018 p0002 p0003
+  exact continuation p0004
+
+/-- Checked nominal proof certificate identified upstream as `g_elfdcodeg`. -/
+@[expose]
+noncomputable def gElfdcodeg (x : Var) (A : Class) (B : Class) (C : Class) (D : Class)
+    (R : Class) (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
+    (_dv_A_D : Disjoint A.fv D.fv) (dv_A_R : Disjoint A.fv R.fv) (dv_A_x : x ∉ A.fv)
+    (dv_B_C : Disjoint B.fv C.fv) (_dv_B_D : Disjoint B.fv D.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_B_x : x ∉ B.fv) (_dv_C_D : Disjoint C.fv D.fv)
+    (dv_C_R : Disjoint C.fv R.fv) (dv_C_x : x ∉ C.fv) (_dv_D_R : Disjoint D.fv R.fv)
+    (dv_D_x : x ∉ D.fv) (dv_R_x : x ∉ R.fv) :
+    Nominal.NPrf
+      (.imp (.classMem D (synCvv)) (synWb (.classMem D (synCfdcode R A B C))
+          (synWrex x C (.classEq D (synCfdrow R A B (.cv x)))))) :=
+  by
+  let proofSupport : Finset Var := ({ x } : Finset Var) ∪ A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv
+  let q : Var := freshVar proofSupport 0
+  refine gElfdcodegStage1 x A B C D R fun fresh_q_ne_x fresh_q_not_A fresh_q_not_B fresh_q_not_C
+      fresh_q_not_D fresh_q_not_R ↦ ?_
+  refine gElfdcodegStage2 x A B C D R dv_A_B dv_A_C dv_A_R dv_A_x dv_B_C dv_B_R dv_B_x dv_C_R dv_C_x
+      dv_D_x dv_R_x q fresh_q_ne_x fresh_q_not_A fresh_q_not_B fresh_q_not_C fresh_q_not_D
+      fresh_q_not_R fun p0004 ↦ ?_
   exact p0004
 
-/-- Checked nominal proof certificate identified upstream as `g_fdcodesspw2`. -/
+/-- Stage 1 of the certificate `gFdcodesspw2`, deriving `fresh_q_not_A` through `fresh_q_ne_x`. -/
 @[expose]
-noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
-    (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
-    (dv_A_R : Disjoint A.fv R.fv) (dv_B_C : Disjoint B.fv C.fv)
-    (dv_B_R : Disjoint B.fv R.fv) (dv_C_R : Disjoint C.fv R.fv) :
-    Nominal.NPrf (synWss (synCfdcode R A B C) (synCpw (synCfdif R A B))) :=
-  by
+noncomputable def gFdcodesspw2Stage1 (A B C R : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv
   let q : Var := freshVar proofSupport 0
   let x : Var := freshVar proofSupport 1
@@ -5064,6 +4950,10 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_q_not_A : q ∉ A.fv := by
     intro h
     exact
@@ -5080,10 +4970,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
   have fresh_q_not_R : q ∉ R.fv := by
     intro h
     exact fresh_q (Finset.mem_union_right _ (h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -5104,18 +4990,30 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_q_not_A fresh_q_not_B fresh_q_not_C fresh_q_not_R fresh_x_not_A
+      fresh_x_not_B fresh_x_not_C fresh_x_not_R fresh_q_ne_x
+
+/-- Stage 2 of the certificate `gFdcodesspw2`, deriving `fresh_x_ne_q` through `dv_cache_0021`. -/
+@[expose]
+noncomputable def gFdcodesspw2Stage2 (A B C R : Class) (dv_A_B : Disjoint A.fv B.fv)
+    (dv_A_C : Disjoint A.fv C.fv) (dv_A_R : Disjoint A.fv R.fv) (dv_B_C : Disjoint B.fv C.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_C_R : Disjoint C.fv R.fv) (q x : Var)
+    (fresh_q_not_A : q ∉ A.fv) (fresh_q_not_B : q ∉ B.fv) (fresh_q_not_C : q ∉ C.fv)
+    (fresh_q_not_R : q ∉ R.fv) (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_B : x ∉ B.fv)
+    (fresh_x_not_C : x ∉ C.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_q_ne_x : q ≠ x) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → Result) :=
+  show Result from by
   have fresh_x_ne_q : x ≠ q := Ne.symm fresh_q_ne_x
   have dv_cache_0001 : Disjoint (A).fv (B).fv := by
     exact
       (show Disjoint (A).fv (B).fv from (show Disjoint (A).fv (B).fv from (by exact dv_A_B)))
   have dv_cache_0002 : Disjoint (A).fv (C).fv :=
     by
-    clear dv_cache_0001
     exact
       (show Disjoint (A).fv (C).fv from (show Disjoint (A).fv (C).fv from (by exact dv_A_C)))
   have dv_cache_0003 : Disjoint (A).fv ((Class.cv q)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (show Disjoint (A).fv ((Class.cv q)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -5125,12 +5023,10 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
                 (show q ∉ (A).fv from (by exact fresh_q_not_A))))))
   have dv_cache_0004 : Disjoint (A).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (show Disjoint (A).fv (R).fv from (show Disjoint (A).fv (R).fv from (by exact dv_A_R)))
   have dv_cache_0005 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -5140,13 +5036,10 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0006 : Disjoint (B).fv (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (show Disjoint (B).fv (C).fv from (show Disjoint (B).fv (C).fv from (by exact dv_B_C)))
   have dv_cache_0007 : Disjoint (B).fv ((Class.cv q)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (show Disjoint (B).fv ((Class.cv q)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -5156,14 +5049,10 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
                 (show q ∉ (B).fv from (by exact fresh_q_not_B))))))
   have dv_cache_0008 : Disjoint (B).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (show Disjoint (B).fv (R).fv from (show Disjoint (B).fv (R).fv from (by exact dv_B_R)))
   have dv_cache_0009 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -5173,8 +5062,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0010 : Disjoint (C).fv ((Class.cv q)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (show Disjoint (C).fv ((Class.cv q)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -5184,14 +5071,10 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
                 (show q ∉ (C).fv from (by exact fresh_q_not_C))))))
   have dv_cache_0011 : Disjoint (C).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (show Disjoint (C).fv (R).fv from (show Disjoint (C).fv (R).fv from (by exact dv_C_R)))
   have dv_cache_0012 : x ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -5201,9 +5084,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
         simp only [fresh_x_not_C, not_false_eq_true])
   have dv_cache_0013 : Disjoint ((Class.cv q)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (show Disjoint ((Class.cv q)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -5213,9 +5093,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
                 (show q ∉ (R).fv from (by exact fresh_q_not_R))))))
   have dv_cache_0014 : x ∉ ((Class.cv q)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -5226,9 +5103,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
           fresh_x_ne_q, not_false_eq_true])
   have dv_cache_0015 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -5238,9 +5112,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0016 : Disjoint (A).fv ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (show Disjoint (A).fv ((Class.cv x)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -5250,9 +5121,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
                 (show x ∉ (A).fv from (by exact fresh_x_not_A))))))
   have dv_cache_0017 : Disjoint (B).fv ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (show Disjoint (B).fv ((Class.cv x)).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -5262,9 +5130,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
                 (show x ∉ (B).fv from (by exact fresh_x_not_B))))))
   have dv_cache_0018 : Disjoint ((Class.cv x)).fv (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (show Disjoint ((Class.cv x)).fv (R).fv from (by
           rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -5274,10 +5139,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
                 (show x ∉ (R).fv from (by exact fresh_x_not_R))))))
   have dv_cache_0019 : x ∉ ((Wff.classMem (.cv q) (synCpw (synCfdif R A B)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -5292,10 +5153,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
           or_false, not_false_eq_true])
   have dv_cache_0020 : q ∉ ((synCfdcode R A B C)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -5307,10 +5164,6 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
           or_false, not_false_eq_true])
   have dv_cache_0021 : q ∉ ((synCpw (synCfdif R A B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -5320,6 +5173,29 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
         simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw,
           NFChoice.Compiler.WPPCompactSyntaxFVExplicit.fv_syn_cfdif, Finset.mem_union,
           fresh_q_not_A, fresh_q_not_B, fresh_q_not_R, or_false, not_false_eq_true])
+  exact continuation dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
+      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
+      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
+
+/-- Stage 3 of the certificate `gFdcodesspw2`, deriving `p0000` through `p0012`. -/
+@[expose]
+noncomputable def gFdcodesspw2Stage3 (A B C R : Class) (q x : Var)
+    (dv_cache_0001 : Disjoint (A).fv (B).fv) (dv_cache_0002 : Disjoint (A).fv (C).fv)
+    (dv_cache_0003 : Disjoint (A).fv ((Class.cv q)).fv) (dv_cache_0004 : Disjoint (A).fv (R).fv)
+    (dv_cache_0005 : x ∉ (A).fv) (dv_cache_0006 : Disjoint (B).fv (C).fv)
+    (dv_cache_0007 : Disjoint (B).fv ((Class.cv q)).fv) (dv_cache_0008 : Disjoint (B).fv (R).fv)
+    (dv_cache_0009 : x ∉ (B).fv) (dv_cache_0010 : Disjoint (C).fv ((Class.cv q)).fv)
+    (dv_cache_0011 : Disjoint (C).fv (R).fv) (dv_cache_0012 : x ∉ (C).fv)
+    (dv_cache_0013 : Disjoint ((Class.cv q)).fv (R).fv) (dv_cache_0014 : x ∉ ((Class.cv q)).fv)
+    (dv_cache_0015 : x ∉ (R).fv) (dv_cache_0016 : Disjoint (A).fv ((Class.cv x)).fv)
+    (dv_cache_0017 : Disjoint (B).fv ((Class.cv x)).fv)
+    (dv_cache_0018 : Disjoint ((Class.cv x)).fv (R).fv)
+    (dv_cache_0019 : x ∉ ((Wff.classMem (.cv q) (synCpw (synCfdif R A B)))).fv)
+    (dv_cache_0020 : q ∉ ((synCfdcode R A B C)).fv)
+    (dv_cache_0021 : q ∉ ((synCpw (synCfdif R A B))).fv) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0000 := @gVex q
   have p0001 :=
     @gElfdcodeg x A B C (.cv q) R dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
@@ -5351,6 +5227,31 @@ noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
   have p0012 :=
     @gSsriv q (synCfdcode R A B C) (synCpw (synCfdif R A B)) dv_cache_0020
       dv_cache_0021 p0011
+  exact continuation p0012
+
+/-- Checked nominal proof certificate identified upstream as `g_fdcodesspw2`. -/
+@[expose]
+noncomputable def gFdcodesspw2 (A : Class) (B : Class) (C : Class) (R : Class)
+    (dv_A_B : Disjoint A.fv B.fv) (dv_A_C : Disjoint A.fv C.fv)
+    (dv_A_R : Disjoint A.fv R.fv) (dv_B_C : Disjoint B.fv C.fv)
+    (dv_B_R : Disjoint B.fv R.fv) (dv_C_R : Disjoint C.fv R.fv) :
+    Nominal.NPrf (synWss (synCfdcode R A B C) (synCpw (synCfdif R A B))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv
+  let q : Var := freshVar proofSupport 0
+  let x : Var := freshVar proofSupport 1
+  refine gFdcodesspw2Stage1 A B C R fun fresh_q_not_A fresh_q_not_B fresh_q_not_C fresh_q_not_R
+      fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R fresh_q_ne_x ↦ ?_
+  refine gFdcodesspw2Stage2 A B C R dv_A_B dv_A_C dv_A_R dv_B_C dv_B_R dv_C_R q x fresh_q_not_A
+      fresh_q_not_B fresh_q_not_C fresh_q_not_R fresh_x_not_A fresh_x_not_B fresh_x_not_C
+      fresh_x_not_R fresh_q_ne_x fun dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
+      dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 ↦ ?_
+  refine gFdcodesspw2Stage3 A B C R q x dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
+      dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 fun p0012 ↦ ?_
   exact p0012
 
 
