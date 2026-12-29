@@ -794,12 +794,12 @@ theorem CONVEX_RCONE_GE (a : V3) (b : V3) (r : ℝ) (hr : 0 ≤ r) :
 
 private theorem p12_finite_permute (n : ℕ) :
     Set.Finite {p : Equiv.Perm ℕ | ∀ j : ℕ, n ≤ j → p j = j} := by
-  have hlt : ∀ (p : {p : Equiv.Perm ℕ | ∀ j, n ≤ j → p j = j}) (i : Fin n), p.1 i < n := fun p i =>
-    by
+  have hlt : ∀ (p : {p : Equiv.Perm ℕ | ∀ j, n ≤ j → p j = j}) (i : Fin n), p.val i < n := by
+    intro p i
     by_contra h
-    have := p.1.injective (p.2 (p.1 i) (Nat.le_of_not_lt h)).symm
+    have := p.val.injective (p.property (p.val i) (Nat.le_of_not_lt h)).symm
     omega
-  refine Finite.of_injective (f := fun p (i : Fin n) => (⟨p.1 i, hlt p i⟩ : Fin n)) ?_
+  refine Finite.of_injective (f := fun p (i : Fin n) => (⟨p.val i, hlt p i⟩ : Fin n)) ?_
   rintro ⟨p, hp⟩ ⟨q, hq⟩ h
   refine Subtype.ext (Equiv.ext fun j => ?_)
   by_cases hj : j < n
@@ -1075,7 +1075,7 @@ private theorem p12_Ψ_image_closed (a b c d : V3) :
   have hy : y ∈ (LinearMap.range Ψ : Submodule ℝ V3) := hGcl.isSeqClosed hxmem hx
   obtain ⟨σ, hσ⟩ := LinearMap.exists_rightInverse_of_surjective Ψ.rangeRestrict
     (LinearMap.range_rangeRestrict Ψ)
-  have hσkey : ∀ w : LinearMap.range Ψ, Ψ (σ w) = w.1 := fun w =>
+  have hσkey : ∀ w : LinearMap.range Ψ, Ψ (σ w) = w.val := fun w =>
     congrArg Subtype.val (LinearMap.congr_fun hσ w)
   have hsub : ∀ n, σ ⟨x n, hxmem n⟩ ∈
       (({r : ℝ × ℝ × ℝ | 0 ≤ r.2.1 ∧ 0 ≤ r.2.2} : Set (ℝ × ℝ × ℝ)) +
