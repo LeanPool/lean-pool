@@ -78,7 +78,7 @@ lemma norm_det_compressedGramOp_padic_le (ι : PrimePadicIso) (int : ∀ ζ (φ 
     ⟨?_, tst ((smallHookNumber j : ℂ) • z a)⟩
   any_goals intros; apply int; intro; rw [← weylGauge_embFin, @weylGauge_le_one_iff (hk := hγ _)]
   · simp [← det_toMatrix z, toMatrix_apply, ← z.coord_apply, e, compressedGramOp,
-      adjoint_inner_right, det_apply]
+      adjoint_inner_right, det_apply, inner_smul_right]
   · simp [f, IsUltrametricDist.norm_intCast_le_one]
   simpa [Y] using fun i ↦ hz (_, i) a
 
@@ -99,11 +99,12 @@ lemma norm_det_compressedGramOp_arch_le (e : L = (D.goodLift ϑ j).range) (S : �
   have := congr(‖σ (inner ℂ (gl (.toLp 2 (star ∘ σ.symm ∘ star ∘ σ ∘ ζ ·)))
     ($h.apply_eq_smul).val)‖).ge
   conv at this =>
-    simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀']
+    simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀', inner_smul_right]
   conv at S =>
     simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀']
-  grw [show σ (inner ..) = ∑ i, weylNormSq (σ <| ζ i ·) by simp [ζ, inner, coe_weylNormSq,
-    dotProduct, mulVec, mul_comm (conj _)], norm_map_inner_le, normSqAt_starProjection_le _ hw t
+  grw [show σ (inner ..) = ∑ i, weylNormSq (σ <| ζ i ·) by simp [ζ, inner, PiLp.inner_apply,
+    coe_weylNormSq, dotProduct, mulVec, mul_comm (conj _)], norm_map_inner_le,
+    normSqAt_starProjection_le _ hw t
     D.isCentralProj_e₀ (e ▸ D.range_goodLift_le fun _ _ a _ k m ↦ ⟨D.range_tupleIdem_le k m,
     heckePolyOnForms_testValue_eq_zero _ _ (D.lifts_auxLift _ a.2)⟩) (tst z), S, S] at this
   simpa [ζ, comp_def, abs_of_pos, field, ↓Complex.norm_real, le_of_lt, (sum_pos' (by simp)
