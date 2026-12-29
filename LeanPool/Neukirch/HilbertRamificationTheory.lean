@@ -752,7 +752,7 @@ theorem ramificationIdx_mul_inertiaDegOfIsGalois (L : Type*) [Field L] [NumberFi
   intro P hp
   let := ((primesOver_mem p P).mp hp).1
   let := ((primesOver_mem p P).mp hp).2
-  rw [ramificationIdx_eq_ramificationIdxOfIsGalois, inertiaDeg_eq_inertiaDegOfIsGalois p P]
+  rw [ramificationIdx_eq_ramificationIdxOfIsGalois p P, inertiaDeg_eq_inertiaDegOfIsGalois p P]
 
 
 
@@ -1040,7 +1040,7 @@ theorem ResidueGaloisHom_surjective [hn : Normal K L] :
     _ = β.val := by
       rw [← hb]
       congr
-      apply Subtype.val_inj.mp
+      apply RingOfIntegers.ext
       have ha : τ a.val = τ (AdjoinSimple.gen K a.val).val := rfl
       rw [← PowerBasis.lift_gen (IntermediateField.adjoin.powerBasis (hn.isIntegral a.val)) b.val h,
         GalAlgEquiv_apply, ha, AlgEquiv.liftNormal_intermediateField_commutes]
