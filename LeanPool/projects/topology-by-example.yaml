@@ -1,49 +1,84 @@
 slug: topology-by-example
-title: Separation, connectedness and covering profiles
+title: Morita's conjectures and de la Vega's theorem
 summary: >-
-  For thirty specified properties of general topology, gives a table of 1,448 distinct
-  profiles with explicit witnesses and an exhaustive table of 1,467 candidates. Proves
-  the resulting bounds on the number of realizable profiles and verifies a classifier
-  that distinguishes witnessed profiles, exclusions, and remaining candidates.
+  Proves Morita's three conjectures on normality of product spaces, de la Vega's bound
+  on the size of homogeneous compacta of countable tightness, and the
+  Arhangel'skii–Šapirovskii bound for Hausdorff spaces. Also proves the
+  Hahn–Mazurkiewicz theorem and Bing's theorem that the pseudo-arc is homogeneous.
 branch: general topology
 entry_module: LeanPool.TopologyByExample
 authors:
   - David R. MacIver
+  - Lucas Wiman
 source:
-  title: "Topology by Example, Volume 1: Separation, Connectedness, and Covering"
-  url: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering
+  title: Topology by Example, Lean library
+  url: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/lean
   github_repo: drmaciver/topology-by-example
   commit: 72065e6d02c765ed94c0bce1effede6a90f106a8
-  announcement_url: https://github.com/drmaciver/topology-by-example/pull/11
-  announcement_date: '2026-12-05T13:26:21Z'
+  announcement_url: https://github.com/drmaciver/topology-by-example/pull/162
+  announcement_date: '2026-12-09T15:47:38Z'
 license: Apache-2.0
 status: verified
 provenance: AI
 provenance_evidence: >-
-  The upstream authorship statement and module headers credit AI agents with implementing
-  the Lean proofs and generators under David R. MacIver's mathematical direction.
+  The module headers credit Claude, Codex and Gemini with writing the Lean files under
+  the direction of David R. MacIver or Lucas Wiman.
 main_declarations:
-  - TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
-  - TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0019.proved
+  - TopologyByExample.Morita.moritaConjectureB
+  - TopologyByExample.Morita.moritaConjectureC
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0080.mk_le_continuum_of_isHomogeneousSpace
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0521.card_le_two_pow
+  - TopologyByExample.Peano.hahn_mazurkiewicz
+  - TopologyByExample.PolishSpaces.pseudoArc_homogeneous
 main_results:
-  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
+  - declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0019.proved
     informal: >-
-      Between 1,448 and 1,467 assignments to the ordered list of thirty topological
-      properties occur on topological spaces with carriers in Lean's base universe Type.
-    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering/chapters/01_introduction.tex#L97-L116
-  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
+      Morita's conjecture M(a), the Atsuji–Rudin theorem. A normal T₁ space is discrete
+      if its product with every normal T₁ space is normal. All spaces have carriers in
+      Lean's base universe Type.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Theorems/KappaDowker.lean#L74
+  - declaration: TopologyByExample.Morita.moritaConjectureB
     informal: >-
-      The classifier certifies a witnessed row when it occurs in the witness table and
-      excludes a row when it is absent from the exhaustive candidate table. It returns
-      a remaining candidate when the row is in the candidate table alone.
-    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.lean#L68-L74
+      Morita's conjecture M(b), following Chiba, Przymusiński, Rudin and Balogh. A normal
+      T₁ space X is metrizable if X × Y is normal for every normal T₁ space Y whose
+      product with each metrizable space is normal. All spaces have carriers in Type.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Theorems/Morita/ConjecturesBC.lean#L93
+  - declaration: TopologyByExample.Morita.moritaConjectureC
+    informal: >-
+      Morita's conjecture M(c). A normal T₁ space X is metrizable and a countable union
+      of closed locally compact subspaces if X × Y is normal for every normal T₁
+      countably paracompact space Y. All spaces have carriers in Type.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Theorems/Morita/ConjecturesBC.lean#L97
+  - declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0080.mk_le_continuum_of_isHomogeneousSpace
+    informal: >-
+      De la Vega's theorem for countable tightness. A homogeneous compact Hausdorff space
+      of countable tightness, with carrier in Type, has at most continuum many points.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Theorems/DeLaVega.lean#L56
+  - declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0521.card_le_two_pow
+    informal: >-
+      The Arhangel'skii–Šapirovskii bound. A Hausdorff space has at most 2^κ points, where
+      κ is the largest of its Lindelöf degree, tightness and pseudocharacter.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Theorems/CompactTightPiWeight.lean#L423
+  - declaration: TopologyByExample.Peano.hahn_mazurkiewicz
+    informal: >-
+      The Hahn–Mazurkiewicz theorem. A Hausdorff space is a continuous image of the unit
+      interval exactly when it is nonempty, compact, metrizable, connected and locally
+      connected.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Theorems/HahnMazurkiewicz.lean#L72
+  - declaration: TopologyByExample.PolishSpaces.pseudoArc_homogeneous
+    informal: >-
+      Bing's theorem for the pseudo-arc constructed in this project as a plane continuum.
+      For any two of its points, some self-homeomorphism carries one to the other.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Theorems/PolishSpacesPseudoArc.lean#L3957
 msc:
-  - '54D10'
-  - '54D05'
-  - '54D20'
+  - '54B10'
+  - '54D15'
+  - '54A25'
+  - '54F15'
 tags:
   - general topology
-  - separation axioms
-  - connectedness
-  - covering properties
-  - counterexamples
+  - normality of products
+  - Dowker spaces
+  - cardinal functions
+  - continua

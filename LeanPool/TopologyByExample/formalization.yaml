@@ -1,42 +1,100 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Separation, connectedness and covering profiles
-  description: For thirty specified properties of general topology, gives a table
-    of 1,448 distinct profiles with explicit witnesses and an exhaustive table of
-    1,467 candidates. Proves the resulting bounds on the number of realizable profiles
-    and verifies a classifier that distinguishes witnessed profiles, exclusions, and
-    remaining candidates.
+  name: Morita's conjectures and de la Vega's theorem
+  description: >-
+    Proves Morita's three conjectures on normality of product spaces, de la Vega's bound
+    on the size of homogeneous compacta of countable tightness, and the
+    Arhangel'skii–Šapirovskii bound for Hausdorff spaces. Also proves the
+    Hahn–Mazurkiewicz theorem and Bing's theorem that the pseudo-arc is homogeneous.
   authors:
   - David R. MacIver
+  - Lucas Wiman
   license: Apache-2.0
 classification:
   msc2020:
-  - 54D10
-  - 54D05
-  - 54D20
+  - 54B10
+  - 54D15
+  - 54A25
+  - 54F15
 sources:
-- title: 'Topology by Example, Volume 1: Separation, Connectedness, and Covering'
-  id: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering
+- title: On normality of the product of two spaces
+  authors:
+  - M. Atsuji
+  location: Fourth Prague Topological Symposium, 1976, Part B (1977), 25–27
+  relationship: formalizes
+  note: The reduction of Morita's conjecture M(a) to κ-Dowker spaces.
+- title: κ-Dowker spaces
+  authors:
+  - M. E. Rudin
+  location: Czechoslovak Math. J. 28 (1978), 324–326
+  relationship: formalizes
+  note: The spaces used to prove Morita's conjecture M(a).
+- title: Normality of product spaces and Morita's conjectures
+  authors:
+  - K. Chiba
+  - T. C. Przymusiński
+  - M. E. Rudin
+  location: Topology Appl. 22 (1986), 19–32
+  relationship: formalizes
+  note: Proposition 1 and Lemma 3, used to prove Morita's conjecture M(b).
+- title: Nonshrinking open covers and K. Morita's duality conjectures
+  authors:
+  - Z. Balogh
+  location: Topology Appl. 115 (2001), 333–341
+  relationship: formalizes
+  note: Theorem 1, used to prove Morita's conjectures M(b) and M(c).
+- title: Countable Tightness, Elementary Submodels and Homogeneity
+  authors:
+  - R. de la Vega
+  id: https://arxiv.org/abs/math/0501076
+  relationship: formalizes
+  note: The source of the theorem. The proof here follows a later closing-off argument.
+- title: A new bound on the cardinality of power homogeneous compacta
+  authors:
+  - A. V. Arhangel'skii
+  - J. van Mill
+  - G. J. Ridderbos
+  location: Houston J. Math. 33 (2007), Section 3
+  relationship: adapts
+  note: The closing-off argument used to prove de la Vega's theorem.
+- title: Cardinal Functions in Topology — Ten Years Later
+  authors:
+  - I. Juhász
+  location: Section 2.27
+  relationship: background
+  note: Cited for the statement of the Arhangel'skii–Šapirovskii bound.
+- title: Topology by Example, Lean library
+  id: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/lean
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: drmaciver/topology-by-example
-  id: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering
+  id: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/lean
   relationship: adapts
-  note: 'Source revision recorded on import: 72065e6d02c765ed94c0bce1effede6a90f106a8.'
+  note: >-
+    Source revision recorded on import: 72065e6d02c765ed94c0bce1effede6a90f106a8. Lean Pool
+    keeps the main results listed below and the files they import. The upstream catalogue
+    of example spaces and its classification of thirty properties are left out.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
-  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
-  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
+  - declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0019.proved
+  - declaration: TopologyByExample.Morita.moritaConjectureB
+  - declaration: TopologyByExample.Morita.moritaConjectureC
+  - declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0080.mk_le_continuum_of_isHomogeneousSpace
+  - declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0521.card_le_two_pow
+  - declaration: TopologyByExample.Peano.hahn_mazurkiewicz
+  - declaration: TopologyByExample.PolishSpaces.pseudoArc_homogeneous
 automation:
   methods:
   - method: agent
   notes: >-
-    The upstream module headers identify Claude, Codex, and Gemini as proof and generator
-    authors working under the direction of David R. MacIver.
+    The upstream module headers identify Claude, Codex, and Gemini as authors of the Lean
+    files, working under the direction of David R. MacIver or Lucas Wiman.
 review:
   status: 'Lean Pool: verified'
-  notes: Status recorded in the Lean Pool project card.
+  notes: >-
+    Status recorded in the Lean Pool project card. The upstream file proving Morita's
+    conjectures M(b) and M(c) says that the proof has not been checked by a human.
