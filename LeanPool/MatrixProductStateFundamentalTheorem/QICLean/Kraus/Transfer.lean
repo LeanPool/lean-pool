@@ -53,9 +53,11 @@ It is the Kraus map `Kraus.mapLM` of the family. -/
 noncomputable abbrev transferMap (A : ι → Matrix n n ℂ) : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ :=
   mapLM A
 
+omit [DecidableEq n] in
 @[kraus_transfer]
 lemma transferMap_apply (A : ι → Matrix n n ℂ) (X : Matrix n n ℂ) :
     transferMap A X = ∑ i, A i * X * (A i)ᴴ := by
+  classical
   rw [mapLM_apply, map_apply]
 
 /-- Gauge covariance of the transfer map. -/
@@ -67,6 +69,7 @@ lemma transferMap_gauge_conj (A : ι → Matrix n n ℂ) (X : GL n ℂ) (Y : Mat
   classical
   simp [Finset.mul_sum, Finset.sum_mul, Matrix.mul_assoc]
 
+omit [DecidableEq n] in
 /-- Positivity of the transfer map: it maps PSD matrices to PSD matrices.
 
 This is a local family-specific auxiliary lemma; later chapters subsume it under the
@@ -283,7 +286,7 @@ theorem PosDef.exists_congruence_isDiag {L R : Matrix (Fin m) (Fin m) ℂ}
     simpa only [hGh] using hR.conjTranspose_mul_mul_same (mulVec_injective_of_isUnit hGu)
   let U := hM.isHermitian.eigenvectorUnitary
   have hUU : (U : Matrix (Fin m) (Fin m) ℂ) * (U : Matrix (Fin m) (Fin m) ℂ)ᴴ = 1 :=
-    Matrix.mem_unitaryGroup_iff.mp U.2
+    Matrix.mem_unitaryGroup_iff.mp U.property
   have hdiag := hM.isHermitian.conjStarAlgAut_star_eigenvectorUnitary
   rw [Unitary.conjStarAlgAut_apply, Unitary.coe_star, star_star] at hdiag
   refine ⟨star (U : Matrix (Fin m) (Fin m) ℂ) * G, ?_, ?_, ?_, ?_⟩

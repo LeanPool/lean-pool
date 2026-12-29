@@ -43,6 +43,7 @@ section Relabel
 
 variable {ι ι' n : Type*} [Fintype ι] [Fintype ι'] [Fintype n] [DecidableEq n]
 
+omit [DecidableEq n] in
 /-- Relabelling the index set of a finite family by a bijection does not change its
 transfer map. -/
 theorem transferMap_reindexPhysical_equiv (e : ι' ≃ ι) (A : ι → Matrix n n ℂ) :

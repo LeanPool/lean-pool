@@ -11,6 +11,7 @@ public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.Canonical
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.CanonicalForm.BNT.Basic
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.Tensor.Physical.Blocking
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.Tensor.DirectSum.BlockAssembly
+public import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # Separated canonical-form hypotheses

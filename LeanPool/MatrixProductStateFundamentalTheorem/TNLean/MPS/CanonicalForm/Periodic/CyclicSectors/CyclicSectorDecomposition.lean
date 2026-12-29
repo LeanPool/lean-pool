@@ -140,12 +140,12 @@ theorem compressedTensor_adjointTransferMap_cornerBridge
       Kraus.transferMap (ι := β) (n := Fin D) (fun i => (B i)ᴴ) = T)
     (hPproj : IsOrthogonalProjection P)
     (hIntertwine : ∀ X : Matrix (Fin n) (Fin n) ℂ,
-      (φ (Kraus.transferMap (ι := β) (n := Fin n) (fun i => (C i)ᴴ) X)).1 =
-        Kraus.transferMap (ι := β) (n := Fin D) (fun i => (P * B i)ᴴ) ((φ X).1))
+      (φ (Kraus.transferMap (ι := β) (n := Fin n) (fun i => (C i)ᴴ) X)).val =
+        Kraus.transferMap (ι := β) (n := Fin D) (fun i => (P * B i)ᴴ) ((φ X).val))
     (hMul : ∀ X Y : Matrix (Fin n) (Fin n) ℂ,
-      (φ (X * Y)).1 = (φ X).1 * (φ Y).1)
+      (φ (X * Y)).val = (φ X).val * (φ Y).val)
     (hStar : ∀ X : Matrix (Fin n) (Fin n) ℂ,
-      (φ Xᴴ).1 = ((φ X).1)ᴴ)
+      (φ Xᴴ).val = ((φ X).val)ᴴ)
     (hInv : PreservesCorner P T)
     (hCornerPrim :
       _root_.IsPrimitive (cornerRestriction P T hInv))
@@ -185,37 +185,37 @@ theorem compressedTensor_adjointTransferMap_cornerBridge
     refine LinearMap.ext ?_
     intro Y
     refine Subtype.ext ?_
-    change T Y.1 = (φ.conj F_C Y).1
+    change T Y.val = (φ.conj F_C Y).val
     rw [LinearEquiv.conj_apply_apply]
     have hkey := hIntertwine (φ.symm Y)
-    have hφsy : (φ (φ.symm Y)).1 = Y.1 :=
+    have hφsy : (φ (φ.symm Y)).val = Y.val :=
       congrArg Subtype.val (LinearEquiv.apply_symm_apply φ Y)
     rw [hφsy] at hkey
     rw [hkey]
-    exact (hTeq Y.1 Y.2).symm
+    exact (hTeq Y.val Y.property).symm
   -- Primitivity: transport from the corner via cross-space conjugation.
   have hPrim_F_C : _root_.IsPrimitive F_C :=
     (IsPrimitive.conj_iff_cross (e := φ) (f := F_C)).mp (hConj ▸ hCornerPrim)
   -- Irreducibility: map orthogonal projections `Q'` in `M_n(ℂ)` to corner projections.
   -- `(φ 1).1 = P` since `(φ 1).1` is the identity of `cornerSubmodule P`.
-  have hφ1_eq_P : (φ 1).1 = P := by
+  have hφ1_eq_P : (φ 1).val = P := by
     have hPcorn : P * P * P = P := by rw [hPproj.2, hPproj.2]
     set Yinv : Matrix (Fin n) (Fin n) ℂ := φ.symm ⟨P, hPcorn⟩
-    have hφYinv : (φ Yinv).1 = P :=
+    have hφYinv : (φ Yinv).val = P :=
       congrArg Subtype.val (LinearEquiv.apply_symm_apply φ ⟨P, hPcorn⟩)
-    have hPleft : (φ 1).1 * P = P := by
+    have hPleft : (φ 1).val * P = P := by
       have hmul := hMul 1 Yinv
       rw [one_mul, hφYinv] at hmul
       exact hmul.symm
     calc
-      (φ 1).1 = P * (φ 1).1 * P := ((φ 1).2).symm
-      _ = P * ((φ 1).1 * P) := by simp [Matrix.mul_assoc]
+      (φ 1).val = P * (φ 1).val * P := ((φ 1).property).symm
+      _ = P * ((φ 1).val * P) := by simp [Matrix.mul_assoc]
       _ = P * P := by rw [hPleft]
       _ = P := hPproj.2
   have hIrr : IsIrreducibleMap F_C := by
     intro Q' hQ'proj hQ'preserves
-    set Q : MatrixAlg D := (φ Q').1 with hQ_def
-    have hQ_corner : P * Q * P = Q := (φ Q').2
+    set Q : MatrixAlg D := (φ Q').val with hQ_def
+    have hQ_corner : P * Q * P = Q := (φ Q').property
     have hQherm : Qᴴ = Q := by
       have hstar := hStar Q'
       rw [hQ'proj.1.eq] at hstar
@@ -250,38 +250,38 @@ theorem compressedTensor_adjointTransferMap_cornerBridge
           _ = Q * (P * Y * P) * Q := by simp [Matrix.mul_assoc]
           _ = Q * W * Q := rfl
       set W' : Matrix (Fin n) (Fin n) ℂ := φ.symm ⟨W, hW_corner⟩
-      have hφW' : (φ W').1 = W :=
+      have hφW' : (φ W').val = W :=
         congrArg Subtype.val (LinearEquiv.apply_symm_apply φ ⟨W, hW_corner⟩)
       set Z' : Matrix (Fin n) (Fin n) ℂ := Q' * W' * Q' with hZ'_def
-      have hQWQ_φZ' : Q * W * Q = (φ Z').1 := by
+      have hQWQ_φZ' : Q * W * Q = (φ Z').val := by
         have hZ'assoc : Z' = Q' * (W' * Q') := by
           simp [hZ'_def, Matrix.mul_assoc]
         calc
-          Q * W * Q = (φ Q').1 * W * (φ Q').1 := rfl
-          _ = (φ Q').1 * (φ W').1 * (φ Q').1 := by rw [hφW']
-          _ = (φ Q').1 * ((φ W').1 * (φ Q').1) := by simp [Matrix.mul_assoc]
-          _ = (φ Q').1 * (φ (W' * Q')).1 := by rw [hMul W' Q']
-          _ = (φ (Q' * (W' * Q'))).1 := by rw [hMul Q' (W' * Q')]
-          _ = (φ Z').1 := by rw [← hZ'assoc]
-      have hQYQ_φZ' : Q * Y * Q = (φ Z').1 := hQYQ_eq.trans hQWQ_φZ'
+          Q * W * Q = (φ Q').val * W * (φ Q').val := rfl
+          _ = (φ Q').val * (φ W').val * (φ Q').val := by rw [hφW']
+          _ = (φ Q').val * ((φ W').val * (φ Q').val) := by simp [Matrix.mul_assoc]
+          _ = (φ Q').val * (φ (W' * Q')).val := by rw [hMul W' Q']
+          _ = (φ (Q' * (W' * Q'))).val := by rw [hMul Q' (W' * Q')]
+          _ = (φ Z').val := by rw [← hZ'assoc]
+      have hQYQ_φZ' : Q * Y * Q = (φ Z').val := hQYQ_eq.trans hQWQ_φZ'
       -- F_C Z' ∈ corner(Q') by Q'-invariance of F_C.
       have hF_C_fix : Q' * F_C Z' * Q' = F_C Z' := by
         have := hQ'preserves W'
         simpa [hZ'_def, hF_C_def] using this
       -- Transport Q'-invariance of F_C via φ.
-      have hφF_C_fix : (φ (F_C Z')).1 = Q * (φ (F_C Z')).1 * Q := by
-        have key : (φ (Q' * F_C Z' * Q')).1 = Q * (φ (F_C Z')).1 * Q := by
+      have hφF_C_fix : (φ (F_C Z')).val = Q * (φ (F_C Z')).val * Q := by
+        have key : (φ (Q' * F_C Z' * Q')).val = Q * (φ (F_C Z')).val * Q := by
           calc
-            (φ (Q' * F_C Z' * Q')).1
-                = (φ (Q' * (F_C Z' * Q'))).1 := by rw [Matrix.mul_assoc]
-              _ = (φ Q').1 * (φ (F_C Z' * Q')).1 := hMul _ _
-              _ = (φ Q').1 * ((φ (F_C Z')).1 * (φ Q').1) := by rw [hMul (F_C Z') Q']
-              _ = Q * (φ (F_C Z')).1 * Q := by simp [hQ_def, Matrix.mul_assoc]
+            (φ (Q' * F_C Z' * Q')).val
+                = (φ (Q' * (F_C Z' * Q'))).val := by rw [Matrix.mul_assoc]
+              _ = (φ Q').val * (φ (F_C Z' * Q')).val := hMul _ _
+              _ = (φ Q').val * ((φ (F_C Z')).val * (φ Q').val) := by rw [hMul (F_C Z') Q']
+              _ = Q * (φ (F_C Z')).val * Q := by simp [hQ_def, Matrix.mul_assoc]
         rw [hF_C_fix] at key
         exact key
       -- `T ((φ Z').1) = (φ (F_C Z')).1`.
-      have hTφZ' : T ((φ Z').1) = (φ (F_C Z')).1 := by
-        have hZ'corner : P * (φ Z').1 * P = (φ Z').1 := (φ Z').2
+      have hTφZ' : T ((φ Z').val) = (φ (F_C Z')).val := by
+        have hZ'corner : P * (φ Z').val * P = (φ Z').val := (φ Z').property
         have hIw := (hIntertwine Z').symm
         rw [hTeq _ hZ'corner] at hIw
         exact hIw
@@ -363,15 +363,15 @@ private theorem
     (hIntertwine :
       ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
         (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-            (fun i => (blocks k i)ᴴ) X)).1 =
+            (fun i => (blocks k i)ᴴ) X)).val =
           Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-            (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1))
+            (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val))
     (hMul :
       ∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1)
+        (φ k (X * Y)).val = (φ k X).val * (φ k Y).val)
     (hStar :
       ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k Xᴴ).1 = ((φ k X).1)ᴴ)
+        (φ k Xᴴ).val = ((φ k X).val)ᴴ)
     (hNondeg : ∀ k, dim k ≠ 0)
     (hCornerIrr :
       ∀ k : Fin m,
@@ -455,15 +455,15 @@ theorem primitive_and_irreducible_sectorBlocks_of_cyclic_decomp_after_blocking
     (hIntertwine :
       ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
         (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-            (fun i => (blocks k i)ᴴ) X)).1 =
+            (fun i => (blocks k i)ᴴ) X)).val =
           Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-            (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1))
+            (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val))
     (hMul :
       ∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1)
+        (φ k (X * Y)).val = (φ k X).val * (φ k Y).val)
     (hStar :
       ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k Xᴴ).1 = ((φ k X).1)ᴴ)
+        (φ k Xᴴ).val = ((φ k X).val)ᴴ)
     (hNondeg : ∀ k, dim k ≠ 0) :
     ∀ u : Fin m,
       _root_.IsPrimitive (Kraus.transferMap (blocks u)) ∧
@@ -518,13 +518,13 @@ private theorem exists_cyclic_sector_decomp_with_peripheral_data_of_TP_of_irredu
           mpv (blocks k) σ = (P k * Kraus.evalWord (Kraus.block A m) (List.ofFn σ)).trace) ∧
         (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
           (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-              (fun i => (blocks k i)ᴴ) X)).1 =
+              (fun i => (blocks k i)ᴴ) X)).val =
             Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-              (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1)) ∧
+              (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val)) ∧
         (∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-          (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1) ∧
+          (φ k (X * Y)).val = (φ k X).val * (φ k Y).val) ∧
         (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-          (φ k Xᴴ).1 = ((φ k X).1)ᴴ) ∧
+          (φ k Xᴴ).val = ((φ k X).val)ᴴ) ∧
         (∀ k, dim k ≠ 0) := by
   obtain ⟨K, h_unitalK, hIrrK, ρ, hρ_pd, h_adjfix, rfl⟩ :=
     conjTranspose_kraus_setup A hTP hIrr
@@ -582,13 +582,13 @@ theorem exists_cyclic_sector_decomp_after_blocking_of_TP_of_isIrreducibleFamily
         mpv (blocks k) σ = (P k * Kraus.evalWord (Kraus.block A m) (List.ofFn σ)).trace) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
         (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-            (fun i => (blocks k i)ᴴ) X)).1 =
+            (fun i => (blocks k i)ᴴ) X)).val =
           Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-            (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1)) ∧
+            (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val)) ∧
       (∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1) ∧
+        (φ k (X * Y)).val = (φ k X).val * (φ k Y).val) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k Xᴴ).1 = ((φ k X).1)ᴴ) ∧
+        (φ k Xᴴ).val = ((φ k X).val)ᴴ) ∧
       (∀ k, dim k ≠ 0) := by
   obtain ⟨m, hne, hm_pos, _γ, _hγ_prim, _hperiph, hdecomp⟩ :=
     exists_cyclic_sector_decomp_with_peripheral_data_of_TP_of_irreducible

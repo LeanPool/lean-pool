@@ -63,9 +63,9 @@ noncomputable instance : CompleteSpace (HermitianMatrix n) :=
 
 /-- Forget the self-adjointness witness of a Hermitian matrix. -/
 noncomputable def toMatrix (A : HermitianMatrix n) : Matrix n n ℂ :=
-  matrixRealLinearEquiv n A.1
+  matrixRealLinearEquiv n A.val
 
-theorem toMatrix_isHermitian (A : HermitianMatrix n) : (toMatrix n A).IsHermitian := A.2
+theorem toMatrix_isHermitian (A : HermitianMatrix n) : (toMatrix n A).IsHermitian := A.property
 
 /-- Package a matrix with its proof of self-adjointness. -/
 noncomputable def ofMatrix (A : Matrix n n ℂ) (hA : A.IsHermitian) : HermitianMatrix n :=
@@ -139,7 +139,7 @@ noncomputable def psdCone : ProperCone ℝ (HermitianMatrix n) where
     intro r A hA
     change (toMatrix n ((r : ℝ) • A)).PosSemidef
     rw [toMatrix_smul]
-    exact hA.smul (a := (r : ℝ)) r.2
+    exact hA.smul (a := (r : ℝ)) r.val_nonneg
   isClosed' := isClosed_setOfPred_posSemidef.preimage (continuous_toMatrix n)
 
 @[simp] theorem mem_psdCone_iff (A : HermitianMatrix n) :

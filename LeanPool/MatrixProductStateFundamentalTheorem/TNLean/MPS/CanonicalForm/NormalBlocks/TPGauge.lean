@@ -323,7 +323,7 @@ private theorem bond_dim_ne_zero_of_exists_nonzero
     ext a b
     exfalso
     have ha : (a : ℕ) < 0 := by
-      simpa [hD] using a.2
+      simpa [hD] using a.isLt
     omega
   exact hi hzero
 

@@ -703,7 +703,7 @@ theorem spectralRadius_eq_one_and_isPrimitive_of_transferMatrix_shifted_trace
         hspecCont.symm ▸ h1T
       simpa using (@le_iSup₂ ENNReal ℂ (· ∈ spectrum ℂ
         ((Module.End.toContinuousLinearMap (Matrix (Fin D) (Fin D) ℂ)) T)) _
-          (fun z _ => (‖z‖₊ : ENNReal)) 1 h1Cont)
+          (fun z _ => ‖z‖ₑ) 1 h1Cont)
   refine ⟨hrad, ?_⟩
   change peripheralEigenvalues T = {1}
   ext z

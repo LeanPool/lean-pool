@@ -42,7 +42,7 @@ def regionConfigurationEquiv (D : Finset V) (D' : Finset V') (e : V ≃ V')
     (hD : ∀ v, v ∈ D ↔ e v ∈ D')
     (f : ∀ v, X v ≃ X' (e v)) :
     RegionConfig X D ≃ RegionConfig X' D' :=
-  (e.subtypeEquiv hD).piCongr (fun v ↦ f v.1)
+  (e.subtypeEquiv hD).piCongr (fun v ↦ f v.val)
 
 /-- The induced configuration bijection on the complementary region. -/
 def complementConfigurationEquiv (D : Finset V) (D' : Finset V') (e : V ≃ V')
@@ -50,7 +50,7 @@ def complementConfigurationEquiv (D : Finset V) (D' : Finset V') (e : V ≃ V')
     (f : ∀ v, X v ≃ X' (e v)) :
     ((v : {v // v ∉ D}) → X v) ≃
       ((v : {v // v ∉ D'}) → X' v) :=
-  (e.subtypeEquiv (fun v ↦ not_congr (hD v))).piCongr (fun v ↦ f v.1)
+  (e.subtypeEquiv (fun v ↦ not_congr (hD v))).piCongr (fun v ↦ f v.val)
 
 /-- A vector expressed in the transported configuration basis. -/
 noncomputable def relabelVector (e : V ≃ V')
