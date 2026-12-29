@@ -38,7 +38,7 @@ namespace FiniteSpanningSetsIn
 
 /-- The `FiniteSpanningSetsIn` of `μ.comap f` obtained by pulling back a
 `FiniteSpanningSetsIn` of `μ` through a measurable preimage map. -/
-protected def comap_of_measurableSet {α β : Type*}
+protected def comapOfMeasurableSet {α β : Type*}
     {_ : MeasurableSpace α} {_ : MeasurableSpace β} {μ : Measure β} {T : Set (Set β)}
     (sets : μ.FiniteSpanningSetsIn T) {S : Set (Set α)} {f : α → β} (hf : MapsTo (f ⁻¹' ·) T S)
     (hmeas : ∀ n, MeasurableSet (f ⁻¹' (sets.set n))) :
