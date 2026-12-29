@@ -430,7 +430,7 @@ theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) : f ∈ v.
   rw [hu]
   obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h
   rw [hn, zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem π.2 n)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem π.property n)
 
 variable [IsAlgClosed K] [IsCurveOver K F]
 
@@ -594,7 +594,7 @@ theorem coeffMap_iota_mem {x : LaurentSeries ℚbar} (hx : x ∈ laurentBaseChan
   · intro x y _ _ hx hy; rw [map_mul]; exact mul_mem hx hy
 
 def psi : laurentBaseChange ℚbar F₀ →+* laurentBaseChange ℂ F₀ where
-  toFun x := ⟨coeffMap (iota : ℚbar →+* ℂ) x, coeffMap_iota_mem F₀ x.2⟩
+  toFun x := ⟨coeffMap (iota : ℚbar →+* ℂ) x, coeffMap_iota_mem F₀ x.property⟩
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
   map_zero' := Subtype.ext (map_zero _)
@@ -650,7 +650,7 @@ theorem exists_place_complex_ord_eq (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
       apply IntermediateField.subset_adjoin
       exact ⟨⟨coeffEmb ℚbar y, coeffEmb_mem_laurentBaseChange ℚbar hy⟩, psi_coeffEmb F₀ y hy⟩
     intro x _
-    obtain ⟨y, hy, hyx⟩ := h1 x.2
+    obtain ⟨y, hy, hyx⟩ := h1 x.property
     have : y = x := Subtype.ext hyx
     rwa [← this]
   obtain ⟨v', -, hord, -⟩ :=

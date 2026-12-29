@@ -80,7 +80,7 @@ variable (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
 
 private def emb : ↥F₀ →+* ↥(laurentBaseChange L F₀) :=
   ((coeffEmb L).comp (SubringClass.subtype F₀)).codRestrict (laurentBaseChange L F₀)
-    fun x => coeffEmb_mem_laurentBaseChange L x.2
+    fun x => coeffEmb_mem_laurentBaseChange L x.property
 
 private theorem emb_algebraMap (q : ℚ) :
     emb L F₀ (algebraMap ℚ ↥F₀ q) = algebraMap L ↥(laurentBaseChange L F₀) (algebraMap ℚ L q) :=
@@ -158,7 +158,7 @@ private theorem finiteDimensional_adjoin_emb [Algebra.IsAlgebraic ℚ L] (j : �
     refine Submodule.sum_mem _ fun i _ => ?_
     rw [Algebra.smul_def, map_mul]
     have hc : emb L F₀ (algebraMap ↥K ↥F₀ (bK.repr f i)) ∈ E :=
-      emb_mem_adjoin L F₀ (bK.repr f i).2
+      emb_mem_adjoin L F₀ (bK.repr f i).property
     have : emb L F₀ (algebraMap ↥K ↥F₀ (bK.repr f i)) * emb L F₀ (bK i) =
         (⟨_, hc⟩ : ↥E) • emb L F₀ (bK i) := by
       rw [Algebra.smul_def]; rfl

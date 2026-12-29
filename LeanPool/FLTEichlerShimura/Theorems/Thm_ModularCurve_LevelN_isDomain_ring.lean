@@ -75,7 +75,7 @@ theorem solution (M : ℕ) [NeZero M] : IsDomain (ModularCurve.LevelN.ring M) :=
     ModularCurve.LevelN.jAnalytic (fun τ => rfl)
   obtain ⟨-, -, -, -, -, hdom⟩ := hpkg
   have : NoZeroDivisors (ModularCurve.LevelN.ring M) := ⟨fun {a b} h => by
-    have h' := hdom (a : UpperHalfPlane → ℂ) (b : UpperHalfPlane → ℂ) a.2 b.2
+    have h' := hdom (a : UpperHalfPlane → ℂ) (b : UpperHalfPlane → ℂ) a.property b.property
       (by simpa using congrArg Subtype.val h)
     rcases h' with ha | hb
     · left; exact Subtype.ext ha

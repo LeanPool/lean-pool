@@ -393,19 +393,20 @@ def Supp (m p : ℕ) : Type :=
     0}
 
 def step (hp : p.Prime) (hpm : ¬ p ∣ m) (G : Supp m p) : Supp m p :=
-  ⟨lift hp hpm G.1 G.2, fun n hn => by rw [qCoeff_lift, ite_eq_right hn]⟩
+  ⟨lift hp hpm G.val G.property, fun n hn => by rw [qCoeff_lift, ite_eq_right hn]⟩
 
 def iter (hp : p.Prime) (hpm : ¬ p ∣ m) (G : Supp m p) (a : ℕ) : Supp m p :=
   (step hp hpm)^[a] G
 
 theorem qCoeff_iter (hp : p.Prime) (hpm : ¬ p ∣ m) (G : Supp m p) (a n : ℕ) :
-    ModularFormClass.qCoeff (iter hp hpm G a).1 n
-      = if p ^ a ∣ n then (p : ℂ) ^ a * ModularFormClass.qCoeff G.1 (n / p ^ a) else 0 := by
+    ModularFormClass.qCoeff (iter hp hpm G a).val n
+      = if p ^ a ∣ n then (p : ℂ) ^ a * ModularFormClass.qCoeff G.val (n / p ^ a) else 0 := by
   induction a generalizing n with
   | zero => simp [iter]
   | succ a ih =>
     rw [iter, Function.iterate_succ_apply', ← iter]
-    change ModularFormClass.qCoeff (lift hp hpm (iter hp hpm G a).1 (iter hp hpm G a).2) n = _
+    change ModularFormClass.qCoeff (lift hp hpm (iter hp hpm G a).val (iter hp hpm G a).property) n
+        = _
     rw [qCoeff_lift]
     by_cases hpn : p ∣ n
     · rw [ite_eq_left hpn, ih (n / p)]
@@ -479,9 +480,9 @@ theorem solution {m p : ℕ} [NeZero m] (hp : p.Prime) (hpm : ¬ p ∣ m)
   set d := Module.finrank ℂ (CuspForm (CongruenceSubgroup.Gamma0 m) 2) with hd
   let G₀ : Supp m p := ⟨F, hF⟩
   have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne_zero
-  have hcoef : ∀ a b : ℕ, ModularFormClass.qCoeff (iter hp hpm G₀ b).1 (n₀ * p ^ a)
+  have hcoef : ∀ a b : ℕ, ModularFormClass.qCoeff (iter hp hpm G₀ b).val (n₀ * p ^ a)
       = if b = a then (p : ℂ) ^ a * ModularFormClass.qCoeff F n₀ else
-        if b < a then ModularFormClass.qCoeff (iter hp hpm G₀ b).1 (n₀ * p ^ a) else 0 := by
+        if b < a then ModularFormClass.qCoeff (iter hp hpm G₀ b).val (n₀ * p ^ a) else 0 := by
     intro a b
     rcases lt_trichotomy b a with hlt | rfl | hgt
     · rw [ite_eq_right hlt.ne, ite_eq_left hlt]
@@ -496,7 +497,7 @@ theorem solution {m p : ℕ} [NeZero m] (hp : p.Prime) (hpm : ¬ p ∣ m)
             _ = n₀ * p ^ b := rfl
         rw [hmin _ hq, mul_zero]
       · rfl
-  have hli : LinearIndependent ℂ (fun a : Fin (d + 1) => (iter hp hpm G₀ a).1) := by
+  have hli : LinearIndependent ℂ (fun a : Fin (d + 1) => (iter hp hpm G₀ a).val) := by
     rw [Fintype.linearIndependent_iff]
     intro g hg
     suffices H : ∀ k : ℕ, ∀ a : Fin (d + 1), (a : ℕ) = k → g a = 0 from fun a => H a a rfl

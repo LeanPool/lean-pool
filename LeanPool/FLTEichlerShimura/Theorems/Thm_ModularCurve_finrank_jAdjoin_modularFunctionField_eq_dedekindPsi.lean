@@ -108,11 +108,11 @@ theorem finrank_jAdjoin : Module.finrank 𝕃 𝔽 = ModularCurve.dedekindPsi N 
       rw [← IntermediateField.mem_toSubfield]
       refine (Subfield.closure_le.mpr ?_) hx'
       rintro y (⟨z, rfl⟩ | rfl)
-      · exact ModularCurve.adjoin_jq_le N z.2
+      · exact ModularCurve.adjoin_jq_le N z.property
       · exact ModularCurve.jqN_mem N
   let e : (IntermediateField.adjoin 𝕃 ({ModularCurve.jqN N} : Set (LaurentSeries ℚ))) ≃+* 𝔽 :=
-    { toFun := fun x => ⟨(x : LaurentSeries ℚ), (hmem _).mpr x.2⟩
-      invFun := fun y => ⟨(y : LaurentSeries ℚ), (hmem _).mp y.2⟩
+    { toFun := fun x => ⟨(x : LaurentSeries ℚ), (hmem _).mpr x.property⟩
+      invFun := fun y => ⟨(y : LaurentSeries ℚ), (hmem _).mp y.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl

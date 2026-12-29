@@ -709,8 +709,8 @@ theorem solution
     exact Subtype.ext (by rw [h0]; rfl)
   set af : UpperHalfPlane → ℂ := ((a : ModularCurve.LevelN.ring M) : UpperHalfPlane → ℂ) with haf
   set bf : UpperHalfPlane → ℂ := ((b : ModularCurve.LevelN.ring M) : UpperHalfPlane → ℂ) with hbf
-  have haA : af ∈ ModularCurve.LevelN.ring M := (a : ModularCurve.LevelN.ring M).2
-  have hbA : bf ∈ ModularCurve.LevelN.ring M := (b : ModularCurve.LevelN.ring M).2
+  have haA : af ∈ ModularCurve.LevelN.ring M := (a : ModularCurve.LevelN.ring M).property
+  have hbA : bf ∈ ModularCurve.LevelN.ring M := (b : ModularCurve.LevelN.ring M).property
   have ha'A : (fun τ : UpperHalfPlane => af (γ⁻¹ • τ)) ∈ ModularCurve.LevelN.ring M :=
     hst γ⁻¹ af haA
   have hb'A : (fun τ : UpperHalfPlane => bf (γ⁻¹ • τ)) ∈ ModularCurve.LevelN.ring M :=
