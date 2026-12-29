@@ -147,12 +147,12 @@ private theorem sc_central_profile_upper_part1 (μ : PtNorm (1 : ℕ)) (ρ : ℝ
     let η : ℝ := (H (0 : ℝ) - (2 : ℝ) * ξ) / (5 : ℝ)
     let φ : ℕ → Fin (2 : ℕ) → ℝ → ℝ := fun (j : ℕ) ↦ (c j).penalty μ mode lam
     ∀ (q : ℝ)
-      (hscale : ∀ (j : ℕ), q * (↑(c j).n : ℝ) ^ ρ ≤ (c j).Q ∧ q * (c j).Q ≤ (c j).width μ ∧ |(c
+      (_hscale : ∀ (j : ℕ), q * (↑(c j).n : ℝ) ^ ρ ≤ (c j).Q ∧ q * (c j).Q ≤ (c j).width μ ∧ |(c
           j).secant μ| + (c j).Q / (c j).width μ ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) →
           ℝ) (pt2 (0 : ℝ) (1 : ℝ)))
       (_hp : ∀ (j : ℕ), |(c j).secant μ| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2
-          (0 : ℝ) (1 : ℝ))) (C : ℝ) (hC : (0 : ℝ) < C) (k : ℕ) (_hk : (0 : ℕ) < k)
-      (hr : (1 : ℝ) < (↑k : ℝ) * h)
+          (0 : ℝ) (1 : ℝ))) (C : ℝ) (_hC : (0 : ℝ) < C) (k : ℕ) (_hk : (0 : ℕ) < k)
+      (_hr : (1 : ℝ) < (↑k : ℝ) * h)
       (_hRsmall : C * ((↑k : ℝ) * h) ^ ((1 : ℝ) - ρ / (2 : ℝ)) < (↑k : ℝ) * η),
     let s : ℕ → ℕ := fun (j : ℕ) ↦ k * N j
     let r : ℝ := (↑k : ℝ) * h
@@ -201,7 +201,7 @@ private theorem sc_central_profile_upper_part1 (μ : PtNorm (1 : ℕ)) (ρ : ℝ
           (N j) (φ j) (translate (T j l) ω) z = (↑((U j (translate (T j l) ω) : EuclideanSpace ℝ
           (Fin (2 : ℕ)) → ℝ) z) : EReal))
       (p : (latticeGraph (1 : ℕ)).Walk (0 : Vertex (1 : ℕ)) (v j)) (_hpPath : p.IsPath)
-      (hpCost : walkCost ω p = passageTime ω (0 : Vertex (1 : ℕ)) (v j)) (hcostω : ¬R < W j ω)
+      (_hpCost : walkCost ω p = passageTime ω (0 : Vertex (1 : ℕ)) (v j)) (_hcostω : ¬R < W j ω)
       (_hlocω : ω ∉ Loc j) (_htrimω : ω ∉ TR j) (_hfieldω : ω ∉ FL j) (_hcheapω : ω ∉ Cheap j)
       (_hpRed : b.reduced μ (0 : Vertex (1 : ℕ)) (v j) (↑(walkCost ω p) : ℝ) ≤ R),
     False := by
