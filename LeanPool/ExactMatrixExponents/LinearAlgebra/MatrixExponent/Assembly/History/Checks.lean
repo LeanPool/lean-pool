@@ -93,8 +93,8 @@ def atom (hz : 0 < z) : Atom F where
 open Classical in
 theorem eval (hz : 0 < z) (x : ∀ j : r.Port, Fin (width z r j) → Bool)
     (L R : Fin 2 × Fin (P.b * z) → Bool) (U : (Σ j : Fin 8, Fin (r.1.2.val j * z)) → Bool)
-    (hd : ∀ (p : r.Demand) t, x (.inl p) t = (if p.1.2 then R else L) (p.1.1, t))
-    (hs : ∀ (p : r.Supply) t, x (.inr p) t = U ⟨p.1.1, finProdFinEquiv (p.1.2, t)⟩) :
+    (hd : ∀ (p : r.Demand) t, x (.inl p) t = (if p.val.2 then R else L) (p.val.1, t))
+    (hs : ∀ (p : r.Supply) t, x (.inr p) t = U ⟨p.val.1, finProdFinEquiv (p.val.2, t)⟩) :
     (r.atom hz).weight x = (P.packet z hz).rule.entry r.1 r.2 L R U := by
   apply (P.packet z hz).rule.local'
   · rintro ⟨j, t⟩ h

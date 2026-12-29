@@ -228,7 +228,7 @@ def original (e : m.items) (q : Fin 2 × Fin (P.b * z)) :=
 open Classical in
 /-- The value specified by `(.inl ⟨e, r.1, (finProdFinEquiv.symm r.2).1⟩, (finProdFinEquiv.symm
 r.2).2)`. -/
-def inserted (e : m.items) (r : Σ j : Fin 8, Fin ((i e).2.1 j * z)) : g.Supply m P i × Fin z :=
+def inserted (e : m.items) (r : Σ j : Fin 8, Fin ((i e).2.val j * z)) : g.Supply m P i × Fin z :=
   (.inl ⟨e, r.1, (finProdFinEquiv.symm r.2).1⟩, (finProdFinEquiv.symm r.2).2)
 
 open Classical in

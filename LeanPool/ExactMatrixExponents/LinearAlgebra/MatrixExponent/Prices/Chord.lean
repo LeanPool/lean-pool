@@ -274,7 +274,7 @@ def seg (t : Routing.Fraction) (x y : R.Site) : R.Site := by
   let m := (C i).seg t (x.val i) (y.val i)
   have h : dist m (x.val i) ≤ dist (x.val i) (y.val i) := by
     rw [dist_comm, ((C i).along t _ _).start]
-    exact mul_le_of_le_one_left dist_nonneg t.2.2
+    exact mul_le_of_le_one_left dist_nonneg t.property.2
   calc
     R.d i * dist m (R.o i) ≤ R.d i * (dist m (x.val i) + dist (x.val i) (R.o i)) :=
       mul_le_mul_of_nonneg_left (dist_triangle _ _ _) (R.hn i)
@@ -826,8 +826,8 @@ theorem action_hull (A : Atlas F G) (hd : ∀ i j : G, dist i j ≤ 1) (hinv : A
       simpa using pow_le_pow_left₀ dist_nonneg hg 2
     | seg t a b ha hb =>
       rw [hseg]
-      have ht := t.2.1
-      have ht' := sub_nonneg.mpr t.2.2
+      have ht := t.property.1
+      have ht' := sub_nonneg.mpr t.property.2
       refine ((C.along t (f a) (f b) o).trans (sub_le_self _ (by positivity))).trans ?_
       linarith only [mul_le_mul_of_nonneg_left ha ht', mul_le_mul_of_nonneg_left hb ht]
   have radius (x : Y) : dist x o ≤ 1 := by

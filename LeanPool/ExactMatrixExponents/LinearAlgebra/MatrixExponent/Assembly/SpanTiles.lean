@@ -274,7 +274,7 @@ abbrev Block (c : B p) := Σ i : {i // port x i = c}, Fin (len x i.val)
 _).trans_le ((inside x hx _).trans_eq (congrArg (extent x) i.1.2))⟩`. -/
 def index (hx : Fits x) (c : B p) (i : Block x c) : Fin (extent x c) :=
   ⟨start x i.1.val + i.2.val, (Nat.add_lt_add_left i.2.isLt _).trans_le
-    ((inside x hx _).trans_eq (congrArg (extent x) i.1.2))⟩
+    ((inside x hx _).trans_eq (congrArg (extent x) i.1.property))⟩
 
 theorem index_covers (hx : Fits x) (c : B p) (i : Block x c) :
     Intervals.covers ((pack x).2 i.1.val).2 (index x hx c i).val :=
@@ -288,7 +288,8 @@ theorem index_bijective (hx : Fits x) (hu : Unique x) (c : B p) :
     have ha := index_covers x hx c ⟨i, a⟩
     have hb := index_covers x hx c ⟨j, b⟩
     rw [he] at ha
-    have eq : j = i := Subtype.ext ((bounds x hx hu).apart i.val j.val _ (i.2.trans j.2.symm) ha hb)
+    have eq : j = i := Subtype.ext ((bounds x hx hu).apart i.val j.val _
+        (i.property.trans j.property.symm) ha hb)
     subst j
     have h := congrArg Fin.val he
     have : a = b := Fin.ext (Nat.add_left_cancel h)
@@ -374,7 +375,7 @@ theorem filled (e : E) (t : Fin (size hd place x e)) :
   obtain ⟨⟨i, a⟩, ha⟩ := (index_bijective Y (h.fits _) (h.unique _) c).2 t
   have hb := (Nat.add_lt_add_left a.isLt (offset Y i.val)).trans_le
     (h.bound _ _ (Nat.zero_lt_of_lt a.isLt))
-  exact ⟨⟨_, hb⟩, i.val, a.val, i.2, a.isLt, congrArg Fin.val ha, rfl⟩
+  exact ⟨⟨_, hb⟩, i.val, a.val, i.property, a.isLt, congrArg Fin.val ha, rfl⟩
 
 include h in
 theorem separate {e e' : E} {a b v : ℕ} (he : (place e).1 = (place e').1)
@@ -417,7 +418,7 @@ theorem occupied (b : B m) (c : B p) (hc : 0 < extent (x b) c) :
     ∃ e, (place e).1 = b ∧ name hd place e = c := by
   obtain ⟨⟨i, a⟩, _⟩ := (index_bijective _ (h.fits b) (h.unique b) c).2 ⟨0, hc⟩
   obtain ⟨e, he, hi⟩ := h.assigned b i.val (Nat.zero_lt_of_lt a.isLt)
-  exact ⟨e, he, hi.trans i.2⟩
+  exact ⟨e, he, hi.trans i.property⟩
 
 theorem onto (hc : Covers u x) (j : u.Bit) :
     ∃ e t, (⟨(place e).1, h.point e t⟩ : u.Bit) = j := by

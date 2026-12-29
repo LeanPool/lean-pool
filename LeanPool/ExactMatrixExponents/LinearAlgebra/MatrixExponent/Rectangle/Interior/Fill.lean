@@ -802,7 +802,7 @@ theorem middle_layers (hz : ∀ s : Finset (Fin m), s.Nonempty → s.card < n �
   apply W.sum_mem
   intro s hs
   rcases lt_or_ge s.card n with h | h
-  · rw [hz s (nonempty_iff_ne_empty.mpr (mem_erase.mp hs).1) h]
+  · rw [hz s (ne_empty_iff_nonempty.mp (mem_erase.mp hs).1) h]
     exact W.zero_mem
   · exact layer_high F f o e s h
 

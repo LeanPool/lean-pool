@@ -392,12 +392,12 @@ theorem Region.raw (hk : k + (h - a) + 3 ≤ n) (e : U.Raw R) (t : Bool) (z : V.
       rfl
   · simp only [direct_place] at hg hv
     obtain ⟨f, hf, hr⟩ := p.unit_pair (by omega) j.val t z hg hv
-    let g := Subtype.mk f (hr.good.mp j.2)
+    let g := Subtype.mk f (hr.good.mp j.property)
     exact ⟨.inl (.inr g), by rw [direct_place]; exact hf,
       RawPair.direct R fit fit' p (by omega) j g hr⟩
   · simp only [detour_place, stop_side] at hg hv
     obtain ⟨f, hf, hr⟩ := p.unit_pair (by omega) j.val _ z hg hv
-    let g : V.Z.Exceptional := ⟨f, mt hr.good.mpr j.2⟩
+    let g : V.Z.Exceptional := ⟨f, mt hr.good.mpr j.property⟩
     exact ⟨.inr (i, g), by simp only [detour_place, stop_side]; exact hf,
       RawPair.detour R fit fit' p (by omega) i j g hr⟩
 
