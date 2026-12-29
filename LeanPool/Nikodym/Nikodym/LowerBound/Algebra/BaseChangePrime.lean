@@ -256,7 +256,7 @@ theorem isPrime_map_ratFunc (I : Ideal (MvPolynomial (Fin d) K)) [hI : I.IsPrime
   set J : Ideal (MvPolynomial (Fin d) K[X]) :=
     I.map (MvPolynomial.map (Polynomial.C : K →+* K[X])) with hJdef
   have hJ : J = (I.map (Polynomial.C : MvPolynomial (Fin d) K →+* _)).comap e := by
-    rw [← Ideal.map_symm, ← Ideal.map_coe e.symm, Ideal.map_map, hJdef]
+    rw [← Ideal.map_symm, Ideal.map_map, hJdef]
     congr 1
     refine RingHom.ext fun f ↦ ?_
     rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, eq_comm, RingEquiv.symm_apply_eq, he]
