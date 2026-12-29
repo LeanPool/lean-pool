@@ -232,13 +232,10 @@ private theorem return_pin_upper (P : Measure (Config 1)) (μ : PtNorm 1)
   obtain ⟨k, hk⟩ := hgood.exists
   exact (hfail (ψ k)).not_ge hk
 
-/-- The uniform return-pin estimate conditional on the published cap, strip, phase, and lower-tail
-inputs.
--/
-theorem int_return_pin_profile_of_inputs
-    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_int_free_connect :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_int_free_connect` in `int_return_pin_profile_of_inputs`. -/
+private abbrev IntFreeConnectInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -255,9 +252,12 @@ theorem int_return_pin_profile_of_inputs
                 |(d.2 0 : ℝ) - t * d.1| ≤ θ * a * w ∧
                 (C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω x (x + d) ∨
                   C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω (x - d) x)} ≤
-                ENNReal.ofReal (C * Real.exp (-v)))
-    (h_int_tendsto_translated_strip_law :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+                ENNReal.ofReal (C * Real.exp (-v))
+
+/-- The statement assumed as `h_int_tendsto_translated_strip_law` in
+`int_return_pin_profile_of_inputs`. -/
+private abbrev IntTendstoTranslatedStripLawInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (n N : ℕ → ℕ) (t : ℕ → ℝ) (a : ℕ → ℤ)
         (hq : ∀ j, 0 < scaleR μ (n j) (t j))
@@ -271,9 +271,13 @@ theorem int_return_pin_profile_of_inputs
           P.map (intGridEpi μ (t j) (symmSecant μ (t j) (w / n j)) q w
             (hq j) (sq_pos_of_pos (hq j)) (a j) (a j + N j)))
         (_hlim : Tendsto Ldisc atTop (𝓝 L)),
-        Tendsto Lshift atTop (𝓝 L))
-    (h_int_strip_compare_on_window :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        Tendsto Lshift atTop (𝓝 L)
+
+/-- The statement assumed as `h_int_strip_compare_on_window` in
+`int_return_pin_profile_of_inputs`. -/
+private abbrev IntStripCompareOnWindowInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -291,9 +295,13 @@ theorem int_return_pin_profile_of_inputs
           P {ω | ∃ u v : ℤ, |intSpace (t j) w hw (a j) u| ≤ B ∧
             |intSpace (t j) w hw b v| ≤ B ∧
             (passageTime ω (vtx (a j) u) (vtx b v) : ℝ≥0∞) + ENNReal.ofReal (ε * q) <
-              stripTime (a j) b ω (vtx (a j) u) (vtx b v)}) atTop (𝓝 0))
-    (h_int_return_pin_lower_tail :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              stripTime (a j) b ω (vtx (a j) u) (vtx b v)}) atTop (𝓝 0)
+
+/-- The statement assumed as `h_int_return_pin_lower_tail` in `int_return_pin_profile_of_inputs`.
+-/
+private abbrev IntReturnPinLowerTailInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -318,31 +326,11 @@ theorem int_return_pin_profile_of_inputs
           let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
           P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
             powPinCost μ N (t j) p lam i a ω < ((-r * q : ℝ) : EReal)})
-          atTop (𝓝 0))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : Adm F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
-    (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-    (K : ℝ) (hK : 1 ≤ K)
-    (hcmp : ∀ᶠ j in atTop,
-      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-    (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-    (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-    (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
-    (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
-    (γ v σ C r₀ : ℝ) (hγ : |γ| ≤ 1) (hσ : |σ| = 1) (hC : 0 < C) (_hr₀ : 0 < r₀)
-    (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
-      ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
-    (hmean : ∀ x r : ℝ, 0 < r → r ≤ r₀ →
-      let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
-      let y := x + v + σ * r
-      (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E x y = (z : EReal)) ∧
-      Integrable (fun E => (intEpiCost E x y).toReal) (L h : Measure intEpiSpace) ∧
-      (∫ E, (intEpiCost E x y).toReal - γ * (y - x) ∂(L h : Measure intEpiSpace)) ≤ C * r) :
+          atTop (𝓝 0)
+
+/-- The conclusion of `int_return_pin_profile_of_inputs`. -/
+private abbrev IntReturnPinProfileOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (n : ℕ → ℕ) (t : ℕ → ℝ) (γ v σ r₀ : ℝ) : Prop :=
     ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ lam : ℝ, 0 < lam →
     ∀ r : ℝ, 0 < r → r < 1 → 6 * r ≤ r₀ →
     ∃ τ : ℚ, 0 < τ ∧ τ < 1 / 4 ∧ ∀ᶠ j in atTop,
@@ -354,7 +342,92 @@ theorem int_return_pin_profile_of_inputs
       let Fpin := fun i a ω => powPinCost μ N (t j) p lam i a ω
       ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ →
         ENNReal.ofReal (0.95 : ℝ) ≤
-          P {ω | Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)} := by
+          P {ω | Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)}
+
+private theorem int_return_pin_profile_of_inputs_core_part1 (P : Measure (Config (1 : ℕ)))
+    (μ : PtNorm (1 : ℕ)) (n : ℕ → ℕ) (t : ℕ → ℝ)
+    (hq : ∀ (j : ℕ), (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j)) (γ v σ C : ℝ) (hC : (0 : ℝ) < C) :
+    let C₂ : ℝ := (1200 : ℝ) * C + (3 : ℝ)
+    ∀ (_hC₂ : (1 : ℝ) ≤ C₂) (lam : ℝ) (r : ℝ) (_hr : (0 : ℝ) < r),
+    let q : ℕ → ℝ := fun (j : ℕ) ↦ scaleR μ (↑(n j) : ℝ) (t j)
+    let w : ℕ → ℝ := fun (j : ℕ) ↦ q j ^ (2 : ℕ)
+    ∀ (τ : ℚ) (hτ : (0 : ℝ) < (↑τ : ℝ)) (hτ₀ : (0 : ℚ) < τ),
+    let h : { h : ℚ // (0 : ℚ) < h } := Subtype.mk ((1 : ℚ) + (2 : ℚ) * τ) (add_pos'
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℚ (Eq.refl (1 :
+        ℚ))) (Eq.refl (Nat.ble (1 : ℕ) (nat_lit 1)))) (mul_pos
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℚ (Eq.refl (2 :
+        ℚ))) (Eq.refl (Nat.ble (1 : ℕ) (nat_lit 2)))) hτ₀))
+    let v₀ : ℝ := v + (4 : ℝ) * σ * r
+    let N : ℕ → ℕ := fun (j : ℕ) ↦ intDuration (↑h : ℚ) (n j)
+    let b : ℕ → ℝ := fun (j : ℕ) ↦ symmSecant μ (t j) (w j / (↑(n j) : ℝ))
+    let p : ℕ → ℝ := fun (j : ℕ) ↦ b j + γ / q j
+    let Fpin : ℕ → ℤ → ℤ → Config (1 : ℕ) → EReal := fun (j : ℕ) (i z : ℤ) (ω : Config (1 : ℕ)) ↦
+        powPinCost μ (N j) (t j) (p j) lam i z ω
+    let Box : ℕ → Set (ℤ × ℤ) := fun (j : ℕ) ↦ intPinBox (n j) (N j) μ (t j) r v₀
+    let U : ℕ → ℤ → ℤ → Set (Config (1 : ℕ)) := fun (j : ℕ) (i z : ℤ) ↦ {ω : Config (1 : ℕ) | Fpin
+        j i z ω ≤ (↑(C₂ * r * q j) : EReal)}
+    let Below : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ {ω : Config (1 : ℕ) | ∃ (i : ℤ) (z : ℤ),
+        (i, z) ∈ Box j ∧ Fpin j i z ω < (↑(-r * q j) : EReal)}
+    ∀ (j : ℕ)
+      (_huj : ∀ (i z : ℤ), (i, z) ∈ Box j → ENNReal.ofReal (0.97 : ℝ) ≤ (P : Set (Config (1 : ℕ))
+          → ℝ≥0∞) (U j i z))
+      (_hbj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (Below j) < ENNReal.ofReal 2e-2),
+    have h := (1 : ℚ) + (2 : ℚ) * τ;
+        have v₀ := v + (4 : ℝ) * σ * r;
+        have N := intDuration h (n j);
+        have q := scaleR μ (↑(n j) : ℝ) (t j);
+        have p := symmSecant μ (t j) (q ^ (2 : ℕ) / (↑(n j) : ℝ)) + γ / q;
+        have Fpin := fun (i a : ℤ) (ω : Config (1 : ℕ)) ↦ powPinCost μ N (t j) p lam i a ω;
+        ∀ (i a : ℤ), (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ → ENNReal.ofReal (0.95 : ℝ) ≤ (P :
+        Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | Fpin i a ω ∈ Icc (↑(-(C₂ * r * q)) :
+        EReal) (↑(C₂ * r * q) : EReal)} := by
+  intro C₂ hC₂ lam r hr q w τ hτ hτ₀ h v₀ N b p Fpin Box U Below j huj hbj
+  change ∀ i z : ℤ, (i, z) ∈ Box j → ENNReal.ofReal 0.95 ≤ P {ω | Fpin j i z ω ∈
+    Icc ((-(C₂ * r * q j) : ℝ) : EReal) ((C₂ * r * q j : ℝ) : EReal)}
+  intro i z hz
+  refine int_return_measure_of_cover P (S := U j i z) (B := Below j) ?_ (by norm_num) (by norm_num)
+    (by convert huj i z hz using 1; norm_num) hbj.le
+  intro ω hω
+  by_cases hbω : ω ∈ Below j
+  · exact Or.inr hbω
+  · left
+    have hbound : ((-r * q j : ℝ) : EReal) ≤ Fpin j i z ω :=
+      le_of_not_gt fun hh => hbω ⟨i, z, hz, hh⟩
+    have hlo : -(C₂ * r * q j) ≤ -r * q j := by
+      nlinarith only [mul_le_mul_of_nonneg_right hC₂ (mul_nonneg hr.le (hq j).le)]
+    exact ⟨(EReal.coe_le_coe_iff.mpr hlo).trans hbound, hω⟩
+
+/-- The proof of `int_return_pin_profile_of_inputs`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem int_return_pin_profile_of_inputs_core
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_int_free_connect : IntFreeConnectInput Adm)
+    (h_int_tendsto_translated_strip_law : IntTendstoTranslatedStripLawInput)
+    (h_int_strip_compare_on_window : IntStripCompareOnWindowInput Adm)
+    (h_int_return_pin_lower_tail : IntReturnPinLowerTailInput Adm) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop)
+    (ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (K : ℝ) (hK : 1 ≤ K)
+    (hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+    (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
+    (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
+    (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+    (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ) (hγ : |γ| ≤ 1)
+    (hσ : |σ| = 1) (hC : 0 < C) (_hr₀ : 0 < r₀)
+    (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
+      ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
+    (hmean : ∀ x r : ℝ, 0 < r → r ≤ r₀ →
+      let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
+      let y := x + v + σ * r
+      (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E x y = (z : EReal)) ∧
+      Integrable (fun E => (intEpiCost E x y).toReal) (L h : Measure intEpiSpace) ∧
+      (∫ E, (intEpiCost E x y).toReal - γ * (y - x) ∂(L h : Measure intEpiSpace)) ≤ C * r) :
+    IntReturnPinProfileOfInputsConclusion P μ n t γ v σ r₀ := by
+  unfold IntReturnPinProfileOfInputsConclusion
   classical
   let C₂ := 1200 * C + 3
   have hC₂ : 1 ≤ C₂ := by dsimp [C₂]; linarith
@@ -518,19 +591,134 @@ theorem int_return_pin_profile_of_inputs
   filter_upwards [hu, hbelow.eventually_lt_const (show (0 : ℝ≥0∞) < ENNReal.ofReal 0.02 by
     norm_num)]
     with j huj hbj
-  change ∀ i z : ℤ, (i, z) ∈ Box j → ENNReal.ofReal 0.95 ≤ P {ω | Fpin j i z ω ∈
-    Icc ((-(C₂ * r * q j) : ℝ) : EReal) ((C₂ * r * q j : ℝ) : EReal)}
-  intro i z hz
-  refine int_return_measure_of_cover P (S := U j i z) (B := Below j) ?_ (by norm_num) (by norm_num)
-    (by convert huj i z hz using 1; norm_num) hbj.le
-  intro ω hω
-  by_cases hbω : ω ∈ Below j
-  · exact Or.inr hbω
-  · left
-    have hbound : ((-r * q j : ℝ) : EReal) ≤ Fpin j i z ω :=
-      le_of_not_gt fun hh => hbω ⟨i, z, hz, hh⟩
-    have hlo : -(C₂ * r * q j) ≤ -r * q j := by
-      nlinarith only [mul_le_mul_of_nonneg_right hC₂ (mul_nonneg hr.le (hq j).le)]
-    exact ⟨(EReal.coe_le_coe_iff.mpr hlo).trans hbound, hω⟩
+  exact int_return_pin_profile_of_inputs_core_part1 P μ n t hq γ v σ C hC hC₂ lam r hr τ hτ hτ₀ j
+    huj hbj
+
+/-- The uniform return-pin estimate conditional on the published cap, strip, phase, and lower-tail
+inputs.
+-/
+theorem int_return_pin_profile_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_int_free_connect :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∀ K : ℝ, 1 ≤ K → ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
+          ∀ a : ℝ, 0 < a → a ≤ 1 → ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ 1 →
+            ∀ n : ℕ, n₀ ≤ n → ∀ q w : ℝ, ∀ hq : 0 < q,
+            0 < w → scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t → envelopeB μ (1 / 10) 1
+              n t ≤ K * q →
+            (n : ℝ) * secondDiff μ t (w / n) = q →
+            ∀ x : Vertex 1, ∀ v : ℝ, 1 ≤ v →
+              let b := symmSecant μ t (w / n)
+              P {ω | ∃ d : Vertex 1, |(d.1 : ℝ) - a * n| ≤ θ * a * n ∧
+                |(d.2 0 : ℝ) - t * d.1| ≤ θ * a * w ∧
+                (C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω x (x + d) ∨
+                  C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω (x - d) x)} ≤
+                ENNReal.ofReal (C * Real.exp (-v)))
+    (h_int_tendsto_translated_strip_law :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (n N : ℕ → ℕ) (t : ℕ → ℝ) (a : ℕ → ℤ)
+        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
+        (_hwidth : Tendsto (fun j => scaleR μ (n j) (t j) ^ 2) atTop atTop)
+        (L : ProbabilityMeasure intEpiSpace) (Ldisc Lshift : ℕ → ProbabilityMeasure intEpiSpace)
+        (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
+          P.map (intNaturalEpi μ (n j) (t j) (hq j) (N j)))
+        (_hshift : ∀ j, (Lshift j : Measure intEpiSpace) =
+          let q := scaleR μ (n j) (t j)
+          let w := q ^ 2
+          P.map (intGridEpi μ (t j) (symmSecant μ (t j) (w / n j)) q w
+            (hq j) (sq_pos_of_pos (hq j)) (a j) (a j + N j)))
+        (_hlim : Tendsto Ldisc atTop (𝓝 L)),
+        Tendsto Lshift atTop (𝓝 L))
+    (h_int_strip_compare_on_window :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+        (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
+        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
+        (a : ℕ → ℤ) (m : ℕ → ℕ) (α β : ℝ) (_hα : 0 < α)
+        (_hm : ∀ᶠ j in atTop, α * n j ≤ (m j : ℝ) ∧ (m j : ℝ) ≤ β * n j)
+        (B ε : ℝ) (_hB : 0 < B) (_hε : 0 < ε),
+        Tendsto (fun j =>
+          let q := scaleR μ (n j) (t j)
+          let w := q ^ 2
+          let hw := sq_pos_of_pos (hq j)
+          let b := a j + (m j : ℤ)
+          P {ω | ∃ u v : ℤ, |intSpace (t j) w hw (a j) u| ≤ B ∧
+            |intSpace (t j) w hw b v| ≤ B ∧
+            (passageTime ω (vtx (a j) u) (vtx b v) : ℝ≥0∞) + ENNReal.ofReal (ε * q) <
+              stripTime (a j) b ω (vtx (a j) u) (vtx b v)}) atTop (𝓝 0))
+    (h_int_return_pin_lower_tail :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+        (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
+        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
+        (K : ℝ) (_hK : 1 ≤ K)
+        (_hcmp : ∀ᶠ j in atTop,
+          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+        (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
+        (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
+        (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
+          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+        (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
+        (h : {h : ℚ // 0 < h}) (γ v₀ lam r : ℝ)
+        (_hγ : |γ| ≤ 1) (_hlam : 0 < lam) (_hr : 0 < r)
+        (_hs : ∀ᵐ E ∂(L h : Measure intEpiSpace),
+          ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z),
+        Tendsto (fun j =>
+          let N := intDuration h.1 (n j)
+          let q := scaleR μ (n j) (t j)
+          let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
+          P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
+            powPinCost μ N (t j) p lam i a ω < ((-r * q : ℝ) : EReal)})
+          atTop (𝓝 0))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
+    (hq : ∀ j, 0 < scaleR μ (n j) (t j))
+    (K : ℝ) (hK : 1 ≤ K)
+    (hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
+    (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
+    (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
+    (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+    (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
+    (γ v σ C r₀ : ℝ) (hγ : |γ| ≤ 1) (hσ : |σ| = 1) (hC : 0 < C) (_hr₀ : 0 < r₀)
+    (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
+      ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
+    (hmean : ∀ x r : ℝ, 0 < r → r ≤ r₀ →
+      let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
+      let y := x + v + σ * r
+      (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E x y = (z : EReal)) ∧
+      Integrable (fun E => (intEpiCost E x y).toReal) (L h : Measure intEpiSpace) ∧
+      (∫ E, (intEpiCost E x y).toReal - γ * (y - x) ∂(L h : Measure intEpiSpace)) ≤ C * r) :
+    ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ lam : ℝ, 0 < lam →
+    ∀ r : ℝ, 0 < r → r < 1 → 6 * r ≤ r₀ →
+    ∃ τ : ℚ, 0 < τ ∧ τ < 1 / 4 ∧ ∀ᶠ j in atTop,
+      let h : ℚ := 1 + 2 * τ
+      let v₀ := v + 4 * σ * r
+      let N := intDuration h (n j)
+      let q := scaleR μ (n j) (t j)
+      let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
+      let Fpin := fun i a ω => powPinCost μ N (t j) p lam i a ω
+      ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ →
+        ENNReal.ofReal (0.95 : ℝ) ≤
+          P {ω | Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)} :=
+  int_return_pin_profile_of_inputs_core h_int_free_connect h_int_tendsto_translated_strip_law
+    h_int_strip_compare_on_window h_int_return_pin_lower_tail F hexp hatom P hP μ hμ n t hn ht hq
+    K hK hcmp L Ldisc hmap hlim γ v σ C r₀ hγ hσ hC _hr₀ hsupport hmean
 
 end FPPLattice

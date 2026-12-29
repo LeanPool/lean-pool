@@ -32,17 +32,17 @@ namespace FPPLattice
 open CurvatureVariance CurvatureVariance.Infra.FPP MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
-theorem powTree_exists_edge_envelope
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hC1 : IsC1HolderOnCircle μ (1 / 4))
-    {C : ℝ} (hC : 0 < C)
-    (htail : ∀ (m : ℕ), 1 ≤ m → ∀ y : ℤ, |(y : ℝ)| ≤ 2 * m → ∀ x : ℝ, 1 ≤ x →
+/-- The statement assumed as `htail` in `powTree_exists_edge_envelope`. -/
+private abbrev PowTreeExistsEdgeEnvelopeHtail (P : Measure (Config 1)) (μ : PtNorm 1)
+    (C : ℝ) : Prop :=
+    ∀ (m : ℕ), 1 ≤ m → ∀ y : ℤ, |(y : ℝ)| ≤ 2 * m → ∀ x : ℝ, 1 ≤ x →
       P {ω | C * x ^ 2 * envelopeB μ (1 / 10) 1 m ((y : ℝ) / m) <
           |(passageTime ω 0 (vtx m y) : ℝ) - m * slopeCost μ ((y : ℝ) / m)|} ≤
-        ENNReal.ofReal (Real.exp (-x))) :
+        ENNReal.ofReal (Real.exp (-x))
+
+/-- The conclusion of `powTree_exists_edge_envelope`. -/
+private abbrev PowTreeExistsEdgeEnvelopeConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ K L : ℝ, 0 < K ∧ 0 < L ∧ ∃ N : ℕ, 2 ≤ N ∧
       ∀ (n J : ℕ), N ≤ n → 8 ≤ corDyadicScale n J →
         ∀ (t w : ℝ), |t| ≤ 3 / 2 → 0 ≤ w → w ≤ n / 4 →
@@ -64,7 +64,18 @@ theorem powTree_exists_edge_envelope
                 V ω + s * max
                   (slopeCost μ l - slopeCost μ t - deriv (slopeCost μ) t * (l - t))
                   (slopeCost μ u - slopeCost μ t - deriv (slopeCost μ) t * (u - t)) +
-                14 * μ.1 (pt2 0 1) := by
+                14 * μ.1 (pt2 0 1)
+
+/-- The proof of `powTree_exists_edge_envelope`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem powTree_exists_edge_envelope_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (hC1 : IsC1HolderOnCircle μ (1 / 4)) {C : ℝ} (hC : 0 < C)
+    (htail : PowTreeExistsEdgeEnvelopeHtail P μ C) :
+    PowTreeExistsEdgeEnvelopeConclusion P μ := by
+  unfold PowTreeExistsEdgeEnvelopeConclusion
   let hW := assumptionW_of_atom_lt_half F hexp hatom
   have hStrict := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
   obtain ⟨L, hL, hcompare⟩ :=
@@ -253,5 +264,40 @@ theorem powTree_exists_edge_envelope
     dsimp only [s, l, u] at hcost'
     change g i - powTangent μ t (pt2 (m : ℝ) ((i₁ i : ℝ) - i₀ i)) ≤ _ at hcost
     linarith only [h, hcost, hcost']
+
+theorem powTree_exists_edge_envelope
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    {C : ℝ} (hC : 0 < C)
+    (htail : ∀ (m : ℕ), 1 ≤ m → ∀ y : ℤ, |(y : ℝ)| ≤ 2 * m → ∀ x : ℝ, 1 ≤ x →
+      P {ω | C * x ^ 2 * envelopeB μ (1 / 10) 1 m ((y : ℝ) / m) <
+          |(passageTime ω 0 (vtx m y) : ℝ) - m * slopeCost μ ((y : ℝ) / m)|} ≤
+        ENNReal.ofReal (Real.exp (-x))) :
+    ∃ K L : ℝ, 0 < K ∧ 0 < L ∧ ∃ N : ℕ, 2 ≤ N ∧
+      ∀ (n J : ℕ), N ≤ n → 8 ≤ corDyadicScale n J →
+        ∀ (t w : ℝ), |t| ≤ 3 / 2 → 0 ≤ w → w ≤ n / 4 →
+        DifferentiableAt ℝ (slopeCost μ) t → ∀ (k : ℤ) (j : ℕ), j < J →
+        let l := t - w / (2 * n)
+        let u := t + w / (2 * n)
+        let s := corDyadicScale n (j + 1)
+        let d := (j : ℝ) + 2
+        let H := powErrorScale μ n t w
+        ∃ V : Config 1 → ℝ, Integrable V P ∧ (∀ ω, 0 ≤ V ω) ∧
+          (∫ ω, V ω ∂P) ≤
+            K * (d ^ 2 * (s / n) ^ (1 / 10 : ℝ) * H + d ^ 2 + (n : ℝ) ^ (1 / 40 : ℝ) +
+              Real.log n ^ L + 1) ∧
+          ∀ i < 2 ^ (j + 1), ∀ ω,
+            let a := powTreeVertex n k l u j (i / 2)
+            let b := powTreeVertex n k l u (j + 1) i
+            a.1 + 2 ≤ b.1 ∧
+              (stripTime a.1 b.1 ω a b).toReal - powTangent μ t (point b - point a) ≤
+                V ω + s * max
+                  (slopeCost μ l - slopeCost μ t - deriv (slopeCost μ) t * (l - t))
+                  (slopeCost μ u - slopeCost μ t - deriv (slopeCost μ) t * (u - t)) +
+                14 * μ.1 (pt2 0 1) :=
+  powTree_exists_edge_envelope_core F hexp hatom P hP μ hμ hC1 hC htail
 
 end FPPLattice

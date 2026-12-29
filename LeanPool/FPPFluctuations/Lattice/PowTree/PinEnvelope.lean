@@ -69,12 +69,9 @@ private theorem pin_boundary_cost_le (μ : PtNorm 1) {D n t w lam κ : ℝ} {a k
   nlinarith only [h, hpn, hpen, mul_le_mul_of_nonneg_right hμt hn₀.le,
     mul_nonneg hM hn₀.le]
 
-theorem powTree_pin_finish
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
+/-- The conclusion of `powTree_pin_finish`. -/
+private abbrev PowTreePinFinishConclusion (P : Measure (Config 1)) (μ : PtNorm 1)
+    (κ : ℝ) : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧ ∀ (n : ℕ), N ≤ n → ∀ t w lam : ℝ,
       |t| ≤ 3 / 2 → 0 ≤ w → w ≤ n / 4 →
       |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ → 0 ≤ lam → lam ≤ κ →
@@ -90,7 +87,17 @@ theorem powTree_pin_finish
       ∃ V : Config 1 → ℝ, Integrable V P ∧ (∀ᵐ ω ∂P, 0 ≤ V ω) ∧
         (∫ ω, V ω ∂P) ≤ (∫ ω, U ω ∂P) + C ∧
         (∀ᵐ ω ∂P, ∀ a : ℤ, |(a : ℝ) - n * t| ≤ w / 8 →
-          |(powPinCost μ n t (deriv (slopeCost μ) t) lam k a ω).toReal| ≤ V ω) := by
+          |(powPinCost μ n t (deriv (slopeCost μ) t) lam k a ω).toReal| ≤ V ω)
+
+/-- The proof of `powTree_pin_finish`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem powTree_pin_finish_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (κ : ℝ) (hκ : 0 < κ) :
+    PowTreePinFinishConclusion P μ κ := by
+  unfold PowTreePinFinishConclusion
   let κ₀ : ℝ≥0 := ⟨κ, hκ.le⟩
   let M := μ.1 (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
@@ -281,5 +288,29 @@ theorem powTree_pin_finish
     · exact ((abs_le.mp (hnω y h)).1).trans (le_add_of_nonneg_right (by positivity))
     · exact (neg_nonpos.mpr hU₀ω).trans (hfω hbad a y ha h)
   exact (abs_le.mpr ⟨hlower, hupper⟩).trans (le_add_of_nonneg_right hnon)
+
+theorem powTree_pin_finish
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧ ∀ (n : ℕ), N ≤ n → ∀ t w lam : ℝ,
+      |t| ≤ 3 / 2 → 0 ≤ w → w ≤ n / 4 →
+      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ → 0 ≤ lam → lam ≤ κ →
+      ∀ k : ℤ, |(k : ℝ)| ≤ w / 8 →
+      ∀ (U : Config 1 → ℝ), Integrable U P → (∀ᵐ ω ∂P, 0 ≤ U ω) →
+      (∀ᵐ ω ∂P, ∀ y : ℤ, |(y : ℝ) - k - n * t| ≤ w / 3 →
+        |(stripTime 0 n ω (vtx 0 k) (vtx n y)).toReal -
+          powTangent μ t (point (vtx n y) - point (vtx 0 k))| ≤ U ω) →
+      ∀ (B : Set (Config 1)), MeasurableSet B → P.real B ≤ (n : ℝ) ^ (-4 : ℝ) →
+      (∀ᵐ ω ∂P, ω ∉ B → ∀ a y : ℤ, |(a : ℝ) - n * t| ≤ w / 8 → w / 3 < |(y : ℝ) - k - n * t| →
+        0 ≤ (stripTime 0 n ω (vtx 0 k) (vtx n y)).toReal -
+          powTangent μ t (point (vtx n y) - point (vtx 0 k)) + lam * |(y : ℝ) - a|) →
+      ∃ V : Config 1 → ℝ, Integrable V P ∧ (∀ᵐ ω ∂P, 0 ≤ V ω) ∧
+        (∫ ω, V ω ∂P) ≤ (∫ ω, U ω ∂P) + C ∧
+        (∀ᵐ ω ∂P, ∀ a : ℤ, |(a : ℝ) - n * t| ≤ w / 8 →
+          |(powPinCost μ n t (deriv (slopeCost μ) t) lam k a ω).toReal| ≤ V ω) :=
+  powTree_pin_finish_core F hexp hzero P hP μ hμ κ hκ
 
 end FPPLattice

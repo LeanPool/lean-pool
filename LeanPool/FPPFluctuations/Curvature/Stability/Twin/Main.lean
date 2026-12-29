@@ -770,10 +770,10 @@ private theorem twin_window_prefactor {c : ℝ} (hc : 0 < c) {u : ℕ → ℝ}
   simpa only [Function.comp_def, Real.rpow_one] using
     (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 1 (c / 2) (by positivity)).comp hu
 
-/-- The twin estimate from the independently proved middle-visit estimate (pl:2933–2969). -/
-theorem twinEvent_le_of_useful_of_inputs
-    (h_visitSet_independent_far_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_visitSet_independent_far_of_useful` in
+`twinEvent_le_of_useful_of_inputs`. -/
+private abbrev VisitSetIndependentFarOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
           F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (D : ℝ) (_hD : 1 ≤ D) (ε : ℝ) (_hε : 0 < ε),
@@ -781,72 +781,65 @@ theorem twinEvent_le_of_useful_of_inputs
           ∀ r : ℝ, 0 < r → r ≤ r₀ → ∀ n : ℕ, n₀ ≤ n → ∀ lam : ℝ, 0 ≤ lam → lam ≤ lam₀ →
           ∀ (a : ℤ) (h : ℝ),
           (P.prod P) {z | ∃ y₁ ∈ visitSet μ t h a n D lam z.1, ∃ y₂ ∈ visitSet μ t h a n D lam z.2,
-            |((y₁ - y₂ : ℤ) : ℝ)| ≤ r * scaleW μ n t} ≤ ENNReal.ofReal ε)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    ∃ γ c C κ : ℝ, 0 < γ ∧ 0 < c ∧ 0 < C ∧ 0 < κ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
-      ∀ m : ℕ, m₀ ≤ m → ∀ n : ℕ, C * (m : ℝ) ^ 2 ≤ n → ∀ (a : ℤ) (h : ℝ),
-      P (twinEvent μ t h a n m γ) ≤ ENNReal.ofReal (C * Real.exp (-(c * (m : ℝ) ^ κ))) := by
-  classical
-  obtain ⟨η, _, hη, hη', _, _⟩ := scaleW_ratio_of_useful F hU P hP μ hμ
-  let γ := η / 10
-  have hγ : 0 < γ := by dsimp [γ]; positivity
-  have hγ' : γ ≤ 1 / 4 := by dsimp [γ]; linarith only [hη']
-  obtain ⟨B₀, cv, Cv, hB₀, hcv, hCv, mv, hvariation⟩ :=
-    crossing_variation_of_useful F hU P hP μ hμ
-  obtain ⟨cf, Cf, hcf, hCf, hfull⟩ := twinFullBad_bound F hU P hP μ hμ
-  obtain ⟨g, hg, hgrowth⟩ := scaleR_growth F hU P hP μ hμ (5 / 4) (by norm_num)
-  let B := ⌈B₀⌉₊
-  let D : ℝ := 10 * B + 3
-  let L : ℝ := 20 * (Cf + 1)
-  have hB : B₀ ≤ B := Nat.le_ceil B₀
-  have hBp : 0 < B := by
-    refine Nat.pos_of_ne_zero fun he => ?_
-    rw [he, Nat.cast_zero] at hB
-    exact hB₀.not_ge hB
-  have hD : 1 ≤ D := by dsimp [D]; linarith only [Nat.cast_nonneg (α := ℝ) B]
-  have hLp : 0 < L := by dsimp [L]; positivity
-  obtain ⟨r₀, hr₀, n₀, lam₀, hlam₀, hnear⟩ :=
-    h_visitSet_independent_far_of_useful F hU P hP μ hμ D hD
-      (Real.exp (-(2 * (B + 14)))) (Real.exp_pos _)
-  have hcast : Tendsto (fun m : ℕ => (m : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  have hpow : Tendsto (fun m : ℕ => (m : ℝ) ^ γ) atTop atTop :=
-    (tendsto_rpow_atTop hγ).comp hcast
-  have hlam : Tendsto (fun m : ℕ => L * (m : ℝ) ^ (γ - 1 / 2)) atTop (𝓝 0) := by
-    have hh := (tendsto_rpow_neg_atTop (show 0 < 1 / 2 - γ by linarith only [hγ'])).comp hcast
-    rw [neg_sub] at hh
-    simpa only [Function.comp_def, mul_zero] using hh.const_mul L
-  have hr : Tendsto (fun m : ℕ => 2 / (m : ℝ)) atTop (𝓝 0) := by
-    have hh := (tendsto_rpow_neg_atTop (y := 1) zero_lt_one).comp hcast
-    simpa only [Function.comp_def, Real.rpow_neg_one, mul_zero, div_eq_mul_inv] using hh.const_mul
-      (2 : ℝ)
-  have hpoly := twin_window_prefactor hcf hpow
-  obtain ⟨M, hM⟩ := eventually_atTop.1
-    ((tendsto_order.1 hlam).2 _ hlam₀ |>.and
-      (((tendsto_order.1 hr).2 _ hr₀).and ((tendsto_order.1 hpoly).2 1 zero_lt_one)))
-  let C : ℝ := max (n₀ + 2 : ℝ) (Cv + 10 * Cf + 1)
-  let c : ℝ := min 1 (min cv (cf / 2))
-  have hCc : (n₀ : ℝ) + 2 ≤ C := le_max_left _ _
-  have hCp : 0 < C := lt_of_lt_of_le (by positivity) hCc
-  have hcp : 0 < c := lt_min zero_lt_one (lt_min hcv (by positivity))
-  refine ⟨γ, c, C, γ, hγ, hcp, hCp, hγ, max mv (max M 1), ?_⟩
-  intro t ht m hm n hn a h
-  have hm₁ : 1 ≤ m := (le_max_right M 1).trans ((le_max_right mv _).trans hm)
-  have hmp : 0 < m := hm₁
-  have hmr : 0 < (m : ℝ) := by exact_mod_cast hmp
-  have hmR : 1 ≤ (m : ℝ) := by exact_mod_cast hm₁
-  have hmM : M ≤ m := (le_max_left M 1).trans ((le_max_right mv _).trans hm)
-  let l := n / m
-  have hlN : n₀ + 2 ≤ l := by
-    apply (Nat.le_div_iff_mul_le hmp).mpr
-    have hmul := mul_le_mul hCc (show (m : ℝ) ≤ (m : ℝ) ^ 2 by nlinarith only [hmR, sq_nonneg ((m :
-      ℝ) - 1)])
-      hmr.le hCp.le
-    exact_mod_cast hmul.trans hn
-  have hl : 2 ≤ l := by omega
-  have hln : l ≤ n := Nat.div_le_self _ _
-  have hnr : 1 ≤ n := by omega
+            |((y₁ - y₂ : ℤ) : ℝ)| ≤ r * scaleW μ n t} ≤ ENNReal.ofReal ε
+
+private theorem twinEvent_le_of_useful_of_inputs_core_part1 (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (η : ℝ) (hη : (0 : ℝ) < η)
+    (hη' : η < (1 / 2 : ℝ)) :
+    let γ : ℝ := η / (10 : ℝ)
+    ∀ (_hγ : (0 : ℝ) < γ) (_hγ' : γ ≤ (1 / 4 : ℝ)) (B₀ : ℝ) (cv : ℝ) (Cv : ℝ) (hB₀ : (0 : ℝ) < B₀)
+      (_hcv : (0 : ℝ) < cv) (_hCv : (0 : ℝ) < Cv) (mv : ℕ)
+      (_hvariation : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (s m : ℕ), mv ≤ m → (2 : ℕ) ≤ s / m → ∀ (a :
+          ℤ) (cut : ℕ → ℤ), cut (0 : ℕ) = a → cut m = a + (↑s : ℤ) → (∀ j < m, (↑s : ℝ) / ((2 : ℝ)
+          * (↑m : ℝ)) ≤ (↑(cut (j + (1 : ℕ)) - cut j) : ℝ) ∧ (↑(cut (j + (1 : ℕ)) - cut j) : ℝ) ≤
+          (2 : ℝ) * (↑s : ℝ) / (↑m : ℝ)) → ∀ (h : ℝ) (G : Set (Edge (1 : ℕ))),
+          have E := {ω : Config (1 : ℕ) | ∃ (x : Vertex (1 : ℕ)) (y : Vertex (1 : ℕ)) (π :
+              (latticeGraph (1 : ℕ)).Walk x y), π.IsPath ∧ IsStripWalk a (a + (↑s : ℤ)) π ∧ (∀ d ∈
+              π.darts, (⟨d.edge, Dart.edge_mem d⟩ : { x : Sym2 (Vertex (1 : ℕ)) // x ∈
+              (latticeGraph (1 : ℕ)).edgeSet }) ∈ G) ∧ x.1 = a ∧ y.1 = a + (↑s : ℤ) ∧ |lineOffset
+              t h x| ≤ (↑m : ℝ) ^ (1 / 4 : ℝ) * scaleW μ (↑s : ℝ) t ∧ reducedCost μ t (deriv
+              (slopeCost μ) t) ω π ≤ (↑m : ℝ) ^ (1 / 4 : ℝ) * scaleR μ (↑s : ℝ) t ∧ B₀ * (↑m : ℝ)
+              < ∑ j ∈ Finset.range m, (|(↑(⌊lineOffset t h (π.getVert (firstHitIndex π (cut (j +
+              (1 : ℕ))))) / scaleW μ (↑(s / m) : ℝ) t⌋ - ⌊lineOffset t h (π.getVert (firstHitIndex
+              π (cut j))) / scaleW μ (↑(s / m) : ℝ) t⌋) : ℝ)| + max (0 : ℝ) (-(segmentCost ω π
+              (firstHitIndex π (cut j)) (firstHitIndex π (cut (j + (1 : ℕ)))) - tangentLine μ t
+              (deriv (slopeCost μ) t) (π.getVert (firstHitIndex π (cut (j + (1 : ℕ)))) - π.getVert
+              (firstHitIndex π (cut j))))) / scaleR μ (↑(s / m) : ℝ) t)};
+          (∀ (ω ω' : Config (1 : ℕ)), (∀ e ∈ G, ω e = ω' e) → (ω ∈ E ↔ ω' ∈ E)) ∧ (P : Set (Config
+          (1 : ℕ)) → ℝ≥0∞) E ≤ ENNReal.ofReal (Cv * Real.exp (-(cv * (↑m : ℝ))))) (cf : ℝ)
+      (Cf : ℝ) (_hCf : (0 : ℝ) < Cf)
+      (_hfull : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (n : ℕ), (1 : ℕ) ≤ n → (0 : ℝ) < scaleW μ (↑n :
+          ℝ) t → (0 : ℝ) < scaleR μ (↑n : ℝ) t → ∀ (a : ℤ) (h u : ℝ), (1 : ℝ) ≤ u → (P : Set
+          (Config (1 : ℕ)) → ℝ≥0∞) (twinFullBad μ t h a n u Cf) ≤ ENNReal.ofReal (((2 : ℝ) * u +
+          (3 : ℝ)) * Cf * Real.exp (-(cf * u)))) (g : ℝ) (_hg : (0 : ℝ) < g)
+      (_hgrowth : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → g * (s / r) ^
+          (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ g
+          * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t),
+    let B : ℕ := ⌈B₀⌉₊
+    let D : ℝ := (10 : ℝ) * (↑B : ℝ) + (3 : ℝ)
+    let L : ℝ := (20 : ℝ) * (Cf + (1 : ℝ))
+    ∀ (hB : B₀ ≤ (↑B : ℝ)) (_hBp : (0 : ℕ) < B) (r₀ : ℝ) (n₀ : ℕ) (lam₀ : ℝ)
+      (_hnear : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r : ℝ), (0 : ℝ) < r → r ≤ r₀ → ∀ (n : ℕ), n₀ ≤ n
+          → ∀ (lam : ℝ), (0 : ℝ) ≤ lam → lam ≤ lam₀ → ∀ (a : ℤ) (h : ℝ), (P.prod P : Set (Config
+          (1 : ℕ) × Config (1 : ℕ)) → ℝ≥0∞) {z : Config (1 : ℕ) × Config (1 : ℕ) | ∃ y₁ ∈ visitSet
+          μ t h a n D lam z.1, ∃ y₂ ∈ visitSet μ t h a n D lam z.2, |(↑(y₁ - y₂) : ℝ)| ≤ r *
+          scaleW μ (↑n : ℝ) t} ≤ ENNReal.ofReal (Real.exp (-((2 : ℝ) * ((↑B : ℝ) + (14 : ℝ))))))
+      (M : ℕ)
+      (_hM : ∀ (b : ℕ), M ≤ b → L * (↑b : ℝ) ^ (γ - (1 / 2 : ℝ)) < lam₀ ∧ (2 : ℝ) / (↑b : ℝ) < r₀
+          ∧ (↑b : ℝ) ^ γ * Real.exp (-(cf / (2 : ℝ)) * (↑b : ℝ) ^ γ) < (1 : ℝ)),
+    let C : ℝ := max ((↑n₀ : ℝ) + (2 : ℝ)) (Cv + (10 : ℝ) * Cf + (1 : ℝ))
+    let c : ℝ := min (1 : ℝ) (min cv (cf / (2 : ℝ)))
+    ∀ (hCc : (↑n₀ : ℝ) + (2 : ℝ) ≤ C) (hCp : (0 : ℝ) < C) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ))
+      (m : ℕ) (hm : max mv (max M (1 : ℕ)) ≤ m) (n : ℕ) (hn : C * (↑m : ℝ) ^ (2 : ℕ) ≤ (↑n : ℝ))
+      (a : ℤ) (h : ℝ) (hm₁ : (1 : ℕ) ≤ m) (hmp : (0 : ℕ) < m) (hmr : (0 : ℝ) < (↑m : ℝ))
+      (hmR : (1 : ℝ) ≤ (↑m : ℝ)) (_hmM : M ≤ m),
+    let l : ℕ := n / m
+    ∀ (hlN : n₀ + (2 : ℕ) ≤ l) (_hl : (2 : ℕ) ≤ l) (hln : l ≤ n) (_hnr : (1 : ℕ) ≤ n),
+    (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (twinEvent μ t h a n (↑m : ℝ) γ) ≤ ENNReal.ofReal (C *
+        Real.exp (-(c * (↑m : ℝ) ^ γ))) := by
+  intro γ hγ hγ' B₀ cv Cv hB₀ hcv hCv mv hvariation cf Cf hCf hfull g hg hgrowth B D L hB hBp r₀
+    n₀ lam₀ hnear M hM C c hCc hCp t ht m hm n hn a h hm₁ hmp hmr hmR hmM l hlN hl hln hnr
   have hlr : (1 : ℝ) ≤ l := by exact_mod_cast (show 1 ≤ l by omega)
   have hlnr : (l : ℝ) ≤ n := by exact_mod_cast hln
   have hQl : 0 < scaleR μ l t :=
@@ -986,5 +979,96 @@ theorem twinEvent_le_of_useful_of_inputs
   apply ENNReal.ofReal_le_ofReal
   nlinarith only [mul_le_mul_of_nonneg_right (le_max_right (n₀ + 2 : ℝ) (Cv + 10 * Cf + 1))
     (Real.exp_nonneg (-(c * u)))]
+
+/-- The proof of `twinEvent_le_of_useful_of_inputs`, stated with names for its long hypotheses. -/
+private theorem twinEvent_le_of_useful_of_inputs_core
+    (h_visitSet_independent_far_of_useful : VisitSetIndependentFarOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ γ c C κ : ℝ, 0 < γ ∧ 0 < c ∧ 0 < C ∧ 0 < κ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+      ∀ m : ℕ, m₀ ≤ m → ∀ n : ℕ, C * (m : ℝ) ^ 2 ≤ n → ∀ (a : ℤ) (h : ℝ),
+      P (twinEvent μ t h a n m γ) ≤ ENNReal.ofReal (C * Real.exp (-(c * (m : ℝ) ^ κ))) := by
+  classical
+  obtain ⟨η, _, hη, hη', _, _⟩ := scaleW_ratio_of_useful F hU P hP μ hμ
+  let γ := η / 10
+  have hγ : 0 < γ := by dsimp [γ]; positivity
+  have hγ' : γ ≤ 1 / 4 := by dsimp [γ]; linarith only [hη']
+  obtain ⟨B₀, cv, Cv, hB₀, hcv, hCv, mv, hvariation⟩ :=
+    crossing_variation_of_useful F hU P hP μ hμ
+  obtain ⟨cf, Cf, hcf, hCf, hfull⟩ := twinFullBad_bound F hU P hP μ hμ
+  obtain ⟨g, hg, hgrowth⟩ := scaleR_growth F hU P hP μ hμ (5 / 4) (by norm_num)
+  let B := ⌈B₀⌉₊
+  let D : ℝ := 10 * B + 3
+  let L : ℝ := 20 * (Cf + 1)
+  have hB : B₀ ≤ B := Nat.le_ceil B₀
+  have hBp : 0 < B := by
+    refine Nat.pos_of_ne_zero fun he => ?_
+    rw [he, Nat.cast_zero] at hB
+    exact hB₀.not_ge hB
+  have hD : 1 ≤ D := by dsimp [D]; linarith only [Nat.cast_nonneg (α := ℝ) B]
+  have hLp : 0 < L := by dsimp [L]; positivity
+  obtain ⟨r₀, hr₀, n₀, lam₀, hlam₀, hnear⟩ :=
+    h_visitSet_independent_far_of_useful F hU P hP μ hμ D hD
+      (Real.exp (-(2 * (B + 14)))) (Real.exp_pos _)
+  have hcast : Tendsto (fun m : ℕ => (m : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  have hpow : Tendsto (fun m : ℕ => (m : ℝ) ^ γ) atTop atTop :=
+    (tendsto_rpow_atTop hγ).comp hcast
+  have hlam : Tendsto (fun m : ℕ => L * (m : ℝ) ^ (γ - 1 / 2)) atTop (𝓝 0) := by
+    have hh := (tendsto_rpow_neg_atTop (show 0 < 1 / 2 - γ by linarith only [hγ'])).comp hcast
+    rw [neg_sub] at hh
+    simpa only [Function.comp_def, mul_zero] using hh.const_mul L
+  have hr : Tendsto (fun m : ℕ => 2 / (m : ℝ)) atTop (𝓝 0) := by
+    have hh := (tendsto_rpow_neg_atTop (y := 1) zero_lt_one).comp hcast
+    simpa only [Function.comp_def, Real.rpow_neg_one, mul_zero, div_eq_mul_inv] using hh.const_mul
+      (2 : ℝ)
+  have hpoly := twin_window_prefactor hcf hpow
+  obtain ⟨M, hM⟩ := eventually_atTop.1
+    ((tendsto_order.1 hlam).2 _ hlam₀ |>.and
+      (((tendsto_order.1 hr).2 _ hr₀).and ((tendsto_order.1 hpoly).2 1 zero_lt_one)))
+  let C : ℝ := max (n₀ + 2 : ℝ) (Cv + 10 * Cf + 1)
+  let c : ℝ := min 1 (min cv (cf / 2))
+  have hCc : (n₀ : ℝ) + 2 ≤ C := le_max_left _ _
+  have hCp : 0 < C := lt_of_lt_of_le (by positivity) hCc
+  have hcp : 0 < c := lt_min zero_lt_one (lt_min hcv (by positivity))
+  refine ⟨γ, c, C, γ, hγ, hcp, hCp, hγ, max mv (max M 1), ?_⟩
+  intro t ht m hm n hn a h
+  have hm₁ : 1 ≤ m := (le_max_right M 1).trans ((le_max_right mv _).trans hm)
+  have hmp : 0 < m := hm₁
+  have hmr : 0 < (m : ℝ) := by exact_mod_cast hmp
+  have hmR : 1 ≤ (m : ℝ) := by exact_mod_cast hm₁
+  have hmM : M ≤ m := (le_max_left M 1).trans ((le_max_right mv _).trans hm)
+  let l := n / m
+  have hlN : n₀ + 2 ≤ l := by
+    apply (Nat.le_div_iff_mul_le hmp).mpr
+    have hmul := mul_le_mul hCc (show (m : ℝ) ≤ (m : ℝ) ^ 2 by nlinarith only [hmR, sq_nonneg ((m :
+      ℝ) - 1)])
+      hmr.le hCp.le
+    exact_mod_cast hmul.trans hn
+  have hl : 2 ≤ l := by omega
+  have hln : l ≤ n := Nat.div_le_self _ _
+  have hnr : 1 ≤ n := by omega
+  exact twinEvent_le_of_useful_of_inputs_core_part1 F P hP μ η hη hη' hγ hγ' B₀ cv Cv hB₀ hcv hCv
+    mv hvariation cf Cf hCf hfull g hg hgrowth hB hBp r₀ n₀ lam₀ hnear M hM hCc hCp t ht m hm n hn
+    a h hm₁ hmp hmr hmR hmM hlN hl hln hnr
+
+/-- The twin estimate from the independently proved middle-visit estimate (pl:2933–2969). -/
+theorem twinEvent_le_of_useful_of_inputs
+    (h_visitSet_independent_far_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+          F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (D : ℝ) (_hD : 1 ≤ D) (ε : ℝ) (_hε : 0 < ε),
+        ∃ r₀ : ℝ, 0 < r₀ ∧ ∃ n₀ : ℕ, ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 →
+          ∀ r : ℝ, 0 < r → r ≤ r₀ → ∀ n : ℕ, n₀ ≤ n → ∀ lam : ℝ, 0 ≤ lam → lam ≤ lam₀ →
+          ∀ (a : ℤ) (h : ℝ),
+          (P.prod P) {z | ∃ y₁ ∈ visitSet μ t h a n D lam z.1, ∃ y₂ ∈ visitSet μ t h a n D lam z.2,
+            |((y₁ - y₂ : ℤ) : ℝ)| ≤ r * scaleW μ n t} ≤ ENNReal.ofReal ε)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ γ c C κ : ℝ, 0 < γ ∧ 0 < c ∧ 0 < C ∧ 0 < κ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+      ∀ m : ℕ, m₀ ≤ m → ∀ n : ℕ, C * (m : ℝ) ^ 2 ≤ n → ∀ (a : ℤ) (h : ℝ),
+      P (twinEvent μ t h a n m γ) ≤ ENNReal.ofReal (C * Real.exp (-(c * (m : ℝ) ^ κ))) :=
+  twinEvent_le_of_useful_of_inputs_core h_visitSet_independent_far_of_useful F hU P hP μ hμ
 
 end FPPCurvature

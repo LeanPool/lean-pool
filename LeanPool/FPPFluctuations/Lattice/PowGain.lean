@@ -98,8 +98,10 @@ private theorem pow_gain_restricted_band (P : Measure (Config 1))
       ENNReal.toReal_mono (measure_ne_top _ _) hhalf
   exact ⟨hmS, hSM⟩
 
-theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
-    (h_pow_common_endpoint_of_atom_lt_half : ∀
+/-- The statement assumed as `h_pow_common_endpoint_of_atom_lt_half` in
+`pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs`. -/
+private abbrev PowCommonEndpointOfAtomLtHalfInput : Prop :=
+    ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : F {minWeight F} < 1 / 2)
@@ -122,8 +124,12 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
           ((stripTime 0 n ω (vtx 0 (i n)) (vtx n y) : EReal) + ↑(p n * i n + f y) =
             powPinCost μ n (t n) (p n) (lam n) (i n) (a n) ω) ∧
           ((stripTime 0 n ω (vtx 0 (j n)) (vtx n y) : EReal) + ↑(p n * j n + f y) ≤
-            powPinCost μ n (t n) (p n) (lam n) (j n) (a n) ω + 1)}) atTop (𝓝 0))
-    (h_pow_move_save_of_regularContact_of_predictableCopy : ∀
+            powPinCost μ n (t n) (p n) (lam n) (j n) (a n) ω + 1)}) atTop (𝓝 0)
+
+/-- The statement assumed as `h_pow_move_save_of_regularContact_of_predictableCopy` in
+`pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs`. -/
+private abbrev PowMoveSaveOfRegularContactOfPredictableCopyInput : Prop :=
+    ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : F {minWeight F} < 1 / 2)
@@ -169,26 +175,33 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
                 ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
                   ENNReal.ofReal p₀ ≤ P {ξ |
                     powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
-                      (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (κ a : ℝ) (hκ : 0 < κ)
-    (ha : (0 < a ∧ a < 1) ∨ a = 200)
-    (hcontact : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+                      (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)})))
+
+/-- The statement assumed as `hcontact` in
+`pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs`. -/
+private abbrev PowPinGainOfContactBoundOfPredictableCopyOfInputsHcontact
+    (P : Measure (Config 1)) (μ : PtNorm 1) (κ a : ℝ) : Prop :=
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
       ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
         PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
         ∀ h : ℝ, 1 ≤ h →
           (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P h ≤
-            ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a))))
-    (hcopy : ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
+            ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a)))
+
+/-- The statement assumed as `hcopy` in
+`pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs`. -/
+private abbrev PowPinGainOfContactBoundOfPredictableCopyOfInputsHcopy
+    (P : Measure (Config 1)) : Prop :=
+    ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
       ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
         ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
           (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
           Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
-          (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P) :
+          (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P
+
+/-- The conclusion of `pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs`. -/
+private abbrev PowPinGainOfContactBoundOfPredictableCopyOfInputsConclusion
+    (P : Measure (Config 1)) (μ : PtNorm 1) (κ a : ℝ) : Prop :=
     ∃ eta c : ℝ, 0 < eta ∧ eta ≤ κ ∧ 0 < c ∧
     ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ movementParameter : Option ℕ,
       (match movementParameter with | none => 0 < a ∧ a < 1 | some m => a = 200 ∧ m₀ ≤ m) →
@@ -211,7 +224,49 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
         let cost := fun k y ω => (powPinCost μ n (t n) (deriv (slopeCost μ) (t n)) (lam n) k y
           ω).toReal
         (∫ ω, powHuber (H n) (cost (i n - m) (y₀ n - m) ω - cost (j n) (y₀ n) ω) ∂P) ≥
-          (∫ ω, powHuber (H n) (cost (i n) (y₀ n) ω - cost (j n) (y₀ n) ω) ∂P) + c := by
+          (∫ ω, powHuber (H n) (cost (i n) (y₀ n) ω - cost (j n) (y₀ n) ω) ∂P) + c
+
+private theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs_core_hm
+    (μ : PtNorm (1 : ℕ)) (t lam : ℕ → ℝ) (i j y₀ : ℕ → ℤ) :
+    let p : ℕ → ℝ := fun (n : ℕ) ↦ deriv (slopeCost μ) (t n)
+    ∀ (n : ℕ),
+    let f : ℤ → ℝ := fun (y : ℤ) ↦ -((↑n : ℝ) * slopeCost μ (t n)) - p n * ((↑y : ℝ) - (↑n : ℝ) *
+        t n) + lam n * |(↑y : ℝ) - (↑(y₀ n) : ℝ)|
+    let E₃ : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | ∃ (y : ℤ), (↑(stripTime (0 : ℤ) (↑n :
+        ℤ) ω (vtx (0 : ℤ) (i n)) (vtx (↑n : ℤ) y)) : EReal) + (↑(p n * (↑(i n) : ℝ) + f y) :
+        EReal) = powPinCost μ n (t n) (p n) (lam n) (i n) (y₀ n) ω ∧ (↑(stripTime (0 : ℤ) (↑n : ℤ)
+        ω (vtx (0 : ℤ) (j n)) (vtx (↑n : ℤ) y)) : EReal) + (↑(p n * (↑(j n) : ℝ) + f y) : EReal) ≤
+        powPinCost μ n (t n) (p n) (lam n) (j n) (y₀ n) ω + (1 : EReal)}
+    MeasurableSet E₃ := by
+  intro p n f E₃
+  dsimp only [E₃]
+  rw [Set.ofPred_exists]
+  apply MeasurableSet.iUnion
+  intro y
+  have hmPin (k : ℤ) : Measurable (fun ω => powPinCost μ n (t n) (p n) (lam n) k (y₀ n) ω) :=
+    pow_gain_measurable_termCost n _ k
+  have hsi := ((measurable_stripTime 0 n (vtx 0 (i n)) (vtx n y)).coe_ereal_ennreal).add_const
+    (↑(p n * i n + f y))
+  have hsj := ((measurable_stripTime 0 n (vtx 0 (j n)) (vtx n y)).coe_ereal_ennreal).add_const
+    (↑(p n * j n + f y))
+  exact (measurableSet_eq_fun hsi (hmPin (i n))).inter
+    (measurableSet_le hsj ((hmPin (j n)).add_const 1))
+
+/-- The proof of `pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs`, stated with names
+for its long hypotheses and its conclusion. -/
+private theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs_core
+    (h_pow_common_endpoint_of_atom_lt_half : PowCommonEndpointOfAtomLtHalfInput)
+    (h_pow_move_save_of_regularContact_of_predictableCopy :
+      PowMoveSaveOfRegularContactOfPredictableCopyInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ a : ℝ) (hκ : 0 < κ)
+    (ha : (0 < a ∧ a < 1) ∨ a = 200)
+    (hcontact : PowPinGainOfContactBoundOfPredictableCopyOfInputsHcontact P μ κ a)
+    (hcopy : PowPinGainOfContactBoundOfPredictableCopyOfInputsHcopy P) :
+    PowPinGainOfContactBoundOfPredictableCopyOfInputsConclusion P μ κ a := by
+  unfold PowPinGainOfContactBoundOfPredictableCopyOfInputsConclusion
   classical
   obtain ⟨endpointLam, hEndpointLam, hEndpointLamκ, hend⟩ :=
     h_pow_common_endpoint_of_atom_lt_half F hexp hatom P hP μ hμ κ hκ
@@ -350,18 +405,7 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
   have hm₂ : MeasurableSet E₂ := measurableSet_le measurable_const
     (measurable_stripTime 0 n (vtx 0 (i n)) (vtx 0 (j n))).ennreal_toReal
   have hm₃ : MeasurableSet E₃ := by
-    dsimp only [E₃]
-    rw [Set.ofPred_exists]
-    apply MeasurableSet.iUnion
-    intro y
-    have hmPin (k : ℤ) : Measurable (fun ω => powPinCost μ n (t n) (p n) (lam n) k (y₀ n) ω) :=
-      pow_gain_measurable_termCost n _ k
-    have hsi := ((measurable_stripTime 0 n (vtx 0 (i n)) (vtx n y)).coe_ereal_ennreal).add_const
-      (↑(p n * i n + f y))
-    have hsj := ((measurable_stripTime 0 n (vtx 0 (j n)) (vtx n y)).coe_ereal_ennreal).add_const
-      (↑(p n * j n + f y))
-    exact (measurableSet_eq_fun hsi (hmPin (i n))).inter
-      (measurableSet_le hsj ((hmPin (j n)).add_const 1))
+    exact pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs_core_hm μ t lam i j y₀ n
   have hmE : MeasurableSet E := (hm₁.inter hm₂).inter hm₃
   have h₂M : P E₂ᶜ ≤ 1 / 32 := by
     simpa only [E₂, Set.compl_ofPred, not_le, contactDist] using hVert
@@ -400,5 +444,123 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
     exact ⟨y, hy₁.trans hmin₁.symm, by rwa [hmin₂]⟩
   · rw [hmin₁, hmin₂]; exact hω.1.2.1
   · rw [hmin₁, hmin₂]; exact hω.1.2.2
+
+theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
+    (h_pow_common_endpoint_of_atom_lt_half : ∀
+      (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (κ : ℝ) (_hκ : 0 < κ),
+      ∃ lam₀ : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ ∀ c₀ : ℝ, 0 < c₀ →
+        ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
+        Tendsto (fun n => w n / n) atTop (𝓝 0) →
+        (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
+          |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
+          |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
+          i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧
+          (∀ u : ℝ, |u| ≤ w n / (2 * n) →
+            |deriv (slopeCost μ) (t n + u) - p n| ≤ (Real.log n) ^ (-50 : ℝ))) →
+        Tendsto (fun n => P {ω | ¬ ∃ y : ℤ,
+          let f := fun y : ℤ => -(n * slopeCost μ (t n)) - p n * ((y : ℝ) - n * t n) +
+            lam n * |(y : ℝ) - a n|
+          ((stripTime 0 n ω (vtx 0 (i n)) (vtx n y) : EReal) + ↑(p n * i n + f y) =
+            powPinCost μ n (t n) (p n) (lam n) (i n) (a n) ω) ∧
+          ((stripTime 0 n ω (vtx 0 (j n)) (vtx n y) : EReal) + ↑(p n * j n + f y) ≤
+            powPinCost μ n (t n) (p n) (lam n) (j n) (a n) ω + 1)}) atTop (𝓝 0))
+    (h_pow_move_save_of_regularContact_of_predictableCopy : ∀
+      (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (κ a : ℝ) (_hκ : 0 < κ) (_ha : (0 < a ∧ a < 1) ∨ a = 200)
+      (_hcontact : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+        ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
+          PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+          ∀ h : ℝ, 1 ≤ h →
+            (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P h ≤
+              ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a))))
+      (_hcopy : ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
+        ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
+          ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+            (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+            Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+            (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P),
+      ∃ η : ℝ, 0 < η ∧ ∀ ε : ℝ, 0 < ε →
+        ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ δ : ℝ, 0 < δ →
+        ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ movementParameter : Option ℕ,
+        (match movementParameter with | none => 0 < a ∧ a < 1 | some m => a = 200 ∧ m₀ ≤ m) →
+        ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
+        let m := powMovement a movementParameter n
+        ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (t p : ℝ) (ψ : ℤ → ℝ),
+        (movementParameter = none → ∀ k ∈ I₁ ∪ I₂, |(k : ℝ)| ≤ n) →
+        |t| ≤ 3 / 2 → |p - deriv (slopeCost μ) t| ≤ η →
+        (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
+        let f := fun y : ℤ => -p * y + ψ y
+        PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+        ∃ L : ℝ × Config 1 → ℝ≥0∞, Measurable L ∧
+          (∫⁻ lag : ℝ, ∫⁻ ω, L (lag, ω) ∂P) ≤ ENNReal.ofReal δ ∧
+        ∃ B : Set (ℝ × Config 1), MeasurableSet B ∧
+          (volume.prod P) B ≤ ENNReal.ofReal ε ∧
+          (∀ᵐ lag : ℝ ∂volume,
+            ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+              (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+              Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+              (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧
+              (∀ᵐ ω ∂P, (∀ ξ : Config 1,
+                powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag ≤
+                  (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)) ∧
+                ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
+                  ENNReal.ofReal p₀ ≤ P {ξ |
+                    powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
+                      (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (κ a : ℝ) (hκ : 0 < κ)
+    (ha : (0 < a ∧ a < 1) ∨ a = 200)
+    (hcontact : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+      ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
+        PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+        ∀ h : ℝ, 1 ≤ h →
+          (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P h ≤
+            ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a))))
+    (hcopy : ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
+      ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
+        ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+          (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+          Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+          (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P) :
+    ∃ eta c : ℝ, 0 < eta ∧ eta ≤ κ ∧ 0 < c ∧
+    ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ movementParameter : Option ℕ,
+      (match movementParameter with | none => 0 < a ∧ a < 1 | some m => a = 200 ∧ m₀ ≤ m) →
+      ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w lam H : ℕ → ℝ) (i j y₀ : ℕ → ℤ),
+      Tendsto (fun n => w n / n) atTop (𝓝 0) →
+      Tendsto (fun n => H n / w n) atTop (𝓝 0) →
+      (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
+        |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
+        w n / 100 ≤ (j n : ℝ) - i n ∧ |(y₀ n : ℝ) - n * t n| ≤ w n / 8 ∧
+        (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ eta ∧
+        10 ≤ H n ∧ PowSlowWindow n (t n) (w n) μ) →
+      (∀ᶠ n in atTop,
+        let D := fun ω => (powPinCost μ n (t n) (deriv (slopeCost μ) (t n)) (lam n) (i n) (y₀ n)
+          ω).toReal -
+          (powPinCost μ n (t n) (deriv (slopeCost μ) (t n)) (lam n) (j n) (y₀ n) ω).toReal
+        (3 / 4 : ℝ≥0∞) ≤ P {ω | |D ω| ≤ H n - 3}) →
+      ∀ᶠ n in atTop,
+        let m := (powMovement a movementParameter n : ℤ)
+        let cost := fun k y ω => (powPinCost μ n (t n) (deriv (slopeCost μ) (t n)) (lam n) k y
+          ω).toReal
+        (∫ ω, powHuber (H n) (cost (i n - m) (y₀ n - m) ω - cost (j n) (y₀ n) ω) ∂P) ≥
+          (∫ ω, powHuber (H n) (cost (i n) (y₀ n) ω - cost (j n) (y₀ n) ω) ∂P) + c :=
+  pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs_core
+    h_pow_common_endpoint_of_atom_lt_half h_pow_move_save_of_regularContact_of_predictableCopy F
+    hexp hatom P hP μ hμ κ a hκ ha hcontact hcopy
 
 end FPPLattice

@@ -36,16 +36,19 @@ namespace FPPCurvature
 open MeasureTheory ProbabilityTheory Filter Set CurvatureVariance FPPLattice
 open scoped NNReal ENNReal Topology BigOperators
 
-/-- The comparison estimate with short boxes aligned to the prescribed cuts. -/
-theorem compare_partition_of_useful_of_inputs
-    (h_scaleW_ratio_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_scaleW_ratio_of_useful` in
+`compare_partition_of_useful_of_inputs`. -/
+private abbrev ScaleWRatioOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ η C : ℝ, 0 < η ∧ η < 1 / 2 ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ l s : ℝ, 1 ≤ l → l ≤ s →
-          scaleW μ s t ≤ C * (s / l) ^ (1 - η) * scaleW μ l t)
-    (h_crossing_typical_pieces_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          scaleW μ s t ≤ C * (s / l) ^ (1 - η) * scaleW μ l t
+
+/-- The statement assumed as `h_crossing_typical_pieces_of_useful` in
+`compare_partition_of_useful_of_inputs`. -/
+private abbrev CrossingTypicalPiecesOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ B c C : ℝ, 0 < B ∧ 0 < c ∧ 0 < C ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
@@ -67,19 +70,22 @@ theorem compare_partition_of_useful_of_inputs
                       (π.getVert (firstHitIndex π (cut (j + 1))) -
                         π.getVert (firstHitIndex π (cut j)))).card < m}
           (∀ ω ω' : Config 1, (∀ e ∈ G, ω e = ω' e) → (ω ∈ E ↔ ω' ∈ E)) ∧
-          P E ≤ ENNReal.ofReal (C * Real.exp (-(c * m))))
-    (h_scaleR_growth :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          P E ≤ ENNReal.ofReal (C * Real.exp (-(c * m)))
+
+/-- The statement assumed as `h_scaleR_growth` in `compare_partition_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
           F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
         ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
           scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The conclusion of `compare_partition_of_useful_of_inputs`. -/
+private abbrev ComparePartitionOfUsefulOfInputsConclusion (F : Measure ℝ≥0)
+    (P : Measure (Config 1)) (μ : PtNorm 1) : Prop :=
     ∃ γ B : ℝ, 0 < γ ∧ 0 ≤ B ∧ ∀ L₀ pstar : ℝ, 0 < pstar →
     ∃ C C₀ : ℝ, 0 < C ∧ 0 < C₀ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
     ∀ Adm : (x y : Vertex 1) → (latticeGraph 1).Walk x y → Prop, B + 3 < L₀ →
@@ -117,7 +123,18 @@ theorem compare_partition_of_useful_of_inputs
           (r : (latticeGraph 1).Walk y (tgt k)), wk k = p.append (q.append r) ∧
           IsBandCrossing a s q ∧ (∀ z ∈ q.support, |lineOffset t h z| ≤ R * scaleW μ s t) ∧
           reducedCost μ t (deriv (slopeCost μ) t) ω q ≤ R * scaleR μ s t} ω ≤
-      ENNReal.ofReal (C * (m : ℝ) ^ (-γ)) := by
+      ENNReal.ofReal (C * (m : ℝ) ^ (-γ))
+
+/-- The proof of `compare_partition_of_useful_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem compare_partition_of_useful_of_inputs_core
+    (h_scaleW_ratio_of_useful : ScaleWRatioOfUsefulInput)
+    (h_crossing_typical_pieces_of_useful : CrossingTypicalPiecesOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ComparePartitionOfUsefulOfInputsConclusion F P μ := by
+  unfold ComparePartitionOfUsefulOfInputsConclusion
   obtain ⟨η, C1, hη, hη', hC1, hratio⟩ := h_scaleW_ratio_of_useful F hU P hP μ hμ
   obtain ⟨B, c2, C2, hB, hc2, hC2, m2, htyp⟩ :=
     h_crossing_typical_pieces_of_useful F hU P hP μ hμ
@@ -302,5 +319,90 @@ theorem compare_partition_of_useful_of_inputs
   apply ENNReal.ofReal_le_ofReal
   dsimp only [C]
   linarith only [htotal, hgood, hbad]
+
+/-- The comparison estimate with short boxes aligned to the prescribed cuts. -/
+theorem compare_partition_of_useful_of_inputs
+    (h_scaleW_ratio_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ η C : ℝ, 0 < η ∧ η < 1 / 2 ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ l s : ℝ, 1 ≤ l → l ≤ s →
+          scaleW μ s t ≤ C * (s / l) ^ (1 - η) * scaleW μ l t)
+    (h_crossing_typical_pieces_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ B c C : ℝ, 0 < B ∧ 0 < c ∧ 0 < C ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+          ∀ s m : ℕ, m₀ ≤ m → 2 ≤ s / m → ∀ (a : ℤ) (cut : ℕ → ℤ), cut 0 = a → cut m = a + s →
+          (∀ j < m, (s : ℝ) / (2 * m) ≤ ((cut (j + 1) - cut j : ℤ) : ℝ) ∧
+            ((cut (j + 1) - cut j : ℤ) : ℝ) ≤ 2 * s / m) →
+          ∀ (h : ℝ) (G : Set (Edge 1)),
+          let E := {ω : Config 1 | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), π.IsPath ∧
+              IsStripWalk a (a + s) π ∧ (∀ d ∈ π.darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ G) ∧
+              x.1 = a ∧ y.1 = a + s ∧
+              |lineOffset t h x| ≤ (m : ℝ) ^ ((1 : ℝ) / 4) * scaleW μ s t ∧
+              reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ (m : ℝ) ^ ((1 : ℝ) / 4) * scaleR μ s t ∧
+              2 * ((Finset.range m).filter fun j =>
+                |lineOffset t 0 (π.getVert (firstHitIndex π (cut (j + 1))) -
+                    π.getVert (firstHitIndex π (cut j)))| ≤ B * scaleW μ (s / m : ℕ) t ∧
+                -(B * scaleR μ (s / m : ℕ) t) ≤
+                  segmentCost ω π (firstHitIndex π (cut j)) (firstHitIndex π (cut (j + 1))) -
+                    tangentLine μ t (deriv (slopeCost μ) t)
+                      (π.getVert (firstHitIndex π (cut (j + 1))) -
+                        π.getVert (firstHitIndex π (cut j)))).card < m}
+          (∀ ω ω' : Config 1, (∀ e ∈ G, ω e = ω' e) → (ω ∈ E ↔ ω' ∈ E)) ∧
+          P E ≤ ENNReal.ofReal (C * Real.exp (-(c * m))))
+    (h_scaleR_growth :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+          F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ γ B : ℝ, 0 < γ ∧ 0 ≤ B ∧ ∀ L₀ pstar : ℝ, 0 < pstar →
+    ∃ C C₀ : ℝ, 0 < C ∧ 0 < C₀ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+    ∀ Adm : (x y : Vertex 1) → (latticeGraph 1).Walk x y → Prop, B + 3 < L₀ →
+    ∀ m : ℕ, m₀ ≤ m → ∀ s : ℕ, C₀ * m ≤ s → ∀ R : ℝ, 1 ≤ R → R ≤ (m : ℝ) ^ γ →
+    ∀ d₀ : ℝ, 0 < d₀ → d₀ ≤ scaleR μ s t / (20 * Real.sqrt m) →
+    ∀ (a : ℤ) (h : ℝ) (cut : ℕ → ℤ), cut 0 = a → cut m = a + s →
+    (∀ j < m, (s : ℝ) / (2 * m) ≤ ((cut (j + 1) - cut j : ℤ) : ℝ) ∧
+      ((cut (j + 1) - cut j : ℤ) : ℝ) ≤ 2 * s / m) →
+    (∀ j < m, ∀ h' : ℝ, |h' - h| + L₀ * scaleW μ (s / m : ℕ) t ≤ 2 * R * scaleW μ s t →
+      ENNReal.ofReal pstar ≤
+        P (boxEvent μ t h' Adm B L₀ (s / m) (cut j) (cut (j + 1) - cut j).toNat)) →
+    ∀ {ι : Type} [Countable ι] (src tgt : ι → Vertex 1)
+      (wk : (k : ι) → (latticeGraph 1).Walk (src k) (tgt k)) (avail : ι → Config 1 → Prop)
+      (val : ι → Config 1 → ℝ) (U Z : Config 1 → ℝ),
+    (∀ k, MeasurableSet {ω | avail k ω}) → (∀ k, Measurable (val k)) → Measurable U →
+    Measurable Z →
+    (∀ k (ω ω' : Config 1), (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+      (avail k ω ↔ avail k ω')) →
+    (∀ k (ω ω' : Config 1), (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+      ω ≤ ω' → val k ω ≤ val k ω') →
+    (∀ k (x y : Vertex 1) (p : (latticeGraph 1).Walk (src k) x) (q : (latticeGraph 1).Walk x y)
+      (r : (latticeGraph 1).Walk y (tgt k)), wk k = p.append (q.append r) →
+      (∃ j < m, x.1 = cut j ∧ y.1 = cut (j + 1)) →
+      ∀ q' : (latticeGraph 1).Walk x y, Adm x y q' →
+      (∀ d ∈ q'.darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ bandBox t h a s (2 * R * scaleW μ s t)) →
+      ∃ k', (∀ ω, avail k ω → avail k' ω) ∧
+        ∀ ω ω' : Config 1, (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+          ω' ≤ ω → val k' ω' ≤ val k ω - walkCost ω q + walkCost ω' q') →
+    (∀ᵐ ω ∂P, (∀ k, avail k ω → U ω ≤ val k ω) ∧ ∃ k, avail k ω ∧ val k ω = U ω) →
+    (∀ ω ω' : Config 1, (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+      Z ω = Z ω') →
+    ∀ᵐ ω ∂P, condOutside (fun _ : Edge 1 => F) (bandBox t h a s (2 * R * scaleW μ s t))
+      {ω | |U ω - Z ω| ≤ d₀ ∧ ∃ k, avail k ω ∧ val k ω ≤ U ω + d₀ ∧
+        ∃ (x y : Vertex 1) (p : (latticeGraph 1).Walk (src k) x) (q : (latticeGraph 1).Walk x y)
+          (r : (latticeGraph 1).Walk y (tgt k)), wk k = p.append (q.append r) ∧
+          IsBandCrossing a s q ∧ (∀ z ∈ q.support, |lineOffset t h z| ≤ R * scaleW μ s t) ∧
+          reducedCost μ t (deriv (slopeCost μ) t) ω q ≤ R * scaleR μ s t} ω ≤
+      ENNReal.ofReal (C * (m : ℝ) ^ (-γ)) :=
+  compare_partition_of_useful_of_inputs_core h_scaleW_ratio_of_useful
+    h_crossing_typical_pieces_of_useful h_scaleR_growth F hU P hP μ hμ
 
 end FPPCurvature

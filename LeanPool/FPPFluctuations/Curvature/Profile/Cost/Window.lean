@@ -42,9 +42,10 @@ namespace FPPCurvature
 
 open CurvatureVariance FPPLattice
 
-/-- g:cost, conditional on the published scale, window, and shape inputs. -/
-theorem profile_cost_window_of_useful_of_inputs
-    (h_profileE_profileK_bounds_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+/-- The statement assumed as `h_profileE_profileK_bounds_of_useful` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev ProfileEProfileKBoundsOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
       UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -54,8 +55,12 @@ theorem profile_cost_window_of_useful_of_inputs
           c * B ^ p₀ * scaleR μ s t ≤ profileE μ t s B ∧
           profileE μ t s B ≤ C * B ^ p₁ * scaleR μ s t) ∧
         (∀ y : ℝ, 0 ≤ profileK μ t s y ∧
-          profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t))
-    (h_profileK_lipschitz_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
+          profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t)
+
+/-- The statement assumed as `h_profileK_lipschitz_of_useful` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev ProfileKLipschitzOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
       F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (C₀ : ℝ) (_hC₀ : 1 ≤ C₀),
@@ -63,8 +68,12 @@ theorem profile_cost_window_of_useful_of_inputs
       B * scaleU μ s t ≤ c₀ → ∀ a : ℝ, 0 < a → a < 1 / 10 → ∀ l y l' y' : ℝ,
       s / 2 ≤ l → l ≤ 5 * s → |y| ≤ C₀ * B * scaleW μ s t →
       |l' - l| ≤ a * s → |y' - y| ≤ a * B * scaleW μ s t →
-      |profileK μ t l' y' - profileK μ t l y| ≤ C * a * profileE μ t s B)
-    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      |profileK μ t l' y' - profileK μ t l y| ≤ C * a * profileE μ t s B
+
+/-- The statement assumed as `h_tangent_secondDiff_scaleR_powers_of_useful` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev TangentSecondDiffScaleRPowersOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -86,28 +95,43 @@ theorem profile_cost_window_of_useful_of_inputs
           secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
         (∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
-          scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
-    (h_measure_stripTime_sub_passageTime_stretched_of_useful : ∀ (F : Measure ℝ≥0)
+          scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t)
+
+/-- The statement assumed as `h_measure_stripTime_sub_passageTime_stretched_of_useful` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev MeasureStripTimeSubPassageTimeStretchedOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0)
       [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (M : ℝ),
     ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ x y : Vertex 1, x.1 + 2 ≤ y.1 →
       |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ M * ((y.1 - x.1 : ℤ) : ℝ) → ∀ v : ℝ, 1 ≤ v →
       P {ω | v < (stripTime x.1 y.1 ω x y).toReal - (passageTime ω x y : ℝ)} ≤
-        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))
+
+/-- The statement assumed as `h_scaleR_growth` in `profile_cost_window_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_width_bounds_and_abs_symmSecant_sub_le : ∀ (μ : PtNorm 1) {s q w : ℝ} (_hs : 0 < s)
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_width_bounds_and_abs_symmSecant_sub_le` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev WidthBoundsAndAbsSymmSecantSubLeInput : Prop :=
+    ∀ (μ : PtNorm 1) {s q w : ℝ} (_hs : 0 < s)
     (_hw : 0 < w) (t : ℝ) (_hq : scaleR μ s t ≤ q) (_heq : s * secondDiff μ t (w / s) = q)
     {b : ℝ} (_hb : ∀ y : ℝ, slopeCost μ t + b * (y - t) ≤ slopeCost μ y),
     scaleR μ s t ^ 2 ≤ w ∧ w ≤ q * scaleR μ s t ∧ q * scaleR μ s t ≤ q ^ 2 ∧
-      |symmSecant μ t (w / s) - b| ≤ q / w)
-    (h_measure_pair_tail_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      |symmSecant μ t (w / s) - b| ≤ q / w
+
+/-- The statement assumed as `h_measure_pair_tail_of_abs_le` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev MeasurePairTailOfAbsLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (K : ℝ) (_hK : 1 ≤ K),
     ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ T →
@@ -118,8 +142,12 @@ theorem profile_cost_window_of_useful_of_inputs
         P {ω | C * q * v ^ 2 * (intTimeFactor ((m : ℝ) / n) +
             Real.sqrt (|(j - t * m) / w|)) <
           |(passageTime ω (vtx a i) (vtx (a + m) (i + j)) : ℝ) -
-            m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
-    (h_measure_free_connect_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v))
+
+/-- The statement assumed as `h_measure_free_connect_of_abs_le` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev MeasureFreeConnectOfAbsLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (_hT₂ : T ≤ 2)
     (K : ℝ) (_hK : 1 ≤ K),
@@ -136,8 +164,12 @@ theorem profile_cost_window_of_useful_of_inputs
                 intFreeCost μ t (symmSecant μ t (w / n)) q hq ω x (x + d) ∨
               C * a ^ (1 / 10 : ℝ) * v ^ 2 <
                 intFreeCost μ t (symmSecant μ t (w / n)) q hq ω (x - d) x)} ≤
-            ENNReal.ofReal (C * Real.exp (-v)))
-    (h_slopeCost_power_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+            ENNReal.ofReal (C * Real.exp (-v))
+
+/-- The statement assumed as `h_slopeCost_power_of_useful` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev SlopeCostPowerOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ Pw c α C : ℝ, 2 ≤ Pw ∧ 0 < c ∧ 0 < α ∧ α ≤ 1 ∧ 0 < C ∧
@@ -148,14 +180,19 @@ theorem profile_cost_window_of_useful_of_inputs
       IsC1HolderOnCircle μ α ∧
       (∀ z : Pt 1, z ≠ 0 → DifferentiableAt ℝ (powDualCost μ) z) ∧
       (∀ z z' : Pt 1, ‖z‖ = 1 → ‖z'‖ = 1 →
-        ‖fderiv ℝ (powDualCost μ) z - fderiv ℝ (powDualCost μ) z'‖ ≤ C * ‖z - z'‖ ^ α))
-    (h_strictConvex_timeConstant_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        ‖fderiv ℝ (powDualCost μ) z - fderiv ℝ (powDualCost μ) z'‖ ≤ C * ‖z - z'‖ ^ α)
+
+/-- The statement assumed as `h_strictConvex_timeConstant_of_useful` in
+`profile_cost_window_of_useful_of_inputs`. -/
+private abbrev StrictConvexTimeConstantOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+
+/-- The conclusion of `profile_cost_window_of_useful_of_inputs`. -/
+private abbrev ProfileCostWindowOfUsefulOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ uₛ : ℝ, 0 < uₛ ∧ ∀ ε : ℝ, 0 < ε →
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 2 ≤ s →
       ∀ a h : ℝ, ∃ Z : Config 1 → ℝ, Measurable Z ∧ (∀ ω, 1 ≤ Z ω) ∧
@@ -171,7 +208,25 @@ theorem profile_cost_window_of_useful_of_inputs
                 C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ∧
             (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
               (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
-                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t) := by
+                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t)
+
+/-- The proof of `profile_cost_window_of_useful_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem profile_cost_window_of_useful_of_inputs_core
+    (h_profileE_profileK_bounds_of_useful : ProfileEProfileKBoundsOfUsefulInput)
+    (h_profileK_lipschitz_of_useful : ProfileKLipschitzOfUsefulInput)
+    (h_tangent_secondDiff_scaleR_powers_of_useful : TangentSecondDiffScaleRPowersOfUsefulInput)
+    (h_measure_stripTime_sub_passageTime_stretched_of_useful :
+      MeasureStripTimeSubPassageTimeStretchedOfUsefulInput) (h_scaleR_growth : ScaleRGrowthInput)
+    (h_width_bounds_and_abs_symmSecant_sub_le : WidthBoundsAndAbsSymmSecantSubLeInput)
+    (h_measure_pair_tail_of_abs_le : MeasurePairTailOfAbsLeInput)
+    (h_measure_free_connect_of_abs_le : MeasureFreeConnectOfAbsLeInput)
+    (h_slopeCost_power_of_useful : SlopeCostPowerOfUsefulInput)
+    (h_strictConvex_timeConstant_of_useful : StrictConvexTimeConstantOfUsefulInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ProfileCostWindowOfUsefulOfInputsConclusion P μ := by
+  unfold ProfileCostWindowOfUsefulOfInputsConclusion
   obtain ⟨p, _, cP, _, δP, hp, _, hcP, _, hδP, hpower⟩ := h_profileE_profileK_bounds_of_useful F hU
     P hP μ hμ
   obtain ⟨δL, L, hδL, hL, hlip⟩ := h_profileK_lipschitz_of_useful F hU P hP μ hμ 1 le_rfl
@@ -356,5 +411,142 @@ theorem profile_cost_window_of_useful_of_inputs
   · intro B l r hB hBW hBδ hl hl'
     exact profileCost_E_le_K μ hn₀ hl hl' (zero_lt_one.trans hB) hBW (hBδ.trans hδt') hct hCt
       (htangent t ht) (fun u v hu huv hv => ((hscale t ht).2.1 u v hu huv hv).2)
+
+/-- g:cost, conditional on the published scale, window, and shape inputs. -/
+theorem profile_cost_window_of_useful_of_inputs
+    (h_profileE_profileK_bounds_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+      UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ p₀ p₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 0 < c ∧ 0 < C ∧ 0 < u₀ ∧
+      ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 1 ≤ s →
+        (∀ B : ℝ, 1 ≤ B → B * scaleU μ s t ≤ u₀ →
+          c * B ^ p₀ * scaleR μ s t ≤ profileE μ t s B ∧
+          profileE μ t s B ≤ C * B ^ p₁ * scaleR μ s t) ∧
+        (∀ y : ℝ, 0 ≤ profileK μ t s y ∧
+          profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t))
+    (h_profileK_lipschitz_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
+      F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (C₀ : ℝ) (_hC₀ : 1 ≤ C₀),
+    ∃ c₀ C : ℝ, 0 < c₀ ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s B : ℝ, 1 ≤ s → 1 ≤ B →
+      B * scaleU μ s t ≤ c₀ → ∀ a : ℝ, 0 < a → a < 1 / 10 → ∀ l y l' y' : ℝ,
+      s / 2 ≤ l → l ≤ 5 * s → |y| ≤ C₀ * B * scaleW μ s t →
+      |l' - l| ≤ a * s → |y' - y| ≤ a * B * scaleW μ s t →
+      |profileK μ t l' y' - profileK μ t l y| ≤ C * a * profileE μ t s B)
+    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ p₀ p₁ β₀ β₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 1 / 10 ≤ β₀ ∧ β₀ ≤ β₁ ∧ β₁ < 1 / 2 ∧
+      0 < c ∧ 0 < C ∧ 0 < u₀ ∧
+      ∀ t : ℝ, |t| ≤ 5 / 4 →
+        (∀ u : ℝ, 0 < u → u ≤ u₀ →
+          0 < secondDiff μ t u ∧
+          c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧
+          regTangent μ t (deriv (slopeCost μ) t) u ≤ C * secondDiff μ t u ∧
+          c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) (-u) ∧
+          regTangent μ t (deriv (slopeCost μ) t) (-u) ≤ C * secondDiff μ t u ∧
+          c * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u))) ≤
+            secondDiff μ t u ∧
+          secondDiff μ t u ≤
+            C * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u)))) ∧
+        (∀ u v : ℝ, 0 < u → u ≤ v → v ≤ u₀ →
+          c * (v / u) ^ p₀ * secondDiff μ t u ≤ secondDiff μ t v ∧
+          secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
+        (∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
+    (h_measure_stripTime_sub_passageTime_stretched_of_useful : ∀ (F : Measure ℝ≥0)
+      [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (M : ℝ),
+    ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ x y : Vertex 1, x.1 + 2 ≤ y.1 →
+      |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ M * ((y.1 - x.1 : ℤ) : ℝ) → ∀ v : ℝ, 1 ≤ v →
+      P {ω | v < (stripTime x.1 y.1 ω x y).toReal - (passageTime ω x y : ℝ)} ≤
+        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_width_bounds_and_abs_symmSecant_sub_le : ∀ (μ : PtNorm 1) {s q w : ℝ} (_hs : 0 < s)
+    (_hw : 0 < w) (t : ℝ) (_hq : scaleR μ s t ≤ q) (_heq : s * secondDiff μ t (w / s) = q)
+    {b : ℝ} (_hb : ∀ y : ℝ, slopeCost μ t + b * (y - t) ≤ slopeCost μ y),
+    scaleR μ s t ^ 2 ≤ w ∧ w ≤ q * scaleR μ s t ∧ q * scaleR μ s t ≤ q ^ 2 ∧
+      |symmSecant μ t (w / s) - b| ≤ q / w)
+    (h_measure_pair_tail_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ T →
+      ∀ n : ℕ, 1 ≤ n → ∀ q w : ℝ, 0 < q → 0 < w → envelopeB μ (1 / 10) 1 n t ≤ K * q →
+      w ≤ q ^ 2 →
+      ∀ a i : ℤ, ∀ m : ℕ, 1 ≤ m → ∀ j : ℤ, |(j : ℝ) / m| ≤ 2 * T →
+      ∀ v : ℝ, 1 ≤ v →
+        P {ω | C * q * v ^ 2 * (intTimeFactor ((m : ℝ) / n) +
+            Real.sqrt (|(j - t * m) / w|)) <
+          |(passageTime ω (vtx a i) (vtx (a + m) (i + j)) : ℝ) -
+            m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
+    (h_measure_free_connect_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (_hT₂ : T ≤ 2)
+    (K : ℝ) (_hK : 1 ≤ K),
+    ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
+      ∀ a : ℝ, 0 < a → a ≤ 1 → ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ T →
+        ∀ n : ℕ, n₀ ≤ n → ∀ q w : ℝ, ∀ hq : 0 < q,
+        0 < w → scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t →
+        envelopeB μ (1 / 10) 1 n t ≤ K * q →
+        (n : ℝ) * secondDiff μ t (w / n) = q →
+        ∀ x : Vertex 1, ∀ v : ℝ, 1 ≤ v →
+          P {ω | ∃ d : Vertex 1, |(d.1 : ℝ) - a * n| ≤ θ * a * n ∧
+            |(d.2 0 : ℝ) - t * d.1| ≤ θ * a * w ∧
+            (C * a ^ (1 / 10 : ℝ) * v ^ 2 <
+                intFreeCost μ t (symmSecant μ t (w / n)) q hq ω x (x + d) ∨
+              C * a ^ (1 / 10 : ℝ) * v ^ 2 <
+                intFreeCost μ t (symmSecant μ t (w / n)) q hq ω (x - d) x)} ≤
+            ENNReal.ofReal (C * Real.exp (-v)))
+    (h_slopeCost_power_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ Pw c α C : ℝ, 2 ≤ Pw ∧ 0 < c ∧ 0 < α ∧ α ≤ 1 ∧ 0 < C ∧
+      Differentiable ℝ (slopeCost μ) ∧
+      (∀ t : ℝ, |t| ≤ 1 → ∀ u : ℝ, |u| ≤ 1 →
+        c * |u| ^ Pw ≤ slopeCost μ (t + u) - slopeCost μ t - deriv (slopeCost μ) t * u) ∧
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1} ∧
+      IsC1HolderOnCircle μ α ∧
+      (∀ z : Pt 1, z ≠ 0 → DifferentiableAt ℝ (powDualCost μ) z) ∧
+      (∀ z z' : Pt 1, ‖z‖ = 1 → ‖z'‖ = 1 →
+        ‖fderiv ℝ (powDualCost μ) z - fderiv ℝ (powDualCost μ) z'‖ ≤ C * ‖z - z'‖ ^ α))
+    (h_strictConvex_timeConstant_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ uₛ : ℝ, 0 < uₛ ∧ ∀ ε : ℝ, 0 < ε →
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 2 ≤ s →
+      ∀ a h : ℝ, ∃ Z : Config 1 → ℝ, Measurable Z ∧ (∀ ω, 1 ≤ Z ω) ∧
+        (∀ v : ℝ, 1 ≤ v → P {ω | v < Z ω} ≤ ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))) ∧
+        ∀ᵐ ω ∂P, ∀ x y : Vertex 1, a ≤ x.1 → (y.1 : ℝ) ≤ a + 8 * s →
+          s ≤ ((y.1 - x.1 : ℤ) : ℝ) → ((y.1 - x.1 : ℤ) : ℝ) ≤ 4 * s →
+          (1 - ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) -
+              C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ≤
+            (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ∧
+          (|lineOffset t 0 (y - x)| ≤ uₛ * ((y.1 - x.1 : ℤ) : ℝ) →
+            (stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
+              (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
+                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ∧
+            (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
+              (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
+                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t) :=
+  profile_cost_window_of_useful_of_inputs_core h_profileE_profileK_bounds_of_useful
+    h_profileK_lipschitz_of_useful h_tangent_secondDiff_scaleR_powers_of_useful
+    h_measure_stripTime_sub_passageTime_stretched_of_useful h_scaleR_growth
+    h_width_bounds_and_abs_symmSecant_sub_le h_measure_pair_tail_of_abs_le
+    h_measure_free_connect_of_abs_le h_slopeCost_power_of_useful
+    h_strictConvex_timeConstant_of_useful F hU P hP μ hμ
 
 end FPPCurvature

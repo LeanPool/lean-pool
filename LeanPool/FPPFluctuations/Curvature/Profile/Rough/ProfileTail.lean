@@ -158,8 +158,9 @@ private theorem rough_window_measure_le (F : Measure ℝ≥0) [IsProbabilityMeas
     nlinarith only [hku, hzu]
   exact (not_lt_of_ge ((abs_sub_le_iff.mpr ⟨h₁, h₂⟩).trans hmid)) hω
 
-private theorem rough_integer_increment_of_inputs
-    (h_profile_hits_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_profile_hits_of_useful` in `rough_integer_increment_of_inputs`. -/
+private abbrev ProfileHitsOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
@@ -173,15 +174,22 @@ private theorem rough_integer_increment_of_inputs
               (j = round ((N : ℝ) * t) ∧ walkCost ω π = passageTime ω (vtx 0 0) (vtx N j))) ∧
             ∃ z ∈ π.support, s ≤ z.1 ∧ (z.1 : ℝ) ≤ min (2 * s) N ∧
               B * scaleW μ s t < |lineOffset t 0 z|} ≤
-          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
-    (h_profile_flat_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ)))
+
+/-- The statement assumed as `h_profile_flat_of_useful` in `rough_integer_increment_of_inputs`. -/
+private abbrev ProfileFlatOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
         ∀ B : ℝ, 1 ≤ B →
         P {ω | B * scaleR μ N t < |(regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal|} ≤
-          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
-    (h_profile_cost_window_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ)))
+
+/-- The statement assumed as `h_profile_cost_window_of_useful` in
+`rough_integer_increment_of_inputs`. -/
+private abbrev ProfileCostWindowOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
       UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -200,8 +208,12 @@ private theorem rough_integer_increment_of_inputs
                   C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ∧
               (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
                 (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
-                  C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t))
-    (h_profileE_profileK_bounds_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+                  C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t)
+
+/-- The statement assumed as `h_profileE_profileK_bounds_of_useful` in
+`rough_integer_increment_of_inputs`. -/
+private abbrev ProfileEProfileKBoundsOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
       UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -211,29 +223,50 @@ private theorem rough_integer_increment_of_inputs
             c * B ^ p₀ * scaleR μ s t ≤ profileE μ t s B ∧
             profileE μ t s B ≤ C * B ^ p₁ * scaleR μ s t) ∧
           (∀ y : ℝ, 0 ≤ profileK μ t s y ∧
-            profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t)
+
+/-- The statement assumed as `h_scaleR_growth` in `rough_integer_increment_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
       ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
         c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
         scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_scaleR_envelopeB_rough_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_scaleR_envelopeB_rough_of_useful` in
+`rough_integer_increment_of_inputs`. -/
+private abbrev ScaleREnvelopeBRoughOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T),
       ∃ ξ c C : ℝ, 0 < ξ ∧ ξ < 1 / 2 ∧ 0 < c ∧ 0 < C ∧ ∀ s : ℝ, 1 ≤ s → ∀ t : ℝ, |t| ≤ T →
         c * s ^ ((1 : ℝ) / 6) ≤ scaleR μ s t ∧
         scaleR μ s t ≤ envelopeB μ (1 / 10) 1 s t ∧
-        envelopeB μ (1 / 10) 1 s t ≤ C * s ^ ((1 : ℝ) / 2 - ξ))
-    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        envelopeB μ (1 / 10) 1 s t ≤ C * s ^ ((1 : ℝ) / 2 - ξ)
+
+/-- The statement assumed as `h_exists_abs_deriv_slopeCost_le_of_useful` in
+`rough_integer_increment_of_inputs`. -/
+private abbrev ExistsAbsDerivSlopeCostLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ
+
+/-- The proof of `rough_integer_increment_of_inputs`, stated with names for its long hypotheses.
+-/
+private theorem rough_integer_increment_of_inputs_core
+    (h_profile_hits_of_useful : ProfileHitsOfUsefulInput)
+    (h_profile_flat_of_useful : ProfileFlatOfUsefulInput)
+    (h_profile_cost_window_of_useful : ProfileCostWindowOfUsefulInput)
+    (h_profileE_profileK_bounds_of_useful : ProfileEProfileKBoundsOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput)
+    (h_scaleR_envelopeB_rough_of_useful : ScaleREnvelopeBRoughOfUsefulInput)
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ExistsAbsDerivSlopeCostLeOfUsefulInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ K c C θ p : ℝ, 0 < K ∧ 0 < c ∧ 0 < C ∧ 0 < θ ∧ 0 < p ∧
       ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N → ∀ i j : ℤ, i ≠ j →
       ∀ v : ℝ, 1 ≤ v →
@@ -402,6 +435,93 @@ private theorem rough_integer_increment_of_inputs
       rough_exp_tail_mono (θ := θ) (θ' := 1) hc.le hC.le ((min_le_right _ _).trans (min_le_left _
         _))
         ((le_max_left _ _).trans (le_max_right _ _)) ((min_le_right _ _).trans (min_le_left _ _)) hv
+
+private theorem rough_integer_increment_of_inputs
+    (h_profile_hits_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
+        ∀ s : ℝ, 1 ≤ s → s ≤ N → ∀ B : ℝ, 1 ≤ B →
+        P {ω | ∃ (j : ℤ) (π : (latticeGraph 1).Walk (vtx 0 0) (vtx N j)),
+            ((IsStripWalk 0 N π ∧ (walkCost ω π : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (vtx
+              N j) =
+                (regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal) ∨
+              (2 ≤ N ∧ j = round ((N : ℝ) * t) ∧ IsStripWalk 0 N π ∧
+                ((walkCost ω π : ℝ≥0) : ℝ≥0∞) = stripTime 0 N ω (vtx 0 0) (vtx N j)) ∨
+              (j = round ((N : ℝ) * t) ∧ walkCost ω π = passageTime ω (vtx 0 0) (vtx N j))) ∧
+            ∃ z ∈ π.support, s ≤ z.1 ∧ (z.1 : ℝ) ≤ min (2 * s) N ∧
+              B * scaleW μ s t < |lineOffset t 0 z|} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
+    (h_profile_flat_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
+        ∀ B : ℝ, 1 ≤ B →
+        P {ω | B * scaleR μ N t < |(regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal|} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))))
+    (h_profile_cost_window_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+      UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ uₛ : ℝ, 0 < uₛ ∧ ∀ ε : ℝ, 0 < ε →
+        ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 2 ≤ s →
+        ∀ a h : ℝ, ∃ Z : Config 1 → ℝ, Measurable Z ∧ (∀ ω, 1 ≤ Z ω) ∧
+          (∀ v : ℝ, 1 ≤ v → P {ω | v < Z ω} ≤ ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))) ∧
+          ∀ᵐ ω ∂P, ∀ x y : Vertex 1, a ≤ x.1 → (y.1 : ℝ) ≤ a + 8 * s →
+            s ≤ ((y.1 - x.1 : ℤ) : ℝ) → ((y.1 - x.1 : ℤ) : ℝ) ≤ 4 * s →
+            (1 - ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) -
+                C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ≤
+              (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ∧
+            (|lineOffset t 0 (y - x)| ≤ uₛ * ((y.1 - x.1 : ℤ) : ℝ) →
+              (stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
+                (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
+                  C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t ∧
+              (passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x) ≤
+                (1 + ε) * profileK μ t ((y.1 - x.1 : ℤ) : ℝ) (lineOffset t 0 (y - x)) +
+                  C * (Z ω + Real.log (profileH μ t h s x y)) ^ C * scaleR μ s t))
+    (h_profileE_profileK_bounds_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+      UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ p₀ p₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 0 < c ∧ 0 < C ∧ 0 < u₀ ∧
+        ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 1 ≤ s →
+          (∀ B : ℝ, 1 ≤ B → B * scaleU μ s t ≤ u₀ →
+            c * B ^ p₀ * scaleR μ s t ≤ profileE μ t s B ∧
+            profileE μ t s B ≤ C * B ^ p₁ * scaleR μ s t) ∧
+          (∀ y : ℝ, 0 ≤ profileK μ t s y ∧
+            profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+      ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+        c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+        scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_scaleR_envelopeB_rough_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T),
+      ∃ ξ c C : ℝ, 0 < ξ ∧ ξ < 1 / 2 ∧ 0 < c ∧ 0 < C ∧ ∀ s : ℝ, 1 ≤ s → ∀ t : ℝ, |t| ≤ T →
+        c * s ^ ((1 : ℝ) / 6) ≤ scaleR μ s t ∧
+        scaleR μ s t ≤ envelopeB μ (1 / 10) 1 s t ∧
+        envelopeB μ (1 / 10) 1 s t ≤ C * s ^ ((1 : ℝ) / 2 - ξ))
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
+      ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
+        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ K c C θ p : ℝ, 0 < K ∧ 0 < c ∧ 0 < C ∧ 0 < θ ∧ 0 < p ∧
+      ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N → ∀ i j : ℤ, i ≠ j →
+      ∀ v : ℝ, 1 ≤ v →
+        P {ω | K * v ^ p * Real.sqrt |(i : ℝ) - j| <
+          |(regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal -
+            (regFlat μ t (deriv (slopeCost μ) t) 0 N j ω).toReal|} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))) :=
+  rough_integer_increment_of_inputs_core h_profile_hits_of_useful h_profile_flat_of_useful
+    h_profile_cost_window_of_useful h_profileE_profileK_bounds_of_useful h_scaleR_growth
+    h_scaleR_envelopeB_rough_of_useful h_exists_abs_deriv_slopeCost_le_of_useful F hU P hP μ hμ
 
 /-- Root increments of the interpolated profile (pl:2565–2569). -/
 theorem profile_root_increment_of_useful_of_inputs

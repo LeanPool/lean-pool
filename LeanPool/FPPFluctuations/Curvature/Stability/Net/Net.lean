@@ -649,10 +649,10 @@ private theorem visitNet_lower_bound (P : Measure (Config 1)) [IsProbabilityMeas
   apply tsub_le_iff_right.mpr
   exact ((measure_add_measure_compl hG).trans measure_univ).ge.trans (add_le_add le_rfl hbad)
 
-/-- The one-strip net of pl:2885–2919, conditional on the published profile, cover-moment
-and separation estimates. -/
-theorem visitSet_net_of_useful_of_inputs
-    (h_profile_compact_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_profile_compact_of_useful` in `visitSet_net_of_useful_of_inputs`.
+-/
+private abbrev ProfileCompactOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ),
     ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 2 ≤ s →
@@ -662,8 +662,12 @@ theorem visitSet_net_of_useful_of_inputs
           v * scaleR μ s t <
             |(stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y - x)| +
             |(passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x)|} ≤
-        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
-    (h_crossing_coverMass_moment_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))
+
+/-- The statement assumed as `h_crossing_coverMass_moment_of_useful` in
+`visitSet_net_of_useful_of_inputs`. -/
+private abbrev CrossingCoverMassMomentOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
     UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (d : ℝ) (_hd : 1 ≤ d),
@@ -674,8 +678,11 @@ theorem visitSet_net_of_useful_of_inputs
       ∫⁻ ω, (⨆ V : Finset (Vertex 1), ENNReal.ofReal (fracCoverMass V
         (crossingSupports (tangentLine μ t (deriv (slopeCost μ) t)) ω a s
           {y : ℤ | h ≤ y ∧ (y : ℝ) ≤ h + H * scaleW μ s t} V (H * scaleR μ s t)))) ^ d ∂P ≤
-          ENNReal.ofReal (C * (1 + H) ^ (3 * d)))
-    (h_separate_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          ENNReal.ofReal (C * (1 + H) ^ (3 * d))
+
+/-- The statement assumed as `h_separate_of_useful` in `visitSet_net_of_useful_of_inputs`. -/
+private abbrev SeparateOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (j₁ j₂ : ℝ) (_hj₁ : 1 / 4 < j₁) (_hj : j₁ < j₂)
     (_hj₂ : j₂ < 3 / 4) (d₁ : ℝ) (_hd₁ : 0 < d₁) (C : ℝ) (_hC : 0 < C),
@@ -709,9 +716,14 @@ theorem visitSet_net_of_useful_of_inputs
         j₁ * n ≤ ((z.1 - a : ℤ) : ℝ) ∧ ((z.1 - a : ℤ) : ℝ) ≤ j₂ * n ∧
         scaleW μ n t / H < |((z.2 0 - z'.2 0 : ℤ) : ℝ)|} ∩
         visitControlEvent μ t h a n ⌈H ^ (40 : ℕ)⌉₊ H C) ω ≤
-      ENNReal.ofReal (H ^ (-d₁)))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+      ENNReal.ofReal (H ^ (-d₁))
+
+/-- The proof of `visitSet_net_of_useful_of_inputs`, stated with names for its long hypotheses. -/
+private theorem visitSet_net_of_useful_of_inputs_core
+    (h_profile_compact_of_useful : ProfileCompactOfUsefulInput)
+    (h_crossing_coverMass_moment_of_useful : CrossingCoverMassMomentOfUsefulInput)
+    (h_separate_of_useful : SeparateOfUsefulInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (D : ℝ) (_hD : 1 ≤ D) (δ : ℝ) (hδ : 0 < δ) :
     ∃ K₀ : ℕ, ∀ r : ℝ, 0 < r → ∃ n₀ : ℕ, ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 →
       ∀ n : ℕ, n₀ ≤ n → ∀ lam : ℝ, 0 ≤ lam → lam ≤ lam₀ → ∀ (a : ℤ) (h : ℝ),
@@ -888,5 +900,76 @@ theorem visitSet_net_of_useful_of_inputs
       congr 1
       dsimp [ζ]
       ring
+
+/-- The one-strip net of pl:2885–2919, conditional on the published profile, cover-moment
+and separation estimates. -/
+theorem visitSet_net_of_useful_of_inputs
+    (h_profile_compact_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ),
+    ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 2 ≤ s →
+      ∀ a : ℤ, ∀ h v : ℝ, 1 ≤ v →
+      P {ω | ∃ x y : Vertex 1, x.1 = a ∧ y.1 = a + s ∧
+          |lineOffset t h x| ≤ B * scaleW μ s t ∧ |lineOffset t h y| ≤ B * scaleW μ s t ∧
+          v * scaleR μ s t <
+            |(stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y - x)| +
+            |(passageTime ω x y : ℝ) - tangentLine μ t (deriv (slopeCost μ) t) (y - x)|} ≤
+        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
+    (h_crossing_coverMass_moment_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+    UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (d : ℝ) (_hd : 1 ≤ d),
+    ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 1 ≤ s → ∀ a : ℤ, ∀ h H : ℝ, 1 ≤ H →
+      Measurable (fun ω => ⨆ V : Finset (Vertex 1), ENNReal.ofReal (fracCoverMass V
+        (crossingSupports (tangentLine μ t (deriv (slopeCost μ) t)) ω a s
+          {y : ℤ | h ≤ y ∧ (y : ℝ) ≤ h + H * scaleW μ s t} V (H * scaleR μ s t)))) ∧
+      ∫⁻ ω, (⨆ V : Finset (Vertex 1), ENNReal.ofReal (fracCoverMass V
+        (crossingSupports (tangentLine μ t (deriv (slopeCost μ) t)) ω a s
+          {y : ℤ | h ≤ y ∧ (y : ℝ) ≤ h + H * scaleW μ s t} V (H * scaleR μ s t)))) ^ d ∂P ≤
+          ENNReal.ofReal (C * (1 + H) ^ (3 * d)))
+    (h_separate_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (j₁ j₂ : ℝ) (_hj₁ : 1 / 4 < j₁) (_hj : j₁ < j₂)
+    (_hj₂ : j₂ < 3 / 4) (d₁ : ℝ) (_hd₁ : 0 < d₁) (C : ℝ) (_hC : 0 < C),
+    ∃ L : ℕ, ∃ H₀ : ℝ, 1 ≤ H₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ H : ℝ, H₀ ≤ H →
+    ∀ n : ℕ, H ^ L ≤ (n : ℝ) → ∀ lam : ℝ, 0 ≤ lam → lam ≤ H ^ (-(L : ℝ)) →
+    ∀ (a : ℤ) (h : ℝ) (Ed : Set (Edge 1)), midHalfEdges a n ⊆ Ed →
+    ∀ (f : Vertex 1 → Vertex 1 → Config 1 → ℝ) (ok : Vertex 1 → Vertex 1 → Config 1 → Prop),
+    (∀ x y, Measurable (f x y)) → (∀ x y, MeasurableSet {ω | ok x y ω}) →
+    (∀ x y (ω ω' : Config 1), (∀ e ∉ midHalfEdges a n, ω e = ω' e) →
+      f x y ω = f x y ω' ∧ (ok x y ω ↔ ok x y ω')) →
+    let adm : Config 1 → (x y : Vertex 1) → (latticeGraph 1).Walk x y → Prop :=
+      fun ω x y π => (a : ℝ) ≤ x.1 ∧ (x.1 : ℝ) ≤ a + n / 4 ∧ (a : ℝ) + 3 * n / 4 ≤ y.1 ∧
+        y.1 ≤ a + n ∧ ok x y ω ∧ ∀ d ∈ π.darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ Ed
+    let val : Config 1 → (x y : Vertex 1) → (latticeGraph 1).Walk x y → ℝ :=
+      fun ω x y π => f x y ω + reducedCost μ t (deriv (slopeCost μ) t) ω π
+    (∀ᵐ ω ∂P, ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), adm ω x y π ∧
+      ∀ (x' y' : Vertex 1) (π' : (latticeGraph 1).Walk x' y'), adm ω x' y' π' →
+        val ω x y π ≤ val ω x' y' π') →
+    ∀ᵐ ω ∂P, condOutside (fun _ : Edge 1 => F) (midHalfEdges a n)
+      ({ω | ∃ (x y x' y' z z' : Vertex 1) (π : (latticeGraph 1).Walk x y)
+          (π' : (latticeGraph 1).Walk x' y'),
+        adm ω x y π ∧ adm ω x' y' π' ∧
+        (∀ (x'' y'' : Vertex 1) (π'' : (latticeGraph 1).Walk x'' y''), adm ω x'' y'' π'' →
+          val ω x y π ≤ val ω x'' y'' π'' + lam * scaleR μ n t ∧
+          val ω x' y' π' ≤ val ω x'' y'' π'' + lam * scaleR μ n t) ∧
+        |lineOffset t h x| ≤ H * scaleW μ n t ∧ |lineOffset t h y| ≤ H * scaleW μ n t ∧
+        |lineOffset t h x'| ≤ H * scaleW μ n t ∧ |lineOffset t h y'| ≤ H * scaleW μ n t ∧
+        reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ H * scaleR μ n t ∧
+        reducedCost μ t (deriv (slopeCost μ) t) ω π' ≤ H * scaleR μ n t ∧
+        z ∈ π.support ∧ z' ∈ π'.support ∧ z.1 = z'.1 ∧
+        j₁ * n ≤ ((z.1 - a : ℤ) : ℝ) ∧ ((z.1 - a : ℤ) : ℝ) ≤ j₂ * n ∧
+        scaleW μ n t / H < |((z.2 0 - z'.2 0 : ℤ) : ℝ)|} ∩
+        visitControlEvent μ t h a n ⌈H ^ (40 : ℕ)⌉₊ H C) ω ≤
+      ENNReal.ofReal (H ^ (-d₁)))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (D : ℝ) (_hD : 1 ≤ D) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ K₀ : ℕ, ∀ r : ℝ, 0 < r → ∃ n₀ : ℕ, ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 →
+      ∀ n : ℕ, n₀ ≤ n → ∀ lam : ℝ, 0 ≤ lam → lam ≤ lam₀ → ∀ (a : ℤ) (h : ℝ),
+      ENNReal.ofReal (1 - δ) ≤ P {ω | ∃ cs : Finset ℤ, cs.card ≤ K₀ ∧
+        ∀ y ∈ visitSet μ t h a n D lam ω, ∃ c ∈ cs, c ≤ y ∧ ((y - c : ℤ) : ℝ) ≤ r * scaleW μ n t} :=
+  visitSet_net_of_useful_of_inputs_core h_profile_compact_of_useful
+    h_crossing_coverMass_moment_of_useful h_separate_of_useful F hU P hP μ hμ D _hD δ hδ
 
 end FPPCurvature

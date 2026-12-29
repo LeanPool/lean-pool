@@ -510,7 +510,7 @@ theorem disjoint_sym2_box_sym2_annulus {m n : ℕ} (h : m < n) :
   rw [Finset.disjoint_coe, Finset.disjoint_left]
   intro e he he'
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [Finset.mk_mem_sym2_iff] at he he'
     obtain ⟨hx, -⟩ := he
     obtain ⟨hx', -⟩ := he'

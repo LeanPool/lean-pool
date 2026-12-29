@@ -144,14 +144,8 @@ private theorem locTest_absorb_count {R e k a : ℝ} (ht : R ^ 4 * e ≤ 1) (he 
     _ = (7 ^ 4 * a * e) * (R ^ 4 * e) := by ring
     _ ≤ _ := by simpa only [mul_one] using hfactor
 
-/-- **Consequences with the true passage times** (lattice.tex items 1–2 l.171–176 and l.180;
-aperture.tex l.170–175): on the tests at `R` (with `Cs` large, as produced above), free times on
-`B(p, 2R)` are within `R^{a_*}` of `μ`, free geodesics have at most `C'(|y − x| + R^{a_*})` edges,
-strip times obey the three strip bounds, and long self-avoiding walks from `B(p, 2R)` of at most
-`Cs R/2` edges carry `θ` heavy edges per edge. -/
-theorem locGood_consequences (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (aS : ℝ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6) :
+/-- The conclusion of `locGood_consequences`. -/
+private abbrev LocGoodConsequencesConclusion (F : Measure ℝ≥0) (aS : ℝ) : Prop :=
     ∃ v : ℝ≥0, minWeight F < v ∧
       ∃ θ C c₁ Cs c c₂ R₀ C' : ℝ, 0 < θ ∧ 0 < C ∧ 0 < c₁ ∧ 0 < Cs ∧ 0 < c ∧ 0 < c₂ ∧ 0 < R₀ ∧
         0 < C' ∧
@@ -179,7 +173,61 @@ theorem locGood_consequences (F : Measure ℝ≥0) [IsProbabilityMeasure F]
                       μ.1 (point y - point x) + C * R ^ aS * Real.log R)) ∧
               (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ∀ γ : (latticeGraph 1).Walk x y,
                 γ.IsPath → R ^ aS ≤ γ.length → (γ.length : ℝ) ≤ Cs * R / 2 →
-                  θ * γ.length ≤ heavyCount v ω γ) := by
+                  θ * γ.length ≤ heavyCount v ω γ)
+
+private theorem locGood_consequences_core_part1 (F : Measure ℝ≥0) (aS : ℝ)
+    (haS : (1 / 2 : ℝ) < aS) (haS₁ : aS < (0.6 : ℝ)) (cH : ℝ) (hcH : (0 : ℝ) < cH) (c₁ cK : ℝ)
+    (hc₁ : (0 : ℝ) < c₁) (hcK : (0 : ℝ) < cK) (A KS cS : ℝ) (hKS : (0 : ℝ) < KS)
+    (hcS : (0 : ℝ) < cS)
+    (hcrude : ∀ (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P], IsIIDWeights P F → ∀ {Cs
+        R s : ℝ} {N : ℤ} {p x y : Vertex (1 : ℕ)}, (12 : ℝ) ≤ Cs → (1 : ℝ) ≤ R → (1 : ℝ) ≤ s → (2
+        : ℤ) ≤ N → ‖point x - point p‖ ≤ (2 : ℝ) * R → ‖point y - point p‖ ≤ (2 : ℝ) * R → InStrip
+        (0 : ℤ) N x → InStrip (0 : ℤ) N y → (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ)
+        | A * (‖point y - point x‖ + s) < (squareTime Cs p R N true ω x y).toReal} ≤
+        ENNReal.ofReal (KS * Real.exp (-(cS * s)))) (B₀ : ℝ) (hB₀ : (0 : ℝ) < B₀) :
+    let B : ℝ := (2 : ℝ) * B₀
+    let Cs : ℝ := (12 : ℝ) + (2 : ℝ) * (((4 : ℝ) * B + (2 : ℝ)) / c₁)
+    let q : ℝ := aS - (1 / 2 : ℝ)
+    let c : ℝ := min (1 : ℝ) (min cK (min cS cH)) / (2 : ℝ)
+    ∀ (_hCs : (12 : ℝ) ≤ Cs) (hc : (0 : ℝ) < c)
+      (_hrate : (2 : ℝ) * c ≤ (1 : ℝ) ∧ (2 : ℝ) * c ≤ cK ∧ (2 : ℝ) * c ≤ cS ∧ (2 : ℝ) * c ≤ cH)
+      (Rf : ℝ) (Rg : ℝ) (Rt : ℝ),
+    let R₀ : ℝ := max Rf (max Rg (max Rt (max (4 : ℝ) (Real.exp (1 : ℝ)))))
+    ∀ (hR₀ : (4 : ℝ) ≤ R₀) (P : Measure (Config (1 : ℕ))) [aux1 : IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (N : ℤ) (_hN : (2 : ℤ) ≤ N) (p : Vertex (1 : ℕ)) (R : ℝ)
+      (hR : R₀ ≤ R) (_hs : (1 : ℝ) ≤ R ^ aS) (hR₁ : (1 : ℝ) ≤ R) (hRpos : (0 : ℝ) < R),
+    let s : ℝ := R ^ aS
+    ∀ (_hRq : R ^ q ≤ s),
+    let e : ℝ := Real.exp (-(c * R ^ q))
+    let BadS : Vertex (1 : ℕ) → Vertex (1 : ℕ) → Set (Config (1 : ℕ)) := fun (x y : Vertex (1 :
+        ℕ)) ↦ {ω : Config (1 : ℕ) | InStrip (0 : ℤ) N x ∧ InStrip (0 : ℤ) N y ∧ A * (‖point y -
+        point x‖ + s) < (squareTime Cs p R N true ω x y).toReal}
+    ∀ (_hres : ∀ {d T : ℝ}, (2 : ℝ) * c ≤ d → R ^ q ≤ T → Real.exp (-(d * T)) ≤ e * e),
+    ∀ (x y : Vertex (1 : ℕ)), ‖point x - point p‖ ≤ (2 : ℝ) * R → ‖point y - point p‖ ≤ (2 : ℝ) *
+        R → (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (BadS x y) ≤ ENNReal.ofReal (KS * (e * e)) := by
+  intro B Cs q c hCs hc hrate Rf Rg Rt R₀ hR₀ P _ hP N hN p R hR hs hR₁ hRpos s hRq e BadS hres x
+    y hx hy
+  by_cases hg : InStrip 0 N x ∧ InStrip 0 N y
+  · have heq : BadS x y =
+        {ω | A * (‖point y - point x‖ + s) < (squareTime Cs p R N true ω x y).toReal} := by
+      ext ω
+      simp [BadS, hg.1, hg.2]
+    rw [heq]
+    exact (hcrude P hP hCs hR₁ hs hN hx hy hg.1 hg.2).trans (ENNReal.ofReal_le_ofReal
+      (mul_le_mul_of_nonneg_left (hres hrate.2.2.1 hRq) hKS.le))
+  · have heq : BadS x y = ∅ := by
+      ext ω
+      exact ⟨fun h => (hg ⟨h.1, h.2.1⟩).elim, False.elim⟩
+    rw [heq, measure_empty]
+    exact bot_le
+
+/-- The proof of `locGood_consequences`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem locGood_consequences_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (aS : ℝ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6) :
+    LocGoodConsequencesConclusion F aS := by
+  unfold LocGoodConsequencesConclusion
   have hW := assumptionW_of_atom_lt_half F hexp hatom
   obtain ⟨v, hv, _, θ, cH, KH, hθ, hcH, hKH, hheavy⟩ :=
     exists_strictComparison_of_atom_lt_half F hexp hatom
@@ -308,20 +356,8 @@ theorem locGood_consequences (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     have hbS : P ES ≤ ENNReal.ofReal (7 ^ 4 * KS * e) := by
       refine (locTest_measure_bad_pairs_le P p hR₁ BadS ?_).trans (hscale (by positivity) (le_refl
       _) hKS.le)
-      intro x y hx hy
-      by_cases hg : InStrip 0 N x ∧ InStrip 0 N y
-      · have heq : BadS x y =
-            {ω | A * (‖point y - point x‖ + s) < (squareTime Cs p R N true ω x y).toReal} := by
-          ext ω
-          simp [BadS, hg.1, hg.2]
-        rw [heq]
-        exact (hcrude P hP hCs hR₁ hs hN hx hy hg.1 hg.2).trans (ENNReal.ofReal_le_ofReal
-          (mul_le_mul_of_nonneg_left (hres hrate.2.2.1 hRq) hKS.le))
-      · have heq : BadS x y = ∅ := by
-          ext ω
-          exact ⟨fun h => (hg ⟨h.1, h.2.1⟩).elim, False.elim⟩
-        rw [heq, measure_empty]
-        exact bot_le
+      exact locGood_consequences_core_part1 F aS haS haS₁ cH hcH c₁ cK hc₁ hcK A KS cS hKS hcS
+        hcrude B₀ hB₀ hCs hc hrate Rf Rg Rt hR₀ P hP N hN p R hR hs hR₁ hRpos hRq hres
     have hbH : P EH ≤ ENNReal.ofReal (7 ^ 4 * KH * e) := by
       refine (locTest_measure_bad_vertices_le P p hR₁ BadH ?_).trans (hscale (by positivity) hk₂
       hKH.le)
@@ -376,6 +412,44 @@ theorem locGood_consequences (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     intro x y hx hy hxs hys
     exact locTest_strip_consequences (by linarith) (by linarith) hC hgood
       (hfree' x y hx hy).1 hx hy hxs hys
+
+/-- **Consequences with the true passage times** (lattice.tex items 1–2 l.171–176 and l.180;
+aperture.tex l.170–175): on the tests at `R` (with `Cs` large, as produced above), free times on
+`B(p, 2R)` are within `R^{a_*}` of `μ`, free geodesics have at most `C'(|y − x| + R^{a_*})` edges,
+strip times obey the three strip bounds, and long self-avoiding walks from `B(p, 2R)` of at most
+`Cs R/2` edges carry `θ` heavy edges per edge. -/
+theorem locGood_consequences (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (aS : ℝ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6) :
+    ∃ v : ℝ≥0, minWeight F < v ∧
+      ∃ θ C c₁ Cs c c₂ R₀ C' : ℝ, 0 < θ ∧ 0 < C ∧ 0 < c₁ ∧ 0 < Cs ∧ 0 < c ∧ 0 < c₂ ∧ 0 < R₀ ∧
+        0 < C' ∧
+        (∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+          ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1) (R : ℝ), R₀ ≤ R →
+            P {ω | ¬ LocGood μ v θ aS C c₁ Cs N p R ω} ≤
+              ENNReal.ofReal (C * Real.exp (-(c * R ^ c₂)))) ∧
+        ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+          ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1) (R : ℝ), R₀ ≤ R →
+            ∀ ω, LocGood μ v θ aS C c₁ Cs N p R ω →
+              (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
+                |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ R ^ aS ∧
+                ∀ γ : (latticeGraph 1).Walk x y, γ.IsPath → walkCost ω γ = passageTime ω x y →
+                  (γ.length : ℝ) ≤ C' * (‖point y - point x‖ + R ^ aS)) ∧
+              (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
+                InStrip 0 N x → InStrip 0 N y →
+                  (stripTime 0 N ω x y).toReal ≤ C * (‖point y - point x‖ + R ^ aS) ∧
+                  (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R → R ^ (0.9 : ℝ) ≤ N →
+                    |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤
+                      C * R ^ (0.85 : ℝ)) ∧
+                  (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R →
+                    R ≤ C * ‖point y - point x‖ →
+                    |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 2 * |((y.1 - x.1 : ℤ) : ℝ)| →
+                    (stripTime 0 N ω x y).toReal ≤
+                      μ.1 (point y - point x) + C * R ^ aS * Real.log R)) ∧
+              (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ∀ γ : (latticeGraph 1).Walk x y,
+                γ.IsPath → R ^ aS ≤ γ.length → (γ.length : ℝ) ≤ Cs * R / 2 →
+                  θ * γ.length ≤ heavyCount v ω γ) :=
+  locGood_consequences_core F hexp hatom aS haS haS₁
 
 /-- **The test probabilities** (lattice.tex l.166–178; aperture.tex l.168–173), in the regime of
 the roots: one threshold `v > τ_*` and density `θ` (from FPP-Geodesics' high-edge density, as in

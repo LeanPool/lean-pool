@@ -286,18 +286,21 @@ private theorem old_channel_good_at_origin (μ : PtNorm 1) (t : ℝ) {L ℓ K N 
       hCa hs₀ (by simpa only [hcast] using hQm m hm) (by simpa only [hcast] using hN)
       p hxt hyt hnear
 
-/-- The probability of failure of the original-weight tests, conditional on the published
-scale growth, all-walk, interval and layer-end results (pl:4469–4480). -/
-theorem channelOldTests_fail_le_of_inputs
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_scaleR_growth` in `channelOldTests_fail_le_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
         F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
         ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
           scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_allwalk_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_allwalk_reducedCost_lower_of_useful` in
+`channelOldTests_fail_le_of_inputs`. -/
+private abbrev AllwalkReducedCostLowerOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
     UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -318,8 +321,12 @@ theorem channelOldTests_fail_le_of_inputs
                 c * |lineOffset t 0 (y - x)| / scaleR μ m t +
                 c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
                 C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
-            ENNReal.ofReal (C * Real.exp (-(c * v))))
-    (h_intervalZ_tail_and_freq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+            ENNReal.ofReal (C * Real.exp (-(c * v)))
+
+/-- The statement assumed as `h_intervalZ_tail_and_freq` in `channelOldTests_fail_le_of_inputs`.
+-/
+private abbrev IntervalZTailAndFreqInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
@@ -345,8 +352,11 @@ theorem channelOldTests_fail_le_of_inputs
                       ENNReal.ofReal Z < shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k
                       : ℝ) ^ 20) ^ (101 / 100 : ℝ)))
                         c₁ uStar ε Cε lam i₀ ((2 : ℝ) ^ j * (k ^ 19)) ω).card : ℝ)} ≤
-                  ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)))
-    (h_layerEnds_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+                  ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D))
+
+/-- The statement assumed as `h_layerEnds_holdsWOP` in `channelOldTests_fail_le_of_inputs`. -/
+private abbrev LayerEndsHoldsWOPInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
@@ -369,9 +379,15 @@ theorem channelOldTests_fail_le_of_inputs
                 reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
                   Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.1.1 ^ 19)) q.1.2 ∧
                 ∀ x ∈ π.support, |lineOffset q.1.2 ((v.2 0 : ℝ) - q.1.2 * v.1) x| ≤
-                  Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2)})
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+                  Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2)}
+
+/-- The proof of `channelOldTests_fail_le_of_inputs`, stated with names for its long hypotheses.
+-/
+private theorem channelOldTests_fail_le_of_inputs_core (h_scaleR_growth : ScaleRGrowthInput)
+    (h_allwalk_reducedCost_lower_of_useful : AllwalkReducedCostLowerOfUsefulInput)
+    (h_intervalZ_tail_and_freq : IntervalZTailAndFreqInput)
+    (h_layerEnds_holdsWOP : LayerEndsHoldsWOPInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) :
     ∃ c₁ A : ℝ, 0 < c₁ ∧ 1 ≤ A ∧ ∀ D D₁ η : ℝ, 2 ≤ D → 1 ≤ D₁ → 0 < η →
       ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
@@ -561,5 +577,104 @@ theorem channelOldTests_fail_le_of_inputs
       ENNReal.ofReal η := old_channel_failure_mass hη₃.le hpCell hpInt hpEnd
     (fun ω hC hI hE hbad => hbad (hPass ω hC hI hE))
   exact old_channel_shift_bound F P hP μ t L (by omega) i₀ ℓ y₀ K D c PK w (D₁ * w) Q Qm W hOrigin
+
+/-- The probability of failure of the original-weight tests, conditional on the published
+scale growth, all-walk, interval and layer-end results (pl:4469–4480). -/
+theorem channelOldTests_fail_le_of_inputs
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+        F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_allwalk_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+    UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ m : ℝ, 1 ≤ m → ∀ a b : ℝ,
+          ∀ v : ℝ, 1 ≤ v →
+          P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+              a ≤ x.1 ∧ (x.1 : ℝ) ≤ a + m ∧ b ≤ lineOffset t 0 x ∧ lineOffset t 0 x ≤ b + scaleW μ m
+              t ∧
+              reducedCost μ t (deriv (slopeCost μ) t) ω π <
+                c * |lineOffset t 0 (y - x)| / scaleR μ m t +
+                c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
+                C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
+            ENNReal.ofReal (C * Real.exp (-(c * v))) ∧
+          P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+              a ≤ y.1 ∧ (y.1 : ℝ) ≤ a + m ∧ b ≤ lineOffset t 0 y ∧ lineOffset t 0 y ≤ b + scaleW μ m
+              t ∧
+              reducedCost μ t (deriv (slopeCost μ) t) ω π <
+                c * |lineOffset t 0 (y - x)| / scaleR μ m t +
+                c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
+                C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
+            ENNReal.ofReal (C * Real.exp (-(c * v))))
+    (h_intervalZ_tail_and_freq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
+        ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
+          (∃ C c κ : ℝ, 0 < C ∧ 0 < c ∧ 0 < κ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+            ∀ a b : ℤ, a < b → ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))
+            → ∀ h : ℝ,
+              Measurable (intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε) ∧
+              (∀ ω ω' : Config 1, (∀ e : Edge 1, (∃ i : ℤ, a ≤ i ∧ i < b ∧ InLayer ((k ^ 19)) i e) →
+                  ω e = ω' e) →
+                intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω =
+                  intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
+              ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε
+              Cε ω} ≤
+                ENNReal.ofReal (C * Real.exp (-c * s ^ κ))) ∧
+          ∀ lam : ℝ, 0 < lam → ∀ lam₁ lam₂ : ℝ, 0 < lam₁ → lam₁ < lam₂ → lam₂ < 1 / 20 →
+            ∀ δ₀ D : ℝ, 0 < δ₀ → 0 < D → ∃ Z C : ℝ, 1 ≤ Z ∧ 0 < C ∧ ∃ k₀ : ℕ,
+              ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+                P {ω | ∃ i₀ y₀ : ℤ, |i₀ * ((k : ℤ) ^ 19)| ≤ (k ^ 20 : ℤ) ^ 3 ∧ |y₀| ≤ (k ^ 20 : ℤ) ^
+                3 ∧
+                  δ₀ * (radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).card <
+                    (((radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).filter fun j =>
+                      ENNReal.ofReal Z < shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k
+                      : ℝ) ^ 20) ^ (101 / 100 : ℝ)))
+                        c₁ uStar ε Cε lam i₀ ((2 : ℝ) ^ j * (k ^ 19)) ω).card : ℝ)} ≤
+                  ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)))
+    (h_layerEnds_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
+          HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+            {ω | ∀ (i : ℤ) (v : Vertex 1), |(v.1 : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 4 →
+              |(v.2 0 : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 4 →
+              i * ((q.1.1 : ℤ) ^ 19) ≤ v.1 → v.1 ≤ (i + 1) * ((q.1.1 : ℤ) ^ 19) →
+              (∃ π : (latticeGraph 1).Walk
+                  (cutSite ((q.1.1 ^ 19)) i (round ((v.2 0 : ℝ) - q.1.2 * (v.1 - i * (q.1.1 ^
+                  19))))) v,
+                IsLayeredWalk ((q.1.1 ^ 19)) i (i + 1) π ∧
+                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
+                  Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.1.1 ^ 19)) q.1.2 ∧
+                ∀ x ∈ π.support, |lineOffset q.1.2 ((v.2 0 : ℝ) - q.1.2 * v.1) x| ≤
+                  Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+              (∃ π : (latticeGraph 1).Walk v
+                  (cutSite ((q.1.1 ^ 19)) (i + 1)
+                    (round ((v.2 0 : ℝ) + q.1.2 * ((i + 1) * (q.1.1 ^ 19) - v.1)))),
+                IsLayeredWalk ((q.1.1 ^ 19)) i (i + 1) π ∧
+                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
+                  Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.1.1 ^ 19)) q.1.2 ∧
+                ∀ x ∈ π.support, |lineOffset q.1.2 ((v.2 0 : ℝ) - q.1.2 * v.1) x| ≤
+                  Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2)})
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) :
+    ∃ c₁ A : ℝ, 0 < c₁ ∧ 1 ≤ A ∧ ∀ D D₁ η : ℝ, 2 ≤ D → 1 ≤ D₁ → 0 < η →
+      ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+      ∀ r ∈ markRadii h₀ k, ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) →
+      ∀ (i₀ : ℤ) (ℓ : ℕ), ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) → K ∣ ℓ → ∀ y₀ : ℤ,
+        P {ω | ¬ ChannelOldTests μ t (k ^ 19) i₀ ℓ y₀ K D c₁ (Real.log K ^ A)
+          (scaleW μ (shortLen (k ^ 19) ℓ K) t) (D₁ * scaleW μ (shortLen (k ^ 19) ℓ K) t)
+          (scaleR μ (shortLen (k ^ 19) ℓ K) t)
+          (fun m => scaleR μ (m * shortLen (k ^ 19) ℓ K) t) (scaleW μ r t) ω} ≤
+          ENNReal.ofReal η :=
+  channelOldTests_fail_le_of_inputs_core h_scaleR_growth h_allwalk_reducedCost_lower_of_useful
+    h_intervalZ_tail_and_freq h_layerEnds_holdsWOP F hU P hP μ hμ h₀ hh₀ hh₀'
 
 end FPPCurvature

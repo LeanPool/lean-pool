@@ -159,19 +159,19 @@ private theorem cut_centered_total (μ : PtNorm 1) {N m k : ℕ} {s U Q Q' w : �
   dsimp only [D]
   linarith only [hh, h₁, h₂]
 
-/-- At least half the pieces are eligible on an event of probability at least one half. -/
-theorem int_measure_good_cuts_of_inputs
-    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_strictConvex` in `int_measure_good_cuts_of_inputs`. -/
+private abbrev StrictConvexInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : Adm F), AssumptionW 1 F)
-    (h_int_cell_deficit :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+
+/-- The statement assumed as `h_int_cell_deficit` in `int_measure_good_cuts_of_inputs`. -/
+private abbrev IntCellDeficitInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -189,9 +189,13 @@ theorem int_measure_good_cuts_of_inputs
               intSpace t w hw a (x.2 0) ∈ Icc (i : ℝ) (i + 1) ∧
               intFreeCost μ t p q hq ω x y <
                 c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
-              ENNReal.ofReal (A * Real.exp (-(b * v ^ θ))))
-    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0)
+              ENNReal.ofReal (A * Real.exp (-(b * v ^ θ)))
+
+/-- The statement assumed as `h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half`
+in `int_measure_good_cuts_of_inputs`. -/
+private abbrev MeasureAbsPassageTimeRoundSubGtLeEnvelopeBOfAtomLtHalfInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0)
         [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
@@ -200,23 +204,21 @@ theorem int_measure_good_cuts_of_inputs
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ, 1 ≤ x →
           P {ω | C * x ^ 2 * envelopeB μ ρ 1 n t <
               |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
-            ENNReal.ofReal (Real.exp (-x)))
-    (h_isC1HolderOnCircle_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            ENNReal.ofReal (Real.exp (-x))
+
+/-- The statement assumed as `h_isC1HolderOnCircle_of_atom_lt_half` in
+`int_measure_good_cuts_of_inputs`. -/
+private abbrev IsC1HolderOnCircleOfAtomLtHalfInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
-        (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : Adm F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
-    (hplateau : ∀ k : ℝ, 1 ≤ k → ∀ᶠ j in atTop,
-      envelopeB μ (1 / 10) 1 (k * n j) (t j) = k ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (n j) (t
-        j))
-    (hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j)) :
+        (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε)
+
+/-- The conclusion of `int_measure_good_cuts_of_inputs`. -/
+private abbrev IntMeasureGoodCutsOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (n : ℕ → ℕ) (t : ℕ → ℝ) : Prop :=
     ∃ M : ℝ, 0 < M ∧ ∀ L : ℕ, 1 ≤ L →
       ∃ A : ℝ, 0 < A ∧ ∃ k₀ : ℕ, 1 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
         ∀ᶠ j in atTop,
@@ -224,7 +226,165 @@ theorem int_measure_good_cuts_of_inputs
           let Q := envelopeB μ (1 / 10) 1 N (t j)
           let w := scWidth μ N (t j) Q
           ∃ hw : 0 < w, ENNReal.ofReal (1 / 2 : ℝ) ≤
-            P (intGoodCuts μ (t j) (symmSecant μ (t j) (w / N)) Q w M A hw N k) := by
+            P (intGoodCuts μ (t j) (symmSecant μ (t j) (w / N)) Q w M A hw N k)
+
+private theorem int_measure_good_cuts_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (n : ℕ → ℕ)
+    (t : ℕ → ℝ) (ht : ∀ (j : ℕ), |t j| ≤ (1 : ℝ)) :
+    let ρ : ℝ := (1 / 10 : ℝ)
+    ∀ (hρ : (0 : ℝ) < ρ) (U : ℝ) (hU : (0 : ℝ) < U) (c : ℝ) (hc : (0 : ℝ) < c) (n₀ : ℕ) (e : ℝ)
+      (hlow : ∀ {n t q w : ℝ}, (1 : ℝ) ≤ n → |t| ≤ (1 : ℝ) → (0 : ℝ) < w → envelopeB μ (1 / 10 :
+          ℝ) (1 : ℝ) n t ≤ (1 : ℝ) * q → n * secondDiff μ t (w / n) = q → e * n ^ (1 / 10 : ℝ) ≤ q
+          ∧ e * q ≤ w) (C : ℝ) (_hC : (0 : ℝ) < C) (k₁ : ℕ),
+    let D : ℝ := U * (8 : ℝ) ^ (2 : ℕ) + ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0
+        : ℝ) (1 : ℝ)) / (2 : ℝ)
+    ∀ (_hD : (0 : ℝ) < D),
+    let B : ℝ := (D + C + c / (2 : ℝ) + (1 : ℝ)) / (c / (2 : ℝ))
+    let M : ℝ := (2 : ℝ) * (B + C + c / (2 : ℝ) * (B + (1 : ℝ)) + (1 : ℝ))
+    ∀ (v₀ : ℝ) (hv₀ : (1 : ℝ) ≤ v₀),
+    let R : ℝ := (D + (2 : ℝ) * v₀) / ((2 : ℝ) * c) + (2 : ℝ)
+    ∀ (hR : (0 : ℝ) < R) (L : ℕ) (hL : (1 : ℕ) ≤ L),
+    let l : ℝ := (↑L : ℝ) ^ ρ
+    let A : ℝ := (4 : ℝ) * l ^ (2 : ℕ) * R
+    ∀ (hl : (0 : ℝ) < l) (k : ℕ) (hk : max (1 : ℕ) k₁ ≤ k) (hk₁ : (1 : ℕ) ≤ k)
+      (hkR : (1 : ℝ) ≤ (↑k : ℝ)),
+    let r : ℝ := (↑k : ℝ) ^ ρ
+    ∀ (hr : (1 : ℝ) ≤ r),
+    let win : ℝ := A * (↑k : ℝ) ^ (1 / 5 : ℝ)
+    ∀ (j : ℕ) (hj : (1 : ℕ) ≤ n j) (hNj' : max (2 : ℕ) n₀ ≤ L * n j)
+      (hpow : max (1 : ℝ) ((1 : ℝ) / e) ≤ e * (↑(L * n j) : ℝ) ^ ρ)
+      (hplatL : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑L : ℝ) * (↑(n j) : ℝ)) (t j) = (↑L : ℝ) ^ (1 /
+          10 : ℝ) * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j))
+      (hplatKL : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑k : ℝ) * (↑L : ℝ) * (↑(n j) : ℝ)) (t j) =
+          ((↑k : ℝ) * (↑L : ℝ)) ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t
+          j))
+      (hnearj : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j) ≤ (2 : ℝ) * scaleR μ (↑(n j) :
+          ℝ) (t j)),
+    let N : ℕ := L * n j
+    let m : ℕ := k * N
+    let s : ℝ := t j
+    let Q : ℝ := envelopeB μ ρ (1 : ℝ) (↑N : ℝ) s
+    let Q' : ℝ := envelopeB μ ρ (1 : ℝ) (↑m : ℝ) s
+    let w : ℝ := scWidth μ (↑N : ℝ) s Q
+    let W : ℝ := scWidth μ (↑m : ℝ) s Q'
+    ∀ (hN₂ : (2 : ℕ) ≤ N) (hNm : N ≤ m) (hN₁ : (1 : ℝ) ≤ (↑N : ℝ)) (hm₁ : (1 : ℝ) ≤ (↑m : ℝ))
+      (_hN₀ : (0 : ℝ) < (↑N : ℝ)) (_hm₀ : (0 : ℝ) < (↑m : ℝ)) (hs : |t j| ≤ (1 : ℝ))
+      (hQ : (0 : ℝ) < envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s)
+      (hwEq : (↑N : ℝ) * secondDiff μ s (scWidth μ (↑N : ℝ) s (envelopeB μ (1 / 10 : ℝ) (1 : ℝ)
+          (↑N : ℝ) s) / (↑N : ℝ)) = envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s)
+      (_hQ' : (0 : ℝ) < envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑m : ℝ) s) (hw : (0 : ℝ) < w)
+      (_hW' : (0 : ℝ) < W) (hplat : Q = l * envelopeB μ ρ (1 : ℝ) (↑(n j) : ℝ) s)
+      (hplat' : Q' = r * Q) (hLow : e * (↑N : ℝ) ^ (1 / 10 : ℝ) ≤ Q ∧ e * Q ≤ w)
+      (_hQ1 : (1 : ℝ) ≤ Q) (_hQQ' : Q ≤ Q')
+      (_hwratio : R * (scWidth μ (↑m : ℝ) s (envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑m : ℝ) s) /
+          scWidth μ (↑N : ℝ) s (envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s)) ≤ (4 : ℝ) * l ^ (2 :
+          ℕ) * R * (↑k : ℝ) ^ (1 / 5 : ℝ)),
+    let b : ℝ := symmSecant μ s (w / (↑N : ℝ))
+    let b' : ℝ := symmSecant μ s (W / (↑m : ℝ))
+    let y : Vertex (1 : ℕ) := vtx (↑m : ℤ) (round ((↑m : ℝ) * s))
+    let a : Fin k → ℤ := fun (j : Fin k) ↦ (↑(↑j : ℕ) : ℤ) * (↑N : ℤ)
+    let f : Fin k → ℤ := fun (j : Fin k) ↦ a j + (↑N : ℤ)
+    ∀
+      (hgap : ∀ (j : Fin k), (fun (j : Fin k) ↦ (↑(↑j : ℕ) : ℤ) * (↑N : ℤ)) j + (2 : ℤ) ≤ (fun (j
+          : Fin k) ↦ (fun (j : Fin k) ↦ (↑(↑j : ℕ) : ℤ) * (↑N : ℤ)) j + (↑N : ℤ)) j),
+    let Z₀ : Fin k → Config (1 : ℕ) → ℤ → ℝ≥0∞ := fun (j : Fin k) (ω : Config (1 : ℕ)) (i : ℤ) ↦
+        intStripDeficit μ s b Q w c hQ hw (a j) (f j) i (hgap j) ω
+    let Z : Fin k → Config (1 : ℕ) → ℤ → ℝ := fun (j : Fin k) (ω : Config (1 : ℕ)) (i : ℤ) ↦ (Z₀ j
+        ω i).toReal
+    ∀ (γ : Config (1 : ℕ) → (latticeGraph (1 : ℕ)).Walk (0 : Vertex (1 : ℕ)) y)
+      (ω : Config (1 : ℕ)) (_hfin : ∀ (j : Fin k) (i : ℤ), Z₀ j ω i < ∞)
+      (_hγ : (γ ω).IsPath ∧ walkCost ω (γ ω) = passageTime ω (0 : Vertex (1 : ℕ)) y)
+      (_hx : ω ∉ {ω : Config (1 : ℕ) | U * (8 : ℝ) ^ (2 : ℕ) * envelopeB μ ρ (1 : ℝ) (↑m : ℝ) s <
+          |(↑(passageTime ω (0 : Vertex (1 : ℕ)) (vtx (↑m : ℤ) (round ((↑m : ℝ) * s)))) : ℝ) - (↑m
+          : ℝ) * slopeCost μ s|} ∪ {ω : Config (1 : ℕ) | ∃ (γ : (latticeGraph (1 : ℕ)).Walk (0 :
+          Vertex (1 : ℕ)) (vtx (↑m : ℤ) (round ((↑m : ℝ) * s)))), ((↑(walkCost ω γ) : ℝ) -
+          scLinear μ s b' (vtx (↑m : ℤ) (round ((↑m : ℝ) * s)))) / Q' ≤ D ∧ ∃ z ∈ γ.support, (0 :
+          ℤ) ≤ z.1 ∧ z.1 ≤ (↑m : ℤ) ∧ (D + (2 : ℝ) * v₀) / ((2 : ℝ) * c) + (2 : ℝ) < |scCoordY s W
+          z|} ∪ {ω : Config (1 : ℕ) | ∃ (j_1 : Fin k) (u : ℤ) (v : ℤ),
+          have a := (↑(↑j_1 : ℕ) : ℤ) * (↑(L * n j) : ℤ);
+          |intSpace s w hw a u| ≤ win ∧ |intSpace s w hw (a + (↑(L * n j) : ℤ)) v| ≤ win ∧
+          (↑(passageTime ω (vtx a u) (vtx (a + (↑(L * n j) : ℤ)) v)) : ℝ≥0∞) + ENNReal.ofReal Q <
+          stripTime a (a + (↑(L * n j) : ℤ)) ω (vtx a u) (vtx (a + (↑(L * n j) : ℤ)) v)} ∪ {ω :
+          Config (1 : ℕ) | ∃ (a : Fin (k + (1 : ℕ)) → ℤ), a (0 : Fin (k + (1 : ℕ))) = (0 : ℤ) ∧ C
+          * (↑k : ℝ) + c / (2 : ℝ) * (↑(intVariation a) : ℝ) < ∑ j : Fin k, Z j ω (a
+          j.castSucc)}),
+    ω ∈ intGoodCuts μ (t j) (symmSecant μ (t j) (scWidth μ (↑(L * n j) : ℝ) (t j) (envelopeB μ (1
+        / 10 : ℝ) (1 : ℝ) (↑(L * n j) : ℝ) (t j)) / (↑(L * n j) : ℝ))) (envelopeB μ (1 / 10 : ℝ)
+        (1 : ℝ) (↑(L * n j) : ℝ) (t j)) (scWidth μ (↑(L * n j) : ℝ) (t j) (envelopeB μ (1 / 10 :
+        ℝ) (1 : ℝ) (↑(L * n j) : ℝ) (t j))) M A hw (L * n j) k := by
+  intro ρ hρ U hU c hc n₀ e hlow C hC k₁ D hD B M v₀ hv₀ R hR L hL l A hl k hk hk₁ hkR r hr win j
+    hj hNj' hpow hplatL hplatKL hnearj N m s Q Q' w W hN₂ hNm hN₁ hm₁ hN₀ hm₀ hs hQ hwEq hQ' hw
+      hW' hplat hplat' hLow hQ1 hQQ' hwratio b b' y a f hgap Z₀ Z γ ω hfin hγ hx
+  simp only [Set.mem_union, not_or] at hx
+  obtain ⟨⟨⟨hTbad, hXbad⟩, hCbad⟩, hSbad⟩ := hx
+  have htgood : (passageTime ω 0 y : ℝ) - m * slopeCost μ s ≤ (U * 8 ^ 2) * Q' :=
+    (le_abs_self _).trans (le_of_not_gt hTbad)
+  have hD' := cut_centered_budget μ hW' hm₀ hQ' (hQ1.trans hQQ') hγ.2 htgood
+  obtain ⟨pieces, hp0, hpz, hpc, hsupport⟩ :=
+    intCut_exists_walks ω (show 0 < N by omega) (show 0 < k by omega)
+      (round ((m : ℝ) * s)) (γ ω)
+  have hmin := hpc.trans hγ.2
+  have hloc (i : Fin (k + 1)) : |intSpace s w hw ((i.val : ℤ) * N) (pieces.height i)| ≤ win := by
+    let x := vtx ((i.val : ℤ) * N) (pieces.height i)
+    have hx₀ : 0 ≤ x.1 := mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+    have hxm : x.1 ≤ (m : ℤ) := by
+      simpa only [x, vtx, m, Nat.cast_mul] using
+        mul_le_mul_of_nonneg_right (show (i.val : ℤ) ≤ k by exact_mod_cast Nat.le_of_lt_succ i.isLt)
+          (Int.natCast_nonneg N)
+    have hh : |scCoordY s W x| ≤ R := le_of_not_gt fun hbad =>
+      hXbad ⟨γ ω, hD', x, hsupport i, hx₀, hxm, hbad⟩
+    change |scCoordY s w x| ≤ win
+    have heq : scCoordY s w x = scCoordY s W x * (W / w) := by
+      unfold scCoordY
+      field_simp
+    rw [heq, abs_mul, abs_of_nonneg (div_nonneg hW'.le hw.le)]
+    exact (mul_le_mul_of_nonneg_right hh (div_nonneg hW'.le hw.le)).trans hwratio
+  refine ⟨pieces, hp0, hpz, hmin, hloc, ?_⟩
+  have hbc : (∑ j : Fin k, ((walkCost ω (pieces.piece j) : ℝ) -
+        scLinear μ s b (vtx (f j) (pieces.height j.succ) -
+          vtx (a j) (pieces.height j.castSucc))) / Q) ≤ D * k := by
+    rw [intCut_sum_reduced μ s b Q pieces ω hp0 hpz hmin]
+    exact cut_centered_total μ hN₀ hw hQ hQ1 hkR hU.le hplat' htgood
+  let I (i : Fin (k + 1)) := ⌊intSpace s w hw ((i.val : ℤ) * N) (pieces.height i)⌋
+  have hI0 : I 0 = 0 := by simp [I, hp0, intSpace, scCoordY, vtx]
+  have hSparse : (∑ j : Fin k, Z j ω (I j.castSucc)) ≤ C * k + (c / 2) * intVariation I :=
+    le_of_not_gt fun hbad => hSbad ⟨I, hI0, hbad⟩
+  refine intCut_count_of_deficits μ s b Q w hw hQ pieces ω c C D hc hC hD
+    (fun j i => Z j ω i) (fun _ _ => ENNReal.toReal_nonneg) hbc hSparse fun j => ?_
+  have hF : ((j.succ.val : ℤ) * N) = f j := by
+    simp only [f, a, Fin.val_succ, Nat.cast_add, Nat.cast_one, add_mul, one_mul]
+  have hloc' : |intSpace s w hw (f j) (pieces.height j.succ)| ≤ win := hF ▸ hloc j.succ
+  have hcomp' : stripTime (a j) (f j) ω
+      (vtx (a j) (pieces.height j.castSucc)) (vtx (f j) (pieces.height j.succ)) ≤
+      (passageTime ω (vtx (a j) (pieces.height j.castSucc)) (vtx (f j) (pieces.height j.succ)) :
+        ℝ≥0∞)
+        + ENNReal.ofReal Q :=
+    le_of_not_gt fun hbad =>
+      hCbad ⟨j, pieces.height j.castSucc, pieces.height j.succ, hloc j.castSucc, hloc', hbad⟩
+  exact intCut_cost_lower μ s b Q w c hQ hw (a j) (f j)
+    (pieces.height j.castSucc) (pieces.height j.succ) (I j.castSucc) (hgap j) ω
+    (pieces.piece j) (intCut_mem_floor_cell _) (hfin j (I j.castSucc)) hcomp'
+
+/-- The proof of `int_measure_good_cuts_of_inputs`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem int_measure_good_cuts_of_inputs_core
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : StrictConvexInput Adm)
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F) (h_int_cell_deficit : IntCellDeficitInput Adm)
+    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half :
+      MeasureAbsPassageTimeRoundSubGtLeEnvelopeBOfAtomLtHalfInput Adm)
+    (h_isC1HolderOnCircle_of_atom_lt_half : IsC1HolderOnCircleOfAtomLtHalfInput Adm)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F) (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop)
+    (ht : ∀ j, |t j| ≤ 1)
+    (hplateau : ∀ k : ℝ, 1 ≤ k → ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (k * n j) (t j) = k ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (n j) (t
+        j)) (hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j)) :
+    IntMeasureGoodCutsOfInputsConclusion P μ n t := by
+  unfold IntMeasureGoodCutsOfInputsConclusion
   let ρ : ℝ := 1 / 10
   have hρ : 0 < ρ := by norm_num [ρ]
   have hρ' : ρ < 1 / 2 := by norm_num [ρ]
@@ -375,54 +535,78 @@ theorem int_measure_good_cuts_of_inputs
   filter_upwards [hfinite, hγ] with ω hfin hγ
   rw [Set.mem_union, or_iff_not_imp_right]
   intro hx
-  simp only [Set.mem_union, not_or] at hx
-  obtain ⟨⟨⟨hTbad, hXbad⟩, hCbad⟩, hSbad⟩ := hx
-  have htgood : (passageTime ω 0 y : ℝ) - m * slopeCost μ s ≤ (U * 8 ^ 2) * Q' :=
-    (le_abs_self _).trans (le_of_not_gt hTbad)
-  have hD' := cut_centered_budget μ hW' hm₀ hQ' (hQ1.trans hQQ') hγ.2 htgood
-  obtain ⟨pieces, hp0, hpz, hpc, hsupport⟩ :=
-    intCut_exists_walks ω (show 0 < N by omega) (show 0 < k by omega)
-      (round ((m : ℝ) * s)) (γ ω)
-  have hmin := hpc.trans hγ.2
-  have hloc (i : Fin (k + 1)) : |intSpace s w hw ((i.val : ℤ) * N) (pieces.height i)| ≤ win := by
-    let x := vtx ((i.val : ℤ) * N) (pieces.height i)
-    have hx₀ : 0 ≤ x.1 := mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-    have hxm : x.1 ≤ (m : ℤ) := by
-      simpa only [x, vtx, m, Nat.cast_mul] using
-        mul_le_mul_of_nonneg_right (show (i.val : ℤ) ≤ k by exact_mod_cast Nat.le_of_lt_succ i.isLt)
-          (Int.natCast_nonneg N)
-    have hh : |scCoordY s W x| ≤ R := le_of_not_gt fun hbad =>
-      hXbad ⟨γ ω, hD', x, hsupport i, hx₀, hxm, hbad⟩
-    change |scCoordY s w x| ≤ win
-    have heq : scCoordY s w x = scCoordY s W x * (W / w) := by
-      unfold scCoordY
-      field_simp
-    rw [heq, abs_mul, abs_of_nonneg (div_nonneg hW'.le hw.le)]
-    exact (mul_le_mul_of_nonneg_right hh (div_nonneg hW'.le hw.le)).trans hwratio
-  refine ⟨pieces, hp0, hpz, hmin, hloc, ?_⟩
-  have hbc : (∑ j : Fin k, ((walkCost ω (pieces.piece j) : ℝ) -
-        scLinear μ s b (vtx (f j) (pieces.height j.succ) -
-          vtx (a j) (pieces.height j.castSucc))) / Q) ≤ D * k := by
-    rw [intCut_sum_reduced μ s b Q pieces ω hp0 hpz hmin]
-    exact cut_centered_total μ hN₀ hw hQ hQ1 hkR hU.le hplat' htgood
-  let I (i : Fin (k + 1)) := ⌊intSpace s w hw ((i.val : ℤ) * N) (pieces.height i)⌋
-  have hI0 : I 0 = 0 := by simp [I, hp0, intSpace, scCoordY, vtx]
-  have hSparse : (∑ j : Fin k, Z j ω (I j.castSucc)) ≤ C * k + (c / 2) * intVariation I :=
-    le_of_not_gt fun hbad => hSbad ⟨I, hI0, hbad⟩
-  refine intCut_count_of_deficits μ s b Q w hw hQ pieces ω c C D hc hC hD
-    (fun j i => Z j ω i) (fun _ _ => ENNReal.toReal_nonneg) hbc hSparse fun j => ?_
-  have hF : ((j.succ.val : ℤ) * N) = f j := by
-    simp only [f, a, Fin.val_succ, Nat.cast_add, Nat.cast_one, add_mul, one_mul]
-  have hloc' : |intSpace s w hw (f j) (pieces.height j.succ)| ≤ win := hF ▸ hloc j.succ
-  have hcomp' : stripTime (a j) (f j) ω
-      (vtx (a j) (pieces.height j.castSucc)) (vtx (f j) (pieces.height j.succ)) ≤
-      (passageTime ω (vtx (a j) (pieces.height j.castSucc)) (vtx (f j) (pieces.height j.succ)) :
-        ℝ≥0∞)
-        + ENNReal.ofReal Q :=
-    le_of_not_gt fun hbad =>
-      hCbad ⟨j, pieces.height j.castSucc, pieces.height j.succ, hloc j.castSucc, hloc', hbad⟩
-  exact intCut_cost_lower μ s b Q w c hQ hw (a j) (f j)
-    (pieces.height j.castSucc) (pieces.height j.succ) (I j.castSucc) (hgap j) ω
-    (pieces.piece j) (intCut_mem_floor_cell _) (hfin j (I j.castSucc)) hcomp'
+  exact int_measure_good_cuts_of_inputs_core_part1 μ n t ht hρ U hU c hc n₀ e hlow C hC k₁ hD v₀
+    hv₀ hR L hL hl k hk hk₁ hkR hr j hj hNj' hpow hplatL hplatKL hnearj hN₂ hNm hN₁ hm₁ hN₀ hm₀ hs
+    hQ hwEq hQ' hw hW' hplat hplat' hLow hQ1 hQQ' hwratio hgap γ ω hfin hγ hx
+
+/-- At least half the pieces are eligible on an event of probability at least one half. -/
+theorem int_measure_good_cuts_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
+    (h_int_cell_deficit :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
+          ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ n : ℕ, n₀ ≤ n →
+          ∀ q w : ℝ, ∀ hq : 0 < q, ∀ hw : 0 < w,
+          scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t → envelopeB μ (1 / 10) 1 n t ≤
+            K * q →
+          (n : ℝ) * secondDiff μ t (w / n) = q →
+          ∀ a i : ℤ, ∀ v : ℝ, 1 ≤ v →
+            let p := symmSecant μ t (w / n)
+            P {ω | ∃ x y : Vertex 1,
+              x.1 = a ∧ 0 ≤ (y.1 - a : ℤ) ∧ (y.1 - a : ℝ) ≤ H * n ∧
+              intSpace t w hw a (x.2 0) ∈ Icc (i : ℝ) (i + 1) ∧
+              intFreeCost μ t p q hq ω x y <
+                c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
+              ENNReal.ofReal (A * Real.exp (-(b * v ^ θ))))
+    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half :
+      ∀ (F : Measure ℝ≥0)
+        [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
+        (_hρ' : ρ < 1 / 2),
+        ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ, 1 ≤ x →
+          P {ω | C * x ^ 2 * envelopeB μ ρ 1 n t <
+              |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
+            ENNReal.ofReal (Real.exp (-x)))
+    (h_isC1HolderOnCircle_of_atom_lt_half :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
+        (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
+    (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
+    (hplateau : ∀ k : ℝ, 1 ≤ k → ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (k * n j) (t j) = k ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (n j) (t
+        j))
+    (hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j)) :
+    ∃ M : ℝ, 0 < M ∧ ∀ L : ℕ, 1 ≤ L →
+      ∃ A : ℝ, 0 < A ∧ ∃ k₀ : ℕ, 1 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
+        ∀ᶠ j in atTop,
+          let N := L * n j
+          let Q := envelopeB μ (1 / 10) 1 N (t j)
+          let w := scWidth μ N (t j) Q
+          ∃ hw : 0 < w, ENNReal.ofReal (1 / 2 : ℝ) ≤
+            P (intGoodCuts μ (t j) (symmSecant μ (t j) (w / N)) Q w M A hw N k) :=
+  int_measure_good_cuts_of_inputs_core h_strictConvex h_assumptionW h_int_cell_deficit
+    h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half
+    h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ n t hn ht hplateau hnear
 
 end FPPLattice
