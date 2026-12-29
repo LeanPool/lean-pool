@@ -32,7 +32,7 @@ variable {E F G : Type*}
 
 /-- A map `f` is `C^{k+(α)}` at a point `a`, meaning it is `C^k` at `a` and its
 `k`-th derivative satisfies a pointwise Hölder estimate of exponent `α` at `a`. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 structure ContDiffMoreiraHolderAt (k : ℕ) (α : I) (f : E → F) (a : E) : Prop where
   /-- A `C^{k+(α)}` map is in particular `C^k` at the point. -/
   contDiffAt : ContDiffAt ℝ k f a

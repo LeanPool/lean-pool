@@ -127,7 +127,7 @@ structure SB (c : Config) : Prop where
   q_inj : ∀ i < c.nreg 11, ∀ j < c.nreg 11, qu k c.nmem i = qu k c.nmem j → i = j
   q0 : 0 < c.nreg 11 ∧ qu k c.nmem 0 = 0
   mk01 : ∀ f < k, mark k c.nmem f = 0 ∨ mark k c.nmem f = 1
-  MeasureTheory.unifIntegrable_iff_tendsto : ∀ f < k, mark k c.nmem f = 1 ↔ ∃ i <
+  mk_iff : ∀ f < k, mark k c.nmem f = 1 ↔ ∃ i <
       c.nreg 11, qu k c.nmem i = f
   pd_ok : ∀ i, 1 ≤ i → i < c.nreg 11 →
     pd k c.nmem (qu k c.nmem i) / 3 = qu k c.nmem i ∧ pd k c.nmem (qu k c.nmem i) < 3 * k ∧

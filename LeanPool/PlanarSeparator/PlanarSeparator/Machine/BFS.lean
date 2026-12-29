@@ -90,7 +90,7 @@ structure BS (c : Config) : Prop where
   q_inj : ∀ i < c.nreg 64, ∀ j < c.nreg 64, qA n m c.nmem i = qA n m c.nmem j → i = j
   q0 : 0 < c.nreg 64 ∧ qA n m c.nmem 0 = 0
   mk01 : ∀ v < n, mkA n m c.nmem v = 0 ∨ mkA n m c.nmem v = 1
-  MeasureTheory.unifIntegrable_iff_tendsto : ∀ v < n, mkA n m c.nmem v = 1 ↔ ∃ i <
+  mk_iff : ∀ v < n, mkA n m c.nmem v = 1 ↔ ∃ i <
       c.nreg 64, qA n m c.nmem i = v
   lv0 : lvA m c.nmem 0 = 0
   par : ∀ i, 1 ≤ i → i < c.nreg 64 →
