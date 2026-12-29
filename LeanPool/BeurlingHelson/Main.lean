@@ -91,9 +91,10 @@ theorem theorem11 (z : ComplexMeasure ℝ) (M : ℝ)
 variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [CompactSpace G] [PreconnectedSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
 
-/-- Corollary 12: on a compact connected abelian group, a nearly unimodular function with summable
-Fourier coefficients is a unique character times a bounded phase, and the Wiener norms of the powers
-of a unimodular function that is not a multiple of a character obey the bound of Corollary 2. -/
+/-- Corollary 12: on a compact connected abelian group, the phase-normalization of a nearly
+unimodular function with summable Fourier coefficients is a unique character times the
+exponential of a bounded phase. The Wiener norms of the powers of a unimodular function that
+is not a multiple of a character obey the bound of Corollary 2. -/
 theorem corollary12 :
     (∀ (f : C(G, ℂ))
       (_hs : Summable (fun γ => ‖nativeHaarCoeff f γ‖))

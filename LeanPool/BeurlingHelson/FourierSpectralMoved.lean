@@ -49,7 +49,7 @@ theorem exists_nonzero_eigenspace_moved
       exact horth μ v hv
     rw [Submodule.mem_orthogonal]
     intro v hv
-    exact (Submodule.mem_orthogonal_singleton_iff_inner_left).mp (hle hv) 
+    exact (Submodule.mem_orthogonal_singleton_iff_inner_left).mp (hle hv)
   have hbot : Qᗮ=⊥ := ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot hT hTs
   rw [hbot,Submodule.mem_bot] at hTw
   apply hpos

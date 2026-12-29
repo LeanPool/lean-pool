@@ -39,7 +39,7 @@ main_results:
     affine, and let d be the largest difference between two increments of the phase over
     the same step. For every integer n with |n|d large enough, the sum of the absolute
     values of the Fourier coefficients of the n-th power of f is at least a constant
-    times the eighth root of log(|n|d) divided by the square of log log(3 + |n|d).
+    times the eighth root of the ratio log(|n|d) / (log log(3 + |n|d))².
 - declaration: FourierBank.FourierChallenge.theorem11
   informal: >-
     The bound for the increments of the phase also holds when the modulus of the
