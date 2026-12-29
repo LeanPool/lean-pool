@@ -263,14 +263,15 @@ theorem exists_countable_doubledMuFieldCompetitors (U : Domain d) :
     let : Fact ((2 : ENNReal) ≠ ⊤) := ⟨by norm_num⟩
     have : SecondCountableTopology (HilbertBlockL2 (U : Set (Vec d))) := inferInstance
     set E : {Y : DoubledField d // IsDoubledTestField U Y} → HilbertBlockL2 (U : Set (Vec d)) :=
-      fun Y => toHilbertBlockL2OfBlockField (memBlockL2_blockField Y.2.1.1 Y.2.2.1) with hEdef
+      fun Y => toHilbertBlockL2OfBlockField (memBlockL2_blockField Y.property.1.1 Y.property.2.1)
+          with hEdef
     set A : Set (HilbertBlockL2 (U : Set (Vec d))) := Set.range E with hAdef
     have : Nonempty A := ⟨⟨E ⟨0, isDoubledTestField_zero U⟩, Set.mem_range_self _⟩⟩
     have hchoose : ∀ n : ℕ, ∃ Y : {Y : DoubledField d // IsDoubledTestField U Y},
         E Y = ((TopologicalSpace.denseSeq A n : A) : HilbertBlockL2 (U : Set (Vec d))) :=
-      fun n => (TopologicalSpace.denseSeq A n).2
+      fun n => (TopologicalSpace.denseSeq A n).property
     choose theta htheta using hchoose
-    refine ⟨fun n => (theta n).1, fun n => (theta n).2, ?_⟩
+    refine ⟨fun n => (theta n).val, fun n => (theta n).property, ?_⟩
     intro a F hFpot hFflux
     -- the pointwise coefficient representative and its Hilbert energy form
     set b : CoeffOn U := pointwiseCoeffOn U a with hbdef
@@ -302,16 +303,17 @@ theorem exists_countable_doubledMuFieldCompetitors (U : Domain d) :
     have hgcont : Continuous g :=
       (quadraticEnergy_continuous B).comp (continuous_const.add continuous_id)
     have hgE : ∀ Y : {Y : DoubledField d // IsDoubledTestField U Y},
-        g (E Y) = doubledMuValue U a (F + Y.1) := by
+        g (E Y) = doubledMuValue U a (F + Y.val) := by
       intro Y
-      have hFYpot : MemVectorL2 (U : Set (Vec d)) (F + Y.1).potential := hFpot.add Y.2.1.1
-      have hFYflux : MemVectorL2 (U : Set (Vec d)) (F + Y.1).flux := hFflux.add Y.2.2.1
-      have hFY : MemBlockL2 (U : Set (Vec d)) (blockStateOfDoubled (F + Y.1)).eval :=
+      have hFYpot : MemVectorL2 (U : Set (Vec d)) (F + Y.val).potential := hFpot.add Y.property.1.1
+      have hFYflux : MemVectorL2 (U : Set (Vec d)) (F + Y.val).flux := hFflux.add Y.property.2.1
+      have hFY : MemBlockL2 (U : Set (Vec d)) (blockStateOfDoubled (F + Y.val)).eval :=
         memBlockL2_blockField hFYpot hFYflux
       have hsplit : toHilbertBlockL2OfBlockField hFY = x0 + E Y :=
-        toHilbertBlockL2OfBlockField_add hFL2 (memBlockL2_blockField Y.2.1.1 Y.2.2.1) hFY
+        toHilbertBlockL2OfBlockField_add hFL2 (memBlockL2_blockField Y.property.1.1 Y.property.2.1)
+            hFY
           fun _ => rfl
-      have h := henergy (F + Y.1) hFY
+      have h := henergy (F + Y.val) hFY
       rw [hsplit] at h
       exact h
     -- the value set, its lower bound and the countable subfamily
@@ -325,13 +327,14 @@ theorem exists_countable_doubledMuFieldCompetitors (U : Domain d) :
       rw [← henergy X hXL2]
       exact quadraticEnergy_nonneg Mr.operatorCoercive _
     have htbdd : BddBelow (doubledMuFieldValueSet U a F) := ⟨0, htlb⟩
-    have hsub : (Set.range fun n : ℕ => doubledMuValue U a (F + (theta n).1)) ⊆
+    have hsub : (Set.range fun n : ℕ => doubledMuValue U a (F + (theta n).val)) ⊆
         doubledMuFieldValueSet U a F := by
       rintro m ⟨n, rfl⟩
-      exact ⟨F + (theta n).1,
-        isDoubledMuAdmissibleField_add (isDoubledMuAdmissibleField_self U F) (theta n).2, rfl⟩
+      exact ⟨F + (theta n).val,
+        isDoubledMuAdmissibleField_add (isDoubledMuAdmissibleField_self U F)
+            (theta n).property, rfl⟩
     have happrox : ∀ m ∈ doubledMuFieldValueSet U a F, ∀ ε > (0 : ℝ),
-        ∃ n : ℕ, doubledMuValue U a (F + (theta n).1) < m + ε := by
+        ∃ n : ℕ, doubledMuValue U a (F + (theta n).val) < m + ε := by
       rintro m ⟨X, hX, rfl⟩ ε hε
       set Y : {Y : DoubledField d // IsDoubledTestField U Y} :=
         ⟨X - F, (isDoubledMuAdmissibleField_iff_isDoubledTestField_sub U F X).1 hX⟩ with hYdef
@@ -350,7 +353,7 @@ theorem exists_countable_doubledMuFieldCompetitors (U : Domain d) :
         exact dist_comm (E Y) _ ▸ hn
       have hlt := hball hdist
       rw [Real.dist_eq, abs_sub_lt_iff] at hlt
-      have h1 : g (E (theta n)) = doubledMuValue U a (F + (theta n).1) := hgE (theta n)
+      have h1 : g (E (theta n)) = doubledMuValue U a (F + (theta n).val) := hgE (theta n)
       rw [h1, hgY] at hlt
       linarith [hlt.1]
     refine ⟨?_, ?_⟩
@@ -362,7 +365,7 @@ theorem exists_countable_doubledMuFieldCompetitors (U : Domain d) :
       by_contra hcon
       push Not at hcon
       obtain ⟨n, hn⟩ := happrox m hm (w - m) (by linarith)
-      have hwn : w ≤ doubledMuValue U a (F + (theta n).1) := hw ⟨n, rfl⟩
+      have hwn : w ≤ doubledMuValue U a (F + (theta n).val) := hw ⟨n, rfl⟩
       linarith
 
 /-! ## The named competitor family and the measurability reduction -/
@@ -396,7 +399,7 @@ theorem doubledMuField_eq_ciInf (U : Domain d) (a : CoeffOn U) (F : DoubledField
     (hflux : MemVectorL2 (U : Set (Vec d)) F.flux) :
     doubledMuField U a F =
       ⨅ n : ℕ, doubledMuValue U a (F + doubledMuFieldCompetitor U n) :=
-  ((isGLB_doubledMuField U a F hpot hflux).ciInf_eq).symm
+  ((isGLB_doubledMuField U a F hpot hflux).iInf_eq).symm
 
 /-- **The measurability reduction.**  If the sample-dependent coefficient and
 slope field make every *fixed-competitor* energy measurable, then the

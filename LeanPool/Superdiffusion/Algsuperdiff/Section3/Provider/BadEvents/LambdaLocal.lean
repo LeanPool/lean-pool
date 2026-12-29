@@ -484,7 +484,7 @@ theorem measurable_cubeLowerEllipticityInvLiteral_cutoffSampleLocal (M : ABKMode
   let : MeasurableSpace (CutoffSample d) := cutoffSampleLocalSigma M m U
   have hfun : cubeLowerEllipticityInvLiteral M R m s q =
       fun omega : CutoffSample d =>
-        (Ch04.lambdaSqCoeffField R s q.1 (coefficientCutoff M.nu m omega))⁻¹ := rfl
+        (Ch04.lambdaSqCoeffField R s q.val (coefficientCutoff M.nu m omega))⁻¹ := rfl
   rw [hfun]
   obtain ⟨q1, hq1⟩ := q
   cases q1 with
@@ -533,7 +533,7 @@ theorem measurable_cubeUpperEllipticityLiteral_cutoffSampleLocal (M : ABKModel d
   let : MeasurableSpace (CutoffSample d) := cutoffSampleLocalSigma M m U
   have hfun : cubeUpperEllipticityLiteral M R m s q =
       fun omega : CutoffSample d =>
-        Ch04.LambdaSqCoeffField R s q.1 (coefficientCutoff M.nu m omega) := rfl
+        Ch04.LambdaSqCoeffField R s q.val (coefficientCutoff M.nu m omega) := rfl
   rw [hfun]
   obtain ⟨q1, hq1⟩ := q
   cases q1 with

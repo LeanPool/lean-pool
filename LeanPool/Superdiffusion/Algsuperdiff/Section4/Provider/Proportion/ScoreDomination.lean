@@ -183,12 +183,12 @@ theorem eventG0_score_le_YcalRowE (M : ABKModel d) (Ccg : ℝ) (m : ℤ)
     (omega : Cutoff.CutoffSample d) :
     (⨆ k : {k : ℤ // k ≤ m - 1},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-          ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+          ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
             ENNReal.ofReal
-              ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                  Support.lambdaAnnulusAtom M k.1
-                    (Support.triadicLatticePoint (k.1 - 2) v.1) omega -
+              ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                  Support.lambdaAnnulusAtom M k.val
+                    (Support.triadicLatticePoint (k.val - 2) v.1) omega -
                 Ccg))
       ≤ YcalRowE M Ccg (M.gamma / 4) m omega := by
   classical
@@ -242,12 +242,12 @@ theorem one_lt_YcalRowE_of_notMem_eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ)
     1 < YcalRowE M Ccg (M.gamma / 4) m omega := by
   have hgt : ¬ ((⨆ k : {k : ℤ // k ≤ m - 1},
       ENNReal.ofReal
-          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-        ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+        ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
           ENNReal.ofReal
-            ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                Support.lambdaAnnulusAtom M k.1
-                  (Support.triadicLatticePoint (k.1 - 2) v.1) omega -
+            ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                Support.lambdaAnnulusAtom M k.val
+                  (Support.triadicLatticePoint (k.val - 2) v.1) omega -
               Ccg)) ≤ 1) := homega
   exact lt_of_lt_of_le (not_le.1 hgt) (eventG0_score_le_YcalRowE M Ccg m omega)
 

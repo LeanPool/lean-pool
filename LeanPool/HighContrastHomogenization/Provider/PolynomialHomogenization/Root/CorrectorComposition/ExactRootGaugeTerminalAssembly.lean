@@ -85,7 +85,7 @@ theorem depending on it vacuous. -/
 def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
   ∀ (abar : Mat d) (hS : (symmPart abar).PosDef) (a : CoeffSpace d) (R : ℝ)
     (u : Vec d → ℝ) (Du : Vec d → Vec d),
-    MemH1a (⇑a.1 : CoeffField d) (ellipsoid abar R) u Du →
+    MemH1a (⇑a.val : CoeffField d) (ellipsoid abar R) u Du →
     ∀ (aId : Book.Ch03.CoeffFamily d)
       (Phi : Vec d → NormalizedLocalH1Carrier d),
       IsFiniteAffineCorrectionJointLocalEquation aId Phi →

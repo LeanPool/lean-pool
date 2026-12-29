@@ -78,8 +78,8 @@ theorem exists_identityGaugeTerminalCubeSolution (d : ℕ) [NeZero d]
     (hm : matImage (Selection.normalizedRoot (symmPart abar))
         (openCubeSet (originCube d m)) ⊆ ellipsoid abar R)
     (u : Vec d → ℝ) (Du : Vec d → Vec d)
-    (hu : MemH1a (⇑a.1 : CoeffField d) (ellipsoid abar R) u Du)
-    (hweak : IsWeakSolutionOn (⇑a.1 : CoeffField d)
+    (hu : MemH1a (⇑a.val : CoeffField d) (ellipsoid abar R) u Du)
+    (hweak : IsWeakSolutionOn (⇑a.val : CoeffField d)
       (ellipsoid abar R) Du) :
     ∃ w : Book.Ch03.CubeSolution (originCube d m) aIdentity,
       w.toH1.grad =

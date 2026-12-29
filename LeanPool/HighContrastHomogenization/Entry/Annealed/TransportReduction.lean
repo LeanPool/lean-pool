@@ -528,7 +528,7 @@ theorem transport_centered_whitney_bound (d : ℕ) (hd : 2 ≤ d)
       (fun _ => (volume (adaptedCell q t)).toReal / (volume W).toReal) _ _ hF hH hN hδ hlow hup
     intro z hz; rw [transport_full_sub]
     exact ((toFullBlockMat_isHermitian_iff _).mpr (isSymmetricBlockMat_coarseBlockMatrix
-      (adaptedCellTranslate q t z) (⇑a.1))).sub
+      (adaptedCellTranslate q t z) (⇑a.val))).sub
       (adaptedMean_posDef d hd P γ E Ψ K S hstat hdag jStar hjStar m hm t).isHermitian
   have hsplitR (A : ℤ → ℝ) : (∑ t ∈ J, A t) = A cap + ∑ t ∈ Finset.Icc (jStar : ℤ) (cap - 1), A
     t := by

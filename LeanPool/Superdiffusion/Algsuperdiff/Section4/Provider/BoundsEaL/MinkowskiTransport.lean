@@ -373,9 +373,9 @@ private theorem observableSup_rpow_le_minkowski_core [NeZero d] (M : ABKModel d)
   have hrepAll : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
       ∀ L : {L : ℤ // m ≤ L}, ∀ R : TriadicCube d,
         Ch02.normalizedBlockResponseMax R
-            (Support.fluxCorrectedCoeffFamily M L.1 m (originCube d m) omega)
+            (Support.fluxCorrectedCoeffFamily M L.val m (originCube d m) omega)
             (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) =
-          Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.1 m
+          Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.val m
             (originCube d m) R
             (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
     MeasureTheory.ae_all_iff.2 fun L =>
@@ -387,7 +387,7 @@ private theorem observableSup_rpow_le_minkowski_core [NeZero d] (M : ABKModel d)
     filter_upwards [hrepAll, hMajAe] with omega hrep hmaj
     have hobs : Support.fluxCorrectedTwoScaleErrorObservableSup M m n s omega =
         ⨆ L : {L : ℤ // m ≤ L}, ENNReal.ofReal
-          (Support.fluxCorrectedTwoScaleErrorRepresentative M L.1 m n s omega) := rfl
+          (Support.fluxCorrectedTwoScaleErrorRepresentative M L.val m n s omega) := rfl
     rw [hobs, iSup_rpow_of_pos _ hp0]
     refine iSup_le fun L => ?_
     have hterm0 : ∀ l : ℕ, 0 ≤ Ch02.geometricWeight (s : ℝ) 2 l *

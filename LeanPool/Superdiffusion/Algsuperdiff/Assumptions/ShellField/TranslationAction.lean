@@ -48,7 +48,7 @@ instance valuePathBorelSpace (d : ℕ) : BorelSpace C(Vec d, Mat d) :=
 continuous matrix-valued path.  This is the canonical carrier of the
 zero-shell law used in J1 and J4. -/
 def valuePath (j : ShellField d) : C(Vec d, Mat d) :=
-  j.1.1
+  j.val.1
 
 theorem continuous_valuePath : Continuous (valuePath (d := d)) :=
   continuous_subtypeVal.fst

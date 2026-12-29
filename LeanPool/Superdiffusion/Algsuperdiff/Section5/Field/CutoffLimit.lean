@@ -188,17 +188,17 @@ theorem continuous_normalizedCoefficientCutoff_sub (nu : ℝ) (L : ℤ)
 their difference is the ascending tail `Σ_{n > L} (j_n(x) - j_n(0))`. -/
 theorem streamField_sub_normalizedCutoff_entry (omega : FullSample d gamma) (L : ℤ)
     (x : Vec d) (i k : Fin d) :
-    streamField omega x i k - normalizedCutoff L omega.1 x i k =
-      ∑' r : ℕ, (omega.1.1 (L + 1 + (r : ℤ)) x i k -
-        omega.1.1 (L + 1 + (r : ℤ)) 0 i k) := by
+    streamField omega x i k - normalizedCutoff L omega.val x i k =
+      ∑' r : ℕ, (omega.val.val (L + 1 + (r : ℤ)) x i k -
+        omega.val.val (L + 1 + (r : ℤ)) 0 i k) := by
   rw [← streamField_sub_cutoff_sub_eq omega L x i k, normalizedCutoff_apply_entry]
   ring
 
 /-- The same relation for the coefficient fields. -/
 theorem streamCoefficient_sub_normalizedCoefficientCutoff_entry (nu : ℝ)
     (omega : FullSample d gamma) (L : ℤ) (x : Vec d) (i k : Fin d) :
-    streamCoefficient nu omega x i k - normalizedCoefficientCutoff nu L omega.1 x i k =
-      streamField omega x i k - normalizedCutoff L omega.1 x i k := by
+    streamCoefficient nu omega x i k - normalizedCoefficientCutoff nu L omega.val x i k =
+      streamField omega x i k - normalizedCutoff L omega.val x i k := by
   rw [normalizedCoefficientCutoff_apply]
   simp only [streamCoefficient, Matrix.add_apply]
   ring
@@ -206,7 +206,7 @@ theorem streamCoefficient_sub_normalizedCoefficientCutoff_entry (nu : ℝ)
 /-! ## 4. The geometric rate on an origin cube -/
 
 private theorem localCubeDerivNorm_le_gauge (ell n : ℤ) (omega : CutoffSample d) :
-    localCubeDerivNorm ell (omega.1 n) ≤ sharpGradientGauge ell n omega := by
+    localCubeDerivNorm ell (omega.val n) ≤ sharpGradientGauge ell n omega := by
   rw [sharpGradientGauge_eq]
   exact le_add_of_nonneg_right
     (mul_nonneg (zpow_pos (by norm_num) _).le (localCubeSecondDerivNorm_nonneg _ _))
@@ -251,26 +251,26 @@ private theorem summable_cutoffLimitMajorant (d : ℕ) {gamma : ℝ} (hgamma : g
 field and its `L`-th normalized cutoff, at a point of the origin cube of scale
 `ℓ`. -/
 theorem abs_streamField_sub_normalizedCutoff_le {C : ℕ} (hgamma : gamma < 1)
-    (omega : FullSample d gamma) (hC : SharpTailBounded gamma C omega.1)
+    (omega : FullSample d gamma) (hC : SharpTailBounded gamma C omega.val)
     (ell L : ℤ) {x : Vec d} (hx : x ∈ openCubeSet (originCube d ell)) (i k : Fin d) :
-    |streamField omega x i k - normalizedCutoff L omega.1 x i k| ≤
+    |streamField omega x i k - normalizedCutoff L omega.val x i k| ≤
       3 * (d : ℝ) * (C : ℝ) * sharpTailWeight L ell * ‖x‖ *
         Real.rpow 3 ((gamma - 1) * ((L : ℝ) + 1)) * largeScaleTailSum gamma := by
   have hmaj : ∀ r : ℕ,
-      |omega.1.1 (L + 1 + (r : ℤ)) x i k - omega.1.1 (L + 1 + (r : ℤ)) 0 i k| ≤
+      |omega.val.val (L + 1 + (r : ℤ)) x i k - omega.val.val (L + 1 + (r : ℤ)) 0 i k| ≤
         3 * (d : ℝ) * (C : ℝ) * sharpTailWeight L ell * ‖x‖ *
           Real.rpow 3 ((gamma - 1) * ((L : ℝ) + 1)) *
             (((r : ℝ) + 1) * largeScaleRatio gamma ^ r) := by
     intro r
     have hmv := abs_entry_sub_le_of_mem_openOriginCube ell
-      (omega.1.1 (L + 1 + (r : ℤ))) hx i k
-    have hgrad := localCubeDerivNorm_le_gauge ell (L + 1 + (r : ℤ)) omega.1
+      (omega.val.val (L + 1 + (r : ℤ))) hx i k
+    have hgrad := localCubeDerivNorm_le_gauge ell (L + 1 + (r : ℤ)) omega.val
     have hshell := (hC (L + 1 + (r : ℤ)) ell).2
     have hw := sharpTailWeight_shift_le L ell r
     calc
-      |omega.1.1 (L + 1 + (r : ℤ)) x i k - omega.1.1 (L + 1 + (r : ℤ)) 0 i k| ≤
-          (d : ℝ) * localCubeDerivNorm ell (omega.1.1 (L + 1 + (r : ℤ))) * ‖x‖ := hmv
-      _ ≤ (d : ℝ) * sharpGradientGauge ell (L + 1 + (r : ℤ)) omega.1 * ‖x‖ := by gcongr
+      |omega.val.val (L + 1 + (r : ℤ)) x i k - omega.val.val (L + 1 + (r : ℤ)) 0 i k| ≤
+          (d : ℝ) * localCubeDerivNorm ell (omega.val.val (L + 1 + (r : ℤ))) * ‖x‖ := hmv
+      _ ≤ (d : ℝ) * sharpGradientGauge ell (L + 1 + (r : ℤ)) omega.val * ‖x‖ := by gcongr
       _ ≤ (d : ℝ) * ((C : ℝ) *
             Real.rpow 3 ((gamma - 1) * ((L + 1 + (r : ℤ) : ℤ) : ℝ)) *
               sharpTailWeight (L + 1 + (r : ℤ)) ell) * ‖x‖ := by gcongr
@@ -291,18 +291,18 @@ theorem abs_streamField_sub_normalizedCutoff_le {C : ℕ} (hgamma : gamma < 1)
             Real.rpow 3 ((gamma - 1) * ((L : ℝ) + 1)) *
               (((r : ℝ) + 1) * largeScaleRatio gamma ^ r) := by ring
   have hsummableAbs : Summable fun r : ℕ =>
-      |omega.1.1 (L + 1 + (r : ℤ)) x i k - omega.1.1 (L + 1 + (r : ℤ)) 0 i k| :=
+      |omega.val.val (L + 1 + (r : ℤ)) x i k - omega.val.val (L + 1 + (r : ℤ)) 0 i k| :=
     Summable.of_nonneg_of_le (fun _ => abs_nonneg _) hmaj
       (summable_cutoffLimitMajorant d hgamma C L ell ‖x‖)
   have hsummableNorm : Summable fun r : ℕ =>
-      ‖omega.1.1 (L + 1 + (r : ℤ)) x i k - omega.1.1 (L + 1 + (r : ℤ)) 0 i k‖ := by
+      ‖omega.val.val (L + 1 + (r : ℤ)) x i k - omega.val.val (L + 1 + (r : ℤ)) 0 i k‖ := by
     simpa only [Real.norm_eq_abs] using hsummableAbs
   rw [streamField_sub_normalizedCutoff_entry omega L x i k]
   calc
-    |∑' r : ℕ, (omega.1.1 (L + 1 + (r : ℤ)) x i k -
-        omega.1.1 (L + 1 + (r : ℤ)) 0 i k)| ≤
-        ∑' r : ℕ, |omega.1.1 (L + 1 + (r : ℤ)) x i k -
-          omega.1.1 (L + 1 + (r : ℤ)) 0 i k| := by
+    |∑' r : ℕ, (omega.val.val (L + 1 + (r : ℤ)) x i k -
+        omega.val.val (L + 1 + (r : ℤ)) 0 i k)| ≤
+        ∑' r : ℕ, |omega.val.val (L + 1 + (r : ℤ)) x i k -
+          omega.val.val (L + 1 + (r : ℤ)) 0 i k| := by
       rw [← Real.norm_eq_abs]
       simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hsummableNorm
     _ ≤ ∑' r : ℕ, 3 * (d : ℝ) * (C : ℝ) * sharpTailWeight L ell * ‖x‖ *
@@ -340,9 +340,9 @@ theorem cutoffLimitGap_nonneg (d : ℕ) (gamma : ℝ) (C : ℕ) (ell L : ℤ) :
 
 /-- **The entrywise geometric bound on the origin cube of scale `ℓ`.** -/
 theorem abs_streamField_sub_normalizedCutoff_le_gap {C : ℕ} (hgamma : gamma < 1)
-    (omega : FullSample d gamma) (hC : SharpTailBounded gamma C omega.1)
+    (omega : FullSample d gamma) (hC : SharpTailBounded gamma C omega.val)
     (ell L : ℤ) {x : Vec d} (hx : x ∈ openCubeSet (originCube d ell)) (i k : Fin d) :
-    |streamField omega x i k - normalizedCutoff L omega.1 x i k| ≤
+    |streamField omega x i k - normalizedCutoff L omega.val x i k| ≤
       cutoffLimitGap d gamma C ell L := by
   refine (abs_streamField_sub_normalizedCutoff_le hgamma omega hC ell L hx i k).trans ?_
   have hxnorm : ‖x‖ ≤ (1 / 2 : ℝ) * (3 : ℝ) ^ ell := norm_le_of_mem_openOriginCube hx
@@ -362,10 +362,10 @@ theorem abs_streamField_sub_normalizedCutoff_le_gap {C : ℕ} (hgamma : gamma < 
 supremum distance `‖a - ã_L‖_∞` that the energy estimate consumes. -/
 theorem abs_streamCoefficient_sub_normalizedCoefficientCutoff_le_gap (nu : ℝ)
     {C : ℕ} (hgamma : gamma < 1) (omega : FullSample d gamma)
-    (hC : SharpTailBounded gamma C omega.1) (ell L : ℤ)
+    (hC : SharpTailBounded gamma C omega.val) (ell L : ℤ)
     {x : Vec d} (hx : x ∈ openCubeSet (originCube d ell)) (i k : Fin d) :
     |streamCoefficient nu omega x i k -
-        normalizedCoefficientCutoff nu L omega.1 x i k| ≤
+        normalizedCoefficientCutoff nu L omega.val x i k| ≤
       cutoffLimitGap d gamma C ell L := by
   rw [streamCoefficient_sub_normalizedCoefficientCutoff_entry]
   exact abs_streamField_sub_normalizedCutoff_le_gap hgamma omega hC ell L hx i k

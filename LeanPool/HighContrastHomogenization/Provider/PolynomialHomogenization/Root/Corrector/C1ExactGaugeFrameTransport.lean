@@ -136,10 +136,10 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
                 (fun y ↦ matVecMul q (Du (matVecMul q y)))) →
       ∃ e : Vec d, ∀ r : ℝ,
         r ∈ Icc ((3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L)) R →
-        weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r)
+        weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r)
             (fun y ↦ Du y - (e + gradPhi e a y)) ≤
           ENNReal.ofReal (A * (r / R) ^ eta) *
-            weightedGradNorm (fun y ↦ a.1 y)
+            weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du := by
   dsimp only
   intro _hStartR hGauge
@@ -174,7 +174,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
     exact measurableSet_affinePullback hq (measurableSet_ellipsoid abar t)
   have hcoeff : b =ᵐ[volume]
       fun y ↦ specBound ((symmPart abar)⁻¹) •
-        ((a.1 y : Mat d) - skewPart abar) := by
+        ((a.val y : Mat d) - skewPart abar) := by
     simpa only [b] using normalizedCenteredCoeff_ae a abar hS
   refine ⟨e, ?_⟩
   intro r hr
@@ -210,7 +210,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
     (fun y ↦ Du y - (e + gradPhi e a y))
     (ae_restrict_of_ae hcoeff)
   exact weightedGradNorm_le_of_normalizedSkewGauge_le_twoFields abar hS
-    (fun y ↦ a.1 y) (ellipsoid abar r) (ellipsoid abar R)
+    (fun y ↦ a.val y) (ellipsoid abar r) (ellipsoid abar R)
       (fun y ↦ Du y - (e + gradPhi e a y))
       Du
       (ENNReal.ofReal (A * (r / R) ^ eta)) (by

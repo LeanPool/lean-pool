@@ -196,12 +196,12 @@ exponent `−s(k−n)` halved to `−½s(k−n)` and the square removed from the
 maximum. -/
 def annularHalfSum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : ℤ)
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
-  ∑' j : {j : ℤ // j ≤ k}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
-    ENNReal.ofReal (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-      ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+  ∑' j : {j : ℤ // j ≤ k}, ∑' n : {n : ℤ // n ≤ j.val - 1},
+    ENNReal.ofReal (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+      ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
         ENNReal.ofReal
-          (annularErrorObservable M n.1 s
-            (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega))
+          (annularErrorObservable M n.val s
+            (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega))
 
 /-- **`D₁(k)`**, with the indicator of `𝒢(k;s,1)` inside exactly as printed. -/
 def dOne (M : ABKModel d) (Ccg : ℝ) (s : {s : ℝ // 0 < s}) (k : ℤ) :
@@ -218,7 +218,7 @@ def dTwo (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : ℤ) :
         ((Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma) *
       ∑' l : {l : ℤ // k ≤ l},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ)) *
-          shellW1InfGradNorm k (omega.1 l.1))
+          shellW1InfGradNorm k (omega.val l.val))
 
 /-- **`D₃(k)`**: `c⋆^{−1/2}s^{−1}γ^{1/2} ∑_{l ≤ k} 3^{−¼s(k−l)} ∑_{i=l−1}^{k}
 3^{(2−γ)i} max_{z ∈ 3^iℤ^d ∩ □_k} ‖𝐣_i‖_{W^{2,∞}(z+□_i)}`. -/
@@ -229,12 +229,12 @@ def dThree (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : ℤ) :
         ((Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma) *
       ∑' n : {n : ℤ // n ≤ k},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-          ∑ i ∈ Finset.Icc (n.1 - 1) k,
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+          ∑ i ∈ Finset.Icc (n.val - 1) k,
             ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (i : ℝ))) *
               ⨆ v : ↥(latticeCubeSet d i k),
                 ENNReal.ofReal
-                  (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.1 i))
+                  (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.val i))
 
 /-- **The deterministic remainder** `c⋆^{−2}s^{−3/2}γ|log γ|²`, the square root of
 the anchor's second group.  The printed §4.2 exponent is `s^{−1}`; see the
@@ -288,36 +288,36 @@ theorem goodEventBase_subset_anchorEvent (M : ABKModel d) (Ccg : ℝ) (k : ℤ)
 /-- The anchor's annular group is below the square of the halved-exponent sum. -/
 theorem anchor_annular_le_sq (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : ℤ)
     (omega : Cutoff.CutoffSample d) :
-    (∑' j : {j : ℤ // j ≤ k}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
-        ENNReal.ofReal (Real.rpow (3 : ℝ) (-(s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-          ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+    (∑' j : {j : ℤ // j ≤ k}, ∑' n : {n : ℤ // n ≤ j.val - 1},
+        ENNReal.ofReal (Real.rpow (3 : ℝ) (-(s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+          ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
             ENNReal.ofReal
-              (annularErrorObservable M n.1 s
-                (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega) ^ 2))
+              (annularErrorObservable M n.val s
+                (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega) ^ 2))
       ≤ (annularHalfSum M s k omega) ^ 2 := by
-  have hterm : ∀ (j : {j : ℤ // j ≤ k}) (n : {n : ℤ // n ≤ j.1 - 1}),
-      ENNReal.ofReal (Real.rpow (3 : ℝ) (-(s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-          (⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+  have hterm : ∀ (j : {j : ℤ // j ≤ k}) (n : {n : ℤ // n ≤ j.val - 1}),
+      ENNReal.ofReal (Real.rpow (3 : ℝ) (-(s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+          (⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
             ENNReal.ofReal
-              (annularErrorObservable M n.1 s
-                (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega) ^ 2))
+              (annularErrorObservable M n.val s
+                (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega) ^ 2))
         ≤ (ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-            ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+              (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+            ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
               ENNReal.ofReal
-                (annularErrorObservable M n.1 s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega))) ^ 2 := by
+                (annularErrorObservable M n.val s
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega))) ^ 2 := by
     intro j n
-    have hsup : (⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+    have hsup : (⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
           ENNReal.ofReal
-            (annularErrorObservable M n.1 s
-              (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega) ^ 2))
-        ≤ (⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+            (annularErrorObservable M n.val s
+              (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega) ^ 2))
+        ≤ (⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
             ENNReal.ofReal
-              (annularErrorObservable M n.1 s
-                (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega))) ^ 2 := by
+              (annularErrorObservable M n.val s
+                (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega))) ^ 2 := by
       refine le_trans (le_of_eq (iSup_congr fun v => ?_)) (iSup_sq_le_sq_iSup _)
-      exact ENNReal.ofReal_pow (annularErrorObservable_nonneg M n.1 s _) 2
+      exact ENNReal.ofReal_pow (annularErrorObservable_nonneg M n.val s _) 2
     rw [mul_pow, ofReal_three_rpow_half_sq]
     exact mul_le_mul_right hsup _
   refine le_trans (tsum_le_tsum fun j => tsum_le_tsum (hterm j)) ?_
@@ -329,20 +329,20 @@ theorem anchor_hessian_le_sq (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : ℤ)
     (omega : Cutoff.CutoffSample d) :
     (∑' n : {n : ℤ // n ≤ k},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-          ∑ i ∈ Finset.Icc (n.1 - 1) k,
+            (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+          ∑ i ∈ Finset.Icc (n.val - 1) k,
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (i : ℝ))) *
                 ⨆ v : ↥(latticeCubeSet d i k),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.1 i))) ^ 2)
+                    (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.val i))) ^ 2)
       ≤ (∑' n : {n : ℤ // n ≤ k},
           ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-            ∑ i ∈ Finset.Icc (n.1 - 1) k,
+              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+            ∑ i ∈ Finset.Icc (n.val - 1) k,
               ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (i : ℝ))) *
                 ⨆ v : ↥(latticeCubeSet d i k),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.1 i))) ^ 2 := by
+                    (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.val i))) ^ 2 := by
   refine le_trans (tsum_le_tsum fun n => ?_) (tsum_sq_le_sq_tsum _)
   rw [mul_pow, ofReal_three_rpow_quarter_sq]
   exact mul_le_mul_right (sum_sq_le_sq_sum _ _) _
@@ -459,26 +459,26 @@ theorem exists_dDecomposition (d : ℕ) :
   set T1 : ℝ≥0∞ := annularHalfSum M s k omega with hT1def
   set S3 : ℝ≥0∞ := ∑' l : {l : ℤ // k ≤ l},
     ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ)) *
-      shellW1InfGradNorm k (omega.1 l.1)) with hS3def
+      shellW1InfGradNorm k (omega.val l.val)) with hS3def
   set T4 : ℝ≥0∞ := ∑' n : {n : ℤ // n ≤ k},
-    ENNReal.ofReal (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-      ∑ i ∈ Finset.Icc (n.1 - 1) k,
+    ENNReal.ofReal (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+      ∑ i ∈ Finset.Icc (n.val - 1) k,
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (i : ℝ))) *
           ⨆ v : ↥(latticeCubeSet d i k),
             ENNReal.ofReal
-              (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.1 i)) with hT4def
+              (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.val i)) with hT4def
   set aa : ℝ≥0∞ := ENNReal.ofReal (pA * Real.sqrt (s : ℝ)) * T1 with haadef
   set bb : ℝ≥0∞ := ENNReal.ofReal (pA * dRemainder M s) with hbbdef
   set cc : ℝ≥0∞ := ENNReal.ofReal (pA * pref) * S3 with hccdef
   set ee : ℝ≥0∞ := ENNReal.ofReal (pA * pref) * T4 with heedef
   -- the anchor's right-hand side is below `(aa + bb + cc + ee)²`
   have hsq1 : ENNReal.ofReal (CA * (s : ℝ)) *
-      (∑' j : {j : ℤ // j ≤ k}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
-        ENNReal.ofReal (Real.rpow (3 : ℝ) (-(s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-          ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+      (∑' j : {j : ℤ // j ≤ k}, ∑' n : {n : ℤ // n ≤ j.val - 1},
+        ENNReal.ofReal (Real.rpow (3 : ℝ) (-(s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+          ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
             ENNReal.ofReal
-              (annularErrorObservable M n.1 s
-                (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega) ^ 2))
+              (annularErrorObservable M n.val s
+                (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega) ^ 2))
       ≤ aa ^ 2 := by
     rw [haadef, mul_pow, ← ENNReal.ofReal_pow (mul_nonneg hpA0 (Real.sqrt_nonneg _)),
       hpAdef, sqrt_mul_sqrt_sq hCA.le hs0.le]
@@ -494,12 +494,12 @@ theorem exists_dDecomposition (d : ℕ) :
       sqrt_mul_pref_sq hCA.le hcs hgam.le]
   have hsq4 : ENNReal.ofReal (CA * ((s : ℝ)⁻¹ ^ (2 : ℕ)) * (Disorder.cstar M)⁻¹ * M.gamma) *
       (∑' n : {n : ℤ // n ≤ k},
-        ENNReal.ofReal (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-          ∑ i ∈ Finset.Icc (n.1 - 1) k,
+        ENNReal.ofReal (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+          ∑ i ∈ Finset.Icc (n.val - 1) k,
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (i : ℝ))) *
                 ⨆ v : ↥(latticeCubeSet d i k),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.1 i))) ^ 2)
+                    (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.val i))) ^ 2)
       ≤ ee ^ 2 := by
     rw [heedef, mul_pow, ← ENNReal.ofReal_pow (mul_nonneg hpA0 hpref0), hpAdef, hprefdef,
       sqrt_mul_pref_sq hCA.le hcs hgam.le]
@@ -545,7 +545,7 @@ theorem exists_dDecomposition (d : ℕ) :
           (cgEllipLowerConstant d) k s hs1 hmem)]
         exact le_iSup
           (fun L : {L : ℤ // k ≤ L} =>
-            ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.1 k s omega ^ 2)) ⟨L, hL⟩
+            ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.val k s omega ^ 2)) ⟨L, hL⟩
       rw [heq]
       exact hle.trans hanchsq
     exact ((ENNReal.pow_le_pow_left_iff (two_ne_zero)).1 hterm).trans hbig

@@ -136,7 +136,7 @@ theorem exists_localSigmaR_measurable_eq_Mu_cubeSet (Q : TriadicCube d)
     | some k => slice k
   let f : (i : Option ℕ) → cover i → ℝ
     | none, _ => 0
-    | some _k, a => Mu (cubeSet Q) P0 a.1.toFun
+    | some _k, a => Mu (cubeSet Q) P0 a.val.toFun
   have hagree :
       ∀ (i j : Option ℕ) (a : RegCoeffField d)
         (hai : a ∈ cover i) (haj : a ∈ cover j),
@@ -186,7 +186,7 @@ theorem exists_localSigmaR_measurable_eq_Mu_cubeSet (Q : TriadicCube d)
           simpa [f] using
             measurable_Mu_comp_aeeSlice_of_measurable_entryTest Q
               (A := fun x : cover (some k) => (x : RegCoeffField d))
-              (fun x => x.2) hEntry P0
+              (fun x => x.property) hEntry P0
     exact measurable_liftCover cover hcover_meas f hfm hagree hcover
   · rintro a ⟨k, hk⟩
     have ha_cover : a ∈ cover (some k) := hk

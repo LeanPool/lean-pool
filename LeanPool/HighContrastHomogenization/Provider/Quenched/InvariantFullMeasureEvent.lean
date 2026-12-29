@@ -44,15 +44,15 @@ theorem translateCoeff_add (z w : Fin d → ℤ) (a : CoeffSpace d) :
   have hw :=
     (measurePreserving_add_right (volume : Measure (Vec d))
       (Source.AKL.intTranslation z)).quasiMeasurePreserving.ae
-        (Source.AKL.translateField_ae w a.1)
+        (Source.AKL.translateField_ae w a.val)
   filter_upwards [Source.AKL.translateField_ae z
-      (Source.AKL.translateField w a.1), hw,
-    Source.AKL.translateField_ae (z + w) a.1] with x hz hwx hzw
+      (Source.AKL.translateField w a.val), hw,
+    Source.AKL.translateField_ae (z + w) a.val] with x hz hwx hzw
   change
-    (Source.AKL.translateField z (Source.AKL.translateField w a.1)) x =
-      (Source.AKL.translateField (z + w) a.1) x
+    (Source.AKL.translateField z (Source.AKL.translateField w a.val)) x =
+      (Source.AKL.translateField (z + w) a.val) x
   rw [hz, hwx, hzw]
-  apply congrArg (fun y : Vec d => a.1 y)
+  apply congrArg (fun y : Vec d => a.val y)
   funext i
   simp [Source.AKL.intTranslation, add_assoc]
 
@@ -61,10 +61,10 @@ theorem translateCoeff_zero (a : CoeffSpace d) :
     translateCoeff (0 : Fin d → ℤ) a = a := by
   apply Subtype.ext
   apply AEEqFun.ext
-  filter_upwards [Source.AKL.translateField_ae (0 : Fin d → ℤ) a.1] with x hx
-  change (Source.AKL.translateField (0 : Fin d → ℤ) a.1) x = a.1 x
+  filter_upwards [Source.AKL.translateField_ae (0 : Fin d → ℤ) a.val] with x hx
+  change (Source.AKL.translateField (0 : Fin d → ℤ) a.val) x = a.val x
   rw [hx]
-  apply congrArg (fun y : Vec d => a.1 y)
+  apply congrArg (fun y : Vec d => a.val y)
   funext i
   simp [Source.AKL.intTranslation]
 

@@ -166,7 +166,7 @@ theorem exists_transport_whitney_coefficients (d : ℕ) (hd : 2 ≤ d)
         let cap := j - (ell : ℤ)
         ∃ hfin : ∀ r : ℤ, r ≤ cap → (maximalAdaptedCellCenters W q cap r).Finite,
           let v := fun r => (volume (adaptedCell q r)).toReal / (volume W).toReal
-          (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.1 r.2).toFinset, v r.1) = 1 ∧
+          (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.val r.property).toFinset, v r.val) = 1 ∧
           (∑ _z ∈ (hfin cap le_rfl).toFinset, (v cap) ^ 2) ^ ((1 : ℝ) / 2) ≤
             C * (3 : ℝ) ^ (-(d : ℝ) / 2 * (ell : ℝ)) ∧
           ∀ (r : ℤ) (hr : r < cap),

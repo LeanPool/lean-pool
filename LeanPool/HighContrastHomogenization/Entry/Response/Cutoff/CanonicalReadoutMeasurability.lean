@@ -734,7 +734,7 @@ theorem coarseBlockMatrix_respCoeffMinus_eq_blockCongr {d : ℕ} [NeZero d]
     coarseBlockMatrix (HighContrast.adaptedCell q u) (respCoeffMinus F a)
       = blockCongr (respG F) (coarseBlock (HighContrast.adaptedCell q u) a) := by
   exact coarseBlockMatrix_sub_skew_eq_blockCongr (U := HighContrast.adaptedCell q u)
-    (a := (⇑a.1 : CoeffField d)) (g := respg F) (respg_isSkew F)
+    (a := (⇑a.val : CoeffField d)) (g := respg F) (respg_isSkew F)
     (hasQuadraticMu_adaptedCell q hq u a)
 
 /-- The recentred response is the block quadratic of its coarse block, AK.HC (2.15) for the

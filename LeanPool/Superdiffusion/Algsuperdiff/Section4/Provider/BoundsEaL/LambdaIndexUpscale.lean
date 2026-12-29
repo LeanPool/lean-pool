@@ -95,7 +95,7 @@ private theorem literalEqInvLambdaSqScales (M : ABKModel d)
     (domainScale cutoffScale : ℤ) (s : ℝ) (q : CoarseEllipticityExponent)
     (omega : Cutoff.CutoffSample d) :
     Observable.cutoffLowerEllipticityInvLiteral M domainScale cutoffScale s q omega =
-      (Ch02.lambdaSq (originCube d domainScale) s q.1
+      (Ch02.lambdaSq (originCube d domainScale) s q.val
         (Cutoff.coefficientCutoffTriadicCoeffFamily M cutoffScale omega))⁻¹ := by
   rw [← Algsuperdiff.Section3.Provider.BadEvents.cubeLowerEllipticityInvLiteral_originCube
       M domainScale cutoffScale s q,

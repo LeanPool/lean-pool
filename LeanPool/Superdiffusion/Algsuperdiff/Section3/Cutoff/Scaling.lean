@@ -44,32 +44,32 @@ private theorem unitCubeValueNorm_scale_of_nonneg (c : ℝ) (hc : 0 ≤ c)
     match o with
     | none => (0 : ℝ)
     | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm
-        ((ShellField.scale c j) x.1)) =
+        ((ShellField.scale c j) x.val)) =
       c * sSup (Set.range fun o : Option (ShellField.UnitOpenCubePoint d) =>
         match o with
         | none => (0 : ℝ)
-        | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.1))
+        | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.val))
   rw [show (fun o : Option (ShellField.UnitOpenCubePoint d) =>
       match o with
       | none => (0 : ℝ)
       | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm
-          ((ShellField.scale c j) x.1)) =
+          ((ShellField.scale c j) x.val)) =
       fun o => c * (match o with
       | none => (0 : ℝ)
-      | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.1)) by
+      | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.val)) by
         funext o
         cases o with
         | none => simp
         | some x =>
           simp only
           rw [ShellField.scale_apply]
-          change ‖Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (c • j x.1)‖ =
-            c * ‖Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (j x.1)‖
+          change ‖Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (c • j x.val)‖ =
+            c * ‖Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (j x.val)‖
           rw [map_smul, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]]
   let f : Option (ShellField.UnitOpenCubePoint d) → ℝ := fun o =>
     match o with
     | none => (0 : ℝ)
-    | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.1)
+    | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.val)
   have hrange : Set.range (fun o => c * f o) = c • Set.range f := by
     ext y
     constructor
@@ -80,7 +80,7 @@ private theorem unitCubeValueNorm_scale_of_nonneg (c : ℝ) (hc : 0 ≤ c)
   rw [show (fun o : Option (ShellField.UnitOpenCubePoint d) =>
       c * (match o with
       | none => (0 : ℝ)
-      | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.1))) =
+      | some x => HCPolySupport.Book.Ch02.matrixOperatorNorm (j x.val))) =
       fun o => c * f o by rfl, hrange]
   simpa only [smul_eq_mul] using (Real.sSup_smul_of_nonneg hc (Set.range f))
 

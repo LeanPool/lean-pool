@@ -486,7 +486,7 @@ theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d] (P : Measure (Coe
     simpa only [A, V, respGrid] using annealedBlockOf_adaptedCellAtCenter_respCoeffMinus_eq_full P
       hstat jStar (explicitCanonicalMetric F) F s hjs w hmeasBlk
   have hquad : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      HasQuadraticMu (V w) (⇑a.1 : CoeffField d) := fun w _ a => by
+      HasQuadraticMu (V w) (⇑a.val : CoeffField d) := fun w _ a => by
     simpa only [V] using hasQuadraticMu_adaptedCellAtCenter (respGrid jStar F) hq s w a
   have hintNs : ∀ w ∈ triadicIndexBox d H, ∀ i : Fin d, Integrable (fun a => (Ns w a).1 i) P ∧
     Integrable (fun a => (Ns w a).2 i) P := fun w hw i => ⟨hintNs1 w hw i, hintNs2 w hw i⟩
@@ -722,7 +722,7 @@ theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d] (P : Measure (Coef
     simpa only [A, V, respGrid] using annealedBlockOf_adaptedCellAtCenter_respCoeffPlus_eq_full P
       hstat jStar (explicitCanonicalMetric F) F s hjs w hmeasBlk
   have hquad : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      HasQuadraticMu (V w) (⇑a.1 : CoeffField d) := fun w _ a => by
+      HasQuadraticMu (V w) (⇑a.val : CoeffField d) := fun w _ a => by
     simpa only [V] using hasQuadraticMu_adaptedCellAtCenter (respGrid jStar F) hq s w a
   have hintNs : ∀ w ∈ triadicIndexBox d H, ∀ i : Fin d, Integrable (fun a => (Ns w a).1 i) P ∧
     Integrable (fun a => (Ns w a).2 i) P := fun w hw i => ⟨hintNs1 w hw i, hintNs2 w hw i⟩

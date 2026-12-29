@@ -203,7 +203,7 @@ structure PrintOrderParametricRoundedCoefficientApplication
     ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =ᵐ[volume]
         roundedCenteredCoefficientAtGeneration
-          generation generation_admissible abar hS (⇑a.1)
+          generation generation_admissible abar hS (⇑a.val)
 
 end
 

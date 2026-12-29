@@ -415,7 +415,7 @@ theorem XrowE_le_XrowTwoE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (m : ℤ)
     XrowE M s m omega ≤ XrowTwoE M s m omega := by
   have hcongr : XrowE M s m omega
       = ∑' j : {j : ℤ // j ≤ m},
-          ENNReal.ofReal (wt ((s : ℝ) / 4) m j.1 * (XcalE M s j.1 omega).toReal) := by
+          ENNReal.ofReal (wt ((s : ℝ) / 4) m j.val * (XcalE M s j.val omega).toReal) := by
     rw [XrowE]
     refine tsum_congr fun j => ?_
     have hle : (0 : ℤ) ≤ m - j.1 := by have := j.2; omega
@@ -430,7 +430,7 @@ theorem XrowE_le_XrowTwoE (M : ABKModel d) (s : {s : ℝ // 0 < s}) (m : ℤ)
       _ = ENNReal.ofReal (wt ((s : ℝ) / 4) m j.1 * (XcalE M s j.1 omega).toReal) :=
           (ENNReal.ofReal_mul (wt_nonneg _ m j.1)).symm
   rw [hcongr]
-  exact tsum_comp_le_tsum_of_injective (f := fun j : {j : ℤ // j ≤ m} => j.1)
+  exact tsum_comp_le_tsum_of_injective (f := fun j : {j : ℤ // j ≤ m} => j.val)
     Subtype.val_injective
     (fun j : ℤ => ENNReal.ofReal (wt ((s : ℝ) / 4) m j * (XcalE M s j omega).toReal))
 

@@ -95,7 +95,7 @@ theorem continuous_finiteShellIncrement_entry (omega : ShellSeq d) (n m : ℤ)
     exact finiteShellIncrement_apply_entry omega n m x i j
   rw [h]
   exact continuous_finsetSum _ fun k _ =>
-    (continuous_apply j).comp ((continuous_apply i).comp (omega k).1.1.continuous)
+    (continuous_apply j).comp ((continuous_apply i).comp (omega k).val.1.continuous)
 
 /-! ## Joint multi-shell translation covariance -/
 

@@ -180,11 +180,11 @@ theorem measurable_continuousMap_of_dense_evaluations {Omega : Type*}
 
 /-- The restriction of the value part of a shell to a compact carrier. -/
 def shellRestrict (K : Set (Vec d)) (j : ShellField d) : C(K, Mat d) :=
-  (j.1.1).restrict K
+  (j.val.1).restrict K
 
 theorem continuous_shellRestrict (K : Set (Vec d)) :
     Continuous (shellRestrict (d := d) K) := by
-  have hproj : Continuous fun j : ShellField d => j.1.1 :=
+  have hproj : Continuous fun j : ShellField d => j.val.1 :=
     (continuous_fst.comp continuous_subtypeVal)
   have hincl : Continuous fun _ : ShellField d =>
       (⟨(Subtype.val : K → Vec d), continuous_subtypeVal⟩ : C(K, Vec d)) :=
@@ -219,7 +219,7 @@ def coefficientCutoffRestrict (nu : ℝ) (m : ℤ) (K : Set (Vec d))
 /-- The descending partial sum of shells, restricted to a compact carrier. -/
 def shellPartialRestrict (K : Set (Vec d)) (m : ℤ) (q : ℕ)
     (omega : Cutoff.CutoffSample d) : C(K, Mat d) :=
-  ∑ r ∈ Finset.range q, shellRestrict K (omega.1 (m - (r : ℤ)))
+  ∑ r ∈ Finset.range q, shellRestrict K (omega.val (m - (r : ℤ)))
 
 theorem measurable_shellPartialRestrict (K : Set (Vec d)) [CompactSpace K] (m : ℤ) (q : ℕ) :
     Measurable (shellPartialRestrict (d := d) K m q) := by
@@ -231,7 +231,7 @@ theorem measurable_shellPartialRestrict (K : Set (Vec d)) [CompactSpace K] (m : 
 theorem shellPartialRestrict_apply (K : Set (Vec d)) (m : ℤ) (q : ℕ)
     (omega : Cutoff.CutoffSample d) (x : K) (i j : Fin d) :
     shellPartialRestrict K m q omega x i j =
-      Cutoff.finiteLowerCutoff m q omega.1 (x : Vec d) i j := by
+      Cutoff.finiteLowerCutoff m q omega.val (x : Vec d) i j := by
   rw [Cutoff.finiteLowerCutoff_apply_entry_eq_sum_range_desc]
   simp [shellPartialRestrict, shellRestrict, Matrix.sum_apply]
 
@@ -255,10 +255,11 @@ theorem tendsto_shellPartialRestrict (K : Set (Vec d)) [CompactSpace K] (m ell :
   have hhalf : (0 : ℝ) < eps / 2 := by linarith
   have hent : ∀ p : Fin d × Fin d, ∃ N : ℕ, ∀ q, N ≤ q → ∀ x ∈ K,
       dist (Cutoff.cutoff m omega x p.1 p.2)
-        (Cutoff.finiteLowerCutoff m q omega.1 x p.1 p.2) < eps / 2 := by
+        (Cutoff.finiteLowerCutoff m q omega.val x p.1 p.2) < eps / 2 := by
     rintro ⟨i, j⟩
     have hbase :=
-      (Cutoff.lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry omega.2 ell m i j).mono hK
+      (Cutoff.lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry omega.property ell m i
+          j).mono hK
     rw [Metric.tendstoUniformlyOn_iff] at hbase
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hbase (eps / 2) hhalf)
     exact ⟨N, fun q hq x hx => hN q hq x hx⟩
@@ -271,11 +272,11 @@ theorem tendsto_shellPartialRestrict (K : Set (Vec d)) [CompactSpace K] (m ell :
     intro i j
     have hle : N (i, j) ≤ q :=
       le_trans (Finset.le_sup (Finset.mem_univ (i, j))) hq
-    have hx : (x : Vec d) ∈ K := x.2
+    have hx : (x : Vec d) ∈ K := x.property
     have h := hN (i, j) q hle (x : Vec d) hx
     rw [Real.dist_eq] at h
     have hentry : ((shellPartialRestrict K m q omega) x - (cutoffRestrict K m omega) x) i j =
-        Cutoff.finiteLowerCutoff m q omega.1 (x : Vec d) i j -
+        Cutoff.finiteLowerCutoff m q omega.val (x : Vec d) i j -
           Cutoff.cutoff m omega (x : Vec d) i j := by
       rw [Matrix.sub_apply, shellPartialRestrict_apply]
       rfl

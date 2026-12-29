@@ -174,7 +174,8 @@ theorem abs_dhFluxForm_cube_le [NeZero d]
     (fun k i j => hasWeakPartialDeriv_value_restrict h (cubeDomain R).isOpen hsub k i j)
     0 w vAdj v hvAdj hv u hu
   have hzero : vecDot (0 : Vec d)
-      (Book.Ch02.averageVec (cubeDomain R) (fun x => matVecMul (g.1.1 x) (v.toH1.grad x))) = 0 := by
+      (Book.Ch02.averageVec (cubeDomain R) (fun x => matVecMul (g.val.val x) (v.toH1.grad x))) =
+          0 := by
     simp [vecDot]
   -- Term BC as a cube-average pairing against the gradient
   have hTBC : Book.Ch02.average (cubeDomain R) (fun x =>

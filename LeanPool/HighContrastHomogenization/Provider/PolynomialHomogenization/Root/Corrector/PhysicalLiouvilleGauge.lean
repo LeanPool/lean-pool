@@ -50,7 +50,7 @@ theorem memLiouvilleClass_physical_normalizedPullback_iff
             (normalizedRoot_posDef_of_posDef hS).isUnit)
           ⇑(normalizedCenteredCoeff a abar hS).1 =ᵐ[volume] b)
     (v : Vec d → ℝ) (Dv : Vec d → Vec d) :
-    MemLiouvilleClass (fun x ↦ a.1 x) theta v Dv ↔
+    MemLiouvilleClass (fun x ↦ a.val x) theta v Dv ↔
       MemLiouvilleClass b theta
         (fun y ↦ v (matVecMul (Selection.normalizedRoot (symmPart abar)) y))
         (fun y ↦ matVecMul
@@ -60,7 +60,7 @@ theorem memLiouvilleClass_physical_normalizedPullback_iff
   let hL : IsUnit L.det := (Matrix.isUnit_iff_isUnit_det _).mp
     (normalizedRoot_posDef_of_posDef hS).isUnit
   let k : Mat d := skewPart abar
-  let centered : CoeffField d := fun x ↦ (a.1 x : Mat d) - k
+  let centered : CoeffField d := fun x ↦ (a.val x : Mat d) - k
   let μ : ℝ := specBound ((symmPart abar)⁻¹)
   let scaled : CoeffField d := fun x ↦ μ • centered x
   let normalized : CoeffField d := ⇑(normalizedCenteredCoeff a abar hS).1
@@ -85,7 +85,7 @@ theorem memLiouvilleClass_physical_normalizedPullback_iff
   have hellAffine : IsAELocallyUniformlyElliptic affine :=
     isAELocallyUniformlyElliptic_affineCoefficient L hL hellNormalized
   have hphysicalCentered :
-      MemLiouvilleClass (fun x ↦ a.1 x) theta v Dv ↔
+      MemLiouvilleClass (fun x ↦ a.val x) theta v Dv ↔
         MemLiouvilleClass centered theta v Dv := by
     have h := memLiouvilleClass_add_constSkew_iff (theta := theta)
       hellCentered k

@@ -46,9 +46,9 @@ noncomputable def localCoarseGrainingForcingPowerEnergy {d : ℕ}
     (p : FiniteLpExponent) (g : Vec d → Vec d) : ℝ≥0∞ :=
   ∑' j : ℕ,
     ENNReal.ofReal
-      (Real.rpow 3 (-(s.1 - s1.1) * p.exponent.toReal * (j : ℝ))) *
+      (Real.rpow 3 (-(s.val - s1.val) * p.exponent.toReal * (j : ℝ))) *
       descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
           p.exponent.toReal)
 
 /-- The source normalized `ell^p` forcing aggregation, obtained by taking the
@@ -549,10 +549,10 @@ private theorem disjointDepthPower_toReal_eq_descendantsAverage
   unfold cubeEuclideanPositiveBesovDisjointDepthPower
   change (((D.card : ℝ≥0∞)⁻¹ * D.attach.sum (fun R =>
       (MeasureTheory.eLpNorm
-        (fun x => HilbertVec.ofVec (g x - cubeAverageVec R.1 g)) p.exponent
-        (normalizedCubeMeasure R.1)) ^ p.exponent.toReal)).toReal) = _
+        (fun x => HilbertVec.ofVec (g x - cubeAverageVec R.val g)) p.exponent
+        (normalizedCubeMeasure R.val)) ^ p.exponent.toReal)).toReal) = _
   rw [ENNReal.toReal_mul,
-    ENNReal.toReal_sum (fun R _ => htop R.1 R.2)]
+    ENNReal.toReal_sum (fun R _ => htop R.val R.property)]
   simp only [ENNReal.toReal_inv, ENNReal.toReal_natCast,
     ← ENNReal.toReal_rpow]
   rw [Finset.sum_attach D (fun R =>
@@ -572,19 +572,19 @@ private theorem finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
       (normalizedCubeMeasure Q))
     (hfin : cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g < ∞) :
     ∑ j ∈ Finset.range (N + 1),
-      Real.rpow 3 (s2.1 * p.exponent.toReal * (j : ℝ)) *
+      Real.rpow 3 (s2.val * p.exponent.toReal * (j : ℝ)) *
         descendantsAverage Q j (fun R =>
           Real.rpow
             ((MeasureTheory.eLpNorm
               (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
               (normalizedCubeMeasure R)).toReal)
             p.exponent.toReal) ≤
-      Real.rpow 3 (s2.1 * p.exponent.toReal * (Q.scale : ℝ)) *
+      Real.rpow 3 (s2.val * p.exponent.toReal * (Q.scale : ℝ)) *
         (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal := by
   let r : ℝ := p.exponent.toReal
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
   let w : ℕ → ℝ≥0∞ := fun j => ENNReal.ofReal
-    (Real.rpow 3 (-(s2.1 * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) )
+    (Real.rpow 3 (-(s2.val * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) )
   let A : ℕ → ℝ≥0∞ := fun j => cubeEuclideanPositiveBesovDisjointDepthPower Q p g j
   have hsum : ∑ j ∈ Finset.range (N + 1), w j * A j ≤ E := by
     dsimp [E, w, A, cubeEuclideanPositiveBesovDisjointPowerEnergy]
@@ -599,18 +599,18 @@ private theorem finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
     apply lt_of_le_of_lt (Finset.single_le_sum (fun _ _ => bot_le) hj)
     exact hsum_fin
   rw [ENNReal.toReal_sum hterm_top] at hreal
-  have hweight_nonneg : 0 ≤ Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) :=
+  have hweight_nonneg : 0 ≤ Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hconvert :
       (∑ j ∈ Finset.range (N + 1),
-        Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+        Real.rpow 3 (s2.val * r * (j : ℝ)) *
           descendantsAverage Q j (fun R =>
             Real.rpow
               ((MeasureTheory.eLpNorm
                 (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
                 (normalizedCubeMeasure R)).toReal)
               r)) =
-        Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) *
+        Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) *
           (∑ j ∈ Finset.range (N + 1), (w j * A j).toReal) := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -620,16 +620,16 @@ private theorem finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
     rw [ENNReal.toReal_ofReal (Real.rpow_nonneg (by norm_num) _)]
     have h3 : 0 < (3 : ℝ) := by norm_num
     have hscale :
-        Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) *
-          Real.rpow 3 (-(s2.1 * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) =
-        Real.rpow 3 (s2.1 * r * (j : ℝ)) := by
+        Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) *
+          Real.rpow 3 (-(s2.val * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) =
+        Real.rpow 3 (s2.val * r * (j : ℝ)) := by
       calc
-        Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) *
-            Real.rpow 3 (-(s2.1 * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) =
-          Real.rpow 3 (s2.1 * r * (Q.scale : ℝ) +
-            -(s2.1 * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) :=
+        Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) *
+            Real.rpow 3 (-(s2.val * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) =
+          Real.rpow 3 (s2.val * r * (Q.scale : ℝ) +
+            -(s2.val * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) :=
           (Real.rpow_add h3 _ _).symm
-        _ = Real.rpow 3 (s2.1 * r * (j : ℝ)) := by
+        _ = Real.rpow 3 (s2.val * r * (j : ℝ)) := by
           congr 1
           push_cast
           ring
@@ -639,14 +639,14 @@ private theorem finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
           (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
           (normalizedCubeMeasure R)).toReal)
         r)
-    let v : ℝ := Real.rpow 3 (-(s2.1 * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ)))
-    have hscale' : Real.rpow 3 (s2.1 * r * (j : ℝ)) * B =
-        Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) *
+    let v : ℝ := Real.rpow 3 (-(s2.val * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ)))
+    have hscale' : Real.rpow 3 (s2.val * r * (j : ℝ)) * B =
+        Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) *
           (v * B) := by
       dsimp [v]
-      change Real.rpow 3 (s2.1 * r * (j : ℝ)) * B =
-        Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) *
-          (Real.rpow 3 (-(s2.1 * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) * B)
+      change Real.rpow 3 (s2.val * r * (j : ℝ)) * B =
+        Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) *
+          (Real.rpow 3 (-(s2.val * r * ((Q.scale - (j : ℤ) : ℤ) : ℝ))) * B)
       rw [← hscale]
       ring
     simpa [B, v, r, Real.rpow_eq_pow] using hscale'
@@ -781,9 +781,9 @@ private theorem cubeBesovPositiveVectorDepthSeminorm_rpow_le_eLpNorm
     (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q)) :
-    Real.rpow (cubeBesovPositiveVectorDepthSeminorm Q s.1 g j)
+    Real.rpow (cubeBesovPositiveVectorDepthSeminorm Q s.val g j)
         p.exponent.toReal ≤
-      Real.rpow 3 (s.1 * p.exponent.toReal * (j : ℝ)) *
+      Real.rpow 3 (s.val * p.exponent.toReal * (j : ℝ)) *
         descendantsAverage Q j (fun R =>
           Real.rpow
             ((MeasureTheory.eLpNorm
@@ -794,28 +794,28 @@ private theorem cubeBesovPositiveVectorDepthSeminorm_rpow_le_eLpNorm
   let A : ℝ := cubeBesovPositiveVectorDepthAverage Q g j
   have hA : 0 ≤ A := cubeBesovPositiveVectorDepthAverage_nonneg Q g j
   have hthree : 0 ≤ (3 : ℝ) := by norm_num
-  have hscale_nonneg : 0 ≤ Real.rpow 3 (s.1 * (j : ℝ)) :=
+  have hscale_nonneg : 0 ≤ Real.rpow 3 (s.val * (j : ℝ)) :=
     Real.rpow_nonneg hthree _
   have hdepth :=
     cubeBesovPositiveVectorDepthAverage_rpow_le_descendantsAverage_eLpNorm_of_memLp
       Q j p hp g hg
-  change Real.rpow (Real.rpow 3 (s.1 * (j : ℝ)) * Real.sqrt A) r ≤ _
+  change Real.rpow (Real.rpow 3 (s.val * (j : ℝ)) * Real.sqrt A) r ≤ _
   have hscale :
-      Real.rpow (Real.rpow 3 (s.1 * (j : ℝ))) r =
-        Real.rpow 3 (s.1 * r * (j : ℝ)) := by
+      Real.rpow (Real.rpow 3 (s.val * (j : ℝ))) r =
+        Real.rpow 3 (s.val * r * (j : ℝ)) := by
     calc
-      Real.rpow (Real.rpow 3 (s.1 * (j : ℝ))) r =
-          Real.rpow 3 ((s.1 * (j : ℝ)) * r) :=
+      Real.rpow (Real.rpow 3 (s.val * (j : ℝ))) r =
+          Real.rpow 3 ((s.val * (j : ℝ)) * r) :=
         (Real.rpow_mul hthree _ _).symm
-      _ = Real.rpow 3 (s.1 * r * (j : ℝ)) := by
+      _ = Real.rpow 3 (s.val * r * (j : ℝ)) := by
         congr 1
         ring
   calc
-    Real.rpow (Real.rpow 3 (s.1 * (j : ℝ)) * Real.sqrt A) r =
-        Real.rpow (Real.rpow 3 (s.1 * (j : ℝ))) r *
+    Real.rpow (Real.rpow 3 (s.val * (j : ℝ)) * Real.sqrt A) r =
+        Real.rpow (Real.rpow 3 (s.val * (j : ℝ))) r *
           Real.rpow (Real.sqrt A) r := by
             exact Real.mul_rpow hscale_nonneg (Real.sqrt_nonneg _)
-    _ = Real.rpow 3 (s.1 * r * (j : ℝ)) * Real.rpow A (r / 2) := by
+    _ = Real.rpow 3 (s.val * r * (j : ℝ)) * Real.rpow A (r / 2) := by
           rw [hscale, Real.sqrt_eq_rpow]
           congr 1
           calc
@@ -825,7 +825,7 @@ private theorem cubeBesovPositiveVectorDepthSeminorm_rpow_le_eLpNorm
             _ = Real.rpow A (r / 2) := by
               congr 1
               ring
-    _ ≤ Real.rpow 3 (s.1 * r * (j : ℝ)) *
+    _ ≤ Real.rpow 3 (s.val * r * (j : ℝ)) *
         descendantsAverage Q j (fun R =>
           Real.rpow
             ((MeasureTheory.eLpNorm
@@ -844,10 +844,10 @@ private theorem cubeBesovPositiveVectorDepthSeminorm_sq_le_weighted_eLpNorm
     (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q)) :
-    (cubeBesovPositiveVectorDepthSeminorm Q s.1 g j) ^ 2 ≤
-      (Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ)) *
+    (cubeBesovPositiveVectorDepthSeminorm Q s.val g j) ^ 2 ≤
+      (Real.rpow 3 (-(s2.val - s.val) * (j : ℝ)) *
         Real.rpow
-          (Real.rpow 3 (s2.1 * p.exponent.toReal * (j : ℝ)) *
+          (Real.rpow 3 (s2.val * p.exponent.toReal * (j : ℝ)) *
             descendantsAverage Q j (fun R =>
               Real.rpow
                 ((MeasureTheory.eLpNorm
@@ -862,8 +862,8 @@ private theorem cubeBesovPositiveVectorDepthSeminorm_sq_le_weighted_eLpNorm
         (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
         (normalizedCubeMeasure R)).toReal)
       p.exponent.toReal)
-  let w : ℝ := Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))
-  let E : ℝ := Real.rpow 3 (s2.1 * r * (j : ℝ)) * A
+  let w : ℝ := Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))
+  let E : ℝ := Real.rpow 3 (s2.val * r * (j : ℝ)) * A
   have hr : 0 < r := finiteLpExponent_toReal_pos p
   have hthree : 0 < (3 : ℝ) := by norm_num
   have hw : 0 ≤ w := Real.rpow_nonneg hthree.le _
@@ -875,32 +875,32 @@ private theorem cubeBesovPositiveVectorDepthSeminorm_sq_le_weighted_eLpNorm
   have hdepth := cubeBesovPositiveVectorDepthSeminorm_rpow_le_eLpNorm
     Q s j p hp g hg
   have hfactor :
-      Real.rpow 3 (s.1 * r * (j : ℝ)) * A = Real.rpow w r * E := by
+      Real.rpow 3 (s.val * r * (j : ℝ)) * A = Real.rpow w r * E := by
     dsimp [w, E]
     have hsum :
-        Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ) * r) *
-            Real.rpow 3 (s2.1 * r * (j : ℝ)) =
-          Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ) * r +
-            s2.1 * r * (j : ℝ)) :=
+        Real.rpow 3 (-(s2.val - s.val) * (j : ℝ) * r) *
+            Real.rpow 3 (s2.val * r * (j : ℝ)) =
+          Real.rpow 3 (-(s2.val - s.val) * (j : ℝ) * r +
+            s2.val * r * (j : ℝ)) :=
       (Real.rpow_add hthree _ _).symm
     have hpoww :
-        Real.rpow (Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) r =
-          Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ) * r) :=
+        Real.rpow (Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) r =
+          Real.rpow 3 (-(s2.val - s.val) * (j : ℝ) * r) :=
       (Real.rpow_mul hthree.le _ _).symm
     calc
-      Real.rpow 3 (s.1 * r * (j : ℝ)) * A =
-          (Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ) * r) *
-            Real.rpow 3 (s2.1 * r * (j : ℝ))) * A := by
+      Real.rpow 3 (s.val * r * (j : ℝ)) * A =
+          (Real.rpow 3 (-(s2.val - s.val) * (j : ℝ) * r) *
+            Real.rpow 3 (s2.val * r * (j : ℝ))) * A := by
               rw [hsum]
               congr 1
               ring_nf
-      _ = Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ) * r) *
-          (Real.rpow 3 (s2.1 * r * (j : ℝ)) * A) := by ring
-      _ = Real.rpow (Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) r *
-          (Real.rpow 3 (s2.1 * r * (j : ℝ)) * A) := by
+      _ = Real.rpow 3 (-(s2.val - s.val) * (j : ℝ) * r) *
+          (Real.rpow 3 (s2.val * r * (j : ℝ)) * A) := by ring
+      _ = Real.rpow (Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) r *
+          (Real.rpow 3 (s2.val * r * (j : ℝ)) * A) := by
             rw [hpoww]
   apply sq_le_weighted_rpow_of_rpow_le
-    (cubeBesovPositiveVectorDepthSeminorm_nonneg Q s.1 g j) hw hE hr
+    (cubeBesovPositiveVectorDepthSeminorm_nonneg Q s.val g j) hw hE hr
   rw [← hfactor]
   simpa [r] using! hdepth
 
@@ -913,11 +913,11 @@ private theorem cubeBesovPositiveVectorPartialSeminormTwo_rpow_le_weighted_eLpNo
     (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q)) :
-    Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g)
+    Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g)
         p.exponent.toReal ≤
       ((∑ j ∈ Finset.range (N + 1),
           (Real.rpow
-            (Real.rpow 3 (s2.1 * p.exponent.toReal * (j : ℝ)) *
+            (Real.rpow 3 (s2.val * p.exponent.toReal * (j : ℝ)) *
               descendantsAverage Q j (fun R =>
                 Real.rpow
                   ((MeasureTheory.eLpNorm
@@ -927,16 +927,16 @@ private theorem cubeBesovPositiveVectorPartialSeminormTwo_rpow_le_weighted_eLpNo
             (1 / p.exponent.toReal) ^ 2) ^
               (p.exponent.toReal / 2)) ^ (1 / (p.exponent.toReal / 2)) *
         (∑ j ∈ Finset.range (N + 1),
-          ((Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) ^ 2) ^
+          ((Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) ^ 2) ^
             (p.exponent.toReal / (p.exponent.toReal - 2))) ^
           (1 / (p.exponent.toReal / (p.exponent.toReal - 2)))) ^
         (p.exponent.toReal / 2) := by
   let r : ℝ := p.exponent.toReal
-  let D : ℕ → ℝ := fun j => cubeBesovPositiveVectorDepthSeminorm Q s.1 g j
-  let w : ℕ → ℝ := fun j => Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))
+  let D : ℕ → ℝ := fun j => cubeBesovPositiveVectorDepthSeminorm Q s.val g j
+  let w : ℕ → ℝ := fun j => Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))
   let a : ℕ → ℝ := fun j =>
     Real.rpow
-      (Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+      (Real.rpow 3 (s2.val * r * (j : ℝ)) *
         descendantsAverage Q j (fun R =>
           Real.rpow
             ((MeasureTheory.eLpNorm
@@ -951,23 +951,23 @@ private theorem cubeBesovPositiveVectorPartialSeminormTwo_rpow_le_weighted_eLpNo
     intro j _
     exact cubeBesovPositiveVectorDepthSeminorm_sq_le_weighted_eLpNorm
       Q s s2 j p hp.le g hg
-  have hpartial_nonneg : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g :=
-    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.1 N g
+  have hpartial_nonneg : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g :=
+    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.val N g
   have hpower :
-      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) r =
+      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) r =
         Real.rpow
-          ((cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) ^ 2) (r / 2) := by
+          ((cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) ^ 2) (r / 2) := by
     calc
-      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) r =
-          Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g)
+      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) r =
+          Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g)
             (2 * (r / 2)) := by
               congr 1
               ring
       _ = Real.rpow
-          (Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) 2)
+          (Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) 2)
           (r / 2) := Real.rpow_mul hpartial_nonneg _ _
       _ = Real.rpow
-          ((cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) ^ 2) (r / 2) := by
+          ((cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) ^ 2) (r / 2) := by
             congr 1
             exact Real.rpow_natCast _ 2
   rw [hpower, sq_cubeBesovPositiveVectorPartialSeminormTwo]
@@ -979,14 +979,14 @@ private theorem cubeBesovPositiveVectorPartialSeminormTwo_rpow_le_weighted_eLpNo
 /-- The endpoint `p = 2` finite partial estimate.  No Hölder tail is needed:
 the larger fractional order controls each square-sum depth directly. -/
 private theorem cubeBesovPositiveVectorPartialSeminormTwo_sq_le_eLpNorm_of_toReal_eq_two
-    {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder) (hs : s.1 ≤ s2.1)
+    {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder) (hs : s.val ≤ s2.val)
     (N : ℕ) (p : FiniteLpExponent) (hp2 : p.exponent.toReal = 2)
     (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q)) :
-    (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) ^ 2 ≤
+    (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) ^ 2 ≤
       ∑ j ∈ Finset.range (N + 1),
-        Real.rpow 3 (s2.1 * 2 * (j : ℝ)) *
+        Real.rpow 3 (s2.val * 2 * (j : ℝ)) *
           descendantsAverage Q j (fun R =>
             Real.rpow
               ((MeasureTheory.eLpNorm
@@ -1007,12 +1007,12 @@ private theorem cubeBesovPositiveVectorPartialSeminormTwo_sq_le_eLpNorm_of_toRea
           (normalizedCubeMeasure R)).toReal)
         2) :=
     descendantsAverage_nonneg Q j _ fun R _ => Real.rpow_nonneg ENNReal.toReal_nonneg _
-  have hweight : Real.rpow 3 (s.1 * 2 * (j : ℝ)) ≤
-      Real.rpow 3 (s2.1 * 2 * (j : ℝ)) := by
+  have hweight : Real.rpow 3 (s.val * 2 * (j : ℝ)) ≤
+      Real.rpow 3 (s2.val * 2 * (j : ℝ)) := by
     apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
     gcongr
-  have hdepth' : (cubeBesovPositiveVectorDepthSeminorm Q s.1 g j) ^ 2 ≤
-      Real.rpow 3 (s.1 * 2 * (j : ℝ)) *
+  have hdepth' : (cubeBesovPositiveVectorDepthSeminorm Q s.val g j) ^ 2 ≤
+      Real.rpow 3 (s.val * 2 * (j : ℝ)) *
         descendantsAverage Q j (fun R =>
           Real.rpow
             ((MeasureTheory.eLpNorm
@@ -1031,10 +1031,10 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
     (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q)) :
-    Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g)
+    Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g)
         p.exponent.toReal ≤
       (∑ j ∈ Finset.range (N + 1),
-        Real.rpow 3 (s2.1 * p.exponent.toReal * (j : ℝ)) *
+        Real.rpow 3 (s2.val * p.exponent.toReal * (j : ℝ)) *
           descendantsAverage Q j (fun R =>
             Real.rpow
               ((MeasureTheory.eLpNorm
@@ -1043,12 +1043,12 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
               p.exponent.toReal)) *
       Real.rpow
         (∑ j ∈ Finset.range (N + 1),
-          ((Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) ^ 2) ^
+          ((Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) ^ 2) ^
             (p.exponent.toReal / (p.exponent.toReal - 2)))
         ((p.exponent.toReal - 2) / 2) := by
   let r : ℝ := p.exponent.toReal
   let A : ℝ := ∑ j ∈ Finset.range (N + 1),
-    Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+    Real.rpow 3 (s2.val * r * (j : ℝ)) *
       descendantsAverage Q j (fun R =>
         Real.rpow
           ((MeasureTheory.eLpNorm
@@ -1056,7 +1056,7 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
             (normalizedCubeMeasure R)).toReal)
           r)
   let T : ℝ := ∑ j ∈ Finset.range (N + 1),
-    ((Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) ^ 2) ^ (r / (r - 2))
+    ((Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) ^ 2) ^ (r / (r - 2))
   have hr : 2 < r := by
     dsimp [r]
     exact (ENNReal.toReal_lt_toReal ENNReal.ofNat_ne_top p.lt_top.ne).2 hp
@@ -1075,7 +1075,7 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
   have hfirst :
       (∑ j ∈ Finset.range (N + 1),
         (Real.rpow
-          (Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+          (Real.rpow 3 (s2.val * r * (j : ℝ)) *
             descendantsAverage Q j (fun R =>
               Real.rpow
                 ((MeasureTheory.eLpNorm
@@ -1085,7 +1085,7 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
           (1 / r) ^ 2) ^ (r / 2)) = A := by
     apply Finset.sum_congr rfl
     intro j _
-    let x : ℝ := Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+    let x : ℝ := Real.rpow 3 (s2.val * r * (j : ℝ)) *
       descendantsAverage Q j (fun R =>
         Real.rpow
           ((MeasureTheory.eLpNorm
@@ -1111,7 +1111,7 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
   rw [show
       ((∑ j ∈ Finset.range (N + 1),
           (Real.rpow
-            (Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+            (Real.rpow 3 (s2.val * r * (j : ℝ)) *
               descendantsAverage Q j (fun R =>
                 Real.rpow
                   ((MeasureTheory.eLpNorm
@@ -1120,7 +1120,7 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
                   r))
             (1 / r) ^ 2) ^ (r / 2)) ^ (1 / (r / 2)) *
         (∑ j ∈ Finset.range (N + 1),
-          ((Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) ^ 2) ^
+          ((Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) ^ 2) ^
             (r / (r - 2))) ^ (1 / (r / (r - 2)))) ^ (r / 2) =
         A * Real.rpow T ((r - 2) / 2) by
       rw [hfirst]
@@ -1147,19 +1147,19 @@ private theorem partial_rpow_le_weighted_energy_mul_holder_tail
 /-- Strict finite-`p` partial bridge in real form. -/
 private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_root_of_two_lt
     {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (N : ℕ) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (N : ℕ) (p : FiniteLpExponent)
     (hp : (2 : ℝ≥0∞) < p.exponent) (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q))
     (hfin : cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g < ∞) :
-    cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g ≤
-      (5 * (s2.1 - s.1)⁻¹) * Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g ≤
+      (5 * (s2.val - s.val)⁻¹) * Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
         Real.rpow (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal
           (p.exponent.toReal)⁻¹ := by
   let r : ℝ := p.exponent.toReal
-  let delta : ℝ := s2.1 - s.1
+  let delta : ℝ := s2.val - s.val
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
-  let S : ℝ := Real.rpow 3 (s2.1 * (Q.scale : ℝ))
+  let S : ℝ := Real.rpow 3 (s2.val * (Q.scale : ℝ))
   let C : ℝ := 5 * delta⁻¹
   let U : ℝ := E.toReal
   have hr : 2 < r := by
@@ -1169,38 +1169,38 @@ private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_root_of_two_l
   have hdelta : 0 < delta := by dsimp [delta]; linarith
   have hdelta_le : delta ≤ 1 := by
     dsimp [delta]
-    linarith [s2.2.2, s.2.1]
+    linarith [s2.property.2, s.property.1]
   have hC_nonneg : 0 ≤ C := by
     dsimp [C]
     positivity
   have hS_nonneg : 0 ≤ S := Real.rpow_nonneg (by norm_num) _
   have hU_nonneg : 0 ≤ U := ENNReal.toReal_nonneg
-  have hP_nonneg : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g :=
-    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.1 N g
+  have hP_nonneg : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g :=
+    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.val N g
   have hA := finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
     Q s2 N p g hg hfin
   have hT := finite_holder_weight_rpow_le_five_mul_inv hdelta hdelta_le hr N
   have hpartial := partial_rpow_le_weighted_energy_mul_holder_tail
     Q s s2 N p hp g hg
   have hpower :
-      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) r ≤
+      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) r ≤
         Real.rpow (C * S * Real.rpow U r⁻¹) r := by
     have hA' :
         ∑ j ∈ Finset.range (N + 1),
-          Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+          Real.rpow 3 (s2.val * r * (j : ℝ)) *
             descendantsAverage Q j (fun R =>
               Real.rpow
                 ((MeasureTheory.eLpNorm
                   (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
                   (normalizedCubeMeasure R)).toReal)
                 r) ≤ S ^ r * U := by
-      rw [show S ^ r = Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) by
+      rw [show S ^ r = Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) by
         dsimp [S]
         calc
-          (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ r =
-              Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * r) :=
+          (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ r =
+              Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * r) :=
             (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _).symm
-          _ = Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) := by
+          _ = Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) := by
             congr 1
             ring]
       simpa [U, E, r] using hA
@@ -1242,9 +1242,9 @@ private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_root_of_two_l
       (mul_nonneg (Real.rpow_nonneg hS_nonneg _) hU_nonneg)
     have hcpow : 0 ≤ C ^ r := Real.rpow_nonneg hC_nonneg _
     calc
-      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) r ≤
+      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) r ≤
           (∑ j ∈ Finset.range (N + 1),
-            Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+            Real.rpow 3 (s2.val * r * (j : ℝ)) *
               descendantsAverage Q j (fun R =>
                 Real.rpow
                   ((MeasureTheory.eLpNorm
@@ -1253,7 +1253,7 @@ private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_root_of_two_l
                   r)) *
             Real.rpow
               (∑ j ∈ Finset.range (N + 1),
-                ((Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) ^ 2) ^
+                ((Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) ^ 2) ^
                   (r / (r - 2)))
               ((r - 2) / 2) := by
               simpa [r, delta] using hpartial
@@ -1286,23 +1286,23 @@ private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_root_of_two_l
 before the public finite-exponent notation is restored. -/
 private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_sqrt_of_toReal_eq_two
     {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (N : ℕ) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (N : ℕ) (p : FiniteLpExponent)
     (hp2 : p.exponent.toReal = 2) (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q))
     (hfin : cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g < ∞) :
-    cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g ≤
-      (5 * (s2.1 - s.1)⁻¹) * Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g ≤
+      (5 * (s2.val - s.val)⁻¹) * Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
         Real.sqrt (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal := by
-  let delta : ℝ := s2.1 - s.1
+  let delta : ℝ := s2.val - s.val
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
-  let S : ℝ := Real.rpow 3 (s2.1 * (Q.scale : ℝ))
+  let S : ℝ := Real.rpow 3 (s2.val * (Q.scale : ℝ))
   let C : ℝ := 5 * delta⁻¹
   let U : ℝ := E.toReal
   have hdelta : 0 < delta := by dsimp [delta]; linarith
   have hdelta_le : delta ≤ 1 := by
     dsimp [delta]
-    linarith [s2.2.2, s.2.1]
+    linarith [s2.property.2, s.property.1]
   have hC_nonneg : 0 ≤ C := by dsimp [C]; positivity
   have hC_one : 1 ≤ C := by
     have hinv : 1 ≤ delta⁻¹ := (one_le_inv₀ hdelta).2 hdelta_le
@@ -1310,36 +1310,36 @@ private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_sqrt_of_toRea
     nlinarith
   have hS_nonneg : 0 ≤ S := Real.rpow_nonneg (by norm_num) _
   have hU_nonneg : 0 ≤ U := ENNReal.toReal_nonneg
-  have hP_nonneg : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g :=
-    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.1 N g
+  have hP_nonneg : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g :=
+    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.val N g
   have hbase := cubeBesovPositiveVectorPartialSeminormTwo_sq_le_eLpNorm_of_toReal_eq_two
     Q s s2 hss2.le N p hp2 g hg
   have henergy := finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
     Q s2 N p g hg hfin
-  have hbase' : (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) ^ 2 ≤ S ^ 2 * U := by
+  have hbase' : (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) ^ 2 ≤ S ^ 2 * U := by
     calc
-      (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) ^ 2 ≤
+      (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) ^ 2 ≤
           ∑ j ∈ Finset.range (N + 1),
-            Real.rpow 3 (s2.1 * 2 * (j : ℝ)) *
+            Real.rpow 3 (s2.val * 2 * (j : ℝ)) *
               descendantsAverage Q j (fun R =>
                 Real.rpow
                   ((MeasureTheory.eLpNorm
                     (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
                     (normalizedCubeMeasure R)).toReal)
                   2) := hbase
-      _ ≤ Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ)) * E.toReal := by
+      _ ≤ Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ)) * E.toReal := by
         simpa [hp2] using henergy
       _ = S ^ 2 * U := by
         dsimp [S, U]
         apply congrArg (fun x : ℝ => x * E.toReal)
         calc
-          Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ)) =
-              Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * 2) := by
+          Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ)) =
+              Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * 2) := by
             congr 1
             ring
-          _ = Real.rpow (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) 2 :=
+          _ = Real.rpow (Real.rpow 3 (s2.val * (Q.scale : ℝ))) 2 :=
             Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _
-          _ = (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ 2 := by
+          _ = (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ 2 := by
             exact Real.rpow_natCast _ 2
   have hC_sq : 1 ≤ C ^ 2 := by nlinarith [sq_nonneg (C - 1)]
   have hSU_nonneg : 0 ≤ S ^ 2 * U := mul_nonneg (sq_nonneg S) hU_nonneg
@@ -1349,7 +1349,7 @@ private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_sqrt_of_toRea
     mul_nonneg (mul_nonneg hC_nonneg hS_nonneg) (Real.sqrt_nonneg _)
   apply (sq_le_sq₀ hP_nonneg hB_nonneg).mp
   calc
-    (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) ^ 2 ≤ S ^ 2 * U := hbase'
+    (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) ^ 2 ≤ S ^ 2 * U := hbase'
     _ ≤ C ^ 2 * (S ^ 2 * U) := hmiddle
     _ = (C * S * Real.sqrt U) ^ 2 := by
       rw [mul_pow, mul_pow, Real.sq_sqrt hU_nonneg]
@@ -1358,13 +1358,13 @@ private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_sqrt_of_toRea
 /-- Uniform finite-partial bridge, including the `p = 2` endpoint. -/
 private theorem partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_root
     {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (N : ℕ) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (N : ℕ) (p : FiniteLpExponent)
     (hp : (2 : ℝ≥0∞) ≤ p.exponent) (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q))
     (hfin : cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g < ∞) :
-    cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g ≤
-      (5 * (s2.1 - s.1)⁻¹) * Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g ≤
+      (5 * (s2.val - s.val)⁻¹) * Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
         Real.rpow (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal
           (p.exponent.toReal)⁻¹ := by
   have hr : (2 : ℝ) ≤ p.exponent.toReal :=
@@ -1387,52 +1387,52 @@ summability premise is exposed: the infinite-energy case is discharged in
 `ENNReal`, and the finite case uses uniform finite partial bounds. -/
 theorem cubeBesovPositiveVectorSeminormTwo_le_five_mul_gap_inv_mul_scale_mul_disjointRoot
     {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (p : FiniteLpExponent)
     (hp : (2 : ℝ≥0∞) ≤ p.exponent) (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q)) :
-    ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g) ≤
-      (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
-        ENNReal.ofReal (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) *
+    ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g) ≤
+      (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.val - s.val)⁻¹) *
+        ENNReal.ofReal (Real.rpow 3 (s2.val * (Q.scale : ℝ))) *
         (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g) ^
           (p.exponent.toReal)⁻¹ := by
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
   let r : ℝ := p.exponent.toReal
-  have hdelta : 0 < s2.1 - s.1 := by linarith
+  have hdelta : 0 < s2.val - s.val := by linarith
   have hr : 0 < r := finiteLpExponent_toReal_pos p
   by_cases hfin : E < ∞
-  · have hreal : cubeBesovPositiveVectorSeminormTwo Q s.1 g ≤
-        (5 * (s2.1 - s.1)⁻¹) * Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+  · have hreal : cubeBesovPositiveVectorSeminormTwo Q s.val g ≤
+        (5 * (s2.val - s.val)⁻¹) * Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
           Real.rpow E.toReal r⁻¹ := by
-      apply cubeBesovPositiveVectorSeminormTwo_le_of_partialBound Q s.1 g
+      apply cubeBesovPositiveVectorSeminormTwo_le_of_partialBound Q s.val g
       intro N
       exact partial_le_five_mul_gap_inv_mul_scale_mul_disjoint_root
         Q s s2 hss2 N p hp g hg (by simpa [E] using hfin)
-    change ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g) ≤
-      (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
-        ENNReal.ofReal (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) * E ^ r⁻¹
+    change ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g) ≤
+      (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.val - s.val)⁻¹) *
+        ENNReal.ofReal (Real.rpow 3 (s2.val * (Q.scale : ℝ))) * E ^ r⁻¹
     rw [← ENNReal.ofReal_toReal hfin.ne,
       ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg (inv_nonneg.mpr hr.le)]
     rw [show (5 : ℝ≥0∞) = ENNReal.ofReal 5 by norm_num,
       ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 5),
       ← ENNReal.ofReal_mul (by positivity)]
-    have hfrontreal : 0 ≤ 5 * (s2.1 - s.1)⁻¹ *
-        Real.rpow 3 (s2.1 * (Q.scale : ℝ)) :=
+    have hfrontreal : 0 ≤ 5 * (s2.val - s.val)⁻¹ *
+        Real.rpow 3 (s2.val * (Q.scale : ℝ)) :=
       mul_nonneg (mul_nonneg (by norm_num) (inv_nonneg.mpr hdelta.le))
         (Real.rpow_nonneg (by norm_num) _)
     rw [← ENNReal.ofReal_mul hfrontreal]
     exact ENNReal.ofReal_le_ofReal hreal
   · have htop : E = ∞ := top_unique (not_lt.mp hfin)
-    have hfront : (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
-        ENNReal.ofReal (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ≠ 0 := by
-      have hinv : 0 < (s2.1 - s.1)⁻¹ := inv_pos.mpr hdelta
-      have hscale : 0 < Real.rpow 3 (s2.1 * (Q.scale : ℝ)) :=
+    have hfront : (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.val - s.val)⁻¹) *
+        ENNReal.ofReal (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ≠ 0 := by
+      have hinv : 0 < (s2.val - s.val)⁻¹ := inv_pos.mpr hdelta
+      have hscale : 0 < Real.rpow 3 (s2.val * (Q.scale : ℝ)) :=
         Real.rpow_pos_of_pos (by norm_num) _
       positivity
     calc
-      ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g) ≤ ∞ := le_top
-      _ = (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
-          ENNReal.ofReal (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) *
+      ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g) ≤ ∞ := le_top
+      _ = (5 : ℝ≥0∞) * ENNReal.ofReal ((s2.val - s.val)⁻¹) *
+          ENNReal.ofReal (Real.rpow 3 (s2.val * (Q.scale : ℝ))) *
           (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g) ^ r⁻¹ := by
             rw [← show E = cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g by rfl,
               htop, ENNReal.top_rpow_of_pos (inv_pos.mpr hr), ENNReal.mul_top hfront]
@@ -1443,16 +1443,16 @@ derived from the source-facing full `W^{s₂,p}` hypothesis, rather than being
 silently assumed as a bare `MemLp` consequence. -/
 theorem cubeBesovPositiveVectorPartialSeminormTwo_bddAbove_of_memLp_finiteP
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (p : FiniteLpExponent)
     (hp : (2 : ℝ≥0∞) ≤ p.exponent) (g : Vec d → Vec d)
     (hgFull : MemCubeEuclideanFullWsp Q s2 p g) :
     BddAbove (Set.range fun N : ℕ =>
-      cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) := by
+      cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) := by
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
   have hfin : E < ∞ :=
     disjointPowerEnergy_lt_top_of_memCubeEuclideanFullWsp Q s2 p g hgFull
-  let B : ℝ := (5 * (s2.1 - s.1)⁻¹) *
-    Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+  let B : ℝ := (5 * (s2.val - s.val)⁻¹) *
+    Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
     Real.rpow E.toReal (p.exponent.toReal)⁻¹
   refine ⟨B, ?_⟩
   rintro z ⟨N, rfl⟩
@@ -1470,21 +1470,21 @@ private theorem partial_le_scale_mul_disjoint_root_mul_holderTail_of_two_lt
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q))
     (hfin : cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g < ∞) :
-    cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g ≤
-      Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g ≤
+      Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
         Real.rpow (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal
           (p.exponent.toReal)⁻¹ *
         Real.rpow
           (∑ j ∈ Finset.range (N + 1),
-            ((Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) ^ 2) ^
+            ((Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) ^ 2) ^
               (p.exponent.toReal / (p.exponent.toReal - 2)))
           ((p.exponent.toReal - 2) / (2 * p.exponent.toReal)) := by
   let r : ℝ := p.exponent.toReal
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
-  let S : ℝ := Real.rpow 3 (s2.1 * (Q.scale : ℝ))
+  let S : ℝ := Real.rpow 3 (s2.val * (Q.scale : ℝ))
   let U : ℝ := E.toReal
   let T : ℝ := ∑ j ∈ Finset.range (N + 1),
-    ((Real.rpow 3 (-(s2.1 - s.1) * (j : ℝ))) ^ 2) ^ (r / (r - 2))
+    ((Real.rpow 3 (-(s2.val - s.val) * (j : ℝ))) ^ 2) ^ (r / (r - 2))
   have hr : 2 < r := by
     dsimp [r]
     exact (ENNReal.toReal_lt_toReal ENNReal.ofNat_ne_top p.lt_top.ne).2 hp
@@ -1495,40 +1495,40 @@ private theorem partial_le_scale_mul_disjoint_root_mul_holderTail_of_two_lt
     apply Finset.sum_nonneg
     intro j _
     exact Real.rpow_nonneg (sq_nonneg _) _
-  have hP : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g :=
-    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.1 N g
+  have hP : 0 ≤ cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g :=
+    cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.val N g
   have henergy := finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
     Q s2 N p g hg hfin
   have hpartial := partial_rpow_le_weighted_energy_mul_holder_tail
     Q s s2 N p hp g hg
   have hA :
       ∑ j ∈ Finset.range (N + 1),
-        Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+        Real.rpow 3 (s2.val * r * (j : ℝ)) *
           descendantsAverage Q j (fun R =>
             Real.rpow
               ((MeasureTheory.eLpNorm
                 (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
                 (normalizedCubeMeasure R)).toReal)
               r) ≤ S ^ r * U := by
-    rw [show S ^ r = Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) by
+    rw [show S ^ r = Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) by
       dsimp [S]
       calc
-        (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ r =
-            Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * r) :=
+        (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ r =
+            Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * r) :=
           (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _).symm
-        _ = Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) := by
+        _ = Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) := by
           congr 1
           ring]
     simpa [U, E, r] using henergy
   have hpower :
-      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) r ≤
+      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) r ≤
         Real.rpow (S * Real.rpow U r⁻¹ * Real.rpow T ((r - 2) / (2 * r))) r := by
     have hprod := mul_le_mul hA (le_refl (Real.rpow T ((r - 2) / 2)))
       (Real.rpow_nonneg hT _) (mul_nonneg (Real.rpow_nonneg hS _) hU)
     calc
-      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) r ≤
+      Real.rpow (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) r ≤
           (∑ j ∈ Finset.range (N + 1),
-            Real.rpow 3 (s2.1 * r * (j : ℝ)) *
+            Real.rpow 3 (s2.val * r * (j : ℝ)) *
               descendantsAverage Q j (fun R =>
                 Real.rpow
                   ((MeasureTheory.eLpNorm
@@ -1576,31 +1576,31 @@ outer physical-scale tail, yielding the frozen single inverse-gap loss. -/
 private theorem
   cubeBesovPositiveVectorSeminormTwo_le_scale_mul_disjoint_root_mul_holderTail_of_two_lt
     {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (p : FiniteLpExponent)
     (hp : (2 : ℝ≥0∞) < p.exponent) (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q))
     (hfin : cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g < ∞) :
-    cubeBesovPositiveVectorSeminormTwo Q s.1 g ≤
-      Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    cubeBesovPositiveVectorSeminormTwo Q s.val g ≤
+      Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
         Real.rpow (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal
           (p.exponent.toReal)⁻¹ *
-        Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+        Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
           ((p.exponent.toReal - 2) / (2 * p.exponent.toReal)) := by
   let r : ℝ := p.exponent.toReal
-  let delta : ℝ := s2.1 - s.1
+  let delta : ℝ := s2.val - s.val
   let D : ℝ := (Book.Ch02.geometricDiscount delta 1)⁻¹
   have hdelta : 0 < delta := by dsimp [delta]; linarith
   have hdelta_le : delta ≤ 1 := by
     dsimp [delta]
-    linarith [s2.2.2, s.2.1]
+    linarith [s2.property.2, s.property.1]
   have hr : 2 < r := by
     dsimp [r]
     exact (ENNReal.toReal_lt_toReal ENNReal.ofNat_ne_top p.lt_top.ne).2 hp
   have hrpos : 0 < r := by linarith
   have hgamma : 0 ≤ (r - 2) / (2 * r) :=
     div_nonneg (by linarith) (by positivity)
-  apply cubeBesovPositiveVectorSeminormTwo_le_of_partialBound Q s.1 g
+  apply cubeBesovPositiveVectorSeminormTwo_le_of_partialBound Q s.val g
   intro N
   have hpartial := partial_le_scale_mul_disjoint_root_mul_holderTail_of_two_lt
     Q s s2 N p hp g hg hfin
@@ -1611,25 +1611,25 @@ private theorem
   have htailroot := Real.rpow_le_rpow
     (Finset.sum_nonneg fun _ _ => Real.rpow_nonneg (sq_nonneg _) _) htail hgamma
   calc
-    cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g ≤
-        Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g ≤
+        Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
           Real.rpow (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal r⁻¹ *
           Real.rpow
             (∑ j ∈ Finset.range (N + 1),
               ((Real.rpow 3 (-delta * (j : ℝ))) ^ 2) ^ (r / (r - 2)))
             ((r - 2) / (2 * r)) := by
               simpa [r, delta] using hpartial
-    _ ≤ Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    _ ≤ Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
           Real.rpow (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal r⁻¹ *
           Real.rpow D ((r - 2) / (2 * r)) := by
             apply mul_le_mul_of_nonneg_left ?_
               (mul_nonneg (Real.rpow_nonneg (by norm_num) _)
                 (Real.rpow_nonneg ENNReal.toReal_nonneg _))
             simpa only [Real.rpow_eq_pow] using htailroot
-    _ = Real.rpow 3 (s2.1 * (Q.scale : ℝ)) *
+    _ = Real.rpow 3 (s2.val * (Q.scale : ℝ)) *
           Real.rpow (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal
             (p.exponent.toReal)⁻¹ *
-          Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+          Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
             ((p.exponent.toReal - 2) / (2 * p.exponent.toReal)) := by
               rfl
 
@@ -1682,12 +1682,12 @@ private theorem descendantsENNAverage_disjointPowerEnergy_eq_parentTail
         (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s p g) =
       ∑' n : ℕ,
         ENNReal.ofReal (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - ((j + n : ℕ) : ℤ) : ℤ) : ℝ))))) *
           cubeEuclideanPositiveBesovDisjointDepthPower Q p g (j + n) := by
   let weight : TriadicCube d → ℕ → ℝ≥0∞ := fun R n =>
     ENNReal.ofReal (Real.rpow 3
-      (-(s.1 * p.exponent.toReal * (((R.scale - (n : ℤ) : ℤ) : ℝ)))))
+      (-(s.val * p.exponent.toReal * (((R.scale - (n : ℤ) : ℤ) : ℝ)))))
   rw [show (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s p g) =
       (fun R => ∑' n : ℕ, weight R n *
         cubeEuclideanPositiveBesovDisjointDepthPower R p g n) by
@@ -1743,7 +1743,7 @@ private theorem descendantsENNAverage_disjointPowerEnergy_eq_parentTail
         cubeEuclideanPositiveBesovDisjointDepthPower Q p g (j + n) := by
           rw [descendantsENNAverage_disjointDepthPower_eq_disjointDepthPower_add]
     _ = ENNReal.ofReal (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - ((j + n : ℕ) : ℤ) : ℤ) : ℝ))))) *
           cubeEuclideanPositiveBesovDisjointDepthPower Q p g (j + n) := by
             rfl
@@ -1753,23 +1753,23 @@ the needed local finiteness internally, so this statement exposes no local
 regularity hypothesis to the eventual forcing theorem. -/
 private theorem cubeBesovPositiveVectorSeminormTwo_rpow_le_sharp_local_energy_of_two_lt
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (p : FiniteLpExponent)
     (hp : (2 : ℝ≥0∞) < p.exponent) (g : Vec d → Vec d)
     (hg : MemCubeEuclideanFullWsp Q s2 p g) :
-    (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g)) ^
+    (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g)) ^
         p.exponent.toReal ≤
       (ENNReal.ofReal
-        (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+        (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
           ((p.exponent.toReal - 2) / (2 * p.exponent.toReal))) ^
           p.exponent.toReal) *
         ENNReal.ofReal (Real.rpow 3
-          (s2.1 * p.exponent.toReal * (Q.scale : ℝ))) *
+          (s2.val * p.exponent.toReal * (Q.scale : ℝ))) *
         cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g := by
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
   let r : ℝ := p.exponent.toReal
-  let T : ℝ := Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+  let T : ℝ := Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
     ((r - 2) / (2 * r))
-  let S : ℝ := Real.rpow 3 (s2.1 * (Q.scale : ℝ))
+  let S : ℝ := Real.rpow 3 (s2.val * (Q.scale : ℝ))
   let U : ℝ := E.toReal
   have hr : 0 < r := by
     dsimp [r]
@@ -1783,7 +1783,7 @@ private theorem cubeBesovPositiveVectorSeminormTwo_rpow_le_sharp_local_energy_of
   have hT : 0 ≤ T := Real.rpow_nonneg
     (inv_nonneg.mpr (Book.Ch02.book_geometricDiscount_pos (by linarith)).le) _
   have hreal : Real.rpow (S * Real.rpow U r⁻¹ * T) r =
-      Real.rpow T r * Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) * U := by
+      Real.rpow T r * Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) * U := by
     have hUcalc : Real.rpow (Real.rpow U r⁻¹) r = U := by
       calc
         Real.rpow (Real.rpow U r⁻¹) r = Real.rpow U (r⁻¹ * r) :=
@@ -1792,13 +1792,13 @@ private theorem cubeBesovPositiveVectorSeminormTwo_rpow_le_sharp_local_energy_of
           have hmul : r⁻¹ * r = 1 := inv_mul_cancel₀ hr.ne'
           simp [hmul]
     have hScalc : Real.rpow S r =
-        Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) := by
+        Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) := by
       dsimp [S]
       calc
-        Real.rpow (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) r =
-            Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * r) :=
+        Real.rpow (Real.rpow 3 (s2.val * (Q.scale : ℝ))) r =
+            Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * r) :=
               (Real.rpow_mul (by norm_num) _ _).symm
-        _ = Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) := by
+        _ = Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) := by
               congr 1
               ring
     calc
@@ -1810,61 +1810,61 @@ private theorem cubeBesovPositiveVectorSeminormTwo_rpow_le_sharp_local_energy_of
             exact Real.mul_rpow hS (Real.rpow_nonneg hU _)
       _ = Real.rpow S r * U * Real.rpow T r := by
             rw [hUcalc]
-      _ = Real.rpow T r * Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) * U := by
+      _ = Real.rpow T r * Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) * U := by
             rw [hScalc]
             ring
   have hpower := ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal hB) hr.le
-  change (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g)) ^ r ≤ _
+  change (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g)) ^ r ≤ _
   calc
-    (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g)) ^ r ≤
+    (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g)) ^ r ≤
         (ENNReal.ofReal (S * Real.rpow U r⁻¹ * T)) ^ r := by
           simpa [E, S, T, U, r] using hpower
     _ = ENNReal.ofReal (Real.rpow (S * Real.rpow U r⁻¹ * T) r) :=
       ENNReal.ofReal_rpow_of_nonneg (mul_nonneg (mul_nonneg hS
         (Real.rpow_nonneg hU _)) hT) hr.le
     _ = ENNReal.ofReal (Real.rpow T r *
-          Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) * U) := by rw [hreal]
+          Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) * U) := by rw [hreal]
     _ = (ENNReal.ofReal T ^ r) *
-          ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) * E := by
-      have hX : 0 ≤ Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) :=
+          ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) * E := by
+      have hX : 0 ≤ Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) :=
         Real.rpow_nonneg (by norm_num) _
       have hsplit : ENNReal.ofReal (Real.rpow T r *
-          Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) * U) =
+          Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) * U) =
           ENNReal.ofReal (Real.rpow T r) *
-            ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) *
+            ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) *
               ENNReal.ofReal U := by
         calc
           ENNReal.ofReal (Real.rpow T r *
-              Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) * U) =
+              Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) * U) =
               ENNReal.ofReal
-                ((Real.rpow T r * Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) * U) := by
+                ((Real.rpow T r * Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) * U) := by
                   congr 1
           _ = ENNReal.ofReal (Real.rpow T r *
-                Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) * ENNReal.ofReal U :=
+                Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) * ENNReal.ofReal U :=
               ENNReal.ofReal_mul (mul_nonneg (Real.rpow_nonneg hT _) hX)
           _ = (ENNReal.ofReal (Real.rpow T r) *
-                ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)))) *
+                ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ)))) *
                 ENNReal.ofReal U := by
                   exact congrArg (fun z : ℝ≥0∞ => z * ENNReal.ofReal U)
                     (ENNReal.ofReal_mul (Real.rpow_nonneg hT _))
           _ = ENNReal.ofReal (Real.rpow T r) *
-                ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) *
+                ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) *
                   ENNReal.ofReal U := by ring
       calc
         ENNReal.ofReal (Real.rpow T r *
-            Real.rpow 3 (s2.1 * r * (Q.scale : ℝ)) * U) =
+            Real.rpow 3 (s2.val * r * (Q.scale : ℝ)) * U) =
             ENNReal.ofReal (Real.rpow T r) *
-              ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) *
+              ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) *
                 ENNReal.ofReal U := hsplit
         _ = ENNReal.ofReal T ^ r *
-              ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) *
+              ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) *
                 ENNReal.ofReal U := by
                   exact congrArg (fun z : ℝ≥0∞ =>
-                    z * ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) *
+                    z * ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) *
                       ENNReal.ofReal U)
                     (ENNReal.ofReal_rpow_of_nonneg hT hr.le).symm
         _ = ENNReal.ofReal T ^ r *
-              ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (Q.scale : ℝ))) * E := by
+              ENNReal.ofReal (Real.rpow 3 (s2.val * r * (Q.scale : ℝ))) * E := by
                   rw [← ENNReal.ofReal_toReal hfin.ne]
 
 private theorem descendantsENNAverage_mul_left {d : ℕ}
@@ -1880,30 +1880,30 @@ controlled by the sharp local disjoint energy.  The remaining proof sums this
 inequality and uses the preceding exact flattening identity. -/
 private theorem descendantsAtScale_sharp_local_forcing_power_le_of_two_lt
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
-    (j : ℕ) (s s2 : FractionalOrder) (hss2 : s.1 < s2.1)
+    (j : ℕ) (s s2 : FractionalOrder) (hss2 : s.val < s2.val)
     (p : FiniteLpExponent) (hp : (2 : ℝ≥0∞) < p.exponent)
     (g : Vec d → Vec d) (hg : MemCubeEuclideanFullWsp Q s2 p g) :
     descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
           p.exponent.toReal) ≤
       (ENNReal.ofReal
-        (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+        (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
           ((p.exponent.toReal - 2) / (2 * p.exponent.toReal))) ^
           p.exponent.toReal) *
         ENNReal.ofReal (Real.rpow 3
-          (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+          (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
         descendantsAtScaleENNAverage Q (n - (j : ℤ))
           (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
   have hnj : n - (j : ℤ) ≤ Q.scale := by omega
   have hpoint : ∀ R ∈ descendantsAtScale Q (n - (j : ℤ)),
-      (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+      (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
           p.exponent.toReal ≤
         (ENNReal.ofReal
-          (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+          (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
             ((p.exponent.toReal - 2) / (2 * p.exponent.toReal))) ^
             p.exponent.toReal) *
           ENNReal.ofReal (Real.rpow 3
-            (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+            (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
           cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g := by
     intro R hRmem
     have hgR := MemCubeEuclideanFullWsp.onDescendant hnj hRmem hg
@@ -1915,15 +1915,15 @@ private theorem descendantsAtScale_sharp_local_forcing_power_le_of_two_lt
     descendantsAtScaleENNAverage_eq_descendantsENNAverage Q (n - (j : ℤ)) hnj]
   calc
     descendantsENNAverage Q (Int.toNat (Q.scale - (n - (j : ℤ)))) (fun R =>
-        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
           p.exponent.toReal) ≤
         descendantsENNAverage Q (Int.toNat (Q.scale - (n - (j : ℤ)))) (fun R =>
           (ENNReal.ofReal
-            (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+            (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
               ((p.exponent.toReal - 2) / (2 * p.exponent.toReal))) ^
               p.exponent.toReal) *
             ENNReal.ofReal (Real.rpow 3
-              (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+              (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
             cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
               unfold descendantsENNAverage
               apply mul_le_mul_right
@@ -1933,28 +1933,28 @@ private theorem descendantsAtScale_sharp_local_forcing_power_le_of_two_lt
               rw [descendantsAtScale_eq_descendantsAtDepth Q hnj]
               exact hR
     _ = (ENNReal.ofReal
-          (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+          (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
             ((p.exponent.toReal - 2) / (2 * p.exponent.toReal))) ^
             p.exponent.toReal) *
           ENNReal.ofReal (Real.rpow 3
-            (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+            (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
           descendantsENNAverage Q (Int.toNat (Q.scale - (n - (j : ℤ))) )
             (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
               rw [show (fun R =>
                 (ENNReal.ofReal
-                  (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+                  (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
                     ((p.exponent.toReal - 2) / (2 * p.exponent.toReal))) ^
                     p.exponent.toReal) *
                   ENNReal.ofReal (Real.rpow 3
-                    (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+                    (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
                   cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) =
                 (fun R =>
                   ((ENNReal.ofReal
-                    (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1) 1)⁻¹
+                    (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val) 1)⁻¹
                       ((p.exponent.toReal - 2) / (2 * p.exponent.toReal))) ^
                       p.exponent.toReal) *
                     ENNReal.ofReal (Real.rpow 3
-                      (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)))) *
+                      (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)))) *
                     cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) by
                       funext R
                       ring,
@@ -2000,65 +2000,65 @@ This is kept in power form because it is used only in the final two-level
 forcing aggregation. -/
 private theorem cubeBesovPositiveVectorSeminormTwo_sq_le_scale_sq_mul_disjoint_of_toReal_eq_two
     {d : ℕ} (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (p : FiniteLpExponent)
     (hp2 : p.exponent.toReal = 2) (g : Vec d → Vec d)
     (hg : MeasureTheory.MemLp (fun x => HilbertVec.ofVec (g x)) p.exponent
       (normalizedCubeMeasure Q))
     (hfin : cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g < ∞) :
-    (cubeBesovPositiveVectorSeminormTwo Q s.1 g) ^ 2 ≤
-      (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ 2 *
+    (cubeBesovPositiveVectorSeminormTwo Q s.val g) ^ 2 ≤
+      (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ 2 *
         (cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g).toReal := by
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
-  let S : ℝ := Real.rpow 3 (s2.1 * (Q.scale : ℝ))
+  let S : ℝ := Real.rpow 3 (s2.val * (Q.scale : ℝ))
   have hS_nonneg : 0 ≤ S := Real.rpow_nonneg (by norm_num) _
   have hE_nonneg : 0 ≤ E.toReal := ENNReal.toReal_nonneg
   have hpartial : ∀ N : ℕ,
-      cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g ≤ S * Real.sqrt E.toReal := by
+      cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g ≤ S * Real.sqrt E.toReal := by
     intro N
     have hbase := cubeBesovPositiveVectorPartialSeminormTwo_sq_le_eLpNorm_of_toReal_eq_two
       Q s s2 hss2.le N p hp2 g hg
     have henergy := finite_noteResidualSum_le_scale_mul_disjointPowerEnergy
       Q s2 N p g hg hfin
     apply (sq_le_sq₀
-      (cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.1 N g)
+      (cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.val N g)
       (mul_nonneg hS_nonneg (Real.sqrt_nonneg _))).mp
     calc
-      (cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) ^ 2 ≤
+      (cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) ^ 2 ≤
           ∑ j ∈ Finset.range (N + 1),
-            Real.rpow 3 (s2.1 * 2 * (j : ℝ)) *
+            Real.rpow 3 (s2.val * 2 * (j : ℝ)) *
               descendantsAverage Q j (fun R =>
                 Real.rpow
                   ((MeasureTheory.eLpNorm
                     (fun x => HilbertVec.ofVec (g x - cubeAverageVec R g)) p.exponent
                     (normalizedCubeMeasure R)).toReal) 2) := hbase
-      _ ≤ Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ)) * E.toReal := by
+      _ ≤ Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ)) * E.toReal := by
         simpa [hp2, E] using henergy
       _ = (S * Real.sqrt E.toReal) ^ 2 := by
         dsimp [S]
         rw [mul_pow, Real.sq_sqrt hE_nonneg]
         congr 1
         calc
-          Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ)) =
-              Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * 2) := by congr 1; ring
-          _ = (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ 2 := by
+          Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ)) =
+              Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * 2) := by congr 1; ring
+          _ = (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ 2 := by
             calc
-              Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * 2) =
-                  Real.rpow (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) (2 : ℝ) :=
+              Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * 2) =
+                  Real.rpow (Real.rpow 3 (s2.val * (Q.scale : ℝ))) (2 : ℝ) :=
                 Real.rpow_mul (x := (3 : ℝ)) (by norm_num)
-                  (s2.1 * (Q.scale : ℝ)) (2 : ℝ)
-              _ = (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ (2 : ℕ) :=
+                  (s2.val * (Q.scale : ℝ)) (2 : ℝ)
+              _ = (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ (2 : ℕ) :=
                 Real.rpow_natCast _ 2
-  have hfull := cubeBesovPositiveVectorSeminormTwo_le_of_partialBound Q s.1 g hpartial
+  have hfull := cubeBesovPositiveVectorSeminormTwo_le_of_partialBound Q s.val g hpartial
   have hBdd : BddAbove (Set.range fun N : ℕ =>
-      cubeBesovPositiveVectorPartialSeminormTwo Q s.1 N g) :=
+      cubeBesovPositiveVectorPartialSeminormTwo Q s.val N g) :=
     ⟨S * Real.sqrt E.toReal, by rintro _ ⟨N, rfl⟩; exact hpartial N⟩
-  have hfull_nonneg : 0 ≤ cubeBesovPositiveVectorSeminormTwo Q s.1 g :=
-    (cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.1 0 g).trans
+  have hfull_nonneg : 0 ≤ cubeBesovPositiveVectorSeminormTwo Q s.val g :=
+    (cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.val 0 g).trans
       (by
         unfold cubeBesovPositiveVectorSeminormTwo
         exact le_csSup hBdd ⟨0, rfl⟩)
   calc
-    (cubeBesovPositiveVectorSeminormTwo Q s.1 g) ^ 2 ≤
+    (cubeBesovPositiveVectorSeminormTwo Q s.val g) ^ 2 ≤
         (S * Real.sqrt E.toReal) ^ 2 :=
       (sq_le_sq₀ hfull_nonneg (mul_nonneg hS_nonneg (Real.sqrt_nonneg _))).mpr hfull
     _ = S ^ 2 * E.toReal := by rw [mul_pow, Real.sq_sqrt hE_nonneg]
@@ -2066,13 +2066,13 @@ private theorem cubeBesovPositiveVectorSeminormTwo_sq_le_scale_sq_mul_disjoint_o
 /-- ENNReal power version of the exact Hilbert-endpoint local conversion. -/
 private theorem cubeBesovPositiveVectorSeminormTwo_rpow_le_sharp_local_energy_of_toReal_eq_two
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (s s2 : FractionalOrder)
-    (hss2 : s.1 < s2.1) (p : FiniteLpExponent)
+    (hss2 : s.val < s2.val) (p : FiniteLpExponent)
     (hp2 : p.exponent.toReal = 2) (g : Vec d → Vec d)
     (hg : MemCubeEuclideanFullWsp Q s2 p g) :
-    (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g)) ^
+    (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g)) ^
         p.exponent.toReal ≤
       ENNReal.ofReal (Real.rpow 3
-        (s2.1 * p.exponent.toReal * (Q.scale : ℝ))) *
+        (s2.val * p.exponent.toReal * (Q.scale : ℝ))) *
         cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g := by
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
   have hfin : E < ∞ :=
@@ -2082,61 +2082,61 @@ private theorem cubeBesovPositiveVectorSeminormTwo_rpow_le_sharp_local_energy_of
     simp [hp2]
   have hBdd := cubeBesovPositiveVectorPartialSeminormTwo_bddAbove_of_memLp_finiteP
     Q s s2 hss2 p hpENN g hg
-  have hfull_nonneg : 0 ≤ cubeBesovPositiveVectorSeminormTwo Q s.1 g :=
-    (cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.1 0 g).trans
+  have hfull_nonneg : 0 ≤ cubeBesovPositiveVectorSeminormTwo Q s.val g :=
+    (cubeBesovPositiveVectorPartialSeminormTwo_nonneg Q s.val 0 g).trans
       (by
         unfold cubeBesovPositiveVectorSeminormTwo
         exact le_csSup hBdd ⟨0, rfl⟩)
   have hreal := cubeBesovPositiveVectorSeminormTwo_sq_le_scale_sq_mul_disjoint_of_toReal_eq_two
     Q s s2 hss2 p hp2 g hg.1 (by simp [E, hfin])
   rw [hp2]
-  change (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g)) ^ 2 ≤ _
+  change (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g)) ^ 2 ≤ _
   rw [show (2 : ℝ) = (2 : ℕ) by norm_num, ENNReal.rpow_natCast]
-  change (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.1 g)) ^ 2 ≤
-    ENNReal.ofReal (Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ))) * E
+  change (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo Q s.val g)) ^ 2 ≤
+    ENNReal.ofReal (Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ))) * E
   rw [← ENNReal.ofReal_toReal hfin.ne]
-  have hscale : 0 ≤ Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ)) :=
+  have hscale : 0 ≤ Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   rw [← ENNReal.ofReal_mul hscale]
   rw [← ENNReal.ofReal_pow hfull_nonneg 2]
   apply ENNReal.ofReal_le_ofReal
   calc
-    (cubeBesovPositiveVectorSeminormTwo Q s.1 g) ^ 2 ≤
-        (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ 2 * E.toReal := by
+    (cubeBesovPositiveVectorSeminormTwo Q s.val g) ^ 2 ≤
+        (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ 2 * E.toReal := by
           simpa [E] using hreal
-    _ = Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ)) * E.toReal := by
+    _ = Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ)) * E.toReal := by
       congr 1
       calc
-        (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ 2 =
-            Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * 2) := by
+        (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ 2 =
+            Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * 2) := by
               calc
-                (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) ^ (2 : ℕ) =
-                    Real.rpow (Real.rpow 3 (s2.1 * (Q.scale : ℝ))) (2 : ℝ) :=
+                (Real.rpow 3 (s2.val * (Q.scale : ℝ))) ^ (2 : ℕ) =
+                    Real.rpow (Real.rpow 3 (s2.val * (Q.scale : ℝ))) (2 : ℝ) :=
                   (Real.rpow_natCast _ 2).symm
-                _ = Real.rpow 3 ((s2.1 * (Q.scale : ℝ)) * 2) :=
+                _ = Real.rpow 3 ((s2.val * (Q.scale : ℝ)) * 2) :=
                   (Real.rpow_mul (x := (3 : ℝ)) (by norm_num)
-                    (s2.1 * (Q.scale : ℝ)) (2 : ℝ)).symm
-        _ = Real.rpow 3 (s2.1 * 2 * (Q.scale : ℝ)) := by congr 1; ring
+                    (s2.val * (Q.scale : ℝ)) (2 : ℝ)).symm
+        _ = Real.rpow 3 (s2.val * 2 * (Q.scale : ℝ)) := by congr 1; ring
 
 /-- The endpoint local estimate averaged over one physical outer scale. -/
 private theorem descendantsAtScale_sharp_local_forcing_power_le_of_toReal_eq_two
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
-    (j : ℕ) (s s2 : FractionalOrder) (hss2 : s.1 < s2.1)
+    (j : ℕ) (s s2 : FractionalOrder) (hss2 : s.val < s2.val)
     (p : FiniteLpExponent) (hp2 : p.exponent.toReal = 2)
     (g : Vec d → Vec d) (hg : MemCubeEuclideanFullWsp Q s2 p g) :
     descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
           p.exponent.toReal) ≤
       ENNReal.ofReal (Real.rpow 3
-          (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+          (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
         descendantsAtScaleENNAverage Q (n - (j : ℤ))
           (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
   have hnj : n - (j : ℤ) ≤ Q.scale := by omega
   have hpoint : ∀ R ∈ descendantsAtScale Q (n - (j : ℤ)),
-      (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+      (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
           p.exponent.toReal ≤
         ENNReal.ofReal (Real.rpow 3
-          (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+          (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
           cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g := by
     intro R hRmem
     have hgR := MemCubeEuclideanFullWsp.onDescendant hnj hRmem hg
@@ -2148,11 +2148,11 @@ private theorem descendantsAtScale_sharp_local_forcing_power_le_of_toReal_eq_two
     descendantsAtScaleENNAverage_eq_descendantsENNAverage Q (n - (j : ℤ)) hnj]
   calc
     descendantsENNAverage Q (Int.toNat (Q.scale - (n - (j : ℤ)))) (fun R =>
-        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+        (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
           p.exponent.toReal) ≤
         descendantsENNAverage Q (Int.toNat (Q.scale - (n - (j : ℤ)))) (fun R =>
           ENNReal.ofReal (Real.rpow 3
-            (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+            (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
             cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
               unfold descendantsENNAverage
               apply mul_le_mul_right
@@ -2162,7 +2162,7 @@ private theorem descendantsAtScale_sharp_local_forcing_power_le_of_toReal_eq_two
               rw [descendantsAtScale_eq_descendantsAtDepth Q hnj]
               exact hR
     _ = ENNReal.ofReal (Real.rpow 3
-          (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+          (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
         descendantsENNAverage Q (Int.toNat (Q.scale - (n - (j : ℤ))))
           (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
             rw [descendantsENNAverage_mul_left]
@@ -2274,7 +2274,7 @@ private theorem descendantsAtScale_disjointPowerEnergy_eq_shifted_parentTail
         (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s p g) =
       ∑' l : ℕ,
         ENNReal.ofReal (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - ((Int.toNat (Q.scale - n) + (j + l) : ℕ) : ℤ) : ℤ) : ℝ))))) *
           cubeEuclideanPositiveBesovDisjointDepthPower Q p g
             (Int.toNat (Q.scale - n) + (j + l)) := by
@@ -2375,27 +2375,27 @@ The hypotheses deliberately expose only the internal retained-tail factor
 `A`; the public theorem below supplies it in the strict and endpoint cases. -/
 private theorem localCoarseGrainingForcingLp_le_of_sharp_local
     {d : ℕ} (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
-    (s1 s s2 : FractionalOrder) (hs1s : s1.1 < s.1) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (hs1s : s1.val < s.val) (hss2 : s.val < s2.val)
     (p : FiniteLpExponent) (hp : (2 : ℝ≥0∞) ≤ p.exponent)
     (g : Vec d → Vec d)
     (A : ℝ≥0∞)
     (hlocal : ∀ j : ℕ, descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-          (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^ p.exponent.toReal) ≤
+          (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^ p.exponent.toReal) ≤
         A ^ p.exponent.toReal * ENNReal.ofReal (Real.rpow 3
-            (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+            (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ))
             (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g))
-    (hA : A * ENNReal.ofReal (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1)
+    (hA : A * ENNReal.ofReal (Real.rpow (Book.Ch02.geometricDiscount (s2.val - s.val)
           p.exponent.toReal) (-1 / p.exponent.toReal)) ≤
-        ENNReal.ofReal (5 * (s2.1 - s.1)⁻¹)) :
+        ENNReal.ofReal (5 * (s2.val - s.val)⁻¹)) :
     localCoarseGrainingForcingLp Q n s1 s p g ≤ (5 : ℝ≥0∞) * (3 ^ d : ℝ≥0∞) *
-        ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
-        ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+        ENNReal.ofReal ((s2.val - s.val)⁻¹) *
+        ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
         cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g := by
   let r : ℝ := p.exponent.toReal
-  let delta : ℝ := s2.1 - s.1
-  let beta : ℝ := s2.1 + s.1 - s1.1
-  let S : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ)))
+  let delta : ℝ := s2.val - s.val
+  let beta : ℝ := s2.val + s.val - s1.val
+  let S : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ)))
   let E : ℝ≥0∞ := cubeEuclideanPositiveBesovDisjointPowerEnergy Q s2 p g
   let w : ℕ → ℝ≥0∞ := fun j =>
     ENNReal.ofReal (Real.rpow 3 (-beta * r * (j : ℝ)))
@@ -2409,12 +2409,12 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
     linarith
   have hdelta_le : delta ≤ 1 := by
     dsimp [delta]
-    have hs2_lt : s2.1 < 1 := s2.2.2
-    have hs_nonneg : 0 ≤ s.1 := le_of_lt s.2.1
+    have hs2_lt : s2.val < 1 := s2.property.2
+    have hs_nonneg : 0 ≤ s.val := le_of_lt s.property.1
     linarith
   have hbeta : delta ≤ beta := by
     dsimp [delta, beta]
-    have hspos : 0 < s.1 := s.2.1
+    have hspos : 0 < s.val := s.property.1
     linarith
   have hDpos : 0 < D := by
     dsimp [D]
@@ -2425,25 +2425,25 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
   have htail_root : (∑' j : ℕ, w j) ^ r⁻¹ ≤ ENNReal.ofReal (Real.rpow D (-1 / r)) :=
     forcingGeometricTailRoot_le_discountPower w hr hDpos htail
   have hlocal' : ∀ j : ℕ, descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-          (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^ r) ≤
-        A ^ r * ENNReal.ofReal (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ)))) *
+          (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^ r) ≤
+        A ^ r * ENNReal.ofReal (Real.rpow 3 (s2.val * r * ((n : ℝ) - (j : ℝ)))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ))
             (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
     intro j
     simpa only [r, Int.cast_sub, Int.cast_natCast] using hlocal j
-  have hS : S ^ r = ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (n : ℝ))) := by
+  have hS : S ^ r = ENNReal.ofReal (Real.rpow 3 (s2.val * r * (n : ℝ))) := by
     dsimp [S]
     rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (by norm_num) _) hr.le]
     congr 1
     calc
-      Real.rpow (Real.rpow 3 (s2.1 * (n : ℝ))) r = Real.rpow 3 ((s2.1 * (n : ℝ)) * r) :=
+      Real.rpow (Real.rpow 3 (s2.val * (n : ℝ))) r = Real.rpow 3 ((s2.val * (n : ℝ)) * r) :=
         (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _).symm
-      _ = Real.rpow 3 (s2.1 * r * (n : ℝ)) := by
+      _ = Real.rpow 3 (s2.val * r * (n : ℝ)) := by
         congr 1
         ring
   let h0 : ℕ := Int.toNat (Q.scale - n)
   let G : ℕ → ℝ≥0∞ := fun m =>
-    ENNReal.ofReal (Real.rpow 3 (-(s2.1 * r * (((Q.scale - ((m : ℕ) : ℤ) : ℤ) : ℝ))))) *
+    ENNReal.ofReal (Real.rpow 3 (-(s2.val * r * (((Q.scale - ((m : ℕ) : ℤ) : ℤ) : ℝ))))) *
       cubeEuclideanPositiveBesovDisjointDepthPower Q p g m
   let F : ℕ → ℝ≥0∞ := fun m => G (h0 + m)
   have hparent (j : ℕ) : descendantsAtScaleENNAverage Q (n - (j : ℤ))
@@ -2473,11 +2473,11 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
       A ^ r * S ^ r * (∑' j : ℕ, w j) * E := by
     unfold localCoarseGrainingForcingPowerEnergy
     calc
-      ∑' j : ℕ, ENNReal.ofReal (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
+      ∑' j : ℕ, ENNReal.ofReal (Real.rpow 3 (-(s.val - s1.val) * r * (j : ℝ))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-            (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^ r) ≤
-          ∑' j : ℕ, ENNReal.ofReal (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
-            (A ^ r * ENNReal.ofReal (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ)))) *
+            (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^ r) ≤
+          ∑' j : ℕ, ENNReal.ofReal (Real.rpow 3 (-(s.val - s1.val) * r * (j : ℝ))) *
+            (A ^ r * ENNReal.ofReal (Real.rpow 3 (s2.val * r * ((n : ℝ) - (j : ℝ)))) *
               descendantsAtScaleENNAverage Q (n - (j : ℤ))
                 (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g)) := by
               apply tsum_le_tsum
@@ -2488,17 +2488,17 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
               apply tsum_congr
               intro j
               calc
-                _ = A ^ r * (ENNReal.ofReal (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
-                    ENNReal.ofReal (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ))))) *
+                _ = A ^ r * (ENNReal.ofReal (Real.rpow 3 (-(s.val - s1.val) * r * (j : ℝ))) *
+                    ENNReal.ofReal (Real.rpow 3 (s2.val * r * ((n : ℝ) - (j : ℝ))))) *
                     descendantsAtScaleENNAverage Q (n - (j : ℤ))
                       (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
                         ring
                 _ = A ^ r *
-                    (ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (n : ℝ))) * w j) *
+                    (ENNReal.ofReal (Real.rpow 3 (s2.val * r * (n : ℝ))) * w j) *
                     descendantsAtScaleENNAverage Q (n - (j : ℤ))
                       (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
-                        rw [outer_forcing_scale_factor_eq (s1 := s1.1) (s := s.1)
-                          (s2 := s2.1) (r := r) (n := (n : ℝ)) j]
+                        rw [outer_forcing_scale_factor_eq (s1 := s1.val) (s := s.val)
+                          (s2 := s2.val) (r := r) (n := (n : ℝ)) j]
                 _ = A ^ r * S ^ r * w j *
                     descendantsAtScaleENNAverage Q (n - (j : ℤ))
                       (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
@@ -2565,8 +2565,8 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
       norm_num
       ac_rfl
     _ = (5 : ℝ≥0∞) * (3 ^ d : ℝ≥0∞) *
-        ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
-        ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+        ENNReal.ofReal ((s2.val - s.val)⁻¹) *
+        ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
         cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g := by
       rfl
 
@@ -2575,16 +2575,16 @@ fractional gap.  The calculation is internalized through disjoint descendant
 energies, then returned to the source-facing exact-overlap seminorm. -/
 theorem localCoarseGrainingForcingLp_le_five_mul_gap_inv_mul_scale_mul_overlap
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
-    (s1 s s2 : FractionalOrder) (hs1s : s1.1 < s.1) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (hs1s : s1.val < s.val) (hss2 : s.val < s2.val)
     (p : FiniteLpExponent) (hp : (2 : ℝ≥0∞) ≤ p.exponent)
     (g : Vec d → Vec d) (hg : MemCubeEuclideanFullWsp Q s2 p g) :
     localCoarseGrainingForcingLp Q n s1 s p g ≤
       (5 : ℝ≥0∞) * (3 ^ d : ℝ≥0∞) *
-        ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
-        ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+        ENNReal.ofReal ((s2.val - s.val)⁻¹) *
+        ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
         cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g := by
   let r : ℝ := p.exponent.toReal
-  let delta : ℝ := s2.1 - s.1
+  let delta : ℝ := s2.val - s.val
   have hr : (2 : ℝ) ≤ r := by
     dsimp [r]
     exact ENNReal.toReal_mono p.lt_top.ne hp
@@ -2593,17 +2593,17 @@ theorem localCoarseGrainingForcingLp_le_five_mul_gap_inv_mul_scale_mul_overlap
     linarith
   have hdelta_le : delta ≤ 1 := by
     dsimp [delta]
-    have hs2_lt : s2.1 < 1 := s2.2.2
-    have hs_nonneg : 0 ≤ s.1 := le_of_lt s.2.1
+    have hs2_lt : s2.val < 1 := s2.property.2
+    have hs_nonneg : 0 ≤ s.val := le_of_lt s.property.1
     linarith
   rcases eq_or_lt_of_le hr with htwo | htwo
   · have hlocal : ∀ j : ℕ,
         descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-            (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+            (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
               p.exponent.toReal) ≤
           (1 : ℝ≥0∞) ^ p.exponent.toReal *
             ENNReal.ofReal (Real.rpow 3
-              (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+              (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
             descendantsAtScaleENNAverage Q (n - (j : ℤ))
               (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
       intro j
@@ -2628,11 +2628,11 @@ theorem localCoarseGrainingForcingLp_le_five_mul_gap_inv_mul_scale_mul_overlap
         ((r - 2) / (2 * r)))
     have hlocal : ∀ j : ℕ,
         descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-            (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+            (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
               p.exponent.toReal) ≤
           A ^ p.exponent.toReal *
             ENNReal.ofReal (Real.rpow 3
-              (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+              (s2.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
             descendantsAtScaleENNAverage Q (n - (j : ℤ))
               (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
       intro j

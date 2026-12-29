@@ -165,13 +165,13 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationIncrementGeometricBou
     (d : ℕ) [NeZero d] :
     ∃ A : ℝ, 1 ≤ A ∧
       ∃ s : FractionalOrder,
-        s.1 < (1 : ℝ) / 12 ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) <
+        s.val < (1 : ℝ) / 12 ∧
+          (ENNReal.ofReal A) ^ (2 * s.val) <
             ENNReal.ofReal ((101 : ℝ) / 100) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) <
             ENNReal.ofReal ((101 : ℝ) / 1000000) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) < 1 ∧
           ∃ B : ℝ, 1 ≤ B ∧
             ∀ (abar : Mat d) (hS : (symmPart abar).PosDef)
@@ -180,7 +180,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationIncrementGeometricBou
                 unitCubeNormalizedContinuousKEnergy s
                     (roundedUnitCubeDirichletContinuousKIterationIncrement
                       abar hS h 0) ≤
-                  (ENNReal.ofReal B) ^ (2 * s.1) *
+                  (ENNReal.ofReal B) ^ (2 * s.val) *
                     unitCubeNormalizedContinuousKEnergy s h ∧
                 unitCubeNormalizedContinuousKEnergy s
                     (roundedUnitCubeDirichletContinuousKIterationIncrement
@@ -189,7 +189,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationIncrementGeometricBou
                   unitCubeNormalizedContinuousKEnergy s
                       (roundedUnitCubeDirichletContinuousKIterationIncrement
                         abar hS h n) ≤
-                    (((ENNReal.ofReal A) ^ (2 * s.1) *
+                    (((ENNReal.ofReal A) ^ (2 * s.val) *
                         ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)) ^ n) *
                       unitCubeNormalizedContinuousKEnergy s
                         (roundedUnitCubeDirichletContinuousKIterationIncrement
@@ -206,21 +206,21 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationIncrementGeometricBou
     B, honeB, ?_⟩
   intro abar hS h hhFinite
   let q : ℝ≥0∞ :=
-    (ENNReal.ofReal A) ^ (2 * s.1) *
+    (ENNReal.ofReal A) ^ (2 * s.val) *
       ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)
   have hfirst :
       unitCubeNormalizedContinuousKEnergy s
           (roundedUnitCubeDirichletContinuousKIterationIncrement abar hS h 0) ≤
-        (ENNReal.ofReal B) ^ (2 * s.1) *
+        (ENNReal.ofReal B) ^ (2 * s.val) *
           unitCubeNormalizedContinuousKEnergy s h := by
     rw [roundedUnitCubeDirichletContinuousKIterationIncrement_zero]
     simpa only [unitCubeNormalizedContinuousKEnergy] using
       hidentity s h
         (roundedUnitCubeDirichletContinuousKIteration abar hS h 1)
         (roundedUnitCubeDirichletContinuousKIteration_one_problem abar hS h)
-  have hBFactorFinite : (ENNReal.ofReal B) ^ (2 * s.1) < ∞ := by
+  have hBFactorFinite : (ENNReal.ofReal B) ^ (2 * s.val) < ∞ := by
     exact ENNReal.rpow_lt_top_of_nonneg
-      (mul_nonneg (by norm_num) s.2.1.le) ENNReal.ofReal_ne_top
+      (mul_nonneg (by norm_num) s.property.1.le) ENNReal.ofReal_ne_top
   have hfirstFinite :
       unitCubeNormalizedContinuousKEnergy s
           (roundedUnitCubeDirichletContinuousKIterationIncrement abar hS h 0) < ∞ :=

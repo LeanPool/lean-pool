@@ -88,19 +88,19 @@ theorem tsum_le_of_ofReal_tsum_le {iota : Type*} {f : iota → ℝ} {T : ℝ}
   exact (ENNReal.ofReal_le_ofReal_iff hT).mp hle
 
 private theorem ennreal_tsum_if_le (b : ℤ) (g : ℤ → ℝ≥0∞) :
-    (∑' n : ℤ, (if n ≤ b then g n else 0)) = ∑' n : {n : ℤ // n ≤ b}, g n.1 := by
+    (∑' n : ℤ, (if n ≤ b then g n else 0)) = ∑' n : {n : ℤ // n ≤ b}, g n.val := by
   classical
-  have hinj : Function.Injective (fun n : {n : ℤ // n ≤ b} => n.1) :=
+  have hinj : Function.Injective (fun n : {n : ℤ // n ≤ b} => n.val) :=
     Subtype.val_injective
   have hsupp : Function.support (fun n : ℤ => if n ≤ b then g n else 0)
-      ⊆ Set.range (fun n : {n : ℤ // n ≤ b} => n.1) := by
+      ⊆ Set.range (fun n : {n : ℤ // n ≤ b} => n.val) := by
     intro n hn
     by_cases h : n ≤ b
     · exact ⟨⟨n, h⟩, rfl⟩
     · exact absurd (ite_eq_right h) hn
   have hbij := hinj.tsum_eq hsupp
-  have hcong : (∑' n : {n : ℤ // n ≤ b}, (if n.1 ≤ b then g n.1 else 0))
-      = ∑' n : {n : ℤ // n ≤ b}, g n.1 :=
+  have hcong : (∑' n : {n : ℤ // n ≤ b}, (if n.val ≤ b then g n.val else 0))
+      = ∑' n : {n : ℤ // n ≤ b}, g n.val :=
     tsum_congr fun n => ite_eq_left n.2
   rw [← hbij, hcong]
 
@@ -109,13 +109,13 @@ sum of `ENNReal.ofReal ∘ Resum.annFam` is the iterated `Σ_{j ≤ m} Σ_{n ≤
 `𝒢₂` is written. -/
 theorem ennreal_tsum_annFam_eq (m : ℤ) (h : ℤ → ℤ → ℝ) :
     (∑' p : ℤ × ℤ, ENNReal.ofReal (annFam m h p))
-      = ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
-          ENNReal.ofReal (h j.1 n.1) := by
+      = ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
+          ENNReal.ofReal (h j.val n.val) := by
   classical
   rw [tsum_prod' (f := fun p : ℤ × ℤ => ENNReal.ofReal (annFam m h p))]
   have hinner : ∀ j : ℤ,
       (∑' n : ℤ, ENNReal.ofReal (annFam m h (j, n)))
-        = if j ≤ m then (∑' n : {n : ℤ // n ≤ j - 1}, ENNReal.ofReal (h j n.1))
+        = if j ≤ m then (∑' n : {n : ℤ // n ≤ j - 1}, ENNReal.ofReal (h j n.val))
           else 0 := by
     intro j
     by_cases hj : j ≤ m
@@ -134,13 +134,13 @@ theorem ennreal_tsum_annFam_eq (m : ℤ) (h : ℤ → ℤ → ℝ) :
       rw [tsum_congr hz, tsum_zero]
   rw [tsum_congr hinner]
   exact ennreal_tsum_if_le m
-    (fun j => ∑' n : {n : ℤ // n ≤ j - 1}, ENNReal.ofReal (h j n.1))
+    (fun j => ∑' n : {n : ℤ // n ≤ j - 1}, ENNReal.ofReal (h j n.val))
 
 /-- The `[0,infinity]` finiteness criterion for the guarded annular family. -/
 theorem summable_annFam_of_ennreal_ne_top {m : ℤ} {h : ℤ → ℤ → ℝ}
     (hh0 : ∀ j n, 0 ≤ h j n)
-    (hfin : (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
-      ENNReal.ofReal (h j.1 n.1)) ≠ ⊤) :
+    (hfin : (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
+      ENNReal.ofReal (h j.val n.val)) ≠ ⊤) :
     Summable (annFam m h) := by
   refine summable_of_ofReal_tsum_ne_top (annFam_nonneg hh0) ?_
   rw [ennreal_tsum_annFam_eq]
@@ -151,13 +151,13 @@ theorem summable_annFam_of_ennreal_ne_top {m : ℤ} {h : ℤ → ℤ → ℝ}
 /-- The `k >= m` shell-tail family of the `G_1^a` content. -/
 def gradTailFam (M : ABKModel d) (m : ℤ) (omega : Cutoff.CutoffSample d)
     (k : {k : ℤ // m ≤ k}) : ℝ :=
-  (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) * Support.shellW1InfGradNorm m (omega.1 k.1)
+  (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) * Support.shellW1InfGradNorm m (omega.val k.val)
 
 private theorem gradTailFam_nonneg (M : ABKModel d) (m : ℤ)
     (omega : Cutoff.CutoffSample d) (k : {k : ℤ // m ≤ k}) :
     0 ≤ gradTailFam M m omega k :=
   mul_nonneg (Real.rpow_nonneg (by norm_num) _)
-    (Support.shellW1InfGradNorm_nonneg m (omega.1 k.1))
+    (Support.shellW1InfGradNorm_nonneg m (omega.val k.val))
 
 /-- **The `𝒢₁ᵃ` reading, summability half.**  On `𝒢₁` the `k ≥ m` shell tail is
 a genuine convergent series, so the real `tsum` inside `gradTailSq` is not the
@@ -166,7 +166,7 @@ theorem summable_gradTail_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
     {omega : Cutoff.CutoffSample d} (homega : omega ∈ Support.eventG1 M m s T) :
     Summable (fun k : {k : ℤ // m ≤ k} =>
       (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-        * Support.shellW1InfGradNorm m (omega.1 k.1)) :=
+        * Support.shellW1InfGradNorm m (omega.val k.val)) :=
   summable_of_ofReal_tsum_ne_top (gradTailFam_nonneg M m omega)
     (ne_top_of_le_ne_top ENNReal.ofReal_ne_top homega.1)
 
@@ -175,7 +175,7 @@ theorem tsum_gradTail_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ} (hT :
     {omega : Cutoff.CutoffSample d} (homega : omega ∈ Support.eventG1 M m s T) :
     (∑' k : {k : ℤ // m ≤ k},
         (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-          * Support.shellW1InfGradNorm m (omega.1 k.1)) ≤ T :=
+          * Support.shellW1InfGradNorm m (omega.val k.val)) ≤ T :=
   tsum_le_of_ofReal_tsum_le (gradTailFam_nonneg M m omega) hT homega.1
 
 /-! ### The `𝒢₁ᵇ` reading at the pinned shell family -/
@@ -199,8 +199,8 @@ private theorem ofReal_shellQuarter_tsum_le (M : ABKModel d) (m : ℤ) (s : ℝ)
     (∑' v : ℕ, ENNReal.ofReal ((3 : ℝ) ^ (-(s / 4) * (v : ℝ))
         * shellBlockLatticeReal M m omega (m - (v : ℤ)) ^ 2))
       ≤ ∑' n : {n : ℤ // n ≤ m},
-          ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ)))
-            * ∑ k ∈ Finset.Icc (n.1 - 1) m, shellBlockLatticeAtom M m omega k ^ 2 := by
+          ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ)))
+            * ∑ k ∈ Finset.Icc (n.val - 1) m, shellBlockLatticeAtom M m omega k ^ 2 := by
   classical
   have hinj : Function.Injective
       (fun v : ℕ => (⟨m - (v : ℤ), by omega⟩ : {n : ℤ // n ≤ m})) := by
@@ -228,11 +228,11 @@ private theorem ofReal_shellQuarter_tsum_le (M : ABKModel d) (m : ℤ) (s : ℝ)
           * ∑ k ∈ Finset.Icc (m - (v : ℤ) - 1) m,
               shellBlockLatticeAtom M m omega k ^ 2 := tsum_le_tsum hterm
     _ ≤ ∑' n : {n : ℤ // n ≤ m},
-          ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ)))
-            * ∑ k ∈ Finset.Icc (n.1 - 1) m, shellBlockLatticeAtom M m omega k ^ 2 :=
+          ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ)))
+            * ∑ k ∈ Finset.Icc (n.val - 1) m, shellBlockLatticeAtom M m omega k ^ 2 :=
         tsum_comp_le_tsum_of_injective hinj (fun n : {n : ℤ // n ≤ m} =>
-          ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ)))
-            * ∑ k ∈ Finset.Icc (n.1 - 1) m, shellBlockLatticeAtom M m omega k ^ 2)
+          ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ)))
+            * ∑ k ∈ Finset.Icc (n.val - 1) m, shellBlockLatticeAtom M m omega k ^ 2)
 
 /-- **The `𝒢₁ᵇ` reading, summability half**, at the A5b-pinned shell family. -/
 theorem summable_shellQuarter_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}

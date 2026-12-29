@@ -213,7 +213,7 @@ theorem probe_blockVecDot_collar_simplexDomain_le_framedMeanMajorant_ae
           (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
           (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
           matrixOperatorNorm
-            (simplexIncrementValue Q.scale L omega.1 T) ^ 2)
+            (simplexIncrementValue Q.scale L omega.val T) ^ 2)
   let Kq : ℝ :=
     320 * simplexCrudeConst d (1 / 4) *
       Ch02.multiscaleDescendantWeight Q (simplexScale m hn n) (1 / 4) *

@@ -330,13 +330,13 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationWeakLimit
     (d : ℕ) [NeZero d] :
     ∃ A : ℝ, 1 ≤ A ∧
       ∃ s : FractionalOrder,
-        s.1 < (1 : ℝ) / 12 ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) <
+        s.val < (1 : ℝ) / 12 ∧
+          (ENNReal.ofReal A) ^ (2 * s.val) <
             ENNReal.ofReal ((101 : ℝ) / 100) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) <
             ENNReal.ofReal ((101 : ℝ) / 1000000) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) < 1 ∧
           ∃ B : ℝ, 1 ≤ B ∧
             ∀ (abar : Mat d) (hS : (symmPart abar).PosDef)
@@ -345,7 +345,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationWeakLimit
                 unitCubeNormalizedContinuousKEnergy s
                     (roundedUnitCubeDirichletContinuousKIterationIncrement
                       abar hS h 0) ≤
-                  (ENNReal.ofReal B) ^ (2 * s.1) *
+                  (ENNReal.ofReal B) ^ (2 * s.val) *
                     unitCubeNormalizedContinuousKEnergy s h ∧
                 unitCubeNormalizedContinuousKEnergy s
                     (roundedUnitCubeDirichletContinuousKIterationIncrement
@@ -354,7 +354,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationWeakLimit
                   unitCubeNormalizedContinuousKEnergy s
                       (roundedUnitCubeDirichletContinuousKIterationIncrement
                         abar hS h n) ≤
-                    (((ENNReal.ofReal A) ^ (2 * s.1) *
+                    (((ENNReal.ofReal A) ^ (2 * s.val) *
                         ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)) ^ n) *
                       unitCubeNormalizedContinuousKEnergy s
                         (roundedUnitCubeDirichletContinuousKIterationIncrement
@@ -380,7 +380,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationWeakLimit
   rcases hgeometric abar hS h hhFinite with
     ⟨hfirst, hfirstFinite, hincrements⟩
   let q : ℝ≥0∞ :=
-    (ENNReal.ofReal A) ^ (2 * s.1) *
+    (ENNReal.ofReal A) ^ (2 * s.val) *
       ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)
   let E0 : ℝ≥0∞ :=
     unitCubeNormalizedContinuousKEnergy s

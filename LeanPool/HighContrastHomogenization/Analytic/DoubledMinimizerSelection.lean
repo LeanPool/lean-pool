@@ -67,16 +67,16 @@ correction space. -/
 @[expose]
 def cellMuSystem (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) :
-    AEEMuOperatorSystemData U a.1 :=
+    AEEMuOperatorSystemData U a.val :=
   (PotentialSolenoidalL2Data.ofSubmoduleClosures U).toAEEMuOperatorSystemData
-    (AEEMuCoeffOperatorData.ofIsAEEllipticFieldOn a.2 hvol)
+    (AEEMuCoeffOperatorData.ofIsAEEllipticFieldOn a.property hvol)
 
 /-- The doubled variational problem of a cell of positive volume, realized in
 the ambient `L²` space on one quantitative ellipticity slice. -/
 @[expose]
 def cellMuHilbert (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) :
-    MuHilbertRealization U a.1 :=
+    MuHilbertRealization U a.val :=
   (cellMuSystem hvol a).toMuHilbertRealization
 
 theorem constantField_cellMuHilbert (hvol : 0 < (volume U).toReal)
@@ -138,7 +138,7 @@ theorem quadraticEnergy_cellMuCandidate (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) (P0 : BlockVec d)
     (Y : canonicalMuBlockCorrectionGeneratorSubmodule U) :
     quadraticEnergy (cellMuHilbert hvol a).energyBilin (cellMuCandidate (U := U) P0 Y) =
-      blockEnergyAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0 Y) := by
+      blockEnergyAverage U a.val (canonicalMuGeneratorAffineField (U := U) P0 Y) := by
   rw [← toHilbertBlockL2_generatorAffineField (U := U) P0 Y, energyBilin_cellMuHilbert]
   exact (cellMuSystem hvol
     a).toMuOperatorRealization.quadraticEnergy_eq_blockEnergyAverage_of_blockState
@@ -148,14 +148,14 @@ theorem quadraticEnergy_cellMuCandidate (hvol : 0 < (volume U).toReal)
 its doubled problem. -/
 theorem mu_eq_muCandidate_cellMuHilbert (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) (P0 : BlockVec d) :
-    Mu U P0 a.1 = (cellMuHilbert hvol a).muCandidate P0 :=
-  Recurrence.mu_eq_aeeMuCandidate a.2 hvol P0
+    Mu U P0 a.val = (cellMuHilbert hvol a).muCandidate P0 :=
+  Recurrence.mu_eq_aeeMuCandidate a.property hvol P0
 
 /-- The variational quantity of the cell is the quadratic energy of the
 minimizer of its doubled problem. -/
 theorem mu_eq_quadraticEnergy_minimizerMap (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) (P0 : BlockVec d) :
-    Mu U P0 a.1 =
+    Mu U P0 a.val =
       quadraticEnergy (cellMuHilbert hvol a).energyBilin
         ((cellMuHilbert hvol a).minimizerMap P0) :=
   mu_eq_muCandidate_cellMuHilbert hvol a P0

@@ -304,9 +304,9 @@ theorem goodLocalSensitivity_scaleShift_subset_le (M : ABKModel d) {C : ℝ} (hC
   have hpow : (0 : ℝ) < (3 : ℝ) ^ (m - (m + 2 * (k : ℤ))) :=
     zpow_pos (by norm_num) _
   have hsens0 : (0 : ℝ) ≤ sensitivityConstMax d := (sensitivityConstMax_pos d).le
-  have hgauge : cubeOscGauge (originCube d m) (shellIncrement omega.1 n L) ≤
+  have hgauge : cubeOscGauge (originCube d m) (shellIncrement omega.val n L) ≤
       (3 : ℝ) ^ (m - (m + 2 * (k : ℤ))) *
-        cubeOscGauge (originCube d (m + 2 * (k : ℤ))) (shellIncrement omega.1 n L) :=
+        cubeOscGauge (originCube d (m + 2 * (k : ℤ))) (shellIncrement omega.val n L) :=
     cubeOscGauge_originCube_le_zpow_mul hle _
   have h1 : sensitivityConstMax d *
         incrementOscGauge₂ (originCube d m) n L omega ≤
@@ -316,11 +316,11 @@ theorem goodLocalSensitivity_scaleShift_subset_le (M : ABKModel d) {C : ℝ} (hC
     have hmul := mul_le_mul_of_nonneg_left hgauge hsens0
     calc sensitivityConstMax d * incrementOscGauge₂ (originCube d m) n L omega
         = sensitivityConstMax d *
-            cubeOscGauge (originCube d m) (shellIncrement omega.1 n L) := rfl
+            cubeOscGauge (originCube d m) (shellIncrement omega.val n L) := rfl
       _ ≤ sensitivityConstMax d *
             ((3 : ℝ) ^ (m - (m + 2 * (k : ℤ))) *
               cubeOscGauge (originCube d (m + 2 * (k : ℤ)))
-                (shellIncrement omega.1 n L)) := hmul
+                (shellIncrement omega.val n L)) := hmul
       _ = (3 : ℝ) ^ (m - (m + 2 * (k : ℤ))) *
             (sensitivityConstMax d *
               incrementOscGauge₂ (originCube d (m + 2 * (k : ℤ))) n L omega) := by

@@ -43,7 +43,7 @@ theorem centeredCubeRootFluxDefectL2Field_negativeWspSmoothDual_localize
     (s : FractionalOrder) (p : FiniteLpExponent) :
     cubeEuclideanNegativeWspSmoothDualENorm (originCube d m) s p
         (centeredCubeRootFluxDefectL2Field m a sigma0 u) ≤
-      ENNReal.ofReal (Real.rpow 3 (s.1 * (((m - n : ℤ) : ℝ)))) *
+      ENNReal.ofReal (Real.rpow 3 (s.val * (((m - n : ℤ) : ℝ)))) *
         centeredCubeLocalFluxDefectSmoothDualLpAverage
           m n hnm a sigma0 u s p := by
   let j : ℕ := Int.toNat (m - n)
@@ -75,13 +75,13 @@ theorem centeredCubeRootFluxDefectL2Field_negativeWspSmoothDual_localize
       simp only [Finset.mem_attach]
     have hsum :
         ∑ R ∈ D.attach,
-          cubeEuclideanNegativeWspSmoothDualENorm R.1 s p
+          cubeEuclideanNegativeWspSmoothDualENorm R.val s p
             ((centeredCubeRootFluxDefectL2Field m a sigma0 u).restrictToSubcube
-              (openCubeSet_subset_of_mem_descendantsAtDepth R.2)) ^
+              (openCubeSet_subset_of_mem_descendantsAtDepth R.property)) ^
               p.exponent.toReal =
         ∑ R ∈ S.attach,
-          cubeEuclideanNegativeWspSmoothDualENorm R.1 s p
-            (centeredCubeLocalFluxDefectL2Field m n hnm a sigma0 u R.1 R.2) ^
+          cubeEuclideanNegativeWspSmoothDualENorm R.val s p
+            (centeredCubeLocalFluxDefectL2Field m n hnm a sigma0 u R.val R.property) ^
               p.exponent.toReal := by
       refine Finset.sum_bij (fun R _ => e R) ?_ ?_ ?_ ?_
       · intro R hR
@@ -92,14 +92,14 @@ theorem centeredCubeRootFluxDefectL2Field_negativeWspSmoothDual_localize
         refine ⟨e.symm R, by simp only [Finset.mem_attach], ?_⟩
         exact e.apply_symm_apply R
       · intro R hR
-        have hR' : R.1 ∈ D := R.2
+        have hR' : R.val ∈ D := R.property
         simp only [e]
-        change cubeEuclideanNegativeWspSmoothDualENorm R.1 s p
+        change cubeEuclideanNegativeWspSmoothDualENorm R.val s p
             ((centeredCubeRootFluxDefectL2Field m a sigma0 u).restrictToSubcube
               (openCubeSet_subset_of_mem_descendantsAtDepth hR')) ^
               p.exponent.toReal =
-          cubeEuclideanNegativeWspSmoothDualENorm R.1 s p
-            (centeredCubeLocalFluxDefectL2Field m n hnm a sigma0 u R.1
+          cubeEuclideanNegativeWspSmoothDualENorm R.val s p
+            (centeredCubeLocalFluxDefectL2Field m n hnm a sigma0 u R.val
               ((e R).property)) ^ p.exponent.toReal
         rfl
     unfold descendantsENNAverage centeredCubeLocalFluxDefectSmoothDualLpAverage
@@ -110,7 +110,7 @@ theorem centeredCubeRootFluxDefectL2Field_negativeWspSmoothDual_localize
     congr 2
     apply Finset.sum_congr rfl
     intro R hR
-    simp only [dite_eq_left R.2]
+    simp only [dite_eq_left R.property]
   have hmain := cubeEuclideanNegativeWspSmoothDualENorm_le_descendantsENNAverage
     (originCube d m) j s p (centeredCubeRootFluxDefectL2Field m a sigma0 u)
   rw [hj, hlocal] at hmain

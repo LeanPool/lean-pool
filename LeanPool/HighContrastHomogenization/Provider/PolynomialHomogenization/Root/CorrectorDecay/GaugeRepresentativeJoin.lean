@@ -129,7 +129,7 @@ theorem physicalPair_le_identityGaugePair
         ENNReal.ofReal r⁻¹ *
           negOneNorm (ellipsoid abar r)
             (fun x ↦ matVecMul (matSqrt (symmPart abar))⁻¹
-              (matVecMul ((a.1 x : Mat d) - skewPart abar)
+              (matVecMul ((a.val x : Mat d) - skewPart abar)
                   (e + gradPhi e a x) -
                 matVecMul (symmPart abar) e)) ≤
       ENNReal.ofReal
@@ -179,7 +179,7 @@ theorem physicalPair_le_identityGaugePair
     rw [hcoeffY, hgradY]
   have h₂ : (fun y ↦ matVecMul (matSqrt (symmPart abar))⁻¹
       (matVecMul
-          ((a.1 (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
+          ((a.val (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
             skewPart abar)
           (e + gradPhi e a
             (matVecMul (Selection.normalizedRoot (symmPart abar)) y)) -
@@ -213,7 +213,7 @@ theorem physicalPair_le_identityGaugePair
     hS hr m hm
     (fun x ↦ matVecMul (matSqrt (symmPart abar)) (gradPhi e a x))
     (fun x ↦ matVecMul (matSqrt (symmPart abar))⁻¹
-      (matVecMul ((a.1 x : Mat d) - skewPart abar)
+      (matVecMul ((a.val x : Mat d) - skewPart abar)
           (e + gradPhi e a x) - matVecMul (symmPart abar) e))
     F G h₁ h₂ (by simpa only [Q] using hF)
       (by simpa only [Q] using hG)

@@ -178,10 +178,10 @@ theorem source_whitney_weighted_sum {d : ℕ} [NeZero d]
     (J : ℕ) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
     let W := adaptedCellTranslate q j y
     let s := maximalCellPairs W j
-    Summable (fun t : s => (volume (standardCell d t.1.1 t.1.2)).toReal / (volume W).toReal *
-      (3 : ℝ) ^ (γ * max ((J : ℝ) - (t.1.1 : ℝ)) 0)) ∧
-    (∑' t : s, (volume (standardCell d t.1.1 t.1.2)).toReal / (volume W).toReal *
-      (3 : ℝ) ^ (γ * max ((J : ℝ) - (t.1.1 : ℝ)) 0)) ≤
+    Summable (fun t : s => (volume (standardCell d t.val.1 t.val.2)).toReal / (volume W).toReal *
+      (3 : ℝ) ^ (γ * max ((J : ℝ) - (t.val.1 : ℝ)) 0)) ∧
+    (∑' t : s, (volume (standardCell d t.val.1 t.val.2)).toReal / (volume W).toReal *
+      (3 : ℝ) ^ (γ * max ((J : ℝ) - (t.val.1 : ℝ)) 0)) ≤
       12 * (d : ℝ) ^ ((3 : ℝ) / 2) * (3 : ℝ) ^ (γ * max ((J : ℝ) - (j : ℝ)) 0) /
         (1 - (3 : ℝ) ^ (-(1 - γ))) := by
   classical
@@ -198,9 +198,9 @@ theorem source_whitney_weighted_sum {d : ℕ} [NeZero d]
   have hD : 0 ≤ D := by dsimp [D]; positivity
   have hgeom : Summable (fun n : ℕ => D * ρ ^ n) :=
     (summable_geometric_of_lt_one hρ0 hρ1).mul_left D
-  have hgen (t : s) (n : ℕ) (ht : deficit t = n) : t.1.1 = j - (n : ℤ) := by
-    have ht0 : 0 ≤ j - t.1.1 := sub_nonneg.mpr t.2.le
-    have hh : ((j - t.1.1).toNat : ℤ) = (n : ℤ) := by exact_mod_cast ht
+  have hgen (t : s) (n : ℕ) (ht : deficit t = n) : t.val.1 = j - (n : ℤ) := by
+    have ht0 : 0 ≤ j - t.val.1 := sub_nonneg.mpr t.property.le
+    have hh : ((j - t.val.1).toNat : ℤ) = (n : ℤ) := by exact_mod_cast ht
     rw [Int.toNat_of_nonneg ht0] at hh
     omega
   have hrows (n : ℕ) : Summable (fun t : F n => f t) ∧ (∑' t : F n, f t) ≤ D * ρ ^ n := by
@@ -309,7 +309,7 @@ theorem adapted_bound_of_standard {d : ℕ} [NeZero d]
   obtain ⟨hsub, hdisj, hnull, _⟩ := source_whitney hq j y
   obtain ⟨hsum, hbound⟩ := source_whitney_weighted_sum hq j y J γ hγ
   have hs : Summable (fun t : s =>
-      (volume (standardCell d t.1.1 t.1.2)).toReal / (volume W).toReal * c t) := by
+      (volume (standardCell d t.val.1 t.val.2)).toReal / (volume W).toReal * c t) := by
     simpa only [c, mul_left_comm] using hsum.mul_left X
   have hb := coarseBlock_adapted_partition_bound (Set.to_countable s) q hq.isUnit j y
     (fun _ => (1 : Mat d)) (fun _ _ => isUnit_one)

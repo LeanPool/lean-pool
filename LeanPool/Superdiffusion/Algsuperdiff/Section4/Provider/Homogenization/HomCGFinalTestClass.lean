@@ -219,10 +219,10 @@ def SmoothDualDominatesHolderTestsAt (Q : TriadicCube d) (s' s : FractionalOrder
   ∀ (F : CubeEuclideanLpField Q FiniteLpExponent.two) (phi : Vec d → Vec d)
     (Ksup KHol : ℝ), 0 ≤ Ksup → 0 ≤ KHol →
     (∀ x ∈ openCubeSet Q, ‖phi x‖ ≤ Ksup) →
-    HolderSeminormBoundOn (openCubeSet Q) s.1 KHol phi →
+    HolderSeminormBoundOn (openCubeSet Q) s.val KHol phi →
     ENNReal.ofReal |cubePairing Q F.toField phi| ≤
       cubeEuclideanNegativeWspSmoothDualENorm Q s' p F *
-        ENNReal.ofReal (Ktest * wsInftyGauge Q s.1 Ksup KHol)
+        ENNReal.ofReal (Ktest * wsInftyGauge Q s.val Ksup KHol)
 
 /-- The test constant is strictly positive in the admissible window. -/
 theorem cgTestConst_pos (Q : TriadicCube d) {alpha s' t : ℝ}
@@ -241,28 +241,28 @@ theorem cgTestConst_pos (Q : TriadicCube d) {alpha s' t : ℝ}
 /-- **THE TEST-CLASS COMPARISON, LANDED.** -/
 theorem smoothDualDominatesHolderTestsAt (Q : TriadicCube d) (s' s : FractionalOrder)
     (p : FiniteLpExponent)
-    (hlo : 0 < (s.1 - s'.1) * p.conjugate.exponent.toReal)
-    (hhi : (s.1 - s'.1) * p.conjugate.exponent.toReal < (d : ℝ)) :
+    (hlo : 0 < (s.val - s'.val) * p.conjugate.exponent.toReal)
+    (hhi : (s.val - s'.val) * p.conjugate.exponent.toReal < (d : ℝ)) :
     SmoothDualDominatesHolderTestsAt Q s' s p
-      (cgTestConst d Q s.1 s'.1 p.conjugate.exponent.toReal) := by
+      (cgTestConst d Q s.val s'.val p.conjugate.exponent.toReal) := by
   intro F phi Ksup KHol hKsup hKHol hb hH
-  have hKt : 0 < cgTestConst d Q s.1 s'.1 p.conjugate.exponent.toReal :=
+  have hKt : 0 < cgTestConst d Q s.val s'.val p.conjugate.exponent.toReal :=
     cgTestConst_pos Q hlo hhi
-  have hgnn : 0 ≤ wsInftyGauge Q s.1 Ksup KHol := wsInftyGauge_nonneg hKsup hKHol
-  have hs0 : 0 < s.1 := s.2.1
-  have hs1 : s.1 ≤ 1 := le_of_lt s.2.2
+  have hgnn : 0 ≤ wsInftyGauge Q s.val Ksup KHol := wsInftyGauge_nonneg hKsup hKHol
+  have hs0 : 0 < s.val := s.property.1
+  have hs1 : s.val ≤ 1 := le_of_lt s.property.2
   have hA : (openCubeSet Q).Nonempty := openCubeSet_nonempty Q
   rcases eq_or_lt_of_le (mul_nonneg hKt.le hgnn) with hzero | hpos
   · /- degenerate gauge: the data forces `φ = 0` on the cu -/
-    have hg0 : wsInftyGauge Q s.1 Ksup KHol = 0 := by
+    have hg0 : wsInftyGauge Q s.val Ksup KHol = 0 := by
       rcases mul_eq_zero.mp hzero.symm with h | h
       · exact absurd h (ne_of_gt hKt)
       · exact h
-    have hthree : (0 : ℝ) < Real.rpow 3 (-(s.1 * ((Q.scale : ℤ) : ℝ))) :=
+    have hthree : (0 : ℝ) < Real.rpow 3 (-(s.val * ((Q.scale : ℤ) : ℝ))) :=
       Real.rpow_pos_of_pos (by norm_num) _
     have hKsup0 : Ksup = 0 := by
       rw [wsInftyGauge_def] at hg0
-      have hmul : Real.rpow 3 (-(s.1 * ((Q.scale : ℤ) : ℝ))) * Ksup = 0 := by
+      have hmul : Real.rpow 3 (-(s.val * ((Q.scale : ℤ) : ℝ))) * Ksup = 0 := by
         linarith only [hg0, hKHol, mul_nonneg hthree.le hKsup]
       rcases mul_eq_zero.mp hmul with h | h
       · exact absurd h (ne_of_gt hthree)
@@ -279,57 +279,57 @@ theorem smoothDualDominatesHolderTestsAt (Q : TriadicCube d) (s' s : FractionalO
     rw [hzeroPairing, abs_zero, ENNReal.ofReal_zero]
     exact zero_le
   · /- the generic ca -/
-    set Kt := cgTestConst d Q s.1 s'.1 p.conjugate.exponent.toReal with hKtdef
-    set G : ℝ := Kt * wsInftyGauge Q s.1 Ksup KHol with hGdef
+    set Kt := cgTestConst d Q s.val s'.val p.conjugate.exponent.toReal with hKtdef
+    set G : ℝ := Kt * wsInftyGauge Q s.val Ksup KHol with hGdef
     have hGpos : 0 < G := hpos
     have hGi : 0 < G⁻¹ := inv_pos.mpr hGpos
-    have hgpos : 0 < wsInftyGauge Q s.1 Ksup KHol := by
+    have hgpos : 0 < wsInftyGauge Q s.val Ksup KHol := by
       rcases lt_or_eq_of_le hgnn with h | h
       · exact h
       · exfalso
         rw [hGdef, ← h, mul_zero] at hGpos
         exact lt_irrefl 0 hGpos
-    have hgne : wsInftyGauge Q s.1 Ksup KHol ≠ 0 := ne_of_gt hgpos
+    have hgne : wsInftyGauge Q s.val Ksup KHol ≠ 0 := ne_of_gt hgpos
     have hsupPsi : ∀ x ∈ openCubeSet Q, ‖G⁻¹ • phi x‖ ≤ G⁻¹ * Ksup := by
       intro x hx
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hGi.le]
       exact mul_le_mul_of_nonneg_left (hb x hx) hGi.le
-    have hHPsi : HolderSeminormBoundOn (openCubeSet Q) s.1 (G⁻¹ * KHol)
+    have hHPsi : HolderSeminormBoundOn (openCubeSet Q) s.val (G⁻¹ * KHol)
         (fun x => G⁻¹ • phi x) := by
       intro x hx y hy
       have hstep : ‖G⁻¹ • phi x - G⁻¹ • phi y‖ = G⁻¹ * ‖phi x - phi y‖ := by
         rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_nonneg hGi.le]
       rw [hstep]
-      calc G⁻¹ * ‖phi x - phi y‖ ≤ G⁻¹ * (KHol * ‖x - y‖ ^ s.1) :=
+      calc G⁻¹ * ‖phi x - phi y‖ ≤ G⁻¹ * (KHol * ‖x - y‖ ^ s.val) :=
             mul_le_mul_of_nonneg_left (hH x hx y hy) hGi.le
-        _ = G⁻¹ * KHol * ‖x - y‖ ^ s.1 := by ring
+        _ = G⁻¹ * KHol * ‖x - y‖ ^ s.val := by ring
     /- the smooth approximan -/
     set psiK : ℕ → Vec d → Vec d := fun k =>
-      cgSmoothApprox (openCubeSet Q) (G⁻¹ * Ksup) (G⁻¹ * KHol) s.1
+      cgSmoothApprox (openCubeSet Q) (G⁻¹ * Ksup) (G⁻¹ * KHol) s.val
         (fun x => G⁻¹ • phi x) k with hpsiK
     have hsmooth : ∀ k, ContDiff ℝ (⊤ : ℕ∞) (psiK k) := fun k =>
       contDiff_cgSmoothApprox (mul_nonneg hGi.le hKHol) hs0 hs1 hA hsupPsi k
     have hnormK : ∀ k, ∀ x, ‖psiK k x‖ ≤ G⁻¹ * Ksup := fun k x =>
       norm_cgSmoothApprox_le (mul_nonneg hGi.le hKsup) (mul_nonneg hGi.le hKHol)
         hs0 hs1 hA hsupPsi k x
-    have hholK : ∀ k, HolderSeminormBoundOn Set.univ s.1 (G⁻¹ * KHol) (psiK k) := fun k =>
+    have hholK : ∀ k, HolderSeminormBoundOn Set.univ s.val (G⁻¹ * KHol) (psiK k) := fun k =>
       holderSeminormBoundOn_univ_cgSmoothApprox (mul_nonneg hGi.le hKHol) hs0 hs1 hA
         hsupPsi k
     have hunit : ∀ k,
         cubeEuclideanWspFullENorm Q s' p.conjugate (psiK k) ≤ 1 := by
       intro k
-      have hgauge : wsInftyGauge Q s.1 (G⁻¹ * Ksup) (G⁻¹ * KHol) =
-          G⁻¹ * wsInftyGauge Q s.1 Ksup KHol := by
+      have hgauge : wsInftyGauge Q s.val (G⁻¹ * Ksup) (G⁻¹ * KHol) =
+          G⁻¹ * wsInftyGauge Q s.val Ksup KHol := by
         rw [wsInftyGauge_def, wsInftyGauge_def]
         ring
       have hbound := cubeEuclideanWspFullENorm_le_gauge (Q := Q) (s' := s')
-        (q := p.conjugate) (phi := psiK k) (alpha := s.1)
+        (q := p.conjugate) (phi := psiK k) (alpha := s.val)
         (Ksup := G⁻¹ * Ksup) (KHol := G⁻¹ * KHol)
         (mul_nonneg hGi.le hKsup) (mul_nonneg hGi.le hKHol) hlo hhi (hnormK k)
         ((hholK k).mono_set (Set.subset_univ _))
       refine hbound.trans (le_of_eq ?_)
       rw [hgauge, ← hKtdef]
-      have hinvg : G⁻¹ * wsInftyGauge Q s.1 Ksup KHol = Kt⁻¹ := by
+      have hinvg : G⁻¹ * wsInftyGauge Q s.val Ksup KHol = Kt⁻¹ := by
         rw [hGdef, mul_inv, mul_assoc, inv_mul_cancel₀ hgne, mul_one]
       rw [hinvg, mul_inv_cancel₀ (ne_of_gt hKt), ENNReal.ofReal_one]
     have hdual : ∀ k, ENNReal.ofReal |cubePairing Q F.toField (psiK k)| ≤
@@ -403,23 +403,23 @@ theorem weakNegDualBoundOn_of_smoothDualAt {Q : TriadicCube d} {s' s : Fractiona
     (hclass : SmoothDualDominatesHolderTestsAt Q s' s p Ktest)
     {F : CubeEuclideanLpField Q FiniteLpExponent.two} {D : ℝ} (hD : 0 ≤ D)
     (hF : cubeEuclideanNegativeWspSmoothDualENorm Q s' p F ≤ ENNReal.ofReal D) :
-    WeakNegDualBoundOn Q s.1 (Ktest * D) F.toField := by
+    WeakNegDualBoundOn Q s.val (Ktest * D) F.toField := by
   intro phi Ksup KHol hsup hhol hbd hHol
-  have hgauge : 0 ≤ wsInftyGauge Q s.1 Ksup KHol := wsInftyGauge_nonneg hsup hhol
+  have hgauge : 0 ≤ wsInftyGauge Q s.val Ksup KHol := wsInftyGauge_nonneg hsup hhol
   have hstep := hclass F phi Ksup KHol hsup hhol hbd hHol
   have hchain : ENNReal.ofReal |cubePairing Q F.toField phi| ≤
-      ENNReal.ofReal (Ktest * D * wsInftyGauge Q s.1 Ksup KHol) := by
+      ENNReal.ofReal (Ktest * D * wsInftyGauge Q s.val Ksup KHol) := by
     calc ENNReal.ofReal |cubePairing Q F.toField phi|
         ≤ cubeEuclideanNegativeWspSmoothDualENorm Q s' p F *
-            ENNReal.ofReal (Ktest * wsInftyGauge Q s.1 Ksup KHol) := hstep
-      _ ≤ ENNReal.ofReal D * ENNReal.ofReal (Ktest * wsInftyGauge Q s.1 Ksup KHol) := by
+            ENNReal.ofReal (Ktest * wsInftyGauge Q s.val Ksup KHol) := hstep
+      _ ≤ ENNReal.ofReal D * ENNReal.ofReal (Ktest * wsInftyGauge Q s.val Ksup KHol) := by
           gcongr
-      _ = ENNReal.ofReal (D * (Ktest * wsInftyGauge Q s.1 Ksup KHol)) :=
+      _ = ENNReal.ofReal (D * (Ktest * wsInftyGauge Q s.val Ksup KHol)) :=
           (ENNReal.ofReal_mul hD).symm
-      _ = ENNReal.ofReal (Ktest * D * wsInftyGauge Q s.1 Ksup KHol) := by
-          rw [show D * (Ktest * wsInftyGauge Q s.1 Ksup KHol) =
-            Ktest * D * wsInftyGauge Q s.1 Ksup KHol by ring]
-  have hrhs : 0 ≤ Ktest * D * wsInftyGauge Q s.1 Ksup KHol :=
+      _ = ENNReal.ofReal (Ktest * D * wsInftyGauge Q s.val Ksup KHol) := by
+          rw [show D * (Ktest * wsInftyGauge Q s.val Ksup KHol) =
+            Ktest * D * wsInftyGauge Q s.val Ksup KHol by ring]
+  have hrhs : 0 ≤ Ktest * D * wsInftyGauge Q s.val Ksup KHol :=
     mul_nonneg (mul_nonneg hK hD) hgauge
   exact (ENNReal.ofReal_le_ofReal_iff hrhs).mp hchain
 

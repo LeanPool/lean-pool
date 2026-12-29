@@ -223,23 +223,23 @@ theorem matrixOperatorNorm_zero_le_unitCubeValueNorm (j : ShellField d) :
     have hK : IsCompact K := by
       simpa [K] using isCompact_closedBall
         (cubeCenter (originCube d 0)) (cubeRadius (originCube d 0))
-    obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn j.1.1.continuous.continuousOn
+    obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn j.val.1.continuous.continuousOn
     refine ⟨max 0 ((d : ℝ) ^ 2 * C), ?_⟩
     rintro r ⟨o, rfl⟩
     cases o with
     | none => exact le_max_left _ _
     | some x =>
-        have hx : x.1 ∈ K := by
+        have hx : x.val ∈ K := by
           apply Metric.ball_subset_closedBall
           rw [ball_cubeCenter_eq_openCubeSet]
-          exact x.2
+          exact x.property
         calc
-          Book.Ch02.matrixOperatorNorm (j x.1) ≤
-              (d : ℝ) ^ 2 * ‖j x.1‖ :=
+          Book.Ch02.matrixOperatorNorm (j x.val) ≤
+              (d : ℝ) ^ 2 * ‖j x.val‖ :=
             matrixOperatorNorm_le_sq_mul_entrywiseNorm _
           _ ≤ (d : ℝ) ^ 2 * C := by
             gcongr
-            exact hC x.1 hx
+            exact hC x.val hx
           _ ≤ max 0 ((d : ℝ) ^ 2 * C) := le_max_right _ _
   · refine ⟨some ⟨0, ?_⟩, rfl⟩
     rw [mem_openCubeSet_originCube_iff]

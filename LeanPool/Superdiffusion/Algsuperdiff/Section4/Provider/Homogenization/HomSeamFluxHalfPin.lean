@@ -224,15 +224,15 @@ theorem pairCwLegOf_le_of_bounds (d : ℕ) {Ccg : ℝ} (p : FiniteLpExponent)
     (s2 : FractionalOrder) {Cgap Cen0 sbase kappa theta B kappa0 : ℝ}
     (hCcg0 : 0 ≤ Ccg) (hCgap : 0 < Cgap) (hCen0 : 0 ≤ Cen0) (hsbase : 0 < sbase)
     (hkappa : 0 ≤ kappa) (hkle : kappa ≤ kappa0) (htheta : 0 < theta)
-    (hB : sbase ≤ B) (hBs2 : theta * B < s2.1)
-    (hCdata0 : 0 ≤ cgOverlapDataConst d s2 p) (hs2gap : 5 < 10 * s2.1 * Real.log 3) :
+    (hB : sbase ≤ B) (hBs2 : theta * B < s2.val)
+    (hCdata0 : 0 ≤ cgOverlapDataConst d s2 p) (hs2gap : 5 < 10 * s2.val * Real.log 3) :
     pairCwLegOf d Ccg p s2 Cgap Cen0 sbase kappa theta ≤
       kappa0 * Ccg * theta⁻¹ * Cen0 +
-        kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * B)⁻¹ *
-          cgOverlapDataConst d s2 p * homGapConstAt s2.1 / Cgap := by
+        kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * B)⁻¹ *
+          cgOverlapDataConst d s2 p * homGapConstAt s2.val / Cgap := by
   have hsne : sbase ≠ 0 := ne_of_gt hsbase
   have htne : theta ≠ 0 := ne_of_gt htheta
-  have hG0 : (0 : ℝ) ≤ homGapConstAt s2.1 := homGapConstAt_nonneg hs2gap
+  have hG0 : (0 : ℝ) ≤ homGapConstAt s2.val := homGapConstAt_nonneg hs2gap
   have hthetapow : (0 : ℝ) ≤ theta ^ (-(9 / 2) : ℝ) := Real.rpow_nonneg htheta.le _
   have hthinv : (0 : ℝ) ≤ theta⁻¹ := inv_nonneg.mpr htheta.le
   /- the first summand: the `sbase` cancellation is exa -/
@@ -243,32 +243,32 @@ theorem pairCwLegOf_le_of_bounds (d : ℕ) {Ccg : ℝ} (p : FiniteLpExponent)
     mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hkle hCcg0) hthinv) hCen0
   /- the second summand: the window factor is monotone in the base ord -/
-  have hwinB : (0 : ℝ) < s2.1 - theta * B := by linarith only [hBs2]
+  have hwinB : (0 : ℝ) < s2.val - theta * B := by linarith only [hBs2]
   have hthB : theta * sbase ≤ theta * B := mul_le_mul_of_nonneg_left hB htheta.le
-  have hwins : (0 : ℝ) < s2.1 - theta * sbase := by linarith only [hwinB, hthB]
-  have hinvle : (s2.1 - theta * sbase)⁻¹ ≤ (s2.1 - theta * B)⁻¹ :=
+  have hwins : (0 : ℝ) < s2.val - theta * sbase := by linarith only [hwinB, hthB]
+  have hinvle : (s2.val - theta * sbase)⁻¹ ≤ (s2.val - theta * B)⁻¹ :=
     inv_anti₀ hwinB (by linarith only [hthB])
   have hk3 : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) ≤
       kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hkle hCcg0) hthetapow
   have hk30 : (0 : ℝ) ≤ kappa * Ccg * theta ^ (-(9 / 2) : ℝ) :=
     mul_nonneg (mul_nonneg hkappa hCcg0) hthetapow
-  have hstep1 : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * sbase)⁻¹ ≤
-      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * B)⁻¹ :=
+  have hstep1 : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * sbase)⁻¹ ≤
+      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * B)⁻¹ :=
     mul_le_mul hk3 hinvle (inv_nonneg.mpr hwins.le) (le_trans hk30 hk3)
-  have hstep2 : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * sbase)⁻¹ *
+  have hstep2 : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * sbase)⁻¹ *
       cgOverlapDataConst d s2 p ≤
-      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * B)⁻¹ *
+      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * B)⁻¹ *
         cgOverlapDataConst d s2 p := mul_le_mul_of_nonneg_right hstep1 hCdata0
-  have hstep3 : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * sbase)⁻¹ *
-      cgOverlapDataConst d s2 p * homGapConstAt s2.1 ≤
-      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * B)⁻¹ *
-        cgOverlapDataConst d s2 p * homGapConstAt s2.1 :=
+  have hstep3 : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * sbase)⁻¹ *
+      cgOverlapDataConst d s2 p * homGapConstAt s2.val ≤
+      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * B)⁻¹ *
+        cgOverlapDataConst d s2 p * homGapConstAt s2.val :=
     mul_le_mul_of_nonneg_right hstep2 hG0
-  have hsecond : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * sbase)⁻¹ *
-        cgOverlapDataConst d s2 p * homGapConstAt s2.1 / Cgap ≤
-      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.1 - theta * B)⁻¹ *
-        cgOverlapDataConst d s2 p * homGapConstAt s2.1 / Cgap := by
+  have hsecond : kappa * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * sbase)⁻¹ *
+        cgOverlapDataConst d s2 p * homGapConstAt s2.val / Cgap ≤
+      kappa0 * Ccg * theta ^ (-(9 / 2) : ℝ) * (s2.val - theta * B)⁻¹ *
+        cgOverlapDataConst d s2 p * homGapConstAt s2.val / Cgap := by
     rw [div_eq_mul_inv, div_eq_mul_inv]
     exact mul_le_mul_of_nonneg_right hstep3 (inv_nonneg.mpr hCgap.le)
   rw [pairCwLegOf, hfirsteq]

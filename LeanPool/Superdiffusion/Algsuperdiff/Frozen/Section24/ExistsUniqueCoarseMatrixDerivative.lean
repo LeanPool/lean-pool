@@ -32,7 +32,7 @@ theorem Algsuperdiff.Frozen.Section24.existsUnique_coarseMatrixDerivative
         blockVecDot (p, q) (blockMatVecMul D (p, q)) =
           average U (fun x =>
             vecDot (vAdj.toH1.grad x)
-              (matVecMul (h.1 x) (v.toH1.grad x)))
+              (matVecMul (h.val x) (v.toH1.grad x)))
 -- FROZEN-STATEMENT-END
     := by
   exact

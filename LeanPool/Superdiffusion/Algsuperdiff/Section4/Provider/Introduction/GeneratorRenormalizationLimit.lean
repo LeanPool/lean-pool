@@ -166,7 +166,7 @@ theorem tendsto_sqrt_energy_grad_cutoff_of_h10Diff (M : ABKModel d)
     {u : ℤ → H1Function (cubeSetAt y n)} {v : H1Function (cubeSetAt y n)}
     (hu : ∀ L : ℤ, HasZeroTraceDifferenceOn (cubeSetAt y n) (u L) h)
     (huw : ∀ L : ℤ, IsDivFormWeakSolutionOn
-      ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) (cubeSetAt y n) (u L) g)
+      ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) (cubeSetAt y n) (u L) g)
     (hv : HasZeroTraceDifferenceOn (cubeSetAt y n) v h)
     (hvw : IsDivFormWeakSolutionOn (streamCoefficient M.nu omega) (cubeSetAt y n) v g) :
     Tendsto (fun L : ℤ =>
@@ -192,7 +192,7 @@ theorem clauses_stream_of_cutoff (M : ABKModel d) (omega : FullSample d M.gamma)
     (hg : MemVectorL2 V g)
     (hren : ∀ L : ℤ, m ≤ L → ∀ uL : H1Function V,
       HasZeroTraceDifferenceOn V uL h →
-      IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) V uL g →
+      IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) V uL g →
       (∀ᵐ x ∂(volume.restrict V),
           Real.rpow 3 (-(m : ℝ)) * |uL.toFun x - v.toFun x| ≤ Binf) ∧
         |volumeAverage V (fun y => M.nu * vecNormSq (uL.grad y)) -
@@ -212,10 +212,10 @@ theorem clauses_stream_of_cutoff (M : ABKModel d) (omega : FullSample d M.gamma)
   -- the family of truncated solutions with the same datum and forcing
   have hex : ∀ L : ℤ, ∃ uL : H1Function (cubeSetAt (0 : Vec d) m),
       HasZeroTraceDifferenceOn (cubeSetAt (0 : Vec d) m) uL h ∧
-        IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField)
+        IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField)
           (cubeSetAt (0 : Vec d) m) uL g := by
     intro L
-    obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_cutoff M L m 0 omega.1
+    obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_cutoff M L m 0 omega.val
     obtain ⟨w, hw'⟩ := exists_h10_isDivFormWeakSolutionOn_add hUdom hUne hEll h hg
     exact ⟨h + w.toH1Function, ⟨w, fun _ => rfl, fun _ => rfl⟩, hw'⟩
   choose uL huzt huw using hex
@@ -229,7 +229,7 @@ theorem clauses_stream_of_cutoff (M : ABKModel d) (omega : FullSample d M.gamma)
   · -- the uniform clause
     have hbd : ∀ L : ℤ, m ≤ L → ∀ w : H1Function (cubeSetAt (0 : Vec d) m),
         HasZeroTraceDifferenceOn (cubeSetAt (0 : Vec d) m) w h →
-        IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField)
+        IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField)
           (cubeSetAt (0 : Vec d) m) w g →
         ∀ᵐ x ∂(volume.restrict (cubeSetAt (0 : Vec d) m)),
           |w.toFun x - v.toFun x| ≤ Real.rpow 3 (m : ℝ) * Binf := by
@@ -316,7 +316,7 @@ theorem clauses_stream_of_cutoff (M : ABKModel d) (omega : FullSample d M.gamma)
 carrier, whose law pushes forward to the law of the truncation carrier. -/
 private theorem ae_comp_val {M : ABKModel d} {P : Cutoff.CutoffSample d → Prop}
     (hP : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, P omega) :
-    ∀ᵐ omega ∂(fullSampleLaw M).toMeasure, P omega.1 := by
+    ∀ᵐ omega ∂(fullSampleLaw M).toMeasure, P omega.val := by
   rw [← map_fullSampleLaw_val M] at hP
   exact ae_of_ae_map measurable_subtypeVal.aemeasurable hP
 
@@ -324,7 +324,7 @@ private theorem ae_comp_val {M : ABKModel d} {P : Cutoff.CutoffSample d → Prop
 full-sample carrier. -/
 private theorem lintegral_comp_val (M : ABKModel d) {f : Cutoff.CutoffSample d → ℝ≥0∞}
     (hf : Measurable f) :
-    ∫⁻ omega, f omega.1 ∂(fullSampleLaw M).toMeasure =
+    ∫⁻ omega, f omega.val ∂(fullSampleLaw M).toMeasure =
       ∫⁻ omega, f omega ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
   rw [← map_fullSampleLaw_val M, lintegral_map hf measurable_subtypeVal]
 
@@ -401,7 +401,7 @@ theorem generator_renormalization_provider
   obtain ⟨sigmaBarM, hsigpos, hclose, EB, hEBnn, hEBmeas, hEBmom, hEBae⟩ := hmain M hcs hgam m
   have : NeZero d := Algsuperdiff.Section3.Provider.Orlicz.neZero_of_model M
   have hd0 : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
-  refine ⟨sigmaBarM, hsigpos, hclose, fun omega => EB omega.1, fun omega => hEBnn _,
+  refine ⟨sigmaBarM, hsigpos, hclose, fun omega => EB omega.val, fun omega => hEBnn _,
     hEBmeas.comp measurable_subtypeVal, ?_, ?_⟩
   · intro p hp1 hp2
     have hmeas : Measurable fun w : Cutoff.CutoffSample d => ENNReal.ofReal (EB w) ^ p :=

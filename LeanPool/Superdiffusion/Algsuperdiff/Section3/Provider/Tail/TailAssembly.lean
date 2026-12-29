@@ -156,30 +156,30 @@ theorem coefficientCutoffFamily_aeeq (M : ABKModel d) (m : ℤ)
 theorem cutoffUpperEllipticityLiteral_eq (M : ABKModel d) (m : ℤ) {s : ℝ}
     (q : CoarseEllipticityExponent) (omega : Cutoff.CutoffSample d) :
     Observable.cutoffUpperEllipticityLiteral M m m s q omega =
-      Ch02.LambdaSq (originCube d m) s q.1
+      Ch02.LambdaSq (originCube d m) s q.val
         (Cutoff.coefficientCutoffTriadicCoeffFamily M m omega) := by
   let : NeZero d := neZero_of_model M
-  change Ch04.LambdaSqCoeffField (originCube d m) s q.1
+  change Ch04.LambdaSqCoeffField (originCube d m) s q.val
       (Cutoff.coefficientCutoff M.nu m omega) = _
   rw [Ch04.LambdaSqCoeffField]
   simp only [dite_eq_left (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M m omega)]
   exact (Ch02.LambdaSq_eq_ofAEEq (coefficientCutoffFamily_aeeq M m omega)
-    (originCube d m) s q.1).symm
+    (originCube d m) s q.val).symm
 
 /-- The literal inverse lower multiscale ellipticity observable, evaluated. -/
 theorem cutoffLowerEllipticityInvLiteral_eq (M : ABKModel d) (m : ℤ) {s : ℝ}
     (q : CoarseEllipticityExponent) (omega : Cutoff.CutoffSample d) :
     Observable.cutoffLowerEllipticityInvLiteral M m m s q omega =
-      (Ch02.lambdaSq (originCube d m) s q.1
+      (Ch02.lambdaSq (originCube d m) s q.val
         (Cutoff.coefficientCutoffTriadicCoeffFamily M m omega))⁻¹ := by
   let : NeZero d := neZero_of_model M
-  change (Ch04.lambdaSqCoeffField (originCube d m) s q.1
+  change (Ch04.lambdaSqCoeffField (originCube d m) s q.val
       (Cutoff.coefficientCutoff M.nu m omega))⁻¹ = _
   rw [Ch04.lambdaSqCoeffField]
   simp only [dite_eq_left (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M m omega)]
   exact congrArg Inv.inv
     (Ch02.lambdaSq_eq_ofAEEq (coefficientCutoffFamily_aeeq M m omega)
-      (originCube d m) s q.1).symm
+      (originCube d m) s q.val).symm
 
 /-- **`l.mathcal.E.to.Lambdas` on the Section 3 carriers, at `q = 2`.** -/
 theorem sq_cutoffHomogenizationError_le (M : ABKModel d) (m r : ℤ) {s : ℝ}

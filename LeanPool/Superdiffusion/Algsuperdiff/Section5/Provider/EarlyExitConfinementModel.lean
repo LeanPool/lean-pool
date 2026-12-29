@@ -773,7 +773,7 @@ private theorem earlyExitConfinementModel_momentBounds1 :
     have hSet : MeasurableSet {omega : Cutoff.CutoffSample d | N ≤ Yfam i omega} :=
       measurableSet_le measurable_const (hYmeas i)
     have hEq : (Cutoff.cutoffSampleLaw M).toMeasure {omega | N ≤ Yfam i omega} =
-        (fullSampleLaw M).toMeasure {omegaFull | N ≤ Yfam i omegaFull.1} := by
+        (fullSampleLaw M).toMeasure {omegaFull | N ≤ Yfam i omegaFull.val} := by
       rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtypeVal hSet]
       rfl
     rw [hEq]
@@ -1037,12 +1037,12 @@ theorem exists_ae_confinement_exitTime_bound_of_threshold
             (∀ n : ℤ, (∫⁻ omega, ENNReal.ofReal (S n omega) ^ (8 * p)
                 ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal CS ^ (8 * p))) ∧
           (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-            IsConfinementScale (fun n => widenedScale (fun k => S k omega.1) n) L
-              (confinementScale S L omega.1)) ∧
+            IsConfinementScale (fun n => widenedScale (fun k => S k omega.val) n) L
+              (confinementScale S L omega.val)) ∧
           ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-            ∀ k : ℤ, confinementScale S L omega.1 ≤ k →
+            ∀ k : ℤ, confinementScale S L omega.val ≤ k →
               (streamExhaustionTailInput M omega).wholeSpaceProcess
                   ((0 : Vec d) : OnePoint (Vec d))
                   {eta | ContinuousPath.exitTime
@@ -1154,12 +1154,12 @@ theorem exists_ae_confinement_exitTime_bound_of_threshold
   filter_upwards [hconf, MeasureTheory.ae_all_iff.2 hYcross] with omega hmconf hmcross
   let _ := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
   let _ := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-  set m : ℤ := confinementScale S L omega.1 with hmdef
+  set m : ℤ := confinementScale S L omega.val with hmdef
   set tN : NNReal := t.toNNReal with htNdef
   have htN : (tN : ℝ) = t := Real.coe_toNNReal t ht.le
   have htpos : 0 < (tN : ℝ) := by rw [htN]; exact ht
   have hmconf' : IsConfinementScale
-      (fun i => widenedScale (fun l => displacementScale delta M.gamma (Yfam l omega.1)) i)
+      (fun i => widenedScale (fun l => displacementScale delta M.gamma (Yfam l omega.val)) i)
       (K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t) m := by
     rw [← hLdef]
     exact hmconf
@@ -1169,15 +1169,15 @@ theorem exists_ae_confinement_exitTime_bound_of_threshold
     (auxiliaryScaleBound_pos (nu := M.nu) (cstar := cstar) (gamma := M.gamma)
       (delta := delta) (t := t) M.nu_pos hdelta ht r)
   -- the crossing-scale condition and the lower bound on the scale gap
-  have hdisp : displacementScale delta M.gamma (Yfam r omega.1 + jbase) ≤
+  have hdisp : displacementScale delta M.gamma (Yfam r omega.val + jbase) ≤
       displacementMinScale M.nu cstar M.gamma t r :=
     displacementScale_add_le_displacementMinScale_of_isConfinementScale M.nu_pos hcstar
       hgamma hgamma4 hgc hdelta ht hK hkK hmconf' hr
-  have hsub : n ≤ r - ((Yfam r omega.1 + jbase : ℕ) : ℤ) :=
+  have hsub : n ≤ r - ((Yfam r omega.val + jbase : ℕ) : ℤ) :=
     auxiliaryScale_le_sub_of_displacementScale_le M.nu_pos ht hdelta hdelta1 hcstar hgamma
       hgamma1 hnL hdisp
   push_cast at hsub
-  have hnsub : n ≤ r - (Yfam r omega.1 : ℤ) := by omega
+  have hnsub : n ≤ r - (Yfam r omega.val : ℤ) := by omega
   have hjle : jbase ≤ (r - n).toNat := by omega
   have hlarge : earlyExitBaseScale d ≤ 3 ^ (r - n).toNat :=
     hk3.trans (Nat.pow_le_pow_right (by norm_num) hjle)
@@ -1196,9 +1196,9 @@ theorem exists_ae_confinement_exitTime_bound_of_threshold
       Cchain * earlyExitKappa (Real.toNNReal Cchain) (Real.toNNReal Cchain⁻¹) := by
     rw [hcs, ← hkdef]; exact hdeltaSmall
   set Good : Section5.Percolation.Site d → Prop :=
-    fun z => omega.1 ∈ qEvent M Creg Cev n (rescaledLatticePoint n z) ep with hGooddef
+    fun z => omega.val ∈ qEvent M Creg Cev n (rescaledLatticePoint n z) ep with hGooddef
   let instGood : DecidablePred Good := Classical.decPred Good
-  have hGood : ∀ z, Good z ↔ omega.1 ∈ qEvent M Creg Cev n
+  have hGood : ∀ z, Good z ↔ omega.val ∈ qEvent M Creg Cev n
       (rescaledLatticePoint n z) ep := fun z => Iff.rfl
   have hx : (0 : Vec d) ∈ Metric.closedBall (0 : Vec d) ((1 / 2 : ℝ) * (3 : ℝ) ^ (r - 1)) :=
     Metric.mem_closedBall_self (by positivity)
@@ -1225,25 +1225,25 @@ theorem measureReal_compl_survivalEvent_confinementScale_le_pow_of_exitTail_at_c
     (hcK : (100 : ℝ) ≤ c * K ^ (2 : ℕ))
     (hKL : K * Real.sqrt |Real.log M.gamma| * intrinsicScale M.nu cstar M.gamma t ≤ L)
     (hconf : ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-      IsConfinementScale (fun n => widenedScale (fun i => S i omega.1) n) L
-        (confinementScale S L omega.1))
+      IsConfinementScale (fun n => widenedScale (fun i => S i omega.val) n) L
+        (confinementScale S L omega.val))
     (hexitTail : ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
       (streamExhaustionTailInput M omega).wholeSpaceProcess ((0 : Vec d) : OnePoint (Vec d))
           {eta | ContinuousPath.exitTime
             (((↑) : Vec d → OnePoint (Vec d)) ''
-              cubeSetAt (0 : Vec d) (confinementScale S L omega.1)) eta ≤
+              cubeSetAt (0 : Vec d) (confinementScale S L omega.val)) eta ≤
               (t.toNNReal : ℝ≥0∞)} ≤
         ENNReal.ofReal (Real.exp (-c * displacementMinScale M.nu cstar M.gamma t
-          (confinementScale S L omega.1)))) :
+          (confinementScale S L omega.val)))) :
     ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
       ((streamExhaustionTailInput M omega).wholeSpaceProcess
           ((0 : Vec d) : OnePoint (Vec d))
         (survivalEvent (((↑) : Vec d → OnePoint (Vec d)) ''
-          cubeSetAt (0 : Vec d) (confinementScale S L omega.1))
+          cubeSetAt (0 : Vec d) (confinementScale S L omega.val))
           t.toNNReal)ᶜ).toReal ≤ M.gamma ^ (100 : ℕ) := by
   filter_upwards [hconf, hexitTail] with omega hmconf hmexit
   let _ := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
@@ -1252,20 +1252,20 @@ theorem measureReal_compl_survivalEvent_confinementScale_le_pow_of_exitTail_at_c
     M.nu_pos hcstar M.shellPrefix.gamma_pos M.shellPrefix.gamma_le_quarter hgc ht hK hc
     hcK hKL hmconf
   have hset := compl_survivalEvent_eq (((↑) : Vec d → OnePoint (Vec d)) ''
-    cubeSetAt (0 : Vec d) (confinementScale S L omega.1)) t.toNNReal
+    cubeSetAt (0 : Vec d) (confinementScale S L omega.val)) t.toNNReal
   refine le_of_eq_of_le (congrArg (fun s ↦ (((streamExhaustionTailInput M omega).wholeSpaceProcess
     ((0 : Vec d) : OnePoint (Vec d))) s).toReal) hset) ?_
   calc ((streamExhaustionTailInput M omega).wholeSpaceProcess
         ((0 : Vec d) : OnePoint (Vec d))
           {eta | ContinuousPath.exitTime
             (((↑) : Vec d → OnePoint (Vec d)) ''
-              cubeSetAt (0 : Vec d) (confinementScale S L omega.1)) eta ≤
+              cubeSetAt (0 : Vec d) (confinementScale S L omega.val)) eta ≤
               (t.toNNReal : ℝ≥0∞)}).toReal ≤
       (ENNReal.ofReal (Real.exp (-c * displacementMinScale M.nu cstar M.gamma t
-        (confinementScale S L omega.1)))).toReal :=
+        (confinementScale S L omega.val)))).toReal :=
         ENNReal.toReal_mono (by finiteness) hmexit
     _ = Real.exp (-c * displacementMinScale M.nu cstar M.gamma t
-        (confinementScale S L omega.1)) := ENNReal.toReal_ofReal (Real.exp_nonneg _)
+        (confinementScale S L omega.val)) := ENNReal.toReal_ofReal (Real.exp_nonneg _)
     _ ≤ M.gamma ^ (100 : ℕ) := hexp
 
 end

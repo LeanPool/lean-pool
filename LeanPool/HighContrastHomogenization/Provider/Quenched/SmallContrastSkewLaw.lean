@@ -113,10 +113,10 @@ theorem translateCoeff_subSkew (z : Fin d → ℤ) (a : CoeffSpace d)
   filter_upwards [Source.AKL.translateField_ae z (a.subSkew g hg).1,
     hqmp.tendsto_ae (CoeffSpace.subSkew_ae a g hg),
     CoeffSpace.subSkew_ae (translateCoeff z a) g hg,
-    Source.AKL.translateField_ae z a.1] with x h1 h2 h3 h4
+    Source.AKL.translateField_ae z a.val] with x h1 h2 h3 h4
   change ⇑(Source.AKL.translateField z (a.subSkew g hg).1) x = _
   rw [h1, h2, h3]
-  change _ = ⇑(Source.AKL.translateField z a.1) x - g
+  change _ = ⇑(Source.AKL.translateField z a.val) x - g
   rw [h4]
 
 /-- **Stationarity is invariant under the recentering.** -/

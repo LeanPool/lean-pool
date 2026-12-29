@@ -115,13 +115,13 @@ theorem cubeLowerEllipticityInvLiteral_inv_eq_lambdaSq (M : ABKModel d)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent)
     (omega : CutoffSample d) :
     (cubeLowerEllipticityInvLiteral M Q cutoffScale s q omega)⁻¹ =
-      Ch02.lambdaSq Q s q.1
+      Ch02.lambdaSq Q s q.val
         (coefficientCutoffTriadicCoeffFamily M cutoffScale omega) := by
   let : NeZero d := neZero_of_model_lambdaTransfer M
   rw [cubeLowerEllipticityInvLiteral_inv_eq, Ch04.lambdaSqCoeffField]
   simp only [dite_eq_left
     (coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale omega)]
-  exact Ch02.lambdaSq_eq_ofAEEq (fun _ => Filter.EventuallyEq.rfl) Q s q.1
+  exact Ch02.lambdaSq_eq_ofAEEq (fun _ => Filter.EventuallyEq.rfl) Q s q.val
 
 /-! ## The lambda-transfer -/
 

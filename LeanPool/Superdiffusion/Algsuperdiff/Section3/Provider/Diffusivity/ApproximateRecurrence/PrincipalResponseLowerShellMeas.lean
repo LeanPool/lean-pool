@@ -271,7 +271,7 @@ def switchCubeMatrixShell (M : ABKModel d) (lowScale : ℤ)
 is the original `switchCubeMatrix`. -/
 private theorem switchCubeMatrixShell_val (M : ABKModel d) (lowScale : ℤ)
     (R : TriadicCube d) (omega : CutoffSample d) :
-    switchCubeMatrixShell M lowScale R omega.1 =
+    switchCubeMatrixShell M lowScale R omega.val =
       switchCubeMatrix M lowScale R omega :=
   Subtype.coe_injective.extend_apply _ _ omega
 
@@ -410,7 +410,7 @@ private theorem integral_blockMatEntry_eq_of_representative
           ∂(Measure.map (Subtype.val : CutoffSample d → ShellSeq d)
             (cutoffSampleLaw M).toMeasure) := by
       rw [hmap]
-    _ = ∫ w : CutoffSample d, blockMatEntry (B w.1) alpha beta
+    _ = ∫ w : CutoffSample d, blockMatEntry (B w.val) alpha beta
           ∂(cutoffSampleLaw M).toMeasure :=
       MeasureTheory.integral_map measurable_subtypeVal.aemeasurable
         (by rw [hmap]; exact hmeas)

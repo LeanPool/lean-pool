@@ -99,7 +99,7 @@ theorem coarseMatrixDerivative_bound {d : ℕ}
       (h : UnitCubeSkewW2Infinity d) (p q : Vec d),
       |blockVecDot (p, -q)
         (blockMatVecMul (coarseMatrixDerivative (cubeDomain (originCube d 0)) a
-          h.toLInfSkewMatrixFieldOn.1) (p, -q))|
+          h.toLInfSkewMatrixFieldOn.val) (p, -q))|
         ≤ C * (vecNorm p * h.w1Infinity *
               Real.sqrt ((unitCubeLambda (3 / 8) (.finite 2) a)⁻¹) +
             Real.sqrt |vecDot p q| * h.gradientW1Infinity *

@@ -241,7 +241,7 @@ theorem measurableSet_sourceLocal_aeeSlice {U : Set (Vec d)} (hUopen : IsOpen U)
     (k : ℕ) :
     @MeasurableSet (Source.Coarse.Carrier d)
       (Source.Coarse.localSigma U hUopen.measurableSet)
-      {a : Source.Coarse.Carrier d | AEEQuantitativeEllipticSlice U k a.1} :=
+      {a : Source.Coarse.Carrier d | AEEQuantitativeEllipticSlice U k a.val} :=
   (measurableSet_smoothLocalSigmaR_aeeSlice hUopen k).preimage
     (Source.Coarse.measurable_coarseToRegular_smoothLocal U hUopen.measurableSet)
 

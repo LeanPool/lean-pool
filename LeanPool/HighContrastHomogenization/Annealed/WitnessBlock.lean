@@ -213,23 +213,23 @@ theorem isBlockMuAdmissible_constBlockState (U : Set (Vec d)) (P : BlockVec d) :
 /-- Every competitor over the coefficient space has nonnegative averaged
 energy. -/
 theorem zero_le_volumeAverage_blockEnergyDensity (U : Set (Vec d)) (a : CoeffSpace d)
-    (X : BlockState d) : 0 ≤ volumeAverage U (blockEnergyDensity (⇑a.1) X) := by
-  have hell := a.2.ae_exists_isEllipticMatrix
-  have hnn : (0 : ℝ) ≤ ∫ x in U, blockEnergyDensity (⇑a.1) X x ∂volume := by
+    (X : BlockState d) : 0 ≤ volumeAverage U (blockEnergyDensity (⇑a.val) X) := by
+  have hell := a.property.ae_exists_isEllipticMatrix
+  have hnn : (0 : ℝ) ≤ ∫ x in U, blockEnergyDensity (⇑a.val) X x ∂volume := by
     refine integral_nonneg_of_ae ?_
     filter_upwards [ae_restrict_of_ae hell] with x hx
     obtain ⟨lam, Lam, -, -, hx⟩ := hx
     have h := blockMatrixOfCoeff_quadratic_nonneg hx (X.eval x)
     have h2 : (0 : ℝ) ≤ (1 / 2 : ℝ) *
         blockVecDot (X.eval x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : Vec d → Mat d) x)) (X.eval x)) := by
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : Vec d → Mat d) x)) (X.eval x)) := by
       positivity
     simpa [blockEnergyDensity, blockCoeffField] using h2
   have hvol : (0 : ℝ) ≤ (volume U).toReal⁻¹ := inv_nonneg.2 ENNReal.toReal_nonneg
   simpa [volumeAverage] using mul_nonneg hvol hnn
 
 theorem bddBelow_muValueSet (U : Set (Vec d)) (P : BlockVec d) (a : CoeffSpace d) :
-    BddBelow (muValueSet U P (⇑a.1)) := by
+    BddBelow (muValueSet U P (⇑a.val)) := by
   refine ⟨0, ?_⟩
   rintro m ⟨X, -, rfl⟩
   exact zero_le_volumeAverage_blockEnergyDensity U a X

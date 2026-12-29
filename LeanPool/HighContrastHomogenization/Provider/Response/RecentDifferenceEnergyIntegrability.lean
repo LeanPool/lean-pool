@@ -97,7 +97,7 @@ private theorem recent_half_energy_le_two_mul_sum_responseJ
         blockVecDot
           (diagonalWeakChildState hq s w a p r x -
             diagonalWeakState hq t a p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakChildState hq s w a p r x -
               diagonalWeakState hq t a p r x))) ≤
       2 * ∑ z ∈ alignedIndex q s t,
@@ -108,7 +108,7 @@ private theorem recent_half_energy_le_two_mul_sum_responseJ
     blockVecDot
       (diagonalWeakChildState hq s z a p r x -
         diagonalWeakState hq t a p r x)
-      (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+      (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
         (diagonalWeakChildState hq s z a p r x -
           diagonalWeakState hq t a p r x)))
   let J := fun z : Fin d → ℤ ↦ responseJ (adaptedDomainAt hq s z)

@@ -76,9 +76,9 @@ theorem ofReal_ite_zero (P : Prop) [Decidable P] (a : ℝ) :
 
 /-- The `[0,infinity]`-valued sum over `{j : j <= b}` as a guarded sum over `Z`. -/
 theorem ennreal_tsum_guard (b : ℤ) (g : ℤ → ℝ≥0∞) :
-    ∑' j : {j : ℤ // j ≤ b}, g j.1 = ∑' j : ℤ, (if j ≤ b then g j else 0) := by
+    ∑' j : {j : ℤ // j ≤ b}, g j.val = ∑' j : ℤ, (if j ≤ b then g j else 0) := by
   classical
-  have h1 : ∑' j : {j : ℤ // j ≤ b}, g j.1
+  have h1 : ∑' j : {j : ℤ // j ≤ b}, g j.val
       = ∑' j : ℤ, Set.indicator {j : ℤ | j ≤ b} g j := tsum_subtype {j : ℤ | j ≤ b} g
   rw [h1]
   refine tsum_congr fun j => ?_
@@ -94,7 +94,7 @@ theorem ofReal_annDouble_le_ennDouble {m : ℤ} {h : ℤ → ℤ → ℝ} {H : �
     (hh0 : ∀ j n, 0 ≤ h j n)
     (hdom : ∀ j n : ℤ, j ≤ m → n ≤ j - 1 → ENNReal.ofReal (h j n) ≤ H j n) :
     ENNReal.ofReal (annDouble m h)
-      ≤ ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1}, H j.1 n.1 := by
+      ≤ ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1}, H j.val n.val := by
   classical
   have hinner0 : ∀ j : ℤ,
       (0 : ℝ) ≤ ∑' n : ℤ, (if n ≤ j - 1 then h j n else 0) := by
@@ -109,9 +109,9 @@ theorem ofReal_annDouble_le_ennDouble {m : ℤ} {h : ℤ → ℤ → ℝ} {H : �
     split_ifs
     · exact hinner0 j
     · exact le_rfl
-  have hRHS : ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1}, H j.1 n.1
-      = ∑' j : ℤ, (if j ≤ m then ∑' n : {n : ℤ // n ≤ j - 1}, H j n.1 else 0) :=
-    ennreal_tsum_guard m (fun j => ∑' n : {n : ℤ // n ≤ j - 1}, H j n.1)
+  have hRHS : ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1}, H j.val n.val
+      = ∑' j : ℤ, (if j ≤ m then ∑' n : {n : ℤ // n ≤ j - 1}, H j n.val else 0) :=
+    ennreal_tsum_guard m (fun j => ∑' n : {n : ℤ // n ≤ j - 1}, H j n.val)
   rw [annDouble_def, hRHS]
   refine le_trans (ofReal_tsum_le hstep0) (tsum_le_tsum fun j => ?_)
   by_cases hj : j ≤ m
@@ -134,11 +134,11 @@ theorem ofReal_annDouble_le_ennDouble {m : ℤ} {h : ℤ → ℤ → ℝ} {H : �
 `[0,infinity]`-valued lattice maxima of the squared `(2,2)` error atoms. -/
 def clauseOneTermOne (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
-  ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
-    ENNReal.ofReal ((3 : ℝ) ^ (-(s : ℝ) * ((m - n.1 : ℤ) : ℝ))) *
-      ⨆ v : ↥(Support.latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
-        ENNReal.ofReal (Support.annularErrorObservable M n.1 s
-          (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.1 v.1)
+  ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
+    ENNReal.ofReal ((3 : ℝ) ^ (-(s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
+      ⨆ v : ↥(Support.latticeAnnulusSet d n.val j.val (j.val - 1)),
+        ENNReal.ofReal (Support.annularErrorObservable M n.val s
+          (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.val v.1)
             omega) ^ 2)
 
 /-- The squared shell-gradient sum forming the third term of the annular bound. -/
@@ -146,18 +146,18 @@ def clauseOneTermThree (M : ABKModel d) (m : ℤ)
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
   (∑' k : {k : ℤ // m ≤ k},
     ENNReal.ofReal ((3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-      * Support.shellW1InfGradNorm m (omega.1 k.1))) ^ (2 : ℕ)
+      * Support.shellW1InfGradNorm m (omega.val k.val))) ^ (2 : ℕ)
 
 /-- The fourth right-hand term of clause (i): the `W^{2,infinity}` block sum. -/
 def clauseOneTermFour (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
   ∑' n : {n : ℤ // n ≤ m},
-    ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 2 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ))) *
-      ∑ k ∈ Finset.Icc (n.1 - 1) m,
+    ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 2 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
+      ∑ k ∈ Finset.Icc (n.val - 1) m,
         (ENNReal.ofReal ((3 : ℝ) ^ ((2 - M.gamma) * (k : ℝ))) *
           ⨆ v : ↥(Support.latticeCubeSet d k m),
             ENNReal.ofReal (Support.shellW2InfNormAt
-              (Support.triadicLatticePoint k v.1) k (omega.1 k))) ^ (2 : ℕ)
+              (Support.triadicLatticePoint k v.1) k (omega.val k))) ^ (2 : ℕ)
 
 /-! ## Part C -- the two provable dominations -/
 
@@ -201,19 +201,19 @@ theorem ofReal_gradTailSq_le_clauseOneTermThree (M : ABKModel d) (m : ℤ)
     ENNReal.ofReal (gradTailSq M m omega) ≤ clauseOneTermThree M m omega := by
   have hnn : ∀ k : {k : ℤ // m ≤ k}, (0 : ℝ)
       ≤ (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-          * Support.shellW1InfGradNorm m (omega.1 k.1) :=
+          * Support.shellW1InfGradNorm m (omega.val k.val) :=
     fun k => mul_nonneg (Real.rpow_nonneg (by norm_num) _)
       (Support.shellW1InfGradNorm_nonneg _ _)
   have hsum0 : (0 : ℝ) ≤ ∑' k : {k : ℤ // m ≤ k},
       (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-        * Support.shellW1InfGradNorm m (omega.1 k.1) := tsum_nonneg hnn
+        * Support.shellW1InfGradNorm m (omega.val k.val) := tsum_nonneg hnn
   have htail := ofReal_tsum_le hnn
   change ENNReal.ofReal ((∑' k : {k : ℤ // m ≤ k},
       (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-        * Support.shellW1InfGradNorm m (omega.1 k.1)) ^ (2 : ℕ))
+        * Support.shellW1InfGradNorm m (omega.val k.val)) ^ (2 : ℕ))
     ≤ (∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal ((3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-          * Support.shellW1InfGradNorm m (omega.1 k.1))) ^ (2 : ℕ)
+          * Support.shellW1InfGradNorm m (omega.val k.val))) ^ (2 : ℕ)
   rw [ENNReal.ofReal_pow hsum0, pow_two, pow_two]
   exact mul_le_mul' htail htail
 
@@ -227,8 +227,8 @@ theorem indicator_observableSqSup_le (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) {Event : Set (Cutoff.CutoffSample d)}
     {omega : Cutoff.CutoffSample d} {B : ℝ≥0∞}
     (hall : ∀ L : {L : ℤ // m ≤ L},
-      Support.fluxCorrectedError M L.1 m (s : ℝ) omega
-        = Support.fluxCorrectedErrorRepresentative M L.1 m s omega)
+      Support.fluxCorrectedError M L.val m (s : ℝ) omega
+        = Support.fluxCorrectedErrorRepresentative M L.val m s omega)
     (hb : omega ∈ Event → ∀ L : ℤ, m ≤ L →
       ENNReal.ofReal (Support.fluxCorrectedError M L m (s : ℝ) omega ^ 2) ≤ B) :
     Set.indicator Event (Support.fluxCorrectedErrorObservableSqSup M m s) omega
@@ -238,7 +238,7 @@ theorem indicator_observableSqSup_le (M : ABKModel d) (m : ℤ)
   · rw [Set.indicator_of_mem hmem]
     change (⨆ L : {L : ℤ // m ≤ L},
         ENNReal.ofReal
-          (Support.fluxCorrectedErrorRepresentative M L.1 m s omega ^ 2)) ≤ B
+          (Support.fluxCorrectedErrorRepresentative M L.val m s omega ^ 2)) ≤ B
     refine iSup_le fun L => ?_
     exact le_of_eq_of_le
       (congrArg (fun x : ℝ => ENNReal.ofReal (x ^ 2)) (hall L)).symm

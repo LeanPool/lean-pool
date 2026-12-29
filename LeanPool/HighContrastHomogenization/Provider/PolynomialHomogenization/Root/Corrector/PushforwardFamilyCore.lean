@@ -162,7 +162,7 @@ theorem pushforwardPhysical_equation (d : ℕ) [NeZero d] (abar : Mat d)
     (ha : a ∈ pushforwardCore d abar hS) (e : Vec d) :
     HasWeakGradientOn Set.univ (pushforwardPhysicalPhi d abar hS e a)
         (pushforwardPhysicalGradPhi d abar hS e a) ∧
-      IsWeakSolutionOn (fun y ↦ a.1 y) Set.univ
+      IsWeakSolutionOn (fun y ↦ a.val y) Set.univ
         (fun y ↦ e + pushforwardPhysicalGradPhi d abar hS e a y) := by
   have hevent := pushforwardEvent_of_mem_core_self ha
   rw [pushforwardPhysicalPhi_of_mem ha e, pushforwardPhysicalGradPhi_of_mem ha e]

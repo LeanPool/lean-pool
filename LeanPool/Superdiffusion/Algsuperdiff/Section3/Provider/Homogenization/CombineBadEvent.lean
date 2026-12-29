@@ -238,7 +238,7 @@ private theorem cutoffFamily_aeeq (M : ABKModel d) (L : ℤ)
 coefficient-cutoff scale `L`, evaluated on the genuine cutoff family. -/
 private theorem cutoffUpperEllipticity_eq_LambdaSq (M : ABKModel d) (m L : ℤ) {s : ℝ}
     (hs : 0 < s) (q : CoarseEllipticityExponent) {q' : Ch02.MultiscaleExponent}
-    (hq : q.1 = q') (omega : Cutoff.CutoffSample d) :
+    (hq : q.val = q') (omega : Cutoff.CutoffSample d) :
     Observable.cutoffUpperEllipticity M m L s hs q omega =
       Ch02.LambdaSq (originCube d m) s q'
         (Cutoff.coefficientCutoffTriadicCoeffFamily M L omega) := by
@@ -246,18 +246,18 @@ private theorem cutoffUpperEllipticity_eq_LambdaSq (M : ABKModel d) (m L : ℤ) 
     ⟨Nat.ne_of_gt (lt_of_lt_of_le (by omega) M.shellPrefix.dimension)⟩
   subst hq
   rw [Observable.cutoffUpperEllipticity_eq_literal]
-  change Ch04.LambdaSqCoeffField (originCube d m) s q.1
+  change Ch04.LambdaSqCoeffField (originCube d m) s q.val
       (Cutoff.coefficientCutoff M.nu L omega) = _
   rw [Ch04.LambdaSqCoeffField]
   simp only [dite_eq_left (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M L omega)]
   exact (Ch02.LambdaSq_eq_ofAEEq (cutoffFamily_aeeq M L omega)
-    (originCube d m) s q.1).symm
+    (originCube d m) s q.val).symm
 
 /-- The inverse lower multiscale ellipticity observable at cube scale `m` and
 coefficient-cutoff scale `L`, evaluated on the genuine cutoff family. -/
 private theorem cutoffLowerEllipticityInv_eq_lambdaSq_inv (M : ABKModel d) (m L : ℤ)
     {s : ℝ} (hs : 0 < s) (q : CoarseEllipticityExponent)
-    {q' : Ch02.MultiscaleExponent} (hq : q.1 = q')
+    {q' : Ch02.MultiscaleExponent} (hq : q.val = q')
     (omega : Cutoff.CutoffSample d) :
     Observable.cutoffLowerEllipticityInv M m L s hs q omega =
       (Ch02.lambdaSq (originCube d m) s q'
@@ -266,13 +266,13 @@ private theorem cutoffLowerEllipticityInv_eq_lambdaSq_inv (M : ABKModel d) (m L 
     ⟨Nat.ne_of_gt (lt_of_lt_of_le (by omega) M.shellPrefix.dimension)⟩
   subst hq
   rw [Observable.cutoffLowerEllipticityInv_eq_literal]
-  change (Ch04.lambdaSqCoeffField (originCube d m) s q.1
+  change (Ch04.lambdaSqCoeffField (originCube d m) s q.val
       (Cutoff.coefficientCutoff M.nu L omega))⁻¹ = _
   rw [Ch04.lambdaSqCoeffField]
   simp only [dite_eq_left (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M L omega)]
   exact congrArg Inv.inv
     (Ch02.lambdaSq_eq_ofAEEq (cutoffFamily_aeeq M L omega)
-      (originCube d m) s q.1).symm
+      (originCube d m) s q.val).symm
 
 /-- **The observation-scale bad event** `B_m` of Step 4: the complement of the
 good event `e.goodevent.combine` at the printed discount `s = 1/4` and printed
