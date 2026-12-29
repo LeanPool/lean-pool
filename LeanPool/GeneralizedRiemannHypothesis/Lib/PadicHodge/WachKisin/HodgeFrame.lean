@@ -353,7 +353,7 @@ lemma dvd_smul_sub_of_fixesLambda {d} (h : d ∣ g • c.z.val - c.z) (k : Fixes
 every s in S. -/
 lemma smul_theta_of_fixesThetaZ (h : c.FixesThetaZ g) (s : c.S) : g • theta s = theta s := by
   simpa [← theta_eq_zero_iff_xi_dvd, h] using (c.dvd_smul_sub_of_fixesLambda (d :=
-      xi) · h.natDegree_eq s)
+      xi) · h.1 s)
 
 open Polynomial hiding C X
 

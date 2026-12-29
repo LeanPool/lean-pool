@@ -122,7 +122,7 @@ lemma exists_bordering h (H : γ ∈ interlacing ((columnWeight τ h).curry (c x
   · erw [map_prod]; refine .prod fun j ↦ ?_; dsimp +instances; rcases h : e j with _ | ⟨⟨⟩⟩ <;>
       [convert HasLeadingTerm.of_monomial; convert HasLeadingTerm.sum (t := univ) (fun s ↦
       @.of_monomial (MatrixPoly _ R) _ (single s.val 1) ((-1) ^ (k j + s.val) * det
-      (of (X ⟨I j · |>.1, s.succAbove ·⟩)))) (last _) (by grind [columnOrder_lt_of_eq_above (k
+      (of (X ⟨I j · |>.val, s.succAbove ·⟩)))) (last _) (by grind [columnOrder_lt_of_eq_above (k
       j)]); lia] <;> simp [rowExpansion, (I ..).val.property, ↓det_succ_row' _ (last _),
       monomial_eq]; ac_rfl
 

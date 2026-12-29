@@ -70,7 +70,7 @@ lemma IsUniformiser.exists_val_eq_zpow (L : IsLocalGalois Γ k A) (h : IsUniform
 lemma IsUniformiser.val_pow_eq_iff_mul_ordRat (L : IsLocalGalois Γ k A) {π : kˣ} (h :
   IsUniformiser A π.val) {x} (n : ℕ) (a : ℤ) :
   A.valuation x.toMul ^ n = valuationVia k A π ^ a ↔ n * ordRat k A x = a := by
-  have := (quotient_finite_of_isOpen _ <| L.toIsProGalois.6 ·)
+  have := (quotient_finite_of_isOpen _ <| L.toIsProGalois.isOpen_stabilizer ·)
   choose b e using fun x : Ωˣ ↦ (exists_val_eq_pow_index L.mem_decompGroup x).elim fun c e ↦
     e ▸ h.exists_val_eq_zpow L _ (by simpa [·, valuationVia] using e.ge)
   let admissible (f : DiscreteUnits Ω →+ ℚ) : Prop :=
@@ -108,9 +108,9 @@ lemma frobenius_spec {K} [Field K] [Algebra K Ω] [L : IsLocalGalois Γ K A] : (
   let B := valRingBelow Ω A; let R := IsLocalRing.ResidueField B; let : UniformSpace B := ⊥
   let := (⟨by simp [B, mem_decompGroup_iff.1, L.mem_decompGroup]⟩ : IsInvariantSubring Γ
       B.toSubring).toMulSemiringAction
-  rcases (⟨(Subtype.ext <| smul_comm · · ·.1)⟩ : SMulCommClass Γ (valRingBelow K A) B),
+  rcases (⟨(Subtype.ext <| smul_comm · · ·.val)⟩ : SMulCommClass Γ (valRingBelow K A) B),
     continuousSMul_iff_stabilizer_isOpen (X := B).2 (isOpen_mono (by
-        aesop_cat) <| L.toIsProGalois.6 ·)
+        aesop_cat) <| L.toIsProGalois.isOpen_stabilizer ·)
   have : Algebra.IsInvariant (valRingBelow K A) B Γ :=
     ⟨fun ⟨x, _⟩ e ↦ by obtain ⟨_, ⟨⟩⟩ :=
         L.toIsProGalois.toIsGaloisGroup.isInvariant.isInvariant x (congr($(e ·))); tauto⟩
@@ -128,7 +128,7 @@ lemma frobenius_spec {K} [Field K] [Algebra K Ω] [L : IsLocalGalois Γ K A] : (
     ⟨by tauto⟩ (.ofCommutes (toRingAut _ R g) ?_)).rec fun s hs ↦ mul_inv_cancel_left ↑s g ▸
     map_mem_closure (f := (· * _)) (by fun_prop) ((closure_range_zpow_eq_pow φ).le s.val.property)
     fun _ ⟨n, k⟩ ↦ ⟨⟨n, _, e.1 (by simpa [mul_smul, inv_smul_eq_iff] using! (congr($hs ·).symm))⟩,
-    congr($k * _)⟩, (this.1 · |>.algebraMap)
+    congr($k * _)⟩, (this.isIntegral · |>.algebraMap)
   rintro ⟨a⟩; obtain ⟨⟨⟩, e⟩ := Polynomial.splits_X_pow_nat_card_sub_X.mem_range_of_isRoot
     (i := algebraMap _ R) (Polynomial.X_pow_sub_X_ne_zero L.finite_residue.one_lt_card)
     (by simpa [e.2 hφ] using congr(residue _ $(a.property ⟨_, subset_closure ⟨1, rfl⟩⟩)))

@@ -61,7 +61,8 @@ lemma IsTraceNondeg.exists_cancel_chars {n t : Type} [Fintype n] [Fintype t] [Ch
   {ψ : Fin 2 → t → G →* kˣ} (hne : ∀ i j, ψ 0 i ≠ ψ 1 j) {T : G → k} (ht : ∀ i g, (r i g).val.trace
   = T g + ∑ j, (ψ i j g).val) : ∃ s : G →* GL n k, IsTraceNondeg s ∧ ∀ g,
   T g = (s g).val.trace := by
-  choose _ _ _ s f _ u a using exists_wedderburn (k := k) ⟨⟨fun g i ↦ ((r i g).val, (ψ i · g |>.1)),
+  choose _ _ _ s f _ u a using exists_wedderburn (k :=
+      k) ⟨⟨fun g i ↦ ((r i g).val, (ψ i · g |>.val)),
     by aesop⟩, by bound⟩ (.id _) fun x m ↦ by simp_all [funext_iff, Prod.ext_iff, forall_and,
     fun i ↦
     (h i).hasSemiprimeSpan (x i).1 (by induction m using Submodule.span_induction <;> aesop)]
@@ -121,7 +122,8 @@ lemma mem_uniformClosure : f ∈ uniformClosure S ↔ ∀ ε > 0, ∃ g ∈ span
 uniformly over N. -/
 def IsApproximatingMonoid (s : Set.Ioi (0 : ℝ) → ℕ) (c : ∀ _, _ → K) (N :
   Submonoid (K × ((Σ η, Fin (s η)) → K))) :=
-  IsClosed N.carrier ∧ TendstoUniformly (fun η (p : N) ↦ ∑ i, c η i * p.val.2 ⟨η, i⟩) (·.1.1) atBot
+  IsClosed N.carrier ∧ TendstoUniformly (fun η (p : N) ↦ ∑ i,
+      c η i * p.val.2 ⟨η, i⟩) (·.val.1) atBot
 
 /-- Let f ≠ 0 be a uniform limit of combinations of functions in S. There are y_i in S,
 coefficients c and a monoid N with `IsApproximatingMonoid`, containing (λ, (λ_i)) whenever a linear
@@ -157,7 +159,7 @@ attribute [local simp] Multiset.esymm det_apply DFunLike.ext_iff Finsupp.sum lif
 
 lemma IsApproximatingMonoid.tendstoUniformly_eval {P s c N} (h : IsApproximatingMonoid s c N) (B :
   MvPolynomial ι K) (f : P → ι → N) : TendstoUniformly (fun η p ↦ ∑ i, c η i * B.eval
-  (f p · |>.1.2 ⟨η, i⟩)) (fun p ↦ B.eval (f p · |>.1.1)) atBot := B.induction_on' (fun m a ↦ by
+  (f p · |>.val.2 ⟨η, i⟩)) (fun p ↦ B.eval (f p · |>.val.1)) atBot := B.induction_on' (fun m a ↦ by
     simpa [mul_left_comm] using (uniformContinuous_mul_left' a).comp_tendstoUniformly (h.2.comp
     fun p ↦ m.prod (f p · ^ ·))) fun _ _ ↦ by simpa [mul_add] using .add
 
@@ -181,12 +183,12 @@ lemma eval_newtonPoly (s : Multiset k) : ∀ j, eval (fun m ↦ (s.map (· ^ m))
 0, a function T: G → k satisfying every polynomial identity that holds among traces of homomorphisms
 G → GL_n(k) is the trace of a semisimple representation G → GL_n(k). -/
 lemma exists_rep_of_pseudo [IsAlgClosed k] [CharZero k] {T} (h : ∀ B, (∀ x : G →* GL n k, eval (x ·
-    |>.1.trace) B = 0) → eval T B = 0) : ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).val.trace =
+    |>.val.trace) B = 0) → eval T B = 0) : ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).val.trace =
   T g := by
   let t := (aeval T).toLinearMap ∘ₗ Finsupp.lift _ k G X ∘ₗ (coeffLinearEquiv k).toLinearMap
   have h B (b : ∀ ρ : _ →ₐ[k] _, eval (trace <| ρ ·) B = 0) : B.eval t = 0 :=
-    comp_aeval_apply (φ := aeval T) (p := B) ▸ h _ (by simpa [← aeval_eq_eval,
-        comp_aeval_apply] using b <| lift _ _ _ <| (Units.coeHom _).comp ·)
+    comp_aeval_apply _ (aeval T) B ▸ h _ (by
+      simpa [← aeval_eq_eval, comp_aeval_apply] using b <| lift _ _ _ <| (Units.coeHom _).comp ·)
   have c x y := by simpa [@trace_mul_comm n n] using h (X (x * y - y * x))
   let I : Ideal _ := ⟨((mul k _).compr₂ t).ker.toAddSubmonoid, (by simp_all [c ·])⟩
   have : I.IsTwoSided := ⟨by aesop⟩
@@ -250,8 +252,8 @@ r_x(g))_x) ∈ N for all g, some continuous semisimple R. -/
 lemma exists_trace_limit [TopologicalSpace G] [IsTopologicalGroup G] [IsAlgClosed K] [CharZero K] {s
   c N} (h : IsApproximatingMonoid s c N) (F : G → Filter N) [∀ g, (F g).NeBot] {L} (hL : IsComplete
   L) (w : ∀ g, ∀ᶠ p in F g, p.val.1 ∈ L) {r : _ → G →* GL n K} (hr : ∀ x, Continuous (r x)) (hφ : ∀
-  g x, (F g).Tendsto (·.1.2 x) (nhds (r x g).val.trace)) : ∃ R : G →* GL n K, Continuous R ∧
-  IsTraceNondeg R ∧ ∀ g, ((R g).val.trace, (r · g |>.1.trace)) ∈ N := by
+  g x, (F g).Tendsto (·.val.2 x) (nhds (r x g).val.trace)) : ∃ R : G →* GL n K, Continuous R ∧
+  IsTraceNondeg R ∧ ∀ g, ((R g).val.trace, (r · g |>.val.trace)) ∈ N := by
   choose T _ hT using fun g ↦ hL _ ((cauchy_map_iff_tendsto ..).2 ⟨map_neBot, ((h.2.comp _).sub
     (h.2.comp _)).tendsto_of_eventually_tendsto (univ_mem' fun _ ↦ ((cauchy_map_iff_tendsto ..).1
     (tendsto_finsetSum _ fun _ _ ↦ (hφ g _).const_mul _).cauchy_map).2) (by simp)⟩)

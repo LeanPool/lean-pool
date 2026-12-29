@@ -181,7 +181,7 @@ functions on the infinite places of E, sending the image of a in E⁺ to v ↦ R
 CM type. -/
 lemma exists_mixedEquiv_maximalReal {E : Type*} [Field E] [CMType E] :
     ∃ e : _ ≃ₗ[ℝ] _, MeasurePreserving e ∧ ∀ a, e
-    (mixedEmbedding (maximalRealSubfield E) a) = (Φ · a.1 |>.re) :=
+    (mixedEmbedding (maximalRealSubfield E) a) = (Φ · a.val |>.re) :=
   have := Fintype.card_eq_zero_iff.1 (nrComplexPlaces_eq_zero (maximalRealSubfield E))
   ⟨.prodUnique ≪≫ₗ .funCongrLeft .., (volume_measurePreserving_piCongrLeft _ ((equivInfinitePlace
     E).trans (.symm (.subtypeUnivEquiv isReal)))).symm.comp ⟨measurable_fst, by simp [volume]⟩,

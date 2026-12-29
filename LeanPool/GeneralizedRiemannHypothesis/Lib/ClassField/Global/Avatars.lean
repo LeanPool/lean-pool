@@ -80,7 +80,7 @@ lemma QZChar.sup_le_ker_abelianLift_artinMap n χ (hc : ∀ {c}, IsComplexConj c
   idelesUnitOff S ≤ (abelianLift χ).ker.comap (artinMap Γ) :=
   sup_le (range_subset_iff.2 (char_artinMap_principalIdele_eq_one _ · @hc)) fun _ a ↦
   .trans (abelianLift_artinMap_eq_finprod ..) (finprod_eq_one_of_forall_eq_one fun v ↦ by_cases
-  (mem_iInf.1 a.val ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
+  (mem_iInf.1 a.1 ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
   (((v.isPlaceOver_placeOver.range_abelianLift_artinAt χ).le ⟨_, rfl⟩).elim fun _ ⟨k, e⟩ ↦ e ▸ h _
   ‹_› _ k)) ((v.isPlaceOver_placeOver.artinAt_units_trivial_iff_unramified χ).2 (h' _ ‹_›) _ <|
   mem_idelesUnitOff.1 a.2 _ ·))

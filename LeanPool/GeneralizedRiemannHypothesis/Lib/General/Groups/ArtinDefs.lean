@@ -90,7 +90,7 @@ lemma continuous_iff_isOpen_ker [TopologicalSpace C] [IsTopologicalGroup C] {f :
   Continuous f ↔ ∀ χ : QZChar G, ((abelianLift χ).comp f).ker.IsOpen :=
   ((continuous_pi continuous_abelianLift).isClosedEmbedding
   fun _ _ ↦ abelianization_ext ∘ congrFun).continuous_iff.trans (continuous_pi_iff.trans
-  (forall_congr' fun _ ↦ ⟨(·.1 {1} ⟨⟩), .of_isOpen_ker _⟩))
+  (forall_congr' fun _ ↦ ⟨(·.isOpen_preimage {1} ⟨⟩), .of_isOpen_ker _⟩))
 
 end QZChar
 

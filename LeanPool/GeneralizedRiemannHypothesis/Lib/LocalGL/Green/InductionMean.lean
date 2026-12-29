@@ -29,7 +29,7 @@ lemma Hall.simClassOf_out_eq_one_iff {a : End k V} : (∀ x, (simClassOf a).out.
   (exists_equiv_simClassOf_out a).rec (by simp [·.surjective.forall, ← ·])
 
 lemma Hall.rankInner_eq_classInner_simClassOf : rankInner (finrank k V) F H =
-  @classInner (End k V)ˣ (F <| simClassOf ·.1) (H <| simClassOf ·.1) :=
+  @classInner (End k V)ˣ (F <| simClassOf ·.val) (H <| simClassOf ·.val) :=
   finMean_equiv (congrLinearEquiv _).toEquiv (by congr! <;> exact (Quot.sound ⟨_, rfl⟩).symm)
 
 /-- For class functions F, H on matrices over the finite field k, the average over GL_ι(k) of
@@ -54,7 +54,7 @@ lemma Hall.rankInner_mul_eq_sum_skew (X A B : Hall k) :
     univ_sigma_univ, Nat.card_eq_fintype_card]
   let pairs : (Σ U : Submodule k (Fin n → k), stabilizer (GeneralLinearGroup k _) U) ≃
       Σ g : GeneralLinearGroup k (Fin n → k), StableSubspace g.val :=
-    .mk (⟨_, _, map_le_iff_le_comap.1 ·.2.2.le⟩) fun ⟨g, U, h⟩ ↦ ⟨U, g, S _ h rfl⟩
+    .mk (⟨_, _, map_le_iff_le_comap.1 ·.2.property.le⟩) fun ⟨g, U, h⟩ ↦ ⟨U, g, S _ h rfl⟩
   rw [← pairs.sum_comp, Fintype.sum_sigma, sum_div]
   congr with U
   have mem_orbit (Y : Submodule k (Fin n → k)) :

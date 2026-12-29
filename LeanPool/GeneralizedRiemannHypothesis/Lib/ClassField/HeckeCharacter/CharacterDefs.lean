@@ -47,7 +47,7 @@ variable {E} {R} [CommMonoid R] [StarMul R] [TopologicalSpace R] [ContinuousMul 
 /-- The homomorphism sending a unitary Hecke character of E to its restriction to the finite
 ideles, with values in ℂ^×. -/
 def HeckeChar.finPart : HeckeChar E →* (𝔸f E)ˣ →* ℂˣ :=
-  .mk' (Circle.toUnits.comp <| ·.1.1.comp finIdeleIncl) (by aesop)
+  .mk' (Circle.toUnits.comp <| ·.val.toMonoidHom.comp finIdeleIncl) (by aesop)
 
 /-- The value of the Hecke character χ at the local idele given by the chosen uniformiser at the
 finite place w. -/

@@ -57,7 +57,7 @@ lemma length_le_of_card_dvd_or_le [CommRing R] [f : PadicIntegerRing R ℓ] [Add
 
 /-- Rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚBar_ℓ`. -/
 abbrev CoeffRing : Type := range fun K : FiniteGaloisIntermediateField ℚ_[ℓ] (PadicAlgCl ℓ) ↦
-    ⟨NormedField.valuation.integer.toSubsemiring, ((norm_algebraMap' ..).trans_le ·.2)⟩ ⊓
+    ⟨NormedField.valuation.integer.toSubsemiring, ((norm_algebraMap' ..).trans_le ·.property)⟩ ⊓
     K.toSubalgebra.restrictScalars ℤ_[ℓ]
 
 variable {ℓ : ℕ} [ThePrime ℓ] {O : CoeffRing ℓ} (x : ↑O)
@@ -130,7 +130,8 @@ lemma eventually_exists_isLatticeIn {r :
   choose D hD hc using (hs · |> isCompact_range |>.isSeparable)
   choose O _ using CoeffRing.exists_mem_of_mem_adjoin
   choose _ _ _ using fun g p ↦ exists_finset_of_mem_adjoin ((fixedField_fixingSubgroup _).le fun σ
-    ↦ EqOn.closure (σ.2 ⟨·, subset_adjoin ℚ_[ℓ] _ ·⟩) (by fun_prop) continuous_id (hc p ⟨g, rfl⟩))
+    ↦ EqOn.closure (σ.property ⟨·, subset_adjoin ℚ_[ℓ] _ ·⟩) (by
+    fun_prop) continuous_id (hc p ⟨g, rfl⟩))
   choose m u using @nonempty_interior_of_iUnion_of_closed _ _ _ _ _ (countable_pi (hD · |>
     countable_ofPred_finite_subset |>.preimage Finset.coe_injective)) _
       (fun m ↦ isClosed_iInter fun p
