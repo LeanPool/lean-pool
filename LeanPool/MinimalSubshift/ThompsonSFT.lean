@@ -513,8 +513,11 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     have hge_rc1 : rc₁.leaves.length ≤ L₁.length + j := by omega
     have hdom_idx : domTree.leaves[L₁.length + j]'hj_dom =
         false :: true :: (rc₂.leaves[j]'hj) := by
-      rw [BinTree.getElem_leaves_node_left sub12 rc₃ hj_sub12 hj_dom,
-        BinTree.getElem_leaves_node_right rc₁ rc₂ hge_rc1 hj_sub12]
+      have hj_right : L₁.length + j - rc₁.leaves.length < rc₂.leaves.length := by omega
+      have hright : sub12.leaves[L₁.length + j]'hj_sub12 =
+          true :: (rc₂.leaves[L₁.length + j - rc₁.leaves.length]'hj_right) :=
+        BinTree.getElem_leaves_node_right rc₁ rc₂ hge_rc1 hj_sub12
+      rw [BinTree.getElem_leaves_node_left sub12 rc₃ hj_sub12 hj_dom, hright]
       exact congrArg (fun word => false :: true :: word)
         (getElem_congr_idx rc₂.leaves (show L₁.length + j - rc₁.leaves.length = j by
           rw [hrc₁, Nat.add_sub_cancel_left]) _ hj)
@@ -622,12 +625,12 @@ lemma tau_inv_bit0 (η : Cantor) : (τ⁻¹.val η) 0 = !(η 0) := by
   rw [← bcons_head_tail η]
   cases η 0 <;> rfl
 
-lemma tau_image_cyl_false : τ.1 '' cyl [false] = (cyl [false])ᶜ := by
+lemma tau_image_cyl_false : τ.val '' cyl [false] = (cyl [false])ᶜ := by
   ext ξ
   rw [mem_image_V_iff]
   constructor
   · rintro ⟨η, hη⟩ ⟨ζ, rfl⟩
-    have h0 : false = (τ⁻¹.1 (bcons false ζ)) 0 := congrFun hη 0
+    have h0 : false = (τ⁻¹.val (bcons false ζ)) 0 := congrFun hη 0
     rw [tau_inv_bit0 (bcons false ζ)] at h0
     exact Bool.false_ne_true h0
   · intro hnot
@@ -637,13 +640,13 @@ lemma tau_image_cyl_false : τ.1 '' cyl [false] = (cyl [false])ᶜ := by
         change bcons false (btail ξ) = ξ
         rw [← hb, bcons_head_tail]
       · rfl
-    refine ⟨btail (τ⁻¹.1 ξ), ?_⟩
-    have ht0 : (τ⁻¹.1 ξ) 0 = false := by rw [tau_inv_bit0, h0]; rfl
-    change bcons false (btail (τ⁻¹.1 ξ)) = τ⁻¹.1 ξ
+    refine ⟨btail (τ⁻¹.val ξ), ?_⟩
+    have ht0 : (τ⁻¹.val ξ) 0 = false := by rw [tau_inv_bit0, h0]; rfl
+    change bcons false (btail (τ⁻¹.val ξ)) = τ⁻¹.val ξ
     rw [← ht0, bcons_head_tail]
 
 lemma a0_inv_bit0 (η : Cantor) :
-    (α₀⁻¹.1 η) 0 = false ↔ (η 0 = false ∧ η 1 = false) := by
+    (α₀⁻¹.val η) 0 = false ↔ (η 0 = false ∧ η 1 = false) := by
   have hη : bcons (η 0) (bcons (btail η 0) (btail (btail η))) = η := by
     rw [bcons_head_tail (btail η), bcons_head_tail η]
   have hb1 : btail η 0 = η 1 := rfl
@@ -653,7 +656,7 @@ lemma a0_inv_bit0 (η : Cantor) :
     simp [alphaZeroTable, swapTable, evalTable, matchPrefix]
 
 lemma a1_inv_bit0 (η : Cantor) :
-    (α₁⁻¹.1 η) 0 = false ↔ (η 0 = false ∧ η 1 = true) := by
+    (α₁⁻¹.val η) 0 = false ↔ (η 0 = false ∧ η 1 = true) := by
   have hη : bcons (η 0) (bcons (btail η 0) (btail (btail η))) = η := by
     rw [bcons_head_tail (btail η), bcons_head_tail η]
   have hb1 : btail η 0 = η 1 := rfl
@@ -662,13 +665,13 @@ lemma a1_inv_bit0 (η : Cantor) :
   cases η 0 <;> cases btail η 0 <;>
     simp [alphaOneTable, swapTable, evalTable, matchPrefix]
 
-lemma a0_image_cyl_false : α₀.1 '' cyl [false] = cyl [false, false] := by
+lemma a0_image_cyl_false : α₀.val '' cyl [false] = cyl [false, false] := by
   ext ξ
   rw [mem_image_V_iff, mem_cyl_iff_takePrefix, mem_cyl_iff_takePrefix]
   simp only [List.length_cons, List.length_nil, takePrefix, List.cons.injEq, and_true, btail]
   exact a0_inv_bit0 ξ
 
-lemma a1_image_cyl_false : α₁.1 '' cyl [false] = cyl [false, true] := by
+lemma a1_image_cyl_false : α₁.val '' cyl [false] = cyl [false, true] := by
   ext ξ
   rw [mem_image_V_iff, mem_cyl_iff_takePrefix, mem_cyl_iff_takePrefix]
   simp only [List.length_cons, List.length_nil, takePrefix, List.cons.injEq, and_true, btail]
@@ -691,21 +694,21 @@ lemma phi_mem_X_V (ξ : Cantor) : Φ ξ ∈ thompsonSubshift := by
     have hsH0 : s ∈ H₀ := (mem_H0_iff_mem_closure_S_H0 s).mpr (Subgroup.subset_closure hs)
     have hsinv : s⁻¹ ∈ H₀ := H₀.inv_mem hsH0
     simp only [Φ, mul_one, mul_inv_rev, V_mul_apply]
-    rw [hsinv (g⁻¹.1 ξ)]
+    rw [hsinv (g⁻¹.val ξ)]
   · simp only [Φ, mul_one, mul_inv_rev, V_mul_apply]
-    rw [tau_inv_bit0 (g⁻¹.1 ξ)]
+    rw [tau_inv_bit0 (g⁻¹.val ξ)]
   · simp only [Φ, mul_inv_rev, V_mul_apply, Bool.not_eq_true']
-    rw [a0_inv_bit0 (g⁻¹.1 ξ), a1_inv_bit0 (g⁻¹.1 ξ)]
+    rw [a0_inv_bit0 (g⁻¹.val ξ), a1_inv_bit0 (g⁻¹.val ξ)]
     rintro ⟨⟨_, h1f⟩, ⟨_, h1t⟩⟩
     exact Bool.false_ne_true (h1f.symm.trans h1t)
   · simp only [Φ, mul_one, mul_inv_rev, V_mul_apply]
-    have h0 := a0_inv_bit0 (g⁻¹.1 ξ)
-    have h1 := a1_inv_bit0 (g⁻¹.1 ξ)
-    cases hb0 : (α₀⁻¹.1 (g⁻¹.1 ξ)) 0 <;> cases hb1 : (α₁⁻¹.1 (g⁻¹.1 ξ)) 0 <;>
-      cases he0 : (g⁻¹.1 ξ) 0 <;> cases he1 : (g⁻¹.1 ξ) 1 <;> simp_all
+    have h0 := a0_inv_bit0 (g⁻¹.val ξ)
+    have h1 := a1_inv_bit0 (g⁻¹.val ξ)
+    cases hb0 : (α₀⁻¹.val (g⁻¹.val ξ)) 0 <;> cases hb1 : (α₁⁻¹.val (g⁻¹.val ξ)) 0 <;>
+      cases he0 : (g⁻¹.val ξ) 0 <;> cases he1 : (g⁻¹.val ξ) 1 <;> simp_all
 
 private lemma inv_mul_mem_H0_of_same_cylinder_image (g₀ g : ↥V)
-    (hg₀ : g₀.1 '' cyl [false] = g.1 '' cyl [false]) :
+    (hg₀ : g₀.val '' cyl [false] = g.val '' cyl [false]) :
     g₀⁻¹ * g ∈ H₀ := by
   intro η
   cases hb : η 0
@@ -713,22 +716,22 @@ private lemma inv_mul_mem_H0_of_same_cylinder_image (g₀ g : ↥V)
       refine ⟨btail η, ?_⟩
       change bcons false (btail η) = η
       rw [← hb, bcons_head_tail]
-    have hg_in : g.1 η ∈ g₀.1 '' cyl [false] := hg₀ ▸ ⟨η, h_in, rfl⟩
+    have hg_in : g.val η ∈ g₀.val '' cyl [false] := hg₀ ▸ ⟨η, h_in, rfl⟩
     obtain ⟨ζ, hζ⟩ := mem_image_V_iff.mp hg_in
-    change (g₀⁻¹.1 (g.1 η)) 0 = false
+    change (g₀⁻¹.val (g.val η)) 0 = false
     rw [← hζ]; rfl
   · have h_out : η ∉ cyl [false] := by
       rintro ⟨ζ, hζ⟩
       have h0 : false = η 0 := congrFun hζ 0
       rw [hb] at h0
       exact Bool.false_ne_true h0
-    have hg_out : g.1 η ∉ g₀.1 '' cyl [false] := by
-      rw [hg₀]; rintro ⟨w, hw, hw_eq⟩; exact h_out (g.1.injective hw_eq ▸ hw)
-    cases hb' : ((g₀⁻¹ * g).1 η) 0
+    have hg_out : g.val η ∉ g₀.val '' cyl [false] := by
+      rw [hg₀]; rintro ⟨w, hw, hw_eq⟩; exact h_out (g.val.injective hw_eq ▸ hw)
+    cases hb' : ((g₀⁻¹ * g).val η) 0
     · exfalso; apply hg_out; rw [mem_image_V_iff]
-      refine ⟨btail ((g₀⁻¹ * g).1 η), ?_⟩
-      change bcons false (btail (g₀⁻¹.1 (g.1 η))) = g₀⁻¹.1 (g.1 η)
-      have hb'' : (g₀⁻¹.1 (g.1 η)) 0 = false := hb'
+      refine ⟨btail ((g₀⁻¹ * g).val η), ?_⟩
+      change bcons false (btail (g₀⁻¹.val (g.val η))) = g₀⁻¹.val (g.val η)
+      have hb'' : (g₀⁻¹.val (g.val η)) 0 = false := hb'
       rw [← hb'', bcons_head_tail]
     · rfl
 
@@ -736,7 +739,7 @@ private lemma inv_mul_mem_H0_of_same_cylinder_image (g₀ g : ↥V)
 theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Cantor, x = Φ ξ := by
   constructor
   · intro hx
-    have hv : ∀ g : ↥V, ThompsonPatternValid (fun f : thompsonWindow => x (g * f.1)) :=
+    have hv : ∀ g : ↥V, ThompsonPatternValid (fun f : thompsonWindow => x (g * f.val)) :=
       (mem_sft_valid_iff thompsonWindow ThompsonPatternValid x).mp hx
     have hx_H0 : ∀ (g h : ↥V), h ∈ H₀ → x (g * h) = x g := by
       intro g h hh
@@ -758,7 +761,7 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
     let μ : Set Cantor → ℕ := fun U =>
       if U = ∅ then 0
       else if U = Set.univ then 1
-      else if hex : ∃ g : ↥V, g.1 '' cyl [false] = U then (x (Classical.choose hex)).toNat
+      else if hex : ∃ g : ↥V, g.val '' cyl [false] = U then (x (Classical.choose hex)).toNat
       else 0
     have hempty_ne_univ : (∅ : Set Cantor) ≠ Set.univ := by
       intro h
@@ -774,21 +777,21 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
       · omega
       · exact Bool.toNat_le _
       · omega
-    have hμ_img : ∀ g : ↥V, μ (g.1 '' cyl [false]) = (x g).toNat := by
+    have hμ_img : ∀ g : ↥V, μ (g.val '' cyl [false]) = (x g).toNat := by
       intro g
-      let U := g.1 '' cyl [false]
+      let U := g.val '' cyl [false]
       let p₀ : Cantor := bcons false (fun _ => false)
       have hU_ne : U ≠ ∅ := by
         apply Set.ne_empty_iff_nonempty.mpr
-        exact ⟨g.1 p₀, ⟨p₀, ⟨fun _ => false, rfl⟩, rfl⟩⟩
+        exact ⟨g.val p₀, ⟨p₀, ⟨fun _ => false, rfl⟩, rfl⟩⟩
       have hU_pr : U ≠ Set.univ := by
         intro huniv
-        have hmem : g.1 (fun _ => true) ∈ U := huniv ▸ Set.mem_univ _
+        have hmem : g.val (fun _ => true) ∈ U := huniv ▸ Set.mem_univ _
         obtain ⟨η, ⟨ζ, hζ⟩, heq⟩ := hmem
-        have hη : η = fun _ => true := g.1.injective heq
+        have hη : η = fun _ => true := g.val.injective heq
         rw [hη] at hζ
         exact Bool.false_ne_true (congrFun hζ 0)
-      have hex : ∃ g' : ↥V, g'.1 '' cyl [false] = U := ⟨g, rfl⟩
+      have hex : ∃ g' : ↥V, g'.val '' cyl [false] = U := ⟨g, rfl⟩
       have hμ_eq : μ U = (x (Classical.choose hex)).toNat := by
         dsimp only [μ]
         split
@@ -796,7 +799,7 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
         · rfl
       rw [hμ_eq]
       let g₀ := Classical.choose hex
-      have hg₀ : g₀.1 '' cyl [false] = g.1 '' cyl [false] := Classical.choose_spec hex
+      have hg₀ : g₀.val '' cyl [false] = g.val '' cyl [false] := Classical.choose_spec hex
       have hstab := inv_mul_mem_H0_of_same_cylinder_image g₀ g hg₀
       have hxg : x g = x g₀ := by
         have := hx_H0 g₀ (g₀⁻¹ * g) hstab
@@ -809,9 +812,9 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
       · by_cases h2 : U = Set.univ
         · rw [h2, Set.compl_univ, hμ_empty, hμ_univ]
         · obtain ⟨g, rfl⟩ := exists_V_image_cyl_false hU (Set.ne_empty_iff_nonempty.mp h1) h2
-          have hgtau : (g * τ).1 '' cyl [false] = (g.1 '' cyl [false])ᶜ := by
-            change (g.1 ∘ τ.1) '' cyl [false] = _
-            rw [Set.image_comp, tau_image_cyl_false, Set.image_compl_eq g.1.bijective]
+          have hgtau : (g * τ).val '' cyl [false] = (g.val '' cyl [false])ᶜ := by
+            change (g.val ∘ τ.val) '' cyl [false] = _
+            rw [Set.image_comp, tau_image_cyl_false, Set.image_compl_eq g.val.bijective]
           rw [← hgtau, hμ_img, hμ_img]
           have hr2 : x (g * τ) = !(x g) := (hv g).2.1
           rw [hr2]
@@ -835,13 +838,13 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
             rw [huniv, hμ_univ, hU₂_eq, Nat.add_comm, hμ_compl h₁]
           · obtain ⟨g, hg₁, hg₂⟩ := exists_V_image_cyl_pair h₁ h₂
               (Set.ne_empty_iff_nonempty.mp he₁) (Set.ne_empty_iff_nonempty.mp he₂) hdisj huniv
-            have hga0 : (g * α₀).1 '' cyl [false] = U₁ := by
-              change (g.1 ∘ α₀.1) '' cyl [false] = U₁
+            have hga0 : (g * α₀).val '' cyl [false] = U₁ := by
+              change (g.val ∘ α₀.val) '' cyl [false] = U₁
               rw [Set.image_comp, a0_image_cyl_false, hg₁]
-            have hga1 : (g * α₁).1 '' cyl [false] = U₂ := by
-              change (g.1 ∘ α₁.1) '' cyl [false] = U₂
+            have hga1 : (g * α₁).val '' cyl [false] = U₂ := by
+              change (g.val ∘ α₁.val) '' cyl [false] = U₂
               rw [Set.image_comp, a1_image_cyl_false, hg₂]
-            have hg12 : g.1 '' cyl [false] = U₁ ∪ U₂ := by
+            have hg12 : g.val '' cyl [false] = U₁ ∪ U₂ := by
               rw [cyl_false_eq_union, Set.image_union, hg₁, hg₂]
             rw [← hg12, ← hga0, ← hga1, hμ_img, hμ_img, hμ_img]
             have hr3a := (hv g).2.2.1
@@ -889,7 +892,7 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
         exact hμ_inter (isClopenCyl_cyl _) (isClopenCyl_coordEq n (ξ n)) ih (hμ_coord n)
     refine ⟨ξ, ?_⟩
     funext g
-    let U := g.1 '' cyl [false]
+    let U := g.val '' cyl [false]
     have hU : IsClopenCyl U := (isClopenCyl_cyl [false]).image_V g
     obtain ⟨NU, hNU⟩ := id hU
     by_cases hξU : ξ ∈ U
@@ -900,7 +903,7 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
       have h1 : 1 ≤ μ U := hμ_pref NU ▸ hμ_mono (isClopenCyl_cyl _) hU hsub
       rw [hμ_img g] at h1
       have hxg : x g = true := by cases h : x g <;> simp [h] at h1 ⊢
-      have hb0 : (g⁻¹.1 ξ) 0 = false := by
+      have hb0 : (g⁻¹.val ξ) 0 = false := by
         obtain ⟨η, hη⟩ := mem_image_V_iff.mp hξU
         rw [← hη]; rfl
       rw [hxg]
@@ -915,11 +918,11 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
       have h0 : μ U = 0 := by omega
       rw [hμ_img g] at h0
       have hxg : x g = false := by cases h : x g <;> simp [h] at h0 ⊢
-      have hb0 : (g⁻¹.1 ξ) 0 = true := by
-        cases hb : (g⁻¹.1 ξ) 0
+      have hb0 : (g⁻¹.val ξ) 0 = true := by
+        cases hb : (g⁻¹.val ξ) 0
         · exfalso; apply hξU; rw [mem_image_V_iff]
-          refine ⟨btail (g⁻¹.1 ξ), ?_⟩
-          change bcons false (btail (g⁻¹.1 ξ)) = g⁻¹.1 ξ
+          refine ⟨btail (g⁻¹.val ξ), ?_⟩
+          change bcons false (btail (g⁻¹.val ξ)) = g⁻¹.val ξ
           rw [← hb, bcons_head_tail]
         · rfl
       rw [hxg]
