@@ -269,7 +269,8 @@ lemma Emb.abv_mvCoeff_det_le (v : Emb K) {A : Matrix κ κ (MvPolynomial ι K)} 
   refine v.abv_sum_le_of_card (by simpa using hb) fun σ _ ↦ ?_
   have hp := v.abv_mvCoeff_prod_le (s := Finset.univ)
     (fun j _ ↦ hc (σ j) j) (fun j _ ↦ ha (σ j) j) m
-  rcases Int.units_eq_one_or σ.sign with h | h <;> simpa [h, v.abv.map_neg, mul_add] using hp
+  rcases Int.units_eq_one_or σ.sign with h | h <;>
+    simpa [h, coeff_neg_apply, v.abv.map_neg, mul_add] using hp
 
 lemma mvSize_det [Finite ι] {A : Matrix κ κ (MvPolynomial ι K)} {x : τ → K}
     (hx : (Set.range x).Finite) {d : ℝ} (hd : 0 ≤ d)
