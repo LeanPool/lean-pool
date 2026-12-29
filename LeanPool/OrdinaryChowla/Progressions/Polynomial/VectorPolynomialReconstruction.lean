@@ -60,7 +60,7 @@ noncomputable def monomial (α : σ →₀ ℕ) (v : V) : VectorPolynomial σ R 
   by_cases h : α = β
   · subst β
     simp [monomial]
-  · simp [monomial, h, Ne.symm h]
+  · simp [monomial, Ne.symm h]
 
 @[simp] theorem coefficients_symm_single (α : σ →₀ ℕ) (v : V) :
     (coefficients (R := R)).symm (Finsupp.single α v) = monomial α v := by
@@ -384,7 +384,7 @@ noncomputable def coordinate (f : V →+ S) (p : VectorPolynomial σ R V) : MvPo
   by_cases h : α = β
   · subst β
     simp
-  · simp [h, Ne.symm h]
+  · simp [Ne.symm h]
 
 @[simp] theorem coordinate_sum {κ : Type*} (f : V →+ S) (u : Finset κ)
     (p : κ → VectorPolynomial σ R V) :

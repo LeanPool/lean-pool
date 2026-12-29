@@ -120,7 +120,7 @@ theorem candidateFrontFamilyBounds (cap native : ℝ) (layers variableCount : �
   have hpower : ((variableCount + 1 : ℕ) : ℝ) ^ layers ≤ Real.exp (cap ^ 2) := by
     calc
       _ ≤ (Real.exp cap) ^ layers := pow_le_pow_left₀ (Nat.cast_nonneg _) hVariableExp layers
-      _ = Real.exp ((layers : ℝ) * cap) := (Real.exp_natCast_mul cap layers).symm
+      _ = Real.exp ((layers : ℝ) * cap) := (Real.exp_natCast_mul layers cap).symm
       _ ≤ Real.exp (cap ^ 2) := Real.exp_le_exp.mpr (by nlinarith)
   have hproduct : (layers : ℝ) * (((layers + 1 : ℕ) : ℝ) *
       ((variableCount + 1 : ℕ) : ℝ) ^ layers) ≤ Real.exp (2 * cap + cap ^ 2) := by

@@ -31,7 +31,7 @@ theorem exists_nonzero_row_minor {K ι : Type*} [Field K] [Finite ι] {k : ℕ}
   classical
   have ht : LinearIndependent K A.transpose.row := hA
   have hr : Module.finrank K (Submodule.span K (Set.range A.row)) = k := by
-    rw [← A.rank_eq_finrank_span_row, ← Matrix.rank_transpose]
+    rw [A.finrank_span_range_row, ← Matrix.rank_transpose]
     simpa only [Fintype.card_fin] using ht.rank_matrix
   have hex := Submodule.exists_fun_fin_finrank_span_eq K (Set.range A.row)
   rw [hr] at hex

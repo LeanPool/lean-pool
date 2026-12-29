@@ -60,7 +60,7 @@ theorem factorization_prod_primePart {k : ℕ} (n : Tuple k) (T : Finset ℕ)
       apply Finset.sum_congr rfl
       intro q hq
       rw [primePart_coe n (hT q hq) j, (hT q hq).factorization_pow]
-      simp [Finsupp.single_apply]
+      simp [Finsupp.single_apply, eq_comm]
     _ = _ := by simp
 
 theorem factorization_primeSelect {k : ℕ} (n : Tuple k) (s : Finset ℕ) (j : Fin k) (p : ℕ) :

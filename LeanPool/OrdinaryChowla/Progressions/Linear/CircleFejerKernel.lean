@@ -10,6 +10,7 @@ module
 
 public import LeanPool.OrdinaryChowla.Progressions.Fourier.RectangularGridCharacter
 public import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.MeasureTheory.Group.Integral
 
 /-! # Circle Fejer Kernel -/
 

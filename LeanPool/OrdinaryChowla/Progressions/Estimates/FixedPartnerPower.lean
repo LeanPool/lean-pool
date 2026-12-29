@@ -294,7 +294,7 @@ theorem shiftTestingSeminorm_le_of_nonneg {G ι : Type*} [AddCommGroup G] [Finty
   | inl h =>
     let := h
     have hz : shiftTestingSeminorm B T v = 0 := by
-      simp [shiftTestingSeminorm, shiftTestSeminormAt, Seminorm.sSup_empty]
+      simp [shiftTestingSeminorm, shiftTestSeminormAt]
       rfl
     rw [hz]
     exact mul_nonneg hM (Finset.expect_nonneg (fun x _ => norm_nonneg (v x)))

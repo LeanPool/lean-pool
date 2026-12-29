@@ -27,6 +27,7 @@ theorem exists_divisible_character_extension
     [IsDivisibleBy Q ℤ] (η : A →+ G) (φ : A →+ Q)
     (hker : ∀ x, η x = 0 → φ x = 0) :
     ∃ θ : G →+ Q, ∀ x, θ (η x) = φ x := by
+  letI : IsDivisibleBy Q ℕ := AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.mp inferInstance
   let : Module.Injective ℤ Q := (Module.Baer.of_isDivisibleBy Q).injective
   let f := (QuotientAddGroup.kerLift η).toIntLinearMap
   let g := (QuotientAddGroup.lift η.ker φ (fun x hx => hker x hx)).toIntLinearMap

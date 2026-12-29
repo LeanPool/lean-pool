@@ -96,7 +96,7 @@ theorem chartError_degree (hd : 2 ≤ d) (hp : p.natDegree ≤ d) (hq : q.natDeg
 theorem chartError_top (hd : 2 ≤ d) (hq : q.natDegree ≤ d) :
     (chartError p q Δ s b).coeff d = p.coeff d - q.coeff d := by
   simp [chartError, shift_top hq, coeff_C, coeff_C_mul, coeff_X,
-    show d ≠ 0 by omega, show 1 ≠ d by omega]
+    show d ≠ 0 by omega, show d ≠ 1 by omega]
 
 theorem chartError_next (hd : 2 ≤ d) (hq : q.natDegree ≤ d) :
     (chartError p q Δ s b).coeff (d - 1) =
@@ -108,7 +108,7 @@ theorem chartError_next (hd : 2 ≤ d) (hq : q.natDegree ≤ d) :
     norm_num
     ring
   · simp only [ite_eq_right h, ite_eq_right (show d - 1 ≠ 0 by omega),
-      ite_eq_right (show 1 ≠ d - 1 by omega)]
+      ite_eq_right (show d - 1 ≠ 1 by omega)]
     ring
 
 end Chowla.PrimeTwist.Spectrum
