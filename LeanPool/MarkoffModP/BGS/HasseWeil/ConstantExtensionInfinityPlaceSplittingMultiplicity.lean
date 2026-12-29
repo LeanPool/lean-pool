@@ -1115,6 +1115,8 @@ private theorem infinitySplitting_eq_of_algebraMap_sub_mem_prime
   exact (inferInstance : P.IsPrime).ne_top
     (P.eq_top_of_isUnit_mem hmem hunit)
 
+-- Find the scalar action of `N` on the tensor product through its algebra structure first.
+attribute [local instance high] Algebra.toSMul in
 private theorem
     infinitySplitting_constantQuotient_eq_one_imp_eq_one
     (C N S : Type*) [Field C] [Field N] [Field S]
