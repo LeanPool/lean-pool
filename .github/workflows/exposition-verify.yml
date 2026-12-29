@@ -136,12 +136,9 @@ jobs:
       # broad fallback pull an incompatible cache after every toolchain bump.
       - name: Restore pool build
         id: pool-build
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: ./.github/actions/restore-pool-build
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ steps.build-identity.outputs.revision }}
-          restore-keys: |
-            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+          revision: ${{ steps.build-identity.outputs.revision }}
 
       - name: Restore Lean dependencies
         id: dependency-cache

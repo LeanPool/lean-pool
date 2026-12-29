@@ -11,9 +11,13 @@ from pathlib import Path
 import pytest
 import yaml
 
+from lean_pool.ci_cache import ARTIFACT_PREFIX
 from lean_pool.validation_cache import GLOBAL_INPUTS
+from lean_pool.workflow_disk import COMPRESSION_SCRIPT
 
 WORKFLOWS = Path(__file__).resolve().parents[2] / ".github/workflows"
+ACTIONS = WORKFLOWS.parent / "actions"
+RESTORE_POOL = "./.github/actions/restore-pool-build"
 
 
 DEPENDENCY_PIN = (
@@ -23,14 +27,21 @@ DEPENDENCY_PIN = (
 DEPENDENCY_ARCHIVE_SUFFIX = "-${{ github.run_id }}-${{ github.run_attempt }}-archive"
 
 
+def _step_lists(path: Path) -> list[list[dict]]:
+    """The steps of every job of a workflow, or of a composite action."""
+    document = yaml.safe_load(path.read_text())
+    if "runs" in document:
+        return [document["runs"].get("steps", [])]
+    return [job.get("steps", []) for job in document.get("jobs", {}).values()]
+
+
 def test_shared_cache_paths_and_keys_match() -> None:
     """Cache versions include paths, so consumers must match the producer's contract."""
     contracts = {}
     producers = {}
-    for path in WORKFLOWS.glob("*.yml"):
-        workflow = yaml.safe_load(path.read_text())
-        for job in workflow.get("jobs", {}).values():
-            for step in job.get("steps", []):
+    for path in (*WORKFLOWS.glob("*.yml"), *ACTIONS.glob("*/action.yml")):
+        for steps in _step_lists(path):
+            for step in steps:
                 if not step.get("uses", "").startswith("actions/cache/"):
                     continue
                 settings = step.get("with", {})
@@ -54,8 +65,10 @@ def test_shared_cache_paths_and_keys_match() -> None:
                     else:
                         assert suffix == DEPENDENCY_ARCHIVE_SUFFIX, path
                         assert "restore-keys" not in settings, path
-                elif key.startswith("LeanPoolBuild-v1-"):
-                    category = "build"
+                elif key.startswith("LeanPoolBuild-"):
+                    category = (
+                        "image" if key.startswith("LeanPoolBuild-v2-") else "archive"
+                    )
                     identity = key.rsplit("-${{", 1)[0] + "-"
                     if "restore-keys" in settings:
                         assert settings["restore-keys"].strip() == identity
@@ -66,9 +79,140 @@ def test_shared_cache_paths_and_keys_match() -> None:
                 assert contracts.setdefault(category, contract) == contract, path
                 if step["uses"].startswith("actions/cache/save@"):
                     producers[category] = True
-    assert set(producers) == set(contracts) == {"dependencies", "build"}
+    assert set(contracts) == {"dependencies", "image", "archive"}
+    # Archives of the format before the image are only read.
+    assert set(producers) == {"dependencies", "image"}
     assert contracts["dependencies"][1] == ("~/.elan", ".lake/packages")
-    assert contracts["build"][1] == (".lake/build",)
+    assert contracts["image"][1] == ("${{ runner.temp }}/pool-build-image",)
+    assert contracts["archive"][1] == (".lake/build",)
+    pins = contracts["image"][0].removeprefix("LeanPoolBuild-v2-")
+    assert contracts["archive"][0] == f"LeanPoolBuild-v1-{pins}"
+
+
+def test_pool_build_image_is_mounted_like_the_filesystem_it_replaces() -> None:
+    """The image takes the file and the options of the filesystem a job starts with."""
+    mount = (ACTIONS / "restore-pool-build/mount.sh").read_text()
+    for line in (
+        'image="$RUNNER_TEMP/lean-pool-lake.btrfs"',
+        'truncate -s 100G "$image"',
+        'device=$(sudo losetup --find --show --direct-io=on "$image")',
+        'sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"',
+    ):
+        assert line in COMPRESSION_SCRIPT and line in mount, line
+
+
+def test_a_pool_build_is_found_only_while_its_image_exists() -> None:
+    """A deleted image must read as no build, not as one that cannot be fetched."""
+    action = yaml.safe_load((ACTIONS / "restore-pool-build/action.yml").read_text())
+    pointer, image, download, archive = action["runs"]["steps"]
+    found = "steps.image.outputs.artifact"
+    assert "if" not in pointer
+    assert image["if"] == "steps.pointer.outputs.cache-matched-key != ''"
+    assert download["if"] == f"inputs.lookup-only != 'true' && {found} != ''"
+    assert archive["if"] == f"{found} == ''"
+    for name, output in action["outputs"].items():
+        assert output["value"] == (
+            f"${{{{ {found} != '' && steps.pointer.outputs.{name} "
+            f"|| steps.archive.outputs.{name} }}}}"
+        )
+
+
+def test_saved_pool_build_image_can_be_fetched_and_pruned() -> None:
+    """Ranges need an uncompressed file, and pruning finds it under the cache key."""
+    steps = {
+        step["name"]: step
+        for step in _step_lists(ACTIONS / "save-pool-build/action.yml")[0]
+    }
+    upload = steps["Upload the pool build image"]["with"]
+    assert upload["compression-level"] == 0
+    assert upload["if-no-files-found"] == "error"
+    pointer = steps["Save the name of the pool build image"]["with"]
+    assert upload["name"] == pointer["key"]
+    assert upload["name"].startswith(ARTIFACT_PREFIX)
+    assert list(steps)[-1] == "Verify that the pool build was saved"
+
+
+def test_jobs_that_download_the_pool_build_may_read_artifacts() -> None:
+    """Without the permission GitHub refuses the download."""
+    checked = 0
+    for path in WORKFLOWS.glob("*.yml"):
+        workflow = yaml.safe_load(path.read_text())
+        for name, job in workflow.get("jobs", {}).items():
+            if not any(
+                step.get("uses") == "./.github/actions/restore-pool-build"
+                or "restore-pool-build/fetch.py" in step.get("run", "")
+                or "action=.github/actions/restore-pool-build" in step.get("run", "")
+                for step in job.get("steps", [])
+            ):
+                continue
+            permissions = job.get("permissions", workflow.get("permissions"))
+            assert permissions.get("actions") in ("read", "write"), (path.name, name)
+            checked += 1
+    assert checked >= 9
+
+
+def test_proof_profile_restores_the_pool_build_like_the_shared_action() -> None:
+    """Those jobs check out revisions that may predate the action, so they copy it."""
+    shared = {
+        step.get("id"): step
+        for step in _step_lists(ACTIONS / "restore-pool-build/action.yml")[0]
+    }
+    jobs = yaml.safe_load((WORKFLOWS / "proof-profile.yml").read_text())["jobs"]
+    for name in ("measure", "absolute"):
+        steps = {step.get("name"): step for step in jobs[name]["steps"]}
+        archive = steps["Restore the pool build archive"]
+        for copy, identifier in (
+            (steps["Look up the pool build image"], "pointer"),
+            (archive, "archive"),
+        ):
+            original = shared[identifier]
+            assert copy["uses"] == original["uses"]
+            for setting in ("path", "restore-keys"):
+                assert copy["with"][setting] == original["with"][setting]
+        download = steps["Download and mount the pool build image"]
+        assert download["if"] == "steps.pool-pointer.outputs.cache-matched-key != ''"
+        assert '"origin/main:$action/$script"' in download["run"]
+        assert archive["if"] == "steps.pool-image.outputs.artifact == ''"
+    # Both measure the same revision, so they restore the same build.
+    assert (
+        jobs["measure"]["steps"][3:6] == jobs["absolute"]["steps"][3:6]
+        and jobs["measure"]["steps"][3]["name"] == "Look up the pool build image"
+    )
+
+
+@pytest.mark.parametrize("exists", [True, False])
+def test_proof_profile_mounts_only_an_image_that_exists(
+    tmp_path: Path, exists: bool
+) -> None:
+    """A deleted image leaves the disk alone, so the archive can be restored."""
+    jobs = yaml.safe_load((WORKFLOWS / "proof-profile.yml").read_text())["jobs"]
+    (step,) = [
+        step
+        for step in jobs["measure"]["steps"]
+        if step.get("name") == "Download and mount the pool build image"
+    ]
+    action = tmp_path / ".github/actions/restore-pool-build"
+    action.mkdir(parents=True)
+    (action / "fetch.py").write_text(
+        "import sys\n"
+        "if sys.argv[1] == 'find':\n"
+        f"    print('artifact={'7' if exists else ''}')\n"
+        "else:\n"
+        "    open('fetched', 'w').write(' '.join(sys.argv[2:]))\n"
+    )
+    (action / "mount.sh").write_text("touch mounted\n")
+    output = tmp_path / "output"
+    subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        cwd=tmp_path,
+        env={**os.environ, "RUNNER_TEMP": str(tmp_path), "GITHUB_OUTPUT": str(output)},
+        check=True,
+    )
+    assert output.read_text() == f"artifact={'7' if exists else ''}\n"
+    assert (tmp_path / "mounted").exists() == exists
+    if exists:
+        fetched = (tmp_path / "fetched").read_text()
+        assert fetched == f"7 {tmp_path}/lean-pool-build.btrfs"
 
 
 def test_documentation_publishing_is_dispatched_and_independent() -> None:
@@ -152,7 +296,7 @@ def test_single_and_sharded_builds_use_validation_cache() -> None:
     jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
     assert jobs["gate"]["name"] == "Build project"
     contracts = []
-    for job in ("build", "finalize"):
+    for job in ("projects", "build", "finalize"):
         steps = jobs[job]["steps"]
         names = [step.get("name") for step in steps]
         assert names.index("Restore project validation") < names.index("Lint")
@@ -171,7 +315,66 @@ def test_single_and_sharded_builds_use_validation_cache() -> None:
         contracts.append(restore["with"])
         assert "validation_cache lint" in steps[names.index("Lint")]["run"]
         assert "lint-style LeanPool" in steps[names.index("Text style lint")]["run"]
-    assert contracts[0] == contracts[1]
+    assert contracts[0] == contracts[1] == contracts[2]
+
+
+def test_changed_projects_run_every_check_without_the_pool_build() -> None:
+    """The fast path narrows each Lean check to its projects and drops none."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    steps = {step.get("name"): step for step in jobs["projects"]["steps"]}
+    assert not any(step.get("uses") == RESTORE_POOL for step in steps.values())
+    for name in ("Build the affected projects", "Lint", "Repository quality checks"):
+        assert steps[name]["env"]["PROJECTS"] == "${{ needs.plan.outputs.projects }}"
+        assert "continue-on-error" not in steps[name]
+        assert "if" not in steps[name]
+    quality = steps["Repository quality checks"]["run"]
+    assert "validation_cache quality --repo .. --units $PROJECTS" in quality
+    assert "lean_pool.challenges --repo .. --units $PROJECTS" in quality
+    assert "--static-only" not in quality
+    # What the merge queue reuses from a pull request's successful run.
+    uploads = {
+        step["with"]["name"]
+        for step in steps.values()
+        if step.get("uses", "").startswith("actions/upload-artifact@")
+    }
+    assert uploads == {"lean-validation-receipts", "rebase-project-build"}
+
+
+@pytest.mark.parametrize(
+    ("mode", "jobs"),
+    [
+        ("skip", []),
+        ("projects", ["PROJECTS_RESULT"]),
+        ("single", ["BUILD_RESULT"]),
+        ("rebase", ["REBASE_RESULT"]),
+        ("sharded", ["SHARD_RESULT", "FINALIZE_RESULT"]),
+    ],
+)
+def test_gate_passes_only_when_the_planned_jobs_do(mode: str, jobs: list[str]) -> None:
+    """The protected check fails unless every job of the chosen mode succeeded."""
+    workflow = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())
+    gate = workflow["jobs"]["gate"]
+    (check,) = gate["steps"]
+    results = {name for name in check["env"] if name.endswith("_RESULT")}
+    assert {name.removesuffix("_RESULT").lower() for name in results} == set(
+        gate["needs"]
+    )
+
+    def passes(**changed: str) -> bool:
+        environment = dict.fromkeys(results, "skipped") | {"PLAN_RESULT": "success"}
+        environment |= dict.fromkeys(jobs, "success") | {"MODE": mode} | changed
+        process = subprocess.run(
+            ["bash", "-c", check["run"]],
+            env={**os.environ, **environment},
+            capture_output=True,
+        )
+        return process.returncode == 0
+
+    assert passes()
+    assert not passes(MODE="unknown")
+    for name in ["PLAN_RESULT", *jobs]:
+        for result in ("failure", "cancelled", "skipped"):
+            assert not passes(**{name: result}), (name, result)
 
 
 def test_main_rebuilds_passes_whenever_a_checker_input_changes() -> None:
@@ -289,8 +492,7 @@ def test_uv_setup_names_its_files_once_the_pool_build_is_restored() -> None:
             for step in job.get("steps", []):
                 uses = str(step.get("uses", ""))
                 settings = step.get("with", {})
-                if uses.startswith("actions/cache/restore@"):
-                    restored |= ".lake/build" in settings["path"].split()
+                restored |= uses == RESTORE_POOL and not settings.get("lookup-only")
                 if uses.startswith("astral-sh/setup-uv@") and restored:
                     checked += 1
                     assert settings["cache-dependency-glob"].split() == [
@@ -1060,16 +1262,6 @@ def test_cold_main_push_restores_the_merged_queue_build() -> None:
     assert "steps.queue-full-build.outcome != 'success'" in overlay["if"]
 
 
-def _pool_cache_checks() -> dict[str, dict]:
-    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
-    return {
-        name: step
-        for name, job in jobs.items()
-        for step in job["steps"]
-        if step.get("name") == "Verify pool build cache"
-    }
-
-
 @pytest.mark.parametrize(
     ("listings", "status", "requests"),
     [
@@ -1084,10 +1276,7 @@ def test_pool_cache_check_asks_again_before_reporting_a_missing_cache(
     tmp_path: Path, listings: list[str], status: int, requests: int
 ) -> None:
     """The listing can trail the save; only a cache still unlisted fails the run."""
-    checks = _pool_cache_checks()
-    assert set(checks) == {"build", "finalize"}
-    assert checks["build"] == checks["finalize"]
-    assert "steps.save-build.outcome == 'success'" in checks["build"]["if"]
+    check = _step_lists(ACTIONS / "save-pool-build/action.yml")[0][-1]
     tools = tmp_path / "bin"
     tools.mkdir()
     (tools / "gh").write_text(
@@ -1110,11 +1299,11 @@ def test_pool_cache_check_asks_again_before_reporting_a_missing_cache(
             "-eo",
             "pipefail",
             "-c",
-            checks["build"]["run"],
+            check["run"],
         ],
         env={
             "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}",
-            "KEY": "LeanPoolBuild-v1-Linux-pins-revision",
+            "KEY": "LeanPoolBuild-v2-Linux-pins-revision",
             "GITHUB_REPOSITORY": "owner/repo",
             "REQUESTS": str(tmp_path / "requests"),
             "LISTINGS": str(tmp_path / "listings"),

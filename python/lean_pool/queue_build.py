@@ -11,6 +11,7 @@ import subprocess
 from pathlib import Path
 
 from lean_pool import ci_pr_build, ci_validation_artifacts, rebase_fastpath
+from lean_pool.validation_cache import checker_digest
 
 LOGGER = logging.getLogger(__name__)
 
@@ -42,19 +43,33 @@ def candidate_runs(root: Path, repository: str, base: str, head: str) -> list[di
     return result
 
 
-def merge_owned_receipts(root: Path, incoming: dict, projects: list[str]) -> None:
-    """Promote only a PR's own units; existing hash validation remains authoritative."""
+def _checker(receipt: object) -> str | None:
+    """The checkers that a downloaded receipt says it comes from."""
+    return receipt.get("checker") if isinstance(receipt, dict) else None
+
+
+def merge_queued_receipts(root: Path, incoming: dict, projects: list[str]) -> None:
+    """Promote a PR's own units, and any unit that only it has validated.
+
+    A PR that edits a checker validates every project with it. Its results stand
+    in for those of an older checker, never for ones of the current checker.
+    Existing hash validation remains authoritative.
+    """
     path = root / ".lake/validation-cache/v1/passes.json"
     try:
         current = ci_validation_artifacts.receipts(path.read_bytes())
     except (OSError, ValueError):
         current = {}
+    digests: dict[str, str] = {}
     for key, value in incoming.items():
-        module = key.partition(":")[2]
-        if any(
+        kind, _, module = key.partition(":")
+        owned = any(
             module == f"LeanPool.{p}" or module.startswith(f"LeanPool.{p}.")
             for p in projects
-        ):
+        )
+        if kind not in digests:
+            digests[kind] = checker_digest(root, kind)
+        if owned or (_checker(value) == digests[kind] != _checker(current.get(key))):
             current[key] = value
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
@@ -104,7 +119,7 @@ def main() -> None:
                     projects = rebase_fastpath._projects(
                         root, candidate["base"], candidate["head"]
                     )
-                    merge_owned_receipts(root, incoming, projects)
+                    merge_queued_receipts(root, incoming, projects)
             else:
                 rebase_fastpath.restore(
                     root, args.repository, candidate["run"], candidate["head"]

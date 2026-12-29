@@ -12,11 +12,13 @@ from unittest.mock import patch
 
 import pytest
 
+from lean_pool import ci_validation_artifacts, validation_cache
 from lean_pool.quality import _cached_pool_audits
 from lean_pool.shard_validation import main as shard_main
 from lean_pool.shard_validation import validate_shard
 from lean_pool.validation_cache import (
     GLOBAL_INPUTS,
+    PARALLEL_READ_MODULES,
     WORKERS_VARIABLE,
     Check,
     ValidationCache,
@@ -209,6 +211,64 @@ def test_failures_and_corrupt_receipts_are_rechecked(repository: Path) -> None:
     assert _run(repository)[0].misses == 3
 
 
+def test_recovered_receipt_preserves_matching_main_candidate(
+    repository: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An older PR receipt cannot displace a matching main candidate."""
+    directory = repository / ".lake/validation-cache/v1"
+    source = repository / "LeanPool/A.lean"
+    modules = ["LeanPool.A"]
+    source.write_text("-- old PR source\n")
+    old = ValidationCache(repository, directory)
+    old.check("lint", modules, lambda: [])
+
+    source.write_text("-- validated on main\n")
+    main = ValidationCache(repository, directory)
+    main.check("lint", modules, lambda: [])
+    main.save()
+    fallback = repository / "validation-before-recovery.json"
+    fallback.write_bytes((directory / "passes.json").read_bytes())
+
+    monkeypatch.setattr(ci_validation_artifacts, "source_runs", lambda *_: [(1, True)])
+    monkeypatch.setattr(
+        ci_validation_artifacts, "download_receipts", lambda *_: old.used
+    )
+    assert ci_validation_artifacts.restore_receipts(
+        repository, "owner/repo", "push", "head"
+    )
+
+    without_fallback = ValidationCache(repository, directory)
+    assert without_fallback.check("lint", modules, lambda: ["cache miss"]) == [
+        "cache miss"
+    ]
+    recovered = ValidationCache(repository, directory, fallback=fallback)
+    assert recovered.check("lint", modules, lambda: ["cache miss"]) == []
+    assert recovered.hits == 1
+
+    source.write_text("-- changed since either receipt\n")
+    changed = ValidationCache(repository, directory, fallback=fallback)
+    assert changed.check("lint", modules, lambda: ["must recheck"]) == ["must recheck"]
+    assert changed.hits == 0
+
+
+def test_scoped_validation_drops_malformed_receipt_keys(repository: Path) -> None:
+    """A bad key does not interrupt a scoped run or discard valid receipts."""
+    directory = repository / ".lake/validation-cache/v1"
+    previous = ValidationCache(repository, directory)
+    previous.check("lint", ["LeanPool.B"], lambda: [])
+    previous.save()
+    path = directory / "passes.json"
+    saved = json.loads(path.read_text())
+    saved["receipts"]["lint"] = saved["receipts"]["lint:LeanPool.B"]
+    path.write_text(json.dumps(saved))
+
+    scoped = ValidationCache(repository, directory, units=frozenset({"A"}))
+    scoped.keep_unchecked(lint=False)
+    scoped.check("declarations", ["LeanPool.A"], lambda: [])
+    scoped.save()
+    assert read_receipts(path).keys() == {"lint:LeanPool.B", "declarations:LeanPool.A"}
+
+
 def test_added_deleted_sources_change_coverage(repository: Path) -> None:
     """New files are checked and deleted units are removed from the cache."""
     _run(repository)
@@ -359,10 +419,12 @@ def test_inventory_fallback_preserves_discovered_external_dependencies(
         "LeanPoolLinters/Challenge.olean",
     ],
 )
+@pytest.mark.parametrize("threshold", [1, PARALLEL_READ_MODULES])
 def test_challenge_receipt_expires_when_compiled_bytes_change(
-    repository: Path, artifact: str
+    repository: Path, artifact: str, threshold: int, monkeypatch
 ) -> None:
     """An unchanged Lake sidecar does not preserve a receipt after a byte change."""
+    monkeypatch.setattr(validation_cache, "PARALLEL_READ_MODULES", threshold)
     _inventory(repository, "LeanPool.A", ("LeanPool.B",))
     output = repository / ".lake/build/lib/lean" / artifact
     output.parent.mkdir(parents=True)
@@ -385,6 +447,51 @@ def test_challenge_receipt_expires_when_compiled_bytes_change(
         "fresh validation"
     ]
     assert changed.misses == 1
+
+
+@pytest.mark.parametrize("broken", [False, True])
+def test_reading_inputs_on_every_core_keeps_every_fingerprint(
+    repository: Path, broken: bool, monkeypatch
+) -> None:
+    """Workers only read ahead; a broken inventory still takes the fallback."""
+    _inventory(repository, "LeanPool.A.Detail", ("LeanPool.B", "Mathlib.Shared"))
+    if broken:
+        (repository / ".lake/build/ir/LeanPool/A/Detail.setup.json").write_text("{")
+    compiled = repository / ".lake/build/lib/lean/LeanPool/B.olean"
+    compiled.parent.mkdir(parents=True)
+    compiled.write_bytes(b"compiled")
+    checks = [
+        Check(kind, modules, lambda: [], {"declarations": [modules[0]]})
+        for kind in ("lint", "axioms", "challenge")
+        for modules in pool_units(repository)
+    ]
+    one_by_one = ValidationCache(repository, repository / "one-by-one")
+    one_by_one.check_all(checks)
+    assert not one_by_one.group_sources
+    monkeypatch.setattr(validation_cache, "PARALLEL_READ_MODULES", 1)
+    ahead = ValidationCache(repository, repository / "ahead", workers=2)
+    ahead._read_inputs(checks)
+    read = set(ahead.group_sources)
+    assert (("LeanPool.A", "LeanPool.A.Detail") in read) is not broken
+    assert ("LeanPool.B",) in read
+    assert "LeanPool/B" in ahead.compiled_digests
+    ahead.check_all(checks)
+    assert ahead.used == one_by_one.used
+
+
+def test_inputs_of_other_shards_are_not_read_ahead(
+    repository: Path, monkeypatch
+) -> None:
+    """A shard reads its own units' files, not the whole pool's."""
+    monkeypatch.setattr(validation_cache, "PARALLEL_READ_MODULES", 1)
+    cache = ValidationCache(
+        repository, repository / "shard", units=frozenset({"A"}), workers=2
+    )
+    cache.check_all(
+        [Check("lint", unit, lambda: []) for unit in pool_units(repository)]
+    )
+    assert set(cache.group_sources) == {("LeanPool.A", "LeanPool.A.Detail")}
+    assert repository / "LeanPool/B.lean" not in cache.digests
 
 
 def test_validation_workers_default_and_override(monkeypatch) -> None:
@@ -573,6 +680,50 @@ def test_shard_passes_satisfy_the_whole_pool_run_only_while_inputs_match(
     (repository / "LeanPool/A.lean").write_text("-- edited after the shard ran\n")
     merge_receipts(directory, [fragment.parent])
     assert _run(repository)[1] == ["LeanPool.A", "LeanPool"]
+
+
+def test_scoped_commands_keep_the_passes_of_other_projects(
+    repository: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run for one project rechecks it alone and leaves other receipts in place."""
+    _build_logs(repository)
+    directory = repository / ".lake/validation-cache/v1"
+
+    def run(check: str, *units: str) -> list[str]:
+        scope = ["--units", *units] if units else []
+        monkeypatch.setattr(
+            sys, "argv", ["cache", check, "--repo", str(repository), *scope]
+        )
+        audited: list[str] = []
+
+        def record(root: Path, modules: list[str], **_: object) -> list[str]:
+            audited.append(modules[0])
+            return []
+
+        def checks(root: Path, *, validation_cache: ValidationCache) -> list:
+            return _cached_pool_audits(root, validation_cache)
+
+        with (
+            patch("lean_pool.validation_cache._lint_unit", side_effect=record),
+            patch("lean_pool.quality.run_checks", side_effect=checks),
+            patch("lean_pool.quality._audit_axioms", side_effect=record),
+            patch("lean_pool.quality._run_option_audit", return_value=[]),
+        ):
+            assert main() == 0
+        # Quality audits run concurrently, so they can finish in any order.
+        return sorted(audited)
+
+    assert run("lint") == run("quality") == ["LeanPool", "LeanPool.A", "LeanPool.B"]
+    before = read_receipts(directory / "passes.json")
+    (repository / "LeanPool/B.lean").write_text("-- edited\n")
+    assert run("lint", "B") == run("quality", "B") == ["LeanPool.B"]
+    after = read_receipts(directory / "passes.json")
+    assert after.keys() == before.keys()
+    assert {key for key in after if after[key] != before[key]} == {
+        f"{kind}:LeanPool.B" for kind in ("lint", "axioms", "backdoors", "messages")
+    }
+    # The root index imports B, so a whole-pool run still checks it again.
+    assert run("lint") == ["LeanPool"]
 
 
 def test_shard_keeps_passes_and_reports_a_failing_unit(repository: Path) -> None:

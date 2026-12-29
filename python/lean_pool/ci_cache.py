@@ -18,7 +18,7 @@ LOGGER = logging.getLogger(__name__)
 # downloading the previous copy; the pool build takes several minutes to fetch.
 REPLACEMENT_SETTLING = timedelta(minutes=30)
 CACHE_PREFIXES = (
-    "LeanPoolBuild-v1-",
+    "LeanPoolBuild-v2-",
     "LeanDependencies-v1-",
     "LeanValidation-v1-",
     "DocsInfo-v3-",
@@ -26,6 +26,12 @@ CACHE_PREFIXES = (
     "DocsState-v1-",
     "Exposition-v1-",
 )
+# The pool build's format before December 29, 2026. It belongs to the family of
+# the format that replaced it, so the first settled image retires the archives.
+REPLACED_PREFIXES = {"LeanPoolBuild-v1-": "LeanPoolBuild-v2-"}
+# These entries hold the number of an artifact that has the entry's own key as
+# its name. It is the file that a job downloads, so both are deleted together.
+ARTIFACT_PREFIX = "LeanPoolBuild-v2-"
 
 
 # Lake reports elaboration without a facet and code generation with a module
@@ -89,11 +95,12 @@ def build_revision(root: Path, reference: str = "HEAD") -> str:
 
 def cache_family(key: str) -> str:
     """Limit retention to one known cache kind on one runner operating system."""
-    for prefix in CACHE_PREFIXES:
+    for prefix in (*CACHE_PREFIXES, *REPLACED_PREFIXES):
         if key.startswith(prefix):
             operating_system, separator, identity = key[len(prefix) :].partition("-")
             if operating_system and separator and identity:
-                return prefix + operating_system + "-"
+                current = REPLACED_PREFIXES.get(prefix, prefix)
+                return current + operating_system + "-"
     raise ValueError(f"unsupported cache key: {key}")
 
 
@@ -115,13 +122,18 @@ def _obsolete_before(
     caches: list[dict[str, Any]], replacement: dict[str, Any]
 ) -> list[int]:
     family = cache_family(replacement["key"])
+    replaced = tuple(
+        old + family.removeprefix(new)
+        for old, new in REPLACED_PREFIXES.items()
+        if family.startswith(new)
+    )
     created = replacement.get("created_at", "")
     return sorted(
         cache["id"]
         for cache in caches
         if cache.get("ref") == "refs/heads/main"
         and isinstance(cache.get("key"), str)
-        and cache["key"].startswith(family)
+        and cache["key"].startswith((family, *replaced))
         and cache["id"] != replacement["id"]
         and (not created or cache.get("created_at", "") < created)
     )
@@ -189,20 +201,9 @@ def prune_cache(
     """Remove older main caches after a specific or the newest settled replacement."""
     if key is not None:
         cache_family(key)
-    pages = json.loads(
-        subprocess.check_output(
-            [
-                "gh",
-                "api",
-                "--paginate",
-                "--slurp",
-                f"repos/{repository}/actions/caches?per_page=100",
-            ],
-            text=True,
-            timeout=60,
-        )
+    caches = _listed(
+        f"repos/{repository}/actions/caches?per_page=100", "actions_caches"
     )
-    caches = [cache for page in pages for cache in page["actions_caches"]]
     settled_before = (now or datetime.now(UTC)) - REPLACEMENT_SETTLING
     obsolete = (
         obsolete_caches(caches, key)
@@ -210,18 +211,35 @@ def prune_cache(
         else obsolete_main_caches(caches, settled_before)
     )
     for identifier in obsolete:
-        subprocess.run(
-            [
-                "gh",
-                "api",
-                "--method",
-                "DELETE",
-                f"repos/{repository}/actions/caches/{identifier}",
-            ],
-            check=True,
-            timeout=60,
-        )
+        _delete(f"repos/{repository}/actions/caches/{identifier}")
         LOGGER.info("Removed obsolete main cache %s", identifier)
+    retained = {cache["key"] for cache in caches if cache["id"] not in obsolete}
+    removed = {cache["key"] for cache in caches if cache["id"] in obsolete}
+    for name in sorted(removed - retained):
+        if name.startswith(ARTIFACT_PREFIX):
+            _delete_artifacts(repository, name)
+
+
+def _delete_artifacts(repository: str, name: str) -> None:
+    """Delete every artifact with a name, which reruns can give to several."""
+    query = f"repos/{repository}/actions/artifacts?per_page=100&name={name}"
+    for artifact in _listed(query, "artifacts"):
+        _delete(f"repos/{repository}/actions/artifacts/{artifact['id']}")
+        LOGGER.info("Removed artifact %s of %s", artifact["id"], name)
+
+
+def _listed(path: str, field: str) -> list[dict[str, Any]]:
+    """Read every page of a GitHub listing."""
+    pages = json.loads(
+        subprocess.check_output(
+            ["gh", "api", "--paginate", "--slurp", path], text=True, timeout=60
+        )
+    )
+    return [entry for page in pages for entry in page[field]]
+
+
+def _delete(path: str) -> None:
+    subprocess.run(["gh", "api", "--method", "DELETE", path], check=True, timeout=60)
 
 
 def main() -> None:
