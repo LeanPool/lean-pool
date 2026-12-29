@@ -117,7 +117,7 @@ theorem norm_integral_voltInt_le (ha : 0 ≤ a) {Gb : PicardBase x₀ a r → E 
   have h1 : ‖∫ τ in (0 : ℝ)..p.1, voltInt ha Gb Z p.2 τ‖ ≤ Λ * ‖Z‖ * |(p.1 : ℝ) - 0| :=
     intervalIntegral.norm_integral_le_of_norm_le_const fun τ _ => norm_voltInt_le ha hb Z _ _
   have h2 : |(p.1 : ℝ) - 0| ≤ a := by
-    rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.2.1], p.1.2.2⟩
+    rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.property.1], p.1.property.2⟩
   calc _ ≤ Λ * ‖Z‖ * |(p.1 : ℝ) - 0| := h1
     _ ≤ Λ * ‖Z‖ * a := by gcongr
     _ = a * Λ * ‖Z‖ := by ring
@@ -173,7 +173,7 @@ theorem contractingWith_voltMap (ha : 0 ≤ a) {Gb : PicardBase x₀ a r → E �
         Λ * dist Z Z' * |(p.1 : ℝ) - 0| :=
       intervalIntegral.norm_integral_le_of_norm_le_const fun τ _ => hd τ
     have h2 : |(p.1 : ℝ) - 0| ≤ a := by
-      rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.2.1], p.1.2.2⟩
+      rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.property.1], p.1.property.2⟩
     calc _ ≤ Λ * dist Z Z' * |(p.1 : ℝ) - 0| := h1
       _ ≤ Λ * dist Z Z' * a := by gcongr
       _ = a * Λ * dist Z Z' := by ring
@@ -191,12 +191,12 @@ theorem linear_family [CompleteSpace E] {G : ℝ → E → E →L[ℝ] E} (ha : 
       ∀ x ∈ closedBall x₀ r, ∀ t ∈ Icc (-a) a,
         Y t x = ContinuousLinearMap.id ℝ E + ∫ τ in (0 : ℝ)..t, (G τ x).comp (Y τ x) := by
   classical
-  set Gb : PicardBase x₀ a r → E →L[ℝ] E := fun p => G p.1.1 p.2.1 with hGbdef
+  set Gb : PicardBase x₀ a r → E →L[ℝ] E := fun p => G p.1.val p.2.val with hGbdef
   have hG : Continuous Gb := by
     refine hGc.comp_continuous (f := fun p : PicardBase x₀ a r => ((p.1 : ℝ), (p.2 : E)))
       ((continuous_subtypeVal.comp continuous_fst).prodMk
-        (continuous_subtypeVal.comp continuous_snd)) fun p => ⟨p.1.2, p.2.2⟩
-  have hb : ∀ p, ‖Gb p‖ ≤ Λ := fun p => hGb _ p.1.2 _ p.2.2
+        (continuous_subtypeVal.comp continuous_snd)) fun p => ⟨p.1.property, p.2.property⟩
+  have hb : ∀ p, ‖Gb p‖ ≤ Λ := fun p => hGb _ p.1.property _ p.2.property
   have hc := contractingWith_voltMap ha hG hb hΛ hq
   have : Nonempty (PicardBase x₀ a r →ᵇ (E →L[ℝ] E)) := ⟨0⟩
   set Zs := ContractingWith.fixedPoint (voltMap ha hG hb) hc with hZs
@@ -213,7 +213,7 @@ theorem linear_family [CompleteSpace E] {G : ℝ → E → E →L[ℝ] E} (ha : 
   refine ⟨Y, ?_, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     have : Continuous fun q : ↥(Icc (-a) a ×ˢ closedBall x₀ r) =>
-        Zs (⟨q.1.1, (mem_prod.1 q.2).1⟩, ⟨q.1.2, (mem_prod.1 q.2).2⟩) := by
+        Zs (⟨q.val.1, (mem_prod.1 q.property).1⟩, ⟨q.val.2, (mem_prod.1 q.property).2⟩) := by
       refine Zs.continuous.comp (Continuous.prodMk ?_ ?_)
       · exact (continuous_fst.comp continuous_subtypeVal).subtype_mk _
       · exact (continuous_snd.comp continuous_subtypeVal).subtype_mk _

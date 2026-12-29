@@ -794,8 +794,8 @@ theorem hl_dual_walk_sum {G : GenStage D hr Dm b j₀} {c₀ lam : ℝ} {p : Odd
     ℓ (∑ q : (stageFam G c₀ lam p c).Walk (g + 1) u v,
         Φ ((stageFam G c₀ lam p c).walkDat q) • (stageFam G c₀ lam p c).compMap q ev) =
       ∑ π : StagePath G (g + 1), if π.src = u.val ∧ π.tgt = v.val then
-        Φ (pathDat G c₀ lam p c π) * ℓ (rootPathMap hr u.val.root π.mapList v.val.root ev) else 0
-          := by
+        Φ (pathDat G c₀ lam p c π) * ℓ (rootPathMap hr u.val.root π.mapList v.val.root ev) else
+            0 := by
   rw [sum_stageWalk_eq (by omega) u v ev Φ, ← hl_sum_stagePath, map_sum]
   refine Finset.sum_congr rfl fun st _ => ?_
   split_ifs with hj hc

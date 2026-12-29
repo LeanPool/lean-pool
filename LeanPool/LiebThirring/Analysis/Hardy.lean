@@ -70,7 +70,7 @@ theorem lintegral_coulomb_le_of_fourier (c : Position) (u : Lp E 2 (volume : Mea
     have he' : (∫⁻ x, coulombKernel x c * (‖w n x‖₊ : ℝ≥0∞) ^ 2) =
         ∫⁻ x, coulombKernel x c * (‖(𝓕⁻ (f n)) x‖₊ : ℝ≥0∞) ^ 2 := by
       apply lintegral_congr_ae
-      filter_upwards [(𝓕⁻ (f n)).coeFn_toLp 2 volume] with x hx
+      filter_upwards [(𝓕⁻ (f n)).coeFn_toLp (p := 2) two_ne_zero volume] with x hx
       rw [show w n x = (𝓕⁻ (f n)) x from hx]
     rw [he']
     exact hh

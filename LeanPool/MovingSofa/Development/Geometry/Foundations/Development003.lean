@@ -6580,7 +6580,7 @@ private theorem relative_arg_of_frame_eq_pos_I {t : Real.Angle} {v w : Point}
   have heq : starRingEnd ℂ ((D : ℂ) * Complex.I) * frameComplex t w =
       (D : ℂ) * (starRingEnd ℂ Complex.I * frameComplex t w) := by
     simp [mul_assoc]
-  rw [heq, Complex.arg_ofReal_mul _ hD]
+  rw [heq, Complex.arg_ofReal_mul hD]
   exact arg_conj_I_mul_of_re_pos hw
 
 private theorem relative_arg_of_frame_eq_neg_I {t : Real.Angle} {v w : Point}
@@ -6593,7 +6593,7 @@ private theorem relative_arg_of_frame_eq_neg_I {t : Real.Angle} {v w : Point}
   have heq : starRingEnd ℂ (-(D : ℂ) * Complex.I) * frameComplex t w =
       (D : ℂ) * (starRingEnd ℂ (-Complex.I) * frameComplex t w) := by
     simp [mul_assoc]
-  rw [heq, Complex.arg_ofReal_mul _ hD]
+  rw [heq, Complex.arg_ofReal_mul hD]
   exact arg_conj_neg_I_mul_of_re_pos hw
 
 /-- The midpoint of a nontrivial segment traversed on `[s,t]` is avoided by the cyclic
@@ -6843,10 +6843,10 @@ private theorem supporting_segment_argument_corrections (P Q : Point) (θ : Real
     rw [hframe_sq]
     simpa using hε
   have harg_tm : Complex.arg ((d / 2 : ℝ) * Complex.I) = Real.pi / 2 := by
-    rw [Complex.arg_ofReal_mul _ (half_pos hd), Complex.arg_I]
+    rw [Complex.arg_ofReal_mul (half_pos hd), Complex.arg_I]
   have harg_sm : Complex.arg (-((d / 2 : ℝ) * Complex.I)) = -Real.pi / 2 := by
     rw [show -((d / 2 : ℝ) * Complex.I) = (d / 2 : ℝ) * (-Complex.I) by ring,
-      Complex.arg_ofReal_mul _ (half_pos hd), Complex.arg_neg_I]
+      Complex.arg_ofReal_mul (half_pos hd), Complex.arg_neg_I]
     ring
   have hneg_frame_sm : -frameComplex θ (P - m) = (d / 2 : ℝ) * Complex.I := by
     rw [hframe_sm]

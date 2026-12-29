@@ -88,11 +88,13 @@ private theorem mom_right_inv {m : ℝ} (hm : 0 < m) (z : Phase 2) : momL m (mom
 
 private def scaleE {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) : Phase 2 ≃L[ℝ] Phase 2 :=
   ContinuousLinearEquiv.ofContinuousLinearMap (scaleL m κ) (scaleInvL m κ)
-    (fun z => scale_left_inv hm hκ z) (fun z => scale_right_inv hm hκ z)
+    (ContinuousLinearMap.ext fun z => scale_right_inv hm hκ z)
+    (ContinuousLinearMap.ext fun z => scale_left_inv hm hκ z)
 
 private def momE {m : ℝ} (hm : 0 < m) : Phase 2 ≃L[ℝ] Phase 2 :=
   ContinuousLinearEquiv.ofContinuousLinearMap (momL m) (momInvL m)
-    (fun z => mom_left_inv hm z) (fun z => mom_right_inv hm z)
+    (ContinuousLinearMap.ext fun z => mom_right_inv hm z)
+    (ContinuousLinearMap.ext fun z => mom_left_inv hm z)
 
 /-- The momentum rescaling preserves `deDom`. -/
 private theorem momL_mem {m : ℝ} (hm : 0 < m) {w : Phase 2} (hw : w ∈ deDom) :

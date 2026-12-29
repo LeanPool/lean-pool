@@ -39,7 +39,8 @@ theorem coneTailFun_mem {k : ℕ} (x : Delta (k + 1))
     (hx : (x : Fin (k + 1 + 1) → ℝ) 0 ≠ 1) :
     coneTailFun x ∈ SphereOddDegree.finiteSimplex ℝ (Fin (k + 1)) := by
   refine ⟨fun i => ?_, ?_⟩
-  · exact div_nonneg (x.property.1 _) (sub_nonneg.2 (x.property.2 ▸ Finset.single_le_sum (fun a _ => x.property.1 a)
+  · exact div_nonneg (x.property.1 _) (sub_nonneg.2 (x.property.2 ▸
+        Finset.single_le_sum (fun a _ => x.property.1 a)
       (Finset.mem_univ 0)))
   · have hxsum : (x : Fin (k + 1 + 1) → ℝ) 0 + ∑ i : Fin (k + 1), (x : Fin (k + 1 + 1) → ℝ)
       i.succ = 1 := by

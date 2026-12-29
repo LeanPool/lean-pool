@@ -56,8 +56,8 @@ abbrev ResidueGal := Gal((res (Qpbar p))/(res ℚ_[p]))
 /-- Residue action as a homomorphism. -/
 def residueAction : GQp p →* ResidueGal p where
   toFun g :=
-    { MulSemiringAction.toRingEquiv _ _ g with
-      commutes' := smul_res_algebraMap p g (g.commutes) }
+    AlgEquiv.ofCommutes (MulSemiringAction.toRingEquiv _ _ g)
+      (smul_res_algebraMap p g (g.commutes))
   map_one' := AlgEquiv.ext (fun x => one_smul (GQp p) x)
   map_mul' g h := AlgEquiv.ext (mul_smul g h)
 

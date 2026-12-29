@@ -37,13 +37,13 @@ public lemma csrc_eq (x : Disk) : chartSource x = univ := by
   simp [Model.mark]
 
 private lemma cback_cpos (x y : Disk) : chartInverse x (fullChart x y) = y := by
-  simp [chartInverse, fullChart, coord_eq, Model.fromCoords, y.2]
+  simp [chartInverse, fullChart, coord_eq, Model.fromCoords, y.property]
 
 private lemma target (x y : Disk) :
     coord x '' (chartSource x ∩ leafSet y) = Metric.closedBall 0 1 := by
   ext z
   rw [Metric.mem_closedBall, dist_zero_right, csrc_eq, coord_eq]
-  exact ⟨by rintro ⟨u,-,rfl⟩; exact u.2,
+  exact ⟨by rintro ⟨u,-,rfl⟩; exact u.property,
     fun h => ⟨⟨z,h⟩, ⟨trivial, Unparameterized.leaf _ _⟩,rfl⟩⟩
 
 public lemma ctgt_eq (x : Disk) : leafTarget x = Metric.closedBall 0 1 := target x x
@@ -70,7 +70,7 @@ public instance : PathConnectedSpace Disk := by
   simpa [Metric.closedBall] using
     (convex_closedBall (0 : ℂ) 1).isPathConnected ⟨0, by simp⟩
 
-public lemma inside_iff (x : Disk) : Inside x ↔ ‖x.1‖ < 1 := by
+public lemma inside_iff (x : Disk) : Inside x ↔ ‖x.val‖ < 1 := by
   rw [Inside, ctgt_eq, ← mem_interior_iff_mem_nhds, interior_closedBall _ one_ne_zero,
     coord_eq, Metric.mem_ball, dist_zero_right]
 
@@ -138,13 +138,13 @@ public instance : HasBoundaryCharts Disk n where
   chart x := by
     obtain ⟨g,hg⟩ := LocalInverseWithin.exists_subtype_val (n := n) (s := {w : ℂ | ‖w‖ ≤ 1}) (z
       := x)
-    by_cases hx : 1 + x.1 = 0
-    · have hx' : 1 + -x.1 ≠ 0 := by
-        have : x.1 = -1 := by rw [eq_neg_iff_add_eq_zero, add_comm]; exact hx
+    by_cases hx : 1 + x.val = 0
+    · have hx' : 1 + -x.val ≠ 0 := by
+        have : x.val = -1 := by rw [eq_neg_iff_add_eq_zero, add_comm]; exact hx
         rw [this]; norm_num
       exact ⟨_, _, Complex.reCLM,
-        ((cay_iso hx' (by rw [norm_neg]; exact x.2)).comp (neg_iso x.2)).comp hg⟩
-    · exact ⟨_, _, Complex.reCLM, (cay_iso hx x.2).comp hg⟩
+        ((cay_iso hx' (by rw [norm_neg]; exact x.property)).comp (neg_iso x.property)).comp hg⟩
+    · exact ⟨_, _, Complex.reCLM, (cay_iso hx x.property).comp hg⟩
 
 end Disk
 namespace DiskBundle

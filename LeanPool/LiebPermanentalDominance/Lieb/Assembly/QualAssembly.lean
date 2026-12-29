@@ -786,8 +786,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) 
   have hAspec : A = specMat U ev := by
     rw [specMat_eq]
     conv_lhs => rw [hA.isHermitian.spectral_theorem, Unitary.conjStarAlgAut_apply]
-    rw [Matrix.star_eq_conjTranspose]
-    rfl
+    rw [Matrix.star_eq_conjTranspose]; rfl
   have hev0 : ∀ j, 0 ≤ ev j := fun j => hA.eigenvalues_nonneg j
   -- constants
   have hτ1 : 1 ≤ τ := by linarith
@@ -806,8 +805,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) 
   have ha_mono : ∀ s, a s ≤ a (s + 1) := fun s => pow_le_pow_right₀ hτ1 (by omega)
   have ha_ge : ∀ s, τ ^ 4 ≤ a s := fun s => pow_le_pow_right₀ hτ1 (by omega)
   have ha_succ : ∀ s, a (s + 1) = τ ^ 4 * a s := fun s => by
-    simp only [ha, ← pow_add]
-    ring_nf
+    simp only [ha, ← pow_add]; ring_nf
   have ha_pos : ∀ s, 0 < a s := fun s => lt_of_lt_of_le hτ4pos (ha_ge s)
   have ha0 : a 0 = τ ^ 4 := by simp [ha]
   have ha6 : a 6 = τ ^ 28 := by simp [ha]
@@ -851,8 +849,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) 
       exact specMat_sub_posSemidef U fun j => (hcbp s j).2.2.1
   have hfac : ∀ s : Fin 6, ∃ V : Matrix (Fin n) (Fin (Fintype.card {j // cb s j ≠ 0})) ℂ,
       Qb s = V * Vᴴ := fun s => exists_specMat_gram_of_support U (cb s) fun j => (hcbp s j).1
-  have hks : ∀ s : Fin 6, (Fintype.card {j // cb s j ≠ 0} : ℝ) * a s ≤ TG := by
-    intro s
+  have hks : ∀ s : Fin 6, (Fintype.card {j // cb s j ≠ 0} : ℝ) * a s ≤ TG := fun s => by
     refine le_trans ?_ (hcbTG' s)
     rw [Fintype.card_subtype, Finset.card_eq_sum_ones, Nat.cast_sum, Finset.sum_mul,
       Finset.sum_filter]
@@ -871,8 +868,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) 
     exact h2
   choose H hHc hHt using hheavy
   -- light traces
-  have hTL : ∀ s : Fin 6, ∑ i ∈ (H s)ᶜ, (Qb s i i).re ≤ Cγ * Λ * (TG / τ ^ 4) := by
-    intro s
+  have hTL : ∀ s : Fin 6, ∑ i ∈ (H s)ᶜ, (Qb s i i).re ≤ Cγ * Λ * (TG / τ ^ 4) := fun s => by
     refine (hHt s).trans ?_
     have hk : (Fintype.card {j // cb s j ≠ 0} : ℝ) ≤ TG / τ ^ 4 := by
       rw [le_div_iff₀ hτ4pos]
@@ -915,8 +911,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) 
     (fun x => cb x.1 x.2 ≠ 0) (fun i x hx => by
       simp only [not_not] at hx
       simp [hx])
-  have hgram : ∀ i l, Qtot i l = ∑ r, q i r * star (q l r) := by
-    intro i l
+  have hgram : ∀ i l, Qtot i l = ∑ r, q i r * star (q l r) := fun i l => by
     rw [← hq i l, Fintype.sum_prod_type, hQtot, Matrix.sum_apply]
     refine Finset.sum_congr rfl fun s _ => ?_
     have hg := specMat_gram U (fun j => (hcbp s j).1) i l
@@ -933,8 +928,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) 
     refine Finset.sum_congr rfl fun s _ => ?_
     simp only [hQ1, Matrix.smul_apply, smul_eq_mul, blockRestrict_apply, and_self]
     split_ifs <;> simp
-  have htraceQb : ∀ s, ∑ i, (Qb s i i).re = ∑ j, cb s j := by
-    intro s
+  have htraceQb : ∀ s, ∑ i, (Qb s i i).re = ∑ j, cb s j := fun s => by
     have h := congrArg Complex.re (specMat_trace U hU' (cb s))
     simp only [Matrix.trace, Matrix.diag, Complex.re_sum, Complex.ofReal_re] at h
     exact h

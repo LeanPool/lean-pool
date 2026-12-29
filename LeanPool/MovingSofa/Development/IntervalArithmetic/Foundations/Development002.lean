@@ -5025,7 +5025,7 @@ theorem newtonMap_fderiv_matrix {n : Nat} (Y : Matrix (Fin n) (Fin n) ℝ)
   rw [map_sub, LinearMap.toMatrix'_one, LinearMap.toMatrix'_comp]
   have hmatY : LinearMap.toMatrix' (matrixCLM Y).toLinearMap = Y := by
     change LinearMap.toMatrix' (Matrix.mulVecLin Y) = Y
-    exact LinearMap.toMatrix'_toLin' Y
+    exact Matrix.toMatrix'_mulVecLin Y
   rw [hmatY]
   rfl
 

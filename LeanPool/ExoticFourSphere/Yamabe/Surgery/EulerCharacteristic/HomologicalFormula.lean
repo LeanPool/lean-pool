@@ -89,10 +89,10 @@ include hf in
 /-- The homeo homeomorphism between the spaces in `s ≃ₜ (f '' s)`. -/
 def homeo [T2Space X] [FiniteDimensional ℝ E]
     {s : Set E} (hs : s ⊆ ball 0 1) : s ≃ₜ (f '' s) where
-  toFun x := ⟨f x.1, mem_image_of_mem _ x.2⟩
-  invFun y := ⟨invFunOn f s y.1, (invFunOn_pos y.2).1⟩
-  left_inv x := Subtype.ext (inv hs hf x.2)
-  right_inv y := Subtype.ext (invFunOn_pos y.2).2
+  toFun x := ⟨f x.val, mem_image_of_mem _ x.property⟩
+  invFun y := ⟨invFunOn f s y.val, (invFunOn_pos y.property).1⟩
+  left_inv x := Subtype.ext (inv hs hf x.property)
+  right_inv y := Subtype.ext (invFunOn_pos y.property).2
   continuous_toFun :=
     (hf.cont.mono (hs.trans ball_subset_closedBall)).domRestrict.subtype_mk _
   continuous_invFun := by
@@ -128,7 +128,7 @@ private lemma slide_mem {p : I × E} (hp : p.2 ∈ closedBall 0 1) (hne : p.2 �
     slide p ∈ closedBall 0 1 := by
   rw [mem_closedBall_zero_iff] at hp ⊢
   rw [slide_norm _ hne]
-  exact max_le hp p.1.2.2
+  exact max_le hp p.1.property.2
 
 open Classical in
 private def flow (f : E → X) (p : I × X) : X :=
@@ -151,7 +151,7 @@ private lemma flow_cell (t : I) {x : E} (hx : x ∈ closedBall 0 1) :
   · rw [inv (Subset.refl _) hf (mem (Subset.refl _) hf hx h)]
   have : x ∉ ball 0 1 := fun hx => h (mem_image_of_mem _ hx)
   rw [mem_ball_zero_iff, not_lt] at this
-  rw [slide_eq t x (le_trans t.2.2 this)]
+  rw [slide_eq t x (le_trans t.property.2 this)]
 
 private abbrev rest (f : E → X) (a : Set X) : Set X :=
   (f '' ball 0 1 ∪ a) \ {f 0}
@@ -202,28 +202,28 @@ private lemma flow_mem (hc : IsClosed (f '' ball 0 1 ∪ a)) (t : I)
 /-- Removing the center of the cell recovers the homotopy type of the pre-attachment space. -/
 theorem retract (ha : IsClosed a) (hc : IsClosed (f '' ball 0 1 ∪ a)) :
     Nonempty (a ≃ₕ ↥((f '' ball 0 1 ∪ a) \ {f 0})) := by
-  let i : C(a, rest f a) := ⟨fun x => ⟨x.1, Or.inr x.2, fun (h : x.1 = _) =>
-    disjoint_right.mp hd x.2 ⟨0, mem_ball_self zero_lt_one, h.symm⟩⟩,
+  let i : C(a, rest f a) := ⟨fun x => ⟨x.val, Or.inr x.property, fun (h : x.val = _) =>
+    disjoint_right.mp hd x.property ⟨0, mem_ball_self zero_lt_one, h.symm⟩⟩,
     continuous_subtypeVal.subtype_mk _⟩
-  let h : C(I × rest f a, X) := ⟨fun p => flow f (p.1, p.2.1),
+  let h : C(I × rest f a, X) := ⟨fun p => flow f (p.1, p.2.val),
     (flow_continuous hf hd ha).comp_continuous
       (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
-      (fun p => ⟨mem_univ _, p.2.2⟩)⟩
-  let j : C(rest f a, a) := ⟨fun x => ⟨h (1, x), (flow_mem hf hd hc 1 x.2).2 rfl⟩,
+      (fun p => ⟨mem_univ _, p.2.property⟩)⟩
+  let j : C(rest f a, a) := ⟨fun x => ⟨h (1, x), (flow_mem hf hd hc 1 x.property).2 rfl⟩,
     (h.continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
   refine ⟨{ toFun := i, invFun := j, left_inv := ?_, right_inv := ?_ }⟩
   · rw [show j.comp i = ContinuousMap.id a from
-      ContinuousMap.ext (fun x => Subtype.ext (flow_fix hd 1 x.2))]
+      ContinuousMap.ext (fun x => Subtype.ext (flow_fix hd 1 x.property))]
   · refine Homotopic.symm ⟨{
-      toFun := fun p => ⟨h p, (flow_mem hf hd hc p.1 p.2.2).1⟩
+      toFun := fun p => ⟨h p, (flow_mem hf hd hc p.1 p.2.property).1⟩
       continuous_toFun := h.continuous.subtype_mk _
       map_zero_left := ?_
       map_one_left := fun _ => rfl
     }⟩
     intro x
     apply Subtype.ext
-    change flow f (0, x.1) = x.1
-    rcases x.2.1 with ⟨y, hy, hyx⟩ | hx
+    change flow f (0, x.val) = x.val
+    rcases x.property.1 with ⟨y, hy, hyx⟩ | hx
     · rw [← hyx, flow_cell hf _ (ball_subset_closedBall hy), slide_eq _ _ (norm_nonneg _)]
     exact flow_fix hd _ hx
 
@@ -239,8 +239,8 @@ open AlgebraicTopology.AugmentedSingular AlgebraicTopology.AugmentedSingular.Sus
 /-- The nest homeomorphism between the spaces in `b ≃ₜ a`. -/
 def nest {a : Set s} {b : Set X} (hb : b ⊆ s)
     (h : ∀ x : s, x ∈ a ↔ x.val ∈ b) : b ≃ₜ a where
-  toFun x := ⟨⟨x.1, hb x.2⟩, (h _).mpr x.2⟩
-  invFun y := ⟨y.1.1, (h _).mp y.2⟩
+  toFun x := ⟨⟨x.val, hb x.property⟩, (h _).mpr x.property⟩
+  invFun y := ⟨y.val.val, (h _).mp y.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -248,7 +248,8 @@ lemma room_puncture (n : ℕ) :
     EulerFactor ℚ (Punct (0 : EuclideanSpaceModel n)) (1 - (-1) ^ n) := by
   induction n with
   | zero =>
-    let : IsEmpty (Punct (0 : EuclideanSpaceModel 0)) := ⟨fun x => x.2 (Subsingleton.elim _ _)⟩
+    let : IsEmpty (Punct (0 : EuclideanSpaceModel 0)) :=
+        ⟨fun x => x.property (Subsingleton.elim _ _)⟩
     rw [pow_zero, sub_self]
     exact .empty
   | succ n ih =>
@@ -260,8 +261,8 @@ lemma puncture [FiniteDimensional ℝ E] (f : E ≃ₜ s)
     {x : X} (hx : x ∈ s) :
     EulerFactor ℚ ↥(s \ {x}) (1 - (-1) ^ Module.finrank ℝ E) := by
   let y : s := ⟨x, hx⟩
-  have h : ∀ z : s, z ∈ punct y ↔ z.1 ∈ s \ {x} :=
-    fun z => ⟨fun hn => ⟨z.2, fun e => hn (Subtype.ext e)⟩,
+  have h : ∀ z : s, z ∈ punct y ↔ z.val ∈ s \ {x} :=
+    fun z => ⟨fun hn => ⟨z.property, fun e => hn (Subtype.ext e)⟩,
       fun h e => h.2 (congr_arg Subtype.val e)⟩
   apply EulerFactor.homeomorph (nest sdiff_subset h).symm
   let L : EuclideanSpaceModel (Module.finrank ℝ E) ≃L[ℝ] E :=
@@ -283,11 +284,11 @@ private lemma attach [FiniteDimensional ℝ E] (f : E ≃ₜ s)
     HasEulerCharacteristic ℚ ↥(s ∪ a) ((-1) ^ Module.finrank ℝ E + v) := by
   let A : Set ↥(s ∪ a) := Subtype.val ⁻¹' aᶜ
   let B : Set ↥(s ∪ a) := Subtype.val ⁻¹' {x}ᶜ
-  have hA : ∀ z : ↥(s ∪ a), z ∈ A ↔ z.1 ∈ s :=
-    fun z => ⟨fun hz => z.2.resolve_right hz, fun hz => disjoint_left.mp hd hz⟩
-  have hB : ∀ z : ↥(s ∪ a), z ∈ B ↔ z.1 ∈ (s ∪ a) \ {x} :=
-    fun z => ⟨fun hz => ⟨z.2, hz⟩, fun hz => hz.2⟩
-  have hI : ∀ z : ↥(s ∪ a), z ∈ A ∩ B ↔ z.1 ∈ s \ {x} :=
+  have hA : ∀ z : ↥(s ∪ a), z ∈ A ↔ z.val ∈ s :=
+    fun z => ⟨fun hz => z.property.resolve_right hz, fun hz => disjoint_left.mp hd hz⟩
+  have hB : ∀ z : ↥(s ∪ a), z ∈ B ↔ z.val ∈ (s ∪ a) \ {x} :=
+    fun z => ⟨fun hz => ⟨z.property, hz⟩, fun hz => hz.2⟩
+  have hI : ∀ z : ↥(s ∪ a), z ∈ A ∩ B ↔ z.val ∈ s \ {x} :=
     fun z => and_congr (hA z) Iff.rfl
   rw [show (-1) ^ Module.finrank ℝ E + v = 1 + v - (1 - (-1) ^ Module.finrank ℝ E) by ring]
   refine HasEulerCharacteristic.open_cover (A := A) (B := B) ?_
@@ -300,7 +301,7 @@ private lemma attach [FiniteDimensional ℝ E] (f : E ≃ₜ s)
   have oB : IsOpen B := isClosed_singleton.isOpen_compl.preimage continuous_subtypeVal
   rw [oA.interior_eq, oB.interior_eq]
   intro z _
-  rcases eq_or_ne z.1 x with rfl | hz
+  rcases eq_or_ne z.val x with rfl | hz
   · exact Or.inl ((hA z).mpr hx)
   · exact Or.inr hz
 

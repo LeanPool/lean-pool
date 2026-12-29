@@ -99,17 +99,17 @@ theorem point_iff [Finite S] [CommSemiring (TensorClass K S)]
   constructor
   · intro h
     let v : TensorClass K S → ℝ≥0 := Quotient.lift (fun x => ⟨f x,h.nonneg _⟩)
-      fun _ _ e => Subtype.ext (le_antisymm (h.res e.2) (h.res e.1))
+      fun _ _ e => NNReal.eq (le_antisymm (h.res e.2) (h.res e.1))
     let g : TensorClass K S →+* ℝ≥0 := {
       toFun := v
-      map_zero' := by rw [← ops.zero]; exact Subtype.ext h.zero
-      map_one' := by rw [← ops.one]; exact Subtype.ext h.one
+      map_zero' := by rw [← ops.zero]; exact NNReal.eq h.zero
+      map_one' := by rw [← ops.one]; exact NNReal.eq h.one
       map_mul' := by
         intro x y
         obtain ⟨x,rfl⟩ := tensorClass_onto x
         obtain ⟨y,rfl⟩ := tensorClass_onto y
         rw [← ops.mul]
-        exact Subtype.ext (h.mul x y)
+        exact NNReal.eq (h.mul x y)
       map_add' := by
         intro x y
         obtain ⟨X,_,L,t,hr,ht⟩ := (readingRules K S).exists_rep (cond · x y)
@@ -117,12 +117,12 @@ theorem point_iff [Finite S] [CommSemiring (TensorClass K S)]
           v (cond true x y) + v (cond false x y)
         rw [← ht,← ht,← show tensorClass (Raw.of L (∑ j, t j)).obj = _ from
           (ops.direct L t hr).trans (Fintype.sum_bool _)]
-        exact Subtype.ext ((h.direct L t hr).trans (Fintype.sum_bool _))
+        exact NNReal.eq ((h.direct L t hr).trans (Fintype.sum_bool _))
     }
     exact ⟨g,fun _ => rfl,fun _ _ e => h.res e⟩
   · rintro ⟨g,hg,hm⟩
     exact {
-      nonneg := fun x => by rw [hg]; exact (g _).prop
+      nonneg := fun x => by rw [hg]; exact (g _).val_nonneg
       zero := by simp [hg,ops.zero]
       one := by simp [hg,ops.one]
       mul := fun _ _ => by simp [hg,ops.mul]

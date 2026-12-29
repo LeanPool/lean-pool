@@ -101,9 +101,9 @@ theorem p11_real_slice_identity {n : ℕ} {x : P11Vec n} {r : ℝ} (hr : 0 < r)
         have := hzero_disc hzi
         simpa [hg] using this
       · refine ih z hz fun i hi => hre i ?_
-        have := i.2
+        have := i.isLt
         omega
-  exact fun z hz => hstep n z hz fun i hi => absurd i.2 (by omega)
+  exact fun z hz => hstep n z hz fun i hi => absurd i.isLt (by omega)
 
 /-- Coordinatewise complexification of a real continuous multilinear map
 `(ℝᵃ)ⁿ → ℝᵇ`: `Σ_j (Π_m w_m(j_m)) • ι (P (e_{j_1}, …, e_{j_n}))`. -/

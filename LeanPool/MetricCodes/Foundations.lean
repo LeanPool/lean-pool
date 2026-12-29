@@ -1516,12 +1516,7 @@ theorem layerUp_matrix_rank {k : ℕ} (hk : 2 * k < n) :
         layerUp n k := by
     simpa only [Matrix.toLin'_apply'] using
       LinearMap.mulVecLin_toMatrix' (layerUp n k)
-  change
-    Module.finrank ℝ
-      (LinearMap.range
-        (LinearMap.toMatrix' (layerUp n k)).mulVecLin) =
-      n.choose k
-  rw [hlin]
+  rw [← Matrix.finrank_range_mulVecLin, hlin]
   exact hrange
 
 theorem layerDown_matrix_rank {k : ℕ} (hk : 2 * k < n) :
@@ -1549,12 +1544,7 @@ theorem layerDown_surjective {k : ℕ} (hk : 2 * k < n) :
   calc
     Module.finrank ℝ (LinearMap.range (layerDown n k)) =
         (LinearMap.toMatrix' (layerDown n k)).rank := by
-      change
-        Module.finrank ℝ (LinearMap.range (layerDown n k)) =
-          Module.finrank ℝ
-            (LinearMap.range
-              (LinearMap.toMatrix' (layerDown n k)).mulVecLin)
-      rw [hlin]
+      rw [← Matrix.finrank_range_mulVecLin, hlin]
     _ = n.choose k := layerDown_matrix_rank hk
 
 theorem finrank_ker_layerDown {k : ℕ} (hk : 2 * k < n) :

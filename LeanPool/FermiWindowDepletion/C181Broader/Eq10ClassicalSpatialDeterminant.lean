@@ -42,14 +42,14 @@ theorem eq10_spatial_determinant_action (G : H →L[ℂ] Y)
   let S : Set I := {i | ls i ≠ 0}
   obtain ⟨B, c, e, _, eigen⟩ := eq10_spatial_hilbertBasis_of_band G b ls eig hn
   have he : Injective e := e.injective
-  let ms : B → ℝ := Function.extend e (fun i => ls i.1) 0
+  let ms : B → ℝ := Function.extend e (fun i => ls i.val) 0
   have leftEig (j : B) : (G ∘L G.adjoint) (c j) = (ms j : ℂ) • c j := eigen j
-  have msm (i : S) : ms (e i) = ls i.1 := he.extend_apply _ _ i
+  have msm (i : S) : ms (e i) = ls i.val := he.extend_apply _ _ i
   have msz (j : B) (hj : ¬ ∃ i, e i = j) : ms j = 0 := Function.extend_apply' _ _ _ hj
   have hms0 (j : B) : 0 ≤ ms j := by
     by_cases hj : ∃ i, e i = j
     · obtain ⟨i, rfl⟩ := hj
-      rw [msm]; exact hn i.1
+      rw [msm]; exact hn i.val
     · rw [msz j hj]
   have hsup : support ls ⊆ S := fun _ h => h
   have htB : Summable ms :=
@@ -69,7 +69,7 @@ theorem eq10_spatial_determinant_action (G : H →L[ℂ] Y)
     · obtain ⟨i, rfl⟩ := hj
       dsimp only [w]
       rw [msm]
-      exact (min_le_left _ _).trans (hfFloor i.1)
+      exact (min_le_left _ _).trans (hfFloor i.val)
     · dsimp only [w]
       rw [msz j hj, mul_zero, sub_zero]
       exact min_le_right _ _
@@ -96,10 +96,10 @@ theorem eq10_spatial_determinant_action (G : H →L[ℂ] Y)
     by_cases hj : ∃ i, e i = j
     · obtain ⟨i, rfl⟩ := hj
       rw [he.extend_apply]
-      change -Real.log (1 - (1-z) * ms (e i)) = eq10ModeAction z (ls i.1)
+      change -Real.log (1 - (1-z) * ms (e i)) = eq10ModeAction z (ls i.val)
       rw [msm]
       unfold eq10ModeAction
-      rw [show 1-(1-z) * ls i.1 = z + (1-z) * (1-ls i.1) by ring]
+      rw [show 1-(1-z) * ls i.val = z + (1-z) * (1-ls i.val) by ring]
     · rw [Function.extend_apply' _ _ _ hj]
       change -Real.log (1 - (1-z) * ms j) = 0
       rw [msz j hj, mul_zero, sub_zero, Real.log_one, neg_zero]

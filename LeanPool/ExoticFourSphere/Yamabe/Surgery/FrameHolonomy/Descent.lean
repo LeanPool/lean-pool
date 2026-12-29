@@ -139,7 +139,7 @@ private theorem preimage_connection {Y Z : Type} [TopologicalSpace Y]
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
   let g (x : s) := f x
   have hi : Function.Injective g :=
-    fun x y h => Subtype.ext (hb.injOn x.2 y.2 h)
+    fun x y h => Subtype.ext (hb.injOn x.property y.property h)
   have hp : IsPreconnected (g ⁻¹' (t ∩ t')) := by
     apply ht.preimage_of_isClosedMap hi hc.domRestrict.isClosedMap
     intro y hy
@@ -149,7 +149,7 @@ private theorem preimage_connection {Y Z : Type} [TopologicalSpace Y]
     apply Subset.antisymm
     · exact fun x h => ⟨⟨x, h.1⟩, ⟨hb.mapsTo h.1, (he x h.1).mpr h.2⟩, rfl⟩
     · rintro _ ⟨x, h, rfl⟩
-      exact ⟨x.2, (he _ x.2).mp h.2⟩
+      exact ⟨x.property, (he _ x.property).mp h.2⟩
   rw [eqn]
   exact hp.image _ continuous_subtypeVal.continuousOn
 

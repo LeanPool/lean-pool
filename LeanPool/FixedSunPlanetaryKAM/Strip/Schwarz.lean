@@ -7,9 +7,11 @@ Authors: Scott Armstrong, Zohar Komargodski
 /- Adapted for Lean Pool from scottnarmstrong/KAM-dev at b6af80d73f92. -/
 module
 
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.RemovableSingularity
 public import LeanPool.FixedSunPlanetaryKAM.Strip.AnalyticTaylor
+public import Mathlib.Analysis.Calculus.DSlope
 
 /-!
 # Higher-order Schwarz bounds on complex discs and balls

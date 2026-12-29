@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Schanuel.TensorPrice.Labels
+public import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # TensorPrice: stretching sites, price extension.

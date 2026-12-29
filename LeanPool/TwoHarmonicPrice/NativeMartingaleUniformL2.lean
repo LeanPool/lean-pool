@@ -23,7 +23,7 @@ namespace C201.AppendixB.Path
 theorem continuous_closedWindowNNReal (T : ℝ≥0) : Continuous (closedWindowNNReal (T := T)) := by
   have eq : closedWindowNNReal (T := T) = (fun r : Icc (0 : ℝ) (T : ℝ) => r.val.toNNReal) := by
     funext r
-    apply Subtype.ext
+    apply NNReal.eq
     exact (Real.coe_toNNReal _ r.property.1).symm
   rw [eq]
   exact continuous_real_toNNReal.comp continuous_subtypeVal
@@ -64,10 +64,7 @@ private theorem martingale_coarse_left_le (T : ℝ≥0) {n q : ℕ} (hn : 0 < n)
   have emb :
     nativeMartingaleUniformDate T (n * q) (q * (z / q)) =
       nativeMartingaleUniformDate T n (z / q) := by
-    apply Subtype.ext
-    change
-      ((nativeMartingaleUniformDate T (n * q) (q * (z / q))) : ℝ) =
-        ((nativeMartingaleUniformDate T n (z / q)) : ℝ)
+    apply NNReal.eq
     rw [native_martingale_uniform_date_val T (Nat.mul_pos hn hq)
         (zf.trans (min_le_right k (n * q))),
       native_martingale_uniform_date_val T hn zq, native_uniform_embedded_date _ _ hn hq]

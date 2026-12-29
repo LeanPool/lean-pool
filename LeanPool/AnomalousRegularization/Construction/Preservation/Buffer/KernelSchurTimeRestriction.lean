@@ -326,8 +326,8 @@ theorem finalPhase_value_norm_le_contextSize
   let g := fun s : ℝ => F p dd n t
     (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
   let C : C(AddCircle (1 : ℝ), ℂ) := ⟨hp.lift, periodic_profileLift_continuous g hc hp⟩
-  have hcoeff : ∀ h : ℤ, ‖AddCircle.fourierCoeff C h‖ₑ ≤ ctxModeSup D b j₀ i p.val (F p) mres h
-    := by
+  have hcoeff : ∀ h : ℤ, ‖AddCircle.fourierCoeff C h‖ₑ ≤
+      ctxModeSup D b j₀ i p.val (F p) mres h := by
     intro h
     have heq : AddCircle.fourierCoeff C h =
       finalPhaseCoeff (transverseIndex p.val) (F p dd n t) x h :=

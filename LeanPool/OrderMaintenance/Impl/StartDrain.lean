@@ -1578,8 +1578,7 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat} {side : Li
     intro r h1 h2
     simp [L2, Machine.State.upd, h1, h2]
   obtain ⟨S', L', c, he, hc, hS', hws', hF⟩ := evalF_loop (κ := κ) (x := "j") (n := .var "nk")
-    (b := chBody)
-    (s := St) (L := L2) (N := kids.length) (by simp [Exp.ev, L2, Machine.State.upd])
+    (b := chBody) (s := St) (L := L2) (N := kids.length) (by simp [Exp.ev, L2, Machine.State.upd])
     (fun j S L' => S = LK.put (((kids.take j).filter sel).foldl F St) u
         (((kids.take j).filter sel).map fun e => (e, 0)) .children ∧
       L' "ws" = (((kids.take j).filter sel).map (sWt t v)).sum ∧
@@ -1613,8 +1612,7 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat} {side : Li
       rw [hvSS, lookup_encS] at hfk hvk'
       rw [hvSS] at hck
       have e2 := evalF_call_ok (q := lookupP .side) (args := [.var "v", .var "e"]) (ds := ["f",
-        "x"]) (L := L3)
-        (by simp [evList, Exp.ev, L3, Machine.State.upd, hv1]) ek
+        "x"]) (L := L3) (by simp [evList, Exp.ev, L3, Machine.State.upd, hv1]) ek
       set L4 := Machine.State.setLocs L3 ["f", "x"] ((lookupP .side).rets.map Lk)
       have h4f : L4 "f" = if ((lookup side kids[j]).map sideN).isSome then 1 else 0 := by
         simp [L4, lookupP, Machine.State.setLocs, Machine.State.upd, hfk]
@@ -1660,11 +1658,8 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat} {side : Li
               one_ne_zero ew,
               by simp [Exp.cost]⟩
           · have ew := evalF_wrN_ok (κ := κ) (s := S) (L := L4) (k := .livePar) (i := .var "e")
-              (e := .var "u")
-              (j := kids[j]) (w := u) (by simp [Exp.ev, h4e]) (by simp [Exp.ev, h4u]) (by
-                rw [hfs]
-                exact (hkSN h1).1)
-              rfl
+              (e := .var "u") (j := kids[j]) (w := u) (by simp [Exp.ev, h4e])
+              (by simp [Exp.ev, h4u]) (by rw [hfs]; exact (hkSN h1).1) rfl
             have hs5 : { S with
               nodes := S.nodes.modify kids[j] (NF.set · u .livePar)
             } = S5 := by simp only [S5, setParentS, h1, ite_false]; rfl

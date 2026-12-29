@@ -171,7 +171,8 @@ theorem contractingWith_picardMap (h : PicardBounds F x₀ a r ρ L Λ) :
       rw [intervalIntegral.integral_sub (hint y) (hint z)]; abel
     rw [this]
     have h1 : ‖∫ τ in (0 : ℝ)..p.1, (picardIntegrand F h.nonneg_time y.val p.2 τ -
-          picardIntegrand F h.nonneg_time z.val p.2 τ)‖ ≤ Λ * dist y.val z.val * |(p.1 : ℝ) - 0| := by
+          picardIntegrand F h.nonneg_time z.val p.2 τ)‖ ≤ Λ * dist y.val z.val * |(p.1 : ℝ) -
+              0| := by
       refine intervalIntegral.norm_integral_le_of_norm_le_const fun τ _ => ?_
       rw [← dist_eq_norm]
       refine (h.lipschitz.dist_le_mul _ (y.property _) _ (z.property _)).trans ?_
@@ -326,7 +327,8 @@ theorem picard_family (h : PicardBounds F x₀ a r ρ L Λ) :
     have hsub : ∀ s ∈ Icc (-a) a, uIcc 0 s ⊆ Icc (-a) a := fun s hs =>
       uIcc_subset_Icc ⟨by linarith [hs.1, hs.2, ht.1, ht.2],
           by linarith [hs.1, hs.2, ht.1, ht.2]⟩ hs
-    have hint : IntervalIntegrable (fun τ => F (picardExt ha ys.val τ x)) MeasureTheory.volume 0 t :=
+    have hint : IntervalIntegrable (fun τ => F (picardExt ha ys.val τ x)) MeasureTheory.volume 0
+        t :=
       (hg.mono (hsub t (Ioo_subset_Icc_self ht))).intervalIntegrable
     have hd : HasDerivAt (fun s => ∫ τ in (0 : ℝ)..s, F (picardExt ha ys.val τ x))
         (F (picardExt ha ys.val t x)) t :=

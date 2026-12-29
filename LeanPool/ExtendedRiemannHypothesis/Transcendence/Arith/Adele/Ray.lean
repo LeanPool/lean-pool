@@ -70,7 +70,7 @@ lemma exists_pi (ha : ∀ i, IsOpen (A i)) {s : Set (Πʳ i, [X i, A i])} (hs : 
     ∃ U, (∀ i, U i ∈ 𝓝 (x i)) ∧ (∀ᶠ i in cofinite, U i = A i) ∧ pi U ⊆ s := by
   let S := {i | x i ∈ A i}
   let x' : Πʳ i, [X i, A i]_[𝓟 S] := ⟨x, fun _ hi => hi⟩
-  have h : cofinite ≤ 𝓟 S := le_principal_iff.mpr x.2
+  have h : cofinite ≤ 𝓟 S := le_principal_iff.mpr x.property
   have h' : inclusion X A h ⁻¹' s ∈ 𝓝 x' := (continuous_inclusion h).tendsto x' hs
   rw [isEmbedding_coe_of_principal.isInducing.nhds_eq_comap, nhds_pi, mem_comap] at h'
   obtain ⟨t, ht, hts⟩ := h'
@@ -98,14 +98,14 @@ lemma isCompact_pi (ha : ∀ i, IsOpen (A i)) (hU : ∀ i, IsCompact (U i))
     IsCompact (pi U : Set (Πʳ i, [X i, A i])) := by
   have (i : ι) : CompactSpace (U i) := isCompact_iff_compactSpace.mp (hU i)
   let f (y : Π i, U i) : Πʳ i, [X i, A i] :=
-    ⟨fun i => y i, he.mono fun i hi => hi (y i).2⟩
+    ⟨fun i => y i, he.mono fun i hi => hi (y i).property⟩
   have hc : Continuous f :=
     continuous_iff_continuousAt.mpr fun _ => (tendsto_iff ha).mpr
       ⟨fun i => (continuous_subtypeVal.comp (continuous_apply i)).tendsto _,
-        _, he, .of_forall fun y i hi => hi (y i).2⟩
+        _, he, .of_forall fun y i hi => hi (y i).property⟩
   have hr : Set.range f = pi U := by
     apply Set.Subset.antisymm
-    · rintro _ ⟨y, rfl⟩ i; exact (y i).2
+    · rintro _ ⟨y, rfl⟩ i; exact (y i).property
     exact fun y hy => ⟨fun i => ⟨y i, hy i⟩, rfl⟩
   exact hr ▸ isCompact_range hc
 
@@ -229,7 +229,7 @@ lemma prod_single_apply (s : Finset (Place K)) (x : ∀ v : Place K, v.Completio
 open scoped Classical in
 lemma hasProd_single (x : Idele K) : HasProd (fun w => single w (x w)) x := by
   change Tendsto _ atTop (𝓝 x)
-  refine tendsto_iff.mpr ⟨fun w => ?_, _, x.2, ?_⟩
+  refine tendsto_iff.mpr ⟨fun w => ?_, _, x.property, ?_⟩
   · apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop ({w} : Finset (Place K))] with s hs
     rw [prod_single_apply, ite_eq_left (hs (by simp))]
@@ -578,7 +578,7 @@ lemma restricted_mono : Monotone (restricted K) :=
 open scoped Classical in
 lemma exists_restricted (x : Idele K) :
     ∃ s : Set Nat.Primes, s.Finite ∧ x ∈ restricted K s := by
-  have h : {w | x w ∉ w.subgroup}.Finite := x.2
+  have h : {w | x w ∉ w.subgroup}.Finite := x.property
   obtain ⟨s, hs, h⟩ := exists_places h
   exact ⟨s, hs, mem_level.mpr fun w hw => of_not_not (fun hx => hw (h hx))⟩
 
@@ -650,7 +650,7 @@ lemma extendFun_eq {x : Idele K} {y : level S} (hy : represents S m x y) :
     have he := diag.range.div_mem hy hz
     rwa [div_div_div_cancel_left] at he
   obtain ⟨a, ha⟩ := hh
-  have ha' : diag a ∈ level S := ha ▸ (level S).div_mem z.2 y.2
+  have ha' : diag a ∈ level S := ha ▸ (level S).div_mem z.property y.property
   rw [← div_eq_one, ← map_div, show z / y = ⟨diag a, ha'⟩ from Subtype.ext ha.symm, hf]
 
 open scoped Classical in

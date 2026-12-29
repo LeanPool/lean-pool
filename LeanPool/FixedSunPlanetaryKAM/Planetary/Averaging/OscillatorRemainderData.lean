@@ -101,7 +101,7 @@ theorem firstBlock_single_cast (j : Fin n) :
 theorem firstBlock_single_nat (k : Fin m) :
     firstBlock (b := m) (Pi.single (Fin.natAdd n k) (1 : ℂ) : Fin (n + m) → ℂ) = 0 := by
   funext i
-  have := i.2
+  have := i.isLt
   simp [firstBlock, Pi.single_apply, Fin.ext_iff]
   omega
 
@@ -252,6 +252,79 @@ theorem osc_bracket_bound_le (m : ℕ) {W Mx A Φ d : ℝ} (hd : 0 < d) (hA : 0 
 end Numerics
 
 section Main
+
+private theorem osc_remainder_integral_formula {n m J : ℕ} {D : Set (Fin n → ℝ)}
+    {r rp rq S ρ ρp ρq σ K α δ : ℝ} {h : (Fin n → ℂ) → ℂ} {f : CHam (n + m)}
+    {gj : Fin J → CHam (n + m)} (hα : 0 < α) (hK : 0 ≤ K)
+    (hh : DifferentiableOn ℂ h (actionNbhd D r)) (hdiv : DivisorBound (actionNbhd D r) K {0} h α)
+    (hf : oscClass D r rp rq S f) (hδ : oscBound D r rp rq S f δ) :
+    let Ψ : CPhase (n + m) → CPhase (n + m) := oscStepMap D r rp rq S ρ ρp ρq σ K h f
+    let g : CPhase (n + m) → ℂ := fun z ↦ ∑ j, gj j z
+    let gp : CPhase (n + m) → ℂ := fun z ↦ g z + coeff (oscFunction f) (oscPack z).2 0
+    let fp : CPhase (n + m) → ℂ := fun z ↦ h (firstBlock (Ψ z).2) + g (Ψ z) + f (Ψ z) - h
+      (firstBlock z.2) - gp z
+    let φ : CHam (n + m) := oscGen K h f
+    let O : Set (CPhase (n + m)) := oscDom D (r - ρ) (rp - ρp) (rq - ρq) (S - σ)
+    let U : Set (CPhase (n + m)) := oscDom D (r - 3 * ρ / 2) (rp - 3 * ρp / 2) (rq - 3 * ρq / 2)
+      (S - 3 * σ / 2)
+    let V : Set (CPhase (n + m)) := oscDom D (r - 2 * ρ) (rp - 2 * ρp) (rq - 2 * ρq) (S - 2 * σ)
+    let v : ℝ → CHam (n + m) := oscRemIntegrand K φ g f
+    0 < ρ → 0 < ρp → 0 < ρq → 0 < σ → 2 * σ < S → 0 < S →
+    oscClass D r rp rq S (oscTruncate K f) →
+    let Φ : ℝ := δ / (2 * π * α)
+    OscFlowHyp D r rp rq S ρ ρp ρq σ Φ (oscGen K h f) →
+    (∀ (j : Fin J), oscClass D r rp rq S (gj j)) →
+    oscClass D r rp rq S g →
+    O ⊆ oscDom D r rp rq S →
+    IsOpen O →
+    V ⊆ oscDom D r rp rq S →
+    ∀ z ∈ V, V ⊆ U →
+    fp z =
+      (∫ (t : ℝ) in 0..1, v t (flow (hamiltonianVectorFieldℂ φ) O t z)) + f (Ψ z) -
+        oscTruncate K f (Ψ z) := by
+  intro Ψ g gp fp φ O U V v h1 h3 h5 h7 h8 hS t1 Φ H hgcl hgsum hOr hOopen hOr' z hz hVU
+  have hz' := H.half (hVU hz)
+  have htraj : ∀ t ∈ Icc (-1 : ℝ) 1, flow (KAM.hamiltonianVectorFieldℂ φ) O t z ∈ O :=
+    fun t ht => ((flow_a H.smallField hz').2.1 t ht).1
+  have hH0 : DifferentiableOn ℂ (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) O := by
+    have hfb : Differentiable ℂ (fun w : CPhase (n + m) => firstBlock (b := m) w.2) := fun w =>
+      (oscActionL n m).differentiableAt
+    exact hh.comp hfb.differentiableOn fun w hw => (mem_oscDom_iff.1 (hOr hw)).2.1
+  have hf0 : DifferentiableOn ℂ (fun w => g w + oscTruncate K f w) O :=
+    (hgsum.1.mono hOr).add (t1.1.mono hOr)
+  have T := taylor_poschel (W := H.W) (Ω := O) (Ω₁ := O) (φ := φ)
+    (h := fun w : CPhase (n + m) => h (firstBlock (b := m) w.2))
+    (f₀ := fun w => g w + oscTruncate K f w) H.φ_diff H.smallField hOopen subset_rfl hH0 hf0
+    hz' htraj
+  have hbr : ∀ w ∈ O, poissonBracket (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) φ w =
+      coeff (oscFunction f) (oscPack w).2 0 - oscTruncate K f w := fun w hw =>
+    osc_hom_bracket hS hK hα hh hdiv hf hδ w (hOr hw)
+  have hint : (∫ t in (0 : ℝ)..1, poissonBracket (fun w => ((1 - t : ℝ) : ℂ) *
+      poissonBracket (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) φ w +
+        (g w + oscTruncate K f w)) φ (flow (KAM.hamiltonianVectorFieldℂ φ) O t z)) =
+      ∫ t in (0 : ℝ)..1, v t (flow (KAM.hamiltonianVectorFieldℂ φ) O t z) := by
+    refine intervalIntegral.integral_congr fun t ht => ?_
+    have ht' : t ∈ Icc (0 : ℝ) 1 := by rwa [Set.uIcc_of_le zero_le_one] at ht
+    have hy := htraj t ⟨by linarith [ht'.1], ht'.2⟩
+    change _ = poissonBracket (fun z => g z + ((1 - t : ℝ) : ℂ) *
+      coeff (oscFunction f) (oscPack z).2 0 + (t : ℂ) * oscTruncate K f z) φ _
+    refine pb_congr_eventually (Filter.eventuallyEq_of_mem (hOopen.mem_nhds hy) fun w hw => ?_)
+    show ((1 - t : ℝ) : ℂ) * poissonBracket (fun w : CPhase (n + m) =>
+      h (firstBlock (b := m) w.2)) φ w + (g w + oscTruncate K f w) = _
+    rw [hbr w hw]
+    push_cast
+    ring
+  have hz0 : poissonBracket (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) φ z =
+      coeff (oscFunction f) (oscPack z).2 0 - oscTruncate K f z :=
+    osc_hom_bracket hS hK hα hh hdiv hf hδ z (hOr' hz)
+  rw [hint] at T
+  change h (firstBlock (b := m) (Ψ z).2) + g (Ψ z) + f (Ψ z) - h (firstBlock (b := m) z.2) -
+    (g z + coeff (oscFunction f) (oscPack z).2 0) = _
+  have T' : h (firstBlock (b := m) (Ψ z).2) + (g (Ψ z) + oscTruncate K f (Ψ z)) =
+      h (firstBlock (b := m) z.2) + poissonBracket (fun w : CPhase (n + m) =>
+        h (firstBlock (b := m) w.2)) φ z + (g z + oscTruncate K f z) +
+      ∫ t in (0 : ℝ)..1, v t (flow (KAM.hamiltonianVectorFieldℂ φ) O t z) := T
+  linear_combination T' + hz0
 
 theorem osc_remainder_decomposition {n m J : ℕ} {D : Set (Fin n → ℝ)}
     {r rp rq S ρ ρp ρq σ K α δ : ℝ}
@@ -444,53 +517,10 @@ theorem osc_remainder_decomposition {n m J : ℕ} {D : Set (Fin n → ℝ)}
     rfl
   · intro z hz
     have hVU : V ⊆ U := oscDom_mono (by linarith) (by linarith) (by linarith) (by linarith)
-    have hz' := H.half (hVU hz)
-    have htraj : ∀ t ∈ Icc (-1 : ℝ) 1, flow (KAM.hamiltonianVectorFieldℂ φ) O t z ∈ O :=
-      fun t ht => ((flow_a H.smallField hz').2.1 t ht).1
-    have hH0 : DifferentiableOn ℂ (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) O := by
-      have hfb : Differentiable ℂ (fun w : CPhase (n + m) => firstBlock (b := m) w.2) := fun w =>
-        (oscActionL n m).differentiableAt
-      exact hh.comp hfb.differentiableOn fun w hw => (mem_oscDom_iff.1 (hOr hw)).2.1
-    have hf0 : DifferentiableOn ℂ (fun w => g w + oscTruncate K f w) O :=
-      (hgsum.1.mono hOr).add (t1.1.mono hOr)
-    have T := taylor_poschel (W := H.W) (Ω := O) (Ω₁ := O) (φ := φ)
-      (h := fun w : CPhase (n + m) => h (firstBlock (b := m) w.2))
-      (f₀ := fun w => g w + oscTruncate K f w) H.φ_diff H.smallField hOopen subset_rfl hH0 hf0
-      hz' htraj
-    have hbr : ∀ w ∈ O, poissonBracket (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) φ w =
-        coeff (oscFunction f) (oscPack w).2 0 - oscTruncate K f w := fun w hw =>
-      osc_hom_bracket hS hK hα hh hdiv hf hδ w (hOr hw)
-    have hint : (∫ t in (0 : ℝ)..1, poissonBracket (fun w => ((1 - t : ℝ) : ℂ) *
-        poissonBracket (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) φ w +
-          (g w + oscTruncate K f w)) φ (flow (KAM.hamiltonianVectorFieldℂ φ) O t z)) =
-        ∫ t in (0 : ℝ)..1, v t (flow (KAM.hamiltonianVectorFieldℂ φ) O t z) := by
-      refine intervalIntegral.integral_congr fun t ht => ?_
-      have ht' : t ∈ Icc (0 : ℝ) 1 := by rwa [Set.uIcc_of_le zero_le_one] at ht
-      have hy := htraj t ⟨by linarith [ht'.1], ht'.2⟩
-      change _ = poissonBracket (fun z => g z + ((1 - t : ℝ) : ℂ) *
-        coeff (oscFunction f) (oscPack z).2 0 + (t : ℂ) * oscTruncate K f z) φ _
-      refine pb_congr_eventually (Filter.eventuallyEq_of_mem (hOopen.mem_nhds hy) fun w hw => ?_)
-      show ((1 - t : ℝ) : ℂ) * poissonBracket (fun w : CPhase (n + m) =>
-        h (firstBlock (b := m) w.2)) φ w + (g w + oscTruncate K f w) = _
-      rw [hbr w hw]
-      push_cast
-      ring
-    have hz0 : poissonBracket (fun w : CPhase (n + m) => h (firstBlock (b := m) w.2)) φ z =
-        coeff (oscFunction f) (oscPack z).2 0 - oscTruncate K f z :=
-      osc_hom_bracket hS hK hα hh hdiv hf hδ z (hOr' hz)
-    rw [hint] at T
-    change h (firstBlock (b := m) (Ψ z).2) + g (Ψ z) + f (Ψ z) - h (firstBlock (b := m) z.2) -
-      (g z + coeff (oscFunction f) (oscPack z).2 0) = _
-    have T' : h (firstBlock (b := m) (Ψ z).2) + (g (Ψ z) + oscTruncate K f (Ψ z)) =
-        h (firstBlock (b := m) z.2) + poissonBracket (fun w : CPhase (n + m) =>
-          h (firstBlock (b := m) w.2)) φ z + (g z + oscTruncate K f z) +
-        ∫ t in (0 : ℝ)..1, v t (flow (KAM.hamiltonianVectorFieldℂ φ) O t z) := T
-    linear_combination T' + hz0
+    exact osc_remainder_integral_formula hα hK hh hdiv hf hδ h1 h3 h5 h7 h8 hS t1 H hgcl
+      hgsum hOr hOopen hOr' z hz hVU
 
 end Main
-
-
-
 
 end KAM.Planetary
 

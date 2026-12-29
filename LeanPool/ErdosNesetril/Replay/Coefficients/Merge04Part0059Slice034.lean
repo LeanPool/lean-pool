@@ -10298,7 +10298,8 @@ noncomputable def rows : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge08Part0002Slice069.rows ++
     EN.Certificate.ReplayResidualRows.Merge08Part0002Slice070.rows
 
-private theorem leftRowsEnd : EN.Certificate.ReplayResidualRows.Merge07Part0004.rows.drop 27051 = [] :=
+private theorem leftRowsEnd : EN.Certificate.ReplayResidualRows.Merge07Part0004.rows.drop 27051 =
+    [] :=
   List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add
     (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add
     (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add

@@ -118,7 +118,7 @@ theorem inverseTime_continuous :
   exact
     ((SpeedChange.inverseClock_continuous (translation Ω) (liftedDensity φ ρ) hm
               (fun q => hρ (evaluation φ q))).comp
-          hp).subtype_mk
+          hp).nonnegMk
       _
 
 theorem lift_evaluation (p : ℝ × Ω) (hp : 0 ≤ p.1) (t : ℝ≥0) :

@@ -205,7 +205,8 @@ public theorem exists_box (K : Type*) [Field K] [NumberField K]
   obtain ⟨b, hW, hZ, h⟩ := hb
   refine ⟨b, hW, ?_, h⟩
   intro p hp hpm φ x y hxy
-  refine Subtype.ext ((hZ x x.property).eq_of_map_eq (hZ y y.property) hp (lt_of_lt_of_le ?_ hpm) φ hxy)
+  refine Subtype.ext ((hZ x x.property).eq_of_map_eq (hZ y y.property) hp
+      (lt_of_lt_of_le ?_ hpm) φ hxy)
   have hm' : 1 ≤ (m : ℝ) := by exact_mod_cast h1
   have hlog : log 2 ≤ (m : ℝ) := by
     linarith [log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)]

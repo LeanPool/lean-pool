@@ -330,7 +330,7 @@ lemma eventually_uniform {P : ℝ → Sector → Prop}
     (h : ∀ s : Sector, s.Valid → ∀ᶠ x in atTop, P x s) :
     ∀ᶠ x in atTop, ∀ s : Sector, s.Valid → P x s := by
   have h' : ∀ᶠ x in atTop, ∀ s : {s : Sector // s.Valid}, P x s :=
-    eventually_all.mpr fun s => h s.1 s.2
+    eventually_all.mpr fun s => h s.val s.property
   exact h'.mono fun _ hx s hs => hx ⟨s,hs⟩
 
 /-- The core starts above the exterior layer on the junction. -/

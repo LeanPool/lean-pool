@@ -337,8 +337,8 @@ theorem derivative_hermite (k : ℕ) :
       rw [inv_sqrt_factorial_eq n, Nat.cast_succ, ← mul_assoc,
         Real.mul_self_sqrt (by positivity), mul_comm]
     rw [hermite, hermite, Polynomial.derivative_C_mul, Polynomial.derivative_map,
-      Polynomial.derivative_hermite_succ, add_tsub_cancel_right, ← Polynomial.coe_mapRingHom,
-      map_nsmul, Polynomial.coe_mapRingHom, nsmul_eq_mul, ← mul_assoc, ← mul_assoc,
+      Polynomial.derivative_hermite, add_tsub_cancel_right, Polynomial.map_mul,
+      Polynomial.map_natCast, ← mul_assoc, ← mul_assoc,
       ← Polynomial.C_mul, ← Polynomial.C_eq_natCast, ← Polynomial.C_mul, h]
 
 /-- The factors of `H_α` other than `h_{α_c}(x_c)` do not depend on `x_c`. -/
@@ -373,8 +373,8 @@ private theorem he_zero : he 0 = 1 := by simp [he]
 private theorem derivative_he (k : ℕ) : Polynomial.derivative (he k) = k • he (k - 1) := by
   rcases k with _ | k
   · simp [he]
-  · rw [he, Polynomial.derivative_map, Polynomial.derivative_hermite_succ,
-      ← Polynomial.coe_mapRingHom, map_nsmul, add_tsub_cancel_right, Polynomial.coe_mapRingHom, he]
+  · rw [he, Polynomial.derivative_map, Polynomial.derivative_hermite, Polynomial.map_mul,
+      Polynomial.map_natCast, add_tsub_cancel_right, he, nsmul_eq_mul]
 
 /-- The three-term recurrence `He_{k+1} = X He_k - k He_{k-1}`. -/
 theorem he_succ (k : ℕ) : he (k + 1) = Polynomial.X * he k - k • he (k - 1) := by

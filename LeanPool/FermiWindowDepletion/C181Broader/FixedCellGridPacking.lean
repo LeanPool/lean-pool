@@ -220,7 +220,7 @@ private theorem fixedCell_gridTrial_frequency_width {d m Q : ℕ}
       rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
       apply Finset.sum_eq_zero
       intro j _
-      rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (no j)]
+      rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm (no j))]
     exact (Finsupp.mem_support_iff.mp hv) hz
   obtain ⟨j, rfl⟩ := occurs
   intro i

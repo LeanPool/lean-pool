@@ -43,7 +43,7 @@ theorem exists_selectedMinor_det_ne_zero_of_rank_eq_card
   let := Fintype.ofFinite ι
   let S : Submodule k (κ → k) := Submodule.span k (Set.range B.row)
   have hfinrank : Module.finrank k S = Module.finrank k (κ → k) := by
-    rw [← Matrix.finrank_span_range_row B, hrank, Module.finrank_pi]
+    rw [Matrix.finrank_span_range_row B, hrank, Module.finrank_pi]
   have hS : S = ⊤ := Submodule.eq_top_of_finrank_eq hfinrank
   let b := Module.Basis.ofSpan (K := k) (s := Set.range B.row) (hS.ge)
   let : Fintype ((linearIndepOn_empty k id).extend
@@ -91,7 +91,7 @@ theorem exists_selectedMinor_det_ne_zero_of_mulVec_injective
     exact finrank_bot k (κ → k)
   have hrn := LinearMap.finrank_range_add_finrank_ker B.mulVecLin
   rw [hker_finrank, add_zero, Module.finrank_pi] at hrn
-  simpa only [Matrix.rank] using hrn
+  rwa [Matrix.finrank_range_mulVecLin] at hrn
 
 /-! ## Power-series residue matrices -/
 

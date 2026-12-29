@@ -632,7 +632,8 @@ theorem exists_unitary_trace_mul_eq_zero {A : Matrix n n ℂ} (hA : A.IsHermitia
   let e := Fintype.equivFin n
   let σ : Equiv.Perm n := (e.trans (finRotate (Fintype.card n))).trans e.symm
   have hσ (i : n) : σ i ≠ i := by
-    have h := Equiv.Perm.mem_supportFinset_iff.mp (show e i ∈ (finRotate (Fintype.card n)).support by
+    have h := Equiv.Perm.mem_supportFinset_iff.mp (show e i ∈ (finRotate
+        (Fintype.card n)).support by
       rw [supportFinset_finRotate_of_le hn]
       exact Finset.mem_univ _)
     simpa only [σ, Equiv.trans_apply, ne_eq, Equiv.symm_apply_eq] using h

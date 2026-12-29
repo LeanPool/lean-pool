@@ -2068,8 +2068,7 @@ theorem rangeCheck_sound {A B K0 K1 cN LN : ℕ} (hA1 : A ≤ 1024) (hB : 0 < B)
     have h := div_le_cdiv (fxOne.mul 655360000) (Nat.mul 29967 cN) (by simp; omega)
     rw [le_div_iff₀ (by positivity)]
     refine le_trans (le_of_eq ?_) h
-    simp only [hTc, hc, Nat.mul_eq]
-    push_cast
+    simp only [hTc, hc, Nat.mul_eq]; push_cast
     rw [fxOne_eq]
     field_simp
     ring

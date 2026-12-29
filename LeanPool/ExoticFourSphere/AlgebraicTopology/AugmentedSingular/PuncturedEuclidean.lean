@@ -42,7 +42,7 @@ theorem open_s [T2Space V] (e : ℝ) : IsOpen (Side x e) :=
 lemma cover_interiors [T2Space V] : Set.univ ⊆ interior (Side x 1) ∪ interior (Side x (-1)) := by
  rw [(open_s x 1).interior_eq, (open_s x (-1)).interior_eq]; rintro y _
  by_cases p : y.val.2 = x
- · have a : y.val.1 ≠ 0 := fun e => y.2 (show y.val = (0, x) from Prod.ext e p)
+ · have a : y.val.1 ≠ 0 := fun e => y.property (show y.val = (0, x) from Prod.ext e p)
    rcases lt_or_gt_of_ne a with h|h
    · exact Or.inr (Or.inl (mul_pos_of_neg_of_neg (by norm_num) h))
    exact Or.inl (Or.inl (mul_pos (by norm_num) h))
@@ -78,8 +78,8 @@ lemma slide_mem (y : Side x e) (t : I) : 0 < e*slide t y ∨ y.val.val.2 ≠ x :
    show e*(t.val*_) = t.val*(e*y.val.val.1) by ring]
    by_cases u : t.val = 0
    · simp [u, h]
-   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr t.2.2) h.le)
-       (mul_pos (lt_of_le_of_ne t.2.1 (Ne.symm u)) p)
+   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr t.property.2) h.le)
+       (mul_pos (lt_of_le_of_ne t.property.1 (Ne.symm u)) p)
  exact Or.inr p
 
 -- Equivalences
@@ -110,10 +110,10 @@ lemma mem_overlap {y : PuncturedProduct x} : y ∈ Side x 1 ∩ Side x (-1) ↔ 
 The overlap homeomorphism between the spaces in `(↥(Side x 1 ∩ Side x (-1))) ≃ₜ ℝ × Punct x`.
 -/
 def overlapHomeomorph : (↥(Side x 1 ∩ Side x (-1))) ≃ₜ ℝ × Punct x where
- toFun w := (w.val.val.1, ⟨w.val.val.2, (mem_overlap x).mp w.2⟩)
+ toFun w := (w.val.val.1, ⟨w.val.val.2, (mem_overlap x).mp w.property⟩)
  invFun w := by
-   refine ⟨⟨(w.1, w.2), fun e => w.2.2 (show w.2.val = x from congrArg Prod.snd (show (w.1,
-     w.2.val) = (0, x) from e))⟩, (mem_overlap x).mpr w.2.2⟩
+   refine ⟨⟨(w.1, w.2), fun e => w.2.property (show w.2.val = x from congrArg Prod.snd (show (w.1,
+     w.2.val) = (0, x) from e))⟩, (mem_overlap x).mpr w.2.property⟩
  left_inv x := rfl
  right_inv x := rfl
  continuous_toFun := by fun_prop
@@ -156,7 +156,7 @@ theorem concentrated_at_origin : RankOneAt (chain k (Punct (0 : EuclideanSpaceMo
  induction n with
  | zero =>
    let _ : IsEmpty (Punct (0 : EuclideanSpaceModel 0)) := ⟨fun y =>
-     y.2 (Subsingleton.elim (y.val) 0)⟩
+     y.property (Subsingleton.elim (y.val) 0)⟩
    exact Suspension.empty
  | succ n ih =>
    apply (rankOneAt_iff_of_homotopyEquiv (puncturedHomeomorph splitCoordinates (x :=

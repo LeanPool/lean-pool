@@ -193,7 +193,8 @@ theorem scalarPSum_swap (p : Exponent) {n m : ℕ} (a : Fin n → Fin m → ℝ)
       apply congrArg (fun x : ℝ≥0 => (x : ℝ))
       apply Finset.sup_congr rfl
       intro i _
-      exact Subtype.ext (abs_of_nonneg (NNReal.coe_nonneg _))
+      apply NNReal.eq
+      exact abs_of_nonneg (NNReal.coe_nonneg _)
     rw [hsup a, hsup (fun j i => a i j)]
     exact congrArg (fun x : ℝ≥0 => (x : ℝ))
       (Finset.sup_comm Finset.univ Finset.univ fun i j => (⟨|a i j|, abs_nonneg _⟩ : ℝ≥0))

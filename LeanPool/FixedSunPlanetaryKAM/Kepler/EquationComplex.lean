@@ -440,7 +440,7 @@ theorem keplerSol_fderiv {P : Type*} [NormedAddCommGroup P] [NormedSpace ℂ P] 
     rw [this, sub_self]
   have h0 := hF.fderiv
   rw [hzero.fderiv_eq] at h0
-  simp only [fderiv_fun_const, Pi.zero_apply] at h0
+  simp only [fderiv_fun_const] at h0
   have h1 := congrArg (fun L => L v) h0
   simp only [sub_apply, add_apply, smul_apply, smul_eq_mul, zero_apply] at h1
   simp only [hS] at h1 ⊢

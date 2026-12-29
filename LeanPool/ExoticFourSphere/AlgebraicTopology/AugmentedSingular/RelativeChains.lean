@@ -143,8 +143,9 @@ lemma subspaceInclusion_bij : ∀ n, Bijective (@(subspaceInclusion (k := k) A).
   intro n; refine ⟨fun x y h => injective_mapChains _ (show Injective (subtypeMap A) from
     Subtype.val_injective) ?_, fun y => ?_⟩
   · exact congrArg Subtype.val h
-  have h := show y.1 ∈ LinearMap.range ((mapChains (subtypeMap A)).f
-    : ChainGroup k A n →ₗ[k] ChainGroup k X n) from (subspaceInclusion_range A).ge y.2; obtain
+  have h := show y.val ∈ LinearMap.range ((mapChains (subtypeMap A)).f
+    : ChainGroup k A n →ₗ[k] ChainGroup k X n) from (subspaceInclusion_range A).ge y.property;
+        obtain
     ⟨x,hx⟩ := h; exact ⟨x,Subtype.ext hx⟩
 lemma subspaceInclusion_iso : (subspaceInclusion A (k := k)).QuasiIso :=
     Hom.quasiIso_of_bijective _ (subspaceInclusion_bij _)

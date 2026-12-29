@@ -119,9 +119,7 @@ lemma tower_qb (h : K ≤ L) :
 /-- Switch base algebra on the Galois group. -/
 def GKEquiv (K : IntermediateField ℚ ℂ) [Algebra.IsAlgebraic ℚ K] :
     GK K ≃* Gal(qbar/K) where
-  toFun g :=
-    { (g : GQ) with
-      commutes' := GK_apply_inclAlg g }
+  toFun g := .ofCommutes (g : GQ).toRingEquiv (GK_apply_inclAlg g)
   invFun g := ⟨g.restrictScalars ℚ, mem_GK_iff_alg.mpr g.commutes⟩
   left_inv _ := rfl
   right_inv _ := rfl

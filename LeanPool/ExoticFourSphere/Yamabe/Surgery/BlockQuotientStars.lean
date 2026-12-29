@@ -265,7 +265,7 @@ def corner (k : Fin 5) (hx : x.OnCore) : glue.Star where
   U := CornerCoord
   t := x
   I := {p : DevelopedSector // p.fan = k}
-  h p := developedSectorMap p.1
+  h p := developedSectorMap p.val
   lh p := developedSector_lh hx p
   mem p := center_core hx p
   injective := by
@@ -274,12 +274,12 @@ def corner (k : Fin 5) (hx : x.OnCore) : glue.Star where
     exact Subtype.ext (DevelopedSector.sector_injective hs he)
   step p l hl := by
     obtain ⟨p', hf, h⟩ := developedSector_step_all hx p l hl
-    exact ⟨⟨p', hf.trans p.2⟩, h⟩
+    exact ⟨⟨p', hf.trans p.property⟩, h⟩
   cover := by
     filter_upwards [near_box hx] with y hy
     obtain ⟨p, hp, h⟩ := DevelopedSector.exists_quadrant k y
     exact ⟨⟨p, hp⟩, (developedSector_core (hy p)).2 h⟩
-  unique := (developedSector_rel hx).mono fun _ h p p' => h p p' (p.2.trans p'.2.symm)
+  unique := (developedSector_rel hx).mono fun _ h p p' => h p p' (p.property.trans p'.property.symm)
 
 theorem develop_surjective (hx : x.OnCore) (s : Sector) :
     ∃ y : CornerCoord, y.OnCore ∧ (DevelopedSector.base s).develop y = x :=
@@ -314,7 +314,7 @@ theorem developedSector_germ_fiber (p : DevelopedSector) {x : CornerCoord} (hx :
   filter_upwards [g.fiber (corner p.fan hx)] with y hy z hz
   rw [g.eq_proj hz]
   refine eq_comm.trans ((hy ⟨p, rfl⟩ ⟨z, hz⟩).trans ?_)
-  exact ⟨fun ⟨p', h⟩ => ⟨p'.1, p'.2, h⟩, fun ⟨p', hf, h⟩ => ⟨⟨p', hf⟩, h⟩⟩
+  exact ⟨fun ⟨p', h⟩ => ⟨p'.val, p'.property, h⟩, fun ⟨p', hf, h⟩ => ⟨⟨p', hf⟩, h⟩⟩
 
 theorem developedSector_eq (p : DevelopedSector) {x : CornerCoord} (hx : x.OnCore) {z}
     (hz : z ∈ core) :
