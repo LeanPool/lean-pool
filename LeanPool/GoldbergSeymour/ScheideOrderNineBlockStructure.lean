@@ -23,202 +23,58 @@ namespace GoldbergSeymour
 open ScheideRebasing
 
 private abbrev scheideBlockContinuationStatement.{u_1, u_2} : Prop :=
- open scoped Classical in ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq
-  E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (phi : PartialEdgeColoring E k) (T :
-  TreeSequence G e0) (_ : NormalGlobalMaximumTriple G k e0 phi T), ScheideGraphHeight G = (5 : ℕ)
-  →
-  let Good :
-  {e : E} →
-  (psi : PartialEdgeColoring E k) →
-  (S : TreeSequence G e) →
-  NormalGlobalMaximumTriple G k e psi S →
-  Prop := fun {e : E} (psi : PartialEdgeColoring E k) (S : TreeSequence G e) (M :
-   NormalGlobalMaximumTriple G k e psi S) ↦ ∃ (_ : BalancedGlobalMaximumTriple M) (x : S.length =
-   (8 : ℕ)) (_ : M.height = (5 : ℕ)) (gamma :
-  Fin (2 : ℕ) →
-  Fin k), Function.Injective gamma ∧ (
-  ∀ (i j : Fin (2 : ℕ)),
-  ∃ (q : Fin (5 : ℕ)), G.ends (S.edge (⟨(4 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := Fin.isLt i
-  have := Fin.isLt j
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length)) = s(S.vertex (⟨(↑q : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := Fin.isLt q
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ))), S.vertex (⟨(5 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := Fin.isLt i
-  have := Fin.isLt j
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ))))) ∧ (
-  ∀ (i j : Fin (2 : ℕ)),
-  psi (S.edge (⟨(4 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := Fin.isLt i
-  have := Fin.isLt j
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length)) = some (gamma i)) ∧ (
-  ∀ (i : Fin (2 : ℕ)),
-  ∃ (q : Fin (5 : ℕ)), gamma i ∈ MissingColors G psi (S.vertex (⟨(↑q : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := Fin.isLt q
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ))))) ∧
-  ∀ (i : Fin (4 : ℕ)),
-  (1 : ℕ) ≤ (↑i : ℕ) →
-  ∀ (c : Fin k),
-  psi (S.edge (⟨(↑i : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := Fin.isLt i
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length)) = some c →
-  ∀ (r : Fin (2 : ℕ)),
-  c ≠ gamma r;
+  open scoped Classical in
+  ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (phi : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (_ : NormalGlobalMaximumTriple G k e0 phi T),
+  ScheideGraphHeight G = (5 : ℕ) →
+  let Good : {e : E} → (psi : PartialEdgeColoring E k) → (S : TreeSequence G e) →
+    NormalGlobalMaximumTriple G k e psi S → Prop := fun {e : E} (psi : PartialEdgeColoring E k) (S
+    : TreeSequence G e) (M : NormalGlobalMaximumTriple G k e psi S) ↦ ∃ (_ :
+    BalancedGlobalMaximumTriple M) (x : S.length = (8 : ℕ)) (_ : M.height = (5 : ℕ)) (gamma : Fin
+    (2 : ℕ) → Fin k), Function.Injective gamma ∧ (∀ (i j : Fin (2 : ℕ)), ∃ (q : Fin (5 : ℕ)),
+    G.ends (S.edge (⟨(4 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ), by omega⟩ : Fin S.length)) =
+    s(S.vertex (⟨(↑q : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ))), S.vertex (⟨(5 : ℕ) + (2 : ℕ) *
+    (↑i : ℕ) + (↑j : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ))))) ∧ (∀ (i j : Fin (2 : ℕ)), psi
+    (S.edge (⟨(4 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ), by omega⟩ : Fin S.length)) = some (gamma
+    i)) ∧ (∀ (i : Fin (2 : ℕ)), ∃ (q : Fin (5 : ℕ)), gamma i ∈ MissingColors G psi (S.vertex (⟨(↑q
+    : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ))))) ∧ ∀ (i : Fin (4 : ℕ)), (1 : ℕ) ≤ (↑i : ℕ) → ∀ (c
+    : Fin k), psi (S.edge (⟨(↑i : ℕ), by omega⟩ : Fin S.length)) = some c → ∀ (r : Fin (2 : ℕ)), c
+    ≠ gamma r;
   ∀ {e : E} (psi : PartialEdgeColoring E k) (S : TreeSequence G e)
-   (M : NormalGlobalMaximumTriple G k e psi S),
+    (M : NormalGlobalMaximumTriple G k e psi S),
   BalancedGlobalMaximumTriple M →
   ∀ (hlen : S.length = (8 : ℕ)),
   M.height = (5 : ℕ) →
   ∀ (g0 : Fin k),
-  TashkinovOrder G = (TreeSequenceVertexSet S).card ∧ (3 : ℕ) ≤ (TreeSequenceVertexSet S).card ∧
-     Odd (TreeSequenceVertexSet S).card ∧ ColoredVertexSetElementary G psi (TreeSequenceVertexSet
-     S) ∧ ColoredVertexSetClosed G psi (TreeSequenceVertexSet S) →
-  let y0 : V := S.vertex (⟨(0 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y1 : V := S.vertex (⟨(1 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y2 : V := S.vertex (⟨(2 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y3 : V := S.vertex (⟨(3 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y4 : V := S.vertex (⟨(4 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y5 : V := S.vertex (⟨(5 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y6 : V := S.vertex (⟨(6 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y7 : V := S.vertex (⟨(7 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let y8 : V := S.vertex (⟨(8 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ)));
-  let a1 : E := S.edge (⟨(1 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length);
-  let a2 : E := S.edge (⟨(2 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length);
-  let a3 : E := S.edge (⟨(3 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length);
-  let b0 : E := S.edge (⟨(4 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length);
-  let b1 : E := S.edge (⟨(5 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length);
-  let c0 : E := S.edge (⟨(6 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length);
-  let c1 : E := S.edge (⟨(7 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length);
+  TashkinovOrder G = (TreeSequenceVertexSet S).card ∧
+  (3 : ℕ) ≤ (TreeSequenceVertexSet S).card ∧
+  Odd (TreeSequenceVertexSet S).card ∧
+  ColoredVertexSetElementary G psi (TreeSequenceVertexSet S) ∧
+  ColoredVertexSetClosed G psi (TreeSequenceVertexSet S) →
+  let y0 : V := S.vertex (⟨(0 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y1 : V := S.vertex (⟨(1 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y2 : V := S.vertex (⟨(2 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y3 : V := S.vertex (⟨(3 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y4 : V := S.vertex (⟨(4 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y5 : V := S.vertex (⟨(5 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y6 : V := S.vertex (⟨(6 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y7 : V := S.vertex (⟨(7 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let y8 : V := S.vertex (⟨(8 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)));
+  let a1 : E := S.edge (⟨(1 : ℕ), by omega⟩ : Fin S.length);
+  let a2 : E := S.edge (⟨(2 : ℕ), by omega⟩ : Fin S.length);
+  let a3 : E := S.edge (⟨(3 : ℕ), by omega⟩ : Fin S.length);
+  let b0 : E := S.edge (⟨(4 : ℕ), by omega⟩ : Fin S.length);
+  let b1 : E := S.edge (⟨(5 : ℕ), by omega⟩ : Fin S.length);
+  let c0 : E := S.edge (⟨(6 : ℕ), by omega⟩ : Fin S.length);
+  let c1 : E := S.edge (⟨(7 : ℕ), by omega⟩ : Fin S.length);
   g0 ∈ MissingColors G psi y0 →
-  ∀ (_ : Fin ((↑(⟨(4 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length) : ℕ) + (1 : ℕ))) (_ : Fin ((↑(⟨(5 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin S.length) : ℕ) + (1 : ℕ))) (f1 f2 : E) (v1 v2 : V),
+  ∀ (_ : Fin ((↑(⟨(4 : ℕ), by omega⟩ : Fin S.length) : ℕ) + (1 : ℕ)))
+    (_ : Fin ((↑(⟨(5 : ℕ), by omega⟩ : Fin S.length) : ℕ) + (1 : ℕ))) (f1 f2 : E) (v1 v2 : V),
   psi f1 = some g0 →
   psi f2 = some g0 →
-  v1 ≠ S.vertex (⟨(0 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ))) →
-  v1 ≠ S.vertex (⟨(4 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  by
-  have := GoldbergSeymour.TreeSequence.positive S
-  have := GoldbergSeymour.TreeSequence.positive S
-  omega⟩ : Fin (S.length + (1 : ℕ))) →
+  v1 ≠ S.vertex (⟨(0 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ))) →
+  v1 ≠ S.vertex (⟨(4 : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ))) →
   G.ends f1 = s(y1, v1) →
   G.ends f2 = s(y4, v2) →
   b0 ≠ b1 →
@@ -237,51 +93,15 @@ private abbrev scheideBlockContinuationStatement.{u_1, u_2} : Prop :=
   M.alpha ≠ M.beta →
   g0 ≠ M.alpha →
   g0 ≠ M.beta →
-  let r6' : Fin S.length := (⟨(6 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  Decidable.byContradiction fun (a : ¬(6 : ℕ) < S.length) ↦ by omega⟩ : Fin S.length);
-  let _ : Fin S.length := (⟨(7 : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  Decidable.byContradiction fun (a : ¬(7 : ℕ) < S.length) ↦ by omega⟩ : Fin S.length);
+  let r6' : Fin S.length := (⟨(6 : ℕ), by omega⟩ : Fin S.length);
+  let _ : Fin S.length := (⟨(7 : ℕ), by omega⟩ : Fin S.length);
   ∀ (w : Fin ((↑r6' : ℕ) + (1 : ℕ))) (g1 : Fin k),
   psi c1 = some g1 →
   psi c0 = some g1 →
-  g1 ∈ MissingColors G psi (S.vertex (⟨(↑w : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  have this : (↑r6' : ℕ) < S.length := r6'.isLt;
-  have this_1 : (↑w : ℕ) < (↑r6' : ℕ) + (1 : ℕ) := by
-   have := GoldbergSeymour.TreeSequence.positive S
-   have := Fin.isLt r6'
-   have := Fin.isLt w
-   have := GoldbergSeymour.TreeSequence.positive S
-   omega;
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  Decidable.byContradiction fun (a : ¬(↑w : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
-       Fin (S.length + (1 : ℕ)))) →
+  g1 ∈ MissingColors G psi (S.vertex (⟨(↑w : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)))) →
   ∀ (pc : Fin ((↑r6' : ℕ) + (1 : ℕ))),
-  let pc' : Fin (7 : ℕ) := (⟨(↑pc : ℕ),
-  have this : (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) := by
-   have := GoldbergSeymour.TreeSequence.positive S
-   have := Fin.isLt r6'
-   have := Fin.isLt pc
-   have := GoldbergSeymour.TreeSequence.positive S
-   omega;
-  this⟩ : Fin (7 : ℕ));
-  G.ends c0 = s(y7, S.vertex (⟨(↑pc' : ℕ),
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  have _ : (↑r6' : ℕ) < S.length := r6'.isLt;
-  have _ : (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) := by
-   have := GoldbergSeymour.TreeSequence.positive S
-   have := Fin.isLt r6'
-   have := Fin.isLt pc
-   have := GoldbergSeymour.TreeSequence.positive S
-   omega;
-  have this : (↑pc' : ℕ) < (7 : ℕ) := pc'.isLt;
-  have _ : (1 : ℕ) ≤ S.length := S.positive;
-  Decidable.byContradiction fun (a : ¬(↑pc' : ℕ) < S.length + (1 : ℕ)) ↦ by
-   omega⟩ : Fin (S.length + (1 : ℕ)))) →
+  let pc' : Fin (7 : ℕ) := (⟨(↑pc : ℕ), by omega⟩ : Fin (7 : ℕ));
+  G.ends c0 = s(y7, S.vertex (⟨(↑pc' : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)))) →
   g1 ≠ g0 →
   g1 ≠ M.alpha →
   g1 ≠ M.beta →
@@ -294,26 +114,15 @@ private abbrev scheideBlockContinuationStatement.{u_1, u_2} : Prop :=
   ∀ (betaLast : E),
   G.ends betaLast = s(y7, y8) →
   psi betaLast = some M.beta →
-  let a0 : E := S.edge (⟨(0 : ℕ),
-      by
-      have := GoldbergSeymour.TreeSequence.positive S
-      have := GoldbergSeymour.TreeSequence.positive S
-      omega⟩ :
-     Fin S.length);
+  let a0 : E := S.edge (⟨(0 : ℕ), by omega⟩ : Fin S.length);
   a0 = e →
-  ∀ (_ : Fin ((↑(⟨(0 : ℕ),
-          by
-          have := GoldbergSeymour.TreeSequence.positive S
-          have := GoldbergSeymour.TreeSequence.positive S
-          omega⟩ :
-         Fin S.length) :
-       ℕ) +
-      (1 : ℕ))),
+  ∀ (_ : Fin ((↑(⟨(0 : ℕ), by omega⟩ : Fin S.length) : ℕ) + (1 : ℕ))),
   G.ends a0 = s(y1, y0) →
   beta56 ≠ a0 →
   beta56 ≠ f1 →
-  ∃ (e' : E) (psi' : PartialEdgeColoring E k) (S' : TreeSequence G e') (M' :
-   NormalGlobalMaximumTriple G k e' psi' S'), Good psi' S' M'
+  ∃ (e' : E) (psi' : PartialEdgeColoring E k) (S' : TreeSequence G e')
+    (M' : NormalGlobalMaximumTriple G k e' psi' S'),
+  Good psi' S' M'
 
 private abbrev scheideRebasedTreeCertificateStatement.{u_1, u_2} : Prop :=
  open scoped Classical Sym2 in

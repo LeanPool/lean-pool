@@ -1042,7 +1042,7 @@ private theorem helper_continuation_1031.{u_1, u_2} :
       (by simpa only [hTerminalEq] using hmissing) hGammaDelta
     have hsingleton := hBoundaryFacts.1
     rw [hempty] at hsingleton
-    simp at hsingleton
+    exact Finset.singleton_ne_empty _ hsingleton.symm
   have hGammaNotSigma : gamma ∉ TreeMissingColors sigma
       (ett.series.data.tree terminal.castSucc) := by
     intro hmissing
@@ -1456,12 +1456,12 @@ private theorem helper_branch_133.{u_1, u_2} :
   have hSelectedForwardSubtype : StableColoring
       (ett.series.data.tree terminal.castSucc)
       (TashkinovStoredColors ett.series.data previous.castSucc)
-      previousSubtype.1 selectedSubtype.1 := by
+      previousSubtype.val selectedSubtype.val := by
     simpa [previousSubtype, selectedSubtype] using hSelectedStable
   have hSelectedReverseSubtype : StableColoring
       (ett.series.data.tree terminal.castSucc)
       (TashkinovStoredColors ett.series.data previous.castSucc)
-      selectedSubtype.1 previousSubtype.1 := by
+      selectedSubtype.val previousSubtype.val := by
     exact (sc2 G e0 (ett.series.data.tree terminal.castSucc)
       (TashkinovStoredColors ett.series.data previous.castSucc)).symm
       hSelectedForwardSubtype
@@ -1469,13 +1469,13 @@ private theorem helper_branch_133.{u_1, u_2} :
       (ett.series.data.tree terminal.castSucc)
       (insert choice.color
         (TashkinovStoredColors ett.series.data previous.castSucc))
-      selectedSubtype.1 secondSubtype.1 := by
+      selectedSubtype.val secondSubtype.val := by
     simpa [selectedSubtype, secondSubtype] using hSecondStable
   have hSecondReverseSubtype : StableColoring
       (ett.series.data.tree terminal.castSucc)
       (insert choice.color
         (TashkinovStoredColors ett.series.data previous.castSucc))
-      secondSubtype.1 selectedSubtype.1 := by
+      secondSubtype.val selectedSubtype.val := by
     exact (sc2 G e0 (ett.series.data.tree terminal.castSucc)
       (insert choice.color
         (TashkinovStoredColors ett.series.data previous.castSucc))).symm

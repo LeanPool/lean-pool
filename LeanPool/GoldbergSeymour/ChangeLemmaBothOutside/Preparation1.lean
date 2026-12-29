@@ -41,46 +41,43 @@ namespace GoldbergSeymour.ChangeLemmaBothOutsidePreparation
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 abbrev helperFinish4308Conditions.{u_1, u_2} : Prop :=
- open scoped Classical in ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq
-  V] [ DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E
-  k) (T : TreeSequence G e0) (phi : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k e0
-  input T phi) (base : HierarchyBase ett phi) (C : HierarchyCounterexample base),
-  IsProperEdgeColoring G phi → IsOneEdgeUncolored phi e0 → LowerRoundInductionHypothesis G k e0
-  ett.rounds → (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0} {generating' :
-  PartialEdgeColoring E k} {other : ExtendedTashkinovTree G k e0 input' T' generating'} {base' :
-  HierarchyBase other generating'} (C' : HierarchyCounterexample base'), other.rounds = ett.rounds
-  → C'.hierarchy.dividerCount = C.hierarchy.dividerCount → ¬HierarchyCounterexampleLess
-  (HierarchyCounterexampleMeasure C') (HierarchyCounterexampleMeasure C)) → ∀ (alpha beta : Fin
-  k), alpha ≠ beta → (let H : TashkinovHierarchy ett base := C.hierarchy;
-   let A : TreeSequence G e0 := HierarchyStarredStage H (Fin.last H.dividerCount);
-   let ell : ℕ := T.length - A.length;
-   let Ty : TreeSequence G e0 := TreeSequencePrefix T (min (A.length + (ell - (1 : ℕ))) T.length)
-     (have this : (1 : ℕ) ≤ A.length := A.positive;
-     have this_1 : (1 : ℕ) ≤ T.length := T.positive;
-     Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ min (A.length + (ell - (1 : ℕ))) T.length) ↦
-      by
-      have := GoldbergSeymour.TreeSequence.positive T
-      have := GoldbergSeymour.TreeSequence.positive A
-      omega)
-     (by
-      have := GoldbergSeymour.TreeSequence.positive T
-      have := GoldbergSeymour.TreeSequence.positive A
-      omega);
-   alpha ∈ TreeMissingColors phi Ty ∧ beta ∈ TreeMissingColors phi Ty) →
+  open scoped Classical in
+  ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T phi) (base : HierarchyBase ett phi)
+    (C : HierarchyCounterexample base),
+  IsProperEdgeColoring G phi →
+  IsOneEdgeUncolored phi e0 →
+  LowerRoundInductionHypothesis G k e0 ett.rounds →
+  (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0} {generating' :
+    PartialEdgeColoring E k} {other : ExtendedTashkinovTree G k e0 input' T' generating'} {base' :
+    HierarchyBase other generating'} (C' : HierarchyCounterexample base'), other.rounds =
+    ett.rounds → C'.hierarchy.dividerCount = C.hierarchy.dividerCount →
+    ¬HierarchyCounterexampleLess (HierarchyCounterexampleMeasure C')
+    (HierarchyCounterexampleMeasure C)) →
+  ∀ (alpha beta : Fin k),
+  alpha ≠ beta →
   (let H : TashkinovHierarchy ett base := C.hierarchy;
-   let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
-   let A : TreeSequence G e0 := HierarchyStarredStage H q;
-   let ia : Fin (T.length + (1 : ℕ)) := HierarchyFirstMissingPosition phi T alpha;
-   let ib : Fin (T.length + (1 : ℕ)) := HierarchyFirstMissingPosition phi T beta;
-   alpha ∉ TreeMissingColors phi A ∨ beta ∉ TreeMissingColors phi A → TreeVertexOrder T (T.vertex
-    ia) (T.vertex ib) ∧ alpha ∉ ({c : Fin k | ∃ (t : Fin T.length), A.length ≤ (↑t : ℕ) ∧ (↑t : ℕ)
-    < (↑ib : ℕ) ∧ phi (T.edge t) = some c} : Finset (Fin k))) →
+      let A : TreeSequence G e0 := HierarchyStarredStage H (Fin.last H.dividerCount);
+      let ell : ℕ := T.length - A.length;
+      let Ty : TreeSequence G e0 := TreeSequencePrefix T (min (A.length + (ell - (1 : ℕ)))
+        T.length) (by omega) (by omega); alpha ∈ TreeMissingColors phi Ty ∧ beta ∈
+        TreeMissingColors phi Ty) →
   (let H : TashkinovHierarchy ett base := C.hierarchy;
-   let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
-   let A : TreeSequence G e0 := HierarchyStarredStage H q;
-   let va : V := T.vertex (HierarchyFirstMissingPosition phi T alpha);
-   let vb : V := T.vertex (HierarchyFirstMissingPosition phi T beta);
-   va ∉ TreeSequenceVertexSet A ∧ vb ∉ TreeSequenceVertexSet A) →
+    let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
+    let A : TreeSequence G e0 := HierarchyStarredStage H q;
+    let ia : Fin (T.length + (1 : ℕ)) := HierarchyFirstMissingPosition phi T alpha;
+    let ib : Fin (T.length + (1 : ℕ)) := HierarchyFirstMissingPosition phi T beta; alpha ∉
+      TreeMissingColors phi A ∨ beta ∉ TreeMissingColors phi A → TreeVertexOrder T (T.vertex ia)
+      (T.vertex ib) ∧ alpha ∉ ({c : Fin k | ∃ (t : Fin T.length), A.length ≤ (↑t : ℕ) ∧ (↑t : ℕ) <
+      (↑ib : ℕ) ∧ phi (T.edge t) = some c} : Finset (Fin k))) →
+  (let H : TashkinovHierarchy ett base := C.hierarchy;
+    let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
+    let A : TreeSequence G e0 := HierarchyStarredStage H q;
+    let va : V := T.vertex (HierarchyFirstMissingPosition phi T alpha);
+    let vb : V := T.vertex (HierarchyFirstMissingPosition phi T beta); va ∉ TreeSequenceVertexSet
+      A ∧ vb ∉ TreeSequenceVertexSet A) →
   let H : TashkinovHierarchy ett base := C.hierarchy;
   let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
   let A : TreeSequence G e0 := HierarchyStarredStage H q;
@@ -93,34 +90,24 @@ abbrev helperFinish4308Conditions.{u_1, u_2} : Prop :=
   let vb : V := T.vertex ib;
   let ell : ℕ := T.length - A.length;
   let yLength : ℕ := min (A.length + (ell - (1 : ℕ))) T.length;
-  let Y : TreeSequence G e0 := TreeSequencePrefix T yLength
-    (have hA : (1 : ℕ) ≤ A.length := A.positive;
-    have hT : (1 : ℕ) ≤ T.length := T.positive;
-    by
-    have := GoldbergSeymour.TreeSequence.positive T
-    have := GoldbergSeymour.TreeSequence.positive A
-    omega)
-    (by
-     have := GoldbergSeymour.TreeSequence.positive T
-     have := GoldbergSeymour.TreeSequence.positive A
-     omega);
+  let Y : TreeSequence G e0 := TreeSequencePrefix T yLength (by omega) (by omega);
   (∀ (S : TreeSequence G e0), TreeSequenceInitialSegment S S) →
-  (∀ {S U W : TreeSequence G e0}, TreeSequenceInitialSegment S U →
-     TreeSequenceInitialSegment U W → TreeSequenceInitialSegment S W) →
-  (∀ {S U W : TreeSequence G e0}, TreeSequenceInitialSegment S W →
-     TreeSequenceInitialSegment U W → S.length ≤ U.length → TreeSequenceInitialSegment S U) →
+  (∀ {S U W : TreeSequence G e0}, TreeSequenceInitialSegment S U → TreeSequenceInitialSegment U W
+    → TreeSequenceInitialSegment S W) →
+  (∀ {S U W : TreeSequence G e0}, TreeSequenceInitialSegment S W → TreeSequenceInitialSegment U W
+    → S.length ≤ U.length → TreeSequenceInitialSegment S U) →
   TreeSequenceInitialSegment base.core A →
   TreeSequenceInitialSegment Tn A →
   TreeSequenceInitialSegment A T →
   (∀ (j : Fin (H.dividerCount + (1 : ℕ))), TreeSequenceInitialSegment (H.stage j.castSucc) A) →
-  (∀ (j : Fin (H.dividerCount + (1 : ℕ))),
-    TreeSequenceInitialSegment (HierarchyStarredStage H j) A) →
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), TreeSequenceInitialSegment (HierarchyStarredStage H j)
+    A) →
   alpha ∈ TreeMissingColors phi Y ∧ beta ∈ TreeMissingColors phi Y →
   ColoredVertexSetElementary G phi (TreeSequenceVertexSet Y) →
   alpha ∈ MissingColors G phi (T.vertex (HierarchyFirstMissingPosition phi T alpha)) ∧
-    (↑(HierarchyFirstMissingPosition phi T alpha) : ℕ) ≤ Y.length →
+  (↑(HierarchyFirstMissingPosition phi T alpha) : ℕ) ≤ Y.length →
   beta ∈ MissingColors G phi (T.vertex (HierarchyFirstMissingPosition phi T beta)) ∧
-    (↑(HierarchyFirstMissingPosition phi T beta) : ℕ) ≤ Y.length →
+  (↑(HierarchyFirstMissingPosition phi T beta) : ℕ) ≤ Y.length →
   (∀ (i : Fin (T.length + (1 : ℕ))), (↑i : ℕ) ≤ Y.length → T.vertex i ∈ TreeSequenceVertexSet Y) →
   va ∈ TreeSequenceVertexSet Y →
   vb ∈ TreeSequenceVertexSet Y →
@@ -130,135 +117,65 @@ abbrev helperFinish4308Conditions.{u_1, u_2} : Prop :=
   alpha ∉ TreeMissingColors phi A →
   beta ∉ TreeMissingColors phi A →
   TreeVertexOrder T (T.vertex (HierarchyFirstMissingPosition phi T alpha)) (T.vertex
-    (HierarchyFirstMissingPosition phi T beta)) ∧ alpha ∉ ({c : Fin k | ∃ (t : Fin T.length),
-    (HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount)).length ≤ (↑t : ℕ) ∧
-    (↑t : ℕ) < (↑(HierarchyFirstMissingPosition phi T beta) : ℕ) ∧ phi (T.edge t) = some c} :
-    Finset (Fin k)) →
+    (HierarchyFirstMissingPosition phi T beta)) ∧
+  alpha ∉ ({c : Fin k | ∃ (t : Fin T.length), (HierarchyStarredStage C.hierarchy (Fin.last
+    C.hierarchy.dividerCount)).length ≤ (↑t : ℕ) ∧ (↑t : ℕ) < (↑(HierarchyFirstMissingPosition phi
+    T beta) : ℕ) ∧ phi (T.edge t) = some c} : Finset (Fin k)) →
   (↑ia : ℕ) < (↑ib : ℕ) →
   va ≠ vb →
-  let B : TreeSequence G e0 := TreeSequencePrefix T (↑ib : ℕ) (have this : (1 : ℕ) ≤ A.length :=
-    A.positive; Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ (↑ib : ℕ)) ↦
-     by
-     have := GoldbergSeymour.TreeSequence.positive T
-     have := GoldbergSeymour.TreeSequence.positive A
-     omega)
-    (by
-     have := GoldbergSeymour.TreeSequence.positive T
-     have := GoldbergSeymour.TreeSequence.positive A
-     omega);
+  let B : TreeSequence G e0 := TreeSequencePrefix T (↑ib : ℕ) (by omega) (by omega);
   TreeSequenceInitialSegment B T →
   TreeSequenceInitialSegment A B →
   A.length < B.length →
   TreeSequenceInitialSegment B Y →
   B.length < T.length →
-  ∀ (rpB : (1 : ℕ) ≤ ett.1) (aboveB : TreeSequenceInitialSegment (ett.series.data.tree (⟨ett.1,
-        by
-        have := GoldbergSeymour.TreeSequence.positive T
-        have := GoldbergSeymour.TreeSequence.positive A
-        have := GoldbergSeymour.TreeSequence.positive Tn
-        have := GoldbergSeymour.TreeSequence.positive Y
-        have := GoldbergSeymour.TreeSequence.positive B
-        omega⟩ :
-       Fin (ett.1 + (2 : ℕ))))
-     B)
-   (strictB : (ett.series.data.tree (⟨ett.1,
-         by
-         have := GoldbergSeymour.TreeSequence.positive T
-         have := GoldbergSeymour.TreeSequence.positive A
-         have := GoldbergSeymour.TreeSequence.positive Tn
-         have := GoldbergSeymour.TreeSequence.positive Y
-         have := GoldbergSeymour.TreeSequence.positive B
-         omega⟩ :
-        Fin (ett.1 + (2 : ℕ)))).length <
-     B.length)
-   (belowB : TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
-   (genB : phi = ett.series.data.coloring (Fin.last ett.1)),
-  MaximumProperty {
-     rounds := ett.1, roundsPositive := rpB,
-     series := ett.series, abovePenultimate := aboveB,
-     strictAbovePenultimate := strictB, belowFinal := belowB,
-     generatingColoring := genB :
-     ExtendedTashkinovTree G k e0 input B phi } →
-  { rounds := ett.1, roundsPositive := rpB,
-      series := ett.series, abovePenultimate := aboveB,
-      strictAbovePenultimate := strictB,
-      belowFinal := belowB, generatingColoring := genB :
-      ExtendedTashkinovTree G k e0 input B phi }.series ≍
-    ett.series →
-  ∀ (baseB : HierarchyBase {
-      rounds := ett.1, roundsPositive := rpB,
-      series := ett.series, abovePenultimate := aboveB,
-      strictAbovePenultimate := strictB,
-      belowFinal := belowB, generatingColoring := genB :
-      ExtendedTashkinovTree G k e0 input B phi }
-     phi),
+  ∀ (rpB : (1 : ℕ) ≤ ett.1)
+    (aboveB : TreeSequenceInitialSegment (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 +
+      (2 : ℕ)))) B)
+    (strictB : (ett.series.data.tree (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ)))).length <
+      B.length)
+    (belowB : TreeSequenceInitialSegment B (ett.series.data.tree (Fin.last (ett.1 + (1 : ℕ)))))
+    (genB : phi = ett.series.data.coloring (Fin.last ett.1)),
+  MaximumProperty { rounds := ett.1, roundsPositive := rpB, series := ett.series, abovePenultimate
+    := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB
+    : ExtendedTashkinovTree G k e0 input B phi } →
+  { rounds := ett.1, roundsPositive := rpB, series := ett.series, abovePenultimate := aboveB,
+    strictAbovePenultimate := strictB, belowFinal := belowB, generatingColoring := genB :
+    ExtendedTashkinovTree G k e0 input B phi }.series ≍ ett.series →
+  ∀ (baseB : HierarchyBase { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+      abovePenultimate := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB,
+      generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi } phi),
   baseB.core = base.core →
   baseB.closure = base.closure →
   (↑baseB.supportPosition : ℕ) = (↑base.supportPosition : ℕ) →
-  ∀ (HB : TashkinovHierarchy {
-      rounds := ett.1, roundsPositive := rpB,
-      series := ett.series, abovePenultimate := aboveB,
-      strictAbovePenultimate := strictB,
-      belowFinal := belowB,
-      generatingColoring := genB :
-      ExtendedTashkinovTree G k e0 input B phi }
-     baseB)
-   (hcountB : HB.dividerCount = H.dividerCount),
+  ∀ (HB : TashkinovHierarchy { rounds := ett.1, roundsPositive := rpB, series := ett.series,
+      abovePenultimate := aboveB, strictAbovePenultimate := strictB, belowFinal := belowB,
+      generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi } baseB)
+    (hcountB : HB.dividerCount = H.dividerCount),
   (∀ (j : Fin (HB.dividerCount + (1 : ℕ))),
-    have jo : Fin (H.dividerCount + (1 : ℕ)) := Fin.cast (by
-       have := GoldbergSeymour.TreeSequence.positive T
-       have := GoldbergSeymour.TreeSequence.positive A
-       have := GoldbergSeymour.TreeSequence.positive Tn
-       have := GoldbergSeymour.TreeSequence.positive Y
-       have := GoldbergSeymour.TreeSequence.positive B
-       omega)
-      j;
-    HB.stage j.castSucc = H.stage jo.castSucc ∧ HierarchyStarredStage HB j =
-      HierarchyStarredStage H jo) →
-  (∀ (i : Fin HB.dividerCount), (↑(HB.dividerPosition i) : ℕ) =
-     (↑(H.dividerPosition (Fin.cast hcountB i)) : ℕ)) →
+    have jo : Fin (H.dividerCount + (1 : ℕ)) := Fin.cast (by omega) j; HB.stage j.castSucc =
+      H.stage jo.castSucc ∧ HierarchyStarredStage HB j = HierarchyStarredStage H jo) →
+  (∀ (i : Fin HB.dividerCount), (↑(HB.dividerPosition i) : ℕ) = (↑(H.dividerPosition (Fin.cast
+    hcountB i)) : ℕ)) →
   ∀ (goodB : GoodHierarchy HB),
   (∀ (j : Fin (HB.dividerCount + (1 : ℕ))),
-    have jo : Fin (H.dividerCount + (1 : ℕ)) := Fin.cast (by
-       have := GoldbergSeymour.TreeSequence.positive T
-       have := GoldbergSeymour.TreeSequence.positive A
-       have := GoldbergSeymour.TreeSequence.positive Tn
-       have := GoldbergSeymour.TreeSequence.positive Y
-       have := GoldbergSeymour.TreeSequence.positive B
-       omega)
-      j;
-    HierarchyStoredColorsAt HB j = HierarchyStoredColorsAt H jo ∧ HierarchyStageMissingColors HB j
-     = HierarchyStageMissingColors H jo ∧ ∀ (eta : Fin k), goodB.gamma j eta = C.good.gamma jo eta
-     ∧ HierarchySegmentColors HB j eta ⊆ HierarchySegmentColors H jo eta) →
-  let ettB :
-   ExtendedTashkinovTree G k e0 input B phi :=
-   {
-    rounds := ett.rounds, roundsPositive := rpB,
-    series := ett.series,
-    abovePenultimate := aboveB,
-    strictAbovePenultimate := strictB,
-    belowFinal := belowB,
-    generatingColoring := genB :
-    ExtendedTashkinovTree G k e0 input B phi };
+    have jo : Fin (H.dividerCount + (1 : ℕ)) := Fin.cast (by omega) j; HierarchyStoredColorsAt HB
+      j = HierarchyStoredColorsAt H jo ∧ HierarchyStageMissingColors HB j =
+      HierarchyStageMissingColors H jo ∧ ∀ (eta : Fin k), goodB.gamma j eta = C.good.gamma jo eta
+      ∧ HierarchySegmentColors HB j eta ⊆ HierarchySegmentColors H jo eta) →
+  let ettB : ExtendedTashkinovTree G k e0 input B phi := { rounds := ett.rounds, roundsPositive :=
+    rpB, series := ett.series, abovePenultimate := aboveB, strictAbovePenultimate := strictB,
+    belowFinal := belowB, generatingColoring := genB : ExtendedTashkinovTree G k e0 input B phi };
   (∀ {S U : TreeSequence G e0}, TreeSequenceInitialSegment S U → TreeMissingColors phi S ⊆
-      TreeMissingColors phi U) →
-  ((0 : ℕ) < H.dividerCount ∧ (alpha ∈ TreeMissingColors phi (H.stage (⟨H.dividerCount,
-            by
-            have := GoldbergSeymour.TreeSequence.positive T
-            have := GoldbergSeymour.TreeSequence.positive A
-            have := GoldbergSeymour.TreeSequence.positive Tn
-            have := GoldbergSeymour.TreeSequence.positive Y
-            have := GoldbergSeymour.TreeSequence.positive B
-            omega⟩ :
-           Fin (H.dividerCount + (2 : ℕ)))) ∨
-       Disjoint (insert alpha ({ beta } : Finset (Fin k)) : Finset (Fin k))
-        (HierarchyStoredColorsAt H q)) ∨
-     H.dividerCount = (0 : ℕ) ∧ (alpha ∈ TreeMissingColors phi Tn ∨ Disjoint (insert alpha ({ beta
-        } : Finset (Fin k)) : Finset (Fin k)) Dn) →
-    alpha ∉ Dn ∧ beta ∉ Dn) →
+    TreeMissingColors phi U) →
+  ((0 : ℕ) < H.dividerCount ∧ (alpha ∈ TreeMissingColors phi (H.stage (⟨H.dividerCount, by omega⟩
+    : Fin (H.dividerCount + (2 : ℕ)))) ∨ Disjoint (insert alpha ({ beta } : Finset (Fin k)) :
+    Finset (Fin k)) (HierarchyStoredColorsAt H q)) ∨ H.dividerCount = (0 : ℕ) ∧ (alpha ∈
+    TreeMissingColors phi Tn ∨ Disjoint (insert alpha ({ beta } : Finset (Fin k)) : Finset (Fin
+    k)) Dn) → alpha ∉ Dn ∧ beta ∉ Dn) →
   alpha ∉ Dn ∧ beta ∉ Dn →
-  TwoColorComponent G phi alpha beta (Sum.inl va) = TwoColorComponent G phi alpha beta
-    (Sum.inl vb)
+  TwoColorComponent G phi alpha beta (Sum.inl va) = TwoColorComponent G phi alpha beta (Sum.inl
+    vb)
 
 /-- Dependent contract shared by the outside change lemma proof modules.
 

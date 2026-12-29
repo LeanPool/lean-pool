@@ -370,17 +370,17 @@ private theorem helper_stableSecond_588_part3.{u_1, u_2} {V : Type u_1} {E : Typ
               e = choice.edge) :
     let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma chosenGamma choice.color
       (Sum.inl choice.vertex)
-    ∀ (sigmaComponentColor : ∀ (e : E),
+    ∀ (_sigmaComponentColor : ∀ (e : E),
           Sum.inr e ∈
               TwoColorComponent G sigma chosenGamma choice.color
                 (Sum.inl choice.vertex) →
             sigma e = some chosenGamma ∨ sigma e = some choice.color),
-    ∀ (sigmaColorMissing : choice.color ∈ MissingColors G sigma choice.vertex),
+    ∀ (_sigmaColorMissing : choice.color ∈ MissingColors G sigma choice.vertex),
     ∀ (f : E),
-    ∀ (hf : TreeIncidentEdge (series.data.tree q.succ.castSucc) f),
+    ∀ (_hf : TreeIncidentEdge (series.data.tree q.succ.castSucc) f),
     ∀ (c : Fin k),
-    ∀ (hcf : undone f = some c),
-    ∀ (hsf : Sum.inr f ∈
+    ∀ (_hcf : undone f = some c),
+    ∀ (_hsf : Sum.inr f ∈
           TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex)),
     undone f = secondStable f := by
   intro undone sigmaComponentColor sigmaColorMissing f hf c hcf hsf
@@ -405,13 +405,13 @@ private theorem helper_stableSecond_588_part4.{u_1, u_2} {V : Type u_1} {E : Typ
     (hchoiceSecond : secondStable choice.edge = some choice.color) :
     let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma chosenGamma choice.color
       (Sum.inl choice.vertex)
-    ∀ (sigmaComponentColor : ∀ (e : E),
+    ∀ (_sigmaComponentColor : ∀ (e : E),
           Sum.inr e ∈
               TwoColorComponent G sigma chosenGamma choice.color
                 (Sum.inl choice.vertex) →
             sigma e = some chosenGamma ∨ sigma e = some choice.color),
-    ∀ (sigmaColorMissing : choice.color ∈ MissingColors G sigma choice.vertex),
-    ∀ (hsf : Sum.inr choice.edge ∈
+    ∀ (_sigmaColorMissing : choice.color ∈ MissingColors G sigma choice.vertex),
+    ∀ (_hsf : Sum.inr choice.edge ∈
           TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex)),
     undone choice.edge = secondStable choice.edge := by
   intro undone sigmaComponentColor sigmaColorMissing hsf
