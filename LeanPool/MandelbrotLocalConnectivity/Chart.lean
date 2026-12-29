@@ -994,9 +994,9 @@ theorem lemma_2_5 {K : Type*} [MetricSpace K] [CompactSpace K] [PreconnectedSpac
       exact mem_image_of_mem _ hxc
     obtain ⟨T, hT⟩ := (isClosed_eq hgS continuous_const).isCompact.elim_finite_subfamily_closed
       (fun s : {s : Set S // IsClopen s ∧ (⟨x₀, hxS⟩ : S) ∈ s} => (s : Set S))
-      (fun s => s.2.1.isClosed) hinter
-    refine ⟨⋂ s ∈ T, (s : Set S), isClopen_biInter_finset fun s _ => s.2.1,
-      mem_iInter₂.2 fun s _ => s.2.2, fun x hx hxB => ?_⟩
+      (fun s => s.property.1.isClosed) hinter
+    refine ⟨⋂ s ∈ T, (s : Set S), isClopen_biInter_finset fun s _ => s.property.1,
+      mem_iInter₂.2 fun s _ => s.property.2, fun x hx hxB => ?_⟩
     exact Set.disjoint_left.1 hT hxB hx
   have hGc : IsClosed (Subtype.val '' F : Set K) :=
     (hF.isClosed.isCompact.image continuous_subtypeVal).isClosed
@@ -1005,14 +1005,14 @@ theorem lemma_2_5 {K : Type*} [MetricSpace K] [CompactSpace K] [PreconnectedSpac
     have h2 : (Subtype.val '' F : Set K) = O ∩ {x | g x < r} := by
       ext x; constructor
       · rintro ⟨y, hy, rfl⟩
-        exact ⟨by rw [← hOF] at hy; exact hy, lt_of_le_of_ne y.2 (hFr y hy)⟩
+        exact ⟨by rw [← hOF] at hy; exact hy, lt_of_le_of_ne y.property (hFr y hy)⟩
       · rintro ⟨h1, h2⟩
         exact ⟨⟨x, show g x ≤ r from le_of_lt h2⟩, by rw [← hOF]; exact h1, rfl⟩
     rw [h2]; exact hO.inter (isOpen_lt hg continuous_const)
   obtain ⟨x, hx⟩ := hr
   have hu := IsClopen.eq_univ ⟨hGc, hGo⟩ ⟨x₀, ⟨x₀, hxS⟩, hxF, rfl⟩
   obtain ⟨y, hy, hyx⟩ := hu.symm ▸ mem_univ x
-  have h3 := lt_of_le_of_ne y.2 (hFr y hy)
+  have h3 := lt_of_le_of_ne y.property (hFr y hy)
   rw [hyx] at h3
   exact absurd hx (not_le.2 h3)
 

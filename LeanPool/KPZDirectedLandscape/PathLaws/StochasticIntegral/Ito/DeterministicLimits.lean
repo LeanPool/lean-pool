@@ -27,13 +27,13 @@ open scoped NNReal ENNReal Topology
 /-- Every positive time belongs to a partition cell, even when partition
 points repeat. This identifies the left samples in [BI-3.4a]. -/
 theorem TimePartition.exists_cell {T : ℝ≥0} (p : TimePartition T)
-    (v : Set.Iic T) (hv : (0 : ℝ≥0) < v.1) :
+    (v : Set.Iic T) (hv : (0 : ℝ≥0) < v.val) :
     ∃ k : Fin p.count, p.point k.castSucc < v ∧ v ≤ p.point k.succ := by
   classical
   let S := Finset.univ.filter (fun j : Fin (p.count + 1) => v ≤ p.point j)
   have hS : S.Nonempty := ⟨Fin.last p.count, by
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, p.last]
-    exact v.2⟩
+    exact v.property⟩
   let j := S.min' hS
   have hjv : v ≤ p.point j := (Finset.mem_filter.mp (Finset.min'_mem S hS)).2
   have hj0 : j.val ≠ 0 := by
@@ -89,7 +89,7 @@ theorem TimePartition.tendsto_leftStep {T : ℝ≥0} (p : ℕ → TimePartition 
     (hmesh : Tendsto (fun n => (p n).mesh) atTop (𝓝 0))
     {E : Type*} [PseudoMetricSpace E] [AddCommMonoid E]
     (G : Set.Iic T → E) (hG : Continuous G)
-    (v : Set.Iic T) (hv : (0 : ℝ≥0) < v.1) :
+    (v : Set.Iic T) (hv : (0 : ℝ≥0) < v.val) :
     Tendsto (fun n => (p n).leftStep G v) atTop (𝓝 (G v)) := by
   rw [Metric.tendsto_nhds]
   intro ε hε
@@ -100,17 +100,17 @@ theorem TimePartition.tendsto_leftStep {T : ℝ≥0} (p : ℕ → TimePartition 
   obtain ⟨k, hk⟩ := (p n).exists_cell v hv
   rw [(p n).leftStep_eq G v k hk]
   apply hclose
-  have hleftv : ((((p n).point k.castSucc).1 : ℝ)) ≤ (v.1 : ℝ) := hk.1.le
+  have hleftv : ((((p n).point k.castSucc).val : ℝ)) ≤ (v.val : ℝ) := hk.1.le
   rw [Subtype.dist_eq, NNReal.dist_eq, abs_of_nonpos (sub_nonpos.mpr hleftv)]
-  have hcell : (((p n).point k.succ).1 : ℝ) - (((p n).point k.castSucc).1 : ℝ) ≤
+  have hcell : (((p n).point k.succ).val : ℝ) - (((p n).point k.castSucc).val : ℝ) ≤
       ((p n).mesh : ℝ) := by
     have hh := Finset.le_sup (s := Finset.univ)
-      (f := fun j : Fin (p n).count => ((p n).point j.succ).1 - ((p n).point j.castSucc).1)
+      (f := fun j : Fin (p n).count => ((p n).point j.succ).val - ((p n).point j.castSucc).val)
       (Finset.mem_univ k)
-    change (((p n).point k.succ).1 - ((p n).point k.castSucc).1 : ℝ≥0) ≤ (p n).mesh at hh
+    change (((p n).point k.succ).val - ((p n).point k.castSucc).val : ℝ≥0) ≤ (p n).mesh at hh
     have hc := NNReal.coe_le_coe.mpr hh
     rwa [NNReal.coe_sub ((p n).monotone_point (Fin.castSucc_le_succ k))] at hc
-  have hkv : (v.1 : ℝ) ≤ (((p n).point k.succ).1 : ℝ) := hk.2
+  have hkv : (v.val : ℝ) ≤ (((p n).point k.succ).val : ℝ) := hk.2
   linarith only [hkv, hcell, hn]
 
 /-- Continuous left-endpoint Stieltjes sums converge to the vector-measure
@@ -133,11 +133,11 @@ theorem TimePartition.tendsto_stieltjesSum
   let B : (E →L[ℝ] G) →L[ℝ] E →L[ℝ] G := (ContinuousLinearMap.apply ℝ G).flip
   have hLint : μ.Integrable L :=
     hL.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hz : μ.variation {⟨0, T.2⟩} = 0 := by
+  have hz : μ.variation {⟨0, T.val_nonneg⟩} = 0 := by
     rw [hvar.variation_vectorMeasure_singleton,
       hA.continuousAt.continuousWithinAt.rightLim_eq,
       hA.continuousAt.continuousWithinAt.leftLim_eq, sub_self, eNorm_zero]
-  have hpos : ∀ᵐ v ∂μ.variation, (0 : ℝ≥0) < v.1 := by
+  have hpos : ∀ᵐ v ∂μ.variation, (0 : ℝ≥0) < v.val := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hz] with v hv
     apply pos_iff_ne_zero.mpr
     intro hv0
@@ -314,30 +314,30 @@ of [BI-3.4a]. The displayed remainder is P15's actual Taylor remainder. -/
 theorem C12Function.partition_telescope
     {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function ι T)
     (p : TimePartition T) (X : Set.Iic T → EuclideanSpace ℝ ι) :
-    F.toFun (T : ℝ) (X ⟨T, le_rfl⟩) - F.toFun 0 (X ⟨0, T.2⟩) =
+    F.toFun (T : ℝ) (X ⟨T, le_rfl⟩) - F.toFun 0 (X ⟨0, T.val_nonneg⟩) =
       ∑ k : Fin p.count,
-        (F.toFun ((p.point k.succ).1 : ℝ) (X (p.point k.succ)) -
-            F.toFun ((p.point k.castSucc).1 : ℝ) (X (p.point k.succ)) +
+        (F.toFun ((p.point k.succ).val : ℝ) (X (p.point k.succ)) -
+            F.toFun ((p.point k.castSucc).val : ℝ) (X (p.point k.succ)) +
           F.gradient (p.point k.castSucc) (X (p.point k.castSucc))
             (X (p.point k.succ) - X (p.point k.castSucc)) +
           (1 / 2 : ℝ) * spatialHessian
-            ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩
+            ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩
             (p.point k.castSucc) (X (p.point k.castSucc))
             (X (p.point k.succ) - X (p.point k.castSucc))
             (X (p.point k.succ) - X (p.point k.castSucc)) +
           spatialTaylorRemainder
-            ⟨fun v : Set.Iic T => F.toFun (v.1 : ℝ), F.spatialC2⟩
+            ⟨fun v : Set.Iic T => F.toFun (v.val : ℝ), F.spatialC2⟩
             (p.point k.castSucc) (X (p.point k.castSucc))
             (X (p.point k.succ) - X (p.point k.castSucc))) := by
   have hfirst := Fin.sum_univ_succ (fun j : Fin (p.count + 1) =>
-    F.toFun ((p.point j).1 : ℝ) (X (p.point j)))
+    F.toFun ((p.point j).val : ℝ) (X (p.point j)))
   have hlast := Fin.sum_univ_castSucc (fun j : Fin (p.count + 1) =>
-    F.toFun ((p.point j).1 : ℝ) (X (p.point j)))
+    F.toFun ((p.point j).val : ℝ) (X (p.point j)))
   rw [p.first] at hfirst
   rw [p.last] at hlast
-  have htel : F.toFun (T : ℝ) (X ⟨T, le_rfl⟩) - F.toFun 0 (X ⟨0, T.2⟩) =
-      ∑ k : Fin p.count, (F.toFun ((p.point k.succ).1 : ℝ) (X (p.point k.succ)) -
-        F.toFun ((p.point k.castSucc).1 : ℝ) (X (p.point k.castSucc))) := by
+  have htel : F.toFun (T : ℝ) (X ⟨T, le_rfl⟩) - F.toFun 0 (X ⟨0, T.val_nonneg⟩) =
+      ∑ k : Fin p.count, (F.toFun ((p.point k.succ).val : ℝ) (X (p.point k.succ)) -
+        F.toFun ((p.point k.castSucc).val : ℝ) (X (p.point k.castSucc))) := by
     rw [Finset.sum_sub_distrib]
     simp only [NNReal.coe_zero] at hfirst
     linarith only [hfirst, hlast]

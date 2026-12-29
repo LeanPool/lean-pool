@@ -159,8 +159,8 @@ private theorem support_of_frequent_tilt_limit
     (hcontact : ∃ᶠ n in atTop, SupportsAt g η (hs n).val) : SupportsAt g η h.val := by
   intro z
   let F : SupportTilt g → ℝ := fun k =>
-    (-k.1.1) * ((η.val.1 : ℝ) - (z.1 : ℝ)) +
-      (-k.1.2) * ((η.val.2 : ℝ) - (z.2 : ℝ))
+    (-k.val.1) * ((η.val.1 : ℝ) - (z.1 : ℝ)) +
+      (-k.val.2) * ((η.val.2 : ℝ) - (z.2 : ℝ))
   have hF : Continuous F := by dsimp [F]; fun_prop
   exact le_of_tendsto_of_frequently ((hF.tendsto h).comp hlim)
     (hcontact.mono (fun n hn => hn z))
@@ -206,7 +206,7 @@ theorem tendsto_rightEndpoint_of_tendsto_from_right
   have horder := extreme_endpoints_mono g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval
   have htilt := extreme_right_tilt_tendsto_of_tendsto_from_right
     g hgcont hconc hhom hL hR hExtreme ξ ξs (fun n => by exact_mod_cast hside n) hlim
-  have hcoord : Continuous (fun ζ : InteriorDirection => (ζ.1.1 : ℝ)) := by fun_prop
+  have hcoord : Continuous (fun ζ : InteriorDirection => (ζ.val.1 : ℝ)) := by fun_prop
   have hfirst := (hcoord.tendsto ξ).comp hlim
   apply direction_tendsto_of_first
   apply tendsto_order.mpr
@@ -289,7 +289,7 @@ theorem tendsto_leftEndpoint_of_tendsto_from_left
   have horder := extreme_endpoints_mono g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval
   have htilt := extreme_left_tilt_tendsto_of_tendsto_from_left
     g hgcont hconc hhom hL hR hExtreme ξ ξs (fun n => by exact_mod_cast hside n) hlim
-  have hcoord : Continuous (fun ζ : InteriorDirection => (ζ.1.1 : ℝ)) := by fun_prop
+  have hcoord : Continuous (fun ζ : InteriorDirection => (ζ.val.1 : ℝ)) := by fun_prop
   have hfirst := (hcoord.tendsto ξ).comp hlim
   apply direction_tendsto_of_first
   apply tendsto_order.mpr

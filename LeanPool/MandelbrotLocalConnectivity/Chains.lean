@@ -26,6 +26,7 @@ meta import Mathlib.Tactic.Positivity
 meta import Mathlib.Tactic.Push
 meta import Mathlib.Tactic.Ring
 public import LeanPool.MandelbrotLocalConnectivity.Shrink
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-! # Chains of passages and the ray of the sibling
 
