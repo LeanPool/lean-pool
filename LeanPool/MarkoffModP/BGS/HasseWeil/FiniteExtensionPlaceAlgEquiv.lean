@@ -402,10 +402,11 @@ noncomputable def finiteExtensionInfinityPlaceResidueFieldAlgEquivOfAlgEquiv
     P.val.ResidueField ≃ₐ[K]
       (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P).val.ResidueField := by
   let eInf := ratFuncInfinityIntegralClosureAlgEquivOfAlgEquiv K L M e
-  change P.val.ResidueField ≃ₐ[K] (P.val.comap eInf.symm).ResidueField
-  exact Ideal.residueFieldAlgEquiv P.val (P.val.comap eInf.symm)
+  change P.val.ResidueField ≃ₐ[K] (P.val.comap eInf.symm.toRingEquiv.toRingHom).ResidueField
+  exact Ideal.residueFieldAlgEquiv P.val (P.val.comap eInf.symm.toRingEquiv.toRingHom)
     (eInf.restrictScalars K) (by
-      change P.val = (P.val.comap eInf.symm).comap eInf
+      change P.val =
+        (P.val.comap eInf.symm.toRingEquiv.toRingHom).comap eInf.toRingEquiv.toRingHom
       exact (Ideal.comap_of_equiv eInf.toRingEquiv).symm)
 
 omit [FiniteDimensional (RatFunc K) L] [FiniteDimensional (RatFunc K) M] in

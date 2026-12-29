@@ -96,7 +96,7 @@ private noncomputable def heightOneResidueFieldRingEquiv
   Ideal.residueFieldRingEquiv q.asIdeal
     (IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv e q).asIdeal e
     (by
-      change q.asIdeal = (q.asIdeal.comap e.symm).comap e
+      change q.asIdeal = (q.asIdeal.comap e.symm.toRingHom).comap e.toRingHom
       exact (Ideal.comap_of_equiv e).symm)
 
 /-- Pull an ideal in the explicit base-changed normalization back to the
