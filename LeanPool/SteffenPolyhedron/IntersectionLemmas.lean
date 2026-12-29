@@ -124,11 +124,6 @@ theorem tetDet3_def (x₀ x₁ x₂ x₃ : EuclideanSpace ℝ (Fin 3)) :
     tetDet3 x₀ x₁ x₂ x₃ =
       6 * EuclideanGeometry.signedTetVolume ![x₀.ofLp, x₁.ofLp, x₂.ofLp, x₃.ofLp] := rfl
 
-private lemma det3_of_fn' (a b c : Fin 3 → ℝ) :
-    Matrix.det ![a, b, c] = a 0 * b 1 * c 2 - a 0 * b 2 * c 1 - a 1 * b 0 * c 2
-      + a 1 * b 2 * c 0 + a 2 * b 0 * c 1 - a 2 * b 1 * c 0 :=
-  Matrix.det_fin_three (Matrix.of ![a, b, c])
-
 /-- $3 \times 3$ difference-row determinant formula for `tetDet3`. -/
 theorem tetDet3_eq_det3 (x₀ x₁ x₂ x₃ : EuclideanSpace ℝ (Fin 3)) :
     tetDet3 x₀ x₁ x₂ x₃ =
@@ -143,7 +138,7 @@ theorem tetDet3_expand (x₀ x₁ x₂ x₃ : EuclideanSpace ℝ (Fin 3)) :
       (x₁ 0 - x₀ 0) * ((x₂ 1 - x₀ 1) * (x₃ 2 - x₀ 2) - (x₂ 2 - x₀ 2) * (x₃ 1 - x₀ 1)) -
       (x₁ 1 - x₀ 1) * ((x₂ 0 - x₀ 0) * (x₃ 2 - x₀ 2) - (x₂ 2 - x₀ 2) * (x₃ 0 - x₀ 0)) +
       (x₁ 2 - x₀ 2) * ((x₂ 0 - x₀ 0) * (x₃ 1 - x₀ 1) - (x₂ 1 - x₀ 1) * (x₃ 0 - x₀ 0)) := by
-  rw [tetDet3_eq_det3, det3_of_fn']
+  rw [tetDet3_eq_det3, det3_of_fn]
   simp only [WithLp.ofLp_sub, Pi.sub_apply]
   ring
 

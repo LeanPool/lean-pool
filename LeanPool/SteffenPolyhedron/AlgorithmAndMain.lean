@@ -85,10 +85,6 @@ inductive EdgeTriStatus
   | undecided
   deriving DecidableEq, Repr
 
-/-- Boolean membership of vertex `x : Fin 9` in triangle triple `t : Fin 9 × Fin 9 × Fin 9`. -/
-def inTriBool (x : Fin 9) (t : Fin 9 × Fin 9 × Fin 9) : Bool :=
-  x == t.1 || x == t.2.1 || x == t.2.2
-
 /-- The remaining two vertices of triangle `t` besides vertex `u`. -/
 def otherTwoVerts (u : Fin 9) (t : Fin 9 × Fin 9 × Fin 9) : Fin 9 × Fin 9 :=
   if u == t.1 then (t.2.1, t.2.2)
@@ -171,10 +167,6 @@ theorem classifyEdgeTriExact_def (v : Fin 9 → EuclideanSpace ℝ (Fin 3))
     (δ : Fin 9 × Fin 9) (Δ : Fin 9 × Fin 9 × Fin 9) :
     classifyEdgeTriExact v δ Δ =
       evalAlgorithmPair (fun i j k l ↦ realSign (tetDet3 (v i) (v j) (v k) (v l))) δ Δ := rfl
-
-private lemma inTriBool_iff (x : Fin 9) (t : Fin 9 × Fin 9 × Fin 9) :
-    inTriBool x t = true ↔ x ∈ ({t.1, t.2.1, t.2.2} : Finset (Fin 9)) := by
-  simp [inTriBool, Finset.mem_insert, Finset.mem_singleton, or_assoc]
 
 private lemma otherTwoVerts_triple {u : Fin 9} {t : Fin 9 × Fin 9 × Fin 9}
     (hu : inTriBool u t = true) :
@@ -682,7 +674,8 @@ theorem classifyEdgeTriIv_def (lo hi : Fin 9 → Fin 3 → ℤ)
     classifyEdgeTriIv lo hi δ Δ =
       evalAlgorithmPair (fun a b c d ↦ ivSign (tetDet3Iv lo hi a b c d)) δ Δ := rfl
 
-private lemma ivSign_sound {S : ℝ} (hS : 0 < S) (lo hi : Fin 9 → Fin 3 → ℤ)
+/-- Positive and negative interval signs certify the sign of the corresponding tetrahedron. -/
+lemma ivSign_sound {S : ℝ} (hS : 0 < S) (lo hi : Fin 9 → Fin 3 → ℤ)
     {v : Fin 9 → EuclideanSpace ℝ (Fin 3)}
     (hb : ∀ i k, (lo i k : ℝ) ≤ S * v i k ∧ S * v i k ≤ (hi i k : ℝ))
     (a b c d : Fin 9) :
@@ -751,7 +744,8 @@ private lemma steffenBox0_clean_second :
         st != EdgeTriStatus.undecided && st != EdgeTriStatus.intersectBeta) = true := by
   decide
 
-private lemma steffenBox0_all_clean :
+/-- The interval classifier certifies every rest-position edge-triangle pair as clean. -/
+lemma steffenBox0_all_clean :
     ∀ δ ∈ steffenEdgePairs, ∀ Δ ∈ steffenTriangleTuples,
       classifyEdgeTriIv steffenVertexScaledLo steffenVertexScaledHi δ Δ ≠
         EdgeTriStatus.undecided ∧

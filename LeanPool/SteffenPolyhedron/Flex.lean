@@ -454,16 +454,6 @@ private lemma flex_vieta {t : ℝ} (ht : t ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2)) :
   field_simp [hA]
   linear_combination hdisc - 484 * steffenFlexD t ^ 2 * hsq
 
-private lemma dist_eq_iff_coord_sq {p q : EuclideanSpace ℝ (Fin 3)} {r : ℝ} (hr : 0 ≤ r) :
-    dist p q = r ↔
-      (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 = r ^ 2 := by
-  have hd : 0 ≤ dist p q := dist_nonneg
-  have hsq : dist p q ^ 2 = (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 := by
-    rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_three]
-    simp only [Real.dist_eq, sq_abs]
-  rw [← hsq]
-  exact ⟨fun h ↦ by rw [h], fun h ↦ by nlinarith⟩
-
 private lemma flex_trilat_dists {t : ℝ} (ht : t ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2))
     (r sgn : ℝ) (hr : steffenFlexPolyA t * r ^ 2 + steffenFlexPolyB t * r + steffenFlexPolyC t = 0)
     (hsgn : sgn ^ 2 = 1) :
@@ -600,25 +590,6 @@ private lemma dist_v5_v6_flex {t : ℝ} (ht : t ∈ Set.Icc (-1 / 2 : ℝ) (1 / 
   field_simp [hD, hA]
   rw [steffenFlexPolyA, steffenFlexPolyQ]
   ring
-
-/-- Half-turn ($180^\circ$) rotation about the $z$-axis in $\mathbb{R}^3$. -/
-def steffenRotateZ (p : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
-  WithLp.toLp 2 ![-p 0, -p 1, p 2]
-
-/-- Definitional equation for `SteffenPolyhedron.steffenRotateZ`. -/
-theorem steffenRotateZ_def (p : EuclideanSpace ℝ (Fin 3)) :
-    steffenRotateZ p = WithLp.toLp 2 ![-p 0, -p 1, p 2] := rfl
-
-private lemma dist_steffenRotateZ (p q : EuclideanSpace ℝ (Fin 3)) :
-    dist (steffenRotateZ p) (steffenRotateZ q) = dist p q := by
-  have hsq : dist (steffenRotateZ p) (steffenRotateZ q) ^ 2 = dist p q ^ 2 := by
-    rw [EuclideanSpace.dist_sq_eq, EuclideanSpace.dist_sq_eq, Fin.sum_univ_three,
-      Fin.sum_univ_three]
-    simp only [steffenRotateZ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Real.dist_eq, sq_abs]
-    ring
-  nlinarith [dist_nonneg (x := steffenRotateZ p) (y := steffenRotateZ q),
-    dist_nonneg (x := p) (y := q)]
 
 /-- Symmetry relation between `steffenFlexVertex t` and `steffenFlexVertex (-t)` under the
 $180^\circ$ $z$-axis rotation `steffenRotateZ` and the vertex involution `(0↔1, 2↔3, 4↔7, 5↔6)`. -/
@@ -1260,21 +1231,6 @@ theorem steffenPolyhedron_isFlexible :
 
 /-! ### Exact Volume Along the Flex $\{S_t\}$ -/
 
-private lemma det3_of_fn_flex (a b c : Fin 3 → ℝ) :
-    Matrix.det ![a, b, c] = a 0 * b 1 * c 2 - a 0 * b 2 * c 1 - a 1 * b 0 * c 2
-      + a 1 * b 2 * c 0 + a 2 * b 0 * c 1 - a 2 * b 1 * c 0 :=
-  Matrix.det_fin_three (Matrix.of ![a, b, c])
-
-private lemma signedTriOriginVol_rotateZ_flex (a b c : EuclideanSpace ℝ (Fin 3)) :
-    EuclideanGeometry.signedTriOriginVol
-        ![(steffenRotateZ a).ofLp, (steffenRotateZ b).ofLp, (steffenRotateZ c).ofLp] =
-      EuclideanGeometry.signedTriOriginVol ![a.ofLp, b.ofLp, c.ofLp] := by
-  rw [EuclideanGeometry.signedTriOriginVol_def, EuclideanGeometry.signedTriOriginVol_def,
-    det3_of_fn_flex, det3_of_fn_flex]
-  simp only [steffenRotateZ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-    WithLp.ofLp_toLp]
-  ring
-
 private lemma steffen_flex_bricard_lobe_signedVol_eq_zero {t : ℝ}
     (ht : t ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2)) :
     EuclideanGeometry.signedTriOriginVol
@@ -1311,7 +1267,7 @@ private lemma steffen_flex_bricard_lobe_signedVol_eq_zero {t : ℝ}
   have hwz : -(3 * Real.sqrt 31 / 2) * Real.cos t = Real.sqrt 166 / 2 - steffenFlexWz t := by
     rw [steffenFlexWz]; ring
   have hD_def : steffenFlexWy t ^ 2 + steffenFlexWz t ^ 2 = steffenFlexD t := rfl
-  simp only [EuclideanGeometry.signedTriOriginVol_def, det3_of_fn_flex, Matrix.cons_val_zero,
+  simp only [EuclideanGeometry.signedTriOriginVol_def, det3_of_fn, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val, steffenFlexVertex_def, steffenVertex_zero,
     steffenVertex_two, steffenVertex_three, steffenFlexV5, steffenFlexV6, WithLp.ofLp_toLp,
     hwy, hwz]
@@ -1390,7 +1346,7 @@ theorem steffenSignedVolume_steffenFlexVertex {t : ℝ}
         ![(steffenRotateZ (steffenFlexVertex (-t) 2)).ofLp,
           (steffenRotateZ (steffenFlexVertex (-t) 8)).ofLp,
           (steffenRotateZ (steffenFlexVertex (-t) 4)).ofLp] by rw [← hv3_rz, ← hv8_rz]]
-    simp only [signedTriOriginVol_rotateZ_flex]
+    simp only [signedTriOriginVol_rotateZ]
     have hcyc :
         EuclideanGeometry.signedTriOriginVol
           ![(steffenFlexVertex (-t) 5).ofLp, (steffenFlexVertex (-t) 4).ofLp,
@@ -1398,7 +1354,7 @@ theorem steffenSignedVolume_steffenFlexVertex {t : ℝ}
         EuclideanGeometry.signedTriOriginVol
           ![(steffenFlexVertex (-t) 4).ofLp, (steffenFlexVertex (-t) 8).ofLp,
             (steffenFlexVertex (-t) 5).ofLp] := by
-      simp only [EuclideanGeometry.signedTriOriginVol_def, det3_of_fn_flex, Matrix.cons_val_zero,
+      simp only [EuclideanGeometry.signedTriOriginVol_def, det3_of_fn, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val]
       ring
     linarith [hlobe1_neg, hcyc]
@@ -1414,7 +1370,7 @@ theorem steffenSignedVolume_steffenFlexVertex {t : ℝ}
       rw [← Real.sqrt_mul (by norm_num)]; norm_num
     have h2 : Real.sqrt 2 ≠ 0 := by positivity
     have hsq2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-    simp only [EuclideanGeometry.signedTriOriginVol_def, det3_of_fn_flex, Matrix.cons_val_zero,
+    simp only [EuclideanGeometry.signedTriOriginVol_def, det3_of_fn, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val, steffenFlexVertex_def, steffenVertex_zero,
       steffenVertex_one, steffenVertex_two, steffenVertex_three, WithLp.ofLp_toLp]
     rw [hs166]

@@ -87,182 +87,6 @@ public section
 
 /-! ### Continuity Embeddedness in a Neighborhood of $t = 0$ -/
 
-private lemma box0_clean_first :
-    ((steffenEdgePairs.take 11).all fun δ ↦
-      steffenTriangleTuples.all fun Δ ↦
-        let st := classifyEdgeTriIv steffenVertexScaledLo steffenVertexScaledHi δ Δ
-        st != EdgeTriStatus.undecided && st != EdgeTriStatus.intersectBeta) = true := by
-  decide
-
-private lemma box0_clean_second :
-    ((steffenEdgePairs.drop 11).all fun δ ↦
-      steffenTriangleTuples.all fun Δ ↦
-        let st := classifyEdgeTriIv steffenVertexScaledLo steffenVertexScaledHi δ Δ
-        st != EdgeTriStatus.undecided && st != EdgeTriStatus.intersectBeta) = true := by
-  decide
-
-private lemma box0_all_clean :
-    ∀ δ ∈ steffenEdgePairs, ∀ Δ ∈ steffenTriangleTuples,
-      classifyEdgeTriIv steffenVertexScaledLo steffenVertexScaledHi δ Δ ≠
-        EdgeTriStatus.undecided ∧
-      classifyEdgeTriIv steffenVertexScaledLo steffenVertexScaledHi δ Δ ≠
-        EdgeTriStatus.intersectBeta := by
-  have hall : (steffenEdgePairs.all fun δ ↦
-      steffenTriangleTuples.all fun Δ ↦
-        let st := classifyEdgeTriIv steffenVertexScaledLo steffenVertexScaledHi δ Δ
-        st != EdgeTriStatus.undecided && st != EdgeTriStatus.intersectBeta) = true := by
-    rw [← List.take_append_drop 11 steffenEdgePairs, List.all_append, box0_clean_first,
-      box0_clean_second]
-    rfl
-  intro δ hδ Δ hΔ
-  have h1 := List.all_eq_true.mp (List.all_eq_true.mp hall δ hδ) Δ hΔ
-  simp only [Bool.and_eq_true, bne_iff_ne] at h1
-  exact h1
-
-private lemma ivMul_bounds {x y : ℤ × ℤ} {u v : ℝ}
-    (hu : (x.1 : ℝ) ≤ u ∧ u ≤ (x.2 : ℝ)) (hv : (y.1 : ℝ) ≤ v ∧ v ≤ (y.2 : ℝ)) :
-    ((ivMul x y).1 : ℝ) ≤ u * v ∧ u * v ≤ ((ivMul x y).2 : ℝ) := by
-  rw [ivMul_def]; push_cast
-  have stepX (r : ℝ) :
-      min ((x.1 : ℝ) * r) ((x.2 : ℝ) * r) ≤ u * r ∧
-      u * r ≤ max ((x.1 : ℝ) * r) ((x.2 : ℝ) * r) := by
-    rcases le_total 0 r with hr | hr
-    · exact ⟨le_trans (min_le_left _ _) (mul_le_mul_of_nonneg_right hu.1 hr),
-        le_trans (mul_le_mul_of_nonneg_right hu.2 hr) (le_max_right _ _)⟩
-    · exact ⟨le_trans (min_le_right _ _) (mul_le_mul_of_nonpos_right hu.2 hr),
-        le_trans (mul_le_mul_of_nonpos_right hu.1 hr) (le_max_left _ _)⟩
-  have stepY (r : ℝ) :
-      min (r * (y.1 : ℝ)) (r * (y.2 : ℝ)) ≤ r * v ∧
-      r * v ≤ max (r * (y.1 : ℝ)) (r * (y.2 : ℝ)) := by
-    rcases le_total 0 r with hr | hr
-    · exact ⟨le_trans (min_le_left _ _) (mul_le_mul_of_nonneg_left hv.1 hr),
-        le_trans (mul_le_mul_of_nonneg_left hv.2 hr) (le_max_right _ _)⟩
-    · exact ⟨le_trans (min_le_right _ _) (mul_le_mul_of_nonpos_left hv.2 hr),
-        le_trans (mul_le_mul_of_nonpos_left hv.1 hr) (le_max_left _ _)⟩
-  exact ⟨le_trans (min_le_min (stepY x.1).1 (stepY x.2).1) (stepX v).1,
-    le_trans (stepX v).2 (max_le_max (stepY x.1).2 (stepY x.2).2)⟩
-
-private lemma tetDet3_steffenVertex_pos_of_ivSign_eq_one {a b c d : Fin 9}
-    (h : ivSign (tetDet3Iv steffenVertexScaledLo steffenVertexScaledHi a b c d) = 1) :
-    0 < tetDet3 (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d) := by
-  have hmem : ((tetDet3Iv steffenVertexScaledLo steffenVertexScaledHi a b c d).1 : ℝ) ≤
-      (10000 : ℝ) ^ 3 *
-        tetDet3 (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d) := by
-    have h1 := steffenVertex_scaled_bounds
-    have hsmul := tetDet3_smul 10000
-      (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d)
-    rw [← hsmul, tetDet3Iv_def]
-    have ivAdd_lo {x y : ℤ × ℤ} {u v : ℝ} (hu : (x.1 : ℝ) ≤ u) (hv : (y.1 : ℝ) ≤ v) :
-        ((ivAdd x y).1 : ℝ) ≤ u + v := by
-      rw [ivAdd_def]; push_cast; linarith
-    have ivSub_lo {x y : ℤ × ℤ} {u v : ℝ} (hu : (x.1 : ℝ) ≤ u) (hv : v ≤ (y.2 : ℝ)) :
-        ((ivSub x y).1 : ℝ) ≤ u - v := by
-      rw [ivSub_def]; push_cast; linarith
-    have ivSub_hi {x y : ℤ × ℤ} {u v : ℝ} (hu : u ≤ (x.2 : ℝ)) (hv : (y.1 : ℝ) ≤ v) :
-        u - v ≤ ((ivSub x y).2 : ℝ) := by
-      rw [ivSub_def]; push_cast; linarith
-    have sb (i : Fin 9) (k : Fin 3) :
-        ((steffenVertexScaledLo i k, steffenVertexScaledHi i k).1 : ℝ) ≤
-          ((10000 : ℝ) • steffenVertex i) k ∧
-        ((10000 : ℝ) • steffenVertex i) k ≤
-          ((steffenVertexScaledLo i k, steffenVertexScaledHi i k).2 : ℝ) := by
-      simpa [PiLp.smul_apply, smul_eq_mul] using h1 i k
-    have sdiff (i j : Fin 9) (k : Fin 3) :
-        ((ivSub (steffenVertexScaledLo i k, steffenVertexScaledHi i k)
-          (steffenVertexScaledLo j k, steffenVertexScaledHi j k)).1 : ℝ) ≤
-          ((10000 : ℝ) • steffenVertex i) k - ((10000 : ℝ) • steffenVertex j) k ∧
-        ((10000 : ℝ) • steffenVertex i) k - ((10000 : ℝ) • steffenVertex j) k ≤
-          ((ivSub (steffenVertexScaledLo i k, steffenVertexScaledHi i k)
-            (steffenVertexScaledLo j k, steffenVertexScaledHi j k)).2 : ℝ) :=
-      ⟨ivSub_lo (sb i k).1 (sb j k).2, ivSub_hi (sb i k).2 (sb j k).1⟩
-    rw [tetDet3_expand]
-    refine ivAdd_lo (ivSub_lo
-      (ivMul_bounds (sdiff b a 0) ⟨ivSub_lo
-        (ivMul_bounds (sdiff c a 1) (sdiff d a 2)).1
-        (ivMul_bounds (sdiff c a 2) (sdiff d a 1)).2,
-        ivSub_hi (ivMul_bounds (sdiff c a 1) (sdiff d a 2)).2
-          (ivMul_bounds (sdiff c a 2) (sdiff d a 1)).1⟩).1
-      (ivMul_bounds (sdiff b a 1) ⟨ivSub_lo
-        (ivMul_bounds (sdiff c a 0) (sdiff d a 2)).1
-        (ivMul_bounds (sdiff c a 2) (sdiff d a 0)).2,
-        ivSub_hi (ivMul_bounds (sdiff c a 0) (sdiff d a 2)).2
-          (ivMul_bounds (sdiff c a 2) (sdiff d a 0)).1⟩).2)
-      (ivMul_bounds (sdiff b a 2) ⟨ivSub_lo
-        (ivMul_bounds (sdiff c a 0) (sdiff d a 1)).1
-        (ivMul_bounds (sdiff c a 1) (sdiff d a 0)).2,
-        ivSub_hi (ivMul_bounds (sdiff c a 0) (sdiff d a 1)).2
-          (ivMul_bounds (sdiff c a 1) (sdiff d a 0)).1⟩).1
-  rw [ivSign_def] at h
-  split_ifs at h with hpos hneg
-  · have hpos' :
-        (0 : ℝ) < ((tetDet3Iv steffenVertexScaledLo steffenVertexScaledHi a b c d).1 : ℝ) := by
-      exact_mod_cast hpos
-    have hmul : 0 < (10000 : ℝ) ^ 3 *
-        tetDet3 (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d) :=
-      lt_of_lt_of_le hpos' hmem
-    exact pos_of_mul_pos_right hmul (by positivity)
-  · simp at h
-
-private lemma tetDet3_steffenVertex_neg_of_ivSign_eq_neg_one {a b c d : Fin 9}
-    (h : ivSign (tetDet3Iv steffenVertexScaledLo steffenVertexScaledHi a b c d) = -1) :
-    tetDet3 (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d) < 0 := by
-  have hmem :
-      (10000 : ℝ) ^ 3 *
-        tetDet3 (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d) ≤
-      ((tetDet3Iv steffenVertexScaledLo steffenVertexScaledHi a b c d).2 : ℝ) := by
-    have h1 := steffenVertex_scaled_bounds
-    have hsmul := tetDet3_smul 10000
-      (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d)
-    rw [← hsmul, tetDet3Iv_def]
-    have ivAdd_hi {x y : ℤ × ℤ} {u v : ℝ} (hu : u ≤ (x.2 : ℝ)) (hv : v ≤ (y.2 : ℝ)) :
-        u + v ≤ ((ivAdd x y).2 : ℝ) := by
-      rw [ivAdd_def]; push_cast; linarith
-    have ivSub_lo {x y : ℤ × ℤ} {u v : ℝ} (hu : (x.1 : ℝ) ≤ u) (hv : v ≤ (y.2 : ℝ)) :
-        ((ivSub x y).1 : ℝ) ≤ u - v := by
-      rw [ivSub_def]; push_cast; linarith
-    have ivSub_hi {x y : ℤ × ℤ} {u v : ℝ} (hu : u ≤ (x.2 : ℝ)) (hv : (y.1 : ℝ) ≤ v) :
-        u - v ≤ ((ivSub x y).2 : ℝ) := by
-      rw [ivSub_def]; push_cast; linarith
-    have sb (i : Fin 9) (k : Fin 3) :
-        ((steffenVertexScaledLo i k, steffenVertexScaledHi i k).1 : ℝ) ≤
-          ((10000 : ℝ) • steffenVertex i) k ∧
-        ((10000 : ℝ) • steffenVertex i) k ≤
-          ((steffenVertexScaledLo i k, steffenVertexScaledHi i k).2 : ℝ) := by
-      simpa [PiLp.smul_apply, smul_eq_mul] using h1 i k
-    have sdiff (i j : Fin 9) (k : Fin 3) :
-        ((ivSub (steffenVertexScaledLo i k, steffenVertexScaledHi i k)
-          (steffenVertexScaledLo j k, steffenVertexScaledHi j k)).1 : ℝ) ≤
-          ((10000 : ℝ) • steffenVertex i) k - ((10000 : ℝ) • steffenVertex j) k ∧
-        ((10000 : ℝ) • steffenVertex i) k - ((10000 : ℝ) • steffenVertex j) k ≤
-          ((ivSub (steffenVertexScaledLo i k, steffenVertexScaledHi i k)
-            (steffenVertexScaledLo j k, steffenVertexScaledHi j k)).2 : ℝ) :=
-      ⟨ivSub_lo (sb i k).1 (sb j k).2, ivSub_hi (sb i k).2 (sb j k).1⟩
-    rw [tetDet3_expand]
-    refine ivAdd_hi (ivSub_hi
-      (ivMul_bounds (sdiff b a 0) ⟨ivSub_lo
-        (ivMul_bounds (sdiff c a 1) (sdiff d a 2)).1
-        (ivMul_bounds (sdiff c a 2) (sdiff d a 1)).2,
-        ivSub_hi (ivMul_bounds (sdiff c a 1) (sdiff d a 2)).2
-          (ivMul_bounds (sdiff c a 2) (sdiff d a 1)).1⟩).2
-      (ivMul_bounds (sdiff b a 1) ⟨ivSub_lo
-        (ivMul_bounds (sdiff c a 0) (sdiff d a 2)).1
-        (ivMul_bounds (sdiff c a 2) (sdiff d a 0)).2,
-        ivSub_hi (ivMul_bounds (sdiff c a 0) (sdiff d a 2)).2
-          (ivMul_bounds (sdiff c a 2) (sdiff d a 0)).1⟩).1)
-      (ivMul_bounds (sdiff b a 2) ⟨ivSub_lo
-        (ivMul_bounds (sdiff c a 0) (sdiff d a 1)).1
-        (ivMul_bounds (sdiff c a 1) (sdiff d a 0)).2,
-        ivSub_hi (ivMul_bounds (sdiff c a 0) (sdiff d a 1)).2
-          (ivMul_bounds (sdiff c a 1) (sdiff d a 0)).1⟩).2
-  rw [ivSign_def] at h
-  split_ifs at h with hpos hneg
-  · have hneg' : ((tetDet3Iv steffenVertexScaledLo steffenVertexScaledHi a b c d).2 : ℝ) < 0 := by
-      exact_mod_cast hneg
-    have hmul : (10000 : ℝ) ^ 3 *
-        tetDet3 (steffenVertex a) (steffenVertex b) (steffenVertex c) (steffenVertex d) < 0 :=
-      lt_of_le_of_lt hmem hneg'
-    nlinarith
-
 private lemma continuousAt_tetDet3_steffenFlexVertex (a b c d : Fin 9) :
     ContinuousAt (fun t ↦
       tetDet3 (steffenFlexVertex t a) (steffenFlexVertex t b)
@@ -288,6 +112,9 @@ theorem exists_pos_forall_isEmbeddedPolyhedron_steffenFlex :
       ∀ t ∈ Set.Ioo (-ε) ε, steffenComplex.IsEmbeddedPolyhedron (steffenFlex t) := by
   let sgn0 : Fin 9 → Fin 9 → Fin 9 → Fin 9 → ℤ :=
     fun a b c d ↦ ivSign (tetDet3Iv steffenVertexScaledLo steffenVertexScaledHi a b c d)
+  have hsgn0 (a b c d : Fin 9) :=
+    ivSign_sound (by norm_num : (0 : ℝ) < 10000) steffenVertexScaledLo
+      steffenVertexScaledHi steffenVertex_scaled_bounds a b c d
   have hex_quad : ∀ q : Fin 9 × Fin 9 × Fin 9 × Fin 9,
       ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧
         ∀ t ∈ Set.Ioo (-δ) δ,
@@ -303,7 +130,7 @@ theorem exists_pos_forall_isEmbeddedPolyhedron_steffenFlex :
     · have h0 : 0 < tetDet3 (steffenFlexVertex 0 a) (steffenFlexVertex 0 b)
           (steffenFlexVertex 0 c) (steffenFlexVertex 0 d) := by
         rw [steffenFlexVertex_zero]
-        exact tetDet3_steffenVertex_pos_of_ivSign_eq_one h1
+        exact (hsgn0 a b c d).1 h1
       obtain ⟨δ, hδpos, hδball⟩ := Metric.continuousAt_iff.mp hcont
         (tetDet3 (steffenFlexVertex 0 a) (steffenFlexVertex 0 b)
           (steffenFlexVertex 0 c) (steffenFlexVertex 0 d)) h0
@@ -319,7 +146,7 @@ theorem exists_pos_forall_isEmbeddedPolyhedron_steffenFlex :
       · have h0 : tetDet3 (steffenFlexVertex 0 a) (steffenFlexVertex 0 b)
             (steffenFlexVertex 0 c) (steffenFlexVertex 0 d) < 0 := by
           rw [steffenFlexVertex_zero]
-          exact tetDet3_steffenVertex_neg_of_ivSign_eq_neg_one hm1
+          exact (hsgn0 a b c d).2.1 hm1
         obtain ⟨δ, hδpos, hδball⟩ := Metric.continuousAt_iff.mp hcont
           (-tetDet3 (steffenFlexVertex 0 a) (steffenFlexVertex 0 b)
             (steffenFlexVertex 0 c) (steffenFlexVertex 0 d)) (neg_pos.mpr h0)
@@ -345,27 +172,25 @@ theorem exists_pos_forall_isEmbeddedPolyhedron_steffenFlex :
   rw [steffenFlex_def]
   refine isEmbeddedPolyhedron_of_algorithm_clean_sgn
     (by rw [← steffenFlex_def]; exact steffenFlex_isPolyhedron ht_icc)
-    (fun a b c d ↦ ?_) box0_all_clean
+    (fun a b c d ↦ ?_) steffenBox0_all_clean
   have hle_q : ε ≤ δ (a, b, c, d) := Finset.inf'_le δ (Finset.mem_univ (a, b, c, d))
   have ht_q : t ∈ Set.Ioo (-δ (a, b, c, d)) (δ (a, b, c, d)) :=
     ⟨by linarith [ht.1], by linarith [ht.2]⟩
   obtain ⟨hp, hn⟩ := hδspec (a, b, c, d) t ht_q
-  refine ⟨hp, hn, ?_⟩
-  rw [ivSign_def]
-  split_ifs <;> simp
+  exact ⟨hp, hn, (hsgn0 a b c d).2.2⟩
 
 /-! ### Reflection Symmetry $S_{-t} \cong S_t$ -/
 
 private def rotZLin : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) where
-  toFun p := WithLp.toLp 2 ![-p 0, -p 1, p 2]
-  map_add' p q := by ext k; fin_cases k <;> simp [add_comm]
-  map_smul' r p := by ext k; fin_cases k <;> simp
+  toFun := steffenRotateZ
+  map_add' p q := by ext k; fin_cases k <;> simp [steffenRotateZ, add_comm]
+  map_smul' r p := by ext k; fin_cases k <;> simp [steffenRotateZ]
 
 private lemma rotZLin_apply_eq_steffenRotateZ (p : EuclideanSpace ℝ (Fin 3)) :
     rotZLin p = steffenRotateZ p := rfl
 
 private lemma rotZLin_invol (p : EuclideanSpace ℝ (Fin 3)) : rotZLin (rotZLin p) = p := by
-  ext k; fin_cases k <;> simp [rotZLin]
+  ext k; fin_cases k <;> simp [rotZLin, steffenRotateZ]
 
 private def symmPerm : Equiv.Perm (Fin 9) where
   toFun := ![1, 0, 3, 2, 7, 6, 5, 4, 8]
@@ -707,6 +532,14 @@ private lemma flexBranchBox_vertex_sound (B : FlexBranchBox) (t : ℝ)
         have := Rat.cast_le (K := ℝ).mpr (le_of_not_ge hcond); push_cast at this; exact this
       nlinarith only [hc', h2, hd.2, hd_pos', hwz.2, hwy.2, hwy_neg', hrp.1, hrp_pos']
 
+private def FlexBranchBounds (B : FlexBranchBox) (t : ℝ) : Prop :=
+  ((B.v5_0_lo : ℝ) ≤ steffenFlexV5 t 0 ∧ steffenFlexV5 t 0 ≤ B.v5_0_hi) ∧
+  ((B.v5_1_lo : ℝ) ≤ steffenFlexV5 t 1 ∧ steffenFlexV5 t 1 ≤ B.v5_1_hi) ∧
+  ((B.v5_2_lo : ℝ) ≤ steffenFlexV5 t 2 ∧ steffenFlexV5 t 2 ≤ B.v5_2_hi) ∧
+  ((B.v6_0_lo : ℝ) ≤ steffenFlexV6 t 0 ∧ steffenFlexV6 t 0 ≤ B.v6_0_hi) ∧
+  ((B.v6_1_lo : ℝ) ≤ steffenFlexV6 t 1 ∧ steffenFlexV6 t 1 ≤ B.v6_1_hi) ∧
+  ((B.v6_2_lo : ℝ) ≤ steffenFlexV6 t 2 ∧ steffenFlexV6 t 2 ≤ B.v6_2_hi)
+
 private lemma flexBranchBox_sound (B : FlexBranchBox) (t : ℝ)
     (hs : (B.s_lo : ℝ) ≤ Real.sin t ∧ Real.sin t ≤ B.s_hi)
     (hc : (B.c_lo : ℝ) ≤ Real.cos t ∧ Real.cos t ≤ B.c_hi)
@@ -764,12 +597,7 @@ private lemma flexBranchBox_sound (B : FlexBranchBox) (t : ℝ)
       44 * B.wz_lo + B.wy_lo * B.rp_hi)
     (hv62_u : 44 * B.wz_hi + B.wy_hi * B.rp_lo ≤
       B.v6_2_hi * (if 0 ≤ B.v6_2_hi then B.d_lo else B.d_hi)) :
-    ((B.v5_0_lo : ℝ) ≤ steffenFlexV5 t 0 ∧ steffenFlexV5 t 0 ≤ B.v5_0_hi) ∧
-    ((B.v5_1_lo : ℝ) ≤ steffenFlexV5 t 1 ∧ steffenFlexV5 t 1 ≤ B.v5_1_hi) ∧
-    ((B.v5_2_lo : ℝ) ≤ steffenFlexV5 t 2 ∧ steffenFlexV5 t 2 ≤ B.v5_2_hi) ∧
-    ((B.v6_0_lo : ℝ) ≤ steffenFlexV6 t 0 ∧ steffenFlexV6 t 0 ≤ B.v6_0_hi) ∧
-    ((B.v6_1_lo : ℝ) ≤ steffenFlexV6 t 1 ∧ steffenFlexV6 t 1 ≤ B.v6_1_hi) ∧
-    ((B.v6_2_lo : ℝ) ≤ steffenFlexV6 t 2 ∧ steffenFlexV6 t 2 ≤ B.v6_2_hi) := by
+    FlexBranchBounds B t := by
   obtain ⟨s31_l, s31_u⟩ := sqrt_31_rat_bounds
   obtain ⟨s166_l, s166_u⟩ := sqrt_166_rat_bounds
   have hwy : (B.wy_lo : ℝ) ≤ steffenFlexWy t ∧ steffenFlexWy t ≤ B.wy_hi := by
@@ -1070,15 +898,62 @@ private def hi9_40 (i : Fin 9) (k : Fin 3) : ℤ :=
   | 7, 0 => 1923 | 7, 1 => -827 | 7, 2 => 3394
   | 8, 0 => 0 | 8, 1 => 1880 | 8, 2 => -8137
 
-private lemma arcsin_9_40_mem_Icc :
-    Real.arcsin (9 / 40) ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2) := by
+private lemma arcsin_mem_half_interval {s : ℝ} (hnonneg : 0 ≤ s) (hupper : s ≤ 23 / 48) :
+    Real.arcsin s ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2) := by
   refine ⟨?_, ?_⟩
-  · have h0 : 0 ≤ Real.arcsin (9 / 40 : ℝ) := Real.arcsin_nonneg.mpr (by norm_num)
+  · have h0 : 0 ≤ Real.arcsin s := Real.arcsin_nonneg.mpr hnonneg
     linarith
-  · rw [Real.arcsin_le_iff_le_sin (by norm_num) ⟨by linarith [Real.two_le_pi],
+  · rw [Real.arcsin_le_iff_le_sin ⟨by linarith, by linarith⟩ ⟨by linarith [Real.two_le_pi],
       by linarith [Real.two_le_pi]⟩]
     have h1 := Real.sin_gt_sub_cube (x := 1 / 2) (by norm_num)
-    linarith
+    norm_num at h1
+    exact hupper.trans h1.le
+
+private noncomputable def flexVertexBox (positive negative : FlexBranchBox) (t : ℝ)
+    (i : Fin 9) (k : Fin 3) : ℝ × ℝ :=
+  match i.val, k.val with
+  | 4, 0 => (positive.v5_0_lo, positive.v5_0_hi)
+  | 4, 1 => (positive.v5_1_lo, positive.v5_1_hi)
+  | 4, 2 => (positive.v5_2_lo, positive.v5_2_hi)
+  | 5, 0 => (positive.v6_0_lo, positive.v6_0_hi)
+  | 5, 1 => (positive.v6_1_lo, positive.v6_1_hi)
+  | 5, 2 => (positive.v6_2_lo, positive.v6_2_hi)
+  | 6, 0 => (-(negative.v6_0_hi : ℝ), -(negative.v6_0_lo : ℝ))
+  | 6, 1 => (-(negative.v6_1_hi : ℝ), -(negative.v6_1_lo : ℝ))
+  | 6, 2 => (negative.v6_2_lo, negative.v6_2_hi)
+  | 7, 0 => (-(negative.v5_0_hi : ℝ), -(negative.v5_0_lo : ℝ))
+  | 7, 1 => (-(negative.v5_1_hi : ℝ), -(negative.v5_1_lo : ℝ))
+  | 7, 2 => (negative.v5_2_lo, negative.v5_2_hi)
+  | _, _ => (steffenFlexVertex t i k, steffenFlexVertex t i k)
+
+private lemma flexVertexBox_scaled_bounds
+    {positive negative : FlexBranchBox} {t scale : ℝ}
+    (hscale : 0 ≤ scale) (hb_pos : FlexBranchBounds positive t)
+    (hb_neg : FlexBranchBounds negative (-t))
+    {lo hi : Fin 9 → Fin 3 → ℤ}
+    (hcertificate : ∀ i k, (lo i k : ℝ) ≤ scale * (flexVertexBox positive negative t i k).1 ∧
+      scale * (flexVertexBox positive negative t i k).2 ≤ (hi i k : ℝ)) (i : Fin 9) (k : Fin 3) :
+    (lo i k : ℝ) ≤ scale * steffenFlexVertex t i k ∧
+      scale * steffenFlexVertex t i k ≤ (hi i k : ℝ) := by
+  obtain ⟨hlo, hhi⟩ := hcertificate i k
+  have hmem : (flexVertexBox positive negative t i k).1 ≤ steffenFlexVertex t i k ∧
+      steffenFlexVertex t i k ≤ (flexVertexBox positive negative t i k).2 := by
+    rcases hb_pos with ⟨hp50, hp51, hp52, hp60, hp61, hp62⟩
+    rcases hb_neg with ⟨hn50, hn51, hn52, hn60, hn61, hn62⟩
+    fin_cases i <;> fin_cases k <;> dsimp only [flexVertexBox]
+    all_goals first
+      | exact ⟨le_rfl, le_rfl⟩
+      | assumption
+      | exact ⟨neg_le_neg hn50.2, neg_le_neg hn50.1⟩
+      | exact ⟨neg_le_neg hn51.2, neg_le_neg hn51.1⟩
+      | exact ⟨neg_le_neg hn60.2, neg_le_neg hn60.1⟩
+      | exact ⟨neg_le_neg hn61.2, neg_le_neg hn61.1⟩
+  exact ⟨hlo.trans (mul_le_mul_of_nonneg_left hmem.1 hscale),
+    (mul_le_mul_of_nonneg_left hmem.2 hscale).trans hhi⟩
+
+private lemma arcsin_9_40_mem_Icc :
+    Real.arcsin (9 / 40) ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2) :=
+  arcsin_mem_half_interval (by norm_num) (by norm_num)
 
 private lemma steffenFlexVertex_9_40_scaled_bounds (i : Fin 9) (k : Fin 3) :
     (lo9_40 i k : ℝ) ≤ 1000 * steffenFlexVertex (Real.arcsin (9 / 40)) i k ∧
@@ -1095,30 +970,12 @@ private lemma steffenFlexVertex_9_40_scaled_bounds (i : Fin 9) (k : Fin 3) :
       exact Real.sqrt_le_sqrt (by norm_num)
     · rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2435897 / 2500000)]
       exact Real.sqrt_le_sqrt (by norm_num)
-  have hb_pos :
-      ((box9_40Pos.v5_0_lo : ℝ) ≤ steffenFlexV5 t 0 ∧ steffenFlexV5 t 0 ≤ box9_40Pos.v5_0_hi) ∧
-      ((box9_40Pos.v5_1_lo : ℝ) ≤ steffenFlexV5 t 1 ∧ steffenFlexV5 t 1 ≤ box9_40Pos.v5_1_hi) ∧
-      ((box9_40Pos.v5_2_lo : ℝ) ≤ steffenFlexV5 t 2 ∧ steffenFlexV5 t 2 ≤ box9_40Pos.v5_2_hi) ∧
-      ((box9_40Pos.v6_0_lo : ℝ) ≤ steffenFlexV6 t 0 ∧ steffenFlexV6 t 0 ≤ box9_40Pos.v6_0_hi) ∧
-      ((box9_40Pos.v6_1_lo : ℝ) ≤ steffenFlexV6 t 1 ∧ steffenFlexV6 t 1 ≤ box9_40Pos.v6_1_hi) ∧
-      ((box9_40Pos.v6_2_lo : ℝ) ≤ steffenFlexV6 t 2 ∧ steffenFlexV6 t 2 ≤ box9_40Pos.v6_2_hi) := by
+  have hb_pos : FlexBranchBounds box9_40Pos t := by
     apply flexBranchBox_sound box9_40Pos t
     · dsimp only [box9_40Pos]; norm_num [hsin]
     · dsimp only [box9_40Pos]; norm_num; exact hcos_b
     all_goals (dsimp only [box9_40Pos]; norm_num [max_def, min_def])
-  have hb_neg :
-      ((box9_40Neg.v5_0_lo : ℝ) ≤ steffenFlexV5 (-t) 0 ∧
-        steffenFlexV5 (-t) 0 ≤ box9_40Neg.v5_0_hi) ∧
-      ((box9_40Neg.v5_1_lo : ℝ) ≤ steffenFlexV5 (-t) 1 ∧
-        steffenFlexV5 (-t) 1 ≤ box9_40Neg.v5_1_hi) ∧
-      ((box9_40Neg.v5_2_lo : ℝ) ≤ steffenFlexV5 (-t) 2 ∧
-        steffenFlexV5 (-t) 2 ≤ box9_40Neg.v5_2_hi) ∧
-      ((box9_40Neg.v6_0_lo : ℝ) ≤ steffenFlexV6 (-t) 0 ∧
-        steffenFlexV6 (-t) 0 ≤ box9_40Neg.v6_0_hi) ∧
-      ((box9_40Neg.v6_1_lo : ℝ) ≤ steffenFlexV6 (-t) 1 ∧
-        steffenFlexV6 (-t) 1 ≤ box9_40Neg.v6_1_hi) ∧
-      ((box9_40Neg.v6_2_lo : ℝ) ≤ steffenFlexV6 (-t) 2 ∧
-        steffenFlexV6 (-t) 2 ≤ box9_40Neg.v6_2_hi) := by
+  have hb_neg : FlexBranchBounds box9_40Neg (-t) := by
     apply flexBranchBox_sound box9_40Neg (-t)
     · dsimp only [box9_40Neg]; norm_num [Real.sin_neg, hsin]
     · dsimp only [box9_40Neg]; norm_num; exact hcos_b
@@ -1133,12 +990,9 @@ private lemma steffenFlexVertex_9_40_scaled_bounds (i : Fin 9) (k : Fin 3) :
     have : Real.sqrt 31 * Real.cos t ≤ (5567765 / 1000000 : ℝ) * (2435897 / 2500000) :=
       mul_le_mul s31_u hcos_b.2 (by linarith [hcos_b.1]) (by norm_num)
     linarith
-  rcases hb_pos with ⟨hp50, hp51, hp52, hp60, hp61, hp62⟩
-  rcases hb_neg with ⟨hn50, hn51, hn52, hn60, hn61, hn62⟩
-  dsimp only [box9_40Pos, box9_40Neg] at hp50 hp51 hp52 hp60 hp61 hp62
-  dsimp only [box9_40Pos, box9_40Neg] at hn50 hn51 hn52 hn60 hn61 hn62
-  fin_cases i <;> fin_cases k <;>
-    (dsimp only [lo9_40, hi9_40];
+  refine flexVertexBox_scaled_bounds (by norm_num) hb_pos hb_neg (fun j l ↦ ?_) i k
+  fin_cases j <;> fin_cases l <;>
+    (dsimp only [lo9_40, hi9_40, flexVertexBox, box9_40Pos, box9_40Neg];
       simp only [steffenFlexVertex_def, steffenVertex_zero, steffenVertex_one,
         steffenVertex_two, steffenVertex_three, WithLp.ofLp_toLp];
       norm_num [hsin];
@@ -1297,14 +1151,8 @@ private def hi19_80 (i : Fin 9) (k : Fin 3) : ℤ :=
   | 8, 0 => 0 | 8, 1 => 19836 | 8, 2 => -81126
 
 private lemma arcsin_19_80_mem_Icc :
-    Real.arcsin (19 / 80) ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2) := by
-  refine ⟨?_, ?_⟩
-  · have h0 : 0 ≤ Real.arcsin (19 / 80 : ℝ) := Real.arcsin_nonneg.mpr (by norm_num)
-    linarith
-  · rw [Real.arcsin_le_iff_le_sin (by norm_num) ⟨by linarith [Real.two_le_pi],
-      by linarith [Real.two_le_pi]⟩]
-    have h1 := Real.sin_gt_sub_cube (x := 1 / 2) (by norm_num)
-    linarith
+    Real.arcsin (19 / 80) ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2) :=
+  arcsin_mem_half_interval (by norm_num) (by norm_num)
 
 private lemma steffenFlexVertex_19_80_scaled_bounds (i : Fin 9) (k : Fin 3) :
     (lo19_80 i k : ℝ) ≤ 10000 * steffenFlexVertex (Real.arcsin (19 / 80)) i k ∧
@@ -1321,36 +1169,12 @@ private lemma steffenFlexVertex_19_80_scaled_bounds (i : Fin 9) (k : Fin 3) :
       exact Real.sqrt_le_sqrt (by norm_num)
     · rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2428469 / 2500000)]
       exact Real.sqrt_le_sqrt (by norm_num)
-  have hb_pos :
-      ((box19_80Pos.v5_0_lo : ℝ) ≤ steffenFlexV5 t 0 ∧
-        steffenFlexV5 t 0 ≤ box19_80Pos.v5_0_hi) ∧
-      ((box19_80Pos.v5_1_lo : ℝ) ≤ steffenFlexV5 t 1 ∧
-        steffenFlexV5 t 1 ≤ box19_80Pos.v5_1_hi) ∧
-      ((box19_80Pos.v5_2_lo : ℝ) ≤ steffenFlexV5 t 2 ∧
-        steffenFlexV5 t 2 ≤ box19_80Pos.v5_2_hi) ∧
-      ((box19_80Pos.v6_0_lo : ℝ) ≤ steffenFlexV6 t 0 ∧
-        steffenFlexV6 t 0 ≤ box19_80Pos.v6_0_hi) ∧
-      ((box19_80Pos.v6_1_lo : ℝ) ≤ steffenFlexV6 t 1 ∧
-        steffenFlexV6 t 1 ≤ box19_80Pos.v6_1_hi) ∧
-      ((box19_80Pos.v6_2_lo : ℝ) ≤ steffenFlexV6 t 2 ∧
-        steffenFlexV6 t 2 ≤ box19_80Pos.v6_2_hi) := by
+  have hb_pos : FlexBranchBounds box19_80Pos t := by
     apply flexBranchBox_sound box19_80Pos t
     · dsimp only [box19_80Pos]; norm_num [hsin]
     · dsimp only [box19_80Pos]; norm_num; exact hcos_b
     all_goals (dsimp only [box19_80Pos]; norm_num [max_def, min_def])
-  have hb_neg :
-      ((box19_80Neg.v5_0_lo : ℝ) ≤ steffenFlexV5 (-t) 0 ∧
-        steffenFlexV5 (-t) 0 ≤ box19_80Neg.v5_0_hi) ∧
-      ((box19_80Neg.v5_1_lo : ℝ) ≤ steffenFlexV5 (-t) 1 ∧
-        steffenFlexV5 (-t) 1 ≤ box19_80Neg.v5_1_hi) ∧
-      ((box19_80Neg.v5_2_lo : ℝ) ≤ steffenFlexV5 (-t) 2 ∧
-        steffenFlexV5 (-t) 2 ≤ box19_80Neg.v5_2_hi) ∧
-      ((box19_80Neg.v6_0_lo : ℝ) ≤ steffenFlexV6 (-t) 0 ∧
-        steffenFlexV6 (-t) 0 ≤ box19_80Neg.v6_0_hi) ∧
-      ((box19_80Neg.v6_1_lo : ℝ) ≤ steffenFlexV6 (-t) 1 ∧
-        steffenFlexV6 (-t) 1 ≤ box19_80Neg.v6_1_hi) ∧
-      ((box19_80Neg.v6_2_lo : ℝ) ≤ steffenFlexV6 (-t) 2 ∧
-        steffenFlexV6 (-t) 2 ≤ box19_80Neg.v6_2_hi) := by
+  have hb_neg : FlexBranchBounds box19_80Neg (-t) := by
     apply flexBranchBox_sound box19_80Neg (-t)
     · dsimp only [box19_80Neg]; norm_num [Real.sin_neg, hsin]
     · dsimp only [box19_80Neg]; norm_num; exact hcos_b
@@ -1365,12 +1189,9 @@ private lemma steffenFlexVertex_19_80_scaled_bounds (i : Fin 9) (k : Fin 3) :
     have : Real.sqrt 31 * Real.cos t ≤ (5567765 / 1000000 : ℝ) * (2428469 / 2500000) :=
       mul_le_mul s31_u hcos_b.2 (by linarith [hcos_b.1]) (by norm_num)
     linarith
-  rcases hb_pos with ⟨hp50, hp51, hp52, hp60, hp61, hp62⟩
-  rcases hb_neg with ⟨hn50, hn51, hn52, hn60, hn61, hn62⟩
-  dsimp only [box19_80Pos, box19_80Neg] at hp50 hp51 hp52 hp60 hp61 hp62
-  dsimp only [box19_80Pos, box19_80Neg] at hn50 hn51 hn52 hn60 hn61 hn62
-  fin_cases i <;> fin_cases k <;>
-    (dsimp only [lo19_80, hi19_80];
+  refine flexVertexBox_scaled_bounds (by norm_num) hb_pos hb_neg (fun j l ↦ ?_) i k
+  fin_cases j <;> fin_cases l <;>
+    (dsimp only [lo19_80, hi19_80, flexVertexBox, box19_80Pos, box19_80Neg];
       simp only [steffenFlexVertex_def, steffenVertex_zero, steffenVertex_one,
         steffenVertex_two, steffenVertex_three, WithLp.ofLp_toLp];
       norm_num [hsin];

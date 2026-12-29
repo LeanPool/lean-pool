@@ -20,6 +20,7 @@ See README.md. -/
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import Mathlib.LinearAlgebra.CrossProduct
 public import LeanPool.SteffenPolyhedron.Complex
 
 /-!
@@ -195,7 +196,8 @@ theorem mem_steffenCircleGamma_iff {p : EuclideanSpace ℝ (Fin 3)} :
       dist p (WithLp.toLp 2 ![-11 / 2, 0, 0]) = 10 ∧
         dist p (WithLp.toLp 2 ![11 / 2, 0, 0]) = 10 := by rfl
 
-private lemma dist_eq_iff_coord_sq {p q : EuclideanSpace ℝ (Fin 3)} {r : ℝ} (hr : 0 ≤ r) :
+/-- A nonnegative distance is determined by the sum of the squared coordinate differences. -/
+lemma dist_eq_iff_coord_sq {p q : EuclideanSpace ℝ (Fin 3)} {r : ℝ} (hr : 0 ≤ r) :
     dist p q = r ↔
       (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 = r ^ 2 := by
   have hd : 0 ≤ dist p q := dist_nonneg
@@ -751,18 +753,23 @@ theorem steffenVertex_scaled_bounds (i : Fin 9) (k : Fin 3) :
 private def reflectX (p : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 ![-p 0, p 1, p 2]
 
-private def rotateZ (p : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
+/-- Half-turn ($180^\circ$) rotation about the $z$-axis in $\mathbb{R}^3$. -/
+@[expose] def steffenRotateZ (p : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 ![-p 0, -p 1, p 2]
 
+/-- Definitional equation for `SteffenPolyhedron.steffenRotateZ`. -/
+theorem steffenRotateZ_def (p : EuclideanSpace ℝ (Fin 3)) :
+    steffenRotateZ p = WithLp.toLp 2 ![-p 0, -p 1, p 2] := rfl
+
 private lemma steffenVertex_rotateZ :
-    steffenVertex 1 = rotateZ (steffenVertex 0) ∧
-      steffenVertex 2 = rotateZ (steffenVertex 3) ∧
-      steffenVertex 3 = rotateZ (steffenVertex 2) ∧
-      steffenVertex 6 = rotateZ (steffenVertex 5) ∧
-      steffenVertex 7 = rotateZ (steffenVertex 4) ∧
-      steffenVertex 8 = rotateZ (steffenVertex 8) := by
+    steffenVertex 1 = steffenRotateZ (steffenVertex 0) ∧
+      steffenVertex 2 = steffenRotateZ (steffenVertex 3) ∧
+      steffenVertex 3 = steffenRotateZ (steffenVertex 2) ∧
+      steffenVertex 6 = steffenRotateZ (steffenVertex 5) ∧
+      steffenVertex 7 = steffenRotateZ (steffenVertex 4) ∧
+      steffenVertex 8 = steffenRotateZ (steffenVertex 8) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    (ext k; fin_cases k <;> dsimp [rotateZ, steffenVertex] <;> ring)
+    (ext k; fin_cases k <;> dsimp [steffenRotateZ, steffenVertex] <;> ring)
 
 private lemma dist_reflectX (p q : EuclideanSpace ℝ (Fin 3)) :
     dist (reflectX p) (reflectX q) = dist p q := by
@@ -774,15 +781,17 @@ private lemma dist_reflectX (p q : EuclideanSpace ℝ (Fin 3)) :
     ring
   nlinarith [dist_nonneg (x := reflectX p) (y := reflectX q), dist_nonneg (x := p) (y := q)]
 
-private lemma dist_rotateZ (p q : EuclideanSpace ℝ (Fin 3)) :
-    dist (rotateZ p) (rotateZ q) = dist p q := by
-  have hsq : dist (rotateZ p) (rotateZ q) ^ 2 = dist p q ^ 2 := by
+/-- A half-turn about the z-axis preserves Euclidean distances. -/
+lemma dist_steffenRotateZ (p q : EuclideanSpace ℝ (Fin 3)) :
+    dist (steffenRotateZ p) (steffenRotateZ q) = dist p q := by
+  have hsq : dist (steffenRotateZ p) (steffenRotateZ q) ^ 2 = dist p q ^ 2 := by
     rw [EuclideanSpace.dist_sq_eq, EuclideanSpace.dist_sq_eq, Fin.sum_univ_three,
       Fin.sum_univ_three]
-    simp only [rotateZ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+    simp only [steffenRotateZ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
       Real.dist_eq, sq_abs]
     ring
-  nlinarith [dist_nonneg (x := rotateZ p) (y := rotateZ q), dist_nonneg (x := p) (y := q)]
+  nlinarith [dist_nonneg (x := steffenRotateZ p) (y := steffenRotateZ q),
+    dist_nonneg (x := p) (y := q)]
 
 private lemma dist_steffenVertex_four_five :
     dist (steffenVertex 4) (steffenVertex 5) = 11 := by
@@ -874,19 +883,19 @@ theorem dist_steffenVertex_of_mem_steffenEdgePairs :
   have d58 : dist (steffenVertex 5) (steffenVertex 8) = 12 := hbr1.2.2
   have d45 : dist (steffenVertex 4) (steffenVertex 5) = 11 := dist_steffenVertex_four_five
   have d16 : dist (steffenVertex 1) (steffenVertex 6) = 10 := by
-    rw [hv1_rz, hv6_rz, dist_rotateZ]; exact d05
+    rw [hv1_rz, hv6_rz, dist_steffenRotateZ]; exact d05
   have d26 : dist (steffenVertex 2) (steffenVertex 6) = 5 := by
-    rw [hv2_rz, hv6_rz, dist_rotateZ]; exact d35
+    rw [hv2_rz, hv6_rz, dist_steffenRotateZ]; exact d35
   have d68 : dist (steffenVertex 6) (steffenVertex 8) = 12 := by
-    rw [hv6_rz, hv8_rz, dist_rotateZ]; exact d58
+    rw [hv6_rz, hv8_rz, dist_steffenRotateZ]; exact d58
   have d17 : dist (steffenVertex 1) (steffenVertex 7) = 10 := by
-    rw [hv1_rz, hv7_rz, dist_rotateZ]; exact d04
+    rw [hv1_rz, hv7_rz, dist_steffenRotateZ]; exact d04
   have d37 : dist (steffenVertex 3) (steffenVertex 7) = 5 := by
-    rw [hv3_rz, hv7_rz, dist_rotateZ]; exact d24
+    rw [hv3_rz, hv7_rz, dist_steffenRotateZ]; exact d24
   have d78 : dist (steffenVertex 7) (steffenVertex 8) = 12 := by
-    rw [hv7_rz, hv8_rz, dist_rotateZ]; exact d48
+    rw [hv7_rz, hv8_rz, dist_steffenRotateZ]; exact d48
   have d67 : dist (steffenVertex 6) (steffenVertex 7) = 11 := by
-    rw [hv6_rz, hv7_rz, dist_rotateZ, dist_comm]; exact d45
+    rw [hv6_rz, hv7_rz, dist_steffenRotateZ, dist_comm]; exact d45
   rw [steffenEdgePairs_def]
   rintro ⟨a, b⟩ hp
   simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hp
@@ -1128,17 +1137,20 @@ noncomputable def steffenVolume (v : Fin 9 → EuclideanSpace ℝ (Fin 3)) : ℝ
 theorem steffenVolume_def (v : Fin 9 → EuclideanSpace ℝ (Fin 3)) :
     steffenVolume v = |steffenSignedVolume v| := by rfl
 
-private lemma det3_of_fn (a b c : Fin 3 → ℝ) :
+/-- Coordinate expansion of the determinant of three rows in dimension three. -/
+lemma det3_of_fn (a b c : Fin 3 → ℝ) :
     Matrix.det ![a, b, c] = a 0 * b 1 * c 2 - a 0 * b 2 * c 1 - a 1 * b 0 * c 2
       + a 1 * b 2 * c 0 + a 2 * b 0 * c 1 - a 2 * b 1 * c 0 :=
   Matrix.det_fin_three (Matrix.of ![a, b, c])
 
-private lemma signedTriOriginVol_rotateZ (a b c : EuclideanSpace ℝ (Fin 3)) :
-    EuclideanGeometry.signedTriOriginVol ![(rotateZ a).ofLp, (rotateZ b).ofLp, (rotateZ c).ofLp] =
+/-- A common half-turn about the z-axis preserves the signed volume with apex at the origin. -/
+lemma signedTriOriginVol_rotateZ (a b c : EuclideanSpace ℝ (Fin 3)) :
+    EuclideanGeometry.signedTriOriginVol
+        ![(steffenRotateZ a).ofLp, (steffenRotateZ b).ofLp, (steffenRotateZ c).ofLp] =
       EuclideanGeometry.signedTriOriginVol ![a.ofLp, b.ofLp, c.ofLp] := by
   rw [EuclideanGeometry.signedTriOriginVol_def, EuclideanGeometry.signedTriOriginVol_def,
     det3_of_fn, det3_of_fn]
-  simp only [rotateZ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+  simp only [steffenRotateZ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
     WithLp.ofLp_toLp]
   ring
 
@@ -1209,26 +1221,26 @@ theorem steffenSignedVolume_steffenVertex :
         EuclideanGeometry.signedTriOriginVol
           ![(steffenVertex 3).ofLp, (steffenVertex 8).ofLp, (steffenVertex 7).ofLp] = 0 := by
     rw [hv1_rz, hv6_rz, hv7_rz,
-      show ![(rotateZ (steffenVertex 0)).ofLp, (rotateZ (steffenVertex 5)).ofLp,
+      show ![(steffenRotateZ (steffenVertex 0)).ofLp, (steffenRotateZ (steffenVertex 5)).ofLp,
           (steffenVertex 2).ofLp] =
-        ![(rotateZ (steffenVertex 0)).ofLp, (rotateZ (steffenVertex 5)).ofLp,
-          (rotateZ (steffenVertex 3)).ofLp] by rw [← hv2_rz],
-      show ![(rotateZ (steffenVertex 0)).ofLp, (steffenVertex 3).ofLp,
-          (rotateZ (steffenVertex 4)).ofLp] =
-        ![(rotateZ (steffenVertex 0)).ofLp, (rotateZ (steffenVertex 2)).ofLp,
-          (rotateZ (steffenVertex 4)).ofLp] by rw [← hv3_rz],
-      show ![(steffenVertex 2).ofLp, (rotateZ (steffenVertex 5)).ofLp,
+        ![(steffenRotateZ (steffenVertex 0)).ofLp, (steffenRotateZ (steffenVertex 5)).ofLp,
+          (steffenRotateZ (steffenVertex 3)).ofLp] by rw [← hv2_rz],
+      show ![(steffenRotateZ (steffenVertex 0)).ofLp, (steffenVertex 3).ofLp,
+          (steffenRotateZ (steffenVertex 4)).ofLp] =
+        ![(steffenRotateZ (steffenVertex 0)).ofLp, (steffenRotateZ (steffenVertex 2)).ofLp,
+          (steffenRotateZ (steffenVertex 4)).ofLp] by rw [← hv3_rz],
+      show ![(steffenVertex 2).ofLp, (steffenRotateZ (steffenVertex 5)).ofLp,
           (steffenVertex 8).ofLp] =
-        ![(rotateZ (steffenVertex 3)).ofLp, (rotateZ (steffenVertex 5)).ofLp,
-          (rotateZ (steffenVertex 8)).ofLp] by rw [← hv2_rz, ← hv8_rz],
-      show ![(rotateZ (steffenVertex 5)).ofLp, (rotateZ (steffenVertex 4)).ofLp,
+        ![(steffenRotateZ (steffenVertex 3)).ofLp, (steffenRotateZ (steffenVertex 5)).ofLp,
+          (steffenRotateZ (steffenVertex 8)).ofLp] by rw [← hv2_rz, ← hv8_rz],
+      show ![(steffenRotateZ (steffenVertex 5)).ofLp, (steffenRotateZ (steffenVertex 4)).ofLp,
           (steffenVertex 8).ofLp] =
-        ![(rotateZ (steffenVertex 5)).ofLp, (rotateZ (steffenVertex 4)).ofLp,
-          (rotateZ (steffenVertex 8)).ofLp] by rw [← hv8_rz],
+        ![(steffenRotateZ (steffenVertex 5)).ofLp, (steffenRotateZ (steffenVertex 4)).ofLp,
+          (steffenRotateZ (steffenVertex 8)).ofLp] by rw [← hv8_rz],
       show ![(steffenVertex 3).ofLp, (steffenVertex 8).ofLp,
-          (rotateZ (steffenVertex 4)).ofLp] =
-        ![(rotateZ (steffenVertex 2)).ofLp, (rotateZ (steffenVertex 8)).ofLp,
-          (rotateZ (steffenVertex 4)).ofLp] by rw [← hv3_rz, ← hv8_rz]]
+          (steffenRotateZ (steffenVertex 4)).ofLp] =
+        ![(steffenRotateZ (steffenVertex 2)).ofLp, (steffenRotateZ (steffenVertex 8)).ofLp,
+          (steffenRotateZ (steffenVertex 4)).ofLp] by rw [← hv3_rz, ← hv8_rz]]
     simp only [signedTriOriginVol_rotateZ]
     have hcyc :
         EuclideanGeometry.signedTriOriginVol
