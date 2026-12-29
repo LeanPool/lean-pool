@@ -81,7 +81,7 @@ theorem ginibreDrivenMaximalValue_uniform_joint_continuity {n : ℕ} (hn : 0 < n
     simpa only [dist_eq_norm, norm_sub_rev] using (htube t ht).le
   have hstab := ginibreDrivenSegment_joint_stability_in_extension hX hY hg he
     (fun t ht => self_subset_cthickening K ⟨t, ht, rfl⟩) hYX hδ.le hnoise
-    (T : ℝ) ⟨T.property, le_rfl⟩
+    (T : ℝ) ⟨T.val_nonneg, le_rfl⟩
   have hbound := hstab.trans_lt hsmallε
   change ‖ginibreDrivenMaximalValue n α N z (Real.toNNReal (T : ℝ))-
     ginibreDrivenMaximalValue n α M w (Real.toNNReal (T : ℝ))‖ < ε at hbound

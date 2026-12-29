@@ -73,7 +73,7 @@ theorem GinibreDrivenSegment.eqOn {n : ℕ} {α : ℝ} {N : ℝ → Configuratio
     Icc_subset_Icc_right (by exact_mod_cast min_le_left T U)
   have hTY : Icc (0 : ℝ) (min T U : ℝ≥0) ⊆ Icc (0 : ℝ) (U : ℝ) :=
     Icc_subset_Icc_right (by exact_mod_cast min_le_right T U)
-  exact ginibreDrivenPath_finite_interval_unique n α z N X Y _ (min T U).property
+  exact ginibreDrivenPath_finite_interval_unique n α z N X Y _ (min T U).val_nonneg
     (hX.1.mono hTX) (hY.1.mono hTY) (fun t ht => (hX.2.2 t (hTX ht)).1)
     (fun t ht => (hY.2.2 t (hTY ht)).1) (fun t ht => (hX.2.2 t (hTX ht)).2.2)
     (fun t ht => (hY.2.2 t (hTY ht)).2.2)

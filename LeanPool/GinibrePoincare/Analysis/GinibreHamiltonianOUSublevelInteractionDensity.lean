@@ -104,11 +104,11 @@ theorem ginibreHamiltonianOU_sublevel_interaction_action_density_exists {Ω : Ty
       (α/(2*(n : ℝ)^2)) * ∫ s in (0 : ℝ)..t, ginibreInteractionGradientNormSq n (Y s.toNNReal ω) :=
           by
     unfold brownianVectorTimeEnergy
-    simp_rw [ginibreInteractionBrownianTilt_energy n α α.property]
+    simp_rw [ginibreInteractionBrownianTilt_energy n α α.val_nonneg]
     rw [intervalIntegral.integral_const_mul]
   have hx : ContinuousOn (fun s : ℝ => Y s.toNNReal ω) (Icc 0 (t : ℝ)) :=
     ((hYC ω).comp continuous_real_toNNReal).continuousOn
-  have hex := ginibreHamiltonianOUPathQuotient_expansion hn α (t : ℝ) t.property
+  have hex := ginibreHamiltonianOUPathQuotient_expansion hn α (t : ℝ) t.val_nonneg
     (fun s : ℝ => Y s.toNNReal ω) hx (fun s hs => hCF _ (hYR _ _))
   rw [hex]
   unfold brownianVectorExponentialIntegralDensity

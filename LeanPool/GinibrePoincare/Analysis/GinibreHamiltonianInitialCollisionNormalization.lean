@@ -67,7 +67,7 @@ local instance ginibreInitialCollisionNormalization_nonempty (n : ℕ) :
 theorem ginibreInitialCollisionEmbedding (n : ℕ) :
     MeasurableEmbedding (Subtype.val : {z : Configuration n // CollisionFree z} → Configuration n)
         :=
-  MeasurableEmbedding.subtype_coe (isOpen_collisionFree n).measurableSet
+  MeasurableEmbedding.subtypeVal (isOpen_collisionFree n).measurableSet
 
 /-- A left inverse (`Function.invFun`) of the inclusion of collision-free configurations: it
 keeps collision-free configurations and sends the others to some collision-free point. -/

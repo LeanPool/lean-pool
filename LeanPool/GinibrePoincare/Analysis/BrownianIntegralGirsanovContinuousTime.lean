@@ -79,7 +79,7 @@ theorem brownianRationalApproxTime_tendsto (T t : ℝ≥0) (hT : 0 < T) :
   have he : (T : ℝ)*((t : ℝ)/(T : ℝ))=(t : ℝ) := by
     field_simp
   rw [he] at h
-  apply tendsto_subtype_rng.mpr
+  apply NNReal.tendsto_coe.mp
   change Tendsto (fun n => ((T*(brownianRationalApproxIndex T t n : ℝ≥0)/(n+1 : ℕ) : ℝ≥0) : ℝ))
       atTop (𝓝 (t : ℝ))
   simp only [NNReal.coe_div, NNReal.coe_mul, NNReal.coe_natCast, Nat.cast_add, Nat.cast_one,
@@ -105,7 +105,7 @@ theorem brownianCorrectedPath_continuousOn {Ω ι : Type*} [MeasurableSpace Ω]
     (hfc'.integrableOn_compact (μ := volume) isCompact_uIcc)
   rw [Set.uIcc_of_le T.coe_nonneg] at hp
   apply (hω.sub continuous_const).continuousOn.sub
-  exact hp.comp continuous_subtype_val.continuousOn (by intro t ht; exact ht)
+  exact hp.comp NNReal.continuous_coe.continuousOn (by intro t ht; exact ht)
 
 end
 end GinibrePoincare

@@ -107,9 +107,9 @@ private theorem ginibrePermutationL2_star {n : ℕ}
 /-- Pointwise complex conjugation preserves the symmetric Ginibre subspace. -/
 def ginibreSymmetricConjugation (n : ℕ) :
     ginibreSymmetricL2 n → ginibreSymmetricL2 n :=
-  fun u ↦ ⟨star u.1, by
+  fun u ↦ ⟨star u.val, by
     intro σ
-    rw [ginibrePermutationL2_star, u.2 σ]⟩
+    rw [ginibrePermutationL2_star, u.property σ]⟩
 
 /-- Global-phase pullback commutes with value conjugation. -/
 theorem ginibreGlobalPhaseL2_star {n : ℕ} (hn : 0 < n)
@@ -138,9 +138,9 @@ theorem ginibreGlobalPhaseL2_star {n : ℕ} (hn : 0 < n)
 /-- Subspace-valued form of phase/conjugation covariance. -/
 theorem ginibreGlobalPhaseL2_symmetricConjugation {n : ℕ} (hn : 0 < n)
     (u : ℂ) (hu : ‖u‖ = 1) (h : ginibreSymmetricL2 n) :
-    ginibreGlobalPhaseL2 hn u hu (ginibreSymmetricConjugation n h).1 =
-      star (ginibreGlobalPhaseL2 hn u hu h.1) :=
-  ginibreGlobalPhaseL2_star hn u hu h.1
+    ginibreGlobalPhaseL2 hn u hu (ginibreSymmetricConjugation n h).val =
+      star (ginibreGlobalPhaseL2 hn u hu h.val) :=
+  ginibreGlobalPhaseL2_star hn u hu h.val
 
 /-- Value conjugation changes a phase eigenvalue to its complex conjugate. -/
 theorem ginibreGlobalPhaseL2_star_eigen {n r : ℕ} (hn : 0 < n)
@@ -218,8 +218,8 @@ theorem inner_conjugate_finiteHomogeneousQuotient_eq_zero {n r : ℕ}
     (hphase : ∀ (u : ℂ), ‖u‖ = 1 → ∀ z, vandermonde z ≠ 0 →
       MvPolynomial.eval (globalPhase u z) Q =
         u ^ r * MvPolynomial.eval z Q) :
-    inner ℂ (finiteHomogeneousQuotientL2 hn S c hAlt).1
-      (star (finiteHomogeneousQuotientL2 hn S c hAlt).1) = 0 := by
+    inner ℂ (finiteHomogeneousQuotientL2 hn S c hAlt).val
+      (star (finiteHomogeneousQuotientL2 hn S c hAlt).val) = 0 := by
   apply inner_star_eq_zero_of_positive_ginibre_phase_degree hn hr
   intro u hu
   exact ginibreGlobalPhaseL2_finiteHomogeneousQuotient
@@ -289,7 +289,7 @@ theorem finiteHomogeneousQuotientL2_mem_phaseDegree {n r : ℕ}
     (hphase : ∀ (u : ℂ), ‖u‖ = 1 → ∀ z, vandermonde z ≠ 0 →
       MvPolynomial.eval (globalPhase u z) Q =
         u ^ r * MvPolynomial.eval z Q) :
-    (finiteHomogeneousQuotientL2 hn S c hAlt).1 ∈
+    (finiteHomogeneousQuotientL2 hn S c hAlt).val ∈
       ginibreHolomorphicPhaseDegree n r hn := by
   intro u hu
   exact ginibreGlobalPhaseL2_finiteHomogeneousQuotient
@@ -313,7 +313,7 @@ def IsFiniteHomogeneousQuotientVector {n : ℕ} (hn : 0 < n) (r : ℕ)
     (∀ (u : ℂ), ‖u‖ = 1 → ∀ z, vandermonde z ≠ 0 →
       MvPolynomial.eval (globalPhase u z) Q =
         u ^ r * MvPolynomial.eval z Q) ∧
-    h = (finiteHomogeneousQuotientL2 hn S c hAlt).1
+    h = (finiteHomogeneousQuotientL2 hn S c hAlt).val
 
 /-- Closure of the span of finite homogeneous quotients of degree `r`. -/
 def ginibreFiniteQuotientDegreeClosedSpan (n r : ℕ) (hn : 0 < n) :
@@ -441,12 +441,12 @@ theorem ginibreConstantL2_mem_degreeZeroClosure (n : ℕ) (hn : 0 < n) (a : ℂ)
     simp [P, eval_polynomialVandermonde]
   have hqcoe := finiteHomogeneousQuotientL2_coeFn hn S c hAltL2
     (MvPolynomial.C k) hsum
-  have hqconst : q.1 = ginibreConstantL2 n hn a := by
+  have hqconst : q.val = ginibreConstantL2 n hn a := by
     apply Lp.ext
     let := ginibreProbabilityInstance hn
     filter_upwards [hqcoe, Lp.coeFn_const (α := Configuration n)
       (μ := ginibreMeasure n) (p := (2 : ℝ≥0∞)) a] with z hq hc
-    change q.1 z = (Lp.const 2 (ginibreMeasure n) a) z
+    change q.val z = (Lp.const 2 (ginibreMeasure n) a) z
     rw [hq, hc]
     simp only [MvPolynomial.eval_C, Function.const_apply]
     unfold k
@@ -501,7 +501,7 @@ theorem homogeneousComponent_gives_finiteQuotientVector
   have hAltL2 : finiteZeroHermiteL2 n hn S c ∈ gaussianAlternatingL2 n := by
     apply finiteZeroHermiteL2_mem_gaussianAlternating hn
     rwa [hexpand]
-  let h := (finiteHomogeneousQuotientL2 hn S c hAltL2).1
+  let h := (finiteHomogeneousQuotientL2 hn S c hAltL2).val
   refine ⟨h, S, c, hAltL2, Q, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩
   · intro p hp
     rw [Nat.add_sub_of_le hle]
@@ -688,7 +688,7 @@ theorem inverse_alternatedHermite_mem_degreeClosure
     ((vandermondeSymmetricAlternatingEquiv n hn).symm
       ⟨ComplexHermite.gaussianAlternationOperator n
           (ComplexHermite.hermiteL2Family n hn (p, 0)),
-        ComplexHermite.gaussianAlternationOperator_mem n _⟩).1 ∈
+        ComplexHermite.gaussianAlternationOperator_mem n _⟩).val ∈
       ginibreFiniteQuotientDegreeClosedSpan n
         (totalHolomorphicDegree p - vandermondeDegree n) hn := by
   let S := holomorphicPermutationOrbitSupport p
@@ -713,7 +713,7 @@ theorem inverse_alternatedHermite_mem_degreeClosure
       ComplexHermite.gaussianAlternationOperator_mem n _⟩
   let y : gaussianAlternatingL2 n := ⟨finiteZeroHermiteL2 n hn S c, hAltL2⟩
   have hxy : x = y := Subtype.ext hvEq.symm
-  change ((vandermondeSymmetricAlternatingEquiv n hn).symm x).1 ∈ _
+  change ((vandermondeSymmetricAlternatingEquiv n hn).symm x).val ∈ _
   rw [hxy]
   by_cases hP0 : P = 0
   · have hv0 : finiteZeroHermiteL2 n hn S c = 0 := by
@@ -725,7 +725,7 @@ theorem inverse_alternatedHermite_mem_degreeClosure
       rw [hP0, map_zero]
       exact hz.symm
     change ((vandermondeSymmetricAlternatingEquiv n hn).symm
-      (⟨finiteZeroHermiteL2 n hn S c, hAltL2⟩ : gaussianAlternatingL2 n)).1 ∈ _
+      (⟨finiteZeroHermiteL2 n hn S c, hAltL2⟩ : gaussianAlternatingL2 n)).val ∈ _
     have hy0 : (⟨finiteZeroHermiteL2 n hn S c, hAltL2⟩ :
         gaussianAlternatingL2 n) = 0 := Subtype.ext hv0
     rw [hy0]
@@ -738,7 +738,7 @@ theorem inverse_alternatedHermite_mem_degreeClosure
       rw [← eval_finiteZeroAntiholomorphicHermitePolynomial n hn S c z]
       change MvPolynomial.eval z P = _
       rw [hfactor, map_mul, eval_polynomialVandermonde]
-    change (finiteHomogeneousQuotientL2 hn S c hAltL2).1 ∈ _
+    change (finiteHomogeneousQuotientL2 hn S c hAltL2).val ∈ _
     apply subset_closure
     apply Submodule.subset_span
     refine ⟨S, c, hAltL2, Q, ?_, hAltP, hP0, hfactor, hsum, hphase, rfl⟩
@@ -757,7 +757,7 @@ theorem inverse_alternatedHermite_mem_gradedClosedSpan
     ((vandermondeSymmetricAlternatingEquiv n hn).symm
       ⟨ComplexHermite.gaussianAlternationOperator n
           (ComplexHermite.hermiteL2Family n hn (p, 0)),
-        ComplexHermite.gaussianAlternationOperator_mem n _⟩).1 ∈
+        ComplexHermite.gaussianAlternationOperator_mem n _⟩).val ∈
       ginibreFiniteQuotientGradedClosedSpan n hn := by
   exact le_iSup (fun r : ℕ ↦ ginibreFiniteQuotientDegreeClosedSpan n r hn)
     (totalHolomorphicDegree p - vandermondeDegree n)
@@ -818,27 +818,27 @@ closed sum of its homogeneous quotient degrees. -/
 theorem ginibreHolomorphicClosedSpan_le_gradedClosedSpan
     (n : ℕ) (hn : 0 < n) (u : ginibreSymmetricL2 n)
     (hu : u ∈ ComplexHermite.ginibreSymmetricHolomorphicPolynomialClosedSpan n hn) :
-    u.1 ∈ ginibreFiniteQuotientGradedClosedSpan n hn := by
+    u.val ∈ ginibreFiniteQuotientGradedClosedSpan n hn := by
   change u ∈
     (ComplexHermite.ginibreSymmetricHolomorphicPolynomialSpan n hn).topologicalClosure at hu
   have hle : ComplexHermite.ginibreSymmetricHolomorphicPolynomialSpan n hn ≤
       (ginibreFiniteQuotientGradedClosedSpan n hn).toSubmodule.comap
         (ginibreSymmetricL2 n).subtype := by
     rintro w ⟨v, hv, rfl⟩
-    have hfin := alternatedInverseVandermondeL2_mem_gradedClosedSpan n hn v.1 hv
-    have hfix : ComplexHermite.gaussianAlternationOperator n v.1 = v.1 :=
-      ComplexHermite.gaussianAlternationOperator_eq_self_of_mem v.2
-    have heq : alternatedInverseVandermondeL2 n hn v.1 =
-        ((vandermondeSymmetricAlternatingEquiv n hn).symm v).1 := by
+    have hfin := alternatedInverseVandermondeL2_mem_gradedClosedSpan n hn v.val hv
+    have hfix : ComplexHermite.gaussianAlternationOperator n v.val = v.val :=
+      ComplexHermite.gaussianAlternationOperator_eq_self_of_mem v.property
+    have heq : alternatedInverseVandermondeL2 n hn v.val =
+        ((vandermondeSymmetricAlternatingEquiv n hn).symm v).val := by
       have harg :
           ((ComplexHermite.gaussianAlternationOperator n).codRestrict
             (gaussianAlternatingL2 n)
-            (ComplexHermite.gaussianAlternationOperator_mem n)) v.1 = v :=
+            (ComplexHermite.gaussianAlternationOperator_mem n)) v.val = v :=
         Subtype.ext hfix
       change (((vandermondeSymmetricAlternatingEquiv n hn).symm
         (((ComplexHermite.gaussianAlternationOperator n).codRestrict
           (gaussianAlternatingL2 n)
-          (ComplexHermite.gaussianAlternationOperator_mem n)) v.1))).1 = _
+          (ComplexHermite.gaussianAlternationOperator_mem n)) v.val))).val = _
       rw [harg]
     rw [heq] at hfin
     exact hfin
@@ -869,7 +869,7 @@ theorem finiteHomogeneousQuotient_mem_holomorphicPolynomialSpan
     (hh : IsFiniteHomogeneousQuotientVector hn r h) :
     ∃ w : ginibreSymmetricL2 n,
       w ∈ ComplexHermite.ginibreSymmetricHolomorphicPolynomialSpan n hn ∧
-        w.1 = h := by
+        w.val = h := by
   rcases hh with ⟨S, c, hAlt, Q, hdegree, hpolyAlt, hne, hfactor,
     hsum, hphase, rfl⟩
   let v : gaussianAlternatingL2 n := ⟨finiteZeroHermiteL2 n hn S c, hAlt⟩
@@ -887,9 +887,9 @@ def ginibreHolomorphicAmbientClosedSpan (n : ℕ) (hn : 0 < n) :
       (ginibreSymmetricL2 n).subtype
   isClosed' := by
     have he : Topology.IsClosedEmbedding
-      (fun w : ginibreSymmetricL2 n ↦ w.1) :=
+      (fun w : ginibreSymmetricL2 n ↦ w.val) :=
       (isClosed_ginibreSymmetricL2 n).isClosedEmbedding_subtypeVal
-    change IsClosed ((fun w : ginibreSymmetricL2 n ↦ w.1) ''
+    change IsClosed ((fun w : ginibreSymmetricL2 n ↦ w.val) ''
       (ComplexHermite.ginibreSymmetricHolomorphicPolynomialClosedSpan n hn :
         Set (ginibreSymmetricL2 n)))
     rw [← he.isClosed_iff_image_isClosed]
@@ -930,7 +930,7 @@ theorem ginibreHolomorphicAmbientClosedSpan_eq_graded
 def ginibrePositiveQuotientGradedClosedSpan (n : ℕ) (hn : 0 < n) :
     ClosedSubmodule ℂ (Lp ℂ 2 (ginibreMeasure n)) :=
   ⨆ r : {r : ℕ // 0 < r},
-    ginibreFiniteQuotientDegreeClosedSpan n r.1 hn
+    ginibreFiniteQuotientDegreeClosedSpan n r.val hn
 
 theorem ginibrePositiveQuotientGradedClosedSpan_le_graded
     (n : ℕ) (hn : 0 < n) :
@@ -938,14 +938,14 @@ theorem ginibrePositiveQuotientGradedClosedSpan_le_graded
       ginibreFiniteQuotientGradedClosedSpan n hn := by
   apply iSup_le
   intro r
-  exact le_iSup (fun d : ℕ ↦ ginibreFiniteQuotientDegreeClosedSpan n d hn) r.1
+  exact le_iSup (fun d : ℕ ↦ ginibreFiniteQuotientDegreeClosedSpan n d hn) r.val
 
 theorem ginibreFiniteQuotientDegreeClosedSpan_le_positive
     (n r : ℕ) (hn : 0 < n) (hr : 0 < r) :
     ginibreFiniteQuotientDegreeClosedSpan n r hn ≤
       ginibrePositiveQuotientGradedClosedSpan n hn := by
   exact le_iSup (fun d : {d : ℕ // 0 < d} ↦
-    ginibreFiniteQuotientDegreeClosedSpan n d.1 hn) ⟨r, hr⟩
+    ginibreFiniteQuotientDegreeClosedSpan n d.val hn) ⟨r, hr⟩
 
 theorem ginibreGradedClosedSpan_eq_degreeZero_sup_positive
     (n : ℕ) (hn : 0 < n) :
@@ -969,7 +969,7 @@ theorem ginibreGradedClosedSpan_eq_degreeZero_sup_positive
 def ginibrePositiveQuotientAlgebraicSpan (n : ℕ) (hn : 0 < n) :
     Submodule ℂ (Lp ℂ 2 (ginibreMeasure n)) :=
   ⨆ r : {r : ℕ // 0 < r},
-    (ginibreFiniteQuotientDegreeClosedSpan n r.1 hn).toSubmodule
+    (ginibreFiniteQuotientDegreeClosedSpan n r.val hn).toSubmodule
 
 theorem inner_star_eq_zero_of_mem_positiveQuotientAlgebraicSpan
     {n : ℕ} (hn : 0 < n) {x y : Lp ℂ 2 (ginibreMeasure n)}
@@ -978,13 +978,13 @@ theorem inner_star_eq_zero_of_mem_positiveQuotientAlgebraicSpan
     inner ℂ x (star y) = 0 := by
   refine Submodule.iSup_induction
     (fun r : {r : ℕ // 0 < r} ↦
-      (ginibreFiniteQuotientDegreeClosedSpan n r.1 hn).toSubmodule)
+      (ginibreFiniteQuotientDegreeClosedSpan n r.val hn).toSubmodule)
     (motive := fun x ↦ inner ℂ x (star y) = 0)
     hx ?_ (by simp) (fun a b ha hb ↦ by rw [inner_add_left, ha, hb, add_zero])
   intro r xr hxr
   refine Submodule.iSup_induction
     (fun s : {s : ℕ // 0 < s} ↦
-      (ginibreFiniteQuotientDegreeClosedSpan n s.1 hn).toSubmodule)
+      (ginibreFiniteQuotientDegreeClosedSpan n s.val hn).toSubmodule)
     (motive := fun y ↦ inner ℂ xr (star y) = 0)
     hy ?_ (by
       have hz : star (0 : Lp ℂ 2 (ginibreMeasure n)) = 0 := by
@@ -994,7 +994,7 @@ theorem inner_star_eq_zero_of_mem_positiveQuotientAlgebraicSpan
       rw [Lp_star_add, inner_add_right, ha, hb, add_zero])
   intro s ys hys
   exact inner_star_eq_zero_of_mem_finiteQuotientDegreeClosures hn
-    (Nat.add_pos_left r.2 s.1) hxr hys
+    (Nat.add_pos_left r.property s.val) hxr hys
 
 private theorem inner_star_eq_zero_positiveClosure_left
     {n : ℕ} (hn : 0 < n) {x y : Lp ℂ 2 (ginibreMeasure n)}
@@ -1102,7 +1102,7 @@ theorem degreeZero_orthogonal_positiveGraded
   intro p hp
   refine Submodule.iSup_induction
     (fun r : {r : ℕ // 0 < r} ↦
-      (ginibreFiniteQuotientDegreeClosedSpan n r.1 hn).toSubmodule)
+      (ginibreFiniteQuotientDegreeClosedSpan n r.val hn).toSubmodule)
     (motive := fun p ↦ p ∈ Z)
     hp ?_ (by
       change inner ℂ c (0 : Lp ℂ 2 (ginibreMeasure n)) = 0
@@ -1113,7 +1113,7 @@ theorem degreeZero_orthogonal_positiveGraded
   intro r x hx
   change inner ℂ c x = 0
   have hxc := ginibreFiniteQuotientDegreeClosedSpan_orthogonal hn
-    (Nat.ne_of_lt r.2) hc x hx
+    (Nat.ne_of_lt r.property) hc x hx
   rw [← inner_conj_symm c x, hxc, map_zero]
 
 theorem eq_zero_of_mem_holomorphic_of_orthogonal_degreeZero_positive
@@ -1285,7 +1285,7 @@ theorem centeredHolomorphicRemainderGeometry
 
 @[simp] theorem ginibreSymmetricConjugation_coe (n : ℕ)
     (u : ginibreSymmetricL2 n) :
-    (ginibreSymmetricConjugation n u).1 = star u.1 := rfl
+    (ginibreSymmetricConjugation n u).val = star u.val := rfl
 
 @[simp] theorem ginibreSymmetricConjugation_involutive (n : ℕ)
     (u : ginibreSymmetricL2 n) :
@@ -1302,13 +1302,13 @@ def ginibreSymmetricConjugationEquiv (n : ℕ) :
   right_inv := ginibreSymmetricConjugation_involutive n
   map_add' u v := by
     apply Subtype.ext
-    exact Lp_star_add u.1 v.1
+    exact Lp_star_add u.val v.val
   map_smul' r u := by
     apply Subtype.ext
-    exact Lp_star_real_smul r u.1
+    exact Lp_star_real_smul r u.val
   norm_map' u := by
-    change ‖star u.1‖ = ‖u.1‖
-    exact Lp_norm_star u.1
+    change ‖star u.val‖ = ‖u.val‖
+    exact Lp_norm_star u.val
 
 @[simp] theorem ginibreSymmetricConjugationEquiv_apply (n : ℕ)
     (u : ginibreSymmetricL2 n) :

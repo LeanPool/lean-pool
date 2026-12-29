@@ -107,7 +107,7 @@ theorem bakryEmeryBrownianFiniteEndpoint_tendsto
     bakryEmeryBrownianNoisePath_actual T B P hB] with ω hω hpath
   have hp : bakryEmeryBrownianNoisePath T B ω =
       (⟨fun t : Icc 0 T => bakryEmeryBrownianNoiseReal B ω t.val,
-        hω.1.comp continuous_subtype_val⟩ : C(Icc 0 T, EuclideanSpace ℝ ι)) :=
+        hω.1.comp continuous_subtypeVal⟩ : C(Icc 0 T, EuclideanSpace ℝ ι)) :=
     ContinuousMap.ext hpath
   unfold bakryEmeryBrownianEndpoint
   rw [hp]
@@ -133,7 +133,7 @@ theorem bakryEmeryBrownianFiniteEndpoint_hasLaw
     change 0 < T/(n+1 : ℝ)
     positivity
   have htime (j : ℕ) : ((j : ℝ)*(h : ℝ)).toNNReal=(j : ℝ≥0)*h := by
-    apply Subtype.ext
+    apply NNReal.eq
     change max ((j : ℝ)*(h : ℝ)) 0 = (j : ℝ)*(h : ℝ)
     exact max_eq_left (by positivity)
   have hraw := bakryEmeryBrownianGrid_coordinates_hasLaw B P

@@ -66,7 +66,7 @@ theorem ginibreDrivenMaximalPath_global_of_lifetime_top {n : ℕ} {α : ℝ}
     funext t
     simp only [ginibreDrivenMaximalPath]
     congr 1
-    apply Subtype.ext
+    apply NNReal.eq
     simp [Real.coe_toNNReal']
   change Continuous (fun t => ginibreDrivenMaximalPath n α N z (max t 0)) at hc
   rw [hclip] at hc

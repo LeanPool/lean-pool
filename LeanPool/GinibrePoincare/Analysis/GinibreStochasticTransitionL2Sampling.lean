@@ -130,7 +130,7 @@ theorem ginibreOriginalStochasticL2Operator_sampling {Ω : Type*} [MeasurableSpa
   rw [ginibreOriginalStochasticL2Operator_pairing, stationaryEndpointL2Operator_pairing,
     ←ginibreOriginalStationarySamplingMeasure_horizon_map hn α P B hB T]
   have hm : Measurable (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) =>
-      f (x ⟨0, ⟨le_rfl, T.property⟩⟩)*g (x ⟨T, ⟨T.property, le_rfl⟩⟩)) :=
+      f (x ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩)*g (x ⟨T, ⟨T.val_nonneg, le_rfl⟩⟩)) :=
     ((Lp.stronglyMeasurable f).measurable.comp (continuous_eval_const _).measurable).mul
       ((Lp.stronglyMeasurable g).measurable.comp (continuous_eval_const _).measurable)
   rw [integral_map (ginibreGaussianInitialOriginalPath_measurable hn α T B P hB).aemeasurable

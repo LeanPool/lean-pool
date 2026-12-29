@@ -119,7 +119,7 @@ theorem realMartingale_terminal_cauchy_exists_continuous_martingale
     have hIpast := actualL2Limit_nullAugmentation_measurable P (base t) (hbase t)
       (fun n => F n t) (fun n => hsL2 n t)
       (fun n => by
-        have hn := ((hF n).1 t).measurable
+        have hn := ((hF n).stronglyAdapted t).measurable
         rw [haug t] at hn
         exact hn) (I t) (hI t)
     have hmpast := ginibreNullAugmentation_measurable_congr P (base t)

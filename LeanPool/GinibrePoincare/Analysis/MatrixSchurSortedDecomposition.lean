@@ -110,8 +110,7 @@ theorem matrixSimpleSpectrum_exists_sorted_unitary_schur (n : ℕ)
   have hmat : LinearMap.toMatrix s.toBasis s.toBasis f = G := by
     ext i j
     simp [LinearMap.toMatrix_apply, s, f, e, EuclideanSpace.basisFun_apply,
-      OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr,
-      Matrix.toLin'_apply]
+      OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr]
   refine ⟨Q, T, hQ, hT, ?_, hmat ▸ he⟩
   intro i j hij
   change toLex ((T i i).re, (T i i).im) < toLex ((T j j).re, (T j j).im)

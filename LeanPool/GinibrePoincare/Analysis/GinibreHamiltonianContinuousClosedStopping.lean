@@ -51,7 +51,7 @@ theorem ginibreContinuous_closed_exit_isStoppingTime {Ω E : Type*} [mAmbient : 
     (F : Filtration ℝ≥0 mAmbient) (u : ℝ≥0 → Ω → E)
     (huA : StronglyAdapted F u) (huC : ∀ ω, Continuous (fun t => u t ω))
     (S : Set E) (hS : IsClosed S) (T : ℝ≥0) :
-    IsStoppingTime F (fun ω => ((hittingBtwn u S 0 T ω : ℝ≥0) : WithTop ℝ≥0)) := by
+    IsStoppingTime F (fun ω => ((Function.hittingBtwn (u · ω) S 0 T : ℝ≥0) : WithTop ℝ≥0)) := by
   classical
   by_cases hne : S.Nonempty
   · let f : E → ℝ := fun x => Real.exp (-Metric.infDist x S)
@@ -67,23 +67,21 @@ theorem ginibreContinuous_closed_exit_isStoppingTime {Ω E : Type*} [mAmbient : 
     have hvA : StronglyAdapted F v := fun t => hf.comp_stronglyMeasurable (huA t)
     have hvC (ω : Ω) : Continuous (fun t => v t ω) := hf.comp (huC ω)
     have hstop := ginibreContinuous_norm_exit_isStoppingTime F v hvA hvC 1 T
-    have he : hittingBtwn u S 0 T = hittingBtwn v {x | (1 : ℝ) ≤ ‖x‖} 0 T := by
-      funext ω
-      unfold hittingBtwn
-      simp only [v, Set.mem_ofPred_eq]
-      simp_rw [← hmem]
+    have hpre : S = f ⁻¹' {x | (1 : ℝ) ≤ ‖x‖} := Set.ext hmem
+    have he (ω : Ω) : Function.hittingBtwn (u · ω) S 0 T =
+        Function.hittingBtwn (v · ω) {x | (1 : ℝ) ≤ ‖x‖} 0 T :=
+      congrArg (Function.hittingBtwn (u · ω) · 0 T) hpre
     simpa only [he] using hstop
   · have he : S = ∅ := not_nonempty_iff_eq_empty.mp hne
     subst S
     intro t
-    simp only [hittingBtwn, Set.mem_empty_iff_false, exists_false, and_false,
-      ↓reduceIte, WithTop.coe_le_coe]
+    simp only [Function.hittingBtwn_empty, WithTop.coe_le_coe]
     exact MeasurableSet.const _
 
 theorem ginibreContinuous_mem_closure_until_exit {Ω E : Type*} [TopologicalSpace E]
     (u : ℝ≥0 → Ω → E) (G : Set E) (T : ℝ≥0) (ω : Ω)
     (hu : Continuous (fun t => u t ω)) (h0 : u 0 ω ∈ G)
-    (t : ℝ≥0) (ht : t ≤ hittingBtwn u Gᶜ 0 T ω) : u t ω ∈ closure G := by
+    (t : ℝ≥0) (ht : t ≤ Function.hittingBtwn (u · ω) Gᶜ 0 T) : u t ω ∈ closure G := by
   classical
   by_cases hzero : t=0
   · subst t
@@ -115,9 +113,9 @@ theorem ginibreContinuous_mem_closure_until_exit {Ω E : Type*} [TopologicalSpac
     exact (hq k).2
   by_contra hn
   have hh : u (q k : ℝ).toNNReal ω ∈ Gᶜ := hn
-  have hstop := hittingBtwn_le_of_mem (u := u) (s := Gᶜ) (n := 0) (m := T)
-    (i := (q k : ℝ).toNNReal) (ω := ω) (bot_le : (0 : ℝ≥0) ≤ (q k : ℝ).toNNReal)
-    ((hqtime.le.trans ht).trans (hittingBtwn_le ω)) hh
+  have hstop := Function.hittingBtwn_le_of_mem' (f := (u · ω)) (A := Gᶜ) (t₀ := 0) (t₁ := T)
+    (t := (q k : ℝ).toNNReal) (bot_le : (0 : ℝ≥0) ≤ (q k : ℝ).toNNReal)
+    ((hqtime.le.trans ht).trans (Function.hittingBtwn_le _ _ _ _)) hh
   exact not_lt_of_ge (ht.trans hstop) hqtime
 
 end
