@@ -384,14 +384,17 @@ def standing_significance(comments: list[dict]) -> tuple[str, str] | None:
     for comment in comments:
         if (comment.get("user") or {}).get("id") != REVIEW_PUBLISHER_ID:
             continue
-        body = comment.get("body") or ""
-        if configured_review_body(body) is None:
-            continue
         comment_id = comment.get("id", 0)
-        if comment.get("created_at", comment["updated_at"]) != comment["updated_at"]:
+        updated_at = comment["updated_at"]
+        if comment.get("created_at", updated_at) != updated_at:
+            # REST identifies the original author even when another account
+            # edited the current body or removed the review marker.
             history = review_comment_history(comment["node_id"])
             revisions.extend((date, comment_id, text) for date, text in history)
-        revisions.append((comment["updated_at"], comment_id, body))
+            continue
+        body = comment.get("body") or ""
+        if configured_review_body(body) is not None:
+            revisions.append((updated_at, comment_id, body))
 
     standing = None
     for _, _, body in sorted(revisions, key=lambda revision: revision[:2]):

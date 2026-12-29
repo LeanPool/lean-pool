@@ -470,6 +470,37 @@ def test_clearing_pass_addresses_the_standing_block(
     assert queue_guard.significance_blocked([later, earlier]) is blocked
 
 
+def test_moderation_can_neither_clear_nor_create_a_significance_decision(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Use signed editor history even when the REST body's marker has gone."""
+    original = configured_review("block")
+    updated = {
+        **original,
+        "body": "Hidden after moderation.",
+        "created_at": original["updated_at"],
+        "updated_at": "2026-12-02T00:00:00Z",
+        "node_id": "configured-comment",
+    }
+    monkeypatch.setattr(
+        queue_guard,
+        "review_comment_history",
+        lambda _: [(original["updated_at"], original["body"])],
+    )
+    assert queue_guard.significance_blocked([updated])
+
+    passing = configured_review("pass", head="b" * 40)["body"]
+    marker = "<!-- lean-pool-llm-review -->"
+    updated["body"] = passing.replace(
+        marker, f"{marker}\n<!-- lean-pool-significance-clears: {'a' * 40} -->", 1
+    )
+    assert queue_guard.significance_blocked([updated])
+
+    original = configured_review("pass")
+    updated["body"] = configured_review("block")["body"]
+    assert not queue_guard.significance_blocked([updated])
+
+
 def test_history_reads_only_the_configured_publishers_revisions(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
