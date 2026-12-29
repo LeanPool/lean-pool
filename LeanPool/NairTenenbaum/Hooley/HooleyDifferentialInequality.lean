@@ -24,7 +24,7 @@ open Real Polynomial
 
 theorem hooleyPrimeDirichlet_row_le {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
     {t σ : ℝ} (ht : 0 ≤ t) {q : ℕ} (hq : 1 < q) (htq : t ≤ q) (hσ : 1 < σ) (n : ℕ) :
-    (∑' p : Nat.Primes, hooleyPrimeDirichletTerm Q t q σ p.1 n) ≤
+    (∑' p : Nat.Primes, hooleyPrimeDirichletTerm Q t q σ p.val n) ≤
       (2 : ℝ) ^ (t / q) * rootPrimeDirichletSum Q σ *
         (hooleyMomentCoefficient Q t q n * (n : ℝ) ^ (-σ)) +
       rootPrimeDirichletSum Q σ ^ (1 - t / q) * hooleyErrorDirichletTerm Q t q σ n := by
@@ -32,14 +32,14 @@ theorem hooleyPrimeDirichlet_row_le {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
   · have hq' : (0 : ℝ) < q := by exact_mod_cast (show 0 < q by omega)
     have H := infinite_root_weighted_hooleyMoment_rpow_le hQ n hq hσ
       (div_nonneg ht hq'.le) ((div_le_one hq').mpr htq)
-    have hrow : (∑' p : Nat.Primes, hooleyPrimeDirichletTerm Q t q σ p.1 n) =
+    have hrow : (∑' p : Nat.Primes, hooleyPrimeDirichletTerm Q t q σ p.val n) =
         (rootCount Q n : ℝ) * (n : ℝ) ^ (-σ) *
-          ∑' p : Nat.Primes, if ¬p.1 ∣ n then
-            rootPrimeLogWeight Q σ p.1 * hooleyMoment q (p.1 * n) ^ (t / q) else 0 := by
+          ∑' p : Nat.Primes, if ¬p.val ∣ n then
+            rootPrimeLogWeight Q σ p.val * hooleyMoment q (p.val * n) ^ (t / q) else 0 := by
       rw [← tsum_mul_left]
       apply tsum_congr
       intro p
-      by_cases hp : p.1 ∣ n
+      by_cases hp : p.val ∣ n
       · simp [hooleyPrimeDirichletTerm, hn, hp]
       · simp only [hooleyPrimeDirichletTerm, hn, hp, not_false_eq_true, and_self, ite_true]
         ring

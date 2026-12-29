@@ -59,8 +59,10 @@ theorem cor3_native_support_orthogonal_image {d : ℕ} (A : Set (PhysicalSpace d
 theorem cor3_native_rotation_sphere_transitive {d : ℕ} (y z : Cor3NativeSphere d) :
     ∃ Q : Cor3NativeOrthogonal d, cor3NativeRotationEquiv d Q y = (z : PhysicalSpace d) := by
   have hn : ‖(y : PhysicalSpace d)‖ = ‖(z : PhysicalSpace d)‖ := by
-    have hy : ‖(y : PhysicalSpace d)‖ = 1 := (dist_zero_right (y : PhysicalSpace d)).symm.trans y.2
-    have hz : ‖(z : PhysicalSpace d)‖ = 1 := (dist_zero_right (z : PhysicalSpace d)).symm.trans z.2
+    have hy : ‖(y : PhysicalSpace d)‖ = 1 :=
+        (dist_zero_right (y : PhysicalSpace d)).symm.trans y.property
+    have hz : ‖(z : PhysicalSpace d)‖ = 1 :=
+        (dist_zero_right (z : PhysicalSpace d)).symm.trans z.property
     exact hy.trans hz.symm
   let e : PhysicalSpace d ≃ₗᵢ[ℝ] PhysicalSpace d :=
     (ℝ ∙ ((y : PhysicalSpace d)-(z : PhysicalSpace d)))ᗮ.reflection

@@ -26,9 +26,7 @@ theorem cor3_actual_depletion_dual_zero_above_mean {d : ℕ} (hd : 0 < d)
     cor3ActualDepletionRate A F x = 0 := by
   obtain ⟨_, h, _, _, _, hh, _, _, _, h₀, _, _, _, hD, _⟩ :=
     cor3_actual_pressure_and_depletion_dual hd A F hA hF cA cF iA iF
-  have hne : (((fun u => cor3ActualPressure A F u-u * x) '' Ici 0) : Set ℝ).Nonempty :=
-    ⟨cor3ActualPressure A F 0-0 * x, 0, le_rfl, rfl⟩
-  have hS : cor3ActualDepletionRate A F x = eq15NativeDepletionRate h x := (hD x hx).csSup_eq hne
+  have hS : cor3ActualDepletionRate A F x = eq15NativeDepletionRate h x := (hD x hx).sSup_eq
   rw [hS, eq15NativeDepletionRate]
   calc
     (∫ t in Ioi (0 : ℝ), max (h t-x) 0) = ∫ _t in Ioi (0 : ℝ), (0 : ℝ) := by
@@ -56,9 +54,7 @@ theorem cor3_actual_symmetral_quota_in_both_domains {d : ℕ} (hd : 0 < d)
   obtain ⟨u, hu, _⟩ := cor3_actual_positive_depletion_field hd A F hA cA iA hF cF iF hx hxν
   obtain ⟨_, h, _, _, _, hh, _, hs, hR, h₀, _, _, _, hD, _⟩ :=
     cor3_actual_pressure_and_depletion_dual hd A F hA hF cA cF iA iF
-  have hne : (((fun u => cor3ActualPressure A F u-u * x) '' Ici 0) : Set ℝ).Nonempty :=
-    ⟨cor3ActualPressure A F u-u * x, u, hu.le, rfl⟩
-  have hS : cor3ActualDepletionRate A F x = eq15NativeDepletionRate h x := (hD x hx).csSup_eq hne
+  have hS : cor3ActualDepletionRate A F x = eq15NativeDepletionRate h x := (hD x hx).sSup_eq
   rw [hS] at hp
   exact (not_lt_of_ge (eq15_native_rate_positive_below_height h hh hx (h₀.symm ▸ hxν)
     (hR 0) hs).le) hp

@@ -57,7 +57,8 @@ noncomputable def idealRootEulerError (θ : 𝓞 K) : ℝ :=
 
 theorem finite_idealNorm_sum_le_root_exp (θ : 𝓞 K) (hD : NumberField.RingOfIntegers.exponent θ ≠ 0)
     (T : Finset (Ideal (𝓞 K))) (hT : ∀ I ∈ T, I ≠ ⊥) {σ : ℝ} (hσ : 1 ≤ σ)
-    (hs : Summable (fun p : Nat.Primes => (rootCount (minpoly ℤ θ) p.1 : ℝ) * (p.1 : ℝ) ^ (-σ))) :
+    (hs : Summable (fun p : Nat.Primes => (rootCount (minpoly ℤ θ) p.val : ℝ) *
+        (p.val : ℝ) ^ (-σ))) :
     (∑ I ∈ T, (Ideal.absNorm I : ℝ) ^ (-σ)) ≤
       Real.exp (rootPrimePowerSum (minpoly ℤ θ) σ + idealRootEulerError θ) := by
   classical
@@ -80,7 +81,8 @@ theorem finite_idealNorm_sum_le_root_exp (θ : 𝓞 K) (hD : NumberField.RingOfI
 
 theorem idealNormDirichlet_le_root_exp (θ : 𝓞 K) (hD : NumberField.RingOfIntegers.exponent θ ≠ 0)
     {σ : ℝ} (hσ : 1 < σ)
-    (hs : Summable (fun p : Nat.Primes => (rootCount (minpoly ℤ θ) p.1 : ℝ) * (p.1 : ℝ) ^ (-σ))) :
+    (hs : Summable (fun p : Nat.Primes => (rootCount (minpoly ℤ θ) p.val : ℝ) *
+        (p.val : ℝ) ^ (-σ))) :
     idealNormDirichlet K σ ≤ Real.exp (rootPrimePowerSum (minpoly ℤ θ) σ + idealRootEulerError θ)
         := by
   classical

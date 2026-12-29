@@ -282,7 +282,7 @@ def polynomialEquiv {n : ℕ}
     exact DFunLike.congr_fun hcomp p
   map_mul' := map_mul (polynomialMap U)
   map_add' := map_add (polynomialMap U)
-  commutes' := (polynomialMap U).commutes
+  map_smul' := map_smul (polynomialMap U)
 
 theorem polynomialMap_isHomogeneous {n k : ℕ}
     (U : SpherePacking.Euclidean n ≃ₗᵢ[ℝ]
@@ -2237,7 +2237,7 @@ theorem coeff_X_mul_pderiv {R σ : Type*} [CommSemiring R]
         nsmul_eq_mul, hq, smul_add]
   | monomial m c =>
       rw [MvPolynomial.X_mul_pderiv_monomial,
-        MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial]
+        AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_monomial]
       split_ifs with h
       · subst m
         rfl
@@ -2300,7 +2300,7 @@ theorem harmonicYoung_rowExponent_degree {r n : ℕ}
     ((mem_harmonicYoungSubmodule lam
       (p : PolynomialSpace r n)).mp p.property).2.1 i
   have hcoeff := congrArg (·.coeff d) hrow
-  rw [coeff_rowEuler, MvPolynomial.coeff_smul] at hcoeff
+  rw [coeff_rowEuler, AddMonoidAlgebra.coeff_smul_apply] at hcoeff
   have hmul :
       ((rowExponent d i).degree : ℝ) *
           (p : PolynomialSpace r n).coeff d =
@@ -2509,7 +2509,7 @@ theorem youngMultihomogeneous_rowEuler
       (lam i : ℝ) • (p : PolynomialSpace r n) := by
   apply MvPolynomial.ext
   intro d
-  rw [coeff_rowEuler, MvPolynomial.coeff_smul]
+  rw [coeff_rowEuler, AddMonoidAlgebra.coeff_smul_apply]
   by_cases hd : (p : PolynomialSpace r n).coeff d = 0
   · simp only [hd, nsmul_zero, smul_eq_mul, mul_zero]
   · rw [youngMultihomogeneous_rowExponent_degree lam p.property hd i]
@@ -4577,7 +4577,7 @@ theorem mem_youngMultihomogeneousSubmodule_iff_rowEuler
         (rowExponent d i).degree = lam i := by
       intro i
       have heuler := congrArg (·.coeff d) (hp i)
-      rw [coeff_rowEuler, MvPolynomial.coeff_smul] at heuler
+      rw [coeff_rowEuler, AddMonoidAlgebra.coeff_smul_apply] at heuler
       have hmul :
           ((rowExponent d i).degree : ℝ) * p.coeff d =
             (lam i : ℝ) * p.coeff d := by
@@ -5227,7 +5227,7 @@ def nullSubstitution {r m n : ℕ} (hn : 2 * m ≤ n) :
     (hn : 2 * m ≤ n) (i : Fin (r + 1)) (j : Fin m) :
     nullSubstitution (r := r) hn (MvPolynomial.X (i, j)) =
       nullRowLinearForm hn i j := by
-  simp only [nullSubstitution, MvPolynomial.aeval_eq_bind₁, MvPolynomial.bind₁_X_right]
+  simp only [nullSubstitution, MvPolynomial.aeval_X]
 
 theorem pderiv_nullSubstitution {r m n : ℕ}
     (hn : 2 * m ≤ n) (i : Fin (r + 1)) (k : Fin n)
@@ -5241,7 +5241,7 @@ theorem pderiv_nullSubstitution {r m n : ℕ}
   classical
   induction q using MvPolynomial.induction_on with
   | C c =>
-      simp only [nullSubstitution, MvPolynomial.aeval_eq_bind₁, MvPolynomial.algHom_C,
+      simp only [nullSubstitution, MvPolynomial.algHom_C,
         MvPolynomial.algebraMap_eq, MvPolynomial.derivation_C, map_zero, mul_zero,
         Finset.sum_const_zero]
   | add p q hp hq =>

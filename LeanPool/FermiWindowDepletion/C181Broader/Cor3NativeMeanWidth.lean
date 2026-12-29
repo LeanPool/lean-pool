@@ -45,7 +45,7 @@ original physical Euclidean coordinates. -/
     (y : Cor3NativeSphere d) : Cor3NativeSphere d :=
   ⟨e y, by
     rw [Metric.mem_sphere, dist_zero_right, e.norm_map]
-    exact (dist_zero_right (y : PhysicalSpace d)).symm.trans y.2⟩
+    exact (dist_zero_right (y : PhysicalSpace d)).symm.trans y.property⟩
 
 theorem cor3_native_sphere_map_continuous {d : ℕ}
     (e : PhysicalSpace d ≃ₗᵢ[ℝ] PhysicalSpace d) :
