@@ -282,7 +282,7 @@ def test_yaml_aware_recovery_has_a_declared_runtime_in_every_job() -> None:
 def test_uv_setup_names_its_files_once_the_pool_build_is_restored() -> None:
     """The action's default patterns walk the restored build for three minutes."""
     checked = 0
-    for filename in ("lean_action_ci.yml", "docs-publish.yml"):
+    for filename in ("lean_action_ci.yml", "docs-publish.yml", "exposition-verify.yml"):
         workflow = yaml.safe_load((WORKFLOWS / filename).read_text())
         for job in workflow["jobs"].values():
             restored = False
@@ -338,6 +338,9 @@ def test_required_scoped_checks_fail_closed_when_classification_fails() -> None:
                         "APPLICABLE": applicable,
                         "BUILD_READY_RESULT": "success",
                         "EVENT": "pull_request",
+                        "PREPARE_RESULT": "success",
+                        "SHARDS": "2",
+                        "COMPILE_RESULT": "success",
                     },
                     capture_output=True,
                 )
@@ -399,12 +402,13 @@ def test_minimal_verifier_pr_has_an_explicit_project_build_producer(scope_reposi
         package = steps["Package build for documentation"]["run"]
         assert 'if [ "$BUILD_EVENT" = pull_request ]' in package
         assert 'pack --base "$BASE_SHA" --head "$HEAD_SHA"' in package
-    steps = {step.get("name"): step for step in minimal["verify"]["steps"]}
+    steps = {step.get("name"): step for step in minimal["prepare"]["steps"]}
     reuse = steps["Reuse matching Lean CI build"]
     assert "github.event_name != 'pull_request'" not in reuse["if"]
     assert "--pull-request-artifact" in reuse["run"]
     assert "--wait-seconds 0" in reuse["run"]
     assert steps["Build pool"]["run"] == "~/.elan/bin/lake build LeanPool"
+    steps = {step.get("name"): step for step in minimal["verify"]["steps"]}
     assert "--baseline 214" in steps["Verify minimal files"]["run"]
 
 
@@ -441,7 +445,7 @@ def test_extraction_caches_survive_failure_and_retry_keys_can_advance():
     """Failed batches save verified siblings; immutable retry keys can gain work."""
     for workflow, job in (
         ("docs-publish.yml", "exposition"),
-        ("exposition-verify.yml", "verify"),
+        ("exposition-verify.yml", "prepare"),
     ):
         steps = yaml.safe_load((WORKFLOWS / workflow).read_text())["jobs"][job]["steps"]
         names = {step.get("name"): step for step in steps}
@@ -465,7 +469,7 @@ def test_extraction_caches_survive_failure_and_retry_keys_can_advance():
 def test_minimal_build_wait_does_not_consume_verification_window() -> None:
     """A cold producer cannot use the verifier's six-hour execution allowance."""
     jobs = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
-    assert jobs["verify"]["needs"] == ["scope", "build-ready"]
+    assert jobs["prepare"]["needs"] == ["scope", "build-ready"]
     waiting = jobs["build-ready"]
     assert waiting["needs"] == "scope"
     assert "needs.scope.outputs.applicable == 'true'" in waiting["if"]
@@ -498,6 +502,9 @@ def test_minimal_build_wait_does_not_consume_verification_window() -> None:
                 "APPLICABLE": "true",
                 "BUILD_READY_RESULT": result,
                 "EVENT": event,
+                "PREPARE_RESULT": "success",
+                "SHARDS": "2",
+                "COMPILE_RESULT": "success",
             },
             capture_output=True,
         )
