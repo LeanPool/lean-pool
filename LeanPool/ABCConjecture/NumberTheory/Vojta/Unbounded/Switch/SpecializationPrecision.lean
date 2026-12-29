@@ -59,10 +59,11 @@ public lemma precision_upper [Finite I] {p : I → ∀ i, Place (s.F i) → ℝ}
   have : IsDirectedOrder P := by
     constructor
     intro a b
-    exact ⟨⟨_, a.2.add b.2⟩, fun i v => le_add_of_nonneg_right (b.2.nonneg i v),
-      fun i v => le_add_of_nonneg_left (a.2.nonneg i v)⟩
+    exact ⟨⟨_, a.property.add b.property⟩,
+      fun i v => le_add_of_nonneg_right (b.property.nonneg i v),
+      fun i v => le_add_of_nonneg_left (a.property.nonneg i v)⟩
   obtain ⟨q, hq⟩ := Finite.exists_le (fun j => (⟨_, h j⟩ : P))
-  exact ⟨q.1, q.2, hq⟩
+  exact ⟨q.val, q.property, hq⟩
 
 private lemma Admissible.precision_step (h : Admissible x S) :
     Precision S (fun _ v => ArithmeticJacobian.step v) :=
