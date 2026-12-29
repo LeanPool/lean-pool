@@ -471,9 +471,9 @@ omit [Algebra K F] in
 private theorem order_eq_zero_of_isUnit {x : orderValuationSubring Φ} (hu : IsUnit x) :
     (Φ (x : F)).order = 0 := by
   obtain ⟨u, rfl⟩ := hu
-  have h1 : 0 ≤ (Φ ((u : orderValuationSubring Φ) : F)).order := u.val.2
+  have h1 : 0 ≤ (Φ ((u : orderValuationSubring Φ) : F)).order := u.val.property
   have h2 : 0 ≤ (Φ (((u⁻¹ : (orderValuationSubring Φ)ˣ) : orderValuationSubring Φ) : F)).order :=
-    (u⁻¹).val.2
+    (u⁻¹).val.property
   have hprod : ((u : orderValuationSubring Φ) : F) *
       (((u⁻¹ : (orderValuationSubring Φ)ˣ) : orderValuationSubring Φ) : F) = 1 :=
     congrArg Subtype.val u.mul_inv
@@ -512,16 +512,16 @@ private theorem isPrincipalIdealRing_orderValuationSubring :
   let P : ℕ → Prop := fun n =>
     ∃ x : orderValuationSubring Φ, x ∈ I ∧ x ≠ 0 ∧ (Φ (x : F)).order = n
   have hP : ∃ n, P n :=
-    ⟨((Φ (x₁ : F)).order).toNat, x₁, hx₁I, hx₁0, (Int.toNat_of_nonneg x₁.2).symm⟩
+    ⟨((Φ (x₁ : F)).order).toNat, x₁, hx₁I, hx₁0, (Int.toNat_of_nonneg x₁.property).symm⟩
   obtain ⟨x₀, hx₀I, hx₀0, hx₀n⟩ := Nat.find_spec hP
   have hmin : ∀ y : orderValuationSubring Φ, y ∈ I → y ≠ 0 →
       (Φ (x₀ : F)).order ≤ (Φ (y : F)).order := by
     intro y hyI hy0
     have h1 : Nat.find hP ≤ ((Φ (y : F)).order).toNat :=
-      Nat.find_min' hP ⟨y, hyI, hy0, (Int.toNat_of_nonneg y.2).symm⟩
+      Nat.find_min' hP ⟨y, hyI, hy0, (Int.toNat_of_nonneg y.property).symm⟩
     have h2 : ((Nat.find hP : ℕ) : ℤ) ≤ ((((Φ (y : F)).order).toNat : ℕ) : ℤ) := by
       exact_mod_cast h1
-    rw [Int.toNat_of_nonneg y.2] at h2
+    rw [Int.toNat_of_nonneg y.property] at h2
     rw [hx₀n]
     exact h2
   have hx₀F : (x₀ : F) ≠ 0 := coe_ne_zero_of_ne_zero Φ hx₀0
@@ -567,7 +567,7 @@ private theorem exists_order_eq_mul_ord :
   obtain ⟨ϖ, hϖ⟩ :=
     IsDiscreteValuationRing.exists_irreducible (orderPlace Φ hΦ ht).toValuationSubring
   have hϖ0 : (ϖ : F) ≠ 0 := coe_ne_zero_of_ne_zero Φ hϖ.ne_zero
-  have hϖnn : 0 ≤ (Φ (ϖ : F)).order := ϖ.2
+  have hϖnn : 0 ≤ (Φ (ϖ : F)).order := ϖ.property
   have hϖpos : 0 < (Φ (ϖ : F)).order := by
     rcases hϖnn.lt_or_eq with h | h
     · exact h
@@ -886,22 +886,22 @@ private def Pres : Prop :=
 variable (pres : Pres Γ)
 variable (hN : (N : ℝ) ∈ (ConjAct.toConjAct (σ : GL (Fin 2) ℝ)⁻¹ • Γ0 Γ).strictPeriods)
 
-private def presWt (x : CF Γ) : ℤ := (pres x x.2).choose
+private def presWt (x : CF Γ) : ℤ := (pres x x.property).choose
 
 private def presNum (x : CF Γ) :
-    ModularForm (Γ0 Γ) (presWt Γ pres x) := (pres x x.2).choose_spec.choose
+    ModularForm (Γ0 Γ) (presWt Γ pres x) := (pres x x.property).choose_spec.choose
 
 private def presDen (x : CF Γ) : ModularForm (Γ0 Γ) (presWt Γ pres x) :=
-  (pres x x.2).choose_spec.choose_spec.choose
+  (pres x x.property).choose_spec.choose_spec.choose
 
 omit hTΓ in
 private theorem presDen_ne_zero (x : CF Γ) : presDen Γ pres x ≠ 0 :=
-  (pres x x.2).choose_spec.choose_spec.choose_spec.1
+  (pres x x.property).choose_spec.choose_spec.choose_spec.1
 
 omit hTΓ in
 private theorem pres_eq (x : CF Γ) :
     (x : LaurentSeries ℂ) * Lq 1 ⇑(presDen Γ pres x) = Lq 1 ⇑(presNum Γ pres x) :=
-  (pres x x.2).choose_spec.choose_spec.choose_spec.2
+  (pres x x.property).choose_spec.choose_spec.choose_spec.2
 
 private def Φσfun (x : CF Γ) : LaurentSeries ℂ :=
   cuspRatio σ N (presNum Γ pres x) (presDen Γ pres x)
@@ -1174,7 +1174,7 @@ private theorem realizeOf_smul_eventuallyEq {x : S3c.CF Γ} {k : ℤ} {g h : Mod
 private theorem leading_term {x : S3c.CF Γ} (hx : x ≠ 0) :
     ∃ L : ℂ, L ≠ 0 ∧ Tendsto (fun τ : ℍ => realizeOf Γ (x : LaurentSeries ℂ) (σ • τ) *
         Periodic.qParam (S3CuspLimit.wd Γ : ℝ) (τ : ℂ) ^ (-(Φ Γ σ x).order)) atImInfty (𝓝 L) := by
-  obtain ⟨k, g, h, hh, hxgh⟩ := S3glue.presN Γ (x : LaurentSeries ℂ) x.2
+  obtain ⟨k, g, h, hh, hxgh⟩ := S3glue.presN Γ (x : LaurentSeries ℂ) x.property
   have hg : g ≠ 0 := by
     intro hc; apply hx; apply Subtype.ext
     have h1 : (x : LaurentSeries ℂ) * S3c.Lq 1 ⇑h = 0 := by
@@ -1198,7 +1198,7 @@ private theorem mem_P_iff_tendsto {x : S3c.CF Γ} (hx : x ≠ 0) :
     x ∈ (P Γ σ).toValuationSubring ↔
       ∃ L : ℂ, Tendsto (fun τ : ℍ => realizeOf Γ (x : LaurentSeries ℂ) (σ • τ)) atImInfty (𝓝 L)
         := by
-  obtain ⟨k, g, h, hh, hxgh⟩ := S3glue.presN Γ (x : LaurentSeries ℂ) x.2
+  obtain ⟨k, g, h, hh, hxgh⟩ := S3glue.presN Γ (x : LaurentSeries ℂ) x.property
   have hg : g ≠ 0 := by
     intro hc; apply hx; apply Subtype.ext
     have h1 : (x : LaurentSeries ℂ) * S3c.Lq 1 ⇑h = 0 := by

@@ -895,7 +895,7 @@ local notation "FFq" => laurentBaseChange (AlgebraicClosure ℚ) (qExpFunctionFi
 theorem exists_kappa_of_mem (hΓ : CongruenceSubgroup.Gamma M ≤ Γ) (hT : ModularGroup.T ∈ Γ)
     [Γ.FiniteIndex] (u : FFq) :
     ∃ κ : K, κ ∈ fixedSub M K Γ ∧ E M K κ = iotaM M ι (u : LaurentSeries ℚ̄) :=
-  Subfield.mem_map.mp (laurentBaseChange_le M K ι hΓ hT u.2)
+  Subfield.mem_map.mp (laurentBaseChange_le M K ι hΓ hT u.property)
 
 def Phi (hΓ : CongruenceSubgroup.Gamma M ≤ Γ) (hT : ModularGroup.T ∈ Γ) [Γ.FiniteIndex] :
     FFq →+* K where

@@ -179,7 +179,8 @@ theorem solution (N : ℕ) [NeZero N] (k : ℕ) (hk : 4 ≤ k) (hke : Even k) :
           LaurentSeries (AlgebraicClosure ℚ)) *
           ModularCurve.thetaL ℂ (ModularCurve.coeffEmb ℂ ModularCurve.jq) ^ m := by
     intro i
-    obtain ⟨h₁, h₂⟩ := hint ((b i : ↥(riemannRochSpace D)) : ↥(modularFunctionFieldBar N)) (b i).2
+    obtain ⟨h₁, h₂⟩ := hint ((b i : ↥(riemannRochSpace D)) : ↥(modularFunctionFieldBar N))
+        (b i).property
     exact ModularCurve.exists_cuspForm_qExpansion_eq_coeffMap_mul_thetaL_pow_of_isIntegral N m hm ι₀
       _ h₁ h₂
   choose f hf using hex

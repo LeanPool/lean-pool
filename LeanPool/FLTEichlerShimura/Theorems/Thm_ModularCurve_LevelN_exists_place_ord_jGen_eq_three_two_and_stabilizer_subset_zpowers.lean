@@ -215,7 +215,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg' {f : F} (hf : f �
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
   rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
     zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem (π : v.toValuationSubring).property _)
 
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg'"
 private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg' {f : F} (hf : f ≠ 0) :
@@ -272,7 +272,7 @@ theorem ent_eq (i j : Fin 2) : ent γ i j = ((γ i j : ℤ) : ℂ) := by
   simp [ent]
 
 theorem det_ent : ent γ 0 0 * ent γ 1 1 - ent γ 0 1 * ent γ 1 0 = 1 := by
-  have h := γ.2
+  have h := γ.property
   rw [Matrix.det_fin_two] at h
   have h' := congrArg (fun n : ℤ => (n : ℂ)) h
   simp only [Int.cast_sub, Int.cast_mul, Int.cast_one] at h'
@@ -575,7 +575,7 @@ theorem jsub_mem (c : ℂ) : (fun τ : ℍ => LevelN.jAnalytic τ - c) ∈ Level
     funext τ
     simp [LevelN.coe_jGen, Algebra.algebraMap_eq_smul_one]
   rw [this]
-  exact (LevelN.jGen M - algebraMap ℂ (LevelN.ring M) c).2
+  exact (LevelN.jGen M - algebraMap ℂ (LevelN.ring M) c).property
 
 omit [IsFractionRing (↥(ring M)) K] in
 omit [NeZero M] in
@@ -659,12 +659,12 @@ theorem isIntegral_of_apply_eq (t : K) (hfin : FiniteDimensional ℂ⟮t⟯ K) (
   refine ⟨p.map (algebraMap ℂ⟮t⟯ K), hp.map _, ?_⟩
   rw [Polynomial.eval₂_map]
   have hcomp : ψ.toRingHom.comp (algebraMap ℂ⟮t⟯ K) = algebraMap ℂ⟮t⟯ K :=
-    RingHom.ext fun z => apply_eq_self_of_mem_adjoin K t ψ ht z z.2
+    RingHom.ext fun z => apply_eq_self_of_mem_adjoin K t ψ ht z z.property
   rw [hcomp]
   exact hpy
 
 def liftGal (t : K) (φ : K ≃ₐ[ℂ] K) (hφ : ∀ z ∈ ℂ⟮t⟯, φ z = z) : K ≃ₐ[ℂ⟮t⟯] K :=
-  .ofCommutes φ.toRingEquiv fun z => hφ z z.2
+  .ofCommutes φ.toRingEquiv fun z => hφ z z.property
 
 theorem restrictScalars_liftGal (t : K) (φ : K ≃ₐ[ℂ] K) (hφ : ∀ z ∈ ℂ⟮t⟯, φ z = z) :
     (liftGal K t φ hφ).restrictScalars ℂ = φ := AlgEquiv.ext fun _ => rfl
@@ -741,7 +741,7 @@ theorem core
       rw [show b = 0 from Subtype.ext h0, map_zero]
     exact ModularCurve.LevelN.PlaceTransport.ord_smul_place_eq_of_smul_eq M K hst (σhom γ₀) γ₀ (hσ
       γ₀) τ₀ hγ₀ W e he
-      hW b b.2 hb'
+      hW b b.property hb'
   have hg₀D : g₀ ∈ decomp K (jK M K) W := by
     rw [mem_decomp, restrictScalars_liftGal, ofAlgAut_smul, hfixW]
   have hordg₀ : orderOf g₀ = p := by

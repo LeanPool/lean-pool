@@ -349,7 +349,7 @@ theorem map_P4 : P4.map (Int.castRingHom ℂ) = qExpansion 1 (E₄ : ℍ → ℂ
   split_ifs with h
   · simp
   · rw [show _root_.bernoulli 4 = -1 / 30 by
-      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]]
+      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]; norm_num]
     push_cast
     ring
 
