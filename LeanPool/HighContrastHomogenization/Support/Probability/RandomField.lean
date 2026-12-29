@@ -100,7 +100,7 @@ bounded observation sets.  This deliberately excludes unbounded regions such as
 `Set.univ`; including `LocalSigma Set.univ` would make the ambient coefficient
 space discrete and would rule out genuine infinite-product random fields. -/
 abbrev boundedLocalCoeffFieldMeasurableSpace (d : ℕ) : MeasurableSpace (CoeffField d) :=
-  ⨆ U : {U : Set (Vec d) // Bornology.IsBounded U}, LocalSigma U.1
+  ⨆ U : {U : Set (Vec d) // Bornology.IsBounded U}, LocalSigma U.val
 
 /-- The ambient σ-algebra on coefficient fields: the pointwise σ-algebra joined
 with bounded local coefficient-field information.  This keeps every coordinate
@@ -125,7 +125,7 @@ theorem localSigma_le_coeffField_of_isBounded {d : ℕ} {U : Set (Vec d)}
     LocalSigma U ≤ instMeasurableSpaceCoeffField d :=
   le_trans
     (le_iSup (fun U : {U : Set (Vec d) // Bornology.IsBounded U} =>
-      LocalSigma U.1) ⟨U, hU⟩)
+      LocalSigma U.val) ⟨U, hU⟩)
     le_sup_right
 
 /-- Coordinate evaluation is ambient-measurable (it factors through the pointwise
@@ -147,7 +147,7 @@ theorem measurable_coeffField_to_ambient {d : ℕ} {f : CoeffField d → CoeffFi
       ≤ instMeasurableSpaceCoeffField d
   rw [MeasurableSpace.comap_sup, boundedLocalCoeffFieldMeasurableSpace,
     MeasurableSpace.comap_iSup]
-  exact sup_le hpt.comap_le (iSup_le fun U => (hloc U.1 U.2).comap_le)
+  exact sup_le hpt.comap_le (iSup_le fun U => (hloc U.val U.property).comap_le)
 
 /-- A map from an arbitrary measurable space into coefficient fields is
 ambient-measurable if it is pointwise-measurable and measurable into every
@@ -163,7 +163,7 @@ theorem measurable_to_coeffField_ambient {α : Type*} [mα : MeasurableSpace α]
       ≤ mα
   rw [MeasurableSpace.comap_sup, boundedLocalCoeffFieldMeasurableSpace,
     MeasurableSpace.comap_iSup]
-  exact sup_le hpt.comap_le (iSup_le fun U => (hloc U.1 U.2).comap_le)
+  exact sup_le hpt.comap_le (iSup_le fun U => (hloc U.val U.property).comap_le)
 
 theorem localTestObservable_eq_localFiniteTestObservable {d : ℕ}
     (e e' : Vec d) (φ : Vec d → ℝ) :

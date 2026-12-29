@@ -138,7 +138,7 @@ noncomputable def smoothNegativeSobolevSeminorm (p : ENNReal) (hp_one : 1 < p)
     (hp_top : p ≠ ∞) (f : Vec d → ℝ)
     (hf : MeasureTheory.MemLp f (ENNReal.conjExponent p) (domain hU hne).normalizedVolume) : ℝ≥0∞ :=
   ⨆ φ : {φ : SmoothTestFunction hU // SmoothTestAdmissible hU hne p hp_one hp_top φ},
-    ENNReal.ofReal (smoothPairing hU hne p hp_one f hf φ.1)
+    ENNReal.ofReal (smoothPairing hU hne p hp_one f hf φ.val)
 
 /-- The signed Chapter 1 mean-zero negative Sobolev seminorm. -/
 @[expose]
@@ -147,7 +147,7 @@ noncomputable def meanZeroNegativeSobolevSeminorm (p : ENNReal) (hp_one : 1 < p)
     (hf : MeasureTheory.MemLp f (ENNReal.conjExponent p) (domain hU hne).normalizedVolume) : ℝ≥0∞ :=
   ⨆ φ : {φ : MeanZeroW1pTestFunction hU hne p //
       MeanZeroTestAdmissible hU hne p hp_one hp_top φ},
-    ENNReal.ofReal (meanZeroPairing hU hne p hp_one f hf φ.1)
+    ENNReal.ofReal (meanZeroPairing hU hne p hp_one f hf φ.val)
 
 /-- The absolute-pairing form of the zero-boundary seminorm. -/
 @[expose]
@@ -155,7 +155,7 @@ noncomputable def smoothNegativeSobolevAbsSeminorm (p : ENNReal) (hp_one : 1 < p
     (hp_top : p ≠ ∞) (f : Vec d → ℝ)
     (hf : MeasureTheory.MemLp f (ENNReal.conjExponent p) (domain hU hne).normalizedVolume) : ℝ≥0∞ :=
   ⨆ φ : {φ : SmoothTestFunction hU // SmoothTestAdmissible hU hne p hp_one hp_top φ},
-    ENNReal.ofReal |smoothPairing hU hne p hp_one f hf φ.1|
+    ENNReal.ofReal |smoothPairing hU hne p hp_one f hf φ.val|
 
 /-- The absolute-pairing form of the mean-zero seminorm. -/
 @[expose]
@@ -164,7 +164,7 @@ noncomputable def meanZeroNegativeSobolevAbsSeminorm (p : ENNReal) (hp_one : 1 <
     (hf : MeasureTheory.MemLp f (ENNReal.conjExponent p) (domain hU hne).normalizedVolume) : ℝ≥0∞ :=
   ⨆ φ : {φ : MeanZeroW1pTestFunction hU hne p //
       MeanZeroTestAdmissible hU hne p hp_one hp_top φ},
-    ENNReal.ofReal |meanZeroPairing hU hne p hp_one f hf φ.1|
+    ENNReal.ofReal |meanZeroPairing hU hne p hp_one f hf φ.val|
 
 /-! ## Transparent characterizations -/
 
@@ -174,7 +174,7 @@ theorem smoothNegativeSobolevSeminorm_eq_iSup (p : ENNReal) (hp_one : 1 < p)
     (hf : MeasureTheory.MemLp f (ENNReal.conjExponent p) (domain hU hne).normalizedVolume) :
     smoothNegativeSobolevSeminorm hU hne p hp_one hp_top f hf =
       ⨆ φ : {φ : SmoothTestFunction hU // SmoothTestAdmissible hU hne p hp_one hp_top φ},
-        ENNReal.ofReal (smoothPairing hU hne p hp_one f hf φ.1) :=
+        ENNReal.ofReal (smoothPairing hU hne p hp_one f hf φ.val) :=
   rfl
 
 omit [NeZero d] in
@@ -184,7 +184,7 @@ theorem meanZeroNegativeSobolevSeminorm_eq_iSup (p : ENNReal) (hp_one : 1 < p)
     meanZeroNegativeSobolevSeminorm hU hne p hp_one hp_top f hf =
       ⨆ φ : {φ : MeanZeroW1pTestFunction hU hne p //
           MeanZeroTestAdmissible hU hne p hp_one hp_top φ},
-        ENNReal.ofReal (meanZeroPairing hU hne p hp_one f hf φ.1) :=
+        ENNReal.ofReal (meanZeroPairing hU hne p hp_one f hf φ.val) :=
   rfl
 
 omit [NeZero d] in
@@ -193,7 +193,7 @@ theorem smoothNegativeSobolevAbsSeminorm_eq_iSup (p : ENNReal) (hp_one : 1 < p)
     (hf : MeasureTheory.MemLp f (ENNReal.conjExponent p) (domain hU hne).normalizedVolume) :
     smoothNegativeSobolevAbsSeminorm hU hne p hp_one hp_top f hf =
       ⨆ φ : {φ : SmoothTestFunction hU // SmoothTestAdmissible hU hne p hp_one hp_top φ},
-        ENNReal.ofReal |smoothPairing hU hne p hp_one f hf φ.1| :=
+        ENNReal.ofReal |smoothPairing hU hne p hp_one f hf φ.val| :=
   rfl
 
 omit [NeZero d] in
@@ -203,7 +203,7 @@ theorem meanZeroNegativeSobolevAbsSeminorm_eq_iSup (p : ENNReal) (hp_one : 1 < p
     meanZeroNegativeSobolevAbsSeminorm hU hne p hp_one hp_top f hf =
       ⨆ φ : {φ : MeanZeroW1pTestFunction hU hne p //
           MeanZeroTestAdmissible hU hne p hp_one hp_top φ},
-        ENNReal.ofReal |meanZeroPairing hU hne p hp_one f hf φ.1| :=
+        ENNReal.ofReal |meanZeroPairing hU hne p hp_one f hf φ.val| :=
   rfl
 
 /-! ## Test-class symmetry -/
@@ -395,7 +395,7 @@ public noncomputable def smoothAdmissibleNeg (p : ENNReal) (hp_one : 1 < p)
     (hp_top : p ≠ ∞)
     (φ : {φ : SmoothTestFunction hU // SmoothTestAdmissible hU hne p hp_one hp_top φ}) :
     {φ : SmoothTestFunction hU // SmoothTestAdmissible hU hne p hp_one hp_top φ} :=
-  ⟨-φ.1, smoothTestAdmissible_neg hU hne p hp_one hp_top φ.2⟩
+  ⟨-φ.val, smoothTestAdmissible_neg hU hne p hp_one hp_top φ.property⟩
 
 /-- Negation of an admissible mean-zero `W^{1,p}` test, retaining its zero mean and test
 admissibility. -/
@@ -406,7 +406,7 @@ public noncomputable def meanZeroAdmissibleNeg (p : ENNReal) (hp_one : 1 < p)
       MeanZeroTestAdmissible hU hne p hp_one hp_top φ}) :
     {φ : MeanZeroW1pTestFunction hU hne p //
       MeanZeroTestAdmissible hU hne p hp_one hp_top φ} :=
-  ⟨φ.1.neg, meanZeroTestAdmissible_neg hU hne p hp_one hp_top φ.2⟩
+  ⟨φ.val.neg, meanZeroTestAdmissible_neg hU hne p hp_one hp_top φ.property⟩
 
 private theorem iSup_ofReal_eq_iSup_ofReal_abs {α : Type*} (q : α → ℝ)
     (neg : α → α) (hneg : ∀ a, q (neg a) = -q a) :
@@ -430,12 +430,12 @@ theorem smoothNegativeSobolevSeminorm_eq_abs (p : ENNReal) (hp_one : 1 < p)
       smoothNegativeSobolevAbsSeminorm hU hne p hp_one hp_top f hf := by
   exact iSup_ofReal_eq_iSup_ofReal_abs
     (fun φ : {φ : SmoothTestFunction hU // SmoothTestAdmissible hU hne p hp_one hp_top φ} =>
-      smoothPairing hU hne p hp_one f hf φ.1)
+      smoothPairing hU hne p hp_one f hf φ.val)
     (smoothAdmissibleNeg hU hne p hp_one hp_top)
     (fun φ => by
-      change smoothPairing hU hne p hp_one f hf (-φ.1) =
-        -smoothPairing hU hne p hp_one f hf φ.1
-      exact smoothPairing_neg hU hne p hp_one f hf φ.1)
+      change smoothPairing hU hne p hp_one f hf (-φ.val) =
+        -smoothPairing hU hne p hp_one f hf φ.val
+      exact smoothPairing_neg hU hne p hp_one f hf φ.val)
 
 omit [NeZero d] in
 theorem meanZeroNegativeSobolevSeminorm_eq_abs (p : ENNReal) (hp_one : 1 < p)
@@ -446,12 +446,12 @@ theorem meanZeroNegativeSobolevSeminorm_eq_abs (p : ENNReal) (hp_one : 1 < p)
   exact iSup_ofReal_eq_iSup_ofReal_abs
     (fun φ : {φ : MeanZeroW1pTestFunction hU hne p //
       MeanZeroTestAdmissible hU hne p hp_one hp_top φ} =>
-      meanZeroPairing hU hne p hp_one f hf φ.1)
+      meanZeroPairing hU hne p hp_one f hf φ.val)
     (meanZeroAdmissibleNeg hU hne p hp_one hp_top)
     (fun φ => by
-      change meanZeroPairing hU hne p hp_one f hf φ.1.neg =
-        -meanZeroPairing hU hne p hp_one f hf φ.1
-      exact meanZeroPairing_neg hU hne p hp_one f hf φ.1)
+      change meanZeroPairing hU hne p hp_one f hf φ.val.neg =
+        -meanZeroPairing hU hne p hp_one f hf φ.val
+      exact meanZeroPairing_neg hU hne p hp_one f hf φ.val)
 
 /-! ## Almost-everywhere invariance -/
 
@@ -502,7 +502,7 @@ theorem smoothNegativeSobolevSeminorm_congr_ae (p : ENNReal) (hp_one : 1 < p)
   unfold smoothNegativeSobolevSeminorm
   apply iSup_congr
   intro φ
-  rw [smoothPairing_congr_ae hU hne p hp_one f f' hf hf' hff' φ.1]
+  rw [smoothPairing_congr_ae hU hne p hp_one f f' hf hf' hff' φ.val]
 
 omit [NeZero d] in
 theorem meanZeroNegativeSobolevSeminorm_congr_ae (p : ENNReal) (hp_one : 1 < p)
@@ -515,7 +515,7 @@ theorem meanZeroNegativeSobolevSeminorm_congr_ae (p : ENNReal) (hp_one : 1 < p)
   unfold meanZeroNegativeSobolevSeminorm
   apply iSup_congr
   intro φ
-  rw [meanZeroPairing_congr_ae hU hne p hp_one f f' hf hf' hff' φ.1]
+  rw [meanZeroPairing_congr_ae hU hne p hp_one f f' hf hf' hff' φ.val]
 
 /-! ## The distinct `p = 2` aliases -/
 

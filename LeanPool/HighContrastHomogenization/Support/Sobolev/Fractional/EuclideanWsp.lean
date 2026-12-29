@@ -40,7 +40,7 @@ noncomputable def cubeEuclideanWspKernel {d : ℕ} (s : FractionalOrder)
     Vec d × Vec d → HilbertVec d :=
   fun z =>
     (euclideanDist z.1 z.2 ^
-      (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+      (-(s.val + (d : ℝ) / p.exponent.toReal))) •
         HilbertVec.ofVec (F z.1 - F z.2)
 
 @[simp] theorem cubeEuclideanWspKernel_apply {d : ℕ}
@@ -48,7 +48,7 @@ noncomputable def cubeEuclideanWspKernel {d : ℕ} (s : FractionalOrder)
     (z : Vec d × Vec d) :
     cubeEuclideanWspKernel s p F z =
       (euclideanDist z.1 z.2 ^
-        (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+        (-(s.val + (d : ℝ) / p.exponent.toReal))) •
           HilbertVec.ofVec (F z.1 - F z.2) := rfl
 
 theorem norm_cubeEuclideanWspKernel {d : ℕ}
@@ -56,7 +56,7 @@ theorem norm_cubeEuclideanWspKernel {d : ℕ}
     (z : Vec d × Vec d) :
     ‖cubeEuclideanWspKernel s p F z‖ =
       (euclideanDist z.1 z.2 ^
-        (-(s.1 + (d : ℝ) / p.exponent.toReal))) *
+        (-(s.val + (d : ℝ) / p.exponent.toReal))) *
           euclideanNorm (F z.1 - F z.2) := by
   rw [cubeEuclideanWspKernel_apply, norm_smul, Real.norm_eq_abs,
     abs_of_nonneg (Real.rpow_nonneg (euclideanDist_nonneg _ _) _),
@@ -152,7 +152,7 @@ noncomputable def cubeEuclideanWspScalePowerWeight {d : ℕ}
     (Q : TriadicCube d) (s : FractionalOrder)
     (p : FiniteLpExponent) : ℝ≥0∞ :=
   (ENNReal.ofReal (cubeScaleFactor Q)) ^
-    (-s.1 * p.exponent.toReal)
+    (-s.val * p.exponent.toReal)
 
 theorem cubeEuclideanWspScalePowerWeight_lt_top {d : ℕ}
     (Q : TriadicCube d) (s : FractionalOrder)
