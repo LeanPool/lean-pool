@@ -17,8 +17,21 @@ classification:
   - 11G05
   - 11G40
 sources:
-- title: On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q
+- title: "On the Modularity of Elliptic Curves over Q: Wild 3-Adic Exercises"
+  authors:
+  - Christophe Breuil
+  - Brian Conrad
+  - Fred Diamond
+  - Richard Taylor
   relationship: formalizes
+  id: https://math.stanford.edu/~conrad/papers/tswfinal.pdf
+  note: >-
+    Theorem A is the classical modularity theorem. The pinned Lean development
+    states an analytic variant at some level, with the continuation and
+    functional equation as a corollary.
+- title: On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q
+  relationship: background
+  note: The preprint concerns the equality of analytic rank and algebraic rank.
   id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
 related_formalizations:
 - name: openai/math

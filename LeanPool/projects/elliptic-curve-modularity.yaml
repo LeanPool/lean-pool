@@ -12,9 +12,20 @@ entry_module: LeanPool.EllipticCurveModularity
 authors:
 - OpenAI
 source:
-  title: On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q
+  title: "On the Modularity of Elliptic Curves over Q: Wild 3-Adic Exercises"
+  authors:
+  - Christophe Breuil
+  - Brian Conrad
+  - Fred Diamond
+  - Richard Taylor
   url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/LT/Coda.lean
-  paper_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
+  paper_url: https://math.stanford.edu/~conrad/papers/tswfinal.pdf
+  mathematical_source: >-
+    Theorem A is the classical modularity theorem. The pinned OpenAI Lean
+    development proves the analytic variant with a cusp form of some level and
+    derives the continuation and functional equation. OpenAI's preprint
+    On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q
+    supplies background on the rank question.
   github_repo: openai/math
   commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
 license: Apache-2.0
