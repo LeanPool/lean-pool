@@ -1,0 +1,70 @@
+slug: odd-zeta-values
+title: Odd zeta values and the Hoffman basis
+summary: >-
+  Proves joint algebraic independence of π and the odd Riemann zeta values
+  from ζ(3) onward over the algebraic numbers. Multiple zeta values indexed by
+  words in 2 and 3 give bases over the rationals and over the algebraic
+  numbers, both across all weights and at each fixed weight. The weighted
+  dimensions satisfy Zagier's recurrence.
+branch: analytic number theory
+entry_module: LeanPool.OddZetaValues
+authors:
+- OpenAI
+source:
+  title: Algebraic independence of odd zeta values
+  url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md
+  paper_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf
+  github_repo: openai/math
+  commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
+  announcement_url: https://github.com/openai/math/pull/8
+  announcement_date: '2026-12-12T17:28:30Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: OpenAI attributes the Lean proofs in the release to its models. The individual zeta-value and Zagier statements credit the Formal Conjectures Authors.
+main_declarations:
+- OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta
+- OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat
+- OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_alg
+- OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_seven
+- OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_nine
+- OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_eleven
+- OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_odd
+- OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.transcendental_three
+- OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture
+main_results:
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta
+  informal: The family comprising π and ζ(2n + 3) for all natural numbers n is algebraically independent over the algebraic numbers.
+  source_ref: lean/ComparatorChallenges/HoffmanBasis.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat
+  informal: Words in 2 and 3 index a rational basis for the multiple-zeta algebra and for each weight separately.
+  source_ref: lean/ComparatorChallenges/HoffmanBasis.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_alg
+  informal: Words in 2 and 3 give the same basis over the algebraic numbers, both across weights and at each weight.
+  source_ref: lean/ComparatorChallenges/HoffmanBasis.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_seven
+  informal: The value ζ(7) is an irrational real number.
+  source_ref: lean/ComparatorChallenges/RiemannZetaValues.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_nine
+  informal: The value ζ(9) is an irrational real number.
+  source_ref: lean/ComparatorChallenges/RiemannZetaValues.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_eleven
+  informal: The value ζ(11) is an irrational real number.
+  source_ref: lean/ComparatorChallenges/RiemannZetaValues.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_odd
+  informal: Every odd zeta value from ζ(3) onward is an irrational real number.
+  source_ref: lean/ComparatorChallenges/RiemannZetaValues.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.transcendental_three
+  informal: Apéry's constant ζ(3) is transcendental over the rationals.
+  source_ref: lean/ComparatorChallenges/RiemannZetaValues.lean
+- declaration: OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture
+  informal: The dimension of the rational span of weight-n multiple zeta values is Zagier's number dₙ, defined by d₀ = 1, d₁ = 0, d₂ = 1 and dₙ₊₃ = dₙ₊₁ + dₙ.
+  source_ref: lean/ComparatorChallenges/ZagierMZV.lean
+tags:
+- algebraic-independence
+- multiple-zeta-values
+- transcendence
+- riemann-zeta-function
+msc:
+- 11M32
+- 11J81
