@@ -115,15 +115,15 @@ private theorem measurable_inverseOn_patch {k : ℕ}
   let A : Set D := Subtype.val ⁻¹' O
   have hm : MeasurableSet A := measurable_subtypeVal (patch_measurable hO)
   apply measurable_of_restrict_of_restrict_compl hm
-  · have hc : Continuous fun x : A => Ψ.symm (x.1 : Fin (k + 1) → ℝ) :=
+  · have hc : Continuous fun x : A => Ψ.symm (x.val : Fin (k + 1) → ℝ) :=
       Ψ.continuousOn_symm.comp_continuous (continuous_subtypeVal.comp continuous_subtypeVal)
-        fun x => (hO.2.1 x.2).1
+        fun x => (hO.2.1 x.property).1
     convert hc.measurable using 1
     funext x
-    exact ite_eq_left x.2
+    exact ite_eq_left x.property
   · convert (measurable_const : Measurable fun _ : (Aᶜ : Set D) => (0 : Fin (k + 1) → ℝ)) using 1
     funext x
-    exact ite_eq_right x.2
+    exact ite_eq_right x.property
 
 private theorem fold_null_of_preimages {k : ℕ}
     {Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)}
@@ -255,8 +255,8 @@ private theorem approximation_bound {n : ℕ} {Ω D : TopologicalSpace.Opens (Fi
     change (fun x => WithLp.ofLp ((u.grad - w.grad) x)) =ᵐ[_] _
     filter_upwards [Lp.coeFn_sub u.grad w.grad, hG] with x hx hx'
     simp only [Pi.sub_apply, hx, WithLp.ofLp_sub, hx']
-  have h1 : ‖(u - w).value‖ ≤ ‖u - w‖ := WithLp.norm_fst_le (x := (u - w).1)
-  have h2 : ‖(u - w).grad‖ ≤ ‖u - w‖ := WithLp.norm_snd_le (x := (u - w).1)
+  have h1 : ‖(u - w).value‖ ≤ ‖u - w‖ := WithLp.norm_fst_le (x := (u - w).val)
+  have h2 : ‖(u - w).grad‖ ≤ ‖u - w‖ := WithLp.norm_snd_le (x := (u - w).val)
   have h3 := eLpNorm_le_mul_eLpNorm_of_ae_le_mul
     (f := fun x => WithLp.ofLp ((u - w).grad x)) (g := ⇑(u - w).grad) (c := (1 : ℝ))
     ((memSobolev_of_sobolevSpace (u - w)).2.1.aestronglyMeasurable)

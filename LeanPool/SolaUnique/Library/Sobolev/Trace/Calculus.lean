@@ -371,7 +371,7 @@ theorem DT4_stek_close {K : ℝ≥0} {F : ℝ → ℝ} (hF : LipschitzWith K F) 
     have h' : |t - x| ≤ ε := by
       rw [abs_of_nonneg (by linarith [ht.1])]
       linarith [ht.2]
-    exact h.trans (mul_le_mul_of_nonneg_left h' K.property)
+    exact h.trans (mul_le_mul_of_nonneg_left h' K.val_nonneg)
   rw [Real.norm_eq_abs, add_sub_cancel_left, abs_of_pos hε] at hb
   rw [e, abs_mul, abs_inv, abs_of_pos hε, inv_mul_le_iff₀ hε]
   linarith

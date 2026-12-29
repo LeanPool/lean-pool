@@ -102,7 +102,7 @@ theorem lemSeparation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
                   (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) *
                     (separationSign i * fHat j x))
                 atTop
-                (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩
+                (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩
                   ∂(lamHat i : Measure ↥(P.carrier Ω))))) ∧
             IsStrictlyConvergent P Ω hΩb (fun j => dens (fHat j)) lamD) := by
   classical

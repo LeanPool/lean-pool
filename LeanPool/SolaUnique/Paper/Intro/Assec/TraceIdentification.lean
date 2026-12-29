@@ -65,7 +65,7 @@ theorem assec.trace_identification {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n
   have hnorm := norm_traceClass hn Ω hΩb hΩL p (by linarith : 1 < p) (e.symm g)
   rw [hlifts] at hnorm
   obtain ⟨G, hG⟩ := g.property
-  exact (hnorm.csInf_eq ⟨‖G‖, G, hG, rfl⟩).symm
+  exact (hnorm.sInf_eq ⟨‖G‖, G, hG, rfl⟩).symm
 
 end PLaplace.Paper
 

@@ -47,8 +47,9 @@ private theorem memLp_mollifyAtLevel {n : ℕ} {p : ℝ} (hp : 1 ≤ p)
     {f : (Fin n → ℝ) → ℝ} (hf : MemLp f (ENNReal.ofReal p) volume) (j : ℕ) :
     MemLp (mollifyAtLevel j f) (ENNReal.ofReal p) volume := by
   have hp' := ENNReal.one_le_ofReal.2 hp
-  exact (eLpNorm_mollify_le hp' ENNReal.ofReal_ne_top (mollifierBumpAtLevel n j)
-    hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
+  exact (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp')).2 <|
+    (eLpNorm_mollify_le hp' ENNReal.ofReal_ne_top (mollifierBumpAtLevel n j)
+      hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
 
 /-- Mollification of any representative of a whole-space Sobolev element gives smooth graph
 elements converging in the whole-space graph norm. -/

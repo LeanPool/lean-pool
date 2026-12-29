@@ -142,7 +142,7 @@ theorem DE1_zeroTrace_lower {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
       WithLp.toLp (ENNReal.ofReal s) ((hvm w).toLp _, (hgm w).toLp _) ∈ sobolevSubmodule Ω s := by
     intro w
     change HasWeakGradient Ω _ _
-    refine hasWeakGradient_congr_ae w.2 ?_ ?_
+    refine hasWeakGradient_congr_ae w.property ?_ ?_
     · exact (MemLp.coeFn_toLp (hvm w)).symm
     · filter_upwards [MemLp.coeFn_toLp (hgm w)] with x hx
       funext i
