@@ -3219,8 +3219,7 @@ private theorem l2Curry_mem {ι : Type u} {κ : Type v}
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private theorem l2Uncurry_mem {ι : Type u} {κ : Type v}
     (ξ : lp (fun _ : ι => GroupL2 κ) 2) :
-    (fun p : ι × κ => ξ p.1 p.2) ∈ GroupL2 (ι × κ) := by
-  change Memℓp (fun p : ι × κ => ξ p.1 p.2) 2
+    Memℓp (fun p : ι × κ => ξ p.1 p.2) 2 := by
   rw [memℓp_gen_iff (by norm_num : 0 < (2 : ℝ≥0∞).toReal)]
   apply (summable_prod_of_nonneg (fun _ => by positivity)).2
   constructor

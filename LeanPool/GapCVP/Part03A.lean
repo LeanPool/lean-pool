@@ -254,14 +254,14 @@ private theorem paddedAcceptanceValidTrace_window
       (paddedAcceptancePhaseSpecification bound machine x) trace)
     (window : Window (rowWidth bound machine x)) :
     PaddedAcceptancePhaseAllowed machine
-      (decodeCorrectedPhaseRow machine (trace window.1.1)
+      (decodeCorrectedPhaseRow machine (trace window.val.1)
           (leftPosition window),
-        decodeCorrectedPhaseRow machine (trace window.1.1)
-          window.1.2,
-        decodeCorrectedPhaseRow machine (trace window.1.1)
+        decodeCorrectedPhaseRow machine (trace window.val.1)
+          window.val.2,
+        decodeCorrectedPhaseRow machine (trace window.val.1)
           (rightPosition window),
         decodeCorrectedPhaseRow machine
-          (trace (nextTime window)) window.1.2) := by
+          (trace (nextTime window)) window.val.2) := by
   have htrace' := htrace
   simp only [ValidTrace, decide_eq_true_eq] at htrace'
   apply (paddedAcceptancePhaseAllowed_iff machine _).mp
@@ -1059,32 +1059,32 @@ private theorem paddedAcceptedExecutionTrace_valid
         ((completePhaseSymbolEquiv machine.tm).symm
             (paddedAcceptedExecutionTrace
               bound machine execution supported hint
-              window.1.1 (leftPosition window)),
+              window.val.1 (leftPosition window)),
           (completePhaseSymbolEquiv machine.tm).symm
             (paddedAcceptedExecutionTrace
               bound machine execution supported hint
-              window.1.1 window.1.2),
+              window.val.1 window.val.2),
           (completePhaseSymbolEquiv machine.tm).symm
             (paddedAcceptedExecutionTrace
               bound machine execution supported hint
-              window.1.1 (rightPosition window)),
+              window.val.1 (rightPosition window)),
           (completePhaseSymbolEquiv machine.tm).symm
             (paddedAcceptedExecutionTrace
               bound machine execution supported hint
-              (nextTime window) window.1.2)) = true
+              (nextTime window) window.val.2)) = true
     simp only [paddedAcceptedExecutionTrace,
       Equiv.symm_apply_apply]
     apply (paddedAcceptancePhaseAllowed_iff machine _).mpr
     let time : Fin (rowWidth bound machine x) :=
-      ⟨window.1.1.val, by
-        have htime := window.2
+      ⟨window.val.1.val, by
+        have htime := window.property
         change
-          window.1.1.val + 1 < rowWidth bound machine x + 1
+          window.val.1.val + 1 < rowWidth bound machine x + 1
           at htime
         omega⟩
     exact paddedAcceptedExecutionNaturalRow_allWindows
       bound machine execution supported hint hwindows
-      time window.1.2
+      time window.val.2
 
 private theorem acceptedExecution_paddedAcceptance_validTrace
     (bound : Polynomial ℕ)

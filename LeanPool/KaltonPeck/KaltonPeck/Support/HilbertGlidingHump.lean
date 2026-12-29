@@ -188,7 +188,7 @@ private lemma exists_finiteApproxBlock
   have hvNonempty : Set.Nonempty {k | v k ≠ 0} := by
     by_contra hempty
     have hvZero : v = 0 := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       by_contra hvk
       exact hempty ⟨k, hvk⟩
@@ -464,7 +464,7 @@ private theorem exists_weakNullBlockStep
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty] at h
     have hvzero : v = 0 := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       by_contra hvk
       have hk : k ∈ {k | v k ≠ 0} := hvk

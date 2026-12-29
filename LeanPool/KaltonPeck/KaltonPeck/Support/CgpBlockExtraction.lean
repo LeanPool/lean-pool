@@ -291,7 +291,7 @@ private lemma exists_finiteBlock
   have hv_nonempty : Set.Nonempty {k | v k ≠ 0} := by
     by_contra hempty
     have hvzero : v = 0 := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       by_contra hvk
       exact hempty ⟨k, hvk⟩

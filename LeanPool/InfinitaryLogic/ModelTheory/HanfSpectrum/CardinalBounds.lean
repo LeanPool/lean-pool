@@ -111,7 +111,8 @@ theorem mk_le_two_power_of_injective_set {X Y : Type u} {f : X → Set Y}
 /-- The successor-cofinal supremum at `ω₁`: `⨆_{α<ω₁} ℶ_{α+1} = ℶ_{ω₁}` — the ladder's
 endpoint. -/
 theorem iSup_beth_add_one_omega1 :
-    ⨆ α : Set.Iio (Ordinal.omega 1), Cardinal.beth (α.val + 1) = Cardinal.beth (Ordinal.omega 1) := by
+    ⨆ α : Set.Iio (Ordinal.omega 1), Cardinal.beth (α.val + 1) = Cardinal.beth (Ordinal.omega 1) :=
+        by
   have hlim : Order.IsSuccLimit (Ordinal.omega 1) := Cardinal.isSuccLimit_omega 1
   apply le_antisymm
   · refine ciSup_le' fun α => ?_

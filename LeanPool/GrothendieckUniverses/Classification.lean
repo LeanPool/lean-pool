@@ -147,7 +147,8 @@ theorem isRegular_card_rank : (rank U).card.IsRegular := by
   obtain ⟨s, hs, hs'⟩ := exists_cof_eq (Set.Iio (rank U))
   have hβ : #s ≤ #((rank U).cof.ord.toZFSet) := by
     rw [hs', cof_Iio, ← lift_cof, cardinalMk_coe_sort, card_toZFSet, card_ord]
-  obtain ⟨t, ht, ht'⟩ := hU.exists_lt_rank_forall_le hmem hβ (fun b => b.val.val) fun b => b.val.property
+  obtain ⟨t, ht, ht'⟩ :=
+      hU.exists_lt_rank_forall_le hmem hβ (fun b => b.val.val) fun b => b.val.property
   obtain ⟨b, hb, hb'⟩ := hs ⟨t + 1, hU.isSuccLimit_rank.add_one_lt ht⟩
   exact (lt_add_one t).not_ge ((Subtype.mk_le_mk.1 hb').trans (ht' ⟨b, hb⟩))
 

@@ -787,7 +787,7 @@ theorem canonicalL2Inclusion_injective :
   intro x y hxy
   have hcoordinates := congrArg canonicalRealKaltonPeckPresentation.coordinates hxy
   rw [canonicalL2Inclusion_coordinates, canonicalL2Inclusion_coordinates] at hcoordinates
-  apply Subtype.ext
+  apply lp.ext
   exact congrArg Prod.fst hcoordinates
 
 /-- The canonical Kalton--Peck space is infinite-dimensional.
@@ -808,7 +808,7 @@ theorem canonicalL2Inclusion_range :
   apply le_antisymm
   · rintro z ⟨x, rfl⟩
     change canonicalL2Quotient (canonicalL2Inclusion x) = 0
-    apply Subtype.ext
+    apply lp.ext
     funext n
     rw [canonicalL2Quotient_apply, canonicalL2Inclusion_coordinates]
     rfl

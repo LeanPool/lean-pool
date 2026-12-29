@@ -398,7 +398,7 @@ theorem support_tab_subset {K : Type*} [CommSemiring K] {B : Finset ℕ} (h0 : 0
   rw [AddMonoidAlgebra.coeff_sum]
   rw [show (∑ i ∈ boundedMS B N, (AddMonoidAlgebra.single (P.key i) (f i)).coeff) k =
       ∑ i ∈ boundedMS B N, (AddMonoidAlgebra.single (P.key i) (f i)).coeff k from
-    map_sum (Finsupp.applyAddHom k) _ _]
+    map_sum (FunLike.evalAddMonoidHom k) _ _]
   refine sum_eq_zero fun μ hμ => ?_
   rw [mem_boundedMS h0] at hμ
   have hkey : P.key μ ≠ k := fun h => hns (h ▸ P.key_mem_stateSet

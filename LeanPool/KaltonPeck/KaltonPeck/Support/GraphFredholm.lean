@@ -438,7 +438,7 @@ private theorem canonicalL2Quotient_centralizerLiftCLM
     (y : M) :
     canonicalL2Quotient (centralizerLiftCLM M b C hC hb y) =
       (y : CanonicalL2) := by
-  apply Subtype.ext
+  apply lp.ext
   funext n
   rw [canonicalL2Quotient_apply]
   rfl

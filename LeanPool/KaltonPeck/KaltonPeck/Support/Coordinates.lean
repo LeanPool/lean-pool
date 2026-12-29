@@ -609,10 +609,10 @@ abbrev Raw : Type := rawSubmodule
 def secondL2 : Raw →ₗ[ℝ] L2 where
   toFun p := toL2 p.val.2 p.property.1
   map_add' p q := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   map_smul' a p := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
 
 private lemma secondL2_norm (p : Raw) : ‖secondL2 p‖ = l2Norm p.val.2 := by
@@ -911,11 +911,11 @@ private lemma feature_mem (p : Raw) :
 def featureLinear : Raw →ₗ[ℝ] Features where
   toFun p := ⟨fun y ↦ sectionPairing p y.val, (by exact feature_mem p)⟩
   map_add' p q := by
-    apply Subtype.ext
+    apply lp.ext
     funext y
     exact sectionPairing_add p q y.1
   map_smul' a p := by
-    apply Subtype.ext
+    apply lp.ext
     funext y
     exact sectionPairing_smul a p y.1
 
@@ -1091,10 +1091,10 @@ private lemma quasiNorm_le_model_norm (p : Raw) :
 def secondLinear : Raw →ₗ[ℝ] L2 where
   toFun p := toL2 p.val.2 p.property.1
   map_add' p q := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   map_smul' a p := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
 
 /-- The bounded second-coordinate map from the admissible-pair model to Hilbert space. -/
@@ -1152,10 +1152,10 @@ private lemma ker_first_squareSummable (z : secondCLM.ker) :
 private def kernelFirst : secondCLM.ker →ₗ[ℝ] L2 where
   toFun z := toL2 z.val.val.1 (ker_first_squareSummable z)
   map_add' z w := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   map_smul' a z := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
 
 private lemma kernelFirst_injective : Function.Injective kernelFirst := by
@@ -1182,7 +1182,7 @@ private def kernelPair (x : L2) : secondCLM.ker := by
 private lemma kernelFirst_surjective : Function.Surjective kernelFirst := by
   intro x
   refine ⟨kernelPair x, ?_⟩
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private def kernelEquiv : secondCLM.ker ≃ₗ[ℝ] L2 :=
@@ -1192,7 +1192,7 @@ private lemma kernelEquiv_symm_apply (x : L2) : kernelEquiv.symm x = kernelPair 
   apply kernelEquiv.injective
   rw [kernelEquiv.apply_symm_apply]
   symm
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private lemma kernel_quasiNorm_eq (z : secondCLM.ker) :

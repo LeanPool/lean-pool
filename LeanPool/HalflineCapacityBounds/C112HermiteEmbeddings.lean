@@ -263,7 +263,7 @@ theorem hermiteEvenEmbedding_adjoint_absent (b : HilbertBasis ℕ ℂ E) (s : Fi
 theorem hermiteOddEmbedding_adjoint_absent (b : HilbertBasis ℕ ℂ E) (s : Fin 3) (n : ℕ)
     (h : ∀ j, hermiteFullOddIndex s j ≠ n) :
     (hermiteOddEmbedding b s).adjoint (b n) = 0 := by
-  apply Subtype.ext
+  apply lp.ext
   funext j
   change (hermiteOddEmbedding b s).adjoint (b n) j = (0 : HermiteCoords) j
   rw [hermiteOddEmbedding_adjoint_basis, FunLike.coe_zero]
