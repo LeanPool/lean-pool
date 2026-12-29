@@ -267,7 +267,7 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
       ∀ p, Nat.factorization (i a ha) p = if hp : p ∈ d.primeFactors then a p hp else 0 := by
     intro a ha p
     by_cases hp : p ∈ d.primeFactors
-    · rw [dite_eq_left hp, Nat.factorization_prod, Finset.sum_apply',
+    · rw [dite_eq_left hp, Nat.factorization_prod, _root_.sum_apply,
         Finset.sum_eq_single ⟨p, hp⟩, Nat.factorization_pow, _root_.smul_apply,
           Nat.Prime.factorization_self (Nat.prime_of_mem_primeFactors hp)]
       · ring
