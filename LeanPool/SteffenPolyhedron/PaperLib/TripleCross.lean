@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.LinearAlgebra.Alternating.Curry
 public import Mathlib.LinearAlgebra.CrossProduct
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import TauCeti.LinearAlgebra.Matrix.Gram
+public import TauCeti.LinearAlgebra.Matrix.Gram.Basic
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
