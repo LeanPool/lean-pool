@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/Combinatorics.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 
 /- Source paper attribution (adapted work):
@@ -157,9 +158,6 @@ theorem precomplexOfTriangles_def (tris : Finset (Finset V)) :
   toPreAbstractSimplicialComplex := precomplexOfTriangles tris
   singleton_mem v := let ⟨t, ht, hv⟩ := hcov v
     ⟨Finset.singleton_nonempty v, t, ht, Finset.singleton_subset_iff.mpr hv⟩
-theorem complexOfTriangles_def (tris : Finset (Finset V)) (hcov : ∀ v : V, ∃ t ∈ tris, v ∈ t) :
-    (complexOfTriangles tris hcov).toPreAbstractSimplicialComplex = precomplexOfTriangles tris :=
-  rfl
 @[simp] theorem complexOfTriangles_toPreAbstractSimplicialComplex (tris : Finset (Finset V))
     (hcov : ∀ v : V, ∃ t ∈ tris, v ∈ t) :
     (complexOfTriangles tris hcov).toPreAbstractSimplicialComplex = precomplexOfTriangles tris :=
@@ -488,9 +486,16 @@ end TriangleComplexes
 /-! ### 3. Sorted List Bridges, Edge-Data Pairings, and Stellar Chains -/
 
 section StellarChains
-private def triSet {n : ℕ} (t : Fin n × Fin n × Fin n) : Finset (Fin n) := {t.1, t.2.1, t.2.2}
-private def listToTris {n : ℕ} (L : List (Fin n × Fin n × Fin n)) : Finset (Finset (Fin n)) :=
+/-- Collect the three vertices of a triangle tuple. -/
+@[expose] def triSet {n : ℕ} (t : Fin n × Fin n × Fin n) : Finset (Fin n) := {t.1, t.2.1, t.2.2}
+/-- Convert a list of triangle vertex triples into a finite set of faces. -/
+@[expose] def listToTris {n : ℕ} (L : List (Fin n × Fin n × Fin n)) : Finset (Finset (Fin n)) :=
   (L.map triSet).toFinset
+/-- A face in the converted set comes from a triple in the original list. -/
+theorem mem_listToTris_iff {n : ℕ} {L : List (Fin n × Fin n × Fin n)} {t : Finset (Fin n)} :
+    t ∈ listToTris L ↔ ∃ x ∈ L, t = {x.1, x.2.1, x.2.2} := by
+  simp [listToTris, triSet, eq_comm]
+
 private def pairSet {n : ℕ} (p : Fin n × Fin n) : Finset (Fin n) := {p.1, p.2}
 private def listToEdges {n : ℕ} (E : List (Fin n × Fin n)) : Finset (Finset (Fin n)) :=
   (E.map pairSet).toFinset
@@ -925,7 +930,8 @@ end StellarChains
 /-! ### 4. Concrete Polyhedra: Octahedron, Modified Steffen $\mathscr{M}$, and $\mathscr{P}$ -/
 
 section Octahedron
-private def octTriList : List (Fin 6 × Fin 6 × Fin 6) :=
+/-- The octahedron's eight faces as vertex triples. -/
+@[expose] def octTriList : List (Fin 6 × Fin 6 × Fin 6) :=
   [(0,2,4), (1,2,4), (1,3,4), (0,3,4), (0,2,5), (1,2,5), (1,3,5), (0,3,5)]
 
 /-- List of all $12$ edges `(a, b)` of the octahedron together with their two opposite vertices
@@ -938,32 +944,31 @@ private def octEdgeList : List (Fin 6 × Fin 6) := octEdgeData.map fun p ↦ (p.
 /-- The $8$ triangular faces of the octahedron on `Fin 6`
 (`0 = A₁, 1 = A₂, 2 = B₁, 3 = B₂, 4 = C₁, 5 = C₂`). -/
 @[expose] def octTriangles : Finset (Finset (Fin 6)) :=
-  {{0, 2, 4}, {2, 1, 4}, {1, 3, 4}, {3, 0, 4}, {0, 2, 5}, {2, 1, 5}, {1, 3, 5}, {3, 0, 5}}
+  listToTris octTriList
 /-- The $12$ edges of the octahedron on `Fin 6`. -/
 @[expose] def octEdges : Finset (Finset (Fin 6)) := edgesOfTriangles octTriangles
-private lemma octTriangles_eq_listToTris : octTriangles = listToTris octTriList := by
-  simp [octTriangles, listToTris, octTriList, triSet, Finset.insert_comm (2 : Fin 6) 1,
-    Finset.insert_comm (3 : Fin 6) 0]
 private lemma octEdges_eq_listToEdges : octEdges = listToEdges octEdgeList := by
-  rw [octEdges, octTriangles_eq_listToTris]
+  rw [octEdges, octTriangles]
   exact edgesOfTriangles_eq_listToEdges (by decide) (by decide) (by decide)
 
 /-- Every vertex of `Fin 6` belongs to a face of `octTriangles`. -/
 theorem octTriangles_cov (v : Fin 6) : ∃ t ∈ octTriangles, v ∈ t :=
-  octTriangles_eq_listToTris ▸ cover_of_sortedTris octTriList (by decide) v
+  cover_of_sortedTris octTriList (by decide) v
 
 /-- The abstract simplicial complex of the octahedron on `Fin 6`. -/
 @[expose] def octComplex : AbstractSimplicialComplex (Fin 6) :=
   complexOfTriangles octTriangles octTriangles_cov
 theorem octTriangles_def : octTriangles =
-    {{0, 2, 4}, {2, 1, 4}, {1, 3, 4}, {3, 0, 4}, {0, 2, 5}, {2, 1, 5}, {1, 3, 5}, {3, 0, 5}} := rfl
+    {{0, 2, 4}, {2, 1, 4}, {1, 3, 4}, {3, 0, 4}, {0, 2, 5}, {2, 1, 5}, {1, 3, 5}, {3, 0, 5}} := by
+  simp [octTriangles, listToTris, octTriList, triSet, Finset.insert_comm (2 : Fin 6) 1,
+    Finset.insert_comm (3 : Fin 6) 0]
 theorem octEdges_def : octEdges = edgesOfTriangles octTriangles := rfl
 @[simp] theorem octComplex_toPreAbstractSimplicialComplex :
     octComplex.toPreAbstractSimplicialComplex = precomplexOfTriangles octTriangles := rfl
 
 /-- The octahedron has $8$ triangular faces. -/
-theorem octTriangles_card : octTriangles.card = 8 := by
-  rw [octTriangles_eq_listToTris]; exact card_listToTris_of_bool (by decide) (by decide)
+theorem octTriangles_card : octTriangles.card = 8 :=
+  card_listToTris_of_bool (L := octTriList) (by decide) (by decide)
 
 /-- The octahedron has $12$ edges. -/
 theorem octEdges_card : octEdges.card = 12 := by
@@ -971,7 +976,7 @@ theorem octEdges_card : octEdges.card = 12 := by
 
 /-- Every face of `octTriangles` has $3$ vertices. -/
 theorem card_eq_three_of_mem_octTriangles {t : Finset (Fin 6)} (ht : t ∈ octTriangles) :
-    t.card = 3 := card_eq_three_of_sortedTris (by decide) (octTriangles_eq_listToTris ▸ ht)
+    t.card = 3 := card_eq_three_of_sortedTris (L := octTriList) (by decide) ht
 
 /-- Every edge of `octEdges` has $2$ vertices. -/
 theorem card_eq_two_of_mem_octEdges {e : Finset (Fin 6)} (he : e ∈ octEdges) : e.card = 2 :=
@@ -985,7 +990,7 @@ theorem isPure_octComplex : octComplex.toPreAbstractSimplicialComplex.IsPure 2 :
 $\partial \Delta^3$). -/
 theorem isCombinatorialSphere_octComplex :
     octComplex.toPreAbstractSimplicialComplex.IsCombinatorialSphere 2 := by
-  rw [octComplex_toPreAbstractSimplicialComplex, octTriangles_eq_listToTris]
+  rw [octComplex_toPreAbstractSimplicialComplex, octTriangles]
   let L₀ := [sortTri (0 : Fin 6) 1 4, sortTri 0 1 5, sortTri 0 4 5, sortTri 1 4 5]
   exact isCombinatorialSphere_of_runChainValid (a := 0) (b := 1) (c := 4) (d := 5) (by decide) rfl
     (by decide : runChainValid L₀ [.edge 0 1 4 5 2, .edge 4 5 0 1 3] octTriList = true)
@@ -1002,7 +1007,7 @@ theorem octEdgeData_spec {a b c d : Fin 6} (h : (a, b, c, d) ∈ octEdgeData) :
       ({a, b} : Finset (Fin 6)) ∈ octEdges ∧ ({a, b, c} : Finset (Fin 6)) ∈ octTriangles ∧
       ({a, b, d} : Finset (Fin 6)) ∈ octTriangles ∧
       ∀ t ∈ octTriangles, ({a, b} : Finset (Fin 6)) ⊆ t → t = {a, b, c} ∨ t = {a, b, d} :=
-  edgeData_spec_aux octTriangles_eq_listToTris octEdges_eq_listToEdges octEdgeData_check h
+  edgeData_spec_aux (Tset := octTriangles) rfl octEdges_eq_listToEdges octEdgeData_check h
 
 /-- Every edge `e ∈ octEdges` corresponds to a tuple in `octEdgeData`. -/
 theorem exists_mem_octEdgeData_of_mem_octEdges {e : Finset (Fin 6)} (he : e ∈ octEdges) :
@@ -1013,15 +1018,20 @@ theorem exists_mem_octEdgeData_of_mem_octEdges {e : Finset (Fin 6)} (he : e ∈ 
 theorem exists_two_triangles_of_mem_octEdges {e : Finset (Fin 6)} (he : e ∈ octEdges) :
     ∃ c d : Fin 6, c ≠ d ∧ c ∉ e ∧ d ∉ e ∧ insert c e ∈ octTriangles ∧
       insert d e ∈ octTriangles ∧ ∀ t ∈ octTriangles, e ⊆ t → t = insert c e ∨ t = insert d e :=
-  exists_two_triangles_aux octTriangles_eq_listToTris octEdges_eq_listToEdges
+  exists_two_triangles_aux (Tset := octTriangles) rfl octEdges_eq_listToEdges
     octEdgeData_check octEdges_covered_by_edgeData he
 
 end Octahedron
 
 section ModifiedSteffen
-private def modSteffenTriList : List (Fin 9 × Fin 9 × Fin 9) :=
+/-- The Steffen faces that remain after gluing the four copies along their shared triangles. -/
+@[expose] def modSteffenNonGluedTriList : List (Fin 9 × Fin 9 × Fin 9) :=
   [ (0,1,5), (0,2,6), (0,5,6), (1,3,7), (1,4,5), (1,4,7), (2,3,8),
-    (2,4,6), (2,4,8), (3,7,8), (4,5,6), (4,7,8), (0,1,3), (0,2,3) ]
+    (2,4,6), (2,4,8), (3,7,8), (4,5,6), (4,7,8) ]
+
+/-- The fourteen faces of the modified and original Steffen meshes as vertex triples. -/
+@[expose] def modSteffenTriList : List (Fin 9 × Fin 9 × Fin 9) :=
+  modSteffenNonGluedTriList ++ [(0,1,3), (0,2,3)]
 
 /-- List of all $21$ edges `(a, b)` of $\mathscr{M}$ together with their two opposite vertices
 `(c, d)` forming the two adjacent faces `{a, b, c}` and `{a, b, d}` (`a < b`, `c < d`). -/
@@ -1029,42 +1039,40 @@ private def modSteffenTriList : List (Fin 9 × Fin 9 × Fin 9) :=
   [ (0,1,3,5), (0,2,3,6), (0,3,1,2), (0,5,1,6), (0,6,2,5), (1,3,0,7), (1,4,5,7),
     (1,5,0,4), (1,7,3,4), (2,3,0,8), (2,4,6,8), (2,6,0,4), (2,8,3,4), (3,7,1,8),
     (3,8,2,7), (4,5,1,6), (4,6,2,5), (4,7,1,8), (4,8,2,7), (5,6,0,4), (7,8,3,4) ]
-private def modSteffenEdgeList : List (Fin 9 × Fin 9) :=
+/-- Edge pairs of both Steffen meshes, projected from their incidence data. -/
+@[expose] def modSteffenEdgeList : List (Fin 9 × Fin 9) :=
   modSteffenEdgeData.map fun p ↦ (p.1, p.2.1)
 
 /-- The $14$ triangular faces of the modified Steffen polyhedron $\mathscr{M}$ on `Fin 9`
 (`0 = T₁, 1 = T₂, 2 = T₃, 3 = T₄, 4 = C₂, 5 = A₂, 6 = B₁, 7 = Ā₂, 8 = B̄₁`). -/
 @[expose] def modSteffenTriangles : Finset (Finset (Fin 9)) :=
-  { {0,1,5}, {0,2,6}, {0,5,6}, {1,3,7}, {1,4,5}, {1,4,7}, {2,3,8},
-    {2,4,6}, {2,4,8}, {3,7,8}, {4,5,6}, {4,7,8}, {0,1,3}, {0,2,3} }
+  listToTris modSteffenTriList
 /-- The $21$ edges of the modified Steffen polyhedron $\mathscr{M}$ on `Fin 9`. -/
 @[expose] def modSteffenEdges : Finset (Finset (Fin 9)) := edgesOfTriangles modSteffenTriangles
-private lemma modSteffenTriangles_eq_listToTris :
-    modSteffenTriangles = listToTris modSteffenTriList := by
-  simp [modSteffenTriangles, listToTris, modSteffenTriList, triSet]
 private lemma modSteffenEdges_eq_listToEdges :
     modSteffenEdges = listToEdges modSteffenEdgeList := by
-  rw [modSteffenEdges, modSteffenTriangles_eq_listToTris]
+  rw [modSteffenEdges, modSteffenTriangles]
   exact edgesOfTriangles_eq_listToEdges (by decide) (by decide) (by decide)
 
 /-- Every vertex of `Fin 9` belongs to a face of `modSteffenTriangles`. -/
 theorem modSteffenTriangles_cov (v : Fin 9) : ∃ t ∈ modSteffenTriangles, v ∈ t :=
-  modSteffenTriangles_eq_listToTris ▸ cover_of_sortedTris modSteffenTriList (by decide) v
+  cover_of_sortedTris modSteffenTriList (by decide) v
 
 /-- The abstract simplicial complex of the modified Steffen polyhedron $\mathscr{M}$ on `Fin 9`. -/
 @[expose] def modSteffenComplex : AbstractSimplicialComplex (Fin 9) :=
   complexOfTriangles modSteffenTriangles modSteffenTriangles_cov
 theorem modSteffenTriangles_def : modSteffenTriangles =
     { {0,1,5}, {0,2,6}, {0,5,6}, {1,3,7}, {1,4,5}, {1,4,7}, {2,3,8},
-      {2,4,6}, {2,4,8}, {3,7,8}, {4,5,6}, {4,7,8}, {0,1,3}, {0,2,3} } := rfl
+      {2,4,6}, {2,4,8}, {3,7,8}, {4,5,6}, {4,7,8}, {0,1,3}, {0,2,3} } := by
+  simp [modSteffenTriangles, listToTris, modSteffenTriList, modSteffenNonGluedTriList, triSet]
 theorem modSteffenEdges_def : modSteffenEdges = edgesOfTriangles modSteffenTriangles := rfl
 @[simp] theorem modSteffenComplex_toPreAbstractSimplicialComplex :
     modSteffenComplex.toPreAbstractSimplicialComplex = precomplexOfTriangles modSteffenTriangles :=
   rfl
 
 /-- The modified Steffen polyhedron $\mathscr{M}$ has $14$ triangular faces. -/
-theorem modSteffenTriangles_card : modSteffenTriangles.card = 14 := by
-  rw [modSteffenTriangles_eq_listToTris]; exact card_listToTris_of_bool (by decide) (by decide)
+theorem modSteffenTriangles_card : modSteffenTriangles.card = 14 :=
+  card_listToTris_of_bool (L := modSteffenTriList) (by decide) (by decide)
 
 /-- The modified Steffen polyhedron $\mathscr{M}$ has $21$ edges. -/
 theorem modSteffenEdges_card : modSteffenEdges.card = 21 := by
@@ -1073,7 +1081,7 @@ theorem modSteffenEdges_card : modSteffenEdges.card = 21 := by
 /-- Every face of `modSteffenTriangles` has $3$ vertices. -/
 theorem card_eq_three_of_mem_modSteffenTriangles {t : Finset (Fin 9)}
     (ht : t ∈ modSteffenTriangles) : t.card = 3 :=
-  card_eq_three_of_sortedTris (by decide) (modSteffenTriangles_eq_listToTris ▸ ht)
+  card_eq_three_of_sortedTris (L := modSteffenTriList) (by decide) ht
 
 /-- Every edge of `modSteffenEdges` has $2$ vertices. -/
 theorem card_eq_two_of_mem_modSteffenEdges {e : Finset (Fin 9)} (he : e ∈ modSteffenEdges) :
@@ -1086,7 +1094,7 @@ theorem isPure_modSteffenComplex : modSteffenComplex.toPreAbstractSimplicialComp
 /-- The permutation `modSteffenLIdx` preserves the triangle set of $\mathscr{M}$. -/
 @[simp] theorem modSteffenTriangles_image_modSteffenLIdx :
     modSteffenTriangles.image (Finset.image modSteffenLIdx) = modSteffenTriangles := by
-  rw [modSteffenTriangles_eq_listToTris]
+  rw [modSteffenTriangles]
   exact listToTris_image_equiv modSteffenLIdx (by decide) (by decide)
 
 /-- The permutation `modSteffenLIdx` preserves the edge set of $\mathscr{M}$. -/
@@ -1110,7 +1118,7 @@ theorem map_modSteffenComplex_modSteffenLIdx :
 moves from $\partial \Delta^3$). -/
 theorem isCombinatorialSphere_modSteffenComplex :
     modSteffenComplex.toPreAbstractSimplicialComplex.IsCombinatorialSphere 2 := by
-  rw [modSteffenComplex_toPreAbstractSimplicialComplex, modSteffenTriangles_eq_listToTris]
+  rw [modSteffenComplex_toPreAbstractSimplicialComplex, modSteffenTriangles]
   let L₀ := [sortTri (2 : Fin 9) 4 7, sortTri 2 4 8, sortTri 2 7 8, sortTri 4 7 8]
   let steps : List (StellarStep 9) :=
     [.face 2 7 8 3, .edge 2 7 3 4 1, .edge 1 2 3 4 0, .face 0 2 4 6, .edge 0 4 1 6 5]
@@ -1131,7 +1139,7 @@ theorem modSteffenEdgeData_spec {a b c d : Fin 9} (h : (a, b, c, d) ∈ modSteff
       ({a, b, d} : Finset (Fin 9)) ∈ modSteffenTriangles ∧
       ∀ t ∈ modSteffenTriangles, ({a, b} : Finset (Fin 9)) ⊆ t →
         t = {a, b, c} ∨ t = {a, b, d} :=
-  edgeData_spec_aux modSteffenTriangles_eq_listToTris modSteffenEdges_eq_listToEdges
+  edgeData_spec_aux (Tset := modSteffenTriangles) rfl modSteffenEdges_eq_listToEdges
     modSteffenEdgeData_check h
 
 /-- Every edge `e ∈ modSteffenEdges` corresponds to a tuple in `modSteffenEdgeData`. -/
@@ -1146,13 +1154,14 @@ theorem exists_two_triangles_of_mem_modSteffenEdges {e : Finset (Fin 9)}
     ∃ c d : Fin 9, c ≠ d ∧ c ∉ e ∧ d ∉ e ∧ insert c e ∈ modSteffenTriangles ∧
       insert d e ∈ modSteffenTriangles ∧
       ∀ t ∈ modSteffenTriangles, e ⊆ t → t = insert c e ∨ t = insert d e :=
-  exists_two_triangles_aux modSteffenTriangles_eq_listToTris modSteffenEdges_eq_listToEdges
+  exists_two_triangles_aux (Tset := modSteffenTriangles) rfl modSteffenEdges_eq_listToEdges
     modSteffenEdgeData_check modSteffenEdges_covered_by_edgeData he
 
 end ModifiedSteffen
 
 section PolyhedronP
-private def polyPTriList : List (Fin 26 × Fin 26 × Fin 26) :=
+/-- The final polyhedron's 48 faces as vertex triples. -/
+@[expose] def polyPTriList : List (Fin 26 × Fin 26 × Fin 26) :=
   [ (0,1,5), (0,2,6), (0,5,6), (1,3,7), (1,4,5), (1,4,7), (2,3,8), (2,4,6), (2,4,8), (3,7,8),
     (4,5,6), (4,7,8), (0,9,11), (0,1,12), (0,11,12), (3,9,13), (9,10,11), (9,10,13), (1,3,14),
     (1,10,12), (1,10,14), (3,13,14), (10,11,12), (10,13,14), (0,15,17), (0,9,18), (0,17,18),
@@ -1178,24 +1187,16 @@ private def polyPEdgeList : List (Fin 26 × Fin 26) := polyPEdgeData.map fun p �
 
 /-- The $48$ triangular faces of polyhedron $\mathscr{P}$ on `Fin 26`. -/
 @[expose] def polyPTriangles : Finset (Finset (Fin 26)) :=
-  { {0,1,5}, {0,2,6}, {0,5,6}, {1,3,7}, {1,4,5}, {1,4,7}, {2,3,8}, {2,4,6}, {2,4,8}, {3,7,8},
-    {4,5,6}, {4,7,8}, {0,9,11}, {0,1,12}, {0,11,12}, {9,3,13}, {9,10,11}, {9,10,13}, {1,3,14},
-    {1,10,12}, {1,10,14}, {3,13,14}, {10,11,12}, {10,13,14}, {0,15,17}, {0,9,18}, {0,17,18},
-    {15,3,19}, {15,16,17}, {15,16,19}, {9,3,20}, {9,16,18}, {9,16,20}, {3,19,20}, {16,17,18},
-    {16,19,20}, {0,2,22}, {0,15,23}, {0,22,23}, {2,3,24}, {2,21,22}, {2,21,24}, {15,3,25},
-    {15,21,23}, {15,21,25}, {3,24,25}, {21,22,23}, {21,24,25} }
+  listToTris polyPTriList
 /-- The $72$ edges of polyhedron $\mathscr{P}$ on `Fin 26`. -/
 @[expose] def polyPEdges : Finset (Finset (Fin 26)) := edgesOfTriangles polyPTriangles
-private lemma polyPTriangles_eq_listToTris : polyPTriangles = listToTris polyPTriList := by
-  simp [polyPTriangles, listToTris, polyPTriList, triSet, Finset.insert_comm (9 : Fin 26) 3,
-    Finset.insert_comm (15 : Fin 26) 3]
 private lemma polyPEdges_eq_listToEdges : polyPEdges = listToEdges polyPEdgeList := by
-  rw [polyPEdges, polyPTriangles_eq_listToTris]
+  rw [polyPEdges, polyPTriangles]
   exact edgesOfTriangles_eq_listToEdges (by decide) (by decide) (by decide)
 
 /-- Every vertex of `Fin 26` belongs to a face of `polyPTriangles`. -/
 theorem polyPTriangles_cov (v : Fin 26) : ∃ t ∈ polyPTriangles, v ∈ t :=
-  polyPTriangles_eq_listToTris ▸ cover_of_sortedTris polyPTriList (by decide) v
+  cover_of_sortedTris polyPTriList (by decide) v
 
 /-- The abstract simplicial complex of polyhedron $\mathscr{P}$ on `Fin 26`. -/
 @[expose] def polyPComplex : AbstractSimplicialComplex (Fin 26) :=
@@ -1206,14 +1207,16 @@ theorem polyPTriangles_def : polyPTriangles =
       {1,10,12}, {1,10,14}, {3,13,14}, {10,11,12}, {10,13,14}, {0,15,17}, {0,9,18}, {0,17,18},
       {15,3,19}, {15,16,17}, {15,16,19}, {9,3,20}, {9,16,18}, {9,16,20}, {3,19,20}, {16,17,18},
       {16,19,20}, {0,2,22}, {0,15,23}, {0,22,23}, {2,3,24}, {2,21,22}, {2,21,24}, {15,3,25},
-      {15,21,23}, {15,21,25}, {3,24,25}, {21,22,23}, {21,24,25} } := rfl
+      {15,21,23}, {15,21,25}, {3,24,25}, {21,22,23}, {21,24,25} } := by
+  simp [polyPTriangles, listToTris, polyPTriList, triSet, Finset.insert_comm (9 : Fin 26) 3,
+    Finset.insert_comm (15 : Fin 26) 3]
 theorem polyPEdges_def : polyPEdges = edgesOfTriangles polyPTriangles := rfl
 @[simp] theorem polyPComplex_toPreAbstractSimplicialComplex :
     polyPComplex.toPreAbstractSimplicialComplex = precomplexOfTriangles polyPTriangles := rfl
 
 /-- Polyhedron $\mathscr{P}$ has $48$ triangular faces. -/
-theorem polyPTriangles_card : polyPTriangles.card = 48 := by
-  rw [polyPTriangles_eq_listToTris]; exact card_listToTris_of_bool (by decide) (by decide)
+theorem polyPTriangles_card : polyPTriangles.card = 48 :=
+  card_listToTris_of_bool (L := polyPTriList) (by decide) (by decide)
 
 /-- Polyhedron $\mathscr{P}$ has $72$ edges. -/
 theorem polyPEdges_card : polyPEdges.card = 72 := by
@@ -1221,7 +1224,7 @@ theorem polyPEdges_card : polyPEdges.card = 72 := by
 
 /-- Every face of `polyPTriangles` has $3$ vertices. -/
 theorem card_eq_three_of_mem_polyPTriangles {t : Finset (Fin 26)} (ht : t ∈ polyPTriangles) :
-    t.card = 3 := card_eq_three_of_sortedTris (by decide) (polyPTriangles_eq_listToTris ▸ ht)
+    t.card = 3 := card_eq_three_of_sortedTris (L := polyPTriList) (by decide) ht
 
 /-- Every edge of `polyPEdges` has $2$ vertices. -/
 theorem card_eq_two_of_mem_polyPEdges {e : Finset (Fin 26)} (he : e ∈ polyPEdges) :
@@ -1235,7 +1238,7 @@ theorem isPure_polyPComplex : polyPComplex.toPreAbstractSimplicialComplex.IsPure
 $\partial \Delta^3$). -/
 theorem isCombinatorialSphere_polyPComplex :
     polyPComplex.toPreAbstractSimplicialComplex.IsCombinatorialSphere 2 := by
-  rw [polyPComplex_toPreAbstractSimplicialComplex, polyPTriangles_eq_listToTris]
+  rw [polyPComplex_toPreAbstractSimplicialComplex, polyPTriangles]
   let L₀ := [sortTri (3 : Fin 26) 21 24, sortTri 3 21 25, sortTri 3 24 25, sortTri 21 24 25]
   let steps : List (StellarStep 26) :=
     [ .face 3 21 25 15, .edge 3 21 15 24 2, .edge 2 15 3 21 0, .face 0 15 21 23,
@@ -1252,12 +1255,12 @@ theorem isCombinatorialSphere_polyPComplex :
 /-- The rotation permutation `rotKIdx` preserves the triangle set of $\mathscr{P}$. -/
 @[simp] theorem polyPTriangles_image_rotKIdx :
     polyPTriangles.image (Finset.image rotKIdx) = polyPTriangles := by
-  rw [polyPTriangles_eq_listToTris]; exact listToTris_image_equiv rotKIdx (by decide) (by decide)
+  exact listToTris_image_equiv rotKIdx (by decide) (by decide)
 
 /-- The involution `rotLIdx` preserves the triangle set of $\mathscr{P}$. -/
 @[simp] theorem polyPTriangles_image_rotLIdx :
     polyPTriangles.image (Finset.image rotLIdx) = polyPTriangles := by
-  rw [polyPTriangles_eq_listToTris]; exact listToTris_image_equiv rotLIdx (by decide) (by decide)
+  exact listToTris_image_equiv rotLIdx (by decide) (by decide)
 
 /-- The rotation permutation `rotKIdx` preserves the edge set of $\mathscr{P}$. -/
 @[simp] theorem polyPEdges_image_rotKIdx :
@@ -1299,13 +1302,16 @@ theorem map_polyPComplex_rotLIdx :
   rw [polyPComplex_toPreAbstractSimplicialComplex, map_precomplexOfTriangles,
     polyPTriangles_image_rotLIdx]
 
+/-- The six generating faces of the final mesh as vertex triples. -/
+@[expose] def polyPOrbitRepList : List (Fin 26 × Fin 26 × Fin 26) :=
+  [(0, 1, 5), (0, 2, 6), (0, 5, 6), (1, 4, 5), (1, 4, 7), (4, 5, 6)]
+
 /-- Six $D_4$-orbit representatives generating all $48$ faces of polyhedron $\mathscr{P}$. -/
 @[expose] def polyPOrbitFaceReps : Finset (Finset (Fin 26)) :=
-  {{0, 1, 5}, {0, 2, 6}, {0, 5, 6}, {1, 4, 5}, {1, 4, 7}, {4, 5, 6}}
+  listToTris polyPOrbitRepList
 theorem polyPOrbitFaceReps_def :
-    polyPOrbitFaceReps = {{0, 1, 5}, {0, 2, 6}, {0, 5, 6}, {1, 4, 5}, {1, 4, 7}, {4, 5, 6}} := rfl
-private def polyPOrbitRepList : List (Fin 26 × Fin 26 × Fin 26) :=
-  [(0, 1, 5), (0, 2, 6), (0, 5, 6), (1, 4, 5), (1, 4, 7), (4, 5, 6)]
+    polyPOrbitFaceReps = {{0, 1, 5}, {0, 2, 6}, {0, 5, 6}, {1, 4, 5}, {1, 4, 7}, {4, 5, 6}} := by
+  simp [polyPOrbitFaceReps, listToTris, polyPOrbitRepList, triSet]
 private def orbitTrisExpanded : List (Fin 26 × Fin 26 × Fin 26) :=
   polyPOrbitRepList.flatMap fun r ↦ [0, 1, 2, 3].flatMap fun k ↦
     [ sortTri (rotKIdx^[k] r.1) (rotKIdx^[k] r.2.1) (rotKIdx^[k] r.2.2),
@@ -1314,11 +1320,9 @@ private def orbitTrisExpanded : List (Fin 26 × Fin 26 × Fin 26) :=
 private lemma orbitTrisExpanded_eq_polyPTriangles :
     (polyPOrbitFaceReps.biUnion fun r ↦ (Finset.univ : Finset (Fin 4)).biUnion fun k ↦
       {r.image (rotKIdx^[k.1]), (r.image (rotKIdx^[k.1])).image rotLIdx}) = polyPTriangles := by
-  have hreps : polyPOrbitFaceReps = listToTris polyPOrbitRepList := by
-    simp [polyPOrbitFaceReps, listToTris, polyPOrbitRepList, triSet]
   have hsame : sameTris orbitTrisExpanded polyPTriList = true := by decide
-  rw [hreps, biUnion_dihedral_eq_listToTris, ← orbitTrisExpanded,
-    listToTris_eq_of_sameTris hsame, polyPTriangles_eq_listToTris]
+  rw [polyPOrbitFaceReps, biUnion_dihedral_eq_listToTris, ← orbitTrisExpanded,
+    listToTris_eq_of_sameTris hsame, polyPTriangles]
 
 /-- Every face of $\mathscr{P}$ is an image of one of the $6$ representatives in
 `polyPOrbitFaceReps` under $K^k$ or $L \circ K^k$ ($k \in \mathrm{Fin}\ 4$). -/
@@ -1343,7 +1347,7 @@ theorem polyPEdgeData_spec {a b c d : Fin 26} (h : (a, b, c, d) ∈ polyPEdgeDat
       ({a, b, d} : Finset (Fin 26)) ∈ polyPTriangles ∧
       ∀ t ∈ polyPTriangles, ({a, b} : Finset (Fin 26)) ⊆ t →
         t = {a, b, c} ∨ t = {a, b, d} :=
-  edgeData_spec_aux polyPTriangles_eq_listToTris polyPEdges_eq_listToEdges polyPEdgeData_check h
+  edgeData_spec_aux (Tset := polyPTriangles) rfl polyPEdges_eq_listToEdges polyPEdgeData_check h
 
 /-- Every edge `e ∈ polyPEdges` corresponds to a tuple in `polyPEdgeData`. -/
 theorem exists_mem_polyPEdgeData_of_mem_polyPEdges {e : Finset (Fin 26)} (he : e ∈ polyPEdges) :
@@ -1355,7 +1359,7 @@ theorem exists_two_triangles_of_mem_polyPEdges {e : Finset (Fin 26)} (he : e ∈
     ∃ c d : Fin 26, c ≠ d ∧ c ∉ e ∧ d ∉ e ∧ insert c e ∈ polyPTriangles ∧
       insert d e ∈ polyPTriangles ∧
       ∀ t ∈ polyPTriangles, e ⊆ t → t = insert c e ∨ t = insert d e :=
-  exists_two_triangles_aux polyPTriangles_eq_listToTris polyPEdges_eq_listToEdges
+  exists_two_triangles_aux (Tset := polyPTriangles) rfl polyPEdges_eq_listToEdges
     polyPEdgeData_check polyPEdges_covered_by_edgeData he
 
 /-- Returns the two opposite vertices `(c, d)` of an edge `{u, v}` in polyhedron $\mathscr{P}$,
@@ -1370,7 +1374,7 @@ theorem polyPOppVertices_spec {u v : Fin 26} (huv : ({u, v} : Finset (Fin 26)) �
       ({u, v, d} : Finset (Fin 26)) ∈ polyPTriangles ∧
       ∀ t ∈ polyPTriangles, ({u, v} : Finset (Fin 26)) ⊆ t →
         t = {u, v, c} ∨ t = {u, v, d} :=
-  oppVertices_spec_aux polyPTriangles_eq_listToTris polyPEdges_eq_listToEdges
+  oppVertices_spec_aux (Tset := polyPTriangles) rfl polyPEdges_eq_listToEdges
     polyPEdgeData_check polyPEdges_covered_by_edgeData huv
 
 /-- The $7$ Bricard edges of $\mathscr{B}$ surviving in $\mathscr{P} \cap \mathscr{M}$. -/

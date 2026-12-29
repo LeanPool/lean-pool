@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/SelfIntersection.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 
 /- Source paper attribution (adapted work):
@@ -83,71 +84,21 @@ permutation `modSteffenLIdx`. -/
 @[simp, grind =]
 theorem rotL_modSteffenPos (v : Fin 9) :
     rotL (modSteffenPos v) = modSteffenPos (modSteffenLIdx v) := by
-  have h : ∀ w : Fin 9, ∃ u : Fin 9, modSteffenLIdx w = u ∧
-      rotL (modSteffenPos w) = modSteffenPos u := by
-    intro w
-    fin_cases w <;>
-      first
-      | exact ⟨0, rfl, by simp⟩ | exact ⟨1, rfl, by simp⟩ | exact ⟨2, rfl, by simp⟩
-      | exact ⟨3, rfl, by simp⟩ | exact ⟨4, rfl, by simp⟩ | exact ⟨5, rfl, by simp⟩
-      | exact ⟨6, rfl, by simp⟩ | exact ⟨7, rfl, by simp⟩ | exact ⟨8, rfl, by simp⟩
-  obtain ⟨u, hu, heq⟩ := h v
-  rw [hu, heq]
+  fin_cases v <;> simp [modSteffenLIdx]
 
 /-- Applying the $90^\circ$ rotation `rotK` to the vertex `v` of $\mathscr{P}$ agrees with the
 vertex permutation `rotKIdx`. -/
 @[simp, grind =]
 theorem rotK_polyPPos (v : Fin 26) :
     rotK (polyPPos v) = polyPPos (rotKIdx v) := by
-  have h : ∀ w : Fin 26, ∃ u : Fin 26, rotKIdx w = u ∧
-      rotK (polyPPos w) = polyPPos u := by
-    intro w
-    fin_cases w <;>
-      first
-      | exact ⟨0, rfl, by simp⟩ | exact ⟨1, rfl, by simp⟩ | exact ⟨2, rfl, by simp⟩
-      | exact ⟨3, rfl, by simp⟩ | exact ⟨4, rfl, by simp⟩ | exact ⟨5, rfl, by simp⟩
-      | exact ⟨6, rfl, by simp⟩ | exact ⟨7, rfl, by simp⟩ | exact ⟨8, rfl, by simp⟩
-      | exact ⟨9, rfl, by simp⟩ | exact ⟨10, rfl, by simp⟩ | exact ⟨11, rfl, by simp⟩
-      | exact ⟨12, rfl, by simp⟩ | exact ⟨13, rfl, by simp⟩ | exact ⟨14, rfl, by simp⟩
-      | exact ⟨15, rfl, by simp⟩ | exact ⟨16, rfl, by simp⟩ | exact ⟨17, rfl, by simp⟩
-      | exact ⟨18, rfl, by simp⟩ | exact ⟨19, rfl, by simp⟩ | exact ⟨20, rfl, by simp⟩
-      | exact ⟨21, rfl, by simp⟩ | exact ⟨22, rfl, by simp⟩ | exact ⟨23, rfl, by simp⟩
-      | exact ⟨24, rfl, by simp⟩ | exact ⟨25, rfl, by simp⟩
-  obtain ⟨u, hu, heq⟩ := h v
-  rw [hu, heq]
+  fin_cases v <;> simp [rotKIdx]
 
 /-- Applying the half-turn `rotL` to the vertex `v` of $\mathscr{P}$ agrees with the vertex
 permutation `rotLIdx`. -/
 @[simp, grind =]
 theorem rotL_polyPPos (v : Fin 26) :
     rotL (polyPPos v) = polyPPos (rotLIdx v) := by
-  have h : ∀ w : Fin 26, ∃ u : Fin 26, rotLIdx w = u ∧
-      rotL (polyPPos w) = polyPPos u := by
-    intro w
-    fin_cases w <;>
-      first
-      | exact ⟨0, rfl, by simp⟩ | exact ⟨1, rfl, by simp⟩ | exact ⟨2, rfl, by simp⟩
-      | exact ⟨3, rfl, by simp⟩ | exact ⟨4, rfl, by simp⟩ | exact ⟨5, rfl, by simp⟩
-      | exact ⟨6, rfl, by simp⟩ | exact ⟨7, rfl, by simp⟩ | exact ⟨8, rfl, by simp⟩
-      | exact ⟨9, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨10, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨11, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨12, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨13, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨14, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨15, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨16, rfl, by simp [rotL_rotK_pow_two]⟩
-      | exact ⟨17, rfl, by simp [rotL_rotK_pow_two]⟩
-      | exact ⟨18, rfl, by simp [rotL_rotK_pow_two]⟩
-      | exact ⟨19, rfl, by simp [rotL_rotK_pow_two]⟩
-      | exact ⟨20, rfl, by simp [rotL_rotK_pow_two]⟩
-      | exact ⟨21, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨22, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨23, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨24, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-      | exact ⟨25, rfl, by simp [rotL_rotK, rotK_symm_eq_pow_three]⟩
-  obtain ⟨u, hu, heq⟩ := h v
-  rw [hu, heq]
+  fin_cases v <;> simp [rotLIdx, rotL_rotK, rotK_symm_eq_pow_three]
 
 /-- The realized modified Steffen polyhedron $\mathscr{M}$ is invariant as a point set under the
 $180^\circ$ rotation $L(x, y, z) = (y, x, -z)$. -/
@@ -322,13 +273,6 @@ theorem sixVol_self_third (x₀ x₁ x₂ : EuclideanSpace ℝ (Fin 3)) :
     sixVol x₀ x₁ x₂ x₂ = 0 := by
   rw [sixVol_def]; ring
 
-private def fin4NeZeroEquiv' : {x : Fin 4 // x ≠ 0} ≃ Fin 3 where
-  toFun x := ⟨x.1.val - 1, by omega⟩
-  invFun i := ⟨i.succ, Fin.succ_ne_zero i⟩
-  left_inv x := by
-    ext; have hx := x.2; have hnz : x.1.val ≠ 0 := fun h ↦ hx (Fin.ext h); simp; omega
-  right_inv i := by ext; simp
-
 /-- Four points in $\mathbb{R}^3$ have nonzero `sixVol` if and only if they are affinely
 independent. -/
 theorem sixVol_ne_zero_iff_affineIndependent (x₀ x₁ x₂ x₃ : EuclideanSpace ℝ (Fin 3)) :
@@ -336,15 +280,8 @@ theorem sixVol_ne_zero_iff_affineIndependent (x₀ x₁ x₂ x₃ : EuclideanSpa
   let x : Fin 4 → EuclideanSpace ℝ (Fin 3) := ![x₀, x₁, x₂, x₃]
   change sixVol (x 0) (x 1) (x 2) (x 3) ≠ 0 ↔ AffineIndependent ℝ x
   rw [← sixVol_eq_det_diffMat3 x, affineIndependent_iff_linearIndependent_vsub ℝ x 0]
-  have hcomp : (fun i : {i : Fin 4 // i ≠ 0} ↦ x i -ᵥ x 0) =
-      (fun i : Fin 3 ↦ x i.succ - x 0) ∘ fin4NeZeroEquiv' := by
-    ext ⟨i, hi⟩ j
-    fin_cases i
-    · exact absurd rfl hi
-    · rfl
-    · rfl
-    · rfl
-  rw [hcomp, linearIndependent_equiv' fin4NeZeroEquiv' rfl]
+  rw [← linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 4))
+    (g := fun i : Fin 3 ↦ x i.succ - x 0) rfl]
   have hpi : LinearIndependent ℝ (fun i : Fin 3 ↦ x i.succ - x 0) ↔
       LinearIndependent ℝ (fun i j : Fin 3 ↦ (diffMat3 x) i j) := by
     rw [Fintype.linearIndependent_iff, Fintype.linearIndependent_iff]
@@ -1220,19 +1157,10 @@ private lemma exists_sixVol_ne_zero_of_affineIndependent
   have hc_zero : c 0 = 0 ∧ c 1 = 0 ∧ c 2 = 0 := ⟨by nlinarith, by nlinarith, by nlinarith⟩
   rw [affineIndependent_iff_linearIndependent_vsub ℝ ![y₁, y₂, y₃] 0] at haff
   have hli : LinearIndependent ℝ ![u, v] := by
-    let e : {x : Fin 3 // x ≠ 0} ≃ Fin 2 :=
-      { toFun := fun x ↦ ⟨x.1.val - 1, by omega⟩
-        invFun := fun i ↦ ⟨i.succ, Fin.succ_ne_zero i⟩
-        left_inv := fun x ↦ by
-          ext; have := x.2; have : x.1.val ≠ 0 := fun h ↦ this (Fin.ext h); simp; omega
-        right_inv := fun i ↦ by ext; simp }
-    refine (linearIndependent_equiv' e (f := ![u, v])
-      (g := fun i : {x : Fin 3 // x ≠ 0} ↦ ![y₁, y₂, y₃] i -ᵥ ![y₁, y₂, y₃] 0) ?_).mp haff
-    ext ⟨i, hi⟩ j
-    fin_cases i
-    · exact absurd rfl hi
-    · rfl
-    · rfl
+    apply (linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 3))
+      (f := fun i : {x : Fin 3 // x ≠ 0} ↦ ![y₁, y₂, y₃] i -ᵥ ![y₁, y₂, y₃] 0) ?_).mpr haff
+    funext i
+    fin_cases i <;> rfl
   rw [LinearIndependent.pair_iff] at hli
   have hu_ne : u ≠ 0 := fun hu ↦ by
     have := (hli 1 0 (by simp [hu])).1
@@ -1294,6 +1222,25 @@ theorem affineIndependent_finset_of_triple {V : Type*} [DecidableEq V]
     · simp [e, hy13.symm, hy23.symm]
   rw [← hcomp]
   exact affineIndependent_equiv e
+
+/-- Affine independence is unchanged by reordering the three vertices of a triangle. -/
+theorem affineIndependent_triple_of_perm {V : Type*} [DecidableEq V]
+    {p : V → EuclideanSpace ℝ (Fin 3)} {a b c y₁ y₂ y₃ : V}
+    (hy12 : y₁ ≠ y₂) (hy13 : y₁ ≠ y₃) (hy23 : y₂ ≠ y₃)
+    (heq : ({y₁, y₂, y₃} : Finset V) = {a, b, c})
+    (haff : AffineIndependent ℝ ![p a, p b, p c]) :
+    AffineIndependent ℝ ![p y₁, p y₂, p y₃] := by
+  have hab : a ≠ b := by
+    rintro rfl
+    exact absurd (haff.injective (a₁ := 0) (a₂ := 1) rfl) (by decide)
+  have hac : a ≠ c := by
+    rintro rfl
+    exact absurd (haff.injective (a₁ := 0) (a₂ := 2) rfl) (by decide)
+  have hbc : b ≠ c := by
+    rintro rfl
+    exact absurd (haff.injective (a₁ := 1) (a₂ := 2) rfl) (by decide)
+  have h := (affineIndependent_finset_of_triple (p := p) hab hac hbc rfl).mpr haff
+  exact (affineIndependent_finset_of_triple hy12 hy13 hy23 rfl).mp (heq ▸ h)
 
 /-- Open stability of embeddedness: if `K` is covered by `3`-vertex triangles `tris` that are
 affinely independent at `p` and satisfy `IsStep34Certified`, then every sufficiently close vertex

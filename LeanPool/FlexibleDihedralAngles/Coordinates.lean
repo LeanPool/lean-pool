@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/Coordinates.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 
 /- Source paper attribution (adapted work):
@@ -513,37 +514,20 @@ noncomputable def modSteffenPos : Fin 9 → EuclideanSpace ℝ (Fin 3)
 @[simp, grind =] theorem modSteffenPos_7 : modSteffenPos 7 = ptA2b := rfl
 @[simp, grind =] theorem modSteffenPos_8 : modSteffenPos 8 = ptB1b := rfl
 
+/-- Copy index (`0..3`) and source vertex in `Fin 9` for each vertex of $\mathscr{P}$. -/
+def polyPSource (v : Fin 26) : ℕ × Fin 9 :=
+  match v.val with
+  | 0 => (0, 0) | 1 => (0, 1) | 2 => (0, 2) | 3 => (0, 3) | 4 => (0, 4)
+  | 5 => (0, 5) | 6 => (0, 6) | 7 => (0, 7) | 8 => (0, 8)
+  | 9 => (1, 1) | 10 => (1, 4) | 11 => (1, 5) | 12 => (1, 6) | 13 => (1, 7) | 14 => (1, 8)
+  | 15 => (2, 1) | 16 => (2, 4) | 17 => (2, 5) | 18 => (2, 6) | 19 => (2, 7) | 20 => (2, 8)
+  | 21 => (3, 4) | 22 => (3, 5) | 23 => (3, 6) | 24 => (3, 7) | _ => (3, 8)
+
 /-- Canonical $26$-vertex coordinate map of $\mathscr{P}$: `0..8` are the vertices of
 $\mathscr{M}$; `9..14` are the remaining vertices of $K(\mathscr{M})$; `15..20` are those of
 $K^2(\mathscr{M})$; and `21..25` are those of $K^3(\mathscr{M})$. -/
 noncomputable def polyPPos (v : Fin 26) : EuclideanSpace ℝ (Fin 3) :=
-  match v.val with
-  | 0 => ptT1
-  | 1 => ptT2
-  | 2 => ptT3
-  | 3 => ptT4
-  | 4 => ptC2
-  | 5 => ptA2
-  | 6 => ptB1
-  | 7 => ptA2b
-  | 8 => ptB1b
-  | 9 => rotK ptT2
-  | 10 => rotK ptC2
-  | 11 => rotK ptA2
-  | 12 => rotK ptB1
-  | 13 => rotK ptA2b
-  | 14 => rotK ptB1b
-  | 15 => rotK (rotK ptT2)
-  | 16 => rotK (rotK ptC2)
-  | 17 => rotK (rotK ptA2)
-  | 18 => rotK (rotK ptB1)
-  | 19 => rotK (rotK ptA2b)
-  | 20 => rotK (rotK ptB1b)
-  | 21 => rotK (rotK (rotK ptC2))
-  | 22 => rotK (rotK (rotK ptA2))
-  | 23 => rotK (rotK (rotK ptB1))
-  | 24 => rotK (rotK (rotK ptA2b))
-  | _ => rotK (rotK (rotK ptB1b))
+  (rotK^[(polyPSource v).1]) (modSteffenPos (polyPSource v).2)
 
 @[simp, grind =] theorem polyPPos_0 : polyPPos 0 = ptT1 := rfl
 @[simp, grind =] theorem polyPPos_1 : polyPPos 1 = ptT2 := rfl
@@ -669,17 +653,17 @@ end Vertices
 
 section EdgeLengths
 
-private theorem dist_sq_eq_three (p q : EuclideanSpace ℝ (Fin 3)) :
+/-- Coordinate expansion of the squared distance in Euclidean three-space. -/
+theorem dist_sq_eq_three (p q : EuclideanSpace ℝ (Fin 3)) :
     dist p q ^ 2 = (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 := by
   rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_three]
   simp [Real.dist_eq, sq_abs, add_assoc]
 
-private theorem dist_eq_of_sq_eq {p q : EuclideanSpace ℝ (Fin 3)} {d : ℝ} (hd : 0 ≤ d)
+/-- Recover a nonnegative distance from its squared coordinate differences. -/
+theorem dist_eq_of_sq_eq_coords {p q : EuclideanSpace ℝ (Fin 3)} {d : ℝ} (hd : 0 ≤ d)
     (hsq : (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 = d ^ 2) :
-    dist p q = d := by
-  have h1 : dist p q ^ 2 = d ^ 2 := by
-    rw [dist_sq_eq_three, hsq]
-  exact (sq_eq_sq₀ dist_nonneg hd).mp h1
+    dist p q = d :=
+  (sq_eq_sq₀ dist_nonneg hd).mp (by rw [dist_sq_eq_three, hsq])
 
 private lemma sqrt_rhoVal_sq : Real.sqrt rhoVal ^ 2 = rhoVal :=
   Real.sq_sqrt rhoVal_nonneg
@@ -690,7 +674,7 @@ private lemma sqrt_167_sq : Real.sqrt 167 ^ 2 = 167 := by norm_num
 
 /-- Exact edge length $|T_1T_2| = 12$. -/
 theorem dist_ptT1_ptT2 : dist ptT1 ptT2 = 12 := by
-  apply dist_eq_of_sq_eq (by norm_num)
+  apply dist_eq_of_sq_eq_coords (by norm_num)
   simp only [ptT1, ptT2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val]
   have hs2 : Real.sqrt 2 ≠ 0 := by positivity
@@ -714,7 +698,7 @@ theorem dist_ptT3_ptT4 : dist ptT3 ptT4 = 12 := by
 
 /-- Exact modified edge length $|T_1T_4| = \sqrt{334}$. -/
 theorem dist_ptT1_ptT4 : dist ptT1 ptT4 = Real.sqrt 334 := by
-  apply dist_eq_of_sq_eq (Real.sqrt_nonneg 334)
+  apply dist_eq_of_sq_eq_coords (Real.sqrt_nonneg 334)
   simp only [ptT1, ptT4, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val]
   have hs2 : Real.sqrt 2 ≠ 0 := by positivity
@@ -724,7 +708,7 @@ theorem dist_ptT1_ptT4 : dist ptT1 ptT4 = Real.sqrt 334 := by
 
 /-- Exact edge length $|T_2T_3| = 11$. -/
 theorem dist_ptT2_ptT3 : dist ptT2 ptT3 = 11 := by
-  apply dist_eq_of_sq_eq (by norm_num)
+  apply dist_eq_of_sq_eq_coords (by norm_num)
   simp only [ptT2, ptT3, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val]
   have hs2 : Real.sqrt 2 ≠ 0 := by positivity
@@ -734,7 +718,7 @@ theorem dist_ptT2_ptT3 : dist ptT2 ptT3 = 11 := by
 
 /-- Exact edge length $|C_2T_2| = 10$. -/
 theorem dist_ptC2_ptT2 : dist ptC2 ptT2 = 10 := by
-  apply dist_eq_of_sq_eq (by norm_num)
+  apply dist_eq_of_sq_eq_coords (by norm_num)
   simp only [ptC2, ptT2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val]
   have hs2 : Real.sqrt 2 ≠ 0 := by positivity
@@ -793,7 +777,7 @@ private lemma dist_eq_of_q31_scaled {p q : EuclideanSpace ℝ (Fin 3)} {d : ℝ}
     (he1 : 167 * ((ux0 * vx1 + ux1 * vx0) + (uy0 * vy1 + uy1 * vy0)) +
         (uz0 * vz1 + uz1 * vz0) = 0) :
     dist p q = d := by
-  apply dist_eq_of_sq_eq hd
+  apply dist_eq_of_sq_eq_coords hd
   set s2 : ℝ := Real.sqrt 2
   set s31 : ℝ := Real.sqrt 31
   set s167 : ℝ := Real.sqrt 167
@@ -1288,14 +1272,15 @@ theorem rotK_mem_box {p : EuclideanSpace ℝ (Fin 3)} {lo hi : Fin 3 → ℤ}
     simp only [Fin.reduceFinMk, rotKBoxLo, rotKBoxHi, rotK_apply_two]
     exact ⟨hlo, hhi⟩
 
-/-- Copy index (`0..3`) and source vertex in `Fin 9` for each vertex of $\mathscr{P}$. -/
-def polyPSource (v : Fin 26) : ℕ × Fin 9 :=
-  match v.val with
-  | 0 => (0, 0) | 1 => (0, 1) | 2 => (0, 2) | 3 => (0, 3) | 4 => (0, 4)
-  | 5 => (0, 5) | 6 => (0, 6) | 7 => (0, 7) | 8 => (0, 8)
-  | 9 => (1, 1) | 10 => (1, 4) | 11 => (1, 5) | 12 => (1, 6) | 13 => (1, 7) | 14 => (1, 8)
-  | 15 => (2, 1) | 16 => (2, 4) | 17 => (2, 5) | 18 => (2, 6) | 19 => (2, 7) | 20 => (2, 8)
-  | 21 => (3, 4) | 22 => (3, 5) | 23 => (3, 6) | 24 => (3, 7) | _ => (3, 8)
+private theorem rotK_iterate_mem_box (k : ℕ) {p : EuclideanSpace ℝ (Fin 3)}
+    {lo hi : Fin 3 → ℤ} (hp : ∀ i, (lo i : ℝ) ≤ 1000 * p i ∧ 1000 * p i ≤ (hi i : ℝ)) :
+    ∀ i, (rotKBoxIterLo k lo hi i : ℝ) ≤ 1000 * (rotK^[k]) p i ∧
+      1000 * (rotK^[k]) p i ≤ (rotKBoxIterHi k lo hi i : ℝ) := by
+  induction k generalizing p lo hi with
+  | zero => exact hp
+  | succ k ih =>
+    simpa only [rotKBoxIterLo, rotKBoxIterHi, Function.iterate_succ_apply]
+      using ih (rotK_mem_box hp)
 
 /-- Lower integer endpoints of scale-$1000$ interval enclosures for the $26$ vertices of
 $\mathscr{P}$, propagated from `modSteffenBoxLo` and `modSteffenBoxHi` under $K$. -/
@@ -1313,34 +1298,8 @@ def polyPBoxHi (v : Fin 26) (i : Fin 3) : ℤ :=
 $1000$. -/
 theorem polyPPos_mem_box (v : Fin 26) (i : Fin 3) :
     (polyPBoxLo v i : ℝ) ≤ 1000 * polyPPos v i ∧
-      1000 * polyPPos v i ≤ (polyPBoxHi v i : ℝ) := by
-  fin_cases v
-  · exact modSteffenPos_mem_box 0 i
-  · exact modSteffenPos_mem_box 1 i
-  · exact modSteffenPos_mem_box 2 i
-  · exact modSteffenPos_mem_box 3 i
-  · exact modSteffenPos_mem_box 4 i
-  · exact modSteffenPos_mem_box 5 i
-  · exact modSteffenPos_mem_box 6 i
-  · exact modSteffenPos_mem_box 7 i
-  · exact modSteffenPos_mem_box 8 i
-  · exact rotK_mem_box (modSteffenPos_mem_box 1) i
-  · exact rotK_mem_box (modSteffenPos_mem_box 4) i
-  · exact rotK_mem_box (modSteffenPos_mem_box 5) i
-  · exact rotK_mem_box (modSteffenPos_mem_box 6) i
-  · exact rotK_mem_box (modSteffenPos_mem_box 7) i
-  · exact rotK_mem_box (modSteffenPos_mem_box 8) i
-  · exact rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 1)) i
-  · exact rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 4)) i
-  · exact rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 5)) i
-  · exact rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 6)) i
-  · exact rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 7)) i
-  · exact rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 8)) i
-  · exact rotK_mem_box (rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 4))) i
-  · exact rotK_mem_box (rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 5))) i
-  · exact rotK_mem_box (rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 6))) i
-  · exact rotK_mem_box (rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 7))) i
-  · exact rotK_mem_box (rotK_mem_box (rotK_mem_box (modSteffenPos_mem_box 8))) i
+      1000 * polyPPos v i ≤ (polyPBoxHi v i : ℝ) :=
+  rotK_iterate_mem_box _ (modSteffenPos_mem_box (polyPSource v).2) i
 
 end IntervalBounds
 

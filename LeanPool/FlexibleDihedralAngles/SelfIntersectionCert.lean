@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/SelfIntersectionCert.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 
 /- Source paper attribution (adapted work):
@@ -107,13 +108,15 @@ otherwise. -/
 def boxSign (iv : ℤ × ℤ) : ℤ :=
   if 0 < iv.1 then 1 else if iv.2 < 0 then -1 else 0
 
-private lemma ivSub_mem {a b : ℤ × ℤ} {x y : ℝ}
+/-- Enclosure of the difference of two values in integer intervals. -/
+theorem ivSub_mem {a b : ℤ × ℤ} {x y : ℝ}
     (hx : (a.1 : ℝ) ≤ x ∧ x ≤ (a.2 : ℝ)) (hy : (b.1 : ℝ) ≤ y ∧ y ≤ (b.2 : ℝ)) :
     ((ivSub a b).1 : ℝ) ≤ x - y ∧ x - y ≤ ((ivSub a b).2 : ℝ) := by
   simp only [ivSub, Int.cast_sub]
   exact ⟨by linarith, by linarith⟩
 
-private lemma ivAdd_mem {a b : ℤ × ℤ} {x y : ℝ}
+/-- Enclosure of the sum of two values in integer intervals. -/
+theorem ivAdd_mem {a b : ℤ × ℤ} {x y : ℝ}
     (hx : (a.1 : ℝ) ≤ x ∧ x ≤ (a.2 : ℝ)) (hy : (b.1 : ℝ) ≤ y ∧ y ≤ (b.2 : ℝ)) :
     ((ivAdd a b).1 : ℝ) ≤ x + y ∧ x + y ≤ ((ivAdd a b).2 : ℝ) := by
   simp only [ivAdd, Int.cast_add]
@@ -127,7 +130,8 @@ private lemma mul_between_endpoints {u v t c : ℝ} (hut : u ≤ t) (htv : t ≤
   · exact ⟨(min_le_right _ _).trans (mul_le_mul_of_nonpos_right htv hc),
       (mul_le_mul_of_nonpos_right hut hc).trans (le_max_left _ _)⟩
 
-private lemma ivMul_mem {a b : ℤ × ℤ} {x y : ℝ}
+/-- Enclosure of the product of two values in integer intervals. -/
+theorem ivMul_mem {a b : ℤ × ℤ} {x y : ℝ}
     (hx : (a.1 : ℝ) ≤ x ∧ x ≤ (a.2 : ℝ)) (hy : (b.1 : ℝ) ≤ y ∧ y ≤ (b.2 : ℝ)) :
     ((ivMul a b).1 : ℝ) ≤ x * y ∧ x * y ≤ ((ivMul a b).2 : ℝ) := by
   simp only [ivMul, Int.cast_min, Int.cast_max, Int.cast_mul]
@@ -211,7 +215,8 @@ private lemma neg_of_boxSign_eq_neg_one {V : Type*} {lo hi : V → Fin 3 → ℤ
       nlinarith
     · simp [hpos, hneg] at hs
 
-private lemma ne_zero_of_boxSign_ne_zero {V : Type*} {lo hi : V → Fin 3 → ℤ}
+/-- A signed determinant box certifies nonvanishing of the determinant. -/
+theorem ne_zero_of_boxSign_ne_zero {V : Type*} {lo hi : V → Fin 3 → ℤ}
     {p : V → EuclideanSpace ℝ (Fin 3)}
     (hbox : ∀ v i, (lo v i : ℝ) ≤ 1000 * p v i ∧ 1000 * p v i ≤ (hi v i : ℝ))
     {x₀ x₁ x₂ x₃ : V} (hs : boxSign (sixVolBox lo hi x₀ x₁ x₂ x₃) ≠ 0) :
@@ -483,152 +488,71 @@ theorem pairStep34Bool_sound {n : ℕ} {lo hi : Fin n → Fin 3 → ℤ}
     · rwa [hs (p w)]
     · rwa [hs (p w), neg_ne_zero]
 
-private lemma affineIndependent_triple_of_perm {V : Type*} [DecidableEq V]
-    {p : V → EuclideanSpace ℝ (Fin 3)} {a b c y₁ y₂ y₃ : V}
-    (hy12 : y₁ ≠ y₂) (hy13 : y₁ ≠ y₃) (hy23 : y₂ ≠ y₃)
-    (heq : ({y₁, y₂, y₃} : Finset V) = {a, b, c})
-    (haff : AffineIndependent ℝ ![p a, p b, p c]) :
-    AffineIndependent ℝ ![p y₁, p y₂, p y₃] := by
-  have h1 : AffineIndependent ℝ (fun v : ({a, b, c} : Finset V) ↦ p v.1) := by
-    by_cases hab : a = b
-    · subst hab
-      have h01 : (![p a, p a, p c] : Fin 3 → EuclideanSpace ℝ (Fin 3)) 0 = ![p a, p a, p c] 1 := rfl
-      have hinj := haff.injective
-      exact absurd (hinj h01) (by decide)
-    · by_cases hac : a = c
-      · subst hac
-        have h02 : (![p a, p b, p a] : Fin 3 → EuclideanSpace ℝ (Fin 3)) 0 =
-            ![p a, p b, p a] 2 := rfl
-        exact absurd (haff.injective h02) (by decide)
-      · by_cases hbc : b = c
-        · subst hbc
-          have h12 : (![p a, p b, p b] : Fin 3 → EuclideanSpace ℝ (Fin 3)) 1 =
-              ![p a, p b, p b] 2 := rfl
-          exact absurd (haff.injective h12) (by decide)
-        · exact (affineIndependent_finset_of_triple hab hac hbc rfl).mpr haff
-  have h2 : AffineIndependent ℝ (fun v : ({y₁, y₂, y₃} : Finset V) ↦ p v.1) := by
-    rwa [heq]
-  exact (affineIndependent_finset_of_triple hy12 hy13 hy23 rfl).mp h2
-
 end IntervalArithmetic
 
 /-! ### 2. Embeddedness and Open Stability of $\mathscr{M}$ -/
 
 section EmbeddednessM
 
-private def modSteffenCheckTris1 : List (Fin 9 × Fin 9 × Fin 9) :=
-  [(0, 1, 5), (0, 2, 6), (0, 5, 6), (1, 3, 7), (1, 4, 5), (1, 4, 7), (2, 3, 8)]
+/-- First batch of Steffen faces for the finite certificate check. -/
+def modSteffenCheckTris1 : List (Fin 9 × Fin 9 × Fin 9) := modSteffenTriList.take 7
 
-private def modSteffenCheckTris2 : List (Fin 9 × Fin 9 × Fin 9) :=
-  [(2, 4, 6), (2, 4, 8), (3, 7, 8), (4, 5, 6), (4, 7, 8), (0, 1, 3), (0, 2, 3)]
-
-private def modSteffenCheckEdges : List (Fin 9 × Fin 9) :=
-  [(0, 1), (0, 2), (0, 3), (0, 5), (0, 6), (1, 3), (1, 4), (1, 5), (1, 7), (2, 3), (2, 4),
-   (2, 6), (2, 8), (3, 7), (3, 8), (4, 5), (4, 6), (4, 7), (4, 8), (5, 6), (7, 8)]
+/-- Second batch of Steffen faces for the finite certificate check. -/
+def modSteffenCheckTris2 : List (Fin 9 × Fin 9 × Fin 9) := modSteffenTriList.drop 7
 
 private lemma modSteffenCheck1_ok :
-    (modSteffenCheckTris1.all fun t ↦ modSteffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris1.all fun t ↦ modSteffenEdgeList.all fun e ↦
       pairStep34Bool modSteffenBoxLo modSteffenBoxHi t e) = true := by
   decide
 
 private lemma modSteffenCheck2_ok :
-    (modSteffenCheckTris2.all fun t ↦ modSteffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris2.all fun t ↦ modSteffenEdgeList.all fun e ↦
       pairStep34Bool modSteffenBoxLo modSteffenBoxHi t e) = true := by
   decide
 
-private lemma mem_modSteffenCheckTris_of_mem {t : Finset (Fin 9)} (ht : t ∈ modSteffenTriangles) :
+/-- Every Steffen face occurs in the two certificate batches. -/
+theorem mem_modSteffenCheckTris_of_mem {t : Finset (Fin 9)} (ht : t ∈ modSteffenTriangles) :
     ∃ x ∈ modSteffenCheckTris1 ++ modSteffenCheckTris2, t = {x.1, x.2.1, x.2.2} := by
-  rw [modSteffenTriangles_def] at ht
-  simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-  rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨(0, 1, 5), by decide, rfl⟩
-  · exact ⟨(0, 2, 6), by decide, rfl⟩
-  · exact ⟨(0, 5, 6), by decide, rfl⟩
-  · exact ⟨(1, 3, 7), by decide, rfl⟩
-  · exact ⟨(1, 4, 5), by decide, rfl⟩
-  · exact ⟨(1, 4, 7), by decide, rfl⟩
-  · exact ⟨(2, 3, 8), by decide, rfl⟩
-  · exact ⟨(2, 4, 6), by decide, rfl⟩
-  · exact ⟨(2, 4, 8), by decide, rfl⟩
-  · exact ⟨(3, 7, 8), by decide, rfl⟩
-  · exact ⟨(4, 5, 6), by decide, rfl⟩
-  · exact ⟨(4, 7, 8), by decide, rfl⟩
-  · exact ⟨(0, 1, 3), by decide, rfl⟩
-  · exact ⟨(0, 2, 3), by decide, rfl⟩
+  rw [modSteffenCheckTris1, modSteffenCheckTris2, List.take_append_drop]
+  exact mem_listToTris_iff.mp ht
 
-private lemma mem_modSteffenCheckEdges_of_mem {e : Finset (Fin 9)} (he : e ∈ modSteffenEdges) :
-    ∃ x ∈ modSteffenCheckEdges, e = {x.1, x.2} := by
-  rw [modSteffenEdges_def, mem_edgesOfTriangles_iff] at he
-  obtain ⟨hcard, t, ht, hsub⟩ := he
-  obtain ⟨⟨a, b, c⟩, htri, rfl⟩ := mem_modSteffenCheckTris_of_mem ht
-  obtain ⟨u, v, huv, he_eq⟩ := Finset.card_eq_two.mp hcard
-  have hsub' : ({u, v} : Finset (Fin 9)) ⊆ {a, b, c} := he_eq ▸ hsub
-  have hu : u = a ∨ u = b ∨ u = c := by
-    have : u ∈ ({a, b, c} : Finset (Fin 9)) := hsub' (by simp)
-    simpa using this
-  have hv : v = a ∨ v = b ∨ v = c := by
-    have : v ∈ ({a, b, c} : Finset (Fin 9)) := hsub' (by simp)
-    simpa using this
-  have he_tri : ({u, v} : Finset (Fin 9)) = {a, b} ∨
-      ({u, v} : Finset (Fin 9)) = {a, c} ∨
-      ({u, v} : Finset (Fin 9)) = {b, c} := by
-    rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
-    · exact absurd rfl huv
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inl rfl)
-    · exact Or.inl (Finset.pair_comm _ _)
-    · exact absurd rfl huv
-    · exact Or.inr (Or.inr rfl)
-    · exact Or.inr (Or.inl (Finset.pair_comm _ _))
-    · exact Or.inr (Or.inr (Finset.pair_comm _ _))
-    · exact absurd rfl huv
-  have ht_edges_all :
-      ((modSteffenCheckTris1 ++ modSteffenCheckTris2).all fun p ↦
-        let hasPair (x y : Fin 9) : Bool :=
-          modSteffenCheckEdges.any fun q ↦ (q.1 == x && q.2 == y) || (q.1 == y && q.2 == x)
-        hasPair p.1 p.2.1 && hasPair p.1 p.2.2 && hasPair p.2.1 p.2.2) = true := by
-    decide
-  have hpair_ok : ∀ x y : Fin 9,
-      (modSteffenCheckEdges.any fun q ↦ (q.1 == x && q.2 == y) || (q.1 == y && q.2 == x)) = true →
-      ∃ q ∈ modSteffenCheckEdges, ({x, y} : Finset (Fin 9)) = {q.1, q.2} := by
-    intro x y h
-    obtain ⟨q, hqm, hq⟩ := List.any_eq_true.mp h
-    refine ⟨q, hqm, ?_⟩
-    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hq
-    rcases hq with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · rfl
-    · exact Finset.pair_comm _ _
-  have ht_ok := List.all_eq_true.mp ht_edges_all (a, b, c) htri
-  simp only [Bool.and_eq_true] at ht_ok
-  rw [he_eq]
-  rcases he_tri with h | h | h <;> rw [h]
-  · exact hpair_ok a b ht_ok.1.1
-  · exact hpair_ok a c ht_ok.1.2
-  · exact hpair_ok b c ht_ok.2
+/-- Every Steffen edge is represented by an edge pair in the incidence data. -/
+theorem mem_modSteffenEdgeList_of_mem {e : Finset (Fin 9)} (he : e ∈ modSteffenEdges) :
+    ∃ x ∈ modSteffenEdgeList, e = {x.1, x.2} := by
+  obtain ⟨a, b, c, d, habcd, rfl⟩ := exists_mem_modSteffenEdgeData_of_mem_modSteffenEdges he
+  exact ⟨(a, b), List.mem_map.mpr ⟨(a, b, c, d), habcd, rfl⟩, rfl⟩
 
-/-- Certified open determinant-sign property for $\mathscr{M}$. -/
-theorem isStep34Certified_modSteffen :
-    IsStep34Certified modSteffenTriangles modSteffenEdges modSteffenPos := by
-  have hall : ∀ t ∈ modSteffenCheckTris1 ++ modSteffenCheckTris2,
-      ∀ e ∈ modSteffenCheckEdges,
-      pairStep34Bool modSteffenBoxLo modSteffenBoxHi t e = true := by
-    intro t ht e he
-    rw [List.mem_append] at ht
-    rcases ht with h1 | h2
-    · exact List.all_eq_true.mp (List.all_eq_true.mp modSteffenCheck1_ok t h1) e he
-    · exact List.all_eq_true.mp (List.all_eq_true.mp modSteffenCheck2_ok t h2) e he
+/-- Turn the two triangle-edge checks for the Steffen mesh into its determinant certificate. -/
+theorem isStep34Certified_of_modSteffen_checks {lo hi : Fin 9 → Fin 3 → ℤ}
+    {p : Fin 9 → EuclideanSpace ℝ (Fin 3)}
+    (hbox : ∀ v i, (lo v i : ℝ) ≤ 1000 * p v i ∧ 1000 * p v i ≤ (hi v i : ℝ))
+    (hfirst : (modSteffenCheckTris1.all fun t ↦ modSteffenEdgeList.all fun e ↦
+      pairStep34Bool lo hi t e) = true)
+    (hsecond : (modSteffenCheckTris2.all fun t ↦ modSteffenEdgeList.all fun e ↦
+      pairStep34Bool lo hi t e) = true) :
+    IsStep34Certified modSteffenTriangles modSteffenEdges p := by
+  have hall (t) (ht : t ∈ modSteffenCheckTris1 ++ modSteffenCheckTris2) (e)
+      (he : e ∈ modSteffenEdgeList) : pairStep34Bool lo hi t e = true := by
+    rcases List.mem_append.mp ht with hfirst_mem | hsecond_mem
+    · exact List.all_eq_true.mp (List.all_eq_true.mp hfirst t hfirst_mem) e he
+    · exact List.all_eq_true.mp (List.all_eq_true.mp hsecond t hsecond_mem) e he
   constructor
   · intro t ht y₁ _ y₂ _ y₃ _ ht_eq hy12 hy13 hy23 e he z₁ _ z₂ _ he_eq hz12 hdisj
     obtain ⟨⟨a, b, c⟩, ht_mem, rfl⟩ := mem_modSteffenCheckTris_of_mem ht
-    obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_modSteffenCheckEdges_of_mem he
-    exact (pairStep34Bool_sound modSteffenPos_mem_box (hall _ ht_mem _ he_mem)).1
+    obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_modSteffenEdgeList_of_mem he
+    exact (pairStep34Bool_sound hbox (hall _ ht_mem _ he_mem)).1
       y₁ y₂ y₃ ht_eq hy12 hy13 hy23 z₁ z₂ he_eq hz12 hdisj
   · intro t ht y₁ _ y₂ _ y₃ _ ht_eq hy12 hy13 hy23 e he w _ he_eq hy1w hw_not
     obtain ⟨⟨a, b, c⟩, ht_mem, rfl⟩ := mem_modSteffenCheckTris_of_mem ht
-    obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_modSteffenCheckEdges_of_mem he
-    exact (pairStep34Bool_sound modSteffenPos_mem_box (hall _ ht_mem _ he_mem)).2
+    obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_modSteffenEdgeList_of_mem he
+    exact (pairStep34Bool_sound hbox (hall _ ht_mem _ he_mem)).2
       y₁ y₂ y₃ w ht_eq hy12 hy13 hy23 he_eq hy1w hw_not
+
+/-- Certified open determinant-sign property for $\mathscr{M}$. -/
+theorem isStep34Certified_modSteffen :
+    IsStep34Certified modSteffenTriangles modSteffenEdges modSteffenPos :=
+  isStep34Certified_of_modSteffen_checks modSteffenPos_mem_box
+    modSteffenCheck1_ok modSteffenCheck2_ok
 
 private def pairNoExceptionalBool {n : ℕ} (lo hi : Fin n → Fin 3 → ℤ)
     (t : Fin n × Fin n × Fin n) (e : Fin n × Fin n) : Bool :=
@@ -648,12 +572,12 @@ private def pairNoExceptionalBool {n : ℕ} (lo hi : Fin n → Fin 3 → ℤ)
     true
 
 private lemma modSteffenNoEx1_ok :
-    (modSteffenCheckTris1.all fun t ↦ modSteffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris1.all fun t ↦ modSteffenEdgeList.all fun e ↦
       pairNoExceptionalBool modSteffenBoxLo modSteffenBoxHi t e) = true := by
   decide
 
 private lemma modSteffenNoEx2_ok :
-    (modSteffenCheckTris2.all fun t ↦ modSteffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris2.all fun t ↦ modSteffenEdgeList.all fun e ↦
       pairNoExceptionalBool modSteffenBoxLo modSteffenBoxHi t e) = true := by
   decide
 
@@ -676,7 +600,7 @@ theorem modSteffen_no_exceptional_cases :
   refine ⟨?_, isStep34Certified_modSteffen.2⟩
   intro t ht y₁ _ y₂ _ y₃ _ ht_eq hy12 hy13 hy23 e he z₁ _ z₂ _ he_eq hz12 hdisj
   obtain ⟨⟨a, b, c⟩, ht_mem, rfl⟩ := mem_modSteffenCheckTris_of_mem ht
-  obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_modSteffenCheckEdges_of_mem he
+  obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_modSteffenEdgeList_of_mem he
   have hbool : pairNoExceptionalBool modSteffenBoxLo modSteffenBoxHi (a, b, c) (u₁, u₂) = true := by
     rw [List.mem_append] at ht_mem
     rcases ht_mem with h1 | h2
@@ -851,9 +775,6 @@ end EmbeddednessM
 
 section EmbeddednessP
 
-private def polyPOrbitCheckTris : List (Fin 26 × Fin 26 × Fin 26) :=
-  [(0, 1, 5), (0, 2, 6), (0, 5, 6), (1, 4, 5), (1, 4, 7), (4, 5, 6)]
-
 private def polyPCheckEdges1 : List (Fin 26 × Fin 26) :=
   (polyPEdgeData.take 36).map (fun p ↦ (p.1, p.2.1))
 
@@ -861,30 +782,22 @@ private def polyPCheckEdges2 : List (Fin 26 × Fin 26) :=
   (polyPEdgeData.drop 36).map (fun p ↦ (p.1, p.2.1))
 
 private lemma polyPOrbitCheck1_ok :
-    (polyPOrbitCheckTris.all fun t ↦ polyPCheckEdges1.all fun e ↦
+    (polyPOrbitRepList.all fun t ↦ polyPCheckEdges1.all fun e ↦
       pairStep34Bool polyPBoxLo polyPBoxHi t e) = true := by
   decide
 
 private lemma polyPOrbitCheck2_ok :
-    (polyPOrbitCheckTris.all fun t ↦ polyPCheckEdges2.all fun e ↦
+    (polyPOrbitRepList.all fun t ↦ polyPCheckEdges2.all fun e ↦
       pairStep34Bool polyPBoxLo polyPBoxHi t e) = true := by
   decide
 
-private lemma mem_polyPOrbitCheckTris_of_mem {r : Finset (Fin 26)} (hr : r ∈ polyPOrbitFaceReps) :
-    ∃ x ∈ polyPOrbitCheckTris, r = {x.1, x.2.1, x.2.2} := by
-  rw [polyPOrbitFaceReps_def] at hr
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hr
-  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨(0, 1, 5), by decide, rfl⟩
-  · exact ⟨(0, 2, 6), by decide, rfl⟩
-  · exact ⟨(0, 5, 6), by decide, rfl⟩
-  · exact ⟨(1, 4, 5), by decide, rfl⟩
-  · exact ⟨(1, 4, 7), by decide, rfl⟩
-  · exact ⟨(4, 5, 6), by decide, rfl⟩
+private lemma mem_polyPOrbitRepList_of_mem {r : Finset (Fin 26)} (hr : r ∈ polyPOrbitFaceReps) :
+    ∃ x ∈ polyPOrbitRepList, r = {x.1, x.2.1, x.2.2} :=
+  mem_listToTris_iff.mp hr
 
 private lemma polyPOrbitRep_certified :
     IsStep34Certified polyPOrbitFaceReps polyPEdges polyPPos := by
-  have hall : ∀ t ∈ polyPOrbitCheckTris, ∀ e ∈ polyPCheckEdges1 ++ polyPCheckEdges2,
+  have hall : ∀ t ∈ polyPOrbitRepList, ∀ e ∈ polyPCheckEdges1 ++ polyPCheckEdges2,
       pairStep34Bool polyPBoxLo polyPBoxHi t e = true := by
     intro t ht e he
     rw [List.mem_append] at he
@@ -903,12 +816,12 @@ private lemma polyPOrbitRep_certified :
     · exact List.mem_append_right _ (List.mem_map.mpr ⟨(a, b, c, d), h2, rfl⟩)
   constructor
   · intro r hr y₁ _ y₂ _ y₃ _ hr_eq hy12 hy13 hy23 e he z₁ _ z₂ _ he_eq hz12 hdisj
-    obtain ⟨⟨a, b, c⟩, hr_mem, rfl⟩ := mem_polyPOrbitCheckTris_of_mem hr
+    obtain ⟨⟨a, b, c⟩, hr_mem, rfl⟩ := mem_polyPOrbitRepList_of_mem hr
     obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := hed e he
     exact (pairStep34Bool_sound polyPPos_mem_box (hall _ hr_mem _ he_mem)).1
       y₁ y₂ y₃ hr_eq hy12 hy13 hy23 z₁ z₂ he_eq hz12 hdisj
   · intro r hr y₁ _ y₂ _ y₃ _ hr_eq hy12 hy13 hy23 e he w _ he_eq hy1w hw_not
-    obtain ⟨⟨a, b, c⟩, hr_mem, rfl⟩ := mem_polyPOrbitCheckTris_of_mem hr
+    obtain ⟨⟨a, b, c⟩, hr_mem, rfl⟩ := mem_polyPOrbitRepList_of_mem hr
     obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := hed e he
     exact (pairStep34Bool_sound polyPPos_mem_box (hall _ hr_mem _ he_mem)).2
       y₁ y₂ y₃ w hr_eq hy12 hy13 hy23 he_eq hy1w hw_not

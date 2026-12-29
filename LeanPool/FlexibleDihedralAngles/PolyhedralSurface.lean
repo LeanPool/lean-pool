@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/PolyhedralSurface.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 
 /- Source paper attribution (adapted work):
@@ -236,20 +237,12 @@ theorem image_polyhedronSet_isometryEquiv (K : AbstractSimplicialComplex V)
     g '' polyhedronSet K p = polyhedronSet K (g ∘ p) :=
   image_polyhedronSet_affineIsometryEquiv K p g.toRealAffineIsometryEquiv
 
-/-- If a vertex permutation $e : V \simeq V$ preserves the faces of $K$ and intertwines a linear
-isometry equivalence $g$ via $g(p(v)) = p(e(v))$, then $g$ maps `polyhedronSet K p` onto itself. -/
-theorem image_polyhedronSet_of_equiv [DecidableEq V] (K : AbstractSimplicialComplex V)
+/-- Relabeling the vertices by a permutation that preserves the faces of the complex does
+not change its realized surface. -/
+theorem polyhedronSet_comp_equiv [DecidableEq V] (K : AbstractSimplicialComplex V)
     (p : V → EuclideanSpace ℝ (Fin 3)) (e : V ≃ V)
-    (hK : K.toPreAbstractSimplicialComplex.map e = K.toPreAbstractSimplicialComplex)
-    (g : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
-    (hp : ∀ v, g (p v) = p (e v)) :
-    g '' polyhedronSet K p = polyhedronSet K p := by
-  have hg : (g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) '' polyhedronSet K p =
-      polyhedronSet K (p ∘ e) := by
-    have hcomp : (g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) ∘ p = p ∘ e :=
-      funext hp
-    simpa [hcomp] using image_polyhedronSet_affineIsometryEquiv K p g.toAffineIsometryEquiv
-  rw [hg]
+    (hK : K.toPreAbstractSimplicialComplex.map e = K.toPreAbstractSimplicialComplex) :
+    polyhedronSet K (p ∘ e) = polyhedronSet K p := by
   let fSimp : PreAbstractSimplicialComplex.SimplicialMap
       K.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex :=
     PreAbstractSimplicialComplex.SimplicialMap.ofMapLE e hK.le
@@ -290,6 +283,21 @@ theorem image_polyhedronSet_of_equiv [DecidableEq V] (K : AbstractSimplicialComp
     exact ⟨fSimp.realizationMap x, hreal_f x⟩
   · rintro ⟨x, rfl⟩
     exact ⟨gSimp.realizationMap x, by rw [← hreal_f, hreal_g]⟩
+
+/-- If a vertex permutation $e : V \simeq V$ preserves the faces of $K$ and intertwines a linear
+isometry equivalence $g$ via $g(p(v)) = p(e(v))$, then $g$ maps `polyhedronSet K p` onto itself. -/
+theorem image_polyhedronSet_of_equiv [DecidableEq V] (K : AbstractSimplicialComplex V)
+    (p : V → EuclideanSpace ℝ (Fin 3)) (e : V ≃ V)
+    (hK : K.toPreAbstractSimplicialComplex.map e = K.toPreAbstractSimplicialComplex)
+    (g : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
+    (hp : ∀ v, g (p v) = p (e v)) :
+    g '' polyhedronSet K p = polyhedronSet K p := by
+  have hg : (g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) '' polyhedronSet K p =
+      polyhedronSet K (p ∘ e) := by
+    have hcomp : (g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) ∘ p = p ∘ e :=
+      funext hp
+    simpa [hcomp] using image_polyhedronSet_affineIsometryEquiv K p g.toAffineIsometryEquiv
+  rw [hg, polyhedronSet_comp_equiv K p e hK]
 
 /-- A realized polyhedron has no self-intersections if its geometric realization map
 `realizeMap K p : K.Realization → EuclideanSpace ℝ (Fin 3)` is injective. -/
@@ -827,32 +835,6 @@ end FlexesAndCongruence
 
 section DihedralAngles
 
-private def fin3NeZeroEquiv : {x : Fin 3 // x ≠ 0} ≃ Fin 2 where
-  toFun x := ⟨x.1.val - 1, by omega⟩
-  invFun i := ⟨i.succ, Fin.succ_ne_zero i⟩
-  left_inv x := by
-    ext
-    have := x.2
-    have : x.1.val ≠ 0 := fun h ↦ this (Fin.ext h)
-    simp
-    omega
-  right_inv i := by
-    ext
-    simp
-
-private def fin4NeZeroEquiv : {x : Fin 4 // x ≠ 0} ≃ Fin 3 where
-  toFun x := ⟨x.1.val - 1, by omega⟩
-  invFun i := ⟨i.succ, Fin.succ_ne_zero i⟩
-  left_inv x := by
-    ext
-    have := x.2
-    have : x.1.val ≠ 0 := fun h ↦ this (Fin.ext h)
-    simp
-    omega
-  right_inv i := by
-    ext
-    simp
-
 /-- The component of $p_c - p_a$ orthogonal to the edge vector $p_b - p_a$ in $\mathbb{R}^3$. -/
 noncomputable def normalComp (pa pb pc : EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) :=
@@ -956,15 +938,10 @@ theorem normalComp_ne_zero_iff_affineIndependent {pa pb pc : EuclideanSpace ℝ 
   have hli_iff : (LinearIndependent ℝ fun i : {x : Fin 3 // x ≠ 0} ↦
       (![pa, pb, pc] i -ᵥ ![pa, pb, pc] 0 : EuclideanSpace ℝ (Fin 3))) ↔
       LinearIndependent ℝ f2 := by
-    refine linearIndependent_equiv' fin3NeZeroEquiv
-      (f := f2)
-      (g := fun i : {x : Fin 3 // x ≠ 0} ↦
-        (![pa, pb, pc] i -ᵥ ![pa, pb, pc] 0 : EuclideanSpace ℝ (Fin 3))) ?_
-    ext ⟨i, hi⟩
-    fin_cases i
-    · exact absurd rfl hi
-    · rfl
-    · rfl
+    refine (linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 3))
+      (g := f2) ?_).symm
+    funext i
+    fin_cases i <;> rfl
   rw [hli_iff, LinearIndependent.pair_iff]
   have hbe : pb - pa ≠ 0 := sub_ne_zero.mpr hab.symm
   constructor
@@ -1150,16 +1127,10 @@ theorem dihedralAngle_ne_zero_and_ne_pi_iff_affineIndependent
   have hli_iff : (LinearIndependent ℝ fun i : {x : Fin 4 // x ≠ 0} ↦
       (![pa, pb, pc, pd] i -ᵥ ![pa, pb, pc, pd] 0 : EuclideanSpace ℝ (Fin 3))) ↔
       LinearIndependent ℝ f3 := by
-    refine linearIndependent_equiv' fin4NeZeroEquiv
-      (f := f3)
-      (g := fun i : {x : Fin 4 // x ≠ 0} ↦
-        (![pa, pb, pc, pd] i -ᵥ ![pa, pb, pc, pd] 0 : EuclideanSpace ℝ (Fin 3))) ?_
-    ext ⟨i, hi⟩
-    fin_cases i
-    · exact absurd rfl hi
-    · rfl
-    · rfl
-    · rfl
+    refine (linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 4))
+      (g := f3) ?_).symm
+    funext i
+    fin_cases i <;> rfl
   rw [hli_iff, Fintype.linearIndependent_iff]
   set αc := ⟪pc - pa, pb - pa⟫ / ‖pb - pa‖ ^ 2
   set αd := ⟪pd - pa, pb - pa⟫ / ‖pb - pa‖ ^ 2

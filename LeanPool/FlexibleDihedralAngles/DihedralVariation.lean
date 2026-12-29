@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/DihedralVariation.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Victor Alexandrov, Evgenii Volokitin, "A
@@ -259,69 +260,24 @@ private lemma exists_Ioo_dist_ptC2Curve_ne {q : EuclideanSpace ℝ (Fin 3)} (hq 
   refine ⟨r, hr_pos, fun t ht hdist ↦ hr_ne t ht ?_⟩
   simp only [← dist_eq_norm, ptC2Curve_zero, hdist]
 
-private def ivNonzeroBool (iv : ℤ × ℤ) : Bool := decide (0 < iv.1) || decide (iv.2 < 0)
-
-private lemma sixVol_ne_zero_of_ivNonzeroBool {V : Type*} {lo hi : V → Fin 3 → ℤ}
-    {p : V → EuclideanSpace ℝ (Fin 3)}
-    (hbox : ∀ v i, (lo v i : ℝ) ≤ 1000 * p v i ∧ 1000 * p v i ≤ (hi v i : ℝ))
-    {a b c d : V} (hs : ivNonzeroBool (sixVolBox lo hi a b c d) = true) :
-    sixVol (p a) (p b) (p c) (p d) ≠ 0 := by
-  intro h0
-  obtain ⟨hlo, hhi⟩ := sixVol_mem_box hbox a b c d
-  rw [h0, mul_zero] at hlo hhi
-  simp only [ivNonzeroBool, Bool.or_eq_true, decide_eq_true_eq] at hs
-  rcases hs with hp | hn
-  · linarith [show (0 : ℝ) < ((sixVolBox lo hi a b c d).1 : ℝ) from Int.cast_pos.mpr hp]
-  · linarith [show ((sixVolBox lo hi a b c d).2 : ℝ) < 0 from Int.cast_lt_zero.mpr hn]
-
 private lemma octEdgeData_bricardUpper_ok :
     (octEdgeData.all fun p ↦
-      ivNonzeroBool (sixVolBox polyPBoxLo polyPBoxHi
+      boxSign (sixVolBox polyPBoxLo polyPBoxHi
         (bricardUpperMap p.1) (bricardUpperMap p.2.1)
-        (bricardUpperMap p.2.2.1) (bricardUpperMap p.2.2.2))) = true := by
+        (bricardUpperMap p.2.2.1) (bricardUpperMap p.2.2.2)) != 0) = true := by
   decide
 
 private lemma bricardUpper_sixVol_ne_zero {a b c d : Fin 6} (h : (a, b, c, d) ∈ octEdgeData) :
     sixVol (polyPPos (bricardUpperMap a)) (polyPPos (bricardUpperMap b))
       (polyPPos (bricardUpperMap c)) (polyPPos (bricardUpperMap d)) ≠ 0 :=
-  sixVol_ne_zero_of_ivNonzeroBool polyPPos_mem_box
-    (List.all_eq_true.mp octEdgeData_bricardUpper_ok (a, b, c, d) h)
+  ne_zero_of_boxSign_ne_zero polyPPos_mem_box
+    (by simpa using List.all_eq_true.mp octEdgeData_bricardUpper_ok (a, b, c, d) h)
 
 private lemma bricardLower_sixVol_ne_zero {a b c d : Fin 6} (h : (a, b, c, d) ∈ octEdgeData) :
     sixVol (polyPPos (bricardLowerMap a)) (polyPPos (bricardLowerMap b))
       (polyPPos (bricardLowerMap c)) (polyPPos (bricardLowerMap d)) ≠ 0 := by
   simp only [bricardLowerMap, ← rotL_polyPPos, sixVol_rotL]
   exact bricardUpper_sixVol_ne_zero h
-
-private lemma affineIndependent_triple_perm {V : Type*} [DecidableEq V]
-    {p : V → EuclideanSpace ℝ (Fin 3)} {a b c x y z : V}
-    (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z)
-    (heq : ({x, y, z} : Finset V) = {a, b, c})
-    (haff : AffineIndependent ℝ ![p a, p b, p c]) :
-    AffineIndependent ℝ ![p x, p y, p z] := by
-  let t₁ : Fin 3 → V := ![x, y, z]
-  let t₂ : Fin 3 → V := ![a, b, c]
-  let idx : V → Fin 3 := fun v ↦ if v = a then 0 else if v = b then 1 else 2
-  have ht₁_mem : ∀ i : Fin 3, t₁ i ∈ ({a, b, c} : Finset V) := fun i ↦ by
-    rw [← heq]; fin_cases i <;> simp [t₁]
-  have ht₂_idx : ∀ i : Fin 3, t₂ (idx (t₁ i)) = t₁ i := fun i ↦ by
-    have hm := ht₁_mem i
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hm
-    dsimp only [idx, t₂]
-    split_ifs <;> rcases hm with h | h | h <;> simp_all
-  have ht₁_inj : Function.Injective t₁ := by
-    intro i j hij; fin_cases i <;> fin_cases j <;> simp_all [t₁]
-  let emb : Fin 3 ↪ Fin 3 :=
-    ⟨fun i ↦ idx (t₁ i), fun i j hij ↦
-      ht₁_inj ((ht₂_idx i).symm.trans ((congrArg t₂ hij).trans (ht₂_idx j)))⟩
-  have hvec : ∀ j : Fin 3, ![p a, p b, p c] j = p (t₂ j) := fun j ↦ by fin_cases j <;> rfl
-  have hcomp : (![p a, p b, p c] ∘ emb) = ![p x, p y, p z] := by
-    ext i k
-    change (![p a, p b, p c] (idx (t₁ i))) k = (![p x, p y, p z] i) k
-    rw [hvec (idx (t₁ i)), ht₂_idx i]
-    fin_cases i <;> rfl
-  rw [← hcomp]
-  exact haff.comp_embedding emb
 
 private lemma oct_faces_and_dihed_of_sixVol {p₀ : Fin 6 → EuclideanSpace ℝ (Fin 3)}
     (hvol : ∀ {a b c d : Fin 6}, (a, b, c, d) ∈ octEdgeData →
@@ -350,8 +306,8 @@ private lemma oct_faces_and_dihed_of_sixVol {p₀ : Fin 6 → EuclideanSpace ℝ
     obtain ⟨-, -, -, -, -, -, huniq⟩ := octEdgeData_spec habcd
     obtain ⟨hc3, hd3, -⟩ := hedge_aff habcd
     rcases huniq {x, y, z} hxyz (heq_ab ▸ hxy_sub) with htc | htd
-    · exact affineIndependent_triple_perm hxy hxz hyz htc hc3
-    · exact affineIndependent_triple_perm hxy hxz hyz htd hd3
+    · exact affineIndependent_triple_of_perm hxy hxz hyz htc hc3
+    · exact affineIndependent_triple_of_perm hxy hxz hyz htd hd3
   · intro e he
     obtain ⟨a, b, c, d, habcd, rfl⟩ := exists_mem_octEdgeData_of_mem_octEdges he
     obtain ⟨-, -, hcard, -, htc, htd, huniq⟩ := octEdgeData_spec habcd
@@ -652,62 +608,26 @@ private lemma cramer3_polyPFlex_zero {p c b₁ b₂ : Fin 26} {vp : EuclideanSpa
   have hcram := cramer3_orthog (u₁ := polyPPos p - polyPPos c) eq_b₁ eq_b₂
   rwa [hpc_val] at hcram
 
-private def ivSub' (a b : ℤ × ℤ) : ℤ × ℤ := (a.1 - b.2, a.2 - b.1)
-private def ivAdd' (a b : ℤ × ℤ) : ℤ × ℤ := (a.1 + b.1, a.2 + b.2)
-private def ivMul' (a b : ℤ × ℤ) : ℤ × ℤ :=
-  let p₁ := a.1 * b.1; let p₂ := a.1 * b.2; let p₃ := a.2 * b.1; let p₄ := a.2 * b.2
-  (min (min p₁ p₂) (min p₃ p₄), max (max p₁ p₂) (max p₃ p₄))
-
-private lemma ivSub'_mem {a b : ℤ × ℤ} {x y : ℝ}
-    (hx : (a.1 : ℝ) ≤ x ∧ x ≤ (a.2 : ℝ)) (hy : (b.1 : ℝ) ≤ y ∧ y ≤ (b.2 : ℝ)) :
-    ((ivSub' a b).1 : ℝ) ≤ x - y ∧ x - y ≤ ((ivSub' a b).2 : ℝ) := by
-  simp only [ivSub', Int.cast_sub]; exact ⟨by linarith, by linarith⟩
-
-private lemma ivAdd'_mem {a b : ℤ × ℤ} {x y : ℝ}
-    (hx : (a.1 : ℝ) ≤ x ∧ x ≤ (a.2 : ℝ)) (hy : (b.1 : ℝ) ≤ y ∧ y ≤ (b.2 : ℝ)) :
-    ((ivAdd' a b).1 : ℝ) ≤ x + y ∧ x + y ≤ ((ivAdd' a b).2 : ℝ) := by
-  simp only [ivAdd', Int.cast_add]; exact ⟨by linarith, by linarith⟩
-
-private lemma mul_endpts {u v t c : ℝ} (hut : u ≤ t) (htv : t ≤ v) :
-    min (u * c) (v * c) ≤ t * c ∧ t * c ≤ max (u * c) (v * c) := by
-  rcases le_total 0 c with hc | hc
-  · exact ⟨(min_le_left _ _).trans (mul_le_mul_of_nonneg_right hut hc),
-      (mul_le_mul_of_nonneg_right htv hc).trans (le_max_right _ _)⟩
-  · exact ⟨(min_le_right _ _).trans (mul_le_mul_of_nonpos_right htv hc),
-      (mul_le_mul_of_nonpos_right hut hc).trans (le_max_left _ _)⟩
-
-private lemma ivMul'_mem {a b : ℤ × ℤ} {x y : ℝ}
-    (hx : (a.1 : ℝ) ≤ x ∧ x ≤ (a.2 : ℝ)) (hy : (b.1 : ℝ) ≤ y ∧ y ≤ (b.2 : ℝ)) :
-    ((ivMul' a b).1 : ℝ) ≤ x * y ∧ x * y ≤ ((ivMul' a b).2 : ℝ) := by
-  simp only [ivMul', Int.cast_min, Int.cast_max, Int.cast_mul]
-  obtain ⟨hx1, hx2⟩ := mul_endpts hx.1 hx.2 (c := y)
-  obtain ⟨hy1l, hy1r⟩ := mul_endpts hy.1 hy.2 (c := (a.1 : ℝ))
-  obtain ⟨hy2l, hy2r⟩ := mul_endpts hy.1 hy.2 (c := (a.2 : ℝ))
-  rw [mul_comm y (a.1 : ℝ)] at hy1l hy1r
-  rw [mul_comm y (a.2 : ℝ)] at hy2l hy2r
-  refine ⟨(min_le_min (by simpa [mul_comm] using hy1l) (by simpa [mul_comm] using hy2l)).trans hx1,
-    hx2.trans (max_le_max (by simpa [mul_comm] using hy1r) (by simpa [mul_comm] using hy2r))⟩
-
 private def ivDiff (u v : Fin 26) (i : Fin 3) : ℤ × ℤ :=
-  ivSub' (polyPBoxLo u i, polyPBoxHi u i) (polyPBoxLo v i, polyPBoxHi v i)
+  ivSub (polyPBoxLo u i, polyPBoxHi u i) (polyPBoxLo v i, polyPBoxHi v i)
 
 private def ivCross (u v : Fin 3 → ℤ × ℤ) (i : Fin 3) : ℤ × ℤ :=
   match i.1 with
-  | 0 => ivSub' (ivMul' (u 1) (v 2)) (ivMul' (u 2) (v 1))
-  | 1 => ivSub' (ivMul' (u 2) (v 0)) (ivMul' (u 0) (v 2))
-  | _ => ivSub' (ivMul' (u 0) (v 1)) (ivMul' (u 1) (v 0))
+  | 0 => ivSub (ivMul (u 1) (v 2)) (ivMul (u 2) (v 1))
+  | 1 => ivSub (ivMul (u 2) (v 0)) (ivMul (u 0) (v 2))
+  | _ => ivSub (ivMul (u 0) (v 1)) (ivMul (u 1) (v 0))
 
 private def ivDot (u v : Fin 3 → ℤ × ℤ) : ℤ × ℤ :=
-  ivAdd' (ivAdd' (ivMul' (u 0) (v 0)) (ivMul' (u 1) (v 1))) (ivMul' (u 2) (v 2))
+  ivAdd (ivAdd (ivMul (u 0) (v 0)) (ivMul (u 1) (v 1))) (ivMul (u 2) (v 2))
 
 private def velPairingBox (p₃ c₃ b₃₁ b₃₂ p₄ c₄ b₄₁ b₄₂ : Fin 26) : ℤ × ℤ :=
   let cr₃ := ivCross (ivDiff p₃ b₃₁) (ivDiff p₃ b₃₂)
   let cr₄ := ivCross (ivDiff p₄ b₄₁) (ivDiff p₄ b₄₂)
   let d₃ := ivDot (ivDiff p₃ c₃) cr₃
   let d₄ := ivDot (ivDiff p₄ c₄) cr₄
-  let w₃ := fun i ↦ ivMul' (ivDiff p₃ c₃ 2) (cr₃ i)
-  let w₄ := fun i ↦ ivMul' (ivDiff p₄ c₄ 2) (cr₄ i)
-  let diffW := fun i ↦ ivSub' (ivMul' d₄ (w₃ i)) (ivMul' d₃ (w₄ i))
+  let w₃ := fun i ↦ ivMul (ivDiff p₃ c₃ 2) (cr₃ i)
+  let w₄ := fun i ↦ ivMul (ivDiff p₄ c₄ 2) (cr₄ i)
+  let diffW := fun i ↦ ivSub (ivMul d₄ (w₃ i)) (ivMul d₃ (w₄ i))
   ivDot (ivDiff p₃ p₄) diffW
 
 private def velPairingNegBool (p₃ c₃ b₃₁ b₃₂ p₄ c₄ b₄₁ b₄₂ : Fin 26) : Bool :=
@@ -717,7 +637,7 @@ private lemma ivDiff_mem (u v : Fin 26) :
     ∀ i : Fin 3, ((ivDiff u v i).1 : ℝ) ≤ 1000 * (polyPPos u - polyPPos v) i ∧
       1000 * (polyPPos u - polyPPos v) i ≤ ((ivDiff u v i).2 : ℝ) := fun i ↦ by
   simpa only [ivDiff, PiLp.sub_apply, mul_sub] using
-    ivSub'_mem (polyPPos_mem_box u i) (polyPPos_mem_box v i)
+    ivSub_mem (polyPPos_mem_box u i) (polyPPos_mem_box v i)
 
 private lemma ivCross_mem {U V : Fin 3 → ℤ × ℤ} {u v : EuclideanSpace ℝ (Fin 3)} {S : ℝ}
     (hu : ∀ i, ((U i).1 : ℝ) ≤ S * u i ∧ S * u i ≤ ((U i).2 : ℝ))
@@ -725,15 +645,15 @@ private lemma ivCross_mem {U V : Fin 3 → ℤ × ℤ} {u v : EuclideanSpace ℝ
     ((ivCross U V i).1 : ℝ) ≤ S ^ 2 * cross3 u v i ∧
       S ^ 2 * cross3 u v i ≤ ((ivCross U V i).2 : ℝ) := by
   fin_cases i
-  · have h := ivSub'_mem (ivMul'_mem (hu 1) (hv 2)) (ivMul'_mem (hu 2) (hv 1))
+  · have h := ivSub_mem (ivMul_mem (hu 1) (hv 2)) (ivMul_mem (hu 2) (hv 1))
     simpa only [ivCross, Fin.zero_eta, cross3, Matrix.cons_val_zero,
       show S * u 1 * (S * v 2) - S * u 2 * (S * v 1) = S ^ 2 * (u 1 * v 2 - u 2 * v 1) by ring]
       using h
-  · have h := ivSub'_mem (ivMul'_mem (hu 2) (hv 0)) (ivMul'_mem (hu 0) (hv 2))
+  · have h := ivSub_mem (ivMul_mem (hu 2) (hv 0)) (ivMul_mem (hu 0) (hv 2))
     simpa only [ivCross, Fin.mk_one, cross3, Matrix.cons_val_one, Matrix.cons_val_zero,
       show S * u 2 * (S * v 0) - S * u 0 * (S * v 2) = S ^ 2 * (u 2 * v 0 - u 0 * v 2) by ring]
       using h
-  · have h := ivSub'_mem (ivMul'_mem (hu 0) (hv 1)) (ivMul'_mem (hu 1) (hv 0))
+  · have h := ivSub_mem (ivMul_mem (hu 0) (hv 1)) (ivMul_mem (hu 1) (hv 0))
     simpa only [ivCross, Fin.reduceFinMk, cross3, Matrix.cons_val,
       show S * u 0 * (S * v 1) - S * u 1 * (S * v 0) = S ^ 2 * (u 0 * v 1 - u 1 * v 0) by ring]
       using h
@@ -743,8 +663,8 @@ private lemma ivDot_mem {U V : Fin 3 → ℤ × ℤ} {u v : EuclideanSpace ℝ (
     (hv : ∀ i, ((V i).1 : ℝ) ≤ S₂ * v i ∧ S₂ * v i ≤ ((V i).2 : ℝ)) :
     ((ivDot U V).1 : ℝ) ≤ (S₁ * S₂) * ⟪u, v⟫_ℝ ∧
       (S₁ * S₂) * ⟪u, v⟫_ℝ ≤ ((ivDot U V).2 : ℝ) := by
-  have h := ivAdd'_mem (ivAdd'_mem (ivMul'_mem (hu 0) (hv 0)) (ivMul'_mem (hu 1) (hv 1)))
-    (ivMul'_mem (hu 2) (hv 2))
+  have h := ivAdd_mem (ivAdd_mem (ivMul_mem (hu 0) (hv 0)) (ivMul_mem (hu 1) (hv 1)))
+    (ivMul_mem (hu 2) (hv 2))
   have heq : (S₁ * S₂) * ⟪u, v⟫_ℝ =
       (S₁ * u 0) * (S₂ * v 0) + (S₁ * u 1) * (S₂ * v 1) + (S₁ * u 2) * (S₂ * v 2) := by
     rw [PiLp.inner_apply, Fin.sum_univ_three]
@@ -783,8 +703,8 @@ private lemma inner_vel_ne_zero_of_velPairingNegBool {p₃ c₃ b₃₁ b₃₂ 
       let cr := ivCross (ivDiff p b₁) (ivDiff p b₂)
       let d := ivDot (ivDiff p c) cr
       ((d.1 : ℝ) ≤ 1000 ^ 3 * velDet p c b₁ b₂ ∧ 1000 ^ 3 * velDet p c b₁ b₂ ≤ (d.2 : ℝ)) ∧
-      ∀ i : Fin 3, ((ivMul' (ivDiff p c 2) (cr i)).1 : ℝ) ≤ 1000 ^ 3 * velScaled p c b₁ b₂ i ∧
-        1000 ^ 3 * velScaled p c b₁ b₂ i ≤ ((ivMul' (ivDiff p c 2) (cr i)).2 : ℝ) := by
+      ∀ i : Fin 3, ((ivMul (ivDiff p c 2) (cr i)).1 : ℝ) ≤ 1000 ^ 3 * velScaled p c b₁ b₂ i ∧
+        1000 ^ 3 * velScaled p c b₁ b₂ i ≤ ((ivMul (ivDiff p c 2) (cr i)).2 : ℝ) := by
     intro cr d
     have hcr := ivCross_mem (ivDiff_mem p b₁) (ivDiff_mem p b₂)
     refine ⟨?_, fun i ↦ ?_⟩
@@ -794,14 +714,14 @@ private lemma inner_vel_ne_zero_of_velPairingNegBool {p₃ c₃ b₃₁ b₃₂ 
       simpa only [cr, velScaled, PiLp.smul_apply, smul_eq_mul,
         show 1000 * (polyPPos p 2 - polyPPos c 2) * (1000 ^ 2 * cross3 _ _ i) =
           1000 ^ 3 * ((polyPPos p 2 - polyPPos c 2) * cross3 _ _ i) by ring] using
-        ivMul'_mem hz (hcr i)
+        ivMul_mem hz (hcr i)
   obtain ⟨hd₃_mem, hw₃_mem⟩ := hdw p₃ c₃ b₃₁ b₃₂
   obtain ⟨hd₄_mem, hw₄_mem⟩ := hdw p₄ c₄ b₄₁ b₄₂
   let cr₃ := ivCross (ivDiff p₃ b₃₁) (ivDiff p₃ b₃₂)
   let cr₄ := ivCross (ivDiff p₄ b₄₁) (ivDiff p₄ b₄₂)
   let diffW : Fin 3 → ℤ × ℤ := fun i ↦
-    ivSub' (ivMul' (ivDot (ivDiff p₄ c₄) cr₄) (ivMul' (ivDiff p₃ c₃ 2) (cr₃ i)))
-      (ivMul' (ivDot (ivDiff p₃ c₃) cr₃) (ivMul' (ivDiff p₄ c₄ 2) (cr₄ i)))
+    ivSub (ivMul (ivDot (ivDiff p₄ c₄) cr₄) (ivMul (ivDiff p₃ c₃ 2) (cr₃ i)))
+      (ivMul (ivDot (ivDiff p₃ c₃) cr₃) (ivMul (ivDiff p₄ c₄ 2) (cr₄ i)))
   have hdiff_mem (i : Fin 3) :
       ((diffW i).1 : ℝ) ≤ 1000 ^ 6 *
           (velDet p₄ c₄ b₄₁ b₄₂ • velScaled p₃ c₃ b₃₁ b₃₂ -
@@ -815,7 +735,7 @@ private lemma inner_vel_ne_zero_of_velPairingNegBool {p₃ c₃ b₃₁ b₃₂ 
           1000 ^ 3 * velDet p₃ c₃ b₃₁ b₃₂ * (1000 ^ 3 * velScaled p₄ c₄ b₄₁ b₄₂ i) =
         1000 ^ 6 * (velDet p₄ c₄ b₄₁ b₄₂ * velScaled p₃ c₃ b₃₁ b₃₂ i -
           velDet p₃ c₃ b₃₁ b₃₂ * velScaled p₄ c₄ b₄₁ b₄₂ i) by ring] using
-      ivSub'_mem (ivMul'_mem hd₄_mem (hw₃_mem i)) (ivMul'_mem hd₃_mem (hw₄_mem i))
+      ivSub_mem (ivMul_mem hd₄_mem (hw₃_mem i)) (ivMul_mem hd₃_mem (hw₄_mem i))
   have htot := (ivDot_mem (ivDiff_mem p₃ p₄) hdiff_mem).2
   simp only [velPairingNegBool, decide_eq_true_eq] at hneg
   have hnegR : ((velPairingBox p₃ c₃ b₃₁ b₃₂ p₄ c₄ b₄₁ b₄₂).2 : ℝ) < 0 :=

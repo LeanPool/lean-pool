@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/Bricard.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 
 /- Source paper attribution (adapted work):
@@ -120,9 +121,6 @@ noncomputable def halfTurnLinearMap (u : EuclideanSpace ℝ (Fin 3)) :
     rw [hr, mul_smul, smul_sub]
 
 /-- Explicit vector formula for `halfTurnLinearMap`. -/
-theorem halfTurnLinearMap_def (u v : EuclideanSpace ℝ (Fin 3)) :
-    halfTurnLinearMap u v = (2 * (⟪v, u⟫_ℝ / ‖u‖ ^ 2)) • u - v := rfl
-
 @[simp, grind =] theorem halfTurnLinearMap_apply (u v : EuclideanSpace ℝ (Fin 3)) :
     halfTurnLinearMap u v = (2 * (⟪v, u⟫_ℝ / ‖u‖ ^ 2)) • u - v := rfl
 
@@ -528,40 +526,8 @@ theorem image_polyhedronSet_bricardType1Pos {a₁ a₂ b₁ b₂ c₂ : Euclidea
   let p := bricardType1Pos a₁ a₂ b₁ b₂ c₂
   have hcomp : (g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) ∘ p =
       p ∘ octBricardSymmIdx := funext fun v ↦ halfTurnPoint_bricardType1Pos h1 h2 hne v
-  rw [image_polyhedronSet_affineIsometryEquiv, hcomp]
-  have hmap1 : octComplex.toPreAbstractSimplicialComplex.map octBricardSymmIdx ≤
-      octComplex.toPreAbstractSimplicialComplex := map_octComplex_octBricardSymmIdx.le
-  let fSimp : PreAbstractSimplicialComplex.SimplicialMap
-      octComplex.toPreAbstractSimplicialComplex octComplex.toPreAbstractSimplicialComplex :=
-    PreAbstractSimplicialComplex.SimplicialMap.ofMapLE octBricardSymmIdx hmap1
-  have hreal (x : octComplex.Realization) :
-      realizeMap octComplex p (fSimp.realizationMap x) =
-        realizeMap octComplex (p ∘ octBricardSymmIdx) x := by
-    simp only [realizeMap_def, PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val]
-    rw [Finsupp.sum_mapDomain_index (fun v ↦ zero_smul ℝ (p v))
-      (fun v c₁ c₂ ↦ add_smul c₁ c₂ (p v))]
-    refine Finset.sum_congr rfl fun v _ ↦ ?_
-    rw [PreAbstractSimplicialComplex.SimplicialMap.coe_ofMapLE]
-    rfl
-  have hinvol (x : octComplex.Realization) :
-      fSimp.realizationMap (fSimp.realizationMap x) = x := by
-    apply Subtype.ext
-    rw [PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
-      PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
-      PreAbstractSimplicialComplex.SimplicialMap.coe_ofMapLE, ← Finsupp.mapDomain_comp]
-    have hid : (octBricardSymmIdx : Fin 6 → Fin 6) ∘ (octBricardSymmIdx : Fin 6 → Fin 6) = id :=
-      funext octBricardSymmIdx_apply_self
-    rw [hid, Finsupp.mapDomain_id]
-  ext y
-  simp only [mem_polyhedronSet_iff]
-  exact ⟨fun ⟨x, hx⟩ ↦ ⟨fSimp.realizationMap x, (hreal x).trans hx⟩,
-    fun ⟨x, hx⟩ ↦ ⟨fSimp.realizationMap x, by rw [← hreal, hinvol, hx]⟩⟩
-
-private def fin4NeZeroEquiv' : {i : Fin 4 // i ≠ 0} ≃ Fin 3 where
-  toFun x := ⟨x.1.val - 1, by omega⟩
-  invFun j := ⟨j.succ, Fin.succ_ne_zero j⟩
-  left_inv x := by ext; have hx : x.1.val ≠ 0 := fun h ↦ x.2 (Fin.ext h); simp; omega
-  right_inv j := by ext; simp
+  rw [image_polyhedronSet_affineIsometryEquiv, hcomp,
+    polyhedronSet_comp_equiv _ _ _ map_octComplex_octBricardSymmIdx]
 
 private lemma span_eq_top_of_linearIndependent_three
     {v : Fin 3 → EuclideanSpace ℝ (Fin 3)} (hv : LinearIndependent ℝ v) :
@@ -578,12 +544,7 @@ theorem eq_of_forall_dist_eq_of_affineIndependent {q : Fin 4 → EuclideanSpace 
   have hli_sub : LinearIndependent ℝ (fun i : {i : Fin 4 // i ≠ 0} ↦ q i.1 -ᵥ q 0) :=
     (affineIndependent_iff_linearIndependent_vsub ℝ q 0).mp haff
   have hv_li : LinearIndependent ℝ v := by
-    refine (linearIndependent_equiv' fin4NeZeroEquiv' ?_).mp hli_sub
-    ext ⟨i, hi⟩; fin_cases i
-    · exact absurd rfl hi
-    · rfl
-    · rfl
-    · rfl
+    exact (linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 4)) (g := v) rfl).mpr hli_sub
   have horth : ∀ j : Fin 3, ⟪x - y, v j⟫_ℝ = 0 := by
     intro j
     have h0 : ‖x - q 0‖ ^ 2 = ‖y - q 0‖ ^ 2 := by simp only [← dist_eq_norm, hd 0]
@@ -620,12 +581,6 @@ end BricardType1
 /-! ### 3. Two-Tetrahedra Rigidity Propagation, Diagonal Classification, and Lemma 1 -/
 
 section Lemma1
-
-private def fin3NeZeroEquiv' : {i : Fin 3 // i ≠ 0} ≃ Fin 2 where
-  toFun x := ⟨x.1.val - 1, by omega⟩
-  invFun j := ⟨j.succ, Fin.succ_ne_zero j⟩
-  left_inv x := by ext; have hx : x.1.val ≠ 0 := fun h ↦ x.2 (Fin.ext h); simp; omega
-  right_inv j := by ext; simp
 
 private lemma linearIsometry_fixing_plane_dichotomy
     {u₁ u₂ n : EuclideanSpace ℝ (Fin 3)}
@@ -754,12 +709,11 @@ theorem dist_const_of_dist_to_affIndep_triangle_const {α β : ℝ}
       (fun i : {i : Fin 3 // i ≠ 0} ↦ ![a α, b α, c α] i.1 -ᵥ ![a α, b α, c α] 0) :=
     (affineIndependent_iff_linearIndependent_vsub ℝ ![a α, b α, c α] 0).mp haff
   have hli : LinearIndependent ℝ ![b α - a α, c α - a α] := by
-    refine (linearIndependent_equiv' fin3NeZeroEquiv' ?_).mp hli_sub
-    ext ⟨i, hi⟩
-    fin_cases i
-    · exact absurd rfl hi
-    · rfl
-    · rfl
+    apply (linearIndependent_equiv' (finSuccAboveEquiv (0 : Fin 3))
+      (f := fun i : {i : Fin 3 // i ≠ 0} ↦ ![a α, b α, c α] i.1 -ᵥ ![a α, b α, c α] 0)
+      ?_).mpr hli_sub
+    funext i
+    fin_cases i <;> rfl
   obtain ⟨n, hn1, hu1n, hu2n⟩ := exists_unit_orth_two (b α - a α) (c α - a α)
   let d₁ : ℝ := dist (x α) (y α)
   let d₂ : ℝ := dist (x α) (y α - (2 * ⟪y α - a α, n⟫_ℝ) • n)

@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/Steffen.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Victor Alexandrov, Evgenii Volokitin, "A
@@ -62,13 +63,6 @@ open scoped InnerProductSpace Topology
 
 /-! ### 1. Exact Vertex Coordinates and Half-Turn Symmetry of $\mathscr{S}$ -/
 
-private lemma dist_sq_coords (p q : EuclideanSpace ℝ (Fin 3)) :
-    dist p q ^ 2 = (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 := by
-  rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_three]; simp [Real.dist_eq, sq_abs, add_assoc]
-private lemma dist_eq_of_sq_coords {p q : EuclideanSpace ℝ (Fin 3)} {d : ℝ} (hd : 0 ≤ d)
-    (hsq : (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 = d ^ 2) : dist p q = d :=
-  (sq_eq_sq₀ dist_nonneg hd).mp (by rw [dist_sq_coords, hsq])
-
 private noncomputable def sYc : ℝ := (Real.sqrt 166 + 3 * Real.sqrt 31) / 2
 private noncomputable def sAlphaY : ℝ := (sYc ^ 2 - 465 / 4) / (2 * sYc)
 private noncomputable def sBetaY : ℝ := 17 / (2 * sYc)
@@ -95,7 +89,7 @@ theorem steffenC2_def : steffenC2 = !₂[0, (Real.sqrt 166 + 3 * Real.sqrt 31) /
 $\frac{1}{2}(T_2 + T_3)$ along the $+y$ ray. -/
 theorem dist_steffenC2_midpoint_T2_T3 :
     dist steffenC2 ((1 / 2 : ℝ) • (steffenT2 + steffenT3)) = steffenCircleRadius := by
-  apply dist_eq_of_sq_coords steffenCircleRadius_pos.le
+  apply dist_eq_of_sq_eq_coords steffenCircleRadius_pos.le
   rw [steffenC2_def, steffenT2_def, steffenT3_def, steffenCircleRadius_def]
   simp only [PiLp.smul_apply, PiLp.add_apply, smul_eq_mul,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; ring
@@ -208,12 +202,8 @@ theorem steffenPos_def (v : Fin 9) :
 @[simp, grind =] theorem steffenRotL_steffenPos (v : Fin 9) :
     steffenRotL (steffenPos v) = steffenPos (modSteffenLIdx v) := by
   obtain ⟨h14, h41, h23, h32, hc2⟩ := steffenRotL_verts
-  have hv : (v, modSteffenLIdx v) ∈ ([(0, 3), (1, 2), (2, 1), (3, 0), (4, 4), (5, 8),
-      (6, 7), (7, 6), (8, 5)] : List (Fin 9 × Fin 9)) := by revert v; decide
-  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hv
-  rcases hv with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ <;>
-    (rw [h]; simp [steffenA2b_def, steffenB1b_def, h14, h41, h23, h32, hc2])
+  fin_cases v <;> simp [modSteffenLIdx, steffenA2b_def, steffenB1b_def, h14, h41, h23, h32, hc2]
+
 /-- Surface-level half-turn symmetry of the unmodified Steffen polyhedron $\mathscr{S}$:
 `steffenRotL` maps `polyhedronSet modSteffenComplex steffenPos` onto itself. -/
 theorem steffenRotL_steffen_invariant :
@@ -334,7 +324,7 @@ theorem steffenPos_mem_box (v : Fin 9) (i : Fin 3) :
 
 /-- Exact edge length $|C_2 T_2| = 10$ of $\mathscr{S}$. -/
 theorem dist_steffenC2_steffenT2 : dist steffenC2 steffenT2 = 10 := by
-  apply dist_eq_of_sq_coords (by norm_num); rw [steffenC2_def, steffenT2_def]
+  apply dist_eq_of_sq_eq_coords (by norm_num); rw [steffenC2_def, steffenT2_def]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   linear_combination (9 / 4 : ℝ) * Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 31)
 /-- Exact edge length $|C_2 T_3| = 10$ of $\mathscr{S}$. -/
@@ -375,8 +365,8 @@ private lemma steffen_quad_branch_dists {z : ℝ} (hsq : (sQuadA * z + sQuadB) ^
       (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2) + 11 * p 0 - Real.sqrt 166 * p 1 +
         121 / 4 + Real.sqrt 166 ^ 2 / 4 by ring,
       hsum, hx_rel, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 166)]; ring
-  exact ⟨dist_eq_of_sq_coords (by norm_num) hT1, dist_eq_of_sq_coords (by norm_num) hT2,
-    dist_eq_of_sq_coords (by norm_num) hC2⟩
+  exact ⟨dist_eq_of_sq_eq_coords (by norm_num) hT1, dist_eq_of_sq_eq_coords (by norm_num) hT2,
+    dist_eq_of_sq_eq_coords (by norm_num) hC2⟩
 
 private lemma sZPlus_sq : (sQuadA * sZPlus + sQuadB) ^ 2 = sDisc := by
   rw [show sQuadA * sZPlus + sQuadB = Real.sqrt sDisc by
@@ -399,7 +389,7 @@ private def reflectX (p : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 
   !₂[-p 0, p 1, p 2]
 private lemma dist_reflectX (p q : EuclideanSpace ℝ (Fin 3)) :
     dist (reflectX p) (reflectX q) = dist p q := by
-  apply dist_eq_of_sq_coords dist_nonneg; rw [dist_sq_coords]
+  apply dist_eq_of_sq_eq_coords dist_nonneg; rw [dist_sq_eq_three]
   simp only [reflectX, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; ring
 private lemma reflectX_involutive (p : EuclideanSpace ℝ (Fin 3)) : reflectX (reflectX p) = p := by
   ext i; fin_cases i <;> simp [reflectX]
@@ -430,20 +420,20 @@ private lemma eq_steffenA2_or_reflectX_steffenB1 {p : EuclideanSpace ℝ (Fin 3)
     p = steffenA2 ∨ p = reflectX steffenB1 := by
   have hA_ne : sQuadA ≠ 0 := sQuadA_pos.ne'; have hyc_ne : sYc ≠ 0 := sYc_pos.ne'
   have h1sq : p 0 ^ 2 + p 1 ^ 2 + (p 2 - 17 / 2) ^ 2 = 100 := by
-    have hd := congrArg (· ^ 2) h1; rw [dist_sq_coords, steffenT1_def] at hd
+    have hd := congrArg (· ^ 2) h1; rw [dist_sq_eq_three, steffenT1_def] at hd
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, sub_zero] at hd; linarith
   have hsum : p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2 = 111 / 4 + 17 * p 2 := by linear_combination h1sq
   have h3sq : p 0 ^ 2 + (p 1 - sYc) ^ 2 + p 2 ^ 2 = 144 := by
     have hd := congrArg (· ^ 2) h3
     have hc : steffenC2 0 = 0 ∧ steffenC2 1 = sYc ∧ steffenC2 2 = 0 := ⟨rfl, rfl, rfl⟩
-    rw [dist_sq_coords, hc.1, hc.2.1, hc.2.2, sub_zero, sub_zero] at hd; linarith
+    rw [dist_sq_eq_three, hc.1, hc.2.1, hc.2.2, sub_zero, sub_zero] at hd; linarith
   have hy_mul : 2 * sYc * p 1 = (sYc ^ 2 - 465 / 4) + 17 * p 2 := by
     rw [show p 0 ^ 2 + (p 1 - sYc) ^ 2 + p 2 ^ 2 =
       (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2) - 2 * sYc * p 1 + sYc ^ 2 by ring, hsum] at h3sq; linarith
   have hy_eq : p 1 = sAlphaY + sBetaY * p 2 := by
     dsimp only [sAlphaY, sBetaY]; field_simp [hyc_ne]; linarith [hy_mul]
   have h2sq : (p 0 + 11 / 2) ^ 2 + (p 1 - Real.sqrt 166 / 2) ^ 2 + p 2 ^ 2 = 25 := by
-    have hd := congrArg (· ^ 2) h2; rw [dist_sq_coords, steffenT2_def] at hd
+    have hd := congrArg (· ^ 2) h2; rw [dist_sq_eq_three, steffenT2_def] at hd
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, sub_zero] at hd
     linarith [congrArg (· ^ 2) (show p 0 - -(11 : ℝ) / 2 = p 0 + 11 / 2 by ring)]
   have hx_mul : 11 * p 0 = Real.sqrt 166 * p 1 - 17 * p 2 - 149 / 2 := by
@@ -493,7 +483,7 @@ theorem steffenB1_eq_bricardOppositeVertex :
     rw [← reflectX_verts.2.2.2, dist_reflectX]; exact hbC2
   rcases eq_steffenA2_or_reflectX_steffenB1 hrT1 hrT2 hrC2 with hwrong | hright
   · exfalso; have hb_eq : b = reflectX steffenA2 := by rw [← reflectX_involutive b, hwrong]
-    have hdsq := congrArg (· ^ 2) hbA2; rw [hb_eq, dist_sq_coords] at hdsq
+    have hdsq := congrArg (· ^ 2) hbA2; rw [hb_eq, dist_sq_eq_three] at hdsq
     simp only [reflectX, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
       sub_self] at hdsq; nlinarith [steffenA2_mem_box.1.2]
   · have hb_eq := congrArg reflectX hright
@@ -585,71 +575,18 @@ theorem dist_steffenPos_eq_modSteffenPos_of_ne {u v : Fin 9}
 
 /-! ### 4. Embeddedness, Non-Vanishing Determinants, and Open Stability of $\mathscr{S}$ -/
 
-private lemma ne_zero_of_steffen_boxSign {x₀ x₁ x₂ x₃ : Fin 9}
-    (hs : boxSign (sixVolBox steffenBoxLo steffenBoxHi x₀ x₁ x₂ x₃) ≠ 0) :
-    sixVol (steffenPos x₀) (steffenPos x₁) (steffenPos x₂) (steffenPos x₃) ≠ 0 := by
-  let iv := sixVolBox steffenBoxLo steffenBoxHi x₀ x₁ x₂ x₃
-  have hmem := sixVol_mem_box steffenPos_mem_box x₀ x₁ x₂ x₃
-  by_cases hpos : 0 < iv.1
-  · intro h0; rw [h0, mul_zero] at hmem; linarith [Int.cast_pos (R := ℝ).mpr hpos]
-  · by_cases hneg : iv.2 < 0
-    · intro h0; rw [h0, mul_zero] at hmem; linarith [Int.cast_lt_zero (R := ℝ).mpr hneg]
-    · exact absurd (by change (if 0 < iv.1 then (1 : ℤ) else if iv.2 < 0 then -1 else 0) = 0
-                       split_ifs; omega) hs
-
-private def steffenCheckTris1 : List (Fin 9 × Fin 9 × Fin 9) :=
-  [(0, 1, 5), (0, 2, 6), (0, 5, 6), (1, 3, 7), (1, 4, 5), (1, 4, 7), (2, 3, 8)]
-private def steffenCheckTris2 : List (Fin 9 × Fin 9 × Fin 9) :=
-  [(2, 4, 6), (2, 4, 8), (3, 7, 8), (4, 5, 6), (4, 7, 8), (0, 1, 3), (0, 2, 3)]
-private def steffenCheckEdges : List (Fin 9 × Fin 9) :=
-  [(0, 1), (0, 2), (0, 3), (0, 5), (0, 6), (1, 3), (1, 4), (1, 5), (1, 7), (2, 3), (2, 4),
-   (2, 6), (2, 8), (3, 7), (3, 8), (4, 5), (4, 6), (4, 7), (4, 8), (5, 6), (7, 8)]
 private lemma steffenCheck1_ok :
-    (steffenCheckTris1.all fun t ↦ steffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris1.all fun t ↦ modSteffenEdgeList.all fun e ↦
       pairStep34Bool steffenBoxLo steffenBoxHi t e) = true := by decide
 private lemma steffenCheck2_ok :
-    (steffenCheckTris2.all fun t ↦ steffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris2.all fun t ↦ modSteffenEdgeList.all fun e ↦
       pairStep34Bool steffenBoxLo steffenBoxHi t e) = true := by decide
-
-private lemma mem_steffenCheckTris_of_mem {t : Finset (Fin 9)} (ht : t ∈ modSteffenTriangles) :
-    ∃ x ∈ steffenCheckTris1 ++ steffenCheckTris2, t = {x.1, x.2.1, x.2.2} := by
-  rw [modSteffenTriangles_def] at ht; simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-  rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  all_goals first
-    | exact ⟨(0, 1, 5), by decide, rfl⟩ | exact ⟨(0, 2, 6), by decide, rfl⟩
-    | exact ⟨(0, 5, 6), by decide, rfl⟩ | exact ⟨(1, 3, 7), by decide, rfl⟩
-    | exact ⟨(1, 4, 5), by decide, rfl⟩ | exact ⟨(1, 4, 7), by decide, rfl⟩
-    | exact ⟨(2, 3, 8), by decide, rfl⟩ | exact ⟨(2, 4, 6), by decide, rfl⟩
-    | exact ⟨(2, 4, 8), by decide, rfl⟩ | exact ⟨(3, 7, 8), by decide, rfl⟩
-    | exact ⟨(4, 5, 6), by decide, rfl⟩ | exact ⟨(4, 7, 8), by decide, rfl⟩
-    | exact ⟨(0, 1, 3), by decide, rfl⟩ | exact ⟨(0, 2, 3), by decide, rfl⟩
-private lemma mem_steffenCheckEdges_of_mem {e : Finset (Fin 9)} (he : e ∈ modSteffenEdges) :
-    ∃ x ∈ steffenCheckEdges, e = {x.1, x.2} := by
-  obtain ⟨a, b, c, d, habcd, rfl⟩ := exists_mem_modSteffenEdgeData_of_mem_modSteffenEdges he
-  have hmap : modSteffenEdgeData.map (fun p ↦ (p.1, p.2.1)) = steffenCheckEdges := rfl
-  exact ⟨(a, b), hmap ▸ List.mem_map.mpr ⟨(a, b, c, d), habcd, rfl⟩, rfl⟩
 
 /-- Certified open orientation-determinant disjointness property for the unmodified Steffen
 polyhedron $\mathscr{S}$. -/
 theorem isStep34Certified_steffen :
-    IsStep34Certified modSteffenTriangles modSteffenEdges steffenPos := by
-  have hall (t) (ht : t ∈ steffenCheckTris1 ++ steffenCheckTris2) (e)
-      (he : e ∈ steffenCheckEdges) : pairStep34Bool steffenBoxLo steffenBoxHi t e = true := by
-    rcases List.mem_append.mp ht with h1 | h2
-    · exact List.all_eq_true.mp (List.all_eq_true.mp steffenCheck1_ok t h1) e he
-    · exact List.all_eq_true.mp (List.all_eq_true.mp steffenCheck2_ok t h2) e he
-  constructor
-  · intro t ht y₁ _ y₂ _ y₃ _ ht_eq hy12 hy13 hy23 e he z₁ _ z₂ _ he_eq hz12 hdisj
-    obtain ⟨⟨a, b, c⟩, ht_mem, rfl⟩ := mem_steffenCheckTris_of_mem ht
-    obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_steffenCheckEdges_of_mem he
-    exact (pairStep34Bool_sound steffenPos_mem_box (hall _ ht_mem _ he_mem)).1
-      y₁ y₂ y₃ ht_eq hy12 hy13 hy23 z₁ z₂ he_eq hz12 hdisj
-  · intro t ht y₁ _ y₂ _ y₃ _ ht_eq hy12 hy13 hy23 e he w _ he_eq hy1w hw_not
-    obtain ⟨⟨a, b, c⟩, ht_mem, rfl⟩ := mem_steffenCheckTris_of_mem ht
-    obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_steffenCheckEdges_of_mem he
-    exact (pairStep34Bool_sound steffenPos_mem_box (hall _ ht_mem _ he_mem)).2
-      y₁ y₂ y₃ w ht_eq hy12 hy13 hy23 he_eq hy1w hw_not
+    IsStep34Certified modSteffenTriangles modSteffenEdges steffenPos :=
+  isStep34Certified_of_modSteffen_checks steffenPos_mem_box steffenCheck1_ok steffenCheck2_ok
 
 private def steffenNoExceptionalBool (t : Fin 9 × Fin 9 × Fin 9) (e : Fin 9 × Fin 9) : Bool :=
   let (a, b, c) := t; let (z₁, z₂) := e
@@ -661,10 +598,10 @@ private def steffenNoExceptionalBool (t : Fin 9 × Fin 9 × Fin 9) (e : Fin 9 ×
     boxSign (sixVolBox steffenBoxLo steffenBoxHi z₁ z₂ c a) != 0
   else true
 private lemma steffenNoEx1_ok :
-    (steffenCheckTris1.all fun t ↦ steffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris1.all fun t ↦ modSteffenEdgeList.all fun e ↦
       steffenNoExceptionalBool t e) = true := by decide
 private lemma steffenNoEx2_ok :
-    (steffenCheckTris2.all fun t ↦ steffenCheckEdges.all fun e ↦
+    (modSteffenCheckTris2.all fun t ↦ modSteffenEdgeList.all fun e ↦
       steffenNoExceptionalBool t e) = true := by decide
 
 /-- For every triangle `t` and edge `e` of $\mathscr{S}$, if `t` and `e` are disjoint then all five
@@ -685,8 +622,8 @@ theorem steffen_no_exceptional_cases :
         sixVol (steffenPos y₁) (steffenPos y₂) (steffenPos y₃) (steffenPos w) ≠ 0) := by
   refine ⟨?_, isStep34Certified_steffen.2⟩
   intro t ht y₁ _ y₂ _ y₃ _ ht_eq hy12 hy13 hy23 e he z₁ _ z₂ _ he_eq hz12 hdisj
-  obtain ⟨⟨a, b, c⟩, ht_mem, rfl⟩ := mem_steffenCheckTris_of_mem ht
-  obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_steffenCheckEdges_of_mem he
+  obtain ⟨⟨a, b, c⟩, ht_mem, rfl⟩ := mem_modSteffenCheckTris_of_mem ht
+  obtain ⟨⟨u₁, u₂⟩, he_mem, rfl⟩ := mem_modSteffenEdgeList_of_mem he
   have hbool : steffenNoExceptionalBool (a, b, c) (u₁, u₂) = true := by
     rcases List.mem_append.mp ht_mem with h1 | h2
     · exact List.all_eq_true.mp (List.all_eq_true.mp steffenNoEx1_ok (a, b, c) h1) (u₁, u₂) he_mem
@@ -699,9 +636,11 @@ theorem steffen_no_exceptional_cases :
   dsimp only [steffenNoExceptionalBool] at hbool
   simp only [hnot, ↓reduceIte, Bool.and_eq_true, bne_iff_ne, ne_eq] at hbool
   rcases hbool with ⟨⟨⟨⟨hu1, hu2⟩, he1⟩, he2⟩, he3⟩
-  have hnz_u1 := ne_zero_of_steffen_boxSign hu1; have hnz_u2 := ne_zero_of_steffen_boxSign hu2
-  have hnz_e1 := ne_zero_of_steffen_boxSign he1; have hnz_e2 := ne_zero_of_steffen_boxSign he2
-  have hnz_e3 := ne_zero_of_steffen_boxSign he3
+  have hnz_u1 := ne_zero_of_boxSign_ne_zero steffenPos_mem_box hu1
+  have hnz_u2 := ne_zero_of_boxSign_ne_zero steffenPos_mem_box hu2
+  have hnz_e1 := ne_zero_of_boxSign_ne_zero steffenPos_mem_box he1
+  have hnz_e2 := ne_zero_of_boxSign_ne_zero steffenPos_mem_box he2
+  have hnz_e3 := ne_zero_of_boxSign_ne_zero steffenPos_mem_box he3
   have hz_perm : (z₁ = u₁ ∧ z₂ = u₂) ∨ (z₁ = u₂ ∧ z₂ = u₁) := by
     have hz1 : z₁ = u₁ ∨ z₁ = u₂ := by
       simpa using (he_eq.symm ▸ by simp : z₁ ∈ ({u₁, u₂} : Finset (Fin 9)))
@@ -740,21 +679,6 @@ private lemma steffenEdgeData_sixVol_ok :
       boxSign (sixVolBox steffenBoxLo steffenBoxHi p.1 p.2.1 p.2.2.1 p.2.2.2) != 0) = true := by
   decide
 
-private lemma affineIndependent_steffen_perm {a b c y₁ y₂ y₃ : Fin 9}
-    (hy12 : y₁ ≠ y₂) (hy13 : y₁ ≠ y₃) (hy23 : y₂ ≠ y₃)
-    (heq : ({y₁, y₂, y₃} : Finset (Fin 9)) = {a, b, c})
-    (haff : AffineIndependent ℝ ![steffenPos a, steffenPos b, steffenPos c]) :
-    AffineIndependent ℝ ![steffenPos y₁, steffenPos y₂, steffenPos y₃] := by
-  have h1 : AffineIndependent ℝ (fun v : ({a, b, c} : Finset (Fin 9)) ↦ steffenPos v.1) := by
-    by_cases hab : a = b
-    · subst hab; exact absurd (haff.injective (a₁ := 0) (a₂ := 1) rfl) (by decide)
-    · by_cases hac : a = c
-      · subst hac; exact absurd (haff.injective (a₁ := 0) (a₂ := 2) rfl) (by decide)
-      · by_cases hbc : b = c
-        · subst hbc; exact absurd (haff.injective (a₁ := 1) (a₂ := 2) rfl) (by decide)
-        · exact (affineIndependent_finset_of_triple hab hac hbc rfl).mpr haff
-  exact (affineIndependent_finset_of_triple hy12 hy13 hy23 rfl).mp (heq ▸ h1)
-
 /-- Every triangular face of the unmodified Steffen polyhedron $\mathscr{S}$ has affinely
 independent vertices in $\mathbb{R}^3$. -/
 theorem affineIndependent_face_steffen :
@@ -766,7 +690,7 @@ theorem affineIndependent_face_steffen :
     ⟨Finset.card_pair hy12, t, ht, by rw [ht_eq]; intro z hz; simp at hz ⊢; tauto⟩
   obtain ⟨a, b, c, d, habcd, he_eq⟩ := exists_mem_modSteffenEdgeData_of_mem_modSteffenEdges he
   have hnz : sixVol (steffenPos a) (steffenPos b) (steffenPos c) (steffenPos d) ≠ 0 :=
-    ne_zero_of_steffen_boxSign
+    ne_zero_of_boxSign_ne_zero steffenPos_mem_box
       (by simpa using List.all_eq_true.mp steffenEdgeData_sixVol_ok (a, b, c, d) habcd)
   have h4 := (sixVol_ne_zero_iff_affineIndependent _ _ _ _).mp hnz
   have hmem_t : t = {a, b, c} ∨ t = {a, b, d} := (modSteffenEdgeData_spec habcd).2.2.2.2.2.2 t ht
@@ -777,13 +701,13 @@ theorem affineIndependent_face_steffen :
         ⟨![0, 1, 2], fun i j hij ↦ by fin_cases i <;> fin_cases j <;> simp_all⟩
       have hc : (![steffenPos a, steffenPos b, steffenPos c, steffenPos d] ∘ f) =
           ![steffenPos a, steffenPos b, steffenPos c] := by ext i j; fin_cases i <;> rfl
-      exact affineIndependent_steffen_perm hy12 hy13 hy23 (ht_eq.symm.trans htc)
+      exact affineIndependent_triple_of_perm hy12 hy13 hy23 (ht_eq.symm.trans htc)
         (hc ▸ h4.comp_embedding f)
     · let f : Fin 3 ↪ Fin 4 :=
         ⟨![0, 1, 3], fun i j hij ↦ by fin_cases i <;> fin_cases j <;> simp_all⟩
       have hc : (![steffenPos a, steffenPos b, steffenPos c, steffenPos d] ∘ f) =
           ![steffenPos a, steffenPos b, steffenPos d] := by ext i j; fin_cases i <;> rfl
-      exact affineIndependent_steffen_perm hy12 hy13 hy23 (ht_eq.symm.trans htd)
+      exact affineIndependent_triple_of_perm hy12 hy13 hy23 (ht_eq.symm.trans htd)
         (hc ▸ h4.comp_embedding f)
   exact (affineIndependent_finset_of_triple hy12 hy13 hy23 ht_eq).mpr haff3
 
@@ -851,7 +775,7 @@ theorem continuous_steffenC2Curve : Continuous steffenC2Curve :=
   ext i; fin_cases i <;> simp [steffenC2Curve_def, neg_div]
 /-- Along $\gamma$, $|C_2(t) T_2| = 10$ for all $t \in \mathbb{R}$. -/
 theorem dist_steffenC2Curve_steffenT2 (t : ℝ) : dist (steffenC2Curve t) steffenT2 = 10 := by
-  apply dist_eq_of_sq_coords (by norm_num); rw [steffenC2Curve_def, steffenT2_def]
+  apply dist_eq_of_sq_eq_coords (by norm_num); rw [steffenC2Curve_def, steffenT2_def]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, sub_zero]
   set θ := t / steffenCircleRadius
   have hsc : (steffenCircleRadius * Real.cos θ) ^ 2 + (steffenCircleRadius * Real.sin θ) ^ 2 =
@@ -979,8 +903,8 @@ private lemma dist_steffenA2Curve {t : ℝ} (hyc : 0 < steffenC2Curve t 1)
         11 * steffenA2Curve t 0 - Real.sqrt 166 * steffenA2Curve t 1 +
         121 / 4 + Real.sqrt 166 ^ 2 / 4 by ring,
       hsum, hx_rel, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 166)]; ring
-  exact ⟨dist_eq_of_sq_coords (by norm_num) hT1, dist_eq_of_sq_coords (by norm_num) hT2,
-    dist_eq_of_sq_coords (by norm_num) hC2⟩
+  exact ⟨dist_eq_of_sq_eq_coords (by norm_num) hT1, dist_eq_of_sq_eq_coords (by norm_num) hT2,
+    dist_eq_of_sq_eq_coords (by norm_num) hC2⟩
 
 private lemma continuousAt_sCoeffs {t : ℝ} (hyc : 0 < steffenC2Curve t 1) :
     ContinuousAt sAlphaXCurve t ∧ ContinuousAt sBetaXCurve t ∧
@@ -1243,10 +1167,11 @@ theorem dist_steffenFlex_eq_of_mem {t : ℝ} (ht : |t| < steffenFlexRadius) {u v
       rw [steffenA2bCurve_def, ← steffenRotL_verts.1, steffenRotL.dist_map]; exact hbT1n
     have habC2 : dist (steffenA2bCurve t) (steffenC2Curve t) = 12 := by
       rw [steffenA2bCurve_def, ← hcL, steffenRotL.dist_map]; exact hbC2n
-    have hmap : modSteffenEdgeData.map (fun p ↦ (p.1, p.2.1)) = steffenCheckEdges := rfl
+    have hmap : modSteffenEdgeData.map (fun p ↦ (p.1, p.2.1)) = modSteffenEdgeList := rfl
     have hab := hmap ▸ List.mem_map_of_mem
       (f := fun p : Fin 9 × Fin 9 × Fin 9 × Fin 9 ↦ (p.1, p.2.1)) habcd
-    simp only [steffenCheckEdges, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
+    simp only [modSteffenEdgeList, modSteffenEdgeData, List.map_cons, List.map_nil,
+      List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
     rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
@@ -1268,9 +1193,8 @@ theorem dist_steffenFlex_eq_of_mem {t : ℝ} (ht : |t| < steffenFlexRadius) {u v
     (· simp [dist_comm (steffenA2Curve t), hbA2, dist_steffenA2_steffenB1])
     simp [habbb, dist_steffenA2b_steffenB1b]
 
-private def steffenMaxDiffSq (a₀ b₀ a₁ b₁ : ℤ) : ℤ := max ((b₀ - a₁) ^ 2) ((b₁ - a₀) ^ 2)
 private def steffenBoxDistSum (a b : Fin 9) : ℤ :=
-  ∑ i : Fin 3, steffenMaxDiffSq (steffenBoxLo a i) (steffenBoxHi a i)
+  ∑ i : Fin 3, maxDiffSq (steffenBoxLo a i) (steffenBoxHi a i)
     (steffenBoxLo b i) (steffenBoxHi b i)
 
 private lemma steffenPos_dist_le_C2_T4 (u v : Fin 9) :
@@ -1287,29 +1211,13 @@ private lemma steffenPos_dist_le_C2_T4 (u v : Fin 9) :
   · push Not at hp; rcases hp with ⟨h04p, h40p, h34p, h43p⟩
     have hcheck : ∀ a b : Fin 9, (a, b) ≠ (0, 4) → (a, b) ≠ (4, 0) →
         (a, b) ≠ (3, 4) → (a, b) ≠ (4, 3) → steffenBoxDistSum a b ≤ 289000000 := by decide
-    have hcoord (i : Fin 3) : (1000 * steffenPos u i - 1000 * steffenPos v i) ^ 2 ≤
-        (steffenMaxDiffSq (steffenBoxLo u i) (steffenBoxHi u i)
-          (steffenBoxLo v i) (steffenBoxHi v i) : ℝ) := by
-      obtain ⟨hu0, hu1⟩ := steffenPos_mem_box u i; obtain ⟨hv0, hv1⟩ := steffenPos_mem_box v i
-      rw [steffenMaxDiffSq, Int.cast_max, Int.cast_pow, Int.cast_pow, Int.cast_sub, Int.cast_sub]
-      rcases le_total 0 (1000 * steffenPos u i - 1000 * steffenPos v i) with hnn | hnp
-      · refine (sq_le_sq.mpr ?_).trans (le_max_left _ _)
-        rw [abs_of_nonneg hnn, abs_of_nonneg (by linarith)]; linarith
-      · refine (sq_le_sq.mpr ?_).trans (le_max_right _ _)
-        rw [abs_of_nonpos hnp, abs_of_nonneg (by linarith)]; linarith
+    have hle := dist_sq_le_box_sum (steffenPos_mem_box u) (steffenPos_mem_box v)
     have hleR : ((steffenBoxDistSum u v : ℤ) : ℝ) ≤ 289000000 :=
       by exact_mod_cast hcheck u v h04p h40p h34p h43p
-    rw [steffenBoxDistSum, Fin.sum_univ_three] at hleR; push_cast at hleR
-    have h0 := hcoord 0; have h1 := hcoord 1; have h2 := hcoord 2
-    have h17 : dist (steffenPos u) (steffenPos v) ^ 2 ≤ 289 := by
-      rw [dist_sq_coords]
-      linarith [show 1000000 * ((steffenPos u 0 - steffenPos v 0) ^ 2 +
-          (steffenPos u 1 - steffenPos v 1) ^ 2 + (steffenPos u 2 - steffenPos v 2) ^ 2) =
-        (1000 * steffenPos u 0 - 1000 * steffenPos v 0) ^ 2 +
-          (1000 * steffenPos u 1 - 1000 * steffenPos v 1) ^ 2 +
-          (1000 * steffenPos u 2 - 1000 * steffenPos v 2) ^ 2 by ring]
+    rw [steffenBoxDistSum, Fin.sum_univ_three] at hleR
+    have h17 : dist (steffenPos u) (steffenPos v) ^ 2 ≤ 289 := by linarith
     have hC2T4 : (289 : ℝ) ≤ dist steffenC2 steffenT4 ^ 2 := by
-      rw [dist_sq_coords, steffenC2_def, steffenT4_def]
+      rw [dist_sq_eq_three, steffenC2_def, steffenT4_def]
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, sub_zero]
       have hyc := (steffenPos_mem_box 4 1).1; rw [steffenPos_4, steffenC2_def] at hyc
       change ((14793 : ℤ) : ℝ) ≤ _ at hyc; norm_num only at hyc
@@ -1336,7 +1244,7 @@ private lemma dist_steffenC2_lt_steffenC2Curve_T4 {t : ℝ} (ht0 : 0 < t) (ht1 :
     nlinarith
   have hdiff : dist (steffenC2Curve t) steffenT4 ^ 2 - dist steffenC2 steffenT4 ^ 2 =
       steffenCircleRadius * (17 * Real.sin θ - Real.sqrt 166 * (1 - Real.cos θ)) := by
-    rw [dist_sq_coords, dist_sq_coords, steffenC2Curve_def, steffenC2_def, steffenT4_def]
+    rw [dist_sq_eq_three, dist_sq_eq_three, steffenC2Curve_def, steffenC2_def, steffenT4_def]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, sub_zero]
     have hsc : (steffenCircleRadius * Real.cos θ) ^ 2 + (steffenCircleRadius * Real.sin θ) ^ 2 =
         steffenCircleRadius ^ 2 := by
@@ -1413,28 +1321,12 @@ private lemma polyPFourParamFlex_copyToPolyP (τ : Fin 4 → ℝ) (k : Fin 4) (w
   rw [show polyPFourParamFlex τ (copyToPolyP k w) =
     polyPFlex (τ (polyPSrcFin4 (copyToPolyP k w))) (copyToPolyP k w) by
       rw [polyPFourParamFlex_def, polyPFlex_def]; rfl]
-  have hkw : (k, w, copyToPolyP k w, polyPSrcFin4 (copyToPolyP k w)) ∈
-      ([(0,0,0,0), (0,1,1,0), (0,2,2,0), (0,3,3,0), (0,4,4,0), (0,5,5,0), (0,6,6,0), (0,7,7,0),
-        (0,8,8,0), (1,0,0,0), (1,1,9,1), (1,2,1,0), (1,3,3,0), (1,4,10,1), (1,5,11,1), (1,6,12,1),
-        (1,7,13,1), (1,8,14,1), (2,0,0,0), (2,1,15,2), (2,2,9,1), (2,3,3,0), (2,4,16,2),
-        (2,5,17,2), (2,6,18,2), (2,7,19,2), (2,8,20,2), (3,0,0,0), (3,1,2,0), (3,2,15,2),
-        (3,3,3,0), (3,4,21,3), (3,5,22,3), (3,6,23,3), (3,7,24,3), (3,8,25,3)] :
-        List (Fin 4 × Fin 9 × Fin 26 × Fin 4)) := by revert k w; decide
-  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hkw
-  rcases hkw with ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ | ⟨rfl, rfl, h1, h2⟩ |
-    ⟨rfl, rfl, h1, h2⟩ <;> (rw [h2, h1]; simp)
+  fin_cases k <;> fin_cases w <;>
+    simp [copyToPolyP, modSteffenToPolyP, copy1ToPolyP, copy2ToPolyP, copy3ToPolyP,
+      polyPSrcFin4, polyPSource]
 
 private def modSteffenNonGluedTris : Finset (Finset (Fin 9)) :=
-  { {0, 1, 5}, {0, 2, 6}, {0, 5, 6}, {1, 3, 7}, {1, 4, 5}, {1, 4, 7},
-    {2, 3, 8}, {2, 4, 6}, {2, 4, 8}, {3, 7, 8}, {4, 5, 6}, {4, 7, 8} }
+  listToTris modSteffenNonGluedTriList
 private lemma modSteffenNonGluedTris_subset : modSteffenNonGluedTris ⊆ modSteffenTriangles := by
   rw [modSteffenTriangles_def]; decide
 private lemma biUnion_copyToPolyP_eq_polyPTriangles :

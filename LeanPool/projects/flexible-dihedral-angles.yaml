@@ -1,7 +1,7 @@
 slug: flexible-dihedral-angles
 title: "A flexible polyhedron without self-intersections, all of whose dihedral angles change"
 summary: >-
-  A flexible polyhedron moves continuously while every face stays rigid. O. A. Zaslavsky first
+  A flexible polyhedron moves continuously while every face stays rigid. O. A. Zaslavsky
   constructed the 26-vertex, 72-edge, 48-triangle polyhedron in his 2019 graduate work, as credited
   by Alexandrov and Volokitin. Their proof answers Sabitov's question: the polyhedron is
   homeomorphic to the sphere and has a flex through embedded polyhedra along which all 72

@@ -6,7 +6,8 @@ Authors: Google DeepMind
 /- Copied from https://github.com/google-deepmind/formal-papers-2024,
 commit 386f845dce130a8604f86e8df99303918c544a9f:
   `arxiv/2406.14147/Papers/arxiv_2406_14147/Flex.lean`.
-Modified for Lean Pool: module paths and the namespace `FlexibleDihedralAngles`. -/
+Modified for Lean Pool: module paths, the namespace `FlexibleDihedralAngles`,
+and shared definitions and proofs. -/
 module
 
 /- Source paper attribution (adapted work):
@@ -75,16 +76,6 @@ namespace FlexibleDihedralAngles
 
 section SteffenDihedral
 
-private lemma dist_sq_eq_three_coords (p q : EuclideanSpace ℝ (Fin 3)) :
-    dist p q ^ 2 = (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 := by
-  rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_three]
-  simp [Real.dist_eq, sq_abs, add_assoc]
-
-private lemma dist_eq_of_sq_eq_coords {p q : EuclideanSpace ℝ (Fin 3)} {d : ℝ} (hd : 0 ≤ d)
-    (hsq : (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2 = d ^ 2) :
-    dist p q = d :=
-  (sq_eq_sq₀ dist_nonneg hd).mp (by rw [dist_sq_eq_three_coords, hsq])
-
 private lemma vec3_eq_basis_sum (a b c : ℝ) :
     (!₂[a, b, c] : EuclideanSpace ℝ (Fin 3)) =
       a • !₂[1, 0, 0] + b • !₂[0, 1, 0] + c • !₂[0, 0, 1] := by
@@ -111,7 +102,7 @@ private lemma normalComp_z_axis {a : ℝ} (ha : a ≠ 0) {p : EuclideanSpace ℝ
   have hin : ⟪p - !₂[0, 0, a], (!₂[0, 0, -a] : EuclideanSpace ℝ (Fin 3)) - !₂[0, 0, a]⟫_ℝ =
       2 * a ^ 2 := by rw [hsub, PiLp.inner_apply, Fin.sum_univ_three]; simp [hp2]; ring
   have hnsq : ‖(!₂[0, 0, -a] : EuclideanSpace ℝ (Fin 3)) - !₂[0, 0, a]‖ ^ 2 = 4 * a ^ 2 := by
-    rw [← dist_eq_norm, dist_sq_eq_three_coords]; simp; ring
+    rw [← dist_eq_norm, dist_sq_eq_three]; simp; ring
   rw [normalComp_def, hin, hnsq, show 2 * a ^ 2 / (4 * a ^ 2) = (1 / 2 : ℝ) by
     field_simp [pow_ne_zero 2 ha]; ring, hsub]
   ext i; fin_cases i; (· simp); (· simp); simp [hp2]
@@ -188,7 +179,7 @@ theorem dihedralAngle_steffen_T1_T4 :
       ‖(!₂[s * (11 / 2), Real.sqrt 166 / 2, 0] : EuclideanSpace ℝ (Fin 3))‖ =
         Real.sqrt (287 / 4) := fun s hs ↦ by
     rw [← sq_eq_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _), Real.sq_sqrt (by norm_num),
-      ← dist_zero_right, dist_sq_eq_three_coords]
+      ← dist_zero_right, dist_sq_eq_three]
     simp only [PiLp.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     linear_combination (121 / 4 : ℝ) * hs + (1 / 4 : ℝ) * hs166
   have hn2 : ‖steffenT2‖ = Real.sqrt (287 / 4) := by
@@ -344,14 +335,14 @@ private lemma ptA2_satisfies_linear_zero :
     (a2QuadA 0 * ptA2 2 + a2QuadB 0) ^ 2 = a2Disc 0 := by
   have h1 : (ptA2 0 - 0) ^ 2 + (ptA2 1 - 0) ^ 2 + (ptA2 2 - ptT1 2) ^ 2 = 100 := by
     have hd := congrArg (· ^ 2) dist_ptA2_ptT1
-    rw [dist_sq_eq_three_coords, ptT1_coords.1, ptT1_coords.2.1] at hd; linarith
+    rw [dist_sq_eq_three, ptT1_coords.1, ptT1_coords.2.1] at hd; linarith
   have h2 : (ptA2 0 - 0) ^ 2 + (ptA2 1 - ptT2 1) ^ 2 + (ptA2 2 - 0) ^ 2 = 25 := by
     have hd := congrArg (· ^ 2) dist_ptA2_ptT2
-    rw [dist_sq_eq_three_coords, ptT2_coords.1, ptT2_coords.2.2] at hd; linarith
+    rw [dist_sq_eq_three, ptT2_coords.1, ptT2_coords.2.2] at hd; linarith
   have h3 : (ptA2 0 - ptC2Curve 0 0) ^ 2 + (ptA2 1 - ptC2Curve 0 0) ^ 2 +
       (ptA2 2 - ptC2Curve 0 2) ^ 2 = 144 := by
     have hd := congrArg (· ^ 2) dist_ptA2_ptC2
-    rw [dist_sq_eq_three_coords, ← ptC2Curve_zero, ptC2Curve_eq_01 0] at hd; linarith
+    rw [dist_sq_eq_three, ← ptC2Curve_zero, ptC2Curve_eq_01 0] at hd; linarith
   have hsum : ptA2 0 ^ 2 + ptA2 1 ^ 2 + ptA2 2 ^ 2 = 33 / 2 + 2 * ptT1 2 * ptA2 2 := by
     linear_combination h1 - ptT1_z_sq
   have hy_mul : ptT2 1 * ptA2 1 = 26 + ptT1 2 * ptA2 2 := by
@@ -703,7 +694,9 @@ theorem polyPFlex_def (t : ℝ) (v : Fin 26) :
     polyPFlex t 25 = rotK (rotK (rotK (ptB1bCurve t))) := by rfl
 
 /-- Initial condition of the special flex: $\mathscr{P}(0) = \mathscr{P}$. -/
-theorem polyPFlex_zero : polyPFlex 0 = polyPPos := by ext v i; fin_cases v <;> simp
+theorem polyPFlex_zero : polyPFlex 0 = polyPPos := by
+  funext v
+  rw [polyPFlex_def, modSteffenFlex_zero_apply, polyPPos]
 /-- Pointwise initial condition $\mathscr{P}(0)(v) = \mathscr{P}(v)$. -/
 theorem polyPFlex_zero_apply (v : Fin 26) : polyPFlex 0 v = polyPPos v :=
   congrFun polyPFlex_zero v
@@ -715,25 +708,13 @@ theorem polyPFlex_modSteffen (t : ℝ) (v : Fin 9) :
 $L(\mathscr{M}(t)(v)) = \mathscr{M}(-t)(L_{\mathrm{idx}}(v))$. -/
 @[simp, grind =] theorem rotL_modSteffenFlex (t : ℝ) (v : Fin 9) :
     rotL (modSteffenFlex t v) = modSteffenFlex (-t) (modSteffenLIdx v) := by
-  have hv : (v, modSteffenLIdx v) ∈ ([(0, 3), (1, 2), (2, 1), (3, 0), (4, 4), (5, 8),
-      (6, 7), (7, 6), (8, 5)] : List (Fin 9 × Fin 9)) := by revert v; decide
-  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hv
-  rcases hv with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ <;> (rw [h]; simp [ptA2bCurve_def, ptB1bCurve_def])
+  fin_cases v <;> simp [modSteffenLIdx, ptA2bCurve_def, ptB1bCurve_def]
 
 /-- $90^{\circ}$-rotation equivariance of $\mathscr{P}(t)$:
 $K(\mathscr{P}(t)(v)) = \mathscr{P}(t)(K_{\mathrm{idx}}(v))$. -/
 @[simp, grind =] theorem rotK_polyPFlex (t : ℝ) (v : Fin 26) :
     rotK (polyPFlex t v) = polyPFlex t (rotKIdx v) := by
-  have hv : (v, rotKIdx v) ∈ ([(0, 0), (1, 9), (2, 1), (3, 3), (4, 10), (5, 11), (6, 12),
-      (7, 13), (8, 14), (9, 15), (10, 16), (11, 17), (12, 18), (13, 19), (14, 20), (15, 2),
-      (16, 21), (17, 22), (18, 23), (19, 24), (20, 25), (21, 4), (22, 5), (23, 6), (24, 7),
-      (25, 8)] : List (Fin 26 × Fin 26)) := by revert v; decide
-  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hv
-  rcases hv with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ <;> (rw [h]; simp)
+  fin_cases v <;> simp [rotKIdx]
 
 /-- Iterated $K$-equivariance of $\mathscr{P}(t)$. -/
 theorem rotK_iter_polyPFlex (k : ℕ) (t : ℝ) (v : Fin 26) :
@@ -746,46 +727,7 @@ theorem rotK_iter_polyPFlex (k : ℕ) (t : ℝ) (v : Fin 26) :
 $L(\mathscr{P}(t)(v)) = \mathscr{P}(-t)(L_{\mathrm{idx}}(v))$. -/
 @[simp, grind =] theorem rotL_polyPFlex (t : ℝ) (v : Fin 26) :
     rotL (polyPFlex t v) = polyPFlex (-t) (rotLIdx v) := by
-  have hv : (v, rotLIdx v) ∈ ([(0, 3), (1, 2), (2, 1), (3, 0), (4, 4), (5, 8), (6, 7),
-      (7, 6), (8, 5), (9, 15), (10, 21), (11, 25), (12, 24), (13, 23), (14, 22), (15, 9),
-      (16, 16), (17, 20), (18, 19), (19, 18), (20, 17), (21, 10), (22, 14), (23, 13), (24, 12),
-      (25, 11)] : List (Fin 26 × Fin 26)) := by revert v; decide
-  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hv
-  rcases hv with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
-    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ <;>
-    (rw [h]; simp [rotL_rotK, rotK_symm_eq_pow_three, ptA2bCurve_def, ptB1bCurve_def])
-
-private lemma polyhedronSet_comp_equiv {V : Type*} [DecidableEq V]
-    (K : AbstractSimplicialComplex V) (p : V → EuclideanSpace ℝ (Fin 3)) (e : V ≃ V)
-    (hK : K.toPreAbstractSimplicialComplex.map e = K.toPreAbstractSimplicialComplex) :
-    polyhedronSet K (p ∘ e) = polyhedronSet K p := by
-  let fSimp := PreAbstractSimplicialComplex.SimplicialMap.ofMapLE e hK.le
-  have hmap_inv : K.toPreAbstractSimplicialComplex.map e.symm ≤
-      K.toPreAbstractSimplicialComplex := by
-    have heq : K.toPreAbstractSimplicialComplex.map e.symm = K.toPreAbstractSimplicialComplex := by
-      rw [← hK, PreAbstractSimplicialComplex.map_map]; nth_rw 1 [hK]
-      rw [show (e.symm : V → V) ∘ e = id from funext e.symm_apply_apply,
-        PreAbstractSimplicialComplex.map_id]
-    exact heq.le
-  let gSimp := PreAbstractSimplicialComplex.SimplicialMap.ofMapLE e.symm hmap_inv
-  have hreal_f (x : K.Realization) : realizeMap K p (fSimp.realizationMap x) =
-      realizeMap K (p ∘ e) x := by
-    rw [realizeMap_def, realizeMap_def,
-      PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
-      Finsupp.sum_mapDomain_index (fun v ↦ zero_smul ℝ (p v)) (fun v c₁ c₂ ↦ add_smul c₁ c₂ (p v))]
-    congr 1; ext v c; simp [fSimp]
-  have hreal_g (x : K.Realization) : fSimp.realizationMap (gSimp.realizationMap x) = x := by
-    apply Subtype.ext
-    rw [PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
-      PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
-      PreAbstractSimplicialComplex.SimplicialMap.coe_ofMapLE,
-      PreAbstractSimplicialComplex.SimplicialMap.coe_ofMapLE, ← Finsupp.mapDomain_comp,
-      show (e : V → V) ∘ e.symm = id from funext e.apply_symm_apply, Finsupp.mapDomain_id]
-  ext y; simp only [mem_polyhedronSet_iff]
-  exact ⟨fun ⟨x, hx⟩ ↦ ⟨fSimp.realizationMap x, (hreal_f x).trans hx⟩,
-    fun ⟨x, hx⟩ ↦ ⟨gSimp.realizationMap x, by rw [← hx, ← hreal_f, hreal_g]⟩⟩
+  fin_cases v <;> simp [rotLIdx, rotL_rotK, rotK_symm_eq_pow_three, ptA2bCurve_def, ptB1bCurve_def]
 
 /-- Surface-level $L$-equivariance of $\mathscr{M}(t)$: $L(\mathscr{M}(t)) = \mathscr{M}(-t)$. -/
 theorem rotL_image_modSteffenFlex (t : ℝ) :
@@ -875,9 +817,11 @@ end DeformationFamilies
 
 section OpenFlexRadius
 
-private def maxDiffSq (a₀ b₀ a₁ b₁ : ℤ) : ℤ := max ((b₀ - a₁) ^ 2) ((b₁ - a₀) ^ 2)
+/-- Squared distance bound for one coordinate from two integer intervals. -/
+@[expose] def maxDiffSq (a₀ b₀ a₁ b₁ : ℤ) : ℤ := max ((b₀ - a₁) ^ 2) ((b₁ - a₀) ^ 2)
 
-private lemma dist_sq_le_box_sum {p q : EuclideanSpace ℝ (Fin 3)} {lo₀ hi₀ lo₁ hi₁ : Fin 3 → ℤ}
+/-- Bound squared distance by the sum of the scaled coordinate enclosure bounds. -/
+theorem dist_sq_le_box_sum {p q : EuclideanSpace ℝ (Fin 3)} {lo₀ hi₀ lo₁ hi₁ : Fin 3 → ℤ}
     (hp : ∀ i, (lo₀ i : ℝ) ≤ 1000 * p i ∧ 1000 * p i ≤ (hi₀ i : ℝ))
     (hq : ∀ i, (lo₁ i : ℝ) ≤ 1000 * q i ∧ 1000 * q i ≤ (hi₁ i : ℝ)) :
     1000000 * dist p q ^ 2 ≤ ((maxDiffSq (lo₀ 0) (hi₀ 0) (lo₁ 0) (hi₁ 0) +
@@ -893,7 +837,7 @@ private lemma dist_sq_le_box_sum {p q : EuclideanSpace ℝ (Fin 3)} {lo₀ hi₀
     · exact (sq_le_sq.mpr (by rw [abs_of_nonpos hnp, abs_of_nonneg (by linarith)]; linarith)).trans
         (le_max_right _ _)
   have h0 := hcoord 0; have h1 := hcoord 1; have h2 := hcoord 2
-  push_cast; rw [dist_sq_eq_three_coords]
+  push_cast; rw [dist_sq_eq_three]
   linarith [show 1000000 * ((p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 + (p 2 - q 2) ^ 2) =
     (1000 * p 0 - 1000 * q 0) ^ 2 + (1000 * p 1 - 1000 * q 1) ^ 2 +
       (1000 * p 2 - 1000 * q 2) ^ 2 by ring]
@@ -1146,7 +1090,7 @@ theorem eventually_dist_polyPFlex_eq {u v : Fin 26}
 
 private lemma norm_ptC2Curve_sq (t : ℝ) :
     ‖ptC2Curve t‖ ^ 2 = 100 + (33 * Real.sqrt 31 / 2) * Real.cos (t / steffenCircleRadius) := by
-  rw [← dist_zero_right, dist_sq_eq_three_coords]
+  rw [← dist_zero_right, dist_sq_eq_three]
   simp only [ptC2Curve_def, PiLp.zero_apply, sub_zero, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val]
   set θ := t / steffenCircleRadius; have hs2 : Real.sqrt 2 ≠ 0 := by positivity
@@ -1344,7 +1288,7 @@ private lemma not_areCongruentSurfaces_polyPFlex {t : ℝ} (ht : t ∈ Set.Ioo 0
         have hsq1 : (polyPFlex t u 1 - polyPFlex t v 1) ^ 2 ≤ (2 * ptC2Curve t 0) ^ 2 :=
           sq_le_sq.mpr (by rwa [abs_of_nonneg h2cx_nn])
         have hdsq : dist (polyPFlex t u) (polyPFlex t v) ^ 2 ≤ c ^ 2 := by
-          rw [dist_sq_eq_three_coords, hu2, hv2, sub_self, hc_def,
+          rw [dist_sq_eq_three, hu2, hv2, sub_self, hc_def,
             show (2 * Real.sqrt 2 * ptC2Curve t 0) ^ 2 = 2 * (2 * ptC2Curve t 0) ^ 2 by
               linear_combination (4 : ℝ) * ptC2Curve t 0 ^ 2 *
                 Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
