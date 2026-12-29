@@ -586,7 +586,8 @@ private lemma exists_boundary_collision_of_weights {ι : Type*}
 /-- **Lemma 1 (injectivity form)**: on any abstract simplicial complex `K` of dimension `≤ 2`,
 a polyhedron `f : |K| → ℝ³` fails to be injective if and only if there exist simplices `σ₁, σ₂ ∈ K`
 with `σ₁.card ≤ 2` (equivalently, `dim σ₁ ≤ 1`) and distinct points `u₁ ∈ Δ_{σ₁}`, `u₂ ∈ Δ_{σ₂}`
-such that `f u₁ = f u₂`. -/
+such that `f u₁ = f u₂`.
+No connectedness of `K` is assumed; this generalizes the paper's statement. -/
 theorem lemma1_not_injective_iff {ι : Type*} (K : AbstractSimplicialComplex ι)
     (hdim : K.dimension ≤ 2) {f : K.Realization → EuclideanSpace ℝ (Fin 3)}
     (hf : K.IsPolyhedron f) :

@@ -57,7 +57,8 @@ Formal counterexamples and sharp repairs for three mathematical discrepancies id
 - `SteffenPolyhedron.erratum3_chord_disp_lt_claimed`,
   `SteffenPolyhedron.erratum3_two_sided_span_lt_claimed`,
   `SteffenPolyhedron.erratum3_repair_exact_chord_and_span`:
-  refutation of the $9\sqrt{2621}/100$ displacement figure and exact formulas.
+  along the verified sweep, the displacement of $v_9$ is smaller than the stated
+  $9\sqrt{2621}/100$; exact formulas for the chord and the span.
 
 ## Source correspondence
 

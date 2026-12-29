@@ -6,8 +6,8 @@ summary: >-
   after Alexandrov and Volokitin, that it is embedded, that it carries a continuous nontrivial
   flex, and that the flexed polyhedron stays embedded for small parameters. At t = arcsin(9/40),
   about 13.0 degrees, it is still embedded; at t = arcsin(19/80), about 13.7 degrees, two faces
-  meet. Every face pair is checked by signs of determinants bounded by interval arithmetic.
-  Three points where the paper must be corrected are proved separately.
+  meet. Every pair of an edge and a triangle is checked by the signs of determinants, bounded
+  by interval arithmetic. Three points where the paper must be corrected are proved separately.
 branch: geometry
 entry_module: LeanPool.SteffenPolyhedron
 authors:
@@ -23,7 +23,10 @@ source:
     The seven files of arxiv/2508.02392 are Google DeepMind's, copied with new module paths and the
     namespace SteffenPolyhedron. The files in PaperLib/ come from PaperLib, google-deepmind/
     formal-papers, release v4.36.0, commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (Apache-2.0).
-    The paper is CC BY 4.0, J. Geom. Graph. 29 (2025), 79-88.
+    The paper is CC BY 4.0, J. Geom. Graph. 29 (2025), 79-88. The flex construction is the
+    paper's; the explicit parameter interval (-1/2, 1/2), the form of Lemma 1 without the
+    connectedness assumption and the exact volume along the flex are additions of the Lean
+    development.
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -44,7 +47,9 @@ main_results:
   informal: >-
     Steffen's polyhedron has a continuous nontrivial flex on (-1/2, 1/2) that keeps every edge
     length.
-  source_ref: Alexandrov and Volokitin, arXiv:2508.02392, Section 2.
+  source_ref: >-
+    Alexandrov and Volokitin, arXiv:2508.02392, Section 2 (the flex); the interval (-1/2, 1/2)
+    is chosen in the Lean development.
 - declaration: SteffenPolyhedron.exists_pos_forall_isEmbeddedPolyhedron_steffenFlex
   informal: For every parameter small enough, the flexed polyhedron is embedded.
   source_ref: Alexandrov and Volokitin, arXiv:2508.02392, Section 5.

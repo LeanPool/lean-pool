@@ -355,7 +355,7 @@ theorem steffenFlexVertex_eight_mem_steffenCircleGamma (t : ℝ) :
   linear_combination (279 / 4 : ℝ) * hsc
 
 /-- Oriented angle verification: $v_9(t)$ and $v_9(0)$ both have norm `3√31/2`, inner product
-`(279 / 4) * Real.cos t`, and $yz$-plane cross component `(279 / 4) * Real.sin t`, corresponding to
+`(279 / 4) * Real.cos t`, and $yz$-plane cross component `-(279 / 4) * Real.sin t`, corresponding to
 the oriented angle $\angle v_9(t) 0 v_9 = t$ radians. -/
 theorem steffenFlexVertex_eight_orientedAngle (t : ℝ) :
     (steffenFlexVertex t 8).ofLp ⬝ᵥ (steffenVertex 8).ofLp = (279 / 4) * Real.cos t ∧
@@ -634,7 +634,7 @@ theorem steffenFlexVertex_rotateZ (t : ℝ) :
       simp only [steffenRotateZ, steffenFlexVertex_def, steffenVertex_zero, steffenVertex_one,
         steffenVertex_two, steffenVertex_three, Real.sin_neg, Real.cos_neg,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, WithLp.ofLp_toLp] <;>
-      ring)
+      ring_nf)
 
 /-- Every edge `(a, b) ∈ steffenEdgePairs` of $S_t$ has its exact constant length
 `steffenEdgeLength a b` for all `t ∈ [-1/2, 1/2]`. -/
@@ -1433,8 +1433,8 @@ theorem steffenVolume_steffenFlexVertex {t : ℝ}
     steffenVolume (steffenFlexVertex t) = 187 * Real.sqrt 83 / (6 * Real.sqrt 2) := by
   rw [steffenVolume_def, steffenSignedVolume_steffenFlexVertex ht, abs_of_nonneg (by positivity)]
 
-/-- Section 6 Bellows volume invariance: the volume of $S_t$ is constant along the flex and
-equals the volume of $S_0$ for all `t ∈ [-1/2, 1/2]`. -/
+/-- Exact volume along this flex: the volume of $S_t$ equals the volume of $S_0$ for all
+`t ∈ [-1/2, 1/2]`, by the explicit computation above. -/
 theorem steffenVolume_steffenFlexVertex_eq_const {t : ℝ}
     (ht : t ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2)) :
     steffenVolume (steffenFlexVertex t) = steffenVolume steffenVertex := by

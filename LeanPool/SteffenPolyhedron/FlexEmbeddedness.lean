@@ -542,6 +542,170 @@ private lemma sqrt_166_rat_bounds :
   · rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 12884099 / 1000000)]
     exact Real.sqrt_le_sqrt (by norm_num)
 
+/-- The vertex coordinates of the flex lie in the box, given bounds on the intermediate
+quantities of `steffenFlexV5` and `steffenFlexV6`. -/
+private lemma flexBranchBox_vertex_sound (B : FlexBranchBox) (t : ℝ)
+    (hd : (B.d_lo : ℝ) ≤ steffenFlexD t ∧ steffenFlexD t ≤ B.d_hi) (hd_pos' : (0 : ℝ) < B.d_lo)
+    (hk0 : (B.k0_lo : ℝ) ≤ steffenFlexK0 t ∧ steffenFlexK0 t ≤ B.k0_hi)
+    (hk1 : (B.k1_lo : ℝ) ≤ steffenFlexK1 t ∧ steffenFlexK1 t ≤ B.k1_hi)
+    (hk1_pos' : (0 : ℝ) ≤ B.k1_lo)
+    (hwy : (B.wy_lo : ℝ) ≤ steffenFlexWy t ∧ steffenFlexWy t ≤ B.wy_hi)
+    (hwy_neg' : (B.wy_hi : ℝ) ≤ 0)
+    (hwz : (B.wz_lo : ℝ) ≤ steffenFlexWz t ∧ steffenFlexWz t ≤ B.wz_hi)
+    (hwz_pos' : (0 : ℝ) ≤ B.wz_lo)
+    (hrm : (B.rm_lo : ℝ) ≤ steffenFlexRMinus t ∧ steffenFlexRMinus t ≤ B.rm_hi)
+    (hrm_neg' : (B.rm_hi : ℝ) ≤ 0)
+    (hrp : (B.rp_lo : ℝ) ≤ steffenFlexRPlus t ∧ steffenFlexRPlus t ≤ B.rp_hi)
+    (hrp_pos' : (0 : ℝ) ≤ B.rp_lo)
+    (hv50_l : B.v5_0_lo * (11 * B.d_lo) ≤ -(B.k0_hi + B.k1_lo * B.rm_hi))
+    (hv50_u : -(B.k0_lo + B.k1_hi * B.rm_lo) ≤ B.v5_0_hi * (11 * B.d_hi)) (hv50_neg : B.v5_0_hi ≤ 0)
+    (hv50_le : B.v5_0_lo ≤ B.v5_0_hi)
+    (hv51_l : B.v5_1_lo * B.d_hi ≤ 44 * B.wy_lo - B.wz_lo * B.rm_hi)
+    (hv51_u : 44 * B.wy_hi - B.wz_hi * B.rm_lo ≤ B.v5_1_hi * B.d_lo) (hv51_pos : 0 ≤ B.v5_1_lo)
+    (hv51_le : B.v5_1_lo ≤ B.v5_1_hi)
+    (hv52_l : B.v5_2_lo * B.d_hi ≤ 44 * B.wz_lo + B.wy_hi * B.rm_hi)
+    (hv52_u : 44 * B.wz_hi + B.wy_lo * B.rm_lo ≤ B.v5_2_hi * B.d_lo) (hv52_pos : 0 ≤ B.v5_2_lo)
+    (hv52_le : B.v5_2_lo ≤ B.v5_2_hi)
+    (hv60_l : B.v6_0_lo * (11 * B.d_hi) ≤ B.k0_lo + B.k1_lo * B.rp_lo)
+    (hv60_u : B.k0_hi + B.k1_hi * B.rp_hi ≤ B.v6_0_hi * (11 * B.d_lo)) (hv60_pos : 0 ≤ B.v6_0_lo)
+    (hv61_l : B.v6_1_lo * B.d_lo ≤ 44 * B.wy_lo - B.wz_hi * B.rp_hi)
+    (hv61_u : 44 * B.wy_hi - B.wz_lo * B.rp_lo ≤ B.v6_1_hi * B.d_hi) (hv61_neg : B.v6_1_hi ≤ 0)
+    (hv62_l : B.v6_2_lo * (if 0 ≤ B.v6_2_lo then B.d_hi else B.d_lo) ≤
+      44 * B.wz_lo + B.wy_lo * B.rp_hi)
+    (hv62_u : 44 * B.wz_hi + B.wy_hi * B.rp_lo ≤
+      B.v6_2_hi * (if 0 ≤ B.v6_2_hi then B.d_lo else B.d_hi)) :
+    ((B.v5_0_lo : ℝ) ≤ steffenFlexV5 t 0 ∧ steffenFlexV5 t 0 ≤ B.v5_0_hi) ∧
+    ((B.v5_1_lo : ℝ) ≤ steffenFlexV5 t 1 ∧ steffenFlexV5 t 1 ≤ B.v5_1_hi) ∧
+    ((B.v5_2_lo : ℝ) ≤ steffenFlexV5 t 2 ∧ steffenFlexV5 t 2 ≤ B.v5_2_hi) ∧
+    ((B.v6_0_lo : ℝ) ≤ steffenFlexV6 t 0 ∧ steffenFlexV6 t 0 ≤ B.v6_0_hi) ∧
+    ((B.v6_1_lo : ℝ) ≤ steffenFlexV6 t 1 ∧ steffenFlexV6 t 1 ≤ B.v6_1_hi) ∧
+    ((B.v6_2_lo : ℝ) ≤ steffenFlexV6 t 2 ∧ steffenFlexV6 t 2 ≤ B.v6_2_hi) := by
+  have hv50_neg' : (B.v5_0_hi : ℝ) ≤ 0 := Rat.cast_nonpos.mpr hv50_neg
+  have hv51_pos' : (0 : ℝ) ≤ B.v5_1_lo := Rat.cast_nonneg.mpr hv51_pos
+  have hv52_pos' : (0 : ℝ) ≤ B.v5_2_lo := Rat.cast_nonneg.mpr hv52_pos
+  have hv60_pos' : (0 : ℝ) ≤ B.v6_0_lo := Rat.cast_nonneg.mpr hv60_pos
+  have hv61_neg' : (B.v6_1_hi : ℝ) ≤ 0 := Rat.cast_nonpos.mpr hv61_neg
+  simp only [steffenFlexV5_def, steffenFlexV6_def, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val, WithLp.ofLp_toLp]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · have h1 := Rat.cast_le (K := ℝ).mpr hv50_l; push_cast at h1; rw [neg_add] at h1
+    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1]), neg_add]
+    have hm2 : (B.k1_lo : ℝ) * (-B.rm_hi) ≤ steffenFlexK1 t * (-steffenFlexRMinus t) :=
+      mul_le_mul hk1.1 (by linarith only [hrm.2]) (by linarith only [hrm_neg'])
+        (by linarith only [hk1.1, hk1_pos'])
+    ring_nf at hm2
+    have hv50_lo_np : (B.v5_0_lo : ℝ) ≤ 0 :=
+      le_trans (Rat.cast_le (K := ℝ).mpr hv50_le) hv50_neg'
+    have hm1 : (B.v5_0_lo : ℝ) * (11 * steffenFlexD t) ≤
+        (B.v5_0_lo : ℝ) * (11 * (B.d_lo : ℝ)) :=
+      mul_le_mul_of_nonpos_left (by linarith only [hd.1]) hv50_lo_np
+    linarith only [h1, hm1, hm2, hk0.2]
+  · have h2 := Rat.cast_le (K := ℝ).mpr hv50_u; push_cast at h2; rw [neg_add] at h2
+    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1]), neg_add]
+    have hm1 : (B.v5_0_hi : ℝ) * (11 * (B.d_hi : ℝ)) ≤
+        (B.v5_0_hi : ℝ) * (11 * steffenFlexD t) :=
+      mul_le_mul_of_nonpos_left (by linarith only [hd.2]) hv50_neg'
+    have hm2 : steffenFlexK1 t * (-steffenFlexRMinus t) ≤ (B.k1_hi : ℝ) * (-B.rm_lo) :=
+      mul_le_mul hk1.2 (by linarith only [hrm.1]) (by linarith only [hrm.1, hrm.2, hrm_neg'])
+        (by linarith only [hk1.1, hk1.2, hk1_pos'])
+    ring_nf at hm2
+    linarith only [h2, hm1, hm2, hk0.1]
+  · have h1 := Rat.cast_le (K := ℝ).mpr hv51_l; push_cast at h1
+    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
+    have hm1 : (B.v5_1_lo : ℝ) * steffenFlexD t ≤ (B.v5_1_lo : ℝ) * (B.d_hi : ℝ) :=
+      mul_le_mul_of_nonneg_left hd.2 hv51_pos'
+    have hm2 : (B.wz_lo : ℝ) * (-B.rm_hi) ≤ steffenFlexWz t * (-steffenFlexRMinus t) :=
+      mul_le_mul hwz.1 (by linarith only [hrm.2]) (by linarith only [hrm_neg'])
+        (by linarith only [hwz.1, hwz_pos'])
+    ring_nf at hm2
+    linarith only [h1, hm1, hm2, hwy.1]
+  · have h2 := Rat.cast_le (K := ℝ).mpr hv51_u; push_cast at h2
+    have hle : (B.v5_1_lo : ℝ) ≤ B.v5_1_hi := Rat.cast_le (K := ℝ).mpr hv51_le
+    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
+    have hm1 : (B.v5_1_hi : ℝ) * (B.d_lo : ℝ) ≤ (B.v5_1_hi : ℝ) * steffenFlexD t :=
+      mul_le_mul_of_nonneg_left hd.1 (by linarith only [hv51_pos', hle])
+    have hm2 : steffenFlexWz t * (-steffenFlexRMinus t) ≤ (B.wz_hi : ℝ) * (-B.rm_lo) :=
+      mul_le_mul hwz.2 (by linarith only [hrm.1]) (by linarith only [hrm.2, hrm_neg'])
+        (by linarith only [hwz.1, hwz.2, hwz_pos'])
+    ring_nf at hm2
+    linarith only [h2, hm1, hm2, hwy.2]
+  · have h1 := Rat.cast_le (K := ℝ).mpr hv52_l; push_cast at h1
+    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
+    have hm1 : (B.v5_2_lo : ℝ) * steffenFlexD t ≤ (B.v5_2_lo : ℝ) * (B.d_hi : ℝ) :=
+      mul_le_mul_of_nonneg_left hd.2 hv52_pos'
+    have hm2 : (-(B.wy_hi : ℝ)) * (-B.rm_hi) ≤ (-steffenFlexWy t) * (-steffenFlexRMinus t) :=
+      mul_le_mul (by linarith only [hwy.2]) (by linarith only [hrm.2])
+        (by linarith only [hrm_neg']) (by linarith only [hwy.2, hwy_neg'])
+    ring_nf at hm2
+    linarith only [h1, hm1, hm2, hwz.1]
+  · have h2 := Rat.cast_le (K := ℝ).mpr hv52_u; push_cast at h2
+    have hle : (B.v5_2_lo : ℝ) ≤ B.v5_2_hi := Rat.cast_le (K := ℝ).mpr hv52_le
+    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
+    have hm1 : (B.v5_2_hi : ℝ) * (B.d_lo : ℝ) ≤ (B.v5_2_hi : ℝ) * steffenFlexD t :=
+      mul_le_mul_of_nonneg_left hd.1 (by linarith only [hv52_pos', hle])
+    have hm2 : (-steffenFlexWy t) * (-steffenFlexRMinus t) ≤ (-(B.wy_lo : ℝ)) * (-B.rm_lo) :=
+      mul_le_mul (by linarith only [hwy.1]) (by linarith only [hrm.1])
+        (by linarith only [hrm.2, hrm_neg']) (by linarith only [hwy.1, hwy.2, hwy_neg'])
+    ring_nf at hm2
+    linarith only [h2, hm1, hm2, hwz.2]
+  · have h1 := Rat.cast_le (K := ℝ).mpr hv60_l; push_cast at h1
+    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
+    nlinarith only [h1, hd.2, hd_pos', hk0.1, hk1.1, hk1_pos', hrp.1, hrp_pos', hv60_pos']
+  · have h2 := Rat.cast_le (K := ℝ).mpr hv60_u; push_cast at h2
+    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
+    have hm2 : steffenFlexK1 t * steffenFlexRPlus t ≤ (B.k1_hi : ℝ) * (B.rp_hi : ℝ) :=
+      mul_le_mul hk1.2 hrp.2 (by linarith only [hrp_pos', hrp.1])
+        (by linarith only [hk1.1, hk1.2, hk1_pos'])
+    have hk0_pos : (0 : ℝ) < B.k0_hi := by
+      rw [steffenFlexK0_def] at hk0; linarith only [hk0.1, hk0.2, hd.1, hd_pos']
+    have hprod_nn : (0 : ℝ) ≤ (B.k1_hi : ℝ) * (B.rp_hi : ℝ) :=
+      mul_nonneg (by linarith only [hk1_pos', hk1.1, hk1.2])
+        (by linarith only [hrp_pos', hrp.1, hrp.2])
+    have hv60_hi_nn : (0 : ℝ) ≤ B.v6_0_hi := by
+      have hpos : (0 : ℝ) < B.v6_0_hi * (11 * (B.d_lo : ℝ)) := by
+        linarith only [h2, hprod_nn, hk0.2, hk0_pos]
+      exact nonneg_of_mul_nonneg_left hpos.le (by linarith only [hd_pos'])
+    have hm1 : (B.v6_0_hi : ℝ) * (11 * (B.d_lo : ℝ)) ≤
+        (B.v6_0_hi : ℝ) * (11 * steffenFlexD t) :=
+      mul_le_mul_of_nonneg_left (by linarith only [hd.1]) hv60_hi_nn
+    linarith only [h2, hm1, hm2, hk0.2]
+  · have h1 := Rat.cast_le (K := ℝ).mpr hv61_l; push_cast at h1
+    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
+    have hm2 : steffenFlexWz t * steffenFlexRPlus t ≤ (B.wz_hi : ℝ) * (B.rp_hi : ℝ) :=
+      mul_le_mul hwz.2 hrp.2 (by linarith only [hrp_pos', hrp.1])
+        (by linarith only [hwz.1, hwz.2, hwz_pos'])
+    have hprod_nn : (0 : ℝ) ≤ (B.wz_hi : ℝ) * (B.rp_hi : ℝ) :=
+      mul_nonneg (by linarith only [hwz_pos', hwz.1, hwz.2])
+        (by linarith only [hrp_pos', hrp.1, hrp.2])
+    have hv61_lo_np : (B.v6_1_lo : ℝ) ≤ 0 := by
+      have hneg : (B.v6_1_lo : ℝ) * (B.d_lo : ℝ) ≤ 0 := by
+        linarith only [h1, hprod_nn, hwy.1, hwy.2, hwy_neg']
+      exact nonpos_of_mul_nonpos_left hneg hd_pos'
+    have hm1 : (B.v6_1_lo : ℝ) * steffenFlexD t ≤ (B.v6_1_lo : ℝ) * (B.d_lo : ℝ) :=
+      mul_le_mul_of_nonpos_left hd.1 hv61_lo_np
+    linarith only [h1, hm1, hm2, hwy.1]
+  · have h2 := Rat.cast_le (K := ℝ).mpr hv61_u; push_cast at h2
+    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
+    nlinarith only [h2, hd.2, hd_pos', hwy.2, hwz.1, hwz_pos', hrp.1, hrp_pos', hv61_neg']
+  · rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
+    split_ifs at hv62_l with hcond
+    · have h1 := Rat.cast_le (K := ℝ).mpr hv62_l; push_cast at h1
+      have hc' : (0 : ℝ) ≤ B.v6_2_lo := Rat.cast_nonneg.mpr hcond
+      nlinarith only [hc', h1, hd.2, hd_pos', hwz.1, hwy.1, hwy.2, hwy_neg', hrp.1, hrp.2, hrp_pos']
+    · have h1 := Rat.cast_le (K := ℝ).mpr hv62_l; push_cast at h1
+      have hc' : (B.v6_2_lo : ℝ) ≤ 0 := by
+        have := Rat.cast_le (K := ℝ).mpr (le_of_not_ge hcond); push_cast at this; exact this
+      nlinarith only [hc', h1, hd.1, hd_pos', hwz.1, hwy.1, hwy.2, hwy_neg', hrp.1, hrp.2, hrp_pos']
+  · rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
+    split_ifs at hv62_u with hcond
+    · have h2 := Rat.cast_le (K := ℝ).mpr hv62_u; push_cast at h2
+      have hc' : (0 : ℝ) ≤ B.v6_2_hi := Rat.cast_nonneg.mpr hcond
+      nlinarith only [hc', h2, hd.1, hd_pos', hwz.2, hwy.2, hwy_neg', hrp.1, hrp_pos']
+    · have h2 := Rat.cast_le (K := ℝ).mpr hv62_u; push_cast at h2
+      have hc' : (B.v6_2_hi : ℝ) ≤ 0 := by
+        have := Rat.cast_le (K := ℝ).mpr (le_of_not_ge hcond); push_cast at this; exact this
+      nlinarith only [hc', h2, hd.2, hd_pos', hwz.2, hwy.2, hwy_neg', hrp.1, hrp_pos']
+
 private lemma flexBranchBox_sound (B : FlexBranchBox) (t : ℝ)
     (hs : (B.s_lo : ℝ) ≤ Real.sin t ∧ Real.sin t ≤ B.s_hi)
     (hc : (B.c_lo : ℝ) ≤ Real.cos t ∧ Real.cos t ≤ B.c_hi)
@@ -754,131 +918,9 @@ private lemma flexBranchBox_sound (B : FlexBranchBox) (t : ℝ)
         mul_le_mul hd.2 hsq.2 (by linarith only [hsq_nn', hsq.1])
           (by linarith only [hd_pos', hd.1, hd.2])
       linarith only [h2, hm1, hm2, hb.1]
-  have hv50_neg' : (B.v5_0_hi : ℝ) ≤ 0 := Rat.cast_nonpos.mpr hv50_neg
-  have hv51_pos' : (0 : ℝ) ≤ B.v5_1_lo := Rat.cast_nonneg.mpr hv51_pos
-  have hv52_pos' : (0 : ℝ) ≤ B.v5_2_lo := Rat.cast_nonneg.mpr hv52_pos
-  have hv60_pos' : (0 : ℝ) ≤ B.v6_0_lo := Rat.cast_nonneg.mpr hv60_pos
-  have hv61_neg' : (B.v6_1_hi : ℝ) ≤ 0 := Rat.cast_nonpos.mpr hv61_neg
-  simp only [steffenFlexV5_def, steffenFlexV6_def, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, WithLp.ofLp_toLp]
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · have h1 := Rat.cast_le (K := ℝ).mpr hv50_l; push_cast at h1; rw [neg_add] at h1
-    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1]), neg_add]
-    have hm2 : (B.k1_lo : ℝ) * (-B.rm_hi) ≤ steffenFlexK1 t * (-steffenFlexRMinus t) :=
-      mul_le_mul hk1.1 (by linarith only [hrm.2]) (by linarith only [hrm_neg'])
-        (by linarith only [hk1.1, hk1_pos'])
-    ring_nf at hm2
-    have hv50_lo_np : (B.v5_0_lo : ℝ) ≤ 0 :=
-      le_trans (Rat.cast_le (K := ℝ).mpr hv50_le) hv50_neg'
-    have hm1 : (B.v5_0_lo : ℝ) * (11 * steffenFlexD t) ≤
-        (B.v5_0_lo : ℝ) * (11 * (B.d_lo : ℝ)) :=
-      mul_le_mul_of_nonpos_left (by linarith only [hd.1]) hv50_lo_np
-    linarith only [h1, hm1, hm2, hk0.2]
-  · have h2 := Rat.cast_le (K := ℝ).mpr hv50_u; push_cast at h2; rw [neg_add] at h2
-    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1]), neg_add]
-    have hm1 : (B.v5_0_hi : ℝ) * (11 * (B.d_hi : ℝ)) ≤
-        (B.v5_0_hi : ℝ) * (11 * steffenFlexD t) :=
-      mul_le_mul_of_nonpos_left (by linarith only [hd.2]) hv50_neg'
-    have hm2 : steffenFlexK1 t * (-steffenFlexRMinus t) ≤ (B.k1_hi : ℝ) * (-B.rm_lo) :=
-      mul_le_mul hk1.2 (by linarith only [hrm.1]) (by linarith only [hrm.1, hrm.2, hrm_neg'])
-        (by linarith only [hk1.1, hk1.2, hk1_pos'])
-    ring_nf at hm2
-    linarith only [h2, hm1, hm2, hk0.1]
-  · have h1 := Rat.cast_le (K := ℝ).mpr hv51_l; push_cast at h1
-    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
-    have hm1 : (B.v5_1_lo : ℝ) * steffenFlexD t ≤ (B.v5_1_lo : ℝ) * (B.d_hi : ℝ) :=
-      mul_le_mul_of_nonneg_left hd.2 hv51_pos'
-    have hm2 : (B.wz_lo : ℝ) * (-B.rm_hi) ≤ steffenFlexWz t * (-steffenFlexRMinus t) :=
-      mul_le_mul hwz.1 (by linarith only [hrm.2]) (by linarith only [hrm_neg'])
-        (by linarith only [hwz.1, hwz_pos'])
-    ring_nf at hm2
-    linarith only [h1, hm1, hm2, hwy.1]
-  · have h2 := Rat.cast_le (K := ℝ).mpr hv51_u; push_cast at h2
-    have hle : (B.v5_1_lo : ℝ) ≤ B.v5_1_hi := Rat.cast_le (K := ℝ).mpr hv51_le
-    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
-    have hm1 : (B.v5_1_hi : ℝ) * (B.d_lo : ℝ) ≤ (B.v5_1_hi : ℝ) * steffenFlexD t :=
-      mul_le_mul_of_nonneg_left hd.1 (by linarith only [hv51_pos', hle])
-    have hm2 : steffenFlexWz t * (-steffenFlexRMinus t) ≤ (B.wz_hi : ℝ) * (-B.rm_lo) :=
-      mul_le_mul hwz.2 (by linarith only [hrm.1]) (by linarith only [hrm.2, hrm_neg'])
-        (by linarith only [hwz.1, hwz.2, hwz_pos'])
-    ring_nf at hm2
-    linarith only [h2, hm1, hm2, hwy.2]
-  · have h1 := Rat.cast_le (K := ℝ).mpr hv52_l; push_cast at h1
-    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
-    have hm1 : (B.v5_2_lo : ℝ) * steffenFlexD t ≤ (B.v5_2_lo : ℝ) * (B.d_hi : ℝ) :=
-      mul_le_mul_of_nonneg_left hd.2 hv52_pos'
-    have hm2 : (-(B.wy_hi : ℝ)) * (-B.rm_hi) ≤ (-steffenFlexWy t) * (-steffenFlexRMinus t) :=
-      mul_le_mul (by linarith only [hwy.2]) (by linarith only [hrm.2])
-        (by linarith only [hrm_neg']) (by linarith only [hwy.2, hwy_neg'])
-    ring_nf at hm2
-    linarith only [h1, hm1, hm2, hwz.1]
-  · have h2 := Rat.cast_le (K := ℝ).mpr hv52_u; push_cast at h2
-    have hle : (B.v5_2_lo : ℝ) ≤ B.v5_2_hi := Rat.cast_le (K := ℝ).mpr hv52_le
-    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
-    have hm1 : (B.v5_2_hi : ℝ) * (B.d_lo : ℝ) ≤ (B.v5_2_hi : ℝ) * steffenFlexD t :=
-      mul_le_mul_of_nonneg_left hd.1 (by linarith only [hv52_pos', hle])
-    have hm2 : (-steffenFlexWy t) * (-steffenFlexRMinus t) ≤ (-(B.wy_lo : ℝ)) * (-B.rm_lo) :=
-      mul_le_mul (by linarith only [hwy.1]) (by linarith only [hrm.1])
-        (by linarith only [hrm.2, hrm_neg']) (by linarith only [hwy.1, hwy.2, hwy_neg'])
-    ring_nf at hm2
-    linarith only [h2, hm1, hm2, hwz.2]
-  · have h1 := Rat.cast_le (K := ℝ).mpr hv60_l; push_cast at h1
-    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
-    nlinarith only [h1, hd.2, hd_pos', hk0.1, hk1.1, hk1_pos', hrp.1, hrp_pos', hv60_pos']
-  · have h2 := Rat.cast_le (K := ℝ).mpr hv60_u; push_cast at h2
-    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
-    have hm2 : steffenFlexK1 t * steffenFlexRPlus t ≤ (B.k1_hi : ℝ) * (B.rp_hi : ℝ) :=
-      mul_le_mul hk1.2 hrp.2 (by linarith only [hrp_pos', hrp.1])
-        (by linarith only [hk1.1, hk1.2, hk1_pos'])
-    have hk0_pos : (0 : ℝ) < B.k0_hi := by
-      rw [steffenFlexK0_def] at hk0; linarith only [hk0.1, hk0.2, hd.1, hd_pos']
-    have hprod_nn : (0 : ℝ) ≤ (B.k1_hi : ℝ) * (B.rp_hi : ℝ) :=
-      mul_nonneg (by linarith only [hk1_pos', hk1.1, hk1.2])
-        (by linarith only [hrp_pos', hrp.1, hrp.2])
-    have hv60_hi_nn : (0 : ℝ) ≤ B.v6_0_hi := by
-      have hpos : (0 : ℝ) < B.v6_0_hi * (11 * (B.d_lo : ℝ)) := by
-        linarith only [h2, hprod_nn, hk0.2, hk0_pos]
-      exact nonneg_of_mul_nonneg_left hpos.le (by linarith only [hd_pos'])
-    have hm1 : (B.v6_0_hi : ℝ) * (11 * (B.d_lo : ℝ)) ≤
-        (B.v6_0_hi : ℝ) * (11 * steffenFlexD t) :=
-      mul_le_mul_of_nonneg_left (by linarith only [hd.1]) hv60_hi_nn
-    linarith only [h2, hm1, hm2, hk0.2]
-  · have h1 := Rat.cast_le (K := ℝ).mpr hv61_l; push_cast at h1
-    rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
-    have hm2 : steffenFlexWz t * steffenFlexRPlus t ≤ (B.wz_hi : ℝ) * (B.rp_hi : ℝ) :=
-      mul_le_mul hwz.2 hrp.2 (by linarith only [hrp_pos', hrp.1])
-        (by linarith only [hwz.1, hwz.2, hwz_pos'])
-    have hprod_nn : (0 : ℝ) ≤ (B.wz_hi : ℝ) * (B.rp_hi : ℝ) :=
-      mul_nonneg (by linarith only [hwz_pos', hwz.1, hwz.2])
-        (by linarith only [hrp_pos', hrp.1, hrp.2])
-    have hv61_lo_np : (B.v6_1_lo : ℝ) ≤ 0 := by
-      have hneg : (B.v6_1_lo : ℝ) * (B.d_lo : ℝ) ≤ 0 := by
-        linarith only [h1, hprod_nn, hwy.1, hwy.2, hwy_neg']
-      exact nonpos_of_mul_nonpos_left hneg hd_pos'
-    have hm1 : (B.v6_1_lo : ℝ) * steffenFlexD t ≤ (B.v6_1_lo : ℝ) * (B.d_lo : ℝ) :=
-      mul_le_mul_of_nonpos_left hd.1 hv61_lo_np
-    linarith only [h1, hm1, hm2, hwy.1]
-  · have h2 := Rat.cast_le (K := ℝ).mpr hv61_u; push_cast at h2
-    rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
-    nlinarith only [h2, hd.2, hd_pos', hwy.2, hwz.1, hwz_pos', hrp.1, hrp_pos', hv61_neg']
-  · rw [le_div_iff₀ (by linarith only [hd_pos', hd.1])]
-    split_ifs at hv62_l with hcond
-    · have h1 := Rat.cast_le (K := ℝ).mpr hv62_l; push_cast at h1
-      have hc' : (0 : ℝ) ≤ B.v6_2_lo := Rat.cast_nonneg.mpr hcond
-      nlinarith only [hc', h1, hd.2, hd_pos', hwz.1, hwy.1, hwy.2, hwy_neg', hrp.1, hrp.2, hrp_pos']
-    · have h1 := Rat.cast_le (K := ℝ).mpr hv62_l; push_cast at h1
-      have hc' : (B.v6_2_lo : ℝ) ≤ 0 := by
-        have := Rat.cast_le (K := ℝ).mpr (le_of_not_ge hcond); push_cast at this; exact this
-      nlinarith only [hc', h1, hd.1, hd_pos', hwz.1, hwy.1, hwy.2, hwy_neg', hrp.1, hrp.2, hrp_pos']
-  · rw [div_le_iff₀ (by linarith only [hd_pos', hd.1])]
-    split_ifs at hv62_u with hcond
-    · have h2 := Rat.cast_le (K := ℝ).mpr hv62_u; push_cast at h2
-      have hc' : (0 : ℝ) ≤ B.v6_2_hi := Rat.cast_nonneg.mpr hcond
-      nlinarith only [hc', h2, hd.1, hd_pos', hwz.2, hwy.2, hwy_neg', hrp.1, hrp_pos']
-    · have h2 := Rat.cast_le (K := ℝ).mpr hv62_u; push_cast at h2
-      have hc' : (B.v6_2_hi : ℝ) ≤ 0 := by
-        have := Rat.cast_le (K := ℝ).mpr (le_of_not_ge hcond); push_cast at this; exact this
-      nlinarith only [hc', h2, hd.2, hd_pos', hwz.2, hwy.2, hwy_neg', hrp.1, hrp_pos']
+  exact flexBranchBox_vertex_sound B t hd hd_pos' hk0 hk1 hk1_pos' hwy hwy_neg' hwz hwz_pos' hrm
+    hrm_neg' hrp hrp_pos' hv50_l hv50_u hv50_neg hv50_le hv51_l hv51_u hv51_pos hv51_le hv52_l
+    hv52_u hv52_pos hv52_le hv60_l hv60_u hv60_pos hv61_l hv61_u hv61_neg hv62_l hv62_u
 
 /-! ### Section 5 Symbolic Certification at $t = \pm \arcsin(9/40)$ and $13^\circ$ Bound -/
 
