@@ -108,7 +108,8 @@ theorem unitIntervalRealizedCoordinate_moment
     (by exact (diskMomentBCF j k).continuous.measurable.aestronglyMeasurable)]
   apply integral_congr_ae
   filter_upwards with x
-  simp [diskMomentBCF, unitIntervalRealizedCoordinate_apply]
+  simp only [unitIntervalRealizedCoordinate_apply]
+  rfl
 
 /--
 Countable bounded realization of a positive-contraction moment family on the
