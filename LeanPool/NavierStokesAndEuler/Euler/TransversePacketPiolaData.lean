@@ -99,11 +99,11 @@ open Set EulerSmoothLimit
 variable {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
   (D : Data U)
 
-/-- Deformation equiv, given by `ContinuousLinearEquiv.equivOfInverse (D.F.field t x)
-(D.FInv.field t x) (D.inverse_left t x) (D.inverse_right t x)`. -/
+/-- Deformation equiv, given by `ContinuousLinearEquiv.ofContinuousLinearMap (D.F.field t x)
+(D.FInv.field t x)`, with the inverse laws `D.inverse_right t x` and `D.inverse_left t x`. -/
 def deformationEquiv (t : Icc (0 : ℝ) D.T) (x : Space) : Space ≃L[ℝ] Space :=
-  ContinuousLinearEquiv.equivOfInverse (D.F.field t x) (D.FInv.field t x)
-    (D.inverse_left t x) (D.inverse_right t x)
+  ContinuousLinearEquiv.ofContinuousLinearMap (D.F.field t x) (D.FInv.field t x)
+    (ContinuousLinearMap.ext (D.inverse_right t x)) (ContinuousLinearMap.ext (D.inverse_left t x))
 
 @[simp] theorem deformationEquiv_coe (t : Icc (0 : ℝ) D.T) (x : Space) :
     (D.deformationEquiv t x).toContinuousLinearMap = D.F.field t x := rfl

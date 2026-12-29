@@ -120,7 +120,7 @@ theorem isInductionSemigroup_apply_eigenmode (hS : IsInductionSemigroup u ε S)
     rw [smul_smul, ← add_smul]
     simp
   have hconst := constant_of_has_deriv_right_zero hwc.continuousOn hderiv t
-    ⟨t.2, le_rfl⟩
+    ⟨t.coe_nonneg, le_rfl⟩
   simp only [hw, hz, Complex.ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_smul,
     Real.toNNReal_zero, hS.map_zero, ContinuousLinearMap.id_apply, Real.toNNReal_coe] at hconst
   calc S t V = Complex.exp (t * lam) • (Complex.exp (-((t : ℂ) * lam)) • S t V) := by
@@ -140,7 +140,7 @@ theorem exp_mul_le_norm_of_eigenmode (hS : IsInductionSemigroup u ε S) {lam : �
     Complex.re_ofReal_mul] at h
   refine le_trans ?_ (le_of_mul_le_mul_right h hVpos)
   rw [mul_comm (t : ℝ)]
-  exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hγ t.2)
+  exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hγ t.coe_nonneg)
 
 end Orbit
 
@@ -307,13 +307,13 @@ section RealSolution
 variable {u : T3 → R3} {ε : ℝ}
 
 /-- The conjugate of a solenoidal field, as a solenoidal field. -/
-def conjL2σ (V : L2σ) : L2σ := ⟨conjL2 V, conjL2_mem_L2σ V.2⟩
+def conjL2σ (V : L2σ) : L2σ := ⟨conjL2 V, conjL2_mem_L2σ V.property⟩
 
 /-- The field underlying `conjL2σ V`. -/
 @[simp] theorem coe_conjL2σ (V : L2σ) : (conjL2σ V : L2) = conjL2 V := rfl
 
 /-- The real part of a solenoidal field, as a solenoidal field. -/
-def re3L2σ (V : L2σ) : L2σ := ⟨re3L2 V, re3L2_mem_L2σ V.2⟩
+def re3L2σ (V : L2σ) : L2σ := ⟨re3L2 V, re3L2_mem_L2σ V.property⟩
 
 /-- The field underlying `re3L2σ V`. -/
 @[simp] theorem coe_re3L2σ (V : L2σ) : (re3L2σ V : L2) = re3L2 V := rfl

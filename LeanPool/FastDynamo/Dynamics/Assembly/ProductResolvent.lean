@@ -219,6 +219,7 @@ theorem exists_hasSum_productH2WeightedCoeffs_axialLiftH2 (b : ℤ → Transvers
       PiLp.norm_sq_eq_of_L2 _ _]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← norm_axialLiftH2CertificateRow]
+    simp only [hcRow, lp.coe_mk]
 
 /--
 **Square-summable families of axial sectors sum in the graph norm.**  If the lifts
@@ -255,7 +256,7 @@ theorem exists_hasSum_axialLiftH2_of_summable_norm_sq (b : ℤ → TransverseC3H
     refine isClosed_productH2Submodule.mem_of_tendsto hpair ?_
     filter_upwards with s
     rw [← AddSubmonoidClass.coe_finsetSum]
-    exact (∑ K ∈ s, axialLiftH2 K (b K)).2
+    exact (∑ K ∈ s, axialLiftH2 K (b K)).property
   refine ⟨⟨(V, a), hmemB⟩, ?_, ?_⟩
   · refine tendsto_subtype_rng.mpr (hpair.congr fun s => ?_)
     rw [AddSubmonoidClass.coe_finsetSum]

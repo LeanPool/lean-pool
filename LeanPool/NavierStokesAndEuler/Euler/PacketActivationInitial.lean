@@ -349,7 +349,7 @@ theorem select_history_coordinate
     exact hwpu
   have hnonzero : ξ ≠ 0 := by
     intro hz
-    rw [hz,map_zero,ContinuousMap.zero_apply,inner_zero_left] at hqv
+    rw [hz,map_zero,zero_apply,inner_zero_left] at hqv
     norm_num at hqv
   have hleft : (D.R ξ : Space) = D.FInv.field ⟨D.T,D.T_pos.le,le_rfl⟩ 0 (R Y) := by
     have hv := congrArg (D.FInv.field ⟨D.T,D.T_pos.le,le_rfl⟩ 0) hξ

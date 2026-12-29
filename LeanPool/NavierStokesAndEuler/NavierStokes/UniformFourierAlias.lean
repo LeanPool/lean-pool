@@ -396,22 +396,22 @@ noncomputable def parameterBasis : Module.Basis (BasisIndex P) ℝ P := Module.f
 noncomputable def parameterCoord (i : BasisIndex P) : P →L[ℝ] ℝ :=
   ((parameterBasis (P := P)).coord i).toContinuousLinearMap
 
-/-- Parameter lift, given by `ContinuousLinearMap.smulRightL ℝ (Point P) ℂ ((parameterCoord
+/-- Parameter lift, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ ((parameterCoord
 i).comp (ContinuousLinearMap.fst ℝ P Plane))`. -/
 noncomputable def parameterLift (i : BasisIndex P) : ℂ →L[ℝ] (Point P →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ (Point P) ℂ
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ
     ((parameterCoord i).comp (ContinuousLinearMap.fst ℝ P Plane))
 
-/-- Torus lift X, given by `ContinuousLinearMap.smulRightL ℝ (Point P) ℂ (dx.comp
+/-- Torus lift X, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ (dx.comp
 (ContinuousLinearMap.snd ℝ P Plane))`. -/
 noncomputable def torusLiftX : ℂ →L[ℝ] (Point P →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ (Point P) ℂ
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ
     (dx.comp (ContinuousLinearMap.snd ℝ P Plane))
 
-/-- Torus lift Y, given by `ContinuousLinearMap.smulRightL ℝ (Point P) ℂ (dy.comp
+/-- Torus lift Y, given by `ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ (dy.comp
 (ContinuousLinearMap.snd ℝ P Plane))`. -/
 noncomputable def torusLiftY : ℂ →L[ℝ] (Point P →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ (Point P) ℂ
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ
     (dy.comp (ContinuousLinearMap.snd ℝ P Plane))
 
 @[simp] theorem parameterLift_apply (i : BasisIndex P) (c : ℂ) (v : Point P) :

@@ -288,7 +288,8 @@ theorem contDiff_of_bilinear_inverse {F : Type*} [NormedAddCommGroup F] [NormedS
     funext a
     have h : ContinuousLinearMap.inverse (M (g a)) = M (v a) :=
       ContinuousLinearMap.inverse_equiv
-        (ContinuousLinearEquiv.equivOfInverse (M (g a)) (M (v a)) (hleft a) (hright a))
+        (ContinuousLinearEquiv.ofContinuousLinearMap (M (g a)) (M (v a))
+          (ContinuousLinearMap.ext (hright a)) (ContinuousLinearMap.ext (hleft a)))
     rw [h, ← hsolve a, hleft]
   rw [hv, contDiff_iff_contDiffAt]
   intro a
@@ -296,7 +297,8 @@ theorem contDiff_of_bilinear_inverse {F : Type*} [NormedAddCommGroup F] [NormedS
     (g := fun _ => e)
     (ContDiffAt.comp (g := ContinuousLinearMap.inverse) (f := fun a => M (g a)) a
       (contDiffAt_map_inverse
-        (ContinuousLinearEquiv.equivOfInverse (M (g a)) (M (v a)) (hleft a) (hright a)))
+        (ContinuousLinearEquiv.ofContinuousLinearMap (M (g a)) (M (v a))
+          (ContinuousLinearMap.ext (hright a)) (ContinuousLinearMap.ext (hleft a))))
       (M.contDiff.comp hg).contDiffAt) contDiffAt_const
 
 /-- Smoothness of the constructed inverse in the uniform time-space norm. -/

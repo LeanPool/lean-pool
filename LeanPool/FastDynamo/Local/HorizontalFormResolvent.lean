@@ -101,14 +101,14 @@ omit [CompleteSpace V] in
     (R : X →L[ℂ] V)
     (hR : ∀ (f : X) (phi : V),
       a (R f) phi + z * inner ℂ (j phi) (j (R f)) = inner ℂ (j phi) f) (f : X) :
-    (formPencilDomainInverse j a z R hR f).1 = formPencilGraphPair j z R f :=
+    (formPencilDomainInverse j a z R hR f).val = formPencilGraphPair j z R f :=
   rfl
 
 omit [CompleteSpace V] in
 private theorem associatedFormProdOperator_pencil_apply (j : V →L[ℂ] X)
     (hj : Function.Injective j) (hdense : DenseRange j) (a : ComplexForm V) (z : ℂ)
     (d : AssociatedFormProdDomain j a) :
-    (associatedFormProdOperator j hj hdense a).pencil z d = z • j d.1.1 + d.1.2 := by
+    (associatedFormProdOperator j hj hdense a).pencil z d = z • j d.val.1 + d.val.2 := by
   simp only [DomainOperator.pencil, sub_apply, smul_apply,
     associatedFormProdOperator_embedding_apply, associatedFormProdOperator_op_apply,
     sub_neg_eq_add]
@@ -121,14 +121,14 @@ theorem formPencilDomainInverse_right_apply (j : V →L[ℂ] X) (hj : Function.I
       a (R f) phi + z * inner ℂ (j phi) (j (R f)) = inner ℂ (j phi) f) (f : X) :
     (associatedFormProdOperator j hj hdense a).pencil z
         (formPencilDomainInverse j a z R hR f) = f := by
-  have hfst : (formPencilDomainInverse j a z R hR f).1.1 = R f := by
+  have hfst : (formPencilDomainInverse j a z R hR f).val.1 = R f := by
     rw [formPencilDomainInverse_val, formPencilGraphPair_apply]
-  have hsnd : (formPencilDomainInverse j a z R hR f).1.2 = f - z • j (R f) := by
+  have hsnd : (formPencilDomainInverse j a z R hR f).val.2 = f - z • j (R f) := by
     rw [formPencilDomainInverse_val, formPencilGraphPair_apply]
   have hpencil : (associatedFormProdOperator j hj hdense a).pencil z
       (formPencilDomainInverse j a z R hR f) =
-      z • j (formPencilDomainInverse j a z R hR f).1.1 +
-        (formPencilDomainInverse j a z R hR f).1.2 := by
+      z • j (formPencilDomainInverse j a z R hR f).val.1 +
+        (formPencilDomainInverse j a z R hR f).val.2 := by
     simp only [DomainOperator.pencil, sub_apply, smul_apply,
       associatedFormProdOperator_embedding_apply, associatedFormProdOperator_op_apply,
       sub_neg_eq_add]
@@ -144,23 +144,23 @@ theorem formPencilDomainInverse_fst_of_injective (j : V →L[ℂ] X) (hj : Funct
       a (R f) phi + z * inner ℂ (j phi) (j (R f)) = inner ℂ (j phi) f)
     (hinj : ∀ e : V, (∀ phi : V, a e phi + z * inner ℂ (j phi) (j e) = 0) → e = 0)
     (d : AssociatedFormProdDomain j a) :
-    R ((associatedFormProdOperator j hj hdense a).pencil z d) = d.1.1 := by
+    R ((associatedFormProdOperator j hj hdense a).pencil z d) = d.val.1 := by
   set f : X := (associatedFormProdOperator j hj hdense a).pencil z d with hf
-  have hfval : f = z • j d.1.1 + d.1.2 :=
+  have hfval : f = z • j d.val.1 + d.val.2 :=
     associatedFormProdOperator_pencil_apply j hj hdense a z d
-  have hdiff : R f - d.1.1 = 0 := by
+  have hdiff : R f - d.val.1 = 0 := by
     apply hinj
     intro phi
     have h1 := hR f phi
     have h2 := associatedFormProdDomain_relation_apply j a d phi
     have h3 : inner ℂ (j phi) f =
-        z * inner ℂ (j phi) (j d.1.1) + inner ℂ (j phi) d.1.2 := by
+        z * inner ℂ (j phi) (j d.val.1) + inner ℂ (j phi) d.val.2 := by
       rw [hfval, inner_add_right, inner_smul_right]
-    have h4 : a (R f - d.1.1) phi = a (R f) phi - a d.1.1 phi := by
+    have h4 : a (R f - d.val.1) phi = a (R f) phi - a d.val.1 phi := by
       rw [map_sub]
       rfl
-    have h5 : inner ℂ (j phi) (j (R f - d.1.1)) =
-        inner ℂ (j phi) (j (R f)) - inner ℂ (j phi) (j d.1.1) := by
+    have h5 : inner ℂ (j phi) (j (R f - d.val.1)) =
+        inner ℂ (j phi) (j (R f)) - inner ℂ (j phi) (j d.val.1) := by
       rw [map_sub, inner_sub_right]
     rw [h4, h5]
     linear_combination h1 + h3 - h2
@@ -177,14 +177,14 @@ theorem formPencilDomainInverse_left_apply (j : V →L[ℂ] X) (hj : Function.In
     formPencilDomainInverse j a z R hR
         ((associatedFormProdOperator j hj hdense a).pencil z d) = d := by
   set f : X := (associatedFormProdOperator j hj hdense a).pencil z d with hf
-  have hfval : f = z • j d.1.1 + d.1.2 :=
+  have hfval : f = z • j d.val.1 + d.val.2 :=
     associatedFormProdOperator_pencil_apply j hj hdense a z d
-  have hRf : R f = d.1.1 :=
+  have hRf : R f = d.val.1 :=
     formPencilDomainInverse_fst_of_injective j hj hdense a z R hR hinj d
   apply Subtype.ext
   rw [formPencilDomainInverse_val, formPencilGraphPair_apply, hRf]
   refine Prod.ext rfl ?_
-  change f - z • j d.1.1 = d.1.2
+  change f - z • j d.val.1 = d.val.2
   rw [hfval, add_sub_cancel_left]
 
 /-- The chosen domain-valued inverse family, junk outside the parameter set. -/
@@ -302,7 +302,7 @@ theorem formPencilHasResolventOn_stateResolvent (j : V →L[ℂ] X) (hj : Functi
   change (associatedFormProdOperator j hj hdense a).embedding
       ((formPencilHasResolventOn j hj hdense a R hR hinj hcont).inv z f) = j (R z f)
   rw [formPencilHasResolventOn_inv j hj hdense a R hR hinj hcont hz]
-  change j (formPencilDomainInverse j a z (R z) (hR z hz) f).1.1 = j (R z f)
+  change j (formPencilDomainInverse j a z (R z) (hR z hz) f).val.1 = j (R z f)
   rw [formPencilDomainInverse_val, formPencilGraphPair_apply]
 
 end FormPencilResolvent

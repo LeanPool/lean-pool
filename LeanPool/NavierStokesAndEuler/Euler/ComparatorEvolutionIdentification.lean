@@ -39,7 +39,7 @@ def shiftTimeMap (S T a : ℝ) (ha : 0 ≤ a) (haT : a + T ≤ S) :
     C(Icc (0 : ℝ) T, Icc (0 : ℝ) S) where
   toFun t := ⟨a + t, add_nonneg ha t.property.1,
     (add_le_add le_rfl t.property.2).trans haT⟩
-  continuous_toFun := (continuous_subtype_val.const_add a).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.const_add a).subtype_mk _
 
 @[simp] theorem shiftTimeMap_val (S T a : ℝ) (ha : 0 ≤ a) (haT : a + T ≤ S)
     (t : Icc (0 : ℝ) T) : ((shiftTimeMap S T a ha haT t) : ℝ) = a + t := rfl
@@ -216,7 +216,7 @@ theorem evolution_field_eq_of_local_evolution
   have hcv (x : Space) : Continuous (fun r : ℝ => v x (projIcc 0 S hS r)) := by
     have hc : Continuous (fun r : Icc (0 : ℝ) S => v x r) :=
       h.velocity_smooth.continuousOn.comp_continuous
-        (continuous_const.prodMk continuous_subtype_val)
+        (continuous_const.prodMk continuous_subtypeVal)
         (fun r => ⟨mem_univ x, r.property.1⟩)
     exact hc.comp continuous_projIcc
   have hs : IsClosed s := by

@@ -323,7 +323,7 @@ theorem norm_crossJet_le
     (hl : UnitWord l) :
     ‖crossJet A u l p t‖ ≤ (2 : ℝ) ^ l.length * M * B := by
   induction l generalizing A u with
-  | nil => simpa only [crossJet, ContinuousMap.zero_apply, norm_zero, List.length_nil, pow_zero,
+  | nil => simpa only [crossJet, zero_apply, norm_zero, List.length_nil, pow_zero,
       one_mul] using mul_nonneg hM hB
   | cons v l ih =>
     obtain ⟨hv, hl⟩ := unitWord_cons v l |>.mp hl
@@ -471,25 +471,25 @@ theorem norm_solution_le_envelope (hab : a ≤ b)
   have hcq : Continuous (fun s => ‖ParametricODE.extend hab f s‖ / W s) :=
     (continuous_extend hab f).norm.div hcW (fun s => ne_of_gt (hW s))
   have hint : (∫ s in a..(t : ℝ), ‖ParametricODE.extend hab f s‖ / W s) ≤ (b - a) * F₀ := by
-    have hm := intervalIntegral.integral_mono_on (μ := volume) t.2.1
+    have hm := intervalIntegral.integral_mono_on (μ := volume) t.property.1
       (hcq.intervalIntegrable a t) (continuous_const.intervalIntegrable a t)
       (show ∀ s ∈ Icc a (t : ℝ), ‖ParametricODE.extend hab f s‖ / W s ≤ F₀ from by
         intro s hs
-        have hscc : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.2.2⟩
+        have hscc : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.property.2⟩
         apply (div_le_iff₀ (hW s)).mpr
         simpa only [ParametricODE.extend, projIcc_of_mem hab hscc] using hf ⟨s, hscc⟩)
     calc
       _ ≤ ((t : ℝ) - a) * F₀ := by
         simpa only [intervalIntegral.integral_const, smul_eq_mul] using hm
-      _ ≤ (b - a) * F₀ := mul_le_mul_of_nonneg_right (sub_le_sub_right t.2.2 a) hF
+      _ ≤ (b - a) * F₀ := mul_le_mul_of_nonneg_right (sub_le_sub_right t.property.2 a) hF
   have hExp : Real.exp (μ * ((t : ℝ) - a)) ≤ C :=
-    (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_right t.2.2 a) hμ)).trans hC
+    (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_right t.property.2 a) hμ)).trans hC
   have hnonneg : 0 ≤ X + (b - a) * F₀ := add_nonneg hX (mul_nonneg (sub_nonneg.mpr hab) hF)
   calc
     ‖solution hab A x₀ f t‖ ≤ Real.exp (μ * ((t : ℝ) - a)) * W t *
         (‖ParametricODE.extend hab u a‖ / W a +
           ∫ s in a..(t : ℝ), ‖ParametricODE.extend hab f s‖ / W s) := by
-      simpa only [extend_coe, u] using hbase t t.2
+      simpa only [extend_coe, u] using hbase t t.property
     _ ≤ Real.exp (μ * ((t : ℝ) - a)) * W t * (X + (b - a) * F₀) :=
       mul_le_mul_of_nonneg_left (add_le_add hstart hint)
         (mul_nonneg (Real.exp_pos _).le (hW t).le)
@@ -707,7 +707,7 @@ theorem norm_jet_pathFamily_le (U : Set Q) (V : Set ℝ)
       ‖iteratedFDeriv ℝ l.length (fun q => F (q, t)) p‖ := by
   rw [jet_pathFamily_apply U V hU hV hI F hF hp l t]
   apply norm_jet_le_iteratedFDeriv hU _ l hp hl
-  exact hF.comp (contDiffOn_id.prodMk contDiffOn_const) (fun q hq => ⟨hq, hI t.2⟩)
+  exact hF.comp (contDiffOn_id.prodMk contDiffOn_const) (fun q hq => ⟨hq, hI t.property⟩)
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 

@@ -227,7 +227,7 @@ theorem reducedInductionDiffusion_wholePlaneChartToTransverseH2
     (K : ℤ) (b : ChartSupportedWholePlaneC3H2) :
     reducedInductionDiffusion K (wholePlaneChartToTransverseH2 b) =
       wholePlaneToTorusL2
-        (wholePlaneLocalDiffusion (wholePlaneAxialWavenumber K) b.1) := by
+        (wholePlaneLocalDiffusion (wholePlaneAxialWavenumber K) b.val) := by
   rw [reducedInductionDiffusion_apply, wholePlaneLocalDiffusion_apply,
     transverseLaplacianFromH2_wholePlaneChartToTransverseH2,
     chartLaplacianL2_eq_wholePlaneLaplacian,

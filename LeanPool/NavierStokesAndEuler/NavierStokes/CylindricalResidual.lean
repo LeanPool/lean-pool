@@ -200,7 +200,7 @@ theorem dCoord_dCoord {f : Space → E} {q : Space}
     (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   unfold dCoord hessian
   rw [fderiv_clm_apply hD (differentiableAt_const _)]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+  simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
       ContinuousLinearMap.flip_apply]
 
 theorem second_chain {f : Space → E} {g : Space → Space} {q : Space}
@@ -281,7 +281,7 @@ theorem dCoord_dCoord_chart_one (q : Space) :
 
 theorem dCoord_dCoord_chart_two (q : Space) : dCoord 2 (dCoord 2 chart) q = 0 := by
   rw [show dCoord 2 chart = fun _ => coordinateVector 2 from funext dCoord_chart_two]
-  simp only [dCoord, Fin.isValue, fderiv_fun_const, Pi.zero_apply, zero_apply]
+  simp only [dCoord, Fin.isValue, fderiv_fun_const, zero_apply]
 
 theorem dCoord_pullback {f : Space → E} {q : Space}
     (hf : DifferentiableAt ℝ f (chart q)) (i : Fin 3) :

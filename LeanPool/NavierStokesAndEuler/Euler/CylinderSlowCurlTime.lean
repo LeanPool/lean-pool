@@ -84,7 +84,7 @@ theorem path_hasDerivWithinAt (t : Icc (0 : ℝ) T) :
       (wordPath_hasDerivWithinAt P T hT p f hp hf hd (fun _ : Fin 1 => i.succ)) t
   have h := HasDerivWithinAt.fun_sum (u := Finset.univ) (fun i _ => hterm i)
   have he : derivative P T G G₁ p f t = ∑ i, (term P G₁ p i t + term P G f i t) := by
-    simp only [derivative, path, ContinuousMap.add_apply, ContinuousMap.sum_apply,
+    simp only [derivative, path, add_apply, sum_apply,
       Finset.sum_add_distrib]
   rw [he]
   exact h

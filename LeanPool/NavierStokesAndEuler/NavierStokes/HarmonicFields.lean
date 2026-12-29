@@ -585,7 +585,7 @@ theorem along_field_slow (V : E → E) (k : ℝ) (Φ : E → ℝ) (kp : ℤ)
     (fun y => HarmonicCalculus.mode (k * (j : ℝ)) Φ (c j) y * character (j * kp) θ) x = _
   rw [HarmonicCalculus.along_mul V hm (differentiableAt_const _),
     HarmonicCalculus.along_mode V (k * (j : ℝ)) hΦ (hc j hj)]
-  simp only [HarmonicCalculus.along, fderiv_fun_const, Pi.zero_apply, _root_.zero_apply,
+  simp only [HarmonicCalculus.along, fderiv_fun_const, _root_.zero_apply,
     mul_zero, add_zero, derivativeCoefficient]
   ring
 
