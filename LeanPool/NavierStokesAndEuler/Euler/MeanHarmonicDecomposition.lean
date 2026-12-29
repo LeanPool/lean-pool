@@ -315,7 +315,7 @@ theorem homogeneous_curl_pairing (u : homogeneousSpace) (g : Test) :
       -⟪curlTensor (u : GradientTensor), testValue (laplacianTest g)⟫_ℝ := by
   refine homogeneousGradient_dense.induction_on u ?_ ?_
   · exact isClosed_eq (continuous_id.inner continuous_const)
-      (((curlTensor.continuous.comp continuous_subtype_val).inner continuous_const).neg)
+      (((curlTensor.continuous.comp continuous_subtypeVal).inner continuous_const).neg)
   · intro f
     exact test_gradient_curl_pairing f g
 
@@ -399,7 +399,7 @@ theorem homogeneous_curl_solenoidal (u : homogeneousSpace) :
     curlTensor (u : GradientTensor) ∈ solenoidalSpace := by
   refine homogeneousGradient_dense.induction_on u ?_ ?_
   · exact gradientSpace.isClosed_orthogonal.preimage
-      (curlTensor.continuous.comp continuous_subtype_val)
+      (curlTensor.continuous.comp continuous_subtypeVal)
   · intro f
     change curlTensor (EulerMeanGradientTest.testGradient f) ∈ solenoidalSpace
     rw [curlTensor_test_eq]

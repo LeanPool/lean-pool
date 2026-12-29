@@ -56,7 +56,7 @@ theorem fourier_pureDerivative_norm (d n : ℕ) (v : Domain d)
 /-- The pointwise norm of a Schwartz function, represented in the real `L²` space. -/
 noncomputable def normLp (d : ℕ) (f : 𝓢(Domain d, F)) :
     Lp ℝ 2 (volume : Measure (Domain d)) :=
-  (f.memLp 2 volume).norm.toLp (fun x => ‖f x‖)
+  (f.memLp 2 (by norm_num) volume).norm.toLp (fun x => ‖f x‖)
 
 omit [CompleteSpace F] in
 theorem norm_normLp (d : ℕ) (f : 𝓢(Domain d, F)) :
@@ -67,7 +67,7 @@ theorem norm_normLp (d : ℕ) (f : 𝓢(Domain d, F)) :
 omit [CompleteSpace F] in
 theorem coe_normLp (d : ℕ) (f : 𝓢(Domain d, F)) :
     (normLp d f : Domain d → ℝ) =ᵐ[volume] (fun x => ‖f x‖) :=
-  (f.memLp 2 volume).norm.coeFn_toLp
+  (f.memLp 2 (by norm_num) volume).norm.coeFn_toLp
 
 omit [CompleteSpace F] in
 theorem normLp_le_sum {ι : Type*} [Fintype ι] (d : ℕ) (f : 𝓢(Domain d, F))
@@ -79,7 +79,7 @@ theorem normLp_le_sum {ι : Type*} [Fintype ι] (d : ℕ) (f : 𝓢(Domain d, F)
     Filter.eventually_all.2 (fun i => coe_normLp d (g i))
   have hb : ‖f.toLp 2 volume‖ ≤ C * ‖∑ i, normLp d (g i)‖ := by
     apply Lp.norm_le_mul_norm_of_ae_le_mul
-    filter_upwards [f.coeFn_toLp 2 volume,
+    filter_upwards [f.coeFn_toLp (p := 2) (by norm_num) volume,
       Lp.coeFn_finsetSum Finset.univ (fun i => normLp d (g i)), hs]
       with x hf hsum hx
     rw [hf, hsum]

@@ -759,7 +759,7 @@ theorem NativeJets.on_zero_germ_cover {V V' : JetDomain ι X}
           (pow_le_pow_left₀ (zero_le_one.trans (V.one_le_growth i hi)) (hG i x hx hi) p)
           (zero_le_one.trans hC)) (hw i x hx))
     · rw [PhysicalWaveSum.iteratedFDeriv_eq_of_eventuallyEq hz j, iteratedFDeriv_fun_zero]
-      simp only [Pi.zero_apply, norm_zero]
+      simp only [norm_zero]
       exact mul_nonneg (mul_nonneg (zero_le_one.trans hC)
         (pow_nonneg (zero_le_one.trans (V'.one_le_growth i hx)) _)) (hw i x hx)
 

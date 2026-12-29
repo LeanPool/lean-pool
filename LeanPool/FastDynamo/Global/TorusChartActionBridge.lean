@@ -62,10 +62,10 @@ vanish almost everywhere off `s`.  Second derivatives need no support hypothesis
 constant coefficients. -/
 structure H2StateSupportedIn (s : Set WholePlane) (b : ChartSupportedWholePlaneC3H2) : Prop where
   /-- The physical value vanishes off `s`. -/
-  value : IsAEL2SupportedIn s (wholePlaneH2Embedding C3 b.1)
+  value : IsAEL2SupportedIn s (wholePlaneH2Embedding C3 b.val)
   /-- Each stored first weak derivative vanishes off `s`. -/
   firstDerivative : ∀ j : Fin 2,
-    IsAEL2SupportedIn s (wholePlaneH2FirstDerivative C3 j b.1)
+    IsAEL2SupportedIn s (wholePlaneH2FirstDerivative C3 j b.val)
 
 /-- Agreement, on `s` read through the chart, between a transverse `W^{1,∞}` velocity `u` and a
 whole-plane velocity record `v` whose axial coordinate is offset by the constant `a`.  This is
@@ -102,19 +102,19 @@ coefficients agree. -/
 theorem reducedInductionTransport_chart
     (hagree : ChartCoefficientAgreement s u v a) (hb : H2StateSupportedIn s b) :
     reducedInductionTransport u (wholePlaneChartToTransverseH2 b) =
-      wholePlaneToTorusL2 (wholePlaneLocalTransport v b.1) := by
+      wholePlaneToTorusL2 (wholePlaneLocalTransport v b.val) := by
   rw [reducedInductionTransport_apply, wholePlaneLocalTransport_apply, map_sum]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   have hatom :
       scalarVectorMulTransverse (transverseW1InfComplexValueCoordLInf j.castSucc u)
-          (wholePlaneToTorusL2 (wholePlaneH2FirstDerivative C3 j b.1)) =
+          (wholePlaneToTorusL2 (wholePlaneH2FirstDerivative C3 j b.val)) =
         wholePlaneToTorusL2 (scalarVectorMulL2 (E := C3) volume
           (wholePlaneCoordLInf j.castSucc v.value)
-          (wholePlaneH2FirstDerivative C3 j b.1)) :=
+          (wholePlaneH2FirstDerivative C3 j b.val)) :=
     scalarVectorMulTransverse_wholePlaneToTorusL2_eq
       (s := s) (aT := transverseW1InfComplexValueCoordLInf j.castSucc u)
       (aW := wholePlaneCoordLInf j.castSucc v.value)
-      (f := wholePlaneH2FirstDerivative C3 j b.1)
+      (f := wholePlaneH2FirstDerivative C3 j b.val)
       (hagree.transverseValue j) (hb.firstDerivative j)
   rw [transverseDerivFromH2_wholePlaneChartToTransverseH2, chartFirstDerivativeL2_apply,
     hatom]
@@ -125,71 +125,71 @@ theorem reducedInductionAxialTransport_chart (K : ℤ)
     (hagree : ChartCoefficientAgreement s u v a) (hb : H2StateSupportedIn s b) :
     reducedInductionAxialTransport u K (wholePlaneChartToTransverseH2 b) =
       wholePlaneToTorusL2
-          (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.1) +
+          (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.val) +
         (axialMultiplier K * (a : ℂ)) •
-          wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.1) := by
+          wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.val) := by
   have hlocalAxial :
       axialMultiplier K • wholePlaneToTorusL2
           (scalarVectorMulL2 (E := C3) volume (wholePlaneCoordLInf (2 : Fin 3) v.value)
-            (wholePlaneH2Embedding C3 b.1)) =
+            (wholePlaneH2Embedding C3 b.val)) =
         wholePlaneToTorusL2
-          (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.1) := by
+          (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.val) := by
     rw [wholePlaneLocalAxialTransport_apply, map_smul,
       axialMultiplier_eq_i_mul_wholePlaneAxialWavenumber]
   have hscalar :
       scalarVectorMulTransverse (transverseW1InfComplexValueCoordLInf (2 : Fin 3) u)
-          (wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.1)) =
+          (wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.val)) =
         wholePlaneToTorusL2 (scalarVectorMulL2 (E := C3) volume
-            (wholePlaneCoordLInf (2 : Fin 3) v.value) (wholePlaneH2Embedding C3 b.1)) +
-          (a : ℂ) • wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.1) :=
+            (wholePlaneCoordLInf (2 : Fin 3) v.value) (wholePlaneH2Embedding C3 b.val)) +
+          (a : ℂ) • wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.val) :=
     scalarVectorMulTransverse_wholePlaneToTorusL2_eq_add_const
       (s := s) (aT := transverseW1InfComplexValueCoordLInf (2 : Fin 3) u)
       (aW := wholePlaneCoordLInf (2 : Fin 3) v.value)
-      (f := wholePlaneH2Embedding C3 b.1) (a : ℂ)
+      (f := wholePlaneH2Embedding C3 b.val) (a : ℂ)
       hagree.axialValue hb.value
   have hbase : reducedInductionAxialTransport u K (wholePlaneChartToTransverseH2 b) =
       axialMultiplier K • scalarVectorMulTransverse
         (transverseW1InfComplexValueCoordLInf (2 : Fin 3) u)
-        (wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.1)) := rfl
+        (wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.val)) := rfl
   calc reducedInductionAxialTransport u K (wholePlaneChartToTransverseH2 b)
       = axialMultiplier K • (wholePlaneToTorusL2
             (scalarVectorMulL2 (E := C3) volume (wholePlaneCoordLInf (2 : Fin 3) v.value)
-              (wholePlaneH2Embedding C3 b.1)) +
-          (a : ℂ) • wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.1)) :=
+              (wholePlaneH2Embedding C3 b.val)) +
+          (a : ℂ) • wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.val)) :=
         hbase.trans (congrArg (fun x : TransverseC3L2 ↦ axialMultiplier K • x) hscalar)
     _ = axialMultiplier K • wholePlaneToTorusL2
             (scalarVectorMulL2 (E := C3) volume (wholePlaneCoordLInf (2 : Fin 3) v.value)
-              (wholePlaneH2Embedding C3 b.1)) +
+              (wholePlaneH2Embedding C3 b.val)) +
           axialMultiplier K • ((a : ℂ) • wholePlaneToTorusL2
-            (wholePlaneH2Embedding C3 b.1)) := smul_add _ _ _
+            (wholePlaneH2Embedding C3 b.val)) := smul_add _ _ _
     _ = wholePlaneToTorusL2
-            (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.1) +
+            (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.val) +
           axialMultiplier K • ((a : ℂ) • wholePlaneToTorusL2
-            (wholePlaneH2Embedding C3 b.1)) :=
+            (wholePlaneH2Embedding C3 b.val)) :=
         congrArg (fun t : TransverseC3L2 ↦ t + axialMultiplier K •
-          ((a : ℂ) • wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.1))) hlocalAxial
+          ((a : ℂ) • wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.val))) hlocalAxial
     _ = _ := congrArg (fun t : TransverseC3L2 ↦ wholePlaneToTorusL2
-          (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.1) + t)
+          (wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.val) + t)
         (smul_smul (axialMultiplier K) (a : ℂ)
-          (wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.1)))
+          (wholePlaneToTorusL2 (wholePlaneH2Embedding C3 b.val)))
 
 /-- Stretching intertwines because both stored velocity gradient coefficients agree on the
 support of the state value. -/
 theorem reducedInductionStretching_chart
     (hagree : ChartCoefficientAgreement s u v a) (hb : H2StateSupportedIn s b) :
     reducedInductionStretching u (wholePlaneChartToTransverseH2 b) =
-      wholePlaneToTorusL2 (wholePlaneLocalStretching v b.1) := by
+      wholePlaneToTorusL2 (wholePlaneLocalStretching v b.val) := by
   rw [reducedInductionStretching_apply, wholePlaneLocalStretching_apply, map_sum]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   have hatom :
       vectorScalarMulTransverse (transverseW1InfComplexDerivLInf j u)
           (transverseCoordL2 j.castSucc (wholePlaneToTorusL2
-            (wholePlaneH2Embedding C3 b.1))) =
+            (wholePlaneH2Embedding C3 b.val))) =
         wholePlaneToTorusL2 (vectorScalarMulL2 (E := C3) volume (v.deriv j)
-          (wholePlaneCoordL2 j.castSucc (wholePlaneH2Embedding C3 b.1))) :=
+          (wholePlaneCoordL2 j.castSucc (wholePlaneH2Embedding C3 b.val))) :=
     vectorScalarMulTransverse_wholePlaneToTorusL2_eq
       (s := s) (aT := transverseW1InfComplexDerivLInf j u) (aW := v.deriv j)
-      (f := wholePlaneH2Embedding C3 b.1) j.castSucc
+      (f := wholePlaneH2Embedding C3 b.val) j.castSucc
       (hagree.deriv j) hb.value
   rw [transverseH2Embedding_wholePlaneChartToTransverseH2, chartValueL2_apply, hatom]
 
@@ -203,24 +203,24 @@ hypothesis. -/
 theorem reducedInductionAction_chart (epsilon : ℝ) (K : ℤ)
     (hagree : ChartCoefficientAgreement s u v a) (hb : H2StateSupportedIn s b) :
     reducedInductionAction u epsilon K (wholePlaneChartToTransverseH2 b) =
-      wholePlaneToTorusL2 (selectedWholePlaneInductionAction v epsilon K a b.1) := by
+      wholePlaneToTorusL2 (selectedWholePlaneInductionAction v epsilon K a b.val) := by
   have hdiff := reducedInductionDiffusion_wholePlaneChartToTransverseH2 K b
   have htransport := reducedInductionTransport_chart hagree hb
   have haxial := reducedInductionAxialTransport_chart K hagree hb
   have hstretch := reducedInductionStretching_chart hagree hb
-  have hshift : selectedWholePlaneAxialShift K a b.1 =
-      (axialMultiplier K * (a : ℂ)) • wholePlaneH2Embedding C3 b.1 := rfl
+  have hshift : selectedWholePlaneAxialShift K a b.val =
+      (axialMultiplier K * (a : ℂ)) • wholePlaneH2Embedding C3 b.val := rfl
   change (epsilon : ℂ) • reducedInductionDiffusion K (wholePlaneChartToTransverseH2 b) -
       reducedInductionTransport u (wholePlaneChartToTransverseH2 b) -
       reducedInductionAxialTransport u K (wholePlaneChartToTransverseH2 b) +
       reducedInductionStretching u (wholePlaneChartToTransverseH2 b) = _
   simp only [hdiff, htransport, haxial, hstretch]
   change _ = wholePlaneToTorusL2
-    ((epsilon : ℂ) • wholePlaneLocalDiffusion (wholePlaneAxialWavenumber K) b.1 -
-        wholePlaneLocalTransport v b.1 -
-        wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.1 +
-        wholePlaneLocalStretching v b.1 -
-      selectedWholePlaneAxialShift K a b.1)
+    ((epsilon : ℂ) • wholePlaneLocalDiffusion (wholePlaneAxialWavenumber K) b.val -
+        wholePlaneLocalTransport v b.val -
+        wholePlaneLocalAxialTransport v (wholePlaneAxialWavenumber K) b.val +
+        wholePlaneLocalStretching v b.val -
+      selectedWholePlaneAxialShift K a b.val)
   rw [hshift]
   simp only [map_add, map_sub, map_smul]
   abel

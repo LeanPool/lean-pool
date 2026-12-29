@@ -367,7 +367,7 @@ theorem mFourierCoeff_generator_solenoidalInductionSemigroup (u : TransverseReal
           ProductC3L2) : L2) y i) m =
       inductionRHS (literalVelocity v) ε
         ⇑(toLiteralC3L2 ((x : productSolenoidalSubspace) : ProductC3L2) : L2) m i := by
-  obtain ⟨B, hB⟩ := (mem_generator_solenoidalInductionSemigroup_domain_iff u hu hε x).1 x.2
+  obtain ⟨B, hB⟩ := (mem_generator_solenoidalInductionSemigroup_domain_iff u hu hε x).1 x.property
   rw [← hB]
   exact inductionRHS_eq_of_productL2ToHMinus2_eq u hv
     (productL2ToHMinus2_generator_solenoidalInductionSemigroup u hu hε x B hB) m i

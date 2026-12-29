@@ -540,7 +540,7 @@ theorem localize {V' : JetDomain ι D} {a : ι → D → ℝ}
     · simpa only [hgrowth i x hi] using hb i x hi j hj
     · rw [PhysicalWaveSum.iteratedFDeriv_eq_of_eventuallyEq (hout i x hx hi) j,
         iteratedFDeriv_fun_zero]
-      simp only [Pi.zero_apply, norm_zero]
+      simp only [norm_zero]
       exact mul_nonneg (mul_nonneg (zero_le_one.trans hC)
         (pow_nonneg (zero_le_one.trans (V'.one_le_growth i hx)) _)) (hw i x hx)
 

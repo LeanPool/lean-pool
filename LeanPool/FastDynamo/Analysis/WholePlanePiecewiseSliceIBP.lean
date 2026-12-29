@@ -145,7 +145,7 @@ private theorem integrable_schwartz_smul_l2_slice
     Integrable (fun x : WholePlane ↦ g x • (f x : F)) volume := by
   exact memLp_one_iff_integrable.mp <|
     (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] F →L[ℂ] F).memLp_of_bilin
-      1 (g.memLp 2 volume) (Lp.memLp f)
+      1 (g.memLp 2 (by norm_num) volume) (Lp.memLp f)
 
 /-- Turn fiberwise integration by parts for `φ • f` into the repository's exact whole-plane
 weak-derivative identity.

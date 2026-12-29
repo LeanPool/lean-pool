@@ -249,7 +249,7 @@ theorem assembledBlock_uniform
     intro l n x hx
     change _ = (∑ j ∈ ParticularWaveAssembly.modes N,
       (ParticularWaveAssembly.modeBlock j (k l) (Φ l) (kp l) (v l j) (p l j)).velocity n i) m x
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
   · intro m
     have hs := UniformClass.sum (ParticularWaveAssembly.modes N)
       (fun j l n x => (ParticularWaveAssembly.modeBlock j (k l) (Φ l) (kp l) (v l j) (p l
@@ -259,7 +259,7 @@ theorem assembledBlock_uniform
     intro l n x hx
     change _ = (∑ j ∈ ParticularWaveAssembly.modes N,
       (ParticularWaveAssembly.modeBlock j (k l) (Φ l) (kp l) (v l j) (p l j)).pressure n) m x
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
 
 end FiniteAssembly
 

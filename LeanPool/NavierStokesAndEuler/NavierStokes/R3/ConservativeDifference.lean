@@ -324,7 +324,7 @@ theorem partial_partial_eq_fderiv {f : Space → ℝ} (hf : ContDiff ℝ ∞ f)
       (WithTop.coe_ne_zero.2 ENat.top_ne_zero) x
   change fderiv ℝ (fun y => fderiv ℝ f y (coordinateVector j)) x (coordinateVector i) = _
   rw [fderiv_clm_apply hdf (differentiableAt_const (coordinateVector j))]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+  simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
       ContinuousLinearMap.flip_apply]
 
 theorem partial_comm {f : Space → ℝ} (hf : ContDiff ℝ ∞ f)

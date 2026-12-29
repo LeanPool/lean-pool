@@ -422,9 +422,11 @@ def liftX : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRight
 def liftY : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dy
 
 @[simp] theorem liftX_apply (c : ℂ) (x : Plane) : liftX c x = x.1 • c := by
-  simp only [liftX, ContinuousLinearMap.smulRightL_apply_apply, dx]
+  simp only [liftX, ContinuousLinearMap.smulRightL_apply_apply, dx,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_fst']
 @[simp] theorem liftY_apply (c : ℂ) (x : Plane) : liftY c x = x.2 • c := by
-  simp only [liftY, ContinuousLinearMap.smulRightL_apply_apply, dy]
+  simp only [liftY, ContinuousLinearMap.smulRightL_apply_apply, dy,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_snd']
 
 /-- Phase, given by `liftX (freqX k) + liftY (freqY k)`. -/
 def phase (k : Frequency) : Plane →L[ℝ] ℂ := liftX (freqX k) + liftY (freqY k)

@@ -227,7 +227,7 @@ theorem abs_cellAngularSpeed_mul_norm_le (n : ℕ) (x : ℝ × ℝ) :
         ‖pairToWholePlane (x - P.scaleFamily.cellCenter n)‖ ≤
       |angularSpeed| * ((1 + (h : ℝ)) * P.scaleFamily.ell n) := by
   by_cases hw : cellAngularSpeed h P angularSpeed n x = 0
-  · have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.2.1; linarith
+  · have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.property.1; linarith
     have hell := P.scaleFamily.ell_pos n
     rw [hw, abs_zero, zero_mul]
     positivity
@@ -451,7 +451,7 @@ def planeAxialSpeedBound : ℝ :=
 /-- The transverse displacement rate is nonnegative. -/
 theorem planeTransverseSpeedBound_nonneg :
     0 ≤ planeTransverseSpeedBound h P angularSpeed := by
-  have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.2.1; linarith
+  have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.property.1; linarith
   have hell := P.scaleFamily.ell_pos 0
   rw [planeTransverseSpeedBound]
   positivity
@@ -469,7 +469,7 @@ theorem planeAxialSpeedBound_nonneg :
 theorem cell_le_planeTransverseSpeedBound (n : ℕ) :
     2 * (|angularSpeed| * ((1 + (h : ℝ)) * P.scaleFamily.ell n)) ≤
       planeTransverseSpeedBound h P angularSpeed := by
-  have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.2.1; linarith
+  have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.property.1; linarith
   have hmono : P.scaleFamily.ell n ≤ P.scaleFamily.ell 0 :=
     ScaleFamily.ell_le_ell_zero P.scaleFamily n
   rw [planeTransverseSpeedBound]
