@@ -4,10 +4,10 @@ project:
   name: Wigner transport and interference on a cubic lattice
   description: >-
     The free transverse sector of a centered cubic-lattice update induces a closed Wigner
-    step and exact position and momentum marginals on odd periodic grids. Fixed finite bands
-    converge uniformly on bounded slow-time intervals to the streaming packet. The Wigner
-    overlap is conserved, the phase step is reversible, and an explicit two-mode family has
-    a negative Wigner value at every tick.
+    step and exact position and momentum marginals on odd periodic grids. At a fixed stable
+    timestep, fixed finite bands converge uniformly on bounded slow-time intervals to the
+    streaming packet, the Wigner overlap is conserved, the phase step is reversible, and an
+    explicit two-mode family has a negative Wigner value at every tick.
   authors:
   - G. D. Partin
   license: MIT
