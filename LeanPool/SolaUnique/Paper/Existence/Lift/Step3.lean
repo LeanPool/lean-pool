@@ -328,7 +328,7 @@ private theorem cancel_tests
   refine (flux_bound hp hpn ha w (M z) (hi.congr hEq)).trans ?_
   have hgrad : ‖(M z).grad‖ ≤ ‖M‖ * (2 * ‖u₀‖) / j :=
     calc
-      _ ≤ ‖M z‖ := WithLp.norm_snd_le _ (M z).1
+      _ ≤ ‖M z‖ := WithLp.norm_snd_le _ (M z).val
       _ ≤ ‖M‖ * ‖z‖ := M.le_opNorm z
       _ ≤ ‖M‖ * (2 / j * ‖u₀‖) := mul_le_mul_of_nonneg_left hzn M.opNorm_nonneg
       _ = _ := by ring

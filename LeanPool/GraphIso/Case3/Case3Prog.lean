@@ -609,7 +609,7 @@ theorem c3p_sameColour (φ : strGroup hC →* Perm (Fin (N - n))) {xs : Fin n �
     funext i
     apply Fin.ext
     simp only [tupleD, Function.comp_apply, lkE_val]
-    rw [getD_tupD_digits U i.2, List.getD_eq_getElem _ _ (U _).2]
+    rw [getD_tupD_digits U i.isLt, List.getD_eq_getElem _ _ (U _).isLt]
     rfl
   have hinj : ∀ U : Fin k → Fin Vx.length,
       Function.Injective (⇑(lkE Vx hVx hVxn) ∘ U) ↔ Function.Injective U := fun U =>

@@ -23,27 +23,28 @@ open scoped ContDiff
 namespace PLaplace.Paper.propSeparated
 
 private theorem on_larger_set {n : ℕ} {Q Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hQ : Q ≤ Ω) {a : (Fin n → ℝ) → ℝ} (ha : IntegrableOn a Q.1)
-    (hzero : ∀ x ∉ Q.1, a x = 0) :
-    IntegrableOn a Ω.1 ∧ (∫ x in Ω.1, a x) = ∫ x in Q.1, a x := by
-  have hind : Q.1.indicator a = a := by
+    (hQ : Q ≤ Ω) {a : (Fin n → ℝ) → ℝ} (ha : IntegrableOn a Q.carrier)
+    (hzero : ∀ x ∉ Q.carrier, a x = 0) :
+    IntegrableOn a Ω.carrier ∧ (∫ x in Ω.carrier, a x) = ∫ x in Q.carrier, a x := by
+  have hind : Q.carrier.indicator a = a := by
     funext x
-    by_cases hx : x ∈ Q.1
+    by_cases hx : x ∈ Q.carrier
     · exact Set.indicator_of_mem hx _
     · rw [Set.indicator_of_notMem hx, hzero x hx]
   refine ⟨?_, ?_⟩
   · have hi := ha.integrable_indicator Q.isOpen.measurableSet
     rw [hind] at hi
     exact hi.integrableOn
-  · rw [setIntegral_eq_integral_of_forall_compl_eq_zero (s := Q.1) hzero,
-      setIntegral_eq_integral_of_forall_compl_eq_zero (s := Ω.1)
+  · rw [setIntegral_eq_integral_of_forall_compl_eq_zero (s := Q.carrier) hzero,
+      setIntegral_eq_integral_of_forall_compl_eq_zero (s := Ω.carrier)
         (fun x hx => hzero x (fun hxQ => hx (hQ hxQ)))]
 
 /-- `prop:separated#step1`. The local comparison inequality on an
 interior patch is (eq:patch-ineq) integrated over `Ω`, since the cutoff and its gradient vanish
 outside the patch. Both integrands are integrable. -/
 theorem step1 {d : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
-    (hΩb : Bornology.IsBounded Ω.1) (hΩc : IsConnected Ω.1) (hΩL : IsLipschitzDomain Ω.1)
+    (hΩb : Bornology.IsBounded Ω.carrier) (hΩc : IsConnected Ω.carrier)
+        (hΩL : IsLipschitzDomain Ω.carrier)
     (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < ((d + 1 : ℕ) : ℝ))
     (b : (Fin (d + 1) → ℝ) → (Fin (d + 1) → ℝ) → (Fin (d + 1) → ℝ))
     (hb : IsCenteredFieldWithRecessionRate Ω p hp hpn b)
@@ -56,18 +57,18 @@ theorem step1 {d : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin (d + 1) 
     (u : Fin 2 → (Fin (d + 1) → ℝ) → ℝ) (G : Fin 2 → (Fin (d + 1) → ℝ) → (Fin (d + 1) → ℝ))
     (hconv : StrongLimits Ω p hp hpn U u G)
     (x₀ : Fin (d + 1) → ℝ) (r : ℝ) (hr : 0 < r)
-    (hQ : closure (euclidBall x₀ r).1 ⊆ Ω)
-    (htype : PatchType P Ω K hsep.compact hsep.disjoint (euclidBall x₀ r).1)
+    (hQ : closure (euclidBall x₀ r).carrier ⊆ Ω)
+    (htype : PatchType P Ω K hsep.compact hsep.disjoint (euclidBall x₀ r).carrier)
     (η : (Fin (d + 1) → ℝ) → ℝ) (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
-    (hηs : tsupport η ⊆ (euclidBall x₀ r).1) (hη0 : ∀ x, 0 ≤ η x) :
+    (hηs : tsupport η ⊆ (euclidBall x₀ r).carrier) (hη0 : ∀ x, 0 ≤ η x) :
     ∀ (k : ℝ) (hk : 0 < k),
-      IntegrableOn (fun x => η x * bandIntegrand b u G k x) Ω.1 ∧
-      IntegrableOn (cutoffIntegrand b u G k hk η) Ω.1 ∧
-      (∫ x in Ω.1, η x * bandIntegrand b u G k x) +
-        (∫ x in Ω.1, cutoffIntegrand b u G k hk η x) ≤ 0 := by
+      IntegrableOn (fun x => η x * bandIntegrand b u G k x) Ω.carrier ∧
+      IntegrableOn (cutoffIntegrand b u G k hk η) Ω.carrier ∧
+      (∫ x in Ω.carrier, η x * bandIntegrand b u G k x) +
+        (∫ x in Ω.carrier, cutoffIntegrand b u G k hk η x) ≤ 0 := by
   let Q := euclidBall x₀ r
   let ms : Fin 2 → ℕ → Radon.LocalSigned Q := fun ι j =>
-    localDatum Q ((volume.restrict Ω.1).withDensityᵥ (f ι j))
+    localDatum Q ((volume.restrict Ω.carrier).withDensityᵥ (f ι j))
   let m := localDatum Q ((separatedCombination P Ω lam).map Subtype.val)
   obtain ⟨hL, hm, hu, htypes⟩ :=
     (lem_patch P Ω hΩb hΩc hΩL p hp hpn b hb K lam hsep 2 (by decide)

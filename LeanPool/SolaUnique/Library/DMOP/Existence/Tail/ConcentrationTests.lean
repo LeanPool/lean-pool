@@ -281,7 +281,7 @@ theorem DE1_tail_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     simp only
     have h1 := (hθb (w.value x)).1
     have h2 := (hχ01 x).1
-    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).2
+    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).val_nonneg
     nlinarith [mul_nonneg h3 h2]
   have c2 : ∫ x in (Ω : Set (Fin n → ℝ)), deriv θ (w.value x) * χ x * Eg x ≤
       ∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (1 - L - w.value x)) * Eg x := by
@@ -520,7 +520,7 @@ theorem DE1_mid_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     simp only
     have h1 := (hSb (w.value x)).2
     have h2 := hψ0 x
-    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).2
+    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).val_nonneg
     nlinarith [mul_nonneg h3 h2]
   rw [eP, eA]
   have := hE
@@ -599,7 +599,7 @@ theorem DE1_bad_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     exact mul_nonneg (mul_nonneg (hθd _).1 (hχ01 x).1) (hx _)
   have n2 : 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), (ρP x : ℝ) *
       (χ x * -max (-1) (min 0 (w.value x + (L + 1)))) := by
-    refine integral_nonneg fun x => mul_nonneg (ρP x).2 (mul_nonneg (hχ01 x).1 ?_)
+    refine integral_nonneg fun x => mul_nonneg (ρP x).val_nonneg (mul_nonneg (hχ01 x).1 ?_)
     linarith [(hθb' (w.value x)).2]
   -- the splitting of the bad set
   have hwm : AEStronglyMeasurable (fun x => w.value x) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
@@ -649,10 +649,10 @@ theorem DE1_bad_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         (ψ x * max 0 (min (min 1 (w.value x + L + 2)) (M + 1 - w.value x))) := by
     rw [← DE1_integral_add_add j1 j2 j3]
     refine integral_mono_of_nonneg (Eventually.of_forall fun x =>
-      Set.indicator_nonneg (fun x _ => (ρP x).2) x) (((j1.add j2).add j3).congr
+      Set.indicator_nonneg (fun x _ => (ρP x).val_nonneg) x) (((j1.add j2).add j3).congr
         (Eventually.of_forall fun x => by simp only [Pi.add_apply]))
       (Eventually.of_forall fun x => ?_)
-    have h0 : (0 : ℝ) ≤ ρP x := (ρP x).2
+    have h0 : (0 : ℝ) ≤ ρP x := (ρP x).val_nonneg
     have hψ1 := hψ01 x
     have hχψ := hψχ x
     beta_reduce

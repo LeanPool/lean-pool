@@ -152,7 +152,7 @@ private theorem identify_strong_sobolev_limit (hb : Bornology.IsBounded (Ω : Se
   let z₀ := WithLp.toLp sr (hu.toLp u, hG.toLp H)
   have hz (j : ℕ) : z j ∈ sobolevSubmodule Ω s := by
     change HasWeakGradient Ω (⇑((hv j).toLp (v j))) (fun x i => (hg j).toLp (g j) x i)
-    refine hasWeakGradient_congr_of_aeEq (U j).2 (hv j).coeFn_toLp.symm ?_
+    refine hasWeakGradient_congr_of_aeEq (U j).property (hv j).coeFn_toLp.symm ?_
     filter_upwards [(hg j).coeFn_toLp] with x hx
     exact congrArg WithLp.ofLp hx.symm
   have hV := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' v hv u hu).2 hval

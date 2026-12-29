@@ -111,7 +111,7 @@ theorem lem_integr.step3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) 
           ENNReal.ofReal (P x + e₁ x + e₂ x)) ≤
         2 * ∫⁻ x in K ∩ {x | (N : ℝ) < S x}, ENNReal.ofReal (f x) := by
     let B := K ∩ ratioBand Q' v₁ v₂ cStar N N.property
-    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
     have hB : NullMeasurableSet (ratioBand Q' v₁ v₂ cStar N N.property) (volume.restrict K) :=
       (Q'.isOpen.measurableSet.nullMeasurableSet.inter
         ((htail N).inter (nullMeasurableSet_lt hS aemeasurable_const)))

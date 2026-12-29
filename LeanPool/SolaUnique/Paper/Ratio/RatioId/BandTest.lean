@@ -353,7 +353,7 @@ private theorem split_projected_test {n : ℕ} {μ μB : Measure (Fin n → ℝ)
       dsimp only [a]
       rw [hx]
   have hdeq : (fun x => η x * l' x * dot (F x) (DS x)) =ᵐ[μ.restrict B] d :=
-    (ae_mono Measure.restrict_le_self hproj).mono fun x hx => by
+    (hproj.filter_mono (ae_mono Measure.restrict_le_self)).mono fun x hx => by
       dsimp only [d]
       rw [hx]
   rw [← hBr, integral_congr_ae haeq, integral_congr_ae hdeq]
@@ -484,7 +484,7 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
     · have hz : η x = 0 := Function.notMem_support.mp (fun h => hx (subset_tsupport η h))
       exact ⟨Or.inr ⟨hz, gradient_off_support hx⟩, Or.inr hz⟩
   have hΛ : 0 ≤ Λ := zero_le_one.trans hb.2.2.2.1
-  have hbg := ae_mono hμ hb.2.2.2.2
+  have hbg := Filter.Eventually.filter_mono (ae_mono hμ) hb.2.2.2.2
   have hfm {ξ : (Fin n → ℝ) → (Fin n → ℝ)} (hξ : AEStronglyMeasurable ξ μ) :
       AEStronglyMeasurable (fun x => b x (ξ x)) μ :=
     aestronglyMeasurable_comp_of_caratheodory (fun z => (hb.1.1 z).mono_measure hμ)

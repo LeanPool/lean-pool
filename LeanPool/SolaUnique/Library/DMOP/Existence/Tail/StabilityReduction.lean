@@ -244,8 +244,8 @@ theorem DE1_exists_isTail_of_limitIdentity {n : ℕ} (hn : 2 ≤ n)
     have hb : ∀ x, |trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) + (ρP j x : ℝ) -
         (ρM j x : ℝ)| ≤ |f x| + (ρP j x : ℝ) + (ρM j x : ℝ) := fun x => by
       have e1 := (abs_trunc_le_both ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x)).1
-      have e2 : (0 : ℝ) ≤ ρP j x := (ρP j x).2
-      have e3 : (0 : ℝ) ≤ ρM j x := (ρM j x).2
+      have e2 : (0 : ℝ) ≤ ρP j x := (ρP j x).val_nonneg
+      have e3 : (0 : ℝ) ≤ ρM j x := (ρM j x).val_nonneg
       have e4 := abs_sub (trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) + (ρP j x : ℝ))
         (ρM j x : ℝ)
       have e5 := abs_add_le (trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x)) (ρP j x : ℝ)

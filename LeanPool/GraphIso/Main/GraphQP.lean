@@ -75,7 +75,7 @@ theorem entry_hinst (hw : w.Valid N) (hσ : σd.Valid N) (hgs : GensData.AllVali
     rw [hden]
     exact hinv
   · intro g _ u hu
-    have hu' : u.val < N := u.2
+    have hu' : u.val < N := u.isLt
     exact absurd (show N ≤ u.val from hu) (by omega)
   · intro g _ hg
     exact Equiv.ext fun j => hg j j.isLt

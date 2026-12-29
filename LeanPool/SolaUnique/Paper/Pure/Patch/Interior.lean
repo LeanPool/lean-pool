@@ -202,11 +202,11 @@ private theorem local_density_on {n : ℕ} {Ω Q B : TopologicalSpace.Opens (Fin
   rw [SignedMeasure.toSignedMeasure_toJordanDecomposition,
     withDensityᵥ_apply hf (hE.measurableSet_image' hA)]
   rw [Measure.restrict_restrict (hE.measurableSet_image' hA),
-    inter_eq_left.mpr (fun x hx => hBΩ (by obtain ⟨y, _, rfl⟩ := hx; exact y.2))]
+    inter_eq_left.mpr (fun x hx => hBΩ (by obtain ⟨y, _, rfl⟩ := hx; exact y.property))]
   calc
     _ = ∫ x in e '' A, f x ∂(volume.comap e).map e := by
       rw [hmap, Measure.restrict_restrict (hE.measurableSet_image' hA),
-        inter_eq_left.mpr (fun x hx => by obtain ⟨y, _, rfl⟩ := hx; exact y.2)]
+        inter_eq_left.mpr (fun x hx => by obtain ⟨y, _, rfl⟩ := hx; exact y.property)]
     _ = _ := by rw [hE.setIntegral_map, preimage_image_eq _ hE.injective]
 private theorem ball_energy_density {n : ℕ} (x : Fin n → ℝ) (r : ℝ) (hr : 0 < r)
     (p : ℝ) [Fact (1 ≤ p)] {f : (Fin n → ℝ) → ℝ}
@@ -234,7 +234,7 @@ private theorem ball_energy_density {n : ℕ} (x : Fin n → ℝ) (r : ℝ) (hr 
     simpa only [← eLpNorm_exponent_top hg.aestronglyMeasurable] using hg.eLpNorm_lt_top
   obtain ⟨D, hD⟩ := eLpNormEssSup_lt_top_iff_isBoundedUnder.mp hgTop
   let C : ℝ := D
-  have hC : 0 ≤ C := D.2
+  have hC : 0 ≤ C := D.val_nonneg
   change ∀ᵐ y ∂μ, ‖g y‖₊ ≤ D at hD
   have hgC : ∀ᵐ y ∂μ, ‖g y‖ ≤ C := hD.mono fun _ hy => NNReal.coe_le_coe.mpr hy
   have hgI : Integrable g μ := MemLp.integrable le_top hg
@@ -329,7 +329,7 @@ private theorem comap_restrict_subtype {X : Type*} [MeasurableSpace X]
   have he := MeasurableEmbedding.subtypeVal hO
   ext1 A hA
   rw [he.comap_apply, he.comap_apply]
-  exact Measure.restrict_eq_self μ (by rintro x ⟨y, _, rfl⟩; exact y.2)
+  exact Measure.restrict_eq_self μ (by rintro x ⟨y, _, rfl⟩; exact y.property)
 private theorem negative_unit_smul {X : Type*} [MeasurableSpace X] (a : SignedMeasure X) :
     (-1 : ℝ) • a = -a :=
   neg_one_smul ℝ a
@@ -366,7 +366,7 @@ private theorem gap_to_boundary_pos {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
       have he := A17_eq_of_len_sub_eq_zero hzero.symm
       have hw₂ := hw.2
       rw [frontier, Ω.isOpen.interior_eq] at hw₂
-      exact hw₂.2 (he ▸ w.1.2)
+      exact hw₂.2 (he ▸ w.1.property)
     refine (ENNReal.ofReal_pos.mpr hpos).trans_le (le_iInf₂ fun y hy => le_iInf₂ fun z hz => ?_)
     exact ENNReal.ofReal_le_ofReal (isMinOn_iff.mp hmin (y, z) (Set.mk_mem_prod hy hz))
 private theorem cover_delta_pos {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -447,7 +447,7 @@ private theorem local_piece_apply {n : ℕ} {P : Problem} {Ω Q : TopologicalSpa
   rw [he.comap_apply]
   have hsub : (Subtype.val : Q → Fin n → ℝ) '' E ⊆ Q := by
     rintro x ⟨y, _, rfl⟩
-    exact y.2
+    exact y.property
   rw [Measure.restrict_eq_self _ hsub,
     Measure.map_apply measurable_subtypeVal (he.measurableSet_image' hE)]
 
@@ -720,7 +720,7 @@ private theorem extend_local_integral {n : ℕ} {Q : TopologicalSpace.Opens (Fin
   have hψq (x : Q) : ψ x = φ x := Subtype.val_injective.extend_apply _ _ x
   have hψ0 : ∀ x ∉ (Q : Set (Fin n → ℝ)), ψ x = 0 := by
     intro x hx
-    exact Function.extend_apply' _ _ _ (by rintro ⟨y, rfl⟩; exact hx y.2)
+    exact Function.extend_apply' _ _ _ (by rintro ⟨y, rfl⟩; exact hx y.property)
   obtain ⟨C, hC⟩ := hψc.bounded_above_of_compact_support hψs
   have hlocal := local_integral_eq hψc hC hψ0 h
   simp_rw [hψq] at hlocal
@@ -745,7 +745,7 @@ private theorem isFiniteMeasure_comap_inclusion {n : ℕ} {B Q : TopologicalSpac
     exact hBc
   refine ⟨?_⟩
   rw [(TopologicalSpace.Opens.isOpenEmbedding_of_le hBQ).measurableEmbedding.comap_apply]
-  exact (measure_mono (by rintro _ ⟨a, _, rfl⟩; exact subset_closure a.2)).trans_lt
+  exact (measure_mono (by rintro _ ⟨a, _, rfl⟩; exact subset_closure a.property)).trans_lt
     hK.measure_lt_top
 
 /-- `lem:patch#interior`: the interior tuple satisfies the local

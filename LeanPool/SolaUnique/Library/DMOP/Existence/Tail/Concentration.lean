@@ -263,7 +263,7 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
   -- reduction to `∀ ε > 0, eventually < ε`
   have hnn : ∀ j, 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)),
       {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x := fun j =>
-    integral_nonneg fun x => Set.indicator_nonneg (fun x _ => (ρP j x).2) x
+    integral_nonneg fun x => Set.indicator_nonneg (fun x _ => (ρP j x).val_nonneg) x
   refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun j => lt_of_lt_of_le hb (hnn j),
     fun ε hε => ?_⟩
   set η : ℝ := ε / 8 with hηdef

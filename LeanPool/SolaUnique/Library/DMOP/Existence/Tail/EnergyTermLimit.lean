@@ -132,7 +132,7 @@ theorem DE1_tendsto_energy {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
       ‖deriv h ((w j).value x) * φ x‖ ≤ L * Cφ := fun j => by
     filter_upwards [hCφ] with x hx
     rw [Real.norm_eq_abs, abs_mul]
-    exact mul_le_mul (hdb _) hx (abs_nonneg _) L.property
+    exact mul_le_mul (hdb _) hx (abs_nonneg _) L.val_nonneg
   -- split: `h'(w_j) φ (e_j - e)` and `(h'(w_j) - h'(u)) φ e`
   have i1 : ∀ j, Integrable (fun x => deriv h ((w j).value x) * φ x * (ej j x - e x))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j =>

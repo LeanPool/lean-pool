@@ -719,9 +719,9 @@ theorem m4_winE_eq (n N j : ℕ) :
     winE (ms_win_valid (n + j) N) (m4_hwb n j N) = m4E n N j := by
   ext i
   rw [winE_val, m4E_val]
-  have hi : i.val < (basePts (n + j) N).length := i.2
+  have hi : i.val < (basePts (n + j) N).length := i.isLt
   change (basePts (n + j) N)[i.val] - n = j + i.val
-  rw [getElem_basePts]
+  rw [getElem_basePts _ hi]
   omega
 
 theorem m4_mem_L (n N j : ℕ) (x : Fin (N - n)) :

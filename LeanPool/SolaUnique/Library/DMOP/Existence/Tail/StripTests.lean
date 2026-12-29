@@ -474,8 +474,8 @@ theorem DE1_strip_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     rw [← integral_sub i2 i3, ← integral_const_mul]
     refine integral_mono (i2.sub i3) (i7.const_mul 3) fun x => ?_
     have h1 := abs_le.1 (hζb' (w.value x))
-    have h2 : (0 : ℝ) ≤ ρP x := (ρP x).2
-    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).2
+    have h2 : (0 : ℝ) ≤ ρP x := (ρP x).val_nonneg
+    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).val_nonneg
     have h4 : 0 ≤ 1 - Ψ x := by linarith [hΨ01 x]
     nlinarith [mul_nonneg h2 h4, mul_nonneg h3 h4, mul_nonneg (mul_nonneg h2 h4) (by linarith
         [h1.2] :

@@ -94,17 +94,17 @@ private theorem truncMedian {X : Type*} [MeasurableSpace X] (dx : Measure X) [Is
     have hS : ⋃ r, S r = {x | c < f x} := by
       ext x
       simp only [Set.mem_iUnion, Set.mem_ofPred_eq, S]
-      exact ⟨fun ⟨r, hr⟩ => r.2.trans hr, fun hx =>
+      exact ⟨fun ⟨r, hr⟩ => r.property.trans hr, fun hx =>
         let ⟨r, hl, hr⟩ := exists_rat_btwn hx
         ⟨⟨r, hl⟩, hr⟩⟩
     have hd : Directed (· ⊆ ·) S := by
       intro r s
-      rcases le_total (r.1 : ℝ) (s.1 : ℝ) with h | h
+      rcases le_total (r.val : ℝ) (s.val : ℝ) with h | h
       · exact ⟨r, le_rfl, fun _ hx => h.trans_lt hx⟩
       · exact ⟨s, fun _ hx => h.trans_lt hx, le_rfl⟩
     rw [← hS, hd.measure_iUnion]
     refine iSup_le fun r => ?_
-    obtain ⟨t, hta, htr⟩ := exists_lt_of_csInf_lt hA r.2
+    obtain ⟨t, hta, htr⟩ := exists_lt_of_csInf_lt hA r.property
     have hm : NullMeasurableSet {x | f x ≤ t} dx := nullMeasurableSet_le hf aemeasurable_const
     have ht : dx {x | t < f x} ≤ H := by
       have ha := measure_add_measure_compl₀ hm
@@ -122,17 +122,17 @@ private theorem truncMedian {X : Type*} [MeasurableSpace X] (dx : Measure X) [Is
     have hS : ⋃ r, S r = {x | f x < c} := by
       ext x
       simp only [Set.mem_iUnion, Set.mem_ofPred_eq, S]
-      exact ⟨fun ⟨r, hr⟩ => hr.trans_lt r.2, fun hx =>
+      exact ⟨fun ⟨r, hr⟩ => hr.trans_lt r.property, fun hx =>
         let ⟨r, hl, hr⟩ := exists_rat_btwn hx
         ⟨⟨r, hr⟩, hl.le⟩⟩
     have hd : Directed (· ⊆ ·) S := by
       intro r s
-      rcases le_total (r.1 : ℝ) (s.1 : ℝ) with h | h
+      rcases le_total (r.val : ℝ) (s.val : ℝ) with h | h
       · exact ⟨s, fun _ hx => hx.trans h, le_rfl⟩
       · exact ⟨r, le_rfl, fun _ hx => hx.trans h⟩
     rw [← hS, hd.measure_iUnion]
     refine iSup_le fun r => le_of_lt (lt_of_not_ge ?_)
-    exact fun hr => (not_le_of_gt r.2) (csInf_le hB hr)
+    exact fun hr => (not_le_of_gt r.property) (csInf_le hB hr)
 
 private theorem truncTestBound {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -176,7 +176,7 @@ private theorem truncTestBound {n : ℕ} (P : Problem)
       Capacity.ae_of_qe_of_diffuse (by linarith : 1 < p) _ hSm hdiff
         (isPolar_mono (by
           rintro y ⟨x, hx, rfl⟩
-          exact ⟨hsub x.2, fun h => hx (h.trans hnorm)⟩) hqe)
+          exact ⟨hsub x.property, fun h => hx (h.trans hnorm)⟩) hqe)
     have h := ENNReal.toReal_mono (by finiteness :
         ENNReal.ofReal t * σ.totalVariation Set.univ ≠ ⊤) (calc
       ‖∫ᵛ x, f (x : Fin n → ℝ) ∂<•σ‖ₑ ≤
@@ -269,7 +269,8 @@ private theorem uniform_truncation_gradient_bound {n : ℕ} (P : Problem)
               hcg.mono fun _ hx => WithLp.ofLp_injective _ hx
             exact hh.trans (Lp.coeFn_zero _ _ _).symm
         rw [hP]
-        exact truncW_mem_zero t ht (by simpa [hc0, hP, Problem.testSubmodule] using (W k).2) hy
+        exact truncW_mem_zero t ht (by simpa [hc0, hP,
+                                         Problem.testSubmodule] using (W k).property) hy
       · rw [hP, Problem.testSubmodule]
         exact Submodule.mem_top
     have hyB : ∀ᵐ x ∂dx, |y.value x| ≤ t := by
@@ -370,7 +371,7 @@ private theorem nonneg_of_smoothTest_bound {n : ℕ} {P : Problem}
     have hsub : (Set.range fun x : ↥(Ω : Set (Fin n → ℝ)) => |φ x|) ⊆
         Set.range (fun x => |φ x|) := by
       rintro r ⟨x, rfl⟩
-      exact ⟨x.1, rfl⟩
+      exact ⟨x.val, rfl⟩
     have hb : BddAbove (Set.range fun x : ↥(Ω : Set (Fin n → ℝ)) => |φ x|) :=
       (hφ.continuous.abs.bddAbove_range_of_hasCompactSupport hφc.abs).mono hsub
     have h1 := le_ciSup hb (⟨x₀, hx₀⟩ : ↥(Ω : Set (Fin n → ℝ)))

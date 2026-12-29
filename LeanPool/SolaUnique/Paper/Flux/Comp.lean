@@ -249,7 +249,7 @@ theorem lem_comp (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν : ℝ) (s : 
     have hzg : (fun x => WithLp.ofLp (z₁.grad x)) =ᵐ[μ] G := by
       have hG := (memSobolevLoc_of_sobolevSpace le_rfl z₁).2.1
       have e := ae_eq_of_hasWeakGradient
-        (hasWeakGradient_congr_ae z₁.2 hwz Filter.EventuallyEq.rfl) hwG
+        (hasWeakGradient_congr_ae z₁.property hwz Filter.EventuallyEq.rfl) hwG
         (locallyIntegrableOn_of_memLpLoc hG)
         (locallyIntegrableOn_of_memLpLoc (hr := le_rfl) (fun V _ hV =>
           hw.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl)))

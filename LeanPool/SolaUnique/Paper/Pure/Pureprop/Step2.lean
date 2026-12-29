@@ -107,7 +107,7 @@ private theorem tendsto_wdist_of_tendsto_norm {n : ℕ}
       simpa only [ofReal_norm] using ENNReal.ofReal_le_ofReal hz
     exact h.trans (mul_le_mul' hz' le_rfl)
   exact add_le_add (bound w.value (sobolev_norm_value_le _))
-    (bound w.grad (WithLp.norm_snd_le (x := w.1)))
+    (bound w.grad (WithLp.norm_snd_le (x := w.val)))
 
 private theorem wdist_tendsto_transfer {X : Type*} {F : Type} [MeasurableSpace X]
     [NormedAddCommGroup F]

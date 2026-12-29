@@ -452,7 +452,7 @@ theorem m5_hinstValid_all {J : InstData D} (hv : J.Valid DV) (n₀ : ℕ) :
     HInstValid DV ((J, n₀, J.degree, none) : HInstData D) := by
   refine sb_hinstValid_plain hv le_rfl ?_ (fun i hi => hv.win.lt i hi) ?_
   · intro g _ u hu
-    exact absurd u.2 (by simp only [baseSet, Set.mem_ofPred_eq] at hu; omega)
+    exact absurd u.isLt (by simp only [baseSet, Set.mem_ofPred_eq] at hu; omega)
   · intro g _ hfix
     exact Equiv.ext fun j => hfix j j.isLt
 

@@ -94,7 +94,7 @@ private theorem levelLaws_congr_representatives {n : ℕ} (hn : 2 ≤ n)
       ∀ᵐ x : S ∂m, U₀ x = U x := by
     refine Capacity.ae_of_qe_of_diffuse hp S hS hm (isPolar_mono ?_ hU)
     rintro _ ⟨x, hx, rfl⟩
-    exact ⟨x.2, hx⟩
+    exact ⟨x.property, hx⟩
   have hnull {m : Measure S} (ha : ∀ᵐ x : S ∂m, U₀ x = U x) (t : EReal) :
       m {x : S | U x ≠ t} = m {x : S | U₀ x ≠ t} :=
     measure_congr (ha.mono fun _ hx => by simp only [Set.mem_ofPred_eq, hx])

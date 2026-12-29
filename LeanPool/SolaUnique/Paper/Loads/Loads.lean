@@ -146,7 +146,7 @@ theorem prop_loads {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
                 ∀ U : ℕ → SobolevSpace Ω p,
                   (∀ i, SatisfiesEnergyEquation P Ω hΩb hΩL p b
                       ((volume.comap (Subtype.val : ↥(P.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
-                        (fun x => (smoothMeasureDiscretization Ω hΩb (h i) (hh i)).1 P lam
+                        (fun x => (smoothMeasureDiscretization Ω hΩb (h i) (hh i)).val P lam
                           (x : Fin n → ℝ)))
                       ℒ (U i) ∧ Prescribed (U i)) →
                   Selects Ω hΩb p hp hpn b U u) ∧

@@ -87,7 +87,7 @@ theorem pureprop {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
       -- (pu2)
       (∀ (h : ℕ → ℝ) (hh : ∀ i, 0 < h i), Tendsto h atTop (𝓝 0) →
         let μs : ℕ → SignedMeasure ↥(P.carrier Ω) := fun i =>
-          datum ((smoothMeasureDiscretization Ω hΩb (h i) (hh i)).1 P lam)
+          datum ((smoothMeasureDiscretization Ω hΩb (h i) (hh i)).val P lam)
         (∃ U : ℕ → SobolevSpace Ω p, ∀ i,
           SatisfiesEnergyEquation P Ω hΩb hΩL p b (μs i) 0 (U i) ∧ Prescribed (U i)) ∧
         ∀ U : ℕ → SobolevSpace Ω p,

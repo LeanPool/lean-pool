@@ -155,7 +155,7 @@ theorem DE1_diffuse_product {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Open
           (min (M : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x)}) := by
     refine isPolar_mono ?_ hqe
     rintro _ ⟨x, hx, rfl⟩
-    refine ⟨x.2, fun hx' => hx ?_⟩
+    refine ⟨x.property, fun hx' => hx ?_⟩
     rw [hx']
   have hae := Capacity.ae_of_qe_of_diffuse hp _ hS hdiff hpol
   rw [SignedMeasure.totalVariation_eq_variation] at hae
@@ -336,7 +336,7 @@ theorem DE1_product_of_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.O
     · filter_upwards [hCφ] with x hx
       simp only [Pi.smul_apply, norm_smul]
       have hd : ‖deriv h ((w j).value x)‖ ≤ L := norm_deriv_le_of_lipschitz hL
-      have e : ‖Cφ * (L : ℝ)‖ = Cφ * L := Real.norm_of_nonneg (mul_nonneg hCφ0 L.2)
+      have e : ‖Cφ * (L : ℝ)‖ = Cφ * L := Real.norm_of_nonneg (mul_nonneg hCφ0 L.val_nonneg)
       rw [e, ← mul_assoc, Real.norm_eq_abs (φ x)]
       exact mul_le_mul_of_nonneg_right (mul_le_mul hx hd (norm_nonneg _) hCφ0) (norm_nonneg _)
   have hb4i : ∀ j, Integrable (fun x => dot (g x)

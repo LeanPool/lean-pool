@@ -629,9 +629,9 @@ theorem DE1_bm_le
     have hφ : |(1 - Ψ x) * V.value x| ≤ M * (1 - Ψ x) := by
       rw [abs_mul, abs_of_nonneg (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x)]
       nlinarith [hΨ01 x]
-    exact DE1_bm_point hM (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x)
-      (by linarith [hΨ01 x] : 1 - Ψ x ≤ 1) hdbx hφ (hcd (w.value x)) (ρP x).2 (ρM x).2 (hEg0 x)
-      (hYx (WithLp.ofLp (w.grad x))) (hζd (w.value x)).1 (hmb L (w.value x)).1 hstrip
+    exact DE1_bm_point hM (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x) (by linarith [hΨ01 x])
+      hdbx hφ (hcd (w.value x)) (ρP x).val_nonneg (ρM x).val_nonneg
+      (hEg0 x) (hYx (WithLp.ofLp (w.grad x))) (hζd (w.value x)).1 (hmb L (w.value x)).1 hstrip
   -- integrate
   obtain ⟨hi, he⟩ := DE1_integral_bound_terms (c := 2 * M) j1 j2 j3 j4 j5 j6 j7 hC' hC'0
   exact (integral_mono_ae jL hi hpt).trans he.le

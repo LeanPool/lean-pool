@@ -66,7 +66,7 @@ private theorem change_rep (hp : 1 < p) {w : SobolevSpace Ω p} {f g : X → ℝ
       (Set.subset_union_left.trans hs))).congr ?_⟩
     intro x hx
     exact (not_not.mp fun h => hx.2 (hs (Or.inr ⟨hx.1, h⟩))).symm
-  · have hn : volume E = 0 := le_zero_iff.mp ((Capacity.volume_le_wholeCap hp E).trans_eq hE)
+  · have hn : volume E = 0 := nonpos_iff_eq_zero.mp ((Capacity.volume_le_wholeCap hp E).trans_eq hE)
     refine EventuallyEq.trans ?_ hf.2.1
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet,
       ae_restrict_of_ae (ae_iff.mpr (show volume {x | ¬ x ∉ E} = 0 by simpa using hn))]

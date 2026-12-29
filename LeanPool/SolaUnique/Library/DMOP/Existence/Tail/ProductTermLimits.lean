@@ -335,10 +335,10 @@ theorem DE1_integrable_energy {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
       have h2 : |dot (a x (G x)) (G x)| ≤ len (a x (WithLp.ofLp (V.grad x))) * ‖V.grad x‖ := by
         rw [norm_ofLp_eq_len, hxV]
         exact abs_dot_le _ _
-      exact mul_le_mul (mul_le_mul h1 hx (abs_nonneg _) L.property) h2 (abs_nonneg _)
-        (mul_nonneg L.property hCφ0)
+      exact mul_le_mul (mul_le_mul h1 hx (abs_nonneg _) L.val_nonneg) h2 (abs_nonneg _)
+        (mul_nonneg L.val_nonneg hCφ0)
     · rw [deriv_eq_zero_of_constOutside hhM hhm (not_lt.1 hux), abs_zero, zero_mul, zero_mul]
-      exact mul_nonneg (mul_nonneg L.property hCφ0)
+      exact mul_nonneg (mul_nonneg L.val_nonneg hCφ0)
         (mul_nonneg (len_nonneg _) (norm_nonneg _))
 
 /-- Pairings `∫ A·Dz_j`, `|A| ∈ Lᵖ'`, converge along a bounded sequence `z_j` in `W^{1,p}_0(Ω)`
@@ -463,8 +463,8 @@ theorem DE1_tendsto_dot_deriv {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     have e1 := hL.dist_le_mul (trunc M hM t) 0
     rw [Real.dist_eq, Real.dist_eq, sub_zero, comp_trunc_eq_of_constOutside hM hhM hhm] at e1
     rw [hh']
-    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.property)
-  have hLM : (0 : ℝ) ≤ L * M := mul_nonneg L.property hM.le
+    exact e1.trans (mul_le_mul_of_nonneg_left (abs_trunc_le_both M hM t).2 L.val_nonneg)
+  have hLM : (0 : ℝ) ≤ L * M := mul_nonneg L.val_nonneg hM.le
   have hd' : ∀ t, deriv h' t = deriv h t := fun t => by
     rw [hh']
     exact deriv_sub_const _
@@ -662,7 +662,7 @@ theorem DE1_tendsto_singular {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
       have := abs_sub (h (w j x)) (h M)
       have := hCh (w j x)
       have := hCh M
-      have hρ0 : (0 : ℝ) ≤ ρ j x := (ρ j x).2
+      have hρ0 : (0 : ℝ) ≤ ρ j x := (ρ j x).val_nonneg
       calc (ρ j x : ℝ) * (|h (w j x) - h M| * |φ x|) ≤ (ρ j x : ℝ) * ((2 * Ch) * Cφ) :=
             mul_le_mul_of_nonneg_left (mul_le_mul (by linarith) hx (abs_nonneg _)
               (by positivity)) hρ0

@@ -7,6 +7,7 @@ Authors: Troy Lee
 module
 
 public import LeanPool.GraphIso.Main.M5Cases
+public import Mathlib.Data.List.Flatten
 
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
@@ -98,8 +99,8 @@ theorem m5_card_orbit_eq_one {Γ : Type*} {P : Subgroup (Perm Γ)} {v : Γ} :
     obtain ⟨a, ⟨fa, rfl⟩⟩ := a
     obtain ⟨b, ⟨fb, rfl⟩⟩ := b
     apply Subtype.ext
-    change fa.1 v = fb.1 v
-    rw [h fa.1 fa.2, h fb.1 fb.2]
+    change fa.val v = fb.val v
+    rw [h fa.val fa.property, h fb.val fb.property]
 
 /-- **The fixed points on data** are the fixed points of `ψ(F)`. -/
 theorem fixPtsD_spec {N n : ℕ} {F : Subgroup (Perm (Fin N))} (hF : IsInvariant F (baseSet n N))

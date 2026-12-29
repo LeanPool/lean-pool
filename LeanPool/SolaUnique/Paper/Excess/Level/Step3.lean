@@ -353,7 +353,7 @@ private theorem level_boundary_mass_limit
             unfold r ramp
             rw [abs_of_nonneg (le_min zero_le_one (by positivity))]
             exact min_le_left _ _
-          exact abs_cutoff_flux_le hpq hs K.2 (hℓ₁.trans hv'.ge) hr (hDηb x)
+          exact abs_cutoff_flux_le hpq hs K.val_nonneg (hℓ₁.trans hv'.ge) hr (hDηb x)
         · have hr0 : r (trunc k₀ hk₀ (u x)) = 0 := by
             apply (ramp_spec _ _ hε).1
             exact max_le (by dsimp [k₀]; linarith) ((min_le_left _ _).trans (le_of_not_gt hu))
