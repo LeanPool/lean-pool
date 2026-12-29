@@ -54,7 +54,7 @@ lemma RegularOn.cov_ref (hd : d.RegularOn s) (hm : MeasurableSet s)
     (hp : ∀ x ∈ s, ∀ e, 0 ≤ d x e) :
     ChangeOfVariables (referenceMeasure X n) d.volume id s (d.ratio (referenceDensity X n)) := by
   have h := (ref_goodPosOn X n).mono (subset_univ s)
-  rw [volume]
+  rw [volume_def]
   exact ChangeOfVariables.id_withDensity _ hm (hd.continuousOn_ratio hx h).domRestrict.measurable
     fun x hx' => mul_nonneg (inv_nonneg.mpr (h.nonneg hx hx' _)) (hp x hx' _)
 
@@ -118,7 +118,7 @@ lemma RegularOn.integrable (h : ρ.RegularOn s) (hm : MeasurableSet s)
   exact IntegrableOn.union hi ((h.mono hs).integrable_compact hx hK)
 
 lemma RegularOn.volume_lt_top (hd : d.RegularOn s) (hs : IsCompact s) : d.volume s < ∞ := by
-  rw [volume, withDensity_apply _ hs.measurableSet]
+  rw [volume_def, withDensity_apply _ hs.measurableSet]
   exact MeasureTheory.Integrable.lintegral_lt_top (hd.integrable_compact hx hs)
 
 lemma RegularOn.isLocallyFiniteMeasure (hd : d.RegularOn univ) : IsLocallyFiniteMeasure d.volume
@@ -194,7 +194,7 @@ lemma cov_of_eq_pullWithin_subset (hb : b.EquivariantOn (f '' t)) (he
   have h := cov_ref_subset hx hy hs hf ht hm hi
   refine ⟨hm, h.embedding, measurable_const, fun _ _ => zero_le_one, fun u hu mu => ?_⟩
   simp only [ENNReal.ofReal_one, setLIntegral_one]
-  rw [volume, volume, withDensity_apply _ (h.mono hu mu).measurableSet_image,
+  rw [volume_def, volume_def, withDensity_apply _ (h.mono hu mu).measurableSet_image,
     withDensity_apply _ mu, (h.mono hu mu).lintegral_image]
   refine setLIntegral_congr_fun mu fun x hx' => ?_
   rw [ratio_congr (he (hu hx')) rfl, (ref_goodPosOn Y n).ratio_pullWithin hy (mem_univ _)
@@ -315,7 +315,7 @@ lemma UnitFrame.volume_apply (hm : MeasurableSet s) (h : d.EquivariantOn s) :
   have H := (he.cov_ref hm).lintegral_image (fun x => ENNReal.ofReal (d.ratio (referenceDensity
     E n) x))
   rw [image_id] at H
-  rw [volume, withDensity_apply _ hm, H]
+  rw [volume_def, withDensity_apply _ hm, H]
   refine setLIntegral_congr_fun hm fun x hx => ?_
   simp only [_root_.id_eq, ←ENNReal.ofReal_mul (hr.nonneg he.finrank (mem_univ _) _)]
   exact congrArg ENNReal.ofReal (hr.smul_ratio he.finrank (mem_univ x) (h x hx) e)
