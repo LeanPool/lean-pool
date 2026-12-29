@@ -95,7 +95,7 @@ theorem single_point_iff (few : (missing g).card < Module.finrank (ZMod 2) V) (x
   rw [← flip_span_one_rank few x, singles_iff, mem_masks]
   constructor
   · rintro ⟨⟨_, h | ⟨top, _⟩⟩, _⟩
-    · exact (singleton_nonempty x h).elim
+    · exact ((singleton_nonempty x).ne_empty h).elim
     · exact top
   · intro top
     have out := ((flip_span_one_rank few x).mp top).2
