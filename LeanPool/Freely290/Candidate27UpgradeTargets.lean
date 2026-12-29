@@ -34,13 +34,9 @@ def oneTwoFiveNeighborTwentySevenUpgradeKnownTarget : Fin 19 → Matrix (Fin 3) 
     ![![1, 0, 0], ![0, 2, -4], ![0, 0, 5]], ![![1, 0, 0], ![0, 2, -2], ![0, 0, 5]],
     ![![1, 0, 0], ![0, 2, 0], ![0, 0, 5]]]
 
-/-- The one two five neighbor twenty seven upgrade quad target cross data used in the quadratic-form
-certificates.
--/
-def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross (i : Fin 950) : Fin 3 → ℤ :=
-  (if i.val < 475 then
-    (if i.val < 237 then
-      (if i.val < 118 then
+/-- Chunk 0 of the table `oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross`. -/
+def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCrossChunk0 (i : Fin 950) : Fin 3 → ℤ :=
+  if i.val < 118 then
         (if i.val < 59 then
           (if i.val < 29 then
             (#[![-9, -1, -7], ![-9, -3, 16], ![-9, -5, -3], ![-7, -7, 18], ![-10, -3, 10],
@@ -129,9 +125,11 @@ def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross (i : Fin 950) : Fin 3 �
                     ![-5, -1, -13], ![-6, -7, 14], ![-8, -5, 2], ![-6, -8, -2],
                     ![-7, -3, 15]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 207) 0)))
-    else
-      (if i.val < 356 then
+              (i.val - 207) 0))
+
+/-- Chunk 1 of the table `oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross`. -/
+def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCrossChunk1 (i : Fin 950) : Fin 3 → ℤ :=
+  if i.val < 356 then
         (if i.val < 296 then
           (if i.val < 266 then
             (#[![-6, -3, 17], ![-7, -7, 10], ![-8, -3, -2], ![-8, -2, -3], ![-8, -5, 8],
@@ -219,9 +217,11 @@ def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross (i : Fin 950) : Fin 3 �
                     ![0, -1, 16], ![-6, -6, 4], ![-3, -5, 15], ![-7, -3, 3], ![-7, -3, 5],
                     ![-5, -6, -3], ![-7, -3, 4], ![-6, -3, -4], ![-7, -1, 8]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 445) 0))))
-  else
-    (if i.val < 712 then
+              (i.val - 445) 0))
+
+/-- Chunk 2 of the table `oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross`. -/
+def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCrossChunk2 (i : Fin 950) : Fin 3 → ℤ :=
+  if i.val < 712 then
       (if i.val < 593 then
         (if i.val < 534 then
           (if i.val < 504 then
@@ -392,7 +392,16 @@ def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross (i : Fin 950) : Fin 3 �
                     ![-1, -1, 1], ![-1, 0, -1], ![0, -1, 2], ![-1, 0, 0], ![0, 0, -2],
                     ![0, -1, -1], ![0, -1, 1], ![0, -1, 0], ![0, 0, -1], ![0, 0, 0]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 920) 0)))))
+              (i.val - 920) 0)))
+
+/-- The one two five neighbor twenty seven upgrade quad target cross data used in the quadratic-form
+certificates.
+-/
+def oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross (i : Fin 950) : Fin 3 → ℤ :=
+  (if i.val < 475 then
+    (if i.val < 237 then oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCrossChunk0 i else
+      oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCrossChunk1 i) else
+    oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCrossChunk2 i)
 
 /-- The one two five neighbor twenty seven upgrade quad target data used in the quadratic-form
 certificates.

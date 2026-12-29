@@ -28,9 +28,9 @@ def candidate25IndexedFiveBasis : Fin 4 → BinaryWindowBasis :=
   ![sharedBinaryWindowBasisR8, sharedBinaryWindowBasisR16, sharedBinaryWindowBasisR32,
     sharedBinaryWindowBasisR64]
 
-/-- The candidate 25 indexed five entry data used in the quadratic-form certificates. -/
-def candidate25IndexedFiveEntry (i : Fin 191) : Candidate25FiveWindowEntry :=
-  (#[⟨3, (0, 12, 25), 21, false, ⟨-1, -10, -3, -3, 5, 1, 29⟩, 0, 20, 3, [(0, 0)],
+/-- Chunk 0 of the table `candidate25IndexedFiveEntry`. -/
+def candidate25IndexedFiveEntryChunk0 : List Candidate25FiveWindowEntry :=
+  [⟨3, (0, 12, 25), 21, false, ⟨-1, -10, -3, -3, 5, 1, 29⟩, 0, 20, 3, [(0, 0)],
             [5, 7, 10, 13, 14, 15]⟩,
           ⟨8, (0, 10, 30), 41, false, ⟨-1, -10, -3, -5, 5, 6, 29⟩, 0, 37, 4, [(0, 0)],
             [5, 7, 10, 13, 14, 15, 21, 23, 26, 29, 30, 31, 35]⟩,
@@ -187,8 +187,11 @@ def candidate25IndexedFiveEntry (i : Fin 191) : Candidate25FiveWindowEntry :=
           ⟨188, (2, 9, 27), 744, true, ⟨-1, -8, -3, -6, 5, 3, 29⟩, 2, 643, 8,
             [(0, 0), (1, 0), (1, 1), (0, 1), (2, 1), (2, 0), (-1, 1), (3, 1), (1, 2),
               (3, 0)],
-            []⟩,
-          ⟨190, (3, 6, 33), 756, false, ⟨-1, -7, -3, -9, 5, 9, 29⟩, 2, 653, 8,
+            []⟩]
+
+/-- Chunk 1 of the table `candidate25IndexedFiveEntry`. -/
+def candidate25IndexedFiveEntryChunk1 : List Candidate25FiveWindowEntry :=
+  [⟨190, (3, 6, 33), 756, false, ⟨-1, -7, -3, -9, 5, 9, 29⟩, 2, 653, 8,
             [(0, 0), (1, 0), (0, 1), (1, 1), (-1, 1), (2, 0), (2, 1), (-2, 1), (1, 2),
               (3, 0)],
             []⟩,
@@ -345,8 +348,11 @@ def candidate25IndexedFiveEntry (i : Fin 191) : Candidate25FiveWindowEntry :=
           ⟨304, (4, 14, 16), 1201, false, ⟨-1, -6, -3, -1, 5, -8, 29⟩, 3, 1037, 9,
             [(0, 0), (1, 0), (2, 1), (1, 1), (2, 0), (3, 1), (0, 1), (4, 1), (3, 0),
               (3, 2), (5, 2)],
-            []⟩,
-          ⟨305, (2, 11, 28), 1204, true, ⟨-1, -8, -3, -4, 5, 4, 29⟩, 3, 1039, 9,
+            []⟩]
+
+/-- Chunk 2 of the table `candidate25IndexedFiveEntry`. -/
+def candidate25IndexedFiveEntryChunk2 : List Candidate25FiveWindowEntry :=
+  [⟨305, (2, 11, 28), 1204, true, ⟨-1, -8, -3, -4, 5, 4, 29⟩, 3, 1039, 9,
             [(0, 0), (1, 0), (0, 1), (1, 1), (2, 0), (-1, 1), (2, 1), (-2, 1), (3, 0),
               (3, 1)],
             []⟩,
@@ -499,8 +505,11 @@ def candidate25IndexedFiveEntry (i : Fin 191) : Candidate25FiveWindowEntry :=
           ⟨403, (5, 15, 15), 1581, false, ⟨-1, -5, -3, 0, 5, -9, 29⟩, 3, 1364, 9,
             [(0, 0), (1, 0), (1, 1), (2, 0), (2, 1), (3, 1), (0, 1), (3, 0), (4, 1),
               (-1, 1), (3, 2)],
-            []⟩,
-          ⟨404, (5, 12, 18), 1584, true, ⟨-1, -5, -3, -3, 5, -6, 29⟩, 3, 1367, 9,
+            []⟩]
+
+/-- Chunk 3 of the table `candidate25IndexedFiveEntry`. -/
+def candidate25IndexedFiveEntryChunk3 : List Candidate25FiveWindowEntry :=
+  [⟨404, (5, 12, 18), 1584, true, ⟨-1, -5, -3, -3, 5, -6, 29⟩, 3, 1367, 9,
             [(0, 0), (1, 0), (1, 1), (2, 1), (3, 1), (0, 1), (3, 0), (-1, 1), (4, 1),
               (1, 2)],
             []⟩,
@@ -655,7 +664,15 @@ def candidate25IndexedFiveEntry (i : Fin 191) : Candidate25FiveWindowEntry :=
           ⟨571, (4, 13, 27), 2244, true, ⟨-1, -6, -3, -2, 5, 3, 29⟩, 3, 1936, 9,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (-1, 1), (2, 1), (3, 0), (-2, 1),
               (3, 1)],
-            []⟩] :
+            []⟩]
+
+/-- The candidate 25 indexed five entry data used in the quadratic-form certificates. -/
+def candidate25IndexedFiveEntry (i : Fin 191) : Candidate25FiveWindowEntry :=
+  
+    (
+      
+        (candidate25IndexedFiveEntryChunk0 ++ candidate25IndexedFiveEntryChunk1 ++
+          candidate25IndexedFiveEntryChunk2 ++ candidate25IndexedFiveEntryChunk3).toArray :
         Array Candidate25FiveWindowEntry).getD
     i.val
     ⟨3, (0, 12, 25), 21, false, ⟨-1, -10, -3, -3, 5, 1, 29⟩, 0, 20, 3, [(0, 0)],

@@ -27,10 +27,9 @@ public import LeanPool.Freely290.GeneratedOneTwoThreeUpgrades10
 
 namespace Freely290
 
-/-- Look up the coefficient code by its representative index. -/
-def oneTwoThreeUpgradeRepresentativeCodes : Fin 415 → OneTwoThreeUpgradeCode :=
+/-- Chunk 0 of the table `oneTwoThreeUpgradeRepresentativeCodes`. -/
+def oneTwoThreeUpgradeRepresentativeCodesChunk0 : Fin 207 → OneTwoThreeUpgradeCode :=
   Fin.append
-    (Fin.append
       (Fin.append
         (Fin.append
           (Fin.append
@@ -155,8 +154,11 @@ def oneTwoThreeUpgradeRepresentativeCodes : Fin 415 → OneTwoThreeUpgradeCode :
               oneTwoThreeUpgradeRepresentative200Code, oneTwoThreeUpgradeRepresentative201Code,
               oneTwoThreeUpgradeRepresentative202Code, oneTwoThreeUpgradeRepresentative203Code,
               oneTwoThreeUpgradeRepresentative204Code, oneTwoThreeUpgradeRepresentative205Code,
-              oneTwoThreeUpgradeRepresentative206Code])))))
-    (Fin.append
+              oneTwoThreeUpgradeRepresentative206Code]))))
+
+/-- Chunk 1 of the table `oneTwoThreeUpgradeRepresentativeCodes`. -/
+def oneTwoThreeUpgradeRepresentativeCodesChunk1 : Fin 208 → OneTwoThreeUpgradeCode :=
+  Fin.append
       (Fin.append
         (Fin.append
           (Fin.append
@@ -282,7 +284,11 @@ def oneTwoThreeUpgradeRepresentativeCodes : Fin 415 → OneTwoThreeUpgradeCode :
               oneTwoThreeUpgradeRepresentative408Code, oneTwoThreeUpgradeRepresentative409Code,
               oneTwoThreeUpgradeRepresentative410Code, oneTwoThreeUpgradeRepresentative411Code,
               oneTwoThreeUpgradeRepresentative412Code, oneTwoThreeUpgradeRepresentative413Code,
-              oneTwoThreeUpgradeRepresentative414Code])))))
+              oneTwoThreeUpgradeRepresentative414Code]))))
+
+/-- Look up the coefficient code by its representative index. -/
+def oneTwoThreeUpgradeRepresentativeCodes : Fin 415 → OneTwoThreeUpgradeCode :=
+  Fin.append oneTwoThreeUpgradeRepresentativeCodesChunk0 oneTwoThreeUpgradeRepresentativeCodesChunk1
 
 private theorem oneTwoThreeUpgradeRepresentativeCasesLeftLeftLeftLeft
     (i : Fin 25) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) (hn26 : n ≠ 26)

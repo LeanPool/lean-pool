@@ -34,11 +34,10 @@ def candidate25IndexedGrouped170SmallBasis : Fin 8 → BinaryWindowBasis :=
     sharedBinaryWindowBasisR256Via512, sharedBinaryWindowBasisR32,
     sharedBinaryWindowBasisR32]
 
-/-- The candidate 25 indexed grouped 170 small entry data used in the quadratic-form certificates.
--/
-def candidate25IndexedGrouped170SmallEntry (r : Fin 51) :
-    IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
-  (#[⟨1, (6, 3, 25), 12, 0, ⟨-1, -4, -3, -12, 5, 1, 29⟩, 3, 2991, 10,
+/-- Chunk 0 of the table `candidate25IndexedGrouped170SmallEntry`. -/
+def candidate25IndexedGrouped170SmallEntryChunk0 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨1, (6, 3, 25), 12, 0, ⟨-1, -4, -3, -12, 5, 1, 29⟩, 3, 2991, 10,
             [(0, 0), (4, 3), (3, 2), (2, 1), (2, 2), (7, 5), (8, 6), (1, 0), (4, 2),
               (6, 5), (3, 3), (0, 1), (11, 8)],
             []⟩,
@@ -155,8 +154,12 @@ def candidate25IndexedGrouped170SmallEntry (r : Fin 51) :
             [(0, 0), (1, 0), (-1, 1), (2, 0), (0, 1), (-2, 1), (1, 1), (3, 0), (-3, 1),
               (2, 1), (-4, 1), (4, 0), (-1, 2), (-2, 2), (3, 1), (-3, 2), (1, 2),
               (-5, 1)],
-            []⟩,
-          ⟨430, (9, 12, 13), 1692, 18, ⟨-1, -1, -3, -3, 5, -11, 29⟩, 5, 23339, 13,
+            []⟩]
+
+/-- Chunk 1 of the table `candidate25IndexedGrouped170SmallEntry`. -/
+def candidate25IndexedGrouped170SmallEntryChunk1 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨430, (9, 12, 13), 1692, 18, ⟨-1, -1, -3, -3, 5, -11, 29⟩, 5, 23339, 13,
             [(0, 0), (1, 0), (2, 0), (2, 1), (1, 1), (3, 1), (0, 1), (4, 1), (3, 0),
               (-1, 1), (5, 1), (4, 0), (4, 2), (3, 2), (5, 2), (2, 2), (-2, 1), (6, 1)],
             []⟩,
@@ -272,7 +275,17 @@ def candidate25IndexedGrouped170SmallEntry (r : Fin 51) :
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (-1, 1), (3, 0), (2, 1), (-2, 1),
               (4, 0), (3, 1), (-3, 1), (4, 1), (-4, 1), (5, 0), (0, 2), (5, 1), (1, 2),
               (-1, 2), (-5, 1), (3, 2), (4, 2), (-4, 2)],
-            []⟩] :
+            []⟩]
+
+/-- The candidate 25 indexed grouped 170 small entry data used in the quadratic-form certificates.
+-/
+def candidate25IndexedGrouped170SmallEntry (r : Fin 51) :
+    IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
+  
+    (
+      
+        (candidate25IndexedGrouped170SmallEntryChunk0 ++
+          candidate25IndexedGrouped170SmallEntryChunk1).toArray :
         Array (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848)).getD
     r.val
     ⟨1, (6, 3, 25), 12, 0, ⟨-1, -4, -3, -12, 5, 1, 29⟩, 3, 2991, 10,

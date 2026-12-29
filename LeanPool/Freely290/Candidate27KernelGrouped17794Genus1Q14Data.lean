@@ -449,11 +449,9 @@ def candidate27KernelGrouped17794Genus1Q14K :
   factor i a
     b := of_decide_eq_true (candidate27KernelGrouped17794Genus1Q14FactorAll i) a b
 
-/-- The residue or lattice data checked by the candidate 27 kernel grouped 17794 genus 1 q 14 val
-genus certificate.
--/
-def candidate27KernelGrouped17794Genus1Q14Val (i : Fin 109) : ℕ :=
-  (#[0x0,
+/-- Chunk 0 of the table `candidate27KernelGrouped17794Genus1Q14Val`. -/
+def candidate27KernelGrouped17794Genus1Q14ValChunk0 : List ℕ :=
+  [0x0,
           freelyPackedNat%[
               0x2430001703010082,
               0x00002000603bbc7853adc0000000c87fbff63ffff81fffff1e16fc8de7bcde9f
@@ -597,8 +595,11 @@ def candidate27KernelGrouped17794Genus1Q14Val (i : Fin 109) : ℕ :=
           freelyPackedNat%[
               0x82430001703010082,
               0x00002000603bbc7853adc0000000c86dbff63e00481018ff1e16fc8de7bcde9f
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 1 of the table `candidate27KernelGrouped17794Genus1Q14Val`. -/
+def candidate27KernelGrouped17794Genus1Q14ValChunk1 : List ℕ :=
+  [freelyPackedNat%[
               0x82430001703010082,
               0x00002000603bbc7853adc0000000c87fbff63ffff81fffff1e16fc8de7bcde9f
             ],
@@ -741,8 +742,11 @@ def candidate27KernelGrouped17794Genus1Q14Val (i : Fin 109) : ℕ :=
           freelyPackedNat%[
               0x202430001703010082,
               0x00002000603bbc7853adc0000000c87fbff63ffff81fffff1e16fc8de7bcde9f
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 2 of the table `candidate27KernelGrouped17794Genus1Q14Val`. -/
+def candidate27KernelGrouped17794Genus1Q14ValChunk2 : List ℕ :=
+  [freelyPackedNat%[
               0x202430001703010082,
               0x00002000603bbc7853adc0000000c9edfffffe004ff018ffffffffffffffffff
             ],
@@ -885,7 +889,18 @@ def candidate27KernelGrouped17794Genus1Q14Val (i : Fin 109) : ℕ :=
           freelyPackedNat%[
               0xa02c30a9372f010082,
               0x00002000603bbc7853adc0000000c86dbff63e00481018ff1e16fc8de7bcde9f
-            ]] :
+            ]]
+
+/-- The residue or lattice data checked by the candidate 27 kernel grouped 17794 genus 1 q 14 val
+genus certificate.
+-/
+def candidate27KernelGrouped17794Genus1Q14Val (i : Fin 109) : ℕ :=
+  
+    (
+      
+        (candidate27KernelGrouped17794Genus1Q14ValChunk0 ++
+          candidate27KernelGrouped17794Genus1Q14ValChunk1 ++
+          candidate27KernelGrouped17794Genus1Q14ValChunk2).toArray :
         Array (ℕ)).getD
     i.val 0
 

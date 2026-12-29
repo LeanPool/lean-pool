@@ -198,8 +198,10 @@ private def candidate27RadicalMask492Tail :=
 
 private def candidate27RadicalMask492C : CompactQuaternaryCoefficients :=
   ⟨1, 2, 5, 29, 0, -1, -7, -1, -2, 3⟩
-private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk0 : BitPlane.Words :=
+  [freelyPackedNat%[
       0x23f14cdb12d10182395b9fd04b2e848e889f9a190fec5c7c06bf4339bb904ae,
       0x7970b8d6ec194b37409e5eb11ac1113bb60aa284d152da4c62314f31c0c097a4,
       0x38c99718caa19b30e01fda8616a0272aba8443bd5e9519f0bf7cdbb5fbc4ec83,
@@ -318,8 +320,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x5359d258d1481b473329f731e7db6c0b363658bc78cb684e8341c86a50e45667,
               0xbff935396a58bae98cb5ff4716ce91e0d254be21d3eb2f18d081c17747dded0c,
               0x9860c7a48210fd0a07e96c189dcb8a8ca6cd67e82e0fab6f55eba5c5a2760000
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 1 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
               0xe45a32cc39417a5010f712b2dee6ddd087bed6400a8b02c2849661565b06bc,
               0xaf20737ce56762edc7dfe7bca6f424ec0b48a26ad4ef59dad2ec8d0d305a47a0,
               0x3920d498a48d238fd63c1c719d8a22869b63d6727d195d10086a6f5c4268a1c3,
@@ -478,8 +483,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x25220c01802000effffffa14000008ffb615b48318f61018d07320800fe02069,
               0xe070003fffffffba8000014affa88447cd6e2460d8001b6a8202001000000000,
               0x0061ffffffff0000002fff25808ce5c04d53000000050ccf0000000000000000
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 2 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk2 : BitPlane.Words :=
+  [freelyPackedNat%[
               0x328a000000000405aefff7fffdfffffffffffffffffffffff7a220000000000,
               0x000000000000000dc77fffffffffffffffffffffcf00080000000000000047f7,
               0xffffffffffffe000010038498fc4530024f8000000000016cfffffffffffff34,
@@ -609,9 +617,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffff7fded7c,
               0xde62040056480204000000000000000000000000000000000000000000000000,
               11 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]],
-        [0x18000000]⟩,
-      ⟨[freelyPackedNat%[
+            ]]
+
+/-- Chunk 3 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk3 : BitPlane.Words :=
+  [freelyPackedNat%[
           0x2208118083e6535281a54d08a67118325318d1a0b0438f1cb0982866322a993,
           0x3294422a51ad944ade21340e24302f8499f411f724eb0dda808e24481792655b,
           0xcd0e60a7a47a600a6690844122200b60802210000102242f628b202203138076,
@@ -770,8 +780,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x00200111c0009800280060023002605394280000081000804000010c80040000,
               0x050206320408000620028400000000122400000209121035c2804a1000200000,
               0x00288410800208c942d4510400140080500c1000000402060200000000100000
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 4 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk4 : BitPlane.Words :=
+  [freelyPackedNat%[
               0x20040000140010000944100410008144008910000020000100008040038880,
               0x1104204000800008000050140441020001181100040802000210041002000000,
               0x410000000000080066108c4020000b400020100000022020080e000000800000,
@@ -891,8 +904,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000320050800000000000000000000000,
               0x0000000000000000000000000000004202120000000000000000000000000000,
               0x0000000000000000000000088090080000000000000200000000000000000000
-            ]],
-        [freelyPackedNat%[
+            ]]
+
+/-- Chunk 5 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk5 : BitPlane.Words :=
+  [freelyPackedNat%[
             0x1df7ae7f7c19ac2d6e0aa0f7188867492ce42656493c70c34b65d581cd45640,
             0xc46b1585ae526384214c8b41c90ed04242034e08db14a0215d619b86286d0a24,
             0x12309a48530595d5996f73bedddff49f7fddeffffeedd31095001459c42c1b09,
@@ -1011,8 +1027,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x80c34a0205c0200211890211020480002085938643656a5421a822402049bfb5,
               0xca60f080000047a090000942039bb6acd9a1d674e600e348044301490000a678,
               0x7845402a11443020080000f3554022328c422963e64910b0d49d7a1040000000
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 6 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk6 : BitPlane.Words :=
+  [freelyPackedNat%[
               0x10568604700188042042a0150008264104002045080070c0030001000844600,
               0x00281590081200842054094041004010040004080a1080041821020028250a00,
               0x224184104000041199056080c9d900904c488e16d0c8089094300010b0242781,
@@ -1165,8 +1184,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000009c5a78866e78000000002e000000000,
               0x00000000000000000000000000deaead59208800000004000000000000000000,
               0x0000000000000000000000f30261723c00000000002800000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]
+
+/-- Chunk 7 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk7 : BitPlane.Words :=
+  [freelyPackedNat%[
           0x3bff9ffff06623880108200480812d970029818c085817a1230228150055292,
           0xc0a0180804a080400ed8c48900e0c64501b0d5c082cc58109210010c008e300c,
           0x0300802010cd008afffff7fffffdefffbbefffffffdf602871d60d4828511a10,
@@ -1285,8 +1307,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x101000020400900008004000200024008000002000000040000005000000047a,
               0x0000444000004000000024040484000820000000102028c05004001200000000,
               0x0000801080060008080040406040020420209080000000200000000000400000
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 8 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk8 : BitPlane.Words :=
+  [freelyPackedNat%[
               0x100000000024200000086000000008800000000400500020200000000000000,
               0x8000100000000000001820000000000000200000002008000000000004040004,
               0x0000000020012000000000000000000000000000000000000180004000401000,
@@ -1389,8 +1414,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000040000000000000000000000000000000000000000000000000000000000,
               8 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]],
-        [freelyPackedNat%[
+            ]]
+
+/-- Chunk 9 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk9 : BitPlane.Words :=
+  [freelyPackedNat%[
             0x40000e999867fef79ffb5f2ec248ffd63a73f7a7e85e5cfdd3aaffa046c,
             0x3d5be7f7fb1b7fb771261b76fb0f39babe4b2a2e5912a6ef6daddef3ea71cff0,
             0x78e93fd8cf229f7400000800000000000000000000001fd18e28f2b5d7ace5ef,
@@ -1509,8 +1537,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x000000000000214800c3a348040088f100000000000000000000000000000000,
               0x00001024ad10161003590b005000000000000000000000000000000000000000,
               0x0060608800010410500004000000000000000000000000000000000000000000
-            ],
-          freelyPackedNat%[
+            ]]
+
+/-- Chunk 10 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk10 : BitPlane.Words :=
+  [freelyPackedNat%[
               0x1194017d600000b202a024080106420072180185c4005620080408,
               0x1a502084f8046028c100012610001030520620040000044024cb488150210040,
               0xa488231480000000000000000000000000000000000012440001f0060522c041,
@@ -1621,8 +1652,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000100000,
               0x0000000000000000000000000000040000000000000000000000000000000000,
               5 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]
+
+/-- Chunk 11 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk11 : BitPlane.Words :=
+  [freelyPackedNat%[
           0x22a2e010741221c107e995800308ad068201201442221800d507c,
           0x0980a8700322883106f240ba93e364b92488b028008052142a1cc035ca1ab888,
           0x21e10d3008ce0aa2000000000000000000000000000008c84876cf8438d16590,
@@ -1795,8 +1829,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000400000000000000000000000000000000000,
               16 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]],
-        [freelyPackedNat%[
+            ]]
+
+/-- Chunk 12 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk12 : BitPlane.Words :=
+  [freelyPackedNat%[
             0x40000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000008000000000000000000001000000000000000000000,
@@ -1808,8 +1845,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
             0x0000000000000000000000000000000000000000100000000000000000000000,
             0x2000000000000000000000000000010000000008001000000000000010000000,
             0x0000000000000000000000000000000000000008000000000000000218000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]
+
+/-- Chunk 13 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk13 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x15600d2c09ea,
         0x6000000000000000000000000000000000000009a9400000106db6db6c06db6d
       ],
@@ -1969,8 +2009,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
           0x87c00c030181e1f0f87c3e1f0f87c3e1f0f87c3e1f0f87c3e187c387c3e0e070,
           0xf0780f0783c1e0f0f87c3e1f0f87c3e1f0f87c3e1f063c1e0f07801e0003e000,
           0x0783c1e0f0783c1e0f0783c1e0f0787c3e1f0f84000f0783ce00000000f00000
-        ],
-      freelyPackedNat%[
+        ]]
+
+/-- Chunk 14 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk14 : BitPlane.Words :=
+  [freelyPackedNat%[
           0x2ad56a954552a954aa552a954aa552a954aa552a954aa552a954aa552a954aa,
           0x552a954aa552a954aa552a954aa552a954aa552a956ab55aad56ab55aad56ab5,
           0x5aad56ab55aad56ab55aad56ab55aad52ad56a952a15154aa552a954aa552a95,
@@ -2089,8 +2132,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
           0x07800802010183c1e0f0783c1e0f0783c1e0f0783c1e0f07800f020f07808041,
           0xc040183c1e0f0783c1e0f0783c1e0f0783c1e0f0780020f07804001000020000,
           0x183c1e0f0783c1e0f0783c1e0f0783c1e0f078000030783c0000000003000000
-        ],
-      freelyPackedNat%[
+        ]]
+
+/-- Chunk 15 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk15 : BitPlane.Words :=
+  [freelyPackedNat%[
           0xff8000001ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc,
           0x01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc0,
           0x1ff007fc01ff007fc01ff007fc01ff0000ff80000000007fc01ff007fc01ff00,
@@ -2249,8 +2295,11 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
           0x00000000000003fffffffffffffffffc00000000000000000000000000000000,
           0x0000003fffffffffffffffffc000000000000000000000000000000000000000,
           0x003fffffffffffffffffc0000000000000000000000000000000000000000000
-        ],
-      freelyPackedNat%[
+        ]]
+
+/-- Chunk 16 of the table `candidate27RadicalMask492B`. -/
+private def candidate27RadicalMask492BChunk16 : BitPlane.Words :=
+  [freelyPackedNat%[
           0x7fffffffffffffffffffffffffffffffffff800000000000,
           0x0000000000000000000000007fffffffffffffffffffffffffffffffffff8000,
           0x000000000000000000000000000000000000000000001f800000000000000000,
@@ -2385,7 +2434,21 @@ private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
           9 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
           0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000,
           21 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate27RadicalMask492B : BitPlane.InitialBatch :=
+  ⟨⟨
+    ⟨
+     candidate27RadicalMask492BChunk0 ++ candidate27RadicalMask492BChunk1 ++
+       candidate27RadicalMask492BChunk2,
+     [0x18000000]⟩,
+    ⟨candidate27RadicalMask492BChunk3 ++ candidate27RadicalMask492BChunk4,
+     candidate27RadicalMask492BChunk5 ++ candidate27RadicalMask492BChunk6⟩,
+    ⟨candidate27RadicalMask492BChunk7 ++ candidate27RadicalMask492BChunk8,
+     candidate27RadicalMask492BChunk9 ++ candidate27RadicalMask492BChunk10⟩,
+    ⟨candidate27RadicalMask492BChunk11, candidate27RadicalMask492BChunk12⟩⟩,
+   candidate27RadicalMask492BChunk13 ++ candidate27RadicalMask492BChunk14 ++
+     candidate27RadicalMask492BChunk15 ++ candidate27RadicalMask492BChunk16,
     freelyPackedNat%[
         0x1fffffdbe7fffffffffffffffffffffffffffffffffffffffffffffffffffff,
         0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,

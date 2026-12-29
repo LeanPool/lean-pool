@@ -309,10 +309,9 @@ private def candidate12RemainingNineteen39MultiplePackedS : List Bool :=
   [false, false, true, false, true, true, true, false, false, true, true, false, true,
     true, true]
 
-private def candidate12RemainingNineteen39MultiplePackedOffset (r : Fin 1596) : ℕ :=
-  (if r.val < 798 then
-    (if r.val < 399 then
-      (if r.val < 199 then
+/-- Chunk 0 of the table `candidate12RemainingNineteen39MultiplePackedOffset`. -/
+private def candidate12RemainingNineteen39MultiplePackedOffsetChunk0 (r : Fin 1596) : ℕ :=
+  if r.val < 199 then
         (if r.val < 99 then
           (if r.val < 49 then
             (if r.val < 24 then
@@ -405,9 +404,11 @@ private def candidate12RemainingNineteen39MultiplePackedOffset (r : Fin 1596) : 
               (#[152, 153, 153, 153, 153, 153, 154, 154, 154, 154, 155, 155, 155, 155,
                       155, 155, 155, 157, 157, 157, 158, 158, 158, 158, 158] :
                     Array (ℕ)).getD
-                (r.val - 374) 0))))
-    else
-      (if r.val < 598 then
+                (r.val - 374) 0)))
+
+/-- Chunk 1 of the table `candidate12RemainingNineteen39MultiplePackedOffset`. -/
+private def candidate12RemainingNineteen39MultiplePackedOffsetChunk1 (r : Fin 1596) : ℕ :=
+  if r.val < 598 then
         (if r.val < 498 then
           (if r.val < 448 then
             (if r.val < 423 then
@@ -500,10 +501,11 @@ private def candidate12RemainingNineteen39MultiplePackedOffset (r : Fin 1596) : 
               (#[242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242,
                       242, 242, 242, 244, 244, 245, 245, 245, 245, 245, 245] :
                     Array (ℕ)).getD
-                (r.val - 773) 0)))))
-  else
-    (if r.val < 1197 then
-      (if r.val < 997 then
+                (r.val - 773) 0)))
+
+/-- Chunk 2 of the table `candidate12RemainingNineteen39MultiplePackedOffset`. -/
+private def candidate12RemainingNineteen39MultiplePackedOffsetChunk2 (r : Fin 1596) : ℕ :=
+  if r.val < 997 then
         (if r.val < 897 then
           (if r.val < 847 then
             (if r.val < 822 then
@@ -596,9 +598,11 @@ private def candidate12RemainingNineteen39MultiplePackedOffset (r : Fin 1596) : 
               (#[325, 325, 326, 326, 326, 326, 326, 326, 326, 326, 326, 326, 326, 326,
                       326, 326, 326, 326, 326, 327, 327, 327, 327, 327, 327] :
                     Array (ℕ)).getD
-                (r.val - 1172) 0))))
-    else
-      (if r.val < 1396 then
+                (r.val - 1172) 0)))
+
+/-- Chunk 3 of the table `candidate12RemainingNineteen39MultiplePackedOffset`. -/
+private def candidate12RemainingNineteen39MultiplePackedOffsetChunk3 (r : Fin 1596) : ℕ :=
+  if r.val < 1396 then
         (if r.val < 1296 then
           (if r.val < 1246 then
             (if r.val < 1221 then
@@ -691,7 +695,14 @@ private def candidate12RemainingNineteen39MultiplePackedOffset (r : Fin 1596) : 
               (#[378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378,
                       378, 378, 378, 380, 380, 380, 380, 380, 380, 380, 380] :
                     Array (ℕ)).getD
-                (r.val - 1571) 0))))))
+                (r.val - 1571) 0)))
+
+private def candidate12RemainingNineteen39MultiplePackedOffset (r : Fin 1596) : ℕ :=
+  (if r.val < 798 then
+    (if r.val < 399 then candidate12RemainingNineteen39MultiplePackedOffsetChunk0 r else
+      candidate12RemainingNineteen39MultiplePackedOffsetChunk1 r) else
+    (if r.val < 1197 then candidate12RemainingNineteen39MultiplePackedOffsetChunk2 r else
+      candidate12RemainingNineteen39MultiplePackedOffsetChunk3 r))
 
 private def candidate12RemainingNineteen39MultiplePackedRow (r : Fin 1596) : Prop :=
   nineteenNaturalMultipleGuard r = true →

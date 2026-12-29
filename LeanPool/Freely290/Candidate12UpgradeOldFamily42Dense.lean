@@ -25,8 +25,10 @@ namespace Freely290
 
 private def candidate12UpgradeOldFamily42DenseC : CompactQuaternaryCoefficients :=
   ⟨1, 2, 3, 10, 1, -1, -5, -1, -4, 0⟩
-private def candidate12UpgradeOldFamily42DenseB : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate12UpgradeOldFamily42DenseB`. -/
+private def candidate12UpgradeOldFamily42DenseBChunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0xaec26e2eaacaeaa2eac42a6aaaa2cea,
       0x2ea6aeeaa2ae22a8ecaeae86aecaa2eae4aaaa2a6eaa08e4aaa4ea6aaa2ac8ea,
       0x002a0aaa622eeaceaaa8e2eeeaeea62eaaaaa6a228aeaaeca2a46e22caae24aa,
@@ -190,8 +192,11 @@ private def candidate12UpgradeOldFamily42DenseB : BitPlane.InitialBatch :=
               0x40000000000,
               0x0000000000000000000000000000000100000000000000000000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩⟩,
-    [freelyPackedNat%[
+            ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate12UpgradeOldFamily42DenseB`. -/
+private def candidate12UpgradeOldFamily42DenseBChunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
         3 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
       ],
@@ -232,7 +237,10 @@ private def candidate12UpgradeOldFamily42DenseB : BitPlane.InitialBatch :=
           0xfffffffffffffffffffffffffffffff,
           0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate12UpgradeOldFamily42DenseB : BitPlane.InitialBatch :=
+  ⟨candidate12UpgradeOldFamily42DenseBChunk0, candidate12UpgradeOldFamily42DenseBChunk1,
     freelyPackedNat%[
         0x7ffffffffffffffffffffffffffffff,
         3 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
