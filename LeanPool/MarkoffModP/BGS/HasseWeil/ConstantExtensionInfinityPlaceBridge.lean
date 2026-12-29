@@ -154,7 +154,7 @@ noncomputable def heightOneResidueFieldRingEquiv
   Ideal.residueFieldRingEquiv q.asIdeal
     (HeightOneSpectrum.equivOfRingEquiv e q).asIdeal e
     (by
-      change q.asIdeal = (q.asIdeal.comap e.symm).comap e
+      change q.asIdeal = (q.asIdeal.comap (e.symm : B →+* A)).comap (e : A →+* B)
       exact (Ideal.comap_of_equiv e).symm)
 
 /-- A prime is disjoint from the image of the complement of its contracted prime. -/
@@ -657,6 +657,9 @@ noncomputable def exactConstantExtensionDownstairsResidueFieldAlgEquiv
   change p.ResidueField ≃ₐ[C]
     P.ResidueField
   exact localizationResidueFieldAlgEquiv C A B M p hdisj
+
+-- Find scalar actions on tensor products through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
 
 variable (hExact : algebraicClosure C N =
   (⊥ : IntermediateField C N))
