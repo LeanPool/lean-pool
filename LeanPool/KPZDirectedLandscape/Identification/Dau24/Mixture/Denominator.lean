@@ -296,9 +296,10 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
           have e1 : -h * (X (ptZero hS0.le hTS.le) - x) / S ≥
               -(h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T)) := by
             rw [neg_mul, neg_div, ge_iff_le, neg_le_neg_iff]
-            calc h * (X (ptZero hS0.le hTS.le) - x) / S ≤ h * max (X (ptZero hS0.le hTS.le) - x) 0
-                / S := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hY0 (by linarith))
-                hSpos.le
+            calc
+              h * (X (ptZero hS0.le hTS.le) - x) / S ≤
+                  h * max (X (ptZero hS0.le hTS.le) - x) 0 / S :=
+                div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hY0 (by linarith)) hSpos.le
               _ ≤ h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T) := by
                   rw [div_eq_mul_one_div, div_eq_mul_one_div (h * _)]
                   exact mul_le_mul_of_nonneg_left hinv (mul_nonneg (by linarith) hm0)

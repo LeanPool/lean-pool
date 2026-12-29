@@ -230,8 +230,8 @@ theorem coarse_gridConnection {a cstar A R C₁ : ℝ} {m : ℕ → ℕ} {k K₁
   obtain ⟨hv₁, hv₂⟩ := abs_le.mp hvρ
   have hn₁ : (lev v - C.I).toNat = m' + α := by omega
   obtain ⟨s₁, hs₁, hs10, hs1end, hs1len, hs1loc⟩ := C.selected_arrival ω T (40 * P) B ha₀ ha₁ hK₁
-    hK₃ v hv hE hγ hgt (by change lev v ≤ C.I + (m' : ℤ) + (r : ℤ); omega) hbox (by change L ≤
-    (lev v - C.I).toNat; rw [hn₁]; omega) (by
+    hK₃ v hv hE hγ hgt (by change lev v ≤ C.I + (m' : ℤ) + (r : ℤ); omega) hbox
+    (by change L ≤ (lev v - C.I).toNat; rw [hn₁]; omega) (by
         rw [hn₁, Nat.cast_add]
         have hθα := mul_nonneg hθ.le (Nat.cast_nonneg (α := ℝ) α)
         exact abs_le.mpr ⟨by linarith only [hγ₁, hγ₂, hv₁, hv₂, hθm, hθα, hwbig, hPw, hΔ0],

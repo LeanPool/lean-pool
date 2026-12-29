@@ -286,9 +286,10 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ} (hμmeas : Measurable �
       · rw [eNorm_mul]; gcongr; rw [eNorm_eq_nnNorm]
       · rw [eNorm_eq_nnNorm]
     -- Sum and collect: coefficient `2·ofReal(1+M) = ofReal A'`, remainder `2·‖R‖ₑ`.
-    calc (‖Gx z‖₊ : ℝ≥0∞) + (‖Gy z‖₊ : ℝ≥0∞) ≤ (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊
-        : ℝ≥0∞)) + (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) := add_le_add
-        hGxbd hGybd
+    calc (‖Gx z‖₊ : ℝ≥0∞) + (‖Gy z‖₊ : ℝ≥0∞)
+        ≤ (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞))
+            + (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) :=
+          add_le_add hGxbd hGybd
       _ = ENNReal.ofReal A' * (‖G z‖₊ : ℝ≥0∞) + 2 * (‖R z‖₊ : ℝ≥0∞) := by
           have hA'split : ENNReal.ofReal A' = ENNReal.ofReal (1 + M) + ENNReal.ofReal (1 + M) := by
             rw [← ENNReal.ofReal_add (by positivity) (by positivity), hA'_def]

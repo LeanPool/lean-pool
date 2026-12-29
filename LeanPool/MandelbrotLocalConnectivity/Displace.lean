@@ -144,9 +144,9 @@ lemma sinh_lg (z w : ℍ) :
     have e1 : ‖(z : ℂ)‖ = p ^ 2 := by
       rw [hp, ← Real.exp_natCast_mul]; push_cast
       rw [mul_div_cancel₀ _ two_ne_zero, lg, Real.exp_log ha]
-    have e2 : ‖(w : ℂ)‖ = q ^ 2 := by rw [hq,
-        ← Real.exp_natCast_mul]; push_cast; rw [mul_div_cancel₀ _
-        two_ne_zero, lg, Real.exp_log hb]
+    have e2 : ‖(w : ℂ)‖ = q ^ 2 := by
+      rw [hq, ← Real.exp_natCast_mul]; push_cast
+      rw [mul_div_cancel₀ _ two_ne_zero, lg, Real.exp_log hb]
     have e3 : Real.sinh ((lg z - lg w) / 2) = (p ^ 2 - q ^ 2) / (2 * (p * q)) :=
       by
       rw [Real.sinh_eq, show -((lg z - lg w) / 2) = lg w / 2 - lg z / 2 by ring,

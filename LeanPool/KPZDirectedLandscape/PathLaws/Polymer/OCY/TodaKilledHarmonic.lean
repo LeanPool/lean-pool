@@ -207,7 +207,7 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
       dsimp only [G]
       rw [mul_pow]
       congr 1
-      exact (Real.exp_natCast_mul (R w) 2).symm
+      exact (Real.exp_natCast_mul 2 (R w)).symm
     simp_rw [he]
     exact (FeynmanKacRegularityAux.exp_prefix_norm_integrable hB 2 (by norm_num)).const_mul _
   have hn (u : Iic T) (w : InputPaths N) : ‖x + q (B u w)‖ ≤ ‖x‖ + R w := by

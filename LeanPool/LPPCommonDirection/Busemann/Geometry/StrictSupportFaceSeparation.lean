@@ -95,17 +95,17 @@ theorem exists_strict_threshold_right_of_maximal_support_face
     (supportFacesUnion_compact_nonempty_extrema_of_strict_axis_gaps
       g hgcont hhom h h hgap₁ hgap₂ hgap₁ hgap₂).2.2.1
   have hu' : u ∈ supportFace g h := hu.elim id id
-  have hqu : (q.val.1 : ℝ) < (u.1.1 : ℝ) := hstrict u hu'
+  have hqu : (q.val.1 : ℝ) < (u.val.1 : ℝ) := hstrict u hu'
   have hq0 : 0 ≤ (q.val.1 : ℝ) := NNReal.coe_nonneg _
-  have hu1 : (u.1.1 : ℝ) < 1 := by
-    have hu2 : 0 < (u.1.2 : ℝ) := by exact_mod_cast u.2.2.1
-    linarith only [u.2.2.2, hu2]
-  refine ⟨((q.val.1 : ℝ) + (u.1.1 : ℝ)) / 2, ?_, ?_, ?_, ?_⟩
+  have hu1 : (u.val.1 : ℝ) < 1 := by
+    have hu2 : 0 < (u.val.2 : ℝ) := by exact_mod_cast u.property.2.1
+    linarith only [u.property.2.2, hu2]
+  refine ⟨((q.val.1 : ℝ) + (u.val.1 : ℝ)) / 2, ?_, ?_, ?_, ?_⟩
   · linarith only [hq0, hqu]
   · linarith only [hqu, hu1]
   · linarith only [hqu]
   · intro ζ hζ
-    have huζ : (u.1.1 : ℝ) ≤ (ζ.val.1 : ℝ) := hmin ζ (Or.inl hζ)
+    have huζ : (u.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) := hmin ζ (Or.inl hζ)
     linarith only [hqu, huζ]
 
 /-- A support at a direction beyond the maximal left face at `q` has a
@@ -150,17 +150,17 @@ theorem exists_strict_threshold_left_of_minimal_support_face
     (supportFacesUnion_compact_nonempty_extrema_of_strict_axis_gaps
       g hgcont hhom h h hgap₁ hgap₂ hgap₁ hgap₂).2.2.2
   have hu' : u ∈ supportFace g h := hu.elim id id
-  have huq : (u.1.1 : ℝ) < (q.val.1 : ℝ) := hstrict u hu'
-  have hu0 : 0 ≤ (u.1.1 : ℝ) := NNReal.coe_nonneg _
+  have huq : (u.val.1 : ℝ) < (q.val.1 : ℝ) := hstrict u hu'
+  have hu0 : 0 ≤ (u.val.1 : ℝ) := NNReal.coe_nonneg _
   have hq1 : (q.val.1 : ℝ) < 1 := by
     have hq2 : 0 < (q.val.2 : ℝ) := by exact_mod_cast q.property.2.1
     linarith only [q.property.2.2, hq2]
-  refine ⟨((u.1.1 : ℝ) + (q.val.1 : ℝ)) / 2, ?_, ?_, ?_, ?_⟩
+  refine ⟨((u.val.1 : ℝ) + (q.val.1 : ℝ)) / 2, ?_, ?_, ?_, ?_⟩
   · linarith only [hu0, huq]
   · linarith only [huq, hq1]
   · linarith only [huq]
   · intro ζ hζ
-    have hζu : (ζ.val.1 : ℝ) ≤ (u.1.1 : ℝ) := hmax ζ (Or.inl hζ)
+    have hζu : (ζ.val.1 : ℝ) ≤ (u.val.1 : ℝ) := hmax ζ (Or.inl hζ)
     linarith only [huq, hζu]
 
 end LPP.Busemann

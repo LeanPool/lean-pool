@@ -1439,7 +1439,9 @@ theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) 
   have hAb : ∀ σ ∈ K₁, ‖X σ‖ ≤ A := fun σ h => (hA' _ (mem_image_of_mem X h)).trans (le_abs_self _)
   obtain ⟨B, hB0, hBb⟩ := bounded_flow_fields_on_disk A
   set Cg := 2 * π * B + 1 with hCg
-  have hCg1 : 1 ≤ Cg := by have : 0 ≤ 2 * π * B := by positivity linarith
+  have hCg1 : 1 ≤ Cg := by
+    have : 0 ≤ 2 * π * B := by positivity
+    linarith
   set δ₃ := min (δ / 2) (1 / 4) with hδ₃
   have hδ₃0 : 0 < δ₃ := by positivity
   set η := Real.exp (-Cg) * δ₃ / 4 with hη

@@ -40,7 +40,7 @@ private theorem endpoint_le {n : ℕ+} (x : DownRightPath n)
     endpoint x k hk u ≤ x.val 0 := by
   unfold endpoint
   split_ifs with ht
-  · exact (sub_le_self _ u.val.property).trans (x.property (Fin.zero_le _))
+  · exact (sub_le_self _ u.val.val_nonneg).trans (x.property (Fin.zero_le _))
   · have hkn : k.val < n.val := by omega
     have hu : u.val.val ≤ x.val ⟨k.val - 1, by omega⟩ - x.val ⟨k.val, hkn⟩ := by
       have he : horizontalInterval x k =

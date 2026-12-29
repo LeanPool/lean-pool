@@ -380,7 +380,8 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) : ∃ C₀ : ℝ,
     exact ⟨kr_mem ⟨x0.le, hx2.trans hxw⟩ ⟨h1, by nlinarith⟩, by
         rw [e1]
         exact kr_mem ⟨by positivity, hxw⟩ ⟨by positivity, by linarith⟩⟩
-  let R : Rnds K b 1 := { q := q, X := X', Y := Ytr c (n N) (n (N + 1)) (n (N + 2)) 1 X' σ,
+  let R : Rnds K b 1 := {
+      q := q, X := X', Y := Ytr c (n N) (n (N + 1)) (n (N + 2)) 1 X' σ,
       Q := Qtr c (n N) (n (N + 1)) 1 X' σ, h := h, P := P, h₀ := h₀, P₀ := P₀, p := u,
       hX := hX, R := _, v := v, a := a, ι := ι, e := ee
       hq := hqb, wd := B.wd, ptl := B.ptl, G := G, pr := pr, G_self := g1, G_zero := g0,

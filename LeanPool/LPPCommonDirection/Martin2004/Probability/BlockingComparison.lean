@@ -174,7 +174,7 @@ theorem abs_shape_sub_blockShape_le (μ : Measure ℝ) [IsProbabilityMeasure μ]
     · have hM : (⌊(n : ℝ) * ((α * (r : ℝ≥0) : ℝ≥0) : ℝ)⌋₊ : ℝ) ≤ n * ((α : ℝ) * r) := by
         have := Nat.floor_le (a := (n : ℝ) * ((α * (r : ℝ≥0) : ℝ≥0) : ℝ)) (by positivity)
         simpa using this
-      exact abs_quotient_sub_le hr hn hK0 α.2 hM
+      exact abs_quotient_sub_le hr hn hK0 α.val_nonneg hM
         (abs_integral_sub_le μ K hK r n _ hr ν hν)
   exact le_of_tendsto ((ha.sub (hb.div_const (r : ℝ))).abs) (Eventually.of_forall hbound)
 
@@ -211,7 +211,7 @@ theorem martin_lemma_4_4 (μ : Measure ℝ) [IsProbabilityMeasure μ]
   have hs : 0 < Real.sqrt (α : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hαpos)
   rw [Real.norm_eq_abs, abs_div, abs_of_pos hs, div_le_iff₀ hs]
   have hsq : (α : ℝ) = Real.sqrt (α : ℝ) * Real.sqrt (α : ℝ) :=
-    (Real.mul_self_sqrt α.2).symm
+    (Real.mul_self_sqrt α.val_nonneg).symm
   calc |g (1, α) - G (r α) (1, α * (r α : ℝ≥0)) / (r α : ℝ)|
       ≤ (α : ℝ) * (r α : ℝ) * K := hest
     _ = (Real.sqrt (α : ℝ) * Real.sqrt (α : ℝ)) * (r α : ℝ) * K := by rw [← hsq]

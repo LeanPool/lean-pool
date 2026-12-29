@@ -375,7 +375,7 @@ private theorem brownian_gap_good
     filter_upwards [eventually_le_atBot (min (-(R : ℝ)) (2 * b / δ))] with t ht
     have hl := ht.trans (min_le_left _ _)
     have hu := (le_div_iff₀ hδ).mp (ht.trans (min_le_right _ _))
-    have hab : |t| = -t := abs_of_nonpos (by linarith [R.property])
+    have hab : |t| = -t := abs_of_nonpos (by linarith [R.val_nonneg])
     have hr : (R : ℝ) ≤ |t| := by rw [hab]; linarith
     have h₁ := (abs_le.mp (hR p t hr)).2
     have h₂ := (abs_le.mp (hR q t hr)).1
@@ -387,7 +387,7 @@ private theorem brownian_gap_good
     filter_upwards [eventually_ge_atTop (max (R : ℝ) (2 * b / δ))] with t ht
     have hl := (le_max_left _ _).trans ht
     have hu := (div_le_iff₀ hδ).mp ((le_max_right _ _).trans ht)
-    have hab : |t| = t := abs_of_nonneg (R.property.trans hl)
+    have hab : |t| = t := abs_of_nonneg (R.val_nonneg.trans hl)
     have hr : (R : ℝ) ≤ |t| := by rw [hab]; exact hl
     have h₁ := (abs_le.mp (hR p t hr)).1
     have h₂ := (abs_le.mp (hR q t hr)).2
@@ -550,7 +550,7 @@ theorem brownian_canonical_forward_cond_strict_survival
     change (∀ t : ℝ≥0, StrictAnti (fun j => x j + X j ω (t : ℝ))) ↔ hV.mk V ω ∈ S
     rw [← hω]
     have hiff := shifted_strict_chamber_iff_simple_workloads x (fun j => X j ω) hgood
-    exact ⟨fun h => hiff.mp (fun t ht => h ⟨t, ht⟩), fun h t => hiff.mpr h t t.property⟩
+    exact ⟨fun h => hiff.mp (fun t ht => h ⟨t, ht⟩), fun h t => hiff.mpr h t t.val_nonneg⟩
   have hcond : ProbabilityTheory.cond P E = ProbabilityTheory.cond P (hV.mk V ⁻¹' S) := by
     unfold ProbabilityTheory.cond
     rw [Measure.restrict_congr_set heq, measure_congr heq]

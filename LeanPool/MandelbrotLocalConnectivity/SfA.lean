@@ -200,8 +200,7 @@ theorem HGen.punct [ChartedSpace ℂ Y] (a : Y) {r : ℕ} (h : HGen r Y) :
     · rintro ⟨⟨w, hw, rfl⟩, h⟩; exact ⟨w, ⟨fun h' => h (congrArg e h'), hw⟩, rfl⟩
   exact
     h.punct_of isClosed_singleton
-      (TauCeti.isPathConnected_compl_of_finite_of_one_lt_rank rank_complex
-        (finite_singleton a))
+      (isPathConnected_compl_singleton_of_one_lt_rank rank_complex a)
       (hDo.mem_nhds haD)
       (gen_homeo (e.homeomorphOfImageSubsetSource hDs h1).symm
         (gen_convex (convex_ball _ _) ⟨_, Metric.mem_ball_self hε⟩))

@@ -180,9 +180,9 @@ theorem signed_envelopes_tendsto
   have hb : Tendsto (fun n => D (b n)) atTop (𝓝 h) := tendsto_subtype_rng.mpr hlb
   -- These two sequences are local to h and v; neither is a global parameter map.
   let lo : ℕ → SupportTilt g := fun n =>
-    if (v n).1.1 < h.val.1 then v n else D (a n)
+    if (v n).val.1 < h.val.1 then v n else D (a n)
   let hi : ℕ → SupportTilt g := fun n =>
-    if h.val.1 < (v n).1.1 then v n else D (b n)
+    if h.val.1 < (v n).val.1 then v n else D (b n)
   have hloSide (n : ℕ) : (lo n).val.1 < h.val.1 := by
     dsimp only [lo]
     split_ifs with hn
@@ -210,11 +210,11 @@ theorem signed_envelopes_tendsto
     change f (lo n) ∈ U at hnlo
     change f (hi n) ∈ U at hnhi
     change f (v n) ∈ U
-    by_cases hn : (v n).1.1 < h.val.1
+    by_cases hn : (v n).val.1 < h.val.1
     · simpa only [lo, ite_eq_left hn] using hnlo
-    · by_cases hp : h.val.1 < (v n).1.1
+    · by_cases hp : h.val.1 < (v n).val.1
       · simpa only [hi, ite_eq_left hp] using hnhi
-      · have heq : (v n).1.1 = h.val.1 := le_antisymm (le_of_not_gt hp) (le_of_not_gt hn)
+      · have heq : (v n).val.1 = h.val.1 := le_antisymm (le_of_not_gt hp) (le_of_not_gt hn)
         rw [hfixed (v n) heq]
         exact mem_of_mem_nhds hU
   exact ⟨hmerge (fun w => Rminus w x y s) hLow.1 hHigh.1

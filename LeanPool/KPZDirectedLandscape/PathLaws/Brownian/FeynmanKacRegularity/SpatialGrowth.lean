@@ -220,7 +220,7 @@ theorem brownian_weighted_spatial_ito {ι : Type*} [Fintype ι] [DecidableEq ι]
       dsimp only [L]
       have hexp : Real.exp ((2 * a) * R w) = Real.exp (a * R w) ^ 2 := by
         rw [mul_assoc]
-        exact Real.exp_natCast_mul (a * R w) 2
+        exact Real.exp_natCast_mul 2 (a * R w)
       rw [mul_pow, hexp]
     simp_rw [he]
     exact (exp_prefix_norm_integrable hB (2 * a) (by positivity)).const_mul _

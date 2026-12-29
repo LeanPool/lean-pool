@@ -4130,7 +4130,7 @@ lemma numbers (C₀ C₈ : ℝ) (hC₈ : 0 < C₈) :
   have hexp : ∀ x : ℝ, (2 : ℝ) ^ x = Real.exp (x * Real.log 2) := fun x => by
     rw [Real.rpow_def_of_pos two_pos, mul_comm]
   have hpow : ∀ m : ℕ, Real.exp y ^ m = Real.exp (m * y) := fun m =>
-    (Real.exp_natCast_mul y m).symm
+    (Real.exp_natCast_mul m y).symm
   have hb0 : 0 < b₀ := by linarith
   have hby : b₀ ≤ Real.exp y := by rw [← Real.log_le_iff_le_exp hb0]; exact h6
   refine

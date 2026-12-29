@@ -316,8 +316,9 @@ theorem tendsto_complementary_hermite_series {u v d : ℝ} (hd : 0 < d) {x y clo
   let q := fun n j => if j < L n then g n j else 0
   let P := fun n (z : ℝ) => q n ⌊z/h n⌋₊
   obtain ⟨C, hC, N, hmode⟩ := hermiteMode_krasikov_bound
-  have hclock : ∀ᶠ n in atTop, a ≤ clock n := (hc.eventually (Ioi_mem_nhds (show a < d by dsimp
-    [a]; linarith))).mono (fun _ hn => (Set.mem_Ioi.mp hn).le)
+  have had : a < d := by dsimp [a]; linarith
+  have hclock : ∀ᶠ n in atTop, a ≤ clock n :=
+    (hc.eventually (Ioi_mem_nhds had)).mono (fun _ hn => (Set.mem_Ioi.mp hn).le)
   have hb : ∀ᶠ n in atTop, 1 ≤ n ∧ N ≤ n ∧ a ≤ clock n := by
     filter_upwards [eventually_ge_atTop (max 1 N), hclock] with n hn hc'
     exact ⟨(le_max_left _ _).trans hn, (le_max_right _ _).trans hn, hc'⟩
