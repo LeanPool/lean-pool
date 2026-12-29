@@ -150,8 +150,9 @@ lemma decompGroup_spec : IsLocalGalois (decompGroup Γ A) (fixedFieldOf (decompG
     v_algebraMap_eq_valuation, comap_apply, isUniformiser_iff]
 
 lemma exists_uniformiser : ∃ π : Kˣ, v.valuation K π = exp (-1) ∧ IsUniformiser A (π.map (algebraMap
-  K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val := have ⟨π, e⟩ :=
-  v.valuation_exists_uniformizer K
+  K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val :=
+  have ⟨π, e⟩ :=
+    v.valuation_exists_uniformizer K
   ⟨mk0 π (by grind [exp_pos]), e, (h.decompGroup_spec Γ).2.2 (h.isUniformiser_iff.2 e)⟩
 
 lemma ordRat_fixedFieldOf_decompGroup : ordRat (fixedFieldOf (decompGroup Γ A)) A =

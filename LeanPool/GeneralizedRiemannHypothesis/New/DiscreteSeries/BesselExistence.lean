@@ -468,7 +468,7 @@ lemma exists_isBesselFunction {𝔰 I ε} [Fintype I] [Frame 𝔰 ε] {x v A b l
       grw [hb, lintegral_mul_const'] <;>
         finiteness [(isIdempotentKernel_psiInFrame hG).integrable.comp_inv.2],
     measure_sublevel_ne_zero _ ∘
-    _root_.le_zero_iff.1 ∘ (La.trans_eq <| by simp [·]), by simp [eNorm_integral_le_lintegral_eNorm,
+    nonpos_iff_eq_zero.1 ∘ (La.trans_eq <| by simp [·]), by simp [eNorm_integral_le_lintegral_eNorm,
     ← nf], fun y ↦ by grw [hd, La, pow_add, ENNReal.ofReal_mul (by bound), b0, mul_assoc]⟩
 
 end GRH

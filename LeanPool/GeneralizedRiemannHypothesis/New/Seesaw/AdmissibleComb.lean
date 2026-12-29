@@ -47,7 +47,7 @@ lemma bind {e C} d' B' (H : ∀ x ∈ A, IsAdmissibleComb v' A' n d' p B' (v x))
   obtain ⟨⟨c, hc, ⟨⟩⟩, ⟨⟩⟩ := h, hd; choose! r hr e using H
   use c.support.sum (⇑c • r), ⟨?_, ?_, ?_⟩ <;> intros <;> simp_all only
     [forall_const, mem_support_iff, ne_eq, hc.support_subset,
-      ↓← @linearCombination_apply α', sum, Pi.smul_apply', coe_finsetSum, coe_smul,
+      ↓← @linearCombination_apply α', sum, Pi.smul_apply', FunLike.coe_sum, FunLike.coe_smul,
       Finset.sum_apply,
       Pi.smul_apply, smul_eq_mul, map_sum, map_smul, map_mul, Nat.cast_mul, Finset.mul_sum] <;>
     (try apply sum_mem) <;> try grind [IsAdmissibleCoeffs, Finset.sum_eq_zero, mul_mem,

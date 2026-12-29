@@ -38,8 +38,8 @@ invertible after a ring map φ: 𝔸_f → R ≠ 0. Then X_f* M (g⁻¹x⁻¹c)_
 point of S. -/
 lemma Space.mul_coordMatrix_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix p n _} :
   HasLeftInv (M.map φ) →
-  (X.val.map snd)ᴴ * (M * (S.coordMatrix g c).map snd) ≠ 0 := fun ⟨_, h⟩ e ↦ let ψ :=
-      φ.comp (.snd ..)
+  (X.val.map snd)ᴴ * (M * (S.coordMatrix g c).map snd) ≠ 0 := fun ⟨_, h⟩ e ↦
+  let ψ := φ.comp (.snd ..)
   hc (map_injective (ψ.comp _).injective (mul_right_injective_of_inv _ _ ((S.x * g.toUnitary).map
     ψ).val_inv (mul_right_injective_of_inv _ _ h (mul_right_injective_of_inv _ _
     ((star X).map ψ).inv_val (by

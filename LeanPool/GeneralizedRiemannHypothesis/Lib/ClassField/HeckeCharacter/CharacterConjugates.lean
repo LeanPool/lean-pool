@@ -164,7 +164,8 @@ end AutChar
 at infinity, |ι μ(u)| = ∏_τ |u_τ|^{−e(τ)}, u_τ the image of u at the prime induced by ι∘τ. -/
 lemma AutChar.HasWeight.norm_padic_eq_prod {E} [Field E] [CMType E] {μ : AutChar E} {e ψ p}
   [Fact p.Prime] (h : μ.HasWeight e ψ) (ι : ℂ →+* ℂ_[p]) u : u.val.1 = 1 → ‖ι (μ.val u)‖ = ∏ τ,
-  ‖adeleExtension (ι.comp (Φ τ)) u.val.2‖ ^ (-e τ) := (let ⟨n, _, _, g, h⟩ :=
+  ‖adeleExtension (ι.comp (Φ τ)) u.val.2‖ ^ (-e τ) :=
+  (let ⟨n, _, _, g, h⟩ :=
       h.exists_pow_eq_prod u ·
   by simpa (disch := positivity) [zpow_left_inj₀, -zpow_neg, zpow_comm _ n, Finset.prod_zpow,
                ← zpow_natCast, fun σ ↦ eq_inv_of_mul_eq_one_right (by

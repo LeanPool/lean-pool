@@ -63,7 +63,8 @@ namespace CMLattice
 θ_D/σθ_C = 1: the Taylor series of θ_D is the σ-conjugate of that of θ_C. -/
 lemma thetaQuotient_eq_one (h : D.a₁ = σ C.a₁) : thetaQuotient C σ D = 1 := by_contra fun H ↦ by
   let ⟨n, W, e⟩ := WfDvdMonoid.max_power_factor (sub_ne_zero.2 H) PowerSeries.irreducible_X
-  have K {a} m a0 : a ^ n = a * star a := have ⟨N, k⟩ :=
+  have K {a} m a0 : a ^ n = a * star a :=
+    have ⟨N, k⟩ :=
       exists_isIsogeny_of_mul_mem_lattice (C.mul_mem_of_quadInt m)
     have := congr(coeff n $((conj_isogeny_mem_lattice σ h h k).2.2 a0
       (by simp_all [D.mul_mem_of_quadInt]) ▸ map_sub (rescale (σ a)) _ 1))

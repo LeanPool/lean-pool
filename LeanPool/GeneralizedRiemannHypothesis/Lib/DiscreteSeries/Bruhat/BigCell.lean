@@ -164,7 +164,7 @@ seal CStarMatrix
 open Matrix Sum Function ENNReal Filter TraceOne Place U Subgroup
 variable {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {l}
 
-attribute [local simp ↓] star_form mconv_dirac dirac_mconv lintegral_prod lintegral_map comp_def
+attribute [local simp↓] star_form mconv_dirac dirac_mconv lintegral_prod lintegral_map comp_def
 
 section
 

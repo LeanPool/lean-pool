@@ -100,8 +100,8 @@ omit [WeilData E] in
 `Sat` over O_w for the component of b at w, then det u at w and det y have the same
 valuation. -/
 lemma Sat.v_det_saturatingElem {x y} (e : b.map (evalAt w) = x) (h : Sat (LocInt w).matrix x y) :
-    v ((saturatingElem b).val.val.det w) = v y.val.det := have s := e ▸
-        (saturatingElem b).property.map_evalAt w
+    v ((saturatingElem b).val.val.det w) = v y.val.det :=
+  have s := e ▸ (saturatingElem b).property.map_evalAt w
              eq_of_inv_mul_eq_one (by simpa [← evalAt_apply] using (mem_intGL_iff_det.1
                (mem_intGL (g := _ * _).2 ⟨s.inv_mul_mem _ _ h, h.inv_mul_mem _ _ s⟩)).2)
 

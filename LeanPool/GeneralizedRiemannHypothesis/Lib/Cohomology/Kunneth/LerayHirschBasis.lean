@@ -145,10 +145,10 @@ lemma exists_lerayHirsch_basis (M : TorsionCoeff g) (hl : IsDetectedAtPoints g M
 instance TestOver.hasCoveringPoints : HasCoveringPoints (ι _ : TestOver A ⥤ _) :=
   .mk fun B _ _ ↦ have ⟨E, η, t, s⟩ := Envelope.exists_functorial_test ![_]
   let := ((η ⟨B⟩).hom'.comp (algebraMap A B)).toAlgebra
-  ⟨⟨_, t _⟩, ⟨ofHom ⟨(η ⟨B⟩).hom', by tauto⟩⟩,
+  ⟨⟨_, t _⟩, ⟨ofHom { toRingHom := (η ⟨B⟩).hom', commutes' := by tauto }⟩,
       fun c φ ↦ (s 0 ⟨_, c.property⟩ ((forget₂ ..).map φ.down)).elim
     fun ψ e ↦ ⟨⟨⟨CommAlg.homOfRingHom _ (φ.down.1.2 · ▸ congr($e _))⟩⟩,
-    congr(⟨ofHom ⟨$(e).hom', _⟩⟩)⟩⟩
+    congr(⟨ofHom ⟨$(e).hom', _, _⟩⟩)⟩⟩
 
 lemma isAffinelyCovered_projLinePow {J} : IsAffinelyCovered (ι _ : TestOver A ⥤ _)
   (forget₂ .. ⋙ projLinePow J) := ⟨⟨fun _ ↦ ((isProperOver_projLinePow J).1 _ · · |>.imp

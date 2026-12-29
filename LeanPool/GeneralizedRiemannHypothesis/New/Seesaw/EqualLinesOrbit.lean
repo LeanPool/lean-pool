@@ -126,7 +126,7 @@ lemma Grading.IsAdaptedAt.exists_mem_besselFin {E X ι} [Field E] [CMType E] [Fi
     Matrix.mul_apply, Finset.sum_congr rfl ((reindex_equiv Y.indexEquiv).1.2 _),
     ← Matrix.mul_apply, b.mul_inv]
   focus apply apply_ite₂
-  grind (splits := 20) [q ⟨_, _⟩, h.inv, gradeOf_inl, flagOrder, gradeOf_inr, BlockTriangular,
+  grind [q ⟨_, _⟩, h.inv, gradeOf_inl, flagOrder, gradeOf_inr, BlockTriangular,
     IsAdaptedBasis]
 
 end GRH

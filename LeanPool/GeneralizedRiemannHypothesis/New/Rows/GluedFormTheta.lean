@@ -74,7 +74,7 @@ private lemma coeff_rename_blocks {ι β R : Type*} [Finite ι] [Fintype β] [Co
         implies_true,
       Finsupp.sum_fintype, sum_prod_type, univ_unique, PUnit.default_eq_unit, sum_singleton,
         Set.mem_singleton_iff,
-      Finsupp.single_apply, Prod.mk.injEq, ite_and, Finset.sum_ite_eq', mem_univ, ↓reduceIte,
+      Finsupp.single_apply, Prod.mk.injEq, ite_and, Finset.sum_ite_eq, mem_univ, ↓reduceIte,
         @eq_comm _ (ite ..),
       mem_singleton]
     clear * -

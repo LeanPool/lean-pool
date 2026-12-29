@@ -287,9 +287,13 @@ variable {a c : ℂ_[p]} {B} {T : ℂ_[p]⟦X⟧} (h : IsSeriesGenerator B T) (k
 @[simp] lemma constantCoeff_subst_eq (k : T.constantCoeff = 0) :
     constantCoeff (f.subst T) = f.constantCoeff := constantCoeff_subst_mv _ k f
 
-attribute [local simp ↓] IsSeriesGenerator HasSubst.of_constantCoeff_zero' coe_substAlgHom
+private lemma mul_le_one_of_le_one {x y : ℝ} (hx : x ≤ 1) (hy₀ : 0 ≤ y) (hy : y ≤ 1) : x * y ≤ 1 :=
+  (mul_le_of_le_one_left hy₀ hx).trans hy
+
+attribute [local simp↓] IsSeriesGenerator HasSubst.of_constantCoeff_zero' coe_substAlgHom
   constantCoeff_substInvOfIsUnit isUnit_iff_constantCoeff map_subst subst_X subst_comp_subst_apply
-  subst_smul subst_substInvOfIsUnit_left subst_substInvOfIsUnit_right mul_le_one₀
+  subst_smul subst_substInvOfIsUnit_left subst_substInvOfIsUnit_right
+  mul_le_one_of_le_one
 
 include k in
 @[simp↓]

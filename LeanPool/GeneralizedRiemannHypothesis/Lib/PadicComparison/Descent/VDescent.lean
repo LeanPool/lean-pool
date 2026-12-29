@@ -309,19 +309,22 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
   IsCover (ι _ ⋙ moduleCoeff (almostCoeff N)) (reprMap y) :=
   let R : PerfectAlg (p := p) b.obj ⥤ PerfectAlg (p := p) OFlat :=
       lift _ (ι _ ⋙ restrictAlg ..) (·.2)
-  let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom ⟨.id _, (φ.hom.hom'.2 · |>.symm)⟩⟩
+  let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom
+    { toRingHom := .id _, commutes' := (φ.hom.hom'.commutes' · |>.symm) }⟩
   let i : perfectAlgAlong (𝟙 b) ⟶ perfectAlgAlong y := ⟨structureMap⟩
   suffices ∀ n (E : PerfectAlg (p := p) b.obj), Subsingleton (H (relFreeAbOfHom i) (moduleCoeff
     (perfectAlmostCoeff N ⋙ tensorWith _ E.obj)) n) from ((show HasUnivPoints (F :=
     ι _ ⋙ moduleCoeff
     (almostCoeff N)) ⟨R, tensorWith.mk b.obj (1 : b.obj) (perfectAlmostCoeff N)⟩ (pointMap (Y
     := _ ⋙ reprBy b) ⟨un (𝟙 b)⟩) from fun A w ↦ ⟨_, ⟨⟨structureMap⟩⟩, un _, rfl, fun B x f k ↦
-    ⟨⟨ofHom ⟨_, (congr($k.1.1.1 ·).symm.trans (x.down.hom.hom'.commutes' _))⟩⟩,
+    ⟨⟨ofHom { toRingHom := _
+               commutes' := (congr($k.1.1.1 ·).symm.trans (x.down.hom.hom'.commutes' _)) }⟩,
         ⟨congr(⟨⟨$(by ext)⟩⟩), rfl⟩, fun _ ↦
     (·.2 ▸ rfl)⟩, map_bijective.2 ((TensorProduct.lid _ (perfectAlmostCoeff N
     _)).symm.bijective.comp (map_bijective bijective_id bijective_id))⟩).isCohomEquiv_incl_iff _
     (by ext B g; use (·.elim (⟨⟨un _ ≫ R.map ·.1⟩, · ▸ rfl⟩)), (·.elim fun _ k ↦
-    ⟨⟨⟨ofHom ⟨_, (congr($k.1.1.1 ·).trans (g.down.hom.hom'.commutes' _))⟩⟩⟩,
+    ⟨⟨⟨ofHom { toRingHom := _
+                commutes' := (congr($k.1.1.1 ·).trans (g.down.hom.hom'.commutes' _)) }⟩⟩,
         congr(⟨⟨$(by ext)⟩⟩)⟩))).2
     ((relFreeAb.isCohomEquiv_iff_subsingleton _).2 (this · (perfectAlgAlong (𝟙 b))))
   Nat.strongRec fun n IH E ↦ subsingleton_of_forall_eq 0 fun z ↦ by_contra fun hz ↦ by
@@ -352,7 +355,8 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
     _).1 (.of_ne_zero (u <| · ▸ zero_isRadical_iff.2 inferInstance))) (u ·.squarefree.isRadical)
   exact (hy c ⟨⟨ofHom (φ.comp (algHom ..))⟩⟩).elim fun ⟨g⟩ e ↦ w _ (.inl o) <|
     faithfullyFlat_descent (a := perfectAlgAlong (y ≫ g)) ⟨φ.kerLift,
-    (congr($e.symm.1.1 ·))⟩ hφ i ⟨ofHom ⟨_, by tauto⟩⟩ _
+    (congr($e.symm.1.1 ·))⟩ hφ i
+    ⟨ofHom { toRingHom := _, commutes' := by tauto }⟩ _
 
 end
 

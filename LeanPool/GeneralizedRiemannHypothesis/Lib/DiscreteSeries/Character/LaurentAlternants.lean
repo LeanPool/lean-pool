@@ -147,7 +147,7 @@ lemma torusEval_rootProd_noncompact_comp (hw : ε ∘ w = ε) x : torusEval (x �
 lemma alternant_coeff_of_isKDominant (h : IsKDominant ε (-l) ν) (h' : IsKDominant ε (-l) ν') :
     (alternant ε (ν + l.lowerCount Eq)).coeff (ν' + l.lowerCount Eq) = ite (ν' = ν) 1 0 := by
   rw [alternant_apply, sum_eq_single 1 fun w _ _ ↦ ?_] <;> simp [comm]
-  have ⟨i, k⟩ := w.support.exists_max_image l (by_contra (by simpa))
+  have ⟨i, k⟩ := w.supportFinset.exists_max_image l (by_contra (by simpa))
   have (i j) h : (_ on l.lowerCount Eq) j i :=
     ofNat_lt.2 (card_lt_card ⟨by grind, mt (@· j h) (by simp)⟩)
   simp_all; grind -ext [w.surjective i]

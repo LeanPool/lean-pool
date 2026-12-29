@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.Irreducible
 public import Mathlib.NumberTheory.Cyclotomic.Gal
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 public import Mathlib.Tactic.NormNum.Prime
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.ClassField.Places.CyclotomicCharacter
 public import LeanPool.GeneralizedRiemannHypothesis.New.Endgame.PrimeError
@@ -179,7 +180,11 @@ open Finset Fintype IsCoprime ZMod
 Φ_N(X^{p^k}) = Φ_{Np^k}(X). -/
 lemma Parameters.expand_pow_cyclotomic {p N} (h : p.Prime) (e : p ∣ N) k R [CommRing R] :
     expand R (p ^ k) (cyclotomic N R) = cyclotomic (N * p ^ k) R := by
-  induction k <;> simp [*, pow_succ', expand_mul, e.mul_right]; ring_nf
+  induction k with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ', expand_mul, ih, Polynomial.cyclotomic_expand_eq_cyclotomic h (e.mul_right _)]
+    congr 1; ring
 
 variable {P : Parameters} {s} {ν : ℤ}
 
@@ -253,8 +258,8 @@ def Parameters.placePerm {P} s (σ : Gal(ℂ/K P)) := Equiv.mulLeft (.mk (.comp 
 ∈ E, σ(Φ_v x) = Φ_{v'} x, where Φ_v is the chosen embedding at v and v' the image of v under
 `Parameters.placePerm`. -/
 lemma Parameters.placePerm_spec {P s σ} v x : σ (Φ v x) = Φ (@placePerm P s σ v) x := by
-  simpa [placePerm,
-    Φ] using! congr($(@algHom_eq_of_mk_eq P s _ (.comp σ ⟨Φ 1, by simp⟩) (mk_Φ _)) _).symm
+  simpa [placePerm, Φ] using! congr($(@algHom_eq_of_mk_eq P s _
+    (.comp σ.toAlgHom { toRingHom := Φ 1, commutes' := by simp }) (mk_Φ _)) _).symm
 
 end
 

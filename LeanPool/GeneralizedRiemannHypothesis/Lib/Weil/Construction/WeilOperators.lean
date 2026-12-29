@@ -65,7 +65,7 @@ c: if c(g,1) = 1 for all g, then ω(g)ω(h) = c(g,h)·ω(gh). -/
 lemma weilOp_mul (h1 : ∀ g, c g 1 = 1) h : weilOp B g * weilOp B h = c g h • weilOp B (g * h) := by
   grind [weilOp_triple B (g * h)⁻¹ 1, weilOp_triple, weilOp_one, =_ mul_smul_one, one_smul, inv_inv]
 
-@[simp ↓] lemma modelInner_weilOp (h1 : c g 1 = 1) : modelInner (weilOp B g v) (weilOp B g w) =
+@[simp↓] lemma modelInner_weilOp (h1 : c g 1 = 1) : modelInner (weilOp B g v) (weilOp B g w) =
   modelInner v w := by
   convert congr(modelInner ($(weilOp_triple B g 1) v) w) using 1 <;>
     simp_all only [mul_one, mul_apply_eq_comp, weilOp_one, one_smul, one_apply_eq_self,

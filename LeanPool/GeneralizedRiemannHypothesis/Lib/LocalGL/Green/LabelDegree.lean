@@ -81,7 +81,7 @@ lemma labelChar_degree_bounds (hc :
     prod_ne_zero_iff.2 fun i _ ↦ pow_ne_zero i nonzeroK
   have value : (labelChar T c).evalGL (n := n) 1 =
       ((Nat.card (GL n k) / (B : ℝ) / ∏ i ∈ range (card n), (Nat.card k : ℝ) ^ i : ℝ) : ℂ) := by
-    simp only [evalGL, Units.val_one, one_classical, toLin'_one,
+    simp only [evalGL, Units.val_one, one_classical, toLin'_apply', mulVecLin_one,
       ofReal_div, ofReal_prod, ofReal_pow, ofReal_natCast]
     apply (eq_div_iff nonzeroProd).2
     apply (eq_div_iff nonzeroB).2

@@ -184,8 +184,8 @@ lemma exists_rep_of_pseudo [IsAlgClosed k] [CharZero k] {T} (h : ∀ B, (∀ x :
     |>.1.trace) B = 0) → eval T B = 0) : ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).val.trace =
   T g := by
   let t := (aeval T).toLinearMap ∘ₗ Finsupp.lift _ k G X ∘ₗ (coeffLinearEquiv k).toLinearMap
-  have h B (b : ∀ ρ : _ →ₐ[k] _, eval (trace <| ρ ·) B = 0) : B.eval t = 0 := B.aeval_bind₁ T _
-    ▸ h _ (by simpa [← aeval_eq_eval,
+  have h B (b : ∀ ρ : _ →ₐ[k] _, eval (trace <| ρ ·) B = 0) : B.eval t = 0 :=
+    comp_aeval_apply (φ := aeval T) (p := B) ▸ h _ (by simpa [← aeval_eq_eval,
         comp_aeval_apply] using b <| lift _ _ _ <| (Units.coeHom _).comp ·)
   have c x y := by simpa [@trace_mul_comm n n] using h (X (x * y - y * x))
   let I : Ideal _ := ⟨((mul k _).compr₂ t).ker.toAddSubmonoid, (by simp_all [c ·])⟩

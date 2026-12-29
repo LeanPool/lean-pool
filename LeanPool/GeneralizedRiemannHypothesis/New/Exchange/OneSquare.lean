@@ -47,8 +47,9 @@ lemma exists_integrable_kernel_bound {y y'} (r : y ∈ U₁.rapidFunctions) (r' 
   y' ∈ U₂.rapidFunctions) {b₁ b₂ : AutChar E} {K : fockSpace s → _ → _ → ℂ} (h : ∃ B N C, ∀ v g z,
   weightedNorm N v ≠ ⊤ → ‖K v g z‖ * A.height z ^ 0 ≤ C * (weightedNorm N v).toReal * (U₁.sum
   U₂).height g ^ B) (hK : ∀ v, Continuous ↿(K v) := by fun_prop) : ∃ N C, ∀ v, weightedNorm N
-  v ≠ ⊤ → let F q := y q.1.1 * y' q.1.2 * (b₁.val q.1.1.det * b₂.val q.1.2.det)⁻¹.val *
-      K v (.sum q.1) q.2
+  v ≠ ⊤ →
+  let F q := y q.1.1 * y' q.1.2 * (b₁.val q.1.1.det * b₂.val q.1.2.det)⁻¹.val *
+    K v (.sum q.1) q.2
   Integrable F ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧ ∀ q, ‖F q‖ ≤
     C * (weightedNorm N v).toReal := by
   obtain ⟨⟨⟨⟩, r⟩, ⟨⟨⟩, r'⟩, B, N, C, h⟩ := r, r', by simpa using h

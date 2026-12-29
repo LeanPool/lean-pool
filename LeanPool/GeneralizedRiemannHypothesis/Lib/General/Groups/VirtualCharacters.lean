@@ -68,7 +68,7 @@ lemma IsChar.exists_sum_addChar_zpowers (g : G) : ∃ m : AddChar (Additive (zpo
   ∑ l, m l • l (.ofMul ⟨u, h⟩) = χ u := .imp (fun _ e ↦ by simp [← e, finMean, div_eq_inv_mul,
   sum_comm, sum_mul, mul_assoc, ← mul_sum, field, ← map_add_eq_mul, sum_apply_eq_ite,
   neg_add_eq_zero]) (Classical.skolem.1 fun l ↦ ((h.comp (zpowers g).subtype).mul
-  (isChar_monoidHom (.toAdditive.invFun l⁻¹.toAddMonoidHom))).exists_finMean_eq_natCast)
+  (isChar_monoidHom (MonoidHom.toAdditive.invFun l⁻¹.toAddMonoidHom))).exists_finMean_eq_natCast)
 
 lemma IsChar.apply_inv g : χ g⁻¹ = conj (χ g) := by
   simp [← (h.exists_sum_addChar_zpowers g).choose_spec, ← map_neg_eq_conj]; rfl

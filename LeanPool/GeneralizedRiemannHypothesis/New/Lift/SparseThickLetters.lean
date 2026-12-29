@@ -275,7 +275,7 @@ private lemma longGap_exponents_le {a t J η V b β βt W G : ℕ} {N u : ℤ} {
       -u ≤ (if 0 < base then o else 0) + ↑(A a) := by
   classical
   dsimp only
-  grind (splits := 15)
+  grind
 
 omit hs hz hy hδ h₈ hX hκ hK in
 private lemma longGap_paired_exponents {a t J η b β V W : ℕ} {u v : ℤ}
@@ -301,7 +301,7 @@ private lemma longGap_paired_exponents {a t J η b β V W : ℕ} {u v : ℤ}
       (shift - o < w₁ ∧ shift - o < if a < t + (J + 1) then 0 else w₂) := by
   classical
   dsimp only
-  grind (splits := 15)
+  grind
 
 include hW hη hU
 
@@ -392,9 +392,9 @@ lemma SidePairing.scaledCupBounds_of_cut_windows (hd : ∀ i, s i + W ≤ p * n)
       | solve
         | have localWindows := hU (f a)
           clear hU
-          grind (splits := 15)
+          grind
       | omega
-      | grind (splits := 15)
+      | grind
   refine h.scaledCupBounds_of_points_at_cuts _ _ l (by grind [IsLeast, lowerBounds]) fun i e ↦
     ⟨pt 1 ?_ e, Int.units_ne_iff_eq_neg.eq ▸ pt (-1) ?_ e, pointsOver_nonempty_of_killsCokernel
     (killsCokernel_at_cut hX hκ hδ h₈ hs hy hK hz ?_ i e) 1, ?_⟩ <;>

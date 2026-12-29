@@ -53,7 +53,8 @@ variable {σ} (K : Subgroup (type_of% γ))
 a root z gives a = uz(γ)/uz(γ)* with φ(a) = f(g) if jg = γ = Nm a, and δ ∈ aK if Nm δ = γ,
 φ(δ) ≠ 0. -/
 def IsMatchingPair f (φ : _ → ℂ) := (∀ k ∈ K, ∀ δ, φ (k⁻¹ * δ * mapEnd h k) = φ δ) ∧
-  ∀ P ∈ (·.1.1.charpoly) '' (j '' Function.support f ∪ twistedNorm (mapEnd h) q '' Function.support
+  ∀ P ∈ (·.val.val.charpoly) '' (j '' Function.support f ∪ twistedNorm (mapEnd h) q ''
+      Function.support
   φ), P.map σ = P → ∃ z, IsNormRoot n σ q u D P z ∧ ∀ γ a, γ.val.val.charpoly = P →
   IsRootQuotient γ (u • z) a.val → (∀ g, j g = γ → twistedNorm (mapEnd h) q a = γ → f g = φ a) ∧
       ∀ δ,

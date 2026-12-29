@@ -74,8 +74,8 @@ lemma PolyRep.exists_minorProduct_basis {Φ J m} [Finite m] [Fintype J] c τ h :
           .inl (W γ _ _ (.optionSubtype _ ⟨(finSuccEquiv' _).symm.trans f, f.right_inv _⟩) (x ·))
     all_goals
       repeat simp only [Antitone, FunLike.coe_zero, Pi.zero_apply, Std.le_refl, implies_true,
-        columnWeight, curry_apply, coe_finsetSum, Finset.sum_apply, single_apply, Prod.mk.injEq,
-        ite_and, sum_ite_irrel, Finset.sum_ite_eq', mem_range, sum_const_zero]
+        columnWeight, curry_apply, FunLike.coe_sum, Finset.sum_apply, single_apply, Prod.mk.injEq,
+        ite_and, sum_ite_irrel, Finset.sum_ite_eq, mem_range, sum_const_zero]
     bound
 termination_by Nat.card m
 decreasing_by

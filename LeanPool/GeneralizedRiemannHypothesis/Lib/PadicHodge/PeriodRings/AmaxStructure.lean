@@ -95,7 +95,8 @@ lemma Lift.exists_adicBasis {I p z} (hI : I = span {p, z}) [I.IsMaximal] [IsAdic
     Submodule S M).mkQ t := by simp) (hp : ∀ a : M, p • a = 0 → p = 0 ∨ a = 0 := by aesop) :
     ∃ c : AdicBasis I M, t ⊆ .range c.b := let := Quotient.field I
   by choose s _ _ hs li using exists_linearIndepOn_extension ht le_top
-     use ⟨s, (↑), _, ?a, fun i ↦ (exists_adic_extension I _ (lapply i) ?a fun n x h ↦
+     use ⟨s, (↑), _, ?a, fun i ↦ (exists_adic_extension I _ (FunLike.evalLinearMap S (s →₀ S) i) ?a
+    fun n x h ↦
     smul_top_le_comap_smul_top _ _
        (smul_mono_left ?_ (comap_span_pow_smul_le _ p (comap_span_pow_smul_le _ z
     (hI ▸ fun x ↦ by simpa [← submodule_top, ← submodule_smul, Quotient.eq_zero_iff_mem] using!
@@ -148,7 +149,9 @@ all sufficiently large finite sets F of indices, y − Σ_{i∈F} λ_i(y) b_i li
 lemma eventually_sub_sum_mem y n : ∀ᶠ F in .atTop, y - ∑ i ∈ F,
   c.coord i y • c.b i ∈ I ^ n • (⊤ : Submodule S A) :=
   Filter.mem_atTop_sets.2 (((map_surjective_of_mkQ_comp_surjective c.dense).comp (mk_surjective I _)
-  (of I A y)).imp' (· n |>.1) fun f e F hF ↦ have hf := SModEq.sub_mem.1 congr($(e).val n).symm
+  (of I A y)).imp' (· n |>.support) fun f e F hF ↦
+  have hf :=
+  SModEq.sub_mem.1 congr($(e).val n).symm
   (sub_mem_iff_right _ hf).1 (by simp [linearCombination_apply_of_mem_supported _ hF, sum_mem,
       ← F.sum_sub_distrib, ← sub_smul, smul_mem_smul, c.coord_sub_mem_pow hf]))
 
@@ -208,9 +211,11 @@ instance : Away (mu : BPlus) Bcris := isLocalization
 /-- For a commutative Z_p-algebra R and a ring homomorphism f: R → O_C, the composite of f with
 the inclusion O_C ⊂ C_p, as a Z_p-algebra homomorphism R → C_p. -/
 abbrev OC.toPadicIntAlgHom [Algebra ℤ_[p] R] (f : R →+* OC) : R →ₐ[ℤ_[p]] ℂ_[p] :=
-  ⟨𝓞_ℂ_[p].subtype.comp f,
-  (congr($((ringHom_ext_of_approx (⟨_, by simp, mem_span_singleton.1 <| ·.appr_spec ·⟩) :
-  f.comp _ = .codRestrict _ _ (by simpa using! (norm_algebraMap' ..).trans_le ·.2))) · |>.1))⟩
+  { toRingHom := 𝓞_ℂ_[p].subtype.comp f
+    commutes' :=
+      (congr($((ringHom_ext_of_approx (⟨_, by simp, mem_span_singleton.1 <| ·.appr_spec ·⟩) :
+      f.comp _ = .codRestrict _ _ (by simpa using! (norm_algebraMap' ..).trans_le ·.property))) ·
+      |>.val)) }
 
 @[simp ←] lemma p_mul_X : p * X = xi := congr(.of _ _ $(sub_eq_zero.1 mk_self))
 
@@ -275,7 +280,8 @@ instance : SMulDistribClass FrobGal Ainf BPlus := smulDistribClass_of_tower (lif
 instance : Algebra ℚ_[p] BPlus := (IsLocalization.lift (g := algebraMap ℤ_[p] _) fun y : _⁰ ↦
   PadicInt.unitCoeff_spec (coe_ne_zero y) ▸ by simp).toAlgebra
 
-instance : IsScalarTower ℤ_[p] ℚ_[p] BPlus := of_algHom ⟨_, lift_eq _⟩
+instance : IsScalarTower ℤ_[p] ℚ_[p] BPlus := of_algHom
+  { toRingHom := _, commutes' := lift_eq _ }
 
 /-- The image of φ(ξ) in the period ring A equals p up to a unit of A. -/
 lemma associated_p_frobEnd_xi : Associated (p : Amax) ↑(frobEnd xi) := by

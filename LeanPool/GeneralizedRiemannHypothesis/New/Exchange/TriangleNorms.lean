@@ -79,12 +79,20 @@ lemma IsTriangle.inner_weightedChain_eq (hG : G) {U} [AddCommGroup U] [Module �
   ⟪weightedChain w a t i n (j i x), weightedChain w a t i n (j i (s y))⟫ = κ t * (w t 0 * w t 1 ^
   n / w t n) * ⟪x, s (T y)⟫ := Nat.rec (fun _ _ ↦ ⟨_, h.cost_one, fun _ ↦ ⟨1, by
   aesop⟩⟩) fun n H i hi ↦ by
-  choose _ k T _ E using H i.succ (by lia); choose β _ e l _ using h.weightedChain_descent i n hi.le
+  choose k' k T _ E using H i.succ (by lia)
+  choose β κ e l _ using h.weightedChain_descent i n hi.le
   choose g z q p using h.length_one i (by omega)
   refine ⟨_, h.cost_mul (l hG) k (by lia), fun t ↦ ⟨S t i * T t,
     by grind [prod_eq_prod_Ico_succ_bot], fun x y ↦ ?_⟩⟩
-  specialize E t (z t x) y; simp [*, field] at E ⊢
-  grind [(j _).inner_map_map, h.eq_zero_of_weightedChain (t := t) n i.succ, zero_smul,
-    inner_zero_left]
+  by_cases hβ : β t = 0
+  · have hx : x = 0 := p t x (h.eq_zero_of_weightedChain (t := t) n i.succ (by lia) _ (by
+      rw [q, e, hβ]; simp))
+    simp [hx]
+  · have hβ' : conj (β t) ≠ 0 := by simpa using hβ
+    have K : (w t 0 : ℂ) * ⟪z t x, s (T t y)⟫ = ⟪x, s (S t i (T t y))⟫ := by
+      rw [← hS i (by lia), g, ← q, (j _).inner_map_map]
+    specialize E t (z t x) y
+    simp [*, field, inner_smul_left] at E ⊢
+    linear_combination κ t * E + κ t * β t * k' t * w t 0 * w t 1 ^ (n + 1) * K
 
 end GRH

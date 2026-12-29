@@ -55,7 +55,7 @@ deriving instance AddCommGroup, Module ℂ for (he.Model)
 instance : CoeFun he.Model fun _ ↦ W → ℂ := ⟨val⟩
 
 /-- The complex-linear map sending a function in the reproducing space to its class in L¹(W, μ). -/
-def IsVacuum.toL1 : he.Model →ₗ[ℂ] W →₁[μ] ℂ := by use! (·.2.1.toL1) <;> tauto
+def IsVacuum.toL1 : he.Model →ₗ[ℂ] W →₁[μ] ℂ := by use! (·.property.1.toL1) <;> tauto
 
 instance : NormedAddCommGroup he.Model := .induced _ _ he.toL1 fun v w h ↦ Subtype.ext (funext
   (v.property.2 · ▸ w.property.2 _ ▸ integral_congr_ae (.mul_right (by
@@ -113,7 +113,8 @@ def heisRep : H.Rep (Model H) :=
     simp [↓norm_eq, coe, integral_sub_right_eq_self fun _ ↦ ‖_‖]
   ⟨(ρ · |>.toContinuousLinearMap), by
     simp [↓he.ext_iff, ↓smul_apply, ρ, coe, sub_eq_add_neg]; grind,
-    (ρ · |>.2), continuous_prod_of_continuous_lipschitzWith' _ _ (ρ · |>.lipschitzWith) fun v ↦
+    (ρ · |>.norm_map'), continuous_prod_of_continuous_lipschitzWith' _ _ (ρ · |>.lipschitzWith)
+    fun v ↦
     have h (w : Model H) := w.property.1.norm
     .of_at fun a ↦ tendsto_iff_norm_sub_tendsto_zero.2 (by
       simpa [norm_map, integral_sub, h, ← norm_eq, neg_add_eq_sub] using ((continuous_of_dominated
@@ -192,7 +193,7 @@ end IsVacuum
 
 instance : CompleteSpace he.Model := NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u
   h ↦ have hv := (Lp.coeFn_tsum (tsum_eNorm_ne_top_iff_summable_norm.2 h)).trans ((ae_all_iff.2
-    (u · |>.2.1.coeFn_toL1)).mono fun _ ↦ tsum_congr)
+    (u · |>.property.1.coeFn_toL1)).mono fun _ ↦ tsum_congr)
   have hi := .congr (by fun_prop) hv; ⟨⟨_, hi, by simp (maxDischargeDepth := 4) [← tsum_mul_right,
     (u _).property.symm, ← integral_tsum_of_summable_integral_norm, he.integrable_mul_kernel,
     h.of_norm_bounded,

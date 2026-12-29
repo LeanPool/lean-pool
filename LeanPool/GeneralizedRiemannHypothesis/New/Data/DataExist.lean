@@ -110,7 +110,7 @@ lemma exists_data P {ε : ℝ} (e0 : 0 < ε / 6) (e1 : ε < 1 / 100) : ∀ᶠ x 
     grw [pow_mul, ← le_self_pow₀, ← m2, e1] <;> bound)) (mod_cast by grind)
   set W := exp (_ * x)
   have Y i j (h : i ≤ j := by lia) : W ^ i ≤ W ^ j := by bound
-  have s6 := @pow_le_of_le_log ((P.N₀ * P.d) ^ ((s + 6) * 2)) W n W0 (by
+  have s6 := @le_pow_of_log_le ((P.N₀ * P.d) ^ ((s + 6) * 2)) W n W0 (by
     grw [log_pow, log_exp, ← mul_assoc, ← h, log_le_self] <;> simp [field]; grind)
   have s5 : 2 ^ s ≤ W ^ n := s6.trans' (mod_cast by gcongr <;> nlinarith only [P.lt_d, pos P.N₀])
   obtain ⟨hg, w2⟩ := hg _ (by lia) s6, Y 2 6

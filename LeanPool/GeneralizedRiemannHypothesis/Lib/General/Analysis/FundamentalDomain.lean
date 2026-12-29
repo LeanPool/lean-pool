@@ -101,7 +101,8 @@ lemma IsDualFamily.fourier_inversion (hF : IsContPeriodic B₀ F) {a} (h : Summa
       p.out_equiv_out.1
       (leftRel_apply.2 (hχ.mem_of_forall_eq_one _ (by
       simp_all [add_neg_cancel_left p.out q.out ▸ hχ.add_right .., c, hχ.norm_eq_one,
-      ← norm_pos_iff, ← inv_eq_conj]))))).hasSum_repr (toLp 2 _ ℂ ⟨_, hF.continuous_out⟩))) x
+      ← norm_pos_iff, ← inv_eq_conj]))))).hasSum_repr (toLp 2 _ ℂ
+      ⟨_, hF.continuous_out⟩))) (x : B ⧸ B₀)
 
 /-- Let the χ_i form a dual family of characters of B modulo B₀, and F be continuous and
 B₀-periodic. If χ_iF has mean zero for every i such that χ_i(a) = c whenever cF(x+a) = F(x)

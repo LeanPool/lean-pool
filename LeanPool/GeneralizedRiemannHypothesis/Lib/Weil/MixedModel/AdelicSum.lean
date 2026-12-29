@@ -68,7 +68,7 @@ variable {S} (g : Gf E n) (hS : S.IsConjDisjoint) {Φ Ψ : (n → _) → ℂ} [h
 omit [IsCMField E] [Fintype n] in
 @[simp] lemma boxIndicator_apply x : boxIndicator n S x = ite (x ∈ integralBox n S) 1 0 := rfl
 
-attribute [local simp ↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
+attribute [local simp↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
   mul_add cutGL RingHom.map_det
 
 omit [IsCMField E] [Fintype n] in
@@ -94,7 +94,7 @@ attribute [-simp] map_smul map_add
 
 attribute [local grind] IsSchwartzBruhat
 
-attribute [local simp ↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
+attribute [local simp↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
   mul_add cutGL RingHom.map_det
 
 variable {E : Type*} [Field E] [CMType E] {n : Type _} [Fintype n] (S : Set (FinPlace E))

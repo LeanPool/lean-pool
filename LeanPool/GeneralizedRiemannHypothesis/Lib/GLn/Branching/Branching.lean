@@ -253,7 +253,7 @@ lemma PolyRep.exists_int_duality_matrix : ∃ J, ∀ R [CommRing R] g, (∀ τ, 
     simp only [diagramWeight, sum_range, FunLike.coe_sum, FunLike.coe_smul, nsmul_eq_mul,
       Finset.sum_apply, Pi.mul_apply, Pi.natCast_apply, Nat.cast_id, Finsupp.single_apply,
       Prod.mk.injEq,
-      ite_and, sum_ite_irrel, sum_boole, sum_const_zero, mul_ite, mul_zero, sum_ite_eq', mem_univ,
+      ite_and, sum_ite_irrel, sum_boole, sum_const_zero, mul_ite, mul_zero, sum_ite_eq, mem_univ,
       ↓reduceIte, ↓← hz, schur_squarePart_mulVec, Pi.smul_apply, weylEval, nablaBasis, tableauPoly,
       minor, Function.comp_apply, map_prod, smul_eq_mul, map_pow, H, Function.Embedding.coeFn_mk,
       aeval_eq_eval, mul_pow, prod_mul_distrib, ↓prod_pow_eq_pow_sum, sum_const, card_univ,
@@ -648,8 +648,8 @@ lemma PolyRep.exists_int_branching_of_weylKernel {c : ℤ} {η : _ → ℤ} (hη
   apply (isRegular_detPow (n := n) (R := S) (e := fun τ ↦ κ' τ (rankAt n τ))).right
   change L S _ = L S _
   refine MvPolynomial.funext fun x ↦ ?_
-  simp only [transpose_of, toLin'_mul, LinearMap.coe_comp, Function.comp_apply,
-    toLin'_apply', mulVecLin_apply, FitsRanks.refl, schurDetExp_self,
+  simp only [transpose_of, toLin'_apply', mulVecLin_mul, LinearMap.coe_comp, Function.comp_apply,
+    mulVecLin_apply, FitsRanks.refl, schurDetExp_self,
     schur_mulVec_weylEval_of_detExp_zero,
     prod_mul_distrib, mul_smul, map_smul, LinearMap.smul_apply, smul_eval]
   let v : WeylIndexFam n κ₀ → S := (of B)ᵀ.map (↑) *ᵥ weylEval N (γ + κ') y
