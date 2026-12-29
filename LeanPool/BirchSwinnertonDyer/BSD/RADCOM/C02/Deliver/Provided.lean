@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 OpenAI. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+-/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
+
+module
+public import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C02.Compare.Form
+import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C02.Deliver.Tour
+import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C02.Stamp.TicketBid
+
+/-!
+# The delivery interface
+-/
+
+namespace OAI.NumberTheory.BSD.RADCOM.CT
+
+public instance delivery_provided : Delivery :=
+  CT.Deliver.delivery Stamp.ticketRegularity
+
+end OAI.NumberTheory.BSD.RADCOM.CT

@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 OpenAI. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+-/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
+
+module
+public import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C06.Transfer.Seed
+public import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C04.Packet.Transport
+import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C06.Transfer.Symmetrize
+import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C06.Transfer.StateLimit
+public import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.C04.Packet.TransportProof
+public import LeanPool.BirchSwinnertonDyer.BSD.RADCOM.Cat.UP.Existence
+
+/-!
+# Seed with full permutation symmetry via the machine
+-/
+
+namespace OAI.NumberTheory.BSD.RADCOM.C06.Transfer
+open Sheet Filter
+
+public instance seed : Seed where
+  start := by
+    intro W _ _ P _ E C K q H init
+    have hq : Seed.Chorus q 1 K := ⟨zero_le_one, fun s => (init s).1, fun s => (init s).2⟩
+    let G n := FPerm.supported (Finset.range n)
+    choose d hd hf using fun n => Seed.symmetrize hq (G n)
+    let U := hyperfilter ℕ
+    have h : Admissible C U d (fun n => G n) := by
+      refine ⟨hd, ?_, ?_⟩
+      · intro σ
+        obtain ⟨s,hs⟩ := σ.exists_on
+        refine ((eventually_gt_atTop (s.sup id)).filter_mono (FreeUl.le_atTop U)).mono ?_
+        exact fun n hn => hs.mono fun i hi =>
+          Finset.mem_range.mpr (lt_of_le_of_lt (Finset.le_sup (f := id) hi) hn)
+      · intro s r hr
+        exact ⟨_, .of_forall fun n => (hf n s).priceBound (C.valid hr)⟩
+    obtain ⟨M,l⟩ := H.simple U
+    exact ⟨_, l.state_valid h, fun s => by
+      rw [Machine.window_state]
+      exact l.full (.of_forall fun n => hf n s)⟩
+
+end OAI.NumberTheory.BSD.RADCOM.C06.Transfer
