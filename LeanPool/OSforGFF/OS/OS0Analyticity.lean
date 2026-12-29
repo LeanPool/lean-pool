@@ -190,7 +190,7 @@ lemma gff_exp_abs_pairing_memLp (f : OSforGFF.TestFunction) (p : ENNReal) (hp : 
     (Real.continuous_exp.measurable.comp (continuous_abs.measurable.comp (WeakDual.eval_measurable
        f))).aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | hp_pos
-  · exact memLp_zero_iff.mpr h_aesm
+  · exact memLp_zero_iff.mpr ⟨h_aesm, measure_lt_top _ _⟩
   -- For 0 < p < ∞: exp(p|x|) ≤ exp(p²/(4α)) * exp(α x²) by Young's inequality.
   have h_exp_bound : ∀ x : ℝ, Real.exp (p.toReal * |x|) ≤
       Real.exp (p.toReal^2 / (4 * α)) * Real.exp (α * x^2) := fun x => by
@@ -208,7 +208,8 @@ lemma gff_exp_abs_pairing_memLp (f : OSforGFF.TestFunction) (p : ENNReal) (hp : 
     simp_all only [ne_eq, distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
       AddHom.coe_mk, muGFF, Function.comp_apply, Pi.mul_apply, Real.norm_eq_abs, Real.abs_exp,
       Filter.eventually_true]
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_pos hp h_aesm]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp_pos,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_pos hp h_aesm]
   -- ‖exp(|x|)‖ₑ^p = exp(p|x|), reducing finiteness to h_exp_p_integrable.
   have h_eq : ∀ ω : FieldConfiguration,
       (‖Real.exp |ω f|‖ₑ : ENNReal) ^ p.toReal = ENNReal.ofReal (Real.exp (p.toReal * |ω f|)) := by
