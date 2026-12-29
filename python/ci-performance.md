@@ -253,8 +253,8 @@ A few things did not help. Eight smaller archives unpacked four at a time took 3
 to 502 seconds, and a squashfs image was not finished after 100 minutes.
 
 `restore-pool-build` falls back to an archive (`LeanPoolBuild-v1`) while main has
-saved no image. The first image that settles retires the archives; the fallback
-can then be removed there and in `proof-profile.yml`.
+saved no image. The last archive is kept until `exposition-verify.yml` reads images
+too. The archives and the fallback, there and in `proof-profile.yml`, can then go.
 
 ### Packing and checkout
 
