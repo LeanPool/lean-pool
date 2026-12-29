@@ -534,8 +534,7 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
     rw [kron]
     simp [entrywise, Fintype.sum_prod_type]
   have move (x : T × X' → 𝔸f E) (i : T × X') : ((h γ).val.val *ᵥ x) i = x i + A *
-      (x (e, i.2) + l * x
-    (e', i.2)) * ρ i.1 := (kv γ x i).trans (hv (x ⟨·, i.2⟩) i.1)
+      (x (e, i.2) + l * x (e', i.2)) * ρ i.1 := (kv γ x i).trans (hv (x ⟨·, i.2⟩) i.1)
   have O {x} (y : Ô E) (e : x = y.val) : x ∈ Ô E := e ▸ y.property
   let Z := (stdSpace E X').hom (flipSum (stdSpace E (X ⊕ Unit)) (stdSpace E (X'' ⊕ Unit)))
   have s {ι : Type} [Fintype ι] (v : ι → _) : semichar (star j.val * v ·) = 1 := by
@@ -644,8 +643,7 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
     grind [star_mul', idem_mul_residueOverN]
   · intro y
     funext i
-    rcases i with ⟨i, b⟩
-    rcases i with i | ⟨⟩
+    rcases i with ⟨i | ⟨⟩, b⟩
     · change star j.val * (c.val * (ρ (.inr (.inl i))).val * star (residueOverN (y b))) = 0
       rw [axis_zero _ Sum.inr_ne_inl (fun eq ↦ Sum.inl_ne_inr (Sum.inr.inj eq)),
         mul_zero, zero_mul, mul_zero]
