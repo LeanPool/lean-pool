@@ -86,10 +86,9 @@ theorem automorphism_matrix_inner [Field R] [DecidableEq n] [Nonempty n]
           ← matT_apply _ y z]
         rfl
       _ = (f A * LinearMap.toMatrix' T) *ᵥ x := by
-        simp_rw [← mulVec_mulVec, ← toLin'_apply (LinearMap.toMatrix' T),
-          toLin'_toMatrix']
+        simp_rw [← mulVec_mulVec, LinearMap.toMatrix'_mulVec]
   refine ⟨commute, ?_⟩
-  simp_rw [Matrix.toLin'_toMatrix']
+  simp_rw [Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix']
   suffices Function.Surjective T by
     exact ⟨LinearMap.injective_iff_surjective.mpr this, this⟩
   intro w
@@ -116,9 +115,8 @@ theorem automorphism_matrix_inner [Field R] [DecidableEq n] [Nonempty n]
       mul_comm]
   obtain ⟨B, hB⟩ := exists_preimage
   use (toLin' B) u
-  rw [← toLin'_toMatrix' T]
-  simp_rw [toLin'_apply, mulVec_mulVec, ← commute, ← mulVec_mulVec,
-    ← toLin'_apply (LinearMap.toMatrix' T), toLin'_toMatrix']
+  rw [← LinearMap.toMatrix'_mulVec T, toLin'_apply', mulVecLin_apply, mulVec_mulVec,
+    ← commute, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec]
   exact hB
 
 private def gMat [DecidableEq n] (a : M n) (b : (n → 𝕜) → n → 𝕜)
@@ -153,11 +151,11 @@ theorem automorphism_matrix_inner'' [DecidableEq n] [Nonempty n]
   have hg : g.toLinearMap = toLin' T := by
     ext
     simp_rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
-      LinearMap.coe_single, Function.comp_apply, Matrix.toLin'_apply,
-      Matrix.mulVec_single, g, gMat_apply T r hr, Matrix.toLin'_apply,
+      LinearMap.coe_single, Function.comp_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+      Matrix.mulVec_single, g, gMat_apply T r hr, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
       Matrix.mulVec_single]
-  rw [hg, LinearMap.toMatrix'_toLin', ← hT.1,
-    ← LinearMap.toMatrix'_toLin' T, Matrix.mul_assoc, ← hg]
+  rw [hg, Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin, ← hT.1,
+    ← Matrix.toMatrix'_mulVecLin T, Matrix.mul_assoc, ← Matrix.toLin'_apply', ← hg]
   symm
   calc
     f a * (LinearMap.toMatrix' g * LinearMap.toMatrix' g.symm) =

@@ -38,7 +38,7 @@ namespace FiniteSpanningSetsIn
 
 /-- The `FiniteSpanningSetsIn` of `μ.comap f` obtained by pulling back a
 `FiniteSpanningSetsIn` of `μ` through a measurable preimage map. -/
-protected def comap_of_measurableSet {α β : Type*}
+protected def comapOfMeasurableSet {α β : Type*}
     {_ : MeasurableSpace α} {_ : MeasurableSpace β} {μ : Measure β} {T : Set (Set β)}
     (sets : μ.FiniteSpanningSetsIn T) {S : Set (Set α)} {f : α → β} (hf : MapsTo (f ⁻¹' ·) T S)
     (hmeas : ∀ n, MeasurableSet (f ⁻¹' (sets.set n))) :
@@ -47,11 +47,15 @@ protected def comap_of_measurableSet {α β : Type*}
 
 end FiniteSpanningSetsIn
 
-/-- Pulling back a σ-finite measure along a measurable map gives a σ-finite measure. -/
 protected theorem _root_.MeasureTheory.SigmaFinite.comap_of_measurable
     {α β : Type*} {_ : MeasurableSpace α} {_ : MeasurableSpace β} (μ : Measure β) {f : α → β}
     (hf : Measurable f) [SigmaFinite μ] : SigmaFinite (μ.comap f) :=
-  SigmaFinite.comap μ hf.nullMeasurable
+  ⟨⟨μ.toFiniteSpanningSetsIn.comapOfMeasurableSet (mapsTo_univ _ _) fun n ↦
+    hf <| μ.toFiniteSpanningSetsIn.set_mem n⟩⟩
+
+instance {α : Type*} {_ : MeasurableSpace α} {p : α → Prop} {μ : Measure α} [SigmaFinite μ] :
+    SigmaFinite (μ.comap (↑) : Measure (Subtype p)) :=
+  .comap_of_measurable μ measurable_subtypeVal
 
 instance {α β : Type*} {_ : MeasurableSpace α} {_ : MeasurableSpace β} (μ : Measure β) [SFinite μ]
     (f : α → β) : SFinite (μ.comap f) := by

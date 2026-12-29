@@ -324,6 +324,7 @@ theorem exists_indep_restr [CharZero K] (h0 : Submodule K (Fin d0 → K))
     have := congrArg (fun f => f (v k)) (hLv i)
     simp only [LinearMap.comp_apply, Submodule.subtype_apply] at this
     rw [this, Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+    simp only [eq_comm]
   let lpoly : Fin h → MvPolynomial (Var d0 d1) K :=
     fun i => ∑ j, C (L i (Pi.single j 1)) * X (Sum.inl j)
   have hlpoly : ∀ i (g : GPt K d0 d1), eval g.coords (lpoly i) = L i g.1 := by
@@ -410,7 +411,7 @@ theorem exists_indep_restr [CharZero K] (h0 : Submodule K (Fin d0 → K))
         ring
       have := congrArg (fun p : MvPolynomial (Fin h) K => p.coeff (mono a)) hQ
       simp only [Q, coeff_sum, coeff_monomial] at this
-      rw [Finset.sum_eq_single a (fun a' _ ha' => by rw [ite_eq_right (hmono.ne ha')])
+      rw [Finset.sum_eq_single a (fun a' _ ha' => by rw [ite_eq_right (hmono.ne (Ne.symm ha'))])
         (by simp)] at this
       simpa using this
     -- step 2: Dedekind

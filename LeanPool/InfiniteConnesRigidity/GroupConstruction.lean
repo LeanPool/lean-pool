@@ -7707,10 +7707,10 @@ private theorem semidirectMap_range_index
   have hbijective : Function.Bijective quotientMap := by
     constructor
     · simp_rw [← Quotient.eq''] at hrelation
-      refine Quotient.ind' fun x => ?_
-      refine Quotient.ind' fun y => ?_
+      refine Quotient.ind fun x => ?_
+      refine Quotient.ind fun y => ?_
       exact (hrelation x y).mpr
-    · refine Quotient.ind' fun z => ?_
+    · refine Quotient.ind fun z => ?_
       refine ⟨Quotient.mk'' z.left, ?_⟩
       apply Quotient.sound'
       rw [QuotientGroup.leftRel_apply]

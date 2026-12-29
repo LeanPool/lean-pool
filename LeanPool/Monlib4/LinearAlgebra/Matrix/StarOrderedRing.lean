@@ -168,7 +168,7 @@ theorem _root_.Matrix.posSemidef_iff_of_isHermitian {𝕜 n : Type _} [RCLike �
 theorem _root_.Matrix.posSemidef_iff_isHermitian_and_nonneg_spectrum {𝕜 n : Type _}
     [RCLike 𝕜] [Fintype n] [DecidableEq n] {x : Matrix n n 𝕜} :
     x.PosSemidef ↔ x.IsHermitian ∧ spectrum 𝕜 (Matrix.toLin' x) ⊆ {x : 𝕜 | 0 ≤ x} := by
-  rw [Matrix.spectrum_toLin']
+  rw [Matrix.toLin'_apply', Matrix.spectrum_mulVecLin]
   exact Matrix.posSemidef_iff_isHermitian_and_spectrum_nonneg
 
 theorem _root_.Matrix.posDef_iff_of_isHermitian {𝕜 n : Type _} [RCLike 𝕜] [Fintype n]
@@ -179,7 +179,7 @@ theorem _root_.Matrix.posDef_iff_of_isHermitian {𝕜 n : Type _} [RCLike 𝕜] 
 theorem _root_.Matrix.posDef_iff_isHermitian_and_pos_spectrum {𝕜 n : Type _} [RCLike 𝕜]
     [Fintype n] [DecidableEq n] {x : Matrix n n 𝕜} :
     x.PosDef ↔ x.IsHermitian ∧ spectrum 𝕜 (Matrix.toLin' x) ⊆ {x : 𝕜 | 0 < x} := by
-  rw [Matrix.spectrum_toLin']
+  rw [Matrix.toLin'_apply', Matrix.spectrum_mulVecLin]
   constructor
   · intro h
     refine ⟨h.1, ?_⟩

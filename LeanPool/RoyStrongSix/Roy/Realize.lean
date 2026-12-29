@@ -133,6 +133,7 @@ theorem realize (AS AT : Submodule F (Fin n → ℂ)) (hST : AS ≤ AT) (hT : AT
   have hψB : ∀ i, ψ (B i) = fun j => if i = Sum.inr (Sum.inl j) then 1 else 0 := by
     intro i; funext j
     rw [hψ, Basis.repr_self, Finsupp.single_apply]
+    simp only [eq_comm]
   -- `F`-points have `F`-coordinates
   have hcoord : ∀ x ∈ Fpts F (Fin n), ∃ f : Fin a ⊕ (Fin k ⊕ Fin m) → F,
       ∀ i, B.repr x i = algebraMap F ℂ (f i) := by

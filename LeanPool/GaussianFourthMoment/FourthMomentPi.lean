@@ -129,7 +129,8 @@ private lemma memLp_four_pi_gaussianReal_of_hasPolynomialGrowth {ι : Type*} [Fi
     integrable_pi_gaussianReal_of_hasPolynomialGrowth ((hg_cont.pow 2).pow 2) hg_poly.sq.sq
   have hfin := hint4.hasFiniteIntegral
   rw [hasFiniteIntegral_iff_eNorm] at hfin
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
     hg_cont.aestronglyMeasurable]
   convert hfin using 1
   refine lintegral_congr fun x ↦ ?_

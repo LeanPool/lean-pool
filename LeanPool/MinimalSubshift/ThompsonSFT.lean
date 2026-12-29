@@ -122,13 +122,13 @@ lemma mem_image_perm_iff {g : Equiv.Perm Cantor} {U : Set Cantor} {ξ : Cantor} 
     exact ⟨g⁻¹ ξ, h, perm_apply_inv_self g ξ⟩
 
 lemma mem_image_V_iff {g : ↥V} {U : Set Cantor} {ξ : Cantor} :
-    ξ ∈ g.1 '' U ↔ g⁻¹.1 ξ ∈ U :=
+    ξ ∈ g.val '' U ↔ g⁻¹.val ξ ∈ U :=
   mem_image_perm_iff
 
 lemma IsClopenCyl.image_V (g : ↥V) {U : Set Cantor} (hU : IsClopenCyl U) :
-    IsClopenCyl (g.1 '' U) := by
+    IsClopenCyl (g.val '' U) := by
   obtain ⟨NU, hNU⟩ := hU
-  obtain ⟨Ng, hNg⟩ := g⁻¹.2
+  obtain ⟨Ng, hNg⟩ := g⁻¹.property
   refine ⟨Ng + NU, fun ξ η h => ?_⟩
   rw [mem_image_V_iff, mem_image_V_iff]
   let u := takePrefix (Ng + NU) ξ
@@ -140,10 +140,10 @@ lemma IsClopenCyl.image_V (g : ↥V) {U : Set Cantor} (hU : IsClopenCyl U) :
   have hη_eq : η = prepend (u.take Ng) (prepend (u.drop Ng) (dropPrefixN (Ng + NU) η)) := by
     have hu_η : u = takePrefix (Ng + NU) η := h
     rw [← prepend_append, List.take_append_drop, hu_η, prepend_takePrefix_dropPrefixN]
-  have hgξ : g⁻¹.1 ξ = prepend (v ++ u.drop Ng) (dropPrefixN (Ng + NU) ξ) := by
+  have hgξ : g⁻¹.val ξ = prepend (v ++ u.drop Ng) (dropPrefixN (Ng + NU) ξ) := by
     conv_lhs => rw [hξ_eq]
     rw [hv, prepend_append]
-  have hgη : g⁻¹.1 η = prepend (v ++ u.drop Ng) (dropPrefixN (Ng + NU) η) := by
+  have hgη : g⁻¹.val η = prepend (v ++ u.drop Ng) (dropPrefixN (Ng + NU) η) := by
     conv_lhs => rw [hη_eq]
     rw [hv, prepend_append]
   apply hNU
@@ -162,9 +162,9 @@ lemma listElemInj_of_isCompleteCode {A : List (List Bool)} (hA : IsCompleteCode 
   intro i j hi hj hij
   let fi : Fin A.length := ⟨i, hi⟩
   let fj : Fin A.length := ⟨j, hj⟩
-  let ξ := prepend (A[fi.1]'fi.2) (fun _ => false)
-  have hmi : matchPrefix (A[fi.1]'fi.2) ξ ≠ none := by simp [ξ]
-  have hmj : matchPrefix (A[fj.1]'fj.2) ξ ≠ none := by
+  let ξ := prepend (A[fi.val]'fi.isLt) (fun _ => false)
+  have hmi : matchPrefix (A[fi.val]'fi.isLt) ξ ≠ none := by simp [ξ]
+  have hmj : matchPrefix (A[fj.val]'fj.isLt) ξ ≠ none := by
     change matchPrefix (A[j]'hj) ξ ≠ none
     rw [← hij]
     exact hmi
@@ -243,27 +243,27 @@ lemma isCompleteCode_of_elemInj_iff {A B : List (List Bool)} (hA : IsCompleteCod
     IsCompleteCode B := by
   intro ξ
   obtain ⟨iA, hiA, huniqA⟩ := hA ξ
-  have hmemB : (A[iA.1]'iA.2) ∈ B := (hmem _).mpr (List.getElem_mem iA.2)
+  have hmemB : (A[iA.val]'iA.isLt) ∈ B := (hmem _).mpr (List.getElem_mem iA.isLt)
   obtain ⟨k, hk_lt, hk_eq⟩ := List.getElem_of_mem hmemB
   refine ⟨⟨k, hk_lt⟩, ?_, ?_⟩
   · change matchPrefix (B[k]'hk_lt) ξ ≠ none
     rwa [hk_eq]
   · intro j hj
-    change matchPrefix (B[j.1]'j.2) ξ ≠ none at hj
+    change matchPrefix (B[j.val]'j.isLt) ξ ≠ none at hj
     obtain ⟨i₁, hi₁_lt, hi₁_eq⟩ :=
-      List.getElem_of_mem ((hmem (B[j.1]'j.2)).mp (List.getElem_mem j.2))
+      List.getElem_of_mem ((hmem (B[j.val]'j.isLt)).mp (List.getElem_mem j.isLt))
     have hj' : matchPrefix (A[i₁]'hi₁_lt) ξ ≠ none := by rwa [hi₁_eq]
     have hi₁_A : (⟨i₁, hi₁_lt⟩ : Fin A.length) = iA := huniqA ⟨i₁, hi₁_lt⟩ hj'
-    have hi₁_val : i₁ = iA.1 := congrArg Fin.val hi₁_A
-    have hB_eq : B[j.1]'j.2 = B[k]'hk_lt := by
+    have hi₁_val : i₁ = iA.val := congrArg Fin.val hi₁_A
+    have hB_eq : B[j.val]'j.isLt = B[k]'hk_lt := by
       rw [← hi₁_eq, hk_eq]
-      exact getElem_congr_idx A hi₁_val hi₁_lt iA.2
-    exact Fin.ext (hBinj j.1 k j.2 hk_lt hB_eq)
+      exact getElem_congr_idx A hi₁_val hi₁_lt iA.isLt
+    exact Fin.ext (hBinj j.val k j.isLt hk_lt hB_eq)
 
 /-- `V` acts transitively on proper nonempty clopen sets (Le, Lemma 2(1)). -/
 theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
     (hne : U.Nonempty) (hproper : U ≠ Set.univ) :
-    ∃ g : ↥V, g.1 '' cyl [false] = U := by
+    ∃ g : ↥V, g.val '' cyl [false] = U := by
   obtain ⟨N, hN⟩ := hU
   classical
   let T := (fullTree N).leaves
@@ -283,20 +283,20 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
     obtain ⟨ξ, hξ⟩ := hne
     obtain ⟨i, hi, _⟩ := hT_code ξ
     obtain ⟨η, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-    have hmem : (T[i.1]'i.2) ∈ L₁ :=
-      List.mem_filter.mpr ⟨List.getElem_mem i.2, (hinU_iff _ (List.getElem_mem i.2) η).mp hξ⟩
+    have hmem : (T[i.val]'i.isLt) ∈ L₁ :=
+      List.mem_filter.mpr ⟨List.getElem_mem i.isLt, (hinU_iff _ (List.getElem_mem i.isLt) η).mp hξ⟩
     exact List.length_pos_of_mem hmem
   have hL₂_pos : 1 ≤ L₂.length := by
     have hcompl_ne : Uᶜ.Nonempty := Set.nonempty_compl.mpr hproper
     obtain ⟨ξ, hξ⟩ := hcompl_ne
     obtain ⟨i, hi, _⟩ := hT_code ξ
     obtain ⟨η, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-    have hfalse : inU (T[i.1]'i.2) = false := by
-      cases hb : inU (T[i.1]'i.2)
+    have hfalse : inU (T[i.val]'i.isLt) = false := by
+      cases hb : inU (T[i.val]'i.isLt)
       · rfl
-      · exact False.elim (hξ ((hinU_iff _ (List.getElem_mem i.2) η).mpr hb))
-    have hmem : (T[i.1]'i.2) ∈ L₂ :=
-      List.mem_filter.mpr ⟨List.getElem_mem i.2, by simp [hfalse]⟩
+      · exact False.elim (hξ ((hinU_iff _ (List.getElem_mem i.isLt) η).mpr hb))
+    have hmem : (T[i.val]'i.isLt) ∈ L₂ :=
+      List.mem_filter.mpr ⟨List.getElem_mem i.isLt, by simp [hfalse]⟩
     exact List.length_pos_of_mem hmem
   let B := L₁ ++ L₂
   have hB_inj : ListElemInj B := by
@@ -318,7 +318,7 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
   have hdom_len : domTree.leaves.length = B.length := by
     simp [domTree, BinTree.leaves, B, hrc₁, hrc₂]
   have hex_g : ∃ g : ↥V, ∀ (k : ℕ) (hk : k < domTree.leaves.length) (η : Cantor),
-      g.1 (prepend (domTree.leaves[k]'hk) η) = prepend (B[k]'(hdom_len ▸ hk)) η :=
+      g.val (prepend (domTree.leaves[k]'hk) η) = prepend (B[k]'(hdom_len ▸ hk)) η :=
     ⟨mkV domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len,
      mkV_prepend domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len⟩
   obtain ⟨g, hg⟩ := hex_g
@@ -328,30 +328,30 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
   · rintro ⟨ξ, ⟨η, rfl⟩, rfl⟩
     obtain ⟨j, hj, _⟩ := isCompleteCode_leaves rc₁ η
     obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hj
-    have hj_lt_L₁ : j.1 < L₁.length := hrc₁ ▸ j.2
-    have hj_dom : j.1 < domTree.leaves.length := by
+    have hj_lt_L₁ : j.val < L₁.length := hrc₁ ▸ j.isLt
+    have hj_dom : j.val < domTree.leaves.length := by
       simp [domTree, BinTree.leaves, hrc₁]; omega
-    have hdom_idx : domTree.leaves[j.1]'hj_dom = false :: (rc₁.leaves[j.1]'j.2) :=
-      BinTree.getElem_leaves_node_left rc₁ rc₂ j.2 hj_dom
-    have hB_idx : B[j.1]'(hdom_len ▸ hj_dom) = L₁[j.1]'hj_lt_L₁ :=
+    have hdom_idx : domTree.leaves[j.val]'hj_dom = false :: (rc₁.leaves[j.val]'j.isLt) :=
+      BinTree.getElem_leaves_node_left rc₁ rc₂ j.isLt hj_dom
+    have hB_idx : B[j.val]'(hdom_len ▸ hj_dom) = L₁[j.val]'hj_lt_L₁ :=
       List.getElem_append_left hj_lt_L₁
-    have hpre : prepend [false] η = prepend (domTree.leaves[j.1]'hj_dom) θ := by
+    have hpre : prepend [false] η = prepend (domTree.leaves[j.val]'hj_dom) θ := by
       rw [hdom_idx, ← hθ]; rfl
-    rw [hpre, hg j.1 hj_dom θ, hB_idx]
+    rw [hpre, hg j.val hj_dom θ, hB_idx]
     obtain ⟨hmem_T, hin⟩ := List.mem_filter.mp (List.getElem_mem hj_lt_L₁)
     exact (hinU_iff _ hmem_T θ).mpr hin
   · intro hζ
     obtain ⟨i, hi, _⟩ := hT_code ζ
     obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-    have hin : inU (T[i.1]'i.2) = true := (hinU_iff _ (List.getElem_mem i.2) θ).mp hζ
-    have hmem_L₁ : (T[i.1]'i.2) ∈ L₁ := List.mem_filter.mpr ⟨List.getElem_mem i.2, hin⟩
+    have hin : inU (T[i.val]'i.isLt) = true := (hinU_iff _ (List.getElem_mem i.isLt) θ).mp hζ
+    have hmem_L₁ : (T[i.val]'i.isLt) ∈ L₁ := List.mem_filter.mpr ⟨List.getElem_mem i.isLt, hin⟩
     obtain ⟨k, hk_lt, hk_eq⟩ := List.getElem_of_mem hmem_L₁
     have hk_rc : k < rc₁.leaves.length := hrc₁.symm ▸ hk_lt
     have hk_dom : k < domTree.leaves.length := by
       simp [domTree, BinTree.leaves, hrc₁]; omega
     have hdom_idx : domTree.leaves[k]'hk_dom = false :: (rc₁.leaves[k]'hk_rc) :=
       BinTree.getElem_leaves_node_left rc₁ rc₂ hk_rc hk_dom
-    have hB_idx : B[k]'(hdom_len ▸ hk_dom) = T[i.1]'i.2 := by
+    have hB_idx : B[k]'(hdom_len ▸ hk_dom) = T[i.val]'i.isLt := by
       rw [List.getElem_append_left hk_lt, hk_eq]
     refine ⟨prepend (domTree.leaves[k]'hk_dom) θ, ?_, ?_⟩
     · rw [hdom_idx]
@@ -364,23 +364,24 @@ private theorem image_cyl_eq_of_filter {T : List (List Bool)} (hT : IsCompleteCo
     (g : ↥V) (wordPrefix : List Bool) (tree : BinTree)
     (hlen : tree.leaves.length = (T.filter keep).length)
     (hmap : ∀ (i : ℕ) (hi : i < tree.leaves.length) (η : Cantor),
-      g.1 (prepend wordPrefix (prepend (tree.leaves[i]'hi) η)) =
+      g.val (prepend wordPrefix (prepend (tree.leaves[i]'hi) η)) =
         prepend ((T.filter keep)[i]'(hlen ▸ hi)) η) :
-    g.1 '' cyl wordPrefix = U := by
+    g.val '' cyl wordPrefix = U := by
   ext ζ
   constructor
   · rintro ⟨_, ⟨η, rfl⟩, rfl⟩
     obtain ⟨i, hi, _⟩ := isCompleteCode_leaves tree η
     obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hi
     rw [← hθ, hmap]
-    have hi_filter : i.1 < (T.filter keep).length := hlen ▸ i.2
+    have hi_filter : i.val < (T.filter keep).length := hlen ▸ i.isLt
     obtain ⟨hw, hkw⟩ := List.mem_filter.mp (List.getElem_mem hi_filter)
     exact (hkeep _ hw θ).mpr hkw
   · intro hζ
     obtain ⟨i, hi, _⟩ := hT ζ
     obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-    have hmem : (T[i.1]'i.2) ∈ T.filter keep := by
-      exact List.mem_filter.mpr ⟨List.getElem_mem i.2, (hkeep _ (List.getElem_mem i.2) θ).mp hζ⟩
+    have hmem : (T[i.val]'i.isLt) ∈ T.filter keep := by
+      exact List.mem_filter.mpr ⟨List.getElem_mem i.isLt,
+          (hkeep _ (List.getElem_mem i.isLt) θ).mp hζ⟩
     obtain ⟨j, hj, hji⟩ := List.getElem_of_mem hmem
     have hj_tree : j < tree.leaves.length := hlen.symm ▸ hj
     refine ⟨prepend wordPrefix (prepend (tree.leaves[j]'hj_tree) θ), ⟨_, rfl⟩, ?_⟩
@@ -391,7 +392,7 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     (h₁ : IsClopenCyl U₁) (h₂ : IsClopenCyl U₂)
     (hne₁ : U₁.Nonempty) (hne₂ : U₂.Nonempty)
     (hdisj : Disjoint U₁ U₂) (hproper : U₁ ∪ U₂ ≠ Set.univ) :
-    ∃ g : ↥V, g.1 '' cyl [false, false] = U₁ ∧ g.1 '' cyl [false, true] = U₂ := by
+    ∃ g : ↥V, g.val '' cyl [false, false] = U₁ ∧ g.val '' cyl [false, true] = U₂ := by
   obtain ⟨N₁, hN₁⟩ := h₁
   obtain ⟨N₂, hN₂⟩ := h₂
   let N := max N₁ N₂
@@ -429,27 +430,29 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     obtain ⟨i, hi, _⟩ := hT_code ξ
     obtain ⟨η, rfl⟩ := matchPrefix_ne_none_iff.mp hi
     exact List.length_pos_of_mem
-      (List.mem_filter.mpr ⟨List.getElem_mem i.2, (hin1_iff _ (List.getElem_mem i.2) η).mp hξ⟩)
+      (List.mem_filter.mpr ⟨List.getElem_mem i.isLt,
+          (hin1_iff _ (List.getElem_mem i.isLt) η).mp hξ⟩)
   have hL₂_pos : 1 ≤ L₂.length := by
     obtain ⟨ξ, hξ⟩ := hne₂
     obtain ⟨i, hi, _⟩ := hT_code ξ
     obtain ⟨η, rfl⟩ := matchPrefix_ne_none_iff.mp hi
     exact List.length_pos_of_mem
-      (List.mem_filter.mpr ⟨List.getElem_mem i.2, (hin2_iff _ (List.getElem_mem i.2) η).mp hξ⟩)
+      (List.mem_filter.mpr ⟨List.getElem_mem i.isLt,
+          (hin2_iff _ (List.getElem_mem i.isLt) η).mp hξ⟩)
   have hL₃_pos : 1 ≤ L₃.length := by
     obtain ⟨ξ, hξ⟩ := Set.nonempty_compl.mpr hproper
     obtain ⟨i, hi, _⟩ := hT_code ξ
     obtain ⟨η, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-    have hf1 : in1 (T[i.1]'i.2) = false := by
-      cases hb : in1 (T[i.1]'i.2)
+    have hf1 : in1 (T[i.val]'i.isLt) = false := by
+      cases hb : in1 (T[i.val]'i.isLt)
       · rfl
-      · exfalso; exact hξ (Or.inl ((hin1_iff _ (List.getElem_mem i.2) η).mpr hb))
-    have hf2 : in2 (T[i.1]'i.2) = false := by
-      cases hb : in2 (T[i.1]'i.2)
+      · exfalso; exact hξ (Or.inl ((hin1_iff _ (List.getElem_mem i.isLt) η).mpr hb))
+    have hf2 : in2 (T[i.val]'i.isLt) = false := by
+      cases hb : in2 (T[i.val]'i.isLt)
       · rfl
-      · exfalso; exact hξ (Or.inr ((hin2_iff _ (List.getElem_mem i.2) η).mpr hb))
+      · exfalso; exact hξ (Or.inr ((hin2_iff _ (List.getElem_mem i.isLt) η).mpr hb))
     exact List.length_pos_of_mem
-      (List.mem_filter.mpr ⟨List.getElem_mem i.2, by simp [hf1, hf2]⟩)
+      (List.mem_filter.mpr ⟨List.getElem_mem i.isLt, by simp [hf1, hf2]⟩)
   let B := (L₁ ++ L₂) ++ L₃
   have hL12_inj : ListElemInj (L₁ ++ L₂) := by
     apply listElemInj_append (listElemInj_filter hT_inj _) (listElemInj_filter hT_inj _)
@@ -484,7 +487,7 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     rw [hdomTree_len]
     simp only [B, List.length_append]
   have hex_g : ∃ g : ↥V, ∀ (k : ℕ) (hk : k < domTree.leaves.length) (η : Cantor),
-      g.1 (prepend (domTree.leaves[k]'hk) η) = prepend (B[k]'(hdom_len ▸ hk)) η :=
+      g.val (prepend (domTree.leaves[k]'hk) η) = prepend (B[k]'(hdom_len ▸ hk)) η :=
     ⟨mkV domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len,
      mkV_prepend domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len⟩
   obtain ⟨g, hg⟩ := hex_g
@@ -501,7 +504,7 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     have hB_idx : B[j]'(hdom_len ▸ hj_dom) = L₁[j]'hj_lt_L₁ := by
       change ((L₁ ++ L₂) ++ L₃)[j]'(hdom_len ▸ hj_dom) = _
       rw [List.getElem_append_left hj_L12, List.getElem_append_left hj_lt_L₁]
-    change g.1 (prepend (false :: false :: (rc₁.leaves[j]'hj)) θ) = _
+    change g.val (prepend (false :: false :: (rc₁.leaves[j]'hj)) θ) = _
     rw [← hdom_idx, hg j hj_dom θ, hB_idx]
   · intro j hj θ
     have hj_lt_L₂ : j < L₂.length := hrc₂ ▸ hj
@@ -521,7 +524,7 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
       change ((L₁ ++ L₂) ++ L₃)[L₁.length + j]'(hdom_len ▸ hj_dom) = _
       rw [List.getElem_append_left hj_L12, List.getElem_append_right (Nat.le_add_right _ _)]
       exact getElem_congr_idx L₂ (Nat.add_sub_cancel_left _ _) _ hj_lt_L₂
-    change g.1 (prepend (false :: true :: (rc₂.leaves[j]'hj)) θ) = _
+    change g.val (prepend (false :: true :: (rc₂.leaves[j]'hj)) θ) = _
     rw [← hdom_idx, hg (L₁.length + j) hj_dom θ, hB_idx]
 
 /-! ### Part 3: `thompsonSubshift = Set.range Φ` Is a Non-Trivial `V`-SFT (Le, Proposition 3) -/
@@ -529,16 +532,16 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
 lemma mem_sft_valid_iff {G A : Type*} [Group G] (F : Finset G) (Valid : (F → A) → Prop)
     (x : G → A) :
     (∀ (g : G) (p : F → A), ¬ Valid p → shiftLeft g x ∉ cylinder F p) ↔
-      ∀ g : G, Valid (fun f : F => x (g * f.1)) := by
+      ∀ g : G, Valid (fun f : F => x (g * f.val)) := by
   constructor
   · intro hx g
     by_contra hnv
-    refine hx g⁻¹ (fun f : F => x (g * f.1)) hnv ?_
+    refine hx g⁻¹ (fun f : F => x (g * f.val)) hnv ?_
     intro f
     simp [shiftLeft]
   · intro hv g p hnp hcyl
     apply hnp
-    have hp_eq : p = fun f : F => x (g⁻¹ * f.1) := by
+    have hp_eq : p = fun f : F => x (g⁻¹ * f.val) := by
       funext f
       exact (hcyl f).symm
     rw [hp_eq]
@@ -546,7 +549,7 @@ lemma mem_sft_valid_iff {G A : Type*} [Group G] (F : Finset G) (Valid : (F → A
 
 /-- The orbit coding by whether a point lies in the translate of the left cylinder. -/
 def Φ (ξ : Cantor) : ↥V → Bool :=
-  fun g => !((g⁻¹.1 ξ) 0)
+  fun g => !((g⁻¹.val ξ) 0)
 
 lemma Φ_injective : Function.Injective Φ := by
   intro ξ₁ ξ₂ heq
@@ -563,19 +566,19 @@ lemma Φ_injective : Function.Injective Φ := by
     have : ξ₂ ∈ U := huniv ▸ Set.mem_univ ξ₂
     exact hn this.symm
   obtain ⟨g, hg⟩ := exists_V_image_cyl_false (isClopenCyl_coordEq n (ξ₁ n)) hU_ne hU_pr
-  have hξ₁_in : ξ₁ ∈ g.1 '' cyl [false] := hg ▸ rfl
-  have hξ₂_out : ξ₂ ∉ g.1 '' cyl [false] := by
+  have hξ₁_in : ξ₁ ∈ g.val '' cyl [false] := hg ▸ rfl
+  have hξ₂_out : ξ₂ ∉ g.val '' cyl [false] := by
     rw [hg]; intro h2; exact hn h2.symm
-  have hb₁ : (g⁻¹.1 ξ₁) 0 = false := by
+  have hb₁ : (g⁻¹.val ξ₁) 0 = false := by
     obtain ⟨η, hη⟩ := mem_image_V_iff.mp hξ₁_in
     rw [← hη]; rfl
-  have hb₂ : (g⁻¹.1 ξ₂) 0 = true := by
-    cases hb : (g⁻¹.1 ξ₂) 0
+  have hb₂ : (g⁻¹.val ξ₂) 0 = true := by
+    cases hb : (g⁻¹.val ξ₂) 0
     · exfalso
       apply hξ₂_out
       rw [mem_image_V_iff]
-      refine ⟨btail (g⁻¹.1 ξ₂), ?_⟩
-      change bcons false (btail (g⁻¹.1 ξ₂)) = g⁻¹.1 ξ₂
+      refine ⟨btail (g⁻¹.val ξ₂), ?_⟩
+      change bcons false (btail (g⁻¹.val ξ₂)) = g⁻¹.val ξ₂
       rw [← hb, bcons_head_tail]
     · rfl
   have hval := congrFun heq g
@@ -615,7 +618,7 @@ noncomputable def thompsonSubshift : Set (↥V → Bool) :=
   {x | ∀ (g : ↥V) (p : thompsonWindow → Bool), p ∈ thompsonForbidden →
       shiftLeft g x ∉ cylinder thompsonWindow p}
 
-lemma tau_inv_bit0 (η : Cantor) : (τ⁻¹.1 η) 0 = !(η 0) := by
+lemma tau_inv_bit0 (η : Cantor) : (τ⁻¹.val η) 0 = !(η 0) := by
   rw [← bcons_head_tail η]
   cases η 0 <;> rfl
 

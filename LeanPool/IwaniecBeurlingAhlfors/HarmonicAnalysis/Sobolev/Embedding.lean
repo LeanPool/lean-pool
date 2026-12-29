@@ -101,7 +101,7 @@ theorem MemLpLoc.memLp_smulRight_of_tsupport_subset {Ω : Set E} {f : E → F} {
   rw [← heq, memLp_indicator_iff_restrict
     (isClosed_tsupport η).measurableSet.nullMeasurableSet]
   refine hfK.of_le_mul (c := C) ?_ (ae_of_all _ fun x => ?_)
-  · exact (ContinuousLinearMap.smulRightL ℝ E F).continuous₂.comp_aestronglyMeasurable₂
+  · exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F).continuous₂.comp_aestronglyMeasurable₂
       hDη.aestronglyMeasurable hfK.aestronglyMeasurable
   · rw [ContinuousLinearMap.norm_smulRight_apply]
     exact mul_le_mul_of_nonneg_right (hC x) (norm_nonneg _)

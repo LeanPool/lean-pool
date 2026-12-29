@@ -764,7 +764,7 @@ private theorem isLocalizingSequence_hittingAfter {X : ℝ≥0 → Ω → ℝ}
     have h2 : (n : ℝ) ≤ k := by exact_mod_cast hk
     linarith
   mono := ae_of_all _ fun ω i j hij =>
-    hittingAfter_apply_anti X 0 ω (Ici_subset_Ici.2 (by exact_mod_cast hij))
+    Function.hittingAfter_set_antitone (X · ω) 0 (Ici_subset_Ici.2 (by exact_mod_cast hij))
 
 /-- Stopped at its first passage at `K ≥ 0`, the compensator is at most `K`: it has no jumps. -/
 private theorem stoppedProcess_measureProcess_intensityMeasure_le [SFinite ν]

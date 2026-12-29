@@ -386,9 +386,9 @@ lemma continuous_rankOneSA :
     Continuous fun u : EuclideanSpace 𝕜 (Fin k) => rankOneSA (𝕜 := 𝕜) u := by
   change Continuous fun u : EuclideanSpace 𝕜 (Fin k) => (innerSL 𝕜 u).smulRight u
   have h : Continuous fun u : EuclideanSpace 𝕜 (Fin k) =>
-      ContinuousLinearMap.smulRightL 𝕜 (EuclideanSpace 𝕜 (Fin k))
+      ContinuousLinearMap.smulRightL 𝕜 𝕜 𝕜 (EuclideanSpace 𝕜 (Fin k))
         (EuclideanSpace 𝕜 (Fin k)) (innerSL 𝕜 u) :=
-    (ContinuousLinearMap.smulRightL 𝕜 (EuclideanSpace 𝕜 (Fin k))
+    (ContinuousLinearMap.smulRightL 𝕜 𝕜 𝕜 (EuclideanSpace 𝕜 (Fin k))
       (EuclideanSpace 𝕜 (Fin k))).continuous.comp (innerSL 𝕜).continuous
   simpa using h.clm_apply continuous_id
 

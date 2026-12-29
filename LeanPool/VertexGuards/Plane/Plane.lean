@@ -176,7 +176,7 @@ them. -/
 theorem LC.const {α : Type*} {f : Pt → α} {O : Set Pt} (h : LC f O) (hO : IsPreconnected O)
     (hne : O.Nonempty) : ∃ a, ∀ z ∈ O, ∀ᶠ y in Gm z, f y = a := by
   choose g hg using h
-  let G : O → α := fun z => g z.1 z.2
+  let G : O → α := fun z => g z.val z.property
   have h1 : IsLocallyConstant G := by
     rw [IsLocallyConstant.iff_eventually_eq]
     rintro ⟨z, hz⟩

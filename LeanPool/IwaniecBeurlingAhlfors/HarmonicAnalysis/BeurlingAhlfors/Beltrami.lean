@@ -310,7 +310,7 @@ theorem memLpLoc_of_beltrami {Ω : Set ℂ} (hΩ : IsOpen Ω) {k p : ℝ} (hk : 
   set hh : ℂ → ℂ := fun z => f z * c z
   have hDη : Continuous (fderiv ℝ η) := hη1'.continuous_fderiv one_ne_zero
   have hDη1 : Continuous fun z => (fderiv ℝ η z).smulRight (1 : ℂ) :=
-    ((ContinuousLinearMap.smulRightL ℝ ℂ ℂ).continuous.comp hDη).clm_apply continuous_const
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ).continuous.comp hDη).clm_apply continuous_const
   obtain ⟨Cη, hCη⟩ := hDη.bounded_above_of_compact_support (hηc.fderiv (𝕜 := ℝ))
   have hcm : AEStronglyMeasurable c volume :=
     ((continuous_dzbarPart.comp hDη1).aestronglyMeasurable).sub

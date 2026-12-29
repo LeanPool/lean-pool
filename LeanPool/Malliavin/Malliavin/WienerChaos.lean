@@ -93,7 +93,7 @@ universe u₁ u₂ u₃
 recall ProbabilityTheory.IsPreBrownianReal.hasLaw_sub {Ω : Type u₁}
     {mΩ : MeasurableSpace Ω} {B : NNReal → Ω → ℝ} {P : Measure Ω}
     (hB : IsPreBrownianReal B P) (s t : NNReal) :
-    HasLaw (B s - B t) (gaussianReal 0 (nndist (s : ℝ) (t : ℝ))) P
+    HasLaw (B s - B t) (gaussianReal 0 (nnDist (s : ℝ) (t : ℝ))) P
 
 recall ProbabilityTheory.HasGaussianLaw.memLp_two {Ω : Type u₁} {E : Type u₂}
     {mΩ : MeasurableSpace Ω} {P : Measure Ω} [NormedAddCommGroup E]
@@ -273,7 +273,7 @@ private def brownianEvalL2 (hB : IsPreBrownianReal B P) (t : ℝ≥0) : RandomL2
   (hB.isGaussianProcess.hasGaussianLaw_eval t).memLp_two.toLp (B t)
 
 private theorem brownianEvalL2_dist_sq (hB : IsPreBrownianReal B P) (s t : ℝ≥0) :
-    ‖brownianEvalL2 hB s - brownianEvalL2 hB t‖ ^ 2 = nndist (s : ℝ) (t : ℝ) := by
+    ‖brownianEvalL2 hB s - brownianEvalL2 hB t‖ ^ 2 = nnDist (s : ℝ) (t : ℝ) := by
   let _ : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
   have hs := (hB.isGaussianProcess.hasGaussianLaw_eval s).memLp_two
   have ht := (hB.isGaussianProcess.hasGaussianLaw_eval t).memLp_two
@@ -301,18 +301,18 @@ private theorem brownianEvalL2_dist_sq (hB : IsPreBrownianReal B P) (s t : ℝ�
     ∫ ω, (B s ω - B t ω) * (B s ω - B t ω) ∂P =
         cov[B s - B t, B s - B t; P] := hcov.symm
     _ = Var[B s - B t; P] := covariance_self hst.aemeasurable
-    _ = Var[id; gaussianReal 0 (nndist (s : ℝ) (t : ℝ))] :=
+    _ = Var[id; gaussianReal 0 (nnDist (s : ℝ) (t : ℝ))] :=
       (hB.hasLaw_sub s t).variance_eq
-    _ = nndist (s : ℝ) (t : ℝ) := variance_id_gaussianReal
+    _ = nnDist (s : ℝ) (t : ℝ) := variance_id_gaussianReal
 
 private theorem brownianEvalL2_dist (hB : IsPreBrownianReal B P) (s t : ℝ≥0) :
     ‖brownianEvalL2 hB s - brownianEvalL2 hB t‖ =
-      Real.sqrt (nndist (s : ℝ) (t : ℝ) : ℝ) := by
-  have hsqrt : (Real.sqrt (nndist (s : ℝ) (t : ℝ) : ℝ)) ^ 2 =
-      (nndist (s : ℝ) (t : ℝ) : ℝ) := Real.sq_sqrt (by positivity)
+      Real.sqrt (nnDist (s : ℝ) (t : ℝ) : ℝ) := by
+  have hsqrt : (Real.sqrt (nnDist (s : ℝ) (t : ℝ) : ℝ)) ^ 2 =
+      (nnDist (s : ℝ) (t : ℝ) : ℝ) := Real.sq_sqrt (by positivity)
   nlinarith [brownianEvalL2_dist_sq hB s t,
     norm_nonneg (brownianEvalL2 hB s - brownianEvalL2 hB t),
-    Real.sqrt_nonneg (nndist (s : ℝ) (t : ℝ) : ℝ)]
+    Real.sqrt_nonneg (nnDist (s : ℝ) (t : ℝ) : ℝ)]
 
 private theorem brownianEvalL2_tendsto (hB : IsPreBrownianReal B P)
     {ι : Type*} {l : Filter ι} {u : ι → ℝ≥0} {t : ℝ≥0}
@@ -321,8 +321,8 @@ private theorem brownianEvalL2_tendsto (hB : IsPreBrownianReal B P)
   rw [tendsto_iff_norm_sub_tendsto_zero]
   simp_rw [brownianEvalL2_dist]
   have hd : Filter.Tendsto
-      (fun i ↦ (nndist ((u i : ℝ≥0) : ℝ) (t : ℝ) : ℝ)) l (𝓝 0) := by
-    have hc : Continuous fun s : ℝ≥0 ↦ (nndist (s : ℝ) (t : ℝ) : ℝ) := by fun_prop
+      (fun i ↦ (nnDist ((u i : ℝ≥0) : ℝ) (t : ℝ) : ℝ)) l (𝓝 0) := by
+    have hc : Continuous fun s : ℝ≥0 ↦ (nnDist (s : ℝ) (t : ℝ) : ℝ) := by fun_prop
     convert (hc.tendsto t).comp hu using 1 <;> simp [Function.comp_def]
   convert (Real.continuous_sqrt.tendsto 0).comp hd using 1 <;>
     simp [Function.comp_def]

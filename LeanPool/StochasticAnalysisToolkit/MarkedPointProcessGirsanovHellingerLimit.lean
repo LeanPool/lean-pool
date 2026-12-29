@@ -1102,7 +1102,8 @@ theorem HasRandomMeasureIntensity.tendsto_compensatedIntegral_girsanovCoreLog
 /-- A random variable in `[0, ∞]` with finite mean has its real part in `L¹`. -/
 private theorem memLp_one_toReal {F : Ω → ℝ≥0∞} (hF : AEMeasurable F P)
     (hFi : ∫⁻ ω, F ω ∂P ≠ ∞) : MemLp (fun ω => (F ω).toReal) 1 P := by
-  rw [MemLp, eLpNorm_one_eq_lintegral_eNorm hF.ennreal_toReal.aestronglyMeasurable]
+  rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero,
+    eLpNorm_one_eq_lintegral_eNorm hF.ennreal_toReal.aestronglyMeasurable]
   refine lt_of_le_of_lt (lintegral_mono fun ω => ?_) (lt_top_iff_ne_top.2 hFi)
   rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg ENNReal.toReal_nonneg]
   exact ENNReal.ofReal_toReal_le

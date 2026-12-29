@@ -46,7 +46,7 @@ private theorem signRight_eq_sign_derivative_of_simple_root {p : ℝ[X]} {a : �
   rw [rootMultiplicity_eq_zero hd] at hm
   have hpos := (rootMultiplicity_pos (show p ≠ 0 from fun h => hd (by simp [h]))).mpr ha
   have hone : p.rootMultiplicity a = 1 := by omega
-  simp [derivSignRight_def, hone]
+  rw [derivSignRight_def, hone, Function.iterate_one]
 
 private theorem signVariationsRight_sturmSeq_eq_at {p : ℝ[X]} (hp : Squarefree p) (a : ℝ) :
     signVariationsRight (sturmSeq p p.derivative) a =

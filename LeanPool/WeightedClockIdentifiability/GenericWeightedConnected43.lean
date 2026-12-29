@@ -59,7 +59,7 @@ theorem effective_liftAssignment (src dst : E → Fin (n + 1))
 /-- Polynomial substitution by fixed source-state inverse weights. -/
 def dividePolynomial (src dst : E → Fin (n + 1)) (W : Fin (n + 1) → ℝ)
     (P : MvPolynomial (E × Bool) ℝ) : MvPolynomial (E × Bool) ℝ :=
-  MvPolynomial.bind₁
+  MvPolynomial.aeval
     (fun p => MvPolynomial.C ((coordinateWeight src dst W p)⁻¹) * MvPolynomial.X p) P
 
 omit [Fintype E] [DecidableEq E] in
@@ -68,10 +68,10 @@ theorem eval_dividePolynomial (src dst : E → Fin (n + 1))
     MvPolynomial.eval x (dividePolynomial src dst W P) =
       MvPolynomial.eval (effectiveAssignment src dst W x) P := by
   change MvPolynomial.eval₂Hom (RingHom.id ℝ) x
-    (MvPolynomial.bind₁ (fun p => MvPolynomial.C ((coordinateWeight src dst W p)⁻¹) *
+    (MvPolynomial.aeval (fun p => MvPolynomial.C ((coordinateWeight src dst W p)⁻¹) *
       MvPolynomial.X p) P) =
     MvPolynomial.eval₂Hom (RingHom.id ℝ) (effectiveAssignment src dst W x) P
-  rw [MvPolynomial.eval₂Hom_bind₁]
+  rw [MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C]
   have he : (fun p : E × Bool => MvPolynomial.eval₂Hom (RingHom.id ℝ) x
       (MvPolynomial.C ((coordinateWeight src dst W p)⁻¹) * MvPolynomial.X p)) =
       effectiveAssignment src dst W x := by

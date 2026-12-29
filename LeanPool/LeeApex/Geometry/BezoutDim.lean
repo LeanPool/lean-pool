@@ -69,7 +69,7 @@ theorem coordinate_jump {p q : Ideal (MvPolynomial σ K)}
   have hex : ∃ i, Transcendental (Algebra.adjoin K (Set.range x)) (Ideal.Quotient.mk p (X i)) := by
     by_contra! hall
     apply hf
-    exact algebraic_of_coordinates _ (fun i ↦ not_not.mp (hall i)) f
+    exact algebraic_of_coordinates _ hall f
   obtain ⟨i, hi⟩ := hex
   let d (o : Option (Fin u)) := o.elim i c
   have hd : AlgebraicIndependent K (fun o ↦ Ideal.Quotient.mk p (X (d o))) := by
@@ -139,11 +139,11 @@ private def freezeAt (p : σ → K) (S : Finset σ) :
 
 open scoped Classical in
 private instance freezeAt_ker_isPrime (p : σ → K) (S : Finset σ) :
-    (RingHom.ker (freezeAt p S)).IsPrime := RingHom.ker_isPrime _
+    (RingHom.ker (freezeAt p S).toRingHom).IsPrime := RingHom.ker_isPrime _
 
 open scoped Classical in
 private theorem freezeAt_ker_mono (p : σ → K) {S T : Finset σ} (h : S ⊆ T) :
-    RingHom.ker (freezeAt p S) ≤ RingHom.ker (freezeAt p T) := by
+    RingHom.ker (freezeAt p S).toRingHom ≤ RingHom.ker (freezeAt p T).toRingHom := by
   have hcomp : (freezeAt p T).comp (freezeAt p S) = freezeAt p T := by
     apply MvPolynomial.algHom_ext
     intro i
@@ -151,23 +151,25 @@ private theorem freezeAt_ker_mono (p : σ → K) {S T : Finset σ} (h : S ⊆ T)
     · simp [freezeAt, hi, h hi]
     · simp [freezeAt, hi]
   intro f hf
-  rw [RingHom.mem_ker] at hf ⊢
-  rw [← hcomp, AlgHom.comp_apply, hf, map_zero]
+  have hzero : freezeAt p S f = 0 := RingHom.mem_ker.mp hf
+  refine RingHom.mem_ker.mpr (show freezeAt p T f = 0 from ?_)
+  rw [← hcomp, AlgHom.comp_apply, hzero, map_zero]
 
 open scoped Classical in
 private theorem freezeAt_ker_lt_insert (p : σ → K) {S : Finset σ} {i : σ} (hi : i ∉ S) :
-    RingHom.ker (freezeAt p S) < RingHom.ker (freezeAt p (insert i S)) := by
+    RingHom.ker (freezeAt p S).toRingHom < RingHom.ker (freezeAt p (insert i S)).toRingHom := by
   refine lt_of_le_not_ge (freezeAt_ker_mono p (Finset.subset_insert i S)) ?_
   intro h
-  have hfixed : X i - C (p i) ∈ RingHom.ker (freezeAt p (insert i S)) := by
-    simp [RingHom.mem_ker, freezeAt]
-  have hfree := RingHom.mem_ker.mp (h hfixed)
+  have hfixed : X i - C (p i) ∈ RingHom.ker (freezeAt p (insert i S)).toRingHom := by
+    exact RingHom.mem_ker.mpr (show freezeAt p (insert i S) (X i - C (p i)) = 0 by
+      simp [freezeAt])
+  have hfree : freezeAt p S (X i - C (p i)) = 0 := RingHom.mem_ker.mp (h hfixed)
   have hcontra := congrArg (eval fun j => p j + 1) hfree
   simp [freezeAt, hi] at hcontra
 
 open scoped Classical in
 private theorem card_le_height_freezeAt (p : σ → K) (S : Finset σ) :
-    (S.card : ℕ∞) ≤ (RingHom.ker (freezeAt p S)).height := by
+    (S.card : ℕ∞) ≤ (RingHom.ker (freezeAt p S).toRingHom).height := by
   induction S using Finset.induction_on with
   | empty => simp
   | @insert i S hi ih =>
@@ -186,8 +188,8 @@ theorem card_le_height_pointIdeal [Fintype σ] (p : σ → K) :
     intro i
     simp [freezeAt]
   intro f hf
-  rw [RingHom.mem_ker] at hf
-  rw [mem_pointIdeal, ← aeval_eq_eval, ← hcomp, AlgHom.comp_apply, hf, map_zero]
+  have hzero : freezeAt p Finset.univ f = 0 := RingHom.mem_ker.mp hf
+  rw [mem_pointIdeal, ← aeval_eq_eval, ← hcomp, AlgHom.comp_apply, hzero, map_zero]
 
 end Thresholds
 end

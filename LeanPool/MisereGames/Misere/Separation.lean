@@ -238,7 +238,7 @@ lemma rightSeparating_of_leftSeparating_of_rightSeparatorCandidate_mem
     · intro h_end
       have hy_end : IsEndLike .right y := (IsEndLike.add_iff.mp h_end).right
       rw [ofSets_isEndLike_iff, isEnd_def, rightMoves_ofSets] at hy_end
-      exact Set.singleton_ne_empty x hy_end
+      exact (Set.singleton_nonempty x).ne_empty hy_end
     · intro k hk
       rw [moves_add] at hk
       cases hk with
@@ -282,7 +282,7 @@ lemma leftSeparating_of_rightSeparating_of_leftSeparatorCandidate_mem
     · intro h_end
       have hy_end : IsEndLike .left y := (IsEndLike.add_iff.mp h_end).right
       rw [ofSets_isEndLike_iff, isEnd_def, leftMoves_ofSets] at hy_end
-      exact Set.singleton_ne_empty x hy_end
+      exact (Set.singleton_nonempty x).ne_empty hy_end
     · intro k hk
       rw [moves_add] at hk
       cases hk with
