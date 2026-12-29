@@ -39,11 +39,11 @@ abbrev InteriorProgradeEllipticAction :=
 nonzero orientation derivative. -/
 def classicalPoincareSet : Set InteriorProgradeEllipticAction :=
   {action | ∃ p q : ℕ, 0 < p ∧ 0 < q ∧
-    action.1 0 = resonantFirstAction p q ∧
+    action.val 0 = resonantFirstAction p q ∧
     ∃ orientation,
       deriv
         (resonantDisturbingAverage p q
-          (eccentricityFromActions action.1)) orientation ≠ 0}
+          (eccentricityFromActions action.val)) orientation ≠ 0}
 
 /-- The exact classical celestial-mechanics input used by the density argument. -/
 def HasDenseClassicalPoincareSet : Prop :=
@@ -72,7 +72,7 @@ abbrev AdmissibleResonantEccentricity (p q : ℕ) :=
 def nondegenerateResonantEccentricities (p q : ℕ) :
     Set (AdmissibleResonantEccentricity p q) :=
   {eccentricity | ∃ orientation,
-    deriv (resonantDisturbingAverage p q eccentricity.1) orientation ≠ 0}
+    deriv (resonantDisturbingAverage p q eccentricity.val) orientation ≠ 0}
 
 /-- A one-dimensional sufficient form of the classical perturbing-function calculation: at
 every rational resonance, nondegenerate eccentricities are dense in their admissible interval.
@@ -195,14 +195,14 @@ theorem isConnected_admissibleResonantEccentricitySet
 /-- The Kepler frequency varies continuously on the full interior action subtype. -/
 theorem continuous_interiorDelaunayFrequency :
     Continuous (fun action : InteriorProgradeEllipticAction ↦
-      delaunayFrequency (action.1 0)) := by
+      delaunayFrequency (action.val 0)) := by
   rw [continuous_iff_continuousAt]
   intro action
   have hcoordinate : ContinuousAt
-      (fun candidate : InteriorProgradeEllipticAction ↦ candidate.1 0) action :=
+      (fun candidate : InteriorProgradeEllipticAction ↦ candidate.val 0) action :=
     (continuous_apply 0).continuousAt.comp continuousAt_subtypeVal
-  have hfirstAction : action.1 0 ≠ 0 :=
-    (action.2.1.1.trans action.2.1.2).ne'
+  have hfirstAction : action.val 0 ≠ 0 :=
+    (action.property.1.1.trans action.property.1.2).ne'
   unfold delaunayFrequency
   rw [continuousAt_pi]
   intro coordinate
@@ -217,11 +217,11 @@ theorem IsJointlyAnalytic.continuous_interiorLeadingActionDifferential
     {δ : ℝ} {F : ℝ → PhaseSpace → ℝ} (hδ : 0 < δ)
     (hanalytic : IsJointlyAnalytic δ F) :
     Continuous (fun action : InteriorProgradeEllipticAction ↦
-      leadingActionDifferential F action.1) := by
+      leadingActionDifferential F action.val) := by
   rw [continuous_iff_continuousAt]
   intro action
   exact (IsJointlyAnalytic.continuousAt_leadingActionDifferential
-    hδ hanalytic action.2.1 action.2.2).comp continuousAt_subtypeVal
+    hδ hanalytic action.property.1 action.property.2).comp continuousAt_subtypeVal
 
 /-- Every member of the classical Poincaré set forces the leading differential and Kepler
 frequency to have zero wedge. -/
@@ -231,30 +231,30 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_of_mem_poi
     (hfirstIntegral : IsFirstIntegralFamily δ F)
     (action : InteriorProgradeEllipticAction)
     (haction : action ∈ classicalPoincareSet) :
-    wedge (delaunayFrequency (action.1 0))
-      (leadingActionDifferential F action.1) = 0 := by
+    wedge (delaunayFrequency (action.val 0))
+      (leadingActionDifferential F action.val) = 0 := by
   rcases haction with ⟨p, q, hp, hq, hfirst, orientation, haverage⟩
-  let eccentricity := eccentricityFromActions action.1
+  let eccentricity := eccentricityFromActions action.val
   have heccentricity : 0 < eccentricity :=
-    eccentricityFromActions_pos action.2.1
+    eccentricityFromActions_pos action.property.1
   have heccentricityOne : eccentricity < 1 :=
-    eccentricityFromActions_lt_one action.2.1
+    eccentricityFromActions_lt_one action.property.1
   have hapoapsis :
       resonantFirstAction p q ^ 2 * (1 + eccentricity) < 1 := by
     rw [← hfirst]
-    exact action.2.2
+    exact action.property.2
   have horthogonal :=
     IsFirstIntegralFamily.resonantLeadingDifferential_orthogonal
       hδ hanalytic hfirstIntegral hp hq heccentricity heccentricityOne
       hapoapsis haverage
   have hrecover :
-      ![action.1 0,
-        angularActionFromEccentricity (action.1 0) eccentricity] = action.1 :=
-    actions_from_eccentricityFromActions action.2.1
+      ![action.val 0,
+        angularActionFromEccentricity (action.val 0) eccentricity] = action.val :=
+    actions_from_eccentricityFromActions action.property.1
   have hresonantAction :
       ![resonantFirstAction p q,
         angularActionFromEccentricity (resonantFirstAction p q) eccentricity] =
-        action.1 := by
+        action.val := by
     rw [← hfirst]
     exact hrecover
   rw [hfirst]
@@ -270,8 +270,8 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_of_densePo
     (hfirstIntegral : IsFirstIntegralFamily δ F)
     (hdense : HasDenseClassicalPoincareSet)
     (action : InteriorProgradeEllipticAction) :
-    wedge (delaunayFrequency (action.1 0))
-      (leadingActionDifferential F action.1) = 0 := by
+    wedge (delaunayFrequency (action.val 0))
+      (leadingActionDifferential F action.val) = 0 := by
   exact wedge_eq_zero_of_dense_resonances hdense
     continuous_interiorDelaunayFrequency
     (IsJointlyAnalytic.continuous_interiorLeadingActionDifferential hδ hanalytic)
@@ -298,7 +298,7 @@ theorem hasDenseClassicalPoincareSet_of_nondegeneracy
     ⟨⟨action 0, haction.1.1.trans haction.1.2⟩, haction.2⟩
   let curve : InteriorPositiveAction eccentricity → ActionSpace :=
     fun firstAction ↦
-      fixedEccentricityAction eccentricity firstAction.1.1
+      fixedEccentricityAction eccentricity firstAction.val.val
   have hcurve : Continuous curve := by
     unfold curve fixedEccentricityAction angularActionFromEccentricity
     fun_prop
@@ -313,28 +313,28 @@ theorem hasDenseClassicalPoincareSet_of_nondegeneracy
     rcases hresonant with ⟨p, q, hp, hq, hfirst⟩
     have hcurveAction : curve resonant ∈ InteriorProgradeEllipticActions := by
       have hprograde : curve resonant ∈ ProgradeEllipticActions := by
-        exact ⟨angularActionFromEccentricity_pos resonant.1.2
+        exact ⟨angularActionFromEccentricity_pos resonant.val.property
             heccentricity heccentricityOne,
-          angularActionFromEccentricity_lt_firstAction resonant.1.2
+          angularActionFromEccentricity_lt_firstAction resonant.val.property
             heccentricity⟩
       have heRecover : eccentricityFromActions (curve resonant) = eccentricity := by
         exact eccentricityFromActions_angularActionFromEccentricity
-          resonant.1.2 heccentricity.le heccentricityOne
+          resonant.val.property heccentricity.le heccentricityOne
       refine ⟨hprograde, ?_⟩
-      change resonant.1.1 ^ 2 *
+      change resonant.val.val ^ 2 *
         (1 + eccentricityFromActions (curve resonant)) < 1
       rw [heRecover]
-      exact resonant.2
+      exact resonant.property
     let certifiedAction : InteriorProgradeEllipticAction :=
       ⟨curve resonant, hcurveAction⟩
     have heRecover :
-        eccentricityFromActions certifiedAction.1 = eccentricity := by
+        eccentricityFromActions certifiedAction.val = eccentricity := by
       exact eccentricityFromActions_angularActionFromEccentricity
-        resonant.1.2 heccentricity.le heccentricityOne
+        resonant.val.property heccentricity.le heccentricityOne
     have hapoapsis :
         resonantFirstAction p q ^ 2 * (1 + eccentricity) < 1 := by
       rw [← hfirst]
-      exact resonant.2
+      exact resonant.property
     have hderivative := hnondegenerate heccentricity heccentricityOne
       hp hq hapoapsis
     refine ⟨certifiedAction, ?_, rfl⟩
@@ -363,7 +363,7 @@ theorem hasDenseClassicalPoincareSet_of_dense_resonant_eccentricities
   let source : InteriorPositiveAction eccentricity :=
     ⟨⟨action 0, haction.1.1.trans haction.1.2⟩, haction.2⟩
   let actionCurve : InteriorPositiveAction eccentricity → ActionSpace :=
-    fun firstAction ↦ fixedEccentricityAction eccentricity firstAction.1.1
+    fun firstAction ↦ fixedEccentricityAction eccentricity firstAction.val.val
   have hactionCurve : Continuous actionCurve := by
     unfold actionCurve fixedEccentricityAction angularActionFromEccentricity
     fun_prop
@@ -379,12 +379,12 @@ theorem hasDenseClassicalPoincareSet_of_dense_resonant_eccentricities
     have hapoapsis :
         resonantFirstAction p q ^ 2 * (1 + eccentricity) < 1 := by
       rw [← hfirst]
-      exact resonant.2
+      exact resonant.property
     let sourceEccentricity : AdmissibleResonantEccentricity p q :=
       ⟨eccentricity, heccentricity, heccentricityOne, hapoapsis⟩
     let eccentricityCurve : AdmissibleResonantEccentricity p q → ActionSpace :=
       fun candidate ↦ fixedEccentricityAction
-        candidate.1 (resonantFirstAction p q)
+        candidate.val (resonantFirstAction p q)
     have heccentricityCurve : Continuous eccentricityCurve := by
       unfold eccentricityCurve fixedEccentricityAction
         angularActionFromEccentricity
@@ -400,20 +400,20 @@ theorem hasDenseClassicalPoincareSet_of_dense_resonant_eccentricities
       have hprograde : eccentricityCurve candidate ∈
           ProgradeEllipticActions := by
         exact ⟨angularActionFromEccentricity_pos
-            (resonantFirstAction_pos hp hq) candidate.2.1 candidate.2.2.1,
+            (resonantFirstAction_pos hp hq) candidate.property.1 candidate.property.2.1,
           angularActionFromEccentricity_lt_firstAction
-            (resonantFirstAction_pos hp hq) candidate.2.1⟩
+            (resonantFirstAction_pos hp hq) candidate.property.1⟩
       have heRecover : eccentricityFromActions (eccentricityCurve candidate) =
-          candidate.1 := by
+          candidate.val := by
         exact eccentricityFromActions_angularActionFromEccentricity
-          (resonantFirstAction_pos hp hq) candidate.2.1.le candidate.2.2.1
+          (resonantFirstAction_pos hp hq) candidate.property.1.le candidate.property.2.1
       have hinside : eccentricityCurve candidate ∈
           InteriorProgradeEllipticActions := by
         refine ⟨hprograde, ?_⟩
         change resonantFirstAction p q ^ 2 *
           (1 + eccentricityFromActions (eccentricityCurve candidate)) < 1
         rw [heRecover]
-        exact candidate.2.2.2
+        exact candidate.property.2.2
       let poincareAction : InteriorProgradeEllipticAction :=
         ⟨eccentricityCurve candidate, hinside⟩
       refine ⟨poincareAction, ?_, rfl⟩
@@ -445,7 +445,7 @@ theorem hasDenseNondegenerateResonantEccentricities_of_analytic_separation
   swap
   · apply dense_iff_closure_eq.mpr
     ext eccentricity
-    exact hnonempty.elim ⟨eccentricity.1, eccentricity.2⟩
+    exact hnonempty.elim ⟨eccentricity.val, eccentricity.property⟩
   rcases hseparation p q hp hq hnonempty with
     ⟨phaseA, phaseB, hanalytic, witness, hwitness, hvalues⟩
   let difference : ℝ → ℝ := fun eccentricity ↦
@@ -453,7 +453,7 @@ theorem hasDenseNondegenerateResonantEccentricities_of_analytic_separation
       resonantDisturbingAverage p q eccentricity phaseB
   have hdense : Dense
       {eccentricity : AdmissibleResonantEccentricity p q |
-        difference eccentricity.1 ≠ 0} := by
+        difference eccentricity.val ≠ 0} := by
     apply dense_nonzero_of_analyticOnNhd
       (isOpen_admissibleResonantEccentricitySet p q)
       (isConnected_admissibleResonantEccentricitySet ⟨witness, hwitness⟩)
@@ -464,7 +464,7 @@ theorem hasDenseNondegenerateResonantEccentricities_of_analytic_separation
   apply hdense.mono
   intro eccentricity heccentricity
   apply exists_deriv_resonantDisturbingAverage_ne_zero_of_values_ne
-    hp hq eccentricity.2.1.le eccentricity.2.2.1 eccentricity.2.2.2
+    hp hq eccentricity.property.1.le eccentricity.property.2.1 eccentricity.property.2.2
   exact sub_ne_zero.mp heccentricity
 
 /-- The analytic nonidentity statement at each rational resonance supplies the full dense
@@ -487,7 +487,7 @@ theorem hasDenseNondegenerateResonantEccentricities_of_nondegeneracy
     exact Set.mem_univ eccentricity) isClosed_univ)
   intro eccentricity _
   apply subset_closure
-  exact hnondegenerate eccentricity.2.1 eccentricity.2.2.1 hp hq
-    eccentricity.2.2.2
+  exact hnondegenerate eccentricity.property.1 eccentricity.property.2.1 hp hq
+    eccentricity.property.2.2
 
 end LeanPool.PoincareThreeBody
