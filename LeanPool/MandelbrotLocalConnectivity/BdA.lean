@@ -100,7 +100,8 @@ lemma bump (hX : IsPreconnected X) (hc : IsCompact X) {x : ℂ} (hx : x ∈ X)
       fun s : { s : Set Z // IsClopen s ∧ (⟨x, hxZ⟩ : Z) ∈ s } => (s : Set Z))
       (fun a b =>
         ⟨⟨a.val ∩ b.val, a.property.1.inter b.property.1, a.property.2, b.property.2⟩,
-          inter_subset_left, inter_subset_right⟩)
+            inter_subset_left,
+          inter_subset_right⟩)
       (fun s => s.property.1.isClosed.isCompact) (fun s => s.property.1.isClosed)
       (hS.mem_nhdsSet.2 hsub)
         -- it is clopen in `X`

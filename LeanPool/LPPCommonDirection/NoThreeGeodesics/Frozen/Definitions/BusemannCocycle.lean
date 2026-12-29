@@ -40,11 +40,11 @@ def busemannCocycle
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {g : DifferentiableShape}
     (P : DirectionIndexedBusemannProcess μ g)
     (ω : {ω : WeightEnvironment // ω ∈ P.event})
-    (ξ : Direction) (plusBranch : Bool) : RecoveringCocycle ω.1 := by
-  have h := P.cocycles_on_event ω.1 ω.2 ξ
+    (ξ : Direction) (plusBranch : Bool) : RecoveringCocycle ω.val := by
+  have h := P.cocycles_on_event ω.val ω.property ξ
   exact if plusBranch then
-    ⟨B⁺[P, ξ] ω.1, h.2.2.1, h.2.2.2⟩
+    ⟨B⁺[P, ξ] ω.val, h.2.2.1, h.2.2.2⟩
   else
-    ⟨B⁻[P, ξ] ω.1, h.1, h.2.1⟩
+    ⟨B⁻[P, ξ] ω.val, h.1, h.2.1⟩
 
 end LPP.NoThreeGeodesics

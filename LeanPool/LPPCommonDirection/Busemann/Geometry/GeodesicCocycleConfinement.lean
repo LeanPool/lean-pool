@@ -110,8 +110,8 @@ theorem exists_dense_barriers_outside_entire_face_interval
     (left right : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
       SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).val.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).val.1)
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hEndpoints : ∀ ξ : InteriorDirection,
       left ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
       right ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧

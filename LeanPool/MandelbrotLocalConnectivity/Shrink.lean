@@ -7,7 +7,6 @@ Authors: Kaarel Kurik
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Complex.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.PolarCoord

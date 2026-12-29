@@ -85,8 +85,8 @@ theorem exists_native_exact_countable_seed
         let U : ProcessSample →
             (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
           fun s a => match a with
-            | .inl x => s.1 x.1
-            | .inr (j, x, i) => s.2 j x.1 i
+            | .inl x => s.1 x.val
+            | .inr (j, x, i) => s.2 j x.val i
         IndepFun U (pastVariables I) (P : Measure ProcessSample) := by
   classical
   let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>

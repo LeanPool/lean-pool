@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Topology.ExtendFrom
 public import LeanPool.MandelbrotLocalConnectivity.HypJB
 public import LeanPool.MandelbrotLocalConnectivity.ArmWire
 public import LeanPool.MandelbrotLocalConnectivity.CenterShort

@@ -7,7 +7,6 @@ Authors: Kaarel Kurik
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic

@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import LeanPool.MandelbrotLocalConnectivity.Center
 
 /-! # Radial gain at the center, [Jas26b, Lemmas 6.7 and 6.8]

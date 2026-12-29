@@ -54,7 +54,7 @@ theorem support_tilt_strict_axis_gaps_of_absolute_moment
   have hsigma : 0 < sigma := Real.sqrt_pos.mpr hvariance
   obtain ⟨ξ, hξ⟩ := h.property
   have hmajorant :=
-    ((supportsAt_iff_through_origin_majorant_and_contact g ξ h.1 hhom).mp hξ).1
+    ((supportsAt_iff_through_origin_majorant_and_contact g ξ h.val hhom).mp hξ).1
   have haxes := expected_rate_shape_axes_and_symmetry_of_absolute_moment μ hmoment g hg
   -- Restrict the actual global majorant to each boundary profile.
   have hfirstBound : ∀ a : ℝ≥0, g (1, a) ≤ (-h.val.1) + (-h.val.2) * (a : ℝ) := by

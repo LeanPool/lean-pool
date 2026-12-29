@@ -80,7 +80,7 @@ theorem supported_longitudinal_means_tendsto_axes
     apply coefficient_tendsto_of_contact
       (fun n => ((ξs n).val.1 : ℝ)) (fun n => ((ξs n).val.2 : ℝ))
       (fun n => -(hs n).val.1) (fun n => -(hs n).val.2) (fun n => g (ξs n).val) m
-      (fun n => by exact_mod_cast (ξs n).property.1) (fun n => (ξs n).val.2.2)
+      (fun n => by exact_mod_cast (ξs n).property.1) (fun n => (ξs n).val.2.val_nonneg)
       (fun n => (hData n).1) (fun n => (hData n).2.1) (fun n => (hData n).2.2)
     · exact NNReal.tendsto_coe.mpr hξ.fst_nhds
     · exact NNReal.tendsto_coe.mpr hξ.snd_nhds
@@ -89,7 +89,7 @@ theorem supported_longitudinal_means_tendsto_axes
     apply coefficient_tendsto_of_contact
       (fun n => ((ξs n).val.2 : ℝ)) (fun n => ((ξs n).val.1 : ℝ))
       (fun n => -(hs n).val.2) (fun n => -(hs n).val.1) (fun n => g (ξs n).val) m
-      (fun n => by exact_mod_cast (ξs n).property.2.1) (fun n => (ξs n).val.1.2)
+      (fun n => by exact_mod_cast (ξs n).property.2.1) (fun n => (ξs n).val.1.val_nonneg)
       (fun n => (hData n).2.1) (fun n => (hData n).1)
       (fun n => by rw [(hData n).2.2, add_comm])
     · exact NNReal.tendsto_coe.mpr hξ.snd_nhds
@@ -139,7 +139,7 @@ theorem exists_ordered_boundary_contacts
   have hNLimit : Tendsto (fun n => (ξN n).val) atTop (𝓝 ((0, 1) : Quadrant)) :=
     hBLimit.prodMk_nhds hALimit
   obtain ⟨_, hhom, hconc⟩ := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
-  have hContact (ξ : InteriorDirection) : ∃ h : SupportTilt g, SupportsAt g ξ h.1 := by
+  have hContact (ξ : InteriorDirection) : ∃ h : SupportTilt g, SupportsAt g ξ h.val := by
     obtain ⟨h, hh⟩ := (exists_unique_left_extreme_tilt g hconc hhom ξ).exists
     exact ⟨h, hh.1⟩
   choose hE hhE using fun n => hContact (ξE n)

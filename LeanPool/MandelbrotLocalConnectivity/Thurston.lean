@@ -2642,8 +2642,8 @@ theorem lemma_7_1 {p : ℕ} (hp : 3 ≤ p) {a a' : ℂ} (ha : a ∈ Xp p) (h0 : 
     (h : constClass ha' h0' ∈ connectedComponent (constClass ha h0)) : a' = a := by
   obtain ⟨g⟩ := (mem_component_iff _ _).1 h
   have := lemma_7_1_path hp (c := fun s => (g s).val.1) (by fun_prop) (fun s => (g s).property.1)
-    (Γ := fun x => (g x.1).val.2 x.2) (by fun_prop) (fun s => (g s).property.2.1)
-    (fun s => (g s).property.2.2.1)
+    (Γ := fun x => (g x.1).val.2 x.2) (by fun_prop) (fun s => (g s).property.2.1) (fun s =>
+        (g s).property.2.2.1)
     (fun x i h1 hi => (g x.1).property.2.2.2 x.2 i h1 hi) (fun t => by simp only [g.source]; rfl)
     (fun t => by simp only [g.target]; rfl)
   simp only [g.source, g.target] at this

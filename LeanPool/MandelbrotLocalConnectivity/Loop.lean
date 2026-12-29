@@ -7,7 +7,6 @@ Authors: Kaarel Kurik
 module
 
 public import Mathlib.Analysis.Analytic.Uniqueness
-
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting

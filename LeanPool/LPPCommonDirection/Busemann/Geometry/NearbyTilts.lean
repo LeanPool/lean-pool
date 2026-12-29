@@ -158,10 +158,10 @@ theorem exists_nearby_support_tilts_of_absolute_moment
   obtain ⟨ξ, hξ⟩ := h.property
   obtain ⟨hupper, hcontact⟩ :=
     (supportsAt_iff_through_origin_majorant_and_contact g ξ h.val hhom).mp hξ
-  have hξsum := ξ.2.2.2
-  have hξ₁ : 0 < (ξ.1.1 : ℝ) := by exact_mod_cast ξ.2.1
-  have hξ₂ : 0 < (ξ.1.2 : ℝ) := by exact_mod_cast ξ.2.2.1
-  have hξ₁lt : (ξ.1.1 : ℝ) < 1 := by linarith only [hξsum, hξ₂]
+  have hξsum := ξ.property.2.2
+  have hξ₁ : 0 < (ξ.val.1 : ℝ) := by exact_mod_cast ξ.property.1
+  have hξ₂ : 0 < (ξ.val.2 : ℝ) := by exact_mod_cast ξ.property.2.1
+  have hξ₁lt : (ξ.val.1 : ℝ) < 1 := by linarith only [hξsum, hξ₂]
   let δ := min ε (min (-h.val.1 - g (1, 0)) (-h.val.2 - g (0, 1))) / 2
   have hmargin₁ : 0 < -h.val.1 - g (1, 0) := sub_pos.mpr hgap₁
   have hmargin₂ : 0 < -h.val.2 - g (0, 1) := sub_pos.mpr hgap₂
@@ -177,8 +177,8 @@ theorem exists_nearby_support_tilts_of_absolute_moment
     have hle := (min_le_right ε (min (-h.val.1 - g (1, 0)) (-h.val.2 - g (0, 1)))).trans
       (min_le_right _ _)
     dsimp only [δ]; linarith only [hle, hgap₂]
-  have hδξpos : 0 < δ * (ξ.1.1 : ℝ) := mul_pos hδ hξ₁
-  have hδξlt : δ * (ξ.1.1 : ℝ) < δ := by
+  have hδξpos : 0 < δ * (ξ.val.1 : ℝ) := mul_pos hδ hξ₁
+  have hδξlt : δ * (ξ.val.1 : ℝ) < δ := by
     simpa only [mul_one] using mul_lt_mul_of_pos_left hξ₁lt hδ
   -- New interior contacts are chosen for the two genuinely perturbed profiles.
   obtain ⟨η, hη⟩ := exists_interior_tilted_maximizer g hcont (h.val.1 - δ, h.val.2) ξ
@@ -187,29 +187,29 @@ theorem exists_nearby_support_tilts_of_absolute_moment
   obtain ⟨ζ, hζ⟩ := exists_interior_tilted_maximizer g hcont (h.val.1 + δ, h.val.2) ξ
     (by dsimp; nlinarith only [hcontact, hδgap₁, hδξpos])
     (by dsimp; nlinarith only [hcontact, hgap₂, hδξpos])
-  let mMinus := g η.1 + (h.val.1 - δ) * (η.1.1 : ℝ) + h.val.2 * (η.1.2 : ℝ)
-  let mPlus := g ζ.1 + (h.val.1 + δ) * (ζ.1.1 : ℝ) + h.val.2 * (ζ.1.2 : ℝ)
+  let mMinus := g η.val + (h.val.1 - δ) * (η.val.1 : ℝ) + h.val.2 * (η.val.2 : ℝ)
+  let mPlus := g ζ.val + (h.val.1 + δ) * (ζ.val.1 : ℝ) + h.val.2 * (ζ.val.2 : ℝ)
   have hmMinusLower : -δ < mMinus := by
-    have hcompare := hη ξ.1 hξsum
+    have hcompare := hη ξ.val hξsum
     dsimp only [Prod.fst, Prod.snd] at hcompare
-    change g ξ.1 + (h.val.1 - δ) * (ξ.1.1 : ℝ) + h.val.2 * (ξ.1.2 : ℝ) ≤ mMinus at hcompare
+    change g ξ.val + (h.val.1 - δ) * (ξ.val.1 : ℝ) + h.val.2 * (ξ.val.2 : ℝ) ≤ mMinus at hcompare
     nlinarith only [hcompare, hcontact, hδξlt]
   have hmMinusUpper : mMinus < 0 := by
-    have hη₁ : 0 < (η.1.1 : ℝ) := by exact_mod_cast η.2.1
-    have hu := hupper η.1
+    have hη₁ : 0 < (η.val.1 : ℝ) := by exact_mod_cast η.property.1
+    have hu := hupper η.val
     dsimp only [mMinus]
     nlinarith only [hu, hδ, hη₁]
   have hmPlusLower : 0 < mPlus := by
-    have hcompare := hζ ξ.1 hξsum
+    have hcompare := hζ ξ.val hξsum
     dsimp only [Prod.fst, Prod.snd] at hcompare
-    change g ξ.1 + (h.val.1 + δ) * (ξ.1.1 : ℝ) + h.val.2 * (ξ.1.2 : ℝ) ≤ mPlus at hcompare
+    change g ξ.val + (h.val.1 + δ) * (ξ.val.1 : ℝ) + h.val.2 * (ξ.val.2 : ℝ) ≤ mPlus at hcompare
     nlinarith only [hcompare, hcontact, hδξpos]
   have hmPlusUpper : mPlus < δ := by
-    have hζ₂ : 0 < (ζ.1.2 : ℝ) := by exact_mod_cast ζ.2.2.1
-    have hζsum := ζ.2.2.2
-    have hu := hupper ζ.1
-    have hζ₁lt : (ζ.1.1 : ℝ) < 1 := by linarith only [hζsum, hζ₂]
-    have hprod : δ * (ζ.1.1 : ℝ) < δ := by
+    have hζ₂ : 0 < (ζ.val.2 : ℝ) := by exact_mod_cast ζ.property.2.1
+    have hζsum := ζ.property.2.2
+    have hu := hupper ζ.val
+    have hζ₁lt : (ζ.val.1 : ℝ) < 1 := by linarith only [hζsum, hζ₂]
+    have hprod : δ * (ζ.val.1 : ℝ) < δ := by
       simpa only [mul_one] using mul_lt_mul_of_pos_left hζ₁lt hδ
     dsimp only [mPlus]
     nlinarith only [hu, hprod]

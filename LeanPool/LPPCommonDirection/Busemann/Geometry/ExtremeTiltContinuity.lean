@@ -51,9 +51,9 @@ private theorem supportsAt_of_tendsto
     SupportsAt g ξ p := by
   intro z
   let F : InteriorDirection × (ℝ × ℝ) → ℝ := fun w =>
-    (-w.2.1) * ((w.1.1.1 : ℝ) - (z.1 : ℝ)) +
-      (-w.2.2) * ((w.1.1.2 : ℝ) - (z.2 : ℝ))
-  let G : InteriorDirection × (ℝ × ℝ) → ℝ := fun w => g w.1.1 - g z
+    (-w.2.1) * ((w.1.val.1 : ℝ) - (z.1 : ℝ)) +
+      (-w.2.2) * ((w.1.val.2 : ℝ) - (z.2 : ℝ))
+  let G : InteriorDirection × (ℝ × ℝ) → ℝ := fun w => g w.1.val - g z
   have hF : Continuous F := by
     dsimp [F]
     fun_prop
@@ -83,7 +83,7 @@ private theorem support_tilt_tendsto_of_compact_unique_limit
       intro p hp hcluster
       obtain ⟨φ, hφ, hpφ⟩ := MapClusterPt.tendsto_subseq hcluster
       have hξφ : Tendsto (ξs ∘ φ) atTop (𝓝 ξ) := hξ.comp hφ.tendsto_atTop
-      have hsuppφ : ∀ n, SupportsAt g ((ξs ∘ φ) n) ((hs ∘ φ) n).1 :=
+      have hsuppφ : ∀ n, SupportsAt g ((ξs ∘ φ) n) ((hs ∘ φ) n).val :=
         fun n => hsupport (φ n)
       have hsupportP := supportsAt_of_tendsto g hgcont (ξs ∘ φ) (hs ∘ φ)
         ξ p hξφ hpφ hsuppφ
@@ -125,7 +125,7 @@ theorem extreme_left_tilt_tendsto_of_tendsto_from_left
   · obtain ⟨n₀, hn₀⟩ := hex
     let a : SupportTilt g := hL (ξs n₀)
     let b : SupportTilt g := hL ξ
-    have hcoord : Continuous (fun q : InteriorDirection => (q.1.1 : ℝ)) := by fun_prop
+    have hcoord : Continuous (fun q : InteriorDirection => (q.val.1 : ℝ)) := by fun_prop
     have hevent : ∀ᶠ n in atTop, ((ξs n₀).val.1 : ℝ) < ((ξs n).val.1 : ℝ) :=
       hlim.eventually ((isOpen_lt continuous_const hcoord).mem_nhds hn₀)
     have hupper (n : ℕ) : (hL (ξs n)).val.1 ≤ b.val.1 := by
@@ -187,7 +187,7 @@ theorem extreme_right_tilt_tendsto_of_tendsto_from_right
   · obtain ⟨n₀, hn₀⟩ := hex
     let a : SupportTilt g := hR ξ
     let b : SupportTilt g := hR (ξs n₀)
-    have hcoord : Continuous (fun q : InteriorDirection => (q.1.1 : ℝ)) := by fun_prop
+    have hcoord : Continuous (fun q : InteriorDirection => (q.val.1 : ℝ)) := by fun_prop
     have hevent : ∀ᶠ n in atTop, ((ξs n).val.1 : ℝ) < ((ξs n₀).val.1 : ℝ) :=
       hlim.eventually ((isOpen_lt hcoord continuous_const).mem_nhds hn₀)
     have hlower (n : ℕ) : a.val.1 ≤ (hR (ξs n)).val.1 := by

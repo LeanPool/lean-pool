@@ -35,9 +35,9 @@ theorem exists_unique_left_face_endpoint
     (ξ : InteriorDirection) :
     ∃! left : InteriorDirection,
       ∃ hMinus hPlus : SupportTilt g,
-        SupportsAt g ξ hMinus.1 ∧ SupportsAt g ξ hPlus.1 ∧
+        SupportsAt g ξ hMinus.val ∧ SupportsAt g ξ hPlus.val ∧
         (∀ k : SupportTilt g, SupportsAt g ξ k.val →
-          hMinus.1.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.1.1) ∧
+          hMinus.val.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.val.1) ∧
         left ∈ supportFacesUnion g hMinus hPlus ∧
         ∀ ζ ∈ supportFacesUnion g hMinus hPlus,
           (left.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) := by
