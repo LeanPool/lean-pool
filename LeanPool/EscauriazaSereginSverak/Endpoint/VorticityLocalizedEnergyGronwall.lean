@@ -41,7 +41,7 @@ theorem vl_gronwall {a τ K L : ℝ} (hat : a ≤ τ) (hL : 0 < L) {e d : ℝ �
   let eExt : ℝ → ℝ := fun s => e (projIcc a τ hat s)
   have heExtc : Continuous eExt :=
     he.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
-      (fun s => (projIcc a τ hat s).2)
+      (fun s => (projIcc a τ hat s).property)
   have heExteq : ∀ s ∈ Icc a τ, eExt s = e s := fun s hs => by
     simp only [eExt, projIcc_of_mem hat hs]
   let u : ℝ → ℝ := fun t => ∫ s in a..t, eExt s

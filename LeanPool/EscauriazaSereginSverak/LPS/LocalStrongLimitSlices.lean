@@ -51,14 +51,14 @@ theorem lps_curve_eq_of_continuous {a b : ℝ} (hab : a < b) {F : Vec3 × ℝ �
         fun x => F (x, t) := by
   classical
   let G : Icc a b → Lp ℝ 2 (volume : Measure Vec3) :=
-    fun t => (hFmem t.1 t.2).toLp _
+    fun t => (hFmem t.val t.property).toLp _
   have hGc : Continuous G := by
     refine continuous_iff_continuousAt.2 fun t => ?_
     refine tendsto_iff_dist_tendsto_zero.2 ?_
-    have hval : Tendsto (fun s : Icc a b => (s : ℝ)) (𝓝 t) (nhdsWithin t.1 (Icc a b)) :=
+    have hval : Tendsto (fun s : Icc a b => (s : ℝ)) (𝓝 t) (nhdsWithin t.val (Icc a b)) :=
       tendsto_nhdsWithin_iff.2 ⟨continuous_subtypeVal.tendsto t,
         Eventually.of_forall fun s => s.property⟩
-    have h1 := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp ((hFc t.1 t.2).comp hval)
+    have h1 := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp ((hFc t.val t.property).comp hval)
     rw [ENNReal.toReal_zero] at h1
     refine h1.congr fun s => ?_
     simp only [Function.comp_apply, G, dist_eq_norm]
