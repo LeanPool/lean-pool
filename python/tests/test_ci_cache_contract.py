@@ -639,6 +639,32 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
                     assert "github.ref == 'refs/heads/main'" in step["if"]
 
 
+def test_queue_groups_hand_their_projects_from_pull_request_to_main() -> None:
+    """A queue run reuses its PRs' files and results, and main those of the queue."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    steps = {step.get("name"): step for step in jobs["projects"]["steps"]}
+    names = list(steps)
+    queued = "github.event_name == 'merge_group'"
+    for name, before in (
+        ("Reuse successful queued PR builds", "Build the affected projects"),
+        ("Reuse successful queued PR validation", "Lint"),
+    ):
+        assert steps[name]["if"] == queued
+        assert names.index(name) < names.index(before)
+    # Its base and head must be the queue group's, or main cannot find the build.
+    package = steps["Package PR project build"]["env"]
+    assert "merge_group.base_sha" in package["BASE_SHA"]
+    assert "merge_group.head_sha" in package["HEAD_SHA"]
+    plan = {step.get("name"): step for step in jobs["plan"]["steps"]}["Plan the build"]
+    assert "lean_pool.main_status passed" in plan["run"]
+    assert 'MAIN_PASSED="$main_passed"' in plan["run"]
+    build = [step for step in jobs["build"]["steps"] if "--merged" in str(step)]
+    assert len(build) == 2
+    for step in build:
+        assert "github.event_name == 'push'" in step["if"]
+        assert "lean_pool.main_status last-passed" in step["run"]
+
+
 def test_extraction_caches_survive_failure_and_retry_keys_can_advance():
     """Failed batches save verified siblings; immutable retry keys can gain work."""
     for workflow, job in (

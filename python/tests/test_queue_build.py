@@ -1,6 +1,7 @@
 """Queue reuse never replaces checks or overwrites unrelated project passes."""
 
 import json
+import subprocess
 
 import pytest
 
@@ -91,22 +92,92 @@ def test_latest_queue_attempt_must_succeed(monkeypatch):
     assert ci_validation_artifacts.source_runs("owner/repo", "push", "head", True) == []
 
 
-@pytest.mark.parametrize("run,expected", [(None, False), (17, True)])
-def test_main_uses_only_a_successful_exact_queue_head(
-    tmp_path, monkeypatch, run, expected
+@pytest.fixture(name="merges")
+def fixture_merges(tmp_path, monkeypatch):
+    """Three merges on main: two of projects around one that touched only a README."""
+
+    def git(*arguments):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=t", "-c", "user.email=t", *arguments],
+            cwd=tmp_path,
+            text=True,
+        ).strip()
+
+    git("init", "--quiet")
+    commits = []
+    for path in ("start", "LeanPool/A/Main.lean", "README.md", "LeanPool/B/Main.lean"):
+        file = tmp_path / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(path)
+        git("add", ".")
+        git("commit", "--quiet", "--message", path)
+        commits.append(git("rev-parse", "HEAD"))
+    monkeypatch.chdir(tmp_path)
+    return commits
+
+
+def test_main_finds_the_queue_run_of_every_merge_since_its_last_run(
+    tmp_path, monkeypatch, merges
 ):
-    """A combined archive warms main once; absent evidence keeps normal recovery."""
-    calls = []
+    """A replaced run's merges are not lost, and one without a green run is left out."""
+    start, first, _, last = merges
+    asked = []
+
+    def successful(repository, commit):
+        asked.append(commit)
+        return {last: 17}.get(commit)
+
+    monkeypatch.setattr(ci_validation_artifacts, "successful_queue_run", successful)
+    assert queue_build.merged_runs(tmp_path, "owner/repo", start, last) == [
+        {"run": 17, "head": last, "base": f"{last}^1"}
+    ]
+    assert asked == [first, last]
+
+
+@pytest.mark.parametrize("broken,status", [([], 0), ([11], 0), ([11, 17], 1)])
+def test_main_restores_what_it_can_in_merge_order(monkeypatch, merges, broken, status):
+    """One unusable archive does not cost the others; with none, main falls back."""
+    start, first, _, last = merges
+    runs = {first: 11, last: 17}
     monkeypatch.setattr(
-        ci_validation_artifacts, "successful_queue_run", lambda repository, head: run
+        ci_validation_artifacts, "successful_queue_run", lambda _, head: runs.get(head)
+    )
+    restored = []
+
+    def restore(root, repository, run, head, *, changed_sources):
+        # A later merge may have edited the project again.
+        assert changed_sources
+        if run in broken:
+            raise ValueError("prior PR build artifact unavailable")
+        restored.append((run, head))
+
+    monkeypatch.setattr(queue_build.rebase_fastpath, "restore", restore)
+    monkeypatch.setattr(
+        "sys.argv", ["queue_build", "--merged", "--base", start, "--head", last]
+    )
+    assert queue_build.main() == status
+    assert restored == [(run, head) for head, run in runs.items() if run not in broken]
+
+
+def test_main_takes_each_projects_results_from_the_run_that_changed_it(
+    tmp_path, monkeypatch, merges
+):
+    """A run also carries older results of other projects, which must not win."""
+    start, first, _, last = merges
+    runs = {first: 11, last: 17}
+    receipts = {
+        11: {"lint:LeanPool.A": "new-A", "lint:LeanPool.B": "old-B"},
+        17: {"lint:LeanPool.A": "old-A", "lint:LeanPool.B": "new-B"},
+    }
+    monkeypatch.setattr(
+        ci_validation_artifacts, "successful_queue_run", lambda _, head: runs.get(head)
     )
     monkeypatch.setattr(
-        queue_build.rebase_fastpath, "restore", lambda *args: calls.append(args)
+        ci_validation_artifacts, "download_receipts", lambda _, run: receipts[run]
     )
-    assert (
-        queue_build.restore_merged_group(tmp_path, "owner/repo", "validated-head")
-        is expected
-    )
-    assert calls == (
-        [(tmp_path, "owner/repo", 17, "validated-head")] if expected else []
-    )
+    monkeypatch.setattr(queue_build, "checker_digest", lambda *_: "current")
+    arguments = ["--merged", "--receipts", "--base", start, "--head", last]
+    monkeypatch.setattr("sys.argv", ["queue_build", *arguments])
+    assert queue_build.main() == 0
+    saved = json.loads((tmp_path / ".lake/validation-cache/v1/passes.json").read_text())
+    assert saved["receipts"] == {"lint:LeanPool.A": "new-A", "lint:LeanPool.B": "new-B"}
