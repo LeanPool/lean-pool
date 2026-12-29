@@ -159,6 +159,7 @@ def test_missing_cache_uses_only_successful_main_runs(monkeypatch):
         {"id": 9, "head_branch": "feature", "conclusion": "success"},
         {"id": 10, "head_branch": "main", "conclusion": "failure"},
     ]
+    runs = [run | {"event": "push"} for run in runs]
     monkeypatch.setattr(artifacts, "github_json", lambda _: {"workflow_runs": runs})
     assert artifacts.source_runs("owner/repo", "pull_request", "head", False) == [
         (8, False),

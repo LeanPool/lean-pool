@@ -1,8 +1,9 @@
-"""Decide how the CI build is parallelized, from the change set alone.
+"""Decide how the CI build is parallelized, from the change and saved results.
 
 Emits a JSON plan on stdout for the `Lean Action CI` workflow:
 
-    {"mode": "skip" | "single" | "sharded",
+    {"mode": "skip" | "projects" | "single" | "sharded",
+     "projects": "ProjA ProjB",  (only for `projects`)
      "shard_count": <int>,
      "matrix": {"include": [{"shard": "00", "projects": "ProjA ProjB"}, ...]},
      "shard_seconds": [<predicted CPU seconds per shard>, ...],
@@ -11,19 +12,29 @@ Emits a JSON plan on stdout for the `Lean Action CI` workflow:
 `skip` handles a change that the Lean jobs never read: an exact README-only
 change, or a pull request or queue group that touches only documentation,
 other workflows and explicitly listed review tooling. Unknown paths count
-as inputs. `single` keeps the
-classic one-job pipeline — the fast path for a typical PR that adds or edits
-one project. `sharded` splits the build across
+as inputs. `projects` is for a pull request that touches only pool content: its
+job builds and checks the changed projects and all that import them, without
+the pool build, which takes longer to restore than most projects take to
+compile (`affected_projects`). Checks of the repository as a whole still read
+every source, and the merge queue still builds and checks the whole pool.
+`single` keeps the classic one-job pipeline, for other small changes. `sharded`
+splits the build across
 parallel jobs for the cases that take hours serially: a cold cache, a
-toolchain/manifest bump, a refactor touching many projects, or a change to
-the lint and quality checkers' own inputs. That last case replays the build
-from the warm cache, but every project must be linted and audited again
-(about 100 minutes in one job), which each shard does for its own projects.
+toolchain/manifest bump, a refactor touching many projects, or saved lint and
+quality results that the current checkers did not produce. That last case
+replays the build from the warm cache, but every project must be linted and
+audited again (about 100 minutes in one job), which each shard does for its own
+projects. It is read from the saved results themselves (`stale_validation`), so
+it holds for a run whose own change edits a checker, for one that follows such a
+change before main has validated it, and for one that finds no saved results. A
+pull request that edits the workflow also builds two projects in shards, because
+its queue group, planned from saved results, will not run those jobs.
 
 Everything is computed at run time from the repository tree and the diff,
 so there is no static shard assignment to maintain as the pool grows.
-Projects are the shard unit because pool projects never import each
-other. Shards are balanced by predicted build cost using greedy
+Projects are the shard unit because few pool projects import each other;
+a shard compiles again what its projects import from another shard.
+Shards are balanced by predicted build cost using greedy
 longest-processing-time assignment, deterministically (ties break on
 name). A project's cost is its measured CPU seconds from a cold build
 (`build-costs.json`, written by `measure-build-costs.py`); a project
@@ -46,6 +57,8 @@ Environment:
                     replaces a pending run, whose build is then never saved, so
                     it must build whatever the cache still lacks.
     MINIMAL_BUILD   "true" when Exposition Verify waits for this run's build.
+    SAVED_RECEIPTS  The file of saved lint and quality passes that this run can
+                    reuse (it may be missing). Unset: do not consider them.
 """
 
 import ast
@@ -53,8 +66,18 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
+from itertools import batched
 from pathlib import Path
+
+try:
+    from yaml import YAMLError
+
+    from lean_pool.registry import combine
+    from lean_pool.validation_cache import read_receipts, unvalidated_units
+except ImportError:  # The Lake cache workflow plans without the Python tooling.
+    combine = None
 
 # Shards also validate their projects, so a whole-pool run is bounded by its
 # slowest shard. File count alone asks for at most this many shards.
@@ -75,6 +98,12 @@ SHARD_LIMIT = 40
 # only add scheduling and artifact overhead to the common import PR.
 SHARD_MIN_PROJECTS = 4
 SHARD_MIN_FILES = 500
+# CPU seconds of unchanged sources that a pull request's job may compile again
+# instead of restoring the pool build: ten minutes on a runner's four cores.
+# The restore takes eleven, and replaying and reading the build several more
+# (2026-12-28). An upper bound, because Lake compiles only the modules that are
+# imported. 88% of the projects stay below it.
+RECOMPILE_SECONDS = 2400
 # Changes to any of these invalidate the whole pool's build.
 GLOBAL_BUILD_INPUTS = {
     "lean-toolchain",
@@ -82,10 +111,10 @@ GLOBAL_BUILD_INPUTS = {
     "lakefile.toml",
     "scripts/ci/LeanPoolLinters.lean",
 }
+# One job validates a project in about eight seconds, so a quarter of the pool
+# takes about 25 minutes: as long as the shards need before they save any time.
+UNVALIDATED_SHARE = 0.25
 BUILD_COSTS_PATH = Path(__file__).with_name("build-costs.json")
-VALIDATION_CACHE_PATH = (
-    Path(__file__).resolve().parents[2] / "python/lean_pool/validation_cache.py"
-)
 REPOSITORY = Path(__file__).resolve().parents[2]
 LEAN_WORKFLOW = ".github/workflows/lean_action_ci.yml"
 SKIPPABLE_EVENTS = {"pull_request", "merge_group"}
@@ -95,6 +124,8 @@ NON_INPUTS = re.compile(
     r"[^/]+\.md|NOTICE|NOTICE\.extra\.yml|\.github/.+\.md"
     r"|\.github/workflows/[^/]+\.yml"
 )
+PROJECT_CONTENT = re.compile(r"LeanPool/(?!projects/)([A-Za-z]\w*)(?:\.lean|/.+)")
+PROJECT_CARD = re.compile(r"LeanPool/projects/[^/]+\.yaml")
 # A dependency scan can require a build for these known review entry points.
 # Every other Python path needs a build because imports may be dynamic.
 REVIEW_ONLY_PYTHON = {
@@ -210,20 +241,35 @@ def skip_reason(changed_files: list[str]) -> str | None:
     return f"the Lean jobs read none of the {len(changed_files)} changed files"
 
 
-def validation_inputs(path: Path = VALIDATION_CACHE_PATH) -> set[str]:
-    """Files whose change invalidates every project's lint and quality receipt.
+def stale_validation(units: set[str]) -> str | None:
+    """Why this run must validate the pool in shards, or None if it need not.
 
-    Read from the validation cache itself, without importing the package, so
-    this list cannot drift from the fingerprints it predicts.
+    An edited checker voids the saved results of every project. The results
+    themselves tell, so no assumption about what main has validated is needed.
     """
-    module = ast.parse(path.read_text())
-    values: dict[str, tuple[str, ...]] = {}
-    for node in module.body:
-        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
-            name = node.targets[0].id
-            if name in {"SHARED_INPUTS", "LINT_INPUTS", "QUALITY_INPUTS"}:
-                values[name] = tuple(ast.literal_eval(node.value))
-    return {name for names in values.values() for name in names}
+    path = os.environ.get("SAVED_RECEIPTS")
+    if not path:
+        return None
+    missing = unvalidated_units(Path.cwd(), read_receipts(Path(path))) & units
+    if len(missing) <= UNVALIDATED_SHARE * len(units):
+        return None
+    return (
+        f"{len(missing)} of {len(units)} projects have no saved lint and quality "
+        "result from the current checkers"
+    )
+
+
+def full_reason(changed_files: list[str], units: set[str]) -> str | None:
+    """Why the whole pool is built or validated in shards, or None if it is not."""
+    if os.environ.get("FORCE_FULL", "") == "true":
+        return "full rebuild requested"
+    if os.environ.get("COLD", "") == "true":
+        return "no warm build cache"
+    if GLOBAL_BUILD_INPUTS.intersection(changed_files):
+        return "shared compiler or build inputs changed"
+    if os.environ.get("DIFF_AVAILABLE", "true") == "false":
+        return "no diff available for this event"
+    return stale_validation(units)
 
 
 def unit_sources() -> dict[str, list[Path]]:
@@ -326,6 +372,124 @@ def dirty_projects(changed_files: list[str], known: set[str]) -> set[str]:
     return dirty
 
 
+def imported_modules(paths: tuple[Path, ...]) -> list[list[str]]:
+    """Read direct imports using the pinned Lean toolchain, without elaboration."""
+    names = [path.as_posix() for path in paths]
+    if any("\n" in name or "\r" in name for name in names):
+        raise ValueError("Lean import parser cannot read a multiline path")
+    parsed = subprocess.run(
+        ["lean", "--deps-json", "--stdin"],
+        input="\n".join(names) + "\n",
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    results = json.loads(parsed.stdout)["imports"]
+    imports = []
+    for path, result in zip(paths, results, strict=True):
+        if result["errors"] or result["result"] is None:
+            raise ValueError(
+                f"could not parse the imports of {path}: {result['errors']}"
+            )
+        modules = [entry["module"] for entry in result["result"]["imports"]]
+        if not all(isinstance(module, str) for module in modules):
+            raise ValueError(f"invalid import data for {path}")
+        imports.append(modules)
+    return imports
+
+
+def project_imports(sources: dict[str, list[Path]]) -> dict[str, set[str]]:
+    """Map each project to its direct dependencies on other pool projects."""
+    owners = {path: project for project, paths in sources.items() for path in paths}
+    imports: dict[str, set[str]] = {}
+    for paths in batched(owners, 2048):
+        for path, modules in zip(paths, imported_modules(paths), strict=True):
+            project = owners[path]
+            for module in modules:
+                prefix, _, remainder = module.partition(".")
+                imported = remainder.split(".", 1)[0]
+                if prefix == "LeanPool" and imported in sources and imported != project:
+                    imports.setdefault(project, set()).add(imported)
+    return imports
+
+
+def card_project(card: Path) -> str | None:
+    """The project that a card registers, as the challenge check reads it.
+
+    None when the card cannot be read, so that the whole pool is checked. Its
+    text alone does not tell: a quoted description may contain any line.
+    """
+    if combine is None:
+        return None
+    try:
+        (project,) = combine({card.name: card.read_text()})["projects"]
+        return project["entry_module"].split(".")[1]
+    except (YAMLError, ValueError, KeyError, AttributeError, IndexError) as error:
+        print(f"warning: ignoring card {card}: {error!r}", file=sys.stderr)
+        return None
+
+
+def touched_project(path: str) -> str | None:
+    """The project that a changed source, metadata file or card belongs to."""
+    if match := PROJECT_CONTENT.fullmatch(path):
+        return match[1]
+    if PROJECT_CARD.fullmatch(path) and Path(path).is_file():
+        return card_project(Path(path))
+    return None
+
+
+def reachable(start: set[str], edges: dict[str, set[str]]) -> set[str]:
+    """Every project that the edges lead to from these ones, themselves included."""
+    seen, queue = set(start), list(start)
+    while queue:
+        found = edges.get(queue.pop(), set()) - seen
+        seen |= found
+        queue.extend(found)
+    return seen
+
+
+def affected_projects(
+    changed_files: list[str], sources: dict[str, list[Path]]
+) -> set[str]:
+    """The changed projects and all that import them, if compiling them is cheap.
+
+    A job for these projects alone starts from an empty build, so it compiles
+    them and their imports in full. Files that the change writes are compiled
+    in any plan; the others may cost at most `RECOMPILE_SECONDS`. Empty when
+    they cost more, or when a changed file belongs to no present project.
+    """
+    touched = {touched_project(path) for path in changed_files}
+    projects = {name for name in touched if name is not None}
+    if touched != projects or not projects <= sources.keys():
+        return set()
+    try:
+        imports = project_imports(sources)
+    except (
+        OSError,
+        subprocess.SubprocessError,
+        ValueError,
+        TypeError,
+        KeyError,
+    ) as error:
+        print(f"warning: falling back to a pool build: {error}", file=sys.stderr)
+        return set()
+    importers: dict[str, set[str]] = {}
+    for project, imported in imports.items():
+        for name in imported:
+            importers.setdefault(name, set()).add(project)
+    affected = reachable(projects, importers)
+    compiled = reachable(affected, imports)
+    if needs_shards(compiled, {name: len(sources[name]) for name in compiled}):
+        return set()
+    changed, costs = set(changed_files), predicted_costs(sources)
+    recompiled = math.fsum(
+        costs[name]
+        for name in compiled
+        if any(path.as_posix() not in changed for path in sources[name])
+    )
+    return affected if recompiled <= RECOMPILE_SECONDS else set()
+
+
 def assign_shards(
     targets: dict[str, float], shard_count: int
 ) -> list[tuple[float, list[str]]]:
@@ -407,6 +571,61 @@ def sharded_plan(
     }
 
 
+def needs_shards(targets: set[str], file_counts: dict[str, int]) -> bool:
+    """Whether building these projects one after another would take hours."""
+    files = sum(file_counts[name] for name in targets)
+    return len(targets) >= SHARD_MIN_PROJECTS and files >= SHARD_MIN_FILES
+
+
+def projects_plan(affected: set[str]) -> dict:
+    """Build and check only these projects, without restoring the pool build."""
+    return {
+        "mode": "projects",
+        "shard_count": 1,
+        "matrix": {"include": [{"shard": "00", "projects": ""}]},
+        "projects": " ".join(sorted(affected)),
+        "reason": f"{len(affected)} affected project(s), cheap to compile",
+    }
+
+
+def plan_build(changed_files: list[str]) -> dict:
+    """Plan a run that is not skipped."""
+    sources = unit_sources()
+    event = os.environ.get("EVENT_NAME")
+    if (
+        event == "pull_request"
+        and os.environ.get("MINIMAL_BUILD") != "true"
+        and os.environ.get("FORCE_FULL") != "true"
+        and os.environ.get("DIFF_AVAILABLE", "true") != "false"
+    ):
+        affected = affected_projects(changed_files, sources)
+        if affected:
+            return projects_plan(affected)
+
+    reason = full_reason(changed_files, set(sources))
+    if reason:
+        targets = set(sources)
+        return sharded_plan(sources, targets, planned_shards(sources, targets), reason)
+    file_counts = {name: len(paths) for name, paths in sources.items()}
+    targets = dirty_projects(changed_files, set(sources))
+    files = sum(file_counts[name] for name in targets)
+    reason = f"{len(targets)} dirty project(s), {files} files"
+    if needs_shards(targets, file_counts):
+        return sharded_plan(sources, targets, planned_shards(sources, targets), reason)
+    if event == "pull_request" and LEAN_WORKFLOW in changed_files:
+        costs = predicted_costs(sources)
+        cheapest = sorted(costs, key=lambda name: (costs[name], name))[:2]
+        return sharded_plan(sources, set(cheapest), 2, "try the edited workflow's jobs")
+    return {
+        "mode": "single",
+        "shard_count": 1,
+        # Placeholder so the matrix expression always parses; the
+        # shard jobs are skipped by their `if:` in single mode.
+        "matrix": {"include": [{"shard": "00", "projects": ""}]},
+        "reason": f"single: {reason}",
+    }
+
+
 def main() -> None:
     """Read the change set from the environment and print the build plan."""
     changed_files_path = os.environ.get("CHANGED_FILES_PATH", "")
@@ -414,9 +633,7 @@ def main() -> None:
         Path(changed_files_path).read_text().splitlines() if changed_files_path else []
     )
     diff_available = os.environ.get("DIFF_AVAILABLE", "true") != "false"
-    cold = os.environ.get("COLD", "") == "true"
     force_full = os.environ.get("FORCE_FULL", "") == "true"
-
     skipped = skip_reason(changed_files) if diff_available and not force_full else None
     if skipped:
         plan = {
@@ -426,46 +643,8 @@ def main() -> None:
             "matrix": {"include": [{"shard": "00", "projects": ""}]},
             "reason": skipped,
         }
-        print(json.dumps(plan))
-        return
-
-    sources = unit_sources()
-    file_counts = {name: len(paths) for name, paths in sources.items()}
-    global_change = bool(GLOBAL_BUILD_INPUTS.intersection(changed_files))
-    validation_change = bool(validation_inputs().intersection(changed_files))
-    full = (
-        cold or force_full or global_change or validation_change or not diff_available
-    )
-
-    if full:
-        targets = set(file_counts)
-        if force_full:
-            reason = "full rebuild requested"
-        elif cold:
-            reason = "no warm build cache"
-        elif global_change:
-            reason = "shared compiler or build inputs changed"
-        elif validation_change:
-            reason = "lint or quality checker inputs changed"
-        else:
-            reason = "no diff available for this event"
     else:
-        targets = dirty_projects(changed_files, set(file_counts))
-        files = sum(file_counts[name] for name in targets)
-        reason = f"{len(targets)} dirty project(s), {files} files"
-
-    total = sum(file_counts[name] for name in targets)
-    if not full and (len(targets) < SHARD_MIN_PROJECTS or total < SHARD_MIN_FILES):
-        plan = {
-            "mode": "single",
-            "shard_count": 1,
-            # Placeholder so the matrix expression always parses; the
-            # shard jobs are skipped by their `if:` in single mode.
-            "matrix": {"include": [{"shard": "00", "projects": ""}]},
-            "reason": f"single: {reason}",
-        }
-    else:
-        plan = sharded_plan(sources, targets, planned_shards(sources, targets), reason)
+        plan = plan_build(changed_files)
     print(json.dumps(plan))
 
 

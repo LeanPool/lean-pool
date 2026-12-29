@@ -6,9 +6,12 @@ import json
 import math
 import re
 import runpy
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 from lean_pool.validation_cache import GLOBAL_INPUTS
 
@@ -151,10 +154,12 @@ def _plan(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
     changed: list[str] | None = None,
+    *,
+    root: Path = ROOT,
     **environment: str,
 ) -> dict:
     """Run the planner's entry point against the repository tree."""
-    monkeypatch.chdir(ROOT)
+    monkeypatch.chdir(root)
     for name in (
         "COLD",
         "FORCE_FULL",
@@ -223,31 +228,6 @@ def test_balance_bound_holds_when_one_project_outweighs_a_shard() -> None:
         _assert_greedy_balance([["Dominant", "MovingSofa"], ["Light000"]], costs)
 
 
-def test_checker_input_change_fans_validation_out_over_the_pool(
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-    tmp_path: Path,
-) -> None:
-    """Every project must be validated again, so each shard takes its share."""
-    listing = str(tmp_path / "changed.txt")
-    for changed in (".github/workflows/lean_action_ci.yml", "scripts/nolints.json"):
-        plan = _plan(monkeypatch, capsys, [changed], CHANGED_FILES_PATH=listing)
-        shards = plan["matrix"]["include"]
-        assert plan["mode"] == "sharded"
-        assert "lint or quality checker inputs changed" in plan["reason"]
-        projects = [name for shard in shards for name in shard["projects"].split()]
-        assert sorted(projects) == sorted(PLANNER["unit_sources"]())
-    plan = _plan(
-        monkeypatch, capsys, ["python/lean_pool/stats.py"], CHANGED_FILES_PATH=listing
-    )
-    assert plan["mode"] == "single"
-
-
-def test_validation_inputs_match_the_receipt_fingerprints() -> None:
-    """The planner reads the checker inputs from the validation cache itself."""
-    assert PLANNER["validation_inputs"]() == set(GLOBAL_INPUTS)
-
-
 def test_dirty_projects_are_sharded_by_cost_only_when_large(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -270,6 +250,249 @@ def test_dirty_projects_are_sharded_by_cost_only_when_large(
     assert sorted(projects) == sorted(largest)
     single = _plan(monkeypatch, capsys, changed[:1], CHANGED_FILES_PATH=listing)
     assert single["mode"] == "single"
+
+
+@pytest.fixture
+def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Projects without measured costs, whose predicted seconds are their bytes.
+
+    `Consumer` imports `Library`, with a comment and a line break, and
+    `Library` imports `Base`; `Heavy` costs more than a pull request's job may
+    compile again, and `UsesHeavy` imports it.
+    """
+    imports = {"Consumer": "Library", "Library": "Base", "UsesHeavy": "Heavy"}
+    for name in ("Base", "Consumer", "Heavy", "Library", "Other", "UsesHeavy"):
+        project = tmp_path / "pool/LeanPool" / name
+        project.mkdir(parents=True)
+        imported = imports.get(name)
+        gap = " /- dependency -/\n    " if name == "Consumer" else " "
+        header = f"public import{gap}LeanPool.{imported}.Main\n" if imported else ""
+        (project / "Main.lean").write_text(f"module\n{header}-- proof\n")
+        (project / "Imports.lean").write_text(f"import LeanPool.{name}.Main\n")
+    padding = "-" * PLANNER["RECOMPILE_SECONDS"]
+    (tmp_path / "pool/LeanPool/Heavy/Main.lean").write_text(padding)
+    cards = tmp_path / "pool/LeanPool/projects"
+    cards.mkdir()
+    (cards / "other.yaml").write_text("slug: other\nentry_module: LeanPool.Other\n")
+    monkeypatch.chdir(tmp_path / "pool")
+    subprocess.run(["git", "init", "-q"], check=True)
+    subprocess.run(["git", "add", "LeanPool"], check=True)
+    return tmp_path / "pool"
+
+
+@pytest.fixture
+def fixture_import_graph(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
+    """Give planner-only tests their dependency graph without installing Lean."""
+    graph = {"Consumer": {"Library"}, "Library": {"Base"}, "UsesHeavy": {"Heavy"}}
+    monkeypatch.setitem(
+        PLANNER["affected_projects"].__globals__, "project_imports", lambda _: graph
+    )
+    return graph
+
+
+@pytest.mark.skipif(shutil.which("lean") is None, reason="Lean toolchain unavailable")
+def test_lean_import_parser_keeps_commented_imports(
+    small_pool: Path,
+) -> None:
+    """The pinned parser recognizes comments and newlines inside an import."""
+    sources = PLANNER["unit_sources"]()
+    assert PLANNER["project_imports"](sources)["Consumer"] == {"Library"}
+    assert PLANNER["affected_projects"](["LeanPool/Base/Main.lean"], sources) == {
+        "Base",
+        "Consumer",
+        "Library",
+    }
+
+
+def test_failed_import_parsing_uses_whole_pool(
+    small_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A failed parser cannot produce a partial project plan."""
+
+    def failed_parse(_):
+        raise subprocess.CalledProcessError(1, "lean")
+
+    monkeypatch.setitem(
+        PLANNER["project_imports"].__globals__, "imported_modules", failed_parse
+    )
+    plan = _plan(
+        monkeypatch,
+        capsys,
+        ["LeanPool/Base/Main.lean"],
+        root=small_pool,
+        EVENT_NAME="pull_request",
+        CHANGED_FILES_PATH=str(small_pool / "changed"),
+    )
+    assert plan["mode"] == "single"
+
+
+@pytest.mark.parametrize(
+    ("changed", "affected"),
+    [
+        (["LeanPool/Other/Main.lean"], {"Other"}),
+        (["LeanPool/projects/other.yaml"], {"Other"}),
+        (["LeanPool/Other/formalization.yaml"], {"Other"}),
+        # Everything that imports a changed project is checked again with it.
+        (["LeanPool/Base/Main.lean"], {"Base", "Library", "Consumer"}),
+        (["LeanPool/Consumer/Main.lean"], {"Consumer"}),
+        (
+            ["LeanPool/Consumer/Main.lean", "LeanPool/Other/Main.lean"],
+            {"Consumer", "Other"},
+        ),
+        # Too expensive to compile again, itself or through an import.
+        (["LeanPool/Heavy/Imports.lean"], set()),
+        (["LeanPool/UsesHeavy/Main.lean"], set()),
+        # A new project is compiled in full whatever the plan.
+        (
+            ["LeanPool/Heavy/Imports.lean", "LeanPool/Heavy/Main.lean"],
+            {"Heavy", "UsesHeavy"},
+        ),
+        # Deleted projects and cards, and files outside the pool.
+        (["LeanPool/Deleted/Main.lean"], set()),
+        (["LeanPool/projects/deleted.yaml"], set()),
+        (["LeanPool/Other/Main.lean", "README.md"], set()),
+        (["LeanPool/Other/Main.lean", "lakefile.toml"], set()),
+        (["LeanPool.lean"], set()),
+        ([], set()),
+    ],
+)
+@pytest.mark.usefixtures("fixture_import_graph")
+def test_affected_projects_are_the_changed_ones_and_their_importers(
+    small_pool: Path, changed: list[str], affected: set[str]
+) -> None:
+    """Only changes whose whole check is cheap leave the pool build aside."""
+    sources = PLANNER["unit_sources"]()
+    assert PLANNER["affected_projects"](changed, sources) == affected
+
+
+@pytest.mark.parametrize(
+    ("card", "affected"),
+    [
+        # The line inside the description is text, and the checks ignore it.
+        (
+            'slug: other\ndescription: "Text\nentry_module: LeanPool.Base\n"\n'
+            "entry_module: LeanPool.Other\n",
+            {"Other"},
+        ),
+        (
+            'slug: other\ndescription: "Text\nentry_module: LeanPool.Base\n"\n'
+            '"entry\\x5fmodule": LeanPool.Other.Imports\n',
+            {"Other"},
+        ),
+        # Without one clear owner, the whole pool is checked.
+        ("slug: other\n", set()),
+        ("slug: other\nentry_module: LeanPool\n", set()),
+        ("slug: other\nentry_module: [LeanPool.Other]\n", set()),
+        ("slug: base\nentry_module: LeanPool.Other\n", set()),
+        (
+            "slug: other\nentry_module: LeanPool.Other\nentry_module: LeanPool.Base\n",
+            set(),
+        ),
+        ('slug: other\nentry_module: "LeanPool.Other\n', set()),
+        ("- entry_module: LeanPool.Other\n", set()),
+        ("", set()),
+    ],
+)
+@pytest.mark.usefixtures("fixture_import_graph")
+def test_card_belongs_to_the_project_its_parsed_fields_name(
+    small_pool: Path, card: str, affected: set[str]
+) -> None:
+    """The planner and the scoped checks agree on which project a card is for."""
+    path = "LeanPool/projects/other.yaml"
+    (small_pool / path).write_text(card)
+    sources = PLANNER["unit_sources"]()
+    assert PLANNER["affected_projects"]([path], sources) == affected
+
+
+@pytest.mark.usefixtures("fixture_import_graph")
+def test_card_change_checks_the_whole_pool_without_a_yaml_parser(
+    small_pool: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Plain Python can still plan; it only cannot narrow a card change."""
+    monkeypatch.setitem(PLANNER["card_project"].__globals__, "combine", None)
+    sources = PLANNER["unit_sources"]()
+    affected = PLANNER["affected_projects"]
+    assert affected(["LeanPool/projects/other.yaml"], sources) == set()
+    assert affected(["LeanPool/Other/Main.lean"], sources) == {"Other"}
+
+
+@pytest.mark.parametrize(
+    ("environment", "mode"),
+    [
+        ({"EVENT_NAME": "pull_request"}, "projects"),
+        # No pool build to restore: compiling the projects is all the more apt.
+        ({"EVENT_NAME": "pull_request", "COLD": "true"}, "projects"),
+        ({"EVENT_NAME": "merge_group"}, "single"),
+        ({"EVENT_NAME": "push"}, "single"),
+        ({}, "single"),
+        ({"EVENT_NAME": "pull_request", "MINIMAL_BUILD": "true"}, "single"),
+        ({"EVENT_NAME": "pull_request", "FORCE_FULL": "true"}, "sharded"),
+        ({"EVENT_NAME": "pull_request", "DIFF_AVAILABLE": "false"}, "sharded"),
+    ],
+)
+@pytest.mark.usefixtures("fixture_import_graph")
+def test_only_pull_requests_leave_the_pool_build_aside(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    environment: dict[str, str],
+    mode: str,
+) -> None:
+    """The merge queue, main and requested full builds still check the whole pool."""
+    environment["CHANGED_FILES_PATH"] = str(tmp_path / "changed.txt")
+    changed = ["LeanPool/RowlandPrimes/Imports.lean"]
+    plan = _plan(monkeypatch, capsys, changed, **environment)
+    assert plan["mode"] == mode
+    assert plan.get("projects", "") == ("RowlandPrimes" if mode == "projects" else "")
+
+
+def test_rebase_validates_new_importer_outside_project_budget(
+    small_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    fixture_import_graph: dict[str, set[str]],
+) -> None:
+    """A scoped build artifact cannot substitute for checking a new importer."""
+    changed = ["LeanPool/Other/Main.lean"]
+    env = {
+        "EVENT_NAME": "pull_request",
+        "CHANGED_FILES_PATH": str(small_pool / "changed"),
+    }
+    prior = _plan(monkeypatch, capsys, changed, root=small_pool, **env)
+    assert prior["mode"] == "projects"
+    assert prior["projects"] == "Other"
+
+    importer = small_pool / "LeanPool/NewImporter"
+    importer.mkdir()
+    (importer / "Main.lean").write_text(
+        "module\npublic import LeanPool.Other.Main\n"
+        + "-" * PLANNER["RECOMPILE_SECONDS"]
+    )
+    (importer / "Imports.lean").write_text("import LeanPool.NewImporter.Main\n")
+    subprocess.run(["git", "add", "LeanPool/NewImporter"], check=True)
+    fixture_import_graph["NewImporter"] = {"Other"}
+    after = _plan(monkeypatch, capsys, changed, root=small_pool, **env)
+    assert after["mode"] == "single"
+
+    workflow = yaml.safe_load((ROOT / PLANNER["LEAN_WORKFLOW"]).read_text())
+    steps = workflow["jobs"]["rebase"]["steps"]
+    commands = [step.get("run", "") for step in steps]
+    restore = next(
+        i for i, run in enumerate(commands) if "rebase_fastpath restore " in run
+    )
+    receipts = next(
+        i for i, run in enumerate(commands) if "ci_validation_artifacts" in run
+    )
+    validation = next(
+        i for i, run in enumerate(commands) if "validation_cache lint" in run
+    )
+    assert restore < receipts < validation
+    assert "if" not in steps[validation]
+    assert "lint-style LeanPool" in commands[validation]
+    assert "validation_cache quality" in commands[validation]
+    assert "--units" not in commands[validation]
 
 
 def test_formalization_metadata_does_not_add_dirty_projects(
@@ -423,11 +646,12 @@ def test_every_module_the_lean_workflow_runs_is_an_input() -> None:
     python = PLANNER["lean_job_python"]()
     workflow = (ROOT / PLANNER["LEAN_WORKFLOW"]).read_text()
     commands = set(re.findall(r"-m lean_pool\.(\w+)", workflow))
-    assert {"quality", "challenges", "ci_cache"} <= commands
+    assert {"validation_cache", "challenges", "ci_cache"} <= commands
     for name in commands:
         assert f"python/lean_pool/{name}.py" in python
     # Reached only through imports, at the top of a file and inside a function.
     assert "python/lean_pool/registry.py" in python
+    assert "python/lean_pool/quality.py" in python
     assert "python/lean_pool/exposition/source_text.py" in python
 
 
