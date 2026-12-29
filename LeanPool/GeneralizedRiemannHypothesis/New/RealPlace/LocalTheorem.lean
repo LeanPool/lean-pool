@@ -368,7 +368,7 @@ Tower method: pairings of kernels bounded floor by floor. -/
 lemma Gauge.integral_floorForm_succ (a : Fin _) t η (hm : ∫⁻ x,
   F.formMajorant a p q W W x ∂F.groupMeasure ≠ ∞) : let f c := ψ (η * c) *
     (t * F.floorForm (a + 1) (update p a (unitOrOne c)) (update q a (unitOrOne c)) W 1)
-  Integrable f ∧ ∫ c, f c = t * F.floorForm a p q W (ψ <| η * T.frameGram ·.1.1 a.castSucc
+  Integrable f ∧ ∫ c, f c = t * F.floorForm a p q W (ψ <| η * T.frameGram ·.val.val a.castSucc
     a.castSucc) := integral_succ_floor_eq Γ hk a.castSucc η hm (ae_mem_floorUnipotent.mono fun _ h ↦
   ⟨unipotentBelow_le_unitriGroup h.2, h.1⟩) (ae_isUnit.mono fun
     | _, ⟨c, rfl⟩ => by simp [Ne.lt_top]) (ite_eq_left a.isLt) (ae_isUnit.mono fun _ ⟨c,

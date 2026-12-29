@@ -138,6 +138,23 @@ attribute [local simp] Chart.theta_z_ne_zero ne frobE_dvd_iff zTau coeff_derivat
 
 @[simp high] lemma frobE_ne_zero : (k.frobE a).val ≠ 0 := p_not_dvd_frobE a ∘ by aesop
 
+private lemma coeff_derivative_X_pow_sub {A : Type*} [CommRing A] {R : A[X]} {n : ℕ} [NeZero n]
+    (D : ∀ i, n ≤ i → R.coeff i = 0) : (derivative (X ^ n - R) : A[X]).coeff n.pred = n := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
+  rw [Nat.pred_succ, coeff_derivative]
+  simp [D]
+
+omit Γ k in
+private lemma not_p_pow_dvd_natCast {n : ℕ} [NeZero n] :
+    ¬((p : OC) ^ (padicValNat p n + 1) ∣ (n : OC)) := by
+  have size : ‖(n : ℂ_[p])‖ = (p ^ padicValNat p n : ℝ)⁻¹ := by
+    rw [Nat.padicValNat_def]
+    simpa [Padic.norm_eq_zpow_neg_valuation] using PadicComplex.norm_extends' p n
+  have large : 1 < (p : ℝ) := mod_cast (Fact.out : p.Prime).one_lt
+  rw [OC.dvd_iff_norm_le]
+  simpa [size, norm_p_eq_inv] using
+    inv_strictAnti₀ (by positivity) (pow_lt_pow_right₀ large (Nat.lt_succ_self _))
+
 /-- For a Kummer chart there is a polynomial P over Λ with E dividing P(z) in S and θ(P'(z))
 dividing p^d in the integers of C_p, where d = 0 if e = 1 and d = v_p(e) + 1 otherwise. -/
 lemma exists_derivative_dvd_p_pow : ∃ P : (WittFq k.f)[X], k.E ∣ aeval k.z P ∧
@@ -154,14 +171,10 @@ lemma exists_derivative_dvd_p_pow : ∃ P : (WittFq k.f)[X], k.E ∣ aeval k.z P
   choose x H using k.coord₀_coe _ ▸ k.exists_frobE_dvd_sub_of_dvd 0 _ (p ^ _) _ (by simpa)
   have t := u _ (p ^ _ • _) (by simpa [mul_sub] using (h x).mul_left _) ▸ u _ ⟨_, by
     simp [degreeLT]; grind⟩ (dvd_sub_comm.1 H)
-  have impossible : padicValNat p k.e < multiplicity p k.e := by
-    simpa [by simpa [Padic.norm_eq_zpow_neg_valuation] using PadicComplex.norm_extends' p k.e, D,
-      OC.dvd_iff_norm_le, norm_p_eq_inv, NeZero.one_le, inv_le_inv₀, pos, pow_le_pow_iff_right₀,
-      Fact.out] using
-      (theta.comp (algebraMap ..)).map_dvd
-        ⟨_, congr($(t).val.coeff k.e.pred).trans (nsmul_eq_mul ..)⟩
-  rw [Nat.padicValNat_def] at impossible
-  exact (lt_irrefl _) impossible
+  have divides := map_dvd (theta.comp (algebraMap ..)) ⟨_, (coeff_derivative_X_pow_sub D).symm.trans
+    (congr($(t).val.coeff k.e.pred).trans (nsmul_eq_mul ..))⟩
+  rw [map_natCast, map_natCast, Nat.cast_pow] at divides
+  exact not_p_pow_dvd_natCast divides
 
 /-- `Γ'` is a group over `G_p`. -/
 @[simps] instance : OverGp Γ' p := ⟨toGp.comp _, ⟨Subgroup.isOpen_of_mem_nhds _

@@ -125,7 +125,8 @@ lemma exists_section_of_hasThetaCoords π [IsAdditive π] {f ν m} (m0 : n ^ 2 =
       simpa [φ, unit, vanishes, ha, cover, o, degreeNonzero, C, E, reassoc_of% E, Q,
         frameUnit.ne_zero] using key
     · exact (r j).val.property.2 a _ _ ha
-  obtain ⟨W, c, I⟩ := exists_picClass_eq_pull_hyperplane (p ≫ π.left) (r · |>.1.2.1) nonzeroSection
+  obtain ⟨W, c, I⟩ := exists_picClass_eq_pull_hyperplane (p ≫ π.left)
+      (r · |>.val.property.1) nonzeroSection
   have coordinates (z : V) :
       ((ProjSpace.hyperplaneBundle κ).pull W).IsHomogCoords (atGeneric u.expMap z) (f z) := by
     obtain ⟨i, hi⟩ := (h.hasFieldCoords z).ne_zero

@@ -38,24 +38,33 @@ y + z. Then V-algebra maps S → K detect non-zero elements. -/
 lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [FaithfulSMul V K] {S}
   [CommRing S] [Algebra V S] [Module.Finite V S] [Flat V S] {ι : specOver V S ⟶ A} (_ : Mono ι)
   (h : ∀ {T} (x y z : T ⟶ _), ∃ w, w ≫ ι = x ≫ ι - y ≫ ι + z ≫ ι) {s} (n : s ≠ 0) :
-  ∃ o : S →ₐ[V] K, o s ≠ 0 := (nullstellensatz_exists_le_ker ((Ideal.torsionOf_eq_top_iff ..).not.2
+  ∃ o : S →ₐ[V] K, o s ≠ 0 := (nullstellensatz_exists_le_ker
+  ((Ideal.torsionOf_eq_top_iff (K ⊗[V] S) ((1 : K) ⊗ₜ[V] s)).not.2
   ((map_ne_zero_iff _ (Flat.tensorProduct_mk_injective ..)).2 n))).imp'
-  (liftEquivRight ..).symm fun c j z ↦ (exists_mem_colon_of_tangent rfl bot_le fun v l _ f ↦ by
+  (liftEquivRight ..).symm fun c j z ↦ (exists_mem_colon_of_tangent (k := K) (o := c) rfl bot_le
+    fun v l _ f ↦ by
   let t := (liftEquivRight V K S (K ⊗[V] S)[ε]).symm.trans (.ofBijective _ map_bijective)
   let μ := lift ⟨((ofId K K[ε]).comp c, ε), by simp⟩; let g := f - c f • 1
   choose ρ hz using (reindex_equiv t).2.1.1 (h (t (inlAlgHom ..)) (t ((ofId ..).comp c))
     (t ((lift ⟨(ofId .., ε), by simp⟩).comp v)))
   obtain ⟨⟨n, y, e⟩, H, G⟩ := (IsArtinianRing.of_finite K _).exists_pow_succ_smul_dvd g 1,
     map (fstHom ..) ≫= hz.trans (sub_add ..), specOver.map (μ.restrictScalars V) ≫= hz
-  simp [t, μ, sub_eq_zero_of_eq, cancel_mono, map_bijective.1.eq_iff, AlgHom.ext_iff, *] at H G e
+  simp only [Equiv.trans_apply, liftEquivRight_symm_apply, Equiv.ofBijective_apply,
+    map_comp_assoc, AddGrpObj.comp_sub, cancel_mono, map_bijective.1.eq_iff, AlgHom.ext_iff,
+    AlgHom.coe_comp, AlgHom.coe_restrictScalars', Function.comp_apply, includeRight_apply,
+    ofId_apply, algebraMap_eq_inl', fstHom_apply, fst_inl, lift_apply_apply, fst_add, fst_mul,
+    fst_eps, mul_zero, add_zero, implies_true, sub_eq_zero_of_eq, sub_zero, inlAlgHom_apply,
+    comp_add, algebraMap_self, RingHom.id_apply, snd_inl, map_zero, inl_zero, zero_mul,
+    AlgHom.commutes, zero_add, snd_add, TrivSqZeroExt.snd_mul, snd_eps, smul_eq_mul, mul_one,
+    MulOpposite.op_zero, smul_zero, Nat.succ_eq_add_one, t, l, μ] at H G e
   have tangent (x : S) : (v (1 ⊗ₜ x)).snd = c (ρ (1 ⊗ₜ x)).snd := by
     simpa using congrArg TrivSqZeroExt.snd (G x).symm
   have factor : v = μ.comp ρ := by ext x <;> simp [μ, l, H, tangent]
   have retraction : (fstHom K (K ⊗[V] S) (K ⊗[V] S)).comp ρ = 1 := by ext x; simp [H]
   simpa +zetaDelta [factor] using (n.rec (by simp)
     fun n h s e ↦ by simpa [-nsmul_eq_mul] using h (n.succ •
-    s * s * (ρ g).snd) (by grind [by simpa [by simpa using AlgHom.congr_fun retraction] using congr((ρ $e).snd)]) : ∀ s, s * g ^ n = 0 → c (s * (ρ g).snd) =
-    0) (1 - g * y) (by grind)).choose_spec.elim (absurd <| j <| · ⟨_, z, rfl⟩)
+    s * s * (ρ g).snd) (by grind [by simpa [by simpa using AlgHom.congr_fun retraction] using
+      congr((ρ $e).snd)]) : ∀ s, s * g ^ n = 0 → c (s * (ρ g).snd) = 0) (1 - g * y) (by grind)).choose_spec.elim (absurd <| j <| · ⟨_, z, rfl⟩)
 
 /-- Let V be a valuation ring with fraction field ℂ, ψ: A → B a finite flat homomorphism over V,
 B separated. If r: A → Y maps every torsion ℂ-point of ker ψ into a closed subscheme Z, it
@@ -235,8 +244,8 @@ lemma exists_ker_parameter {b : ℤ} (hb : x.baseHom (D.β - b) = 0) (co : IsCop
     (toUnit (specOver V V) ≫ e.torsionPoint (κ s)) ((κ s).rec (by simp_all)))
   have hi : x.Injective := fun s t h ↦ κ.inj' (Subtype.ext (e.injective (by simp [← Y, h])))
   let ϖ j a := algebraMap V S (x j a) - a
-  have U a h := ((IsLocalHom.of_surjective π (⟨_, π.2 ·⟩)).map_nonunit (γ a) h).map G; let χ :=
-      G.comp γ.hom
+  have U a h := ((IsLocalHom.of_surjective π (⟨_, π.commutes' ·⟩)).map_nonunit (γ a) h).map G
+  let χ := G.comp γ.hom
   obtain ⟨⟨_, -, hJ⟩, _⟩ := exists_ideal_le_ker_iff_factors ζ[A].left (ι ≫ ψ).left,
     Finite.of_injective x hi, @IsClosedImmersion.spec_of_quotient_mk ⟨S⟩
   use fun υ u hz C' h ↦ ?_, ?_

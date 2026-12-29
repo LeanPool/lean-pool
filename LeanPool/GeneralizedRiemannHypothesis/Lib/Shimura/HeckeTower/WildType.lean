@@ -266,7 +266,7 @@ lemma exists_isCuspidalType N [NeZero N] : ∃ θ, IsCuspidalType (localCongruen
   obtain ⟨j, i, ⟨⟩, _⟩ := by
       simpa [BlockTriangular] using (hb.isUnit_or_isUnit <| BlockTriangular.charmatrix (b :=
     (d · = 0)) · |>.det_fintype.trans (prod_Prop _)).mt (by rintro ⟨⟩ <;> simp_all
-    [charmatrix_block, -det_classical,
+    [-det_classical,
     card_subtype, Pi.isUnit_iff, isUnit_iff_degree_eq_zero, IsIdempotentElem.iff_eq_one_of_isUnit])
   obtain ⟨t, rfl⟩ : (k⁻¹ * b * k) j i * d i ∣ a := IsUnit.dvd (by aesop)
   let s := Matrix.single i j t
@@ -287,7 +287,7 @@ lemma exists_isCuspidalType N [NeZero N] : ∃ θ, IsCuspidalType (localCongruen
     rw [Matrix.map_mul, Matrix.map_mul]
   have entry :
       (↑(((k⁻¹).val * b * k.val) j i) : LocField w) =
-        ((k⁻¹).val.map (·.val) * b.map (·.1) * k.val.map (·.1)) j i :=
+        ((k⁻¹).val.map (·.val) * b.map (·.val) * k.val.map (·.val)) j i :=
     congrArg (fun M : Matrix (Fin N) (Fin N) (LocField w) ↦ M j i) mapped
   have coordinate := by simpa only [Matrix.coe_units_inv] using entry
   simpa [s, ← hk, ← mul_assoc, trace_mul_cycle _ s, trace_mul_single, Matrix.mul_diagonal,

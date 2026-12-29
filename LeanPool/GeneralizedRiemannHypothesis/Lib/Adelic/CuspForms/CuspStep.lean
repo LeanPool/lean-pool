@@ -176,7 +176,8 @@ lemma _root_.GRH.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he
   have ⟨e, b, hb⟩ := exists_mul_add_mul_eq (x := (X i)ᴴ * W.J) (y :=
     X i.rev) (eq_of_le_of_finrank_le (by simp [L, le_iff_mem_imp_mem]) (by
     simpa [Nat.sub_add_cancel i.is_le, ↓← isUnit_iff_isUnit_det,
-      ↓← card_sub_rank, finrank_range_mulVecLin] using! add_le_add (R 1 i.rev) (R starRingAut i))).ge
+      ↓← card_sub_rank, finrank_range_mulVecLin] using! add_le_add (R 1 i.rev)
+          (R starRingAut i))).ge
   let A k := W.x⁻¹.val * (X k).map toAdele
   have S k o := (by simpa [A] using congr($(L k o).map toAdele) : (A i)ᴴ * (stdForm E s * A k) = 0)
   have T k : IsIntBounded _ (A k) := ⟨fun _ _ ↦ (Z _).property.1 _, fun w ↦
