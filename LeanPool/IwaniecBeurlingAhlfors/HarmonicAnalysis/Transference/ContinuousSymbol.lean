@@ -253,8 +253,8 @@ private theorem enorm_integral_fourierMultiplier_mul_le {m : ℂ → ℂ}
   have hsum := ((tendsto_riemannSum_real (fun ξ _ => hφc.continuousAt) hφb).comp hR).eNorm
   have hNf := (tendsto_eLpNorm_tsum_fourier_mul_mFourier f hp.le).comp hR
   have hNg := (tendsto_eLpNorm_tsum_fourier_mul_mFourier g hpq.symm.lt.le).comp hR
-  have hft := (f.memLp (ENNReal.ofReal p) volume).eLpNorm_lt_top.ne
-  have hgt := (g.memLp (ENNReal.ofReal q) volume).eLpNorm_lt_top.ne
+  have hft := (f.eLpNorm_lt_top (ENNReal.ofReal p) volume).ne
+  have hgt := (g.eLpNorm_lt_top (ENNReal.ofReal q) volume).ne
   have hN := ENNReal.Tendsto.mul hNf (Or.inr hgt) hNg (Or.inr hft)
   have hab := ENNReal.mul_ne_top hft hgt
   set N : ℕ → ℝ≥0∞ := fun j => (ENNReal.ofReal (R j ^ (2 / p)) * eLpNorm (fun x =>
@@ -366,7 +366,7 @@ private theorem enorm_integral_fourierMultiplier_mul_le_of_forall {m : ℂ → �
     rw [hcomm, mul_comm (eLpNorm _ _ _), ← mul_assoc]
     refine enorm_integral_le_of_tendsto (h := fun ξ => m ξ * 𝓕⁻ g ξ) (C := M * K)
       (hm.mul (𝓕⁻ g).continuous.measurable) (ENNReal.mul_ne_top hM hK) ?_ (by simpa using hp.le)
-      (ENNReal.mul_ne_top hM (g.memLp (ENNReal.ofReal q) volume).eLpNorm_lt_top.ne) (hφp p hp) hφ1
+      (ENNReal.mul_ne_top hM (g.eLpNorm_lt_top (ENNReal.ofReal q) volume).ne) (hφp p hp) hφ1
       fun j => ?_
     · filter_upwards [Measure.ae_ne volume 0] with ξ hξ
       rw [eNorm_mul]
@@ -384,7 +384,7 @@ private theorem enorm_integral_fourierMultiplier_mul_le_of_forall {m : ℂ → �
   refine enorm_integral_le_of_tendsto (h := fun ξ => m (-ξ) * 𝓕 f (-ξ)) (C := M * K)
     ((hm.comp measurable_neg).mul ((𝓕 f).continuous.comp continuous_neg).measurable)
     (ENNReal.mul_ne_top hM hK) ?_ (by simpa using hq.le)
-    (ENNReal.mul_ne_top hM (f.memLp (ENNReal.ofReal p) volume).eLpNorm_lt_top.ne)
+    (ENNReal.mul_ne_top hM (f.eLpNorm_lt_top (ENNReal.ofReal p) volume).ne)
     (hφp q hq) hφ1 fun j => ?_
   · filter_upwards [Measure.ae_ne volume 0] with ξ hξ
     rw [eNorm_mul]

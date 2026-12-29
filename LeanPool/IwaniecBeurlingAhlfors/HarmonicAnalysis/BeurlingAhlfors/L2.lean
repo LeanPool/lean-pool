@@ -75,8 +75,8 @@ private lemma bl2_eLpNorm_fourier (f : 𝓢(ℂ, ℂ)) :
     eLpNorm (𝓕 (f : ℂ → ℂ)) 2 volume = eLpNorm (f : ℂ → ℂ) 2 volume := by
   have h : ‖(𝓕 f).toLp 2 volume‖ = ‖f.toLp 2 volume‖ := SchwartzMap.norm_fourier_toL2_eq f
   rw [SchwartzMap.norm_toLp, SchwartzMap.norm_toLp] at h
-  have h' := (ENNReal.toReal_eq_toReal_iff' ((𝓕 f).memLp 2 volume).eLpNorm_ne_top
-    (f.memLp 2 volume).eLpNorm_ne_top).1 h
+  have h' := (ENNReal.toReal_eq_toReal_iff' ((𝓕 f).eLpNorm_lt_top 2 volume).ne
+    (f.eLpNorm_lt_top 2 volume).ne).1 h
   rwa [SchwartzMap.fourier_coe] at h'
 
 /-- `‖∂U‖₂ = ‖∂_zbar U‖₂` for Schwartz `U`: on the Fourier side, `|π i (conj ξ)| = |π i ξ|`. -/

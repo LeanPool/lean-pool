@@ -782,7 +782,7 @@ theorem triangularHilbert_bound (F₀ F₁ F₂ : SchwartzMap (ℝ × ℝ) ℂ) 
       have h : (1 : ℝ) ≤ n + 1 := le_add_of_nonneg_left (Nat.cast_nonneg n)
       exact ((inv_le_one₀ (by positivity)).mpr h).trans h
     have h := sourceGaussian_bound (fun v => F v) (fun v => (F v).continuous)
-      (fun v => (F v).memLp 3) ha hab (sourceGaussian_schwartz_integrable F ha hab)
+      (fun v => (F v).memLp 3 three_ne_zero) ha hab (sourceGaussian_schwartz_integrable F ha hab)
     simpa [F, Fin.prod_univ_succ, mul_assoc] using h
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos triangularKernelCoefficient_pos] at hb
@@ -998,9 +998,9 @@ theorem triangular_ht_bound :
         ENNReal.ofReal C * eLpNorm F₀ 3 * eLpNorm F₁ 3 * eLpNorm F₂ 3 := by
   refine ⟨triangularBoundConstant, fun F₀ F₁ F₂ => ?_⟩
   have h := triangularHilbert_bound F₀ F₁ F₂
-  rw [T_eq, ← ofReal_norm, ← ENNReal.ofReal_toReal ((F₀.memLp 3 volume).eLpNorm_ne_top),
-    ← ENNReal.ofReal_toReal ((F₁.memLp 3 volume).eLpNorm_ne_top),
-    ← ENNReal.ofReal_toReal ((F₂.memLp 3 volume).eLpNorm_ne_top),
+  rw [T_eq, ← ofReal_norm, ← ENNReal.ofReal_toReal ((F₀.eLpNorm_lt_top 3 volume).ne),
+    ← ENNReal.ofReal_toReal ((F₁.eLpNorm_lt_top 3 volume).ne),
+    ← ENNReal.ofReal_toReal ((F₂.eLpNorm_lt_top 3 volume).ne),
     ← ENNReal.ofReal_mul triangularBoundConstant_nonneg,
     ← ENNReal.ofReal_mul (by have := triangularBoundConstant_nonneg; positivity),
     ← ENNReal.ofReal_mul (by have := triangularBoundConstant_nonneg; positivity)]

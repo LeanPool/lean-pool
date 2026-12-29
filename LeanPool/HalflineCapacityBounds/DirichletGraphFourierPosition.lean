@@ -55,8 +55,8 @@ theorem graph_weak_derivative_L2_test {g : GraphPoint} (hg : g ∈ dirichletGrap
 lemma schwartz_halfline_L2 (φ : 𝓢(ℝ, ℂ)) :
     MemLp φ 2 HalflineGround.halfline ∧
     MemLp (deriv φ) 2 HalflineGround.halfline := by
-  refine ⟨(φ.memLp 2 volume).restrict _, ?_⟩
-  have h := ((SchwartzMap.derivCLM ℂ ℂ) φ).memLp 2 volume
+  refine ⟨(φ.memLp 2 two_ne_zero volume).restrict _, ?_⟩
+  have h := ((SchwartzMap.derivCLM ℂ ℂ) φ).memLp 2 two_ne_zero volume
   change MemLp (deriv φ) 2 (volume.restrict (Ioi (0 : ℝ)))
   convert h.restrict (Ioi (0 : ℝ)) using 1
   ext x

@@ -75,7 +75,7 @@ theorem fourierMultiplier_smul (m : V → ℂ) (a : ℂ) (f : 𝓢(V, ℂ)) :
 theorem memLp_fourierMultiplier {m : V → ℂ} {p : ℝ} (hM : multiplierNorm m p ≠ ∞)
     (f : 𝓢(V, ℂ)) : MemLp (fourierMultiplier m f) (ENNReal.ofReal p) volume :=
   (eLpNorm_fourierMultiplier_le m p f).trans_lt
-    (ENNReal.mul_lt_top hM.lt_top (f.memLp _).eLpNorm_lt_top)
+    (ENNReal.mul_lt_top hM.lt_top (f.eLpNorm_lt_top _))
 
 /-- If `multiplierNorm m p` is finite, then there is exactly one bounded operator `T` on `L^p (V)`
 with `T f = T_m f` for every Schwartz function `f` (`m` bounded and measurable, `1 ≤ p < ∞`). -/
@@ -103,7 +103,7 @@ theorem existsUnique_extension_of_multiplierNorm_ne_top {m : V → ℂ} (hm : Me
       Lp.norm_toLp _ (hmem f)
     have h2 : ‖e f‖ = (eLpNorm f (ENNReal.ofReal p) volume).toReal := SchwartzMap.norm_toLp
     rw [h1, h2, ← ENNReal.toReal_mul]
-    exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.memLp _).eLpNorm_lt_top.ne)
+    exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.eLpNorm_lt_top _).ne)
       (eLpNorm_fourierMultiplier_le m p f)
   refine ⟨S.extendOfNorm e, fun f => ?_, fun T hT => ?_⟩
   · have h : S.extendOfNorm e (f.toLp (ENNReal.ofReal p)) = S f :=
@@ -139,7 +139,7 @@ theorem enorm_eq_multiplierNorm {m : V → ℂ} {p : ℝ} [Fact (1 ≤ ENNReal.o
       refine he.induction_on (p := fun x => ‖T x‖ ≤ (multiplierNorm m p).toReal * ‖x‖) x
         (isClosed_le T.continuous.norm (continuous_const.mul continuous_norm)) fun f => ?_
       rw [SchwartzMap.toLpCLM_apply, ← toReal_eNorm, ← toReal_eNorm, hTf, hf, ← ENNReal.toReal_mul]
-      exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.memLp _).eLpNorm_lt_top.ne)
+      exact ENNReal.toReal_mono (ENNReal.mul_ne_top hM (f.eLpNorm_lt_top _).ne)
         (eLpNorm_fourierMultiplier_le m p f)
     rw [← ofReal_norm]
     exact ENNReal.ofReal_le_of_le_toReal (T.opNorm_le_bound ENNReal.toReal_nonneg hbound)

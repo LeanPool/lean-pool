@@ -1056,7 +1056,7 @@ private theorem exists_schwartz_lpNorm_sub_le_realVec {d : Nat}
       (by norm_num : (2 : ENNReal) ≠ ⊤) (by norm_num : 1 ≤ (2 : ENNReal)) hf hε
   let s : SchwartzMap (RealVec d) ℂ := hg₁.toSchwartzMap hg₂
   have hs : MeasureTheory.MemLp (f - (s : RealVec d -> ℂ)) 2 μ :=
-    hf.sub (s.memLp 2 μ)
+    hf.sub (s.memLp 2 two_ne_zero μ)
   have hg₃' :
       MeasureTheory.eLpNorm (f - (s : RealVec d -> ℂ)) 2 μ ≤ ENNReal.ofReal ε := hg₃
   refine ⟨s, ?_⟩
@@ -1095,7 +1095,7 @@ private theorem schwartzApproxRealVec_lpNorm_le {d : Nat}
         (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) + 1 / ((n : ℝ) + 1) := by
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
   have hs : MeasureTheory.MemLp (schwartzApproxRealVec hf n : RealVec d -> ℂ) 2 μ :=
-    (schwartzApproxRealVec hf n).memLp 2 μ
+    (schwartzApproxRealVec hf n).memLp 2 two_ne_zero μ
   calc
     MeasureTheory.lpNorm (schwartzApproxRealVec hf n : RealVec d -> ℂ) 2 μ
         = MeasureTheory.lpNorm (f - (f - (schwartzApproxRealVec hf n : RealVec d -> ℂ)))
@@ -1153,7 +1153,7 @@ private theorem schwartzApproxRealVec_tendsto_lpNorm {d : Nat}
             MeasureTheory.lpNorm f 2 μ| ≤ 1 / ((n : ℝ) + 1) := by
     intro n
     have hs : MeasureTheory.MemLp (schwartzApproxRealVec hf n : RealVec d -> ℂ) 2 μ :=
-      (schwartzApproxRealVec hf n).memLp 2 μ
+      (schwartzApproxRealVec hf n).memLp 2 two_ne_zero μ
     have h₁ :=
       schwartzApproxRealVec_lpNorm_le hf n
     have h₂ :
@@ -1198,14 +1198,14 @@ private theorem schwartzApproxRealVec_toLp_tendsto {d : Nat} (f : L2Real d) :
             ((schwartzApproxRealVec hf n : RealVec d -> ℂ) - (f : RealVec d -> ℂ)) 2 μ := by
     intro n
     let s : SchwartzMap (RealVec d) ℂ := schwartzApproxRealVec hf n
-    have hs : MeasureTheory.MemLp (s : RealVec d -> ℂ) 2 μ := s.memLp 2 μ
+    have hs : MeasureTheory.MemLp (s : RealVec d -> ℂ) 2 μ := s.memLp 2 two_ne_zero μ
     have hsub : MeasureTheory.MemLp ((s : RealVec d -> ℂ) - (f : RealVec d -> ℂ)) 2 μ :=
       hs.sub hf
     calc
       dist (s.toLp 2 μ) f
           = (edist (s.toLp 2 μ) f).toReal := by rw [MeasureTheory.Lp.dist_edist]
-      _ = (edist ((s.memLp 2 μ).toLp (s : RealVec d -> ℂ)) f).toReal := by rfl
-      _ = (edist ((s.memLp 2 μ).toLp (s : RealVec d -> ℂ)) (hf.toLp f)).toReal := by
+      _ = (edist ((s.memLp 2 two_ne_zero μ).toLp (s : RealVec d -> ℂ)) f).toReal := by rfl
+      _ = (edist ((s.memLp 2 two_ne_zero μ).toLp (s : RealVec d -> ℂ)) (hf.toLp f)).toReal := by
             rw [MeasureTheory.Lp.toLp_coeFn]
       _ = (MeasureTheory.eLpNorm
             ((s : RealVec d -> ℂ) - (f : RealVec d -> ℂ)) 2 μ).toReal := by
@@ -1472,7 +1472,7 @@ private theorem integrable_norm_sq_schwartz_realVec {d : Nat}
     (MeasureTheory.memLp_two_iff_integrable_sq_norm
       (μ := (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
       (f := (f : RealVec d -> ℂ)) f.continuous.aestronglyMeasurable).mp
-      (f.memLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
+      (f.memLp 2 two_ne_zero (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
 
 private theorem reflected_memLp_schwartz_realVec {d : Nat}
     (h : SchwartzMap (RealVec d) ℂ) :
@@ -1480,7 +1480,7 @@ private theorem reflected_memLp_schwartz_realVec {d : Nat}
       (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) := by
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
   simpa only [Function.comp_def, μ] using
-    (h.memLp 2 μ).comp_measurePreserving (Measure.measurePreserving_neg μ)
+    (h.memLp 2 two_ne_zero μ).comp_measurePreserving (Measure.measurePreserving_neg μ)
 
 private theorem integrable_norm_sq_translate_sub_schwartz_realVec {d : Nat}
     (h : SchwartzMap (RealVec d) ℂ) (t : RealVec d) :
@@ -1655,9 +1655,9 @@ private theorem signal_autocorr_integrable_schwartz_realVec {d : Nat}
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
   have hshift : MemLp (fun t : RealVec d => f (t + x)) 2 μ := by
     simpa only [Function.comp_def, μ] using
-      (f.memLp 2 μ).comp_measurePreserving
+      (f.memLp 2 two_ne_zero μ).comp_measurePreserving
         (MeasureTheory.measurePreserving_add_right μ x)
-  have hmul := (f.memLp 2 μ).star.integrable_mul hshift
+  have hmul := (f.memLp 2 two_ne_zero μ).star.integrable_mul hshift
   refine hmul.congr ?_
   filter_upwards with t
   simp only [Pi.mul_apply, Pi.star_apply]
@@ -2367,7 +2367,7 @@ private theorem integral_norm_sq_schwartz_eq_lpNorm_sq_realVec {d : Nat}
       MeasureTheory.lpNorm (f : RealVec d -> ℂ) 2
           (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) ^ 2 := by
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
-  have hf : MeasureTheory.MemLp (f : RealVec d -> ℂ) 2 μ := f.memLp 2 μ
+  have hf : MeasureTheory.MemLp (f : RealVec d -> ℂ) 2 μ := f.memLp 2 two_ne_zero μ
   have hnorm :
       MeasureTheory.lpNorm (f : RealVec d -> ℂ) 2 μ =
         (∫ x : RealVec d, ‖f x‖ ^ (2 : ℝ) ∂μ) ^ (1 / (2 : ℝ)) := by
