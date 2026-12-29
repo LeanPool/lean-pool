@@ -118,11 +118,11 @@ lemma proj_deriv_le_dist (p q : E2) (β : ℝ) :
 
 /-- The `k`-th order statistic (0-indexed) of `f : Fin n → ℝ → ℝ` at `α`. -/
 noncomputable def sortVal {n : ℕ} (f : Fin n → ℝ → ℝ) (k : Fin n) (α : ℝ) : ℝ :=
-  ((Finset.univ : Finset (Fin n)).powersetCard (k.1 + 1)).attach.inf'
+  ((Finset.univ : Finset (Fin n)).powersetCard (k.val + 1)).attach.inf'
     (Finset.attach_nonempty_iff.mpr
-      (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.2])))
-    (fun S => S.1.sup' (Finset.card_pos.mp (by
-      have hcard := (Finset.mem_powersetCard.mp S.2).2
+      (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.isLt])))
+    (fun S => S.val.sup' (Finset.card_pos.mp (by
+      have hcard := (Finset.mem_powersetCard.mp S.property).2
       omega))
       (fun i => f i α))
 
@@ -130,15 +130,16 @@ lemma sortVal_mono {n : ℕ} (f : Fin n → ℝ → ℝ) {k₁ k₂ : Fin n} (hk
     sortVal f k₁ α ≤ sortVal f k₂ α := by
   unfold sortVal
   refine Finset.le_inf' _ _ fun S₂ hS₂ => ?_
-  have hcard₂ : S₂.1.card = k₂.1 + 1 := (Finset.mem_powersetCard.mp S₂.2).2
-  have hle : k₁.1 + 1 ≤ S₂.1.card := by
+  have hcard₂ : S₂.val.card = k₂.val + 1 := (Finset.mem_powersetCard.mp S₂.property).2
+  have hle : k₁.val + 1 ≤ S₂.val.card := by
     rw [hcard₂]; exact Nat.succ_le_succ hk
   obtain ⟨S₁, hS₁sub, hS₁card⟩ := Finset.exists_subset_card_eq hle
-  have hS₁mem : S₁ ∈ (Finset.univ : Finset (Fin n)).powersetCard (k₁.1 + 1) :=
+  have hS₁mem : S₁ ∈ (Finset.univ : Finset (Fin n)).powersetCard (k₁.val + 1) :=
     Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, hS₁card⟩
   refine (Finset.inf'_le (f := fun S : {x // x ∈ (Finset.univ : Finset (Fin n)).powersetCard
-    (k₁.1 + 1)} =>
-    S.1.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp S.2).2; omega)) (fun i =>
+    (k₁.val + 1)} =>
+    S.val.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp S.property).2; omega))
+        (fun i =>
       f i α))
     (Finset.mem_attach _ ⟨S₁, hS₁mem⟩)).trans ?_
   exact Finset.sup'_le _ _ fun i hi => Finset.le_sup' (fun j => f j α) (hS₁sub hi)
@@ -147,31 +148,33 @@ lemma sortVal_le_add_of_le_add {n : ℕ} (f : Fin n → ℝ → ℝ) (k : Fin n)
     (h : ∀ i : Fin n, f i α₂ ≤ f i α₁ + C) :
     sortVal f k α₂ ≤ sortVal f k α₁ + C := by
   unfold sortVal
-  have hle : ∀ S : {x // x ∈ (Finset.univ : Finset (Fin n)).powersetCard (k.1 + 1)},
-      ((Finset.univ : Finset (Fin n)).powersetCard (k.1 + 1)).attach.inf'
+  have hle : ∀ S : {x // x ∈ (Finset.univ : Finset (Fin n)).powersetCard (k.val + 1)},
+      ((Finset.univ : Finset (Fin n)).powersetCard (k.val + 1)).attach.inf'
         (Finset.attach_nonempty_iff.mpr
-          (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.2])))
-        (fun T => T.1.sup' (Finset.card_pos.mp (by
-          have := (Finset.mem_powersetCard.mp T.2).2
+          (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.isLt])))
+        (fun T => T.val.sup' (Finset.card_pos.mp (by
+          have := (Finset.mem_powersetCard.mp T.property).2
           omega)) (fun i => f i α₂)) ≤
-      S.1.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp S.2).2; omega))
+      S.val.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp S.property).2; omega))
         (fun i => f i α₁) + C := fun S => by
     refine (Finset.inf'_le (f := fun T : {x // x ∈ (Finset.univ : Finset (Fin n)).powersetCard
-      (k.1 + 1)} =>
-      T.1.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp T.2).2; omega))
+      (k.val + 1)} =>
+      T.val.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp T.property).2; omega))
         (fun i => f i α₂)) (Finset.mem_attach _ S)).trans ?_
     refine Finset.sup'_le _ _ fun i hi => (h i).trans ?_
     gcongr
     exact Finset.le_sup' (fun j => f j α₁) hi
-  have hsub : ((Finset.univ : Finset (Fin n)).powersetCard (k.1 + 1)).attach.inf'
+  have hsub : ((Finset.univ : Finset (Fin n)).powersetCard (k.val + 1)).attach.inf'
       (Finset.attach_nonempty_iff.mpr
-        (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.2])))
-      (fun T => T.1.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp T.2).2; omega))
+        (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.isLt])))
+      (fun T => T.val.sup' (Finset.card_pos.mp (by have :=
+          (Finset.mem_powersetCard.mp T.property).2; omega))
         (fun i => f i α₂)) - C ≤
-      ((Finset.univ : Finset (Fin n)).powersetCard (k.1 + 1)).attach.inf'
+      ((Finset.univ : Finset (Fin n)).powersetCard (k.val + 1)).attach.inf'
       (Finset.attach_nonempty_iff.mpr
-        (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.2])))
-      (fun T => T.1.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp T.2).2; omega))
+        (Finset.powersetCard_nonempty.mpr (by simp [Nat.succ_le_of_lt k.isLt])))
+      (fun T => T.val.sup' (Finset.card_pos.mp (by have :=
+          (Finset.mem_powersetCard.mp T.property).2; omega))
         (fun i => f i α₁)) :=
     Finset.le_inf' _ _ fun S _ => sub_le_iff_le_add.mpr (hle S)
   linarith
@@ -215,23 +218,23 @@ lemma sortVal_eq_tupleSort {n : ℕ} (f : Fin n → ℝ → ℝ) (α : ℝ) (k :
   have hmono : Monotone (fun j => f (σ j) α) := Tuple.monotone_sort (fun i => f i α)
   apply le_antisymm
   · let S : Finset (Fin n) := (Finset.Iic k).image σ
-    have hScard : S.card = k.1 + 1 := by
+    have hScard : S.card = k.val + 1 := by
       rw [Finset.card_image_of_injective _ σ.injective, Fin.card_Iic]
-    have hSmem : S ∈ (Finset.univ : Finset (Fin n)).powersetCard (k.1 + 1) :=
+    have hSmem : S ∈ (Finset.univ : Finset (Fin n)).powersetCard (k.val + 1) :=
       Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, hScard⟩
     unfold sortVal
     refine (Finset.inf'_le (f := fun T : {x // x ∈ (Finset.univ : Finset (Fin n)).powersetCard
-      (k.1 + 1)} =>
-      T.1.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp T.2).2; omega))
+      (k.val + 1)} =>
+      T.val.sup' (Finset.card_pos.mp (by have := (Finset.mem_powersetCard.mp T.property).2; omega))
         (fun i => f i α)) (Finset.mem_attach _ ⟨S, hSmem⟩)).trans ?_
     refine Finset.sup'_le _ _ fun i hi => ?_
     obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hi
     exact hmono (Finset.mem_Iic.mp hj)
   · unfold sortVal
     refine Finset.le_inf' _ _ fun S _ => ?_
-    have hScard : S.1.card = k.1 + 1 := (Finset.mem_powersetCard.mp S.2).2
-    let T : Finset (Fin n) := S.1.image σ.symm
-    have hTcard : T.card = k.1 + 1 := by
+    have hScard : S.val.card = k.val + 1 := (Finset.mem_powersetCard.mp S.property).2
+    let T : Finset (Fin n) := S.val.image σ.symm
+    have hTcard : T.card = k.val + 1 := by
       rw [Finset.card_image_of_injective _ σ.symm.injective, hScard]
     have hnot_sub : ¬ T ⊆ Finset.Iio k := by
       intro hsub
@@ -245,7 +248,7 @@ lemma sortVal_eq_tupleSort {n : ℕ} (f : Fin n → ℝ → ℝ) (α : ℝ) (k :
     calc
       f (σ k) α ≤ f (σ j) α := hmono hkj
       _ = f i α := by rw [hσj]
-      _ ≤ S.1.sup' _ (fun m => f m α) := Finset.le_sup' (fun m => f m α) hiS
+      _ ≤ S.val.sup' _ (fun m => f m α) := Finset.le_sup' (fun m => f m α) hiS
 
 lemma sortVal_le_of_all_le {n : ℕ} (f : Fin n → ℝ → ℝ) (k : Fin n) (α M : ℝ)
     (h : ∀ i : Fin n, f i α ≤ M) :
@@ -269,7 +272,7 @@ noncomputable def pushUpAux {n : ℕ} (h : Fin n → ℝ → ℝ) (w : ℝ) (α 
 
 /-- Upward-pushed curve `k` with spacing `w`. -/
 noncomputable def pushUp {n : ℕ} (h : Fin n → ℝ → ℝ) (w : ℝ) (k : Fin n) (α : ℝ) : ℝ :=
-  pushUpAux h w α k.1 k.2
+  pushUpAux h w α k.val k.isLt
 
 lemma le_pushUp {n : ℕ} (h : Fin n → ℝ → ℝ) (w : ℝ) (k : Fin n) (α : ℝ) :
     h k α ≤ pushUp h w k α := by
@@ -308,7 +311,7 @@ lemma pushUp_pairwiseDisjoint_Ico {n : ℕ} (h : Fin n → ℝ → ℝ) {w : ℝ
 
 lemma pushUp_le_add_idx {n : ℕ} (h : Fin n → ℝ → ℝ) {w : ℝ} (hw : 0 ≤ w) (α : ℝ)
     (hmono : ∀ j k : Fin n, j ≤ k → h j α ≤ h k α) (k : Fin n) :
-    pushUp h w k α ≤ h k α + (k.1 : ℝ) * w := by
+    pushUp h w k α ≤ h k α + (k.val : ℝ) * w := by
   rcases k with ⟨k, hk⟩
   induction k with
   | zero => simp [pushUp, pushUpAux]
@@ -733,24 +736,24 @@ lemma crossing_bands_lintegral {n m : ℕ} (p : Fin n → E2) (q : Fin m → E2)
           _ = D * (α₂ - α₁) := by rw [intervalIntegral.integral_const, smul_eq_mul, mul_comm]
       linarith
     · -- At α_L: f' k α_L - g' l α_L ≤ -w
-      have hfk : f' k α_L ≤ sortVal (fun i α => proj α (p i)) k α_L + (k.1 : ℝ) * w :=
+      have hfk : f' k α_L ≤ sortVal (fun i α => proj α (p i)) k α_L + (k.val : ℝ) * w :=
         pushUp_le_add_idx _ hw.le α_L (fun _ _ hjk => sortVal_mono _ hjk α_L) k
       have hgl : sortVal (fun j α => proj α (q j)) l α_L ≤ g' l α_L := le_pushUp _ w l α_L
       have hsep : sortVal (fun i α => proj α (p i)) k α_L + gap ≤
           sortVal (fun j α => proj α (q j)) l α_L := by
         rw [sortVal_eq_tupleSort, sortVal_eq_tupleSort]
         exact hgapL _ _
-      have hk_lt : (k.1 : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast Nat.succ_le_of_lt k.2
+      have hk_lt : (k.val : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast Nat.succ_le_of_lt k.isLt
       nlinarith
     · -- At α_R: w ≤ f' k α_R - g' l α_R
-      have hgl : g' l α_R ≤ sortVal (fun j α => proj α (q j)) l α_R + (l.1 : ℝ) * w :=
+      have hgl : g' l α_R ≤ sortVal (fun j α => proj α (q j)) l α_R + (l.val : ℝ) * w :=
         pushUp_le_add_idx _ hw.le α_R (fun _ _ hjk => sortVal_mono _ hjk α_R) l
       have hfk : sortVal (fun i α => proj α (p i)) k α_R ≤ f' k α_R := le_pushUp _ w k α_R
       have hsep : sortVal (fun j α => proj α (q j)) l α_R + gap ≤
           sortVal (fun i α => proj α (p i)) k α_R := by
         rw [sortVal_eq_tupleSort, sortVal_eq_tupleSort]
         exact hgapR _ _
-      have hl_lt : (l.1 : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast Nat.succ_le_of_lt l.2
+      have hl_lt : (l.val : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast Nat.succ_le_of_lt l.isLt
       nlinarith
   -- Decompose U α ∩ V α into n * m pairwise-disjoint intersections
   have hvol_inter : ∀ α, MeasureTheory.volume (U α ∩ V α) =
