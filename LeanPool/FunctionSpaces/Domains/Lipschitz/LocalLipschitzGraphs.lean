@@ -112,7 +112,7 @@ noncomputable def ofLocal (z ν : V) (hν : ‖ν‖ = 1) {L : ℝ≥0} (φ : (�
   e := ν
   norm_e := hν
   M := L
-  M_nonneg := L.2
+  M_nonneg := L.val_nonneg
   phi x := inner ℝ z ν + φ ((ℝ ∙ ν)ᗮ.orthogonalProjectionOnto (x - z))
   lipschitz x y := by
     have h := hφ.dist_le_mul ((ℝ ∙ ν)ᗮ.orthogonalProjectionOnto (x - z))
@@ -120,7 +120,7 @@ noncomputable def ofLocal (z ν : V) (hν : ‖ν‖ = 1) {L : ℝ≥0} (φ : (�
     rw [Real.dist_eq, dist_eq_norm, ← map_sub, sub_sub_sub_cancel_right] at h
     rw [add_sub_add_left_eq_sub]
     exact h.trans (mul_le_mul_of_nonneg_left
-      (Submodule.norm_orthogonalProjectionOnto_apply_le _ _) L.2)
+      (Submodule.norm_orthogonalProjectionOnto_apply_le _ _) L.val_nonneg)
   const x t := by
     rw [add_sub_right_comm, map_add, map_smul,
       Submodule.orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero, smul_zero,
@@ -303,7 +303,7 @@ noncomputable def BoundedLipschitzDomain.ofCharts (ho : IsOpen Ω) (hb : Bornolo
   center j := (frontierCenterAt hb r hr j : V)
   radius j := r (frontierCenterAt hb r hr j)
   radius_pos j := hr _
-  center_mem j := (frontierCenterAt hb r hr j).2
+  center_mem j := (frontierCenterAt hb r hr j).property
   graph j := G (frontierCenterAt hb r hr j)
   frontier_subset x hx := by
     obtain ⟨z, hz, hxz⟩ := mem_iUnion₂.1 (frontier_subset_frontierCenters hb r hr hx)
@@ -343,7 +343,7 @@ variable {Ω : Set V}
 with `Ω` on `B(z, r)` (`Rd.IsLipschitzDomainAt.exists_ball_inter_eq`). -/
 theorem exists_chart (h : IsBoundedLipschitzDomain Ω) (z : frontier Ω) :
     ∃ q : ℝ × LipschitzGraph V, 0 < q.1 ∧ ball (z : V) q.1 ∩ Ω = ball (z : V) q.1 ∩ q.2.domain := by
-  obtain ⟨r, hr, G, hG⟩ := (h.2.2 z z.2).exists_ball_inter_eq
+  obtain ⟨r, hr, G, hG⟩ := (h.2.2 z z.property).exists_ball_inter_eq
   exact ⟨(r, G), hr, hG⟩
 
 /-- A chosen chart at the frontier point `z`: its radius and its Lipschitz graph domain. -/

@@ -230,7 +230,8 @@ include hΩm hp
 theorem memLp_apply {g : V → ℂ} (hg : MemLp g p volume) : MemLp (T.apply g) p volume := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
   obtain ⟨C, hC, hle⟩ := T.eLpNorm_apply_le hΩ hint hΩm hp0 hp
-  exact (hle g hg.aestronglyMeasurable).trans_lt (ENNReal.mul_lt_top hC.lt_top hg)
+  exact (memLp_iff_eLpNorm_of_ne_zero hp0).2 <|
+    (hle g hg.aestronglyMeasurable).trans_lt (ENNReal.mul_lt_top hC.lt_top hg.eLpNorm_lt_top)
 
 /-- **The change of variables with a cut-off as a bounded operator on `L_p`**. -/
 noncomputable def applyLp : Lp ℂ p (volume : Measure V) →L[ℂ] Lp ℂ p (volume : Measure V) :=

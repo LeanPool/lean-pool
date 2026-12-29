@@ -293,7 +293,7 @@ theorem traceH1_ofSchwartz_ae (w : 𝓢(V, ℂ)) :
     one_le_two (Ω.intrinsicNorm_lt_top_of_modNorm two_ne_top 2 one_le_two
       (modNorm_toL2_lt_top (ofSchwartz 1 w))).1 w.continuous ?_
   rw [toL2_ofSchwartz]
-  exact w.coeFn_toLp 2 volume
+  exact w.coeFn_toLp two_ne_zero volume
 
 end LipschitzGraph
 
@@ -628,7 +628,7 @@ theorem quotientEquivTraceSpace_mk (u : Ω.SobolevOne) :
       Submodule.Quotient.mk (Ω.extend (Ω.trace u)) :=
     (Submodule.Quotient.eq _).2 (Ω.sub_extend_trace_mem u)
   rw [quotientEquivTraceSpace, h]
-  exact Submodule.quotientEquivOrthogonal_mk _ _ (Ω.trace u).2
+  exact Submodule.quotientEquivOrthogonal_mk _ _ (Ω.trace u).property
 
 /-! ### The functions of `H^{1/2}(Γ)` -/
 

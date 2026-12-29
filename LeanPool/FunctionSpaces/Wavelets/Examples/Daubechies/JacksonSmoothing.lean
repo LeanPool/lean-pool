@@ -139,7 +139,8 @@ theorem eLpNorm_iteratedDeriv_smooth_le_dyadic {f : ℝ → ℂ} (hf : Continuou
 theorem memLp_smooth {f : ℝ → ℂ} {p : ℝ≥0∞} (hf : Continuous f) (hfp : MemLp f p volume)
     (r : ℕ) {δ : ℝ} (hδ : 0 < δ) (hp : 1 ≤ p) (hp' : p ≠ ∞) :
     MemLp (Interval.smooth r δ f) p volume := by
-  have hsub : MemLp (fun x => f x - Interval.smooth r δ f x) p volume := memLp_iff.2 <|
+  have hsub : MemLp (fun x => f x - Interval.smooth r δ f x) p volume := by
+    refine (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp)).2 ?_
     calc eLpNorm (fun x => f x - Interval.smooth r δ f x) p volume
         ≤ Rd.modulus volume r p f (r * δ) := eLpNorm_sub_smooth_le_modulus hf r hδ hp hp'
       _ ≤ 2 ^ r * eLpNorm f p volume := Rd.modulus_le hf.aestronglyMeasurable hp r _
@@ -158,7 +159,7 @@ theorem memLp_iteratedDeriv_smooth {f : ℝ → ℂ} {p : ℝ≥0∞} (hf : Cont
     MemLp (iteratedDeriv r (Interval.smooth r δ f)) p volume := by
   have h2 : (2 : ℝ≥0∞) ^ r < ∞ := ENNReal.pow_lt_top ENNReal.ofNat_lt_top
   have hinv : (ENNReal.ofReal δ)⁻¹ < ∞ := ENNReal.inv_lt_top.2 (ENNReal.ofReal_pos.2 hδ)
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp)).2 ?_
   calc eLpNorm (iteratedDeriv r (Interval.smooth r δ f)) p volume
       ≤ 2 ^ r * (ENNReal.ofReal δ)⁻¹ ^ r * Rd.modulus volume r p f (r * δ) :=
         eLpNorm_iteratedDeriv_smooth_le_modulus hf r hδ hp

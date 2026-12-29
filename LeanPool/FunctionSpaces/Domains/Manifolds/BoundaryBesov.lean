@@ -133,7 +133,7 @@ theorem mem_coordChange_source_iff_of_bdry (x' : bdry n) :
     (x' : EuclideanSpace ℝ (Fin n)) ∈ (𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').source ↔
       (x' : EuclideanSpace ℝ (Fin n)) ∈ ((𝓡∂ n).extendCoordChange e e').source := by
   rw [← range_inter_coordChange_source]
-  exact ⟨fun h => ⟨bdry_subset_range x'.2, h⟩, fun h => h.2⟩
+  exact ⟨fun h => ⟨bdry_subset_range x'.property, h⟩, fun h => h.2⟩
 
 omit [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M] [CompactSpace M] in
 /-- A point of `H₀` lies in `range I ∩ U'` iff it lies in the target of the change of charts. -/
@@ -141,7 +141,7 @@ theorem mem_coordChange_target_iff_of_bdry (y' : bdry n) :
     (y' : EuclideanSpace ℝ (Fin n)) ∈ (𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').target ↔
       (y' : EuclideanSpace ℝ (Fin n)) ∈ ((𝓡∂ n).extendCoordChange e e').target := by
   rw [← range_inter_coordChange_target]
-  exact ⟨fun h => ⟨bdry_subset_range y'.2, h⟩, fun h => h.2⟩
+  exact ⟨fun h => ⟨bdry_subset_range y'.property, h⟩, fun h => h.2⟩
 
 omit [CompactSpace M] in
 include he he' in
@@ -150,7 +150,7 @@ theorem coe_proj_coordChange {x' : bdry n}
     (hx : (x' : EuclideanSpace ℝ (Fin n)) ∈ ((𝓡∂ n).extendCoordChange e e').source) :
     ((flatDomain n).proj ((𝓡∂ n).extendCoordChange e e' x') : EuclideanSpace ℝ (Fin n)) =
       (𝓡∂ n).extendCoordChange e e' x' :=
-  coe_proj_of_mem_bdry (coordChange_mem_bdry he he' hx x'.2)
+  coe_proj_of_mem_bdry (coordChange_mem_bdry he he' hx x'.property)
 
 omit [CompactSpace M] in
 include he he' in
@@ -174,8 +174,8 @@ noncomputable def boundaryChartChange : Rd.CutoffDiffeo (Set.univ : Set (bdry n)
     ((𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').source)
   U' := (fun y' : bdry n => (y' : EuclideanSpace ℝ (Fin n))) ⁻¹'
     ((𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').target)
-  isOpen_U := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U.preimage continuous_subtype_val
-  isOpen_U' := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U'.preimage continuous_subtype_val
+  isOpen_U := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U.preimage continuous_subtypeVal
+  isOpen_U' := (BesovAtlas.chartChange he he' c hc hcs).isOpen_U'.preimage continuous_subtypeVal
   Phi x' := (flatDomain n).proj ((𝓡∂ n).extendCoordChange e e' x')
   Psi y' := (flatDomain n).proj (((𝓡∂ n).extendCoordChange e e').symm y')
   chi y' := (BesovAtlas.chartChange he he' c hc hcs).chi y'
@@ -185,16 +185,16 @@ noncomputable def boundaryChartChange : Rd.CutoffDiffeo (Set.univ : Set (bdry n)
     refine (flatDomain n).proj.contDiff.comp_contDiffOn
       ((BesovAtlas.chartChange he he' c hc hcs).contDiffOn_Phi.comp
         (bdry n).subtypeL.contDiff.contDiffOn fun x' hx' => ?_)
-    exact ⟨bdry_subset_range x'.2, hx'.2⟩
+    exact ⟨bdry_subset_range x'.property, hx'.2⟩
   contDiffOn_Psi := by
     refine (flatDomain n).proj.contDiff.comp_contDiffOn
       ((BesovAtlas.chartChange he he' c hc hcs).contDiffOn_Psi.comp
         (bdry n).subtypeL.contDiff.contDiffOn fun y' hy' => ?_)
-    exact ⟨bdry_subset_range y'.2, hy'.2⟩
+    exact ⟨bdry_subset_range y'.property, hy'.2⟩
   contDiffOn_chi := by
     refine (BesovAtlas.chartChange he he' c hc hcs).contDiffOn_chi.comp
       (bdry n).subtypeL.contDiff.contDiffOn fun y' hy' => ?_
-    exact ⟨bdry_subset_range y'.2, hy'.2⟩
+    exact ⟨bdry_subset_range y'.property, hy'.2⟩
   mapsTo_Phi x' hx' := by
     have hx : (x' : EuclideanSpace ℝ (Fin n)) ∈ ((𝓡∂ n).extendCoordChange e e').source :=
       (mem_coordChange_source_iff_of_bdry x').1 hx'.2
@@ -202,7 +202,8 @@ noncomputable def boundaryChartChange : Rd.CutoffDiffeo (Set.univ : Set (bdry n)
     change (((flatDomain n).proj ((𝓡∂ n).extendCoordChange e e' x') : bdry n) :
       EuclideanSpace ℝ (Fin n)) ∈ (𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').target
     rw [coe_proj_coordChange he he' hx]
-    have := (BesovAtlas.chartChange he he' c hc hcs).mapsTo_Phi ⟨bdry_subset_range x'.2, hx'.2⟩
+    have := (BesovAtlas.chartChange he he' c hc hcs).mapsTo_Phi
+      ⟨bdry_subset_range x'.property, hx'.2⟩
     exact this.2
   mapsTo_Psi y' hy' := by
     have hy : (y' : EuclideanSpace ℝ (Fin n)) ∈ ((𝓡∂ n).extendCoordChange e e').target :=
@@ -211,7 +212,8 @@ noncomputable def boundaryChartChange : Rd.CutoffDiffeo (Set.univ : Set (bdry n)
     change (((flatDomain n).proj (((𝓡∂ n).extendCoordChange e e').symm y') : bdry n) :
       EuclideanSpace ℝ (Fin n)) ∈ (𝓡∂ n).symm ⁻¹' (e.symm ≫ₕ e').source
     rw [coe_proj_coordChange_symm he he' hy]
-    have := (BesovAtlas.chartChange he he' c hc hcs).mapsTo_Psi ⟨bdry_subset_range y'.2, hy'.2⟩
+    have := (BesovAtlas.chartChange he he' c hc hcs).mapsTo_Psi
+      ⟨bdry_subset_range y'.property, hy'.2⟩
     exact this.2
   left_inv x' hx' := by
     have hx : (x' : EuclideanSpace ℝ (Fin n)) ∈ ((𝓡∂ n).extendCoordChange e e').source :=
@@ -247,7 +249,7 @@ noncomputable def boundaryChartChange : Rd.CutoffDiffeo (Set.univ : Set (bdry n)
     have h := (BesovAtlas.chartChange he he' c hc hcs).K0_subset hy'
     exact ⟨mem_univ _, h.2⟩
   chi_eq_zero y' _ hy' :=
-    (BesovAtlas.chartChange he he' c hc hcs).chi_eq_zero _ (bdry_subset_range y'.2) hy'
+    (BesovAtlas.chartChange he he' c hc hcs).chi_eq_zero _ (bdry_subset_range y'.property) hy'
 
 /-- **The change of charts on the boundary**: on `H₀`, the change of charts with a cut-off acts as
 its restriction to `H₀`. -/

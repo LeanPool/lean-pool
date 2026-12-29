@@ -158,7 +158,7 @@ variable (O) in
 noncomputable def neumannSpace.toJet : neumannSpace O →L[ℂ] weakSobolevJet 2 O :=
   LinearMap.mkContinuous
     { toFun := fun u => ⟨((u : ValueGradientL2 O).fst, fun k => (u : ValueGradientL2 O).snd k),
-        u.2⟩
+        u.property⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
     1 fun u => by
@@ -168,13 +168,13 @@ noncomputable def neumannSpace.toJet : neumannSpace O →L[ℂ] weakSobolevJet 2
 /-- The value of `toJet u` is the value of `u`. -/
 @[simp]
 theorem neumannSpace.toJet_fst (u : neumannSpace O) :
-    (neumannSpace.toJet O u).1.1 = (u : ValueGradientL2 O).fst :=
+    (neumannSpace.toJet O u).val.1 = (u : ValueGradientL2 O).fst :=
   rfl
 
 /-- The derivatives of `toJet u` are those of `u`. -/
 @[simp]
 theorem neumannSpace.toJet_snd (u : neumannSpace O) (i : Fin (finrank ℝ V)) :
-    (neumannSpace.toJet O u).1.2 i = (u : ValueGradientL2 O).snd i :=
+    (neumannSpace.toJet O u).val.2 i = (u : ValueGradientL2 O).snd i :=
   rfl
 
 /-- **The jet norm is at most the norm of the Neumann space**: `‖toJet u‖ ≤ ‖u‖`
@@ -187,7 +187,7 @@ theorem neumannSpace.norm_toJet_le (u : neumannSpace O) : ‖neumannSpace.toJet 
 `Rd.norm_fst_add_sum_le`). -/
 theorem neumannSpace.norm_le_norm_toJet (u : neumannSpace O) :
     ‖u‖ ≤ (finrank ℝ V + 1) * ‖neumannSpace.toJet O u‖ := by
-  have h := norm_fst_add_sum_le (neumannSpace.toJet O u).1
+  have h := norm_fst_add_sum_le (neumannSpace.toJet O u).val
   rw [Fintype.card_fin] at h
   exact (ValueGradientL2.norm_le_norm_fst_add_sum (u : ValueGradientL2 O)).trans h
 
@@ -214,9 +214,9 @@ theorem norm_neumannEmbedding_le : ‖neumannEmbedding O‖ ≤ 1 :=
 theorem neumannEmbedding_injective : Function.Injective (neumannEmbedding O) := by
   intro u w h
   have hs : ∀ i, (u : ValueGradientL2 O).snd i = (w : ValueGradientL2 O).snd i := fun i => by
-    have hw := w.2 i
+    have hw := w.property i
     rw [← (show (u : ValueGradientL2 O).fst = (w : ValueGradientL2 O).fst from h)] at hw
-    exact Lp.ext ((u.2 i).unique hw)
+    exact Lp.ext ((u.property i).unique hw)
   exact Subtype.ext (WithLp.ofLp_injective 2 (Prod.ext h (WithLp.ofLp_injective 2 (funext hs))))
 
 variable (O) in
@@ -327,7 +327,7 @@ theorem exists_restrictL2_eq_neumannEmbedding (u : neumannSpace Ω.toOpens) :
       restrictL2 Ω.toOpens uR = neumannEmbedding Ω.toOpens u := by
   have hF := Ω.memSobolev_sobolevExtensionL (neumannSpace.toJet Ω.toOpens u)
   have hFf := Ω.sobolevExtensionL_fst_ae_eq (neumannSpace.toJet Ω.toOpens u)
-  set F := (Ω.sobolevExtensionL 2 (neumannSpace.toJet Ω.toOpens u)).1.1
+  set F := (Ω.sobolevExtensionL 2 (neumannSpace.toJet Ω.toOpens u)).val.1
   have hS := (memSobolev_one_iff F).1 hF
   have hU : toL2 hS.toBesselPotentialSpace = F :=
     toL2_eq_of_toDistr_eq _ hS.toBesselPotentialSpace_toDistr.symm
@@ -353,7 +353,7 @@ theorem exists_restrictionSpace_of_neumannSpace :
     rw [← huR, restrictL2_apply]
     exact (LpToLpRestrictCLM_coeFn ℂ _ _).symm
   have h := hC uR (fun i => (u : ValueGradientL2 Ω.toOpens).snd i)
-    fun i => (u.2 i).congr_ae hae.symm EventuallyEq.rfl
+    fun i => (u.property i).congr_ae hae.symm EventuallyEq.rfl
   rw [huR, neumannEmbedding_apply] at h
   have h2 := ValueGradientL2.norm_fst_add_sum_le (u : ValueGradientL2 Ω.toOpens)
   have h0 : 0 ≤ ‖(u : ValueGradientL2 Ω.toOpens).fst‖ +

@@ -412,8 +412,9 @@ theorem eLpNorm_extLevel_le (hp : p ≠ ∞) (Lh : ℕ) :
 theorem memLp_extLevel (hp : p ≠ ∞) (Lh j : ℕ) (g : Lp ℂ p (volume : Measure Ω.hyperplane)) :
     MemLp (Ω.extLevel hp Lh j g) p volume := by
   obtain ⟨K, hK, hle⟩ := Ω.eLpNorm_extLevel_le hp Lh
-  exact memLp_iff.2 ((hle j g).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top hK.lt_top
-    (ENNReal.dyadicWeight_lt_top _ _)) eNorm_lt_top))
+  refine (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2 ?_
+  exact (hle j g).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top hK.lt_top
+    (ENNReal.dyadicWeight_lt_top _ _)) eNorm_lt_top)
 
 /-- The level `F_j` of the extension in `L_p(V)`. -/
 noncomputable def traceExtTerm (hp : p ≠ ∞) (Lh j : ℕ)

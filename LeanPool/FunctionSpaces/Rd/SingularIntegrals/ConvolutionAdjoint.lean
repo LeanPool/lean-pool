@@ -274,8 +274,9 @@ theorem integral_conv_lineDerivOp_mul {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p �
     ∫ x, conv (∂_{v} η : 𝓢(V, ℂ)) f volume x * u x =
       -∫ x, conv η f volume x * (∂_{v} u : 𝓢(V, ℂ)) x := by
   have := ENNReal.HolderConjugate.conjExponent hp1
-  rw [integral_conv_mul (q := p.conjExponent) hp (∂_{v} η).integrable hf (u.memLp _),
-    integral_conv_mul (q := p.conjExponent) hp η.integrable hf ((∂_{v} u).memLp _),
+  have hq : p.conjExponent ≠ 0 := ENNReal.HolderConjugate.ne_zero _ p
+  rw [integral_conv_mul (q := p.conjExponent) hp (∂_{v} η).integrable hf (u.memLp _ hq),
+    integral_conv_mul (q := p.conjExponent) hp η.integrable hf ((∂_{v} u).memLp _ hq),
     ← integral_neg]
   congr 1
   funext y

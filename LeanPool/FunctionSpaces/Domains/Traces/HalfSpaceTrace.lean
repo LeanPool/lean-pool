@@ -482,7 +482,7 @@ theorem trace_ae_eq_of_continuousOn (hp : p ≠ ∞) {L : ℕ} (hL : 1 ≤ L) {s
   rw [← Ω.trace_congr hp L hcut]
   filter_upwards [Ω.trace_ae_eq_comp_graphMap hp hL hs hq hFfin hG'c hFG] with x' hx'
   have hx'0 : inner ℝ (x' : V) e = 0 := by
-    have h := x'.2
+    have h := x'.property
     rw [Submodule.mem_orthogonal_singleton_iff_inner_right, real_inner_comm] at h
     exact h
   rw [hx', Function.comp_apply, LipschitzGraph.flat_graphMap]

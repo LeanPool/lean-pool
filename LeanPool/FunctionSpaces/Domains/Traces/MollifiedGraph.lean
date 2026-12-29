@@ -222,7 +222,7 @@ theorem norm_graphFun_sub_le (x' y' : Ω.hyperplane) :
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- The graph function is continuous. -/
 theorem continuous_graphFun : Continuous Ω.graphFun :=
-  Complex.continuous_ofReal.comp (Ω.continuous_phi.comp continuous_subtype_val)
+  Complex.continuous_ofReal.comp (Ω.continuous_phi.comp continuous_subtypeVal)
 
 /-- The mollifier on `H`: the centred bump of radius `1`. -/
 noncomputable def graphBump : LocalMeansBump Ω.hyperplane := LocalMeansBump.centered one_pos

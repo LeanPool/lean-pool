@@ -814,7 +814,7 @@ theorem integral_dilationWeight_add_mul_exp {L l : ℕ} (hl : l < L) (r : ℕ) :
   have he : Real.exp (-(r * (s - Real.log ((l : ℝ) + 1)))) =
       ((l : ℝ) + 1) ^ r * Real.exp (-(r * s)) := by
     rw [show -(r * (s - Real.log ((l : ℝ) + 1))) = r * Real.log ((l : ℝ) + 1) + -(r * s) by ring,
-      Real.exp_add, Real.exp_nat_mul, Real.exp_log (by positivity)]
+      Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by positivity)]
   rw [he]
   push_cast
   ring

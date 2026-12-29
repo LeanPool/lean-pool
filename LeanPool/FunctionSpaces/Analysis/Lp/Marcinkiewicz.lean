@@ -172,11 +172,12 @@ theorem measure_half_lt_le_add_setLIntegral_compl {b : α → ℝ≥0∞} (hb : 
           ENNReal.mul_inv (Or.inr ht) (Or.inl (by norm_num)), inv_inv]
 
 /-- A function with `∫ ‖f‖² < ∞` that is almost everywhere strongly measurable lies in `L_2`
-(Mathlib's `memLp_iff_lintegral_rpow_eNorm_lt_top`). -/
+(Mathlib's `eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top`). -/
 theorem memLp_two_of_lintegral_enorm_sq_ne_top {E : Type*} [NormedAddCommGroup E] {f : α → E}
     (hf : AEStronglyMeasurable f μ) (h : ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ ≠ ∞) : MemLp f 2 μ :=
-  (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hf).2
-    (by simpa [ENNReal.rpow_two] using h.lt_top)
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hf).2
+      (by simpa [ENNReal.rpow_two] using h.lt_top))
 
 /-- **The level sets of a split function**: let `u ≤ a + b` almost everywhere, with almost
 everywhere measurable `a, b : α → [0, ∞]`, let `S` be measurable and `0 < t < ∞`. If
@@ -626,7 +627,8 @@ theorem memLp_two_indicator_compl {ε₁ : Type*} [TopologicalSpace ε₁] [ESem
     (hGp : ∫⁻ x, G x ^ p ∂μ ≠ ∞) (τ : ℝ) :
     MemLp ({y | ENNReal.ofReal τ < G y}ᶜ.indicator f) 2 μ := by
   have hm := hf.indicator (measurableSet_lt (measurable_const (a := ENNReal.ofReal τ)) hG).compl
-  refine (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hm).2 ?_
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
+  refine (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hm).2 ?_
   rw [ENNReal.toReal_ofNat,
     lintegral_enorm_indicator_rpow_eq hfG {y | ENNReal.ofReal τ < G y}ᶜ 2]
   exact (lintegral_indicator_compl_rpow_ne_top hp0 hp2 two_pos ENNReal.ofReal_ne_top hGp).lt_top

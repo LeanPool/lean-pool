@@ -468,9 +468,10 @@ is finite by the upper estimate (`Daubechies.eLpNorm_expand_le`). -/
 theorem memLp_expand {p : ℝ≥0∞} (hg : MemLp g p volume) (hsupp : ∀ x ∉ Set.Icc a b, g x = 0)
     (hp1 : 1 ≤ p) (hp : p ≠ ∞) (j : ℕ) {c : ℤ → ℂ}
     (hc : ENNReal.lqNorm p (fun k => ‖c k‖ₑ) < ∞) : MemLp (expand g j c) p volume :=
-  memLp_iff.2 ((eLpNorm_expand_le hg.aestronglyMeasurable hsupp hp1 hp j c).trans_lt
-    (ENNReal.mul_lt_top (ENNReal.mul_lt_top (expandConst_ne_top a b hg).lt_top
-      (ENNReal.dyadicWeight_lt_top _ _)) hc))
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+    ((eLpNorm_expand_le hg.aestronglyMeasurable hsupp hp1 hp j c).trans_lt
+      (ENNReal.mul_lt_top (ENNReal.mul_lt_top (expandConst_ne_top a b hg).lt_top
+        (ENNReal.dyadicWeight_lt_top _ _)) hc))
 
 /-! ### The coefficient estimate -/
 
@@ -694,11 +695,12 @@ continuous and vanishes outside `[a, b]`, `1 ≤ p < ∞` and `f ∈ L_p`, then
 theorem memLp_expand_coeffFun (hg : Continuous g) (hsupp : ∀ x ∉ Set.Icc a b, g x = 0)
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {f : ℝ → ℂ} (hf : MemLp f p volume) (j : ℕ) :
     MemLp (expand g j (coeffFun g j f)) p volume :=
-  memLp_iff.2 ((eLpNorm_expand_coeffFun_le hg.aestronglyMeasurable hsupp hp1 hp
-    hf.aestronglyMeasurable j).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top
-      (expandConst_ne_top a b (memLp_of_continuous_of_eq_zero hg hsupp p)).lt_top
-      (coeffConst_ne_top a b (memLp_of_continuous_of_eq_zero hg hsupp _)).lt_top)
-      hf.eLpNorm_lt_top))
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+    ((eLpNorm_expand_coeffFun_le hg.aestronglyMeasurable hsupp hp1 hp
+      hf.aestronglyMeasurable j).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top
+        (expandConst_ne_top a b (memLp_of_continuous_of_eq_zero hg hsupp p)).lt_top
+        (coeffConst_ne_top a b (memLp_of_continuous_of_eq_zero hg hsupp _)).lt_top)
+        hf.eLpNorm_lt_top))
 
 /-! ### Linearity -/
 
