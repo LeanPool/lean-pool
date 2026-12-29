@@ -241,7 +241,8 @@ theorem exists_cutoff : ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ (a₀ : ℂ) (t : ℝ
       (∀ x, fderiv ℝ χ x ≠ 0 → x ∈ sqShrink a₀ t (1 / 2) ∧ x ∉ sqShrink a₀ t 1) ∧
       ∀ x v, |fderiv ℝ χ x v| ≤ C₀ * ‖v‖ := by
   obtain ⟨K, hK⟩ := exists_lipschitz_cutoff
-  refine ⟨K, K.2, fun a t => ⟨cutoff a t, contDiff_cutoff a t, hasCompactSupport_cutoff a t,
+  refine ⟨K, K.val_nonneg, fun a t => ⟨cutoff a t, contDiff_cutoff a t,
+      hasCompactSupport_cutoff a t,
     fun x => ⟨cutoff_nonneg a t x, cutoff_le_one a t x⟩, ?_, ?_, ?_, ?_⟩⟩
   · intro x hx
     obtain ⟨h1, h2, h3, h4⟩ := tsupport_cutoff_subset a t hx
