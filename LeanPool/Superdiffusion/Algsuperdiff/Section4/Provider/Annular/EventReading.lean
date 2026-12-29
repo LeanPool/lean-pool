@@ -101,7 +101,7 @@ private theorem ennreal_tsum_if_le (b : ℤ) (g : ℤ → ℝ≥0∞) :
   have hbij := hinj.tsum_eq hsupp
   have hcong : (∑' n : {n : ℤ // n ≤ b}, (if n.val ≤ b then g n.val else 0))
       = ∑' n : {n : ℤ // n ≤ b}, g n.val :=
-    tsum_congr fun n => ite_eq_left n.2
+    tsum_congr fun n => ite_eq_left n.property
   rw [← hbij, hcong]
 
 /-- **The guarded annular family as the iterated subtype sum.**  The `ℤ × ℤ`

@@ -138,7 +138,7 @@ theorem measurable_Mu_coefficientCutoff_cutoffSampleLocal (M : ABKModel d) (m : 
     intro k
     refine HCPolySupport.measurable_Mu_comp_aeeSlice_of_measurable_entryTest
       (k := k) R (A := fun x : cover k => coefficientCutoff M.nu m (x : CutoffSample d))
-      (fun x => x.2) ?_ P0
+      (fun x => x.property) ?_ P0
     intro i j φ hφ_cont hφ_compact hsupp
     have hφ_probe : IsProbeR φ := IsProbeR.of_smooth hφ_cont hφ_compact
     have hφ_support : Function.support φ ⊆ U :=

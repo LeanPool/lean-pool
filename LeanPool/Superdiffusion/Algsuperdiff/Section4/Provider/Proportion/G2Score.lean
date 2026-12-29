@@ -281,7 +281,7 @@ theorem inner_eq_annularWeight_mul_XcalE (M : ABKModel d) (s : {s : ℝ // 0 < s
       = annularWeight (s : ℝ) (m - j) * XcalE M s j omega := by
   rw [XcalE, ← ENNReal.tsum_mul_left]
   refine tsum_congr fun n => ?_
-  rw [annularWeight_split (s : ℝ) m j n.1, mul_assoc]
+  rw [annularWeight_split (s : ℝ) m j n.val, mul_assoc]
 
 /-! ## 5. The frozen event, in row-sum form -/
 
@@ -302,7 +302,7 @@ theorem eventG2_eq_row (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s}) (ep :
                     omega) ^ 2))
         = XrowE M s m omega := by
     rw [XrowE]
-    exact tsum_congr fun j => inner_eq_annularWeight_mul_XcalE M s m j.1 omega
+    exact tsum_congr fun j => inner_eq_annularWeight_mul_XcalE M s m j.val omega
   rw [Support.mem_eventG2_iff]
   simp only [Set.mem_ofPred_eq]
   rw [hkey]

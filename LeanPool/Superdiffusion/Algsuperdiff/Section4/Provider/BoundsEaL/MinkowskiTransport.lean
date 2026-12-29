@@ -379,7 +379,7 @@ private theorem observableSup_rpow_le_minkowski_core [NeZero d] (M : ABKModel d)
             (originCube d m) R
             (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
     MeasureTheory.ae_all_iff.2 fun L =>
-      Support.ae_forall_normalizedBlockResponseMax_fluxCorrected_eq_representative M L.1 m
+      Support.ae_forall_normalizedBlockResponseMax_fluxCorrected_eq_representative M L.val m
         (originCube d m) (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m))
   have hae : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
       Support.fluxCorrectedTwoScaleErrorObservableSup M m n s omega ^ p ≤
@@ -391,20 +391,20 @@ private theorem observableSup_rpow_le_minkowski_core [NeZero d] (M : ABKModel d)
     rw [hobs, iSup_rpow_of_pos _ hp0]
     refine iSup_le fun L => ?_
     have hterm0 : ∀ l : ℕ, 0 ≤ Ch02.geometricWeight (s : ℝ) 2 l *
-        Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L.1 m
+        Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L.val m
           (originCube d m) (n - (l : ℤ))
           (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega := fun l =>
       mul_nonneg (hw0 l)
         (Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative_nonneg
-          M L.1 m (originCube d m) (n - (l : ℤ)) _ omega)
+          M L.val m (originCube d m) (n - (l : ℤ)) _ omega)
     have hA0 : (0 : ℝ) ≤ ∑' l : ℕ, Ch02.geometricWeight (s : ℝ) 2 l *
-        Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L.1 m
+        Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L.val m
           (originCube d m) (n - (l : ℤ))
           (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
       tsum_nonneg hterm0
-    have hrepA : Support.fluxCorrectedTwoScaleErrorRepresentative M L.1 m n s omega =
+    have hrepA : Support.fluxCorrectedTwoScaleErrorRepresentative M L.val m n s omega =
         Real.sqrt (∑' l : ℕ, Ch02.geometricWeight (s : ℝ) 2 l *
-          Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L.1 m
+          Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L.val m
             (originCube d m) (n - (l : ℤ))
             (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega) := rfl
     rw [hrepA, Real.sqrt_eq_rpow,
@@ -417,23 +417,23 @@ private theorem observableSup_rpow_le_minkowski_core [NeZero d] (M : ABKModel d)
     -- the descendant maximum, paid at the norm level
     have hne := descNonempty d (hscale l)
     obtain ⟨R0, hR0, hR0eq⟩ := Finset.exists_mem_eq_sup' hne
-      (fun R => Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.1 m
+      (fun R => Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.val m
         (originCube d m) R
         (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega)
     have hsupdef : Support.fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative
-          M L.1 m (originCube d m) (n - (l : ℤ))
+          M L.val m (originCube d m) (n - (l : ℤ))
           (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega =
         Ch02.finsetSupReal (descendantsAtScale (originCube d m) (n - (l : ℤ)))
-          (fun R => Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.1 m
+          (fun R => Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.val m
             (originCube d m) R
             (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega) := rfl
     rw [hsupdef, RestrictionLawCarrier.finsetSupReal_eq_sup' _ hne, hR0eq]
-    have hle : Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.1 m
+    have hle : Support.fluxCorrectedNormalizedBlockResponseRepresentative M L.val m
         (originCube d m) R0
         (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega ≤
         Maj R0 omega := by
       rw [← hrep L R0]
-      exact hmaj L.1 L.2 l R0 hR0
+      exact hmaj L.val L.property l R0 hR0
     refine le_trans (ENNReal.ofReal_le_ofReal hle) ?_
     have hsingle : ENNReal.ofReal (Maj R0 omega) ^ (p / 2) ≤
         ∑ R ∈ descendantsAtScale (originCube d m) (n - (l : ℤ)),

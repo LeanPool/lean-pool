@@ -143,7 +143,7 @@ noncomputable def eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ) :
         ⨆ v : ↥(latticeAnnulusSet d (k.val - 2) m k.val),
           ENNReal.ofReal
             ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
-                lambdaAnnulusAtom M k.val (triadicLatticePoint (k.val - 2) v.1) omega -
+                lambdaAnnulusAtom M k.val (triadicLatticePoint (k.val - 2) v.val) omega -
               Ccg)) ≤ 1}
 
 theorem measurableSet_eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ) :
@@ -155,12 +155,12 @@ theorem measurableSet_eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ) :
           ⨆ v : ↥(latticeAnnulusSet d (k.val - 2) m k.val),
             ENNReal.ofReal
               ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
-                  lambdaAnnulusAtom M k.val (triadicLatticePoint (k.val - 2) v.1) omega -
+                  lambdaAnnulusAtom M k.val (triadicLatticePoint (k.val - 2) v.val) omega -
                 Ccg) := by
     refine Measurable.iSup fun k => Measurable.const_mul ?_ _
     refine Measurable.iSup fun v => ?_
-    exact ((measurable_lambdaAnnulusAtom M k.1
-      (triadicLatticePoint (k.1 - 2) v.1)).const_mul _).sub_const _ |>.ennreal_ofReal
+    exact ((measurable_lambdaAnnulusAtom M k.val
+      (triadicLatticePoint (k.val - 2) v.val)).const_mul _).sub_const _ |>.ennreal_ofReal
   exact h measurableSet_Iic
 
 /-- `𝒢₀` is monotone in the displayed constant: raising
@@ -200,7 +200,7 @@ noncomputable def eventG1 (M : ABKModel d) (m : ℤ) (s T : ℝ) :
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.val k))) ^ 2) ≤
+                    (shellW2InfNormAt (triadicLatticePoint k v.val) k (omega.val k))) ^ 2) ≤
         ENNReal.ofReal (T ^ 2)}
 
 theorem mem_eventG1_iff (M : ABKModel d) (m : ℤ) (s T : ℝ)
@@ -216,7 +216,7 @@ theorem mem_eventG1_iff (M : ABKModel d) (m : ℤ) (s T : ℝ)
               (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                   ⨆ v : ↥(latticeCubeSet d k m),
                     ENNReal.ofReal
-                      (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.val k))) ^ 2) ≤
+                      (shellW2InfNormAt (triadicLatticePoint k v.val) k (omega.val k))) ^ 2) ≤
           ENNReal.ofReal (T ^ 2)) :=
   Iff.rfl
 
@@ -227,7 +227,7 @@ theorem measurableSet_eventG1 (M : ABKModel d) (m : ℤ) (s T : ℝ) :
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
           shellW1InfGradNorm m (omega.val k.val)) := by
     refine Measurable.tsum (L := SummationFilter.unconditional {k : ℤ // m ≤ k}) fun k => ?_
-    exact ((measurable_shellW1InfGradNorm m).comp (measurable_shellAt k.1)).const_mul
+    exact ((measurable_shellW1InfGradNorm m).comp (measurable_shellAt k.val)).const_mul
       _ |>.ennreal_ofReal
   have h2 : Measurable fun omega : Cutoff.CutoffSample d =>
       ∑' n : {n : ℤ // n ≤ m},
@@ -237,12 +237,12 @@ theorem measurableSet_eventG1 (M : ABKModel d) (m : ℤ) (s T : ℝ) :
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.val k))) ^ 2 := by
+                    (shellW2InfNormAt (triadicLatticePoint k v.val) k (omega.val k))) ^ 2 := by
     refine Measurable.tsum (L := SummationFilter.unconditional {n : ℤ // n ≤ m})
       fun n => Measurable.const_mul ?_ _
     refine Finset.measurable_sum _ fun k _ => Measurable.pow_const ?_ 2
     refine Measurable.const_mul (Measurable.iSup fun v => ?_) _
-    exact ((measurable_shellW2InfNormAt (triadicLatticePoint k v.1) k).comp
+    exact ((measurable_shellW2InfNormAt (triadicLatticePoint k v.val) k).comp
       (measurable_shellAt k)).ennreal_ofReal
   exact (h1 measurableSet_Iic).inter (h2 measurableSet_Iic)
 
@@ -272,7 +272,7 @@ noncomputable def eventG2 (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
             ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
               ENNReal.ofReal
                 (annularErrorObservable M n.val s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega) ^ 2)) ≤
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega) ^ 2)) ≤
       ENNReal.ofReal (ep ^ 2)}
 
 theorem mem_eventG2_iff (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
@@ -285,7 +285,7 @@ theorem mem_eventG2_iff (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
               ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
                 ENNReal.ofReal
                   (annularErrorObservable M n.val s
-                    (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1)
+                    (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val)
                       omega) ^ 2)) ≤
         ENNReal.ofReal (ep ^ 2) :=
   Iff.rfl
@@ -300,15 +300,15 @@ theorem measurableSet_eventG2 (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s}
             ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
               ENNReal.ofReal
                 (annularErrorObservable M n.val s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1)
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val)
                     omega) ^ 2) := by
     refine Measurable.const_mul ?_ _
     refine Measurable.tsum (L := SummationFilter.unconditional {j : ℤ // j ≤ m}) fun j =>
-      Measurable.tsum (L := SummationFilter.unconditional {n : ℤ // n ≤ j.1 - 1}) fun n => ?_
+      Measurable.tsum (L := SummationFilter.unconditional {n : ℤ // n ≤ j.val - 1}) fun n => ?_
     refine Measurable.const_mul (Measurable.iSup fun v => ?_) _
     exact (((measurable_annularErrorObservable M n.val s).comp
       (Cutoff.measurable_translateCutoffSample
-        (triadicLatticePoint n.val v.1))).pow_const 2).ennreal_ofReal
+        (triadicLatticePoint n.val v.val))).pow_const 2).ennreal_ofReal
   exact h measurableSet_Iic
 
 /-- `𝒢₂` is monotone in its threshold. -/

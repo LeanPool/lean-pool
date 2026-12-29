@@ -256,7 +256,7 @@ theorem ae_forall_parentTruncatedTwo_fluxCorrected_eq_representative [NeZero d]
           fluxCorrectedNormalizedBlockResponseRepresentative M L.val m (originCube d m) R
             (isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
     MeasureTheory.ae_all_iff.2 fun L =>
-      ae_forall_normalizedBlockResponseMax_fluxCorrected_eq_representative M L.1 m
+      ae_forall_normalizedBlockResponseMax_fluxCorrected_eq_representative M L.val m
         (originCube d m) (isotropicComparatorMatrix (Annealed.sigmaBar M m))
   filter_upwards [hall] with omega homega L hL t
   exact parentTruncatedTwo_fluxCorrected_eq_ofReal_representative M L m n hn t omega

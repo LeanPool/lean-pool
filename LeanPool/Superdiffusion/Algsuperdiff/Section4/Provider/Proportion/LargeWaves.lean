@@ -195,7 +195,7 @@ theorem eventG1a_lhs_le_rowGE (M : ABKModel d) {sprime : ℝ}
       ≤ ∑' k : {k : ℤ // m ≤ k},
           ENNReal.ofReal (wt sprime m k.val * atomG1a M k.val omega) :=
         tsum_le_tsum fun k => ENNReal.ofReal_le_ofReal
-          (score_le_wt_mul_atomG1a M hsle k.2 omega)
+          (score_le_wt_mul_atomG1a M hsle k.property omega)
     _ ≤ ∑' k : ℤ, ENNReal.ofReal (wt sprime m k * atomG1a M k omega) :=
         tsum_comp_le_tsum_of_injective Subtype.val_injective
           (fun k : ℤ => ENNReal.ofReal (wt sprime m k * atomG1a M k omega))
