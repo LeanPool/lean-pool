@@ -111,8 +111,7 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
   obtain ⟨hμp, hμd⟩ := KB2_split μ μd μp μm hd.1 hμm hE (hd.2.1 E hE hEpol) hEp
   have hvi : ∀ f : ↥(Problem.dirichlet.carrier Ω) → ℝ,
       ∫ᵛ x, f x ∂<•μd = ∫ x, f x ∂(μ.restrict Eᶜ) := fun f => by
-    rw [hμd]
-    exact VectorMeasure.integral_toSignedMeasure
+    simpa only [hμd] using VectorMeasure.integral_toSignedMeasure
   have hrep := hT.1
   set r : ℝ := (n : ℝ) + 1 with hrdef
   have hr : (n : ℝ) < r := by rw [hrdef]; linarith

@@ -411,7 +411,7 @@ variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (_ha : IsCaratheodory Ω a) (_hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
     (_ha0 : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), a x 0 = 0)
     -- Assumption (T), with its constant `M₀`
-    (u : (Fin n → ℝ) → ℝ) (_hu : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (u : (Fin n → ℝ) → ℝ)
     (M₀ : ℝ)
     (_hT : ∀ (k : ℝ) (hk : 0 < k), ∃ w : ↥(P.testSubmodule Ω p),
       (w : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -437,11 +437,12 @@ variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
       IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut x)))
 
-include P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm ut _hutm _hut
+include P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u M₀ _hT m _hm ut _hutm _hut
 
 /-- `lem:level#step2`: `𝒯 = m_k ⌞ {ū̃ > ℓ} - ς_ℓ` is an energy measure,
 `ς_ℓ` does not charge polar sets, the identity for `w ∈ V ∩ L^∞(Ω)`, and `ς_ℓ({ū̃ < ℓ}) = 0`. -/
 theorem lem_level.step2
+    (_hu : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))))
     -- `m_*` (lem:trunc, (ts2))
     (mstar : SignedMeasure ↥(P.carrier Ω))
     (_hmstar : ∀ k : ℝ, 0 < k →

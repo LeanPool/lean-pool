@@ -222,7 +222,7 @@ theorem lem_level {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
   obtain ⟨Y₀, hY₀⟩ := (hY k₀ hk₀).1
   obtain ⟨hTestEnergy, _, hPolar, _, _, hSupport⟩ :=
     lem_level.step2 P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0
-      u _hu M₀ _hT m _hm ut _hutm _hut mstar _hmstar ℓ _hℓ k₀ hk₀ ς hςM
+      u M₀ _hT m _hm ut _hutm _hut _hu mstar _hmstar ℓ _hℓ k₀ hk₀ ς hςM
       (hAdmissible k₀ hk₀) Y₀ hY₀
   have hLimSmooth (k : ℝ) (hk : (ℓ : ℝ) < k) (Y : SobolevSpace Ω p)
       (hYv : Y.value =ᵐ[μ] (fun x => max (min (u x) k - ℓ) 0))
@@ -259,10 +259,10 @@ theorem lem_level {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
     obtain ⟨V, hV, -⟩ := _hT ℓ hℓ₀
     obtain ⟨W, hW, -⟩ := _hT k₀ (hℓ₀.trans hk₀)
     have hStep3 := lem_level.step3 Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth
-      u ut _hutm G m mstar _hmstar ℓ _hℓ M₀ V hV W hW hRamp
+      u ut _hutm G m mstar _hmstar ℓ _hℓ M₀ V hV W hRamp
       (fun ε hε he φ K hLip hB => (hId k₀ hk₀ W hW ε hε
         (by dsimp [k₀]; linarith) φ K hLip hB).2.2)
-      ⟨Y₀, hY₀⟩ ς (fun φ hφ => hInterior φ hφ hφ.1 hφ.2.1) hLimSmooth
+      hW ⟨Y₀, hY₀⟩ ς (fun φ hφ => hInterior φ hφ hφ.1 hφ.2.1) hLimSmooth
     intro k hk
     exact ⟨(hY k hk).1, fun Y hYv => ⟨(hY k hk).2 Y hYv,
       fun φ hφ hφc => hStep3.2.2 k hk Y hYv φ hφ hφc⟩⟩

@@ -188,7 +188,7 @@ variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (ha : IsCaratheodory Ω a) (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
-    (u : (Fin n → ℝ) → ℝ) (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
+    (u : (Fin n → ℝ) → ℝ) (ut : (Fin n → ℝ) → ℝ)
     (G : (Fin n → ℝ) → (Fin n → ℝ))
     (m : ℝ → SignedMeasure ↥(Problem.dirichlet.carrier Ω))
     (ℓ : ℕ) (hℓ : 1 ≤ ℓ) (M₀ : ℝ)
@@ -196,14 +196,12 @@ variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hV : (V : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => trunc ℓ (by exact_mod_cast (zero_lt_one.trans_le hℓ)) (u x))
     (W : SobolevSpace Ω p)
-    (_hW : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x => trunc ((ℓ : ℝ) + 1) (by positivity) (u x))
     (hRamp : ∀ ε : ℝ, 0 < ε →
       (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G ℓ ε x) ∧
       Integrable (levelEnergyDensity a u G ℓ ε) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
       (∫ x in (Ω : Set (Fin n → ℝ)), levelEnergyDensity a u G ℓ ε x) ≤ M₀)
 
-include Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth u ut _hutm G m ℓ hℓ M₀ V hV W _hW hRamp
+include Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth u ut G m ℓ hℓ M₀ V hV W hRamp
 
 private theorem level_boundary_mass_limit
     -- (eq:level-id) at the height k = ℓ + 1, with W representing T_k ū.
@@ -420,8 +418,6 @@ variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hV : (V : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => trunc ℓ (by exact_mod_cast (zero_lt_one.trans_le hℓ)) (u x))
     (W : SobolevSpace Ω p)
-    (_hW : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x => trunc ((ℓ : ℝ) + 1) (by positivity) (u x))
     (hRamp : ∀ ε : ℝ, 0 < ε →
       (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G ℓ ε x) ∧
       Integrable (levelEnergyDensity a u G ℓ ε) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
@@ -440,11 +436,13 @@ variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
               dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
 
 include Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth u ut hutm G m mstar hmstar ℓ hℓ M₀ V hV W
-  _hW hRamp hId
+  hRamp hId
 
 /-- `lem:level#step3`: the boundary strip bound for all ramp widths
 in `(0, 1)` and the extension of (eq:Y-eq) to ambient tests in the Dirichlet problem. -/
 theorem lem_level.step3
+    (_hW : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+      fun x => trunc ((ℓ : ℝ) + 1) (by positivity) (u x))
     (hUpper : ∃ Y : SobolevSpace Ω p, Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x =>
       max (min (u x) ((ℓ : ℝ) + 1) - ℓ) 0)
     (ς : Measure ↥(Problem.dirichlet.carrier Ω)) [IsFiniteMeasure ς]
@@ -505,7 +503,7 @@ theorem lem_level.step3
         (integrable_const (μ := σ) (1 : ℝ)) univ MeasurableSet.univ
         (fun x _ => hdpos x x.property) hc)
   obtain ⟨hτlim, hηInt, hτle⟩ := level_boundary_mass_limit Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a
-    ha hgrowth u ut hutm G m ℓ hℓ M₀ V hV W _hW hRamp hId
+    ha hgrowth u ut G m ℓ hℓ M₀ V hV W hRamp hId
   have extend_limit (φ : (Fin n → ℝ) → ℝ) (hφ : ContDiff ℝ ∞ φ)
       (hφc : HasCompactSupport φ) {Lφ : ℝ}
       (hL : Tendsto (fun ε : ℝ => ∫ x, φ x * e ε x ∂μ) (𝓝[>] 0) (𝓝 Lφ)) :
