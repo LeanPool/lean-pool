@@ -57,12 +57,9 @@ theorem hasZeroMean_productInductionAction (u : TransverseRealW1Inf)
   have hlap : productCoeffCLM 0 0 i (productLaplacianFromH2 B) = 0 := by
     rw [productCoeffCLM_productLaplacianFromH2]
     simp [productFrequencyEnergy]
-  have e1 : productL2ToHMinus2 (productLaplacianFromH2 B) i 0 0 = 0 := by
-    rw [productL2ToHMinus2_apply, hlap, zero_div]
   have e2 : productWeakCurl (productCrossWithVelocity u (productH2Embedding B)) i 0 0 = 0 := by
     fin_cases i <;> simp
-  simp only [FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply, e1, e2, smul_zero,
-    add_zero]
+  simp only [hlap, e2, smul_zero, add_zero]
 
 /-- The constant field `e₀ = (1, 0, 0)` on the product torus. -/
 private def constantField : ProductC3L2 :=
