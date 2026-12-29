@@ -1,0 +1,77 @@
+slug: cm-hodge-structures
+title: Hodge structures of CM type and Pohlmann's criterion
+summary: >-
+  A rational Hodge structure of weight one with complex multiplication is a finite direct sum of
+  rank-one Hodge structures over CM fields. The project proves Pohlmann's criterion, which finds
+  the rational classes of type (p, p) in its exterior powers from the action of a Galois group on
+  complex embeddings. It also proves the reduction of these classes to relations between four CM
+  types, and the existence of a polarized Hodge structure for each CM type.
+branch: algebraic geometry
+entry_module: LeanPool.CMHodgeStructures
+authors:
+  - OpenAI
+  - Michel Hua
+source:
+  title: The rational Hodge conjecture for CM abelian varieties
+  url: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/032.md
+  paper_url: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf
+  github_repo: openai/math
+  commit: 0364b3e06d1c3b91010358658966a9ae79491f15
+  project_path: lean/OAI/AlgebraicGeometry/ComplexMultiplication
+  notes: >-
+    The 24 files on which GaloisCMType.lean depends, ported from Lean 4.34.1 to Lean 4.36.0,
+    with the namespaces merged into one. They contain the linear algebra of Section 2 of the
+    paper. The theorem on algebraic cycles, about 33,000 files, is not included. Pohlmann.lean
+    is new.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The openai/math README says that its manuscripts and proof artifacts were produced by an unnamed
+  internal OpenAI model. The port and Pohlmann.lean were written with an AI system.
+main_declarations:
+  - LeanPool.CMHodgeStructures.CMDecomposition.span_rational_exteriorPureSubspace
+  - LeanPool.CMHodgeStructures.CMDecomposition.rational_mem_exteriorPureSubspace_iff
+  - LeanPool.CMHodgeStructures.CMDecomposition.rational_exterior_hodge_oddSwitchChain
+  - LeanPool.CMHodgeStructures.CMCoefficientField.exists_polarized_hodgeStructure
+main_results:
+  - declaration: LeanPool.CMHodgeStructures.CMDecomposition.span_rational_exteriorPureSubspace
+    informal: >-
+      For a rational Hodge structure of weight one which is a finite direct sum of rank-one
+      Hodge structures over CM fields, and for every natural number p, the complex span of the
+      rational vectors of type (p, p) in the 2p-th exterior power is the span of the embedding
+      monomials balanced at every element of the Galois group of a common Galois CM field.
+    source_ref: >-
+      Pohlmann, Ann. of Math. 88 (1968); recalled in Section 1 of the paper; the proof of this
+      form is new here
+  - declaration: LeanPool.CMHodgeStructures.CMDecomposition.rational_mem_exteriorPureSubspace_iff
+    informal: >-
+      Under the same hypotheses, a rational vector of the 2p-th exterior power is of type (p,
+      p) if and only if it is supported on the monomials balanced at every element of the
+      Galois group.
+    source_ref: >-
+      Section 2 of the paper for the direct implication; the converse is new here
+  - declaration: LeanPool.CMHodgeStructures.CMDecomposition.rational_exterior_hodge_oddSwitchChain
+    informal: >-
+      If a rational vector of type (p, p) has a nonzero coefficient on a monomial, the sign
+      functions of the first p factors are joined to the negatives of those of the last p
+      factors by a finite chain of moves replacing two odd sign functions by two odd sign
+      functions with the same sum.
+    source_ref: >-
+      Proposition 2.6 of the paper, combinatorial part of the proof
+  - declaration: LeanPool.CMHodgeStructures.CMCoefficientField.exists_polarized_hodgeStructure
+    informal: >-
+      For a Galois CM field K contained in the complex numbers and a sign function v on its Galois
+      group that is odd under complex conjugation, there is a Hodge structure of weight one on K,
+      with K acting by Hodge endomorphisms, whose CM type is v and which has a polarization.
+    source_ref: >-
+      Section 2 of the paper, before Theorem 2.5
+tags:
+  - hodge-structures
+  - complex-multiplication
+  - exterior-powers
+  - galois-descent
+msc:
+  - 14C30
+  - 14K22
+  - 11G15

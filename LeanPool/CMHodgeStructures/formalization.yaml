@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Hodge structures of CM type and Pohlmann's criterion
+  description: >-
+    A rational Hodge structure of weight one with complex multiplication is a finite direct sum
+    of rank-one Hodge structures over CM fields. The project proves Pohlmann's criterion, which
+    finds the rational classes of type (p, p) in its exterior powers from the action of a Galois
+    group on complex embeddings. It also proves the reduction of these classes to relations
+    between four CM types, and the existence of a polarized Hodge structure for each CM type.
+  authors:
+  - OpenAI
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 14C30
+  - 14K22
+  - 11G15
+sources:
+- title: The rational Hodge conjecture for CM abelian varieties
+  relationship: formalizes
+  note: >-
+    Only the linear algebra and the combinatorics of Section 2. Abelian varieties, algebraic
+    cycles and the main theorem of the paper are not included.
+  id: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/032.md
+  relationship: adapts
+  note: 'Source revision recorded on import: 0364b3e06d1c3b91010358658966a9ae79491f15.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.CMHodgeStructures.CMDecomposition.span_rational_exteriorPureSubspace
+  - declaration: LeanPool.CMHodgeStructures.CMDecomposition.rational_mem_exteriorPureSubspace_iff
+  - declaration: LeanPool.CMHodgeStructures.CMDecomposition.rational_exterior_hodge_oddSwitchChain
+  - declaration: LeanPool.CMHodgeStructures.CMCoefficientField.exists_polarized_hodgeStructure
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI. The port to Lean 4.36.0 and Pohlmann.lean were written with an AI system.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
