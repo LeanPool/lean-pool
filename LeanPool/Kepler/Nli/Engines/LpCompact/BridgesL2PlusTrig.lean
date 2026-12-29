@@ -84,6 +84,46 @@ noncomputable def rhazimCosTarget (rhSlot : Fin 3) (negSign : Bool) (Lc0 : ℝ) 
     let d4 := deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4)
     if negSign then d4 - c * su else c * su - d4
 
+/-- The five nodes which add up the squared edge lengths, folded on top of a stack that satisfies
+the prelude invariant. -/
+private theorem fold_sumXBlock (accSu : List ((Fin 6 → ℝ) → ℝ)) (hinvSu : LpPreludeInv accSu)
+    (b4 : ℕ) (hlSu : accSu.length = b4) :
+    let s0f : (Fin 6 → ℝ) → ℝ := fun x => x 0 * x 0 + x 1 * x 1
+    let s1f : (Fin 6 → ℝ) → ℝ := fun x => s0f x + x 2 * x 2
+    let s2f : (Fin 6 → ℝ) → ℝ := fun x => x 3 * x 3 + x 4 * x 4
+    let s3f : (Fin 6 → ℝ) → ℝ := fun x => s2f x + x 5 * x 5
+    FoldI evalLpFunI [mk2 2 6 7, mk2 2 b4 8, mk2 2 9 10, mk2 2 (b4+2) 11, mk2 2 (b4+1) (b4+3)]
+      accSu = some ([sumX, s3f, s2f, s1f, s0f] ++ accSu) := by
+  intro s0f s1f s2f s3f
+  have hs4_eq : (fun x => s1f x + s3f x) = sumX := by
+    funext x
+    unfold sumX
+    simp only [s3f, s2f, s1f, s0f]
+    ring
+  have h24 : 24 ≤ accSu.length := hinvSu.hlen
+  have k0 : evalLpFunI accSu (mk2 2 6 7) = some s0f := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [hx_at hinvSu 0 6, hx_at hinvSu 1 7]
+  have k1 : evalLpFunI ([s0f] ++ accSu) (mk2 2 b4 8) = some s1f := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [show b4 = accSu.length + [].length from by simp
+      [hlSu], get_head_lp s0f [] accSu, idxGetG_append _ accSu 8 (by omega), hx_at hinvSu 2
+      8]
+  have k2 : evalLpFunI ([s1f, s0f] ++ accSu) (mk2 2 9 10) = some s2f := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [idxGetG_append _ accSu 9 (by omega), hx_at
+      hinvSu 3 9, idxGetG_append _ accSu 10 (by omega), hx_at hinvSu 4 10]
+  have k3 : evalLpFunI ([s2f, s1f, s0f] ++ accSu) (mk2 2 (b4+2) 11) = some s3f := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [show b4+2 = accSu.length + [s1f, s0f].length
+      from by simp [hlSu], get_head_lp s2f _ accSu, idxGetG_append _ accSu 11 (by omega),
+      hx_at hinvSu 5 11]
+  have k4 : evalLpFunI ([s3f, s2f, s1f, s0f] ++ accSu) (mk2 2 (b4+1) (b4+3)) = some sumX := by
+    rw [← hs4_eq]; simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show b4+1 = accSu.length + [s0f].length from by simp [hlSu], get_in_m_lp [s3f, s2f]
+      [s0f] accSu s1f,
+        show b4+3 = accSu.length + [s2f, s1f, s0f].length from by simp [hlSu], get_head_lp
+          s3f _ accSu]
+  exact fold_cons_eq k0 (fold_cons_eq k1 (fold_cons_eq k2 (fold_cons_eq k3 (fold_cons_eq k4
+    rfl))))
+
 private theorem fold_rhazim_cos_tail (negSign : Bool)
     (remQ u0 u1 u2 u3 v0 v1 v2 v3 : OxI.QR)
     (accL : List ((Fin 6 → ℝ) → ℝ)) (b0 idxL : Nat) (fL : (Fin 6 → ℝ) → ℝ)
@@ -229,37 +269,10 @@ private theorem fold_rhazim_cos_tail (negSign : Bool)
   set s1f : (Fin 6 → ℝ) → ℝ := fun x => s0f x + x 2 * x 2
   set s2f : (Fin 6 → ℝ) → ℝ := fun x => x 3 * x 3 + x 4 * x 4
   set s3f : (Fin 6 → ℝ) → ℝ := fun x => s2f x + x 5 * x 5
-  have hs4_eq : (fun x => s1f x + s3f x) = sumX := by
-    funext x
-    unfold sumX
-    simp only [s3f, s2f, s1f, s0f]
-    ring
   have hfS : FoldI evalLpFunI [mk2 2 6 7, mk2 2 b4 8, mk2 2 9 10, mk2 2 (b4+2) 11, mk2 2 (b4+1)
     (b4+3)] accSu =
-      some ([sumX, s3f, s2f, s1f, s0f] ++ accSu) := by
-    have h24 : 24 ≤ accSu.length := hinvSu.hlen
-    have k0 : evalLpFunI accSu (mk2 2 6 7) = some s0f := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [hx_at hinvSu 0 6, hx_at hinvSu 1 7]
-    have k1 : evalLpFunI ([s0f] ++ accSu) (mk2 2 b4 8) = some s1f := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show b4 = accSu.length + [].length from by simp
-        [hlSu, b4], get_head_lp s0f [] accSu, idxGetG_append _ accSu 8 (by omega), hx_at hinvSu 2
-        8]
-    have k2 : evalLpFunI ([s1f, s0f] ++ accSu) (mk2 2 9 10) = some s2f := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [idxGetG_append _ accSu 9 (by omega), hx_at
-        hinvSu 3 9, idxGetG_append _ accSu 10 (by omega), hx_at hinvSu 4 10]
-    have k3 : evalLpFunI ([s2f, s1f, s0f] ++ accSu) (mk2 2 (b4+2) 11) = some s3f := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show b4+2 = accSu.length + [s1f, s0f].length
-        from by simp [hlSu, b4], get_head_lp s2f _ accSu, idxGetG_append _ accSu 11 (by omega),
-        hx_at hinvSu 5 11]
-    have k4 : evalLpFunI ([s3f, s2f, s1f, s0f] ++ accSu) (mk2 2 (b4+1) (b4+3)) = some sumX := by
-      rw [← hs4_eq]; simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show b4+1 = accSu.length + [s0f].length from by simp [hlSu, b4], get_in_m_lp [s3f, s2f]
-        [s0f] accSu s1f,
-          show b4+3 = accSu.length + [s2f, s1f, s0f].length from by simp [hlSu, b4], get_head_lp
-            s3f _ accSu]
-    exact fold_cons_eq k0 (fold_cons_eq k1 (fold_cons_eq k2 (fold_cons_eq k3 (fold_cons_eq k4
-      rfl))))
+      some ([sumX, s3f, s2f, s1f, s0f] ++ accSu) :=
+    fold_sumXBlock accSu hinvSu b4 hlSu
   set accS := [sumX, s3f, s2f, s1f, s0f] ++ accSu
   have hinvS : LpPreludeInv accS := hinvSu.append _
   have hlS : accS.length = b4 + 5 := by simp [accS, hlSu, b4]
