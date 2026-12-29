@@ -30,11 +30,19 @@ noncomputable def LValueData.centralRep : Representation ℂ (Gf D.E Unit) Y.aux
 character `AuxPair.b` at det(1, z), for z in the finite adelic U(1). -/
 noncomputable def LValueData.twistedCentralOp := (Y.auxPair.b.val (detFin 1 z)).val • Y.centralRep z
 
+private lemma centralRep_pairing (z : Gf D.E Unit) (x y : Y.auxPair.FormV) :
+    (Y.centralRep z (Y.centralRep z⁻¹ x)).innerAt 1 (Y.centralRep z y) =
+      (Y.centralRep z⁻¹ x).innerAt 1 y := by
+  with_unfolding_all exact
+    (congr(_ * $(smoothPairing_formTranslation _ _ (Y.centralRep z⁻¹ x).toSmoothForm
+      y.toSmoothForm)) : (Y.centralRep z (Y.centralRep z⁻¹ x)).innerAt 1
+      (Y.centralRep z y) = (Y.centralRep z⁻¹ x).innerAt 1 y)
+
 lemma LValueData.inner_twistedCentralOp x y : inner ℂ x (Y.twistedCentralOp z y) =
-  inner ℂ (Y.twistedCentralOp z⁻¹ x) y := by with_unfolding_all simpa [twistedCentralOp,
-  ← Circle.coe_inv_eq_conj, ← MonoidHom.inr_apply, field] using!
-  (congr(_ * $(smoothPairing_formTranslation _ _ (Y.centralRep z⁻¹ x).toSmoothForm
-  y.toSmoothForm)) : (Y.centralRep z (Y.centralRep z⁻¹ x)).innerAt 1 (Y.centralRep z y) = _)
+  inner ℂ (Y.twistedCentralOp z⁻¹ x) y := by
+  simpa [inner, twistedCentralOp, inner_smul_right, inner_smul_left, ← Circle.coe_inv_eq_conj,
+    ← MonoidHom.inr_apply, field] using
+    (centralRep_pairing Y z x y)
 
 /-- For a lift datum Y and z in U(1)(𝔸_f), the operator `LValueData.twistedCentralOp` at z⁻¹ carries
 the kernel form `LValueData.kernelForm` at g to the kernel form at gz. -/
@@ -61,7 +69,7 @@ lemma DenominatorLe.rank_one_bound {l : PrimePadicIso} {β} (h :
   by_cases Y.trivialLift = 0
   · simp [*, Real.exp_nonneg]
   choose s hs _ using exists_reps_integralAbove (K := Y.chosenLevel) l.1
-  simpa [inner_sum, inner_twistedCentralOp, twistedCentralOp_trivialLift,
+  simpa [inner_sum, inner_twistedCentralOp, twistedCentralOp_trivialLift, inner_smul_right,
     Submodule.starProjection_singleton ℂ, field] using h _ (finrank_span_singleton ‹_›) _ ![∑ i,
     Y.twistedCentralOp (s i)⁻¹ Ξ'] (fun _ ↦ hΞ.1) fun 0 ↦ ⟨sum_mem fun _ _ _ ↦ by
     erw [weylGauge_smul, Y.b_hasWeight.norm_padic_det, one_mul, ← weylGauge_mul] <;> try apply hΞ'.1
@@ -78,7 +86,7 @@ lemma DenominatorLe.rank_one_bound {l : PrimePadicIso} {β} (h :
               congr((Y.centralRep _ $hH).val))⟩,
           funext fun ⟨_, g⟩ ↦ by
             simpa [hA, twistedCentralOp_kernelForm, mul_comm' g, theta_eq_inner_kernelForm,
-              sum_inner, inner_twistedCentralOp, trivialLift, classSum,
+              sum_inner, inner_sum, inner_twistedCentralOp, trivialLift, classSum,
               (hs · ▸ Y.kernelForm_invariant.elim apply_doubleCoset_out _), -MonoidHom.coe_range,
               Submodule.mem_orthogonal_singleton_iff_inner_right] using
               (Y.twistedCentralOp_trivialLift g⁻¹ ▸ m :)⟩⟩
