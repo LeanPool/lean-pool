@@ -182,48 +182,65 @@ private theorem vorticityFinal_chain_pointwise_bound
           (fun _ _ => by positivity)).trans A6
 
 /-- The pointwise bound of the velocity gradient on a smaller box. -/
-theorem vorticityFinal_gradBound (M Kw K1 K2' : ℝ) (hM : 0 ≤ M) : ∃ K : ℝ, 0 ≤ K ∧ ∀ (x₀ : Vec3)
-    (a t₀ : ℝ) (U : Fin 3 → Vec3 × ℝ → ℝ) (G Ω1 F : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ) (D2 Ω2 F' : Fin
-    3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ) (F'' : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ), a + 1
-    / 32 < t₀ → t₀ ≤ a + 1 → (∀ i, MemLp (U i) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a
-    t₀))) → (∀ᵐ z ∂(volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀)), ∀ i, |U i z| ≤ M) → (∀ i
-    j, MemLp (G i j) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) → (∀ i j k, MemLp
-    (D2 i j k) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) → (∀ i j, MemLp (Ω1 i j) 2
-    (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) → (∀ i j k, MemLp (Ω2 i j k) 2
-    (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) → (∀ i j, MemLp (F i j) 2
-    (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) → (∀ i j m, MemLp (F' i j m) 2
-    (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) → (∀ i j m k, MemLp (F'' i j m k) 2
-    (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) → (∀ i j : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ,
-    ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
-    ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, U i y * spatialPartial ψ j y = -∫ y in vec3Ball x₀
-    (43 / 64) ×ˢ Ioo a t₀, G i j y * ψ y) → (∀ i j k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ :
-    ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ → ∫ y in vec3Ball
-    x₀ (43 / 64) ×ˢ Ioo a t₀, G i j y * spatialPartial ψ k y = -∫ y in vec3Ball x₀ (43 / 64) ×ˢ
-    Ioo a t₀, D2 i j k y * ψ y) → (∀ i j : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ →
-    HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ → ∫ y in vec3Ball x₀ (43
-    / 64) ×ˢ Ioo a t₀, vorticityCurl G i y * spatialPartial ψ j y = -∫ y in vec3Ball x₀ (43 / 64)
-    ×ˢ Ioo a t₀, Ω1 i j y * ψ y) → (∀ i j k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ →
-    HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ → ∫ y in vec3Ball x₀ (43
-    / 64) ×ˢ Ioo a t₀, Ω1 i j y * spatialPartial ψ k y = -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a
-    t₀, Ω2 i j k y * ψ y) → (∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
-    tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ → ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, ∑ i
-    : Fin 3, U i y * spatialPartial ψ i y = 0) → (∀ i : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ :
-    ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ → ∫ y in vec3Ball
-    x₀ (43 / 64) ×ˢ Ioo a t₀, vorticityCurl G i y * (-timePartial ψ y - ∑ j : Fin 3,
-    spatialSecondPartial ψ j j y) = -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, ∑ j : Fin 3, F i j
-    y * spatialPartial ψ j y) → (∀ i m : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ →
-    HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ → ∫ y in vec3Ball x₀ (43
-    / 64) ×ˢ Ioo a t₀, Ω1 i m y * (-timePartial ψ y - ∑ j : Fin 3, spatialSecondPartial ψ j j y) =
-    -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, ∑ j : Fin 3, F' i j m y * spatialPartial ψ j y) →
-    (∀ i m k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ
-    ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ → ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, Ω2 i m k y *
-    (-timePartial ψ y - ∑ j : Fin 3, spatialSecondPartial ψ j j y) = -∫ y in vec3Ball x₀ (43 / 64)
-    ×ˢ Ioo a t₀, ∑ j : Fin 3, F'' i j m k y * spatialPartial ψ j y) → (∀ i, ∫ y in vec3Ball x₀ (43
-    / 64) ×ˢ Ioo a t₀, (vorticityCurl G i y ^ 2 + ∑ j : Fin 3, F i j y ^ 2) ≤ Kw) → (∀ i m, ∫ y in
-    vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, (Ω1 i m y ^ 2 + ∑ j : Fin 3, F' i j m y ^ 2) ≤ K1) → (∀ i m
-    k, ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, (Ω2 i m k y ^ 2 + ∑ j : Fin 3, F'' i j m k y ^ 2)
-    ≤ K2') → ∀ᵐ z ∂(volume.restrict (vec3Ball x₀ (38 / 64) ×ˢ Ioo (a + 1 / 64) t₀)), ∀ i j, |G i j
-    z| ≤ K := by
+theorem vorticityFinal_gradBound (M Kw K1 K2' : ℝ) (hM : 0 ≤ M) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (x₀ : Vec3) (a t₀ : ℝ) (U : Fin 3 → Vec3 × ℝ → ℝ)
+      (G Ω1 F : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ)
+      (D2 Ω2 F' : Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ)
+      (F'' : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ),
+    a + 1 / 32 < t₀ → t₀ ≤ a + 1 →
+    (∀ i, MemLp (U i) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ᵐ z ∂(volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀)), ∀ i, |U i z| ≤ M) →
+    (∀ i j, MemLp (G i j) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ i j k, MemLp (D2 i j k) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ i j, MemLp (Ω1 i j) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ i j k, MemLp (Ω2 i j k) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ i j, MemLp (F i j) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ i j m, MemLp (F' i j m) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ i j m k, MemLp (F'' i j m k) 2 (volume.restrict (vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀))) →
+    (∀ i j : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, U i y * spatialPartial ψ j y =
+        -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, G i j y * ψ y) →
+    (∀ i j k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, G i j y * spatialPartial ψ k y =
+        -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, D2 i j k y * ψ y) →
+    (∀ i j : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, vorticityCurl G i y * spatialPartial ψ j y =
+        -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, Ω1 i j y * ψ y) →
+    (∀ i j k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, Ω1 i j y * spatialPartial ψ k y =
+        -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, Ω2 i j k y * ψ y) →
+    (∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, ∑ i : Fin 3, U i y * spatialPartial ψ i y = 0) →
+    (∀ i : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+          vorticityCurl G i y * (-timePartial ψ y - ∑ j : Fin 3, spatialSecondPartial ψ j j y) =
+        -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀, ∑ j : Fin 3, F i j y * spatialPartial ψ j y) →
+    (∀ i m : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+          Ω1 i m y * (-timePartial ψ y - ∑ j : Fin 3, spatialSecondPartial ψ j j y) =
+        -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+          ∑ j : Fin 3, F' i j m y * spatialPartial ψ j y) →
+    (∀ i m k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀ →
+      ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+          Ω2 i m k y * (-timePartial ψ y - ∑ j : Fin 3, spatialSecondPartial ψ j j y) =
+        -∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+          ∑ j : Fin 3, F'' i j m k y * spatialPartial ψ j y) →
+    (∀ i, ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+      (vorticityCurl G i y ^ 2 + ∑ j : Fin 3, F i j y ^ 2) ≤ Kw) →
+    (∀ i m, ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+      (Ω1 i m y ^ 2 + ∑ j : Fin 3, F' i j m y ^ 2) ≤ K1) →
+    (∀ i m k, ∫ y in vec3Ball x₀ (43 / 64) ×ˢ Ioo a t₀,
+      (Ω2 i m k y ^ 2 + ∑ j : Fin 3, F'' i j m k y ^ 2) ≤ K2') →
+    ∀ᵐ z ∂(volume.restrict (vec3Ball x₀ (38 / 64) ×ˢ Ioo (a + 1 / 64) t₀)),
+      ∀ i j, |G i j z| ≤ K := by
   obtain ⟨Ch, hCh, hsup⟩ := vorticity_heatSup_bm (r := 42 / 64) (R := 43 / 64) (κ := 1 / 64)
     (by norm_num) (by norm_num) (by norm_num)
   obtain ⟨Cc, hCc, hchain⟩ := vorticityChain (ρ := 42 / 64) (by norm_num)
@@ -308,21 +325,25 @@ theorem vorticityFinal_gradBound (M Kw K1 K2' : ℝ) (hM : 0 ≤ M) : ∃ K : �
       ∫ x in vec3Ball x₀ r₁, h x ≤ ∫ x in vec3Ball x₀ r₂, h x := fun h r₁ r₂ hh h0 hr =>
     setIntegral_mono_set (hib h r₂ hh) (Eventually.of_forall h0)
       (Eventually.of_forall (vec3Ball_mono hr))
-  have hper : ∀ᶠ n in atTop, ∀ t ∈ Icc (a + 1 / 64) t₀, ∀ x, vec3EuclideanNorm (x - x₀) ≤ 38 / 64
-      → ∀ i j : Fin 3, bm (G i j) n (x, t) ^ 2 ≤ Cc * (H4 + H5 + H6) := by
+  have hper : ∀ᶠ n in atTop, ∀ t ∈ Icc (a + 1 / 64) t₀, ∀ x,
+      vec3EuclideanNorm (x - x₀) ≤ 38 / 64 → ∀ i j : Fin 3,
+        bm (G i j) n (x, t) ^ 2 ≤ Cc * (H4 + H5 + H6) := by
     filter_upwards [hsw, hsΩ, hsΩ2] with n hn1 hn2 hn3 t ht x hx i j
     have hreg : ∀ x ∈ vec3Ball x₀ (42 / 64),
         (x, t) ∈ vec3Ball x₀ (42 / 64) ×ˢ Ioc (a + 1 / 128) t₀ := fun x hx =>
       ⟨hx, ⟨by linarith only [ht.1], ht.2⟩⟩
-    obtain ⟨c1, c2, c3, c4⟩ := hchain x₀ t (fun i => bm (U i) n) (fun i => bm (vorticityCurl G i)
-      n) (fun i j => bm (G i j) n) (fun i j => bm (Ω1 i j) n) (fun i j k => bm (D2 i j k) n) (fun
-      i j k => bm (Ω2 i j k) n) (fun i => hbmS _ (hU i) n) (fun i j => hbmS _ (hG i j) n) (fun i j
-      k => hbmS _ (hD2 i j k) n) (fun i => hc _ (hw i) n) (fun i j => hc _ (hΩ1 i j) n) (fun i j k
-      => hc _ (hΩ2 i j k) n) (fun x hx => (hrel n _ (hreg x hx)).1) (fun x hx => (hrel n _ (hreg x
-      hx)).2.1) (fun x hx => (hrel n _ (hreg x hx)).2.2.1) (fun x hx => (hrel n _ (hreg x
-      hx)).2.2.2.1) (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.1) (fun x hx => (hrel n _ (hreg x
-      hx)).2.2.2.2.2.1) (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.2.2.1) (fun x hx => (hrel n _
-      (hreg x hx)).2.2.2.2.2.2.2.1)
+    obtain ⟨c1, c2, c3, c4⟩ := hchain x₀ t (fun i => bm (U i) n)
+      (fun i => bm (vorticityCurl G i) n) (fun i j => bm (G i j) n) (fun i j => bm (Ω1 i j) n)
+      (fun i j k => bm (D2 i j k) n) (fun i j k => bm (Ω2 i j k) n)
+      (fun i => hbmS _ (hU i) n) (fun i j => hbmS _ (hG i j) n)
+      (fun i j k => hbmS _ (hD2 i j k) n) (fun i => hc _ (hw i) n) (fun i j => hc _ (hΩ1 i j) n)
+      (fun i j k => hc _ (hΩ2 i j k) n)
+      (fun x hx => (hrel n _ (hreg x hx)).1) (fun x hx => (hrel n _ (hreg x hx)).2.1)
+      (fun x hx => (hrel n _ (hreg x hx)).2.2.1) (fun x hx => (hrel n _ (hreg x hx)).2.2.2.1)
+      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.1)
+      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.2.1)
+      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.2.2.1)
+      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.2.2.2.1)
     have e1 : (42 / 64 : ℝ) - 1 / 64 = 41 / 64 := by norm_num
     have e2 : (42 / 64 : ℝ) - 2 / 64 = 40 / 64 := by norm_num
     have e3 : (42 / 64 : ℝ) - 3 / 64 = 39 / 64 := by norm_num
@@ -352,11 +373,13 @@ theorem vorticityFinal_gradBound (M Kw K1 K2' : ℝ) (hM : 0 ≤ M) : ∃ K : �
       continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ => cG i j
     have sΩ : Continuous (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, bm (Ω1 i j) n (x, t) ^ 2) :=
       continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ => cΩ i j
-    have sD : Continuous (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, bm (D2 i j k) n
-      (x, t) ^ 2) := continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ =>
+    have sD : Continuous (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+        bm (D2 i j k) n (x, t) ^ 2) :=
+      continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ =>
         continuous_finsetSum _ fun k _ => cD i j k
-    have sΩ2 : Continuous (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, bm (Ω2 i j k) n
-      (x, t) ^ 2) := continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ =>
+    have sΩ2 : Continuous (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+        bm (Ω2 i j k) n (x, t) ^ 2) :=
+      continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ =>
         continuous_finsetSum _ fun k _ => cΩ2 i j k
     have sE : Continuous (fun x : Vec3 => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ c : Fin 3,
         spatialPartial (bm (D2 i j k) n) c (x, t) ^ 2) :=
@@ -390,7 +413,8 @@ theorem vorticityFinal_gradBound (M Kw K1 K2' : ℝ) (hM : 0 ≤ M) : ∃ K : �
   have hsq := ((continuous_pow 2).tendsto _).comp hlim
   have hbd : ∀ n, bm (G i j) (φ (n + N)) (x, t) ^ 2 ≤ Cc * (H4 + H5 + H6) := fun n =>
     hN (φ (n + N)) (le_trans (Nat.le_add_left N n) (hφ.id_le (n + N))) t ht x hx i j
-  have hsq' : Tendsto (fun n => bm (G i j) (φ (n + N)) (x, t) ^ 2) atTop (𝓝 (G i j (x, t) ^ 2)) :=
+  have hsq' : Tendsto (fun n => bm (G i j) (φ (n + N)) (x, t) ^ 2) atTop
+      (𝓝 (G i j (x, t) ^ 2)) :=
     hsq.comp ((tendsto_add_atTop_iff_nat N).2 tendsto_id)
   have hG2 : G i j (x, t) ^ 2 ≤ Cc * (H4 + H5 + H6) := le_of_tendsto' hsq' hbd
   exact Real.abs_le_sqrt hG2

@@ -193,20 +193,27 @@ private theorem isOpen_subtype_union_inter
   exact isOpen_subtype_union_preimage U hU
 
 private theorem goodPoint_compact_representative {ε₀ γ₀ C₄ : ℝ} (hγ₀ : 0 < γ₀) (hC₄ : 0 ≤ C₄)
-    (hTop : ∀ (x₀ : Vec3) (t₀ ρ r : ℝ) (u : ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 →
-    Vec3) (p : ParabolicPoint → ℝ), 0 < r → r < ρ → IsSuitableWeakSolution (vec3Ball x₀ ρ) (Ioo
-    (t₀ - ρ ^ 2) t₀) 3 u Du p (fun _ => 0) → ENNReal.ofReal (r⁻¹ ^ 2) * goodPointEnergy u p x₀ t₀
-    r < ENNReal.ofReal (ε₀ / 8) → ∃ w : ParabolicPoint → Vec3, w =ᵐ[volume.restrict
-    (goodPointPastCylinder x₀ t₀ (r / 2))] u ∧ (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r /
-    2)), vec3EuclideanNorm (w z) ≤ 2 * C₄ * r⁻¹) ∧ (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r
-    / 2)), ∀ z' ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)), vec3EuclideanNorm (w z - w z') ≤
-    4 * C₄ * r⁻¹ * (8 * r⁻¹) ^ γ₀ * parabolicDist z z' ^ γ₀)) {u : ParabolicPoint → Vec3} {Du :
-    ParabolicPoint → Fin 3 → Vec3} {p : ParabolicPoint → ℝ} (hSuitable : IsSuitableWeakSolution
-    (vec3Ball 0 1) (Ioo (-1) 0) 3 u Du p (fun _ => 0)) {K : Set ParabolicPoint} (hK : IsCompact K)
-    (hKregion : K ⊆ {z : ParabolicPoint | vec3EuclideanNorm (z.1 - 0) ≤ 1 / 2 ∧ z.2 ∈ Icc (-(1 / 4
-    : ℝ)) 0}) (hKgood : ∀ z ∈ K, IsGoodPoint ε₀ u p z) : ∃ N : Set ParabolicPoint, ∃ w :
-    ParabolicPoint → Vec3, K ⊆ N ∧ N ⊆ goodPointClosedTopDomain ∧ IsOpen {z : {q : ParabolicPoint
-    // q ∈ goodPointClosedTopDomain} | z.1 ∈ N} ∧ w =ᵐ[volume.restrict (N ∩ goodPointDomain)] u ∧
+    (hTop : ∀ (x₀ : Vec3) (t₀ ρ r : ℝ)
+      (u : ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 → Vec3) (p : ParabolicPoint → ℝ),
+      0 < r → r < ρ →
+      IsSuitableWeakSolution (vec3Ball x₀ ρ) (Ioo (t₀ - ρ ^ 2) t₀) 3 u Du p (fun _ => 0) →
+      ENNReal.ofReal (r⁻¹ ^ 2) * goodPointEnergy u p x₀ t₀ r < ENNReal.ofReal (ε₀ / 8) →
+      ∃ w : ParabolicPoint → Vec3, w =ᵐ[volume.restrict (goodPointPastCylinder x₀ t₀ (r / 2))] u ∧
+        (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
+          vec3EuclideanNorm (w z) ≤ 2 * C₄ * r⁻¹) ∧
+        (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
+          ∀ z' ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)), vec3EuclideanNorm (w z - w z') ≤
+              4 * C₄ * r⁻¹ * (8 * r⁻¹) ^ γ₀ * parabolicDist z z' ^ γ₀))
+    {u : ParabolicPoint → Vec3} {Du : ParabolicPoint → Fin 3 → Vec3}
+    {p : ParabolicPoint → ℝ}
+    (hSuitable : IsSuitableWeakSolution (vec3Ball 0 1) (Ioo (-1) 0) 3 u Du p (fun _ => 0))
+    {K : Set ParabolicPoint} (hK : IsCompact K)
+    (hKregion : K ⊆ {z : ParabolicPoint | vec3EuclideanNorm (z.1 - 0) ≤ 1 / 2 ∧
+        z.2 ∈ Icc (-(1 / 4 : ℝ)) 0})
+    (hKgood : ∀ z ∈ K, IsGoodPoint ε₀ u p z) :
+    ∃ N : Set ParabolicPoint, ∃ w : ParabolicPoint → Vec3, K ⊆ N ∧ N ⊆ goodPointClosedTopDomain ∧
+      IsOpen {z : {q : ParabolicPoint // q ∈ goodPointClosedTopDomain} | z.1 ∈ N} ∧
+      w =ᵐ[volume.restrict (N ∩ goodPointDomain)] u ∧
       ParabolicHolderVecOn K w γ₀ := by
   classical
   have hKdomain := goodPoint_inner_region_subset_closedTop hKregion
@@ -325,7 +332,8 @@ private theorem goodPoint_compact_representative {ε₀ γ₀ C₄ : ℝ} (hγ�
     rcases haW with ⟨haI, haJ⟩
     exact ⟨a, ⟨haS, ⟨⟨haI, haD⟩, ⟨haJ, haD⟩⟩⟩⟩
   obtain ⟨g, hgEq, hgAE⟩ := CKN.Core.Endgame.exists_holder_gluing Ui (fun i => w i.1) hγ₀ hUiOpen
-    (fun i => CKN.Core.Endgame.holder_on_of_norm (hHolderPast i.1)) (fun i => hwae i.1)
+    (fun i => CKN.Core.Endgame.holder_on_of_norm (hHolderPast i.1))
+    (fun i => hwae i.1)
   let wFinal : ParabolicPoint → Vec3 := fun q =>
     if hq : q ∈ N then
       if hqD : q ∈ goodPointDomain then g q

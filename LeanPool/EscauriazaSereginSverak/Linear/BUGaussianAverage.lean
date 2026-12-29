@@ -1374,24 +1374,38 @@ private theorem gaussian_average_absorb_integrated_cutoff_errors
   refine ⟨Icar, Eerr, rfl, ?_, hAbsorbed⟩
   dsimp [Eerr, shellMass, shellGrad, lateMass, initialMass]
 
-private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ scale : ℝ} (hρ : 0 < ρ)
-    (hε : 0 < ε) (hεsmall : 2 * ε ≤ 1 / 2) (hc₁ : 0 ≤ c₁) (hscale : 0 ≤ scale) (ha : 1 < a) (u :
-    ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 → Vec3) (D2u : ParabolicPoint → Fin 3 →
-    Fin 3 → Vec3) (Dtu : ParabolicPoint → Vec3) (hineq : ∀ᵐ z ∂(volume.restrict (ucCylinder ρ)),
-    vec3EuclideanNorm (ucWeakHeatVector D2u Dtu z) ≤ c₁ * scale * (vec3EuclideanNorm (u z) +
-    Real.sqrt (spatialGradientSq u Du z))) {K : Set ParabolicPoint} (hKsub : K ⊆ spaceTimeSet
-    (vec3Ball 0 ρ) (Ioo (1 / 6) 2)) (hKmeas : MeasurableSet K) : (∀ᵐ z ∂(volume.restrict K),
-    ucGaussianWeight a z * vec3EuclideanNorm (ucWeakHeatVector (buGaussianShiftedCutoffD2w ρ hρ ε
-    u Du D2u) (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤ 72 * (c₁ * scale) ^ 2 *
-    (ucGaussianWeight a z * (a / z.2 * vec3EuclideanNorm (buGaussianShiftedCutoffField ρ hρ ε u z)
-    ^ 2 + spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u) (buGaussianShiftedCutoffDw ρ
-    hρ ε u Du) z)) + 4 * ucGaussianWeight a z * ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
-    vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
+private theorem gaussian_average_weighted_operator_error_point
+    {ρ ε a c₁ scale : ℝ} (hρ : 0 < ρ) (hε : 0 < ε)
+    (hεsmall : 2 * ε ≤ 1 / 2) (hc₁ : 0 ≤ c₁) (hscale : 0 ≤ scale)
+    (ha : 1 < a) (u : ParabolicPoint → Vec3)
+    (Du : ParabolicPoint → Fin 3 → Vec3)
+    (D2u : ParabolicPoint → Fin 3 → Fin 3 → Vec3)
+    (Dtu : ParabolicPoint → Vec3)
+    (hineq : ∀ᵐ z ∂(volume.restrict (ucCylinder ρ)),
+      vec3EuclideanNorm (ucWeakHeatVector D2u Dtu z) ≤
+        c₁ * scale * (vec3EuclideanNorm (u z) +
+          Real.sqrt (spatialGradientSq u Du z)))
+    {K : Set ParabolicPoint}
+    (hKsub : K ⊆ spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2))
+    (hKmeas : MeasurableSet K) :
+    (∀ᵐ z ∂(volume.restrict K),
+      ucGaussianWeight a z * vec3EuclideanNorm
+        (ucWeakHeatVector (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
+          (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤
+      72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z *
+        (a / z.2 * vec3EuclideanNorm
+          (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
+          spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
+            (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
+      4 * ucGaussianWeight a z *
+        ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+            vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
           (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
             3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
               vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
-          18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq (buGaussianShiftedField
-            (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
+          18 * (cutoffGradientConstant / ρ) *
+            Real.sqrt (spatialGradientSq (buGaussianShiftedField (1 / 6) u)
+              (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
         (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
             ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
           32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2 +
@@ -1399,17 +1413,22 @@ private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ sca
             ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
           (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2)) ∧
     (∀ᵐ z ∂(volume.restrict K), 0 ≤ ucGaussianWeight a z) ∧
-    (∀ z, (if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-      (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) + 3 * c₁ * scale *
-        (cutoffGradientConstant / ρ)) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
+    (∀ z, (if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+        vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
+      (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
+        3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
+          vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
       18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-        (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) =
-      if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
+        (buGaussianShiftedField (1 / 6) u)
+        (buGaussianShiftedDw (1 / 6) Du) z) else 0) =
+      if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+        vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
       (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
         3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
           Real.sqrt (vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2) +
       18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-        (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) ∧
+        (buGaussianShiftedField (1 / 6) u)
+        (buGaussianShiftedDw (1 / 6) Du) z) else 0) ∧
     (∀ z, (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
         ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
       32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) =
@@ -1426,15 +1445,23 @@ private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ sca
   have hOp₀ := buGaussian_shifted_operator_localized_ae_bound
     hρ hε hεsmall hc₁ hscale u Du D2u Dtu hineq
   have hOpRestrict := ae_mono (Measure.restrict_mono hKsub le_rfl) hOp₀
-  have hOpBound : ∀ᵐ z ∂(volume.restrict K), vec3EuclideanNorm (ucWeakHeatVector
-      (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u) (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ≤
-      c₁ * scale * (vec3EuclideanNorm (buGaussianShiftedCutoffField ρ hρ ε u z) + 3 * Real.sqrt
-      (spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u) (buGaussianShiftedCutoffDw ρ hρ ε
-      u Du) z)) + (if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) + 3 * c₁ * scale *
-          (cutoffGradientConstant / ρ)) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
-        18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq (buGaussianShiftedField
-          (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) +
+  have hOpBound : ∀ᵐ z ∂(volume.restrict K),
+      vec3EuclideanNorm (ucWeakHeatVector
+        (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
+        (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ≤
+      c₁ * scale * (vec3EuclideanNorm
+          (buGaussianShiftedCutoffField ρ hρ ε u z) +
+        3 * Real.sqrt (spatialGradientSq
+          (buGaussianShiftedCutoffField ρ hρ ε u)
+          (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
+      (if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+          vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
+        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
+          3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
+            vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
+        18 * (cutoffGradientConstant / ρ) *
+          Real.sqrt (spatialGradientSq (buGaussianShiftedField (1 / 6) u)
+            (buGaussianShiftedDw (1 / 6) Du) z) else 0) +
       (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
           ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
         32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) +
@@ -1443,18 +1470,25 @@ private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ sca
         (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) := by
     filter_upwards [hOpRestrict] with z hz
     exact hz
-  have hErrorPoint : ∀ᵐ z ∂(volume.restrict K), ucGaussianWeight a z * vec3EuclideanNorm
-      (ucWeakHeatVector (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u) (buGaussianShiftedCutoffDtw ρ
-      hρ ε u Dtu) z) ^ 2 ≤ 72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z * (a / z.2 *
-      vec3EuclideanNorm (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 + spatialGradientSq
-      (buGaussianShiftedCutoffField ρ hρ ε u) (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) + 4 *
-      ucGaussianWeight a z * ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3
-      * ρ / 4 then
+  have hErrorPoint : ∀ᵐ z ∂(volume.restrict K),
+      ucGaussianWeight a z * vec3EuclideanNorm
+        (ucWeakHeatVector
+          (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
+          (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤
+      72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z *
+        (a / z.2 * vec3EuclideanNorm
+          (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
+          spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
+            (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
+      4 * ucGaussianWeight a z *
+        ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+            vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
           (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
             3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
               vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
           18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-            (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
+            (buGaussianShiftedField (1 / 6) u)
+            (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
         (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
             ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
           32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2 +
@@ -1470,44 +1504,60 @@ private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ sca
     have hq : (1 / 2 : ℝ) ≤ a / z.2 := by
       apply (le_div_iff₀ hspos).2
       nlinarith only [ha, hzS.2.2]
-    have hm : 0 ≤ vec3EuclideanNorm (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 := sq_nonneg _
-    have hg : 0 ≤ spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
+    have hm : 0 ≤ vec3EuclideanNorm
+        (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 := sq_nonneg _
+    have hg : 0 ≤ spatialGradientSq
+        (buGaussianShiftedCutoffField ρ hρ ε u)
         (buGaussianShiftedCutoffDw ρ hρ ε u Du) z := by
       dsimp [spatialGradientSq]
       positivity
     have hW : 0 ≤ ucGaussianWeight a z := ucGaussianWeight_nonneg a hspos
-    have hh : 0 ≤ vec3EuclideanNorm (ucWeakHeatVector (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
+    have hh : 0 ≤ vec3EuclideanNorm (ucWeakHeatVector
+        (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
         (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) := vec3EuclideanNorm_nonneg _
-    have hpoint := buGaussian_weighted_four_error_bound (W := ucGaussianWeight a z) (q := a / z.2)
-      (m := vec3EuclideanNorm (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2)
+    have hpoint := buGaussian_weighted_four_error_bound
+      (W := ucGaussianWeight a z) (q := a / z.2)
+      (m := vec3EuclideanNorm
+        (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2)
       (g := spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
         (buGaussianShiftedCutoffDw ρ hρ ε u Du) z) (c := c₁ * scale)
-      (b := if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) + 3 * c₁ * scale *
-          (cutoffGradientConstant / ρ)) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
+      (b := if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+          vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
+        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
+          3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
+            vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
         18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-          (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0)
+          (buGaussianShiftedField (1 / 6) u)
+          (buGaussianShiftedDw (1 / 6) Du) z) else 0)
       (d := if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
           ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
         32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0)
       (e := if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
           ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
         (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0)
-      (h := vec3EuclideanNorm (ucWeakHeatVector (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
+      (h := vec3EuclideanNorm (ucWeakHeatVector
+        (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
         (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z))
-      hW hq hm hg hh (by simpa [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)] using hOp)
-    have hpoint' : ucGaussianWeight a z * vec3EuclideanNorm (ucWeakHeatVector
-        (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u) (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z)
-        ^ 2 ≤ 72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z * (a / z.2 * vec3EuclideanNorm
-        (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 + spatialGradientSq
-        (buGaussianShiftedCutoffField ρ hρ ε u) (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) + 4 *
-        ucGaussianWeight a z * ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤
-        3 * ρ / 4 then
+      hW hq hm hg hh (by
+        simpa [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)] using hOp)
+    have hpoint' : ucGaussianWeight a z * vec3EuclideanNorm
+        (ucWeakHeatVector
+          (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
+          (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤
+        72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z *
+          (a / z.2 * vec3EuclideanNorm
+            (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
+            spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
+              (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
+        4 * ucGaussianWeight a z *
+          ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+              vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
             (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
               3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
                 vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
             18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-              (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
+              (buGaussianShiftedField (1 / 6) u)
+              (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
           (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
               ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
             32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2 +
@@ -1515,17 +1565,23 @@ private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ sca
               ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
             (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2) := by
       convert hpoint using 1; ring
-    change ucGaussianWeight a z * vec3EuclideanNorm (ucWeakHeatVector (buGaussianShiftedCutoffD2w
-      ρ hρ ε u Du D2u) (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤ 72 * (c₁ * scale) ^ 2 *
-      (ucGaussianWeight a z * (a / z.2 * vec3EuclideanNorm (buGaussianShiftedCutoffField ρ hρ ε u
-      z) ^ 2 + spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
-      (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) + 4 * ucGaussianWeight a z * ((if 13 * ρ / 20 ≤
-      vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
+    change ucGaussianWeight a z * vec3EuclideanNorm
+      (ucWeakHeatVector (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
+        (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤
+      72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z *
+        (a / z.2 * vec3EuclideanNorm
+          (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
+          spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
+            (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
+      4 * ucGaussianWeight a z *
+        ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+            vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
           (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
             3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
               vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
           18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-            (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
+            (buGaussianShiftedField (1 / 6) u)
+            (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
         (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
             ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
           32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2 +
@@ -1539,22 +1595,29 @@ private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ sca
     have hs : (1 / 6 : ℝ) < z.2 := hzS.2.1
     have hspos : 0 < z.2 := by linarith only [hs]
     exact ucGaussianWeight_nonneg a hspos
-  have hShellFormula (z : ParabolicPoint) : (if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+  have hShellFormula (z : ParabolicPoint) :
+      (if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
           vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) + 3 * c₁ * scale *
-          (cutoffGradientConstant / ρ)) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
+        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
+          3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
+            vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
         18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-          (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0) =
-      if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
+          (buGaussianShiftedField (1 / 6) u)
+          (buGaussianShiftedDw (1 / 6) Du) z) else 0) =
+      if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+          vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
         (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
           3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
             Real.sqrt (vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2) +
         18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-          (buGaussianShiftedField (1 / 6) u) (buGaussianShiftedDw (1 / 6) Du) z) else 0 := by
-    by_cases hz : 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧ vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 <;>
+          (buGaussianShiftedField (1 / 6) u)
+          (buGaussianShiftedDw (1 / 6) Du) z) else 0 := by
+    by_cases hz : 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+        vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 <;>
       simp [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)]
-  have hLateFormula (z : ParabolicPoint) : (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm
-      z).2 ∧ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
+  have hLateFormula (z : ParabolicPoint) :
+      (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
+          ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
         32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) =
       if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
           ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
@@ -1562,8 +1625,9 @@ private theorem gaussian_average_weighted_operator_error_point {ρ ε a c₁ sca
     by_cases hz : 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
         ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 <;>
       simp [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)]
-  have hInitialFormula (z : ParabolicPoint) : (if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm
-      z).2 ∧ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
+  have hInitialFormula (z : ParabolicPoint) :
+      (if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
+          ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
         (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) =
       if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
           ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then

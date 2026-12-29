@@ -105,22 +105,32 @@ private lemma forcedHeat_smooth_difference
   exact eq_sub_of_add_eq hadd.symm
 
 /-- The strong-continuity theorem for a generic smooth-data slice estimate. -/
-private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [Fact (1 ≤ ENNReal.ofReal
-    r)] {q : ℝ≥0∞} (hq : 1 ≤ q) (C : ℝ) (hC : 0 ≤ C) (Gn : ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ)
-    (hGn : ∀ n i j, ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => Gn n i j p)) (hGnc : ∀ n i j,
-    HasCompactSupport (fun p : Vec3 × ℝ => Gn n i j p)) (hGnpos : ∀ n i j, tsupport (fun p : Vec3
-    × ℝ => Gn n i j p) ⊆ {p | 0 < p.2}) (G : Fin 3 → Fin 3 → ParabolicPoint → ℝ) (hGq : ∀ i j,
-    MemLp (G i j) q volume) (hErr : ∀ i j, Tendsto (fun n => eLpNorm (fun z : ParabolicPoint => Gn
-    n i j z - G i j z) q volume) atTop (𝓝 0)) (hEstimate : ∀ H : Fin 3 → Fin 3 → ParabolicPoint →
-    ℝ, (∀ i j, ContDiff ℝ (⊤ : ℕ∞) (fun z : Vec3 × ℝ => H i j z)) → (∀ i j, HasCompactSupport (fun
-    z : Vec3 × ℝ => H i j z)) → (∀ i j, tsupport (fun z : Vec3 × ℝ => H i j z) ⊆ {p | 0 < p.2}) →
-    ∀ t ∈ Icc 0 τ, eLpNorm (fun x : Vec3 => forcedHeat H (x, t)) (ENNReal.ofReal r) volume ≤
-    ENNReal.ofReal C * eLpNorm (fun z : ParabolicPoint => fun i j => H i j z) q (volume.restrict
-    (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) : ∃ L : ℝ → Lp Vec3 (ENNReal.ofReal r)
-    volume, ContinuousOn L (Icc 0 τ) ∧ (∀ t ∈ Icc 0 τ, Tendsto (fun n =>
+private theorem forcedHeat_lp_approx_limit {τ : ℝ}
+    {r : ℝ} (hr : 2 ≤ r) [Fact (1 ≤ ENNReal.ofReal r)]
+    {q : ℝ≥0∞} (hq : 1 ≤ q) (C : ℝ) (hC : 0 ≤ C)
+    (Gn : ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ)
+    (hGn : ∀ n i j, ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => Gn n i j p))
+    (hGnc : ∀ n i j, HasCompactSupport (fun p : Vec3 × ℝ => Gn n i j p))
+    (hGnpos : ∀ n i j, tsupport (fun p : Vec3 × ℝ => Gn n i j p) ⊆ {p | 0 < p.2})
+    (G : Fin 3 → Fin 3 → ParabolicPoint → ℝ)
+    (hGq : ∀ i j, MemLp (G i j) q volume)
+    (hErr : ∀ i j, Tendsto (fun n => eLpNorm
+      (fun z : ParabolicPoint => Gn n i j z - G i j z) q volume) atTop (𝓝 0))
+    (hEstimate : ∀ H : Fin 3 → Fin 3 → ParabolicPoint → ℝ,
+      (∀ i j, ContDiff ℝ (⊤ : ℕ∞) (fun z : Vec3 × ℝ => H i j z)) →
+      (∀ i j, HasCompactSupport (fun z : Vec3 × ℝ => H i j z)) →
+      (∀ i j, tsupport (fun z : Vec3 × ℝ => H i j z) ⊆ {p | 0 < p.2}) →
+      ∀ t ∈ Icc 0 τ,
+        eLpNorm (fun x : Vec3 => forcedHeat H (x, t)) (ENNReal.ofReal r) volume ≤
+          ENNReal.ofReal C * eLpNorm (fun z : ParabolicPoint => fun i j => H i j z) q
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) :
+    ∃ L : ℝ → Lp Vec3 (ENNReal.ofReal r) volume,
+      ContinuousOn L (Icc 0 τ) ∧
+      (∀ t ∈ Icc 0 τ, Tendsto (fun n =>
         (forcedHeat_smooth_slice_memLp (hGn n) (hGnc n) hr t).toLp
           (fun x : Vec3 => forcedHeat (Gn n) (x, t))) atTop (𝓝 (L t))) ∧
-      (∀ t ∈ Icc 0 τ, eLpNorm (L t) (ENNReal.ofReal r) volume ≤ ENNReal.ofReal C *
+      (∀ t ∈ Icc 0 τ,
+        eLpNorm (L t) (ENNReal.ofReal r) volume ≤ ENNReal.ofReal C *
           eLpNorm (fun z : ParabolicPoint => fun i j => G i j z) q
             (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) := by
   set p : ℝ≥0∞ := ENNReal.ofReal r
@@ -139,10 +149,12 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
   have hGnMem (n : ℕ) (i j : Fin 3) : MemLp (Gn n i j) q volume := by
     rw [hvol]
     exact (hGn n i j).continuous.memLp_of_hasCompactSupport (hGnc n i j)
-  have herrTop (n : ℕ) (i j : Fin 3) : eLpNorm (fun z : ParabolicPoint => Gn n i j z - G i j z) q
-    volume < ⊤ := ((hGnMem n i j).sub (hGq i j)).eLpNorm_lt_top
+  have herrTop (n : ℕ) (i j : Fin 3) :
+      eLpNorm (fun z : ParabolicPoint => Gn n i j z - G i j z) q volume < ⊤ :=
+    ((hGnMem n i j).sub (hGq i j)).eLpNorm_lt_top
   have herrTop' (n : ℕ) : err n < ⊤ := by
-    simpa [err] using (ENNReal.sum_lt_top.mpr fun i (_ : i ∈ Finset.univ) =>
+    simpa [err] using
+      (ENNReal.sum_lt_top.mpr fun i (_ : i ∈ Finset.univ) =>
         ENNReal.sum_lt_top.mpr fun j (_ : j ∈ Finset.univ) => herrTop n i j)
   have herrToReal : Tendsto (fun n => (err n).toReal) atTop (𝓝 0) := by
     rw [← ENNReal.toReal_zero]
@@ -156,8 +168,9 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
   have hGtensorTop : eLpNorm Gt q μQ < ⊤ := hGtensor.eLpNorm_lt_top
   have hErrTensor (n : ℕ) :
       eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z - G i j z) q μQ ≤ err n := by
-    have hEm (i j : Fin 3) : AEStronglyMeasurable (fun z : ParabolicPoint => Gn n i j z - G i j z)
-      volume := (hGn n i j).continuous.aestronglyMeasurable.sub (hGq i j).aestronglyMeasurable
+    have hEm (i j : Fin 3) : AEStronglyMeasurable
+        (fun z : ParabolicPoint => Gn n i j z - G i j z) volume :=
+      (hGn n i j).continuous.aestronglyMeasurable.sub (hGq i j).aestronglyMeasurable
     calc
       _ ≤ eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z - G i j z) q volume :=
         eLpNorm_mono_measure _ Measure.restrict_le_self
@@ -165,9 +178,11 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
           eLpNorm (fun z : ParabolicPoint => Gn n i j z - G i j z) q volume :=
         eLpNorm_tensor_le_sum hq _ fun i j => hEm i j
       _ = err n := by simp [err]
-  have hApproxTensor (n : ℕ) : eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z) q μQ ≤
+  have hApproxTensor (n : ℕ) :
+      eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z) q μQ ≤
         eLpNorm Gt q μQ + err n := by
-    let En : ParabolicPoint → Fin 3 → Fin 3 → ℝ := fun z i j => Gn n i j z - G i j z
+    let En : ParabolicPoint → Fin 3 → Fin 3 → ℝ :=
+      fun z i j => Gn n i j z - G i j z
     have hsplit : (fun z : ParabolicPoint => fun i j => Gn n i j z) = Gt + En := by
       funext z i j
       simp [Gt, En]
@@ -179,18 +194,22 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
         eLpNorm (fun z : ParabolicPoint => Gn n i j z - G i j z) q volume +
         eLpNorm (fun z : ParabolicPoint => Gn m i j z - G i j z) q volume := by
     exact forcedHeat_eLpNorm_difference_triangle hq (Gn n i j) (Gn m i j) (G i j)
-  let H : ℕ → ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ := fun n m i j z => Gn n i j z - Gn m i j z
-  let Hprod : ℕ → ℕ → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ := fun n m i j z => H n m i j z
+  let H : ℕ → ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ :=
+    fun n m i j z => Gn n i j z - Gn m i j z
+  let Hprod : ℕ → ℕ → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ :=
+    fun n m i j z => H n m i j z
   have hHs (n m : ℕ) (i j : Fin 3) :
       ContDiff ℝ (⊤ : ℕ∞) (fun z : Vec3 × ℝ => Hprod n m i j z) := by
     change ContDiff ℝ (⊤ : ℕ∞) (fun z : Vec3 × ℝ => Gn n i j z - Gn m i j z)
     exact (hGn n i j).sub (hGn m i j)
-  have hHc (n m : ℕ) (i j : Fin 3) : HasCompactSupport (fun z : Vec3 × ℝ => Hprod n m i j z) := by
+  have hHc (n m : ℕ) (i j : Fin 3) :
+      HasCompactSupport (fun z : Vec3 × ℝ => Hprod n m i j z) := by
     change HasCompactSupport (fun z : Vec3 × ℝ => Gn n i j z - Gn m i j z)
     exact (hGnc n i j).sub (hGnc m i j)
   have hHpos (n m : ℕ) (i j : Fin 3) :
       tsupport (fun z : Vec3 × ℝ => Hprod n m i j z) ⊆ {z | 0 < z.2} := by
-    have hsub := tsupport_sub (fun z : Vec3 × ℝ => Gn n i j z) (fun z : Vec3 × ℝ => Gn m i j z)
+    have hsub := tsupport_sub (fun z : Vec3 × ℝ => Gn n i j z)
+      (fun z : Vec3 × ℝ => Gn m i j z)
     change tsupport (fun z : Vec3 × ℝ => Gn n i j z - Gn m i j z) ⊆ _
     exact hsub.trans (union_subset (hGnpos n i j) (hGnpos m i j))
   have hHtensor (n m : ℕ) :
@@ -201,7 +220,8 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
     calc
       _ ≤ eLpNorm (fun z : ParabolicPoint => fun i j => H n m i j z) q volume :=
         eLpNorm_mono_measure _ Measure.restrict_le_self
-      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3, eLpNorm (fun z : ParabolicPoint => H n m i j z) q volume :=
+      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3,
+          eLpNorm (fun z : ParabolicPoint => H n m i j z) q volume :=
         eLpNorm_tensor_le_sum hq _ hEntryMeas
       _ ≤ err n + err m := by
         calc
@@ -230,8 +250,10 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
       filter_upwards [hcoen, hcoem] with x h1 h2
       rw [h1, h2, ← hHrep n m (x, t)]
     have hest := hEstimate (H n m) (hHs n m) (hHc n m) (hHpos n m) t ht
-    have hbound := hest.trans (mul_le_mul_of_nonneg_left (hHtensor n m) (by positivity))
-    have htop : ENNReal.ofReal C * (err n + err m) < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+    have hbound := hest.trans
+      (mul_le_mul_of_nonneg_left (hHtensor n m) (by positivity))
+    have htop : ENNReal.ofReal C * (err n + err m) < ⊤ :=
+      ENNReal.mul_lt_top ENNReal.ofReal_lt_top
         (ENNReal.add_lt_top.2 ⟨herrTop' n, herrTop' m⟩)
     have hreal := ENNReal.toReal_mono htop.ne hbound
     rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC,
@@ -252,7 +274,8 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
     if ht : t ∈ Icc 0 τ then
       Classical.choose (cauchySeq_tendsto_of_complete (hPointCauchy t ht))
     else 0
-  have hLpoint (t : ℝ) (ht : t ∈ Icc 0 τ) : Tendsto (fun n => F n t) atTop (𝓝 (L t)) := by
+  have hLpoint (t : ℝ) (ht : t ∈ Icc 0 τ) :
+      Tendsto (fun n => F n t) atTop (𝓝 (L t)) := by
     dsimp [L]
     rw [dite_eq_left ht]
     exact Classical.choose_spec (cauchySeq_tendsto_of_complete (hPointCauchy t ht))
@@ -266,12 +289,15 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
     have hFtoL : Tendsto (fun n => F n t) atTop (𝓝 (L t)) := hLpoint t ht
     have hnormlim : Tendsto (fun n => ‖F n t‖) atTop (𝓝 ‖L t‖) :=
       continuous_norm.continuousAt.tendsto.comp hFtoL
-    have hsourceBound (n : ℕ) : eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z) q μQ ≤
+    have hsourceBound (n : ℕ) :
+        eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z) q μQ ≤
           eLpNorm Gt q μQ + err n := hApproxTensor n
-    have hrespBound (n : ℕ) : eLpNorm (fun x : Vec3 => forcedHeat (Gn n) (x, t)) p volume ≤
+    have hrespBound (n : ℕ) :
+        eLpNorm (fun x : Vec3 => forcedHeat (Gn n) (x, t)) p volume ≤
           ENNReal.ofReal C * (eLpNorm Gt q μQ + err n) := by
       have hsmooth := hEstimate (Gn n) (hGn n) (hGnc n) (hGnpos n) t ht
-      exact hsmooth.trans (mul_le_mul_of_nonneg_left (hsourceBound n) (by positivity))
+      exact hsmooth.trans
+        (mul_le_mul_of_nonneg_left (hsourceBound n) (by positivity))
     have hsourceTop (n : ℕ) : eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z) q μQ < ⊤
       := by
       exact lt_of_le_of_lt (hsourceBound n) (ENNReal.add_lt_top.2 ⟨hGtensorTop, herrTop' n⟩)
@@ -284,16 +310,20 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ} {r : ℝ} (hr : 2 ≤ r) [
       congr 1
       exact eLpNorm_congr_ae (MemLp.coeFn_toLp
         (forcedHeat_smooth_slice_memLp (hGn n) (hGnc n) hr t))
-    have hrealBound (n : ℕ) : ‖F n t‖ ≤ C * ((eLpNorm Gt q μQ).toReal + (err n).toReal) := by
+    have hrealBound (n : ℕ) : ‖F n t‖ ≤ C *
+        ((eLpNorm Gt q μQ).toReal + (err n).toReal) := by
       rw [hFnorm n]
-      have h := ENNReal.toReal_mono (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+      have h := ENNReal.toReal_mono
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
           (ENNReal.add_lt_top.2 ⟨hGtensorTop, herrTop' n⟩)).ne (hrespBound n)
       rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC,
         ENNReal.toReal_add hGtensorTop.ne (herrTop' n).ne] at h
       exact h
-    have hrhs : Tendsto (fun n => C * ((eLpNorm Gt q μQ).toReal + (err n).toReal)) atTop
+    have hrhs : Tendsto (fun n => C *
+        ((eLpNorm Gt q μQ).toReal + (err n).toReal)) atTop
         (𝓝 (C * (eLpNorm Gt q μQ).toReal)) := by
-      simpa only [add_zero, mul_zero] using ((tendsto_const_nhds.add herrToReal).const_mul C)
+      simpa only [add_zero, mul_zero] using
+        ((tendsto_const_nhds.add herrToReal).const_mul C)
     have hnormBound : ‖L t‖ ≤ C * (eLpNorm Gt q μQ).toReal :=
       le_of_tendsto_of_tendsto hnormlim hrhs (Eventually.of_forall hrealBound)
     have hLnorm : eLpNorm (L t) p volume = ENNReal.ofReal ‖L t‖ := by

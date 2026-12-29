@@ -339,23 +339,38 @@ private theorem blowupLimitClauses_pressureIntegral_bound
 
 /-- The explicit pairing modulus for one field (`prop:blowup-limit`,
 clause (b)). -/
-theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) {R : ℝ} (hCR : C ⊆
-    vec3Ball 0 R) {a b : ℝ} {f : ParabolicPoint → Vec3} (hf : Measurable f) {Df : ParabolicPoint →
-    Fin 3 → Vec3} (hDf : Measurable Df) {P : ParabolicPoint → ℝ} {S : ℝ} (hS0 : 0 ≤ S) (hslice : ∀
-    τ, ∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (f (x, τ))) ^ (2 : ℝ) ≤ ENNReal.ofReal S)
-    (hDfL2 : MemLp Df 2 (volume.restrict (C ×ˢ Icc a b))) (hP : MemLp P (3 / 2 : ℝ≥0∞)
-    (volume.restrict (C ×ˢ Icc a b))) {B : ℝ} (hB0 : 0 ≤ B) (hB : eLpNorm P (3 / 2 : ℝ≥0∞)
-    (volume.restrict (C ×ˢ Icc a b)) ≤ ENNReal.ofReal B) (hgrad : ∀ᵐ τ ∂(volume.restrict (Icc a
-    b)), ∀ i : Fin 3, HasWeakGradientOn (vec3Ball (0 : Vec3) R) (fun x => f (x, τ) i) (fun x => Df
-    (x, τ) i)) {w : Vec3 → Vec3} (hw : ContDiff ℝ (⊤ : ℕ∞) w) (hwc : HasCompactSupport w) (hwC :
-    tsupport w ⊆ C) {Gw Lw Dw : ℝ} (hGw : 0 ≤ Gw) (hLw : 0 ≤ Lw) (hDw : 0 ≤ Dw) (hgradw : ∀ x i j,
-    |spatialDeriv (fun y => w y i) j x| ≤ Gw) (hlapw : ∀ i, eLpNorm (fun x => ∑ j : Fin 3,
-    spatialDeriv (fun y => spatialDeriv (fun z => w z i) j y) j x) 2 volume ≤ ENNReal.ofReal Lw)
-    (hdivw : ∀ x, |∑ i : Fin 3, spatialDeriv (fun y => w y i) i x| ≤ Dw) {G : ℝ → ℝ} (hformula : ∀
-    s t, s ∈ Icc a b → t ∈ Icc a b → s ≤ t → G t - G s = ∫ z in C ×ˢ Ioc s t, (∑ i : Fin 3, ∑ j :
-    Fin 3, f z i * f z j * spatialDeriv (fun y => w y i) j z.1) - (∑ i : Fin 3, ∑ j : Fin 3, Df z
-    i j * spatialDeriv (fun y => w y i) j z.1) + P z * ∑ i : Fin 3, spatialDeriv (fun y => w y i)
-    i z.1) : ∀ s t, s ∈ Icc a b → t ∈ Icc a b →
+theorem blowupLimitClauses_modulus_of_formula
+    {C : Set Vec3} (hC : IsCompact C) {R : ℝ} (hCR : C ⊆ vec3Ball 0 R) {a b : ℝ}
+    {f : ParabolicPoint → Vec3} (hf : Measurable f)
+    {Df : ParabolicPoint → Fin 3 → Vec3} (hDf : Measurable Df)
+    {P : ParabolicPoint → ℝ}
+    {S : ℝ} (hS0 : 0 ≤ S)
+    (hslice : ∀ τ, ∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (f (x, τ))) ^ (2 : ℝ) ≤
+      ENNReal.ofReal S)
+    (hDfL2 : MemLp Df 2 (volume.restrict (C ×ˢ Icc a b)))
+    (hP : MemLp P (3 / 2 : ℝ≥0∞) (volume.restrict (C ×ˢ Icc a b)))
+    {B : ℝ} (hB0 : 0 ≤ B)
+    (hB : eLpNorm P (3 / 2 : ℝ≥0∞) (volume.restrict (C ×ˢ Icc a b)) ≤ ENNReal.ofReal B)
+    (hgrad : ∀ᵐ τ ∂(volume.restrict (Icc a b)), ∀ i : Fin 3,
+      HasWeakGradientOn (vec3Ball (0 : Vec3) R) (fun x => f (x, τ) i)
+        (fun x => Df (x, τ) i))
+    {w : Vec3 → Vec3} (hw : ContDiff ℝ (⊤ : ℕ∞) w) (hwc : HasCompactSupport w)
+    (hwC : tsupport w ⊆ C)
+    {Gw Lw Dw : ℝ} (hGw : 0 ≤ Gw) (hLw : 0 ≤ Lw) (hDw : 0 ≤ Dw)
+    (hgradw : ∀ x i j, |spatialDeriv (fun y => w y i) j x| ≤ Gw)
+    (hlapw : ∀ i, eLpNorm (fun x => ∑ j : Fin 3,
+      spatialDeriv (fun y => spatialDeriv (fun z => w z i) j y) j x) 2 volume ≤
+        ENNReal.ofReal Lw)
+    (hdivw : ∀ x, |∑ i : Fin 3, spatialDeriv (fun y => w y i) i x| ≤ Dw)
+    {G : ℝ → ℝ}
+    (hformula : ∀ s t, s ∈ Icc a b → t ∈ Icc a b → s ≤ t →
+      G t - G s = ∫ z in C ×ˢ Ioc s t,
+        (∑ i : Fin 3, ∑ j : Fin 3,
+          f z i * f z j * spatialDeriv (fun y => w y i) j z.1) -
+        (∑ i : Fin 3, ∑ j : Fin 3,
+          Df z i j * spatialDeriv (fun y => w y i) j z.1) +
+        P z * ∑ i : Fin 3, spatialDeriv (fun y => w y i) i z.1) :
+    ∀ s t, s ∈ Icc a b → t ∈ Icc a b →
       |G t - G s| ≤ (9 * S + 3 * Real.sqrt S + B * (volume C).toReal ^ (1 / 3 : ℝ)) *
         (|t - s| * (Lw + Gw) + |t - s| ^ (1 / 3 : ℝ) * Dw) := by
   -- reduce to ordered times
@@ -385,7 +400,8 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
       (contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i).comp hw
     have hwic : ∀ i, HasCompactSupport (fun y => w y i) := fun i =>
       hwc.comp_left (g := fun v : Vec3 => v i) rfl
-    set φ : Fin 3 → Fin 3 → Vec3 → ℝ := fun i j x => spatialDeriv (fun y => w y i) j x with hφdef
+    set φ : Fin 3 → Fin 3 → Vec3 → ℝ := fun i j x => spatialDeriv (fun y => w y i) j x
+      with hφdef
     have hφs : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) (φ i j) := fun i j =>
       blowupLimitClauses_spatialDeriv_contDiff (hwi i) j
     have hφcs : ∀ i j, HasCompactSupport (φ i j) := fun i j =>
@@ -409,8 +425,8 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
     -- the square integrability of the slices on the slab
     have hfE := blowupLimitClauses_slice_energy_le (C := C) (s := s) (t := t) hf hslice
     have hfL2 : MemLp f 2 μ := by
-      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
-        eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hf.aestronglyMeasurable]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
+        (by norm_num) (by norm_num) hf.aestronglyMeasurable]
       apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
       apply ne_of_lt
       calc
@@ -440,7 +456,8 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
       (hφs i j).continuous.measurable.comp measurable_fst
     have hA1int : Integrable A1 μ := by
       refine integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => ?_
-      exact ((hfi i).integrable_mul (hfi j)).mul_bdd (c := Gw) (hφm i j).aestronglyMeasurable
+      exact ((hfi i).integrable_mul (hfi j)).mul_bdd (c := Gw)
+        (hφm i j).aestronglyMeasurable
         (Eventually.of_forall fun z => by
           rw [Real.norm_eq_abs]
           exact hgradw z.1 i j)
@@ -452,15 +469,17 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
         (Eventually.of_forall fun z => by
           rw [Real.norm_eq_abs]
           exact hgradw z.1 i j)
-    have hA3int : Integrable A3 μ := hP1.mul_bdd (c := Dw) (hdc.measurable.comp
-      measurable_fst).aestronglyMeasurable (Eventually.of_forall fun z => by
+    have hA3int : Integrable A3 μ :=
+      hP1.mul_bdd (c := Dw) (hdc.measurable.comp measurable_fst).aestronglyMeasurable
+        (Eventually.of_forall fun z => by
           rw [Real.norm_eq_abs]
           exact hdivw z.1)
     have hBfint : Integrable Bf μ := by
       refine integrable_finsetSum _ fun i _ => ?_
       obtain ⟨M, -, hM⟩ := hψbd i
-      exact ((hfi i).integrable (by norm_num)).mul_bdd (c := M) ((hψc i).measurable.comp
-        measurable_fst).aestronglyMeasurable (Eventually.of_forall fun z => by
+      exact ((hfi i).integrable (by norm_num)).mul_bdd (c := M)
+        ((hψc i).measurable.comp measurable_fst).aestronglyMeasurable
+        (Eventually.of_forall fun z => by
           rw [Real.norm_eq_abs]
           exact hM z.1)
     -- the viscous term, integrated by parts on each slice
@@ -481,9 +500,10 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
       have hslicemeas : Measurable (fun τ : ℝ => ∫⁻ x in C, ‖Df (x, τ)‖ₑ ^ (2 : ℝ)) :=
         hDm.lintegral_prod_left'
       have hDslice := ae_lt_top hslicemeas hDfin.ne
-      have hgradI : ∀ᵐ τ ∂(volume.restrict I), ∀ i : Fin 3, HasWeakGradientOn (vec3Ball (0 : Vec3)
-        R) (fun x => f (x, τ) i) (fun x => Df (x, τ) i) := ae_restrict_of_ae_restrict_of_subset
-        hIsub hgrad
+      have hgradI : ∀ᵐ τ ∂(volume.restrict I), ∀ i : Fin 3,
+          HasWeakGradientOn (vec3Ball (0 : Vec3) R) (fun x => f (x, τ) i)
+            (fun x => Df (x, τ) i) :=
+        ae_restrict_of_ae_restrict_of_subset hIsub hgrad
       filter_upwards [hDslice, hgradI] with τ hτD hτg
       have hfs : Measurable (fun x : Vec3 => f (x, τ)) := hf.comp measurable_prodMk_right
       have hDfs : Measurable (fun x : Vec3 => Df (x, τ)) := hDf.comp measurable_prodMk_right
@@ -519,10 +539,12 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
       hP1 hB hB0 hDw hts0 hdivw hA3int (fun z => rfl)
     have hsplit : G t - G s = (∫ z in Q, A1 z) + (∫ z in Q, Bf z) + ∫ z in Q, A3 z := by
       have h := hformula s t hs ht hst
-      have hEq : (∫ z in C ×ˢ Ioc s t, (∑ i : Fin 3, ∑ j : Fin 3, f z i * f z j * spatialDeriv
-          (fun y => w y i) j z.1) - (∑ i : Fin 3, ∑ j : Fin 3, Df z i j * spatialDeriv (fun y => w
-          y i) j z.1) + P z * ∑ i : Fin 3, spatialDeriv (fun y => w y i) i z.1) = ∫ z in Q, (A1 z
-          - A2 z + A3 z) := rfl
+      have hEq : (∫ z in C ×ˢ Ioc s t, (∑ i : Fin 3, ∑ j : Fin 3,
+          f z i * f z j * spatialDeriv (fun y => w y i) j z.1) -
+          (∑ i : Fin 3, ∑ j : Fin 3,
+            Df z i j * spatialDeriv (fun y => w y i) j z.1) +
+          P z * ∑ i : Fin 3, spatialDeriv (fun y => w y i) i z.1) =
+          ∫ z in Q, (A1 z - A2 z + A3 z) := rfl
       rw [h, hEq, integral_add (f := fun z => A1 z - A2 z) (hA1int.sub hA2int) hA3int,
         integral_sub hA1int hA2int, hA2Bf]
       ring
@@ -540,7 +562,8 @@ theorem blowupLimitClauses_modulus_of_formula {C : Set Vec3} (hC : IsCompact C) 
           ((t - s) * (Lw + Gw) + (t - s) ^ (1 / 3 : ℝ) * Dw) := by
         have h1 : 0 ≤ 9 * S * ((t - s) * Lw) := by positivity
         have h2 : 0 ≤ 3 * Real.sqrt S * ((t - s) * Gw) := by positivity
-        have h3 : 0 ≤ B * (volume C).toReal ^ (1 / 3 : ℝ) * ((t - s) * (Lw + Gw)) := by positivity
+        have h3 : 0 ≤ B * (volume C).toReal ^ (1 / 3 : ℝ) * ((t - s) * (Lw + Gw)) := by
+          positivity
         have h4 : 0 ≤ 9 * S * ((t - s) ^ (1 / 3 : ℝ) * Dw) := by positivity
         have h5 : 0 ≤ 3 * Real.sqrt S * ((t - s) ^ (1 / 3 : ℝ) * Dw) := by positivity
         nlinarith only [h1, h2, h3, h4, h5]

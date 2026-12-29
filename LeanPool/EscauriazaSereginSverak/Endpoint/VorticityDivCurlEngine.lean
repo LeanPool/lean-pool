@@ -242,25 +242,34 @@ private theorem vorticityDivCurl_data_locallyIntegrable
   · intro i k
     exact ((integrable_indicator_iff hWm).2 (hΩ i k)).locallyIntegrable
 
-private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r < R₁) (hR₁R : R₁ < R) (hκ
-    : 0 < κ) (hC₀ : 0 ≤ C₀) (hsmooth : ∀ (x₀ : Vec3) (V : Fin 3 → Vec3 → ℝ), (∀ b, ContDiff ℝ (⊤ :
-    ℕ∞) (V b)) → ∫ x in vec3Ball x₀ r, ∑ a : Fin 3, ∑ b : Fin 3, spatialDeriv (V b) a x ^ 2 ≤ C₀ *
-    ∫ x in vec3Ball x₀ R₁, ((∑ a : Fin 3, spatialDeriv (V a) a x) ^ 2 + ∑ a : Fin 3, ∑ b : Fin 3,
-    (spatialDeriv (V b) a x - spatialDeriv (V a) b x) ^ 2 + ∑ b : Fin 3, V b x ^ 2)) (x₀ : Vec3)
-    (a b : ℝ) (Y : Fin 3 → Vec3 × ℝ → ℝ) (Ω : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ) (hY : ∀ i, MemLp (Y i)
-    2 (volume.restrict (vec3Ball x₀ R ×ˢ Ioo a b))) (hΩ : ∀ i k, MemLp (Ω i k) 2 (volume.restrict
-    (vec3Ball x₀ R ×ˢ Ioo a b))) (hdivw : ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ →
-    HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ R ×ˢ Ioo a b → ∫ y in vec3Ball x₀ R ×ˢ Ioo a b,
-    ∑ i : Fin 3, Y i y * spatialPartial ψ i y = 0) (hcurlw : ∀ i k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ,
-    ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ R ×ˢ Ioo a b → ∫ y in
-    vec3Ball x₀ R ×ˢ Ioo a b, (Y k y * spatialPartial ψ i y - Y i y * spatialPartial ψ k y) = -∫ y
-    in vec3Ball x₀ R ×ˢ Ioo a b, Ω i k y * ψ y) : ∃ G : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ, (∀ i j,
-    MemLp (G i j) 2 (volume.restrict (vec3Ball x₀ r ×ˢ Ioo (a + κ) b))) ∧ (∀ i j, ∀ ψ : Vec3 × ℝ →
-    ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ r ×ˢ Ioo (a + κ) b →
-    ∫ y in vec3Ball x₀ r ×ˢ Ioo (a + κ) b, Y i y * spatialPartial ψ j y = -∫ y in vec3Ball x₀ r ×ˢ
-    Ioo (a + κ) b, G i j y * ψ y) ∧ ∫ y in vec3Ball x₀ r ×ˢ Ioo (a + κ) b, ∑ i : Fin 3, ∑ j : Fin
-    3, G i j y ^ 2 ≤ C₀ * ∫ y in vec3Ball x₀ R ×ˢ Ioo a b, (∑ i : Fin 3, ∑ k : Fin 3, Ω i k y ^ 2
-    + ∑ i : Fin 3, Y i y ^ 2) := by
+private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r < R₁)
+    (hR₁R : R₁ < R) (hκ : 0 < κ) (hC₀ : 0 ≤ C₀)
+    (hsmooth : ∀ (x₀ : Vec3) (V : Fin 3 → Vec3 → ℝ), (∀ b, ContDiff ℝ (⊤ : ℕ∞) (V b)) →
+      ∫ x in vec3Ball x₀ r, ∑ a : Fin 3, ∑ b : Fin 3, spatialDeriv (V b) a x ^ 2 ≤
+        C₀ * ∫ x in vec3Ball x₀ R₁,
+          ((∑ a : Fin 3, spatialDeriv (V a) a x) ^ 2 +
+            ∑ a : Fin 3, ∑ b : Fin 3, (spatialDeriv (V b) a x - spatialDeriv (V a) b x) ^ 2 +
+            ∑ b : Fin 3, V b x ^ 2))
+    (x₀ : Vec3) (a b : ℝ) (Y : Fin 3 → Vec3 × ℝ → ℝ) (Ω : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ)
+    (hY : ∀ i, MemLp (Y i) 2 (volume.restrict (vec3Ball x₀ R ×ˢ Ioo a b)))
+    (hΩ : ∀ i k, MemLp (Ω i k) 2 (volume.restrict (vec3Ball x₀ R ×ˢ Ioo a b)))
+    (hdivw : ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ vec3Ball x₀ R ×ˢ Ioo a b →
+      ∫ y in vec3Ball x₀ R ×ˢ Ioo a b, ∑ i : Fin 3, Y i y * spatialPartial ψ i y = 0)
+    (hcurlw : ∀ i k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ →
+      HasCompactSupport ψ → tsupport ψ ⊆ vec3Ball x₀ R ×ˢ Ioo a b →
+      ∫ y in vec3Ball x₀ R ×ˢ Ioo a b,
+          (Y k y * spatialPartial ψ i y - Y i y * spatialPartial ψ k y) =
+        -∫ y in vec3Ball x₀ R ×ˢ Ioo a b, Ω i k y * ψ y) :
+    ∃ G : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ,
+      (∀ i j, MemLp (G i j) 2 (volume.restrict (vec3Ball x₀ r ×ˢ Ioo (a + κ) b))) ∧
+      (∀ i j, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ vec3Ball x₀ r ×ˢ Ioo (a + κ) b →
+        ∫ y in vec3Ball x₀ r ×ˢ Ioo (a + κ) b, Y i y * spatialPartial ψ j y =
+          -∫ y in vec3Ball x₀ r ×ˢ Ioo (a + κ) b, G i j y * ψ y) ∧
+      ∫ y in vec3Ball x₀ r ×ˢ Ioo (a + κ) b, ∑ i : Fin 3, ∑ j : Fin 3, G i j y ^ 2 ≤
+        C₀ * ∫ y in vec3Ball x₀ R ×ˢ Ioo a b,
+          (∑ i : Fin 3, ∑ k : Fin 3, Ω i k y ^ 2 + ∑ i : Fin 3, Y i y ^ 2) := by
   set W := vec3Ball x₀ R ×ˢ Ioo a b with hWdef
   set W₁ := vec3Ball x₀ R₁ ×ˢ Ioo (a + κ) b with hW₁def
   set W' := vec3Ball x₀ r ×ˢ Ioo (a + κ) b with hW'def
@@ -291,15 +300,18 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
     vorticityBackMollify_contDiff (hεpos n) (hYloc i)
   have hΩn : ∀ n i k, ContDiff ℝ (⊤ : ℕ∞) (Ωn n i k) := fun n i k =>
     vorticityBackMollify_contDiff (hεpos n) (hΩloc i k)
-  have hball : ∀ n, ∀ z ∈ W₁, Metric.closedBall (z - vorticityBackShift (ε n)) (ε n) ⊆ W := fun n
-    z hz => vorticityBackBall_subset (x₀ := x₀) (ρ := R₁) (R := R) (a := a) (b := b) (κ := κ)
-    (hεpos n) (by linarith only [hεle n, min_le_left ((R - R₁) / 2) (κ / 6)]) (by linarith only
-    [hεle n, min_le_right ((R - R₁) / 2) (κ / 6)]) ⟨hz.1, hz.2.1, le_of_lt hz.2.2⟩
+  have hball : ∀ n, ∀ z ∈ W₁, Metric.closedBall (z - vorticityBackShift (ε n)) (ε n) ⊆ W :=
+    fun n z hz => vorticityBackBall_subset (x₀ := x₀) (ρ := R₁) (R := R) (a := a) (b := b)
+      (κ := κ) (hεpos n)
+      (by linarith only [hεle n, min_le_left ((R - R₁) / 2) (κ / 6)])
+      (by linarith only [hεle n, min_le_right ((R - R₁) / 2) (κ / 6)])
+      ⟨hz.1, hz.2.1, le_of_lt hz.2.2⟩
   have hdivn : ∀ n, ∀ z ∈ W₁, ∑ i : Fin 3, spatialPartial (Yn n i) i z = 0 := fun n z hz =>
     vorticityBackMollify_div_of_weak hWo hYi hdivw (hεpos n) (hball n z hz)
-  have hcurln : ∀ n, ∀ z ∈ W₁, ∀ i k : Fin 3, spatialPartial (Yn n k) i z - spatialPartial (Yn n
-    i) k z = Ωn n i k z := fun n z hz i k => vorticityBackMollify_curl_of_weak hWo (hYi i) (hYi k)
-    (hcurlw i k) (hεpos n) (hball n z hz)
+  have hcurln : ∀ n, ∀ z ∈ W₁, ∀ i k : Fin 3,
+      spatialPartial (Yn n k) i z - spatialPartial (Yn n i) k z = Ωn n i k z :=
+    fun n z hz i k => vorticityBackMollify_curl_of_weak hWo (hYi i) (hYi k)
+      (hcurlw i k) (hεpos n) (hball n z hz)
   -- square integrability and convergence
   have hYS : ∀ i S, S ⊆ W → MemLp (Y i) 2 (volume.restrict S) := fun i S hS =>
     (hY i).mono_measure (Measure.restrict_mono hS le_rfl)
@@ -309,9 +321,10 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
     fun n i S hS => vorticity_memLp_two_of_continuous_bounded (hYn n i).continuous hS
   have hΩnS : ∀ n i k S, Bornology.IsBounded S → MemLp (Ωn n i k) 2 (volume.restrict S) :=
     fun n i k S hS => vorticity_memLp_two_of_continuous_bounded (hΩn n i k).continuous hS
-  have hdYnS : ∀ n i j S, Bornology.IsBounded S → MemLp (fun z : Vec3 × ℝ => spatialPartial (Yn n
-    i) j z) 2 (volume.restrict S) := fun n i j S hS => vorticity_memLp_two_of_continuous_bounded
-    (CKN.spatialPartial_contDiff (hYn n i) j).continuous hS
+  have hdYnS : ∀ n i j S, Bornology.IsBounded S →
+      MemLp (fun z : Vec3 × ℝ => spatialPartial (Yn n i) j z) 2 (volume.restrict S) :=
+    fun n i j S hS => vorticity_memLp_two_of_continuous_bounded
+      (CKN.spatialPartial_contDiff (hYn n i) j).continuous hS
   have hYconv : ∀ i S, MeasurableSet S → S ⊆ W →
       Tendsto (fun n => eLpNorm (Yn n i - Y i) 2 (volume.restrict S)) atTop (𝓝 0) :=
     fun i S hS hSW => vorticityBackMollify_tendsto_restrict hWm hS hSW (hY i) hεlim hεpos
@@ -326,13 +339,18 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
       (fun n => (hΩnS n i k W₁ hW₁b).sub (hΩS i k W₁ hW₁W)) (hΩconv i k W₁ hW₁m hW₁W)
   have hdiff := vorticityDivCurl_difference_estimate (C₀ := C₀) r R₁ hsmooth x₀ (a + κ) b W₁ W'
     hW₁def hW'def hW₁b Yn Ωn hYn hΩn hdivn hcurln
-  have hrhs := vorticityDivCurl_pairwise_energy_tendsto hC₀ (fun i n => ∫ z in W₁, (Yn n i z - Y i
-    z) ^ 2) (fun j i n => ∫ z in W₁, (Ωn n j i z - Ω j i z) ^ 2) (fun n m i => ∫ z in W₁, (Yn n i
-    z - Yn m i z) ^ 2) (fun n m j i => ∫ z in W₁, (Ωn n j i z - Ωn m j i z) ^ 2) hYsq hΩsq (fun n
-    m i => vorticity_integral_sq_sub_le (hYnS n i W₁ hW₁b) (hYnS m i W₁ hW₁b) (hYS i W₁ hW₁W))
-    (fun n m j i => vorticity_integral_sq_sub_le (hΩnS n j i W₁ hW₁b) (hΩnS m j i W₁ hW₁b) (hΩS j
-    i W₁ hW₁W)) (fun n m i => integral_nonneg fun z => sq_nonneg _) (fun n m j i =>
-    integral_nonneg fun z => sq_nonneg _)
+  have hrhs := vorticityDivCurl_pairwise_energy_tendsto hC₀
+    (fun i n => ∫ z in W₁, (Yn n i z - Y i z) ^ 2)
+    (fun j i n => ∫ z in W₁, (Ωn n j i z - Ω j i z) ^ 2)
+    (fun n m i => ∫ z in W₁, (Yn n i z - Yn m i z) ^ 2)
+    (fun n m j i => ∫ z in W₁, (Ωn n j i z - Ωn m j i z) ^ 2)
+    hYsq hΩsq
+    (fun n m i => vorticity_integral_sq_sub_le (hYnS n i W₁ hW₁b)
+      (hYnS m i W₁ hW₁b) (hYS i W₁ hW₁W))
+    (fun n m j i => vorticity_integral_sq_sub_le (hΩnS n j i W₁ hW₁b)
+      (hΩnS m j i W₁ hW₁b) (hΩS j i W₁ hW₁W))
+    (fun n m i => integral_nonneg fun z => sq_nonneg _)
+    (fun n m j i => integral_nonneg fun z => sq_nonneg _)
   have hcauchy : ∀ i j : Fin 3, Tendsto (fun p : ℕ × ℕ =>
       eLpNorm ((fun z : Vec3 × ℝ => spatialPartial (Yn p.1 i) j z) -
         (fun z : Vec3 × ℝ => spatialPartial (Yn p.2 i) j z)) 2 (volume.restrict W'))
@@ -345,8 +363,9 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
       refine le_trans ?_ (hdiff p.1 p.2)
       have hint : ∀ k l : Fin 3, IntegrableOn (fun z => (spatialPartial (Yn p.1 l) k z -
           spatialPartial (Yn p.2 l) k z) ^ 2) W' := fun k l =>
-        vorticity_integrableOn_of_continuous_bounded (((CKN.spatialPartial_contDiff (hYn p.1 l)
-          k).continuous.sub (CKN.spatialPartial_contDiff (hYn p.2 l) k).continuous).pow 2) hW'b
+        vorticity_integrableOn_of_continuous_bounded
+          (((CKN.spatialPartial_contDiff (hYn p.1 l) k).continuous.sub
+            (CKN.spatialPartial_contDiff (hYn p.2 l) k).continuous).pow 2) hW'b
       apply integral_mono (hint j i)
         (integrable_finsetSum _ fun k _ => integrable_finsetSum _ fun l _ => hint k l)
       intro z
@@ -354,11 +373,12 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
           ∑ l : Fin 3, (spatialPartial (Yn p.1 l) j z - spatialPartial (Yn p.2 l) j z) ^ 2 :=
         Finset.single_le_sum (f := fun l : Fin 3 => (spatialPartial (Yn p.1 l) j z -
           spatialPartial (Yn p.2 l) j z) ^ 2) (fun l _ => sq_nonneg _) (Finset.mem_univ i)
-      have h2 : ∑ l : Fin 3, (spatialPartial (Yn p.1 l) j z - spatialPartial (Yn p.2 l) j z) ^ 2 ≤
-        ∑ k : Fin 3, ∑ l : Fin 3, (spatialPartial (Yn p.1 l) k z - spatialPartial (Yn p.2 l) k z)
-        ^ 2 := Finset.single_le_sum (f := fun k : Fin 3 => ∑ l : Fin 3, (spatialPartial (Yn p.1 l)
-        k z - spatialPartial (Yn p.2 l) k z) ^ 2) (fun k _ => Finset.sum_nonneg fun l _ =>
-        sq_nonneg _) (Finset.mem_univ j)
+      have h2 : ∑ l : Fin 3, (spatialPartial (Yn p.1 l) j z -
+          spatialPartial (Yn p.2 l) j z) ^ 2 ≤ ∑ k : Fin 3, ∑ l : Fin 3,
+            (spatialPartial (Yn p.1 l) k z - spatialPartial (Yn p.2 l) k z) ^ 2 :=
+        Finset.single_le_sum (f := fun k : Fin 3 => ∑ l : Fin 3,
+          (spatialPartial (Yn p.1 l) k z - spatialPartial (Yn p.2 l) k z) ^ 2)
+          (fun k _ => Finset.sum_nonneg fun l _ => sq_nonneg _) (Finset.mem_univ j)
       exact h1.trans h2
     exact vorticity_tendsto_eLpNorm_of_integral_sq
       (fun p => (hdYnS p.1 i j W' hW'b).sub (hdYnS p.2 i j W' hW'b)) hsq
@@ -369,9 +389,11 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
   choose G hGmem hGlim using hlim
   refine ⟨G, hGmem, ?_, ?_⟩
   · intro i j
-    exact vorticity_weakPartial_of_tendsto (fun n => hYn n i) (fun n => hYnS n i W' hW'b) (fun n
-      => hdYnS n i j W' hW'b) (hYS i W' hW'W) (hGmem i j) (hYconv i W' hW'm hW'W) (hGlim i j)
-  · obtain ⟨hG2, hY2W, hΩ2W⟩ := vorticityDivCurl_limit_and_data_squares G Y Ω hGmem hY hΩ
+    exact vorticity_weakPartial_of_tendsto (fun n => hYn n i) (fun n => hYnS n i W' hW'b)
+      (fun n => hdYnS n i j W' hW'b) (hYS i W' hW'W) (hGmem i j) (hYconv i W' hW'm hW'W)
+      (hGlim i j)
+  · obtain ⟨hG2, hY2W, hΩ2W⟩ :=
+      vorticityDivCurl_limit_and_data_squares G Y Ω hGmem hY hΩ
     have happrox : ∀ n, ∑ i : Fin 3, ∑ j : Fin 3, ∫ z in W', spatialPartial (Yn n i) j z ^ 2 ≤
         C₀ * ((∑ j : Fin 3, ∑ i : Fin 3, ∫ z in W₁, Ωn n j i z ^ 2) +
           ∑ i : Fin 3, ∫ z in W₁, Yn n i z ^ 2) := by
@@ -401,13 +423,15 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
             integral_finsetSum _ fun j _ => integrable_finsetSum _ fun i _ => hint1 j i,
             integral_finsetSum _ fun i _ => hint2 i,
             Finset.sum_congr rfl fun j _ => integral_finsetSum _ fun i _ => hint1 j i]
-    have hL : Tendsto (fun n => ∑ i : Fin 3, ∑ j : Fin 3, ∫ z in W', spatialPartial (Yn n i) j z ^
-      2) atTop (𝓝 (∑ i : Fin 3, ∑ j : Fin 3, ∫ z in W', G i j z ^ 2)) := tendsto_finsetSum _ fun i
-      _ => tendsto_finsetSum _ fun j _ =>
+    have hL : Tendsto (fun n => ∑ i : Fin 3, ∑ j : Fin 3,
+        ∫ z in W', spatialPartial (Yn n i) j z ^ 2) atTop
+        (𝓝 (∑ i : Fin 3, ∑ j : Fin 3, ∫ z in W', G i j z ^ 2)) :=
+      tendsto_finsetSum _ fun i _ => tendsto_finsetSum _ fun j _ =>
         vorticity_tendsto_integral_sq (fun n => hdYnS n i j W' hW'b) (hGmem i j) (hGlim i j)
-    have hR : Tendsto (fun n => C₀ * ((∑ j : Fin 3, ∑ i : Fin 3, ∫ z in W₁, Ωn n j i z ^ 2) + ∑ i
-        : Fin 3, ∫ z in W₁, Yn n i z ^ 2)) atTop (𝓝 (C₀ * ((∑ j : Fin 3, ∑ i : Fin 3, ∫ z in W₁, Ω
-        j i z ^ 2) + ∑ i : Fin 3, ∫ z in W₁, Y i z ^ 2))) := by
+    have hR : Tendsto (fun n => C₀ * ((∑ j : Fin 3, ∑ i : Fin 3, ∫ z in W₁, Ωn n j i z ^ 2) +
+          ∑ i : Fin 3, ∫ z in W₁, Yn n i z ^ 2)) atTop
+        (𝓝 (C₀ * ((∑ j : Fin 3, ∑ i : Fin 3, ∫ z in W₁, Ω j i z ^ 2) +
+          ∑ i : Fin 3, ∫ z in W₁, Y i z ^ 2))) := by
       apply Tendsto.const_mul
       apply Tendsto.add
       · exact tendsto_finsetSum _ fun j _ => tendsto_finsetSum _ fun i _ =>
@@ -416,11 +440,13 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
       · exact tendsto_finsetSum _ fun i _ => vorticity_tendsto_integral_sq
           (fun n => hYnS n i W₁ hW₁b) (hYS i W₁ hW₁W) (hYconv i W₁ hW₁m hW₁W)
     have hlimle := le_of_tendsto_of_tendsto' hL hR happrox
-    have hmono : (∑ j : Fin 3, ∑ i : Fin 3, ∫ z in W₁, Ω j i z ^ 2) + ∑ i : Fin 3, ∫ z in W₁, Y i
-        z ^ 2 ≤ ∫ y in W, (∑ i : Fin 3, ∑ k : Fin 3, Ω i k y ^ 2 + ∑ i : Fin 3, Y i y ^ 2) := by
-      have hintW : IntegrableOn (fun y => ∑ i : Fin 3, ∑ k : Fin 3, Ω i k y ^ 2 + ∑ i : Fin 3, Y i
-        y ^ 2) W := (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ => hΩ2W i
-        k).add (integrable_finsetSum _ fun i _ => hY2W i)
+    have hmono : (∑ j : Fin 3, ∑ i : Fin 3, ∫ z in W₁, Ω j i z ^ 2) +
+        ∑ i : Fin 3, ∫ z in W₁, Y i z ^ 2 ≤
+        ∫ y in W, (∑ i : Fin 3, ∑ k : Fin 3, Ω i k y ^ 2 + ∑ i : Fin 3, Y i y ^ 2) := by
+      have hintW : IntegrableOn (fun y => ∑ i : Fin 3, ∑ k : Fin 3, Ω i k y ^ 2 +
+          ∑ i : Fin 3, Y i y ^ 2) W :=
+        (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ => hΩ2W i k).add
+          (integrable_finsetSum _ fun i _ => hY2W i)
       calc
         _ = ∫ y in W₁, (∑ i : Fin 3, ∑ k : Fin 3, Ω i k y ^ 2 + ∑ i : Fin 3, Y i y ^ 2) := by
           rw [integral_add (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ =>
@@ -431,9 +457,11 @@ private theorem vorticityDivCurlEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r
             integral_finsetSum _ fun i _ => (hY2W i).mono_set hW₁W,
             Finset.sum_congr rfl fun i _ => integral_finsetSum _ fun k _ =>
               (hΩ2W i k).mono_set hW₁W]
-        _ ≤ _ := setIntegral_mono_set hintW (Eventually.of_forall fun y => add_nonneg
-          (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun k _ => sq_nonneg _)
-          (Finset.sum_nonneg fun i _ => sq_nonneg _)) (Eventually.of_forall hW₁W)
+        _ ≤ _ := setIntegral_mono_set hintW
+          (Eventually.of_forall fun y => add_nonneg
+            (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun k _ => sq_nonneg _)
+            (Finset.sum_nonneg fun i _ => sq_nonneg _))
+          (Eventually.of_forall hW₁W)
     calc
       ∫ y in W', ∑ i : Fin 3, ∑ j : Fin 3, G i j y ^ 2 =
           ∑ i : Fin 3, ∑ j : Fin 3, ∫ y in W', G i j y ^ 2 := by

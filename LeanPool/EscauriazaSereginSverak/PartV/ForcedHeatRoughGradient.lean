@@ -31,21 +31,28 @@ namespace ESS
 
 /-- The `L²(Q_τ)` limit of the spatial gradients of smooth responses along a fast
 smooth approximation of a rough tensor, with the energy bound. -/
-theorem forcedHeat_rough_gradient : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < τ → ∀ G : Fin 3 → Fin 3 →
-    ParabolicPoint → ℝ, (∀ i j, MemLp (G i j) (ENNReal.ofReal (5 / 2)) volume) → (∀ i j, MemLp (G
-    i j) 2 volume) → (∀ i j z, z ∉ CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ) → G i j z = 0)
-    → ∃ Gs : ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ, ∃ DZ : Fin 3 → Fin 3 → ParabolicPoint → ℝ, (∀
-    k i j, ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => Gs k i j p)) ∧ (∀ k i j, HasCompactSupport
-    (fun p : Vec3 × ℝ => Gs k i j p)) ∧ (∀ k i j, tsupport (fun p : Vec3 × ℝ => Gs k i j p) ⊆ {p |
-    0 < p.2}) ∧ (∀ i j, Tendsto (fun k => eLpNorm (fun p : Vec3 × ℝ => Gs k i j p - G i j p) 2
-    volume) atTop (𝓝 0)) ∧ (∀ k i j, MemLp (fun z => CKN.spatialPartial (fun w => forcedHeat (Gs
-    k) w i) j z) 2 (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧ (∀ i j,
-    MemLp (DZ i j) 2 (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧ (∀ i
-    j, Tendsto (fun k => eLpNorm ((fun z => CKN.spatialPartial (fun w => forcedHeat (Gs k) w i) j
-    z) - DZ i j) 2 (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) atTop (𝓝
-    0)) ∧ eLpNorm (fun z => fun i j => DZ i j z) 2 (volume.restrict (CKN.spaceTimeSet (Set.univ :
-    Set Vec3) (Ioo 0 τ))) ≤ ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2
-    (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) := by
+theorem forcedHeat_rough_gradient :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < τ → ∀ G : Fin 3 → Fin 3 → ParabolicPoint → ℝ,
+      (∀ i j, MemLp (G i j) (ENNReal.ofReal (5 / 2)) volume) →
+      (∀ i j, MemLp (G i j) 2 volume) →
+      (∀ i j z, z ∉ CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ) → G i j z = 0) →
+      ∃ Gs : ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ, ∃ DZ : Fin 3 → Fin 3 → ParabolicPoint → ℝ,
+        (∀ k i j, ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => Gs k i j p)) ∧
+        (∀ k i j, HasCompactSupport (fun p : Vec3 × ℝ => Gs k i j p)) ∧
+        (∀ k i j, tsupport (fun p : Vec3 × ℝ => Gs k i j p) ⊆ {p | 0 < p.2}) ∧
+        (∀ i j, Tendsto (fun k => eLpNorm (fun p : Vec3 × ℝ => Gs k i j p - G i j p) 2 volume)
+          atTop (𝓝 0)) ∧
+        (∀ k i j, MemLp (fun z => CKN.spatialPartial (fun w => forcedHeat (Gs k) w i) j z) 2
+          (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧
+        (∀ i j, MemLp (DZ i j) 2
+          (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧
+        (∀ i j, Tendsto (fun k => eLpNorm
+          ((fun z => CKN.spatialPartial (fun w => forcedHeat (Gs k) w i) j z) - DZ i j) 2
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) atTop (𝓝 0)) ∧
+        eLpNorm (fun z => fun i j => DZ i j z) 2
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ≤
+          ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2
+            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) := by
   obtain ⟨C, hC, hsmooth⟩ := forcedHeat_smooth_estimates
   refine ⟨C, hC, fun τ hτ G hG52 hG2 hGsupp => ?_⟩
   obtain ⟨Gn, hGn, hGnc, hGnpos, _, h2, _⟩ := forcedHeat_rough_approx hτ hG52 hG2 hGsupp
@@ -66,7 +73,8 @@ theorem forcedHeat_rough_gradient : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < �
     simp only [r]
     exact ENNReal.inv_lt_one.2 (by norm_num)
   have hrk (k : ℕ) : 0 < r ^ k := ENNReal.pow_pos (pos_iff_ne_zero.2 hr0) k
-  have hfast (k : ℕ) : ∃ n, e n ≤ r ^ k := (he.eventually (ge_mem_nhds (hrk k))).exists
+  have hfast (k : ℕ) : ∃ n, e n ≤ r ^ k :=
+    (he.eventually (ge_mem_nhds (hrk k))).exists
   choose m hm using hfast
   let Gs : ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ := fun k => Gn (m k)
   have hGsm (k : ℕ) (i j : Fin 3) :
@@ -86,14 +94,17 @@ theorem forcedHeat_rough_gradient : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < �
   have hGsc (k : ℕ) := hGnc (m k)
   have hGspos (k : ℕ) := hGnpos (m k)
   -- smooth differences
-  have hsubsmooth (k l : ℕ) (i j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => (Gs k - Gs l)
-    i j p) := (hGs k i j).sub (hGs l i j)
-  have hsubc (k l : ℕ) (i j : Fin 3) : HasCompactSupport (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p)
-    := (hGsc k i j).sub (hGsc l i j)
+  have hsubsmooth (k l : ℕ) (i j : Fin 3) :
+      ContDiff ℝ (⊤ : ℕ∞) (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) :=
+    (hGs k i j).sub (hGs l i j)
+  have hsubc (k l : ℕ) (i j : Fin 3) :
+      HasCompactSupport (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) :=
+    (hGsc k i j).sub (hGsc l i j)
   have hsubpos (k l : ℕ) (i j : Fin 3) :
       tsupport (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) ⊆ {p | 0 < p.2} := by
-    have hsupp : Function.support (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) ⊆ Function.support
-        (fun p : Vec3 × ℝ => Gs k i j p) ∪ Function.support (fun p : Vec3 × ℝ => Gs l i j p) := by
+    have hsupp : Function.support (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) ⊆
+        Function.support (fun p : Vec3 × ℝ => Gs k i j p) ∪
+          Function.support (fun p : Vec3 × ℝ => Gs l i j p) := by
       intro p hp
       by_contra hno
       simp only [mem_union, Function.mem_support, not_or, not_not] at hno
@@ -112,13 +123,16 @@ theorem forcedHeat_rough_gradient : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < �
     refine h.congr fun z => ?_
     exact (spatialPartial_forcedHeat_eq (hGs k) (hGsc k) i j z).symm
   -- the tensor bound on the slab
-  have htensorQ (H : Fin 3 → Fin 3 → ParabolicPoint → ℝ) (hH : ∀ i j, AEStronglyMeasurable (fun p
-    : Vec3 × ℝ => H i j p) volume) : eLpNorm (fun z => fun i j => H i j z) 2 μQ ≤ ∑ i : Fin 3, ∑ j
-    : Fin 3, eLpNorm (fun p : Vec3 × ℝ => H i j p) 2 volume := (eLpNorm_mono_measure _
-    Measure.restrict_le_self).trans (eLpNorm_tensor_le_sum (by norm_num) _ fun i j => hH i j)
-  have hcomp (T : ParabolicPoint → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) (hTm : AEStronglyMeasurable
-    (fun z => T z i j) μQ) : eLpNorm (fun z => T z i j) 2 μQ ≤ eLpNorm T 2 μQ := eLpNorm_mono_ae
-    hTm (Eventually.of_forall fun z =>
+  have htensorQ (H : Fin 3 → Fin 3 → ParabolicPoint → ℝ)
+      (hH : ∀ i j, AEStronglyMeasurable (fun p : Vec3 × ℝ => H i j p) volume) :
+      eLpNorm (fun z => fun i j => H i j z) 2 μQ ≤
+        ∑ i : Fin 3, ∑ j : Fin 3, eLpNorm (fun p : Vec3 × ℝ => H i j p) 2 volume :=
+    (eLpNorm_mono_measure _ Measure.restrict_le_self).trans
+      (eLpNorm_tensor_le_sum (by norm_num) _ fun i j => hH i j)
+  have hcomp (T : ParabolicPoint → Fin 3 → Fin 3 → ℝ) (i j : Fin 3)
+      (hTm : AEStronglyMeasurable (fun z => T z i j) μQ) :
+      eLpNorm (fun z => T z i j) 2 μQ ≤ eLpNorm T 2 μQ :=
+    eLpNorm_mono_ae hTm (Eventually.of_forall fun z =>
       (norm_le_pi_norm (T z i) j).trans (norm_le_pi_norm (T z) i))
   -- membership in `L²(Q)` of each gradient
   have hDZmem (k : ℕ) (i j : Fin 3) : MemLp (DZs k i j) 2 μQ := by
@@ -136,8 +150,9 @@ theorem forcedHeat_rough_gradient : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < �
   have hes (k : ℕ) : es k ≤ r ^ k := hm k
   have hGmeas (i j : Fin 3) : AEStronglyMeasurable (fun p : Vec3 × ℝ => G i j p) volume :=
     (hG2 i j).aestronglyMeasurable
-  have hGsmeas (k : ℕ) (i j : Fin 3) : AEStronglyMeasurable (fun p : Vec3 × ℝ => Gs k i j p)
-    volume := (hGs k i j).continuous.aestronglyMeasurable
+  have hGsmeas (k : ℕ) (i j : Fin 3) :
+      AEStronglyMeasurable (fun p : Vec3 × ℝ => Gs k i j p) volume :=
+    (hGs k i j).continuous.aestronglyMeasurable
   -- the Cauchy estimate
   have hdiff (k l : ℕ) (i j : Fin 3) :
       eLpNorm (DZs k i j - DZs l i j) 2 μQ ≤ C' * (r ^ k + r ^ l) := by
@@ -158,18 +173,21 @@ theorem forcedHeat_rough_gradient : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < �
     have hpt (i j : Fin 3) : eLpNorm (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) 2 volume ≤
         eLpNorm (fun p : Vec3 × ℝ => Gs k i j p - G i j p) 2 volume +
           eLpNorm (fun p : Vec3 × ℝ => Gs l i j p - G i j p) 2 volume := by
-      have hsplit : (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) = (fun p : Vec3 × ℝ => Gs k i j p -
-          G i j p) - fun p : Vec3 × ℝ => Gs l i j p - G i j p := by
+      have hsplit : (fun p : Vec3 × ℝ => (Gs k - Gs l) i j p) =
+          (fun p : Vec3 × ℝ => Gs k i j p - G i j p) -
+            fun p : Vec3 × ℝ => Gs l i j p - G i j p := by
         funext p
         change Gs k i j p - Gs l i j p = (Gs k i j p - G i j p) - (Gs l i j p - G i j p)
         ring
       rw [hsplit]
       exact eLpNorm_sub_le (by norm_num)
     calc
-      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3, (eLpNorm (fun p : Vec3 × ℝ => Gs k i j p - G i j p) 2 volume +
+      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3,
+          (eLpNorm (fun p : Vec3 × ℝ => Gs k i j p - G i j p) 2 volume +
             eLpNorm (fun p : Vec3 × ℝ => Gs l i j p - G i j p) 2 volume) :=
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hpt i j
-      _ = es k + es l := by simp only [es, Finset.sum_add_distrib]
+      _ = es k + es l := by
+        simp only [es, Finset.sum_add_distrib]
       _ ≤ r ^ k + r ^ l := add_le_add (hes k) (hes l)
   have hrN {N k : ℕ} (hk : N ≤ k) : r ^ k ≤ r ^ N := pow_le_pow_right_of_le_one' hr1.le hk
   have hrfin (N : ℕ) : r ^ N ≠ ∞ := ENNReal.pow_ne_top (by simp [r])

@@ -773,15 +773,15 @@ theorem goodPoint_set_relative_open
     (hSuitable : IsSuitableWeakSolution (vec3Ball 0 1) (Ioo (-1) 0) 3
       u Du p (fun _ => 0)) :
     IsOpen {z : {q : ParabolicPoint // q ∈ goodPointClosedTopDomain} |
-      IsGoodPoint ε₀ u p z.1} := by
+      IsGoodPoint ε₀ u p z.val} := by
   rw [Metric.isOpen_iff]
   rintro ⟨z, hz⟩ hgood
   obtain ⟨δ, hδ, hnear⟩ := goodPoint_isLocallyOpen hSuitable hz hgood
   refine ⟨δ, hδ, ?_⟩
   intro c hc
-  have hdist : parabolicDist c.1 z < δ := by
+  have hdist : parabolicDist c.val z < δ := by
     have hd : dist c ⟨z, hz⟩ < δ := Metric.mem_ball.mp hc
     simpa only [Subtype.dist_eq, dist_eq_parabolicDist] using hd
-  exact hnear c.1 hdist c.2
+  exact hnear c.val hdist c.property
 
 end ESS
