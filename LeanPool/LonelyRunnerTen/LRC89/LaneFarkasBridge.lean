@@ -2561,9 +2561,7 @@ private theorem runStreamTight_sound {allowTight : Bool} {K q nt spT covT invT r
   (hFWF :
     FrameWF K q nt
       ⟨slots, active, uncov, sel, rootExcl, onSpine⟩) :
-  let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF;
-  let buf' := buf >>> 64;
-  let rem' := rem - 1;
+  let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF; let buf' := buf >>> 64; let rem' := rem - 1;
   (runStream allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K patO
     outStack fuel' buf' rem'
           chunks 0 0 0 [] restStack =
@@ -2719,9 +2717,7 @@ private theorem runStreamUncovered_sound {allowTight : Bool} {K q nt spT covT in
   (hFWF :
     FrameWF K q nt
       ⟨slots, active, uncov, sel, rootExcl, onSpine⟩) :
-  let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF;
-  let buf' := buf >>> 64;
-  let rem' := rem - 1;
+  let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF; let buf' := buf >>> 64; let rem' := rem - 1;
   (runStream allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K patO
     outStack fuel' buf' rem'
           chunks 0 0 0 [] restStack =
@@ -2836,9 +2832,7 @@ private theorem runStreamAccumulate_sound {allowTight : Bool} {K q nt spT covT i
     AccValid K q nt v
       ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ gAcc
       wAcc) :
-  let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF;
-  let buf' := buf >>> 64;
-  let rem' := rem - 1;
+  let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF; let buf' := buf >>> 64; let rem' := rem - 1;
   (match
         add3Planes nt uncov spT rowMask (rec64 >>> 3 &&& 8191) (rec64 >>> 16 &&& 8191) (rec64 >>>
           29 &&& 8191) gAcc
@@ -3018,17 +3012,13 @@ private theorem runStreamEliminate_sound {allowTight : Bool} {K q nt spT covT in
   (hFWF :
     FrameWF K q nt
       ⟨slots, active, uncov, sel, rootExcl, onSpine⟩)
-  (hFacc :
-    AccValid K q nt v
-      ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ gAcc
-      wAcc) :
+  (hFacc : AccValid K q nt v ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ gAcc wAcc) :
   let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF;
   let buf' := buf >>> 64;
   let rem' := rem - 1;
   (match
         add3Planes nt uncov spT rowMask (rec64 >>> 17 &&& 8191) (rec64 >>> 30 &&& 8191) (rec64 >>>
-          43 &&& 8191) gAcc
-          wAcc with
+          43 &&& 8191) gAcc wAcc with
       | (false, _, _) => false
       | (true, gTot, wTot) =>
         if
@@ -3053,10 +3043,7 @@ private theorem runStreamEliminate_sound {allowTight : Bool} {K q nt spT covT in
           else false
         else false) =
       true →
-    ¬(DStackRealized K q dCov [] ∨
-        ∃
-          F ∈
-            ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ ::
+    ¬(DStackRealized K q dCov [] ∨ ∃ F ∈ ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ ::
               restStack,
           FrameRealized K q nt v F) := by
   intro rec64 buf' rem' hrun
@@ -3448,50 +3435,58 @@ private theorem streamIncludeFrame_realized {K q nt covT invT fullTime fullSprea
     have hcard_c₀ : (classSet q c₀ \ selSet nt sel).card ≤ slots := hc₀Real.2.2.2
     omega
 
-private theorem runStreamBranch_sound {allowTight : Bool} {K q nt spT covT invT rowMask maskEven
-  fullTime fullSpread full2K : ℕ}
-  {patO : List ℕ} {outStack : List Frame} (hq : Nat.Prime q) (hnt_eq : nt = (q - 1) / 2)
-  (hcov :
-    ∀ (x : ℕ),
-      1 ≤ x →
-        x ≤ nt →
-          getCov covT nt fullTime x = packChunks 1 nt fun t0 => if isBadClassAt K q x (t0 + 1) =
-            true then 1 else 0)
-  (hinv :
-    ∀ (x : ℕ), 1 ≤ x → x ≤ nt → 1 ≤ getInv invT x ∧ getInv invT x ≤ nt ∧ SpecVM.foldedMod q (x *
-      getInv invT x) = 1)
-  (hfullTime : fullTime = 1 <<< nt - 1) (hfullSpread : fullSpread = packChunks 8 nt fun _ =>
+private theorem streamActBase_pack {nt x active : ℕ} (act : ℕ → ℕ)
+  (hact01 : ∀ j < nt, act j ≤ 1) (hact_eq : active = packChunks 8 nt act)
+  (hx2 : 2 ≤ x) (hxnt : x ≤ nt) :
+  ∃ actB : ℕ → ℕ, (∀ j < nt, actB j ≤ 1) ∧
+    active ^^^ (1 <<< (8 * (x - 1))) = packChunks 8 nt actB := by
+  refine ⟨fun j => act j ^^^ (if j = x - 1 then 1 else 0), fun j hj => ?_, ?_⟩
+  · dsimp only
+    have := hact01 j hj
+    split_ifs <;> (rcases (by omega : act j = 0 ∨ act j = 1) with h | h <;> rw [h] <;> decide)
+  · rw [hact_eq, packBytes_single nt (x - 1) (by omega), packBytes_xor nt act _
+      (fun j hj => by have := hact01 j hj; omega) (fun _ _ => by split_ifs <;> norm_num)]
+
+private theorem streamKill_pack (q nt x invT rootExcl : ℕ)
+  (hinv : ∀ y, 1 ≤ y → y ≤ nt → 1 ≤ getInv invT y ∧ getInv invT y ≤ nt)
+  (hq : q.Prime) (hq3 : 3 ≤ q) (hnt_eq : nt = (q - 1) / 2)
+  (hre : ∀ k, nt ≤ k → Nat.testBit rootExcl k = false) (hx1 : 1 ≤ x) (hx2 : x ≤ nt) :
+  ∃ kf : ℕ → ℕ, (∀ j < nt, kf j ≤ 1) ∧
+    (if rootExcl == 0 then 0 else symKillSpread q nt x invT rootExcl) = packChunks 8 nt kf := by
+  by_cases hre0 : (rootExcl == 0) = true
+  · simp only [hre0, ↓reduceIte]
+    exact ⟨fun _ => 0, fun _ _ => Nat.zero_le 1, (packBytes_zero nt).symm⟩
+  · have hre0f : (rootExcl == 0) = false := Bool.eq_false_iff.mpr hre0
+    simp only [hre0f, Bool.false_eq_true, ↓reduceIte]
+    exact symKillSpread_packBytes q nt x invT rootExcl hinv hq hq3 hnt_eq hre hx1 hx2
+
+private theorem runStreamBranch_sound {allowTight : Bool}
+  {K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K : ℕ} {patO : List ℕ}
+  {outStack : List Frame} (hq : Nat.Prime q) (hnt_eq : nt = (q - 1) / 2) (hcov : ∀ (x : ℕ), 1 ≤ x
+  → x ≤ nt → getCov covT nt fullTime x = packChunks 1 nt fun t0 => if isBadClassAt K q x (t0 + 1)
+  = true then 1 else 0) (hinv : ∀ (x : ℕ), 1 ≤ x → x ≤ nt → 1 ≤ getInv invT x ∧ getInv invT x ≤ nt
+  ∧ SpecVM.foldedMod q (x * getInv invT x) = 1) (hfullTime : fullTime = 1 <<< nt - 1)
+  (hfullSpread : fullSpread = packChunks 8 nt fun _ =>
     1) {v : Fin K → ℕ}
   (hq3 : 3 ≤ q) (hqodd : q % 2 = 1) (fuel' : ℕ)
-  (ih :
-    ∀ (buf rem : ℕ) (chunks : List ℕ) (gAcc wAcc dCov : ℕ) (dStack : List DFrame) (stack : List
-      Frame),
-      (∀ F ∈ stack, FrameWF K q nt F) →
-        (dStack ≠ [] → gAcc = 0 ∧ wAcc = 0) →
-          (dStack = [] → ∀ (F : Frame) (rest : List Frame), stack = F :: rest →
-            AccValid K q nt v F gAcc wAcc) →
-            runStream allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K
-              patO outStack fuel'
-                  buf rem chunks gAcc wAcc dCov dStack stack =
-                true →
-              ¬(DStackRealized K q dCov dStack ∨ ∃ F ∈ stack, FrameRealized K q nt v F))
+  (ih : ∀ (buf rem : ℕ) (chunks : List ℕ) (gAcc wAcc dCov : ℕ) (dStack : List DFrame)
+    (stack : List Frame), (∀ F ∈ stack, FrameWF K q nt F) → (dStack ≠ [] → gAcc = 0 ∧ wAcc = 0) →
+    (dStack = [] → ∀ (F : Frame) (rest : List Frame), stack = F :: rest → AccValid K q nt v F gAcc
+    wAcc) → runStream allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K
+    patO outStack fuel' buf rem chunks gAcc wAcc dCov dStack stack = true →
+    ¬(DStackRealized K q dCov dStack ∨ ∃ F ∈ stack, FrameRealized K q nt v F))
   (buf rem : ℕ) (chunks : List ℕ) (gAcc wAcc dCov : ℕ) (restStack : List Frame)
   (hrestWF : ∀ F' ∈ restStack, FrameWF K q nt F') (slots active uncov sel rootExcl : ℕ) (onSpine :
     Bool)
-  (hFWF :
-    FrameWF K q nt
-      ⟨slots, active, uncov, sel, rootExcl, onSpine⟩) :
+  (hFWF : FrameWF K q nt ⟨slots, active, uncov, sel, rootExcl, onSpine⟩) :
   let rec64 := buf &&& 0xFFFFFFFFFFFFFFFF;
   let buf' := buf >>> 64;
   let rem' := rem - 1;
-  (if
-          (gAcc == 0 && wAcc == 0 && decide (1 ≤ slots) && decide (2 ≤ rec64 >>> 3) &&
-            decide (rec64 >>> 3 ≤ nt)) =
-            true then
+  (if (gAcc == 0 && wAcc == 0 && decide (1 ≤ slots) && decide (2 ≤ rec64 >>> 3) &&
+            decide (rec64 >>> 3 ≤ nt)) = true then
         if (active &&& 1 <<< (8 * (rec64 >>> 3 - 1)) == 1 <<< (8 * (rec64 >>> 3 - 1))) = true then
           runStream allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K
-            patO outStack fuel' buf'
-            rem' chunks 0 0 0 []
+            patO outStack fuel' buf' rem' chunks 0 0 0 []
             ({ slots := slots - 1,
                 active :=
                   (active ^^^ 1 <<< (8 * (rec64 >>> 3 - 1))) &&&
@@ -3519,14 +3514,9 @@ private theorem runStreamBranch_sound {allowTight : Bool} {K q nt spT covT invT 
         else false
       else false) =
       true →
-    ¬(DStackRealized K q dCov [] ∨
-        ∃
-          F ∈
-            ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ ::
-              restStack,
-          FrameRealized K q nt v F) := by
-  intro rec64 buf' rem' hrun
-  set x := rec64 >>> 3
+    ¬(DStackRealized K q dCov [] ∨ ∃ F ∈ ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ ::
+        restStack, FrameRealized K q nt v F) := by
+  intro rec64 buf' rem' hrun; set x := rec64 >>> 3
   by_cases hg1 : (gAcc == 0 && wAcc == 0 && decide (1 ≤ slots) && decide (2 ≤ x) &&
     decide (x ≤ nt)) = true
   · simp only [hg1, ↓reduceIte] at hrun
@@ -3537,66 +3527,41 @@ private theorem runStreamBranch_sound {allowTight : Bool} {K q nt spT covT invT 
       obtain ⟨⟨⟨_, hslots1⟩, hx2⟩, hxnt⟩ := hg1
       have hact_x : Nat.testBit active (8 * (x - 1)) = true := by
         have h1 := congrArg (fun n => Nat.testBit n (8 * (x - 1))) hg2
-        dsimp only [laneBit] at h1
-        rw [Nat.testBit_and, Nat.one_shiftLeft, Nat.testBit_two_pow,
-          decide_eq_true rfl, Bool.and_true] at h1
-        exact h1
+        dsimp only [laneBit] at h1; rw [Nat.testBit_and, Nat.one_shiftLeft, Nat.testBit_two_pow,
+          decide_eq_true rfl, Bool.and_true] at h1; exact h1
       have hsel_x_false : Nat.testBit sel (x - 1) = false := by
         cases hsb : Nat.testBit sel (x - 1) with
         | false => rfl
         | true =>
-          have hf : Nat.testBit active (8 * (x - 1)) = false :=
-            hFWF.2.2.1 (x - 1) (by omega) hsb
+          have hf : Nat.testBit active (8 * (x - 1)) = false := hFWF.2.2.1 (x - 1) (by omega) hsb
           rw [hact_x] at hf; exact hf
-      have hx_not_sel : x ∉ selSet nt sel := by
-        simp [selSet, hsel_x_false]
+      have hx_not_sel : x ∉ selSet nt sel := by simp [selSet, hsel_x_false]
       set actBase := active ^^^ laneBit
       set killInc := if rootExcl == 0 then 0 else symKillSpread q nt x invT rootExcl
       set actInc := actBase &&& (fullSpread ^^^ killInc)
       set uncInc := uncov &&& (fullTime ^^^ getCov covT nt fullTime x)
       set selInc := sel ||| (1 <<< (x - 1))
       let incF : Frame := ⟨slots - 1, actInc, uncInc, selInc, rootExcl, false⟩
-      let excPair : ℕ × ℕ :=
-        if onSpine then
+      let excPair : ℕ × ℕ := if onSpine then
           let invX := getInv invT x
           let invBit := 1 <<< (8 * (invX - 1))
           (actBase &&& (fullSpread ^^^ invBit), rootExcl ||| (1 <<< (x - 1)))
         else
           (actBase, rootExcl)
       let excF : Frame := ⟨slots, excPair.1, uncov, sel, excPair.2, onSpine⟩
-      obtain ⟨act, hact01, hact_eq⟩ := hFWF.1
-      dsimp only at hact_eq
-      have hactBase_pack : ∃ actB : ℕ → ℕ, (∀ j < nt, actB j ≤ 1) ∧
-          actBase = packChunks 8 nt actB := by
-        refine ⟨fun j => act j ^^^ (if j = x - 1 then 1 else 0), fun j hj => ?_, ?_⟩
-        · dsimp only
-          have := hact01 j hj
-          split_ifs <;> (rcases (by omega : act j = 0 ∨ act j = 1) with h | h <;> rw [h] <;> decide)
-        · dsimp only [actBase, laneBit]
-          rw [hact_eq, packBytes_single nt (x - 1) (by omega),
-            packBytes_xor nt act _ (fun j hj => by have := hact01 j hj; omega)
-              (fun _ _ => by split_ifs <;> norm_num)]
-      obtain ⟨actB, hactB01, hactB_eq⟩ := hactBase_pack
+      obtain ⟨act, hact01, hact_eq⟩ := hFWF.1; dsimp only at hact_eq
+      obtain ⟨actB, hactB01, hactB_eq⟩ :=
+        streamActBase_pack act hact01 hact_eq hx2 hxnt
       have hactBase_x_false : Nat.testBit actBase (8 * (x - 1)) = false := by
         dsimp only [actBase, laneBit]
         rw [Nat.testBit_xor, hact_x, Nat.one_shiftLeft, Nat.testBit_two_pow,
           decide_eq_true rfl]
         rfl
-      have hkill_pack : ∃ kf : ℕ → ℕ, (∀ j < nt, kf j ≤ 1) ∧
-          killInc = packChunks 8 nt kf := by
-        dsimp only [killInc]
-        by_cases hre0 : (rootExcl == 0) = true
-        · simp only [hre0, ↓reduceIte]
-          exact ⟨fun _ => 0, fun _ _ => Nat.zero_le 1, (packBytes_zero nt).symm⟩
-        · have hre0f : (rootExcl == 0) = false := Bool.eq_false_iff.mpr hre0
-          simp only [hre0f, Bool.false_eq_true, ↓reduceIte]
-          exact symKillSpread_packBytes q nt x invT rootExcl
-            (fun y hy1 hy2 => ⟨(hinv y hy1 hy2).1, (hinv y hy1 hy2).2.1⟩)
-            hq hq3 hnt_eq hFWF.2.2.2.1 (by omega) hxnt
-      obtain ⟨kf, hkf01, hkf_eq⟩ := hkill_pack
+      obtain ⟨kf, hkf01, hkf_eq⟩ := streamKill_pack q nt x invT rootExcl
+        (fun y hy1 hy2 => ⟨(hinv y hy1 hy2).1, (hinv y hy1 hy2).2.1⟩)
+        hq hq3 hnt_eq hFWF.2.2.2.1 (by omega) hxnt
       have hselInc_eq : selSet nt selInc = insert x (selSet nt sel) := by
-        ext y
-        simp only [selSet, Finset.mem_filter, Finset.mem_Icc, Finset.mem_insert,
+        ext y; simp only [selSet, Finset.mem_filter, Finset.mem_Icc, Finset.mem_insert,
           selInc, Nat.testBit_or, Nat.one_shiftLeft, Nat.testBit_two_pow,
           Bool.or_eq_true, decide_eq_true_eq]
         constructor
@@ -3615,35 +3580,29 @@ private theorem runStreamBranch_sound {allowTight : Bool} {K q nt spT covT invT 
           onSpine hFWF hx2 hxnt actB hactB01 hactB_eq hactBase_x_false
       have hinc_of_mem :
           (∀ c, InOrb K q v c → ∀ b < nt, Nat.testBit rootExcl b = true → b + 1 ∉ classSet q c) →
-          ∀ c₀, InOrb K q v c₀ →
-            CRealizesFrame K q nt ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ c₀ →
-            x ∈ classSet q c₀ →
+          ∀ c₀, InOrb K q v c₀ → CRealizesFrame K q nt
+          ⟨slots, active, uncov, sel, rootExcl, onSpine⟩ c₀ → x ∈ classSet q c₀ →
             FrameRealized K q nt v incF := by
         intro hre_orb c₀ hc₀In hc₀Real hx_c₀
         exact streamIncludeFrame_realized hq hnt_eq hinv hfullSpread hq3 hqodd x slots active
           uncov sel rootExcl onSpine hFWF hx2 hxnt hx_not_sel hselInc_eq hre_orb c₀ hc₀In hc₀Real
           hx_c₀
-      have hrun' :
-          runStream allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K
-            patO outStack
-            fuel' buf' rem' chunks 0 0 0 [] (incF :: excF :: restStack) = true := by
-        dsimp only [incF, excF, excPair]
-        cases onSpine <;> simpa [letNat_eq] using hrun
-      have hnot' := ih buf' rem' chunks 0 0 0 [] (incF :: excF :: restStack)
-        (fun F'' hmem => by
+      have hrun' : runStream allowTight K q nt spT covT invT rowMask maskEven
+          fullTime fullSpread full2K
+          patO outStack fuel' buf' rem' chunks 0 0 0 [] (incF :: excF :: restStack) = true := by
+        dsimp only [incF, excF, excPair]; cases onSpine <;> simpa [letNat_eq] using hrun
+      have hnot' := ih buf' rem' chunks 0 0 0 [] (incF :: excF :: restStack) (fun F'' hmem => by
           rcases List.mem_cons.mp hmem with rfl | hmem2
           · exact hincWF
           · rcases List.mem_cons.mp hmem2 with rfl | hr
             · exact hexcWF
             · exact hrestWF F'' hr)
-        (fun h => (h rfl).elim)
-        (fun _ F'' _ _ => accValid_zero K q nt v F'')
+        (fun h => (h rfl).elim) (fun _ F'' _ _ => accValid_zero K q nt v F'')
         hrun'
       rintro (hds | ⟨F'', hmem, hFR⟩)
       · exact hds
       · rcases List.mem_cons.mp hmem with rfl | hr
-        · obtain ⟨hre_orb, hbody⟩ := hFR
-          dsimp only at hre_orb hbody
+        · obtain ⟨hre_orb, hbody⟩ := hFR; dsimp only at hre_orb hbody
           cases onSpine
           · simp only [Bool.false_eq_true, ↓reduceIte] at hbody
             obtain ⟨c₀, hc₀In, hc₀Real⟩ := hbody
@@ -3652,34 +3611,26 @@ private theorem runStreamBranch_sound {allowTight : Bool} {K q nt spT covT invT 
                 hinc_of_mem hre_orb c₀ hc₀In hc₀Real hx_c₀⟩)
             · refine hnot' (Or.inr ⟨excF, List.mem_cons_of_mem _ (List.mem_cons_self ..),
                 hre_orb, ?_⟩)
-              dsimp only [excF, excPair]
-              simp only [Bool.false_eq_true, ↓reduceIte]
+              dsimp only [excF, excPair]; simp only [Bool.false_eq_true, ↓reduceIte]
               refine ⟨c₀, hc₀In, hc₀Real.1, hc₀Real.2.1, fun y hyS hy_not => ?_, hc₀Real.2.2.2⟩
               have hy_ne_x : y ≠ x := fun h => hx_c₀ (h ▸ hyS)
-              obtain ⟨hy1, _⟩ := hc₀Real.1 y hyS
-              dsimp only [actBase, laneBit]
-              have h0 : Nat.testBit active (8 * (y - 1)) = true :=
-                hc₀Real.2.2.1 y hyS hy_not
+              obtain ⟨hy1, _⟩ := hc₀Real.1 y hyS; dsimp only [actBase, laneBit]
+              have h0 : Nat.testBit active (8 * (y - 1)) = true := hc₀Real.2.2.1 y hyS hy_not
               rw [Nat.testBit_xor, h0, Nat.one_shiftLeft, Nat.testBit_two_pow,
-                decide_eq_false (by omega)]
-              rfl
+                decide_eq_false (by omega)]; rfl
           · simp only [↓reduceIte] at hbody
             by_cases hex : ∃ c₀, InOrb K q v c₀ ∧ x ∈ classSet q c₀
             · obtain ⟨c₀, hc₀In, hx_c₀⟩ := hex
               exact hnot' (Or.inr ⟨incF, List.mem_cons_self ..,
                 hinc_of_mem hre_orb c₀ hc₀In (hbody.2 c₀ hc₀In) hx_c₀⟩)
-            · refine hnot' (Or.inr ⟨excF, List.mem_cons_of_mem _ (List.mem_cons_self ..),
-                ?_, ?_⟩)
-              · intro c hcIn b hb_lt htb
-                dsimp only [excF, excPair] at htb
+            · refine hnot' (Or.inr ⟨excF, List.mem_cons_of_mem _ (List.mem_cons_self ..), ?_, ?_⟩)
+              · intro c hcIn b hb_lt htb; dsimp only [excF, excPair] at htb
                 simp only [↓reduceIte, Nat.testBit_or, Bool.or_eq_true,
                   Nat.one_shiftLeft, Nat.testBit_two_pow, decide_eq_true_eq] at htb
                 rcases htb with hre_b | hxb
                 · exact hre_orb c hcIn b hb_lt hre_b
-                · rw [← hxb, show x - 1 + 1 = x by omega]
-                  exact fun hx_c => hex ⟨c, hcIn, hx_c⟩
-              · dsimp only [excF, excPair]
-                simp only [↓reduceIte]
+                · rw [← hxb, show x - 1 + 1 = x by omega]; exact fun hx_c => hex ⟨c, hcIn, hx_c⟩
+              · dsimp only [excF, excPair]; simp only [↓reduceIte]
                 refine ⟨hbody.1, fun c hcIn => ?_⟩
                 have hcReal := hbody.2 c hcIn
                 refine ⟨hcReal.1, hcReal.2.1, fun y hyS hy_not => ?_, hcReal.2.2.2⟩
@@ -3687,37 +3638,26 @@ private theorem runStreamBranch_sound {allowTight : Bool} {K q nt spT covT invT 
                 have hy_ne_x : y ≠ x := fun h => hex ⟨c, hcIn, h ▸ hyS⟩
                 obtain ⟨hinv1, hinv2, hinv_eq⟩ := hinv x (by omega) hxnt
                 have hy_ne_inv : y ≠ getInv invT x := by
-                  intro hyeq
-                  have hinv_mem : getInv invT x ∈ classSet q c := hyeq ▸ hyS
+                  intro hyeq; have hinv_mem : getInv invT x ∈ classSet q c := hyeq ▸ hyS
                   obtain ⟨c', hc'In, hc'Img⟩ :=
-                    inOrb_smul_unit hq hcIn (by omega : 1 ≤ x) (by omega : x < q)
-                      hinv_mem hinv_eq
-                  have h1_c : 1 ∈ classSet q c := by
-                    obtain ⟨_, _, _, _, h1m⟩ := hcIn; exact h1m
+                    inOrb_smul_unit hq hcIn (by omega : 1 ≤ x) (by omega : x < q) hinv_mem hinv_eq
+                  have h1_c : 1 ∈ classSet q c := by obtain ⟨_, _, _, _, h1m⟩ := hcIn; exact h1m
                   have hx_c' := hc'Img 1 h1_c
                   rw [mul_one, vm_foldedMod_eq_of_le_half hq.pos (by omega)] at hx_c'
                   exact hex ⟨c', hc'In, hx_c'⟩
                 have hactB_y : Nat.testBit actBase (8 * (y - 1)) = true := by
                   dsimp only [actBase, laneBit]
-                  have h0 : Nat.testBit active (8 * (y - 1)) = true :=
-                    hcReal.2.2.1 y hyS hy_not
+                  have h0 : Nat.testBit active (8 * (y - 1)) = true := hcReal.2.2.1 y hyS hy_not
                   rw [Nat.testBit_xor, h0, Nat.one_shiftLeft, Nat.testBit_two_pow,
-                    decide_eq_false (by omega)]
-                  rfl
+                    decide_eq_false (by omega)]; rfl
                 have hfs_y : Nat.testBit fullSpread (8 * (y - 1)) = true := by
-                  rw [hfullSpread, ← add_zero (8 * (y - 1)),
-                    testBit_packBytes nt (fun _ => 1) (fun _ _ => by norm_num)
-                      (y - 1) 0 (by omega) (by norm_num)]
-                  rfl
+                  rw [hfullSpread, ← add_zero (8 * (y - 1)), testBit_packBytes nt (fun _ => 1)
+                    (fun _ _ => by norm_num) (y - 1) 0 (by omega) (by norm_num)]; rfl
                 have hinvBit_y : Nat.testBit (1 <<< (8 * (getInv invT x - 1))) (8 * (y - 1)) =
                   false := by
-                  rw [Nat.one_shiftLeft, Nat.testBit_two_pow]
-                  exact decide_eq_false (by omega)
-                rw [Nat.testBit_and, hactB_y, Bool.true_and,
-                  Nat.testBit_xor, hfs_y, hinvBit_y]
-                rfl
-        · exact hnot' (Or.inr ⟨F'',
-            List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hr), hFR⟩)
+                  rw [Nat.one_shiftLeft, Nat.testBit_two_pow]; exact decide_eq_false (by omega)
+                rw [Nat.testBit_and, hactB_y, Bool.true_and, Nat.testBit_xor, hfs_y, hinvBit_y]; rfl
+        · exact hnot' (Or.inr ⟨F'', List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hr), hFR⟩)
     · simp [hg2] at hrun
   · simp [hg1] at hrun
 
