@@ -80,10 +80,10 @@ instance exists_padicTest_cover : HasCoveringPoints algFunctor := .mk fun B c z 
       algebraMap ..).2,
     fun d
     ⟨z⟩ ↦ have e x := funext (congr($(hφ d z.hom'.toRingHom ·) x));
-    ⟨{
+    ⟨⟨{
       toRingHom := .pi fun j ↦ (φ d z.hom'.toRingHom j).kerLift.comp
         (evalRingHom (_ ⧸ ·.val) (i ..))
-      commutes' := (z.hom'.commutes' · ▸ e _) }, congr(⟨$(ConcreteCategory.ext_apply e)⟩)⟩⟩
+      commutes' := (z.hom'.commutes' · ▸ e _) }⟩, congr(⟨$(ConcreteCategory.ext_apply e)⟩)⟩⟩
 
 instance : algFunctor.Full := ⟨by tauto⟩
 

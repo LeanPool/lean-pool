@@ -277,11 +277,13 @@ lemma hasPartitions_periodAlg (θ : asModules (tilt ⋙ periodAlg S) ⋙ tensorW
   let θ := Functor.isoWhiskerRight
     ((_ ⋙ _ ⋙ algBaseChange S).isoWhiskerLeft (moduleCompletionIso ..)) _ ≪≫ θ
   have i {A} := (θ.symm.app A).toLinearEquiv.bijective
-  exact ⟨exists_isIdemQuotient, fun f g b ↦ .map_prod
+  exact ⟨exists_isIdemQuotient, fun {A B₁ B₂} f g b ↦ .map_prod
     ((Comparison.bijective_iff_of_comm_sq (by simp; tauto) i (i.prodMap i)).2 (((@id (Function.prod
   ((asModules (tilt ⋙ wittFunctor)).map f) ((asModules (tilt ⋙ wittFunctor)).map g)).Bijective
-    (((arrowProdEquivProdArrow ..).trans (e.prodCongr e).symm).bijective.comp ((bijective_prod_tilt
-    f g b).comp_left.comp e.bijective))).map_prod (tensorWith .. ⋙ forget _)).map_prod
+    (((arrowProdEquivProdArrow ..).trans
+      ((e (R := tilt.obj B₁)).prodCongr (e (R := tilt.obj B₂))).symm).bijective.comp
+        ((bijective_prod_tilt f g b).comp_left.comp (e (R := tilt.obj A)).bijective))).map_prod
+      (tensorWith .. ⋙ forget _)).map_prod
     (moduleCompletion .. ⋙ tensorWith .. ⋙ forget _))) (forget _ ⋙ uliftFunctor)⟩
 
 variable {K}
