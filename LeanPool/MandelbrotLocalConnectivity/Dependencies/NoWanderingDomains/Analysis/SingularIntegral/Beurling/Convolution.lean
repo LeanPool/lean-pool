@@ -248,8 +248,8 @@ Cotlar–Stein dyadic operators. -/
 lemma memLp_convolution_two {g : ℂ → ℂ} (hg : MemLp g 1 volume) {f : ℂ → ℂ}
     (hf : MemLp f 2 volume) :
     MemLp (MeasureTheory.convolution g f (ContinuousLinearMap.mul ℂ ℂ) volume) 2 volume := by
-  exact lt_of_le_of_lt (eLpNorm_convolution_le hg hf)
-    (ENNReal.mul_lt_top hg.eLpNorm_lt_top hf.eLpNorm_lt_top)
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt (eLpNorm_convolution_le hg hf)
+    (ENNReal.mul_lt_top hg.eLpNorm_lt_top hf.eLpNorm_lt_top))
 
 /-- For `g ∈ L¹` and `f ∈ L²`, the convolution integrand `t ↦ g t * f (x - t)` is
 integrable for a.e. `x`. This is the a.e. existence of the L¹⋆L² convolution. -/

@@ -50,12 +50,12 @@ private theorem escaping_ray_has_interior_face
         ∀ n, γ n = u + ((n : ℤ), (0 : ℤ)))) :
     let v : ℕ → ℝ × ℝ := fun n => (((γ n).1 : ℝ) / (n : ℝ), ((γ n).2 : ℝ) / (n : ℝ))
     let AllClusters (ξ : InteriorDirection) := ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
-      ∃ ηI : InteriorDirection, (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
+      ∃ ηI : InteriorDirection, (((ηI.val.1 : ℝ), (ηI.val.2 : ℝ)) : ℝ × ℝ) = η ∧
         ηI ∈ supportFacesUnion g (hL ξ) (hR ξ)
     (∃ ξ : Quadrant, ξ ∈ closedUnitDirections ∧
       ((ξ = ((0 : ℝ≥0), (1 : ℝ≥0)) ∧ ∀ η, MapClusterPt η atTop v → η = (0, 1)) ∨
         (ξ = ((1 : ℝ≥0), (0 : ℝ≥0)) ∧ ∀ η, MapClusterPt η atTop v → η = (1, 0)) ∨
-        ∃ ξI : InteriorDirection, ξI.1 = ξ ∧ AllClusters ξI) ) →
+        ∃ ξI : InteriorDirection, ξI.val = ξ ∧ AllClusters ξI) ) →
       ∃ ξI : InteriorDirection, AllClusters ξI := by
   intro v AllClusters hDirections
   obtain ⟨ξ, _hξ, hCases⟩ := hDirections
@@ -92,7 +92,7 @@ private theorem ordinary_ray_bracketed_by_separated_barriers
       ρSE n = u + (((dSE n).1 : ℤ), ((dSE n).2 : ℤ)))
     (hNWFace : approachesFaceInterval dNW leftNW rightNW)
     (hSEFace : approachesFaceInterval dSE leftSE rightSE)
-    (hSepNW : (rightNW.1.1 : ℝ) < lower) (hSepSE : upper < (leftSE.1.1 : ℝ)) :
+    (hSepNW : (rightNW.val.1 : ℝ) < lower) (hSepSE : upper < (leftSE.val.1 : ℝ)) :
     let a : ℕ → ℝ := fun n => (((γ n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)
     (∀ n, 0 ≤ a n ∧ a n ≤ 1) →
     (∀ z, MapClusterPt z atTop a → lower ≤ z ∧ z ≤ upper) →

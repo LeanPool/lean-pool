@@ -41,12 +41,12 @@ theorem map_smul_brownianBridgeLaw_spatial_scale
       c • brownianBridgePath (s := (0 : ℝ)) (t := T) hT (x / c) (y / c) w =
         brownianBridgePath (s := (0 : ℝ)) (t := T) hT x y (c • w) := by
     ext u
-    change c * (w ⟨u.1 - 0, sub_nonneg.mpr u.2.1⟩ -
-        (u.1 - 0) / (T - 0) * w ⟨T - 0, sub_nonneg.mpr hT.le⟩ +
-        x / c + (u.1 - 0) / (T - 0) * (y / c - x / c)) =
-      (c * w ⟨u.1 - 0, sub_nonneg.mpr u.2.1⟩) -
-        (u.1 - 0) / (T - 0) * (c * w ⟨T - 0, sub_nonneg.mpr hT.le⟩) +
-        x + (u.1 - 0) / (T - 0) * (y - x)
+    change c * (w ⟨u.val - 0, sub_nonneg.mpr u.property.1⟩ -
+        (u.val - 0) / (T - 0) * w ⟨T - 0, sub_nonneg.mpr hT.le⟩ +
+        x / c + (u.val - 0) / (T - 0) * (y / c - x / c)) =
+      (c * w ⟨u.val - 0, sub_nonneg.mpr u.property.1⟩) -
+        (u.val - 0) / (T - 0) * (c * w ⟨T - 0, sub_nonneg.mpr hT.le⟩) +
+        x + (u.val - 0) / (T - 0) * (y - x)
     field_simp [hc.ne']
   -- Expand the two bridge laws and the scaled path law as pushforwards.
   change ((W : Measure 𝓦).map (brownianBridgePath hT (x / c) (y / c))).map

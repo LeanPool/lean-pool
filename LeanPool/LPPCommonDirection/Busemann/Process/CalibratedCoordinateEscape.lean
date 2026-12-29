@@ -132,7 +132,7 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
       hzero (fun z w ω => (hadd z w ω).symm) hShift hWeightsMeas hMarginal hWeightsShift
       hmoment hVariance hg hB hRec hInt₁ hInt₂
   have hSupport : ∀ᵐ ω ∂P, ∃ ξ : InteriorDirection,
-      (u 0 ω, u 1 ω) ∈ quadrantSuperdifferential g ξ.1 := by
+      (u 0 ω, u 1 ω) ∈ quadrantSuperdifferential g ξ.val := by
     filter_upwards [hJR.1] with ω hω
     obtain ⟨ξ, hξ⟩ := hω
     refine ⟨ξ, ?_⟩
@@ -142,7 +142,7 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
             P[B 0 (0, 1) | latticeInvariantSigma T] ω) := by
       ext <;> simp
     rw [hpair] at hξ
-    change (P[B 0 (1, 0) | I] ω, P[B 0 (0, 1) | I] ω) ∈ quadrantSuperdifferential g ξ.1
+    change (P[B 0 (1, 0) | I] ω, P[B 0 (0, 1) | I] ω) ∈ quadrantSuperdifferential g ξ.val
     exact hξ
   -- The all-start passage-shape event transfers through the weight factor.
   have hShapeEnv := LPP.ae_normalized_passage_shape_all_starts μ hNegative hPositive.2 g hg
@@ -158,7 +158,7 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
     intro x
     exact (hShift x).quasiMeasurePreserving.ae hTriangle
   have hSupportAll : ∀ᵐ ω ∂P, ∀ x : Lattice, ∃ ξ : InteriorDirection,
-        (u 0 (T x ω), u 1 (T x ω)) ∈ quadrantSuperdifferential g ξ.1 := by
+        (u 0 (T x ω), u 1 (T x ω)) ∈ quadrantSuperdifferential g ξ.val := by
     apply ae_all_iff.mpr
     intro x
     exact (hShift x).quasiMeasurePreserving.ae hSupport
@@ -175,8 +175,8 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
   -- At this start the conditional drift gives a local interior support tilt.
   obtain ⟨ξ, hξ⟩ := hSupportω x
   have hSupportAt : SupportsAt g ξ (-u 0 (T x ω), -u 1 (T x ω)) := by
-    change ∀ z : Quadrant, -(-u 0 (T x ω)) * ((ξ.1.1 : ℝ) - (z.1 : ℝ)) +
-        -(-u 1 (T x ω)) * ((ξ.1.2 : ℝ) - (z.2 : ℝ)) ≤ g ξ.1 - g z
+    change ∀ z : Quadrant, -(-u 0 (T x ω)) * ((ξ.val.1 : ℝ) - (z.1 : ℝ)) +
+        -(-u 1 (T x ω)) * ((ξ.val.2 : ℝ) - (z.2 : ℝ)) ≤ g ξ.val - g z
     intro z
     simpa only [neg_neg] using hξ z
   let hLocal : SupportTilt g := ⟨(-u 0 (T x ω), -u 1 (T x ω)), ⟨ξ, hSupportAt⟩⟩
@@ -238,8 +238,8 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
   -- The local tilt is the negative of the conditional mean pair.
   have hEndpoint : Tendsto (fun n =>
       (B x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) ω +
-        hLocal.1.1 * ((d n).1 : ℝ) +
-        hLocal.1.2 * ((d n).2 : ℝ)) / (n : ℝ)) atTop (𝓝 0) := by
+        hLocal.val.1 * ((d n).1 : ℝ) +
+        hLocal.val.2 * ((d n).2 : ℝ)) / (n : ℝ)) atTop (𝓝 0) := by
     convert hCentered using 1
     ext n
     simp only [hLocal]

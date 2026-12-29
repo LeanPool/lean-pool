@@ -40,9 +40,10 @@ theorem prefixShift_bridgePrefix {T c : ℝ≥0} (hT : (0 : ℝ) < T) (hc : c �
     (x y : ℝ) (w : 𝓦) :
     prefixShift hT hc x y (bridgePrefix hT hc 0 0 w) = bridgePrefix hT hc x y w := by
   ext u
-  change brownianBridgePath hT 0 0 w ⟨u.1, u.2.1, u.2.2.trans hc⟩ +
-    brownianBridgePath hT x y (ContinuousMap.const ℝ≥0 0) ⟨u.1, u.2.1, u.2.2.trans hc⟩ =
-    brownianBridgePath hT x y w ⟨u.1, u.2.1, u.2.2.trans hc⟩
+  change brownianBridgePath hT 0 0 w ⟨u.val, u.property.1, u.property.2.trans hc⟩ +
+    brownianBridgePath hT x y (ContinuousMap.const ℝ≥0 0) ⟨u.val, u.property.1,
+        u.property.2.trans hc⟩ =
+    brownianBridgePath hT x y w ⟨u.val, u.property.1, u.property.2.trans hc⟩
   simp only [brownianBridgePath, ContinuousMap.coe_mk, ContinuousMap.const, sub_zero]
   ring
 
@@ -64,7 +65,7 @@ theorem indepFun_suffixNoise_bridgePrefix (W : ProbabilityMeasure 𝓦)
 Source: KM-OUTLINE-INT, §2, Rise. -/
 def bridgeSuffix {T c : ℝ≥0} (p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :
     C(Set.Icc (c : ℝ) (T : ℝ), ℝ) :=
-  ⟨fun u => p ⟨u.1, c.coe_nonneg.trans u.2.1, u.2.2⟩, by fun_prop⟩
+  ⟨fun u => p ⟨u.val, c.coe_nonneg.trans u.property.1, u.property.2⟩, by fun_prop⟩
 
 /-- Reassemble a suffix from its centered fluctuation and two endpoints.
 Source: KM-OUTLINE-INT, §2, Rise. -/
@@ -76,7 +77,7 @@ noncomputable def suffixAssemble {T c : ℝ≥0} (hc : c < T) (x y : ℝ)
 Source: KM-OUTLINE-INT, §2, Rise. -/
 theorem suffixAssemble_apply {T c : ℝ≥0} (hc : c < T) (x y : ℝ)
     (z : C(Set.Icc (c : ℝ) (T : ℝ), ℝ)) (u : Set.Icc (c : ℝ) (T : ℝ)) :
-    suffixAssemble hc x y z u = z u + x + (u.1 - c) / ((T : ℝ) - c) * (y - x) := by
+    suffixAssemble hc x y z u = z u + x + (u.val - c) / ((T : ℝ) - c) * (y - x) := by
   change z u + brownianBridgePath (s := (c : ℝ)) (t := (T : ℝ)) hc x y
     (ContinuousMap.const ℝ≥0 0) u = _
   simp only [brownianBridgePath, ContinuousMap.coe_mk, ContinuousMap.const]
@@ -101,14 +102,14 @@ theorem bridgeSuffix_eq_assemble {T c : ℝ≥0} (hT : (0 : ℝ) < T) (hc : c < 
         (suffixNoise hc w) := by
   ext u
   rw [suffixAssemble_apply, suffixNoise_apply]
-  change brownianBridgePath hT x y w ⟨u.1, c.coe_nonneg.trans u.2.1, u.2.2⟩ = _
+  change brownianBridgePath hT x y w ⟨u.val, c.coe_nonneg.trans u.property.1, u.property.2⟩ = _
   simp only [bridgePrefix, brownianBridgePath, ContinuousMap.coe_mk, sub_zero]
-  change w ⟨u.1, c.coe_nonneg.trans u.2.1⟩ - u.1 / (T : ℝ) * w T + x +
-      u.1 / (T : ℝ) * (y - x) =
-    w ⟨u.1, c.coe_nonneg.trans u.2.1⟩ - w c -
-      (u.1 - c) / ((T : ℝ) - c) * (w T - w c) +
+  change w ⟨u.val, c.coe_nonneg.trans u.property.1⟩ - u.val / (T : ℝ) * w T + x +
+      u.val / (T : ℝ) * (y - x) =
+    w ⟨u.val, c.coe_nonneg.trans u.property.1⟩ - w c -
+      (u.val - c) / ((T : ℝ) - c) * (w T - w c) +
         (w c - (c : ℝ) / T * w T + x + (c : ℝ) / T * (y - x)) +
-          (u.1 - c) / ((T : ℝ) - c) *
+          (u.val - c) / ((T : ℝ) - c) *
             (y - (w c - (c : ℝ) / T * w T + x + (c : ℝ) / T * (y - x)))
   field_simp [hT.ne', (sub_pos.mpr (show (c : ℝ) < T from hc)).ne']
   ring

@@ -54,7 +54,7 @@ theorem exists_fixed_direction_calibrated_ray_event (μ : Measure ℝ) [IsProbab
       Integrable (B ξ right x y) P)
     (hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right = oneSidedSupportTilt μ g hShape ζ right →
       ∀ (x y : Lattice) (s : ProcessSample), B ξ right x y s = B ζ right x y s)
@@ -69,15 +69,15 @@ theorem exists_fixed_direction_calibrated_ray_event (μ : Measure ℝ) [IsProbab
     (hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     ∀ ξ : InteriorDirection, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧ (∀ (z :
         Lattice) (s : ProcessSample), s ∈ E → processShift z s ∈ E) ∧ (∀ s ∈ E, ∀ (sign : Bool) (x
         : Lattice) (π : ℕ → Lattice), π 0 = x → IsUpRightRay π → (∀ n : ℕ, B ξ sign (π n) (π (n +
@@ -101,8 +101,8 @@ theorem exists_fixed_direction_calibrated_ray_event (μ : Measure ℝ) [IsProbab
   have hTilt := oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
   have hFaces : ∀ sign : Bool, ∃ left right : InteriorDirection,
         left ∈ supportFace g (tilt ξ sign) ∧ right ∈ supportFace g (tilt ξ sign) ∧
-        (∀ η ∈ supportFace g (tilt ξ sign), (left.1.1 : ℝ) ≤ (η.1.1 : ℝ)) ∧
-        (∀ η ∈ supportFace g (tilt ξ sign), (η.1.1 : ℝ) ≤ (right.1.1 : ℝ)) ∧
+        (∀ η ∈ supportFace g (tilt ξ sign), (left.val.1 : ℝ) ≤ (η.val.1 : ℝ)) ∧
+        (∀ η ∈ supportFace g (tilt ξ sign), (η.val.1 : ℝ) ≤ (right.val.1 : ℝ)) ∧
         ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ, (∀ n, (d n).1 + (d n).2 = n) →
           ∀ p : (n : ℕ) → LPPDifferentiability.Path x (d n), (∀ n, ∀ k : Fin ((d n).1 + (d n).2),
               B ξ sign ((p n).vertex k.castSucc) ((p n).vertex k.succ) s =
@@ -113,8 +113,8 @@ theorem exists_fixed_direction_calibrated_ray_event (μ : Measure ℝ) [IsProbab
       cases sign with
       | false => exact hTilt.1
       | true => exact hTilt.2.1
-    have hExtreme : (∀ k : SupportTilt g, SupportsAt g ξ k.1 → (tilt ξ sign).1.1 ≤ k.1.1) ∨
-        (∀ k : SupportTilt g, SupportsAt g ξ k.1 → k.1.1 ≤ (tilt ξ sign).1.1) := by
+    have hExtreme : (∀ k : SupportTilt g, SupportsAt g ξ k.val → (tilt ξ sign).1.1 ≤ k.val.1) ∨
+        (∀ k : SupportTilt g, SupportsAt g ξ k.val → k.val.1 ≤ (tilt ξ sign).1.1) := by
       cases sign with
       | false =>
           left

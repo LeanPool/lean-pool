@@ -24,6 +24,155 @@ public section
 namespace LPPDifferentiability
 open GreedyAttachment (vertex deviation)
 
+private theorem sq_le_budget {m1 K1 : ℕ} (hK1 : 1 ≤ K1) :
+    m1 ^ 2 ≤ K1 * (2 * m1 ^ 2 + 1) ^ 2 + 1 := by
+  have h1 : m1 ^ 2 ≤ (2 * m1 ^ 2 + 1) ^ 2 := le_trans (by omega) (Nat.le_self_pow (by norm_num) _)
+  have h2 : (2 * m1 ^ 2 + 1) ^ 2 ≤ K1 * (2 * m1 ^ 2 + 1) ^ 2 := Nat.le_mul_of_pos_left _ hK1
+  omega
+
+/-- Region membership: levels between `I` (or `ℓ(u)`) and `I + l` (or `ℓ(u)`), and transverse
+coordinate within `c_* P` of `ρ`. -/
+private theorem mem_enlarged_region {a A R C₁ cstar P ρ X Y : ℝ} {u y : Lattice} {I : ℤ} {l : ℕ}
+    (hc0 : 0 ≤ cstar) (hcC : cstar ≤ C₁) (hPk : P ≤ 2 * Y) (hlX : (l : ℝ) ≤ X) (hX : 0 < X)
+    (hY : 0 < Y) (hIA : |(I : ℝ)| ≤ (A + 4) * X) (huA : |((u.1 + u.2 : ℤ) : ℝ)| ≤ A * X)
+    (huR : |ρ| ≤ R * Y) (h1 : I ≤ y.1 + y.2 ∨ u.1 + u.2 ≤ y.1 + y.2)
+    (h2 : y.1 + y.2 ≤ I + l ∨ y.1 + y.2 ≤ u.1 + u.2)
+    (h3 : |(1 - a) * (y.1 : ℝ) - a * (y.2 : ℝ) - ρ| ≤ cstar * P) :
+    |((y.1 + y.2 : ℤ) : ℝ)| ≤ (A + 5) * X ∧
+      |(1 - a) * (y.1 : ℝ) - a * (y.2 : ℝ)| ≤ (R + 2 * C₁ + 10) * Y := by
+  obtain ⟨hIA1, hIA2⟩ := abs_le.mp hIA
+  obtain ⟨huA1, huA2⟩ := abs_le.mp huA
+  obtain ⟨huR1, huR2⟩ := abs_le.mp huR
+  have hlo : -((A + 4) * X) ≤ ((y.1 + y.2 : ℤ) : ℝ) := by
+    rcases h1 with h1 | h1
+    · have : (I : ℝ) ≤ ((y.1 + y.2 : ℤ) : ℝ) := by exact_mod_cast h1
+      linarith only [this, hIA1]
+    · have : ((u.1 + u.2 : ℤ) : ℝ) ≤ ((y.1 + y.2 : ℤ) : ℝ) := by exact_mod_cast h1
+      linarith only [this, huA1, hX]
+  have hhi : ((y.1 + y.2 : ℤ) : ℝ) ≤ (A + 4) * X + X := by
+    rcases h2 with h2 | h2
+    · have : ((y.1 + y.2 : ℤ) : ℝ) ≤ (I : ℝ) + (l : ℝ) := by exact_mod_cast h2
+      linarith only [this, hIA2, hlX]
+    · have : ((y.1 + y.2 : ℤ) : ℝ) ≤ ((u.1 + u.2 : ℤ) : ℝ) := by exact_mod_cast h2
+      linarith only [this, huA2, hX]
+  have h4 := mul_le_mul_of_nonneg_left hPk hc0
+  have h5 := mul_le_mul_of_nonneg_right hcC hY.le
+  obtain ⟨h31, h32⟩ := abs_le.mp h3
+  exact ⟨abs_le.mpr ⟨by linarith only [hlo, hX], by linarith only [hhi]⟩,
+    abs_le.mpr ⟨by linarith only [h31, huR1, h4, h5, hY],
+      by linarith only [h32, huR2, h4, h5, hY]⟩⟩
+
+private theorem forward_deviation (u x : Lattice) (a : ℝ) (s : ℕ)
+    (h : x.1 + x.2 = u.1 + u.2 + (s : ℤ)) :
+    |(1 - a) * (x.1 : ℝ) - a * (x.2 : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| =
+      |deviation u a s x| := by
+  rw [← GreedyAttachment.transverse_deviation_eq u x a a s h]
+  congr 1
+  ring
+
+private theorem backward_level (u : Lattice) (a : ℝ) (W : Set Lattice) (s : ℕ) :
+    (-vertex (-u) a W s).1 + (-vertex (-u) a W s).2 = u.1 + u.2 - (s : ℤ) := by
+  have h := GreedyAttachment.level (-u) a W s
+  simp only [Prod.fst_neg, Prod.snd_neg] at h ⊢
+  omega
+
+private theorem backward_deviation (u : Lattice) (a : ℝ) (W : Set Lattice) (s : ℕ) :
+    |(1 - a) * ((-vertex (-u) a W s).1 : ℝ) - a * ((-vertex (-u) a W s).2 : ℝ) -
+      ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| = |deviation (-u) a s (vertex (-u) a W s)| := by
+  have he := GreedyAttachment.transverse_deviation_eq (-u) (vertex (-u) a W s) a a s
+    (GreedyAttachment.level _ _ _ s)
+  have : (1 - a) * ((-vertex (-u) a W s).1 : ℝ) - a * ((-vertex (-u) a W s).2 : ℝ) -
+      ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ)) = -deviation (-u) a s (vertex (-u) a W s) := by
+    rw [← he]
+    simp only [Prod.fst_neg, Prod.snd_neg, Int.cast_neg]
+    ring
+  rw [this, abs_neg]
+
+/-- The part of the backward greedy path over an interval of levels, reversed into an increasing
+sequence that satisfies the segment hypotheses of `coarse_four_piece_path`. -/
+private theorem exists_backward_segment (ω : Environment) (T a t Cm Nl ρ : ℝ) (m1 b nB l : ℕ)
+    (Q W : Set Lattice) (u : Lattice) (I : ℤ) :
+    let reach : Environment → ℝ → Lattice → Set Lattice := fun ω T z =>
+      {y | ∃ (d : ℕ × ℕ) (q : Path z d), z + ((d.1 : ℤ), (d.2 : ℤ)) = y ∧
+        ∀ i : Fin (d.1 + d.2 + 1), i.val < d.1 + d.2 → -T ≤ ω (q.vertex i)}
+    let v : ℕ → Lattice := fun s => -vertex (-u) a W s
+    (1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ) = ρ → (nB : ℤ) = u.1 + u.2 - I → l ≤ nB →
+    m1 ^ 2 ≤ nB + 1 →
+    (∀ s, s ≤ nB → v s ∈ Q ∧ -T ≤ ω (v s) ∧
+      |deviation (-u) a s (vertex (-u) a W s)| ≤ (b : ℝ)) →
+    (∀ z ∈ Q, (reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) →
+    (∀ i n : ℕ, (n : ℝ) ≤ Nl → (∀ s, s ≤ i + n → v s ∈ Q) →
+      (∀ s, s < n → -T ≤ ω (v (i + 1 + s))) →
+      -2 * Cm * (n : ℝ) - t / 2 ≤ ∑ s ∈ Finset.range n, ω (v (i + 1 + s))) →
+    ∀ z₀ z₁ : Lattice, z₀ = v nB → z₁ = v (nB - l) →
+    ∃ g : ℕ → Lattice, g 0 = z₀ ∧ g l = z₁ ∧
+      (∀ s < l, g (s + 1) = g s + (1, 0) ∨ g (s + 1) = g s + (0, 1)) ∧
+      (∀ s ≤ l, (g s).1 + (g s).2 = I + (s : ℤ)) ∧
+      (∀ s ≤ l, |(1 - a) * ((g s).1 : ℝ) - a * ((g s).2 : ℝ) - ρ| ≤ (b : ℝ)) ∧
+      ¬ (reach ω T (g 0)).Finite ∧
+      (∀ i n, i + n ≤ l → (n : ℝ) ≤ Nl →
+        -2 * Cm * (n : ℝ) - t / 2 ≤ ∑ s ∈ Finset.range n, ω (g (i + s))) := by
+  intro reach v hρ hnB hl hm hB hEr hsum z₀ z₁ hz₀ hz₁
+  subst hρ hz₀ hz₁
+  have hstep : ∀ s, v s = v (s + 1) + (1, 0) ∨ v s = v (s + 1) + (0, 1) := fun s => by
+    rcases GreedyAttachment.step (-u) a W s with h | h
+    · left; change -vertex (-u) a W s = -vertex (-u) a W (s + 1) + (1, 0); rw [h]; abel
+    · right; change -vertex (-u) a W s = -vertex (-u) a W (s + 1) + (0, 1); rw [h]; abel
+  have hgs : ∀ s < nB, v (nB - (s + 1)) = v (nB - s) + (1, 0) ∨
+      v (nB - (s + 1)) = v (nB - s) + (0, 1) := fun s hs => by
+    have h := hstep (nB - (s + 1))
+    rwa [show nB - (s + 1) + 1 = nB - s by omega] at h
+  have hg0 : v (nB - 0) ∈ Q := (hB nB le_rfl).1
+  have hgt := not_trapped_of_long_seq ω T m1 (fun s => v (nB - s)) nB hgs
+    (fun s _ => (hB _ (by omega)).2.1) hm (hEr _ hg0)
+  refine ⟨fun s => v (nB - s), rfl, rfl, fun s hs => hgs s (by omega), fun s hs => ?_,
+    fun s hs => ?_, hgt, fun i n hin hn => ?_⟩
+  · change (-vertex (-u) a W (nB - s)).1 + (-vertex (-u) a W (nB - s)).2 = _
+    rw [backward_level]
+    omega
+  · exact (backward_deviation u a W (nB - s)).trans_le (hB _ (by omega)).2.2
+  · have h := hsum (nB - i - n) n hn (fun s hs => (hB s (by omega)).1)
+      (fun s hs => (hB _ (by omega)).2.1)
+    refine h.trans_eq ?_
+    rw [← Finset.sum_range_reflect]
+    refine Finset.sum_congr rfl fun s hs => ?_
+    have := Finset.mem_range.mp hs
+    change ω (v (nB - i - n + 1 + (n - 1 - s))) = ω (v (nB - (i + s)))
+    congr 2
+    omega
+
+/-- The part of the forward greedy path over an interval of levels, reindexed from the start of
+the interval. -/
+private theorem exists_forward_segment (ω : Environment) (T a t Cm Nl ρ : ℝ) (b nA l : ℕ)
+    (Q V : Set Lattice) (u : Lattice) (I : ℤ)
+    (hρ : (1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ) = ρ) (hnA : (nA : ℤ) = I - (u.1 + u.2))
+    (hF : ∀ s, s ≤ nA + l → vertex u a V s ∈ Q ∧ -T ≤ ω (vertex u a V s) ∧
+      |deviation u a s (vertex u a V s)| ≤ (b : ℝ))
+    (hsum : ∀ i n : ℕ, (n : ℝ) ≤ Nl → (∀ s, s ≤ i + n → vertex u a V s ∈ Q) →
+      (∀ s, s < n → -T ≤ ω (vertex u a V (i + s))) →
+      -2 * Cm * (n : ℝ) - t / 2 ≤ ∑ s ∈ Finset.range n, ω (vertex u a V (i + s)))
+    (z₀ z₁ : Lattice) (hz₀ : z₀ = vertex u a V nA) (hz₁ : z₁ = vertex u a V (nA + l)) :
+    ∃ g : ℕ → Lattice, g 0 = z₀ ∧ g l = z₁ ∧
+      (∀ s < l, g (s + 1) = g s + (1, 0) ∨ g (s + 1) = g s + (0, 1)) ∧
+      (∀ s ≤ l, (g s).1 + (g s).2 = I + (s : ℤ)) ∧
+      (∀ s ≤ l, |(1 - a) * ((g s).1 : ℝ) - a * ((g s).2 : ℝ) - ρ| ≤ (b : ℝ)) ∧
+      (∀ i n, i + n ≤ l → (n : ℝ) ≤ Nl →
+        -2 * Cm * (n : ℝ) - t / 2 ≤ ∑ s ∈ Finset.range n, ω (g (i + s))) := by
+  subst hρ hz₀ hz₁
+  refine ⟨fun s => vertex u a V (nA + s), rfl, rfl,
+    fun s _ => GreedyAttachment.step u a V (nA + s), fun s _ => ?_, fun s hs => ?_,
+    fun i n hin hn => ?_⟩
+  · have := GreedyAttachment.level u a V (nA + s)
+    change (vertex u a V (nA + s)).1 + (vertex u a V (nA + s)).2 = _
+    omega
+  · exact (forward_deviation u _ a (nA + s) (GreedyAttachment.level u a V (nA + s))).trans_le
+      (hF _ (by omega)).2.2
+  · have h := hsum (nA + i) n hn (fun s hs => (hF s (by omega)).1)
+      (fun s hs => (hF _ (by omega)).2.1)
+    refine h.trans_eq (Finset.sum_congr rfl fun s _ => ?_)
+    change ω (vertex u a V (nA + i + s)) = ω (vertex u a V (nA + (i + s)))
+    rw [Nat.add_assoc nA i s]
+
 /-- **Coarse scale of the general version of Lemma 5.7(i).** -/
 theorem grid_coarse_general
     (ω : Environment) (T t a G0 dl dr K Cm cstar C₁ A R : ℝ) (m1 K1 k J : ℕ) (m : ℕ → ℕ) :
@@ -140,8 +289,7 @@ theorem grid_coarse_general
   -- Constants of the direction and of the scale.
   obtain ⟨hθpos, hθle, h5a, h5b, -, hc100⟩ := coarse_direction_facts a cstar θ₁ rfl ha₀ ha₁ hcs
   have hwmin : ((2 ^ (k - ⌈((m k : ℝ) - 1) / 4⌉₊) : ℕ) : ℝ) ≤ (w : ℝ) := by
-    exact Nat.cast_le.mpr (Nat.pow_le_pow_right (show 0 < 2 by norm_num)
-      (show k - ⌈((m k : ℝ) - 1) / 4⌉₊ ≤ k - j by omega))
+    exact Nat.cast_le.mpr (Nat.pow_le_pow_right (by norm_num) (by omega))
   have hW4 := hw4.trans hwmin
   have hWK := hwK.trans hwmin
   have hW01 : (1 : ℝ) ≤ W0 := by exact_mod_cast (show 1 ≤ Ntr + 1 by omega)
@@ -160,56 +308,26 @@ theorem grid_coarse_general
   have hlw : w ≤ l := by
     have : (w : ℝ) ≤ l := by linarith only [hlR, hcP, hPw, hP0]
     exact_mod_cast this
-  have hW0m : m1 ^ 2 ≤ W0 := by
-    change m1 ^ 2 ≤ K1 * (2 * m1 ^ 2 + 1) ^ 2 + 1
-    have h1 : m1 ^ 2 ≤ (2 * m1 ^ 2 + 1) ^ 2 := le_trans (by omega) (Nat.le_self_pow (by norm_num) _)
-    have h2 : (2 * m1 ^ 2 + 1) ^ 2 ≤ K1 * (2 * m1 ^ 2 + 1) ^ 2 := Nat.le_mul_of_pos_left _ hK1
-    omega
+  have hW0m : m1 ^ 2 ≤ W0 := sq_le_budget hK1
   have hPk : P ≤ 2 * 2 ^ k := coarse_pow_bound j k (hjj.trans hjk)
   have hl2m : (l : ℝ) ≤ 2 ^ m k := by exact_mod_cast Nat.pow_le_pow_right (by norm_num) (by omega)
   have h2m : (0 : ℝ) < 2 ^ m k := by positivity
   have h2k : (0 : ℝ) < 2 ^ k := by positivity
-  obtain ⟨hIA1, hIA2⟩ := abs_le.mp hIA
-  obtain ⟨huA1, huA2⟩ := abs_le.mp huA
-  obtain ⟨huR1, huR2⟩ := abs_le.mp huR
   have hcC : cstar ≤ C₁ := by
     have hcG := mul_nonneg (by linarith only [hc100] : (0 : ℝ) ≤ cstar) hGC
     have hK0 := (abs_nonneg dl).trans hdl
     linarith only [hC₁, hcG, hK0, hr01, hc100]
-  -- Region membership: levels between `I` (or `ℓ(u)`) and `I + l` (or `ℓ(u)`), and
-  -- transverse coordinate within `c_* P` of `ρ`.
   have hQ : ∀ y : Lattice, (I ≤ y.1 + y.2 ∨ u.1 + u.2 ≤ y.1 + y.2) →
       (y.1 + y.2 ≤ I + l ∨ y.1 + y.2 ≤ u.1 + u.2) →
-      |(1 - a) * (y.1 : ℝ) - a * (y.2 : ℝ) - ρ| ≤ cstar * P → y ∈ Qk := by
-    intro y h1 h2 h3
-    change |((y.1 + y.2 : ℤ) : ℝ)| ≤ (A + 5) * (2 : ℝ) ^ m k ∧
-      |(1 - a) * (y.1 : ℝ) - a * (y.2 : ℝ)| ≤ (R + 2 * C₁ + 10) * (2 : ℝ) ^ k
-    have hlo : -((A + 4) * 2 ^ m k) ≤ ((y.1 + y.2 : ℤ) : ℝ) := by
-      rcases h1 with h1 | h1
-      · have : (I : ℝ) ≤ ((y.1 + y.2 : ℤ) : ℝ) := by exact_mod_cast h1
-        linarith only [this, hIA1]
-      · have : ((u.1 + u.2 : ℤ) : ℝ) ≤ ((y.1 + y.2 : ℤ) : ℝ) := by exact_mod_cast h1
-        linarith only [this, huA1, h2m]
-    have hhi : ((y.1 + y.2 : ℤ) : ℝ) ≤ (A + 4) * 2 ^ m k + 2 ^ m k := by
-      rcases h2 with h2 | h2
-      · have : ((y.1 + y.2 : ℤ) : ℝ) ≤ (I : ℝ) + (l : ℝ) := by exact_mod_cast h2
-        linarith only [this, hIA2, hl2m]
-      · have : ((y.1 + y.2 : ℤ) : ℝ) ≤ ((u.1 + u.2 : ℤ) : ℝ) := by exact_mod_cast h2
-        linarith only [this, huA2, h2m]
-    have h4 := mul_le_mul_of_nonneg_left hPk (by linarith only [hc100] : (0 : ℝ) ≤ cstar)
-    have h5 := mul_le_mul_of_nonneg_right hcC h2k.le
-    obtain ⟨h31, h32⟩ := abs_le.mp h3
-    exact ⟨abs_le.mpr ⟨by linarith only [hlo, h2m], by linarith only [hhi]⟩,
-      abs_le.mpr ⟨by linarith only [h31, huR1, h4, h5, h2k],
-        by linarith only [h32, huR2, h4, h5, h2k]⟩⟩
+      |(1 - a) * (y.1 : ℝ) - a * (y.2 : ℝ) - ρ| ≤ cstar * P → y ∈ Qk := fun _ h1 h2 h3 =>
+    mem_enlarged_region (by linarith only [hc100]) hcC hPk hl2m h2m h2k hIA huA huR h1 h2 h3
   have huQ : u ∈ Qk := hQ u (Or.inr le_rfl) (Or.inr le_rfl) (by
     change |ρ - ρ| ≤ cstar * P
     rw [sub_self, abs_zero]
     exact mul_nonneg (by linarith only [hc100]) hP0)
-  have hEr : ∀ z ∈ collar Qk c0, ((reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) ∧
-      ((reachBack ω T z).Finite → (reachBack ω T z).ncard < m1 ^ 2) := by
+  have hEr : ∀ z ∈ Qk, (reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2 := fun z hz => by
     obtain ⟨-, h⟩ := hE
-    exact h
+    exact (h z (show ∃ y ∈ Qk, |z.1 - y.1| + |z.2 - y.2| ≤ (c0 : ℤ) from ⟨z, hz, by simp⟩)).1
   -- The four pieces along any segment `g` of `γ^u` over the interval.
   have key := coarse_four_piece_path ω T θ₁ m1 K1 Qk a t G0 dl dr K Cm cstar C₁ Nl ρ k j w l m' I
     rfl ha₀ ha₁ hm1 hK1 (hJ.trans hJj) (hjj.trans hjk) ht hcs hdl hdr hCm hGC hC₁ rfl rfl hcoarse
@@ -219,94 +337,39 @@ theorem grid_coarse_general
   · -- The part of `γ^u` below `u`.
     obtain ⟨hTu, hBu⟩ := hub
     obtain ⟨nB, hnB⟩ : ∃ nB : ℕ, (nB : ℤ) = u.1 + u.2 - I := ⟨(u.1 + u.2 - I).toNat, by omega⟩
-    have hgbL : ∀ s, (gb u s).1 + (gb u s).2 = u.1 + u.2 - (s : ℤ) := fun s => by
-      have h := GreedyAttachment.level (-u) a Wb s
-      change (-(vertex (-u) a Wb s)).1 + (-(vertex (-u) a Wb s)).2 = _
-      simp only [Prod.fst_neg, Prod.snd_neg] at h ⊢
-      omega
-    have hgbR : ∀ s, |(1 - a) * ((gb u s).1 : ℝ) - a * ((gb u s).2 : ℝ) - ρ| =
-        |deviation (-u) a s (vertex (-u) a Wb s)| := fun s => by
-      have he := GreedyAttachment.transverse_deviation_eq (-u) (vertex (-u) a Wb s) a a s
-        (GreedyAttachment.level _ _ _ s)
-      have : (1 - a) * ((gb u s).1 : ℝ) - a * ((gb u s).2 : ℝ) - ρ =
-          -deviation (-u) a s (vertex (-u) a Wb s) := by
-        rw [← he, hρ]
-        change (1 - a) * (((-(vertex (-u) a Wb s)).1 : ℤ) : ℝ) -
-          a * (((-(vertex (-u) a Wb s)).2 : ℤ) : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ)) = _
-        simp only [Prod.fst_neg, Prod.snd_neg, Int.cast_neg]
-        ring
-      rw [this, abs_neg]
+    have hgbL : ∀ s, (gb u s).1 + (gb u s).2 = u.1 + u.2 - (s : ℤ) := backward_level u a Wb
     have hmarB : ∀ s, s ≤ nB → |deviation (-u) a s (vertex (-u) a Wb s)| ≤ (W0 : ℝ) + 1 →
         gb u s ∈ Qk := fun s hs hd => hQ (gb u s) (Or.inl (by have := hgbL s; omega))
-          (Or.inr (by have := hgbL s; omega))
-          (((hgbR s).trans_le hd).trans (by linarith only [hW4, hr01, hL0, hPw, hcP, hP0]))
-    have hB := greedy_backward_in_region ω T θ₁ m1 K1 Qk hθpos hθle hm1 hK1 hE u huQ hTu hBu a
-      (by linarith only [h5a, hθpos]) (by linarith only [h5b, hθpos]) nB hmarB
-    have hB' : ∀ s, s ≤ nB → gb u s ∈ Qk ∧ -T ≤ ω (gb u s) ∧ ¬ (reachBack ω T (gb u s)).Finite ∧
-        |deviation (-u) a s (vertex (-u) a Wb s)| ≤ (W0 : ℝ) := hB
-    have hgbS : ∀ s, gb u s = gb u (s + 1) + (1, 0) ∨ gb u s = gb u (s + 1) + (0, 1) := fun s => by
-      rcases GreedyAttachment.step (-u) a Wb s with h | h
-      · left; change -vertex (-u) a Wb s = -vertex (-u) a Wb (s + 1) + (1, 0); rw [h]; abel
-      · right; change -vertex (-u) a Wb s = -vertex (-u) a Wb (s + 1) + (0, 1); rw [h]; abel
-    set g : ℕ → Lattice := fun s => gb u (nB - s)
-    have hgs : ∀ s < nB, g (s + 1) = g s + (1, 0) ∨ g (s + 1) = g s + (0, 1) := fun s hs => by
-      have h := hgbS (nB - (s + 1))
-      rwa [show nB - (s + 1) + 1 = nB - s by omega] at h
-    have hg0Q : g 0 ∈ Qk := (hB' nB le_rfl).1
-    have hgt : ¬ (reach ω T (g 0)).Finite := not_trapped_of_long_seq ω T m1 g nB hgs (fun s hs =>
-      (hB' _ (by omega)).2.1) (by omega) (hEr (g 0) (by
-          change ∃ y ∈ Qk, |(g 0).1 - y.1| + |(g 0).2 - y.2| ≤ (c0 : ℤ)
-          exact ⟨g 0, hg0Q, by simp⟩)).1
-    obtain ⟨D, y, hD, h1, h2, h3⟩ := key g (fun s hs => hgs s (by omega)) (fun s hs => by
-        change (gb u (nB - s)).1 + (gb u (nB - s)).2 = _
-        have := hgbL (nB - s)
-        omega)
-      (fun s hs => (hgbR _).trans_le (hB' _ (by omega)).2.2.2) hgt (fun i n hin hn => by
-        have h := hE2 u (nB - i - n) n hn (fun s hs => (hB' s (by omega)).1)
-          (fun s hs => (hB' _ (by omega)).2.1)
-        refine h.trans_eq ?_
-        rw [← Finset.sum_range_reflect]
-        refine Finset.sum_congr rfl fun s hs => ?_
-        have := Finset.mem_range.mp hs
-        change ω (gb u (nB - i - n + 1 + (n - 1 - s))) = ω (gb u (nB - (i + s)))
-        congr 2
-        omega)
-    subst hz₀ hz₁
-    rw [show (u.1 + u.2 - I).toNat = nB by omega,
-      show (u.1 + u.2 - (I + (l : ℤ))).toNat = nB - l by omega]
+          (Or.inr (by have := hgbL s; omega)) (((backward_deviation u a Wb s).trans_le hd).trans
+            (by linarith only [hW4, hr01, hL0, hPw, hcP, hP0]))
+    have hB : ∀ s, s ≤ nB → gb u s ∈ Qk ∧ -T ≤ ω (gb u s) ∧ ¬ (reachBack ω T (gb u s)).Finite ∧
+        |deviation (-u) a s (vertex (-u) a Wb s)| ≤ (W0 : ℝ) :=
+      greedy_backward_in_region ω T θ₁ m1 K1 Qk hθpos hθle hm1 hK1 hE u huQ hTu hBu a
+        (by linarith only [h5a, hθpos]) (by linarith only [h5b, hθpos]) nB hmarB
+    rw [show (u.1 + u.2 - I).toNat = nB by omega] at hz₀
+    rw [show (u.1 + u.2 - (I + (l : ℤ))).toNat = nB - l by omega] at hz₁
+    obtain ⟨g, rfl, rfl, hgs, hgl, hgr, hgt, hgw⟩ := exists_backward_segment ω T a t Cm Nl ρ m1 W0
+      nB l Qk Wb u I hρ.symm hnB (by omega) (by omega)
+      (fun s hs => ⟨(hB s hs).1, (hB s hs).2.1, (hB s hs).2.2.2⟩) hEr (hE2 u) z₀ z₁ hz₀ hz₁
+    obtain ⟨D, y, hD, h1, h2, h3⟩ := key g hgs hgl hgr hgt hgw
     exact ⟨D, y, hD, h1, h2, h3⟩
   · -- The part of `γ^u` above `u`.
     obtain ⟨nA, hnA⟩ : ∃ nA : ℕ, (nA : ℤ) = I - (u.1 + u.2) := ⟨(I - (u.1 + u.2)).toNat, by omega⟩
     have hgfL : ∀ s, (gf u s).1 + (gf u s).2 = u.1 + u.2 + (s : ℤ) := GreedyAttachment.level u a _
-    have hgfR : ∀ s, |(1 - a) * ((gf u s).1 : ℝ) - a * ((gf u s).2 : ℝ) - ρ| =
-        |deviation u a s (gf u s)| := fun s => by
-      have he := GreedyAttachment.transverse_deviation_eq u (gf u s) a a s (hgfL s)
-      rw [← he, hρ]
-      congr 1
-      ring
-    have hmarF : ∀ s, s ≤ nA + l → |deviation u a s (gf u s)| ≤ (W0 : ℝ) + 1 → gf u s ∈ Qk := fun
-      s hs hd => hQ (gf u s) (Or.inr (by have := hgfL s; omega)) (Or.inl (by have := hgfL s;
-      omega)) (((hgfR s).trans_le hd).trans (by linarith only [hW4, hr01, hL0, hPw, hcP, hP0]))
-    have hF := greedy_forward_in_region ω T θ₁ m1 K1 Qk hθpos hθle hm1 hK1 hE u huQ hnt a
-      (by linarith only [h5a, hθpos]) (by linarith only [h5b, hθpos]) (nA + l) hmarF
-    have hF' : ∀ s, s ≤ nA + l → gf u s ∈ Qk ∧ ¬ (reach ω T (gf u s)).Finite ∧
-        -T ≤ ω (gf u s) ∧ |deviation u a s (gf u s)| ≤ (W0 : ℝ) := hF
-    set g : ℕ → Lattice := fun s => gf u (nA + s)
-    obtain ⟨D, y, hD, h1, h2, h3⟩ := key g (fun s _ => GreedyAttachment.step u a _ (nA + s))
-      (fun s hs => by
-        change (gf u (nA + s)).1 + (gf u (nA + s)).2 = _
-        have := hgfL (nA + s)
-        omega)
-      (fun s hs => (hgfR _).trans_le (hF' _ (by omega)).2.2.2) (hF' nA (by omega)).2.1
-      (fun i n hin hn => by
-        have h := hE1 u (nA + i) n hn (fun s hs => (hF' s (by omega)).1)
-          (fun s hs => (hF' _ (by omega)).2.2.1)
-        refine h.trans_eq (Finset.sum_congr rfl fun s _ => ?_)
-        change ω (gf u (nA + i + s)) = ω (gf u (nA + (i + s)))
-        rw [Nat.add_assoc nA i s])
-    subst hz₀ hz₁
-    rw [show (I - (u.1 + u.2)).toNat = nA by omega,
-      show (I + (l : ℤ) - (u.1 + u.2)).toNat = nA + l by omega]
+    have hmarF : ∀ s, s ≤ nA + l → |deviation u a s (gf u s)| ≤ (W0 : ℝ) + 1 → gf u s ∈ Qk :=
+      fun s hs hd => hQ (gf u s) (Or.inr (by have := hgfL s; omega))
+        (Or.inl (by have := hgfL s; omega)) (((forward_deviation u _ a s (hgfL s)).trans_le
+          hd).trans (by linarith only [hW4, hr01, hL0, hPw, hcP, hP0]))
+    have hF : ∀ s, s ≤ nA + l → gf u s ∈ Qk ∧ ¬ (reach ω T (gf u s)).Finite ∧
+        -T ≤ ω (gf u s) ∧ |deviation u a s (gf u s)| ≤ (W0 : ℝ) :=
+      greedy_forward_in_region ω T θ₁ m1 K1 Qk hθpos hθle hm1 hK1 hE u huQ hnt a
+        (by linarith only [h5a, hθpos]) (by linarith only [h5b, hθpos]) (nA + l) hmarF
+    rw [show (I - (u.1 + u.2)).toNat = nA by omega] at hz₀
+    rw [show (I + (l : ℤ) - (u.1 + u.2)).toNat = nA + l by omega] at hz₁
+    obtain ⟨g, rfl, rfl, hgs, hgl, hgr, hgw⟩ := exists_forward_segment ω T a t Cm Nl ρ W0 nA l Qk Vb
+      u I hρ.symm hnA (fun s hs => ⟨(hF s hs).1, (hF s hs).2.2⟩) (hE1 u) z₀ z₁ hz₀ hz₁
+    obtain ⟨D, y, hD, h1, h2, h3⟩ :=
+      key g hgs hgl hgr (by rw [hz₀]; exact (hF nA (by omega)).2.1) hgw
     exact ⟨D, y, hD, h1, h2, h3⟩
 
 end LPPDifferentiability

@@ -81,6 +81,80 @@ private theorem recovering_unit_bounds (ω : Environment) (B : Lattice → Latti
   rw [← h x]
   exact ⟨min_le_left _ _, min_le_right _ _⟩
 
+private theorem ae_processEnvironment_mem (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (P : Measure ProcessSample) [IsProbabilityMeasure P]
+    (hMarginal : P.map processEnvironment = environmentLaw μ) {E : Set Environment}
+    (hE : MeasurableSet E) (hprob : environmentLaw μ E = 1) :
+    ∀ᵐ s ∂P, processEnvironment s ∈ E := by
+  have hEnvMeas : Measurable processEnvironment := measurable_fst
+  apply (mem_ae_iff_prob_eq_one (hE.preimage hEnvMeas)).mpr
+  rw [← Measure.map_apply hEnvMeas hE, hMarginal]
+  exact hprob
+
+/-- The horizontal edges converge to the site weight along supported directions tending to the
+horizontal axis. -/
+private theorem tendsto_horizontal_edge (g : Quadrant → ℝ)
+    (hhom : ∀ (c : NNReal) (z : Quadrant), g (c • z) = (c : ℝ) * g z) (ω : Environment)
+    (Bm Bp : SupportTilt g → Lattice → Lattice → ℝ)
+    (hRec : ∀ h, recoversEnvironment ω (Bm h) ∧ recoversEnvironment ω (Bp h)) (x : Lattice)
+    (hOrder : ∀ h k : SupportTilt g, h.val.1 ≤ k.val.1 →
+      Bm k x (x + (1, 0)) ≤ Bm h x (x + (1, 0)) ∧ Bp k x (x + (1, 0)) ≤ Bm h x (x + (1, 0)))
+    (ξE : ℕ → InteriorDirection) (hE : ℕ → SupportTilt g)
+    (hSupport : ∀ k, SupportsAt g (ξE k) (hE k).val)
+    (hLimit : Tendsto (fun k => Bm (hE k) x (x + (1, 0))) atTop (𝓝 (ω x)))
+    (B : SupportTilt g → Lattice → Lattice → ℝ) (hB : B = Bm ∨ B = Bp)
+    (ξs : ℕ → InteriorDirection) (hs : ℕ → SupportTilt g)
+    (hsupp : ∀ n, SupportsAt g (ξs n) (hs n).val)
+    (hξ : Tendsto (fun n => (ξs n).val) atTop (𝓝 ((1, 0) : Quadrant))) :
+    Tendsto (fun n => B (hs n) x (x + (1, 0))) atTop (𝓝 (ω x)) := by
+  refine tendsto_of_eventual_upper_comparisons _ (fun k => Bm (hE k) x (x + (1, 0))) _
+    (fun n => ?_) hLimit (fun k => ?_)
+  · rcases hB with rfl | rfl
+    · exact (recovering_unit_bounds ω _ (hRec (hs n)).1 x).1
+    · exact (recovering_unit_bounds ω _ (hRec (hs n)).2 x).1
+  · have hq : ((ξE k).val.1 : ℝ) < 1 := by
+      have hp2 : (0 : ℝ) < (ξE k).val.2 := by exact_mod_cast (ξE k).property.2.1
+      linarith only [(ξE k).property.2.2, hp2]
+    have ht : Tendsto (fun n => ((ξs n).val.1 : ℝ)) atTop (𝓝 1) :=
+      NNReal.tendsto_coe.mpr hξ.fst_nhds
+    filter_upwards [ht.eventually (Ioi_mem_nhds hq)] with n hn
+    have hUnit := hOrder (hE k) (hs n) (support_first_coord_le_of_direction_lt g hhom (ξE k)
+      (ξs n) (hE k) (hs n) hn (hSupport k) (hsupp n))
+    rcases hB with rfl | rfl
+    · exact hUnit.1
+    · exact hUnit.2
+
+/-- The vertical edges converge to the site weight along supported directions tending to the
+vertical axis. -/
+private theorem tendsto_vertical_edge (g : Quadrant → ℝ)
+    (hhom : ∀ (c : NNReal) (z : Quadrant), g (c • z) = (c : ℝ) * g z) (ω : Environment)
+    (Bm Bp : SupportTilt g → Lattice → Lattice → ℝ)
+    (hRec : ∀ h, recoversEnvironment ω (Bm h) ∧ recoversEnvironment ω (Bp h)) (x : Lattice)
+    (hOrder : ∀ h k : SupportTilt g, h.val.1 ≤ k.val.1 →
+      Bm h x (x + (0, 1)) ≤ Bp k x (x + (0, 1)) ∧ Bp h x (x + (0, 1)) ≤ Bp k x (x + (0, 1)))
+    (ξN : ℕ → InteriorDirection) (hN : ℕ → SupportTilt g)
+    (hSupport : ∀ k, SupportsAt g (ξN k) (hN k).val)
+    (hLimit : Tendsto (fun k => Bp (hN k) x (x + (0, 1))) atTop (𝓝 (ω x)))
+    (B : SupportTilt g → Lattice → Lattice → ℝ) (hB : B = Bm ∨ B = Bp)
+    (ξs : ℕ → InteriorDirection) (hs : ℕ → SupportTilt g)
+    (hsupp : ∀ n, SupportsAt g (ξs n) (hs n).val)
+    (hξ : Tendsto (fun n => (ξs n).val) atTop (𝓝 ((0, 1) : Quadrant))) :
+    Tendsto (fun n => B (hs n) x (x + (0, 1))) atTop (𝓝 (ω x)) := by
+  refine tendsto_of_eventual_upper_comparisons _ (fun k => Bp (hN k) x (x + (0, 1))) _
+    (fun n => ?_) hLimit (fun k => ?_)
+  · rcases hB with rfl | rfl
+    · exact (recovering_unit_bounds ω _ (hRec (hs n)).1 x).2
+    · exact (recovering_unit_bounds ω _ (hRec (hs n)).2 x).2
+  · have hq : (0 : ℝ) < (ξN k).val.1 := by exact_mod_cast (ξN k).property.1
+    have ht : Tendsto (fun n => ((ξs n).val.1 : ℝ)) atTop (𝓝 0) :=
+      NNReal.tendsto_coe.mpr hξ.fst_nhds
+    filter_upwards [ht.eventually (Iio_mem_nhds hq)] with n hn
+    have hUnit := hOrder (hs n) (hN k) (support_first_coord_le_of_direction_lt g hhom (ξs n)
+      (ξN k) (hs n) (hN k) hn (hsupp n) (hSupport k))
+    rcases hB with rfl | rfl
+    · exact hUnit.1
+    · exact hUnit.2
+
 /-- One native full family has both-sign boundary edge limits at every signed
 site on the same common event. The longitudinal edge approaches the actual
 site weight and the transverse edge diverges to positive infinity, as in the
@@ -101,9 +175,9 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
       (∀ h : SupportTilt g, ∀ x y : Lattice,
         Integrable (Bminus h x y) P ∧ Integrable (Bplus h x y) P) ∧
       (∀ h : SupportTilt g, ∀ x : Lattice, (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) =
-        -h.1.1 ∧ (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧ (∫ s, Bminus h x (x +
-        ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2 ∧ (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) =
-        -h.1.2) ∧
+        -h.val.1 ∧ (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.val.1 ∧ (∫ s, Bminus h x (x +
+        ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.val.2 ∧ (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) =
+        -h.val.2) ∧
       MeasurableSet C ∧ P C = 1 ∧
       (∀ z : Lattice, ∀ s ∈ C, processShift z s ∈ C) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice, Bminus h (x + z) (y + z) s = Bminus h x y
@@ -114,13 +188,13 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x : Lattice, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
           Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.1.1 < h'.1.1 → ∀ x : Lattice,
+      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.val.1 < h'.val.1 → ∀ x : Lattice,
         Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥ Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, (hs n).1.1 <
-          h.1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, (hs n).val.1 <
+          h.val.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.1.1 < (hs
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.val.1 < (hs
           n).1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
           (Bplus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s → ∀ hs : ℕ →
@@ -130,12 +204,12 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
         ∀ s ∈ E, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s) ∧
       (∀ s ∈ C, ∀ x : Lattice, ∀ B : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ, (B =
         Bminus ∨ B = Bplus) → ∀ ξs : ℕ → InteriorDirection, ∀ hs : ℕ → SupportTilt g, (∀ n : ℕ,
-        SupportsAt g (ξs n) (hs n).1) → (Tendsto (fun n => (ξs n).1) atTop (𝓝 ((1, 0) : Quadrant))
-        → Tendsto (fun n => B (hs n) x (x + ((1 : ℤ), (0 : ℤ))) s) atTop (𝓝 ((processEnvironment
-        s) x)) ∧ Tendsto (fun n => B (hs n) x (x + ((0 : ℤ), (1 : ℤ))) s) atTop atTop) ∧ (Tendsto
-        (fun n => (ξs n).1) atTop (𝓝 ((0, 1) : Quadrant)) → Tendsto (fun n => B (hs n) x (x + ((0
-        : ℤ), (1 : ℤ))) s) atTop (𝓝 ((processEnvironment s) x)) ∧ Tendsto (fun n => B (hs n) x (x
-        + ((1 : ℤ), (0 : ℤ))) s) atTop atTop)) := by
+        SupportsAt g (ξs n) (hs n).val) → (Tendsto (fun n => (ξs n).val) atTop (𝓝 ((1, 0) :
+        Quadrant)) → Tendsto (fun n => B (hs n) x (x + ((1 : ℤ), (0 : ℤ))) s) atTop (𝓝
+        ((processEnvironment s) x)) ∧ Tendsto (fun n => B (hs n) x (x + ((0 : ℤ), (1 : ℤ))) s) atTop
+        atTop) ∧ (Tendsto (fun n => (ξs n).val) atTop (𝓝 ((0, 1) : Quadrant)) → Tendsto (fun n => B
+        (hs n) x (x + ((0 : ℤ), (1 : ℤ))) s) atTop (𝓝 ((processEnvironment s) x)) ∧ Tendsto (fun n
+        => B (hs n) x (x + ((1 : ℤ), (0 : ℤ))) s) atTop atTop)) := by
   classical
   -- Choose the actual shape and native family once from the original law.
   obtain ⟨p, hp, hpMoment⟩ := hmoment.imp (fun p hp => hp)
@@ -154,7 +228,7 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
   obtain ⟨ξE, ξN, hE, hN, hMonoE, hAntiN, hSupport, _hDirE, _hDirN, hMeanE, hMeanN⟩ :=
     exists_ordered_boundary_contacts μ hmoment g hg
   have hEC : ∀ᵐ s ∂P, s ∈ C := (mem_ae_iff_prob_eq_one hCMeas).mpr hCProb
-  have hOrder (s : ProcessSample) (hs : s ∈ C) (h k : SupportTilt g) (hhk : h.1.1 ≤ k.1.1) (x :
+  have hOrder (s : ProcessSample) (hs : s ∈ C) (h k : SupportTilt g) (hhk : h.val.1 ≤ k.val.1) (x :
     Lattice) := native_unit_bounds_of_order g hhom (fun h x y => Bminus h x y s) (fun h x y =>
     Bplus h x y s) (hWithin s hs) (hCross s hs) h k hhk x
   have hLowerM (s : ProcessSample) (hs : s ∈ C) (h : SupportTilt g) (x : Lattice) :=
@@ -202,11 +276,7 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
   obtain ⟨ERow, hERowMeas, hERowProb, hRow⟩ :=
     exists_full_event_unbounded_adjacent_axis_difference_sums μ hμ hmoment
   have hRowMeas : MeasurableSet (processEnvironment ⁻¹' ERow) := hERowMeas.preimage hEnvMeas
-  have hRowFull : P (processEnvironment ⁻¹' ERow) = 1 := by
-    rw [← Measure.map_apply hEnvMeas hERowMeas, hMarginal]
-    exact hERowProb
-  have hRowAE : ∀ᵐ s ∂P, processEnvironment s ∈ ERow :=
-    (mem_ae_iff_prob_eq_one hRowMeas).mpr hRowFull
+  have hRowAE := ae_processEnvironment_mem μ P hMarginal hERowMeas hERowProb
   have hFixedMeasM (h : SupportTilt g) (x y : Lattice) : Measurable (Bminus h x y) :=
     hMeasMinus.comp (show Measurable (fun s : ProcessSample => (h, (x, (y, s)))) by fun_prop)
   have hFixedMeasP (h : SupportTilt g) (x y : Lattice) : Measurable (Bplus h x y) :=
@@ -232,50 +302,24 @@ theorem exists_native_full_family_with_boundary_edge_limits (μ : Measure ℝ) [
   -- Countable comparisons squeeze every supported approach, for either sign.
   have hLongE (s : ProcessSample) (hs : s ∈ C') (B : SupportTilt g → Lattice → Lattice →
       ProcessSample → ℝ) (hB : B = Bminus ∨ B = Bplus) (ξs : ℕ → InteriorDirection) (hs' : ℕ →
-      SupportTilt g) (hsupp : ∀ n, SupportsAt g (ξs n) (hs' n).1) (hξ : Tendsto (fun n => (ξs
+      SupportTilt g) (hsupp : ∀ n, SupportsAt g (ξs n) (hs' n).val) (hξ : Tendsto (fun n => (ξs
       n).1) atTop (𝓝 ((1, 0) : Quadrant))) (x : Lattice) : Tendsto (fun n => B (hs' n) x (x + (1,
       0)) s) atTop (𝓝 ((processEnvironment s) x)) := by
-    apply tendsto_of_eventual_upper_comparisons _ (fun k => Bminus (hE k) x (x + (1, 0)) s) _
-    · intro n
-      rcases hB with rfl | rfl
-      · exact (hLowerM s (hInC s hs) (hs' n) x).1
-      · exact (hLowerP s (hInC s hs) (hs' n) x).1
-    · exact ((hInA s hs).2 x).1
-    · intro k
-      have hq : ((ξE k).1.1 : ℝ) < 1 := by
-        have hp2 : (0 : ℝ) < (ξE k).1.2 := by exact_mod_cast (ξE k).2.2.1
-        linarith only [(ξE k).2.2.2, hp2]
-      have ht : Tendsto (fun n => ((ξs n).1.1 : ℝ)) atTop (𝓝 1) :=
-        NNReal.tendsto_coe.mpr hξ.fst_nhds
-      filter_upwards [ht.eventually (Ioi_mem_nhds hq)] with n hn
-      have ho := support_first_coord_le_of_direction_lt g hhom (ξE k) (ξs n) (hE k) (hs' n)
-        hn (hSupport k).1 (hsupp n)
-      have hUnit := hOrder s (hInC s hs) (hE k) (hs' n) ho x
-      rcases hB with rfl | rfl
-      · exact hUnit.1
-      · exact hUnit.2.1
+    exact tendsto_horizontal_edge g hhom (processEnvironment s) (fun h a b => Bminus h a b s)
+      (fun h a b => Bplus h a b s) (hRec s (hInC s hs)) x
+      (fun h k hhk => ⟨(hOrder s (hInC s hs) h k hhk x).1, (hOrder s (hInC s hs) h k hhk x).2.1⟩)
+      ξE hE (fun k => (hSupport k).1) ((hInA s hs).2 x).1 (fun h a b => B h a b s)
+      (hB.imp (fun h => by rw [h]) (fun h => by rw [h])) ξs hs' hsupp hξ
   have hLongN (s : ProcessSample) (hs : s ∈ C') (B : SupportTilt g → Lattice → Lattice →
       ProcessSample → ℝ) (hB : B = Bminus ∨ B = Bplus) (ξs : ℕ → InteriorDirection) (hs' : ℕ →
-      SupportTilt g) (hsupp : ∀ n, SupportsAt g (ξs n) (hs' n).1) (hξ : Tendsto (fun n => (ξs
+      SupportTilt g) (hsupp : ∀ n, SupportsAt g (ξs n) (hs' n).val) (hξ : Tendsto (fun n => (ξs
       n).1) atTop (𝓝 ((0, 1) : Quadrant))) (x : Lattice) : Tendsto (fun n => B (hs' n) x (x + (0,
       1)) s) atTop (𝓝 ((processEnvironment s) x)) := by
-    apply tendsto_of_eventual_upper_comparisons _ (fun k => Bplus (hN k) x (x + (0, 1)) s) _
-    · intro n
-      rcases hB with rfl | rfl
-      · exact (hLowerM s (hInC s hs) (hs' n) x).2
-      · exact (hLowerP s (hInC s hs) (hs' n) x).2
-    · exact ((hInA s hs).2 x).2
-    · intro k
-      have hq : (0 : ℝ) < (ξN k).1.1 := by exact_mod_cast (ξN k).2.1
-      have ht : Tendsto (fun n => ((ξs n).1.1 : ℝ)) atTop (𝓝 0) :=
-        NNReal.tendsto_coe.mpr hξ.fst_nhds
-      filter_upwards [ht.eventually (Iio_mem_nhds hq)] with n hn
-      have ho := support_first_coord_le_of_direction_lt g hhom (ξs n) (ξN k) (hs' n) (hN k)
-        hn (hsupp n) (hSupport k).2
-      have hUnit := hOrder s (hInC s hs) (hs' n) (hN k) ho x
-      rcases hB with rfl | rfl
-      · exact hUnit.2.2.1
-      · exact hUnit.2.2.2
+    exact tendsto_vertical_edge g hhom (processEnvironment s) (fun h a b => Bminus h a b s)
+      (fun h a b => Bplus h a b s) (hRec s (hInC s hs)) x
+      (fun h k hhk => (hOrder s (hInC s hs) h k hhk x).2.2)
+      ξN hN (fun k => (hSupport k).2) ((hInA s hs).2 x).2 (fun h a b => B h a b s)
+      (hB.imp (fun h => by rw [h]) (fun h => by rw [h])) ξs hs' hsupp hξ
   -- Retain every old native clause on the refined event and the SAME fields.
   refine ⟨g, P, Bminus, Bplus, C', hg, hP, hMarginal, hShift, hMeasMinus, hMeasPlus, hFuture,
     hInt, hMeans, hC'Meas, hC'Prob, hC'Shift, (fun s hs => hCoc s (hInC s hs)), (fun s hs => hRec

@@ -53,11 +53,11 @@ theorem supported_longitudinal_means_tendsto_axes
       (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (ξs : ℕ → InteriorDirection) (hs : ℕ → SupportTilt g)
-    (hSupport : ∀ n, SupportsAt g (ξs n) (hs n).1) :
-    (Tendsto (fun n => (ξs n).1) atTop (𝓝 ((1, 0) : Quadrant)) →
-      Tendsto (fun n => -(hs n).1.1) atTop (𝓝 (∫ t : ℝ, t ∂μ))) ∧
-    (Tendsto (fun n => (ξs n).1) atTop (𝓝 ((0, 1) : Quadrant)) →
-      Tendsto (fun n => -(hs n).1.2) atTop (𝓝 (∫ t : ℝ, t ∂μ))) := by
+    (hSupport : ∀ n, SupportsAt g (ξs n) (hs n).val) :
+    (Tendsto (fun n => (ξs n).val) atTop (𝓝 ((1, 0) : Quadrant)) →
+      Tendsto (fun n => -(hs n).val.1) atTop (𝓝 (∫ t : ℝ, t ∂μ))) ∧
+    (Tendsto (fun n => (ξs n).val) atTop (𝓝 ((0, 1) : Quadrant)) →
+      Tendsto (fun n => -(hs n).val.2) atTop (𝓝 (∫ t : ℝ, t ∂μ))) := by
   obtain ⟨hcont, hhom, _⟩ := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   obtain ⟨_, hAxisE, hAxisN⟩ :=
     expected_rate_shape_axes_and_symmetry_of_absolute_moment μ hmoment g hg
@@ -65,11 +65,11 @@ theorem supported_longitudinal_means_tendsto_axes
   have hAxisE' : g (1, 0) = m := by simpa only [NNReal.coe_one, mul_one] using hAxisE 1
   have hAxisN' : g (0, 1) = m := by simpa only [NNReal.coe_one, mul_one] using hAxisN 1
   have hData (n : ℕ) :
-      m ≤ -(hs n).1.1 ∧ m ≤ -(hs n).1.2 ∧
-      g (ξs n).1 = -(hs n).1.1 * ((ξs n).1.1 : ℝ) +
-        -(hs n).1.2 * ((ξs n).1.2 : ℝ) := by
+      m ≤ -(hs n).val.1 ∧ m ≤ -(hs n).val.2 ∧
+      g (ξs n).val = -(hs n).val.1 * ((ξs n).val.1 : ℝ) +
+        -(hs n).val.2 * ((ξs n).val.2 : ℝ) := by
     have hd := (supportsAt_iff_through_origin_majorant_and_contact
-      g (ξs n) (hs n).1 hhom).mp (hSupport n)
+      g (ξs n) (hs n).val hhom).mp (hSupport n)
     refine ⟨?_, ?_, hd.2⟩
     · simpa only [hAxisE', NNReal.coe_one, NNReal.coe_zero, mul_one, mul_zero, add_zero]
         using hd.1 (1, 0)
@@ -78,18 +78,18 @@ theorem supported_longitudinal_means_tendsto_axes
   constructor
   · intro hξ
     apply coefficient_tendsto_of_contact
-      (fun n => ((ξs n).1.1 : ℝ)) (fun n => ((ξs n).1.2 : ℝ))
-      (fun n => -(hs n).1.1) (fun n => -(hs n).1.2) (fun n => g (ξs n).1) m
-      (fun n => by exact_mod_cast (ξs n).2.1) (fun n => (ξs n).1.2.2)
+      (fun n => ((ξs n).val.1 : ℝ)) (fun n => ((ξs n).val.2 : ℝ))
+      (fun n => -(hs n).val.1) (fun n => -(hs n).val.2) (fun n => g (ξs n).val) m
+      (fun n => by exact_mod_cast (ξs n).property.1) (fun n => (ξs n).val.2.2)
       (fun n => (hData n).1) (fun n => (hData n).2.1) (fun n => (hData n).2.2)
     · exact NNReal.tendsto_coe.mpr hξ.fst_nhds
     · exact NNReal.tendsto_coe.mpr hξ.snd_nhds
     · simpa only [Function.comp_def, hAxisE'] using hcont.continuousAt.tendsto.comp hξ
   · intro hξ
     apply coefficient_tendsto_of_contact
-      (fun n => ((ξs n).1.2 : ℝ)) (fun n => ((ξs n).1.1 : ℝ))
-      (fun n => -(hs n).1.2) (fun n => -(hs n).1.1) (fun n => g (ξs n).1) m
-      (fun n => by exact_mod_cast (ξs n).2.2.1) (fun n => (ξs n).1.1.2)
+      (fun n => ((ξs n).val.2 : ℝ)) (fun n => ((ξs n).val.1 : ℝ))
+      (fun n => -(hs n).val.2) (fun n => -(hs n).val.1) (fun n => g (ξs n).val) m
+      (fun n => by exact_mod_cast (ξs n).property.2.1) (fun n => (ξs n).val.1.2)
       (fun n => (hData n).2.1) (fun n => (hData n).1)
       (fun n => by rw [(hData n).2.2, add_comm])
     · exact NNReal.tendsto_coe.mpr hξ.snd_nhds
@@ -105,13 +105,13 @@ theorem exists_ordered_boundary_contacts
       (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g) :
     ∃ (ξE ξN : ℕ → InteriorDirection) (hE hN : ℕ → SupportTilt g),
-      StrictMono (fun n => ((ξE n).1.1 : ℝ)) ∧
-      StrictAnti (fun n => ((ξN n).1.1 : ℝ)) ∧
-      (∀ n, SupportsAt g (ξE n) (hE n).1 ∧ SupportsAt g (ξN n) (hN n).1) ∧
-      Tendsto (fun n => (ξE n).1) atTop (𝓝 ((1, 0) : Quadrant)) ∧
-      Tendsto (fun n => (ξN n).1) atTop (𝓝 ((0, 1) : Quadrant)) ∧
-      Tendsto (fun n => -(hE n).1.1) atTop (𝓝 (∫ t : ℝ, t ∂μ)) ∧
-      Tendsto (fun n => -(hN n).1.2) atTop (𝓝 (∫ t : ℝ, t ∂μ)) := by
+      StrictMono (fun n => ((ξE n).val.1 : ℝ)) ∧
+      StrictAnti (fun n => ((ξN n).val.1 : ℝ)) ∧
+      (∀ n, SupportsAt g (ξE n) (hE n).val ∧ SupportsAt g (ξN n) (hN n).val) ∧
+      Tendsto (fun n => (ξE n).val) atTop (𝓝 ((1, 0) : Quadrant)) ∧
+      Tendsto (fun n => (ξN n).val) atTop (𝓝 ((0, 1) : Quadrant)) ∧
+      Tendsto (fun n => -(hE n).val.1) atTop (𝓝 (∫ t : ℝ, t ∂μ)) ∧
+      Tendsto (fun n => -(hN n).val.2) atTop (𝓝 (∫ t : ℝ, t ∂μ)) := by
   classical
   let a (n : ℕ) : ℝ≥0 := ((n : ℝ≥0) + 1) / ((n : ℝ≥0) + 2)
   let b (n : ℕ) : ℝ≥0 := 1 / ((n : ℝ≥0) + 2)
@@ -134,9 +134,9 @@ theorem exists_ordered_boundary_contacts
     simpa only [b, Function.comp_def, Nat.cast_add, Nat.cast_one, add_assoc,
       one_add_one_eq_two] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ≥0)).comp (tendsto_add_atTop_nat 1)
-  have hELimit : Tendsto (fun n => (ξE n).1) atTop (𝓝 ((1, 0) : Quadrant)) :=
+  have hELimit : Tendsto (fun n => (ξE n).val) atTop (𝓝 ((1, 0) : Quadrant)) :=
     hALimit.prodMk_nhds hBLimit
-  have hNLimit : Tendsto (fun n => (ξN n).1) atTop (𝓝 ((0, 1) : Quadrant)) :=
+  have hNLimit : Tendsto (fun n => (ξN n).val) atTop (𝓝 ((0, 1) : Quadrant)) :=
     hBLimit.prodMk_nhds hALimit
   obtain ⟨_, hhom, hconc⟩ := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   have hContact (ξ : InteriorDirection) : ∃ h : SupportTilt g, SupportsAt g ξ h.1 := by

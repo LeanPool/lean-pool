@@ -73,22 +73,22 @@ private theorem reconstruct_shifted_edge_field
 measurable invariant set. This is the deterministic reconstruction step in
 JR1810.03580v3, proof of Theorem 4.8 after (4.18). -/
 theorem envelope_signed_cocycle_reconstruction (g : Quadrant → ℝ) (D : ℕ → SupportTilt g)
-    (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ, StrictMono (fun n => (D (a n)).1.1) ∧
-      StrictAnti (fun n => (D (b n)).1.1) ∧
-      (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1)) :
+    (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ, StrictMono (fun n => (D (a n)).val.1) ∧
+      StrictAnti (fun n => (D (b n)).val.1) ∧
+      (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val)) :
     let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
-    let Q : Set ProcessSample := {s | ∀ j k x, (D j).1.1 ≤ (D k).1.1 →
+    let Q : Set ProcessSample := {s | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
         X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
     let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-      else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+        ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+      else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
     let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-      else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+        ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+      else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
     let eMinus := fun h x i s => (Eminus h x i s).toReal
     let ePlus := fun h x i s => (Eplus h x i s).toReal
     let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
@@ -120,16 +120,16 @@ theorem envelope_signed_cocycle_reconstruction (g : Quadrant → ℝ) (D : ℕ �
       recoversEnvironment s.1 (fun x y => Rplus h x y s) := by
   classical
   let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
-  let Q : Set ProcessSample := {s | ∀ j k x, (D j).1.1 ≤ (D k).1.1 →
+  let Q : Set ProcessSample := {s | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
       X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-    else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+      ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+    else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-    else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+      ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+    else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>

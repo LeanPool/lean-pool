@@ -228,7 +228,7 @@ theorem brownianChamberEntranceHistoryLaw_symmetric_hermite_multiplier (n k : �
     intro l i x r hr
     let v : ℝ≥0 := ⟨1 - r ^ 2, (sub_pos.mpr hr).le⟩
     have hv : v = (t l.succ - t l.castSucc) / t l.succ := by
-      apply Subtype.ext
+      apply NNReal.eq
       exact (brownian_normalized_variance (ht.trans_le (hs.monotone (Fin.zero_le l.castSucc)))
         (hs Fin.castSucc_lt_succ)).symm
     have hi : Integrable (fun y => f l.castSucc i y * q l.castSucc y)

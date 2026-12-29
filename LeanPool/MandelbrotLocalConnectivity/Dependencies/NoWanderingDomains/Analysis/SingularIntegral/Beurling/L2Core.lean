@@ -1495,7 +1495,8 @@ lemma aestronglyMeasurable_czOperator_beurling {r : ℝ} {f : ℂ → ℂ} (hf :
 /-- The truncations lie in `L²` for `f ∈ L²` (`r > 0`). -/
 lemma memLp_czOperator_beurling {r : ℝ} (hr : 0 < r) {f : ℂ → ℂ} (hf : MemLp f 2 volume) :
     MemLp (czOperator beurlingKernel r f) 2 volume :=
-  (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr hf)
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr hf)
      (ENNReal.mul_lt_top ENNReal.coe_lt_top hf.eLpNorm_lt_top))
 
 /-- **Smooth pointwise convergence of the truncations to the Beurling transform.**
@@ -1525,7 +1526,8 @@ lemma czOperator_beurling_tendsto_neg_pi {ν : ℂ → ℂ} (hν : ContDiff ℝ 
 /-- `simpleNontangentialOperator beurlingKernel 0 g ∈ L²` for `g ∈ L²`. -/
 lemma memLp_simpleNontangential_beurling {g : ℂ → ℂ} (hg : MemLp g 2 volume) :
     MemLp (simpleNontangentialOperator beurlingKernel 0 g) 2 volume :=
-  (lt_of_le_of_lt (eLpNorm_simpleNontangential_beurling_le_L2 hg)
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (lt_of_le_of_lt (eLpNorm_simpleNontangential_beurling_le_L2 hg)
      (ENNReal.mul_lt_top ENNReal.coe_lt_top hg.eLpNorm_lt_top))
 
 /-- **Chebyshev bound for the maximal Beurling operator.** The level set
@@ -1857,7 +1859,7 @@ lemma aestronglyMeasurable_beurling {f : ℂ → ℂ} (hf : MemLp f 2 volume) :
 
 /-- `beurling f ∈ L²` for `f ∈ L²`. -/
 lemma memLp_beurling {f : ℂ → ℂ} (hf : MemLp f 2 volume) : MemLp (beurling f) 2 volume :=
-  (lt_of_le_of_lt (eLpNorm_beurling_le hf)
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt (eLpNorm_beurling_le hf)
      (ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.coe_lt_top
        (by simp [ENNReal.inv_lt_top, Real.pi_pos])) hf.eLpNorm_lt_top))
 

@@ -33,9 +33,10 @@ def hasTransitionKernels (N : ℕ) (T : OCYTransform N)
   ∀ (s : PositiveTime) (t : ℝ≥0),
     ∀ᵐ w ∂brownianInputLaw N W,
       condDistrib
-        (fun v => ensemblePoint N (T.1 v) ⟨s.1 + t, add_pos_of_pos_of_nonneg s.2 t.2⟩)
-        (fun v => pastRestriction N s (T.1 v)) (brownianInputLaw N W)
-        (pastRestriction N s (T.1 w)) = K t (ensemblePoint N (T.1 w) s)
+        (fun v => ensemblePoint N (T.val v) ⟨s.val + t,
+            add_pos_of_pos_of_nonneg s.property t.val_nonneg⟩)
+        (fun v => pastRestriction N s (T.val v)) (brownianInputLaw N W)
+        (pastRestriction N s (T.val w)) = K t (ensemblePoint N (T.val w) s)
 
 end PathLaws.Polymer.OCY
 

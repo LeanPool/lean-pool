@@ -169,8 +169,8 @@ private theorem momentTensorTest_weighted_bound
     (C : ℝ)
     (hC : eLpNorm (fun x : Configuration 4 => Real.exp (a * configL1Norm x) *
         ∫ y, (momentKernel 4 θ t x y).toReal * ∏ i, g i (y i)) p ≤ ENNReal.ofReal C) :
-    MemLp (fun x : Configuration 4 =>
-        momentTensorTest (by decide : 4 ≤ 4) θ ht g x * Real.exp (a * configL1Norm x)) p ∧
+    eLpNorm (fun x : Configuration 4 =>
+        momentTensorTest (by decide : 4 ≤ 4) θ ht g x * Real.exp (a * configL1Norm x)) p < ⊤ ∧
       (eLpNorm (fun x : Configuration 4 =>
         momentTensorTest (by decide : 4 ≤ 4) θ ht g x * Real.exp (a * configL1Norm x)) p).toReal ≤
           max C 0 := by
@@ -179,13 +179,7 @@ private theorem momentTensorTest_weighted_bound
       ENNReal.ofReal (max C 0) := by
     rw [eLpNorm_momentTensorTest_mul_exp]
     exact hC.trans (ENNReal.ofReal_le_ofReal (le_max_left C 0))
-  have hmem : MemLp (fun x : Configuration 4 =>
-      momentTensorTest (by decide : 4 ≤ 4) θ ht g x * Real.exp (a * configL1Norm x)) p := by
-    change eLpNorm (fun x : Configuration 4 =>
-      momentTensorTest (by decide : 4 ≤ 4) θ ht g x * Real.exp (a * configL1Norm x))
-        p (volume : Measure (Configuration 4)) < ⊤
-    exact hnorm.trans_lt ENNReal.ofReal_lt_top
-  refine ⟨hmem, ?_⟩
+  refine ⟨hnorm.trans_lt ENNReal.ofReal_lt_top, ?_⟩
   calc
     _ ≤ (ENNReal.ofReal (max C 0)).toReal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hnorm
     _ = max C 0 := ENNReal.toReal_ofReal (le_max_right C 0)
@@ -195,8 +189,8 @@ private theorem weighted_moment_tensor_norm_bound {m r : ℕ} {p : ℝ≥0∞}
     (a : Fin m) (q : Fin 4 → Fin r) (C : ℝ)
     (hb : eLpNorm (fun x : Configuration 4 => Real.exp (configL1Norm x) *
       ∫ y, (momentKernel 4 θ t x y).toReal * ∏ i, g a (q i) (y i)) p ≤ ENNReal.ofReal C) :
-    MemLp (fun x => momentTensorTest (by decide : 4 ≤ 4) θ ht
-        (fun i => g a (q i)) x * Real.exp (configL1Norm x)) p ∧
+    eLpNorm (fun x => momentTensorTest (by decide : 4 ≤ 4) θ ht
+        (fun i => g a (q i)) x * Real.exp (configL1Norm x)) p < ⊤ ∧
       (weightedConfigurationLpNorm p
         (momentTensorTest (by decide : 4 ≤ 4) θ ht (fun i => g a (q i)))).toReal ≤ max C 0 := by
   have hb' : eLpNorm (fun x : Configuration 4 =>
@@ -257,6 +251,7 @@ theorem limsup_integral_chain_centered_le_of_kernel_bounds (θ T : ℝ) {p : ℝ
       ^ ((3 / 2 : ℝ) * (1 - 2 / p.toReal)) + ε := by
   classical
   have hp2 : 2 < p := lt_trans (by norm_num : (2 : ℝ≥0∞) < 6) hp
+  have hp0 : p ≠ 0 := (pos_of_gt hp).ne'
   obtain ⟨cK, hK⟩ := hcentered hp2 hp' (a := 1) (by norm_num) T
   have hmoment : ∀ f : Fin 4 → C_c(Plane, ℝ), ∃ C : ℝ, ∀ τ : ℝ, 0 < τ → τ ≤ T →
         eLpNorm (fun x : Configuration 4 => Real.exp (configL1Norm x) *
@@ -302,9 +297,11 @@ theorem limsup_integral_chain_centered_le_of_kernel_bounds (θ T : ℝ) {p : ℝ
   have hrawL (a : Fin m) (q : Fin 4 → Fin r) := memLp_weighted_rawTensor p g a q
   have hrawR (a : Fin m) (q : Fin 4 → Fin r) := memLp_weighted_rawTensor p g' a q
   have hleftMoment {t : ℝ} (ht : 0 < t) (htT : t ≤ T) (a : Fin m) (q : Fin 4 → Fin r) :=
-    weighted_moment_tensor_norm_bound θ t ht g a q (cL a q) (hL a q t ht htT)
+    And.imp_left (memLp_iff_eLpNorm_of_ne_zero hp0).2
+      (weighted_moment_tensor_norm_bound θ t ht g a q (cL a q) (hL a q t ht htT))
   have hrightMoment {t : ℝ} (ht : 0 < t) (htT : t ≤ T) (a : Fin m) (q : Fin 4 → Fin r) :=
-    weighted_moment_tensor_norm_bound θ t ht g' a q (cR a q) (hR a q t ht htT)
+    And.imp_left (memLp_iff_eLpNorm_of_ne_zero hp0).2
+      (weighted_moment_tensor_norm_bound θ t ht g' a q (cR a q) (hR a q t ht htT))
   have hiter {t : ℝ} (ht : 0 < t) (htT : t ≤ T) (F G : Configuration 4 → ℝ)
       (hF : MemLp (fun x => F x * Real.exp (configL1Norm x)) p)
       (hG : MemLp (fun y => G y * Real.exp (configL1Norm y)) p) :

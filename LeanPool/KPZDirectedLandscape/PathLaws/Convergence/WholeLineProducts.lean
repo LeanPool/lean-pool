@@ -113,7 +113,7 @@ theorem isCompact_window_constraints
       have hb : |x| ≤ (m : ℝ) := (hM x hx).trans hm.le
       exact abs_le.mp hb
     let j : C(A, Icc (-(m : ℝ)) (m : ℝ)) :=
-      ⟨fun x => ⟨x.1, hsub x.1 x.2⟩, continuous_subtypeVal.subtype_mk _⟩
+      ⟨fun x => ⟨x.val, hsub x.val x.property⟩, continuous_subtypeVal.subtype_mk _⟩
     obtain ⟨g, _, hg⟩ := hw m
     exact ⟨g.comp j, (ContinuousMap.continuous_precomp j).continuousAt.tendsto.comp hg⟩
   obtain ⟨f, hf⟩ :=
@@ -236,9 +236,9 @@ theorem tendsto_of_isTight_of_fdd
   apply Subtype.ext
   apply PathLaws.eq_of_finset_eval_map_eq_on_dense R.toMeasure P.toMeasure univ dense_univ
   intro F
-  let A : Finset ℝ := F.image (fun u => u.1)
+  let A : Finset ℝ := F.image (fun u => u.val)
   let r : (A → E) → (F → E) := fun w u =>
-    w ⟨u.1.1, Finset.mem_image.mpr ⟨u.1, u.2, rfl⟩⟩
+    w ⟨u.val.val, Finset.mem_image.mpr ⟨u.val, u.property, rfl⟩⟩
   have hr : Measurable r := .of_eval fun _ => measurable_pi_apply _
   have he : Measurable (finiteSpatialEval (E := E) A) :=
     .of_eval fun u => ContinuousMap.measurable_eval (u : ℝ)
@@ -286,7 +286,7 @@ theorem tendsto_of_window_restrictions_provider
       intro x hx
       exact abs_le.mp ((hM x hx).trans hm.le)
     let e : C(Icc (-(m : ℝ)) (m : ℝ), ℝ) → (A → ℝ) :=
-      fun f x => f ⟨x.1, hsub x.1 x.2⟩
+      fun f x => f ⟨x.val, hsub x.val x.property⟩
     have he : Continuous e := continuous_pi fun x => continuous_eval_const _
     have hmap (R : ProbabilityMeasure C(ℝ, ℝ)) :
         (R.map (restrictToWindow m)).map e = R.map (finiteSpatialEval A) := by

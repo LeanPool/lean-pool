@@ -158,7 +158,7 @@ theorem brownianChamberCompactScale_path {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
   have h := brownianWienerScale_inv_sq_apply a ha (w i) t
   have htime : (t / a ^ 2 : ℝ≥0) =
       (⟨u.1 / (a : ℝ) ^ 2, div_nonneg u.2.1 (sq_nonneg _)⟩ : ℝ≥0) := by
-    apply Subtype.ext
+    apply NNReal.eq
     change ((t / a ^ 2 : ℝ≥0) : ℝ) = u.1 / (a : ℝ) ^ 2
     with_unfolding_all rfl
   rw [htime] at h

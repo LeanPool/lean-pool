@@ -34,8 +34,8 @@ def exceptionalExtremeTiltDirections
     (μ : Measure ℝ)
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g) :
     Set InteriorDirection :=
-  {ξ | (oneSidedSupportTilt μ g hShape ξ false).1.1 <
-    (oneSidedSupportTilt μ g hShape ξ true).1.1}
+  {ξ | (oneSidedSupportTilt μ g hShape ξ false).val.1 <
+    (oneSidedSupportTilt μ g hShape ξ true).val.1}
 
 /-- Directions where the extreme one-sided support tilts differ form a countable set.
 This supplies the countable exceptional set used in the proof of Theorem 4.3
@@ -115,15 +115,15 @@ theorem oneSidedSupportTilts_eq_of_not_exceptional
       oneSidedSupportTilt μ g hShape ξ true := by
   have hExtreme := oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
   have hfirst_le :
-      (oneSidedSupportTilt μ g hShape ξ false).1.1 ≤
-        (oneSidedSupportTilt μ g hShape ξ true).1.1 :=
+      (oneSidedSupportTilt μ g hShape ξ false).val.1 ≤
+        (oneSidedSupportTilt μ g hShape ξ true).val.1 :=
     (hExtreme.2.2 (oneSidedSupportTilt μ g hShape ξ false) hExtreme.1).2
-  have hnot : ¬ ((oneSidedSupportTilt μ g hShape ξ false).1.1 <
-      (oneSidedSupportTilt μ g hShape ξ true).1.1) := by
+  have hnot : ¬ ((oneSidedSupportTilt μ g hShape ξ false).val.1 <
+      (oneSidedSupportTilt μ g hShape ξ true).val.1) := by
     simpa only [exceptionalExtremeTiltDirections, Set.mem_ofPred_eq] using hξ
   have hfirst_eq :
-      (oneSidedSupportTilt μ g hShape ξ false).1.1 =
-        (oneSidedSupportTilt μ g hShape ξ true).1.1 :=
+      (oneSidedSupportTilt μ g hShape ξ false).val.1 =
+        (oneSidedSupportTilt μ g hShape ξ true).val.1 :=
     le_antisymm hfirst_le (le_of_not_gt hnot)
   exact (supportTilt_coordinate_order g hShape.2.1
     (oneSidedSupportTilt μ g hShape ξ false)

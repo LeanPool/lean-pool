@@ -39,7 +39,7 @@ theorem rectangle_brownian_row_increment_law (n : ℕ+)
     rw [AEMeasurable.map_map_of_aemeasurable measurable_snd.aemeasurable
       (hEm.prodMk hm), Measure.map_snd_prod, measure_univ, one_smul] at hs
     exact hs
-  have hv : nndist (T : ℝ) ((0 : ℝ≥0) : ℝ) = T := by
+  have hv : nnDist (T : ℝ) ((0 : ℝ≥0) : ℝ) = T := by
     apply NNReal.eq
     rw [coe_nnDist, Real.dist_eq, NNReal.coe_zero, sub_zero]
     exact abs_of_nonneg (NNReal.coe_nonneg T)

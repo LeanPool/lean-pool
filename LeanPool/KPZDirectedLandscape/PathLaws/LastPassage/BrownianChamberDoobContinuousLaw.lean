@@ -261,7 +261,7 @@ theorem exists_brownianChamberWindowGlue {n : ℕ} :
 `brownianChamberWindowRestrict`. -/
 def brownianChamberGlobalRestrict {n : ℕ} (T : ℝ≥0) (X : Fin n → C(ℝ≥0, ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨t.1, t.2.1⟩, continuous_subtypeVal.subtype_mk _⟩
+  fun i => (X i).comp ⟨fun t => ⟨t.1, t.2.1⟩, continuous_subtypeVal.nnRealMk _⟩
 
 /-- Global restriction is measurable, by `ContinuousMap.measurable_iff_eval`. -/
 theorem measurable_brownianChamberGlobalRestrict {n : ℕ} (T : ℝ≥0) :

@@ -164,9 +164,9 @@ private theorem exists_glued_brownian_law (d : ℝ≥0) (hd : 0 < d) (m : ℝ) :
   rw [hmap]
   have : IsProbabilityMeasure (P.map G) := (Measure.isProbabilityMeasure_map_iff hG.aemeasurable).2
     inferInstance
-  exact ⟨glued_readout_isBrownian hG (hm _) (hc _ continuous_subtypeVal) hfst
+  exact ⟨glued_readout_isBrownian hG (hm _) (hc _ NNReal.continuous_coe) hfst
       hV.toIsPreBrownianReal hright,
-    glued_readout_isBrownian hG (hm _) (hc _ continuous_subtypeVal.neg) hsnd
+    glued_readout_isBrownian hG (hm _) (hc _ NNReal.continuous_coe.neg) hsnd
       hV.toIsPreBrownianReal hleft,
     glued_indepFun_map hG (.of_eval (hm _)) (.of_eval (hm _)) (hiRead.congr hright.symm hleft.symm)⟩
 

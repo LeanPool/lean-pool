@@ -16,14 +16,18 @@ public section
 open MeasureTheory NNReal ENNReal Set
 
 noncomputable
-instance NNReal.MeasureSpace : MeasureSpace ℝ≥0 := ⟨Measure.comap Subtype.val (volume : Measure ℝ)⟩
+instance NNReal.MeasureSpace : MeasureSpace ℝ≥0 :=
+  ⟨Measure.comap NNReal.toReal (volume : Measure ℝ)⟩
+
+private theorem measurableEmbedding_toReal : MeasurableEmbedding NNReal.toReal :=
+  NNReal.isEmbedding_coe.measurableEmbedding (by rw [NNReal.range_coe]; exact measurableSet_Ici)
 
 -- Upstreaming status:
 -- The results in this file are generally worth having, but the proofs can be golfed
 -- and refactored more (e.g., helper lemmas split out).
 
-lemma NNReal.volume_val {s : Set ℝ≥0} : volume s = volume (Subtype.val '' s) := by
-  apply comap_subtypeVal_apply measurableSet_Ici
+lemma NNReal.volume_val {s : Set ℝ≥0} : volume s = volume (NNReal.toReal '' s) :=
+  measurableEmbedding_toReal.comap_apply _ _
 
 -- sanity check: this measure is what you expect
 
@@ -106,7 +110,8 @@ lemma Measure.Subtype.noAtoms {δ : Type*} [MeasureSpace δ] [NullSingletonClass
       _ = 0 := by
         simp
 
-instance : NullSingletonClass (@volume ℝ≥0 _) := Measure.Subtype.noAtoms measurableSet_Ici
+instance : NullSingletonClass (@volume ℝ≥0 _) where
+  measure_singleton x := by rw [NNReal.volume_val, image_singleton, measure_singleton]
 
 --TODO: move this general result to an appropriate place
 --TODO: maybe generalize further to general measures restricted to a subtype
@@ -135,7 +140,8 @@ lemma Measure.Subtype.sigmaFinite {δ : Type*} [MeasureSpace δ] [sf : SigmaFini
       rw [spanning]
       exact fun ⦃a⦄ a ↦ trivial
 
-instance : SigmaFinite (@volume ℝ≥0 _) := Measure.Subtype.sigmaFinite measurableSet_Ici
+instance : SigmaFinite (@volume ℝ≥0 _) :=
+  SigmaFinite.comap _ measurable_coe_nnreal_real.nullMeasurable
 
 --TODO: move?
 lemma measurableEmbedding_ofNNReal : MeasurableEmbedding ENNReal.ofNNReal := by
@@ -161,7 +167,7 @@ theorem NNReal.smul_map_volume_mul_left {a : ℝ≥0} (h : a ≠ 0) :
   congr 1
   rw [Measure.map_apply (by fun_prop) hs, Measure.map_apply (by fun_prop), NNReal.volume_val]
   rotate_left
-  · exact (MeasurableEmbedding.subtypeVal measurableSet_Ici).measurableSet_image.mpr hs
+  · exact measurableEmbedding_toReal.measurableSet_image.mpr hs
   congr 1
   ext x
   change (∃ y : ℝ≥0, a * y ∈ s ∧ (y : ℝ) = x) ↔
@@ -587,11 +593,12 @@ lemma ENNReal.volume_Ico {a b : ℝ≥0∞} :
 -- sanity check: this measure is what you expect
 lemma lintegral_nnreal_eq_lintegral_Ici_ofReal {f : ℝ≥0 → ℝ≥0∞} : ∫⁻ x : ℝ≥0, f x =
     ∫⁻ x in Ici (0 : ℝ), f x.toNNReal := by
-  change ∫⁻ (x : ℝ≥0), f x = ∫⁻ (x : ℝ) in Ici 0, (f ∘ Real.toNNReal) x
-  rw [← lintegral_subtype_comap measurableSet_Ici]
-  change (∫⁻ x : ℝ≥0, f x ∂Measure.comap Subtype.val (volume : Measure ℝ)) =
-    ∫⁻ x : ℝ≥0, f x.toReal.toNNReal ∂Measure.comap Subtype.val (volume : Measure ℝ)
+  rw [show Ici (0 : ℝ) = range NNReal.toReal from NNReal.range_coe.symm,
+    ← measurableEmbedding_toReal.map_comap, measurableEmbedding_toReal.lintegral_map]
+  change (∫⁻ x : ℝ≥0, f x ∂Measure.comap NNReal.toReal (volume : Measure ℝ)) =
+    ∫⁻ x : ℝ≥0, f x.toReal.toNNReal ∂Measure.comap NNReal.toReal (volume : Measure ℝ)
   simp only [Real.toNNReal_coe]
+
 lemma lintegral_nnreal_Ici_eq_lintegral_Ici_ofReal {f : ℝ≥0 → ℝ≥0∞} {a : ℝ≥0} :
     ∫⁻ x in Ici a, f x = ∫⁻ x in Ici (a : ℝ), f x.toNNReal := by
   rw [← lintegral_indicator measurableSet_Ici, lintegral_nnreal_eq_lintegral_Ici_ofReal]

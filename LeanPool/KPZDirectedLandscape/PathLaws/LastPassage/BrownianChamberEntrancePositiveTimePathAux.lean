@@ -89,7 +89,7 @@ theorem brownianChamberEntranceGlobalRestrict_cut {n : ℕ} (a s q r : ℝ≥0)
     ContinuousMap.comp_apply, ContinuousMap.coe_mk]
   apply congrArg (X i)
   apply Subtype.ext
-  apply Subtype.ext
+  apply NNReal.eq
   simp only [NNReal.coe_add]
   ring
 

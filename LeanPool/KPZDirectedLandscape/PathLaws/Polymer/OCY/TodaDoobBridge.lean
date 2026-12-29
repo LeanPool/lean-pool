@@ -217,7 +217,7 @@ theorem exists_toda_killing_bridge (N : ℕ) (W : ProbabilityMeasure C(ℝ≥0, 
   let κ := freeBridgeKernel N W x t ht
   let f : TodaState N → Arcs N t → ℝ≥0 := fun _ p => ⟨ρ p, (hp p).le⟩
   have hf : Measurable (Function.uncurry f) :=
-    (hm.comp measurable_snd).subtype_mk
+    (hm.comp measurable_snd).nnreal_mk
   have hpos : ∀ y p, 0 < f y p := fun _ p => hp p
   have hbound : ∀ y p, f y p ≤ 1 := fun _ p => hb p
   let B := BrownianBridgeGibbs.tiltedKernel κ f hf hpos 1 hbound

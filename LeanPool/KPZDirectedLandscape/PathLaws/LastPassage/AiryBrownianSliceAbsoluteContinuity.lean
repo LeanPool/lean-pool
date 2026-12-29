@@ -54,7 +54,7 @@ theorem map_shiftRows_bridgeLaw {a b c d : ℝ} (hab : a < b) (hcd : c < d)
   have hd : d - c = b - a := by linarith
   simp only [he, hd]
   have ht : (⟨e + u.val - c, by linarith [u.2.1, ha]⟩ : ℝ≥0) =
-      ⟨u.val - a, by linarith [u.2.1]⟩ := Subtype.ext he
+      ⟨u.val - a, by linarith [u.2.1]⟩ := NNReal.eq he
   change w ⟨e + u.val - c, _⟩ - _ + _ + _ = w ⟨u.val - a, _⟩ - _ + _ + _
   rw [ht]
 
@@ -333,7 +333,7 @@ private theorem wiener_slice_allJumpsInterior (m : ℕ) (b : ℝ≥0) (hb : 0 < 
         simp only [Z, S, brownianSegment, ContinuousMap.coe_mk, B, G, glueBrownianHalves,
           Real.toNNReal_of_nonpos (neg_nonpos.mpr r.2.1)]
         have hr : Real.toNNReal r.val = ⟨r.val, r.2.1⟩ :=
-          Subtype.ext (Real.coe_toNNReal _ r.2.1)
+          NNReal.eq (Real.coe_toNNReal _ r.2.1)
         rw [hr]
         change 0 + Real.sqrt 2 * (w i.rev).1 ⟨r.val, r.2.1⟩ = _
         ring) v

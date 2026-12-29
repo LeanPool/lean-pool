@@ -109,42 +109,42 @@ theorem exists_dense_barriers_outside_entire_face_interval
     (hL hR : InteriorDirection → SupportTilt g)
     (left right : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
       ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+        (hL ξ).val.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).val.1)
     (hEndpoints : ∀ ξ : InteriorDirection,
       left ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
       right ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
       ∀ η : InteriorDirection,
         η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-          (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+          (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (hSingle : ∀ n, hL (D n) = hR (D n))
-    (hGaps : ∀ n, g (1, 0) < -(hL (D n)).1.1 ∧
-      g (0, 1) < -(hL (D n)).1.2)
+    (hGaps : ∀ n, g (1, 0) < -(hL (D n)).val.1 ∧
+      g (0, 1) < -(hL (D n)).val.2)
     (ξ : InteriorDirection) :
     ∃ kNW kSE : ℕ,
-      ((right (D kNW)).1.1 : ℝ) < ((left ξ).1.1 : ℝ) ∧
-      ((right ξ).1.1 : ℝ) < ((left (D kSE)).1.1 : ℝ) := by
+      ((right (D kNW)).val.1 : ℝ) < ((left ξ).val.1 : ℝ) ∧
+      ((right ξ).val.1 : ℝ) < ((left (D kSE)).val.1 : ℝ) := by
   let qNW := left ξ
   let qSE := right ξ
   obtain ⟨furtherNW, _, hFurtherNW, _, _⟩ :=
     exists_strict_left_right_direction_sequences (left qNW)
   obtain ⟨_, furtherSE, hFurtherSE, _, _⟩ :=
     exists_strict_left_right_direction_sequences (right qSE)
-  have hCoord : Continuous (fun ζ : InteriorDirection => (ζ.1.1 : ℝ)) := by fun_prop
-  have hOpenNW : IsOpen {ζ : InteriorDirection | (ζ.1.1 : ℝ) < ((left qNW).1.1 : ℝ)} :=
+  have hCoord : Continuous (fun ζ : InteriorDirection => (ζ.val.1 : ℝ)) := by fun_prop
+  have hOpenNW : IsOpen {ζ : InteriorDirection | (ζ.val.1 : ℝ) < ((left qNW).val.1 : ℝ)} :=
     isOpen_Iio.preimage hCoord
-  have hOpenSE : IsOpen {ζ : InteriorDirection | ((right qSE).1.1 : ℝ) < (ζ.1.1 : ℝ)} :=
+  have hOpenSE : IsOpen {ζ : InteriorDirection | ((right qSE).val.1 : ℝ) < (ζ.val.1 : ℝ)} :=
     isOpen_Ioi.preimage hCoord
   obtain ⟨kNW, hkNW⟩ := hDense.exists_mem_open hOpenNW
     ⟨furtherNW 0, by exact_mod_cast (hFurtherNW 0).1⟩
   obtain ⟨kSE, hkSE⟩ := hDense.exists_mem_open hOpenSE
     ⟨furtherSE 0, by exact_mod_cast (hFurtherSE 0).2⟩
   have hNWface (ζ : InteriorDirection) (hζ : ζ ∈ supportFace g (hL qNW)) :
-      (left qNW).1.1 ≤ ζ.1.1 :=
+      (left qNW).val.1 ≤ ζ.val.1 :=
     ((hEndpoints qNW).2.2 ζ).mp (Or.inl hζ) |>.1
   have hSEface (ζ : InteriorDirection) (hζ : ζ ∈ supportFace g (hR qSE)) :
-      ζ.1.1 ≤ (right qSE).1.1 :=
+      ζ.val.1 ≤ (right qSE).val.1 :=
     ((hEndpoints qSE).2.2 ζ).mp (Or.inr hζ) |>.2
   obtain ⟨θNW, _, _, hθNW, hAllNW⟩ :=
     exists_strict_threshold_left_of_minimal_support_face
@@ -166,8 +166,8 @@ theorem exists_dense_barriers_outside_entire_face_interval
     have h := (hEndpoints (D kSE)).1
     rw [← hSingle kSE, supportFacesUnion, Set.union_self] at h
     exact h
-  have hθNW' : θNW < ((left ξ).1.1 : ℝ) := by simpa only [qNW] using hθNW
-  have hθSE' : ((right ξ).1.1 : ℝ) < θSE := by simpa only [qSE] using hθSE
+  have hθNW' : θNW < ((left ξ).val.1 : ℝ) := by simpa only [qNW] using hθNW
+  have hθSE' : ((right ξ).val.1 : ℝ) < θSE := by simpa only [qSE] using hθSE
   exact ⟨kNW, kSE,
     (hAllNW _ hRightMem).trans hθNW',
     hθSE'.trans (hAllSE _ hLeftMem)⟩
@@ -277,13 +277,13 @@ theorem eventually_signed_start_cone_of_face_barrier
     isBoundedUnder_of_eventually_ge (Filter.Eventually.of_forall fun n => (hqBounds n).1)
   have hAbove : (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) q :=
     isBoundedUnder_of_eventually_le (Filter.Eventually.of_forall fun n => (hqBounds n).2)
-  have hleftPos : (0 : ℝ) < (left.1.1 : ℝ) := by exact_mod_cast left.2.1
-  have hrightLt : (right.1.1 : ℝ) < 1 := by
-    have hs := right.2.2.2
-    have hp : (0 : ℝ) < (right.1.2 : ℝ) := by exact_mod_cast right.2.2.1
+  have hleftPos : (0 : ℝ) < (left.val.1 : ℝ) := by exact_mod_cast left.property.1
+  have hrightLt : (right.val.1 : ℝ) < 1 := by
+    have hs := right.property.2.2
+    have hp : (0 : ℝ) < (right.val.2 : ℝ) := by exact_mod_cast right.property.2.1
     linarith
-  let a : ℝ := (left.1.1 : ℝ) / 2
-  let b : ℝ := ((right.1.1 : ℝ) + 1) / 2
+  let a : ℝ := (left.val.1 : ℝ) / 2
+  let b : ℝ := ((right.val.1 : ℝ) + 1) / 2
   have ha : 0 < a := by dsimp [a]; linarith
   have hb : b < 1 := by dsimp [b]; linarith
   obtain ⟨ε, hεPos, hεSmall⟩ :=

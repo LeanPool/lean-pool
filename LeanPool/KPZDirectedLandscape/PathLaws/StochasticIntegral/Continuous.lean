@@ -299,7 +299,7 @@ theorem memLp_continuousMap_of_grid_bound
   have hfatou := Lp.eLpNorm_le_of_ae_tendsto (Eventually.of_forall hbound)
     (fun n => (hM n).aestronglyMeasurable) hmnorm (Eventually.of_forall hlim)
   have hZ : MemLp Z 2 P := by
-    change eLpNorm Z 2 P < ∞
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     rw [← eLpNorm_norm _ hmZ.aestronglyMeasurable]
     exact hfatou.trans_lt ENNReal.ofReal_lt_top
   refine ⟨hZ, ?_⟩
