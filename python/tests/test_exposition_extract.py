@@ -335,6 +335,7 @@ _NO_POSITION = "json.dumps({'id': 'x', 'n': 'x', 'm': module, 'k': 'def'}) + '\\
 _FIELDS = "'id': 'x', 'n': 'x', 'm': module, 'k': 'def', 'r': [1, 0, 1, 1], 's': [1, 0]"
 _DECLARATION = f"json.dumps({{{_FIELDS}}}) + '\\n'"
 _NESTED_DEPENDENCY = f"json.dumps({{{_FIELDS}, 'deps': [['x']]}}) + '\\n'"
+_BEFORE_THE_FILE = _DECLARATION.replace("[1, 0, 1, 1]", "[-100, 0, 1, 4]")
 _NESTED_COMMAND_NAME = (
     "json.dumps({'m': module, 'c': [{'t': 'd', 's': 0, 'e': 1, 'n': [['x']]}]}) + '\\n'"
 )
@@ -365,6 +366,11 @@ _NESTED_COMMAND_NAME = (
         (
             f"pathlib.Path(declarations).write_text({_DECLARATION}); "
             f"pathlib.Path(commands).write_text({_NESTED_COMMAND_NAME})",
+            "Invalid extraction record",
+        ),
+        (
+            f"pathlib.Path(declarations).write_text({_BEFORE_THE_FILE}); "
+            f"pathlib.Path(commands).write_text({_NO_COMMANDS})",
             "Invalid extraction record",
         ),
     ],
@@ -405,6 +411,12 @@ _RECORD = {"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1, 1], "s": [1
         ({}, True),
         ({"deps": ["y"], "tdeps": [], "ext": 2, "p": True, "d": "text"}, True),
         ({"r": [1, 0, 1]}, False),
+        ({"r": [-100, 0, 1, 4]}, False),
+        ({"r": [0, 0, 1, 4]}, False),
+        ({"r": [1, -1, 1, 4]}, False),
+        ({"r": [2, 0, 1, 4]}, False),
+        ({"r": [3, 5, 3, 5]}, True),
+        ({"s": [0, 0]}, False),
         ({"s": [True, 0]}, False),
         ({"s": None}, False),
         ({"n": None}, False),

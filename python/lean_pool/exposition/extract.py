@@ -165,11 +165,16 @@ def cache_valid(directory: Path, expected: str) -> bool:
 
 
 def positions(value: object, count: int) -> bool:
-    """Whether a value is a source position of ``count`` integers."""
+    """Whether a value is ``count`` coordinates as Lean reports a position.
+
+    Lines and columns alternate; lines start at one and columns at zero.
+    """
     return (
         isinstance(value, list)
         and len(value) == count
         and all(type(item) is int for item in value)
+        and all(line >= 1 for line in value[0::2])
+        and all(column >= 0 for column in value[1::2])
     )
 
 
@@ -187,6 +192,7 @@ def usable_declaration(record: dict) -> bool:
     return (
         all(isinstance(record.get(key), str) for key in ("id", "n", "m", "k"))
         and positions(record.get("r"), 4)
+        and record["r"][:2] <= record["r"][2:]
         and positions(record.get("s"), 2)
         and all(names(record[key]) for key in ("deps", "tdeps") if key in record)
     )
