@@ -109,11 +109,12 @@ theorem packingConfigEnumerate {V : Set V3} (hV : Packing V) (hsub : V ⊆ ballA
   rw [Set.ncard_eq_toFinset_card V hfin] at hk
   have he : ↥hfin.toFinset ≃ Fin k := Fintype.equivFinOfCardEq (by simpa using hk)
   refine ⟨fun i => (he.symm i : V3), ?_, fun i j hij => he.symm.injective (Subtype.ext hij),
-    fun i => hsub (hfin.mem_toFinset.mp (he.symm i).2), fun i j hij =>
-      hV.dist_ge_two (hfin.mem_toFinset.mp (he.symm i).2) (hfin.mem_toFinset.mp (he.symm j).2)
+    fun i => hsub (hfin.mem_toFinset.mp (he.symm i).property), fun i j hij =>
+      hV.dist_ge_two (hfin.mem_toFinset.mp (he.symm i).property) (hfin.mem_toFinset.mp
+          (he.symm j).property)
         fun hc => hij (he.symm.injective (Subtype.ext hc))⟩
   ext x; simp only [Set.mem_range]
-  exact ⟨fun ⟨i, hi⟩ => hi ▸ hfin.mem_toFinset.mp (he.symm i).2,
+  exact ⟨fun ⟨i, hi⟩ => hi ▸ hfin.mem_toFinset.mp (he.symm i).property,
     fun hx => ⟨he ⟨x, hfin.mem_toFinset.mpr hx⟩, by simp⟩⟩
 
 private theorem packingCardLe64 {V : Set V3} (hV : Packing V) (hsub : V ⊆ ballAnnulus) :

@@ -217,7 +217,8 @@ private theorem check_tot_2_2_1_0 : checkCase 5 2 2 1 0 false 13471 10000 bundle
   decide +kernel
 
 /-- Part 0 of the certificate table `bundles_false_2_1_1_1`. -/
-private noncomputable def bundles_false_2_1_1_1Part0 : List PatBundle :=
+private noncomputable def bundles_false_2_1_1_1Part0 :
+    List (List Nat × Nat × List (StarIneq × Nat)) :=
   [
       ([9, 9, 0, 9, 9], 3765760765876299300000, [(.uLo 0, 127235992465218961500), (.rGeA 0,
           646291239894675000000), (.uHi 1, 2891727101482249125), (.eHi 1, 2891727101482249125),
@@ -244,7 +245,8 @@ private noncomputable def bundles_false_2_1_1_1Part0 : List PatBundle :=
   ]
 
 /-- Part 1 of the certificate table `bundles_false_2_1_1_1`. -/
-private noncomputable def bundles_false_2_1_1_1Part1 : List PatBundle :=
+private noncomputable def bundles_false_2_1_1_1Part1 :
+    List (List Nat × Nat × List (StarIneq × Nat)) :=
   [
       ([9, 0, 9, 9, 9], 3765760765876299300000, [(.uLo 0, 127235992465218961500), (.rGeA 0,
           753156943091550000000), (.uHi 1, 7055814127616687865), (.eHi 1, 7055814127616687865),
@@ -463,7 +465,8 @@ private theorem check_false_2_1_1_1 : checkCase 5 2 1 1 1 false 1542 1000 bundle
   decide +kernel
 
 /-- Part 0 of the certificate table `bundles_false_2_0_3_0`. -/
-private noncomputable def bundles_false_2_0_3_0Part0 : List PatBundle :=
+private noncomputable def bundles_false_2_0_3_0Part0 :
+    List (List Nat × Nat × List (StarIneq × Nat)) :=
   [
       ([0, 0, 9, 0, 9], 1646832000, [(.y1Lo, 733997520), (.uLo 0, 63075760), (.uHi 1, 2867080),
           (.eHi 1, 2867080), (.uLo 2, 63075760), (.uLo 3, 63075760), (.uLo 4, 63075760), (.sumAHi,
@@ -997,7 +1000,8 @@ private theorem check_tot_2_0_2_0 : checkCase 4 2 0 2 0 false 9920 10000 bundles
   decide +kernel
 
 /-- Part 0 of the certificate table `bundles_tot_2_1_2_0`. -/
-private noncomputable def bundles_tot_2_1_2_0Part0 : List PatBundle :=
+private noncomputable def bundles_tot_2_1_2_0Part0 :
+    List (List Nat × Nat × List (StarIneq × Nat)) :=
   [
       ([0, 9, 0, 9, 9], 88359492100000, [(.y1Lo, 34133025600000), (.uHi 0, 97705785780), (.eHi 0,
           97705785780), (.eHi 1, 29854545655), (.eHi 2, 29854545655), (.eHi 3, 29854545655), (.uLo
@@ -1062,7 +1066,8 @@ private noncomputable def bundles_tot_2_1_2_0Part0 : List PatBundle :=
   ]
 
 /-- Part 1 of the certificate table `bundles_tot_2_1_2_0`. -/
-private noncomputable def bundles_tot_2_1_2_0Part1 : List PatBundle :=
+private noncomputable def bundles_tot_2_1_2_0Part1 :
+    List (List Nat × Nat × List (StarIneq × Nat)) :=
   [
       ([0, 9, 9, 0, 9], 88359492100000, [(.y1Lo, 34133025600000), (.eHi 0, 29854545655), (.uHi 1,
           97705785780), (.eHi 1, 97705785780), (.uLo 2, 9770578578000), (.eLo 2, 6785124012500),
@@ -1127,7 +1132,8 @@ private noncomputable def bundles_tot_2_1_2_0Part1 : List PatBundle :=
   ]
 
 /-- Part 2 of the certificate table `bundles_tot_2_1_2_0`. -/
-private noncomputable def bundles_tot_2_1_2_0Part2 : List PatBundle :=
+private noncomputable def bundles_tot_2_1_2_0Part2 :
+    List (List Nat × Nat × List (StarIneq × Nat)) :=
   [
       ([0, 0, 9, 9, 9], 1646832000, [(.y1Lo, 725546520), (.uLo 0, 63075760), (.uHi 1, 2867080),
           (.eHi 1, 2867080), (.uLo 2, 63075760), (.uLo 3, 80603760), (.eLo 3, 17528000), (.uLo 4,

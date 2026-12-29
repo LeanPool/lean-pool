@@ -1522,8 +1522,8 @@ theorem FAN_PERIMETER_LE_2PI_of_fully_surrounded {V : Set V3} {E : Set (Set V3)}
   have hVfin : V.Finite := hfan.2.2.1.1
   have hv_ne0 : ∀ i, v i ≠ 0 := fun i h0 => hfan.2.2.2.1 (h0 ▸ hv_mem i)
   have hv_inj : ∀ a b, a % k ≠ b % k → v a ≠ v b := by
-    let f : Fin k → {x // x ∈ hVfin.toFinset} := fun i => ⟨v i.1, hVfin.mem_toFinset.mpr (hv_mem
-      i.1)⟩
+    let f : Fin k → {x // x ∈ hVfin.toFinset} := fun i => ⟨v i.val, hVfin.mem_toFinset.mpr (hv_mem
+      i.val)⟩
     have hf : Function.Surjective f := by
       rintro ⟨x, hx⟩
       obtain ⟨i, hik, hxi⟩ :=

@@ -478,7 +478,9 @@ theorem lpCondTrans1_bijOn (ctx : LpGeoCtx) {d : ℕ × ℕ}
       dart1OfFan ctx.V ctx.E ∪
         ({(sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).2),
           ((ctx.g d).2, sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2)} : Set (V3 × V3)) := by
-    rw [← p22b_fs_dartOfFan_eq hfan' hfs', hE'_eq]
+    rw [← p22b_fs_dartOfFan_eq hfan' hfs']
+    change dartOfFan ctx.V E' = _
+    rw [hE'_eq]
     simpa only [splitFanFace_snd] using hsplit.2.1
   change Set.BijOn ctx.g ↑(hypermapOfList L' hL').darts
     ↑(hypermapOfFanTl ctx.V E' hfan').darts

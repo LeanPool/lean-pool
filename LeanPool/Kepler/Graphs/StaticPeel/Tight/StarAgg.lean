@@ -62,11 +62,11 @@ structure StarData (k : ℕ) where
   htri_p2 : ∀ i, flen i = 3 → (-0.32 : ℝ) ≤ t i - 0.259 * a i
   htri_p3 : ∀ i, flen i = 3 → (-0.724 : ℝ) ≤ t i - 0.507 * a i
   htri_112 : ∀ i, flen i = 3 →
-    (-1.581 : ℝ) ≤ t i - 0.18 * (y1 + u i + u ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩)
-      - 0.125 * (e i + e ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩)
+    (-1.581 : ℝ) ≤ t i - 0.18 * (y1 + u i + u ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩)
+      - 0.125 * (e i + e ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩)
   htri_107 : ∀ i, flen i = 3 →
-    (2.942 : ℝ) ≤ r i + 0.3639 * (u i + u ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩
-      + e i + e ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩) - 0.6 * y1
+    (2.942 : ℝ) ≤ r i + 0.3639 * (u i + u ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩
+      + e i + e ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩) - 0.6 * y1
   htri_az_lo : ∀ i, flen i = 3 → (0.852 : ℝ) ≤ a i
   htri_az_hi : ∀ i, flen i = 3 → a i ≤ (1.893 : ℝ)
   hquad_q3 : ∀ i, flen i = 4 → (1.433 : ℝ) ≤ t i + 0.7573 * a i
@@ -74,44 +74,44 @@ structure StarData (k : ℕ) where
   hquad_tau : ∀ i, flen i = 4 → (0.206 : ℝ) ≤ t i
   hpent_tau : ∀ i, flen i = 5 → (0.4819 : ℝ) ≤ t i
   hpent_cut : ∀ i, flen i = 5 →
-    PentCut3WayProp y1 (u i) (u ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩)
-      (e i) (e ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩) (a i) (t i)
+    PentCut3WayProp y1 (u i) (u ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩)
+      (e i) (e ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩) (a i) (t i)
   hhex_tau : ∀ i, flen i = 6 → (0.712 : ℝ) ≤ t i
   hnontri_106 : ∀ i, 3 < flen i →
-    (4.215 : ℝ) ≤ a i + 0.402 * (u i + u ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩
-      + e i + e ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩) - 0.315 * y1
+    (4.215 : ℝ) ≤ a i + 0.402 * (u i + u ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩
+      + e i + e ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩) - 0.315 * y1
   hnontri_az_lo : ∀ i, 3 < flen i → (1.15 : ℝ) ≤ a i
 
 /-- Cyclic successor on `Fin k` (requires `1 ≤ k`). -/
 def finNext {k : ℕ} (hk : 1 ≤ k) (i : Fin k) : Fin k :=
-  ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩
+  ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩
 
 /-- Cyclic shift bijection `i ↦ (i + s) % k` on `Fin k`. -/
 def finShift {k : ℕ} (hk : 1 ≤ k) (s : ℕ) : Fin k ≃ Fin k where
-  toFun i := ⟨(i.1 + s) % k, Nat.mod_lt _ (by omega)⟩
-  invFun j := ⟨(j.1 + (k - s % k)) % k, Nat.mod_lt _ (by omega)⟩
+  toFun i := ⟨(i.val + s) % k, Nat.mod_lt _ (by omega)⟩
+  invFun j := ⟨(j.val + (k - s % k)) % k, Nat.mod_lt _ (by omega)⟩
   left_inv i := by
     apply Fin.ext; dsimp only
     have hsm : s % k ≤ k := le_of_lt (Nat.mod_lt s (by omega))
-    have h1 : ((i.1 + s) % k + (k - s % k)) % k = (i.1 + s + (k - s % k)) % k := by
+    have h1 : ((i.val + s) % k + (k - s % k)) % k = (i.val + s + (k - s % k)) % k := by
       rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
-    have h2 : i.1 + s + (k - s % k) = i.1 + (s / k + 1) * k := by
+    have h2 : i.val + s + (k - s % k) = i.val + (s / k + 1) * k := by
       have hdm := Nat.div_add_mod s k
       rw [show (s / k + 1) * k = k * (s / k) + k by ring]; omega
-    rw [h1, h2, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt i.2]
+    rw [h1, h2, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt i.isLt]
   right_inv j := by
     apply Fin.ext; dsimp only
     have hsm : s % k ≤ k := le_of_lt (Nat.mod_lt s (by omega))
-    have h1 : ((j.1 + (k - s % k)) % k + s) % k = (j.1 + (k - s % k) + s) % k := by
+    have h1 : ((j.val + (k - s % k)) % k + s) % k = (j.val + (k - s % k) + s) % k := by
       rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
-    have h2 : j.1 + (k - s % k) + s = j.1 + (s / k + 1) * k := by
+    have h2 : j.val + (k - s % k) + s = j.val + (s / k + 1) * k := by
       have hdm := Nat.div_add_mod s k
       rw [show (s / k + 1) * k = k * (s / k) + k by ring]; omega
-    rw [h1, h2, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt j.2]
+    rw [h1, h2, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt j.isLt]
 
 private theorem finShift_next {k : ℕ} (hk : 1 ≤ k) (s : ℕ) (i : Fin k) :
-    finShift hk s ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩ =
-      ⟨((finShift hk s i).1 + 1) % k, Nat.mod_lt _ (by omega)⟩ := by
+    finShift hk s ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩ =
+      ⟨((finShift hk s i).val + 1) % k, Nat.mod_lt _ (by omega)⟩ := by
   apply Fin.ext; simp only [finShift, Equiv.coe_fn_mk]
   rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
   symm
@@ -193,48 +193,48 @@ private theorem orbit_fin_spec {α : Type*} (f : Equiv.Perm α) (x : α)
     (hfin : (orbitMap f x).Finite) :
     let k := (orbitMap f x).ncard
     1 ≤ k ∧
-    Function.Injective (fun i : Fin k => (f ^ i.1) x) ∧
-    (∀ y, y ∈ orbitMap f x ↔ ∃ i : Fin k, (f ^ i.1) x = y) ∧
+    Function.Injective (fun i : Fin k => (f ^ i.val) x) ∧
+    (∀ y, y ∈ orbitMap f x ↔ ∃ i : Fin k, (f ^ i.val) x = y) ∧
     (f ^ k) x = x := by
   set k := (orbitMap f x).ncard with hk_def
   have hne : (orbitMap f x).Nonempty := ⟨x, ⟨0, rfl⟩⟩
   have hk1 : 1 ≤ k := Nat.succ_le_of_lt ((Set.ncard_pos hfin).mpr hne)
-  have hinj : Function.Injective (fun i : Fin k => (f ^ i.1) x) := by
-    have hlt_ne : ∀ a b : Fin k, a.1 < b.1 → (f ^ a.1) x ≠ (f ^ b.1) x := by
+  have hinj : Function.Injective (fun i : Fin k => (f ^ i.val) x) := by
+    have hlt_ne : ∀ a b : Fin k, a.val < b.val → (f ^ a.val) x ≠ (f ^ b.val) x := by
       intro a b hlt hab
-      have hfix : (f^[b.1 - a.1]) x = x := by
-        have h1 : (f ^ a.1) ((f ^ (b.1 - a.1)) x) = (f ^ a.1) x := by
-          rw [← Equiv.Perm.mul_apply, ← pow_add, show a.1 + (b.1 - a.1) = b.1 by omega]
+      have hfix : (f^[b.val - a.val]) x = x := by
+        have h1 : (f ^ a.val) ((f ^ (b.val - a.val)) x) = (f ^ a.val) x := by
+          rw [← Equiv.Perm.mul_apply, ← pow_add, show a.val + (b.val - a.val) = b.val by omega]
           exact hab.symm
-        simpa [Equiv.Perm.coe_pow] using (f ^ a.1).injective h1
-      have hle := card_orbit_le f (by omega : b.1 - a.1 ≠ 0) hfix
+        simpa [Equiv.Perm.coe_pow] using (f ^ a.val).injective h1
+      have hle := card_orbit_le f (by omega : b.val - a.val ≠ 0) hfix
       omega
     intro a b hab
     apply Fin.ext
-    rcases lt_trichotomy a.1 b.1 with hlt | heq | hgt
+    rcases lt_trichotomy a.val b.val with hlt | heq | hgt
     · exact absurd hab (hlt_ne a b hlt)
     · exact heq
     · exact absurd hab.symm (hlt_ne b a hgt)
-  have himg_sub : Set.range (fun i : Fin k => (f ^ i.1) x) ⊆ orbitMap f x := by
-    rintro y ⟨i, rfl⟩; exact ⟨i.1, rfl⟩
-  have himg_card : (Set.range (fun i : Fin k => (f ^ i.1) x)).ncard = k := by
+  have himg_sub : Set.range (fun i : Fin k => (f ^ i.val) x) ⊆ orbitMap f x := by
+    rintro y ⟨i, rfl⟩; exact ⟨i.val, rfl⟩
+  have himg_card : (Set.range (fun i : Fin k => (f ^ i.val) x)).ncard = k := by
     rw [← Set.image_univ, hinj.injOn.ncard_image, Set.ncard_univ, Nat.card_eq_fintype_card,
         Fintype.card_fin]
-  have himg_eq : Set.range (fun i : Fin k => (f ^ i.1) x) = orbitMap f x :=
+  have himg_eq : Set.range (fun i : Fin k => (f ^ i.val) x) = orbitMap f x :=
     Set.eq_of_subset_of_ncard_le himg_sub (by omega) hfin
-  have hiff : ∀ y, y ∈ orbitMap f x ↔ ∃ i : Fin k, (f ^ i.1) x = y := fun y => by
+  have hiff : ∀ y, y ∈ orbitMap f x ↔ ∃ i : Fin k, (f ^ i.val) x = y := fun y => by
     rw [← himg_eq]; exact Set.mem_range
   have hfk : (f ^ k) x = x := by
     obtain ⟨m, hm⟩ := (hiff ((f ^ k) x)).mp ⟨k, rfl⟩
-    by_cases hm0 : m.1 = 0
+    by_cases hm0 : m.val = 0
     · rw [← hm, hm0]; rfl
     · exfalso
-      have hfix : (f^[k - m.1]) x = x := by
-        have h1 : (f ^ m.1) ((f ^ (k - m.1)) x) = (f ^ m.1) x := by
-          rw [← Equiv.Perm.mul_apply, ← pow_add, show m.1 + (k - m.1) = k by omega]
+      have hfix : (f^[k - m.val]) x = x := by
+        have h1 : (f ^ m.val) ((f ^ (k - m.val)) x) = (f ^ m.val) x := by
+          rw [← Equiv.Perm.mul_apply, ← pow_add, show m.val + (k - m.val) = k by omega]
           exact hm.symm
-        simpa [Equiv.Perm.coe_pow] using (f ^ m.1).injective h1
-      have hle := card_orbit_le f (by omega : k - m.1 ≠ 0) hfix
+        simpa [Equiv.Perm.coe_pow] using (f ^ m.val).injective h1
+      have hle := card_orbit_le f (by omega : k - m.val ≠ 0) hfix
       omega
   exact ⟨hk1, hinj, hiff, hfk⟩
 
@@ -246,11 +246,11 @@ theorem orbit_eq_of_mem {α : Type*} (f : Equiv.Perm α) {x y : α}
   obtain ⟨i, rfl⟩ := (hiff y).mp hy
   ext z
   constructor
-  · rintro ⟨m, rfl⟩; exact ⟨m + i.1, by rw [pow_add, Equiv.Perm.mul_apply]⟩
+  · rintro ⟨m, rfl⟩; exact ⟨m + i.val, by rw [pow_add, Equiv.Perm.mul_apply]⟩
   · intro hz
     obtain ⟨j, rfl⟩ := (hiff z).mp hz
-    refine ⟨j.1 + k - i.1, ?_⟩
-    rw [← Equiv.Perm.mul_apply, ← pow_add, show j.1 + k - i.1 + i.1 = j.1 + k by omega,
+    refine ⟨j.val + k - i.val, ?_⟩
+    rw [← Equiv.Perm.mul_apply, ← pow_add, show j.val + k - i.val + i.val = j.val + k by omega,
         pow_add, Equiv.Perm.mul_apply, hfk]
 
 /-! ## §3 Per-Dart Real Bounds on `kcH V hfan` -/
@@ -357,11 +357,11 @@ private theorem two_pi_rho_bounds {v : V3} (hv : 2 ≤ ‖v‖ ∧ ‖v‖ ≤ 2
 
 private theorem nodeOrbitStep {α : Type*} (f : Equiv.Perm α) (d : α) {k : ℕ}
     (hcycle : (f ^ k) d = d) (i : Fin k) :
-    f ((f ^ i.1) d) = (f ^ ((i.1 + 1) % k)) d := by
+    f ((f ^ i.val) d) = (f ^ ((i.val + 1) % k)) d := by
   rw [← Equiv.Perm.mul_apply, ← pow_succ']
-  by_cases hlt : i.1 + 1 < k
+  by_cases hlt : i.val + 1 < k
   · rw [Nat.mod_eq_of_lt hlt]
-  · have heq : i.1 + 1 = k := by omega
+  · have heq : i.val + 1 = k := by omega
     rw [heq, Nat.mod_self, hcycle]
     rfl
 
@@ -479,6 +479,35 @@ private theorem starFaceClasses {V : Set V3} {E : Set (Set V3)} (H : Hypermap (V
   · rw [hcard_eq, ← Set.ncard_eq_toFinset_card Sset hfinS]
   · simp only [setSum, hfinS, ↓reduceDIte]; exact hsum_eq
 
+/-- The three linear bounds between `τ` and the azimuth at a dart of a triangle. -/
+private theorem triangleDart_tau_azim_bounds {V : Set V3} (hfan : FAN 0 V (ESTD V))
+    (hlpfan : LpFan V (ESTD V)) (hfs : FullySurrounded V (ESTD V)) (hlpineq : LpIneqs)
+    (hmain : lpMainEstimate) {x : V3 × V3} (hx : x ∈ (kcH V hfan).darts)
+    (hx1 : x ∈ dart1OfFan V (ESTD V)) (h3 : ((kcH V hfan).face x).ncard = 3) :
+    (0.77 : ℝ) ≤ tauVEFP2 V (ESTD V) ((kcH V hfan).face x) + 0.626 * azimDart V (ESTD V) x ∧
+    (-0.32 : ℝ) ≤ tauVEFP2 V (ESTD V) ((kcH V hfan).face x) - 0.259 * azimDart V (ESTD V) x ∧
+    (-0.724 : ℝ) ≤ tauVEFP2 V (ESTD V) ((kcH V hfan).face x) - 0.507 * azimDart V (ESTD V) x := by
+  obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan hx1
+  have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hx, h3⟩
+  have haz : azimDart V (ESTD V) x =
+      dihY (y1Fan x) (y2Fan x) (y3Fan V (ESTD V) x)
+        (y4pFan V (ESTD V) x) (y5Fan V (ESTD V) x) (y6Fan x) :=
+    azimDart_eq_dihY_clean hfan hfs hx1
+  rw [y4p_eq_y4 hfan ⟨hx, h3⟩] at haz
+  refine ⟨?_, ?_, ?_⟩
+  · have hst : Kepler.Assembly.lpIneqStatement088 := lpIneq_get_ns hlpineq "3296257235" (by decide)
+    have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
+      (up02_ns b6)
+    rw [htau, haz]; norm_num at hlp ⊢; linarith
+  · have hst : Kepler.Assembly.lpIneqStatement087 := lpIneq_get_ns hlpineq "8519146937" (by decide)
+    have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
+      (up02_ns b6)
+    rw [htau, haz]; norm_num at hlp ⊢; linarith
+  · have hst : Kepler.Assembly.lpIneqStatement086 := lpIneq_get_ns hlpineq "4667071578" (by decide)
+    have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
+      (up02_ns b6)
+    rw [htau, haz]; norm_num at hlp ⊢; linarith
+
 /-- Extract a `StarData k` record (`k = ((kcH V hfan).node d).ncard`) at any dart `d`
 of a contravening fan `(V, ESTD V)`, linked identically to `setSum` and face-class
 cardinalities on `kcH V hfan`. -/
@@ -514,17 +543,17 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
   set k := (H.node d).ncard
   change 1 ≤ k at hk1
   change (H.nodeMap ^ k) d = d at hfk
-  let ds : Fin k → V3 × V3 := fun i => (H.nodeMap ^ i.1) d
-  have hds_node : ∀ i : Fin k, ds i ∈ H.node d := fun i => ⟨i.1, rfl⟩
+  let ds : Fin k → V3 × V3 := fun i => (H.nodeMap ^ i.val) d
+  have hds_node : ∀ i : Fin k, ds i ∈ H.node d := fun i => ⟨i.val, rfl⟩
   have hds_darts : ∀ i : Fin k, ds i ∈ H.darts := fun i => node_mem_darts H hHd (hds_node i)
   have hds_dart1 : ∀ i : Fin k, ds i ∈ dart1OfFan V (ESTD V) := fun i => dartsTl_mem (hds_darts i)
   have hds_dartOf : ∀ i : Fin k, ds i ∈ dartOfFan V (ESTD V) := fun i => Or.inr (hds_dart1 i)
-  have hds_step : ∀ i : Fin k, H.nodeMap (ds i) = ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩ :=
+  have hds_step : ∀ i : Fin k, H.nodeMap (ds i) = ds ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩ :=
     nodeOrbitStep H.nodeMap d hfk
   have hds_fst : ∀ i : Fin k, (ds i).1 = d.1 :=
-    fun i => (nodeOrbit_first_of_dart hfan d hHd i.1).1
+    fun i => (nodeOrbit_first_of_dart hfan d hHd i.val).1
   have hds_sigma : ∀ i : Fin k,
-      sigmaFan 0 V (ESTD V) (ds i).1 (ds i).2 = (ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2 :=
+      sigmaFan 0 V (ESTD V) (ds i).1 (ds i).2 = (ds ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩).2 :=
         by
     intro i
     have h1 := hds_step i
@@ -535,12 +564,12 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
     unfold y1Fan; rw [hds_fst i]
   have hy2_eq : ∀ i : Fin k, y2Fan (ds i) = ‖(ds i).2‖ := fun _ => rfl
   have hy3_eq : ∀ i : Fin k, y3Fan V (ESTD V) (ds i) =
-      ‖(ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2‖ := fun i => by
+      ‖(ds ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩).2‖ := fun i => by
     rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.1, hds_sigma i]
   have hy6_eq : ∀ i : Fin k, y6Fan (ds i) = dist d.1 (ds i).2 := fun i => by
     rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.2.2.2, hds_fst i]
   have hy5_eq : ∀ i : Fin k, y5Fan V (ESTD V) (ds i) =
-      dist d.1 (ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2 := fun i => by
+      dist d.1 (ds ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩).2 := fun i => by
     rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.2.2.1, hds_sigma i, hds_fst i]
   obtain ⟨hsum_a_lo, hsum_a_hi, hsum_r_eq⟩ :=
     starAzimuthSums V hfan hfs hHd ds hds_node hds_inj hds_iff hds_fst
@@ -593,45 +622,12 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
     hsum_r_lo := by rw [hsum_r_eq]; exact hsum_r_lo'
     hsum_r_hi := by rw [hsum_r_eq]; exact hsum_r_hi'
     hsum_t_hi := by rw [hsum_t_all]; exact kcTausumHi V hfan hc hmain d
-    htri_p1 := fun i h3 => by
-      obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
-      have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩
-      have haz : azimDart V (ESTD V) (ds i) =
-          dihY (y1Fan (ds i)) (y2Fan (ds i)) (y3Fan V (ESTD V) (ds i))
-            (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
-        azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
-      rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hst : Kepler.Assembly.lpIneqStatement088 := lpIneq_get_ns hlpineq "3296257235" (by
-        decide)
-      have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
-        (up02_ns b6)
-      rw [htau, haz]; norm_num at hlp ⊢; linarith
-    htri_p2 := fun i h3 => by
-      obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
-      have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩
-      have haz : azimDart V (ESTD V) (ds i) =
-          dihY (y1Fan (ds i)) (y2Fan (ds i)) (y3Fan V (ESTD V) (ds i))
-            (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
-        azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
-      rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hst : Kepler.Assembly.lpIneqStatement087 := lpIneq_get_ns hlpineq "8519146937" (by
-        decide)
-      have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
-        (up02_ns b6)
-      rw [htau, haz]; norm_num at hlp ⊢; linarith
-    htri_p3 := fun i h3 => by
-      obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
-      have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩
-      have haz : azimDart V (ESTD V) (ds i) =
-          dihY (y1Fan (ds i)) (y2Fan (ds i)) (y3Fan V (ESTD V) (ds i))
-            (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
-        azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
-      rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hst : Kepler.Assembly.lpIneqStatement086 := lpIneq_get_ns hlpineq "4667071578" (by
-        decide)
-      have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
-        (up02_ns b6)
-      rw [htau, haz]; norm_num at hlp ⊢; linarith
+    htri_p1 := fun i h3 => (triangleDart_tau_azim_bounds hfan hlpfan hfs hlpineq hmain (hds_darts i)
+      (hds_dart1 i) h3).1
+    htri_p2 := fun i h3 => (triangleDart_tau_azim_bounds hfan hlpfan hfs hlpineq hmain (hds_darts i)
+      (hds_dart1 i) h3).2.1
+    htri_p3 := fun i h3 => (triangleDart_tau_azim_bounds hfan hlpfan hfs hlpineq hmain (hds_darts i)
+      (hds_dart1 i) h3).2.2
     htri_112 := fun i h3 => by
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
       have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩

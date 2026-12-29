@@ -389,6 +389,46 @@ private theorem pentagonVerticesInjective (v : Fin 5 → V3) {V : Set V3}
   exact Finset.card_image_iff.mp (by rw [← Set.ncard_coe_finset, hset, hcard]; simp)
     (Finset.mem_univ i) (Finset.mem_univ j) hij
 
+/-- The angle of the pentagon at vertex `i` is the azimuth between its two neighbours. -/
+private theorem poly5Angle_eq_azim {e0_hi d_min : ℝ} (hd_min : 2.52 ≤ d_min)
+    (vs : Fin 5 → V3) (hnorm : ∀ (i : Fin 5), 2 ≤ ‖vs i‖ ∧ ‖vs i‖ ≤ 2.52)
+    (hedge : ∀ (i : Fin 5),
+          2 ≤ dist (vs i) (vs (i + 1)) ∧ dist (vs i) (vs (i + 1)) ≤ edgeHi5 e0_hi i)
+    (hdiag : ∀ (i : Fin 5), d_min ≤ dist (vs i) (vs (i + 2)))
+    (hcr : ∀ {x y : Fin 5}, x ≠ y → 0 < ‖cross3 (vs x) (vs y)‖) (hv_ne0 : ∀ (i : Fin 5), vs i ≠ 0)
+    (hconv_i : ∀ (i : Fin 5),
+          azim 0 (vs i) (vs (i + 1)) (vs (i + 4)) ≤ Real.pi ∧
+            ∀ (j : Fin 5),
+              azim 0 (vs i) (vs (i + 1)) (vs j) ≤ azim 0 (vs i) (vs (i + 1)) (vs (i + 4)))
+    (hdet : ∀ (a b c : Fin 5), IsCyclic5 a b c → 0 ≤ det3 (vs a) (vs b) (vs c))
+    (hedge_sq8 : ∀ (i : Fin 5), dist (vs i) (vs (i + 1)) ≤ √8) (i : Fin 5) :
+    poly5Angle vs i = azim 0 (vs i) (vs (i + 1)) (vs (i + 4)) := by
+  have hc1 := hcr (fin5_ne_add i (by decide : (1 : Fin 5) ≠ 0)); have hc2 := hcr (fin5_ne_add i
+    (by decide : (2 : Fin 5) ≠ 0))
+  have hc3 := hcr (fin5_ne_add i (by decide : (3 : Fin 5) ≠ 0)); have hc4 := hcr (fin5_ne_add i
+    (by decide : (4 : Fin 5) ≠ 0))
+  have h12_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc1 hc2 (le_trans ((hconv_i i).2
+    (i + 2)) (hconv_i i).1)).2
+  have h12_lt : azim 0 (vs i) (vs (i + 1)) (vs (i + 2)) < Real.pi := by
+    rw [h12_eq]; exact dihTri_lt_pi_of_adj_diag (hnorm i).1 (hnorm i).2 (hnorm (i + 1)).1 (hnorm
+      (i + 1)).2 (hnorm (i + 2)).1 (hnorm (i + 2)).2
+      (hedge i).1 (hedge_sq8 i) (by have h := hedge_sq8 (i + 1); rwa [fin5_add_of i 1 1 2] at h)
+        (le_trans hd_min (hdiag i)) hc1 hc2
+  have hle_23 := azim_le_of_det3_nonneg (hv_ne0 i) hc1 hc2 hc3 h12_lt (le_trans ((hconv_i i).2 (i
+    + 3)) (hconv_i i).1) (hdet _ _ _ (isCyclic5_shift i 2 3 (by decide)))
+  have hadd1 := azim_add_of_le_p (hv_ne0 i) (not_collinear3_of_cross3_pos (hv_ne0 i) hc1)
+    (not_collinear3_of_cross3_pos (hv_ne0 i) hc3) (not_collinear3_of_cross3_pos (hv_ne0 i) hc4)
+    ((hconv_i i).2 (i + 3))
+  have hadd2 := azim_add_of_le_p (hv_ne0 i) (not_collinear3_of_cross3_pos (hv_ne0 i) hc1)
+    (not_collinear3_of_cross3_pos (hv_ne0 i) hc2) (not_collinear3_of_cross3_pos (hv_ne0 i) hc3)
+    hle_23
+  have h23_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc2 hc3 (by
+    linarith [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 2)), hadd2,
+      (hconv_i i).2 (i + 3), (hconv_i i).1])).2
+  have h34_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc3 hc4 (by
+    linarith [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 3)), hadd1, (hconv_i i).1])).2
+  unfold poly5Angle; linarith
+
 /-- **MAIN EXTRACTION THEOREM**:
 Any 5-vertex `ConvexLocalFan V E FF` with `V ⊆ ballAnnulus`, perimeter edges in `[2, 2*h0]`,
 and non-edges `≥ d_min` (`2.52 ≤ d_min`) yields a cyclic `v : Fin 5 → V3` with
@@ -554,31 +594,8 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
     · exact le_trans h (le_trans he_lo he_hi)
   have hang_eq : ∀ i : Fin 5, poly5Angle vs i = azim 0 (vs i) (vs (i + 1)) (vs (i + 4)) := fun i =>
     by
-    have hc1 := hcr (fin5_ne_add i (by decide : (1 : Fin 5) ≠ 0)); have hc2 := hcr (fin5_ne_add i
-      (by decide : (2 : Fin 5) ≠ 0))
-    have hc3 := hcr (fin5_ne_add i (by decide : (3 : Fin 5) ≠ 0)); have hc4 := hcr (fin5_ne_add i
-      (by decide : (4 : Fin 5) ≠ 0))
-    have h12_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc1 hc2 (le_trans ((hconv_i i).2
-      (i + 2)) (hconv_i i).1)).2
-    have h12_lt : azim 0 (vs i) (vs (i + 1)) (vs (i + 2)) < Real.pi := by
-      rw [h12_eq]; exact dihTri_lt_pi_of_adj_diag (hnorm i).1 (hnorm i).2 (hnorm (i + 1)).1 (hnorm
-        (i + 1)).2 (hnorm (i + 2)).1 (hnorm (i + 2)).2
-        (hedge i).1 (hedge_sq8 i) (by have h := hedge_sq8 (i + 1); rwa [fin5_add_of i 1 1 2] at h)
-          (le_trans hd_min (hdiag i)) hc1 hc2
-    have hle_23 := azim_le_of_det3_nonneg (hv_ne0 i) hc1 hc2 hc3 h12_lt (le_trans ((hconv_i i).2 (i
-      + 3)) (hconv_i i).1) (hdet _ _ _ (isCyclic5_shift i 2 3 (by decide)))
-    have hadd1 := azim_add_of_le_p (hv_ne0 i) (not_collinear3_of_cross3_pos (hv_ne0 i) hc1)
-      (not_collinear3_of_cross3_pos (hv_ne0 i) hc3) (not_collinear3_of_cross3_pos (hv_ne0 i) hc4)
-      ((hconv_i i).2 (i + 3))
-    have hadd2 := azim_add_of_le_p (hv_ne0 i) (not_collinear3_of_cross3_pos (hv_ne0 i) hc1)
-      (not_collinear3_of_cross3_pos (hv_ne0 i) hc2) (not_collinear3_of_cross3_pos (hv_ne0 i) hc3)
-      hle_23
-    have h23_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc2 hc3 (by
-      linarith [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 2)), hadd2,
-        (hconv_i i).2 (i + 3), (hconv_i i).1])).2
-    have h34_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc3 hc4 (by
-      linarith [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 3)), hadd1, (hconv_i i).1])).2
-    unfold poly5Angle; linarith
+    exact poly5Angle_eq_azim hd_min vs hnorm hedge hdiag hcr hv_ne0 hconv_i hdet
+      hedge_sq8 i
   refine ⟨vs, ⟨hnorm, hedge, hdiag, hdet, fun i => by rw [hang_eq i]; exact (hconv_i i).1⟩,
     hs_edge', ?_⟩
   unfold tauFun tau5 setSum; rw [hFF_card]
