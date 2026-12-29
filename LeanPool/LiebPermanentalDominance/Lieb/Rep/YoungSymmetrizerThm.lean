@@ -361,7 +361,7 @@ theorem coeff_mul_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant
     {q r : Perm α} (hq : q ∈ colStab cell) (hr : r ∈ rowStab cell) :
     y.coeff (q * r) = ((Perm.sign q : ℤ) : ℂ) * y.coeff 1 := by
   have h := congrArg (fun z => z.coeff (q * 1 * r)) (hy q hq r hr)
-  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, mul_one, coeff_smul,
+  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, mul_one,
     coeff_smul_apply, smul_eq_mul] at h
   rw [h, ← mul_assoc, sign_mul_self_complex, one_mul]
 
@@ -375,7 +375,7 @@ theorem coeff_eq_zero_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invar
     rw [hconj]
     exact swap_mem_rowStab cell hrow
   have h := congrArg (fun z => z.coeff (swap a b * τ * (τ⁻¹ * swap a b * τ))) (hy _ ht _ hr)
-  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, coeff_smul,
+  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul,
     coeff_smul_apply, smul_eq_mul] at h
   have he : swap a b * τ * (τ⁻¹ * swap a b * τ) = τ := by
     simp only [mul_assoc, mul_inv_cancel_left, swap_mul_self_mul]
@@ -394,6 +394,7 @@ theorem coeff_ysym (τ : Perm α) :
   rw [coeff_sum, sum_apply]
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [single_mul_single, mul_one, coeff_single, Finsupp.single_apply]
+  exact ite_congr (propext eq_comm) (fun _ => rfl) fun _ => rfl
 
 theorem coeff_one_ysym : (ysym cell).coeff 1 = 1 := by
   rw [coeff_ysym, Finset.sum_eq_single (1 : Perm α)]
@@ -420,7 +421,7 @@ Lemma 4.21(3), with products reversed by permutation inversion. The invariance c
 theorem eq_smul_ysym_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant cell y) :
     y = y.coeff 1 • ysym cell := by
   ext τ
-  rw [coeff_smul, coeff_smul_apply, smul_eq_mul]
+  rw [coeff_smul_apply, smul_eq_mul]
   by_cases hτ : IsDecomp cell τ
   · obtain ⟨q, r, hq, hr, rfl⟩ := hτ
     have hq' : q ∈ colStab cell := (mem_colStab cell).2 hq
@@ -1794,11 +1795,11 @@ theorem eq_zero_of_mul_spechtSpace_eq_zero (z : MonoidAlgebra ℂ (Perm (Fin n))
 
 theorem coeff_centralIdempotent (p : Nat.Partition n) (g : Perm (Fin n)) :
     (centralIdempotent p).coeff g = spechtChar p 1 / (n.factorial : ℂ) * spechtChar p g := by
-  rw [centralIdempotent, coeff_smul, coeff_smul_apply, smul_eq_mul, coeff_sum,
+  rw [centralIdempotent, coeff_smul_apply, smul_eq_mul, coeff_sum,
     sum_apply, Finset.sum_eq_single g]
-  · rw [coeff_smul, smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  · rw [coeff_smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
   · intro h _ hh
-    rw [coeff_smul, smul_apply, coeff_single, Finsupp.single_eq_of_ne (Ne.symm hh),
+    rw [coeff_smul_apply, coeff_single, Finsupp.single_eq_of_ne (Ne.symm hh),
       smul_zero]
   · simp
 

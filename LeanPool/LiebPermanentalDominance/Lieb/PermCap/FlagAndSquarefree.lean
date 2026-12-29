@@ -497,12 +497,11 @@ theorem card_le_rank_of_det_submatrix_ne_zero {ι κ : Type*} [Fintype ι] [Deci
 theorem trace_eq_rank_of_mul_self {ι : Type*} [Fintype ι] (A : Matrix ι ι ℂ)
     (hA : A * A = A) : A.trace = (A.rank : ℂ) := by
   classical
-  have hid : IsIdempotentElem (Matrix.toLin' A) := by
+  have hid : IsIdempotentElem A.mulVecLin := by
     unfold IsIdempotentElem
-    rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hA]
-  rw [← Matrix.trace_toLin'_eq, (LinearMap.IsIdempotentElem.isProj_range _ hid).trace,
-    Matrix.rank]
-  rfl
+    rw [Module.End.mul_eq_comp, ← Matrix.mulVecLin_mul, hA]
+  rw [← Matrix.trace_mulVecLin_eq, (LinearMap.IsIdempotentElem.isProj_range _ hid).trace,
+    ← Matrix.finrank_range_mulVecLin]
 
 end LinearAlgebra
 
