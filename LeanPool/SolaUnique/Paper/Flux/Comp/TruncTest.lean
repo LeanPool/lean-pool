@@ -176,7 +176,7 @@ theorem lem_comp.trunc_test (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) :
   have hTφ : T.value =ᵐ[μ] φ := hT.1.trans (hW.fun_comp (trunc t ht))
   have hφ : MemSobolev B p hp1.le φ Dφ :=
     ⟨(Lp.memLp T.value).ae_eq hTφ, (memSobolev_of_sobolevSpace T).2.1,
-      hasWeakGradient_congr_ae T.2 hTφ Filter.EventuallyEq.rfl⟩
+      hasWeakGradient_congr_ae T.property hTφ Filter.EventuallyEq.rfl⟩
   have hφbounded : MemLp φ ⊤ μ :=
     memLp_top_of_bound hφ.1.aestronglyMeasurable t
       (ae_of_all _ fun x => abs_trunc_le_height t ht (w x))

@@ -238,11 +238,11 @@ private theorem exists_flux_measure (P : Problem)
     obtain ⟨φ, hφ, hgφ⟩ := M4_exists_of_mem P Ω hΩb g.property
     obtain ⟨w, hv, -⟩ := exists_smooth_test_class P hΩb hφ (p := p)
     have hpoint (x : ↥(Ω : Set (Fin n → ℝ))) : |φ x| ≤ ‖(g : C₀(P.carrier Ω, ℝ))‖ := by
-      rw [← hgφ ⟨x, subset_carrier P Ω x.2⟩, ← Real.norm_eq_abs]
+      rw [← hgφ ⟨x, subset_carrier P Ω x.property⟩, ← Real.norm_eq_abs]
       simpa only [ZeroAtInftyContinuousMap.norm_toBCF_eq_norm,
           ZeroAtInftyContinuousMap.toBCF_apply] using
         BoundedContinuousFunction.norm_coe_le_norm ((g : C₀(P.carrier Ω, ℝ)).toBCF)
-          ⟨x, subset_carrier P Ω x.2⟩
+          ⟨x, subset_carrier P Ω x.property⟩
     have ⟨hsup₀, hsup⟩ :
         0 ≤ (⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x|) ∧
         (⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x|) ≤ ‖(g : C₀(P.carrier Ω, ℝ))‖ := by

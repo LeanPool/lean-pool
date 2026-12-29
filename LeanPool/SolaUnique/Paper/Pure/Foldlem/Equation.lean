@@ -435,7 +435,7 @@ private theorem test_energy_pairing {n : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   have ha : (fun x : ↥(Problem.neumann.carrier Ω) => f x) =ᵐ[α.variation] (fun x => ψ x) := by
     rw [← SignedMeasure.totalVariation_eq_variation]
     apply ae_of_isPolar_exception hDiff
-    exact isPolar_mono (fun x ⟨z, hz, he⟩ => he ▸ ⟨z.2, hz⟩) hq
+    exact isPolar_mono (fun x ⟨z, hz, he⟩ => he ▸ ⟨z.property, hz⟩) hq
   exact ⟨hi.congr ha, hI.trans (VectorMeasure.integral_congr_ae ha)⟩
 
 private noncomputable def chartTestBound (n : ℕ) (p : ℝ) (L₁ L₂ : NNReal) : ℝ :=
