@@ -28,6 +28,62 @@ namespace SideInput
 variable (D : fp.SideInput)
 
 open scoped Classical in
+/-- The bound of the three-core test: truncation errors, the shells above `2 ^ Iw`, the coset
+errors and the window sum. -/
+private noncomputable def threeCoreTestBound {κ' : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ'
+    c₀} {bf : A.BasicFamilies} {fp : bf.FamParams} (D : fp.SideInput) (I : ℤ × ℤ) (G : bf.Grp) (δ
+    δ'' Cm : ℝ) (Kt J h : ℕ) (l : Fin 4) (Fsel : (j : Fin 4) → Finset ↥((D.Ms j G).alive (ancAt
+    A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ))))) (n : (j : Fin 4) → ↥((D.Ms
+    j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ)))) → Fin
+    (D.Ms j G).zc.dim → ℤ) (a : Fin 4 → ℝ) (xs : ℝ) (X : ↥(ColumnL2 (bf.Lab ⊕ Fin fp.Mc))) (Aw Iw
+    : ℕ) : ℝ :=
+  (2 : ℝ) * ((2 : ℝ) * localKernelSupBound κ' * (((4 : ℝ) * (D.S.Dstar ^ (150 : ℕ))⁻¹ + (gaugeErr
+    (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ δ'' + (4 : ℝ) * ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ))
+    G).zc.dim δ Kt) ^ (3 : ℕ) * cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt + ((1 : ℝ) +
+    cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) ^ (4 : ℕ) * multTail (D.Ms (0 : Fin (4 : ℕ))
+    G).zc.dim δ'' D.S.Q0 Cm Kt)) * ∏ j ∈ Finset.univ.erase l, ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart
+    D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖) * ((dyadicGridLength A.G I.1)⁻¹ * ∫ (y : ℝ) in
+    Set.Icc (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1),
+    ‖augPhys X y‖) + (dyadicGridLength A.G I.1)⁻¹ * entryC κ' J Aw (D.threeBeta G I xs (h -
+    D.SP.Δ) l a) * (2 : ℝ) ^ (Aw + (4 : ℕ)) * ((2 : ℝ) * ((2 : ℝ) ^ (Iw + (1 : ℕ)))⁻¹ ^ (Aw + (1 :
+    ℕ))) * ((((1 : ℝ) + multTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm Kt) * ((1 : ℝ) +
+    cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) * ∏ j ∈ Finset.univ.erase l, ((eLpNorm (fun (u
+    : ↥(torusAnnihilator (rationalIntegerIntersection (tinySpan (fun (i : Fin (D.Ms j G).zc.dim)
+    => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart
+    D.S.K I.1 - (2 : ℤ) * (↑D.S.K : ℤ))))))) => (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j)
+    (fun (x : ↥((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K
+    : ℤ))))) => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)) (n j) (↑u :
+    StandardTorus (D.Ms j G).zc.dim)) (2 : ℝ≥0∞) (torusAnnihilatorHaar
+    (rationalIntegerIntersection (tinySpan (fun (i : Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i /
+    (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) *
+    (↑D.S.K : ℤ))))))).toReal + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt * ∑ x ∈ Fsel j,
+    ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖)) * √(dyadicGridLength A.G
+    I.1 * ∫ (y : ℝ) in dyadicGridLeft A.G I.1 I.2..dyadicGridLeft A.G I.1 I.2 + dyadicGridLength
+    A.G I.1, ‖augPhys X y‖ ^ (2 : ℕ))) + multNorm (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm
+    * (cutNorm (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ * ∏ j ∈ Finset.univ.erase l, cutNorm (D.Ms (0 :
+    Fin (4 : ℕ)) G).zc.dim δ * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x :
+    (D.Ms j G).Md)‖) * (((dyadicGridLength A.G I.1)⁻¹ * ∫ (y : ℝ) in Set.Ico (dyadicGridLeft A.G
+    I.1 I.2) (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖augPhys X y‖) * (nearB κ'
+    (D.SP.Tt⁻¹ / ModeSchedule.Lh (h - D.SP.Δ)) + (12 : ℝ) * (kerC κ' J * ((4 : ℝ) / (D.SP.Tt /
+    ModeSchedule.Lh (h - D.SP.Δ) - D.U0)) ^ (J - (2 : ℕ))))) + ∑ i ∈ Finset.range (Iw + (1 : ℕ)),
+    (dyadicGridLength A.G I.1)⁻¹ * entryC κ' J Aw (D.threeBeta G I xs (h - D.SP.Δ) l a) * (2 : ℝ)
+    ^ (Aw + (4 : ℕ)) * ((2 : ℝ) ^ i)⁻¹ ^ (Aw + (1 : ℕ)) * (((1 : ℝ) + multTail (D.Ms (0 : Fin (4 :
+    ℕ)) G).zc.dim δ'' D.S.Q0 Cm Kt) * ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) *
+    ∏ j ∈ Finset.univ.erase l, ((eLpNorm (fun (u : ↥(torusAnnihilator (rationalIntegerIntersection
+    (tinySpan (fun (i : Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn
+    (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) * (↑D.S.K : ℤ))))))) =>
+    (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j) (fun (x : ↥((D.Ms j G).alive (ancAt A.G
+    (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) * (↑D.S.K : ℤ))))) => D.c j G (A.blkStart D.S.K
+    I.1) (D.preAt I) (↑x : (D.Ms j G).Md)) (n j) (↑u : StandardTorus (D.Ms j G).zc.dim)) (2 :
+    ℝ≥0∞) (torusAnnihilatorHaar (rationalIntegerIntersection (tinySpan (fun (i : Fin (D.Ms j
+    G).zc.dim) => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G
+    (A.blkStart D.S.K I.1 - (2 : ℤ) * (↑D.S.K : ℤ))))))).toReal + cutTail (D.Ms (0 : Fin (4 : ℕ))
+    G).zc.dim δ Kt * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j
+    G).Md)‖)) * √(∫ (ρ' : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℝ), sideWinE (D.Ms (0 : Fin (4 :
+    ℕ)) G).zc l (augPhys X) (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength A.G I.1) (D.threeWin G
+    I xs (h - D.SP.Δ) l a ((2 : ℝ) ^ i)) ρ' ∂offsetMeasure (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim))
+
+open scoped Classical in
 private def ThreeCoreTestConclusion9Statement : Prop := ∀ (κ' : LocalKernelClass) (c₀ : ℕ) (A :
     ActiveSetup κ' c₀) (bf : A.BasicFamilies) (fp : bf.FamParams) (D : fp.SideInput) (_ : (1 : ℕ)
     ≤ D.S.Q0) (I : ℤ × ℤ) (_ : I ∈ A.cells) (G : bf.Grp) (δ : ℝ) (_ : (0 : ℝ) < δ) (_ : ∀ (j : Fin
@@ -158,71 +214,7 @@ private def ThreeCoreTestConclusion9Statement : Prop := ∀ (κ' : LocalKernelCl
           (fun (j : Fin (4 : ℕ)) =>
             D.compSub j G I (Finset.map { toFun := Subtype.val, inj' := Subtype.val_injective }
               (Fsel j)))
-          l X)‖ ≤
-    (2 : ℝ) * ((2 : ℝ) * localKernelSupBound κ' * (((4 : ℝ) * (D.S.Dstar ^ (150 : ℕ))⁻¹ +
-        (gaugeErr (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ δ'' + (4 : ℝ) * ((1 : ℝ) + cutTail (D.Ms (0
-        : Fin (4 : ℕ)) G).zc.dim δ Kt) ^ (3 : ℕ) * cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt
-        + ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) ^ (4 : ℕ) * multTail (D.Ms (0
-        : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm Kt)) * ∏ j ∈ Finset.univ.erase l, ∑ x ∈ Fsel j,
-        ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖) * ((dyadicGridLength
-        A.G I.1)⁻¹ * ∫ (y : ℝ) in Set.Icc (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G I.1 I.2
-        + dyadicGridLength A.G I.1), ‖augPhys X y‖) + (dyadicGridLength A.G I.1)⁻¹ * entryC κ' J
-        Aw (D.threeBeta G I xs (h - D.SP.Δ) l a) * (2 : ℝ) ^ (Aw + (4 : ℕ)) * ((2 : ℝ) * ((2 : ℝ)
-        ^ (Iw + (1 : ℕ)))⁻¹ ^ (Aw + (1 : ℕ))) * ((((1 : ℝ) + multTail (D.Ms (0 : Fin (4 : ℕ))
-        G).zc.dim δ'' D.S.Q0 Cm Kt) * ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) *
-        ∏ j ∈ Finset.univ.erase l, ((eLpNorm (fun (u : ↥(torusAnnihilator
-        (rationalIntegerIntersection (tinySpan (fun (i : Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ
-        i / (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 :
-        ℤ) * (↑D.S.K : ℤ))))))) =>
-                            (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j) (fun (x : ↥((D.Ms j
-                                G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) *
-                                (↑D.S.K : ℤ))))) =>
-                                D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md))
-                              (n j) (↑u : StandardTorus (D.Ms j G).zc.dim))
-                          (2 : ℝ≥0∞)
-                          (torusAnnihilatorHaar (rationalIntegerIntersection (tinySpan (fun (i :
-                              Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn
-                              (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) *
-                              (↑D.S.K : ℤ))))))).toReal +
-                      cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt *
-                        ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j
-                          G).Md)‖)) *
-                √(dyadicGridLength A.G I.1 *
-                    ∫ (y : ℝ) in dyadicGridLeft A.G I.1 I.2..dyadicGridLeft A.G I.1 I.2 +
-                      dyadicGridLength A.G I.1, ‖augPhys X y‖ ^ (2 : ℕ))) +
-          multNorm (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm * (cutNorm (D.Ms (0 : Fin (4 :
-            ℕ)) G).zc.dim δ * ∏ j ∈ Finset.univ.erase l, cutNorm (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim
-            δ * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖) *
-            (((dyadicGridLength A.G I.1)⁻¹ * ∫ (y : ℝ) in Set.Ico (dyadicGridLeft A.G I.1 I.2)
-            (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖augPhys X y‖) * (nearB κ'
-            (D.SP.Tt⁻¹ / ModeSchedule.Lh (h - D.SP.Δ)) + (12 : ℝ) * (kerC κ' J * ((4 : ℝ) /
-            (D.SP.Tt / ModeSchedule.Lh (h - D.SP.Δ) - D.U0)) ^ (J - (2 : ℕ))))) +
-        ∑ i ∈ Finset.range (Iw + (1 : ℕ)), (dyadicGridLength A.G I.1)⁻¹ * entryC κ' J Aw
-          (D.threeBeta G I xs (h - D.SP.Δ) l a) * (2 : ℝ) ^ (Aw + (4 : ℕ)) * ((2 : ℝ) ^ i)⁻¹ ^ (Aw
-          + (1 : ℕ)) * (((1 : ℝ) + multTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm Kt) *
-          ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) * ∏ j ∈ Finset.univ.erase l,
-          ((eLpNorm (fun (u : ↥(torusAnnihilator (rationalIntegerIntersection (tinySpan (fun (i :
-          Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ /
-          dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) * (↑D.S.K : ℤ))))))) =>
-                          (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j) (fun (x :
-                                  ↥((D.Ms j G).alive
-                                      (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) *
-                                        (↑D.S.K : ℤ))))) =>
-                              D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md))
-                            (n j) (↑u : StandardTorus (D.Ms j G).zc.dim))
-                        (2 : ℝ≥0∞)
-                        (torusAnnihilatorHaar (rationalIntegerIntersection
-                            (tinySpan (fun (i : Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i /
-                              (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ /
-                                dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) * (↑D.S.K :
-                                  ℤ))))))).toReal +
-                    cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt *
-                      ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j
-                        G).Md)‖)) *
-            √(∫ (ρ' : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℝ),
-                sideWinE (D.Ms (0 : Fin (4 : ℕ)) G).zc l (augPhys X) (dyadicGridLeft A.G I.1 I.2)
-                  (dyadicGridLength A.G I.1) (D.threeWin G I xs (h - D.SP.Δ) l a ((2 : ℝ) ^ i))
-                  ρ' ∂offsetMeasure (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim))
+          l X)‖ ≤ threeCoreTestBound D I G δ δ'' Cm Kt J h l Fsel n a xs X Aw Iw
 
 
 open scoped Classical in
@@ -388,67 +380,7 @@ private def ThreeCoreTestStage1Statement : Prop := ∀ (κ' : LocalKernelClass) 
           (fun (j : Fin (4 : ℕ)) =>
             D.compSub j G I (Finset.map { toFun := Subtype.val, inj' := Subtype.val_injective }
               (Fsel j)))
-          l X)‖ ≤
-    (2 : ℝ) * ((2 : ℝ) * localKernelSupBound κ' * (((4 : ℝ) * (D.S.Dstar ^ (150 : ℕ))⁻¹ +
-        (gaugeErr (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ δ'' + (4 : ℝ) * ((1 : ℝ) + cutTail (D.Ms (0
-        : Fin (4 : ℕ)) G).zc.dim δ Kt) ^ (3 : ℕ) * cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt
-        + ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) ^ (4 : ℕ) * multTail (D.Ms (0
-        : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm Kt)) * ∏ j ∈ Finset.univ.erase l, ∑ x ∈ Fsel j,
-        ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖) * ((dyadicGridLength
-        A.G I.1)⁻¹ * ∫ (y : ℝ) in Set.Icc (dyadicGridLeft A.G I.1 I.2) (dyadicGridLeft A.G I.1 I.2
-        + dyadicGridLength A.G I.1), ‖augPhys X y‖) + (dyadicGridLength A.G I.1)⁻¹ * entryC κ' J
-        Aw (D.threeBeta G I xs (h - D.SP.Δ) l a) * (2 : ℝ) ^ (Aw + (4 : ℕ)) * ((2 : ℝ) * ((2 : ℝ)
-        ^ (Iw + (1 : ℕ)))⁻¹ ^ (Aw + (1 : ℕ))) * ((((1 : ℝ) + multTail (D.Ms (0 : Fin (4 : ℕ))
-        G).zc.dim δ'' D.S.Q0 Cm Kt) * ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) *
-        ∏ j ∈ Finset.univ.erase l, ((eLpNorm (fun (u : ↥(torusAnnihilator
-        (rationalIntegerIntersection (tinySpan (fun (i : Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ
-        i / (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 :
-        ℤ) * (↑D.S.K : ℤ))))))) =>
-                            (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j) (fun (x : ↥((D.Ms j
-                                G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) *
-                                (↑D.S.K : ℤ))))) =>
-                                D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md))
-                              (n j) (↑u : StandardTorus (D.Ms j G).zc.dim))
-                          (2 : ℝ≥0∞)
-                          (torusAnnihilatorHaar (rationalIntegerIntersection (tinySpan (fun (i :
-                              Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn
-                              (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) *
-                              (↑D.S.K : ℤ))))))).toReal +
-                      cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt * ∑ x ∈ Fsel j, ‖D.c j G
-                        (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖)) *
-                √(dyadicGridLength A.G I.1 *
-                    ∫ (y : ℝ) in dyadicGridLeft A.G I.1 I.2..dyadicGridLeft A.G I.1 I.2 +
-                      dyadicGridLength A.G I.1, ‖augPhys X y‖ ^ (2 : ℕ))) +
-          multNorm (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm * (cutNorm (D.Ms (0 : Fin (4 :
-            ℕ)) G).zc.dim δ * ∏ j ∈ Finset.univ.erase l, cutNorm (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim
-            δ * ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖) *
-            (((dyadicGridLength A.G I.1)⁻¹ * ∫ (y : ℝ) in Set.Ico (dyadicGridLeft A.G I.1 I.2)
-            (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖augPhys X y‖) * (nearB κ'
-            (D.SP.Tt⁻¹ / ModeSchedule.Lh (h - D.SP.Δ)) + (12 : ℝ) * (kerC κ' J * ((4 : ℝ) /
-            (D.SP.Tt / ModeSchedule.Lh (h - D.SP.Δ) - D.U0)) ^ (J - (2 : ℕ))))) +
-        ∑ i ∈ Finset.range (Iw + (1 : ℕ)), (dyadicGridLength A.G I.1)⁻¹ * entryC κ' J Aw
-          (D.threeBeta G I xs (h - D.SP.Δ) l a) * (2 : ℝ) ^ (Aw + (4 : ℕ)) * ((2 : ℝ) ^ i)⁻¹ ^ (Aw
-          + (1 : ℕ)) * (((1 : ℝ) + multTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ'' D.S.Q0 Cm Kt) *
-          ((1 : ℝ) + cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt) * ∏ j ∈ Finset.univ.erase l,
-          ((eLpNorm (fun (u : ↥(torusAnnihilator (rationalIntegerIntersection (tinySpan (fun (i :
-          Fin (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn (D.SP.Tt⁻¹ /
-          dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) * (↑D.S.K : ℤ))))))) =>
-                          (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j) (fun (x : ↥((D.Ms j
-                              G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - (4 : ℤ) *
-                              (↑D.S.K : ℤ))))) =>
-                              D.c j G (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md))
-                            (n j) (↑u : StandardTorus (D.Ms j G).zc.dim))
-                        (2 : ℝ≥0∞)
-                        (torusAnnihilatorHaar (rationalIntegerIntersection (tinySpan (fun (i : Fin
-                            (D.Ms j G).zc.dim) => (D.Ms j G).zc.θ i / (↑D.S.Q0 : ℝ)) D.SP.Hn
-                            (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - (2 : ℤ) *
-                            (↑D.S.K : ℤ))))))).toReal +
-                    cutTail (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim δ Kt * ∑ x ∈ Fsel j, ‖D.c j G
-                      (A.blkStart D.S.K I.1) (D.preAt I) (↑x : (D.Ms j G).Md)‖)) *
-            √(∫ (ρ' : Fin (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim → ℝ),
-                sideWinE (D.Ms (0 : Fin (4 : ℕ)) G).zc l (augPhys X) (dyadicGridLeft A.G I.1 I.2)
-                  (dyadicGridLength A.G I.1) (D.threeWin G I xs (h - D.SP.Δ) l a ((2 : ℝ) ^ i))
-                  ρ' ∂offsetMeasure (D.Ms (0 : Fin (4 : ℕ)) G).zc.dim))
+          l X)‖ ≤ threeCoreTestBound D I G δ δ'' Cm Kt J h l Fsel n a xs X Aw Iw
 
 
 
@@ -457,6 +389,7 @@ private theorem three_core_test_conclusion_9 : ThreeCoreTestConclusion9Statement
   classical
   intro κ' c₀ A bf fp D hQ I hI G δ hδ hδc Cm hCm0 δ'' hδ'' Kt J h l Fsel n a xs X Aw Iw hr hw hDp
     hξ ρ' n' f hind hnorm ρc hρcj nn hnnj fv hfvl hfvj cα hcα hFj hXm hL2X cc0 hccT N hNb key
+  unfold threeCoreTestBound
   have hΛc := @three_core_form κ' c₀ A bf fp D I hI G l Fsel X f fv hind hfvl hfvj
   obtain ⟨_, hPS, hPN⟩ := @three_core_coefficient_products κ' c₀ A bf fp D I G l Fsel xs cα hcα δ
   -- the truncated core torus sizes
@@ -473,13 +406,13 @@ private theorem three_core_test_conclusion_9 : ThreeCoreTestConclusion9Statement
           (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
             (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
         (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j)
-          (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) u.1) 2
+          (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) u.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection
           (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
             (D.SP.Tt⁻¹ / dyadicGridLength A.G
               (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal +
         cutTail (D.Ms 0 G).zc.dim δ Kt *
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖ := fun j hj' => by
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖ := fun j hj' => by
     have hj := Finset.ne_of_mem_erase hj'
     have e : (fun u : torusAnnihilator (rationalIntegerIntersection
         (tinySpan (fun i => (D.Ms 0 G).zc.θ i / D.S.Q0) D.SP.Hn
@@ -489,9 +422,9 @@ private theorem three_core_test_conclusion_9 : ThreeCoreTestConclusion9Statement
             (Real.fourierChar (∑ i, (v i : ℝ) * ((D.Ms 0 G).zc.θ i * xs)) : ℂ)) j u) =
         fun u => ∑ p ∈ frequencyBox (D.Ms 0 G).zc.dim (2 ^ (Kt + 1)) ×ˢ Fsel j,
           (cc0 j p.1 * (Real.fourierChar (∑ i, (p.1 i : ℝ) * ((D.Ms 0 G).zc.θ i * xs)) : ℂ) *
-            (D.c j G (A.blkStart D.S.K I.1) (D.preAt I) p.2.1 *
-              (Real.fourierChar ((D.Ms j G).phase p.2.1 xs) : ℂ))) *
-          torusCharacter (((D.S.Q0 * 6 ^ (h - D.SP.Δ) : ℕ) : ℤ) • p.1 + n' j hj p.2) u.1 := by
+            (D.c j G (A.blkStart D.S.K I.1) (D.preAt I) p.2.val *
+              (Real.fourierChar ((D.Ms j G).phase p.2.val xs) : ℂ))) *
+          torusCharacter (((D.S.Q0 * 6 ^ (h - D.SP.Δ) : ℕ) : ℤ) • p.1 + n' j hj p.2) u.val := by
       funext u
       unfold coreG
       rw [hFj j hj, Finset.sum_product, Finset.sum_product]
@@ -520,13 +453,13 @@ private theorem three_core_test_conclusion_9 : ThreeCoreTestConclusion9Statement
             (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
               (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
           (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) u.1) 2
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) u.val) 2
           (torusAnnihilatorHaar (rationalIntegerIntersection
             (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
               (D.SP.Tt⁻¹ / dyadicGridLength A.G
                 (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal +
           cutTail (D.Ms 0 G).zc.dim δ Kt *
-            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) :=
+            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) :=
     mul_nonneg h1τ (Finset.prod_nonneg fun j _ => add_nonneg ENNReal.toReal_nonneg
       (mul_nonneg hτc (Finset.sum_nonneg fun _ _ => norm_nonneg _)))
   have heC := entryC_nonneg hr hw J Aw (D.threeBeta G I xs (h - D.SP.Δ) l a)
@@ -653,14 +586,14 @@ theorem three_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA 
     (a : Fin 4 → ℝ)
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
     (hform : ∀ j, j ≠ l → ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
+      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
         (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
           (Real.fourierChar (a j * (y - xs)) : ℂ) *
           (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j)
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j)
             (fun i => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ *
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖)
     (hne : (D.threeRefSet G I xs (h - D.SP.Δ) l a).Nonempty)
     (X : ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
     (Aw Iw : ℕ) (hAw : 1 ≤ Aw) :
@@ -672,7 +605,7 @@ theorem three_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA 
             (1 + cutTail (D.Ms 0 G).zc.dim δ Kt) ^ 4 *
               multTail (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm Kt)) *
         ∏ j ∈ Finset.univ.erase l,
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖) *
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖) *
         ((dyadicGridLength A.G I.1)⁻¹ * ∫ y in Set.Icc (dyadicGridLeft A.G I.1 I.2)
           (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖augPhys X y‖) +
       (dyadicGridLength A.G I.1)⁻¹ * entryC κ' J Aw (D.threeBeta G I xs (h - D.SP.Δ) l a) *
@@ -683,18 +616,18 @@ theorem three_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA 
                 (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
                   (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
               (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j)
-                (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) u.1) 2
+                (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) u.val) 2
               (torusAnnihilatorHaar (rationalIntegerIntersection
                 (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
                   (D.SP.Tt⁻¹ / dyadicGridLength A.G
                     (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal +
               cutTail (D.Ms 0 G).zc.dim δ Kt *
-                ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)) *
+                ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖)) *
           Real.sqrt (dyadicGridLength A.G I.1 * ∫ y in (dyadicGridLeft A.G I.1 I.2)..
             dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1, ‖augPhys X y‖ ^ 2)) +
       (multNorm (D.Ms 0 G).zc.dim δ'' D.S.Q0 Cm * (cutNorm (D.Ms 0 G).zc.dim δ *
           ∏ j ∈ Finset.univ.erase l, (cutNorm (D.Ms 0 G).zc.dim δ *
-            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖))) *
+            ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖))) *
         ((dyadicGridLength A.G I.1)⁻¹ * (∫ y in Set.Ico (dyadicGridLeft A.G I.1 I.2)
           (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1), ‖augPhys X y‖) *
           (nearB κ' (D.SP.Tt⁻¹ / ModeSchedule.Lh (h - D.SP.Δ)) + 12 * (kerC κ' J *
@@ -707,13 +640,13 @@ theorem three_core_test {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj CA 
                 (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
                   (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
               (D.Ms j G).torusGT D.S (h - D.SP.Δ) xs (Fsel j)
-                (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) u.1) 2
+                (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) u.val) 2
               (torusAnnihilatorHaar (rationalIntegerIntersection
                 (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
                   (D.SP.Tt⁻¹ / dyadicGridLength A.G
                     (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal +
               cutTail (D.Ms 0 G).zc.dim δ Kt *
-                ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖))) *
+                ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖))) *
         Real.sqrt (∫ ρ', sideWinE (D.Ms 0 G).zc l (augPhys X) (dyadicGridLeft A.G I.1 I.2)
           (dyadicGridLength A.G I.1) (D.threeWin G I xs (h - D.SP.Δ) l a (2 ^ i)) ρ'
           ∂offsetMeasure (D.Ms 0 G).zc.dim)) := by
@@ -965,7 +898,7 @@ theorem torusGT_eLpNorm_le_sum (hδ : 0 < Ms.δc) {U : ℤ × ℤ} (h : ℕ) (xs
     (F : Finset (Ms.alive U)) (α : Ms.alive U → ℂ) (n : Ms.alive U → Fin Ms.zc.dim → ℤ)
     (V : Submodule ℚ (Fin Ms.zc.dim → ℚ)) :
     (eLpNorm (fun x : torusAnnihilator (rationalIntegerIntersection V) =>
-        Ms.torusGT S h xs F α n x.1) 2
+        Ms.torusGT S h xs F α n x.val) 2
         (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal ≤ ∑ x ∈ F, ‖α x‖ := by
   have hb : ∀ x, ‖Ms.torusGT S h xs F α n x‖ ≤ ∑ m ∈ F, ‖α m‖ := by
     intro x
@@ -975,9 +908,9 @@ theorem torusGT_eLpNorm_le_sum (hδ : 0 < Ms.δc) {U : ℤ × ℤ} (h : ℕ) (xs
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun m _ => ?_)
     rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, mul_one, mul_one]
   have h1 := eLpNorm_two_toReal_le_add (μ := torusAnnihilatorHaar (rationalIntegerIntersection V))
-    ((Ms.measurable_torusGT S hδ h xs F α n).comp measurable_subtype_coe).aestronglyMeasurable
+    ((Ms.measurable_torusGT S hδ h xs F α n).comp measurable_subtypeVal).aestronglyMeasurable
     (aestronglyMeasurable_const (b := (0 : ℂ))) (B := 0) (fun _ => by simp)
-    (Finset.sum_nonneg fun _ _ => norm_nonneg _) (fun x => by simpa using hb x.1)
+    (Finset.sum_nonneg fun _ _ => norm_nonneg _) (fun x => by simpa using hb x.val)
   have e0 : (eLpNorm (fun _ : torusAnnihilator (rationalIntegerIntersection V) => (0 : ℂ)) 2
       (torusAnnihilatorHaar (rationalIntegerIntersection V))).toReal = 0 := by simp
   rw [e0, zero_add] at h1
@@ -1046,7 +979,7 @@ noncomputable def coreSize (G : bf.Grp) (I : ℤ × ℤ) (xs : ℝ) (h' : ℕ) (
       (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
         (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))) =>
     (D.Ms j G).torusGT D.S h' xs F
-      (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) n u.1) 2
+      (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) n u.val) 2
     (torusAnnihilatorHaar (rationalIntegerIntersection
       (tinySpan (fun i => (D.Ms j G).zc.θ i / D.S.Q0) D.SP.Hn
         (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K)))))).toReal
@@ -1055,7 +988,7 @@ noncomputable def coreSize (G : bf.Grp) (I : ℤ × ℤ) (xs : ℝ) (h' : ℕ) (
 noncomputable def coefSum (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4)
     (F : Finset ((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))) :
     ℝ :=
-  ∑ x ∈ F, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖
+  ∑ x ∈ F, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖
 
 theorem coefSum_nonneg (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4)
     (F : Finset ((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))) :
@@ -1135,11 +1068,11 @@ theorem four_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
     (a : ∀ j, (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))
     (xs : ℝ)
     (hform : ∀ j, ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
+      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
         (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
-          (Real.fourierChar ((D.Ms j G).slope (a j).1 xs * (y - xs)) : ℂ) *
+          (Real.fourierChar ((D.Ms j G).slope (a j).val xs * (y - xs)) : ℂ) *
           (D.Ms j G).torusG D.S h' xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j)
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j)
             (fun i => (D.Ms j G).torusξ D.S h' i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ * D.coefSum G I j (Fsel j))
     (hnoref : D.fourRefSet G I xs h' a = ∅) :
@@ -1162,10 +1095,10 @@ theorem four_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
   -- the roles in the chart of role `0`
   have hrole := fun j => (D.Ms j G).role_four_input D.S (D.Ms 0 G).zc (hz j)
     ((hδc j).symm ▸ hδ) hQ0 h' xs (Fsel j)
-    (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j) Kt D.SP.Hn
+    (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j) Kt D.SP.Hn
     (D.SP.Tt⁻¹ / dyadicGridLength A.G (A.blkStart D.S.K I.1 - 2 * D.S.K))
     (a₀ := dyadicGridLeft A.G I.1 I.2) (r := dyadicGridLength A.G I.1) hη
-    ((D.Ms j G).slope (a j).1 xs) (hform j)
+    ((D.Ms j G).slope (a j).val xs) (hform j)
   choose ρ' n' f hρ'e hn'e hfm hfa hfb hind hnorm using hrole
   have hρ'' : ∀ j i, ρ' j i ∈ Set.Icc (0 : ℝ) 1 := fun j i => by
     obtain ⟨k, hk⟩ := hρ'e j i; rw [hk]; exact hρ j k
@@ -1177,13 +1110,13 @@ theorem four_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
       (dyadicGridLeft A.G I.1 I.2 + dyadicGridLength A.G I.1),
       ‖f j y - ((centerCut (D.Ms 0 G).zc δ (ρ' j) y : ℂ) *
         (Real.fourierChar (((slotCoeff j : ℤ) : ℝ) * centerPhase (D.Ms 0 G).zc (ρ' j) y) : ℂ)) *
-          ((Real.fourierChar ((D.Ms j G).slope (a j).1 xs * (y - xs)) : ℂ) *
-            ∑ k ∈ Fsel j, (D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-              (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)) *
+          ((Real.fourierChar ((D.Ms j G).slope (a j).val xs * (y - xs)) : ℂ) *
+            ∑ k ∈ Fsel j, (D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+              (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)) *
               torusCharacter (n' j k) (torusMk fun i => (D.Ms 0 G).zc.θ i /
                 (D.S.Q0 * (6 ^ h' : ℕ)) * (y - xs)))‖ ≤
-        (D.S.Dstar ^ 150)⁻¹ * ∑ k ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-          (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)‖ := fun j y hy => by
+        (D.S.Dstar ^ 150)⁻¹ * ∑ k ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+          (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)‖ := fun j y hy => by
     have h1 := hfa j y hy
     rw [hδc j, hcl j] at h1
     exact h1
@@ -1202,9 +1135,9 @@ theorem four_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
   have hnoref' : ∀ x ∈ frequencyBox ((D.Ms 0 G).zc.dim + (D.Ms 0 G).zc.dim) (2 ^ (Kt + 1)) ×ˢ
       Fintype.piFinset (fun j => frequencyBox (D.Ms 0 G).zc.dim (2 ^ (Kt + 1)) ×ˢ Fsel j),
       D.U0 ≤ fourNu (dyadicGridLength A.G I.1)
-        (∑ j, (D.Ms j G).slope (a j).1 xs + ∑ i, (expP1 (6 ^ h') (D.S.Q0 * 6 ^ h') n' x i : ℝ) *
+        (∑ j, (D.Ms j G).slope (a j).val xs + ∑ i, (expP1 (6 ^ h') (D.S.Q0 * 6 ^ h') n' x i : ℝ) *
           ((D.Ms 0 G).zc.θ i / (D.S.Q0 * (6 ^ h' : ℕ))))
-        (∑ j : Fin 4, ((j : ℕ) : ℝ) * (D.Ms j G).slope (a j).1 xs +
+        (∑ j : Fin 4, ((j : ℕ) : ℝ) * (D.Ms j G).slope (a j).val xs +
           ∑ i, (expP2 (6 ^ h') (D.S.Q0 * 6 ^ h') n' x i : ℝ) *
             ((D.Ms 0 G).zc.θ i / (D.S.Q0 * (6 ^ h' : ℕ)))) := by
     intro x hx
@@ -1218,7 +1151,7 @@ theorem four_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
         fun i => (hb i).1, (D.mem_fullBox hDp.le).mpr fun i => ?_⟩, ?_, ?_⟩
       · have := (hb i).2
         simpa using this
-      · have h1 : dyadicGridLength A.G I.1 * |∑ j, (D.Ms j G).slope (a j).1 xs +
+      · have h1 : dyadicGridLength A.G I.1 * |∑ j, (D.Ms j G).slope (a j).val xs +
             ∑ i, (expP1 (6 ^ h') (D.S.Q0 * 6 ^ h') n' x i : ℝ) *
               ((D.Ms 0 G).zc.θ i / (D.S.Q0 * (6 ^ h' : ℕ)))| < D.U0 :=
           lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) hlt
@@ -1226,7 +1159,7 @@ theorem four_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
         simp_rw [hξ]
         exact h1.le
       · have h1 : dyadicGridLength A.G I.1 * |∑ j : Fin 4, ((j : ℕ) : ℝ) *
-            (D.Ms j G).slope (a j).1 xs + ∑ i, (expP2 (6 ^ h') (D.S.Q0 * 6 ^ h') n' x i : ℝ) *
+            (D.Ms j G).slope (a j).val xs + ∑ i, (expP2 (6 ^ h') (D.S.Q0 * 6 ^ h') n' x i : ℝ) *
               ((D.Ms 0 G).zc.θ i / (D.S.Q0 * (6 ^ h' : ℕ)))| < D.U0 :=
           lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) hlt
         unfold fourT
@@ -1236,22 +1169,22 @@ theorem four_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
     exact Finset.notMem_empty _ hmem
   have key := four_core_noref_of hr hw (D.Ms 0 G).zc hδ hδ'' ρ' hρ'' hQ0 hQC hCm
     (L := 6 ^ h') (pow_pos (by norm_num) _) Kt (xs := xs)
-    (fun j => (D.Ms j G).slope (a j).1 xs) Fsel
-    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-      (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)) n' f hfi hη hfa' hfb cc0 hcc0 hccT
+    (fun j => (D.Ms j G).slope (a j).val xs) Fsel
+    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+      (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)) n' f hfi hη hfa' hfb cc0 hcc0 hccT
     cm0 hcm0 hcmT hU0 hnoref'
   rw [D.Λc_selected_eq hI G Fsel f hind]
   have hnα : ∀ j (k : (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))),
-      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-        (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ)‖ =
-      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1‖ := fun j k => by
+      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+        (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ)‖ =
+      ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val‖ := fun j k => by
     rw [norm_mul, Circle.norm_coe, mul_one]
   have hsum := expansion_coeff_sum (2 ^ (Kt + 1)) Fsel
     (fun v => cm0 v * (Real.fourierChar (∑ a, (v (Fin.castAdd (D.Ms 0 G).zc.dim a) : ℝ) *
       ((D.Ms 0 G).zc.θ a * xs / D.S.Q0)) : ℂ))
     (fun j v => cc0 j v * (Real.fourierChar (∑ i, (v i : ℝ) * ((D.Ms 0 G).zc.θ i * xs)) : ℂ))
-    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.1 *
-      (Real.fourierChar ((D.Ms j G).phase k.1 xs) : ℂ))
+    (fun j k => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) k.val *
+      (Real.fourierChar ((D.Ms j G).phase k.val xs) : ℂ))
   simp only [hnα] at key hsum
   have hC1 : 0 ≤ fourKC κ' 1 := kerC_nonneg' κ' 1
   refine key.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left ((le_of_eq hsum).trans ?_)
@@ -1487,11 +1420,11 @@ theorem four_core_tuple_bound {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid 
     (a : ∀ j, (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
     (hform : ∀ j, ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
+      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
         (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
-          (Real.fourierChar ((D.Ms j G).slope (a j).1 xs * (y - xs)) : ℂ) *
+          (Real.fourierChar ((D.Ms j G).slope (a j).val xs * (y - xs)) : ℂ) *
           (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j)
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j)
             (fun i => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ * D.coefSum G I j (Fsel j)) :
     ‖fp.Λc I (fun j => D.compSub j G I ((Fsel j).map ⟨Subtype.val, Subtype.val_injective⟩))‖ ≤
@@ -1972,7 +1905,7 @@ theorem eLpNorm_charSum_le {d : ℕ} (V : Submodule ℚ (Fin d → ℚ)) {ι : T
   have hg : Continuous fun u : torusAnnihilator (rationalIntegerIntersection V) =>
       ∑ k ∈ F, c k * torusCharacter (n k) u :=
     continuous_finsetSum _ fun k _ => continuous_const.mul
-      ((continuous_torusCharacter _).comp continuous_subtype_val)
+      ((continuous_torusCharacter _).comp continuous_subtypeVal)
   have h1 := eLpNorm_two_toReal_le_add
     (μ := torusAnnihilatorHaar (rationalIntegerIntersection V)) hg.aestronglyMeasurable
     (aestronglyMeasurable_const (b := (0 : ℂ))) (B := 0)

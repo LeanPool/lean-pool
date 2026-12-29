@@ -392,6 +392,13 @@ namespace TrilinearHT.Auto
 open MeasureTheory Metric
 open scoped FourierTransform ComplexConjugate ENNReal
 
+/-- The one-column compression constant of lem:compression is nonnegative. -/
+theorem compressionOneConst_nonneg {V : Type*} [Fintype V] (D : ColumnTreeData V) :
+    0 ≤ compressionOneConst D := by
+  unfold compressionOneConst
+  exact pow_nonneg (mul_nonneg (by positivity)
+    (Real.log_nonneg (by linarith [D.two_le_budget]))) _
+
 /-- Blueprint prop:base, proof lines 1626-1632, for one low pair: apply the predictor
 approximation on both sides of the delayed replacement of the input in slot `a` (with the
 high system rooted at the pair's joint birth cell `J'`), and lem:delay to each predictor.
@@ -428,10 +435,7 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
   have hEb : 0 ≤ Eb := Real.sqrt_nonneg _
   have hsub : ∀ I ∈ S', dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 :=
     fun I hI => ((PathColumnSystem.below_mem_iff hJ' I).mp (hS' I hI)).2
-  have hcc : 0 ≤ compressionOneConst (P.rooted J') := by
-    unfold compressionOneConst
-    exact pow_nonneg (mul_nonneg (by positivity)
-      (Real.log_nonneg (by linarith [(P.rooted J').two_le_budget]))) _
+  have hcc : 0 ≤ compressionOneConst (P.rooted J') := compressionOneConst_nonneg _
   set Kd := 2 * (compressionOneConst (P.rooted J') + K₀) + 1 with hKd
   have hK₀0 : (0 : ℝ) ≤ K₀ := Nat.cast_nonneg _
   have hKd0 : 0 ≤ Kd := by rw [hKd]; positivity
@@ -535,15 +539,13 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
       _ ≤ ‖T₁ I‖ + ‖T₂ I‖ + ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖ := by
           rw [one_mul]
           refine (norm_add_le _ _).trans (add_le_add (norm_sub_le _ _) ?_)
-          refine (norm_sum_le _ _).trans (le_of_eq ?_)
-          simp only [norm_mul]
+          exact (norm_sum_le _ _).trans (le_of_eq (by simp only [norm_mul]))
   -- the separated sums
   have hsep : ∑ I ∈ S', dyadicGridLength G I.1 * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd
       ℓ I‖ ≤ Dl ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 *
       Ea * Kb * Eb) := by
     have hX : 0 ≤ delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 *
-        Ea * Kb * Eb := by
-      have := delayConst_nonneg κ; positivity
+        Ea * Kb * Eb := by have := delayConst_nonneg κ; positivity
     calc ∑ I ∈ S', dyadicGridLength G I.1 * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖
         = ∑ ℓ ∈ L, ∑ I ∈ S', dyadicGridLength G I.1 *
             (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) := by
@@ -557,9 +559,10 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
               dyadicGridLength G I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) = 0 :=
             Finset.sum_eq_zero fun I hI => by rw [not_not.mp (Finset.mem_filter.mp hI).2]; simp
           rw [h0, add_zero]
-          calc ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0), dyadicGridLength G
-              I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) ≤ ∑ I ∈ S'.filter (fun I =>
-              coef ℓ (dyadicGridLength G I.1) ≠ 0), Dl * (dyadicGridLength G I.1 * ‖sd ℓ I‖) := by
+          calc ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0),
+                dyadicGridLength G I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖)
+              ≤ ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0),
+                Dl * (dyadicGridLength G I.1 * ‖sd ℓ I‖) := by
                 refine Finset.sum_le_sum fun I _ => ?_
                 have hle : ‖coef ℓ (dyadicGridLength G I.1)‖ ≤ Dl :=
                   (Finset.single_le_sum (f := fun ℓ => ‖coef ℓ (dyadicGridLength G I.1)‖)
@@ -768,7 +771,8 @@ theorem localProgressionForm_slots4_expand {κ : LocalKernelClass} {a₀ r : ℝ
     refine ⟨Finset.measurable_sum _ fun l _ => measurable_const.mul (hψ l).1, ?_⟩
     have hm : MemLp (fun y => ∑ l, d l * ψ l y) 2 (normalizedIntervalMeasure a₀ r) :=
       memLp_finsetSum _ fun l _ => (MemLp.const_mul (show MemLp (ψ l) 2
-        (normalizedIntervalMeasure a₀ r) from (hψ l).2.lt_top) (d l))
+        (normalizedIntervalMeasure a₀ r) from
+          (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hψ l).2.lt_top) (d l))
     exact hm.eLpNorm_ne_top
   have hslots : ∀ (u v : ℝ → ℂ), FinL2 a₀ r u → FinL2 a₀ r v →
       ∀ l, FinL2 a₀ r (slots4 a i k za u v zb l) := by

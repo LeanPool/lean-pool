@@ -407,7 +407,7 @@ noncomputable def pieceTree (Q : ℤ × ℤ) (C : Finset (ℤ × ℤ))
     rw [Function.onFun, Set.disjoint_iff_inter_eq_empty]
     by_contra hmeet
     have hm : (dyadicGridCell G L.1 L.2 ∩ dyadicGridCell G L'.1 L'.2).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr hmeet
+      Set.ne_empty_iff_nonempty.mp hmeet
     obtain ⟨hLI, d, hd, hLd⟩ := mem_pieceLeaves.mp hL
     obtain ⟨hLI', d', hd', hLd'⟩ := mem_pieceLeaves.mp hL'
     have hdQ := pieceInternal_sub hC hd
@@ -572,7 +572,7 @@ theorem sparseStops_length_le (Q : ℤ × ℤ) :
   rw [dyadicGridCell_volume] at h1
   calc (volume (⋃ c ∈ maximalDyadicCells G S, dyadicGridCell G c.1 c.2)).toReal
       ≤ (ENNReal.ofReal (dyadicGridLength G Q.1) / 8).toReal :=
-        ENNReal.toReal_mono (by simp [ENNReal.div_eq_top]) h1
+        ENNReal.toReal_mono (by simp [ENNReal.div_eq_top_iff]) h1
     _ = dyadicGridLength G Q.1 / 8 := by
         rw [ENNReal.toReal_div, ENNReal.toReal_ofReal hQ.le]; norm_num
 
@@ -969,7 +969,7 @@ omit [DecidableEq ι] [DecidableEq κ] [DecidableEq ν] in
 theorem avg_three_families {M : Type*} [AddCommGroup M] [Module ℂ M] (s : Finset ι)
     (t : Finset κ) (u : Finset ν) (g : Finset ι → Finset κ → Finset ν → M) :
     ((Fintype.card (SignPattern s × SignPattern t × SignPattern u) : ℂ))⁻¹ •
-      ∑ ω : SignPattern s × SignPattern t × SignPattern u, g ω.1.1 ω.2.1.1 ω.2.2.1 =
+      ∑ ω : SignPattern s × SignPattern t × SignPattern u, g ω.1.val ω.2.1.val ω.2.2.val =
     ((2 : ℂ) ^ s.card)⁻¹ • ∑ v₁ ∈ s.powerset, (((2 : ℂ) ^ t.card)⁻¹ •
       ∑ v₂ ∈ t.powerset, (((2 : ℂ) ^ u.card)⁻¹ • ∑ v₃ ∈ u.powerset, g v₁ v₂ v₃)) := by
   rw [Fintype.card_prod, Fintype.card_prod, card_signPattern, card_signPattern, card_signPattern,
@@ -1026,7 +1026,7 @@ omit [DecidableEq ι] [DecidableEq κ] [DecidableEq ν] in
 theorem avg_three_families_real (s : Finset ι) (t : Finset κ) (u : Finset ν)
     (g : Finset ι → Finset κ → Finset ν → ℝ) :
     ((Fintype.card (SignPattern s × SignPattern t × SignPattern u) : ℝ))⁻¹ *
-      ∑ ω : SignPattern s × SignPattern t × SignPattern u, g ω.1.1 ω.2.1.1 ω.2.2.1 =
+      ∑ ω : SignPattern s × SignPattern t × SignPattern u, g ω.1.val ω.2.1.val ω.2.2.val =
     ((2 : ℝ) ^ s.card)⁻¹ * ∑ v₁ ∈ s.powerset, (((2 : ℝ) ^ t.card)⁻¹ *
       ∑ v₂ ∈ t.powerset, (((2 : ℝ) ^ u.card)⁻¹ * ∑ v₃ ∈ u.powerset, g v₁ v₂ v₃)) := by
   rw [Fintype.card_prod, Fintype.card_prod, card_signPattern, card_signPattern, card_signPattern,
@@ -1076,7 +1076,7 @@ omit [DecidableEq κ] in
 theorem moment_three_a (s : Finset ι) (t : Finset κ) (u : Finset ν) (x : ι → ν → ℂ) :
     ((Fintype.card (SignPattern s × SignPattern t × SignPattern u) : ℝ≥0∞)⁻¹ *
       ∑ ω : SignPattern s × SignPattern t × SignPattern u,
-        ‖∑ i ∈ s, ∑ p ∈ u, (patternSign ω.1.1 i : ℂ) * patternSign ω.2.2.1 p * x i p‖ₑ ^
+        ‖∑ i ∈ s, ∑ p ∈ u, (patternSign ω.1.val i : ℂ) * patternSign ω.2.2.val p * x i p‖ₑ ^
           (4 : ℝ)) ^ (1 / 4 : ℝ) ≤
       ENNReal.ofReal 16 * ENNReal.ofReal (Real.sqrt (∑ i ∈ s, ∑ p ∈ u, ‖x i p‖ ^ 2)) := by
   rw [enorm_avg_rpow, ← ENNReal.ofReal_mul (by norm_num)]
@@ -1137,7 +1137,8 @@ theorem update_fin_fin {μ : Measure ℝ} {f : Fin 4 → ℝ → ℂ} (hf : ∀ 
 theorem sum_eLpNorm_ne_top {μ : Measure ℝ} {α : Type*} (s : Finset α) (c : α → ℂ)
     (g : α → ℝ → ℂ) (hg : ∀ i, eLpNorm (g i) 2 μ ≠ ⊤) :
     eLpNorm (fun z => ∑ i ∈ s, c i * g i z) 2 μ ≠ ⊤ :=
-  (memLp_finsetSum s fun i _ => MemLp.const_mul (Ne.lt_top (hg i)) _).eLpNorm_ne_top
+  (memLp_finsetSum s fun i _ => MemLp.const_mul
+    ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (Ne.lt_top (hg i))) _).eLpNorm_ne_top
 
 omit [DecidableEq ι] [DecidableEq κ] [DecidableEq ν] in
 /-- Interchanging three outer sums with four inner sums. -/
@@ -1196,7 +1197,7 @@ theorem form_sign_avg3 {κ' : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w�
     have! hXbm : Measurable Xb := Finset.measurable_sum _ fun j _ => measurable_const.mul (hwm j)
     have! hXaf : eLpNorm Xa 2 μ ≠ ⊤ := by
       have : MemLp Xa 2 μ := memLp_finsetSum s fun i _ => memLp_finsetSum u fun p _ =>
-        MemLp.const_mul (Ne.lt_top (hxf i p)) _
+        MemLp.const_mul ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (Ne.lt_top (hxf i p))) _
       exact this.eLpNorm_ne_top
     have! hXbf : eLpNorm Xb 2 μ ≠ ⊤ := sum_eLpNorm_ne_top t _ w hwf
     -- slot `c`
@@ -1319,7 +1320,7 @@ omit [DecidableEq ι] [DecidableEq ν] in
 theorem moment_three_b (s : Finset ι) (t : Finset κ) (u : Finset ν) (w : κ → ℂ) :
     ((Fintype.card (SignPattern s × SignPattern t × SignPattern u) : ℝ≥0∞)⁻¹ *
       ∑ ω : SignPattern s × SignPattern t × SignPattern u,
-        ‖∑ j ∈ t, (patternSign ω.2.1.1 j : ℂ) * w j‖ₑ ^ (4 : ℝ)) ^ (1 / 4 : ℝ) ≤
+        ‖∑ j ∈ t, (patternSign ω.2.1.val j : ℂ) * w j‖ₑ ^ (4 : ℝ)) ^ (1 / 4 : ℝ) ≤
       ENNReal.ofReal 16 * ENNReal.ofReal (Real.sqrt (∑ j ∈ t, ‖w j‖ ^ 2)) := by
   rw [enorm_avg_rpow, ← ENNReal.ofReal_mul (by norm_num)]
   refine ENNReal.ofReal_le_ofReal (root4_le (by positivity) (by norm_num)
@@ -1349,7 +1350,7 @@ omit [DecidableEq ι] [DecidableEq κ] in
 theorem moment_three_c (s : Finset ι) (t : Finset κ) (u : Finset ν) (y : ν → ℂ) :
     ((Fintype.card (SignPattern s × SignPattern t × SignPattern u) : ℝ≥0∞)⁻¹ *
       ∑ ω : SignPattern s × SignPattern t × SignPattern u,
-        ‖∑ p ∈ u, (patternSign ω.2.2.1 p : ℂ) * y p‖ₑ ^ (4 : ℝ)) ^ (1 / 4 : ℝ) ≤
+        ‖∑ p ∈ u, (patternSign ω.2.2.val p : ℂ) * y p‖ₑ ^ (4 : ℝ)) ^ (1 / 4 : ℝ) ≤
       ENNReal.ofReal 16 * ENNReal.ofReal (Real.sqrt (∑ p ∈ u, ‖y p‖ ^ 2)) := by
   rw [enorm_avg_rpow, ← ENNReal.ofReal_mul (by norm_num)]
   refine ENNReal.ofReal_le_ofReal (root4_le (by positivity) (by norm_num)
@@ -1428,16 +1429,16 @@ theorem piece_band_bound (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : 
     else if j = b then Real.sqrt (∑ k ∈ t, ‖w k r‖ ^ 2)
     else if j = c then Real.sqrt (∑ p ∈ u, ‖y p r‖ ^ 2) else ‖f j r‖
   set! zσ : Fin 4 → Ω → ℝ → ℂ := fun j ω =>
-    randTuple3 a b c f s t u x w y ω.1.1 ω.2.1.1 ω.2.2.1 j
-  set! ε : ℤ × ℤ → Ω → ℂ := fun I ω => sg I * (patternSign ω.1.1 (sa I) : ℂ) *
-    patternSign ω.2.1.1 (sb I)
+    randTuple3 a b c f s t u x w y ω.1.val ω.2.1.val ω.2.2.val j
+  set! ε : ℤ × ℤ → Ω → ℂ := fun I ω => sg I * (patternSign ω.1.val (sa I) : ℂ) *
+    patternSign ω.2.1.val (sb I)
   -- the slot values of the randomized tuple
-  have! hza : ∀ ω r, zσ a ω r = ∑ i ∈ s, ∑ p ∈ u, (patternSign ω.1.1 i : ℂ) *
-      patternSign ω.2.2.1 p * x i p r := fun ω r => by
+  have! hza : ∀ ω r, zσ a ω r = ∑ i ∈ s, ∑ p ∈ u, (patternSign ω.1.val i : ℂ) *
+      patternSign ω.2.2.val p * x i p r := fun ω r => by
     simp [zσ, randTuple3, Function.update_of_ne hab, Function.update_of_ne hac]
-  have! hzb : ∀ ω r, zσ b ω r = ∑ k ∈ t, (patternSign ω.2.1.1 k : ℂ) * w k r := fun ω r => by
+  have! hzb : ∀ ω r, zσ b ω r = ∑ k ∈ t, (patternSign ω.2.1.val k : ℂ) * w k r := fun ω r => by
     simp [zσ, randTuple3, Function.update_of_ne hbc]
-  have! hzc : ∀ ω r, zσ c ω r = ∑ p ∈ u, (patternSign ω.2.2.1 p : ℂ) * y p r := fun ω r => by
+  have! hzc : ∀ ω r, zσ c ω r = ∑ p ∈ u, (patternSign ω.2.2.val p : ℂ) * y p r := fun ω r => by
     simp [zσ, randTuple3]
   have! hzo : ∀ j, j ≠ a → j ≠ b → j ≠ c → ∀ ω r, zσ j ω r = f j r := fun j h1 h2 h3 ω r => by
     simp [zσ, randTuple3, Function.update_of_ne h1, Function.update_of_ne h2,
@@ -1482,7 +1483,7 @@ theorem piece_band_bound (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : 
       simp only [z, hja, hjb, hjc, ↓reduceIte, eNorm_norm]
   have! hzσm : ∀ j ω, Measurable (zσ j ω) := by
     intro j ω
-    change Measurable (randTuple3 a b c f s t u x w y ω.1.1 ω.2.1.1 ω.2.2.1 j)
+    change Measurable (randTuple3 a b c f s t u x w y ω.1.val ω.2.1.val ω.2.2.val j)
     unfold randTuple3
     refine update_measurable_fin (update_measurable_fin (update_measurable_fin hf a ?_) b ?_)
       c ?_ j
@@ -1524,9 +1525,9 @@ theorem piece_band_bound (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : 
       exact le_mul_of_one_le_left (by simp) (by rw [ENNReal.one_le_ofReal]; norm_num)
   have! hε1 : ∀ I ω, ‖ε I ω‖ ≤ 1 := by
     intro I ω
-    have! h1 : ‖(patternSign ω.1.1 (sa I) : ℂ)‖ = 1 := by
+    have! h1 : ‖(patternSign ω.1.val (sa I) : ℂ)‖ = 1 := by
       unfold patternSign; split_ifs <;> simp
-    have! h2 : ‖(patternSign ω.2.1.1 (sb I) : ℂ)‖ = 1 := by
+    have! h2 : ‖(patternSign ω.2.1.val (sb I) : ℂ)‖ = 1 := by
       unfold patternSign; split_ifs <;> simp
     simp only [ε, norm_mul, h1, h2, mul_one]
     exact hsg I
@@ -1544,9 +1545,10 @@ theorem piece_band_bound (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : 
         (randTuple3 a b c f s t u x w y v₁ v₂ v₃)))
     simp only [smul_eq_mul] at e
     have! e' : ∀ ω : Ω, ε I ω * localProgressionForm (dyadicGridLength G I.1) (kernel I)
-        (fun j => zσ j ω) = sg I * ((patternSign ω.1.1 (sa I) : ℂ) * patternSign ω.2.1.1 (sb I) *
+        (fun j => zσ j ω) = sg I * ((patternSign ω.1.val (sa I) : ℂ) *
+            patternSign ω.2.1.val (sb I) *
           localProgressionForm (dyadicGridLength G I.1) (kernel I)
-            (randTuple3 a b c f s t u x w y ω.1.1 ω.2.1.1 ω.2.2.1)) := fun ω => by
+            (randTuple3 a b c f s t u x w y ω.1.val ω.2.1.val ω.2.2.val)) := fun ω => by
       simp only [ε, zσ]; ring
     simp_rw [e']
     rw [e]

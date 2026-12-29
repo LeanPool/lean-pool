@@ -533,15 +533,283 @@ private def LeafEstimateConclusion
     (dyadicGridLength A.G A.R.1)
 
 open scoped Classical in
+/-- The exponential of `log² k` which bounds the linear energies of the family. -/
+private noncomputable def leafEstimateGrowth (cc k : ℕ) : ℝ :=
+  Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ)
+    + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ))
+
+open scoped Classical in
+/-- Polynomial bounds for the logarithms of the mode height `modeStarG` and of the cutoff `2 ^
+Kstar`. -/
+private def LeafEstimateModeStarBound (cc Dm0 Cg : ℕ) : Prop :=
+  ∀ {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies} (fp :
+    bf.FamParams) (dB : ℕ) {H δc N k δ : ℝ}, (1 : ℝ) ≤ k → (↑fp.Lc : ℝ) + (6 : ℝ) ≤ k ^ (cc + (6 :
+    ℕ)) → (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ (k * (↑fp.P : ℝ)) ^ (cc + (6 : ℕ)) → (↑dB : ℝ) ≤ k ^ (cc + (6
+    : ℕ)) → (2 : ℝ) ≤ fp.Hed → Real.log fp.Hed ≤ k ^ (cc + (6 : ℕ)) → (1 : ℝ) ≤ H → Real.log H ≤ k
+    ^ (cc + (6 : ℕ)) → (0 : ℝ) < δc → δc⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 : ℝ) ≤ N → N ≤
+    Real.exp (k ^ (cc + (6 : ℕ))) → A.colBudget ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 : ℝ) < δ →
+    δ⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → Real.log (fp.modeStarG Dm0 dB H δc N k δ) ≤ (↑Cg : ℝ) *
+    (k * (↑fp.P : ℝ)) ^ Cg ∧ Real.log ((2 : ℝ) ^ (fp.Kstar Dm0 dB H δc N k δ + (1 : ℕ))) ≤ (↑Cg :
+    ℝ) * (k * (↑fp.P : ℝ)) ^ Cg
+
+open scoped Classical in
+/-- The standing polynomial bounds in `k` for the parameters of one attempt. -/
+private def LeafEstimateStandingBounds {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf
+    : A.BasicFamilies} (cc k : ℕ) (E δ ρ kD : ℝ) (fp : bf.FamParams) (dB : ℕ) : Prop :=
+  (↑fp.Lc : ℝ) + (6 : ℝ) ≤ (↑k : ℝ) ^ cc ∧ (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ ((↑k : ℝ) * (↑fp.P : ℝ)) ^
+    cc ∧ (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc ∧ Real.log fp.Hed ≤ (↑k : ℝ) ^ cc ∧ Real.log A.Hsrc ≤ (↑k : ℝ)
+    ^ cc ∧ Real.log (max A.H padW) ≤ (↑k : ℝ) ^ cc ∧ δ⁻¹ ≤ Real.exp kD ∧ E ≤ (↑k : ℝ) ^ cc ∧ ρ⁻¹ ≤
+    (↑k : ℝ) ^ cc ∧ (2 : ℝ) + Real.log bumpConst + (100 : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ^ cc ≤ kD ∧ (2
+    : ℝ) ≤ (↑k : ℝ) ∧ (0 : ℝ) ≤ Real.log bumpConst
+
+open scoped Classical in
+/-- The size bounds of the mode systems of the used groups, in terms of `Dstar`. -/
+private def LeafEstimateModeSystemBounds {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀}
+    {bf : A.BasicFamilies} (Dm0 dB : ℕ) (Hm δ Nl kD : ℝ) (fp : bf.FamParams) (S : ModeSchedule)
+    (gset : Finset bf.Grp) (Ms : Fin 4 → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin
+    fp.Mc))) : Prop :=
+  ∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, (∀ (q : (Ms l G).Key), (Ms l G).dvOf q + (Ms l G).zc.dim ≤ (2 :
+    ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Λ ≤ S.Dstar ∧ gaugeSqNorm (Ms l G).zc.dim (Ms l G).δc ≤ S.Dstar
+    ∧ (2 : ℝ) * gaugeTail (Ms l G).zc.dim (Ms l G).δc / (2 : ℝ) ^ fp.Kstar Dm0 dB Hm δ Nl kD δ *
+    S.Dstar ^ (300 : ℕ) ≤ (1 : ℝ) ∧ (∀ (m : (Ms l G).Md), S.Dstar⁻¹ ≤ (Ms l G).L.εM m) ∧ (∀ (V : ℤ
+    × ℤ), (↑((Ms l G).alive V).card : ℝ) ≤ S.Dstar) ∧ ∀ (V : ℤ × ℤ), (↑(Finset.image (Ms l
+    G).keyOf ((Ms l G).alive V)).card : ℝ) ≤ Nl
+
+open scoped Classical in
+/-- The sum of logarithms which bounds the schedule parameters `H` and `K`. -/
+private noncomputable def leafEstimateLogScale {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ
+    c₀} {bf : A.BasicFamilies} (Dm0 dB : ℕ) (Hm δ Nl kD : ℝ) (fp : bf.FamParams) : ℝ :=
+  ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB Hm δ Nl kD δ) + Real.log
+    (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 :
+    ℝ))
+
+open scoped Classical in
+/-- At most `BN` pairs of a used group and a main label are active over a point. -/
+private def LeafEstimateMainLabelCount {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf
+    : A.BasicFamilies} {p : Fin 3} (AD : bf.AttemptData p) (d : bf.Vtx) (fp : bf.FamParams) (Lf :
+    SearchLeaf) (gset : Finset bf.Grp) (BN : ℕ) : Prop :=
+  ∀ (l : Fin (4 : ℕ)) (y : ℝ), (Finset.card ({q : ↥gset × (bf.Lab ⊕ Fin fp.Mc) | ∃ I ∈ A.cells, (∃
+    (k' : ℕ), fp.Cert k' (↑q.1 : bf.Grp) I) ∧ ∃ (p_1 : Fin fp.P), y ∈ dyadicGridCell A.G I.1 I.2 ∧
+    q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat l) I (fp.brank (Lf.role l)) (fp.bmask I
+    (↑q.1 : bf.Grp) (Lf.role l) ((↑p_1 : ℕ) + (1 : ℕ))) d})) ≤ BN
+
+open scoped Classical in
+/-- The linear energy bound for the block sides of the used groups, with growth constant `Gq`. -/
+private def LeafEstimateSideEnergyBound {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf
+    : A.BasicFamilies} {fp : bf.FamParams} {S : ModeSchedule} (hA6 : 6 ≤ S.A0) {gset : Finset
+    bf.Grp} {Ms : Fin 4 → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))} (qG :
+    bf.Grp → ℕ) (c : (l : Fin 4) → (G : ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ) (Gq : ℝ)
+    : Prop :=
+  ∀ (l : Fin (4 : ℕ)), ∑ G : ↥gset, ∑ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K * β) : ℤ))
+    (Finset.range (A.treeDepth + (1 : ℕ))), ‖(Ms l (↑G : bf.Grp)).blockSide (S.withQ0 (qG (↑G :
+    bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) b (fp.retainedV (↑G : bf.Grp) b S.K) (c l G b)‖ ^
+    (2 : ℕ) ≤ (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 :
+    ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Gq + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ)) * dyadicGridLength A.G
+    A.R.1
+
+open scoped Classical in
+/-- The node set of the representative class `Rr l h t G` consists of the successful nodes of type
+`t`. -/
+private def LeafEstimateRepNodes {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf :
+    A.BasicFamilies} {fp : bf.FamParams} {S : ModeSchedule} {hA6 : 6 ≤ S.A0} {gset : Finset
+    bf.Grp} {Ms : Fin 4 → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))} {qG :
+    bf.Grp → ℕ} (Rr : (l : Fin 4) → (h : ℕ) → ℕ × ℕ → (G : ↥gset) → (Ms l (↑G : bf.Grp)).RepClass
+    (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) 10 h) : Prop :=
+  ∀ (l : Fin (4 : ℕ)), ∀ h ≤ S.Jstar, ∀ (t : ℕ × ℕ) (G : ↥gset), (Rr l h t G).Nd = {c ∈ (Ms l (↑G
+    : bf.Grp)).succNodes (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ))
+    (fp.retainedPairs (↑G : bf.Grp) (Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K * β) : ℤ))
+    (Finset.range (A.treeDepth + (1 : ℕ)))) S.K) h | (Ms l (↑G : bf.Grp)).nodeType1 (S.withQ0 (qG
+    (↑G : bf.Grp))) hA6 (10 : ℕ) h c = t.1 ∧ (Ms l (↑G : bf.Grp)).nodeType2 (S.withQ0 (qG (↑G :
+    bf.Grp))) hA6 (10 : ℕ) h c = t.2}
+
+open scoped Classical in
+/-- The pointwise count of representatives of node size at least `σ`, away from the cut cells. -/
+private def LeafEstimateRepCount {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf :
+    A.BasicFamilies} {fp : bf.FamParams} {S : ModeSchedule} {hA6 : 6 ≤ S.A0} {gset : Finset
+    bf.Grp} {Ms : Fin 4 → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))} {qG :
+    bf.Grp → ℕ} (cc k : ℕ) (ρ U ε : ℝ) (Ts : Finset (ℕ × ℕ)) (c : (l : Fin 4) → (G : ↥gset) → ℤ →
+    ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ) (Rr : (l : Fin 4) → (h : ℕ) → ℕ × ℕ → (G : ↥gset) → (Ms l
+    (↑G : bf.Grp)).RepClass (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) 10 h)
+    (Cut : Fin 4 → Finset (ℤ × ℤ)) : Prop :=
+  ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∀ h ∈ Finset.range (S.Jstar + (1 : ℕ)), ∀ t ∈ Ts, ∀ σ ∈ dyThr ε U
+    S.Dstar, ∑ G : ↥gset, (↑(Finset.image (fun (p : (ℤ × ℤ) × ℤ × (ℤ × ℤ) × (Ms l (↑G :
+    bf.Grp)).Md) => (Rr l h t G).rep p.2) ({p ∈ fp.useInst (↑G : bf.Grp) S.K (Rr l h t G).Nd | (∀
+    e ∈ Cut l, ¬dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧ y ∈ dyadicGridCell
+    A.G p.1.1 p.1.2 ∧ σ ^ (2 : ℕ) ≤ (Ms l (↑G : bf.Grp)).nodeSize (S.withQ0 (qG (↑G : bf.Grp)))
+    hA6 (S.sideParams (1 / 1024 : ℝ)) (c l G) h p})).card : ℝ) ≤ min S.Dstar ((24 : ℝ) * ((2 : ℝ)
+    * leafEstimateGrowth cc k + (2 : ℝ) * (↑S.K : ℝ) * ((24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) *
+    Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (leafEstimateGrowth cc k + (2 :
+    ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ)))) * (↑(Finset.range (S.Jstar + (1 : ℕ)) ×ˢ Ts ×ˢ dyThr ε U
+    S.Dstar).card : ℝ) / (ρ * σ ^ (2 : ℕ)))
+
+open scoped Classical in
+/-- The total squared physical truncation error over the surviving cells. -/
+private def LeafEstimatePhysErrorBound {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf
+    : A.BasicFamilies} {p : Fin 3} (AD : bf.AttemptData p) (fp : bf.FamParams) (S : ModeSchedule)
+    (Lf : SearchLeaf) (gset : Finset bf.Grp) (U_1 : Fin 4 → bf.Grp → Finset (ℤ × ℤ)) (mbs : (l :
+    Fin 4) → bf.MainBudget (AD.cat l)) (Ms : Fin 4 → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab
+    ⊕ Fin fp.Mc))) (L : (l : Fin 4) → (G : bf.Grp) → LiftData (bf.Lab ⊕ Fin fp.Mc) (Ms l G).Md)
+    (dB : ℕ) (δ Nl : ℝ) : Prop :=
+  ∑ l : Fin (4 : ℕ), ∑ G ∈ gset, ∑ I ∈ U_1 l G, ∫ (y : ℝ) in dyadicGridCell A.G I.1 I.2,
+    ‖((↑(↑(fp.physError (Ms l G) (L l G) l (AD.cat l) (mbs l) G (Lf.role l) (Lf.layers l) S.K
+    (A.blkStart S.K I.1)) : ℝ →ₘ[volume] ColumnHilbert (bf.Lab ⊕ Fin fp.Mc)) : ℝ → ColumnHilbert
+    (bf.Lab ⊕ Fin fp.Mc)) y).ofLp none‖ ^ (2 : ℕ) ≤ ((8 : ℝ) * (↑dB : ℝ) * δ + (2 : ℝ) * δ ^ (2 :
+    ℕ)) * ((4 : ℝ) * Nl * A.colBudget ^ (2 : ℕ) * (1 : ℝ)) * (↑((4 : ℕ) * (AD.Mp * A.famVtxBound))
+    : ℝ) * dyadicGridLength A.G A.R.1
+
+open scoped Classical in
+/-- The coefficients `c` represent the frozen lifted side states on the retained cells. -/
+private def LeafEstimateFrozenCoefficients {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀}
+    {bf : A.BasicFamilies} {p : Fin 3} (AD : bf.AttemptData p) (fp : bf.FamParams) (S :
+    ModeSchedule) (Lf : SearchLeaf) (gset : Finset bf.Grp) (mbs : (l : Fin 4) → bf.MainBudget
+    (AD.cat l)) (Ms : Fin 4 → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))) (L : (l
+    : Fin 4) → (G : bf.Grp) → LiftData (bf.Lab ⊕ Fin fp.Mc) (Ms l G).Md) (qG : bf.Grp → ℕ) (c : (l
+    : Fin 4) → (G : ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ) : Prop :=
+  ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K * β) : ℤ))
+    (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp) b S.K, (Ms l (↑G :
+    bf.Grp)).frozenEval (S.withQ0 (qG (↑G : bf.Grp))) b J (c l G b J) = (columnL2Restriction
+    (dyadicGridCell A.G J.1 J.2) (dyadicGridCell_measurable A.G J.1 J.2) : ↥(ColumnL2 (Ms l (↑G :
+    bf.Grp)).Md) → ↥(ColumnL2 (Ms l (↑G : bf.Grp)).Md)) (((L l (↑G : bf.Grp)).op : ↥(ColumnL2
+    (bf.Lab ⊕ Fin fp.Mc)) → ↥(ColumnL2 (Ms l (↑G : bf.Grp)).Md)) (fp.frozenZ l (AD.cat l) (mbs l)
+    (↑G : bf.Grp) (Lf.role l) (Lf.layers l) (b - (4 : ℤ) * (↑S.K : ℤ))))
+
+open scoped Classical in
+/-- The helper columns are template columns at the last rank, born in the tree of the attempt. -/
+private def LeafEstimateHelperColumns {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf :
+    A.BasicFamilies} {p : Fin 3} (AD : bf.AttemptData p) (fp : bf.FamParams) (hcat : Fin 4 → List
+    (CatCol bf.Vtx)) : Prop :=
+  ∀ (l : Fin (4 : ℕ)), ∀ d ∈ hcat l, d.birth ∈ AD.Tc ∧ d.rank = fp.Lc + (5 : ℕ) ∧ (∃ (M :
+    fp.MaskName d.birth), fp.maskOf d.birth M d.tag) ∧ ∃ R ∈ residueBox (bf.vtag d.tag).dim (9 :
+    ℕ), ∃ (γ : ℝ), d = templateCol (bf.vtag d.tag) l R γ d.birth d.rank d.tag
+
+open scoped Classical in
+/-- The constant of the square-function estimate for the jumps. -/
+private noncomputable def leafEstimateJumpConstant {κ : LocalKernelClass} {c₀ : ℕ} (A :
+    ActiveSetup κ c₀) (cc k : ℕ) : ℝ :=
+  ((↑((2 : ℕ) * A.famFuel + (2 : ℕ)) : ℝ) + (1 : ℝ)) ^ (2 : ℕ) * Real.exp ((2 : ℝ) * ((1024 : ℝ) *
+    ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) * ((1 : ℝ)
+    + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)))
+
+open scoped Classical in
+/-- The normalized stack bound of the side with the column energies. -/
+private noncomputable def leafEstimateStackConstant {κ : LocalKernelClass} {c₀ : ℕ} (A :
+    ActiveSetup κ c₀) (cc k : ℕ) (Os : Finset (Fin 4 × Fin 4 × ℕ × ℕ × ℕ × ℕ)) (Nb : ℕ) (Cjg Vl0 :
+    ℝ) : ℝ :=
+  (↑Os.card : ℝ) * ((↑Nb : ℝ) * ((2 : ℝ) * FamParams.capV A cc (↑k : ℝ) + (16 : ℝ) * (Cjg *
+    FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) + (16 : ℝ) * ((↑Nb : ℝ) * (Cjg * ((↑Nb : ℝ) *
+    FamParams.capV A cc (↑k : ℝ))))) + FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) /
+    dyadicGridLength A.G A.R.1
+
+open scoped Classical in
+/-- The normalized stack bound of the side without jumps. -/
+private noncomputable def leafEstimateFlatConstant {κ : LocalKernelClass} {c₀ : ℕ} (A :
+    ActiveSetup κ c₀) (cc k : ℕ) (Os : Finset (Fin 4 × Fin 4 × ℕ × ℕ × ℕ × ℕ)) (Nb : ℕ) (Vl0 : ℝ)
+    : ℝ :=
+  (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ) + FamParams.SideInput.sideB0 A cc (↑k
+    : ℝ) Vl0) / dyadicGridLength A.G A.R.1
+
+open scoped Classical in
+/-- The main tests pass on the cells `S1`, for every side except the subtracted one. -/
+private def LeafEstimateMainTests {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf :
+    A.BasicFamilies} {fp : bf.FamParams} {p : Fin 3} (AD : bf.AttemptData p) (D : fp.SideInput)
+    (S1 : Finset (ℤ × ℤ)) : Prop :=
+  ∀ I ∈ S1, ∀ (l : Fin (4 : ℕ)), D.u ≠ some l → ∀ (w : fp.TestName I Unit), fp.MainRk w →
+    (fp.testOf l I (fun (_ : Unit) => bf.basicIn fp.Mc l I) w).Pass A.G (bf.origCols l) I A.csrc
+    A.Hsrc bf.vtag (A.w I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.testOf l I (fun (_ : Unit)
+    => bf.basicIn fp.Mc l I) w).r) fp.mH (D.cat l)
+
+open scoped Classical in
+/-- The helper tests pass on the cells `S1`, for the groups enumerated by `gE`. -/
+private def LeafEstimateHelperTests {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf :
+    A.BasicFamilies} {fp : bf.FamParams} {p : Fin 3} (AD : bf.AttemptData p) (D : fp.SideInput)
+    (S1 : Finset (ℤ × ℤ)) (qG : bf.Grp → ℕ) (gE : ℤ × ℤ → Fin A.famVtxBound → bf.Grp) : Prop :=
+  ∀ I ∈ S1, ∀ (a : Fin (4 : ℕ)) (w : fp.HelperName I (Fin A.famVtxBound)), (fp.helperOf a I (fun
+    (i : Fin A.famVtxBound) => (D.toLeafQ qG).sv a (gE I i) I) w).Pass A.G (bf.origCols a) I
+    A.csrc A.Hsrc bf.vtag (A.w I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.Lc + (5 : ℕ))) fp.mH
+    (D.cat a)
+
+open scoped Classical in
+/-- The square sums of the coefficients `c` over the alive modes are at most `4 Dstar²`. -/
+private def LeafEstimateCoefficientBound {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀}
+    {bf : A.BasicFamilies} (fp : bf.FamParams) (S : ModeSchedule) {gset : Finset bf.Grp} {Ms : Fin
+    4 → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))} (c : (l : Fin 4) → (G :
+    ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ) : Prop :=
+  ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K * β) : ℤ))
+    (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp) b S.K, ∑ m ∈ (Ms l
+    (↑G : bf.Grp)).alive (ancAt A.G J (b - (4 : ℤ) * (↑S.K : ℤ))), ‖c l G b J m‖ ^ (2 : ℕ) ≤ (4 :
+    ℝ) * S.Dstar ^ (2 : ℕ) * (1 : ℝ)
+
+open scoped Classical in
+/-- The weak-type count, with constant `Mt`, of the representatives at the upper heights. -/
+private def LeafEstimateTopCount {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf :
+    A.BasicFamilies} {fp : bf.FamParams} (D : fp.SideInput) {gset : Finset bf.Grp} (qG : bf.Grp →
+    ℕ) (Rr : (l : Fin 4) → (h : ℕ) → ℕ × ℕ → (G : ↥gset) → (D.Ms l (↑G : bf.Grp)).RepClass
+    (D.withQ0 (qG (↑G : bf.Grp))).S D.hA D.SP 10 h) (Cut : Fin 4 → Finset (ℤ × ℤ)) (U ε Dst Mt :
+    ℝ) : Prop :=
+  ∀ (j : Fin (4 : ℕ)) (y : ℝ), ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ t ∈
+    Finset.range (Nat.log (2 : ℕ) ⌊D.S.Dstar⌋₊ + (1 : ℕ)) ×ˢ Finset.range (Nat.log (2 : ℕ)
+    ⌊D.S.Dstar⌋₊ + (1 : ℕ)), ∀ σ ∈ dyThr ε U Dst, ∑ G : ↥gset, (↑(Finset.image (fun (p : (ℤ × ℤ) ×
+    ℤ × (ℤ × ℤ) × (D.Ms j (↑G : bf.Grp)).Md) => (Rr j h t G).rep p.2) ({p ∈ fp.useInst (↑G :
+    bf.Grp) D.S.K (Rr j h t G).Nd | (∀ e ∈ Cut j, ¬dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell
+    A.G e.1 e.2) ∧ y ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧ σ ^ (2 : ℕ) ≤ (D.Ms j (↑G :
+    bf.Grp)).nodeSize (D.withQ0 (qG (↑G : bf.Grp))).S D.hA D.SP (D.c j (↑G : bf.Grp)) h p})).card
+    : ℝ) ≤ Mt * σ ^ (-2 : ℝ)
+
+open scoped Classical in
+/-- The estimate of the truncated cell sum by the far, near and core contributions of the leaf. -/
+private def LeafEstimateCellSumBound {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf :
+    A.BasicFamilies} {fp : bf.FamParams} {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3) (Nd : ℕ) {p : Fin 3}
+    (AD : bf.AttemptData p) (D : fp.SideInput) (qG : bf.Grp → ℕ) (gs : ℤ × ℤ → Finset bf.Grp) (S1
+    C C₂ : Finset (ℤ × ℤ)) (cc k Nb Iw : ℕ) (η₀ E ρ U ε Vl0 Mt Ee : ℝ) (Γa Γb : Fin 4 → ℝ) (ΓU :
+    ℝ) : Prop :=
+  ∑ I ∈ {I ∈ S1 | ¬∃ e ∈ C, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2} with ¬∃ e ∈
+    C₂, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2, dyadicGridLength A.G I.1 * min
+    A.η ‖∑ G ∈ gs I, (fp.Λc I : (Fin (4 : ℕ) → ↥(ColumnL2 (bf.Lab ⊕ Fin fp.Mc))) → ℂ) fun (l : Fin
+    (4 : ℕ)) => (D.toLeafQ qG).out l G I‖ ≤ (6 : ℝ) * (256 : ℝ) * ((2 : ℝ) ^ A.famFuel) ^ (2 : ℕ)
+    * ((2 : ℝ) * η₀ + fp.farC A.famFuel AD.τ₃ (2 : ℝ)) * D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ)
+    * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ *
+    dyadicGridLength A.G A.R.1 + (6 : ℝ) * ∑ a : Fin (4 : ℕ), ∑ b : Fin (4 : ℕ), ∑ e : Fin (4 :
+    ℕ), (D.toLeafQ qG).nearBnd hq2 hq3 Nd Nb ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))
+    (↑AD.Mp : ℝ) ((2 : ℝ) * √(1 : ℝ)) (ρ / (64 : ℝ)) Γa Γb ΓU a b e + A.η ^ ((1 : ℝ) - ((1 : ℝ) -
+    (1 / 1200 : ℝ))) * (D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E
+    cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) *
+    D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_
+    : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) * D.Tside qG ((2 : ℕ) ^
+    A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) =>
+    Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) * dyadicGridLength A.G A.R.1) + (82 : ℝ) *
+    ((81 : ℝ) * (localFormUniformConstant κ * (coreBd (max ((2 : ℝ) * √(1 : ℝ)) A.S) (D.T2 cc (↑k
+    : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ) + errBd (max ((2 : ℝ) * √(1 : ℝ)) A.S) (D.T2 cc (↑k :
+    ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ) + √(D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel
+    + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ)) ^ (3 : ℕ)) * (√((4 : ℝ) *
+    ((↑(AD.Mp * A.famVtxBound) : ℝ) * dyadicGridLength A.G A.R.1)) * √Ee)) + (82 : ℝ) * (A.η ^ ((1
+    : ℝ) - ((1 : ℝ) - (1 / 1200 : ℝ))) * ((81 : ℝ) * localFormUniformConstant κ * max (coreBd (max
+    ((2 : ℝ) * √(1 : ℝ)) A.S) (D.T2 cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ)) √(D.Tside qG
+    ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 :
+    ℕ)) => Vl0) ρ)) ^ ((1 : ℝ) - (1 / 1200 : ℝ)) * (D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) *
+    A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 /
+    1200 : ℝ)) / (2 : ℝ)) * D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 :
+    ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) *
+    D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_
+    : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) * dyadicGridLength A.G
+    A.R.1)) + (A.η ^ (1 / 1200 : ℝ) * (dyadicGridLength A.G A.R.1 * (D.coreM4 (3 : ℕ) U ε (max
+    (max (1 : ℝ) Mt) (D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E
+    cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ)) + ∑ l : Fin (4 : ℕ), D.coreM3 (3 : ℕ) (1 : ℕ)
+    Iw U ε (max (max (1 : ℝ) Mt) (D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))
+    (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ)) l)) + ∑ I ∈ {I ∈ S1 | ¬∃ e ∈ C,
+    dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2} with ¬∃ e ∈ C₂, dyadicGridCell A.G
+    I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2, dyadicGridLength A.G I.1 * D.coreE qG gs (3 : ℕ) (1 : ℕ)
+    Iw U ε I)
+
+open scoped Classical in
 private def LeafEstimateStage8Statement (context : LeafEstimateContext) : Prop := by
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
@@ -734,11 +1002,11 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
@@ -750,12 +1018,8 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
       let Nl : ℝ := (leafEstimatePopulation κ c₀ A bf p AD fp)
       let Hm : ℝ := (leafEstimateModeHeight κ c₀ A δ dB)
       ∀ (_ : (1 : ℝ) ≤ Hm),
-      ∀ (_ : Real.log S.H ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0
-          dB Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ)
-          Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (12 : ℕ)),
-      ∀ (_ : (↑S.K : ℝ) ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB
-          Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl)
-          + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (16 : ℕ)),
+      ∀ (_ : Real.log S.H ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (12 : ℕ)),
+      ∀ (_ : (↑S.K : ℝ) ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (16 : ℕ)),
       let Lf : SearchLeaf := (leafEstimateLeaf κ c₀ A bf p s fp)
       let ks : ℕ := (leafEstimateGroupLevel Lf)
       let S0 : Finset (ℤ × ℤ) := (leafEstimateSurvivingCells κ c₀ A bf p AD fp)
@@ -767,12 +1031,7 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
       ∀ (Ms : Fin (4 : ℕ) → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))),
       ∀ (L : (l : Fin (4 : ℕ)) → (G : bf.Grp) → LiftData (bf.Lab ⊕ Fin fp.Mc) (Ms l G).Md),
       ∀ (_ : S.Dstar = fp.modeStarG Dm0 dB Hm δ Nl kD δ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, (∀ (q : (Ms l G).Key), (Ms l G).dvOf q + (Ms l
-          G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Λ ≤ S.Dstar ∧ gaugeSqNorm (Ms l G).zc.dim
-          (Ms l G).δc ≤ S.Dstar ∧ (2 : ℝ) * gaugeTail (Ms l G).zc.dim (Ms l G).δc / (2 : ℝ) ^
-          fp.Kstar Dm0 dB Hm δ Nl kD δ * S.Dstar ^ (300 : ℕ) ≤ (1 : ℝ) ∧ (∀ (m : (Ms l G).Md),
-          S.Dstar⁻¹ ≤ (Ms l G).L.εM m) ∧ (∀ (V : ℤ × ℤ), (↑((Ms l G).alive V).card : ℝ) ≤ S.Dstar)
-          ∧ ∀ (V : ℤ × ℤ), (↑(Finset.image (Ms l G).keyOf ((Ms l G).alive V)).card : ℝ) ≤ Nl),
+      ∀ (_ : LeafEstimateModeSystemBounds Dm0 dB Hm δ Nl kD fp S gset Ms),
       ∀ (hA6 : (6 : ℝ) ≤ S.A0),
       let qG : bf.Grp → ℕ := fun (G : bf.Grp) => clearInt (bf.vtag (bf.grpCenter d G)).C
       ∀ (Vl0 : ℝ),
@@ -793,10 +1052,7 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : (4 : ℝ) ≤ Nl),
       ∀ (_ : fp.modeStar Dm0 dB Hm δ Nl kD ≤ S.Dstar),
       ∀ (c : (l : Fin (4 : ℕ)) → (G : ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-          β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp)
-          b S.K, ∑ m ∈ (Ms l (↑G : bf.Grp)).alive (ancAt A.G J (b - (4 : ℤ) * (↑S.K : ℤ))),
-          ‖c l G b J m‖ ^ (2 : ℕ) ≤ (4 : ℝ) * S.Dstar ^ (2 : ℕ) * (1 : ℝ)),
+      ∀ (_ : LeafEstimateCoefficientBound fp S c),
       ∀ (Cut : Fin (4 : ℕ) → Finset (ℤ × ℤ)),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), dyadicRootLength A.G (Cut l) ≤ ρ * dyadicGridLength A.G A.R.1),
       let cf : (l : Fin (4 : ℕ)) → (G : bf.Grp) → ℤ → ℤ × ℤ → (Ms l G).Md → ℂ :=
@@ -828,25 +1084,14 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
       let Os : Finset (Fin (4 : ℕ) × Fin (4 : ℕ) × ℕ × ℕ × ℕ × ℕ) :=
         FamParams.SideLeafM.nOs ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))
       ∀ (_ : Os = FamParams.SideLeafM.nOs ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))),
-      let Cjg : ℝ := ((↑((2 : ℕ) * A.famFuel + (2 : ℕ)) : ℝ) + (1 : ℝ)) ^ (2 : ℕ) * Real.exp ((2 :
-        ℝ) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ)
-        + (7 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)))
-      ∀ (_ : Cjg = ((↑((2 : ℕ) * A.famFuel + (2 : ℕ)) : ℝ) + (1 : ℝ)) ^ (2 : ℕ) * Real.exp ((2 :
-          ℝ) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) +
-          (↑cc : ℝ) + (7 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)))),
-      let Γa : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * ((2 : ℝ)
-        * FamParams.capV A cc (↑k : ℝ) + (16 : ℝ) * (Cjg * FamParams.SideInput.sideB0 A cc (↑k :
-        ℝ) Vl0) + (16 : ℝ) * ((↑Nb : ℝ) * (Cjg * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ))))) +
-        FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1
-      ∀ (_ : Γa = fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * ((2 : ℝ) * FamParams.capV
-          A cc (↑k : ℝ) + (16 : ℝ) * (Cjg * FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) + (16 :
-          ℝ) * ((↑Nb : ℝ) * (Cjg * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ))))) +
-          FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1),
-      let Γb : Fin (4 : ℕ) → ℝ :=
-        fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ)
-          + FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1
-      ∀ (_ : Γb = fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k
-          : ℝ) + FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1),
+      let Cjg : ℝ := leafEstimateJumpConstant A cc k
+      ∀ (_ : Cjg = leafEstimateJumpConstant A cc k),
+      let Γa : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => leafEstimateStackConstant A cc k Os Nb
+        Cjg Vl0
+      ∀ (_ : Γa = fun (_ : Fin (4 : ℕ)) => leafEstimateStackConstant A cc k Os Nb Cjg Vl0),
+      let Γb : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => leafEstimateFlatConstant A cc k Os Nb
+        Vl0
+      ∀ (_ : Γb = fun (_ : Fin (4 : ℕ)) => leafEstimateFlatConstant A cc k Os Nb Vl0),
       let ΓU : ℝ := (↑Os.card : ℝ) * ((2 : ℝ) * ((4 : ℝ) * E * dyadicGridLength A.G A.R.1)) /
           dyadicGridLength A.G A.R.1
       ∀ (_ : ΓU = (↑Os.card : ℝ) * ((2 : ℝ) * ((4 : ℝ) * E * dyadicGridLength A.G A.R.1)) /
@@ -861,9 +1106,7 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
           : ℝ) * dyadicGridLength A.G A.R.1),
       ∀ (_ : (1 : ℕ) ≤ dB),
       ∀ (_ : ∀ (j : Fin (4 : ℕ)) (G : ↥gset), D.c j (↑G : bf.Grp) = c j G),
-      let Gq : ℝ :=
-        Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ))
-          + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ))
+      let Gq : ℝ := leafEstimateGrowth cc k
       ∀ (_ : Vl0 = (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 /
           1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Gq + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ))),
       let Mt : ℝ := (24 : ℝ) * ((2 : ℝ) * Gq + (2 : ℝ) * (↑S.K : ℝ) * Vl0) * (↑(Finset.range
@@ -883,47 +1126,8 @@ private def LeafEstimateStage7Statement (context : LeafEstimateContext) : Prop :
           dyadicGridCell A.G e.1 e.2}, ∀ G ∈ gs I, √((dyadicGridLength A.G I.1)⁻¹ * ∫ (y :
           ℝ) in dyadicGridLeft A.G I.1 I.2..dyadicGridLeft A.G I.1 I.2 + dyadicGridLength
           A.G I.1, ‖augPhys ((D.withQ0 (qG G)).toLeaf.sv l G I) y‖ ^ (2 : ℕ)) ≤ U),
-      ∀ (_ : ∑ I ∈ {I ∈ S1 | ¬∃ e ∈ C, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2}
-          with ¬∃ e ∈ C₂, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2,
-          dyadicGridLength A.G I.1 * min A.η ‖∑ G ∈ gs I, (fp.Λc I : (Fin (4 : ℕ) → ↥(ColumnL2
-          (bf.Lab ⊕ Fin fp.Mc))) → ℂ) fun (l : Fin (4 : ℕ)) => (D.toLeafQ qG).out l G I‖ ≤ (6 : ℝ)
-          * (256 : ℝ) * ((2 : ℝ) ^ A.famFuel) ^ (2 : ℕ) * ((2 : ℝ) * η₀ + fp.farC A.famFuel AD.τ₃
-          (2 : ℝ)) * D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc
-          (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ * dyadicGridLength A.G A.R.1 + (6 : ℝ) * ∑ a :
-          Fin (4 : ℕ), ∑ b : Fin (4 : ℕ), ∑ e : Fin (4 : ℕ), (D.toLeafQ qG).nearBnd hq2 hq3 Nd Nb
-          ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (↑AD.Mp : ℝ) ((2 : ℝ) * √(1 : ℝ))
-          (ρ / (64 : ℝ)) Γa Γb ΓU a b e + A.η ^ ((1 : ℝ) - ((1 : ℝ) - (1 / 1200 : ℝ))) * (D.Tside
-          qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ :
-          Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) * D.Tside qG ((2 : ℕ) ^
-          A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ))
-          => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) * D.Tside qG ((2 : ℕ) ^ A.famFuel)
-          ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ ^
-          (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) * dyadicGridLength A.G A.R.1) + (82 : ℝ) * ((81 :
-          ℝ) * (localFormUniformConstant κ * (coreBd (max ((2 : ℝ) * √(1 : ℝ)) A.S) (D.T2 cc (↑k :
-          ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ) + errBd (max ((2 : ℝ) * √(1 : ℝ)) A.S) (D.T2 cc (↑k
-          : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ) + √(D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) *
-          A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ)) ^ (3 : ℕ))
-          * (√((4 : ℝ) * ((↑(AD.Mp * A.famVtxBound) : ℝ) * dyadicGridLength A.G A.R.1)) * √Ee)) +
-          (82 : ℝ) * (A.η ^ ((1 : ℝ) - ((1 : ℝ) - (1 / 1200 : ℝ))) * ((81 : ℝ) *
-          localFormUniformConstant κ * max (coreBd (max ((2 : ℝ) * √(1 : ℝ)) A.S) (D.T2 cc (↑k :
-          ℝ) (fun (_ : Fin (4 : ℕ)) =>
-          Vl0) ρ)) √(D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 :
-          ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ)) ^ ((1 : ℝ) - (1 / 1200 : ℝ)) *
-          (D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
-          : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) *
-          D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
-          : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) *
-          D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
-          : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ ^ (((1 : ℝ) - (1 / 1200 : ℝ)) / (2 : ℝ)) *
-          dyadicGridLength A.G A.R.1)) + (A.η ^ (1 / 1200 : ℝ) * (dyadicGridLength A.G A.R.1
-          * (D.coreM4 (3 : ℕ) U ε (max (max (1 : ℝ) Mt) (D.Tside qG ((2 : ℕ) ^ A.famFuel)
-          ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) =>
-          Vl0) ρ)) + ∑ l : Fin (4 : ℕ), D.coreM3 (3 : ℕ) (1 : ℕ) Iw U ε (max (max (1 : ℝ)
-          Mt) (D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc
-          (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ)) l)) + ∑ I ∈ {I ∈ S1 | ¬∃ e ∈ C,
-          dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2} with ¬∃ e ∈ C₂,
-          dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2, dyadicGridLength A.G I.1
-          * D.coreE qG gs (3 : ℕ) (1 : ℕ) Iw U ε I)),
+      ∀ (_ : LeafEstimateCellSumBound hq2 hq3 Nd AD D qG gs S1 C C₂ cc k Nb Iw η₀ E ρ U ε Vl0 Mt
+          Ee Γa Γb ΓU),
       ∀ (_ : (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc),
       ∀ (_ : Real.log fp.Hed ≤ (↑k : ℝ) ^ cc),
       ∀ (_ : E ≤ (↑k : ℝ) ^ cc),
@@ -949,36 +1153,23 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
       ..
     } =>
-    exact ∀ (_ : ∀ {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
-      (fp : bf.FamParams) (dB : ℕ) {H δc N k δ : ℝ}, (1 : ℝ) ≤ k → (↑fp.Lc : ℝ) + (6 : ℝ) ≤ k ^
-      (cc + (6 : ℕ)) → (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ (k * (↑fp.P : ℝ)) ^ (cc + (6 : ℕ)) → (↑dB : ℝ) ≤
-      k ^ (cc + (6 : ℕ)) → (2 : ℝ) ≤ fp.Hed → Real.log fp.Hed ≤ k ^ (cc + (6 : ℕ)) → (1 : ℝ) ≤ H →
-      Real.log H ≤ k ^ (cc + (6 : ℕ)) → (0 : ℝ) < δc → δc⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 :
-      ℝ) ≤ N → N ≤ Real.exp (k ^ (cc + (6 : ℕ))) → A.colBudget ≤ Real.exp (k ^ (cc + (6 : ℕ))) →
-      (0 : ℝ) < δ → δ⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → Real.log (fp.modeStarG Dm0 dB H δc N k
-      δ) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg ∧ Real.log ((2 : ℝ) ^ (fp.Kstar Dm0 dB H δc N k δ +
-      (1 : ℕ))) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
+    exact ∀ (_ : LeafEstimateModeStarBound cc Dm0 Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
       ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength
       A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)), ∀ (_ : A.SubRootProps η₀ E), ∀
       (_ : A.cells.Nonempty), ∀ (_ : A.DepthWin Nd), ∀ (_ : (1 : ℝ) ≤ (↑k : ℝ)),
       let fp : bf.FamParams := (leafEstimateParameters κ c₀ A bf p AD)
       let dB : ℕ := (leafEstimateDimensionBound κ c₀ A)
-      ∀ (_ : (↑fp.Lc : ℝ) + (6 : ℝ) ≤ (↑k : ℝ) ^ cc ∧ (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ ((↑k : ℝ) *
-          (↑fp.P : ℝ)) ^ cc ∧ (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc ∧ Real.log fp.Hed ≤ (↑k : ℝ) ^ cc ∧
-          Real.log A.Hsrc ≤ (↑k : ℝ) ^ cc ∧ Real.log (max A.H padW) ≤ (↑k : ℝ) ^ cc ∧ δ⁻¹ ≤
-          Real.exp kD ∧ E ≤ (↑k : ℝ) ^ cc ∧ ρ⁻¹ ≤ (↑k : ℝ) ^ cc ∧ (2 : ℝ) + Real.log
-          bumpConst + (100 : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ^ cc ≤ kD ∧ (2 : ℝ) ≤ (↑k : ℝ) ∧ (0 :
-          ℝ) ≤ Real.log bumpConst),
+      ∀ (_ : LeafEstimateStandingBounds cc k E δ ρ kD fp dB),
       let Nl : ℝ := (leafEstimatePopulation κ c₀ A bf p AD fp)
       ∀ (_ : Monotone AD.n),
       let Hm : ℝ := (leafEstimateModeHeight κ c₀ A δ dB)
@@ -986,12 +1177,8 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : ∀ (w : bf.Vtx) (a c : Fin (bf.vtag w).dim), (↑(rationalHeight ((bf.vtag w).C a c)) :
           ℝ) ≤ fp.Hed),
       ∀ (_ : (↑S.dmax : ℝ) ≤ S.Dstar),
-      ∀ (_ : Real.log S.H ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0
-          dB Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ)
-          Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (12 : ℕ)),
-      ∀ (_ : (↑S.K : ℝ) ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB
-          Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl)
-          + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (16 : ℕ)),
+      ∀ (_ : Real.log S.H ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (12 : ℕ)),
+      ∀ (_ : (↑S.K : ℝ) ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (16 : ℕ)),
       let Lf : SearchLeaf := (leafEstimateLeaf κ c₀ A bf p s fp)
       let ks : ℕ := (leafEstimateGroupLevel Lf)
       let S0 : Finset (ℤ × ℤ) := (leafEstimateSurvivingCells κ c₀ A bf p AD fp)
@@ -1005,12 +1192,7 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
       ∀ (Ms : Fin (4 : ℕ) → bf.Grp → ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))),
       ∀ (L : (l : Fin (4 : ℕ)) → (G : bf.Grp) → LiftData (bf.Lab ⊕ Fin fp.Mc) (Ms l G).Md),
       ∀ (_ : S.Dstar = fp.modeStarG Dm0 dB Hm δ Nl kD δ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, (∀ (q : (Ms l G).Key), (Ms l G).dvOf q + (Ms l
-          G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Λ ≤ S.Dstar ∧ gaugeSqNorm (Ms l G).zc.dim
-          (Ms l G).δc ≤ S.Dstar ∧ (2 : ℝ) * gaugeTail (Ms l G).zc.dim (Ms l G).δc / (2 : ℝ) ^
-          fp.Kstar Dm0 dB Hm δ Nl kD δ * S.Dstar ^ (300 : ℕ) ≤ (1 : ℝ) ∧ (∀ (m : (Ms l G).Md),
-          S.Dstar⁻¹ ≤ (Ms l G).L.εM m) ∧ (∀ (V : ℤ × ℤ), (↑((Ms l G).alive V).card : ℝ) ≤ S.Dstar)
-          ∧ ∀ (V : ℤ × ℤ), (↑(Finset.image (Ms l G).keyOf ((Ms l G).alive V)).card : ℝ) ≤ Nl),
+      ∀ (_ : LeafEstimateModeSystemBounds Dm0 dB Hm δ Nl kD fp S gset Ms),
       ∀ (hA6 : (6 : ℝ) ≤ S.A0),
       let qG : bf.Grp → ℕ := fun (G : bf.Grp) => clearInt (bf.vtag (bf.grpCenter d G)).C
       ∀ (_ : ∀ (G : bf.Grp), (1 : ℕ) ≤ qG G ∧ qG G ≤ S.Q0),
@@ -1049,30 +1231,17 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : Fin (4 : ℕ) → ↥gset → bf.Vtx),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), fp.bbase (Lf.role l) + fp.P ≤ fp.Hmax),
       ∀ (_ : (4 : ℝ) ≤ Nl),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), (Finset.card ({q : ↥gset × (bf.Lab ⊕ Fin fp.Mc) | ∃ I ∈
-          A.cells, (∃ (k' : ℕ), fp.Cert k' (↑q.1 : bf.Grp) I) ∧ ∃ (p_1 : Fin fp.P), y ∈
-          dyadicGridCell A.G I.1 I.2 ∧ q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat
-          l) I (fp.brank (Lf.role l)) (fp.bmask I (↑q.1 : bf.Grp) (Lf.role l) ((↑p_1 : ℕ) +
-          (1 : ℕ))) d})) ≤ BN),
+      ∀ (_ : LeafEstimateMainLabelCount AD d fp Lf gset BN),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∑ G : ↥gset, (↑((Ms l (↑G : bf.Grp)).ptSet y).card : ℝ)
           ≤ S.Dstar),
       ∀ (_ : fp.modeStar Dm0 dB Hm δ Nl kD ≤ S.Dstar),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), (↑(Lf.layers l).length : ℝ) ≤ (↑cc : ℝ) * (Real.log (↑k : ℝ) +
           (1 : ℝ))),
       ∀ (c : (l : Fin (4 : ℕ)) → (G : ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-          β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp)
-          b S.K, ∑ m ∈ (Ms l (↑G : bf.Grp)).alive (ancAt A.G J (b - (4 : ℤ) * (↑S.K : ℤ))),
-          ‖c l G b J m‖ ^ (2 : ℕ) ≤ (4 : ℝ) * S.Dstar ^ (2 : ℕ) * (1 : ℝ)),
+      ∀ (_ : LeafEstimateCoefficientBound fp S c),
       ∀ (Rr : (l : Fin (4 : ℕ)) → (h : ℕ) → ℕ × ℕ → (G : ↥gset) → (Ms l (↑G : bf.Grp)).RepClass
           (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) (10 : ℕ) h),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ h ≤ S.Jstar, ∀ (t : ℕ × ℕ) (G : ↥gset), (Rr l h t G).Nd = {c
-          ∈ (Ms l (↑G : bf.Grp)).succNodes (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams
-          (1 / 1024 : ℝ)) (fp.retainedPairs (↑G : bf.Grp) (Finset.image (fun (β : ℕ) =>
-          A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) S.K) h | (Ms l
-          (↑G : bf.Grp)).nodeType1 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c = t.1 ∧
-          (Ms l (↑G : bf.Grp)).nodeType2 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c =
-          t.2}),
+      ∀ (_ : LeafEstimateRepNodes Rr),
       ∀ (Cut : Fin (4 : ℕ) → Finset (ℤ × ℤ)),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), dyadicRootLength A.G (Cut l) ≤ ρ * dyadicGridLength A.G A.R.1),
       let cf : (l : Fin (4 : ℕ)) → (G : bf.Grp) → ℤ → ℤ × ℤ → (Ms l G).Md → ℂ :=
@@ -1088,10 +1257,7 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
           else default
       ∀ (_ : ∀ (I : ℤ × ℤ), ∀ G ∈ gs I, ∃ (i : Fin A.famVtxBound), gE I i = G),
       ∀ (hcat : Fin (4 : ℕ) → List (CatCol bf.Vtx)),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ d ∈ hcat l, d.birth ∈ AD.Tc ∧ d.rank = fp.Lc + (5 : ℕ) ∧ (∃
-          (M : fp.MaskName d.birth), fp.maskOf d.birth M d.tag) ∧ ∃ R ∈ residueBox (bf.vtag
-          d.tag).dim (9 : ℕ), ∃ (γ : ℝ), d = templateCol (bf.vtag d.tag) l R γ d.birth
-          d.rank d.tag),
+      ∀ (_ : LeafEstimateHelperColumns AD fp hcat),
       ∀ (hmbb : ∀ (l : Fin (4 : ℕ)), ∀ e ∈ AD.cat l ++ hcat l, e.birth ∈ A.cells),
       ∀ (hmbT : ∀ (l : Fin (4 : ℕ)) (y : ℝ), (8 : ℝ) * A.colBudget + (↑(bf.tmplPath (AD.cat l ++
           hcat l) y) : ℝ) ≤ (8 : ℝ) * A.colBudget + ((1 : ℝ) + (↑AD.Mp : ℝ)) * Nl),
@@ -1105,20 +1271,14 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
         I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2}
       ∀ (_ : S1 ⊆ S0) (_ : S1 ⊆ A.cells) (_ : ∀ I ∈ A.cells, ((I.1 - A.R.1) / (↑S.K : ℤ)).toNat <
         A.treeDepth + (1 : ℕ)) (_ : ∀ I ∈ A.cells, A.blkStart S.K I.1 ∈ Finset.image (fun (β : ℕ)
-        => A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) (_ : ∀ I ∈ S1, ∀ (l :
-        Fin (4 : ℕ)), D.u ≠ some l → ∀ (w : fp.TestName I Unit), fp.MainRk w → (fp.testOf l I (fun
-        (_ : Unit) => bf.basicIn fp.Mc l I) w).Pass A.G (bf.origCols l) I A.csrc A.Hsrc bf.vtag
-        (A.w I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.testOf l I (fun (_ : Unit) =>
-        bf.basicIn fp.Mc l I) w).r) fp.mH (D.cat l)) (_ : ∀ I ∈ S1, ∀ (a : Fin (4 : ℕ)) (w :
-        fp.HelperName I (Fin A.famVtxBound)), (fp.helperOf a I (fun (i : Fin A.famVtxBound) =>
-        (D.toLeafQ qG).sv a (gE I i) I) w).Pass A.G (bf.origCols a) I A.csrc A.Hsrc bf.vtag (A.w
-        I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.Lc + (5 : ℕ))) fp.mH (D.cat a)) (_ : ∀ (R :
-        ℕ), (1 : ℕ) ≤ R → R ≤ fp.Lc + (4 : ℕ) → catThreshold A.famVtxBound AD.τ₃ AD.n R *
-        (A.colBudget * √(AD.n (R - (1 : ℕ)))) ≤ AD.τ₃) (_ : catThreshold A.famVtxBound AD.τ₃ AD.n
-        (fp.Lc + (5 : ℕ)) * (A.colBudget * √(AD.n (fp.Lc + (4 : ℕ)))) ≤ AD.τ₃) (_ : ∀ (R : ℕ), (0
-        : ℝ) ≤ catThreshold A.famVtxBound AD.τ₃ AD.n R) (_ : ∀ I ∈ S1, ∀ (l : Fin (4 : ℕ)), ∀ r ≤
-        fp.Lc + (4 : ℕ), ∀ (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l)
-        I r M d).card : ℝ) ≤ AD.n r),
+        => A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) (_ :
+        LeafEstimateMainTests AD D S1) (_ : LeafEstimateHelperTests AD D S1 qG gE) (_ : ∀ (R : ℕ),
+        (1 : ℕ) ≤ R → R ≤ fp.Lc + (4 : ℕ) → catThreshold A.famVtxBound AD.τ₃ AD.n R * (A.colBudget
+        * √(AD.n (R - (1 : ℕ)))) ≤ AD.τ₃) (_ : catThreshold A.famVtxBound AD.τ₃ AD.n (fp.Lc + (5 :
+        ℕ)) * (A.colBudget * √(AD.n (fp.Lc + (4 : ℕ)))) ≤ AD.τ₃) (_ : ∀ (R : ℕ), (0 : ℝ) ≤
+        catThreshold A.famVtxBound AD.τ₃ AD.n R) (_ : ∀ I ∈ S1, ∀ (l : Fin (4 : ℕ)), ∀ r ≤ fp.Lc +
+        (4 : ℕ), ∀ (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l) I r M
+        d).card : ℝ) ≤ AD.n r),
       let NH : ℝ := (2 : ℝ) * A.colBudget + ((1 : ℝ) + (↑AD.Mp : ℝ)) * Nl
       ∀ (_ : ∀ I ∈ S1, ∀ (a : Fin (4 : ℕ)) (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc
           (bf.origCols a) (D.cat a) I (fp.Lc + (5 : ℕ)) M d).card : ℝ) ≤ NH),
@@ -1133,31 +1293,20 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
       let Os : Finset (Fin (4 : ℕ) × Fin (4 : ℕ) × ℕ × ℕ × ℕ × ℕ) :=
         FamParams.SideLeafM.nOs ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))
       ∀ (_ : Os = FamParams.SideLeafM.nOs ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))),
-      let Cjg : ℝ := ((↑((2 : ℕ) * A.famFuel + (2 : ℕ)) : ℝ) + (1 : ℝ)) ^ (2 : ℕ) * Real.exp ((2 :
-        ℝ) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ)
-        + (7 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)))
-      ∀ (_ : Cjg = ((↑((2 : ℕ) * A.famFuel + (2 : ℕ)) : ℝ) + (1 : ℝ)) ^ (2 : ℕ) * Real.exp ((2 :
-          ℝ) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) +
-          (↑cc : ℝ) + (7 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)))),
-      let Γa : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * ((2 : ℝ)
-        * FamParams.capV A cc (↑k : ℝ) + (16 : ℝ) * (Cjg * FamParams.SideInput.sideB0 A cc (↑k :
-        ℝ) Vl0) + (16 : ℝ) * ((↑Nb : ℝ) * (Cjg * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ))))) +
-        FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1
-      ∀ (_ : Γa = fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * ((2 : ℝ) * FamParams.capV
-        A cc (↑k : ℝ) + (16 : ℝ) * (Cjg * FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) + (16 : ℝ)
-        * ((↑Nb : ℝ) * (Cjg * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ))))) +
-        FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1) (_ : ∀ (a :
-        Fin (4 : ℕ)), D.u ≠ some a → fp.stackEA Os (D.cat a) (D.mbs a) (D.toLeafQ qG).Dpre Nb
-        (FamParams.capV A cc (↑k : ℝ)) (FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ : Fin (4
-        : ℕ)) => Vl0) a)) ≤ ((↑fp.P : ℝ) + (2 : ℝ)) * Γa a * dyadicGridLength A.G A.R.1),
-      let Γb : Fin (4 : ℕ) → ℝ :=
-        fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ)
-          + FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1
-      ∀ (_ : Γb = fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k
-          : ℝ) + FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1)
-        (_ : ∀ (b : Fin (4 : ℕ)), D.u ≠ some b → (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A
-          cc (↑k : ℝ) + FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ : Fin (4 : ℕ)) =>
-          Vl0) b)) ≤ Γb b * dyadicGridLength A.G A.R.1),
+      let Cjg : ℝ := leafEstimateJumpConstant A cc k
+      ∀ (_ : Cjg = leafEstimateJumpConstant A cc k),
+      let Γa : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => leafEstimateStackConstant A cc k Os Nb
+        Cjg Vl0
+      ∀ (_ : Γa = fun (_ : Fin (4 : ℕ)) => leafEstimateStackConstant A cc k Os Nb Cjg Vl0) (_ : ∀
+          (a : Fin (4 : ℕ)), D.u ≠ some a → fp.stackEA Os (D.cat a) (D.mbs a) (D.toLeafQ qG).Dpre
+          Nb (FamParams.capV A cc (↑k : ℝ)) (FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ :
+          Fin (4 : ℕ)) => Vl0) a)) ≤ ((↑fp.P : ℝ) + (2 : ℝ)) * Γa a * dyadicGridLength A.G A.R.1),
+      let Γb : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => leafEstimateFlatConstant A cc k Os Nb
+        Vl0
+      ∀ (_ : Γb = fun (_ : Fin (4 : ℕ)) => leafEstimateFlatConstant A cc k Os Nb Vl0) (_ : ∀ (b :
+          Fin (4 : ℕ)), D.u ≠ some b → (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ)
+          + FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ : Fin (4 : ℕ)) => Vl0) b)) ≤ Γb b *
+          dyadicGridLength A.G A.R.1),
       let ΓU : ℝ := (↑Os.card : ℝ) * ((2 : ℝ) * ((4 : ℝ) * E * dyadicGridLength A.G A.R.1)) /
           dyadicGridLength A.G A.R.1
       ∀ (_ : ΓU = (↑Os.card : ℝ) * ((2 : ℝ) * ((4 : ℝ) * E * dyadicGridLength A.G A.R.1)) /
@@ -1173,42 +1322,23 @@ private def LeafEstimateStage6Statement (context : LeafEstimateContext) : Prop :
         (D.withQ0 (qG G)).PrinOK G δ fp.Hed (fp.Kstar Dm0 dB Hm δ Nl kD δ) (fp.Kstar Dm0 dB Hm δ
         Nl kD δ)) (_ : ∀ G ∈ gset, (D.withQ0 (qG G)).Stab) (_ : ∀ (j : Fin (4 : ℕ)) (G : ↥gset),
         D.c j (↑G : bf.Grp) = c j G),
-      let Gq : ℝ :=
-        Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ))
-          + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ))
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∑ G : ↥gset, ∑ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-        β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ‖(Ms l (↑G : bf.Grp)).blockSide (S.withQ0
-        (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) b (fp.retainedV (↑G : bf.Grp) b S.K)
-        (c l G b)‖ ^ (2 : ℕ) ≤ (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) * Real.log ((2 : ℝ) *
-        S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Gq + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ))
-        * dyadicGridLength A.G A.R.1) (_ : Vl0 = (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) *
-        Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Gq + (2 : ℝ) * (1 : ℝ) /
-        S.Dstar ^ (394 : ℕ))) (_ : Gq = Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 :
-        ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 :
-        ℝ) * (↑k : ℝ))) ^ (2 : ℕ))),
+      let Gq : ℝ := leafEstimateGrowth cc k
+      ∀ (_ : LeafEstimateSideEnergyBound hA6 qG c Gq) (_ : Vl0 = (24 : ℝ) * ((↑⌊(180 : ℝ) *
+          (↑S.dmax : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Gq + (2
+          : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ))) (_ : Gq = leafEstimateGrowth cc k),
       let Mt : ℝ := (24 : ℝ) * ((2 : ℝ) * Gq + (2 : ℝ) * (↑S.K : ℝ) * Vl0) * (↑(Finset.range
         (S.Jstar + (1 : ℕ)) ×ˢ Ts ×ˢ dyThr ε U S.Dstar).card : ℝ) / ρ
       ∀ (_ : Mt = (24 : ℝ) * ((2 : ℝ) * Gq + (2 : ℝ) * (↑S.K : ℝ) * Vl0) * (↑(Finset.range
-          (S.Jstar + (1 : ℕ)) ×ˢ Ts ×ˢ dyThr ε U S.Dstar).card : ℝ) / ρ)
-        (_ : ∀ (j : Fin (4 : ℕ)) (y : ℝ), ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ t
-          ∈ Finset.range (Nat.log (2 : ℕ) ⌊D.S.Dstar⌋₊ + (1 : ℕ)) ×ˢ Finset.range (Nat.log
-          (2 : ℕ) ⌊D.S.Dstar⌋₊ + (1 : ℕ)), ∀ σ ∈ dyThr ε U S.Dstar, ∑ G : ↥gset,
-          (↑(Finset.image (fun (p : (ℤ × ℤ) × ℤ × (ℤ × ℤ) × (D.Ms j (↑G : bf.Grp)).Md) =>
-          (Rr j h t G).rep p.2) ({p ∈ fp.useInst (↑G : bf.Grp) D.S.K (Rr j h t G).Nd | (∀ e
-          ∈ Cut j, ¬dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧ y ∈
-          dyadicGridCell A.G p.1.1 p.1.2 ∧ σ ^ (2 : ℕ) ≤ (D.Ms j (↑G : bf.Grp)).nodeSize
-          (D.withQ0 (qG (↑G : bf.Grp))).S D.hA D.SP (D.c j (↑G : bf.Grp)) h p})).card : ℝ) ≤
-          Mt * σ ^ (-2 : ℝ))
-        (_ : ∀ I ∈ S1, ∀ G ∈ gs I, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ (j : Fin
-          (4 : ℕ)), ∀ F ∈ (D.withQ0 (qG G)).goodCls G I j h, (D.withQ0 (qG G)).clsSize G I j
-          F ≤ U)
-        (_ : √(D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
-          : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ) ≤ U)
-        (_ : (2 : ℝ) ^ ⌊Real.logb (2 : ℝ) (S.Dstar ^ (250 : ℕ))⌋₊ ≤ S.Dstar ^ (250 : ℕ) ∧ S.Dstar
-          ^ (250 : ℕ) < (2 : ℝ) ^ (⌊Real.logb (2 : ℝ) (S.Dstar ^ (250 : ℕ))⌋₊ + (1 : ℕ)))
-        (_ : ∀ G ∈ gset, (∀ (j : Fin (4 : ℕ)), (8 : ℝ) * (D.Ms j G).Λ ≤ D.S.Ξ) ∧ (∀ (j : Fin (4 :
-          ℕ)), (D.Ms j G).zc = bf.vtag (bf.grpCenter d G)) ∧ (bf.vtag (bf.grpCenter d
-          G)).dim ≤ D.S.dmax),
+          (S.Jstar + (1 : ℕ)) ×ˢ Ts ×ˢ dyThr ε U S.Dstar).card : ℝ) / ρ) (_ : LeafEstimateTopCount
+          D qG Rr Cut U ε S.Dstar Mt) (_ : ∀ I ∈ S1, ∀ G ∈ gs I, ∀ h ∈ ModeComponents.upperHeights
+          D.SP.Jst D.SP.δs, ∀ (j : Fin (4 : ℕ)), ∀ F ∈ (D.withQ0 (qG G)).goodCls G I j h,
+          (D.withQ0 (qG G)).clsSize G I j F ≤ U) (_ : √(D.Tside qG ((2 : ℕ) ^ A.famFuel) ((2 : ℕ)
+          * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k : ℝ) (fun (_ : Fin (4 : ℕ)) => Vl0) ρ) ≤ U) (_ :
+          (2 : ℝ) ^ ⌊Real.logb (2 : ℝ) (S.Dstar ^ (250 : ℕ))⌋₊ ≤ S.Dstar ^ (250 : ℕ) ∧ S.Dstar ^
+          (250 : ℕ) < (2 : ℝ) ^ (⌊Real.logb (2 : ℝ) (S.Dstar ^ (250 : ℕ))⌋₊ + (1 : ℕ))) (_ : ∀ G ∈
+          gset, (∀ (j : Fin (4 : ℕ)), (8 : ℝ) * (D.Ms j G).Λ ≤ D.S.Ξ) ∧ (∀ (j : Fin (4 : ℕ)),
+          (D.Ms j G).zc = bf.vtag (bf.grpCenter d G)) ∧ (bf.vtag (bf.grpCenter d G)).dim ≤
+          D.S.dmax),
       LeafEstimateConclusion κ c₀ cc Cl A bf k η₀ q hq2 hq3 Nd p AD δ ρ kD fp Lf ks
 
 open scoped Classical in
@@ -1216,36 +1346,23 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
       ..
     } =>
-    exact ∀ (_ : ∀ {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
-      (fp : bf.FamParams) (dB : ℕ) {H δc N k δ : ℝ}, (1 : ℝ) ≤ k → (↑fp.Lc : ℝ) + (6 : ℝ) ≤ k ^
-      (cc + (6 : ℕ)) → (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ (k * (↑fp.P : ℝ)) ^ (cc + (6 : ℕ)) → (↑dB : ℝ) ≤
-      k ^ (cc + (6 : ℕ)) → (2 : ℝ) ≤ fp.Hed → Real.log fp.Hed ≤ k ^ (cc + (6 : ℕ)) → (1 : ℝ) ≤ H →
-      Real.log H ≤ k ^ (cc + (6 : ℕ)) → (0 : ℝ) < δc → δc⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 :
-      ℝ) ≤ N → N ≤ Real.exp (k ^ (cc + (6 : ℕ))) → A.colBudget ≤ Real.exp (k ^ (cc + (6 : ℕ))) →
-      (0 : ℝ) < δ → δ⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → Real.log (fp.modeStarG Dm0 dB H δc N k
-      δ) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg ∧ Real.log ((2 : ℝ) ^ (fp.Kstar Dm0 dB H δc N k δ +
-      (1 : ℕ))) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
+    exact ∀ (_ : LeafEstimateModeStarBound cc Dm0 Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
       ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength
       A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)), ∀ (_ : A.SubRootProps η₀ E), ∀
       (_ : A.cells.Nonempty), ∀ (_ : A.DepthWin Nd), ∀ (_ : (1 : ℝ) ≤ (↑k : ℝ)),
       let fp : bf.FamParams := (leafEstimateParameters κ c₀ A bf p AD)
       let dB : ℕ := (leafEstimateDimensionBound κ c₀ A)
-      ∀ (_ : (↑fp.Lc : ℝ) + (6 : ℝ) ≤ (↑k : ℝ) ^ cc ∧ (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ ((↑k : ℝ) *
-          (↑fp.P : ℝ)) ^ cc ∧ (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc ∧ Real.log fp.Hed ≤ (↑k : ℝ) ^ cc ∧
-          Real.log A.Hsrc ≤ (↑k : ℝ) ^ cc ∧ Real.log (max A.H padW) ≤ (↑k : ℝ) ^ cc ∧ δ⁻¹ ≤
-          Real.exp kD ∧ E ≤ (↑k : ℝ) ^ cc ∧ ρ⁻¹ ≤ (↑k : ℝ) ^ cc ∧ (2 : ℝ) + Real.log
-          bumpConst + (100 : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ^ cc ≤ kD ∧ (2 : ℝ) ≤ (↑k : ℝ) ∧ (0 :
-          ℝ) ≤ Real.log bumpConst),
+      ∀ (_ : LeafEstimateStandingBounds cc k E δ ρ kD fp dB),
       ∀ (_ : (8 : ℝ) * (↑dB : ℝ) * δ ≤ (1 : ℝ)),
       let Nl : ℝ := (leafEstimatePopulation κ c₀ A bf p AD fp)
       ∀ (_ : Monotone AD.n),
@@ -1256,12 +1373,8 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
           ℝ) ≤ fp.Hed),
       ∀ (_ : (↑S.dmax : ℝ) ≤ S.Dstar),
       ∀ (_ : (↑S.Q0 : ℝ) * (2 : ℝ) ^ (fp.Kstar Dm0 dB Hm δ Nl kD δ + (1 : ℕ)) ≤ S.Bstar),
-      ∀ (_ : Real.log S.H ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0
-          dB Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ)
-          Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (12 : ℕ)),
-      ∀ (_ : (↑S.K : ℝ) ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB
-          Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl)
-          + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (16 : ℕ)),
+      ∀ (_ : Real.log S.H ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (12 : ℕ)),
+      ∀ (_ : (↑S.K : ℝ) ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (16 : ℕ)),
       let Lf : SearchLeaf := (leafEstimateLeaf κ c₀ A bf p s fp)
       let ks : ℕ := (leafEstimateGroupLevel Lf)
       let S0 : Finset (ℤ × ℤ) := (leafEstimateSurvivingCells κ c₀ A bf p AD fp)
@@ -1280,20 +1393,14 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
           G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Bσ = (1 : ℝ) ∧ ∀ (V : ℤ × ℤ), (Ms l
           G).alive V = ∅),
       ∀ (_ : S.Dstar = fp.modeStarG Dm0 dB Hm δ Nl kD δ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, (∀ (q : (Ms l G).Key), (Ms l G).dvOf q + (Ms l
-          G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Λ ≤ S.Dstar ∧ gaugeSqNorm (Ms l G).zc.dim
-          (Ms l G).δc ≤ S.Dstar ∧ (2 : ℝ) * gaugeTail (Ms l G).zc.dim (Ms l G).δc / (2 : ℝ) ^
-          fp.Kstar Dm0 dB Hm δ Nl kD δ * S.Dstar ^ (300 : ℕ) ≤ (1 : ℝ) ∧ (∀ (m : (Ms l G).Md),
-          S.Dstar⁻¹ ≤ (Ms l G).L.εM m) ∧ (∀ (V : ℤ × ℤ), (↑((Ms l G).alive V).card : ℝ) ≤ S.Dstar)
-          ∧ ∀ (V : ℤ × ℤ), (↑(Finset.image (Ms l G).keyOf ((Ms l G).alive V)).card : ℝ) ≤ Nl),
+      ∀ (_ : LeafEstimateModeSystemBounds Dm0 dB Hm δ Nl kD fp S gset Ms),
       ∀ (hA6 : (6 : ℝ) ≤ S.A0),
       let qG : bf.Grp → ℕ := fun (G : bf.Grp) => clearInt (bf.vtag (bf.grpCenter d G)).C
       ∀ (_ : ∀ (G : bf.Grp), (1 : ℕ) ≤ qG G ∧ qG G ≤ S.Q0),
       ∀ (Vl0 : ℝ),
       ∀ (_ : Vl0 = (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 /
-          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) *
-          ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) +
-          Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ))),
+          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (leafEstimateGrowth cc k + (2 : ℝ) * (1 : ℝ) / S.Dstar ^
+          (394 : ℕ))),
       ∀ (U : ℝ),
       ∀ (_ : U = max ((2 : ℝ) * (A.colBudget + (2 : ℝ)) * S.Dstar ^ (2 : ℕ)) √(TsideF A fp.P S.K
           (A.uslot p) ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
@@ -1337,11 +1444,7 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
           (Ms l (↑G : bf.Grp)).cellOf),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), fp.bbase (Lf.role l) + fp.P ≤ fp.Hmax),
       ∀ (_ : (4 : ℝ) ≤ Nl),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), (Finset.card ({q : ↥gset × (bf.Lab ⊕ Fin fp.Mc) | ∃ I ∈
-          A.cells, (∃ (k' : ℕ), fp.Cert k' (↑q.1 : bf.Grp) I) ∧ ∃ (p_1 : Fin fp.P), y ∈
-          dyadicGridCell A.G I.1 I.2 ∧ q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat
-          l) I (fp.brank (Lf.role l)) (fp.bmask I (↑q.1 : bf.Grp) (Lf.role l) ((↑p_1 : ℕ) +
-          (1 : ℕ))) d})) ≤ BN),
+      ∀ (_ : LeafEstimateMainLabelCount AD d fp Lf gset BN),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∑ G : ↥gset, (↑((Ms l (↑G : bf.Grp)).ptSet y).card : ℝ)
           ≤ S.Dstar),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), (2 : ℝ) * ((↑S.Q0 : ℝ) * ((3 : ℝ) * ((Ms l (↑G :
@@ -1350,43 +1453,14 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), (↑(Lf.layers l).length : ℝ) ≤ (↑cc : ℝ) * (Real.log (↑k : ℝ) +
           (1 : ℝ))),
       ∀ (c : (l : Fin (4 : ℕ)) → (G : ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-          β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp)
-          b S.K, ∑ m ∈ (Ms l (↑G : bf.Grp)).alive (ancAt A.G J (b - (4 : ℤ) * (↑S.K : ℤ))),
-          ‖c l G b J m‖ ^ (2 : ℕ) ≤ (4 : ℝ) * S.Dstar ^ (2 : ℕ) * (1 : ℝ)),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∑ G : ↥gset, ∑ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K
-          * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ‖(Ms l (↑G : bf.Grp)).blockSide
-          (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) b (fp.retainedV
-          (↑G : bf.Grp) b S.K) (c l G b)‖ ^ (2 : ℕ) ≤ (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax :
-          ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp
-          (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc
-          : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ))
-          + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ)) * dyadicGridLength A.G A.R.1),
+      ∀ (_ : LeafEstimateCoefficientBound fp S c),
+      ∀ (_ : LeafEstimateSideEnergyBound hA6 qG c (leafEstimateGrowth cc k)),
       ∀ (Rr : (l : Fin (4 : ℕ)) → (h : ℕ) → ℕ × ℕ → (G : ↥gset) → (Ms l (↑G : bf.Grp)).RepClass
           (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) (10 : ℕ) h),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ h ≤ S.Jstar, ∀ (t : ℕ × ℕ) (G : ↥gset), (Rr l h t G).Nd = {c
-          ∈ (Ms l (↑G : bf.Grp)).succNodes (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams
-          (1 / 1024 : ℝ)) (fp.retainedPairs (↑G : bf.Grp) (Finset.image (fun (β : ℕ) =>
-          A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) S.K) h | (Ms l
-          (↑G : bf.Grp)).nodeType1 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c = t.1 ∧
-          (Ms l (↑G : bf.Grp)).nodeType2 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c =
-          t.2}),
+      ∀ (_ : LeafEstimateRepNodes Rr),
       ∀ (Cut : Fin (4 : ℕ) → Finset (ℤ × ℤ)),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), dyadicRootLength A.G (Cut l) ≤ ρ * dyadicGridLength A.G A.R.1),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∀ h ∈ Finset.range (S.Jstar + (1 : ℕ)), ∀ t ∈ Ts, ∀ σ ∈
-          dyThr ε U S.Dstar, ∑ G : ↥gset, (↑(Finset.image (fun (p : (ℤ × ℤ) × ℤ × (ℤ × ℤ) × (Ms l
-          (↑G : bf.Grp)).Md) => (Rr l h t G).rep p.2) ({p ∈ fp.useInst (↑G : bf.Grp) S.K (Rr l h t
-          G).Nd | (∀ e ∈ Cut l, ¬dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧ y
-          ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧ σ ^ (2 : ℕ) ≤ (Ms l (↑G : bf.Grp)).nodeSize (S.withQ0
-          (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) (c l G) h p})).card : ℝ) ≤ min
-          S.Dstar ((24 : ℝ) * ((2 : ℝ) * Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 :
-          ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 :
-          ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (↑S.K : ℝ) * ((24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax
-          : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp (((6144
-          : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 :
-          ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (1 :
-          ℝ) / S.Dstar ^ (394 : ℕ)))) * (↑(Finset.range (S.Jstar + (1 : ℕ)) ×ˢ Ts ×ˢ dyThr ε U
-          S.Dstar).card : ℝ) / (ρ * σ ^ (2 : ℕ)))),
+      ∀ (_ : LeafEstimateRepCount cc k ρ U ε Ts c Rr Cut),
       let cf : (l : Fin (4 : ℕ)) → (G : bf.Grp) → ℤ → ℤ × ℤ → (Ms l G).Md → ℂ :=
         fun (l : Fin (4 : ℕ)) (G : bf.Grp) => if hG : G ∈ gset then c l ⟨G, hG⟩ else fun _ _
           _ => (0 : ℂ)
@@ -1400,10 +1474,7 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
           else default
       ∀ (_ : ∀ (I : ℤ × ℤ), ∀ G ∈ gs I, ∃ (i : Fin A.famVtxBound), gE I i = G),
       ∀ (hcat : Fin (4 : ℕ) → List (CatCol bf.Vtx)),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ d ∈ hcat l, d.birth ∈ AD.Tc ∧ d.rank = fp.Lc + (5 : ℕ) ∧ (∃
-          (M : fp.MaskName d.birth), fp.maskOf d.birth M d.tag) ∧ ∃ R ∈ residueBox (bf.vtag
-          d.tag).dim (9 : ℕ), ∃ (γ : ℝ), d = templateCol (bf.vtag d.tag) l R γ d.birth
-          d.rank d.tag),
+      ∀ (_ : LeafEstimateHelperColumns AD fp hcat),
       ∀ (hmbb : ∀ (l : Fin (4 : ℕ)), ∀ e ∈ AD.cat l ++ hcat l, e.birth ∈ A.cells),
       ∀ (hmbT : ∀ (l : Fin (4 : ℕ)) (y : ℝ), (8 : ℝ) * A.colBudget + (↑(bf.tmplPath (AD.cat l ++
           hcat l) y) : ℝ) ≤ (8 : ℝ) * A.colBudget + ((1 : ℝ) + (↑AD.Mp : ℝ)) * Nl),
@@ -1417,20 +1488,14 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
         I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2}
       ∀ (_ : S1 ⊆ S0) (_ : S1 ⊆ A.cells) (_ : ∀ I ∈ A.cells, ((I.1 - A.R.1) / (↑S.K : ℤ)).toNat <
         A.treeDepth + (1 : ℕ)) (_ : ∀ I ∈ A.cells, A.blkStart S.K I.1 ∈ Finset.image (fun (β : ℕ)
-        => A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) (_ : ∀ I ∈ S1, ∀ (l :
-        Fin (4 : ℕ)), D.u ≠ some l → ∀ (w : fp.TestName I Unit), fp.MainRk w → (fp.testOf l I (fun
-        (_ : Unit) => bf.basicIn fp.Mc l I) w).Pass A.G (bf.origCols l) I A.csrc A.Hsrc bf.vtag
-        (A.w I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.testOf l I (fun (_ : Unit) =>
-        bf.basicIn fp.Mc l I) w).r) fp.mH (D.cat l)) (_ : ∀ I ∈ S1, ∀ (a : Fin (4 : ℕ)) (w :
-        fp.HelperName I (Fin A.famVtxBound)), (fp.helperOf a I (fun (i : Fin A.famVtxBound) =>
-        (D.toLeafQ qG).sv a (gE I i) I) w).Pass A.G (bf.origCols a) I A.csrc A.Hsrc bf.vtag (A.w
-        I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.Lc + (5 : ℕ))) fp.mH (D.cat a)) (_ : ∀ (R :
-        ℕ), (1 : ℕ) ≤ R → R ≤ fp.Lc + (4 : ℕ) → catThreshold A.famVtxBound AD.τ₃ AD.n R *
-        (A.colBudget * √(AD.n (R - (1 : ℕ)))) ≤ AD.τ₃) (_ : catThreshold A.famVtxBound AD.τ₃ AD.n
-        (fp.Lc + (5 : ℕ)) * (A.colBudget * √(AD.n (fp.Lc + (4 : ℕ)))) ≤ AD.τ₃) (_ : ∀ (R : ℕ), (0
-        : ℝ) ≤ catThreshold A.famVtxBound AD.τ₃ AD.n R) (_ : ∀ I ∈ S1, ∀ (l : Fin (4 : ℕ)), ∀ r ≤
-        fp.Lc + (4 : ℕ), ∀ (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l)
-        I r M d).card : ℝ) ≤ AD.n r),
+        => A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) (_ :
+        LeafEstimateMainTests AD D S1) (_ : LeafEstimateHelperTests AD D S1 qG gE) (_ : ∀ (R : ℕ),
+        (1 : ℕ) ≤ R → R ≤ fp.Lc + (4 : ℕ) → catThreshold A.famVtxBound AD.τ₃ AD.n R * (A.colBudget
+        * √(AD.n (R - (1 : ℕ)))) ≤ AD.τ₃) (_ : catThreshold A.famVtxBound AD.τ₃ AD.n (fp.Lc + (5 :
+        ℕ)) * (A.colBudget * √(AD.n (fp.Lc + (4 : ℕ)))) ≤ AD.τ₃) (_ : ∀ (R : ℕ), (0 : ℝ) ≤
+        catThreshold A.famVtxBound AD.τ₃ AD.n R) (_ : ∀ I ∈ S1, ∀ (l : Fin (4 : ℕ)), ∀ r ≤ fp.Lc +
+        (4 : ℕ), ∀ (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l) I r M
+        d).card : ℝ) ≤ AD.n r),
       let NH : ℝ := (2 : ℝ) * A.colBudget + ((1 : ℝ) + (↑AD.Mp : ℝ)) * Nl
       ∀ (_ : ∀ I ∈ S1, ∀ (a : Fin (4 : ℕ)) (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc
           (bf.origCols a) (D.cat a) I (fp.Lc + (5 : ℕ)) M d).card : ℝ) ≤ NH),
@@ -1445,31 +1510,20 @@ private def LeafEstimateStage5Statement (context : LeafEstimateContext) : Prop :
       let Os : Finset (Fin (4 : ℕ) × Fin (4 : ℕ) × ℕ × ℕ × ℕ × ℕ) :=
         FamParams.SideLeafM.nOs ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))
       ∀ (_ : Os = FamParams.SideLeafM.nOs ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ))),
-      let Cjg : ℝ := ((↑((2 : ℕ) * A.famFuel + (2 : ℕ)) : ℝ) + (1 : ℝ)) ^ (2 : ℕ) * Real.exp ((2 :
-        ℝ) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ)
-        + (7 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)))
-      ∀ (_ : Cjg = ((↑((2 : ℕ) * A.famFuel + (2 : ℕ)) : ℝ) + (1 : ℝ)) ^ (2 : ℕ) * Real.exp ((2 :
-          ℝ) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) +
-          (↑cc : ℝ) + (7 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)))),
-      let Γa : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * ((2 : ℝ)
-        * FamParams.capV A cc (↑k : ℝ) + (16 : ℝ) * (Cjg * FamParams.SideInput.sideB0 A cc (↑k :
-        ℝ) Vl0) + (16 : ℝ) * ((↑Nb : ℝ) * (Cjg * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ))))) +
-        FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1
-      ∀ (_ : Γa = fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * ((2 : ℝ) * FamParams.capV
-        A cc (↑k : ℝ) + (16 : ℝ) * (Cjg * FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) + (16 : ℝ)
-        * ((↑Nb : ℝ) * (Cjg * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ))))) +
-        FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1) (_ : ∀ (a :
-        Fin (4 : ℕ)), D.u ≠ some a → fp.stackEA Os (D.cat a) (D.mbs a) (D.toLeafQ qG).Dpre Nb
-        (FamParams.capV A cc (↑k : ℝ)) (FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ : Fin (4
-        : ℕ)) => Vl0) a)) ≤ ((↑fp.P : ℝ) + (2 : ℝ)) * Γa a * dyadicGridLength A.G A.R.1),
-      let Γb : Fin (4 : ℕ) → ℝ :=
-        fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ)
-          + FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1
-      ∀ (_ : Γb = fun (_ : Fin (4 : ℕ)) => (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k
-          : ℝ) + FamParams.SideInput.sideB0 A cc (↑k : ℝ) Vl0) / dyadicGridLength A.G A.R.1)
-        (_ : ∀ (b : Fin (4 : ℕ)), D.u ≠ some b → (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A
-          cc (↑k : ℝ) + FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ : Fin (4 : ℕ)) =>
-          Vl0) b)) ≤ Γb b * dyadicGridLength A.G A.R.1),
+      let Cjg : ℝ := leafEstimateJumpConstant A cc k
+      ∀ (_ : Cjg = leafEstimateJumpConstant A cc k),
+      let Γa : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => leafEstimateStackConstant A cc k Os Nb
+        Cjg Vl0
+      ∀ (_ : Γa = fun (_ : Fin (4 : ℕ)) => leafEstimateStackConstant A cc k Os Nb Cjg Vl0) (_ : ∀
+          (a : Fin (4 : ℕ)), D.u ≠ some a → fp.stackEA Os (D.cat a) (D.mbs a) (D.toLeafQ qG).Dpre
+          Nb (FamParams.capV A cc (↑k : ℝ)) (FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ :
+          Fin (4 : ℕ)) => Vl0) a)) ≤ ((↑fp.P : ℝ) + (2 : ℝ)) * Γa a * dyadicGridLength A.G A.R.1),
+      let Γb : Fin (4 : ℕ) → ℝ := fun (_ : Fin (4 : ℕ)) => leafEstimateFlatConstant A cc k Os Nb
+        Vl0
+      ∀ (_ : Γb = fun (_ : Fin (4 : ℕ)) => leafEstimateFlatConstant A cc k Os Nb Vl0) (_ : ∀ (b :
+          Fin (4 : ℕ)), D.u ≠ some b → (↑Os.card : ℝ) * ((↑Nb : ℝ) * FamParams.capV A cc (↑k : ℝ)
+          + FamParams.SideInput.sideB0 A cc (↑k : ℝ) ((fun (_ : Fin (4 : ℕ)) => Vl0) b)) ≤ Γb b *
+          dyadicGridLength A.G A.R.1),
       let ΓU : ℝ := (↑Os.card : ℝ) * ((2 : ℝ) * ((4 : ℝ) * E * dyadicGridLength A.G A.R.1)) /
           dyadicGridLength A.G A.R.1
       ∀ (_ : ΓU = (↑Os.card : ℝ) * ((2 : ℝ) * ((4 : ℝ) * E * dyadicGridLength A.G A.R.1)) /
@@ -1489,36 +1543,23 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
       ..
     } =>
-    exact ∀ (_ : ∀ {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
-      (fp : bf.FamParams) (dB : ℕ) {H δc N k δ : ℝ}, (1 : ℝ) ≤ k → (↑fp.Lc : ℝ) + (6 : ℝ) ≤ k ^
-      (cc + (6 : ℕ)) → (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ (k * (↑fp.P : ℝ)) ^ (cc + (6 : ℕ)) → (↑dB : ℝ) ≤
-      k ^ (cc + (6 : ℕ)) → (2 : ℝ) ≤ fp.Hed → Real.log fp.Hed ≤ k ^ (cc + (6 : ℕ)) → (1 : ℝ) ≤ H →
-      Real.log H ≤ k ^ (cc + (6 : ℕ)) → (0 : ℝ) < δc → δc⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 :
-      ℝ) ≤ N → N ≤ Real.exp (k ^ (cc + (6 : ℕ))) → A.colBudget ≤ Real.exp (k ^ (cc + (6 : ℕ))) →
-      (0 : ℝ) < δ → δ⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → Real.log (fp.modeStarG Dm0 dB H δc N k
-      δ) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg ∧ Real.log ((2 : ℝ) ^ (fp.Kstar Dm0 dB H δc N k δ +
-      (1 : ℕ))) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
+    exact ∀ (_ : LeafEstimateModeStarBound cc Dm0 Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
       ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength
       A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)), ∀ (_ : A.SubRootProps η₀ E), ∀
       (_ : A.cells.Nonempty), ∀ (_ : A.DepthWin Nd), ∀ (_ : (1 : ℝ) ≤ (↑k : ℝ)),
       let fp : bf.FamParams := (leafEstimateParameters κ c₀ A bf p AD)
       let dB : ℕ := (leafEstimateDimensionBound κ c₀ A)
-      ∀ (_ : (↑fp.Lc : ℝ) + (6 : ℝ) ≤ (↑k : ℝ) ^ cc ∧ (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ ((↑k : ℝ) *
-          (↑fp.P : ℝ)) ^ cc ∧ (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc ∧ Real.log fp.Hed ≤ (↑k : ℝ) ^ cc ∧
-          Real.log A.Hsrc ≤ (↑k : ℝ) ^ cc ∧ Real.log (max A.H padW) ≤ (↑k : ℝ) ^ cc ∧ δ⁻¹ ≤
-          Real.exp kD ∧ E ≤ (↑k : ℝ) ^ cc ∧ ρ⁻¹ ≤ (↑k : ℝ) ^ cc ∧ (2 : ℝ) + Real.log
-          bumpConst + (100 : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ^ cc ≤ kD ∧ (2 : ℝ) ≤ (↑k : ℝ) ∧ (0 :
-          ℝ) ≤ Real.log bumpConst),
+      ∀ (_ : LeafEstimateStandingBounds cc k E δ ρ kD fp dB),
       ∀ (_ : (8 : ℝ) * (↑dB : ℝ) * δ ≤ (1 : ℝ)),
       let Nl : ℝ := (leafEstimatePopulation κ c₀ A bf p AD fp)
       ∀ (_ : Monotone AD.n),
@@ -1529,12 +1570,8 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
           ℝ) ≤ fp.Hed),
       ∀ (_ : (↑S.dmax : ℝ) ≤ S.Dstar),
       ∀ (_ : (↑S.Q0 : ℝ) * (2 : ℝ) ^ (fp.Kstar Dm0 dB Hm δ Nl kD δ + (1 : ℕ)) ≤ S.Bstar),
-      ∀ (_ : Real.log S.H ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0
-          dB Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ)
-          Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (12 : ℕ)),
-      ∀ (_ : (↑S.K : ℝ) ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB
-          Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl)
-          + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (16 : ℕ)),
+      ∀ (_ : Real.log S.H ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (12 : ℕ)),
+      ∀ (_ : (↑S.K : ℝ) ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (16 : ℕ)),
       let Lf : SearchLeaf := (leafEstimateLeaf κ c₀ A bf p s fp)
       let ks : ℕ := (leafEstimateGroupLevel Lf)
       let S0 : Finset (ℤ × ℤ) := (leafEstimateSurvivingCells κ c₀ A bf p AD fp)
@@ -1554,27 +1591,16 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∉ gset, (∀ (p : (Ms l G).Key), (Ms l G).dvOf p + (Ms l
           G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Bσ = (1 : ℝ) ∧ ∀ (V : ℤ × ℤ), (Ms l
           G).alive V = ∅),
-      ∀ (_ : PLift (∑ l : Fin (4 : ℕ), ∑ G ∈ gset, ∑ I ∈ U_1 l G, ∫ (y : ℝ) in dyadicGridCell A.G
-          I.1 I.2, ‖((↑(↑(fp.physError (Ms l G) (L l G) l (AD.cat l) (mbs l) G (Lf.role l)
-          (Lf.layers l) S.K (A.blkStart S.K I.1)) : ℝ →ₘ[volume] ColumnHilbert (bf.Lab ⊕ Fin
-          fp.Mc)) : ℝ → ColumnHilbert (bf.Lab ⊕ Fin fp.Mc)) y).ofLp none‖ ^ (2 : ℕ) ≤ ((8 : ℝ) *
-          (↑dB : ℝ) * δ + (2 : ℝ) * δ ^ (2 : ℕ)) * ((4 : ℝ) * Nl * A.colBudget ^ (2 : ℕ) * (1 :
-          ℝ)) * (↑((4 : ℕ) * (AD.Mp * A.famVtxBound)) : ℝ) * dyadicGridLength A.G A.R.1)),
+      ∀ (_ : PLift (LeafEstimatePhysErrorBound AD fp S Lf gset U_1 mbs Ms L dB δ Nl)),
       ∀ (_ : S.Dstar = fp.modeStarG Dm0 dB Hm δ Nl kD δ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, (∀ (q : (Ms l G).Key), (Ms l G).dvOf q + (Ms l
-          G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Λ ≤ S.Dstar ∧ gaugeSqNorm (Ms l G).zc.dim
-          (Ms l G).δc ≤ S.Dstar ∧ (2 : ℝ) * gaugeTail (Ms l G).zc.dim (Ms l G).δc / (2 : ℝ) ^
-          fp.Kstar Dm0 dB Hm δ Nl kD δ * S.Dstar ^ (300 : ℕ) ≤ (1 : ℝ) ∧ (∀ (m : (Ms l G).Md),
-          S.Dstar⁻¹ ≤ (Ms l G).L.εM m) ∧ (∀ (V : ℤ × ℤ), (↑((Ms l G).alive V).card : ℝ) ≤ S.Dstar)
-          ∧ ∀ (V : ℤ × ℤ), (↑(Finset.image (Ms l G).keyOf ((Ms l G).alive V)).card : ℝ) ≤ Nl),
+      ∀ (_ : LeafEstimateModeSystemBounds Dm0 dB Hm δ Nl kD fp S gset Ms),
       ∀ (hA6 : (6 : ℝ) ≤ S.A0),
       let qG : bf.Grp → ℕ := fun (G : bf.Grp) => clearInt (bf.vtag (bf.grpCenter d G)).C
       ∀ (_ : ∀ (G : bf.Grp), (1 : ℕ) ≤ qG G ∧ qG G ≤ S.Q0),
       ∀ (Vl0 : ℝ),
       ∀ (_ : Vl0 = (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 /
-          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) *
-          ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) +
-          Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ))),
+          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (leafEstimateGrowth cc k + (2 : ℝ) * (1 : ℝ) / S.Dstar ^
+          (394 : ℕ))),
       ∀ (U : ℝ),
       ∀ (_ : U = max ((2 : ℝ) * (A.colBudget + (2 : ℝ)) * S.Dstar ^ (2 : ℕ)) √(TsideF A fp.P S.K
           (A.uslot p) ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
@@ -1618,11 +1644,7 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
           (Ms l (↑G : bf.Grp)).cellOf),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), fp.bbase (Lf.role l) + fp.P ≤ fp.Hmax),
       ∀ (_ : (4 : ℝ) ≤ Nl),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), (Finset.card ({q : ↥gset × (bf.Lab ⊕ Fin fp.Mc) | ∃ I ∈
-          A.cells, (∃ (k' : ℕ), fp.Cert k' (↑q.1 : bf.Grp) I) ∧ ∃ (p_1 : Fin fp.P), y ∈
-          dyadicGridCell A.G I.1 I.2 ∧ q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat
-          l) I (fp.brank (Lf.role l)) (fp.bmask I (↑q.1 : bf.Grp) (Lf.role l) ((↑p_1 : ℕ) +
-          (1 : ℕ))) d})) ≤ BN),
+      ∀ (_ : LeafEstimateMainLabelCount AD d fp Lf gset BN),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∑ G : ↥gset, (↑((Ms l (↑G : bf.Grp)).ptSet y).card : ℝ)
           ≤ S.Dstar),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), (2 : ℝ) * ((↑S.Q0 : ℝ) * ((3 : ℝ) * ((Ms l (↑G :
@@ -1631,51 +1653,15 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), (↑(Lf.layers l).length : ℝ) ≤ (↑cc : ℝ) * (Real.log (↑k : ℝ) +
           (1 : ℝ))),
       ∀ (c : (l : Fin (4 : ℕ)) → (G : ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-          β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp)
-          b S.K, (Ms l (↑G : bf.Grp)).frozenEval (S.withQ0 (qG (↑G : bf.Grp))) b J (c l G b
-          J) = (columnL2Restriction (dyadicGridCell A.G J.1 J.2) (dyadicGridCell_measurable
-          A.G J.1 J.2) : ↥(ColumnL2 (Ms l (↑G : bf.Grp)).Md) → ↥(ColumnL2 (Ms l (↑G :
-          bf.Grp)).Md)) (((L l (↑G : bf.Grp)).op : ↥(ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) →
-          ↥(ColumnL2 (Ms l (↑G : bf.Grp)).Md)) (fp.frozenZ l (AD.cat l) (mbs l) (↑G :
-          bf.Grp) (Lf.role l) (Lf.layers l) (b - (4 : ℤ) * (↑S.K : ℤ))))),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-          β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp)
-          b S.K, ∑ m ∈ (Ms l (↑G : bf.Grp)).alive (ancAt A.G J (b - (4 : ℤ) * (↑S.K : ℤ))),
-          ‖c l G b J m‖ ^ (2 : ℕ) ≤ (4 : ℝ) * S.Dstar ^ (2 : ℕ) * (1 : ℝ)),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∑ G : ↥gset, ∑ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K
-          * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ‖(Ms l (↑G : bf.Grp)).blockSide
-          (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) b (fp.retainedV
-          (↑G : bf.Grp) b S.K) (c l G b)‖ ^ (2 : ℕ) ≤ (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax :
-          ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp
-          (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc
-          : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ))
-          + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ)) * dyadicGridLength A.G A.R.1),
+      ∀ (_ : LeafEstimateFrozenCoefficients AD fp S Lf gset mbs Ms L qG c),
+      ∀ (_ : LeafEstimateCoefficientBound fp S c),
+      ∀ (_ : LeafEstimateSideEnergyBound hA6 qG c (leafEstimateGrowth cc k)),
       ∀ (Rr : (l : Fin (4 : ℕ)) → (h : ℕ) → ℕ × ℕ → (G : ↥gset) → (Ms l (↑G : bf.Grp)).RepClass
           (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) (10 : ℕ) h),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ h ≤ S.Jstar, ∀ (t : ℕ × ℕ) (G : ↥gset), (Rr l h t G).Nd = {c
-          ∈ (Ms l (↑G : bf.Grp)).succNodes (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams
-          (1 / 1024 : ℝ)) (fp.retainedPairs (↑G : bf.Grp) (Finset.image (fun (β : ℕ) =>
-          A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) S.K) h | (Ms l
-          (↑G : bf.Grp)).nodeType1 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c = t.1 ∧
-          (Ms l (↑G : bf.Grp)).nodeType2 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c =
-          t.2}),
+      ∀ (_ : LeafEstimateRepNodes Rr),
       ∀ (Cut : Fin (4 : ℕ) → Finset (ℤ × ℤ)),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), dyadicRootLength A.G (Cut l) ≤ ρ * dyadicGridLength A.G A.R.1),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∀ h ∈ Finset.range (S.Jstar + (1 : ℕ)), ∀ t ∈ Ts, ∀ σ ∈
-          dyThr ε U S.Dstar, ∑ G : ↥gset, (↑(Finset.image (fun (p : (ℤ × ℤ) × ℤ × (ℤ × ℤ) × (Ms l
-          (↑G : bf.Grp)).Md) => (Rr l h t G).rep p.2) ({p ∈ fp.useInst (↑G : bf.Grp) S.K (Rr l h t
-          G).Nd | (∀ e ∈ Cut l, ¬dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧ y
-          ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧ σ ^ (2 : ℕ) ≤ (Ms l (↑G : bf.Grp)).nodeSize (S.withQ0
-          (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) (c l G) h p})).card : ℝ) ≤ min
-          S.Dstar ((24 : ℝ) * ((2 : ℝ) * Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 :
-          ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 :
-          ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (↑S.K : ℝ) * ((24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax
-          : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp (((6144
-          : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 :
-          ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (1 :
-          ℝ) / S.Dstar ^ (394 : ℕ)))) * (↑(Finset.range (S.Jstar + (1 : ℕ)) ×ˢ Ts ×ˢ dyThr ε U
-          S.Dstar).card : ℝ) / (ρ * σ ^ (2 : ℕ)))),
+      ∀ (_ : LeafEstimateRepCount cc k ρ U ε Ts c Rr Cut),
       let cf : (l : Fin (4 : ℕ)) → (G : bf.Grp) → ℤ → ℤ × ℤ → (Ms l G).Md → ℂ :=
         fun (l : Fin (4 : ℕ)) (G : bf.Grp) => if hG : G ∈ gset then c l ⟨G, hG⟩ else fun _ _
           _ => (0 : ℂ)
@@ -1689,10 +1675,7 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
           else default
       ∀ (_ : ∀ (I : ℤ × ℤ), ∀ G ∈ gs I, ∃ (i : Fin A.famVtxBound), gE I i = G),
       ∀ (hcat : Fin (4 : ℕ) → List (CatCol bf.Vtx)),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ d ∈ hcat l, d.birth ∈ AD.Tc ∧ d.rank = fp.Lc + (5 : ℕ) ∧ (∃
-          (M : fp.MaskName d.birth), fp.maskOf d.birth M d.tag) ∧ ∃ R ∈ residueBox (bf.vtag
-          d.tag).dim (9 : ℕ), ∃ (γ : ℝ), d = templateCol (bf.vtag d.tag) l R γ d.birth
-          d.rank d.tag),
+      ∀ (_ : LeafEstimateHelperColumns AD fp hcat),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), (↑(bf.tmplPath (AD.cat l ++ hcat l) y) : ℝ) ≤ ((1 : ℝ)
           + (↑AD.Mp : ℝ)) * Nl),
       ∀ (hmbb : ∀ (l : Fin (4 : ℕ)), ∀ e ∈ AD.cat l ++ hcat l, e.birth ∈ A.cells),
@@ -1708,20 +1691,14 @@ private def LeafEstimateStage4Statement (context : LeafEstimateContext) : Prop :
         I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2}
       ∀ (_ : S1 ⊆ S0) (_ : S1 ⊆ A.cells) (_ : ∀ I ∈ A.cells, ((I.1 - A.R.1) / (↑S.K : ℤ)).toNat <
         A.treeDepth + (1 : ℕ)) (_ : ∀ I ∈ A.cells, A.blkStart S.K I.1 ∈ Finset.image (fun (β : ℕ)
-        => A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) (_ : ∀ I ∈ S1, ∀ (l :
-        Fin (4 : ℕ)), D.u ≠ some l → ∀ (w : fp.TestName I Unit), fp.MainRk w → (fp.testOf l I (fun
-        (_ : Unit) => bf.basicIn fp.Mc l I) w).Pass A.G (bf.origCols l) I A.csrc A.Hsrc bf.vtag
-        (A.w I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.testOf l I (fun (_ : Unit) =>
-        bf.basicIn fp.Mc l I) w).r) fp.mH (D.cat l)) (_ : ∀ I ∈ S1, ∀ (a : Fin (4 : ℕ)) (w :
-        fp.HelperName I (Fin A.famVtxBound)), (fp.helperOf a I (fun (i : Fin A.famVtxBound) =>
-        (D.toLeafQ qG).sv a (gE I i) I) w).Pass A.G (bf.origCols a) I A.csrc A.Hsrc bf.vtag (A.w
-        I) (catThreshold A.famVtxBound AD.τ₃ AD.n (fp.Lc + (5 : ℕ))) fp.mH (D.cat a)) (_ : ∀ (R :
-        ℕ), (1 : ℕ) ≤ R → R ≤ fp.Lc + (4 : ℕ) → catThreshold A.famVtxBound AD.τ₃ AD.n R *
-        (A.colBudget * √(AD.n (R - (1 : ℕ)))) ≤ AD.τ₃) (_ : catThreshold A.famVtxBound AD.τ₃ AD.n
-        (fp.Lc + (5 : ℕ)) * (A.colBudget * √(AD.n (fp.Lc + (4 : ℕ)))) ≤ AD.τ₃) (_ : ∀ (R : ℕ), (0
-        : ℝ) ≤ catThreshold A.famVtxBound AD.τ₃ AD.n R) (_ : ∀ I ∈ S1, ∀ (l : Fin (4 : ℕ)), ∀ r ≤
-        fp.Lc + (4 : ℕ), ∀ (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l)
-        I r M d).card : ℝ) ≤ AD.n r),
+        => A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) (_ :
+        LeafEstimateMainTests AD D S1) (_ : LeafEstimateHelperTests AD D S1 qG gE) (_ : ∀ (R : ℕ),
+        (1 : ℕ) ≤ R → R ≤ fp.Lc + (4 : ℕ) → catThreshold A.famVtxBound AD.τ₃ AD.n R * (A.colBudget
+        * √(AD.n (R - (1 : ℕ)))) ≤ AD.τ₃) (_ : catThreshold A.famVtxBound AD.τ₃ AD.n (fp.Lc + (5 :
+        ℕ)) * (A.colBudget * √(AD.n (fp.Lc + (4 : ℕ)))) ≤ AD.τ₃) (_ : ∀ (R : ℕ), (0 : ℝ) ≤
+        catThreshold A.famVtxBound AD.τ₃ AD.n R) (_ : ∀ I ∈ S1, ∀ (l : Fin (4 : ℕ)), ∀ r ≤ fp.Lc +
+        (4 : ℕ), ∀ (M : bf.Vtx → Prop), (↑(mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l) I r M
+        d).card : ℝ) ≤ AD.n r),
       LeafEstimateConclusion κ c₀ cc Cl A bf k η₀ q hq2 hq3 Nd p AD δ ρ kD fp Lf ks
 
 open scoped Classical in
@@ -1729,36 +1706,23 @@ private def LeafEstimateStage3Statement (context : LeafEstimateContext) : Prop :
   match context with
   | {
       constants := { κ, c₀, cc, hcc, Dm0, Msch, hMsch, Cg, g, cT, cL, cK, cMc, cm, ce, ce2, cQ,
-        CΛ, eΛ, CM1, t3, Cb, Cl, ..
+                     CΛ, eΛ, CM1, t3, Cb, Cl, ..
       },
       hconst,
       setup := { A, bf, k, η₀, E, hS2, hη, hη₀, q, hq2, hq3, Nd, p, AD, d, s, δ, ρ, kD, hδ, hδ8,
-        hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
+                 hρ, hρ1, hkb, hkF, hkB, hcb, hNl0, ..
       },
       schedule := { S, hSd, hSDm, hSV, hd2, hD2, hB2, hQ1, hK1, hlenMc, ..
       },
       ..
     } =>
-    exact ∀ (_ : ∀ {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
-      (fp : bf.FamParams) (dB : ℕ) {H δc N k δ : ℝ}, (1 : ℝ) ≤ k → (↑fp.Lc : ℝ) + (6 : ℝ) ≤ k ^
-      (cc + (6 : ℕ)) → (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ (k * (↑fp.P : ℝ)) ^ (cc + (6 : ℕ)) → (↑dB : ℝ) ≤
-      k ^ (cc + (6 : ℕ)) → (2 : ℝ) ≤ fp.Hed → Real.log fp.Hed ≤ k ^ (cc + (6 : ℕ)) → (1 : ℝ) ≤ H →
-      Real.log H ≤ k ^ (cc + (6 : ℕ)) → (0 : ℝ) < δc → δc⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 :
-      ℝ) ≤ N → N ≤ Real.exp (k ^ (cc + (6 : ℕ))) → A.colBudget ≤ Real.exp (k ^ (cc + (6 : ℕ))) →
-      (0 : ℝ) < δ → δ⁻¹ ≤ Real.exp (k ^ (cc + (6 : ℕ))) → Real.log (fp.modeStarG Dm0 dB H δc N k
-      δ) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg ∧ Real.log ((2 : ℝ) ^ (fp.Kstar Dm0 dB H δc N k δ +
-      (1 : ℕ))) ≤ (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
+    exact ∀ (_ : LeafEstimateModeStarBound cc Dm0 Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
       ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength
       A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)), ∀ (_ : A.SubRootProps η₀ E), ∀
       (_ : A.cells.Nonempty), ∀ (_ : A.DepthWin Nd), ∀ (_ : (1 : ℝ) ≤ (↑k : ℝ)),
       let fp : bf.FamParams := (leafEstimateParameters κ c₀ A bf p AD)
       let dB : ℕ := (leafEstimateDimensionBound κ c₀ A)
-      ∀ (_ : (↑fp.Lc : ℝ) + (6 : ℝ) ≤ (↑k : ℝ) ^ cc ∧ (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ ((↑k : ℝ) *
-          (↑fp.P : ℝ)) ^ cc ∧ (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc ∧ Real.log fp.Hed ≤ (↑k : ℝ) ^ cc ∧
-          Real.log A.Hsrc ≤ (↑k : ℝ) ^ cc ∧ Real.log (max A.H padW) ≤ (↑k : ℝ) ^ cc ∧ δ⁻¹ ≤
-          Real.exp kD ∧ E ≤ (↑k : ℝ) ^ cc ∧ ρ⁻¹ ≤ (↑k : ℝ) ^ cc ∧ (2 : ℝ) + Real.log
-          bumpConst + (100 : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ^ cc ≤ kD ∧ (2 : ℝ) ≤ (↑k : ℝ) ∧ (0 :
-          ℝ) ≤ Real.log bumpConst),
+      ∀ (_ : LeafEstimateStandingBounds cc k E δ ρ kD fp dB),
       ∀ (_ : (8 : ℝ) * (↑dB : ℝ) * δ ≤ (1 : ℝ)),
       let Nl : ℝ := (leafEstimatePopulation κ c₀ A bf p AD fp)
       ∀ (_ : Monotone AD.n),
@@ -1769,12 +1733,8 @@ private def LeafEstimateStage3Statement (context : LeafEstimateContext) : Prop :
           ℝ) ≤ fp.Hed),
       ∀ (_ : (↑S.dmax : ℝ) ≤ S.Dstar),
       ∀ (_ : (↑S.Q0 : ℝ) * (2 : ℝ) ^ (fp.Kstar Dm0 dB Hm δ Nl kD δ + (1 : ℕ)) ≤ S.Bstar),
-      ∀ (_ : Real.log S.H ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0
-          dB Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ)
-          Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (12 : ℕ)),
-      ∀ (_ : (↑S.K : ℝ) ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB
-          Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl)
-          + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (16 : ℕ)),
+      ∀ (_ : Real.log S.H ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (12 : ℕ)),
+      ∀ (_ : (↑S.K : ℝ) ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (16 : ℕ)),
       let Lf : SearchLeaf := (leafEstimateLeaf κ c₀ A bf p s fp)
       let ks : ℕ := (leafEstimateGroupLevel Lf)
       let S0 : Finset (ℤ × ℤ) := (leafEstimateSurvivingCells κ c₀ A bf p AD fp)
@@ -1795,27 +1755,16 @@ private def LeafEstimateStage3Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∉ gset, (∀ (p : (Ms l G).Key), (Ms l G).dvOf p + (Ms l
           G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Bσ = (1 : ℝ) ∧ ∀ (V : ℤ × ℤ), (Ms l
           G).alive V = ∅),
-      ∀ (_ : PLift (∑ l : Fin (4 : ℕ), ∑ G ∈ gset, ∑ I ∈ U_1 l G, ∫ (y : ℝ) in dyadicGridCell A.G
-          I.1 I.2, ‖((↑(↑(fp.physError (Ms l G) (L l G) l (AD.cat l) (mbs l) G (Lf.role l)
-          (Lf.layers l) S.K (A.blkStart S.K I.1)) : ℝ →ₘ[volume] ColumnHilbert (bf.Lab ⊕ Fin
-          fp.Mc)) : ℝ → ColumnHilbert (bf.Lab ⊕ Fin fp.Mc)) y).ofLp none‖ ^ (2 : ℕ) ≤ ((8 : ℝ) *
-          (↑dB : ℝ) * δ + (2 : ℝ) * δ ^ (2 : ℕ)) * ((4 : ℝ) * Nl * A.colBudget ^ (2 : ℕ) * (1 :
-          ℝ)) * (↑((4 : ℕ) * (AD.Mp * A.famVtxBound)) : ℝ) * dyadicGridLength A.G A.R.1)),
+      ∀ (_ : PLift (LeafEstimatePhysErrorBound AD fp S Lf gset U_1 mbs Ms L dB δ Nl)),
       ∀ (_ : S.Dstar = fp.modeStarG Dm0 dB Hm δ Nl kD δ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, (∀ (q : (Ms l G).Key), (Ms l G).dvOf q + (Ms l
-          G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Λ ≤ S.Dstar ∧ gaugeSqNorm (Ms l G).zc.dim
-          (Ms l G).δc ≤ S.Dstar ∧ (2 : ℝ) * gaugeTail (Ms l G).zc.dim (Ms l G).δc / (2 : ℝ) ^
-          fp.Kstar Dm0 dB Hm δ Nl kD δ * S.Dstar ^ (300 : ℕ) ≤ (1 : ℝ) ∧ (∀ (m : (Ms l G).Md),
-          S.Dstar⁻¹ ≤ (Ms l G).L.εM m) ∧ (∀ (V : ℤ × ℤ), (↑((Ms l G).alive V).card : ℝ) ≤ S.Dstar)
-          ∧ ∀ (V : ℤ × ℤ), (↑(Finset.image (Ms l G).keyOf ((Ms l G).alive V)).card : ℝ) ≤ Nl),
+      ∀ (_ : LeafEstimateModeSystemBounds Dm0 dB Hm δ Nl kD fp S gset Ms),
       ∀ (hA6 : (6 : ℝ) ≤ S.A0),
       let qG : bf.Grp → ℕ := fun (G : bf.Grp) => clearInt (bf.vtag (bf.grpCenter d G)).C
       ∀ (_ : ∀ (G : bf.Grp), (1 : ℕ) ≤ qG G ∧ qG G ≤ S.Q0),
       ∀ (Vl0 : ℝ),
       ∀ (_ : Vl0 = (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 /
-          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) *
-          ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) +
-          Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ))),
+          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (leafEstimateGrowth cc k + (2 : ℝ) * (1 : ℝ) / S.Dstar ^
+          (394 : ℕ))),
       ∀ (U : ℝ),
       ∀ (_ : U = max ((2 : ℝ) * (A.colBudget + (2 : ℝ)) * S.Dstar ^ (2 : ℕ)) √(TsideF A fp.P S.K
           (A.uslot p) ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
@@ -1859,11 +1808,7 @@ private def LeafEstimateStage3Statement (context : LeafEstimateContext) : Prop :
           (Ms l (↑G : bf.Grp)).cellOf),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), fp.bbase (Lf.role l) + fp.P ≤ fp.Hmax),
       ∀ (_ : (4 : ℝ) ≤ Nl),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), (Finset.card ({q : ↥gset × (bf.Lab ⊕ Fin fp.Mc) | ∃ I ∈
-          A.cells, (∃ (k' : ℕ), fp.Cert k' (↑q.1 : bf.Grp) I) ∧ ∃ (p_1 : Fin fp.P), y ∈
-          dyadicGridCell A.G I.1 I.2 ∧ q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat
-          l) I (fp.brank (Lf.role l)) (fp.bmask I (↑q.1 : bf.Grp) (Lf.role l) ((↑p_1 : ℕ) +
-          (1 : ℕ))) d})) ≤ BN),
+      ∀ (_ : LeafEstimateMainLabelCount AD d fp Lf gset BN),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∑ G : ↥gset, (↑((Ms l (↑G : bf.Grp)).ptSet y).card : ℝ)
           ≤ S.Dstar),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), (2 : ℝ) * ((↑S.Q0 : ℝ) * ((3 : ℝ) * ((Ms l (↑G :
@@ -1872,51 +1817,15 @@ private def LeafEstimateStage3Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), (↑(Lf.layers l).length : ℝ) ≤ (↑cc : ℝ) * (Real.log (↑k : ℝ) +
           (1 : ℝ))),
       ∀ (c : (l : Fin (4 : ℕ)) → (G : ↥gset) → ℤ → ℤ × ℤ → (Ms l (↑G : bf.Grp)).Md → ℂ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-          β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp)
-          b S.K, (Ms l (↑G : bf.Grp)).frozenEval (S.withQ0 (qG (↑G : bf.Grp))) b J (c l G b
-          J) = (columnL2Restriction (dyadicGridCell A.G J.1 J.2) (dyadicGridCell_measurable
-          A.G J.1 J.2) : ↥(ColumnL2 (Ms l (↑G : bf.Grp)).Md) → ↥(ColumnL2 (Ms l (↑G :
-          bf.Grp)).Md)) (((L l (↑G : bf.Grp)).op : ↥(ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) →
-          ↥(ColumnL2 (Ms l (↑G : bf.Grp)).Md)) (fp.frozenZ l (AD.cat l) (mbs l) (↑G :
-          bf.Grp) (Lf.role l) (Lf.layers l) (b - (4 : ℤ) * (↑S.K : ℤ))))),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (G : ↥gset), ∀ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K *
-          β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ∀ J ∈ fp.retainedV (↑G : bf.Grp)
-          b S.K, ∑ m ∈ (Ms l (↑G : bf.Grp)).alive (ancAt A.G J (b - (4 : ℤ) * (↑S.K : ℤ))),
-          ‖c l G b J m‖ ^ (2 : ℕ) ≤ (4 : ℝ) * S.Dstar ^ (2 : ℕ) * (1 : ℝ)),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∑ G : ↥gset, ∑ b ∈ Finset.image (fun (β : ℕ) => A.R.1 + (↑(S.K
-          * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ))), ‖(Ms l (↑G : bf.Grp)).blockSide
-          (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) b (fp.retainedV
-          (↑G : bf.Grp) b S.K) (c l G b)‖ ^ (2 : ℕ) ≤ (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax :
-          ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp
-          (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc
-          : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ))
-          + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 : ℕ)) * dyadicGridLength A.G A.R.1),
+      ∀ (_ : LeafEstimateFrozenCoefficients AD fp S Lf gset mbs Ms L qG c),
+      ∀ (_ : LeafEstimateCoefficientBound fp S c),
+      ∀ (_ : LeafEstimateSideEnergyBound hA6 qG c (leafEstimateGrowth cc k)),
       ∀ (Rr : (l : Fin (4 : ℕ)) → (h : ℕ) → ℕ × ℕ → (G : ↥gset) → (Ms l (↑G : bf.Grp)).RepClass
           (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) (10 : ℕ) h),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ h ≤ S.Jstar, ∀ (t : ℕ × ℕ) (G : ↥gset), (Rr l h t G).Nd = {c
-          ∈ (Ms l (↑G : bf.Grp)).succNodes (S.withQ0 (qG (↑G : bf.Grp))) hA6 (S.sideParams
-          (1 / 1024 : ℝ)) (fp.retainedPairs (↑G : bf.Grp) (Finset.image (fun (β : ℕ) =>
-          A.R.1 + (↑(S.K * β) : ℤ)) (Finset.range (A.treeDepth + (1 : ℕ)))) S.K) h | (Ms l
-          (↑G : bf.Grp)).nodeType1 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c = t.1 ∧
-          (Ms l (↑G : bf.Grp)).nodeType2 (S.withQ0 (qG (↑G : bf.Grp))) hA6 (10 : ℕ) h c =
-          t.2}),
+      ∀ (_ : LeafEstimateRepNodes Rr),
       ∀ (Cut : Fin (4 : ℕ) → Finset (ℤ × ℤ)),
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), dyadicRootLength A.G (Cut l) ≤ ρ * dyadicGridLength A.G A.R.1),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)) (y : ℝ), ∀ h ∈ Finset.range (S.Jstar + (1 : ℕ)), ∀ t ∈ Ts, ∀ σ ∈
-          dyThr ε U S.Dstar, ∑ G : ↥gset, (↑(Finset.image (fun (p : (ℤ × ℤ) × ℤ × (ℤ × ℤ) × (Ms l
-          (↑G : bf.Grp)).Md) => (Rr l h t G).rep p.2) ({p ∈ fp.useInst (↑G : bf.Grp) S.K (Rr l h t
-          G).Nd | (∀ e ∈ Cut l, ¬dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧ y
-          ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧ σ ^ (2 : ℕ) ≤ (Ms l (↑G : bf.Grp)).nodeSize (S.withQ0
-          (qG (↑G : bf.Grp))) hA6 (S.sideParams (1 / 1024 : ℝ)) (c l G) h p})).card : ℝ) ≤ min
-          S.Dstar ((24 : ℝ) * ((2 : ℝ) * Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 :
-          ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 :
-          ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (↑S.K : ℝ) * ((24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax
-          : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 / 1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp (((6144
-          : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) * ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 :
-          ℝ)) + (4 : ℝ)) * ((1 : ℝ) + Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (1 :
-          ℝ) / S.Dstar ^ (394 : ℕ)))) * (↑(Finset.range (S.Jstar + (1 : ℕ)) ×ˢ Ts ×ˢ dyThr ε U
-          S.Dstar).card : ℝ) / (ρ * σ ^ (2 : ℕ)))),
+      ∀ (_ : LeafEstimateRepCount cc k ρ U ε Ts c Rr Cut),
       let gE : ℤ × ℤ → Fin A.famVtxBound → bf.Grp :=
         fun (I : ℤ × ℤ) (i : Fin A.famVtxBound) => if h : (↑i : ℕ) < (gs I).card then
           (↑(((gs I).equivFin.symm : Fin (gs I).card → ↥(gs I)) ⟨(↑i : ℕ), h⟩) : bf.Grp)
@@ -1958,34 +1867,15 @@ private def LeafEstimateStage2Statement (context : LeafEstimateContext) : Prop :
       },
       ..
     } =>
-    exact
-      ∀ (_ : ∀ {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies} (fp
-          : bf.FamParams) (dB : ℕ) {H δc N k δ : ℝ}, (1 : ℝ) ≤ k → (↑fp.Lc : ℝ) + (6 : ℝ) ≤
-          k ^ (cc + (6 : ℕ)) → (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ (k * (↑fp.P : ℝ)) ^ (cc + (6 : ℕ))
-          → (↑dB : ℝ) ≤ k ^ (cc + (6 : ℕ)) → (2 : ℝ) ≤ fp.Hed → Real.log fp.Hed ≤ k ^ (cc +
-          (6 : ℕ)) → (1 : ℝ) ≤ H → Real.log H ≤ k ^ (cc + (6 : ℕ)) → (0 : ℝ) < δc → δc⁻¹ ≤
-          Real.exp (k ^ (cc + (6 : ℕ))) → (0 : ℝ) ≤ N → N ≤ Real.exp (k ^ (cc + (6 : ℕ))) →
-          A.colBudget ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 : ℝ) < δ → δ⁻¹ ≤ Real.exp (k ^
-          (cc + (6 : ℕ))) → Real.log (fp.modeStarG Dm0 dB H δc N k δ) ≤ (↑Cg : ℝ) * (k *
-          (↑fp.P : ℝ)) ^ Cg ∧ Real.log ((2 : ℝ) ^ (fp.Kstar Dm0 dB H δc N k δ + (1 : ℕ))) ≤
-          (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg),
-      ∀ (_ : A.AncClosed),
-      ∀ (_ : ∀ I ∈ A.cells, ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1
-          I.2) (dyadicGridLength A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)),
-      ∀ (_ : A.SubRootProps η₀ E),
-      ∀ (_ : A.cells.Nonempty),
-      ∀ (_ : A.DepthWin Nd),
-      ∀ (_ : (1 : ℝ) ≤ (↑k : ℝ)),
+    exact ∀ (_ : LeafEstimateModeStarBound cc Dm0 Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈ A.cells,
+      ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1 I.2) (dyadicGridLength
+      A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)), ∀ (_ : A.SubRootProps η₀ E), ∀
+      (_ : A.cells.Nonempty), ∀ (_ : A.DepthWin Nd), ∀ (_ : (1 : ℝ) ≤ (↑k : ℝ)),
       let fp : bf.FamParams :=
         (leafEstimateParameters κ c₀ A bf p AD)
       let dB : ℕ :=
         (leafEstimateDimensionBound κ c₀ A)
-      ∀ (_ : (↑fp.Lc : ℝ) + (6 : ℝ) ≤ (↑k : ℝ) ^ cc ∧ (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ ((↑k : ℝ) *
-          (↑fp.P : ℝ)) ^ cc ∧ (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc ∧ Real.log fp.Hed ≤ (↑k : ℝ) ^ cc ∧
-          Real.log A.Hsrc ≤ (↑k : ℝ) ^ cc ∧ Real.log (max A.H padW) ≤ (↑k : ℝ) ^ cc ∧ δ⁻¹ ≤
-          Real.exp kD ∧ E ≤ (↑k : ℝ) ^ cc ∧ ρ⁻¹ ≤ (↑k : ℝ) ^ cc ∧ (2 : ℝ) + Real.log
-          bumpConst + (100 : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ^ cc ≤ kD ∧ (2 : ℝ) ≤ (↑k : ℝ) ∧ (0 :
-          ℝ) ≤ Real.log bumpConst),
+      ∀ (_ : LeafEstimateStandingBounds cc k E δ ρ kD fp dB),
       ∀ (_ : (8 : ℝ) * (↑dB : ℝ) * δ ≤ (1 : ℝ)),
       let Nl : ℝ :=
         (leafEstimatePopulation κ c₀ A bf p AD fp)
@@ -2001,12 +1891,8 @@ private def LeafEstimateStage2Statement (context : LeafEstimateContext) : Prop :
           (2 : ℝ) ≤ packetW S.dmax S.H),
       ∀ (_ : (↑S.dmax : ℝ) ≤ S.Dstar),
       ∀ (_ : (↑S.Q0 : ℝ) * (2 : ℝ) ^ (fp.Kstar Dm0 dB Hm δ Nl kD δ + (1 : ℕ)) ≤ S.Bstar),
-      ∀ (_ : Real.log S.H ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0
-          dB Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ)
-          Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (12 : ℕ)),
-      ∀ (_ : (↑S.K : ℝ) ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB
-          Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl)
-          + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (16 : ℕ)),
+      ∀ (_ : Real.log S.H ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (12 : ℕ)),
+      ∀ (_ : (↑S.K : ℝ) ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (16 : ℕ)),
       let Lf : SearchLeaf :=
         (leafEstimateLeaf κ c₀ A bf p s fp)
       ∀ (_ : Lf = leafAt A.famFuel fp.Lc (A.basicSlot p) s),
@@ -2036,31 +1922,17 @@ private def LeafEstimateStage2Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∉ gset, (∀ (p : (Ms l G).Key), (Ms l G).dvOf p + (Ms l
           G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Bσ = (1 : ℝ) ∧ ∀ (V : ℤ × ℤ), (Ms l
           G).alive V = ∅),
-      ∀ (_ : PLift (∑ l : Fin (4 : ℕ), ∑ G ∈ gset, ∑ I ∈ U_1 l G, ∫ (y : ℝ) in dyadicGridCell A.G
-          I.1 I.2, ‖((↑(↑(fp.physError (Ms l G) (L l G) l (AD.cat l) (mbs l) G (Lf.role l)
-          (Lf.layers l) S.K (A.blkStart S.K I.1)) : ℝ →ₘ[volume] ColumnHilbert (bf.Lab ⊕ Fin
-          fp.Mc)) : ℝ → ColumnHilbert (bf.Lab ⊕ Fin fp.Mc)) y).ofLp none‖ ^ (2 : ℕ) ≤ ((8 :
-          ℝ) * (↑dB : ℝ) * δ + (2 : ℝ) * δ ^ (2 : ℕ)) * ((4 : ℝ) * Nl * A.colBudget ^ (2 :
-          ℕ) * (1 : ℝ)) * (↑((4 : ℕ) * (AD.Mp * A.famVtxBound)) : ℝ) * dyadicGridLength A.G
-          A.R.1)),
+      ∀ (_ : PLift (LeafEstimatePhysErrorBound AD fp S Lf gset U_1 mbs Ms L dB δ Nl)),
       ∀ (_ : S.Dstar = fp.modeStarG Dm0 dB Hm δ Nl kD δ),
-      ∀ (_ : ∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, (∀ (q : (Ms l G).Key), (Ms l G).dvOf q + (Ms l
-          G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Λ ≤ S.Dstar ∧ gaugeSqNorm (Ms l
-          G).zc.dim (Ms l G).δc ≤ S.Dstar ∧ (2 : ℝ) * gaugeTail (Ms l G).zc.dim (Ms l G).δc
-          / (2 : ℝ) ^ fp.Kstar Dm0 dB Hm δ Nl kD δ * S.Dstar ^ (300 : ℕ) ≤ (1 : ℝ) ∧ (∀ (m :
-          (Ms l G).Md), S.Dstar⁻¹ ≤ (Ms l G).L.εM m) ∧ (∀ (V : ℤ × ℤ), (↑((Ms l G).alive
-          V).card : ℝ) ≤ S.Dstar) ∧ ∀ (V : ℤ × ℤ), (↑(Finset.image (Ms l G).keyOf ((Ms l
-          G).alive V)).card : ℝ) ≤ Nl),
+      ∀ (_ : LeafEstimateModeSystemBounds Dm0 dB Hm δ Nl kD fp S gset Ms),
       ∀ (_ : (6 : ℝ) ≤ S.A0),
       let qG : bf.Grp → ℕ :=
         fun (G : bf.Grp) => clearInt (bf.vtag (bf.grpCenter d G)).C
       ∀ (_ : ∀ (G : bf.Grp), (1 : ℕ) ≤ qG G ∧ qG G ≤ S.Q0),
       ∀ (Vl0 : ℝ),
       ∀ (_ : Vl0 = (24 : ℝ) * ((↑⌊(180 : ℝ) * (↑S.dmax : ℝ) * Real.log ((2 : ℝ) * S.Dm) / (1 /
-          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (Real.exp (((6144 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) *
-          ((1024 : ℝ) * ((↑cc : ℝ) + (1 : ℝ)) + (↑cc : ℝ) + (7 : ℝ)) + (4 : ℝ)) * ((1 : ℝ) +
-          Real.log ((2 : ℝ) * (↑k : ℝ))) ^ (2 : ℕ)) + (2 : ℝ) * (1 : ℝ) / S.Dstar ^ (394 :
-          ℕ))),
+          1024 : ℝ)⌋₊ : ℝ) + (1 : ℝ)) * (leafEstimateGrowth cc k + (2 : ℝ) * (1 : ℝ) / S.Dstar ^
+          (394 : ℕ))),
       ∀ (U : ℝ),
       ∀ (_ : U = max ((2 : ℝ) * (A.colBudget + (2 : ℝ)) * S.Dstar ^ (2 : ℕ)) √(TsideF A fp.P S.K
           (A.uslot p) ((2 : ℕ) ^ A.famFuel) ((2 : ℕ) * A.famFuel + (2 : ℕ)) (1 : ℝ) E cc (↑k
@@ -2135,69 +2007,47 @@ private def LeafEstimateStage1Statement (context : LeafEstimateContext) : Prop :
       },
       ..
     } =>
-    exact
-      ∀ (_ : ∀ (A : ActiveSetup κ c₀) (bf : A.BasicFamilies) (fp : bf.FamParams) (cat : Fin (4 :
-          ℕ) → List (CatCol bf.Vtx)), (∀ (l : Fin (4 : ℕ)), ∀ e ∈ cat l, ∃ R ∈ residueBox
-          (bf.vtag e.tag).dim (9 : ℕ), ∃ (γ : ℝ), e = templateCol (bf.vtag e.tag) l R γ
-          e.birth e.rank e.tag) → (∀ (l : Fin (4 : ℕ)), ∀ e ∈ cat l, bf.occAvail (↑e.tag.2 :
-          ℤ × ℤ) e.tag.1) → ∀ (mbs : (l : Fin (4 : ℕ)) → bf.MainBudget (cat l)) (jj : Fin (4
-          : ℕ) → ℕ) (lsi : Fin (4 : ℕ) → List (ℕ × Bool)) (d : bf.Vtx) (gset : Finset
-          bf.Grp), (∀ G ∈ gset, ∃ (I : ℤ × ℤ), fp.ActualUse G I) → A.AncClosed → ∀ {K : ℕ}
-          (blk : ℤ × ℤ → ℤ), (∀ (I : ℤ × ℤ), blk I ≤ I.1 ∧ I.1 < blk I + (↑K : ℤ)) → ∀ (U :
-          Fin (4 : ℕ) → bf.Grp → Finset (ℤ × ℤ)), (∀ (l : Fin (4 : ℕ)) (G : bf.Grp), ∀ I ∈ U
-          l G, fp.ActualUse G I) → ∀ {Nuse : ℕ}, (∀ (y : ℝ), ∑ l : Fin (4 : ℕ), ∑ G ∈ gset,
-          (Finset.card ({I ∈ U l G | y ∈ dyadicGridCell A.G I.1 I.2})) ≤ Nuse) → (2 : ℝ) ≤
-          fp.Hed → ∀ {dB : ℕ}, (∀ (w : bf.Vtx), (bf.vtag w).dim ≤ dB) → (∀ (w : bf.Vtx) (a c
-          : Fin (bf.vtag w).dim), (↑(rationalHeight ((bf.vtag w).C a c)) : ℝ) ≤ fp.Hed) → ∀
-          {δ : ℝ}, (0 : ℝ) < δ → δ ≤ (1 / 8 : ℝ) → (8 : ℝ) * (↑dB : ℝ) * δ ≤ (1 : ℝ) → ∀ {H
-          : ℝ}, A.Hsrc ≤ H → (↑dB : ℝ) ≤ Real.log H → (∀ (w : bf.Vtx) (l : Fin (4 : ℕ)) (i k
-          : Fin (bf.vtag w).dim), (↑(chartRationalHeight (((↑(-slotCoeff l) : ℚ) • (bf.vtag
-          w).C) i k)) : ℝ) ≤ H) → (↑dB : ℝ) * (bumpConst * (8 : ℝ) ^ (32 : ℕ) * ((2 : ℝ) /
-          δ)) ≤ H → ∀ {δc : ℝ}, (0 : ℝ) < δc → ∀ {N CF : ℝ}, (0 : ℝ) ≤ N → (0 : ℝ) ≤ CF → (∀
-          (l : Fin (4 : ℕ)), ∀ I ∈ A.cells, (↑(mainLabels A.G fp.Mc (bf.origCols l) (cat l)
-          I (fp.brank (jj l))).card : ℝ) ≤ N) → δc ^ (2 : ℕ) * N * A.colBudget ^ (2 : ℕ) ≤
-          (1 : ℝ) → (∀ (l : Fin (4 : ℕ)) (jb : Fin (2 : ℕ)), ∀ V ∈ A.cells,
-          ‖(columnL2Restriction (dyadicGridCell A.G V.1 V.2) (dyadicGridCell_measurable A.G
-          V.1 V.2) : ↥(ColumnL2 (bf.P l jb).V) → ↥(ColumnL2 (bf.P l jb).V)) (bf.P l jb).Z‖ ^
-          (2 : ℕ) ≤ CF * dyadicGridLength A.G V.1) → ∃ (Ms : Fin (4 : ℕ) → bf.Grp →
-          ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc))) (L : (l : Fin (4 : ℕ)) → (G :
-          bf.Grp) → LiftData (bf.Lab ⊕ Fin fp.Mc) (Ms l G).Md), (∀ (l : Fin (4 : ℕ)), ∀ G ∈
-          gset, fp.ModeExports l (cat l) G (jj l) d Dm0 dB H δ δc N (Ms l G) (L l G)) ∧ (∀
-          (l : Fin (4 : ℕ)), ∀ G ∉ gset, (∀ (p : (Ms l G).Key), (Ms l G).dvOf p + (Ms l
-          G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Bσ = (1 : ℝ) ∧ ∀ (V : ℤ × ℤ), (Ms l
-          G).alive V = ∅) ∧ ∑ l : Fin (4 : ℕ), ∑ G ∈ gset, ∑ I ∈ U l G, ∫ (y : ℝ) in
-          dyadicGridCell A.G I.1 I.2, ‖((↑(↑(fp.physError (Ms l G) (L l G) l (cat l) (mbs l)
-          G (jj l) (lsi l) K (blk I)) : ℝ →ₘ[volume] ColumnHilbert (bf.Lab ⊕ Fin fp.Mc)) : ℝ
-          → ColumnHilbert (bf.Lab ⊕ Fin fp.Mc)) y).ofLp none‖ ^ (2 : ℕ) ≤ ((8 : ℝ) * (↑dB :
-          ℝ) * δ + (2 : ℝ) * δc ^ (2 : ℕ)) * ((4 : ℝ) * N * A.colBudget ^ (2 : ℕ) * CF) *
-          (↑Nuse : ℝ) * dyadicGridLength A.G A.R.1),
-      ∀ (_ : ∀ {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies} (fp
-          : bf.FamParams) (dB : ℕ) {H δc N k δ : ℝ}, (1 : ℝ) ≤ k → (↑fp.Lc : ℝ) + (6 : ℝ) ≤
-          k ^ (cc + (6 : ℕ)) → (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ (k * (↑fp.P : ℝ)) ^ (cc + (6 : ℕ))
-          → (↑dB : ℝ) ≤ k ^ (cc + (6 : ℕ)) → (2 : ℝ) ≤ fp.Hed → Real.log fp.Hed ≤ k ^ (cc +
-          (6 : ℕ)) → (1 : ℝ) ≤ H → Real.log H ≤ k ^ (cc + (6 : ℕ)) → (0 : ℝ) < δc → δc⁻¹ ≤
-          Real.exp (k ^ (cc + (6 : ℕ))) → (0 : ℝ) ≤ N → N ≤ Real.exp (k ^ (cc + (6 : ℕ))) →
-          A.colBudget ≤ Real.exp (k ^ (cc + (6 : ℕ))) → (0 : ℝ) < δ → δ⁻¹ ≤ Real.exp (k ^
-          (cc + (6 : ℕ))) → Real.log (fp.modeStarG Dm0 dB H δc N k δ) ≤ (↑Cg : ℝ) * (k *
-          (↑fp.P : ℝ)) ^ Cg ∧ Real.log ((2 : ℝ) ^ (fp.Kstar Dm0 dB H δc N k δ + (1 : ℕ))) ≤
-          (↑Cg : ℝ) * (k * (↑fp.P : ℝ)) ^ Cg),
-      ∀ (_ : A.AncClosed),
-      ∀ (_ : ∀ I ∈ A.cells, ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1
-          I.2) (dyadicGridLength A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)),
-      ∀ (_ : A.SubRootProps η₀ E),
-      ∀ (_ : A.cells.Nonempty),
-      ∀ (_ : A.DepthWin Nd),
-      ∀ (_ : (1 : ℝ) ≤ (↑k : ℝ)),
+    exact ∀ (_ : ∀ (A : ActiveSetup κ c₀) (bf : A.BasicFamilies) (fp : bf.FamParams) (cat : Fin (4
+      : ℕ) → List (CatCol bf.Vtx)), (∀ (l : Fin (4 : ℕ)), ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag
+      e.tag).dim (9 : ℕ), ∃ (γ : ℝ), e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag) →
+      (∀ (l : Fin (4 : ℕ)), ∀ e ∈ cat l, bf.occAvail (↑e.tag.2 : ℤ × ℤ) e.tag.1) → ∀ (mbs : (l :
+      Fin (4 : ℕ)) → bf.MainBudget (cat l)) (jj : Fin (4 : ℕ) → ℕ) (lsi : Fin (4 : ℕ) → List (ℕ ×
+      Bool)) (d : bf.Vtx) (gset : Finset bf.Grp), (∀ G ∈ gset, ∃ (I : ℤ × ℤ), fp.ActualUse G I) →
+      A.AncClosed → ∀ {K : ℕ} (blk : ℤ × ℤ → ℤ), (∀ (I : ℤ × ℤ), blk I ≤ I.1 ∧ I.1 < blk I + (↑K :
+      ℤ)) → ∀ (U : Fin (4 : ℕ) → bf.Grp → Finset (ℤ × ℤ)), (∀ (l : Fin (4 : ℕ)) (G : bf.Grp), ∀ I
+      ∈ U l G, fp.ActualUse G I) → ∀ {Nuse : ℕ}, (∀ (y : ℝ), ∑ l : Fin (4 : ℕ), ∑ G ∈ gset,
+      (Finset.card ({I ∈ U l G | y ∈ dyadicGridCell A.G I.1 I.2})) ≤ Nuse) → (2 : ℝ) ≤ fp.Hed → ∀
+      {dB : ℕ}, (∀ (w : bf.Vtx), (bf.vtag w).dim ≤ dB) → (∀ (w : bf.Vtx) (a c : Fin (bf.vtag
+      w).dim), (↑(rationalHeight ((bf.vtag w).C a c)) : ℝ) ≤ fp.Hed) → ∀ {δ : ℝ}, (0 : ℝ) < δ → δ
+      ≤ (1 / 8 : ℝ) → (8 : ℝ) * (↑dB : ℝ) * δ ≤ (1 : ℝ) → ∀ {H : ℝ}, A.Hsrc ≤ H → (↑dB : ℝ) ≤
+      Real.log H → (∀ (w : bf.Vtx) (l : Fin (4 : ℕ)) (i k : Fin (bf.vtag w).dim),
+      (↑(chartRationalHeight (((↑(-slotCoeff l) : ℚ) • (bf.vtag w).C) i k)) : ℝ) ≤ H) → (↑dB : ℝ)
+      * (bumpConst * (8 : ℝ) ^ (32 : ℕ) * ((2 : ℝ) / δ)) ≤ H → ∀ {δc : ℝ}, (0 : ℝ) < δc → ∀ {N CF
+      : ℝ}, (0 : ℝ) ≤ N → (0 : ℝ) ≤ CF → (∀ (l : Fin (4 : ℕ)), ∀ I ∈ A.cells, (↑(mainLabels A.G
+      fp.Mc (bf.origCols l) (cat l) I (fp.brank (jj l))).card : ℝ) ≤ N) → δc ^ (2 : ℕ) * N *
+      A.colBudget ^ (2 : ℕ) ≤ (1 : ℝ) → (∀ (l : Fin (4 : ℕ)) (jb : Fin (2 : ℕ)), ∀ V ∈ A.cells,
+      ‖(columnL2Restriction (dyadicGridCell A.G V.1 V.2) (dyadicGridCell_measurable A.G V.1 V.2) :
+      ↥(ColumnL2 (bf.P l jb).V) → ↥(ColumnL2 (bf.P l jb).V)) (bf.P l jb).Z‖ ^ (2 : ℕ) ≤ CF *
+      dyadicGridLength A.G V.1) → ∃ (Ms : Fin (4 : ℕ) → bf.Grp → ModeSystem A.G (Fintype.card
+      (bf.Lab ⊕ Fin fp.Mc))) (L : (l : Fin (4 : ℕ)) → (G : bf.Grp) → LiftData (bf.Lab ⊕ Fin fp.Mc)
+      (Ms l G).Md), (∀ (l : Fin (4 : ℕ)), ∀ G ∈ gset, fp.ModeExports l (cat l) G (jj l) d Dm0 dB H
+      δ δc N (Ms l G) (L l G)) ∧ (∀ (l : Fin (4 : ℕ)), ∀ G ∉ gset, (∀ (p : (Ms l G).Key), (Ms l
+      G).dvOf p + (Ms l G).zc.dim ≤ (2 : ℕ) * dB + (2 : ℕ)) ∧ (Ms l G).Bσ = (1 : ℝ) ∧ ∀ (V : ℤ ×
+      ℤ), (Ms l G).alive V = ∅) ∧ ∑ l : Fin (4 : ℕ), ∑ G ∈ gset, ∑ I ∈ U l G, ∫ (y : ℝ) in
+      dyadicGridCell A.G I.1 I.2, ‖((↑(↑(fp.physError (Ms l G) (L l G) l (cat l) (mbs l) G (jj l)
+      (lsi l) K (blk I)) : ℝ →ₘ[volume] ColumnHilbert (bf.Lab ⊕ Fin fp.Mc)) : ℝ → ColumnHilbert
+      (bf.Lab ⊕ Fin fp.Mc)) y).ofLp none‖ ^ (2 : ℕ) ≤ ((8 : ℝ) * (↑dB : ℝ) * δ + (2 : ℝ) * δc ^ (2
+      : ℕ)) * ((4 : ℝ) * N * A.colBudget ^ (2 : ℕ) * CF) * (↑Nuse : ℝ) * dyadicGridLength A.G
+      A.R.1), ∀ (_ : LeafEstimateModeStarBound cc Dm0 Cg), ∀ (_ : A.AncClosed), ∀ (_ : ∀ I ∈
+      A.cells, ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft A.G I.1 I.2)
+      (dyadicGridLength A.G I.1) (A.w I) s s' (A.Y I s) (A.Y I s') ((2 : ℝ) * η₀)), ∀ (_ :
+      A.SubRootProps η₀ E), ∀ (_ : A.cells.Nonempty), ∀ (_ : A.DepthWin Nd), ∀ (_ : (1 : ℝ) ≤ (↑k
+      : ℝ)),
       let fp : bf.FamParams :=
         (leafEstimateParameters κ c₀ A bf p AD)
       let dB : ℕ :=
         (leafEstimateDimensionBound κ c₀ A)
-      ∀ (_ : (↑fp.Lc : ℝ) + (6 : ℝ) ≤ (↑k : ℝ) ^ cc ∧ (↑fp.Hmax : ℝ) + (1 : ℝ) ≤ ((↑k : ℝ) *
-          (↑fp.P : ℝ)) ^ cc ∧ (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc ∧ Real.log fp.Hed ≤ (↑k : ℝ) ^ cc ∧
-          Real.log A.Hsrc ≤ (↑k : ℝ) ^ cc ∧ Real.log (max A.H padW) ≤ (↑k : ℝ) ^ cc ∧ δ⁻¹ ≤
-          Real.exp kD ∧ E ≤ (↑k : ℝ) ^ cc ∧ ρ⁻¹ ≤ (↑k : ℝ) ^ cc ∧ (2 : ℝ) + Real.log
-          bumpConst + (100 : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ^ cc ≤ kD ∧ (2 : ℝ) ≤ (↑k : ℝ) ∧ (0 :
-          ℝ) ≤ Real.log bumpConst),
+      ∀ (_ : LeafEstimateStandingBounds cc k E δ ρ kD fp dB),
       ∀ (_ : (8 : ℝ) * (↑dB : ℝ) * δ ≤ (1 : ℝ)),
       let Nl : ℝ :=
         (leafEstimatePopulation κ c₀ A bf p AD fp)
@@ -2216,12 +2066,8 @@ private def LeafEstimateStage1Statement (context : LeafEstimateContext) : Prop :
       ∀ (_ : (↑S.dmax : ℝ) ≤ S.Dstar),
       ∀ (_ : ∀ (z : bf.Vtx), (1 : ℕ) ≤ clearInt (bf.vtag z).C ∧ clearInt (bf.vtag z).C ≤ S.Q0),
       ∀ (_ : (↑S.Q0 : ℝ) * (2 : ℝ) ^ (fp.Kstar Dm0 dB Hm δ Nl kD δ + (1 : ℕ)) ≤ S.Bstar),
-      ∀ (_ : Real.log S.H ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0
-          dB Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ)
-          Nl) + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (12 : ℕ)),
-      ∀ (_ : (↑S.K : ℝ) ≤ Msch * ((↑((2 : ℕ) * dB + (2 : ℕ)) : ℝ) + Real.log (fp.modeStarG Dm0 dB
-          Hm δ Nl kD δ) + Real.log (fp.Bst Dm0 dB Hm δ Nl kD δ) + Real.log (max (2 : ℝ) Nl)
-          + Real.log (↑(fp.Q0bd dB) : ℝ) + (1 : ℝ)) ^ (16 : ℕ)),
+      ∀ (_ : Real.log S.H ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (12 : ℕ)),
+      ∀ (_ : (↑S.K : ℝ) ≤ Msch * leafEstimateLogScale Dm0 dB Hm δ Nl kD fp ^ (16 : ℕ)),
       let Lf : SearchLeaf :=
         (leafEstimateLeaf κ c₀ A bf p s fp)
       ∀ (_ : Lf = leafAt A.famFuel fp.Lc (A.basicSlot p) s),
@@ -2547,7 +2393,10 @@ private theorem leaf_estimate_stage_7 (context : LeafEstimateContext) :
     dsimp (config := { zeta := false, zetaUnused := false }) only [LeafEstimateStage7Statement,
       LeafEstimateConclusion, leafEstimateParameters, leafEstimateDimensionBound,
       leafEstimatePopulation, leafEstimateModeHeight, leafEstimateLeaf, leafEstimateGroupLevel,
-      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups]
+      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups, leafEstimateGrowth,
+      LeafEstimateModeSystemBounds, leafEstimateLogScale, leafEstimateJumpConstant,
+      leafEstimateStackConstant, leafEstimateFlatConstant, LeafEstimateCoefficientBound,
+      LeafEstimateCellSumBound]
     intro hsub hne hk1 fp dB Nl Hm hHm1 hlogH hK Lf ks S0 gs gset mbs Ms L hDS hsch' hA6 qG Vl0 U
       hUdef hD0 hD1 hU16 MV hMV ε hεdef hε0 Ts hNl4 hstar c hcB Cut hCutl cf D₀ hcat hmbb hmbT mb' D
       hrankH hroleD S1 hS1S0 hS1c hIB Nb hNb hRl0 hVl00 Os hOs Cjg hCjg Γa hΓadef Γb hΓbdef ΓU
@@ -2703,7 +2552,12 @@ private theorem leaf_estimate_stage_6 (context : LeafEstimateContext) :
     dsimp (config := { zeta := false, zetaUnused := false }) only [LeafEstimateStage6Statement,
       LeafEstimateConclusion, leafEstimateParameters, leafEstimateDimensionBound,
       leafEstimatePopulation, leafEstimateModeHeight, leafEstimateLeaf, leafEstimateGroupLevel,
-      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups]
+      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups, leafEstimateGrowth,
+      LeafEstimateModeStarBound, LeafEstimateStandingBounds, LeafEstimateModeSystemBounds,
+      leafEstimateLogScale, LeafEstimateMainLabelCount, LeafEstimateSideEnergyBound,
+      LeafEstimateRepNodes, LeafEstimateHelperColumns, leafEstimateJumpConstant,
+      leafEstimateStackConstant, leafEstimateFlatConstant, LeafEstimateMainTests,
+      LeafEstimateHelperTests, LeafEstimateCoefficientBound, LeafEstimateTopCount]
     intro hCg hanc hpairs hsub hne hNd hk1 fp dB hstd Nl hn_mono Hm hHm1 hC hdD hlogH hK Lf ks S0
       hS0T
       gs gset hcu mbs Ms L hDS hsch' hA6 qG hqG1 Vl0 U hUdef hD0 hD1 hU16 hU0 MV hMV hMV0 ε hεdef
@@ -2882,7 +2736,12 @@ private theorem leaf_estimate_stage_5 (context : LeafEstimateContext) :
     dsimp (config := { zeta := false, zetaUnused := false }) only [LeafEstimateStage5Statement,
       LeafEstimateConclusion, leafEstimateParameters, leafEstimateDimensionBound,
       leafEstimatePopulation, leafEstimateModeHeight, leafEstimateLeaf, leafEstimateGroupLevel,
-      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups]
+      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups, leafEstimateGrowth,
+      LeafEstimateModeStarBound, LeafEstimateStandingBounds, LeafEstimateModeSystemBounds,
+      leafEstimateLogScale, LeafEstimateMainLabelCount, LeafEstimateSideEnergyBound,
+      LeafEstimateRepNodes, LeafEstimateRepCount, LeafEstimateHelperColumns,
+      leafEstimateJumpConstant, leafEstimateStackConstant, leafEstimateFlatConstant,
+      LeafEstimateMainTests, LeafEstimateHelperTests, LeafEstimateCoefficientBound]
     intro hCg hanc hpairs hsub hne hNd hk1 fp dB hstd hdδ Nl hn_mono Hm hHm1 hdim hC hdD hbox
       hlogH hK
       Lf ks S0 hS0T gs gset hcu mbs Ms L hexp hnotg hDS hsch' hA6 qG hqG1 Vl0 hVl0 U hUdef hU4 hD0
@@ -2938,7 +2797,7 @@ private theorem leaf_estimate_stage_5 (context : LeafEstimateContext) :
       expose_names
       exact @leaf_estimate_hstab κ c₀ Dm0 A bf p AD d s δ kD hNl0 S hSd hSV hd2 hD2 hB2 hQ1 hK1
         hlenMc Ms hnotg hsch' hA6 hqG1 hD0 hPH hNq hBσG c hcat hhT hmbb hmbT htagH hBσ1
-    have! hcD : ∀ j (G : {G // G ∈ gset}), D.c j G.1 = c j G := fun j G => dite_eq_left G.2
+    have! hcD : ∀ j (G : {G // G ∈ gset}), D.c j G.val = c j G := fun j G => dite_eq_left G.property
     set! Gq : ℝ := Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) *
       (1 + Real.log (2 * (k : ℝ))) ^ 2) with hGq
     rewrite [← hGq] at hVl0 hVE hTop
@@ -2947,10 +2806,11 @@ private theorem leaf_estimate_stage_5 (context : LeafEstimateContext) :
     have! hTopD : ∀ j y, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs,
         ∀ t ∈ Finset.range (Nat.log 2 ⌊D.S.Dstar⌋₊ + 1) ×ˢ
           Finset.range (Nat.log 2 ⌊D.S.Dstar⌋₊ + 1), ∀ σ ∈ dyThr ε U S.Dstar,
-        (∑ G : {G // G ∈ gset}, (((fp.useInst G.1 D.S.K (Rr j h t G).Nd).filter fun p =>
+        (∑ G : {G // G ∈ gset}, (((fp.useInst G.val D.S.K (Rr j h t G).Nd).filter fun p =>
             (∀ e ∈ Cut j, ¬ dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧
             y ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧
-              σ ^ 2 ≤ (D.Ms j G.1).nodeSize (D.withQ0 (qG G.1)).S D.hA D.SP (D.c j G.1) h p).image
+              σ ^ 2 ≤ (D.Ms j G.val).nodeSize (D.withQ0 (qG G.val)).S D.hA D.SP
+                  (D.c j G.val) h p).image
             fun p => (Rr j h t G).rep p.2).card : ℝ) ≤ Mt * σ ^ (-2 : ℝ) := by
       intro j y h hh t ht σ hσ
       have! hhJ : h ∈ Finset.range (S.Jstar + 1) := (Finset.mem_filter.mp hh).1
@@ -3026,7 +2886,12 @@ private theorem leaf_estimate_stage_4 (context : LeafEstimateContext) :
     dsimp (config := { zeta := false, zetaUnused := false }) only [LeafEstimateStage4Statement,
       LeafEstimateConclusion, leafEstimateParameters, leafEstimateDimensionBound,
       leafEstimatePopulation, leafEstimateModeHeight, leafEstimateLeaf, leafEstimateGroupLevel,
-      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups]
+      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups, leafEstimateGrowth,
+      LeafEstimateModeStarBound, LeafEstimateStandingBounds, LeafEstimateModeSystemBounds,
+      leafEstimateLogScale, LeafEstimateMainLabelCount, LeafEstimateSideEnergyBound,
+      LeafEstimateRepNodes, LeafEstimateRepCount, LeafEstimatePhysErrorBound,
+      LeafEstimateFrozenCoefficients, LeafEstimateHelperColumns, LeafEstimateMainTests,
+      LeafEstimateHelperTests, LeafEstimateCoefficientBound]
     intro hCg hanc hpairs hsub hne hNd hk1 fp dB hstd hdδ Nl hn_mono Hm hHm1 hdim hC hdD hbox
       hlogH hK
       Lf ks S0 hS0T gs gset hcu U_1 mbs Ms L hexp hnotg herrW hDS hsch' hA6 qG hqG1 Vl0 hVl0 U hUdef
@@ -3198,7 +3063,11 @@ private theorem leaf_estimate_stage_3 (context : LeafEstimateContext) :
     dsimp (config := { zeta := false, zetaUnused := false }) only [LeafEstimateStage3Statement,
       LeafEstimateConclusion, leafEstimateParameters, leafEstimateDimensionBound,
       leafEstimatePopulation, leafEstimateModeHeight, leafEstimateLeaf, leafEstimateGroupLevel,
-      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups]
+      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups, leafEstimateGrowth,
+      LeafEstimateModeStarBound, LeafEstimateStandingBounds, LeafEstimateModeSystemBounds,
+      leafEstimateLogScale, LeafEstimateMainLabelCount, LeafEstimateSideEnergyBound,
+      LeafEstimateRepNodes, LeafEstimateRepCount, LeafEstimatePhysErrorBound,
+      LeafEstimateFrozenCoefficients, LeafEstimateCoefficientBound]
     intro hCg hanc hpairs hsub hne hNd hk1 fp dB hstd hdδ Nl hn_mono Hm hHm1 hdim hC hdD hbox
       hlogH hK
       Lf ks S0 hS0T hS0c gs gset hcu U_1 mbs Ms L hexp hnotg herrW hDS hsch' hA6 qG hqG1 Vl0 hVl0 U
@@ -3218,7 +3087,7 @@ private theorem leaf_estimate_stage_3 (context : LeafEstimateContext) :
     have! hpassW : ∀ i : Wm, (main i).2.2.Pass A.G (bf.origCols (main i).1) (main i).2.1 A.csrc
         A.Hsrc bf.vtag (A.w (main i).2.1) (catThreshold A.famVtxBound AD.τ₃ AD.n (main i).2.2.r)
         fp.mH (AD.cat (main i).1) :=
-      fun i => AD.hpassM i.1.1 i.1.2.1.1 i.1.2.1.2 i.1.2.2
+      fun i => AD.hpassM i.val.1 i.val.2.1.val i.val.2.1.property i.val.2.2
     -- the helper catalogs on the whole side states
     have! hMcH : ∀ l, (AD.cat l).length + AD.Tc.card * AD.Tmax ≤ fp.Mc := fun l => by
       have! h1 := AD.hlen l
@@ -3262,7 +3131,7 @@ private theorem leaf_estimate_stage_3 (context : LeafEstimateContext) :
         hPH := hPH
         N := BN
         hN := hNq }
-    have! htagH : ∀ l, ∀ e ∈ hcat l, bf.occAvail e.tag.2.1 e.tag.1 := by
+    have! htagH : ∀ l, ∀ e ∈ hcat l, bf.occAvail e.tag.2.val e.tag.1 := by
       intro l e he
       obtain ⟨hb, -, ⟨M, hM⟩, -⟩ := hhT l e he
       exact FamParams.occAvail_of_mem_X (AD.hTc hb) (fp.maskOf_mem_X e.birth M hM)
@@ -3371,7 +3240,9 @@ private theorem leaf_estimate_stage_2 (context : LeafEstimateContext) :
     dsimp (config := { zeta := false, zetaUnused := false }) only [LeafEstimateStage2Statement,
       LeafEstimateConclusion, leafEstimateParameters, leafEstimateDimensionBound,
       leafEstimatePopulation, leafEstimateModeHeight, leafEstimateLeaf, leafEstimateGroupLevel,
-      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups]
+      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups, leafEstimateGrowth,
+      LeafEstimateModeStarBound, LeafEstimateStandingBounds, LeafEstimateModeSystemBounds,
+      leafEstimateLogScale, LeafEstimatePhysErrorBound]
     intro hCg hanc hpairs hsub hne hNd hk1 fp dB hstd hdδ Nl hn_mono Hm hHm1 hdim hC hSQ hSW hdD
       hbox
       hlogH hK Lf hLf ks S0 hS0T hS0c gs gset hcu U_1 mbs hNlab Ms L hexp hnotg herrW hDS hsch'
@@ -3397,18 +3268,18 @@ private theorem leaf_estimate_stage_2 (context : LeafEstimateContext) :
       push_cast
       ring
     have! hNq : ∀ l y, ((Finset.univ : Finset ({G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc))).filter
-        fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧ ∃ p : Fin fp.P,
+        fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧ ∃ p : Fin fp.P,
           y ∈ dyadicGridCell A.G I.1 I.2 ∧
           q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat l) I (fp.brank (Lf.role l))
-            (fp.bmask I q.1.1 (Lf.role l) (p + 1)) d).card ≤ BN :=
+            (fp.bmask I q.1.val (Lf.role l) (p + 1)) d).card ≤ BN :=
       leaf_estimate_hNq κ c₀ A bf q p AD d s hNl0 hlenMc hcolG hPH
     -- the per-group schedule facts on the subtype of the groups
-    have! hdimG : ∀ l (G : {G // G ∈ gset}) q, (Ms l G.1).dvOf q + (Ms l G.1).zc.dim ≤ S.dmax :=
-      fun l G q => by rw [hSd]; exact (hsch' l G.1 G.2).1 q
+    have! hdimG : ∀ l (G : {G // G ∈ gset}) q, (Ms l G.val).dvOf q + (Ms l G.val).zc.dim ≤ S.dmax :=
+      fun l G q => by rw [hSd]; exact (hsch' l G.val G.property).1 q
     have! hkeysG : ∀ l (G : {G // G ∈ gset}) (V : ℤ × ℤ),
-        (((Ms l G.1).alive V).image (Ms l G.1).keyOf).card ≤ ⌈Nl⌉₊ := fun l G V =>
-      Nat.cast_le.mp (((hsch' l G.1 G.2).2.2.2.2.2.2 V).trans (Nat.le_ceil _))
-    have! hpathG : ∀ l y, (∑ G : {G // G ∈ gset}, ((Ms l G.1).ptSet y).card : ℝ) ≤ S.Dstar := by
+        (((Ms l G.val).alive V).image (Ms l G.val).keyOf).card ≤ ⌈Nl⌉₊ := fun l G V =>
+      Nat.cast_le.mp (((hsch' l G.val G.property).2.2.2.2.2.2 V).trans (Nat.le_ceil _))
+    have! hpathG : ∀ l y, (∑ G : {G // G ∈ gset}, ((Ms l G.val).ptSet y).card : ℝ) ≤ S.Dstar := by
       intro l y
       rw [hDS]
       have! h := fp.modes_path_le hanc (Lf.role_le l) kD gset (Ms l) (L l) (hexp l) hδ AD.hHed2 hHm1
@@ -3418,10 +3289,11 @@ private theorem leaf_estimate_stage_2 (context : LeafEstimateContext) :
     have! hQ0bd : (S.Q0 : ℝ) ≤ fp.Hed ^ (dB * dB) + 1 := by
       rw [hSQ]; exact fp.Q0bd_le dB AD.hHed2
     have! hBσG : ∀ l (G : {G // G ∈ gset}),
-        2 * (S.Q0 * (3 * ((Ms l G.1).Bσ * (Ms l G.1).Bσ) ^ 2)) ^ 2 ≤ (⌊S.Dstar⌋₊ : ℝ) := by
+        2 * (S.Q0 * (3 * ((Ms l G.val).Bσ * (Ms l G.val).Bσ) ^ 2)) ^ 2 ≤ (⌊S.Dstar⌋₊ : ℝ) := by
       intro l G
       rw [hDS]
-      exact FamParams.ModeExports.hBσ_le fp (Lf.role_le l) kD (hexp l G.1 G.2) hδ AD.hHed2 hHm1 hδ
+      exact FamParams.ModeExports.hBσ_le fp (Lf.role_le l) kD (hexp l G.val G.property) hδ AD.hHed2
+          hHm1 hδ
         hNl0 (Nat.cast_nonneg _) hQ0bd
     have! hstar : fp.modeStar Dm0 dB Hm δ Nl kD ≤ S.Dstar := by
       rw [hDS]; exact (fp.le_modeStarG Dm0 dB kD hδ AD.hHed2 hHm1 hδ hNl0).2.1
@@ -3450,11 +3322,13 @@ private theorem leaf_estimate_stage_2 (context : LeafEstimateContext) :
       (ι := {G // G ∈ gset}) Subtype.val Subtype.val_injective ks hcolG (Lf.role_le l) (hPH l)
       (Lf.layers l) S hSV hA6 le_rfl le_rfl le_rfl (by norm_num) (by norm_num) hd2 hD2 hB2 hQ1
       (by rw [hSDm]; exact le_max_left _ _) hSW Dm0 dB AD.hHed2 hHm1 hδ hNl0 (hNlab l)
-      (fun G => Ms l G.1) (fun G => qG G.1) (fun G => hqG1 G.1) (fun G => L l G.1) (gsc l) (hMLE l)
+      (fun G => Ms l G.val) (fun G => qG G.val) (fun G => hqG1 G.val) (fun G => L l G.val) (gsc l)
+          (hMLE l)
       (hεM l) (hdimG l) hM1 hMD (hkeysG l) (fun G => by rw [hδcG l G]; exact hδ)
-      (fun G => (hsch' l G.1 G.2).2.1) (fp.Kstar Dm0 dB Hm δ Nl kD δ)
-      (fun G => (hsch' l G.1 G.2).2.2.1) (fun G => (hsch' l G.1 G.2).2.2.2.1) hbox
-      (fun G => (hsch' l G.1 G.2).2.2.2.2.1) (fun G => (hsch' l G.1 G.2).2.2.2.2.2.1) (hpathG l)
+      (fun G => (hsch' l G.val G.property).2.1) (fp.Kstar Dm0 dB Hm δ Nl kD δ)
+      (fun G => (hsch' l G.val G.property).2.2.1) (fun G => (hsch' l G.val G.property).2.2.2.1) hbox
+      (fun G => (hsch' l G.val G.property).2.2.2.2.1)
+          (fun G => (hsch' l G.val G.property).2.2.2.2.2.1) (hpathG l)
       (hBσG l) hstar zero_le_one hCFD (fun jb V hV => bf.normF l jb hV) A.R.1
       ((Finset.range (A.treeDepth + 1)).image (fun β : ℕ => A.R.1 + ((S.K * β : ℕ) : ℤ))) hBs
       hroot' hτb hτb1 hHτb (hNq l) hτbN cc hcc hk1 (hDmq l) hkb (hLsl l) Ts (dyThr ε U S.Dstar)
@@ -3469,27 +3343,28 @@ private theorem leaf_estimate_stage_2 (context : LeafEstimateContext) :
       Fintype.card (bf.Lab ⊕ Fin fp.Mc), Ms, cf⟩
     -- an enumeration of the current groups of every cell by `famVtxBound` base names
     let gE : ℤ × ℤ → Fin A.famVtxBound → bf.Grp := fun I i =>
-      if h : (i : ℕ) < (gs I).card then ((gs I).equivFin.symm ⟨i, h⟩).1 else default
+      if h : (i : ℕ) < (gs I).card then ((gs I).equivFin.symm ⟨i, h⟩).val else default
     have! hgE : ∀ I, ∀ G ∈ gs I, ∃ i, gE I i = G := by
       intro I G hG
       have! hc := fp.card_groupsAt_le I ks
-      refine ⟨⟨(gs I).equivFin ⟨G, hG⟩, lt_of_lt_of_le ((gs I).equivFin ⟨G, hG⟩).2 hc⟩, ?_⟩
+      refine ⟨⟨(gs I).equivFin ⟨G, hG⟩, lt_of_lt_of_le ((gs I).equivFin ⟨G, hG⟩).isLt hc⟩, ?_⟩
       simp only [gE]
-      rw [dite_eq_left ((gs I).equivFin ⟨G, hG⟩).2]
+      rw [dite_eq_left ((gs I).equivFin ⟨G, hG⟩).isLt]
       simp
     -- the main tests of main rank of the attempt
-    let Wm : Type := {x : Σ l : Fin 4, Σ I : AD.Tc, fp.TestName I.1 Unit // fp.MainRk x.2.2}
+    let Wm : Type := {x : Σ l : Fin 4, Σ I : AD.Tc, fp.TestName I.val Unit // fp.MainRk x.2.2}
     let main : Wm → Fin 4 × (ℤ × ℤ) × MainTest bf.Vtx bf.Lab fp.Mc := fun x =>
-      (x.1.1, x.1.2.1.1,
-        fp.testOf x.1.1 x.1.2.1.1 (fun _ : Unit => bf.patIn fp.Mc p x.1.2.1.1 x.1.1) x.1.2.2)
+      (x.val.1, x.val.2.1.val,
+        fp.testOf x.val.1 x.val.2.1.val (fun _ : Unit => bf.patIn fp.Mc p x.val.2.1.val x.val.1)
+            x.val.2.2)
     have! hmainR : ∀ i : Wm, (main i).2.2.r ≤ fp.Lc + 4 ∧
         ∀ l' < (main i).2.2.m, (main i).2.2.hr l' ≤ fp.Lc + 4 := by
       intro i
-      refine ⟨i.2.1, fun l' hl' => ?_⟩
-      change (if h : l' < i.1.2.2.2.2.1.1 then ((i.1.2.2.2.2.1.2 ⟨l', h⟩).1 : ℕ) else 0) ≤
+      refine ⟨i.property.1, fun l' hl' => ?_⟩
+      change (if h : l' < i.val.2.2.2.2.1.1 then ((i.val.2.2.2.2.1.2 ⟨l', h⟩).1 : ℕ) else 0) ≤
         fp.Lc + 4
       split_ifs with h
-      · exact i.2.2 _
+      · exact i.property.2 _
       · exact Nat.zero_le _
     expose_names
     exact @leaf_estimate_stage_3
@@ -3526,7 +3401,8 @@ private theorem leaf_estimate_stage_1 (context : LeafEstimateContext) :
     dsimp (config := { zeta := false, zetaUnused := false }) only [LeafEstimateStage1Statement,
       LeafEstimateConclusion, leafEstimateParameters, leafEstimateDimensionBound,
       leafEstimatePopulation, leafEstimateModeHeight, leafEstimateLeaf, leafEstimateGroupLevel,
-      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups]
+      leafEstimateSurvivingCells, leafEstimateCellGroups, leafEstimateGroups,
+      LeafEstimateModeStarBound, LeafEstimateStandingBounds, leafEstimateLogScale]
     intro hmodes hCg hanc hpairs hsub hne hNd hk1 fp dB hstd hdδ Nl hδN hn_mono Hm hHm1 hdim hC hSD
       hSQ hSW hdD hclr hbox hlogH hK Lf hLf ks S0 hS0T hS0c gs gset hcu hgsetU U hUuse hpathU
     let mbs : (l : Fin (4 : ℕ)) → bf.MainBudget (AD.cat l) :=
@@ -3631,16 +3507,18 @@ private theorem leaf_estimate_stage_1 (context : LeafEstimateContext) :
         (dyadicGridLeft A.G A.R.1 A.R.2 + dyadicGridLength A.G A.R.1) :=
       fun I hI => (A.sub I hI).trans Set.Ico_subset_Icc_self
     -- the exports of the modes of the groups of the leaf
-    have! hME : ∀ (l : Fin 4) (G : {G // G ∈ gset}), ∃ ρ₀ z g, G.1.2.1 = some (ρ₀, z, g) ∧ 0 ≤ g ∧
-        fp.MainLiftExports l (AD.cat l) G.1 (Lf.role l) d Dm0 dB Hm g (L l G.1) (Ms l G.1).wave
-          (Ms l G.1).cellOf ∧ (∀ m, (L l G.1).εM m = (Ms l G.1).L.εM m) ∧ (Ms l G.1).δc = δ := by
+    have! hME : ∀ (l : Fin 4) (G : {G // G ∈ gset}), ∃ ρ₀ z g, G.val.2.1 = some (ρ₀, z, g) ∧ 0 ≤ g ∧
+        fp.MainLiftExports l (AD.cat l) G.val (Lf.role l) d Dm0 dB Hm g (L l G.val)
+            (Ms l G.val).wave
+          (Ms l G.val).cellOf ∧ (∀ m, (L l G.val).εM m = (Ms l G.val).L.εM m) ∧
+            (Ms l G.val).δc = δ := by
       intro l G
-      obtain ⟨ρ₀, z, g, h1, h2, h3, h4, -, -, -, -, -, hδc', -⟩ := hexp l G.1 G.2
+      obtain ⟨ρ₀, z, g, h1, h2, h3, h4, -, -, -, -, -, hδc', -⟩ := hexp l G.val G.property
       exact ⟨ρ₀, z, g, h1, h2, h3, h4, hδc'⟩
     choose ρ₀ zc gsc hGz hgsc hMLE hεM hδcG using hME
-    have! hcolG : ∀ G : {G // G ∈ gset}, G.1.1 = ks := by
+    have! hcolG : ∀ G : {G // G ∈ gset}, G.val.1 = ks := by
       intro G
-      obtain ⟨I, -, hG⟩ := Finset.mem_biUnion.mp G.2
+      obtain ⟨I, -, hG⟩ := Finset.mem_biUnion.mp G.property
       exact fp.groupsAt_color hG
     have! hPH : ∀ l, fp.bbase (Lf.role l) + fp.P ≤ fp.Hmax := fun l => by
       have! this := fp.bbase_le (Lf.role_le l) (le_refl fp.P)

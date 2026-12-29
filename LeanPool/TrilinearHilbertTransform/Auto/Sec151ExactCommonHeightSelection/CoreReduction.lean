@@ -122,6 +122,35 @@ private theorem core_reduction_hrv : CoreReductionHrvStatement := by
     hb y (norm_nonneg _) (by nlinarith only [sq_nonneg x, hxy])⟩
 -- the retained sizes
 
+open Classical in
+/-- A cap on the overlap sums of the squared normalized side sizes bounds every single side on the
+capped cells. -/
+private theorem core_reduction_hsv (T : fp.SideLeafM) {S₁ : Finset (ℤ × ℤ)}
+    {gs : ℤ × ℤ → Finset bf.Grp} {Tc : ℝ}
+    (hcap : ∀ x, ∑ I ∈ S₁.filter (fun I => x ∈ dyadicGridCell A.G I.1 I.2),
+      ∑ G ∈ gs I, T.s2 G I ≤ Tc) :
+    ∀ I ∈ S₁, ∀ G ∈ gs I, ∀ l,
+      ‖T.sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) := by
+  intro I hI G hG l
+  have hr := dyadicGridLength_pos A.G I.1
+  have hIx := dyadicGridCell_left_mem A.G I.1 I.2
+  have h1 : T.ns l G I ^ 2 ≤ Tc := by
+    refine le_trans ?_ (hcap (dyadicGridLeft A.G I.1 I.2))
+    refine le_trans ?_ (Finset.single_le_sum (f := fun I => ∑ G ∈ gs I, T.s2 G I)
+      (fun J _ => Finset.sum_nonneg fun G _ => T.s2_nonneg G J)
+      (Finset.mem_filter.mpr ⟨hI, hIx⟩))
+    refine le_trans ?_ (Finset.single_le_sum (f := fun G => T.s2 G I)
+      (fun G _ => T.s2_nonneg G I) hG)
+    exact Finset.single_le_sum (f := fun l => T.ns l G I ^ 2) (fun l _ => sq_nonneg _)
+      (Finset.mem_univ l)
+  have h2 : T.ns l G I ≤ Real.sqrt Tc := by
+    rw [← Real.sqrt_sq (T.ns_nonneg l G I)]
+    exact Real.sqrt_le_sqrt h1
+  have h3 : ‖T.sv l G I‖ = T.ns l G I * Real.sqrt (dyadicGridLength A.G I.1) := by
+    unfold SideLeafM.ns
+    rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr hr).ne']
+  rw [h3]
+  exact mul_le_mul_of_nonneg_right h2 (Real.sqrt_nonneg _)
 
 open Classical in
 /-- Blueprint line 2461, the reduction of the core terms on the side states. Take the cut family
@@ -214,14 +243,16 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
         have h1 := D.roll_cell_energy qG hanc hne l S hS gs gset hgs k hcertS B hroot' hτ' hτ1 hHed
           hτN cc hc hk hDm hDb hLs
         have h2 := D.V_cell_energy qG l S hS gs gset hgs Bn hBn (hlin l hl)
-        calc ∑ I ∈ S, dyadicGridLength A.G I.1 * ∑ G ∈ gs I, (‖columnL2Restriction (dyadicGridCell
-            A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2 +
-            ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1
-            I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2) / dyadicGridLength A.G I.1 = ∑ I ∈ S, ∑ G ∈
-            gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G
-            I.1 I.2) (D.roll l G I.1)‖ ^ 2 + ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction
-            (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG
-            G)).pV l G I.1)‖ ^ 2 := by
+        calc ∑ I ∈ S, dyadicGridLength A.G I.1 * ∑ G ∈ gs I,
+              (‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2 +
+              ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2) /
+              dyadicGridLength A.G I.1
+            = ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2 +
+              ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+                (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2 := by
               rw [← Finset.sum_add_distrib]
               refine Finset.sum_congr rfl fun I _ => ?_
               rw [Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -243,28 +274,8 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
   have hS₁ : S₁ ⊆ S := Finset.filter_subset _ _
   -- the sides on retained cells (the side cap)
   have hsv : ∀ I ∈ S₁, ∀ G ∈ gs I, ∀ l,
-      ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) := by
-    intro I hI G hG l
-    have hr := dyadicGridLength_pos A.G I.1
-    have hIx := dyadicGridCell_left_mem A.G I.1 I.2
-    have h1 : (D.toLeafQ qG).ns l G I ^ 2 ≤ Tc := by
-      refine le_trans ?_ (hcap (dyadicGridLeft A.G I.1 I.2))
-      refine le_trans ?_ (Finset.single_le_sum (f := fun I => ∑ G ∈ gs I, (D.toLeafQ qG).s2 G I)
-        (fun J _ => Finset.sum_nonneg fun G _ => (D.toLeafQ qG).s2_nonneg G J)
-        (Finset.mem_filter.mpr ⟨hI, hIx⟩))
-      refine le_trans ?_ (Finset.single_le_sum (f := fun G => (D.toLeafQ qG).s2 G I)
-        (fun G _ => (D.toLeafQ qG).s2_nonneg G I) hG)
-      exact Finset.single_le_sum (f := fun l => (D.toLeafQ qG).ns l G I ^ 2) (fun l _ => sq_nonneg
-        _) (Finset.mem_univ l)
-    have h2 : (D.toLeafQ qG).ns l G I ≤ Real.sqrt Tc := by
-      rw [← Real.sqrt_sq ((D.toLeafQ qG).ns_nonneg l G I)]
-      exact Real.sqrt_le_sqrt h1
-    have h3 : ‖(D.toLeafQ qG).sv l G I‖ = (D.toLeafQ qG).ns l G I * Real.sqrt (dyadicGridLength A.G
-        I.1) := by
-      unfold SideLeafM.ns
-      rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr hr).ne']
-    rw [h3]
-    exact mul_le_mul_of_nonneg_right h2 (Real.sqrt_nonneg _)
+      ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) :=
+    core_reduction_hsv (D.toLeafQ qG) hcap
   -- the rolling and linear sides on retained cells (the second cut)
   have hrv : ∀ I ∈ S₂, ∀ G ∈ gs I, ∀ l, D.u ≠ some l →
       ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
@@ -967,7 +978,7 @@ theorem selected_in_pred_of_rep (hstab : D.Stab) (G : bf.Grp) (I : ℤ × ℤ) (
     (ha : a ∈ ((D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).E
       (h - D.SP.Δ) m)
     (x : (D.Ms l G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))
-    (hxK : x.1 ∈ K) :
+    (hxK : x.val ∈ K) :
     x ∈ ((D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).E (h - D.SP.Δ) a := by
   set C := (D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)
   obtain ⟨x₀, rfl, hx₀⟩ := hK
@@ -1030,7 +1041,7 @@ noncomputable def torusξ (h : ℕ) (i : Fin Ms.zc.dim) : ℝ :=
 noncomputable def torusG {U : ℤ × ℤ} (h : ℕ) (xs : ℝ) (F : Finset (Ms.alive U))
     (α : Ms.alive U → ℂ) (n : Ms.alive U → Fin Ms.zc.dim → ℤ) (u : Fin Ms.zc.dim → ℝ) : ℂ :=
   cutoffP Ms.δc Ms.ρ (fun i => (S.Q0 * ModeSchedule.Lh h) * u i + Ms.zc.θ i * xs) *
-    ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.1 xs) : ℂ) *
+    ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.val xs) : ℂ) *
       (Real.fourierChar (∑ i, (n m i : ℝ) * u i) : ℂ))
 
 /-- The periodic factor is periodic on the `ξ` torus (`L_h` is an integer). -/
@@ -1083,26 +1094,26 @@ theorem cell_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K) {I :
       (∀ m ∈ F, ∀ i, |(n m i : ℝ)| ≤
         Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) * S.Eh h) ∧
       ∀ y ∈ dyadicGridCell Gd I.1 I.2,
-        ‖∑ m ∈ F, α m * Ms.wave m.1 y -
+        ‖∑ m ∈ F, α m * Ms.wave m.val y -
           (Real.fourierChar ((Ms.cl : ℝ) * centerPhase Ms.zc Ms.ρ y) : ℂ) *
-            (Real.fourierChar (Ms.slope a.1 xs * (y - xs)) : ℂ) *
+            (Real.fourierChar (Ms.slope a.val xs * (y - xs)) : ℂ) *
             Ms.torusG S h xs F α n (fun i => Ms.torusξ S h i * (y - xs))‖ ≤
           (S.Dstar ^ 150)⁻¹ * ∑ m ∈ F, ‖α m‖ := by
   have hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
   have hD0 : (0 : ℝ) < S.Dstar := by linarith
   have hU1 : (ancAt Gd J (b - 4 * S.K)).1 = b - 4 * S.K := rfl
   -- the curvature of the selected modes at the admission scale
-  have hlam : ∀ m ∈ F, |Ms.lamOf m.1| ≤ Ms.Λ / dyadicGridLength Gd (ancAt Gd J (b - 4 * S.K)).1 ^
+  have hlam : ∀ m ∈ F, |Ms.lamOf m.val| ≤ Ms.Λ / dyadicGridLength Gd (ancAt Gd J (b - 4 * S.K)).1 ^
       2 := by
     intro m _
-    have hmU := (Ms.mem_alive).mp m.2
+    have hmU := (Ms.mem_alive).mp m.property
     have hRU : dyadicGridLength Gd (ancAt Gd J (b - 4 * S.K)).1 ≤ dyadicGridLength Gd (Ms.cellOf
-        m.1).1 :=
+        m.val).1 :=
       dyadicGridLength_le_of_subset Gd hmU
     have hU0 := dyadicGridLength_pos Gd (ancAt Gd J (b - 4 * S.K)).1
     rw [le_div_iff₀ (pow_pos hU0 2)]
     exact le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hU0.le hRU 2) (abs_nonneg _))
-      (Ms.lam_le m.1)
+      (Ms.lam_le m.val)
   obtain ⟨n, hn, hform⟩ := Ms.group_torus_form S hA (show J.1 ≤ b + S.K by omega) a F hF α hlam
   refine ⟨n, hn, fun y hy => ?_⟩
   have hxJ : xs ∈ Set.Icc (dyadicGridLeft Gd J.1 J.2)
@@ -1112,12 +1123,12 @@ theorem cell_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K) {I :
     exact ⟨this.1, this.2.le⟩
   have h1 := hform xs hxJ y
   -- the main term is the claimed torus form
-  have hmain : Ms.gauge y * ((Real.fourierChar (Ms.slope a.1 xs * (y - xs)) : ℂ) *
-      ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.1 xs) : ℂ) *
+  have hmain : Ms.gauge y * ((Real.fourierChar (Ms.slope a.val xs * (y - xs)) : ℂ) *
+      ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.val xs) : ℂ) *
         (Real.fourierChar (-((-(∑ i, (n m i : ℝ) * (Ms.zc.θ i / S.Q0)) /
           ModeSchedule.Lh h) * (y - xs))) : ℂ))) =
       (Real.fourierChar ((Ms.cl : ℝ) * centerPhase Ms.zc Ms.ρ y) : ℂ) *
-        (Real.fourierChar (Ms.slope a.1 xs * (y - xs)) : ℂ) *
+        (Real.fourierChar (Ms.slope a.val xs * (y - xs)) : ℂ) *
         Ms.torusG S h xs F α n (fun i => Ms.torusξ S h i * (y - xs)) := by
     have hQL : (S.Q0 : ℝ) * ModeSchedule.Lh h ≠ 0 := by
       unfold ModeSchedule.Lh; positivity
@@ -1155,7 +1166,7 @@ theorem cell_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K) {I :
     dyadicGridLength_le_pow Gd (by rw [hU1]; push_cast; omega)
   have hJ0 := dyadicGridLength_pos Gd J.1
   have hU0 := dyadicGridLength_pos Gd (ancAt Gd J (b - 4 * S.K)).1
-  have hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le a.1)
+  have hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le a.val)
   set! q : ℝ := (2 : ℝ)⁻¹ ^ S.K with hq
   have hq0 : 0 ≤ q := by positivity
   have hq2 : q ^ 2 = (2 : ℝ)⁻¹ ^ (2 * S.K) := by rw [hq, ← pow_mul, mul_comm]

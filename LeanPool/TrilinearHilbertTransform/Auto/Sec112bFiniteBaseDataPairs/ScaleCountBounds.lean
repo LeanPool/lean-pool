@@ -29,7 +29,7 @@ open scoped FourierTransform ComplexConjugate ENNReal
 
 theorem continuous_fourierChar_mul (ν : ℝ) :
     Continuous fun x : ℝ => (Real.fourierChar (ν * x) : ℂ) :=
-  continuous_subtype_val.comp (Real.continuous_fourierChar.comp (continuous_const.mul
+  continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (continuous_const.mul
       continuous_id))
 
 theorem hasCompactSupport_of_abs_le {f : ℝ → ℂ} {R : ℝ} (hs : ∀ x, R < |x| → f x = 0) :
@@ -84,7 +84,7 @@ theorem log_two_le_one : Real.log 2 ≤ 1 := by
   have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2); linarith
 
 theorem exp_two_ge_seven : (7.38 : ℝ) ≤ Real.exp 2 := by
-  have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
   have h := Real.exp_one_gt_d9
   have : (2.7182818283 : ℝ) ^ 2 ≤ Real.exp 1 ^ 2 := by gcongr
   rw [e]; norm_num at this ⊢; linarith
@@ -96,7 +96,7 @@ theorem log_two_pi_le_two : Real.log (2 * Real.pi) ≤ 2 := by
   rw [Real.log_le_iff_le_exp (by positivity)]; linarith [exp_two_ge_seven, Real.pi_lt_d2]
 
 theorem le_exp_seven : (1008 : ℝ) ≤ Real.exp 7 := by
-  have e7 : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_nat_mul]; norm_num
+  have e7 : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_natCast_mul]; norm_num
   have h := Real.exp_one_gt_d9
   have : (2.7 : ℝ) ^ 7 ≤ Real.exp 1 ^ 7 := by gcongr; linarith
   rw [e7]; norm_num at this ⊢; linarith

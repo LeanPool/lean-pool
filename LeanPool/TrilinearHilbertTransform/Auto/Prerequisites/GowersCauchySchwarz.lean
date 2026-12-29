@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Order.Star.Int
 public import Mathlib.Algebra.Order.Star.Rat
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.Instances.ZMod

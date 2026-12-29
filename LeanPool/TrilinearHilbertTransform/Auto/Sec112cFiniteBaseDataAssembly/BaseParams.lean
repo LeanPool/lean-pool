@@ -327,7 +327,7 @@ private theorem baseParams_stage_2 : BaseParamsStage2Statement := by
     exact @baseParams_hP2 C₁ Ca Cqa L hL2 Mt Hh f4 f14 he2 hWa hK0 hkb2
   have he26 : (6 : ℝ) ≤ Real.exp 2 := by
     have h8 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith only [this]
-    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h6]
     calc (6 : ℝ) ≤ 2.7 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) h8 2
@@ -409,7 +409,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
   have hK1 : L ^ (d + 1) ≤ K₀ := Nat.le_ceil _
   have hKe : (K₀ : ℝ) ≤ Real.exp L := by linarith only [hK0, f10, hp1 (d + 1)]
   have hs1 : Real.exp (1 / 2) ≤ 2 := by
-    have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     have h2 : Real.exp 1 ≤ 4 := by have := Real.exp_one_lt_d9; linarith only [this]
     have h3 : Real.exp (1 / 2) ^ 2 ≤ 2 ^ 2 := by rw [h1]; norm_num; exact h2
     exact (pow_le_pow_iff_left₀ (Real.exp_pos _).le (by norm_num) two_ne_zero).mp h3
@@ -417,7 +417,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
     have h1 : (2⁻¹ : ℝ) ≤ Real.exp (-(1 / 2)) := by
       rw [Real.exp_neg]; exact inv_anti₀ (Real.exp_pos _) hs1
     calc (2⁻¹ : ℝ) ^ K₀ ≤ Real.exp (-(1 / 2)) ^ K₀ := pow_le_pow_left₀ (by norm_num) h1 _
-      _ = Real.exp (-(K₀ : ℝ) / 2) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(K₀ : ℝ) / 2) := by rw [← Real.exp_natCast_mul]; ring_nf
       _ ≤ Real.exp (-(L ^ (d + 1)) / 2) := Real.exp_le_exp.mpr (by linarith only [hK1])
   have hsqε : Real.sqrt ε = Real.exp (-(L ^ (d + 2)) / 2) := sqrt_exp_neg _
   have heL2 : 4 ≤ Real.exp L := le_trans he2 (Real.exp_le_exp.mpr hL2)
@@ -456,7 +456,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
       (2 * Real.exp (L ^ d)) ^ 4) := by positivity
   have hE1 : 880 * Real.exp (-(L ^ 2)) * Real.exp L ^ 4 ≤ Real.exp (-L) / 2 := by
     have e1 : 880 * Real.exp (-(L ^ 2)) * Real.exp L ^ 4 = 880 * Real.exp (4 * L - L ^ 2) := by
-      rw [← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]; congr 2; push_cast; ring
+      rw [← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]; congr 2; push_cast; ring
     rw [e1, le_div_iff₀ (by norm_num : (0 : ℝ) < 2), mul_comm, ← mul_assoc]
     rw [show (2 : ℝ) * 880 = 1760 by norm_num]
     refine mul_exp_le_exp (by norm_num) ?_
@@ -472,7 +472,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
           Real.exp (-(L ^ (d + 1)) / 2)) := by ring
     have e2 : Real.exp L ^ 4 * Real.exp (L ^ d) ^ 6 * Real.exp (-(L ^ (d + 1)) / 2) =
         Real.exp (4 * L + 6 * L ^ d - L ^ (d + 1) / 2) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
       congr 1; push_cast; ring
     rw [e1, e2, le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
     have h3 : 88 * 48 * dl * Real.exp (4 * L + 6 * L ^ d - L ^ (d + 1) / 2) * 2 ≤
@@ -565,7 +565,7 @@ theorem baseParams (κ : LocalKernelClass) (C₁ Ca : ℕ) :
     have := Real.log_two_lt_d9; linarith only [this]
   have he2 : (4 : ℝ) ≤ Real.exp 2 := by
     have h7 : (2 : ℝ) ≤ Real.exp 1 := by linarith only [Real.add_one_le_exp (1 : ℝ)]
-    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h6]
     calc (4 : ℝ) = 2 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) h7 2
@@ -645,6 +645,42 @@ theorem fitBudget_mono {Cq : ℝ} (hCq : 0 < Cq) (C : ℕ) {k k' : ℕ} (h : k �
   have hk : (k : ℝ) ≤ k' := by exact_mod_cast h
   have : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   gcongr
+
+/-- The low height `max(B, W)^6` of a fit of budget `B ≤ exp(x^{n+1}/2)` has logarithm at most
+`x^{n+2}` once `x` dominates the logarithm of the fixed constant `W`. -/
+theorem log_max_pow_six_le {B W x : ℝ} {n : ℕ} (hW : 1 ≤ W) (hx : 1 ≤ x)
+    (hB : B ≤ Real.exp (x ^ (n + 1) / 2)) (hxW : 3 + 6 * |Real.log W| + 4 ≤ x) :
+    Real.log (max B W ^ 6) ≤ x ^ (n + 2) := by
+  have hxn : 1 ≤ x ^ (n + 1) := one_le_pow₀ hx
+  have hmax : max B W ≤ Real.exp (x ^ (n + 1) / 2 + |Real.log W|) := by
+    apply max_le
+    · exact hB.trans (Real.exp_le_exp.mpr (by linarith [abs_nonneg (Real.log W)]))
+    · calc W = Real.exp (Real.log W) := (Real.exp_log (by linarith)).symm
+        _ ≤ _ := Real.exp_le_exp.mpr (by linarith [le_abs_self (Real.log W)])
+  have hlog : Real.log (max B W) ≤ x ^ (n + 1) / 2 + |Real.log W| := by
+    rw [← Real.exp_le_exp, Real.exp_log (lt_of_lt_of_le (by linarith) (le_max_right _ _))]
+    exact hmax
+  have h1 : 6 * (x ^ (n + 1) / 2 + |Real.log W|) ≤ x ^ (n + 2) := by
+    have h2 : (3 + 6 * |Real.log W|) * x ^ (n + 1) ≤ x * x ^ (n + 1) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+    have h3 : x * x ^ (n + 1) = x ^ (n + 2) := by ring
+    have h4 := mul_le_mul_of_nonneg_left hxn (abs_nonneg (Real.log W))
+    nlinarith only [h2, h3, h4]
+  rw [Real.log_pow]
+  push_cast
+  linarith
+
+/-- For `x ≥ 16` and `θ ≤ 1`, the size budget `x^{n+2}` dominates the pair exponent `2 x^θ`. -/
+theorem exp_neg_pow_le_exp_neg_rpow {x θ : ℝ} (hx : 16 ≤ x) (hθ : θ ≤ 1) (n : ℕ) :
+    Real.exp (-x ^ (n + 2)) ≤ Real.exp (-2 * x ^ θ) := by
+  have hx1 : 1 ≤ x := by linarith
+  have h1 : x ^ θ ≤ x := by
+    have := Real.rpow_le_rpow_of_exponent_le hx1 hθ
+    rwa [Real.rpow_one] at this
+  have h2 : x ^ 2 ≤ x ^ (n + 2) := pow_le_pow_right₀ hx1 (by omega)
+  have h3 : 2 * x ≤ x ^ 2 := by
+    rw [sq]; exact mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+  exact Real.exp_le_exp.mpr (by linarith)
 
 /-- Blueprint §11.3, prop:base, Declaration base (`THT.Base.activeCellReduction`, lines
 1600-1662). For the stagger data of `twoEarliestIncrements`, every tuple `eq:base-tuple` of the
@@ -753,7 +789,6 @@ theorem activeCellReduction (κ : LocalKernelClass) : ∃ (c₂ C A : ℕ) (θ�
     push_cast at h3
     linarith
   set! L : ℝ := x ^ (C + 2) with hL_def
-  have hxpow : ∀ m : ℕ, 1 ≤ x ^ m := fun m => one_le_pow₀ hx1
   have hxL : x ≤ L := by
     calc x = x ^ 1 := (pow_one x).symm
       _ ≤ L := pow_le_pow_right₀ hx1 (by omega)
@@ -771,7 +806,7 @@ theorem activeCellReduction (κ : LocalKernelClass) : ∃ (c₂ C A : ℕ) (θ�
   have h17B : 17 * Bt ^ 2 ≤ Real.exp L := by
     have h1 : (Real.sqrt 17 * Bt) ^ 2 ≤ Real.exp (x ^ (C + 1) / 2) ^ 2 :=
       pow_le_pow_left₀ (by positivity) hBt 2
-    rw [mul_pow, Real.sq_sqrt (by norm_num), ← Real.exp_nat_mul] at h1
+    rw [mul_pow, Real.sq_sqrt (by norm_num), ← Real.exp_natCast_mul] at h1
     refine h1.trans (Real.exp_le_exp.mpr ?_)
     push_cast
     linarith
@@ -788,25 +823,7 @@ theorem activeCellReduction (κ : LocalKernelClass) : ∃ (c₂ C A : ℕ) (θ�
   set! H := max Bt Wp ^ 6 with hH_def
   have hWp1 : 1 ≤ Wp := le_trans (by linarith [Real.add_one_le_exp (2 : ℝ)]) hWp
   have hH1 : 1 ≤ H := one_le_pow₀ (le_trans hWp1 (le_max_right _ _))
-  have hHL : Real.log H ≤ L := by
-    have hmax : max Bt Wp ≤ Real.exp (x ^ (C + 1) / 2 + |Real.log Wp|) := by
-      apply max_le
-      · exact hBtx.trans (Real.exp_le_exp.mpr (by linarith [abs_nonneg (Real.log Wp)]))
-      · calc Wp = Real.exp (Real.log Wp) := (Real.exp_log (by linarith)).symm
-          _ ≤ _ := Real.exp_le_exp.mpr (by
-              have := le_abs_self (Real.log Wp)
-              have := hxpow (C + 1); linarith)
-    have hlog : Real.log (max Bt Wp) ≤ x ^ (C + 1) / 2 + |Real.log Wp| := by
-      rw [← Real.exp_le_exp, Real.exp_log (by positivity)]; exact hmax
-    rw [hH_def, Real.log_pow]
-    have h1 : 6 * (x ^ (C + 1) / 2 + |Real.log Wp|) ≤ L := by
-      have h2 : (3 + 6 * |Real.log Wp|) * x ^ (C + 1) ≤ x * x ^ (C + 1) :=
-        mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-      have h3 : x * x ^ (C + 1) = L := by rw [hL_def]; ring
-      have h4 := hxpow (C + 1)
-      nlinarith only [abs_nonneg (Real.log Wp), hxW, hxL, h3]
-    push_cast
-    nlinarith only [hlog, h1]
+  have hHL : Real.log H ≤ L := log_max_pow_six_le hWp1 hx1 hBtx hxW
   -- the stagger cells
   have hsz : ∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w I → ∀ l, eLpNorm (stagTuple f g u t
       I l) 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
@@ -852,18 +869,7 @@ theorem activeCellReduction (κ : LocalKernelClass) : ∃ (c₂ C A : ℕ) (θ�
       rw [hL_def, ← pow_mul, ← pow_mul]; ring_nf
     rw [e]
     exact pow_le_pow_right₀ hx1 (Nat.le_add_right _ _)
-  have hηL : Real.exp (-L) ≤ η₀ := by
-    refine le_trans ?_ hη₀e
-    apply Real.exp_le_exp.mpr
-    have h1 : (k : ℝ) ^ θ₀ ≤ x := by
-      have := Real.rpow_le_rpow_of_exponent_le hx1 hθ₁
-      rwa [Real.rpow_one] at this
-    have h2 : 2 * x ≤ L := by
-      have : x ^ 2 ≤ L := pow_le_pow_right₀ hx1 (by omega)
-      have h5 : 2 * x ≤ x ^ 2 := by
-        rw [sq]; exact mul_le_mul_of_nonneg_right (by linarith only [hx16]) hx0
-      linarith only [this, h5]
-    linarith only [h1, h2]
+  have hηL : Real.exp (-L) ≤ η₀ := (exp_neg_pow_le_exp_neg_rpow hx16 hθ₁ C).trans hη₀e
   have hxk : Real.exp (-L) ≤ Real.exp (-(k : ℝ)) := Real.exp_le_exp.mpr (by
     rw [← hx_def]; linarith only [hxL])
   have hη0 : 0 ≤ η₀ := le_trans (Real.exp_pos _).le hη₀e

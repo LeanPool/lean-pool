@@ -37,7 +37,7 @@ open scoped ENNReal
 open ClassicalMaximal
 
 theorem continuous_torusCharacter {d : ℕ} (n : Fin d → ℤ) : Continuous (torusCharacter n) :=
-  (fourier 1).continuous.comp (continuous_torusPairing n)
+  (AddCircle.fourier 1).continuous.comp (continuous_torusPairing n)
 
 end TrilinearHT.Auto
 
@@ -331,7 +331,8 @@ theorem torusCharacter_sub {d : ℕ} (n m : Fin d → ℤ) (x : StandardTorus d)
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Pi.sub_apply, sub_smul, sub_eq_add_neg]
   unfold torusCharacter
-  rw [hp, fourier_apply, fourier_apply, fourier_apply, one_smul, one_smul, one_smul,
+  rw [hp, AddCircle.fourier_apply, AddCircle.fourier_apply, AddCircle.fourier_apply,
+    one_smul, one_smul, one_smul,
     AddCircle.toCircle_add, AddCircle.toCircle_neg, Circle.coe_mul, Circle.coe_inv_eq_conj]
 
 open Classical in
@@ -352,11 +353,11 @@ theorem haar_norm_sq_eq {d : ℕ} (V : Submodule ℚ (Fin d → ℚ)) {ι : Type
     intro k k'
     refine Integrable.const_mul ?_ _
     refine (integrable_const (1 : ℝ)).mono' ?_ (Filter.Eventually.of_forall fun x => ?_)
-    · exact ((continuous_torusCharacter (n k)).comp continuous_subtype_val).mul
+    · exact ((continuous_torusCharacter (n k)).comp continuous_subtypeVal).mul
         ((Complex.continuous_conj.comp (continuous_torusCharacter (n k'))).comp
-          continuous_subtype_val) |>.aestronglyMeasurable
+          continuous_subtypeVal) |>.aestronglyMeasurable
     · simp only [torusCharacter, norm_mul, RCLike.norm_conj, Circle.norm_coe, mul_one,
-        fourier_apply]
+        AddCircle.fourier_apply]
       exact le_refl _
   rw [integral_finsetSum _ fun k _ => integrable_finsetSum _ fun k' _ => hint k k']
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -608,9 +609,9 @@ theorem integrable_phase (q t : ℝ) :
   refine Continuous.integrable_of_hasCompactSupport ?_ ?_
   · have hc := hw.smooth.continuous
     have h1 : Continuous fun p : ℝ × ℝ => (Real.fourierChar (-(p.1 * t)) : ℂ) :=
-      continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+      continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
     have h2 : Continuous fun p : ℝ × ℝ => (Real.fourierChar (-(p.2 * q)) : ℂ) :=
-      continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+      continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
     exact h1.mul (h2.mul (hc.comp (continuous_snd.prodMk continuous_fst)))
   · refine HasCompactSupport.intro ((isCompact_Icc (a := -R) (b := R)).prod
       (isCompact_Icc (a := -R) (b := R))) fun p hp => ?_
@@ -666,7 +667,7 @@ theorem integrable_shear (j q : ℝ) :
   refine Continuous.integrable_of_hasCompactSupport ?_ ?_
   · have hc := hw.smooth.continuous
     have h2 : Continuous fun p : ℝ × ℝ => (Real.fourierChar (-(p.2 * q)) : ℂ) :=
-      continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+      continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
     exact h2.mul (hc.comp (by fun_prop))
   · refine HasCompactSupport.intro ((isCompact_Icc (a := -R) (b := R)).prod
       (isCompact_Icc (a := -(R + |j| * R)) (b := R + |j| * R))) fun p hp => ?_
@@ -733,7 +734,7 @@ theorem near_line (hR : 0 ≤ R) (J : ℕ) (j : ℝ) (hmarg : ∀ u, ∫ s, w (u
     rw [integral_const_mul, hmarg u, mul_zero]
   -- subtract the vanishing marginal
   have hmeas : AEStronglyMeasurable (fun s : ℝ => (Real.fourierChar (-(s * δ)) : ℂ)) :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
       (Real.continuous_fourierChar.comp (by fun_prop))).aestronglyMeasurable
   have hEF : Integrable (fun s => (Real.fourierChar (-(s * δ)) : ℂ) * F s) :=
     hFint.bdd_mul (c := 1) hmeas (Filter.Eventually.of_forall fun s => by rw [Circle.norm_coe])
@@ -950,7 +951,7 @@ theorem admissible_kernel_decay {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 <
     (fun j hj u => ?_) q t
   · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hj
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
-    have := i.2
+    have := i.isLt
     have : (i : ℝ) ≤ 3 := by exact_mod_cast Nat.lt_succ_iff.mp this
     exact this
   · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hj
@@ -966,9 +967,9 @@ theorem integrable_torusCharacter (n : Fin d → ℤ) :
     Integrable (fun x : torusAnnihilator (rationalIntegerIntersection V) => torusCharacter n x)
       (torusAnnihilatorHaar (rationalIntegerIntersection V)) := by
   refine Integrable.of_bound (C := 1) ((continuous_torusCharacter n).comp
-    continuous_subtype_val).aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
+    continuous_subtypeVal).aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
   unfold torusCharacter
-  rw [fourier_apply, Circle.norm_coe]
+  rw [AddCircle.fourier_apply, Circle.norm_coe]
 
 end CosetReduction
 
@@ -998,7 +999,7 @@ theorem kernelFT_lipschitz (hR : 0 ≤ R) (q t q₁ t₁ : ℝ) :
     refine Continuous.integrable_of_hasCompactSupport ?_ ?_
     · have hc := hw.smooth.continuous
       have h1 : Continuous fun x : ℝ => (Real.fourierChar (-(x * q)) : ℂ) :=
-        continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+        continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
       exact continuous_const.mul (h1.mul (hc.comp (continuous_id.prodMk continuous_const)))
     · refine HasCompactSupport.intro (isCompact_Icc (a := -R) (b := R)) fun x hx => ?_
       by_contra hne
@@ -1155,7 +1156,7 @@ theorem form_linear_phase {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ} (
     rw [← Circle.coe_mul, ← AddChar.map_add_eq_mul]
   set f : ℝ × ℝ → ℂ := fun z => w z * (Real.fourierChar (A * z.1 + B * z.2 + C) : ℂ)
   have hcont : Continuous fun z : ℝ × ℝ => (Real.fourierChar (A * z.1 + B * z.2 + C) : ℂ) :=
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
   have hfi : Integrable f := hw.mul_bdd (c := 1) hcont.aestronglyMeasurable
     (Filter.Eventually.of_forall fun z => by rw [Circle.norm_coe])
   -- the plane integral as an iterated integral, `s` outside
@@ -1286,7 +1287,7 @@ theorem dual_slice_bound
       starRingEnd ℂ (torusCharacter m v) ∂μ
   have hχ : Continuous fun v : torusAnnihilator (rationalIntegerIntersection V) =>
       starRingEnd ℂ (torusCharacter m v) :=
-    (continuous_star.comp ((continuous_torusCharacter m).comp continuous_subtype_val))
+    (continuous_star.comp ((continuous_torusCharacter m).comp continuous_subtypeVal))
   have hint : Continuous fun p : torusAnnihilator (rationalIntegerIntersection V) ×
       torusAnnihilator (rationalIntegerIntersection V) =>
       Rm (p.1, p.2) * (∏ i ∈ Finset.univ.erase l, g i (p.1 + ((i : ℤ) - (l : ℤ)) • p.2)) *
@@ -1312,7 +1313,7 @@ theorem dual_slice_bound
     (fun z => starRingEnd ℂ (torusCharacter m z.2)) (hχ.comp continuous_snd)
     (fun z => by
       rw [RCLike.norm_conj]
-      unfold torusCharacter; rw [fourier_apply, Circle.norm_coe])
+      unfold torusCharacter; rw [AddCircle.fourier_apply, Circle.norm_coe])
   -- the left side is the squared norm of the slice
   have hprod : ∀ u v, ∏ i, g' i (u + ((i : ℤ) - (l : ℤ)) • v) =
       starRingEnd ℂ (Dm u) * ∏ i ∈ Finset.univ.erase l, g i (u + ((i : ℤ) - (l : ℤ)) • v) := by
@@ -1695,7 +1696,7 @@ theorem torus_bessel (f : torusAnnihilator (rationalIntegerIntersection V) → �
   set e : (Fin d → ℤ) → torusAnnihilator (rationalIntegerIntersection V) → ℂ :=
     fun n u => torusCharacter n u
   have he : ∀ n, Continuous (e n) := fun n =>
-    (continuous_torusCharacter n).comp continuous_subtype_val
+    (continuous_torusCharacter n).comp continuous_subtypeVal
   have hI : ∀ {g : torusAnnihilator (rationalIntegerIntersection V) → ℂ}, Continuous g →
       Integrable g μ := fun hg => integrable_of_continuous_annihilator V hg
   set! a : (Fin d → ℤ) → ℂ := fun n => ∫ u, f u * starRingEnd ℂ (e n u) ∂μ
@@ -1812,7 +1813,7 @@ theorem continuous_dualSlice
     Continuous (dualSlice V Rm l g m) := by
   have hχ : Continuous fun v : torusAnnihilator (rationalIntegerIntersection V) =>
       starRingEnd ℂ (torusCharacter m v) :=
-    (continuous_star.comp ((continuous_torusCharacter m).comp continuous_subtype_val))
+    (continuous_star.comp ((continuous_torusCharacter m).comp continuous_subtypeVal))
   have hint : Continuous fun p : torusAnnihilator (rationalIntegerIntersection V) ×
       torusAnnihilator (rationalIntegerIntersection V) =>
       Rm (p.1, p.2) * (∏ i ∈ Finset.univ.erase l, g i (p.1 + ((i : ℤ) - (l : ℤ)) • p.2)) *
@@ -2042,7 +2043,7 @@ theorem form_phase_sum_approx {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
   set S : ℝ × ℝ → ℂ := fun z => ∑ p ∈ P, C p *
     (Real.fourierChar (A p * (z.1 - x₀) + B p * z.2) : ℂ)
   have hSc : Continuous S := continuous_finsetSum _ fun p _ => continuous_const.mul
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop)))
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop)))
   have hSb : ∃ M, ∀ z, ‖S z‖ ≤ M := ⟨∑ p ∈ P, ‖C p‖, fun z => (norm_sum_le _ _).trans
     (Finset.sum_le_sum fun p _ => by rw [norm_mul, Circle.norm_coe, mul_one])⟩
   obtain ⟨M, hM⟩ := hSb
@@ -2054,7 +2055,7 @@ theorem form_phase_sum_approx {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
         kernelFT (unitKernel a₀ r w) (-(r * A p)) (-(r * B p))) := by
     have hint : ∀ p, Integrable (fun z => w z * (C p *
         (Real.fourierChar (A p * (z.1 - x₀) + B p * z.2) : ℂ))) := fun p =>
-      hwi.mul_bdd (continuous_const.mul (continuous_subtype_val.comp
+      hwi.mul_bdd (continuous_const.mul (continuous_subtypeVal.comp
         (Real.continuous_fourierChar.comp (by fun_prop)))).aestronglyMeasurable
         (Filter.Eventually.of_forall fun z => le_of_eq (by
           rw [norm_mul, Circle.norm_coe, mul_one]))
@@ -2116,7 +2117,8 @@ theorem torusCharacter_add (n : Fin d → ℤ) (x y : StandardTorus d) :
   have hp : torusPairing n (x + y) = torusPairing n x + torusPairing n y :=
     (torusPairingMap n).map_add x y
   unfold torusCharacter
-  rw [hp, fourier_apply, fourier_apply, fourier_apply, one_smul, one_smul, one_smul,
+  rw [hp, AddCircle.fourier_apply, AddCircle.fourier_apply, AddCircle.fourier_apply,
+    one_smul, one_smul, one_smul,
     AddCircle.toCircle_add, Circle.coe_mul]
 
 theorem torusCharacter_zsmul (n : Fin d → ℤ) (k : ℤ) (y : StandardTorus d) :
@@ -2234,11 +2236,12 @@ theorem four_core_test' {ι : Type*} (P : Finset ι) (c Kv : ι → ℂ)
     starRingEnd ℂ (torusCharacter p₀.1 z.1) * starRingEnd ℂ (torusCharacter p₀.2 z.2)
   have hχc : Continuous χ :=
     ((Complex.continuous_conj.comp (continuous_torusCharacter p₀.1)).comp
-      (continuous_subtype_val.comp continuous_fst)).mul
+      (continuous_subtypeVal.comp continuous_fst)).mul
     ((Complex.continuous_conj.comp (continuous_torusCharacter p₀.2)).comp
-      (continuous_subtype_val.comp continuous_snd))
+      (continuous_subtypeVal.comp continuous_snd))
   have hχ : ∀ z, ‖χ z‖ ≤ 1 := fun z => by
-    simp only [χ, norm_mul, RCLike.norm_conj, torusCharacter, fourier_apply, Circle.norm_coe,
+    simp only [χ, norm_mul, RCLike.norm_conj, torusCharacter, AddCircle.fourier_apply,
+      Circle.norm_coe,
       mul_one, le_refl]
   have hcs : ∑ p ∈ P.filter rel, c p =
       ∫ u, ∫ v, Rm (u, v) * (∏ i, g i (u + ((i : ℤ) - l) • v)) * χ (u, v)
@@ -2399,10 +2402,10 @@ theorem four_core_cell_bound {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
   set! g : Fin 4 → torusAnnihilator (rationalIntegerIntersection V) → ℂ := fun j u =>
     ∑ k ∈ F j, a j k * torusCharacter (n j k) u
   have hRm : Continuous Rm := continuous_finsetSum _ fun q _ => continuous_const.mul
-    (((continuous_torusCharacter _).comp (continuous_subtype_val.comp continuous_fst)).mul
-      ((continuous_torusCharacter _).comp (continuous_subtype_val.comp continuous_snd)))
+    (((continuous_torusCharacter _).comp (continuous_subtypeVal.comp continuous_fst)).mul
+      ((continuous_torusCharacter _).comp (continuous_subtypeVal.comp continuous_snd)))
   have hg : ∀ j, Continuous (g j) := fun j => continuous_finsetSum _ fun k _ =>
-    continuous_const.mul ((continuous_torusCharacter _).comp continuous_subtype_val)
+    continuous_const.mul ((continuous_torusCharacter _).comp continuous_subtypeVal)
   have hexp : ∀ u v, Rm (u, v) * ∏ i, g i (u + ((i : ℤ) - 0) • v) =
       ∑ x ∈ QR ×ˢ Fintype.piFinset F, (rc x.1 * ∏ j, a j (x.2 j)) *
         (torusCharacter ((fr x.1).1 + ∑ j, n j (x.2 j)) u *
@@ -2525,7 +2528,7 @@ theorem torus_size_cell {d : ℕ} (V : Submodule ℚ (Fin d → ℚ)) {ι κ : T
   set g : torusAnnihilator (rationalIntegerIntersection V) → ℂ := fun x =>
     ∑ k ∈ F, c k * torusCharacter (n k) x
   have hg : Continuous g := continuous_finsetSum _ fun k _ =>
-    continuous_const.mul ((continuous_torusCharacter (n k)).comp continuous_subtype_val)
+    continuous_const.mul ((continuous_torusCharacter (n k)).comp continuous_subtypeVal)
   set! fq : ι → ℝ := fun k => ∑ i, (n k i : ℝ) * ξ i
   -- the Haar side
   have hH : ((∫ x, ‖g x‖ ^ 2 ∂μ : ℝ) : ℂ) = ∑ k ∈ F, ∑ k' ∈ F,
@@ -2661,27 +2664,29 @@ on `[a, a + r)` and an integrable `S` there, the pairing `∫ S G` is the conver
 `k ∈ ℤ` of `GFourier(k) ∫ S(y) e(k y / r) dy`. -/
 theorem interval_fourier_pairing {a r : ℝ} (hr : 0 < r) (S : ℝ → ℂ)
     (hS : IntegrableOn S (Set.Ico a (a + r))) (G : ℝ → ℂ) (hG : Continuous G)
-    (hGa : G a = G (a + r)) (hsum : Summable (fourierCoeffOn (lt_add_of_pos_right a hr) G)) :
-    HasSum (fun k : ℤ => fourierCoeffOn (lt_add_of_pos_right a hr) G k *
+    (hGa : G a = G (a + r))
+    (hsum : Summable (AddCircle.fourierCoeffOn (lt_add_of_pos_right a hr) G)) :
+    HasSum (fun k : ℤ => AddCircle.fourierCoeffOn (lt_add_of_pos_right a hr) G k *
       ∫ y in Set.Ico a (a + r), S y * Complex.exp (2 * Real.pi * Complex.I * k * y / r))
       (∫ y in Set.Ico a (a + r), S y * G y) := by
   have : Fact (0 < r) := ⟨hr⟩
-  set ĝ := fourierCoeffOn (lt_add_of_pos_right a hr) G
+  set ĝ := AddCircle.fourierCoeffOn (lt_add_of_pos_right a hr) G
   set Gc : C(AddCircle r, ℂ) := ⟨AddCircle.liftIco r a G, AddCircle.liftIco_continuous hGa
     hG.continuousOn⟩
-  have hcoef : ∀ k, fourierCoeff Gc k = ĝ k := fun k => fourierCoeff_liftIco_eq G k
-  have hsum' : Summable (fourierCoeff Gc) := by
-    have : fourierCoeff Gc = ĝ := funext hcoef
+  have hcoef : ∀ k, AddCircle.fourierCoeff Gc k = ĝ k := fun k =>
+    AddCircle.fourierCoeff_liftIco_eq G k
+  have hsum' : Summable (AddCircle.fourierCoeff Gc) := by
+    have : AddCircle.fourierCoeff Gc = ĝ := funext hcoef
     rw [this]; exact hsum
   set e : ℤ → ℝ → ℂ := fun k y => Complex.exp (2 * Real.pi * Complex.I * k * y / r)
   have hpt : ∀ y ∈ Set.Ico a (a + r), HasSum (fun k => ĝ k * e k y) (G y) := by
     intro y hy
-    have h := has_pointwise_sum_fourier_series_of_summable hsum' (y : AddCircle r)
+    have h := AddCircle.hasSum_fourier_series_apply_of_summable hsum' (y : AddCircle r)
     have hG' : Gc (y : AddCircle r) = G y := AddCircle.liftIco_coe_apply hy
     rw [hG'] at h
     convert h using 1
     funext k
-    rw [hcoef, smul_eq_mul, fourier_coe_apply]
+    rw [hcoef, smul_eq_mul, AddCircle.fourier_coe_apply]
   have he : ∀ k y, ‖e k y‖ = 1 := fun k y => by
     simp only [e]
     rw [Complex.norm_exp]
@@ -2748,7 +2753,7 @@ theorem continuous_anchorFn (hr : 0 < r) (hw : IsAdmissibleLocalKernel κ a₀ r
       w (y - ((l : ℕ) : ℝ) * t, t) * (Real.fourierChar (B * t) : ℂ) :=
     continuous_parametric_integral_of_continuous (by
       refine (hw.smooth.continuous.comp (by fun_prop)).mul ?_
-      exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop)))
+      exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop)))
       isCompact_Icc
   convert h using 1
   funext y
@@ -2760,7 +2765,7 @@ open Classical in
 `r e(-α x₀ + A (a₀ + r/2)) WFourier(-r A, -r (l A + β))` with `A = α - k/r`. -/
 theorem fourierCoeffOn_anchor (hr : 0 < r) (hw : IsAdmissibleLocalKernel κ a₀ r w) (l : Fin 4)
     (α β x₀ : ℝ) (k : ℤ) :
-    fourierCoeffOn (lt_add_of_pos_right a₀ hr)
+    AddCircle.fourierCoeffOn (lt_add_of_pos_right a₀ hr)
         (fun y => (Real.fourierChar (α * (y - x₀)) : ℂ) * anchorFn w l β y) k =
       r * ((Real.fourierChar (-(α * x₀) + (α - k / r) * (a₀ + r / 2)) : ℂ) *
         kernelFT (unitKernel a₀ r w) (-(r * (α - k / r)))
@@ -2770,20 +2775,20 @@ theorem fourierCoeffOn_anchor (hr : 0 < r) (hw : IsAdmissibleLocalKernel κ a₀
   set L : ℝ := ((l : ℕ) : ℝ)
   set A := α - k / r
   set G : ℝ → ℂ := fun y => (Real.fourierChar (α * (y - x₀)) : ℂ) * anchorFn w l β y
-  have hGc : Continuous G := (continuous_subtype_val.comp
+  have hGc : Continuous G := (continuous_subtypeVal.comp
     (Real.continuous_fourierChar.comp (by fun_prop))).mul (continuous_anchorFn hr hw l β)
   have hG0 : ∀ y, y ∉ Set.Ioo a₀ (a₀ + r) → G y = 0 := fun y hy => by
     simp only [G, anchorFn_eq_zero hr hw l β hy, mul_zero]
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   have hTr : a₀ + r - a₀ = r := by ring
   -- the interval integral as a plane integral
   set Φ : ℝ × ℝ → ℂ := fun q => w (q.1 - L * q.2, q.2) *
     (Real.fourierChar (β * q.2) : ℂ) * ((Real.fourierChar (α * (q.1 - x₀)) : ℂ) *
       (Real.fourierChar (-(k / r) * q.1) : ℂ))
-  have hchar : ∀ y : ℝ, fourier (-k) (y : AddCircle (a₀ + r - a₀)) =
+  have hchar : ∀ y : ℝ, AddCircle.fourier (-k) (y : AddCircle (a₀ + r - a₀)) =
       (Real.fourierChar (-(k / r) * y) : ℂ) := by
     intro y
-    rw [fourier_coe_apply, Real.fourierChar_apply, hTr]
+    rw [AddCircle.fourier_coe_apply, Real.fourierChar_apply, hTr]
     congr 1; push_cast; ring
   have hΦi : Integrable Φ := by
     have hT := (measurePreserving_planeShear (-L)).integrable_comp_emb
@@ -2794,9 +2799,9 @@ theorem fourierCoeffOn_anchor (hr : 0 < r) (hw : IsAdmissibleLocalKernel κ a₀
         ((Real.fourierChar (α * (z.1 + L * z.2 - x₀)) : ℂ) *
           (Real.fourierChar (-(k / r) * (z.1 + L * z.2)) : ℂ)))) :=
       hwi.mul_bdd (Continuous.aestronglyMeasurable (by
-        refine (continuous_subtype_val.comp (Real.continuous_fourierChar.comp ?_)).mul
-          ((continuous_subtype_val.comp (Real.continuous_fourierChar.comp ?_)).mul
-            (continuous_subtype_val.comp (Real.continuous_fourierChar.comp ?_))) <;> fun_prop))
+        refine (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp ?_)).mul
+          ((continuous_subtypeVal.comp (Real.continuous_fourierChar.comp ?_)).mul
+            (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp ?_))) <;> fun_prop))
         (Filter.Eventually.of_forall fun z => le_of_eq (by
           rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, Circle.norm_coe]))
     refine (hT.mpr hb).congr (Filter.Eventually.of_forall fun q => ?_)
@@ -2804,7 +2809,7 @@ theorem fourierCoeffOn_anchor (hr : 0 < r) (hw : IsAdmissibleLocalKernel κ a₀
     have e : q.1 + -L * q.2 + L * q.2 = q.1 := by ring
     rw [show q.1 + -L * q.2 = q.1 - L * q.2 by ring] at e ⊢
     rw [e]; ring
-  have hstep1 : ∫ y in a₀..a₀ + r, fourier (-k) (y : AddCircle (a₀ + r - a₀)) • G y =
+  have hstep1 : ∫ y in a₀..a₀ + r, AddCircle.fourier (-k) (y : AddCircle (a₀ + r - a₀)) • G y =
       ∫ q, Φ q := by
     rw [intervalIntegral.integral_of_le (by linarith), ← integral_indicator measurableSet_Ioc,
       MeasureTheory.Measure.volume_eq_prod, integral_prod _ (by
@@ -2934,14 +2939,14 @@ theorem anchor_pairing_expand (hr : 0 < r) (hw : IsAdmissibleLocalKernel κ a₀
       ((r : ℂ)⁻¹ ^ 2 * ∫ y, S y * ((Real.fourierChar (α * (y - x₀)) : ℂ) *
         anchorFn w l β y)) := by
   set G : ℝ → ℂ := fun y => (Real.fourierChar (α * (y - x₀)) : ℂ) * anchorFn w l β y
-  have hGc : Continuous G := (continuous_subtype_val.comp
+  have hGc : Continuous G := (continuous_subtypeVal.comp
     (Real.continuous_fourierChar.comp (by fun_prop))).mul (continuous_anchorFn hr hw l β)
   have hG0 : ∀ y, y ∉ Set.Ioo a₀ (a₀ + r) → G y = 0 := fun y hy => by
     simp only [G, anchorFn_eq_zero hr hw l β hy, mul_zero]
   have hGa : G a₀ = G (a₀ + r) := by
     rw [hG0 a₀ (fun h => lt_irrefl _ h.1), hG0 (a₀ + r) (fun h => lt_irrefl _ h.2)]
   have hcoef := fun k => fourierCoeffOn_anchor (a₀ := a₀) hr hw l α β x₀ k
-  have hsum : Summable (fourierCoeffOn (lt_add_of_pos_right a₀ hr) G) := by
+  have hsum : Summable (AddCircle.fourierCoeffOn (lt_add_of_pos_right a₀ hr) G) := by
     refine Summable.of_norm_bounded (g := fun k : ℤ => r * kerC2 κ *
       (max 1 |(k : ℝ) - r * α| ^ 2)⁻¹) ((summable_inv_max_sq (r * α)).mul_left _) fun k => ?_
     rw [hcoef k, norm_mul, norm_mul, Circle.norm_coe, one_mul, Complex.norm_real,
@@ -3822,7 +3827,7 @@ theorem anchoredForm_phase_approx {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0
         _ = ‖Sd q.1‖ * (Kw * M) := by ring
   have hGi : ∀ p, Integrable (G p) := fun p => by
     have := hdom ‖C p‖ (fun q => C p * (Real.fourierChar (α p * (q.1 - x₀) + β p * q.2) : ℂ))
-      (continuous_const.mul (continuous_subtype_val.comp
+      (continuous_const.mul (continuous_subtypeVal.comp
         (Real.continuous_fourierChar.comp (by fun_prop))))
       (fun q => by rw [norm_mul, Circle.norm_coe, mul_one])
     exact this
@@ -4276,7 +4281,7 @@ theorem word_moment_bound_real (H : Finset ℕ) (n : ℕ) {m₀ : ℕ} (hm : 2 �
     rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn; simp
     · have hH : H.Nonempty := by
-        obtain ⟨w, hw⟩ := Finset.nonempty_iff_ne_empty.mpr hW
+        obtain ⟨w, hw⟩ := Finset.ne_empty_iff_nonempty.mp hW
         exact ⟨w ⟨0, hn⟩, Fintype.mem_piFinset.mp hw _⟩
       exact pow_pos (by exact_mod_cast hH.card_pos) _
   have hinv : ((H.card : ℝ≥0∞) ^ n)⁻¹ = ENNReal.ofReal (((H.card : ℝ) ^ n)⁻¹) := by
@@ -4511,7 +4516,7 @@ theorem expP_entries_le {d : ℕ} (L QL Bx : ℕ) {ι : Fin 4 → Type*} (F : �
 theorem norm_torusCharacter {d : ℕ} (n : Fin d → ℤ) (x : StandardTorus d) :
     ‖torusCharacter n x‖ = 1 := by
   unfold torusCharacter
-  rw [fourier_apply, Circle.norm_coe]
+  rw [AddCircle.fourier_apply, Circle.norm_coe]
 
 /-- The anchored side function `e(-c_l p_ρ(y)) f_l(y)` of the three-core reduction. -/
 noncomputable def sideSd (z : ChartTag) (ρ : Fin z.dim → ℝ) (l : Fin 4) (g : ℝ → ℂ) (y : ℝ) :
@@ -4581,15 +4586,15 @@ theorem integral_sqrt_le {α : Type*} [MeasurableSpace α] (μ : Measure α) [Is
 coefficient of `S` at `-k`. -/
 theorem cell_coeff_eq_fourierCoeffOn {a r : ℝ} (hr : 0 < r) (S : ℝ → ℂ) (k : ℤ) :
     ∫ y in Set.Ico a (a + r), S y * Complex.exp (2 * Real.pi * Complex.I * k * y / r) =
-      r * fourierCoeffOn (lt_add_of_pos_right a hr) S (-k) := by
+      r * AddCircle.fourierCoeffOn (lt_add_of_pos_right a hr) S (-k) := by
   have : Fact (0 < r) := ⟨hr⟩
-  rw [fourierCoeffOn_eq_integral S (-k) (lt_add_of_pos_right a hr), neg_neg,
+  rw [AddCircle.fourierCoeffOn_eq_integral S (-k) (lt_add_of_pos_right a hr), neg_neg,
     add_sub_cancel_left, intervalIntegral.integral_of_le (lt_add_of_pos_right a hr).le,
     ← integral_Ico_eq_integral_Ioc, Complex.real_smul, ← mul_assoc]
   push_cast
   rw [mul_one_div_cancel (by exact_mod_cast hr.ne'), one_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-  simp only [fourier_coe_apply, smul_eq_mul]
+  simp only [AddCircle.fourier_coe_apply, smul_eq_mul]
   ring_nf
 
 /-- Bessel's inequality for the cell Fourier coefficients of a square-integrable side function:
@@ -4601,18 +4606,19 @@ theorem cell_coeff_bessel {a r : ℝ} (hr : 0 < r) (S : ℝ → ℂ)
         Complex.exp (2 * Real.pi * Complex.I * k * y / r)‖ ^ 2 ≤
       r * ∫ y in a..a + r, ‖S y‖ ^ 2 := by
   have hab := lt_add_of_pos_right a hr
-  have hs := hasSum_sq_fourierCoeffOn hab hL2
+  have hs := AddCircle.hasSum_sq_fourierCoeffOn hab hL2
   simp only [add_sub_cancel_left, smul_eq_mul] at hs
   have e : ∀ k ∈ s, ‖∫ y in Set.Ico a (a + r), S y *
       Complex.exp (2 * Real.pi * Complex.I * k * y / r)‖ ^ 2 =
-      r ^ 2 * ‖fourierCoeffOn hab S (-k)‖ ^ 2 := fun k _ => by
+      r ^ 2 * ‖AddCircle.fourierCoeffOn hab S (-k)‖ ^ 2 := fun k _ => by
     rw [cell_coeff_eq_fourierCoeffOn hr S k, norm_mul, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos hr, mul_pow]
   rw [Finset.sum_congr rfl e, ← Finset.mul_sum]
-  have hle : ∑ k ∈ s, ‖fourierCoeffOn hab S (-k)‖ ^ 2 ≤ r⁻¹ * ∫ y in a..a + r, ‖S y‖ ^ 2 := by
+  have hle : ∑ k ∈ s, ‖AddCircle.fourierCoeffOn hab S (-k)‖ ^ 2 ≤
+        r⁻¹ * ∫ y in a..a + r, ‖S y‖ ^ 2 := by
     have hs' := (Equiv.neg ℤ).hasSum_iff.mpr hs
     refine (sum_le_hasSum s (fun i _ => by positivity) hs')
-  calc r ^ 2 * ∑ k ∈ s, ‖fourierCoeffOn hab S (-k)‖ ^ 2 ≤
+  calc r ^ 2 * ∑ k ∈ s, ‖AddCircle.fourierCoeffOn hab S (-k)‖ ^ 2 ≤
         r ^ 2 * (r⁻¹ * ∫ y in a..a + r, ‖S y‖ ^ 2) := by gcongr
     _ = r * ∫ y in a..a + r, ‖S y‖ ^ 2 := by field_simp
 
@@ -4632,7 +4638,7 @@ theorem measurable_sideSd_uncurry (z : ChartTag) (l : Fin 4) {g : ℝ → ℂ} (
     Measurable (fun p : (Fin z.dim → ℝ) × ℝ => sideSd z p.1 l g p.2) := by
   unfold sideSd
   refine Measurable.mul ?_ (hg.comp measurable_snd)
-  exact (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp
+  exact (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp
     ((measurable_const.mul (measurable_centerPhase_uncurry z)).neg)
 
 /-- The anchored side function has the modulus of the side function. -/
@@ -4708,7 +4714,7 @@ theorem coreG_eLpNorm_le {d : ℕ} (V : Submodule ℚ (Fin d → ℚ)) (QL Bx : 
     (Continuous.aestronglyMeasurable (by
       unfold coreG
       exact continuous_finsetSum _ fun p _ => continuous_const.mul
-        ((continuous_torusCharacter _).comp continuous_subtype_val)))
+        ((continuous_torusCharacter _).comp continuous_subtypeVal)))
     (Filter.Eventually.of_forall fun u => by
       rw [coreG_factor, norm_mul]
       exact mul_le_mul_of_nonneg_right (hsup u) (norm_nonneg _)) 2
@@ -4719,7 +4725,7 @@ theorem coreG_eLpNorm_le {d : ℕ} (V : Submodule ℚ (Fin d → ℚ)) (QL Bx : 
       (rationalIntegerIntersection V) => ∑ k ∈ F j, c j k * torusCharacter (n j k) u)
       (Continuous.aestronglyMeasurable
       (continuous_finsetSum _ fun k _ => continuous_const.mul
-        ((continuous_torusCharacter _).comp continuous_subtype_val)))
+        ((continuous_torusCharacter _).comp continuous_subtypeVal)))
       (Filter.Eventually.of_forall fun u => ?_)).eLpNorm_ne_top
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_)
     change ‖c j k * torusCharacter (n j k) u‖ ≤ ‖c j k‖
@@ -5078,7 +5084,7 @@ variable {Gd : RealDyadicGrid} {Mc : ℕ} (Ms : ModeSystem Gd Mc) (S : ModeSched
 open Classical in
 /-- The class of a minimal component is the CURRENT component of any of its modes. -/
 theorem compClass_eq_of_mem (b : ℤ) (J : ℤ × ℤ) (h : ℕ) {K : Finset Ms.Md}
-    (hK : K ∈ Ms.allComps S hA b J) {z : Ms.alive (ancAt Gd J (b - 4 * S.K))} (hz : z.1 ∈ K) :
+    (hK : K ∈ Ms.allComps S hA b J) {z : Ms.alive (ancAt Gd J (b - 4 * S.K))} (hz : z.val ∈ K) :
     Ms.compClass S hA b J h K =
       ((Ms.blockComps S hA b J).F h z).map ⟨Subtype.val, Subtype.val_injective⟩ := by
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hK

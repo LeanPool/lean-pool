@@ -517,13 +517,13 @@ theorem replaceTuple (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
   have hfaJ : MemLp (f a) 2 (volume.restrict (dyadicGridCell G J.1 J.2)) := by
     have hN : eLpNorm (f a) 2 (normalizedIntervalMeasure (dyadicGridLeft G J.1 J.2)
         (dyadicGridLength G J.1)) ≤ 1 := hSa.f_norm_root
-    exact memLp_restrict_of_normalized hrJ
-      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN))
+    exact memLp_restrict_of_normalized hrJ ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN)))
   have hfbJ : MemLp (f b) 2 (volume.restrict (dyadicGridCell G J.1 J.2)) := by
     have hN : eLpNorm (f b) 2 (normalizedIntervalMeasure (dyadicGridLeft G J.1 J.2)
         (dyadicGridLength G J.1)) ≤ 1 := hSb.f_norm_root
-    exact memLp_restrict_of_normalized hrJ
-      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN))
+    exact memLp_restrict_of_normalized hrJ ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      (lt_top_iff_ne_top.mpr (ne_top_of_le_ne_top ENNReal.one_ne_top hN)))
   have hFaL : MemLp Fa 2 volume :=
     (memLp_indicator_iff_restrict (dyadicGridCell_measurable _ _ _).nullMeasurableSet).mpr hfaJ
   have hFbL : MemLp Fb 2 volume :=
@@ -1436,8 +1436,8 @@ theorem predSystem_pathCharts {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) (cell
   · have hPA : PredAvail κ Xi Xk a i k b B D pkg c v := by simpa [predSystem] using hv
     set! P := pkg (Xi.birth c v.1) (Xk.birth c v.2.1) v.1 v.2.1
     have hlt : (v.2.2 : ℕ) < P.L.card := hPA.2.2.2
-    set! ℓ := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).1
-    have hℓ : ℓ ∈ P.L := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).2
+    set! ℓ := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).val
+    have hℓ : ℓ ∈ P.L := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).property
     obtain ⟨hb1, -, hc1, -⟩ := P.bdd ℓ hℓ
     refine ⟨_, conjugateQuadraticChart (P.ψa ℓ), conjugateQuadraticChart_complexity hc1,
       conjugateQuadraticChart_bounded hb1, ?_⟩

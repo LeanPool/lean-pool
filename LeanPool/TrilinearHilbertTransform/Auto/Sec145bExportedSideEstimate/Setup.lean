@@ -2172,15 +2172,15 @@ theorem frz_varcap {γ V : Type*} [Fintype V] (Gs : Finset γ) (Z : γ → ℤ �
     intro n hn
     set! ι := {β : Fin (A.treeDepth + 1) // T.K * (β : ℕ) + n ≤ A.treeDepth}
     set! Ec : γ → ι → Finset (ℤ × ℤ) := fun g β =>
-      (Sc' g).filter (fun J => T.offI J = n ∧ T.bk J = β.1) with hEc
+      (Sc' g).filter (fun J => T.offI J = n ∧ T.bk J = β.val) with hEc
     have hblocks : ∀ g, ∑ J ∈ (Sc' g).filter (fun J => T.offI J = n), f g J =
         ∑ β : ι, ∑ J ∈ Ec g β, f g J := by
       intro g
-      rw [← Finset.sum_image (s := Finset.univ) (g := fun β : ι => (β.1 : ℕ))
+      rw [← Finset.sum_image (s := Finset.univ) (g := fun β : ι => (β.val : ℕ))
         (f := fun β' => ∑ J ∈ (Sc' g).filter (fun J => T.offI J = n ∧ T.bk J = β'), f g J)
         (fun β _ β' _ h => Subtype.ext (Fin.ext h))]
       rw [← Finset.sum_fiberwise_of_maps_to (g := T.bk)
-        (t := (Finset.univ : Finset ι).image (fun β => (β.1 : ℕ))) (fun J hJ => ?_)]
+        (t := (Finset.univ : Finset ι).image (fun β => (β.val : ℕ))) (fun J hJ => ?_)]
       · refine Finset.sum_congr rfl fun β' _ => ?_
         rw [Finset.filter_filter]
       · obtain ⟨hJc, hJn⟩ := Finset.mem_filter.mp hJ
@@ -2193,8 +2193,8 @@ theorem frz_varcap {γ V : Type*} [Fintype V] (Gs : Finset γ) (Z : γ → ℤ �
           omega
         exact Finset.mem_image.mpr ⟨⟨⟨T.bk J, hbk⟩, hle⟩, Finset.mem_univ _, rfl⟩
     have hdep : ∀ g (β : ι), ∀ J ∈ Ec g β,
-        J.1 = A.R.1 + ((T.K * (β.1 : ℕ) + n : ℕ) : ℤ) ∧
-          A.blkStart T.K J.1 = A.R.1 + ((T.K * (β.1 : ℕ) : ℕ) : ℤ) := by
+        J.1 = A.R.1 + ((T.K * (β.val : ℕ) + n : ℕ) : ℤ) ∧
+          A.blkStart T.K J.1 = A.R.1 + ((T.K * (β.val : ℕ) : ℕ) : ℤ) := by
       intro g β J hJ
       obtain ⟨hJc, hJn, hJb⟩ := Finset.mem_filter.mp hJ
       have e := T.bk_offI (hRle J (hSc' g J hJc).1).1
@@ -2203,8 +2203,8 @@ theorem frz_varcap {γ V : Type*} [Fintype V] (Gs : Finset γ) (Z : γ → ℤ �
     have hunion : ∀ g (β : ι), ∑ J ∈ Ec g β, f g J =
         ‖columnL2Restriction (⋃ J ∈ Ec g β, dyadicGridCell A.G J.1 J.2)
           (Finset.measurableSet_biUnion _ fun J _ => dyadicGridCell_measurable A.G J.1 J.2)
-          (Z g (A.R.1 + ((T.K * (β.1 : ℕ) + n : ℕ) : ℤ)) -
-            Z g (A.R.1 + ((T.K * (β.1 : ℕ) : ℕ) : ℤ)))‖ ^ 2 := by
+          (Z g (A.R.1 + ((T.K * (β.val : ℕ) + n : ℕ) : ℤ)) -
+            Z g (A.R.1 + ((T.K * (β.val : ℕ) : ℕ) : ℤ)))‖ ^ 2 := by
       intro g β
       rw [← sum_norm_sq_restrict_le A.G _ (fun I hI I' hI' hne => ?_)]
       · refine Finset.sum_congr rfl fun J hJ => ?_
@@ -2215,17 +2215,17 @@ theorem frz_varcap {γ V : Type*} [Fintype V] (Gs : Finset γ) (Z : γ → ℤ �
         simp only [Function.onFun]
         rw [hd]
         exact dyadicGridCell_pairwiseDisjoint A.G I'.1 hne2
-    have hcap' := hcap (ι := ι) (fun β => T.K * (β.1 : ℕ)) (fun β => T.K * (β.1 : ℕ) + n)
+    have hcap' := hcap (ι := ι) (fun β => T.K * (β.val : ℕ)) (fun β => T.K * (β.val : ℕ) + n)
       (fun _ => Nat.le_add_right _ _)
       (fun i i' hne => block_ioc_disjoint hn
         (fun h => hne (Subtype.ext (Fin.ext h))))
-      (fun β => β.2) Ec (fun g β J hJ => ⟨(hSc' g J (Finset.mem_filter.mp hJ).1).1,
+      (fun β => β.property) Ec (fun g β J hJ => ⟨(hSc' g J (Finset.mem_filter.mp hJ).1).1,
         (hdep g β J hJ).1, (hSc' g J (Finset.mem_filter.mp hJ).1).2⟩)
     calc ∑ g ∈ Gs, ∑ J ∈ (Sc' g).filter (fun J => T.offI J = n), f g J
         = ∑ g ∈ Gs, ∑ β : ι, ‖columnL2Restriction (⋃ J ∈ Ec g β, dyadicGridCell A.G J.1 J.2)
             (Finset.measurableSet_biUnion _ fun J _ => dyadicGridCell_measurable A.G J.1 J.2)
-            (Z g (A.R.1 + ((T.K * (β.1 : ℕ) + n : ℕ) : ℤ)) -
-              Z g (A.R.1 + ((T.K * (β.1 : ℕ) : ℕ) : ℤ)))‖ ^ 2 := by
+            (Z g (A.R.1 + ((T.K * (β.val : ℕ) + n : ℕ) : ℤ)) -
+              Z g (A.R.1 + ((T.K * (β.val : ℕ) : ℕ) : ℤ)))‖ ^ 2 := by
           refine Finset.sum_congr rfl fun g _ => ?_
           rw [hblocks g]
           exact Finset.sum_congr rfl fun β _ => hunion g β

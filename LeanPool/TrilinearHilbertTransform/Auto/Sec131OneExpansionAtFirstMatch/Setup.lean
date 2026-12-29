@@ -75,7 +75,7 @@ theorem split_height_budget {H B : ℝ} {d : ℕ} (hH : Real.exp 2 ≤ H) (hB : 
       Real.log_pow, Real.log_pow] at h2
     have hl4 : Real.log 4 ≤ 2 := by
       rw [Real.log_le_iff_le_exp (by norm_num)]
-      have h2e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+      have h2e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [h2e]
       have he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
       calc (4 : ℝ) ≤ 2.7 ^ 2 := by norm_num
@@ -84,7 +84,7 @@ theorem split_height_budget {H B : ℝ} {d : ℕ} (hH : Real.exp 2 ≤ H) (hB : 
     linarith
   have hl4 : Real.log 4 ≤ 2 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
-    have h2e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h2e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h2e]
     have he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
     calc (4 : ℝ) ≤ 2.7 ^ 2 := by norm_num
