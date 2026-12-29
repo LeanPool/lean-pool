@@ -119,9 +119,10 @@ run.
 
 A push to main usually builds because it replaces a pending main run. A cold
 merge group builds even for a README-only change, so main can restore its build
-after a toolchain bump. Lean CI uses Exposition Verify's event-base comparison
-to detect when it needs to publish a PR artifact. The tested merge commit's
-first-parent diff still determines what Lean CI builds and validates.
+after a toolchain bump. The tested merge commit's first-parent diff determines
+what Lean CI builds and validates, and whether Exposition Verify runs in full.
+Lean CI also compares with the event's base when it decides whether to publish a
+PR artifact, so it can publish one that Exposition Verify does not need.
 
 ### Reading the pool once
 

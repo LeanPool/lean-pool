@@ -44,11 +44,18 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           applicable=true
           if [ "$EVENT" = merge_group ] || [ "$EVENT" = pull_request ]; then
             applicable=false
             if [ "$EVENT" = pull_request ]; then
+              # The event's base can trail main by days, which would count what
+              # main merged since as this PR's change. The tested merge commit's
+              # first parent is the main tip that it merges into.
+              if [ "$(git rev-parse -q --verify 'HEAD^2' || true)" = "$PR_HEAD" ]; then
+                BASE=$(git rev-parse 'HEAD^1')
+              fi
               files=$(git diff --name-only "$BASE"...HEAD)
             else
               files=$(git diff --name-only "$BASE"..HEAD)

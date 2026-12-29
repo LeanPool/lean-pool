@@ -660,37 +660,48 @@ def _scope_commit(root: Path) -> None:
     )
 
 
-def test_stale_event_base_still_requests_exposition_build(scope_repository) -> None:
-    """The consumer can need a build even when the tested PR changes only Markdown."""
-    root, stale_base = scope_repository
+def _merge_into_newer_main(root: Path, stale_base: str, changed: str) -> None:
+    """Merge a PR that changes one file into a main that changed the exposition."""
     subprocess.run(["git", "switch", "-qc", "contributor"], cwd=root, check=True)
-    (root / "CONTRIBUTING.md").write_text("The PR changes only this document.\n")
+    (root / changed).parent.mkdir(parents=True, exist_ok=True)
+    (root / changed).write_text("The PR changes only this file.\n")
     subprocess.run(["git", "add", "."], cwd=root, check=True)
     _scope_commit(root)
     subprocess.run(
         ["git", "switch", "-qc", "test-base", stale_base], cwd=root, check=True
     )
     exposition_file = root / "python/lean_pool/exposition/verify.py"
-    exposition_file.parent.mkdir(parents=True)
+    exposition_file.parent.mkdir(parents=True, exist_ok=True)
     exposition_file.write_text("# Main added an exposition input.\n")
     subprocess.run(["git", "add", "."], cwd=root, check=True)
     _scope_commit(root)
+    identity = ["-c", "user.name=Test", "-c", "user.email=test@example.com"]
     subprocess.run(
-        [
-            "git",
-            "-c",
-            "user.name=Test",
-            "-c",
-            "user.email=test@example.com",
-            "merge",
-            "--no-ff",
-            "-qm",
-            "tested merge",
-            "contributor",
-        ],
+        [*("git", *identity, "merge", "--no-ff", "-qm", "tested merge"), "contributor"],
         cwd=root,
         check=True,
     )
+
+
+@pytest.mark.parametrize(
+    ("changed", "tested_head", "applicable"),
+    [
+        ("CONTRIBUTING.md", "contributor", "false"),
+        ("scripts/exposition/extract-all.sh", "contributor", "true"),
+        # Without the PR's own merge commit, the event's base decides.
+        ("CONTRIBUTING.md", "test-base^1", "true"),
+    ],
+)
+def test_stale_event_base_does_not_add_mains_changes_to_the_pr(
+    scope_repository, changed: str, tested_head: str, applicable: str
+) -> None:
+    """Exposition files that main changed after the event's base are not the PR's.
+
+    Lean CI still publishes the build for them. It may publish one that nobody
+    reads, but never lacks one that the verification waits for.
+    """
+    root, stale_base = scope_repository
+    _merge_into_newer_main(root, stale_base, changed)
     output = root / "output"
     environment = {
         **os.environ,
@@ -699,19 +710,18 @@ def test_stale_event_base_still_requests_exposition_build(scope_repository) -> N
         "BASE": stale_base,
         "BASE_SHA": stale_base,
         "PR_HEAD": subprocess.check_output(
-            ["git", "rev-parse", "contributor"], cwd=root, text=True
+            ["git", "rev-parse", tested_head], cwd=root, text=True
         ).strip(),
         "RUNNER_TEMP": str(root),
         "GITHUB_OUTPUT": str(output),
     }
     verify = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
+    classifier = verify["scope"]["steps"][-1]
+    assert classifier["env"]["PR_HEAD"] == "${{ github.event.pull_request.head.sha }}"
     subprocess.run(
-        ["bash", "-e", "-c", verify["scope"]["steps"][-1]["run"]],
-        cwd=root,
-        env=environment,
-        check=True,
+        ["bash", "-e", "-c", classifier["run"]], cwd=root, env=environment, check=True
     )
-    assert output.read_text().strip() == "applicable=true"
+    assert output.read_text().strip() == f"applicable={applicable}"
     output.write_text("")
     lean = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
     planner = next(
@@ -724,7 +734,33 @@ def test_stale_event_base_still_requests_exposition_build(scope_repository) -> N
         check=True,
     )
     assert "minimal_build=true" in output.read_text().splitlines()
-    assert (root / "changed-files.txt").read_text().splitlines() == ["CONTRIBUTING.md"]
+    if tested_head == "contributor":
+        assert (root / "changed-files.txt").read_text().splitlines() == [changed]
+
+
+@pytest.mark.parametrize(
+    ("changed", "applicable"),
+    [("CONTRIBUTING.md", "false"), ("python/lean_pool/exposition/x.py", "true")],
+)
+def test_merge_group_is_compared_with_its_own_base(
+    scope_repository, changed: str, applicable: str
+) -> None:
+    """GitHub sets a merge group's base when it builds it, so it is never stale."""
+    root, base = scope_repository
+    (root / changed).parent.mkdir(parents=True, exist_ok=True)
+    (root / changed).write_text("One squashed pull request.\n")
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+    _scope_commit(root)
+    output = root / "output"
+    verify = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
+    environment = {"EVENT": "merge_group", "BASE": base, "PR_HEAD": ""}
+    subprocess.run(
+        ["bash", "-e", "-c", verify["scope"]["steps"][-1]["run"]],
+        cwd=root,
+        env={**os.environ, **environment, "GITHUB_OUTPUT": str(output)},
+        check=True,
+    )
+    assert output.read_text().strip() == f"applicable={applicable}"
 
 
 def _move_scope_file(root: Path, original: str) -> str:
