@@ -120,7 +120,8 @@ there. The render step replaces it by eight gzip parts, `declaration-data-0.json
 `declaration-data.js` to merge them
 ([`documentation_search.py`](../python/lean_pool/documentation_search.py)). The script
 must contain the replaced text exactly once: after a doc-gen update that rewrites it,
-rendering stops until the module is adapted.
+rendering stops until the module is adapted. The Documentation preflight checks the
+pinned doc-gen for this, so such an update already fails in its pull request.
 
 ## Size limit
 

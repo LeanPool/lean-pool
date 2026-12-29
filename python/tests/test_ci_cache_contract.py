@@ -749,6 +749,8 @@ def scope_repository(tmp_path: Path) -> tuple[Path, str]:
         ("docs.yml", "LeanPool/projects/example.yaml", False),
         ("docs.yml", "README.md", False),
         ("docs.yml", "docbuild/lakefile.toml", True),
+        ("docs.yml", "python/lean_pool/documentation_search.py", True),
+        ("docs.yml", "python/lean_pool/documents.py", False),
         ("docs.yml", "docbuild/名前.lean", True),
         ("docs.yml", "docbuild/line\nbreak.lean", True),
         ("docs.yml", "lean-toolchain", True),
