@@ -119,31 +119,103 @@ def test_a_build_that_ends_before_its_deadline_keeps_its_status() -> None:
     assert limits.watch([sys.executable, "-c", "pass"], limit=60, deadline=later) == 0
 
 
-@pytest.mark.parametrize("stopped_for", ["its own limit", "a shortage"])
-def test_a_memory_stop_before_the_deadline_keeps_its_verdict(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd, stopped_for: str
-) -> None:
-    """A later job might compile the file in less memory: the stop still fails."""
+TRACE = '{"synthetic": false, "outputs": {"o": ["a.olean"]}, "log": [], "depHash": "1"}'
+RELIEVED = "LeanPool/Sample/Fast.lean"
 
-    def check(self: limits.MemoryWatch, owned: dict) -> None:
-        if stopped_for == "its own limit":
-            self.over_budget = True
-        else:
-            self.relief.append((SOURCE, "The machine ran out of memory."))
 
+def stopped_at_deadline(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, check) -> int:
+    """Run a build to its deadline with `check` standing in for the memory watch."""
     monkeypatch.setattr(limits.MemoryWatch, "check", check)
-    status = limits.watch(
+    return limits.watch(
         fake_lean(tmp_path, 120),
         limit=3600,
         poll=0.2,
         grace=0.5,
+        memory=limits.MemoryLimits(root=tmp_path),
         deadline=time.time() + 1,
     )
-    assert status == limits.MEMORY_STATUS
+
+
+def write_trace(root: Path, content: str, age: float = 0) -> None:
+    """Write Lake's trace for the relieved file, optionally dated in the past."""
+    path = root / ".lake/build/lib/lean" / Path(RELIEVED).with_suffix(".trace")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content)
+    if age:
+        past = time.time() - age
+        os.utime(path, (past, past))
+
+
+def test_a_file_over_its_own_memory_limit_fails_past_the_deadline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd
+) -> None:
+    """A later job might compile the file in less memory: the breach still fails."""
+
+    def check(self: limits.MemoryWatch, owned: dict) -> None:
+        self.over_budget = True
+
+    assert stopped_at_deadline(tmp_path, monkeypatch, check) == limits.MEMORY_STATUS
+    assert "reached its time budget" in capfd.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "trace",
+    [
+        None,
+        '{"synthetic": false,\n "outputs":',
+        '{"outputs": null, "log": [], "depHash": "1"}',
+        "stale",
+    ],
+)
+def test_a_compiler_stopped_for_memory_fails_past_the_deadline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd, trace: str | None
+) -> None:
+    """Without Lake's record that the file was built in this job, it was stopped."""
+    if trace == "stale":
+        write_trace(tmp_path, TRACE, age=3600)
+
+    def check(self: limits.MemoryWatch, owned: dict) -> None:
+        if not self.relief:
+            self.relief.append((RELIEVED, "The machine ran out of memory."))
+            if trace not in (None, "stale"):
+                write_trace(tmp_path, trace)
+
+    assert stopped_at_deadline(tmp_path, monkeypatch, check) == limits.MEMORY_STATUS
+    output = capfd.readouterr().out
+    assert f"::error file={RELIEVED}::The machine ran out of memory." in output
+
+
+def test_a_compiler_that_finished_before_its_stop_fails_nothing_at_the_deadline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd
+) -> None:
+    """The request raced a compiler that had exited: Lake recorded the file as built."""
+
+    def check(self: limits.MemoryWatch, owned: dict) -> None:
+        if not self.relief:
+            self.relief.append((RELIEVED, "The machine ran out of memory."))
+            write_trace(tmp_path, TRACE)
+
+    assert stopped_at_deadline(tmp_path, monkeypatch, check) == limits.DEADLINE_STATUS
     output = capfd.readouterr().out
     assert "reached its time budget" in output
-    if stopped_for == "a shortage":
-        assert f"::error file={SOURCE}::The machine ran out of memory." in output
+    assert "::error" not in output
+
+
+def test_one_unbuilt_file_among_relief_requests_still_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd
+) -> None:
+    """Each request is judged by its own file."""
+
+    def check(self: limits.MemoryWatch, owned: dict) -> None:
+        if not self.relief:
+            self.relief.append((RELIEVED, "First shortage."))
+            self.relief.append(("LeanPool/Sample/Slow.lean", "Second shortage."))
+            write_trace(tmp_path, TRACE)
+
+    assert stopped_at_deadline(tmp_path, monkeypatch, check) == limits.MEMORY_STATUS
+    output = capfd.readouterr().out
+    assert "::error file=LeanPool/Sample/Slow.lean::Second shortage." in output
+    assert "First shortage." not in output
 
 
 def test_the_deadline_status_is_no_other_outcome_of_watch() -> None:
@@ -180,9 +252,6 @@ def test_only_a_scoped_check_may_be_unfinished(tmp_path: Path) -> None:
         limits.main([*common, "--unfinished"])
     assert limits.main([*common, "--modules", MODULE, "--unfinished"]) == 0
     assert limits.main([*common, "--modules", MODULE]) == 1
-
-
-TRACE = '{"synthetic": false, "outputs": {"o": ["a.olean"]}, "log": [], "depHash": "1"}'
 
 
 def test_only_finished_modules_are_shipped_from_an_unfinished_build(

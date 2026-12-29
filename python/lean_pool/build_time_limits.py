@@ -314,6 +314,32 @@ def added_files(base: str, root: Path) -> frozenset[str]:
     return frozenset(path for path in output.splitlines() if module_of(path))
 
 
+def _read_trace(path: Path) -> dict | None:
+    """Read a Lake trace; ``None`` if it is missing or was not written to its end."""
+    try:
+        trace = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    return trace if isinstance(trace, dict) and "depHash" in trace else None
+
+
+def _built_since(root: Path, source: str, since: float) -> bool:
+    """Whether Lake recorded a finished build of ``source`` at or after ``since``.
+
+    Lake writes a module's trace, with the outputs it hashed, once the
+    compiler has exited successfully. ``since`` is seconds since the epoch.
+    """
+    stem = root / ".lake/build/lib/lean" / Path(source).with_suffix("")
+    path = stem.with_name(stem.name + ".trace")
+    try:
+        if path.stat().st_mtime < since:
+            return False
+    except OSError:
+        return False
+    trace = _read_trace(path)
+    return trace is not None and isinstance(trace.get("outputs"), dict)
+
+
 @dataclass(frozen=True)
 class MemoryLimits:
     """What Lean processes may hold while the build runs."""
@@ -609,6 +635,31 @@ class MemoryWatch:
             return MEMORY_STATUS
         return None
 
+    def deadline_outcome(self, since: float) -> int | None:
+        """The watchdog's verdict on memory for a build stopped at its deadline.
+
+        The build's own result is lost, so a stop asked for under a shortage
+        is judged by its file. A file Lake recorded as built since ``since``
+        finished before the signal, and the request stopped nothing. A file
+        without that record did not compile in this job, and a later job
+        might compile it in less memory: the request counts as it does for
+        a build that failed. A file seen over its own budget always counts.
+
+        ``None`` leaves the deadline as the build's result.
+        """
+        stopped = [
+            (source, shortage)
+            for source, shortage in self.relief
+            if not _built_since(self.limits.root, source, since)
+        ]
+        for source, shortage in stopped:
+            print(
+                f"::error file={source}::{shortage} {source} held the most and "
+                f"was stopped; split it or make its proofs cheaper.",
+                flush=True,
+            )
+        return MEMORY_STATUS if self.over_budget or stopped else None
+
     def report(self, threshold: int = MEMORY_REPORT_BYTES) -> None:
         """List the files whose compiler held the most memory, largest first."""
         heavy = sorted(
@@ -662,11 +713,11 @@ def watch(
 
     Returns:
         124 if a Lean process exceeded its time limit, 123 if one was stopped
-        for memory (also when the deadline came afterwards), 125 if
-        observation failed, 75 if the build was stopped at the deadline,
-        otherwise the command's exit status. SIGINT and SIGTERM are forwarded
-        to the owned build processes while the watchdog retains cleanup
-        duties.
+        for memory (also when the deadline came before its file was built),
+        125 if observation failed, 75 if the build was stopped at the
+        deadline, otherwise the command's exit status. SIGINT and SIGTERM are
+        forwarded to the owned build processes while the watchdog retains
+        cleanup duties.
     """
     if (
         not hasattr(os, "pidfd_open")
@@ -677,6 +728,7 @@ def watch(
         return 125
     memory_watch = MemoryWatch(memory or MemoryLimits())
     _announce(limit, memory_watch.limits)
+    began = time.time()
     started = time.monotonic()
     child = subprocess.Popen(command, start_new_session=True)
     owned: dict[int, OwnedProcess] = {}
@@ -763,10 +815,8 @@ def watch(
     if status is None:
         status = memory_watch.outcome(returncode)
     elif status == DEADLINE_STATUS:
-        # The build was stopped, so its own status says nothing. A compiler
-        # stopped for memory before the deadline did not finish its file,
-        # and a later job might compile that file in less: the verdict stays.
-        status = memory_watch.outcome(1) or DEADLINE_STATUS
+        # The build was stopped, so its own status says nothing about memory.
+        status = memory_watch.deadline_outcome(began) or DEADLINE_STATUS
     return returncode if status is None else status
 
 
@@ -1051,11 +1101,7 @@ def _complete_trace(path: Path) -> bool:
     leaves a new trace that is cut off, and Lake warns about it when it
     reads it back.
     """
-    try:
-        trace = json.loads(path.read_text())
-    except (OSError, ValueError):
-        return False
-    return isinstance(trace, dict) and "depHash" in trace
+    return _read_trace(path) is not None
 
 
 def complete_outputs(paths: Iterable[str], root: Path = Path()) -> list[str]:
