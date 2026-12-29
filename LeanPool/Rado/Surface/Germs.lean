@@ -8,6 +8,7 @@ module
 public import LeanPool.Rado.Surface.Harmonic
 import Mathlib.Analysis.Complex.Harmonic.Analytic
 import Mathlib.Analysis.Complex.OpenMapping
+import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
 # Conjugate germs and the étale space
