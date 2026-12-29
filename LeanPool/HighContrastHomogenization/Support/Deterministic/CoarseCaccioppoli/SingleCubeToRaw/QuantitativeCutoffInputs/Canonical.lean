@@ -146,33 +146,6 @@ theorem
       hfluxEnergy, hscalar, hB_nonneg, hAcirc1_nonneg, hAcircS_nonneg,
       hU, hXi, le_rfl, hA1, hAS⟩
 
-/-- Scalar cutoff controls for the canonical cutoff at the consecutive radii `ρ_n`, `ρ_{n+1}`. -/
-abbrev CoarseCaccioppoliRadiusSequenceScalarControls
-    (d : ℕ) (Q : TriadicCube d) (a : CoeffField d) (s : ℝ) (C : ℝ)
-    (w : ℝ → ℝ → AHarmonicFunction a (openCubeSet Q)) (g : ℝ → ℝ → Vec d → ℝ) (Acirc1 : ℝ → ℝ → ℝ)
-    (AcircS : ℝ → ℝ → ℝ) (n : ℕ) : Prop :=
-  CoarseCaccioppoliScalarCutoffControls Q s
-    (fun x =>
-      (w (coarseCaccioppoliRadiusSequence n)
-        (coarseCaccioppoliRadiusSequence (n + 1))).toH1 x)
-    (g (coarseCaccioppoliRadiusSequence n)
-      (coarseCaccioppoliRadiusSequence (n + 1)))
-    (scalarCutoffGradientField
-      (QuantitativeCubeCutoff.canonicalFun Q
-        (coarseCaccioppoliRadiusSequence n)
-        (coarseCaccioppoliRadiusSequence (n + 1))))
-    (fun x =>
-      scalarVariationEnergyIntegrand a
-        (w (coarseCaccioppoliRadiusSequence n)
-          (coarseCaccioppoliRadiusSequence (n + 1))) x)
-    (Acirc1 (coarseCaccioppoliRadiusSequence n)
-      (coarseCaccioppoliRadiusSequence (n + 1)))
-    (AcircS (coarseCaccioppoliRadiusSequence n)
-      (coarseCaccioppoliRadiusSequence (n + 1)))
-    (coarseCaccioppoliQuantitativeCutoffHessianBound Q
-      (coarseCaccioppoliRadiusSequence n)
-      (coarseCaccioppoliRadiusSequence (n + 1))) C
-
 /-- Canonical-cutoff harmonic analytic inputs at the concrete Chapter-3 radius
 sequence pair `(ρ_n, ρ_{n+1})`, with the strict outer-radius hypothesis
 discharged by the sequence itself. -/
@@ -230,7 +203,28 @@ theorem
           scalarVariationEnergyIntegrand a
             (w (coarseCaccioppoliRadiusSequence n)
               (coarseCaccioppoliRadiusSequence (n + 1))) x))
-    (hscalar : CoarseCaccioppoliRadiusSequenceScalarControls d Q a s C w g Acirc1 AcircS n)
+    (hscalar :
+      CoarseCaccioppoliScalarCutoffControls Q s
+        (fun x =>
+          (w (coarseCaccioppoliRadiusSequence n)
+            (coarseCaccioppoliRadiusSequence (n + 1))).toH1 x)
+        (g (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1)))
+        (scalarCutoffGradientField
+          (QuantitativeCubeCutoff.canonicalFun Q
+            (coarseCaccioppoliRadiusSequence n)
+            (coarseCaccioppoliRadiusSequence (n + 1))))
+        (fun x =>
+          scalarVariationEnergyIntegrand a
+            (w (coarseCaccioppoliRadiusSequence n)
+              (coarseCaccioppoliRadiusSequence (n + 1))) x)
+        (Acirc1 (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1)))
+        (AcircS (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1)))
+        (coarseCaccioppoliQuantitativeCutoffHessianBound Q
+          (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1))) C)
     (hC : 0 ≤ C)
     (hAcirc1_nonneg :
       0 ≤ Acirc1 (coarseCaccioppoliRadiusSequence n)
@@ -304,7 +298,27 @@ theorem
           scalarVariationEnergyIntegrand a
             (w (coarseCaccioppoliRadiusSequence n)
               (coarseCaccioppoliRadiusSequence (n + 1))) x) ∧
-      CoarseCaccioppoliRadiusSequenceScalarControls d Q a s C w g Acirc1 AcircS n ∧
+      CoarseCaccioppoliScalarCutoffControls Q s
+        (fun x =>
+          (w (coarseCaccioppoliRadiusSequence n)
+            (coarseCaccioppoliRadiusSequence (n + 1))).toH1 x)
+        (g (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1)))
+        (scalarCutoffGradientField
+          (QuantitativeCubeCutoff.canonicalFun Q
+            (coarseCaccioppoliRadiusSequence n)
+            (coarseCaccioppoliRadiusSequence (n + 1))))
+        (fun x =>
+          scalarVariationEnergyIntegrand a
+            (w (coarseCaccioppoliRadiusSequence n)
+              (coarseCaccioppoliRadiusSequence (n + 1))) x)
+        (Acirc1 (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1)))
+        (AcircS (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1)))
+        (coarseCaccioppoliQuantitativeCutoffHessianBound Q
+          (coarseCaccioppoliRadiusSequence n)
+          (coarseCaccioppoliRadiusSequence (n + 1))) C ∧
       0 ≤ coarseCaccioppoliQuantitativeCutoffHessianBound Q
         (coarseCaccioppoliRadiusSequence n)
         (coarseCaccioppoliRadiusSequence (n + 1)) ∧

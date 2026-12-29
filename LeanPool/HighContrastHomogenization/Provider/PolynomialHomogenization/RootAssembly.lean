@@ -88,7 +88,8 @@ open RowSupply (eccentricityFoldFactor one_le_eccentricityFoldFactor
   witnessEccentricity_symmPart_le_rpow_aspectRatio)
 
 /-- The quenched minimal scale, in the coupled window's shape:
-hypothesis `hquenched` of `polynomial_homogenization_of_quenched_scale`. -/
+hypothesis `hquenched` of
+`polynomial_homogenization_of_quenched_scale`. -/
 abbrev QuenchedMinimalScaleInput
     (d : ℕ) : Prop :=
   ∃ cd : ℝ, 0 < cd ∧
@@ -138,30 +139,9 @@ abbrev QuenchedMinimalScaleInput
                 Quenched.HasAllLaterPhysicalBlockRow ((1 + 3 * g) / 4)
                   kappa delta Abar S X a
 
-/-- The normalized weak-error certificate at the identified coefficient matrix:
-hypothesis `hhomogenized` of `polynomial_homogenization_of_quenched_scale`. -/
-abbrev WeakErrorCertificateInput
-    (d : ℕ) (GoodScale : ℝ → ℝ → HCPolySupport.Mat d →
-      HCPolySupport.HighContrast.CoeffSpace d → ℝ → Prop) : Prop :=
-  ∀ (g : ℝ), g ∈ Set.Ico (0 : ℝ) 1 →
-    ∀ (kappa delta : ℝ), 0 < kappa → delta ∈ Set.Ioo (0 : ℝ) 1 →
-      ∃ kappaRate Lcert pCert : ℝ,
-        0 < kappaRate ∧ kappaRate ≤ (1 + g) / 4 ∧
-        1 ≤ Lcert ∧ 0 ≤ pCert ∧
-        ∀ (abar : Mat d), (symmPart abar).PosDef →
-          ∀ (Omega : Set (CoeffSpace d)) (S X : CoeffSpace d → ℝ),
-            (∀ z : Fin d → ℤ, translateCoeff z ⁻¹' Omega = Omega) →
-            (∀ b ∈ Omega, 1 ≤ X b) →
-            (∀ b ∈ Omega, S b ≤ X b) →
-            (∀ b ∈ Omega, Quenched.HasAllLaterPhysicalBlockRow
-              ((1 + 3 * g) / 4) kappa delta
-              (Book.Ch02.constantBlockMatrix abar) S X b) →
-            ∀ a ∈ Omega,
-              GoodScale g kappaRate abar a
-                (X a * (Lcert * eccentricityFoldFactor abar pCert))
-
 /-- The negative-Sobolev Dirichlet error estimate:
-hypothesis `hdirichlet` of `polynomial_homogenization_of_quenched_scale`. -/
+hypothesis `hdirichlet` of
+`polynomial_homogenization_of_quenched_scale`. -/
 abbrev DirichletErrorInput
     (d : ℕ) (GoodScale : ℝ → ℝ → HCPolySupport.Mat d →
       HCPolySupport.HighContrast.CoeffSpace d → ℝ → Prop) : Prop :=
@@ -214,141 +194,6 @@ abbrev DirichletErrorInput
                                   (fun y => matVecMul
                                     (matSqrt (symmPart abar)) (g₀.grad y)) ^
                                 (1 / 2 : ℝ)
-
-/-- The stationary corrector family: its equation, linearity and stationarity:
-hypothesis `hcorrector` of `polynomial_homogenization_of_quenched_scale`. -/
-abbrev CorrectorFamilyInput
-    (d : ℕ) (GoodScale : ℝ → ℝ → HCPolySupport.Mat d →
-      HCPolySupport.HighContrast.CoeffSpace d → ℝ → Prop)
-    (CorrectorFamily : HCPolySupport.Mat d →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → ℝ) →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → HCPolySupport.Vec d) → Prop) : Prop :=
-  ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-    ∀ κ : ℝ, 0 < κ →
-      ∀ abar : Mat d, (symmPart abar).PosDef →
-        ∃ (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
-          (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
-          CorrectorFamily abar Phi gradPhi ∧
-          (∀ (c : ℝ) (e e' : Vec d) (a : CoeffSpace d),
-            gradPhi (c • e + e') a
-              =ᵐ[volume] fun x => c • gradPhi e a x + gradPhi e' a x) ∧
-          (∀ (z : Fin d → ℤ) (e : Vec d) (a : CoeffSpace d),
-            gradPhi e (translateCoeff z a)
-              =ᵐ[volume] fun x =>
-                gradPhi e a (x + Source.AKL.intTranslation z)) ∧
-          ∀ (a : CoeffSpace d) (x : ℝ), GoodScale g κ abar a x →
-            ∀ e : Vec d,
-              HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-                IsWeakSolutionOn (fun y => a.1 y) Set.univ
-                  (fun y => e + gradPhi e a y)
-
-/-- The corrector-and-flux decay estimate:
-hypothesis `hcorrectorDecay` of `polynomial_homogenization_of_quenched_scale`. -/
-abbrev CorrectorDecayInput
-    (d : ℕ) (GoodScale : ℝ → ℝ → HCPolySupport.Mat d →
-      HCPolySupport.HighContrast.CoeffSpace d → ℝ → Prop)
-    (CorrectorFamily : HCPolySupport.Mat d →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → ℝ) →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → HCPolySupport.Vec d) → Prop) : Prop :=
-  ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-    ∀ κc : ℝ, 0 < κc →
-      ∃ C κ : ℝ, 0 < C ∧ 0 < κ ∧
-        ∀ (abar : Mat d) (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
-          (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
-          CorrectorFamily abar Phi gradPhi →
-          ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x → GoodScale g κc abar a x →
-            ∀ (e : Vec d) (r : ℝ), x ≤ r →
-              ENNReal.ofReal r⁻¹ *
-                  negOneNorm (ellipsoid abar r)
-                    (fun y => matVecMul (matSqrt (symmPart abar))
-                      (gradPhi e a y)) +
-                ENNReal.ofReal r⁻¹ *
-                  negOneNorm (ellipsoid abar r)
-                    (fun y => matVecMul (matSqrt (symmPart abar))⁻¹
-                      (matVecMul (a.1 y - skewPart abar) (e + gradPhi e a y) -
-                        matVecMul (symmPart abar) e)) ≤
-                ENNReal.ofReal
-                  (C * Real.sqrt (vecDot e (matVecMul (symmPart abar) e)) *
-                    (r / x) ^ (-κ))
-
-/-- The Liouville characterization, as a double inclusion:
-hypothesis `hliouville` of `polynomial_homogenization_of_quenched_scale`. -/
-abbrev LiouvilleInput
-    (d : ℕ) (GoodScale : ℝ → ℝ → HCPolySupport.Mat d →
-      HCPolySupport.HighContrast.CoeffSpace d → ℝ → Prop)
-    (CorrectorFamily : HCPolySupport.Mat d →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → ℝ) →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → HCPolySupport.Vec d) → Prop) : Prop :=
-  ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-    ∀ κc : ℝ, 0 < κc →
-      ∀ (abar : Mat d) (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
-        (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
-        CorrectorFamily abar Phi gradPhi →
-        ∀ (a : CoeffSpace d) (x : ℝ), GoodScale g κc abar a x →
-          ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
-            (∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
-              MemLiouvilleClass (fun y => a.1 y) ϑ v Dv →
-              ∃ (e : Vec d) (c : ℝ),
-                v =ᵐ[volume] fun y => vecDot e y + Phi e a y + c) ∧
-            (∀ (e : Vec d) (c : ℝ),
-              MemLiouvilleClass (fun y => a.1 y) ϑ
-                (fun y => vecDot e y + Phi e a y + c)
-                (fun y => e + gradPhi e a y))
-
-/-- The large-scale Lipschitz estimate:
-hypothesis `hlipschitz` of `polynomial_homogenization_of_quenched_scale`. -/
-abbrev LipschitzInput
-    (d : ℕ) (GoodScale : ℝ → ℝ → HCPolySupport.Mat d →
-      HCPolySupport.HighContrast.CoeffSpace d → ℝ → Prop) : Prop :=
-  ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-    ∀ κc : ℝ, 0 < κc →
-      ∃ C : ℝ, 0 < C ∧
-        ∀ (abar : Mat d) (a : CoeffSpace d) (x : ℝ), 1 ≤ x →
-          GoodScale g κc abar a x →
-          ∀ R : ℝ, x ≤ R →
-            ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-              MemH1a (fun y => a.1 y) (ellipsoid abar R) u Du →
-              IsWeakSolutionOn (fun y => a.1 y) (ellipsoid abar R) Du →
-                ∀ r : ℝ, r ∈ Set.Icc x R →
-                  weightedGradNorm (fun y => a.1 y) (ellipsoid abar r) Du ≤
-                    ENNReal.ofReal C *
-                      weightedGradNorm (fun y => a.1 y)
-                        (ellipsoid abar R) Du
-
-/-- The large-scale `C¹` slope approximation:
-hypothesis `hC1` of `polynomial_homogenization_of_quenched_scale`. -/
-abbrev SlopeApproximationInput
-    (d : ℕ) (GoodScale : ℝ → ℝ → HCPolySupport.Mat d →
-      HCPolySupport.HighContrast.CoeffSpace d → ℝ → Prop)
-    (CorrectorFamily : HCPolySupport.Mat d →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → ℝ) →
-      (HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
-        HCPolySupport.Vec d → HCPolySupport.Vec d) → Prop) : Prop :=
-  ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-    ∀ κc : ℝ, 0 < κc →
-      ∃ C₁ : ℝ → ℝ, (∀ ϑ : ℝ, 0 < C₁ ϑ) ∧
-        ∀ (abar : Mat d) (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
-          (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
-          CorrectorFamily abar Phi gradPhi →
-          ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x → GoodScale g κc abar a x →
-            ∀ R : ℝ, x ≤ R →
-              ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-                MemH1a (fun y => a.1 y) (ellipsoid abar R) u Du →
-                IsWeakSolutionOn (fun y => a.1 y) (ellipsoid abar R) Du →
-                  ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
-                    ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc x R →
-                      weightedGradNorm (fun y => a.1 y) (ellipsoid abar r)
-                          (fun y => Du y - (e + gradPhi e a y)) ≤
-                        ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
-                          weightedGradNorm (fun y => a.1 y)
-                            (ellipsoid abar R) Du
 
 /-- The homogenization statement in dimension `d`: conclusion of
 `polynomial_homogenization_of_quenched_scale`. -/
@@ -549,23 +394,118 @@ theorem polynomial_homogenization_of_quenched_scale
     (hquenched : QuenchedMinimalScaleInput d)
     -- the normalized weak-error certificate at the identified coefficient
     -- matrix, at its own rate and at its own enlarged scale   [S-1, S-4]
-    (hhomogenized : WeakErrorCertificateInput d GoodScale)
+    (hhomogenized : ∀ (g : ℝ), g ∈ Set.Ico (0 : ℝ) 1 →
+      ∀ (kappa delta : ℝ), 0 < kappa → delta ∈ Set.Ioo (0 : ℝ) 1 →
+        ∃ kappaRate Lcert pCert : ℝ,
+          0 < kappaRate ∧ kappaRate ≤ (1 + g) / 4 ∧
+          1 ≤ Lcert ∧ 0 ≤ pCert ∧
+          ∀ (abar : Mat d), (symmPart abar).PosDef →
+            ∀ (Omega : Set (CoeffSpace d)) (S X : CoeffSpace d → ℝ),
+              (∀ z : Fin d → ℤ, translateCoeff z ⁻¹' Omega = Omega) →
+              (∀ b ∈ Omega, 1 ≤ X b) →
+              (∀ b ∈ Omega, S b ≤ X b) →
+              (∀ b ∈ Omega, Quenched.HasAllLaterPhysicalBlockRow
+                ((1 + 3 * g) / 4) kappa delta
+                (Book.Ch02.constantBlockMatrix abar) S X b) →
+              ∀ a ∈ Omega,
+                GoodScale g kappaRate abar a
+                  (X a * (Lcert * eccentricityFoldFactor abar pCert)))
     -- the negative-Sobolev Dirichlet error: its constant is fixed before
     -- the exponent, its rate is taken from the certificate, and its own
     -- law-free amplitude and eccentricity power are chosen after `g`
     (hdirichlet : DirichletErrorInput d GoodScale)
     -- the stationary corrector family: its equation, its linearity in the
     -- slope, and its stationarity under integer translation
-    (hcorrector : CorrectorFamilyInput d GoodScale CorrectorFamily)
+    (hcorrector : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
+      ∀ κ : ℝ, 0 < κ →
+        ∀ abar : Mat d, (symmPart abar).PosDef →
+          ∃ (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
+            (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
+            CorrectorFamily abar Phi gradPhi ∧
+            (∀ (c : ℝ) (e e' : Vec d) (a : CoeffSpace d),
+              gradPhi (c • e + e') a
+                =ᵐ[volume] fun x => c • gradPhi e a x + gradPhi e' a x) ∧
+            (∀ (z : Fin d → ℤ) (e : Vec d) (a : CoeffSpace d),
+              gradPhi e (translateCoeff z a)
+                =ᵐ[volume] fun x =>
+                  gradPhi e a (x + Source.AKL.intTranslation z)) ∧
+            ∀ (a : CoeffSpace d) (x : ℝ), GoodScale g κ abar a x →
+              ∀ e : Vec d,
+                HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
+                  IsWeakSolutionOn (fun y => a.1 y) Set.univ
+                    (fun y => e + gradPhi e a y))
     -- the corrector-and-flux decay: a visible inverse-radius factor on
     -- each summand, mirroring the frozen clause (2b)
-    (hcorrectorDecay : CorrectorDecayInput d GoodScale CorrectorFamily)
+    (hcorrectorDecay : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
+      ∀ κc : ℝ, 0 < κc →
+        ∃ C κ : ℝ, 0 < C ∧ 0 < κ ∧
+          ∀ (abar : Mat d) (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
+            (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
+            CorrectorFamily abar Phi gradPhi →
+            ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x → GoodScale g κc abar a x →
+              ∀ (e : Vec d) (r : ℝ), x ≤ r →
+                ENNReal.ofReal r⁻¹ *
+                    negOneNorm (ellipsoid abar r)
+                      (fun y => matVecMul (matSqrt (symmPart abar))
+                        (gradPhi e a y)) +
+                  ENNReal.ofReal r⁻¹ *
+                    negOneNorm (ellipsoid abar r)
+                      (fun y => matVecMul (matSqrt (symmPart abar))⁻¹
+                        (matVecMul (a.1 y - skewPart abar) (e + gradPhi e a y) -
+                          matVecMul (symmPart abar) e)) ≤
+                  ENNReal.ofReal
+                    (C * Real.sqrt (vecDot e (matVecMul (symmPart abar) e)) *
+                      (r / x) ^ (-κ)))
     -- the Liouville characterization, as a double inclusion
-    (hliouville : LiouvilleInput d GoodScale CorrectorFamily)
+    (hliouville : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
+      ∀ κc : ℝ, 0 < κc →
+        ∀ (abar : Mat d) (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
+          (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
+          CorrectorFamily abar Phi gradPhi →
+          ∀ (a : CoeffSpace d) (x : ℝ), GoodScale g κc abar a x →
+            ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
+              (∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
+                MemLiouvilleClass (fun y => a.1 y) ϑ v Dv →
+                ∃ (e : Vec d) (c : ℝ),
+                  v =ᵐ[volume] fun y => vecDot e y + Phi e a y + c) ∧
+              (∀ (e : Vec d) (c : ℝ),
+                MemLiouvilleClass (fun y => a.1 y) ϑ
+                  (fun y => vecDot e y + Phi e a y + c)
+                  (fun y => e + gradPhi e a y)))
     -- the large-scale Lipschitz estimate
-    (hlipschitz : LipschitzInput d GoodScale)
+    (hlipschitz : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
+      ∀ κc : ℝ, 0 < κc →
+        ∃ C : ℝ, 0 < C ∧
+          ∀ (abar : Mat d) (a : CoeffSpace d) (x : ℝ), 1 ≤ x →
+            GoodScale g κc abar a x →
+            ∀ R : ℝ, x ≤ R →
+              ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
+                MemH1a (fun y => a.1 y) (ellipsoid abar R) u Du →
+                IsWeakSolutionOn (fun y => a.1 y) (ellipsoid abar R) Du →
+                  ∀ r : ℝ, r ∈ Set.Icc x R →
+                    weightedGradNorm (fun y => a.1 y) (ellipsoid abar r) Du ≤
+                      ENNReal.ofReal C *
+                        weightedGradNorm (fun y => a.1 y)
+                          (ellipsoid abar R) Du)
     -- the large-scale C¹ slope approximation: one slope at every radius
-    (hC1 : SlopeApproximationInput d GoodScale CorrectorFamily) :
+    (hC1 : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
+      ∀ κc : ℝ, 0 < κc →
+        ∃ C₁ : ℝ → ℝ, (∀ ϑ : ℝ, 0 < C₁ ϑ) ∧
+          ∀ (abar : Mat d) (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
+            (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
+            CorrectorFamily abar Phi gradPhi →
+            ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x → GoodScale g κc abar a x →
+              ∀ R : ℝ, x ≤ R →
+                ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
+                  MemH1a (fun y => a.1 y) (ellipsoid abar R) u Du →
+                  IsWeakSolutionOn (fun y => a.1 y) (ellipsoid abar R) Du →
+                    ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
+                      ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc x R →
+                        weightedGradNorm (fun y => a.1 y) (ellipsoid abar r)
+                            (fun y => Du y - (e + gradPhi e a y)) ≤
+                          ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
+                            weightedGradNorm (fun y => a.1 y)
+                              (ellipsoid abar R) Du) :
     RootAssemblyConclusion d := by
   have : NeZero d := ⟨by omega⟩
   obtain ⟨cd, hcd, hquenched⟩ := hquenched

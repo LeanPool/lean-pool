@@ -2977,56 +2977,6 @@ private structure EndpointGenerationData
       Kbase * Kbase ^ (nW + 1)) ≤ 2 * Real.rpow (2 + aspectRatio Ebase * Kbase) cW
   hlAlcap : (3 : ℝ) ^ lAl ≤ (2 + aspectRatio Ebase * Kbase) ^ (((2 : ℝ) + cW) * cburn)
 
-/-- Recentered law, reference block and grid data used by the corrected cadence. -/
-private structure EndpointReferenceData
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (lAl : ℤ) (Gacc : ℕ) (cSc delta0 cIso M₀ gB : ℝ)
-    (Pbase : Measure (CoeffSpace d)) [IsProbabilityMeasure Pbase] (Ebase : BlockMat d)
-    (Ψbase : ℝ → ℝ) (Kbase cStar : ℝ) (Sbase : CoeffSpace d → ℝ) (N₀ : ℕ)
-    (hskew : IsSkewMat (canonicalShear Ebase)) (S0f SStar0f K0f : ℕ → Mat d) : Prop where
-  hdagR : HCPoly.Frozen.CoarseEllipticityDagger (recenteredLaw Pbase hskew) gB
-      (Response.skewBlockCongr (canonicalShear Ebase) Ebase) Ψbase Kbase (recenteredSource Sbase
-        hskew)
-  hsharpE' : BlockMatLoewnerLE (blockSharp (Response.skewBlockCongr (canonicalShear Ebase)
-      Ebase)) (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
-  hS0f : ∀ n : ℕ, (S0f n).PosDef
-  hStar0f : ∀ n : ℕ, (SStar0f n).PosDef
-  hformf : ∀ n : ℕ, toFullBlockMat
-      (adaptedMean (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
-        (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) ((N₀ : ℤ) + (n : ℤ))) =
-        schurBlock (S0f n) (SStar0f n) (K0f n)
-  hgrid : IsRoundedGrid lAl (roundedGrid lAl (canonicalMetric (Response.skewBlockCongr
-      (canonicalShear Ebase) Ebase)))
-  hkZlAl : (kZero d : ℤ) ≤ lAl
-  hfloorAt : ∀ k : ℤ, lAl ≤ k →
-      hatExcessAt (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
-        (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) k ≤ delta0
-  henvC : ∀ n : ℕ, BlockMatLoewnerLE
-      (adaptedMean (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
-        (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) ((N₀ : ℤ) + (n : ℤ)))
-      (isotropyReference cIso (Response.skewBlockCongr (canonicalShear Ebase) Ebase))
-  hcompC : ∀ n : ℕ, BlockMatLoewnerLE (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
-      (blockScale (isotropyKap2 cIso)
-        (adaptedMean (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
-          (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) ((N₀ : ℤ) + (n : ℤ))))
-  hqnorm : ‖roundedGrid lAl (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase)
-      Ebase))‖ * Real.sqrt d ≤ (3 : ℝ) ^ Gacc
-  hfin' : ∀ k : ℤ, HasFiniteAdaptedMean (recenteredLaw Pbase hskew) ((roundedGrid lAl
-      (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase) Ebase)))) k
-  hM₀' : metricFactorValue (Response.skewBlockCongr (canonicalShear Ebase) Ebase) (1 + cIso)
-      (isotropyKap2 cIso) ≤ M₀
-  hstat' : HCPoly.Frozen.IsStationaryLaw (recenteredLaw Pbase hskew)
-  hunit' : HCPoly.Frozen.IsUnitRangeLaw (recenteredLaw Pbase hskew)
-  hE'sym : IsSymmetricBlockMat (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
-  hE'pd : Book.Ch02.BlockPosDef (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
-  hbS : (0 : ℝ) ≤ blockSize (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
-      (isotropyReference cIso (Response.skewBlockCongr (canonicalShear Ebase) Ebase))
-  hannR : annealedContrast (recenteredLaw Pbase hskew) 0 - 1 ≤ cStar
-  hrefE' : refContrast (Response.skewBlockCongr (canonicalShear Ebase) Ebase) - 1 ≤ cSc
-  hkapE' : kappaRef (Response.skewBlockCongr (canonicalShear Ebase) Ebase) ≤ 9 / 8
-  hmAlpd' : (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase) Ebase)).PosDef
-  heccA' : witnessEccentricity (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase)
-      Ebase)) ≤ aspectRatio Ebase
-
 /-- Hypothesis `hQenvP` of `endpoint_decay_from_corrected_cadence`. -/
 private abbrev BurnedSourceEnvelope
     (d : ℕ) [NeZero d] [Nonempty (Fin d)] (Gacc : ℕ) (gB : ℝ) (Cdv : ℝ)
@@ -3079,18 +3029,58 @@ private theorem endpoint_decay_from_corrected_cadence (d : ℕ) (hd : 2 ≤ d)
     (_hGaccdef : Gacc = burnSplitDepth d Cdv gB (aspectRatio Ebase) - 1)
     (hskew : IsSkewMat (canonicalShear Ebase))
     (hdag : HCPoly.Frozen.CoarseEllipticityDagger Pbase g Ebase Ψbase Kbase Sbase)
+    (hdagR : HCPoly.Frozen.CoarseEllipticityDagger (recenteredLaw Pbase hskew) gB
+      (Response.skewBlockCongr (canonicalShear Ebase) Ebase) Ψbase Kbase (recenteredSource Sbase
+        hskew))
+    (hsharpE' : BlockMatLoewnerLE (blockSharp (Response.skewBlockCongr (canonicalShear Ebase)
+      Ebase)) (Response.skewBlockCongr (canonicalShear Ebase) Ebase))
     {S0f SStar0f K0f : ℕ → Mat d}
+    (hS0f : ∀ n : ℕ, (S0f n).PosDef)
+    (hStar0f : ∀ n : ℕ, (SStar0f n).PosDef)
+    (hformf : ∀ n : ℕ, toFullBlockMat
+      (adaptedMean (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
+        (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) ((N₀ : ℤ) + (n : ℤ))) =
+        schurBlock (S0f n) (SStar0f n) (K0f n))
     (hrecE' : canonicalShear (Response.skewBlockCongr (canonicalShear Ebase) Ebase) = 0)
+    (hgrid : IsRoundedGrid lAl (roundedGrid lAl (canonicalMetric (Response.skewBlockCongr
+      (canonicalShear Ebase) Ebase))))
+    (hkZlAl : (kZero d : ℤ) ≤ lAl)
+    (hfloorAt : ∀ k : ℤ, lAl ≤ k →
+      hatExcessAt (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
+        (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) k ≤ delta0)
+    (henvC : ∀ n : ℕ, BlockMatLoewnerLE
+      (adaptedMean (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
+        (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) ((N₀ : ℤ) + (n : ℤ)))
+      (isotropyReference cIso (Response.skewBlockCongr (canonicalShear Ebase) Ebase)))
+    (hcompC : ∀ n : ℕ, BlockMatLoewnerLE (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
+      (blockScale (isotropyKap2 cIso)
+        (adaptedMean (recenteredLaw Pbase hskew) (roundedGrid lAl (canonicalMetric
+          (Response.skewBlockCongr (canonicalShear Ebase) Ebase))) ((N₀ : ℤ) + (n : ℤ)))))
     (hsubdiv : SubdivisionAccount d CsubF Pbase Ebase sKfd gap hskew)
     (hw : IsCoupledWindow d 1 Kbase (burnSplitAnchor d 1 Kbase (burnSplitDepth d Cdv gB
       (aspectRatio Ebase))) (burnSplitAnchor d 1 Kbase (burnSplitDepth d Cdv gB (aspectRatio
       Ebase)) + ((2 * burnSplitDepth d Cdv gB (aspectRatio Ebase) : ℕ) : ℤ)))
     (hnn : 2 * normalizedGauge Ψbase 1 ≤ Kbase ^ nW)
+    (hqnorm : ‖roundedGrid lAl (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase)
+      Ebase))‖ * Real.sqrt d ≤ (3 : ℝ) ^ Gacc)
+    (hfin' : ∀ k : ℤ, HasFiniteAdaptedMean (recenteredLaw Pbase hskew) ((roundedGrid lAl
+      (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase) Ebase)))) k)
+    (hM₀' : metricFactorValue (Response.skewBlockCongr (canonicalShear Ebase) Ebase) (1 + cIso)
+      (isotropyKap2 cIso) ≤ M₀)
     (haspect1 : 1 ≤ aspectRatio Ebase)
     (hbase3 : (3 : ℝ) ≤ 2 + aspectRatio Ebase * Kbase)
-    (hreference :
-      EndpointReferenceData d lAl Gacc cSc delta0 cIso M₀ gB Pbase Ebase Ψbase Kbase cStar Sbase N₀
-      hskew S0f SStar0f K0f)
+    (hstat' : HCPoly.Frozen.IsStationaryLaw (recenteredLaw Pbase hskew))
+    (hunit' : HCPoly.Frozen.IsUnitRangeLaw (recenteredLaw Pbase hskew))
+    (hE'sym : IsSymmetricBlockMat (Response.skewBlockCongr (canonicalShear Ebase) Ebase))
+    (hE'pd : Book.Ch02.BlockPosDef (Response.skewBlockCongr (canonicalShear Ebase) Ebase))
+    (hbS : (0 : ℝ) ≤ blockSize (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
+      (isotropyReference cIso (Response.skewBlockCongr (canonicalShear Ebase) Ebase)))
+    (hannR : annealedContrast (recenteredLaw Pbase hskew) 0 - 1 ≤ cStar)
+    (hrefE' : refContrast (Response.skewBlockCongr (canonicalShear Ebase) Ebase) - 1 ≤ cSc)
+    (hkapE' : kappaRef (Response.skewBlockCongr (canonicalShear Ebase) Ebase) ≤ 9 / 8)
+    (hmAlpd' : (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase) Ebase)).PosDef)
+    (heccA' : witnessEccentricity (canonicalMetric (Response.skewBlockCongr (canonicalShear Ebase)
+      Ebase)) ≤ aspectRatio Ebase)
     (hrpowcW1 : (1 : ℝ) ≤ Real.rpow (2 + aspectRatio Ebase * Kbase) cW)
     (haspb : aspectRatio Ebase ≤ (2 + aspectRatio Ebase * Kbase))
     (hbpos : (0 : ℝ) < (2 + aspectRatio Ebase * Kbase))
@@ -3111,9 +3101,6 @@ private theorem endpoint_decay_from_corrected_cadence (d : ℕ) (hd : 2 ≤ d)
       (2 + aspectRatio Ebase * Kbase) ^ CdelayS ∧
       ∀ j : ℕ, annealedContrast Pbase ((m0 + j : ℕ) : ℤ) - 1 ≤
         (3 : ℝ) ^ (-alpha * (j : ℝ)) := by
-  obtain
-    ⟨hdagR, hsharpE', hS0f, hStar0f, hformf, hgrid, hkZlAl, hfloorAt, henvC, hcompC, hqnorm, hfin',
-     hM₀', hstat', hunit', hE'sym, hE'pd, hbS, hannR, hrefE', hkapE', hmAlpd', heccA'⟩ := hreference
   obtain
     ⟨hlAlN₀, hN₀Z, hGaccD, hsKwF, hsKwG, hsKwC, hnsH, hnsE, hnsF, hnsSum, hnsBvCap, hnsEvCap,
      hnsEvKill, hnsFvLow, hnsFvCap, hlAlnsH, hlAlgen, hsKwgen, hsplitgen, hlAl0, hkEnt0, hgK'2,
@@ -3481,62 +3468,113 @@ private abbrev BurnedReferenceData
                             (adaptedMean P
                               (roundedGrid (sK + 1 + gap) mAl) p'))
 
-/-- Hypothesis `hcburnP` of `corrected_endpoint_decay_of_uniform_parameters`. -/
-private abbrev BurnInScaleBound
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (CBF : ℝ) (cSc : ℝ) (cburn : ℝ) (gB : ℝ) (Cdv : ℝ)
-    : Prop :=
-  ∀ (E : BlockMat d) (K : ℝ) (mAl : Mat d),
-    1 ≤ aspectRatio E → 1 ≤ K →
-    0 ≤ kappaRef E → kappaRef E ≤ 1 + 6 * cSc →
-    witnessEccentricity mAl ≤ aspectRatio E →
-    0 ≤ (1 + K ^ 2) ^ gB * euclideanReferenceRatio Cdv gB K E →
-    ∀ sK gap : ℤ,
-      (3 : ℝ) ^ sK ≤ (3 : ℝ) ^ ((kZero d : ℕ) : ℤ) * (3 * growthBar K) →
-      (3 : ℝ) ^ gap ≤
-        3 * max 1 ((9 / 8 * CBF) * bootstrapAdapterFactor Cdv gB K E mAl / cSc) →
-      (3 : ℝ) ^ (sK + 1 + gap) ≤
-        Real.rpow (2 + aspectRatio E * K) cburn
-
-/-- Hypothesis `hcWP` of `corrected_endpoint_decay_of_uniform_parameters`. -/
-private abbrev BurnSplitWitnessBound
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (cW : ℝ) (gB : ℝ) (Cdv : ℝ) : Prop :=
-  ∀ K Pi : ℝ, 1 < K → 1 ≤ Pi →
-    ∀ n : ℕ, K ^ (n + 2) ≤ 2 * K ^ 3 →
-    burnSplitThreshold d K
-        (burnSplitAnchor d 1 K (burnSplitDepth d Cdv gB Pi))
-        (burnSplitAnchor d 1 K (burnSplitDepth d Cdv gB Pi) +
-          ((2 * burnSplitDepth d Cdv gB Pi : ℕ) : ℤ)) *
-      K * K ^ (n + 1) ≤ Real.rpow (2 + Pi * K) cW
-
 private theorem corrected_endpoint_decay_of_uniform_parameters (d : ℕ) (hd : 2 ≤ d)
     [NeZero d] [Nonempty (Fin d)] {g : ℝ}
     {Cpre eta CsubF CBF cSc delta0 cburn cW CBrev cC6u cC8u : ℝ} {H : ℕ}
     {cIso L M₀ R Mabs conv gB Abar beta2 MscBar CvBar Ssrc0bar : ℝ}
     {rateBar alpha Cdv iexp CdvZ C5 C6 c6 CentryCap CE CF cF CnsC cns : ℝ}
-    {Ct1 CX ct2 Ct2u C7 C8 CprefCap CdelayS : ℝ} {cAbar : ℕ} (hCBF0 : 0 < CBF)
-    (hcSc0 : 0 < cSc)
+    {Ct1 CX ct2 Ct2u C7 C8 CprefCap CdelayS : ℝ} {cAbar : ℕ}
+    (hCpre1 : 1 ≤ Cpre) (heta : 0 < eta)
+    (hCsubF0 : 0 < CsubF) (hCBF0 : 0 < CBF)
+    (hcSc0 : 0 < cSc) (hcSc48 : cSc ≤ 1 / 48)
     (hdelta0def : delta0 = (d : ℝ) * bootstrapTiltPolynomial cSc ((d : ℝ) * cSc))
-    (hcburn0 : 0 ≤ cburn)
+    (hdelta0_ninth : delta0 ≤ 1 / 9)
+    (hdelta0_gs3 : (128 * Abar ^ 2) ^ 3 * delta0 ≤ 1 / 3)
+    (hdelta0pos : 0 < delta0)
+    (hcburn0 : 0 ≤ cburn) (hcW0 : 0 ≤ cW) (hCBrev0 : 0 < CBrev)
+    (hcC6uP : ∀ base : ℝ, 3 ≤ base → C6 ≤ base ^ cC6u)
+    (hcC8uP : ∀ base : ℝ, 3 ≤ base → C8 ≤ base ^ cC8u)
     (hfamP : CorrectedOneStepFamily d Cpre eta H)
     (hdataP : BurnedReferenceData d CsubF CBF gB)
-    (hcburnP : BurnInScaleBound d CBF cSc cburn gB Cdv)
-    (hcWP : BurnSplitWitnessBound d cW gB Cdv)
+    (hcburnP : ∀ (E : BlockMat d) (K : ℝ) (mAl : Mat d),
+        1 ≤ aspectRatio E → 1 ≤ K →
+        0 ≤ kappaRef E → kappaRef E ≤ 1 + 6 * cSc →
+        witnessEccentricity mAl ≤ aspectRatio E →
+        0 ≤ (1 + K ^ 2) ^ gB * euclideanReferenceRatio Cdv gB K E →
+        ∀ sK gap : ℤ,
+          (3 : ℝ) ^ sK ≤ (3 : ℝ) ^ ((kZero d : ℕ) : ℤ) * (3 * growthBar K) →
+          (3 : ℝ) ^ gap ≤
+            3 * max 1 ((9 / 8 * CBF) * bootstrapAdapterFactor Cdv gB K E mAl / cSc) →
+          (3 : ℝ) ^ (sK + 1 + gap) ≤
+            Real.rpow (2 + aspectRatio E * K) cburn)
+    (hcWP : ∀ K Pi : ℝ, 1 < K → 1 ≤ Pi →
+        ∀ n : ℕ, K ^ (n + 2) ≤ 2 * K ^ 3 →
+        burnSplitThreshold d K
+            (burnSplitAnchor d 1 K (burnSplitDepth d Cdv gB Pi))
+            (burnSplitAnchor d 1 K (burnSplitDepth d Cdv gB Pi) +
+              ((2 * burnSplitDepth d Cdv gB Pi : ℕ) : ℤ)) *
+          K * K ^ (n + 1) ≤ Real.rpow (2 + Pi * K) cW)
     (hCBrevP : ReverseAdapterTransferBound d CBrev gB)
+    (hgB : gB ∈ Set.Ico (0 : ℝ) 1)
+    (hcIso0 : (0 : ℝ) ≤ cIso)
+    (hcIso1 : cIso < 1)
+    (hkap1 : (1 : ℝ) ≤ isotropyKap2 cIso)
+    (hR1 : (1 : ℝ) ≤ R)
+    (hAbar1 : (1 : ℝ) ≤ Abar)
     (_hgB0 : (0 : ℝ) ≤ gB)
-    (hbounds :
-      EndpointParameterBounds d Cpre eta CsubF cSc delta0 cW CBrev cC6u cC8u cIso R gB Abar beta2
-      rateBar Cdv iexp C6 cns ct2 C8 CprefCap)
+    (hgB1 : gB < 1)
+    (hrho0 : 0 < contrastRho gB)
+    (hrho1 : contrastRho gB < 1)
+    (hgBrho : gB ≤ contrastRho gB)
+    (halphaB : (0 : ℝ) < recursionAlpha gB)
+    (hbeta20 : (0 : ℝ) < beta2)
+    (hrateBar0 : 0 < rateBar)
+    (hCdvle : max 1 (12 * (d : ℝ) * Real.sqrt d) ≤ Cdv)
+    (hCdv1 : (1 : ℝ) ≤ Cdv)
+    (hzetagB : (1 : ℝ) ≤ zetaG gB)
+    (hiexp0 : 0 < iexp)
+    (hcns0 : 0 ≤ cns)
+    (hct20 : 0 ≤ ct2)
+    (hCprefCap0 : 0 ≤ CprefCap)
     (hsigma0 : (0 : ℝ) ≤ 1 / 48)
     (hcEnt0 : (0 : ℝ) < 1 / 8)
     (hcF0 : (0 : ℝ) ≤ 1 + cIso)
     (hkap0 : (0 : ℝ) ≤ isotropyKap2 cIso)
+    (hLdef : L = isotropyLoadScale cIso (isotropyKap2 cIso))
     (hM₀def : M₀ = isotropyMetricFactor cIso (1 / 48))
     (hRdef : R = 4 / (1 + cIso))
+    (hMabsdef : Mabs = absorbedNormalizer 16 16 (designNormalizer R M₀))
+    (hconvdef : conv = meanSlotConversionAt d (1 + cIso) (isotropyKap2 cIso))
     (hgBdef : gB = (1 + g) / 2)
-    (hidentities :
-      EndpointParameterIdentities d Cpre eta CsubF delta0 cburn cW CBrev cC6u cC8u H cIso L M₀ R
-      Mabs conv gB Abar beta2 MscBar CvBar Ssrc0bar rateBar alpha Cdv iexp CdvZ C5 C6 c6 CentryCap
-      CE CF cF CnsC cns Ct1 CX ct2 Ct2u C7 C8 CprefCap cAbar CdelayS)
+    (hAbardef : Abar = fusionRecursionConstantIsotropySharp d Cpre eta H
+    (absorbedNormalizer 16 16 (designNormalizer R M₀))
+    (isotropyLoadScale cIso (isotropyKap2 cIso)) gB
+    (rowSplitConstant cIso 1) (isotropyKap2 cIso) 4 1
+    (slotCVsum d) (cVmConstant d conv))
+    (hbeta2def : beta2 = min (1 / 2) (contrastAlpha gB))
+    (hMscBardef : MscBar = (2 * d : ℝ) ^ (2 : ℝ)⁻¹ * ((9 / 8 : ℝ) * 4) * (2 * (4 : ℝ)) *
+      Real.sqrt 2)
+    (hCvBardef : CvBar = vsumSourceConstant d CsubF MscBar 1)
+    (hSsrc0bardef : Ssrc0bar = 1 + 6 * weakCoefficient d Cpre *
+    weakSourceGroupSummed Mabs L (contrastRho gB) CvBar (conv * CvBar)
+      0 ^ 2)
+    (hcAbardef : cAbar = ⌈Real.logb 3 (24 * Abar) / recursionAlpha gB⌉₊)
+    (hrateBardef : rateBar = linRate Abar (recursionAlpha gB) 1 1 (2 * beta2) cAbar Ssrc0bar)
+    (halphadef : alpha = rateBar / 2)
+    (hiexpdef : iexp = (1 - gB)⁻¹)
+    (hCdvZdef : CdvZ = Cdv * zetaG gB)
+    (hC5def : C5 = 3 * ((100 / 99) * Cdv * zetaG gB * Real.sqrt d))
+    (hC6def : C6 = 31104 * ((32 * CdvZ * C5) ^ iexp))
+    (hc6def : c6 = (2 + cW) * cburn + 3 * cW + 2 * iexp)
+    (hCentryCapdef : CentryCap = 2 * cC6u + 2 * c6)
+    (hCEdef : CE = 8100 * 3 ^ (3 * H) * C5 ^ 4)
+    (hCFdef : CF = max 1 (CBrev * (45 / 2) * CdvZ * C5))
+    (hcFdef : cF = 4 + 3 * cW)
+    (hCnsCdef : CnsC = (3 : ℝ) ^ (H + 1) * 624 * CE * (3 * CF ^ rateBar⁻¹) * 3)
+    (hcnsdef : cns = 4 * cW + 4 + cF / rateBar)
+    (hCt1def : Ct1 = 3 / delta0 ^ 2)
+    (hCXdef : CX = 1 +
+    (6 * weakCoefficient d Cpre *
+    ((16 * absorbedNormalizer 16 16 (designNormalizer R M₀) / (1 - contrastRho gB)) *
+    (Real.sqrt 2 * Real.sqrt (isotropyLoadScale cIso (isotropyKap2 cIso) + 1) *
+    R * 6)) ^ 2) * 65536)
+    (hct2def : ct2 = 16 * cW / (2 * beta2))
+    (hCt2udef : Ct2u = (CX / delta0 ^ 2) ^ (2 * beta2)⁻¹)
+    (hC7def : C7 = Ct1 * 3 * Ct2u)
+    (hC8def : C8 = 36 * CnsC ^ (2 : ℝ)⁻¹ * C7 ^ (4 : ℝ)⁻¹)
+    (hCprefCapdef : CprefCap = cC8u + cns / 2 + ct2 / 4)
+    (hCdelaySdef : CdelayS = CentryCap + (1 + CprefCap / (rateBar / 2)))
+        (hcIsodef : cIso = nearIdentityDefect (1 / 8) (1 / 48))
     : (∀ (cStar gBase : ℝ) (Pbase : Measure (CoeffSpace d)) (Ebase : BlockMat d) (Ψbase
     : ℝ → ℝ) (Kbase : ℝ) (Sbase : CoeffSpace d → ℝ), cStar ∈ Set.Ioc 0 cSc → gBase = (1 + g) / 2
     → MeasureTheory.IsProbabilityMeasure Pbase → HCPoly.Frozen.IsStationaryLaw Pbase →
@@ -3544,167 +3582,172 @@ private theorem corrected_endpoint_decay_of_uniform_parameters (d : ℕ) (hd : 2
     Ψbase Kbase Sbase → annealedContrast Pbase 0 - 1 ≤ cStar → blockContrast Ebase ≤ 1 + cSc → ∃
     m0 : ℕ, (3 : ℝ) ^ m0 ≤ (2 + aspectRatio Ebase * Kbase) ^ CdelayS ∧ ∀ j : ℕ, annealedContrast
     Pbase ((m0 + j : ℕ) : ℤ) - 1 ≤ (3 : ℝ) ^ (-alpha * (j : ℝ))) := by
-  have
-    ⟨hLdef, hMabsdef, hconvdef, hAbardef, hbeta2def, hMscBardef, hCvBardef, hSsrc0bardef, hcAbardef,
-     hrateBardef, hiexpdef, hCdvZdef, hC5def, hC6def, hc6def, hCentryCapdef, hCEdef, hCFdef, hcFdef,
-     hCnsCdef, hcnsdef, hCt1def, hCXdef, hct2def, hCt2udef, hC7def, hC8def, hCprefCapdef,
-     hCdelaySdef, halphadef, hcIsodef⟩ := hidentities
-  have
-    ⟨hCpre1, heta, hCsubF0, hcSc48, hdelta0_ninth, hdelta0_gs3, hdelta0pos, hcW0, hCBrev0, hcC6uP,
-     hcC8uP, hgB, hcIso0, hcIso1, hkap1, hR1, hAbar1, hgB1, hrho0, hrho1, hgBrho, halphaB, hbeta20,
-     hrateBar0, hCdvle, hCdv1, hzetagB, hiexp0, hcns0, hct20, hCprefCap0⟩ := hbounds
   classical
-  intro cStar gBase Pbase Ebase Ψbase Kbase Sbase hcStar hgBase hprob
-    hstat hunit hdag hann hblock
-  have := hprob
-  subst hgBase
-  rw [← hgBdef] at hdag
-  set base : ℝ := 2 + aspectRatio Ebase * Kbase with hbasedef
-  obtain ⟨haspect1, hKbase1, haK1, hbase3, hEsym, hEpd, hEfullpd, hskew⟩ :=
-    endpoint_reference_ellipticity_bounds d hdag
-  let Erec : BlockMat d := Response.skewBlockCongr (canonicalShear Ebase) Ebase
-  let mrec : Mat d := canonicalMetric Erec
-  obtain ⟨hdagR, hrecE', hmetE', hsharpE'⟩ := recentered_certificates hdag hEfullpd hskew
-  obtain ⟨hstat', hunit', hE'sym, hE'pd, hbS, hfin1, hpdAnn⟩ :=
-    endpoint_recentered_integrability d hcIso0 hdag hstat hunit hskew hdagR
-  obtain ⟨hannR, hsigE, hformE, hbcE', hblock', hrefE', hsharpBase, hkap1E, hkapE', hmAlpd,
-    hmetE'2, heccA, hmAlpd', heccA'⟩ :=
-    endpoint_recentered_contrast_geometry d
-      hcSc48 hdag hann hblock hskew hdagR hmetE' hEsym hEpd hEfullpd hfin1 hpdAnn
-  have hrefE'48 := hrefE'.trans hcSc48
-  have hdagN := coarseEllipticityDagger_normalizedGauge hdagR
-  obtain ⟨hΨ1, hΨn1, hD1, hw⟩ :=
-    endpoint_normalized_burn_window d hd hgB hCdvle hdag
-      haspect1
-  obtain ⟨nW, hnW2, hnWcap⟩ := exists_minimal_two_pow hKbase1
-  have hnn : 2 * normalizedGauge Ψbase 1 ≤ Kbase ^ nW := by
-    rw [hΨn1]
-    simpa using hnW2
-  have hdag' := coarseEllipticityDagger_burnSplitSource hstat' hdagN
-    (le_refl 1) hw hnn
-  have hK'cap : burnSplitThreshold d Kbase (burnSplitAnchor d 1 Kbase (burnSplitDepth d Cdv gB
-    (aspectRatio Ebase))) (burnSplitAnchor d 1 Kbase (burnSplitDepth d Cdv gB (aspectRatio
-    Ebase)) + ((2 * burnSplitDepth d Cdv gB (aspectRatio Ebase) : ℕ) : ℤ)) * Kbase * Kbase ^
-    (nW + 1) ≤ Real.rpow base cW := hcWP Kbase (aspectRatio Ebase) hKbase1 haspect1 nW hnWcap
-  set DD : ℕ := burnSplitDepth d Cdv gB (aspectRatio Ebase) with hDDdef
-  set K' : ℝ := burnSplitThreshold d Kbase
-      (burnSplitAnchor d 1 Kbase DD)
-      (burnSplitAnchor d 1 Kbase DD + ((2 * DD : ℕ) : ℤ)) *
-    Kbase * Kbase ^ (nW + 1) with hK'def
-  obtain ⟨hgK2, hthr1, hK'1, hm21, hrpowcW1, hgK'cap⟩ :=
-    endpoint_burned_growth_bounds d hcW0 hK'cap hKbase1 hbase3
-  obtain ⟨sKfd, hsKfdF, hsKfdG, hsKfdC⟩ := exists_source_scale_minimal K' (floor := (kZero d : ℤ))
-      (Int.natCast_nonneg _)
-  have hbtp :=
-    endpoint_bootstrap_smallness_bound d hcSc0 hdelta0def hcStar
-  obtain ⟨gap, hgap1, hgapcap, hkZlAl, hgrid, hfloorAt, hsubdiv⟩ := hdataP _ _ _ _ _
-    (isProbabilityMeasure_recenteredLaw Pbase hskew)
-      hstat' hunit' hdag' Cdv hCdvle sKfd hsKfdF hsKfdG _ hmAlpd'
-      cSc delta0 cStar hcSc0 hbtp hannR
-  set lAl : ℤ := sKfd + 1 + gap with hlAldef
-  have hlAl0 : (0 : ℤ) ≤ lAl := le_trans (Int.natCast_nonneg _) hkZlAl
-  have hsKfdlAl : sKfd ≤ lAl := by
-    rw [hlAldef]
-    omega
-  have hkapBase6 : kappaRef Ebase ≤ 1 + 6 * cSc := kappaRef_le_of_refContrast_le hdag
-      (by
-        change blockContrast Ebase - 1 ≤ cSc
-        linarith only [hblock])
-  obtain ⟨hCdv0, hm1nn, hmb0, hpowK'0, hfacnnE, hgapcap', hlAlcap0, hbase0, haspb, hbpos,
-    hK'capP, hbaseK', hlAlcap⟩ :=
-    endpoint_adapted_entry_scale_cost d hCBF0 hcSc0 hcburn0 hcW0 hcburnP hCdv1 hzetagB hgapcap
-      hsKfdC
-      hK'cap hkapBase6 haspect1 hKbase1 hbase3 hkap1E hkapE' hmetE'2 heccA hK'1 hlAldef
-  obtain ⟨sKw, hsKwF, hsKwG, hsKwC⟩ := exists_source_scale_minimal K' (floor := lAl) hlAl0
-  have hsKw0 := hlAl0.trans hsKwF
-  set Gacc : ℕ := DD - 1 with hGaccdef
-  obtain ⟨hGaccD, hcge⟩ := pred_depth_accounts DD Gacc
-    (canonicalGridEnlargement d (aspectRatio Ebase)) hD1 hGaccdef
-    (succ_canonicalGridEnlargement_le_burnSplitDepth hd hCdvle hgB haspect1)
-  have hqnorm : ‖roundedGrid lAl mrec‖ * Real.sqrt d ≤ (3 : ℝ) ^ Gacc := by
-    refine le_trans (norm_roundedGrid_mul_sqrt_le_canonicalGridEnlargement
-      hd hkZlAl hmAlpd' haspect1 heccA') ?_
-    exact three_pow_mono hcge
-  have hbC := three_pow_reindex hGaccD
-    (boundaryConst_le_three_pow_burnSplitDepth hd hCdv1 hgB haspect1 heccA')
-  let split : ℤ := isotropySplit K' (1 / 8 / 2) Cdv gB
-    mrec
-    (Gacc + 1) sKw
-  have hsKwsplit := le_isotropySplit (d := d) K' (1 / 8 / 2)
-    Cdv gB mrec (Gacc + 1) sKw
-  have hm2split := sourceMomentTwo_le_isotropySplit_tail (d := d) K' Cdv gB mrec (Gacc + 1) sKw
-  have hkEnt0 : (0 : ℤ) ≤ euclideanEntryThreshold K' (1 / 8 / 2) sKw :=
-    zero_le_euclideanEntryThreshold_of_nonneg K' (1 / 8 / 2) sKw hsKw0
-  have hcarr := isotropy_carriers_of_isotropySplit (d := d)
-    (P := recenteredLaw Pbase hskew)
-    (E := Erec)
-    (K := K') (l := lAl) (Cd := Cdv)
-    (nu := mrec)
-    (Gacc := Gacc) (sK := sKw) (sigma := 1 / 48) (cEnt := 1 / 8)
-    hd hgB hdag' hstat' hkZlAl hCdvle hmAlpd' hqnorm hsKwG hrefE'48
-    hsigma0 hcEnt0 (by simpa only [hcIsodef] using hcIso1) hkEnt0 hm2split
-  rw [← hcIsodef] at hcarr
-  have hlAlsplit := le_of_le_add_two hsKwF hsKwsplit
-  obtain ⟨N₀, hN₀Z, hlAlN₀⟩ := exists_nat_eq_with_lower lAl split hlAl0 hlAlsplit
-  let qrec : Mat d := roundedGrid lAl mrec
-  obtain ⟨hqpd, hfin', hpdM⟩ :=
-    endpoint_grid_mean_integrability d hskew hdagR hkZlAl hnn
-      hstat' hmAlpd' hw
-  obtain ⟨S0f, SStar0f, K0f, hS0f, hStar0f, hformf⟩ := exists_schur_families hgrid hfin' N₀
-  obtain ⟨henvC, hcompC⟩ := pair_at_nat_add split N₀ hN₀Z hcarr
-  obtain ⟨hM₀', hgK'2, hgK'0⟩ :=
-    endpoint_metric_and_floor_certificates d hcSc48 hcF0 hkap0
-      hM₀def hskew hdagR hfloorAt hlAlN₀ hrefE'
-  obtain ⟨nsBv, hnsBvLow, hnsBvCap⟩ := exists_three_pow_sandwich
-      (one_le_thirteen_mul_pow_four hgK'2)
-  obtain ⟨nsEv, hnsEvH, hnsEvKill, hnsEvCap⟩ := exists_deep_kill_generation H DD
-  let Eband : BlockMat d := Erec
-  let adapter : ℝ := CBrev * reverseAdapterFactor Cdv gB K' Eband
-    (canonicalMetric Eband) Gacc
-  let rAFv : ℝ := max 1 adapter
-  have hrAFv1 : (1 : ℝ) ≤ rAFv := le_max_left _ _
-  obtain ⟨nsFv, hnsFvLow, hnsFvCap⟩ := exists_rate_generation hrAFv1 hrateBar0
-  obtain ⟨ns, hnsH, hnsB, hnsE, hnsF, hnsSum⟩ := exists_generation_max H nsBv nsEv nsFv
-  have hgB0 : (0 : ℝ) ≤ gB := hgB.1
-  have hcapsDeep := fun (n : ℕ) (hn : ns ≤ n) =>
-    capsDeepConstant_le_one_of_kill Cdv gB
+  have hbody : ∀ (cStar gBase : ℝ) (Pbase : Measure (CoeffSpace d)) (Ebase : BlockMat d) (Ψbase
+    : ℝ → ℝ) (Kbase : ℝ) (Sbase : CoeffSpace d → ℝ), cStar ∈ Set.Ioc 0 cSc → gBase = (1 + g) / 2
+    → MeasureTheory.IsProbabilityMeasure Pbase → HCPoly.Frozen.IsStationaryLaw Pbase →
+    HCPoly.Frozen.IsUnitRangeLaw Pbase → HCPoly.Frozen.CoarseEllipticityDagger Pbase gBase Ebase
+    Ψbase Kbase Sbase → annealedContrast Pbase 0 - 1 ≤ cStar → blockContrast Ebase ≤ 1 + cSc → ∃
+    m0 : ℕ, (3 : ℝ) ^ m0 ≤ (2 + aspectRatio Ebase * Kbase) ^ CdelayS ∧ ∀ j : ℕ, annealedContrast
+    Pbase ((m0 + j : ℕ) : ℤ) - 1 ≤ (3 : ℝ) ^ (-alpha * (j : ℝ)) := by
+    intro cStar gBase Pbase Ebase Ψbase Kbase Sbase hcStar hgBase hprob
+      hstat hunit hdag hann hblock
+    have := hprob
+    subst hgBase
+    rw [← hgBdef] at hdag
+    set base : ℝ := 2 + aspectRatio Ebase * Kbase with hbasedef
+    obtain ⟨haspect1, hKbase1, haK1, hbase3, hEsym, hEpd, hEfullpd, hskew⟩ :=
+      endpoint_reference_ellipticity_bounds d hdag
+    let Erec : BlockMat d := Response.skewBlockCongr (canonicalShear Ebase) Ebase
+    let mrec : Mat d := canonicalMetric Erec
+    obtain ⟨hdagR, hrecE', hmetE', hsharpE'⟩ := recentered_certificates hdag hEfullpd hskew
+    obtain ⟨hstat', hunit', hE'sym, hE'pd, hbS, hfin1, hpdAnn⟩ :=
+      endpoint_recentered_integrability d hcIso0 hdag hstat hunit hskew hdagR
+    obtain ⟨hannR, hsigE, hformE, hbcE', hblock', hrefE', hsharpBase, hkap1E, hkapE', hmAlpd,
+      hmetE'2, heccA, hmAlpd', heccA'⟩ :=
+      endpoint_recentered_contrast_geometry d
+        hcSc48 hdag hann hblock hskew hdagR hmetE' hEsym hEpd hEfullpd hfin1 hpdAnn
+    have hrefE'48 := hrefE'.trans hcSc48
+    have hdagN := coarseEllipticityDagger_normalizedGauge hdagR
+    obtain ⟨hΨ1, hΨn1, hD1, hw⟩ :=
+      endpoint_normalized_burn_window d hd hgB hCdvle hdag
+        haspect1
+    obtain ⟨nW, hnW2, hnWcap⟩ := exists_minimal_two_pow hKbase1
+    have hnn : 2 * normalizedGauge Ψbase 1 ≤ Kbase ^ nW := by
+      rw [hΨn1]
+      simpa using hnW2
+    have hdag' := coarseEllipticityDagger_burnSplitSource hstat' hdagN
+      (le_refl 1) hw hnn
+    have hK'cap : burnSplitThreshold d Kbase (burnSplitAnchor d 1 Kbase (burnSplitDepth d Cdv gB
+      (aspectRatio Ebase))) (burnSplitAnchor d 1 Kbase (burnSplitDepth d Cdv gB (aspectRatio
+      Ebase)) + ((2 * burnSplitDepth d Cdv gB (aspectRatio Ebase) : ℕ) : ℤ)) * Kbase * Kbase ^
+      (nW + 1) ≤ Real.rpow base cW := hcWP Kbase (aspectRatio Ebase) hKbase1 haspect1 nW hnWcap
+    set DD : ℕ := burnSplitDepth d Cdv gB (aspectRatio Ebase) with hDDdef
+    set K' : ℝ := burnSplitThreshold d Kbase
+        (burnSplitAnchor d 1 Kbase DD)
+        (burnSplitAnchor d 1 Kbase DD + ((2 * DD : ℕ) : ℤ)) *
+      Kbase * Kbase ^ (nW + 1) with hK'def
+    obtain ⟨hgK2, hthr1, hK'1, hm21, hrpowcW1, hgK'cap⟩ :=
+      endpoint_burned_growth_bounds d hcW0 hK'cap hKbase1 hbase3
+    obtain ⟨sKfd, hsKfdF, hsKfdG, hsKfdC⟩ := exists_source_scale_minimal K' (floor := (kZero d : ℤ))
+        (Int.natCast_nonneg _)
+    have hbtp :=
+      endpoint_bootstrap_smallness_bound d hcSc0 hdelta0def hcStar
+    obtain ⟨gap, hgap1, hgapcap, hkZlAl, hgrid, hfloorAt, hsubdiv⟩ := hdataP _ _ _ _ _
+      (isProbabilityMeasure_recenteredLaw Pbase hskew)
+        hstat' hunit' hdag' Cdv hCdvle sKfd hsKfdF hsKfdG _ hmAlpd'
+        cSc delta0 cStar hcSc0 hbtp hannR
+    set lAl : ℤ := sKfd + 1 + gap with hlAldef
+    have hlAl0 : (0 : ℤ) ≤ lAl := le_trans (Int.natCast_nonneg _) hkZlAl
+    have hsKfdlAl : sKfd ≤ lAl := by
+      rw [hlAldef]
+      omega
+    have hkapBase6 : kappaRef Ebase ≤ 1 + 6 * cSc := kappaRef_le_of_refContrast_le hdag
+        (by
+          change blockContrast Ebase - 1 ≤ cSc
+          linarith only [hblock])
+    obtain ⟨hCdv0, hm1nn, hmb0, hpowK'0, hfacnnE, hgapcap', hlAlcap0, hbase0, haspb, hbpos,
+      hK'capP, hbaseK', hlAlcap⟩ :=
+      endpoint_adapted_entry_scale_cost d hCBF0 hcSc0 hcburn0 hcW0 hcburnP hCdv1 hzetagB hgapcap
+        hsKfdC
+        hK'cap hkapBase6 haspect1 hKbase1 hbase3 hkap1E hkapE' hmetE'2 heccA hK'1 hlAldef
+    obtain ⟨sKw, hsKwF, hsKwG, hsKwC⟩ := exists_source_scale_minimal K' (floor := lAl) hlAl0
+    have hsKw0 := hlAl0.trans hsKwF
+    set Gacc : ℕ := DD - 1 with hGaccdef
+    obtain ⟨hGaccD, hcge⟩ := pred_depth_accounts DD Gacc
+      (canonicalGridEnlargement d (aspectRatio Ebase)) hD1 hGaccdef
+      (succ_canonicalGridEnlargement_le_burnSplitDepth hd hCdvle hgB haspect1)
+    have hqnorm : ‖roundedGrid lAl mrec‖ * Real.sqrt d ≤ (3 : ℝ) ^ Gacc := by
+      refine le_trans (norm_roundedGrid_mul_sqrt_le_canonicalGridEnlargement
+        hd hkZlAl hmAlpd' haspect1 heccA') ?_
+      exact three_pow_mono hcge
+    have hbC := three_pow_reindex hGaccD
+      (boundaryConst_le_three_pow_burnSplitDepth hd hCdv1 hgB haspect1 heccA')
+    let split : ℤ := isotropySplit K' (1 / 8 / 2) Cdv gB
       mrec
-      Gacc H DD n split N₀ hCdv1 hgB1 hmAlpd' hGaccD hN₀Z hbC
-      ((Nat.le_succ H).trans (hnsH.trans hn))
-      (deepKill_mono H DD nsEv n (hnsE.trans hn) hnsEvKill)
-  obtain ⟨hlAlnsH, hlAlgen, hsKwgen, hsplitgen, hBgen⟩ := generation_index_bounds lAl sKw
-    split N₀ ns H nsBv Gacc
-      hlAlN₀ hsKwsplit hN₀Z hnsB
-  have hm2gen : ∀ n : ℕ, ns ≤ n → sourceMomentTwo K' ≤ (3 : ℝ) ^ (((N₀ : ℤ) + (n : ℤ) - ((n -
-    ns : ℕ) : ℤ)) + ((Gacc + 1 : ℕ) : ℤ) - sKw) := by
-    exact zpow_offset_mono (x := sourceMomentTwo K') (split := split)
-      (s := sKw) (G := Gacc) (N₀ := N₀) (ns := ns) hm2split hsplitgen
-  have hMcond : ∀ n : ℕ, ns ≤ n → 1 + 2 * ((2 + 1 : ℕ) : ℝ) * (1 + Real.log (growthBar K')) *
-    growthBar K' ^ IndependentSums.natTriangular (2 + 1) ≤ (3 : ℝ) ^ (((1 : ℕ) : ℝ) * ((((N₀ :
-    ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) + ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw : ℤ) : ℝ)) := by
-    intro n hn
-    exact growth_row_bound_of_generation hgK'2 hnsBvLow (hBgen n hn)
-  have hdepth : (burnSplitAnchor d 1 Kbase DD + ((2 * DD : ℕ) : ℤ)) - burnSplitAnchor d 1
-    Kbase DD = ((2 * DD : ℕ) : ℤ) := by omega
-  obtain ⟨hQenvP, hbC', henvMaxP⟩ :=
-    endpoint_burned_maximum_envelope d hd
-      (lAl := lAl) (Gacc := Gacc) (sKfd := sKfd) (gap := gap)
-      hgB hcIso0 hgBrho hCdvle hCdv1 hskew
-      hdagR hlAldef hkZlAl hGaccdef hGaccD hw hqnorm hqpd hdepth
-      haspect1 hstat' hmAlpd' heccA' hRdef
-  exact endpoint_decay_from_corrected_cadence d hd
-    (g := gB) (lAl := lAl) (Gacc := Gacc) (sKfd := sKfd) (gap := gap)
-    hfamP hCBrevP hCprefCap0 hcStar hlAldef hGaccdef hskew hdag hrecE' hsubdiv hw hnn
-    haspect1 hbase3
-    (hreference :=
-      ⟨hdagR, hsharpE', hS0f, hStar0f, hformf, hgrid, hkZlAl, hfloorAt, henvC, hcompC, hqnorm,
-       hfin', hM₀', hstat', hunit', hE'sym, hE'pd, hbS, hannR, hrefE', hkapE', hmAlpd', heccA'⟩)
-    (hrpowcW1 := hrpowcW1) (haspb := haspb) (hbpos := hbpos)
-    (hgeneration :=
-      ⟨hlAlN₀, hN₀Z, hGaccD, hsKwF, hsKwG, hsKwC, hnsH, hnsE, hnsF, hnsSum, hnsBvCap, hnsEvCap,
-       hnsEvKill, hnsFvLow, hnsFvCap, hlAlnsH, hlAlgen, hsKwgen, hsplitgen, hlAl0, hkEnt0, hgK'2,
-       hm2gen, hMcond, hK'1, hm21, hgK'cap, hlAlcap⟩)
-    (hQenvP := hQenvP) (henvMaxP := henvMaxP) (hbounds := hbounds) (hidentities := hidentities)
+      (Gacc + 1) sKw
+    have hsKwsplit := le_isotropySplit (d := d) K' (1 / 8 / 2)
+      Cdv gB mrec (Gacc + 1) sKw
+    have hm2split := sourceMomentTwo_le_isotropySplit_tail (d := d) K' Cdv gB mrec (Gacc + 1) sKw
+    have hkEnt0 : (0 : ℤ) ≤ euclideanEntryThreshold K' (1 / 8 / 2) sKw :=
+      zero_le_euclideanEntryThreshold_of_nonneg K' (1 / 8 / 2) sKw hsKw0
+    have hcarr := isotropy_carriers_of_isotropySplit (d := d)
+      (P := recenteredLaw Pbase hskew)
+      (E := Erec)
+      (K := K') (l := lAl) (Cd := Cdv)
+      (nu := mrec)
+      (Gacc := Gacc) (sK := sKw) (sigma := 1 / 48) (cEnt := 1 / 8)
+      hd hgB hdag' hstat' hkZlAl hCdvle hmAlpd' hqnorm hsKwG hrefE'48
+      hsigma0 hcEnt0 (by simpa only [hcIsodef] using hcIso1) hkEnt0 hm2split
+    rw [← hcIsodef] at hcarr
+    have hlAlsplit := le_of_le_add_two hsKwF hsKwsplit
+    obtain ⟨N₀, hN₀Z, hlAlN₀⟩ := exists_nat_eq_with_lower lAl split hlAl0 hlAlsplit
+    let qrec : Mat d := roundedGrid lAl mrec
+    obtain ⟨hqpd, hfin', hpdM⟩ :=
+      endpoint_grid_mean_integrability d hskew hdagR hkZlAl hnn
+        hstat' hmAlpd' hw
+    obtain ⟨S0f, SStar0f, K0f, hS0f, hStar0f, hformf⟩ := exists_schur_families hgrid hfin' N₀
+    obtain ⟨henvC, hcompC⟩ := pair_at_nat_add split N₀ hN₀Z hcarr
+    obtain ⟨hM₀', hgK'2, hgK'0⟩ :=
+      endpoint_metric_and_floor_certificates d hcSc48 hcF0 hkap0
+        hM₀def hskew hdagR hfloorAt hlAlN₀ hrefE'
+    obtain ⟨nsBv, hnsBvLow, hnsBvCap⟩ := exists_three_pow_sandwich
+        (one_le_thirteen_mul_pow_four hgK'2)
+    obtain ⟨nsEv, hnsEvH, hnsEvKill, hnsEvCap⟩ := exists_deep_kill_generation H DD
+    let Eband : BlockMat d := Erec
+    let adapter : ℝ := CBrev * reverseAdapterFactor Cdv gB K' Eband
+      (canonicalMetric Eband) Gacc
+    let rAFv : ℝ := max 1 adapter
+    have hrAFv1 : (1 : ℝ) ≤ rAFv := le_max_left _ _
+    obtain ⟨nsFv, hnsFvLow, hnsFvCap⟩ := exists_rate_generation hrAFv1 hrateBar0
+    obtain ⟨ns, hnsH, hnsB, hnsE, hnsF, hnsSum⟩ := exists_generation_max H nsBv nsEv nsFv
+    have hgB0 : (0 : ℝ) ≤ gB := hgB.1
+    have hcapsDeep := fun (n : ℕ) (hn : ns ≤ n) =>
+      capsDeepConstant_le_one_of_kill Cdv gB
+        mrec
+        Gacc H DD n split N₀ hCdv1 hgB1 hmAlpd' hGaccD hN₀Z hbC
+        ((Nat.le_succ H).trans (hnsH.trans hn))
+        (deepKill_mono H DD nsEv n (hnsE.trans hn) hnsEvKill)
+    obtain ⟨hlAlnsH, hlAlgen, hsKwgen, hsplitgen, hBgen⟩ := generation_index_bounds lAl sKw
+      split N₀ ns H nsBv Gacc
+        hlAlN₀ hsKwsplit hN₀Z hnsB
+    have hm2gen : ∀ n : ℕ, ns ≤ n → sourceMomentTwo K' ≤ (3 : ℝ) ^ (((N₀ : ℤ) + (n : ℤ) - ((n -
+      ns : ℕ) : ℤ)) + ((Gacc + 1 : ℕ) : ℤ) - sKw) := by
+      exact zpow_offset_mono (x := sourceMomentTwo K') (split := split)
+        (s := sKw) (G := Gacc) (N₀ := N₀) (ns := ns) hm2split hsplitgen
+    have hMcond : ∀ n : ℕ, ns ≤ n → 1 + 2 * ((2 + 1 : ℕ) : ℝ) * (1 + Real.log (growthBar K')) *
+      growthBar K' ^ IndependentSums.natTriangular (2 + 1) ≤ (3 : ℝ) ^ (((1 : ℕ) : ℝ) * ((((N₀ :
+      ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) + ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw : ℤ) : ℝ)) := by
+      intro n hn
+      exact growth_row_bound_of_generation hgK'2 hnsBvLow (hBgen n hn)
+    have hdepth : (burnSplitAnchor d 1 Kbase DD + ((2 * DD : ℕ) : ℤ)) - burnSplitAnchor d 1
+      Kbase DD = ((2 * DD : ℕ) : ℤ) := by omega
+    obtain ⟨hQenvP, hbC', henvMaxP⟩ :=
+      endpoint_burned_maximum_envelope d hd
+        (lAl := lAl) (Gacc := Gacc) (sKfd := sKfd) (gap := gap)
+        hgB hcIso0 hgBrho hCdvle hCdv1 hskew
+        hdagR hlAldef hkZlAl hGaccdef hGaccD hw hqnorm hqpd hdepth
+        haspect1 hstat' hmAlpd' heccA' hRdef
+    exact endpoint_decay_from_corrected_cadence d hd
+      (g := gB) (lAl := lAl) (Gacc := Gacc) (sKfd := sKfd) (gap := gap)
+      hfamP hCBrevP hCprefCap0 hcStar hlAldef hGaccdef hskew hdag hdagR hsharpE' hS0f hStar0f hformf
+      hrecE' hgrid hkZlAl hfloorAt henvC hcompC hsubdiv hw hnn hqnorm hfin' hM₀' haspect1 hbase3
+      hstat' hunit' hE'sym hE'pd hbS hannR hrefE' hkapE' hmAlpd' heccA' hrpowcW1 haspb hbpos hQenvP
+      henvMaxP
+      (hbounds :=
+        ⟨hCpre1, heta, hCsubF0, hcSc48, hdelta0_ninth, hdelta0_gs3, hdelta0pos, hcW0, hCBrev0,
+         hcC6uP, hcC8uP, hgB, hcIso0, hcIso1, hkap1, hR1, hAbar1, hgB1, hrho0, hrho1, hgBrho,
+         halphaB, hbeta20, hrateBar0, hCdvle, hCdv1, hzetagB, hiexp0, hcns0, hct20, hCprefCap0⟩)
+      (hidentities :=
+        ⟨hLdef, hMabsdef, hconvdef, hAbardef, hbeta2def, hMscBardef, hCvBardef, hSsrc0bardef,
+         hcAbardef, hrateBardef, hiexpdef, hCdvZdef, hC5def, hC6def, hc6def, hCentryCapdef, hCEdef,
+         hCFdef, hcFdef, hCnsCdef, hcnsdef, hCt1def, hCXdef, hct2def, hCt2udef, hC7def, hC8def,
+         hCprefCapdef, hCdelaySdef, halphadef, hcIsodef⟩)
+      (hgeneration :=
+        ⟨hlAlN₀, hN₀Z, hGaccD, hsKwF, hsKwG, hsKwC, hnsH, hnsE, hnsF, hnsSum, hnsBvCap, hnsEvCap,
+         hnsEvKill, hnsFvLow, hnsFvCap, hlAlnsH, hlAlgen, hsKwgen, hsplitgen, hlAl0, hkEnt0, hgK'2,
+         hm2gen, hMcond, hK'1, hm21, hgK'cap, hlAlcap⟩)
+  exact hbody
 
 theorem endpoint_hcore_body_corrected_core (d : ℕ) (hd : 2 ≤ d) : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1
   → ∃ cSc : ℝ, 0 < cSc ∧ ∃ alpha Cdelay : ℝ, 0 < alpha ∧ 0 ≤ Cdelay ∧ ∀ (cStar gBase : ℝ) (Pbase
@@ -3858,18 +3901,14 @@ theorem endpoint_hcore_body_corrected_core (d : ℕ) (hd : 2 ≤ d) : ∀ g : �
   have hcF0 : (0 : ℝ) ≤ 1 + cIso := by linarith only [hcIso0]
   have hkap0 : (0 : ℝ) ≤ isotropyKap2 cIso := zero_le_one.trans (one_le_isotropyKap2 hcIso0 hcIso1)
   have hbody :=
-    corrected_endpoint_decay_of_uniform_parameters d hd hCBF0 hcSc0 hdelta0def hcburn0 hfamP
-      hdataP hcburnP hcWP hCBrevP hgB0
-      (hbounds :=
-        ⟨hCpre1, heta, hCsubF0, hcSc48, hdelta0_ninth, hdelta0_gs3, hdelta0pos, hcW0, hCBrev0,
-         hcC6uP, hcC8uP, hgB, hcIso0, hcIso1, hkap1, hR1, hAbar1, hgB1, hrho0, hrho1, hgBrho,
-         halphaB, hbeta20, hrateBar0, hCdvle, hCdv1, hzetagB, hiexp0, hcns0, hct20, hCprefCap0⟩)
-      (hsigma0 := hsigma0) (hcEnt0 := hcEnt0) (hcF0 := hcF0) (hkap0 := hkap0)
-      (hM₀def := hM₀def) (hRdef := hRdef) (hgBdef := hgBdef)
-      (hidentities :=
-        ⟨hLdef, hMabsdef, hconvdef, hAbardef, hbeta2def, hMscBardef, hCvBardef, hSsrc0bardef,
-         hcAbardef, hrateBardef, hiexpdef, hCdvZdef, hC5def, hC6def, hc6def, hCentryCapdef, hCEdef,
-         hCFdef, hcFdef, hCnsCdef, hcnsdef, hCt1def, hCXdef, hct2def, hCt2udef, hC7def, hC8def,
-         hCprefCapdef, hCdelaySdef, halphadef, hcIsodef⟩)
+    corrected_endpoint_decay_of_uniform_parameters d hd hCpre1 heta hCsubF0 hCBF0
+      hcSc0 hcSc48 hdelta0def hdelta0_ninth hdelta0_gs3 hdelta0pos hcburn0 hcW0 hCBrev0 hcC6uP
+      hcC8uP hfamP hdataP hcburnP hcWP hCBrevP hgB hcIso0 hcIso1 hkap1 hR1 hAbar1 hgB0 hgB1 hrho0
+      hrho1 hgBrho halphaB hbeta20 hrateBar0 hCdvle hCdv1 hzetagB hiexp0 hcns0 hct20 hCprefCap0
+      hsigma0 hcEnt0 hcF0 hkap0 hLdef hM₀def hRdef hMabsdef hconvdef hgBdef hAbardef
+      hbeta2def hMscBardef
+      hCvBardef hSsrc0bardef hcAbardef hrateBardef halphadef hiexpdef hCdvZdef hC5def hC6def hc6def
+      hCentryCapdef hCEdef hCFdef hcFdef hCnsCdef hcnsdef hCt1def hCXdef hct2def hCt2udef hC7def
+      hC8def hCprefCapdef hCdelaySdef hcIsodef
   exact ⟨cSc, hcSc0, alpha, CdelayS, halpha0, hCdelayS0, hbody⟩
 end

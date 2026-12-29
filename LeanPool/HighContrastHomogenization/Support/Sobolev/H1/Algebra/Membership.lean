@@ -118,36 +118,6 @@ private theorem exists_pos_closedBall_subset_of_isOpen {d : ℕ} {U : Set (Vec d
   refine ⟨r / 2, by positivity, ?_⟩
   exact (Metric.closedBall_subset_ball (half_lt_self hr_pos)).trans hr_sub
 
-/-- Auxiliary step `hψ_tendsto` in the proof of `memH10_mul_of_contDiff_hasCompactSupport`. -/
-private theorem memH10_mul_of_contDiff_hasCompactSupport_hψ_tendsto
-    {d : ℕ} {U : Set (Vec d)} (hU : IsOpenBoundedConvexDomain U) (u' : H1Function U) (x0 : Vec d)
-    (r0 : ℝ) (hr0_pos : r0 > 0) (hball : Metric.closedBall x0 r0 ⊆ U) :
-    let ρ : Vec d → ℝ := unitConvexApproxKernel (d := d)
-    let ε : ℕ → ℝ := unitConvexApproxScale
-    let ψ : ℕ → Vec d → ℝ := fun n =>
-          convexApproxSmoothRepresentative U ρ u' x0 r0 (ε n)
-    IsConvexApproxKernel ρ →
-    (∀ n : ℕ, 0 < ε n) →
-    (∀ᶠ n : ℕ in Filter.atTop, ε n < 1) →
-    Filter.Tendsto
-      (fun n =>
-        MeasureTheory.eLpNorm (fun x => ψ n x - u' x) 2
-          (MeasureTheory.volume.restrict U))
-      Filter.atTop (nhds 0) := by
-  intro ρ ε ψ hρ hε_pos hε_eventually_lt_one
-  have hraw :=
-    tendsto_eLpNorm_sub_zero_unitConvexApproxSequence_of_memLpOn
-      (U := U) hU (by norm_num : (1 : ENNReal) ≤ 2) (by simp : (2 : ENNReal) ≠ ⊤)
-      u'.memL2 hball hr0_pos
-  refine hraw.congr' ?_
-  filter_upwards [hε_eventually_lt_one] with n hε1
-  apply MeasureTheory.eLpNorm_congr_ae
-  filter_upwards [MeasureTheory.ae_restrict_mem hU.isOpen.measurableSet] with x hx
-  have hEq :=
-    convexApproxSmoothRepresentative_eq_convexApproxSmoothing_of_mem
-      (u := u') hU hρ hx hball hr0_pos (hε_pos n) hε1
-  simpa [ψ, ρ, ε, unitConvexApproxSequence] using hEq.symm
-
 theorem memH10_mul_of_contDiff_hasCompactSupport {d : ℕ} {U : Set (Vec d)}
     (hU : IsOpenBoundedConvexDomain U)
     {φ u : Vec d → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
@@ -203,9 +173,19 @@ theorem memH10_mul_of_contDiff_hasCompactSupport {d : ℕ} {U : Set (Vec d)}
           (fun n =>
             MeasureTheory.eLpNorm (fun x => ψ n x - u' x) 2
               (MeasureTheory.volume.restrict U))
-          Filter.atTop (nhds 0) :=
-            memH10_mul_of_contDiff_hasCompactSupport_hψ_tendsto hU u' x0 r0 hr0_pos hball hρ hε_pos
-              hε_eventually_lt_one
+          Filter.atTop (nhds 0) := by
+      have hraw :=
+        tendsto_eLpNorm_sub_zero_unitConvexApproxSequence_of_memLpOn
+          (U := U) hU (by norm_num : (1 : ENNReal) ≤ 2) (by simp : (2 : ENNReal) ≠ ⊤)
+          u'.memL2 hball hr0_pos
+      refine hraw.congr' ?_
+      filter_upwards [hε_eventually_lt_one] with n hε1
+      apply MeasureTheory.eLpNorm_congr_ae
+      filter_upwards [MeasureTheory.ae_restrict_mem hU.isOpen.measurableSet] with x hx
+      have hEq :=
+        convexApproxSmoothRepresentative_eq_convexApproxSmoothing_of_mem
+          (u := u') hU hρ hx hball hr0_pos (hε_pos n) hε1
+      simpa [ψ, ρ, ε, unitConvexApproxSequence] using hEq.symm
     have hψ_grad_tendsto : ∀ i : Fin d,
         Filter.Tendsto
           (fun n =>
