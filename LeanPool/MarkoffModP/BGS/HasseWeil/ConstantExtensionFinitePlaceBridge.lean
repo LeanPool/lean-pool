@@ -129,6 +129,9 @@ noncomputable def exactConstantExtensionUpstairsFinitePlace
     (exactConstantExtensionNormalizationAlgEquiv C S N hExact)
     (exactConstantExtensionTensorNormalizationHeightOne C S N q)
 
+-- Find scalar actions on tensor products through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
+
 include hExact
 
 omit [Fintype C] [DecidableEq C] [DecidableEq S]
