@@ -42,7 +42,7 @@ theorem dichotomy {F : Type*} [Field F] {ρ κ : Type*} [Finite ρ] [Fintype κ]
   by_cases hc : LinearIndependent F (fun j i => A i j)
   · right
     have hrank : finrank F (span F (Set.range A.row)) = Fintype.card κ := by
-      rw [← Matrix.rank_eq_finrank_span_row, Matrix.finrank_span_range_col]
+      rw [Matrix.finrank_span_range_row, ← Matrix.finrank_span_range_col]
       exact finrank_span_eq_card hc
     obtain ⟨b, hbt, hbspan, hli⟩ := exists_linearIndependent F (Set.range A.row)
     let _ : Fintype b := ((Set.finite_range _).subset hbt).fintype
