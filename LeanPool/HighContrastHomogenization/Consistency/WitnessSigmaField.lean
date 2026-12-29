@@ -157,7 +157,7 @@ theorem locallyIntegrable_entry (a : CoeffSpace d) (i j : Fin d) :
     (continuous_id.matrix_elem i j).comp_aestronglyMeasurable a.val.aestronglyMeasurable
   rw [MeasureTheory.locallyIntegrable_iff]
   intro K hK
-  obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.2 hK.isBounded
+  obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.property hK.isBounded
   have : IsFiniteMeasure (volume.restrict K) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hK.measure_lt_top⟩
   refine (integrable_const M).mono' hmeas.restrict ?_

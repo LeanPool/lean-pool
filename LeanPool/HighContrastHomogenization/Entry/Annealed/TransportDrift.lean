@@ -633,7 +633,7 @@ private theorem transport_finite_whitney_mass {d : ℕ} (q : Mat d)
     by_contra hn
     rw [tsum_eq_zero_of_not_summable hn] at htotal; norm_num at htotal
   let U := (Finset.Icc (jStar : ℤ) cap).attach.image
-    (fun r => (⟨r.1, (Finset.mem_Icc.mp r.2).2⟩ : {r : ℤ // r ≤ cap}))
+    (fun r => (⟨r.val, (Finset.mem_Icc.mp r.property).2⟩ : {r : ℤ // r ≤ cap}))
   have hu := hs.sum_le_tsum U (fun _ _ => Finset.sum_nonneg fun _ _ => by positivity)
   rw [htotal] at hu
   have he : Function.Injective (fun r : {r // r ∈ Finset.Icc (jStar : ℤ) cap} =>
@@ -644,14 +644,14 @@ private theorem transport_finite_whitney_mass {d : ℕ} (q : Mat d)
   have hz (r) (hr : r ∈ Finset.Icc (jStar : ℤ) cap) : Z r = (hfin r (Finset.mem_Icc.mp
     hr).2).toFinset := dite_eq_left (Finset.mem_Icc.mp hr).2
   have heq : (∑ r ∈ (Finset.Icc (jStar : ℤ) cap).attach,
-      ∑ _z ∈ (hfin r.1 (Finset.mem_Icc.mp r.2).2).toFinset,
-        (volume (adaptedCell q r.1)).toReal / (volume W).toReal) =
+      ∑ _z ∈ (hfin r.val (Finset.mem_Icc.mp r.property).2).toFinset,
+        (volume (adaptedCell q r.val)).toReal / (volume W).toReal) =
       ∑ r ∈ Finset.Icc (jStar : ℤ) cap, ∑ _z ∈ Z r,
         (volume (adaptedCell q r)).toReal / (volume W).toReal := by
     calc
-      _ = ∑ r ∈ (Finset.Icc (jStar : ℤ) cap).attach, ∑ _z ∈ Z r.1,
-          (volume (adaptedCell q r.1)).toReal / (volume W).toReal :=
-        Finset.sum_congr rfl fun r _ => by rw [hz r.1 r.2]
+      _ = ∑ r ∈ (Finset.Icc (jStar : ℤ) cap).attach, ∑ _z ∈ Z r.val,
+          (volume (adaptedCell q r.val)).toReal / (volume W).toReal :=
+        Finset.sum_congr rfl fun r _ => by rw [hz r.val r.property]
       _ = _ := Finset.sum_attach (Finset.Icc (jStar : ℤ) cap) (fun r : ℤ =>
         ∑ _z ∈ Z r, (volume (adaptedCell q r)).toReal / (volume W).toReal)
   exact heq ▸ hu
@@ -687,9 +687,9 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
       let F := adaptedMean P q oldEnd
       let H := adaptedMean P qPlus newEnd
       let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-      let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume
+      let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume
         W).toReal) •
-        toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a)
+        toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a)
       let G := fun a => normalizedBlock (ofFullBlockMat (∑' p, f p a)) H
       let MG := ofFullBlockMat (Matrix.of fun α β => ∫ a, blockMatEntry (G a) α β ∂P)
       BlockMatLoewnerLE (blockScale (1 - δ) F) H → BlockMatLoewnerLE H (blockScale (1 + δ) F) →
@@ -754,8 +754,8 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
       (adaptedCellCenter qPlus j w) ⟨w, rfl⟩
   refine ⟨hfin, ?_⟩
   intro Z V
-  let v := fun p : I => (volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume W).toReal
-  let Ifine := {p : I // p.1.1 < (jStar : ℤ)}
+  let v := fun p : I => (volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume W).toReal
+  let Ifine := {p : I // p.val.1 < (jStar : ℤ)}
   let M := fun a => ofFullBlockMat (∑' p : Ifine, f p.1 a)
   let T := fun a => normalizedBlock (M a) H
   have hv0 (p : I) : 0 ≤ v p := by dsimp only [v]; positivity
@@ -800,7 +800,7 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
     have hMpsd : (toFullBlockMat (M a)).PosSemidef := by
       rw [toFullBlockMat_ofFullBlockMat]
       exact transport_positive_matrix_series _ ha.1 fun p =>
-        (posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
+        (posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
           (blockPosDef_coarseBlock_adapted q hq _ _ a)).posSemidef.smul (hv0 p.1)
     have hb : Ct * Cw * aspectRatio E * Real.sqrt (‖m‖ * ‖m⁻¹‖) *
         Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖) * X a * decay ≤ (Ct * Cw) * B * decay * X a := by

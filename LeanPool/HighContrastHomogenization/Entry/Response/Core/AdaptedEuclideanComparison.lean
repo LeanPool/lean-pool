@@ -324,7 +324,8 @@ theorem maximal_mass {d : ℕ} [NeZero d]
     (q q' : Mat d) (hq : IsUnit q) (hq' : IsUnit q') (n cap : ℤ) (y : Vec d) :
     let W := adaptedCellTranslate q' n y
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    let w := fun i : I => (volume (adaptedCellAtCenter q i.1.1 i.1.2)).toReal / (volume W).toReal
+    let w := fun i : I =>
+      (volume (adaptedCellAtCenter q i.val.1 i.val.2)).toReal / (volume W).toReal
     Summable w ∧ (∑' i, w i) = 1 := by
   intro W I w
   let s := {p : ℤ × (Fin d → ℤ) | IsMaximalAdaptedCellIn W q cap p.1 p.2}
@@ -516,7 +517,7 @@ theorem partition_comparison {d : ℕ} [NeZero d]
   classical
   let W := adaptedCellTranslate q' n y
   let s := {p : ℤ × (Fin d → ℤ) | IsMaximalAdaptedCellIn W q cap p.1 p.2}
-  let w (i : s) := (volume (adaptedCellAtCenter q i.1.1 i.1.2)).toReal / (volume W).toReal
+  let w (i : s) := (volume (adaptedCellAtCenter q i.val.1 i.val.2)).toReal / (volume W).toReal
   have hsub : ∀ i ∈ s, adaptedCellAtCenter q i.1 i.2 ⊆ W := fun _ hi => hi.1.2
   have hdis := pairwiseDisjoint_maximalAdaptedCellPairs W q hq cap
   have hnull := volume_diff_iUnion_maximalAdaptedCells_of_isOpen hq
@@ -526,22 +527,22 @@ theorem partition_comparison {d : ℕ} [NeZero d]
   have hw0 (i) : 0 ≤ w i := by dsimp [w]; positivity
   have hmass : (∑' i, w i) = 1 := (maximal_mass q q' hq hq' n cap y).2
   have hrow (r : ℤ) (hr : r < cap) :
-      (∑' i : {i : s // i.1.1 = r}, w i) ≤
+      (∑' i : {i : s // i.val.1 = r}, w i) ≤
         (6 * (d : ℝ) * K * Real.sqrt d) * (3 : ℝ) ^ ((r : ℝ) - n) := by
     have hm := Annealed.bridge_maximal_row_mass W q hq cap r
       (finite_maximalAdaptedCellCenters_of_volume_ne_top hq hWfin cap r) (volume W).toReal
     exact hm.2.trans_le (lower_row_volume hq hq' hK hInv n cap r hr y)
-  obtain ⟨hs, ht⟩ := fine_weight_bound w (fun i => i.1.1) hw0 hw cap n
+  obtain ⟨hs, ht⟩ := fine_weight_bound w (fun i => i.val.1) hw0 hw cap n
     (6 * (d : ℝ) * K * Real.sqrt d) (by positivity) hrow γ hγ
   apply Annealed.bridge_annealed_partition_bound (Set.to_countable s) P q' hq' n y
     (fun _ => q) (fun _ _ => hq) (fun i => i.1) (fun i => adaptedCellCenter q i.1 i.2)
     _ hsub hdis hnull hWint (fun i _ => hint i.1 i.2)
   intro F
-  have hb := finite_block_cap w (fun i => i.1.1)
-    (fun i => annealedBlock P (adaptedCellAtCenter q i.1.1 i.1.2)) A E
-    hw0 hw hmass.le cap (fun i => i.2.1.1) γ c _ hA hE hc
-    (fun i hi => by simpa only [hi] using hcap i.1.2)
-    (fun i hi => hlow i.1.1 hi i.1.2) hs ht F
+  have hb := finite_block_cap w (fun i => i.val.1)
+    (fun i => annealedBlock P (adaptedCellAtCenter q i.val.1 i.val.2)) A E
+    hw0 hw hmass.le cap (fun i => i.property.1.1) γ c _ hA hE hc
+    (fun i hi => by simpa only [hi] using hcap i.val.2)
+    (fun i hi => hlow i.val.1 hi i.val.2) hs ht F
   simpa only [mul_assoc] using! hb
 
 end HCPolySupport.HighContrast.Multiscale.Adapter

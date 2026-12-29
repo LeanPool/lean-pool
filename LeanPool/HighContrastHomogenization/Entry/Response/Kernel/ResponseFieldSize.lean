@@ -625,9 +625,9 @@ def selectionRegCoeffField (a : CoeffSpace d) : RegCoeffField d where
     intro i j
     rw [locallyIntegrable_iff]
     intro K hK
-    obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.2 hK.isBounded
+    obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.property hK.isBounded
     refine Measure.integrableOn_of_bounded hK.measure_lt_top.ne
-      ((continuous_id.matrix_elem i j).comp_aestronglyMeasurable a.1.aestronglyMeasurable) (M :=
+      ((continuous_id.matrix_elem i j).comp_aestronglyMeasurable a.val.aestronglyMeasurable) (M :=
         M) ?_
     filter_upwards [ae_restrict_of_ae hM, ae_restrict_mem hK.measurableSet] with x hx hxK
     simpa [Real.norm_eq_abs] using hx hxK i j

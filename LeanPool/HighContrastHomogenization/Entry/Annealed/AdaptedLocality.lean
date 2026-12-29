@@ -500,7 +500,7 @@ lands in CG's regular carrier. Its smooth local sigma algebra pulls back into
 the support-local information supplied by the coefficient space's generators. -/
 private theorem exists_measurable_regCoeffField (d : ℕ) :
     ∃ A : CoeffSpace d → RegCoeffField d,
-      (∀ a, (A a).toFun = (⇑a.1 : CoeffField d)) ∧
+      (∀ a, (A a).toFun = (⇑a.val : CoeffField d)) ∧
       ∀ U, @Measurable (CoeffSpace d) (RegCoeffField d)
         (coeffSigma d U)
         (MeasurableSpace.generateFrom
@@ -510,14 +510,14 @@ private theorem exists_measurable_regCoeffField (d : ℕ) :
       LocallyIntegrable (fun x => a.val x i j) volume := by
     rw [locallyIntegrable_iff]
     intro K hK
-    obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.2 hK.isBounded
+    obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.property hK.isBounded
     refine Measure.integrableOn_of_bounded hK.measure_lt_top.ne
       ((continuous_id.matrix_elem i j).comp_aestronglyMeasurable
-        a.1.aestronglyMeasurable) (M := M) ?_
+        a.val.aestronglyMeasurable) (M := M) ?_
     filter_upwards [ae_restrict_of_ae hM, ae_restrict_mem hK.measurableSet] with x hx hxK
     simpa [Real.norm_eq_abs] using hx hxK i j
   let A : CoeffSpace d → RegCoeffField d := fun a =>
-    ⟨⇑a.1, fun i j => ((continuous_id.matrix_elem i j).measurable.comp a.1.measurable), hloc a⟩
+    ⟨⇑a.val, fun i j => ((continuous_id.matrix_elem i j).measurable.comp a.val.measurable), hloc a⟩
   refine ⟨A, fun _ => rfl, fun U => ?_⟩
   refine @measurable_generateFrom (CoeffSpace d) (RegCoeffField d)
     (coeffSigma d U) _ A ?_
@@ -564,7 +564,7 @@ private theorem measurable_Mu_coeffSigma_open
     {d : ℕ} {U : Set (Vec d)} (hU : IsOpen U) (hUb : Bornology.IsBounded U)
     (hvol : 0 < (volume U).toReal) (P : BlockVec d) :
     @Measurable (CoeffSpace d) ℝ (coeffSigma d U) _
-      (fun a => Mu U P (⇑a.1)) := by
+      (fun a => Mu U P (⇑a.val)) := by
   classical
   let : MeasurableSpace (CoeffSpace d) := coeffSigma d U
   let : IsFiniteMeasure (volumeMeasureOn U) :=
@@ -594,7 +594,7 @@ private theorem measurable_Mu_coeffSigma_open
     ext a
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     exact hc a
-  let f : (k : ℕ) → t k → ℝ := fun _ a => Mu U P (A a.1).toFun
+  let f : (k : ℕ) → t k → ℝ := fun _ a => Mu U P (A a.val).toFun
   have hf : ∀ k, Measurable (f k) := by
     intro k
     exact measurable_Mu_on_open_slice hU hvol k (fun a : t k => A a.1)

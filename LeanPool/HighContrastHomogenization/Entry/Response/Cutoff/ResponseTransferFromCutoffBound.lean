@@ -343,7 +343,7 @@ above) or leaving them unstated inside `response_cutoff_estimate`.
 Why they cannot be discharged here from the available hypotheses.
 `Annealed.responseJ_eq_coarseBlock_adapted` (`HCPoly/Entry/Annealed/AdaptedDomainLocality.lean`)
 turns
-`ResponseJ (adaptedCellTranslate q j y) p r (a.1)` into the fixed quadratic
+`ResponseJ (adaptedCellTranslate q j y) p r (a.val)` into the fixed quadratic
 `(1/2) (-p, r). A(U; a) (-p, r) - p. r` in the coarse block, and the coarse block IS entrywise
 `P`-integrable under `raw` (`Annealed.hasIntegrableCoarseBlock_adapted`, from `raw.stat`,
 `raw.ell`, `raw.hj`).  That would settle integrability immediately -- but the cutoff estimate's
