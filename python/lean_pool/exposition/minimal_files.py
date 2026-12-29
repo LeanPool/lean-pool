@@ -20,6 +20,10 @@ from lean_pool.registry import load_document
 logger = logging.getLogger(__name__)
 
 FAILURE_CHARACTERS = 200
+# A shard compiles several files at once, and one this large can take the memory of
+# the whole runner. On December 29, 2026 the targets of ErdosNesetril had 144 MB each,
+# and no other file had more than 8 MB.
+MAXIMUM_FILE_BYTES = 32 * 1024**2
 IMPORT = "import "
 # Modules that come with the toolchain; no Lake package builds them.
 TOOLCHAIN_ROOTS = frozenset({"Init", "Lake", "Lean", "Std"})
@@ -102,6 +106,11 @@ def _assemble_project(
     failures = {}
     for target, path in files:
         if path.is_file():
+            size = path.stat().st_size
+            if size > MAXIMUM_FILE_BYTES:
+                detail = f"{size / 1e6:.0f} MB is too large to compile"
+                failures[path] = AssemblyFailure("build", detail)
+                path.unlink()
             continue
         result = _run_builder(repo_root, site_dir, project, [(target, path)])
         if result.returncode != 0:

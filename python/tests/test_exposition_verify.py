@@ -339,6 +339,23 @@ def test_a_batch_builds_what_single_runs_build(workspace: Path) -> None:
 
 
 @needs_node
+def test_a_file_too_large_to_compile_fails_without_a_shard(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """It counts as a failure at once, and no shard spends its memory on it."""
+    largest = max(Path(file.path).stat().st_size for file in _prepare().files[:2])
+    monkeypatch.setattr(minimal_files, "MAXIMUM_FILE_BYTES", largest)
+    assert "build" not in [file.stage for file in _prepare().files]
+    monkeypatch.setattr(minimal_files, "MAXIMUM_FILE_BYTES", largest - 1)
+    failed = [file for file in _prepare().files if file.stage == "build"]
+    assert failed
+    for file in failed:
+        assert not file.shard
+        assert file.message == "0 MB is too large to compile"
+        assert not Path(file.path).exists()
+
+
+@needs_node
 def test_targets_without_site_data_are_named(workspace: Path) -> None:
     """A project without data is left out of the plan by name, as before."""
     (workspace / "site/data/projects/Beta.json.gz").unlink()
