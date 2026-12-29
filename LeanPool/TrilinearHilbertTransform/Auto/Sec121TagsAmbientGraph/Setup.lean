@@ -1299,7 +1299,7 @@ theorem shortPath_budget {X B D : ℝ} (hX : 1 ≤ X) (hB : 2 ≤ B) (hD : D ≤
       calc X = X ^ 1 := (pow_one X).symm
         _ ≤ X ^ 4 := pow_le_pow_right₀ hX (by norm_num)
     nlinarith
-  have hpow : ∀ k : ℕ, Real.exp (k * (X ^ 4 * ℓ)) = Y ^ k := fun k => Real.exp_natCast_mul _ k
+  have hpow : ∀ k : ℕ, Real.exp (k * (X ^ 4 * ℓ)) = Y ^ k := fun k => Real.exp_natCast_mul k _
   have hE : Real.exp (4 * (4 * X) ^ 4 * ℓ) = Y ^ 1024 := by
     rw [← hpow]; congr 1; push_cast; ring
   have hB' : Y ^ 100000 ≤ Real.exp (100000 * X ^ 8 * ℓ) := by
