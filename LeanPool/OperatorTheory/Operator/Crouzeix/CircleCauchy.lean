@@ -13,6 +13,8 @@ public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.Sets.Compacts
 
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
 /-!
 # Operator-valued Cauchy formula on a centered circle
 
@@ -219,6 +221,7 @@ theorem normalized_circleIntegral_resolvent_eq_one_of_normOne
       I_ne_zero
   rw [inv_mul_cancel₀ hscalar, one_smul]
 
+omit [NormOneClass B] in
 private theorem continuousOn_resolvent_circle (A : B) {R : ℝ} (hR : ‖A‖ < R) :
     ContinuousOn (fun z : ℂ => resolvent A z) (Metric.sphere (0 : ℂ) R) := by
   intro z hz
@@ -227,6 +230,7 @@ private theorem continuousOn_resolvent_circle (A : B) {R : ℝ} (hR : ‖A‖ < 
   exact (spectrum.hasDerivAt_resolvent_const_left
     (mem_resolventSet_of_norm_lt (hzNorm ▸ hR))).continuousAt.continuousWithinAt
 
+omit [NormOneClass B] in
 private theorem circleIntegrable_zpow_smul_resolvent (A : B) {R : ℝ}
     (hR : ‖A‖ < R) (n : ℕ) :
     CircleIntegrable (fun z : ℂ => z ^ n • resolvent A z) 0 R := by
@@ -279,6 +283,7 @@ theorem normalized_circleIntegral_zpow_smul_resolvent_eq_pow_of_normOne
                 (circleIntegrable_zpow_smul_resolvent A hR n))]
       rw [← mul_smul_comm, ih, pow_succ']
 
+omit [NormOneClass B] in
 private theorem circleIntegrable_eval_smul_resolvent (A : B) {R : ℝ}
     (hR : ‖A‖ < R) (p : Polynomial ℂ) :
     CircleIntegrable (fun z : ℂ => Polynomial.eval z p • resolvent A z) 0 R := by
