@@ -119,32 +119,10 @@ theorem unstable_below_unique_cutoff {b : ℝ} (hb : Background b) (hs : wellSlo
   obtain ⟨kJ, ⟨hJ, hzero⟩, _⟩ := cutoff_exists_unique hb hs
   refine ⟨kJ, hJ, hzero, ?_⟩
   intro k hk
-  rw [positive_root_iff hb hk]
-  let a := 2*gamma*b
-  let l := cutoffLinear b
-  let c := 4*occupation b*b*(wellSlope b-1)
-  have ha : 0 < a := by dsimp [a, gamma]; positivity [hb.positive]
-  have hc : c < 0 := by
-    unfold c
-    exact mul_neg_of_pos_of_neg (by positivity [occupation_pos hb.belowVacuum, hb.positive])
-      (by linarith)
-  change a*kJ^2+l*kJ+c = 0 at hzero
-  have he : kJ*(a*kJ+l) = -c := by linear_combination hzero
-  have hal : 0 < a*kJ+l := by
-    apply pos_of_mul_pos_left _ hJ.le
-    rw [mul_comm, he]
-    exact neg_pos.mpr hc
-  have hpos : 0 < a*(k+kJ)+l := by nlinarith [mul_pos ha hk]
-  have hf : cutoffPolynomial b k = (k-kJ)*(a*(k+kJ)+l) := by
-    change a*k^2+l*k+c = _
-    linear_combination hzero
-  rw [hf]
-  constructor
-  · intro h
-    by_contra! hle
-    exact (mul_nonneg (sub_nonneg.mpr hle) hpos.le).not_gt h
-  · intro h
-    exact mul_neg_of_neg_of_pos (sub_neg.mpr h) hpos
+  rw [positive_root_iff hb hk, cutoff_factorization hzero]
+  have factor_pos := cutoff_factor_pos hb hs hJ hzero hk.le
+  simpa only [zero_mul, sub_neg] using
+    (mul_lt_mul_iff_left₀ (b := k - kJ) (c := 0) factor_pos)
 
 end
 end C19Jeans

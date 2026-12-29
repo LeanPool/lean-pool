@@ -26,20 +26,50 @@ def complexChi (u : Components ℝ) : ℂ := ⟨u.chiRadial, u.chiAngular⟩
 def affineWave (p : ℝ) (φ : Site → ℝ) (v : ℂ) (x : ℝ) (i : Site) : ℂ :=
   (p:ℂ) + (x:ℂ)*(v*(φ i:ℂ))
 
+@[simp] theorem affine_wave_zero (p : ℝ) (φ : Site → ℝ) (v : ℂ) :
+    affineWave p φ v 0 = fun _ => (p : ℂ) := by
+  funext i
+  simp [affineWave]
+
 theorem affine_wave_derivative (p : ℝ) (φ : Site → ℝ) (v : ℂ) (i : Site) :
     HasDerivAt (fun x => affineWave p φ v x i) (v*(φ i:ℂ)) 0 := by
   simpa [affineWave] using
     (((hasDerivAt_id (0:ℝ)).ofReal_comp).mul_const (v*(φ i:ℂ))).const_add (p:ℂ)
+
+/-- Read a matter-density derivative from a mode tangent at the rotating background. -/
+theorem matter_density_from_tangent {b : ℝ} (hb : Background b) (n : ℕ)
+    {a : ℝ → ℂ} {v : ℂ} {s : ℝ} (h₀ : a 0 = (matterAmplitude b : ℂ))
+    (ha : HasDerivAt a (v * (s : ℂ)) 0) :
+    HasDerivAt (fun x => normSq (carrier b ^ n * a x)) (2 * matterAmplitude b * v.re * s) 0 := by
+  have hn : normSq (carrier b ^ n) = 1 := by rw [map_pow, carrier_unit hb, one_pow]
+  simp_rw [normSq_mul, hn, one_mul]
+  simpa only [h₀, population_real_mode] using population_derivative ha
 
 /-- Density is measured by the native onsite Ψ population. Carrier phase does not change it. -/
 theorem matter_density_derivative {b : ℝ} (hb : Background b) (φ : Site → ℝ)
     (i : Site) (v : ℂ) (n : ℕ) :
     HasDerivAt (fun x => normSq (carrier b ^ n * affineWave (matterAmplitude b) φ v x i))
       (2*matterAmplitude b*v.re*φ i) 0 := by
-  have hn : normSq (carrier b ^ n) = 1 := by rw [map_pow, carrier_unit hb, one_pow]
-  simp_rw [normSq_mul, hn, one_mul]
-  have h := population_derivative (affine_wave_derivative (matterAmplitude b) φ v i)
-  simpa only [affineWave, ofReal_zero, zero_mul, add_zero, population_real_mode] using h
+  exact matter_density_from_tangent hb n (congrFun (affine_wave_zero _ _ _) i)
+    (affine_wave_derivative _ φ v i)
+
+/-- Differentiate the polarized forces along a mode tangent at the rotating background. -/
+theorem ripple_force_derivative {g : C19Lattice Site} {b k : ℝ} {φ : Site → ℝ}
+    (hb : Background b) (hm : SpatialMode g k φ) {a c : ℝ → Site → ℂ} {u v : ℂ}
+    (ha₀ : a 0 = fun _ => (matterAmplitude b : ℂ))
+    (hc₀ : c 0 = fun _ => (chiAmplitude b : ℂ))
+    (ha : ∀ j, HasDerivAt (fun x => a x j) (u * (φ j : ℂ)) 0)
+    (hc : ∀ j, HasDerivAt (fun x => c x j) (v * (φ j : ℂ)) 0) (i : Site) :
+    HasDerivAt (fun x => polarizedPsiForce g (a x) (c x) (fun _ => 0) i)
+      (psiRippleForce b k u v * φ i) 0 ∧
+    HasDerivAt (fun x => polarizedChiForce g (a x) (c x) (fun _ => 0) i)
+      (chiRippleForce b k u v * φ i) 0 := by
+  obtain ⟨hpsi, hchi, _⟩ := polarized_force_derivative g
+    (a := a) (b := c) (c := fun _ _ => 0) (t := 0)
+    ha hc (fun _ => hasDerivAt_const 0 (0 : ℂ)) i
+  rw [ha₀, hc₀, psi_variation_mode hb hm] at hpsi
+  rw [ha₀, hc₀, chi_variation_mode hb hm] at hchi
+  exact ⟨hpsi, hchi⟩
 
 theorem force_derivative_in_mode {g : C19Lattice Site} {b k : ℝ} {φ : Site → ℝ}
     (hb : Background b) (hm : SpatialMode g k φ) (u v : ℂ) (i : Site) :
@@ -49,21 +79,8 @@ theorem force_derivative_in_mode {g : C19Lattice Site} {b k : ℝ} {φ : Site �
       (psiRippleForce b k u v * φ i) 0 ∧
     HasDerivAt (fun x => polarizedChiForce g (a x) (c x) (fun _ => 0) i)
       (chiRippleForce b k u v * φ i) 0 := by
-  obtain ⟨ha, hc, _⟩ := polarized_force_derivative g
-    (a := affineWave (matterAmplitude b) φ u) (b := affineWave (chiAmplitude b) φ v)
-    (c := fun _ _ => 0) (t := 0)
-    (affine_wave_derivative (matterAmplitude b) φ u)
-    (affine_wave_derivative (chiAmplitude b) φ v)
-    (fun _ => hasDerivAt_const 0 (0:ℂ)) i
-  have ep : affineWave (matterAmplitude b) φ u 0 = fun _ => (matterAmplitude b : ℂ) := by
-    funext j
-    simp [affineWave]
-  have ec : affineWave (chiAmplitude b) φ v 0 = fun _ => (chiAmplitude b : ℂ) := by
-    funext j
-    simp [affineWave]
-  rw [ep, ec, psi_variation_mode hb hm] at ha
-  rw [ep, ec, chi_variation_mode hb hm] at hc
-  exact ⟨ha, hc⟩
+  exact ripple_force_derivative hb hm (affine_wave_zero _ φ u) (affine_wave_zero _ φ v)
+    (affine_wave_derivative _ φ u) (affine_wave_derivative _ φ v) i
 
 /-- Residual of the exact centered matter equation in the carrier frame. -/
 def psiResidual (g : C19Lattice Site) (b : ℝ) (a c : ℕ → Site → ℂ) (n : ℕ) (i : Site) : ℂ :=

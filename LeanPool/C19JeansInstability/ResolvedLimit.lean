@@ -185,10 +185,9 @@ theorem resolved_roots_close {ξ ε : ℝ} (hξ : ξ ≠ 0) (hε : 0 < ε) :
   filter_upwards [hl', hr', self_mem_nhdsWithin (a := (0:ℝ)) (s := Ioi 0)] with s hs₁ hs₂ hs
   change coldDeterminant s (resolvedSymbol s ξ) l < 0 at hs₁
   change 0 < coldDeterminant s (resolvedSymbol s ξ) r at hs₂
-  obtain ⟨d, hd, hz⟩ := intermediate_value_Icc hlr
-    (cold_det_continuous_time s (resolvedSymbol s ξ)).continuousOn ⟨hs₁.le, hs₂.le⟩
-  refine ⟨d, ⟨lt_of_le_of_ne hd.1 (by rintro rfl; exact hs₁.ne hz),
-    lt_of_le_of_ne hd.2 (by rintro rfl; exact hs₂.ne hz.symm)⟩, ?_⟩
+  obtain ⟨d, hd, hz⟩ := intermediate_value_Ioo hlr
+    (cold_det_continuous_time s (resolvedSymbol s ξ)).continuousOn ⟨hs₁, hs₂⟩
+  refine ⟨d, hd, ?_⟩
   rw [resolved_symbol_identity hs, cold_determinant_identity, hz, mul_zero]
 
 /-- The roots used in the weak-occupation limit stay on admissible native orbits. -/

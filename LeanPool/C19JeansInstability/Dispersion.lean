@@ -74,9 +74,8 @@ theorem long_wave_root :
     norm_num [determinant, radialMinor, phaseMinor, radialDiagonal, phaseDiagonal,
       carrierCos, carrierSinSq, centeredPhaseRateSq, restRate, occupation, calibrationWell,
       matterSpatial, chiSpatial, chiRadial, wellSlope, gamma, timeStep]
-  obtain ⟨d, hd, hz⟩ := determinant_root (by norm_num) h₀.le h₁.le
-  exact ⟨d, ⟨lt_of_le_of_ne hd.1 (by rintro rfl; exact h₀.ne hz),
-    lt_of_le_of_ne hd.2 (by rintro rfl; exact h₁.ne hz.symm)⟩, hz⟩
+  exact intermediate_value_Ioo (by norm_num)
+    (determinant_continuous 289 6).continuousOn ⟨h₀, h₁⟩
 
 theorem short_wave_root :
     ∃ d ∈ Set.Ioo (-(1 / 2) : ℝ) 0, determinant 289 12 d = 0 := by
@@ -88,9 +87,8 @@ theorem short_wave_root :
     norm_num [determinant, radialMinor, phaseMinor, radialDiagonal, phaseDiagonal,
       carrierCos, carrierSinSq, centeredPhaseRateSq, restRate, occupation, calibrationWell,
       matterSpatial, chiSpatial, chiRadial, wellSlope, gamma, timeStep]
-  obtain ⟨d, hd, hz⟩ := determinant_root (by norm_num) h₀.le h₁.le
-  exact ⟨d, ⟨lt_of_le_of_ne hd.1 (by rintro rfl; exact h₀.ne hz),
-    lt_of_le_of_ne hd.2 (by rintro rfl; exact h₁.ne hz.symm)⟩, hz⟩
+  exact intermediate_value_Ioo (by norm_num)
+    (determinant_continuous 289 12).continuousOn ⟨h₀, h₁⟩
 
 theorem seed_nonsingular {k d : ℝ} (hk : k = 6 ∨ k = 12)
     (hd : -(1 / 2 : ℝ) ≤ d) :

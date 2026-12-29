@@ -38,18 +38,45 @@ theorem determinant_static (b k : ℝ) :
   rw [determinant, radial_minor_static, phase_minor_static]
   ring
 
+private theorem cutoff_quadratic_pos {b : ℝ} (hb : Background b) : 0 < 2 * gamma * b := by
+  unfold gamma
+  positivity [hb.positive]
+
+private theorem cutoff_constant_neg {b : ℝ} (hb : Background b) (hs : wellSlope b < 1) :
+    4 * occupation b * b * (wellSlope b - 1) < 0 :=
+  mul_neg_of_pos_of_neg (by positivity [occupation_pos hb.belowVacuum, hb.positive])
+    (sub_neg.mpr hs)
+
+/-- Factoring out a root leaves the sum of the two arguments weighted by the quadratic
+coefficient, plus the linear coefficient. -/
+theorem cutoff_factorization {b k : ℝ} (hroot : cutoffPolynomial b k = 0) (s : ℝ) :
+    cutoffPolynomial b s = (s - k) * (2 * gamma * b * (s + k) + cutoffLinear b) := by
+  unfold cutoffPolynomial at hroot ⊢
+  linear_combination hroot
+
+/-- At a positive root on a subcritical background, the remaining factor is positive for
+every nonnegative argument. -/
+theorem cutoff_factor_pos {b k s : ℝ} (hb : Background b) (hs : wellSlope b < 1)
+    (hk : 0 < k) (hroot : cutoffPolynomial b k = 0) (hs₀ : 0 ≤ s) :
+    0 < 2 * gamma * b * (s + k) + cutoffLinear b := by
+  have root_factor : k * (2 * gamma * b * k + cutoffLinear b) =
+      -(4 * occupation b * b * (wellSlope b - 1)) := by
+    unfold cutoffPolynomial at hroot
+    linear_combination hroot
+  have factor_at_zero : 0 < 2 * gamma * b * k + cutoffLinear b := by
+    apply pos_of_mul_pos_left _ hk.le
+    rw [mul_comm, root_factor]
+    exact neg_pos.mpr (cutoff_constant_neg hb hs)
+  rw [mul_add, add_assoc]
+  exact add_pos_of_nonneg_of_pos (mul_nonneg (cutoff_quadratic_pos hb).le hs₀) factor_at_zero
+
 theorem cutoff_exists_unique {b : ℝ} (hb : Background b) (hs : wellSlope b < 1) :
     ∃! k : ℝ, 0 < k ∧ cutoffPolynomial b k = 0 := by
   let a := 2*gamma*b
   let l := cutoffLinear b
   let c := 4*occupation b*b*(wellSlope b-1)
-  have ha : 0 < a := by
-    dsimp [a, gamma]
-    positivity [hb.positive]
-  have hc : c < 0 := by
-    unfold c
-    exact mul_neg_of_pos_of_neg (by positivity [occupation_pos hb.belowVacuum, hb.positive])
-      (by linarith)
+  have ha : 0 < a := cutoff_quadratic_pos hb
+  have hc : c < 0 := cutoff_constant_neg hb hs
   let Δ := l^2-4*a*c
   have hdisc : l^2 < Δ := by dsimp [Δ]; nlinarith [mul_neg_of_pos_of_neg ha hc]
   have hsqrt : |l| < Real.sqrt Δ := by
@@ -79,39 +106,15 @@ theorem cutoff_exists_unique {b : ℝ} (hb : Background b) (hs : wellSlope b < 1
     exact (mul_eq_zero.mp hh'').resolve_left (by positivity)
   refine ⟨k, ⟨hk, hf⟩, ?_⟩
   intro j ⟨hj, hfj⟩
-  change a*j^2 + l*j + c = 0 at hfj
-  change a*k^2 + l*k + c = 0 at hf
-  have hfactor : (j-k)*(a*(j+k)+l) = 0 := by linear_combination hfj-hf
-  have hal : 0 < a*k + l := by
-    have he : k*(a*k+l) = -c := by linear_combination hf
-    apply pos_of_mul_pos_left _ hk.le
-    rw [mul_comm, he]
-    exact neg_pos.mpr hc
-  have hpos : 0 < a*(j+k)+l := by nlinarith [mul_pos ha hj]
-  exact sub_eq_zero.mp ((mul_eq_zero.mp hfactor).resolve_right hpos.ne')
+  have factor_pos := cutoff_factor_pos hb hs hk hf hj.le
+  rw [cutoff_factorization hf, mul_eq_zero_iff_right factor_pos.ne'] at hfj
+  exact sub_eq_zero.mp hfj
 
 theorem cutoff_sign {b k : ℝ} (hb : Background b) (hs : wellSlope b < 1)
     (hk : 0 < k) (hroot : cutoffPolynomial b k = 0) {s : ℝ} (hs₀ : 0 < s) :
     0 < cutoffPolynomial b s ↔ k < s := by
-  let a := 2*gamma*b
-  let l := cutoffLinear b
-  let c := 4*occupation b*b*(wellSlope b-1)
-  have ha : 0 < a := by dsimp [a, gamma]; positivity [hb.positive]
-  have hc : c < 0 := by
-    unfold c
-    exact mul_neg_of_pos_of_neg (by positivity [occupation_pos hb.belowVacuum, hb.positive])
-      (by linarith)
-  change a*k^2+l*k+c = 0 at hroot
-  have he : k*(a*k+l) = -c := by linear_combination hroot
-  have hal : 0 < a*k+l := by
-    apply pos_of_mul_pos_left _ hk.le
-    rw [mul_comm, he]
-    exact neg_pos.mpr hc
-  have hpos : 0 < a*(s+k)+l := by nlinarith [mul_pos ha hs₀]
-  have hf : cutoffPolynomial b s = (s-k)*(a*(s+k)+l) := by
-    change a*s^2+l*s+c = _
-    linear_combination hroot
-  rw [hf, mul_pos_iff_of_pos_right hpos, sub_pos]
+  rw [cutoff_factorization hroot,
+    mul_pos_iff_of_pos_right (cutoff_factor_pos hb hs hk hroot hs₀.le), sub_pos]
 
 /-- Resolve the real positive distance below the vacuum without a fractional power. -/
 def coldScale : ℝ := Real.sqrt (3 /(19:ℝ)^8)
