@@ -7,6 +7,7 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.WeightedClockIdentifiability.ForestObservations29
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-! Embed the prescribed five-edge settings into an arbitrary exterior edge
 type. All unselected edge increments are exactly zero. -/

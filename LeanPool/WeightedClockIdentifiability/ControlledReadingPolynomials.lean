@@ -213,7 +213,7 @@ abbrev NonflatGuardIndex := Sum (Fin 6) {p : Fin 6 × Fin 6 // p.1 < p.2}
 def cellGuardExpression (src dst : E → Fin (n + 1)) (cell : Fin 6 → E) :
     NonflatGuardIndex → RationalExpression (E × Bool)
   | Sum.inl i => singletonDifferenceExpression src dst (cell i)
-  | Sum.inr p => pairDifferenceExpression src dst (cell p.1.1) (cell p.1.2)
+  | Sum.inr p => pairDifferenceExpression src dst (cell p.val.1) (cell p.val.2)
 
 theorem pairDifference_comm (src dst : E → Fin (n + 1)) (e g : E) :
     pairDifferenceExpression src dst e g = pairDifferenceExpression src dst g e := by
@@ -230,7 +230,7 @@ theorem cellGuard_valid (src dst : E → Fin (n + 1)) (f r : E → ℝ)
     (cellGuardExpression src dst cell i).ValidAt (rateAssignment f r) := by
   cases i with
   | inl i => exact singletonDifference_valid src dst f r hf hr hsupport (cell i)
-  | inr p => exact pairDifference_valid src dst f r hf hr hsupport (cell p.1.1) (cell p.1.2)
+  | inr p => exact pairDifference_valid src dst f r hf hr hsupport (cell p.val.1) (cell p.val.2)
 
 /-- Every positive point in the explicit finite guard locus gives actual raw
 nonflatness for every positive dilution. The support is the known global graph. -/
@@ -359,7 +359,7 @@ theorem k4_seed_guard_witnesses : ∀ i : NonflatGuardIndex,
       K4ObservationBridge.reference_rates_positive.2 K4ObservationBridge.k4_sensor_support id i,?_⟩
   cases i with
   | inl e => exact k4_seed_singletonDifference_nonzero e
-  | inr p => exact k4_seed_pairDifference_nonzero p.1.1 p.1.2 (ne_of_lt p.2)
+  | inr p => exact k4_seed_pairDifference_nonzero p.val.1 p.val.2 (ne_of_lt p.property)
 
 theorem k4_nonflat_factor_polynomial_nonzero (i : NonflatGuardIndex) :
     cellNonflatFactor K4ObservationBridge.src K4ObservationBridge.dst id i ≠ 0 :=

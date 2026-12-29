@@ -153,9 +153,9 @@ theorem normalized_guard_spec (i : NonflatGuardIndex) :
     rw [normalized_singletonDifference_eq_prime]
     exact k4_seed_singletonDifference_nonzero e
   | inr p =>
-    change (pairDifferenceExpression src dst p.1.1 p.1.2).evaluate _ ≠ 0
-    rw [normalized_pairDifference_eq_prime _ _ (ne_of_lt p.2)]
-    exact k4_seed_pairDifference_nonzero _ _ (ne_of_lt p.2)
+    change (pairDifferenceExpression src dst p.val.1 p.val.2).evaluate _ ≠ 0
+    rw [normalized_pairDifference_eq_prime _ _ (ne_of_lt p.property)]
+    exact k4_seed_pairDifference_nonzero _ _ (ne_of_lt p.property)
 
 theorem normalized_guard_witnesses : ∀ i : NonflatGuardIndex,
     ∃ x : Edge × Bool → ℝ,

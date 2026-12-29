@@ -8,6 +8,7 @@ module
 
 public import LeanPool.WeightedClockIdentifiability.PartialGreen
 public import Mathlib.Topology.Instances.Matrix
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-! Optional positive determinant strengthening of the same killed/Green
 bridge. The straight line to identity remains nonsingular, so its determinant

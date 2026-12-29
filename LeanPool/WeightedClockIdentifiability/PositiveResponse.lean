@@ -44,16 +44,8 @@ variable {n : ℕ}
 def rootEquiv : (Unit ⊕ Fin n) ≃ Fin (n + 1) where
   toFun := Sum.elim (fun _ => 0) Fin.succ
   invFun := Fin.cases (Sum.inl ()) Sum.inr
-  left_inv := by
-    intro i
-    cases i with
-    | inl i => cases i; rfl
-    | inr i => simp
-  right_inv := by
-    intro i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · rfl
-    · simp
+  left_inv := fun i => Sum.rec (fun () => rfl) Fin.cases_succ i
+  right_inv := Fin.cases rfl (fun _ => rfl)
 
 /-- The root-to-hidden injection terms of the generator. -/
 def injections (L : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) : Fin n → ℝ :=

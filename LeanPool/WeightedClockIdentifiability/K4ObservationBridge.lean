@@ -206,7 +206,12 @@ def sourceRatio (s : Fin 43) : ℝ :=
 
 /-- The index of a singleton at multiplier 2 or 3, selected by the bit. -/
 def singletonSetting (e : Edge) (b : Bool) : Fin 43 :=
-  ⟨1 + 2 * e.val + (if b then 1 else 0), by cases b <;> simp <;> omega⟩
+  ⟨1 + 2 * e.val + (if b then 1 else 0),
+    Nat.lt_of_le_of_lt
+      (Nat.add_le_add (Nat.add_le_add_left (Nat.mul_le_mul_left 2 (Nat.le_of_lt_succ e.isLt)) 1)
+        (if h : b = true then (ite_eq_left h).trans_le (Nat.le_refl 1)
+          else (ite_eq_right h).trans_le (Nat.zero_le 1)))
+      (Nat.lt_succ_of_le (Nat.le_add_right 12 30))⟩
 
 /-- The setting index for a pair and multiplier, with diagonal entries mapped to 0. -/
 def pairSetting (e f : Edge) (b : Bool) : Fin 43 :=
@@ -407,11 +412,15 @@ theorem positive_seed_observations_transfer_unique
 
 /-- The actual twelve pinned physical rates, embedded from ℚ into ℝ. -/
 def referenceForward (e : Edge) : ℝ :=
-  (K4Witness.rates ⟨2 * e.val, by have := e.isLt; omega⟩ : ℝ)
+  (K4Witness.rates ⟨2 * e.val,
+    Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 2 (Nat.le_of_lt_succ e.isLt))
+      (Nat.lt_succ_of_le (Nat.le_succ 10))⟩ : ℝ)
 
 /-- The reference reverse rate on each edge, cast from the pinned prime table. -/
 def referenceReverse (e : Edge) : ℝ :=
-  (K4Witness.rates ⟨2 * e.val + 1, by have := e.isLt; omega⟩ : ℝ)
+  (K4Witness.rates ⟨2 * e.val + 1,
+    Nat.lt_succ_of_le
+      (Nat.add_le_add_right (Nat.mul_le_mul_left 2 (Nat.le_of_lt_succ e.isLt)) 1)⟩ : ℝ)
 
 theorem reference_rates_positive :
     (∀ e, 0 < referenceForward e) ∧ (∀ e, 0 < referenceReverse e) := by

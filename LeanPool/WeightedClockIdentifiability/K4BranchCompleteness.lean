@@ -42,7 +42,8 @@ abbrev EdgeMatrix := Matrix Edge Edge ℝ
 abbrev Header := Matrix Star Star ℝ
 
 /-- View a star edge as one of the six cell edges. -/
-def star (i : Star) : Edge := ⟨i.val, by omega⟩
+def star (i : Star) : Edge :=
+  ⟨i.val, Nat.lt_trans i.isLt (Nat.lt_succ_of_lt (Nat.lt_succ_of_lt (Nat.lt_succ_self 3)))⟩
 /-- The first star coordinate of a chord in the displayed incidence orientation. -/
 def left : Chord → Star := ![0, 0, 1]
 /-- The second star coordinate of a chord in the displayed incidence orientation. -/

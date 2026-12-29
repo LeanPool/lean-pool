@@ -55,11 +55,11 @@ structure Readings31 where
   level2 : Support31 → ℝ
 
 /-- The support containing just the specified cell. -/
-def singletonSupport (e : Fin 5) : Support31 := ⟨{e}, Or.inl (by simp)⟩
+def singletonSupport (e : Fin 5) : Support31 := ⟨{e}, Or.inl (Finset.card_singleton e)⟩
 
 /-- The support containing the specified distinct pair of cells. -/
 def pairSupport (e f : Fin 5) (hef : e ≠ f) : Support31 :=
-  ⟨{e,f}, Or.inr (by simp [hef])⟩
+  ⟨{e,f}, Or.inr (Finset.card_pair hef)⟩
 
 /-- Unused equal-index pair fields are zero; every distinct pair reads the same
 unordered support, so no additional observations are hidden in this table. -/

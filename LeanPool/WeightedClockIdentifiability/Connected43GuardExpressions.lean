@@ -271,7 +271,7 @@ theorem cellGuard_valid_connected (src dst : E → Fin (n + 1))
   cases i with
   | inl i => exact (singletonDifference_spec_connected src dst f r hf hr hc (cell i) 1).1
   | inr p => exact (pairDifference_spec_connected src dst f r hf hr hc
-      (cell p.1.1) (cell p.1.2) 1).1
+      (cell p.val.1) (cell p.val.2) 1).1
 
 /-- The indices of the nonvanishing guards for the reference chart. -/
 abbrev GuardIndex := Sum CanonicalGuardExpressions.GuardIndex
