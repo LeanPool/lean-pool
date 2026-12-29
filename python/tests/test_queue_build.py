@@ -120,7 +120,7 @@ def test_main_finds_the_queue_run_of_every_merge_since_its_last_run(
     tmp_path, monkeypatch, merges
 ):
     """A replaced run's merges are not lost, and one without a green run is left out."""
-    start, first, _, last = merges
+    start, first, readme, last = merges
     asked = []
 
     def successful(repository, commit):
@@ -131,14 +131,14 @@ def test_main_finds_the_queue_run_of_every_merge_since_its_last_run(
     assert queue_build.merged_runs(tmp_path, "owner/repo", start, last) == [
         {"run": 17, "head": last, "base": f"{last}^1"}
     ]
-    assert asked == [first, last]
+    assert asked == [first, readme, last]
 
 
 @pytest.mark.parametrize("broken,status", [([], 0), ([11], 0), ([11, 17], 1)])
 def test_main_restores_what_it_can_in_merge_order(monkeypatch, merges, broken, status):
     """One unusable archive does not cost the others; with none, main falls back."""
-    start, first, _, last = merges
-    runs = {first: 11, last: 17}
+    start, first, readme, last = merges
+    runs = {first: 11, readme: 13, last: 17}
     monkeypatch.setattr(
         ci_validation_artifacts, "successful_queue_run", lambda _, head: runs.get(head)
     )
@@ -153,31 +153,55 @@ def test_main_restores_what_it_can_in_merge_order(monkeypatch, merges, broken, s
 
     monkeypatch.setattr(queue_build.rebase_fastpath, "restore", restore)
     monkeypatch.setattr(
-        "sys.argv", ["queue_build", "--merged", "--base", start, "--head", last]
+        "sys.argv", ["queue_build", "--event", "push", "--base", start, "--head", last]
     )
     assert queue_build.main() == status
-    assert restored == [(run, head) for head, run in runs.items() if run not in broken]
+    assert restored == [
+        (run, head) for head, run in runs.items() if run not in [13, *broken]
+    ]
 
 
-def test_main_takes_each_projects_results_from_the_run_that_changed_it(
-    tmp_path, monkeypatch, merges
-):
-    """A run also carries older results of other projects, which must not win."""
-    start, first, _, last = merges
-    runs = {first: 11, last: 17}
-    receipts = {
-        11: {"lint:LeanPool.A": "new-A", "lint:LeanPool.B": "old-B"},
-        17: {"lint:LeanPool.A": "old-A", "lint:LeanPool.B": "new-B"},
+def test_main_takes_over_the_results_of_every_merge(tmp_path, monkeypatch, merges):
+    """Each project's come from the run that changed it, and none is left behind.
+
+    The middle merge changed no project but a checker, so its run checked them all.
+    """
+    start, first, readme, last = merges
+    runs = {first: 11, readme: 13, last: 17}
+
+    def passed(name, checker="current"):
+        return {"checker": checker, "from": name}
+
+    passes, pairs = "passes.json", "challenges/passes.json"
+    files = {
+        11: {passes: {"lint:LeanPool.A": passed("A"), "lint:LeanPool.B": passed("-")}},
+        13: {
+            passes: {"lint:LeanPool.A": passed("-"), "lint:LeanPool.C": passed("C")},
+            pairs: {"challenge:C": passed("C")},
+        },
+        17: {
+            passes: {"lint:LeanPool.A": passed("-"), "lint:LeanPool.B": passed("B")},
+            pairs: {"challenge:B": passed("B")},
+        },
     }
+    saved = tmp_path / ".lake/validation-cache/v1"
+    saved.mkdir(parents=True)
+    before = {"lint:LeanPool.A": passed("-"), "lint:LeanPool.C": passed("-", "older")}
+    (saved / passes).write_text(json.dumps({"version": 1, "receipts": before}))
     monkeypatch.setattr(
-        ci_validation_artifacts, "successful_queue_run", lambda _, head: runs.get(head)
+        ci_validation_artifacts, "successful_queue_run", lambda _, head: runs[head]
     )
     monkeypatch.setattr(
-        ci_validation_artifacts, "download_receipts", lambda _, run: receipts[run]
+        ci_validation_artifacts, "download_receipt_files", lambda _, run: files[run]
     )
     monkeypatch.setattr(queue_build, "checker_digest", lambda *_: "current")
-    arguments = ["--merged", "--receipts", "--base", start, "--head", last]
+    arguments = ["--event", "push", "--receipts", "--base", start, "--head", last]
     monkeypatch.setattr("sys.argv", ["queue_build", *arguments])
     assert queue_build.main() == 0
-    saved = json.loads((tmp_path / ".lake/validation-cache/v1/passes.json").read_text())
-    assert saved["receipts"] == {"lint:LeanPool.A": "new-A", "lint:LeanPool.B": "new-B"}
+    receipts = [
+        json.loads((saved / name).read_text())["receipts"] for name in (passes, pairs)
+    ]
+    assert receipts == [
+        {f"lint:LeanPool.{name}": passed(name) for name in "ABC"},
+        {f"challenge:{name}": passed(name) for name in "BC"},
+    ]

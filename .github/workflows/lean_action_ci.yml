@@ -173,7 +173,9 @@ jobs:
       - name: Identify the checkers
         id: checkers
         env:
+          GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
           revision=$(PYTHONPATH=python python3 -m lean_pool.validation_cache checkers)
@@ -183,6 +185,11 @@ jobs:
           receipts_base="$BASE_SHA"
           if [ -n "$BASE_SHA" ]; then
             receipts_base=$(git merge-base origin/main HEAD || echo "$BASE_SHA")
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            # A newer push replaces a waiting run, so this run may be the first
+            # for several merges. It picks up the results of all of them.
+            receipts_base=$(PYTHONPATH=python python3 -m lean_pool.main_status last-passed) \
+              || receipts_base="$BEFORE_SHA"
           fi
           echo "receipts_base=$receipts_base" >> "$GITHUB_OUTPUT"
 
@@ -206,16 +213,17 @@ jobs:
           PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
           --event "$BUILD_EVENT" --head "$BUILD_HEAD"
 
-      - name: Reuse successful queued PR validation
-        if: github.event_name == 'merge_group'
+      - name: Reuse successful queued validation
+        if: github.event_name == 'merge_group' || github.event_name == 'push'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ steps.checkers.outputs.receipts_base }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
+          --event "$BUILD_EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
 
       # A cold build cache is when whole-pool sharding pays off most.
       - name: Check for a warm build cache
@@ -497,7 +505,7 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
-      - name: Reuse successful queued PR validation
+      - name: Reuse successful queued validation
         if: github.event_name == 'merge_group'
         continue-on-error: true
         env:
@@ -683,16 +691,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-          BEFORE_SHA: ${{ github.event.before }}
+          BASE_SHA: ${{ needs.plan.outputs.receipts_base }}
         run: |
-          # The pushes since main's last finished run may have had none of their own.
-          since=$(PYTHONPATH=python python3 -m lean_pool.main_status last-passed) || since="$BEFORE_SHA"
           if PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build \
-            --repository "$REPOSITORY" --base "$since" --head "$GITHUB_SHA" --merged; then
+            --repository "$REPOSITORY" --event push --base "$BASE_SHA" --head "$GITHUB_SHA"; then
             echo 'Restored the builds of the merged queue groups.'
-          elif git cat-file -e "$since" 2>/dev/null; then
+          elif git cat-file -e "$BASE_SHA" 2>/dev/null; then
             PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath restore-main \
-              --repository "$REPOSITORY" --head "$since" --base "$GITHUB_SHA"
+              --repository "$REPOSITORY" --head "$BASE_SHA" --base "$GITHUB_SHA"
           fi
 
       - name: Reuse compiled files from this PR's successful runs
@@ -820,27 +826,17 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
-      - name: Reuse successful queued PR validation
-        if: github.event_name == 'merge_group'
+      - name: Reuse successful queued validation
+        if: github.event_name == 'merge_group' || github.event_name == 'push'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ needs.plan.outputs.receipts_base }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
-
-      - name: Reuse the validation of merged queue groups
-        if: github.event_name == 'push'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BEFORE_SHA: ${{ github.event.before }}
-        run: |
-          since=$(PYTHONPATH=python python3 -m lean_pool.main_status last-passed) || since="$BEFORE_SHA"
-          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build \
-            --base "$since" --head "$GITHUB_SHA" --merged --receipts
+          --event "$BUILD_EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
 
       - name: Lint
         run: |
@@ -1440,16 +1436,17 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
-      - name: Reuse successful queued PR validation
-        if: github.event_name == 'merge_group'
+      - name: Reuse successful queued validation
+        if: github.event_name == 'merge_group' || github.event_name == 'push'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ needs.plan.outputs.receipts_base }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
+          --event "$BUILD_EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
 
       - name: Download shard validation passes
         continue-on-error: true

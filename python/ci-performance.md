@@ -238,8 +238,9 @@ would have qualified. The others need imports that cost over 2400 CPU seconds.
 
 Merges now arrive faster than main can check them, and a new push replaces main's
 waiting run. A run of main therefore picks up the compiled projects and the results
-of every queue group since main's last success (`queue_build --merged`), not only
-those of the newest.
+of every queue group since main's last success (`queue_build --event push`), not only
+those of the newest. Without that, one merge right behind a checker change would
+make main check the whole pool again.
 
 ### Work beside the restore
 

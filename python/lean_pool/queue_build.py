@@ -88,36 +88,47 @@ def merged_runs(root: Path, repository: str, base: str, head: str) -> list[dict]
     )
     result = []
     for commit in commits.splitlines():
-        parent = f"{commit}^1"
-        if not rebase_fastpath._projects(root, parent, commit):
-            continue
         run = ci_validation_artifacts.successful_queue_run(repository, commit)
         if run is not None:
-            result.append({"run": run, "head": commit, "base": parent})
+            result.append({"run": run, "head": commit, "base": f"{commit}^1"})
     return result
 
 
-def reuse(root: Path, repository: str, candidate: dict, *, merged: bool) -> None:
-    """Install one run's compiled project files.
+def reuse_build(
+    root: Path, repository: str, candidate: dict, projects: list[str], *, merged: bool
+) -> bool:
+    """Install the compiled files of a run's projects, if it changed any.
 
     A later merge can have edited a project again. Only the modules that are still
     the same are then taken over.
     """
-    rebase_fastpath.restore(
-        root,
-        repository,
-        candidate["run"],
-        candidate["head"],
-        changed_sources=merged,
+    if projects:
+        rebase_fastpath.restore(
+            root,
+            repository,
+            candidate["run"],
+            candidate["head"],
+            changed_sources=merged,
+        )
+    return bool(projects)
+
+
+def reuse_receipts(
+    root: Path, repository: str, candidate: dict, projects: list[str]
+) -> bool:
+    """Take over a run's check results, those of its own projects first of all."""
+    files = ci_validation_artifacts.download_receipt_files(repository, candidate["run"])
+    if files is None:
+        return False
+    merge_queued_receipts(root, files[ci_validation_artifacts.PASSES], projects)
+    # A pair's key names its fingerprint, so results of two runs cannot clash.
+    pairs = ci_validation_artifacts.PAIR_PASSES
+    ci_validation_artifacts.merge_recovered(
+        root / ci_validation_artifacts.DIRECTORY / pairs,
+        files.get(pairs, {}),
+        prefer=False,
     )
-
-
-def reuse_receipts(root: Path, repository: str, candidate: dict) -> None:
-    """Take over one run's lint and quality results for the projects it changed."""
-    incoming = ci_validation_artifacts.download_receipts(repository, candidate["run"])
-    if incoming is not None:
-        projects = rebase_fastpath._projects(root, candidate["base"], candidate["head"])
-        merge_queued_receipts(root, incoming, projects)
+    return True
 
 
 def main() -> int:
@@ -128,33 +139,41 @@ def main() -> int:
     parser.add_argument("--head", required=True)
     parser.add_argument("--receipts", action="store_true")
     parser.add_argument(
-        "--merged",
-        action="store_true",
-        help="On main: read the queue's runs of the commits since --base.",
+        "--event",
+        choices=("merge_group", "push"),
+        default="merge_group",
+        help="A push to main reads the queue's own runs, of the commits since --base.",
     )
     args = parser.parse_args()
     root = Path.cwd()
     logging.basicConfig(level=logging.INFO)
-    find = merged_runs if args.merged else candidate_runs
+    merged = args.event == "push"
+    find = merged_runs if merged else candidate_runs
     try:
         candidates = find(root, args.repository, args.base, args.head)
     except ci_pr_build.RECOVERY_ERRORS:
         LOGGER.exception("Queue recovery unavailable; ordinary checks remain")
-        return 1 if args.merged else 0
+        return 1 if merged else 0
     reused = 0
     for candidate in candidates:
         try:
+            projects = rebase_fastpath._projects(
+                root, candidate["base"], candidate["head"]
+            )
             if args.receipts:
-                reuse_receipts(root, args.repository, candidate)
+                found = reuse_receipts(root, args.repository, candidate, projects)
             else:
-                reuse(root, args.repository, candidate, merged=args.merged)
-            reused += 1
-            LOGGER.info("Recovered queued PR outputs from run %s", candidate["run"])
+                found = reuse_build(
+                    root, args.repository, candidate, projects, merged=merged
+                )
+            reused += found
+            if found:
+                LOGGER.info("Recovered queued PR outputs from run %s", candidate["run"])
         except ci_pr_build.RECOVERY_ERRORS:
             LOGGER.exception(
                 "Candidate unavailable; normal compilation and validation remain"
             )
-    return 0 if reused or not args.merged else 1
+    return 0 if reused or not merged else 1
 
 
 if __name__ == "__main__":
