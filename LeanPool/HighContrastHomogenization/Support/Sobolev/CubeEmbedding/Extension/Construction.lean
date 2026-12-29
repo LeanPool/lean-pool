@@ -132,14 +132,14 @@ def foldExtension {m : ℕ} (lo hi : Vec (m + 1)) (hlt : ∀ k, lo k < hi k)
     exact heq.fderiv_eq
   -- `L²` membership of the candidate extension and its gradient
   have hEu_mem : MemLp (fun x => g (Fold lo hi x)) 2 (volume.restrict (Box3 lo hi)) := by
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
     rw [eLpNorm_foldComp hg_meas lo hi hlt, ← eLpNorm_congr_ae hg_ae]
     exact ENNReal.mul_lt_top hCd_lt u.memL2.eLpNorm_lt_top
   have hEu_grad_mem : ∀ i, MemLp
       (fun x => gi i (Fold lo hi x) * foldSign (lo i) (hi i) (x i)) 2
       (volume.restrict (Box3 lo hi)) := by
     intro i
-    refine lt_of_le_of_lt
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 <| lt_of_le_of_lt
       (b := eLpNorm (fun x => gi i (Fold lo hi x)) 2 (volume.restrict (Box3 lo hi)))
       (eLpNorm_mono_ae (((hgi_meas i).comp hFold_meas).mul
         (measurable_foldSign_comp lo hi i)).aestronglyMeasurable
@@ -150,7 +150,7 @@ def foldExtension {m : ℕ} (lo hi : Vec (m + 1)) (hlt : ∀ k, lo k < hi k)
   -- `L²` membership of the approximants and their gradients
   have hEn_mem : ∀ n, MemLp (fun x => wn n (Fold lo hi x)) 2 (volume.restrict (Box3 lo hi)) := by
     intro n
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
     rw [eLpNorm_foldComp (hw_meas n) lo hi hlt]
     exact ENNReal.mul_lt_top hCd_lt (hw_memLp n).eLpNorm_lt_top
   have hDEn_mem : ∀ n, GradMemL2On (Box3 lo hi)

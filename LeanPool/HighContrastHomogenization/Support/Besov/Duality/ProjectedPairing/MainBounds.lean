@@ -21,6 +21,13 @@ namespace HCPolySupport
 
 open MeasureTheory.Measure
 open scoped BigOperators ENNReal
+
+private theorem add_mul_mul_le_mul_add_mul {K M S C : ℝ} (hK : 1 ≤ K) (hM : 0 ≤ M)
+    (hC : 0 ≤ C) : (M + K * S) * C ≤ (K * (M + S)) * C := by
+  refine mul_le_mul_of_nonneg_right ?_ hC
+  rw [mul_add]
+  exact add_le_add (le_mul_of_one_le_left hM hK) le_rfl
+
 theorem abs_cubeBesovPairing_projection_le_max_mul_cubeBesovPartialNorm_cubeBesovCircPartialNorm
     {d : ℕ} (Q : TriadicCube d) (s : ℝ) (p q : ℝ≥0∞) (f g : Vec d → ℝ) (N : ℕ)
     (hgInt : MeasureTheory.IntegrableOn g (cubeSet Q) MeasureTheory.volume)
@@ -205,16 +212,8 @@ theorem abs_cubeBesovPairing_projection_le_max_mul_cubeBesovPartialNorm_cubeBeso
             Finset.sum (Finset.range (N + 1)) (fun j => |T j|) := habs
     _ ≤ M * C + K * S * C := add_le_add hmean_le hsum_le
     _ = (M + K * S) * C := by ring
-    _ ≤ (K * (M + S)) * C := by
-          refine mul_le_mul_of_nonneg_right ?_ hC_nonneg
-          calc
-            M + K * S ≤ K * M + K * S := by
-              exact add_le_add
-                (by
-                  simpa [one_mul] using
-                    (mul_le_mul_of_nonneg_right hK_ge_one hM_nonneg))
-                le_rfl
-            _ = K * (M + S) := by ring
+    _ ≤ (K * (M + S)) * C :=
+          add_mul_mul_le_mul_add_mul hK_ge_one hM_nonneg hC_nonneg
     _ = K * cubeBesovPartialNorm Q s p q N f * C := by
           unfold M S cubeBesovPartialNorm
           ring
@@ -389,16 +388,8 @@ theorem
             Finset.sum (Finset.range (N + 1)) (fun j => |T j|) := habs
     _ ≤ M * C + K * S * C := add_le_add hmean_le hsum_le
     _ = (M + K * S) * C := by ring
-    _ ≤ (K * (M + S)) * C := by
-          refine mul_le_mul_of_nonneg_right ?_ hC_nonneg
-          calc
-            M + K * S ≤ K * M + K * S := by
-              exact add_le_add
-                (by
-                  simpa [one_mul] using
-                    (mul_le_mul_of_nonneg_right hK_ge_one hM_nonneg))
-                le_rfl
-            _ = K * (M + S) := by ring
+    _ ≤ (K * (M + S)) * C :=
+          add_mul_mul_le_mul_add_mul hK_ge_one hM_nonneg hC_nonneg
     _ = K * cubeBesovPartialNormTop Q s p N f * C := by
           unfold M S cubeBesovPartialNormTop
           ring
@@ -570,16 +561,8 @@ theorem
             Finset.sum (Finset.range (N + 1)) (fun j => |T j|) := habs
     _ ≤ M * C + K * S * C := add_le_add hmean_le hsum_le
     _ = (M + K * S) * C := by ring
-    _ ≤ (K * (M + S)) * C := by
-          refine mul_le_mul_of_nonneg_right ?_ hC_nonneg
-          calc
-            M + K * S ≤ K * M + K * S := by
-              exact add_le_add
-                (by
-                  simpa [one_mul] using
-                    (mul_le_mul_of_nonneg_right hK_ge_one hM_nonneg))
-                le_rfl
-            _ = K * (M + S) := by ring
+    _ ≤ (K * (M + S)) * C :=
+          add_mul_mul_le_mul_add_mul hK_ge_one hM_nonneg hC_nonneg
     _ = K * cubeBesovPartialNorm Q s p 1 N f * C := by
           unfold M S cubeBesovPartialNorm
           ring

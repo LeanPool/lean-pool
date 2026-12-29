@@ -147,14 +147,14 @@ def foldExtensionFiniteP {m : ℕ} (lo hi : Vec (m + 1)) (hlt : ∀ k, lo k < hi
     exact heq.fderiv_eq
   have hEu_mem : MemLp (fun x => g (Fold lo hi x)) p.exponent
       (volume.restrict (Box3 lo hi)) := by
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne').2 ?_
     rw [eLpNorm_foldComp_finiteLp p hg_meas lo hi hlt, ← eLpNorm_congr_ae hg_ae]
     exact ENNReal.mul_lt_top hCd_lt u.memLp.eLpNorm_lt_top
   have hEu_grad_mem : ∀ i, MemLp
       (fun x => gi i (Fold lo hi x) * foldSign (lo i) (hi i) (x i)) p.exponent
       (volume.restrict (Box3 lo hi)) := by
     intro i
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne').2 ?_
     refine lt_of_le_of_lt
       (eLpNorm_foldComp_mul_foldSign_le_finiteLp p (hgi_meas i) lo hi hlt i) ?_
     rw [← eLpNorm_congr_ae (hgi_ae i)]
@@ -162,7 +162,7 @@ def foldExtensionFiniteP {m : ℕ} (lo hi : Vec (m + 1)) (hlt : ∀ k, lo k < hi
   have hEn_mem : ∀ n, MemLp (fun x => wn n (Fold lo hi x)) p.exponent
       (volume.restrict (Box3 lo hi)) := by
     intro n
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne').2 ?_
     rw [eLpNorm_foldComp_finiteLp p (hw_meas n) lo hi hlt]
     have hmem : MemLp (wn n) p.exponent (volume.restrict (Box lo hi)) :=
       ((hw_cont n).memLp_of_hasCompactSupport (hw_cptsupp n)).restrict _
@@ -174,7 +174,7 @@ def foldExtensionFiniteP {m : ℕ} (lo hi : Vec (m + 1)) (hlt : ∀ k, lo k < hi
     have hcont : Continuous (fun y => fderiv ℝ (wn n) y (basisVec i)) :=
       (((hw_smooth n).of_le (by exact_mod_cast le_top) : ContDiff ℝ 1 (wn n)).continuous_fderiv
         (by simp)).clm_apply continuous_const
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne').2 ?_
     refine lt_of_le_of_lt
       (eLpNorm_foldComp_mul_foldSign_le_finiteLp p hcont.measurable lo hi hlt i) ?_
     have hmem : MemLp (fun y => fderiv ℝ (wn n) y (basisVec i)) p.exponent

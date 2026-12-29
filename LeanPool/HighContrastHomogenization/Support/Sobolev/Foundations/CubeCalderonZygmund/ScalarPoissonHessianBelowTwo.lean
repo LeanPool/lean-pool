@@ -547,7 +547,7 @@ private theorem exists_reflected_source_row_setup
           · simp [hji]
         rw [hs]
         exact PiLp.norm_single (2 : ℝ≥0∞) (fun _ : Fin d ↦ ℝ) i (FR x)
-    rw [memLp_iff, hnorm]
+    rw [memLp_iff_eLpNorm_of_isFiniteMeasure, hnorm]
     exact hFRq.eLpNorm_lt_top
   have hbnorm : eLpNorm (hilbertifyVecField b) q.exponent
       (normalizedCubeMeasure (originCube d (m + 1))) =
@@ -1297,12 +1297,10 @@ private theorem scalar_single_hilbert_memLp_and_norm
   have hmeas : AEStronglyMeasurable (fun x ↦ HilbertVec.ofVec (Pi.single i (f x))) μ := by
     change AEStronglyMeasurable (L ∘ f) μ
     exact L.continuous.comp_aestronglyMeasurable hf.aestronglyMeasurable
-  have henorm : eLpNorm (fun x ↦ HilbertVec.ofVec (Pi.single i (f x))) p μ =
-      eLpNorm f p μ := by
-    apply eLpNorm_congr_norm_ae hmeas hf.aestronglyMeasurable
-    apply ae_of_all; intro x
-    exact PiLp.norm_single (2 : ℝ≥0∞) (fun _ : Fin d ↦ ℝ) i (f x)
-  exact ⟨by rw [memLp_iff, henorm]; exact hf.eLpNorm_lt_top, henorm⟩
+  have hnorm : ∀ᵐ x ∂μ, ‖HilbertVec.ofVec (Pi.single i (f x))‖ = ‖f x‖ :=
+    ae_of_all _ fun x ↦ PiLp.norm_single (2 : ℝ≥0∞) (fun _ : Fin d ↦ ℝ) i (f x)
+  exact ⟨hf.congr_norm hmeas (hnorm.mono fun _ hx ↦ hx.symm),
+    eLpNorm_congr_norm_ae hmeas hf.aestronglyMeasurable hnorm⟩
 
 private theorem localized_Hterm_raw_bound
     {d : ℕ} (Q : TriadicCube d) (q : FiniteLpExponent) (i : Fin d)
@@ -2472,7 +2470,7 @@ private theorem row_eLpNorm_of_raw_term_bounds
     rw [← ENNReal.ofReal_toReal q.lt_top.ne]
     apply INTERNAL.eLpNorm_le_of_truncated_cross_bound hqreal hRtwo.aestronglyMeasurable
     exact source_hessian_row_htrunc_of_raw_term_bounds q Hsrc i hKtop hterms
-  refine ⟨lt_of_le_of_lt hbound hKtop.lt_top, ?_⟩
+  refine ⟨memLp_iff_eLpNorm_of_isFiniteMeasure.mpr (hbound.trans_lt hKtop.lt_top), ?_⟩
   simpa only [R] using hbound
 
 private theorem source_hessian_row_raw_term_package

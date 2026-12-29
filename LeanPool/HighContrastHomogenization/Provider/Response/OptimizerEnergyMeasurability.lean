@@ -117,7 +117,7 @@ theorem measurable_coeffSpace_of_slicewise {U : Book.Ch02.Domain d}
                 ⟨i', j', φ, hcont, hcpt, hsupp, tt, htt, rfl⟩
             exact hentry.comp
               ((Source.Coarse.measurable_coarseToRegular_smoothLocal (U : Set (Vec d))
-                hUopen.measurableSet).comp measurable_subtype_coe)
+                hUopen.measurableSet).comp measurable_subtypeVal)
           exact hslice k (cover (some k)) inferInstance
             (fun x => Source.Coarse.coarseToRegular (x : Source.Coarse.Carrier d))
             (fun x => x.2) hEntry

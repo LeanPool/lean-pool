@@ -155,7 +155,7 @@ theorem continuous_blockEnergyAverage_affineField
   have hf : Continuous f := by
     apply (quadraticEnergy_continuous
       (energyBilinOfOperator system.toMuOperatorRealization.operator)).comp
-    simpa [f] using! (continuous_const.add continuous_subtype_val)
+    simpa [f] using! (continuous_const.add continuous_subtypeVal)
   convert hf using 1
   funext Y
   exact (R.quadraticEnergy_const_add_eq_blockEnergyAverage_affineField system P Y).symm

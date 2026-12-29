@@ -176,8 +176,7 @@ theorem memLp_of_truncatedMoment_bound
     (hA : A ≠ ∞)
     (htrunc : ∀ n : ℕ, ∫⁻ x, truncatedMoment q n F x ∂μ ≤ A) :
     MemLp F (ENNReal.ofReal q) μ := by
-  rw [memLp_iff]
-  apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+  apply (memLp_iff_lintegral_rpow_eNorm_lt_top
     (ENNReal.ofReal_pos.mpr hq |>.ne') ENNReal.ofReal_ne_top hF).mpr
   rw [ENNReal.toReal_ofReal hq.le]
   have hmoment := lintegral_enorm_rpow_le_of_truncatedMoment hF htrunc
@@ -731,7 +730,7 @@ private theorem centeredCubeH10ScalarDivergence_cz_of_one_lt_of_lt_two
       exact hvbound
     have hVq : MemLp (hilbertifyVecField v.toH1Function.grad)
         q.conjugate.exponent μ := by
-      apply lt_of_le_of_lt hVbound
+      refine memLp_iff_eLpNorm_of_isFiniteMeasure.mpr <| hVbound.trans_lt ?_
       apply ENNReal.mul_lt_top
       · exact (ENNReal.mul_ne_top hCtop.ne
           (ENNReal.inv_ne_top.mpr (ne_of_gt (ENNReal.ofReal_pos.mpr hsigma0)))).lt_top

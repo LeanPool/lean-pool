@@ -483,7 +483,7 @@ theorem exists_transport_lattice_row_moment (d : ℕ) (hd : 2 ≤ d)
     exact mul_le_mul_of_nonneg_left hcoef (by positivity)
   have hp := pow_le_pow_left₀ (hR.lqSchattenNorm_eq_eLpNorm_toReal hQ1).2.1 hn (bigQ d γ)
   rw [transport_lq_moment hQ R hR, mul_pow, mul_pow,
-    transport_lq_moment hQ (normalizedFluctuationSelf P q r) hV, ← Real.exp_nat_mul] at hp
+    transport_lq_moment hQ (normalizedFluctuationSelf P q r) hV, ← Real.exp_natCast_mul] at hp
   exact hp
 /-- The old-history half of the bulk family retains one common envelope
 under the joint maximum. Its exact coefficient is recorded before absorption. -/

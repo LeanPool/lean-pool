@@ -139,8 +139,7 @@ theorem volume_matImage (L : Mat d) (U : Set (Vec d)) :
   have hvol := MeasureTheory.Measure.addHaar_image_linearMap
     (μ := (volume : Measure (Vec d))) (Matrix.mulVecLin L) U
   have hdet : LinearMap.det (Matrix.mulVecLin L) = L.det := by
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' L
+    exact Matrix.det_mulVecLin L
   simpa only [matImage, hdet] using! hvol
 
 /-- The real-valued volume obeys the same determinant scaling. -/
@@ -167,10 +166,10 @@ theorem map_restrict_volume_matVecMul {L : Mat d} (hL : IsUnit L.det)
     · intro hx
       exact ⟨x, hx, rfl⟩
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi (M := L) hL.ne_zero
-  have hfun : (matVecMul L : Vec d → Vec d) = Matrix.toLin' L := by
+  have hfun : (matVecMul L : Vec d → Vec d) = Matrix.mulVecLin L := by
     funext x
-    change Matrix.mulVec L x = Matrix.toLin' L x
-    exact (Matrix.toLin'_apply L x).symm
+    change Matrix.mulVec L x = Matrix.mulVecLin L x
+    exact (Matrix.mulVecLin_apply L x).symm
   have hmap' : Measure.map (matVecMul L) volume =
       ENNReal.ofReal (|L.det|⁻¹) • volume := by
     rw [hfun]
@@ -194,8 +193,7 @@ theorem setIntegral_matImage {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
     LinearMap.toContinuousLinearMap (Matrix.mulVecLin L)
   have hTdet : T.det = L.det := by
     dsimp [T]
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' L
+    exact Matrix.det_mulVecLin L
   have hderiv : ∀ x ∈ U,
       HasFDerivWithinAt (matVecMul L) T U x := by
     intro x _hx

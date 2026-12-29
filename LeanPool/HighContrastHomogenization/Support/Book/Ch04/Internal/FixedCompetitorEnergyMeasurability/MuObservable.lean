@@ -387,7 +387,7 @@ theorem measurable_Mu_comp_countable_quantitativeSlice_cover
   have hfm : ∀ k : ℕ, Measurable (f k) := by
     intro k
     have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.1) U := by
-      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtype_coe
+      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtypeVal
     have hSlice_sub :
         ∀ ω : t k, QuantitativeEllipticSlice U k ((fun ω : t k => A ω.1) ω) := by
       intro ω
@@ -466,7 +466,7 @@ theorem aemeasurable_Mu_comp_countable_quantitativeSlice_cover
     | some k =>
         have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.1) U := by
           simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp, cover] using!
-            hA.comp measurable_subtype_coe
+            hA.comp measurable_subtypeVal
         have hSlice_sub :
             ∀ ω : cover (some k),
               QuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.1) ω) := by

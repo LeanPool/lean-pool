@@ -437,7 +437,7 @@ theorem exists_dense_smoothProbeSequence_of_dense_smoothProbeSet
   have : Nonempty S := hS_nonempty.to_subtype
   rcases TopologicalSpace.exists_dense_seq S with ⟨v, hv⟩
   refine ⟨fun n => (v n : H), ?_, ?_⟩
-  · exact hDenseS.denseRange_val.comp hv continuous_subtype_val
+  · exact hDenseS.denseRange_val.comp hv continuous_subtypeVal
   · intro n
     simpa [S, H] using (v n).2
 

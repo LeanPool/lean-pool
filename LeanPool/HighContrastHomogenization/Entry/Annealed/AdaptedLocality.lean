@@ -609,7 +609,7 @@ private theorem measurable_Mu_coeffSigma_open
     intro k
     exact measurable_Mu_on_open_slice hU hvol k (fun a : t k => A a.1)
       (fun a => a.2) (fun i j _ hφ hcpt hsupp =>
-        (hEntry i j ⟨hφ, hcpt, hsupp⟩).comp measurable_subtype_coe) P
+        (hEntry i j ⟨hφ, hcpt, hsupp⟩).comp measurable_subtypeVal) P
   have hagree : ∀ (i j : ℕ) (a : CoeffSpace d) (hi : a ∈ t i) (hj : a ∈ t j),
       f i ⟨a, hi⟩ = f j ⟨a, hj⟩ := fun _ _ _ _ _ => rfl
   have hm := measurable_liftCover t ht f hf hagree hcover

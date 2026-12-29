@@ -169,7 +169,7 @@ theorem measurable_Mu_carrier_local {U : Set (Vec d)} (hUopen : IsOpen U)
               ⟨i', j', φ, hcont, hcpt, hsupp, t, ht, rfl⟩
           exact hentry.comp
             ((Source.Coarse.measurable_coarseToRegular_smoothLocal U
-              hUopen.measurableSet).comp measurable_subtype_coe)
+              hUopen.measurableSet).comp measurable_subtypeVal)
         exact measurable_Mu_of_measurable_entryTest hUopen hUfin hvol
           (A := fun x : cover (some k) =>
             Source.Coarse.coarseToRegular (x : Source.Coarse.Carrier d))

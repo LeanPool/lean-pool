@@ -478,7 +478,7 @@ theorem measurable_Mu_comp_countable_aeeQuantitativeSlice_canonical_cubeSet_cove
     intro k
     have hA_sub : IsPointwiseLocalSigmaMeasurableOn
         (fun ω : t k => A ω.1) (cubeSet Q) := by
-      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtype_coe
+      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtypeVal
     have hSlice_sub :
         ∀ ω : t k,
           AEEQuantitativeEllipticSlice (cubeSet Q) k
@@ -537,7 +537,7 @@ theorem aemeasurable_Mu_comp_countable_aeeQuantitativeSlice_canonical_cubeSet_co
         have hA_sub : IsPointwiseLocalSigmaMeasurableOn
             (fun ω : cover (some k) => A ω.1) (cubeSet Q) := by
           simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp, cover] using!
-            hA.comp measurable_subtype_coe
+            hA.comp measurable_subtypeVal
         have hSlice_sub :
             ∀ ω : cover (some k),
               AEEQuantitativeEllipticSlice (cubeSet Q) k
@@ -745,7 +745,7 @@ theorem measurable_Mu_comp_countable_aeeQuantitativeSlice_cover
   have hfm : ∀ k : ℕ, Measurable (f k) := by
     intro k
     have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.1) U := by
-      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtype_coe
+      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtypeVal
     have hSlice_sub :
         ∀ ω : t k,
           AEEQuantitativeEllipticSlice U k ((fun ω : t k => A ω.1) ω) := by
@@ -820,7 +820,7 @@ theorem aemeasurable_Mu_comp_countable_aeeQuantitativeSlice_cover
     | some k =>
         have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.1) U := by
           simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp, cover] using!
-            hA.comp measurable_subtype_coe
+            hA.comp measurable_subtypeVal
         have hSlice_sub :
             ∀ ω : cover (some k),
               AEEQuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.1) ω) := by

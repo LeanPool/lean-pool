@@ -127,7 +127,7 @@ theorem exists_isRestrictionLocalRandomVariable_ae_eq_Mu_cubeSet
               have hφ_support' : Function.support φ ⊆ cubeSet Q :=
                 (Function.support_subset_iff.2 fun x hx => subset_tsupport φ hx).trans hφ_support
               exact (measurable_entryTestR_localSigmaR i' j' hφ_probe hφ_support').comp
-                measurable_subtype_coe
+                measurable_subtypeVal
             simpa [f] using
               measurable_Mu_comp_aeeSlice_of_measurable_entryTest Q
                 (A := fun x : cover (some k) => (x : RegCoeffField d))
