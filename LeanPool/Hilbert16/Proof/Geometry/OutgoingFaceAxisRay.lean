@@ -140,7 +140,8 @@ theorem outgoingFaceAxisRay {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ}
           (fun _ hw ↦ ⟨hp, hw⟩)
       exact ((hi.contDiffAt ((J.isOpen_image_of_subset_source hopen hsrc).mem_nhds
         ⟨0, hz, rfl⟩)).differentiableAt (by simp)).hasFDerivAt
-    obtain ⟨hML, hLM⟩ := inverse_derivatives (hsrc hz) hdH hdHi
+    obtain ⟨hML, hLM⟩ : (∀ z, M (L z) = z) ∧ ∀ z, L (M z) = z :=
+      inverse_derivatives (hsrc hz) hdH hdHi
     have hLin : Function.Injective L := fun x y h ↦ by
       simpa only [hML] using congrArg M h
     have hAc : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (A p) 0 := (hA.contDiffAt

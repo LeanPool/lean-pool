@@ -50,8 +50,8 @@ namespace Hilbert16.Melnikov
 open Hilbert16Target (Plane fieldValue)
 open HostSourceFamily
 
-private theorem hasDerivAt_along_line {I : Type*} [Fintype I] {g : (I → ℝ) → ℝ}
-    (hg : DifferentiableAt ℝ g 0) (w : I → ℝ) :
+private theorem hasDerivAt_along_line {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {g : E → ℝ} (hg : DifferentiableAt ℝ g 0) (w : E) :
     HasDerivAt (fun u : ℝ ↦ g (u • w)) (fderiv ℝ g 0 w) 0 := by
   have hf : HasFDerivAt g (fderiv ℝ g 0) ((0 : ℝ) • w) := by
     simpa only [zero_smul] using hg.hasFDerivAt
