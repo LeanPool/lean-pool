@@ -202,3 +202,63 @@ def test_only_references_the_builder_ignores_are_left_out() -> None:
     # The comparison sees references that matter.
     assert len(cones[ids["body"]]["ids"]) == 3
     assert len(cones[ids["proof"]]["ids"]) == 1
+
+
+# Prints how many declarations the minimal file of the last one contains, and it.
+BUILD = """
+const { build } = require(process.argv[1]);
+const { project, source } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const result = build(project, [Buffer.from(source)], project.decls.length - 1);
+console.log(JSON.stringify([result.declarationCount, result.text]));
+"""
+
+
+def positioned(source: str, commands: list[tuple[str, dict]]) -> list[dict]:
+    """Give each command the place in ``source`` of the text it stands for."""
+    entries, end = [], 0
+    for text, entry in commands:
+        start = source.index(text, end)
+        end = start + len(text)
+        binder = {"b": [[start + 9, end, ["Point", "Demo.Line", "Line"]]]}
+        entries.append(
+            {"s": start, "e": end} | entry | (binder if entry.get("k") == "var" else {})
+        )
+    return entries
+
+
+@needs_node
+def test_binder_pulls_in_what_an_open_namespace_names() -> None:
+    """A short name counts in each namespace entered so far, and in no other."""
+    lines = [
+        ("namespace Demo", {"t": "c", "k": "ns", "ns": "Demo", "q": "Demo"}),
+        ("def Point := Nat", {"t": "d", "d": [0]}),
+        ("def Line := Nat", {"t": "d", "d": [1]}),
+        ("def Other.Point := Nat", {"t": "d", "d": [2]}),
+        ("variable (p : Point × Demo.Line)", {"t": "c", "k": "var"}),
+        ("theorem goal : True := trivial", {"t": "d", "d": [3]}),
+        ("end Demo", {"t": "c", "k": "end", "ns": "Demo"}),
+    ]
+    source = "\n".join(text for text, _ in lines) + "\n"
+    names = ["Demo.Point", "Demo.Line", "Demo.Other.Point", "Demo.goal"]
+    commands = positioned(source, lines)
+    module = {"imports": ["Mathlib"], "uses": [], "commands": commands}
+    project = {
+        "project": "Demo",
+        "modules": ["LeanPool.Demo"],
+        "moduleData": [module],
+        "decls": [
+            {"name": name, "kind": kind, "module": 0, "deps": []}
+            for name, kind in zip(names, ["def"] * 3 + ["theorem"], strict=True)
+        ],
+    }
+    result = subprocess.run(
+        ["node", "-e", BUILD, str(SCRIPT.with_name("minimal.js"))],
+        input=json.dumps({"project": project, "source": source}),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    count, text = json.loads(result.stdout)
+    assert count == 3
+    assert "def Point" in text and "def Line" in text
+    assert "Other.Point" not in text
