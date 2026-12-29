@@ -1031,7 +1031,7 @@ private theorem circumcenterRadVUnique_p2 (S : Set V3) (hne : S.Nonempty)
     fun q' c' hqm hc => congrArg EuclideanGeometry.Sphere.center
       (hcsuniq ⟨q', c'⟩ ⟨hrange.symm ▸ hqm, by
         rintro _ ⟨z, rfl⟩
-        exact (dist_comm (z : V3) q').trans (hc z z.2)⟩)
+        exact (dist_comm (z : V3) q').trans (hc z z.property)⟩)
   have hccp : circumcenter S = cs.center := by
     obtain ⟨hcpred1, c₀, hc₀⟩ := Classical.epsilon_spec
       (p := fun v : V3 => v ∈ (affineSpan ℝ S : Set V3) ∧ ∃ c : ℝ, ∀ z ∈ S, c = dist v z)

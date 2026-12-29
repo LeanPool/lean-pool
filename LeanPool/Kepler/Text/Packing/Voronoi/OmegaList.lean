@@ -922,7 +922,8 @@ theorem AFFINE_HULL_INTERS_BIS (p : V3) (s : Set V3) :
     by
     ext x; rw [Set.mem_sInter, SetLike.mem_coe, AffineSubspace.mem_sInf_iff]
     refine ⟨fun hx K' hK' => ?_, fun hx T ⟨u, hu, hT⟩ => hT ▸ hKf ⟨u, hu⟩ ▸ hx _ ⟨⟨u, hu⟩, rfl⟩⟩
-    obtain ⟨u, rfl⟩ := Set.mem_range.1 hK'; rw [← SetLike.mem_coe, hKf u]; exact hx _ ⟨u.1, u.2,
+    obtain ⟨u, rfl⟩ := Set.mem_range.1 hK'; rw [← SetLike.mem_coe, hKf u]; exact hx _ ⟨u.val,
+        u.property,
       rfl⟩
   rw [hcarrier, AffineSubspace.affineSpan_coe]
 

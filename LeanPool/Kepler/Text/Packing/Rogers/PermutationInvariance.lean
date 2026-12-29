@@ -524,8 +524,9 @@ theorem XYOFCGX_4_0 (V S : Set V3) (hV : Packing V) (hSV : S ⊆ V)
 private theorem not_affdep_translate (s : Set V3) (a : V3) (h2 : ¬ affineDependent s) :
     ¬ affineDependent ((fun x : V3 => a + x) '' s) := by
   let hidx : ↥s ≃ ↥((fun x : V3 => a + x) '' s) :=
-    { toFun := fun x => ⟨a + x, ⟨x, x.2, rfl⟩⟩
-      invFun := fun y => ⟨(y : V3) - a, by obtain ⟨z, hz, heq⟩ := y.2; simpa [← heq] using hz⟩
+    { toFun := fun x => ⟨a + x, ⟨x, x.property, rfl⟩⟩
+      invFun := fun y => ⟨(y : V3) - a, by obtain ⟨z, hz,
+                                             heq⟩ := y.property; simpa [← heq] using hz⟩
       left_inv := fun _ => Subtype.ext (by simp)
       right_inv := fun _ => Subtype.ext (by simp) }
   rw [affineDependent, not_not] at h2 ⊢
@@ -689,13 +690,13 @@ private theorem p7_hind_subset (s t : Set V3) (hind : ¬ affineDependent s)
     (hts : t ⊆ s) : ¬ affineDependent t := by
   rw [affineDependent, not_not]
   rcases Set.eq_empty_or_nonempty t with rfl | ⟨w₀, hw₀t⟩
-  · have : Subsingleton ↥(∅ : Set V3) := ⟨fun a _ => absurd a.2 (Set.notMem_empty _)⟩
+  · have : Subsingleton ↥(∅ : Set V3) := ⟨fun a _ => absurd a.property (Set.notMem_empty _)⟩
     exact affineIndependent_of_subsingleton ℝ _
   · have hlsi := (affineIndependent_iff_linearIndependent_vsub ℝ (Subtype.val : ↥s → V3)
       ⟨w₀, hts hw₀t⟩).mp (not_not.mp hind)
     refine (affineIndependent_iff_linearIndependent_vsub ℝ _ ⟨w₀, hw₀t⟩).mpr ?_
     exact hlsi.comp (f := fun i : {x : ↥t // x ≠ ⟨w₀, hw₀t⟩} =>
-      (⟨⟨(i : V3), hts i.1.2⟩, fun h => i.2 (Subtype.ext (Subtype.mk.inj h))⟩ :
+      (⟨⟨(i : V3), hts i.val.property⟩, fun h => i.property (Subtype.ext (Subtype.mk.inj h))⟩ :
         {y : ↥s // y ≠ ⟨w₀, hts hw₀t⟩}))
       fun _ _ hab => Subtype.ext (Subtype.ext (by simpa using hab))
 
@@ -802,10 +803,12 @@ private theorem p7_closest_point_unique (K : Set V3) (x p : V3)
   have : Nonempty {z // z ∈ K} := ⟨⟨p, hpK⟩⟩
   have hspec : ∀ y : V3, y ∈ K → (∀ z ∈ K, dist x y ≤ dist x z) → y = p := fun y hyK hy => by
     have hch1 := (norm_eq_iInf_iff_real_inner_le_zero hcv hyK).mp
-      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hy w w.2) (ciInf_le hbd ⟨y,
+      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hy w w.property) (ciInf_le hbd
+          ⟨y,
         hyK⟩))
     have hch2 := (norm_eq_iInf_iff_real_inner_le_zero hcv hpK).mp
-      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hp w w.2) (ciInf_le hbd ⟨p,
+      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hp w w.property) (ciInf_le hbd
+          ⟨p,
         hpK⟩))
     have h1 : inner ℝ (x - y) (p - y) ≤ 0 := hch1 p hpK
     have h2 : inner ℝ (x - p) (y - p) ≤ 0 := hch2 y hyK
@@ -916,11 +919,11 @@ theorem AFFINE_HULL_PROJECTION_SEPARATES (S : Set V3) (p : V3) (hfin : S.Finite)
     (s.affineCombination_eq_linear_combination (Subtype.val : S → V3) w hwsum).symm.trans hpw.symm
   have hall : ∃ j ∈ s, w j < 0 := by
     by_contra hcon; push Not at hcon
-    have hcm := s.centerMass_mem_convexHull hcon (by rw [hwsum]; positivity) fun j _ => j.2
+    have hcm := s.centerMass_mem_convexHull hcon (by rw [hwsum]; positivity) fun j _ => j.property
     rw [s.centerMass_eq_of_sum_1 _ hwsum, hpc] at hcm
     exact hnc hcm
   obtain ⟨i, his, hwi⟩ := hall
-  refine ⟨(i : V3), i.2, fun x n hpxn hxspan horth => ?_⟩
+  refine ⟨(i : V3), i.property, fun x n hpxn hxspan horth => ?_⟩
   have hsubn : n = p - x := by rw [hpxn]; abel
   have hsum : ∑ j ∈ s, w j • ((j : V3) - x) = n := by
     simp_rw [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hpc, hwsum, one_smul, hsubn]
@@ -929,7 +932,7 @@ theorem AFFINE_HULL_PROJECTION_SEPARATES (S : Set V3) (p : V3) (hfin : S.Finite)
     exact Finset.sum_congr rfl fun j _ => smul_dotProduct (w j) _ _
   have hsingle : ∑ j ∈ s, w j * (((j : V3) - x) ⬝ᵥ n) = w i * (((i : V3) - x) ⬝ᵥ n) :=
     Finset.sum_eq_single_of_mem i his fun j _ hjne => by
-      have hjS : (j : V3) ∈ S \ {(i : V3)} := ⟨j.2, fun h => hjne (Subtype.ext h)⟩
+      have hjS : (j : V3) ∈ S \ {(i : V3)} := ⟨j.property, fun h => hjne (Subtype.ext h)⟩
       rw [(ORTHOGONAL_TO_AFFINE_HULL_EQ (S \ {(i : V3)}) n).mp horth (j : V3)
         (mem_affineSpan ℝ hjS) x hxspan, mul_zero]
   rw [hsingle] at hdot

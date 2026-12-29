@@ -939,7 +939,7 @@ theorem UNIQUE_SOLUTION_lemma (S : Set V3) (b : V3 → ℝ)
   have hkinj : Function.Injective g := by
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
     intro p hp
-    exact Subtype.ext <| ORTHOGONAL_TO_ALL_IMP_ZERO p S p.2 fun x hx =>
+    exact Subtype.ext <| ORTHOGONAL_TO_ALL_IMP_ZERO p S p.property fun x hx =>
       (inner_eq_dot _ _).symm.trans (congrFun hp ⟨x, hx⟩)
   have hsurj : Function.Surjective g :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
@@ -947,8 +947,8 @@ theorem UNIQUE_SOLUTION_lemma (S : Set V3) (b : V3 → ℝ)
   obtain ⟨p, hp⟩ := hsurj (fun x : ↥S => b x)
   have hpPair : ∀ x ∈ S, (p : V3) ⬝ᵥ x = b x := fun x hx =>
     (inner_eq_dot _ _).symm.trans (congrFun hp ⟨x, hx⟩)
-  refine ⟨p, ⟨p.2, hpPair⟩, fun q ⟨hqU, hq⟩ => sub_eq_zero.mp <|
-    ORTHOGONAL_TO_ALL_IMP_ZERO (q - p) S (Submodule.sub_mem _ hqU p.2) fun x hx => ?_⟩
+  refine ⟨p, ⟨p.property, hpPair⟩, fun q ⟨hqU, hq⟩ => sub_eq_zero.mp <|
+    ORTHOGONAL_TO_ALL_IMP_ZERO (q - p) S (Submodule.sub_mem _ hqU p.property) fun x hx => ?_⟩
   rw [← inner_eq_dot, inner_sub_left, inner_eq_dot, inner_eq_dot, hq x hx, hpPair x hx, sub_self]
 
 /-- Rogers.hl:3609 `UNIQUE_SOLUTION_AFFINE_INDEPENDENT`. -/
