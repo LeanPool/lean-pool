@@ -628,11 +628,8 @@ theorem hausdorffMeasure_image_nhdsWithin_null_of_finrank_eq
     · simp [eDom]
     · let : CompleteSpace (fderiv ℝ f a).range := hrange.isClosed.completeSpace_coe
       let φ := hdf.implicitFunctionDataOfComplementedKerRange f (fderiv ℝ f a) hker hrange
-      have hprod : (↑eDom : E → (fderiv ℝ f a).range × (fderiv ℝ f a).ker) = φ.prodFun := by
-        rw [hdf.coe_implicitToOpenPartialHomeomorphOfComplementedKerRange hker hrange]
-        funext x
-        rw [ImplicitFunctionData.prodFun_apply]
-        simp [φ, HasStrictFDerivAt.implicitFunctionDataOfComplementedKerRange]
+      have hprod : (↑eDom : E → (fderiv ℝ f a).range × (fderiv ℝ f a).ker) = φ.prodFun :=
+        φ.toOpenPartialHomeomorph_coe
       rw [hprod]
       simpa [φ, HasStrictFDerivAt.implicitFunctionDataOfComplementedKerRange_pt] using
         φ.isInvertible_fderiv_prodFun
