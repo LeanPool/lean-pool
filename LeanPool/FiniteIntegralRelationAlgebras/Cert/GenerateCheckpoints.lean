@@ -135,6 +135,25 @@ private def literalBody (text delimiter : String) : Except String String := do
   let after ← tail text delimiter
   return (after.splitOn "\n\n").headD ""
 
+/-- Read the elimination tree, putting its separately defined subtree back in place. -/
+private def treeBody (source : String) : Except String String := do
+  let body ← literalBody source "\ndef qt : QTree :="
+  if (tokens body).contains "qtSubtree" then
+    let subtree ← literalBody source "\ndef qtSubtree : QTree :="
+    return body.replace "qtSubtree" s!"({subtree})"
+  return body
+
+/-- Read the orbit representatives of a segment, joining the halves of a separated literal. -/
+private def segmentEntries (source segment : String) : Except String (List (Nat × Nat)) := do
+  let literal (name : String) : Except String String :=
+    literalBody source s!"def {name} : List (ℕ × ℕ) :="
+  let body ← literal segment
+  let left := s!"{segment}Left"
+  let right := s!"{segment}Right"
+  if tokens body == [left, "++", right] then
+    return (← parse (list pair) (← literal left)) ++ (← parse (list pair) (← literal right))
+  parse (list pair) body
+
 private structure Tables where
   width : Nat
   eliminated : Nat
@@ -150,7 +169,7 @@ private def readTables (source : String) : Except String Tables := do
   let some b := width.toNat? | throw "Invalid truth-table width"
   let some m := eliminated.toNat? | throw "Invalid eliminated-variable count"
   unless 5 ≤ b && b ≤ 24 do throw "Unsupported truth-table width"
-  let base ← parse literalTree (← literalBody source "\ndef qt : QTree :=")
+  let base ← parse literalTree (← treeBody source)
   let elimination ← parse (list literalTree) (← literalBody source "\ndef ow : List QTree :=")
   unless elimination.length == m do throw "Elimination tree count does not match the statement"
   return ⟨b, m, ones b, (List.range b |>.map (pat b)).toArray, base, elimination⟩
@@ -239,7 +258,7 @@ private def readSegment (tables : Tables) (source block : String) : Except Strin
       segment == s!"seg{index}" && evidence == s!"ev{index}" do
     throw s!"Mismatched parameters in checkedCount{index}"
   let expected ← numeralPrefix (← tail block "⟨")
-  let entries ← parse (list pair) (← literalBody source s!"def {segment} : List (ℕ × ℕ) :=")
+  let entries ← segmentEntries source segment
   let evidence ← parse (list numeral) (← literalBody source s!"def {evidence} : List ℕ :=")
   return ⟨index, expected, entries, evidence⟩
 
