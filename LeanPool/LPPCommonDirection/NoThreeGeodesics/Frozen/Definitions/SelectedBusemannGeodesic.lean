@@ -24,6 +24,6 @@ rule chosen independently. `fieldPlus = false/true` selects the minus/plus branc
 noncomputable def selectedBusemannGeodesic
     (ω : WeightEnvironment) (Bminus Bplus : RecoveringCocycle ω) (fieldPlus tieEast : Bool)
     (u : Lattice) : ℕ → Lattice :=
-  selectedCocycleGeodesic (if fieldPlus then Bplus.1 else Bminus.1) tieEast u
+  selectedCocycleGeodesic (if fieldPlus then Bplus.val else Bminus.val) tieEast u
 
 end LPP.NoThreeGeodesics
