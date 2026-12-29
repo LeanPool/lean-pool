@@ -381,7 +381,8 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
     change (orr H A R (kh α.1, !α.2)).Φ (rot ((R (kh α.1)).W - 2) _ + 1) = _
     rw [rot_shift, sub_add_cancel, orr_bar H A R (kh α.1) α.2 h1]
     exact congrArg _ ((orr H A R (u α)).r z hz')
-  let Q : D.Quads h P := { Φ := Φ
+  let Q : D.Quads h P := {
+      Φ := Φ
       lo := fun α => (orr H A R (u α)).lo
       hi := fun α => (orr H A R (u α)).hi
       lt := fun α => (orr H A R (u α)).lt
