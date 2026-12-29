@@ -131,7 +131,7 @@ lemma degree_bound (K : Type) [Field K] [NumberField K] (p : Nat.Primes) :
     ∑ v ∈ above K p, v.f ≤ deg K := by
   have le : ∑ v ∈ above K p, v.atom ≤ divisor (p.val : K) := by
     intro v
-    simp only [Finsupp.finsetSum_apply,V.atom_apply,Finset.sum_ite_eq',mem_above]
+    simp only [sum_apply,V.atom_apply,Finset.sum_ite_eq',mem_above]
     split
     · subst p
       exact v.ord_p_pos

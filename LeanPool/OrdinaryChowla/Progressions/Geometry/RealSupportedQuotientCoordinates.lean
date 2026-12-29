@@ -31,7 +31,7 @@ theorem realSupportedQuotientBasis_repr_mk (x : ℝ ⊗[ℚ] V) (i : {i // i ∉
     ((supportedQuotientBasis b P S hP).baseChange ℝ).repr (P.mkQ.baseChange ℝ x) i =
       (b.baseChange ℝ).repr x i := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul r x =>
     rw [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul,
       Basis.baseChange_repr_tmul, supportedQuotientBasis_repr_mk]

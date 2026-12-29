@@ -47,7 +47,7 @@ theorem squarefreeAdapted_lie_mem (x y : SquarefreePolynomial ι L)
       apply ha
       ext i
       have hi := congrArg (fun c : ι →₀ ℕ => c i) he
-      simp only [Finsupp.add_apply, Finsupp.zero_apply] at hi ⊢
+      simp only [add_apply, zero_apply] at hi ⊢
       omega
     · change ⁅squarefreePolynomialEquiv x a, squarefreePolynomialEquiv y b⁆ ∈
         F.layer (blockDegree π (a.val + b.val))

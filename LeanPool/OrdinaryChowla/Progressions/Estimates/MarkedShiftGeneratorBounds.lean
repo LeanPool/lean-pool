@@ -731,7 +731,7 @@ theorem finiteMarkedPolynomialValues_coefficient_height
   · subst β
     rw [Finsupp.single_eq_same]
     exact finiteMarkedLieValues_coordinate_height b v w marked hc hv s d _ l hx j
-  · rw [Finsupp.single_eq_of_ne (Ne.symm h), map_zero, Finsupp.zero_apply]
+  · rw [Finsupp.single_eq_of_ne (Ne.symm h), map_zero, zero_apply]
     exact rationalHeightLE_zero (hH.trans (lieTreeHeight_ge_input _ _ _))
 
 variable {s r : ℕ} (F : DegreeRankLieFiltration L s r) (b : Basis ι ℚ L) (ω : ι → ℕ)
@@ -761,7 +761,7 @@ theorem markedShiftGenerator_coordinate_height (t h n : ℕ)
     · rw [F.associatedDegree.polynomialShiftBasis_repr_inl]
       change RationalHeightLE (b.repr (coefficients (0 : VectorPolynomial (Fin t) ℚ L) z.val.1)
         z.val.2) _
-      simp only [map_zero, Finsupp.zero_apply]
+      simp only [map_zero, zero_apply]
       exact rationalHeightLE_zero hbound
     · rw [F.associatedDegree.polynomialShiftBasis_repr_inr]
       change RationalHeightLE ((RationalTorus.basis t).repr (RationalTorus.basis t i.val) j) _

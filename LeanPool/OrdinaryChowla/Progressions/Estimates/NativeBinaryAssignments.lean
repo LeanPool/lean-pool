@@ -423,7 +423,7 @@ theorem exists_finite_assignment_equivalence {σ : Type*}
           _ ≤ Real.exp p ^ ((n + 1) ^ (l.length + 1)) :=
             pow_le_pow_left₀ (Nat.cast_nonneg _) W.output_bound _
           _ = Real.exp (((n + 1) ^ (l.length + 1) : ℕ) * p) :=
-            (Real.exp_nat_mul p ((n + 1) ^ (l.length + 1))).symm
+            (Real.exp_natCast_mul ((n + 1) ^ (l.length + 1)) p).symm
           _ ≤ _ := Real.exp_le_exp.mpr hnC
       apply H.of_coordinate_maps _ _ id (fun a j v => a (Fin.cons j v))
         (fun _ _ => rfl) _ _ hdim hFC
@@ -564,7 +564,7 @@ theorem exists_binary_assignment_equivalence {σ : Type*}
     simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ Real.exp p ^ (2 ^ l.length) := pow_le_pow_left₀ (Nat.cast_nonneg _) W.output_bound _
-      _ = Real.exp ((2 ^ l.length : ℕ) * p) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp ((2 ^ l.length : ℕ) * p) := (Real.exp_natCast_mul _ _).symm
       _ ≤ _ := Real.exp_le_exp.mpr hnC
   apply (hexpand W hl).of_coordinate_maps _ _ id (binaryIndexOfFunction l.length)
     (fun _ _ => rfl) _ _ hdim hAC

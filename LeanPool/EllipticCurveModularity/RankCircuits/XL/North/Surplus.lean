@@ -81,7 +81,7 @@ lemma snow_norm {x : ℂ} (hx : x ∈ F) :
     rw [← he]
     exact (total_transfer _ (v_nonarch p) (complete_snow p) (v_big p)).1 g x
   let b := Algebra.norm (snow p) a
-  refine ⟨algebraMap (snow p) ℂ b,b.2,?_⟩
+  refine ⟨algebraMap (snow p) ℂ b,b.property,?_⟩
   unfold b
   rw [Algebra.norm_eq_prod_embeddings, map_prod]
   simp [h, AlgHom.card]
@@ -155,7 +155,7 @@ open Polynomial
 lemma v_pow_primitive {n : ℕ} (hn : n ≠ 0) {z : ℂ} (hz : IsPrimitiveRoot z ((p : ℕ) ^ n)) :
     v p (z-1) ^ Nat.totient ((p : ℕ)^n) = v p (p : ℕ) := by
   obtain ⟨x,rfl⟩ := descends QB
-    (hz.isIntegral (pow_pos p.2.pos _)).tower_top.isAlgebraic
+    (hz.isIntegral (pow_pos p.property.pos _)).tower_top.isAlgebraic
   have hx := IsPrimitiveRoot.of_map_of_injective hz arch.injective
   change v p (arch x - 1) ^ _ = _
   rw [← map_one arch, ← map_sub, v_arch, map_sub, map_one, v_p_norm]
@@ -172,6 +172,6 @@ lemma uniformizer_cycl {n : ℕ} (hn : n ≠ 0) {z : ℂ} (hz : IsPrimitiveRoot 
   apply natDegree_le_natDegree
   apply minpoly.min _ _ (cyclotomic.monic ..)
   rw [aeval_def, eval₂_eq_eval_map, map_cyclotomic]
-  exact hz.isRoot_cyclotomic (pow_pos p.2.pos _)
+  exact hz.isRoot_cyclotomic (pow_pos p.property.pos _)
 
 end OAI.NumberTheory.RankCircuits.XL.North.Over

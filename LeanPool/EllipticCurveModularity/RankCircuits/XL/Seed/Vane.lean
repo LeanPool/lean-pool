@@ -143,7 +143,7 @@ def branch (x : k) : F.wing := ⟨_,F.wing_mem x⟩
 open scoped Classical in
 lemma branch_surj : Surjective F.branch := by
   intro q
-  obtain ⟨x,hx⟩ := F.wing_pre q.2
+  obtain ⟨x,hx⟩ := F.wing_pre q.property
   exact ⟨_,Subtype.ext hx⟩
 
 open scoped Classical in

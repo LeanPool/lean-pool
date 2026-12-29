@@ -82,7 +82,7 @@ lemma cofinal {s : Set ℂ} (hs : s.Finite) (q) :
     apply inert_adjoin
     intro z hz
     obtain ⟨c,hc,σ,rfl⟩ := Set.mem_iUnion₂.mp hz
-    exact tk (Set.mem_iUnion₂.mpr ⟨c,hc,⟨_,(inertia q).mul_mem hτ σ.2⟩,by
+    exact tk (Set.mem_iUnion₂.mpr ⟨c,hc,⟨_,(inertia q).mul_mem hτ σ.property⟩,by
       dsimp; rw [map_mul]; rfl⟩)
   exact Subfield.closure_le.mpr fun c hc => tk (Set.mem_iUnion₂.mpr ⟨c,hc,1,by simp⟩)
 

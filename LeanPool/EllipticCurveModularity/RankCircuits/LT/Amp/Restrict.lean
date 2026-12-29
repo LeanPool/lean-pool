@@ -106,11 +106,11 @@ lemma Bound.representOn [CompactSpace Y] {p : Y → X}
 
 lemma Within.represent [CompactSpace s] (h : A.Within s) :
     ∃ L : C(s,ℂ) →L[ℂ] ℂ, ∀ (f : X → ℂ) (hf : Continuous f),
-      L ⟨fun x => f x,hf.comp continuous_subtype_val⟩ = A f := by
+      L ⟨fun x => f x,hf.comp continuous_subtypeVal⟩ = A f := by
   obtain ⟨C,_,_,b⟩ := A.bounded
   have b' : A.Bound C (Set.range (Subtype.val : s → X)) := by
     simpa using b.restrict h
-  obtain ⟨L,_,e⟩ := b'.representOn continuous_subtype_val
+  obtain ⟨L,_,e⟩ := b'.representOn continuous_subtypeVal
   exact ⟨L,e⟩
 
 lemma ofCLM [CompactSpace X] (L : C(X, ℂ) →L[ℂ] ℂ) :
@@ -140,11 +140,11 @@ lemma Bound.lift {p : Y → X} {t : Set Y}
   have := isCompact_iff_compactSpace.mp ht
   have b : A.Bound C (Set.range q) :=
     h.mono le_rfl (by rintro _ ⟨y,hy,rfl⟩; exact ⟨⟨y,hy⟩,rfl⟩)
-  obtain ⟨L,bL,e⟩ := b.representOn (hp.comp continuous_subtype_val)
+  obtain ⟨L,bL,e⟩ := b.representOn (hp.comp continuous_subtypeVal)
   obtain ⟨B,bB,eB⟩ := ofCLM L
   refine ⟨B.push Subtype.val,(bB.push _).mono bL (by simp),?_⟩
   ext f hf
-  rw [push_apply _ hp hf,push_apply _ continuous_subtype_val (by fun_prop),
+  rw [push_apply _ hp hf,push_apply _ continuous_subtypeVal (by fun_prop),
     eB _ (by fun_prop)]
   exact e f hf
 

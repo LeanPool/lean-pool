@@ -107,7 +107,7 @@ theorem exists_square_polynomial (w : σ → ℕ) (hw : ∀ i, 0 < w i)
       F.squareFiltration.Adapted w r ∧
       VectorPolynomial.map F.squareFst.toLinearMap r = p ∧
       VectorPolynomial.map F.squareSnd.toLinearMap r = q := by
-  simp only [map_sub, Finsupp.sub_apply] at hdiff hzero
+  simp only [map_sub, sub_apply] at hdiff hzero
   have hcoeff (α : σ →₀ ℕ) : coefficients (pair p q) α ∈ F.squareLieSubalgebra.toSubmodule := by
     rw [coefficients_pair]
     change (coefficients p α, coefficients q α) ∈ F.squareLieSubalgebra
@@ -276,7 +276,7 @@ theorem eq_affine_of_degreeLE_one {σ R V : Type*} [Fintype σ]
   classical
   apply coefficients.injective
   ext α
-  rw [map_add, Finsupp.add_apply, coefficients_monomial]
+  rw [map_add, add_apply, coefficients_monomial]
   by_cases hz : α = 0
   · subst α
     rw [Finsupp.single_eq_same, coefficients_linearPolynomial_zero, add_zero]
@@ -317,7 +317,7 @@ variable {σ L : Type*} [LieRing L] [LieAlgebra ℚ L] {s : ℕ}
 /-- Linear map extracting the coefficient of `α` from an adapted polynomial. -/
 noncomputable def adaptedCoefficientMap (w : σ → ℕ) (α : σ →₀ ℕ) :
     F.adaptedLieSubalgebra w →ₗ[ℚ] L :=
-  (Finsupp.lapply α).comp
+  (FunLike.evalLinearMap ℚ ((σ →₀ ℕ) →₀ L) α).comp
     (coefficients.toLinearMap.comp (F.adaptedLieSubalgebra w).incl.toLinearMap)
 
 @[simp] theorem adaptedCoefficientMap_apply (w : σ → ℕ) (α : σ →₀ ℕ)
@@ -357,7 +357,7 @@ theorem polynomialSymbol_ext (w : σ → ℕ) (x y : F.PolynomialSymbol w)
       (coefficients (p : VectorPolynomial σ ℚ L) α - coefficients (q : VectorPolynomial σ ℚ L) α) =
         0 := by
     rw [map_sub, he, sub_self]
-  simpa only [map_sub, Finsupp.sub_apply] using (Submodule.Quotient.mk_eq_zero _).mp hzero
+  simpa only [map_sub, sub_apply] using (Submodule.Quotient.mk_eq_zero _).mp hzero
 
 theorem polynomialSymbolCoefficient_eq_zero_of_weight_gt (w : σ → ℕ) (α : σ →₀ ℕ)
     (hα : s < Finsupp.weight w α) (x : F.PolynomialSymbol w) :

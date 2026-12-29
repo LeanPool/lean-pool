@@ -77,7 +77,7 @@ lemma spin_add (y z : D.grid) : P.spin (y+z) = P.spin y + P.spin z :=
   Subtype.ext (map_add (mapM s t.job) y.val z.val)
 
 @[fun_prop] lemma continuous_spin : Continuous P.spin :=
-  ((continuous_mapM s t.job).comp continuous_subtype_val).subtype_mk _
+  ((continuous_mapM s t.job).comp continuous_subtypeVal).subtype_mk _
 
 /-- The grid element over `L` obtained from `x` by mapping entries along `t.i` and scaling by
 `rod.e`. -/
@@ -95,7 +95,7 @@ lemma stitch_add (x z : C.grid) : P.stitch (x+z) = P.stitch x + P.stitch z :=
   rw [continuous_induced_rng]
   simp only [Function.comp_def, val_stitch]
   exact (continuous_const (y := diag s P.rod.e)).smul
-      ((continuous_mapM s t.i).comp continuous_subtype_val)
+      ((continuous_mapM s t.i).comp continuous_subtypeVal)
 
 lemma cover (z : D.grid) : ∃ x y, P.stitch x + (P.spin y - y) = z := by
   choose x hx y hy e using fun i j => (P.links i j).cover (D.entry z i j)

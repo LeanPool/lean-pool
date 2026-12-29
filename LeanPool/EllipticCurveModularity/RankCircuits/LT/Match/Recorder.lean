@@ -78,7 +78,7 @@ open scoped Classical in
 lemma performed (i : w.Live) : ∃ l : Line K S, Plays (w.v i) l :=
   (w.tun i).line (fun j => by
     by_cases h : j = P.e
-    · subst j; exact i.2
+    · subst j; exact i.property
     exact w.project (P.Q_ball h) i)
 
 open scoped Classical in
@@ -115,17 +115,17 @@ open scoped Classical in
 abbrev Hit := {i : w.Live // w.feed.read i = m.target}
 
 open scoped Classical in
-lemma clef (i : w.Hit) : P.Clef (w.line i.1) (w.v i.1) :=
-  ⟨w.performs _,⟨w.root _,i.2⟩,w.nonzero _,w.bounded _,w.periodic _,w.cusp _,w.pad _⟩
+lemma clef (i : w.Hit) : P.Clef (w.line i.val) (w.v i.val) :=
+  ⟨w.performs _,⟨w.root _,i.property⟩,w.nonzero _,w.bounded _,w.periodic _,w.cusp _,w.pad _⟩
 
 open scoped Classical in
-lemma tag (i : w.Hit) : w.t i.1 = r :=
+lemma tag (i : w.Hit) : w.t i.val = r :=
   (w.main_note _).unique
     (w.engine.gate.D_note (w.performs _) (w.clef i).mark (w.pad _))
     (w.nonzero _)
 
 open scoped Classical in
-lemma wake {l f} (h : P.Clef l f) : ∃ i : w.Hit, w.line i.1 = l := by
+lemma wake {l f} (h : P.Clef l f) : ∃ i : w.Hit, w.line i.val = l := by
   obtain ⟨j,_,e⟩ := w.covers h.plays.cont h.bounded h.periodic h.ne
     (w.engine.gate.D_note h.plays h.mark h.pad).eqn w.engine.loud
   have a : Plays (w.v j) l :=
@@ -137,12 +137,12 @@ lemma wake {l f} (h : P.Clef l f) : ∃ i : w.Hit, w.line i.1 = l := by
   rw [eq,h.mark.read]
 
 open scoped Classical in
-lemma atom (fix : ∀ i : w.Hit, ∀ g, w.v i.1 (P.spin g) = w.v i.1 g) :
+lemma atom (fix : ∀ i : w.Hit, ∀ g, w.v i.val (P.spin g) = w.v i.val g) :
     w.feed.atom m.target = Nat.card w.Hit * r ^ N := by
   apply Tape.atom_eq
   intro i hi
   let j : w.Hit := ⟨i,hi⟩
-  change w.ξ j.1 * w.t j.1 ^ N = _
+  change w.ξ j.val * w.t j.val ^ N = _
   rw [w.tag j,w.fixed (fix j),one_mul]
 
 end Recorder

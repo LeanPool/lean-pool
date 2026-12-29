@@ -86,7 +86,8 @@ include h in
 lemma fiber_divisible (n : ℤ) (hn : n ≠ 0) (P : E.Fiber p) : ∃ Q, n • Q = P := by
   obtain ⟨e⟩ := (inferInstance : Nonempty (ℂ ≃+* Cp p))
   obtain ⟨X,rfl⟩ := h.reduce_surj e P
-  exact ⟨h.reduce e (DivisibleBy.div X n), by rw [←map_zsmul,DivisibleBy.div_cancel X hn]⟩
+  obtain ⟨Y,hY⟩ := IsDivisibleBy.exists_div X hn
+  exact ⟨h.reduce e Y, by rw [←map_zsmul,hY]⟩
 
 theorem frob_char (P : E.Fiber p) :
     h.frob (h.frob P) - E.tr p • h.frob P + p.val • P = 0 := by

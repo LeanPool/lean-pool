@@ -42,7 +42,7 @@ theorem exp_le_gowers_of_mean_derivative {G : Type*} [AddCommGroup G] [Fintype G
     (hcorr : Real.exp (-p) ≤ 𝔼 k, gowersNorm (s + 1) (multiplicativeDerivative f k)) :
     Real.exp (-p) ≤ gowersNorm (s + 2) f := by
   have hexp : Real.exp (-p) ^ (2 ^ (s + 2)) ≤ Real.exp (-p) ^ (2 ^ (s + 1)) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     rw [show s + 2 = (s + 1) + 1 by omega, pow_succ]
     push_cast

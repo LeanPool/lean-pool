@@ -152,7 +152,7 @@ theorem bchProductCoefficientHeight_le_exp (s n C : ℕ) {p : ℝ} (hp : 0 ≤ p
     _ ≤ (Real.exp (bchProductCoefficientBase s)) ^ ((s + 2) * (n + 2)) :=
       pow_le_pow_left₀ (Nat.cast_nonneg _) he _
     _ = Real.exp ((((s + 2) * (n + 2) : ℕ) : ℝ) * bchProductCoefficientBase s) :=
-      (Real.exp_nat_mul _ _).symm
+      (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp (t * t * t) := by
       apply Real.exp_le_exp.mpr
       push_cast
@@ -364,7 +364,7 @@ theorem bch_box_expression_le_exp (s a C n d : ℕ) (hC : 2 ≤ C) {p : ℝ}
     apply (pow_le_pow_left₀ (by positivity) hshift C).trans
     exact pow_le_pow_right₀ (by linarith) (by dsimp [D]; omega)
   have hinput : (Real.exp ((p + 2) ^ a)) ^ s ≤ Real.exp (t ^ (D - 1)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     calc
       _ ≤ t * t ^ a :=
@@ -608,7 +608,7 @@ theorem exists_bch_conjugation_basis_exp_bound (s r : ℕ) :
     · simpa only [abs_zero] using Real.exp_nonneg ((p + 2) ^ r)
   · intro j
     change |e.repr (-a.coord) j| ≤ _
-    simpa only [map_neg, Finsupp.neg_apply, abs_neg] using ha j
+    simpa only [map_neg, neg_apply, abs_neg] using ha j
 
 namespace NilpotentLieBCHGroup
 

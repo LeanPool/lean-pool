@@ -96,7 +96,7 @@ theorem pivot (b : Basis (Fin d) ℚ L) (hn : χ ≠ 0)
   · intro k
     by_cases h : i = k
     · simpa [h] using hq
-    · simpa [Finsupp.single_apply, h] using rationalHeightLE_zero (one_le_ceil_exp p)
+    · simpa [Finsupp.single_apply, Ne.symm h] using rationalHeightLE_zero (one_le_ceil_exp p)
   · apply (mem_denominatorGrid_iff _ q.den_pos _).mpr
     exact ⟨fun k => if i = k then q.num else 0, fun k => by
       by_cases h : i = k <;> simp [h, Rat.num_div_den]⟩
@@ -108,8 +108,8 @@ theorem project_height (b : Basis (Fin d) ℚ L) (hp : 0 ≤ p)
   have h : RationalHeightLE (b.repr (b i) k) ⌈Real.exp p⌉₊ := by
     by_cases he : i = k
     · simpa [he] using rationalHeightLE_one (one_le_ceil_exp p)
-    · simpa [Finsupp.single_apply, he] using rationalHeightLE_zero (one_le_ceil_exp p)
-  rw [map_sub, map_smul, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul]
+    · simpa [Finsupp.single_apply, Ne.symm he] using rationalHeightLE_zero (one_le_ceil_exp p)
+  rw [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul]
   apply rationalLogHeight_le_of_height (h.sub ((rationalHeightLE_ceil_exp (hc i)).mul (hu k)))
   have ht := ceil_exp_le_exp_add_one hp
   have h2 : 2 ≤ Real.exp (p + 1) := by linarith [Real.add_one_le_exp (p + 1)]

@@ -28,13 +28,13 @@ namespace Bin
 
 /-- The row `r` is not one of the primes in `s`. -/
 @[expose] def Out (s : Finset Nat.Primes) (r : Row) : Prop :=
-  ∀ p : s, r ≠ some p.1
+  ∀ p : s, r ≠ some p.val
 
 lemma extAde (s : Finset Nat.Primes) {x y : Ade K}
-    (h : ∀ p : s, x (some p.1) = y (some p.1))
+    (h : ∀ p : s, x (some p.val) = y (some p.val))
     (h' : ∀ r, Out s r → x r = y r) : x = y := by
   refine Ade.ext fun r => ?_
-  by_cases e : ∃ p : s, r = some p.1
+  by_cases e : ∃ p : s, r = some p.val
   · obtain ⟨p, rfl⟩ := e; exact h p
   · exact h' r (by simpa [Out] using e)
 
@@ -42,7 +42,7 @@ lemma extAde (s : Finset Nat.Primes) {x y : Ade K}
 def fill (x : Bin K s) : Ade K :=
   ∑ p : s, Ade.send _ (atRow p x)
 
-lemma fill_some (x : Bin K s) (p : s) : fill x (some p.1) = atRow p x := by
+lemma fill_some (x : Bin K s) (p : s) : fill x (some p.val) = atRow p x := by
   rw [fill, Ade.sum_apply, Fintype.sum_eq_single p, Ade.send_apply]
   exact fun _ h => Ade.send_apply_of_ne (fun e => h (Subtype.ext (Option.some.inj e.symm))) _
 
@@ -57,7 +57,7 @@ def send : Bin K s →ₙ+* Ade K where
   map_add' x y := by simp [fill, Finset.sum_add_distrib]
   map_mul' x y := extAde s (by simp [fill_some]) (fun r h => by simp [fill_out _ h])
 
-@[simp] lemma send_some (x : Bin K s) (p : s) : send x (some p.1) = atRow p x :=
+@[simp] lemma send_some (x : Bin K s) (p : s) : send x (some p.val) = atRow p x :=
   fill_some x p
 
 lemma send_out (x : Bin K s) {r} (h : Out s r) : send x r = 0 := fill_out x h
@@ -84,7 +84,7 @@ def post : Bin K s →* Ade K where
 
 lemma post_eq (x : Bin K s) : post x = send x + 1 - send (1 : Bin K s) := by rfl
 
-@[simp] lemma post_some (x : Bin K s) (p : s) : post x (some p.1) = atRow p x := by
+@[simp] lemma post_some (x : Bin K s) (p : s) : post x (some p.val) = atRow p x := by
   simp [post_eq]
 
 lemma post_out (x : Bin K s) {r} (h : Out s r) : post x r = 1 := by
@@ -123,7 +123,7 @@ lemma postG_out {r} (h : Out s r) : Ade.getG r (postG g) = 1 := by
 
 lemma rooted_postG : Rooted (badPlaces K (s : Set Nat.Primes)ᶜ) (postG g) := by
   intro v hv
-  have h : Out s v.row := fun p e => hv ⟨p.1, by simp, e⟩
+  have h : Out s v.row := fun p e => hv ⟨p.val, by simp, e⟩
   change v.readG _ = _
   rw [Place.readG_def, postG_out _ h, map_one]
 
@@ -135,7 +135,7 @@ lemma postG_read {g : GL2 (Ade K)} (h : Rooted (badPlaces K (s : Set Nat.Primes)
     refine congrArg _ ?_
     obtain ⟨p, hp, e⟩ := hv
     let q : s := ⟨p, by simpa using hp⟩
-    rw [show v.row = some q.1 from e]
+    rw [show v.row = some q.val from e]
     ext : 1 <;> simp
   · exact (rooted_postG _ v hv).trans (h v hv).symm
 

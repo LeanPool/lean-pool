@@ -1066,8 +1066,8 @@ theorem dist_polyPFlex_eq_of_mem {t : ℝ} (ht : |t| < flexRadius) {u v : Fin 26
   · obtain ⟨w₁, hw₁, rfl⟩ := Finset.mem_image.mp huτ; obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hw₁
     obtain ⟨w₂, hw₂, rfl⟩ := Finset.mem_image.mp hvτ; obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hw₂
     have hL : ∀ s : ℝ, ∀ x : Fin 26,
-        polyPFlex s (rotLIdx ((rotKIdx^[k.1]) x)) = rotL ((rotK^[k.1]) (polyPFlex (-s) x)) := by
-      intro s x; have h1 := rotL_polyPFlex (-s) ((rotKIdx^[k.1]) x)
+        polyPFlex s (rotLIdx ((rotKIdx^[k.val]) x)) = rotL ((rotK^[k.val]) (polyPFlex (-s) x)) := by
+      intro s x; have h1 := rotL_polyPFlex (-s) ((rotKIdx^[k.val]) x)
       rw [neg_neg, ← rotK_iter_polyPFlex] at h1; exact h1.symm
     rw [← polyPFlex_zero_apply, ← polyPFlex_zero_apply, hL t a, hL t b, hL 0 a, hL 0 b,
       rotL.dist_map, rotL.dist_map, hisoK, hisoK, neg_zero,
@@ -1132,13 +1132,13 @@ private lemma not_areCongruentSurfaces_modSteffenFlex {t : ℝ} (ht : t ∈ Set.
       dist x y = D → ∃ α : ℝ, -1 ≤ α ∧ α ≤ 1 ∧ x = α • ptT1 := by
     rintro x y ⟨rx, rfl⟩ hy_surf hxy
     have hy := polyhedronSet_subset_convexHull_range _ _ hy_surf
-    let w : Fin 9 → ℝ := fun v ↦ rx.1 v
+    let w : Fin 9 → ℝ := fun v ↦ rx.val v
     have hw_nn := AbstractSimplicialComplex.Realization.nonneg modSteffenComplex rx
     have hw_sum : ∑ v : Fin 9, w v = 1 := by
-      rw [← Finsupp.sum_fintype rx.1 (fun _ r ↦ r) (fun _ ↦ rfl)]
+      rw [← Finsupp.sum_fintype rx.val (fun _ r ↦ r) (fun _ ↦ rfl)]
       exact AbstractSimplicialComplex.Realization.sum_eq_one modSteffenComplex rx
     have hcomb : ∑ v : Fin 9, w v • q v = realizeMap modSteffenComplex q rx := by
-      rw [realizeMap_def, Finsupp.sum_fintype rx.1 _ (fun v ↦ zero_smul ℝ (q v))]
+      rw [realizeMap_def, Finsupp.sum_fintype rx.val _ (fun v ↦ zero_smul ℝ (q v))]
     have hy_close : ∀ u : Fin 9, u ≠ 0 → u ≠ 3 → dist (q u) y ≤ 18 := fun u hu0 hu3 ↦ by
       have hsub : Set.range q ⊆ Metric.closedBall (q u) 18 := by
         rintro _ ⟨v, rfl⟩; rw [Metric.mem_closedBall]
@@ -1147,7 +1147,7 @@ private lemma not_areCongruentSurfaces_modSteffenFlex {t : ℝ} (ht : t ∈ Set.
       rwa [Metric.mem_closedBall, dist_comm] at hyb
     have hy_all : ∀ u : Fin 9, dist (q u) y ≤ D :=
       fun u ↦ dist_le_of_mem_polyhedronSet hD_all (vertex_mem_polyhedronSet _ _ u) hy_surf
-    have hsupp_sub : rx.1.support ⊆ ({0, 3} : Finset (Fin 9)) := by
+    have hsupp_sub : rx.val.support ⊆ ({0, 3} : Finset (Fin 9)) := by
       intro u hu; simp only [Finset.mem_insert, Finset.mem_singleton]
       by_contra hnot; push Not at hnot
       have hwu_pos := lt_of_le_of_ne (hw_nn u) (Ne.symm (Finsupp.mem_support_iff.mp hu))
@@ -1166,11 +1166,11 @@ private lemma not_areCongruentSurfaces_modSteffenFlex {t : ℝ} (ht : t ∈ Set.
       rw [← Finset.sum_mul, hw_sum, one_mul] at hterm_lt
       rw [← dist_eq_norm, hxy] at hnle; linarith
     have hsum_03 : w 0 + w 3 = 1 := by
-      have hs := Finsupp.sum_of_support_subset rx.1 hsupp_sub (fun _ r ↦ r) (fun _ _ ↦ rfl)
+      have hs := Finsupp.sum_of_support_subset rx.val hsupp_sub (fun _ r ↦ r) (fun _ _ ↦ rfl)
       rw [AbstractSimplicialComplex.Realization.sum_eq_one modSteffenComplex rx,
         Finset.sum_pair (by decide : (0 : Fin 9) ≠ 3)] at hs; exact hs.symm
     have hx_03 : realizeMap modSteffenComplex q rx = w 0 • ptT1 + w 3 • (-ptT1) := by
-      have hs := Finsupp.sum_of_support_subset rx.1 hsupp_sub
+      have hs := Finsupp.sum_of_support_subset rx.val hsupp_sub
         (fun v c ↦ c • q v) (fun v _ ↦ zero_smul ℝ (q v))
       rw [← realizeMap_def, Finset.sum_pair (by decide : (0 : Fin 9) ≠ 3)] at hs
       dsimp only [q] at hs; rw [hs, modSteffenFlex_0, modSteffenFlex_3, ht4_neg]

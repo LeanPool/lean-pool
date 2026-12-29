@@ -70,7 +70,7 @@ lemma two_pow_of_le_log {P W : ℕ} (hw : 0 < W) (hl : (W : ℝ) ≤ Real.log P)
     calc
       _ ≤ Real.exp 1 ^ W :=
         pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (1 : ℝ)]) _
-      _ = Real.exp W := by rw [← Real.exp_nat_mul, mul_one]
+      _ = Real.exp W := by rw [← Real.exp_natCast_mul, mul_one]
       _ ≤ _ := (Real.exp_le_exp.mpr hl).trans_eq (Real.exp_log hp)
   exact_mod_cast h
 

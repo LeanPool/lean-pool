@@ -34,7 +34,7 @@ def QConjugates (σ : ℂ ≃+* ℂ) (N : ℕ) (k : ℤ) (f g : ℍ → ℂ) : P
   ∀ u : (ZMod N)ˣ, (∀ z : ℂ, z ^ N = 1 → σ z = z ^ (u : ZMod N).val) →
     let D := Matrix.diagonal ![1, (u : ZMod N)]
     ∀ γ δ : SL(2, ℤ),
-      (γ.1.map (Int.castRingHom (ZMod N))) * D = D * (δ.1.map (Int.castRingHom (ZMod N))) →
+      (γ.val.map (Int.castRingHom (ZMod N))) * D = D * (δ.val.map (Int.castRingHom (ZMod N))) →
       ∀ n, (qExpansion N (g ∣[k] δ)).coeff n = σ ((qExpansion N (f ∣[k] γ)).coeff n)
 
 /-- The hypothesis class giving Galois conjugates of `Γ₁(N)` modular and cusp forms and spanning by

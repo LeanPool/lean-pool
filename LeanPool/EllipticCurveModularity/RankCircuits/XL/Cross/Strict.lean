@@ -10,6 +10,7 @@ module
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Cross.Arc
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Cross.Box
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Classic.Tile
+import Mathlib.Algebra.Order.Field.Basic
 
 /-! # Packing matrices into integer quadruples -/
 

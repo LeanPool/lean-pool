@@ -44,7 +44,7 @@ structure Salvo (K : Type) [Field K] [NumberField K] (S : Finset Nat.Primes) (p 
 open scoped Classical in
 lemma salvo (K : Type) [Field K] [NumberField K] (hp : p ∈ S) :
     Nonempty (Salvo K S p) := by
-  obtain ⟨r,pr,h⟩ := hush S p.2.pos
+  obtain ⟨r,pr,h⟩ := hush S p.property.pos
   obtain ⟨u,v,thin,⟨e⟩⟩ := puff_exists K hp pr
   exact ⟨⟨u,v,e,r,pr,thin,h⟩⟩
 
@@ -56,7 +56,7 @@ open scoped Classical in
 def reduce : s.new.Registry 1 →+ s.old.Registry 1 :=
   QuotientAddGroup.map _ _ (.id _) (by
     rintro _ ⟨⟨x,i⟩,rfl⟩
-    exact ⟨(⟨_,s.puff.le x.2⟩,i),rfl⟩)
+    exact ⟨(⟨_,s.puff.le x.property⟩,i),rfl⟩)
 
 open scoped Classical in
 lemma paid_zero (x : s.old.U) (n : ℤ) :
@@ -64,9 +64,9 @@ lemma paid_zero (x : s.old.U) (n : ℤ) :
   rw [(s.new.short _).exact,s.puff.test]
   refine ⟨?_, fun h ↦ ⟨(⟨_,h⟩,n),rfl⟩⟩
   rintro ⟨⟨y,i⟩,eq⟩
-  have he : ((⟨_,s.puff.le y.2⟩ : s.old.U),i) = (x,n) := (s.old.short 1).inj eq
+  have he : ((⟨_,s.puff.le y.property⟩ : s.old.U),i) = (x,n) := (s.old.short 1).inj eq
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj he
-  exact y.2
+  exact y.property
 
 open scoped Classical in
 /-- The homomorphism `(x, n) ↦ π x` on `s.old.U × ℤ`. -/
@@ -132,7 +132,7 @@ abbrev PatchPoint (K : Type) [Field K] [NumberField K] (T : Finset Nat.Primes) :
 open scoped Classical in
 /-- The action of the group on the places above `T`. -/
 def patches (T : Finset Nat.Primes) : Move G (PatchPoint K T) where
-  act g v := ⟨ports g v.val,by simpa only [mem_over,ports_p] using v.2⟩
+  act g v := ⟨ports g v.val,by simpa only [mem_over,ports_p] using v.property⟩
   one _ := Subtype.ext (ports.one _)
   mul _ _ _ := Subtype.ext (ports.mul ..)
 
@@ -199,7 +199,7 @@ lemma stack_sync (p : Nat.Primes) (T : Finset Nat.Primes) :
 open scoped Classical in
 lemma stack_inj (p : Nat.Primes) (T : Finset Nat.Primes) :
     Injective (stack (K := K) (S := S) p T) :=
-  fun _ _ e ↦ smul_right_injective _ p.2.ne_zero (congrArg Subtype.val e)
+  fun _ _ e ↦ smul_right_injective _ p.property.ne_zero (congrArg Subtype.val e)
 
 open scoped Classical in
 lemma coat_stack (p : Nat.Primes) (T : Finset Nat.Primes) (x : Cardboard K S) :
@@ -230,7 +230,7 @@ lemma zone_short (p : Nat.Primes) (T : Finset Nat.Primes) (dis : Disjoint T S) :
       Prod.ext (funext fun v ↦ ?_) (funext fun a ↦ ZMod.intCast_zmod_cast _)⟩
     · exact show (J v : ZMod p) = _ from by rw [gone v h,Int.cast_zero]
     · change (J v.val : ZMod p) = z.1 v
-      rw [show J v.val = (z.1 v).cast from dite_eq_left v.2,ZMod.intCast_zmod_cast]
+      rw [show J v.val = (z.1 v).cast from dite_eq_left v.property,ZMod.intCast_zmod_cast]
   exact x := by
     refine ⟨fun hx ↦ ?_,by rintro ⟨_,rfl⟩; exact coat_stack ..⟩
     let J := x.val.1
@@ -240,12 +240,12 @@ lemma zone_short (p : Nat.Primes) (T : Finset Nat.Primes) (dis : Disjoint T S) :
       exact Int.mul_ediv_cancel' ((ZMod.intCast_zmod_eq_zero_iff_dvd ..).mp h)
     let I := Finsupp.mapRange (· / m) (by simp) J.val
     have away : Away (over K S) I := fun v hv ↦ by
-      rw [Finsupp.mapRange_apply,J.2 v hv]; simp
+      rw [Finsupp.mapRange_apply,J.property v hv]; simp
     refine ⟨(⟨I,away⟩,fun a ↦ x.val.2 a / m),Subtype.ext (Prod.ext ?_ (funext fun a ↦
       div _ (congrFun (congrArg Prod.snd hx) a)))⟩
     refine Subtype.ext (Finsupp.ext fun v ↦ div _ ?_)
     by_cases h : v.p ∈ T
     · exact congrFun (congrArg Prod.fst hx) ⟨_,(mem_over ..).mpr h⟩
-    exact x.2 v h
+    exact x.property v h
 
 end OAI.NumberTheory.RankCircuits.XL.Seed

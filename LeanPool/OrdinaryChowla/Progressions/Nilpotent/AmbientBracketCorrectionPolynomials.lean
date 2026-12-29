@@ -201,7 +201,7 @@ theorem exists_bracket_correction_polynomials
       exact ⟨0, by ext i; simp⟩
     · exact (hcoeff α hα).2.2.2.2.2.1
   · intro α b
-    simp only [map_sub, Finsupp.sub_apply, hAc, hBc]
+    simp only [map_sub, sub_apply, hAc, hBc]
     by_cases hα : α = 0
     · simp only [hα, hP0, hsmall0, hrational0, map_zero, sub_zero, zero_lie]
       exact (V.baseChange ℝ).zero_mem
@@ -290,8 +290,8 @@ theorem exists_ambient_bracket_correction_polynomials
     rw [hBc]
     exact bracketSystemLift_grid b e m _ (hBgrid α)
   · intro α t
-    simp only [map_sub, Finsupp.sub_apply, coefficients_map, hAc, hBc]
-    simpa only [map_sub, Finsupp.sub_apply, LinearMap.restrictScalars_apply] using hres α t
+    simp only [map_sub, sub_apply, coefficients_map, hAc, hBc]
+    simpa only [map_sub, sub_apply, LinearMap.restrictScalars_apply] using hres α t
 
 end Erdos3
 

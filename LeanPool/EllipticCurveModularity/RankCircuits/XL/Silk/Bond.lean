@@ -40,7 +40,7 @@ lemma PowerBound.of_mem (r : Box R) (hx : x ∈ R) : PowerBound R x :=
 
 lemma PowerBound.of_stable (le : M ≤ R) (ne : M ≠ 0) (stable : x ∈ M / M) :
     PowerBound R x := by
-  obtain ⟨d,hd,nd⟩ := IsConcreteLE.not_le_iff_exists.mp (by silk : ¬M ≤ 0)
+  obtain ⟨d,hd,nd⟩ := not_le_iff_exists_mem_notMem.mp (by silk : ¬M ≤ 0)
   exact ⟨d,by silk,fun _ => by silk⟩
 
 lemma PowerBound.stable (h : PowerBound R x) :
@@ -122,7 +122,7 @@ lemma PrimeAt.meet (p : PrimeAt R P) {s : Finset (Span F)}
   | empty => exact ⟨1, by silk, by silk, by simp⟩
   | @insert I s _ ih =>
     rw [Finset.forall_mem_insert] at h
-    obtain ⟨x,_,_⟩ := IsConcreteLE.not_le_iff_exists.mp h.1.2
+    obtain ⟨x,_,_⟩ := not_le_iff_exists_mem_notMem.mp h.1.2
     obtain ⟨a,ha,ga,w⟩ := ih h.2
     refine ⟨x*a, ?_⟩
     rw [Finset.forall_mem_insert]

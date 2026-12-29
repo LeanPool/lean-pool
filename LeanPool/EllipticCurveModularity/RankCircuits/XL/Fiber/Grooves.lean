@@ -40,7 +40,7 @@ variable (A : Page q)
 
 lemma panel_line {g h : Reel q}
     (e : A.panel (whirl g) = A.panel (whirl h)) :
-    line A.n g.1 = line A.n h.1 := by
+    line A.n g.val = line A.n h.val := by
   rw [line_eq_iff,← A.peg_small,← (A.same ..).mp e (A.peg_mem _),A.peg_small]
   exact col_in_line
 
@@ -66,25 +66,25 @@ lemma base_le : (A.bottom.land x.seat).R ≤ x.R :=
   (mono_land A.bottom_le x.seat).trans (le_of_eq (congrArg Point.R x.lands))
 
 lemma gen (g : Reel q) :
-    x.m = x.R * (⌜A.rib g.1⌝ + ⌜A.rib (g.1*turn)⌝ + ⌜A.z⌝) := by
+    x.m = x.R * (⌜A.rib g.val⌝ + ⌜A.rib (g.val*turn)⌝ + ⌜A.z⌝) := by
   have h := extend_m A.bottom_le rfl x.seat
   have e : (A.bottom.land x.seat).m =
-      (A.bottom.land x.seat).R * (⌜A.rib g.1⌝ + ⌜A.rib (g.1*turn)⌝) :=
+      (A.bottom.land x.seat).R * (⌜A.rib g.val⌝ + ⌜A.rib (g.val*turn)⌝) :=
     k.bottom.join A.bottom_min g
   rw [x.lands,e] at h
-  silk [base_le (x := x),k.rib g.1,k.rib (g.1*turn),x.kit]
+  silk [base_le (x := x),k.rib g.val,k.rib (g.val*turn),x.kit]
 
 lemma pair (g : Reel q) :
     ∃ I, Pocket x.R I ∧ Slender x.R x.m I ∧
-      ∀ h : Reel q, line A.n h.1 = line A.n g.1 →
+      ∀ h : Reel q, line A.n h.val = line A.n g.val →
         I ≤ (A.panel (whirl h)).W * ⌜A.z⌝ := by
   have l := x.kit
-  have m := k.rib g.1
-  refine ⟨x.R * (⌜A.rib g.1⌝ + ⌜A.z⌝), by silk,
-    ⟨_,k.rib (g.1*turn),by silk [k.gen g]⟩, fun h e => ?_⟩
+  have m := k.rib g.val
+  refine ⟨x.R * (⌜A.rib g.val⌝ + ⌜A.z⌝), by silk,
+    ⟨_,k.rib (g.val*turn),by silk [k.gen g]⟩, fun h e => ?_⟩
   have i := (x.on_panel (whirl h)).mp (k.on _)
   have b := (A.tick (whirl h)).vanishes.mpr ⟨A.peg_mem _,rib_small e⟩
-  change A.rib g.1 ∈ _ at b
+  change A.rib g.val ∈ _ at b
   silk [(A.tick (whirl h)).ring]
 
 lemma slit (i : A.Panel) : x.Slit i := by
@@ -100,7 +100,7 @@ end Point.Knot
 variable (A)
 
 lemma line_panel (g h : Reel q) :
-    line A.n g.1 = line A.n h.1 ↔ A.panel (whirl g) = A.panel (whirl h) := by
+    line A.n g.val = line A.n h.val ↔ A.panel (whirl g) = A.panel (whirl h) := by
   refine ⟨fun e => ?_,A.panel_line⟩
   by_cases z : A.n = 0
   · exact (A.tame_panel z).allEq ..

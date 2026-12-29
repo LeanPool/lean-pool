@@ -63,9 +63,9 @@ lemma real_moment (m n : ℕ) (l : List Knob) (ne : l ≠ []) :
       Units.val_mul,val_real_ray,Complex.ofReal_mul,mul_pow,mono_scale]
     ring
   · intro k
-    simp only [wire,M,δ,rots_real_det k.2,Units.val_one,Complex.ofReal_one,one_pow,one_mul]
+    simp only [wire,M,δ,rots_real_det k.property,Units.val_one,Complex.ofReal_one,one_pow,one_mul]
     rw [← grid_eq,mul_one]
-    have inv := letter_conj k.2
+    have inv := letter_conj k.property
     have e : ((k:GL2 ℝ).c : ℂ) * (-Complex.I) + (k:GL2 ℝ).d = (letter k)⁻¹ := by
       simpa [letter] using inv
     rw [e]
@@ -165,8 +165,8 @@ lemma complex_moment (m n : ℕ) (l : List Knob) (ne : l ≠ []) :
     ring
   · intro k
     have r : rowSize (k:GL2 ℂ) = 1 := by
-      simpa [rowSize] using rowSize_mul_orth 1 k.2.1
-    simpa [M,δ,orth_det k.2.1,r] using loom_eq n k
+      simpa [rowSize] using rowSize_mul_orth 1 k.property.1
+    simpa [M,δ,orth_det k.property.1,r] using loom_eq n k
   · rintro ⟨i,j⟩
     by_cases h : i = j
     · subst i; rfl

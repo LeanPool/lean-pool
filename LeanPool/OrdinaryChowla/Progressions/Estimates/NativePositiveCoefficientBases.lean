@@ -40,7 +40,7 @@ theorem exists_positive_coefficient_basis (a : BoxedDegreeIndex bound) {p : ℝ}
     intro j k
     have hz : (Module.finBasis ℚ (⊥ : Submodule ℚ L) j).val = 0 :=
       (Module.finBasis ℚ (⊥ : Submodule ℚ L) j).property
-    rw [hz, map_zero, Finsupp.zero_apply]
+    rw [hz, map_zero, zero_apply]
     exact rationalHeightLE_zero (one_le_ceil_exp p)
   · have hU : M.filtration.positiveCoefficientLayer a = M.filtration.layer (fun i =>
       (a i).val) := by

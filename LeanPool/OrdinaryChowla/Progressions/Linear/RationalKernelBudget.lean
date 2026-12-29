@@ -34,7 +34,7 @@ theorem rationalKernelHeight_le_budget (r H : ℕ) {p : ℝ} (hp : 0 ≤ p)
     exact mul_le_mul hsolve hH (Nat.cast_nonneg _) (by positivity)
   have hpower := pow_le_pow_left₀ (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
     hbase r
-  rw [← Real.exp_nat_mul] at hpower
+  rw [← Real.exp_natCast_mul] at hpower
   have hbound : (rationalKernelHeight r H : ℝ) ≤
       Real.exp (1 + (r : ℝ) + (r : ℝ) * ((p + 2) ^ 5 + p)) := by
     unfold rationalKernelHeight

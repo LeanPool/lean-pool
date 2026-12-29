@@ -10,6 +10,7 @@ module
 public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Base.Boxes
 public import LeanPool.EllipticCurveModularity.RankCircuits.LT.CFT.Local.Done
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-! # Openness of local and adelic norm maps -/
 

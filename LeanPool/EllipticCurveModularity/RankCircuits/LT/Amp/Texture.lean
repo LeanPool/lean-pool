@@ -110,23 +110,23 @@ lemma texture_singleton (b : Bank G X) (i) [IsTopologicalGroup (X i)]
     [LocallyCompactSpace (X i)] [MeasurableSpace (X i)] [BorelSpace (X i)]
     {D : Amp (X i)} (d : D.Smooth) : b.Texture {i} (D.push (b.send i)) :=
   ⟨_,d.push_equiv (b.localZone i).symm,
-    push_push D (b.localZone i).symm.toHomeomorph.continuous continuous_subtype_val⟩
+    push_push D (b.localZone i).symm.toHomeomorph.continuous continuous_subtypeVal⟩
 
 omit [SecondCountableTopology G] in
 lemma texture_empty (b : Bank G X) : b.Texture ∅ 1 := by
   have : DiscreteTopology (b.zone ∅) := by rw [b.zone_empty]; infer_instance
-  exact ⟨1, smooth_one, push_one continuous_subtype_val⟩
+  exact ⟨1, smooth_one, push_one continuous_subtypeVal⟩
 
 lemma Texture.mul (h : b.Texture s A) (h' : b.Texture t B) (d : Disjoint s t) :
     b.Texture (s ∪ t) (A * B) := by
   obtain ⟨U,u,rfl⟩ := h
   obtain ⟨V,v,rfl⟩ := h'
   refine ⟨_,(u.prod v).push_equiv (b.splitZone d).symm,?_⟩
-  have cs : Continuous (b.zone s).subtype := continuous_subtype_val
-  have ct : Continuous (b.zone t).subtype := continuous_subtype_val
+  have cs : Continuous (b.zone s).subtype := continuous_subtypeVal
+  have ct : Continuous (b.zone t).subtype := continuous_subtypeVal
   rw [mul_def, prod_push U V cs ct, push_push _ (by fun_prop) continuous_mul,
     push_push _ (map_continuous _) (show Continuous (b.zone (s ∪ t)).subtype
-      from continuous_subtype_val)]
+      from continuous_subtypeVal)]
   rfl
 
 lemma texture_noncommProd {α : Type*} (T : Finset α) (g : α → ι) (inj : Function.Injective g)
@@ -150,7 +150,7 @@ lemma Texture.smooth_of_left
     (l : ∀ᶠ g in 𝓝 1, g ∈ b.zone sᶜ → point g * (A * B) = A * B) :
     (A * B).Smooth := by
   let p := (b.zone sᶜ).subtype
-  have c : Continuous p := continuous_subtype_val
+  have c : Continuous p := continuous_subtypeVal
   have e : {g | point (p g) * (A * B) = A * B} ∈ 𝓝 1 := by
     have t := c.tendsto 1
     rw [map_one] at t

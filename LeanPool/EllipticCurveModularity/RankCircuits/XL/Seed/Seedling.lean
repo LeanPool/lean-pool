@@ -77,7 +77,7 @@ private lemma expo {q : Nat.Primes} (ne : q ≠ trio) {n : ℕ}
     ((Nat.prime_dvd_prime_iff_eq q.prop trio.prop).mp d))
   rw [rootLevel,Nat.factorization_ordCompl,Finsupp.erase_ne (fun h ↦ ne (Subtype.ext h)),
     lvl,Nat.factorization_mul (by decide) (Int.natAbs_pos.mpr w.num_pos.ne').ne',
-    Finsupp.add_apply,Nat.factorization_eq_zero_of_not_dvd n3,zero_add]
+    add_apply,Nat.factorization_eq_zero_of_not_dvd n3,zero_add]
   by_cases d : q.val ∣ w.C.num.natAbs
   · have u : ¬q.val ∣ w.C.den := by
       intro h

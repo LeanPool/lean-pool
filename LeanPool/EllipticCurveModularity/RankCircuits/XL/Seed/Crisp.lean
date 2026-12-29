@@ -239,7 +239,7 @@ lemma exists_crisp [Finite G] : ∃ g, S.Crisp g := by
   by_cases d : (p:ℕ) ∣ Nat.card G
   · obtain ⟨i,_,hi,_⟩ := (Broad.mk S (S.full d)).darts
     exact ⟨i,hi.toCrisp⟩
-  exact S.exists_small (p.2.coprime_iff_not_dvd.mpr d).symm
+  exact S.exists_small (p.property.coprime_iff_not_dvd.mpr d).symm
 
 open scoped Classical in
 lemma Dimmed.zero [Finite G] {S : Spy p G}
@@ -247,7 +247,7 @@ lemma Dimmed.zero [Finite G] {S : Spy p G}
     {f} (u : S.beat.Sync r f) (x) : f x = 0 := by
   by_cases d : (p:ℕ) ∣ Nat.card G
   · exact (Broad.mk S (S.full d)).dim pale h u x
-  exact S.dim_small (p.2.coprime_iff_not_dvd.mpr d).symm pale h u x
+  exact S.dim_small (p.property.coprime_iff_not_dvd.mpr d).symm pale h u x
 
 namespace Broad
 variable (F : Broad p G)

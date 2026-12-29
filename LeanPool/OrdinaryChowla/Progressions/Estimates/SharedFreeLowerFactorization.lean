@@ -153,7 +153,7 @@ theorem exists_shared_free_full_orbit_factorization
     rw [← hsplit h, (hcommon d).2, (hdependent d).2] at hp
     convert hp using 1
     simp only [ε, ρ, A, NilpotentLieFiltration.PolynomialOrbit.logSum_log,
-      map_add, Finsupp.add_apply]
+      map_add, add_apply]
     abel
   obtain ⟨K, hK0, hprod, hK⟩ := T.exists_polynomialOrbit_factorization_rank_two (by omega)
     (fun _ : Unit => 1) (fun d : Fin s => Finsupp.single () (d.val + 1))

@@ -69,7 +69,7 @@ theorem ChartHeight.chart {v : ℕ → α → ℝ} {z : ℕ → ℝ}
   intro u
   rw [chartValue, corrected, B.eval_vector, coeffEval, mul_sum, ← sum_add_distrib]
   refine sum_congr rfl fun i _ => ?_
-  rw [chartPoint, mul_pow, ← Real.exp_nat_mul, show (i : ℝ) / Y * u = i * (u / Y) by ring]
+  rw [chartPoint, mul_pow, ← Real.exp_natCast_mul, show (i : ℝ) / Y * u = i * (u / Y) by ring]
   ring
 
 theorem chartPoint_shift (h : ℝ) {p q : ℕ} {x y u : ℝ}

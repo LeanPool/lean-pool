@@ -94,7 +94,7 @@ lemma sub_of_not_compact (h : ¬IsCompact (K : Set G)) : sub K = 0 := by
 lemma avg_sub (h : IsCompact (K : Set G)) : (sub K).Avg K := by
   have := isCompact_iff_compactSpace.mp h
   rw [sub_eq_haar]
-  apply avg_haar.push_of_surj continuous_subtype_val
+  apply avg_haar.push_of_surj continuous_subtypeVal
   · simp
   · intros; rfl
 
@@ -102,7 +102,7 @@ lemma sub_bound (K : Subgroup G) : (sub K).Bound 1 K := by
   by_cases h : IsCompact (K : Set G)
   · have := isCompact_iff_compactSpace.mp h
     rw [sub_eq_haar]
-    exact (bound_haar.push K.subtype).mono le_rfl (by rintro _ ⟨x,_,rfl⟩; exact x.2)
+    exact (bound_haar.push K.subtype).mono le_rfl (by rintro _ ⟨x,_,rfl⟩; exact x.property)
   rw [sub_of_not_compact h]
   exact (bound_zero _).mono zero_le_one (Set.Subset.refl _)
 

@@ -31,13 +31,13 @@ variable {σ L : Type*} [LieRing L] [LieAlgebra ℚ L] {s : ℕ}
 noncomputable def shiftPolynomialLayer (k : ℕ) : Submodule ℚ (VectorPolynomial σ ℚ L) where
   carrier := {p | ∀ α, coefficients p α ∈
     F.layer ((k + Finsupp.weight (fun _ : σ => 1) α + 1) / 2)}
-  zero_mem' := by intro α; simp only [map_zero, Finsupp.zero_apply, Submodule.zero_mem]
+  zero_mem' := by intro α; simp only [map_zero, zero_apply, Submodule.zero_mem]
   add_mem' hp hq := by
     intro α
-    simpa only [map_add, Finsupp.add_apply] using (F.layer _).add_mem (hp α) (hq α)
+    simpa only [map_add, add_apply] using (F.layer _).add_mem (hp α) (hq α)
   smul_mem' c p hp := by
     intro α
-    simpa only [map_smul, Finsupp.smul_apply] using (F.layer _).smul_mem c (hp α)
+    simpa only [map_smul, smul_apply] using (F.layer _).smul_mem c (hp α)
 
 theorem shiftPolynomialLayer_antitone : Antitone (F.shiftPolynomialLayer (σ := σ)) := by
   intro i j hij p hp α
@@ -100,7 +100,7 @@ theorem shiftPolynomialLayer_terminal :
   ext α
   have h := F.antitone (show s + 1 ≤
     (2 * s + 1 + Finsupp.weight (fun _ : σ => 1) α + 1) / 2 by omega) (hp α)
-  simpa only [F.terminal, Submodule.mem_bot, map_zero, Finsupp.zero_apply] using h
+  simpa only [F.terminal, Submodule.mem_bot, map_zero, zero_apply] using h
 
 end Erdos3.NilpotentLieFiltration
 
@@ -123,7 +123,7 @@ theorem pderiv_commute (i j : σ) (p : VectorPolynomial σ ℚ L) :
     rfl
   apply coefficients.injective
   ext α
-  simp only [coefficients_pderiv, Finsupp.add_apply,
+  simp only [coefficients_pderiv, add_apply,
     Finsupp.single_eq_of_ne hij, Finsupp.single_eq_of_ne (Ne.symm hij),
     Nat.add_zero, smul_smul]
   congr 1
@@ -493,6 +493,7 @@ theorem coefficients_torusDerivative {t : ℕ} (i : Fin t)
   have hdir (j : Fin t) : (RationalTorus.basis t i) j = if i = j then 1 else 0 := by
     rw [← RationalTorus.basis_repr t (RationalTorus.basis t i) j,
       (RationalTorus.basis t).repr_self, Finsupp.single_apply]
+    exact if_congr eq_comm rfl rfl
   change coefficients (directionalDerivative (fun j : Fin t => (RationalTorus.basis t i) j) p) α = _
   rw [coefficients_directionalDerivative]
   simp_rw [hdir]
@@ -507,9 +508,9 @@ theorem torusDerivative_monomial_height {ι : Type*} (b : Basis ι ℚ L)
   classical
   rw [coefficients_torusDerivative, coefficients_monomial]
   by_cases he : β = α + Finsupp.single i 1
-  · rw [he, Finsupp.single_eq_same, map_smul, Finsupp.smul_apply, b.repr_self]
+  · rw [he, Finsupp.single_eq_same, map_smul, smul_apply, b.repr_self]
     have hi := (Finsupp.le_weight (fun _ : Fin t => 1) (s := i) (by norm_num) β).trans hβ
-    rw [he, Finsupp.add_apply, Finsupp.single_eq_same] at hi
+    rw [he, add_apply, Finsupp.single_eq_same] at hi
     have hn : RationalHeightLE ((α i + 1 : ℕ) : ℚ) (s + 1) := by
       constructor
       · simpa only [Rat.num_natCast, Int.natAbs_natCast] using hi.trans (Nat.le_succ s)
@@ -520,7 +521,7 @@ theorem torusDerivative_monomial_height {ι : Type*} (b : Basis ι ℚ L)
       simpa only [Finsupp.single_eq_same, smul_eq_mul, mul_one, Nat.cast_add, Nat.cast_one] using hn
     · rw [Finsupp.single_eq_of_ne (Ne.symm hj), smul_zero]
       exact rationalHeightLE_zero (by omega)
-  · rw [Finsupp.single_eq_of_ne (Ne.symm he), smul_zero, map_zero, Finsupp.zero_apply]
+  · rw [Finsupp.single_eq_of_ne (Ne.symm he), smul_zero, map_zero, zero_apply]
     exact rationalHeightLE_zero (by omega)
 
 end VectorPolynomial
@@ -584,12 +585,12 @@ theorem polynomialShiftBasis_structure_height (hω : ∀ i, ω i ≤ s) {H : ℕ
           (Nat.le_max_left H (s + 1))
     · rw [F.polynomialShiftBasis_repr_inr]
       exact rationalHeightLE_zero (hH.trans (Nat.le_max_left _ _))
-  · rw [← lie_skew, map_neg, Finsupp.neg_apply]
+  · rw [← lie_skew, map_neg, neg_apply]
     exact ((F.polynomialShiftBasis_mixed_height b ω hF hω t j i k).mono (Nat.le_max_right _ _)).neg
   · exact (F.polynomialShiftBasis_mixed_height b ω hF hω t i j k).mono (Nat.le_max_right _ _)
   · rw [F.polynomialShiftBasis_inr, F.polynomialShiftBasis_inr,
       ← (LieAlgebra.SemiDirectSum.inr (F.adaptedShiftAction t)).map_lie,
-      RationalTorus.lie_eq_zero, map_zero, map_zero, Finsupp.zero_apply]
+      RationalTorus.lie_eq_zero, map_zero, map_zero, zero_apply]
     exact rationalHeightLE_zero (hH.trans (Nat.le_max_left _ _))
 
 end NilpotentLieFiltration

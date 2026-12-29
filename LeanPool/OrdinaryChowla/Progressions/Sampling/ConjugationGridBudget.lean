@@ -41,7 +41,7 @@ theorem conjugation_grid_allowance_le_exp (K s l D q : ℕ) {p : ℝ} (hp : 0 �
       simpa only [pow_two] using mul_le_mul hs_le hp_le hp (by linarith : 0 ≤ t)).trans
     exact pow_le_pow_right₀ (by linarith) (by dsimp [J]; omega)
   have hqpow : (q : ℝ) ^ s ≤ Real.exp ((s : ℝ) * p) := by
-    simpa only [← Real.exp_nat_mul] using pow_le_pow_left₀ (Nat.cast_nonneg q) hq s
+    simpa only [← Real.exp_natCast_mul] using pow_le_pow_left₀ (Nat.cast_nonneg q) hq s
   push_cast
   calc
     _ ≤ Real.exp p * Real.exp ((p + K) ^ K) * Real.exp ((s : ℝ) * p) :=

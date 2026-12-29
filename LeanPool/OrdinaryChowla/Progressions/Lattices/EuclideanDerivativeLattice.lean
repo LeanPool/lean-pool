@@ -184,7 +184,7 @@ theorem derivativeLattice_carrier [DecidableEq κ] :
       change (z j : ℝ) = (l : ℝ) * ((z j : ℝ) / l)
       field_simp
     · simp only [derivativeLatticeEquiv_apply, derivativeGridPoint, LinearMap.toMatrix'_mulVec,
-        LinearEquiv.coe_coe]
+        LinearEquiv.coe_toLinearMap]
   · rintro ⟨h, r, ⟨z, hz⟩, hv⟩
     have hdiv : (fun j => (z j : ℝ) / l) = r := by
       funext j
@@ -193,7 +193,7 @@ theorem derivativeLattice_carrier [DecidableEq κ] :
       field_simp
     refine ⟨h, z, hv.trans ?_⟩
     simp only [derivativeLatticeEquiv_apply, derivativeGridPoint, LinearMap.toMatrix'_mulVec, hdiv,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
 
 end Erdos3
 

@@ -1518,7 +1518,7 @@ theorem exact_allocation_test (κ : β → α → α → α → R) (l r : α)
     (action κ l r (word w) p).coeff 1=(action (cut κ wt cost) l r (word w) p).coeff 1 := by
   have h := (exact_allocation κ l r wt cost hc w le_rfl hp).2
   have hz := coeff_support h 1 (by simp [degree_one])
-  simpa only [MonoidAlgebra.coeff_sub, Finsupp.sub_apply,sub_eq_zero] using hz
+  simpa only [MonoidAlgebra.coeff_sub, sub_apply,sub_eq_zero] using hz
 end WeightedDeletion
 
 namespace RowTwo
@@ -1731,7 +1731,7 @@ theorem scalar_word (w s : List α) :
         have hh := congrArg FreeMonoid.toList h
         simpa using hh
       · intro h; subst s; rfl
-    simp only [he,eq_comm (a:=[]) (b:=s)]
+    simp only [eq_comm (a:=(1 : FreeMonoid (Option α))),he,eq_comm (a:=[]) (b:=s)]
   | append_singleton w k ih =>
     cases s using List.reverseRecOn with
     | nil =>
@@ -1753,7 +1753,7 @@ theorem scalar_word (w s : List α) :
           have := congrArg List.getLast? he
           simp only [List.getLast?_append,List.getLast?_singleton] at this
           exact h (Option.some.inj this)
-        simp only [MonoidAlgebra.coeff_zero,Finsupp.zero_apply,ite_eq_right he]
+        simp only [MonoidAlgebra.coeff_zero,zero_apply,ite_eq_right he]
 
 theorem test (p : A R α) (s : List α) :
     (action (κ (R:=R)) none none p (word (FreeMonoid.ofList (s.map some)))).coeff 1=
@@ -1765,11 +1765,11 @@ theorem test (p : A R α) (s : List α) :
       (word (FreeMonoid.ofList (s.map some)))).coeff 1 = (word (R:=R) w).coeff (FreeMonoid.ofList s)
     rw [show word (R:=R) w=word (FreeMonoid.ofList w.toList) from rfl, scalar_word]
     simp only [word,MonoidAlgebra.coeff_single,Finsupp.single_apply,
-      FreeMonoid.ofList.injEq]
+      FreeMonoid.ofList.injEq,eq_comm (a:=s)]
   | add p q hp hq => simp only [map_add,LinearMap.add_apply,MonoidAlgebra.coeff_add,
-      Finsupp.add_apply,hp,hq]
+      add_apply,hp,hq]
   | smul c p hp => simp only [map_smul,LinearMap.smul_apply,MonoidAlgebra.coeff_smul,
-      Finsupp.smul_apply,hp]
+      smul_apply,hp]
 end TerminalDeletion
 
 namespace Deletion
@@ -2028,7 +2028,7 @@ theorem exact_allocation_lower_test (κ : β → α → α → α → R) (l r : 
     (action κ l r (word w) p).coeff 1=(action (cut κ wt cost) l r (word w) p).coeff 1 := by
   have h := (exact_allocation_lower κ l r wt cost hc w hp).2
   have hz := coeff_support h 1 (by simp [degree_one])
-  simpa only [MonoidAlgebra.coeff_sub,Finsupp.sub_apply,sub_eq_zero] using hz
+  simpa only [MonoidAlgebra.coeff_sub,sub_apply,sub_eq_zero] using hz
 
 /-- The functional that evaluates an operator word on s and reads the coefficient of the
 empty word.
@@ -2036,9 +2036,9 @@ empty word.
 def scalar (κ : β → α → α → α → R) (l r : α) (s : FreeMonoid α) : A R β →ₗ[R] R where
   toFun p := (action κ l r p (word s)).coeff 1
   map_add' p q := by simp only [map_add,LinearMap.add_apply,MonoidAlgebra.coeff_add,
-    Finsupp.add_apply]
+    add_apply]
   map_smul' c p := by simp only [map_smul,LinearMap.smul_apply,MonoidAlgebra.coeff_smul,
-    Finsupp.smul_apply,RingHom.id_apply]
+    smul_apply,RingHom.id_apply]
 
 theorem scalar_cut_of_leading (κ : β → α → α → α → R) (l r : α)
     (wt : α → ℕ) (cost : β → ℕ)
@@ -2121,7 +2121,7 @@ theorem scalar_word (enc : α → β) (hi : Function.Injective enc) (l r : β)
         have hh := congrArg FreeMonoid.toList h
         simpa using hh
       · intro h; subst s; rfl
-    simp only [he,eq_comm (a:=[]) (b:=s)]
+    simp only [eq_comm (a:=(1 : FreeMonoid β)),he,eq_comm (a:=[]) (b:=s)]
   | append_singleton w k ih =>
     cases s using List.reverseRecOn with
     | nil =>
@@ -2144,7 +2144,7 @@ theorem scalar_word (enc : α → β) (hi : Function.Injective enc) (l r : β)
           have := congrArg List.getLast? he
           simp only [List.getLast?_append,List.getLast?_singleton] at this
           exact h (Option.some.inj this)
-        simp only [MonoidAlgebra.coeff_zero,Finsupp.zero_apply,ite_eq_right he]
+        simp only [MonoidAlgebra.coeff_zero,zero_apply,ite_eq_right he]
 
 omit [DecidableEq α] in
 theorem test (enc : α → β) (hi : Function.Injective enc) (l r : β)
@@ -2158,9 +2158,9 @@ theorem test (enc : α → β) (hi : Function.Injective enc) (l r : β)
       (word (R:=R) w).coeff (FreeMonoid.ofList s)
     rw [show word (R:=R) w=word (FreeMonoid.ofList w.toList) from rfl,scalar_word enc hi l r hr]
     simp only [word,MonoidAlgebra.coeff_single,Finsupp.single_apply,
-      FreeMonoid.ofList.injEq]
-  | add p q hp hq => simp only [map_add,MonoidAlgebra.coeff_add,Finsupp.add_apply,hp,hq]
-  | smul c p hp => simp only [map_smul,MonoidAlgebra.coeff_smul,Finsupp.smul_apply,hp]
+      FreeMonoid.ofList.injEq,eq_comm (a:=s)]
+  | add p q hp hq => simp only [map_add,MonoidAlgebra.coeff_add,add_apply,hp,hq]
+  | smul c p hp => simp only [map_smul,MonoidAlgebra.coeff_smul,smul_apply,hp]
 end EmbeddedTerminal
 
 namespace WordReversal
@@ -2203,15 +2203,15 @@ theorem rev_coeff (p : A R α) (w : FreeMonoid α) :
     change (rev (word v)).coeff w=(word (R:=R) v).coeff (star w)
     rw [rev_word]
     simp only [word,MonoidAlgebra.coeff_single,Finsupp.single_apply]
-    have he : (star v)=w ↔ v=(star w) := by
+    have he : w=(star v) ↔ (star w)=v := by
       constructor
       · intro h
-        rw [← h, star_star]
-      · intro h
         rw [h, star_star]
+      · intro h
+        rw [← h, star_star]
     rw [he]
-  | add p q hp hq => simp only [map_add,MonoidAlgebra.coeff_add,Finsupp.add_apply,hp,hq]
-  | smul c p hp => simp only [map_smul,MonoidAlgebra.coeff_smul,Finsupp.smul_apply,hp]
+  | add p q hp hq => simp only [map_add,MonoidAlgebra.coeff_add,add_apply,hp,hq]
+  | smul c p hp => simp only [map_smul,MonoidAlgebra.coeff_smul,smul_apply,hp]
 
 theorem rev_lie_charTwo [CharP R 2] (q : FreeLieAlgebra R α) : rev (embed q)=embed q := by
   induction q using freeLie_induction with

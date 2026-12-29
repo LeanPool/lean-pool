@@ -67,7 +67,7 @@ private lemma slip_scale (s : ℝ) (v : Spot K none) (c : G) (t : Ade K) (n : �
     erw [v.read_algebraMap, norm_algebraMap, norm_one, mul_one]
     change ‖Real.exp _‖ = _
     rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), Real.exp_neg,
-      Real.exp_nat_mul, inv_pow]
+      Real.exp_natCast_mul, inv_pow]
   rw [eqn]
 
 /-- Translate upper parameters by principal adeles to put them in

@@ -63,7 +63,7 @@ theorem rational_horizontal_basis_transport
     · rintro ⟨_, ⟨j, rfl⟩, rfl⟩
       exact ⟨_, ⟨j, rfl⟩, (hv j).symm⟩
   · have hreal : LinearIndependent ℝ (fun j => (1 : ℝ) ⊗ₜ[ℚ] v j) := by
-      simpa only [hv, Function.comp_def, LinearEquiv.coe_coe] using
+      simpa only [hv, Function.comp_def, LinearEquiv.coe_toLinearMap] using
         hQ.map' η.toLinearMap (LinearMap.ker_eq_bot.mpr η.injective)
     apply LinearIndependent.of_comp (TensorProduct.mk ℚ ℝ V 1)
     exact LinearIndependent.restrict_scalars' ℚ hreal

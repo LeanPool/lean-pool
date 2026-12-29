@@ -32,7 +32,7 @@ theorem mixed_cyclic_error_bound (s : ℕ) {d u e N : ℝ} (hd : 0 ≤ d) (hu : 
           Real.exp (-(e + (mixedCyclicErrorSlope s : ℝ) * u + mixedCyclicErrorBuffer s))) +
       12 * Real.exp (-(e + mixedCyclicErrorBuffer s)) + 2 / N ≤ Real.exp (-e) := by
   have hp (n : ℕ) : d ^ n ≤ Real.exp ((n : ℝ) * u) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ hd hdu n
   have hn : d ^ mixedRootTensorExponent s + 1 ≤
       2 * Real.exp ((mixedRootTensorExponent s : ℝ) * u) := by

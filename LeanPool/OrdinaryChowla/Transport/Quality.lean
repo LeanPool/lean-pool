@@ -80,7 +80,7 @@ lemma extract_insertCoord (z : Active w → ℝ) : extract b w (insertCoord b w 
   classical
   funext j
   change b.repr (∑ i, z i • b i.val) j.val = z j
-  simp [map_sum, Finsupp.finsetSum_apply, Basis.repr_self,
+  simp [map_sum, sum_apply, Basis.repr_self,
     Finsupp.single_apply, Subtype.val_inj]
 
 end
@@ -247,10 +247,10 @@ omit [Fintype ι] in
 lemma write_formula (z : Active B.weight → ℝ) (j : ι) :
     realCoords e (B.chart.write z) j = ∑ i, z i * (e.repr (B.basis i.val) j : ℝ) := by
   change (e.baseChange ℝ).repr (∑ i, z i • B.basis.baseChange ℝ i.val) j = _
-  rw [map_sum, Finsupp.finsetSum_apply]
+  rw [map_sum, sum_apply]
   apply Finset.sum_congr rfl
   intro i _
-  rw [map_smul, Finsupp.smul_apply, smul_eq_mul, Basis.baseChange_apply,
+  rw [map_smul, smul_apply, smul_eq_mul, Basis.baseChange_apply,
     Basis.baseChange_repr_tmul, Rat.smul_def, mul_one]
 
 omit [Fintype κ] in
@@ -340,14 +340,14 @@ lemma quality_one (F : NilpotentLieFiltration L s) (e : Basis ι ℚ L) (N : ℝ
 lemma Slow.inv (h : Slow F e N D a) : Slow F e N D a⁻¹ := by
   have he : (a⁻¹).log = -a.log := rfl
   intro α i
-  simpa only [he, realCoords, map_neg, Finsupp.neg_apply, abs_neg] using h α i
+  simpa only [he, realCoords, map_neg, neg_apply, abs_neg] using h α i
 
 lemma Gridded.inv (h : Gridded F e q r) : Gridded F e q r⁻¹ := by
   have he : (r⁻¹).log = -r.log := rfl
   intro α i
   obtain ⟨z, hz⟩ := h α i
   refine ⟨-z, ?_⟩
-  simp only [he, Int.cast_neg, hz, realCoords, map_neg, Finsupp.neg_apply, mul_neg]
+  simp only [he, Int.cast_neg, hz, realCoords, map_neg, neg_apply, mul_neg]
 
 /-- Joint allowance for smoothness and denominator growth in coordinates. -/
 def coordCap (d H D : ℕ) := max (d * H * D) (coordGrid d H D)

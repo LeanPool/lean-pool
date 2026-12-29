@@ -191,8 +191,8 @@ def taylorSeriesHom (x : ℂ) : analyticAtSubalgebra x →ₐ[ℂ] PowerSeries �
   toFun f := taylorSeries x f
   map_one' := taylorSeries_one x
   map_zero' := taylorSeries_zero x
-  map_mul' f g := taylorSeries_mul f.2 g.2
-  map_add' f g := taylorSeries_add f.2 g.2
+  map_mul' f g := taylorSeries_mul f.property g.property
+  map_add' f g := taylorSeries_add f.property g.property
   commutes' r := taylorSeries_const x r
 
 lemma taylorSeriesHom_apply (x f) : taylorSeriesHom x f = taylorSeries x f := rfl

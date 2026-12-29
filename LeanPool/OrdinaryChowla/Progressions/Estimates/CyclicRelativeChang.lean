@@ -303,7 +303,7 @@ theorem AddDissociatedMod.weighted_riesz_randomisation_le
   have hinner (t : Finset (AddChar G ℂ))
       (ht : t ∈ Delta.powerset.erase ∅) : ‖F t‖ ≤ q := by
     have htDelta : t ⊆ Delta := Finset.mem_powerset.mp (Finset.mem_of_mem_erase ht)
-    have ht0 : t.Nonempty := Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase ht)
+    have ht0 : t.Nonempty := Finset.ne_empty_iff_nonempty.mp (Finset.ne_of_mem_erase ht)
     calc
       ‖F t‖ ≤ ∑ u ∈ t.powerset,
           ‖signedCoefficient v t u *
