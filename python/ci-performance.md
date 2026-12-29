@@ -260,15 +260,19 @@ pull request's cache, so every run also uploads the `exposition-verify-receipts`
 artifact, and the queue reads those of the pull requests that it merges.
 
 Two single-threaded steps before the compilation became faster without changing
-their output:
+their output, measured on another machine:
 
 - The builder tried each identifier with every namespace that any earlier
   module had opened, and listed a namespace once for each module that opened it.
-  Listing it once took one file of `OrdinaryChowla` from 22.0 to 1.4 seconds.
+  Listing it once took all 3,619 files of the site from 8,047 to 682 seconds of
+  processor time. All of them stayed byte-identical.
 - The site generator walked every source one character at a time.
-  `source_reader.py` skips to the next comment or string instead. It is separate
-  from `source_text.py` because an edit to that file extracts every project
-  again.
+  `source_reader.py` skips to the next comment or string instead, which took a
+  site of 92 projects from 353 to 215 seconds. It is separate from
+  `source_text.py` because an edit to that file extracts every project again.
+
+A sample of 240 files took 5 seconds of processor time per file to compile, so
+the ten shards of a run that reuses nothing compile for about ten minutes each.
 
 ## Pull-request scheduling and project validation
 
