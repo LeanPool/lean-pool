@@ -85,7 +85,7 @@ private theorem CoveringComposition.exists_sheet_family {E X I : Type*} [Topolog
       · change (H (H.symm (⟨y, hy⟩, i))).2 = i
         simp
       · rw [← hH]
-        change (H (H.symm (⟨y, hy⟩, i))).1.1 = y
+        change (H (H.symm (⟨y, hy⟩, i))).1.val = y
         simp
   · ext e
     constructor
@@ -591,7 +591,7 @@ private instance
     TwoOpenTransition.totalMulAction {X G : Type*} [TopologicalSpace X] [TopologicalSpace G]
     [Group G] [DiscreteTopology G] (D : TwoOpenTransition X G) : MulAction G D.TotalSpace
     where
-  smul g p := ⟨p.proj, g * (show G from p.2)⟩
+  smul g p := ⟨p.proj, g * (show G from p.snd)⟩
   one_smul
     p := by
     rcases p with ⟨b, v⟩
@@ -651,7 +651,7 @@ private instance TwoOpenTransition.totalIsCancelSMul {X G : Type*} [TopologicalS
     IsCancelSMul G D.TotalSpace where
   right_cancel' g h p
     he := by
-    have he' := congrArg (fun q : D.TotalSpace => (q.2 : G)) he
+    have he' := congrArg (fun q : D.TotalSpace => (q.snd : G)) he
     exact mul_right_cancel he'
 
 private theorem TwoOpenTransition.proj_eq_iff_mem_orbit {X G : Type*} [TopologicalSpace X]

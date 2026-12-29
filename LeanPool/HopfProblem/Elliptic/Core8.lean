@@ -59,7 +59,7 @@ private def Elliptic.HigherHomology.periodCircleHomologyEquiv (j : Elliptic.Kind
 
 private theorem Elliptic.HigherHomology.splitPeriodTorusHomeomorph_comp_fibreIntoPeriodTorus
     (j : Elliptic.Kind) (p : Elliptic.FixedPeriod j) :
-    (splitPeriodTorusHomeomorph j p.val :
+    ((splitPeriodTorusHomeomorph j p.val).toContinuousMap :
             C(p.val.Torus,
               (PeriodTorusHigherHomology.CircleTopology.Circle) ×
                 PeriodTorusHigherHomology.ProductTorus 3)).comp
@@ -185,16 +185,16 @@ private theorem Elliptic.HigherHomology.DeckHomology.translatedProductMap_homolo
 
 private theorem Elliptic.HigherHomology.splitPeriodTorusHomeomorph_comp_affine (j : Elliptic.Kind)
     (p : Elliptic.FixedPeriod j) :
-    (splitPeriodTorusHomeomorph j p.val :
+    ((splitPeriodTorusHomeomorph j p.val).toContinuousMap :
             C(p.val.Torus,
               PeriodTorusHigherHomology.CircleTopology.Circle ×
                 PeriodTorusHigherHomology.ProductTorus 3)).comp
         ((periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus, p.val.Torus)) =
       (DeckHomology.translatedProductMap (1 / (j.order : ℝ))
-            (fibreTorusHomeomorph j :
+            ((fibreTorusHomeomorph j).toContinuousMap :
               C(PeriodTorusHigherHomology.ProductTorus 3,
                 PeriodTorusHigherHomology.ProductTorus 3))).comp
-        (splitPeriodTorusHomeomorph j p.val :
+        ((splitPeriodTorusHomeomorph j p.val).toContinuousMap :
           C(p.val.Torus,
             PeriodTorusHigherHomology.CircleTopology.Circle ×
               PeriodTorusHigherHomology.ProductTorus 3)) := by
@@ -210,7 +210,7 @@ private theorem Elliptic.HigherHomology.splitPeriodTorusHomology_affine_map (j :
           ((periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus, p.val.Torus)) n) =
       (SingularMayerVietoris.singularHomologyMap
             (PeriodTorusHigherHomology.circleProductMap
-              (fibreTorusHomeomorph j :
+              ((fibreTorusHomeomorph j).toContinuousMap :
                 C(PeriodTorusHigherHomology.ProductTorus 3,
                   PeriodTorusHigherHomology.ProductTorus 3)))
             n).comp
@@ -229,7 +229,7 @@ private theorem Elliptic.HigherHomology.splitPeriodTorusHomology_affine (j : Ell
           ((periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus, p.val.Torus)) n a) =
       SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.circleProductMap
-          (fibreTorusHomeomorph j :
+          ((fibreTorusHomeomorph j).toContinuousMap :
             C(PeriodTorusHigherHomology.ProductTorus 3,
               PeriodTorusHigherHomology.ProductTorus 3)))
         n
@@ -244,11 +244,11 @@ private theorem Elliptic.HigherHomology.periodCircleHomologyEquiv_affine (j : El
         (SingularMayerVietoris.singularHomologyMap
           ((periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus, p.val.Torus)) (n + 1) a) =
       (SingularMayerVietoris.singularHomologyMap
-          (fibreTorusHomeomorph j :
+          ((fibreTorusHomeomorph j).toContinuousMap :
             C(PeriodTorusHigherHomology.ProductTorus 3, PeriodTorusHigherHomology.ProductTorus 3))
           (n + 1) (periodCircleHomologyEquiv j p n a).1,
         SingularMayerVietoris.singularHomologyMap
-          (fibreTorusHomeomorph j :
+          ((fibreTorusHomeomorph j).toContinuousMap :
             C(PeriodTorusHigherHomology.ProductTorus 3, PeriodTorusHigherHomology.ProductTorus 3))
           n (periodCircleHomologyEquiv j p n a).2) := by
   change
@@ -263,7 +263,7 @@ private theorem Elliptic.HigherHomology.periodCircleHomologyEquiv_affine (j : El
   rw [splitPeriodTorusHomology_affine]
   exact
     PeriodTorusHigherHomology.circleProductHomologyEquiv_naturality
-      (fibreTorusHomeomorph j :
+      ((fibreTorusHomeomorph j).toContinuousMap :
         C(PeriodTorusHigherHomology.ProductTorus 3, PeriodTorusHigherHomology.ProductTorus 3))
       n _
 
@@ -275,11 +275,11 @@ private theorem Elliptic.HigherHomology.periodCircleHomologyEquiv_affine_symm (j
           ((periodAffineHomeomorph j p).symm.toContinuousMap : C(p.val.Torus, p.val.Torus)) (n +
               1) a) =
       (SingularMayerVietoris.singularHomologyMap
-          ((fibreTorusHomeomorph j).symm :
+          ((fibreTorusHomeomorph j).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.ProductTorus 3, PeriodTorusHigherHomology.ProductTorus 3))
           (n + 1) (periodCircleHomologyEquiv j p n a).1,
         SingularMayerVietoris.singularHomologyMap
-          ((fibreTorusHomeomorph j).symm :
+          ((fibreTorusHomeomorph j).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.ProductTorus 3, PeriodTorusHigherHomology.ProductTorus 3))
           n (periodCircleHomologyEquiv j p n a).2) := by
   let A := PeriodTorusHigherHomology.homeomorphHomologyEquiv (periodAffineHomeomorph j p) (n + 1)

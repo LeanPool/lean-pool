@@ -41,7 +41,7 @@ local notation:100 f " ∣[" k "] " a:100 => SlashAction.map k a f
 
 private def CuspHoneycombPositive.positiveCell (v : Fin 2 → ℤ) :
     Set CuspPositiveRetraction.PositiveCentralFibre :=
-  {q | (q.1 : ToricSpace.Space) ∈ ToricSpace.rayDivisor v}
+  {q | (q.val : ToricSpace.Space) ∈ ToricSpace.rayDivisor v}
 
 private theorem
     CuspHoneycombPositive.positiveCell_isClosed (v : Fin 2 → ℤ) : IsClosed (positiveCell v) :=
@@ -55,7 +55,7 @@ private theorem CuspHoneycombPositive.iUnion_positiveCell :
     (⋃ v : Fin 2 → ℤ, positiveCell v) = Set.univ := by
   apply Set.eq_univ_of_forall
   intro q
-  have hq : (q.1 : ToricSpace.Space) ∈ ToricSpace.time ⁻¹' {0} := q.2
+  have hq : (q.val : ToricSpace.Space) ∈ ToricSpace.time ⁻¹' {0} := q.property
   rw [ToricSpace.central_fibre_eq_rayDivisors] at hq
   obtain ⟨v, hv⟩ := Set.mem_iUnion.mp hq
   exact Set.mem_iUnion.mpr ⟨v, hv⟩
@@ -63,8 +63,9 @@ private theorem CuspHoneycombPositive.iUnion_positiveCell :
 private def CuspHoneycombPositive.positiveCellComponentHomeomorph (v : Fin 2 → ℤ) :
     positiveCell v ≃ₜ CuspHoneycombHexagon.PositiveComponent v
     where
-  toFun q := ⟨⟨q.1.1.1, q.2⟩, q.1.1.2⟩
-  invFun x := ⟨⟨⟨x.1.1, x.2⟩, ToricSpace.time_eq_zero_of_mem_rayDivisor x.1.2⟩, x.1.2⟩
+  toFun q := ⟨⟨q.val.val.val, q.property⟩, q.val.val.property⟩
+  invFun x := ⟨⟨⟨x.val.val, x.property⟩, ToricSpace.time_eq_zero_of_mem_rayDivisor x.val.property⟩,
+      x.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by
@@ -87,7 +88,7 @@ private theorem CuspHoneycombPositive.positiveCentralTranslate_mem_positiveCell
     CuspCollapse.positiveCentralTranslate C₀ u q ∈ positiveCell v ↔
       q ∈ positiveCell (v - ToricSpace.cuspVector u) :=
   ToricSpace.twistedTranslate_mem_rayDivisor (CuspPositive.positiveTwist C₀) u v
-    (q.1 : ToricSpace.Space)
+    (q.val : ToricSpace.Space)
 
 private def CuspHoneycombPositive.positiveE0CellHomeomorph (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (v : Fin 2 → ℤ) : CuspHoneycombHexagon.PositiveE0 ≃ₜ positiveCell v :=
@@ -564,71 +565,76 @@ private theorem
       and_self]
 
 private theorem CuspHoneycombHexagon.squareComplexCoordinates_vector (p : Square) :
-    (fun k : Fin 2 => (p.1 k : ℂ)) = ![(p.1 0 : ℂ), (p.1 1 : ℂ)] := by
+    (fun k : Fin 2 => (p.val k : ℂ)) = ![(p.val 0 : ℂ), (p.val 1 : ℂ)] := by
   ext k
   fin_cases k <;> rfl
 
 private theorem CuspHoneycombHexagon.squareComplexCoordinates_injective :
-    Function.Injective (fun p : Square => fun k : Fin 2 => (p.1 k : ℂ)) := by
+    Function.Injective (fun p : Square => fun k : Fin 2 => (p.val k : ℂ)) := by
   intro p q h
   apply Subtype.ext
   funext k
   exact Complex.ofReal_injective (congrFun h k)
 
 private theorem CuspHoneycombHexagon.chartPoint_square_eq_iff (i j : Fin 6) (p q : Square) :
-    chartPoint i (fun k => (p.1 k : ℂ)) = chartPoint j (fun k => (q.1 k : ℂ)) ↔
+    chartPoint i (fun k => (p.val k : ℂ)) = chartPoint j (fun k => (q.val k : ℂ)) ↔
       SquareRel i j p q := by
   obtain ⟨k, rfl⟩ : ∃ k : Fin 6, j = i + k := ⟨j - i, by rw [add_comm i (j - i), sub_add_cancel]⟩
   fin_cases k
   · change
-      chartPoint i (fun k => (p.1 k : ℂ)) = chartPoint (i + 0) (fun k => (q.1 k : ℂ)) ↔
+      chartPoint i (fun k => (p.val k : ℂ)) = chartPoint (i + 0) (fun k => (q.val k : ℂ)) ↔
         SquareRel i (i + 0) p q
     rw [add_zero, squareRel_self]
     exact ((chartPoint_injective i).comp squareComplexCoordinates_injective).eq_iff
   · change
-      chartPoint i (fun k => (p.1 k : ℂ)) = chartPoint (i + 1) (fun k => (q.1 k : ℂ)) ↔
+      chartPoint i (fun k => (p.val k : ℂ)) = chartPoint (i + 1) (fun k => (q.val k : ℂ)) ↔
         SquareRel i (i + 1) p q
     rw [squareComplexCoordinates_vector p, squareComplexCoordinates_vector q,
       chartPoint_eq_next_iff, squareRel_next]
     simpa only [and_assoc, and_comm, and_left_comm] using
-      (unitSquare_transition_one_iff (a := p.1 0) (b := p.1 1) (c := q.1 0) (d := q.1 1) (p.2 0)
-        (q.2 1))
+      (unitSquare_transition_one_iff (a := p.val 0) (b := p.val 1) (c := q.val 0) (d :=
+          q.val 1) (p.property 0)
+        (q.property 1))
   · change
-      chartPoint i (fun k => (p.1 k : ℂ)) = chartPoint (i + 2) (fun k => (q.1 k : ℂ)) ↔
+      chartPoint i (fun k => (p.val k : ℂ)) = chartPoint (i + 2) (fun k => (q.val k : ℂ)) ↔
         SquareRel i (i + 2) p q
     rw [squareComplexCoordinates_vector p, squareComplexCoordinates_vector q,
       chartPoint_eq_offset_two_iff, squareRel_add_two]
     simpa only [Fin.forall_fin_two, and_assoc] using
-      (unitSquare_transition_two_iff (a := p.1 0) (b := p.1 1) (c := q.1 0) (d := q.1 1) (p.2 0)
-        (p.2 1) (q.2 1))
+      (unitSquare_transition_two_iff (a := p.val 0) (b := p.val 1) (c := q.val 0) (d :=
+          q.val 1) (p.property 0)
+        (p.property 1) (q.property 1))
   · change
-      chartPoint i (fun k => (p.1 k : ℂ)) = chartPoint (i + 3) (fun k => (q.1 k : ℂ)) ↔
+      chartPoint i (fun k => (p.val k : ℂ)) = chartPoint (i + 3) (fun k => (q.val k : ℂ)) ↔
         SquareRel i (i + 3) p q
     rw [squareComplexCoordinates_vector p, squareComplexCoordinates_vector q,
       chartPoint_eq_offset_three_iff, squareRel_add_three]
     simpa only [Fin.forall_fin_two, and_assoc] using
-      (unitSquare_transition_three_iff (a := p.1 0) (b := p.1 1) (c := q.1 0) (d := q.1 1) (p.2 0)
-        (p.2 1) (q.2 0) (q.2 1))
+      (unitSquare_transition_three_iff (a := p.val 0) (b := p.val 1) (c := q.val 0) (d :=
+          q.val 1) (p.property 0)
+        (p.property 1) (q.property 0) (q.property 1))
   · change
-      chartPoint i (fun k => (p.1 k : ℂ)) = chartPoint (i + 4) (fun k => (q.1 k : ℂ)) ↔
+      chartPoint i (fun k => (p.val k : ℂ)) = chartPoint (i + 4) (fun k => (q.val k : ℂ)) ↔
         SquareRel i (i + 4) p q
     rw [squareComplexCoordinates_vector p, squareComplexCoordinates_vector q,
       chartPoint_eq_offset_four_iff, squareRel_add_four]
     simpa only [Fin.forall_fin_two, and_assoc] using
-      (unitSquare_transition_four_iff (a := p.1 0) (b := p.1 1) (c := q.1 0) (d := q.1 1) (p.2 0)
-        (p.2 1) (q.2 0))
+      (unitSquare_transition_four_iff (a := p.val 0) (b := p.val 1) (c := q.val 0) (d :=
+          q.val 1) (p.property 0)
+        (p.property 1) (q.property 0))
   · change
-      chartPoint i (fun k => (p.1 k : ℂ)) = chartPoint (i + 5) (fun k => (q.1 k : ℂ)) ↔
+      chartPoint i (fun k => (p.val k : ℂ)) = chartPoint (i + 5) (fun k => (q.val k : ℂ)) ↔
         SquareRel i (i + 5) p q
     rw [squareComplexCoordinates_vector p, squareComplexCoordinates_vector q,
       chartPoint_eq_previous_iff, squareRel_prev]
-    exact unitSquare_transition_five_iff (p.2 1) (q.2 0)
+    exact unitSquare_transition_five_iff (p.property 1) (q.property 0)
 
 private def CuspQuotient.componentBoundary (v : Fin 2 → ℤ) : Set (ToricSpace.rayDivisor 0) :=
   {x | (x : ToricSpace.Space) ∈ ToricSpace.rayDivisor v}
 
 private def CuspHoneycombHexagon.orientedSquare (i : Fin 6) (p : Square) : Square :=
-  if i = 1 ∨ i = 2 ∨ i = 3 then ⟨![p.1 1, p.1 0], by intro k; fin_cases k <;> exact p.2 _⟩ else p
+  if i = 1 ∨ i = 2 ∨ i = 3 then ⟨![p.val 1, p.val 0],
+      by intro k; fin_cases k <;> exact p.property _⟩ else p
 
 @[simp]
 private theorem CuspHoneycombHexagon.orientedSquare_involutive (i : Fin 6) (p : Square) :
@@ -640,27 +646,27 @@ private theorem CuspHoneycombHexagon.orientedSquare_involutive (i : Fin 6) (p : 
   · simp only [orientedSquare, Fin.isValue, hi, ↓reduceIte]
 
 private theorem CuspHoneycombHexagon.orientedCoordinates_square (i : Fin 6) (p : Square) :
-    orientedCoordinates i (fun k => (p.1 k : ℂ)) = fun k => ((orientedSquare i p).1 k : ℂ) := by
+    orientedCoordinates i (fun k => (p.val k : ℂ)) = fun k => ((orientedSquare i p).val k : ℂ) := by
   by_cases hi : i = 1 ∨ i = 2 ∨ i = 3
   · funext k
     fin_cases k <;> simp [orientedSquare, orientedCoordinates, hi]
   · simp only [orientedCoordinates, Fin.isValue, hi, ↓reduceIte, orientedSquare]
 
 private def CuspHoneycombHexagon.squarePoint (i : Fin 6) (p : Square) : PositiveE0 :=
-  ⟨chartPoint i (fun k => (p.1 k : ℂ)),
+  ⟨chartPoint i (fun k => (p.val k : ℂ)),
     by
     apply (affineInclusion_mem_positive_iff (ToricComponent.zeroChart i) _).mpr
     rw [orientedCoordinates_square]
-    exact ⟨(orientedSquare i p).1, fun k => ((orientedSquare i p).2 k).1, rfl⟩⟩
+    exact ⟨(orientedSquare i p).val, fun k => ((orientedSquare i p).property k).1, rfl⟩⟩
 
 @[simp]
 private theorem CuspHoneycombHexagon.squarePoint_coe (i : Fin 6) (p : Square) :
-    (squarePoint i p : ToricSpace.rayDivisor 0) = chartPoint i (fun k => (p.1 k : ℂ)) :=
+    (squarePoint i p : ToricSpace.rayDivisor 0) = chartPoint i (fun k => (p.val k : ℂ)) :=
   rfl
 
 private theorem
     CuspHoneycombHexagon.squarePoint_continuous (i : Fin 6) : Continuous (squarePoint i) := by
-  have h : Continuous (fun p : Square => fun k => (p.1 k : ℂ)) :=
+  have h : Continuous (fun p : Square => fun k => (p.val k : ℂ)) :=
     continuous_pi fun k =>
       Complex.continuous_ofReal.comp ((continuous_apply k).comp continuous_subtypeVal)
   exact ((chartPoint_continuous i).comp h).subtype_mk _
@@ -673,12 +679,12 @@ private theorem CuspHoneycombHexagon.squarePoint_eq_iff (i j : Fin 6) (p q : Squ
 private theorem CuspHoneycombHexagon.squarePoint_jointly_surjective (x : PositiveE0) :
     ∃ (i : Fin 6) (p : Square), squarePoint i p = x := by
   obtain ⟨i, r, hr, he⟩ := positiveE0_bounded_chart x
-  let p : Square := ⟨r.1, fun k => ⟨r.2 k, hr k⟩⟩
+  let p : Square := ⟨r.val, fun k => ⟨r.property k, hr k⟩⟩
   refine ⟨i, orientedSquare i p, Subtype.ext ?_⟩
   change
     ToricComponent.affineInclusion (ToricComponent.zeroChart i)
-        (orientedCoordinates i (fun k => ((orientedSquare i p).1 k : ℂ))) =
-      x.1
+        (orientedCoordinates i (fun k => ((orientedSquare i p).val k : ℂ))) =
+      x.val
   rw [orientedCoordinates_square, orientedSquare_involutive]
   exact congrArg Subtype.val he
 
@@ -703,9 +709,9 @@ private def CuspHoneycombHexagon.positiveBoundary (k : Fin 6) : Set PositiveE0 :
 
 private theorem
     CuspHoneycombHexagon.squarePoint_mem_positiveBoundary_iff (i k : Fin 6) (p : Square) :
-    squarePoint i p ∈ positiveBoundary k ↔ (k = i ∧ p.1 0 = 0) ∨ (k = i + 1 ∧ p.1 1 = 0) := by
+    squarePoint i p ∈ positiveBoundary k ↔ (k = i ∧ p.val 0 = 0) ∨ (k = i + 1 ∧ p.val 1 = 0) := by
   change
-    (chartPoint i (fun j => (p.1 j : ℂ)) : ToricSpace.Space) ∈
+    (chartPoint i (fun j => (p.val j : ℂ)) : ToricSpace.Space) ∈
         ToricSpace.rayDivisor (ToricComponent.hexagonRay k) ↔
       _
   rw [chartPoint_mem_rayDivisor_iff]
@@ -778,20 +784,21 @@ private def CuspHoneycombHexagon.positiveBoundaryHexagonHomeomorph (k : Fin 6) :
     where
   toFun
     x :=
-    ⟨(positiveE0HexagonHomeomorph x.1 : Plane),
-      (positiveE0HexagonHomeomorph_mem_side_iff x.1 k).mpr x.2⟩
+    ⟨(positiveE0HexagonHomeomorph x.val : Plane),
+      (positiveE0HexagonHomeomorph_mem_side_iff x.val k).mpr x.property⟩
   invFun
     y :=
-    ⟨positiveE0HexagonHomeomorph.symm ⟨y.1, y.2.1⟩,
+    ⟨positiveE0HexagonHomeomorph.symm ⟨y.val, y.property.1⟩,
       by
       apply (positiveE0HexagonHomeomorph_mem_side_iff _ k).mp
-      simpa only [Homeomorph.apply_symm_apply] using y.2⟩
-  left_inv x := Subtype.ext (positiveE0HexagonHomeomorph.symm_apply_apply x.1)
+      simpa only [Homeomorph.apply_symm_apply] using y.property⟩
+  left_inv x := Subtype.ext (positiveE0HexagonHomeomorph.symm_apply_apply x.val)
   right_inv
     y := by
     apply Subtype.ext
     change
-      (positiveE0HexagonHomeomorph (positiveE0HexagonHomeomorph.symm ⟨y.1, y.2.1⟩) : Plane) = y.1
+      (positiveE0HexagonHomeomorph (positiveE0HexagonHomeomorph.symm ⟨y.val,
+          y.property.1⟩) : Plane) = y.val
     rw [Homeomorph.apply_symm_apply]
   continuous_toFun :=
     (continuous_subtypeVal.comp
@@ -945,7 +952,7 @@ private abbrev CuspHoneycombRadial.UnitSphere (E : Type*) [NormedAddCommGroup E]
 
 private theorem CuspHoneycombRadial.unitSphere_norm {E : Type*} [NormedAddCommGroup E]
     (x : UnitSphere E) : ‖(x : E)‖ = 1 :=
-  mem_sphere_zero_iff_norm.mp x.2
+  mem_sphere_zero_iff_norm.mp x.property
 
 private theorem CuspHoneycombRadial.unitSphere_ne_zero {E : Type*} [NormedAddCommGroup E]
     (x : UnitSphere E) : (x : E) ≠ 0 :=
@@ -953,19 +960,20 @@ private theorem CuspHoneycombRadial.unitSphere_ne_zero {E : Type*} [NormedAddCom
 
 private def CuspHoneycombRadial.direction {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x : { x : E // x ≠ 0 }) : UnitSphere E :=
-  ⟨NormedSpace.normalize x.1, mem_sphere_zero_iff_norm.mpr (NormedSpace.norm_normalize x.2)⟩
+  ⟨NormedSpace.normalize x.val,
+      mem_sphere_zero_iff_norm.mpr (NormedSpace.norm_normalize x.property)⟩
 
 private theorem CuspHoneycombRadial.direction_continuous {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] : Continuous (direction (E := E)) := by
   apply Continuous.subtype_mk
   exact
     (continuous_subtypeVal.norm.inv₀
-          (fun x : { x : E // x ≠ 0 } => norm_ne_zero_iff.mpr x.2)).smul
+          (fun x : { x : E // x ≠ 0 } => norm_ne_zero_iff.mpr x.property)).smul
       continuous_subtypeVal
 
 private theorem CuspHoneycombRadial.norm_smul_direction {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (x : { x : E // x ≠ 0 }) : ‖x.1‖ • (direction x : E) = x.1 :=
-  NormedSpace.norm_smul_normalize x.1
+    [NormedSpace ℝ E] (x : { x : E // x ≠ 0 }) : ‖x.val‖ • (direction x : E) = x.val :=
+  NormedSpace.norm_smul_normalize x.val
 
 private theorem
     CuspHoneycombRadial.direction_sphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -974,7 +982,7 @@ private theorem
 
 private def CuspHoneycombRadial.radialOffZero_mo1973_11510 {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (e : UnitSphere E ≃ₜ UnitSphere E) (x : { x : E // x ≠ 0 }) : E :=
-  ‖x.1‖ • (e (direction x) : E)
+  ‖x.val‖ • (e (direction x) : E)
 
 private theorem CuspHoneycombRadial.radialOffZero_continuous_mo1973_11511 {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (e : UnitSphere E ≃ₜ UnitSphere E) :
@@ -1059,7 +1067,7 @@ private theorem
   rw [continuousOn_iff_continuous_domRestrict]
   exact
     (radialOffZero_continuous_mo1973_11511 e).congr
-      (fun x : { x : E // x ≠ 0 } => (radialMap_apply_of_ne_zero e x.2).symm)
+      (fun x : { x : E // x ≠ 0 } => (radialMap_apply_of_ne_zero e x.property).symm)
 
 private theorem CuspHoneycombRadial.radialMap_continuous {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (e : UnitSphere E ≃ₜ UnitSphere E) : Continuous (radialMap e) := by
@@ -1170,7 +1178,8 @@ private theorem CuspHoneycombRadial.boundarySetExtension_frontier {E : Type*} [N
     [NormedSpace ℝ E] {K : Set E} (hconv : Convex ℝ K) (hclosed : IsClosed K)
     (hbounded : Bornology.IsBounded K) (hne : (interior K).Nonempty)
     (e : frontier K ≃ₜ frontier K) (x : frontier K) :
-    (boundarySetExtension hconv hclosed hbounded hne e ⟨(x : E), hclosed.frontier_subset x.2⟩ :
+    (boundarySetExtension hconv hclosed hbounded hne e ⟨(x : E),
+        hclosed.frontier_subset x.property⟩ :
         E) =
       (e x : E) :=
   boundaryExtension_frontier hconv hclosed hbounded hne e x
@@ -1183,25 +1192,26 @@ private def CuspHoneycombHexagon.positiveE0BoundaryHexagonHomeomorph :
     where
   toFun
     x :=
-    ⟨(positiveE0HexagonHomeomorph x.1 : Plane),
+    ⟨(positiveE0HexagonHomeomorph x.val : Plane),
       by
       rw [frontier_hexagon]
-      exact (positiveE0HexagonHomeomorph_mem_boundary_iff x.1).mpr x.2⟩
+      exact (positiveE0HexagonHomeomorph_mem_boundary_iff x.val).mpr x.property⟩
   invFun
     y :=
-    ⟨positiveE0HexagonHomeomorph.symm ⟨y.1, hexagon_isClosed.frontier_subset y.2⟩,
+    ⟨positiveE0HexagonHomeomorph.symm ⟨y.val, hexagon_isClosed.frontier_subset y.property⟩,
       by
       apply (positiveE0HexagonHomeomorph_mem_boundary_iff _).mp
-      simpa only [Homeomorph.apply_symm_apply, ← frontier_hexagon] using y.2⟩
-  left_inv x := Subtype.ext (positiveE0HexagonHomeomorph.symm_apply_apply x.1)
+      simpa only [Homeomorph.apply_symm_apply, ← frontier_hexagon] using y.property⟩
+  left_inv x := Subtype.ext (positiveE0HexagonHomeomorph.symm_apply_apply x.val)
   right_inv
     y := by
     apply Subtype.ext
     change
       (positiveE0HexagonHomeomorph
-            (positiveE0HexagonHomeomorph.symm ⟨y.1, hexagon_isClosed.frontier_subset y.2⟩) :
+            (positiveE0HexagonHomeomorph.symm ⟨y.val,
+                hexagon_isClosed.frontier_subset y.property⟩) :
           Plane) =
-        y.1
+        y.val
     rw [Homeomorph.apply_symm_apply]
   continuous_toFun := by
     apply Continuous.subtype_mk
@@ -1215,7 +1225,7 @@ private def CuspHoneycombHexagon.positiveE0BoundaryHexagonHomeomorph :
 @[simp]
 private theorem
     CuspHoneycombHexagon.positiveE0BoundaryHexagonHomeomorph_coe (x : PositiveE0Boundary) :
-    (positiveE0BoundaryHexagonHomeomorph x : Plane) = (positiveE0HexagonHomeomorph x.1 : Plane) :=
+    (positiveE0BoundaryHexagonHomeomorph x : Plane) = (positiveE0HexagonHomeomorph x.val : Plane) :=
   rfl
 
 private def
@@ -1250,7 +1260,7 @@ private theorem CuspHoneycombHexagon.positiveE0BoundaryExtension_boundary
         (positiveE0HexagonHomeomorph.symm
           (CuspHoneycombRadial.boundarySetExtension hexagon_convex hexagon_isClosed
             hexagon_isBounded hexagon_interior_nonempty (polygonBoundaryConjugate b)
-            (positiveE0HexagonHomeomorph x.1))) =
+            (positiveE0HexagonHomeomorph x.val))) =
       _
   rw [Homeomorph.apply_symm_apply]
   apply Subtype.ext
@@ -1266,7 +1276,7 @@ private def
 
 @[simp]
 private theorem CuspHoneycombHexagon.positiveBoundaryArc_hexagon (k : Fin 6) (t : unitInterval) :
-    (positiveE0HexagonHomeomorph (positiveBoundaryArc k t).1 : Plane) =
+    (positiveE0HexagonHomeomorph (positiveBoundaryArc k t).val : Plane) =
       (1 - (t : ℝ)) • vertex (k - 1) + (t : ℝ) • vertex k := by
   change
     (positiveBoundaryHexagonHomeomorph k
@@ -1278,7 +1288,7 @@ private theorem CuspHoneycombHexagon.positiveBoundaryArc_hexagon (k : Fin 6) (t 
 
 @[simp]
 private theorem CuspHoneycombHexagon.positiveBoundaryArc_zero (k : Fin 6) :
-    (positiveBoundaryArc k 0).1 = squarePoint (k - 1) cornerZero := by
+    (positiveBoundaryArc k 0).val = squarePoint (k - 1) cornerZero := by
   apply positiveE0HexagonHomeomorph.injective
   apply Subtype.ext
   rw [positiveBoundaryArc_hexagon, positiveE0HexagonHomeomorph_cornerZero]
@@ -1286,24 +1296,24 @@ private theorem CuspHoneycombHexagon.positiveBoundaryArc_zero (k : Fin 6) :
 
 @[simp]
 private theorem CuspHoneycombHexagon.positiveBoundaryArc_one (k : Fin 6) :
-    (positiveBoundaryArc k 1).1 = squarePoint k cornerZero := by
+    (positiveBoundaryArc k 1).val = squarePoint k cornerZero := by
   apply positiveE0HexagonHomeomorph.injective
   apply Subtype.ext
   rw [positiveBoundaryArc_hexagon, positiveE0HexagonHomeomorph_cornerZero]
   simp only [Icc.coe_one, sub_self, Fin.isValue, zero_smul, one_smul, zero_add]
 
 private theorem CuspHoneycombHexagon.positiveBoundaryArc_zero_coe (k : Fin 6) :
-    (((positiveBoundaryArc k 0).1 : ToricSpace.rayDivisor 0) : ToricSpace.Space) =
+    (((positiveBoundaryArc k 0).val : ToricSpace.rayDivisor 0) : ToricSpace.Space) =
       ToricSpace.inclusion (ToricComponent.zeroTriangle (k - 1)) 0 := by
   rw [positiveBoundaryArc_zero, squarePoint_cornerZero_coe]
 
 private theorem CuspHoneycombHexagon.positiveBoundaryArc_one_coe (k : Fin 6) :
-    (((positiveBoundaryArc k 1).1 : ToricSpace.rayDivisor 0) : ToricSpace.Space) =
+    (((positiveBoundaryArc k 1).val : ToricSpace.rayDivisor 0) : ToricSpace.Space) =
       ToricSpace.inclusion (ToricComponent.zeroTriangle k) 0 := by
   rw [positiveBoundaryArc_one, squarePoint_cornerZero_coe]
 
 private theorem CuspHoneycombHexagon.positiveBoundaryArc_next_endpoint (k : Fin 6) :
-    (positiveBoundaryArc k 1).1 = (positiveBoundaryArc (k + 1) 0).1 := by
+    (positiveBoundaryArc k 1).val = (positiveBoundaryArc (k + 1) 0).val := by
   rw [positiveBoundaryArc_one, positiveBoundaryArc_zero, add_sub_cancel_right]
 
 private theorem CuspHoneycombHexagon.positiveBoundary_inter_next (k : Fin 6) :
@@ -1339,7 +1349,7 @@ private theorem
 
 private def CuspHoneycombHexagon.boundaryArcInclusion (k : Fin 6) (x : positiveBoundary k) :
     (⋃ j : Fin 6, positiveBoundary j) :=
-  ⟨x.1, Set.mem_iUnion.mpr ⟨k, x.2⟩⟩
+  ⟨x.val, Set.mem_iUnion.mpr ⟨k, x.property⟩⟩
 
 private theorem CuspHoneycombHexagon.boundaryArcInclusion_continuous (k : Fin 6) :
     Continuous (boundaryArcInclusion k) :=
@@ -1360,16 +1370,16 @@ private theorem CuspHoneycombHexagon.boundaryArcProjection_surjective
     (P : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k) :
     Function.Surjective (boundaryArcProjection P) := by
   intro x
-  obtain ⟨k, hk⟩ := Set.mem_iUnion.mp x.2
-  obtain ⟨t, ht⟩ := (P k).surjective ⟨x.1, hk⟩
+  obtain ⟨k, hk⟩ := Set.mem_iUnion.mp x.property
+  obtain ⟨t, ht⟩ := (P k).surjective ⟨x.val, hk⟩
   refine ⟨(k, t), ?_⟩
   apply Subtype.ext
-  change (P k t).1 = x.1
-  exact congrArg (fun y : positiveBoundary k => y.1) ht
+  change (P k t).val = x.val
+  exact congrArg (fun y : positiveBoundary k => y.val) ht
 
 private theorem CuspHoneycombHexagon.boundaryArcFamily_eq_self_iff
     (P : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k) (i : Fin 6) (t u : unitInterval) :
-    (P i t).1 = (P i u).1 ↔ t = u := by
+    (P i t).val = (P i u).val ↔ t = u := by
   constructor
   · intro h
     exact (P i).injective (Subtype.ext h)
@@ -1378,16 +1388,16 @@ private theorem CuspHoneycombHexagon.boundaryArcFamily_eq_self_iff
 
 private theorem CuspHoneycombHexagon.boundaryArcFamily_eq_next_iff
     (P : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k)
-    (hP0 : ∀ k, (P k 0).1 = (positiveBoundaryArc k 0).1)
-    (hP1 : ∀ k, (P k 1).1 = (positiveBoundaryArc k 1).1) (i : Fin 6) (t u : unitInterval) :
-    (P i t).1 = (P (i + 1) u).1 ↔ t = 1 ∧ u = 0 := by
+    (hP0 : ∀ k, (P k 0).val = (positiveBoundaryArc k 0).val)
+    (hP1 : ∀ k, (P k 1).val = (positiveBoundaryArc k 1).val) (i : Fin 6) (t u : unitInterval) :
+    (P i t).val = (P (i + 1) u).val ↔ t = 1 ∧ u = 0 := by
   constructor
   · intro h
-    have hm : (P i t).1 ∈ positiveBoundary i ∩ positiveBoundary (i + 1) := by
-      refine ⟨(P i t).2, ?_⟩
+    have hm : (P i t).val ∈ positiveBoundary i ∩ positiveBoundary (i + 1) := by
+      refine ⟨(P i t).property, ?_⟩
       rw [h]
-      exact (P (i + 1) u).2
-    have hx : (P i t).1 = squarePoint i cornerZero := by
+      exact (P (i + 1) u).property
+    have hx : (P i t).val = squarePoint i cornerZero := by
       simpa only [positiveBoundary_inter_next, Set.mem_singleton_iff] using hm
     constructor
     · apply (P i).injective
@@ -1404,19 +1414,20 @@ private theorem CuspHoneycombHexagon.boundaryArcFamily_eq_next_iff
 
 private theorem CuspHoneycombHexagon.boundaryArcFamily_ne_nonadjacent
     (P : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k) {i j : Fin 6} (hij : i ≠ j)
-    (hnext : j ≠ i + 1) (hprev : i ≠ j + 1) (t u : unitInterval) : (P i t).1 ≠ (P j u).1 := by
+    (hnext : j ≠ i + 1) (hprev : i ≠ j + 1) (t u : unitInterval) : (P i t).val ≠ (P j u).val := by
   intro h
-  apply Set.disjoint_left.mp (positiveBoundary_disjoint_nonadjacent hij hnext hprev) (P i t).2
+  apply Set.disjoint_left.mp (positiveBoundary_disjoint_nonadjacent hij hnext hprev)
+      (P i t).property
   rw [h]
-  exact (P j u).2
+  exact (P j u).property
 
 private theorem CuspHoneycombHexagon.boundaryArcFamilies_sameFibres
     (P Q : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k)
-    (hP0 : ∀ k, (P k 0).1 = (positiveBoundaryArc k 0).1)
-    (hP1 : ∀ k, (P k 1).1 = (positiveBoundaryArc k 1).1)
-    (hQ0 : ∀ k, (Q k 0).1 = (positiveBoundaryArc k 0).1)
-    (hQ1 : ∀ k, (Q k 1).1 = (positiveBoundaryArc k 1).1) (i j : Fin 6) (t u : unitInterval) :
-    (P i t).1 = (P j u).1 ↔ (Q i t).1 = (Q j u).1 := by
+    (hP0 : ∀ k, (P k 0).val = (positiveBoundaryArc k 0).val)
+    (hP1 : ∀ k, (P k 1).val = (positiveBoundaryArc k 1).val)
+    (hQ0 : ∀ k, (Q k 0).val = (positiveBoundaryArc k 0).val)
+    (hQ1 : ∀ k, (Q k 1).val = (positiveBoundaryArc k 1).val) (i j : Fin 6) (t u : unitInterval) :
+    (P i t).val = (P j u).val ↔ (Q i t).val = (Q j u).val := by
   by_cases hij : i = j
   · subst j
     rw [boundaryArcFamily_eq_self_iff, boundaryArcFamily_eq_self_iff]
@@ -1425,7 +1436,7 @@ private theorem CuspHoneycombHexagon.boundaryArcFamilies_sameFibres
     rw [boundaryArcFamily_eq_next_iff P hP0 hP1, boundaryArcFamily_eq_next_iff Q hQ0 hQ1]
   by_cases hprev : i = j + 1
   · subst i
-    rw [eq_comm (a := (P (j + 1) t).1), eq_comm (a := (Q (j + 1) t).1),
+    rw [eq_comm (a := (P (j + 1) t).val), eq_comm (a := (Q (j + 1) t).val),
       boundaryArcFamily_eq_next_iff P hP0 hP1, boundaryArcFamily_eq_next_iff Q hQ0 hQ1]
   exact
     iff_of_false (boundaryArcFamily_ne_nonadjacent P hij hnext hprev t u)
@@ -1433,10 +1444,10 @@ private theorem CuspHoneycombHexagon.boundaryArcFamilies_sameFibres
 
 private theorem CuspHoneycombHexagon.boundaryArcProjection_sameFibres
     (P Q : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k)
-    (hP0 : ∀ k, (P k 0).1 = (positiveBoundaryArc k 0).1)
-    (hP1 : ∀ k, (P k 1).1 = (positiveBoundaryArc k 1).1)
-    (hQ0 : ∀ k, (Q k 0).1 = (positiveBoundaryArc k 0).1)
-    (hQ1 : ∀ k, (Q k 1).1 = (positiveBoundaryArc k 1).1) (a b : Fin 6 × unitInterval) :
+    (hP0 : ∀ k, (P k 0).val = (positiveBoundaryArc k 0).val)
+    (hP1 : ∀ k, (P k 1).val = (positiveBoundaryArc k 1).val)
+    (hQ0 : ∀ k, (Q k 0).val = (positiveBoundaryArc k 0).val)
+    (hQ1 : ∀ k, (Q k 1).val = (positiveBoundaryArc k 1).val) (a b : Fin 6 × unitInterval) :
     boundaryArcProjection P a = boundaryArcProjection P b ↔
       boundaryArcProjection Q a = boundaryArcProjection Q b := by
   have h := boundaryArcFamilies_sameFibres P Q hP0 hP1 hQ0 hQ1 a.1 b.1 a.2 b.2
@@ -1450,8 +1461,8 @@ private theorem CuspHoneycombHexagon.boundaryArcProjection_sameFibres
 
 private def CuspHoneycombHexagon.boundaryGluingHomeomorph
     (P : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k)
-    (hP0 : ∀ k, (P k 0).1 = (positiveBoundaryArc k 0).1)
-    (hP1 : ∀ k, (P k 1).1 = (positiveBoundaryArc k 1).1) :
+    (hP0 : ∀ k, (P k 0).val = (positiveBoundaryArc k 0).val)
+    (hP1 : ∀ k, (P k 1).val = (positiveBoundaryArc k 1).val) :
     (⋃ k : Fin 6, positiveBoundary k) ≃ₜ (⋃ k : Fin 6, positiveBoundary k) :=
   CommonFibres.homeomorph (boundaryArcProjection positiveBoundaryArc) (boundaryArcProjection P)
     (boundaryArcProjection_surjective positiveBoundaryArc)
@@ -1462,8 +1473,8 @@ private def CuspHoneycombHexagon.boundaryGluingHomeomorph
 @[simp]
 private theorem CuspHoneycombHexagon.boundaryGluingHomeomorph_apply
     (P : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k)
-    (hP0 : ∀ k, (P k 0).1 = (positiveBoundaryArc k 0).1)
-    (hP1 : ∀ k, (P k 1).1 = (positiveBoundaryArc k 1).1) (k : Fin 6) (t : unitInterval) :
+    (hP0 : ∀ k, (P k 0).val = (positiveBoundaryArc k 0).val)
+    (hP1 : ∀ k, (P k 1).val = (positiveBoundaryArc k 1).val) (k : Fin 6) (t : unitInterval) :
     boundaryGluingHomeomorph P hP0 hP1 (boundaryArcInclusion k (positiveBoundaryArc k t)) =
       boundaryArcInclusion k (P k t) :=
   CommonFibres.homeomorph_apply (boundaryArcProjection positiveBoundaryArc)
@@ -1477,42 +1488,42 @@ private noncomputable def
     CuspHoneycombHexagon.oppositePositiveBoundaryMap (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (x : positiveBoundary k) : positiveBoundary (k + 3) :=
   ⟨⟨⟨ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
-          (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.1.1 : ToricSpace.Space),
+          (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.val.val : ToricSpace.Space),
         by
         rw [ToricSpace.twistedTranslate_mem_rayDivisor, ToricSpace.cuspVector_cuspVector]
         simp only [zero_sub, neg_neg]
-        exact x.2⟩,
+        exact x.property⟩,
       CuspPositive.twistedTranslate_positiveTwist_preserves_positivePart C₀
-        (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) x.1.2⟩,
+        (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) x.val.property⟩,
     by
     change
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
-          (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.1.1 : ToricSpace.Space) ∈
+          (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.val.val : ToricSpace.Space) ∈
         ToricSpace.rayDivisor (ToricComponent.hexagonRay (k + 3))
     rw [ToricComponent.hexagonRay_opposite, ToricSpace.twistedTranslate_mem_rayDivisor,
       ToricSpace.cuspVector_cuspVector, sub_self]
-    exact x.1.1.2⟩
+    exact x.val.val.property⟩
 
 private noncomputable def CuspHoneycombHexagon.oppositePositiveBoundaryInv_mo1973_11577
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6) (y : positiveBoundary (k + 3)) :
     positiveBoundary k :=
   ⟨⟨⟨ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
-          (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (y.1.1 : ToricSpace.Space),
+          (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (y.val.val : ToricSpace.Space),
         by
         rw [ToricSpace.twistedTranslate_mem_rayDivisor, ToricSpace.cuspVector_neg,
           ToricSpace.cuspVector_cuspVector, neg_neg, zero_sub, ←
           ToricComponent.hexagonRay_opposite]
-        exact y.2⟩,
+        exact y.property⟩,
       CuspPositive.twistedTranslate_positiveTwist_preserves_positivePart C₀
-        (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) y.1.2⟩,
+        (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) y.val.property⟩,
     by
     change
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
-          (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (y.1.1 : ToricSpace.Space) ∈
+          (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (y.val.val : ToricSpace.Space) ∈
         ToricSpace.rayDivisor (ToricComponent.hexagonRay k)
     rw [ToricSpace.twistedTranslate_mem_rayDivisor, ToricSpace.cuspVector_neg,
       ToricSpace.cuspVector_cuspVector, neg_neg, sub_self]
-    exact y.1.1.2⟩
+    exact y.val.val.property⟩
 
 private noncomputable def CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorph
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6) : positiveBoundary k ≃ₜ positiveBoundary (k + 3)
@@ -1528,8 +1539,8 @@ private noncomputable def CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorp
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
           (-ToricSpace.cuspVector (ToricComponent.hexagonRay k))
           (ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
-            (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.1.1 : ToricSpace.Space)) =
-        (x.1.1 : ToricSpace.Space)
+            (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.val.val : ToricSpace.Space)) =
+        (x.val.val : ToricSpace.Space)
     rw [ToricSpace.twistedTranslate_add, neg_add_cancel, ToricSpace.twistedTranslate_zero]
   right_inv
     y := by
@@ -1540,8 +1551,8 @@ private noncomputable def CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorp
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
           (ToricSpace.cuspVector (ToricComponent.hexagonRay k))
           (ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
-            (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (y.1.1 : ToricSpace.Space)) =
-        (y.1.1 : ToricSpace.Space)
+            (-ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (y.val.val : ToricSpace.Space)) =
+        (y.val.val : ToricSpace.Space)
     rw [ToricSpace.twistedTranslate_add, add_neg_cancel, ToricSpace.twistedTranslate_zero]
   continuous_toFun := by
     apply Continuous.subtype_mk
@@ -1562,9 +1573,9 @@ private noncomputable def CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorp
 
 private theorem CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorph_coe
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6) (x : positiveBoundary k) :
-    ((oppositePositiveBoundaryHomeomorph C₀ k x).1.1 : ToricSpace.Space) =
+    ((oppositePositiveBoundaryHomeomorph C₀ k x).val.val : ToricSpace.Space) =
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
-        (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.1.1 : ToricSpace.Space) :=
+        (ToricSpace.cuspVector (ToricComponent.hexagonRay k)) (x.val.val : ToricSpace.Space) :=
   rfl
 
 private theorem CuspHoneycombHexagon.zeroTriangle_shift_opposite_previous (k : Fin 6) :
@@ -1604,9 +1615,10 @@ private theorem
   apply Subtype.ext
   apply Subtype.ext
   change
-    ((oppositePositiveBoundaryHomeomorph C₀ k (positiveBoundaryArc k (unitInterval.symm 0))).1.1 :
+    ((oppositePositiveBoundaryHomeomorph C₀ k (positiveBoundaryArc k
+        (unitInterval.symm 0))).val.val :
         ToricSpace.Space) =
-      ((positiveBoundaryArc (k + 3) 0).1.1 : ToricSpace.Space)
+      ((positiveBoundaryArc (k + 3) 0).val.val : ToricSpace.Space)
   rw [unitInterval.symm_zero, oppositePositiveBoundaryHomeomorph_coe, positiveBoundaryArc_one_coe,
     opposite_twistedTranslate_origin_current, positiveBoundaryArc_zero_coe]
   have hi : (k + 3) - 1 = k + 2 := by fin_cases k <;> decide
@@ -1618,9 +1630,10 @@ private theorem CuspHoneycombHexagon.reversedOppositeBoundaryArc_one (C₀ : Mat
   apply Subtype.ext
   apply Subtype.ext
   change
-    ((oppositePositiveBoundaryHomeomorph C₀ k (positiveBoundaryArc k (unitInterval.symm 1))).1.1 :
+    ((oppositePositiveBoundaryHomeomorph C₀ k (positiveBoundaryArc k
+        (unitInterval.symm 1))).val.val :
         ToricSpace.Space) =
-      ((positiveBoundaryArc (k + 3) 1).1.1 : ToricSpace.Space)
+      ((positiveBoundaryArc (k + 3) 1).val.val : ToricSpace.Space)
   rw [unitInterval.symm_one, oppositePositiveBoundaryHomeomorph_coe, positiveBoundaryArc_zero_coe,
     opposite_twistedTranslate_origin_previous, positiveBoundaryArc_one_coe]
 
@@ -1656,19 +1669,19 @@ private theorem CuspHoneycombHexagon.compatibleBoundaryArc_one (C₀ : Matrix (F
 
 private theorem
     CuspHoneycombHexagon.compatibleBoundaryArc_zero_point (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
-    (k : Fin 6) : (compatibleBoundaryArc C₀ k 0).1 = squarePoint (k - 1) cornerZero := by
+    (k : Fin 6) : (compatibleBoundaryArc C₀ k 0).val = squarePoint (k - 1) cornerZero := by
   rw [compatibleBoundaryArc_zero, positiveBoundaryArc_zero]
 
 private theorem CuspHoneycombHexagon.compatibleBoundaryArc_one_point (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
-    (k : Fin 6) : (compatibleBoundaryArc C₀ k 1).1 = squarePoint k cornerZero := by
+    (k : Fin 6) : (compatibleBoundaryArc C₀ k 1).val = squarePoint k cornerZero := by
   rw [compatibleBoundaryArc_one, positiveBoundaryArc_one]
 
 private theorem CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorph_twice_coe
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6) (x : positiveBoundary k) :
     ((oppositePositiveBoundaryHomeomorph C₀ (k + 3)
-              (oppositePositiveBoundaryHomeomorph C₀ k x)).1.1 :
+              (oppositePositiveBoundaryHomeomorph C₀ k x)).val.val :
         ToricSpace.Space) =
-      (x.1.1 : ToricSpace.Space) := by
+      (x.val.val : ToricSpace.Space) := by
   rw [oppositePositiveBoundaryHomeomorph_coe, oppositePositiveBoundaryHomeomorph_coe,
     ToricComponent.hexagonRay_opposite, ToricSpace.cuspVector_neg,
     ToricSpace.twistedTranslate_add, neg_add_cancel, ToricSpace.twistedTranslate_zero]
@@ -1683,23 +1696,23 @@ private theorem CuspHoneycombHexagon.compatibleBoundaryArc_opposite (C₀ : Matr
   fin_cases k
   · change
       ((oppositePositiveBoundaryHomeomorph C₀ 0
-                (positiveBoundaryArc 0 (unitInterval.symm (unitInterval.symm t)))).1.1 :
+                (positiveBoundaryArc 0 (unitInterval.symm (unitInterval.symm t)))).val.val :
           ToricSpace.Space) =
-        ((oppositePositiveBoundaryHomeomorph C₀ 0 (positiveBoundaryArc 0 t)).1.1 :
+        ((oppositePositiveBoundaryHomeomorph C₀ 0 (positiveBoundaryArc 0 t)).val.val :
           ToricSpace.Space)
     rw [unitInterval.symm_symm]
   · change
       ((oppositePositiveBoundaryHomeomorph C₀ 1
-                (positiveBoundaryArc 1 (unitInterval.symm (unitInterval.symm t)))).1.1 :
+                (positiveBoundaryArc 1 (unitInterval.symm (unitInterval.symm t)))).val.val :
           ToricSpace.Space) =
-        ((oppositePositiveBoundaryHomeomorph C₀ 1 (positiveBoundaryArc 1 t)).1.1 :
+        ((oppositePositiveBoundaryHomeomorph C₀ 1 (positiveBoundaryArc 1 t)).val.val :
           ToricSpace.Space)
     rw [unitInterval.symm_symm]
   · change
       ((oppositePositiveBoundaryHomeomorph C₀ 2
-                (positiveBoundaryArc 2 (unitInterval.symm (unitInterval.symm t)))).1.1 :
+                (positiveBoundaryArc 2 (unitInterval.symm (unitInterval.symm t)))).val.val :
           ToricSpace.Space) =
-        ((oppositePositiveBoundaryHomeomorph C₀ 2 (positiveBoundaryArc 2 t)).1.1 :
+        ((oppositePositiveBoundaryHomeomorph C₀ 2 (positiveBoundaryArc 2 t)).val.val :
           ToricSpace.Space)
     rw [unitInterval.symm_symm]
   · exact
@@ -1715,10 +1728,10 @@ private theorem CuspHoneycombHexagon.compatibleBoundaryArc_opposite (C₀ : Matr
 private theorem
     CuspHoneycombHexagon.compatibleBoundaryArc_opposite_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) :
-    ((compatibleBoundaryArc C₀ (k + 3) (unitInterval.symm t)).1.1 : ToricSpace.Space) =
+    ((compatibleBoundaryArc C₀ (k + 3) (unitInterval.symm t)).val.val : ToricSpace.Space) =
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
         (ToricSpace.cuspVector (ToricComponent.hexagonRay k))
-        ((compatibleBoundaryArc C₀ k t).1.1 : ToricSpace.Space) := by
+        ((compatibleBoundaryArc C₀ k t).val.val : ToricSpace.Space) := by
   rw [compatibleBoundaryArc_opposite, oppositePositiveBoundaryHomeomorph_coe]
 
 private def CuspHoneycombHexagon.compatibleBoundaryHomeomorph (C₀ : Matrix (Fin 2) (Fin 2) ℂ) :
@@ -1741,8 +1754,8 @@ private def CuspHoneycombHexagon.compatibleComponentHomeomorph (C₀ : Matrix (F
 private theorem
     CuspHoneycombHexagon.compatibleComponentHomeomorph_arc (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) :
-    compatibleComponentHomeomorph C₀ (positiveBoundaryArc k t).1 =
-      (compatibleBoundaryArc C₀ k t).1 := by
+    compatibleComponentHomeomorph C₀ (positiveBoundaryArc k t).val =
+      (compatibleBoundaryArc C₀ k t).val := by
   exact
     (positiveE0BoundaryExtension_boundary (compatibleBoundaryHomeomorph C₀)
           (boundaryArcInclusion k (positiveBoundaryArc k t))).trans
@@ -1755,17 +1768,17 @@ private theorem CuspHoneycombHexagon.compatibleComponentHomeomorph_mem_boundary_
   · intro hx
     obtain ⟨t, ht⟩ :=
       (compatibleBoundaryArc C₀ k).surjective ⟨compatibleComponentHomeomorph C₀ x, hx⟩
-    have he : (positiveBoundaryArc k t).1 = x := by
+    have he : (positiveBoundaryArc k t).val = x := by
       apply (compatibleComponentHomeomorph C₀).injective
       rw [compatibleComponentHomeomorph_arc]
       exact congrArg Subtype.val ht
     rw [← he]
-    exact (positiveBoundaryArc k t).2
+    exact (positiveBoundaryArc k t).property
   · intro hx
     obtain ⟨t, ht⟩ := (positiveBoundaryArc k).surjective ⟨x, hx⟩
-    have he : (positiveBoundaryArc k t).1 = x := congrArg Subtype.val ht
+    have he : (positiveBoundaryArc k t).val = x := congrArg Subtype.val ht
     rw [← he, compatibleComponentHomeomorph_arc]
-    exact (compatibleBoundaryArc C₀ k t).2
+    exact (compatibleBoundaryArc C₀ k t).property
 
 private def CuspHoneycombHexagon.compatibleHexagonHomeomorph (C₀ : Matrix (Fin 2) (Fin 2) ℂ) :
     Hexagon ≃ₜ PositiveE0 :=
@@ -1774,8 +1787,8 @@ private def CuspHoneycombHexagon.compatibleHexagonHomeomorph (C₀ : Matrix (Fin
 private theorem CuspHoneycombHexagon.compatibleHexagonHomeomorph_sideInterval
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6) (t : unitInterval) :
     compatibleHexagonHomeomorph C₀
-        ⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).2.1⟩ =
-      (compatibleBoundaryArc C₀ k t).1 :=
+        ⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).property.1⟩ =
+      (compatibleBoundaryArc C₀ k t).val :=
   compatibleComponentHomeomorph_arc C₀ k t
 
 private theorem CuspHoneycombHexagon.compatibleHexagonHomeomorph_mem_boundary_iff
@@ -1797,8 +1810,8 @@ private theorem
     (k : Fin 6) (t : unitInterval) :
     compatibleCellHomeomorph C₀
         (CuspHoneycombTiling.standardHexagonDualHomeomorph
-          ⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).2.1⟩) =
-      (compatibleBoundaryArc C₀ k t).1 := by
+          ⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).property.1⟩) =
+      (compatibleBoundaryArc C₀ k t).val := by
   change
     compatibleHexagonHomeomorph C₀
         (CuspHoneycombTiling.standardHexagonDualHomeomorph.symm
@@ -1860,18 +1873,18 @@ private theorem CuspHoneycombTiling.cell_inter_cell_nonempty_iff_adjacent
 
 private theorem CuspHoneycombHexagon.compatibleCellHomeomorph_mem_rayDivisor_iff
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (x : CuspHoneycombTiling.baseCell) (v : Fin 2 → ℤ) :
-    ((compatibleCellHomeomorph C₀ x).1 : ToricSpace.Space) ∈ ToricSpace.rayDivisor v ↔
+    ((compatibleCellHomeomorph C₀ x).val : ToricSpace.Space) ∈ ToricSpace.rayDivisor v ↔
       (x : Plane) ∈ CuspHoneycombTiling.cell v := by
   by_cases hv : v = 0
   · subst v
     exact
-      iff_of_true (compatibleCellHomeomorph C₀ x).1.2
-        (by simpa only [CuspHoneycombTiling.cell_zero] using x.2)
+      iff_of_true (compatibleCellHomeomorph C₀ x).val.property
+        (by simpa only [CuspHoneycombTiling.cell_zero] using x.property)
   constructor
   · intro hx
     have hmeet : (ToricSpace.rayDivisor 0 ∩ ToricSpace.rayDivisor v).Nonempty :=
-      ⟨((compatibleCellHomeomorph C₀ x).1 : ToricSpace.Space),
-        (compatibleCellHomeomorph C₀ x).1.2, hx⟩
+      ⟨((compatibleCellHomeomorph C₀ x).val : ToricSpace.Space),
+        (compatibleCellHomeomorph C₀ x).val.property, hx⟩
     have hadj : ToricFan.AreAdjacent 0 v :=
       (ToricSpace.rayDivisor_inter_nonempty_iff 0 v (fun h => hv h.symm)).mp hmeet
     obtain ⟨k, hk⟩ := (ToricFan.areAdjacent_iff_hexagonRay 0 v).mp hadj
@@ -1881,7 +1894,7 @@ private theorem CuspHoneycombHexagon.compatibleCellHomeomorph_mem_rayDivisor_iff
     exact (compatibleCellHomeomorph_mem_boundary_iff C₀ x k).mp hx
   · intro hx
     have hmeet : (CuspHoneycombTiling.baseCell ∩ CuspHoneycombTiling.cell v).Nonempty :=
-      ⟨(x : Plane), x.2, hx⟩
+      ⟨(x : Plane), x.property, hx⟩
     rcases (CuspHoneycombTiling.baseCell_inter_cell_nonempty_iff_hexagonRay v).mp hmeet with
       hzero | ⟨k, hk⟩
     · exact (hv hzero).elim
@@ -1894,11 +1907,11 @@ private theorem
     (hx : (x : Plane) ∈ CuspHoneycombTiling.cell (ToricComponent.hexagonRay k)) :
     ((compatibleCellHomeomorph C₀
             ⟨(x : Plane) - CuspHoneycombTiling.latticePoint (ToricComponent.hexagonRay k),
-              hx⟩).1 :
+              hx⟩).val :
         ToricSpace.Space) =
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀)
         (ToricSpace.cuspVector (ToricComponent.hexagonRay k))
-        ((compatibleCellHomeomorph C₀ x).1 : ToricSpace.Space) := by
+        ((compatibleCellHomeomorph C₀ x).val : ToricSpace.Space) := by
   let y : Hexagon := CuspHoneycombTiling.standardHexagonDualHomeomorph.symm x
   have hy : (y : Plane) ∈ side k := by
     apply (CuspHoneycombTiling.standardHexagonDualHomeomorph_mem_cell_iff_side k y).mp
@@ -1906,17 +1919,18 @@ private theorem
   obtain ⟨t, ht⟩ := (sideIntervalHomeomorph k).surjective ⟨y, hy⟩
   have hxt :
     CuspHoneycombTiling.standardHexagonDualHomeomorph
-        ⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).2.1⟩ =
+        ⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).property.1⟩ =
       x := by
     have hyt :
-      (⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).2.1⟩ : Hexagon) = y :=
+      (⟨(sideIntervalHomeomorph k t : Plane), (sideIntervalHomeomorph k t).property.1⟩ : Hexagon) =
+          y :=
       Subtype.ext (congrArg (fun z : side k => (z : Plane)) ht)
     rw [hyt]
     exact CuspHoneycombTiling.standardHexagonDualHomeomorph.apply_symm_apply x
   have hshift :
     CuspHoneycombTiling.standardHexagonDualHomeomorph
         ⟨(sideIntervalHomeomorph (k + 3) (unitInterval.symm t) : Plane),
-          (sideIntervalHomeomorph (k + 3) (unitInterval.symm t)).2.1⟩ =
+          (sideIntervalHomeomorph (k + 3) (unitInterval.symm t)).property.1⟩ =
       ⟨(x : Plane) - CuspHoneycombTiling.latticePoint (ToricComponent.hexagonRay k), hx⟩ := by
     apply Subtype.ext
     change
@@ -1943,10 +1957,10 @@ private def CuspHoneycomb.cellHomeomorph (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
 @[simp]
 private theorem CuspHoneycomb.cellHomeomorph_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (v : (CuspHoneycombTiling.Lattice)) (x : CuspHoneycombTiling.cell v) :
-    ((cellHomeomorph C₀ v x).1.1 : ToricSpace.Space) =
+    ((cellHomeomorph C₀ v x).val.val : ToricSpace.Space) =
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) (-ToricSpace.cuspVector v)
         ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀
-              ((CuspHoneycombTiling.cellTranslationHomeomorph v).symm x)).1 :
+              ((CuspHoneycombTiling.cellTranslationHomeomorph v).symm x)).val :
           ToricSpace.Space) :=
   rfl
 
@@ -1955,7 +1969,7 @@ private theorem CuspHoneycomb.cellHomeomorph_mem_positiveCell_iff (C₀ : Matrix
     (cellHomeomorph C₀ v x : CuspPositiveRetraction.PositiveCentralFibre) ∈
         CuspHoneycombPositive.positiveCell w ↔
       (x : (CuspHoneycombTiling.Plane)) ∈ CuspHoneycombTiling.cell w := by
-  change ((cellHomeomorph C₀ v x).1.1 : ToricSpace.Space) ∈ ToricSpace.rayDivisor w ↔ _
+  change ((cellHomeomorph C₀ v x).val.val : ToricSpace.Space) ∈ ToricSpace.rayDivisor w ↔ _
   rw [cellHomeomorph_coe, ToricSpace.twistedTranslate_mem_rayDivisor, ToricSpace.cuspVector_neg,
     ToricSpace.cuspVector_cuspVector, neg_neg,
     CuspHoneycombHexagon.compatibleCellHomeomorph_mem_rayDivisor_iff]
@@ -1975,9 +1989,9 @@ private theorem CuspHoneycomb.cellHomeomorph_compatible (C₀ : Matrix (Fin 2) (
       (cellHomeomorph C₀ w y : CuspPositiveRetraction.PositiveCentralFibre) := by
   have hxw : (x : (CuspHoneycombTiling.Plane)) ∈ CuspHoneycombTiling.cell w := by
     rw [hxy]
-    exact y.2
+    exact y.property
   have hnonempty : (CuspHoneycombTiling.cell v ∩ CuspHoneycombTiling.cell w).Nonempty :=
-    ⟨x, x.2, hxw⟩
+    ⟨x, x.property, hxw⟩
   rcases (CuspHoneycombTiling.cell_inter_cell_nonempty_iff_adjacent v w).mp hnonempty with rfl |
     hadj
   · have he : x = y := Subtype.ext hxy
@@ -2011,9 +2025,9 @@ private theorem CuspHoneycomb.cellHomeomorph_compatible (C₀ : Matrix (Fin 2) (
   rw [cellHomeomorph_coe, cellHomeomorph_coe]
   change
     ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) (-ToricSpace.cuspVector v)
-        ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀ a).1 : ToricSpace.Space) =
+        ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀ a).val : ToricSpace.Space) =
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) (-ToricSpace.cuspVector w)
-        ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀ b).1 : ToricSpace.Space)
+        ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀ b).val : ToricSpace.Space)
   rw [hb, CuspHoneycombHexagon.compatibleCellHomeomorph_opposite C₀ k a ha,
     ToricSpace.twistedTranslate_add]
   have hu :
@@ -2035,7 +2049,7 @@ private theorem CuspHoneycomb.cellHomeomorph_eq_iff (C₀ : Matrix (Fin 2) (Fin 
       (cellHomeomorph_mem_positiveCell_iff C₀ v w x).mp
         (by
           rw [h]
-          exact (cellHomeomorph C₀ w y).2)
+          exact (cellHomeomorph C₀ w y).property)
     have hcomp := cellHomeomorph_compatible C₀ v w x ⟨x, hxw⟩ rfl
     have he : cellHomeomorph C₀ w ⟨x, hxw⟩ = cellHomeomorph C₀ w y :=
       Subtype.ext (hcomp.symm.trans h)
@@ -2043,7 +2057,7 @@ private theorem CuspHoneycomb.cellHomeomorph_eq_iff (C₀ : Matrix (Fin 2) (Fin 
   · exact cellHomeomorph_compatible C₀ v w x y
 
 private def CuspHoneycombClosedCover.projection {ι X : Type*} (A : ι → Set X) (p : Σ i, A i) : X :=
-  p.2.1
+  p.2.val
 
 private theorem CuspHoneycombClosedCover.projection_continuous {ι X : Type*} [TopologicalSpace X]
     (A : ι → Set X) : Continuous (projection A) :=
@@ -2065,7 +2079,7 @@ private theorem CuspHoneycombClosedCover.projection_isClosedMap {ι X : Type*} [
     (hclosed i).isClosedMap_subtypeVal _ (hS.preimage continuous_sigmaMk)
   have hFsub (i : ι) : F i ⊆ A i := by
     rintro x ⟨a, _, rfl⟩
-    exact a.2
+    exact a.property
   have heq : projection A '' S = ⋃ i, F i := by
     ext x
     constructor
@@ -2167,10 +2181,10 @@ private theorem CuspHoneycomb.honeycombHomeomorph_cell (C₀ : Matrix (Fin 2) (F
 
 private theorem CuspHoneycomb.honeycombHomeomorph_cell_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (v : (CuspHoneycombTiling.Lattice)) (x : CuspHoneycombTiling.cell v) :
-    ((honeycombHomeomorph C₀ (x : (CuspHoneycombTiling.Plane))).1 : ToricSpace.Space) =
+    ((honeycombHomeomorph C₀ (x : (CuspHoneycombTiling.Plane))).val : ToricSpace.Space) =
       ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) (-ToricSpace.cuspVector v)
         ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀
-              ((CuspHoneycombTiling.cellTranslationHomeomorph v).symm x)).1 :
+              ((CuspHoneycombTiling.cellTranslationHomeomorph v).symm x)).val :
           ToricSpace.Space) := by rw [honeycombHomeomorph_cell, cellHomeomorph_coe]
 
 private theorem
@@ -2263,7 +2277,7 @@ private theorem CuspHoneycomb.triangleBarycenter_zeroTriangle_mem_baseCell (i : 
   rw [← standardHexagonDualHomeomorph_vertex_coe i]
   exact
     (CuspHoneycombTiling.standardHexagonDualHomeomorph
-        ⟨CuspHoneycombHexagon.vertex i, (CuspHoneycombHexagon.vertex_mem_side_self i).1⟩).2
+        ⟨CuspHoneycombHexagon.vertex i, (CuspHoneycombHexagon.vertex_mem_side_self i).1⟩).property
 
 private theorem
     CuspHoneycomb.compatibleCellHomeomorph_triangleBarycenter (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
@@ -2286,7 +2300,7 @@ private theorem CuspHoneycomb.compatibleCellHomeomorph_triangleBarycenter_coe
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (i : Fin 6) :
     ((CuspHoneycombHexagon.compatibleCellHomeomorph C₀
             ⟨CuspHoneycombTiling.triangleBarycenter (ToricComponent.zeroTriangle i),
-              triangleBarycenter_zeroTriangle_mem_baseCell i⟩).1 :
+              triangleBarycenter_zeroTriangle_mem_baseCell i⟩).val :
         ToricSpace.Space) =
       ToricSpace.inclusion (ToricComponent.zeroTriangle i) 0 := by
   rw [compatibleCellHomeomorph_triangleBarycenter,
@@ -2295,7 +2309,7 @@ private theorem CuspHoneycomb.compatibleCellHomeomorph_triangleBarycenter_coe
 private theorem CuspHoneycomb.honeycombHomeomorph_zeroTriangleBarycenter_coe
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (i : Fin 6) :
     ((honeycombHomeomorph C₀
-            (CuspHoneycombTiling.triangleBarycenter (ToricComponent.zeroTriangle i))).1 :
+            (CuspHoneycombTiling.triangleBarycenter (ToricComponent.zeroTriangle i))).val :
         ToricSpace.Space) =
       ToricSpace.inclusion (ToricComponent.zeroTriangle i) 0 := by
   let a : CuspHoneycombTiling.baseCell :=
@@ -2333,7 +2347,7 @@ private theorem CuspHoneycomb.triangle_eq_zeroTriangle_shift (s : ToricFan.Trian
 private theorem
     CuspHoneycomb.honeycombHomeomorph_triangleBarycenter_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (s : ToricFan.Triangle) :
-    ((honeycombHomeomorph C₀ (CuspHoneycombTiling.triangleBarycenter s)).1 : ToricSpace.Space) =
+    ((honeycombHomeomorph C₀ (CuspHoneycombTiling.triangleBarycenter s)).val : ToricSpace.Space) =
       ToricSpace.inclusion s 0 := by
   obtain ⟨i, v, rfl⟩ := triangle_eq_zeroTriangle_shift s
   rw [CuspHoneycombTiling.triangleBarycenter_shift, honeycombHomeomorph_add_latticePoint,
@@ -2391,7 +2405,7 @@ private def
     p.2 = q.2 + CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v) ∧
       p.1⁻¹ * (CuspCollapse.deckFibrePhase C₀ v * q.1) ∈
         MulAction.stabilizer ToricSpace.CompactFibreTorus
-          ((honeycombHomeomorph C₀ p.2).1 : ToricSpace.Space)
+          ((honeycombHomeomorph C₀ p.2).val : ToricSpace.Space)
 
 private theorem CuspHoneycomb.honeycombCollapseMap_eq_iff (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (p q : PhasePlane) :
@@ -2843,14 +2857,14 @@ private theorem ToricSpace.compactFibre_stabilizer_inclusion_zero (s : ToricFan.
 
 private theorem CuspHoneycomb.honeycombHomeomorph_branchVertices (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (y : (CuspHoneycombTiling.Plane)) :
-    ToricSpace.branchVertices ((honeycombHomeomorph C₀ y).1 : ToricSpace.Space) =
+    ToricSpace.branchVertices ((honeycombHomeomorph C₀ y).val : ToricSpace.Space) =
       {v : (CuspHoneycombTiling.Lattice) | y ∈ CuspHoneycombTiling.cell v} := by
   ext v
   exact honeycombHomeomorph_mem_positiveCell_iff C₀ v y
 
 private theorem CuspHoneycomb.honeycombHomeomorph_branchCount (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (y : (CuspHoneycombTiling.Plane)) :
-    ToricSpace.branchCount ((honeycombHomeomorph C₀ y).1 : ToricSpace.Space) =
+    ToricSpace.branchCount ((honeycombHomeomorph C₀ y).val : ToricSpace.Space) =
       {v : (CuspHoneycombTiling.Lattice) | y ∈ CuspHoneycombTiling.cell v}.ncard := by
   rw [← ToricSpace.branchVertices_ncard, honeycombHomeomorph_branchVertices]
 
@@ -2930,7 +2944,7 @@ private theorem CuspHoneycombTiling.containingCells_ncard_eq_one_iff (y : Plane)
 private theorem
     CuspHoneycomb.honeycombHomeomorph_branchCount_eq_one_iff (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (y : CuspHoneycombTiling.Plane) :
-    ToricSpace.branchCount ((honeycombHomeomorph C₀ y).1 : ToricSpace.Space) = 1 ↔
+    ToricSpace.branchCount ((honeycombHomeomorph C₀ y).val : ToricSpace.Space) = 1 ↔
       ∃ v : CuspHoneycombTiling.Lattice, y ∈ interior (CuspHoneycombTiling.cell v) := by
   rw [honeycombHomeomorph_branchCount, CuspHoneycombTiling.containingCells_ncard_eq_one_iff]
 
@@ -2954,7 +2968,7 @@ private theorem CuspHoneycomb.honeycombHomeomorph_stabilizer_eq_bot (C₀ : Matr
     (y : (CuspHoneycombTiling.Plane)) (v : (CuspHoneycombTiling.Lattice))
     (hcells : {u : (CuspHoneycombTiling.Lattice) | y ∈ CuspHoneycombTiling.cell u} = { v }) :
     MulAction.stabilizer ToricSpace.CompactFibreTorus
-        ((honeycombHomeomorph C₀ y).1 : ToricSpace.Space) =
+        ((honeycombHomeomorph C₀ y).val : ToricSpace.Space) =
       ⊥ :=
   ToricSpace.compactFibre_stabilizer_eq_bot_of_branchVertices_singleton _ v
     ((honeycombHomeomorph_branchVertices C₀ y).trans hcells)
@@ -2963,7 +2977,7 @@ private theorem CuspHoneycomb.honeycombHomeomorph_stabilizer_eq_bot_of_mem_inter
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (y : (CuspHoneycombTiling.Plane))
     (v : (CuspHoneycombTiling.Lattice)) (hy : y ∈ interior (CuspHoneycombTiling.cell v)) :
     MulAction.stabilizer ToricSpace.CompactFibreTorus
-        ((honeycombHomeomorph C₀ y).1 : ToricSpace.Space) =
+        ((honeycombHomeomorph C₀ y).val : ToricSpace.Space) =
       ⊥ :=
   honeycombHomeomorph_stabilizer_eq_bot C₀ y v
     ((CuspHoneycombTiling.containingCells_eq_singleton_iff y v).mpr hy)
@@ -2971,7 +2985,7 @@ private theorem CuspHoneycomb.honeycombHomeomorph_stabilizer_eq_bot_of_mem_inter
 private theorem CuspHoneycomb.honeycombHomeomorph_stabilizer_triangleBarycenter
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (s : ToricFan.Triangle) :
     MulAction.stabilizer ToricSpace.CompactFibreTorus
-        ((honeycombHomeomorph C₀ (CuspHoneycombTiling.triangleBarycenter s)).1 :
+        ((honeycombHomeomorph C₀ (CuspHoneycombTiling.triangleBarycenter s)).val :
           ToricSpace.Space) =
       ⊤ := by
   rw [honeycombHomeomorph_triangleBarycenter_coe]

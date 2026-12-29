@@ -461,12 +461,12 @@ private theorem PeriodFamily.FlatTorus.flatTorusCircleHomeomorph_triangle
 
 private theorem PeriodFamily.FlatTorus.flatTorusCircleHomeomorph_triangle_comp
     (g : SpecialPeriods.TriangleGroup) :
-    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)).comp
         ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) =
       (PeriodTorusHigherHomology.torusMatrixMap
             (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix)).comp
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)) := by
   apply ContinuousMap.ext
   intro x
@@ -496,16 +496,21 @@ private theorem PeriodFamily.FlatTorus.flatTorusCircleHomeomorph_periodLoop (c :
 
 private theorem PeriodFamily.FlatTorus.inducedHomology_periodLoop_circle (c : Lattice) :
     FirstHurewicz.inducedHomology
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         (FirstHurewicz.loopHomologyClass (periodLoop c)) =
       FirstHurewicz.loopHomologyClass (PeriodTorusHigherHomology.coordinatePeriodLoop 4 c) := by
-  rw [FirstHurewicz.inducedHomology_loopHomologyClass, flatTorusCircleHomeomorph_periodLoop]
+  rw [FirstHurewicz.inducedHomology_loopHomologyClass]
+  change
+    FirstHurewicz.loopHomologyClass
+        ((periodLoop c).map PeriodTorusHigherHomology.flatTorusCircleHomeomorph.continuous) =
+      _
+  rw [flatTorusCircleHomeomorph_periodLoop]
   rfl
 
 private theorem PeriodFamily.FlatTorus.inducedHomology_singularH1Equiv_symm_circle (c : Lattice) :
     FirstHurewicz.inducedHomology
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         (singularH1Equiv.symm c) =
       FirstHurewicz.loopHomologyClass (PeriodTorusHigherHomology.coordinatePeriodLoop 4 c) := by
@@ -514,7 +519,7 @@ private theorem PeriodFamily.FlatTorus.inducedHomology_singularH1Equiv_symm_circ
 private theorem PeriodFamily.FlatTorus.coordinateH1_eq_flatMarking :
     PeriodTorusHigherHomology.coordinateH1 4 =
       (FirstHurewicz.inducedHomology
-            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))).comp
         singularH1Equiv.symm.toLinearMap := by
   apply (Pi.basisFun ℤ (Fin 4)).ext
@@ -522,7 +527,7 @@ private theorem PeriodFamily.FlatTorus.coordinateH1_eq_flatMarking :
   change
     PeriodTorusHigherHomology.coordinateH1 4 (Pi.basisFun ℤ (Fin 4) i) =
       FirstHurewicz.inducedHomology
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         (singularH1Equiv.symm (Pi.basisFun ℤ (Fin 4) i))
   rw [PeriodTorusHigherHomology.coordinateH1_basis, inducedHomology_singularH1Equiv_symm_circle]
@@ -530,7 +535,7 @@ private theorem PeriodFamily.FlatTorus.coordinateH1_eq_flatMarking :
 
 private theorem PeriodFamily.FlatTorus.coordinateH1_flatMarking (c : Lattice) :
     SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         1 (singularH1Equiv.symm c) =
       PeriodTorusHigherHomology.coordinateH1 4 c :=
@@ -556,7 +561,7 @@ private theorem PeriodFamily.FlatTorus.singularH2Equiv_apply
     singularH2Equiv a =
       PeriodTorusHigherHomology.coordinateTorusH2ExteriorEquiv
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           2 a) :=
   rfl
@@ -567,7 +572,7 @@ private theorem PeriodFamily.FlatTorus.singularH3Equiv_apply
     singularH3Equiv a =
       PeriodTorusHigherHomology.coordinateTorusH3ExteriorEquiv
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           3 a) :=
   rfl
@@ -598,7 +603,7 @@ private theorem
     PeriodFamily.FlatTorus.flatTorusCircleHomology_triangle (g : SpecialPeriods.TriangleGroup)
     (n : ℕ) :
     (SingularMayerVietoris.singularHomologyMap
-            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
             n).comp
         (SingularMayerVietoris.singularHomologyMap
@@ -609,7 +614,7 @@ private theorem
               (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix))
             n).comp
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           n) := by
   rw [← PeriodTorusHigherHomology.singularHomologyMap_comp, ←
@@ -619,7 +624,7 @@ private theorem PeriodFamily.FlatTorus.flatTorusCircleHomology_triangle_apply
     (g : SpecialPeriods.TriangleGroup) (n : ℕ)
     (a : SingularMayerVietoris.SingularHomology RealTorus₄ n) :
     SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         n
         (SingularMayerVietoris.singularHomologyMap
@@ -630,7 +635,7 @@ private theorem PeriodFamily.FlatTorus.flatTorusCircleHomology_triangle_apply
           (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix))
         n
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           n a) :=
   LinearMap.congr_fun (flatTorusCircleHomology_triangle g n) a
@@ -646,7 +651,7 @@ private theorem PeriodFamily.FlatTorus.singularH2Equiv_inducedHomology_triangle
   change
     PeriodTorusHigherHomology.coordinateTorusH2ExteriorEquiv
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           2
           (SingularMayerVietoris.singularHomologyMap
@@ -655,7 +660,7 @@ private theorem PeriodFamily.FlatTorus.singularH2Equiv_inducedHomology_triangle
       exteriorPower.map 2 (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix).mulVecLin
         (PeriodTorusHigherHomology.coordinateTorusH2ExteriorEquiv
           (SingularMayerVietoris.singularHomologyMap
-            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
             2 a))
   rw [flatTorusCircleHomology_triangle_apply,
@@ -672,7 +677,7 @@ private theorem PeriodFamily.FlatTorus.singularH3Equiv_inducedHomology_triangle
   change
     PeriodTorusHigherHomology.coordinateTorusH3ExteriorEquiv
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           3
           (SingularMayerVietoris.singularHomologyMap
@@ -681,7 +686,7 @@ private theorem PeriodFamily.FlatTorus.singularH3Equiv_inducedHomology_triangle
       exteriorPower.map 3 (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix).mulVecLin
         (PeriodTorusHigherHomology.coordinateTorusH3ExteriorEquiv
           (SingularMayerVietoris.singularHomologyMap
-            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
             3 a))
   rw [flatTorusCircleHomology_triangle_apply,
@@ -726,7 +731,8 @@ private theorem PeriodFamily.HomologyDifference.generatorHomologyTwo_coordinates
   · change
       PeriodFamily.FlatTorus.singularH2Coordinates
           (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleGenerator₁ :
+            ((SpecialPeriods.triangleTorusHomeomorph
+                SpecialPeriods.triangleGenerator₁).toContinuousMap :
               C(RealTorus₄, RealTorus₄))
             2 a) =
         _
@@ -736,7 +742,8 @@ private theorem PeriodFamily.HomologyDifference.generatorHomologyTwo_coordinates
   · change
       PeriodFamily.FlatTorus.singularH2Coordinates
           (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleGenerator₂ :
+            ((SpecialPeriods.triangleTorusHomeomorph
+                SpecialPeriods.triangleGenerator₂).toContinuousMap :
               C(RealTorus₄, RealTorus₄))
             2 a) =
         _
@@ -777,7 +784,8 @@ private theorem PeriodFamily.HomologyDifference.generatorHomologyThree_coordinat
   · change
       PeriodFamily.FlatTorus.singularH3Coordinates
           (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleGenerator₁ :
+            ((SpecialPeriods.triangleTorusHomeomorph
+                SpecialPeriods.triangleGenerator₁).toContinuousMap :
               C(RealTorus₄, RealTorus₄))
             3 a) =
         _
@@ -787,7 +795,8 @@ private theorem PeriodFamily.HomologyDifference.generatorHomologyThree_coordinat
   · change
       PeriodFamily.FlatTorus.singularH3Coordinates
           (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleGenerator₂ :
+            ((SpecialPeriods.triangleTorusHomeomorph
+                SpecialPeriods.triangleGenerator₂).toContinuousMap :
               C(RealTorus₄, RealTorus₄))
             3 a) =
         _
@@ -825,7 +834,8 @@ private theorem PeriodFamily.HomologyDifference.generatorHomologyOne_false_coord
   change
     PeriodFamily.FlatTorus.singularH1Equiv
         (FirstHurewicz.inducedHomology
-          (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleGenerator₁ :
+          ((SpecialPeriods.triangleTorusHomeomorph
+                SpecialPeriods.triangleGenerator₁).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           a) =
       _
@@ -840,7 +850,8 @@ private theorem PeriodFamily.HomologyDifference.generatorHomologyOne_true_coordi
   change
     PeriodFamily.FlatTorus.singularH1Equiv
         (FirstHurewicz.inducedHomology
-          (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleGenerator₂ :
+          ((SpecialPeriods.triangleTorusHomeomorph
+                SpecialPeriods.triangleGenerator₂).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           a) =
       _
@@ -1659,14 +1670,14 @@ private theorem PeriodFamily.HomologyDifference.triangleHomologyFour_identity
         PeriodTorusHigherHomology.flatTorusCircleHomeomorph 4).injective
   change
     SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         4
         (SingularMayerVietoris.singularHomologyMap
           ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) 4
               a) =
       SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         4 a
   rw [PeriodFamily.FlatTorus.flatTorusCircleHomology_triangle_apply,
@@ -2554,9 +2565,9 @@ private def PeriodFamily.Boundary.Cusp.nativeReciprocalSquare :
       continuous_fst.prodMk (unitInterval.continuous_symm.comp continuous_snd)⟩
   refine
     { map :=
-        (SpecialPeriods.Triangle.triangleRegularPlaneHomeomorph.symm :
+        (SpecialPeriods.Triangle.triangleRegularPlaneHomeomorph.symm.toContinuousMap :
               C(SpecialPeriods.Triangle.TwicePuncturedPlane, _)).comp
-          ((planeInverse :
+          ((planeInverse.toContinuousMap :
                 C(SpecialPeriods.Triangle.TwicePuncturedPlane,
                   SpecialPeriods.Triangle.TwicePuncturedPlane)).comp
             (S.map.comp rev))
@@ -3487,7 +3498,7 @@ private theorem PeriodFamily.Boundary.Cusp.outerClockwiseCurve_mem_lowerSlitPlan
 
 private def PeriodFamily.Boundary.Cusp.outerClockwiseRegularCurve :
     C(ℝ, SpecialPeriods.TriangleRegularQuotient) :=
-  (SpecialPeriods.Triangle.triangleRegularPlaneHomeomorph.symm :
+  (SpecialPeriods.Triangle.triangleRegularPlaneHomeomorph.symm.toContinuousMap :
         C(SpecialPeriods.Triangle.TwicePuncturedPlane,
           SpecialPeriods.TriangleRegularQuotient)).comp
     outerClockwiseCurve

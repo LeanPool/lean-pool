@@ -2398,9 +2398,9 @@ private theorem
   have hbad : IsCompact bad := hL.inter_right (hclosed.preimage f.continuous)
   have hp (x : bad) :
     ∃ p : Smale.GeneralPosition.MapAvoidancePatch 𝓘(ℝ, E) J (N := N) C,
-      p.Compatible f ∧ p.cutoff x.1 ≠ 0 :=
+      p.Compatible f ∧ p.cutoff x.val ≠ 0 :=
     Smale.GeneralPosition.exists_avoidance_patch_at (I := 𝓘(ℝ, E)) (J := J) f hC
-      (fun hx => hfixed x.1 ⟨x.property.1, hx⟩ x.property.2)
+      (fun hx => hfixed x.val ⟨x.property.1, hx⟩ x.property.2)
   choose p hpcompatible hpactive using hp
   have hopen (x : bad) : IsOpen (Function.support (p x).cutoff) :=
     isOpen_ne_fun (p x).smooth.continuous continuous_const
@@ -2410,8 +2410,8 @@ private theorem
   obtain ⟨s, hs⟩ :=
     hbad.elim_finite_subcover (fun x : bad => Function.support (p x).cutoff) hopen hcover
   obtain ⟨f', hf', -, hhom, hderiv', hnoNew, hmaps', havoid⟩ :=
-    exists_finite_embedded_image_avoidance_controlled (fun i : s => p i.1) f g A hf hg
-      (fun i => hpcompatible i.1) hself hobstacle hK hderiv hO hmaps Finset.univ
+    exists_finite_embedded_image_avoidance_controlled (fun i : s => p i.val) f g A hf hg
+      (fun i => hpcompatible i.val) hself hobstacle hK hderiv hO hmaps Finset.univ
   refine ⟨f', hf', hhom, ?_, hderiv', hnoNew, hmaps', ?_⟩
   · let : CompactSpace K := isCompact_iff_compactSpace.mp hK
     apply (f'.continuous.comp continuous_subtypeVal).isClosedEmbedding
@@ -3169,8 +3169,8 @@ private theorem Smale.ManifoldImmersion.exists_immersion_on_compact_rel {G H N :
   obtain ⟨s, hs⟩ :=
     hL.elim_finite_subcover (fun x : L => interior (T x)) (fun _ => isOpen_interior) hcover
   obtain ⟨g, hg, -, hhom, hderiv⟩ :=
-    exists_finite_patch_immersion (fun i : s => p i.1) (fun i : s => T i.1) (fun i => hT i.1)
-      (fun i => hsub i.1) f hf (fun i => hcompatible i.1) hdim hK hinj (fun i => hfixed i.1)
+    exists_finite_patch_immersion (fun i : s => p i.val) (fun i : s => T i.val) (fun i => hT i.val)
+      (fun i => hsub i.val) f hf (fun i => hcompatible i.val) hdim hK hinj (fun i => hfixed i.val)
       Finset.univ
   refine ⟨g, hg, hhom, ?_⟩
   intro x hx
@@ -3504,10 +3504,10 @@ private theorem Smale.ManifoldImmersion.exists_compact_embedding_of_immersion_wi
   have hbad : IsCompact bad := isCompact_doublePoints_of_injective_nativeDerivative hf hK hinj
   have hp (q : bad) :
     ∃ p : Smale.GeneralPosition.MapAvoidancePatch 𝓘(ℝ, E) J (N := N) C,
-      p.Compatible f ∧ p.cutoff q.1.1 ≠ p.cutoff q.1.2 ∧ p.chart.source ⊆ O := by
+      p.Compatible f ∧ p.cutoff q.val.1 ≠ p.cutoff q.val.2 ∧ p.chart.source ⊆ O := by
     have hq := q.property
     rcases hq with ⟨hx, hy, hne, heq⟩
-    have hnot : ¬(q.1.1 ∈ C ∧ q.1.2 ∈ C) := by
+    have hnot : ¬(q.val.1 ∈ C ∧ q.val.2 ∈ C) := by
       rintro ⟨hxC, hyC⟩
       exact hne (hfixed ⟨hx, hxC⟩ ⟨hy, hyC⟩ heq)
     exact
@@ -3523,8 +3523,8 @@ private theorem Smale.ManifoldImmersion.exists_compact_embedding_of_immersion_wi
     exact Set.mem_iUnion.mpr ⟨⟨q, hq⟩, hpactive ⟨q, hq⟩⟩
   obtain ⟨s, hs⟩ := hbad.elim_finite_subcover U hU hcover
   refine
-    exists_embedding_of_finite_separating_patches_within_target (fun i : s => p i.1) f hf
-      (fun i => hpcompatible i.1) hdim hK hinj ?_ (fun i => hpsource i.1) hmaps
+    exists_embedding_of_finite_separating_patches_within_target (fun i : s => p i.val) f hf
+      (fun i => hpcompatible i.val) hdim hK hinj ?_ (fun i => hpsource i.val) hmaps
   intro x hx y hy hne heq
   have hxy : (x, y) ∈ bad := ⟨hx, hy, hne, heq⟩
   obtain ⟨i, hi, hsep⟩ := Set.mem_iUnion₂.mp (hs hxy)
@@ -3945,8 +3945,9 @@ private theorem
   obtain ⟨s, hs⟩ :=
     hK.elim_finite_subcover (fun x : K => (p x).plateau) (fun _ => isOpen_interior) hcover
   obtain ⟨f', _, hhom, hsm⟩ :=
-    exists_finite_patch_smoothing_within_target (fun i : s => p i.1) f (fun i => hcompatible i.1)
-      hC hU hCU hfU (fun i => hsource i.1) hmaps Finset.univ
+    exists_finite_patch_smoothing_within_target (fun i : s => p i.val) f
+        (fun i => hcompatible i.val)
+      hC hU hCU hfU (fun i => hsource i.val) hmaps Finset.univ
   refine ⟨f', ?_, hhom⟩
   intro x
   apply hsm x
@@ -4450,9 +4451,9 @@ private theorem Smale.ManifoldImmersion.exists_curve_immersion_on_compact_rel_wi
   obtain ⟨s, hs⟩ :=
     hL.elim_finite_subcover (fun t : L => interior (T t)) (fun _ => isOpen_interior) hcover
   obtain ⟨g, hg, -, hhom, hderiv⟩ :=
-    exists_finite_curve_patch_immersion_within_target (fun i : s => p i.1) (fun i : s => T i.1)
-      (fun i => hT i.1) (fun i => hsub i.1) f hf (fun i => hcompatible i.1) hdim hK hinj
-      (fun i => hfixed i.1) (fun i => hsource i.1) hmaps Finset.univ
+    exists_finite_curve_patch_immersion_within_target (fun i : s => p i.val) (fun i : s => T i.val)
+      (fun i => hT i.val) (fun i => hsub i.val) f hf (fun i => hcompatible i.val) hdim hK hinj
+      (fun i => hfixed i.val) (fun i => hsource i.val) hmaps Finset.univ
   refine ⟨g, hg, hhom, ?_⟩
   intro t ht
   apply hderiv t

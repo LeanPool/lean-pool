@@ -2023,7 +2023,8 @@ attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
 private def SpecialPeriods.EllipticFilling.restrictFamilyMap {B : Type*} [TopologicalSpace B]
     [ChartedSpace ℂ B] (P : HolomorphicPeriodMap ℂ B) (U : TopologicalSpace.Opens B) :
-    (restrictPeriods P U).TotalSpace → periodFamilyOpen P U := fun x => ⟨(x.1.1, x.2), x.1.2⟩
+    (restrictPeriods P U).TotalSpace → periodFamilyOpen P U := fun x => ⟨(x.1.val, x.2),
+        x.1.property⟩
 
 attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
@@ -2037,7 +2038,7 @@ private theorem SpecialPeriods.EllipticFilling.restrictFamilyMap_bijective {B : 
       Prod.ext (Subtype.ext (congrArg (fun z : B × RealTorus₄ => z.1) he))
         (congrArg (fun z : B × RealTorus₄ => z.2) he)
   · intro y
-    exact ⟨(⟨y.1.1, y.2⟩, y.1.2), rfl⟩
+    exact ⟨(⟨y.val.1, y.property⟩, y.val.2), rfl⟩
 
 attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
@@ -2055,7 +2056,7 @@ private theorem SpecialPeriods.EllipticFilling.restrictFamilyMap_isLocalDiffeomo
       (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂))
       (periodFamilyMap_isLocalDiffeomorph (restrictPeriods P U) P Subtype.val (fun _ => rfl)
         (isLocalDiffeomorph_subtypeVal (modelWithCornersSelf ℂ ℂ) U))
-      (periodFamilyOpen P U) (fun x => x.1.2)
+      (periodFamilyOpen P U) (fun x => x.1.property)
 
 attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
@@ -2082,7 +2083,7 @@ private theorem SpecialPeriods.EllipticFilling.restrictFamilyBiholomorph_symm_ap
     (P : HolomorphicPeriodMap ℂ B) (U : TopologicalSpace.Opens B) (x : periodFamilyOpen P U) :
     letI := (restrictPeriods P U).totalChartedSpace
     letI := P.totalChartedSpace
-    (restrictFamilyBiholomorph P U).symm x = (⟨x.1.1, x.2⟩, x.1.2) := by
+    (restrictFamilyBiholomorph P U).symm x = (⟨x.val.1, x.property⟩, x.val.2) := by
   let := (restrictPeriods P U).totalChartedSpace
   let := P.totalChartedSpace
   apply (restrictFamilyBiholomorph P U).injective

@@ -1152,13 +1152,14 @@ private def Smale.DiskCone.point {E : Type*} [NormedAddCommGroup E] [NormedSpace
   ⟨(1 - (p.1 : ℝ)) • (p.2 : E),
     by
     rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs,
-      abs_of_nonneg (sub_nonneg.mpr p.1.2.2), mem_sphere_zero_iff_norm.mp p.2.property, mul_one]
-    linarith [p.1.2.1]⟩
+      abs_of_nonneg (sub_nonneg.mpr p.1.property.2), mem_sphere_zero_iff_norm.mp p.2.property,
+          mul_one]
+    linarith [p.1.property.1]⟩
 
 private theorem Smale.DiskCone.norm_point {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (p : unitInterval × Metric.sphere (0 : E) 1) : ‖(point p : E)‖ = 1 - (p.1 : ℝ) := by
   change ‖(1 - (p.1 : ℝ)) • (p.2 : E)‖ = _
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr p.1.2.2),
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr p.1.property.2),
     mem_sphere_zero_iff_norm.mp p.2.property, mul_one]
 
 private theorem
@@ -1575,9 +1576,9 @@ private theorem
     NoExotic.nearby_segment_dist_lt {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (a : UnitSphere E) (b : E) (h : Dist.dist b (a : E) < 1) (t : (unitInterval)) :
     Dist.dist ((a : E) + (t : ℝ) • (b - (a : E))) (a : E) < 1 := by
-  rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg t.2.1]
+  rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg t.property.1]
   calc
-    (t : ℝ) * ‖b - (a : E)‖ ≤ ‖b - (a : E)‖ := mul_le_of_le_one_left (norm_nonneg _) t.2.2
+    (t : ℝ) * ‖b - (a : E)‖ ≤ ‖b - (a : E)‖ := mul_le_of_le_one_left (norm_nonneg _) t.property.2
     _ < 1 := by simpa only [dist_eq_norm] using h
 
 private theorem
@@ -1650,7 +1651,7 @@ private theorem NoExotic.exists_smoothSphereRepresentative {B H M : Type*} [Norm
   refine ⟨normalizedSphereMap gC hn, ?_, ⟨nearbyNormalizationHomotopy f gC hg⟩⟩
   exact
     (contMDiff_normalize g.contMDiff hn).codRestrict_sphere (n := n)
-      (fun x ↦ (normalizedSphereMap gC hn x).2)
+      (fun x ↦ (normalizedSphereMap gC hn x).property)
 
 private noncomputable def NoExotic.chartContractionHomotopy {X Y E : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [NormedAddCommGroup E] [NormedSpace ℝ E] (f : C(X, Y))
@@ -2129,7 +2130,7 @@ private theorem Smale.FrameField.det_of_fixed_first_factor {D Z : Type*} [Normed
       Matrix.fromBlocks 1 (LinearMap.toMatrix bZ bD B.toLinearMap) 0
         (LinearMap.toMatrix bZ bZ K.toLinearMap) := by
     ext (i | i) (j | j) <;>
-      simp [LinearMap.toMatrix_apply, hT, B, K, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+      simp [LinearMap.toMatrix_apply, hT, B, K, Matrix.one_apply, Finsupp.single_apply]
   rw [← LinearMap.det_toMatrix (bD.prod bZ), hmat, Matrix.det_fromBlocks_zero₂₁, Matrix.det_one,
     one_mul, LinearMap.det_toMatrix]
 
@@ -2276,10 +2277,10 @@ private theorem Smale.PlanarFrame.continuous_linearMap :
         (Smale.PlaneImmersion.Plane × Smale.PlaneImmersion.Plane) →
           (Smale.PlaneImmersion.Plane →L[ℝ] Smale.PlaneImmersion.Plane)) := by
   exact
-    ((ContinuousLinearMap.smulRightL ℝ Smale.PlaneImmersion.Plane Smale.PlaneImmersion.Plane
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ Smale.PlaneImmersion.Plane Smale.PlaneImmersion.Plane
               (ContinuousLinearMap.fst ℝ ℝ ℝ)).continuous.comp
           continuous_fst).add
-      ((ContinuousLinearMap.smulRightL ℝ Smale.PlaneImmersion.Plane Smale.PlaneImmersion.Plane
+      ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ Smale.PlaneImmersion.Plane Smale.PlaneImmersion.Plane
             (ContinuousLinearMap.snd ℝ ℝ ℝ)).continuous.comp
         continuous_snd)
 
@@ -4450,13 +4451,14 @@ private theorem Smale.NativeSheetCoordinates.isLocalDiffeomorphOn_projection {D 
     IsLocalDiffeomorphOn I 𝓘(ℝ, D) ∞ (projection Φ F) (F ⁻¹' Φ.target) := by
   have hU : IsOpen (F ⁻¹' Φ.target) := Φ.open_target.preimage hF.continuous
   intro x
-  let A : G →L[ℝ] D := mfderiv I 𝓘(ℝ, D) (projection Φ F) x.1
-  have hi : Function.Injective A := injective_mfderiv_projection Φ F hF hclean x.2 (hiF x.1)
+  let A : G →L[ℝ] D := mfderiv I 𝓘(ℝ, D) (projection Φ F) x.val
+  have hi : Function.Injective A := injective_mfderiv_projection Φ F hF hclean x.property
+      (hiF x.val)
   have hb : Function.Bijective A :=
     ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hi⟩
   have hA : A.IsInvertible :=
     ⟨(LinearEquiv.ofBijective A.toLinearMap hb).toContinuousLinearEquiv, rfl⟩
-  exact Smale.isLocalDiffeomorphAt_boundaryless hU x.2 (contMDiffOn_projection Φ F hF) hA
+  exact Smale.isLocalDiffeomorphAt_boundaryless hU x.property (contMDiffOn_projection Φ F hF) hA
 
 private theorem Smale.NativeSheetCoordinates.exists_induced_sheet_chart {D B E G H M N : Type*}
     [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D] [NormedAddCommGroup B]

@@ -847,7 +847,7 @@ private theorem
     p =>
     change
       (chartV f (intersectionToV f _)).2 =
-        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f : C(X, X))
+        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) f.toContinuousMap
           (intersectionHomotopyEquiv f _)
     rw [intersectionHomotopyEquiv_inl, chartV_intersection_inl]
     rfl
@@ -855,7 +855,7 @@ private theorem
     p =>
     change
       (chartV f (intersectionToV f _)).2 =
-        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f : C(X, X))
+        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) f.toContinuousMap
           (intersectionHomotopyEquiv f _)
     rw [intersectionHomotopyEquiv_inr, chartV_intersection_inr]
     rfl

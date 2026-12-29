@@ -1894,9 +1894,9 @@ private def HigherHurewicz.straightenedCycle {X : Type} [TopologicalSpace X] (n 
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) (n + 1)) :
     SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) (n + 1) :=
   SingularMayerVietoris.ModuleHomology.mkCycle (FirstHurewicz.singularComplex X) (n + 1)
-    (SecondHurewicz.SimplyConnected.simplexEndpointOperator (n + 1) H' 1 c.1)
+    (SecondHurewicz.SimplyConnected.simplexEndpointOperator (n + 1) H' 1 c.val)
     (by
-      have hc : ((FirstHurewicz.singularComplex X).d (n + 1) n).hom c.1 = 0 := by
+      have hc : ((FirstHurewicz.singularComplex X).d (n + 1) n).hom c.val = 0 := by
         exact
           SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X)
             (n + 1) c
@@ -1911,8 +1911,8 @@ private theorem HigherHurewicz.straightenedCycle_val {X : Type} [TopologicalSpac
         C((unitInterval) × FirstHurewicz.Simplex (n + 1), X))
     (h : SecondHurewicz.SimplyConnected.FaceCompatibleHomotopies n H H')
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) (n + 1)) :
-    (straightenedCycle n H H' h c).1 =
-      SecondHurewicz.SimplyConnected.simplexEndpointOperator (n + 1) H' 1 c.1 :=
+    (straightenedCycle n H H' h c).val =
+      SecondHurewicz.SimplyConnected.simplexEndpointOperator (n + 1) H' 1 c.val :=
   rfl
 
 private theorem HigherHurewicz.straightenedCycle_boundary {X : Type} [TopologicalSpace X] (n : ℕ)
@@ -1924,9 +1924,9 @@ private theorem HigherHurewicz.straightenedCycle_boundary {X : Type} [Topologica
     (h₀ : ∀ smp, SecondHurewicz.SimplyConnected.timeSlice (H' smp) 0 = smp)
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) (n + 1)) :
     ((FirstHurewicz.singularComplex X).d (n + 2) (n + 1)).hom
-        (SecondHurewicz.SimplyConnected.simplexPrismOperator (n + 1) H' c.1) =
-      (straightenedCycle n H H' h c).1 - c.1 := by
-  have hc : ((FirstHurewicz.singularComplex X).d (n + 1) n).hom c.1 = 0 := by
+        (SecondHurewicz.SimplyConnected.simplexPrismOperator (n + 1) H' c.val) =
+      (straightenedCycle n H H' h c).val - c.val := by
+  have hc : ((FirstHurewicz.singularComplex X).d (n + 1) n).hom c.val = 0 := by
     exact
       SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X)
         (n + 1) c
@@ -1951,7 +1951,7 @@ private theorem HigherHurewicz.straightenedCycle_class {X : Type} [TopologicalSp
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_iff (FirstHurewicz.singularComplex X)
         (n + 1) _ _).mpr
   exact
-    ⟨SecondHurewicz.SimplyConnected.simplexPrismOperator (n + 1) H' c.1,
+    ⟨SecondHurewicz.SimplyConnected.simplexPrismOperator (n + 1) H' c.val,
       straightenedCycle_boundary n H H' h h₀ c⟩
 
 private def
@@ -2010,7 +2010,7 @@ private theorem
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
     singularHomologyDesc n F hF
         (SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) n c) =
-      F c.1 :=
+      F c.val :=
   PeriodTorusHigherHomology.homologyDesc_cycleClass (FirstHurewicz.singularComplex X) n _ _ c
 
 private theorem
@@ -2022,7 +2022,7 @@ private theorem
     (g : M →ₗ[ℤ] SingularMayerVietoris.SingularHomology X n)
     (hg :
       ∀ c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n,
-        g (F c.1) =
+        g (F c.val) =
           SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) n c) :
     g.comp (singularHomologyDesc n F hF) = LinearMap.id := by
   apply PeriodTorusHigherHomology.homologyLinearMap_ext (FirstHurewicz.singularComplex X) n
@@ -2085,7 +2085,7 @@ private def HigherHurewicz.constantSimplexCycle {X : Type} [TopologicalSpace X] 
 @[simp]
 private theorem
     HigherHurewicz.constantSimplexCycle_val {X : Type} [TopologicalSpace X] (n : ℕ) (x : X)
-    (hn : Odd n) : (constantSimplexCycle n x hn).1 = constantSimplexChain n x :=
+    (hn : Odd n) : (constantSimplexCycle n x hn).val = constantSimplexChain n x :=
   rfl
 
 @[simp]
@@ -2135,7 +2135,7 @@ private theorem
       ∀ i : Fin (n + 2),
         smp.comp (FirstHurewicz.simplexFace n i) =
           ContinuousMap.const (FirstHurewicz.Simplex n) x) :
-    (correctedSimplexCycle n x smp hfaces).1 =
+    (correctedSimplexCycle n x smp hfaces).val =
       FirstHurewicz.simplexChain X (n + 1) smp - constantSimplexChain (n + 1) x :=
   rfl
 
@@ -2158,7 +2158,7 @@ private def FourthHurewicz.basedFourSimplexCycle {X : Type} [TopologicalSpace X]
 
 @[simp]
 private theorem FourthHurewicz.basedFourSimplexCycle_val {X : Type} [TopologicalSpace X] {x : X}
-    (τ : BasedFourSimplex x) : (basedFourSimplexCycle τ).1 = basedFourSimplexChain τ :=
+    (τ : BasedFourSimplex x) : (basedFourSimplexCycle τ).val = basedFourSimplexChain τ :=
   rfl
 
 private theorem HigherHurewicz.chainAugmentation_boundary (X : Type) [TopologicalSpace X] (n : ℕ)
@@ -2190,12 +2190,12 @@ private theorem
 private theorem HigherHurewicz.chainAugmentation_evenCycle (X : Type) [TopologicalSpace X] (n : ℕ)
     (hn : Even n) (hpos : 0 < n)
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
-    SecondHurewicz.SimplyConnected.chainAugmentation X n c.1 = 0 := by
+    SecondHurewicz.SimplyConnected.chainAugmentation X n c.val = 0 := by
   cases n with
   | zero => exact False.elim (Nat.lt_irrefl 0 hpos)
   | succ n =>
     rw [← chainAugmentation_boundary_even X n hn]
-    have hc : ((FirstHurewicz.singularComplex X).d (n + 1) n).hom c.1 = 0 :=
+    have hc : ((FirstHurewicz.singularComplex X).d (n + 1) n).hom c.val = 0 :=
       SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X)
         (n + 1) c
     rw [hc, map_zero]
@@ -2205,7 +2205,8 @@ private theorem
     [AddCommGroup M] [Module ℤ M] (n : ℕ) (hn : Even n) (hpos : 0 < n)
     (f : FirstHurewicz.SingularSimplex X n → M) (m : M)
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
-    FirstHurewicz.chainLift X n (fun smp => f smp - m) c.1 = FirstHurewicz.chainLift X n f c.1 := by
+    FirstHurewicz.chainLift X n (fun smp => f smp - m) c.val =
+        FirstHurewicz.chainLift X n f c.val := by
   rw [SecondHurewicz.SimplyConnected.chainLift_sub_constant,
     chainAugmentation_evenCycle X n hn hpos, zero_smul, sub_zero]
 
@@ -3506,7 +3507,7 @@ private def FourthHurewicz.pathCubeCycle {X : Type} [TopologicalSpace X] (x : X)
 @[simp]
 private theorem FourthHurewicz.pathCubeCycle_val {X : Type} [TopologicalSpace X] (x : X)
     (p : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
-    (pathCubeCycle x p).1 = suspensionOne x (FirstHurewicz.pathChain p) :=
+    (pathCubeCycle x p).val = suspensionOne x (FirstHurewicz.pathChain p) :=
   rfl
 
 private def FourthHurewicz.pathCubeClass {X : Type} [TopologicalSpace X] (x : X)
@@ -3519,7 +3520,7 @@ private theorem FourthHurewicz.pathCube_homotopy_boundary {X : Type} [Topologica
     {p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const} (H : p.Homotopy q) :
     ((FirstHurewicz.singularComplex X).d 5 4).hom
         (suspensionTwo x (FirstHurewicz.homotopyChain H)) =
-      (pathCubeCycle x p).1 - (pathCubeCycle x q).1 := by
+      (pathCubeCycle x p).val - (pathCubeCycle x q).val := by
   rw [boundaryFive_suspensionTwo, FirstHurewicz.boundaryTwo_loopHomotopy, map_sub]
   rfl
 
@@ -3551,7 +3552,7 @@ private theorem FourthHurewicz.pathCube_concat_boundary {X : Type} [TopologicalS
     (p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
     ((FirstHurewicz.singularComplex X).d 5 4).hom
         (-suspensionTwo x (FirstHurewicz.concatChain p q)) =
-      (pathCubeCycle x (p.trans q)).1 - ((pathCubeCycle x p).1 + (pathCubeCycle x q).1) := by
+      (pathCubeCycle x (p.trans q)).val - ((pathCubeCycle x p).val + (pathCubeCycle x q).val) := by
   rw [map_neg, boundaryFive_suspensionTwo, FirstHurewicz.boundaryTwo_concatChain, map_add,
     map_sub]
   simp only [pathCubeCycle_val]

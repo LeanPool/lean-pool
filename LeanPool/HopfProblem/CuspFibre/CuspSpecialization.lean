@@ -92,10 +92,10 @@ private theorem
     (hzero : ∀ q, P (0, q) = q)
     (hfix :
       ∀ s (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (hequiv :
       ∀ s v q,
         P (s, CuspPositive.closedPositiveTranslate C₀ η v q) =
@@ -104,9 +104,9 @@ private theorem
     ∃ Q : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η),
       (∀ q, Q (0, q) = q) ∧
         (∀ s (q : ToricSpace.ClosedPositiveTube η),
-            ToricSpace.time (q.1 : ToricSpace.Space) = 0 → Q (s, q) = q) ∧
+            ToricSpace.time (q.val : ToricSpace.Space) = 0 → Q (s, q) = q) ∧
           (∀ q : ToricSpace.ClosedPositiveTube η,
-              ToricSpace.time ((Q (1, q)).1 : ToricSpace.Space) = 0) ∧
+              ToricSpace.time ((Q (1, q)).val : ToricSpace.Space) = 0) ∧
             (∀ s v q,
                 Q (s, CuspPositive.closedPositiveTranslate C₀ η v q) =
                   CuspPositive.closedPositiveTranslate C₀ η v (Q (s, q))) ∧
@@ -116,14 +116,14 @@ private theorem
                       Q (1, q) =
                         CuspPositiveRetraction.positiveCentralInclusion η hη
                           (CuspHoneycomb.honeycombHomeomorph C₀
-                            (normalizedPosition C₀ (q.1 : ToricSpace.Space)))) ∧
+                            (normalizedPosition C₀ (q.val : ToricSpace.Space)))) ∧
                   (∀ q, positiveHeight q ≤ ρ / 2 → Q (1, q) = P (1, q)) := by
   let K := centralInterpolation P hone C₀ hε1 hR hηε hη ρ hρ
   have hjoin : ∀ q, K (0, q) = P (1, q) := centralInterpolation_zero P hone C₀ hε1 hR hηε hη ρ hρ
   let Q := Concatenation.map P K hjoin
   let R : C(ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η) → Prop := fun f =>
     (∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → f q = q) ∧
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → f q = q) ∧
       (∀ v q,
           f (CuspPositive.closedPositiveTranslate C₀ η v q) =
             CuspPositive.closedPositiveTranslate C₀ η v (f q)) ∧
@@ -143,7 +143,7 @@ private theorem
   · intro s q hq
     exact (hQP s).1 q hq
   · intro q
-    change ToricSpace.time (((Concatenation.map P K hjoin) (1, q)).1 : ToricSpace.Space) = 0
+    change ToricSpace.time (((Concatenation.map P K hjoin) (1, q)).val : ToricSpace.Space) = 0
     rw [Concatenation.map_one]
     exact centralInterpolation_central P hone C₀ hε1 hR hηε hη ρ hρ 1 q
   · intro s v q
@@ -175,21 +175,21 @@ private theorem CuspControlledRetraction.exists_positive_controlled_deformation_
                         ToricSpace.ClosedPositiveTube η),
                       (∀ q, P (0, q) = q) ∧
                         (∀ s (q : ToricSpace.ClosedPositiveTube η),
-                            ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q) ∧
+                            ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q) ∧
                           (∀ q : ToricSpace.ClosedPositiveTube η,
-                              ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0) ∧
+                              ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0) ∧
                             (∀ s v q,
                                 P (s, CuspPositive.closedPositiveTranslate C₀ η v q) =
                                   CuspPositive.closedPositiveTranslate C₀ η v (P (s, q))) ∧
                               (∀ s q,
-                                  ‖ToricSpace.time ((P (s, q)).1 : ToricSpace.Space)‖ ≤
-                                    ‖ToricSpace.time (q.1 : ToricSpace.Space)‖) ∧
+                                  ‖ToricSpace.time ((P (s, q)).val : ToricSpace.Space)‖ ≤
+                                    ‖ToricSpace.time (q.val : ToricSpace.Space)‖) ∧
                                 (∀ q,
-                                  ‖ToricSpace.time (q.1 : ToricSpace.Space)‖ = ρ →
+                                  ‖ToricSpace.time (q.val : ToricSpace.Space)‖ = ρ →
                                     P (1, q) =
                                       CuspPositiveRetraction.positiveCentralInclusion η hη.le
                                         (CuspHoneycomb.honeycombHomeomorph C₀
-                                          (normalizedPosition C₀ (q.1 : ToricSpace.Space)))) := by
+                                          (normalizedPosition C₀ (q.val : ToricSpace.Space)))) := by
   obtain ⟨η₀, hη₀, hη₀ε, hP⟩ :=
     CuspPositiveRetraction.exists_positive_closed_deformation_below C₀ ε hε hε1 hR
   refine ⟨η₀, hη₀, hη₀ε, ?_⟩
@@ -204,7 +204,7 @@ private def CuspControlledRetraction.polarDeformation {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q) :
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q) :
     C(unitInterval × CuspRetraction.ClosedTube η, CuspRetraction.ClosedTube η) :=
   ⟨fun p => CuspRetraction.polarSpread P p.1 p.2, CuspRetraction.polarSpread_continuous P hfix⟩
 
@@ -212,7 +212,7 @@ private theorem CuspControlledRetraction.polarDeformation_closedPolarMap {η : �
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (s : unitInterval) (φ : ToricSpace.CompactTorus) (q : ToricSpace.ClosedPositiveTube η) :
     polarDeformation P hfix (s, ToricSpace.closedPolarMap η (φ, q)) =
       ToricSpace.closedPolarMap η (φ, P (s, q)) :=
@@ -223,19 +223,19 @@ private theorem CuspControlledRetraction.polarDeformation_properties (C₀ : Mat
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (hzero : ∀ q : ToricSpace.ClosedPositiveTube η, P (0, q) = q)
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (hequiv :
       ∀ (s : unitInterval) (v : Fin 2 → ℤ) (q : ToricSpace.ClosedPositiveTube η),
         P (s, CuspPositive.closedPositiveTranslate C₀ η v q) =
           CuspPositive.closedPositiveTranslate C₀ η v (P (s, q)))
     (hmono :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ‖ToricSpace.time ((P (s, q)).1 : ToricSpace.Space)‖ ≤
-          ‖ToricSpace.time (q.1 : ToricSpace.Space)‖) :
+        ‖ToricSpace.time ((P (s, q)).val : ToricSpace.Space)‖ ≤
+          ‖ToricSpace.time (q.val : ToricSpace.Space)‖) :
     (∀ x, polarDeformation P hfix (0, x) = x) ∧
       (∀ s (x : CuspRetraction.ClosedTube η),
           ToricSpace.time (x : ToricSpace.Space) = 0 → polarDeformation P hfix (s, x) = x) ∧
@@ -263,7 +263,7 @@ private theorem CuspControlledRetraction.polarDeformation_properties (C₀ : Mat
     CuspRetraction.polarSpread_norm_time_le P hfix hmono⟩
 
 private abbrev CuspControlledRetraction.PuncturedPositiveTube (η : ℝ) :=
-  { q : ToricSpace.ClosedPositiveTube η // ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0 }
+  { q : ToricSpace.ClosedPositiveTube η // ToricSpace.time (q.val : ToricSpace.Space) ≠ 0 }
 
 private abbrev CuspControlledRetraction.PuncturedClosedTube (η : ℝ) :=
   { x : CuspRetraction.ClosedTube η // ToricSpace.time (x : ToricSpace.Space) ≠ 0 }
@@ -273,16 +273,16 @@ private theorem CuspControlledRetraction.puncturedPolarMap_mem_iff (η : ℝ)
     ToricSpace.closedPolarMap η p ∈
         {x : CuspRetraction.ClosedTube η | ToricSpace.time (x : ToricSpace.Space) ≠ 0} ↔
       p.2 ∈
-        {q : ToricSpace.ClosedPositiveTube η | ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0} := by
+        {q : ToricSpace.ClosedPositiveTube η | ToricSpace.time (q.val : ToricSpace.Space) ≠ 0} := by
   change
-    ToricSpace.time (ToricSpace.compactTorusAction p.1 (p.2.1 : ToricSpace.Space)) ≠ 0 ↔
-      ToricSpace.time (p.2.1 : ToricSpace.Space) ≠ 0
+    ToricSpace.time (ToricSpace.compactTorusAction p.1 (p.2.val : ToricSpace.Space)) ≠ 0 ↔
+      ToricSpace.time (p.2.val : ToricSpace.Space) ≠ 0
   rw [← norm_ne_zero_iff, ToricSpace.norm_time_compactTorusAction, norm_ne_zero_iff]
 
 private def CuspControlledRetraction.puncturedPolarMap (η : ℝ) :
     ToricSpace.CompactTorus × PuncturedPositiveTube η → PuncturedClosedTube η :=
   ProductRestriction.productRestriction (ToricSpace.closedPolarMap η)
-    {q : ToricSpace.ClosedPositiveTube η | ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0}
+    {q : ToricSpace.ClosedPositiveTube η | ToricSpace.time (q.val : ToricSpace.Space) ≠ 0}
     {x : CuspRetraction.ClosedTube η | ToricSpace.time (x : ToricSpace.Space) ≠ 0}
     (puncturedPolarMap_mem_iff η)
 
@@ -290,14 +290,14 @@ private def CuspControlledRetraction.puncturedPolarMap (η : ℝ) :
 private theorem CuspControlledRetraction.puncturedPolarMap_closed_coe (η : ℝ)
     (p : ToricSpace.CompactTorus × PuncturedPositiveTube η) :
     (puncturedPolarMap η p : CuspRetraction.ClosedTube η) =
-      ToricSpace.closedPolarMap η (p.1, p.2.1) :=
+      ToricSpace.closedPolarMap η (p.1, p.2.val) :=
   rfl
 
 private theorem CuspControlledRetraction.norm_time_puncturedPolarMap (η : ℝ)
     (p : ToricSpace.CompactTorus × PuncturedPositiveTube η) :
-    ‖ToricSpace.time ((puncturedPolarMap η p).1 : ToricSpace.Space)‖ =
-      ‖ToricSpace.time (p.2.1.1 : ToricSpace.Space)‖ :=
-  ToricSpace.norm_time_compactTorusAction p.1 (p.2.1.1 : ToricSpace.Space)
+    ‖ToricSpace.time ((puncturedPolarMap η p).val : ToricSpace.Space)‖ =
+      ‖ToricSpace.time (p.2.val.val : ToricSpace.Space)‖ :=
+  ToricSpace.norm_time_compactTorusAction p.1 (p.2.val.val : ToricSpace.Space)
 
 private theorem CuspControlledRetraction.puncturedPolarMap_continuous (η : ℝ) :
     Continuous (puncturedPolarMap η) :=
@@ -317,7 +317,7 @@ private theorem CuspControlledRetraction.puncturedPolarMap_surjective (η : ℝ)
 private theorem CuspControlledRetraction.puncturedPolarMap_injective (η : ℝ) :
     Function.Injective (puncturedPolarMap η) := by
   rintro ⟨u, q⟩ ⟨v, r⟩ h
-  have hclosed : ToricSpace.closedPolarMap η (u, q.1) = ToricSpace.closedPolarMap η (v, r.1) :=
+  have hclosed : ToricSpace.closedPolarMap η (u, q.val) = ToricSpace.closedPolarMap η (v, r.val) :=
     congrArg Subtype.val h
   have hqr : q = r := by
     apply Subtype.ext
@@ -354,9 +354,9 @@ private theorem
 @[simp]
 private theorem CuspControlledRetraction.puncturedPolarHomeomorph_symm_positive_coe (η : ℝ)
     (x : PuncturedClosedTube η) :
-    ((puncturedPolarHomeomorph η).symm x).2.1 = ToricSpace.closedModulusRetraction η x.1 := by
+    ((puncturedPolarHomeomorph η).symm x).2.val = ToricSpace.closedModulusRetraction η x.val := by
   have h :=
-    congrArg (fun y : PuncturedClosedTube η => ToricSpace.closedModulusRetraction η y.1)
+    congrArg (fun y : PuncturedClosedTube η => ToricSpace.closedModulusRetraction η y.val)
       (puncturedPolarMap_symm η x)
   simpa only [puncturedPolarMap_closed_coe,
     ToricSpace.closedModulusRetraction_closedPolarMap] using h
@@ -364,8 +364,8 @@ private theorem CuspControlledRetraction.puncturedPolarHomeomorph_symm_positive_
 private def CuspControlledRetraction.centralCompactPolar
     (p : ToricSpace.CompactTorus × CuspPositiveRetraction.PositiveCentralFibre) :
     CuspRetraction.CentralFibre :=
-  ⟨ToricSpace.compactTorusAction p.1 (p.2.1 : ToricSpace.Space), by
-    simp only [ToricSpace.compactTorusAction, ToricSpace.time_torusAction, p.2.2,
+  ⟨ToricSpace.compactTorusAction p.1 (p.2.val : ToricSpace.Space), by
+    simp only [ToricSpace.compactTorusAction, ToricSpace.time_torusAction, p.2.property,
       MulZeroClass.mul_zero]⟩
 
 private theorem CuspControlledRetraction.centralCompactPolar_continuous :
@@ -382,15 +382,15 @@ private theorem CuspControlledRetraction.centralModulus_centralCompactPolar
   apply Subtype.ext
   apply Subtype.ext
   change
-    ToricSpace.modulus (ToricSpace.compactTorusAction p.1 (p.2.1 : ToricSpace.Space)) =
-      (p.2.1 : ToricSpace.Space)
+    ToricSpace.modulus (ToricSpace.compactTorusAction p.1 (p.2.val : ToricSpace.Space)) =
+      (p.2.val : ToricSpace.Space)
   rw [ToricSpace.modulus_compactTorusAction]
-  exact p.2.1.2
+  exact p.2.val.property
 
 private def
     CuspControlledRetraction.prescribedPositiveCollapse (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (q : PuncturedPositiveTube η) : CuspPositiveRetraction.PositiveCentralFibre :=
-  CuspHoneycomb.honeycombHomeomorph C₀ (normalizedPosition C₀ (q.1.1 : ToricSpace.Space))
+  CuspHoneycomb.honeycombHomeomorph C₀ (normalizedPosition C₀ (q.val.val : ToricSpace.Space))
 
 private def CuspControlledRetraction.prescribedPolarCollapse (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (p : ToricSpace.CompactTorus × PuncturedPositiveTube η) : CuspRetraction.CentralFibre :=
@@ -414,7 +414,7 @@ private theorem
     (prescribedCollapse C₀ η (puncturedPolarMap η (u, q)) : ToricSpace.Space) =
       ToricSpace.compactTorusAction u
         ((CuspHoneycomb.honeycombHomeomorph C₀
-              (normalizedPosition C₀ (q.1.1 : ToricSpace.Space))).1 :
+              (normalizedPosition C₀ (q.val.val : ToricSpace.Space))).val :
           ToricSpace.Space) := by
   rw [prescribedCollapse_puncturedPolarMap]
   rfl
@@ -430,11 +430,12 @@ private theorem CuspControlledRetraction.normalizedPosition_puncturedPositive_co
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε1 : ε < 1)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (hηε : η < ε) :
     Continuous
-      (fun q : PuncturedPositiveTube η => normalizedPosition C₀ (q.1.1 : ToricSpace.Space)) := by
+      (fun q : PuncturedPositiveTube η => normalizedPosition C₀
+          (q.val.val : ToricSpace.Space)) := by
   apply continuous_iff_continuousAt.mpr
   intro q
   exact
-    (normalizedPosition_closedPositive_continuousAt C₀ hε1 hR hηε q.2).comp
+    (normalizedPosition_closedPositive_continuousAt C₀ hε1 hR hηε q.property).comp
       continuous_subtypeVal.continuousAt
 
 private theorem CuspControlledRetraction.prescribedPositiveCollapse_continuous
@@ -464,23 +465,23 @@ private theorem CuspControlledRetraction.polarDeformation_prescribedCollapse_of_
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (ρ : ℝ) (hη : 0 ≤ η)
     (hEnd :
       ∀ q : PuncturedPositiveTube η,
-        ‖ToricSpace.time (q.1.1 : ToricSpace.Space)‖ = ρ →
-          P (1, q.1) =
+        ‖ToricSpace.time (q.val.val : ToricSpace.Space)‖ = ρ →
+          P (1, q.val) =
             CuspPositiveRetraction.positiveCentralInclusion η hη
               (prescribedPositiveCollapse C₀ η q))
-    (x : PuncturedClosedTube η) (hx : ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ) :
-    polarDeformation P hfix (1, x.1) =
+    (x : PuncturedClosedTube η) (hx : ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ) :
+    polarDeformation P hfix (1, x.val) =
       CuspRetraction.centralIntoClosedTube η hη (prescribedCollapse C₀ η x) := by
   obtain ⟨⟨φ, q⟩, rfl⟩ := puncturedPolarMap_surjective η x
-  have hq : ‖ToricSpace.time (q.1.1 : ToricSpace.Space)‖ = ρ := by
+  have hq : ‖ToricSpace.time (q.val.val : ToricSpace.Space)‖ = ρ := by
     simpa only [norm_time_puncturedPolarMap] using hx
   apply Subtype.ext
   change
-    (polarDeformation P hfix (1, ToricSpace.closedPolarMap η (φ, q.1)) : ToricSpace.Space) =
+    (polarDeformation P hfix (1, ToricSpace.closedPolarMap η (φ, q.val)) : ToricSpace.Space) =
       (prescribedCollapse C₀ η (puncturedPolarMap η (φ, q)) : ToricSpace.Space)
   rw [polarDeformation_closedPolarMap, hEnd q hq, prescribedCollapse_polar]
   rfl
@@ -490,20 +491,20 @@ private theorem CuspControlledRetraction.polarDeformation_prescribedCollapse
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (ρ : ℝ) (hη : 0 ≤ η)
     (hEnd :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ‖ToricSpace.time (q.1 : ToricSpace.Space)‖ = ρ →
+        ‖ToricSpace.time (q.val : ToricSpace.Space)‖ = ρ →
           P (1, q) =
             CuspPositiveRetraction.positiveCentralInclusion η hη
               (CuspHoneycomb.honeycombHomeomorph C₀
-                (normalizedPosition C₀ (q.1 : ToricSpace.Space))))
-    (x : PuncturedClosedTube η) (hx : ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ) :
-    polarDeformation P hfix (1, x.1) =
+                (normalizedPosition C₀ (q.val : ToricSpace.Space))))
+    (x : PuncturedClosedTube η) (hx : ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ) :
+    polarDeformation P hfix (1, x.val) =
       CuspRetraction.centralIntoClosedTube η hη (prescribedCollapse C₀ η x) :=
   polarDeformation_prescribedCollapse_of_puncturedEndpoint C₀ P hfix ρ hη
-    (fun q hq => hEnd q.1 hq) x hx
+    (fun q hq => hEnd q.val hq) x hx
 
 private theorem CuspControlledRetraction.exists_frozen_controlled_deformation_below
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1)
@@ -537,8 +538,8 @@ private theorem CuspControlledRetraction.exists_frozen_controlled_deformation_be
                                       ‖ToricSpace.time (H (s, x) : ToricSpace.Space)‖ ≤
                                         ‖ToricSpace.time (x : ToricSpace.Space)‖) ∧
                                     (∀ x : PuncturedClosedTube η,
-                                      ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ →
-                                        H (1, x.1) =
+                                      ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ →
+                                        H (1, x.val) =
                                           CuspRetraction.centralIntoClosedTube η hη.le
                                             (prescribedCollapse C₀ η x)) := by
   obtain ⟨η₀, hη₀, hη₀ε, hP⟩ := exists_positive_controlled_deformation_below C₀ ε hε hε1 hR
@@ -599,26 +600,26 @@ private theorem CuspControlledRetraction.straightenedHomotopy_endpoint_of_eq
   rw [CuspPositiveRetraction.straightenedHomotopy_apply, he]
   exact
     closedFrozenStraightening_symm_fixed C hε hε1 hCcont hRC hRD hηε
-      (CuspRetraction.centralIntoClosedTube η hη y) y.2
+      (CuspRetraction.centralIntoClosedTube η hη y) y.property
 
 private def
     CuspControlledRetraction.puncturedStraightening (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (x : PuncturedClosedTube η) : PuncturedClosedTube η :=
-  ⟨CuspRetraction.closedTubeChangeTwist C (CuspRetraction.frozen C) η x.1,
+  ⟨CuspRetraction.closedTubeChangeTwist C (CuspRetraction.frozen C) η x.val,
     by
     change
       ToricSpace.time
-          (CuspRetraction.changeTwist C (CuspRetraction.frozen C) (x.1 : ToricSpace.Space)) ≠
+          (CuspRetraction.changeTwist C (CuspRetraction.frozen C) (x.val : ToricSpace.Space)) ≠
         0
     rw [CuspRetraction.time_changeTwist]
-    exact x.2⟩
+    exact x.property⟩
 
 private theorem
     CuspControlledRetraction.puncturedStraightening_base (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (η : ℝ) (x : PuncturedClosedTube η) :
-    ToricSpace.time ((puncturedStraightening C η x).1 : ToricSpace.Space) =
-      ToricSpace.time (x.1 : ToricSpace.Space) :=
-  CuspRetraction.time_changeTwist C (CuspRetraction.frozen C) (x.1 : ToricSpace.Space)
+    ToricSpace.time ((puncturedStraightening C η x).val : ToricSpace.Space) =
+      ToricSpace.time (x.val : ToricSpace.Space) :=
+  CuspRetraction.time_changeTwist C (CuspRetraction.frozen C) (x.val : ToricSpace.Space)
 
 private def
     CuspControlledRetraction.straightenedPrescribedCollapse (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -652,13 +653,13 @@ private theorem CuspControlledRetraction.straightenedHomotopy_prescribed_endpoin
     (hη : 0 ≤ η) {ρ : ℝ}
     (hEnd :
       ∀ x : PuncturedClosedTube η,
-        ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ →
-          H (1, x.1) = CuspRetraction.centralIntoClosedTube η hη (prescribedCollapse (C 0) η x))
-    (x : PuncturedClosedTube η) (hx : ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ) :
-    CuspPositiveRetraction.straightenedHomotopy C hε hε1 hC hRC hRD hηε H (1, x.1) =
+        ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ →
+          H (1, x.val) = CuspRetraction.centralIntoClosedTube η hη (prescribedCollapse (C 0) η x))
+    (x : PuncturedClosedTube η) (hx : ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ) :
+    CuspPositiveRetraction.straightenedHomotopy C hε hε1 hC hRC hRD hηε H (1, x.val) =
       CuspRetraction.centralIntoClosedTube η hη (straightenedPrescribedCollapse C η x) := by
   apply
-    straightenedHomotopy_endpoint_of_eq C hε hε1 hC hRC hRD hηε H hη x.1
+    straightenedHomotopy_endpoint_of_eq C hε hε1 hC hRC hRD hηε H hη x.val
       (straightenedPrescribedCollapse C η x)
   exact
     hEnd (puncturedStraightening C η x)
@@ -695,8 +696,8 @@ private theorem CuspControlledRetraction.exists_closed_tube_controlled_deformati
                                       ‖ToricSpace.time (H (s, x) : ToricSpace.Space)‖ ≤
                                         ‖ToricSpace.time (x : ToricSpace.Space)‖) ∧
                                     (∀ x : PuncturedClosedTube η,
-                                      ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ →
-                                        H (1, x.1) =
+                                      ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ →
+                                        H (1, x.val) =
                                           CuspRetraction.centralIntoClosedTube η hη.le
                                             (straightenedPrescribedCollapse C η x)) := by
   obtain ⟨ε, hε, hεr, hε1, hRC, hRD⟩ := CuspRetraction.exists_common_frozen_radius C hr hC
@@ -748,8 +749,8 @@ private theorem
                                 ‖CuspQuotient.projection C r (H (s, q))‖ ≤
                                   ‖CuspQuotient.projection C r q‖) ∧
                               (∀ (hηr : η < r) (x : PuncturedClosedTube η),
-                                ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ →
-                                  R (CuspRetraction.closedQuotientMap C hηr x.1) =
+                                ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ →
+                                  R (CuspRetraction.closedQuotientMap C hηr x.val) =
                                     CuspCollapse.centralProject C r hr
                                       (straightenedPrescribedCollapse C η x)) := by
   obtain ⟨η₀, hη₀, hη₀r, hη₀1, hH⟩ :=
@@ -767,7 +768,7 @@ private theorem
   intro hηr' x hx
   apply Subtype.ext
   exact
-    closedHomotopyDescentRetraction_endpoint_of_eq C hηr H hequiv hC hone hη.le x.1
+    closedHomotopyDescentRetraction_endpoint_of_eq C hηr H hequiv hC hone hη.le x.val
       (straightenedPrescribedCollapse C η x) (hEnd x hx)
 
 private abbrev CuspControlledRetraction.ToricLevel (η : ℝ) (t : ℂ) :=
@@ -780,7 +781,7 @@ private abbrev CuspControlledRetraction.QuotientLevel (C : ℂ → Matrix (Fin 2
 private noncomputable def
     CuspControlledRetraction.levelProjection (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     {r η : ℝ} (hηr : η < r) (t : ℂ) (x : ToricLevel η t) : QuotientLevel C r η t :=
-  ⟨CuspRetraction.closedQuotientMap C hηr x.1, x.2⟩
+  ⟨CuspRetraction.closedQuotientMap C hηr x.val, x.property⟩
 
 private theorem
     CuspControlledRetraction.levelProjection_surjective (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -805,25 +806,25 @@ private theorem
 
 private noncomputable def CuspControlledRetraction.levelTranslate (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (η : ℝ) (t : ℂ) (v : Fin 2 → ℤ) (x : ToricLevel η t) : ToricLevel η t :=
-  ⟨CuspRetraction.closedTranslate C η v x.1,
+  ⟨CuspRetraction.closedTranslate C η v x.val,
     by
-    change ToricSpace.time (ToricSpace.twistedTranslate C v (x.1 : ToricSpace.Space)) = t
+    change ToricSpace.time (ToricSpace.twistedTranslate C v (x.val : ToricSpace.Space)) = t
     rw [ToricSpace.time_twistedTranslate]
-    exact x.2⟩
+    exact x.property⟩
 
 private theorem CuspControlledRetraction.levelProjection_eq_iff (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     {r η : ℝ} (hηr : η < r) (t : ℂ) (x y : ToricLevel η t) :
     levelProjection C hηr t x = levelProjection C hηr t y ↔
-      ∃ v : Fin 2 → ℤ, CuspRetraction.closedTranslate C η v y.1 = x.1 := by
+      ∃ v : Fin 2 → ℤ, CuspRetraction.closedTranslate C η v y.val = x.val := by
   constructor
   · intro hxy
     have hq :=
       congrArg (fun q : QuotientLevel C r η t => (q : CuspRetraction.ClosedQuotient C r η)) hxy
-    obtain ⟨v, hv⟩ := (CuspRetraction.closedQuotientMap_eq_iff C hηr x.1 y.1).mp hq
+    obtain ⟨v, hv⟩ := (CuspRetraction.closedQuotientMap_eq_iff C hηr x.val y.val).mp hq
     exact ⟨v, Subtype.ext hv⟩
   · rintro ⟨v, hv⟩
     apply Subtype.ext
-    apply (CuspRetraction.closedQuotientMap_eq_iff C hηr x.1 y.1).mpr
+    apply (CuspRetraction.closedQuotientMap_eq_iff C hηr x.val y.val).mpr
     exact ⟨v, congrArg (fun z : CuspRetraction.ClosedTube η => (z : ToricSpace.Space)) hv⟩
 
 private theorem CuspControlledRetraction.levelProjection_eq_iff_levelTranslate
@@ -888,8 +889,8 @@ private abbrev
 private def CuspControlledRetraction.quotientLevelFibreHomeomorph (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (r η : ℝ) (t : ℂ) (htη : ‖t‖ ≤ η) : QuotientLevel C r η t ≃ₜ ActualQuotientFibre C r t
     where
-  toFun q := ⟨q.1.1, q.2⟩
-  invFun q := ⟨⟨q.1, by rw [q.2]; exact htη⟩, q.2⟩
+  toFun q := ⟨q.val.val, q.property⟩
+  invFun q := ⟨⟨q.val, by rw [q.property]; exact htη⟩, q.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
@@ -900,7 +901,7 @@ private def CuspControlledRetraction.quotientLevelFibreHomeomorph (C : ℂ → M
 private def
     CuspControlledRetraction.levelToPunctured (η : ℝ) (t : ℂ) (ht : t ≠ 0) (x : ToricLevel η t) :
     PuncturedClosedTube η :=
-  ⟨x.1, fun hx => ht (x.2.symm.trans hx)⟩
+  ⟨x.val, fun hx => ht (x.property.symm.trans hx)⟩
 
 private def
     CuspControlledRetraction.prescribedFibreUpstairs (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ)
@@ -927,14 +928,14 @@ private theorem CuspControlledRetraction.prescribedFibreCollapse_eq_of_endpoint
     (R : C(CuspRetraction.ClosedQuotient C r η, CuspRetraction.QuotientCentralFibre C r))
     (hEnd :
       ∀ x : PuncturedClosedTube η,
-        ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ‖t‖ →
-          R (CuspRetraction.closedQuotientMap C hηr x.1) =
+        ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ‖t‖ →
+          R (CuspRetraction.closedQuotientMap C hηr x.val) =
             CuspCollapse.centralProject C r hr (straightenedPrescribedCollapse C η x)) :
-    (fun q : QuotientLevel C r η t => R q.1) = prescribedFibreCollapse C r hr hηr t ht := by
+    (fun q : QuotientLevel C r η t => R q.val) = prescribedFibreCollapse C r hr hηr t ht := by
   let f := prescribedFibreUpstairs C r hr η t ht
-  let g := fun q : QuotientLevel C r η t => R q.1
+  let g := fun q : QuotientLevel C r η t => R q.val
   have hg (x : ToricLevel η t) : g (levelProjection C hηr t x) = f x :=
-    hEnd (levelToPunctured η t ht x) (congrArg Norm.norm x.2)
+    hEnd (levelToPunctured η t ht x) (congrArg Norm.norm x.property)
   have hcompat : ∀ x y, levelProjection C hηr t x = levelProjection C hηr t y → f x = f y := by
     intro x y hxy
     exact (hg x).symm.trans ((congrArg g hxy).trans (hg y))
@@ -946,14 +947,14 @@ private theorem CuspControlledRetraction.prescribedFibreCollapse_levelProjection
     (R : C(CuspRetraction.ClosedQuotient C r η, CuspRetraction.QuotientCentralFibre C r))
     (hEnd :
       ∀ x : PuncturedClosedTube η,
-        ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ‖t‖ →
-          R (CuspRetraction.closedQuotientMap C hηr x.1) =
+        ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ‖t‖ →
+          R (CuspRetraction.closedQuotientMap C hηr x.val) =
             CuspCollapse.centralProject C r hr (straightenedPrescribedCollapse C η x))
     (x : ToricLevel η t) :
     prescribedFibreCollapse C r hr hηr t ht (levelProjection C hηr t x) =
       prescribedFibreUpstairs C r hr η t ht x := by
   rw [← prescribedFibreCollapse_eq_of_endpoint C r hr hηr t ht R hEnd]
-  exact hEnd (levelToPunctured η t ht x) (congrArg Norm.norm x.2)
+  exact hEnd (levelToPunctured η t ht x) (congrArg Norm.norm x.property)
 
 private theorem CuspControlledRetraction.exists_controlled_actual_fibre_retraction
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {r : ℝ} (hr : 0 < r)
@@ -981,7 +982,7 @@ private theorem CuspControlledRetraction.exists_controlled_actual_fibre_retracti
                           ∀ hηr : η < r,
                             Continuous (prescribedActualFibreCollapse C r hr hηr t ht htη) ∧
                               (∀ q : ActualQuotientFibre C r t,
-                                  R ((quotientLevelFibreHomeomorph C r η t htη).symm q).1 =
+                                  R ((quotientLevelFibreHomeomorph C r η t htη).symm q).val =
                                     prescribedActualFibreCollapse C r hr hηr t ht htη q) ∧
                                 (∀ x : ToricLevel η t,
                                   prescribedFibreCollapse C r hr hηr t ht
@@ -1008,7 +1009,7 @@ private theorem CuspControlledRetraction.exists_controlled_actual_fibre_retracti
 private def CuspCentralHomology.fibreIntoOpen (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ : ℝ) (t : ℂ)
     (htδ : ‖t‖ < δ) : C(CuspControlledRetraction.ActualQuotientFibre C r t, OpenQuotient C r δ)
     where
-  toFun q := ⟨q.1, by rw [q.2]; exact htδ⟩
+  toFun q := ⟨q.val, by rw [q.property]; exact htδ⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact continuous_subtypeVal
@@ -1019,8 +1020,8 @@ private def
     { q : OpenQuotient C r δ // CuspQuotient.projection C r q = t } ≃ₜ
       CuspControlledRetraction.ActualQuotientFibre C r t
     where
-  toFun q := ⟨q.1.1, q.2⟩
-  invFun q := ⟨fibreIntoOpen C r δ t htδ q, q.2⟩
+  toFun q := ⟨q.val.val, q.property⟩
+  invFun q := ⟨fibreIntoOpen C r δ t htδ q, q.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by
@@ -1295,22 +1296,23 @@ private abbrev CuspSpecialization.PositiveFibre (ρ : ℝ) :=
 
 @[simp]
 private theorem CuspSpecialization.time_positiveFibre (ρ : ℝ) (q : PositiveFibre ρ) :
-    ToricSpace.time (q.1 : ToricSpace.Space) = (ρ : ℂ) :=
-  q.2
+    ToricSpace.time (q.val : ToricSpace.Space) = (ρ : ℂ) :=
+  q.property
 
 private theorem
     CuspSpecialization.norm_time_positiveFibre (ρ : ℝ) (hρ : 0 ≤ ρ) (q : PositiveFibre ρ) :
-    ‖ToricSpace.time (q.1 : ToricSpace.Space)‖ = ρ := by rw [q.2, Complex.norm_of_nonneg hρ]
+    ‖ToricSpace.time (q.val : ToricSpace.Space)‖ = ρ := by rw [q.property,
+                                                             Complex.norm_of_nonneg hρ]
 
 private def
     CuspSpecialization.positiveFibreInclusion (ρ : ℝ) : C(PositiveFibre ρ, ToricSpace.Space) :=
-  ⟨fun q => (q.1 : ToricSpace.Space), continuous_subtypeVal.comp continuous_subtypeVal⟩
+  ⟨fun q => (q.val : ToricSpace.Space), continuous_subtypeVal.comp continuous_subtypeVal⟩
 
 private def CuspSpecialization.toricFibreLevelHomeomorph (η : ℝ) (t : ℂ) (htη : ‖t‖ ≤ η) :
     ToricFibre t ≃ₜ CuspControlledRetraction.ToricLevel η t
     where
-  toFun x := ⟨⟨(x : ToricSpace.Space), by rw [x.2]; exact htη⟩, x.2⟩
-  invFun x := ⟨(x.1 : ToricSpace.Space), x.2⟩
+  toFun x := ⟨⟨(x : ToricSpace.Space), by rw [x.property]; exact htη⟩, x.property⟩
+  invFun x := ⟨(x.val : ToricSpace.Space), x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by
@@ -1324,20 +1326,20 @@ private theorem CuspSpecialization.positiveFibre_isClosed (ρ : ℝ) :
     continuous_const
 
 private theorem CuspSpecialization.positiveFibreVal_isClosedEmbedding (ρ : ℝ) :
-    Topology.IsClosedEmbedding (fun q : PositiveFibre ρ => (q.1 : ToricSpace.Space)) :=
+    Topology.IsClosedEmbedding (fun q : PositiveFibre ρ => (q.val : ToricSpace.Space)) :=
   ToricSpace.positivePart_isClosed.isClosedEmbedding_subtypeVal.comp
     (positiveFibre_isClosed ρ).isClosedEmbedding_subtypeVal
 
 private def CuspSpecialization.positiveFibrePolarMap (ρ : ℝ)
     (p : ToricSpace.CompactFibreTorus × PositiveFibre ρ) : ToricFibre (ρ : ℂ) :=
-  ⟨ToricSpace.compactFibreAction p.1 (p.2.1 : ToricSpace.Space), by
-    rw [ToricSpace.time_compactFibreAction, p.2.2]⟩
+  ⟨ToricSpace.compactFibreAction p.1 (p.2.val : ToricSpace.Space), by
+    rw [ToricSpace.time_compactFibreAction, p.2.property]⟩
 
 @[simp]
 private theorem CuspSpecialization.positiveFibrePolarMap_coe (ρ : ℝ)
     (p : ToricSpace.CompactFibreTorus × PositiveFibre ρ) :
     (positiveFibrePolarMap ρ p : ToricSpace.Space) =
-      ToricSpace.compactFibreAction p.1 (p.2.1 : ToricSpace.Space) :=
+      ToricSpace.compactFibreAction p.1 (p.2.val : ToricSpace.Space) :=
   rfl
 
 private theorem CuspSpecialization.positiveFibrePolarMap_continuous (ρ : ℝ) :
@@ -1350,14 +1352,14 @@ private theorem CuspSpecialization.positiveFibrePolarMap_continuous (ρ : ℝ) :
 private theorem CuspSpecialization.modulus_positiveFibrePolarMap (ρ : ℝ)
     (p : ToricSpace.CompactFibreTorus × PositiveFibre ρ) :
     ToricSpace.modulus (positiveFibrePolarMap ρ p : ToricSpace.Space) =
-      (p.2.1 : ToricSpace.Space) := by
+      (p.2.val : ToricSpace.Space) := by
   rw [positiveFibrePolarMap_coe, ToricSpace.modulus_compactFibreAction]
-  exact p.2.1.2
+  exact p.2.val.property
 
 private def CuspSpecialization.positiveFibreModulus (ρ : ℝ) (hρ : 0 ≤ ρ) (x : ToricFibre (ρ : ℂ)) :
     PositiveFibre ρ :=
   ⟨ToricSpace.modulusRetraction (x : ToricSpace.Space), by
-    rw [ToricSpace.modulusRetraction_coe, ToricSpace.time_modulus, x.2,
+    rw [ToricSpace.modulusRetraction_coe, ToricSpace.time_modulus, x.property,
       Complex.norm_of_nonneg hρ]⟩
 
 @[simp]
@@ -1391,8 +1393,8 @@ private theorem CuspSpecialization.positiveFibrePolarMap_injective (ρ : ℝ) (h
     have hm := congrArg (positiveFibreModulus ρ hρ.le) h
     simpa only [positiveFibreModulus_polarMap] using hm
   subst y
-  have hx : ToricSpace.time (x.1 : ToricSpace.Space) ≠ 0 := by
-    rw [x.2]
+  have hx : ToricSpace.time (x.val : ToricSpace.Space) ≠ 0 := by
+    rw [x.property]
     exact Complex.ofReal_ne_zero.mpr hρ.ne'
   have huv : u = v := compactFibreAction_injective_of_time_ne_zero hx (congrArg Subtype.val h)
   exact Prod.ext huv rfl
@@ -1431,7 +1433,7 @@ private theorem
 private theorem CuspSpecialization.positiveFibrePolarMap_surjective (ρ : ℝ) (hρ : 0 < ρ) :
     Function.Surjective (positiveFibrePolarMap ρ) := by
   intro x
-  obtain ⟨u, hu⟩ := exists_compactFibreAction_modulus_of_positive_time ρ hρ x.2
+  obtain ⟨u, hu⟩ := exists_compactFibreAction_modulus_of_positive_time ρ hρ x.property
   exact ⟨(u, positiveFibreModulus ρ hρ.le x), Subtype.ext hu⟩
 
 private theorem CuspSpecialization.positiveFibrePolarMap_isProperMap (ρ : ℝ) :
@@ -1439,7 +1441,7 @@ private theorem CuspSpecialization.positiveFibrePolarMap_isProperMap (ρ : ℝ) 
   have hinc :
     IsProperMap
       (fun p : ToricSpace.CompactFibreTorus × PositiveFibre ρ =>
-        (p.1, (p.2.1 : ToricSpace.Space))) :=
+        (p.1, (p.2.val : ToricSpace.Space))) :=
     ((Homeomorph.refl ToricSpace.CompactFibreTorus).isClosedEmbedding.prodMap
         (positiveFibreVal_isClosedEmbedding ρ)).isProperMap
   have hcomp :
@@ -1485,7 +1487,7 @@ private theorem
       (‖ToricSpace.torusCoordinates (q : ToricSpace.Space) i‖ : ℂ) := by
   have hx : (q : ToricSpace.Space) ∈ ToricSpace.openTorus :=
     (ToricSpace.mem_openTorus_iff _).mpr ht
-  have hq : ToricSpace.modulus (q : ToricSpace.Space) = (q : ToricSpace.Space) := q.2
+  have hq : ToricSpace.modulus (q : ToricSpace.Space) = (q : ToricSpace.Space) := q.property
   simpa only [hq, ToricCharts.coordinateModulus_apply] using
     congrFun (torusCoordinates_modulus hx) i
 
@@ -1498,8 +1500,8 @@ private theorem
 
 private theorem
     CuspSpecialization.positiveFibre_time_ne_zero (ρ : ℝ) (hρ : 0 < ρ) (q : PositiveFibre ρ) :
-    ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0 := by
-  rw [q.2]
+    ToricSpace.time (q.val : ToricSpace.Space) ≠ 0 := by
+  rw [q.property]
   exact Complex.ofReal_ne_zero.mpr hρ.ne'
 
 private def CuspSpecialization.positiveLogCoordinates (ρ : ℝ) (r : (CuspHoneycombTiling.Plane)) :
@@ -1584,7 +1586,7 @@ private def CuspSpecialization.positivePositionPoint (ρ : ℝ) (hρ : 0 < ρ)
 @[simp]
 private theorem CuspSpecialization.position_positivePositionPoint (ρ : ℝ) (hρ : 0 < ρ)
     (hlog : Real.log ρ ≠ 0) (r : (CuspHoneycombTiling.Plane)) :
-    ToricSpace.position ((positivePositionPoint ρ hρ r).1 : ToricSpace.Space) = r :=
+    ToricSpace.position ((positivePositionPoint ρ hρ r).val : ToricSpace.Space) = r :=
   position_positiveLogPoint hρ hlog r
 
 private theorem CuspSpecialization.positivePositionPoint_continuous (ρ : ℝ) (hρ : 0 < ρ) :
@@ -1595,30 +1597,30 @@ private theorem CuspSpecialization.positivePositionPoint_continuous (ρ : ℝ) (
 private theorem CuspSpecialization.position_positiveFibre_injective (ρ : ℝ) (hρ : 0 < ρ)
     (hlog : Real.log ρ ≠ 0) :
     Function.Injective
-      (fun q : PositiveFibre ρ => ToricSpace.position (q.1 : ToricSpace.Space)) := by
+      (fun q : PositiveFibre ρ => ToricSpace.position (q.val : ToricSpace.Space)) := by
   intro q r he
   have hq := positiveFibre_time_ne_zero ρ hρ q
   have hr := positiveFibre_time_ne_zero ρ hρ r
   have hcoord (i : Fin 2) :
-    ToricSpace.torusCoordinates (q.1 : ToricSpace.Space) i.castSucc =
-      ToricSpace.torusCoordinates (r.1 : ToricSpace.Space) i.castSucc := by
+    ToricSpace.torusCoordinates (q.val : ToricSpace.Space) i.castSucc =
+      ToricSpace.torusCoordinates (r.val : ToricSpace.Space) i.castSucc := by
     have hl :
-      Real.log ‖ToricSpace.torusCoordinates (q.1 : ToricSpace.Space) i.castSucc‖ =
-        Real.log ‖ToricSpace.torusCoordinates (r.1 : ToricSpace.Space) i.castSucc‖ := by
+      Real.log ‖ToricSpace.torusCoordinates (q.val : ToricSpace.Space) i.castSucc‖ =
+        Real.log ‖ToricSpace.torusCoordinates (r.val : ToricSpace.Space) i.castSucc‖ := by
       have hi := congrFun he i
       change
-        Real.log ‖ToricSpace.torusCoordinates (q.1 : ToricSpace.Space) i.castSucc‖ /
-            Real.log ‖ToricSpace.time (q.1 : ToricSpace.Space)‖ =
-          Real.log ‖ToricSpace.torusCoordinates (r.1 : ToricSpace.Space) i.castSucc‖ /
-            Real.log ‖ToricSpace.time (r.1 : ToricSpace.Space)‖ at hi
+        Real.log ‖ToricSpace.torusCoordinates (q.val : ToricSpace.Space) i.castSucc‖ /
+            Real.log ‖ToricSpace.time (q.val : ToricSpace.Space)‖ =
+          Real.log ‖ToricSpace.torusCoordinates (r.val : ToricSpace.Space) i.castSucc‖ /
+            Real.log ‖ToricSpace.time (r.val : ToricSpace.Space)‖ at hi
       rw [norm_time_positiveFibre ρ hρ.le q, norm_time_positiveFibre ρ hρ.le r] at hi
       have hm := congrArg (fun z : ℝ => z * Real.log ρ) hi
       simpa only [div_mul_cancel₀ _ hlog] using hm
     have hn := congrArg Real.exp hl
-    rw [Real.exp_log (positivePart_torusCoordinates_norm_pos q.1 hq i.castSucc),
-      Real.exp_log (positivePart_torusCoordinates_norm_pos r.1 hr i.castSucc)] at hn
-    rw [positivePart_torusCoordinates_eq_norm q.1 hq i.castSucc,
-      positivePart_torusCoordinates_eq_norm r.1 hr i.castSucc, hn]
+    rw [Real.exp_log (positivePart_torusCoordinates_norm_pos q.val hq i.castSucc),
+      Real.exp_log (positivePart_torusCoordinates_norm_pos r.val hr i.castSucc)] at hn
+    rw [positivePart_torusCoordinates_eq_norm q.val hq i.castSucc,
+      positivePart_torusCoordinates_eq_norm r.val hr i.castSucc, hn]
   apply Subtype.ext
   apply Subtype.ext
   apply
@@ -1629,9 +1631,9 @@ private theorem CuspSpecialization.position_positiveFibre_injective (ρ : ℝ) (
   · exact hcoord 0
   · exact hcoord 1
   · change
-      ToricSpace.torusCoordinates (q.1 : ToricSpace.Space) 2 =
-        ToricSpace.torusCoordinates (r.1 : ToricSpace.Space) 2
-    rw [ToricSpace.torusCoordinates_time, ToricSpace.torusCoordinates_time, q.2, r.2]
+      ToricSpace.torusCoordinates (q.val : ToricSpace.Space) 2 =
+        ToricSpace.torusCoordinates (r.val : ToricSpace.Space) 2
+    rw [ToricSpace.torusCoordinates_time, ToricSpace.torusCoordinates_time, q.property, r.property]
 
 private theorem
     CuspSpecialization.realCuspVector_neg_realCuspVector (y : (CuspHoneycombTiling.Plane)) :
@@ -1660,7 +1662,7 @@ private theorem
 
 private theorem CuspSpecialization.position_normalizedPositivePoint (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (ρ : ℝ) (hρ : 0 < ρ) (hlog : Real.log ρ ≠ 0) (y : (CuspHoneycombTiling.Plane)) :
-    ToricSpace.position ((normalizedPositivePoint C₀ ρ hρ y).1 : ToricSpace.Space) =
+    ToricSpace.position ((normalizedPositivePoint C₀ ρ hρ y).val : ToricSpace.Space) =
       ToricSpace.displacement (CuspPositive.positiveTwist C₀) (ρ : ℂ)
         (-ToricSpace.realCuspVector y) :=
   position_positivePositionPoint ρ hρ hlog _
@@ -1670,7 +1672,7 @@ private theorem CuspSpecialization.normalizedPosition_normalizedPositivePoint
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε)
     (y : (CuspHoneycombTiling.Plane)) :
     CuspControlledRetraction.normalizedPosition C₀
-        ((normalizedPositivePoint C₀ ρ hρ y).1 : ToricSpace.Space) =
+        ((normalizedPositivePoint C₀ ρ hρ y).val : ToricSpace.Space) =
       y := by
   have hlog : Real.log ρ < 0 := Real.log_neg hρ (hρε.trans hε1)
   have hlogC : Real.log ‖(ρ : ℂ)‖ < 0 := by simpa only [Complex.norm_of_nonneg hρ.le] using hlog
@@ -1685,7 +1687,7 @@ private theorem CuspSpecialization.normalizedPositivePoint_normalizedPosition
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ρ : ℝ) (hρ : 0 < ρ) (ε : ℝ) (hε1 : ε < 1) (hρε : ρ < ε)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (q : PositiveFibre ρ) :
     normalizedPositivePoint C₀ ρ hρ
-        (CuspControlledRetraction.normalizedPosition C₀ (q.1 : ToricSpace.Space)) =
+        (CuspControlledRetraction.normalizedPosition C₀ (q.val : ToricSpace.Space)) =
       q := by
   have hlog : Real.log ρ < 0 := Real.log_neg hρ (hρε.trans hε1)
   have hlogC : Real.log ‖(ρ : ℂ)‖ < 0 := by simpa only [Complex.norm_of_nonneg hρ.le] using hlog
@@ -1693,11 +1695,11 @@ private theorem CuspSpecialization.normalizedPositivePoint_normalizedPosition
   change
     ToricSpace.position
         ((normalizedPositivePoint C₀ ρ hρ
-              (CuspControlledRetraction.normalizedPosition C₀ (q.1 : ToricSpace.Space))).1 :
+              (CuspControlledRetraction.normalizedPosition C₀ (q.val : ToricSpace.Space))).val :
           ToricSpace.Space) =
-      ToricSpace.position (q.1 : ToricSpace.Space)
+      ToricSpace.position (q.val : ToricSpace.Space)
   rw [position_normalizedPositivePoint C₀ ρ hρ hlog.ne,
-    CuspControlledRetraction.normalizedPosition, q.2, neg_realCuspVector_realCuspVector]
+    CuspControlledRetraction.normalizedPosition, q.property, neg_realCuspVector_realCuspVector]
   exact
     ToricSpace.displacement_inverseDisplacement (CuspPositive.positiveTwist C₀) hlogC
       (hR _ (by simpa only [Complex.norm_of_nonneg hρ.le] using hρ)
@@ -1709,14 +1711,14 @@ private theorem CuspSpecialization.normalizedPosition_positiveFibre_continuous
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) :
     Continuous
       (fun q : PositiveFibre ρ =>
-        CuspControlledRetraction.normalizedPosition C₀ (q.1 : ToricSpace.Space)) := by
+        CuspControlledRetraction.normalizedPosition C₀ (q.val : ToricSpace.Space)) := by
   apply continuous_iff_continuousAt.mpr
   intro q
-  have ht : ‖ToricSpace.time (q.1 : ToricSpace.Space)‖ < ε := by
+  have ht : ‖ToricSpace.time (q.val : ToricSpace.Space)‖ < ε := by
     rw [norm_time_positiveFibre ρ hρ.le q]
     exact hρε
   exact
-    ContinuousAt.comp (f := fun r : PositiveFibre ρ => (r.1 : ToricSpace.Space)) (g :=
+    ContinuousAt.comp (f := fun r : PositiveFibre ρ => (r.val : ToricSpace.Space)) (g :=
       CuspControlledRetraction.normalizedPosition C₀)
       (CuspControlledRetraction.normalizedPosition_continuousAt C₀ hε1 hR
         (positiveFibre_time_ne_zero ρ hρ q) ht)
@@ -1728,7 +1730,7 @@ private def CuspSpecialization.normalizedPositiveHomeomorph (C₀ : Matrix (Fin 
     (CuspHoneycombTiling.Plane) ≃ₜ PositiveFibre ρ
     where
   toFun := normalizedPositivePoint C₀ ρ hρ
-  invFun q := CuspControlledRetraction.normalizedPosition C₀ (q.1 : ToricSpace.Space)
+  invFun q := CuspControlledRetraction.normalizedPosition C₀ (q.val : ToricSpace.Space)
   left_inv := normalizedPosition_normalizedPositivePoint C₀ ρ hρ ε hε1 hρε hR
   right_inv := normalizedPositivePoint_normalizedPosition C₀ ρ hρ ε hε1 hρε hR
   continuous_toFun := normalizedPositivePoint_continuous C₀ ρ hρ
@@ -1749,21 +1751,21 @@ private theorem
     (ρ : ℝ) (hρ : 0 < ρ) (ε : ℝ) (hε1 : ε < 1) (hρε : ρ < ε)
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (q : PositiveFibre ρ) :
     (normalizedPositiveHomeomorph C₀ ρ hρ ε hε1 hρε hR).symm q =
-      CuspControlledRetraction.normalizedPosition C₀ (q.1 : ToricSpace.Space) :=
+      CuspControlledRetraction.normalizedPosition C₀ (q.val : ToricSpace.Space) :=
   rfl
 
 private def CuspSpecialization.positiveFibreTranslate (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ρ : ℝ)
     (v : Fin 2 → ℤ) (q : PositiveFibre ρ) : PositiveFibre ρ :=
-  ⟨⟨ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.1 : ToricSpace.Space),
-      CuspPositive.twistedTranslate_positiveTwist_preserves_positivePart C₀ v q.1.2⟩,
-    by rw [ToricSpace.time_twistedTranslate, q.2]⟩
+  ⟨⟨ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.val : ToricSpace.Space),
+      CuspPositive.twistedTranslate_positiveTwist_preserves_positivePart C₀ v q.val.property⟩,
+    by rw [ToricSpace.time_twistedTranslate, q.property]⟩
 
 @[simp]
 private theorem
     CuspSpecialization.positiveFibreTranslate_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ρ : ℝ)
     (v : Fin 2 → ℤ) (q : PositiveFibre ρ) :
-    ((positiveFibreTranslate C₀ ρ v q).1 : ToricSpace.Space) =
-      ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.1 : ToricSpace.Space) :=
+    ((positiveFibreTranslate C₀ ρ v q).val : ToricSpace.Space) =
+      ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.val : ToricSpace.Space) :=
   rfl
 
 private theorem CuspSpecialization.normalizedPosition_positiveFibreTranslate
@@ -1771,13 +1773,13 @@ private theorem CuspSpecialization.normalizedPosition_positiveFibreTranslate
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε) (v : Fin 2 → ℤ)
     (q : PositiveFibre ρ) :
     CuspControlledRetraction.normalizedPosition C₀
-        ((positiveFibreTranslate C₀ ρ v q).1 : ToricSpace.Space) =
-      CuspControlledRetraction.normalizedPosition C₀ (q.1 : ToricSpace.Space) +
+        ((positiveFibreTranslate C₀ ρ v q).val : ToricSpace.Space) =
+      CuspControlledRetraction.normalizedPosition C₀ (q.val : ToricSpace.Space) +
         CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v) := by
-  have hq : ToricSpace.time (q.1 : ToricSpace.Space) ≠ 0 := by
-    rw [q.2]
+  have hq : ToricSpace.time (q.val : ToricSpace.Space) ≠ 0 := by
+    rw [q.property]
     exact Complex.ofReal_ne_zero.mpr hρ.ne'
-  have ht : ‖ToricSpace.time (q.1 : ToricSpace.Space)‖ < ε := by
+  have ht : ‖ToricSpace.time (q.val : ToricSpace.Space)‖ < ε := by
     rw [norm_time_positiveFibre ρ hρ.le q]
     exact hρε
   exact CuspControlledRetraction.normalizedPosition_twistedTranslate C₀ hε1 hR v hq ht
@@ -1823,7 +1825,7 @@ private theorem
     (p : CuspHoneycomb.PhasePlane) :
     (frozenPhaseHomeomorph C₀ ρ hρ ε hε1 hρε hR p : ToricSpace.Space) =
       ToricSpace.compactFibreAction p.1
-        ((normalizedPositiveHomeomorph C₀ ρ hρ ε hε1 hρε hR p.2).1 : ToricSpace.Space) :=
+        ((normalizedPositiveHomeomorph C₀ ρ hρ ε hε1 hρε hR p.2).val : ToricSpace.Space) :=
   rfl
 
 @[simp]
@@ -1833,7 +1835,7 @@ private theorem CuspSpecialization.frozenPhaseHomeomorph_coe (C₀ : Matrix (Fin
     (p : CuspHoneycomb.PhasePlane) :
     (frozenPhaseHomeomorph C₀ ρ hρ ε hε1 hρε hR p : ToricSpace.Space) =
       ToricSpace.compactFibreAction p.1
-        ((normalizedPositivePoint C₀ ρ hρ p.2).1 : ToricSpace.Space) := by
+        ((normalizedPositivePoint C₀ ρ hρ p.2).val : ToricSpace.Space) := by
   rw [frozenPhaseHomeomorph_coe_homeomorph, normalizedPositiveHomeomorph_apply]
 
 @[simp]
@@ -2036,7 +2038,7 @@ private def CuspSpecialization.baseRotationMap (ρ r : ℝ) (x : ToricFibre (ρ 
   ⟨ToricSpace.compactTorusAction (baseRotationPhase r) x,
     by
     rw [ToricSpace.compactTorusAction, ToricSpace.time_torusAction,
-      ToricSpace.compactTorusUnits_apply, x.2]
+      ToricSpace.compactTorusUnits_apply, x.property]
     rfl⟩
 
 private def
@@ -2045,7 +2047,7 @@ private def
   ⟨ToricSpace.compactTorusAction (baseRotationPhase r)⁻¹ x,
     by
     rw [ToricSpace.compactTorusAction, ToricSpace.time_torusAction,
-      ToricSpace.compactTorusUnits_apply, x.2]
+      ToricSpace.compactTorusUnits_apply, x.property]
     change
       ((Circle.exp (2 * Real.pi * r))⁻¹ : Circle) *
           ((Circle.exp (2 * Real.pi * r) : ℂ) * (ρ : ℂ)) =
@@ -2153,7 +2155,7 @@ private theorem
     (p : CuspHoneycomb.PhasePlane) :
     (complexPhaseHomeomorph C₀ ρ hρ ε hε1 hρε hR r p : ToricSpace.Space) =
       ToricSpace.compactTorusAction (compensatingPhase r p)
-        ((normalizedPositivePoint C₀ ρ hρ p.2).1 : ToricSpace.Space) := by
+        ((normalizedPositivePoint C₀ ρ hρ p.2).val : ToricSpace.Space) := by
   change
     ToricSpace.compactTorusAction (baseRotationPhase r)
         (frozenPhaseHomeomorph C₀ ρ hρ ε hε1 hρε hR (partialPhaseHomeomorph r p) :
@@ -2164,7 +2166,7 @@ private theorem
   change
     ToricSpace.compactTorusAction
         (baseRotationPhase r * ToricSpace.compactFibrePhase (p.1 * partialPlanarPhase r p.2))
-        ((normalizedPositivePoint C₀ ρ hρ p.2).1 : ToricSpace.Space) =
+        ((normalizedPositivePoint C₀ ρ hρ p.2).val : ToricSpace.Space) =
       _
   rw [baseRotationPhase_mul_partialPhase]
 
@@ -2181,7 +2183,7 @@ private theorem
   change
     ToricSpace.compactTorusAction (CuspPositive.phaseTransform C₀ v (compensatingPhase r p))
         ((normalizedPositivePoint C₀ ρ hρ
-              (p.2 + CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v))).1 :
+              (p.2 + CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v))).val :
           ToricSpace.Space) =
       _
   rw [normalizedPositivePoint_equivariant C₀ ρ hρ ε hε1 hρε hR, positiveFibreTranslate_coe,
@@ -2193,8 +2195,8 @@ private def CuspSpecialization.toricFibrePunctured (η : ℝ) (t : ℂ) (ht : t 
 
 private def CuspSpecialization.positiveFibrePunctured (ρ : ℝ) (hρ : 0 < ρ) (η : ℝ) (hρη : ρ ≤ η)
     (q : PositiveFibre ρ) : CuspControlledRetraction.PuncturedPositiveTube η :=
-  ⟨⟨q.1, by rw [q.2, Complex.norm_of_nonneg hρ.le]; exact hρη⟩, by
-    rw [q.2]
+  ⟨⟨q.val, by rw [q.property, Complex.norm_of_nonneg hρ.le]; exact hρη⟩, by
+    rw [q.property]
     exact Complex.ofReal_ne_zero.mpr hρ.ne'⟩
 
 private def CuspSpecialization.phasePlaneShear (p : CuspHoneycomb.PhasePlane) :
@@ -2238,10 +2240,11 @@ private theorem CuspSpecialization.sourceShear_projection (C₀ : Matrix (Fin 2)
 private def CuspSpecialization.rotatingCentralPoint (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ)
     (p : CuspHoneycomb.PhasePlane) : CuspRetraction.CentralFibre :=
   ⟨ToricSpace.compactTorusAction (compensatingPhase r p)
-      ((CuspHoneycomb.honeycombHomeomorph C₀ p.2).1 : ToricSpace.Space),
+      ((CuspHoneycomb.honeycombHomeomorph C₀ p.2).val : ToricSpace.Space),
     by
     apply norm_eq_zero.mp
-    rw [ToricSpace.norm_time_compactTorusAction, (CuspHoneycomb.honeycombHomeomorph C₀ p.2).2,
+    rw [ToricSpace.norm_time_compactTorusAction,
+        (CuspHoneycomb.honeycombHomeomorph C₀ p.2).property,
       norm_zero]⟩
 
 private theorem CuspSpecialization.rotatingCentralPoint_continuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ) :
@@ -2252,19 +2255,19 @@ private theorem CuspSpecialization.rotatingCentralPoint_continuous (C₀ : Matri
     (CuspHoneycomb.honeycombHomeomorph C₀).continuous.comp (continuous_snd.comp continuous_snd)
   have hθp :
     Continuous
-      (fun p : ℝ × CuspHoneycomb.PhasePlane => (CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).1) :=
+      (fun p : ℝ × CuspHoneycomb.PhasePlane => (CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).val) :=
     continuous_subtypeVal.comp hθ
   have hθx :
     Continuous
       (fun p : ℝ × CuspHoneycomb.PhasePlane =>
-        ((CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).1 : ToricSpace.Space)) :=
+        ((CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).val : ToricSpace.Space)) :=
     continuous_subtypeVal.comp hθp
   apply Continuous.subtype_mk
   change
     Continuous
       (fun p : ℝ × CuspHoneycomb.PhasePlane =>
         compensatingPhase p.1 p.2 •
-          ((CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).1 : ToricSpace.Space))
+          ((CuspHoneycomb.honeycombHomeomorph C₀ p.2.2).val : ToricSpace.Space))
   exact compensatingPhase_continuous.smul hθx
 
 @[simp]
@@ -2289,15 +2292,16 @@ private theorem CuspSpecialization.rotatingCentralPoint_deck (C : ℂ → Matrix
     (v : Fin 2 → ℤ) (r : ℝ) (p : CuspHoneycomb.PhasePlane) :
     (rotatingCentralPoint (C 0) r (CuspHoneycomb.honeycombDeckMap (C 0) v p) : ToricSpace.Space) =
       ToricSpace.twistedTranslate C v (rotatingCentralPoint (C 0) r p : ToricSpace.Space) := by
-  rw [CuspCollapse.twistedTranslate_central_eq_constant C v (rotatingCentralPoint (C 0) r p).2]
+  rw [CuspCollapse.twistedTranslate_central_eq_constant C v (rotatingCentralPoint
+      (C 0) r p).property]
   change
     ToricSpace.compactTorusAction (compensatingPhase r (CuspHoneycomb.honeycombDeckMap (C 0) v p))
         ((CuspHoneycomb.honeycombHomeomorph (C 0)
-              (p.2 + CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v))).1 :
+              (p.2 + CuspHoneycombTiling.latticePoint (ToricSpace.cuspVector v))).val :
           ToricSpace.Space) =
       ToricSpace.twistedTranslate (fun _ => C 0) v
         (ToricSpace.compactTorusAction (compensatingPhase r p)
-          ((CuspHoneycomb.honeycombHomeomorph (C 0) p.2).1 : ToricSpace.Space))
+          ((CuspHoneycomb.honeycombHomeomorph (C 0) p.2).val : ToricSpace.Space))
   rw [compensatingPhase_deck, CuspHoneycomb.honeycombHomeomorph_equivariant,
     CuspCollapse.positiveCentralTranslate_coe, CuspPositive.twistedTranslate_constant_polar]
 
@@ -2331,10 +2335,10 @@ private theorem
     ToricSpace.compactTorusAction (compensatingPhase r p)
         ((CuspHoneycomb.honeycombHomeomorph C₀
               (CuspControlledRetraction.normalizedPosition C₀
-                ((normalizedPositivePoint C₀ ρ hρ p.2).1 : ToricSpace.Space))).1 :
+                ((normalizedPositivePoint C₀ ρ hρ p.2).val : ToricSpace.Space))).val :
           ToricSpace.Space) =
       ToricSpace.compactTorusAction (compensatingPhase r p)
-        ((CuspHoneycomb.honeycombHomeomorph C₀ p.2).1 : ToricSpace.Space)
+        ((CuspHoneycomb.honeycombHomeomorph C₀ p.2).val : ToricSpace.Space)
   have hy := (normalizedPositiveHomeomorph C₀ ρ hρ ε hε1 hρε hR).symm_apply_apply p.2
   rw [normalizedPositiveHomeomorph_symm_apply, normalizedPositiveHomeomorph_apply] at hy
   rw [hy]
@@ -2353,7 +2357,7 @@ private theorem
         ⟨(x : ToricSpace.Space),
           by
           change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
-          rw [x.2]
+          rw [x.property]
           simpa only [Metric.mem_ball, dist_zero_right] using htε⟩ :=
   rfl
 
@@ -2405,7 +2409,7 @@ private theorem
 
 private def CuspSpecialization.toricFibreChangeTwist (C D : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (t : ℂ)
     (x : ToricFibre t) : ToricFibre t :=
-  ⟨CuspRetraction.changeTwist C D x, (CuspRetraction.time_changeTwist C D x).trans x.2⟩
+  ⟨CuspRetraction.changeTwist C D x, (CuspRetraction.time_changeTwist C D x).trans x.property⟩
 
 private def CuspSpecialization.toricFibreChangeTwistHomeomorph (C D : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1)
@@ -2421,14 +2425,14 @@ private def CuspSpecialization.toricFibreChangeTwistHomeomorph (C D : ℂ → Ma
     Subtype.ext
       (CuspRetraction.changeTwist_inverse_on_disc C D hε1 hRC hRD
         (by
-          rw [x.2]
+          rw [x.property]
           exact htε))
   right_inv
     x :=
     Subtype.ext
       (CuspRetraction.changeTwist_inverse_on_disc D C hε1 hRD hRC
         (by
-          rw [x.2]
+          rw [x.property]
           exact htε))
   continuous_toFun := by
     apply Continuous.subtype_mk
@@ -2438,7 +2442,7 @@ private def CuspSpecialization.toricFibreChangeTwistHomeomorph (C D : ℂ → Ma
         continuous_subtypeVal
         (fun x => by
           change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
-          rw [x.2]
+          rw [x.property]
           simpa only [Metric.mem_ball, dist_zero_right] using htε)
   continuous_invFun := by
     apply Continuous.subtype_mk
@@ -2448,7 +2452,7 @@ private def CuspSpecialization.toricFibreChangeTwistHomeomorph (C D : ℂ → Ma
         continuous_subtypeVal
         (fun x => by
           change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
-          rw [x.2]
+          rw [x.property]
           simpa only [Metric.mem_ball, dist_zero_right] using htε)
 
 private theorem
@@ -2567,7 +2571,7 @@ private theorem CuspSpecialization.varyingComplexPhaseHomeomorph_straightened
   rw [varyingComplexPhaseHomeomorph_coe]
   apply CuspRetraction.changeTwist_inverse_on_disc (CuspRetraction.frozen C) C hε1 hRD hRC
   rw [(complexPhaseHomeomorph (C 0) ρ hρ ε hε1 hρε
-        (CuspPositive.smallDrift_positiveTwist (C 0) hRD) r p).2]
+        (CuspPositive.smallDrift_positiveTwist (C 0) hRD) r p).property]
   exact rotatedLevel_norm_lt ρ r hρ.le ε hρε
 
 private theorem
@@ -2585,7 +2589,7 @@ private theorem
     complexPhaseHomeomorph_deck]
   apply CuspRetraction.changeTwist_equivariant_on_disc (CuspRetraction.frozen C) C rfl hε1 hRD
   rw [(complexPhaseHomeomorph (C 0) ρ hρ ε hε1 hρε
-        (CuspPositive.smallDrift_positiveTwist (C 0) hRD) r p).2]
+        (CuspPositive.smallDrift_positiveTwist (C 0) hRD) r p).property]
   exact rotatedLevel_norm_lt ρ r hρ.le ε hρε
 
 private def CuspSpecialization.varyingComplexFibreMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ρ : ℝ)
@@ -3142,7 +3146,7 @@ private def
     C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
       CuspRetraction.QuotientCentralFibre C ε) :=
   (sourceCollapse C ε hε).comp
-    ((sourceProductHomeomorph (C 0)).symm :
+    ((sourceProductHomeomorph (C 0)).symm.toContinuousMap :
       C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
         SourceModel (C 0)))
 
@@ -3166,14 +3170,14 @@ private def
     C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
       CuspRetraction.QuotientCentralFibre C ε) :=
   (sourceRotation C ε hε r).comp
-    ((sourceProductHomeomorph (C 0)).symm :
+    ((sourceProductHomeomorph (C 0)).symm.toContinuousMap :
       C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
         SourceModel (C 0)))
 
 private def CuspSpecialization.productRotationHomotopy (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (r : ℝ) : (productCollapse C ε hε).Homotopy (productRotation C ε hε r) :=
   (sourceRotationHomotopy C ε hε r).compContinuousMap
-    ((sourceProductHomeomorph (C 0)).symm :
+    ((sourceProductHomeomorph (C 0)).symm.toContinuousMap :
       C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
         SourceModel (C 0)))
 
@@ -3215,7 +3219,7 @@ private theorem CuspSpecialization.varyingComplexCollapseMap_comp_product
     (hRC : ToricSpace.SmallDrift C ε) (hRD : ToricSpace.SmallDrift (CuspRetraction.frozen C) ε)
     (r : ℝ) (η : ℝ) (hρη : ρ ≤ η) (hηε : η < ε) :
     (varyingComplexCollapseMap C ρ hρ ε hε hε1 hρε hC hRC hRD r η hρη hηε).comp
-        (varyingComplexProductFibreHomeomorph C ε hε ρ hρ hε1 hρε hC hRC hRD r :
+        ((varyingComplexProductFibreHomeomorph C ε hε ρ hρ hε1 hρε hC hRC hRD r).toContinuousMap :
           C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
             CuspControlledRetraction.ActualQuotientFibre C ε (rotatedLevel ρ r))) =
       productRotation C ε hε r :=
@@ -3231,7 +3235,7 @@ private def
     (r : ℝ) (η : ℝ) (hρη : ρ ≤ η) (hηε : η < ε) :
     (productCollapse C ε hε).Homotopy
       ((varyingComplexCollapseMap C ρ hρ ε hε hε1 hρε hC hRC hRD r η hρη hηε).comp
-        (varyingComplexProductFibreHomeomorph C ε hε ρ hρ hε1 hρε hC hRC hRD r :
+        ((varyingComplexProductFibreHomeomorph C ε hε ρ hρ hε1 hρε hC hRC hRD r).toContinuousMap :
           C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
             CuspControlledRetraction.ActualQuotientFibre C ε (rotatedLevel ρ r)))) := by
   rw [varyingComplexCollapseMap_comp_product]
@@ -3254,7 +3258,7 @@ private theorem CuspSpecialization.varyingComplexProductCollapseMap_homology
     (SingularMayerVietoris.singularHomologyMap
             (varyingComplexCollapseMap C ρ hρ ε hε hε1 hρε hC hRC hRD r η hρη hηε) n).comp
         (SingularMayerVietoris.singularHomologyMap
-          (varyingComplexProductFibreHomeomorph C ε hε ρ hρ hε1 hρε hC hRC hRD r :
+          ((varyingComplexProductFibreHomeomorph C ε hε ρ hρ hε1 hρε hC hRC hRD r).toContinuousMap :
             C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
               CuspControlledRetraction.ActualQuotientFibre C ε (rotatedLevel ρ r)))
           n)
@@ -3286,7 +3290,7 @@ private def CuspSpecialization.IsPrescribedProductModel (C : ℂ → Matrix (Fin
           ((⟨CuspControlledRetraction.prescribedActualFibreCollapse C ε hε hηε t ht htη, hc⟩ :
                 C(CuspControlledRetraction.ActualQuotientFibre C ε t,
                   CuspRetraction.QuotientCentralFibre C ε)).comp
-            (e :
+            (e.toContinuousMap :
               C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
                 CuspControlledRetraction.ActualQuotientFibre C ε t))) ∧
         ∀ (n : ℕ)
@@ -3359,8 +3363,9 @@ private theorem CuspCentralHomology.fibreRadiusHomeomorph_fibreProjection
       CuspSpecialization.fibreProjection C r t (htδ.trans_le hδr) x := by
   apply Subtype.ext
   change
-    (openQuotientRadiusHomeomorph C hδr hC (CuspSpecialization.fibreProjection C δ t htδ x).1).1 =
-      (CuspSpecialization.fibreProjection C r t (htδ.trans_le hδr) x).1
+    (openQuotientRadiusHomeomorph C hδr hC (CuspSpecialization.fibreProjection C δ t htδ x).val).val
+        =
+      (CuspSpecialization.fibreProjection C r t (htδ.trans_le hδr) x).val
   simp only [CuspSpecialization.fibreProjection_coe, openQuotientRadiusHomeomorph_quotientMap,
     openQuotientMap]
 
@@ -3373,8 +3378,8 @@ private theorem CuspCentralHomology.centralRadiusHomeomorph_centralProject
       CuspCollapse.centralProject C r (hδ.trans_le hδr) x := by
   apply Subtype.ext
   change
-    (openQuotientRadiusHomeomorph C hδr hC (CuspCollapse.centralProject C δ hδ x).1).1 =
-      (CuspCollapse.centralProject C r (hδ.trans_le hδr) x).1
+    (openQuotientRadiusHomeomorph C hδr hC (CuspCollapse.centralProject C δ hδ x).val).val =
+      (CuspCollapse.centralProject C r (hδ.trans_le hδr) x).val
   simp only [CuspCollapse.centralProject, openQuotientRadiusHomeomorph_quotientMap,
     openQuotientMap]
 
@@ -3420,7 +3425,7 @@ private theorem CuspCentralHomology.centralRadiusHomeomorph_productCollapse
 private theorem CuspCentralHomology.centralRadiusHomeomorph_comp_productCollapse
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ : ℝ) (hδr : δ ≤ r)
     (hC : ∀ i j, ContDiffOn ℂ ω (fun z => C z i j) (Metric.ball 0 r)) (hδ : 0 < δ) :
-    (centralRadiusHomeomorph C r δ hδr hC hδ :
+    ((centralRadiusHomeomorph C r δ hδr hC hδ).toContinuousMap :
             C(CuspRetraction.QuotientCentralFibre C δ,
               CuspRetraction.QuotientCentralFibre C r)).comp
         (CuspSpecialization.productCollapse C δ hδ) =
@@ -3432,25 +3437,25 @@ private theorem CuspCentralHomology.centralRadiusHomeomorph_comp_productCollapse
 private def
     CuspControlledRetraction.puncturedPositiveTranslate (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (v : Fin 2 → ℤ) (q : PuncturedPositiveTube η) : PuncturedPositiveTube η :=
-  ⟨CuspPositive.closedPositiveTranslate C₀ η v q.1,
+  ⟨CuspPositive.closedPositiveTranslate C₀ η v q.val,
     by
     change
       ToricSpace.time
           (ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v
-            (q.1.1 : ToricSpace.Space)) ≠
+            (q.val.val : ToricSpace.Space)) ≠
         0
     rw [ToricSpace.time_twistedTranslate]
-    exact q.2⟩
+    exact q.property⟩
 
 private def
     CuspControlledRetraction.puncturedFrozenTranslate (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (v : Fin 2 → ℤ) (x : PuncturedClosedTube η) : PuncturedClosedTube η :=
-  ⟨CuspRetraction.closedTranslate (fun _ => C₀) η v x.1,
+  ⟨CuspRetraction.closedTranslate (fun _ => C₀) η v x.val,
     by
     change
-      ToricSpace.time (ToricSpace.twistedTranslate (fun _ => C₀) v (x.1 : ToricSpace.Space)) ≠ 0
+      ToricSpace.time (ToricSpace.twistedTranslate (fun _ => C₀) v (x.val : ToricSpace.Space)) ≠ 0
     rw [ToricSpace.time_twistedTranslate]
-    exact x.2⟩
+    exact x.property⟩
 
 private theorem
     CuspControlledRetraction.puncturedFrozenTranslate_polar (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
@@ -3459,7 +3464,8 @@ private theorem
       puncturedPolarMap η
         (CuspPositive.phaseTransform C₀ v u, puncturedPositiveTranslate C₀ η v q) :=
   Subtype.ext
-    (Subtype.ext (CuspPositive.twistedTranslate_constant_polar C₀ v u (q.1.1 : ToricSpace.Space)))
+    (Subtype.ext (CuspPositive.twistedTranslate_constant_polar C₀ v u
+        (q.val.val : ToricSpace.Space)))
 
 private theorem CuspControlledRetraction.prescribedPositiveCollapse_equivariant
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε1 : ε < 1)
@@ -3470,10 +3476,11 @@ private theorem CuspControlledRetraction.prescribedPositiveCollapse_equivariant
   change
     CuspHoneycomb.honeycombHomeomorph C₀
         (normalizedPosition C₀
-          ((CuspPositive.closedPositiveTranslate C₀ η v q.1).1 : ToricSpace.Space)) =
+          ((CuspPositive.closedPositiveTranslate C₀ η v q.val).val : ToricSpace.Space)) =
       CuspCollapse.positiveCentralTranslate C₀ v
-        (CuspHoneycomb.honeycombHomeomorph C₀ (normalizedPosition C₀ (q.1.1 : ToricSpace.Space)))
-  rw [normalizedPosition_closedPositive_twistedTranslate C₀ hε1 hR hηε v q.2,
+        (CuspHoneycomb.honeycombHomeomorph C₀ (normalizedPosition C₀
+            (q.val.val : ToricSpace.Space)))
+  rw [normalizedPosition_closedPositive_twistedTranslate C₀ hε1 hR hηε v q.property,
     CuspHoneycomb.honeycombHomeomorph_equivariant]
 
 private theorem CuspControlledRetraction.prescribedCollapse_frozen_equivariant
@@ -3488,24 +3495,24 @@ private theorem CuspControlledRetraction.prescribedCollapse_frozen_equivariant
     prescribedCollapse_puncturedPolarMap]
   change
     ToricSpace.compactTorusAction (CuspPositive.phaseTransform C₀ v u)
-        ((prescribedPositiveCollapse C₀ η (puncturedPositiveTranslate C₀ η v q)).1 :
+        ((prescribedPositiveCollapse C₀ η (puncturedPositiveTranslate C₀ η v q)).val :
           ToricSpace.Space) =
       ToricSpace.twistedTranslate (fun _ => C₀) v
         (ToricSpace.compactTorusAction u
-          ((prescribedPositiveCollapse C₀ η q).1 : ToricSpace.Space))
+          ((prescribedPositiveCollapse C₀ η q).val : ToricSpace.Space))
   rw [prescribedPositiveCollapse_equivariant C₀ hε1 hR hηε]
   exact
     (CuspPositive.twistedTranslate_constant_polar C₀ v u
-        ((prescribedPositiveCollapse C₀ η q).1 : ToricSpace.Space)).symm
+        ((prescribedPositiveCollapse C₀ η q).val : ToricSpace.Space)).symm
 
 private def CuspSpecialization.puncturedTwistedTranslate (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (v : Fin 2 → ℤ) (x : CuspControlledRetraction.PuncturedClosedTube η) :
     CuspControlledRetraction.PuncturedClosedTube η :=
-  ⟨CuspRetraction.closedTranslate C η v x.1,
+  ⟨CuspRetraction.closedTranslate C η v x.val,
     by
-    change ToricSpace.time (ToricSpace.twistedTranslate C v (x.1 : ToricSpace.Space)) ≠ 0
+    change ToricSpace.time (ToricSpace.twistedTranslate C v (x.val : ToricSpace.Space)) ≠ 0
     rw [ToricSpace.time_twistedTranslate]
-    exact x.2⟩
+    exact x.property⟩
 
 private theorem CuspSpecialization.puncturedStraightening_twistedTranslate
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hε1 : ε < 1) (hRC : ToricSpace.SmallDrift C ε)
@@ -3515,7 +3522,7 @@ private theorem CuspSpecialization.puncturedStraightening_twistedTranslate
         (CuspControlledRetraction.puncturedStraightening C η x) := by
   apply Subtype.ext
   apply Subtype.ext
-  exact CuspRetraction.changeTwist_frozen_equivariant C hε1 hRC v (x.1.2.trans_lt hηε)
+  exact CuspRetraction.changeTwist_frozen_equivariant C hε1 hRC v (x.val.property.trans_lt hηε)
 
 private theorem
     CuspSpecialization.twistedTranslate_frozen_central (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -3523,7 +3530,7 @@ private theorem
     ToricSpace.twistedTranslate (CuspRetraction.frozen C) v (x : ToricSpace.Space) =
       ToricSpace.twistedTranslate C v (x : ToricSpace.Space) := by
   rw [CuspRetraction.twistedTranslate_eq_expFibreAction,
-    CuspRetraction.twistedTranslate_eq_expFibreAction, x.2]
+    CuspRetraction.twistedTranslate_eq_expFibreAction, x.property]
   rfl
 
 @[simp]
@@ -3788,7 +3795,7 @@ private def
     CuspSpecialization.markedCollapse (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε) :
     C(PeriodTorusHigherHomology.ProductTorus 4, CuspRetraction.QuotientCentralFibre C ε) :=
   (sourceCollapse C ε hε).comp
-    ((sourceCoordinateTorusHomeomorph (C 0)).symm :
+    ((sourceCoordinateTorusHomeomorph (C 0)).symm.toContinuousMap :
       C(PeriodTorusHigherHomology.ProductTorus 4, SourceModel (C 0)))
 
 private theorem
@@ -3796,7 +3803,7 @@ private theorem
     (hε : 0 < ε) :
     markedCollapse C ε hε =
       (productCollapse C ε hε).comp
-        (sourceProductCoordinateHomeomorph.symm :
+        (sourceProductCoordinateHomeomorph.symm.toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 4,
             ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2)) :=
   rfl
@@ -3804,7 +3811,7 @@ private theorem
 private theorem CuspSpecialization.markedCollapse_comp_productCoordinates
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε) :
     (markedCollapse C ε hε).comp
-        (sourceProductCoordinateHomeomorph :
+        (sourceProductCoordinateHomeomorph.toContinuousMap :
           C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
             PeriodTorusHigherHomology.ProductTorus 4)) =
       productCollapse C ε hε := by
@@ -3830,7 +3837,7 @@ private theorem
     (hε : 0 < ε) :
     (markedCollapse C ε hε).comp (PeriodTorusHigherHomology.torusMatrixMap M₀) =
       ((sourceCollapse C ε hε).comp (sourceShear (C 0))).comp
-        ((sourceCoordinateTorusHomeomorph (C 0)).symm :
+        ((sourceCoordinateTorusHomeomorph (C 0)).symm.toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 4, SourceModel (C 0))) := by
   apply ContinuousMap.ext
   intro x
@@ -3850,7 +3857,7 @@ private def
   rw [markedCollapse_comp_matrix]
   have h :=
     (sourceRotationHomotopy C ε hε 1).compContinuousMap
-      ((sourceCoordinateTorusHomeomorph (C 0)).symm :
+      ((sourceCoordinateTorusHomeomorph (C 0)).symm.toContinuousMap :
         C(PeriodTorusHigherHomology.ProductTorus 4, SourceModel (C 0)))
   simpa only [sourceRotation_one, markedCollapse] using h
 
@@ -3945,7 +3952,7 @@ private theorem
     (markedCollapse C r hr).Homotopic
       ((CuspCentralHomology.smallRadiusActualFibreCollapseMap C r δ hr hδ hδr hC hδ1 hRC hRF η hηδ
             t ht htη).comp
-        (radiusMarkedHomeomorph C r δ t hδr hC htδ e :
+        ((radiusMarkedHomeomorph C r δ t hδr hC htδ e).toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 4,
             CuspControlledRetraction.ActualQuotientFibre C r t))) := by
   obtain ⟨hc, hh, _⟩ := he η htη hηδ
@@ -3957,7 +3964,7 @@ private theorem
     CuspCentralHomology.smallRadiusActualFibreCollapseMap C r δ hr hδ hδr hC hδ1 hRC hRF η hηδ t
       ht htη
   let eW : C(CuspRetraction.QuotientCentralFibre C δ, CuspRetraction.QuotientCentralFibre C r) :=
-    (CuspCentralHomology.centralRadiusHomeomorph C r δ hδr hC hδ :
+    ((CuspCentralHomology.centralRadiusHomeomorph C r δ hδr hC hδ).toContinuousMap :
       C(CuspRetraction.QuotientCentralFibre C δ, CuspRetraction.QuotientCentralFibre C r))
   let eF := CuspCentralHomology.fibreRadiusHomeomorph C r δ t hδr hC htδ
   let eP :
@@ -3969,11 +3976,11 @@ private theorem
   have hright :
     eW.comp
         (f.comp
-          (e :
+          (e.toContinuousMap :
             C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
               CuspControlledRetraction.ActualQuotientFibre C δ t))) =
       g.comp
-        (eP :
+        (eP.toContinuousMap :
           C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
             CuspControlledRetraction.ActualQuotientFibre C r t)) := by
     apply ContinuousMap.ext
@@ -3984,7 +3991,7 @@ private theorem
   have hp :
     (productCollapse C r hr).Homotopic
       (g.comp
-        (eP :
+        (eP.toContinuousMap :
           C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
             CuspControlledRetraction.ActualQuotientFibre C r t))) := by
     have h := (ContinuousMap.Homotopic.refl eW).comp hh
@@ -3992,33 +3999,33 @@ private theorem
       (eW.comp (productCollapse C δ hδ)).Homotopic
         (eW.comp
           (f.comp
-            (e :
+            (e.toContinuousMap :
               C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
                 CuspControlledRetraction.ActualQuotientFibre C δ t)))) at h
     rwa [hleft, hright] at h
   have h :=
     hp.comp
       (ContinuousMap.Homotopic.refl
-        (sourceProductCoordinateHomeomorph.symm :
+        (sourceProductCoordinateHomeomorph.symm.toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 4,
             ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2)))
   have hmarked :
     (productCollapse C r hr).comp
-        (sourceProductCoordinateHomeomorph.symm :
+        (sourceProductCoordinateHomeomorph.symm.toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 4,
             ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2)) =
       markedCollapse C r hr :=
     (markedCollapse_eq_product C r hr).symm
   have hend :
     (g.comp
-            (eP :
+            (eP.toContinuousMap :
               C(ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2,
                 CuspControlledRetraction.ActualQuotientFibre C r t))).comp
-        (sourceProductCoordinateHomeomorph.symm :
+        (sourceProductCoordinateHomeomorph.symm.toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 4,
             ToricSpace.CompactFibreTorus × PeriodTorusHigherHomology.ProductTorus 2)) =
       g.comp
-        (radiusMarkedHomeomorph C r δ t hδr hC htδ e :
+        ((radiusMarkedHomeomorph C r δ t hδr hC htδ e).toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 4,
             CuspControlledRetraction.ActualQuotientFibre C r t)) := by
     apply ContinuousMap.ext
@@ -4062,7 +4069,7 @@ private theorem CuspSpecialization.exists_original_marked_model_of_smallRadius
         (markedCollapse C r hr).Homotopic
             ((CuspCentralHomology.smallRadiusActualFibreCollapseMap C r δ hr hδ hδr hC hδ1 hRC hRF
                   η hηδ t ht htη).comp
-              (E :
+              (E.toContinuousMap :
                 C(PeriodTorusHigherHomology.ProductTorus 4,
                   CuspControlledRetraction.ActualQuotientFibre C r t))) ∧
           ∀ (n : ℕ)
@@ -4105,7 +4112,7 @@ private theorem CuspSpecialization.exists_original_marked_specialization_models
                                 hc⟩ :
                               C(CuspControlledRetraction.ActualQuotientFibre C r t,
                                 CuspRetraction.QuotientCentralFibre C r)).comp
-                          (E :
+                          (E.toContinuousMap :
                             C(PeriodTorusHigherHomology.ProductTorus 4,
                               CuspControlledRetraction.ActualQuotientFibre C r t))) ∧
                       ∀ (n : ℕ)

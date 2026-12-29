@@ -83,7 +83,7 @@ private theorem MorseCancel.exists_native_prescribed_centered_passage {E M Z : T
                   k •
                     SingularMayerVietoris.singularHomologyMap
                       ((Smale.SphereCoordinates.standardParametrization
-                            d.chart.NegativeCoordinates 2).toHomeomorph :
+                            d.chart.NegativeCoordinates 2).toHomeomorph.toContinuousMap :
                         C((Smale.Hemisphere.Sphere 2),
                           Metric.sphere (0 : d.chart.NegativeCoordinates) 1))
                       2 := by
@@ -129,7 +129,7 @@ private theorem MorseCancel.exists_native_prescribed_finite_family_passage {ι E
                 k •
                   SingularMayerVietoris.singularHomologyMap
                     ((Smale.SphereCoordinates.standardParametrization d.chart.NegativeCoordinates
-                          2).toHomeomorph :
+                          2).toHomeomorph.toContinuousMap :
                       C((Smale.Hemisphere.Sphere 2),
                         Metric.sphere (0 : d.chart.NegativeCoordinates) 1))
                     2 := by
@@ -205,7 +205,8 @@ private theorem
                       k •
                         SingularMayerVietoris.singularHomologyMap
                           ((Smale.SphereCoordinates.standardParametrization
-                                (S.data q).chart.NegativeCoordinates 2).toHomeomorph :
+                                (S.data q).chart.NegativeCoordinates
+                                2).toHomeomorph.toContinuousMap :
                             C((Smale.Hemisphere.Sphere 2),
                               Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1))
                           2 := by
@@ -280,7 +281,7 @@ private theorem AdaptedWindows.prescribed_passage_actual_endpoint_classes {E M :
         k •
           SingularMayerVietoris.singularHomologyMap
             ((Smale.SphereCoordinates.standardParametrization (S.data q).chart.NegativeCoordinates
-                  2).toHomeomorph :
+                  2).toHomeomorph.toContinuousMap :
               C((Smale.Hemisphere.Sphere 2),
                 Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1))
             2) :
@@ -339,7 +340,7 @@ private theorem AdaptedWindows.prescribed_passage_actual_endpoint_classes {E M :
           SingularMayerVietoris.singularHomologyMap
             ((S.data q).surgery.attachingSphere.comp
               ((Smale.SphereCoordinates.standardParametrization
-                    (S.data q).chart.NegativeCoordinates 2).toHomeomorph :
+                    (S.data q).chart.NegativeCoordinates 2).toHomeomorph.toContinuousMap :
                 C((Smale.Hemisphere.Sphere 2),
                   Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1)))
             2
@@ -3680,8 +3681,8 @@ private theorem MorseCancel.ordered_no_middle_indices_count_two {E M : Type} [No
 private def Smale.negLevelHomeomorph {M : Type*} [TopologicalSpace M] (f : M → ℝ) (a : ℝ) :
     { x : M // -f x = -a } ≃ₜ { x : M // f x = a }
     where
-  toFun x := ⟨x.1, neg_inj.mp x.2⟩
-  invFun x := ⟨x.1, congrArg Neg.neg x.2⟩
+  toFun x := ⟨x.val, neg_inj.mp x.property⟩
+  invFun x := ⟨x.val, congrArg Neg.neg x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := continuous_subtypeVal.subtype_mk _
@@ -3715,16 +3716,16 @@ private def
   · intro x y
     constructor
     · intro h
-      have hL : f (L.map x) ≤ a := (L.homeomorph x).2
-      have hR : -f (R.map y) ≤ -a := (R.homeomorph y).2
+      have hL : f (L.map x) ≤ a := (L.homeomorph x).property
+      have hR : -f (R.map y) ≤ -a := (R.homeomorph y).property
       have hxlevel : f (L.map x) = a := by rw [← h] at hR; linarith
       have hylevel : -f (R.map y) = -a := by rw [← h, hxlevel]
       have hxnorm := (L.boundary_iff x).mp hxlevel
       have hynorm := (R.boundary_iff y).mp hylevel
       let z : DiskDouble.Boundary (Hemisphere.Ambient n) :=
-        ⟨x.1, mem_sphere_zero_iff_norm.mpr hxnorm⟩
+        ⟨x.val, mem_sphere_zero_iff_norm.mpr hxnorm⟩
       let w : DiskDouble.Boundary (Hemisphere.Ambient n) :=
-        ⟨y.1, mem_sphere_zero_iff_norm.mpr hynorm⟩
+        ⟨y.val, mem_sphere_zero_iff_norm.mpr hynorm⟩
       have hbc : B z = C w := Subtype.ext h
       have hew : e z = w := by
         apply C.injective

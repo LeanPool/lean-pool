@@ -223,9 +223,9 @@ theorem Smale.ManifoldImmersion.exists_compact_boundary_derivative_repair {B E G
   have hboundary : IsCompact (Set.range b) := isCompact_range hb.continuous
   have hp (x : Set.range b) :
     ∃ p : Smale.ManifoldSmoothing.MapSmoothingPatch 𝓘(ℝ, E) J (X := E) (N := N),
-      ∃ D : Set E, p.Compatible f ∧ IsCompact D ∧ D ∈ 𝓝 x.1 ∧ D ⊆ p.plateau := by
+      ∃ D : Set E, p.Compatible f ∧ IsCompact D ∧ D ∈ 𝓝 x.val ∧ D ⊆ p.plateau := by
     obtain ⟨p, hcompatible, hplateau⟩ :=
-      Smale.ManifoldSmoothing.exists_smoothing_patch_at (I := 𝓘(ℝ, E)) (J := J) f x.1
+      Smale.ManifoldSmoothing.exists_smoothing_patch_at (I := 𝓘(ℝ, E)) (J := J) f x.val
     obtain ⟨D, hDx, hDsub, hD⟩ := local_compact_nhds (isOpen_interior.mem_nhds hplateau)
     exact ⟨p, D, hcompatible, hD, hDx, hDsub⟩
   choose p D hcompatible hD hn hsub using hp
@@ -235,13 +235,13 @@ theorem Smale.ManifoldImmersion.exists_compact_boundary_derivative_repair {B E G
   obtain ⟨s, hs⟩ :=
     hboundary.elim_finite_subcover (fun x : Set.range b => interior (D x))
       (fun _ => isOpen_interior) hcover
-  let L (i : s) := Set.range b ∩ D i.1
-  have hL (i : s) : IsCompact (L i) := hboundary.inter_right (hD i.1).isClosed
-  have hLsub (i : s) : L i ⊆ (p i.1).plateau := fun _ hx => hsub i.1 hx.2
+  let L (i : s) := Set.range b ∩ D i.val
+  have hL (i : s) : IsCompact (L i) := hboundary.inter_right (hD i.val).isClosed
+  have hLsub (i : s) : L i ⊆ (p i.val).plateau := fun _ hx => hsub i.val hx.2
   have hLrange (i : s) : L i ⊆ Set.range b := Set.inter_subset_left
   obtain ⟨g, hg, -, hhom, -, hinj⟩ :=
-    exists_finite_boundary_derivative_repair (fun i : s => p i.1) L hL hLsub f hf
-      (fun i => hcompatible i.1) hb hLrange hρ hzero hdim isCompact_empty
+    exists_finite_boundary_derivative_repair (fun i : s => p i.val) L hL hLsub f hf
+      (fun i => hcompatible i.val) hb hLrange hρ hzero hdim isCompact_empty
       (fun _ hx => False.elim hx) hcommon Finset.univ
   refine ⟨g, hg, hhom, ?_⟩
   intro y hy

@@ -125,7 +125,7 @@ private theorem covering_exists_restricted_loop_homotopic {E X : Type*} [Topolog
     [TopologicalSpace X] [SimplyConnectedSpace E] {p : E → X} (hp : IsCoveringMap p) (S : Set X)
     (hS : IsPathConnected (p ⁻¹' S)) (e : E) (he : p e ∈ S) (γ : Path (p e) (p e)) :
     ∃ δ : Path (⟨p e, he⟩ : S) ⟨p e, he⟩, (δ.map continuous_subtypeVal).Homotopic γ := by
-  obtain ⟨Γ, hΓ, hΓ₀⟩ := hp.exists_path_lifts γ e γ.source
+  obtain ⟨Γ, hΓ, hΓ₀⟩ := hp.exists_path_lifts γ.toContinuousMap e γ.source
   have hΓ₁ : p (Γ 1) = p e := (congr_fun hΓ 1).trans γ.target
   let Γ' : Path e (Γ 1) := ⟨Γ, hΓ₀, rfl⟩
   obtain ⟨Δ, hΔ⟩ :=

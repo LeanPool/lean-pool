@@ -925,7 +925,7 @@ private theorem
     (p.trans q) (Set.Icc.convexComb 0 intervalHalf t) = p t := by
   have ht : (Set.Icc.convexComb 0 intervalHalf t : ℝ) ≤ 1 / 2 := by
     change (1 - (t : ℝ)) * 0 + t * (1 / 2) ≤ 1 / 2
-    linarith [t.2.2]
+    linarith [t.property.2]
   rw [← Path.extend_apply (p.trans q), Path.extend_trans_of_le_half p q ht]
   have heq : 2 * (Set.Icc.convexComb 0 intervalHalf t : ℝ) = t := by
     change 2 * ((1 - (t : ℝ)) * 0 + t * (1 / 2)) = t
@@ -938,7 +938,7 @@ private theorem
     (p.trans q) (Set.Icc.convexComb intervalHalf 1 t) = q t := by
   have ht : 1 / 2 ≤ (Set.Icc.convexComb intervalHalf 1 t : ℝ) := by
     change 1 / 2 ≤ (1 - (t : ℝ)) * (1 / 2) + t * 1
-    linarith [t.2.1]
+    linarith [t.property.1]
   rw [← Path.extend_apply (p.trans q), Path.extend_trans_of_half_le p q ht]
   have heq : 2 * (Set.Icc.convexComb intervalHalf 1 t : ℝ) - 1 = t := by
     change 2 * ((1 - (t : ℝ)) * (1 / 2) + t * 1) - 1 = t
@@ -1697,7 +1697,7 @@ private def
     ThreefoldOverlapMappingTorus.puncturedPieceToRegular (i : SpecialPeriods.Threefold.Puncture) :
     C(PuncturedPiece i, SpecialPeriods.Threefold.SpecialRegularFamily) :=
   (ThreefoldHomology.overlapToRegularFamily i).comp
-    ((overlapPieceHomeomorph i).symm :
+    ((overlapPieceHomeomorph i).symm.toContinuousMap :
       C(PuncturedPiece i, SpecialPeriods.Threefold.RegularOverlap i))
 
 private theorem ThreefoldOverlapMappingTorus.puncturedPieceToRegular_inclusion
@@ -1827,15 +1827,15 @@ private def ThreefoldOverlapMappingTorus.Cusp.specialPuncturedHomeomorph :
     where
   toFun
     x :=
-    ⟨x.1,
+    ⟨x.val,
       (SpecialPeriods.Threefold.CuspPiece.projectionToBase_mem_regular_iff
-            SpecialPeriods.specialCuspData SpecialPeriods.Threefold.specialBaseCover x.1).mp
+            SpecialPeriods.specialCuspData SpecialPeriods.Threefold.specialBaseCover x.val).mp
         x.property⟩
   invFun
     x :=
-    ⟨x.1,
+    ⟨x.val,
       (SpecialPeriods.Threefold.CuspPiece.projectionToBase_mem_regular_iff
-            SpecialPeriods.specialCuspData SpecialPeriods.Threefold.specialBaseCover x.1).mpr
+            SpecialPeriods.specialCuspData SpecialPeriods.Threefold.specialBaseCover x.val).mpr
         x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl

@@ -375,12 +375,12 @@ private def Elliptic.HigherHomology.fibreKernelVector : FibreLattice :=
 private def Elliptic.HigherHomology.fibreKernelEquivInt (j : Elliptic.Kind) :
     LinearMap.ker (fibreDifference j) ≃ₗ[ℤ] ℤ
     where
-  toFun v := v.1 2
+  toFun v := v.val 2
   invFun k := ⟨![0, 0, k], (fibreDifference_mem_ker_iff j _).mpr (by simp)⟩
   left_inv
     v := by
     apply Subtype.ext
-    obtain ⟨h0, h1⟩ := (fibreDifference_mem_ker_iff j v.1).mp v.2
+    obtain ⟨h0, h1⟩ := (fibreDifference_mem_ker_iff j v.val).mp v.property
     ext i
     fin_cases i <;> simp [h0, h1]
   right_inv k := rfl
@@ -2423,7 +2423,7 @@ private theorem Elliptic.HigherHomology.mappingTorusMonodromy_zero (j : Elliptic
         (MappingTorusHomology.monodromyHomologyMap (fibreTorusHomeomorph j).symm 0 a) =
       torusH0Coordinates a :=
   PeriodTorusHigherHomology.connectedHomologyZeroEquiv_natural
-    ((fibreTorusHomeomorph j).symm :
+    ((fibreTorusHomeomorph j).symm.toContinuousMap :
       C(PeriodTorusHigherHomology.ProductTorus 3, PeriodTorusHigherHomology.ProductTorus 3))
     a
 

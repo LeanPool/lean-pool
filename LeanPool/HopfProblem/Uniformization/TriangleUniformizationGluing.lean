@@ -650,7 +650,7 @@ private theorem SpecialPeriods.Triangle.triangleEdgeComplex_locallyFinite :
     LocallyFinite
       (fun j : TriangleEdgeIndex =>
         ((↑) : UpperHalfPlane.upperHalfPlaneSet → ℂ) ⁻¹' triangleEdgeComplex j) := by
-  let g : UpperHalfPlane.upperHalfPlaneSet → ℍ := fun z => ⟨z.1, z.2⟩
+  let g : UpperHalfPlane.upperHalfPlaneSet → ℍ := fun z => ⟨z.val, z.property⟩
   have hg : Continuous g :=
     UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr continuous_subtypeVal
   have hpre :

@@ -2357,7 +2357,12 @@ private theorem PeriodFamily.FlatTorus.inducedHomology_periodLoop_triangle
         (FirstHurewicz.loopHomologyClass (periodLoop c)) =
       FirstHurewicz.loopHomologyClass
         (periodLoop ((SpecialPeriods.triangleDualRepresentation g : LatticeMatrix) *ᵥ c)) := by
-  rw [FirstHurewicz.inducedHomology_loopHomologyClass, periodLoop_map_triangle]
+  rw [FirstHurewicz.inducedHomology_loopHomologyClass]
+  change
+    FirstHurewicz.loopHomologyClass
+        ((periodLoop c).map (SpecialPeriods.triangleTorusHomeomorph g).continuous) =
+      _
+  rw [periodLoop_map_triangle]
   rfl
 
 private theorem PeriodFamily.FlatTorus.singularH1Equiv_inducedHomology_triangle

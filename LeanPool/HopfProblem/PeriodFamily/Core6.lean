@@ -2351,7 +2351,7 @@ private def PeriodFamily.Boundary.EllipticCapProduct.capSectionFromModel (j : El
       ThreefoldOverlapMappingTorus.Elliptic.SpecialBoundary j) :=
   (capSection j).comp
     ((Elliptic.HigherHomology.surfaceMappingTorusHomeomorph j
-          (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod).symm :
+          (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod).symm.toContinuousMap :
       C(_, _))
 
 private theorem PeriodFamily.Boundary.EllipticCapProduct.capSectionFromModel_mk (j : Elliptic.Kind)
@@ -2453,7 +2453,7 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.affine_symm_capSectionF
     ((Elliptic.flatTorusAffine j j.twist).symm.toContinuousMap : C(RealTorus₄, RealTorus₄)).comp
         (capSectionFibre j s) =
       (capSectionFibre j (s - 1)).comp
-        ((Elliptic.HigherHomology.fibreTorusHomeomorph j).symm :
+        ((Elliptic.HigherHomology.fibreTorusHomeomorph j).symm.toContinuousMap :
           C(PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 3)) := by
     ext y
@@ -2470,7 +2470,7 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.sectionFibreMatrix_basi
 
 private theorem PeriodFamily.Boundary.EllipticCapProduct.capSectionFibre_zero_flatCoordinates
     (j : Elliptic.Kind) :
-    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)).comp
         (capSectionFibre j 0) =
       PeriodTorusHigherHomology.torusMatrixMap sectionFibreMatrix := by
@@ -2529,7 +2529,7 @@ private theorem
     PeriodTorusHigherHomologyExterior.cubeCoordinates
         (PeriodTorusHigherHomology.coordinateTorusH3ExteriorEquiv
           (SingularMayerVietoris.singularHomologyMap
-            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
             3
             (SingularMayerVietoris.singularHomologyMap (capSectionFibre j 0) 3
@@ -2607,8 +2607,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.capSection_wang (j : El
               (n + 1) a)) := by
   have hcomp :
     (capSectionFromModel j).comp
-        (Elliptic.HigherHomology.surfaceMappingTorusHomeomorph j
-            (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod :
+        ((Elliptic.HigherHomology.surfaceMappingTorusHomeomorph j
+            (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod).toContinuousMap :
           C(_, _)) =
       capSection j := by
     ext x
@@ -2765,7 +2765,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.nativeProductCover_s
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.nativeProductCover_comp_shear
     (j : Elliptic.Kind) :
     (nativeProductCover j).comp (nativeShear j) =
-      ((PeriodFamily.Boundary.EllipticCapProduct.boundaryCircleFirstHomeomorph j).symm :
+      ((PeriodFamily.Boundary.EllipticCapProduct.boundaryCircleFirstHomeomorph
+              j).symm.toContinuousMap :
             C(_, _)).comp
         (PeriodTorusHigherHomology.circleProductMap (surfaceCover j)) := by
   apply ContinuousMap.ext
@@ -2863,7 +2864,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.originalAffine_h1_co
   change
     PeriodFamily.FlatTorus.singularH1Equiv
         (FirstHurewicz.inducedHomology
-          (SpecialPeriods.triangleTorusHomeomorph (SpecialPeriods.Triangle.ellipticGenerator j) :
+          ((SpecialPeriods.triangleTorusHomeomorph
+              (SpecialPeriods.Triangle.ellipticGenerator j)).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           a) =
       _
@@ -2881,7 +2883,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.originalAffine_h2_co
   change
     PeriodFamily.FlatTorus.singularH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph (SpecialPeriods.Triangle.ellipticGenerator j) :
+          ((SpecialPeriods.triangleTorusHomeomorph
+              (SpecialPeriods.Triangle.ellipticGenerator j)).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           2 a) =
       _
@@ -3010,11 +3013,11 @@ private theorem PeriodFamily.CapKernelShear.torusShear_comp_unsplit
       C(PeriodTorusHigherHomology.ProductTorus 4,
         (PeriodTorusHigherHomology.CircleTopology.Circle))) :
     (torusShear χ).comp
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 4,
             PeriodTorusHigherHomology.ProductTorus 5)) =
-      ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm :
+      ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
                 PeriodTorusHigherHomology.ProductTorus 4,
               PeriodTorusHigherHomology.ProductTorus 5)).comp
@@ -3339,14 +3342,14 @@ private theorem PeriodFamily.CapKernelShear.shear_unsplit_homology
           PeriodTorusHigherHomology.ProductTorus 4)
         n) :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 4,
             PeriodTorusHigherHomology.ProductTorus 5))
         n (SingularMayerVietoris.singularHomologyMap (shear χ) n a) =
       SingularMayerVietoris.singularHomologyMap (torusShear χ) n
         (SingularMayerVietoris.singularHomologyMap
-          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm :
+          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
                 PeriodTorusHigherHomology.ProductTorus 4,
               PeriodTorusHigherHomology.ProductTorus 5))
@@ -3360,7 +3363,7 @@ attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
 private theorem PeriodFamily.CapKernelShear.unsplit_positiveCircleCross (n : ℕ)
     (b : SingularMayerVietoris.SingularHomology (PeriodTorusHigherHomology.ProductTorus 4) n) :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 4,
             PeriodTorusHigherHomology.ProductTorus 5))
@@ -3403,7 +3406,7 @@ private theorem PeriodFamily.CapKernelShear.shear_positiveCircleCross_of_product
         (PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm (n + 1)).injective
   change
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 4,
             PeriodTorusHigherHomology.ProductTorus 5))
@@ -3412,7 +3415,7 @@ private theorem PeriodFamily.CapKernelShear.shear_positiveCircleCross_of_product
           (PeriodTorusHigherHomology.positiveCircleCross
             (PeriodTorusHigherHomology.ProductTorus 4) n b)) =
       SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 4).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 4,
             PeriodTorusHigherHomology.ProductTorus 5))
@@ -3547,7 +3550,7 @@ private def PeriodFamily.CapKernelShear.coordinateCharacter
     C(PeriodTorusHigherHomology.ProductTorus 4,
       (PeriodTorusHigherHomology.CircleTopology.Circle)) :=
   χ.comp
-    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.symm :
+    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.symm.toContinuousMap :
       C(PeriodTorusHigherHomology.ProductTorus 4, RealTorus₄))
 
 private theorem PeriodFamily.CapKernelShear.coordinateCharacter_add
@@ -3577,12 +3580,12 @@ private def PeriodFamily.CapKernelShear.realCircleCoordinates :
 private theorem PeriodFamily.CapKernelShear.realShear_coordinates
     (χ : C(RealTorus₄, (PeriodTorusHigherHomology.CircleTopology.Circle))) :
     (PeriodTorusHigherHomology.circleProductMap
-            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))).comp
         (realShear χ) =
       (shear (coordinateCharacter χ)).comp
         (PeriodTorusHigherHomology.circleProductMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))) := by
   apply ContinuousMap.ext
   rintro ⟨z, x⟩
@@ -3602,13 +3605,13 @@ private theorem PeriodFamily.CapKernelShear.realShear_coordinate_homology
         ((PeriodTorusHigherHomology.CircleTopology.Circle) × RealTorus₄) n) :
     SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.circleProductMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)))
         n (SingularMayerVietoris.singularHomologyMap (realShear χ) n a) =
       SingularMayerVietoris.singularHomologyMap (shear (coordinateCharacter χ)) n
         (SingularMayerVietoris.singularHomologyMap
           (PeriodTorusHigherHomology.circleProductMap
-            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+            (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)))
           n a) := by
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
@@ -3627,14 +3630,14 @@ private theorem PeriodFamily.CapKernelShear.realShear_positiveCircleCross
   change
     SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.circleProductMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)))
         (n + 1)
         (SingularMayerVietoris.singularHomologyMap (realShear χ) (n + 1)
           (PeriodTorusHigherHomology.positiveCircleCross RealTorus₄ n b)) =
       SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.circleProductMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)))
         (n + 1) (PeriodTorusHigherHomology.positiveCircleCross RealTorus₄ n b)
   simp only [realShear_coordinate_homology,
@@ -3642,7 +3645,7 @@ private theorem PeriodFamily.CapKernelShear.realShear_positiveCircleCross
   exact
     shear_positiveCircleCross (coordinateCharacter χ) (coordinateCharacter_add χ hχ) n hn
       (SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         n b)
 
@@ -3701,16 +3704,16 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.surfaceCover_eq_peri
       (Elliptic.HigherHomology.periodCover j
             (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod j.twist
             (Elliptic.mainTwist_admissible j)).comp
-        (Elliptic.flatTorusPeriodHomeomorph
-            (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod.val :
+        ((Elliptic.flatTorusPeriodHomeomorph
+            (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod.val).toContinuousMap :
           C(_, _)) := by
   apply ContinuousMap.ext
   exact surfaceCover_apply j
 
 attribute [local instance high] NeZero.one in
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.surfaceCover_split (j : Elliptic.Kind) :
-    (Elliptic.HigherHomology.surfaceMappingTorusHomeomorph j
-              (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod :
+    ((Elliptic.HigherHomology.surfaceMappingTorusHomeomorph j
+              (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod).toContinuousMap :
             C(_, _)).comp
         ((surfaceCover j).comp
           ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap : C(_, _))) =
@@ -3811,7 +3814,7 @@ private def PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreInputTwo :
 private def PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreClassOne (j : Elliptic.Kind) :
     SingularMayerVietoris.SingularHomology RealTorus₄ 1 :=
   SingularMayerVietoris.singularHomologyMap
-    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
       C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
           PeriodTorusHigherHomology.ProductTorus 3,
         RealTorus₄))
@@ -3822,7 +3825,7 @@ private def PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreClassOne (j : 
 private def PeriodFamily.Boundary.EllipticCapKernelWang.splitCircleClassOne (j : Elliptic.Kind) :
     SingularMayerVietoris.SingularHomology RealTorus₄ 1 :=
   SingularMayerVietoris.singularHomologyMap
-    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
       C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
           PeriodTorusHigherHomology.ProductTorus 3,
         RealTorus₄))
@@ -3833,7 +3836,7 @@ private def PeriodFamily.Boundary.EllipticCapKernelWang.splitCircleClassOne (j :
 private def PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreClassTwo (j : Elliptic.Kind) :
     SingularMayerVietoris.SingularHomology RealTorus₄ 2 :=
   SingularMayerVietoris.singularHomologyMap
-    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
       C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
           PeriodTorusHigherHomology.ProductTorus 3,
         RealTorus₄))
@@ -3844,7 +3847,7 @@ private def PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreClassTwo (j : 
 private def PeriodFamily.Boundary.EllipticCapKernelWang.splitCircleClassTwo (j : Elliptic.Kind) :
     SingularMayerVietoris.SingularHomology RealTorus₄ 2 :=
   SingularMayerVietoris.singularHomologyMap
-    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
       C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
           PeriodTorusHigherHomology.ProductTorus 3,
         RealTorus₄))
@@ -4073,14 +4076,14 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h2Coordinates_cover_
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_circle_comp
     (j : Elliptic.Kind) :
-    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)).comp
-        ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+        ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 3,
             RealTorus₄)) =
       (PeriodTorusHigherHomology.torusMatrixMap (Elliptic.HigherHomology.twistBasisMatrix j)).comp
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 4)) := by
@@ -4102,11 +4105,11 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_ci
           PeriodTorusHigherHomology.ProductTorus 3)
         n) :
     SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         n
         (SingularMayerVietoris.singularHomologyMap
-          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               RealTorus₄))
@@ -4114,7 +4117,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_ci
       SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.torusMatrixMap (Elliptic.HigherHomology.twistBasisMatrix j)) n
         (SingularMayerVietoris.singularHomologyMap
-          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               PeriodTorusHigherHomology.ProductTorus 4))
@@ -4126,7 +4129,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_ci
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitOne_unsplit_fibre
     (v : Elliptic.HigherHomology.FibreLattice) :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 4))
@@ -4143,7 +4146,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitOne_unsplit_fib
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitOne_unsplit_circle :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
           C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
               PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 4))
@@ -4156,7 +4159,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitOne_unsplit_cir
   rw [PeriodTorusHigherHomology.positiveCircleCross,
     PeriodTorusHigherHomology.crossProductHomology_pointClass_right]
   have hmap :
-    ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+    ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               PeriodTorusHigherHomology.ProductTorus 4)).comp
@@ -4175,7 +4178,7 @@ private theorem
     (a : SingularMayerVietoris.SingularHomology RealTorus₄ 1) (v : Lattice)
     (h :
       SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           1 a =
         FirstHurewicz.loopHomologyClass (PeriodTorusHigherHomology.coordinatePeriodLoop 4 v)) :
@@ -4222,7 +4225,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreInputTwo_p
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitTwo_fibre_unsplit :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
           C(PeriodTorusHigherHomology.CircleTopology.Circle ×
               PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 4))
@@ -4256,7 +4259,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitTwo_fibre_unspl
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitTwo_circle_unsplit :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
           C(PeriodTorusHigherHomology.CircleTopology.Circle ×
               PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 4))
@@ -4278,7 +4281,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitTwo_circle_unsp
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitTwo_fibre_unsplit_coordinates :
     PeriodTorusHigherHomology.coordinateTorusH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               PeriodTorusHigherHomology.ProductTorus 4))
@@ -4292,7 +4295,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitTwo_fibre_unspl
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitTwo_circle_unsplit_coordinates :
     PeriodTorusHigherHomology.coordinateTorusH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               PeriodTorusHigherHomology.ProductTorus 4))
@@ -4312,7 +4315,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_h2
         2) :
     PeriodFamily.FlatTorus.singularH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               RealTorus₄))
@@ -4320,7 +4323,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_h2
       LocalSystemMatrices.exteriorSquare (Elliptic.HigherHomology.twistBasisMatrix j) *ᵥ
         PeriodTorusHigherHomology.coordinateTorusH2Coordinates
           (SingularMayerVietoris.singularHomologyMap
-            ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+            ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
               C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                   PeriodTorusHigherHomology.ProductTorus 3,
                 PeriodTorusHigherHomology.ProductTorus 4))
@@ -5154,14 +5157,14 @@ private theorem PeriodFamily.CapKernelShear.realShear_positiveCircleCross_three
   change
     SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.circleProductMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)))
         4
         (SingularMayerVietoris.singularHomologyMap (realShear χ) 4
           (PeriodTorusHigherHomology.positiveCircleCross RealTorus₄ 3 a)) =
       SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.circleProductMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)))
         4 (PeriodTorusHigherHomology.positiveCircleCross RealTorus₄ 3 a)
   simp only [realShear_coordinate_homology,
@@ -5169,7 +5172,7 @@ private theorem PeriodFamily.CapKernelShear.realShear_positiveCircleCross_three
   exact
     shear_positiveCircleCross_three (coordinateCharacter χ) (coordinateCharacter_add χ hχ)
       (SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         3 a)
 
@@ -5199,7 +5202,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.originalAffine_h3_co
   change
     PeriodFamily.FlatTorus.singularH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph (SpecialPeriods.Triangle.ellipticGenerator j) :
+          ((SpecialPeriods.triangleTorusHomeomorph
+              (SpecialPeriods.Triangle.ellipticGenerator j)).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           3 a) =
       _
@@ -5291,7 +5295,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreInputThree
 private def PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreClassThree (j : Elliptic.Kind) :
     SingularMayerVietoris.SingularHomology RealTorus₄ 3 :=
   SingularMayerVietoris.singularHomologyMap
-    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
       C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
           PeriodTorusHigherHomology.ProductTorus 3,
         RealTorus₄))
@@ -5302,7 +5306,7 @@ private def PeriodFamily.Boundary.EllipticCapKernelWang.splitFibreClassThree (j 
 private def PeriodFamily.Boundary.EllipticCapKernelWang.splitCircleClassThree (j : Elliptic.Kind) :
     SingularMayerVietoris.SingularHomology RealTorus₄ 3 :=
   SingularMayerVietoris.singularHomologyMap
-    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+    ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
       C((PeriodTorusHigherHomology.CircleTopology.Circle) ×
           PeriodTorusHigherHomology.ProductTorus 3,
         RealTorus₄))
@@ -5367,7 +5371,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.surfaceCover_splitCi
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitThree_fibre_unsplit :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
           C(PeriodTorusHigherHomology.CircleTopology.Circle ×
               PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 4))
@@ -5400,7 +5404,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitThree_fibre_uns
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitThree_circle_unsplit :
     SingularMayerVietoris.singularHomologyMap
-        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
           C(PeriodTorusHigherHomology.CircleTopology.Circle ×
               PeriodTorusHigherHomology.ProductTorus 3,
             PeriodTorusHigherHomology.ProductTorus 4))
@@ -5481,7 +5485,7 @@ private theorem
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitThree_fibre_unsplit_coordinates :
     PeriodTorusHigherHomology.coordinateTorusH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               PeriodTorusHigherHomology.ProductTorus 4))
@@ -5495,7 +5499,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitThree_fibre_uns
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitThree_circle_unsplit_coordinates :
     PeriodTorusHigherHomology.coordinateTorusH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               PeriodTorusHigherHomology.ProductTorus 4))
@@ -5515,7 +5519,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_h3
         3) :
     PeriodFamily.FlatTorus.singularH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm :
+          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap :
             C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                 PeriodTorusHigherHomology.ProductTorus 3,
               RealTorus₄))
@@ -5523,7 +5527,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_h3
       LocalSystemMatrices.exteriorCube (Elliptic.HigherHomology.twistBasisMatrix j) *ᵥ
         PeriodTorusHigherHomology.coordinateTorusH3Coordinates
           (SingularMayerVietoris.singularHomologyMap
-            ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm :
+            ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap :
               C(PeriodTorusHigherHomology.CircleTopology.Circle ×
                   PeriodTorusHigherHomology.ProductTorus 3,
                 PeriodTorusHigherHomology.ProductTorus 4))

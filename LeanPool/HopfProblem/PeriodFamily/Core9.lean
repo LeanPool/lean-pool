@@ -420,11 +420,11 @@ private theorem PeriodFamily.Boundary.ThirdRelation.cube_neg_one_mo1973_30295 :
 attribute [local instance] SpecialPeriods.triangleTorusAction
     SpecialPeriods.triangleTorusAction_continuous in
 private theorem PeriodFamily.Boundary.ThirdRelation.flatNegation_circle_comp :
-    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+    (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)).comp
         flatNegation =
       (PeriodTorusHigherHomology.torusMatrixMap (-1 : LatticeMatrix)).comp
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)) := by
   apply ContinuousMap.ext
   intro x
@@ -440,13 +440,13 @@ attribute [local instance] SpecialPeriods.triangleTorusAction
 private theorem PeriodFamily.Boundary.ThirdRelation.flatNegation_circle_homology (n : ℕ)
     (a : SingularMayerVietoris.SingularHomology RealTorus₄ n) :
     SingularMayerVietoris.singularHomologyMap
-        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+        (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         n (SingularMayerVietoris.singularHomologyMap flatNegation n a) =
       SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.torusMatrixMap (-1 : LatticeMatrix)) n
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           n a) := by
   have h :=
@@ -467,12 +467,12 @@ private theorem PeriodFamily.Boundary.ThirdRelation.flatNegation_homology_two
   change
     PeriodTorusHigherHomology.coordinateTorusH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           2 (SingularMayerVietoris.singularHomologyMap flatNegation 2 a)) =
       PeriodTorusHigherHomology.coordinateTorusH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           2 a)
   rw [flatNegation_circle_homology, PeriodTorusHigherHomology.coordinateTorusH2Coordinates_matrix,
@@ -487,12 +487,12 @@ private theorem PeriodFamily.Boundary.ThirdRelation.flatNegation_homology_three
   change
     PeriodTorusHigherHomology.coordinateTorusH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           3 (SingularMayerVietoris.singularHomologyMap flatNegation 3 a)) =
       PeriodTorusHigherHomology.coordinateTorusH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
+          (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.toContinuousMap :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           3 (-a))
   rw [flatNegation_circle_homology, PeriodTorusHigherHomology.coordinateTorusH3Coordinates_matrix,
@@ -756,7 +756,7 @@ attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
 private def PeriodFamily.Boundary.ThirdRelation.periodCircle (v : Lattice) :
     C((PeriodTorusHigherHomology.CircleTopology.Circle), RealTorus₄) :=
-  (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.symm :
+  (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.symm.toContinuousMap :
         C(PeriodTorusHigherHomology.ProductTorus 4, RealTorus₄)).comp
     (PeriodTorusHigherHomology.coordinateCircleMap v)
 
@@ -871,7 +871,7 @@ private def PeriodFamily.Boundary.ThirdRelation.untwistedRegularMap (j : Ellipti
           SpecialPeriods.specialPeriodMap_generator₁
           SpecialPeriods.specialPeriodMap_generator₂)).Space) :=
   (coveredRegularMap j τ).comp
-    ((verticalShearHomeomorph j.twist).symm :
+    ((verticalShearHomeomorph j.twist).symm.toContinuousMap :
       C((MappingTorus.Circle) × RealTorus₄, (MappingTorus.Circle) × RealTorus₄))
 
 private theorem
