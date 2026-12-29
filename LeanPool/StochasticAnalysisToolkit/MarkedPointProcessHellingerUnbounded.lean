@@ -1633,10 +1633,12 @@ noncomputable def hellingerCountHist (K : ℝ≥0∞) (A : Set ℝ≥0∞) (m : 
 
 theorem measurable_hellingerCountHist [SFinite ν] (hy : ∀ n, Measurable (y n)) (K : ℝ≥0∞)
     {A : Set ℝ≥0∞} (hA : MeasurableSet A) (m : ℕ) :
-    Measurable (hellingerCountHist ν y K A m) :=
-  Finset.measurable_sum _ fun k _ => (measurable_hellingerCount hy K hA k).comp
-    ((measurable_histTrunc m k).prodMk (show Measurable fun h : Fin (m + 1) → ℝ≥0∞ × E =>
-      histTrunc h (k + 1) (Fin.last (k + 1)) from measurable_pi_apply _))
+    Measurable (hellingerCountHist ν y K A m) := by
+  refine Finset.measurable_sum _ fun k _ => ?_
+  have hlast : Measurable fun h : Fin (m + 1) → ℝ≥0∞ × E =>
+      histTrunc h (k + 1) (Fin.last (k + 1)) :=
+    (measurable_pi_apply (Fin.last (k + 1))).comp (measurable_histTrunc m (k + 1))
+  exact (measurable_hellingerCount hy K hA k).comp ((measurable_histTrunc m k).prodMk hlast)
 
 theorem hellingerCountHist_mppHist (K : ℝ≥0∞) (A : Set ℝ≥0∞) (m : ℕ) (ω : ℕ → ℝ≥0∞ × E) :
     hellingerCountHist ν y K A m (mppHist seqTime seqMark m ω) =

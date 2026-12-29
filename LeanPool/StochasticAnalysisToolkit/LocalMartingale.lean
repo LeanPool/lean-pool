@@ -102,24 +102,26 @@ No regularity of `X` is needed: $`X_T`$ is the pointwise limit of $`X_{T\wedge n
 theorem isClassD_iff_uniformIntegrable_stoppedValue :
     IsClassD X 𝓕 μ ↔ UniformIntegrable
       (fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤} ↦
-        stoppedValue X τ.1) 1 μ := by
+        stoppedValue X τ.val) 1 μ := by
   constructor
   · intro h
     have hlim (τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤}) :
-        ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ ↦ stoppedValue X (fun ω ↦ min (τ.1 ω) (n : ℝ≥0)) ω) atTop
-          (𝓝 (stoppedValue X τ.1 ω)) := by
+        ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ ↦ stoppedValue X (fun ω ↦ min (τ.val ω) (n : ℝ≥0)) ω) atTop
+          (𝓝 (stoppedValue X τ.val ω)) := by
       refine ae_of_all _ fun ω ↦ tendsto_const_nhds.congr' ?_
-      obtain ⟨t, ht⟩ := WithTop.ne_top_iff_exists.1 (τ.2.2 ω)
+      obtain ⟨t, ht⟩ := WithTop.ne_top_iff_exists.1 (τ.property.2 ω)
       filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop t] with n hn
       simp only [stoppedValue, ← ht, ← WithTop.coe_min, min_eq_left hn]
     exact (h.uniformIntegrable.uniformIntegrable_of_ae_tendsto atTop).comp
       fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤} ↦
-        ⟨stoppedValue X τ.1, fun n : ℕ ↦ ⟨fun ω ↦ min (τ.1 ω) (n : ℝ≥0), τ.2.1.min_const _, n,
+        ⟨stoppedValue X τ.val, fun n : ℕ ↦ ⟨fun ω ↦ min (τ.val ω) (n : ℝ≥0),
+            τ.property.1.min_const _, n,
           fun _ ↦ min_le_right _ _⟩, hlim τ⟩
   · intro h
     rw [isClassD_iff]
     exact h.comp fun τ : FiniteHorizonStoppingTime 𝓕 ↦
-      ⟨τ.1, τ.2.1, fun ω ↦ ne_top_of_le_ne_top WithTop.coe_ne_top (τ.2.2.choose_spec ω)⟩
+      ⟨τ.val, τ.property.1,
+          fun ω ↦ ne_top_of_le_ne_top WithTop.coe_ne_top (τ.property.2.choose_spec ω)⟩
 
 end TauCeti
 
@@ -184,18 +186,18 @@ $`X_T=X_\infty`$ on $`\{T=\infty\}`$, form a uniformly integrable family: they a
 expectations $`E(X_\infty\mid\mathcal F_T)`$ of one integrable variable. -/
 theorem uniformIntegrable_stoppedValueTerminal :
     UniformIntegrable (fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ} ↦
-      stoppedValueTerminal X (𝓕.limitProcess X μ) τ.1) 1 μ :=
-  (hX.integrable_limitProcess.uniformIntegrable_condExp fun τ ↦ τ.2.measurableSpace_le).ae_eq
-    fun τ ↦ (hX.stoppedValueTerminal_ae_eq_condExp τ.2).symm
+      stoppedValueTerminal X (𝓕.limitProcess X μ) τ.val) 1 μ :=
+  (hX.integrable_limitProcess.uniformIntegrable_condExp fun τ ↦ τ.property.measurableSpace_le).ae_eq
+    fun τ ↦ (hX.stoppedValueTerminal_ae_eq_condExp τ.property).symm
 
 /-- The necessity in **Lemma 1.19(b)** of J. Jacod, *Calcul stochastique et problèmes de
 martingales*, LNM 714, 1979, with Jacod's class (D): for an element of $`\mathcal M`$, the values
 $`X_T`$ at the stopping times `T` finite at every `ω` are uniformly integrable. -/
 theorem uniformIntegrable_stoppedValue :
     UniformIntegrable (fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤} ↦
-      stoppedValue X τ.1) 1 μ :=
-  (hX.uniformIntegrable_stoppedValueTerminal.comp fun τ ↦ ⟨τ.1, τ.2.1⟩).ae_eq fun τ ↦
-    (stoppedValueTerminal_eq_stoppedValue τ.2.2).eventuallyEq
+      stoppedValue X τ.val) 1 μ :=
+  (hX.uniformIntegrable_stoppedValueTerminal.comp fun τ ↦ ⟨τ.val, τ.property.1⟩).ae_eq fun τ ↦
+    (stoppedValueTerminal_eq_stoppedValue τ.property.2).eventuallyEq
 
 /-- An element of $`\mathcal M`$ is of class (D) in Tau Ceti's sense (`TauCeti.IsClassD`, over
 bounded stopping times). -/
@@ -225,7 +227,7 @@ theorem isUniformlyIntegrableMartingale_of_isClassD
   refine ⟨martingale_of_tendsto_eLpNorm_one (fun n ↦ (hM n).martingale) hadp fun t ↦ ?_,
     hcadlag, hUI⟩
   refine tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top
-    (fun n ↦ (hUIt t).aestronglyMeasurable n) (hUI.memLp t) (hUIt t).unifIntegrable ?_
+    (fun n ↦ (hUIt t).aestronglyMeasurable n) (hUI.memLp one_ne_zero t) (hUIt t).unifIntegrable ?_
   filter_upwards [hτ.tendsto_top] with ω hω
   refine tendsto_const_nhds.congr' ?_
   filter_upwards [hω.eventually (Ioi_mem_nhds (WithTop.coe_lt_top t))] with n hn
@@ -250,7 +252,7 @@ theorem isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
     (hadp : StronglyAdapted 𝓕 X) (hcadlag : ∀ ω, IsCadlag (X · ω)) :
     IsUniformlyIntegrableMartingale X 𝓕 μ ↔ UniformIntegrable
       (fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤} ↦
-        stoppedValue X τ.1) 1 μ :=
+        stoppedValue X τ.val) 1 μ :=
   (isUniformlyIntegrableMartingale_iff_isClassD hloc hadp hcadlag).trans
     TauCeti.isClassD_iff_uniformIntegrable_stoppedValue
 
