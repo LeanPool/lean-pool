@@ -499,7 +499,7 @@ theorem uniform_lineIntersectionCount_of_one_lt_pow {e : ℕ} {f : F → F}
       (redeiPoly f).coeff 1 := by
     intro b
     rw [redeiPoly_shift]
-    have : CharP (Polynomial F) p := Polynomial.charP
+    have : CharP (Polynomial F) p := inferInstance
     exact coeff_one_comp_X_add_C_eq hp he1 (redeiPoly f) hH_coeff _
   have hcount_shift : ∀ b : F,
       lineIntersectionCount (fun x ↦ f (x + b) - f b) d 0 =
@@ -752,7 +752,7 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F} (he : HasLineMultip
         simp [huk0, hkq]
   have hus_eq : u ^ s = Polynomial.X ^ q + w ^ s := by
     have : Fact p.Prime := ⟨hp⟩
-    have : CharP (Polynomial F) p := Polynomial.charP
+    have : CharP (Polynomial F) p := inferInstance
     have hu_eq : u = Polynomial.X ^ (q / s) + w := by simp [w]
     rw [hu_eq, add_pow_char_pow (R := Polynomial F) _ _ p e, ← pow_mul, Nat.div_mul_cancel hsdvdq]
   have hu_dvd_X_add_ws : u ∣ (Polynomial.X + w ^ s : Polynomial F) := by

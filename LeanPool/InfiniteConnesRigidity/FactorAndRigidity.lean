@@ -4088,7 +4088,7 @@ private theorem groupFactorUnitary_vacuum
         map_one, SemidirectProduct.left_inr, mul_one, SemidirectProduct.one_left, ofAdd_eq_one,
         SemidirectProduct.mul_right, SemidirectProduct.right_inr, one_mul,
         SemidirectProduct.one_right, hh, and_false, not_false_eq_true, Pi.single_eq_of_ne,
-        ZeroMemClass.coe_zero, PreLp.zero_apply]
+        ZeroMemClass.coe_zero, Pi.zero_apply]
     rw [hcoord, map_zero]
     simp only [crossedVacuum, lp.single_apply, ne_eq, hh, not_false_eq_true, Pi.single_eq_of_ne]
 
