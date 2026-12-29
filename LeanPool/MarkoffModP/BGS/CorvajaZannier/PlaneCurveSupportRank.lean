@@ -405,17 +405,14 @@ private theorem exists_directionalPolynomial_representation
     {A : Type*} [Field A] {F : MvPolynomial (Fin 2) A}
     {r : Fin 2 →₀ ℕ} (hr : r ∈ F.support)
     {v : Fin 2 → ℤ} (_hvne : v ≠ 0)
-    (hparam : ∀ s ∈ F.support, ∃ k : ℤ,
-      planeExponentDifference r s = k • v)
+    (hparam : ∀ s ∈ F.support, ∃ k : ℤ, planeExponentDifference r s = k • v)
     (hnonsingleton : ∃ s ∈ F.support, s ≠ r) :
-    ∃ (q : Polynomial A) (N : ℕ) (w : Fin 2 →₀ ℕ),
-      0 < N ∧ q.natDegree = N ∧ q.coeff 0 ≠ 0 ∧
+    ∃ (q : Polynomial A) (N : ℕ) (w : Fin 2 →₀ ℕ), 0 < N ∧ q.natDegree = N ∧ q.coeff 0 ≠ 0 ∧
         F = MvPolynomial.monomial w 1 *
           directionalHomogenization v q N := by
   let parameter : (Fin 2 →₀ ℕ) → ℤ := fun s =>
     if hs : s ∈ F.support then Classical.choose (hparam s hs) else 0
-  have parameter_spec : ∀ s ∈ F.support,
-      planeExponentDifference r s = parameter s • v := by
+  have parameter_spec : ∀ s ∈ F.support, planeExponentDifference r s = parameter s • v := by
     intro s hs
     simp only [parameter, dite_eq_left hs]
     exact Classical.choose_spec (hparam s hs)
@@ -462,8 +459,7 @@ private theorem exists_directionalPolynomial_representation
       rw [index_cast s hs, N_cast]
       exact sub_le_sub_right (parameter_bounds s hs).2 lo
     exact_mod_cast hcast
-  have index_inj : ∀ {s t}, s ∈ F.support → t ∈ F.support →
-      index s = index t → s = t := by
+  have index_inj : ∀ {s t}, s ∈ F.support → t ∈ F.support → index s = index t → s = t := by
     intro s t hs ht heq
     apply parameter_inj hs ht
     have := congrArg (fun n : ℕ => (n : ℤ)) heq
@@ -484,8 +480,7 @@ private theorem exists_directionalPolynomial_representation
       · exact (parameter_bounds s hs).2.trans hhile |>.trans (parameter_bounds r hr).1
       · exact (parameter_bounds r hr).2.trans hhile |>.trans (parameter_bounds s hs).1
     exact hsr (parameter_inj hs hr hparam_eq)
-  let q : Polynomial A :=
-    ∑ s ∈ F.support, Polynomial.monomial (index s) (F.coeff s)
+  let q : Polynomial A := ∑ s ∈ F.support, Polynomial.monomial (index s) (F.coeff s)
   have coeff_finset_sum (n : ℕ) (S : Finset (Fin 2 →₀ ℕ))
       (g : (Fin 2 →₀ ℕ) → Polynomial A) :
       (∑ s ∈ S, g s).coeff n = ∑ s ∈ S, (g s).coeff n :=
@@ -519,9 +514,7 @@ private theorem exists_directionalPolynomial_representation
   have hqdeg_le : q.natDegree ≤ N := by
     rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
     intro n hn
-    rw [show q.coeff n =
-        ∑ s ∈ F.support,
-          (Polynomial.monomial (index s) (F.coeff s)).coeff n by
+    rw [show q.coeff n = ∑ s ∈ F.support, (Polynomial.monomial (index s) (F.coeff s)).coeff n by
       simp [q]]
     simp only [Polynomial.coeff_monomial_apply]
     apply Finset.sum_eq_zero
@@ -566,9 +559,7 @@ private theorem exists_directionalPolynomial_representation
         have hshi_nonneg : (0 : ℤ) ≤ (shi i : ℤ) := by positivity
         nlinarith
       exact_mod_cast hcast
-  let w : Fin 2 →₀ ℕ :=
-    Finsupp.equivFunOnFinite.symm
-      (fun i => slo i - N * intVectorNegative v i)
+  let w : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun i => slo i - N * intVectorNegative v i)
   have w_apply (i : Fin 2) :
       w i = slo i - N * intVectorNegative v i := by
     simp [w]
@@ -594,9 +585,7 @@ private theorem exists_directionalPolynomial_representation
     exact_mod_cast hcast
   refine ⟨q, N, w, hNpos, hqdeg, hq0, ?_⟩
   rw [← F.support_sum_monomial_coeff]
-  have hhomog : directionalHomogenization v q N =
-      ∑ s ∈ F.support,
-        directionalHomogenization v
+  have hhomog : directionalHomogenization v q N = ∑ s ∈ F.support, directionalHomogenization v
           (Polynomial.monomial (index s) (F.coeff s)) N := by
     simp only [q, directionalHomogenization,
       Polynomial.homogenize_finsetSum, map_sum]

@@ -99,7 +99,7 @@ private theorem eq_C_coeff_zero_of_bidegree_zero
         omega
     rw [MvPolynomial.notMem_support_iff.mp hmnot]
     have hm' : (0 : Fin 2 →₀ ℕ) ≠ m := Ne.symm hm
-    simp [hm']
+    simp
 
 /-- A diagonal scaling divisible by the original polynomial differs from it by
 a scalar.  Equality of supports is what rules out a nonconstant quotient. -/

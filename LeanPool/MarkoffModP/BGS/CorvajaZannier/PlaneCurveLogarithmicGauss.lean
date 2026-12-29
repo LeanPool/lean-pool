@@ -50,7 +50,7 @@ theorem coeff_planeCurveLogarithmicPDeriv
   | monomial n a =>
       rw [planeCurveLogarithmicPDeriv,
         MvPolynomial.X_mul_pderiv_monomial]
-      simp only [MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial]
+      simp only [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_monomial]
       split_ifs with h
       · subst n
         simp [nsmul_eq_mul]

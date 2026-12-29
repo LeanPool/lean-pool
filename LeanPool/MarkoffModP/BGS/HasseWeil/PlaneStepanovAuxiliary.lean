@@ -143,23 +143,19 @@ nonzero function.
 
 The implication on the degree-one equality is essential: no existence of a
 degree-one place is claimed here. -/
-theorem exists_planeCurve_onePointStepanovAuxiliary_of_degree_one
-    {F : MvPolynomial (Fin 2) K}
-    (habsolute : Irreducible
-      (MvPolynomial.map (algebraMap K (AlgebraicClosure K)) F))
+theorem exists_planeCurve_onePointStepanovAuxiliary_of_degree_one {F : MvPolynomial (Fin 2) K}
+    (habsolute : Irreducible (MvPolynomial.map (algebraMap K (AlgebraicClosure K)) F))
     (hpartialFirst : MvPolynomial.pderiv 0 F ≠ 0)
     (hpartialSecond : MvPolynomial.pderiv 1 F ≠ 0)
     (hlarge :
       let genusBudget := planeCurveBidegreeGenusBudget F
       (genusBudget + 1) * (genusBudget + 2) ≤ Fintype.card K) :
-    let hF : Irreducible F :=
-      irreducible_of_irreducible_map_algebraicClosure habsolute
+    let hF : Irreducible F := irreducible_of_irreducible_map_algebraicClosure habsolute
     letI := planeCurveCoordinateRing_isDomain hF
     let hx := firstCoordinate_transcendental hF
       (degreeOf_second_pos_of_pderiv_ne_zero hpartialSecond)
     letI := planeCurveFirstCoordinateRatFuncAlgebra F hx
-    letI := finiteDimensional_planeCurveFunctionField_over_ratFunc
-      hF hpartialSecond
+    letI := finiteDimensional_planeCurveFunctionField_over_ratFunc hF hpartialSecond
     letI := separable_planeCurveFunctionField_over_ratFunc hF hpartialSecond
     ∃ P : FiniteExtensionInfinityPlace K (PlaneCurveFunctionField F),
       let Q : FiniteExtensionPlace K (PlaneCurveFunctionField F) := .inr P
@@ -167,14 +163,11 @@ theorem exists_planeCurve_onePointStepanovAuxiliary_of_degree_one
       let s := Fintype.card K
       let ell := stepanovEll s
       let m := stepanovM genusBudget s
-      0 < finiteExtensionPoleDivisor K (PlaneCurveFunctionField F)
-          (planeCurveFunction F 0) Q ∧
+      0 < finiteExtensionPoleDivisor K (PlaneCurveFunctionField F) (planeCurveFunction F 0) Q ∧
         0 < finiteExtensionPlaceDegree K (PlaneCurveFunctionField F) Q ∧
-        finiteExtensionPlaceDegree K (PlaneCurveFunctionField F) Q ≤
-          MvPolynomial.degreeOf 1 F ∧
+        finiteExtensionPlaceDegree K (PlaneCurveFunctionField F) Q ≤ MvPolynomial.degreeOf 1 F ∧
         (finiteExtensionPlaceDegree K (PlaneCurveFunctionField F) Q = 1 →
-          ∃ (u : Option (Fin (ell - genusBudget)) →
-                PlaneCurveFunctionField F)
+          ∃ (u : Option (Fin (ell - genusBudget)) → PlaneCurveFunctionField F)
             (du : Option (Fin (ell - genusBudget)) → ℕ)
             (v : Option (Fin (m - genusBudget)) →
                 PlaneCurveFunctionField F)
@@ -282,9 +275,7 @@ theorem exists_planeCurve_onePointStepanovAuxiliary_of_degree_one
             (M - N) * finiteExtensionPlaceDegree K L Q := by
           rw [Nat.add_mul]
     omega
-  have hstrict : ∀ N, genusBudget ≤ N →
-      N - genusBudget ≤
-        (strictFiltrationLevels
+  have hstrict : ∀ N, genusBudget ≤ N → N - genusBudget ≤ (strictFiltrationLevels
           (fun r => finiteExtensionOnePointRiemannSpace K L Q r) N).card := by
     intro N hgenusN
     apply le_card_onePointStrictLevels_of_finrank_lower

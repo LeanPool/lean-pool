@@ -575,17 +575,14 @@ omit [DecidableEq C] [DecidableEq S] [DecidableEq (RatFunc S)] in
 /-- Every infinity place of the exact constant extension is unramified over a
 Frobenius-twist fixed field, provided the twist has the full
 constant-extension order. -/
-theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one
-    (hExact : algebraicClosure C N =
+theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one (hExact : algebraicClosure C N =
       (⊥ : IntermediateField C N))
     (g : N ≃ₐ[RatFunc C] N)
     (hdiv : Nat.card (N ≃ₐ[RatFunc C] N) ∣ Module.finrank C S) :
-    let : Field (ExactConstantExtension C N S) :=
-      exactConstantExtensionField C N S hExact
+    let : Field (ExactConstantExtension C N S) := exactConstantExtensionField C N S hExact
     let : Algebra (RatFunc C) (ExactConstantExtension C N S) :=
       exactConstantExtensionBaseAlgebra C (RatFunc C) N S
-    let : SMul (RatFunc C) (ExactConstantExtension C N S) :=
-      Algebra.toSMul
+    let : SMul (RatFunc C) (ExactConstantExtension C N S) := Algebra.toSMul
     let : Module (RatFunc C) (ExactConstantExtension C N S) :=
       Algebra.toModule
     let : FiniteDimensional (RatFunc C)
@@ -662,9 +659,7 @@ theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one
   let : IsScalarTower V AF T := by
     apply IsScalarTower.of_algebraMap_eq
     intro x
-    change algebraMap (RatFunc C) T
-          (algebraMap V (RatFunc C) x) =
-        algebraMap F T
+    change algebraMap (RatFunc C) T (algebraMap V (RatFunc C) x) = algebraMap F T
           (algebraMap (RatFunc C) F
             (algebraMap V (RatFunc C) x))
     exact IsScalarTower.algebraMap_apply (RatFunc C) F T _
