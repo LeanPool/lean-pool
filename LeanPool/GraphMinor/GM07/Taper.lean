@@ -184,6 +184,40 @@ private theorem joined_in_collar_below_gap {Y : Type u} [TopologicalSpace Y]
         exact this
       linarith
 
+private theorem exists_taper_sides_hgmono (d : Circle → ℝ) (w : Circle) (t t' : (↑𝕀 : Type)) :
+    let g : Circle × ↑𝕀 → ℝ := fun (x : Circle × (↑𝕀 : Type)) ↦ max (Subtype.val x.2) ((d x.1 +
+      Subtype.val x.2) / (2 : ℝ))
+    (g (w, t) = g (w, t')) →
+    t = t' := by
+  classical
+  intro g he
+  apply Subtype.ext
+  rcases le_total (t : ℝ) (d w) with h3 | h3 <;> rcases le_total (t' : ℝ) (d w) with h4 | h4
+  · have h5 : g (w, t) = (d w + t) / 2 := max_eq_right (by
+      change (t : ℝ) ≤ (d w + t) / 2
+      linarith)
+    have h6 : g (w, t') = (d w + t') / 2 := max_eq_right (by
+      change (t' : ℝ) ≤ (d w + t') / 2
+      linarith)
+    rw [h5, h6] at he
+    linarith
+  · have h5 : g (w, t) = (d w + t) / 2 := max_eq_right (by
+      change (t : ℝ) ≤ (d w + t) / 2
+      linarith)
+    have h6 : g (w, t') = t' := max_eq_left (by change (d w + t') / 2 ≤ (t' : ℝ); linarith)
+    rw [h5, h6] at he
+    linarith
+  · have h5 : g (w, t) = t := max_eq_left (by change (d w + t) / 2 ≤ (t : ℝ); linarith)
+    have h6 : g (w, t') = (d w + t') / 2 := max_eq_right (by
+      change (t' : ℝ) ≤ (d w + t') / 2
+      linarith)
+    rw [h5, h6] at he
+    linarith
+  · have h5 : g (w, t) = t := max_eq_left (by change (d w + t) / 2 ≤ (t : ℝ); linarith)
+    have h6 : g (w, t') = t' := max_eq_left (by change (d w + t') / 2 ≤ (t' : ℝ); linarith)
+    rw [h5, h6] at he
+    exact he
+
 /-- **Pushing off a cuff.** See the module docstring. The last two conclusions say that the homotopy
 fixes `Z`, and that each point
 near a point of the cuff off `Z` can be joined, off `Z` and off the cuff, to the image of the cuff.
@@ -240,33 +274,8 @@ theorem exists_taper_sides {Y : Type u} [TopologicalSpace Y] (hY : IsSurface Y) 
   have hfix : ∀ w t, b (w, t) ∈ Z → g (w, t) = t.val := fun w t hz => by
     have h3 : d w ≤ t := hdZ w t hz
     exact max_eq_left (by linarith [(show d (w, t).1 ≤ t from h3)])
-  have hgmono : ∀ w (t t' : 𝕀), g (w, t) = g (w, t') → t = t' := fun w t t' he => by
-    apply Subtype.ext
-    rcases le_total (t : ℝ) (d w) with h3 | h3 <;> rcases le_total (t' : ℝ) (d w) with h4 | h4
-    · have h5 : g (w, t) = (d w + t) / 2 := max_eq_right (by
-        change (t : ℝ) ≤ (d w + t) / 2
-        linarith)
-      have h6 : g (w, t') = (d w + t') / 2 := max_eq_right (by
-        change (t' : ℝ) ≤ (d w + t') / 2
-        linarith)
-      rw [h5, h6] at he
-      linarith
-    · have h5 : g (w, t) = (d w + t) / 2 := max_eq_right (by
-        change (t : ℝ) ≤ (d w + t) / 2
-        linarith)
-      have h6 : g (w, t') = t' := max_eq_left (by change (d w + t') / 2 ≤ (t' : ℝ); linarith)
-      rw [h5, h6] at he
-      linarith
-    · have h5 : g (w, t) = t := max_eq_left (by change (d w + t) / 2 ≤ (t : ℝ); linarith)
-      have h6 : g (w, t') = (d w + t') / 2 := max_eq_right (by
-        change (t' : ℝ) ≤ (d w + t') / 2
-        linarith)
-      rw [h5, h6] at he
-      linarith
-    · have h5 : g (w, t) = t := max_eq_left (by change (d w + t) / 2 ≤ (t : ℝ); linarith)
-      have h6 : g (w, t') = t' := max_eq_left (by change (d w + t') / 2 ≤ (t' : ℝ); linarith)
-      rw [h5, h6] at he
-      exact he
+  have hgmono : ∀ w (t t' : 𝕀), g (w, t) = g (w, t') → t = t' := fun w t t' he =>
+    exists_taper_sides_hgmono d w t t' he
   refine ⟨H, hH, fun y => ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · by_cases hy : y ∈ range b
     · obtain ⟨⟨w, t⟩, rfl⟩ := hy

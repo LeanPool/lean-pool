@@ -756,25 +756,21 @@ theorem isLineWithEnds_cylRadial (z : Circle) :
 /-- The unpinched handle split on `GluedSpace hb_inj`, where `S₁ = range (GluedSpace.inl hb_inj)`
 and `S₂ = range (GluedSpace.inr hb_inj)`. -/
 theorem isCappedSplit_handle_unpinched {S : Type w} [TopologicalSpace S] [T2Space S]
-    [ConnectedSpace S] (hS : IsClosedSurface S) {Λ₁ Λ₂ : Set S}
-    (hΛ₁_open : IsOpen Λ₁) (hΛ₂_open : IsOpen Λ₂)
-    (hΛ₁ : IsOpenDisc Λ₁) (hΛ₂ : IsOpenDisc Λ₂)
-    (hd : Disjoint (closure Λ₁) (closure Λ₂))
-    (hOArc₁ : IsOArc (subBd Λ₁)) (hOArc₂ : IsOArc (subBd Λ₂))
-    (hout₁ : ∀ x ∈ closure Λ₁ \ Λ₁, x ∈ closure (closure Λ₁)ᶜ)
-    (hout₂ : ∀ x ∈ closure Λ₂ \ Λ₂, x ∈ closure (closure Λ₂)ᶜ)
-    (g₁ : Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂))
-    (hb_inj : Function.Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂)) :
+    [ConnectedSpace S] (hS : IsClosedSurface S) {Λ₁ Λ₂ : Set S} (hΛ₁_open : IsOpen Λ₁) (hΛ₂_open :
+    IsOpen Λ₂) (hΛ₁ : IsOpenDisc Λ₁) (hΛ₂ : IsOpenDisc Λ₂) (hd : Disjoint (closure Λ₁) (closure
+    Λ₂)) (hOArc₁ : IsOArc (subBd Λ₁)) (hOArc₂ : IsOArc (subBd Λ₂)) (hout₁ : ∀ x ∈ closure Λ₁ \ Λ₁,
+    x ∈ closure (closure Λ₁)ᶜ) (hout₂ : ∀ x ∈ closure Λ₂ \ Λ₂, x ∈ closure (closure Λ₂)ᶜ) (g₁ :
+    Circle ≃ₜ ↥(subBd Λ₁)) (g₂ : Circle ≃ₜ ↥(subBd Λ₂)) (hb_inj : Function.Injective
+    (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂)) :
     let S' := GluedSpace hb_inj
     let S₁ : Set S' := range (GluedSpace.inl hb_inj)
     let S₂ : Set S' := range (GluedSpace.inr hb_inj)
-    ∃ (C_unp : Fin 2 → Set S') (ι_unp : ↥S₁ → S),
-      IsClosedSurface S' ∧ ConnectedSpace S' ∧ IsObtainedByAddingHandle S S' ∧
-      GM12.IsCappedSplit C_unp S₁ S₂ ι_unp ![Λ₁, Λ₂] ∧
-      C_unp 0 = GluedSpace.inr hb_inj '' range (cylEnd 1 (by norm_num)) ∧
-      C_unp 1 = GluedSpace.inr hb_inj '' range (cylEnd 2 (by norm_num)) ∧
-      S₁ ∩ S₂ = GluedSpace.inl hb_inj '' (Subtype.val ⁻¹' (subBd Λ₁ ∪ subBd Λ₂)) ∧
-      (∀ y : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S), ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = y.val) := by
+    ∃ (C_unp : Fin 2 → Set S') (ι_unp : ↥S₁ → S), IsClosedSurface S' ∧ ConnectedSpace S' ∧
+      IsObtainedByAddingHandle S S' ∧ GM12.IsCappedSplit C_unp S₁ S₂ ι_unp ![Λ₁, Λ₂] ∧ C_unp 0 =
+      GluedSpace.inr hb_inj '' range (cylEnd 1 (by norm_num)) ∧ C_unp 1 = GluedSpace.inr hb_inj ''
+      range (cylEnd 2 (by norm_num)) ∧ S₁ ∩ S₂ = GluedSpace.inl hb_inj '' (Subtype.val ⁻¹' (subBd
+      Λ₁ ∪ subBd Λ₂)) ∧ (∀ y : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S), ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y,
+      rfl⟩⟩ = y.val) := by
   have : CompactSpace S := hS.1
   have hX_closed : IsClosed (univ \ (Λ₁ ∪ Λ₂) : Set S) :=
     isClosed_univ.sdiff (hΛ₁_open.union hΛ₂_open)
@@ -796,8 +792,7 @@ theorem isCappedSplit_handle_unpinched {S : Type w} [TopologicalSpace S] [T2Spac
   let S₂ : Set S' := range (GluedSpace.inr hb_inj)
   have m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2 := by norm_num
   have m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2 := by norm_num
-  let C_unp : Fin 2 → Set S' :=
-    ![GluedSpace.inr hb_inj '' range (cylEnd 1 m1),
+  let C_unp : Fin 2 → Set S' := ![GluedSpace.inr hb_inj '' range (cylEnd 1 m1),
       GluedSpace.inr hb_inj '' range (cylEnd 2 m2)]
   have hinl_emb : IsClosedEmbedding (GluedSpace.inl hb_inj) :=
     (GluedSpace.continuous_inl hb_inj).isClosedEmbedding (GluedSpace.inl_injective hb_inj)
@@ -1131,8 +1126,8 @@ private theorem handle_map_continuous_on_lower_collar
         cMap₁ ((e₂.symm ⟨x.val, hsub x.property⟩).val.1 - 1, (e₂.symm ⟨x.val,
             hsub x.property⟩).val.2) := by
     ext ⟨_, ⟨q, hq, rfl⟩⟩
-    have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
-        show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
+    have hq_le : q.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₁_bd q.val.2).2, show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
     have hmem2 : GluedSpace.inr hb_inj q ∈ S₂ := ⟨q, rfl⟩
     have he₂_q : e₂.symm ⟨GluedSpace.inr hb_inj q, hmem2⟩ = q := by
       have hEq : (⟨GluedSpace.inr hb_inj q, hmem2⟩ : S₂) = e₂ q :=
@@ -1246,8 +1241,8 @@ private theorem handle_map_image_of_lower_collar
   ext y
   constructor
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
-    have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
-        show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
+    have hq_le : q.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₁_bd q.val.2).2, show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
     rw [hf_inr_one q hq_le]
     have hq₁ : q.val.1 ≤ 1 + δ₁ q.val.2 := hq
     exact ⟨(q.val.1 - 1, q.val.2), ⟨by linarith [q.property.1.1], by linarith⟩, rfl⟩
@@ -1332,8 +1327,8 @@ private theorem lower_collar_interior_maps_inside_disc
   let A_col₁ := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
   let C_col₁ := GluedSpace.inr hb_inj '' A_col₁
   intro q hq hq1
-  have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
-      show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
+  have hq_le : q.val.1 ≤ 3 / 2 := by
+    linarith [(hδ₁_bd q.val.2).2, show q.val.1 ≤ 1 + δ₁ q.val.2 from hq]
   have hmem_col : f_XII (GluedSpace.inr hb_inj q) ∈ closure Λ₁ \ D₁ := by
     rw [← hf_img_col₁]
     exact ⟨GluedSpace.inr hb_inj q, ⟨q, hq, rfl⟩, rfl⟩
@@ -1378,8 +1373,8 @@ private theorem upper_collar_interior_maps_inside_disc
   let A_col₂ := {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}
   let C_col₂ := GluedSpace.inr hb_inj '' A_col₂
   intro q hq hq2
-  have hq_not : ¬ q.val.1 ≤ 3 / 2 := by linarith [(hδ₂_bd q.val.2).2,
-      show 2 - δ₂ q.val.2 ≤ q.val.1 from hq]
+  have hq_not : ¬ q.val.1 ≤ 3 / 2 := by
+    linarith [(hδ₂_bd q.val.2).2, show 2 - δ₂ q.val.2 ≤ q.val.1 from hq]
   have hmem_col : f_XII (GluedSpace.inr hb_inj q) ∈ closure Λ₂ \ D₂ := by
     rw [← hf_img_col₂]
     exact ⟨GluedSpace.inr hb_inj q, ⟨q, hq, rfl⟩, rfl⟩
@@ -1740,8 +1735,8 @@ private theorem handle_map_image_of_lower_pinched_cuff
   ext y
   constructor
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
-    have hq_le : q.val.1 ≤ 3 / 2 := by linarith [(hδ₁_bd q.val.2).2,
-        show q.val.1 = 1 + δ₁ q.val.2 from hq]
+    have hq_le : q.val.1 ≤ 3 / 2 := by
+      linarith [(hδ₁_bd q.val.2).2, show q.val.1 = 1 + δ₁ q.val.2 from hq]
     rw [hf_inr_one q hq_le]
     exact ⟨(q.val.1 - 1, q.val.2), by dsimp; linarith [show q.val.1 = 1 + δ₁ q.val.2 from hq], rfl⟩
   · rintro ⟨p, hp_eq, rfl⟩

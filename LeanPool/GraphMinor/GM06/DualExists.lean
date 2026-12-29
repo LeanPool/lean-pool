@@ -472,28 +472,17 @@ private theorem first_hit_mem_discSphere {h : S → ℂ} (hh : Continuous h)
 `range stub \ {stub 0}` and a point `c ∈ discOpenBall h w δ \ bd S`, we can construct a truncated
 spoke arc `T` from `stub 0` to a point `y ∈ discSphere h w δ` inside `{stub 0} ∪ Ω` that meets
 `discBall h w δ` only at `y` and agrees with `stub` near `stub 0`. -/
-theorem exists_truncated_spoke_of_connected (hS : IsClosedDiscSpace S)
-    {h : S → ℂ} (hh : Continuous h) {w : S} {δ : ℝ}
-    {Ω : Set S} (hΩ_open : IsOpen Ω) (hΩ_bd : Disjoint Ω (bd S))
-    {stub : I → S} (hstub_arc : IsArcMap stub)
-    (hstub_0_not_Ω : stub 0 ∉ Ω)
-    (hstub_Ω : range stub \ {stub 0} ⊆ Ω)
-    (hstub_ball : Disjoint (range stub) (discBall h w δ))
-    {c : S} (hc_ball : c ∈ discOpenBall h w δ)
-    (hconn : c ∈ connectedComponentIn Ω (stub 1)) :
-    ∃ (T A_far : Set S) (y : S) (u₀ : I),
-      IsLineWithEnds T (stub 0) y ∧
-      y ∈ discSphere h w δ ∧
-      T \ {stub 0} ⊆ Ω ∧
-      T ∩ discBall h w δ = {y} ∧
-      (0 : I) < u₀ ∧
-      IsClosed A_far ∧
-      stub 0 ∉ A_far ∧
-      T = stub '' Icc 0 u₀ ∪ A_far := by
+theorem exists_truncated_spoke_of_connected (hS : IsClosedDiscSpace S) {h : S → ℂ} (hh :
+    Continuous h) {w : S} {δ : ℝ} {Ω : Set S} (hΩ_open : IsOpen Ω) (hΩ_bd : Disjoint Ω (bd S))
+    {stub : I → S} (hstub_arc : IsArcMap stub) (hstub_0_not_Ω : stub 0 ∉ Ω) (hstub_Ω : range stub
+    \ {stub 0} ⊆ Ω) (hstub_ball : Disjoint (range stub) (discBall h w δ)) {c : S} (hc_ball : c ∈
+    discOpenBall h w δ) (hconn : c ∈ connectedComponentIn Ω (stub 1)) : ∃ (T A_far : Set S) (y :
+    S) (u₀ : I), IsLineWithEnds T (stub 0) y ∧ y ∈ discSphere h w δ ∧ T \ {stub 0} ⊆ Ω ∧ T ∩
+    discBall h w δ = {y} ∧ (0 : I) < u₀ ∧ IsClosed A_far ∧ stub 0 ∉ A_far ∧ T = stub '' Icc 0 u₀ ∪
+    A_far := by
   have : T2Space S := t2Space_of_isClosedDiscSpace hS
   have : LocallyPathConnectedSpace S := locallyPathConnectedSpace_of_isClosedDiscSpace hS
-  have h1_ne_0 : stub 1 ≠ stub 0 := fun heq => by
-    exact zero_ne_one (hstub_arc.2 heq.symm)
+  have h1_ne_0 : stub 1 ≠ stub 0 := fun heq => by exact zero_ne_one (hstub_arc.2 heq.symm)
   have h1_Ω : stub 1 ∈ Ω := hstub_Ω ⟨⟨1, rfl⟩, h1_ne_0⟩
   have hcomp_open : IsOpen (connectedComponentIn Ω (stub 1)) := hΩ_open.connectedComponentIn
   have hcomp_pc : IsPathConnected (connectedComponentIn Ω (stub 1)) :=
@@ -905,12 +894,11 @@ theorem exists_dual_drawing_of_spokes [T2Space S] {G : Drawing S}
 
 /-! ### Section 6: Main Existence Theorem `exists_isDiscDualDrawing` and `(3.6)` -/
 
-private theorem exists_truncated_spokes (hS : IsClosedDiscSpace S) {G : Drawing S}
-    {h : S → ℂ} (hh : Continuous h) {w_of c_of : G.R → S} {δ : ℝ}
-    (hδ_sub : ∀ r : G.R, discBall h (w_of r) δ ⊆ r.val)
-    (hc_of : ∀ r : G.R, c_of r ∈ discOpenBall h (w_of r) δ \ bd S)
-    {m_of : G.E → S} (hm_mem_U : ∀ e : G.E, m_of e ∈ G.U)
-    (hm_not_bd : ∀ e : G.E, m_of e ∉ bd S) (hm_inj : Function.Injective m_of) :
+private theorem exists_truncated_spokes (hS : IsClosedDiscSpace S) {G : Drawing S} {h : S → ℂ} (hh
+    : Continuous h) {w_of c_of : G.R → S} {δ : ℝ} (hδ_sub : ∀ r : G.R, discBall h (w_of r) δ ⊆
+    r.val) (hc_of : ∀ r : G.R, c_of r ∈ discOpenBall h (w_of r) δ \ bd S) {m_of : G.E → S}
+    (hm_mem_U : ∀ e : G.E, m_of e ∈ G.U) (hm_not_bd : ∀ e : G.E, m_of e ∉ bd S) (hm_inj :
+    Function.Injective m_of) :
     let Half := G.E × Bool
     ∀ (stub : Half → I → S) (r_of : Half → G.R),
     let Stub : Half → Set S := fun a => range (stub a)
@@ -922,21 +910,12 @@ private theorem exists_truncated_spokes (hS : IsClosedDiscSpace S) {G : Drawing 
     (∀ a b, b ≠ a → Stub a ∩ Stub b = if a.1 = b.1 then {m_of a.1} else ∅) →
     (∀ a (t : I), (0 : I) < t → stub a t ∈ (r_of a).val \ bd S) →
     ∀ F : Finset Half,
-    ∃ (T A_far : Half → Set S) (y : Half → S) (u₀ : Half → I),
-      (∀ a ∉ F, T a = Stub a) ∧
-      (∀ a ∈ F,
-        IsLineWithEnds (T a) (m_of a.1) (y a) ∧
-        y a ∈ discSphere h (w_of (r_of a)) δ ∧
-        T a ∩ discBall h (w_of (r_of a)) δ = {y a} ∧
-        (0 : I) < u₀ a ∧
-        IsClosed (A_far a) ∧
-        m_of a.1 ∉ A_far a ∧
-        T a = stub a '' Icc 0 (u₀ a) ∪ A_far a) ∧
-      (∀ a : Half,
-        IsLine (T a) ∧
-        T a \ {m_of a.1} ⊆ (r_of a).val \ bd S ∧
-        T a ∩ G.U = {m_of a.1} ∧
-        T a ∩ bd S = ∅ ∧
+    ∃ (T A_far : Half → Set S) (y : Half → S) (u₀ : Half → I), (∀ a ∉ F, T a = Stub a) ∧ (∀ a ∈ F,
+        IsLineWithEnds (T a) (m_of a.1) (y a) ∧ y a ∈ discSphere h (w_of (r_of a)) δ ∧
+        T a ∩ discBall h (w_of (r_of a)) δ = {y a} ∧ (0 : I) < u₀ a ∧ IsClosed (A_far a) ∧
+        m_of a.1 ∉ A_far a ∧ T a = stub a '' Icc 0 (u₀ a) ∪ A_far a) ∧
+      (∀ a : Half, IsLine (T a) ∧ T a \ {m_of a.1} ⊆ (r_of a).val \ bd S ∧
+        T a ∩ G.U = {m_of a.1} ∧ T a ∩ bd S = ∅ ∧
         (∀ r : G.R, r ≠ r_of a → Disjoint (T a) (discBall h (w_of r) δ)) ∧
         (∀ r : G.R, Disjoint (T a) (discOpenBall h (w_of r) δ)) ∧
         (∀ b : Half, b ≠ a → T a ∩ T b = if a.1 = b.1 then {m_of a.1} else ∅)) := by
@@ -999,10 +978,8 @@ private theorem exists_truncated_spokes (hS : IsClosedDiscSpace S) {G : Drawing 
       exact one_ne_zero ((hstub_arc a₀).2 heq)
     have hconn_Ω : c_of r₀ ∈ connectedComponentIn Ω (stub a₀ 1) := by
       refine connectedComponentIn_sdiff_biUnion_arcs hS E₀ T (fun b => m_of b.1)
-        (fun b _ => (hT_all b).1)
-        (fun b _ => by rw [(hT_all b).2.2.1])
-        (fun b _ => by rw [(hT_all b).2.2.2.1]; exact empty_subset _)
-        (fun b _ c _ hne => by
+        (fun b _ => (hT_all b).1) (fun b _ => by rw [(hT_all b).2.2.1])
+        (fun b _ => by rw [(hT_all b).2.2.2.1]; exact empty_subset _) (fun b _ c _ hne => by
           rw [(hT_all b).2.2.2.2.2.2 c hne]
           split_ifs <;> simp)
         r₀.property h1_Ω hc₀_Ω
@@ -1093,13 +1070,8 @@ private theorem exists_truncated_spokes (hS : IsClosedDiscSpace S) {G : Drawing 
       · subst a
         have hT'_a₀ : T' a₀ = T_new := by simp [T']
         rw [hT'_a₀]
-        refine ⟨IsLineWithEnds.isLine hTn_line,
-          fun z hz => (hTn_Ω hz).1,
-          hTn_U,
-          hTn_bd,
-          fun r hr => hTn_D_other r hr,
-          fun r => hTn_openBall r,
-          fun b hba => ?_⟩
+        refine ⟨IsLineWithEnds.isLine hTn_line, fun z hz => (hTn_Ω hz).1, hTn_U, hTn_bd,
+          fun r hr => hTn_D_other r hr, fun r => hTn_openBall r, fun b hba => ?_⟩
         have hT'_b : T' b = T b := by simp [T', hba]
         rw [hT'_b]
         exact hTn_inter b hba
@@ -1301,27 +1273,23 @@ private theorem radial_spoke_properties {G : Drawing S} [T2Space S]
       · exact False.elim hinter
   exact ⟨hR_sub_D, hH_line, hH_U, hH_bd, hH_W, hH_opp, hH_opp_ne, hH_disj⟩
 
-private theorem dual_region_meets_primal_edge (hS : IsClosedDiscSpace S)
-    {G G_dual : Drawing S} (hGd_prop : G_dual.IsProper) (edgeEquiv : G.E ≃ G_dual.E)
-    {h : S → ℂ} {δ : ℝ} {W : Set S} (hW_fin : W.Finite)
-    {w_of : G.R → S} {m_of : G.E → S} (hm_mem_U : ∀ e : G.E, m_of e ∈ G.U)
-    (hm_not_W : ∀ e : G.E, m_of e ∉ W) (hm_inj : Function.Injective m_of)
-    (hedge_inter_e : ∀ e : G.E, (edgeEquiv e).val ∩ e.val = {m_of e})
-    {φ_e : G.E → ℂ → S} (hφc : ∀ e : G.E, ContinuousOn (φ_e e) (closedBall 0 1))
-    (hφi : ∀ e : G.E, InjOn (φ_e e) (closedBall 0 1))
-    (hφ0 : ∀ e : G.E, φ_e e 0 = m_of e)
-    (hφ_real_sub : ∀ e : G.E, φ_e e '' {z | z ∈ ball (0 : ℂ) 1 ∧ z.im = 0} ⊆ e.val) :
+private theorem dual_region_meets_primal_edge (hS : IsClosedDiscSpace S) {G G_dual : Drawing S}
+    (hGd_prop : G_dual.IsProper) (edgeEquiv : G.E ≃ G_dual.E) {h : S → ℂ} {δ : ℝ} {W : Set S}
+    (hW_fin : W.Finite) {w_of : G.R → S} {m_of : G.E → S} (hm_mem_U : ∀ e : G.E, m_of e ∈ G.U)
+    (hm_not_W : ∀ e : G.E, m_of e ∉ W) (hm_inj : Function.Injective m_of) (hedge_inter_e : ∀ e :
+    G.E, (edgeEquiv e).val ∩ e.val = {m_of e}) {φ_e : G.E → ℂ → S} (hφc : ∀ e : G.E, ContinuousOn
+    (φ_e e) (closedBall 0 1)) (hφi : ∀ e : G.E, InjOn (φ_e e) (closedBall 0 1)) (hφ0 : ∀ e : G.E,
+    φ_e e 0 = m_of e) (hφ_real_sub : ∀ e : G.E, φ_e e '' {z | z ∈ ball (0 : ℂ) 1 ∧ z.im = 0} ⊆
+    e.val) :
     let Half := G.E × Bool
     ∀ {r_of : Half → G.R} {T R_seg A_far : Half → Set S} {u₀ : Half → I} {y : Half → S},
     let D_union : Set S := ⋃ r : G.R, discBall h (w_of r) δ
     let H : G.E → Bool → Set S := fun e sgn => T (e, sgn) ∪ R_seg (e, sgn)
     let stub : Half → I → S := fun a t => φ_e a.1 (zStub a.2 t)
     IsClosed D_union → Disjoint D_union G.U →
-    (∀ (a : Half), IsLineWithEnds (T a) (m_of a.1) (y a) ∧
-      y a ∈ discSphere h (w_of (r_of a)) δ ∧
-      T a ∩ discBall h (w_of (r_of a)) δ = {y a} ∧
-      (0 : I) < u₀ a ∧ IsClosed (A_far a) ∧ m_of a.1 ∉ A_far a ∧
-      T a = stub a '' Icc 0 (u₀ a) ∪ A_far a) →
+    (∀ (a : Half), IsLineWithEnds (T a) (m_of a.1) (y a) ∧ y a ∈ discSphere h (w_of (r_of a)) δ ∧
+      T a ∩ discBall h (w_of (r_of a)) δ = {y a} ∧ (0 : I) < u₀ a ∧ IsClosed (A_far a) ∧ m_of a.1
+      ∉ A_far a ∧ T a = stub a '' Icc 0 (u₀ a) ∪ A_far a) →
     (∀ a : Half, R_seg a ⊆ discBall h (w_of (r_of a)) δ) →
     (∀ e sgn, IsLineWithEnds (H e sgn) (m_of e) (w_of (r_of (e, sgn)))) →
     (∀ e : G.E, (H e true ∪ H e false) ∩ G.U = {m_of e}) →
@@ -1341,8 +1309,7 @@ private theorem dual_region_meets_primal_edge (hS : IsClosedDiscSpace S)
     have : m_of e ∈ (edgeEquiv e).val ∩ e.val := by rw [hedge_inter_e e]; rfl
     exact this.1
   have hm_cl : m_of e ∈ closure r' := he'_sub hm_in_e'
-  let B_bad : Set S :=
-    A_far (e, true) ∪ A_far (e, false) ∪ D_union ∪ W ∪
+  let B_bad : Set S := A_far (e, true) ∪ A_far (e, false) ∪ D_union ∪ W ∪
       ⋃ e' ∈ Finset.univ.erase e, (H e' true ∪ H e' false)
   have hB_bad_cl : IsClosed B_bad := by
     refine (((( (hT_props (e, true)).2.2.2.2.1.union (hT_props (e, false)).2.2.2.2.1 ).union
@@ -1425,9 +1392,8 @@ private theorem dual_region_meets_primal_edge (hS : IsClosedDiscSpace S)
         rw [(hT_props (e, true)).2.2.2.2.2.2]
         left
         have ht_le_u : 2 * w.im ≤ (u₀ (e, true) : ℝ) := by
-          have h1 : w.im < (u₀ (e, true) : ℝ) / 2 :=
-            lt_of_lt_of_le (by rwa [abs_of_nonneg him_nonneg] at him_abs)
-              (le_trans hε_le_ρ (min_le_left _ _))
+          have h1 : w.im < (u₀ (e, true) : ℝ) / 2 := lt_of_lt_of_le (by rwa [abs_of_nonneg
+            him_nonneg] at him_abs) (le_trans hε_le_ρ (min_le_left _ _))
           linarith
         let t : I := ⟨2 * w.im, by linarith, le_trans ht_le_u (u₀ (e, true)).property.2⟩
         refine ⟨t, ⟨unitInterval.nonneg t, ht_le_u⟩, ?_⟩
@@ -1441,9 +1407,8 @@ private theorem dual_region_meets_primal_edge (hS : IsClosedDiscSpace S)
         rw [(hT_props (e, false)).2.2.2.2.2.2]
         left
         have ht_le_u : -2 * w.im ≤ (u₀ (e, false) : ℝ) := by
-          have h1 : -w.im < (u₀ (e, false) : ℝ) / 2 :=
-            lt_of_lt_of_le (by rwa [abs_of_neg him_neg] at him_abs)
-              (le_trans hε_le_ρ (min_le_right _ _))
+          have h1 : -w.im < (u₀ (e, false) : ℝ) / 2 := lt_of_lt_of_le (by rwa [abs_of_neg him_neg]
+            at him_abs) (le_trans hε_le_ρ (min_le_right _ _))
           linarith
         let t : I := ⟨-2 * w.im, by linarith, le_trans ht_le_u (u₀ (e, false)).property.2⟩
         refine ⟨t, ⟨unitInterval.nonneg t, ht_le_u⟩, ?_⟩
@@ -1454,9 +1419,8 @@ private theorem dual_region_meets_primal_edge (hS : IsClosedDiscSpace S)
         · simp [zStub_im, t]
   have hO_ball_open : IsOpen (φ_e e '' ball (0 : ℂ) ε_e) :=
     isOpen_image_ball_of_disc hS (hφc e) (hφi e) hε_le_one
-  obtain ⟨x, ⟨z, hz_ball, rfl⟩, hxr'⟩ :=
-    _root_.mem_closure_iff.mp hm_cl (φ_e e '' ball (0 : ℂ) ε_e) hO_ball_open
-      ⟨0, mem_ball_self hε_pos, hφ0 e⟩
+  obtain ⟨x, ⟨z, hz_ball, rfl⟩, hxr'⟩ := _root_.mem_closure_iff.mp hm_cl (φ_e e '' ball (0 : ℂ)
+    ε_e) hO_ball_open ⟨0, mem_ball_self hε_pos, hφ0 e⟩
   have hx_not_GdU : φ_e e z ∉ G_dual.U := region_subset hr' hxr'
   have hz_re_ne : z.re ≠ 0 := fun h => hx_not_GdU ((hGdU_iff_re_zero z hz_ball).mpr h)
   let q_real : ℝ := if 0 < z.re then ε_e / 2 else -ε_e / 2

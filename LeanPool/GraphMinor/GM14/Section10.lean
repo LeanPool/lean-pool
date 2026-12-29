@@ -1731,30 +1731,22 @@ private theorem extended_cell_homeomorphism_preserves_boundary
 omit [T2Space S] in
 /-- Applying `(8.1)` (`theorem_8_1_proof`) on `↥Δ` and transporting the resulting arrangement into
 `Δ ⊆ S` so that it matches `α_pt` on `localSociety.Ω.bar`. -/
-private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Type w}
-    (hS : IsClosedSurface S)
-    {Δ : Set S} (hΔ : IsClosedDisc Δ)
-    (localSociety : Society α β)
-    (hno_crooked2 : ∀ P_set : Set (Graph α β), localSociety.IsCrookedTransaction P_set
-      → P_set.ncard ≠ 2)
-    (α_pt : α → S) (hinj_bar : InjOn α_pt localSociety.Ω.bar)
-    (hNat_bar : IsNaturalOrderFrom α_pt localSociety.Ω (subBd Δ)) :
-    ∃ (S_seg_0 : Set (Society α β))
-      (α_disc_0 : Society α β → Set S) (α_pt_0 : α → S),
-      IsThreeSegregation localSociety.G S_seg_0 ∧
-      localSociety.Ω.bar ⊆ segregationVertices S_seg_0 ∧
-      IsSurfaceArrangement S_seg_0 α_disc_0 α_pt_0 ∧
-      (∀ B ∈ S_seg_0, α_disc_0 B ⊆ Δ) ∧
-      (∀ v ∈ localSociety.Ω.bar, α_pt_0 v = α_pt v) ∧
-      (∀ v ∈ segregationVertices S_seg_0, α_pt_0 v ∈ Δ) ∧
-      (∀ v ∈ segregationVertices S_seg_0, v ∉ localSociety.Ω.bar → α_pt_0 v ∈ Δ \ subBd Δ) ∧
-      (∀ B ∈ S_seg_0, α_disc_0 B ∩ subBd Δ ⊆ α_pt_0 '' (B.Ω.bar ∩ localSociety.Ω.bar)) := by
+private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Type w} (hS :
+    IsClosedSurface S) {Δ : Set S} (hΔ : IsClosedDisc Δ) (localSociety : Society α β)
+    (hno_crooked2 : ∀ P_set : Set (Graph α β), localSociety.IsCrookedTransaction P_set →
+    P_set.ncard ≠ 2) (α_pt : α → S) (hinj_bar : InjOn α_pt localSociety.Ω.bar) (hNat_bar :
+    IsNaturalOrderFrom α_pt localSociety.Ω (subBd Δ)) : ∃ (S_seg_0 : Set (Society α β)) (α_disc_0
+    : Society α β → Set S) (α_pt_0 : α → S), IsThreeSegregation localSociety.G S_seg_0 ∧
+    localSociety.Ω.bar ⊆ segregationVertices S_seg_0 ∧ IsSurfaceArrangement S_seg_0 α_disc_0
+    α_pt_0 ∧ (∀ B ∈ S_seg_0, α_disc_0 B ⊆ Δ) ∧ (∀ v ∈ localSociety.Ω.bar, α_pt_0 v = α_pt v) ∧ (∀
+    v ∈ segregationVertices S_seg_0, α_pt_0 v ∈ Δ) ∧ (∀ v ∈ segregationVertices S_seg_0, v ∉
+    localSociety.Ω.bar → α_pt_0 v ∈ Δ \ subBd Δ) ∧ (∀ B ∈ S_seg_0, α_disc_0 B ∩ subBd Δ ⊆ α_pt_0
+    '' (B.Ω.bar ∩ localSociety.Ω.bar)) := by
   classical
   have : T2Space S := hS.2.1
   have ⟨φ_Δ⟩ := hΔ
   have : CompactSpace ↥Δ := isCompact_iff_compactSpace.mp hΔ.isCompact
-  have hUniv_D : IsClosedDisc (univ : Set ↥Δ) :=
-    ⟨φ_Δ.trans (Homeomorph.Set.univ ↥Δ).symm⟩
+  have hUniv_D : IsClosedDisc (univ : Set ↥Δ) := ⟨φ_Δ.trans (Homeomorph.Set.univ ↥Δ).symm⟩
   have hSurf_D : IsSurface ↥Δ :=
     ⟨inferInstance, inferInstance, fun y => isManifoldPoint_of_disc hUniv_D Filter.univ_mem⟩
   obtain ⟨S_seg_0, α_disc_D, α_pt_D, h3seg_0, hbar_0, harr_D, hpull_D⟩ :=
@@ -1807,8 +1799,7 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
     · intro hfx
       have hfx' : f x ∈ discBd Δ := hbd_S ▸ hfx
       let x₀ : discBd Δ := e_bd.symm ⟨f x, hfx'⟩
-      have hx₀_eq : f x₀.val = f x := by
-        rw [hf_bd x₀, e_bd.apply_symm_apply]
+      have hx₀_eq : f x₀.val = f x := by rw [hf_bd x₀, e_bd.apply_symm_apply]
       have hx_eq : x₀.val = x := hf_left.injOn (Surface.discBd_subset Δ x₀.property) hx hx₀_eq
       rw [← hx_eq, hbd_S]
       exact x₀.property
@@ -1833,8 +1824,7 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
         exact hxy
     exact ⟨⟨hg_B_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g_B hg_B_bij)⟩,
       by rintro _ ⟨x, _, rfl⟩; exact x.property⟩
-  have hdisc₁_subBd_eq : ∀ B ∈ S_seg_0,
-      subBd (disc₁ B) = Subtype.val '' subBd (α_disc_D B) := by
+  have hdisc₁_subBd_eq : ∀ B ∈ S_seg_0, subBd (disc₁ B) = Subtype.val '' subBd (α_disc_D B) := by
     exact embedded_cell_boundary_is_image (S := S) (α := α) (β := β) hS (Δ := Δ) S_seg_0 α_disc_D
       α_pt_D harr_D hdisc₁_closed
   have hdisc₁_bd : ∀ B ∈ S_seg_0, ∃ φ : Circle ≃ₜ subBd (disc₁ B),
@@ -1868,8 +1858,7 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
       IsClosedDisc (α_disc_0 B) ∧ subBd (α_disc_0 B) = f '' subBd (disc₁ B) := by
     exact extended_cell_homeomorphism_preserves_boundary (S := S) (α := α) (β := β) hS (Δ := Δ)
       S_seg_0 f f' hf_maps hf_cont hf'_cont hf_left disc₁ hdisc₁_closed
-  refine ⟨S_seg_0, α_disc_0, α_pt_0, h3seg_0, hbar_0, ⟨?_, ?_, ?_, ?_, ?_⟩,
-    ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨S_seg_0, α_disc_0, α_pt_0, h3seg_0, hbar_0, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
   · -- `isClosedDisc`
     intro B hB
     obtain ⟨hdisc_B, hbd_B⟩ := hB_img B hB

@@ -46,10 +46,9 @@ variable [T2Space S] [ConnectedSpace S] {Γ : Painting S} {Γ' : Drawing S}
 /-- **Every region of a radial drawing of a 2-cell painting contains a unique cell.** Graph Minors
 XI,
 Section 3 (page 75). -/
-theorem regionFacts_of_painting (hrad : PreRad (PaintingOrDrawing.painting Γ) Γ')
-    (hmax : RadMax (PaintingOrDrawing.painting Γ) Γ') (hS : IsClosedSurface S) (hE :
-      (PaintingOrDrawing.painting Γ).E.Nonempty) :
-    RegionFacts (PaintingOrDrawing.painting Γ) Γ' := by
+theorem regionFacts_of_painting (hrad : PreRad (PaintingOrDrawing.painting Γ) Γ') (hmax : RadMax
+    (PaintingOrDrawing.painting Γ) Γ') (hS : IsClosedSurface S) (hE : (PaintingOrDrawing.painting
+    Γ).E.Nonempty) : RegionFacts (PaintingOrDrawing.painting Γ) Γ' := by
   classical
   by_cases hfree : ∃ e ∈ Γ.E, closure e ∩ Γ.V = ∅
   · obtain ⟨e, he, hf⟩ := hfree
@@ -69,8 +68,7 @@ theorem regionFacts_of_painting (hrad : PreRad (PaintingOrDrawing.painting Γ) �
   obtain ⟨D, hDU, hDV⟩ := exists_boundary_drawing hS hU Γ.finite_V Subset.rfl fun e he => by
     obtain ⟨x, hx, hxV⟩ := hv e he
     exact ⟨x, hxV, hbd e he ⟨hxV, hx⟩⟩
-  have hDR : D.R = Γ.R ∪ cellInt '' Γ.E :=
-    boundary_R hS hrad.1.2 Subset.rfl Γ.V_subset_U hbd hDU
+  have hDR : D.R = Γ.R ∪ cellInt '' Γ.E := boundary_R hS hrad.1.2 Subset.rfl Γ.V_subset_U hbd hDU
   have hGrad := radial_of_stars hrad hst hS hG hDU hDV hv hmax hDR
   -- Each point of `D` that is not a vertex lies in an edge of `D`.
   have hedge : ∀ x ∈ D.U, x ∉ D.V → ∃ a ∈ D.E, x ∈ a := fun x hx hn =>
@@ -245,8 +243,7 @@ theorem regionFacts_of_painting (hrad : PreRad (PaintingOrDrawing.painting Γ) �
     have hfin := finite_R hS G
     have hcl := closure_mono (hfill s hs e he hes) hvs
     change v ∈ closure (e ∪ ⋃ p ∈ {p ∈ G.R | p ⊆ s ∧ ∃ a ∈ D.E, a ⊆ p ∧ a ⊆ e}, p) at hcl
-    have hpfin : {p ∈ G.R | p ⊆ s ∧ ∃ a ∈ D.E, a ⊆ p ∧ a ⊆ e}.Finite :=
-      hfin.subset fun _ h => h.1
+    have hpfin : {p ∈ G.R | p ⊆ s ∧ ∃ a ∈ D.E, a ⊆ p ∧ a ⊆ e}.Finite := hfin.subset fun _ h => h.1
     rw [closure_union, hpfin.closure_biUnion _] at hcl
     rcases hcl with h | h
     · exact h

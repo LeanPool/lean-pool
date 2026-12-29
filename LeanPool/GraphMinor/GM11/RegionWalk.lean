@@ -304,6 +304,33 @@ theorem exists_steps (hd : SplitData D D₂ A B m x y)
   exact ⟨F, fun j => ⟨(hF j).1, (hF j).2.1, (hF j).2.2⟩⟩
 
 omit [T2Space S] [ConnectedSpace S] in
+private theorem exists_collar_walk_htri (p : ℕ) (hn : 0 < n) (hcp : 0 < (↑p : ℝ))
+    (hnr : (↑n : ℝ) = 2 * (↑p : ℝ)) :
+    ∀ (j : ℕ) (t : ℝ), (j : ℝ) / p < t → t < ((j + 1 : ℕ) : ℝ) / p → (∃ u ∈ Ioo (0 : I) 1, t = (2 *
+      j + u.val) / n) ∨ t = (2 * j + 1) / n ∨ ∃ u ∈ Ioo (0 : I) 1, t = (2 * j + 1 + u.val) / n := by
+  intro j t h₁ h₂
+  rw [div_lt_iff₀ hcp] at h₁
+  rw [lt_div_iff₀ hcp] at h₂
+  push_cast at h₂
+  have hval : t * n = 2 * (t * p) := by rw [hnr]; ring
+  have hdiv : ∀ {c : ℝ}, t * n = c → t = c / n := fun h => by
+    rw [← h]
+    field_simp
+  rcases lt_trichotomy (t * n) (2 * j + 1) with h₃ | h₃ | h₃
+  · refine Or.inl ⟨⟨t * n - 2 * j, by linarith, by linarith⟩, ⟨?_, ?_⟩, hdiv (by simp)⟩
+    · change (0 : ℝ) < t * n - 2 * j
+      linarith
+    · change t * n - 2 * j < 1
+      linarith
+  · exact Or.inr (Or.inl (hdiv h₃))
+  · refine Or.inr (Or.inr ⟨⟨t * n - (2 * j + 1), by linarith, by linarith⟩, ⟨?_, ?_⟩,
+      hdiv (by simp)⟩)
+    · change (0 : ℝ) < t * n - (2 * j + 1)
+      linarith
+    · change t * n - (2 * j + 1) < 1
+      linarith
+
+omit [T2Space S] [ConnectedSpace S] in
 /-- **The walk around a region**, from the steps of `exists_steps`. -/
 theorem exists_collar_walk (hd : SplitData D D₂ A B m x y)
     (hc : IsHubCollar D₂ Γ' H r n v a s P ε h) (hc₀ : v 0 ∈ D.V) {p : ℕ} (hnp : n = 2 * p)
@@ -374,28 +401,7 @@ theorem exists_collar_walk (hd : SplitData D D₂ A B m x y)
   -- The three parts of the open interval of a step.
   have htri : ∀ (j : ℕ) (t : ℝ), (j : ℝ) / p < t → t < ((j + 1 : ℕ) : ℝ) / p →
       (∃ u ∈ Ioo (0 : I) 1, t = (2 * j + u.val) / n) ∨ t = (2 * j + 1) / n ∨
-        ∃ u ∈ Ioo (0 : I) 1, t = (2 * j + 1 + u.val) / n := by
-    intro j t h₁ h₂
-    rw [div_lt_iff₀ hcp] at h₁
-    rw [lt_div_iff₀ hcp] at h₂
-    push_cast at h₂
-    have hval : t * n = 2 * (t * p) := by rw [hnr]; ring
-    have hdiv : ∀ {c : ℝ}, t * n = c → t = c / n := fun h => by
-      rw [← h]
-      field_simp
-    rcases lt_trichotomy (t * n) (2 * j + 1) with h₃ | h₃ | h₃
-    · refine Or.inl ⟨⟨t * n - 2 * j, by linarith, by linarith⟩, ⟨?_, ?_⟩, hdiv (by simp)⟩
-      · change (0 : ℝ) < t * n - 2 * j
-        linarith
-      · change t * n - 2 * j < 1
-        linarith
-    · exact Or.inr (Or.inl (hdiv h₃))
-    · refine Or.inr (Or.inr ⟨⟨t * n - (2 * j + 1), by linarith, by linarith⟩, ⟨?_, ?_⟩,
-        hdiv (by simp)⟩)
-      · change (0 : ℝ) < t * n - (2 * j + 1)
-        linarith
-      · change t * n - (2 * j + 1) < 1
-        linarith
+        ∃ u ∈ Ioo (0 : I) 1, t = (2 * j + 1 + u.val) / n := exists_collar_walk_htri p hn hcp hnr
   have hrange₁ : ∀ j : ℕ, (j : ℝ) / p < (2 * j + 1) / n ∧ ((2 * j + 1 : ℝ) / n <
     ((j + 1 : ℕ) : ℝ) / p) := by
     intro j

@@ -3660,40 +3660,28 @@ private theorem glue_drawings_along_zone
 H''' G`
 in the proof of `(5.2)` (pages 131–132), together with its agreement properties outside `Z₂` (with
 `H, η`) and outside `Z₁` (with `H'', η''`). -/
-theorem exists_rearranged_H'''_η'''
-    {S : Type w} [TopologicalSpace S] [T2Space S]
-    {G : Graph α β} {H H' H'' : Drawing S}
-    {η : SpanEmbedding H G} {η' : SpanEmbedding H' G} {η'' : SpanEmbedding H'' G}
-    {θ_star θ lam lam₁ lam₂ μ : ℕ}
+theorem exists_rearranged_H'''_η''' {S : Type w} [TopologicalSpace S] [T2Space S] {G : Graph α β}
+    {H H' H'' : Drawing S} {η : SpanEmbedding H G} {η' : SpanEmbedding H' G}
+    {η'' : SpanEmbedding H'' G} {θ_star θ lam lam₁ lam₂ μ : ℕ}
     {T_star : Set (Hypergraph α β × Hypergraph α β)}
-    {T T' T'' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {d d' d'' : Set S → Set S → ℕ} {z₁ z₂ : Set S}
-    (hFlat : IsFlatSpan G H η θ_star θ lam μ T_star T)
-    (hθ_lt : 4 * lam + 2 < θ)
-    (hlam₁ : 4 ≤ lam₁) (hlam₂ : 4 ≤ lam₂)
-    (hlam : 6 * lam₁ + 5 * lam₂ + 3 * μ + 4 ≤ lam)
-    (hRearr₁ : IsRearrangedWithin G H H' η η' θ_star θ lam₁ T_star T T' d d' z₁)
-    (hRearr₂ : IsRearrangedWithin G H' H'' η' η'' θ_star (θ - (4 * lam₁ + 2)) lam₂ T_star T' T'' d'
-      d'' z₂)
+    {T T' T'' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))} {d d' d'' : Set S → Set S → ℕ}
+    {z₁ z₂ : Set S} (hFlat : IsFlatSpan G H η θ_star θ lam μ T_star T) (hθ_lt : 4 * lam + 2 < θ)
+    (hlam₁ : 4 ≤ lam₁) (hlam₂ : 4 ≤ lam₂) (hlam : 6 * lam₁ + 5 * lam₂ + 3 * μ + 4 ≤ lam) (hRearr₁
+    : IsRearrangedWithin G H H' η η' θ_star θ lam₁ T_star T T' d d' z₁) (hRearr₂ :
+    IsRearrangedWithin G H' H'' η' η'' θ_star (θ - (4 * lam₁ + 2)) lam₂ T_star T' T'' d' d'' z₂)
     (hStep : IsMuSteppedSpan G H'' η'' d'' μ) :
     let Z₁ := atomZone H d z₁ lam₁
     let Z₂ := atomZone H' d' z₂ lam₂
-    ∃ (H''' : Drawing S) (η''' : SpanEmbedding H''' G),
-      (∀ v, v ∈ H'''.V ↔ (v ∈ H.V ∧ v ∉ Z₂) ∨ (v ∈ H''.V ∧ v ∈ Z₂)) ∧
-      (∀ e, e ∈ H'''.E ↔ (e ∈ H.E ∧ ¬ e ⊆ Z₂) ∨ (e ∈ H''.E ∧ e ⊆ Z₂)) ∧
-      (∀ v, v ∉ Z₂ → (v ∈ H'''.V ↔ v ∈ H.V) ∧ η'''.vMap v = η.vMap v) ∧
-      (∀ e, ¬ e ⊆ Z₂ → (e ∈ H'''.E ↔ e ∈ H.E) ∧ η'''.eMap e = η.eMap e) ∧
-      (∀ x, x ∉ Z₂ → (x ∈ H'''.U ↔ x ∈ H.U)) ∧
-      (∀ v, v ∉ Z₁ → (v ∈ H'''.V ↔ v ∈ H''.V) ∧ (v ∈ H'''.V → η'''.vMap v = η''.vMap v)) ∧
-      (∀ e, ¬ e ⊆ Z₁ → (e ∈ H'''.E ↔ e ∈ H''.E) ∧ (e ∈ H'''.E → η'''.eMap e = η''.eMap e)) ∧
-      (∀ x, x ∉ Z₁ → (x ∈ H'''.U ↔ x ∈ H''.U)) ∧
-      (∀ a ∈ H.A, Disjoint a Z₂ → a ∈ H'''.A) ∧
-      (∀ a ∈ H.A, a ∉ H'''.A → a ⊆ Z₂) ∧
-      (∀ a ∈ H'''.A, a ∉ H.A → a ⊆ Z₂) ∧
-      (∀ a ∈ H'''.A, a ∉ H''.A → a ⊆ Z₁) := by
+    ∃ (H''' : Drawing S) (η''' : SpanEmbedding H''' G), (∀ v, v ∈ H'''.V ↔ (v ∈ H.V ∧ v ∉ Z₂) ∨ (v
+      ∈ H''.V ∧ v ∈ Z₂)) ∧ (∀ e, e ∈ H'''.E ↔ (e ∈ H.E ∧ ¬ e ⊆ Z₂) ∨ (e ∈ H''.E ∧ e ⊆ Z₂)) ∧ (∀ v,
+      v ∉ Z₂ → (v ∈ H'''.V ↔ v ∈ H.V) ∧ η'''.vMap v = η.vMap v) ∧ (∀ e, ¬ e ⊆ Z₂ → (e ∈ H'''.E ↔ e
+      ∈ H.E) ∧ η'''.eMap e = η.eMap e) ∧ (∀ x, x ∉ Z₂ → (x ∈ H'''.U ↔ x ∈ H.U)) ∧ (∀ v, v ∉ Z₁ →
+      (v ∈ H'''.V ↔ v ∈ H''.V) ∧ (v ∈ H'''.V → η'''.vMap v = η''.vMap v)) ∧ (∀ e, ¬ e ⊆ Z₁ → (e ∈
+      H'''.E ↔ e ∈ H''.E) ∧ (e ∈ H'''.E → η'''.eMap e = η''.eMap e)) ∧ (∀ x, x ∉ Z₁ → (x ∈ H'''.U
+      ↔ x ∈ H''.U)) ∧ (∀ a ∈ H.A, Disjoint a Z₂ → a ∈ H'''.A) ∧ (∀ a ∈ H.A, a ∉ H'''.A → a ⊆ Z₂) ∧
+      (∀ a ∈ H'''.A, a ∉ H.A → a ⊆ Z₂) ∧ (∀ a ∈ H'''.A, a ∉ H''.A → a ⊆ Z₁) := by
   intro Z₁ Z₂
-  have hS : IsClosedSurface S :=
-    ⟨hFlat.isSpan.isSurface.1, hFlat.isSpan.isSurface.2.1, fun x =>
+  have hS : IsClosedSurface S := ⟨hFlat.isSpan.isSurface.1, hFlat.isSpan.isSurface.2.1, fun x =>
       by_contra fun hx => Set.eq_empty_iff_forall_notMem.mp hFlat.isSpan.bd_empty x hx⟩
   have hConn : ConnectedSpace S := hFlat.isSpan.isConnected
   have hMetric : HasTangleMetric H θ T d := hRearr₁.isCompression.hasMetric
@@ -3702,8 +3690,7 @@ theorem exists_rearranged_H'''_η'''
   obtain ⟨z₃, hz₃, hτ_z₃⟩ := exists_atom_of_point H τ
   obtain ⟨_, _, _, hClaim6, hClosureDist, hDisj_cl, _⟩ :=
     lemma_5_2_claims_3_to_6 hFlat hθ_lt hlam₁ hlam₂ hlam hRearr₁ hRearr₂ hStep hτ_z₂ hz₃ hτ_z₃
-  have hDisj_Z : Disjoint Z₁ Z₂ :=
-    hDisj_cl.mono subset_closure subset_closure
+  have hDisj_Z : Disjoint Z₁ Z₂ := hDisj_cl.mono subset_closure subset_closure
   -- Any edge `e ∈ H.E` with `¬ e ⊆ Z₂` has `Disjoint e Z₂`, and if `¬ Disjoint (closure e) Z₂`
   -- then `Disjoint (closure e) Z₁`
   have hH_edge_disj_Z₂ : ∀ e ∈ H.E, ¬ e ⊆ Z₂ → Disjoint e Z₂ := by
@@ -3744,18 +3731,14 @@ theorem exists_rearranged_H'''_η'''
   obtain ⟨H''', hH'''_V, hH'''_E⟩ :=
     glue_drawings_along_zone H H'' Z₂ hH_edge_disj_Z₂ V''' rfl hA₁_ends hM₂_ends
   -- Define `vMap'''` and `eMap'''` as opaque witnesses
-  obtain ⟨vMap''', hvMap'''_Z₂, hvMap'''_notZ₂⟩ :
-      ∃ vMap''' : S → α,
-        (∀ v, v ∈ Z₂ → vMap''' v = η''.vMap v) ∧
-        (∀ v, v ∉ Z₂ → vMap''' v = η.vMap v) := by
+  obtain ⟨vMap''', hvMap'''_Z₂, hvMap'''_notZ₂⟩ : ∃ vMap''' : S → α,
+        (∀ v, v ∈ Z₂ → vMap''' v = η''.vMap v) ∧ (∀ v, v ∉ Z₂ → vMap''' v = η.vMap v) := by
     classical
     exact ⟨fun v => if v ∈ Z₂ then η''.vMap v else η.vMap v,
       fun _ hv => ite_eq_left_iff.mpr fun h => (h hv).elim,
       fun _ hv => ite_eq_right_iff.mpr fun h => (hv h).elim⟩
-  obtain ⟨eMap''', heMap'''_Z₂, heMap'''_notZ₂⟩ :
-      ∃ eMap''' : Set S → β,
-        (∀ e, e ⊆ Z₂ → eMap''' e = η''.eMap e) ∧
-        (∀ e, ¬ e ⊆ Z₂ → eMap''' e = η.eMap e) := by
+  obtain ⟨eMap''', heMap'''_Z₂, heMap'''_notZ₂⟩ : ∃ eMap''' : Set S → β,
+        (∀ e, e ⊆ Z₂ → eMap''' e = η''.eMap e) ∧ (∀ e, ¬ e ⊆ Z₂ → eMap''' e = η.eMap e) := by
     classical
     exact ⟨fun e => if e ⊆ Z₂ then η''.eMap e else η.eMap e,
       fun _ he => ite_eq_left_iff.mpr fun h => (h he).elim,
@@ -3785,8 +3768,7 @@ theorem exists_rearranged_H'''_η'''
       hvMap'''_notZ₂ hV_notZ₁
   -- Every `e ∈ H'''.E` either has `e ∈ H.E ∧ ¬ e ⊆ Z₂ ∧ Disjoint (closure e) Z₂` or `e ∈ H''.E ∧
   -- Disjoint (closure e) Z₁`
-  have hE'''_cases : ∀ e ∈ H'''.E,
-      (e ∈ H.E ∧ ¬ e ⊆ Z₂ ∧ Disjoint (closure e) Z₂) ∨
+  have hE'''_cases : ∀ e ∈ H'''.E, (e ∈ H.E ∧ ¬ e ⊆ Z₂ ∧ Disjoint (closure e) Z₂) ∨
       (e ∈ H''.E ∧ Disjoint (closure e) Z₁ ∧ eMap''' e = η''.eMap e) := by
     exact combined_drawing_edge_cases Z₁ Z₂ hDisj_cl hH_edge_cl_disj_Z₁ H''' hH'''_E eMap'''
       heMap'''_Z₂ hE_notZ₁
@@ -3882,12 +3864,8 @@ theorem exists_rearranged_H'''_η'''
       fun h => (hH'''_V v).mpr (Or.inl ⟨h, hvnot⟩)⟩, hvMap'''_notZ₂ v hvnot⟩,
     fun e henot => ⟨⟨fun h => ((hH'''_E e).mp h).resolve_right (fun h2 => henot h2.2) |>.1,
       fun h => (hH'''_E e).mpr (Or.inl ⟨h, henot⟩)⟩, heMap'''_notZ₂ e henot⟩,
-    hU'''_iff_notZ₂,
-    hV_notZ₁, hE_notZ₁, hU'''_iff_notZ₁,
-    hH_atom_disj_Z₂,
-    hH_atom_compl,
-    atom_subset_of_compl_subset hH_atom_compl,
-    atom_subset_of_compl_subset hH''_atom_compl⟩
+    hU'''_iff_notZ₂, hV_notZ₁, hE_notZ₁, hU'''_iff_notZ₁, hH_atom_disj_Z₂, hH_atom_compl,
+    atom_subset_of_compl_subset hH_atom_compl, atom_subset_of_compl_subset hH''_atom_compl⟩
 
 /-- If `Δ` is a dial for `F, Γ₁` and `Γ₁, Γ₂` have the same vertices, edges, and `U` inside `Δ`,
 then `Δ` is a dial for `F, Γ₂`. -/
@@ -3980,40 +3958,17 @@ theorem nonempty_inter_frontier_of_isPreconnected {S : Type w} [TopologicalSpace
       hcov ⟨x₁, hx₁.1, hx₁_int⟩ ⟨x₂, hx₂.1, hx₂.2⟩
   exact hz_compl (subset_closure (interior_subset hz_int))
 
-private theorem combined_rearrangement_is_rigid
-    {α : Type u}
-    {β : Type v}
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
-    {G : Graph α β}
-    {H : Drawing S}
-    {H' : Drawing S}
-    {H'' : Drawing S}
-    {H''' : Drawing S}
-    {η : SpanEmbedding H G}
-    {η' : SpanEmbedding H' G}
-    {η'' : SpanEmbedding H'' G}
-    {θ_star : ℕ}
-    {θ : ℕ}
-    {lam : ℕ}
-    {lam₁ : ℕ}
-    {lam₂ : ℕ}
-    {μ : ℕ}
+private theorem combined_rearrangement_is_rigid {α : Type u} {β : Type v} {S : Type w}
+    [TopologicalSpace S] [T2Space S] {G : Graph α β} {H : Drawing S} {H' : Drawing S}
+    {H'' : Drawing S} {H''' : Drawing S} {η : SpanEmbedding H G} {η' : SpanEmbedding H' G}
+    {η'' : SpanEmbedding H'' G} {θ_star : ℕ} {θ : ℕ} {lam : ℕ} {lam₁ : ℕ} {lam₂ : ℕ} {μ : ℕ}
     {T_star : Set (Hypergraph α β × Hypergraph α β)}
     {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
     {T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {T'' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {d : Set S → Set S → ℕ}
-    {d' : Set S → Set S → ℕ}
-    {d'' : Set S → Set S → ℕ}
-    {z₁ : Set S}
-    {z₂ : Set S}
-    (hFlat : IsFlatSpan G H η θ_star θ lam μ T_star T)
-    (hθ_lt : 4 * lam + 2 < θ)
-    (hlam₁ : 4 ≤ lam₁)
-    (hlam₂ : 4 ≤ lam₂)
-    (hlam : 6 * lam₁ + 5 * lam₂ + 3 * μ + 4 ≤ lam)
+    {T'' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))} {d : Set S → Set S → ℕ}
+    {d' : Set S → Set S → ℕ} {d'' : Set S → Set S → ℕ} {z₁ : Set S} {z₂ : Set S}
+    (hFlat : IsFlatSpan G H η θ_star θ lam μ T_star T) (hθ_lt : 4 * lam + 2 < θ)
+    (hlam₁ : 4 ≤ lam₁) (hlam₂ : 4 ≤ lam₂) (hlam : 6 * lam₁ + 5 * lam₂ + 3 * μ + 4 ≤ lam)
     (hRearr₁ : IsRearrangedWithin G H H' η η' θ_star θ lam₁ T_star T T' d d' z₁)
     (hRearr₂ : IsRearrangedWithin G H' H'' η' η'' θ_star (θ - (4 * lam₁ + 2)) lam₂ T_star T' T''
       d' d'' z₂)
@@ -4022,20 +3977,13 @@ private theorem combined_rearrangement_is_rigid
     (hU_notZ₂ : ∀ x ∉ atomZone H' d' z₂ lam₂, x ∈ H'''.U ↔ x ∈ H.U)
     (hV_notZ₁ : ∀ v ∉ atomZone H d z₁ lam₁, v ∈ H'''.V ↔ v ∈ H''.V)
     (hE_notZ₁ : ∀ (e : Set S), ¬e ⊆ atomZone H d z₁ lam₁ → (e ∈ H'''.E ↔ e ∈ H''.E))
-    (hU_notZ₁ : ∀ x ∉ atomZone H d z₁ lam₁, x ∈ H'''.U ↔ x ∈ H''.U)
-    (hS : IsClosedSurface S)
+    (hU_notZ₁ : ∀ x ∉ atomZone H d z₁ lam₁, x ∈ H'''.U ↔ x ∈ H''.U) (hS : IsClosedSurface S)
     [hConn : ConnectedSpace S]
     (hMetric : HasTangleMetric H θ T d)
     (hMetric' : HasTangleMetric H' (θ - (4 * lam₁ + 2)) T' d')
     (hd_refl : ∀ a ∈ H.A, d a a = 0)
-    (τ : S)
-    (hτ_z₂ : τ ∈ z₂)
-    (z₃ : Set S)
-    (hz₃ : z₃ ∈ H.A)
-    (hτ_z₃ : τ ∈ z₃)
-    (hCentersFar : lam - lam₁ < d z₁ z₃)
-    (σ₁ : S)
-    (hσ₁_z₁ : σ₁ ∈ z₁)
+    (τ : S) (hτ_z₂ : τ ∈ z₂) (z₃ : Set S) (hz₃ : z₃ ∈ H.A) (hτ_z₃ : τ ∈ z₃)
+    (hCentersFar : lam - lam₁ < d z₁ z₃) (σ₁ : S) (hσ₁_z₁ : σ₁ ∈ z₁)
     (hσ₁_Z₁ : σ₁ ∈ (atomZone H d z₁ lam₁))
     (hZ₁_sub_plus : (atomZone H d z₁ lam₁) ⊆ (atomZone H d z₁ (lam₁ + 4)))
     (hZone_disj_Z₂ : ∀ (k : ℕ), k + 3 ≤ lam - 2 * lam₁ - lam₂ - 6 → Disjoint (closure (atomZone H
@@ -4059,8 +4007,7 @@ private theorem combined_rearrangement_is_rigid
     have hF_Z₁p : ¬ Disjoint F Z₁_plus := fun h => hnot (Or.inr h)
     obtain ⟨x₂, hx₂F, hx₂Z₂⟩ := Set.not_disjoint_iff.mp hF_Z₂
     obtain ⟨x₁, hx₁F, hx₁Z₁p⟩ := Set.not_disjoint_iff.mp hF_Z₁p
-    have hband : ∀ i : Fin 3,
-        ∃ p ∈ F ∩ H'''.V, ∃ a_p ∈ H.A, p ∈ a_p ∧
+    have hband : ∀ i : Fin 3, ∃ p ∈ F ∩ H'''.V, ∃ a_p ∈ H.A, p ∈ a_p ∧
           lam₁ + 4 + 6 * i.val ≤ d z₁ a_p + 2 ∧ d z₁ a_p ≤ lam₁ + 4 + 6 * i.val + 3 := by
       intro i
       let k := lam₁ + 4 + 6 * i.val
@@ -4194,8 +4141,7 @@ private theorem combined_rearrangement_is_rigid
           obtain ⟨y, hy_r'', hy_fr⟩ :=
             nonempty_inter_frontier_of_isPreconnected (region_isPreconnected hr'') hp_mem hq_mem
           exact region_subset hr'' hy_r'' (hfr_sub hy_fr)
-        have hcl_r''_sub_Δ : closure r'' ⊆ Δ :=
-          hDial.1.isClosed.closure_subset_iff.mpr
+        have hcl_r''_sub_Δ : closure r'' ⊆ Δ := hDial.1.isClosed.closure_subset_iff.mpr
             (hr''_sub_cl.trans (hDial.1.isClosed.closure_subset_iff.mpr hsub_Z₁p))
         exact not_closure_region_subset_of_isDial hS hF hFU_H'' hDial hr'' hcl_r''_sub_Δ
       · exact hdisj

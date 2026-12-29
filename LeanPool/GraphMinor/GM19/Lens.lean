@@ -174,8 +174,7 @@ theorem exists_lenses {D : Set S} (hD : IsClosedDisc D) {a b c : S} (ha : a ∈ 
     exact ⟨h0 ▸ (f 0).property, h1 ▸ (f 1).property⟩
   obtain ⟨L₁, R₁, Q₁, hL₁, hR₁, hQ₁, hu₁, hi₁, hcap₁, hLR₁, hLQ₁, hbR₁, hbQ₁, hsub₁, hX₁⟩ :=
     exists_cut hD ha hb hc hab hac hbc
-  have hcQ₁ := hX₁ {c} isPreconnected_singleton
-    (singleton_subset_iff.mpr ⟨hc, by
+  have hcQ₁ := hX₁ {c} isPreconnected_singleton (singleton_subset_iff.mpr ⟨hc, by
       rintro (rfl | rfl)
       · exact hac rfl
       · exact hbc rfl⟩) rfl rfl
@@ -252,12 +251,10 @@ theorem exists_lenses {D : Set S} (hD : IsClosedDisc D) {a b c : S} (ha : a ∈ 
     intro x hx
     rcases hbQ₃ hx with h | h
     · exact Or.inr h
-    · have hY :=
-        subset_line_of_preconnected (F := discBd Q₂) hQ₂.isOArc_discBd
+    · have hY := subset_line_of_preconnected (F := discBd Q₂) hQ₂.isOArc_discBd
           (GM11.IsLineWithEnds.symm hYline) (union_subset hL₁Q₂ hLQ₂) (X := connectedComponentIn
-            (discBd Q₂ \ {c, a}) b)
-          isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _)
-          (mem_connectedComponentIn ⟨hb₂, by
+          (discBd Q₂ \ {c, a}) b) isPreconnected_connectedComponentIn (connectedComponentIn_subset
+          _ _) (mem_connectedComponentIn ⟨hb₂, by
             rintro (rfl | rfl)
             · exact hbc rfl
             · exact hab.symm rfl⟩) (Or.inl (hmemL hL₁).2) h

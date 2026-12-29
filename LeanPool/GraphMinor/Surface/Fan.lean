@@ -151,6 +151,40 @@ private theorem inter_eq_singleton_of_boundary_contacts
     exact ⟨hL.left_mem, hcF⟩
 
 omit [T2Space X] in
+private theorem attach_chord_to_fan_aux (Δ Δ₁ Δ₂ F X₁ : Set X) (r : ↑𝕀 → X) (S : Finset ↑𝕀)
+    (s₀ : (↑𝕀 : Type)) (hΔ₁ : IsClosedDisc Δ₁) (hun : Δ₁ ∪ Δ₂ = Δ) (hint : Δ₁ ∩ Δ₂ = F) (c : X)
+    (X₂ : Set X) (hb₁ : discBd Δ₁ = X₁ ∪ F) (hX₂n' : ∀ {y : X}, y ∈ X₂ → y ∉ Δ₁) (𝓛 𝓒 : Set (Set X))
+    (hfan : IsChordFan Δ₂ (insert c (r '' ↑(S.erase s₀))) 𝓛 𝓒) (hΔ₁𝓒 : Δ₁ ∉ 𝓒)
+    (hFb₁ : F ⊆ discBd Δ₁) (hFb₂ : F ⊆ discBd Δ₂) (hb₁s : discBd Δ₁ ⊆ Δ₁) (hΔ₁s : Δ₁ ⊆ Δ)
+    (hinF : ∀ {y : X}, y ∈ Δ₁ → y ∈ Δ₂ → y ∈ F) (hsubQ : r '' ↑(S.erase s₀) ⊆ r '' ↑S) :
+    ∀ x ∉ insert c (r '' ↑S), {Φ | Φ ∈ insert Δ₁ 𝓒 ∧ x ∈ Φ}.encard ≤ 2 := by
+  classical
+  intro y hyQ
+  have hyQ₂ : y ∉ insert c (r '' ((S.erase s₀ : Finset 𝕀) : Set 𝕀)) := fun h => hyQ (by
+    rcases h with h | h
+    · exact .inl h
+    · exact .inr (hsubQ h))
+  by_cases hy1 : y ∈ Δ₁
+  · by_cases hy2 : y ∈ Δ₂
+    · have h3 : {Φ ∈ insert Δ₁ 𝓒 | y ∈ Φ} ⊆ insert Δ₁ {Φ ∈ 𝓒 | y ∈ Φ} := by
+        rintro Φ ⟨rfl | hΦ, h2⟩
+        · exact mem_insert _ _
+        · exact mem_insert_of_mem _ ⟨hΦ, h2⟩
+      refine (encard_le_encard h3).trans ((encard_insert_le _ _).trans ?_)
+      have h4 := hfan.count₁ y (hFb₂ (hinF hy1 hy2)) hyQ₂
+      calc _ ≤ (1 : ℕ∞) + 1 := by gcongr
+        _ = 2 := by norm_num
+    · refine (encard_le_encard (t := {Δ₁}) ?_).trans (by simp)
+      rintro Φ ⟨rfl | hΦ, h2⟩
+      · rfl
+      · exact absurd (hfan.sub Φ hΦ h2) hy2
+  · have heq : {Φ ∈ insert Δ₁ 𝓒 | y ∈ Φ} ⊆ {Φ ∈ 𝓒 | y ∈ Φ} := by
+      rintro Φ ⟨rfl | hΦ, h2⟩
+      · exact absurd h2 hy1
+      · exact ⟨hΦ, h2⟩
+    exact (encard_le_encard heq).trans (hfan.count₂ y hyQ₂)
+
+omit [T2Space X] in
 private theorem attach_chord_to_fan {Δ Δ₁ Δ₂ F X₁ : Set X} {r : 𝕀 → X}
     (S : Finset 𝕀) {s₀ s₁ : 𝕀} {n : ℕ}
     (hcard : S.card = n + 1 + 2) (hr : IsArcMap r)
@@ -306,30 +340,8 @@ private theorem attach_chord_to_fan {Δ Δ₁ Δ₂ F X₁ : Set X} {r : 𝕀 �
       · exact hb₂ ▸ .inl h3
       · exact hFb₂ hcF
       · exact hFb₂ hqF
-  · intro y hyQ
-    have hyQ₂ : y ∉ insert c (r '' ((S.erase s₀ : Finset 𝕀) : Set 𝕀)) := fun h => hyQ (by
-      rcases h with h | h
-      · exact .inl h
-      · exact .inr (hsubQ h))
-    by_cases hy1 : y ∈ Δ₁
-    · by_cases hy2 : y ∈ Δ₂
-      · have h3 : {Φ ∈ insert Δ₁ 𝓒 | y ∈ Φ} ⊆ insert Δ₁ {Φ ∈ 𝓒 | y ∈ Φ} := by
-          rintro Φ ⟨rfl | hΦ, h2⟩
-          · exact mem_insert _ _
-          · exact mem_insert_of_mem _ ⟨hΦ, h2⟩
-        refine (encard_le_encard h3).trans ((encard_insert_le _ _).trans ?_)
-        have h4 := hfan.count₁ y (hFb₂ (hinF hy1 hy2)) hyQ₂
-        calc _ ≤ (1 : ℕ∞) + 1 := by gcongr
-          _ = 2 := by norm_num
-      · refine (encard_le_encard (t := {Δ₁}) ?_).trans (by simp)
-        rintro Φ ⟨rfl | hΦ, h2⟩
-        · rfl
-        · exact absurd (hfan.sub Φ hΦ h2) hy2
-    · have heq : {Φ ∈ insert Δ₁ 𝓒 | y ∈ Φ} ⊆ {Φ ∈ 𝓒 | y ∈ Φ} := by
-        rintro Φ ⟨rfl | hΦ, h2⟩
-        · exact absurd h2 hy1
-        · exact ⟨hΦ, h2⟩
-      exact (encard_le_encard heq).trans (hfan.count₂ y hyQ₂)
+  · exact attach_chord_to_fan_aux Δ Δ₁ Δ₂ F X₁ r S s₀ hΔ₁ hun hint c X₂ hb₁ hX₂n' 𝓛 𝓒 hfan hΔ₁𝓒 hFb₁
+      hFb₂ hb₁s hΔ₁s hinF hsubQ
   · rw [ncard_insert_of_notMem hF𝓛 hfan.finL, hnL]
   · rw [ncard_insert_of_notMem hΔ₁𝓒 hfan.finS, hnS]
   · rintro L (rfl | hL)
@@ -868,6 +880,45 @@ theorem comps_two {Y X₁ X₂ A₁ A₂ : Set X} (hA : A₁ ≠ A₂) (hc : com
   · exact absurd (m₁.trans m₂.symm) hX
 
 omit [T2Space X] in
+private theorem merge_cone_fans_aux (Δ₁ Δ₂ F P U₁ U₂ : Set X) (c : X) (𝓛₁ 𝓛₂ 𝓒₁ 𝓒₂ : Set (Set X))
+    (hf₁ : IsChordFan Δ₁ (insert c (P ∩ U₁)) 𝓛₁ 𝓒₁) (hf₂ : IsChordFan Δ₂ (insert c (P ∩ U₂)) 𝓛₂ 𝓒₂)
+    (hFb₁ : F ⊆ discBd Δ₁) (hFb₂ : F ⊆ discBd Δ₂) (hinF : ∀ {y : X}, y ∈ Δ₁ → y ∈ Δ₂ → y ∈ F)
+    (hnQ₁ : ∀ {y : X}, y ∉ insert c P → y ∉ insert c (P ∩ U₁))
+    (hnQ₂ : ∀ {y : X}, y ∉ insert c P → y ∉ insert c (P ∩ U₂)) :
+    ∀ x ∉ insert c P, {Φ | Φ ∈ 𝓒₁ ∪ 𝓒₂ ∧ x ∈ Φ}.encard ≤ 2 := by
+  classical
+  intro y hyQ
+  by_cases hy1 : y ∈ Δ₁ <;> by_cases hy2 : y ∈ Δ₂
+  · have hyF : y ∈ F := hinF hy1 hy2
+    have h3 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} ⊆ {Φ ∈ 𝓒₁ | y ∈ Φ} ∪ {Φ ∈ 𝓒₂ | y ∈ Φ} := by
+      rintro Φ ⟨hΦ | hΦ, h5⟩
+      · exact .inl ⟨hΦ, h5⟩
+      · exact .inr ⟨hΦ, h5⟩
+    refine (encard_le_encard h3).trans ((encard_union_le _ _).trans ?_)
+    have h4 := hf₁.count₁ y (hFb₁ hyF) (hnQ₁ hyQ)
+    have h5 := hf₂.count₁ y (hFb₂ hyF) (hnQ₂ hyQ)
+    calc _ ≤ (1 : ℕ∞) + 1 := by gcongr
+      _ = 2 := by norm_num
+  · have h4 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} ⊆ {Φ ∈ 𝓒₁ | y ∈ Φ} := by
+      rintro Φ ⟨hΦ | hΦ, h5⟩
+      · exact ⟨hΦ, h5⟩
+      · exact absurd (hf₂.sub Φ hΦ h5) hy2
+    exact (encard_le_encard h4).trans (hf₁.count₂ y (hnQ₁ hyQ))
+  · have h4 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} ⊆ {Φ ∈ 𝓒₂ | y ∈ Φ} := by
+      rintro Φ ⟨hΦ | hΦ, h5⟩
+      · exact absurd (hf₁.sub Φ hΦ h5) hy1
+      · exact ⟨hΦ, h5⟩
+    exact (encard_le_encard h4).trans (hf₂.count₂ y (hnQ₂ hyQ))
+  · have h4 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} = ∅ := by
+      ext Φ
+      simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false]
+      rintro ⟨hΦ | hΦ, h5⟩
+      · exact hy1 (hf₁.sub Φ hΦ h5)
+      · exact hy2 (hf₂.sub Φ hΦ h5)
+    rw [h4]
+    simp
+
+omit [T2Space X] in
 private theorem merge_cone_fans
     {Δ Δ₁ Δ₂ F F₁ F₂ P X₁ X₂ U₁ U₂ : Set X} {a b c : X}
     {𝓛₁ 𝓛₂ 𝓒₁ 𝓒₂ : Set (Set X)} {n₁ n₂ : ℕ}
@@ -978,36 +1029,7 @@ private theorem merge_cone_fans
         · exact ⟨hΦ, h5⟩
       exact (encard_le_encard h4).trans (hf₂.count₁ y (hb₂ ▸ .inl h3) (hnQ₂ hyQ))
     · exact absurd h3 hyF
-  · intro y hyQ
-    by_cases hy1 : y ∈ Δ₁ <;> by_cases hy2 : y ∈ Δ₂
-    · have hyF : y ∈ F := hinF hy1 hy2
-      have h3 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} ⊆ {Φ ∈ 𝓒₁ | y ∈ Φ} ∪ {Φ ∈ 𝓒₂ | y ∈ Φ} := by
-        rintro Φ ⟨hΦ | hΦ, h5⟩
-        · exact .inl ⟨hΦ, h5⟩
-        · exact .inr ⟨hΦ, h5⟩
-      refine (encard_le_encard h3).trans ((encard_union_le _ _).trans ?_)
-      have h4 := hf₁.count₁ y (hFb₁ hyF) (hnQ₁ hyQ)
-      have h5 := hf₂.count₁ y (hFb₂ hyF) (hnQ₂ hyQ)
-      calc _ ≤ (1 : ℕ∞) + 1 := by gcongr
-        _ = 2 := by norm_num
-    · have h4 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} ⊆ {Φ ∈ 𝓒₁ | y ∈ Φ} := by
-        rintro Φ ⟨hΦ | hΦ, h5⟩
-        · exact ⟨hΦ, h5⟩
-        · exact absurd (hf₂.sub Φ hΦ h5) hy2
-      exact (encard_le_encard h4).trans (hf₁.count₂ y (hnQ₁ hyQ))
-    · have h4 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} ⊆ {Φ ∈ 𝓒₂ | y ∈ Φ} := by
-        rintro Φ ⟨hΦ | hΦ, h5⟩
-        · exact absurd (hf₁.sub Φ hΦ h5) hy1
-        · exact ⟨hΦ, h5⟩
-      exact (encard_le_encard h4).trans (hf₂.count₂ y (hnQ₂ hyQ))
-    · have h4 : {Φ ∈ 𝓒₁ ∪ 𝓒₂ | y ∈ Φ} = ∅ := by
-        ext Φ
-        simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false]
-        rintro ⟨hΦ | hΦ, h5⟩
-        · exact hy1 (hf₁.sub Φ hΦ h5)
-        · exact hy2 (hf₂.sub Φ hΦ h5)
-      rw [h4]
-      simp
+  · exact merge_cone_fans_aux Δ₁ Δ₂ F P U₁ U₂ c 𝓛₁ 𝓛₂ 𝓒₁ 𝓒₂ hf₁ hf₂ hFb₁ hFb₂ hinF hnQ₁ hnQ₂
   · have hfinU := hf₁.finL.union hf₂.finL
     have h3 : F₁ ∉ insert F₂ (𝓛₁ ∪ 𝓛₂) := by
       rintro (h | h)
@@ -1125,26 +1147,21 @@ private theorem cone_spoke_on_whole_disc {Δ Δ₀ F P U L : Set X} {a b c : X}
     · rintro rfl
       exact ⟨hl.left_mem, hcF⟩
 
-private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X}
-    {a₁ a₂ : 𝕀 → X} (hF : IsLineWithEnds F a b) (hFΔ : F ⊆ Δ)
-    (hFbd : F ∩ discBd Δ = {a, b}) (hFu : F = F₁ ∪ F₂)
-    (h₁ : IsLineWithEnds F₁ c a) (h₂ : IsLineWithEnds F₂ c b) (hF₁F₂ : F₁ ∩ F₂ = {c})
-    (hbF₁ : b ∉ F₁) (haF₂ : a ∉ F₂) (hcbd : c ∉ discBd Δ)
-    (hP : P.Finite) (hPb : P ⊆ discBd Δ) (ha : a ∈ P) (hb : b ∈ P) (hab : a ≠ b)
-    (hl₁ : IsLineWithEnds (range a₁) a b) (hl₂ : IsLineWithEnds (range a₂) a b)
-    (hinter : range a₁ ∩ range a₂ = {a, b}) (hu : range a₁ ∪ range a₂ = discBd Δ) :
+private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X} {a₁ a₂ : 𝕀 → X} (hF :
+    IsLineWithEnds F a b) (hFΔ : F ⊆ Δ) (hFbd : F ∩ discBd Δ = {a, b}) (hFu : F = F₁ ∪ F₂) (h₁ :
+    IsLineWithEnds F₁ c a) (h₂ : IsLineWithEnds F₂ c b) (hF₁F₂ : F₁ ∩ F₂ = {c}) (hbF₁ : b ∉ F₁)
+    (haF₂ : a ∉ F₂) (hcbd : c ∉ discBd Δ) (hP : P.Finite) (hPb : P ⊆ discBd Δ) (ha : a ∈ P) (hb :
+    b ∈ P) (hab : a ≠ b) (hl₁ : IsLineWithEnds (range a₁) a b) (hl₂ : IsLineWithEnds (range a₂) a
+    b) (hinter : range a₁ ∩ range a₂ = {a, b}) (hu : range a₁ ∪ range a₂ = discBd Δ) :
     let X₁ : Set X := range a₁ \ {a, b}
     let X₂ : Set X := range a₂ \ {a, b}
-    ∀ {Δ₁ Δ₂ : Set X}, IsClosedDisc Δ₁ → IsClosedDisc Δ₂ → Δ₁ ∪ Δ₂ = Δ →
-      Δ₁ ∩ Δ₂ = F → discBd Δ₁ = X₁ ∪ F → discBd Δ₂ = X₂ ∪ F →
-      ∃ (c : X) (𝓛 𝓒 : Set (Set X)), c ∈ discInt Δ ∧ IsChordFan Δ (insert c P) 𝓛 𝓒 ∧
-        𝓛.ncard = P.ncard ∧ 𝓒.ncard = P.ncard ∧
-        (∀ L ∈ 𝓛, ∃ p ∈ P, IsLineWithEnds L c p ∧ L ∩ discBd Δ = {p}) ∧
-        ∀ L ∈ 𝓛, ∀ L' ∈ 𝓛, L ≠ L' → L ∩ L' = {c} := by
+    ∀ {Δ₁ Δ₂ : Set X}, IsClosedDisc Δ₁ → IsClosedDisc Δ₂ → Δ₁ ∪ Δ₂ = Δ → Δ₁ ∩ Δ₂ = F → discBd Δ₁ =
+      X₁ ∪ F → discBd Δ₂ = X₂ ∪ F → ∃ (c : X) (𝓛 𝓒 : Set (Set X)), c ∈ discInt Δ ∧ IsChordFan Δ
+      (insert c P) 𝓛 𝓒 ∧ 𝓛.ncard = P.ncard ∧ 𝓒.ncard = P.ncard ∧ (∀ L ∈ 𝓛, ∃ p ∈ P, IsLineWithEnds
+      L c p ∧ L ∩ discBd Δ = {p}) ∧ ∀ L ∈ 𝓛, ∀ L' ∈ 𝓛, L ≠ L' → L ∩ L' = {c} := by
   classical
   intro X₁ X₂
-  have hY : discBd Δ \ {a, b} = X₁ ∪ X₂ := by
-    rw [← hu, union_sdiff_distrib]
+  have hY : discBd Δ \ {a, b} = X₁ ∪ X₂ := by rw [← hu, union_sdiff_distrib]
   intro Δ₁ Δ₂ hΔ₁ hΔ₂ hun hint hb₁ hb₂
   have haF : a ∈ F := hF.left_mem
   have hbF : b ∈ F := hF.right_mem
@@ -1194,13 +1211,11 @@ private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X}
       exact ⟨hL.right_mem, h₂.right_mem⟩
   have hPf : ∀ L : Set X, (P ∩ L).Finite := fun L => hP.subset inter_subset_left
   obtain ⟨n₁, 𝓛₁, 𝓒₁, hf₁, hc₁, hnL₁, hnS₁, hsp₁, hpr₁⟩ := fan_side hΔ₁ hl₁ h₁ h₂ (hb₁.trans
-    (hsplit hl₁ rfl))
-    (hm1' hl₁ hsub₁) (hm2' hl₁ hsub₁) hF₁F₂ (hPf _) inter_subset_right ⟨ha, hl₁.left_mem⟩ ⟨hb,
-      hl₁.right_mem⟩ hab
+    (hsplit hl₁ rfl)) (hm1' hl₁ hsub₁) (hm2' hl₁ hsub₁) hF₁F₂ (hPf _) inter_subset_right ⟨ha,
+    hl₁.left_mem⟩ ⟨hb, hl₁.right_mem⟩ hab
   obtain ⟨n₂, 𝓛₂, 𝓒₂, hf₂, hc₂, hnL₂, hnS₂, hsp₂, hpr₂⟩ := fan_side hΔ₂ hl₂ h₁ h₂ (hb₂.trans
-    (hsplit hl₂ rfl))
-    (hm1' hl₂ hsub₂) (hm2' hl₂ hsub₂) hF₁F₂ (hPf _) inter_subset_right ⟨ha, hl₂.left_mem⟩ ⟨hb,
-      hl₂.right_mem⟩ hab
+    (hsplit hl₂ rfl)) (hm1' hl₂ hsub₂) (hm2' hl₂ hsub₂) hF₁F₂ (hPf _) inter_subset_right ⟨ha,
+    hl₂.left_mem⟩ ⟨hb, hl₂.right_mem⟩ hab
   have hFb₁ : F ⊆ discBd Δ₁ := hb₁ ▸ subset_union_right
   have hFb₂ : F ⊆ discBd Δ₂ := hb₂ ▸ subset_union_right
   have hb₁s := discBd_subset Δ₁
@@ -1328,8 +1343,7 @@ private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X}
     rw [h3, h4, ncard_pair hab, hc₁, hc₂] at h5
     omega
   exact merge_cone_fans hf₁ hf₂ hPb ha hb (hFu ▸ Or.inl h₁.left_mem) hcbd hFΔ hFu h₁ h₂ haF₂ hbF₁
-    hLF
-    hun hint hb₁ hb₂ hX₁n hX₂n hsplit' hin₁ hin₂ hbd₁ hbd₂ hQ₁ hQ₂ hsp₁' hsp₂' hsp
+    hLF hun hint hb₁ hb₂ hX₁n hX₂n hsplit' hin₁ hin₂ hbd₁ hbd₂ hQ₁ hQ₂ hsp₁' hsp₂' hsp
     hF₁L hF₂L hF₁₂ hF₁F₂ hdL hd𝓒 hnL₁ hnL₂ hnS₁ hnS₂ hPcount hpr₁ hpr₂
 
 /-- **The cone on a closed disc.** A closed disc with at least two marked boundary points is cut

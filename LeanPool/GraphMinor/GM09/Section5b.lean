@@ -1749,18 +1749,11 @@ private theorem liftCrossFromContractGraph {G₁ Q : Graph α β} {a b : α}
     ⟨hG₁ ▸ hM₂'_path, hM₂.2.1, hs₂_bar₁, ht₂_bar₁⟩, hcr₁_ends⟩
 
 private theorem cross_of_tripod_in_restricted_society (hconn : S.IsInternallyKConnected 4)
-    {Q G₁ G₂ : Graph α β} {a b : α}
-    (hQ : S.IsOmegaPathWithEnds Q a b)
-    (hsep_G : IsGraphSeparation S.G G₁ G₂)
-    (hinter_G : V(G₁) ∩ V(G₂) = V(Q))
-    (hQ_G₁ : Q ≤ G₁)
-    {S' S₁ : Society α β}
-    (hG' : S'.G = deleteVertices S.G V(G₂))
-    (hΩ' : S.Ω.IsRestriction V(deleteVertices S.G V(G₂)) S'.Ω)
-    (hG₁ : S₁.G = G₁)
-    (hΩ₁ : S.Ω.IsRestriction V(G₁) S₁.Ω)
-    (htripod : ∃ P₁ P₂ P₃ : Graph α β, S'.IsTripod P₁ P₂ P₃) :
-    ∃ M₁ M₂ : Graph α β, S₁.IsCross M₁ M₂ := by
+    {Q G₁ G₂ : Graph α β} {a b : α} (hQ : S.IsOmegaPathWithEnds Q a b) (hsep_G : IsGraphSeparation
+    S.G G₁ G₂) (hinter_G : V(G₁) ∩ V(G₂) = V(Q)) (hQ_G₁ : Q ≤ G₁) {S' S₁ : Society α β} (hG' :
+    S'.G = deleteVertices S.G V(G₂)) (hΩ' : S.Ω.IsRestriction V(deleteVertices S.G V(G₂)) S'.Ω)
+    (hG₁ : S₁.G = G₁) (hΩ₁ : S.Ω.IsRestriction V(G₁) S₁.Ω) (htripod : ∃ P₁ P₂ P₃ : Graph α β,
+    S'.IsTripod P₁ P₂ P₃) : ∃ M₁ M₂ : Graph α β, S₁.IsCross M₁ M₂ := by
   have hQ_path_G₁ : IsGraphPathWithEnds G₁ Q a b := hQ.1.of_le hQ_G₁
   let G'' := contractGraph G₁ Q a
   have hVG''_sub : V(G'') ⊆ V(S.G) := by
@@ -1783,8 +1776,7 @@ private theorem cross_of_tripod_in_restricted_society (hconn : S.IsInternallyKCo
   have hsub_bar₁ : S'.Ω.bar ∪ {a} ⊆ S₁.Ω.bar :=
     union_subset hS'_bar_sub_G₁ (singleton_subset_iff.mpr ha_bar₁)
   obtain ⟨Ω'', hrest''⟩ := S₁.Ω.exists_isRestriction (S'.Ω.bar ∪ {a})
-  have hbar'' : Ω''.bar = S'.Ω.bar ∪ {a} := by
-    rw [hrest''.1, inter_eq_right.mpr hsub_bar₁]
+  have hbar'' : Ω''.bar = S'.Ω.bar ∪ {a} := by rw [hrest''.1, inter_eq_right.mpr hsub_bar₁]
   have hbar''_sub : Ω''.bar ⊆ V(G'') := by
     rw [hbar'']
     refine union_subset ?_ subset_union_right
@@ -1869,8 +1861,7 @@ private theorem cross_of_tripod_in_restricted_society (hconn : S.IsInternallyKCo
       omega
     have hG''₁_eq_J₁ : G''₁ = J₁ := (deleteVertices_eq_self_of_notMem ha_not_G''₁).symm
     have hG''₁_le_S' : G''₁ ≤ S'.G := hG''₁_eq_J₁ ▸ hsep_J.1
-    have hG''₁_le_G : G''₁ ≤ S.G :=
-      hG''₁_le_S'.trans (hG' ▸ deleteVertices_le S.G V(G₂))
+    have hG''₁_le_G : G''₁ ≤ S.G := hG''₁_le_S'.trans (hG' ▸ deleteVertices_le S.G V(G₂))
     have hdisj_G''₁_G₂ : Disjoint V(G''₁) V(G₂) := by
       rw [disjoint_left]
       intro z hz₁ hz₂
@@ -1878,8 +1869,7 @@ private theorem cross_of_tripod_in_restricted_society (hconn : S.IsInternallyKCo
       rw [hG', vertexSet_deleteVertices] at hz_S'
       exact hz_S'.2 hz₂
     -- Construct `G2_star` on `(V(G''₂) \ {a}) ∪ V(G₂)` and `E(G''₂) ∪ E(G₂)`.
-    let G2_star : Graph α β :=
-      (S.G.induce ((V(G''₂) \ {a}) ∪ V(G₂))).restrict (E(G''₂) ∪ E(G₂))
+    let G2_star : Graph α β := (S.G.induce ((V(G''₂) \ {a}) ∪ V(G₂))).restrict (E(G''₂) ∪ E(G₂))
     have hV_star_sub : (V(G''₂) \ {a}) ∪ V(G₂) ⊆ V(S.G) := by
       rintro z (⟨hz₂, _⟩ | hz₂)
       · exact hVG''_sub ( hsep''.2.1.vertexSet_mono hz₂ )
@@ -1913,10 +1903,8 @@ private theorem cross_of_tripod_in_restricted_society (hconn : S.IsInternallyKCo
         · intro z hz
           by_cases hz₂ : z ∈ V(G₂)
           · exact Or.inr (Or.inr hz₂)
-          · have hz_S' : z ∈ V(S'.G) := by
-              rw [hG', vertexSet_deleteVertices]; exact ⟨hz, hz₂⟩
-            have hz_G'' : z ∈ V(G'') ∧ z ≠ a := by
-              rwa [hG'_eq, vertexSet_deleteVertices] at hz_S'
+          · have hz_S' : z ∈ V(S'.G) := by rw [hG', vertexSet_deleteVertices]; exact ⟨hz, hz₂⟩
+            have hz_G'' : z ∈ V(G'') ∧ z ≠ a := by rwa [hG'_eq, vertexSet_deleteVertices] at hz_S'
             rcases hsep''.2.2.1 ▸ hz_G''.1 with hz₁'' | hz₂''
             · exact Or.inl hz₁''
             · exact Or.inr (Or.inl ⟨hz₂'', hz_G''.2⟩)
@@ -2721,20 +2709,16 @@ private theorem le_reachFromBarMinusGraph_of_isGraphPathWithEnds {G₂ P : Graph
 /-- **Graph Minors IX, (5.5), Claim (3)** (page 55):
 "Let $K$ be the maximal subgraph of $G_1 \setminus V(Q_{p+5})$ caught by $\bar{\Omega} - V(G_2)$...
 (3) *$\bar{\Omega} \cap V(K \setminus V(Q_1))$ catches $K \setminus V(Q_1)$.*" -/
-theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p)
-    {Q : Fin (p + 5) → Graph α β} {a b : Fin (p + 5) → α}
-    (hinj_Q : Function.Injective Q)
-    (htr_Q : S.IsTransaction (range Q))
-    (hsep_Q : ∀ i : Fin (p + 5), S.IsSeparatingOmegaPath (Q i))
-    (hno_int : ∀ i : Fin (p + 5), Disjoint (pathInternalVerts S.G (Q i)) S.Ω.bar)
-    (hends_Q : ∀ i : Fin (p + 5), S.IsOmegaPathWithEnds (Q i) (a i) (b i))
-    (hcw : S.Ω.IsClockwiseSeq ((List.ofFn a).reverse ++ List.ofFn b))
-    (hcatches : Catches (S.Ω.bar \ {a 0, b 0}) (deleteVertices S.G V(Q 0)))
-    {G₁ G₂ : Graph α β} (hsep_G : IsGraphSeparation S.G G₁ G₂)
-    (hinter_G : V(G₁) ∩ V(G₂) = V(Q ⟨p + 4, by omega⟩))
-    (hint_G₁ : S.Ω.interval (a ⟨p + 4, by omega⟩) (b ⟨p + 4, by omega⟩) ⊆ V(G₁)) :
-    Catches ((S.Ω.bar \ V(G₂)) \ {a 0, b 0})
-      (deleteVertices (S.reachFromBarMinusGraph G₂) V(Q 0)) := by
+theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p) {Q : Fin (p + 5) → Graph α β}
+    {a b : Fin (p + 5) → α} (hinj_Q : Function.Injective Q) (htr_Q : S.IsTransaction (range Q))
+    (hsep_Q : ∀ i : Fin (p + 5), S.IsSeparatingOmegaPath (Q i)) (hno_int : ∀ i : Fin (p + 5),
+    Disjoint (pathInternalVerts S.G (Q i)) S.Ω.bar) (hends_Q : ∀ i : Fin (p + 5),
+    S.IsOmegaPathWithEnds (Q i) (a i) (b i)) (hcw : S.Ω.IsClockwiseSeq ((List.ofFn a).reverse ++
+    List.ofFn b)) (hcatches : Catches (S.Ω.bar \ {a 0, b 0}) (deleteVertices S.G V(Q 0)))
+    {G₁ G₂ : Graph α β} (hsep_G : IsGraphSeparation S.G G₁ G₂) (hinter_G : V(G₁) ∩ V(G₂) = V(Q ⟨p
+    + 4, by omega⟩)) (hint_G₁ : S.Ω.interval (a ⟨p + 4, by omega⟩) (b ⟨p + 4, by omega⟩) ⊆ V(G₁))
+    : Catches ((S.Ω.bar \ V(G₂)) \ {a 0, b 0}) (deleteVertices (S.reachFromBarMinusGraph G₂) V(Q
+    0)) := by
   let K := S.reachFromBarMinusGraph G₂
   let K_del := deleteVertices K V(Q 0)
   let j₁ : Fin (p + 5) := ⟨1, by omega⟩
@@ -2752,24 +2736,19 @@ theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p)
   obtain ⟨ha1_m, hb1_m, hsub_1m, ham_b1a1, hbm_b1a1⟩ :=
     S.Ω.mem_intervals_of_isClockwiseSeq_ofFn hcw hj₁_lt_m
   -- `Q j₁` is disjoint from `V(G₂)` and lies in `K_del`.
-  have hdisj_Q1_G₂ : Disjoint V(Q j₁) V(G₂) :=
-    S.disjoint_right_of_ends_in_interval_of_separating
+  have hdisj_Q1_G₂ : Disjoint V(Q j₁) V(G₂) := S.disjoint_right_of_ends_in_interval_of_separating
       (hends_Q m_last) (hsep_Q m_last) (hends_Q m_last) (hno_int m_last)
-      Subset.rfl (Or.inl rfl) hsep_G hinter_G hint_G₁
-      (hends_Q j₁) hdisj_1m ha1_m hb1_m
+      Subset.rfl (Or.inl rfl) hsep_G hinter_G hint_G₁ (hends_Q j₁) hdisj_1m ha1_m hb1_m
   have ha1_bar_diff : a j₁ ∈ S.Ω.bar \ V(G₂) :=
     ⟨(hends_Q j₁).2.2.1, disjoint_left.mp hdisj_Q1_G₂ (hends_Q j₁).1.left_mem⟩
-  have hQ1_Kdel : Q j₁ ≤ K_del :=
-    le_deleteVertices
+  have hQ1_Kdel : Q j₁ ≤ K_del := le_deleteVertices
       (S.le_reachFromBarMinusGraph_of_isGraphPathWithEnds (hends_Q j₁).1 hdisj_Q1_G₂
-        (S.bar_diff_subset_reachFromBarMinusSet G₂ ha1_bar_diff))
-      hdisj_01.symm
+      (S.bar_diff_subset_reachFromBarMinusSet G₂ ha1_bar_diff)) hdisj_01.symm
   have ha1_not_ab0 : a j₁ ∉ ({a 0, b 0} : Set α) := by
     rintro (h | h)
     · exact disjoint_left.mp hdisj_01 (h ▸ (hends_Q 0).1.left_mem) (hends_Q j₁).1.left_mem
     · exact disjoint_left.mp hdisj_01 (h ▸ (hends_Q 0).1.right_mem) (hends_Q j₁).1.left_mem
-  have ha1_target : a j₁ ∈ (S.Ω.bar \ V(G₂)) \ {a 0, b 0} :=
-    ⟨ha1_bar_diff, ha1_not_ab0⟩
+  have ha1_target : a j₁ ∈ (S.Ω.bar \ V(G₂)) \ {a 0, b 0} := ⟨ha1_bar_diff, ha1_not_ab0⟩
   have ha1_Kdel : a j₁ ∈ V(K_del) := hQ1_Kdel.vertexSet_mono (hends_Q j₁).1.left_mem
   refine ⟨fun z hz => ⟨S.bar_diff_subset_reachFromBarMinusSet G₂ hz.1,
     (hcatches.1 ⟨hz.1.1, hz.2⟩).2⟩, fun C hC => ?_⟩
@@ -2781,9 +2760,8 @@ theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p)
   have hv₀_G' : v₀ ∈ V(deleteVertices S.G V(G₂)) := hv₀_K.1
   have hv₀_G₁ : v₀ ∈ V(G₁) := (hsep_G.2.2.1.symm ▸ hv₀_G'.1).resolve_right hv₀_G'.2
   -- Helper: if `v₀` has a path `P_v` in `K_del` to some `u ∈ V(Q j₁)`, then `C` meets the target.
-  have hreach_of_Q1 : ∀ {P_v : Graph α β} {u : α},
-      IsGraphPathWithEnds K_del P_v v₀ u → u ∈ V(Q j₁) →
-      (((S.Ω.bar \ V(G₂)) \ {a 0, b 0}) ∩ V(C)).Nonempty := by
+  have hreach_of_Q1 : ∀ {P_v : Graph α β} {u : α}, IsGraphPathWithEnds K_del P_v v₀ u → u ∈ V(Q
+      j₁) → (((S.Ω.bar \ V(G₂)) \ {a 0, b 0}) ∩ V(C)).Nonempty := by
     intro P_v u hPv hu_Q1
     rcases hPv with ⟨hPv_Kdel, W_vu, _, _, _⟩
     obtain ⟨W_vu', _, _⟩ := exists_walk_up_of_le hPv_Kdel W_vu
@@ -2800,8 +2778,7 @@ theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p)
   have hz₁_K : z₁ ∈ S.reachFromBarMinusSet G₂ := S.bar_diff_subset_reachFromBarMinusSet G₂ hz₁
   have hdisj_R_G₂ : Disjoint V(R) V(G₂) :=
     disjoint_left.mpr fun _ hx => (hR_G'.1.vertexSet_mono hx).2
-  have hR_K : R ≤ K :=
-    S.le_reachFromBarMinusGraph_of_isGraphPathWithEnds
+  have hR_K : R ≤ K := S.le_reachFromBarMinusGraph_of_isGraphPathWithEnds
       (hR_G'.mono (deleteVertices_le S.G V(G₂))).symm hdisj_R_G₂ hz₁_K
   have hR_path_K : IsGraphPathWithEnds K R v₀ z₁ := hR_G'.of_le hR_K
   by_cases hdisj_R_Q0 : Disjoint V(R) V(Q 0)
@@ -2851,8 +2828,7 @@ theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p)
       obtain ⟨M, hM_no_Q0, _, _⟩ := exists_isGraphPathWithEnds_of_walk W₂
       have hdisj_M_Q0 : Disjoint V(M) V(Q 0) :=
         disjoint_left.mpr fun _ hx => (hM_no_Q0.1.vertexSet_mono hx).2
-      have hM_G : IsGraphPathWithEnds S.G M v₀ z₂ :=
-        hM_no_Q0.mono (deleteVertices_le S.G V(Q 0))
+      have hM_G : IsGraphPathWithEnds S.G M v₀ z₂ := hM_no_Q0.mono (deleteVertices_le S.G V(Q 0))
       by_cases hdisj_M_G₂ : Disjoint V(M) V(G₂)
       · have hM_K : M ≤ K :=
           S.le_reachFromBarMinusGraph_of_isGraphPathWithEnds hM_G hdisj_M_G₂ ⟨hv₀_G', z₁, hz₁, ⟨W₁⟩⟩
@@ -2882,11 +2858,9 @@ theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p)
             have hu_in : u ∈ V(M₁) ∩ (V(G₂) ∪ V(Q j₁)) := ⟨hu_M₁, Or.inl hu_G₂⟩
             rw [hM₁_ft.2.2, mem_singleton_iff] at hu_in
             exact hy₁_not_G₂ (hu_in ▸ hu_G₂)
-          have hM₁_K : M₁ ≤ K :=
-            S.le_reachFromBarMinusGraph_of_isGraphPathWithEnds hM₁_ft.1 hdisj_M₁_G₂
-              ⟨hv₀_G', z₁, hz₁, ⟨W₁⟩⟩
-          have hdisj_M₁_Q0 : Disjoint V(M₁) V(Q 0) :=
-            hdisj_M_Q0.mono_left hM₁_M.vertexSet_mono
+          have hM₁_K : M₁ ≤ K := S.le_reachFromBarMinusGraph_of_isGraphPathWithEnds hM₁_ft.1
+            hdisj_M₁_G₂ ⟨hv₀_G', z₁, hz₁, ⟨W₁⟩⟩
+          have hdisj_M₁_Q0 : Disjoint V(M₁) V(Q 0) := hdisj_M_Q0.mono_left hM₁_M.vertexSet_mono
           have hM₁_Kdel : IsGraphPathWithEnds K_del M₁ v₀ y₁ :=
             hM₁_ft.1.of_le (le_deleteVertices hM₁_K hdisj_M₁_Q0)
           exact hreach_of_Q1 hM₁_Kdel hy₁_Q1
@@ -2903,8 +2877,7 @@ theorem lemma_5_5_claim_3 {p : ℕ} (hp2 : 2 ≤ p)
           have hw_eq_y₁ : w = y₁ := by
             have hw_in : w ∈ V(M₁) ∩ (V(G₂) ∪ V(Q j₁)) := ⟨hw_M₁, Or.inl hw_inter.2⟩
             rwa [hM₁_ft.2.2, mem_singleton_iff] at hw_in
-          have hy₁_Qm : y₁ ∈ V(Q m_last) := by
-            rw [← hinter_G, ← hw_eq_y₁]; exact hw_inter
+          have hy₁_Qm : y₁ ∈ V(Q m_last) := by rw [← hinter_G, ← hw_eq_y₁]; exact hw_inter
           -- Build a walk in `G_no_Q1 := deleteVertices S.G V(Q j₁)` from `a 0` to `a m_last`.
           let G_no_Q1 := deleteVertices S.G V(Q j₁)
           obtain ⟨Q0_ax, hQ0_ax_le, _, hQ0_ax_G⟩ :=

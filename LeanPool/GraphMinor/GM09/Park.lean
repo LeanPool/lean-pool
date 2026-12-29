@@ -248,16 +248,13 @@ private theorem edge_meets_wall_cut {X Y : Set EuclideanPlane} {p q : EuclideanP
 
 /-- The fence `(A, B)` of `Ω₀` and the set `Z` of Graph Minors IX, page 68, when both sides of the
 fence of `Ω*` are nonempty. -/
-theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
-    (hbar : ∀ v ∈ V(N.G), v ∈ Ωs.bar ↔ vertexPt P_pres.Γ v ∈ wall P_pres)
-    (hdisj : Disjoint As Bs) (hun : As ∪ Bs = Ωs.bar)
+theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α} (hbar : ∀ v ∈ V(N.G), v ∈
+    Ωs.bar ↔ vertexPt P_pres.Γ v ∈ wall P_pres) (hdisj : Disjoint As Bs) (hun : As ∪ Bs = Ωs.bar)
     {X Y : Set EuclideanPlane} {p q : EuclideanPlane} (cut : IsCircleCut (wall P_pres) X Y p q)
-    (hX : ∀ a ∈ As, vertexPt P_pres.Γ a ∈ X) (hY : ∀ b ∈ Bs, vertexPt P_pres.Γ b ∈ Y) :
-    ∃ A B Z : Set α, N.Ω₀.IsFence A B ∧ Z ⊆ N.Ω₀.bar ∧ Z.ncard ≤ 2 ∧
-      As ∩ N.Ω₀.bar ⊆ A ∧ Bs ∩ N.Ω₀.bar ⊆ B ∧
-      ∀ L, IsLawn P_pres L →
-        {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ A ∪ As ∪ Z ∨
-          {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ B ∪ Bs ∪ Z := by
+    (hX : ∀ a ∈ As, vertexPt P_pres.Γ a ∈ X) (hY : ∀ b ∈ Bs, vertexPt P_pres.Γ b ∈ Y) : ∃ A B Z :
+    Set α, N.Ω₀.IsFence A B ∧ Z ⊆ N.Ω₀.bar ∧ Z.ncard ≤ 2 ∧ As ∩ N.Ω₀.bar ⊆ A ∧ Bs ∩ N.Ω₀.bar ⊆ B ∧
+    ∀ L, IsLawn P_pres L → {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ A ∪ As ∪ Z
+    ∨ {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ B ∪ Bs ∪ Z := by
   classical
   obtain ⟨Q, a, b, Af, Bf, F, hF⟩ := C.exists_earFamily
   have hrep := fun i => (hF i).2.exists_rep
@@ -276,9 +273,8 @@ theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
     exact this
   have hrs : ∀ i, r i ∈ As ∨ r i ∈ Bs := fun i =>
     hsplit _ (hVG i _ (hr₁ i)) (hwall i _ (hr₁ i))
-  let inS : Set α → Set α := fun S => {v | v ∈ N.Ω₀.bar ∧
-    ((vertexPt P_pres.Γ v ∈ wall P_pres ∧ v ∈ S) ∨
-      (vertexPt P_pres.Γ v ∉ wall P_pres ∧ ∃ i, vertexPt P_pres.Γ v ∈ i.val ∧ r i ∈ S))}
+  let inS : Set α → Set α := fun S => {v | v ∈ N.Ω₀.bar ∧ ((vertexPt P_pres.Γ v ∈ wall P_pres ∧ v
+    ∈ S) ∨ (vertexPt P_pres.Γ v ∉ wall P_pres ∧ ∃ i, vertexPt P_pres.Γ v ∈ i.val ∧ r i ∈ S))}
   have hchord : ∀ S, ∀ v ∈ inS S, ∃ K s, IsChord P_pres r K v s ∧ s ∈ S := by
     rintro S v ⟨hv, ⟨hw, hS⟩ | ⟨hw, i, hi, hS⟩⟩
     · exact ⟨_, v, exists_chord_of_wall r hv hw, hS⟩
@@ -343,18 +339,14 @@ theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
       intro y hy hy'
       exact hs (hK.wall_eq y hy (hZ' hy') ▸ hy')
     obtain ⟨y, h₁, h₂⟩ := nonempty_inter_of_crosses_on_inner_bd C.disc₀ hφ₀ hcr
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset ha₁.1)).mpr rfl)
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset ha₂.1)).mpr rfl)
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₁.1)).mpr rfl)
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₂.1)).mpr rfl)
-      ((cut.compact_X.union hK₁.compact).union hK₂.compact)
-      ((cut.compact_Y.union hK₃.compact).union hK₄.compact)
-      (hconn cut.conn_X hK₁.conn hK₂.conn (hX _ hs₁) hK₁.mem_r (hX _ hs₂) hK₂.mem_r)
-      (hconn cut.conn_Y hK₃.conn hK₄.conn (hY _ hs₃) hK₃.mem_r (hY _ hs₄) hK₄.mem_r)
-      (union_subset (union_subset hXav hK₁.avoid) hK₂.avoid)
-      (union_subset (union_subset hYav hK₃.avoid) hK₄.avoid)
-      (Or.inl (Or.inr hK₁.mem_v)) (Or.inr hK₂.mem_v)
-      (Or.inl (Or.inr hK₃.mem_v)) (Or.inr hK₄.mem_v)
+      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset ha₁.1)).mpr rfl) ((mem_vertexSet_iff P_pres.Γ
+      (N.bar₀_subset ha₂.1)).mpr rfl) ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₁.1)).mpr rfl)
+      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₂.1)).mpr rfl) ((cut.compact_X.union
+      hK₁.compact).union hK₂.compact) ((cut.compact_Y.union hK₃.compact).union hK₄.compact) (hconn
+      cut.conn_X hK₁.conn hK₂.conn (hX _ hs₁) hK₁.mem_r (hX _ hs₂) hK₂.mem_r) (hconn cut.conn_Y
+      hK₃.conn hK₄.conn (hY _ hs₃) hK₃.mem_r (hY _ hs₄) hK₄.mem_r) (union_subset (union_subset
+      hXav hK₁.avoid) hK₂.avoid) (union_subset (union_subset hYav hK₃.avoid) hK₄.avoid) (Or.inl
+      (Or.inr hK₁.mem_v)) (Or.inr hK₂.mem_v) (Or.inl (Or.inr hK₃.mem_v)) (Or.inr hK₄.mem_v)
     have hdXY := cut.disj
     have hA_not : ∀ {K : Set EuclideanPlane} {v s : α}, IsChord P_pres r K v s → s ∈ As →
         Disjoint K Y := fun hK hs => hch hK cut.Y_sub fun h =>
@@ -434,8 +426,7 @@ theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
     exact cut.Y_sub (hY v hv)
   · intro L hL
     let i : {L // IsLawn P_pres L} := ⟨L, hL⟩
-    have hmem : ∀ {S T : Set α}, r i ∈ S →
-        (∀ v ∈ V(Q i), v ≠ r i → v ∈ T → v ∈ Zw p ∪ Zw q) →
+    have hmem : ∀ {S T : Set α}, r i ∈ S → (∀ v ∈ V(Q i), v ≠ r i → v ∈ T → v ∈ Zw p ∪ Zw q) →
         (∀ v ∈ V(Q i), v ∈ S ∨ v ∈ T) →
         {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ inS S ∪ S ∪ (Zw p ∪ Zw q) := by
       rintro S T hrS hT hST v ⟨hv, hsubv⟩

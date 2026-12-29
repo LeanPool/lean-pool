@@ -452,8 +452,7 @@ domains agree, the markings `μ` agree at each marked edge, and the patches `Δ`
 edge. For each edge of `G₀`, the label in `P₁` is bounded above by the label in `P₂`. -/
 theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     {P : GM04.Patchwork Ω α₀ β₀} {P₁ P₂ : GM04.Patchwork Ω α β}
-    {G₁' G₂' G₀ : RootedHypergraph α β}
-    (hsep₁ : P₁.G.IsSeparation G₁' G₀)
+    {G₁' G₂' G₀ : RootedHypergraph α β} (hsep₁ : P₁.G.IsSeparation G₁' G₀)
     (hsep₂ : P₂.G.IsSeparation G₂' G₀)
     (hroots : G₁'.roots = G₂'.roots)
     (hG₀_dom : ∀ e ∈ G₀.edgeSet, e ∈ P₁.dom ↔ e ∈ P₂.dom)
@@ -466,8 +465,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     (hη₁ : GM04.IsRealizableExpansion P P₁ η₁v η₁e)
     (he_G₀ : ∀ e ∈ P.G.edgeSet, η₁e e ∈ G₀.edgeSet)
     (hv_G₀ : ∀ v ∈ P.G.vertexSet, (η₁v v ∩ G₀.vertexSet).Nonempty) :
-    ∃ η₂v : α₀ → Set α,
-      GM04.IsRealizableExpansion P P₂ η₂v η₁e ∧
+    ∃ η₂v : α₀ → Set α, GM04.IsRealizableExpansion P P₂ η₂v η₁e ∧
       ∀ v ∈ P.G.vertexSet, η₂v v ∩ G₀.vertexSet = η₁v v ∩ G₀.vertexSet := by
   classical
   obtain ⟨hexp₁, H₁, hreal₁, hcomp₁⟩ := hη₁
@@ -490,8 +488,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     rw [(P₁.deleteEdges F).restrict_Δ hsep₁_del.isSeparation.right_le he,
       (P₂.deleteEdges F).restrict_Δ hsep₂_del.isSeparation.right_le he]
     exact hG₀_Δ e he.1
-  have hgr_del :
-      (feasibleGroupings ((P₁.deleteEdges F).restrict G₁')).groupings ⊆
+  have hgr_del : (feasibleGroupings ((P₁.deleteEdges F).restrict G₁')).groupings ⊆
         (feasibleGroupings ((P₂.deleteEdges F).restrict G₂')).groupings := by
     have hreal_iff : ∀ (P' : GM04.Patchwork Ω α β) (G' : RootedHypergraph α β)
         (hle' : G'.toHypergraph ≤ P'.G.toHypergraph)
@@ -499,8 +496,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
         (H : (⊤ : SimpleGraph α).Subgraph),
         ((P'.deleteEdges F).restrict G').IsRealization H ↔ (P'.restrict G').IsRealization H := by
       intro P' G' hle' hle'_del H
-      refine ⟨fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩,
-        fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩⟩
+      refine ⟨fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩, fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩⟩
       · have h := hδ e he
         change δ e ∈ ((P'.deleteEdges F).restrict G').Δ e at h
         rw [(P'.deleteEdges F).restrict_Δ hle'_del he] at h
@@ -534,8 +530,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
       have hw₀_H₂ : w₀ ∈ H₂.verts := hH₂_verts.symm ▸ hle₀₂.vertexSet_subset hw₀_G₀
       (GM04.component H₂ ⟨w₀, hw₀_H₂⟩).verts
     else ∅
-  have hη₂_comp : ∀ v ∈ P.G.vertexSet,
-      (∃ D, GM04.IsComponent H₂ D ∧ D.verts = η₂v v) ∧
+  have hη₂_comp : ∀ v ∈ P.G.vertexSet, (∃ D, GM04.IsComponent H₂ D ∧ D.verts = η₂v v) ∧
       η₂v v ∩ G₀.vertexSet = η₁v v ∩ G₀.vertexSet := by
     intro v hv
     let w₀ := (hv_G₀ v hv).choose
@@ -552,8 +547,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     simp only [Set.mem_inter_iff, GM04.component_verts, GM04.mem_componentVerts_iff]
     constructor
     · rintro ⟨⟨hx_H₂, hreach₂⟩, hx_G₀⟩
-      have hconn₂ : ConnectedIn H₂ w₀ x :=
-        connectedIn_iff.2 ⟨hw₀_H₂, hx_H₂, hreach₂⟩
+      have hconn₂ : ConnectedIn H₂ w₀ x := connectedIn_iff.2 ⟨hw₀_H₂, hx_H₂, hreach₂⟩
       have hconn₁ : ConnectedIn H₁ w₀ x := (hconn_G₀ w₀ hw₀_G₀ x hx_G₀).2 hconn₂
       obtain ⟨D₁', hD₁', hw₀_D₁', hx_D₁'⟩ := hconn₁
       have hD_eq : D₁' = D₁ := hD₁'.eq_of_mem hD₁ hw₀_D₁' (hD₁_verts ▸ hw₀_η₁)
@@ -589,8 +583,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
         rw [(hη₂_comp v₂ hv₂).2] at hw_D₂
         exact Set.disjoint_left.1 (hexp₁.vertex_disjoint v₁ hv₁ v₂ hv₂ hne) hw₁ hw_D₂.1
       edge_injOn := hexp₁.edge_injOn
-      mem_dom_iff := fun e he ↦
-        (hexp₁.mem_dom_iff e he).trans (hG₀_dom (η₁e e) (he_G₀ e he))
+      mem_dom_iff := fun e he ↦ (hexp₁.mem_dom_iff e he).trans (hG₀_dom (η₁e e) (he_G₀ e he))
       ends_nonempty := fun e he hnd v hinc ↦ by
         obtain ⟨v', hv', hinc₁⟩ := hexp₁.ends_nonempty e he hnd v hinc
         have he₀ : η₁e e ∈ G₀.edgeSet := he_G₀ e he
@@ -633,8 +626,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
       roots_length := by
         rw [hexp₁.roots_length, ← hsep₁.roots_right, hsep₂.roots_right]
       roots_mem := fun i hi hi₂ ↦ by
-        have hroots₁₂ : P₁.G.roots = P₂.G.roots :=
-          hsep₁.roots_right.symm.trans hsep₂.roots_right
+        have hroots₁₂ : P₁.G.roots = P₂.G.roots := hsep₁.roots_right.symm.trans hsep₂.roots_right
         have hi₁ : i < P₁.G.roots.length := hroots₁₂.symm ▸ hi₂
         have hmem₁ : P₁.G.roots[i] ∈ η₁v P.G.roots[i] := hexp₁.roots_mem i hi hi₁
         have hv'_G₀ : P₁.G.roots[i] ∈ G₀.vertexSet := by

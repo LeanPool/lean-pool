@@ -967,9 +967,7 @@ private theorem isRealization_join_separation
 
 /-- Verification of Graph Minors IV, Axiom 3 (`GM04.Axiom3`) for subhypergraphs of a robust
 patchwork `P` (Graph Minors IV, Section 9, pages 251–252). -/
-theorem axiom3_of_isRobust
-     [Preorder Ω]
-    {P : GM04.Patchwork Ω α β} (hrob : P.IsRobust) :
+theorem axiom3_of_isRobust [Preorder Ω] {P : GM04.Patchwork Ω α β} (hrob : P.IsRobust) :
     GM04.Axiom3 {H : RootedHypergraph α β | H.toHypergraph ≤ P.G.toHypergraph}
       (fun H₁ H₂ ↦ GM04.Simulated (P.restrict H₁) (P.restrict H₂)) := by
   classical
@@ -981,11 +979,9 @@ theorem axiom3_of_isRobust
   have hle₂ : G₂.toHypergraph ≤ G.toHypergraph := hsep.isSeparation.right_le
   have hX₁_eq : X₁ = (G₁.toHypergraph ∩ G₂.toHypergraph).vertexSet := hsep.rootSet_left
   have hX₂_roots : G₂.roots = G.roots := hsep.roots_right
-  have hX₁_sub : X₁ ⊆ G₂.vertexSet := by
-    rw [hX₁_eq]; exact Set.inter_subset_right
+  have hX₁_sub : X₁ ⊆ G₂.vertexSet := by rw [hX₁_eq]; exact Set.inter_subset_right
   have hX₂_sub : X₂ ⊆ G₂.vertexSet := G₂.roots_subset
-  have hX₁_card : X₁.ncard = k := by
-    rw [hX₁_eq]; exact hord
+  have hX₁_card : X₁.ncard = k := by rw [hX₁_eq]; exact hord
   have hrob₂ : (P.restrict G₂).IsRobust := isRobust_restrict hrob (hle₂.trans hG)
   have hcond1 : GM04.Theorem61Cond1 (P.restrict G₂) X₁ X₂ k :=
     routes_between_root_sets hsep hno_sep
@@ -1022,8 +1018,7 @@ theorem axiom3_of_isRobust
     refine Set.eq_of_subset_of_ncard_le hπ₁_sub ?_ G₁.rootSet_finite
     have hcard_range : (Set.range v₁).ncard = k := by
       rw [Set.ncard_range_of_injective hv₁_inj, Nat.card_fin]
-    have hset_eq : {v | v ∈ π₁} = Set.range v₁ := by
-      ext v; simp [π₁, List.mem_ofFn]
+    have hset_eq : {v | v ∈ π₁} = Set.range v₁ := by ext v; simp [π₁, List.mem_ofFn]
     rw [hset_eq, hcard_range, hX₁_card]
   let H_root : RootedHypergraph α β :=
     { toHypergraph := G₁.toHypergraph
@@ -1153,9 +1148,8 @@ theorem axiom3_of_isRobust
     · obtain ⟨j, rfl⟩ := hex
       rw [hηv_of_v₁ j]
       have hD'_sub_H : (D' j).verts ⊆ H_sub.verts := (hD'_comp j).le.1
-      obtain ⟨hclosed, hconn⟩ :=
-        (GM04.exists_isComponent_verts_eq_iff (hD'_comp j).verts_nonempty hD'_sub_H).1
-          ⟨D' j, hD'_comp j, rfl⟩
+      obtain ⟨hclosed, hconn⟩ := (GM04.exists_isComponent_verts_eq_iff (hD'_comp j).verts_nonempty
+        hD'_sub_H).1 ⟨D' j, hD'_comp j, rfl⟩
       refine ⟨fun a ha b hab ↦ ?_, fun a ha b hb ↦ (hconn a ha b hb).mono le_sup_right⟩
       rcases Subgraph.sup_adj.1 hab with hab₁ | hab₂
       · exact False.elim hab₁

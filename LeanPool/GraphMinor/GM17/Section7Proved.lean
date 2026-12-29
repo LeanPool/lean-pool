@@ -612,72 +612,34 @@ private theorem subpath_lies_in_terminal_cell
 
 /-- A linkage across the two sides of a partitioned disc restricts to the middle cell,
 preserving containment in the support of each original path. -/
-theorem path_family_restricts_to_middle_cell
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
-    (π : Portrayal G)
-    {Θ : Set π.S}
-    {Δ : Set π.S}
-    {n₁ : π.S}
-    {n₂ : π.S}
-    {p : ℕ}
-    (hΘ : Θ ∈ cuffs π.S)
-    (hn₁ : n₁ ∈ π.Γ.N ∩ Θ)
-    (hn₂ : n₂ ∈ π.Γ.N ∩ Θ)
-    (hinter_sub : ∀ n ∈ π.Γ.N ∩ (Θ ∩ discBd Δ),
-      π.borderPlus n₁ ∩ π.borderPlus n₂ ⊆ π.borderPlus n)
-    (hΘ_bd : Θ ⊆ bd π.S)
-    (P : Fin (p + 1) → PathFromTo (π.areaGraph Δ).skeleton (π.borderPlus n₁) (π.borderPlus n₂))
-    (m₁ : π.S)
-    (m₂ : π.S)
-    (c : Set π.S)
-    (I₁ : Set π.S)
-    (I₂ : Set π.S)
-    (N₁ : Set π.S)
-    (N₂ : Set π.S)
-    (hm₁_mem : m₁ ∈ π.Γ.N ∩ (Θ ∩ discBd Δ))
-    (hm₂_mem : m₂ ∈ π.Γ.N ∩ (Θ ∩ discBd Δ))
-    (hc_C : c ∈ π.Γ.C)
-    (htilde_c : tilde c = {m₁, m₂})
-    (hI₁_sub : I₁ ⊆ Θ ∩ discBd Δ)
-    (hI₂_sub : I₂ ⊆ Θ ∩ discBd Δ)
-    (hdisj_I : Disjoint I₁ I₂)
-    (hm₁_I₁ : m₁ ∈ I₁)
-    (hm₂_I₂ : m₂ ∈ I₂)
-    (hN₁_sub : N₁ ⊆ (π.Γ.N ∩ Δ) \ bd π.S)
-    (hN₂_sub : N₂ ⊆ (π.Γ.N ∩ Δ) \ bd π.S)
-    (hdisj_N : Disjoint N₁ N₂)
-    (hord_I : ∀ n ∈ I₁ ∩ π.Γ.N, ∀ n' ∈ I₂ ∩ π.Γ.N, (n ≠ n₁ → n ≠ m₁ → GM19.InOrderOn Θ n₁ n m₁ n')
-      ∧ (m₁ ≠ n₁ → n' ≠ n₂ → GM19.InOrderOn Θ n₁ m₁ n' n₂) ∧ (n' ≠ m₂ → n' ≠ n₂ → GM19.InOrderOn Θ
-      n m₂ n' n₂) ∧ (n ≠ n₁ → m₂ ≠ n₂ → GM19.InOrderOn Θ n₁ n m₂ n₂))
-    (c₁_end : Set π.S)
-    (hc₁_C : c₁_end ∈ π.Γ.C)
-    (hc₁_Δ : c₁_end ⊆ Δ)
-    (hc₁_bd : (c₁_end ∩ bd π.S).Nonempty)
-    (hn₁_c₁ : n₁ ∈ tilde c₁_end)
-    (c₂_end : Set π.S)
-    (hc₂_C : c₂_end ∈ π.Γ.C)
-    (hc₂_Δ : c₂_end ⊆ Δ)
-    (hc₂_bd : (c₂_end ∩ bd π.S).Nonempty)
-    (hn₂_c₂ : n₂ ∈ tilde c₂_end)
-    (hborder_split : ∀ d ∈ π.Γ.C, d ⊆ Δ → (d ∩ bd π.S).Nonempty → d ≠ c → tilde d ⊆ I₁ ∨ tilde d ⊆
-      I₂)
-    (hint_split : ∀ d ∈ π.Γ.C, d ⊆ Δ → ¬(d ∩ bd π.S).Nonempty → (fun d => {n | n ∈ tilde d ∩
-      π.domγ ∧ ∃ l, (fun d l => 2 ≤ {z | z ∈ (P l).walk.support ∧ z ∈ π.nodeVertex '' (tilde d ∩
-      π.domγ)}.ncard) d l ∧ π.nodeVertex n ∈ (P l).walk.support}) d ⊆ N₁ ∪ I₁ ∨ (fun d => {n | n ∈
-      tilde d ∩ π.domγ ∧ ∃ l, (fun d l => 2 ≤ {z | z ∈ (P l).walk.support ∧ z ∈ π.nodeVertex ''
-      (tilde d ∩ π.domγ)}.ncard) d l ∧ π.nodeVertex n ∈ (P l).walk.support}) d ⊆ N₂ ∪ I₂)
-    (hc_bd : (c ∩ bd π.S).Nonempty)
-    (hbp₁_sub_B₁ : π.borderPlus n₁ ⊆ (⋃ n ∈ I₁ ∩ π.Γ.N, π.borderPlus n))
-    (hbp₂_sub_B₂ : π.borderPlus n₂ ⊆ (⋃ n ∈ I₂ ∩ π.Γ.N, π.borderPlus n))
-    (hbp_m₁_sub_B₁ : π.borderPlus m₁ ⊆ (⋃ n ∈ I₁ ∩ π.Γ.N, π.borderPlus n))
-    (hbp_m₂_sub_B₂ : π.borderPlus m₂ ⊆ (⋃ n ∈ I₂ ∩ π.Γ.N, π.borderPlus n)) :
-    ∀ j : Fin (p + 1),
-      ∃ Q' : PathFromTo (π.cellGraph c).skeleton (π.borderPlus m₁) (π.borderPlus m₂),
-        {z | z ∈ Q'.walk.support} ⊆ {z | z ∈ (P j).walk.support} ∧
-          Q'.first ∈ ⋃ n ∈ I₁ ∩ π.Γ.N, π.borderPlus n ∧
-          Q'.last ∈ ⋃ n ∈ I₂ ∩ π.Γ.N, π.borderPlus n := by
+theorem path_family_restricts_to_middle_cell {α : Type u} {β : Type v} {G : Hypergraph α β} (π :
+    Portrayal G) {Θ : Set π.S} {Δ : Set π.S} {n₁ : π.S} {n₂ : π.S} {p : ℕ} (hΘ : Θ ∈ cuffs π.S)
+    (hn₁ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂ : n₂ ∈ π.Γ.N ∩ Θ) (hinter_sub : ∀ n ∈ π.Γ.N ∩ (Θ ∩ discBd Δ),
+    π.borderPlus n₁ ∩ π.borderPlus n₂ ⊆ π.borderPlus n) (hΘ_bd : Θ ⊆ bd π.S) (P : Fin (p + 1) →
+    PathFromTo (π.areaGraph Δ).skeleton (π.borderPlus n₁) (π.borderPlus n₂)) (m₁ : π.S) (m₂ : π.S)
+    (c : Set π.S) (I₁ : Set π.S) (I₂ : Set π.S) (N₁ : Set π.S) (N₂ : Set π.S) (hm₁_mem : m₁ ∈
+    π.Γ.N ∩ (Θ ∩ discBd Δ)) (hm₂_mem : m₂ ∈ π.Γ.N ∩ (Θ ∩ discBd Δ)) (hc_C : c ∈ π.Γ.C) (htilde_c :
+    tilde c = {m₁, m₂}) (hI₁_sub : I₁ ⊆ Θ ∩ discBd Δ) (hI₂_sub : I₂ ⊆ Θ ∩ discBd Δ) (hdisj_I :
+    Disjoint I₁ I₂) (hm₁_I₁ : m₁ ∈ I₁) (hm₂_I₂ : m₂ ∈ I₂) (hN₁_sub : N₁ ⊆ (π.Γ.N ∩ Δ) \ bd π.S)
+    (hN₂_sub : N₂ ⊆ (π.Γ.N ∩ Δ) \ bd π.S) (hdisj_N : Disjoint N₁ N₂) (hord_I : ∀ n ∈ I₁ ∩ π.Γ.N, ∀
+    n' ∈ I₂ ∩ π.Γ.N, (n ≠ n₁ → n ≠ m₁ → GM19.InOrderOn Θ n₁ n m₁ n') ∧ (m₁ ≠ n₁ → n' ≠ n₂ →
+    GM19.InOrderOn Θ n₁ m₁ n' n₂) ∧ (n' ≠ m₂ → n' ≠ n₂ → GM19.InOrderOn Θ n m₂ n' n₂) ∧ (n ≠ n₁ →
+    m₂ ≠ n₂ → GM19.InOrderOn Θ n₁ n m₂ n₂)) (c₁_end : Set π.S) (hc₁_C : c₁_end ∈ π.Γ.C) (hc₁_Δ :
+    c₁_end ⊆ Δ) (hc₁_bd : (c₁_end ∩ bd π.S).Nonempty) (hn₁_c₁ : n₁ ∈ tilde c₁_end) (c₂_end : Set
+    π.S) (hc₂_C : c₂_end ∈ π.Γ.C) (hc₂_Δ : c₂_end ⊆ Δ) (hc₂_bd : (c₂_end ∩ bd π.S).Nonempty)
+    (hn₂_c₂ : n₂ ∈ tilde c₂_end) (hborder_split : ∀ d ∈ π.Γ.C, d ⊆ Δ → (d ∩ bd π.S).Nonempty → d ≠
+    c → tilde d ⊆ I₁ ∨ tilde d ⊆ I₂) (hint_split : ∀ d ∈ π.Γ.C, d ⊆ Δ → ¬(d ∩ bd π.S).Nonempty →
+    (fun d => {n | n ∈ tilde d ∩ π.domγ ∧ ∃ l, (fun d l => 2 ≤ {z | z ∈ (P l).walk.support ∧ z ∈
+    π.nodeVertex '' (tilde d ∩ π.domγ)}.ncard) d l ∧ π.nodeVertex n ∈ (P l).walk.support}) d ⊆ N₁
+    ∪ I₁ ∨ (fun d => {n | n ∈ tilde d ∩ π.domγ ∧ ∃ l, (fun d l => 2 ≤ {z | z ∈ (P l).walk.support
+    ∧ z ∈ π.nodeVertex '' (tilde d ∩ π.domγ)}.ncard) d l ∧ π.nodeVertex n ∈ (P l).walk.support}) d
+    ⊆ N₂ ∪ I₂) (hc_bd : (c ∩ bd π.S).Nonempty) (hbp₁_sub_B₁ : π.borderPlus n₁ ⊆ (⋃ n ∈ I₁ ∩ π.Γ.N,
+    π.borderPlus n)) (hbp₂_sub_B₂ : π.borderPlus n₂ ⊆ (⋃ n ∈ I₂ ∩ π.Γ.N, π.borderPlus n))
+    (hbp_m₁_sub_B₁ : π.borderPlus m₁ ⊆ (⋃ n ∈ I₁ ∩ π.Γ.N, π.borderPlus n)) (hbp_m₂_sub_B₂ :
+    π.borderPlus m₂ ⊆ (⋃ n ∈ I₂ ∩ π.Γ.N, π.borderPlus n)) : ∀ j : Fin (p + 1), ∃ Q' : PathFromTo
+    (π.cellGraph c).skeleton (π.borderPlus m₁) (π.borderPlus m₂), {z | z ∈ Q'.walk.support} ⊆ {z |
+    z ∈ (P j).walk.support} ∧ Q'.first ∈ ⋃ n ∈ I₁ ∩ π.Γ.N, π.borderPlus n ∧ Q'.last ∈ ⋃ n ∈ I₂ ∩
+    π.Γ.N, π.borderPlus n := by
   let activeFor := fun d l => 2 ≤ {z | z ∈ (P l).walk.support ∧ z ∈ π.nodeVertex '' (tilde d ∩
     π.domγ)}.ncard
   let e := fun d => {n | n ∈ tilde d ∩ π.domγ ∧ ∃ l, activeFor d l ∧ π.nodeVertex n ∈ (P
@@ -685,18 +647,15 @@ theorem path_family_restricts_to_middle_cell
   let B₁ := ⋃ n ∈ I₁ ∩ π.Γ.N, π.borderPlus n
   let B₂ := ⋃ n ∈ I₂ ∩ π.Γ.N, π.borderPlus n
   intro j
-  let Pj_B : PathFromTo (π.areaGraph Δ).skeleton B₁ B₂ :=
-    ⟨(P j).first, (P j).last, (P j).walk, (P j).isPath,
-     hbp₁_sub_B₁ (P j).first_mem, hbp₂_sub_B₂ (P j).last_mem⟩
+  let Pj_B : PathFromTo (π.areaGraph Δ).skeleton B₁ B₂ := ⟨(P j).first, (P j).last, (P j).walk, (P
+    j).isPath, hbp₁_sub_B₁ (P j).first_mem, hbp₂_sub_B₂ (P j).last_mem⟩
   obtain ⟨Q, hQ_sub, hQ_int, hQ_inter⟩ := exists_minimal_subpath_from_to Pj_B
   by_cases hst : Q.first = Q.last
-  · have hSingletonPath :
-        ∃ Q' : PathFromTo (π.cellGraph c).skeleton (π.borderPlus m₁) (π.borderPlus m₂),
-          {z | z ∈ Q'.walk.support} ⊆ {z | z ∈ (P j).walk.support} ∧
-            Q'.first ∈ B₁ ∧ Q'.last ∈ B₂ := by
+  · have hSingletonPath : ∃ Q' : PathFromTo (π.cellGraph c).skeleton (π.borderPlus m₁)
+        (π.borderPlus m₂), {z | z ∈ Q'.walk.support} ⊆ {z | z ∈ (P j).walk.support} ∧ Q'.first ∈
+        B₁ ∧ Q'.last ∈ B₂ := by
       exact common_boundary_vertex_yields_trivial_path (α := α) (β := β) (G := G) π (Θ := Θ) (Δ
-        := Δ) (n₁ := n₁) (n₂ := n₂) (p := p) hΘ hn₁ hn₂
-        hinter_sub P m₁ m₂ c I₁ I₂ hm₁_mem hm₂_mem
+        := Δ) (n₁ := n₁) (n₂ := n₂) (p := p) hΘ hn₁ hn₂ hinter_sub P m₁ m₂ c I₁ I₂ hm₁_mem hm₂_mem
         hI₁_sub hI₂_sub hord_I j Q hQ_sub hst
     exact hSingletonPath
   · -- Case 2: `s_j ≠ t_j` (page 180).
@@ -707,15 +666,12 @@ theorem path_family_restricts_to_middle_cell
         ∀ {x y : α}, x ∈ (P j).walk.support → y ∈ (P j).walk.support → x ≠ y →
         ∀ {e₀ : β}, (π.cellGraph d).Inc e₀ x → (π.cellGraph d).Inc e₀ y →
         activeFor d j := by
-      exact interior_cell_active_of_path_edge (α := α) (β := β) (G := G) π (Δ := Δ) (n₁
-        := n₁) (n₂ := n₂) (p := p) P c₁_end hc₁_C hc₁_Δ hc₁_bd hn₁_c₁ c₂_end hc₂_C hc₂_Δ hc₂_bd
-        hn₂_c₂ j
+      exact interior_cell_active_of_path_edge (α := α) (β := β) (G := G) π (Δ := Δ) (n₁ := n₁) (n₂
+        := n₂) (p := p) P c₁_end hc₁_C hc₁_Δ hc₁_bd hn₁_c₁ c₂_end hc₂_C hc₂_Δ hc₂_bd hn₂_c₂ j
     -- Partition the active cells of `I_Δ` into `D₁`, `D₂`, and `{c}`.
-    let D₁ : Set (Set π.S) :=
-      {d ∈ I_Δ | ((d ∩ bd π.S).Nonempty ∧ d ≠ c ∧ tilde d ⊆ I₁) ∨
+    let D₁ : Set (Set π.S) := {d ∈ I_Δ | ((d ∩ bd π.S).Nonempty ∧ d ≠ c ∧ tilde d ⊆ I₁) ∨
         (¬ (d ∩ bd π.S).Nonempty ∧ activeFor d j ∧ e d ⊆ N₁ ∪ I₁)}
-    let D₂ : Set (Set π.S) :=
-      {d ∈ I_Δ | ((d ∩ bd π.S).Nonempty ∧ d ≠ c ∧ tilde d ⊆ I₂) ∨
+    let D₂ : Set (Set π.S) := {d ∈ I_Δ | ((d ∩ bd π.S).Nonempty ∧ d ≠ c ∧ tilde d ⊆ I₂) ∨
         (¬ (d ∩ bd π.S).Nonempty ∧ activeFor d j ∧ e d ⊆ N₂ ∪ I₂)}
     let H₁ := π.cellsUnion D₁
     let H₂ := π.cellsUnion D₂
@@ -743,10 +699,8 @@ theorem path_family_restricts_to_middle_cell
         rw [mem_iUnion₂] at he₁ he₂
         rcases he₁ with ⟨d₁, ⟨hd₁, hd₁_C⟩, he₁⟩
         rcases he₂ with ⟨d₂, ⟨hd₂, hd₂_C⟩, he₂⟩
-        exact Set.disjoint_left.mp
-          (π.p1_disjoint d₁ hd₁_C d₂ hd₂_C (fun h => Set.disjoint_left.mp hdisj_D₁_D₂ hd₁
-            (h ▸ hd₂)))
-          he₁ he₂
+        exact Set.disjoint_left.mp (π.p1_disjoint d₁ hd₁_C d₂ hd₂_C (fun h => Set.disjoint_left.mp
+          hdisj_D₁_D₂ hd₁ (h ▸ hd₂))) he₁ he₂
       · rw [Set.disjoint_left]
         intro e₀ he₁ hec
         change e₀ ∈ ⋃ d ∈ _, _ at he₁
@@ -829,8 +783,7 @@ theorem path_family_restricts_to_middle_cell
           rcases hn_tc with rfl | rfl
           · exact hnm₁ rfl
           · exact Set.disjoint_left.mp hdisj_I hn_I₁.1 hm₂_I₂
-        obtain ⟨m', hm'_tc, hsm'⟩ :=
-          π.p6_borderPlus hc_C hc_bd hs_Hc ⟨d₁, hd₁_C, hd₁_ne_c, hsd₁⟩
+        obtain ⟨m', hm'_tc, hsm'⟩ := π.p6_borderPlus hc_C hc_bd hs_Hc ⟨d₁, hd₁_C, hd₁_ne_c, hsd₁⟩
         rw [htilde_c] at hm'_tc
         rcases hm'_tc with rfl | rfl
         · exact hsm'
@@ -854,8 +807,7 @@ theorem path_family_restricts_to_middle_cell
           rcases hn'_tc with rfl | rfl
           · exact Set.disjoint_left.mp hdisj_I hm₁_I₁ hn'_I₂.1
           · exact hn'm₂ rfl
-        obtain ⟨m', hm'_tc, htm'⟩ :=
-          π.p6_borderPlus hc_C hc_bd ht_Hc ⟨d₂, hd₂_C, hd₂_ne_c, htd₂⟩
+        obtain ⟨m', hm'_tc, htm'⟩ := π.p6_borderPlus hc_C hc_bd ht_Hc ⟨d₂, hd₂_C, hd₂_ne_c, htd₂⟩
         rw [htilde_c] at hm'_tc
         rcases hm'_tc with rfl | rfl
         · exfalso
@@ -1516,36 +1468,23 @@ $G$ resembling $\pi$."
 The Lean proof constructs the disc replacement and the existential conclusion records centrality
 and resemblance. It also records the alternative used in (8.3). Either $\pi'$ is truer than
 $\pi$, or $\Delta \cap N(\Gamma) \subseteq F$ and $\Delta$ includes exactly one cell of $\Gamma$. -/
-theorem theorem_7_4_proof
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ}
-    (h𝒯 : IsTangle G θ 𝒯)
-    (π : Portrayal G)
-    (hc : π.IsCentral 𝒯)
-    (hred : π.IsRedundant 𝒯 θ (2 * p + 3))
-    (hwarp : π.warp ≤ p)
-    (hθ : 4 * p + 5 < θ)
-    {F Δ : Set π.S} {n₁ n₂ : π.S}
-    (hnorm : π.Γ.IsNormal F) (hF : IsLineWithEnds F n₁ n₂)
-    (hFbd : F ∩ bd π.S = {n₁, n₂}) (hFN : F ∩ π.Γ.N = {n₁, n₂})
-    (hΔ : IsClosedDisc Δ) (hF_bd : F ⊆ discBd Δ) (hbd_sub : discBd Δ ⊆ F ∪ bd π.S)
-    (hsmall : IsSmallWrt 𝒯 (π.areaGraph Δ)) :
-    ∃ π' : Portrayal G,
-      π'.IsCentral 𝒯 ∧
-      π'.Resembles π ∧
-      (π'.IsTruer π ∨ (Δ ∩ π.Γ.N ⊆ F ∧ {c ∈ π.Γ.C | c ⊆ Δ}.ncard = 1)) := by
+theorem theorem_7_4_proof {α : Type u} {β : Type v} {G : Hypergraph α β}
+    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ} (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
+    (hc : π.IsCentral 𝒯) (hred : π.IsRedundant 𝒯 θ (2 * p + 3)) (hwarp : π.warp ≤ p) (hθ : 4 * p +
+    5 < θ) {F Δ : Set π.S} {n₁ n₂ : π.S} (hnorm : π.Γ.IsNormal F) (hF : IsLineWithEnds F n₁ n₂)
+    (hFbd : F ∩ bd π.S = {n₁, n₂}) (hFN : F ∩ π.Γ.N = {n₁, n₂}) (hΔ : IsClosedDisc Δ) (hF_bd : F ⊆
+    discBd Δ) (hbd_sub : discBd Δ ⊆ F ∪ bd π.S) (hsmall : IsSmallWrt 𝒯 (π.areaGraph Δ)) : ∃ π' :
+    Portrayal G, π'.IsCentral 𝒯 ∧ π'.Resembles π ∧ (π'.IsTruer π ∨ (Δ ∩ π.Γ.N ⊆ F ∧ {c ∈ π.Γ.C | c
+    ⊆ Δ}.ncard = 1)) := by
   classical
   have : CompactSpace π.S := π.isSurface.1
   have : T2Space π.S := π.isSurface.2.1
   have hne : n₁ ≠ n₂ := ne_of_isLineWithEnds hF
-  obtain ⟨Γ', Θ, F'',
-      hU', hN'_cl, hN'_eq, hΘ, hn₁_Θ, hn₂_Θ, hbd_Θ, hΔ_bd, hF', hF''_line, hF''_boundary,
-      hF''_pair, _, hdich, htilde_I₂,
-      hc'_mem, hc'_Θ, htilde_c', hC', hc'_not_I₂,
-      ⟨c₁_end, hc₁_C, hc₁_Δ, hc₁_bd, hn₁_c₁⟩,
-      ⟨c₂_end, hc₂_C, hc₂_Δ, hc₂_bd, hn₂_c₂⟩⟩ :=
+  obtain ⟨Γ', Θ, F'', hU', hN'_cl, hN'_eq, hΘ, hn₁_Θ, hn₂_Θ, hbd_Θ, hΔ_bd, hF', hF''_line,
+    hF''_boundary, hF''_pair, _, hdich, htilde_I₂, hc'_mem, hc'_Θ, htilde_c', hC', hc'_not_I₂,
+    ⟨c₁_end, hc₁_C, hc₁_Δ, hc₁_bd, hn₁_c₁⟩, ⟨c₂_end, hc₂_C, hc₂_Δ, hc₂_bd, hn₂_c₂⟩⟩ :=
     GraphMinor.GM17.normalIArcReplaceDisc π.S π.isSurface π.Γ n₁ n₂ F Δ hnorm hF hFbd hFN hΔ hF_bd
-      hbd_sub
+    hbd_sub
   let c' := Δ \ {n₁, n₂}
   let F' := discBd Δ ∩ Θ
   let I₁ : Set (Set π.S) := {c ∈ π.Γ.C | c ⊆ Δ}
@@ -1560,12 +1499,10 @@ theorem theorem_7_4_proof
   have hn₁_N' : n₁ ∈ Γ'.N ∩ bd π.S := ⟨hN'_eq ▸ Or.inr (mem_insert _ _), hn₁_bd.2⟩
   have hn₂_N' : n₂ ∈ Γ'.N ∩ bd π.S := ⟨hN'_eq ▸ Or.inr (mem_insert_of_mem _ rfl), hn₂_bd.2⟩
   obtain ⟨hpart, hdisj_I⟩ := cells_partitioned_by_disc π.Γ hdich
-  have hbp₁_sub_Δ : π.borderPlus n₁ ⊆ (π.areaGraph Δ).vertexSet :=
-    (π.borderPlus_subset_cellGraph hc₁_C hc₁_bd hn₁_c₁).trans
-      (fun _ hv => mem_biUnion ⟨⟨hc₁_C, hc₁_Δ⟩, hc₁_C⟩ hv)
-  have hbp₂_sub_Δ : π.borderPlus n₂ ⊆ (π.areaGraph Δ).vertexSet :=
-    (π.borderPlus_subset_cellGraph hc₂_C hc₂_bd hn₂_c₂).trans
-      (fun _ hv => mem_biUnion ⟨⟨hc₂_C, hc₂_Δ⟩, hc₂_C⟩ hv)
+  have hbp₁_sub_Δ : π.borderPlus n₁ ⊆ (π.areaGraph Δ).vertexSet := (π.borderPlus_subset_cellGraph
+    hc₁_C hc₁_bd hn₁_c₁).trans (fun _ hv => mem_biUnion ⟨⟨hc₁_C, hc₁_Δ⟩, hc₁_C⟩ hv)
+  have hbp₂_sub_Δ : π.borderPlus n₂ ⊆ (π.areaGraph Δ).vertexSet := (π.borderPlus_subset_cellGraph
+    hc₂_C hc₂_bd hn₂_c₂).trans (fun _ hv => mem_biUnion ⟨⟨hc₂_C, hc₂_Δ⟩, hc₂_C⟩ hv)
   have hbp_c'_sub_Δ : ∀ {n : π.S}, n ∈ tilde c' → π.borderPlus n ⊆ (π.areaGraph Δ).vertexSet := by
     intro n hn
     change n ∈ tilde (Δ \ {n₁, n₂}) at hn
@@ -1615,8 +1552,7 @@ theorem theorem_7_4_proof
       change cellG c = π.cellGraph c
       dsimp only [cellG]
       exact ite_eq_right hne_c
-    have hnt_N' : ∀ {n : π.S}, n ∈ tilde c → n ∈ Γ'.N :=
-      fun hn => htilde_I₂ c hc_I₂.1 hc_I₂.2 hn
+    have hnt_N' : ∀ {n : π.S}, n ∈ tilde c → n ∈ Γ'.N := fun hn => htilde_I₂ c hc_I₂.1 hc_I₂.2 hn
     have hiff : ∀ q : ℕ, π'.CellWarpLE c q ↔ π.CellWarpLE c q := by
       intro q
       simp only [Portrayal.CellWarpLE, hcg]
@@ -1650,10 +1586,8 @@ theorem theorem_7_4_proof
       simp [cellG]
     rw [hbp'_eq hu₁_N', hbp'_eq hu₂_N', hcg_c']
     clear hu₁ hu₂ hu₁_N' hu₂_N'
-    have hu₁_Θ : u₁ ∈ π.Γ.N ∩ Θ := by
-      rcases hu₁_pair with h | h <;> rw [h] <;> assumption
-    have hu₂_Θ : u₂ ∈ π.Γ.N ∩ Θ := by
-      rcases hu₂_pair with h | h <;> rw [h] <;> assumption
+    have hu₁_Θ : u₁ ∈ π.Γ.N ∩ Θ := by rcases hu₁_pair with h | h <;> rw [h] <;> assumption
+    have hu₂_Θ : u₂ ∈ π.Γ.N ∩ Θ := by rcases hu₂_pair with h | h <;> rw [h] <;> assumption
     have hu₁_bd : u₁ ∈ π.Γ.N ∩ bd π.S := ⟨hu₁_Θ.1, hΘ_bd hu₁_Θ.2⟩
     have hu₂_bd : u₂ ∈ π.Γ.N ∩ bd π.S := ⟨hu₂_Θ.1, hΘ_bd hu₂_Θ.2⟩
     refine ⟨hbs_le_q hu₁_Θ, hbs_le_q hu₂_Θ, fun hcard₁ hcard₂ => ?_⟩
@@ -1671,8 +1605,7 @@ theorem theorem_7_4_proof
     rintro r ⟨c, hc_mem, hc_Θ', rfl⟩
     rw [hC'] at hc_mem
     rcases hc_mem with rfl | hc_I₂
-    · have hΘ'_eq : Θ' = Θ :=
-        (Γ'.border_cell_subset_cuff hc'_mem hΘ hc'_Θ).2.2.2.2 Θ' hΘ' hc_Θ'
+    · have hΘ'_eq : Θ' = Θ := (Γ'.border_cell_subset_cuff hc'_mem hΘ hc'_Θ).2.2.2.2 Θ' hΘ' hc_Θ'
       exact hΘ'_eq ▸ hcw_c'
     · have hΘ'_bd : Θ' ⊆ bd π.S := by
         rcases hΘ' with ⟨x₀, _, rfl⟩
@@ -1728,8 +1661,7 @@ theorem theorem_7_4_proof
     -- Every cell `c ∈ I₁` must be a border cell.
     obtain ⟨hI₁_border, hΔ_N_pair⟩ :=
       disc_has_no_internal_cells_or_new_nodes_of_count_eq π.Γ Γ' hC' hc'_bd hN'_eq hdisj_I
-        htruth_sub_lt4
-        (fun i hi => by
+        htruth_sub_lt4 (fun i hi => by
           have htr := htruth_eq i
           simpa only [Portrayal.truth, hi, ↓reduceIte] using htr)
         (by simpa [Portrayal.truth] using htruth_eq ⟨4, by decide⟩)

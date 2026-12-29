@@ -675,22 +675,18 @@ private theorem pulled_cap_boundary
 
 /-- If `C, C' ∈ cuffs S` are distinct (`C ≠ C'`) and `F ⊆ S` is an `O`-arc that surrounds `C`
 and is planar in `Σ + C'̂`, then `Nonempty (S ≃ₜ SurfaceModel 0 0 2)`. -/
-theorem surroundsCuff_and_planarInCappedCuff_imp_cylinder
-    (hS : IsSurface S) [ConnectedSpace S] {C C' F : Set S}
-    (hC : C ∈ cuffs S) (hC' : C' ∈ cuffs S) (hne : C ≠ C')
-    (hF : IsOArc F) (hFC : SurroundsCuff F C) (hFC' : IsPlanarInCappedCuff C' F) :
-    Nonempty (S ≃ₜ SurfaceModel 0 0 2) := by
+theorem surroundsCuff_and_planarInCappedCuff_imp_cylinder (hS : IsSurface S) [ConnectedSpace S]
+    {C C' F : Set S} (hC : C ∈ cuffs S) (hC' : C' ∈ cuffs S) (hne : C ≠ C') (hF : IsOArc F) (hFC :
+    SurroundsCuff F C) (hFC' : IsPlanarInCappedCuff C' F) : Nonempty (S ≃ₜ SurfaceModel 0 0 2) :=
+    by
   have : CompactSpace S := hS.1
   have : T2Space S := hS.2.1
   have hdisj_CC' : Disjoint C C' := disjoint_cuffs hC hC' hne
-  obtain ⟨S₁, _, ι₁, Δ₁, hS₁, hι₁, hΔ₁, hcov₁, hmeet₁, hbdΔ₁, hbdS₁⟩ :=
-    paste_disc S C hS hC
+  obtain ⟨S₁, _, ι₁, Δ₁, hS₁, hι₁, hΔ₁, hcov₁, hmeet₁, hbdΔ₁, hbdS₁⟩ := paste_disc S C hS hC
   have : T2Space S₁ := hS₁.2.1
-  have hCap₁ : IsCappedCuff C S₁ ι₁ Δ₁ :=
-    ⟨hC, hS₁, hι₁.toIsEmbedding, hΔ₁, hbdΔ₁, hcov₁, hmeet₁⟩
+  have hCap₁ : IsCappedCuff C S₁ ι₁ Δ₁ := ⟨hC, hS₁, hι₁.toIsEmbedding, hΔ₁, hbdΔ₁, hcov₁, hmeet₁⟩
   have : ConnectedSpace S₁ := hCap₁.connectedSpace hS
-  have hC'₁ : ι₁ '' C' ∈ cuffs S₁ :=
-    image_cuff_of_cappedCuff hC hC' hne hι₁ hbdS₁
+  have hC'₁ : ι₁ '' C' ∈ cuffs S₁ := image_cuff_of_cappedCuff hC hC' hne hι₁ hbdS₁
   obtain ⟨S₂, _, ι₂, Δ₂, hS₂, hι₂, hΔ₂, hcov₂, hmeet₂, hbdΔ₂, hbdS₂⟩ :=
     paste_disc S₁ (ι₁ '' C') hS₁ hC'₁
   have : CompactSpace S₂ := hS₂.1
@@ -703,8 +699,7 @@ theorem surroundsCuff_and_planarInCappedCuff_imp_cylinder
   have hF₁_pl : IsPlanar (ι₁ '' F) := hFC.2.1.2.2 S₁ ι₁ Δ₁ hCap₁
   have hF₁_null : IsNullHomotopicOArc (ι₁ '' F) :=
     (isPlanar_iff_isNullHomotopicOArc_of_isOArc hS₁ hF₁_oArc).mp hF₁_pl
-  obtain ⟨E₁', hE₁'_disc, hE₁'_bd⟩ :=
-    nullHomotopicOArc_bounds_disc hS₁ hF₁_oArc hF₁_null
+  obtain ⟨E₁', hE₁'_disc, hE₁'_bd⟩ := nullHomotopicOArc_bounds_disc hS₁ hF₁_oArc hF₁_null
   have hdisj_int₁ : Disjoint (discInt Δ₁) (discBd E₁') := by
     rw [hE₁'_bd]
     refine disjoint_left.mpr ?_
@@ -773,8 +768,7 @@ theorem surroundsCuff_and_planarInCappedCuff_imp_cylinder
     obtain ⟨w, hw, heq⟩ := this
     exact disjoint_left.mp hdisj_Δ₁_C' (hι₂.injective heq ▸ hyΔ₁) hw
   let W₂ : Set S₂ := range (ι₂ ∘ ι₁) ∪ Δ₂
-  have hW₂_closed : IsClosed W₂ :=
-    ((hι₂.comp hι₁).isClosed_range).union hΔ₂.isCompact.isClosed
+  have hW₂_closed : IsClosed W₂ := ((hι₂.comp hι₁).isClosed_range).union hΔ₂.isCompact.isClosed
   have : CompactSpace W₂ := isCompact_iff_compactSpace.mp hW₂_closed.isCompact
   have hW₂_eq_compl : W₂ = (discInt D₁)ᶜ := by
     ext z
@@ -819,8 +813,7 @@ theorem surroundsCuff_and_planarInCappedCuff_imp_cylinder
     obtain ⟨φΔ₂⟩ := id hΔ₂
     have : CompactSpace Δ₂ := isCompact_iff_compactSpace.mp hΔ₂.isCompact
     refine ⟨Homeomorph.trans φΔ₂ ?_⟩
-    exact Continuous.homeoOfEquivCompactToT2
-      (f := {
+    exact Continuous.homeoOfEquivCompactToT2 (f := {
         toFun := fun z => ⟨⟨z.val, hΔ₂_sub_W₂ z.property⟩, z.property⟩
         invFun := fun w => ⟨w.val.val, w.property⟩
         left_inv := fun _ => rfl
@@ -831,8 +824,7 @@ theorem surroundsCuff_and_planarInCappedCuff_imp_cylinder
     simp only [j₂, Δ₂', mem_union, mem_range, Subtype.ext_iff, mem_preimage, mem_univ, iff_true]
     exact hzW₂
   have hbd_Δ₂' : discBd Δ₂' = j₂ '' C' := by
-    exact pulled_cap_boundary S₁ ι₁ S₂ ι₂ Δ₂ hbdΔ₂ W₂ j₂ (fun _ => rfl)
-      hΔ₂_sub_W₂ hΔ₂'_disc
+    exact pulled_cap_boundary S₁ ι₁ S₂ ι₂ Δ₂ hbdΔ₂ W₂ j₂ (fun _ => rfl) hΔ₂_sub_W₂ hΔ₂'_disc
   have hCap_W₂ : IsCappedCuff C' W₂ j₂ Δ₂' :=
     ⟨hC', hW₂_surf, hj₂_emb, hΔ₂'_disc, hbd_Δ₂', hcov_W₂,
       second_cap_intersects_surface_in_cuff S₁ ι₁ S₂ ι₂ Δ₂ hmeet₂ W₂ j₂ (fun _ => rfl)⟩
@@ -841,8 +833,7 @@ theorem surroundsCuff_and_planarInCappedCuff_imp_cylinder
   have hF_W₂_pl : IsPlanar (j₂ '' F) := hFC'.2.2 W₂ j₂ Δ₂' hCap_W₂
   have hF_W₂_null : IsNullHomotopicOArc (j₂ '' F) :=
     (isPlanar_iff_isNullHomotopicOArc_of_isOArc hW₂_surf hF_W₂_oArc).mp hF_W₂_pl
-  obtain ⟨E₂', hE₂'_disc, hE₂'_bd⟩ :=
-    nullHomotopicOArc_bounds_disc hW₂_surf hF_W₂_oArc hF_W₂_null
+  obtain ⟨E₂', hE₂'_disc, hE₂'_bd⟩ := nullHomotopicOArc_bounds_disc hW₂_surf hF_W₂_oArc hF_W₂_null
   let E₂ : Set S₂ := Subtype.val '' E₂'
   have hE₂_disc : IsClosedDisc E₂ ∧ discBd E₂ = ι₂ '' (ι₁ '' F) := by
     obtain ⟨d', hd'c, hd'l⟩ := exists_inv_of_compactOn hE₂'_disc.isCompact
@@ -1094,20 +1085,14 @@ given by a homeomorphism $\phi \colon S^1 \cong F$ and a monotone partition
 $0 = s_0 \le s_1 \le \dots \le s_r = 1$ of $[0, 1]$ under `arcParam 1` such that for each
 $i < r$, $v_i = \phi(\text{arcParam } 1\ (s_{i+1}))$ and
 $\phi(\text{arcParam } 1 '' (s_i, s_{i+1})) \subseteq A_i \subseteq F$. -/
-theorem theorem_5_4_proof
-    (hS : IsSurface S) {F F₀ : Set S}
-    (_hF : IsOArc F) (hF₀ : IsOArc F₀) (hF₀_null : IsNullHomotopicOArc F₀)
-    {r : ℕ} (hr : 0 < r)
-    (φ : Circle ≃ₜ F) (s : ℕ → I) (hs0 : s 0 = 0) (hsr : s r = 1)
-    (hs_mono : ∀ i < r, s i ≤ s (i + 1))
-    (v u : ℕ → S) (A P B : ℕ → Set S)
-    (hv : ∀ i ≤ r, v i = (φ (arcParam 1 (s i))).val)
-    (hA : ∀ i < r, (fun t => (φ (arcParam 1 t)).val) '' Ioo (s i) (s (i + 1)) ⊆ A i ∧ A i ⊆ F)
-    (hP : ∀ i ≤ r, IsLineWithEnds (P i) (v i) (u i) ∧ u i ∈ F₀)
-    (hP_wrap : P 0 = P r ∧ u 0 = u r)
-    (hB : ∀ i < r, (u i = u (i + 1) ∧ B i = ∅) ∨
-      (u i ≠ u (i + 1) ∧ B i ∈ componentsIn (F₀ \ {u i, u (i + 1)})))
-    (hPlanar : ∀ i < r, IsPlanar (P i ∪ P (i + 1) ∪ A i ∪ B i)) :
+theorem theorem_5_4_proof (hS : IsSurface S) {F F₀ : Set S} (_hF : IsOArc F) (hF₀ : IsOArc F₀)
+    (hF₀_null : IsNullHomotopicOArc F₀) {r : ℕ} (hr : 0 < r) (φ : Circle ≃ₜ F) (s : ℕ → I) (hs0 :
+    s 0 = 0) (hsr : s r = 1) (hs_mono : ∀ i < r, s i ≤ s (i + 1)) (v u : ℕ → S) (A P B : ℕ → Set
+    S) (hv : ∀ i ≤ r, v i = (φ (arcParam 1 (s i))).val) (hA : ∀ i < r, (fun t => (φ (arcParam 1
+    t)).val) '' Ioo (s i) (s (i + 1)) ⊆ A i ∧ A i ⊆ F) (hP : ∀ i ≤ r, IsLineWithEnds (P i) (v i)
+    (u i) ∧ u i ∈ F₀) (hP_wrap : P 0 = P r ∧ u 0 = u r) (hB : ∀ i < r, (u i = u (i + 1) ∧ B i = ∅)
+    ∨ (u i ≠ u (i + 1) ∧ B i ∈ componentsIn (F₀ \ {u i, u (i + 1)}))) (hPlanar : ∀ i < r, IsPlanar
+    (P i ∪ P (i + 1) ∪ A i ∪ B i)) :
     IsNullHomotopicOArc F := by
   have : T2Space S := hS.2.1
   let f : C(Circle, S) := ⟨fun z => (φ z).val, continuous_subtypeVal.comp φ.continuous⟩
@@ -1132,8 +1117,7 @@ theorem theorem_5_4_proof
     · subst h; exact hP_wrap.2
     · rfl
   have hv' : ∀ i ≤ r, v' i = γ (s i) := fun i hi => (hv'_eq i hi).trans (hv i hi)
-  have hv'0 : v' 0 = γ 0 := by
-    rw [hv' 0 (Nat.zero_le r), hs0]
+  have hv'0 : v' 0 = γ 0 := by rw [hv' 0 (Nat.zero_le r), hs0]
   -- For each `i ≤ r`, choose a path `π₀ i` in `P i` from `v' i` to `u' i`.
   have hπ_ex : ∀ i ≤ r, ∃ p : Path (v' i) (u' i), ∀ t, p t ∈ P i := by
     exact paths_within_subdivision (S := S) (F₀ := F₀) (r := r) v u P hP v' u' hv'_eq hu'_eq
@@ -1149,8 +1133,7 @@ theorem theorem_5_4_proof
     rcases hB i hi with ⟨heq, _⟩ | ⟨hne, hB_comp⟩
     · refine ⟨(Path.refl (u i)).cast (hu'_eq i hi.le)
         ((hu'_eq (i + 1) (Nat.succ_le_of_lt hi)).trans heq.symm),
-        fun t => Or.inr (Or.inl (by simp)),
-        fun t => by simpa using (hP i hi.le).2⟩
+        fun t => Or.inr (Or.inl (by simp)), fun t => by simpa using (hP i hi.le).2⟩
     · obtain ⟨hBF₀, hj⟩ := joinedIn_component_oArc_diff_pair hF₀ (hP i hi.le).2
         (hP (i + 1) (Nat.succ_le_of_lt hi)).2 hne hB_comp
       refine ⟨hj.somePath.cast (hu'_eq i hi.le) (hu'_eq (i + 1) (Nat.succ_le_of_lt hi)),
@@ -1174,8 +1157,7 @@ theorem theorem_5_4_proof
       ((subset_union_left.trans subset_union_left).trans subset_union_left).trans hsubΔ
     have hP_i1_Δ : P (i + 1) ⊆ Δ :=
       ((subset_union_right.trans subset_union_left).trans subset_union_left).trans hsubΔ
-    have hA_i_Δ : A i ⊆ Δ :=
-      (subset_union_right.trans subset_union_left).trans hsubΔ
+    have hA_i_Δ : A i ⊆ Δ := (subset_union_right.trans subset_union_left).trans hsubΔ
     have hB_i_Δ : B i ⊆ Δ := subset_union_right.trans hsubΔ
     have hα_Δ : ∀ t, α_i t ∈ Δ := by
       intro t
@@ -1224,11 +1206,9 @@ theorem theorem_5_4_proof
         exact hP_i1_Δ (he1 ▸ (e 1).property)
     have hflatΔ : Flat Δ := IsSimplyConnectedSet.flat hΔ.isSimplyConnectedSet
     refine hflatΔ.eq (Arw.of_path α_i hα_Δ) ?_
-    exact (Arw.of_path (π i hi.le) hπ_i_Δ).trans
-      ((Arw.of_path (β i hi) hβ_i_Δ).trans (Arw.of_path (π (i + 1) (Nat.succ_le_of_lt hi))
-        hπ_i1_Δ).symm)
-  have h_ind : ∀ k (hk : k ≤ r),
-      ∃ q : Path (u' 0) (u' k), (∀ t, q t ∈ F₀) ∧
+    exact (Arw.of_path (π i hi.le) hπ_i_Δ).trans ((Arw.of_path (β i hi) hβ_i_Δ).trans (Arw.of_path
+      (π (i + 1) (Nat.succ_le_of_lt hi)) hπ_i1_Δ).symm)
+  have h_ind : ∀ k (hk : k ≤ r), ∃ q : Path (u' 0) (u' k), (∀ t, q t ∈ F₀) ∧
         Cl.mk ((γ.subpath 0 (s k)).cast hv'0 (hv' k hk)) =
           (Cl.mk (π 0 (Nat.zero_le r))).trans ((Cl.mk q).trans (Cl.mk (π k hk)).symm) := by
     intro k hk
@@ -1274,18 +1254,14 @@ theorem theorem_5_4_proof
           (Path.Homotopic.Quotient.mk_trans q (β k hk)).symm
         rw [h_cl_trans, hq_eq, h_step k hk, h_mk_qβ]
         calc
-          ((Cl.mk (π 0 (Nat.zero_le r))).trans ((Cl.mk q).trans (Cl.mk (π k
-            (Nat.le_of_succ_le hk))).symm)).trans
-              ((Cl.mk (π k (Nat.le_of_succ_le hk))).trans ((Cl.mk (β k hk)).trans (Cl.mk (π
-                (k + 1) hk)).symm))
-            = (Cl.mk (π 0 (Nat.zero_le r))).trans ((Cl.mk q).trans
-                (((Cl.mk (π k (Nat.le_of_succ_le hk))).symm.trans (Cl.mk (π k
-                  (Nat.le_of_succ_le hk)))).trans
-                  ((Cl.mk (β k hk)).trans (Cl.mk (π (k + 1) hk)).symm))) := by
+          ((Cl.mk (π 0 (Nat.zero_le r))).trans ((Cl.mk q).trans (Cl.mk (π k (Nat.le_of_succ_le
+            hk))).symm)).trans ((Cl.mk (π k (Nat.le_of_succ_le hk))).trans ((Cl.mk (β k hk)).trans
+            (Cl.mk (π (k + 1) hk)).symm)) = (Cl.mk (π 0 (Nat.zero_le r))).trans ((Cl.mk q).trans
+            (((Cl.mk (π k (Nat.le_of_succ_le hk))).symm.trans (Cl.mk (π k (Nat.le_of_succ_le
+            hk)))).trans ((Cl.mk (β k hk)).trans (Cl.mk (π (k + 1) hk)).symm))) := by
               simp only [cl_assoc]
           _ = (Cl.mk (π 0 (Nat.zero_le r))).trans (((Cl.mk q).trans (Cl.mk (β k hk))).trans (Cl.mk
-            (π (k + 1) hk)).symm) := by
-              rw [cl_symm_trans, cl_refl_trans, cl_assoc]
+            (π (k + 1) hk)).symm) := by rw [cl_symm_trans, cl_refl_trans, cl_assoc]
   obtain ⟨q, hqF₀, hq_eq⟩ := h_ind r le_rfl
   have hv'r : v' 0 = v' r := by simp [v']
   have hu'r : u' 0 = u' r := by simp [u']
@@ -1299,15 +1275,13 @@ theorem theorem_5_4_proof
   have hπ_r0 : (π r le_rfl).cast hv'r hu'r = π 0 (Nat.zero_le r) := by
     ext t
     simp [π]
-  have hγ_cast := cl_conj_eq_refl hv'r hu'r
-    ((γ.subpath 0 (s r)).cast hv'0 (hv' r le_rfl))
+  have hγ_cast := cl_conj_eq_refl hv'r hu'r ((γ.subpath 0 (s r)).cast hv'0 (hv' r le_rfl))
     (π 0 (Nat.zero_le r)) (π r le_rfl) q hq_eq hq_null' hπ_r0
   have hγ_null : γ.Homotopic (Path.refl (f (arcParam 1 0))) := by
     exact subdivision_loop_is_null (S := S) (r := r) s hsr f γ v' hv' hv'0 hv'r hγ_cast
   let a_univ : (univ : Set S) := ⟨f (arcParam 1 0), mem_univ _⟩
-  let γ_univ : Path a_univ a_univ :=
-    ⟨⟨fun t => ⟨γ t, mem_univ _⟩, Continuous.subtype_mk γ.continuous _⟩,
-      Subtype.ext γ.source, Subtype.ext γ.target⟩
+  let γ_univ : Path a_univ a_univ := ⟨⟨fun t => ⟨γ t, mem_univ _⟩, Continuous.subtype_mk
+    γ.continuous _⟩, Subtype.ext γ.source, Subtype.ext γ.target⟩
   refine ⟨φ, a_univ.val, a_univ.property, ?_⟩
   exact closedCurvesHomotopicIn_of_path 1 f (ContinuousMap.const _ a_univ.val)
     γ_univ (Path.refl a_univ) (fun _ => rfl) (fun _ => rfl) (loop_in_univ_is_null γ hγ_null)

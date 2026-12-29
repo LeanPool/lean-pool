@@ -651,11 +651,9 @@ private theorem middle_walk_edges_have_uniform_side
 
 /-- When `A ⊆ E(P e)` is nonempty and `(bdry G A).ncard ≤ 2`, `A` is the edge set of a subpath `Q`
 of `P e` between the two distinct vertices of `bdry G A`. -/
-theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀))
-    {A : Set β} (hA : A ⊆ E(P e)) (hc : (bdry G A).ncard ≤ 2) (hne : A.Nonempty) :
-    ∃ (x y : α) (Q : Graph α β),
-      x ≠ y ∧ bdry G A = {x, y} ∧ Q ≤ P e ∧
-      IsGraphPathWithEnds G Q x y ∧ A = E(Q) ∧ verts G A = V(Q) := by
+theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀)) {A : Set β} (hA : A ⊆ E(P
+    e)) (hc : (bdry G A).ncard ≤ 2) (hne : A.Nonempty) : ∃ (x y : α) (Q : Graph α β), x ≠ y ∧ bdry
+    G A = {x, y} ∧ Q ≤ P e ∧ IsGraphPathWithEnds G Q x y ∧ A = E(Q) ∧ verts G A = V(Q) := by
   obtain ⟨u, v, hl, ⟨hle, W, hs, hV, hE⟩, _, hcap⟩ := h.path e he
   obtain ⟨g₀, hg₀A⟩ := hne
   have hg₀W : g₀ ∈ W.edges := by
@@ -676,17 +674,15 @@ theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀))
   have hex_x : ∃ x ∈ W₁.support, x ∈ bdry G A := by
     by_cases hu_in : u ∈ verts G A
     · exact ⟨u, W₁.start_mem_support, hu_in, hu_out⟩
-    · obtain ⟨W₁G, hsupp₁, _⟩ := W₁.reverse.exists_transfer (G' := G)
-        (fun _ _ _ _ hlk => hlk.mono hle)
-        (fun z hz => hle.vertexSet_mono (W₁.reverse.mem_vertexSet_of_mem_support hz))
+    · obtain ⟨W₁G, hsupp₁, _⟩ := W₁.reverse.exists_transfer (G' := G) (fun _ _ _ _ hlk => hlk.mono
+        hle) (fun z hz => hle.vertexSet_mono (W₁.reverse.mem_vertexSet_of_mem_support hz))
       obtain ⟨x, hxG, _, hxbd⟩ := exists_bdry_of_walk W₁G hx₀_in hu_in
       rw [hsupp₁, GraphWalk.support_reverse, List.mem_reverse] at hxG
       exact ⟨x, hxG, hxbd⟩
   have hex_y : ∃ y ∈ W₂.support, y ∈ bdry G A := by
     by_cases hv_in : v ∈ verts G A
     · exact ⟨v, W₂.end_mem_support, hv_in, hv_out⟩
-    · obtain ⟨W₂G, hsupp₂, _⟩ := W₂.exists_transfer (G' := G)
-        (fun _ _ _ _ hlk => hlk.mono hle)
+    · obtain ⟨W₂G, hsupp₂, _⟩ := W₂.exists_transfer (G' := G) (fun _ _ _ _ hlk => hlk.mono hle)
         (fun z hz => hle.vertexSet_mono (W₂.mem_vertexSet_of_mem_support hz))
       obtain ⟨y, hyG, _, hybd⟩ := exists_bdry_of_walk W₂G hy₀_in hv_in
       rw [hsupp₂] at hyG
@@ -731,8 +727,7 @@ theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀))
     dsimp [W_mid]
     rw [GraphWalk.edges_append]
     exact List.mem_append_right _ List.mem_cons_self
-  have hmid_sub_A : ∀ a ∈ W_mid.edges, a ∈ A :=
-    fun a ha => (hmid_pure a ha g₀ hg₀_mid).mpr hg₀A
+  have hmid_sub_A : ∀ a ∈ W_mid.edges, a ∈ A := fun a ha => (hmid_pure a ha g₀ hg₀_mid).mpr hg₀A
   have hux_disj_A : ∀ a ∈ W_ux.edges, a ∉ A := by
     intro a ha
     have hux_ne : u ≠ x := by

@@ -1928,17 +1928,13 @@ theorem isClosedDisc_Δ₀_and_mem_of_mem_bar₀ {N : Neighborhood α β}
     exact Surface.discBd_subset P_pres.Δ₀ hpy_bd
 
 private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation N)
-    {C_j P_i' : Graph α β} {D_j : Set EuclideanPlane} {y : α}
-    (hC : IsGraphCircuit N.G C_j) (hD : IsClosedDisc D_j)
-    (hD_bd : subBd D_j = graphDrawingSubgraphU P_pres.Γ C_j)
-    (hΔ₀_sub : P_pres.Δ₀ ⊆ D_j) (hy : y ∈ N.Ω₀.bar)
-    (hdetour_in : ∀ {u u' : α} {P_sub : Graph α β},
-      P_sub ≤ P_i' → IsGraphPathWithEnds N.G P_sub u u' → u ≠ u' →
-      V(P_sub) ∩ V(C_j) = {u, u'} → Disjoint E(P_sub) E(C_j) →
-      graphDrawingSubgraphU P_pres.Γ P_sub ⊆ D_j) :
-    ∀ (n : ℕ) {v : α} (W : GraphWalk N.G v y),
-      W.length = n → W.IsSimple → v ∈ V(C_j) → walkSubgraph W ≤ P_i' →
-      graphDrawingSubgraphU P_pres.Γ (walkSubgraph W) ⊆ D_j := by
+    {C_j P_i' : Graph α β} {D_j : Set EuclideanPlane} {y : α} (hC : IsGraphCircuit N.G C_j) (hD :
+    IsClosedDisc D_j) (hD_bd : subBd D_j = graphDrawingSubgraphU P_pres.Γ C_j) (hΔ₀_sub :
+    P_pres.Δ₀ ⊆ D_j) (hy : y ∈ N.Ω₀.bar) (hdetour_in : ∀ {u u' : α} {P_sub : Graph α β}, P_sub ≤
+    P_i' → IsGraphPathWithEnds N.G P_sub u u' → u ≠ u' → V(P_sub) ∩ V(C_j) = {u, u'} → Disjoint
+    E(P_sub) E(C_j) → graphDrawingSubgraphU P_pres.Γ P_sub ⊆ D_j) : ∀ (n : ℕ) {v : α} (W :
+    GraphWalk N.G v y), W.length = n → W.IsSimple → v ∈ V(C_j) → walkSubgraph W ≤ P_i' →
+    graphDrawingSubgraphU P_pres.Γ (walkSubgraph W) ⊆ D_j := by
   have hyG : y ∈ V(N.G) := N.bar₀_subset hy
   obtain ⟨_, hpy_Δ₀⟩ := isClosedDisc_Δ₀_and_mem_of_mem_bar₀ P_pres hy
   have hpy_Dj : (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).val ∈ D_j := hΔ₀_sub hpy_Δ₀
@@ -1974,21 +1970,17 @@ private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation
           omega
         have hr_Dj := ih r.length hlt r rfl hr_s hwC (hr_le_cons.trans hW_le)
         refine union_subset (iUnion₂_subset fun u hu => ?_) (iUnion₂_subset fun f hf => ?_)
-        · rw [vertexSet_walkSubgraph, mem_ofPred_eq, GraphWalk.support_cons,
-            List.mem_cons] at hu
+        · rw [vertexSet_walkSubgraph, mem_ofPred_eq, GraphWalk.support_cons, List.mem_cons] at hu
           rcases hu with rfl | hur
           · exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hvC).trans hCj_Dj
-          · have hu_W : u ∈ V(walkSubgraph r) := by
-              rw [vertexSet_walkSubgraph]; exact hur
+          · have hu_W : u ∈ V(walkSubgraph r) := by rw [vertexSet_walkSubgraph]; exact hur
             exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hu_W).trans hr_Dj
-        · rw [edgeSet_walkSubgraph, mem_ofPred_eq, GraphWalk.edges_cons,
-            List.mem_cons] at hf
+        · rw [edgeSet_walkSubgraph, mem_ofPred_eq, GraphWalk.edges_cons, List.mem_cons] at hf
           rcases hf with rfl | hfr
           · intro x hx
             exact hCj_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, heC, hx⟩))
           · intro x hx
-            have hf_W : f ∈ E(walkSubgraph r) := by
-              rw [edgeSet_walkSubgraph]; exact hfr
+            have hf_W : f ∈ E(walkSubgraph r) := by rw [edgeSet_walkSubgraph]; exact hfr
             exact hr_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_W, hx⟩))
       · by_cases hhit : ∃ x ∈ r.support, x ∈ V(C_j)
         · obtain ⟨v', hv'C, r₁, r₂, hsplit_r, hr₁_first⟩ := exists_first_hit_split r hhit
@@ -2068,23 +2060,20 @@ private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation
             · have hu_sub : u ∈ V(P_sub) := by
                 rw [vertexSet_walkSubgraph]; exact List.mem_cons_of_mem v hu₁
               exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hu_sub).trans hP_sub_Dj
-            · have hu_r₂ : u ∈ V(walkSubgraph r₂) := by
-                rw [vertexSet_walkSubgraph]; exact hu₂
+            · have hu_r₂ : u ∈ V(walkSubgraph r₂) := by rw [vertexSet_walkSubgraph]; exact hu₂
               exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hu_r₂).trans hr₂_Dj
           · rw [edgeSet_walkSubgraph, mem_ofPred_eq, GraphWalk.edges_cons, List.mem_cons,
               hsplit_r, GraphWalk.edges_append, List.mem_append] at hf
             rcases hf with rfl | hf₁ | hf₂
             · intro x hx
-              have hf_sub : f ∈ E(P_sub) := by
-                rw [edgeSet_walkSubgraph]; exact List.mem_cons_self
+              have hf_sub : f ∈ E(P_sub) := by rw [edgeSet_walkSubgraph]; exact List.mem_cons_self
               exact hP_sub_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_sub, hx⟩))
             · intro x hx
               have hf_sub : f ∈ E(P_sub) := by
                 rw [edgeSet_walkSubgraph]; exact List.mem_cons_of_mem e hf₁
               exact hP_sub_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_sub, hx⟩))
             · intro x hx
-              have hf_r₂ : f ∈ E(walkSubgraph r₂) := by
-                rw [edgeSet_walkSubgraph]; exact hf₂
+              have hf_r₂ : f ∈ E(walkSubgraph r₂) := by rw [edgeSet_walkSubgraph]; exact hf₂
               exact hr₂_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_r₂, hx⟩))
         · have hhit' : ∀ x ∈ r.support, x ∉ V(C_j) := fun x hx hxC => hhit ⟨x, hx, hxC⟩
           let R := walkSubgraph (GraphWalk.cons hl r)

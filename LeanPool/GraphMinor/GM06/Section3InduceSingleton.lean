@@ -1230,20 +1230,16 @@ theorem chainRedundancy_nonneg_of_length_ge_two [T1Space S] (hS : IsClosedDiscSp
   · have h_ex_ne : ∃ i : Fin A'.length, t_L i ≠ t_R i := by
       by_contra h
       exact h_all_eq fun i => not_not.mp fun hi => h ⟨i, hi⟩
-    obtain ⟨j₁, j₂, hj₁_ne, hj₂_ne, hj_le, hj₁_min, hj₂_max⟩ :=
-      first_last_chain_mismatch h_ex_ne
+    obtain ⟨j₁, j₂, hj₁_ne, hj₂_ne, hj_le, hj₁_min, hj₂_max⟩ := first_last_chain_mismatch h_ex_ne
     have hj₁_lt : j₁.val < A'.length := j₁.isLt
     have hj₂_lt : j₂.val < A'.length := j₂.isLt
     let L_list := List.ofFn t_L
     let R_list := List.ofFn t_R
     let P := L_list.take (j₁.val + 1) ++ [.inl v]
     let Q := (.inl v) :: R_list.drop j₂.val
-    have hL_take_len : (L_list.take (j₁.val + 1)).length = j₁.val + 1 := by
-      simp [L_list]
-    have hP_len : P.length = j₁.val + 2 := by
-      simp [P, hL_take_len]
-    have hP_get_lt : ∀ (k : ℕ) (hk : k < j₁.val + 1),
-        P[k]'(by omega) = t_L ⟨k, by omega⟩ := by
+    have hL_take_len : (L_list.take (j₁.val + 1)).length = j₁.val + 1 := by simp [L_list]
+    have hP_len : P.length = j₁.val + 2 := by simp [P, hL_take_len]
+    have hP_get_lt : ∀ (k : ℕ) (hk : k < j₁.val + 1), P[k]'(by omega) = t_L ⟨k, by omega⟩ := by
       intro k hk
       have hk' : k < (L_list.take (j₁.val + 1)).length := by omega
       rw [List.getElem_append_left hk', List.getElem_take, List.getElem_ofFn]
@@ -1251,10 +1247,8 @@ theorem chainRedundancy_nonneg_of_length_ge_two [T1Space S] (hS : IsClosedDiscSp
       have hk' : (L_list.take (j₁.val + 1)).length ≤ j₁.val + 1 := by omega
       rw [List.getElem_append_right hk']
       simp [hL_take_len]
-    have hR_drop_len : (R_list.drop j₂.val).length = A'.length - j₂.val := by
-      simp [R_list]
-    have hQ_len : Q.length = A'.length - j₂.val + 1 := by
-      simp [Q, hR_drop_len]
+    have hR_drop_len : (R_list.drop j₂.val).length = A'.length - j₂.val := by simp [R_list]
+    have hQ_len : Q.length = A'.length - j₂.val + 1 := by simp [Q, hR_drop_len]
     have hQ_get_zero : Q[0]'(by omega) = .inl v := rfl
     have hQ_get_succ : ∀ (k : ℕ) (hk0 : 0 < k) (hk : k < Q.length),
         Q[k]'hk = t_R ⟨j₂.val + (k - 1), by omega⟩ := by
@@ -1340,8 +1334,7 @@ theorem chainRedundancy_nonneg_of_length_ge_two [T1Space S] (hS : IsClosedDiscSp
         rw [hQ_get_succ k hk0 hk]
         by_cases hk1_eq : k = 1
         · subst hk1_eq
-          have hfin_eq : (⟨j₂.val + (1 - 1), by omega⟩ : Fin A'.length) = j₂ :=
-            Fin.ext (by dsimp)
+          have hfin_eq : (⟨j₂.val + (1 - 1), by omega⟩ : Fin A'.length) = j₂ := Fin.ext (by dsimp)
           rw [hfin_eq]
           exact hnot_per_R j₂ (by omega) (Or.inr hj₂_ne)
         · exact hnot_per_R ⟨j₂.val + (k - 1), by omega⟩ (by dsimp; omega) (Or.inl (by dsimp; omega))

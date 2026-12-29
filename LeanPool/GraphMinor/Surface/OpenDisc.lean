@@ -513,8 +513,8 @@ theorem exists_disc_chain (hYne : Y.Nonempty) :
     have hcomp : IsCompact (((↑) '' E n : Set S) ∪ D.val) :=
       ((E.isCompact n).image continuous_subtypeVal).union D.property.2.isCompact
     obtain ⟨D', h1, h2, -, h4⟩ := exists_disc_compact hint hYo hYc H hns hcomp
-      (union_subset (by rintro _ ⟨x, -,
-          rfl⟩; exact x.property) D.property.1) D.property.1 D.property.2
+      (union_subset (by rintro _ ⟨x, -, rfl⟩; exact x.property) D.property.1)
+      D.property.1 D.property.2
     exact ⟨⟨D', h1, h2⟩, subset_union_right.trans h4, subset_union_left.trans h4⟩
   choose next hnext1 hnext2 using hnext
   let seq : ℕ → T := fun n => Nat.rec ⟨g '' closedBall 0 1,

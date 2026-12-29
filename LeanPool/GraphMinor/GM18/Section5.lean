@@ -654,13 +654,11 @@ theorem theorem_5_7_of_notMem_edgeSet [Preorder Ω] {α₁ β₁ α₂ β₂ : T
     (hη : GM04.IsRealizableExpansion Q₁ Q₂ ηv ηe)
     (hpre : ∀ ⦃e : β₁⦄ ⦃A₂ : RootedHypergraph α₂ β₂⦄,
       e ∈ Q₁.G.edgeSet → A₂ ∈ ℒ₂ → ηe e = newEdge₂ A₂ → ∃ A₁ ∈ ℒ₁, e = newEdge₁ A₁)
-    (hsim : ∀ ⦃A₁ : RootedHypergraph α₁ β₁⦄, A₁ ∈ ℒ₁ →
-      ∃ A₂ ∈ ℒ₂, ηe (newEdge₁ A₁) = newEdge₂ A₂ ∧
+    (hsim : ∀ ⦃A₁ : RootedHypergraph α₁ β₁⦄, A₁ ∈ ℒ₁ → ∃ A₂ ∈ ℒ₂, ηe (newEdge₁ A₁) = newEdge₂ A₂ ∧
         GM04.Simulated (P₁.restrict A₁) (P₂.restrict A₂)) :
     GM04.Simulated P₁ P₂ := by
   classical
-  suffices hind : ∀ (n : ℕ)
-      {P₁ Q₁ : PartialPatchwork Ω α₁ β₁} {P₂ Q₂ : PartialPatchwork Ω α₂ β₂}
+  suffices hind : ∀ (n : ℕ) {P₁ Q₁ : PartialPatchwork Ω α₁ β₁} {P₂ Q₂ : PartialPatchwork Ω α₂ β₂}
       {ℒ₁ : Set (RootedHypergraph α₁ β₁)} {ℒ₂ : Set (RootedHypergraph α₂ β₂)}
       (hcard : ℒ₂.ncard = n)
       (hQ₁ : IsPlaceHeart P₁ ℒ₁ newEdge₁ Q₁)
@@ -683,19 +681,15 @@ theorem theorem_5_7_of_notMem_edgeSet [Preorder Ω] {α₁ β₁ α₂ β₂ : T
     exact simulated_of_empty_placeHeart hQ₁ hQ₂ hcard hη hsim
   | succ m ih =>
     intro P₁ Q₁ P₂ Q₂ ℒ₁ ℒ₂ hcard hQ₁ hQ₂ hfresh₁ hfresh₂ ηv ηe hη hpre hsim
-    have hℒ₂_nonempty : ℒ₂.Nonempty :=
-      (Set.ncard_pos hQ₂.isRootedLocation.finite).1 (by omega)
+    have hℒ₂_nonempty : ℒ₂.Nonempty := (Set.ncard_pos hQ₂.isRootedLocation.finite).1 (by omega)
     obtain ⟨A₂, hA₂⟩ := hℒ₂_nonempty
     let ℒ₂' : Set (RootedHypergraph α₂ β₂) := ℒ₂ \ {A₂}
     have hcard' : ℒ₂'.ncard = m := by
       have hdiff : ℒ₂'.ncard = ℒ₂.ncard - 1 := Set.ncard_sdiff_singleton_of_mem hA₂
       omega
-    have hℒ₂' : IsRootedLocation P₂.G ℒ₂' :=
-      hQ₂.isRootedLocation.mono Set.sdiff_subset
-    have hinj₂' : Set.InjOn newEdge₂ ℒ₂' :=
-      hQ₂.injOn_newEdge.mono Set.sdiff_subset
-    have hfresh₂' : ∀ ⦃A⦄, A ∈ ℒ₂' → newEdge₂ A ∉ P₂.G.edgeSet :=
-      fun _ hA ↦ hfresh₂ hA.1
+    have hℒ₂' : IsRootedLocation P₂.G ℒ₂' := hQ₂.isRootedLocation.mono Set.sdiff_subset
+    have hinj₂' : Set.InjOn newEdge₂ ℒ₂' := hQ₂.injOn_newEdge.mono Set.sdiff_subset
+    have hfresh₂' : ∀ ⦃A⦄, A ∈ ℒ₂' → newEdge₂ A ∉ P₂.G.edgeSet := fun _ hA ↦ hfresh₂ hA.1
     have hnotMem₂' : ∀ ⦃A⦄, A ∈ ℒ₂' → newEdge₂ A ∉ (rootedLocationCore P₂.G ℒ₂').edgeSet :=
       fun _ hA hc ↦ hfresh₂' hA (mem_rootedLocationCore_edgeSet_iff.1 hc).1
     let Q₂' := mkPlaceHeart P₂ hℒ₂' newEdge₂ hinj₂' hnotMem₂'
@@ -711,16 +705,12 @@ theorem theorem_5_7_of_notMem_edgeSet [Preorder Ω] {α₁ β₁ α₂ β₂ : T
       rcases hhit with ⟨e₀, he₀, he₀_eq⟩
       obtain ⟨A₁, hA₁, rfl⟩ := hpre he₀ hA₂ he₀_eq
       obtain ⟨A₂_star, hA₂_star, hA₂_star_eq, hsim_A₁⟩ := hsim hA₁
-      have hA₂_eq : A₂_star = A₂ :=
-        hQ₂.injOn_newEdge hA₂_star hA₂ (hA₂_star_eq.symm.trans he₀_eq)
+      have hA₂_eq : A₂_star = A₂ := hQ₂.injOn_newEdge hA₂_star hA₂ (hA₂_star_eq.symm.trans he₀_eq)
       subst A₂_star
       let ℒ₁' : Set (RootedHypergraph α₁ β₁) := ℒ₁ \ {A₁}
-      have hℒ₁' : IsRootedLocation P₁.G ℒ₁' :=
-        hQ₁.isRootedLocation.mono Set.sdiff_subset
-      have hinj₁' : Set.InjOn newEdge₁ ℒ₁' :=
-        hQ₁.injOn_newEdge.mono Set.sdiff_subset
-      have hfresh₁' : ∀ ⦃A⦄, A ∈ ℒ₁' → newEdge₁ A ∉ P₁.G.edgeSet :=
-        fun _ hA ↦ hfresh₁ hA.1
+      have hℒ₁' : IsRootedLocation P₁.G ℒ₁' := hQ₁.isRootedLocation.mono Set.sdiff_subset
+      have hinj₁' : Set.InjOn newEdge₁ ℒ₁' := hQ₁.injOn_newEdge.mono Set.sdiff_subset
+      have hfresh₁' : ∀ ⦃A⦄, A ∈ ℒ₁' → newEdge₁ A ∉ P₁.G.edgeSet := fun _ hA ↦ hfresh₁ hA.1
       have hnotMem₁' : ∀ ⦃A⦄, A ∈ ℒ₁' → newEdge₁ A ∉ (rootedLocationCore P₁.G ℒ₁').edgeSet :=
         fun _ hA hc ↦ hfresh₁' hA (mem_rootedLocationCore_edgeSet_iff.1 hc).1
       let Q₁' := mkPlaceHeart P₁ hℒ₁' newEdge₁ hinj₁' hnotMem₁'
@@ -728,8 +718,7 @@ theorem theorem_5_7_of_notMem_edgeSet [Preorder Ω] {α₁ β₁ α₂ β₂ : T
         isPlaceHeart_mkPlaceHeart P₁ hℒ₁' newEdge₁ hinj₁' hnotMem₁'
       have hcomp₁ := isComplemented_heart_diff hQ₁.isRootedLocation hA₁ hQ₁'
       let B₁ := complement Q₁'.G A₁ hcomp₁
-      obtain ⟨_, hE₁, _, _, hequiv_B₁⟩ :=
-        complement_heart_diff_props hQ₁ hA₁ hfresh₁ hQ₁'
+      obtain ⟨_, hE₁, _, _, hequiv_B₁⟩ := complement_heart_diff_props hQ₁ hA₁ hfresh₁ hQ₁'
       have hequiv_A₁ := restrict_left_equiv_of_heart_diff hQ₁.isRootedLocation hA₁ hfresh₁ hQ₁'
       obtain ⟨η'v, η'e, hη'_P⟩ := hsim_A₁
       have hη' : GM04.IsRealizableExpansion (Q₁'.restrict A₁) (Q₂'.restrict A₂) η'v η'e :=
@@ -780,8 +769,7 @@ theorem theorem_5_7_of_notMem_edgeSet [Preorder Ω] {α₁ β₁ α₂ β₂ : T
       have hsep_K : Q₂.G.IsSeparation K B₂ :=
         isSeparation_singleEdge_complement_of_heart_diff hQ₂ hA₂ hfresh₂ hQ₂'
       have hsep'_A₂ : Q₂'.G.IsSeparation A₂ B₂ := hcomp₂.isSeparation
-      have hle_B₂_Q₂' : B₂.toHypergraph ≤ Q₂'.G.toHypergraph :=
-        hsep'_A₂.isSeparation.right_le
+      have hle_B₂_Q₂' : B₂.toHypergraph ≤ Q₂'.G.toHypergraph := hsep'_A₂.isSeparation.right_le
       have hB₂_dom : ∀ e ∈ B₂.edgeSet, e ∈ Q₂.dom ↔ e ∈ Q₂'.dom := by
         intro e heB₂
         have hEq := congrArg (e ∈ ·) hequiv_B₂.dom_eq
@@ -797,8 +785,7 @@ theorem theorem_5_7_of_notMem_edgeSet [Preorder Ω] {α₁ β₁ α₂ β₂ : T
         intro e heB₂
         have h := hequiv_B₂.Δ_eq heB₂
         rwa [Q₂.restrict_Δ hle_B₂ heB₂, Q₂'.restrict_Δ hle_B₂_Q₂' heB₂] at h
-      have hB₂_φ : ∀ e ∈ B₂.edgeSet, Q₂.φ e ≤ Q₂'.φ e :=
-        fun _ heB₂ ↦ (hequiv_B₂.φ_eq heB₂).le
+      have hB₂_φ : ∀ e ∈ B₂.edgeSet, Q₂.φ e ≤ Q₂'.φ e := fun _ heB₂ ↦ (hequiv_B₂.φ_eq heB₂).le
       have hfeas_sub :
           (feasibleGroupings (Q₂.restrict K)).groupings ⊆
             (feasibleGroupings (Q₂'.restrict A₂)).groupings := by

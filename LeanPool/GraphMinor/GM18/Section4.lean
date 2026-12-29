@@ -139,8 +139,7 @@ private theorem saks_lemma_aux [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree)
     (hsub_conv : ∀ t ∈ U, IsTreeConvex T (sub t))
     (hsub_ord : ∀ t ∈ U, ∀ u ∈ sub t, ∀ v ∈ U \ sub t, T.Adj u v →
       ∀ x y : ι, Thomas.OnTreePathEdge T t v x y → μ s(u, v) ≤ μ s(x, y)) :
-    ∃ I ⊆ U, (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (sub i) (sub j)) ∧
-      (⋃ i ∈ I, sub i) = U := by
+    ∃ I ⊆ U, (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (sub i) (sub j)) ∧ (⋃ i ∈ I, sub i) = U := by
   classical
   let fintypeVertices := Fintype.ofFinite ι
   revert U sub
@@ -151,16 +150,14 @@ private theorem saks_lemma_aux [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree)
       (∀ t ∈ U, IsTreeConvex T (sub t)) →
       (∀ t ∈ U, ∀ u ∈ sub t, ∀ v ∈ U \ sub t, T.Adj u v →
         ∀ x y : ι, Thomas.OnTreePathEdge T t v x y → μ s(u, v) ≤ μ s(x, y)) →
-      ∃ I ⊆ U, (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (sub i) (sub j)) ∧
-        (⋃ i ∈ I, sub i) = U by
+      ∃ I ⊆ U, (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (sub i) (sub j)) ∧ (⋃ i ∈ I, sub i) = U by
     intro U hU_ne hU_conv sub hsub_U ht_mem hsub_conv hsub_ord
     exact hmain U.ncard U rfl hU_ne hU_conv sub hsub_U ht_mem hsub_conv hsub_ord
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     intro U hcard hU_ne hU_conv sub hsub_U ht_mem hsub_conv hsub_ord
-    let E_U : Finset (Sym2 ι) :=
-      Finset.univ.filter fun e ↦ e ∈ T.edgeSet ∧ ∀ x ∈ e, x ∈ U
+    let E_U : Finset (Sym2 ι) := Finset.univ.filter fun e ↦ e ∈ T.edgeSet ∧ ∀ x ∈ e, x ∈ U
     by_cases hE_empty : E_U = ∅
     · -- No edges in `U`: since `U` is tree-convex and nonempty, `U` has a single vertex `t₀`.
       obtain ⟨t₀, ht₀⟩ := hU_ne
@@ -186,8 +183,7 @@ private theorem saks_lemma_aux [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree)
       have hu₂_U₂ : u₂ ∈ U₂ := ⟨hu₂_U, Thomas.onTreePath_left T u₂ u₁⟩
       have hu₁_not_U₂ : u₁ ∉ U₂ := fun h ↦
         hadj_f.ne (Thomas.onTreePath_self T u₁ u₂ |>.1 h.2).symm
-      have hu₂_not_U₁ : u₂ ∉ U₁ := fun h ↦
-        hadj_f.ne (Thomas.onTreePath_self T u₂ u₁ |>.1 h.2)
+      have hu₂_not_U₁ : u₂ ∉ U₁ := fun h ↦ hadj_f.ne (Thomas.onTreePath_self T u₂ u₁ |>.1 h.2)
       have hU₁_sub : U₁ ⊆ U := fun _ h ↦ h.1
       have hU₂_sub : U₂ ⊆ U := fun _ h ↦ h.1
       have hU_union : U₁ ∪ U₂ = U := by
@@ -199,8 +195,7 @@ private theorem saks_lemma_aux [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree)
       have hU_disj : Disjoint U₁ U₂ := by
         rw [Set.disjoint_iff]
         rintro x ⟨⟨_, h1⟩, ⟨_, h2⟩⟩
-        exact (Thomas.onTreePath_adj_dichotomy hT hadj_f x).elim
-          (fun h ↦ h.2 h2) (fun h ↦ h.2 h1)
+        exact (Thomas.onTreePath_adj_dichotomy hT hadj_f x).elim (fun h ↦ h.2 h2) (fun h ↦ h.2 h1)
       have hcard₁ : U₁.ncard < n := by
         rw [← hcard]
         exact Set.ncard_lt_ncard ⟨hU₁_sub, fun h ↦ hu₂_not_U₁ (h hu₂_U)⟩ (Set.toFinite U)
@@ -219,14 +214,12 @@ private theorem saks_lemma_aux [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree)
         exact hsub_ord t ht.1 u hu_sub v ⟨hv_Ua.1, fun hv_sub ↦ hv_not ⟨hv_sub, hv_Ua⟩⟩
           hadj_uv x y hxy
       obtain ⟨I₁, hI₁_U₁, hI₁_disj, hI₁_union⟩ :=
-        ih U₁.ncard hcard₁ U₁ rfl ⟨u₁, hu₁_U₁⟩ hU₁_conv sub₁
-          (fun _ _ ↦ Set.inter_subset_right)
+        ih U₁.ncard hcard₁ U₁ rfl ⟨u₁, hu₁_U₁⟩ hU₁_conv sub₁ (fun _ _ ↦ Set.inter_subset_right)
           (fun t ht ↦ ⟨ht_mem t ht.1, ht⟩)
           (fun t ht x y hx hy z hz ↦ ⟨hsub_conv t ht.1 hx.1 hy.1 hz, hU₁_conv hx.2 hy.2 hz⟩)
           (side_ord hadj_f)
       obtain ⟨I₂, hI₂_U₂, hI₂_disj, hI₂_union⟩ :=
-        ih U₂.ncard hcard₂ U₂ rfl ⟨u₂, hu₂_U₂⟩ hU₂_conv sub₂
-          (fun _ _ ↦ Set.inter_subset_right)
+        ih U₂.ncard hcard₂ U₂ rfl ⟨u₂, hu₂_U₂⟩ hU₂_conv sub₂ (fun _ _ ↦ Set.inter_subset_right)
           (fun t ht ↦ ⟨ht_mem t ht.1, ht⟩)
           (fun t ht x y hx hy z hz ↦ ⟨hsub_conv t ht.1 hx.1 hy.1 hz, hU₂_conv hx.2 hy.2 hz⟩)
           (side_ord hadj_f.symm)
@@ -287,8 +280,7 @@ private theorem saks_lemma_aux [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree)
         have heq_μ : μ s(u, v) = μ s(a, b) := le_antisymm hle_μ hmin_uv
         have heq_e : s(u, v) = s(a, b) :=
           he_inj (T.mem_edgeSet.2 huv_edge.1) (T.mem_edgeSet.2 hadj) heq_μ
-        have ha_not_Ub : a ∉ Ub := fun h ↦
-          hadj.ne (Thomas.onTreePath_self T a b |>.1 h.2).symm
+        have ha_not_Ub : a ∉ Ub := fun h ↦ hadj.ne (Thomas.onTreePath_self T a b |>.1 h.2).symm
         rcases Sym2.eq_iff.1 heq_e with ⟨rfl, _⟩ | ⟨_, rfl⟩
         · exact ha_not_Ub hu_Ub
         · exact ha_not_Ub hv_Ub
@@ -320,8 +312,7 @@ private theorem saks_lemma_aux [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree)
           obtain ⟨s, hs, hnot⟩ := h2
           refine ⟨I₂, hI₂_U₂.trans hU₂_sub, ?_⟩
           rw [← hU_union, Set.union_comm]
-          exact partition_of_crossing_member hu₂_U₂
-            (fun t ht => by
+          exact partition_of_crossing_member hu₂_U₂ (fun t ht => by
               rw [Set.union_comm, hU_union]
               exact hsub_U t (hI₂_U₂.trans hU₂_sub ht))
             hI₂_disj hI₂_union (fun t ht hnot => by
@@ -1143,14 +1134,11 @@ private theorem locationCore_part_union_swap {G : Hypergraph α β}
       · exact (hq (q.1, q.2 ∩ p.1) ⟨q, hq_mem, rfl⟩).1
       · exact hep₁
 
-private theorem locationTreeWidth_part_union_swap_le {G : Hypergraph α β}
-    {ℒ ℒ_star : Set (Hypergraph α β × Hypergraph α β)}
-    {part : Hypergraph α β × Hypergraph α β → Set (Hypergraph α β × Hypergraph α β)}
-    (henl : IsLocationEnlargementVia G ℒ ℒ_star part)
-    {p : Hypergraph α β × Hypergraph α β} (hp : p ∈ ℒ) :
-    locationTreeWidth G (part p ∪ {(p.2, p.1)}) ≤
-      locationTreeWidth p.1 ((fun q ↦ (q.1, q.2 ∩ p.1)) '' part p) +
-        (separationOrder p.1 p.2 : ℤ) := by
+private theorem locationTreeWidth_part_union_swap_le {G : Hypergraph α β} {ℒ ℒ_star : Set
+    (Hypergraph α β × Hypergraph α β)} {part : Hypergraph α β × Hypergraph α β → Set (Hypergraph α
+    β × Hypergraph α β)} (henl : IsLocationEnlargementVia G ℒ ℒ_star part) {p : Hypergraph α β ×
+    Hypergraph α β} (hp : p ∈ ℒ) : locationTreeWidth G (part p ∪ {(p.2, p.1)}) ≤ locationTreeWidth
+    p.1 ((fun q ↦ (q.1, q.2 ∩ p.1)) '' part p) + (separationOrder p.1 p.2 : ℤ) := by
   classical
   let ℒ₁ := part p ∪ {(p.2, p.1)}
   let ℒ₂ := (fun q ↦ (q.1, q.2 ∩ p.1)) '' part p
@@ -1209,8 +1197,7 @@ private theorem locationTreeWidth_part_union_swap_le {G : Hypergraph α β}
             change (GM10.locationCore p.1 ℒ₂).Inc b v
             rw [← hcore_eq]
             exact hinc
-          exact (τ' t).vertex_mem_of_inc
-            ((GM10.inc_iff_of_le (hD'.le t) he_cond).2 hinc₂)
+          exact (τ' t).vertex_mem_of_inc ((GM10.inc_iff_of_le (hD'.le t) he_cond).2 hinc₂)
         | inr q =>
           dsimp only [edgeCond] at he_cond
           split_ifs at he_cond with hq_part
@@ -1226,8 +1213,7 @@ private theorem locationTreeWidth_part_union_swap_le {G : Hypergraph α β}
               dsimp only
               rw [hinter_eq hq_part]
               exact hinc.2.2.2
-            exact (τ' t).vertex_mem_of_inc
-              ((GM10.inc_iff_of_le (hD'.le t) he_cond).2 hinc₂)
+            exact (τ' t).vertex_mem_of_inc ((GM10.inc_iff_of_le (hD'.le t) he_cond).2 hinc₂)
           · right
             rcases he_cond with ⟨rfl, rfl⟩
             have hv : v ∈ (p.2 ∩ p.1).vertexSet := hinc.2.2.2
@@ -1295,8 +1281,7 @@ private theorem locationTreeWidth_part_union_swap_le {G : Hypergraph α β}
               have hq₂ : Sum.inr (q.1, q.2 ∩ p.1) ∈
                   (Hypergraph.biUnion Finset.univ τ').edgeSet := by
                 rw [hD'.biUnion_eq]
-                exact Or.inr ⟨(q.1, q.2 ∩ p.1),
-                  ⟨hq_mem₂, hloc₂.isSeparation hq_mem₂, hsub₂⟩, rfl⟩
+                exact Or.inr ⟨(q.1, q.2 ∩ p.1), ⟨hq_mem₂, hloc₂.isSeparation hq_mem₂, hsub₂⟩, rfl⟩
               simp only [biUnion, Set.mem_iUnion, Finset.mem_univ, exists_true_left] at hq₂
               rcases hq₂ with ⟨t, hqt⟩
               refine ⟨t, ⟨Or.inr ⟨q, ⟨hq_mem, hq_sep, hq_sub⟩, rfl⟩, ?_⟩⟩
@@ -1333,11 +1318,9 @@ private theorem locationTreeWidth_part_union_swap_le {G : Hypergraph α β}
     unfold GM10.treeDecompWidthPlusOne
     refine csSup_le (Set.range_nonempty _) ?_
     rintro _ ⟨t, rfl⟩
-    have hcard_union : ((τ' t).vertexSet ∪ Z).ncard ≤
-        (τ' t).vertexSet.ncard + Z.ncard :=
+    have hcard_union : ((τ' t).vertexSet ∪ Z).ncard ≤ (τ' t).vertexSet.ncard + Z.ncard :=
       Set.ncard_union_le (τ' t).vertexSet Z
-    have h_le_t : (τ' t).vertexSet.ncard ≤
-        sSup (Set.range fun u : γ ↦ (τ' u).vertexSet.ncard) :=
+    have h_le_t : (τ' t).vertexSet.ncard ≤ sSup (Set.range fun u : γ ↦ (τ' u).vertexSet.ncard) :=
       le_csSup (Set.finite_range _).bddAbove ⟨t, rfl⟩
     exact hcard_union.trans (Nat.add_le_add_right h_le_t _)
   have hplus_le : GM10.treeWidthPlusOne H₁ ≤

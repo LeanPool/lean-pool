@@ -462,19 +462,14 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
       ratFuncCanonicalInfinityDivisor K)
     (Btop : MarkoffRiemannRoch.FunctionField.Chart.DivisorA K L)
     (P₀ : FiniteExtensionInfinityPlace K L)
-    (hbad :
-      (finiteExtensionDivisorEquivChart K L
-        (finiteExtensionCanonicalDifferentDivisor K L
+    (hbad : (finiteExtensionDivisorEquivChart K L (finiteExtensionCanonicalDifferentDivisor K L
           (finiteExtensionFiniteDifferentIdeal_ne_bot K L)))
           (finiteExtensionPlaceEquivChart K L (.inr P₀)) <
         Btop (finiteExtensionPlaceEquivChart K L (.inr P₀))) :
-    letI : Algebra K L :=
-      RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
+    letI : Algebra K L := RingHom.toAlgebra ((algebraMap (RatFunc K) L).comp
         (algebraMap K (RatFunc K)))
-    letI : IsScalarTower K (RatFunc K) L :=
-      IsScalarTower.of_algebraMap_eq' rfl
-    letI : IsScalarTower K K[X] L :=
-      IsScalarTower.of_algebraMap_eq' rfl
+    letI : IsScalarTower K (RatFunc K) L := IsScalarTower.of_algebraMap_eq' rfl
+    letI : IsScalarTower K K[X] L := IsScalarTower.of_algebraMap_eq' rfl
     ∃ β : finiteExtensionFiberConstantAdeleSubmodule K L,
       β.val ∈ MarkoffRiemannRoch.FunctionField.Chart.adeleFilt K L Btop ∧
       ω.toFun (finiteExtensionFiberTrace K L β) ≠ 0 := by
@@ -494,8 +489,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
   obtain ⟨a, haFilt, hωa, haAway, haVal⟩ :=
     ratFuncCanonicalWeil_exists_singlePlace_witness K ω hω hdiv p
   have hpCoeff : ratFuncCanonicalInfinityDivisor K p = -2 := by
-    rw [hpCanonical, ratFuncCanonicalInfinityDivisor,
-      Finsupp.single_eq_same]
+    rw [hpCanonical, ratFuncCanonicalInfinityDivisor, Finsupp.single_eq_same]
   let x : RatFunc K := a.val p
   have hx0 : x ≠ 0 := by
     apply (Valuation.ne_zero_iff
@@ -505,11 +499,9 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
         simpa [x, hpCoeff] using haVal]
     exact WithZero.exp_ne_zero
   have hxValChart : pChart.valuation (RatFunc K) x = WithZero.exp (-1 : ℤ) := by
-    simpa [x, p, MarkoffRiemannRoch.FunctionField.Chart.placeValuation,
-      hpCoeff] using haVal
+    simpa [x, p, MarkoffRiemannRoch.FunctionField.Chart.placeValuation, hpCoeff] using haVal
   have hbaseEq : pInf.valuation (RatFunc K) = pChart.valuation (RatFunc K) :=
-    heightOneValuation_eq_of_ringEquiv
-      (ratFuncInfinityBaseRingEquivChart K)
+    heightOneValuation_eq_of_ringEquiv (ratFuncInfinityBaseRingEquivChart K)
       (ratFuncInfinityBaseRingEquivChart_algebraMap K)
       pInf pChart rfl
   have hxValInf : pInf.valuation (RatFunc K) x = WithZero.exp (-1 : ℤ) := by
@@ -522,8 +514,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
     exact (one_div_ne_zero RatFunc.X_ne_zero) hcoe
   let t : RatFunc K := algebraMap (RatFuncInfinityIntegers K) (RatFunc K) s
   have ht0 : t ≠ 0 := by
-    simpa only [t, map_zero] using
-      (FaithfulSMul.algebraMap_injective
+    simpa only [t, map_zero] using (FaithfulSMul.algebraMap_injective
         (RatFuncInfinityIntegers K) (RatFunc K)).ne hs
   have htVal : pInf.valuation (RatFunc K) t = WithZero.exp (-1 : ℤ) := by
     change pInf.valuation (RatFunc K)
@@ -546,9 +537,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
           (RatFuncInfinityIntegers K)) : ℤ) -
         Btop (finiteExtensionPlaceEquivChart K L
           (.inr ((finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm q)))
-  have hbad' : n q₀ <
-      -(multiplicity q₀.asIdeal
-        (differentIdeal (RatFuncInfinityIntegers K)
+  have hbad' : n q₀ < -(multiplicity q₀.asIdeal (differentIdeal (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)) : ℤ) := by
     have hcoeff :
         (finiteExtensionDivisorEquivChart K L
@@ -610,9 +599,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
       rw [hpBase] at hq
       change Sum.inl _ = Sum.inr _ at hq
       cases hq
-    · let qH : HeightOneSpectrum
-          (RatFuncInfinityIntegralClosure K L) :=
-        primeOverHeightOne pInf P
+    · let qH : HeightOneSpectrum (RatFuncInfinityIntegralClosure K L) := primeOverHeightOne pInf P
       have hqHUnder : qH.under (RatFuncInfinityIntegers K) = pInf := by
         apply HeightOneSpectrum.ext
         exact (Ideal.over_def P.val pInf.asIdeal).symm
@@ -622,9 +609,7 @@ theorem finiteExtensionFiberCotrace_detects_infinity_excess
       have hqCount := hz₀Count qH hqHUnder
       have hsymm : (finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm qH = P := by
         exact (finiteExtensionInfinityPrimesOverEquivHeightOne K L).symm_apply_apply P
-      have hqCount' :
-          -2 * (P.val.ramificationIdx
-              (RatFuncInfinityIntegers K) : ℤ) -
+      have hqCount' : -2 * (P.val.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) -
               Btop (finiteExtensionPlaceEquivChart K L (.inr P)) ≤
             finitePlaceOrder qH z₀ := by
         simpa only [n, hsymm, finitePlaceOrder] using hqCount

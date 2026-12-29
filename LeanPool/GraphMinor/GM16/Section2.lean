@@ -654,8 +654,7 @@ contains the design of $t$ in $(T, \tau)$ for each $t \in V(T)$, then $G$ is a t
 $\mathscr{D}'$." -/
 theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
     {𝒟 : Set (GraphDesign α (β ⊕ ℕ))} {T : SimpleGraph ι} {τ : ι → Graph α (β ⊕ ℕ)}
-    (hV : V(G).Finite) (hE : E(G).Finite)
-    (hover : IsGraphTreeDecompositionOver G 𝒟 T τ) :
+    (hV : V(G).Finite) (hE : E(G).Finite) (hover : IsGraphTreeDecompositionOver G 𝒟 T τ) :
     HasTreeStructureOver (torsosOfClass 𝒟) G := by
   classical
   have hTD := hover.1
@@ -667,10 +666,8 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
     ext v
     simp only [adhesionSet, mem_ofPred_eq, Sym2.mem_iff, forall_eq_or_imp, forall_eq, mem_inter_iff]
     exact ⟨fun h => h.2, fun h => ⟨(hTD.le_G t₁).vertexSet_mono h.1, h⟩⟩
-  have hW_K (eT : Sym2 ι) : adhesionSet eT ⊆ V(G_full) :=
-    fun _ h => hV_full.symm ▸ h.1
-  let K (eT : Sym2 ι) : Graph α (β ⊕ ℕ) :=
-    subgraphOfVE G_full (adhesionSet eT) (cliqueEdges eT)
+  have hW_K (eT : Sym2 ι) : adhesionSet eT ⊆ V(G_full) := fun _ h => hV_full.symm ▸ h.1
+  let K (eT : Sym2 ι) : Graph α (β ⊕ ℕ) := subgraphOfVE G_full (adhesionSet eT) (cliqueEdges eT)
   have hK_le (eT : Sym2 ι) : K eT ≤ G_full := subgraphOfVE_le (hW_K eT)
   have hK_E (eT : Sym2 ι) : E(K eT) = cliqueEdges eT := edgeSet_subgraphOfVE (hF_K eT)
   let boundaryEdges (s : Finset ι) : Set (Sym2 ι) :=
@@ -687,8 +684,7 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
     · obtain ⟨t, hts, het⟩ := mem_iUnion₂.mp he_tau
       obtain ⟨u, v, hlink⟩ := exists_isLink_of_mem_edgeSet het
       exact ⟨u, mem_iUnion₂.mpr ⟨t, hts, hlink.left_mem⟩,
-        v, mem_iUnion₂.mpr ⟨t, hts, hlink.right_mem⟩,
-        hlink.mono ((hTD.le_G t).trans hG_le_full)⟩
+        v, mem_iUnion₂.mpr ⟨t, hts, hlink.right_mem⟩, hlink.mono ((hTD.le_G t).trans hG_le_full)⟩
     · obtain ⟨eT, ⟨t₁, ht₁s, t₂, _, _, rfl⟩, heK⟩ := mem_iUnion₂.mp he_bd
       obtain ⟨u, hu, v, hv, hlink⟩ := hF_K s(t₁, t₂) e heK
       change u ∈ adhesionSet s(t₁, t₂) at hu
@@ -696,10 +692,8 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
       rw [hadhesion_mk] at hu hv
       have hu_t₁ : u ∈ V(τ t₁) := hu.1
       have hv_t₁ : v ∈ V(τ t₁) := hv.1
-      exact ⟨u, mem_iUnion₂.mpr ⟨t₁, ht₁s, hu_t₁⟩,
-        v, mem_iUnion₂.mpr ⟨t₁, ht₁s, hv_t₁⟩, hlink⟩
-  let subPiece (s : Finset ι) : Graph α (β ⊕ ℕ) :=
-    subgraphOfVE G_full (pieceV s) (pieceE s)
+      exact ⟨u, mem_iUnion₂.mpr ⟨t₁, ht₁s, hu_t₁⟩, v, mem_iUnion₂.mpr ⟨t₁, ht₁s, hv_t₁⟩, hlink⟩
+  let subPiece (s : Finset ι) : Graph α (β ⊕ ℕ) := subgraphOfVE G_full (pieceV s) (pieceE s)
   have hsubPiece_singleton_torso (t₀ : ι) :
       IsTorsoOfDesign (graphVertexDesign T τ t₀) (subPiece {t₀}) :=
     singleton_piece_is_torso hadhesion_mk
@@ -738,8 +732,7 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
         let s' : Finset ι := s.erase t₀
         have ht₁_s' : t₁ ∈ s' := Finset.mem_erase.mpr ⟨ht₀_ne_t₁.symm, ht₁_s⟩
         have hs'_insert : insert t₀ s' = s := Finset.insert_erase ht₀_s
-        obtain ⟨hs'_tree, hV_inter⟩ :=
-          leaf_decomposition_removal hTD hs_tree x₀ x₁
+        obtain ⟨hs'_tree, hV_inter⟩ := leaf_decomposition_removal hTD hs_tree x₀ x₁
             ((SimpleGraph.ncard_neighborSet _ _).trans hdeg1) hadj_ind hx₁_uniq
         -- Decompose `boundaryEdges` around `e₀ := s(t₀, t₁)`
         let e₀ : Sym2 ι := s(t₀, t₁)

@@ -826,24 +826,17 @@ crooked transaction $\mathscr{P}'$ with $|\mathscr{P}'| = |\mathscr{P}| + 1$ and
 \mathscr{P}' \subseteq \bigcup \mathscr{P} \cup (P \cup P'). $$ *Moreover, the two
 attachments have a common leg, which is an overpass of $\mathscr{P}$, and no edge of this
 leg between the two feet is in $\bigcup \mathscr{P}'$." -/
-theorem theorem_3_3_proof (S : Society α β)
-    {P_set : Set (Graph α β)} {P P' : Graph α β}
+theorem theorem_3_3_proof (S : Society α β) {P_set : Set (Graph α β)} {P P' : Graph α β}
     (hcrooked : S.IsCrookedTransaction P_set)
     (hatt : S.IsAttachment P_set P)
     (hnot_exch : ¬ S.IsExchangeableAttachment P_set P)
     (hatt' : S.IsAttachment P_set P')
     (hnot_exch' : ¬ S.IsExchangeableAttachment P_set P')
     (hdisj_PP' : Disjoint V(P) V(P')) :
-    ∃ P₁ ∈ P_set,
-      S.IsOverpass P_set P₁ ∧
-      S.IsLeg P_set P P₁ ∧
-      S.IsLeg P_set P' P₁ ∧
-      ∃ b b' : α,
+    ∃ P₁ ∈ P_set, S.IsOverpass P_set P₁ ∧ S.IsLeg P_set P P₁ ∧ S.IsLeg P_set P' P₁ ∧ ∃ b b' : α,
         S.IsFoot P_set P b ∧ b ∈ V(P₁) ∧
         S.IsFoot P_set P' b' ∧ b' ∈ V(P₁) ∧
-        ∃ M : Graph α β,
-          M ≤ P₁ ∧ IsGraphPathWithEnds P₁ M b b' ∧
-          ∃ P_set' : Set (Graph α β),
+        ∃ M : Graph α β, M ≤ P₁ ∧ IsGraphPathWithEnds P₁ M b b' ∧ ∃ P_set' : Set (Graph α β),
             S.IsCrookedTransaction P_set' ∧
             P_set'.ncard = P_set.ncard + 1 ∧
             S.transactionUnion P_set' ≤
@@ -858,8 +851,7 @@ theorem theorem_3_3_proof (S : Society α β)
   rcases hleg' with ⟨_, b', ⟨u', hatt'_b'u'⟩, hb'P₁⟩
   have hbb' : b ≠ b' :=
     fun h => disjoint_left.mp hdisj_PP' hatt_bu.1.left_mem (h ▸ hatt'_b'u'.1.left_mem)
-  refine ⟨P₁, hP₁_in, hover,
-    ⟨hP₁_in, b, ⟨u, hatt_bu⟩, hbP₁⟩,
+  refine ⟨P₁, hP₁_in, hover, ⟨hP₁_in, b, ⟨u, hatt_bu⟩, hbP₁⟩,
     ⟨hP₁_in, b', ⟨u', hatt'_b'u'⟩, hb'P₁⟩,
     b, b', ⟨u, hatt_bu⟩, hbP₁, ⟨u', hatt'_b'u'⟩, hb'P₁, ?_⟩
   -- Unpack the fence `(A, B)` for `P_set` and the two peripheral members of `P_set \ {P₁}`.

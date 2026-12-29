@@ -286,12 +286,11 @@ private theorem isLink_of_inc_of_ne_aux {G : Graph α β} {e : β} {x y : α} (h
 
 /-- Graph Minors XX, proof of (10.5) (page 355): "Let $p = 2|E(G_1)| + |V(G_1)|$; then every
 tournament with $p$ vertices has a minor isomorphic to $G_1$.", in minor-model form. -/
-theorem isDirMinorModel_of_hasCliqueMinor [Nonempty β] {H : Digraph α' β'} {G : Digraph α β}
-    (hVH : V(H.toGraph).Finite) (hEH : E(H.toGraph).Finite)
-    (hVG : V(G.toGraph).Finite) (hEG : E(G.toGraph).Finite) {p : ℕ}
-    (hp : V(H.toGraph).ncard + 2 * E(H.toGraph).ncard ≤ p)
-    (hc : HasCliqueMinor (Hypergraph.ofGraph G.toGraph hVG hEG) p) :
-    ∃ (ηv : α' → Set α) (ηe : β' → β), IsDirMinorModel H G ηv ηe := by
+theorem isDirMinorModel_of_hasCliqueMinor [Nonempty β] {H : Digraph α' β'} {G : Digraph α β} (hVH
+    : V(H.toGraph).Finite) (hEH : E(H.toGraph).Finite) (hVG : V(G.toGraph).Finite) (hEG :
+    E(G.toGraph).Finite) {p : ℕ} (hp : V(H.toGraph).ncard + 2 * E(H.toGraph).ncard ≤ p) (hc :
+    HasCliqueMinor (Hypergraph.ofGraph G.toGraph hVG hEG) p) : ∃ (ηv : α' → Set α) (ηe : β' → β),
+    IsDirMinorModel H G ηv ηe := by
   classical
   obtain ⟨a, h₁, h₂, h₃⟩ := hc
   have : Finite V(H.toGraph) := hVH
@@ -316,8 +315,7 @@ theorem isDirMinorModel_of_hasCliqueMinor [Nonempty β] {H : Digraph α' β'} {G
     obtain ⟨u, hu, w, hw, huw, f, hf₁, hf₂⟩ := h₃ _ _ (hne' hne)
     exact ⟨u, hu, w, hw, f, isLink_of_inc_of_ne_aux hf₁ hf₂ huw⟩
   choose cu hcu cw hcw cf hcf using hlink
-  have hbne : ∀ e : E(H.toGraph), (Sum.inr (e, true) : ι) ≠ Sum.inr (e, false) := fun e ↦ by
-    simp
+  have hbne : ∀ e : E(H.toGraph), (Sum.inr (e, true) : ι) ≠ Sum.inr (e, false) := fun e ↦ by simp
   let dir : E(H.toGraph) → Prop := fun e ↦
     G.tail ⟨cf _ _ (hbne e), (hcf _ _ (hbne e)).edge_mem⟩ = cu _ _ (hbne e)
   let tl : E(H.toGraph) → V(H.toGraph) := fun e ↦
@@ -338,25 +336,22 @@ theorem isDirMinorModel_of_hasCliqueMinor [Nonempty β] {H : Digraph α' β'} {G
       G.toGraph.IsLink (ηe e.val) (cu _ _ (hbne e)) (cw _ _ (hbne e)) := fun e ↦ by
     simp only [ηe, dite_eq_left e.property]
     exact hcf _ _ (hbne e)
-  have hmemv : ∀ {i x}, x ∈ b i → x ∈ ηv (own i) := fun {i x} hx ↦
-    mem_biUnion (x := i) rfl hx
+  have hmemv : ∀ {i x}, x ∈ b i → x ∈ ηv (own i) := fun {i x} hx ↦ mem_biUnion (x := i) rfl hx
   have hownv : ∀ {v x}, x ∈ ηv v → ∃ i, own i = v ∧ x ∈ b i := fun {v x} hx ↦ by
     obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
     exact ⟨i, hi, hxi⟩
   have hsubV : ∀ {i}, b i ⊆ V(G.toGraph) := fun {i} ↦ (h₁ (j i)).2.1
-  have hnot : ∀ {f s t i i'}, G.toGraph.IsLink f s t → s ∈ b i → t ∈ b i' →
-      (∀ e : E(H.toGraph), ¬ (i = Sum.inr (e, true) ∧ i' = Sum.inr (e, false)) ∧
-        ¬ (i = Sum.inr (e, false) ∧ i' = Sum.inr (e, true))) →
-      f ∉ ηe '' E(H.toGraph) := by
+  have hnot : ∀ {f s t i i'}, G.toGraph.IsLink f s t → s ∈ b i → t ∈ b i' → (∀ e : E(H.toGraph), ¬
+      (i = Sum.inr (e, true) ∧ i' = Sum.inr (e, false)) ∧ ¬ (i = Sum.inr (e, false) ∧ i' = Sum.inr
+      (e, true))) → f ∉ ηe '' E(H.toGraph) := by
     rintro f s t i i' hf hs ht hno ⟨e, he, rfl⟩
     have hl := hηe ⟨e, he⟩
     rcases hf.eq_and_eq_or_eq_and_eq hl with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact (hno ⟨e, he⟩).1 ⟨huniq hs (hcu _ _ _), huniq ht (hcw _ _ _)⟩
     · exact (hno ⟨e, he⟩).2 ⟨huniq hs (hcw _ _ _), huniq ht (hcu _ _ _)⟩
-  have hadjK : ∀ {v f s t}, G.toGraph.IsLink f s t → f ∉ ηe '' E(H.toGraph) →
-      s ∈ ηv v → t ∈ ηv v →
-      ((G.toGraph.deleteEdges (ηe '' E(H.toGraph))).induce (ηv v)).Adj s t :=
-    fun hf hn hs ht ↦ ⟨_, ⟨(deleteEdges_isLink ..).mpr ⟨hf, hn⟩, hs, ht⟩⟩
+  have hadjK : ∀ {v f s t}, G.toGraph.IsLink f s t → f ∉ ηe '' E(H.toGraph) → s ∈ ηv v → t ∈ ηv v
+    → ((G.toGraph.deleteEdges (ηe '' E(H.toGraph))).induce (ηv v)).Adj s t := fun hf hn hs ht ↦
+    ⟨_, ⟨(deleteEdges_isLink ..).mpr ⟨hf, hn⟩, hs, ht⟩⟩
   have hblock : ∀ {v i}, own i = v → ∀ x ∈ b i, ∀ y ∈ b i, Relation.ReflTransGen
       ((G.toGraph.deleteEdges (ηe '' E(H.toGraph))).induce (ηv v)).Adj x y := by
     rintro v i rfl x hx y hy
@@ -481,8 +476,7 @@ theorem isDirMinorModel_of_hasCliqueMinor [Nonempty β] {H : Digraph α' β'} {G
     have hf : (⟨ηe e.val, hm.edge_mem e.val e.property⟩ : E(G.toGraph)) = f :=
       Subtype.ext (by simp [ηe, e.property, f])
     rw [hf]
-    rcases (G.isLink_of_mem f).eq_and_eq_or_eq_and_eq (hcf _ _ (hbne e)) with
-      ⟨ht, hh⟩ | ⟨ht, hh⟩
+    rcases (G.isLink_of_mem f).eq_and_eq_or_eq_and_eq (hcf _ _ (hbne e)) with ⟨ht, hh⟩ | ⟨ht, hh⟩
     · have hdir : dir e := ht
       simpa [ht, hh, tl, hd, hdir] using And.intro (hmemT e) (hmemF e)
     · have hdir : ¬ dir e := fun h ↦ hbne e (huniq (hcu _ _ _) ((h.symm.trans ht) ▸ hcw _ _ _))
@@ -738,9 +732,8 @@ theorem exists_digraph_iso_nat (G : Digraph α β) (hV : V(G.toGraph).Finite)
 /-- Transport a directed minor model `(ηv', ηe')` of `H'` in `G'` along isomorphisms
 `φH : H.Iso H'` and `φG : G.Iso G'` when `H` and `G` share the same edge type `β`. -/
 theorem IsDirMinorModel.transport_iso {H G : Digraph α β} {H' G' : Digraph α' β'}
-    {ηv' : α' → Set α'} {ηe' : β' → β'} (hm : IsDirMinorModel H' G' ηv' ηe')
-    (φH : Digraph.Iso H H') (φG : Digraph.Iso G G') :
-    ∃ (ηv : α → Set α) (ηe : β → β), IsDirMinorModel H G ηv ηe := by
+    {ηv' : α' → Set α'} {ηe' : β' → β'} (hm : IsDirMinorModel H' G' ηv' ηe') (φH : Digraph.Iso H
+    H') (φG : Digraph.Iso G G') : ∃ (ηv : α → Set α) (ηe : β → β), IsDirMinorModel H G ηv ηe := by
   classical
   let ηv : α → Set α := fun v ↦
     if hv : v ∈ V(H.toGraph) then
@@ -752,13 +745,11 @@ theorem IsDirMinorModel.transport_iso {H G : Digraph α β} {H' G' : Digraph α'
       (φG.edgeEquiv.symm ⟨ηe' (φH.edgeEquiv ⟨e, he⟩).val,
         hm.edge_mem _ (φH.edgeEquiv ⟨e, he⟩).property⟩).val
     else e
-  have hηv_mem : ∀ {v : α} (hv : v ∈ V(H.toGraph)) {x : α},
-      x ∈ ηv v ↔ ∃ hx : x ∈ V(G.toGraph),
+  have hηv_mem : ∀ {v : α} (hv : v ∈ V(H.toGraph)) {x : α}, x ∈ ηv v ↔ ∃ hx : x ∈ V(G.toGraph),
         (φG.vertexEquiv ⟨x, hx⟩).val ∈ ηv' (φH.vertexEquiv ⟨v, hv⟩).val := by
     intro v hv x
     simp [ηv, hv]
-  have hηe_eq : ∀ (e : E(H.toGraph)),
-      (⟨ηe e.val, by
+  have hηe_eq : ∀ (e : E(H.toGraph)), (⟨ηe e.val, by
         simp only [ηe, dite_eq_left e.property]
         exact (φG.edgeEquiv.symm _).property⟩ : E(G.toGraph)) =
       φG.edgeEquiv.symm ⟨ηe' (φH.edgeEquiv e).val, hm.edge_mem _ (φH.edgeEquiv e).property⟩ := by
@@ -769,8 +760,7 @@ theorem IsDirMinorModel.transport_iso {H G : Digraph α β} {H' G' : Digraph α'
     intro e he
     simp only [ηe, dite_eq_left he]
     exact (φG.edgeEquiv.symm _).property
-  have hφG_ηe : ∀ (e : E(H.toGraph)),
-      φG.edgeEquiv ⟨ηe e.val, hηe_mem e.val e.property⟩ =
+  have hφG_ηe : ∀ (e : E(H.toGraph)), φG.edgeEquiv ⟨ηe e.val, hηe_mem e.val e.property⟩ =
         ⟨ηe' (φH.edgeEquiv e).val, hm.edge_mem _ (φH.edgeEquiv e).property⟩ := by
     intro e
     rw [hηe_eq e, Equiv.apply_symm_apply]
@@ -847,9 +837,8 @@ theorem IsDirMinorModel.transport_iso {H G : Digraph α β} {H' G' : Digraph α'
           have := (hinc_G (hηe_mem e he) hxG).1 hinc
           rwa [hφG_ηe ⟨e, he⟩] at this
       isLoopAt_iff := fun v hv e he ↦ by
-        have hloop_H : H.toGraph.IsLoopAt e v ↔
-            H'.toGraph.IsLoopAt (φH.edgeEquiv ⟨e, he⟩).val (φH.vertexEquiv ⟨v, hv⟩).val :=
-          φH.isLink_iff ⟨e, he⟩ ⟨v, hv⟩ ⟨v, hv⟩
+        have hloop_H : H.toGraph.IsLoopAt e v ↔ H'.toGraph.IsLoopAt (φH.edgeEquiv ⟨e, he⟩).val
+          (φH.vertexEquiv ⟨v, hv⟩).val := φH.isLink_iff ⟨e, he⟩ ⟨v, hv⟩ ⟨v, hv⟩
         rw [hloop_H,
           hm.isLoopAt_iff _ (φH.vertexEquiv ⟨v, hv⟩).property _ (φH.edgeEquiv ⟨e, he⟩).property]
         constructor
@@ -868,8 +857,7 @@ theorem IsDirMinorModel.transport_iso {H G : Digraph α β} {H' G' : Digraph α'
           obtain ⟨_, hx'⟩ := (hηv_mem hv).1 (hall x hinc)
           rwa [← hx_val]
       connected := fun v hv ↦ by
-        obtain ⟨K', hK'_le, hK'_V, hK'_conn⟩ :=
-          hm.connected _ (φH.vertexEquiv ⟨v, hv⟩).property
+        obtain ⟨K', hK'_le, hK'_V, hK'_conn⟩ := hm.connected _ (φH.vertexEquiv ⟨v, hv⟩).property
         let K : Graph α β := (G.toGraph.deleteEdges (ηe '' E(H.toGraph))).induce (ηv v)
         have hK_le : K ≤ G.toGraph.deleteEdges (ηe '' E(H.toGraph)) :=
           Graph.induce_le fun x hx ↦ ((hηv_mem hv).1 hx).1
@@ -885,10 +873,9 @@ theorem IsDirMinorModel.transport_iso {H G : Digraph α β} {H' G' : Digraph α'
         obtain ⟨hyG, hy'⟩ := (hηv_mem hv).1 hy
         have hwalk := hK'_conn.2 (φG.vertexEquiv ⟨x, hxG⟩).val (hK'_V.symm ▸ hx')
           (φG.vertexEquiv ⟨y, hyG⟩).val (hK'_V.symm ▸ hy')
-        have hstep : ∀ {a' b' : α'}, ReflTransGen K'.Adj a' b' →
-            ∀ {a b : α} (ha : a ∈ V(G.toGraph)) (hb : b ∈ V(G.toGraph)),
-            (φG.vertexEquiv ⟨a, ha⟩).val = a' → (φG.vertexEquiv ⟨b, hb⟩).val = b' →
-            ReflTransGen K.Adj a b := by
+        have hstep : ∀ {a' b' : α'}, ReflTransGen K'.Adj a' b' → ∀ {a b : α} (ha : a ∈
+            V(G.toGraph)) (hb : b ∈ V(G.toGraph)), (φG.vertexEquiv ⟨a, ha⟩).val = a' →
+            (φG.vertexEquiv ⟨b, hb⟩).val = b' → ReflTransGen K.Adj a b := by
           intro a' b' hab'
           induction hab' with
           | refl =>

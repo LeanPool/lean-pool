@@ -486,18 +486,15 @@ private theorem endpoint_preimage_mem_cut_boundary {S S_r : Type u}
 /-- Step 2 of (9.1): cutting along one edge of `G` for each edge of `H` turns the question of a
 minor into a question of feasibility of a forest. -/
 theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (hS : IsSurface S)
-  (a b c : ℕ) (h3 : 3 ≤ 3 * a + 3 * b + c)
-    (hm : Nonempty (S ≃ₜ SurfaceModel a b c)) (Hd : SurfaceDigraph S) (hH : Hd.IsProper)
-      (hg0 : numInternalIsolatedVertices Hd.G = 0) (k c₀ : ℕ)
-    (hk : 2 * k ≥ 4 * Hd.G.E.ncard + (Hd.G.V ∩ bd S).ncard + 2 * c + 2) (Gd : SurfaceDigraph S)
-    (hbd_eq : Gd.G.V ∩ bd S = Hd.G.V ∩ bd S) (hBL : IsBoundaryLinked Gd.G)
-    (halpha : alpha Gd.G ≥ 42 * k * 5 ^ Hd.G.E.ncard * vModel a b c₀ k) :
-    ∃ (S_r : Type u) (_ : TopologicalSpace S_r) (_ : T1Space S_r) (G_r H' : Drawing S_r),
-      IsSurface S_r ∧ Nonempty (S_r ≃ₜ SurfaceModel a b (c + Hd.G.E.ncard)) ∧ IsBoundaryLinked G_r
-        ∧ 42 * k * vModel a b c₀ k ≤ alpha G_r ∧
-      (G_r.V ∩ bd S_r).ncard + 2 * (c + Hd.G.E.ncard) + 2 ≤ 2 * k ∧ IsSurfaceForest H'
-        ∧ G_r.V ∩ bd S_r = H'.V ∩ bd S_r ∧
-      (IsGFeasible G_r H' → IsBoundaryRootedMinor Hd Gd) := by
+  (a b c : ℕ) (h3 : 3 ≤ 3 * a + 3 * b + c) (hm : Nonempty (S ≃ₜ SurfaceModel a b c)) (Hd :
+  SurfaceDigraph S) (hH : Hd.IsProper) (hg0 : numInternalIsolatedVertices Hd.G = 0) (k c₀ : ℕ) (hk
+  : 2 * k ≥ 4 * Hd.G.E.ncard + (Hd.G.V ∩ bd S).ncard + 2 * c + 2) (Gd : SurfaceDigraph S) (hbd_eq
+  : Gd.G.V ∩ bd S = Hd.G.V ∩ bd S) (hBL : IsBoundaryLinked Gd.G) (halpha : alpha Gd.G ≥ 42 * k * 5
+  ^ Hd.G.E.ncard * vModel a b c₀ k) : ∃ (S_r : Type u) (_ : TopologicalSpace S_r) (_ : T1Space
+  S_r) (G_r H' : Drawing S_r), IsSurface S_r ∧ Nonempty (S_r ≃ₜ SurfaceModel a b (c +
+  Hd.G.E.ncard)) ∧ IsBoundaryLinked G_r ∧ 42 * k * vModel a b c₀ k ≤ alpha G_r ∧ (G_r.V ∩ bd
+  S_r).ncard + 2 * (c + Hd.G.E.ncard) + 2 ≤ 2 * k ∧ IsSurfaceForest H' ∧ G_r.V ∩ bd S_r = H'.V ∩
+  bd S_r ∧ (IsGFeasible G_r H' → IsBoundaryRootedMinor Hd Gd) := by
   classical
   have ht2 : T2Space S := hS.2.1
   have hcS : CompactSpace S := hS.1
@@ -558,9 +555,8 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
     (hγ f hf).1.middle_line third₁_pos third_lt third₂_lt
   have hmidD : Pairwise fun i j : Hd.G.E => Disjoint (γ i '' Icc third₁ third₂)
     (γ j '' Icc third₁ third₂) := fun i j hij =>
-    (GraphMinor.GM06.disjoint_edges_of_ne Hd.G i.property j.property fun he => hij
-        (Subtype.ext he)).mono
-      (hγ i i.property).1.middle_subset (hγ j j.property).1.middle_subset
+    (GraphMinor.GM06.disjoint_edges_of_ne Hd.G i.property j.property fun he => hij (Subtype.ext
+      he)).mono (hγ i i.property).1.middle_subset (hγ j j.property).1.middle_subset
   have hmidb : ∀ f ∈ Hd.G.E, Disjoint (γ f '' Icc third₁ third₂) (bd S) := fun f hf => by
     rw [disjoint_left]
     intro x hx hb
@@ -571,15 +567,13 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
       (hmc.sub he'))
   -- A homeomorphism `ψ` of `Σ` fixing `bd(Σ)` maps the middle third of each `f` onto the whole of
   -- `ε f`, by `exists_line_family_placement`.
-  obtain ⟨e, hebd, heA⟩ := exists_line_family_placement hS hM hh (fun i : Hd.G.E
-    => γ i '' Icc third₁ third₂) (fun i => closure (ε i))
-    (fun i => γ i third₁) (fun i => γ i third₂) (fun i => Gd.plus (ε i)) (fun i => Gd.minus (ε i))
-      (fun i => hmidL i i.property)
-    (fun i => hclL _ (hε i i.property)) hmidD (fun i j hij => hmc.disj _ (hε i i.property) _
-        (hε j j.property)
-      (hεi i i.property j j.property fun he => hij (Subtype.ext he)))
-    (fun i => hmidb i i.property) (fun i => disjoint_iff_inter_eq_empty.mpr
-      (disjoint_iff_inter_eq_empty.mp (hmc.off_bd _ (hε i i.property))))
+  obtain ⟨e, hebd, heA⟩ := exists_line_family_placement hS hM hh (fun i : Hd.G.E => γ i '' Icc
+    third₁ third₂) (fun i => closure (ε i)) (fun i => γ i third₁) (fun i => γ i third₂) (fun i =>
+    Gd.plus (ε i)) (fun i => Gd.minus (ε i)) (fun i => hmidL i i.property) (fun i => hclL _ (hε i
+    i.property)) hmidD (fun i j hij => hmc.disj _ (hε i i.property) _ (hε j j.property) (hεi i
+    i.property j j.property fun he => hij (Subtype.ext he))) (fun i => hmidb i i.property) (fun i
+    => disjoint_iff_inter_eq_empty.mpr (disjoint_iff_inter_eq_empty.mp (hmc.off_bd _ (hε i
+    i.property))))
   set mk₁ : Set S → S := fun f => β (f, false) (τ (f, false)) with hmk₁
   set mk₂ : Set S → S := fun f => β (f, true) (τ (f, true)) with hmk₂
   have hplace : ∀ f ∈ Hd.G.E, e '' (γ f '' Icc third₁ third₂) = closure (ε f) ∧ e (mk₁ f) = Gd.plus
@@ -660,8 +654,7 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
   refine ⟨S_r, tS_r, t1S_r, G_r, H', hSr, hmr, hBLr, by simpa using hαr, hcardG, hforest, hVeq, ?_⟩
   rintro ⟨H'', -, ⟨α, hα, hhom⟩, hsub⟩
   set Mid := mapDrawingHomeo α H' with hMid
-  have hαs : ∀ s ∈ bd S_r, α.symm s = s := fun s hs' => by
-    rw [Homeomorph.symm_apply_eq, hα s hs']
+  have hαs : ∀ s ∈ bd S_r, α.symm s = s := fun s hs' => by rw [Homeomorph.symm_apply_eq, hα s hs']
   set w : S_r → S := (e.symm ∘ θ) ∘ α.symm with hw
   have M : IsMatched Mid H₃ w ∅ := m₁.pre α
   have hwb : ∀ s ∈ bd S_r, w s = e.symm (θ s) := fun s hs' => by
@@ -696,9 +689,8 @@ theorem cutEdgesForestReduction {S : Type u} [TopologicalSpace S] [T1Space S] (h
       e hesymm Hc hbdV Mid w hwb hMidV zp hzp1 hzp3 zm hzm1 hzm3 hiso
   choose! ρ hρ1 hρ2 hρ3 using hrep
   exact isBoundaryRootedMinor_of_forest (O := splitOwner Hd.G β τ) hbd_eq.symm hmc M hsub hhom
-    (fun W => hsp.owner_walk W)
-    (fun x hx y hy he hne => hsp.exists_simple_walk hx hy he hne) (fun v hv
-      => ⟨hρ1 v hv, hρ2 v hv⟩) (fun v hv => hρ3 v hv.1 hv.2) hε hεi
-    (fun f hf => ⟨hzp1 f hf, hzp2 f hf, hzp3 f hf⟩) (fun f hf => ⟨hzm1 f hf, hzm2 f hf, hzm3 f hf⟩)
+    (fun W => hsp.owner_walk W) (fun x hx y hy he hne => hsp.exists_simple_walk hx hy he hne) (fun
+    v hv => ⟨hρ1 v hv, hρ2 v hv⟩) (fun v hv => hρ3 v hv.1 hv.2) hε hεi (fun f hf => ⟨hzp1 f hf,
+    hzp2 f hf, hzp3 f hf⟩) (fun f hf => ⟨hzm1 f hf, hzm2 f hf, hzm3 f hf⟩)
 
 end GraphMinor.GM07

@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Complex.Circle
 import LeanPool.GraphMinor.Surface.MoveCuff
 import LeanPool.GraphMinor.Surface.CircleMove
 import LeanPool.GraphMinor.Surface.PushOff
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
 # Twisting a disc

@@ -74,8 +74,7 @@ theorem exists_isPolyMap_fold (hu : u ≠ []) (hy : FreshIn (update W i u) y) :
     fun h => mem_closedBall_zero_iff.mpr h.2
   have hHalf : ∀ {z}, z ∈ closedBall (0 : ℂ) 1 → Φ z ∈ halfD 1 := fun hz => m.1 hz
   have hinj : ∀ {z z'}, z ∈ closedBall (0 : ℂ) 1 → z' ∈ closedBall (0 : ℂ) 1 → Φ z = Φ z' → z = z'
-    :=
-    fun hz hz' he => by rw [← m.2.2.1 hz, ← m.2.2.1 hz', he]
+    := fun hz hz' he => by rw [← m.2.2.1 hz, ← m.2.2.1 hz', he]
   have hb : ∀ {t : ℝ}, ‖sdPt (n + 2) 0 e t‖ ≤ 1 ∧ ‖sdPt (n + 2) 1 (!e) t‖ ≤ 1 :=
     ⟨(norm_per _ _).le, (norm_per _ _).le⟩
   have hs0 : ∀ t ∈ Icc (0 : ℝ) 1, Φ (sdPt (n + 2) 0 e t) = ((-1 + sv e t : ℝ) : ℂ) := by

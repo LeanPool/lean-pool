@@ -804,8 +804,7 @@ $\Sigma$-normal $I$-arc with ends $n_1, n_2$ and with $|F \cap dom(\gamma)| \le 
 $\Delta$ be as in (6.3). Then $\beta(n_1 +) \cap \beta(n_2 +) \subseteq \beta(n+)$ for all $n \in
 N(\Gamma) \cap \Delta \cap bd(\Sigma)$." (The paper writes "$\Sigma$-normal" for
 "$\Gamma$-normal".) -/
-theorem theorem_6_7_proof
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
+theorem theorem_6_7_proof {α : Type u} {β : Type v} {G : Hypergraph α β}
     {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p z : ℕ}
     (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G) (hT : π.IsCentral 𝒯)
     (hwarp : π.warp ≤ p) (hred : π.IsRedundant 𝒯 θ z)
@@ -837,8 +836,7 @@ theorem theorem_6_7_proof
     GraphMinor.GM17.normalIArcDiscPainting π.S π.isSurface π.Γ F Δ Θ n₁ n₂ hnorm hF hFbd hΘ hn₁Θ
       hn₂Θ hΔ hF_bd hbd_sub
   set q := π.warpAt Θ
-  have hq_pos : 1 ≤ q :=
-    theorem_5_1_proof π hT (hred.isZeroRedundant h𝒯) hΘ
+  have hq_pos : 1 ≤ q := theorem_5_1_proof π hT (hred.isZeroRedundant h𝒯) hΘ
   let I₁ := {c ∈ π.Γ.C | c ⊆ Δ}
   let I₂ := π.Γ.C \ I₁
   have hI₁_sub : I₁ ⊆ π.Γ.C := fun _ hc => hc.1
@@ -850,8 +848,7 @@ theorem theorem_6_7_proof
     have hw_inter : w ∈ (π.cellsUnion I₁ ∩ π.cellsUnion I₂).vertexSet := by
       rcases hw with ⟨hw₁, e, ⟨heG, he_not₁⟩, hew⟩
       obtain ⟨c₂, hc₂, hec₂⟩ := π.p1_edge e heG
-      have hc₂_I₂ : c₂ ∈ I₂ :=
-        ⟨hc₂, fun hc₂_I₁ => he_not₁ (mem_biUnion ⟨hc₂_I₁, hc₂⟩ hec₂)⟩
+      have hc₂_I₂ : c₂ ∈ I₂ := ⟨hc₂, fun hc₂_I₁ => he_not₁ (mem_biUnion ⟨hc₂_I₁, hc₂⟩ hec₂)⟩
       have hwc₂ : w ∈ (π.cellGraph c₂).vertexSet := by
         have hends := (π.cellGraph_le c₂ hc₂).ends_eq e hec₂
         exact (π.cellGraph c₂).vertex_mem_of_inc
@@ -880,12 +877,9 @@ theorem theorem_6_7_proof
       rcases hn_pair with rfl | rfl
       · exact Or.inl (Or.inl hwn)
       · exact Or.inl (Or.inr hwn)
-  have hn₁_card : (π.borderSet n₁).ncard ≤ p :=
-    (π.ncard_borderSet_le_warp hn₁_bd).trans hwarp
-  have hn₂_card : (π.borderSet n₂).ncard ≤ p :=
-    (π.ncard_borderSet_le_warp hn₂_bd).trans hwarp
-  have hFγ_fin : (F ∩ π.domγ).Finite :=
-    (π.Γ.finite_N.subset π.domγ_subset).inter_of_right F
+  have hn₁_card : (π.borderSet n₁).ncard ≤ p := (π.ncard_borderSet_le_warp hn₁_bd).trans hwarp
+  have hn₂_card : (π.borderSet n₂).ncard ≤ p := (π.ncard_borderSet_le_warp hn₂_bd).trans hwarp
+  have hFγ_fin : (F ∩ π.domγ).Finite := (π.Γ.finite_N.subset π.domγ_subset).inter_of_right F
   have hatt_le : (attachments G (π.areaGraph Δ)).ncard ≤ z - 1 := by
     have hfin_u : (π.borderSet n₁ ∪ π.borderSet n₂ ∪ π.nodeVertex '' (F ∩ π.domγ)).Finite :=
       ((π.borderSet_finite hn₁_bd).union (π.borderSet_finite hn₂_bd)).union (hFγ_fin.image _)
@@ -939,8 +933,7 @@ theorem theorem_6_7_proof
     rw [separationOrder_complSubhypergraph]
     exact hatt_A_le
   have hAB : (A, B) ∈ 𝒯 := theorem_4_1_i h𝒯 hsmall_A hsep_AB (by omega)
-  rcases theorem_6_5_proof h𝒯 π hT hwarp hred hθ hAB hord_AB hΘ rfl with
-    ⟨n, hn, hcard, hdisj⟩ |
+  rcases theorem_6_5_proof h𝒯 π hT hwarp hred hθ hAB hord_AB hΘ rfl with ⟨n, hn, hcard, hdisj⟩ |
     ⟨c, hc, hcΘ, m₁, m₂, _, htilde, hm₁_dom, hm₂_dom, hm₁_notA, hm₂_notA, hno_walk, _, _, _⟩
   · have hΘ_arc : IsOArc Θ := (GraphMinor.Surface.cuff_statement.{0} π.S π.isSurface).2.2 Θ hΘ
     obtain ⟨E⟩ := π.Γ.exists_cuffEnumeration hΘ hΘ_arc
@@ -969,8 +962,7 @@ theorem theorem_6_7_proof
       exact hp7.resolve_left hvn'
     rcases hvn with hvn_bs | ⟨hn_dom, hEq_v⟩
     · exact Set.disjoint_left.mp hdisj hvn_bs hvA
-    · have hex : ∃ m ∈ π.Γ.N ∩ Θ ∩ π.domγ,
-          π.nodeVertex m = v ∧ (π.borderSet m).Nonempty :=
+    · have hex : ∃ m ∈ π.Γ.N ∩ Θ ∩ π.domγ, π.nodeVertex m = v ∧ (π.borderSet m).Nonempty :=
         ⟨E.node i, ⟨hn, hn_dom⟩, hEq_v.symm, hbs_ne⟩
       have hu_mem : u ∈ π.borderSet (E.node i) := by
         dsimp only [u]
@@ -991,8 +983,7 @@ theorem theorem_6_7_proof
       exact hm₁_notA (Or.inl (mem_biUnion ⟨⟨hc, hcΔ⟩, hc⟩ hvc))
     obtain ⟨hn'Θ, hord₁⟩ := hord_Θ n' hn' c hc hcΘ hc_not_Δ m₁ hm₁_t
     obtain ⟨_, hord₂⟩ := hord_Θ n' hn' c hc hcΘ hc_not_Δ m₂ hm₂_t
-    have hvm₁ : v ∈ π.borderPlus m₁ :=
-      (π.p7 Θ hΘ n₁ ⟨hn₁_bd.1, hn₁Θ⟩ n' ⟨hn'.1.1, hn'Θ⟩
+    have hvm₁ : v ∈ π.borderPlus m₁ := (π.p7 Θ hΘ n₁ ⟨hn₁_bd.1, hn₁Θ⟩ n' ⟨hn'.1.1, hn'Θ⟩
         n₂ ⟨hn₂_bd.1, hn₂Θ⟩ m₁ hm₁_Θ hord₁ v hv₁ hv₂).resolve_left hvn'
     have hvm₂ : v ∈ π.borderPlus m₂ :=
       (π.p7 Θ hΘ n₁ ⟨hn₁_bd.1, hn₁Θ⟩ n' ⟨hn'.1.1, hn'Θ⟩

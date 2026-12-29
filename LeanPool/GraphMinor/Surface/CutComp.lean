@@ -134,7 +134,7 @@ theorem isInteriorPoint_sub (hW : IsOpen W) {x : W} : IsInteriorPoint x ↔ IsIn
       rintro _ ⟨y, -, rfl⟩
       exact y.property
     obtain ⟨e'⟩ := exists_homeo_sub (Subtype.val '' U) h2
-    refine ⟨Subtype.val '' U, hW.isOpenMap_subtype_val _ hU, ⟨x, hx, rfl⟩,
+    refine ⟨Subtype.val '' U, hW.isOpenMap_subtypeVal _ hU, ⟨x, hx, rfl⟩,
       ⟨e'.symm.trans ((Homeomorph.setCongr h1).trans e)⟩⟩
   · intro h
     obtain ⟨U, hU, hx, hsub, ⟨e⟩⟩ := h.exists_subset hW x.property

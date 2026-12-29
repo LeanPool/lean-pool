@@ -191,15 +191,11 @@ theorem ends_mem_closure_inner {a b : S} {W : GraphWalk J.toGraph a b} (hW : W.I
   · exact hxV (W.mem_vertexSet_of_mem_support W.start_mem_support)
   · exact hxV (W.mem_vertexSet_of_mem_support W.end_mem_support)
 
-private theorem IsFaceSys.step_in_disc {H L : Drawing S} {𝓕 : Set (Set S)}
-    (hF : IsFaceSys J H 𝓕) {x y : S}
-    (hxy : x ≠ y) (hx : x ∈ H.V) (hy : y ∈ H.V)
-    (hLs : L.IsSubdrawing J) (hLp : L.IsPathBetween x y)
-    (hLl : IsLineWithEnds L.U x y) (hHL : Disjoint L.E H.E)
-    (hxL : x ∈ L.V) (hyL : y ∈ L.V) (hcap : L.U ∩ H.U = {x, y})
-    {D : Set S} (hD : D ∈ 𝓕) (hLD : L.U ⊆ D)
-    (hin : ∀ z ∈ L.V, z ∉ H.V ∨ z = x ∨ z = y) :
-    ∃ H' 𝓕', IsFaceSys J H' 𝓕' ∧ H'.E = H.E ∪ L.E := by
+private theorem IsFaceSys.step_in_disc {H L : Drawing S} {𝓕 : Set (Set S)} (hF : IsFaceSys J H 𝓕)
+    {x y : S} (hxy : x ≠ y) (hx : x ∈ H.V) (hy : y ∈ H.V) (hLs : L.IsSubdrawing J) (hLp :
+    L.IsPathBetween x y) (hLl : IsLineWithEnds L.U x y) (hHL : Disjoint L.E H.E) (hxL : x ∈ L.V)
+    (hyL : y ∈ L.V) (hcap : L.U ∩ H.U = {x, y}) {D : Set S} (hD : D ∈ 𝓕) (hLD : L.U ⊆ D) (hin : ∀
+    z ∈ L.V, z ∉ H.V ∨ z = x ∨ z = y) : ∃ H' 𝓕', IsFaceSys J H' 𝓕' ∧ H'.E = H.E ∪ L.E := by
   classical
   have hDd := hF.disc D hD
   obtain ⟨C, hCc, hCH, hCU⟩ := hF.circuit D hD
@@ -223,8 +219,7 @@ private theorem IsFaceSys.step_in_disc {H L : Drawing S} {𝓕 : Set (Set S)}
   have hCUeq : C.U = P₁.U ∪ Q₁.U := by
     have := sup_U (J := C) hPC hQC
     rwa [hsup] at this
-  have hPQU : P₁.U ∩ Q₁.U = {x, y} := by
-    rw [U_inter_of_disjoint hPC hQC hdPQ, hPQ]
+  have hPQU : P₁.U ∩ Q₁.U = {x, y} := by rw [U_inter_of_disjoint hPC hQC hdPQ, hPQ]
   have hPH : P₁.IsSubdrawing H := hPC.trans hCH
   have hQH : Q₁.IsSubdrawing H := hQC.trans hCH
   have hxPQ : x ∈ P₁.V ∩ Q₁.V := hPQ.symm ▸ (Or.inl rfl : x ∈ ({x, y} : Set S))
@@ -354,8 +349,7 @@ private theorem IsFaceSys.step_in_disc {H L : Drawing S} {𝓕 : Set (Set S)}
         rw [Set.disjoint_left]
         rintro p ⟨h₁, h₂⟩ ⟨h₃, -⟩
         exact h₂ (hLb₁ (hint ▸ ⟨h₁, h₃⟩))
-      have hold : ∀ X ∈ 𝓕 \ {D}, ∀ {Y : Set S}, Y ⊆ D \ discBd D →
-          Disjoint Y (X \ discBd X) := by
+      have hold : ∀ X ∈ 𝓕 \ {D}, ∀ {Y : Set S}, Y ⊆ D \ discBd D → Disjoint Y (X \ discBd X) := by
         rintro X ⟨hX, hne⟩ Y hY
         exact Set.disjoint_of_subset_left hY (hF.disj D hD X hX (Ne.symm hne))
       rintro X (rfl | rfl | hX) X' (rfl | rfl | hX') hne

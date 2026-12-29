@@ -176,7 +176,7 @@ theorem continuous_collapse [T2Space S] {A : Set S} (hA : IsOpen A) :
   refine continuous_def.mpr fun V hV => ?_
   rw [OnePoint.isOpen_def] at hV
   obtain ⟨h₁, h₂⟩ := hV
-  have hop : IsOpen (Subtype.val '' ((↑) ⁻¹' V : Set A)) := hA.isOpenMap_subtype_val _ h₂
+  have hop : IsOpen (Subtype.val '' ((↑) ⁻¹' V : Set A)) := hA.isOpenMap_subtypeVal _ h₂
   by_cases hinf : ∞ ∈ V
   · have hcomp := h₁ hinf
     have : (collapse A ⁻¹' V)ᶜ = Subtype.val '' ((↑) ⁻¹' V : Set A)ᶜ := by
@@ -345,15 +345,11 @@ theorem rightPart_sphere {τ : ℝ} (_hτ : -1 < τ) (_hτ' : τ < 1) {η : ℝ}
       (abs_le.mpr hθ)
 
 private theorem exists_disc_off_on_other_side {A N C : Set S} [T2Space S]
-    {O Δ₁ Δ₂ : Set (OnePoint A)}
-    (hd₁ : IsClosedDisc Δ₁) (hd₂ : IsClosedDisc Δ₂)
-    (hb₁ : discBd Δ₁ = O) (hb₂ : discBd Δ₂ = O)
-    (hu : Δ₁ ∪ Δ₂ = univ) (hi : Δ₁ ∩ Δ₂ = O)
-    (hinfO : (∞ : OnePoint A) ∈ O)
-    (hκ : Continuous (collapse A)) (hκA : InjOn (collapse A) A)
+    {O Δ₁ Δ₂ : Set (OnePoint A)} (hd₁ : IsClosedDisc Δ₁) (hd₂ : IsClosedDisc Δ₂)
+    (hb₁ : discBd Δ₁ = O) (hb₂ : discBd Δ₂ = O) (hu : Δ₁ ∪ Δ₂ = univ) (hi : Δ₁ ∩ Δ₂ = O)
+    (hinfO : (∞ : OnePoint A) ∈ O) (hκ : Continuous (collapse A)) (hκA : InjOn (collapse A) A)
     (hbdO : ∀ {x : S}, x ∈ discBd N → collapse A x ∈ O)
-    (hObd : ∀ {x : S}, x ∈ A → collapse A x ∈ O → x ∈ discBd N)
-    (hTne : (discInt N ∩ A).Nonempty)
+    (hObd : ∀ {x : S}, x ∈ A → collapse A x ∈ O → x ∈ discBd N) (hTne : (discInt N ∩ A).Nonempty)
     (hC : IsCompact C) (hCA : C ⊆ A) (hCT : Disjoint C (discInt N)) (hCne : C.Nonempty) :
     let T' := collapse A '' (discInt N ∩ A)
     Disjoint T' O → IsOpen T' → closure T' ⊆ T' ∪ O → T' ⊆ Δ₁ →
@@ -400,11 +396,9 @@ private theorem exists_disc_off_on_other_side {A N C : Set S} [T2Space S]
   have hg1 : g (-1) = ∞ := by
     rw [← hh]
     exact c.gh (hO₂ hinfO)
-  have hOg : O = g '' sphere 0 1 := by
-    rw [← c.bd, hb₂, c.g_h (hO₂)]
+  have hOg : O = g '' sphere 0 1 := by rw [← c.bd, hb₂, c.g_h (hO₂)]
   -- A chord that keeps `C` on its right.
-  have hCc : IsCompact (h '' (collapse A '' C)) :=
-    ((hC.image hκ).image_of_continuousOn
+  have hCc : IsCompact (h '' (collapse A '' C)) := ((hC.image hκ).image_of_continuousOn
       (c.hc.mono (image_subset_iff.mpr fun x hx => hCΔ x hx)))
   obtain ⟨z₀, hz₀, hmin⟩ := hCc.exists_isMinOn (hCne.image _ |>.image _)
     Complex.continuous_re.continuousOn

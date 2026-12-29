@@ -544,6 +544,36 @@ private theorem exists_collar_push {e lam : ℝ → ℝ} (hele : ∀ x, e x ≤ 
   exact ⟨Θ, hre, him, hfix, hfar, hmap2⟩
 
 omit [CompactSpace T] in
+private theorem push_side_hdata (Yc Cc : Set ℂ) (hHc : Continuous capH) :
+    let d : ℝ → ℝ := fun x ↦ infDist { re := x, im := capH x } Yc
+    let d₂ : ℝ → ℝ := fun x ↦ infDist { re := x, im := -capH x } Cc
+    let e : ℝ → ℝ := fun x ↦ min (d x / 2) (min (1 / 2) (capH x))
+    let lam : ℝ → ℝ := fun x ↦ min (d₂ x / 2) (capH x)
+    Continuous e →
+    Continuous lam →
+    (∀ (x : ℝ), |x| < 1 → 0 < e x) →
+    (∀ (x : ℝ), |x| < 1 → 0 < lam x) →
+    (∀ (x : ℝ), lam x ≤ capH x) →
+    IsPushData (fun x => - capH x) (fun x => - capH x + lam x) capH (fun x => capH x + e x) := by
+  classical
+  intro d d₂ e lam hec hlc hepos hlpos hlle
+  refine ⟨hHc.neg, hHc.neg.add hlc, hHc, hHc.add hec, fun x hx => ?_, fun x hx => ?_⟩
+  · have a1 := capH_pos hx
+    have a2 := hepos x hx
+    have a3 := hlpos x hx
+    have a4 := hlle x
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only <;> linarith
+  · have a1 := capH_eq_zero hx
+    have a2 : e x = 0 := by
+      simp only [e, a1]
+      rw [min_eq_right (by norm_num : (0 : ℝ) ≤ 1 / 2)]
+      exact min_eq_right (div_nonneg infDist_nonneg (by norm_num))
+    have a3 : lam x = 0 := by
+      simp only [lam, a1]
+      exact min_eq_right (div_nonneg infDist_nonneg (by norm_num))
+    simp [a1, a2, a3]
+
+omit [CompactSpace T] in
 /-- **Pushing a closed set off a disc.** Here `u` is an arc of the boundary of `D`, and `Y` meets
 `D` only in `u`.
 A homeomorphism that fixes `Y` moves `C` off `D`, except for the ends of `u`. -/
@@ -641,22 +671,7 @@ theorem push_side (hman : ∀ x : T, IsManifoldPoint x) {D Y C : Set T} {u v : �
   have hele : ∀ x, e x ≤ 1 / 2 := fun x => (min_le_right _ _).trans (min_le_left _ _)
   have hlle : ∀ x, lam x ≤ capH x := fun x => min_le_right _ _
   have hdata : IsPushData (fun x => - capH x) (fun x => - capH x + lam x) capH
-      (fun x => capH x + e x) := by
-    refine ⟨hHc.neg, hHc.neg.add hlc, hHc, hHc.add hec, fun x hx => ?_, fun x hx => ?_⟩
-    · have a1 := capH_pos hx
-      have a2 := hepos x hx
-      have a3 := hlpos x hx
-      have a4 := hlle x
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only <;> linarith
-    · have a1 := capH_eq_zero hx
-      have a2 : e x = 0 := by
-        simp only [e, a1]
-        rw [min_eq_right (by norm_num : (0 : ℝ) ≤ 1 / 2)]
-        exact min_eq_right (div_nonneg infDist_nonneg (by norm_num))
-      have a3 : lam x = 0 := by
-        simp only [lam, a1]
-        exact min_eq_right (div_nonneg infDist_nonneg (by norm_num))
-      simp [a1, a2, a3]
+      (fun x => capH x + e x) := push_side_hdata Yc Cc hHc hec hlc hepos hlpos hlle
   obtain ⟨Θ, hre, him, hfix, hfar, hmap2⟩ := exists_collar_push hele hdata
   obtain ⟨h, hh1, hh2⟩ := exists_homeomorph_of_collar hman hE q1 q2 q3 q4 q5 q6 q8 Θ hfar
   refine ⟨h, fun y hy => ?_, ?_⟩

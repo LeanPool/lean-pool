@@ -470,8 +470,7 @@ private theorem isOpen_pasted_chart_rectangle
 chart pastes to a half rectangle of the disc in polar coordinates. -/
 theorem Pasted.isInteriorPoint_ι [CompactSpace S] [T2Space S]
     (hbc : ContinuousOn b (sphere (0 : ℂ) 1)) {b' : S → ℂ}
-    (hb'c : ContinuousOn b' (b '' sphere (0 : ℂ) 1))
-    (hb'l : LeftInvOn b' b (sphere (0 : ℂ) 1))
+    (hb'c : ContinuousOn b' (b '' sphere (0 : ℂ) 1)) (hb'l : LeftInvOn b' b (sphere (0 : ℂ) 1))
     (hC : b '' sphere (0 : ℂ) 1 ∈ componentsIn (bd S)) (hman : ∀ x : S, IsManifoldPoint x)
     {s : S} (hs : s ∈ b '' sphere (0 : ℂ) 1) : IsInteriorPoint (Pasted.ι hb s) := by
   have := Pasted.t2Space hb hbc
@@ -593,19 +592,16 @@ theorem Pasted.isInteriorPoint_ι [CompactSpace S] [T2Space S]
     split_ifs with h
     · exact hAB z hz (le_antisymm hz.1.2 h)
     · rfl
-  have hAc : ContinuousOn A Rp :=
-    (Pasted.continuous_ι hb).comp_continuousOn
+  have hAc : ContinuousOn A Rp := (Pasted.continuous_ι hb).comp_continuousOn
       (hk.comp hPc.continuousOn fun z hz => hRq (hPR z hz))
   have hEc : ContinuousOn E Rn := by
     refine ContinuousOn.mul (by fun_prop) ?_
     exact huc.comp (by fun_prop) fun z hz => hz.2
   have hBc : ContinuousOn B Rn := (Pasted.continuousOn_δ' hb s).comp hEc hEball
-  have hclosedp : IsClosed Rp :=
-    (isClosed_Icc.preimage Complex.continuous_re).inter (isClosed_Icc.preimage
-      Complex.continuous_im)
-  have hclosedn : IsClosed Rn :=
-    (isClosed_Icc.preimage Complex.continuous_re).inter (isClosed_Icc.preimage
-      Complex.continuous_im)
+  have hclosedp : IsClosed Rp := (isClosed_Icc.preimage Complex.continuous_re).inter
+    (isClosed_Icc.preimage Complex.continuous_im)
+  have hclosedn : IsClosed Rn := (isClosed_Icc.preimage Complex.continuous_re).inter
+    (isClosed_Icc.preimage Complex.continuous_im)
   have hΨc : ContinuousOn Ψ R := by
     rw [hRcover]
     exact (hAc.congr hΨp).union_of_isClosed (hBc.congr hΨn) hclosedp hclosedn
@@ -650,8 +646,7 @@ theorem Pasted.isInteriorPoint_ι [CompactSpace S] [T2Space S]
           rw [← this]
           exact hEE
         exact mul_left_cancel₀ h3 h4
-      have hk2 : k (line z.im) = k (line w.im) := by
-        rw [← (hu _ hz.2).2, ← (hu _ hw.2).2, huu]
+      have hk2 : k (line z.im) = k (line w.im) := by rw [← (hu _ hz.2).2, ← (hu _ hw.2).2, huu]
       have := hk_inj _ (hline _ hz.2) _ (hline _ hw.2) hk2
       have him : z.im = w.im := by
         have h5 := congrArg Complex.im this
@@ -662,11 +657,9 @@ theorem Pasted.isInteriorPoint_ι [CompactSpace S] [T2Space S]
   have hVo : IsOpen V :=
     (isOpen_Ioo.preimage Complex.continuous_re).inter (isOpen_Ioo.preimage Complex.continuous_im)
   have hVR : V ⊆ R := fun z hz => ⟨Ioo_subset_Icc_self hz.1, Ioo_subset_Icc_self hz.2⟩
-  have hopen : IsOpen (Ψ '' V) :=
-    isOpen_pasted_chart_rectangle hb hbc hb'l hCbd hU hj hm hk' hl hr hre0 hρ
-      Ψ hRq hline hu hPR hEnorm hEball hΨp hΨn hne
-  have hcV : line y₀ ∈ V := by
-    refine Complex.mem_reProdIm.mpr ⟨?_, ?_⟩ <;> simp [line, hρ]
+  have hopen : IsOpen (Ψ '' V) := isOpen_pasted_chart_rectangle hb hbc hb'l hCbd hU hj hm hk' hl
+    hr hre0 hρ Ψ hRq hline hu hPR hEnorm hEball hΨp hΨn hne
+  have hcV : line y₀ ∈ V := by refine Complex.mem_reProdIm.mpr ⟨?_, ?_⟩ <;> simp [line, hρ]
   have hval : Ψ (line y₀) = Pasted.ι hb s := by
     have h0 : ∀ z : ℂ, z = line y₀ → 0 ≤ z.re := fun z hz => by simp [hz, line]
     rw [hΨp (hmemR _ (hVR hcV) (h0 _ rfl))]

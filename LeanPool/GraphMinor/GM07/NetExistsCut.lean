@@ -584,6 +584,26 @@ private theorem occurring_label_determines_word
   by_contra hne'
   exact hl i j hne' l h3 l' h5 (by simp only [beq_iff_eq] at h4 h6; rw [h4, h6])
 
+private theorem exists_off_word_of_cut_hL2 (r : ℕ) (w : ℕ → List Letter)
+    (c2 : ∀ (j : ℕ), Good (w j)) (W : ℕ → List Letter) (hWi : ∀ {i : ℕ}, i < r → W i = w i)
+    (hslot : ∀ (k i j : ℕ), cnt (W i) k ≠ 0 → cnt (W j) k ≠ 0 → i = j) (k : ℕ) :
+    let L : ℕ → ℕ := fun k ↦ ∑ i ∈ Finset.range r, cnt (W i) k
+    (L = fun k ↦ ∑ i ∈ Finset.range r, cnt (W i) k) →
+    L k ≤ 2 := by
+  classical
+  intro L hL
+  by_cases h1 : ∃ i ∈ Finset.range r, cnt (W i) k ≠ 0
+  · obtain ⟨i, hi, h2⟩ := h1
+    have h3 : L k = cnt (W i) k := Finset.sum_eq_single_of_mem i hi fun j _ hj => by
+      by_contra h4
+      exact hj (hslot k j i h4 h2)
+    rw [h3, hWi (Finset.mem_range.mp hi)]
+    exact c2 i k
+  · push Not at h1
+    simp only [hL]
+    rw [Finset.sum_eq_zero h1]
+    omega
+
 /-- **The polygons of a cut.** Let `Y` be a surface that cuts the connected space `S` along finitely
 many paths, and let each point of `B`
 lie inside an inner path. Then `S` has one polygon with no point of `B` on its boundary. This is the
@@ -703,18 +723,7 @@ theorem exists_off_word_of_cut {S Y : Type u} {κ : Type*} [TopologicalSpace S] 
   have hslot : ∀ k i j, cnt (W i) k ≠ 0 → cnt (W j) k ≠ 0 → i = j := by
     exact occurring_label_determines_word r w W hWi hWn hl
   set L : ℕ → ℕ := fun k => ∑ i ∈ Finset.range r, cnt (W i) k with hL
-  have hL2 : ∀ k, L k ≤ 2 := fun k => by
-    by_cases h1 : ∃ i ∈ Finset.range r, cnt (W i) k ≠ 0
-    · obtain ⟨i, hi, h2⟩ := h1
-      have h3 : L k = cnt (W i) k := Finset.sum_eq_single_of_mem i hi fun j _ hj => by
-        by_contra h4
-        exact hj (hslot k j i h4 h2)
-      rw [h3, hWi (Finset.mem_range.mp hi)]
-      exact c2 i k
-    · push Not at h1
-      simp only [hL]
-      rw [Finset.sum_eq_zero h1]
-      omega
+  have hL2 : ∀ k, L k ≤ 2 := fun k => exists_off_word_of_cut_hL2 r w c2 W hWi hslot k hL
   have hL1 : ∀ α, L (lb α) = 1 := fun α => by
     have h1 : cnt (W (s α)) (lb α) = 1 := by rw [hWi (hs α)]; exact hcnt α
     have h3 : L (lb α) = cnt (W (s α)) (lb α) := Finset.sum_eq_single_of_mem _

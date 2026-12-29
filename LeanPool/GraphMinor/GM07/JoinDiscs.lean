@@ -53,13 +53,10 @@ private theorem disc_inter_collar_eq_boundary_arc
   · exact fun h => ⟨hsubA (hℓAb h), hℓAE h⟩
 
 /-- **Joining two discs at a point.** -/
-theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A)
-  (hB : IsClosedDisc B) {p : S}
-    (hAB : A ∩ B = {p}) (hpA : p ∈ discBd A) (hpB : p ∈ discBd B) {W : Set S} (hW : IsOpen W)
-      (hpW : p ∈ W) :
-    ∃ D, IsClosedDisc D ∧ A ∪ B ⊆ D ∧ D ⊆ A ∪ B ∪ W ∧ p ∈ discInt D ∧
-      (discBd A ∪ discBd B) \ W ⊆ discBd D ∧
-      discBd D ⊆ discBd A ∪ discBd B ∪ W := by
+theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A) (hB :
+  IsClosedDisc B) {p : S} (hAB : A ∩ B = {p}) (hpA : p ∈ discBd A) (hpB : p ∈ discBd B)
+  {W : Set S} (hW : IsOpen W) (hpW : p ∈ W) : ∃ D, IsClosedDisc D ∧ A ∪ B ⊆ D ∧ D ⊆ A ∪ B ∪ W ∧ p
+  ∈ discInt D ∧ (discBd A ∪ discBd B) \ W ⊆ discBd D ∧ discBd D ⊆ discBd A ∪ discBd B ∪ W := by
   classical
   have ht2 : T2Space S := hS.2.1
   have hbA := hA.isOArc_discBd
@@ -84,13 +81,11 @@ theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A)
     rw [hAB] at this
     rw [hAV]
     exact this)
-  have nA : IsGammaNice Γ (discBd A) :=
-    nice_of_cover hbA.isCompact.isClosed hbB.isCompact.isClosed (le_of_eq hΓU)
-      (hΓU ▸ subset_union_left) hinV
-  have nB : IsGammaNice Γ (discBd B) :=
-    nice_of_cover hbB.isCompact.isClosed hbA.isCompact.isClosed
-      (le_of_eq (hΓU.trans (union_comm _ _)))
-      (hΓU ▸ subset_union_right) fun x hx => hinV x ⟨hx.2, hx.1⟩
+  have nA : IsGammaNice Γ (discBd A) := nice_of_cover hbA.isCompact.isClosed
+    hbB.isCompact.isClosed (le_of_eq hΓU) (hΓU ▸ subset_union_left) hinV
+  have nB : IsGammaNice Γ (discBd B) := nice_of_cover hbB.isCompact.isClosed
+    hbA.isCompact.isClosed (le_of_eq (hΓU.trans (union_comm _ _))) (hΓU ▸ subset_union_right) fun
+    x hx => hinV x ⟨hx.2, hx.1⟩
   obtain ⟨wA, hwA, hwAp⟩ := hbA.exists_ne p
   obtain ⟨wB, hwB, hwBp⟩ := hbB.exists_ne p
   have hW' : IsOpen (W \ {wA, wB}) := hW.sdiff (Set.toFinite _).isClosed
@@ -100,11 +95,9 @@ theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A)
   have hwAR : wA ∉ R := fun h => (hRW h).2 (.inl rfl)
   have hwBR : wB ∉ R := fun h => (hRW h).2 (.inr rfl)
   obtain ⟨ℓA, s, t, ΔA, EA, cA, cA', lA, hst, eA, dA, dEA, uA, iA, lcA, lcA', ucA, icA, bΔA, bEA,
-    hbdA, pA, ΔAA, disA⟩ :=
-    exists_disc_sides hS hR hA hpA hwA hwAR nA
+    hbdA, pA, ΔAA, disA⟩ := exists_disc_sides hS hR hA hpA hwA hwAR nA
   obtain ⟨ℓB, s', t', ΔB, EB, cB, cB', lB, hst', eB, dB, dEB, uB, iB, lcB, lcB', ucB, icB, bΔB,
-    bEB, hbdB, pB, ΔBB, disB⟩ :=
-    exists_disc_sides hS hR hB hpB hwB hwBR nB
+    bEB, hbdB, pB, ΔBB, disB⟩ := exists_disc_sides hS hR hB hpB hwB hwBR nB
   have hRc : IsClosed R := hR.disc.isClosed
   have hpi : p ∈ discInt R := hR.mem
   have hpbd : p ∉ discBd R := hpi.2

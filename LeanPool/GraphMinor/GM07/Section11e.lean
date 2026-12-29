@@ -484,24 +484,17 @@ private lemma nearby_boundary_arcs
     exact Metric.mem_ball.mp hb_ball
   exact hW_sub _ ha_W _ hb_W τ
 
-private lemma exists_pushed_real_curve
-    {Δ Y : Set S} {h : S → ℂ} {g : ℂ → S} (c : IsChart Δ h g)
-    (arcBetween : Circle → Circle → unitInterval → Circle)
-    (harc_cont : ∀ w₁ w₂ : Circle, Continuous (arcBetween w₁ w₂))
-    (harc_ends : ∀ w₁ w₂ : Circle, arcBetween w₁ w₂ 0 = w₁ ∧ arcBetween w₁ w₂ 1 = w₂)
-    (harc_mem : ∀ w₁ w₂ : Circle, g (w₁ : ℂ) ∈ Y ∩ discBd Δ → g (w₂ : ℂ) ∈ Y ∩ discBd Δ →
-      ∀ τ : unitInterval, g ((arcBetween w₁ w₂ τ : Circle) : ℂ) ∈ Y ∩ discBd Δ)
-    (harc_nhds : ∀ w₀ : Circle, g (w₀ : ℂ) ∈ Y ∩ discBd Δ → ∀ V ∈ 𝓝 w₀,
-      ∃ W ∈ 𝓝 w₀, ∀ w₁ ∈ W, ∀ w₂ ∈ W, ∀ τ : unitInterval, arcBetween w₁ w₂ τ ∈ V)
-    {P : ℝ → S} (hP_cont : Continuous P)
-    {U : Set ℝ} (hU_open : IsOpen U) (hU_sub : U ⊆ Ioo 0 1)
-    (hP_bd : ∀ t ∈ closure U \ U, P t ∈ Y ∩ discBd Δ) :
-    ∃ Ψ : ℝ → S, Continuous Ψ ∧
-      (∀ t ∉ U, Ψ t = P t) ∧
-      (∀ t ∈ U, Ψ t ∈ Y ∩ discBd Δ) := by
+private lemma exists_pushed_real_curve {Δ Y : Set S} {h : S → ℂ} {g : ℂ → S} (c : IsChart Δ h g)
+    (arcBetween : Circle → Circle → unitInterval → Circle) (harc_cont : ∀ w₁ w₂ : Circle,
+    Continuous (arcBetween w₁ w₂)) (harc_ends : ∀ w₁ w₂ : Circle, arcBetween w₁ w₂ 0 = w₁ ∧
+    arcBetween w₁ w₂ 1 = w₂) (harc_mem : ∀ w₁ w₂ : Circle, g (w₁ : ℂ) ∈ Y ∩ discBd Δ → g (w₂ : ℂ)
+    ∈ Y ∩ discBd Δ → ∀ τ : unitInterval, g ((arcBetween w₁ w₂ τ : Circle) : ℂ) ∈ Y ∩ discBd Δ)
+    (harc_nhds : ∀ w₀ : Circle, g (w₀ : ℂ) ∈ Y ∩ discBd Δ → ∀ V ∈ 𝓝 w₀, ∃ W ∈ 𝓝 w₀, ∀ w₁ ∈ W, ∀ w₂
+    ∈ W, ∀ τ : unitInterval, arcBetween w₁ w₂ τ ∈ V) {P : ℝ → S} (hP_cont : Continuous P) {U : Set
+    ℝ} (hU_open : IsOpen U) (hU_sub : U ⊆ Ioo 0 1) (hP_bd : ∀ t ∈ closure U \ U, P t ∈ Y ∩ discBd
+    Δ) : ∃ Ψ : ℝ → S, Continuous Ψ ∧ (∀ t ∉ U, Ψ t = P t) ∧ (∀ t ∈ U, Ψ t ∈ Y ∩ discBd Δ) := by
   classical
-  let segMap (a b t : ℝ) : S :=
-    g ((arcBetween (toCircleOfChart c (P a)) (toCircleOfChart c (P b))
+  let segMap (a b t : ℝ) : S := g ((arcBetween (toCircleOfChart c (P a)) (toCircleOfChart c (P b))
       (projIcc 0 1 zero_le_one ((t - a) / (b - a))) : Circle) : ℂ)
   have hseg_cont : ∀ a b : ℝ, Continuous (segMap a b) := by
     intro a b
@@ -529,8 +522,7 @@ private lemma exists_pushed_real_curve
   by_cases ht₀U : t₀ ∈ U
   · obtain ⟨_, _, ha_lt, _⟩ := leftEnd_props hU_open hU_sub ht₀U
     obtain ⟨_, _, hb_gt, _⟩ := rightEnd_props hU_open hU_sub ht₀U
-    have hIoo_nhds : Ioo (leftEnd U t₀) (rightEnd U t₀) ∈ 𝓝 t₀ :=
-      Ioo_mem_nhds ha_lt hb_gt
+    have hIoo_nhds : Ioo (leftEnd U t₀) (rightEnd U t₀) ∈ 𝓝 t₀ := Ioo_mem_nhds ha_lt hb_gt
     have heq : Ψ =ᶠ[𝓝 t₀] segMap (leftEnd U t₀) (rightEnd U t₀) := by
       filter_upwards [hIoo_nhds] with t ht
       have htU : t ∈ U := Ioo_leftEnd_rightEnd_subset hU_open hU_sub ht₀U ht
@@ -579,8 +571,7 @@ private lemma exists_pushed_real_curve
               simp only [Ψ, htU, ↓reduceIte, leftEnd_eq_of_mem_Ioo hU_open hU_sub ht_mid_U ht_Ioo,
                 rightEnd_eq_of_mem_Ioo hU_open hU_sub ht_mid_U ht_Ioo, hr_eq]
               rfl
-          exact ((hseg_cont a₀ t₀).continuousAt.continuousWithinAt).congr_of_eventuallyEq
-            heq (by
+          exact ((hseg_cont a₀ t₀).continuousAt.continuousWithinAt).congr_of_eventuallyEq heq (by
               dsimp [segMap]
               have hdiv : (t₀ - a₀) / (t₀ - a₀) = 1 := div_self (sub_ne_zero.mpr ha₀_lt_t₀.ne')
               have hproj : projIcc 0 1 zero_le_one ((t₀ - a₀) / (t₀ - a₀)) = 1 := by
@@ -650,11 +641,9 @@ private lemma exists_pushed_real_curve
               simp only [Ψ, htU, ↓reduceIte, leftEnd_eq_of_mem_Ioo hU_open hU_sub ht_mid_U ht_Ioo,
                 rightEnd_eq_of_mem_Ioo hU_open hU_sub ht_mid_U ht_Ioo, hl_eq]
               rfl
-          exact ((hseg_cont t₀ b₀).continuousAt.continuousWithinAt).congr_of_eventuallyEq
-            heq (by
+          exact ((hseg_cont t₀ b₀).continuousAt.continuousWithinAt).congr_of_eventuallyEq heq (by
               dsimp [segMap]
-              have hproj : projIcc 0 1 zero_le_one ((t₀ - t₀) / (b₀ - t₀)) = 0 := by
-                ext; simp
+              have hproj : projIcc 0 1 zero_le_one ((t₀ - t₀) / (b₀ - t₀)) = 0 := by ext; simp
               rw [hΨ_t₀, hproj, (harc_ends _ _).1, hgw₀])
         · rw [ContinuousWithinAt, Filter.tendsto_def]
           intro N hN

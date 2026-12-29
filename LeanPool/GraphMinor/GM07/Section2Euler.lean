@@ -2063,11 +2063,9 @@ private theorem voltage_primitive_of_cover
 that vanishes near the diagonal of `bd S` and has a primitive `g` on `N.D` with endpoint jumps `v`.
 -/
 private theorem exists_cocycle_of_net_volt (hS : IsSurface S) (N : Net S) (v : Fin N.r → K) :
-    ∃ (φ : S → S → K) (g : N.D → K),
-      IsCoc φ ∧
+    ∃ (φ : S → S → K) (g : N.D → K), IsCoc φ ∧
       (∃ N_bd : Set (S × S), NearDiag N_bd ∧ ∀ x ∈ bd S, ∀ y ∈ bd S, (x, y) ∈ N_bd → φ x y = 0) ∧
-      Prim (pbk N.φ φ) univ g ∧
-      ∀ i : Fin N.r, g (N.f i 0) + g (N.f i 1) = v i := by
+      Prim (pbk N.φ φ) univ g ∧ ∀ i : Fin N.r, g (N.f i 0) + g (N.f i 1) = v i := by
   have : CompactSpace N.D := N.isSurface_D.1
   have : T2Space N.D := N.isSurface_D.2.1
   have : T2Space S := hS.2.1
@@ -2131,8 +2129,7 @@ private theorem exists_cocycle_of_net_volt (hS : IsSurface S) (N : Net S) (v : F
           trans := fun ⟨h1, h2⟩ ⟨h3, h4⟩ => ⟨h1.trans h3, h2.trans h4⟩ } }
   have hcl_cov : IsClosed {p : (N.D × K) × (N.D × K) | covSetoid.r p.1 p.2} := by
     exact net_voltage_relation_isClosed (S := S) N g hg_sum
-  have htZ : T2Space (Quotient covSetoid) :=
-    t2Space_quotient_of_isClosed covSetoid hcl_cov
+  have htZ : T2Space (Quotient covSetoid) := t2Space_quotient_of_isClosed covSetoid hcl_cov
   let Z := Quotient covSetoid
   let mk : N.D × K → Z := Quotient.mk covSetoid
   have hmk : Continuous mk := continuous_quotient_mk'
@@ -2189,8 +2186,7 @@ private theorem exists_cocycle_of_net_volt (hS : IsSurface S) (N : Net S) (v : F
   obtain ⟨φ, V_cov, hV_cov, hφ_coc, hφs, hinv⟩ :=
     cocycle_of_cover τ hτc hτ0 hτa hfree q hq hs hfib hfib' σ hσ
   have hprim : Prim (pbk N.φ φ) univ g := by
-    exact voltage_primitive_of_cover N g mk hmk τ hτmk σ hσf φ V_cov hV_cov hφs
-      hinv
+    exact voltage_primitive_of_cover N g mk hmk τ hτmk σ hσf φ V_cov hV_cov hφs hinv
   have hbd_zero : ∃ N_bd : Set (S × S), NearDiag N_bd ∧
       ∀ x ∈ bd S, ∀ y ∈ bd S, (x, y) ∈ N_bd → φ x y = 0 := by
     obtain ⟨N_coc, hN_coc, hcoc⟩ := hφ_coc
@@ -2239,9 +2235,8 @@ private theorem exists_cocycle_of_net_volt (hS : IsSurface S) (N : Net S) (v : F
           exact (hΩ_sub hxΩ).1 ⟨a, hnot, rfl⟩
         obtain ⟨z, hzp, ha_Uz⟩ := mem_iUnion₂.mp ha_Up
         exact hU_z_zero z hzp a ⟨ha_Uz, habd⟩
-    have hloc_all : ∀ p : S, ∃ Ω : Set S, IsOpen Ω ∧ p ∈ Ω ∧
-        (p ∈ bd S → Ω ×ˢ Ω ⊆ N_coc ∧ ∀ x ∈ Ω ∩ bd S, φ x p = 0 ∧ φ p x = 0) ∧
-        (p ∉ bd S → Ω ⊆ (bd S)ᶜ) := by
+    have hloc_all : ∀ p : S, ∃ Ω : Set S, IsOpen Ω ∧ p ∈ Ω ∧ (p ∈ bd S → Ω ×ˢ Ω ⊆ N_coc ∧ ∀ x ∈ Ω
+        ∩ bd S, φ x p = 0 ∧ φ p x = 0) ∧ (p ∉ bd S → Ω ⊆ (bd S)ᶜ) := by
       intro p
       by_cases hp : p ∈ bd S
       · obtain ⟨Ω, hΩ_open, hpΩ, hsub, hzero⟩ := hloc_S p hp

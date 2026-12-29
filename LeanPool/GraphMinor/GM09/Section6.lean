@@ -343,13 +343,8 @@ theorem exists_minimal_separation_of_separating {P : Graph α β} {a b : α}
     (hP_ends : S.IsOmegaPathWithEnds P a b)
     (hP_sep : S.IsSeparatingOmegaPath P)
     (hno_intP : Disjoint (pathInternalVerts S.G P) S.Ω.bar) :
-    ∃ G₁ G₂ H : Graph α β,
-      IsGraphSeparation S.G G₁ G₂ ∧
-      V(G₁) ∩ V(G₂) = V(P) ∧
-      P ≤ G₁ ∧
-      S.Ω.interval a b ⊆ V(G₁) ∧
-      S.Ω.interval b a ⊆ V(G₂) ∧
-      H ≤ S.G ∧
+    ∃ G₁ G₂ H : Graph α β, IsGraphSeparation S.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(P) ∧ P ≤ G₁ ∧
+      S.Ω.interval a b ⊆ V(G₁) ∧ S.Ω.interval b a ⊆ V(G₂) ∧ H ≤ S.G ∧
       H = deleteVertices G₂ V(G₁) ∧
       H = deleteVertices S.G V(G₁) ∧
       V(H) = V(S.G) \ V(G₁) ∧
@@ -388,8 +383,7 @@ theorem exists_minimal_separation_of_separating {P : Graph α β} {a b : α}
       rw [disjoint_left]
       intro z hzP' hzP
       exact (hP'_K.le.vertexSet_mono hzP').2 hzP
-    have hcr : S.Ω.Crosses s t a b :=
-      (S.Ω.crosses_iff_interval.mpr (Or.inl ⟨hs_ab, ht_ba⟩)).symm
+    have hcr : S.Ω.Crosses s t a b := (S.Ω.crosses_iff_interval.mpr (Or.inl ⟨hs_ab, ht_ba⟩)).symm
     exact hP_sep.2 ⟨P', hdisj_P'P, s, t, a, b, hP'_omega, hP_ends, hcr⟩
   -- No edge of `K` joins `V_H` to `V(K) \ V_H`.
   have hVH_closed_K : ∀ {e : β} {x y : α}, K.IsLink e x y → x ∈ V_H → y ∈ V_H := by
@@ -430,8 +424,7 @@ theorem exists_minimal_separation_of_separating {P : Graph α β} {a b : α}
     · rcases hxy_VH with hxVH | hyVH
       · by_cases hyP : y ∈ V(P)
         · exact Or.inr hyP
-        · have hxyK : K.IsLink e x y :=
-            (deleteVertices_isLink S.G V(P)).mpr ⟨hxy, hxVH.1.2, hyP⟩
+        · have hxyK : K.IsLink e x y := (deleteVertices_isLink S.G V(P)).mpr ⟨hxy, hxVH.1.2, hyP⟩
           exact Or.inl (hVH_closed_K hxyK hxVH)
       · exact Or.inl hyVH
   have hsep : IsGraphSeparation S.G G₁ G₂ := by
@@ -1755,40 +1748,24 @@ private theorem connectorDisjointOfPeripheral
 "If $H'$ is a subgraph of $G$ such that $H \subseteq H'$, $\Omega(b, a)$ catches $H'$, and
 there is a path of $G$ between $a$ and $b$ avoiding $V(H')$, then $H' = H$." -/
 theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H' : Graph α β} {a b : α}
-    (hp2 : 2 ≤ p)
-    (htrans : S.IsTransaction P_set)
-    (hcard : P_set.ncard = 3 * p + 8)
-    (hno_int : ∀ R ∈ P_set, Disjoint (pathInternalVerts S.G R) S.Ω.bar)
-    (hmax : ∀ P_set' : Set (Graph α β),
-      S.IsTransaction P_set' →
-      P_set'.ncard = 3 * p + 8 →
-      (∀ R ∈ P_set', Disjoint (pathInternalVerts S.G R) S.Ω.bar) →
-      S.coveredComponentUnion P_set ⊆ S.coveredComponentUnion P_set' →
-      S.coveredComponentUnion P_set = S.coveredComponentUnion P_set')
-    (hno_crooked : ∀ P_set_c : Set (Graph α β), S.IsCrookedTransaction P_set_c → P_set_c.ncard ≠ p)
-    (hP_in : P ∈ P_set)
-    (hP_ends : S.IsOmegaPathWithEnds P a b)
-    (hd_ab : Disjoint (S.Ω.interval a b) (S.transactionEnds P_set))
-    (hsep : IsGraphSeparation S.G G₁ G₂)
-    (hinter : V(G₁) ∩ V(G₂) = V(P))
-    (hab_empty : S.Ω.interval a b = ∅)
-    (hba_G₂ : S.Ω.interval b a ⊆ V(G₂))
-    (hHG : H ≤ S.G)
-    (hH_del_G : H = deleteVertices S.G V(G₁))
-    (hVH : V(H) = V(S.G) \ V(G₁))
-    (hG₁_eq : G₁ = deleteVertices S.G V(H))
-    (hcatch_H : Catches (S.Ω.interval b a) H)
-    (hH_le_H' : H ≤ H')
-    (hH'_le_G : H' ≤ S.G)
-    (hcatch_H' : Catches (S.Ω.interval b a) H')
-    (hex_path : ∃ P' : Graph α β, IsGraphPathWithEnds S.G P' a b ∧ Avoids P' V(H')) :
-    H' = H := by
+    (hp2 : 2 ≤ p) (htrans : S.IsTransaction P_set) (hcard : P_set.ncard = 3 * p + 8) (hno_int : ∀
+    R ∈ P_set, Disjoint (pathInternalVerts S.G R) S.Ω.bar) (hmax : ∀ P_set' : Set (Graph α β),
+    S.IsTransaction P_set' → P_set'.ncard = 3 * p + 8 → (∀ R ∈ P_set', Disjoint (pathInternalVerts
+    S.G R) S.Ω.bar) → S.coveredComponentUnion P_set ⊆ S.coveredComponentUnion P_set' →
+    S.coveredComponentUnion P_set = S.coveredComponentUnion P_set') (hno_crooked : ∀ P_set_c : Set
+    (Graph α β), S.IsCrookedTransaction P_set_c → P_set_c.ncard ≠ p) (hP_in : P ∈ P_set) (hP_ends
+    : S.IsOmegaPathWithEnds P a b) (hd_ab : Disjoint (S.Ω.interval a b) (S.transactionEnds P_set))
+    (hsep : IsGraphSeparation S.G G₁ G₂) (hinter : V(G₁) ∩ V(G₂) = V(P)) (hab_empty : S.Ω.interval
+    a b = ∅) (hba_G₂ : S.Ω.interval b a ⊆ V(G₂)) (hHG : H ≤ S.G) (hH_del_G : H = deleteVertices
+    S.G V(G₁)) (hVH : V(H) = V(S.G) \ V(G₁)) (hG₁_eq : G₁ = deleteVertices S.G V(H)) (hcatch_H :
+    Catches (S.Ω.interval b a) H) (hH_le_H' : H ≤ H') (hH'_le_G : H' ≤ S.G) (hcatch_H' : Catches
+    (S.Ω.interval b a) H') (hex_path : ∃ P' : Graph α β, IsGraphPathWithEnds S.G P' a b ∧ Avoids
+    P' V(H')) : H' = H := by
   by_contra hne
   obtain ⟨P', hP', hav'⟩ := hex_path
   have hdisj_P'_H : Disjoint V(P') V(H) := Disjoint.mono_right hH_le_H'.vertexSet_mono hav'.symm
   have hP'_le : P' ≤ G₁ := hG₁_eq ▸ le_deleteVertices hP'.le hdisj_P'_H
-  have hP'_ends : S.IsOmegaPathWithEnds P' a b :=
-    ⟨hP', hP_ends.2.1, hP_ends.2.2.1, hP_ends.2.2.2⟩
+  have hP'_ends : S.IsOmegaPathWithEnds P' a b := ⟨hP', hP_ends.2.1, hP_ends.2.2.1, hP_ends.2.2.2⟩
   have hno_int_P' : Disjoint (pathInternalVerts S.G P') S.Ω.bar := by
     rw [disjoint_left]
     rintro z ⟨hzP', hz_not_ends⟩ hz_bar
@@ -1803,15 +1780,13 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
     S.replacement_same_ends_properties htrans hcard hno_int hmax hP_in hP_ends hd_ab hsep hinter
       hab_G₁ hba_G₂ hP'_ends hP'_le hno_int_P'
   -- By `H' ≠ H`, obtain `v ∈ V(P)`, `u₀ ∈ S.Ω.interval b a`, and `Q ≤ H'` from `v` to `u₀`.
-  obtain ⟨v, hvP, u₀, hu₀_ba, Q, hQ_H', hQ_ft⟩ :=
-    S.exists_fromToPath_from_P_to_ba_of_ne hsep hinter hba_G₂ hHG hH_del_G hVH hH_le_H'
-      hH'_le_G hcatch_H' hne
+  obtain ⟨v, hvP, u₀, hu₀_ba, Q, hQ_H', hQ_ft⟩ := S.exists_fromToPath_from_P_to_ba_of_ne hsep
+    hinter hba_G₂ hHG hH_del_G hVH hH_le_H' hH'_le_G hcatch_H' hne
   have hper_P : S.IsPeripheralIn P_set P := ⟨hP_in, a, b, hP_ends, Or.inl hd_ab⟩
   have hv_not_C' : v ∉ S.coveredComponentUnion P_set' := by
     rw [← hC_eq]
     exact fun hvC => disjoint_left.mp (S.disjoint_coveredComponentUnion_of_isPeripheralIn hP_in
-      hper_P)
-      hvC hvP
+      hper_P) hvC hvP
   have hdisj_Q_P' : Disjoint V(Q) V(P') := Disjoint.mono_left hQ_H'.vertexSet_mono hav'
   have hcard_ge2 : 2 ≤ P_set.ncard := by omega
   have hcard'_ge2 : 2 ≤ P_set'.ncard := by
@@ -1843,8 +1818,7 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
     intro R hR_in hperR
     by_contra! hne_both
     exact hfence'.not_three_peripheral S hper_P' hper_P''_in' hperR
-      (Ne.symm ( fun h => hP'_not_in (h ▸ hP''_diff) ))
-      hne_both.1.symm hne_both.2.symm
+      (Ne.symm ( fun h => hP'_not_in (h ▸ hP''_diff) )) hne_both.1.symm hne_both.2.symm
   -- Orient the fence `(A, B)` of `P_set` so `a ∈ A` and `b ∈ B`.
   obtain ⟨A₀, B₀, hfence₀⟩ := htrans
   have hex_fence_AB : ∃ A B : Set α, S.IsFenceFor P_set A B ∧ a ∈ A ∧ b ∈ B := by
@@ -1865,9 +1839,8 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
   have hdisj_PP'' : Disjoint V(P) V(P'') := hfence.1.2 hP_in hP''_diff.1 (Ne.symm hP''_diff.2)
   have ha''_ne_a : a'' ≠ a :=
     fun h => disjoint_left.mp hdisj_PP'' hP_ends.1.left_mem (h ▸ hP''_ends.1.left_mem)
-  have ha_in_a''b'' : a ∈ S.Ω.interval a'' b'' :=
-    (S.Ω.mem_interval_of_mem_A_of_disjoint_AB hfence.2.1 hW_bar haW hbW hd_ab ha''W ha''_ne_a
-      hb''W).1
+  have ha_in_a''b'' : a ∈ S.Ω.interval a'' b'' := (S.Ω.mem_interval_of_mem_A_of_disjoint_AB
+    hfence.2.1 hW_bar haW hbW hd_ab ha''W ha''_ne_a hb''W).1
   have hd_b''a'' : Disjoint (S.Ω.interval b'' a'') W := by
     rcases (hP''_ends.isPeripheralIn_iff S hP''_diff.1).mp hper_P'' with hd₁ | hd₂
     · exact (disjoint_left.mp hd₁ ha_in_a''b'' haW.2).elim
@@ -1892,9 +1865,8 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
       · exact hU_P'.symm ▸ hx_ba
       · exact hU_P''_in'.symm ▸ hx_a''b''
   -- Take the minimal subpath `Q' ≤ Q` from `{v}` to `V(P'') ∪ S.Ω.interval b a`.
-  obtain ⟨v', hv'_eq, u, hu_in, Q', hQ'_Q, hQ'_ft_raw⟩ :=
-    hQ_ft.1.exists_isFromToPathWithEnds (X := {v}) (Y := V(P'') ∪ S.Ω.interval b a)
-      (mem_singleton v) (Or.inr hu₀_ba)
+  obtain ⟨v', hv'_eq, u, hu_in, Q', hQ'_Q, hQ'_ft_raw⟩ := hQ_ft.1.exists_isFromToPathWithEnds (X
+    := {v}) (Y := V(P'') ∪ S.Ω.interval b a) (mem_singleton v) (Or.inr hu₀_ba)
   have hQ'_ft : IsFromToPathWithEnds S.G Q' {v} (V(P'') ∪ S.Ω.interval b a) v u :=
     mem_singleton_iff.mp hv'_eq ▸ hQ'_ft_raw
   have hdisj_Q'_P' : Disjoint V(Q') V(P') := hdisj_Q_P'.mono_left hQ'_Q.vertexSet_mono
@@ -1905,10 +1877,8 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
     rwa [hQ_ft.2.1] at this
   -- Any path in `S.G` from `v` to `U(P_set')` avoiding `V(P')` and `V(P'')` contradicts `v ∉
   -- C(P_set')`.
-  have hno_path_to_U' : ∀ {w : α} {M : Graph α β},
-      w ∈ S.transactionPeripheralUnion P_set' →
-      IsGraphPathWithEnds S.G M v w →
-      Disjoint V(M) V(P') → Disjoint V(M) V(P'') → False := by
+  have hno_path_to_U' : ∀ {w : α} {M : Graph α β}, w ∈ S.transactionPeripheralUnion P_set' →
+      IsGraphPathWithEnds S.G M v w → Disjoint V(M) V(P') → Disjoint V(M) V(P'') → False := by
     intro w M hw_U' hM hd_P' hd_P''
     refine hv_not_C' ⟨hP_ends.1.le.vertexSet_mono hvP, w, hw_U', M, hM, fun R hR_in hperR => ?_⟩
     rcases hper'_eq R hR_in hperR with rfl | rfl
@@ -1950,8 +1920,7 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
   let R₁ := subgraphUnion S.G P_av Q'
   have hR₁_G : IsGraphPathWithEnds S.G R₁ a u := hP_av_G.subgraphUnion hQ'_ft.1 hinter_av_Q'
   have hex_R : ∃ R : Graph α β, ∃ w ∈ ({b''} : Set α) ∪ S.Ω.interval b'' a'',
-      S.IsOmegaPathWithEnds R a w ∧
-      ∀ R₀ ∈ P_set \ {P, P''}, Disjoint V(R) V(R₀) := by
+      S.IsOmegaPathWithEnds R a w ∧ ∀ R₀ ∈ P_set \ {P, P''}, Disjoint V(R) V(R₀) := by
     rcases hu_P''_or_b''a'' with huP'' | hu_b''a''
     · obtain ⟨P''_ub'', hP''_ub''_le, _, hP''_ub''_G⟩ :=
         hP''_ends.1.exists_subpath huP'' hP''_ends.1.right_mem
@@ -1976,8 +1945,7 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
       exact ⟨⟨(hfence.1.2 hP_in hR₀.1 (Ne.symm hR₀_not.1)).mono_left hP_av_le.vertexSet_mono,
         hdisj_Q'_R₀ R₀ hR₀⟩,
         (hfence.1.2 hP''_diff.1 hR₀.1 (Ne.symm hR₀_not.2)).mono_left hP''_ub''_le.vertexSet_mono⟩
-    · have ha_ne_u : a ≠ u :=
-        fun h => disjoint_left.mp hd_b''a'' (h ▸ hu_b''a'') haW.2
+    · have ha_ne_u : a ≠ u := fun h => disjoint_left.mp hd_b''a'' (h ▸ hu_b''a'') haW.2
       refine ⟨R₁, u, Or.inr hu_b''a'', ⟨hR₁_G, ha_ne_u, hP_ends.2.2.1, hu_b''a''.1.1⟩,
         fun R₀ hR₀ => ?_⟩
       have hR₀_not := hR₀.2
@@ -1986,9 +1954,8 @@ theorem lemma_6_1_claim_8 {p : ℕ} {P_set : Set (Graph α β)} {P G₁ G₂ H H
       exact ⟨(hfence.1.2 hP_in hR₀.1 (Ne.symm hR₀_not.1)).mono_left hP_av_le.vertexSet_mono,
         hdisj_Q'_R₀ R₀ hR₀⟩
   obtain ⟨R, w, hw_in, hR_ends, hdisj_R⟩ := hex_R
-  obtain ⟨P_set_c, hcr_c, hcard_c⟩ :=
-    S.exists_crooked_of_leap_path hp2 hfence hcard hP_in hP''_diff haA hbB hP_ends ha''A hb''B
-      hP''_ends hd_ab hd_b''a'' hw_in hR_ends hdisj_R
+  obtain ⟨P_set_c, hcr_c, hcard_c⟩ := S.exists_crooked_of_leap_path hp2 hfence hcard hP_in
+    hP''_diff haA hbB hP_ends ha''A hb''B hP''_ends hd_ab hd_b''a'' hw_in hR_ends hdisj_R
   exact hno_crooked P_set_c hcr_c hcard_c
 
 /-- Deduction of `G₁ = P` from `(7)`, `(8)`, and `(2.1)` (`theorem_2_1_proof`, Graph Minors IX,

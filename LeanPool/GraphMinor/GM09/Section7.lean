@@ -1471,8 +1471,9 @@ theorem theorem_7_1_proof
         have hq_top_mono : StrictMono q_top := fun a b hab =>
           hx_mono (by change n - s + 1 + a.val < n - s + 1 + b.val; exact Nat.add_lt_add_left hab _)
         have hφq_top_mono : StrictMono (φ ∘ q_top) := fun a b hab =>
-          hφx_mono (by change n - s + 1 + a.val < n - s + 1 +
-              b.val; exact Nat.add_lt_add_left hab _)
+          hφx_mono (by
+            change n - s + 1 + a.val < n - s + 1 + b.val
+            exact Nat.add_lt_add_left hab _)
         have hq_top_last : q_top ⟨s - 2, by omega⟩ = x ⟨n - 1, by omega⟩ := by
           dsimp [q_top]; congr 1; ext; dsimp; omega
         have hxn_le : (x ⟨n - 1, by omega⟩).val ≤ k - 1 := by

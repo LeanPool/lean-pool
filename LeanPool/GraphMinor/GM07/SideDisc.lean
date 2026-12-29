@@ -270,26 +270,13 @@ private theorem tree_attachment_lines_disjoint
   refine disjoint_left.mpr fun x hx hy => ?_
   exact hnoV _ (heT u) (hT1 u) x hx (hmeetV _ (heT u) _ (heT v) hne x hx hy)
 
-private theorem disc_from_rooted_attachments
-    {T : Type}
-    [TopologicalSpace T]
-    [T2Space T]
-    (hS : IsClosedSurface T)
-    (hsph : IsSphere T)
-    (Γ : Drawing T)
-    {B₀ : Set T}
-    {E₀ : Set T}
-    {X : Set T}
-    {K : Set T}
-    (hE₀ : IsClosedDisc E₀)
-    (hd : Disjoint B₀ E₀)
+private theorem disc_from_rooted_attachments {T : Type} [TopologicalSpace T] [T2Space T]
+    (hS : IsClosedSurface T) (hsph : IsSphere T) (Γ : Drawing T) {B₀ : Set T} {E₀ : Set T}
+    {X : Set T} {K : Set T} (hE₀ : IsClosedDisc E₀) (hd : Disjoint B₀ E₀)
     (hbd : Γ.U ∩ discBd B₀ ⊆ Γ.V)
     (hEU : Γ.U ∩ E₀ ⊆ Γ.V)
     (hEint : Disjoint Γ.U (discInt E₀))
-    (hXV : X ⊆ Γ.V)
-    (hXK : Disjoint X K)
-    (hcuff : Γ.V ∩ discBd B₀ ⊆ K ∪ X)
-    {ρ : T → ℕ}
+    (hXV : X ⊆ Γ.V) (hXK : Disjoint X K) (hcuff : Γ.V ∩ discBd B₀ ⊆ K ∪ X) {ρ : T → ℕ}
     (hB₀V : ∀ x ∈ Γ.U, x ∈ B₀ → x ∈ discBd B₀ ∧ x ∈ Γ.V)
     (hclV : ∀ g ∈ Γ.E, ∀ x ∈ closure g, x ∉ Γ.V → x ∈ g)
     (hclU : ∀ g ∈ Γ.E, closure g ⊆ Γ.U) :

@@ -45,9 +45,7 @@ theorem
     (p : ℕ) [Fact p.Prime] [Invertible (3 : ZMod p)]
     (hpThree : 3 < p)
     (c : PuncturedMarkoffSurface (ZMod p))
-    (hcube : ∀ d : ℕ, 0 < d →
-      8 * p ≤
-        (d * maximalDivisorCountSum p (d + 1)) ^ 2 →
+    (hcube : ∀ d : ℕ, 0 < d → 8 * p ≤ (d * maximalDivisorCountSum p (d + 1)) ^ 2 →
       189 * maximalDivisorCountSum p (d + 1) ^ 3 < d)
     (hlinear : ∀ d : ℕ,
       (d : ℝ) < (p : ℝ) ^ (5 / 6 : ℝ) →
@@ -109,9 +107,7 @@ theorem
       apply hnotBaseZ
       apply hlarge (normalizedPuncturedPointEulerSevenComplement z)
       simpa [d, orderMeasure] using le_of_not_gt hd
-    have hbadSmall :
-        bad.card ≤
-          (puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
+    have hbadSmall : bad.card ≤ (puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
             p (d + 1)).card := by
       apply Finset.card_le_card
       intro w hwBad
@@ -131,9 +127,7 @@ theorem
           (normalizedPuncturedPointEulerSevenComplement w)
           hlarge hwNotBase
       have hwMax := hmax w hwBad
-      have hfirst :
-          rotationOrder
-              (normalizedPuncturedPointEulerSevenComplement w).val.u1 ≤ d :=
+      have hfirst : rotationOrder (normalizedPuncturedPointEulerSevenComplement w).val.u1 ≤ d :=
         (rotationOrder_first_le_maximalCoordinateRotationOrder
           (normalizedPuncturedPointEulerSevenComplement w).val).trans hwMax
       have hsecond :

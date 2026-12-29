@@ -747,8 +747,7 @@ bounded by `F` such that:
 - `((PaintingOrDrawing.drawing Γ').inter Δ, (PaintingOrDrawing.drawing Γ').interOutside Δ) ∉ T'`,
 - and there exist `c ∈ Γ.A`, `f ∈ Γ.E`, and `c', f' ∈ Γ'.A` with `c ⊆ c'`, `f ⊆ f'`,
   `d c f = θ`, and `d' c' f' ≤ d a b`. -/
-private theorem exists_disc_and_atoms_of_lt
-    (hS : IsClosedSurface S) [ConnectedSpace S]
+private theorem exists_disc_and_atoms_of_lt (hS : IsClosedSurface S) [ConnectedSpace S]
     {Γ Γ' : Drawing S} {θ θ' : ℕ}
     {T T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
     {d d' : Set S → Set S → ℕ}
@@ -759,8 +758,7 @@ private theorem exists_disc_and_atoms_of_lt
     {a' b' : Set S} (ha' : a' ∈ Γ'.A) (hb' : b' ∈ Γ'.A)
     (haa' : a ⊆ a') (hbb' : b ⊆ b')
     (hd_lt_d' : d a b < d' a' b') :
-    ∃ Δ : Set S,
-      ((PaintingOrDrawing.drawing Γ).inter Δ,
+    ∃ Δ : Set S, ((PaintingOrDrawing.drawing Γ).inter Δ,
         (PaintingOrDrawing.drawing Γ).interOutside Δ) ∈ T ∧
       ((PaintingOrDrawing.drawing Γ').inter Δ,
         (PaintingOrDrawing.drawing Γ').interOutside Δ) ∉ T' ∧
@@ -795,8 +793,7 @@ private theorem exists_disc_and_atoms_of_lt
     (corresponding_atom_subset_iff hS hrad hslope ha_K W hW_lt).mp ha_sub_W
   have hbW : (b ∩ insWalk ins K W).Nonempty :=
     (corresponding_atom_subset_iff hS hrad hslope hb_K W hW_lt).mp hb_sub_W
-  obtain ⟨φ, hranφ, hnormφ, hlenφ⟩ :=
-    exists_closedCurve_of_radial_walk hrad.2.1 W hposW hW_len.le
+  obtain ⟨φ, hranφ, hnormφ, hlenφ⟩ := exists_closedCurve_of_radial_walk hrad.2.1 W hposW hW_len.le
   obtain ⟨hnormφ', hlenφ'_le⟩ := isNormalCurve_of_isSubdrawing hsub hnormφ
   have hlenφ' : curveLength Γ' φ ≤ d a b := hlenφ'_le.trans hlenφ
   have hlenφ'_lt : curveLength Γ' φ < θ' := lt_of_le_of_lt hlenφ' hd_lt_θ'
@@ -870,8 +867,7 @@ private theorem exists_disc_and_atoms_of_lt
       _ = W.length := rfl
   have hC_len_lt : C.length < 2 * θ := lt_of_le_of_lt hC_len_le hW_lt
   obtain ⟨hΔ_disc, hΔ_bd, hΔ_memT⟩ := hslope C hC hCK hC_len_lt
-  have hΔ_notMemT' :
-      ((PaintingOrDrawing.drawing Γ').inter Δ,
+  have hΔ_notMemT' : ((PaintingOrDrawing.drawing Γ').inter Δ,
         (PaintingOrDrawing.drawing Γ').interOutside Δ) ∉ T' := by
     intro hmemT'
     have hz₀'_Δ : (z₀' ∩ Δ).Nonempty := ⟨p₀, hzz' hp₀z, hp₀C⟩
@@ -886,8 +882,7 @@ private theorem exists_disc_and_atoms_of_lt
   have hcardF' : (F ∩ (PaintingOrDrawing.drawing Γ').V).ncard < θ' := by
     change (F ∩ Γ'.V).ncard < θ'
     calc (F ∩ Γ'.V).ncard
-      _ ≤ (φ '' {x : Circle | φ x ∈ Γ'.U}).ncard :=
-        ncard_le_ncard hF_sub_img (hnormφ'.1.image φ)
+      _ ≤ (φ '' {x : Circle | φ x ∈ Γ'.U}).ncard := ncard_le_ncard hF_sub_img (hnormφ'.1.image φ)
       _ ≤ {x : Circle | φ x ∈ Γ'.U}.ncard := ncard_image_le hnormφ'.1
       _ = curveLength Γ' φ := rfl
       _ < θ' := hlenφ'_lt
