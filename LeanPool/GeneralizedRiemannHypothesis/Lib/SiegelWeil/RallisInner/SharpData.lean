@@ -384,7 +384,7 @@ n of whose rows form the identity matrix. -/
 lemma exists_integral_isotropic_frame (h : 2 * card n ≤ card m) : ∃ x : Matrix m n _,
   (∀ i j, x i j ∈ Ô E) ∧ xᴴ * x = 0 ∧ ∃ u : n ↪ m, ∀ i, x (u i) = Pi.single i 1 := by
   have ⟨ι⟩ := @Function.Embedding.nonempty_of_card_le (n ⊕ n) m _ _ (by simp; lia)
-  use inclMatrix _ (ι ∘ .inl) + (inclMatrix _ (ι ∘ .inr)).map (Weil.normNegOne.1.1 * ·), ?_, ?_,
+  use inclMatrix _ (ι ∘ .inl) + (inclMatrix _ (ι ∘ .inr)).map (Weil.normNegOne.val.val * ·), ?_, ?_,
     .trans .inl ι <;> simp [inclMatrix, entrywise, apply_ite star, ite_add_ite, funext_iff, eq_comm]
 
 /-- Let rk T > 2 rk S, and let f be a vacuum above the finite set A (fixed by
@@ -394,7 +394,7 @@ lemma exists_dual_datum (h : 2 * card n < card m) {f A} (hf : projOn (S.hom T) A
   A.Finite) : ∃ f', ∀ g,
   weilMatrixCoeff b f f' g = if g.2 ∈ localLevel n A then weilMatrixCoeff b f f g else 0 := by
   obtain ⟨⟨x, hx, _, u, hu⟩, N, _, hN⟩ := exists_integral_isotropic_frame (E := E) h.le,
-    @exists_forall_mul_mem_Ô E _ _ _ hA.cj (singleAdele ·.1 (uniformizer _).1⁻¹ * (j⁻¹ : E))
+    @exists_forall_mul_mem_Ô E _ _ _ hA.cj (singleAdele ·.val (uniformizer _).val⁻¹ * (j⁻¹ : E))
   let z := idem A.conjClosure * (j / N : E)
   let κ := G.onHom (s := s) (s' := t) (1, 1, U.of (by simp) (1 + z • x * xᴴ) (by
     simp [z, ← xᴴ.mul_assoc, neg_div, *]))
@@ -426,7 +426,7 @@ lemma exists_dual_datum (h : 2 * card n < card m) {f A} (hf : projOn (S.hom T) A
       (idem A.conjClosure • (κ * G.onHom (g⁻¹, 1)).2 *ᵥ Pi.single (u l, i) (d * σ))]
     have frame (j : n) : (x * xᴴ) (u j) (u l) = if j = l then 1 else 0 := by
       by_cases eq : j = l <;> simp [Matrix.mul_apply, Matrix.conjTranspose_apply, hu,
-        Pi.single_apply, eq]
+        Pi.single_apply, eq, eq_comm (a := l)]
     have phase : (starRingEnd ℂ) ((psi₀ E)
         (d * (idem A.conjClosure * (idem A.conjClosure * (g.2.val.val i l * (z * σ)))))) =
         (starRingEnd ℂ) ((psi₀ E) (d * (idem A.conjClosure * (idem A.conjClosure *
@@ -619,7 +619,8 @@ lemma exists_modKernel_flip_line u 𝔪 b a' k : ∃ ψ, ∃ c : ℂˣ, ‖c.val
   * modKernel S (signedSpace E fun _ ↦ u) a' upsilonU1 𝔪 (matrixFourier ψ D) (flipPoly (fun _ ↦
   u) s P) h (1, k * 𝔪.flipScalar) := by refine ⟨_, (𝔪.exists_modKernel_flip S _
   (normNegOne ^ u.val) ?_ _ ?_ ..).elim fun _ H ↦ ⟨.mk0 _ (fun _ ↦ by simp_all) *
-  Circle.toUnits _, .trans ?_ H.1, by
+  Circle.toUnits ((b⁻¹ * upsilonU1 ^ card n / a').val (G.det (1, k * 𝔪.flipScalar))),
+  .trans ?_ H.1, by
   intros; erw [H.2 _ _ (1, k)]; rw [← mul_div_cancel a' (_ * _),
   mul_comm 1⁻¹, modKernel_twist]; simp [field]⟩⟩ <;> fin_cases u <;>
   simp [signedSpace, ← Matrix.ext_iff, normNegOneIdele, normNegOne_inv, mul_comm normNegOne.val.val]
@@ -735,7 +736,8 @@ lemma isSharp_modDatum b (hn : (∀ i j, s i = s j) ∨ Nonempty 𝔪.places) (L
   have q := isPrimitiveMatrix_of_liftFn_ne_zero Prod.mk fun _ ↦ (⟨L, u _ ·⟩)
   refine ⟨by simpa, Space.name_mem_finitePart .., by simp_all [Space.projOn_name_vacElem], fun g _ ↦
     ?_, by simp [Modulus.stdLevelIndex_levelOfSubgroup]; rfl, fun _ ↦ hn.imp_right fun ⟨w⟩ ↦ ⟨_, _,
-    _, _, by simp, inferInstance, fun _ ↦ (q w.2 ·|>.2.imp (by tauto)), Space.integrated_name ..⟩⟩
+    _, _, by simp, inferInstance, fun _ ↦ (q w.property ·|>.2.imp (by tauto)), Space.integrated_name
+               ..⟩⟩
   by_cases k : g ∈ Kf E n
   · have reduction_one :
         g ∈ 𝔪.levelOfSubgroup (⊥ : Subgroup (GL n 𝔪.ResRing)) ⊓ Kf E n ↔
@@ -799,7 +801,7 @@ lemma exists_hasSum_vacuumCoeff_at_place {ν l ψ k} (hν : ν.HasWeight l ψ) (
   ψ (star w) = 1) (hk : 1 < k) : ∃ (ι : Type) (t : ι → Gf.supportedOn _ {w}), (∀ g, ∃! γ,
   (t γ).val⁻¹ * g ∈ localLevel Unit {w}) ∧
   HasSum (vacuumCoeff (2 * k) (ν * WeilData.upsilonU1 ^ k) <|
-  t ·|>.1) (∏ u ∈ {w, star w}, (1 - realZetaCoeff u / u.q ^ k) / (1 - (ν.baseChange.atUnif u)⁻¹ /
+  t ·|>.val) (∏ u ∈ {w, star w}, (1 - realZetaCoeff u / u.q ^ k) / (1 - (ν.baseChange.atUnif u)⁻¹ /
   u.q ^ k)) := have m g : g ∈ Kw Unit w ↔ (Valued.v g.val.det).log =
     0 := mem_intGL_iff_det.trans (by simp [← @WithZero.exp_eq_one ℤ, -Matrix.det_unique]; aesop)
   if h : _ then ⟨Unit, 1, fun g ↦ by simpa [m, self_eq_neg, localLevel] using congr((Valued.v

@@ -204,7 +204,8 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
       A (isIntegral_iff.1 ·.property |>.imp (by bound))) ⟨v, .tower_bot inj (hv ▸
           .map χ (.of_finite ..))⟩
     use x, sub_eq_zero.1 (nilpotent_iff_mem_prime.2 fun q i ↦ (exists_ideal_over_prime_of_isIntegral
-      (q.under A) (ker χ) (comap_bot_le_of_injective _ hA)).elim fun Q ⟨hQ, j, e⟩ ↦ (O (_ ≫ u) hp.w
+      (q.under A) (ker χ.toRingHom) (comap_bot_le_of_injective _ hA)).elim fun Q ⟨hQ, j, e⟩ ↦
+          (O (_ ≫ u) hp.w
       ⟨Q, j⟩ ⟨q, i⟩ congr(u ⟨$e.symm, _⟩)).elim fun g e ↦ congr($(p.injective (congr($(h0 g) _
       ).trans e)).asIdeal).le (hQ (by erw [map_sub, hb]; simpa))).eq_zero
 
@@ -319,7 +320,11 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
   · let F := (realVecAction (B z j)).restrictScalars ℂ
     let G := 1 + -2 • ((realVecAction ((α j).val • z.val)).restrictScalars ℤ).restrict fun _ ↦
       realVecAction_mem_frameLattice (by
-      simpa using! mul_mem (coe_mem_Ô _) <| (heckeAlgebra.mem_GUPlus_of_ne_zero h).2 · ·)
+      have scale : (α j • z.val).map (algebraMap E (𝔸f E)) =
+          algebraMap E (𝔸f E) (α j).val • z.val.map (algebraMap E (𝔸f E)) :=
+        Matrix.map_smul' _ (α j).val z.val (map_mul _)
+      simpa [scale] using! mul_mem (coe_mem_Ô _) <|
+        (heckeAlgebra.mem_GUPlus_of_ne_zero h).2 · ·)
     have hG y : F y.val = G y := by simp +zetaDelta [mul_smul, map_ofNat]; rfl
     have hf := let c := Module.finBasis ..; show (F.restrictScalars ℝ).det = (G.toMatrix c c).det by
       simp [det_apply', hG, ← det_toMatrix (c.ofZLatticeBasis ℝ), toMatrix_apply].trans_ne (by

@@ -64,7 +64,7 @@ lemma thetaLarge_move [WeilData E] (c : GL n E) (k : G E s) (hk : W.x =
   rw [← (identDistrib_orbitMeasure_comp (H := V.Γ) (measurePreserving_count
     ((MulAut.conj k').subtypeEquiv (by simp [Γ, reindex_equiv (U.conj _ w), *])))
     (measurePreserving_mul_left _ k') (by simp [Subgroup.smul_def, mul_assoc])
-    ((pairThetaKer ..).swap.theta_rat_mul _ ·.2)).integral_eq, ← integral_const_mul]
+    ((pairThetaKer ..).swap.theta_rat_mul _ ·.property)).integral_eq, ← integral_const_mul]
   have transport :
       (W₁.hom V₁).θ ∘L (W₁.hom V₁).ω (onHom (k, k')) = (W.hom V).θ := by
     apply ext_of_vacElem (V := W.hom V) (g := a)
@@ -73,7 +73,7 @@ lemma thetaLarge_move [WeilData E] (c : GL n E) (k : G E s) (hk : W.x =
       ((theta_vacElem_eq_prod_lineTheta (fun y h ↦ ?_) z).trans
         (theta_vacElem_eq_prod_lineTheta q z).symm)
     rw [G.mat_mul, ← mulVec_mulVec, onHom_mulVec, mem_ratVectors_hom]
-    exact (mem_ratVectors_hom.1 (q y h)).imp' (c'.1 * · * c⁻¹.1) (by
+    exact (mem_ratVectors_hom.1 (q y h)).imp' (c'.val * · * c⁻¹.val) (by
       simp_all [mat, ← (c'.map _).val.mul_assoc, ← GeneralLinearGroup.val_map_apply,
           -coe_units_inv])
   apply integral_congr_ae
@@ -183,7 +183,8 @@ abbrev blockInlGL := (reindexGL e).toMonoidHom.comp (blockGL (R := R).comp (.inl
 /-- The kernel with δ(x_k, y_k) = χ(det k)/|GL_b(R)| for k in GL_n(R), x_k = `invLastRows`, y_k =
 `firstCols`, and δ = 0 on all other pairs of matrices. -/
 def graphKernel x y :=
-  Function.extend (Function.prod (invLastRows e) (firstCols e)) (χ ·.1.det / card (GL b R)) 0 (x, y)
+  Function.extend (Function.prod (invLastRows e) (firstCols e)) (χ ·.val.det / card (GL b R)) 0
+      (x, y)
 
 omit [Fintype a] in
 @[local simp] lemma graphKernel_invLastRows_firstCols k : graphKernel χ e (invLastRows e k)
@@ -231,10 +232,10 @@ lemma exists_partner_kernel (e : b ⊕ a ≃ N ⊕ n) (val : @IsValuationPair R 
   y.toRows₁ → HasLeftInv x.toCols₂) ∧ (HasLeftInv y.toRows₂ → HasLeftInv x.toCols₁)) ∧ 𝔼 k : GL b R,
   d (y * k.val) * graphKernel χ e x y = graphKernel χ e x y) ∧ ∀ c L L', SquareLaw χ e c L L' → ∀ y,
   HasLeftInv y.toRows₁ ∨ HasLeftInv y.toRows₂ → L' y = c * ∑ x, graphKernel χ e x y * L x := by
-  use fun y ↦ ite (y = (@Set.range_nonempty _ (GL b R) _ (y * ·.1)).some) (card (GL b R)) 0,
+  use fun y ↦ ite (y = (@Set.range_nonempty _ (GL b R) _ (y * ·.val)).some) (card (GL b R)) 0,
     fun x y ↦ ?_, fun c L L' h y i ↦ ?_
   · generalize_proofs o
-    have F (k : GL b R) := by simpa [comp_def] using (mul_left_surjective k).range_comp (y * ·.1)
+    have F (k : GL b R) := by simpa [comp_def] using (mul_left_surjective k).range_comp (y * ·.val)
     obtain ⟨⟨l, p⟩, h | ⟨k, ⟨⟩⟩⟩ := o.some_mem,
       or_not.imp_right (exists_eq_of_graphKernel_ne_zero χ e x y)
     · simp [h]

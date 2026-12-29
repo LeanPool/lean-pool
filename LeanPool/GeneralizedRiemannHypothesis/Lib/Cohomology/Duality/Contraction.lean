@@ -9,6 +9,7 @@ public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Cohomology.Etale.ConnectedComponents
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Cohomology.Hodge.HodgeSite
+public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
 
@@ -255,7 +256,7 @@ lemma surjective_and_dies_of_quotient_sieve {A} {R :
     ⟨f⟩ ∈ R d → (φ ⋙ F).map f x = 0) → F.map q x = 0 := by
   obtain ⟨B, vanish⟩ := isBijective_reprBy_iff.1 h
   let v : φ ⋙ reprBy b ⟶ R.toFunctor :=
-    ⟨fun _ ↦ ↾(⟨_, z _ ·.1 (φ.map_preimage _).symm⟩), by
+    ⟨fun _ ↦ ↾(⟨_, z _ ·.down (φ.map_preimage _).symm⟩), by
       intros
       ext
       simp [reprBy, reprFunctor, ← Category.assoc]⟩
@@ -263,7 +264,7 @@ lemma surjective_and_dies_of_quotient_sieve {A} {R :
   · intro onto n
     have equivalence : IsCohomEquiv (φ ⋙ F) (freeAb.map v) :=
       .of_bijective fun _ ↦
-        .of_existsUnique _ ((Equiv.ulift.existsUnique_congr (by aesop)).2 <| r _ ·.2)
+        .of_existsUnique _ ((Equiv.ulift.existsUnique_congr (by aesop)).2 <| r _ ·.property)
     refine Surjective.of_comp_left ?_ (equivalence n).injective
     cases n with
     | zero =>
@@ -292,7 +293,7 @@ lemma surjective_and_dies_of_quotient_sieve {A} {R :
 /-- For φ: C' → C and a section q of X∘φ, the functor a ↦ (φ(a), q(a)) from C' to the category
 of elements of X. -/
 def sectionLift (q : (φ ⋙ X).sections) : C' ⥤ X.Elements :=
-  .mk (X.elementsMk _ <| q.1 ·) (⟨_, q.2 ·⟩)
+  .mk (X.elementsMk _ <| q.val ·) (⟨_, q.property ·⟩)
 
 /-- For a section q of a set-valued functor X, the morphism from the constant one-point functor
 to X sending the point at c to q(c). -/
@@ -306,20 +307,20 @@ lemma Comparison.HasUnivPoints.on_elements {E'} {u : E' ⟶ _} (h : c.HasUnivPoi
   HasUnivPoints (F := _root_.GRH.elementsProj X ⋙ F)
     ⟨Functor.Elements.precomp _ X, (_root_.GRH.elementsProj _).whiskerLeft c.coeffHom⟩
     (Y := _root_.GRH.elementsProj X ⋙ E) ((_root_.GRH.elementsProj _).whiskerLeft u) :=
-  (h ·.1 · |>.elim fun b ⟨x, s, e, k, B⟩ ↦ ⟨(c.φ ⋙ X).elementsMk b _, x, ⟨s, rfl⟩, e,
+  (h ·.obj · |>.elim fun b ⟨x, s, e, k, B⟩ ↦ ⟨(c.φ ⋙ X).elementsMk b _, x, ⟨s, rfl⟩, e,
   fun _ w f l ↦
-  (k _ w f.hom l).elim fun g m _ ↦ ⟨⟨g, X.map_comp_apply .. ▸ m.2 ▸ f.2⟩, by bound⟩, B⟩)
+  (k _ w f.hom l).elim fun g m _ ↦ ⟨⟨g, X.map_comp_apply .. ▸ m.2 ▸ f.map_val⟩, by bound⟩, B⟩)
 
 /-- For an element a = (c, x) of E, the forgetful map from morphisms out of a to morphisms out
 of c has universal points (`Comparison.HasUnivPoints`) for the restriction of G to the category of
 elements of E. -/
 lemma hasUnivPoints_reprBy_elements (a : E.Elements) :
   HasUnivPoints (.restrict (elementsProj E) G) (Y := reprBy a.obj) (Y' := reprBy a) {app _
-  := ↾(⟨·.1.1⟩)} := (⟨E.elementsMk · _, ⟨⟨·.1, rfl⟩⟩, 𝟙 _, by aesop, by
+  := ↾(⟨·.down.hom⟩)} := (⟨E.elementsMk · _, ⟨⟨·.down, rfl⟩⟩, 𝟙 _, by aesop, by
   rintro _ ⟨_, e⟩ f ⟨⟩; use ⟨f, E.map_comp_apply .. ▸ e⟩; aesop, by simpa using! bijective_id⟩)
 
 /-- The tautological section (c, x) ↦ x of the pull-back of X to its own category of elements. -/
-def tautSection : pointFunctor _ ⟶ elementsProj X ⋙ X := sectionMap ⟨_, (·.2)⟩
+def tautSection : pointFunctor _ ⟶ elementsProj X ⋙ X := sectionMap ⟨_, (·.map_val)⟩
 
 /-- For the restriction of a coefficient G to the category of elements (c, x) of X, the map from
 the one-point functor to the pull-back of X given by the tautological section (c, x) ↦ x has
@@ -383,7 +384,7 @@ underlying rings are test rings. -/
 abbrev TestOver := @FullSubcategory (CommAlg A) _ (IsTest ·)
 
 /-- The functor from tests over A to test rings that forgets the A-algebra structure. -/
-def TestOver.toTest : TestOver A ⥤ TestRing := lift _ (ι _ ⋙ forget₂ ..) (·.2)
+def TestOver.toTest : TestOver A ⥤ TestRing := lift _ (ι _ ⋙ forget₂ ..) (·.property)
 
 variable {A}
 
@@ -475,7 +476,7 @@ lemma TestOver.exists_quotient (B : TestOver A)
     ∃ (D : TestOver A) (π : B ⟶ D),
       RingHom.ker ((ringOf (𝟭 (TestOver A))).map π).hom = radical I ∧ Surjective π.hom.hom' ∧
         (∀ (E : TestOver A) (f : B ⟶ E), ⟨f⟩ ∈ killingMaps _ I E → ∃! k : D ⟶ E, π ≫ k = f) ∧
-        I.map π.hom.hom' = ⊥ := by
+        I.map π.hom.hom'.toRingHom = ⊥ := by
   change Ideal B.obj at I
   let quotientIdeal : Ideal B.obj := radical I
   let : quotientIdeal.IsTwoSided := ⟨fun b hx ↦ mul_comm b _ ▸ quotientIdeal.smul_mem b hx⟩
@@ -485,7 +486,7 @@ lemma TestOver.exists_quotient (B : TestOver A)
   have kernel : RingHom.ker ((ringOf (𝟭 (TestOver A))).map π).hom = radical I := by
     change RingHom.ker (Ideal.Quotient.mk quotientIdeal) = quotientIdeal
     exact Ideal.mk_ker
-  have kills : I.map π.hom.hom' = ⊥ := by
+  have kills : I.map π.hom.hom'.toRingHom = ⊥ := by
     change I.map (Ideal.Quotient.mk quotientIdeal) = ⊥
     exact map_mk_eq_bot_of_le le_radical
   refine ⟨D, π, kernel, mk_surjective, fun E f hf ↦ ?_, kills⟩
@@ -508,7 +509,8 @@ lemma exists_locConst_eq_const {c} (s : locConstAlong g c) P : ∃ a ∉ P.asIde
     have ⟨_, e⟩ :=
       s.down.isLocallyConstant {_}
   (Set.not_subset.1 (e.le · rfl)).imp fun _ h ↦ ⟨h.2, fun _ _ u ↦
-               congr(⟨⟨$(funext (of_not_not <| mt (e.ge · h.1) <| ·.1.notMem_of_isUnit u)), _⟩⟩)⟩
+               congr(⟨⟨$(funext (of_not_not <| mt (e.ge · h.1) <| ·.asIdeal.notMem_of_isUnit u)),
+                   _⟩⟩)⟩
 
 /-- The theory (`Theory`) on the category of tests over A whose coefficient sends B to
 the locally constant functions Spec B → ℤ/ℓ. -/
@@ -517,7 +519,8 @@ def Theory.locallyConstant : Theory (𝟭 (TestOver A)) where
   killed _ _ := congr(⟨⟨$(by aesop), _⟩⟩)
   zariski_descent := by
     refine HasPartitions.hasZariskiDescent ⟨fun B e he _ ↦ ?_, fun _ _ ↦ by
-      apply hasPartitions_locConstCoeff.bijective_prod⟩ (𝟙 _) (by simp) (·.2.2)
+      apply hasPartitions_locConstCoeff.bijective_prod⟩ (𝟙 _) (by simp)
+          (·.property.isComparableRing)
     obtain ⟨D, π, kernel, surjective, universal, killed⟩ := B.exists_quotient (span {e})
     refine ⟨D, π, ?_, ?_, surjective, kernel.le.trans (B.property.isRadical_span_idempotent he)⟩
     · exact RingHom.mem_ker.1
@@ -559,14 +562,14 @@ def oneLocConst : freeAb (pointFunctor C) ⟶ locConstAlong g :=
 
 /-- For a coefficient M along g and a set-valued functor X on C, the restriction of M to the
 category of elements of X along the projection (c, x) ↦ c. -/
-protected def TorsionCoeff.onElements : TorsionCoeff (elementsProj X ⋙ g) := ⟨_, (M.killed ·.1),
+protected def TorsionCoeff.onElements : TorsionCoeff (elementsProj X ⋙ g) := ⟨_, (M.killed ·.obj),
   fun Y U k a y ↦ ((hasUnivPoints_reprBy_elements a).isCohomEquiv_incl_iff ⟨fun b ↦ {f |
   ⟨⟨_, rfl⟩⟩ ∈ U.preimage (pointMap y) (X.elementsMk b (X.map f.down a.val))}, fun g _ ↦
-  ((U.preimage _).2
+  ((U.preimage _).map
   (Functor.Elements.homMk (y := X.elementsMk _ _) g (by simp [reprBy, reprFunctor])) ·)⟩
   (by ext @⟨d, x⟩ ⟨_ : _ ⟶ d, rfl : X.map _ _ = x⟩; rfl)).1
   (IsCohomDense.isCohomEquiv (M.zariski_descent fun b f ↦ (k (X.elementsMk b (X.map f.down a.val))
-  (Y.map ⟨_, rfl⟩ y) · · |>.imp fun _ ↦ .imp_right fun h b f ↦ congr($(Y.4 ..) _ ∈ _).ge ∘
+  (Y.map ⟨_, rfl⟩ y) · · |>.imp fun _ ↦ .imp_right fun h b f ↦ congr($(Y.map_comp ..) _ ∈ _).ge ∘
   h (X.elementsMk b _) ⟨f, by simp [reprBy, reprFunctor]⟩)))⟩
 
 /-- The restriction of a theory Θ on C to the category of elements of a set-valued functor X on
@@ -635,7 +638,8 @@ def Theory.onZeros : TorsionCoeff g :=
   ⟨_, (Quot.ind <| congrArg _ ∘' Θ.killed ·), fun _ _ hU ↦ ((Θ.isCohomDense_botLocus I).preimage
   (toUnit _)).trans fun _ z n ↦ (fun b ↦ (bijective_iff_of_comm_sq (map_push _ _)
   (push_bijective_of_points _ b n) (push_bijective_of_points _ (b ·
-  ∘ val) n)).1 (Θ.zariski_descent hU ..)) (I.bijective_toZerosCoeff _ _ <| pointMap z · · |>.2)⟩
+  ∘ val) n)).1 (Θ.zariski_descent hU ..)) (I.bijective_toZerosCoeff _ _ <| pointMap z · ·
+      |>.property)⟩
 
 lemma TorsionCoeff.nsmul_totalH_eq_zero (y : TotalH N M.F) :
   ℓ • y = 0 := let := CoeffAction.mk (.id (End M.F))
@@ -657,7 +661,8 @@ lemma TorsionCoeff.comp_abCoker_surjective : Surjective (pullbackAlong (G :=
 ℤ/ℓ-valued functions modulo those dying where I = 0, sending the point to 1. -/
 def IdealFamily.constToZeros : abCoker (ℓ • 𝟙 (_root_.GRH.relFreeAb I.topLocus)) ⟶ zerosCoeff
   (locConstAlong g) I := abCoker.desc (abCoker.desc (oneLocConst ≫ I.toZerosCoeff _) (freeAb.hom_ext
-  fun _ u ↦ (eq_zero_iff _).2 fun _ f e ↦ congr(⟨$(funext (·.2.1.elim (eq_top_mono bot_le
+  fun _ u ↦ (eq_zero_iff _).2 fun _ f e ↦ congr(⟨$(funext (·.isPrime.ne_top'.elim
+      (eq_top_mono bot_le
   (e ▸ I.topLocus.map f u.property)))), _⟩))) (relFreeAb.hom_ext fun c
   x ↦ congr(⟦$(by
     change (oneLocConst (g := g)).app c (ℓ • (FreeAddCommGroup.of x : _)) = 0
@@ -681,7 +686,7 @@ lemma IdealFamily.isCohomEquiv_constToZeros (e : Θ.F = locConstAlong g) (hF :
     φ)).of_preimage_le (pointMap ⟨_, a .. ▸ k⟩) fun B f u ↦ by_cases
     (congr(⟦$(relFreeAb.mem_of_mk_mem (s := _) ⊥ fun _ ↦ relFreeAb.mk_eq_zero ·)⟧)) fun k ↦ by
     obtain ⟨r, rfl⟩ := (exists_le_maximal _ k).elim ((CharP.intCast_eq_zero_iff ..).1
-      congr($(u.resolve_right k).1.1.1 ⟨·, ·.1.isPrime⟩))
+      congr($(u.resolve_right k).val.down.toFun ⟨·, ·.1.isPrime⟩))
     use (eq_zero_iff _).2 ⟨_, by simp [mul_smul]; rfl⟩), fun c t ↦ (hF (by
     rintro _ ⟨⟨s₀⟩⟩ m M
     obtain ⟨t₀, ht₀, localValue⟩ :=
@@ -695,7 +700,7 @@ is surjective, where L(c) is the group of locally constant functions Spec g(c) �
 lemma TorsionCoeff.comp_oneLocConst_surjective : Surjective (@pullbackAlong _ _ _ (locConstAlong g)
   M.F oneLocConst) := let I := IdealFamily.mk ⊥ (by simp); (((isCohomEquiv_quotient_of_acyclic
     (relFreeAb.shortExact (I.whisker g).topLocus).2 fun n _ ↦ ((M.zariski_descent (U := ⊥) fun _ y _
-  ↦ (·.1.1.elim (eq_top_mono bot_le (prop y)))).isCohomEquiv n).1
+  ↦ (·.out.1.elim (eq_top_mono bot_le (prop y)))).isCohomEquiv n).1
     ((subsingleton_of_id_eq_zero (freeAb.hom_ext nofun) ..).allEq ..)).bijective_totalH.2.comp
     M.comp_abCoker_surjective).comp (I.isCohomEquiv_constToZeros g .locallyConstant rfl
     M.zariski_descent).bijective_totalH.2).forall.2 (fun x ↦

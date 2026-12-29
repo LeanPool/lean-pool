@@ -60,7 +60,7 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
       convert integral_zero .. with h
       obtain ⟨q, ⟨⟩⟩ := MulAction.surjective (scaleIdele E) q
       rw [O.2 x _ _ rfl (Matrix.mul_smul ..), hT.imp_symm fun o u ↦
-        (hv _ o u).imp' (· * atRealPlace q⁻¹.1 u) fun y e ↦
+        (hv _ o u).imp' (· * atRealPlace q⁻¹.val u) fun y e ↦
           .trans ?_ congr($(gram_inv_of_gram_eq rfl).map (evalInf u))]
       · simp
       swap
