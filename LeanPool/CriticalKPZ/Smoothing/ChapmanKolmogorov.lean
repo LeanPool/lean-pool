@@ -416,12 +416,12 @@ theorem covariance_log_smoothedP2Plane_le {β : ℝ} (hβ : 0 ≤ β) (s n : ℕ
   let Ay := Polymer.endpoints y s
   let Ix := {u : Site // u ∈ Ax}
   let Iy := {v : Site // v ∈ Ay}
-  let wx : Ix → Site := fun u => u.1
-  let wy : Iy → Site := fun v => v.1
+  let wx : Ix → Site := fun u => u.val
+  let wy : Iy → Site := fun v => v.val
   let cx : Ix × (Fin (n - s) → Fin 4) → ℝ := fun p =>
-    srwKernel s (p.1.1 - x) * ((4 : ℝ)⁻¹ ^ (n - s))
+    srwKernel s (p.1.val - x) * ((4 : ℝ)⁻¹ ^ (n - s))
   let cy : Iy × (Fin (n - s) → Fin 4) → ℝ := fun p =>
-    srwKernel s (p.1.1 - y) * ((4 : ℝ)⁻¹ ^ (n - s))
+    srwKernel s (p.1.val - y) * ((4 : ℝ)⁻¹ ^ (n - s))
   have hνxA : ∀ u ∉ Ax, srwKernel s (u - x) = 0 := by
     intro u hu
     exact Polymer.srwKernel_eq_zero_of_not_mem s x u hu
@@ -430,10 +430,10 @@ theorem covariance_log_smoothedP2Plane_le {β : ℝ} (hβ : 0 ≤ β) (s n : ℕ
     exact Polymer.srwKernel_eq_zero_of_not_mem s y v hv
   have hcx : ∀ p, 0 ≤ cx p := by
     intro p
-    exact mul_nonneg (Polymer.kernel_nonneg s (p.1.1 - x)) (by positivity)
+    exact mul_nonneg (Polymer.kernel_nonneg s (p.1.val - x)) (by positivity)
   have hcy : ∀ p, 0 ≤ cy p := by
     intro p
-    exact mul_nonneg (Polymer.kernel_nonneg s (p.1.1 - y)) (by positivity)
+    exact mul_nonneg (Polymer.kernel_nonneg s (p.1.val - y)) (by positivity)
   have hqposx : ∃ u ∈ Ax, 0 < srwKernel s (u - x) := by
     have hsum : 0 < ∑ u ∈ Ax, srwKernel s (u - x) := by
       rw [Polymer.sum_srwKernel_endpoints]

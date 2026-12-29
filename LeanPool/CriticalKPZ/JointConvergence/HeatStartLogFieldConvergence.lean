@@ -680,14 +680,14 @@ theorem finiteMesh_clamped_pairing_tendsto (ϑ : ℝ) {Ω : Type*}
     (m : ℕ) (R : ℝ) (S : Finset Site) :
     TendstoInDistribution
       (fun N ω i => ∑ z : S.attach,
-        (∫ x in cell m z.1, φ i x) * heatStartLogClamp R
-          (∫ p, heatKernel (δ i) (p.1 - latticeRepresentative m z.1) *
+        (∫ x in cell m z.val, φ i x) * heatStartLogClamp R
+          (∫ p, heatKernel (δ i) (p.1 - latticeRepresentative m z.val) *
             Real.exp (h₀ i p.2) ∂(polymerMeasure ϑ N (s i) T ω)))
       atTop
       (fun ω i => ∑ z : S.attach,
-        (∫ x in cell m z.1, φ i x) * heatStartLogClamp R
+        (∫ x in cell m z.val, φ i x) * heatStartLogClamp R
           (shfPairing Z (s i) T
-            (fun y => heatKernel (δ i) (y - latticeRepresentative m z.1))
+            (fun y => heatKernel (δ i) (y - latticeRepresentative m z.val))
             (fun y => Real.exp (h₀ i y)) ω))
       (fun _ => disorderLaw) P := by
   classical
@@ -699,7 +699,7 @@ theorem finiteMesh_clamped_pairing_tendsto (ϑ : ℝ) {Ω : Type*}
   let st : Fin n → ℝ := fun a => s (ix a)
   let tt : Fin n → ℝ := fun _ => T
   let dt : Fin n → ℝ := fun a => δ (ix a)
-  let xt : Fin n → Plane := fun a => latticeRepresentative m (iz a).1
+  let xt : Fin n → Plane := fun a => latticeRepresentative m (iz a).val
   let gt : Fin n → (Plane →ᵇ ℝ) := fun a => heatStartExpTerminal (h₀ (ix a))
   let U : ℕ → Disorder → Fin n → ℝ := fun N ω a =>
     ∫ p, heatKernel (dt a) (p.1 - xt a) * gt a p.2
@@ -712,7 +712,7 @@ theorem finiteMesh_clamped_pairing_tendsto (ϑ : ℝ) {Ω : Type*}
   have hraw : TendstoInDistribution U atTop V (fun _ => disorderLaw) P := by
     exact hjoint n st tt dt xt gt hparams
   let F : (Fin n → ℝ) → Fin k → ℝ := fun v i =>
-    ∑ z : S.attach, (∫ x in cell m z.1, φ i x) *
+    ∑ z : S.attach, (∫ x in cell m z.val, φ i x) *
       heatStartLogClamp R (v (e (i, z)))
   have hclamp : Continuous (heatStartLogClamp R) := heatStartLogClamp_continuous R
   have hFcont : Continuous F := by
@@ -724,8 +724,8 @@ theorem finiteMesh_clamped_pairing_tendsto (ϑ : ℝ) {Ω : Type*}
   have hcomp := hraw.continuous_comp (g := F) hFcont
   have hrewriteN (N : ℕ) (ω : Disorder) (i : Fin k) :
       F (U N ω) i = ∑ z : S.attach,
-        (∫ x in cell m z.1, φ i x) * heatStartLogClamp R
-          (∫ p, heatKernel (δ i) (p.1 - latticeRepresentative m z.1) *
+        (∫ x in cell m z.val, φ i x) * heatStartLogClamp R
+          (∫ p, heatKernel (δ i) (p.1 - latticeRepresentative m z.val) *
             Real.exp (h₀ i p.2) ∂(polymerMeasure ϑ N (s i) T ω)) := by
     simp [F, U, st, tt, dt, xt, gt, ix, iz]
   have hterminal (i : Fin k) :
@@ -734,15 +734,15 @@ theorem finiteMesh_clamped_pairing_tendsto (ϑ : ℝ) {Ω : Type*}
     simp
   have hrewriteL (ω : Ω) (i : Fin k) :
       F (V ω) i = ∑ z : S.attach,
-        (∫ x in cell m z.1, φ i x) * heatStartLogClamp R
+        (∫ x in cell m z.val, φ i x) * heatStartLogClamp R
           (shfPairing Z (s i) T
-            (fun y => heatKernel (δ i) (y - latticeRepresentative m z.1))
+            (fun y => heatKernel (δ i) (y - latticeRepresentative m z.val))
             (fun y => Real.exp (h₀ i y)) ω) := by
     simp [F, V, st, tt, dt, xt, gt, ix, iz, hterminal]
   have hinput :
       (fun N ω i => ∑ z : S.attach,
-        (∫ x in cell m z.1, φ i x) * heatStartLogClamp R
-          (∫ p, heatKernel (δ i) (p.1 - latticeRepresentative m z.1) *
+        (∫ x in cell m z.val, φ i x) * heatStartLogClamp R
+          (∫ p, heatKernel (δ i) (p.1 - latticeRepresentative m z.val) *
             Real.exp (h₀ i p.2) ∂(polymerMeasure ϑ N (s i) T ω))) =
         fun N ω => F (U N ω) := by
     funext N ω
@@ -750,9 +750,9 @@ theorem finiteMesh_clamped_pairing_tendsto (ϑ : ℝ) {Ω : Type*}
     exact (hrewriteN N ω i).symm
   have hlimit :
       (fun ω i => ∑ z : S.attach,
-        (∫ x in cell m z.1, φ i x) * heatStartLogClamp R
+        (∫ x in cell m z.val, φ i x) * heatStartLogClamp R
           (shfPairing Z (s i) T
-            (fun y => heatKernel (δ i) (y - latticeRepresentative m z.1))
+            (fun y => heatKernel (δ i) (y - latticeRepresentative m z.val))
             (fun y => Real.exp (h₀ i y)) ω)) =
         fun ω => F (V ω) := by
     funext ω
