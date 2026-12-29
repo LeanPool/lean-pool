@@ -93,7 +93,7 @@ theorem arithmeticLogDerivative_eq_zero_of_not_primePower {f g : ArithmeticFunct
     (hf : f.IsMultiplicative) (hg : g.IsMultiplicative) (hfg : f * g = 1)
     {n : ℕ} (hn : ¬ IsPrimePow n) : arithmeticLogDerivative f g n = 0 := by
   induction n using Nat.recOnPosPrimePosCoprime with
-  | Nat.multiplicity_prime_pow p k hp hk => exact (hn (hp.prime.isPrimePow.pow hk.ne')).elim
+  | prime_pow p k hp hk => exact (hn (hp.prime.isPrimePow.pow hk.ne')).elim
   | zero => exact ArithmeticFunction.map_zero
   | one => simp [arithmeticLogDerivative]
   | coprime a b ha hb hab _ _ =>

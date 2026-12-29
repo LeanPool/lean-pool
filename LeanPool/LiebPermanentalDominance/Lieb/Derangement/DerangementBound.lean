@@ -320,7 +320,7 @@ noncomputable abbrev fpfPerms (k : ℕ) : Finset (Perm (Fin k)) :=
 
 /-- The permutations of `Fin n` with support size `k`. -/
 noncomputable abbrev suppPerms (n k : ℕ) : Finset (Perm (Fin n)) :=
-  univ.filter (fun σ : Perm (Fin n) => σ.support.card = k)
+  univ.filter (fun σ : Perm (Fin n) => σ.supportFinset.card = k)
 
 theorem support_viaFintypeEmbedding {π : Perm (Fin k)} (hπ : ∀ x, π x ≠ x)
     (f : Fin k ↪ Fin n) : (π.viaFintypeEmbedding f).support = univ.map f := by
@@ -397,7 +397,7 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     refine Finset.sum_congr rfl fun σ hσ => ?_
     rw [← Finset.sum_filter]
     dsimp only
-    rw [Finset.sum_const, card_embedding_map_eq (k := k) (S := σ.support)
+    rw [Finset.sum_const, card_embedding_map_eq (k := k) (S := σ.supportFinset)
       (Finset.mem_filter.1 hσ).2]
   rw [hR]
   refine Finset.sum_bij (fun q _ => (q.2.viaFintypeEmbedding q.1, q.1)) ?_ ?_ ?_ ?_
@@ -419,8 +419,8 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     obtain ⟨⟨_, _⟩, hfσ⟩ := hq
     simp only at hfσ
     have hsupp : ∀ a, σ (f a) ∈ Set.range f := fun a => by
-      have h1 : f a ∈ σ.support := by rw [← hfσ]; exact Finset.mem_map_of_mem f (mem_univ a)
-      have h2 : σ (f a) ∈ σ.support := Perm.apply_mem_supportFinset.2 h1
+      have h1 : f a ∈ σ.supportFinset := by rw [← hfσ]; exact Finset.mem_map_of_mem f (mem_univ a)
+      have h2 : σ (f a) ∈ σ.supportFinset := Perm.apply_mem_supportFinset.2 h1
       rw [← hfσ, Finset.mem_map] at h2
       obtain ⟨b, _, hb⟩ := h2
       exact ⟨b, hb⟩
@@ -435,7 +435,7 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     let π : Perm (Fin k) := Equiv.ofBijective πf (Finite.injective_iff_bijective.1 hinj)
     have hπ : ∀ a, π a = πf a := fun _ => rfl
     have hfpf : ∀ a, π a ≠ a := fun a h => by
-      have h1 : f a ∈ σ.support := by rw [← hfσ]; exact Finset.mem_map_of_mem f (mem_univ a)
+      have h1 : f a ∈ σ.supportFinset := by rw [← hfσ]; exact Finset.mem_map_of_mem f (mem_univ a)
       rw [Perm.mem_supportFinset_iff] at h1
       apply h1
       rw [← hπf, ← hπ, h]
@@ -446,7 +446,7 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     · obtain ⟨a, rfl⟩ := hb
       rw [Perm.viaFintypeEmbedding_apply_image, hπ, hπf]
     · rw [Perm.viaFintypeEmbedding_apply_notMem_range π f hb]
-      have : b ∉ σ.support := by
+      have : b ∉ σ.supportFinset := by
         rw [← hfσ, Finset.mem_map]
         rintro ⟨a, _, rfl⟩
         exact hb ⟨a, rfl⟩
@@ -514,17 +514,17 @@ the sum of `∏_{i ∈ supp σ} |E_{i σ(i)}|` over the conjugacy class of `π�
 theorem sum_cycleType_prod_norm_le (E : Matrix (Fin n) (Fin n) ℂ) {k : ℕ} (hk : k ≤ n)
     (π₀ : Perm (Fin k)) (hπ₀ : ∀ x, π₀ x ≠ x) :
     ∑ σ ∈ univ.filter (fun σ : Perm (Fin n) => IsConj σ (embedPerm hk π₀)),
-        ∏ i ∈ σ.support, ‖E i (σ i)‖ ≤
+        ∏ i ∈ σ.supportFinset, ‖E i (σ i)‖ ≤
       frobNorm E ^ k * ((univ.filter (fun π : Perm (Fin k) => IsConj π π₀)).card : ℝ) /
         (k.factorial : ℝ) := by
   set g : Perm (Fin n) → ℝ := fun σ =>
-    if IsConj σ (embedPerm hk π₀) then ∏ i ∈ σ.support, ‖E i (σ i)‖ else 0 with hg
-  have hconj_supp : ∀ σ : Perm (Fin n), IsConj σ (embedPerm hk π₀) → σ.support.card = k :=
+    if IsConj σ (embedPerm hk π₀) then ∏ i ∈ σ.supportFinset, ‖E i (σ i)‖ else 0 with hg
+  have hconj_supp : ∀ σ : Perm (Fin n), IsConj σ (embedPerm hk π₀) → σ.supportFinset.card = k :=
     fun σ h => by
       rw [← Perm.sum_cycleType, Perm.isConj_iff_cycleType_eq.1 h, Perm.sum_cycleType,
         card_support_embedPerm hk hπ₀]
   have hL : ∑ σ ∈ univ.filter (fun σ : Perm (Fin n) => IsConj σ (embedPerm hk π₀)),
-      ∏ i ∈ σ.support, ‖E i (σ i)‖ = ∑ σ ∈ suppPerms n k, g σ := by
+      ∏ i ∈ σ.supportFinset, ‖E i (σ i)‖ = ∑ σ ∈ suppPerms n k, g σ := by
     rw [Finset.sum_filter]
     symm
     rw [Finset.sum_filter]
@@ -587,7 +587,7 @@ theorem norm_derangSum_le_sum_fpf (p : Nat.Partition n) (E : Matrix (Fin n) (Fin
     ‖derangSum p E k‖ ≤ frobNorm E ^ k * ((k.factorial : ℝ)⁻¹ *
       ∑ π ∈ fpfPerms k, ‖spechtChar p (embedPerm hk π) / spechtChar p 1‖) := by
   set G : Perm (Fin n) → ℝ := fun σ =>
-    ‖spechtChar p σ / spechtChar p 1‖ * ∏ i ∈ σ.support, ‖E i (σ i)‖ with hG
+    ‖spechtChar p σ / spechtChar p 1‖ * ∏ i ∈ σ.supportFinset, ‖E i (σ i)‖ with hG
   have h1 : ‖derangSum p E k‖ ≤ ∑ σ ∈ suppPerms n k, G σ := by
     rw [derangSum, Finset.mul_sum]
     refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl fun σ _ => ?_))

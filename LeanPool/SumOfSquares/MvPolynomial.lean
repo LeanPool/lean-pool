@@ -15,6 +15,7 @@ public import LeanPool.SumOfSquares.SumsOfSquares
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic

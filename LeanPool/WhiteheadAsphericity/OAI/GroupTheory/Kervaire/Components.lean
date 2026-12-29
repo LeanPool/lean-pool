@@ -238,8 +238,8 @@ lemma exists_minimal_edges (θ : Equiv.Perm D) :
         ext x
         exact h x
       let τ := swap x (θ x) * θ
-      have hτ : τ.support.card < n := hn ▸ card_supportFinset_swap_mul hx
-      obtain ⟨l,hl,hcard,hjoin⟩ := ih τ.support.card hτ τ rfl
+      have hτ : τ.supportFinset.card < n := hn ▸ card_supportFinset_swap_mul hx
+      obtain ⟨l,hl,hcard,hjoin⟩ := ih τ.supportFinset.card hτ τ rfl
       refine ⟨l++[(x,θ x)],?_,?_,?_⟩
       · rw [edgePerm_append,hl]
         simp [edgePerm,τ,← mul_assoc]

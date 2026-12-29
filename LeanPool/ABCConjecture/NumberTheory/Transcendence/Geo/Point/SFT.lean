@@ -27,7 +27,7 @@ variable {X S T Y Z : Scheme.{u}}
 variable {R : Type u} [CommRing R]
 
 /-- Separated and of finite type. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto] class IsSFT (f : X ⟶ S) : Prop extends
+@[mk_iff] class IsSFT (f : X ⟶ S) : Prop extends
   IsSeparated f, QuasiCompact f, LocallyOfFiniteType f
 
 lemma isSFT_eq : @IsSFT =

@@ -205,7 +205,7 @@ theorem IsRegularOpen.isClopen [ExtremallyDisconnected X] {s : Set X} (hs : IsRe
 map to the unit interval, taking the value `0` at the first and `1` at the second. Steen and
 Seebach call these spaces *Urysohn spaces*; other authors (and Mathlib's `T25Space`) use that name
 for spaces in which distinct points have disjoint closed neighbourhoods. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class FunctionallyHausdorffSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Distinct points are separated by a continuous map to the unit interval. -/
   exists_continuousMap : ∀ x y : X, x ≠ y → ∃ f : C(X, unitInterval), f x = 0 ∧ f y = 1
@@ -229,7 +229,7 @@ theorem functionallyHausdorffSpace_iff_real :
 
 /-- A space is *semiregular* if its regular open sets form a base. Steen and Seebach, and
 Engelking, also require semiregular spaces to be Hausdorff. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class SemiregularSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- The regular open sets form a base. -/
   isTopologicalBasis : IsTopologicalBasis {s : Set X | interior (closure s) = s}
@@ -243,7 +243,7 @@ theorem semiregularSpace_iff_isRegularOpen :
 
 /-- A space is *pseudocompact* if every continuous real function on it is bounded. Engelking also
 requires pseudocompact spaces to be Tychonoff. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class PseudocompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every continuous real function is bounded. -/
   bddAbove_and_bddBelow_range : ∀ f : C(X, ℝ), BddAbove (range f) ∧ BddBelow (range f)
@@ -251,7 +251,7 @@ class PseudocompactSpace (X : Type*) [TopologicalSpace X] : Prop where
 /-- A space is *locally relatively compact* if every point lies in an open set with compact
 closure. Steen and Seebach call such spaces *strongly locally compact*; Engelking and others call
 them locally compact and assume them Hausdorff. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class LocallyRelativelyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every point lies in an open set with compact closure. -/
   exists_isOpen_isCompact_closure : ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ IsCompact (closure U)
@@ -283,7 +283,7 @@ theorem locallyRelativelyCompactSpace_iff_basis :
 
 /-- A space is *countably paracompact* if every countable open cover has a locally finite open
 refinement. Engelking also requires countably paracompact spaces to be Hausdorff. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class CountablyParacompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every countable open cover has a locally finite open refinement. -/
   locallyFinite_refinement : ∀ U : Set (Set X), U.Countable → (∀ u ∈ U, IsOpen u) →
@@ -294,27 +294,27 @@ class CountablyParacompactSpace (X : Type*) [TopologicalSpace X] : Prop where
 
 /-- A space is *ultraconnected* if the closures of any two points meet; equivalently, no two
 nonempty closed sets are disjoint. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class UltraconnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- The closures of any two points meet. -/
   closure_inter_closure_nonempty : ∀ x y : X, (closure ({x} : Set X) ∩ closure {y}).Nonempty
 
 /-- A space is *strongly connected* if every continuous real function on it is constant. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class StronglyConnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every continuous real function takes the same value at any two points. -/
   apply_eq_apply : ∀ f : C(X, ℝ), ∀ x y : X, f x = f y
 
 /-- A space is *totally path disconnected* if only equal points are joined by a path, that is,
 every path is constant. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class TotallyPathDisconnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Points joined by a path are equal. -/
   eq_of_joined : ∀ x y : X, Joined x y → x = y
 
 /-- A space is *scattered* if every nonempty subset has a point isolated in it; equivalently, the
 only dense-in-itself (preperfect) subset is empty. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class ScatteredSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- The only preperfect subset is empty. -/
   eq_empty_of_preperfect : ∀ s : Set X, Preperfect s → s = ∅
@@ -322,7 +322,7 @@ class ScatteredSpace (X : Type*) [TopologicalSpace X] : Prop where
 /-! ### Secondary properties -/
 
 /-- A space *has an isolated point* if some singleton is open. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class HasIsolatedPoint (X : Type*) [TopologicalSpace X] : Prop where
   /-- Some singleton is open. -/
   exists_isOpen_singleton : ∃ x : X, IsOpen ({x} : Set X)
@@ -334,7 +334,7 @@ theorem hasIsolatedPoint_iff_not_perfectSpace : HasIsolatedPoint X ↔ ¬Perfect
 
 /-- A space is *sequentially discrete* if every convergent sequence is eventually equal to its
 limit. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class SequentiallyDiscreteSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- A sequence converging to a point is eventually equal to it. -/
   eventually_eq_of_tendsto : ∀ (u : ℕ → X) (x : X), Tendsto u atTop (𝓝 x) →

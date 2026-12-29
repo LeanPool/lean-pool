@@ -47,7 +47,7 @@ namespace TopologyByExample
 
 /-- A space is *submetrizable* if some metrizable topology on its underlying set is coarser than
 its own topology (in Mathlib's order on topologies, a coarser topology is larger). -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class SubmetrizableSpace (X : Type*) [τ : TopologicalSpace X] : Prop where
   /-- Some metrizable topology is coarser than the topology of the space. -/
   exists_metrizable_le : ∃ t : TopologicalSpace X, τ ≤ t ∧ @MetrizableSpace X t

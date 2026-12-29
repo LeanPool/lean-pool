@@ -109,7 +109,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 /-- A space is *path preconnected* if any two of its points are joined by a path. Unlike
 `PathConnectedSpace`, this does not ask the space to be nonempty: the empty space is path
 preconnected. It is to `PathConnectedSpace` what `PreconnectedSpace` is to `ConnectedSpace`. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class PathPreconnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Any two points are joined by a path. -/
   joined : ∀ x y : X, Joined x y

@@ -101,7 +101,8 @@ theorem circuitPerm_cycleType (a : ℕ) (k : Fin b → ℕ) :
   · apply sum_congr rfl
     intro i _
     rw [block, viaFintypeEmbedding, cycleType_extendDomain]
-    exact isSwap_iff_cycleType.mp (card_support_eq_two.mp (card_supportFinset_swap (by decide)))
+    exact isSwap_iff_cycleType.mp (card_supportFinset_eq_two.mp (card_supportFinset_swap
+        (by decide)))
   · apply sum_congr rfl
     intro i _
     rw [block, viaFintypeEmbedding, cycleType_extendDomain]

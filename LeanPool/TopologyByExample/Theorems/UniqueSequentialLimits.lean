@@ -42,14 +42,14 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- A topological space has *unique sequential limits* (is *US*) if every convergent sequence has
 at most one limit. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class UniqueSequentialLimitsSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Any two limits of the same sequence coincide. -/
   eq_of_tendsto : ∀ {u : ℕ → X} {a b : X},
     Tendsto u atTop (𝓝 a) → Tendsto u atTop (𝓝 b) → a = b
 
 /-- A topological space is *KC* if every compact subset is closed. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class KCSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every compact set is closed. -/
   isClosed_of_isCompact : ∀ s : Set X, IsCompact s → IsClosed s

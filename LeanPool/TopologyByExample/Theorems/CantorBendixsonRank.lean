@@ -54,7 +54,7 @@ def cbDerivedSetIter : ℕ → Set X → Set X
 
 /-- A topological space has *finite Cantor–Bendixson rank* if some finite iterate of the derived
 set of `Set.univ` is empty. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class FiniteCantorBendixsonRankSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Some finite derived set is empty. -/
   exists_cbDerivedSetIter_eq_empty : ∃ n : ℕ, cbDerivedSetIter n (univ : Set X) = ∅

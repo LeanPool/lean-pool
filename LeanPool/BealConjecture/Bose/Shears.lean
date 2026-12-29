@@ -63,7 +63,7 @@ private theorem cheap_of_zero (hu : L.av u ≤ 1)
     Body.wire_power (fun e e' he => by rw [hx e e' he]) hs (fun e => ?_) _ _)
   rw [neg_neg, exp_log (L.threshold_pos i)]
   have hd : L.av (S.coord (x e) d).val ≤ L.threshold i :=
-    (L.app_zero _).mp (by rw [← S.coord_map, h e, S.coord_zero])
+    (L.π_eq_zero _).mp (by rw [← S.coord_map, h e, S.coord_zero])
   change L.av (obs S u (x e) d) ≤ _
   rw [obs, map_mul]
   exact (mul_le_of_le_one_left (L.av.nonneg _) (L.int.pow_mem hu _)).trans hd

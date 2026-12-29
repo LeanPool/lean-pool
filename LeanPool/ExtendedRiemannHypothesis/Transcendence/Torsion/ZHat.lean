@@ -75,7 +75,7 @@ lemma exists_mod (m : ℕ) (h : m ≠ 0) :
     ∃ f : ZHat →+* ZMod m, ∀ x, f x = 0 → (m : ZHat) ∣ x := by
   induction m using Nat.recOnPrimeCoprime with
   | zero => contradiction
-  | Nat.multiplicity_prime_pow p k hp =>
+  | prime_pow p k hp =>
     let q : Nat.Primes := ⟨p, hp⟩
     have : Fact p.Prime := ⟨hp⟩
     change ∃ f : ZHat →+* ZMod (q.val ^ k), _

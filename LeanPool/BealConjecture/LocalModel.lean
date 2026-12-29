@@ -76,7 +76,7 @@ structure LocalModel (B : Type) [Field B] [CharZero B] (p : Nat.Primes)
   /-- The π of `LocalModel`, of type `∀ i, S i →+* R i`. -/
   π : ∀ i, S i →+* R i
   π_surj : ∀ i, Function.Surjective (π i)
-  app_zero : ∀ {i} (x : S i), π i x = 0 ↔ av x ≤ av p.val ^ prec i
+  π_eq_zero : ∀ {i} (x : S i), π i x = 0 ↔ av x ≤ av p.val ^ prec i
 
 attribute [instance] LocalModel.commRing LocalModel.finite
 
@@ -126,12 +126,12 @@ open scoped Classical in
 theorem π_eq_iff {x y : L.S i} :
     L.π i x = L.π i y ↔ L.av ((x : B) - y) ≤ L.threshold i := by
   rw [← sub_eq_zero, ← map_sub]
-  exact L.app_zero (x - y)
+  exact L.π_eq_zero (x - y)
 
 open scoped Classical in
 instance (i : ι B) : Nontrivial (L.R i) :=
   nontrivial_of_ne (L.π i 1) 0 fun h =>
-    (L.threshold_lt i).not_ge (by simpa [threshold] using (L.app_zero _).mp h)
+    (L.threshold_lt i).not_ge (by simpa [threshold] using (L.π_eq_zero _).mp h)
 
 open scoped Classical in
 /-- Reduction of general elements, outside `S` dummy. -/

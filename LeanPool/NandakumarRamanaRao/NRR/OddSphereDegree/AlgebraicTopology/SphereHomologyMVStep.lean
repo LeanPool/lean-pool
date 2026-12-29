@@ -344,8 +344,8 @@ theorem continuous_bandHomotopy :
     refine Continuous.add ?_ ?_
     · refine Continuous.smul (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)) ?_
       exact (sphereToBand n).continuous.comp ((bandToSphere n).continuous.comp continuous_snd)
-        |>.subtype_val.subtypeVal
-    · exact (continuous_subtypeVal.comp continuous_fst).smul continuous_snd.subtype_val.subtypeVal
+        |>.subtypeVal.subtypeVal
+    · exact (continuous_subtypeVal.comp continuous_fst).smul continuous_snd.subtypeVal.subtypeVal
   have h_inv : Continuous (fun p : unitInterval × ↥(sphereBand n) => ‖bandHomotopyFun n p‖⁻¹) := by
     refine Continuous.inv₀ (Continuous.norm h_fun) ?_
     intro x

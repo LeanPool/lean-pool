@@ -2573,7 +2573,7 @@ theorem positive_dual_scalarPSum_le (p : Exponent) {n : ℕ} (x : Fin n → X)
     change ((posHomFunctions n).toSubmodule.subtype
       (∑ i, a i • PosHomFunction.coordinate i)) z ≤ _
     simp only [map_sum, map_smul, sum_apply,
-      ContinuousMap.smul_apply, smul_eq_mul]
+      smul_apply, smul_eq_mul]
     change (∑ i, a i * z i) ≤ scalarPSum p z
     rw [hlin, scalarPSum_eq_piLp_norm]
     exact (le_abs_self _).trans ((l.le_opNorm _).trans

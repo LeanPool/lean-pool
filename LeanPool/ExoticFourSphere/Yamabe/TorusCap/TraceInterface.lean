@@ -29,7 +29,7 @@ structure Supported (t : TorusAngles) (u : TangentialTrace) : Prop where
 Intended for nonresonant centers (i.e. no soft spinor) and `h ∈ [0,1]`.
 Opposite powers 1 and 2 on z and x ensure exact cancellation of
 the soft gauge cubic in the jump of Chern-Simons. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 structure Transmission (t : TorusAngles) (h : ℝ) (u v : TangentialTrace) : Prop where
   l_zero : TangentialTrace.longitudinalProjection t (u - referenceTrace t) = 0
   cap_l_zero : TangentialTrace.longitudinalProjection t (v - referenceTrace t) = 0

@@ -136,7 +136,7 @@ private def offset (F : Fiber) (p : ℕ) : ℝ :=
 /-- Small table of wild inequalities.
 Cost bounds for inactive primes; depth loss bounds and estimate compensating
 for the cost of using a smaller test scale at active primes. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 private structure Safe (F : Fiber) (p : ℕ) : Prop where
   u_nonneg : 0 ≤ F.u p
   base : F.s.vd p ≤ F.loss p
