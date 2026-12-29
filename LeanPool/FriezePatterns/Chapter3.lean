@@ -196,11 +196,13 @@ neighbours. -/
 theorem fluteF_dvd (f : ℕ × ℕ → ℚ) (n m : ℕ) (hn : 2 ≤ n) [arith_fp f n] (i : ℕ) :
     fluteF f n m (i + 1) ∣ (fluteF f n m (i) + fluteF f n m (i + 2)) := by
   by_cases n_eq_two : n=2
-  · simp [n_eq_two]
+  · unfold fluteF
+    simp [n_eq_two]
     simp [Nat.mod_one]                             --finish if n=2
   by_cases n_eq_three : n=3
   · exact fluteF_dvd_of_eq_three f n m n_eq_three i
   -- now do 4 ≤ n
+  unfold fluteF
   have four_le_n : 4 ≤ n := by omega
   have one_lt_n_sub_one : 1 < n - 1 := by omega
   have two_lt_n_sub_one : 2 < n - 1 := by omega
@@ -209,11 +211,7 @@ theorem fluteF_dvd (f : ℕ × ℕ → ℚ) (n m : ℕ) (hn : 2 ≤ n) [arith_fp
     simp[boundary, arith_fp.topBordOnes n m]
   by_cases boundary' : (i + 2) % (n - 1) = 0
   · exact fluteF_dvd_of_add_two_mod f n m four_le_n i boundary'
-  have i_plus_one_mod_n_sub_one_bd_below : 1 ≤ (i + 1) % (n - 1) := by
-      rw[Nat.one_le_iff_ne_zero]
-      simp[boundary]
   have i_mod_n_sub_one_bd_above : (i) % (n - 1) < (n - 1) := Nat.mod_lt (i) (by omega)
-  -- These three feed some linarith's below, don't delete
   have i_plus_one_mod_n_sub_one_bd_above : (i + 1) % (n - 1) < (n - 1) :=
     Nat.mod_lt (i+1) (by omega)
   have i_plus_two_mod_n_sub_one_bd_above : (i + 2) % (n - 1) < (n - 1) :=
@@ -245,10 +243,6 @@ theorem fluteF_dvd (f : ℕ × ℕ → ℚ) (n m : ℕ) (hn : 2 ≤ n) [arith_fp
       simp only [Nat.add_left_cancel_iff]
       rw[Nat.mod_eq_of_lt (by omega)]
   rw[a₁,a₂, add_right_comm]
-  have h₁ : i % (n - 1) + 1 ≤ n - 1 :=
-      calc  i % (n - 1) + 1 ≤ (i) % (n - 1) + (1) % (n - 1) := by
-              rw[Nat.mod_eq_of_lt (one_lt_n_sub_one)]
-            _≤ n - 1 := Nat.le_of_lt (a₀₁)
   simp[arith_fp_continuant_toNat f n m (i % (n - 1) + 1) (by omega) (by omega)]
 
 /-- The flute associated to an arithmetic frieze pattern of height `n ≥ 2`. -/
